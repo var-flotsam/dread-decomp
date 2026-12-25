@@ -1,6 +1,7 @@
 // CGoliathXBurstProjectionBombsAttack's unit: starts the attack. Plays one of the two attack animations (the second
 // while a "walkback" action is playing), hands the owner's navigation (+0x298) a parameter block and picks the side
-// (fn_7100584590). Names and layouts are placeholders.
+// (fn_7100584590).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "base/math/Vector3.h"
 #include "base/reflection/UnkReflCast.h"

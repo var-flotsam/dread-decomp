@@ -1,7 +1,7 @@
 // From unit 2575 of tools/tu_map.py (0x7100ecf93c-0x7100ecfb5c, no reflected class): a holder of a
-// polymorphic object that gives a 3D factor two ways (vtable slots 0x10 and 0x18). Names and
-// layouts are placeholders.
+// polymorphic object that gives a 3D factor two ways (vtable slots 0x10 and 0x18).
 // Holds fn_7100ecfa10 (scales a vector by one of the factors).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/CVector.h"
 #include "types.h"
 

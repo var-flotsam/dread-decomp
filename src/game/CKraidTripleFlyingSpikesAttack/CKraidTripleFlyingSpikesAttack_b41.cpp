@@ -2,7 +2,8 @@
 // (fn_71005f2014) holds, none of the three blocking tests (fn_71005f2024, fn_71005f2084,
 // fn_71005f20e4) does, the owner's animation has no CCharClassCanStartLavaStreamAttackTrack, and,
 // when the owner's AI is a CKraidAIComponent, it passes fn_71005ff8c0 and fails fn_71005ff90c and
-// fn_71005ff92c. Names and layouts are placeholders.
+// fn_71005ff92c.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/CKraidAIComponent.h"

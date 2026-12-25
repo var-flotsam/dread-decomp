@@ -1,7 +1,8 @@
 // CCharClassCooldownXBossAIComponent's unit (tools/tu_map.py unit 752): the destructor of the object
 // fn_71004ce858 constructs (src/game/CCharClassCooldownXBossAIComponent/fn_71004ce858.cpp): the
 // sub-object at +0xc78, the owned objects at +0xc40, the sub-objects from +0xb38 down to +0x528, then
-// the base destructor. Names and layouts are placeholders.
+// the base destructor.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "game/CCharClassBossAIComponent.h"
 #include "game/CCharClassCooldownXBossAIComponent.h"

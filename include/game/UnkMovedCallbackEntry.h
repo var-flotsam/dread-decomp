@@ -2,7 +2,8 @@
 
 // An array entry of a callback set with its owner and a word, and the move of the (index, entry) pair an
 // iterator value holds or refers to into another (fn_710090c4f8, fn_7100a94bb8 and fn_7100a3ade0 are three
-// copies of it). Names and layouts are placeholders.
+// copies of it).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 
 #include "base/CountedRef.h"
 #include "base/ErasedValueVector.h"

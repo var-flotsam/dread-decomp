@@ -1,5 +1,6 @@
 // UnkTU1376 (the door unit; CDoorLifeComponent is a hint): when either state at +0x654 or +0x658 is 1,
-// plays the unit's door sound on the owner from a shared description. Names and layouts are placeholders.
+// plays the unit's door sound on the owner from a shared description.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CStrId.h"
 #include "base/snd/SoundHandle.h"

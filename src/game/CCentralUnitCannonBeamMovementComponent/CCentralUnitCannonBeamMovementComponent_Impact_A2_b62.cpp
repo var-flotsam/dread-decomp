@@ -1,6 +1,7 @@
 // CCentralUnitCannonBeamMovementComponent's unit (tools/tu_map.py): after fn_7100ac4dc4, sets the impact event of
 // the area kind at +0x5d8 ("onimpact_cave", "_magma", "_lab", "_forest", "_sanc") on the owner's (+0x30) timeline
-// (+0x2e8) to the all-flags mask and records it at +0x524. Same shape as fn_71003ffb74. Names are placeholders.
+// (+0x2e8) to the all-flags mask and records it at +0x524. Same shape as fn_71003ffb74.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../game_s2/UnkSpitSend.h"
 #include "base/global/CName.h"
 #include "game/UnkActor.h"

@@ -1,6 +1,7 @@
 // Move constructors of iterator values over keyed strings with their own 0x200-byte storage: an
 // owned pair is copied, and a referenced one is copied from its key and string (the string has
 // no move, so both copy it). Also a string built from a formatted temporary.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "UnkBufferString.h"

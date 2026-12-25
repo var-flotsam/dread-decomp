@@ -1,6 +1,7 @@
 // Unit 243: fills one slot's vertex arrays from a billboard's visible quads (flat quads, quads turned to the camera by
 // the material, or a box of ten faces for each), hands them to the slot's vertex buffer and makes the drawable use
-// that slot. Names and layouts are placeholders.
+// that slot.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 
 #include "base/math/CVector.h"

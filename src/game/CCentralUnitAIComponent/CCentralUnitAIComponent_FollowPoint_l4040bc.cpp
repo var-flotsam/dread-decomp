@@ -1,6 +1,6 @@
 // CCentralUnitAIComponent unit: moves the owner toward the point it follows, at 800 units a second, or 100 once that
 // point has reached its goal; the point jumps to the goal when the owner has reached it or is over 50 units off the goal.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/Vector3.h"
 #include "game/UnkActor.h"
 #include "types.h"

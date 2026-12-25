@@ -1,6 +1,7 @@
 // CChozoWarriorAIComponent unit: a hit while the shield is up plays the target's melee hit effect at the hit
 // position, turned to the hit direction, and links it to the shield part of the owner's model; any other hit
-// goes to the base's handler. Names and layouts are placeholders.
+// goes to the base's handler.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 
 #include "base/UnkMatrix44Words.h"

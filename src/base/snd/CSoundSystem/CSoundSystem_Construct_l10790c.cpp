@@ -1,5 +1,6 @@
 // base::snd::CSoundSystem's unit: constructor. Sets the vtable, constructs the sound backend member at +0x8 and
-// sets the defaults of the eight sound groups. Names and layouts are placeholders.
+// sets the defaults of the eight sound groups.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 
 struct UnkSoundSystemATK;

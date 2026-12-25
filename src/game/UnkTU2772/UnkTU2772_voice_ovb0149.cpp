@@ -1,5 +1,5 @@
 // nn::atk-ish unit 2772: voice pool release, loader helper, object creation, wave queue refill.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkTU2772.h"
 #include "game/UnkTU99.h"
 #include "types.h"

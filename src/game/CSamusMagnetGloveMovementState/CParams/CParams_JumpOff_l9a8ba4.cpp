@@ -1,7 +1,7 @@
 // CSamusMagnetGloveMovementState::CParams' unit (tools/tu_map.py unit 1466): Samus jumps off a magnet surface. Off a
 // wall they jump towards it from a hang when there is one to take (a spin jump, or the hang state itself) or away from
-// it, off a ceiling or a floor away from the surface's middle; without room the jump becomes a fall. Names and layouts
-// are placeholders.
+// it, off a ceiling or a floor away from the surface's middle; without room the jump becomes a fall.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 
 #include "base/global/CStrId.h"

@@ -1,6 +1,7 @@
 // CModelUpdaterComponent's unit: moves the model with its owner for a frame. The place is the mover's (+0x238 of the
 // owner) or the owner's own, turned round when asked, moved by the wobble and by the component's offsets; a slot may
-// change it, then the model takes it and animates. Names and layouts are placeholders.
+// change it, then the model takes it and animates.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/Vector3.h"
 #include "game/CActorComponent.h"
 #include "game/CModelUpdaterComponent.h"

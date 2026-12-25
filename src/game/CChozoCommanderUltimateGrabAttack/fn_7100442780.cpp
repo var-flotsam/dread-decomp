@@ -1,4 +1,5 @@
 // A record's copy constructor and copy-assignment: twelve entries (UnkAnyPropsS7.h).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #define UNK_ANY_PROPS_SET in_CChozoCommanderUltimateGrabAttack
 #include "../../game_s7/UnkAnyPropsS7.h"
 

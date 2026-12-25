@@ -2,7 +2,8 @@
 // (its entries are a vector of positions with shared sources; the mask at +0x40 comes from two
 // guarded statics), the pose blend of its two current inputs, and the two shared_ptr constructors
 // from a unique_ptr with a std::function deleter whose control blocks UnkSharedFunctionDtors.cpp
-// covers. Names and layouts are placeholders.
+// covers.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <memory>
 #include <functional>
 

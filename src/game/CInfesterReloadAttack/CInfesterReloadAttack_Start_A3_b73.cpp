@@ -2,8 +2,8 @@
 // keeps the object the owner (+0x8) tracks (+0x220) at +0x50 and, when there is one, hooks the callback
 // fn_71005c5cfc (link at +0x30, handle at +0x48) up to it (as
 // src/game/CChozoWarriorXGlaiveSpinAttack/UnkAttackTrackLink_b54.cpp); then hands the owner's navigation
-// object (+0x298) a kind-5 parameter block (game_s2/UnkParams.h, fn_71006f4b0c with 1). Names and layouts
-// are placeholders.
+// object (+0x298) a kind-5 parameter block (game_s2/UnkParams.h, fn_71006f4b0c with 1).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CAbilityGhostAura.h"
 #include "game/CAnimationComponent.h"
 #include "game/UnkAttack.h"

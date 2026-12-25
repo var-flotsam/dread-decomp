@@ -1,7 +1,7 @@
 // game::logic::collision::CCollider unit: copy assignment of a reflected iterator value
 // (base/UnkCollectionIter.h) with a u32 index and a growable array of 8-byte elements (base::global::CRntVector's
 // layout): the array grows to the source's capacity when it is smaller and copies the elements.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkCollectionIter.h"
 #include "base/global/CRntVector.h"
 #include "types.h"

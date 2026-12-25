@@ -2,7 +2,7 @@
 // counted object at +0x2628 (clearing its flag first), clears the flag at +0x2538 in state 1 or else runs
 // fn_710093efdc, hands the value vf_0x2a8 gives to vf_0x2b0, zeroes the ball's motion state, runs
 // fn_710093fab8, releases the preset ids at +0x2370 and ends with the base (fn_710097973c).
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkStrIdPathPair.h"
 #include "game/CCharacterMovement.h"
 #include "game/UnkTU1428.h"

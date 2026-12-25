@@ -1,6 +1,7 @@
 // Unit 2702 (hint CAIComponent): an AI component's limits: the two ends of its path (moved inwards
 // by the offsets at +0x13c0 and +0x13c4 for kind 1), or, with no path, the first and last nodes of
-// its navigation or logic path, in increasing x. Names and layouts are placeholders.
+// its navigation or logic path, in increasing x.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 
 #include "base/CountedRef.h"

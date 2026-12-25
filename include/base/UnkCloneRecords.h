@@ -2,7 +2,7 @@
 
 // Records of string ids and other members, matched one family at a time (tools/gen_clones.py
 // scan and reference kinds): their copy constructors, assignments, destructors and clears.
-// Layouts and names are placeholders inferred from the code.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 
 #include <functional>
 #include <initializer_list>

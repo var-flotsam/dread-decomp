@@ -6,7 +6,8 @@
 // CCharClassTweakShinesparkImpactActionTrack, sends it a one under id 0x8735a75cd098883a; else sends a
 // one under an id picked by the component's value (fn_71010fc68c) against |+0x14cc0| and turns the owner
 // to face the target (vf_0xd8 with the angle +-pi/2). Descriptors as UnkSpitSend
-// (src/game_s2/UnkSpitSend.h). Names are placeholders.
+// (src/game_s2/UnkSpitSend.h).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../game_s2/UnkSpitSend.h"
 #include "base/math/Matrix44.h"
 #include "base/math/CVector.h"

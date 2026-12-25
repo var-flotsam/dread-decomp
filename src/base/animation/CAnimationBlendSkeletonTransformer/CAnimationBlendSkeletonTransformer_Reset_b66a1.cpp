@@ -1,5 +1,6 @@
 // base::animation::CAnimationBlendSkeletonTransformer's unit: calls the virtual at slot 0x40 with an
-// empty shared pointer, 1, -1 and 0.0f. Names are placeholders.
+// empty shared pointer, 1, -1 and 0.0f.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <memory>
 
 #include "types.h"

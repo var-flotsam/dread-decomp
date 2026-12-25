@@ -1,6 +1,7 @@
 // Reserve of maps from string ids to owned lists (two parallel arrays, as in
 // src/game/CGameBlackboard/fn_7100aee918.cpp's UnkIdMap): grows both arrays, moving the lists and the ids.
 // The same code for 14 maps; fn_7100b48944 (src/game_aca57c/fn_7100eb1824.cpp) is another copy.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/UnkReleasedStrId.h"

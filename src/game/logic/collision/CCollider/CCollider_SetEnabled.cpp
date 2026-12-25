@@ -1,7 +1,8 @@
 // game::logic::collision::CCollider (unit 2503 of tools/tu_map.py, the name from reflection): sets
 // the flag at +0x28. When the collider is registered with an owner (+0x30) whose tracking flag
 // (+0x6a) is set, it is removed from the owner (fn_7100d5abfc) before the change and added back
-// (fn_7100d59994) after it. Names and layouts are placeholders.
+// (fn_7100d59994) after it.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkTU2510.h"
 #include "types.h"
 

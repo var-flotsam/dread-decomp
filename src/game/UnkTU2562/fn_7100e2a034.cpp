@@ -1,6 +1,7 @@
 // Dropped-item manager (unit 2562, CLogicDroppedItemManager::CTunableDroppableBillboard): sets up the
 // green X-Parasite billboard, one entry with its id, colours and counts, and points its three models at
-// the tunable's X-Parasite name under each prefix. Names and layouts are placeholders.
+// the tunable's X-Parasite name under each prefix.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkNoArg.h"
 #include "base/UnkPathIdsFromText.h"
 #include "base/UnkStrIdPathPair.h"

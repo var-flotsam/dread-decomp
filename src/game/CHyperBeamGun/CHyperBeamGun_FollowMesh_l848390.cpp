@@ -1,6 +1,7 @@
 // CHyperBeamGun's unit: the path of the beam between two hits, along the sides of the navigation mesh: finds
 // the side under each hit, picks the way round that the target lets it take and walks to the second one.
-// Returns the path's length, -1 when there is none. Names and layouts are placeholders.
+// Returns the path's length, -1 when there is none.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/global/CRntVector.h"

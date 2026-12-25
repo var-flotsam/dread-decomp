@@ -1,7 +1,8 @@
 // CShotComponent unit (tools/tu_map.py unit 1507): two destructors, copies of fn_71007cebf0 and fn_71007cec94
 // (CXParasiteDropComponent_Dtor_b49a3.cpp) with their own vtable and base. The vtable, the list of
 // owned objects at +0x58 (game_s2/UnkOwnedList.h) destroyed, then the base destructor fn_71011acd74;
-// fn_71009f8c70 also frees the object. Names and layouts are placeholders.
+// fn_71009f8c70 also frees the object.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CCharClassComponent.h"
 #include "game/CCharClassShotComponent.h"
 #include "game/UnkComponent.h"

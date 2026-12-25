@@ -1,6 +1,6 @@
 // CWorldGraph's unit: for a node (null gives null), project its position (x, y, z at +0x44/+0x54/+0x64) to 2D
-// with fn_710007b430 and look it up with fn_7100acc650 together with the node's data at +0x30. Names are
-// placeholders.
+// with fn_710007b430 and look it up with fn_7100acc650 together with the node's data at +0x30.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/CVector.h"
 
 struct UnkWorldGraphNode_A6_b68 {

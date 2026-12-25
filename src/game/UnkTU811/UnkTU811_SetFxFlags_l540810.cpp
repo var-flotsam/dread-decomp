@@ -1,6 +1,7 @@
 // Unit 811 (CEmmyAIComponent hint): tells the object's own slot 0x860 the flag, then (unless it is the
 // proto E.M.M.I. AI) sets six effect switches of the owner's effect component from the flag and the state
-// at +0x27720 / +0x29ef0. Names and layouts are placeholders.
+// at +0x27720 / +0x29ef0.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/CModelUpdaterComponent.h"

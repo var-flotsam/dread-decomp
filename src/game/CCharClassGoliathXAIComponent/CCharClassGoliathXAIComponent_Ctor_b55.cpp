@@ -2,7 +2,8 @@
 // CCharClassGoliathXAIComponent.cpp): the base constructor fn_71003e8db0, the base's vtable
 // (0x7101a4c200) and its member at +0x530 (fn_710058d960), then this class's vtable and its members at
 // +0x628 and +0x720 (fn_7100583588, fn_710058397c), a few flags and a 1.2f factor, and finally the
-// virtual at slot 3. Names and layouts are placeholders.
+// virtual at slot 3.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CCharClassBaseBigFistAIComponent.h"
 #include "game/CCharClassGoliathAIComponent.h"
 #include "game/CCharClassGoliathXAIComponent.h"

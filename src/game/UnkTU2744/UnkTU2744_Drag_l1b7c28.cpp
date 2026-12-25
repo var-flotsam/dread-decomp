@@ -1,6 +1,7 @@
 // UnkTU2744 (gui/scripts/guimanager.lua). fn_71011b7c28: starts dragging a GUI object: ends the drag
 // in progress (event 0x1f), keeps a weak reference to the new object, sends it event 0x1e and keeps the
-// offset from the grab point to the object's anchor. Names and layouts are placeholders.
+// offset from the grab point to the object's anchor.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/UnkSegment2D.h"
 #include "game/UnkGuiDisplayObject.h"
 #include "game/UnkGuiEvent.h"

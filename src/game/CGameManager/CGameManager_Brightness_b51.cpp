@@ -1,7 +1,7 @@
 // CGameManager unit (tools/tu_map.py, the tunable names from reflection): sets render pass parameter
 // 0x20287476e340c4fb (fn_7100219294) to a four-float value derived from `level` (0-10 maps to 0.0-1.0 in
 // steps of 0.1, higher levels to 1.0 plus a tenth of the excess over 10); negative levels are ignored.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkRenderManager.h"
 #include "types.h"
 

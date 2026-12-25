@@ -7,6 +7,7 @@
 // (loads a scenario's files) and fn_7100ee4f84 (makes a sub-area the current one), and the two steps
 // that hand the new sub-area's settings to the environment manager (fn_7100eea4c8) and the main
 // camera (fn_7100eea618).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkHashStream.h"
 #include "base/UnkRegistry.h"
 #include "base/UnkStrIdPathPair.h"

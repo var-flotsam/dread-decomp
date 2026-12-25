@@ -1,7 +1,8 @@
 // CTakumakuDashAttack's unit (tools/tu_map.py, unit 1075): picks the id the dash plays from the owner's
 // Takumaku AI component: by whether its target point lies behind the owner's facing when it has one,
 // else by the target's life component, the AI's timer and its char class's two flags. The empty id
-// when the owner is not a Takumaku. Names and layouts are placeholders.
+// when the owner is not a Takumaku.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "base/math/CVector.h"
 #include "base/math/Matrix44.h"

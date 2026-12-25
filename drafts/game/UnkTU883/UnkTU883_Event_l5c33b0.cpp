@@ -1,7 +1,8 @@
 // CHydrogigaAIComponent's unit: handles an event aimed at the component. Resolves its lazily taken handle; for
 // kind 0 (presentation) it sets the sub-area manager's flag and hands the named entry to fn_71005c18dc; for kind 3
 // it notes the owner matches; for kind 2 it sends the player's animation the relax action after turning the player
-// to face the component's owner. Names and layouts are placeholders.
+// to face the component's owner.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/CountedRef.h"
 #include "base/UnkDestructors.h"
 #include "base/global/CStrId.h"

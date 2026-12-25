@@ -1,5 +1,6 @@
 // CAbilityGhostAura's unit: given a movement state's parameters, hands them to the state they name and asks the
-// movement state machine (+0x2cf8) to switch to it. Names and layouts are placeholders.
+// movement state machine (+0x2cf8) to switch to it.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkCountedArray.h"
 #include "base/UnkUpdatedStateMachine.h"
 #include "base/reflection/CClass.h"

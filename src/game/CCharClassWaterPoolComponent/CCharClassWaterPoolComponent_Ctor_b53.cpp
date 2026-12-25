@@ -1,7 +1,8 @@
 // CCharClassWaterPoolComponent unit (tools/tu_map.py): a component constructor in the water pool unit:
 // the base constructor fn_71009000bc, its vtable (g_unk_7101a80ed8), two arrays (flags 0xf) around a
 // string-id list (fn_710090b950, refl_StrIdListCtor), a copy of the empty string id, a few cleared
-// members, then the object's own slot 3 (vf_0x18). Names and layout are placeholders.
+// members, then the object's own slot 3 (vf_0x18).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "game/CCharClassLiquidPoolComponent.h"

@@ -30,6 +30,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 sys.path.insert(0, str(Path(__file__).resolve().parent / "recon"))
 import asmdiff  # noqa: E402
 import buildcfg  # noqa: E402
+from dread.names import GUESSES  # noqa: E402
 from image import BASE  # noqa: E402
 
 GET_ATTRS = 0x710009DD6C
@@ -1311,6 +1312,7 @@ def type_objects_header(names: dict[int, str]) -> str:
         "// names data/reflection_fields.csv gives them: a field typed by one reads",
         '// DREAD_REFLECTED_FIELD_OF("CGameLink<CActor>", ...) (base/reflection/ReflectedFields.h), which looks',
         "// it up here at compile time.",
+        GUESSES,
         "",
         '#include "base/reflection/CClass.h"',
         "",

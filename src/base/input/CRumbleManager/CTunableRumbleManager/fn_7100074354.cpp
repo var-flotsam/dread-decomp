@@ -1,7 +1,8 @@
 // The rumble manager's unit (tools/tu_map.py unit 51, base::input::CRumbleManager::CTunableRumbleManager):
 // plays a rumble. While the manager is enabled and has a free effect, the rumble file named by the params
 // is loaded (or found in the cache), a new effect is set up from the params with that file and started,
-// and a handle to its slot is returned; otherwise the null handle. Names and layouts are placeholders.
+// and a handle to its slot is returned; otherwise the null handle.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CStrId.h"
 #include "base/input/CRumbleManager/CTunableRumbleManager.h"

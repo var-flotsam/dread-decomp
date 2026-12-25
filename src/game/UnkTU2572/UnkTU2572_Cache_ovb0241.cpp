@@ -3,7 +3,7 @@
 // fn_7100ecaed8 adds the resource the actor-definition factory (g_unk_71726a0220) holds for a key
 // unless the map has one; fn_7100eca4ec constructs the cache (two tables, a vector and the empty
 // file path); fn_7100ecb4ac clears the map, releasing each node's resource and file-path id.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 #include <string.h>
 

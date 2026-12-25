@@ -1,7 +1,7 @@
 // From unit 2748 of tools/tu_map.py (GUI::CDisplayObjectContainer): sets the flag at +0x18a on a
 // container and, recursively, on every child that is itself a container. The class check calls the
-// getter, then tests against its static descriptor (g_unk_7172a0f120). Names and layouts are
-// placeholders.
+// getter, then tests against its static descriptor (g_unk_7172a0f120).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/GUI/CDisplayObjectContainer.h"

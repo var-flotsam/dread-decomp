@@ -1,7 +1,8 @@
 // CCutsceneComponent's unit (tools/tu_map.py unit 1208): starts the cutscene. Keeps a handle to the
 // player (+0x1e0), prepares or resets the actors (+0x210), and with records loaded (+0x200) collects the
 // sub-area manager's sub-areas the cutscene names (+0x80) into +0xa8 once, then hands the owner's entity
-// (+0x18) to the listeners of the lists at +0xf8 and +0x120. Names and layouts are placeholders.
+// (+0x18) to the listeners of the lists at +0xf8 and +0x120.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkDestructors.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"

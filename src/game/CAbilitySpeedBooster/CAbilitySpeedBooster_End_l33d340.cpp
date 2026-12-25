@@ -1,5 +1,6 @@
 // CAbilitySpeedBooster's unit (tools/tu_map.py): the ability's end. Switches the boost state machine to state 1, resets
-// the player's and camera actor's model colour, restarts the boost track and runs CAbility's end. Names and layouts are placeholders.
+// the player's and camera actor's model colour, restarts the boost track and runs CAbility's end.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../game_s2/UnkSpitSend.h"
 #include "base/reflection/CClass.h"
 #include "base/reflection/UnkClassGetters.h"

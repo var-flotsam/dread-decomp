@@ -2,7 +2,8 @@
 // on the activatable component: the vtable, the array of 0x40-byte polymorphic entries at +0xc8 (each
 // destroyed through its vtable, then the array freed), the keyed ids at +0x88 (fn_71000df388), the
 // counted reference at +0x80 dropped, then the activatable component's destructor (fn_71007d70d8,
-// CDemolitionBlockComponent_Dtor_b44.cpp). Names and layouts are placeholders.
+// CDemolitionBlockComponent_Dtor_b44.cpp).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkKeyedStrIds.h"
 #include "base/global/CRntVector.h"
 #include "game/UnkTU1246.h"

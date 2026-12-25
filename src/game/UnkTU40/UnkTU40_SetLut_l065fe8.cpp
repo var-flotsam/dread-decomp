@@ -1,5 +1,5 @@
 // Unit 40: drops the lookup table a holder keeps, loads the one at `path` and keeps its name.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/IBuffer.h"
 #include "base/UnkResKey.h"
 #include "base/reflection/UnkReflCast.h"

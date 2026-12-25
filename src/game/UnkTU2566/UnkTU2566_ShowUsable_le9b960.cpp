@@ -1,6 +1,7 @@
 // Unit 2566 (minimap manager): for a usable object (save station, teleporter, recharge stations, map
 // station, thermal device, elevators, train...), takes the minimap icon kinds it shows out of the hidden
-// ones, then refreshes the map. Names and layouts are placeholders.
+// ones, then refreshes the map.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkClassGetters.h"

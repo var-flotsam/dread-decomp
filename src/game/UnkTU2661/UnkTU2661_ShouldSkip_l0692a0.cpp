@@ -1,5 +1,6 @@
 // Unit 2661 (CCutscene::CTunableCutscene): whether the cutscene may be skipped: by what the player has seen
-// (or the active mode), and, unless forced, by the take's timing. Names and layouts are placeholders.
+// (or the active mode), and, unless forced, by the take's timing.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CFilePathStrId.h"
 #include "base/math/IsNear.h"
 #include "game/CBossAIComponent.h"

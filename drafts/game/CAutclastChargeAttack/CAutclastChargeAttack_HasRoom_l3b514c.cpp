@@ -1,7 +1,7 @@
 // CAutclastChargeAttack unit: whether an autclast has room to charge from `from` along `dir`. It finds
 // the navigation-mesh wall behind the start, then walks both ways along the wall, testing its body shape
-// at each step, until a spot is found and tells whether the way forward is clear there. Names and layouts are
-// placeholders.
+// at each step, until a spot is found and tells whether the way forward is clear there.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 
 #include "base/math/CVector.h"

@@ -1,5 +1,6 @@
 // Returns a new reference to a ref-counted handle's object and records the object once in a
 // function-local static registry (a fixed array of handles behind a u32 count).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/UnkStrIdRegistry.h"

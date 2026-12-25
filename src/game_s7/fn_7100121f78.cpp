@@ -3,6 +3,7 @@
 // Copy-assignments of growable arrays (base::global::CRntVector's layout) of plain elements copied one
 // by one: the array is emptied, reserves the other's capacity and appends each element,
 // growing like PushBack (including its hang).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 #include "base/UnkVtableList.h"
 

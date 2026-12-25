@@ -1,6 +1,6 @@
 // A function in the CYamplotXAIComponent unit: when the tunable float at +0xf4 (tunables behind +0x14728)
-// is positive and fn_71006f29c4 fails for it, the 2D vector argument is scaled by 1.5. Names and layouts
-// are placeholders.
+// is positive and fn_71006f29c4 fails for it, the 2D vector argument is scaled by 1.5.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CYamplotXAIComponent.h"
 #include "types.h"
 

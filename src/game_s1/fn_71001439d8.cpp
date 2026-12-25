@@ -1,5 +1,6 @@
 // Copies the translation and rotation angles of a Transform (include/game/UnkXformNode.h) into a
 // transform node held at a fixed offset, through that node type's translation and angle setters.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkXformNode.h"
 
 void fn_710020d4b8(UnkXformNode* node, const base::math::Vector3* v);  // translation

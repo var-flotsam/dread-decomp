@@ -1,6 +1,7 @@
 // CSabotoruSpawnPointComponent's unit: a reflected setter that copies the
 // link (a callback set holding a lazily resolved handle) passed as its argument into the component's
-// link at +0x3b8, unless either one is resolved to a dead target. Names and layouts are placeholders.
+// link at +0x3b8, unless either one is resolved to a dead target.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/ErasedValueVector.h"
 #include "base/CountedRef.h"
 #include "base/global/CRntVector.h"

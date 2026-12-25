@@ -1,6 +1,7 @@
 // CLogicLookAtPlayerComponent unit (tools/tu_map.py, unit 1400): the update. Turns the owner's look-at control
 // toward the player, or back toward the owner after a delay while the player is gone or cloaked, and aims it at
-// the bone the component names (a default one when it names none). Names and layouts are placeholders.
+// the bone the component names (a default one when it names none).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "base/math/CVector.h"
 #include "base/reflection/UnkClassGetters.h"

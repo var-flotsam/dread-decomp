@@ -1,5 +1,6 @@
 // CBossAIComponent unit: tints the boss's colour slots by the given value (their stored colours when it
-// is about zero), over `time` when that is positive. Names and layouts are placeholders.
+// is about zero), over `time` when that is positive.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkAtExit.h"
 #include "base/global/CStrId.h"
 #include "base/math/CVector4D.h"

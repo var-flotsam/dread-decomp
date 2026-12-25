@@ -1,5 +1,6 @@
 // CIngameMenu (unit 1681): fills the menu's state table (0x380) with the three member functions
-// of each of its ten states, in state order. Names and layouts are placeholders.
+// of each of its ten states, in state order.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "types.h"
 

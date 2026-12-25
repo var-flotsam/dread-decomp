@@ -1,6 +1,6 @@
 // Unit 1728 (timeline motion): the time key at an index, growing the keys up to it with default keys
-// (a frame lasting 30) when it is past the end: CRntVector::GrowAt written out. Names and layouts are
-// placeholders.
+// (a frame lasting 30) when it is past the end: CRntVector::GrowAt written out.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "types.h"
 

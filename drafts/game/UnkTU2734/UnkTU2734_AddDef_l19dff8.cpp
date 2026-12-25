@@ -1,6 +1,7 @@
 // Unit 2734 (tools/tu_map.py; the sub-area GUI cache): adds an actor definition to the cache unless its key is
 // there already: a node with as many pooled actor slots as the definition asks for, then (with `recurse`) the
-// definitions its children name. Names and layouts are placeholders.
+// definitions its children name.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "UnkLeftoverReg.h"
 #include "base/core/CAsset.h"
 #include "base/UnkDestructors.h"

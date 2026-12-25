@@ -1,7 +1,7 @@
 // CScorpiusAIComponent's unit (tools/tu_map.py): sends the owner's (+0x30) animation (+0x220) the id
 // `id` with the values `a` and `b` (b -1 for the default descriptor), then the same under the id's
-// name followed by "_taillayer" when the animation has that one, else again under the id. Names and
-// layouts are placeholders.
+// name followed by "_taillayer" when the animation has that one, else again under the id.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../game_s2/UnkSpitSend.h"
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"

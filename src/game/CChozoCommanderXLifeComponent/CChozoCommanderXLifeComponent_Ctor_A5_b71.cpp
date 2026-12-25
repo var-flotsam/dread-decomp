@@ -3,7 +3,8 @@
 // object at +0x248 (vtable g_unk_7101a22d48), the member at +0x278 (fn_71008bfca4) and two callback lists
 // (base vtable g_unk_7101a20998, then g_unk_7101a33fa0) at +0x2b0 and +0x2f0, then makes the post-construction
 // virtual call (slot 3). Defined under the `void()` symbol src/reflection/CChozoCommanderXLifeComponent.cpp
-// declares. Names and layouts are placeholders.
+// declares.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "game/CAbilityGhostAura.h"
 #include "game/CCentralUnitAIComponent.h"

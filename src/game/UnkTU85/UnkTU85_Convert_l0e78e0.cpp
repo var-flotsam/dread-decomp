@@ -1,6 +1,6 @@
 // Unit 85: gets a reflected field's value (through its accessor, or straight from the object at
 // a byte offset) and converts it into the destination typed reference.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 
 #include <new>
 

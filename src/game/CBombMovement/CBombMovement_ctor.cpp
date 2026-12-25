@@ -1,6 +1,7 @@
 // CBombMovement's constructor: the projectile movement's base constructor (fn_7100ac7224, as in
 // src/game/CProjectileMovement/fn_7100ac2c5c.cpp), the vtable, a file path id built from "" and
-// cleared fields. Names and the layout are placeholders.
+// cleared fields.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/global/CFilePathStrId.h"

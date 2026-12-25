@@ -2,7 +2,7 @@
 
 // CBehaviorTreeAIComponent: functions and globals of this translation unit that other files use (tools/tu_map.py unit 447,
 // 0x71003690cc-0x710036a4f0). One declaration per function: include this instead of declaring one.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 
 struct UnkStruct_710036974c;

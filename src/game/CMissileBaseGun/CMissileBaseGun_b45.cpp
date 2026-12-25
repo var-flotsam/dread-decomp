@@ -1,6 +1,7 @@
 // CMissileBaseGun's unit (tools/tu_map.py): the amount, as an integer, of the gun's ammo item
 // (+0x1880) in the player's inventory (fn_7100df55e4 of the game manager); 0 without an inventory
-// or with the empty id. Names are placeholders.
+// or with the empty id.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CInventoryComponent.h"
 #include "game/UnkGameBlackboard.h"
 #include "game/UnkGameManager.h"

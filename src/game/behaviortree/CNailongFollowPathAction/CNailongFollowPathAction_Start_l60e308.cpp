@@ -1,6 +1,7 @@
 // behaviortree::CNailongFollowPathAction's unit (tools/tu_map.py unit 935): the start. After the base start it
 // sends the actor's navigation a follow-path request (kind 4) for the Nailong AI's path, with the speeds and
-// distances of its char class for the alerted or the calm state. Names and layouts are placeholders.
+// distances of its char class for the alerted or the calm state.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "base/math/Vector3.h"
 #include "base/reflection/CClass.h"

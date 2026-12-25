@@ -1,6 +1,7 @@
 // msapi::res::CRenderRes's unit (tools/tu_map.py unit 238): resolves a key's pair, then asks the file
 // registry for the same path with ".bctex" replaced; the replaced pair is returned when the file is found,
-// the resolved one otherwise. Names and layouts are placeholders.
+// the resolved one otherwise.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkPooledStrId.h"
 #include "base/UnkRegistry.h"
 #include "base/UnkStrIdPathPair.h"

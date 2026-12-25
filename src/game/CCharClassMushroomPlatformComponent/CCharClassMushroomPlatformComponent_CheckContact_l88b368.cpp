@@ -1,6 +1,7 @@
 // CCharClassMushroomPlatformComponent's unit (tools/tu_map.py unit 1345): the platform's state check. With a
 // can-retract track playing, the track is sent a request and the machine goes to state 3; otherwise it goes to
-// state 2 when the player or the tracked collider touches the platform. Names and layouts are placeholders.
+// state 2 when the player or the tracked collider touches the platform.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../CSensorDoorComponent/UnkDoorStateMachine_b58.h"
 #include "base/global/CStrId.h"
 #include "base/global/timeline/TLayers.h"

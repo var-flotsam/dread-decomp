@@ -1,6 +1,7 @@
 // CAbilityGhostAura unit: casts a shape back along a direction through the collision tree and, on a hit
 // nearer than `*distance` (measured along the direction), shortens `*distance` to it, with allowances for
-// breakable tile groups and forced-movement areas. Names and layouts are placeholders.
+// breakable tile groups and forced-movement areas.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 
 #include "base/math/Matrix44.h"

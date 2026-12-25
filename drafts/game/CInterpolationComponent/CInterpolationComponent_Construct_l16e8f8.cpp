@@ -1,6 +1,7 @@
 // CInterpolationComponent: its constructor (fn_710116e8f8). The component base constructor, cleared
 // fields, a few ones and floats at +0x60..+0x78, the vtable, then the class-entry pass of
-// base::core::CBaseObject. Names and layouts are placeholders.
+// base::core::CBaseObject.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/core/CBaseObject.h"
 #include "game/CComponent.h"
 #include "types.h"

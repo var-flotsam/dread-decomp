@@ -1,5 +1,6 @@
 #pragma once
 
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 
 // Which base class a behaviour-tree node was built as: the word behaviortree::CBehavior keeps at +0x28 (its

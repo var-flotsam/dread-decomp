@@ -1,6 +1,7 @@
 // game::logic::collision::CColliderGroup: whether any child collider in the inline list at +0x124 (a u32
 // count followed directly by the pointers, at +0x128) answers true to its virtual at slot 0x68 for the
-// argument; the count is re-read after every call. Names and layouts are placeholders.
+// argument; the count is re-read after every call.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 
 struct UnkCollider_A6_b72 {

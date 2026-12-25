@@ -1,6 +1,7 @@
 // CRedenkiSwarmControllerComponent's unit: finds a route from the target to the swarm's goal and places the
 // swarm on it: a point `reach` (+100) along the route's first leg, else the target's own position; the
-// navigation probe (fn_7100652df0) decides. Names and layouts are placeholders.
+// navigation probe (fn_7100652df0) decides.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 #include "base/math/CVector.h"
 #include "base/math/Vector3.h"

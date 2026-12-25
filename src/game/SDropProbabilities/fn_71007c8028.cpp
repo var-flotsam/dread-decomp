@@ -1,6 +1,7 @@
 // SDropProbabilities (reflected/SDropProbabilities.h): its copy constructor (fn_71007c8028) and move
 // constructor (fn_71007c80d0), both implicit. The string id is copied or moved; the move leaves
 // the source empty.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "base/math/Vector3.h"
 #include "game/SDropProbabilities.h"

@@ -1,7 +1,7 @@
 // CGameManager's unit: loads the scenario of the pending request: builds the scenario object, reads the files the
 // request's mask asks for (script, collision, environment, navigation, field), places the player's sub-area,
-// tells the scripts, fades in and quiets the sound. It gives up between steps once the load is cancelled. Names
-// and layouts are placeholders.
+// tells the scripts, fades in and quiets the sound. It gives up between steps once the load is cancelled.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/file/CPackManagerDevice.h"
 #include "base/file/UnkFileDevice.h"
 #include "base/global/CFilePathStrId.h"

@@ -1,5 +1,6 @@
 // Unit 227: sets a light up from its entry in a source's list: its values, and a curve for each value that the
-// entry has keys for; then moves it to time 0. Names and layouts are placeholders.
+// entry has keys for; then moves it to time 0.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/global/CRntVector.h"

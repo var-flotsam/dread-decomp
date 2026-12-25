@@ -1,6 +1,7 @@
 // Unit 2677: schedules a call of the Lua function in argument 2 after the time in argument 1, with the values from
 // argument 4 on. The format string in argument 3 has one letter per value ('b', 'f', 'i' or 's'); the values go
-// into a new property bag under the names "Param1", "Param2"... Names and layouts are placeholders.
+// into a new property bag under the names "Param1", "Param2"...
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <cstdio>
 #include <cstring>
 

@@ -1,7 +1,7 @@
 #pragma once
 
 // Unit 231 (msapi::res::CCameraAnimationResource): the relocation functions its files call in each other.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 
 // What moves a block: where the block is now is at +0x10.

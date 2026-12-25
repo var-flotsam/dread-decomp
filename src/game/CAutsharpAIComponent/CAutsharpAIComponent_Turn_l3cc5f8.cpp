@@ -1,5 +1,6 @@
 // CAutsharpAIComponent unit (unit 572): adjusts the movement output after the base routine: while turning it
-// stops the x motion against the facing and reports the turn's end. Names and layouts are placeholders.
+// stops the x motion against the facing and reports the turn's end.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/CVectorOps.h"
 #include "game/UnkTU2702.h"
 #include "types.h"

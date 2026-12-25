@@ -7,6 +7,7 @@
 // flag-set or vector type built from its name (destroyed at exit) and noted in the TU's registry
 // flags, and converter records registered with fn_71000a16c4. The TU data is laid out by the
 // compiler; the structs below only mirror it.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 
 #include <new>
 

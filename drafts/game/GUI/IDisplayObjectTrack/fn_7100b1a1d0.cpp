@@ -1,6 +1,6 @@
 // GUI::IDisplayObjectTrack: the string of a string track at a time: binary search for the last key at or
 // before the time, answered as a copy of that key's string (and, on a track that interpolates, the key after it).
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntString.h"
 #include "types.h"
 

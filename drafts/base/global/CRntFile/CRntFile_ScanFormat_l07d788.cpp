@@ -1,6 +1,7 @@
 // base::global::CRntFile, translation unit 56: the formatted read from the file's position (no
 // seek to the start, unlike CRntFile_ReadFormat). Each format character reads one value into the pointer
-// the next argument gives. Names and layouts are placeholders.
+// the next argument gives.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <stdarg.h>
 #include <string.h>
 

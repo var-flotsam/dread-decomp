@@ -1,6 +1,7 @@
 // GUI::CGlobalMapComposition's unit (tools/tu_map.py unit 1680): shows on the map what the world keeps for each
 // scenario: the current area, the teleporters that cannot be used yet, the item sphere nearest to a kept point and
-// the two item cubes. Names and layouts are placeholders.
+// the two item cubes.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 
 #include "base/global/CRntSmallDictionary.h"

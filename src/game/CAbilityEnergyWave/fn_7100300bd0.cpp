@@ -4,6 +4,7 @@
 // vector (0, 0, 0, 1.0). Returns the object, or null when it isn't live. With bit 0 of the argument
 // set, first calls fn_71011e49fc on the in-game menu's HUD object (fn_7100deac84,
 // game/UnkGameManager.h).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CFXComponent.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTimelineComponent.h"

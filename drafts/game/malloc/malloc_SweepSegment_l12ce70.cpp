@@ -1,6 +1,7 @@
 // Unit 110 (malloc): an aligned box moving by `step` against a segment. The box's outline swept along the
 // segment is walked edge by edge for the earliest crossing of the box centre's path; the contact point is then
-// placed on the segment. Names and layouts are placeholders.
+// placed on the segment.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <float.h>
 #include <math.h>
 

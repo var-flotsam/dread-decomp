@@ -1,6 +1,7 @@
 // CRedenkiSwarmControllerComponent's unit (tools/tu_map.py, unit 977): while the swarm is larger than its
 // limit (or its timer runs), drifts every group along and across the line between two points; otherwise
-// gathers the members that ask for it and switches state. Names and layouts are placeholders.
+// gathers the members that ask for it and switches state.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/CVector.h"
 #include "game/GetPositionPlusParentTranslationAndOffset.h"
 #include "game/UnkTU1159.h"

@@ -1,6 +1,7 @@
 // CSamusGroundMovementState::CParams' unit (tools/tu_map.py unit 1462): whether the ground state may step down
 // a ledge ahead: a capsule like the movement's own, swept along its direction, must be clear ahead and above
-// the drop and find ground below it. Names and layouts are placeholders.
+// the drop and find ground below it.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/CVector.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTU1501.h"

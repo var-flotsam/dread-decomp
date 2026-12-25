@@ -1,8 +1,7 @@
 // libc++ std::sort helpers instantiated for 0x30-byte entries, nearest first: by the squared
 // distance from the comparator's point to the entry's position with z taken as 0, compared
 // through the sign of the difference (as in fn_7100354e10.cpp). The comparator type has external
-// linkage, so std::__sort keeps __insertion_sort_3 out of line as the game's copy does. Names and
-// layouts are placeholders.
+// linkage, so std::__sort keeps __insertion_sort_3 out of line as the game's copy does.
 //
 // The position's x and z are union members: their access type is then char, so a copy reads them
 // again after each store as in the game.
@@ -10,6 +9,7 @@
 // The two insertion sorts are not exact: when the held entry is stored back, the original
 // addresses its middle words from the loop's base register, ours from the destination pointer.
 // Same behaviour.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <algorithm>
 #include "base/math/CVector.h"
 #include "types.h"

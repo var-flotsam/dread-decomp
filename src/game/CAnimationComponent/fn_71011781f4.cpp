@@ -1,6 +1,7 @@
 // Passes a flag (and true) to the object of the track whose name hash is `key` (fn_710070d874), if
 // there is such an entry with an object; the lookup is fn_7101177cac's
 // (src/game/CAnimationComponent/fn_710117af10.cpp).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkTU1134.h"
 #include "types.h"

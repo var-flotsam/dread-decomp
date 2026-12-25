@@ -1,5 +1,6 @@
 // The 64-bit string hash behind CStrId and CName: a table-driven, reflected CRC-64 with an
 // all-ones initial value and no final xor, unrolled by 8 and then by 4.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/UnkAtExit.h"

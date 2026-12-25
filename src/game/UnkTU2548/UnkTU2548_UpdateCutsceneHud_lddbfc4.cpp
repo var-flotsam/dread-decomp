@@ -1,6 +1,7 @@
 // Unit 2548 (tools/tu_map.py, no reliable name): the visor HUD's per-frame update while a cutscene plays. The
 // prologue shows a countdown and Adam's intro pages with their captions; the other cutscenes cue the music
-// channels by shot and set the screen's CRT effect. Names and layouts are placeholders.
+// channels by shot and set the screen's CRT effect.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <stdio.h>
 
 #include "base/global/CName.h"

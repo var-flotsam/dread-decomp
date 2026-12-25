@@ -2,7 +2,7 @@
 // base reset, every group and both of the billboard's entries are cleared and the owner leaves the scene's
 // list of billboard owners; then each group gets its slot and a random transition, and the members of the
 // first entry are dealt out to the groups, a random number to each, with a random effect and transition.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <stdlib.h>
 
 #include "base/global/CRntVector.h"

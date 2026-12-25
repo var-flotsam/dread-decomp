@@ -1,7 +1,7 @@
 // In the navigation query's unit (unit 357 of tools/tu_map.py; src/game/CAIComponent.cpp lays the
 // query out): sets the query's start point, cell and side (+0x70); the mode at +0x7c becomes 1 for
-// no side (0xff) and 2 with a cell, and is left as it was without either. Names and layouts are
-// placeholders.
+// no side (0xff) and 2 with a cell, and is left as it was without either.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/CVector.h"
 #include "types.h"
 

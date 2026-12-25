@@ -2,7 +2,8 @@
 // (base/UnkTimedCurve.h) that can run back and forth. Advances it by `dt` (backwards while the
 // direction flag at +0xd4 is clear) and keeps its value at +0xd0; returns whether the time has reached
 // the duration. When it bounces (+0xd5), mode 2 turns it round at either end and mode 1 at the end
-// only, stepping it back by what it overshot first. Names and layouts are placeholders.
+// only, stepping it back by what it overshot first.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkTimedCurve.h"
 #include "game/UnkTU2567.h"
 

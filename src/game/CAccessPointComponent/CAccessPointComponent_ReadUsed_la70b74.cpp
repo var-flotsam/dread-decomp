@@ -1,6 +1,7 @@
 // CAccessPointComponent unit: the doors linked to the access point are opened, or closed until its user's animation
 // ends (fn_7100a6e05c), when the name given is its user's; the reflected setter that reads the current entry's name
-// from the stream (fn_7100a70b74) and an event callback (fn_7100a73c74) use it. Names and layouts are placeholders.
+// from the stream (fn_7100a70b74) and an event callback (fn_7100a73c74) use it.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/CountedRef.h"
 #include "base/global/CRntDictionary.h"
 #include "base/global/CStrId.h"

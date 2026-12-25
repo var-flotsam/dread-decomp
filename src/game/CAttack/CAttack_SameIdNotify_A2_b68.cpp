@@ -1,7 +1,8 @@
 // CAttack's unit (unit 444 of tools/tu_map.py, the name from reflection): with a target object (+0x20), passes it
 // to fn_71003646b0 with `value`, replaced by the AI component's value (+0x1788) when the component's string id
 // (+0x1780) is set and names the same string (hash at +0x30 of the string data) as the target's id (+0x38).
-// Reading an id's hash bumps a counter in its string data (+0x44). Names and layouts are placeholders.
+// Reading an id's hash bumps a counter in its string data (+0x44).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "game/CCharClassAttack.h"
 #include "types.h"

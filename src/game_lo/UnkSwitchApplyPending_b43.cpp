@@ -1,8 +1,8 @@
 // The switch objects of units 116, 133 and 134 of tools/tu_map.py (game/UnkSwitchObject.h): clearing
 // the busy flag and applying the recorded state. State 0 switches on and state 1 off, as
 // UnkSwitchSet does; state 2 becomes the state matching the object's current flag; any other
-// state is left alone. Each unit's copy hands the flag through its own callee. Names are
-// placeholders.
+// state is left alone. Each unit's copy hands the flag through its own callee.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkCloneCalls.h"
 #include "game/UnkSwitchObject.h"
 #include "game/UnkTU275.h"

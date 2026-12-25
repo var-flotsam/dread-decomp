@@ -1,6 +1,7 @@
 // CCharClassSwarmControllerComponent's unit: the component's destructor. Empties its three id
 // lists, destroys its id pairs, strings and damage factors, releases its id and runs the base
-// destructor. Names and layouts are placeholders.
+// destructor.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"
 #include "game/CCharClassComponent.h"

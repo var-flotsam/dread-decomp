@@ -9,7 +9,7 @@
 //   ReadValue(self, type, dynamic_type)  0 on failure, 1 when read
 //   EndField(target, field), EndObject(target, cls)
 //   SkipValue(self, type)
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 
 #include "base/animation/CBlendSpaceResource.h"
 #include "base/global/CName.h"

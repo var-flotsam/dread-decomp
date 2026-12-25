@@ -1,5 +1,6 @@
 // tools/tu_map.py unit 259 (no class hint): a constructor (fn_71001d81f8) that sets the vtable
-// unk_7101a1e7a0, constructs four members and clears the tail. Names and layouts are placeholders.
+// unk_7101a1e7a0, constructs four members and clears the tail.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkTU152.h"
 #include "game/UnkTU153.h"
 #include "game/UnkTU158.h"

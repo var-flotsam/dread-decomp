@@ -1,6 +1,6 @@
 // CAreaFXComponent unit (tools/tu_map.py unit 1263): places the component's models at a list of
 // positions, each with the definition's rotation plus an offset and a random turn, and a random scale.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <stdlib.h>
 
 #include "base/global/CFilePathStrId.h"

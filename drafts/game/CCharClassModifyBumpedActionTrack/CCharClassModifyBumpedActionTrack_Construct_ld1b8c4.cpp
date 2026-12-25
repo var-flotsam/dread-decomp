@@ -1,5 +1,6 @@
 // CCharClassModifyBumpedActionTrack unit: the reflection's default constructor, four empty string ids
-// on the track root (the layout as game/UnkRootFourIds.h spells it). Names and layouts are placeholders.
+// on the track root (the layout as game/UnkRootFourIds.h spells it).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "game/UnkRootFourIds.h"

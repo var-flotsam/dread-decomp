@@ -1,5 +1,6 @@
 // Unit 2573: samples the followed object's position, derives its velocity over the time step and keeps the
-// largest velocity seen along the axis the tracker asks for. Names and layouts are placeholders.
+// largest velocity seen along the axis the tracker asks for.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 
 struct UnkTrackedPoint_lecd074 {

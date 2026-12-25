@@ -1,6 +1,6 @@
 // GUI::CTrackSet unit: fn_7100b879a0 returns the index of the name among three static string ids
-// (compared by key, counting each read of an id's text), or 0x7fffffff. Names and layouts are
-// placeholders.
+// (compared by key, counting each read of an id's text), or 0x7fffffff.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkStaticStrId.h"
 #include "base/global/CRntString.h"
 #include "types.h"

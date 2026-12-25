@@ -1,5 +1,6 @@
 // CCharClassMushroomPlatformComponent's unit (tools/tu_map.py unit 1345): whether the player is on the
-// platform, the timed update of its state machine and the destructor. Names and layouts are placeholders.
+// platform, the timed update of its state machine and the destructor.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkCloneHelpers.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/CAbilityGhostAura.h"

@@ -1,6 +1,6 @@
 // From unit 356: expands a search node, offering every link of its cell (first the extra links of the
-// state's table, then the mesh's own) to the open list when the link's test passes. Names and
-// layouts are placeholders.
+// state's table, then the mesh's own) to the open list when the link's test passes.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/InitNavQueryFromActor.h"
 #include "game/UnkTU356.h"
 #include "types.h"

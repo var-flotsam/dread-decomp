@@ -1,6 +1,6 @@
 // CGooshockerAIComponent unit (tools/tu_map.py): runs fn_710059e4f0(self, 1) once, clearing the
-// counter at +0x148e4 first and setting the started flag at +0x146db after. Names and layouts are
-// placeholders.
+// counter at +0x148e4 first and setting the started flag at +0x146db after.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CGooshockerAIComponent.h"
 #include "types.h"
 

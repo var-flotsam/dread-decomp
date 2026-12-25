@@ -2,7 +2,7 @@
 // g_unk_71726af468 (created on first use, allocated with flags 0x3f or 3): fn_7100639bc8, a
 // reflected function with no result, runs fn_710063cab8 on it and returns an empty value (kind 2,
 // by reference); fn_7100639274 runs the base step fn_71010ff2b8 and then fn_710063c670 on it.
-// Names are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "base/reflection/UnkReflValue.h"
 #include "game/UnkManager_71726af468.h"

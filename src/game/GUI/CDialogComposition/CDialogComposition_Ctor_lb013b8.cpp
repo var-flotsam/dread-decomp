@@ -1,6 +1,7 @@
 // GUI::CDialogComposition's unit (tools/tu_map.py unit 1665): the dialog's constructor, on the GUI display
 // object base: two callbacks bound to the dialog, an empty page id, three arrays, and two copies of the
-// default string id. Names and layouts are placeholders.
+// default string id.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "game/GUI/CDialogComposition.h"

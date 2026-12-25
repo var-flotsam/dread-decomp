@@ -1,6 +1,6 @@
 // CScenario unit: flushes the scenario's actor lists, then empties the bound-object maps of its three layers,
 // detaching each attached object from its map and removing it from the game manager.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <string.h>
 
 #include "base/global/CRntVector.h"

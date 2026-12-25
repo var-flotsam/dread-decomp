@@ -4,6 +4,7 @@
 // whose nodes are also linked in one list, the list reflection walks. Nodes come from the dictionary's
 // allocator; the buckets are a CRntVector of node pointers, indexed by the key's hash modulo their capacity.
 // Layout as base/UnkHashMap.h describes it.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 
 #include <new>
 

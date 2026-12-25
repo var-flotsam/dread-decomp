@@ -1,6 +1,7 @@
 // CMeleeComponent unit (tools/tu_map.py unit 1421): the tutorial's melee against the big fist boss. Records the
 // boss as what the melee met, plays the hit effect between the two and sends the boss its reaction, then points the
-// melee camera at the hit. Names and layouts are placeholders.
+// melee camera at the hit.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 
 #include "base/global/CFilePathStrId.h"

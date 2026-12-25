@@ -1,6 +1,6 @@
 // CChozoCommanderAIComponent's unit (665): on event 2 of one of the actors that the component's lazily resolved links
 // lead to, runs the reaction for that actor (fn_7100453eec or fn_710045457c), then tells the manager.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/CountedRef.h"
 #include "base/UnkDestructors.h"
 #include "game/CCentralUnitAIComponent.h"

@@ -1,6 +1,7 @@
 // Unit 112 (the tunables' registry): writes a list of tunable lines to a file, grouped: a commented
 // header for each new group between two separator lines, then for each line a comment with its name
-// and "<id> = <value>". Names and layouts are placeholders.
+// and "<id> = <value>".
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkNoArg.h"
 #include "base/global/CRntFile.h"
 #include "base/global/CRntString.h"

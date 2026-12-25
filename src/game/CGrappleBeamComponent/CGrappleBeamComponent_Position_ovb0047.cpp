@@ -1,7 +1,8 @@
 // CGrappleBeamComponent unit (tools/tu_map.py, unit 1277): moves the owner (+0x30) to the hit's position (the
 // translation column of the transform of +0x18 of the object at +0x530), or to the point the grappled owner's
 // component at +0x228 gives for the key of the id table's string id at +0xd58 (fn_710117364c), and marks its
-// transform dirty (+0x3b0). Names and layouts are placeholders.
+// transform dirty (+0x3b0).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CModelUpdaterComponent.h"
 #include "game/UnkGameManagerIdTable.h"
 #include "game/UnkGrappleVec3_ovb0047.h"

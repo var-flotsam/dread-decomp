@@ -1,6 +1,7 @@
 // GUI::CButton (unit 2745 of tools/tu_map.py, the name from reflection): small checks on the
 // button's string ids at +0x230 and +0x238. While an id is set, they defer to fn_71011bf744 with
-// the id's index (0 or 1); otherwise they do nothing. Names and layouts are placeholders.
+// the id's index (0 or 1); otherwise they do nothing.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "game/GUI/CButton.h"
 #include "types.h"

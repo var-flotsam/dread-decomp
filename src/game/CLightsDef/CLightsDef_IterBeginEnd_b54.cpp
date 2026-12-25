@@ -1,7 +1,8 @@
 // CLightsDef's unit (tools/tu_map.py unit 2529): Begin and End (slots 0x160 and 0x168) of a reflected
 // array of 0x60-byte entries holding two string ids (+0x8, +0x10), the shape of animtree::CAnimTreeDef's
 // (src/game/animtree/CAnimTreeDef/CAnimTreeDef_IterBeginEnd_b49.cpp). The iterator's constructor and
-// assignment re-point its cached value through fn_7100d9fce8, kept out of line. Names are placeholders.
+// assignment re-point its cached value through fn_7100d9fce8, kept out of line.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkCollectionIter.h"
 #include "base/UnkDestructors.h"
 #include "types.h"

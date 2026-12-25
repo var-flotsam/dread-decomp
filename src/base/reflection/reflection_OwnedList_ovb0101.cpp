@@ -1,6 +1,6 @@
 // The base::reflection unit 1717 (tools/tu_map.py): the destructor of a named list of owned objects
 // (deleted through their vtable, slot 2), as the reflected owned-pointer collections hold them.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "types.h"

@@ -1,7 +1,7 @@
 // UnkTU794 (unit 794): an EMMI charges its freezing wave: once the wait is over it raises the charge and its sound,
 // follows the point it aims at, and fires (fn_7100501398) when the charge is full, the target is near enough, no
-// earlier wave flies at the player, the screen has no fade, and no water pool lies in the way. Names and layouts are
-// placeholders.
+// earlier wave flies at the player, the screen has no fade, and no water pool lies in the way.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CStrId.h"
 #include "base/global/timeline/TLayers.h"

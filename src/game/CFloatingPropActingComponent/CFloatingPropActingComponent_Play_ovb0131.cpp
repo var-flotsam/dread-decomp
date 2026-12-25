@@ -1,6 +1,7 @@
 // CFloatingPropActingComponent's unit (tools/tu_map.py unit 1253): plays the animation 0xebbf0dc6e95286de
 // on the object at +0x40 (its +0x10) through fn_7101176ea8 with key 0x459ee01c881801a, a random start
-// (a fraction in [0, 1]) and the all-flags mask, then sets the flag at +0x9c. Names and layouts are placeholders.
+// (a fraction in [0, 1]) and the all-flags mask, then sets the flag at +0x9c.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../game_s2/UnkSpitSend.h"
 #include "game/ActionInsertRequest.h"
 #include "game/CAnimationComponent.h"

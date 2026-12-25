@@ -5,7 +5,7 @@
 // fn_7100991e30 (src/game/CSamusFloorSlideMovementState/CParams/CParams_Slide_ovb0004.cpp) does.
 // fn_710042c9e0: whether the target (fn_7100d7c990) is on the side the owner faces, its position led
 // by its velocity or, while the player's ability is in states 3 to 6, offset by its reach.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/Matrix44.h"
 #include "game/CAbilityGhostAura.h"
 #include "game/CAnimationComponent.h"

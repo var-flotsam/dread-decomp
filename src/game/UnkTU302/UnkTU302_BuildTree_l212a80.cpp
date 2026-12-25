@@ -1,6 +1,7 @@
 // Unit 302: builds one subtree of a box tree in depth-first order. The node takes in the boxes of a range; a
 // range of one becomes a leaf, a longer one is split at the mean of its centres along the axis they vary most on
-// (as Bullet's quantised tree does) and both halves are built after the node. Names and layouts are placeholders.
+// (as Bullet's quantised tree does) and both halves are built after the node.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkNoArg.h"
 #include "base/global/CRntVector.h"
 #include "base/math/Vector3.h"

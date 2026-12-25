@@ -1,6 +1,7 @@
 // CQuetzoaAIComponent's unit: chooses the point of the path to attack the target from and keeps it at +0x14af4:
 // one at attack range on the near side of the target, the point kept before, one on the far side, or the nearest to
-// where the owner is. Clears it when none will do. Names and layouts are placeholders.
+// where the owner is. Clears it when none will do.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 
 #include "base/global/CRntVector.h"

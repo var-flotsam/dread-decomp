@@ -1,5 +1,6 @@
 // Switches the object's current source: unregisters its listener from every entry of the old source,
 // registers it with every entry of the new one (skipping entries that already have it), then refreshes.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CNavMeshItemComponent.h"
 #include "game/CNavMeshItemStage.h"
 #include "game/UnkAllocator.h"

@@ -1,6 +1,6 @@
 // CHearingSensor unit (unit 2580 of tools/tu_map.py): refills the sensor's holders (+0x20) with the
 // sound sources of a list that the sensor's position (+0x8) lies within the radius of.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/global/CRntVector.h"

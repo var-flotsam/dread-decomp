@@ -1,4 +1,5 @@
 // Finds the item with a given id and forwards it to a handler; false if absent.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 
 struct UnkItem_71001fd8a0 {

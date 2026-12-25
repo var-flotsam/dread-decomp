@@ -1,7 +1,7 @@
 // CSamusGunComponent unit (tools/tu_map.py, the name from reflection): when there is a current gun
 // (fn_710083cd4c), a pending gun name (+0x168, not the empty string), the timer at +0x17c below 0.01
 // and the gun accepts (virtual slot 0x140), switches to the pending gun (fn_710083f32c).
-// Names are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "game/CGunComponent.h"
 #include "types.h"

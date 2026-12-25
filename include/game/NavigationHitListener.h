@@ -5,6 +5,7 @@
 // table of its own (the original's object at 0x7101a6b780). CAINavigationComponent_RelinkOwnerListeners takes that
 // component's weak handle (fn_71006f5630) and adds the registration to its list (fn_7101137c7c); fn_7101137c84 takes
 // it off.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 
 struct WeakHandle;

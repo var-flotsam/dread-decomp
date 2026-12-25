@@ -1,6 +1,6 @@
 // Unit 356: opens the search nodes a node's cell links to, from the precomputed cell links or from
 // the dynamic smart link rules. Returns 1 when every node opened was a new one (3), 0 otherwise.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/core/CAsset.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CRntVector.h"

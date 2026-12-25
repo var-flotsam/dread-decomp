@@ -2,6 +2,7 @@
 // and allocation flags 0xf: fn_710025d844 and fn_71000e20d0 value-initialise one in place, so the
 // object is zero-filled before the member initialisers run (the second zero store at 0x10 and the
 // one at 0x20 in the original).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 
 #include <new>
 

@@ -1,6 +1,7 @@
 // Whether a keyed array (at +0x50) of 0x20-byte values holds the id at +0x30 of one of its key
 // objects: fn_7101152b24's lookup (src/game/CFXComponent/fn_7101152b24.cpp) inlined and tested
-// against null. CFXComponent's unit. Names and layouts are placeholders.
+// against null. CFXComponent's unit.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 
 struct UnkFXHasValue_0x20 {

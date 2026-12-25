@@ -1,5 +1,6 @@
 // CChozoWarriorXLandAttack's unit: the landing's shockwaves. A shock wave description is filled from the
-// landing's tunables, spawned toward each side, and both waves are handed to the AI. Names and layouts are placeholders.
+// landing's tunables, spawned toward each side, and both waves are handed to the AI.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"

@@ -1,6 +1,7 @@
 // Unit 1454 (tools/tu_map.py): the grapple swing's step. Takes a newly requested value (fn_7100985774), else sends
 // the owner's animation component the swing action that fits the swing's mode, the rope and the action now playing,
-// then advances the swing and pulls the rope while the first mode runs. Names and layouts are placeholders.
+// then advances the swing and pulls the rope while the first mode runs.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "game/CSamusGrappleMovementState.h"

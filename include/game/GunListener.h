@@ -7,6 +7,7 @@
 // (fn_7100324e14) takes it off that list (fn_710083b0bc) while the component is alive and drops the handle's count. The
 // component calls the callback with an event about its shots (fn_710083e33c with 1) and drops a listener whose callback
 // answers with bit 0 clear.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 
 struct WeakHandle;

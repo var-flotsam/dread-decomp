@@ -1,6 +1,7 @@
 // Unit 259 (tools/tu_map.py): two parallel arrays (0x10-byte records that start with a counted
 // resource reference, and a string id per record) sharing a count, a capacity and allocation flags.
-// Grows both to a new capacity. Names and layouts are placeholders.
+// Grows both to a new capacity.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/core/CAsset.h"

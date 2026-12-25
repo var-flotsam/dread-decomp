@@ -1,5 +1,6 @@
 // CEnemyMovement unit: turns a step's speed into the desired view direction and, during melee limit
-// tracks, holds its x motion to what the enemy's melee pushes. Names and layouts are placeholders.
+// tracks, holds its x motion to what the enemy's melee pushes.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/CVectorOps.h"
 #include "base/math/IsNear.h"
 #include "base/reflection/UnkClassGetters.h"

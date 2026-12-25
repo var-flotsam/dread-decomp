@@ -1,6 +1,7 @@
 // CShakernautAIComponent unit (tools/tu_map.py): once per turn, when the animation that plays may still turn the
 // Shakernaut and its motion ends near the end of the path it stands at, turns the movement round and sends the
-// navigation to the path's other end. Names and layouts are placeholders.
+// navigation to the path's other end.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/global/CStrId.h"

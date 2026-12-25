@@ -2,7 +2,7 @@
 
 // UnkTU290: functions of this translation unit that other files call (tools/tu_map.py unit 290,
 // 0x710020c38c-0x710020d0dc). One declaration per function: include this instead of declaring one.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 
 struct UnkToggle;

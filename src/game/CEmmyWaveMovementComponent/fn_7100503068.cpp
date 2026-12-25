@@ -1,4 +1,5 @@
 // Forwards to fn_7100ac4ec0 (after setting +0x5d8) when the argument is the object behind +0x30 and +0x5e4 is clear.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CProjectileMovement.h"
 #include "game/UnkActor.h"
 #include "types.h"

@@ -1,5 +1,6 @@
 // CSluggerSpitAttack unit: the point the spit aims at, the AI component's aim point when it has one,
-// else near the target. Names and layouts are placeholders.
+// else near the target.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/UnkZeroVector3.h"
 #include "game/UnkActor.h"
 #include "game/UnkTU1501.h"

@@ -1,6 +1,7 @@
 // Unit 2594 (tools/tu_map.py): starts the eight-state machine of a context. Stamps the start time, hands every
 // state its inputs, registers the states with the machine (on its first start), lets each state initialise,
-// then requests state 5 (last state 8, "none" 9). Names and layouts are placeholders.
+// then requests state 5 (last state 8, "none" 9).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkCountedArray.h"
 #include "base/UnkNoArg.h"
 #include "game/UnkTU0.h"

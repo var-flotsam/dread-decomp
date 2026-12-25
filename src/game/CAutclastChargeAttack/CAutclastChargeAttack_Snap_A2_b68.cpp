@@ -1,6 +1,7 @@
 // CAutclastChargeAttack's unit (tools/tu_map.py, the name from reflection): snaps one coordinate of a position to a
 // grid of 100 offset by 50 away from zero. With a mostly horizontal direction (|x| > 0.95) it snaps y, with a
-// mostly vertical one it snaps x. Names are placeholders.
+// mostly vertical one it snaps x.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 
 static inline f32 UnkFabs_A2_b68(f32 v) {

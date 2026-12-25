@@ -1,7 +1,7 @@
 // UnkTU2747 (GUI::CDisplayObject's unit): looks a resource up by its name, lower-cased, and unless the flag
 // at +0x10 is set or the name is the current one, takes the name and the flag, points the object's
-// instance at the resource (creating it on first use) and refreshes the object. Names and layouts are
-// placeholders.
+// instance at the resource (creating it on first use) and refreshes the object.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <string.h>
 
 #include "base/global/CRntString.h"

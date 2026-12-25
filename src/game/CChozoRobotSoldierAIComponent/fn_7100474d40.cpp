@@ -1,7 +1,7 @@
 // CChozoRobotSoldierAIComponent's unit (tools/tu_map.py): the base answer (fn_710110a6bc); when it is 1
 // and the actor the owner acts against is busy (+0x208, fn_71009e12d0) and the manager's node set does
 // not take the owner (fn_7100475aac), 2 when the owner is the manager's attacking actor (+0x2a0), else 1.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../CChozoRobotSoldierDashSlashAttack/UnkRobotSoldierAttack_b49.h"
 #include "game/UnkActor.h"
 #include "game/UnkTU1501.h"

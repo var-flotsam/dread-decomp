@@ -1,6 +1,7 @@
 // Destructors of a string id followed by a vector of string ids (freed through its allocator),
 // at offset `Offset` of the object: the ids in the vector are released and the vector freed,
 // then the leading id is released (fn_7100b5a8f0 and its copies).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkDestructors.h"
 #include "base/global/CRntVector.h"
 #include "types.h"

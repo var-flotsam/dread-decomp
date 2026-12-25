@@ -1,7 +1,8 @@
 // CCharClassLiquidPoolComponent's unit (tools/tu_map.py unit 1394): the player touches the pool (after the base
 // trigger's handler, fn_7100a45f04). The player info's two flag lists are told whether the player is in morph
 // ball or the pool answers to two ids, and the surface ripple is placed at the player's x by how deep the
-// player stands (under 100: mode 2, under 300: mode 3). Names and layouts are placeholders.
+// player stands (under 100: mode 2, under 300: mode 3).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "base/reflection/CClass.h"
 #include "base/reflection/UnkClassGetters.h"

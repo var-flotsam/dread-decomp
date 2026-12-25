@@ -2,7 +2,8 @@
 // the two words at +0x30 to 1; with an owner (+0x8), hooks the callback fn_71003eb3cc (link at +0x38,
 // handle at +0x50) up to the object it tracks (+0x220), as
 // src/game/CChozoWarriorXGlaiveSpinAttack/UnkAttackTrackLink_b54.cpp, and gives its AI (+0x240) value 1
-// (fn_710111094c); always resets the pair at +0x58 to -1. Names and layouts are placeholders.
+// (fn_710111094c); always resets the pair at +0x58 to -1.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/reflection/CClass.h"
 #include "game/CAbilityGhostAura.h"
 #include "game/CAnimationComponent.h"

@@ -1,6 +1,7 @@
 // CCaterzillaAIComponent's unit: starts the component's state block (+0x146d0): resets it, registers the owner,
 // takes its spawn point's flags, sets up the animation and, without a spawn point, starts the first action and
-// measures how far its motion goes. Names and layouts are placeholders.
+// measures how far its motion goes.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "base/global/timeline/TLayers.h"
 #include "base/reflection/UnkClassGetters.h"

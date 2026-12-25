@@ -1,8 +1,8 @@
 // GUI::CMapMenuController's unit (tools/tu_map.py, the name from reflection): whether the game
 // manager's blackboard knows the id at +0x0: fn_71010474f4 in the section g_unk_71727cc990 under the
 // sub-id of that id within a named definition (built on first use), as
-// src/game/CMinimapManager/CMinimapManager_ReadFlag_b43.cpp reads its flag. Names and layouts are
-// placeholders.
+// src/game/CMinimapManager/CMinimapManager_ReadFlag_b43.cpp reads its flag.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "game/CBlackboard.h"
 #include "game/UnkGameBlackboard.h"

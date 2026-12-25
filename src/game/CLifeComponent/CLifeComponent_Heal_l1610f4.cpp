@@ -1,5 +1,6 @@
 // CLifeComponent unit: when the owner is the player, shows the heal on the HUD and the reserve tank;
-// then asks the life object to apply the amount. Names and layouts are placeholders.
+// then asks the life object to apply the amount.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CReserveTankInfo.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTU2553.h"

@@ -1,6 +1,6 @@
 // CChozoCommanderPowerPulseAttack unit: whether the attack can start. The commander list must be
-// empty and the target ahead of the owner, or the owner's movement must allow it. Names and layouts
-// are placeholders.
+// empty and the target ahead of the owner, or the owner's movement must allow it.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/CVectorOps.h"
 #include "base/math/Matrix44.h"
 #include "game/CChozoCommanderGroundAttack.h"

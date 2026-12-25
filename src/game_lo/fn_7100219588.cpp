@@ -1,5 +1,6 @@
 // Projects a position to screen coordinates through the view selected by (a, b) and reports
 // whether it lands inside the scaled screen area.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/tunable/CTunable.h"
 #include "game/UnkRenderManager.h"
 #include "game/UnkTU259.h"

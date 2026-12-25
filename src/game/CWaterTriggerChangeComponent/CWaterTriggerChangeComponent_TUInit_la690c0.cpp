@@ -1,7 +1,7 @@
 // CWaterTriggerChangeComponent's static initialiser (tools/tu_map.py unit 1579): the unit header, the
 // unset origin and target heights, the component's id, its eight properties (the origin's and the
 // target's initial height and offset and their two corner indices) and the class's registration.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "game/CWaterTriggerChangeComponent.h"

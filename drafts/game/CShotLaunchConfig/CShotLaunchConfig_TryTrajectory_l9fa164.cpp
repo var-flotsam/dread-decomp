@@ -1,7 +1,8 @@
 // CShotLaunchConfig's unit: follows the trajectory of a shot in time steps, testing each step against the
 // collision tree, either as a line or, with `checks_radius`, as two strips beside it. Tells whether the shot lands:
 // it reaches the target, or hits something while it falls fast enough (the player, with `must_hit_player`).
-// `hit` gets what the trajectory ends at. Names and layouts are placeholders.
+// `hit` gets what the trajectory ends at.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 
 #include "base/math/CVector.h"

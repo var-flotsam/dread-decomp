@@ -2,7 +2,8 @@
 // for the shinespark-impact tweak track to end, or counts the guard timer down, runs the grab (sending its
 // start, timing it out and passing the target's grapple-track progress on as "Factor"), faces the owner,
 // and turns to a target behind it; then counts the second timer down (setting a timeline id when it runs
-// out) and runs the base update. Names and layouts are placeholders.
+// out) and runs the base update.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 
 #include "../../game_s2/UnkSpitSend.h"

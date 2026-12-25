@@ -1,7 +1,7 @@
 // CEmmyAIComponent's unit (tools/tu_map.py unit 811): starts a path search. Clears the open and closed
 // lists and the node pool, copies the request, seeds the pool with the origin and the target node, pushes
-// the target onto the open heap and records the direction from origin to target. Names and layouts are
-// placeholders.
+// the target onto the open heap and records the direction from origin to target.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <algorithm>
 #include <cfloat>
 #include <math.h>

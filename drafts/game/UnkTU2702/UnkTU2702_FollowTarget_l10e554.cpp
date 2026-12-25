@@ -1,5 +1,6 @@
 // Unit 2702: keeps the component's point on the owner (or on a named shape of it) and, while following,
-// moves the owner towards its target, blending from the remembered point. Names and layouts are placeholders.
+// moves the owner towards its target, blending from the remembered point.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkMatrix44Words.h"
 #include "base/global/CStrId.h"
 #include "base/math/Matrix44.h"

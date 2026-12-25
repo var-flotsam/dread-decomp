@@ -1,6 +1,7 @@
 // Unit 2557 (tools/tu_map.py): opens the loading screen. It silences the rumble and the music, picks the loading
 // scene's channel for the kind of trip and the best suit the player holds, puts the background up in the mode
-// flagged at +0xb8, fades in and starts the trip's music. Names and layouts are placeholders.
+// flagged at +0xb8, fades in and starts the trip's music.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkDefaultAllocator.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CRntString.h"

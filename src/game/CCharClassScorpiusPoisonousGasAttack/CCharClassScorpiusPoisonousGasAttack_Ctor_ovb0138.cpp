@@ -2,8 +2,8 @@
 // members CCharClassScorpiusAIComponent's constructor builds (its +0xb08, fn_7100690498 in
 // src/game/CCharClassScorpiusAIComponent/CCharClassScorpiusAIComponent_b40.cpp): the base attack's
 // constructor (fn_710067dfdc), the vtable, two empty string ids at +0xf8 and +0x100 (creating the pool
-// first when there is none), then the attack's name, "PoisonousGas", at +0xc8. Names and layouts are
-// placeholders.
+// first when there is none), then the attack's name, "PoisonousGas", at +0xc8.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "game/CCharClassScorpiusPoisonousGasAttack.h"
 #include "types.h"

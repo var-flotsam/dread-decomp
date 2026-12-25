@@ -1,5 +1,6 @@
 // Static initialiser of the unit of animtree::CAnimTreeRes: the header ids, three function-holding
 // statics, the class registration and a resource type registered under "animtree".
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../../game_s7/UnkStaticInitS7.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "game/UnkFnObj.h"

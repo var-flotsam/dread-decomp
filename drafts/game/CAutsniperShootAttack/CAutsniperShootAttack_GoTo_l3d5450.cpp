@@ -1,6 +1,6 @@
 // CAutsniperShootAttack's unit: sends the owner to a point while it walks its path. When asked to, the point first
 // becomes one of the AI's two limits, the other one when the owner already stands at that one.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/math/Vector3.h"

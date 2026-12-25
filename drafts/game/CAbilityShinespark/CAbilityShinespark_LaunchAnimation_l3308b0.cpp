@@ -1,6 +1,7 @@
 // CAbilityShinespark's unit (tools/tu_map.py unit 433): sends the owner actor's animation component the
 // shinespark launch animation, chosen by the launch angle in its property bag unless one is already set (+0x438),
-// then makes the link at +0x3d8 listen to the component. Names and layouts are placeholders.
+// then makes the link at +0x3d8 listen to the component.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <algorithm>
 
 #include "../../../src/game_s7/UnkIter.h"

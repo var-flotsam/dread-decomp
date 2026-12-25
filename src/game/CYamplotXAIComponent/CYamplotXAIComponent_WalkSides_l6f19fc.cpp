@@ -1,6 +1,6 @@
 // CYamplotXAIComponent's unit: walks the navigation mesh's sides from a point, one way or the other, and spends
 // `distance` on them; true when it ran out, false where the ground turns away from the movement's up.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 
 #include "base/math/CVector.h"

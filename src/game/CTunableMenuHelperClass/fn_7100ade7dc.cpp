@@ -1,5 +1,6 @@
 // Constructor of a pair of empty string ids (each creating the string pool if there is none).
 // Two identical copies.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/global/CStrId.h"

@@ -1,6 +1,6 @@
 // Unit 2579 (tools/tu_map.py): the sensor owner's destructor body (fn_7100f02e50): its string-id dictionary
 // is cleared and its buckets freed, then the array of shared objects and the sensor array are freed.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntDictionary.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"

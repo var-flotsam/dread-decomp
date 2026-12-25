@@ -1,5 +1,6 @@
 // base::file::CFileCacheDevice unit: clears the file cache's chained hash set: first every entry's owned
-// value is destroyed, then the nodes are freed and the buckets emptied. Names and layouts are placeholders.
+// value is destroyed, then the nodes are freed and the buckets emptied.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkHashMap.h"
 #include "base/file/CFileCacheDevice.h"
 #include "base/global/ChainedHashSet.h"

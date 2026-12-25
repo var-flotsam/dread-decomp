@@ -2,6 +2,7 @@
 // node's link (at 8) and re-point the cached value at the new node, or reset it at the end
 // (fn_710023644c, fn_71002367c8). fn_7100236938 is a relative. Called only through their
 // collection function tables.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 
 #include "base/UnkCollectionIter.h"
 #include "types.h"

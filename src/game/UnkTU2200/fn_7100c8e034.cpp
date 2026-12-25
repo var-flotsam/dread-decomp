@@ -1,6 +1,7 @@
 // Unit 2200 (CCutSceneDef neighbourhood): fn_7100c8e034 is the move assignment of a 0xa0-byte
 // cut-scene entry: each string id is released and takes the other's, and both tables take over the
-// other's arrays. Names and layouts are placeholders.
+// other's arrays.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkDestructors.h"
 #include "base/UnkKeyedStrIds.h"
 #include "base/global/CRntVector.h"

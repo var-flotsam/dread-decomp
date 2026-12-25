@@ -1,5 +1,6 @@
 // Unit 2666: stores two name lists in the profile blackboard: all but the last name of a global
-// list, and the six ending reward names. Names and layouts are placeholders.
+// list, and the six ending reward names.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/CCollectionType.h"

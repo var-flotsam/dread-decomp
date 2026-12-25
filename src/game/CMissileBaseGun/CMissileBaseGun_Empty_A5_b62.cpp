@@ -3,7 +3,7 @@
 // +0x2a8 is flagged (+0x194) and the object's value at +0x3d8 is below 1, the owner's timeline gets a
 // key with the all-flags mask; then, when the gun's amount (virtual slot 0x1e0) is used up, the menu's
 // HUD gets "OnMissileEmptyPulse" (virtual slot 0x1e8) and the owner another key (fn_7100d7c828).
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../game_s2/UnkSpitSend.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTU2553.h"

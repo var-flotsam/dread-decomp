@@ -2,6 +2,7 @@
 // (base/core/AssetPathTable.h): the AssetID its type's record gives the file path without a search
 // (the record's path_overrides), or the empty AssetID when the table has no record for the type or
 // the record no entry for the path.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 
 #include "base/core/AssetID.h"
 #include "base/core/AssetPathTable.h"

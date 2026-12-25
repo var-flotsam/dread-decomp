@@ -1,5 +1,6 @@
 // CObsydomithonAIComponent's unit: the id for the side of the owner (+0x30) that `other` is on, by the sign
-// of the owner's offset from it along the owner's forward axis. Names and layouts are placeholders.
+// of the owner's offset from it along the owner's forward axis.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "base/math/Matrix44.h"
 #include "base/math/Vector3.h"

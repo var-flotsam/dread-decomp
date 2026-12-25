@@ -1,6 +1,7 @@
 // CScenario unit: empties the scenario's actor lists at +0x2a0 and +0x310, telling each actor that is not
 // disabled, not placed in one of the three layers and not an enabled, visible CActorDef (vtable +0xe0).
-// The first list's actors are also unregistered first. Names and layouts are placeholders.
+// The first list's actors are also unregistered first.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkSList.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"

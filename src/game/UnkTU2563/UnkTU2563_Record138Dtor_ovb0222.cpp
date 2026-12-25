@@ -1,7 +1,8 @@
 // CMinimapData's unit (tools/tu_map.py unit 2563, no reliable name): the destructor of the 0x138-byte area
 // record (src/game/CMinimapData/CMinimapData_Record138EraseAt_A6_b76.cpp): the paths' arrays are freed in
 // reverse, then the item (its base vtable set, its array of virtual elements destroyed and freed), then the
-// string id. Names and layouts are placeholders.
+// string id.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkFreedVectorPair.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"

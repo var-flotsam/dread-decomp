@@ -1,7 +1,7 @@
 // CSamusAirMovementState unit (tools/tu_map.py): for an event of kind 1 whose object's (+0x8) part at +0x10
 // has a zero +0x14, sends the owner's (+0x30) sub-object at +0x220 the key of the id table's
-// (fn_7100031894) string id at +0xfd0 with mode 0 (UnkSpitSend, src/game_s2/UnkSpitSend.h). Names are
-// placeholders.
+// (fn_7100031894) string id at +0xfd0 with mode 0 (UnkSpitSend, src/game_s2/UnkSpitSend.h).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../game_s2/UnkSpitSend.h"
 #include "game/UnkGameManagerIdTable.h"
 #include "types.h"

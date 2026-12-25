@@ -1,6 +1,7 @@
 // Unit 1493 (CPickableItemComponent): the component's constructor: the base component's, then empty
 // string ids and strings, a small dictionary, a string-id list, a property member, a callback bound to
-// the component and six arrays. Names and layouts are placeholders.
+// the component and six arrays.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/global/CRntSmallDictionary.h"

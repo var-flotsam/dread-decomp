@@ -1,6 +1,7 @@
 // CSamusMagnetGloveMovementState::CParams unit (tools/tu_map.py unit 1466): what happens when she moves on along a
 // segment of a magnet wall. Moving away from where she is pushed she turns round; otherwise she goes on to the
-// neighbouring surface, or runs off the end when nothing is there. Names and layouts are placeholders.
+// neighbouring surface, or runs off the end when nothing is there.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 
 #include "base/math/CVector.h"

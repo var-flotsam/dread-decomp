@@ -1,6 +1,7 @@
 // Unit 2550: per-frame update of the object that dims a render value: it starts when the sub-area, the value or
 // the player's position changes, blends between its two levels with a timer, and hands the scaled result to the
-// render manager. Names and layouts are placeholders.
+// render manager.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 
 #include "base/global/CRntVector.h"

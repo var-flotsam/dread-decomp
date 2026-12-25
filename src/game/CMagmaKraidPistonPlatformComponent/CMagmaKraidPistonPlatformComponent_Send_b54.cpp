@@ -1,6 +1,7 @@
 // CMagmaKraidPistonPlatformComponent's unit (tools/tu_map.py): sends the owner's (+0x30)
 // sub-object at +0x220 a fixed hash with mode 0, as UnkSpitSend (src/game_s2/UnkSpitSend.h) with no
-// null checks, then clears the word at +0x2b0. Names are placeholders.
+// null checks, then clears the word at +0x2b0.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../game_s2/UnkSpitSend.h"
 #include "types.h"
 

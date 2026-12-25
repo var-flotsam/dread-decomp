@@ -3,6 +3,7 @@
 // there and the factor at +0xc is at least 1 the value is multiplied by it; either way the offset at
 // +0x8 is then added. When it is missing, a factor strictly between 0 and 1 is replaced by the
 // factor at +0x10 times the value. Returns the stored value (or the factor when nothing is stored).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkTU361.h"
 #include "types.h"
 

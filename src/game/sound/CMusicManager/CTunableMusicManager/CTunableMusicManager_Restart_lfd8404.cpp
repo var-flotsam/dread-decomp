@@ -1,6 +1,7 @@
 // sound::CMusicManager::CTunableMusicManager's unit: restarts every active request, either straight on the
 // sound system (its first path) or by sending it again under the full music mask. Names and layouts are
 // placeholders (shared with CTunableMusicManager_Requests_ovb0019.cpp).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/snd/CSoundSystem.h"
 #include "game/CChozoCommanderAIComponent.h"
 #include "game/UnkEntryArray_b0019.h"

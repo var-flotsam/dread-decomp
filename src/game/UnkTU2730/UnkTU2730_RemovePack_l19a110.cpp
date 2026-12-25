@@ -1,5 +1,6 @@
 // Unit 2730: removes from the manager's list of counted object references the first one whose object has the
-// given file path, keeping the order of the rest. Names and layouts are placeholders.
+// given file path, keeping the order of the rest.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/global/CFilePathStrId.h"

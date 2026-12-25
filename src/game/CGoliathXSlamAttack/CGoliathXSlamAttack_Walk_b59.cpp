@@ -5,7 +5,7 @@
 // one under the id of the animation's own name (+0x2b8); otherwise, unless the AI's value
 // (fn_71010fc68c) is above its +0x14a28 plus 10, sends a one under the id fn_71003627f8 builds and keeps
 // in +0x78 whether the send failed. Descriptors as UnkSpitSend (src/game_s2/UnkSpitSend.h).
-// Names are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../game_s2/UnkSpitSend.h"
 #include "base/math/Matrix44.h"
 #include "base/global/CStrId.h"

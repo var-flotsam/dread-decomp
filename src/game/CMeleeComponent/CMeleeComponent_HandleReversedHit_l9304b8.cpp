@@ -1,5 +1,6 @@
 // CMeleeComponent's unit: copies a hit description, swaps its two ends (handles and points), flips its
-// ratio and hands the copy to the target's handler. Names and layouts are placeholders.
+// ratio and hands the copy to the target's handler.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <utility>
 
 #include "base/CountedRef.h"

@@ -2,7 +2,8 @@
 // groups (+0x70) and registered objects (+0x98): construction of the record array, destruction,
 // clearing, loading from the collision file named by the CCharClassCollisionComponent, refreshing
 // records and objects, collider-state tracks, flag propagation to groups, unregistering an object,
-// placing a record's object, 2D bounds and the overlap visitor. Names and layouts are placeholders.
+// placing a record's object, 2D bounds and the overlap visitor.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/math/Matrix44.h"

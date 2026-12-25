@@ -1,6 +1,6 @@
 // nn::atk unit 2772: lays out the low-level voice pool in a caller's buffer (free list, index table, then
 // the 64-byte aligned voices), constructs every voice and marks every index unused.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "types.h"

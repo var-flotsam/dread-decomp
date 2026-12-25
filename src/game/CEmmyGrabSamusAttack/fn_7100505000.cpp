@@ -1,6 +1,6 @@
 // CEmmyGrabSamusAttack unit (tools/tu_map.py): builds a fixed array of four strings with 0x20 bytes of
-// inline storage and copies up to four given strings into it, in order. Names and layouts are
-// placeholders.
+// inline storage and copies up to four given strings into it, in order.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "game/CEmmyGrabSamusAttack.h"

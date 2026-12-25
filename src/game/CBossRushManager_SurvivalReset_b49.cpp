@@ -1,7 +1,8 @@
 // From unit 2544 of tools/tu_map.py: CBossRushManager's unit. The writing counterpart of the survival
 // rush reader in src/game/CBossRushManager.cpp (fn_7100dc82b4): resets the survival record (-1) and
 // its time (0), stores both in the user data's section (unless the data is locked), then tells the
-// user data's owner (fn_7101203854). Names and layouts are placeholders.
+// user data's owner (fn_7101203854).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/ReflectedAttributes.h"

@@ -2,6 +2,7 @@
 // vector and a flag, mostly zero) and hands it to fn_71006f4b0c. With the flag at +0x2c set the
 // direction is the sign of the x offset to the position object; otherwise it is copied from a
 // nested record of the object's component when that has one. Always returns 2.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkAIComponent.h"
 #include "game/UnkActor.h"
 #include "game_s2/UnkParams.h"

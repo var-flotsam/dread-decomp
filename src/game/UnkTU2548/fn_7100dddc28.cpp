@@ -1,7 +1,7 @@
 // Unit 2548 of tools/tu_map.py: the element at an index of an array of 0x30-byte polymorphic
 // holders (vtable g_unk_7101cac988), growing the array to reach it (CRntVector::GrowAt, an
 // out-of-line copy of it written out).
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/global/CRntVector.h"

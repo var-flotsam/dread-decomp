@@ -1,6 +1,7 @@
 // GUI::CProfileButton's unit (tools/tu_map.py unit 1712): after the base step (fn_71011bf3cc), when the
 // main menu is up, copies the button's profile slot entry and plays the sound event for a used or an
-// empty profile. Names and layouts are placeholders.
+// empty profile.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntString.h"
 #include "game/GUI/CAmiiboComposition.h"
 #include "game/UnkGameManager.h"

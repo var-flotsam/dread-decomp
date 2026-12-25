@@ -1,7 +1,7 @@
 // CFrozenComponent's unit (tools/tu_map.py unit 1260): starts the frozen animation. With a freeze-in-frame
 // track playing it only blends the frozen track in; otherwise it plays the tweak-freeze action request,
-// filled in by the track, by the component's filter or from the char class's id. Names and layouts are
-// placeholders.
+// filled in by the track, by the component's filter or from the char class's id.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../game_s2/UnkSpitSend.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkClassGetters.h"

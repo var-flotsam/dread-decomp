@@ -1,7 +1,7 @@
 // CAreaFXComponent's unit (tools/tu_map.py unit 1263): for the 90-unit square outside each corner of a
 // rectangle, queries the collision tree and, for the first hit with each later one, sweeps from the corner
 // towards the pair's nearest point; the area from the corner to what the sweep hits gets an outline.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/math/Matrix44.h"

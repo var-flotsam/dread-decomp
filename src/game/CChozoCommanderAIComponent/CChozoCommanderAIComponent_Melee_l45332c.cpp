@@ -1,7 +1,7 @@
 // CChozoCommanderAIComponent's unit (tools/tu_map.py): the commander's melee step. While its melee action plays, it
 // works out how fast the action must run to reach the target, sends the target its melee action and, on a fall,
-// turns the melee camera on the two; a Ki counter that the target answers turns the camera too. Names and
-// layouts are placeholders.
+// turns the melee camera on the two; a Ki counter that the target answers turns the camera too.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 
 #include "base/UnkAtExit.h"

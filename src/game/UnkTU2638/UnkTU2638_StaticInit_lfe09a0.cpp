@@ -1,6 +1,7 @@
 // Static initialiser of the music manager's reflection unit: the header ids, then the enums
 // SMusicPlayFlag, SMusicStopFlag, SMusicPriority, SMusicManagerState, EMusicFadeType and
-// EMusicManagerInGameState with their int conversions. Names and layouts are placeholders.
+// EMusicManagerInGameState with their int conversions.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../game_5821e4/UnkStaticInit.h"
 
 using namespace unk_static_init;

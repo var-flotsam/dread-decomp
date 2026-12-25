@@ -1,8 +1,8 @@
 #pragma once
 
 // Samus's movement as the per-frame update (UnkTU1501_Update_l9e13b4.cpp) and its gravity step
-// (UnkTU1501_Gravity_l9e29ec.cpp) see it. Only the members those touch are spelled out. Names and layout
-// are placeholders.
+// (UnkTU1501_Gravity_l9e29ec.cpp) see it. Only the members those touch are spelled out.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkXformNode.h"
 #include "types.h"
 #include "base/math/Vector3.h"

@@ -2,6 +2,7 @@
 // creation with the second render singleton, the pass-parameter and view accessors that forward
 // to the pass list at +0x220, and the sweep that releases the scene nodes whose renderable has
 // finished.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/UnkSList.h"

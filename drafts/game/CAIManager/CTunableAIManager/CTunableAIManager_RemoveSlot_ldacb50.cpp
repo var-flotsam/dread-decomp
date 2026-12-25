@@ -1,6 +1,7 @@
 // CTunableAIManager unit: removes `actor` from a fixed array of up to seven counted references (count
 // +0x8, slots from +0xc), moving the last one into its place, then renumbers the remaining actors by slot
-// and clears the flag at +0x44 when none is left. Names and layouts are placeholders.
+// and clears the flag at +0x44 when none is left.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/CountedRef.h"
 #include "types.h"
 

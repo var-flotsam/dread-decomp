@@ -2,7 +2,8 @@
 // false. The previous 2D point (+0xcc) becomes the owner's position (+0x30, its matrix translation)
 // while the mode at +0xac is 0x80000001, else the current point (+0xd4); the current point becomes the
 // source's (its vf_0x18, through fn_710007b444) and +0xe4 the current point minus the owner's
-// position. Names and layouts are placeholders.
+// position.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/CVector.h"
 #include "game/UnkTU55.h"
 #include "types.h"

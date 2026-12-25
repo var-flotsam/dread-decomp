@@ -1,6 +1,7 @@
 // CAbilityShinespark's unit: what the spark does to something that struck its owner. Turns the hit round into a
 // damage request against the attacker, asks the attacker whether it takes it, and then hurts it, stops the spark and
-// throws the owner back, or marks the hit as blocked. Names and layouts are placeholders.
+// throws the owner back, or marks the hit as blocked.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../../src/game_s2/UnkSpitSend.h"
 #include "base/global/CStrId.h"
 #include "base/math/CVector.h"

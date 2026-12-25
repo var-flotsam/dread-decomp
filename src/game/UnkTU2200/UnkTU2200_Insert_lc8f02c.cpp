@@ -1,5 +1,6 @@
 // Unit 2200 (CCutSceneDef's unit): copies a 0xa0-byte element in at an index of the unit's array,
-// moving the later elements up one place. Names and layouts are placeholders.
+// moving the later elements up one place.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/UnkDestructors.h"

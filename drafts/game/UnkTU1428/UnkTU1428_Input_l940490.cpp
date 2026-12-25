@@ -1,6 +1,7 @@
 // CMorphBallMovement's unit: reads the player's input for this frame: the stick and the button events since the
 // last one. Then sets which way the ball rolls and how fast, on a wall or ceiling from the edge it is on and the
-// next one, starts a jump, and says when the ball is to be left. Names and layouts are placeholders.
+// next one, starts a jump, and says when the ball is to be left.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 
 #include "base/UnkDestructors.h"

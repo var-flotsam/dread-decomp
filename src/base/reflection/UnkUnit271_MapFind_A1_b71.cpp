@@ -1,7 +1,8 @@
 // Unit 271 of tools/tu_map.py (base::reflection names): two lookups in chained hash maps keyed by a
 // 64-bit id (bucket = (high ^ low) % capacity over a base::global::CRntVector of buckets, next node at
 // +0x20): one hands the value found to fn_71001f9e8c with the owner, the other clears the value's
-// word at +0xc0. Names and layouts are placeholders.
+// word at +0xc0.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntDictionary.h"
 #include "base/global/CRntVector.h"
 #include "game/UnkTU218.h"

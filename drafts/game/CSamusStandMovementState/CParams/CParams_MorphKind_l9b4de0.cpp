@@ -1,5 +1,6 @@
 // CSamusStandMovementState::CParams' unit: which way the player's animation lets Samus get ahead (1 straight,
-// 2 after a probe in front of her), when the path there is clear. Names and layouts are placeholders.
+// 2 after a probe in front of her), when the path there is clear.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkDestructors.h"
 #include "base/math/Vector3.h"
 #include "game/CCharacterMovement.h"

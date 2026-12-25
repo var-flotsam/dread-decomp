@@ -3,7 +3,8 @@
 // has a timeline component (+0x2e8) and the event's mode condition holds (fn_7100bc9f90), picks the
 // id of the best suit the player's inventory holds (ITEM_*_SUIT amounts above zero; no id when
 // there is no player or inventory) and sets it to the value of the track's action (+0x70), or to
-// the all-flags mask when there is no track or action. Names and layouts are placeholders.
+// the all-flags mask when there is no track or action.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../game_s2/UnkSpitSend.h"
 #include "base/global/CStrId.h"
 #include "game/CInventoryComponent.h"

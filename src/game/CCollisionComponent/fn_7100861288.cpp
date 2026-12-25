@@ -1,6 +1,7 @@
 // CCollisionComponent unit (tools/tu_map.py unit 1319): starting the component once: after the base's
 // start, every object of the list at +0x70 and every registered object with no parent (+0x164) is
-// listed at +0x98. Names and layouts are placeholders.
+// listed at +0x98.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "game/CActorComponent.h"
 #include "game/UnkCollisionRecord.h"

@@ -1,6 +1,7 @@
 // CShockWavePoolComponent's unit (1506): the wave reaches the player's actor. It drains the special energy and
 // the energy, sends the actor a damage request unless it is speed-boosting or shinesparking, and ends its optic
-// camouflage. Names and layouts are placeholders.
+// camouflage.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "base/math/CVectorOps.h"
 #include "base/reflection/CClass.h"

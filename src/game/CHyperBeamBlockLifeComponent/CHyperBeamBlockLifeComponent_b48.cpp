@@ -3,7 +3,7 @@
 // property (g_unk_7172732348, CItemLifeComponent.cpp) is stored as the opposite in the blackboard section of
 // the current scenario unless the blackboard is locked: the name looked up in the key list at +0x270 (count
 // +0x278, values at +0x268) as in CEventScenarioComponent_b46.cpp, the setter as in CDoorLifeComponent.cpp.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "game/CAbilityShinespark.h"

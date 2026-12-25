@@ -1,7 +1,8 @@
 // CBossAIComponent's unit (tools/tu_map.py unit 549): what the component does when the boss is defeated. It runs the
 // base handler, marks "<scenario>#<owner>" in the counters singleton, clears the team, the music and the player's
 // input, sends the game report records for the boss and requests the setup "<owner>_Boss_Defeated" (only
-// "<owner>_Fake_Boss_Defeated" when the boss's handling is disabled). Names and layouts are placeholders.
+// "<owner>_Fake_Boss_Defeated" when the boss's handling is disabled).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <cstdio>
 #include <new>
 

@@ -1,6 +1,7 @@
 // A translation unit's static initialiser: the two header string ids every unit copies
 // ("binaries", "sources", after a u32 6), the end-screen statistic ids and the "EndScreen"
 // string, each registered for destruction.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/UnkAtExit.h"

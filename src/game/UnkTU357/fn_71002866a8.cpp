@@ -1,6 +1,6 @@
 // Unit 357 (tools/tu_map.py), the navigation query's unit: resets the whole query, releasing the shared
 // object at +0x58 and destroying the inline list of 12-byte hits at +0x94 (count at +0x90).
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/CVector.h"
 #include "game/UnkTU362.h"
 #include "game_s2/WeakHandle.h"

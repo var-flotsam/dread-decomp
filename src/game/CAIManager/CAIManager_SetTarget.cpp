@@ -1,6 +1,6 @@
 // CAIManager (unit 2540 of tools/tu_map.py, the name from reflection): keeps a weak handle
-// (+0xbf0) to `target` unless the handle it holds still points at something. Names and layouts
-// are placeholders.
+// (+0xbf0) to `target` unless the handle it holds still points at something.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkTU2523.h"
 #include "game_s2/WeakHandle.h"
 #include "types.h"

@@ -1,6 +1,7 @@
 // behaviortree::CInPathPatrolAction's unit (tools/tu_map.py, unit 488): the end step (fn_710038ba54). Runs the
 // base end, hands the navigation a kind-5 parameter block, clears the owner's flag at +0x13d2 and, when the
-// owner's blackboard flag is set, clears it; then drops the weak handle at +0xc0. Names and layouts are placeholders.
+// owner's blackboard flag is set, clears it; then drops the weak handle at +0xc0.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "game/UnkGameManagerIdTable.h"

@@ -2,7 +2,7 @@
 
 // CHydrogigaAttack: functions of this translation unit that other files call (tools/tu_map.py unit 874,
 // 0x71005b2920-0x71005b36b0). One declaration per function: include this instead of declaring one.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 
 struct UnkHydrogigaAttack_b63a3;

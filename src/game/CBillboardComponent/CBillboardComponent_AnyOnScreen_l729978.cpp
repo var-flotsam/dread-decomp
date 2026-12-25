@@ -1,6 +1,7 @@
 // CBillboardComponent unit (tools/tu_map.py unit 1152): whether any of the billboard entries is on
 // screen: for each shown entry (a copy of it), whether the render manager sees one of the four corners
-// of the square of its radius around its position. Names and layouts are placeholders.
+// of the square of its radius around its position.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "game/UnkEntry_bbd.h"
 #include "game/UnkRenderManager.h"

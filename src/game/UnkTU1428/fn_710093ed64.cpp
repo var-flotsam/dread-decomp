@@ -1,7 +1,8 @@
 // CMorphBallMovement's unit: probes for the ground under the ball (fn_710093ed64): unless the game
 // manager says so, casts fn_7100977e50 from the owner's position along the contact direction (or down),
 // lets fn_71010d9638 veto the hit, keeps the grounded flag at +0x3a8 in step (vf_0x2b8 on a change) and
-// hands the hit (or an empty one) to vf_0x218. Names and layouts are placeholders.
+// hands the hit (or an empty one) to vf_0x218.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/CVector.h"
 #include "game/CCharacterMovement.h"
 #include "game/UnkGameManager.h"

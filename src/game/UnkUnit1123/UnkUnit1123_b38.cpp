@@ -1,7 +1,8 @@
 // From unit 1123 of tools/tu_map.py (0x71007032cc-0x710070368c, no reflected class), with the same
 // handler from units 1122 and 1125: each keeps the optional settings of the parameter blocks it
 // receives (kind 0 and its own kind) after passing them to the shared step fn_71007038f4 (the
-// sending side of unit 1123, fn_71007033c8, is not matched yet). Names and layouts are placeholders.
+// sending side of unit 1123, fn_71007033c8, is not matched yet).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CEnemyMovement.h"
 #include "game/UnkTU1124.h"
 #include "game/behaviortree/CSwitchBetweenAIModesAction.h"

@@ -1,7 +1,8 @@
 // Copy of fn_7100d3b7d8 (src/game/logic/collision/CCollider/CCollider_TargetTyped_b46.cpp) in the CActor
 // unit: the object a weak handle refers to, with its dynamic type descriptor refined twice from the CActor
 // class descriptor, or the static descriptor alone when there is none. The class getter runs once per
-// branch, through a second function the linker folded into it. Names are placeholders.
+// branch, through a second function the linker folded into it.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflTypedPtr.h"
 #include "game/UnkTU341.h"

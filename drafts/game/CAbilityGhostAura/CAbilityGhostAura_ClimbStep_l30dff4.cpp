@@ -1,6 +1,7 @@
 // CAbilityGhostAura unit: extends the trail over a step or up a wall: probes the navigation mesh below the position,
 // walks the sides of its cells along the direction and adds the points found, for as long as the distance asked for
-// lasts; past a closed door the search goes on from its other side. Names and layouts are placeholders.
+// lasts; past a closed door the search goes on from its other side.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 
 #include "base/global/CRntVector.h"

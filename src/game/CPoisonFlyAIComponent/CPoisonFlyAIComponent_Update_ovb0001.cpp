@@ -4,7 +4,8 @@
 // manager g_unk_71726af468 (created on first use) has an attack offset entry for the owner, the target
 // position as the target actor's position plus that offset, then goes on to fn_71006393d4;
 // fn_710063970c, after fn_7101108124, faces the owner's movement (+0x218, slot 0x208) left or right
-// toward its target and sets value 1 (fn_710111094c). Names and layouts are placeholders.
+// toward its target and sets value 1 (fn_710111094c).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 
 #include "base/global/CRntVector.h"

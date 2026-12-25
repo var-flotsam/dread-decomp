@@ -1,6 +1,7 @@
 // CGrabComponent unit (tools/tu_map.py): where a grabbed actor is held. In mode 2 at the grabber's
 // transform moved to the actor's position (raised by the grabber's node height); in mode 1 at the actor's
-// animated grab point, or else its node's transform. Names and layouts are placeholders.
+// animated grab point, or else its node's transform.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/Matrix44.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/ReflectedAttributes.h"

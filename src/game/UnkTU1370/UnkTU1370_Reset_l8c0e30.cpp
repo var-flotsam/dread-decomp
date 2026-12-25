@@ -1,6 +1,6 @@
 // UnkTU1370 (tools/tu_map.py unit 1370): resets the object fn_71008c0c74 builds: drops its two
 // counted references, clears its flags and values and empties its string ids.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "game/UnkTU1370.h"
 #include "types.h"

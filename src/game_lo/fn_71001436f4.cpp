@@ -1,5 +1,6 @@
 // Runs fn_71001c2764 for each slot of the object at +0x138 (the count lives in its +0x78
 // block), stopping the calls at the first failure; true when all succeeded.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkSlots.h"
 #include "types.h"
 

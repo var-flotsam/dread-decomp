@@ -2,8 +2,8 @@
 // constructor fn_71011258e4, the vtable, two containers at +0x3b8 and +0x3f8 (base vtable, empty
 // array with step 10 and flags 0xf, allocator, then their own final vtables), then the
 // post-construction virtual call (slot 3). The container is laid out as in
-// src/game/CAutsharpSpawnPointComponent/CAutsharpSpawnPointComponent.cpp. Names and layouts are
-// placeholders.
+// src/game/CAutsharpSpawnPointComponent/CAutsharpSpawnPointComponent.cpp.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "game/CCentralUnitAIComponent.h"
 #include "game/CSabotoruSpawnPointComponent.h"

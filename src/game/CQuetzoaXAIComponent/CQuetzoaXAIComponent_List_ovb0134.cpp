@@ -2,7 +2,8 @@
 // (fn_710110bb4c) and then, unless the component is blocked (+0x14bc8), moves its entry (+0x149a0) to
 // the front of the other object's list (+0x28) when the entry is already listed and its value
 // (+0x14bcc) is above 10. The list helpers are base::UnkSList's (the erase as in
-// src/game/CGrabComponent/CGrabComponent_Grab_ovb0057.cpp). Names and layouts are placeholders.
+// src/game/CGrabComponent/CGrabComponent_Grab_ovb0057.cpp).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkSList.h"
 #include "game/UnkTU2702.h"
 #include "types.h"

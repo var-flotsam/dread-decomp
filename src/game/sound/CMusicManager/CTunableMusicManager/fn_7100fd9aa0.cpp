@@ -1,5 +1,6 @@
 // sound::CMusicManager::CTunableMusicManager unit: adds an object, keyed by the string id fn_7100fed648 gives, to a
-// chained hash set of objects unless one with that id is already there. Names and layouts are placeholders.
+// chained hash set of objects unless one with that id is already there.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/global/CRntDictionary.h"

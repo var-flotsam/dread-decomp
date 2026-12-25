@@ -1,6 +1,6 @@
 // Unit 1207 (CCubeMapComponent): from the resource's path without its extension, builds the paths of the
-// "diffusehdr.bctex" and "specularhdr.bctex" textures and hands each to a loader. Names and layouts are
-// placeholders.
+// "diffusehdr.bctex" and "specularhdr.bctex" textures and hands each to a loader.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkTunableLine.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CRntString.h"

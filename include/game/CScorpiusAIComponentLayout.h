@@ -2,12 +2,12 @@
 
 // CScorpiusAIComponent's layout (tools/tu_map.py unit 1027), as far as the sources that include this know it:
 // the entity, the stage, the two states fn_7100697ce0 compares against and the flags and counters of the
-// fight (the unit header game/CScorpiusAIComponent.h stays declarations only). Names and layouts are
-// placeholders.
+// fight (the unit header game/CScorpiusAIComponent.h stays declarations only).
 // Reflection gives its bases as CBossAIComponent, CBehaviorTreeAIComponent, CAIComponent, CComponent and
 // CActorComponent; none has a layout to derive from yet, so the struct stands alone. +0x30 is CComponent's
 // reflected `entity` (include/reflected/CComponent.h), viewed here as UnkActor* as the hand-written
 // sources read an actor.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkActor.h"
 #include "types.h"
 

@@ -1,5 +1,6 @@
 // CCharClassBaseTriggerComponent unit: rebuilds the trigger's collider and gives it a rotated shape
-// placed at the actor's position plus an offset. Names and layouts are placeholders.
+// placed at the actor's position plus an offset.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/Matrix44.h"
 #include "base/math/CVector.h"
 #include "base/CountedRef.h"

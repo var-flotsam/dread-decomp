@@ -1,6 +1,6 @@
 // CSunnapAIComponent's unit: writes a float under a pointer-sized key into a keyed stream,
-// at the key's recorded position or at a new one with a new record (kind 'f'). Names and layouts are
-// placeholders.
+// at the key's recorded position or at a new one with a new record (kind 'f').
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <algorithm>
 
 #include "game/UnkKeyedStream.h"

@@ -7,6 +7,7 @@
 // fn_710027bbf0 by flooding the cells around the point with the ray probe fn_710027c134) and the
 // collection of a cell's sides (fn_710027dab8). Most functions in this unit are member functions
 // and lambdas in the original; here they take the mesh or the closure as their first argument.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <algorithm>
 #include <new>
 

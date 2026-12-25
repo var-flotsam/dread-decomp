@@ -1,5 +1,6 @@
 // Reflection fields of CCharClassCooldownXBossLavaDropsAttack. Written from the refl_attrs draft;
 // one field type getter lives in this class's translation unit.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "game/CCooldownXBossLavaDropsMovementDef.h"

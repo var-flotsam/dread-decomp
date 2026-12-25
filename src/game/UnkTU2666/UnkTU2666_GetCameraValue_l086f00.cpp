@@ -1,6 +1,6 @@
 // Unit 2666 (lua_bind): pushes the value of a reflected field (named by argument 2) of the camera
-// controller named by argument 1, when it is a bool, float, int or string. Names and layouts are
-// placeholders.
+// controller named by argument 1, when it is a bool, float, int or string.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/core/CBaseObject.h"
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"

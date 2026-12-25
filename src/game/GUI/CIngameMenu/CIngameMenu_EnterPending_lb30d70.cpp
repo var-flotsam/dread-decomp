@@ -1,6 +1,6 @@
 // CIngameMenu (unit 1681): hides and releases the menu at 0x288, then makes the pending state current
 // and enters it, showing its menu; returns false when a "Content" child is being watched instead.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "UnkArmMemberFn.h"
 #include "base/DeferredSet.h"
 #include "base/global/CStrId.h"

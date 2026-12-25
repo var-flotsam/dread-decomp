@@ -1,6 +1,7 @@
 // Switches the owner's attack between two modes by the sign of the owner's facing (the x of the
 // third column of its transform's matrix, fn_710002614c): calls fn_7101178e08 with mode 5 for a
 // negative value (4 otherwise) and fn_710117662c with the opposite mode.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/Matrix44.h"
 #include "game/CAnimationComponent.h"
 #include "game/CChozoWarriorAIComponent.h"

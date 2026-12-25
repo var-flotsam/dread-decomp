@@ -3,8 +3,8 @@
 // vf_0x2d8 names; the name looked up in the key list at +0x4d8, count +0x4e0, values +0x4d0, as in
 // CElevatorUsableComponent_b48.cpp), the pop-up message shown through the game manager's GUI entry
 // (+0x2258), the use dialog (choice or "can not use"), the check that the user's power bombs and
-// missiles are full, and the hand-over to the smart object of the usable's owner. Names and layouts
-// are placeholders.
+// missiles are full, and the hand-over to the smart object of the usable's owner.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"

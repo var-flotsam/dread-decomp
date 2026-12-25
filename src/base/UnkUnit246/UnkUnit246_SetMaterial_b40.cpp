@@ -2,7 +2,8 @@
 // from the resource manager g_unk_716e352450 (as src/base/spatial/UnkBillboard.cpp does), puts it in the
 // part at 0x78, notes whether its kind is other than 1 and releases the material it replaced. Returns
 // whether the load succeeded. The slot is written through a pointer to it (the original reloads the
-// part afterwards). Names and layouts are placeholders.
+// part afterwards).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CFilePathStrId.h"
 #include "game/UnkTU211.h"
 #include "game/UnkTU228.h"

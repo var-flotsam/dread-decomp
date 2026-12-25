@@ -1,6 +1,7 @@
 // CRntVector::GrowAt (base/global/CRntVector.h) for a polymorphic 0x88-byte element: grows the array
 // past `index` when allowed and returns the element. New elements are value-initialised: zeroed,
 // then constructed by fn_71007a8db0 (the element's implicit default constructor, out of line).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "game/CCutsceneComponent.h"
 

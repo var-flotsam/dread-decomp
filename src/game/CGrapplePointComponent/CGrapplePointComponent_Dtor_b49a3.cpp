@@ -1,7 +1,8 @@
 // CGrapplePointComponent unit (tools/tu_map.py unit 1278). fn_7100822278: the destructor; as the
 // activatable component's (CDemolitionBlockComponent_Dtor_b44.cpp): the vtable, the string-id table at
 // +0x58 reset and its arrays freed, the string id at +0x50 released, then the counted reference at
-// +0x40 dropped and the component destructor fn_71010c4194. Names and layouts are placeholders.
+// +0x40 dropped and the component destructor fn_71010c4194.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkStrIdTable.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"

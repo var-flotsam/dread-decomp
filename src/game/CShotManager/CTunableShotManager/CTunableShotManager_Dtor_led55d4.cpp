@@ -1,6 +1,7 @@
 // CShotManager::CTunableShotManager's unit (tools/tu_map.py, unit 2576): the shot manager's destructor. It
 // hands its lights back to the light manager, frees the render instances and models of every shot type
-// and variant, resets the audio presets and then destroys its members. Names and layouts are placeholders.
+// and variant, resets the audio presets and then destroys its members.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkStrIdPathPair.h"
 #include "base/global/CRntVector.h"
 #include "game/CLightManager.h"

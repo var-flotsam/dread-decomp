@@ -1,7 +1,7 @@
 // Unit 2640 (tools/tu_map.py; no reflected class name): destructors, moves, copies and map inserts for
 // records of string ids, growable arrays of 0x50- and 0x78-byte elements
-// (src/game/UnkUnit2601/UnkUnit2601_VecCopy_b56.h) and chained hash maps keyed by string ids. Names and
-// layouts are placeholders.
+// (src/game/UnkUnit2601/UnkUnit2601_VecCopy_b56.h) and chained hash maps keyed by string ids.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/UnkChainedMap.h"

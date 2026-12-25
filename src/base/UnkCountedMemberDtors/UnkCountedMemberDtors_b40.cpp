@@ -1,7 +1,7 @@
 // Destructors of objects with a member at 0x20 (destroyed by fn_7100216934), a counted resource at
 // 0x78 or 0x98 (count at +0x54, freed by fn_710001737c) and owned arrays after it, in units 241, 245,
 // 247, 250 and 256 of tools/tu_map.py; the same shape as fn_71001bd92c (src/game_s1/fn_71001bd92c.cpp).
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkCloneHelpers.h"
 #include "base/core/CAsset.h"
 #include "base/UnkDestructors.h"

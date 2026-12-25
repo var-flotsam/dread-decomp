@@ -1,5 +1,6 @@
 // Unit 1115: looks up the entity registered under a key in the owner's table, fetches the graph node of
-// both entities and forwards them to a callee. Names and layouts are placeholders.
+// both entities and forwards them to a callee.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/reflection.h"
 #include "types.h"
 

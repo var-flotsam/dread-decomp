@@ -1,7 +1,8 @@
 // Unit 1703 (title screen of src/game/UnkUnit1703/UnkUnit1703_TitleLabels_b49.cpp): on entering, the scene-state
 // singleton (g_unk_7101d47320) is told -0x87 and the music modes 0x49, 0x4a and 0x48, the old sound (+0x30) fades
 // out, a new sound (group 7, volume 1.4) is started and kept there, the main menu's sound is started (11.0) and the
-// state is cleared. Names and layouts are placeholders.
+// state is cleared.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkDestructors.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CRntString.h"

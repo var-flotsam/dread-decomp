@@ -1,5 +1,6 @@
 // Unit 293 of tools/tu_map.py (no reflected class): forwarders that pass their arguments on to a virtual
-// of an object held by the receiver. Names and layouts are placeholders.
+// of an object held by the receiver.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 
 struct UnkForwardTarget293_b65a1 {

@@ -1,6 +1,7 @@
 // CBossRushSurvivalConfiguration unit (see CBossRushSurvivalConfiguration_VariantAssign.cpp): stores a pair of
 // element pointers (two arrays indexed by the word at +0x10) as alternative 2 of a variant whose index sits at
-// +0x10; alternatives 1 and 2 are reset to the empty state first. Names and layouts are placeholders.
+// +0x10; alternatives 1 and 2 are reset to the empty state first.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 
 struct UnkBossRushVariant2 {

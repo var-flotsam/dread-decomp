@@ -1,6 +1,7 @@
 // CNailongAIComponent's unit (tools/tu_map.py 937): after fn_7100621020, empties the string-id lists
 // at +0x14848 and +0x14898 and the id records at +0x14870, sends ids 4 and 8 to the owner's +0x220
-// controller (fn_71011785a8) and runs the base step fn_71010ff2b8. Names and layouts are placeholders.
+// controller (fn_71011785a8) and runs the base step fn_71010ff2b8.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "base/global/UnkPooledId.h"

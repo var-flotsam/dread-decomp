@@ -1,5 +1,6 @@
 // CGun unit: a destructor. Takes its three render items out of the render manager, releases its
-// string ids, then runs the game object's destructor. Names and layouts are placeholders.
+// string ids, then runs the game object's destructor.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CStrId.h"
 #include "game/CGameObject.h"

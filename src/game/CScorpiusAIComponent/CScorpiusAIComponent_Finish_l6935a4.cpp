@@ -1,5 +1,6 @@
 // CScorpiusAIComponent's unit: enters a stage of the boss. Sets a flag, tells the target's state machine,
-// resets the audio component mask, restores the music and registers the owner once. Names and layouts are placeholders.
+// resets the audio component mask, restores the music and registers the owner once.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../game_s2/UnkSpitSend.h"
 #include "game/CAudioComponent.h"
 #include "game/CBossAIComponent.h"

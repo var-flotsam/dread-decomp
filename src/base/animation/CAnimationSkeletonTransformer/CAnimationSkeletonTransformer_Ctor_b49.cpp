@@ -5,7 +5,7 @@
 // (slot 0x28, byte-identical to the constructor), copy-construct (slots 0x30 and 0x38, the same
 // code) and copy-assign (slots 0x48 and 0x50, the same code). The object holds a shared pointer,
 // plain fields copied as one block, and a member at 0x28 built, copied and assigned out of line.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <memory>
 #include <new>
 

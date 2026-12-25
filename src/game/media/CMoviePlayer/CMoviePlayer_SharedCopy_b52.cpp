@@ -1,6 +1,7 @@
 // media::CMoviePlayer's unit (tools/tu_map.py unit 323): the copy, move and assignment helpers
 // (CType+0x30, +0x38, +0x48 and +0x50) of a reflected handle to a shared object (an atomic count at
-// +0x8, vtable slot 2 destroys it). Names are placeholders.
+// +0x8, vtable slot 2 destroys it).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 
 struct UnkShared_b52 {

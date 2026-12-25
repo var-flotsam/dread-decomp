@@ -1,5 +1,5 @@
 // A CBossSpawnGroupComponent check: fn_710111bb34 holds and fn_710111f07c returns the count at +0x70.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 
 struct UnkBossSpawnGroupComponent {

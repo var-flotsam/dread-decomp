@@ -1,5 +1,6 @@
 // Unit 231: the n-th entry of a list stored in one block of memory (the head's second link is the
-// first entry; each entry holds a pointer to its value). Names and layouts are placeholders.
+// first entry; each entry holds a pointer to its value).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 
 struct UnkListEntry_b0151 {

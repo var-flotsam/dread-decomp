@@ -1,6 +1,6 @@
 // Unit 365 (tools/tu_map.py, hint navmesh::CNavMeshGenerator): whether two portal records join the same
 // pair of polygon edges, in either order, with end points within a unit of each other.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/CVector.h"
 #include "base/math/UnkSegment2D.h"
 #include "types.h"

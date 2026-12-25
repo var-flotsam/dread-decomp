@@ -3,7 +3,7 @@
 // counter, the part at +0x558 and the three banks built. Then it links the empty list, sets up the mutexes,
 // clears the queue words and the flags, puts the settings and the renderer parameter at their defaults
 // (48 kHz, 240 mix buffers, 30 submixes, 96 voices, one sink) and aborts when the renderer rejects them.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <nn/os.h>
 
 #include "base/global/CFilePathStrId.h"

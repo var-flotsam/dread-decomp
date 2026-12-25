@@ -1,7 +1,8 @@
 // Unit 2702 (hint CAIComponent): lists the owner with the game manager, turns it to face along the
 // attack's kind (left or right, up or down, away from or towards its target) keeping its up axis, then
 // sends the animation value 2 (hooking the callback fn_71004db7f8 to the tracked object when it is
-// taken) and sets the timeline value. Names and layouts are placeholders.
+// taken) and sets the timeline value.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/Matrix44.h"
 #include "base/math/CVector.h"
 #include "base/math/CVectorOps.h"

@@ -1,5 +1,6 @@
 // CAutclastChargeAttack: two identical constructors (fn_71003b4500, fn_71003b7614) on the attack
-// base constructor fn_710036069c. Names and layouts are placeholders.
+// base constructor fn_710036069c.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CAttack.h"
 #include "game/CAutclastChargeAttack.h"
 #include "types.h"

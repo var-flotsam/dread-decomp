@@ -4,6 +4,7 @@
 // (src/game/CEmmyGrabSamusAttack/fn_71005113b0.cpp): sound and effect paths, node and action ids, the
 // grab's distance bands (400, 300, 200 and 100) with their names ("4m".."1m"), and the suffixes the grab's
 // ids are built from. Names and layout are placeholders, by the strings they hold.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkNamedRegistry.h"
 #include "base/global/CStrId.h"
 #include "game/UnkInlineStr50.h"

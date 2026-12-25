@@ -1,6 +1,7 @@
 // Copy assignment of a record whose two parts live either inside it or, when the mode at +0x50 is 2,
 // behind pointers stored at +0x0 and +0x8: copies the first word, assigns the second part (through
 // fn_71002cbddc, the string id at +0x28 and a 24-byte block at +0x30).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "types.h"
 

@@ -1,6 +1,7 @@
 // CPickableComponent's unit (tools/tu_map.py): when the definition's (+0x90) id at +0x60 is not the
 // empty string id, hands it with the component's on_picked_up_callback (+0x40) to fn_7100b5fd6c on the object at +0x10
-// of the game manager's +0x2258 entry (null without one). Names are placeholders.
+// of the game manager's +0x2258 entry (null without one).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "game/GUI/CPopUpComposition.h"
 #include "game/UnkGameManager.h"

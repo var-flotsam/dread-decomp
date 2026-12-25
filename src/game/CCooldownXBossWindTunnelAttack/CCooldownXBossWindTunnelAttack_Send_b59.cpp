@@ -1,7 +1,8 @@
 // CCooldownXBossWindTunnelAttack's unit (tools/tu_map.py): when the owner's (+0x8) timeline (+0x2e8) has
 // an entry for a fixed id (g_unk_7101649b38), sets it to the all-bits mask; then looks up the entity named
 // by the string id g_unk_71726d8110 (fn_7100debbc8 of the game manager, with the kind g_unk_71727bebb8)
-// and sends its character class (+0x220) a request (descriptors as UnkSpitSend). Names are placeholders.
+// and sends its character class (+0x220) a request (descriptors as UnkSpitSend).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "game/CCooldownXBossWindTunnelAttack.h"
 #include "game/UnkGameManager.h"

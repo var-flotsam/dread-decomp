@@ -1,6 +1,7 @@
 // CRedenkiSwarmControllerComponent's unit (977): leads a path on to a target without a sharp turn: takes the
 // route's points while each turns less than the tuned angle, else adds a point turned by that angle and looks
-// for a route from there, until the distance is used up. Names and layouts are placeholders.
+// for a route from there, until the distance is used up.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 
 #include "base/math/CVector.h"

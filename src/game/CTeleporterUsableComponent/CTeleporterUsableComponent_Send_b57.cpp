@@ -4,7 +4,7 @@
 // disabling input request (fn_7100872460) to the player's (fn_7100dec788) input component at +0x1d8.
 // fn_7100a8eff8, for an event of kind 1, sends the id at +0xb08's key the same way, then unlinks the
 // listener at +0x568 from the target of the weak handle at +0x580 (fn_710117b3f0) and drops the handle.
-// Names are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../game_s2/UnkSpitSend.h"
 #include "game/CCharClassEventScenarioComponent.h"
 #include "game/CInputComponent.h"

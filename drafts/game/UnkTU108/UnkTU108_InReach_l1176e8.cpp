@@ -1,6 +1,6 @@
 // Unit 108: whether a point lies on the inner side of an edge of a 2D polygon, within a horizontal reach of
 // that edge; optionally the distance to the nearest such edge (measured as asked) and the last such edge.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <float.h>
 #include <math.h>
 

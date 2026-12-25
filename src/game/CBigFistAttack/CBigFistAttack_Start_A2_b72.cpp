@@ -3,7 +3,8 @@
 // +0x38, handle at +0x50) up to the object the owner tracks (+0x220), as
 // src/game/CChozoWarriorXGlaiveSpinAttack/UnkAttackTrackLink_b54.cpp; when the AI is a CBigFistAIComponent
 // whose flag at +0x14a28 is set, clears it and has the tracked object run 0xf4061ff25a2163d6 for 30
-// (fn_7101178010). +0x58 records whether that happened. Names and layouts are placeholders.
+// (fn_7101178010). +0x58 records whether that happened.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/CAbilityGhostAura.h"

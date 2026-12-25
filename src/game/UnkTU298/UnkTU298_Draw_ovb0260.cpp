@@ -1,5 +1,6 @@
 // Unit 298: draws an item list's handles through the renderer (a copy of unit 292's draw without the
-// per-item preparation). Names and layouts are placeholders.
+// per-item preparation).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkDrawItem_b260.h"
 #include "game/UnkDrawParent_b260.h"
 #include "game/UnkDrawer_b260.h"

@@ -1,7 +1,8 @@
 // CGameManager::CTunableGameManager's unit (tools/tu_map.py unit 2553): carries out the player change asked for:
 // fn_7100df3984 swaps the first tracked actor in where the second one is (its pose, facing, movement and the triggers
 // it stands in), and fn_7100dec7a0 runs the request (1: swap where the other actor fits, 2: put it back), unless the
-// sub-area manager is loading, and gives the player in use. Names and layouts are placeholders.
+// sub-area manager is loading, and gives the player in use.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "base/math/Matrix44.h"
 #include "base/math/Vector3.h"

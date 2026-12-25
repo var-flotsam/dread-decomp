@@ -1,5 +1,6 @@
 // Copy assignments of records of a word, two string ids and a last field (8, 4 or 1 bytes),
 // past their first eight bytes. Eight copies.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "types.h"
 

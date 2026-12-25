@@ -1,5 +1,6 @@
 // Unit 2622: the copy assignment of the scenario load request's entry array (0x208-byte elements): destroy
-// the old entries, reserve the other's capacity, append a copy of each. Names and layouts are placeholders.
+// the old entries, reserve the other's capacity, append a copy of each.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkVtableList.h"
 #include "base/global/CRntString.h"
 #include "base/global/CRntVector.h"

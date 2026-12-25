@@ -1,5 +1,6 @@
 // Whether the owner's object at +0x220 (+0x30 of the component) is in state 4 on its object at +0x218
 // and the integer fn_7101177da8 gives for it exceeds the float fn_7101177ea0 gives by more than 10.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CAnimationComponent.h"
 #include "game/CEnemyMovement.h"
 #include "game/UnkAnimationComponent.h"

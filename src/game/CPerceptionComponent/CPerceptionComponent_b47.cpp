@@ -1,5 +1,6 @@
 // CPerceptionComponent unit: after the base update, every perceiver in the list at +0x48 copies the owner's
-// three sensing parameters. Names and layouts are placeholders.
+// three sensing parameters.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CComponent.h"
 #include "types.h"
 

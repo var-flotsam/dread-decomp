@@ -1,6 +1,7 @@
 // Begin and end of the lists of UnkUnit2604_IdPairIter_b56.h: a temporary iterator from the list head
 // (or null) is synced out of line (in another file, so the temporary escapes), assigned to the output,
-// the output synced, and the temporary reset. Names and layouts are placeholders.
+// the output synced, and the temporary reset.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "UnkUnit2604_IdPairIter_b56.h"
 
 struct UnkIdPairListOwner_b56 {

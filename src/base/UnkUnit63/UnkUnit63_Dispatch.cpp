@@ -1,7 +1,8 @@
 // Unit 63 of tools/tu_map.py (engine/base, the 0x70-byte registry of base/UnkRegistry.h): handing a
 // request to the handler registered for its owner. The owner's key is the xor of its two words at
 // +0x30; the handler's vf_0x78 answers 0 (handled), 1 (ignored) or another code, which goes to the
-// registry's listener (+0x68, with its context at +0x60). Names and layouts are placeholders.
+// registry's listener (+0x68, with its context at +0x60).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 
 struct UnkRequestOwner63 {

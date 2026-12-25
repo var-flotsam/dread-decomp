@@ -1,5 +1,6 @@
 // tools/tu_map.py unit 111 (no class hint): samples the engine's clock and stores the seconds since
-// a start stamp (0 before it). Names are placeholders.
+// a start stamp (0 before it).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkTU0.h"
 #include "game/UnkTU58.h"
 #include "types.h"

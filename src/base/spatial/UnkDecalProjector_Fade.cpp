@@ -1,7 +1,7 @@
 // tools/tu_map.py unit 246 (beside src/base/spatial/UnkDecalProjector.cpp): a fade step: while the
 // fade is on (+0x89) with a positive length (+0x80), counts the remaining time (+0x84) down by `dt`
-// (not below 0) and hands the remaining fraction to the part at +0x78 (+0x70). Names are
-// placeholders.
+// (not below 0) and hands the remaining fraction to the part at +0x78 (+0x70).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 
 struct UnkFadeTarget246 {

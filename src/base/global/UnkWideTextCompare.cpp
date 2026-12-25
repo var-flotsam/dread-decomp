@@ -1,7 +1,7 @@
 // From unit 41 of tools/tu_map.py (base::global::timeline::CEvent): equality and inequality of the
 // localized text of src/base/global/UnkWideTextMethods.cpp (the UTF-32 characters at +0x8, their count
 // at +0x10): equal counts and either the same buffer or two non-null buffers that compare equal.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <stddef.h>
 
 #include "types.h"

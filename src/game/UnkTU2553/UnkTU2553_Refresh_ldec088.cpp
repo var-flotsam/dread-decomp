@@ -1,6 +1,6 @@
 // UnkTU2553 (CGameManager area): runs fn_7100de9f78 on every entry of the owner's list, then empties
 // that list and re-initialises the entries whose flag at +0x1b2 is clear.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "game/UnkTU2553.h"
 #include "game/UnkTU341.h"

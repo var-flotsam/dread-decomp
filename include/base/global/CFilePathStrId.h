@@ -15,6 +15,7 @@
 
 // The file-path pool's size, buckets and nodes alike (44,000); the pool itself, g_file_path_pool, is
 // declared in base/global/CStrId.h.
+// The name is a guess.
 u32 FilePathPool_Capacity();
 
 namespace base::global {

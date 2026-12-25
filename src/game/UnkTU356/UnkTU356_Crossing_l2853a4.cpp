@@ -1,6 +1,6 @@
 // Unit 356: where the way from a search node to the next one crosses the side between their cells: the side
 // drawn in by the agent's size at a corner that isn't free, and the spans before, at and after the crossing.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkNavMeshCell.h"
 #include "game/UnkNavPathNode.h"
 #include "game/UnkTU356.h"

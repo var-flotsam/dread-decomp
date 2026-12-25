@@ -1,6 +1,6 @@
 // CSpawnGroupComponent unit (tools/tu_map.py unit 2703): resolves each link of the component's list at
 // +0x68 and hands every target whose id (+0x48) is the given one to fn_710112ba48.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/CountedRef.h"
 #include "base/UnkDestructors.h"
 #include "base/global/CRntVector.h"

@@ -1,6 +1,7 @@
 // base::reflection unit (79): move constructor of a 0xb8-byte reflected value holding two string
 // ids (+0x8/+0x88 cleared in the source) and a CStrId at +0x30 that is reset to the pool's empty
 // string. The vtable at 0x7101a1b460 is a placeholder. Layout is offset-based.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkReflFunctionVtable.h"
 #include "types.h"

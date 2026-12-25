@@ -1,6 +1,7 @@
 // Unit 2640: assigns a copy of a group to element `index` of an array of 0x78-byte groups (a 0x50-byte record
 // and an array of u64 ids), growing the array to the next multiple of its step and resizing it to index + 1
-// first. Names and layouts are placeholders.
+// first.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkPartFfca00.h"
 #include "base/UnkRecordFfca00.h"
 #include "base/global/CRntVector.h"

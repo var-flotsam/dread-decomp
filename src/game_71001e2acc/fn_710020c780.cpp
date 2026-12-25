@@ -2,6 +2,7 @@
 // when it isn't one), to a function of the object at 0x108, then copies that object's settings
 // (from 0x28 and 0x38) into this one (0x88 and 0x98) and passes them to vtable slot 0x30:
 // fn_710020c780 (fn_71001bdc9c), fn_71001f8750 (fn_71001bcb50).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"

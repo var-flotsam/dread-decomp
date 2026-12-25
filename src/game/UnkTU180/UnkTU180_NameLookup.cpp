@@ -7,8 +7,7 @@
 // apart, each string would sit right after its own guard. fn_710015e600 belongs to this unit for the
 // same reason (its guard lies between fn_710015dc04's and the first string), although tu_map.py
 // draws the boundary to unit 181 before it.
-//
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntString.h"
 #include "game/UnkTU180.h"
 #include "game/UnkTU57.h"

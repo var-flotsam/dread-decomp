@@ -1,6 +1,7 @@
 // CChozoCommanderXLifeComponent's static initialiser: the unit header, seven names (actor, model,
 // event and the boss-defeated log entry), the component's id, one bool property and the class's
 // registration.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/reflection/UnkClassGetters.h"
 #include "game/CChozoCommanderXLifeComponent.h"
 #include "game/UnkTUInit.h"

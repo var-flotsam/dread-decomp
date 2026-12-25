@@ -2,7 +2,8 @@
 // Lua stack as a full userdata holding a reflected value (kind 6, stored through its pointer) with the
 // "__TypedValueType" metatable. In mode 1, and in mode 0 for a value that isn't a plain type, enum or flag
 // set (fn_710009c7b8, fn_710009921c, fn_710009a11c) when it is a pointer or `owned` is set, the value is
-// then handed on with fn_710109cfb0. Names and layout are placeholders.
+// then handed on with fn_710109cfb0.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../../lib/lua/lua.h"
 #include "../../../lib/lua/lauxlib.h"
 #include "base/reflection/CClass.h"

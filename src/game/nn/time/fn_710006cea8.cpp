@@ -1,6 +1,7 @@
 // Unit 45 (tools/tu_map.py, named after nn::time): sets the sound holder's rumble flag and, when it
 // changes, applies the "RumbleTunable" setting the user data blackboard saves (or the manager's
-// current one) to the rumble manager. Names and layouts are placeholders.
+// current one) to the rumble manager.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "base/input/CRumbleManager/CTunableRumbleManager.h"

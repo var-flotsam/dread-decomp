@@ -1,5 +1,6 @@
 // GUI::CPopUpComposition's unit: opens the pop-up (entry animation by mode, fade screen, deferred set
-// registrations, opening sound, closing flags). Names and layouts are placeholders.
+// registrations, opening sound, closing flags).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/DeferredSet.h"
 #include "base/global/CStrId.h"
 #include "game/GUI/CAmiiboComposition.h"

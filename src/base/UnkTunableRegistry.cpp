@@ -7,6 +7,7 @@
 // and a growth step (the constructor, CTunableManager_Construct, builds both parts; fn_710013c2ac appends a
 // group; src/game_lo/fn_710013c3c8.cpp looks one up). A group is a base::DeferredSet. The names and
 // layouts defined here are placeholders inferred from the code.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkTunableField.h"
 #include "base/UnkTunableLine.h"
 #include "base/UnkTunableMember.h"

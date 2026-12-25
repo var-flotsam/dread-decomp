@@ -1,6 +1,7 @@
 // CBaseGroundShockerAIComponent's unit: after the base routine (fn_7101111c24) fills `out`, while the
 // movement allows it and the speed is not about zero, turns both speed vectors (+0x60, +0x6c) to point
-// along or against the surface's direction, keeping their length. Names and layouts are placeholders.
+// along or against the surface's direction, keeping their length.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 
 #include "base/math/CVectorOps.h"

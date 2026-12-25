@@ -1,5 +1,6 @@
 // Unit 2702 (CAIComponent): on states 2 and 4 keeps, in the word and the position at +0x14678, the id of the path
-// record the owner's navigation is on and where the owner is. Names and layouts are placeholders.
+// record the owner's navigation is on and where the owner is.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkAIComponent.h"
 #include "game/UnkKind.h"
 #include "game/UnkSource.h"

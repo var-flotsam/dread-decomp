@@ -1,7 +1,7 @@
 // CYamplotXAIComponent's unit: on the change from state 2 to state 1, when the landing probe is armed
 // probes straight down from the actor (its radius plus 100) and keeps the hit; otherwise clears the
-// jump flags, releases the pending collision (by name) and runs the base routine. Names and layouts
-// are placeholders.
+// jump flags, releases the pending collision (by name) and runs the base routine.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkDestructors.h"
 #include "base/global/CStrId.h"
 #include "base/math/CVector.h"

@@ -1,5 +1,6 @@
 // sound::CSoundManager unit (tools/tu_map.py, unit 2646): the sound manager's update and the copy
-// assignment of a list of two parallel arrays sharing one count. Names and layouts are placeholders.
+// assignment of a list of two parallel arrays sharing one count.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/core/CAsset.h"

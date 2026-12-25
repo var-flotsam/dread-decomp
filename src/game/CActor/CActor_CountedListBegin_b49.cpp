@@ -1,7 +1,8 @@
 // CActor's unit (tools/tu_map.py unit 341): Begin (slot 0x160) of a reflected linked list (the
 // first node at +0x10) whose iterator holds the node, then a count of the nodes passed, then a
 // cached (count, node) value with a trivially destructible content (as the list iterators of
-// src/base/reflection/UnkUnit271ListIter_b46.cpp). Names and layouts are placeholders.
+// src/base/reflection/UnkUnit271ListIter_b46.cpp).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 
 struct UnkActorListNode_b49a1;

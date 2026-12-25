@@ -2,8 +2,8 @@
 // animation's clock given in one of three units (frames, seconds, or a fraction of the whole), and
 // their conversion. An animation's timing has its frame count at +0x24 and its length in seconds
 // at +0x28; fn_7100b8aff0 turns seconds into frames and fn_7100b8af0c frames into seconds, through
-// its table of (frame, second, rate) points. Names and layouts are placeholders.
-// Holds fn_7100b8deec and fn_7100b8dff0.
+// its table of (frame, second, rate) points. Holds fn_7100b8deec and fn_7100b8dff0.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/AnimTime.h"
 #include "game/UnkTU1728.h"
 #include "types.h"

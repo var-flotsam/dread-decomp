@@ -1,7 +1,7 @@
 // CCentralUnitCannonBeamMovementComponent's unit (tools/tu_map.py unit 607): the beam's reaction to a hit. Unless
 // the hit actor is held (as fn_7100ac4864 tests it), sets the impact event of the area kind at +0x5d8 on the
-// owner's timeline to the all-flags mask; then runs the projectile's own reaction (fn_7100ac4864). Names and
-// layouts are placeholders.
+// owner's timeline to the all-flags mask; then runs the projectile's own reaction (fn_7100ac4864).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../../src/game_s2/UnkSpitSend.h"
 #include "base/global/CName.h"
 #include "game/UnkActor.h"

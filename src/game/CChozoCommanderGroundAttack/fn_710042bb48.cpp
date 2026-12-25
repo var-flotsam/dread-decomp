@@ -3,6 +3,7 @@
 // the owner's limit table when it is past the first one, copies the owner's y, then compares the
 // remaining distance against the two ranges the controller reports. Returns false at once when the
 // controller's step at +0xf0 is -1.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkActor.h"
 #include "game/UnkVec3.h"
 #include "types.h"

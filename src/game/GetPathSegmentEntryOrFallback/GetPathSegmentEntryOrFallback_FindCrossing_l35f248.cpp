@@ -1,6 +1,6 @@
 // Unit 442: where two 2D paths meet. Returns the end point of a leg of `a` that lies on an unflagged leg of
 // `b` and is nearest the position (the position itself when there is none), and writes that leg.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/CVector.h"
 #include "base/math/UnkSegment2D.h"
 #include "game/malloc.h"

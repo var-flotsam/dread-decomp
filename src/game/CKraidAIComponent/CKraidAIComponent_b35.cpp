@@ -1,6 +1,7 @@
 // A function in the CKraidAIComponent unit: when fn_71003ad418 holds for the object, returns
 // fn_71005fd134 on the last two arguments (its first parameter carries nothing: the original leaves x0 as
-// the test left it), else false. Names and layouts are placeholders.
+// the test left it), else false.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkNoArg.h"
 #include "types.h"
 

@@ -1,6 +1,6 @@
 // Unit 2206 (CActionInstance): restarts an action instance: clears and re-dispatches its two event sets,
 // fires the definition's entries the instance's mask allows and hands the instance to its owner.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 
 struct UnkEventDispatch;

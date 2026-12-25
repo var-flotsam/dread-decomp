@@ -1,5 +1,6 @@
 // CRodotukSuckAttack unit: copy constructor of the list of counted references (nodes of a counted
-// reference and the next node, from the source's allocator). Names and layouts are placeholders.
+// reference and the next node, from the source's allocator).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/UnkVtableList.h"

@@ -1,5 +1,6 @@
 // CMeleeComponent's static initialiser: the unit header, animation and trail names, the block
 // effect's file, the EMeleeTrailFXType enum and the class's registration.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CFilePathStrId.h"
 #include "base/reflection/CClass.h"
 #include "base/reflection/UnkClassGetters.h"

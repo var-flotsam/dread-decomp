@@ -3,7 +3,8 @@
 // tail, allocator, allocation tag), picks one of the owner's start nodes at random (count at
 // +0x12cc, pointers from +0x12d0) and pushes a copy of every node of the chain it starts (linked
 // through +0x10) to the front of the list. The list follows the node-list shape of
-// CEmmyPatrolBaseAction_Start_b55.cpp. Names and layouts are placeholders.
+// CEmmyPatrolBaseAction_Start_b55.cpp.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkTU811.h"
 #include "game/behaviortree/CEmmySearchingAction.h"
 #include "types.h"

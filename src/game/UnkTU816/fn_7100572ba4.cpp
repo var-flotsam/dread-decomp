@@ -1,6 +1,7 @@
 // UnkTU816 (an E.M.M.I. behaviour): turns the glow effect on or off as the tracked value leaves or
 // returns to zero; turning it on tints the effect's material (and, outside mode 2, queues a timed colour
-// change on the material FX component). Names and layouts are placeholders.
+// change on the material FX component).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/color/CColor4F.h"
 #include "base/global/CStrId.h"
 #include "base/math/CVector4D.h"

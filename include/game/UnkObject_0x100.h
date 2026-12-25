@@ -5,6 +5,7 @@
 // out-of-line routines: fn_71002b58c0 (copy constructor, src/game_lo/fn_71002b58c0.cpp) and
 // fn_71002b6094 (destructor, src/game_lo/fn_71002b6094.cpp). Only the size is shared; each of
 // those two files describes the members it touches.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 
 #include "types.h"
 

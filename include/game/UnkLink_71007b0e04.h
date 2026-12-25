@@ -1,7 +1,7 @@
 #pragma once
 
 // A linked object of the lists fn_71007b0e04 indexes: its handle is fetched from `source` on first use.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/CountedRef.h"
 #include "types.h"
 

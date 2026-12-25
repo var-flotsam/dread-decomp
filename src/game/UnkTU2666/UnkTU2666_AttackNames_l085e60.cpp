@@ -1,6 +1,6 @@
 // Unit 2666 (Lua bindings): returns a table ("t") mapping the name of each attack of the current
-// target known to the lazily created manager g_unk_71726af468 to that name's text. Names and layouts
-// are placeholders.
+// target known to the lazily created manager g_unk_71726af468 to that name's text.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkCountedArray.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"

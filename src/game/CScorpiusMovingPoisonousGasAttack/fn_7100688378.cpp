@@ -1,5 +1,6 @@
 // CScorpiusMovingPoisonousGasAttack's constructor: base part (fn_7100689a80), own vtable, a cleared
-// flag at +0x30 and the listener (+0x78) set up. Names and layouts are placeholders.
+// flag at +0x30 and the listener (+0x78) set up.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CAbilityGhostAura.h"
 #include "game/CScorpiusMovingPoisonousGasAttack.h"
 #include "game/CScorpiusPoisonousGasAttack.h"

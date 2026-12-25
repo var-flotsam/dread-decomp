@@ -1,6 +1,7 @@
 // A music trigger's destructors in unit 2595 of tools/tu_map.py (no class name known): three parts
 // (each its vtable, four cleared word pairs and its reflected value), a list header (cleared), then the
-// music trigger base's destructor (fn_71011867d4). Names and layouts are placeholders.
+// music trigger base's destructor (fn_71011867d4).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/reflection/UnkReflCast.h"
 #include "game/UnkTU2595.h"
 #include "game/UnkTU2725.h"

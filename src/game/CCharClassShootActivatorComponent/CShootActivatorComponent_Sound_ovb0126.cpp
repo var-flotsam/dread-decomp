@@ -3,7 +3,8 @@
 // pitch and volume go from the tunables' minimums (CTunableShootActivatorComponent's fPitchMin and fVolumeMin,
 // g_tunable_shoot_activator_component) up by the amount times the maximums at +0x4c8 and +0x4cc, clamped to the maximums, over
 // 0.2 (fn_7100105da8, fn_7100105d34); otherwise a positive amount has the owner (+0x30) play the sound named at
-// +0x450 (fn_7100d7c45c). Names and layouts are placeholders.
+// +0x450 (fn_7100d7c45c).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/reflection/ReflectedAttributes.h"
 #include "game/CCharClassShootActivatorComponent.h"
 #include "game/CItemLifeComponent.h"

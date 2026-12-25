@@ -4,6 +4,7 @@
 // defined twice (fn_71003f13fc and fn_71003f3b30, e.g. the reflected descriptor's in-place copy
 // of it). Written with explicit vtable stores and offset-named members, like the destructors
 // in game_5821e4/CAttackDtor.h; the base constructor (fn_710036069c) is called out of line.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 
 #include "base/global/CRntVector.h"
 #include "game/CAbilityGhostAura.h"

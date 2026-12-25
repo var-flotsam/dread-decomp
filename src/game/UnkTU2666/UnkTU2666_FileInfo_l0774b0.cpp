@@ -1,6 +1,6 @@
 // Unit 2666 Lua binding: looks a file path up in the file registry (g_unk_7101d4b5a0, created on first use)
 // and returns a table with whether it was found and, when it was, its size.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkRegistry.h"
 #include "base/UnkStrIdPathPair.h"
 #include "base/UnkStrPair.h"

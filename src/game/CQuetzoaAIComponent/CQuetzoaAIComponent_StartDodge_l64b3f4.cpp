@@ -1,6 +1,7 @@
 // CQuetzoaAIComponent's unit (tools/tu_map.py unit 973): starts a dodge. Picks a side (the other one when the
 // first is blocked and the target is close), sends the matching animation, and when it was taken faces the owner
-// along its x axis, listens to the animation and sets "bIsDodging". Names and layouts are placeholders.
+// along its x axis, listens to the animation and sets "bIsDodging".
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "base/math/CVector.h"
 #include "base/math/Matrix44.h"

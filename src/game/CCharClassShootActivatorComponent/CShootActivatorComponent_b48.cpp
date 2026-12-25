@@ -2,8 +2,8 @@
 // the activator's flag (g_unk_717272c420) from the blackboard section of the current scenario (created when
 // missing; the name looked up in the key list at +0x490, count +0x498, values at +0x488, as in
 // CEventScenarioComponent_b46.cpp) and, when it is set and its sound (+0x468) is not playing, has the owner
-// (+0x30) play the sound named at +0x450 (fn_7100d7c45c), keeping the handle. Names and layouts are
-// placeholders.
+// (+0x30) play the sound named at +0x450 (fn_7100d7c45c), keeping the handle.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "game/CBlackboard.h"
 #include "game/CCharClassShootActivatorComponent.h"

@@ -1,6 +1,7 @@
 // CFulmiteBellyMineAIComponent's unit (tools/tu_map.py): when the object at +0x146d0 has its flag
 // +0x54c set and the owner's (+0x30) sub-object at +0x220 exists, sends it `hash` with mode 0 under the
-// kind 0xf4061ff25a2163d6 (as UnkSpitSend, src/game_s2/UnkSpitSend.h). Names are placeholders.
+// kind 0xf4061ff25a2163d6 (as UnkSpitSend, src/game_s2/UnkSpitSend.h).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../game_s2/UnkSpitSend.h"
 #include "types.h"
 

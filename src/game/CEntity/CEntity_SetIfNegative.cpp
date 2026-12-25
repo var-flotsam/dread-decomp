@@ -1,7 +1,8 @@
 // A property setter in the CEntity unit (unit 2523 of tools/tu_map.py), shaped like fn_710077b878:
 // the float picked from the argument's holder (inline, or behind a pointer for 9 or more entries or
 // kind 1) is stored at 0x3ac of the object at 8 only while that field is negative. Returns an empty
-// result of kind 2. Names and layouts are placeholders.
+// result of kind 2.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 
 

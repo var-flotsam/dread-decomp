@@ -1,7 +1,8 @@
 #pragma once
 
 // Unit 107 (the kd-tree builder's boxes): the box, the boxes' array and the read of a box that grows the
-// array on demand. Names and layouts are placeholders.
+// array on demand.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "game/UnkTU107.h"
 #include "types.h"

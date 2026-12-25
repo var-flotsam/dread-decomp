@@ -1,7 +1,8 @@
 // CGooplotAIComponent unit (tools/tu_map.py unit 851): a message handler. After the base handler, when
 // the message's flag is set and the owner's attack component reports true, counts the hit; in movement
 // state 3, once the player is out of range or after a second hit, resets the owner's attack, restores
-// the saved position and heading and clears the count. Names and layouts are placeholders.
+// the saved position and heading and clears the count.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/CVectorOps.h"
 #include "game/CAIManager/CTunableAIManager.h"
 #include "game/CAttackComponent.h"

@@ -1,6 +1,6 @@
 // Unit 2200 (hint CCutSceneDef): the constructor of the record fn_7100c8c7b4 assigns: a kind of 1, empty
-// string and path ids, a zero vector and four empty arrays (flags 0xf). Names and layouts are
-// placeholders.
+// string and path ids, a zero vector and four empty arrays (flags 0xf).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"

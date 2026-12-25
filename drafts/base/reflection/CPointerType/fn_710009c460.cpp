@@ -1,5 +1,6 @@
 // Unit base::reflection::CPointerType: follows a typed pointer through its chain of pointer
-// types until the target is not a pointer (or is null). Names and layouts are placeholders.
+// types until the target is not a pointer (or is null).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "base/reflection/UnkReflTypedPtr.h"

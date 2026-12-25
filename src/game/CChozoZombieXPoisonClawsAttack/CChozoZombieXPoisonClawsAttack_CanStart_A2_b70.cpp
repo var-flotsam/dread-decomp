@@ -1,6 +1,7 @@
 // CChozoZombieXPoisonClawsAttack's unit (the name from reflection): the attack can start when CAttack's
 // test passes, the owner (+0x8) has a target and the target is within the range at +0x60 of the owner
-// (squared distances). Names and layouts are placeholders.
+// (squared distances).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkActor.h"
 #include "types.h"
 #include "game/CAttack.h"

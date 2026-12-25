@@ -1,6 +1,7 @@
 // CEmmyGrabSamusAttack's unit: the attack's update. Base update, the grab state machine stepped with the time
 // scaled by the owner's rate, the owner and the player pulled towards the grab point, and the grab effect kept
-// on the model's point while the player's flag holds. Names and layouts are placeholders.
+// on the model's point while the player's flag holds.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkUpdatedStateMachine.h"
 #include "base/global/CStrId.h"
 #include "base/math/CVector.h"

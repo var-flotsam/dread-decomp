@@ -2,7 +2,8 @@
 // of a camera-rail node, and the array helpers around its records: element moves and erasure,
 // iterator Begin/End (their cached value re-pointed by fn_7100c0621c / fn_7100c051e8), the cached
 // (index, element) value's move constructor and move assignment, and an array of word pairs (copy
-// constructor, insertion, grow-to-index). Names and layouts are placeholders.
+// constructor, insertion, grow-to-index).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/UnkCloneHelpers.h"

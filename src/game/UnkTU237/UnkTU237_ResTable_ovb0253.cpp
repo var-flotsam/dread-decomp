@@ -1,5 +1,6 @@
 // Unit 237 (a table of indexed resources, no reliable name): the constructor of a table with three
-// index arrays (by kind) and a chained map of 11 buckets. Names and layouts are placeholders.
+// index arrays (by kind) and a chained map of 11 buckets.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkChainedMap.h"
 #include "base/global/CRntVector.h"
 #include "types.h"

@@ -1,8 +1,8 @@
 // CKraidAcidBlobsAttack unit (tools/tu_map.py, the name from reflection): restarts the attack. After the
 // base restart (fn_71005f2018) it clears the flag at +0x38 and the counters at +0x40 and +0x48, then picks
 // the next pattern at +0x44: 0 when the owner (+0x30) has one pattern (+0x118), otherwise a random one
-// different from the current. The single-pattern case is laid out first (hence the expect). Names and
-// layouts are placeholders.
+// different from the current. The single-pattern case is laid out first (hence the expect).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CKraidAttack.h"
 #include "types.h"
 

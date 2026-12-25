@@ -1,6 +1,6 @@
 // Unit 2640: the "set by move at index" slot of an array of 0x50-byte records (a word, an array of file-path
-// records and a block of settings). An index past the end of a growable array grows it first. Names and
-// layouts are placeholders.
+// records and a block of settings). An index past the end of a growable array grows it first.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "../UnkUnit2601/UnkUnit2601_VecCopy_b56.h"

@@ -4,6 +4,7 @@
 // descriptor): a CRntString with room for 0x100 characters in place. Its constructor (fn_71000a01c8) builds the
 // string on the allocator that follows it (CRntString_InitWithAllocator), whose virtual table is
 // g_inline_string_256_allocator_vtable; game_aca57c/UnkBufferString.h builds the same strings on the stack.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntString.h"
 #include "types.h"
 

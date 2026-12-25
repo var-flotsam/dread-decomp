@@ -1,6 +1,7 @@
 // CLifeComponent's unit (tools/tu_map.py unit 2715): the life component's base constructor (fn_710115f7bc):
 // the component base, the vtable, cleared life values, the root name "DC_Root", an empty string, cleared
-// state and seven empty arrays (two groups of three with a flag, then one). Names and layouts are placeholders.
+// state and seven empty arrays (two groups of three with a flag, then one).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/global/CRntString.h"

@@ -1,6 +1,6 @@
 // CComputeAttackPositionAction's unit: when the actor's AI wants an attack position and the movement is in
 // mode 1, runs a path side search from the actor toward its target and publishes the point found.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <functional>
 
 #include "base/global/CStrId.h"

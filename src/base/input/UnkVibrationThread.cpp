@@ -1,7 +1,7 @@
 // From unit 47 of tools/tu_map.py (0x710006f390-0x7100070740, no class hint): the vibration thread's
 // loop, which runs the nn::hid vibration nodes' sampling once per sample interval until the thread
-// is told to stop. Names and layouts are placeholders.
-// Holds fn_710006f390.
+// is told to stop. Holds fn_710006f390.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/timeline/CEvent.h"
 #include "base/input/UnkHidVibration.h"
 #include "game/UnkTU0.h"

@@ -1,6 +1,6 @@
 // Unit 2568: gives the navigation-mesh manager a mesh: clears the table of the old one's trackers, then adds
-// one entry per name of the mesh's path records, whose tracker holds every record in its cell's list. Names
-// and layouts are placeholders.
+// one entry per name of the mesh's path records, whose tracker holds every record in its cell's list.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/UnkDestructors.h"

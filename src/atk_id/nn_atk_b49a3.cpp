@@ -1,7 +1,7 @@
 // nn::atk unit (tools/tu_map.py unit 2772): optional parameters after a flag word at +0x14, one 4-byte
 // slot for each low bit that is set, in bit order (as in src/atk_id/nn_atk_b34a3.cpp). fn_7101210178
-// returns the block plus the offset in bit 8's slot, or null when bit 8 is clear. Names and layouts are
-// placeholders.
+// returns the block plus the offset in bit 8's slot, or null when bit 8 is clear.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkTU2772.h"
 #include "types.h"
 

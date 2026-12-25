@@ -1,7 +1,8 @@
 // CGrappleBeamComponent unit (tools/tu_map.py, unit 1277): whether a target position is in reach of the beam:
 // from the owner's position (the translation column of the transform at +0x38), or the point fn_710081b920 answers
 // when it is not zero, within fMaxLength, and beyond fMaxLengthToStartRetract only where the render manager
-// projects it (fn_7100219588). Names and layouts are placeholders.
+// projects it (fn_7100219588).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/reflection/ReflectedAttributes.h"
 #include "game/UnkGrappleAnswer_b50.h"
 #include "game/UnkGrappleVec3_ovb0047.h"

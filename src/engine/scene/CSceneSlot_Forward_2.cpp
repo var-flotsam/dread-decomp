@@ -1,7 +1,8 @@
 // engine::scene::CSceneSlot (tools/tu_map.py unit 281, beside CSceneSlot_Forward.cpp): when the
 // object at +0xa0 is present, forwards the flag and the addresses of two 8-byte keys, taken by value,
 // to fn_71001ef494 and returns its result (a word, not a flag: it comes back unmasked), 0 without the
-// object. Names are placeholders.
+// object.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 
 struct UnkKeyTarget281;

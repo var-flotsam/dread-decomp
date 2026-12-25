@@ -3,6 +3,7 @@
 // +0x18, which is destroyed (its base vtable is restored, then its string id released);
 // state 2 holds nothing to destroy. Both go back to state 0; any other state is left alone.
 // Six copies, one per element type.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "game/UnkTU936.h"
 #include "types.h"

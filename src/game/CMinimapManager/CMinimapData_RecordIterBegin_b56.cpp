@@ -2,7 +2,8 @@
 // (UnkRecord60_7100e5493c of src/game_aca57c/fn_7100e5493c.cpp) with base::UnkCollectionIter iterators: a
 // temporary (index, element) iterator is built and synced inline, copied to the output unless it is
 // the output, the output synced out of line (fn_7100e46b58), and the temporary's value reset (state
-// 1 owns an index and a record holding two arrays). Names and layouts are placeholders.
+// 1 owns an index and a record holding two arrays).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkCollectionIter.h"
 #include "base/global/CRntVector.h"
 #include "types.h"

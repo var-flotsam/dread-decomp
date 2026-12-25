@@ -2,6 +2,7 @@
 // capped at 16000 (-1 also meaning 16000): with a zero time it jumps there and tells the
 // listener the new value, otherwise it starts a transition from the current value. Called by
 // fn_71000fc98c.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkTU99.h"
 #include "types.h"
 

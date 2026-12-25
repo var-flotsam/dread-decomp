@@ -1,6 +1,7 @@
 // CCentralUnitAIComponent's unit (tools/tu_map.py unit 614): for each of the component's links at
 // +0x146d0, takes a copy of it, resolves the copy, and flags the linked object's AI component, or else
-// its Rinka unit and part. Names and layouts are placeholders.
+// its Rinka unit and part.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/CountedRef.h"
 #include "base/global/CRntVector.h"
 #include "game/CAISmartObjectComponent.h"

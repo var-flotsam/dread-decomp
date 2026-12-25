@@ -1,5 +1,6 @@
 // Unit 2666 (lua bindings): msemenu_ingame.AppendMenuInfo, which reads the tunable menu from Lua, walks
-// its table of value arrays and hands the table to the tunable manager. Names and layouts are placeholders.
+// its table of value arrays and hands the table to the tunable manager.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/tunable/CTunableManager.h"
 #include "game/CTunableMenuHelperClass.h"
 #include "game/UnkTU2677.h"

@@ -2,6 +2,7 @@
 // is (within 0.001) at the start point; otherwise its projection must fall on the segment
 // (or, when `extended`, within the tolerance past either end) and its distance from the
 // segment's line must be within the tolerance.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 
 #include "base/math/CVector.h"

@@ -1,5 +1,6 @@
 // CBTObserverComponent unit (unit 2216 of tools/tu_map.py): clears the slot at +0xd0 of the game manager's
-// object at +0x1af8 when it points at this object's member at +0x30. Names and layouts are placeholders.
+// object at +0x1af8 when it points at this object's member at +0x30.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkGameManager.h"
 #include "types.h"
 

@@ -2,6 +2,7 @@
 
 // What CAttackComponent keeps of its hits and who it tells of them. No RTTI, reflected type or string names these
 // types; the names are inferred from use.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "base/math/CVector.h"
 #include "types.h"

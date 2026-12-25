@@ -1,6 +1,7 @@
 // Unit 1443: one movement step. It requests the movement's action and, unless the cast along the velocity
 // is blocked on the spot or the owner is held or frozen, plays it and applies the motion. The velocity is
-// then clamped to the maximum speed. Names and layouts are placeholders.
+// then clamped to the maximum speed.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/timeline/TLayers.h"
 #include "base/math/CVector.h"
 #include "base/math/CVectorOps.h"

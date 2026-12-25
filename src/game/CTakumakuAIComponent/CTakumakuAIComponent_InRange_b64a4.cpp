@@ -1,6 +1,7 @@
 // CTakumakuAIComponent unit (tools/tu_map.py): false unless fn_71010fe668; true when fn_71010fc68c
 // gives no distance; otherwise whether that distance is at least the one fn_71006d4680 gives (squared
-// compare). Names are placeholders.
+// compare).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 
 struct UnkTakumakuAI_b64a4;

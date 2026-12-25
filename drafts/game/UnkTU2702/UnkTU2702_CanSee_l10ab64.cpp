@@ -1,6 +1,6 @@
 // Unit 2702 (hint CAIComponent): whether the AI, from a place given beside it, sees its target: its position, the
 // colliders named by the parts mask (chest, body, leg), both sides of the AI's own body, or the way there in steps.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "base/math/CVector.h"
 #include "base/math/CVectorOps.h"

@@ -1,7 +1,8 @@
 // CMeleeComponent (unit 1421): starts the melee action on the owner's character class. The action is
 // the component's own id, else the one the owner's action source names, else one picked from the
 // owner's movement state (morph ball, wall, facing); it is sent with mode 3 when it is forced or
-// already playing, 1 otherwise. Names and layouts are placeholders.
+// already playing, 1 otherwise.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 
 #include "../../../src/game_s2/UnkSpitSend.h"

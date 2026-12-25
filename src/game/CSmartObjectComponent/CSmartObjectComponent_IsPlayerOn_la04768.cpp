@@ -1,6 +1,7 @@
 // CSmartObjectComponent unit: whether the player stands on the smart object: its bounds (the collider under
 // the id table's name, widened by every "smartobject_fake" collider) must hold the player's x, widened by most
-// of the player's half width, and the player's y must be near its top. Names and layouts are placeholders.
+// of the player's half width, and the player's y must be near its top.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "base/math/CVectorOps.h"

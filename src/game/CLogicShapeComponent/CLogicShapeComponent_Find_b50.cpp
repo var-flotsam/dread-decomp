@@ -1,7 +1,8 @@
 // CLogicShapeComponent unit (tools/tu_map.py): the CLogicShapeComponent that the game manager's list for
 // the class id (fn_7100de94cc) holds for `key` (fn_710024e2e8), when it is of the class (fn_710009d50c
 // against the type in the unit's TU data; the getter runs first so the type is registered), else null.
-// Same shape as src/game/CLandmarkComponent/CLandmarkComponent_Find_b49a4.cpp. Names are placeholders.
+// Same shape as src/game/CLandmarkComponent/CLandmarkComponent_Find_b49a4.cpp.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"

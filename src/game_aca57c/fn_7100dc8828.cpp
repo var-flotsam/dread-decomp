@@ -2,6 +2,7 @@
 // singleton's data (unless that data is locked at 0xe8), then tell the singleton (created on
 // first use) through fn_7101203854. Three getters read the same properties (false when the
 // section is missing).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/ReflectedAttributes.h"

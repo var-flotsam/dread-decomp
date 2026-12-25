@@ -1,5 +1,6 @@
 // Unit 2647 (sound::CAudioPreset): the copy assignment of a reflected iterator value over the bank of
-// presets (two lists of file-path ids each). Names and layouts are placeholders.
+// presets (two lists of file-path ids each).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkCollectionIter.h"
 #include "base/UnkResPathVec.h"
 #include "types.h"

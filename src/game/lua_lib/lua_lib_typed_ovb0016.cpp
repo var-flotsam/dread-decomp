@@ -1,7 +1,8 @@
 // Unit 2618 (tools/tu_map.py, "lua_lib"): helpers and metamethods of the typed values the Lua scripts see
 // (full userdata with the "__TypedValueType" metatable holding a reflected value, base/reflection/UnkReflValue.h).
 // fn_71000a1ed4 compares two values, fn_7100fbd670 and fn_7100fc0a80 read and write a member by name, and
-// fn_71010a4740 is the userdata test (luaL_checkudata without the error). Names and layouts are placeholders.
+// fn_71010a4740 is the userdata test (luaL_checkudata without the error).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../../lib/lua/lauxlib.h"
 #include "../../../lib/lua/lua.h"
 #include "base/global/CFilePathStrId.h"

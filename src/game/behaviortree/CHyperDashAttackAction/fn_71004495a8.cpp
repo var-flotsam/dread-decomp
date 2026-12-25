@@ -1,6 +1,7 @@
 // Constructor of a node: runs its base constructor, sets the vtable, builds an empty string at
 // +0x30, leaves an id as the empty string, clears the remaining fields and gives an embedded
 // listener its vtable.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkNamedRegistry.h"
 #include "base/global/CStrId.h"
 #include "game/CAbilityGhostAura.h"

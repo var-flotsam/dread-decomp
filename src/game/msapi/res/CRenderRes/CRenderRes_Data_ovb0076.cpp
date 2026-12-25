@@ -1,6 +1,6 @@
 // msapi::res::CRenderRes's unit (tools/tu_map.py): a render resource's destructor (its data object
 // by kind, then the base, fn_71000e9670), and a list of file-path ids built from an array of them.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/UnkResPathVec.h"

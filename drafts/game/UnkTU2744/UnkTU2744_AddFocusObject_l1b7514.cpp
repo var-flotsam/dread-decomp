@@ -1,7 +1,8 @@
 // Unit 2744 (gui/scripts/guimanager.lua): the GUI root is told that an object gained the property
 // game/UnkGuiDisplayObject.h describes: unless its list already refers to the object, a weak
 // reference to it goes into the list, ordered by the objects' priority (+0x138; negative ones go
-// last). Names and layouts are placeholders.
+// last).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <stddef.h>
 
 #include "base/global/CRntVector.h"

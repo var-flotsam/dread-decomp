@@ -1,6 +1,6 @@
 // Unit 365 ("navmesh::CNavMeshGenerator"): takes a segment into the list of open ones. One that overlaps
 // or crosses an open segment removes it, and the parts of both are reported instead.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 // The original has several copies of libc++'s std::__throw_bad_function_call; this unit calls the one
 // at 0x71002a7bf0, so it is declared under that address before <functional> defines it.

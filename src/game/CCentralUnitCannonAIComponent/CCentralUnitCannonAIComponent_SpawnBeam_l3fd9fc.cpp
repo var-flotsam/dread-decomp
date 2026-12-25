@@ -1,5 +1,6 @@
 // CCentralUnitCannonAIComponent's unit: spawns the cannon's beam actor, places it at the model's muzzle node
-// (else at the owner, facing its z axis) and starts its beam movement component. Names and layouts are placeholders.
+// (else at the owner, facing its z axis) and starts its beam movement component.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/Matrix44.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkClassGetters.h"

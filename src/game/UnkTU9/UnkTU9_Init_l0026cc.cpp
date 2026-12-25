@@ -1,6 +1,6 @@
 // Unit 9 (tools/tu_map.py): sets up a block of tuning values, a few scalars and two flags and then a run of
 // colours (base::color::CColor4F); the colours are cleared first.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/color/CColor4F.h"

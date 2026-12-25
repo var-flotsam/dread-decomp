@@ -1,6 +1,6 @@
 // lua_bind's unit (tools/tu_map.py): a script binding that logs a "professor encounter" message to the
 // game manager's message log, with its list of names turned into string ids as the message's arguments.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../../lib/lua/lua.h"
 #include "base/UnkDestructors.h"
 #include "base/UnkVtableList.h"

@@ -3,7 +3,8 @@
 // empty string id at +0x598, the members from +0x5b8 (each by its own constructor), then the flags at
 // +0x4fc (both set, one halfword store) and +0x409 (cleared). fn_71006905c0 is the destructor: the
 // members in reverse, the string id released, the two members at +0x558 and +0x528, then the base
-// destructor (fn_710041a230). Names and layouts are placeholders.
+// destructor (fn_710041a230).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"
 #include "game/CCharClassBossAIComponent.h"

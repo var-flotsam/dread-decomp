@@ -1,6 +1,7 @@
 // CSamusFloorSlideMovementState (unit 1459): leaves the slide. When the movement is still moving
 // (+0xf9) it requests one movement state and pushes the movement on at its speed in the direction it
-// faces; otherwise it requests another. Names and layouts are placeholders.
+// faces; otherwise it requests another.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../../game_s2/UnkSpitSend.h"
 #include "base/math/CVector.h"
 #include "game/CAbilityGhostAura.h"

@@ -1,8 +1,8 @@
 // CSensorDoorComponent's destructors (complete and deleting) (tools/tu_map.py, the name from reflection): the vtable, then the
 // two value holders at +0x108 and +0x178 (the layout of base::UnkValueHolder: their four cleared pairs,
 // their vtable and the reflected value, fn_71000a1c60) and the zeroed member at +0x58 (vtable
-// unk_7101a70cb0), then the component base destructor (fn_71010c4194). Names and layouts are
-// placeholders.
+// unk_7101a70cb0), then the component base destructor (fn_71010c4194).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "base/reflection/UnkReflCast.h"
 #include "base/reflection/UnkReflValue.h"

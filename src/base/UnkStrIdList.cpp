@@ -1,7 +1,8 @@
 // A list of string ids from unit 39 of tools/tu_map.py (low confidence; no class hint): nodes of
 // {id, a word, next} from an allocator, with a count, head and tail, and a deferred callback set at
 // +0x30 told when the list is emptied (src/game_s1/fn_71000303c0.cpp). Holds the clear
-// (fn_710002fa90). Names and layouts are placeholders.
+// (fn_710002fa90).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkCloneHelpers.h"
 #include "base/DeferredSet.h"
 #include "base/global/CRntVector.h"

@@ -1,5 +1,6 @@
 // GUI::CScene3D: loads a camera animation resource by path, keeps it and hands it to the
-// animation player that reads it. Names and layouts are placeholders.
+// animation player that reads it.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkResKey.h"
 #include "game/msapi/res/CRenderRes.h"
 #include "types.h"

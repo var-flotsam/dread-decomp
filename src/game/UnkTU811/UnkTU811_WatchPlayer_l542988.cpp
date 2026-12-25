@@ -1,6 +1,7 @@
 // UnkTU811 (CEmmyAIComponent's unit): keeps track of where the player goes. While they stay in one place for long,
 // the E.M.M.I. looks for a vantage point or starts discharging its level; once they are away from that point, or it
-// loses them, the track starts over. Names and layouts are placeholders.
+// loses them, the track starts over.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkLinkedList.h"
 #include "base/global/CStrId.h"
 #include "base/math/CVector.h"

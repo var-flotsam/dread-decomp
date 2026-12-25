@@ -1,6 +1,6 @@
 // Unit 330 of tools/tu_map.py: under the player's mutex, asks its movie extractor for each track's
 // description (fn_71002233c4) and appends the ones with a known kind and codec to its track list.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "../../game_aca57c/UnkBufferString.h"

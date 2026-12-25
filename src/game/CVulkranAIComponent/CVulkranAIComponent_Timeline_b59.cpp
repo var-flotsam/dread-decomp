@@ -1,7 +1,8 @@
 // CVulkranAIComponent's unit (tools/tu_map.py): two timeline setters with one body. When the owner's
 // (+0x30) timeline (+0x2e8) and the object at +0x146c8 are both there, each sets the id its own
 // getter returns for that object (fn_71006dac84 or fn_71006dac70) to the all-flags mask (as
-// src/game/CKraidAIComponent/fn_7100600c98.cpp). Names are placeholders.
+// src/game/CKraidAIComponent/fn_7100600c98.cpp).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../game_s2/UnkSpitSend.h"
 #include "game/UnkActor.h"
 #include "game/UnkTimelineCalls.h"

@@ -1,6 +1,7 @@
 // CDropterAIComponent's unit (tools/tu_map.py unit 780): rebuilds a shape around the Dropter from two half
 // circles, then fans triangles from the owner's position to each side of its first outline and hands the mesh to two
-// scene objects. Names and layouts are placeholders.
+// scene objects.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "base/math/CVector4D.h"
 #include "base/math/Vector3.h"

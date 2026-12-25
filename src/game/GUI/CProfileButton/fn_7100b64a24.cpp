@@ -1,6 +1,7 @@
 // GUI::CProfileButton's unit (tools/tu_map.py unit 1712): gaining focus. After CButton's step
 // (fn_71011bf558), the "Content.Options" label of the button's container is shown when the button's
-// profile slot (on the main menu) is used, hidden otherwise. Names and layouts are placeholders.
+// profile slot (on the main menu) is used, hidden otherwise.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntString.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"

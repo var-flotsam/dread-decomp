@@ -1,6 +1,7 @@
 // CQuetzoaEnergyWaveAttack (tools/tu_map.py unit 968): launches the wave. Spawns the actor the AI component
 // names, aims it at the target from the owner (or, failing that, from the AI component's fallback point when
-// it is close enough), places it and starts its movement along the aim. Names and layouts are placeholders.
+// it is close enough), places it and starts its movement along the aim.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 
 #include "base/math/Matrix44.h"

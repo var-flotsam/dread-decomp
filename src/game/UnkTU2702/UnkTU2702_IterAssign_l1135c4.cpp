@@ -1,5 +1,6 @@
 // Unit 2702 (CAIComponent): the copy assignment of an iterator's cached (index, callback set element)
-// value, shaped as the water pool's. Names and layouts are placeholders.
+// value, shaped as the water pool's.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/ErasedValueVector.h"
 #include "base/CountedRef.h"
 #include "types.h"

@@ -1,7 +1,8 @@
 // CDemolitionBlockComponent's unit (tools/tu_map.py unit 1211): stores a value at +0x7c, makes sure the component
 // is set up (slot 0x88 when the flag at +0x78 is clear), sends the owner's +0x220 object a "move" request
 // over all timeline layers, hooks the callback fn_71007b1a24 up to it (link at +0xc0, handle at +0xd8) and
-// switches the owner's +0x2a0 component off. Names and layouts are placeholders.
+// switches the owner's +0x2a0 component off.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../game_s2/UnkSpitSend.h"
 #include "base/global/CStrId.h"
 #include "base/global/timeline/TLayers.h"

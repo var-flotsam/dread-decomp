@@ -1,5 +1,6 @@
 // Unit 2661 (CCutscene::CTunableCutscene): the clip's start frame plus the own offset in seconds,
-// snapped to a whole frame when within 0.01. Names and layouts are placeholders.
+// snapped to a whole frame when within 0.01.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 
 #include "types.h"

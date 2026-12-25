@@ -1,5 +1,5 @@
 // Unit 2177: assignment of an in-place counted array of 0x28-byte records.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "types.h"

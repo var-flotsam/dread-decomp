@@ -1,7 +1,8 @@
 // CCharClassGrabComponent's unit (tools/tu_map.py unit 1190): the constructor (fn_71007905b8): the base
 // constructor fn_71011acd10, the two vtables (at 0 and +0x58), a cleared block with the default allocator
 // and flags 0x13, an empty string id at +0x88, all timeline layers (base/global/timeline/TLayers.h, the
-// reflected default of oAnimationLayers) at +0x90 and 0x10cc at +0x18. Names and layouts are placeholders.
+// reflected default of oAnimationLayers) at +0x90 and 0x10cc at +0x18.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/global/CRntVector.h"

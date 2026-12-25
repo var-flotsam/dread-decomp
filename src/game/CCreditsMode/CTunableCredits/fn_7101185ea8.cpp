@@ -1,6 +1,7 @@
 // Deleting destructor of a large object: restores the vtable, releases two references, destroys
 // a member (fn_710119ad3c) and a list of plain nodes, runs the base destructor (fn_71011867d4)
 // and frees the object.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/global/CRntVector.h"

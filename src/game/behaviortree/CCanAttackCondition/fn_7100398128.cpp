@@ -1,6 +1,7 @@
 // Constructor of a node (as in fn_7100374984, src/game/behaviortree/CSetClockwiseDirBlcValueAction/fn_7100374984.cpp) whose name is a string:
 // runs its base constructor (fn_71003944e8), sets the vtable, initialises its fields, then runs
 // the post-construction virtual call.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/global/CRntString.h"

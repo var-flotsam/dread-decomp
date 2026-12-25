@@ -1,6 +1,7 @@
 // Unit 2553 (CGameManager::CTunableGameManager): creates an entity from its class under `name` made unique: an
 // actor when the class is a CCharClass, a plain entity otherwise; adds it to the manager's entity list when
-// asked to. Names and layouts are placeholders.
+// asked to.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../game_aca57c/UnkBufferString.h"
 #include "base/UnkLinkedList.h"
 #include "base/global/CRntString.h"

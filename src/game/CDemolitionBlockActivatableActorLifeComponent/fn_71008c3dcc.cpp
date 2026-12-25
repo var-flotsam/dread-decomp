@@ -1,6 +1,7 @@
 // CDemolitionBlockActivatableActorLifeComponent unit: on the first pass (state 1) takes the handle built from the
 // controller at +0x470 into the slot at +0x4a0, then hands the slot's target and two string ids of the
-// object at +0x4a8 to fn_710082e5ec. Names and layouts are placeholders.
+// object at +0x4a8 to fn_710082e5ec.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/CountedRef.h"
 #include "base/global/CStrId.h"
 #include "types.h"

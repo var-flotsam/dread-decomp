@@ -1,6 +1,7 @@
 // CRockDiverSpawnPointComponent: its constructor (fn_7100a1b6b4). The spawn point base constructor
 // fn_71011258e4, the vtable and cleared fields from +0x3b8, then the class-entry pass of
-// base::core::CBaseObject (fn_7100023854). Names and layouts are placeholders.
+// base::core::CBaseObject (fn_7100023854).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/core/CBaseObject.h"
 #include "game/UnkTU2704.h"
 #include "types.h"

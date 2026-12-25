@@ -1,6 +1,7 @@
 // Two copies of a record's move constructor: two words, a string id that is copied, a string id
 // that is taken over (the source is left holding the empty id), seventeen words and three flags;
 // a fourth flag is cleared.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/global/CStrId.h"

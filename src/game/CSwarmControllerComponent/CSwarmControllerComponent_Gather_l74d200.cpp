@@ -1,6 +1,6 @@
 // CSwarmControllerComponent's unit: hands the valid swarm members near a point to a searcher, drawing on each
 // member's charge, and records the ones taken in the searcher owner's group (created on demand).
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/global/CRntSmallDictionary.h"

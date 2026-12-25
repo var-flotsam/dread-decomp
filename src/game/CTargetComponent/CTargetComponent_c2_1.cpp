@@ -1,5 +1,6 @@
 // Writes one of an object's named settings (a name, through the object at +0x40). Other keys go
-// to the base handler (fn_71010c4250). Layouts are placeholders.
+// to the base handler (fn_71010c4250).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntString.h"
 #include "../../game_s7/UnkPropS7.h"
 #include "game/UnkComponent.h"

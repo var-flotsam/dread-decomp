@@ -1,5 +1,6 @@
 // Unit 437 (aim component): picks the turn action for the aim and fills the animation request for it,
-// keeping the aim's state at 7 while turning by a large angle. Names and layouts are placeholders.
+// keeping the aim's state at 7 while turning by a large angle.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "base/global/timeline/TLayers.h"
 #include "base/math/Matrix44.h"

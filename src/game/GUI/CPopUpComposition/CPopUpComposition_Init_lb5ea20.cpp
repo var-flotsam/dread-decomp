@@ -1,6 +1,7 @@
 // GUI::CPopUpComposition's unit (tools/tu_map.py): sets the pop-up up. Registers its input handler
 // for events 0x11 and 0x12, then keeps weak references to two children: the one the static id names
-// (told to start its fade) and "FadeScreen". Names and layouts are placeholders.
+// (told to start its fade) and "FadeScreen".
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <functional>
 
 #include "base/global/CStrId.h"

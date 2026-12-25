@@ -1,6 +1,6 @@
 // CBreakableVignetteComponent unit: stores the component's flag under its owner's name in the
 // OCCLUDER_VIGNETTES map of the current scenario's blackboard section (read, set or add, write back).
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkCloneHelpers.h"
 #include "base/global/CRntSmallDictionary.h"
 #include "base/global/CStrId.h"

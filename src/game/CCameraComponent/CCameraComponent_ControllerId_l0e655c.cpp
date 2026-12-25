@@ -1,6 +1,6 @@
 // CCameraComponent (unit 2691): script binding. Reads a logic camera's name, finds the logic
-// camera the game manager has for it and stores its controller's id in the reflected value `out`. Names and layouts
-// are placeholders.
+// camera the game manager has for it and stores its controller's id in the reflected value `out`.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "base/reflection/UnkReflCast.h"

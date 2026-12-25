@@ -1,8 +1,8 @@
 // Unit 1632 of tools/tu_map.py: the engine's array of type-erased values (base/ErasedValueVector.h)
 // and the text form of such a list of values: a copy of the array, the array built from a text of
 // pieces split at a separator (each piece an unsigned number in brackets or a string id), the
-// pieces joined back into one text, and a comparison of two lists of typed values. Names and
-// layouts are placeholders.
+// pieces joined back into one text, and a comparison of two lists of typed values.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 #include <stdlib.h>
 

@@ -1,6 +1,6 @@
 // CObsydomithonAIComponent's unit: the component's start. Listens to the owner's animation, sends it an
 // action, keeps the named collider and its box size, resets the state and faces the owner.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/timeline/TLayers.h"
 #include "base/math/UnkZeroVector3.h"
 #include "base/reflection/CClass.h"

@@ -1,5 +1,6 @@
 // Copy constructor of a polymorphic record of seven string ids. fn_7100968b6c is an identical
 // copy.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/global/CStrId.h"

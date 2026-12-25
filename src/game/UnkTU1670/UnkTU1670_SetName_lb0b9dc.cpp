@@ -1,5 +1,5 @@
 // Unit 1670: sets the object's name (at +0x8) to `name` lower-cased (ASCII).
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntString.h"
 #include "types.h"
 

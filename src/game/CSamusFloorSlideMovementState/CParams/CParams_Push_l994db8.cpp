@@ -1,6 +1,7 @@
 // CSamusFloorSlideMovementState (unit 1459): pushes the slide on with the movement's velocity, x set to the slide
 // speed in the facing direction. A movement that keeps sliding takes the push; otherwise the state asks for the
-// next movement state with it. Names and layouts are placeholders.
+// next movement state with it.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/Matrix44.h"
 #include "base/math/CVector.h"
 #include "base/reflection/UnkClassGetters.h"

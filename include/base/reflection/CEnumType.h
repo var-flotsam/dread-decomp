@@ -8,6 +8,7 @@
 // Enum descriptors are globals built by their TU's static initialiser (which also adds the
 // values), not by lazy getters. Only the constructors are generated so far
 // (src/reflection_types/, tools/gen_types.py).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 
 #include "base/reflection/CClass.h"
 #include "base/reflection/TypeObject.h"

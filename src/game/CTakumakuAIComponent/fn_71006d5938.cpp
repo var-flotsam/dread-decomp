@@ -1,5 +1,6 @@
 // CTakumakuAIComponent unit (tools/tu_map.py unit 1079): the base check (fn_7101110cb0), else, with the
-// owner's movement (+0x218), what fn_71010cab0c says of it. Names and layouts are placeholders.
+// owner's movement (+0x218), what fn_71010cab0c says of it.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CEnemyMovement.h"
 #include "types.h"
 

@@ -4,6 +4,7 @@
 // death track and the float at +0x54 of the player object (+0x1c0) is not positive, either starts
 // the countdown (0.33 s, after a player call, unless the effect object at +0x1040 of the manager is
 // busy) or runs it down and calls vtable slot 0x180 of the player object when it expires.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/reflection/UnkClassGetters.h"
 #include "game/CChozoWarriorXUltimateGrabAttack.h"
 #include "game/UnkAnimationComponent.h"

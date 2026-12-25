@@ -1,7 +1,7 @@
 // CShakernautDoubleGroundShockAttack unit (tools/tu_map.py unit 1041): moves the attack to its next state
 // when the current animation ends, handing each new state's animation id to fn_71006a4d74; states 7 and 8
 // first tell the CShakernautAIComponent (fn_71006b1228) and state 10 ends the attack (fn_71006a45e8).
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"

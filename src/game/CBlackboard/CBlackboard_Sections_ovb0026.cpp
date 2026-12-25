@@ -3,7 +3,7 @@
 // nodes are listed from +0x70, a fallback group at +0x78) and adding sections to them, flagging
 // every section, a property's type letter, the lower-case file names, clearing the blackboard and
 // writing it (or one group of it) to a file.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/UnkCloneHelpers.h"

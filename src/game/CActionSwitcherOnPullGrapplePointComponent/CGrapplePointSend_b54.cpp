@@ -6,7 +6,8 @@
 // same unit) is the pull-state handler: past fn_710082cacc, state 1 sets the flag at +0x98 and,
 // when there is a sub-object to send to, sends the hash of the string id at +0xa0 (with the other
 // second descriptor, UnkNamedSend_b54.h), calls fn_710082cee4(0) and fn_7100d7c828 on the owner,
-// then fn_710082cf08(1). Names are placeholders.
+// then fn_710082cf08(1).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../game_s2/UnkSpitSend.h"
 #include "../UnkNamedSend_b54.h"
 #include "base/global/CStrId.h"

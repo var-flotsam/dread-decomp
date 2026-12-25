@@ -1,6 +1,7 @@
 // Unit 108: whether a point lies in a closed 2D polygon, or within a tolerance of its outline. Either counts the
 // edges the point's horizontal crosses, or follows a ray through the middle of the first edge to the nearest edge
-// it meets and looks at which side of it the point is. Names and layouts are placeholders.
+// it meets and looks at which side of it the point is.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 
 #include "base/math/CVector.h"

@@ -1,5 +1,6 @@
 // Unit 2666 Lua binding: sets a property of a section of the blackboard of the entity named by argument 1,
-// from a value of the type the letter in argument 4 names (b, f, i or s). Names and layouts are placeholders.
+// from a value of the type the letter in argument 4 names (b, f, i or s).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../../lib/lua/lauxlib.h"
 #include "../../../lib/lua/lua.h"
 #include "../../game_aca57c/UnkBufferString.h"

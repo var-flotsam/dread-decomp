@@ -1,6 +1,7 @@
 #pragma once
 
-// UnkCutsceneActor_l7a58c0: one definition for the 2 sources that each wrote it out. Name and layout are placeholders.
+// UnkCutsceneActor_l7a58c0: one definition for the 2 sources that each wrote it out.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/CountedRef.h"
 #include "types.h"
 

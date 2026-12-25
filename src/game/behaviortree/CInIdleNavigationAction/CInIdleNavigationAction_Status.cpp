@@ -1,5 +1,6 @@
 // behaviortree::CInIdleNavigationAction's unit (tools/tu_map.py unit 487): the action's status from
-// two flags: 6 when either +0x38 or +0x39 is set, 5 otherwise. Names are placeholders.
+// two flags: 6 when either +0x38 or +0x39 is set, 5 otherwise.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 
 struct UnkInIdleNavigationAction_38a678 {

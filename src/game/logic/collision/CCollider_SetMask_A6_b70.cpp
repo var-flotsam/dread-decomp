@@ -1,7 +1,7 @@
 // game::logic::collision::CCollider's unit: changing a collider's mask at +0x64. A group (inline list
 // of children at +0x164: a u32 count followed directly by the pointers) forwards the change to every
-// child (slot 0xa0); a leaf tells its owner at +0x30 the old and the new mask. Names and layouts are
-// placeholders.
+// child (slot 0xa0); a leaf tells its owner at +0x30 the old and the new mask.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkTU2510.h"
 #include "game/logic/collision/CBroadphaseObject.h"
 #include "types.h"

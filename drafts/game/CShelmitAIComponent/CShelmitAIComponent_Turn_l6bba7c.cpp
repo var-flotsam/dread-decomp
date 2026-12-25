@@ -1,6 +1,7 @@
 // CShelmitAIComponent's unit: turns towards a target. Remembers the target, takes the angle between the
 // owner's facing and the direction to it (both positions from their models' root node when there is one),
-// plays the left or right turn action and passes the angle on in degrees. Names and layouts are placeholders.
+// plays the left or right turn action and passes the angle on in degrees.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 
 #include "../../../src/game_s7/PropertyBagS7.h"

@@ -1,6 +1,7 @@
 // CScorpiusAttack unit: after the shared attack update, when the attack's config enables it, sends the
 // attack's id under kind 0x722b01c64fe0ffe0 to the owner's character class (+0x220) with the config's
-// value; the id followed by "_taillayer" when the class knows that name. Names and layouts are placeholders.
+// value; the id followed by "_taillayer" when the class knows that name.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../game_s2/UnkSpitSend.h"
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"

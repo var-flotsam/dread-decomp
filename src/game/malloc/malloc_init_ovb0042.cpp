@@ -1,6 +1,7 @@
 // tools/tu_map.py unit 110's static initialiser: the SDK heap (nn::mem::StandardAllocator, whose
 // destructor fn_71001322a0 is registered with __cxa_atexit) and the screen's aspect ratio and its
-// inverse from the width and height words. Names are placeholders.
+// inverse from the width and height words.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include <nn/mem.h>

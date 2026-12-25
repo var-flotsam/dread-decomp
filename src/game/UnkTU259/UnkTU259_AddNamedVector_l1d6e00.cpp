@@ -1,5 +1,6 @@
 // Unit 259 (the graphics system): adds a named vector under a new key; fails when the key is
-// already in the table. Names and layouts are placeholders.
+// already in the table.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/global/CRntSmallDictionary.h"

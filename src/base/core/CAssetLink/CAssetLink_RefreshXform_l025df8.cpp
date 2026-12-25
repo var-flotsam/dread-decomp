@@ -1,6 +1,6 @@
 // Unit 32: refreshes a transform node's record (+0x28) from its parent's owner, or from a fallback
 // record when the owner has none, then applies the node's local matrix (+0x84) when it is attached.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/Matrix44.h"
 #include "game/UnkXformStaticZero32.h"
 #include "types.h"

@@ -1,5 +1,6 @@
 // CMovableGrapplePointComponent's unit (1292): the pull. Moves the owner 100 units away from the puller's side,
-// sets its mover going, spawns an effect on it and reports its position. Names and layouts are placeholders.
+// sets its mover going, spawns an effect on it and reports its position.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "base/math/CVector.h"
 #include "base/math/Matrix44.h"

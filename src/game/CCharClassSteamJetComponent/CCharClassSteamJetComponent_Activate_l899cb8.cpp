@@ -1,6 +1,7 @@
 // CCharClassSteamJetComponent unit: reads the jet's enabled flag from the scenario's blackboard section; when set,
 // starts the linked actor's effects, the other linked actor and the collision; when clear, notifies the jet's
-// actor. Names and layouts are placeholders.
+// actor.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/CountedRef.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkReflStatics.h"

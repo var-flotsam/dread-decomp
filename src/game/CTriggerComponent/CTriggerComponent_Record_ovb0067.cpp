@@ -2,7 +2,8 @@
 // CTriggerComponent_b47.cpp, move constructor fn_7100a63224): its destructor fn_7100a632e8 frees the
 // array of owned objects at +0x30 and releases the two string ids; fn_7100a6340c is its memberwise
 // move-assignment (the ids released and taken over, the plain fields copied, the array taken over
-// after its elements are destroyed). Names and layouts are placeholders.
+// after its elements are destroyed).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "game/CTriggerComponent.h"
 #include "game_s2/UnkOwnedList.h"

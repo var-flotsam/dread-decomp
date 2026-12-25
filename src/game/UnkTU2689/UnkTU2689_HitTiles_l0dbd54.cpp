@@ -1,6 +1,7 @@
 // The player's movement (unit 2689, CPlayerMovement by its neighbours): goes through what a move touched, in
 // order, and hits the breakable tiles the player's abilities can break (and the tiles the player's box covers at the
-// new position), until something solid stands in the way of the move. Names and layouts are placeholders.
+// new position), until something solid stands in the way of the move.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 
 #include "base/global/CRntVector.h"

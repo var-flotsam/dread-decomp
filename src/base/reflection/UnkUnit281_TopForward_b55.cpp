@@ -1,5 +1,6 @@
 // Unit 281 (tools/tu_map.py): calls forwarded to the object on top of a stack of pointers (+0x48,
 // count at +0x88).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 
 struct UnkUnit281Handler {

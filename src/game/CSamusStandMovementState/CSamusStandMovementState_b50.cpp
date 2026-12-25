@@ -1,7 +1,8 @@
 // CSamusStandMovementState unit (tools/tu_map.py, unit 1470): fn_71009b5460 picks the id (a hash)
 // of the animation to play from the movement (+0x38): with a positive speed (+0x7c) the moving one,
 // unless the settings' +0x79 allows the alternative and fn_71009ea3e4 holds while fn_71009ea664
-// doesn't; standing, one of two by the flag at +0x7e4. Always true. Names and layouts are placeholders.
+// doesn't; standing, one of two by the flag at +0x7e4. Always true.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkSamusSettings.h"
 #include "game/UnkTU1501.h"
 #include "types.h"

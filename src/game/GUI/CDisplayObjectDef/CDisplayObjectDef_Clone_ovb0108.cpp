@@ -3,7 +3,8 @@
 // (fn_71000ee314, as the blackboard writer in src/game/CBlackboard/CBlackboard_Sections_ovb0026.cpp
 // does), the new definition is set up as the read target (fn_71000f0568, mode 0xc, as the GUI
 // loaders in src/game/GUI/CGUIManager.cpp do), and fn_7100b09720 reads one into the other with
-// this unit's callbacks. Names and layouts are placeholders.
+// this unit's callbacks.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/reflection/CClass.h"
 #include "base/reflection/UnkReflCast.h"
 #include "base/reflection/UnkReflObjectRead.h"

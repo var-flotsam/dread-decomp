@@ -2,8 +2,8 @@
 // one (fn_710002df80: the root at the start of the table is prepended unless the path already holds
 // it, and backslashes become slashes), a file's existence and size (fn_710002eb04, fn_710002ec40),
 // reading a whole file into a new buffer (fn_710002ed98) and deleting a file, optionally committing
-// the save data (fn_710002f210). nn::fs results are taken as s32 (0 on success). Names and layouts
-// are placeholders.
+// the save data (fn_710002f210). nn::fs results are taken as s32 (0 on success).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/HeapBuffer.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CRntString.h"

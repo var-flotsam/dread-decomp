@@ -1,6 +1,7 @@
 // From unit 2613 of tools/tu_map.py (0x7100fb2988-0x7100fb7880, base::reflection names): the entry of
 // an object's array at +0x10 whose id (+0x10 of the entry) is `*id`, or null. The array is read
-// through its out-of-line accessor fn_7100fa916c (base::global::CRntVector's GrowAt). Names are placeholders.
+// through its out-of-line accessor fn_7100fa916c (base::global::CRntVector's GrowAt).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 
 struct UnkIdEntry_7100fb534c {

@@ -1,6 +1,7 @@
 // CAutclastChargeAttack (tools/tu_map.py): starts a charge on one side. Sets the attack's timeline key, takes
 // the side's point (pushed out along the owner's facing in state 1), grows the charge entries to reach the
-// side's slot and hands the slot to fn_71003b7000. Names and layouts are placeholders.
+// side's slot and hands the slot to fn_71003b7000.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "../../game_s2/UnkSpitSend.h"

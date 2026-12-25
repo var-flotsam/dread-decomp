@@ -1,5 +1,6 @@
 // Unit 56 (base::global::CRntFile): reads bytes from the file into a buffer up to the terminating
-// zero or 0x200 bytes, returning the count. Names and layouts are placeholders.
+// zero or 0x200 bytes, returning the count.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <string.h>
 
 #include "base/global/CRntFile.h"

@@ -1,6 +1,7 @@
 // lua_bind's unit (tools/tu_map.py): a script binding that finds an entity's door-like logic object
 // (fn_710055b104), turns a list of names into pairs of string ids and hands them to the object the
-// second argument names (fn_71006fa84c). Names and layouts are placeholders.
+// second argument names (fn_71006fa84c).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../../lib/lua/lua.h"
 #include "base/file/nx/CDeviceNX.h"
 #include "base/global/CRntString.h"

@@ -1,6 +1,6 @@
 // Unit 251 (as src/game/UnkSphereOwner.cpp): the sphere owner's update of its source, a light: steps its time
-// and re-reads its sphere, then moves its strength back and forth or at random. Names and layouts are
-// placeholders.
+// and re-reads its sphere, then moves its strength back and forth or at random.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <stdlib.h>
 
 #include "game/UnkSphere.h"

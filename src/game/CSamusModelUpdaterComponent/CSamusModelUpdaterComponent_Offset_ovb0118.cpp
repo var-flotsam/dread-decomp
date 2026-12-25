@@ -1,7 +1,8 @@
 // CSamusModelUpdaterComponent's unit (tools/tu_map.py): fn_710093ab9c, the model offset: while the
 // owner's animation has a CCharClassApplyGhostDashModelOffsetTrack record with a positive offset and the
 // game manager has its ability (fn_7100df554c), the ability's offset (fn_7100313074) for what is left of
-// the track's span; plus the height at +0x5324 of the owner's +0x208. Names and layouts are placeholders.
+// the track's span; plus the height at +0x5324 of the owner's +0x208.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/reflection/UnkClassGetters.h"
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkGameManager.h"

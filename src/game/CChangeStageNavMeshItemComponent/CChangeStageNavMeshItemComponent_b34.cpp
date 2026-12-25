@@ -1,5 +1,6 @@
 // CChangeStageNavMeshItemComponent's destructor body (vtable g_unk_7101a88328): the member at 0x48
 // is destroyed, both handles still held are released through the registry at 0x68, then the base.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CChangeStageNavMeshItemComponent.h"
 #include "game/UnkComponent.h"
 #include "game/UnkNavMeshItemMember.h"

@@ -1,6 +1,7 @@
 // CCollider's unit (2503): inserts a copy of an array of 8-byte elements at an index of an array of them,
 // moving the later ones up one place (growing the outer array first when it is full); appending is
-// fn_7100d43e70. Names and layouts are placeholders.
+// fn_7100d43e70.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/global/CRntVector.h"

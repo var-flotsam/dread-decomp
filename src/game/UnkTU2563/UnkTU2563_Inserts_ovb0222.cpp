@@ -1,6 +1,7 @@
 // CMinimapData's unit (tools/tu_map.py unit 2563, no reliable name): appends to keyed arrays (parallel item
 // and key arrays; the key is stored bitwise and retained). A copy of a string-id vector, and a layer moved in.
 // Names and layouts are placeholders inferred from the code (sibling: src/game/CMinimapData_3.cpp).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/UnkCloneRecords.h"

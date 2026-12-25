@@ -1,3 +1,4 @@
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../game_s7/UnkIter.h"
 #include "game/UnkTU2510.h"
 #include "types.h"

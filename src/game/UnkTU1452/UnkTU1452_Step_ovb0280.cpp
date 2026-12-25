@@ -1,14 +1,14 @@
 // Unit 1452 (tools/tu_map.py): two steps of the event holder (src/game/UnkUnit1452/UnkEventHolder_Dtor_A4_b74.cpp).
 // fn_71009803b8 clears the flag (+0xe0) and counter (+0xe4), then requests state 3 of its machine (+0x30) when the
 // object fn_710097f198 gives has its flag (+0x3a8) set, and applies whatever is pending (the state-machine
-// templates of src/game/UnkStateMachineSet_b60.cpp). fn_710098202c is described below. Names and layouts are
-// placeholders.
+// templates of src/game/UnkStateMachineSet_b60.cpp). fn_710098202c is described below.
 // Unit 1452 (tools/tu_map.py): a state's parameter step. The object fn_710097f1e0 gives is told (vf_0x1c8) the
 // owner (fn_710097f1b8) and the flag at +0xe0 when it is a CPullableGrapplePointComponent. With the flag set the
 // default CSamusStandMovementState::CParams request (as fn_7100990e14,
 // src/game/CSamusCrouchMovementState/CParams/CParams_Request_ovb0131.cpp) is stored into the reflected value
 // the caller passed, else fn_710097f71c does the work; fn_710097fe58 ends both. Names and layouts are
 // placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "base/reflection/UnkReflCast.h"

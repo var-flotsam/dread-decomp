@@ -1,6 +1,6 @@
 // CSamusMagnetGloveMovementState::CParams unit (tools/tu_map.py unit 1466): pulls the ends of a magnet wall segment in
 // along its direction, by less at an end where the next surface of the polygon is a wall or a 45-degree slope.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 
 #include "base/UnkNoArg.h"

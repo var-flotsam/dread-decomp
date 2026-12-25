@@ -1,7 +1,7 @@
 // Unit 437 (CAimComponent): builds the aim frame for an angle: the aim direction (the facing side turned by
 // the angle), the origin (the aim node's position from the animation, the owner's position without one), and
-// the corners and ends of the aim box from the side vector, width and lengths. Names and layouts are
-// placeholders.
+// the corners and ends of the aim box from the side vector, width and lengths.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/Matrix44.h"
 #include "base/math/Vector3.h"
 #include "base/reflection/UnkClassGetters.h"

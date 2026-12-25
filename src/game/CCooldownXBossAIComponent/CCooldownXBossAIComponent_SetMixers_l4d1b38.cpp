@@ -1,5 +1,6 @@
 // CCooldownXBossAIComponent's unit (tools/tu_map.py unit 754): finds the four mixer nodes of the owner's anim
-// tree by name and turns each one that is a layer node fully on or off. Names and layouts are placeholders.
+// tree by name and turns each one that is a layer node fully on or off.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"

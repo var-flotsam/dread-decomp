@@ -4,6 +4,7 @@
 // GUI::CLabel and GUI::CText hold theirs by value. The virtual table is the original's object at 0x7101a1a0e0. The text is
 // built from a narrow one (fn_7100066b38) or from 32-bit characters (fn_7100066af0), assigned (fn_7100066d4c), compared
 // (fn_7100067130), added to one character at a time (fn_7100067430) and freed (fn_7100066e44).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 
 namespace base {

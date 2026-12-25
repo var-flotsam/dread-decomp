@@ -1,6 +1,6 @@
 // Unit 1441: per-frame update of a movement driver. It moves the body, syncs the movement's
 // position and angles, resolves its collision and turns the owner towards a goal facing.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkMatrix44Words.h"
 #include "base/math/Matrix44.h"
 #include "game/CCharacterMovement.h"

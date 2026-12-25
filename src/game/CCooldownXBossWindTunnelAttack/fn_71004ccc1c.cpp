@@ -1,4 +1,5 @@
 // Copy assignment of a record of plain fields (an assignment to itself changes nothing).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkPair.h"
 #include "game/UnkQuad.h"
 #include "types.h"

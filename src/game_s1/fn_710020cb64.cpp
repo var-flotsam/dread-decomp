@@ -2,6 +2,7 @@
 // angles (deriving them from the matrix if they are not valid yet), and when any component differs
 // from the new value by more than 0.001, first caches the scale from the matrix if only the matrix
 // is valid, then stores the new angles, clears the matrix-valid bit and marks the node dirty.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkXformNode.h"
 
 void fn_710020cb64(UnkXformNode* self, const base::math::Vector3* v) {

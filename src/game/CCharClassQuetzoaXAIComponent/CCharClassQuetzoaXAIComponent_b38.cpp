@@ -1,7 +1,7 @@
 // CCharClassQuetzoaXAIComponent: a check that defers to the base character class when the flag at
 // +0x50c is set; otherwise answers 3 unless bit 15 of the info's flags at +0xb4 is set, and then 2
 // unless the actor's AI component is a CQuetzoaXAIComponent with its flag at +0x14bc8 clear.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/CCharClassAIComponent.h"

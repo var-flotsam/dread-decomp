@@ -1,6 +1,7 @@
 // Unit 1518 (no reliable name): a placer that puts its model at a position from its virtual accessor
 // (fn_7100a0eb24), and one that tints the slots of an owner and writes a position/alpha vector into its
-// target block (fn_7100a0ebf4). Names and layouts are placeholders.
+// target block (fn_7100a0ebf4).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/Matrix44.h"
 #include "base/math/CVector4D.h"
 #include "base/math/CVectorOps.h"

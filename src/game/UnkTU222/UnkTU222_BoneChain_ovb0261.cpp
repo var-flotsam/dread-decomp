@@ -1,5 +1,6 @@
 // Unit 222 (tools/tu_map.py, no reliable name): the world matrix of a bone found by id, composed with
-// each parent's matrix up the chain (fn_71000127c8). Names and layouts are placeholders.
+// each parent's matrix up the chain (fn_71000127c8).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkCloneCalls.h"
 #include "base/math/Matrix44.h"
 #include "game/UnkTU23.h"

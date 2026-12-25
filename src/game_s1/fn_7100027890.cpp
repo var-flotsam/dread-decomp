@@ -1,5 +1,6 @@
 // Static initialiser of a global with five embedded sub-objects (a vtable pointer at the start
 // of each, and a back pointer 0x20 bytes on); registers its destructor with atexit.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkAtExit.h"
 #include "game/UnkTU33.h"
 #include "types.h"

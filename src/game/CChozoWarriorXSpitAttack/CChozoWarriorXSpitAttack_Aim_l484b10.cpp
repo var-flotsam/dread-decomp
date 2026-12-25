@@ -1,6 +1,7 @@
 // CChozoWarriorXSpitAttack's unit. While +0x48 is set: takes a start and a direction from the owner towards its
 // target (or from the matrix fn_71011735e8 gives) and probes the tree along them, keeping what the query found.
-// Otherwise builds an object and turns its box along the line kept. Names and layouts are placeholders.
+// Otherwise builds an object and turns its box along the line kept.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/RefCounted.h"
 #include "base/global/CStrId.h"
 #include "base/math/CVectorOps.h"

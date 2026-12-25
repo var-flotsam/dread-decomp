@@ -2,7 +2,7 @@
 // game/CCharClassStopDarknessEvent): fn_7100be27a0 does nothing for an empty id at +0x10; otherwise it
 // passes the id and the two values at +0x18 to every entry of the list fn_7100772c98 returns
 // (fn_7100772610), each entry's object (+0x10) cast to CCentralUnitComponent (null when it isn't one).
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"

@@ -1,6 +1,6 @@
 // CGroundShockerAIComponent (unit 861): writing a value mapped from `value` ((value - 184.168) / 200)
-// into the property bag of the actor's character class under the id at g_unk_71726e88c8. Names are
-// placeholders.
+// into the property bag of the actor's character class under the id at g_unk_71726e88c8.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkActor.h"
 #include "game/UnkAnimationComponent.h"
 #include "types.h"

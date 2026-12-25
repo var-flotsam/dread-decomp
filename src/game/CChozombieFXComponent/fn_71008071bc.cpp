@@ -1,6 +1,7 @@
 // CChozombieFXComponent's unit (tools/tu_map.py, unit 1270): creates the model of the component's path
 // (+0x48) for each of its ten effect entries (+0x50: a count and the entries, which grow to the index
-// asked for), puts it on layer 0 and switches it off. Names and layouts are placeholders.
+// asked for), puts it on layer 0 and switches it off.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/global/CFilePathStrId.h"

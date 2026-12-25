@@ -1,6 +1,6 @@
 // base::reflection::CEnumType (tools/tu_map.py unit 76): hashes an enum type: opens a stream (kind 0x16),
 // appends its id and the value of each of its entries, and returns the digest of the buffer.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkHashStream.h"
 #include "base/reflection/CType.h"
 #include "types.h"

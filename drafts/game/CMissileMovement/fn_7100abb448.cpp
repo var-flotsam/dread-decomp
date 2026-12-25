@@ -1,6 +1,7 @@
 // CMissileMovement unit (tools/tu_map.py unit 1618): handles a missile's contact against one collider. With no
 // sound player object it defers to fn_7100ac4fcc; otherwise it builds one hit record (where the missile meets
-// the object's sphere) and hands it to fn_7100ac5b8c. Names and layouts are placeholders.
+// the object's sphere) and hands it to fn_7100ac5b8c.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/Matrix44.h"
 #include "base/global/CStrId.h"
 #include "game/CAbilityEnergyWave.h"

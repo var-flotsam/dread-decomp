@@ -1,7 +1,7 @@
 // From unit 32 of tools/tu_map.py (0x71000255c4-0x7100027774): the release of a resource reference
 // (base/UnkStrIdPathPair.h: the string id, then the file-path id, then the counted resource, each
-// left empty), its destructor (the release, then the members) and its copy assignment. Names and
-// layouts are placeholders.
+// left empty), its destructor (the release, then the members) and its copy assignment.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkStrIdPathPair.h"
 #include "types.h"
 

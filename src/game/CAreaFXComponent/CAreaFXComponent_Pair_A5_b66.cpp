@@ -1,5 +1,6 @@
 // CAreaFXComponent's unit: builds a pair of results from one 16-byte record (copied field by field into
-// each by-value argument) and two different third arguments (fn_71007fdc30). Names are placeholders.
+// each by-value argument) and two different third arguments (fn_71007fdc30).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CAreaFXComponent.h"
 #include "game/UnkAreaFXResult_A5_b66.h"
 #include "types.h"

@@ -9,6 +9,7 @@
 // EvaluateAnimTrackMatrixAtTime (fn_7100012b60) evaluates the nine through the pair of functions at
 // 0x7101a19088 (fn_7100004d9c reads the constant, fn_7100004da4 evaluates the keyframes at
 // channels + keyframes_offset) and builds the track's matrix at a time.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 
 #include "types.h"
 

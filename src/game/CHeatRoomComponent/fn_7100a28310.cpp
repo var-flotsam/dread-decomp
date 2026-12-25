@@ -1,6 +1,7 @@
 // CHeatRoomComponent unit (tools/tu_map.py unit 1538): its static initialiser. The unit header, the
 // "HEAT_ROOMS" and "HeatRoomEnabled" properties, the heat room type enum with its converters, the two
-// config classes, the component's class and its id. Names and layouts are placeholders.
+// config classes, the component's class and its id.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkStrIdRegistry.h"
 #include "base/reflection/CCollectionType.h"
 #include "base/reflection/UnkClassGetters.h"

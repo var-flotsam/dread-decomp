@@ -3,8 +3,8 @@
 // string ids (+0x40, +0x48) are set (channels 0x19 and 0x1a, fn_7100f00f4c), and playing a video on a
 // channel: unless its id is empty, the id's text (a CRntString at +0x10 of its data, whose count at +0x44
 // is raised and never lowered, as in the original) becomes a file path (fn_710001a270), and the channel is
-// stopped (fn_7100f00f4c), given the path (fn_7100f00af4) and started (fn_7100f01838). Names and layouts
-// are placeholders.
+// stopped (fn_7100f00f4c), given the path (fn_7100f00af4) and started (fn_7100f01838).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CStrId.h"

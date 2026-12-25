@@ -1,6 +1,7 @@
 // Unit 34 of tools/tu_map.py (keyed float curves): samples a curve of f32 times and f32 values
 // without interpolation: the value of the last key not after the time, or the first key's value
-// before it. Names and layouts are placeholders.
+// before it.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 
 struct UnkPlainKeys {

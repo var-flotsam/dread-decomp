@@ -1,6 +1,7 @@
 // CCoreXAIComponent's unit (tools/tu_map.py unit 759): after the boss step, disables the owner's component at
 // +0x1f0, spawns an X parasite where the owner is, and sends it to a point above the middle of the arena, which
-// its blackboard gets as a CVector3D. Names and layouts are placeholders.
+// its blackboard gets as a CVector3D.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "base/math/CVector.h"
 #include "base/math/Vector3.h"

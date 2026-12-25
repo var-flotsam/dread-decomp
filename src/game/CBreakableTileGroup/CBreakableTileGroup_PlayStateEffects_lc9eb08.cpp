@@ -1,6 +1,7 @@
 // CBreakableTileGroup's unit: the effects of a tile's change of state: the hit, break and respawn sounds, the
 // particle effects, the respawning model and its glow, the rumble, and telling the boss and the item hidden in
-// the tile. Names and layouts are placeholders.
+// the tile.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <stdlib.h>
 
 #include <new>

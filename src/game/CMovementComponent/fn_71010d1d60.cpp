@@ -1,6 +1,7 @@
 // CMovementComponent unit (tools/tu_map.py unit 2688): moves the owner to a position. Unless the owner
 // plays an ignore-gravity or flying track, the position is first dropped onto the ground under it
-// (fn_71010d15d0, lifted by the shape's radius). Names and layouts are placeholders.
+// (fn_71010d15d0, lifted by the shape's radius).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/CVector.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "game/CAnimationComponent.h"

@@ -1,5 +1,6 @@
 // CInterpolationComponent unit: copies a transform's translation (mask bit 1) and its angles
-// (bit 2, derived on demand) into +0x40 and +0x4c. Names and layouts are placeholders.
+// (bit 2, derived on demand) into +0x40 and +0x4c.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkXformNode.h"
 #include "types.h"
 

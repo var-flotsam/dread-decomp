@@ -1,5 +1,6 @@
 // CGrappleBeamComponent's unit: decides from a contact whether the grapple should give way to the
-// other actor, from the geometry across the beam's axis. Names and layouts are placeholders.
+// other actor, from the geometry across the beam's axis.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 
 #include "base/math/CVector.h"

@@ -2,7 +2,7 @@
 
 // UnkTU2553: functions and globals of this translation unit that other files use (tools/tu_map.py unit 2553,
 // 0x7100de277c-0x7100e04d68). One declaration per function: include this instead of declaring one.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/reflection/CClass.h"
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"

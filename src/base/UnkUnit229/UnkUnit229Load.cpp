@@ -1,7 +1,7 @@
 // From unit 229 of tools/tu_map.py (0x71001a12f4-0x71001a9f3c, hint msapi::material): takes a counted
 // reference (base/core/CAsset.h) to a resource at +0x8, then reads it through an in-memory
 // file (base/global/CRntFile.h) over the resource's data at +0x58 (flags 0x16), with fn_71001a6644.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/core/CAsset.h"
 #include "base/UnkHashStream.h"
 #include "base/global/CRntFile.h"

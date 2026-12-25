@@ -1,6 +1,6 @@
 // Unit 2666 Lua bindings (second batch): each reads its arguments from the script stack and forwards
-// them to the game manager, the sound, music, render or environment managers. Names and layouts are
-// placeholders.
+// them to the game manager, the sound, music, render or environment managers.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <string.h>
 
 #include "base/UnkNamedRegistry.h"

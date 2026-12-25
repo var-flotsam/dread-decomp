@@ -1,6 +1,7 @@
 // GUI::CHUD (unit 2751): tints every child of the HUD white or clear (by `shown`; the child with name
 // hash 0x6b2c8fa02cae947e by `highlight`, or not at all when `keep` is set) over a quarter second, and
-// keeps `shown` at +0x234. Names and layouts are placeholders.
+// keeps `shown` at +0x234.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "game/UnkGuiDisplayObject.h"
 #include "game/UnkTU2747.h"

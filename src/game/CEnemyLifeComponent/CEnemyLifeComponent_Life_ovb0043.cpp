@@ -1,7 +1,7 @@
 // CEnemyLifeComponent's unit (tools/tu_map.py): the destructor (fn_710115a848), the reset (fn_710115ab50),
 // the AI overrides of the base value and step (fn_710115b0f4, fn_710115bdcc), the frostbite test
-// (fn_710115bd60) and the link-list holder's destructor (fn_710115a6e8). Names and layouts are
-// placeholders.
+// (fn_710115bd60) and the link-list holder's destructor (fn_710115a6e8).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/ReflectedAttributes.h"

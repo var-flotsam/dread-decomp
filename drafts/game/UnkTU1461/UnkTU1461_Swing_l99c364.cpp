@@ -1,6 +1,7 @@
 // The CSamusGrappleMovementState unit (tools/tu_map.py unit 1461): one step of the swing on the grapple beam.
 // Pulls the velocity along the beam towards the wanted length, damps it across the beam and, with `turn` set,
-// turns the target's matrix so that its up axis follows the beam. Names and layouts are placeholders.
+// turns the target's matrix so that its up axis follows the beam.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 
 #include "base/math/CVector.h"

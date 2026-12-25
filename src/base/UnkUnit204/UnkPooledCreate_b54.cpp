@@ -2,7 +2,8 @@
 // 0x188 and 0x29d0 bytes, each with its own constructor): the object is allocated with the given
 // flags and constructed, given its owner (fn_710019e95c) when there is one, and added to the pool's
 // chained hash set of pointers (the layout of src/base/spatial/UnkModelInstanceSet.cpp's set, here
-// at +8). Names and layouts are placeholders.
+// at +8).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/global/CRntDictionary.h"

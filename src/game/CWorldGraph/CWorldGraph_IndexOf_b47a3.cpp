@@ -1,5 +1,6 @@
 // CWorldGraph unit (tools/tu_map.py): the index of the 0x80-byte entry (array at +0x30, count at +0x38)
-// whose key at +8 equals the given one, or -1. Names and layouts are placeholders.
+// whose key at +8 equals the given one, or -1.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CWorldGraph.h"
 #include "types.h"
 

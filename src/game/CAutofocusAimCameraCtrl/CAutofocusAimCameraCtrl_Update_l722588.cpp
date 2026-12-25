@@ -1,6 +1,7 @@
 // CAutofocusAimCameraCtrl unit: the aim camera's update. It takes the Metroid camera's position and offset and the
 // tunable's distance and height, moves the camera along x until the player fits the view (at most eight steps),
-// and when fn_71010e6680 answers true pulls it in by up to 550. Names and layouts are placeholders.
+// and when fn_71010e6680 answers true pulls it in by up to 550.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 
 #include "base/math/Matrix44.h"

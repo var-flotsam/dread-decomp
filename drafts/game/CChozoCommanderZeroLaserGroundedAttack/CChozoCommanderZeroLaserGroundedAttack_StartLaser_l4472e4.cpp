@@ -1,6 +1,7 @@
 // CChozoCommanderZeroLaserGroundedAttack's unit (661): starts the laser. Creates its box collider along the way the
 // owner's model aims, as long as the farther of its two edges reaches, and spawns an effect where each edge and each
-// inner line of the laser hits. Names and layouts are placeholders.
+// inner line of the laser hits.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 
 #include "base/RefCounted.h"

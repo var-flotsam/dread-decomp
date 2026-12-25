@@ -1,6 +1,7 @@
 // Unit 437 (CAimComponent): reads the aim's input for this update: the stick's direction and angle, turned
 // against the way the owner faces where the limits allow it, the aim button's events and the smoothed
-// direction. Names and layouts are placeholders.
+// direction.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <cmath>
 
 #include "base/global/timeline/TLayers.h"

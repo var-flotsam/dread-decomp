@@ -1,7 +1,7 @@
 // CActor's unit (tools/tu_map.py unit 341): a test over the actor's registration flags: false when
 // +0x1b5 is set or +0x1b4 is clear; else, when +0x1b0 is set, whether the actor has a
-// registration (+0x1a8, as in CActor_ShutdownComponents.cpp), and true when it is clear. Names are
-// placeholders.
+// registration (+0x1a8, as in CActor_ShutdownComponents.cpp), and true when it is clear.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 
 struct UnkActorFlags341 {

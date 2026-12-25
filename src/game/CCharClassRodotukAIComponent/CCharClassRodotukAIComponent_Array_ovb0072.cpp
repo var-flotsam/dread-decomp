@@ -1,6 +1,7 @@
 // CCharClassRodotukAIComponent's unit (tools/tu_map.py): more helpers of its reflected array of
 // 0x30-byte trivially copyable entries (base/global/CRntVector.h, base/UnkCollectionIter.h): the iterator
-// value's move assignment and grow-to-index. Names and layouts are placeholders.
+// value's move assignment and grow-to-index.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkCollectionIter.h"
 #include "base/global/CRntVector.h"
 #include "types.h"

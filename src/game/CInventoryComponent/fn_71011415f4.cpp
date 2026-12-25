@@ -1,6 +1,6 @@
 // Refreshes a component: runs the base refresh, registers it, applies the section its id names in
 // the manager's blackboard (when it has one), then rebuilds its flag set: 26 ids set, four cleared.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "game/CBlackboard.h"
 #include "game/CInventoryComponent.h"

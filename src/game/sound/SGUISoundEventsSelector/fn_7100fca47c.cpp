@@ -1,5 +1,6 @@
 // sound::SGUISoundEventsSelector's unit: clears a sound list, dropping its counted resource and
-// stopping the sounds its entries still hold. Names and layouts are placeholders.
+// stopping the sounds its entries still hold.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/core/CAsset.h"
 #include "game/UnkTU101.h"
 #include "game/UnkTU50.h"

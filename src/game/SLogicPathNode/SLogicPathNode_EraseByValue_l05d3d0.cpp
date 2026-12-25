@@ -1,6 +1,7 @@
 // SLogicPathNode unit: reflected setter that reads an index out of a value holder and erases that element of an
 // array of 0x20-byte polymorphic path points (destroy it, move the later ones down one), answering a status
-// {0, 0, 2, 1}. Names and layouts are placeholders.
+// {0, 0, 2, 1}.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/SLogicPathNode.h"
 #include "game/UnkPathPointVec.h"
 #include "types.h"

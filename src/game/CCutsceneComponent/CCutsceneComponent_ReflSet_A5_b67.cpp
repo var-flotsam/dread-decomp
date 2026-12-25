@@ -1,6 +1,7 @@
 // CCutsceneComponent's unit (tools/tu_map.py): a reflected setter that copies the argument's list of offsets (three
 // words each; data at +0, count at +8) into the offset array at +0x58 (fn_71000cc374, as fn_71007a9d8c in
-// CCutsceneComponent_b40.cpp). Answers the empty status {0, 0, 2, 1}. Names are placeholders.
+// CCutsceneComponent_b40.cpp). Answers the empty status {0, 0, 2, 1}.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/reflection/UnkReflValue.h"
 #include "game/UnkTU83.h"
 #include "types.h"

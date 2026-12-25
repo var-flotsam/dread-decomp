@@ -2,6 +2,7 @@
 // id with two values: unless assigning to itself, the old id is released and the other's taken
 // (leaving the pool's empty string): in CFilePathStrId's pool (fn_710000cc44) or the default one
 // (fn_710000ba0c).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/global/CStrId.h"

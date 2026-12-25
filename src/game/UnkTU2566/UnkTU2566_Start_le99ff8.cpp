@@ -1,6 +1,7 @@
 // Unit 2566 (CMinimapManager::CTunableMinimapManager): starts the minimap in a scenario: restores the visit
 // history, the hidden icon kinds and the tutorial list from the blackboard, shows the current scenario and
-// registers the owner's callbacks with the sets they listen to. Names and layouts are placeholders.
+// registers the owner's callbacks with the sets they listen to.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/DeferredSet.h"
 #include "base/UnkCloneHelpers.h"
 #include "base/UnkCloneRecords.h"

@@ -1,7 +1,8 @@
 // CHecathonAIComponent's unit (tools/tu_map.py unit 865): the update. After the base update it turns the
 // owner to face along its blend vector while the turn timer runs, probes the ground with the plankton effect
 // while that is on, else runs the timers that open and close it, then writes the fade values into the
-// animation's property bag and ramps the first state value. Names and layouts are placeholders.
+// animation's property bag and ramps the first state value.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 #include <stdlib.h>
 

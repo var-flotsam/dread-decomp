@@ -1,5 +1,6 @@
 // The CFXPool::CDefinition unit: moves a file-path entry (a file-path id and a word) in at an index
-// of the unit's engine array, moving the later entries up. Names and layouts are placeholders.
+// of the unit's engine array, moving the later entries up.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/UnkDestructors.h"

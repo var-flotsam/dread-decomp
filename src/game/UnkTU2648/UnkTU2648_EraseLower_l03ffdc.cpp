@@ -1,5 +1,6 @@
 // Unit 2648: erases the entry of a string-id map whose key is the given id's text in lower case; returns
-// whether there was one (fn_710103ffdc). Names and layouts are placeholders.
+// whether there was one (fn_710103ffdc).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"
 #include "base/global/StringPool.h"

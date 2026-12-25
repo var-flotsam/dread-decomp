@@ -1,6 +1,7 @@
 // CMultiModelUpdaterComponent's destructor body (vtable g_unk_7101a6f6b8): the id table at 0x80 is
 // cleared (fn_71000db40c), both handles still held are released through the registry at 0xa0, then
 // the base (fn_7100792448). The shape of fn_71009b99e8 (CChangeStageNavMeshItemComponent).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "game/CCharClassModelUpdaterComponent.h"
 #include "game/CCharClassMultiModelUpdaterComponent.h"

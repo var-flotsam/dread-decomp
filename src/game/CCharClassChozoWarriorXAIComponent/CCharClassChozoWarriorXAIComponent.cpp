@@ -1,6 +1,6 @@
 // A constructor in the CCharClassChozoWarriorXAIComponent unit: the CCharClassChozoWarriorAIComponent
-// constructor fn_7100497584, the vtable, then six members from +0x808 (0xf0 bytes apart). Names and
-// layouts are placeholders.
+// constructor fn_7100497584, the vtable, then six members from +0x808 (0xf0 bytes apart).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CCharClassChozoWarriorAIComponent.h"
 #include "game/CCharClassChozoWarriorXAIComponent.h"
 #include "game/CCharClassChozoWarriorXChangeWallAttack.h"

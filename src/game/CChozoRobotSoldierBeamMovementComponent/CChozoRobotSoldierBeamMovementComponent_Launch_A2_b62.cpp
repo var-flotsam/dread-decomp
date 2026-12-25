@@ -2,7 +2,8 @@
 // "onlaunch_notcharged" (by the flag at +0x5d8) on the owner's (+0x30) timeline (+0x2e8) to the all-flags mask;
 // when charged, stores the definition's (+0x5d0) +0x134 / +0xd4 at +0x7c; runs fn_7100ac3880; shows the owner's
 // (+0x280) parts "tail" (not charged) and "tail_charged" (charged); registers itself with the game manager under
-// g_unk_71726cd560. Names are placeholders.
+// g_unk_71726cd560.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../game_s2/UnkSpitSend.h"
 #include "base/global/CName.h"
 #include "game/CFXComponent.h"

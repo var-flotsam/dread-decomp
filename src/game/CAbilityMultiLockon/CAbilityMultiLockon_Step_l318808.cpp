@@ -1,6 +1,7 @@
 // CAbilityMultiLockon's unit (431): the ability's step: a requested shot hands the lock-on gun the aimed targets
 // nearest the aim direction first (or the point aimed at), then the locked targets that no longer play their
-// lock timeline are released and the state machine (+0x3f0) runs. Names and layouts are placeholders.
+// lock timeline are released and the state machine (+0x3f0) runs.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 
 #include <new>

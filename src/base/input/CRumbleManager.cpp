@@ -1,5 +1,6 @@
 // The constructor of the object of unit 51, whose reflected class base::input::CRumbleManager::
 // CTunableRumbleManager names the file (the object's own type is unverified; base/input/UnkRumbleManager.h).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/BlockFreeList.h"
 #include "base/input/CRumbleManager/CTunableRumbleManager.h"  // fn_7100072c00
 #include "base/input/UnkRumbleChannels.h"

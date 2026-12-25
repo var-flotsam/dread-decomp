@@ -1,6 +1,6 @@
 // UnkTU437 unit (CAimComponent): resets the aim state, drops the held reference, releases the grapple
 // when it is not latched, and re-picks the aim part from the actor's parts keeping its on/off state.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/CFXComponent.h"

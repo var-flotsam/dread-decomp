@@ -1,5 +1,6 @@
 // Unit 2734: whether the table of actors keyed by their definition's key object holds the given
-// actor and, if asked, whether its entry is active. Names and layouts are placeholders.
+// actor and, if asked, whether its entry is active.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "types.h"

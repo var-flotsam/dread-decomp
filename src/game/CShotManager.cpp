@@ -2,8 +2,8 @@
 // CShotManager::CTunableShotManager and its siblings): the shot manager's per-frame update. The
 // manager keeps its shots (0x290 bytes each) and effects (0xfc bytes each) in vectors, draws up to
 // 125 shots of each type and variant through render instances it creates on demand, and hides last
-// frame's instances first. The names and layouts are placeholders.
-// Holds fn_7100ed6c08 (the update) and fn_7100ed5a04 (the shots' audio presets).
+// frame's instances first. Holds fn_7100ed6c08 (the update) and fn_7100ed5a04 (the shots' audio presets).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/math/Matrix44.h"

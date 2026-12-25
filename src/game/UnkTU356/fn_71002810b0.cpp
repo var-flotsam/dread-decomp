@@ -1,6 +1,6 @@
 // Unit 356: initialises the navigation-mesh query state: no mesh, empty node lists, a search in
-// status 1 with its query at +0x5dc20 set up and no current cell or point. Names and layouts are
-// placeholders.
+// status 1 with its query at +0x5dc20 set up and no current cell or point.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkNavMeshManager.h"
 #include "game/UnkTU356.h"
 #include "game/UnkTU357.h"

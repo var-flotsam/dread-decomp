@@ -1,6 +1,7 @@
 // Unit 72 (base::reflection::CClass): shrinking a keyed array of reflected functions (0xb8 bytes
 // each, CFunction) and their names to its count: the functions are moved and the old ones
-// destroyed, the names copied and released. Names and layouts are placeholders.
+// destroyed, the names copied and released.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/global/CRntVector.h"

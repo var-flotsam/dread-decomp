@@ -2,7 +2,7 @@
 
 // Pointers stored inside a resource block that is moved from one base address to another: each is found by
 // its location and changed by the distance between the two bases. Used by the resource units 231 and 235.
-// Names are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 
 // Moves the pointer stored at a location by the distance from `from` to `to`; a null pointer stays null.

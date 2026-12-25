@@ -1,6 +1,7 @@
 // CCameraBoundaryCtrl unit: probes the boundary box's four sides with eight rays (four vertical, four
 // horizontal) against the owner's collision shape and writes into out how far the box must move to clear
-// what the rays hit, by which corner or sides were hit. Names and layouts are placeholders.
+// what the rays hit, by which corner or sides were hit.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/Matrix44.h"
 #include "base/global/CRntVector.h"
 #include "base/math/CVector.h"

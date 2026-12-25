@@ -1,6 +1,7 @@
 // Unit 99 (base::snd::CSoundSystemATK): starts a voice on a new command list. A voice that is still
 // playing is stopped first (its sound and player, fade 2); then the player is pointed at the target, the
-// command's entries are copied in and playback restarts at the first entry. Names and layouts are placeholders.
+// command's entries are copied in and playback restarts at the first entry.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "game/UnkTU2772.h"

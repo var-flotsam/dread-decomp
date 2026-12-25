@@ -3,8 +3,8 @@
 // from the blackboard section of the current scenario (fn_71010472e0 creates it when missing): the
 // property's name is looked up in the key list at +0x88 (count +0x90, values at +0x80) as in
 // CEventScenarioComponent_b46.cpp. False when it is not found. fn_7100a445c8 stores the first flag in the
-// given blackboard unless it is locked (the setter as in CDoorLifeComponent.cpp). Names and layouts are
-// placeholders.
+// given blackboard unless it is locked (the setter as in CDoorLifeComponent.cpp).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "game/CAbilityShinespark.h"

@@ -1,6 +1,6 @@
 // Unit 354 (navmesh::CFixedDynamicSmartLinkRule's unit): moves the (index, value) pair an iterator
 // value holds or refers to into the one another holds or refers to (no self-check).
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "UnkNavRuleValues_A1_b75.h"
 #include "base/UnkCollectionIter.h"
 #include "types.h"

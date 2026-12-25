@@ -1,6 +1,7 @@
 // GUI::CScrollMenuEntryItemRenderer (unit 1716 of tools/tu_map.py): refreshes the item's display object (+0x230),
 // either through its slot 0xd0 or, when the flag at 0x278 is clear, by a slot 0x1b8 call with a static
-// argument. Names and layouts are placeholders.
+// argument.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 
 extern char g_unk_7172765ff0[] __attribute__((visibility("hidden")));

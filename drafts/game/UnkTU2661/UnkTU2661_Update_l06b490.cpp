@@ -1,7 +1,8 @@
 // Unit 2661 (CCutscene::CTunableCutscene): the step of a playing cutscene: starts or ends it when its last frame
 // is reached, moves it on by the time step, steps its actors, puts the sound listener between the camera and
 // what it looks at, steps the positional sounds and the camera, and ends a skipped cutscene once its delay has
-// run out. Names and layouts are placeholders.
+// run out.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 
 #include "base/math/CVector.h"

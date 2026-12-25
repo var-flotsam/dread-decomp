@@ -1,6 +1,7 @@
 // behaviortree::CAutoolGoToRepairPointAction's unit: picks the repair animations for the side the smart object
 // ("v3SmartObjectPos") is on, sends the navigation (+0x298) to the point the entry animation's motion starts
-// from, facing the object's side, and levels the owner's rotation. Names and layouts are placeholders.
+// from, facing the object's side, and levels the owner's rotation.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "base/math/CVector.h"
 #include "base/math/Vector3.h"

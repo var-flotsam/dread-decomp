@@ -11,6 +11,7 @@
 // tunable's key (CTunable::key), which the minimap adds its callback to for the minimap tunable (fn_7100e8d8c4),
 // and fn_710013c3c8 calls the set's callbacks with a property's name, as that tunable's property setters do once
 // they have stored a new value (src/game_aca57c/fn_7100eaa7a8.cpp).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 
 #include <cstddef>
 

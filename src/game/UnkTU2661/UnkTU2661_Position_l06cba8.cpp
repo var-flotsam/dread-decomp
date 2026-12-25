@@ -1,5 +1,6 @@
 // Unit 2661 (CCutscene::CTunableCutscene): finds the first cutscene entry fn_71010661a0 reports as started
-// and gives the position of its actor's node named by fn_7101065a10. Names and layouts are placeholders.
+// and gives the position of its actor's node named by fn_7101065a10.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "base/math/Matrix44.h"
 #include "base/math/Vector3.h"

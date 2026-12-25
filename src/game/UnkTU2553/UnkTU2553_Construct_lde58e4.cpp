@@ -1,6 +1,6 @@
 // Unit 2553 (CGameManager::CTunableGameManager): the default constructor of a table of 13 slots, each
-// three empty arrays (growth step 10, allocator flags 0xf) and a cleared flag. Names and layouts are
-// placeholders.
+// three empty arrays (growth step 10, allocator flags 0xf) and a cleared flag.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/global/CRntVector.h"

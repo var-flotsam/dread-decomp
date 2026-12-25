@@ -1,8 +1,8 @@
 // media::CMovieStreamNx (unit 332): the stream's initialisation (fn_7100225b84: the base part, the two
 // mutexes, the four decoder events, then the decoder is registered and configured with the source
 // track's format) and feeding the decoder the input buffers whose indices the stream has queued
-// (fn_7100226068: the ring of words at +0x2c0, under the mutex at +0x2a0). Names and layouts are
-// placeholders.
+// (fn_7100226068: the ring of words at +0x2c0, under the mutex at +0x2a0).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkDefaultAllocator.h"
 #include "game/MediaData.h"
 #include "game/media/CMediaStream.h"

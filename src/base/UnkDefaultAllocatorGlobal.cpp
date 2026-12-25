@@ -1,5 +1,6 @@
 // The default allocator's instance and the free functions around it (operator new and delete,
 // which follow, allocate through it too).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <string.h>
 
 #include <new>

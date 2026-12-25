@@ -1,6 +1,7 @@
 // CPullOffGrapplePointComponent's unit: after the pull components' base test (fn_710082cb24), a pull
 // counts when it comes from the unit's grapple source (g_unk_7172725078) and is strong enough (|+0x20|
-// at least 0.94). Shape of fn_7100827978 (CAIGrapplePointComponent_b50.cpp). Names are placeholders.
+// at least 0.94). Shape of fn_7100827978 (CAIGrapplePointComponent_b50.cpp).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CPullableGrapplePointComponent.h"
 #include "types.h"
 

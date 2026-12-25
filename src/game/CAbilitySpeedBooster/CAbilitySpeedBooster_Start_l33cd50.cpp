@@ -1,6 +1,7 @@
 // CAbilitySpeedBooster's unit: unless the boost's state machine (+0x3a8) is in state 1, makes the ability active,
 // asks the machine for a state (none is 4) and pushes the owner's movement on at its speed, clamped to its top
-// speed. Names and layouts are placeholders.
+// speed.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkUpdatedStateMachine.h"
 #include "game/CAbilitySpeedBooster.h"
 #include "game/CMovementComponent.h"

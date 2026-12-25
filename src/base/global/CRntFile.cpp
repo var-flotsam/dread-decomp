@@ -1,5 +1,6 @@
 // base::global::CRntFile (include/base/global/CRntFile.h): the file held in memory. Only the
 // position change is defined here so far.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntFile.h"
 
 using base::global::CRntFile;

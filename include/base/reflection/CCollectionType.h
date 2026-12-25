@@ -4,6 +4,7 @@
 // containers): CType plus the key and element types, the iterator and const-iterator pointer
 // types and the collection's accessor functions. The descriptors are globals built by static
 // initialisers, through a constructor instantiated per type (like CEnumType).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 
 #include "base/reflection/CClass.h"
 

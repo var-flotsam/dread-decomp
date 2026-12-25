@@ -1,7 +1,8 @@
 // Unit 2571 (tools/tu_map.py, no name hint): an item's amount, as a whole number: the item's maximum is
 // read from the game manager's blackboard (the section the id table names at +0x1bd8, under the item
 // definition's qualified id, built on first use) into a value left unused, then the player's amount
-// of the item is taken from the inventory (fn_7101142928). Names and layouts are placeholders.
+// of the item is taken from the inventory (fn_7101142928).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "game/CBlackboard.h"
 #include "game/CInventoryComponent.h"

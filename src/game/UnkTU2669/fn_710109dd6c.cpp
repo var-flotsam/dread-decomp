@@ -1,7 +1,8 @@
 // Unit 2669 of tools/tu_map.py: loads a script once. The map (the script manager's chained map)
 // is keyed by the lower-cased name: a script already there gets one more reference (1); else it
 // is added and run (fn_710109d390): 2 when that worked, else it is dropped again (fn_710109d890) and
-// the result is 0. Names and layouts are placeholders.
+// the result is 0.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "../../game_aca57c/UnkBufferString.h"

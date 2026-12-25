@@ -1,6 +1,7 @@
 // CMorphBallMovement's unit (hint only): enters the morph ball: plays the timeline for the current mode,
 // resets the movement's state, timers and position marks, and plays one of the two morph sounds, picked at
-// random. Names and layouts are placeholders.
+// random.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkAtExit.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CStrId.h"

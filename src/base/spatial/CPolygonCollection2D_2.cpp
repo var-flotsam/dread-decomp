@@ -1,6 +1,7 @@
 // base::spatial::CPolygonCollection2D's unit (unit 109; see CPolygonCollection2D.cpp): whether any
 // of the collection's 0x48-byte polygons, tried from the last to the first, answers the test
-// fn_7100117aa8 for a query and a distance. Names and layouts are placeholders.
+// fn_7100117aa8 for a query and a distance.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkTU108.h"
 #include "types.h"
 

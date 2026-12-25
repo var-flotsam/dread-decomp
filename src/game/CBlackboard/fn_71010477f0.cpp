@@ -1,6 +1,6 @@
 // CBlackboard's unit: reads the blackboard's reflected object from a file (a reader copy of it,
-// from the start, parsed with this unit's callbacks); whether it parsed. Names and layouts are
-// placeholders.
+// from the start, parsed with this unit's callbacks); whether it parsed.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkFileReader.h"
 #include "base/UnkHashStream.h"
 #include "base/animation/CBlendSpaceResource.h"

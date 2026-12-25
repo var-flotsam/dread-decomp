@@ -1,6 +1,6 @@
 ﻿// CSwifterSpawnGroupComponent's unit (tools/tu_map.py): sends the target at +0x438 one of four ids with mode 2
 // (as src/game_s2/UnkSpitSend.h), picked by a coin flip and whether the kind at +0x424 is 1.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <stdlib.h>
 #include "../../game_s2/UnkSpitSend.h"
 #include "types.h"

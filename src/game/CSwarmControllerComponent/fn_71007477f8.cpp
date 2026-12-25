@@ -1,6 +1,7 @@
 // CSwarmControllerComponent unit (tools/tu_map.py unit 1163): the controller's constructor. After the
 // component base (fn_71010c4148) it sets the vtable, a callback set at +0x40, engine arrays (flags 0xf),
-// two small dictionaries (flags 0xe), cleared state and a bound callback at +0x268. Names and layouts are placeholders.
+// two small dictionaries (flags 0xe), cleared state and a bound callback at +0x268.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/global/CRntSmallDictionary.h"

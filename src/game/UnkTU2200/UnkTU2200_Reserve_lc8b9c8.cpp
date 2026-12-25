@@ -1,6 +1,6 @@
 // Unit 2200 (CCutSceneDef neighbourhood): fn_7100c8b9c8 grows an array of 0xa0-byte entries to
 // `capacity`, moving each entry over and destroying the old one (fn_7100c886c0).
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/UnkDestructors.h"

@@ -1,5 +1,5 @@
 // CAutsharpAIComponent unit: the walk step (timers, stuck-position record, speed blend and movement).
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/CVector.h"
 #include "game/CMovementComponent.h"
 #include "game/UnkAutsharpAI_b0117.h"

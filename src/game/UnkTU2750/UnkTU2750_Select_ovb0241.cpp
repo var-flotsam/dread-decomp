@@ -1,7 +1,8 @@
 // Unit 2750 of tools/tu_map.py (no reliable name): selects the sub-state a key names in a chained hash
 // map (hashed by the two halves of the key's id at +0x30), unless it is already the current one and
 // `flag` is clear; the previous one is told (fn_71011dcc50), the new one is made current
-// (fn_71011dcc4c) and the owner's target is notified (vtable +0x1c0). Names and layouts are placeholders.
+// (fn_71011dcc4c) and the owner's target is notified (vtable +0x1c0).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 
 struct UnkKey_a1dcd04 {

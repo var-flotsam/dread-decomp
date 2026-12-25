@@ -1,6 +1,6 @@
 // Unit 2577 of tools/tu_map.py (CSubAreaManager::CTunableSubAreaManager): finds the sub-area record with a
 // setup id and switches its mask slots on or off, then reapplies the environment settings.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/global/CRntVector.h"

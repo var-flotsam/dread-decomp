@@ -1,7 +1,8 @@
 #pragma once
 
 // A set of motion parts (bits 1, 2 and 4: fn_71007142e8's motions) and unit 1141's rules over two such sets,
-// which its initialiser (fn_7100714ec0) builds in place. Names and layouts are placeholders.
+// which its initialiser (fn_7100714ec0) builds in place.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 
 struct UnkFlags_71007142e8 {

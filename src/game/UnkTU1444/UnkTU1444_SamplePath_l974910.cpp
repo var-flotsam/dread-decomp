@@ -1,6 +1,6 @@
 // Unit 1444 of tools/tu_map.py: samples the path that the stored action moves its actor along: at most ten steps of
 // at least 0.3 s, each added to the list as where the actor stands at the step's end, and that time.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 
 #include "base/global/CStrId.h"

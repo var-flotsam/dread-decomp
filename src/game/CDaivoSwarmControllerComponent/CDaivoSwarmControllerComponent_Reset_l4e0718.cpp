@@ -1,6 +1,7 @@
 // CDaivoSwarmControllerComponent's unit (tools/tu_map.py unit 768): the reset. After the swarm controller's
 // reset (fn_710064f184), the value from vf_0x208 goes to +0x2bc and +0x1a4, and every member of every group
-// gets a fresh one at +0x160 with its flag at +0x25 cleared. Names and layouts are placeholders.
+// gets a fresh one at +0x160 with its flag at +0x25 cleared.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 
 struct UnkRedenkiFullReset_ovb0084;

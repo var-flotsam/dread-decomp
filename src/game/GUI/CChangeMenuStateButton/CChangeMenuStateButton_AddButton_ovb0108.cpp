@@ -2,8 +2,8 @@
 // created from the template at +0x258 (fn_71011b63c4); when it is a GUI::CButton it is named
 // "Button_<n>" after the list's count, shown, placed one step (its +0x90) per entry down the list,
 // given the template's value (+0x140, or +0x13c when unset) through its vtable slot 0x78, and added
-// to the list (+0x250, fn_71011d968c). Returns the button, or null. Names and layouts are
-// placeholders.
+// to the list (+0x250, fn_71011d968c). Returns the button, or null.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../../game_aca57c/UnkBufferString.h"
 #include "../../../game_s7/UnkGuiS7.h"
 #include "base/global/CRntString.h"

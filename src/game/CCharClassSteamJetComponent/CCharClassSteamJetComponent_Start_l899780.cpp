@@ -1,6 +1,6 @@
 // CCharClassSteamJetComponent unit: resolves both link lists and collects each linked actor's target, notifies
 // itself, then stores the offset between the two end actors' positions and resets the scale to one.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/CountedRef.h"
 #include "base/global/CRntVector.h"
 #include "game/CPullOffGrapplePointComponent.h"

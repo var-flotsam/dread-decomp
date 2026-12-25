@@ -1,6 +1,6 @@
 // CBreakableTileGroup's unit: the tile under a point. Moving in a negative direction, a point on a whole
 // coordinate counts as in the cell before; the cell may be clamped to the grid.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/CVector.h"
 #include "game/CBreakableTileGroup.h"
 #include "game/UnkTileCells.h"

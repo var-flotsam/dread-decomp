@@ -1,7 +1,8 @@
 // The CSamusAirMovementState::CParams unit: when the movement may enter its state and both the owner's
 // facing and the movement's speed agree in sign with the stored direction, requests the state, places
 // both transforms of the pose at the stored position (shifted by the collider's offset) turned a quarter
-// turn, resets the movement and marks it pending. Names and layouts are placeholders.
+// turn, resets the movement and marks it pending.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../../../src/game_s2/UnkSpitSend.h"
 #include "base/math/Matrix44.h"
 #include "base/reflection/UnkClassGetters.h"

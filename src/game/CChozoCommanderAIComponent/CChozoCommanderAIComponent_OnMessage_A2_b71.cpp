@@ -2,7 +2,8 @@
 // owner's (+0x30, fn_7100d7c990) component at +0x1b8 a damage request (fn_71008c0c74) flagged at +0x21,
 // with the tunable's value (+0xac of g_tunable_char_class_attack_component, fn_71008c1538) and the unit's static string id
 // at +0xb8 (virtual 0x188); message 0x2a clears the byte at +0x15d06 and calls fn_71004546e0. Always
-// returns true. Names and layouts are placeholders.
+// returns true.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "game/CCharClassAttackComponent.h"

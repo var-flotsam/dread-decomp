@@ -1,8 +1,8 @@
 // animtree::CAnimTreeNode's unit (tools/tu_map.py unit 404): the node's global weight (+0x64), its own weight
 // (+0x60) times the parent's global weight, updated with the activation callbacks (vtable slots 0x58 and 0x60
 // as it becomes positive or zero, 0x68 on any change); fn_71002df844 first runs slot 0x50 and always
-// recurses into the children (+0x38, count +0x40), fn_71002df91c only when asked. Names and layouts are
-// placeholders.
+// recurses into the children (+0x38, count +0x40), fn_71002df91c only when asked.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 
 struct UnkAnimTreeChild_b66a2;

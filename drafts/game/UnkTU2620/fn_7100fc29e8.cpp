@@ -1,6 +1,7 @@
 // Unit 2620 (tools/tu_map.py): steps the script reader to the named entry and reads it into a typed value:
 // a plain value, the type name a table carries in its "__Type" field, or the number of entries of a table
-// (string keys equal to one reserved id not counted). Names and layouts are placeholders.
+// (string keys equal to one reserved id not counted).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../../lib/lua/lauxlib.h"
 #include "../../../lib/lua/lua.h"
 #include "base/UnkCloneHelpers.h"

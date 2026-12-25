@@ -3,7 +3,7 @@
 // (+0x340, +0x368) resized (fn_7100738164) to the class's member count (+0xe8 -> +0x10 -> +0x110), every one
 // of five flag bits set at +0x338 (a function-local "all" mask built from a function-local "none" one, both
 // reached through the GOT like inline functions' statics) and the words at +0x3c0 and +0x2bc cleared.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CFlockingSwarmControllerComponent.h"
 #include "types.h"
 

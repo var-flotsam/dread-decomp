@@ -1,5 +1,6 @@
 // Unit 365 ("navmesh::CNavMeshGenerator"; no reliable name): sorts the corners of an outline by height and
-// records every pair of them that the pair test accepts. Names and layouts are placeholders.
+// records every pair of them that the pair test accepts.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkTU365_Corners.h"
 #include "game/UnkTU365_EdgePairs.h"
 #include "game/UnkTileOutline.h"

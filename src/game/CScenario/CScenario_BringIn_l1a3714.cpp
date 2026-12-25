@@ -1,5 +1,6 @@
 // CScenario unit: for the layer `index` of a scenario, brings in the actors of the entry stored under `to`,
-// except those the entry stored under `from` also holds. Names and layouts are placeholders.
+// except those the entry stored under `from` also holds.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "game/CAISmartObjectComponent.h"
 #include "game/CCentralUnitAIComponent.h"

@@ -1,6 +1,6 @@
 // CAreaFXComponent's unit: outlines a rectangle on the owner's collision layer, as one closed shape, or as
 // a segment there and back when the rectangle is flat; a debug outline count caps the shapes at 20.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "base/math/IsNear.h"
 #include "game/CAreaFXComponent.h"

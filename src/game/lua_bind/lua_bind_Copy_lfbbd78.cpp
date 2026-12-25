@@ -1,6 +1,6 @@
 // lua_bind unit: copy-constructs a registry object (unit 1115's vtable): a name, a small dictionary of
-// arrays of arrays keyed by words, a block copied out of line and two plain arrays. Names and layouts
-// are placeholders.
+// arrays of arrays keyed by words, a block copied out of line and two plain arrays.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/global/CRntSmallDictionary.h"

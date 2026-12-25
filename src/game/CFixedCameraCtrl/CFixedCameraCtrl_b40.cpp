@@ -1,8 +1,8 @@
 // CFixedCameraCtrl unit (tools/tu_map.py unit 1252): fn_71007e5e18 runs the base step (fn_71010ed98c),
 // then takes the camera's position and second vector from its tuning (the object at +0x10 of +0xb8)
 // or, without one, the position of the argument's node (+0x20) and the vector at +0xb4 of its
-// definition (+0x130); each goes to its current (+0x68, +0x74) and start (+0x38, +0x44) slots. Names
-// and layouts are placeholders.
+// definition (+0x130); each goes to its current (+0x68, +0x74) and start (+0x38, +0x44) slots.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CCameraCtrl.h"
 #include "game/UnkXformNode.h"
 #include "types.h"

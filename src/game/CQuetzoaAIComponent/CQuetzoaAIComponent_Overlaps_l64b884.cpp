@@ -1,6 +1,7 @@
 // CQuetzoaAIComponent's unit (tools/tu_map.py unit 973): whether the owner's collision shape, placed at the
 // owner's position and swept by the projection of `delta`, hits anything in the game manager's collision
-// tracker or in the tracker of the owner's +0x240 object. Names and layouts are placeholders.
+// tracker or in the tracker of the owner's +0x240 object.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/CVector.h"
 #include "game/CAbilityShinespark.h"
 #include "game/CCharacterMovement.h"

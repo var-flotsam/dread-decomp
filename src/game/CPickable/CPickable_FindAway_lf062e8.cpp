@@ -1,6 +1,6 @@
 // CPickable unit (2591): the position of the first of the pickable's objects (+0x20, count +0x30) that is
-// not within 0.001 of the target (+0x7c) on every axis, or the target when all are. Names and layouts are
-// placeholders.
+// not within 0.001 of the target (+0x7c) on every axis, or the target when all are.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkTU1159.h"
 #include "game/UnkXformNode.h"
 #include "types.h"

@@ -1,7 +1,8 @@
 // CAbilitySonar's unit (tools/tu_map.py unit 434): starts the sonar pulse. Sets the special energy drain, then
 // (except in mode 2) plays the two start sounds, silencing them when they are already playing, and places
 // the pulse effect at the owner; records the owner's position as the pulse origin, shows the wave model there
-// and clears the pending items. Names and layouts are placeholders.
+// and clears the pending items.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/CVector.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "game/CAbility.h"

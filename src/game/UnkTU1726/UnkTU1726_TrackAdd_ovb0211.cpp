@@ -1,5 +1,6 @@
 // Unit 1726 (no reliable name): creates a GUI::IDisplayObjectTrack-derived object from a reflected type (when its
-// constructor exists) and appends the pointer to a vector (base::global::CRntVector's layout). Names are placeholders.
+// constructor exists) and appends the pointer to a vector (base::global::CRntVector's layout).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "base/reflection/CClass.h"
 #include "base/reflection/UnkClassGetters.h"

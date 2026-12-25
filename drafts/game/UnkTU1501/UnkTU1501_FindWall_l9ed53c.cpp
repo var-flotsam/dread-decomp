@@ -1,6 +1,6 @@
 // Unit 1501 (CSamusMovement's neighbours): looks for a wall in a horizontal direction, reusing the
-// remembered hit when it lies ahead, else sweeping the shape along the direction. Names and layouts are
-// placeholders.
+// remembered hit when it lies ahead, else sweeping the shape along the direction.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkDestructors.h"
 #include "base/math/CVector.h"
 #include "game/UnkAssignedSlot.h"

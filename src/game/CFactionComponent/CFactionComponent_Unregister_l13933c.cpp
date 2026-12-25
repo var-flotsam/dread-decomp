@@ -1,7 +1,7 @@
 // CFactionComponent's unit: takes the component out of the faction lists, the counterpart of fn_710113915c
 // (CFactionComponent_Register_ovb0139.cpp). Unless the game manager's check (fn_7100deabe4) holds and for a kind
 // (+0x70) from 1 to 7, it is removed from its own faction's list, then (as the original has it) never from the list of all.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CFactionComponent.h"
 #include "game/UnkFaction_ovb0139.h"
 #include "game/UnkGameManager.h"

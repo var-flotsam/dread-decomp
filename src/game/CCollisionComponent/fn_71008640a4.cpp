@@ -2,6 +2,7 @@
 // record whose first id is `name`, refreshed first through the container's vf_0x170 when the
 // record's flag (the low byte of +0x18) is set, or null; and an object's record index
 // (fn_710086427c).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkCollisionRecord.h"
 
 typedef void (*UnkCollisionRefresh)(UnkCollisionContainer* self, UnkCollisionRecord* record, s32 a);

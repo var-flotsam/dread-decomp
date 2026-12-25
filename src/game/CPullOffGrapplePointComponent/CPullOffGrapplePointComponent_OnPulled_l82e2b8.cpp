@@ -1,7 +1,8 @@
 // CPullOffGrapplePointComponent's unit (tools/tu_map.py unit 1296): the pull-off point's pulled handler. After
 // the base handler, when pulled it reports to the game blackboard, sets the attached part's weight to 1, plays
 // the pull-off timeline on the owner and listens for its end, and leaves the owner without a timeline state
-// when neither pull-off id is known to it. Names and layouts are placeholders.
+// when neither pull-off id is known to it.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/Matrix44.h"
 #include "base/CountedRef.h"
 #include "base/global/CStrId.h"

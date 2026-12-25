@@ -1,5 +1,5 @@
 // CDropComponent (unit 1223): rolls the drop counts, then drops the items one try each at the given place.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <stdlib.h>
 #include "base/global/CRntVector.h"
 #include "game/CDropComponent.h"

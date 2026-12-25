@@ -1,6 +1,7 @@
 // CDredhedDiveAttack (name from reflection, src/reflection/CDredhedDiveAttack.cpp): the two copy
 // assignments its descriptor points at (0x60 bytes, polymorphic: everything after the vtable is
-// copied, level by level of the class chain). Member layouts are placeholders.
+// copied, level by level of the class chain).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkLevel0.h"
 #include "game/UnkPolyBase.h"
 #include "types.h"

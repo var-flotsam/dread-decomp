@@ -1,7 +1,7 @@
 // CChozoWarriorAIComponent unit (tools/tu_map.py unit 733): starts the event the state at +0x149cc asks for. Clears
 // the grab's timer, then, with a target: in state 2 puts the owner and the target at the two ends of the path, facing
-// each other, and stands the target; plays the state's action on the owner; last, resets the music. Names and layouts
-// are placeholders.
+// each other, and stands the target; plays the state's action on the owner; last, resets the music.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkUpdatedStateMachine.h"
 #include "base/global/CStrId.h"
 #include "base/global/timeline/TLayers.h"

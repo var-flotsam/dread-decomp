@@ -1,5 +1,6 @@
 // CPowerUpLifeComponent's unit: a reflected function's invoker, the shape of
-// ../CUsableComponent/CUsableComponent_ReflInvokers_A6_b63.cpp (copy of fn_7100aa4108, slot 0x1f0). Names are placeholders.
+// ../CUsableComponent/CUsableComponent_ReflInvokers_A6_b63.cpp (copy of fn_7100aa4108, slot 0x1f0).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/reflection/ReflectedAttributes.h"
 #include "base/reflection/UnkReflValue.h"
 #include "types.h"

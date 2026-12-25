@@ -1,7 +1,8 @@
 // CAbilityEnergyWave's unit (tools/tu_map.py): the update of the ability's charge (+0x3d8). While it
 // runs and the owner may charge, the charge fills over the tunable's time, with the charge timeline keys,
 // the charging sounds, the charging-loop rumble and the end-of-charge rumble; else it is dropped. Then the
-// base update (fn_71002f8de4). Names and layouts are placeholders.
+// base update (fn_71002f8de4).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../../src/game_s2/UnkSpitSend.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CStrId.h"

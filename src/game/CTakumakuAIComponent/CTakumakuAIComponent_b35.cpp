@@ -1,5 +1,6 @@
 // A function in the CTakumakuAIComponent unit: on event 6, when the object at +0x30 has a component at
-// +0x220 for which fn_7101178e6c(…, 11) holds, fn_71006d5bf8 runs. Names and layouts are placeholders.
+// +0x220 for which fn_7101178e6c(…, 11) holds, fn_71006d5bf8 runs.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CAnimationComponent.h"
 #include "types.h"
 

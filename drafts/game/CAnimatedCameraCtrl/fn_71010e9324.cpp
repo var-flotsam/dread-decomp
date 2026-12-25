@@ -1,6 +1,7 @@
 // CAnimatedCameraCtrl's unit: the per-frame update. Samples the animated camera's placement, moves it by
 // the offsets and the target's floor offset, derives the direction, field of view and distance, then blends
-// toward the end placement and ends when the time is up. Names and layouts are placeholders.
+// toward the end placement and ends when the time is up.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 
 #include "base/math/Matrix44.h"

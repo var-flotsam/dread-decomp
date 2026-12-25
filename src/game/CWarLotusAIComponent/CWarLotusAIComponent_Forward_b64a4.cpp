@@ -1,5 +1,6 @@
 // CWarLotusAIComponent unit (tools/tu_map.py, the name from reflection): forwards its two arguments to
-// the owner's virtual at slot 0x2c0. Names are placeholders.
+// the owner's virtual at slot 0x2c0.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 
 struct UnkWarLotusOwner_b64a4 {

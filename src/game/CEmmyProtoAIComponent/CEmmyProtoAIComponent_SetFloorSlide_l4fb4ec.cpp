@@ -1,7 +1,8 @@
 // CEmmyProtoAIComponent's unit (tools/tu_map.py): turns the floor-slide sequence on or off (flag at +0x2a70a).
 // On: closes the tutorial, drops the camera slot at +0xee8 of the id table, pushes the player along its facing
 // and blocks twelve inputs. Off: marks a CEmmyFloorSlideCameraCtrl as done, hooks the game manager, returns to
-// "CAM_Default" with slow motion and a sound fade, and releases the player. Names and layouts are placeholders.
+// "CAM_Default" with slow motion and a sound fade, and releases the player.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/Matrix44.h"
 #include "base/global/CRntString.h"
 #include "base/math/CVector.h"

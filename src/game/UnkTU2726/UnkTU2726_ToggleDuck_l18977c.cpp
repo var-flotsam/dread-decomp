@@ -1,5 +1,6 @@
 // Unit 2726 (gui/scripts/msemenu_ingame.lua): flips the menu's flag at +0x50, ducks the game's sound to
-// match (fn_7100e03570), refreshes the menu and returns the flag. Names and layouts are placeholders.
+// match (fn_7100e03570), refreshes the menu and returns the flag.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkGameManager.h"
 #include "types.h"
 

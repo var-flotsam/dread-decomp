@@ -1,5 +1,6 @@
 // GUI::CMapMenuController's unit (1689): a per-frame update. Steps the menu unless the root's timer says
-// otherwise, then shows or hides each listed display object. Names and layouts are placeholders.
+// otherwise, then shows or hides each listed display object.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkCountedArray.h"
 #include "game/UnkGuiDisplayObject.h"
 #include "game/UnkGuiHandle.h"

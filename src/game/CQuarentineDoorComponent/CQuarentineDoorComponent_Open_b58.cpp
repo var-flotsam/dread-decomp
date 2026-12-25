@@ -1,7 +1,7 @@
 // CQuarentineDoorComponent's unit (tools/tu_map.py): fn_71007df6cc sets the flag at +0x2a0, asks the
 // door's state machine (+0xa0) for state 3, sends the owner's (+0x30) sub-object at +0x220, if any,
 // "opened" with mode 2 (../CSensorDoorComponent/UnkDoorStateMachine_b58.h), then fn_71007df12c(1).
-// Names are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../CSensorDoorComponent/UnkDoorStateMachine_b58.h"
 #include "game/CQuarentineDoorComponent.h"
 

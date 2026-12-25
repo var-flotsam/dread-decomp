@@ -1,5 +1,6 @@
 // CCentralUnitAIComponent's unit: asks whether the part of the object behind link `index` of the component's
-// links passes this unit's two checks. Names and layouts are placeholders.
+// links passes this unit's two checks.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/CountedRef.h"
 #include "base/ErasedValueVector.h"
 #include "base/global/CRntVector.h"

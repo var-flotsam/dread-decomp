@@ -1,6 +1,6 @@
 // CMorphBallLauncherComponent's unit (tools/tu_map.py): the entity of the list fn_7100aa9ecc gives
 // that is nearest the component's entity (+0x30, by the translation of their transforms), or null.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "base/math/CVector.h"

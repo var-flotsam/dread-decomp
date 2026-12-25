@@ -1,6 +1,7 @@
 // base::file::nx::CDeviceNX's unit: writes a whole file at the device's full path, creating its directory
 // first when asked and committing the save data when asked; 0 on success, 0x7fffffff when the directory
-// could not be made, 4 for any other failure. Names and layouts are placeholders.
+// could not be made, 4 for any other failure.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/file/nx/CDeviceNX.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CRntString.h"

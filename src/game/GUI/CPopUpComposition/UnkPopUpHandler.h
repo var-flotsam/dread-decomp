@@ -1,6 +1,7 @@
 #pragma once
 
-// GUI::CPopUpComposition (tools/tu_map.py): the callback its pop-ups carry. Names and layouts are placeholders.
+// GUI::CPopUpComposition (tools/tu_map.py): the callback its pop-ups carry.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 
 // A callback: an object and a function to call on it.

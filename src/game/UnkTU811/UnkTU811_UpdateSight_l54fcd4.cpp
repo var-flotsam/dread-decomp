@@ -1,6 +1,6 @@
 // CEmmyAIComponent unit (UnkTU811): updates the E.M.M.I.'s colliders for the floor slide tunnels, then whether it
 // sees its target, and points the target's highlight at the E.M.M.I. while it does.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 
 #include "base/UnkDestructors.h"

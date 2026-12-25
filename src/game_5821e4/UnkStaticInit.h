@@ -4,7 +4,8 @@
 // header-defined string ids (after a u32, 6), then its own statics (string ids built from the
 // class name through fn_7100de8f78, or directly from strings), each destructor registered with
 // __cxa_atexit, and a registration of the class (its getter called, then fn_710009ec00 adding
-// an entry to a list). Names and layouts are placeholders.
+// an entry to a list).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 
 #include <new>
 

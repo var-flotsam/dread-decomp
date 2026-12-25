@@ -1,9 +1,9 @@
 // navmesh::CDynamicSmartLinkGroup (name from reflection,
 // src/reflection/navmesh_CDynamicSmartLinkGroup.cpp): the copy and move assignments its descriptor points at
 // (0x10 bytes: a file-path id and a counted resource reference), and that of an iterator value over
-// the same members. Member names are placeholders.
-// The member types have external linkage: in an anonymous namespace the path id's loads come out
+// the same members. The member types have external linkage: in an anonymous namespace the path id's loads come out
 // in the other order.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkCollectionIter.h"
 #include "base/core/CAsset.h"
 #include "base/global/CFilePathStrId.h"

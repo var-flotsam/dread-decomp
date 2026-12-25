@@ -1,6 +1,7 @@
 // CCameraComponent (unit 2691): the component's update. Drops the finished controllers at the front of its list,
 // sets its interpolation speed from the front controller's, or its own when that has none, updates that controller
-// and gives its view, as the camera effects change it, to the scene camera. Names and layouts are placeholders.
+// and gives its view, as the camera effects change it, to the scene camera.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/Vector3.h"
 #include "game/CActorComponent.h"
 #include "game/CCameraComponent.h"

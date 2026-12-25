@@ -1,7 +1,7 @@
 // Unit 816 (tools/tu_map.py): an Emmy behaviour's update. While enabled (+0x28) and after the shared
 // step (fn_7100573218), it records the owner's position and either holds the value at its maximum
 // (mode 0) or runs a four-phase cycle (mode 1) on a timer, easing the value down in phase 1.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/CVector.h"
 #include "game/UnkActor.h"
 #include "game/UnkTU817.h"

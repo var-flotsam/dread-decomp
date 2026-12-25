@@ -1,6 +1,7 @@
 // Unit 83 (base::reflection): collection slot 0x30, the copy constructor of a reflected string-id
 // vector (base::UnkStrIdVec, fn_71000cde78) and of a file-path id vector (UnkResPathVec,
 // fn_71000d0634, written out as base::UnkStrIdVec's on the file-path pool and its Reserve).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 
 #include <new>
 

@@ -1,5 +1,6 @@
 // Unit 23: for every key of a table of matrices, copies the matrix another table holds under the same key,
-// where it has one. Names and layouts are placeholders.
+// where it has one.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/Matrix44.h"
 #include "types.h"
 

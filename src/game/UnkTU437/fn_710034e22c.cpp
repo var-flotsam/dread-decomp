@@ -1,6 +1,7 @@
 // Unit 437 (CAimComponent): turns the aim light on or off. On, it takes a light from the light manager
 // when it has none, sets its colour, points it along the aim segment and places it at the segment's end;
-// off, it switches the light off and hands it back. Names and layouts are placeholders.
+// off, it switches the light off and hands it back.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 
 #include "base/color/CColor4F.h"

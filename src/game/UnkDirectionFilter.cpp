@@ -1,6 +1,7 @@
 // A direction filter of unit 1111 (tools/tu_map.py; no class hint): whether a 2D segment faces a
 // wanted direction, by the y of its unit normal or by the normal's dot product with the filter's
-// direction (fn_71006f379c). Names and layout are placeholders inferred from the code.
+// direction (fn_71006f379c).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 
 #include "base/math/CVectorOps.h"

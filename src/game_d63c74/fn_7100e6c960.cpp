@@ -1,5 +1,6 @@
 // Destructor of a record of a string id, 8 bytes, two string ids and a string, as fn_7100133be4
 // (src/base/tunable/CTunable/fn_7100133be4.cpp): fn_7100e6c960.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"
 #include "base/global/StringPoolInternals.h"

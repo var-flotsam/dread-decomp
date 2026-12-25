@@ -1,6 +1,7 @@
 // CPlayerLifeComponent's unit (tools/tu_map.py unit 2716): fn_7101165f30 takes a damage request. It drops the ones
 // the player's state ignores, answers a hyper suit contact by hurting the attacker, takes the life off, reacts to
-// the hit and returns how it was taken (6 when ignored). Names and layouts are placeholders.
+// the hit and returns how it was taken (6 when ignored).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CName.h"
 #include "base/global/CStrId.h"
 #include "base/math/CVector.h"

@@ -1,6 +1,7 @@
 // Unit 90 of tools/tu_map.py: the version writer's start of the root value: pushes an entry for its type
 // (owned as the previous entry is), writes the name "Root", then, for a pointer type, the type's name as a
-// CName. Names and layouts are placeholders.
+// CName.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CName.h"
 #include "base/global/CRntFile.h"
 #include "base/global/CStrId.h"

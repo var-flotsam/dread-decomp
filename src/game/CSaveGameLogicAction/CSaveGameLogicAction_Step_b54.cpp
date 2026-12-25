@@ -5,7 +5,7 @@
 // +0x28, state +0x50, handle +0x58; empty without one), both as strings, and the flag at +0x60: in mode 1
 // (+0x10) through fn_7100dfaf88, in mode 0 through fn_7100dfd174 with 1 and an empty pair. Same reads as
 // src/game/CSaveSnapshotToCheckpointLogicAction/CSaveSnapshotToCheckpointLogicAction_Step_b53.cpp.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/CountedRef.h"
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"

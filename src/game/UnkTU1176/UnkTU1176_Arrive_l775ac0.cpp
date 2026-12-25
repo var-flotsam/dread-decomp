@@ -2,7 +2,7 @@
 // position and angles (switching it off meanwhile if it was on), tells the owner's Emmy AI component, locks
 // the doors the first list names, wakes the entities the second list names, re-registers the unit with the
 // sub-area manager's deferred set and, for event 5 outside modes 1 and 2, runs the follow-up step.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/CountedRef.h"
 #include "base/DeferredSet.h"
 #include "base/global/CRntVector.h"

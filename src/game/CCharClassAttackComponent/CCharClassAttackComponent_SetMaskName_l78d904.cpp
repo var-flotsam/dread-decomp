@@ -1,6 +1,7 @@
 // CCharClassAttackComponent (unit 1185): a reflected setter of the id at +0x60 of the object; the mask
 // fn_7100414070 reads from the id's text goes to +0x68. It returns the empty value. CCharClassAIComponent's
-// fn_71004166b8 is the same setter for its own fields. Names and layouts are placeholders.
+// fn_71004166b8 is the same setter for its own fields.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkPooledStrId.h"
 #include "base/core/AssetName.h"
 #include "base/global/CStrId.h"

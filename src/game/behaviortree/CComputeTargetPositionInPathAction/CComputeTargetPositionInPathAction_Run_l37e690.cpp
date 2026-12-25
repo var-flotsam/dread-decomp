@@ -1,6 +1,6 @@
 // behaviortree::CComputeTargetPositionInPathAction's unit (tools/tu_map.py, unit 474): runs the node. Stores
 // under the name at +0x30 the end of the AI's path that the owner's side search toward its target points to.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <functional>
 
 #include "base/math/Matrix44.h"

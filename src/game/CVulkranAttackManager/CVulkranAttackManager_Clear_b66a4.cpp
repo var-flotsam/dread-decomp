@@ -2,7 +2,8 @@
 // fn_71006bd074 (src/game/UnkUnit1055/UnkUnit1055_Clear_b66a4.cpp) does with members 8 bytes further
 // on: drops the reference at +0x8, clears the word at +0x10, frees every node of the list at +0x28
 // (each node's reference dropped first) through the allocator at +0x38, and resets the count (+0x20)
-// and the list. Names and layouts are placeholders.
+// and the list.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 
 struct UnkRefCounted_b66a4v {

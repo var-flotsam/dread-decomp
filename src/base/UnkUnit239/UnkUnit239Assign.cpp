@@ -1,6 +1,7 @@
 // Two identical copy assignments of a reflected 0x40-byte value type in unit 239 of
 // tools/tu_map.py: two words at +0x0 and a 0x1c-byte block at +0x10 copied as blocks, a string id
-// at +0x30 and a word at +0x38. Names and layouts are placeholders.
+// at +0x30 and a word at +0x38.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "types.h"
 

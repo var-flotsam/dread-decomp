@@ -2,7 +2,8 @@
 // pending (or the character class's) action-set name when it runs out, steps the two animated parts of
 // the owner (slowed with the player's slow motion), updates the tracks and the blend, and when the
 // mode asks for it places the owner on the root track's motion; then notes whether that track's timer
-// runs. Names and layouts are placeholders.
+// runs.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/Matrix44.h"
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"

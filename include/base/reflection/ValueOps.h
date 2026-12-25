@@ -7,6 +7,7 @@
 //
 // A type's description derives from ValueOpsDescription<T>, which names these functions under
 // the members the descriptor constructors read (size, construct, copy_construct, ..., type_of).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 
 #include <new>
 #include <type_traits>

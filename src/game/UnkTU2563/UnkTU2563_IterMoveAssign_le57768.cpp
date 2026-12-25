@@ -1,5 +1,6 @@
 // CMinimapData's unit (2563): the move assignment of an iterator value over small dictionaries of records
-// of two arrays and four words, keyed by string ids. Names and layouts are placeholders.
+// of two arrays and four words, keyed by string ids.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkCollectionIter.h"
 #include "base/global/CRntSmallDictionary.h"
 #include "base/global/CRntVector.h"

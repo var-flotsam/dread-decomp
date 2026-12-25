@@ -1,6 +1,7 @@
 // Unit 259: advances two timed screen effects by the frame time. While each runs, it writes its
 // strength into the shared effect parameters; when it ends, the parameters go back to their
-// defaults. Names and layouts are placeholders.
+// defaults.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkTU259Effects.h"
 #include "game/UnkTU53.h"
 #include "types.h"

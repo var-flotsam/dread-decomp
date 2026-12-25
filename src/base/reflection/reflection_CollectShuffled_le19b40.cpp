@@ -1,6 +1,6 @@
 // Unit 2559: collects the entries of a list that carry the current danger level and whose required and
-// forbidden flags fit the current ones, then shuffles the collected pointers. Names and layouts are
-// placeholders.
+// forbidden flags fit the current ones, then shuffles the collected pointers.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "game/UnkTU2559.h"
 #include "types.h"

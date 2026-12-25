@@ -1,7 +1,8 @@
 // The CEmmyAIComponent unit. fn_71005521a0 forwards a non-empty id from an event (its CStrId at
 // +0x10) to the owner's sub-object (+0x220 of the owner at +0x30) as a request with mode 0, when
 // the flag at +0x27720 is clear, the state at +0x29ef0 is 1 and fn_710054c504(self, 1) holds;
-// descriptors as UnkSpitSend (src/game_s2/UnkSpitSend.h). Names are placeholders.
+// descriptors as UnkSpitSend (src/game_s2/UnkSpitSend.h).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../game_s2/UnkSpitSend.h"
 #include "base/global/CStrId.h"
 #include "game/CAnimationComponent.h"

@@ -3,6 +3,7 @@
 // uses (src/reflection/animtree_CAnimatedNodeDef.cpp). Layout from the reflected fields: vBones at
 // 0x18, vBoneHierarchies at 0x40, bLaunchEvents and bAllowRootMotion at 0x68/0x69; the base class
 // (vtable 0x7101a21718) holds a name at 0x8. Names of the rest are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/UnkCloneRecords.h"

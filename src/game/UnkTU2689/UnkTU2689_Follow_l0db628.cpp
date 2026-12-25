@@ -1,6 +1,7 @@
 // Unit 2689 (CPlayerMovement hint): turns the movement to follow the yaw of the shape it hangs on (+0x128)
 // and, when that shape is round (kind 2), sets the velocity at +0x1e4 that reaches the held point of its rim
-// in dt. Returns the yaw change, or 0 when there was nothing to follow. Names and layouts are placeholders.
+// in dt. Returns the yaw change, or 0 when there was nothing to follow.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 
 #include "base/math/Matrix44.h"

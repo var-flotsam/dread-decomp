@@ -1,6 +1,7 @@
 // UnkTU2523 (tools/tu_map.py unit 2523): appends a copy of a callback set (0x40 bytes: vtable, callback
 // vector, state, refcounted owner) to a base::global::CRntVector of them, growing the array by moving the
-// entries (fn_71007b1928). Names and layouts are placeholders.
+// entries (fn_71007b1928).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/ErasedValueVector.h"

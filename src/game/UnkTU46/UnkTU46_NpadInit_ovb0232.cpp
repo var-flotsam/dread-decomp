@@ -1,6 +1,7 @@
 // Unit 46 of tools/tu_map.py: the constructor of the pad group over the base of fn_710006daf0 (see
 // src/base/global/UnkSoundHolder_Init.cpp): clears its state, initialises the Npad layer for the full key and handheld
-// styles and nine supported ids (handheld first, then 0 to 7). Names and layouts are placeholders.
+// styles and nine supported ids (handheld first, then 0 to 7).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <nn/hid.h>
 
 #include "base/global/CRntVector.h"

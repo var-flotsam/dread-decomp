@@ -2,6 +2,7 @@
 // CCharClassChozoRobotSoldierCannonShotAttack (fn_7100461524 news it): the attack base constructor
 // fn_71003641fc, the vtable 0x7101a38100, an empty array of patterns at +0xf0 ("tPatterns"; step 10,
 // flags 0xf, the default allocator), and the base's flag at +0xc0 cleared. Layout placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/global/CRntVector.h"

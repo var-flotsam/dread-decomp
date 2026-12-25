@@ -4,7 +4,8 @@
 // the target and sets the duration and a cleared elapsed time; otherwise all three take the value at
 // once and a virtual slot of the light applies it. fn_71008e5f14 and fn_71008e5f8c fade two 3D
 // values (at +0x1c and +0x48, applied through slots 0x78 and 0x80), fn_71008e6004 the colour
-// (+0x74, slot 0x88). Names and layouts are placeholders.
+// (+0x74, slot 0x88).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/CVector.h"
 #include "base/math/CVector4D.h"
 #include "base/math/UnkZeroVector3.h"

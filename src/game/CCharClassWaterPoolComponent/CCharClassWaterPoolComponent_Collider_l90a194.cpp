@@ -1,5 +1,6 @@
 // CCharClassWaterPoolComponent unit: rebuilds the pool's collider as a box around the water polygon,
-// after lowering its top edge by the current fill level. Names and layouts are placeholders.
+// after lowering its top edge by the current fill level.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "base/math/CVector.h"

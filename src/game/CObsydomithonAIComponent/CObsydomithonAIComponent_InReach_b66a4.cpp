@@ -3,7 +3,7 @@
 // otherwise the target's position, projected to 2D (fn_710007b430), is looked up in the AI
 // component's area at +0x68 (fn_71001176e8, which writes a distance back into the position's first
 // word), and the result holds when that distance is at most the owner's float at +0x380.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/CVector.h"
 #include "game/UnkActor.h"
 #include "game/UnkTU108.h"

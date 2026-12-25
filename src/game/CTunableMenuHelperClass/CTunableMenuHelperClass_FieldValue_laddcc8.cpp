@@ -1,5 +1,6 @@
 // CTunableMenuHelperClass's unit: the value of the field of a reflected class named by a hash, read from
-// an object; an empty value when the class has no such field. Names and layouts are placeholders.
+// an object; an empty value when the class has no such field.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkCloneHelpers.h"
 #include "base/reflection/CClass.h"
 #include "base/reflection/UnkClassGetters.h"

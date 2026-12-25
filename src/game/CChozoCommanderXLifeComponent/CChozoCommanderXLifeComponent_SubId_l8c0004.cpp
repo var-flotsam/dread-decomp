@@ -1,5 +1,6 @@
 // Unit 1369 (CChozoCommanderXLifeComponent): the sub-id a qualified name keeps for `name`, from its chained
-// map at +0xd0 keyed by string id; a missing one is built and inserted. Names and layouts are placeholders.
+// map at +0xd0 keyed by string id; a missing one is built and inserted.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/UnkTunableLine.h"

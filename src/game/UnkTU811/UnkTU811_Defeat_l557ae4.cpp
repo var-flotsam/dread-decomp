@@ -1,6 +1,7 @@
 // UnkTU811 (CEmmyAIComponent's unit): ends the E.M.M.I.'s fight: clears its state and its alerts, counts one more
 // defeated E.M.M.I. in the game's blackboard, puts out its effects, grants its item, finds it and the player a spot
-// side by side and tells the listeners that it stopped. Names and layouts are placeholders.
+// side by side and tells the listeners that it stopped.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/CountedRef.h"
 #include "base/DeferredSet.h"
 #include "base/global/CFilePathStrId.h"

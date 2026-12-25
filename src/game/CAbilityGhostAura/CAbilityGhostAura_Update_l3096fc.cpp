@@ -1,6 +1,6 @@
 // CAbilityGhostAura (unit 430): hands a slightly shrunk copy of the player's capsule body to the aura
 // (fn_71003104e8), then, unless the sub-area manager is in state 2 or 3, sets the aura's rate.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CAbilityGhostAura.h"
 #include "game/CCharacterMovement.h"
 #include "game/UnkAllSet.h"

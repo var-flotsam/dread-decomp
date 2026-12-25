@@ -1,7 +1,8 @@
 // The play report (unit 2569 of tools/tu_map.py; src/game/UnkPlayReport.cpp): its copy constructor
 // (fn_7100ec536c): the two ids built empty and the record array empty (flags 0xf), then the other
-// report assigned over them (the word, the ids, and the records through fn_7100ec55ac). Names and
-// layouts are placeholders. Also the string record's constructor (fn_7100ec4240).
+// report assigned over them (the word, the ids, and the records through fn_7100ec55ac).
+// Also the string record's constructor (fn_7100ec4240).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/global/CRntVector.h"

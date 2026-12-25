@@ -1,6 +1,7 @@
 // Unit 264: aims the vector light pass's camera: the area the light has to cover gives an orthographic
 // projection, the light's direction gives the view, and their product becomes the pass's matrix.
-// Both matrices are also handed to the camera's mode. Names and layouts are placeholders.
+// Both matrices are also handed to the camera's mode.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/Matrix44.h"
 #include "base/math/Vector3.h"
 #include "game/UnkLightOwner_l1e54e4.h"

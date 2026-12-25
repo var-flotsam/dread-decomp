@@ -1,5 +1,6 @@
 // The game's replacement for Lua's `print`: the same loop as luaB_print, but output goes
 // through a function pointer installed at startup instead of fputs.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <stdio.h>
 
 #include "../../lib/lua/lua.h"

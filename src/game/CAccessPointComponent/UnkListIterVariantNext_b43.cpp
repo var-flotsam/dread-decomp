@@ -2,8 +2,8 @@
 // (src/game/CActor/UnkListIterVariantNext_b42.cpp), advancing an iterator over a linked list (next
 // node at +0x30) whose current element is kept in a two-state variant: the iterator moves to the next
 // node; the variant is reset (state 1 holds an object destroyed out of line, state 2 a pair of
-// pointers) and, when there is a node, takes state 2 with the node and its payload at +8. Names and
-// layouts are placeholders.
+// pointers) and, when there is a node, takes state 2 with the node and its payload at +8.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CAccessPointComponent.h"
 #include "types.h"
 

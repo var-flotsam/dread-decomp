@@ -1,5 +1,6 @@
 // animtree::CLayerNode (unit 414): advancing the layer by `dt`: the object at +0x28 first, then the
-// node itself (fn_71002dfaf0 with both flags set). Names are placeholders.
+// node itself (fn_71002dfaf0 with both flags set).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/animtree/CAnimTreeNode.h"
 #include "game/animtree/CLayerNode.h"
 #include "types.h"

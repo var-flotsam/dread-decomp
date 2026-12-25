@@ -1,6 +1,6 @@
 // CCharClassRodotukAIComponent's unit: copies a 0x30-byte entry into a growable array of them at the
-// given index, shifting the later entries up (CRntVector<T>::Insert written out). Names and layouts
-// are placeholders.
+// given index, shifting the later entries up (CRntVector<T>::Insert written out).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/global/CRntVector.h"

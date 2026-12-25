@@ -2,7 +2,8 @@
 
 // UnkTU1119: functions and globals of this translation unit that other files use (tools/tu_map.py unit 1119,
 // 0x71006ff6ec-0x710070104c), and the layout its own files share. One declaration per symbol: include this
-// instead of declaring one. Names and layouts are placeholders.
+// instead of declaring one.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/CVector.h"
 #include "game/UnkActor.h"
 #include "types.h"

@@ -1,6 +1,7 @@
 // Unit 2662: runs a script call that is due: pushes one Lua value for each letter of its parameter format ('b',
 // 'f', 'i' or 's'), read from its parameters under the names "Param1", "Param2"..., and calls the function below
-// them on the stack. Names and layouts are placeholders.
+// them on the stack.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <cstdio>
 
 #include "../../../lib/lua/lua.h"

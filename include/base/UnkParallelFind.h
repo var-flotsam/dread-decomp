@@ -7,6 +7,7 @@
 // base::global::CRntSmallDictionary, which they may be). String ids are compared as raw 64-bit
 // words; a slot is returned and compared with the end, as base/UnkCloneCalls.h's keyed arrays do
 // (written otherwise the compiler folds the comparison away).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 
 #include "base/global/CStrId.h"
 #include "types.h"

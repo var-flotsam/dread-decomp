@@ -1,5 +1,6 @@
 // CEmmyAIComponent's unit (tools/tu_map.py unit 811): true when fn_71005436e8 holds, the flag at
-// +0x27720 is clear and the state at +0x29ef0 is 1. Names and layouts are placeholders.
+// +0x27720 is clear and the state at +0x29ef0 is 1.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkTU811.h"
 #include "types.h"
 

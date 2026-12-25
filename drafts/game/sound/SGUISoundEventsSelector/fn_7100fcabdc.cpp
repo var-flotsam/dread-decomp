@@ -1,5 +1,6 @@
 // sound::SGUISoundEventsSelector's unit: removes the entry of a sound list whose first handle
-// refers to the given object, moving the last entry into its place. Names and layouts are placeholders.
+// refers to the given object, moving the last entry into its place.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 
 struct UnkSoundSlot_lfcabdc {

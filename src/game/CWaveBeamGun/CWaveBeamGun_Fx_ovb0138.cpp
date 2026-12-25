@@ -1,7 +1,8 @@
 // CWaveBeamGun's unit (tools/tu_map.py): registering the wave beam's explosion effects and model with
 // the effect cache of the lazily created model manager, once (flag at +0x1870), before the base step
 // (fn_7100867b2c, the shape of CSPBGun's fn_710085e1c8 in src/game/CSPBGun/CSPBGun_b51.cpp), and
-// releasing them again before the other base step (fn_7100867d14). Names and layouts are placeholders.
+// releasing them again before the other base step (fn_7100867d14).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CRntVector.h"
 #include "game/CPlasmaBeamGun.h"

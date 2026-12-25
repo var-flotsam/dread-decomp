@@ -1,6 +1,7 @@
 // GUI::CText unit (tools/tu_map.py, the name from reflection): a reflected function of the text at 8
 // (registered by fn_7100b863ec) that takes an int, formats it as decimal UTF-32 text and passes that
-// text to fn_7100b868b0; returns an empty value. Names and layouts are placeholders.
+// text to fn_7100b868b0; returns an empty value.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <wchar.h>
 
 #include "base/global/timeline/CEvent.h"

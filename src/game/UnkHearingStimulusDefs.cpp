@@ -2,8 +2,8 @@
 // by stimulus name, on top of a base class (fn_7100f02c84) that holds two arrays and the table.
 // fn_7100f02740 is the constructor: it adds the definitions of Samus's footsteps and of the Morph
 // Ball's movement. The definition's fields come from reflection (CStimulusDef: sId, fMaxRange,
-// fMaxTTL); the table's layout is base::UnkStrIdHashMap's (base/UnkCloneHelpers.h). Other names and
-// layouts are placeholders.
+// fMaxTTL); the table's layout is base::UnkStrIdHashMap's (base/UnkCloneHelpers.h).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/global/CRntVector.h"

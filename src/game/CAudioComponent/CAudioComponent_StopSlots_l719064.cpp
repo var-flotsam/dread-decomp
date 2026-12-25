@@ -1,7 +1,8 @@
 // CAudioComponent's unit: stopping the sound slots a set of kinds selects. Each selected slot that is
 // not stopping yet fades its sound out over its own time (fn_7100105a80, or fn_7100105034 at once) and
 // its fader too (fn_7100072328, or fn_7100d7c604 on the owner when it has none); the live sound count
-// drops for each. Names and layouts are placeholders.
+// drops for each.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/snd/SoundHandle.h"
 #include "base/snd/SoundSlot.h"
 #include "base/snd/UnkSound.h"

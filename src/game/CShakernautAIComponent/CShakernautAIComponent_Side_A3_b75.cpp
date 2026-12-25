@@ -1,7 +1,8 @@
 // CShakernautAIComponent's unit (tools/tu_map.py), fn_71006ad858: from the x of the orientation state's
 // direction (+0x147f8 +0x18, as src/game/CShakernautAIComponent/CShakernautAIComponent_Flip_b53.cpp lays it
 // out) clears one of ids 4/8 on the actor's controller (fn_7101178564), sets the other (fn_71011785a8) and
-// records the side (+0xc: 1 past +0.001, 0 below it, 2 otherwise). Names and layouts are placeholders.
+// records the side (+0xc: 1 past +0.001, 0 below it, 2 otherwise).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CAnimationComponent.h"
 #include "types.h"
 #include "game/UnkShakernautId.h"

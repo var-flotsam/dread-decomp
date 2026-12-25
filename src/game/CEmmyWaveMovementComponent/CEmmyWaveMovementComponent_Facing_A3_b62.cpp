@@ -1,6 +1,6 @@
 // CEmmyWaveMovementComponent unit: fn_7100502998 answers whether the player lies ahead of the movement's
 // direction (+0x40): the 2D dot product of that direction and the owner-to-player offset is not negative.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/CVectorOps.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTU2553.h"

@@ -1,7 +1,8 @@
 // CAccessPointComponent's unit (tools/tu_map.py, unit 1581): when the owner (+0x30) is enabled (+0x1b4),
 // keeps a counted reference to the player's weak handle at +0xe8, hands the player's movement target
 // (+0x208) a transition of the vtable-0x7101a874c0 kind, then runs fn_7100aa01a4 and its own virtual at
-// 0x2b0. Names and layouts are placeholders.
+// 0x2b0.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../game_s2/UnkSpitSend.h"
 #include "game/ActionInsertRequest.h"
 #include "game/CAbilityGhostAura.h"

@@ -9,6 +9,7 @@
 // destructor, fn_71002d52f0, ends in CAnimTreeNode's, fn_71002df74c), and every element of the tree has it as
 // its CAnimTreeElement::owner (fn_71002dbb7c reads the skeleton through that pointer). Member names are
 // inferred unless a note says otherwise.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <cstddef>
 
 #include "base/UnkKeyedStrIds.h"

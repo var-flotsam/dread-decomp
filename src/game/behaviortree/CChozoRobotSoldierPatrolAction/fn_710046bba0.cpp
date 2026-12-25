@@ -1,6 +1,7 @@
 // behaviortree::CChozoRobotSoldierPatrolAction's unit (tools/tu_map.py unit 689): fn_710046bba0 starts the
 // action, and when the owner's AI is a CChozoRobotSoldierAIComponent with navigation and a patrol target, hands
-// the navigation a kind-7 parameter block aimed at the target's path. Names and layouts are placeholders.
+// the navigation a kind-7 parameter block aimed at the target's path.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/UnkAIComponent.h"

@@ -1,6 +1,6 @@
 // Unit 2689 (player movement): in either of two game modes, sends each freezable actor in the movement's
 // contacts a request built from the reversed contact, then clears its "frozenplatform" collision shapes.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkClassGetters.h"

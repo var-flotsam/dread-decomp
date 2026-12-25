@@ -1,5 +1,6 @@
 #pragma once
 
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 
 // A registered tunable: its vf_0x18 prepares it; its flag at +0x20 marks it as read.

@@ -1,6 +1,7 @@
 // nn::atk (tools/tu_map.py, library unit): walks the intrusive list at +0x8 (link at +0x288 of each
 // element) and runs fn_710122cf1c on every element whose state (+0x278) is 0; the next link is read
-// first, so the call may unlink the element. Names and layout are placeholders.
+// first, so the call may unlink the element.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkTU2772.h"
 #include "types.h"
 

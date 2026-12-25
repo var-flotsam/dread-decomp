@@ -1,7 +1,7 @@
 // Unit 2545 (tools/tu_map.py): adds the elapsed time to the flow's timer, polls for a skip, and once the
 // wait for the previous state has passed (or it was skipped) moves the state machine on to the next state.
 // The two switches compile to the compiler's own value lookup tables (the next-state table is shared).
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkStateMachineFind.h"
 #include "game/UnkTU2545.h"
 #include "types.h"

@@ -1,6 +1,7 @@
 // CGunComponent unit (tools/tu_map.py unit 1304): moves the selectable weapon of the first primary group with
 // the highest priority (vf_0xf8) to the group's front, switching it in as the alternative weapon when the old
-// front was the current one, or when there is none. Names and layouts are placeholders.
+// front was the current one, or when there is none.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "types.h"
 

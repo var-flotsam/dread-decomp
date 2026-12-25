@@ -1,6 +1,6 @@
 // Resource registry (unit 88): the resource a key names, counted. A loaded one is handed its type's
-// load request (fn_7100017390); otherwise it is loaded (fn_71000eaf20). Names and layouts are
-// placeholders.
+// load request (fn_7100017390); otherwise it is loaded (fn_71000eaf20).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkCache.h"
 #include "base/UnkResDesc.h"
 #include "base/UnkResKey.h"

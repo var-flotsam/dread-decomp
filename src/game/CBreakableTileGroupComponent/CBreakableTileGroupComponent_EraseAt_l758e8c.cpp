@@ -1,6 +1,7 @@
 // CBreakableTileGroupComponent's unit (tools/tu_map.py): removes one record from an array of 0x48-byte
 // records (each a name id and an array of polymorphic 0x40-byte entries): it is destroyed and the later
-// ones move down. Names and layouts are placeholders.
+// ones move down.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/global/CRntVector.h"

@@ -1,6 +1,7 @@
 // Unit 1703: the title screen's first phase. Once the scene-state singleton has the music mode 0x48 (and not
 // the other), and the title is armed, any input press fades the music, starts the screen fade and opens the
-// main menu; otherwise it sets up the labels. Names and layouts are placeholders.
+// main menu; otherwise it sets up the labels.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"
 #include "base/global/CRntVector.h"

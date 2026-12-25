@@ -2,6 +2,7 @@
 // manager's request queue, its string-id slots, id lists and tables, the lookups of its objects and the
 // reflected helpers that remove entries. Names and layouts are placeholders (the full ones are in
 // src/game/CSubAreaManager.cpp).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/UnkDestructors.h"

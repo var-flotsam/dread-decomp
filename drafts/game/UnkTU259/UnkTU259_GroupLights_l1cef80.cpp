@@ -1,6 +1,7 @@
 // Unit 259 (the graphics system's unit): sorts the frame's lights into sixteen groups by kind and
 // shadowing, filling each one's shader data (range, cone, linear colour tinted by the EMMY zone
-// colour, ends, shadow parameters), then binds the first shadow map. Names and layouts are placeholders.
+// colour, ends, shadow parameters), then binds the first shadow map.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 #include "base/global/CStrId.h"
 #include "base/math/CVector4D.h"

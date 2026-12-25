@@ -1,6 +1,6 @@
 // CCutSceneDef's unit (2200): erases a record (two string ids and a value) from an array with a string id
 // per record alongside, by moving the last record and id into its place. Returns the erased record's place.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "types.h"

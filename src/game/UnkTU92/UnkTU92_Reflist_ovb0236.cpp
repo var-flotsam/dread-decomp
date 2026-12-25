@@ -2,7 +2,8 @@
 // values of a reflected object. The owner keeps a count and up to 100 entries of 0x68 bytes (the value, the typed pointer
 // it resolves to, a kind, two more values and the parent entry); fn_71000ee314 starts the listing with the root value,
 // fn_71000eef84 resizes it, fn_71000eed30 hands the current entry's count (an object's members or a collection's size)
-// to the caller's reference. Names and layouts are placeholders.
+// to the caller's reference.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkNoArg.h"
 #include "base/UnkCloneHelpers.h"
 #include "base/reflection.h"

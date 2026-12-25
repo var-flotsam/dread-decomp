@@ -1,6 +1,7 @@
 // CBlackboard unit (tools/tu_map.py): finds a key in the key array (+0x10, count +0x18) and passes
 // the entry at the same position of the array at +0x8 (one past the end when the key is missing) to
-// the virtual at slot 6. Names and layout are placeholders.
+// the virtual at slot 6.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 
 class UnkKeyedSlots_b48a3 {

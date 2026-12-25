@@ -1,7 +1,8 @@
 // CShotManager::CTunableShotManager's unit (tools/tu_map.py): resizing a base::global::CRntVector of 0x290-byte
 // objects: a larger capacity moves each object over (fn_7100eddc68) and destroys the old one (its
 // vf_0x0), then new objects are constructed (fn_7100ecbddc) up to the new count. The shape of
-// fn_7100c77bcc (src/game/UnkUnit2177/UnkObj188Vector_b43.cpp). Names and layouts are placeholders.
+// fn_7100c77bcc (src/game/UnkUnit2177/UnkObj188Vector_b43.cpp).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "game/CShotManager/CTunableShotManager.h"
 #include "game/UnkObj290_b43a3.h"

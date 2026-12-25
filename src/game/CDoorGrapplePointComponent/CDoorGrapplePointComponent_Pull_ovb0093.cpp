@@ -2,7 +2,8 @@
 // pull when the base test (fn_710082cb24) passes, the owner's (+0x30) door (fn_71002af860) answers
 // fn_71008d5e28, the pull comes from one of the grapple points the definition (+0x90) lists (+0x78,
 // count +0x80; searched as std::find over UnkIter) and the pull's strength (+0x20) is at least 0.94 in
-// magnitude. Names and layouts are placeholders.
+// magnitude.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <algorithm>
 #include <math.h>
 

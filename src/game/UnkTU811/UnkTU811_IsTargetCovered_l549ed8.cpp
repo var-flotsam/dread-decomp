@@ -1,6 +1,7 @@
 // UnkTU811 (CEmmyAIComponent's unit): whether the E.M.M.I.'s target is out of its reach. A target hanging on a
 // sliding block answers by the block's position; otherwise the navigation mesh is probed 400 units to each side of
-// the target. Names and layouts are placeholders.
+// the target.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkCountedArray.h"
 #include "base/global/CRntVector.h"
 #include "base/math/CVector.h"

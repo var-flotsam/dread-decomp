@@ -1,5 +1,6 @@
 // Unit 259: sets a screen effect parameter by its id: five switches, or the start of the timed
-// effect with a given description or the default one. Names and layouts are placeholders.
+// effect with a given description or the default one.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkTU259.h"
 #include "game/UnkTU259Effects.h"
 #include "types.h"

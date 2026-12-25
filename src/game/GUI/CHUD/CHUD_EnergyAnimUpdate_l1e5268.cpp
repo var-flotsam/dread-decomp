@@ -1,7 +1,8 @@
 // GUI::CHUD (unit 2751): one frame of the energy counter animation: advances its clock, counts the shown
 // energy from its start to its end value (the label shows what is left of the current tank), sends the label,
 // its companion and the current tank "OnEnergyRecover" or "OnDamageReceived" and, at the end, "OnEnergyFill"
-// with its sound. Names and layouts are placeholders.
+// with its sound.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <stdio.h>
 
 #include "base/global/CRntString.h"

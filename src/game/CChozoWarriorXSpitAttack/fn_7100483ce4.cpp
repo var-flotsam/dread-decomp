@@ -2,7 +2,8 @@
 // towards the aim: the pitch of the vector between the owner and the point fn_71011735e8 finds (or, once
 // the attack has not started, between two stored points at +0x74 and +0x80), at a rate that eases from 3 to
 // 10 over the first 0.7 seconds (+0x4c), then hands the angle in degrees to the owner's bag under "Angle"
-// and runs fn_7100483f20. Names and layouts are placeholders.
+// and runs fn_7100483f20.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game_s2/UnkSpitAttack.h"
 #include "../../game_s7/PropertyBagS7.h"
 #include "base/math/Matrix44.h"

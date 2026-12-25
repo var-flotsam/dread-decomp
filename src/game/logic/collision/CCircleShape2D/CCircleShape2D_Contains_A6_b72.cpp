@@ -1,6 +1,6 @@
 // game::logic::collision::CCircleShape2D unit (tools/tu_map.py): whether a 2D point lies strictly inside the
 // circle whose centre is the projected translation of the 3x4 transform at +8 and whose radius is at +0xa8.
-// Names are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/CVector.h"
 #include "types.h"
 

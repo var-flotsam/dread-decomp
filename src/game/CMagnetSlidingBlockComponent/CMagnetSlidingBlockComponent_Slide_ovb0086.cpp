@@ -3,7 +3,7 @@
 // CPlayerInfo_Pending_ovb0071.cpp), the progress (+0x348) rescaled between the two travel times (+0x334,
 // +0x338) by the current speed (between +0x408 and +0x40c by how much of +0x410 is left), the colliders
 // switched on or off and the glow material faded with the magnet's intensity.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkDestructors.h"
 #include "base/global/CRntVector.h"
 #include "base/color/CColor4F.h"

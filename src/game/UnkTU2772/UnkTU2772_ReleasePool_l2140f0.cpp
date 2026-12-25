@@ -1,5 +1,6 @@
 // UnkTU2772 (nn::atk): detaches a memory pool from the audio renderer, waits until it is detached (state 3),
-// rendering or sleeping meanwhile, then releases it. Names and layouts are placeholders.
+// rendering or sleeping meanwhile, then releases it.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkTU2772.h"
 #include "game/UnkTU99.h"
 #include "types.h"

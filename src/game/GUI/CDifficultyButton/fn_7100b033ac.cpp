@@ -1,7 +1,8 @@
 // GUI::CDifficultyButton's unit (tools/tu_map.py unit 1666): pressing the button plays the press sound, marks
 // the main menu's slot for the current difficulty (by which of the three difficulty names the game manager's
 // profile holds), drops the GUI key, plays a fade, sets the button's flag and stores a fresh UUID string in
-// the game manager's second blackboard. Names and layouts are placeholders.
+// the game manager's second blackboard.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/ReflectedAttributes.h"

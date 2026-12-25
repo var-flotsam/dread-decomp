@@ -1,6 +1,7 @@
 // AddButtonFromTemplateToList's unit (1734): sets up the boss rush results screen. It looks up the
 // "bossrushresults" composition, finds its labels and lists, shows the total time and its difference from the
-// record, and adds one button per boss with its split time. Names and layouts are placeholders.
+// record, and adds one button per boss with its split time.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../../src/game_aca57c/UnkBufferString.h"
 #include "../../../src/game_s7/UnkGuiS7.h"
 #include "base/UnkCollectionIter.h"

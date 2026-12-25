@@ -4,7 +4,8 @@
 // destroyed by fn_7100ad04c4, then the ids at +0x16b0 released and the 0xd0-byte objects at +0x16a8 destroyed, which
 // share the count at +0x16b8), setting a named state's flag (fn_7100acc8a8), linking a second entity (kind 2,
 // fn_7100acc5ec); a name pushed onto the id list g_unk_7172a0768c; and the AI manager's group calls (the group named
-// as a CAIManager::EAIGroup, fn_71000997b4) with or without a position. Names and layouts are placeholders.
+// as a CAIManager::EAIGroup, fn_71000997b4) with or without a position.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "../../../lib/lua/lua.h"

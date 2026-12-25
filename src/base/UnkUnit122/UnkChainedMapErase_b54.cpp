@@ -2,7 +2,8 @@
 // 64-bit key (the bucket is the key's low 32 bits modulo the bucket capacity; the
 // layout of base/UnkChainedMap.h with the list ends the other way round): the node is unlinked from
 // its bucket and from the list of all nodes and freed; returns the node that followed it in the
-// list. One instantiation per map type. Names and layouts are placeholders.
+// list. One instantiation per map type.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "types.h"
 

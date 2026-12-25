@@ -1,7 +1,7 @@
 // Unit 1476 (tools/tu_map.py hint CCharClassChangeStageNavMeshItemComponent): a constructor, a copy
 // of fn_7100923d60 (CMagnetSurfaceHuskComponent_Ctor_b51.cpp) with its own vtable. The base
-// constructor (fn_71011acd10), the vtable, then two empty string ids at +0x58 and +0x60. Names and
-// layouts are placeholders.
+// constructor (fn_71011acd10), the vtable, then two empty string ids at +0x58 and +0x60.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "game/CCharClassComponent.h"
 #include "types.h"

@@ -1,5 +1,6 @@
 // CAnimationComponent's unit (tools/tu_map.py): the destructor of the component's state that
-// fn_71011757f4 constructs (the layout is that file's). Names and layouts are placeholders.
+// fn_71011757f4 constructs (the layout is that file's).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/UnkCloneHelpers.h"

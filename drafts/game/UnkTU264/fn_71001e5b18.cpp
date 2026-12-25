@@ -1,6 +1,7 @@
 // Unit 264 (tools/tu_map.py, no name hint): fits a directional light's shadow volume around a focus point.
 // Builds a view basis from the light's direction, gathers the casters, bounds a fixed box around the focus in
-// that basis and returns the light's position, depth range and extents. Names and layouts are placeholders.
+// that basis and returns the light's position, depth range and extents.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <float.h>
 #include <math.h>
 

@@ -2,6 +2,7 @@
 // record holding a sphere (+0x20, fn_710021685c) and a 0x5c-byte init record (+0x84), with an
 // owner link to itself at +0x10. Names and layouts are placeholders; fields are written by offset
 // in the order the original stores them.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkInitRecord_0x5c.h"
 #include "game/UnkTU308.h"
 #include "types.h"

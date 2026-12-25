@@ -1,6 +1,6 @@
 // Unit 110 (2D geometry): triangulates one polygon by cutting ears off it: writes its corners to a vertex
 // array and three indices per triangle to an index array, turned the way `flag` asks.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "base/math/CVector.h"
 #include "base/math/UnkZeroVector3.h"

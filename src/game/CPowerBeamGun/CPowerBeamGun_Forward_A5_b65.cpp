@@ -1,5 +1,6 @@
 // CPowerBeamGun's unit: forwards to the virtual at slot 0x158 with mode 3, once plainly and once after
-// setting the flag at +0x1880. Names are placeholders.
+// setting the flag at +0x1880.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 
 struct UnkPowerBeamVirtual_A5_b65 {

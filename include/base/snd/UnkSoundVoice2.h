@@ -3,6 +3,7 @@
 // A sound voice record of the voice pool (unit 99's lists of live voices and unit 101's reset). Names
 // and layout are placeholders; the offsets are the ones src/base/snd/UnkSoundVoiceList_b56.cpp and
 // fn_710010519c read and write.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 
 // Three floats, set to one value or copied (the voice's three parameter triples).

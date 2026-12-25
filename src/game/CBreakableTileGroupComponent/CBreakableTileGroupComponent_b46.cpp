@@ -1,7 +1,8 @@
 // The breakable tile group component's constructor (tools/tu_map.py: the CBreakableTileGroupComponent
 // unit): base constructor, vtable, two arrays (allocation flags 0xf; the second, of words, reserved
 // for 5), a cleared pair, a callback bound to the component (fn_71007610bc), a member built out of
-// line at +0xc0 and a cleared word at +0xf8. Names and layouts are placeholders.
+// line at +0xc0 and a cleared word at +0xf8.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "game/CBreakableTileGroupComponent.h"
 #include "game/CSceneComponent.h"

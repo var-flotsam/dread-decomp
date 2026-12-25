@@ -1,7 +1,7 @@
 // CAbility's unit (tools/tu_map.py): in state 6 (state 7 defers to the ability at +0x20, as
 // src/game/CAbility/CAbility_StateChecks.cpp), on the timeline (+0x2e8) of the +0x30 actor of the
 // +0xc0 object, removes the id vf_0xe8 returns and sets the id vf_0xd8 returns to the all-flags mask.
-// Names are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../game_s2/UnkSpitSend.h"
 #include "game/CAbility.h"
 #include "game/CAbilityEnergyWave.h"

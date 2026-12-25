@@ -1,6 +1,7 @@
 // CDaivoAIComponent's unit: the constructor. The base AI component constructor (fn_71006c5c40), the vtable,
 // three callback lists at +0x147c0, +0x14800 and +0x14840 (written out flat), the attack at +0x14898, then
-// the post-construction virtual call (slot 3). Names and layouts are placeholders.
+// the post-construction virtual call (slot 3).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "game/CDaivoAIComponent.h"
 #include "game/UnkTU341.h"

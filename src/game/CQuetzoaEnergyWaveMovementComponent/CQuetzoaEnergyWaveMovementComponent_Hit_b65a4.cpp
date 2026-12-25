@@ -1,7 +1,8 @@
 // CQuetzoaEnergyWaveMovementComponent's unit (tools/tu_map.py): a hit handler. Clears the speed at +0x7c
 // and runs fn_7100ac38fc; unless the word at +0x5ec is set, a hit whose normal (+0x2c of the third
 // argument) points up by less than 0.75 goes to the base handler fn_7100ac4c60, a steeper one to
-// fn_710064cc30. Always returns true. Names and layouts are placeholders.
+// fn_710064cc30. Always returns true.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CProjectileMovement.h"
 #include "types.h"
 #include "UnkLeftoverReg.h"
