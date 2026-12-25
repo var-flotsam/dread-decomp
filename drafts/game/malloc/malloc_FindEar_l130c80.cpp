@@ -1,7 +1,6 @@
 // malloc unit (tools/tu_map.py unit 110): finds an ear of a polygon for ear clipping, the corner with the
 // smallest angle whose triangle holds no other vertex (corners that fail are set aside and the next
 // smallest tried); 0xffff when there is none.
-// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <float.h>
 
 #include "base/global/CRntVector.h"
@@ -68,15 +67,9 @@ u16 fn_7100130c80(UnkPolygon* self) {
         }
         const CVector3D* corner = fn_7100130ab0(self, cur)->pos;
         // Its neighbours, wrapping round.
-        u16 prev;
-        const CVector3D* before;
-        if (cur == 0) {
-            before = fn_7100130ab0(self, n - 1)->pos;
-            prev = n - 1;
-        } else {
-            before = fn_7100130ab0(self, cur - 1)->pos;
-            prev = cur - 1;
-        }
+        u32 before_index = cur == 0 ? n - 1 : cur - 1;
+        const CVector3D* before = fn_7100130ab0(self, before_index)->pos;
+        u16 prev = before_index;
         u16 next;
         const CVector3D* after;
         if (cur == n - 1) {
@@ -88,7 +81,7 @@ u16 fn_7100130c80(UnkPolygon* self) {
         }
         bool ear = true;
         for (u16 i = 0; i < n; ++i) {
-            if (i == prev || i == cur || i == next)
+            if (i == next || i == cur || i == prev)
                 continue;
             if (IsInTriangle(*fn_7100130ab0(self, i)->pos, *corner, *before, *after)) {
                 ear = false;
@@ -104,3 +97,4 @@ u16 fn_7100130c80(UnkPolygon* self) {
     rejected.Free();
     return result;
 }
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.

@@ -121,6 +121,34 @@ UnkRoomHandleList_le4466c* fn_7100a23208();
 
 using UnkRoomTrackers_le4466c = base::global::CRntVector<UnkRoomTracker_le4466c*>;
 
+// CRntVector's PushBack, except that the old array is read once for the copy and the free.
+inline void Append_le4466c(UnkRoomTrackers_le4466c& trackers, UnkRoomTracker_le4466c* tracker) {
+    const u32 n = trackers.count;
+    const u32 old_capacity = trackers.capacity;
+    u32 new_capacity = old_capacity;
+    if (old_capacity <= n && trackers.step != 0)
+        new_capacity = trackers.GrownCapacity(n);
+    if ((s32)n >= (s32)new_capacity)
+        for (;;) {
+        }
+    UnkRoomTracker_le4466c** p;
+    if (old_capacity < new_capacity) {
+        p = static_cast<UnkRoomTracker_le4466c**>(
+            trackers.allocator->Allocate((u64)new_capacity * sizeof(tracker), 8, trackers.flags));
+        void* old = trackers.data;
+        if (old) {
+            __builtin_memcpy(p, old, (u64)trackers.count * sizeof(tracker));
+            trackers.allocator->Free(old);
+        }
+        trackers.data = p;
+        trackers.capacity = new_capacity;
+    } else {
+        p = trackers.data;
+    }
+    p[trackers.count] = tracker;
+    ++trackers.count;
+}
+
 // Appends the tracker of every component of the class GetClass gives.
 template <const CClass* (*GetClass)()>
 inline void CollectTrackers_le4466c(UnkRoomTrackers_le4466c& trackers, UnkRoomHandleList_le4466c* list) {
@@ -133,7 +161,7 @@ inline void CollectTrackers_le4466c(UnkRoomTrackers_le4466c& trackers, UnkRoomHa
             continue;
         UnkRoomTracker_le4466c* tracker = reinterpret_cast<UnkRoomTracker_le4466c*>(fn_710028aca8(component->owner));
         if (tracker)
-            trackers.PushBack(tracker);
+            Append_le4466c(trackers, tracker);
     }
 }
 

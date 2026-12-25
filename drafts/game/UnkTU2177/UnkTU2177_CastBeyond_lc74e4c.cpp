@@ -222,23 +222,17 @@ struct UnkCast_lc74e4c {
     UnkCast_lc74e4c(const CVector2D& a, const CVector2D& b) : from(a), to(b), delta(Sub(b, a)) {}
 };
 
-// The whole number nearest to x, halves away from zero.
-static inline f32 Round(f32 x) {
-    return x >= 0.0f ? floorf(x + 0.5f) : ceilf(x - 0.5f);
-}
-
 // x * scale rounded to a whole number, times `step`.
 static inline f32 RoundTo(f32 x, f32 scale, f32 step) {
-    return Round(x * scale) * step;
+    f32 scaled = x * scale;
+    return (scaled >= 0.0f ? floorf(scaled + 0.5f) : ceilf(scaled - 0.5f)) * step;
 }
 
 // x rounded to a millionth near +-1, to a thousandth elsewhere.
 static inline f32 Quantize(f32 x) {
     if (x > 0.97f || x < -0.97f)
-        x = RoundTo(x, 1000000.0f, 0.000001f);
-    else
-        x = RoundTo(x, 1000.0f, 0.001f);
-    return x;
+        return RoundTo(x, 1000000.0f, 0.000001f);
+    return RoundTo(x, 1000.0f, 0.001f);
 }
 
 // Places the node at a point of an outline; its layer is the cosine of its angle from the search's direction.

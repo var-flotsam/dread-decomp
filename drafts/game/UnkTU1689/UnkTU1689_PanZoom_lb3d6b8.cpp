@@ -34,7 +34,6 @@ void fn_7100b444ec(UnkMapMenuController_ovb0203* self, f32* __attribute__((noesc
                    f32* __attribute__((noescape)) y);
 void* fn_7100e91018(UnkRecordTable_le91018* self, UnkKeyHolder_le91018** keyRef, u32 index);
 void fn_7100e9867c(void* world, const CStrId& area);
-void fn_7100e9405c(UnkMinimapOwner* self, const void* v);
 
 // The device the menu reads its buttons and sticks from.
 struct UnkMenuInput_lb3d6b8 {
@@ -177,7 +176,7 @@ void fn_7100b3d6b8(UnkMapMenu_lb3d404* menu, f32 dt) {
                       (world->zoom + (headroom > 0.0f ? headroom : 0.0f));
     position.x = view.offset.x + pan_x * speed;
     position.y = view.offset.y + pan_y * speed;
-    fn_7100e9405c(reinterpret_cast<UnkMinimapOwner*>(world), &position);
+    fn_7100e9405c(reinterpret_cast<UnkMinimapOwner_le9405c*>(world), &position);
 
     const bool zoom_in = input->IsDown(0x100000, 0xfd);
     const bool zoom_out = input->IsDown(0x200000, 0xfd);

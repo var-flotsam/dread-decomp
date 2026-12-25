@@ -119,7 +119,7 @@ struct UnkSegment_l32c000 {
     UnkVec2Result end;
     UnkVec2Result delta;
 
-    UnkSegment_l32c000(UnkVec2Result s, UnkVec2Result e) : start(s), end(e), delta(e.x - s.x, e.y - s.y) {}
+    UnkSegment_l32c000(const UnkVec2Result& s, const UnkVec2Result& e) : start(s), end(e), delta(e.x - s.x, e.y - s.y) {}
     UnkSegment_l32c000& operator=(const UnkSegment_l32c000& other) asm("fn_71001259f4");
 };
 
@@ -202,8 +202,17 @@ static inline UnkVec2Result operator-(const UnkVec2Result& a, const UnkVec2Resul
     return UnkVec2Result(a.x - b.x, a.y - b.y);
 }
 
+static inline UnkVec2Result operator*(const UnkVec2Result& v, f32 s) {
+    return UnkVec2Result(v.x * s, v.y * s);
+}
+
 static inline const UnkPoint3f* AsPoint(const Vector3& v) {
     return reinterpret_cast<const UnkPoint3f*>(&v);
+}
+
+// Dot (game/UnkVec3fOps.h) with its operands by value.
+static inline f32 DotOf(Vector3 a, Vector3 b) {
+    return a.x * b.x + a.y * b.y + a.z * b.z;
 }
 
 static inline Vector3 Scaled(const Vector3& a, const Vector3& b) {
@@ -212,6 +221,15 @@ static inline Vector3 Scaled(const Vector3& a, const Vector3& b) {
 
 static inline const UnkSweep2D* Sweep(const UnkSegment_l32c000& segment) {
     return reinterpret_cast<const UnkSweep2D*>(&segment);
+}
+
+// Sweeps the shape from one point to the other; whether it hit something is not kept.
+static inline void SweepBetween(const Vector3* pos, const UnkSweepBody_l32e328* body, UnkTree* tree, const u32& mask,
+                                UnkSweepShape_l32e328* shape, const UnkVec2Result& from, const UnkVec2Result& to,
+                                Vector3* out) {
+    UnkSweep2D segment = {{from.x, from.y}, {to.x, to.y}, {to.x - from.x, to.y - from.y}};
+    bool hit = false;
+    fn_710032e328(UnkNoArg(), pos, body, tree, &mask, shape, &segment, out, &hit);
 }
 
 static inline bool Cast(UnkTree* tree, u32 mask, const UnkSegment_l32c000& segment, UnkCast_l32c000* cast) {
@@ -239,18 +257,10 @@ static inline Vector3 Facing(UnkActor_l32c000* actor) {
 static inline UnkVec2Result Blocked(UnkTree* tree, u32 mask, const UnkVec2Result& from, const UnkVec2Result& to) {
     UnkSegment_l32c000 segment(from, to);
     UnkCast_l32c000 cast(Vector3(from.x, from.y, 0.0f));
-    f32 x = 0.0f;
-    f32 y = 0.0f;
-    if (Cast(tree, mask, segment, &cast)) {
-        f32 rest = 1.0f - cast.fraction + 0.001f;
-        x = segment.delta.x * rest;
-        y = segment.delta.y * rest;
-    }
-    return UnkVec2Result(x, y);
-}
-
-static inline bool IsNearZero(const UnkVec2Result& v) {
-    return IsNear(v.x, 0.0f) && IsNear(v.y, 0.0f);
+    UnkVec2Result blocked(0.0f, 0.0f);
+    if (Cast(tree, mask, segment, &cast))
+        blocked = segment.delta * (1.0f - cast.fraction + 0.001f);
+    return blocked;
 }
 
 void fn_710032c000(UnkShinespark_l32c000* self, const Vector3* pos, const UnkContact_l32c000* contact, Vector3* out,
@@ -259,7 +269,7 @@ void fn_710032c000(UnkShinespark_l32c000* self, const Vector3* pos, const UnkCon
     UnkShape_l32c000* shape = mover->Collider()->shape;
     UnkBounds_l32c000 bounds = shape->Bounds();
     Vector3 origin = *pos + shape->Offset();
-    bool wall = IsNear(fabsf(Dot(contact->normal, Vector3(1.0f, 0.0f, 0.0f))), 1.0f);
+    bool wall = IsNear(fabsf(DotOf(contact->normal, Vector3(1.0f, 0.0f, 0.0f))), 1.0f);
     UnkTree* tree = static_cast<UnkTree*>(g_unk_7101d47310->field_0x608->field_0x820);
     u32 mask = mover->mask;
     const UnkSweepBody_l32e328* body = reinterpret_cast<const UnkSweepBody_l32e328*>(contact);
@@ -271,21 +281,17 @@ void fn_710032c000(UnkShinespark_l32c000* self, const Vector3* pos, const UnkCon
                              contact->normal.y * ((bounds.max.y - bounds.min.y) * 0.5f + 1.0f));
         Vector3 upper = origin + Vector3(0.0f, 80.0f, 0.0f);
         Vector3 lower = origin + Vector3(0.0f, 0.0f, 0.0f);
-        UnkCast_l32c000 upper_cast(upper);
         UnkSegment_l32c000 upper_segment(Flat(upper), Flat(upper) - extent);
         UnkSegment_l32c000 lower_segment(Flat(lower), Flat(lower) - extent);
+        UnkCast_l32c000 upper_cast(upper);
         UnkCast_l32c000 lower_cast(lower);
         bool upper_hit = Cast(tree, mask, upper_segment, &upper_cast);
         bool lower_hit = Cast(tree, mask, lower_segment, &lower_cast);
         *out = *pos;
         if (!upper_hit) {
-            UnkSegment_l32c000 segment(upper_segment.end, lower_segment.end);
-            bool hit = false;
-            fn_710032e328(UnkNoArg(), pos, body, tree, &mask, sweep_shape, Sweep(segment), out, &hit);
+            SweepBetween(pos, body, tree, mask, sweep_shape, upper_segment.end, lower_segment.end, out);
         } else if (!lower_hit) {
-            UnkSegment_l32c000 segment(lower_segment.end, upper_segment.end);
-            bool hit = false;
-            fn_710032e328(UnkNoArg(), pos, body, tree, &mask, sweep_shape, Sweep(segment), out, &hit);
+            SweepBetween(pos, body, tree, mask, sweep_shape, lower_segment.end, upper_segment.end, out);
         }
 
         Vector3 moved = *out + shape->Offset();
@@ -304,7 +310,8 @@ void fn_710032c000(UnkShinespark_l32c000* self, const Vector3* pos, const UnkCon
     }
 
     Vector3 direction;
-    if (IsNear(fabsf(Dot(contact->normal, Vector3(0.0f, 1.0f, 0.0f))), 1.0f)) {
+    f32 upright = fabsf(DotOf(contact->normal, Vector3(0.0f, 1.0f, 0.0f)));
+    if (upright + 0.001f >= 1.0f && upright - 0.001f <= 1.0f) {
         direction = Facing(self->owner->actor);
     } else {
         f32 side = static_cast<f32>((contact->normal.x < 0.0f) - (contact->normal.x > 0.0f));
@@ -342,7 +349,8 @@ void fn_710032c000(UnkShinespark_l32c000* self, const Vector3* pos, const UnkCon
         // On to the other probe's end when nothing blocks, else back by the blocked part.
         f32 end_x;
         f32 end_y;
-        if (IsNearZero(behind_blocked)) {
+        if (behind_blocked.x + 0.001f >= 0.0f && behind_blocked.x - 0.001f <= 0.0f &&
+            behind_blocked.y + 0.001f >= 0.0f && behind_blocked.y - 0.001f <= 0.0f) {
             end_x = under_segment.end.x;
             end_y = under_segment.end.y;
         } else {
@@ -356,7 +364,8 @@ void fn_710032c000(UnkShinespark_l32c000* self, const Vector3* pos, const UnkCon
         UnkVec2Result start(ahead_segment.end);
         f32 end_x;
         f32 end_y;
-        if (IsNearZero(ahead_blocked)) {
+        if (ahead_blocked.x + 0.001f >= 0.0f && ahead_blocked.x - 0.001f <= 0.0f &&
+            ahead_blocked.y + 0.001f >= 0.0f && ahead_blocked.y - 0.001f <= 0.0f) {
             end_x = behind_segment.end.x;
             end_y = behind_segment.end.y;
         } else {
@@ -378,7 +387,8 @@ void fn_710032c000(UnkShinespark_l32c000* self, const Vector3* pos, const UnkCon
                 UnkVec2Result under_start(under_segment.end);
                 f32 end_x;
                 f32 end_y;
-                if (IsNearZero(under_blocked)) {
+                if (under_blocked.x + 0.001f >= 0.0f && under_blocked.x - 0.001f <= 0.0f &&
+                    under_blocked.y + 0.001f >= 0.0f && under_blocked.y - 0.001f <= 0.0f) {
                     end_x = behind_segment.end.x;
                     end_y = behind_segment.end.y;
                 } else {

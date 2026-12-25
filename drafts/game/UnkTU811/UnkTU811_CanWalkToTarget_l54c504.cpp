@@ -9,6 +9,7 @@
 #include "base/math/CVector.h"
 #include "base/math/CVectorOps.h"
 #include "base/math/Matrix44.h"
+#include "base/math/UnkSegment2D.h"
 #include "base/math/Vector3.h"
 #include "base/reflection/CClass.h"
 #include "game/CEnemyMovement.h"
@@ -22,6 +23,7 @@
 #include "game/UnkTU363.h"
 #include "game/UnkTU376.h"
 #include "game/UnkTU54.h"
+#include "game/UnkSweep2D.h"
 #include "game/UnkTU55.h"
 #include "game/navmesh/CNavMesh.h"
 #include "types.h"
@@ -53,7 +55,7 @@ struct UnkLink_l54c504 {
     u8 pad_0x4[0x1e - 0x4];
     s16 to;           // 0x1e
     CVector2D point;  // 0x20
-    CVector3D angles;  // 0x28
+    Vector3 angles;   // 0x28
     u8 pad_0x34[0x100 - 0x34];
 
     UnkLink_l54c504() { fn_71002b57bc(Object()); }
@@ -120,20 +122,21 @@ struct UnkSweep_l54c504 {
     }
 };
 
-// What it finds: the side, the point on it and the side's normal.
-struct UnkSweepResult_l54c504 {
+// What fn_7100ebfa7c finds: no cell (0xffff) and no side (0xff) until then.
+struct UnkSweepHit_l54c504 {
     u16 cell;
     u8 side;
-    f32 values[11];  // 0x4
+    CVector3D point;  // 0x4
+    CVector3D field_0x10;
+    CVector3D normal;  // 0x1c
+    f32 fraction;
+    f32 field_0x2c;
 
-    UnkSweepResult_l54c504() : cell(0xffff), side(0xff) {
-        for (f32& value : values)
-            value = 0.0f;
-    }
-    const UnkVec3* Point() const { return reinterpret_cast<const UnkVec3*>(values); }
-    f32 NormalY() const { return values[7]; }  // 0x20
+    UnkSweepHit_l54c504()
+        : cell(0xffff), side(0xff), point{0.0f, 0.0f, 0.0f}, field_0x10{0.0f, 0.0f, 0.0f}, normal{0.0f, 0.0f, 0.0f},
+          fraction(0.0f), field_0x2c(0.0f) {}
 };
-static_assert(sizeof(UnkSweepResult_l54c504) == 0x30, "layout");
+static_assert(sizeof(UnkSweepHit_l54c504) == 0x30, "layout");
 
 // A side's edge: its length and direction.
 struct UnkEdge_l54c504 {
@@ -159,29 +162,22 @@ struct UnkMesh_l54c504 {
     UnkMeshCell_l54c504* Cell(u16 id) { return &cells[id]; }
 };
 
-// Where a walk along the sides ends, and how long it is.
-struct UnkWalk_l54c504 {
+// Where a walk along the sides ends.
+struct UnkWalkEnd_l54c504 {
     u16 cell;
     u8 side;
     CVector2D point;  // 0x4
-    f32 length;       // 0xc
+    f32 distance;     // 0xc
 
-    UnkWalk_l54c504() { fn_71002878dc(reinterpret_cast<UnkMsg_b152*>(this)); }
-    ~UnkWalk_l54c504() { fn_7100287954(reinterpret_cast<UnkMsg_b152*>(this)); }
+    UnkWalkEnd_l54c504() { fn_71002878dc(reinterpret_cast<UnkMsg_b152*>(this)); }
+    ~UnkWalkEnd_l54c504() { fn_7100287954(reinterpret_cast<UnkMsg_b152*>(this)); }
 
-    void SetPoint(const CVector2D& p) {
+    void MoveTo(const CVector2D& to) {
+        const UnkVec2Result p = reinterpret_cast<const UnkVec2Result&>(to);
         point.x = p.x;
         point.y = p.y;
     }
 };
-
-inline CVector2D operator*(f32 s, const CVector2D& v) {
-    return CVector2D{s * v.x, s * v.y};
-}
-
-inline CVector2D operator-(const CVector2D& v) {
-    return CVector2D{-v.x, -v.y};
-}
 
 inline bool IsNear(f32 a, f32 b, f32 tolerance) {
     return a - tolerance <= b && a + tolerance >= b;
@@ -197,81 +193,99 @@ static inline UnkNavMeshManager* NavMeshManager() {
     return manager;
 }
 
-inline void SetIdentity(Matrix44* m) {
-    m->m[0] = m->m[5] = m->m[10] = m->m[15] = 1.0f;
-    m->m[1] = m->m[2] = m->m[3] = 0.0f;
-    m->m[4] = m->m[6] = m->m[7] = 0.0f;
-    m->m[8] = m->m[9] = m->m[11] = 0.0f;
-    m->m[12] = m->m[13] = m->m[14] = 0.0f;
-}
-
 // Turns `m` by three angles.
-inline void Rotate(Matrix44* m, f32 x, f32 y, f32 z) {
-    base::math::CopyMatrix(m, fn_71000127c8(fn_7100078e54(x, y, z), *m));
+inline void Rotate(Matrix44* m, const Vector3& angles) {
+    base::math::CopyMatrix(m, fn_71000127c8(fn_7100078e54(angles.x, angles.y, angles.z), *m));
 }
 
-inline void SetRotation(Matrix44* m, const CVector3D& angles) {
-    SetIdentity(m);
-    Rotate(m, angles.x, angles.y, angles.z);
+// The rotation by three angles.
+struct UnkRotation_l54c504 {
+    Matrix44 matrix;
+
+    explicit UnkRotation_l54c504(const Vector3& angles) {
+        for (u32 row = 0; row < 4; ++row) {
+            for (u32 column = 0; column < 4; ++column)
+                matrix.m[row * 4 + column] = 0.0f;
+        }
+        matrix.m[15] = 1.0f;
+        matrix.m[10] = 1.0f;
+        matrix.m[5] = 1.0f;
+        matrix.m[0] = 1.0f;
+        Rotate(&matrix, angles);
+    }
+    CVector2D Up() const { return {matrix.m[1], matrix.m[5]}; }
+};
+
+// The point of the side that a walk reaches last.
+static inline const CVector2D& FarPoint(const UnkNavMeshSideSegment& segment, bool forward) {
+    return forward ? segment.end : segment.start;
 }
 
-// Walks from the point at `t` of the side `from` over the walkable sides in line with `direction`, up to the length
-// `limit` when there is one.
-static inline UnkWalk_l54c504 WalkStraight(UnkMesh_l54c504* mesh, const UnkNavMeshHit& from, f32 t, bool forward,
-                                           const UnkEdge_l54c504* direction, f32 limit, const CVector2D& widths) {
-    UnkWalk_l54c504 walk;
+// Walks the sides from a point `along` the side of `from`, for as long as `step` takes each side, until the sides end
+// or the walk is `limit` long (0 for no limit).
+template <class Step>
+static inline UnkWalkEnd_l54c504 WalkSides(UnkMesh_l54c504* mesh, const UnkNavMeshHit& from, f32 along, f32 limit,
+                                           bool forward, const CVector2D& widths, u32 flags, Step step) {
+    UnkWalkEnd_l54c504 end;
     if (!from.IsValid())
-        return walk;
+        return end;
     UnkMeshCell_l54c504* cell = mesh->Cell(from.cell);
     const UnkEdge_l54c504* edge = cell->Edge(from.side);
-    UnkNavMeshSideSegment segment;
-    segment = {{0.0f, 0.0f}, {0.0f, 0.0f}, -1.0f};
+    UnkNavMeshSideSegment segment = {};
+    segment.field_0x10 = -1.0f;
     fn_71002afea8(cell->Get(), &from.side, &segment);
-    walk.cell = from.cell;
-    walk.side = from.side;
-    walk.SetPoint(segment.start + t * (segment.end - segment.start));
-    walk.length = 0.0f;
-    if (fn_71002b005c(cell->Get()) || !(Dot(edge->direction, direction->direction) > 0.99f))
-        return walk;
-    const f32 length = (forward ? 1.0f - t : t) * edge->length;
-    if (!(length < limit) && limit != 0.0f) {
-        walk.length = limit;
-        const CVector2D step = limit * edge->direction;
-        walk.SetPoint(forward ? step + walk.point : walk.point - step);
-        return walk;
+    const CVector2D way = segment.end - segment.start;
+    const CVector2D offset = {along * way.x, along * way.y};
+    end.distance = 0.0f;
+    end.cell = from.cell;
+    end.side = from.side;
+    end.point = segment.start + offset;
+    if (!step(cell, edge))
+        return end;
+
+    f32 rest = (forward ? 1.0f - along : along) * edge->length;
+    if (!(limit <= 0.0f || rest < limit)) {
+        end.distance = limit;
+        const CVector2D delta = {limit * edge->direction.x, limit * edge->direction.y};
+        end.point = forward ? end.point + delta : end.point - delta;
+        return end;
     }
-    walk.length = length;
-    walk.SetPoint(forward ? segment.end : segment.start);
-    UnkNavMeshSideSegment next_segment;
-    const CVector2D& next_point = forward ? next_segment.end : next_segment.start;
-    u16 next_cell = 0xffff;
-    u8 next_side = 0xff;
-    bool more = fn_710027c460(mesh->Get(), from.cell, from.side, forward, &widths, 0, &next_cell, &next_side);
-    while (more) {
-        UnkMeshCell_l54c504* next = mesh->Cell(next_cell);
-        const UnkEdge_l54c504* next_edge = next->Edge(next_side);
-        if (fn_71002b005c(next->Get()) || !(Dot(next_edge->direction, direction->direction) > 0.99f))
+    end.MoveTo(FarPoint(segment, forward));
+    end.distance = rest;
+    u16 at_cell = from.cell;
+    u8 at_side = from.side;
+    for (;;) {
+        u16 next_cell = 0xffff;
+        u8 next_side = 0xff;
+        UnkNavMeshSideSegment next;
+        if (!fn_710027c460(mesh->Get(), at_cell, at_side, forward, &widths, flags, &next_cell, &next_side))
             break;
-        next_segment = {{0.0f, 0.0f}, {0.0f, 0.0f}, -1.0f};
-        fn_71002afea8(next->Get(), &next_side, &next_segment);
-        if (limit != 0.0f && !(walk.length + next_edge->length < limit)) {
-            const f32 rest = limit - walk.length;
-            walk.length = limit;
-            const CVector2D step = rest * next_edge->direction;
-            walk.SetPoint(forward ? step + next_segment.start : next_segment.end - step);
-            walk.cell = next_cell;
-            walk.side = next_side;
+        const CVector2D& corner = forward ? next.end : next.start;
+        cell = mesh->Cell(next_cell);
+        edge = cell->Edge(next_side);
+        if (!step(cell, edge))
+            break;
+        next = UnkNavMeshSideSegment{};
+        next.field_0x10 = -1.0f;
+        fn_71002afea8(cell->Get(), &next_side, &next);
+        if (!(limit <= 0.0f || end.distance + edge->length < limit)) {
+            f32 left = limit - end.distance;
+            end.distance = limit;
+            const CVector2D delta = {left * edge->direction.x, left * edge->direction.y};
+            end.point = forward ? next.start + delta : next.end - delta;
+            end.cell = next_cell;
+            end.side = next_side;
             break;
         }
-        walk.length = next_edge->length + walk.length;
-        walk.cell = next_cell;
-        walk.SetPoint(next_point);
-        walk.side = next_side;
-        next_cell = 0xffff;
-        next_side = 0xff;
-        more = fn_710027c460(mesh->Get(), walk.cell, walk.side, forward, &widths, 0, &next_cell, &next_side);
+        end.distance = edge->length + end.distance;
+        end.point.x = corner.x;
+        end.point.y = corner.y;
+        at_side = next_side;
+        at_cell = next_cell;
+        end.cell = at_cell;
+        end.side = at_side;
     }
-    return walk;
+    return end;
 }
 
 static inline bool CanWalkToTarget(UnkEmmyAI_l54c504* self, bool any_link) {
@@ -288,15 +302,14 @@ static inline bool CanWalkToTarget(UnkEmmyAI_l54c504* self, bool any_link) {
             link = movement->link;
         if (movement->has_link && link.from != -1 && link.to != -1) {
             const CVector2D end = link.point;
-            Matrix44 frame;
-            SetRotation(&frame, link.angles);
-            const CVector2D up = {frame.m[1], frame.m[5]};
+            const UnkRotation_l54c504 frame(link.angles);
+            const CVector2D up = frame.Up();
             const UnkSweep_l54c504 sweep(end, end - up * 90.0f);
-            UnkSweepResult_l54c504 result;
+            UnkSweepHit_l54c504 result;
             if (fn_7100ebfa7c(NavMeshManager(), reinterpret_cast<const UnkSweep2D*>(&sweep),
                               reinterpret_cast<Result*>(&result), 90.0f, 0, -1.0f)) {
-                found = result.NormalY() >= 0.99f;
-                fn_710007b444(&point, result.Point());
+                found = result.normal.y >= 0.99f;
+                fn_710007b444(&point, reinterpret_cast<const UnkVec3*>(&result.point));
                 at.cell = result.cell;
                 at.side = result.side;
             }
@@ -341,12 +354,16 @@ static inline bool CanWalkToTarget(UnkEmmyAI_l54c504* self, bool any_link) {
     const UnkEdge_l54c504* edge = cell->Edge(hit.side);
     CVector2D direction = {1.0f, 0.0f};
     if (!to_right)
-        direction = -direction;
-    const f32 limit = fabsf(distance);
+        direction = direction * -1.0f;
+    const bool forward = Dot(direction, edge->direction) > 0.0f;
     const f32 t = Dot(hit.point - side.start, edge->direction) / edge->length;
-    const UnkWalk_l54c504 walk = WalkStraight(mesh, hit, t, Dot(direction, edge->direction) > 0.0f, edge, limit,
-                                              CVector2D{100.0f, 100.0f});
-    return walk.length >= limit;
+    const f32 limit = fabsf(distance);
+    const UnkWalkEnd_l54c504 end =
+        WalkSides(mesh, hit, t, limit, forward, CVector2D{100.0f, 100.0f}, 0,
+                  [edge](UnkMeshCell_l54c504* next, const UnkEdge_l54c504* next_edge) {
+                      return !fn_71002b005c(next->Get()) && Dot(next_edge->direction, edge->direction) > 0.99f;
+                  });
+    return end.distance >= limit;
 }
 
 bool fn_710054c504(UnkEmmyAI_b57a3* self_, bool any_link) {

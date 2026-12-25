@@ -149,10 +149,11 @@ bool fn_710110ab64(UnkSightSelf_l10ab64* self, u32 mode, const CVector2D& offset
         UnkShape* body = reinterpret_cast<UnkShape*>(fn_71008640a4(colliders, &GameManagerIdTable().field_0x1650));
         UnkShape* leg = reinterpret_cast<UnkShape*>(fn_71008640a4(colliders, &leg_name));
 
-        if (mode == 1) {
-            if (!self->owner->field_0x218) {
-                visible = false;
-            } else if (target->field_0x210) {
+        switch (mode) {
+        case 1: {
+            if (!self->owner->field_0x218)
+                break;
+            if (target->field_0x210) {
                 UnkSightLine_l10ab64 line(from + UnkPlanePoint_l10ab64(position), UnkPlanePoint_l10ab64(Position(target)) + to);
                 visible = !IsBlocked(tree, self, line);
             } else {
@@ -240,7 +241,9 @@ bool fn_710110ab64(UnkSightSelf_l10ab64* self, u32 mode, const CVector2D& offset
                 }
                 }
             }
-        } else if (mode == 2) {
+            break;
+        }
+        case 2: {
             // From the front and the back of the owner's own shape.
             UnkSightMovement_l10ab64* own = static_cast<UnkSightMovement_l10ab64*>(self->owner->field_0x1f0);
             if (own && fn_710009d50c(reinterpret_cast<base::reflection::ReflectedObject*>(own)->refl_GetDynamicClass(),
@@ -269,7 +272,9 @@ bool fn_710110ab64(UnkSightSelf_l10ab64* self, u32 mode, const CVector2D& offset
                     }
                 }
             }
-        } else if (mode == 3) {
+            break;
+        }
+        case 3: {
             // Step by step from beside the owner to beside the target.
             if (self->owner->field_0x218) {
                 UnkPlanePoint_l10ab64 start(Position(self->owner));
@@ -292,6 +297,8 @@ bool fn_710110ab64(UnkSightSelf_l10ab64* self, u32 mode, const CVector2D& offset
                     }
                 }
             }
+            break;
+        }
         }
     }
     return visible != 0;

@@ -3,11 +3,13 @@
 // CAbilityGhostAura: functions and globals of this translation unit that other files use (tools/tu_map.py unit 430,
 // 0x7100306910-0x71003162a8). One declaration per function: include this instead of declaring one.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "game/UnkTUProperty.h"
 #include "types.h"
 
 struct UnkGhostAura_b66a2;
+struct UnkGhostAuraTrailPoint_l310164;
 struct UnkDoorLifeOwner_b56;
 struct UnkDoorLifeShield_b56;
 struct UnkAccessTarget_la70e48;
@@ -42,3 +44,5 @@ UnkDoorLifeShield_b56* fn_710030a820(UnkDoorLifeOwner_b56* owner);
 bool fn_710030bf8c(UnkGhostAura_b66a2* self);
 extern UnkTunable g_tunable_ability_ghost_aura;
 bool fn_710030a7b8(UnkAbility* ability);
+void fn_71003104e8(UnkSelf_710030c0c0* self, void* a1, u32 a4, void* a3, void* a5,
+                   base::global::CRntVector<UnkGhostAuraTrailPoint_l310164>& trail, u32* out);

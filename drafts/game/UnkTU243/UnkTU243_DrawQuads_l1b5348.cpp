@@ -46,8 +46,6 @@ struct UnkQuad_l1b5348 {
     s8 height_scale;    // 0x23
     u8 turn;            // 0x24: 255 is a full turn
     u8 pad_0x25[3];
-
-    bool IsVisible() const { return width_scale != 0 && height_scale != 0; }
 };
 static_assert(sizeof(UnkQuad_l1b5348) == 0x28, "UnkQuad_l1b5348 layout");
 
@@ -202,10 +200,13 @@ static inline void Hide(UnkQuadDrawer_l1b5348* self, UnkDrawable_l1b5348* drawab
 
 void fn_71001b5348(UnkQuadDrawer_l1b5348* self, u32 index) {
     const u32 count = self->count;
-    bool visible = false;
-    for (u32 i = 0; !(visible || i >= count); ++i)
-        visible = self->quads[i].IsVisible();
-    if (!visible) {
+    u32 visible = 0;
+    for (u32 i = 0; i < count; ++i) {
+        visible = self->quads[i].width_scale != 0 && self->quads[i].height_scale != 0;
+        if (visible != 0)
+            break;
+    }
+    if (visible == 0) {
         fn_71001b5018(reinterpret_cast<UnkSlotOwner_b260*>(self), index);
         return;
     }
@@ -231,7 +232,7 @@ void fn_71001b5348(UnkQuadDrawer_l1b5348* self, u32 index) {
         self->drawable.flags &= ~2u;
         for (u32 i = 0; i < self->count; ++i) {
             const UnkQuad_l1b5348* quad = &self->quads[i];
-            if (!quad->IsVisible())
+            if (quad->width_scale == 0 || quad->height_scale == 0)
                 continue;
             f32 fade = 1.0f;
             if (self->fades_near)
@@ -301,7 +302,7 @@ void fn_71001b5348(UnkQuadDrawer_l1b5348* self, u32 index) {
         self->drawable.flags &= ~2u;
         for (u32 i = 0; i < self->count; ++i) {
             const UnkQuad_l1b5348* quad = &self->quads[i];
-            if (!quad->IsVisible())
+            if (quad->width_scale == 0 || quad->height_scale == 0)
                 continue;
             if (drawn + 10 >= self->capacity)
                 break;
@@ -435,7 +436,7 @@ void fn_71001b5348(UnkQuadDrawer_l1b5348* self, u32 index) {
         self->drawable.flags |= 2;
         for (u32 i = 0; i < self->count; ++i) {
             const UnkQuad_l1b5348* quad = &self->quads[i];
-            if (!quad->IsVisible())
+            if (quad->width_scale == 0 || quad->height_scale == 0)
                 continue;
             const UnkColor4f_076920 quad_tint =
                 mode == 3 ? fn_7100076920(quad->packed_tint) : UnkColor4f_076920(1.0f, 1.0f, 1.0f, 1.0f);
@@ -451,8 +452,9 @@ void fn_71001b5348(UnkQuadDrawer_l1b5348* self, u32 index) {
             const f32 v0 = self->cell_height * static_cast<f32>(quad->cell_row);
             const f32 v1 = self->cell_height * static_cast<f32>(quad->cell_row + 1);
 
-            arrays.centers[vertex] = quad->position;
-            arrays.positions[vertex] = Vector3(-width, -height, 0.0f) + quad->position;
+            const Vector3& position = quad->position;
+            arrays.centers[vertex] = position;
+            arrays.positions[vertex] = Vector3(-width, -height, 0.0f) + position;
             arrays.normals[vertex] = Vector3(0.0f, 0.0f, 1.0f);
             arrays.colors[vertex] = ToVector(color);
             arrays.uvs[vertex].x = width_scale < 0 ? u1 : u0;
@@ -460,8 +462,8 @@ void fn_71001b5348(UnkQuadDrawer_l1b5348* self, u32 index) {
             if (mode == 3)
                 fn_710007b518(&arrays.tints[vertex], corner_tint);
 
-            arrays.centers[vertex + 1] = quad->position;
-            arrays.positions[vertex + 1] = Vector3(width, -height, 0.0f) + quad->position;
+            arrays.centers[vertex + 1] = position;
+            arrays.positions[vertex + 1] = Vector3(width, -height, 0.0f) + position;
             arrays.normals[vertex + 1] = Vector3(0.0f, 0.0f, 1.0f);
             arrays.colors[vertex + 1] = ToVector(color);
             arrays.uvs[vertex + 1].x = width_scale < 0 ? u0 : u1;
@@ -469,8 +471,8 @@ void fn_71001b5348(UnkQuadDrawer_l1b5348* self, u32 index) {
             if (mode == 3)
                 fn_710007b518(&arrays.tints[vertex + 1], corner_tint);
 
-            arrays.centers[vertex + 2] = quad->position;
-            arrays.positions[vertex + 2] = Vector3(width, height, 0.0f) + quad->position;
+            arrays.centers[vertex + 2] = position;
+            arrays.positions[vertex + 2] = Vector3(width, height, 0.0f) + position;
             arrays.normals[vertex + 2] = Vector3(0.0f, 0.0f, 1.0f);
             arrays.colors[vertex + 2] = ToVector(color);
             arrays.uvs[vertex + 2].x = width_scale < 0 ? u0 : u1;
@@ -478,8 +480,8 @@ void fn_71001b5348(UnkQuadDrawer_l1b5348* self, u32 index) {
             if (mode == 3)
                 fn_710007b518(&arrays.tints[vertex + 2], corner_tint);
 
-            arrays.centers[vertex + 3] = quad->position;
-            arrays.positions[vertex + 3] = Vector3(-width, height, 0.0f) + quad->position;
+            arrays.centers[vertex + 3] = position;
+            arrays.positions[vertex + 3] = Vector3(-width, height, 0.0f) + position;
             arrays.normals[vertex + 3] = Vector3(0.0f, 0.0f, 1.0f);
             arrays.colors[vertex + 3] = ToVector(color);
             arrays.uvs[vertex + 3].x = width_scale < 0 ? u1 : u0;
@@ -517,11 +519,13 @@ void fn_71001b5348(UnkQuadDrawer_l1b5348* self, u32 index) {
     fn_7100161e60(buffer, 2, 0, uv_offset, fn_71001622f0(2, 3), arrays.uvs, uv_size, 0);
     fn_7100161e60(buffer, 5, 0, color_offset, fn_71001622f0(4, 3), arrays.colors, color_size, 0);
     switch (self->mode) {
-    case 3:
-        fn_7100161e60(buffer, 9, 0, color_offset + color_size, fn_71001622f0(4, 3), arrays.tints, color_size, 0);
-        fn_7100161e60(buffer, 12, 0, color_offset + color_size * 2, fn_71001622f0(3, 3), arrays.centers, vector_size,
-                      0);
+    case 3: {
+        const u32 center_offset = color_offset + color_size * 2;
+        const u32 tint_offset = color_offset + color_size;
+        fn_7100161e60(buffer, 9, 0, tint_offset, fn_71001622f0(4, 3), arrays.tints, color_size, 0);
+        fn_7100161e60(buffer, 12, 0, center_offset, fn_71001622f0(3, 3), arrays.centers, vector_size, 0);
         break;
+    }
     case 2:
         fn_7100161e60(buffer, 12, 0, color_offset + color_size, fn_71001622f0(3, 3), arrays.centers, vector_size, 0);
         break;

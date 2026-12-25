@@ -6,6 +6,7 @@
 #include "base/global/CStrId.h"
 #include "base/global/timeline/TLayers.h"
 #include "base/math/CVector.h"
+#include "base/math/UnkSegment2D.h"
 #include "base/math/Vector3.h"
 #include "game/ActionInsertRequest.h"
 #include "game/CAbilityGhostAura.h"
@@ -57,15 +58,6 @@ struct UnkMoveParams_l309fd8 {
 };
 static_assert(sizeof(UnkMoveParams_l309fd8) == 0x48, "layout");
 
-// A 2D segment (base/math/UnkSegment2D.h), without the word that follows it here.
-struct UnkHangSegment_l309fd8 {
-    CVector2D start;
-    CVector2D end;
-    f32 length;
-
-    UnkHangSegment_l309fd8(const CVector2D& s, const CVector2D& e) asm("fn_7100125b1c");
-};
-
 // CSamusHangMovementState::CParams (vtable g_unk_7101a22c88).
 struct UnkHangParams_l309fd8 : UnkMoveParams_l309fd8 {
     Vector3 position;  // 0x48
@@ -73,7 +65,7 @@ struct UnkHangParams_l309fd8 : UnkMoveParams_l309fd8 {
     Vector3 field_0x60;
     void* field_0x70;
     Vector3 field_0x78;
-    UnkHangSegment_l309fd8 segment;  // 0x84
+    UnkSegment2D segment;  // 0x84
     s64 action;                      // 0x98
 
     UnkHangParams_l309fd8()
@@ -100,14 +92,15 @@ struct UnkGhostAuraMoveState_l309fd8 {
     s32 id;  // 0x10
 };
 
-struct UnkGhostAuraMovement_l309fd8;
+struct UnkAccessTarget_la70e48;
 struct UnkGhostAuraMovementVtable_l309fd8 {
     void* pad_0x0[0x200 / 8];
-    bool (*Unstick)(UnkGhostAuraMovement_l309fd8* self, Vector3* position, Vector3* offset, u32 mask, void* shape,
+    bool (*Unstick)(UnkAccessTarget_la70e48* self, Vector3* position, Vector3* offset, u32 mask, void* shape,
                     s32 flags);  // 0x200
 };
 
-struct UnkGhostAuraMovement_l309fd8 {
+// The movement, under the name fn_710031433c's declaration gives its type.
+struct UnkAccessTarget_la70e48 {
     UnkGhostAuraMovementVtable_l309fd8* vtable;
     u8 pad_0x8[0x3a8 - 0x8];
     bool in_air;  // 0x3a8
@@ -116,7 +109,7 @@ struct UnkGhostAuraMovement_l309fd8 {
     u8 pad_0x3d0[0x2d18 - 0x3d0];
     base::UnkCountedArray<UnkGhostAuraMoveState_l309fd8*, 16> states;  // 0x2d18
 };
-static_assert(__builtin_offsetof(UnkGhostAuraMovement_l309fd8, states) == 0x2d18, "layout");
+static_assert(__builtin_offsetof(UnkAccessTarget_la70e48, states) == 0x2d18, "layout");
 
 static inline Vector3 Negated_l309fd8(const Vector3& v) {
     return Vector3(-v.x, -v.y, -v.z);
@@ -127,7 +120,7 @@ struct UnkGhostAuraActor_l309fd8 {
     u8 pad_0x8[0x30];
     Transform xform;  // 0x38
     u8 pad_0x94[0x208 - 0x94];
-    UnkGhostAuraMovement_l309fd8* movement;  // 0x208
+    UnkAccessTarget_la70e48* movement;  // 0x208
     u8 pad_0x210[0x2b0 - 0x210];
     UnkGhostAuraAim_l309fd8* aim;  // 0x2b0
     u8 pad_0x2b8[0x3b0 - 0x2b8];
@@ -193,37 +186,10 @@ struct UnkGhostAuraSelf_l309fd8 {
 };
 static_assert(__builtin_offsetof(UnkGhostAuraSelf_l309fd8, field_0x4a0) == 0x4a0, "layout");
 
-static inline const base::global::CStrId& GhostAuraId_l309fd8() {
+// The ability's id. Defined here because the original inlines it below.
+const base::global::CStrId& fn_7100308c74() {
     static base::global::CStrId s_id("GhostAura", true);
     return s_id;
-}
-
-// The movement's state with the given id, or null.
-static inline UnkGhostAuraMoveState_l309fd8* StateOf_l309fd8(UnkGhostAuraMovement_l309fd8* movement, s32 id) {
-    UnkGhostAuraMoveState_l309fd8** states = movement->states.begin();
-    for (s64 i = 0; states + i != movement->states.end(); ++i) {
-        if (states[i]->id == id)
-            return states[i];
-    }
-    return nullptr;
-}
-
-// The same search, giving the slot.
-static inline s64 IndexOf_l309fd8(UnkGhostAuraMovement_l309fd8* movement, s32 id) {
-    for (s64 i = 0; movement->states.begin() + i != movement->states.end(); ++i) {
-        if (movement->states.begin()[i]->id == id)
-            return i;
-    }
-    return -1;
-}
-
-static inline UnkGhostAuraMoveState_l309fd8* StateAt_l309fd8(UnkGhostAuraMovement_l309fd8* movement, s32 id) {
-    s64 index = IndexOf_l309fd8(movement, id);
-    return index >= 0 ? movement->states.begin()[index] : nullptr;
-}
-
-static inline void Send_l309fd8(UnkGhostAuraMovement_l309fd8* movement, void* params) {
-    fn_710031433c(reinterpret_cast<UnkAccessTarget_la70e48*>(movement), params);
 }
 
 // Unhooks the ability's link from what its handle refers to and drops the handle.
@@ -243,7 +209,7 @@ static inline void StopListening_l309fd8(UnkLinkList** slot) {
 }
 
 // Moves the actor out of what it overlaps, unless it would move hardly or too far.
-static inline void Unstick_l309fd8(UnkGhostAuraActor_l309fd8* actor, UnkGhostAuraMovement_l309fd8* movement) {
+static inline void Unstick_l309fd8(UnkGhostAuraActor_l309fd8* actor, UnkAccessTarget_la70e48* movement) {
     UnkShape* shape = fn_7100976588(reinterpret_cast<UnkFlagged*>(movement));
     if (!shape)
         return;
@@ -277,16 +243,16 @@ void fn_7100309fd8(UnkGhostAura_A2_b70* aura, u32 state_arg, u32 apply) {
             if (state == 2 && previous != 2) {
                 const UnkGhostAuraAimTunables_l309fd8& tunables =
                     reinterpret_cast<const UnkGhostAuraAimTunables_l309fd8&>(g_tunable_aim);
-                fn_710035157c(aim, GhostAuraId_l309fd8(), tunables.field_0xa4, tunables.field_0xb0);
+                fn_710035157c(aim, fn_7100308c74(), tunables.field_0xa4, tunables.field_0xb0);
             } else if (state != 2 && previous == 2) {
-                fn_71003515c4(aim, GhostAuraId_l309fd8());
+                fn_71003515c4(aim, fn_7100308c74());
             }
         }
-        if (UnkGhostAuraMovement_l309fd8* movement = actor->movement) {
+        if (UnkAccessTarget_la70e48* movement = actor->movement) {
             fn_710030b448(reinterpret_cast<UnkGhostAura_b0040*>(self), self->next_state, movement->in_air);
             if (self->next_state == 5 || self->next_state == 6) {
                 if (self->ends_in_hang) {
-                    UnkGhostAuraMoveState_l309fd8* air = StateOf_l309fd8(movement, 1);
+                    UnkGhostAuraMoveState_l309fd8* air = base::FindState(movement->states, 1);
                     if (air && self->point_count) {
                         u64 last = self->point_count - 1;
                         UnkGhostAuraPoint_l309fd8* points = self->points;
@@ -297,12 +263,12 @@ void fn_7100309fd8(UnkGhostAura_A2_b70* aura, u32 state_arg, u32 apply) {
                             if (self->side == 2)
                                 actor->SetAngle(Negated_l309fd8(actor->GetAngle()));
                             params.action = static_cast<s64>(0xdb6fd380362c51a3);
-                            Send_l309fd8(movement, &params);
+                            fn_710031433c(movement, &params);
                             actor->SetPosition(params.position);
                         }
                     }
                 } else if (self->ends_on_magnet) {
-                    UnkGhostAuraMoveState_l309fd8* air = StateAt_l309fd8(movement, 1);
+                    UnkGhostAuraMoveState_l309fd8* air = base::FindState(movement->states, 1);
                     if (air && self->point_count) {
                         u64 last = self->point_count - 1;
                         UnkGhostAuraPoint_l309fd8* points = self->points;
@@ -313,7 +279,7 @@ void fn_7100309fd8(UnkGhostAura_A2_b70* aura, u32 state_arg, u32 apply) {
                             if (self->side == 2)
                                 actor->SetAngle(Negated_l309fd8(actor->GetAngle()));
                             request.value = 0x41d4992df8ef06e;
-                            Send_l309fd8(movement, &request);
+                            fn_710031433c(movement, &request);
                         }
                     }
                 }

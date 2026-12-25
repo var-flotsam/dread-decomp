@@ -21,7 +21,7 @@ address,size,name,name_source,subsystem,status
 0x7100500a50,2152,fn_7100500a50,unknown,unknown,U
 0x71005012b8,4,fn_71005012b8,unknown,unknown,O
 0x71005012bc,220,fn_71005012bc,unknown,game/components?,O
-0x7100501398,2108,fn_7100501398,unknown,unknown,U
+0x7100501398,2108,fn_7100501398,unknown,unknown,m
 0x7100501bd4,220,fn_7100501bd4,unknown,unknown,O
 0x7100501cb0,500,fn_7100501cb0,unknown,unknown,O
 0x7100501ea4,4,CCharClassEmmyWaveMovementComponent::refl_AddAttributes,reflection,game/characters,O

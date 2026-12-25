@@ -241,6 +241,28 @@ static inline bool CanReleaseLockon(UnkMultiLockon_l2fe9c0* lockon) {
 
 static inline bool IsReleased(bool held) { return !held; }
 
+// Whether the owner's movement or aim keeps the shinespark from starting.
+static inline bool IsShinesparkBlocked(const CAbilityComponent* self) {
+    UnkActor* owner = Owner(self);
+    if (owner->field_0x208 && static_cast<UnkMovementFlag_l2fe9c0*>(owner->field_0x1f0)->field_0xf9) {
+        return fn_71009e75e8(static_cast<UnkFlagged*>(owner->field_0x208)) ||
+               static_cast<UnkMorph_l2fe9c0*>(Owner(self)->field_0x208)->field_0x40 != 0.0f;
+    }
+    if (owner->field_0x208 || owner->field_0x210) {
+        auto* stick = static_cast<UnkInputStick_l2fe9c0*>(owner->field_0x1d8);
+        f32 length = stick->length;
+        f32 angle = atan2f(stick->y, fabsf(stick->x));
+        const auto& limits = reinterpret_cast<const UnkAimLimits_l2fe9c0&>(g_tunable_aim);
+        return length > 0.0f && angle > limits.min_angle && angle < limits.max_angle;
+    }
+    return false;
+}
+
+// Whether the lockon may charge: its button is held, the wave is not on and the lockon is ready for it.
+static inline bool CanCharge(bool held, const CAbility* wave, const CAbility* lockon) {
+    return held && wave->State() != 6 && static_cast<u32>(lockon->State()) >= 2;
+}
+
 // Lets the ghost aura go when its button was released.
 static inline void UpdateGhostAura(CAbility* ghost, bool held) {
     if (ghost && IsReleased(held) && ghost->State() == 6)
@@ -370,20 +392,7 @@ void fn_71002fe9c0(CAbilityComponent* self, f32 dt) {
         }
 
         if (shinespark_ready) {
-            // The owner's movement or aim may keep the shinespark from starting.
-            UnkActor* owner = Owner(self);
-            bool blocked = false;
-            if (owner->field_0x208 && static_cast<UnkMovementFlag_l2fe9c0*>(owner->field_0x1f0)->field_0xf9) {
-                blocked = fn_71009e75e8(static_cast<UnkFlagged*>(owner->field_0x208)) ||
-                          static_cast<UnkMorph_l2fe9c0*>(Owner(self)->field_0x208)->field_0x40 != 0.0f;
-            } else if (owner->field_0x208 || owner->field_0x210) {
-                auto* stick = static_cast<UnkInputStick_l2fe9c0*>(owner->field_0x1d8);
-                f32 length = stick->length;
-                f32 angle = atan2f(stick->y, fabsf(stick->x));
-                const auto& limits = reinterpret_cast<const UnkAimLimits_l2fe9c0&>(g_tunable_aim);
-                blocked = length > 0.0f && angle > limits.min_angle && angle < limits.max_angle;
-            }
-            if (!blocked && !(Manager()->mode == 1 || Manager()->mode == 2))
+            if (!IsShinesparkBlocked(self) && !(Manager()->mode == 1 || Manager()->mode == 2))
                 Start(shinespark);
         }
 
@@ -392,7 +401,7 @@ void fn_71002fe9c0(CAbilityComponent* self, f32 dt) {
             if (fn_710031c798(reinterpret_cast<UnkMultiLockon_l304c84*>(lockon)) ||
                 fn_710117b348(static_cast<UnkAnimationComponent*>(Owner(self)->field_0x220), CCharClassCantChargeTrack::refl_GetClass())) {
                 self->timer = 0.0f;
-            } else if (charge_held && wave->State() != 6 && static_cast<u32>(lockon->State()) >= 2) {
+            } else if (CanCharge(charge_held, wave, lockon)) {
                 // The lockon charges while its button is held.
                 bool charging = lockon->Virtual<bool>(0xa8);
                 f32 before = self->timer;

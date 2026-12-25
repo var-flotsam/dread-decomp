@@ -69,7 +69,7 @@ address,size,name,name_source,subsystem,status
 0x7101106aec,4,fn_7101106aec,unknown,unknown,O
 0x7101106af0,4,fn_7101106af0,unknown,unknown,O
 0x7101106af4,4,fn_7101106af4,unknown,game/ai?,O
-0x7101106af8,2496,fn_7101106af8,unknown,unknown,U
+0x7101106af8,2496,fn_7101106af8,unknown,unknown,m
 0x71011074b8,8,fn_71011074b8,unknown,game/ai?,O
 0x71011074c0,1176,fn_71011074c0,unknown,unknown,O
 0x7101107958,1124,fn_7101107958,unknown,unknown,O
@@ -2546,7 +2546,7 @@ address,size,name,name_source,subsystem,status
 0x71011b3838,8,fn_71011b3838,unknown,unknown,O
 0x71011b3840,336,fn_71011b3840,unknown,unknown,O
 0x71011b3990,5824,fn_71011b3990,unknown,unknown,U
-0x71011b5050,372,fn_71011b5050,unknown,unknown,U
+0x71011b5050,372,fn_71011b5050,unknown,unknown,O
 0x71011b51c4,980,fn_71011b51c4,unknown,gui?,m
 0x71011b5598,220,fn_71011b5598,unknown,unknown,O
 0x71011b5674,336,base::global::CRntVector<GUI::CDisplayObject*>::GrowAt,reflection,engine/base,O
@@ -2568,7 +2568,7 @@ address,size,name,name_source,subsystem,status
 0x71011b6fe8,836,fn_71011b6fe8,unknown,script/bindings?,O
 0x71011b732c,472,fn_71011b732c,unknown,unknown,O
 0x71011b7504,16,fn_71011b7504,unknown,unknown,O
-0x71011b7514,724,fn_71011b7514,unknown,unknown,U
+0x71011b7514,724,fn_71011b7514,unknown,unknown,O
 0x71011b77e8,516,fn_71011b77e8,unknown,unknown,O
 0x71011b79ec,96,fn_71011b79ec,unknown,unknown,O
 0x71011b7a4c,52,fn_71011b7a4c,unknown,unknown,O

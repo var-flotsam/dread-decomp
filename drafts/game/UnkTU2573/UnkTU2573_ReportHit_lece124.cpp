@@ -6,12 +6,15 @@
 #include <new>
 
 #include "base/global/CRntVector.h"
+#include "base/math/Vector3.h"
 #include "game/CAbilityEnergyWave.h"
 #include "game/UnkHitInfo.h"
 #include "game/UnkTU2523.h"
 #include "game_s2/UnkRefPtr.h"
 #include "game_s2/WeakHandle.h"
 #include "types.h"
+
+using base::math::Vector3;
 
 struct UnkAttackData_b0258e;
 struct UnkHitActor_b0258e;
@@ -36,10 +39,6 @@ enum : s32 {
     UnkHitKind_8_lece124 = 8,
     UnkHitKind_11_lece124 = 11,
     UnkHitKind_12_lece124 = 12,
-};
-
-struct UnkHitPoint_lece124 {
-    f32 x, y, z;
 };
 
 struct UnkHitLife_lece124 {
@@ -74,9 +73,9 @@ struct UnkHitAttack_ecee50;
 
 // The attack's owner, told of each kind of hit through its own virtual.
 struct UnkHitOwner_lece124 {
-    void Notify(u32 slot, u32 flags, const UnkHitPoint_lece124* point, UnkHitActor_ecee50* actor,
+    void Notify(u32 slot, u32 flags, const Vector3* point, UnkHitActor_ecee50* actor,
                 UnkHitAttack_ecee50* attack) {
-        using NotifyFn = void (*)(UnkHitOwner_lece124*, u32, const UnkHitPoint_lece124*, UnkHitActor_ecee50*,
+        using NotifyFn = void (*)(UnkHitOwner_lece124*, u32, const Vector3*, UnkHitActor_ecee50*,
                                   UnkHitAttack_ecee50*);
         reinterpret_cast<NotifyFn>((*reinterpret_cast<void***>(this))[slot / 8])(this, flags, point, actor, attack);
     }
@@ -94,7 +93,7 @@ struct UnkHitAttack_ecee50 {
     u8 pad_0x10[0x10];
     u32 flags;  // 0x20
     u8 pad_0x24[0x18];
-    UnkHitPoint_lece124 point;  // 0x3c
+    Vector3 point;  // 0x3c
     u8 pad_0x48[0x20];
     UnkHitOwnerLink_lece124* owner;  // 0x68
     u8 pad_0x70[0x48];
@@ -105,19 +104,28 @@ struct UnkHitAttack_ecee50 {
 
     bool HasOwner() const { return owner && owner->owner; }
     bool IsCharged() const { return flags & 0x8000000; }
-
-    void StartExplosion(f32 angle, u32 variant) {
-        UnkHitPoint_lece124 position;
-        position.x = point.x;
-        position.y = point.y;
-        position.z = point.z;
-        const UnkHitPoint_lece124 rotation = {0.0f, 0.0f, angle};
-        const UnkHitPoint_lece124 scale = {1.0f, 1.0f, 1.0f};
-        CShotManager_StartExplosionEffect(static_cast<UnkShotManager_ed64dc*>(g_unk_71726af0b0), &position, &rotation,
-                                          &scale, effect_type, field_0xc, variant);
+    u32 EffectVariant() const {
+        u32 variant = field_0xc == 1;
+        if (IsCharged())
+            variant = 2;
+        return variant;
     }
 
+    void StartExplosion(const Vector3* at, f32 angle, u32 variant) {
+        auto* manager = static_cast<UnkShotManager_ed64dc*>(g_unk_71726af0b0);
+        const Vector3 position = *at;
+        const Vector3 rotation(0.0f, 0.0f, angle);
+        const Vector3 scale(1.0f, 1.0f, 1.0f);
+        CShotManager_StartExplosionEffect(manager, &position, &rotation, &scale, effect_type, field_0xc, variant);
+    }
 
+    bool HasTakenHit(const UnkHitActor_ecee50* actor, s32 kind) const {
+        for (const UnkTakenHit_lece124* hit = taken_hits.begin(); hit != taken_hits.end(); ++hit) {
+            if (hit->Actor() == reinterpret_cast<const UnkWeakTarget*>(actor) && hit->kind == kind)
+                return true;
+        }
+        return false;
+    }
 
     // Appends a taken hit, built in place; grows the list like CRntVector::PushBackCopy (including its hang).
     void AddTakenHit(const UnkRefPtr& actor, s32 kind) {
@@ -157,11 +165,8 @@ void fn_7100ece124(UnkHitAttack_ecee50* self, UnkHitActor_ecee50* actor, const u
     if (is_plain || handled == 0)
         fn_7100ece654(reinterpret_cast<UnkHitOwner_lece654*>(self), reinterpret_cast<UnkHitActor_lece654*>(actor),
                       reinterpret_cast<const UnkHitInfo*>(info));
-    const UnkTakenHit_lece124* end = self->taken_hits.end();
-    for (const UnkTakenHit_lece124* hit = self->taken_hits.begin(); is_new && hit != end; ++hit) {
-        if (hit->Actor() == reinterpret_cast<UnkWeakTarget*>(actor) && hit->kind == kind)
-            is_new = false;
-    }
+    if (is_new && self->HasTakenHit(actor, kind))
+        is_new = false;
     if (!is_new)
         return;
     {
@@ -172,41 +177,42 @@ void fn_7100ece124(UnkHitAttack_ecee50* self, UnkHitActor_ecee50* actor, const u
     f32 angle = atan2f(self->direction_y, self->direction_x) + 1.5707964f;
     if (angle < 0.0f)
         angle += 6.2831855f;
+    const Vector3* point = &self->point;
 
     if (is_plain) {
-        self->StartExplosion(angle, self->IsCharged() ? 2 : self->field_0xc == 1);
+        self->StartExplosion(point, angle, self->EffectVariant());
         if (self->HasOwner())
-            self->owner->owner->Notify(0x160, self->flags, &self->point, actor, self);
+            self->owner->owner->Notify(0x160, self->flags, point, actor, self);
         return;
     }
     switch (kind) {
     case UnkHitKind_7_lece124:
-        self->StartExplosion(angle, self->IsCharged() ? 2 : self->field_0xc == 1);
+        self->StartExplosion(point, angle, self->EffectVariant());
         if (self->HasOwner())
-            self->owner->owner->Notify(0x160, self->flags, &self->point, actor, self);
+            self->owner->owner->Notify(0x160, self->flags, point, actor, self);
         break;
     case UnkHitKind_2_lece124:
     case UnkHitKind_8_lece124:
-        self->StartExplosion(angle, self->IsCharged() ? 2 : 4);
+        self->StartExplosion(point, angle, self->IsCharged() ? 2 : 4);
         if (self->HasOwner())
-            self->owner->owner->Notify(0x168, self->flags, &self->point, actor, self);
+            self->owner->owner->Notify(0x168, self->flags, point, actor, self);
         break;
     case UnkHitKind_6_lece124:
-        self->StartExplosion(angle, self->IsCharged() ? 2 : 4);
+        self->StartExplosion(point, angle, self->IsCharged() ? 2 : 4);
         if (self->HasOwner())
-            self->owner->owner->Notify(0x170, self->flags, &self->point, actor, self);
+            self->owner->owner->Notify(0x170, self->flags, point, actor, self);
         break;
     case UnkHitKind_12_lece124:
-        self->StartExplosion(angle, 3);
+        self->StartExplosion(point, angle, 3);
         break;
     default:
-        self->StartExplosion(angle, self->IsCharged() ? 2 : self->field_0xc == 1);
+        self->StartExplosion(point, angle, self->EffectVariant());
         const bool has_owner = self->HasOwner();
         if (kind == UnkHitKind_11_lece124) {
             if (has_owner)
-                self->owner->owner->Notify(0x160, self->flags, &self->point, actor, nullptr);
+                self->owner->owner->Notify(0x160, self->flags, point, actor, nullptr);
         } else if (has_owner) {
-            self->owner->owner->Notify(0x178, self->flags, &self->point, actor, self);
+            self->owner->owner->Notify(0x178, self->flags, point, actor, self);
         }
         break;
     }

@@ -132,23 +132,26 @@ struct __attribute__((packed, aligned(4))) UnkEmmyEntryPtr_l1e1558 {
 
 struct UnkEmmyList_l1e1558 {
     u32 count;
-    UnkEmmyEntryPtr_l1e1558 items[2];
+    u32 storage[2 * 2];  // 0x4, the references, two words each
 
     UnkEmmyList_l1e1558(const UnkEmmyList_l1e1558& other) {
         for (u64 i = 0; i < other.count; ++i) {
-            items[i].h.ptr = nullptr;
-            items[i].h.Set(other.items[i].h.ptr);
+            At(i).h.ptr = nullptr;
+            At(i).h.Set(other.At(i).h.ptr);
         }
         count = other.count;
     }
-    UnkEmmyEntryPtr_l1e1558* begin() { return items; }
+    UnkEmmyEntryPtr_l1e1558& At(u64 index) { return reinterpret_cast<UnkEmmyEntryPtr_l1e1558*>(storage)[index]; }
+    const UnkEmmyEntryPtr_l1e1558& At(u64 index) const {
+        return reinterpret_cast<const UnkEmmyEntryPtr_l1e1558*>(storage)[index];
+    }
+    UnkEmmyEntryPtr_l1e1558* begin() { return reinterpret_cast<UnkEmmyEntryPtr_l1e1558*>(&storage); }
     UnkEmmyEntryPtr_l1e1558* end() {
-        return reinterpret_cast<UnkEmmyEntryPtr_l1e1558*>(reinterpret_cast<u64>(items) +
-                                                          u64(count) * sizeof(UnkEmmyEntryPtr_l1e1558));
+        return begin() + count;
     }
     ~UnkEmmyList_l1e1558() {
         for (u64 i = 0; i < count; ++i) {
-            base::RefCounted* p = items[i].h.ptr;
+            base::RefCounted* p = At(i).h.ptr;
             if (p && --p->ref_count == 0)
                 p->Delete();
         }
@@ -341,33 +344,49 @@ static inline UnkHyperBeamGun_l1e1558* HyperBeam(UnkHudPlayer_l1e1558* player) {
     return static_cast<UnkHyperBeamGun_l1e1558*>(gun);
 }
 
-// Whether an ANIMATED camera lets the HUD be seen: only while a boss or an E.M.M.I. has grabbed the player.
-static inline bool IsGrabbed() {
-    bool grabbed = false;
-    UnkBossHandle_l1e1558* boss = TeamManager()->boss;
-    UnkBossActor_l1e1558* actor = boss ? boss->target : nullptr;
-    if (actor && actor->grab && fn_710113d83c(actor->grab)) {
-        if (UnkBossCharClass_l1e1558* char_class = BossCharClass(actor))
-            grabbed = char_class->field_0x50c == 0;
-    } else {
-        UnkEmmyList_l1e1558 emmys(reinterpret_cast<UnkEmmyRegistry_l1e1558*>(g_unk_71726af0a8)->list);
-        for (UnkEmmyEntryPtr_l1e1558& emmy : emmys) {
-            if (ReflectedObject* grab =
-                    fn_7100d7879c(static_cast<UnkEmmyEntry_l1e1558*>(emmy.h.ptr)->actor->owner))
-                grabbed = fn_710113d83c(grab);
-        }
-    }
-    return grabbed;
-}
-
 // Whether the HUD's own flag and the player's form let it be seen.
 static inline void ReadVisible(UnkHud_l1e1558* self, bool& visible) {
     visible = !self->hidden;
-    if (!self->hidden) {
+    if (visible) {
         UnkHudPlayer_l1e1558* player = Player();
         if (player && player->form)
             visible = player->form->mode != 2;
     }
+}
+
+// Whether the HUD is to be seen when no track of the player decides it. An ANIMATED camera shows it only while a boss or an
+// E.M.M.I. has grabbed the player, a free camera does not.
+static inline bool IsVisibleWithoutTracks(UnkHud_l1e1558* self, CCameraComponent* camera) {
+    bool visible;
+    if (self->force_visibility == kVisibleNoFade || self->force_visibility == kVisibleWithFade)
+        visible = true;
+    else if (self->force_visibility != kDontForce)
+        visible = false;
+    else
+        ReadVisible(self, visible);
+    if (visible && self->force_visibility == kDontForce && !self->field_0x235 && !self->skip_camera_checks && camera) {
+        visible = !fn_71010e5cfc(camera);
+        if (!visible) {
+            UnkBossHandle_l1e1558* boss = TeamManager()->boss;
+            UnkBossActor_l1e1558* actor = boss ? boss->target : nullptr;
+            if (actor && actor->grab && fn_710113d83c(actor->grab)) {
+                UnkBossCharClass_l1e1558* char_class = BossCharClass(actor);
+                visible = char_class && char_class->field_0x50c == 0;
+            } else {
+                UnkEmmyList_l1e1558 emmys(reinterpret_cast<UnkEmmyRegistry_l1e1558*>(g_unk_71726af0a8)->list);
+                for (UnkEmmyEntryPtr_l1e1558& emmy : emmys) {
+                    if (ReflectedObject* grab =
+                            fn_7100d7879c(static_cast<UnkEmmyEntry_l1e1558*>(emmy.h.ptr)->actor->owner))
+                        visible = fn_710113d83c(grab);
+                }
+            }
+        } else {
+            visible &= FreeCamera(camera) == nullptr;
+        }
+        if (UnkHyperBeamGun_l1e1558* gun = HyperBeam(Player()))
+            visible = !gun->field_0x1901;
+    }
+    return visible;
 }
 
 static inline bool IsToBeShown(UnkHud_l1e1558* self, CCameraComponent* camera) {
@@ -381,24 +400,7 @@ static inline bool IsToBeShown(UnkHud_l1e1558* self, CCameraComponent* camera) {
         }
     }
 
-    if (self->force_visibility == kVisibleNoFade || self->force_visibility == kVisibleWithFade)
-        return true;
-    if (self->force_visibility != kDontForce)
-        return false;
-    bool visible;
-    ReadVisible(self, visible);
-    if (visible && self->force_visibility == kDontForce && !self->field_0x235 && camera && !self->skip_camera_checks) {
-        visible = !fn_71010e5cfc(camera);
-        if (!visible) {
-            visible = IsGrabbed();
-        } else {
-            UnkCameraCtrl* free_camera = FreeCamera(camera);
-            visible = visible && free_camera == nullptr;
-        }
-        if (UnkHyperBeamGun_l1e1558* gun = HyperBeam(Player()))
-            visible = !gun->field_0x1901;
-    }
-    return visible;
+    return IsVisibleWithoutTracks(self, camera);
 }
 
 // A function-local static (the height of one pixel, upwards) and its guard.
@@ -416,6 +418,10 @@ extern "C" void __cxa_guard_release(u64* guard);
 
 static inline bool IsShown(const UnkGuiDisplayObject* object) {
     return object->field_0xb4;
+}
+
+static inline bool HoldsAnimations(const UnkHud_l1e1558* self) {
+    return self->hold_animations;
 }
 
 static inline void SetColor(UnkGuiDisplayObject* object, f32 r, f32 g, f32 b, f32 alpha) {
@@ -455,10 +461,8 @@ static inline void UpdateMinimap(UnkHud_l1e1558* self) {
 
     UnkMinimap_l1e1558* layouts = reinterpret_cast<UnkMinimap_l1e1558*>(map);
     const UnkMinimapLayout_l1e1558& layout = fn_710002fb70(map->timer) ? layouts->large : layouts->small;
-    f32 width = g_unk_7101cb6378.x + 0.0f;
-    f32 height = g_unk_7101cb6378.y + 0.0f;
-    f32 scale_x = layout.scale * (layout.size.x / width);
-    f32 scale_y = layout.scale * (layout.size.y / height);
+    f32 scale_x = layout.scale * (layout.size.x / (g_unk_7101cb6378.x + 0.0f));
+    f32 scale_y = layout.scale * (layout.size.y / (g_unk_7101cb6378.y + 0.0f));
     SetScale(self->Minimap(), scale_x, scale_y);
     UnkPixelStatic_l1e1558* pixel = &g_unk_7172a0ffd4;
     if (__builtin_expect(!(__atomic_load_n(reinterpret_cast<u8*>(&pixel->guard), __ATOMIC_ACQUIRE) & 1), 0)) {
@@ -504,7 +508,7 @@ void fn_71011e1558(UnkHud_l1e1558* self, f32 dt) {
 
     UpdateMinimap(self);
 
-    if (!(self->hold_animations & !shown)) {
+    if (!(HoldsAnimations(self) & !shown)) {
         u32 count = self->animations.count;
         for (u32 i = 0, index = 0; i < count; ++i, ++index) {
             fn_71011e1f5c(&self->animations, index).ptr->Update(dt);

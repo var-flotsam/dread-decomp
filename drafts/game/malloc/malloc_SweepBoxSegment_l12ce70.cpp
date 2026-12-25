@@ -41,11 +41,6 @@ static inline f32 ClampTo(f32 value, f32 low, f32 high) {
     return value <= low ? low : (value >= high ? high : value);
 }
 
-// A 3D vector's x and y (fn_710007b430), as a temporary.
-struct UnkProjected : CVector2D {
-    explicit UnkProjected(const CVector3D& v) { fn_710007b430(this, &v); }
-};
-
 static inline f32 DotNormal(const CVector2D& v, const UnkVec2Result& normal) {
     return v.x * normal.x + v.y * normal.y;
 }
@@ -141,15 +136,16 @@ bool fn_710012ce70(const UnkBox2D* box, const UnkVec2Result& step, const UnkSegm
     sweep.end = moved;
     sweep.delta = moved - center;
     UnkContact2D hit = {};
-    bool stopped = SweepOutline(&sweep, corners, count, &hit);
-    if (stopped) {
+    {
+        CVector2D facing;
+        if (!SweepOutline(&sweep, corners, count, &hit))
+            return false;
         // Only the segment's front stops the box.
         const UnkVec2Result normal = fn_7100125e78(seg);
-        const UnkProjected facing(hit.normal_b);
-        stopped = DotNormal(facing, normal) > 0.0f;
+        fn_710007b430(&facing, &hit.normal_b);
+        if (!(DotNormal(facing, normal) > 0.0f))
+            return false;
     }
-    if (!stopped)
-        return false;
 
     const CVector2D end = seg->end;
     const CVector2D start = seg->start;

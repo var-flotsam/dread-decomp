@@ -177,7 +177,7 @@ address,size,name,name_source,subsystem,status
 0x710030d260,248,fn_710030d260,unknown,game?,O
 0x710030d358,160,fn_710030d358,unknown,game?,O
 0x710030d3f8,108,fn_710030d3f8,unknown,game?,O
-0x710030d464,1004,fn_710030d464,unknown,game?,U
+0x710030d464,1004,fn_710030d464,unknown,game?,O
 0x710030d850,220,fn_710030d850,unknown,game?,O
 0x710030d92c,1144,fn_710030d92c,unknown,game?,O
 0x710030dda4,4,fn_710030dda4,unknown,game?,O
@@ -186,7 +186,7 @@ address,size,name,name_source,subsystem,status
 0x710030dff4,3496,fn_710030dff4,unknown,game?,U
 0x710030ed9c,5064,fn_710030ed9c,unknown,game?,U
 0x7100310164,900,fn_7100310164,unknown,game?,O
-0x71003104e8,3368,fn_71003104e8,unknown,game?,U
+0x71003104e8,3368,fn_71003104e8,unknown,game?,m
 0x7100311210,3320,fn_7100311210,unknown,game?,O
 0x7100311f08,220,fn_7100311f08,unknown,game?,O
 0x7100311fe4,460,fn_7100311fe4,unknown,game?,m
@@ -199,7 +199,7 @@ address,size,name,name_source,subsystem,status
 0x71003139c0,1868,fn_71003139c0,unknown,game?,U
 0x710031410c,380,fn_710031410c,unknown,game?,O
 0x7100314288,180,fn_7100314288,unknown,game?,O
-0x710031433c,456,fn_710031433c,unknown,game?,U
+0x710031433c,456,fn_710031433c,unknown,game?,O
 0x7100314504,4,fn_7100314504,unknown,game?,O
 0x7100314508,324,fn_7100314508,unknown,game?,O
 0x710031464c,28,CAbilityGhostAura::refl_GetDynamicClass,reflection,game,O
@@ -525,7 +525,7 @@ address,size,name,name_source,subsystem,status
 0x710032d5b4,24,fn_710032d5b4,unknown,unknown,O
 0x710032d5cc,132,fn_710032d5cc,unknown,game?,O
 0x710032d650,52,fn_710032d650,unknown,game/components?,O
-0x710032d684,2172,fn_710032d684,unknown,unknown,U
+0x710032d684,2172,fn_710032d684,unknown,unknown,O
 0x710032df00,220,fn_710032df00,unknown,unknown,O
 0x710032dfdc,580,fn_710032dfdc,unknown,unknown,O
 0x710032e220,264,fn_710032e220,unknown,unknown,O

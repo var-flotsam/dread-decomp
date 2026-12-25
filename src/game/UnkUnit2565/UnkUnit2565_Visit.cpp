@@ -11,7 +11,7 @@ struct UnkUnit2565Visitor {
     void* arg;
 };
 
-u32 fn_7100e791dc(void* self, UnkUnit2565Visitor* visitor, u32 kind, bool flag, void* extra);
+u32 fn_7100e791dc(void* self, UnkUnit2565Visitor* visitor, u8 kind, bool force, void* extra);
 
 // `extra` (x4) reaches fn_7100e791dc untouched in the original; CMinimapManager passes a fifth
 // argument (tools/forwarded_args.py).

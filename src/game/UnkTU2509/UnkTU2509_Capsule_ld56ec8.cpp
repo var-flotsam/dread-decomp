@@ -15,8 +15,8 @@ struct UnkSweep2D;
 struct UnkContact2D;
 
 // The sweep against the segment from `start` to `end` widened by `radius`.
-bool fn_710012caa0(const UnkSweep2D* sweep, const CVector2D* start, const CVector2D* end, UnkContact2D* out, u32 flags,
-                   f32 radius);
+bool fn_710012caa0(const UnkSweep2D* sweep, const CVector2D* start, const CVector2D* end, f32 radius, UnkContact2D* out,
+                   u32 flags);
 
 static inline UnkFlags_d56604 MakeFlags(u32 bits) {
     UnkFlags_d56604 f;
@@ -110,8 +110,8 @@ UnkFlags_d56604 fn_7100d56ec8(UnkWorld* self, const UnkQueryBox* box, UnkShape8*
     placed.center = Add2(placed.center, CVector2D{xf->m[3], xf->m[7]});
     UnkSegment2D axis = placed.Axis();
     UnkSweepContact_d56ec8 contact;
-    if (fn_710012caa0(reinterpret_cast<const UnkSweep2D*>(box), &axis.start, &axis.end,
-                      reinterpret_cast<UnkContact2D*>(&contact), arg2, placed.radius)) {
+    if (fn_710012caa0(reinterpret_cast<const UnkSweep2D*>(box), &axis.start, &axis.end, placed.radius,
+                      reinterpret_cast<UnkContact2D*>(&contact), arg2)) {
         UnkSweepContact_d56ec8 hit = contact;
         if (!arg) {
             result = MakeFlags(3);

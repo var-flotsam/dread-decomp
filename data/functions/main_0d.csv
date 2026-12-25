@@ -2595,7 +2595,7 @@ address,size,name,name_source,subsystem,status
 0x7100d46ca0,428,fn_7100d46ca0,unknown,unknown,O
 0x7100d46e4c,64,fn_7100d46e4c,unknown,game/components?,O
 0x7100d46e8c,428,fn_7100d46e8c,unknown,unknown,O
-0x7100d47038,1020,fn_7100d47038,unknown,game?,U
+0x7100d47038,1020,fn_7100d47038,unknown,game?,O
 0x7100d47434,440,fn_7100d47434,unknown,unknown,O
 0x7100d475ec,248,fn_7100d475ec,unknown,unknown,O
 0x7100d476e4,408,fn_7100d476e4,unknown,unknown,O
@@ -2726,7 +2726,7 @@ address,size,name,name_source,subsystem,status
 0x7100d5a990,84,fn_7100d5a990,unknown,unknown,m
 0x7100d5a9e4,536,fn_7100d5a9e4,unknown,unknown,O
 0x7100d5abfc,84,fn_7100d5abfc,unknown,game/components?,m
-0x7100d5ac50,852,fn_7100d5ac50,unknown,unknown,U
+0x7100d5ac50,852,fn_7100d5ac50,unknown,unknown,O
 0x7100d5afa4,708,fn_7100d5afa4,unknown,unknown,m
 0x7100d5b268,540,fn_7100d5b268,unknown,game?,O
 0x7100d5b484,656,QueryCollisionTreeForTransformedShapeOverlaps,inferred,unknown,O
@@ -5284,7 +5284,7 @@ address,size,name,name_source,subsystem,status
 0x7100dd1358,156,fn_7100dd1358,unknown,unknown,O
 0x7100dd13f4,168,fn_7100dd13f4,unknown,game/components?,O
 0x7100dd14a0,2452,InitBossRushManagerStatics,inferred,unknown,O
-0x7100dd1e34,2156,fn_7100dd1e34,unknown,unknown,U
+0x7100dd1e34,2156,fn_7100dd1e34,unknown,unknown,m
 0x7100dd26a0,332,fn_7100dd26a0,unknown,unknown,O
 0x7100dd27ec,1140,fn_7100dd27ec,unknown,engine/reflection?,O
 0x7100dd2c60,44,fn_7100dd2c60,unknown,engine/reflection?,O

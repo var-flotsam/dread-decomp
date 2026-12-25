@@ -56,21 +56,24 @@ struct UnkPathMap_lebf67c {
     UnkPathSlots_lebf67c* begin() { return values; }
     UnkPathSlots_lebf67c* end() { return values + count; }
 
-    inline ~UnkPathMap_lebf67c() {
-        if (CStrId* names = keys) {
-            for (u32 i = 0, n = count; i < n; ++i)
-                names[i].~CStrId();
+    void Clear() {
+        if (keys) {
+            for (u64 i = 0; i < count; ++i)
+                keys[i].~CStrId();
         }
-        UnkPathSlots_lebf67c* slots = values;
-        if (slots) {
-            for (u32 i = 0, n = count; i < n; ++i)
-                slots[i].Free();
+        if (values) {
+            for (u64 i = 0; i < count; ++i)
+                values[i].Free();
         }
         count = 0;
+    }
+
+    inline ~UnkPathMap_lebf67c() {
+        Clear();
         if (keys)
             allocator->Free(keys);
-        if (slots)
-            allocator->Free(slots);
+        if (values)
+            allocator->Free(values);
     }
 };
 static_assert(sizeof(UnkPathMap_lebf67c) == 0x28, "UnkPathMap_lebf67c layout");
@@ -143,18 +146,6 @@ static inline void Add(UnkNavPairArray_a3068* table, const CStrId& name, const U
     ++table->count;
 }
 
-// Looks the name up, leaving its pair in `pair`; returns whether it is there.
-static inline bool Find(UnkNavPairArray_a3068* table, const CStrId& name, UnkNavPair_a3068*& pair) {
-    const base::UnkStrIdMember* key = table->keys;
-    pair = table->values;
-    u64 left = table->count;
-    for (; left != 0; --left, ++pair, ++key) {
-        if (key->data == name.data)
-            break;
-    }
-    return left != 0;
-}
-
 void fn_7100ebf67c(UnkNavMeshManager_lebf67c* self, UnkNavMesh* mesh) {
     self->navmesh = mesh;
     self->state_navmesh = mesh;
@@ -164,8 +155,14 @@ void fn_7100ebf67c(UnkNavMeshManager_lebf67c* self, UnkNavMesh* mesh) {
          entry.ref.name != self->Mesh()->map_keys + self->Mesh()->map_count; ++entry) {
         CStrId name = entry.Name();
         Add(&self->table, name, UnkNavPair_a3068());
-        UnkNavPair_a3068* pair;
-        if (!Find(&self->table, name, pair))
+        const base::UnkStrIdMember* key = self->table.keys;
+        UnkNavPair_a3068* pair = self->table.values;
+        u64 left = self->table.count;
+        for (; left != 0; --left, ++key, ++pair) {
+            if (key->data == name.data)
+                break;
+        }
+        if (left == 0)
             continue;
         void* tracker = AllocateObject(0x128, 0x57);
         fn_71002b13dc(static_cast<UnkCellTable_l2b13dc*>(tracker), self->navmesh);
