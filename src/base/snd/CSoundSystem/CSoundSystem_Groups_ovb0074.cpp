@@ -127,7 +127,7 @@ struct UnkSoundSystemPlayView_ovb0074 {
 };
 
 UnkPlayingHandle_ovb0074 fn_71000fe418(void* member, StringPoolEntry** path, u32 flags);
-void fn_71000fd9f8(void* member, UnkPlayingRef_ovb0074* ref, u64 serial, UnkSoundDesc_ovb0074* desc);
+void fn_71000fd9f8(void* member, UnkPlayingHandle_ovb0074 handle, UnkSoundDesc_ovb0074* desc);
 u32 fn_71000fef18(void* member, u32 mask);
 UnkPlayingHandle_ovb0074 fn_71000fd43c(void* member, UnkSoundDesc_ovb0074* desc);
 struct UnkInterp_7100105d34;
@@ -158,7 +158,7 @@ UnkPlayingHandle_ovb0074 CSoundSystem_PlayOrRestartSound(UnkSoundSystemPlayView_
     handle = fn_71000fe418(self->member, &desc->path, 0);
     if (handle.IsValid() && handle.ref->sound) {
         if (handle.ref->sound->variant == desc->variant) {
-            fn_71000fd9f8(self->member, handle.ref, handle.serial, desc);
+            fn_71000fd9f8(self->member, handle, desc);
             return handle;
         }
         fn_7100105034(handle.ref->sound);

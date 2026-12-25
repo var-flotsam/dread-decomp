@@ -1,2 +1,0 @@
-address,size,file,difference,similarity,differing_instructions,from,note
-0x7100e9405c,440,drafts/game/UnkTU2566/UnkTU2566_Focus_le9405c.cpp,operations,80.2,21,lanec7,one instruction long: the last x/y stores stay two str (original stp); in the empty-bounds arm the original st

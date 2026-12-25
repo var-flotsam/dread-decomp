@@ -30,7 +30,7 @@ struct UnkUnit1134Upd_b68a4 {
 };
 
 f32 fn_710070ddf8(UnkUnit1134Upd_b68a4* self, void* entry, f32 value, f32 dt);
-void fn_7100c96870(UnkUnit1134Player_b68a4* player, void* arg);
+void fn_7100c96870(UnkUnit1134Player_b68a4* player, f32 dt, void* out);
 
 void fn_710070d970(UnkUnit1134Upd_b68a4* self, f32 dt) {
     UnkUnit1134Player_b68a4* player = self->player;
@@ -40,10 +40,10 @@ void fn_710070d970(UnkUnit1134Upd_b68a4* self, f32 dt) {
         fn_710002fb80(self->field_0xb0, dt);
         return;
     }
-    fn_710070ddf8(self, self->player->current, self->player->field_0x64, dt);
+    f32 step = fn_710070ddf8(self, self->player->current, self->player->field_0x64, dt);
     UnkUnit1134Player_b68a4* held = self->player;
     ++held->ref_count;
-    fn_7100c96870(self->player, self->field_0x38);
+    fn_7100c96870(self->player, step, self->field_0x38);
     if (--held->ref_count == 0)
         held->vf_0x10();
 }

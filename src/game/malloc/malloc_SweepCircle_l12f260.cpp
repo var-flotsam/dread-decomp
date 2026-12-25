@@ -15,8 +15,8 @@ using base::math::CVector2D;
 using base::math::CVector3D;
 
 // The sweep against the segment `start`-`end` grown by `radius`.
-bool fn_710012caa0(const UnkSweep2D* sweep, const CVector2D* start, const CVector2D* end, UnkContact2D* out, u32 flags,
-                   f32 radius);
+bool fn_710012caa0(const UnkSweep2D* sweep, const CVector2D* start, const CVector2D* end, f32 radius, UnkContact2D* out,
+                   u32 flags);
 
 static const f32 kSlop = 1.1920929e-05f;  // 100 float epsilons
 
@@ -103,7 +103,7 @@ bool fn_710012f260(const UnkCircle2D* circle, void* x5, const void* b, UnkContac
     }
 
     fn_7100125fbc(seg);
-    if (!fn_710012caa0(&sweep, &seg->start, &seg->end, &hit, 2, circle->radius))
+    if (!fn_710012caa0(&sweep, &seg->start, &seg->end, circle->radius, &hit, 2))
         return false;
     if (!(hit.param <= 0.9999999f))
         return false;

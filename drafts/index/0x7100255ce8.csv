@@ -1,2 +1,0 @@
-address,size,file,difference,similarity,differing_instructions,from,note
-0x7100255ce8,1180,drafts/game/CActorDef/fn_7100255ce8.cpp,calls,43.7,157,lean-w4-20261205,calls 33 vs 32 (one call missing; likely a pool release); registry global should load before the key read; opc
