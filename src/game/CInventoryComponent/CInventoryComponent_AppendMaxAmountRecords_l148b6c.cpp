@@ -37,7 +37,7 @@ static inline f32 AmountOf(UnkInventory_7101147868* self, UnkPropertyEx<>& item)
             }
         }
     }
-    fn_7101142a28(reinterpret_cast<UnkInventory*>(self), qid, false, true, true, 0.0f, 0.0f);
+    fn_7101142a28(reinterpret_cast<UnkInventory*>(self), qid, 0.0f, false, true, true, 0.0f);
     return 0.0f;
 }
 

@@ -317,7 +317,7 @@ void fn_7100e2ebf4(void* self_, void* item_, void* arg_, u32 flags) {
             f32 value = 0.0f;
             if (!(total <= 0.0f))
                 value = clamped;
-            fn_7101142a28(inventory, current_id, true, true, true, value, 0.0f);
+            fn_7101142a28(inventory, current_id, value, true, true, true, 0.0f);
         }
     }
     if (flags & 1) {
@@ -357,7 +357,7 @@ void fn_7100e2e9b0(void* self_, void* item_, void* arg_, u32 flags) {
             f32 value = 0.0f;
             if (!(total <= 0.0f))
                 value = clamped;
-            fn_7101142a28(inventory, current_id, true, true, true, value, 0.0f);
+            fn_7101142a28(inventory, current_id, value, true, true, true, 0.0f);
         }
     }
     if (flags & 1) {

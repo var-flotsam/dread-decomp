@@ -107,8 +107,8 @@ void fn_71011403b0(UnkMissileState_l1403b0* self, s32 missiles) {
         if (!fn_710009d50c(type, &g_unk_7172a09558))
             continue;
         auto* inventory = reinterpret_cast<UnkInventory*>(component);
-        fn_7101142a28(inventory, DefId_l1403b0(g_unk_717275a218), true, true, true, amount, 0.0f);
-        fn_7101142a28(inventory, DefId_l1403b0(g_unk_717275a1d8), true, true, true, amount, 0.0f);
+        fn_7101142a28(inventory, DefId_l1403b0(g_unk_717275a218), amount, true, true, true, 0.0f);
+        fn_7101142a28(inventory, DefId_l1403b0(g_unk_717275a1d8), amount, true, true, true, 0.0f);
 
         char* guns = reinterpret_cast<UnkInventoryComponent_l1403b0*>(component)->owner->guns;
         if (guns == nullptr)

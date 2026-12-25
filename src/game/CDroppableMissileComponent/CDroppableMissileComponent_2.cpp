@@ -30,5 +30,5 @@ void CDroppableMissileComponent_AddFiveToOwnerItemCapped(UnkDroppableMissileComp
     f32 value = 0.0f;
     if (!(amount <= 0.0f))
         value = amount >= max ? max : amount;
-    fn_7101142a28(inventory, self->item, true, true, true, value, 0.0f);
+    fn_7101142a28(inventory, self->item, value, true, true, true, 0.0f);
 }

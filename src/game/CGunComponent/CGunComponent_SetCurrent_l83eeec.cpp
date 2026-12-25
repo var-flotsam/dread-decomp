@@ -8,6 +8,7 @@
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/CCharClassTweakPlayRateTrack.h"
+#include "game/CGunComponent.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTU2553.h"
 #include "types.h"
@@ -21,7 +22,6 @@ struct UnkGunEvent_l841f60 {
     u8 field_0xc;
 };
 struct UnkGunDispatcher_l841f60;
-void fn_7100841f60(UnkGunDispatcher_l841f60* self, UnkGunEvent_l841f60 event);
 
 // A weapon of one of the gun's slots.
 struct UnkGunWeapon_l83eeec {

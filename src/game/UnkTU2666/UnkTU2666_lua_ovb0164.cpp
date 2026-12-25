@@ -118,7 +118,7 @@ s32 SetItem(lua_State* L) {
         return 1;
     CStrId b(second, true);
     UnkStrIdHandle_b0164 handle(b);
-    fn_7101142a28(static_cast<UnkInventory*>(object), reinterpret_cast<const CGameBBPropID&>(handle), true, true, true, 1.0f,
+    fn_7101142a28(static_cast<UnkInventory*>(object), reinterpret_cast<const CGameBBPropID&>(handle), 1.0f, true, true, true,
                   0.0f);
     return 0;
 }

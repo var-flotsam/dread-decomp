@@ -174,8 +174,8 @@ void fn_71009d0644(UnkPickableItem_l9d0644* self) {
                 if (self->announced) {
                     fn_71009d45d8(reinterpret_cast<UnkManager_l9d0644*>(g_unk_7101d47310)->on_item, &item);
                     f32 owned = fn_7101142928(inventory, PropId_l9d0644(item));
-                    fn_7101142a28(inventory, PropId_l9d0644(item), true, true, true,
-                                  self->quantity + __builtin_fabsf(owned), 0.0f);
+                    fn_7101142a28(inventory, PropId_l9d0644(item), self->quantity + __builtin_fabsf(owned), true, true,
+                                  true, 0.0f);
                     fn_7100b30454(fn_7100deac84(g_unk_7101d47310), item);
                 } else {
                     fn_7101144104(inventory, PropId_l9d0644(item), self->quantity, true);
@@ -187,8 +187,8 @@ void fn_71009d0644(UnkPickableItem_l9d0644* self) {
                         // To the maximum: the item of the same name with "MAX" for "CURRENT".
                         UnkStrIdHandle max(CStrId(
                             *ReplaceAllSubstrings(&StringOf_l9d0644(current.id), "CURRENT", "MAX").Str(), true));
-                        fn_7101142a28(inventory, PropId_l9d0644(current), true, true, true,
-                                      fn_7101142928(inventory, PropId_l9d0644(max)), 0.0f);
+                        fn_7101142a28(inventory, PropId_l9d0644(current), fn_7101142928(inventory, PropId_l9d0644(max)), true, true,
+                                      true, 0.0f);
                         break;
                     }
                     case kRefillTank:

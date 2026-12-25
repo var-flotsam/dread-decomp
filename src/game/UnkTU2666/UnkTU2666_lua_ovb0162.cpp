@@ -313,7 +313,7 @@ s32 RecoverMissiles(lua_State*) {
     }
     if (UnkInventoryOwner_b0162* player = reinterpret_cast<UnkInventoryOwner_b0162*>(fn_7100dec788(g_unk_7101d47310))) {
         if (UnkInventory* inventory = player->inventory)
-            fn_7101142a28(inventory, GetQualifiedId_b0162(g_unk_717275a1d8), true, true, true, amount, 0.0f);
+            fn_7101142a28(inventory, GetQualifiedId_b0162(g_unk_717275a1d8), amount, true, true, true, 0.0f);
     }
     return 0;
 }

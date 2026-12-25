@@ -293,7 +293,7 @@ void fn_71002f9694(UnkSmAbility_A1_b64* self, bool on) {
     UnkSmAbilityActor_A1_b64* actor = self->field_0xc0->actor;
     if (UnkInventory* inventory = actor->field_0x270) {
         actor->field_0x3d2 = false;
-        fn_7101142a28(inventory, self->field_0xc8->id, true, true, true, on ? 1.0f : 0.0f, 0.0f);
+        fn_7101142a28(inventory, self->field_0xc8->id, on ? 1.0f : 0.0f, true, true, true, 0.0f);
         actor->field_0x3d2 = true;
     }
     if (on)

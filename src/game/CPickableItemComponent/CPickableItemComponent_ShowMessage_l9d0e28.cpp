@@ -146,7 +146,7 @@ void fn_71009d0e28(UnkPickableItem_l9d0e28* self) {
     if (self->itemId == CStrId("fLifeShards", true)) {
         if (UnkInventory* inventory = player->inventory) {
             f32 shards = fn_7101142988(inventory, ItemId_71009d0e28(g_unk_717275a0d8), 0.0f) + 1.0f;
-            fn_7101142a28(inventory, ItemId_71009d0e28(g_unk_717275a0d8), true, true, true, shards, 0.0f);
+            fn_7101142a28(inventory, ItemId_71009d0e28(g_unk_717275a0d8), shards, true, true, true, 0.0f);
         }
         if (UnkPickableLife_l9d0e28* life = player->life) {
             switch ((static_cast<s32>(life->shards) + 1) % 4) {

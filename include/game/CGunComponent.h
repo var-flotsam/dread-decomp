@@ -8,6 +8,8 @@
 #include "base/UnkCountedDeferredSet.h"
 #include "types.h"
 
+struct UnkGunDispatcher_l841f60;
+struct UnkGunEvent_l841f60;
 struct UnkAuraGunOwner;
 struct UnkGunComponent;
 struct UnkGunComponent_l838f20;  // the component as its destructor reads it
@@ -43,3 +45,4 @@ void fn_710083ec2c(void* gun);
 void fn_710085ab38(UnkSamusGunComponent_b50* gun);
 void fn_7100841270(void* target, void** slot);
 void fn_7100841838(base::UnkCountedDeferredSet<void>* self, void* value);
+void fn_7100841f60(UnkGunDispatcher_l841f60* self, UnkGunEvent_l841f60 event);

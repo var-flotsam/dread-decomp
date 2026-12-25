@@ -26,9 +26,6 @@ extern "C" f32 sqrtf(f32);
 
 struct UnkNavPathNode;
 struct UnkNavPathPoint;
-void fn_71002871cc(UnkNavPathNode* self);  // the node's constructor
-// Sets the cell, side, kind and position (and, with a mesh and a cell, +0x108 from the cell).
-void fn_7100287298(UnkNavPathNode* self, UnkNavMesh* mesh, u16 cell, u8 side, u32 kind, const UnkNavPathPoint* pos);
 // Sets the three costs (+0x11c, +0x114, +0x118).
 void fn_71002872f8(UnkNavPathNode* self, f32 distance, f32 cost, f32 estimate);
 
@@ -91,8 +88,6 @@ static inline UnkNavFixedArray<UnkNavPathNode, 1200>& Nodes(UnkNavMeshQueryState
 
 // fn_7100284cac is in this unit: the original sees that it keeps no pointer to the cost and the
 // estimate (noescape), so it holds them in registers across the node calls.
-bool fn_71002847a4(UnkNavMeshQueryState* self, u16 cell, u8 side, UnkNavPathNode* parent,
-                   const UnkObject_0x100* data, u32* result);
 void fn_7100284cac(UnkNavMeshQueryState* self, UnkNavPathNode* parent, u16 cell, u8 side, UnkNavPathPoint* pos,
                    const UnkObject_0x100* data, __attribute__((noescape)) f32* cost,
                    __attribute__((noescape)) f32* estimate, f32* distance);

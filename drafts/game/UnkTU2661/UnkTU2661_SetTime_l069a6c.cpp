@@ -4,11 +4,14 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 
+#include <algorithm>
+
 #include "game/CAnimationComponent.h"
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkTU0.h"
 #include "game/UnkTU1134.h"
 #include "game/UnkTU2661.h"
+#include "../../../src/game_s7/UnkIter.h"
 #include "types.h"
 
 struct UnkCutscene_l0694f4;
@@ -100,17 +103,13 @@ struct UnkTakeList_l069a6c {
     const UnkTake_l069a6c* end() const { return data + count; }
     // The take that holds a time, or the end.
     const UnkTake_l069a6c* Find(f32 time) const {
-        for (const UnkTake_l069a6c& take : *this)
-            if (take.Contains(time))
-                return &take;
-        return end();
+        return std::find_if(UnkIter<const UnkTake_l069a6c>{begin()}, UnkIter<const UnkTake_l069a6c>{end()}, [time](const UnkTake_l069a6c& take) { return take.Contains(time); }).p;
     }
     bool IsLast(const UnkTake_l069a6c* take) const { return count != 0 && take == &data[count - 1]; }
     // The take playing at a time; the last one past the end.
     const UnkTake_l069a6c* At(f32 time) const {
-        const UnkTake_l069a6c* last = Last();
         const UnkTake_l069a6c* take = Find(time);
-        return take == end() ? last : take;
+        return take == end() ? Last() : take;
     }
 };
 

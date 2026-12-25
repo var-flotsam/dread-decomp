@@ -31,6 +31,6 @@ void fn_7101165b50(UnkPlayerLife_ovb0049* self, f32 value, bool flag) {
     self->field_0x314 = tanks < 0 ? 0 : tanks;
     if (self->actor) {
         if (UnkInventory* inventory = self->actor->inventory)
-            fn_7101142a28(inventory, BuiltItemQualifiedId(g_unk_717275a118), true, true, true, self->life, 0.0f);
+            fn_7101142a28(inventory, BuiltItemQualifiedId(g_unk_717275a118), self->life, true, true, true, 0.0f);
     }
 }

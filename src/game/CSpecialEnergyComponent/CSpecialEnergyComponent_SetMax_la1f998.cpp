@@ -55,7 +55,7 @@ void fn_7100a1f998(UnkLifeComponent* life, f32 max) {
             player = self->actor;
         if (player) {
             if (UnkInventory* inventory = player->inventory)
-                fn_7101142a28(inventory, ItemId_la1f998(g_unk_717275a158), true, true, true, self->max, 0.0f);
+                fn_7101142a28(inventory, ItemId_la1f998(g_unk_717275a158), self->max, true, true, true, 0.0f);
         }
         UnkSpecialEnergyEvent_ovb0043 event;
         event.energy = self->energy;

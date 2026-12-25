@@ -3500,11 +3500,11 @@ address,size,name,name_source,subsystem,status
 0x7100283064,416,fn_7100283064,unknown,unknown,O
 0x7100283204,520,fn_7100283204,unknown,unknown,O
 0x710028340c,1380,fn_710028340c,unknown,unknown,m
-0x7100283970,2420,fn_7100283970,unknown,ai/navmesh?,U
+0x7100283970,2420,fn_7100283970,unknown,ai/navmesh?,O
 0x71002842e4,1216,fn_71002842e4,unknown,unknown,O
 0x71002847a4,1288,fn_71002847a4,unknown,unknown,O
 0x7100284cac,1784,fn_7100284cac,unknown,ai/navmesh?,O
-0x71002853a4,1716,fn_71002853a4,unknown,ai/navmesh?,U
+0x71002853a4,1716,fn_71002853a4,unknown,ai/navmesh?,O
 0x7100285a58,1636,fn_7100285a58,unknown,unknown,m
 0x71002860bc,476,fn_71002860bc,unknown,ai/navmesh?,O
 0x7100286298,392,fn_7100286298,unknown,unknown,O
