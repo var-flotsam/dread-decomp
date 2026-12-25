@@ -40,32 +40,28 @@ struct UnkTypeNode_l1ef494 {
     UnkTypeNode_l1ef494* bucket_next;  // 0x20
 };
 
-// A type's id as the table's key: a string's 64-bit hash, folded to its bucket as a string id's is.
-struct UnkTypeKey_l1ef494 {
-    u64 hash;
-    u32 Hash() const { return (u32)(hash >> 32) ^ (u32)hash; }
-};
+struct UnkKeyTarget281;
 
-struct UnkKeyTarget281 {
+// The target as the owner of the types' hash table.
+struct UnkTypeTable_l1ef494 {
     u8 pad_0x0[0x118];
     UnkTypeNode_l1ef494** buckets;  // 0x118
     u32 bucket_count;               // 0x120
     u32 bucket_capacity;            // 0x124
 
-    UnkTypeNode_l1ef494* Find(const UnkTypeKey_l1ef494& key) const {
+    UnkTypeNode_l1ef494* Find(u64 id) const {
         if (bucket_count == 0)
             return nullptr;
-        u32 i = key.Hash() % bucket_capacity;
+        u32 i = ((u32)(id >> 32) ^ (u32)id) % bucket_capacity;
         if (bucket_count <= i)
             __assert_fail("i < m_iSize", "..\\Base/global/RntVector.h", 0x15b, "operator[]");
         UnkTypeNode_l1ef494* const* bucket = &buckets[i];
         if (!bucket)
             return nullptr;
-        for (UnkTypeNode_l1ef494* node = *bucket; node; node = node->bucket_next) {
-            if (node->id == key.hash)
-                return node;
-        }
-        return nullptr;
+        UnkTypeNode_l1ef494* node = *bucket;
+        while (node && node->id != id)
+            node = node->bucket_next;
+        return node;
     }
 };
 
@@ -92,25 +88,26 @@ inline void AddMissingItems_l1ef494(UnkKeyTarget281* target, UnkType_l1ef494* fr
         fn_71001f1ab4(reinterpret_cast<UnkSceneGroupItemCursor*>(&walk), item);
 }
 
-inline void AddItems_l1ef494(UnkKeyTarget281* target, bool flag, UnkType_l1ef494* from) {
-    UnkSceneGroupItem* const end = from->items.end();
-    for (UnkSceneGroupItem* item = from->items.begin(); item != end; ++item)
-        fn_71001f9e34(item, reinterpret_cast<UnkScene*>(target), flag);
+// Passes the flag on to every item of the type `id` names; false when there is none.
+inline bool AddItems_l1ef494(UnkScene* scene, bool flag, const u64* id) {
+    UnkTypeNode_l1ef494* node = reinterpret_cast<UnkTypeTable_l1ef494*>(scene)->Find(*id);
+    if (!node)
+        return false;
+    UnkSceneGroupItem* const end = node->type->items.end();
+    for (UnkSceneGroupItem* item = node->type->items.begin(); item != end; ++item)
+        fn_71001f9e34(item, scene, flag);
+    return true;
 }
 
 u32 fn_71001ef494(UnkKeyTarget281* target, bool flag, const u64* first, const u64* second) {
-    UnkTypeNode_l1ef494* against = target->Find(UnkTypeKey_l1ef494{*first});
+    const UnkTypeTable_l1ef494* table = reinterpret_cast<UnkTypeTable_l1ef494*>(target);
+    UnkTypeNode_l1ef494* against = table->Find(*first);
     if (against) {
-        if (UnkTypeNode_l1ef494* from = target->Find(UnkTypeKey_l1ef494{*second})) {
+        if (UnkTypeNode_l1ef494* from = table->Find(*second)) {
             AddMissingItems_l1ef494(target, from->type, flag, against->type);
             return 1;
         }
+        return 0;
     }
-    if (!against) {
-        if (UnkTypeNode_l1ef494* from = target->Find(UnkTypeKey_l1ef494{*second})) {
-            AddItems_l1ef494(target, flag, from->type);
-            return 1;
-        }
-    }
-    return 0;
+    return AddItems_l1ef494(reinterpret_cast<UnkScene*>(target), flag, second);
 }

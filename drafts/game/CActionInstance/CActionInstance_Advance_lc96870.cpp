@@ -212,19 +212,21 @@ void fn_7100c96870(UnkUnit1134Player_b68a4* player, f32 dt, void* out) {
 
     UnkMotion_lc96870 motion;
     f32 time = self->time + dt;
-    if (Action_lc96870(self)->field_0x14 != 1)
-        time = SnapTime_lc96870(time, Action_lc96870(self)->length);
+    const UnkPlaybackDef* def = self->def;
+    if (reinterpret_cast<const UnkAction_lc96870*>(def)->field_0x14 != 1)
+        time = SnapTime_lc96870(time, reinterpret_cast<const UnkAction_lc96870*>(def)->length);
     f32 rest = SnapTime_lc96870(time - self->time, 0.0f);
-    bool ended = false;
     bool changed = false;  // an event changed the action
+    bool ended = false;
     if (rest != 0.0f) do {
-        f32 end = EndTime_lc96870(self->def, self->segment);
-        UnkPlaybackSegment* next = nullptr;
-        bool looped = false;
         bool repeated = false;
-        if (time >= end) {
+        f32 end = EndTime_lc96870(def, self->segment);
+        f32 reached = time;
+        bool looped = false;
+        UnkPlaybackSegment* next = nullptr;
+        if (reached >= end) {
             if (self->field_0xa8) {
-                time = ToSeconds_lc96870(self->def, self->segment->start);
+                reached = ToSeconds_lc96870(self->def, self->segment->start);
                 const s32 left = static_cast<s32>(self->field_0xa8) - 1;
                 if (left >= 0)
                     self->field_0xa8 = left;
@@ -232,15 +234,15 @@ void fn_7100c96870(UnkUnit1134Player_b68a4* player, f32 dt, void* out) {
             } else {
                 u32 laps = 0;  // how often it went back to the start
                 if (self->segment && Following_lc96870(self->segment)) {
-                    time = end;
+                    reached = end;
                 } else {
                     const UnkAction_lc96870* action = Action_lc96870(self);
                     if (action->field_0x14 == 1 || reinterpret_cast<UnkOwner_lc96870*>(self->owner)->loops) {
                         laps = 1;
-                        time = 0.0f;
+                        reached = 0.0f;
                         ended = false;
                     } else {
-                        time = action->length;
+                        reached = action->length;
                         ended = true;
                     }
                     end = action->length;
@@ -249,12 +251,13 @@ void fn_7100c96870(UnkUnit1134Player_b68a4* player, f32 dt, void* out) {
                 looped = laps != 0;
             }
         } else {
-            end = time;
+            end = reached;
         }
 
         const f32 from = ToFrames_lc96870(self->def, self->time);
+        f32 last;  // the frame up to which the events are visited
         f32 to = ToFrames_lc96870(self->def, end);
-        f32 last = SnapFrame_lc96870(to);
+        last = SnapFrame_lc96870(to);
         if (fn_71000686e0(&self->segment_events, last)) {
             to = fn_71000686b8(reinterpret_cast<UnkKeyCursor42*>(&self->segment_events));
             end = ToSeconds_lc96870(self->def, to);
@@ -265,8 +268,7 @@ void fn_7100c96870(UnkUnit1134Player_b68a4* player, f32 dt, void* out) {
             to = fn_71000686b8(reinterpret_cast<UnkKeyCursor42*>(&self->action_events));
             end = ToSeconds_lc96870(self->def, to);
             changed = true;
-        }
-        if (!changed) {
+        } else if (!changed) {
             if (looped) {
                 fn_7100068678(&self->segment_events);
                 fn_7100068678(&self->action_events);
@@ -288,18 +290,19 @@ void fn_7100c96870(UnkUnit1134Player_b68a4* player, f32 dt, void* out) {
         }
 
         const f32 before = self->time;
-        self->time = time;
+        self->time = reached;
         rest = SnapTime_lc96870(rest - (end - before), 0.0f);
+        time = reached + rest;
+        ended = ended || changed;
         if (next && !changed) {
             const ActionBlendTime blend = BlendOverAllBones_lc96870(
                 {reinterpret_cast<UnkSegment_lc96870*>(next)->blend_time, kAnimTimeSeconds});
             fn_7100c9619c(self, next, &blend, UnkPlaybackFlags());
         }
-        time += rest;
-        ended = ended || changed;
+        def = self->def;
     } while (GoesOn_lc96870(rest, ended));
 
-    self->frame = ToFrames_lc96870(self->def, self->time);
+    self->frame = ToFrames_lc96870(def, self->time);
     self->wrapped = rest;
     UnkPlaybackTransformer* transformer = self->owner->transformer;
     if (transformer && self->segment && !changed)

@@ -137,16 +137,17 @@ s32 fn_71009d6d2c(UnkRailCameraCtrl_l9d6d2c* self, const CVector3D* pos, s32 ind
         f32 d = fabsf(from - seg_t) * length;
         void* owner0 = PartOwner_l9d6d2c(node0);
         void* owner1 = PartOwner_l9d6d2c(node1);
-        if (d > remaining && owner0 != owner1) {
+        if (d <= remaining || owner0 == owner1) {
+            if (owner0 != owner1)
+                remaining -= d;
+            i += step;
+            lengths.PushBackCopy(d == length ? d : -d);
+            weights.PushBackCopy(owner0 != owner1 ? d : 0.0f);
+            seg_t = to;
+        } else {
             PlaceBetween_l9d6d2c(self, p0, p1, seg_t + remaining / length * (f32)step);
             return i;
         }
-        if (owner0 != owner1)
-            remaining -= d;
-        i += step;
-        lengths.PushBackCopy(d == length ? d : -d);
-        weights.PushBackCopy(owner0 != owner1 ? d : 0.0f);
-        seg_t = to;
     }
 
     f32 total = 0.0f;

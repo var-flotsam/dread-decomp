@@ -1,7 +1,6 @@
 // Unit 110 (2D geometry): a segment against an axis-aligned box: the points where it enters and leaves the
 // box, each with the normal of the side crossed. With `inside`, a segment that starts in the box without
 // crossing it counts too, at its middle.
-// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/CVector.h"
 #include "base/math/UnkScaleTolerance.h"
 #include "base/math/UnkSegment2D.h"
@@ -48,12 +47,16 @@ static inline bool IsOffSegment(f32 enter, f32 leave) {
     return enter > leave || enter > 1.0f || leave < 0.0f;
 }
 
-static inline UnkVec2Result PointAt(const UnkSegment2D* seg, f32 dx, f32 dy, f32 t) {
-    return UnkVec2Result(seg->start.x + dx * t, seg->start.y + dy * t);
+static inline UnkVec2Result PointAt(const UnkSegment2D* seg, f32 x, f32 y) {
+    return UnkVec2Result(x + seg->start.x, y + seg->start.y);
+}
+
+static inline bool IsBetween(f32 v, f32 low, f32 high) {
+    return v >= low && v <= high;
 }
 
 static inline bool StartsInside(const UnkBox2D* box, const UnkSegment2D* seg) {
-    return seg->start.x >= box->x0 && seg->start.x <= box->x1 && seg->start.y >= box->y0 && seg->start.y <= box->y1;
+    return IsBetween(seg->start.x, box->x0, box->x1) && IsBetween(seg->start.y, box->y0, box->y1);
 }
 
 bool fn_7100128510(const UnkBox2D* box, const UnkSegment2D* seg, UnkContactBuffer<2>* out, bool inside) {
@@ -79,21 +82,28 @@ bool fn_7100128510(const UnkBox2D* box, const UnkSegment2D* seg, UnkContactBuffe
     u32 near_y = t[2] <= t[3] ? 2 : 3;
     u32 enter_side = t[near_x] >= t[near_y] ? near_x : near_y;
     u32 leave_side = t[fn_710010d00c(near_x)] <= t[fn_710010d00c(near_y)] ? fn_710010d00c(near_x) : fn_710010d00c(near_y);
+
     f32 enter = t[enter_side];
     f32 leave = t[leave_side];
 
     if (IsOffSegment(enter, leave)) {
-        if (!inside || !StartsInside(box, seg))
-            return false;
-        list->At(0).SetPoint((seg->start.x + seg->end.x) * 0.5f, (seg->start.y + seg->end.y) * 0.5f);
-        return true;
+        if (inside && StartsInside(box, seg)) {
+            list->At(0).SetPoint((seg->start.x + seg->end.x) * 0.5f, (seg->start.y + seg->end.y) * 0.5f);
+            return true;
+        }
+        return false;
     }
 
     list->count = 0;
     UnkVec2Result normal = fn_7100125e78(seg);
+    f32 enter_y = dy * enter;
+    f32 enter_x = dx * enter;
+    f32 leave_x = dx * leave;
+    f32 leave_y = dy * leave;
     if (enter >= 0.0f)
-        list->Add(PointAt(seg, dx, dy, enter), *fn_710010cffc(enter_side), normal);
+        list->Add(PointAt(seg, enter_x, enter_y), *fn_710010cffc(enter_side), normal);
     if (leave >= 0.0f && leave <= 1.0f)
-        list->Add(PointAt(seg, dx, dy, leave), *fn_710010cffc(leave_side), normal);
+        list->Add(PointAt(seg, leave_x, leave_y), *fn_710010cffc(leave_side), normal);
     return list->count != 0;
 }
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.

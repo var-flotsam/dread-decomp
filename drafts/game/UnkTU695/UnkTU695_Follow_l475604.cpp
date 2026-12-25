@@ -113,8 +113,11 @@ static inline bool IsRobotSoldier(base::reflection::ReflectedObject* ai) {
     return fn_710009d50c(ai->refl_GetDynamicClass(), fn_710046ea2c());
 }
 
-// Whether the path of `ai` goes through the spot where `actor` stands.
-static inline bool PathReaches(base::reflection::ReflectedObject* ai, UnkActor_l475604* actor) {
+// Whether `follower` is a robot soldier whose path goes through the spot where `actor` stands.
+static inline bool PathReaches(UnkActor_l475604* follower, UnkActor_l475604* actor) {
+    base::reflection::ReflectedObject* ai = follower->ai;
+    if (!ai || !IsRobotSoldier(ai))
+        return false;
     {
         UnkNavSpot_l475604 spot = actor->navigator->Spot();
         if (spot.cell == -1 || spot.side == 0xff)
@@ -126,16 +129,6 @@ static inline bool PathReaches(base::reflection::ReflectedObject* ai, UnkActor_l
             return false;
     }
     return true;
-}
-
-// The weak handle of the actor that isn't the one the set's handle follows now.
-static inline WeakHandle* OtherHandle(UnkActorSet_l475604* self) {
-    if (self->handle && self->handle->target) {
-        if (self->handle->target != self->head->value)
-            return GetWeakHandle(self->head->value);
-        return GetWeakHandle(self->head->next->value);
-    }
-    return GetWeakHandle(self->head->value);
 }
 
 static inline void Follow(UnkActorSet_l475604* self, UnkActor_l475604* actor) {
@@ -159,7 +152,12 @@ void fn_7100475604(void* subsystem, f32 dt) {
     }
 
     // Keep a weak handle to the actor that isn't the one the handle follows now.
-    AssignRef(&self->handle, OtherHandle(self));
+    if (!self->handle || !self->handle->target)
+        AssignRef(&self->handle, GetWeakHandle(self->head->value));
+    else if (self->handle->target != self->head->value)
+        AssignRef(&self->handle, GetWeakHandle(self->head->value));
+    else
+        AssignRef(&self->handle, GetWeakHandle(self->head->next->value));
 
     // The first actor whose AI is busy, and the last one that isn't.
     bool several = false;
@@ -186,12 +184,10 @@ void fn_7100475604(void* subsystem, f32 dt) {
         if (current == idle)
             return;
         // Follow the idle one, unless its path reaches where the busy one stands.
-        base::reflection::ReflectedObject* ai = idle->ai;
-        if (ai && IsRobotSoldier(ai) && PathReaches(ai, busy)) {
+        if (PathReaches(idle, busy))
             Follow(self, nullptr);
-            return;
-        }
-        Follow(self, idle);
+        else
+            Follow(self, idle);
         return;
     }
 

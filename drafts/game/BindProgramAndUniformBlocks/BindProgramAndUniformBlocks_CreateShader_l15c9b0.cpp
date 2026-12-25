@@ -365,8 +365,6 @@ void fn_710015c9b0(UnkGfxShader_b0233** out, u32 stage, const void* code, u32 si
             rec->uniforms = new (0x2f) UnkShaderUniform_l15c9b0[uniformCount];
             rec->table.Reserve(uniformCount);
 
-            char baseName[0x400];
-            char element[0x400];
             UnkShaderUniformDesc_l15c9b0* desc = uniformDescs;
             for (u32 k = 0; k < section->field_0x34; k++, desc++) {
                 if (IsOpaqueType(desc->type))
@@ -380,6 +378,8 @@ void fn_710015c9b0(UnkGfxShader_b0233** out, u32 stage, const void* code, u32 si
                 const char* name = strings + desc->nameOffset;
                 if (desc->isArray) {
                     // "name[0]": the first element under the bare name, then each element.
+                    char baseName[0x400];
+                    char element[0x400];
                     CRntString full(name);
                     s32 bracket = CRntString_FindLastChar(&full, '[', -1);
                     strncpy(baseName, full.data ? full.data : g_empty_text, bracket);
@@ -416,6 +416,8 @@ void fn_710015c9b0(UnkGfxShader_b0233** out, u32 stage, const void* code, u32 si
                     index++;
                     // "name[0]": the other elements are "name[1]" and on.
                     if (attribute->isArray == 1) {
+                        char baseName[0x400];
+                        char element[0x400];
                         for (u32 m = 1; m < attribute->arraySize; m++) {
                             u32 length = strlen(name) - 2;
                             strcpy(baseName, name);

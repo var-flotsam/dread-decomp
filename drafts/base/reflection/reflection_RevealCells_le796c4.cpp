@@ -38,21 +38,30 @@ struct UnkMapShape {
     u8 place[1];  // 0x8
 };
 
-static inline bool IsEmpty(const UnkMinimapRect& box) {
-    return box.max_x <= box.min_x || box.max_y <= box.min_y;
-}
+// A box by its centre and half its size and half a cell more.
+struct UnkMapNearBox {
+    bool hasWidth;
+    bool hasHeight;
+    UnkMapVec2 center;
+    UnkMapVec2 reach;
 
-// Whether a coordinate lies between two others, or within half a cell of them.
-static inline bool IsNearSpan(f32 from, f32 to, f32 at) {
-    return fabsf((from + to) * 0.5f - at) < (to - from) * 0.5f + 50.0f;
-}
-
-// Whether a cell's centre lies within half a cell of a box; never for an empty box.
-static inline bool IsNear(const UnkMinimapRect& box, const UnkMapVec2& center) {
-    const bool hasSize = !IsEmpty(box);
-    const bool inColumn = hasSize & IsNearSpan(box.min_x, box.max_x, center.x);
-    return inColumn && IsNearSpan(box.min_y, box.max_y, center.y);
-}
+    explicit UnkMapNearBox(const UnkMinimapRect& box) {
+        const UnkMapVec2 min = {box.min_x, box.min_y};
+        const UnkMapVec2 max = {box.max_x, box.max_y};
+        hasWidth = !(max.x <= min.x);
+        hasHeight = !(max.y <= min.y);
+        center.x = (min.x + max.x) * 0.5f;
+        center.y = (min.y + max.y) * 0.5f;
+        reach.x = (max.x - min.x) * 0.5f + 50.0f;
+        reach.y = (max.y - min.y) * 0.5f + 50.0f;
+    }
+    // Never for an empty box.
+    bool Contains(const UnkMapVec2& point) const {
+        const bool hasSize = hasWidth && hasHeight;
+        const bool inColumn = hasSize & (fabsf(center.x - point.x) < reach.x);
+        return inColumn && fabsf(center.y - point.y) < reach.y;
+    }
+};
 
 struct UnkMapShapeList : base::UnkCountedArray<UnkMapShape*, 11> {
     UnkMapShapeList() { count = 0; }
@@ -74,7 +83,7 @@ void fn_7100e796c4(void* target, const UnkBox_e9bf60* box, const UnkBox_e9bf60* 
     UnkMapGrid* grid = static_cast<UnkMapGrid*>(target);
     const UnkMinimapRect& view = *reinterpret_cast<const UnkMinimapRect*>(bounds);
 
-    const UnkMinimapRect player = *reinterpret_cast<const UnkMinimapRect*>(box);
+    const UnkMapNearBox near(*reinterpret_cast<const UnkMinimapRect*>(box));
     const UnkMapCellRange range = grid->CellsIn(view);
     UnkMapShapeList blocking;
     for (UnkMapShape **it = grid->field_0xd63bf0, **end = it + grid->field_0xd63bf8; it != end; ++it) {
@@ -103,7 +112,7 @@ void fn_7100e796c4(void* target, const UnkBox_e9bf60* box, const UnkBox_e9bf60* 
                     cell.MarkForRefresh();
                     changed = true;
                 }
-                if (IsNear(player, center)) {
+                if (near.Contains(center)) {
                     cell.kind = 6;
                     cell.revealedAt = now;
                     changed = true;

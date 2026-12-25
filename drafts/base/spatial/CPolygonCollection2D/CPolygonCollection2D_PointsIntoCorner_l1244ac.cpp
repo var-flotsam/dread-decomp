@@ -43,9 +43,9 @@ static inline f32 LongerSide(f32 x, f32 y) {
 // The edge that follows the vertex along `dir`, or the vertex's own.
 static inline UnkSegment2D FollowingEdge(UnkPolygon2D* polygon, u32 vertex, const UnkVec2Result& dir) {
     u32 a, b;
-    if (PolygonHasAdjacentEdgeAlongDirection(polygon, vertex, &dir))
-        return GetAdjacentPolygonEdgeAlongDirection(polygon, vertex, &dir, &a, &b);
-    return polygon->Edge(vertex);
+    if (!PolygonHasAdjacentEdgeAlongDirection(polygon, vertex, &dir))
+        return polygon_edges::EdgeAt(polygon, vertex);
+    return GetAdjacentPolygonEdgeAlongDirection(polygon, vertex, &dir, &a, &b);
 }
 
 bool fn_71001244ac(UnkPolygonCollection2D* self, u32 handle, const UnkPolygonProbe* probe) {
@@ -63,24 +63,20 @@ bool fn_71001244ac(UnkPolygonCollection2D* self, u32 handle, const UnkPolygonPro
     next.start = CVector2D();
     next.end = CVector2D();
     next.field_0x10 = -1.0f;
-    f32 next_x, next_y;
+    UnkVec2Result ahead(0.0f, 0.0f);
     if (along > 0.99999f) {
         run = edge.end - edge.start;
         Assign(&next, FollowingEdge(self->Find(handle), vertex, run));
-        UnkVec2Result next_run = next.end - next.start;
-        next_x = next_run.x;
-        next_y = next_run.y;
+        ahead = next.end - next.start;
     } else {
         run = edge.start - edge.end;
         Assign(&next, FollowingEdge(self->Find(handle), vertex, run));
-        UnkVec2Result next_run = next.start - next.end;
-        next_x = next_run.x;
-        next_y = next_run.y;
+        ahead = next.start - next.end;
     }
-    f32 turn = next_x * normal.x + next_y * normal.y;
+    f32 turn = ahead.x * normal.x + ahead.y * normal.y;
     s32 side = (turn > 0.0f) - (turn < 0.0f);
     f32 sign = side != 0 ? f32(side) : 1.0f;
-    if (!((next_x * back_x + next_y * back_y) * sign >= LongerSide(next_x, next_y) * -0.1f))
+    if (!((ahead.x * back_x + ahead.y * back_y) * sign >= LongerSide(ahead.x, ahead.y) * -0.1f))
         return false;
     return sign * (run.x * back_x + run.y * back_y) <= LongerSide(run.x, run.y) * 0.1f;
 }

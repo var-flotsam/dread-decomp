@@ -59,6 +59,7 @@ struct UnkMinimapPan_le907e4 {
     f32 offset_y;     // 0x47c
 
     UnkMinimapFrame_le907e4* Frame() { return gui->inner->frame; }
+    f32 OffsetScale() const { return gliding ? 2.0f : 1.0f; }
 };
 
 struct UnkMinimapManager_le907e4 {
@@ -151,7 +152,7 @@ static inline bool Glide(UnkMinimapManager_le907e4* self, UnkPlayer* player) {
     const UnkMinimapTunableView_le907e4& tunable =
         reinterpret_cast<const UnkMinimapTunableView_le907e4&>(g_tunable_minimap_manager);
     const f32 scale = tunable.glide_scale * self->glide_speed;
-    const base::math::CVector2D target = pan->velocity + dir * ease * scale;
+    const base::math::CVector2D target = dir * ease * scale + pan->velocity;
     fn_7100e9405c(reinterpret_cast<UnkMinimapOwner*>(self), &target);
     return true;
 }
@@ -169,38 +170,10 @@ static inline void Decay(UnkMinimapManager_le907e4* self, f32 dt) {
     }
 }
 
-void fn_7100e907e4(UnkMinimapManager_le907e4* self, f32 dt) {
-    UnkMinimapPan_le907e4* pan = &self->pan;
-    if (fn_7100decc5c(g_unk_7101d47310) || fn_7100deabe4(g_unk_7101d47310) || !pan->enabled) {
-        g_unk_71727cc998 = false;
-        pan->gliding = false;
-        pan->Frame()->mode = 0;
-        return;
-    }
-    pan->Frame()->mode = 3;
-
-    if (CanPan(self)) {
-        UnkPlayer* player = fn_7100dec788(g_unk_7101d47310);
-        if (player) {
-            if (!Glide(self, player))
-                Decay(self, dt);
-            g_unk_71727cc998 = pan->gliding;
-        }
-    } else {
-        g_unk_71727cc998 = false;
-        pan->gliding = false;
-    }
-
-    const bool active = pan->gliding;
-    const f32 offset_scale = active ? 2.0f : 1.0f;
-    self->view.z = Blend(self->view.z, pan->offset_x * offset_scale);
-    self->view.w = Blend(self->view.w, pan->offset_y * offset_scale);
-    self->view.x = Blend(self->view.x, active ? 0.7f : 0.83f);
-    self->view.y = Blend(self->view.y, active ? -0.62f : -0.761f);
-
+static inline void SetFrameColors(UnkMinimapPan_le907e4* pan) {
     base::math::UnkVector4D fill(0.0f, 0.0f, 1.0f, 1.0f);
     base::math::UnkVector4D edge(0.7f, 0.0f, 0.0f, 0.0f);
-    if (active) {
+    if (pan->gliding) {
         fill.x = 0.408f;
         fill.y = 0.4f;
         fill.z = 0.593f;
@@ -208,4 +181,36 @@ void fn_7100e907e4(UnkMinimapManager_le907e4* self, f32 dt) {
     }
     fn_710007b518(&pan->Frame()->fill_color, &fill);
     fn_710007b518(&pan->Frame()->edge_color, &edge);
+}
+
+void fn_7100e907e4(UnkMinimapManager_le907e4* self, f32 dt) {
+    UnkMinimapPan_le907e4* pan = &self->pan;
+    if (!fn_7100decc5c(g_unk_7101d47310) && !fn_7100deabe4(g_unk_7101d47310) && pan->enabled) {
+        pan->Frame()->mode = 3;
+
+        if (CanPan(self)) {
+            UnkPlayer* player = fn_7100dec788(g_unk_7101d47310);
+            if (player) {
+                if (!Glide(self, player))
+                    Decay(self, dt);
+                g_unk_71727cc998 = pan->gliding;
+            }
+        } else {
+            g_unk_71727cc998 = false;
+            pan->gliding = false;
+        }
+
+        const bool active = pan->gliding;
+        const f32 offset_scale = pan->OffsetScale();
+        self->view.z = Blend(self->view.z, pan->offset_x * offset_scale);
+        self->view.w = Blend(self->view.w, pan->offset_y * offset_scale);
+        self->view.x = Blend(self->view.x, active ? 0.7f : 0.83f);
+        self->view.y = Blend(self->view.y, active ? -0.62f : -0.761f);
+
+        SetFrameColors(pan);
+    } else {
+        g_unk_71727cc998 = false;
+        pan->gliding = false;
+        pan->Frame()->mode = 0;
+    }
 }

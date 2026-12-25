@@ -20,7 +20,7 @@ struct UnkGfxBufferAttrib {
 };
 
 struct UnkGfxBuffer252 {
-    const void* base;
+    const u8* base;
     u8* mapping;
     u8 pad_0x10[8];
     u32 attrib_count;
@@ -34,44 +34,40 @@ struct UnkGfxBuffer252 {
 extern UnkGfxBufferAttrib* g_unk_716e2cae08[];  // the pool's records
 extern u32 g_unk_716e34ae08;                    // how many are in use
 
-// Takes the next free record from the pool, set to its defaults.
-inline UnkGfxBufferAttrib* AllocAttrib(u32 kind) {
-    UnkGfxBufferAttrib* attrib = g_unk_716e2cae08[g_unk_716e34ae08];
-    attrib->kind = kind;
-    attrib->data = nullptr;
-    attrib->offset = 0;
-    attrib->size = 0;
-    attrib->field_0x18 = 0;
-    attrib->type = 0x16;
-    attrib->field_0x20 = 0;
-    attrib->format = 0;
-    attrib->index = g_unk_716e34ae08;
-    return attrib;
-}
-
 void fn_7100161e60(UnkGfxBuffer252* buffer, u32 kind, u32 a, u32 offset, u32 format, const void* data, u32 size,
                    u32 b) {
     if (!buffer)
         return;
     UnkGfxBufferAttrib* attrib = buffer->attribs[kind];
     if (!attrib) {
-        attrib = AllocAttrib(kind);
+        attrib = g_unk_716e2cae08[g_unk_716e34ae08];
+        attrib->kind = kind;
+        attrib->data = nullptr;
+        attrib->offset = 0;
+        attrib->size = 0;
+        attrib->field_0x18 = 0;
+        attrib->type = 0x16;
+        attrib->field_0x20 = 0;
+        attrib->format = 0;
+        const u32 index = g_unk_716e34ae08;
+        attrib->index = index;
         buffer->attribs[kind] = attrib;
-        g_unk_716e34ae08++;
-        buffer->attrib_count++;
-        buffer->attrib_mask |= 1 << kind;
+        g_unk_716e34ae08 = index + 1;
+        ++buffer->attrib_count;
+        buffer->attrib_mask = buffer->attrib_mask | 1 << kind;
     }
     attrib->offset = offset;
     attrib->size = size;
     if (buffer->flags & 1) {
         if (buffer->flags & 4) {
-            const void* base = data ? data : buffer->base;
-            buffer->base = base;
-            data = static_cast<const u8*>(base) + (offset & ~3u);
+            if (data)
+                buffer->base = static_cast<const u8*>(data);
+            attrib->data = buffer->base + (offset & ~3u);
+        } else {
+            attrib->data = data;
         }
-        attrib->data = data;
-        if (buffer->mapping && data)
-            memcpy(buffer->mapping + offset, data, size);
+        if (buffer->mapping && attrib->data)
+            memcpy(buffer->mapping + offset, attrib->data, size);
     }
     attrib->field_0x18 = a;
     attrib->format = format;

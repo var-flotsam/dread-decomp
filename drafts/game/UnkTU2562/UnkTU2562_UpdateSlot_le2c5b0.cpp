@@ -207,9 +207,9 @@ static inline void ApplySlot(UnkDropManager_le2c5b0* self, UnkDropSlot_le2c5b0* 
         item->y = g_unk_710164779c.y;
         item->z = g_unk_710164779c.z;
     } else {
-        item->x -= sx;
-        item->y -= sy;
-        item->z -= sz;
+        item->y = item->y - sy;
+        item->x = item->x - sx;
+        item->z = item->z - sz;
     }
     item->flag = 1;
 }
@@ -253,9 +253,9 @@ struct UnkFlatPoint_le2c5b0 : CVector2D {
 };
 
 // Whether the player's gun, being charged, pulls the item.
-static inline bool IsPulledByGun(const UnkActor_le2c5b0* player, const CGunComponent* gun,
-                                 const UnkDropSlot_le2c5b0* slot, bool spawning) {
-    if (!gun || !(slot->field_0xa9 & 1) || !gun->charge_shown)
+static inline bool IsPulledByGun(const UnkActor_le2c5b0* player, const CGunComponent* gun, bool allowed,
+                                 bool spawning) {
+    if (!gun || !allowed || !gun->charge_shown)
         return false;
     if (!(gun->charge_max_time - gun->charge_min_time > 0.0f))
         return false;
@@ -309,8 +309,8 @@ void fn_7100e2c5b0(void* self_, UnkDropSlot_ovb0208* slot_, f32 dt) {
     }
     if (slot->field_0x54 > 0.0f && slot->field_0x4c > slot->field_0x54) {
         if (!slot->field_0x58) {
-            SetAlpha(slot, fn_7100076020((slot->field_0x4c - slot->field_0x54) / (slot->field_0x50 - slot->field_0x54),
-                                         "iqs"));
+            const f32 length = slot->field_0x50 - slot->field_0x54;
+            SetAlpha(slot, fn_7100076020((slot->field_0x4c - slot->field_0x54) / length, "iqs"));
         } else if (!slot->field_0x60) {
             fn_7100f06274(AsSlot(slot));
             fn_7100f05fb4(AsSlot(slot), true);
@@ -319,7 +319,7 @@ void fn_7100e2c5b0(void* self_, UnkDropSlot_ovb0208* slot_, f32 dt) {
 
     const UnkDroppableTunable& tunable = g_tunable_droppable_billboard;
     if (!tunable.bAbsorbDissolvingPickables) {
-        if (!player || slot->field_0x60)
+        if (slot->field_0x60 || !player)
             return;
     } else if (!player) {
         return;
@@ -329,9 +329,10 @@ void fn_7100e2c5b0(void* self_, UnkDropSlot_ovb0208* slot_, f32 dt) {
 
     const UnkDropPull_le2c5b0& pull = self->field_0x7888;
     const CGunComponent* gun = static_cast<const CGunComponent*>(fn_71007bad34(player));
-    Vector3 goal = slot->field_0x88 + target;
+    const Vector3 offset = slot->field_0x88;
+    Vector3 goal = offset + target;
+    const Vector3 from = slot->pos;
     const Vector3 old = slot->pos;
-    const Vector3 from = old;
     const Vector3 at = fn_7100f062e8(reinterpret_cast<UnkPickable_lf062e8*>(slot));
     f32 square_distance = DistanceSq(goal, at);
     Vector3 last_at(0.0f, 0.0f, 0.0f);
@@ -383,7 +384,7 @@ void fn_7100e2c5b0(void* self_, UnkDropSlot_ovb0208* slot_, f32 dt) {
         pulled |= query.result != nullptr;
     }
     const bool pulled_by_gun =
-        square_distance < tunable.fMaxSqrDistanceToAbsorb && IsPulledByGun(player, gun, slot, spawning);
+        square_distance < tunable.fMaxSqrDistanceToAbsorb && IsPulledByGun(player, gun, slot->field_0xa9 & 1, spawning);
 
     const Vector3 start(old.x, old.y, old.z);
     if (pulled || pulled_by_gun) {
@@ -405,7 +406,7 @@ void fn_7100e2c5b0(void* self_, UnkDropSlot_ovb0208* slot_, f32 dt) {
         if (pulled) {
             slot->field_0x64 /= 0.85f;
             f32 acceleration = 3000.0f;
-            if (square_distance >= limit && pull.field_0x0)
+            if (pull.field_0x0 && square_distance >= limit)
                 acceleration = pull.field_0x4;
             if (query.result)
                 acceleration *= static_cast<const CCharClassForceBringDropsTrack*>(query.result)->fSpeedIncrementFactor;
@@ -436,9 +437,9 @@ void fn_7100e2c5b0(void* self_, UnkDropSlot_ovb0208* slot_, f32 dt) {
     if (slot->field_0x34) {
         const f32 speed =
             Clamp_le2c5b0(slot->field_0x44 * tunable.fSpawnSpeedFactor, 0.0f, tunable.fMaxSpawnVelocity) * dt;
-        const Vector3 pos = slot->pos + slot->field_0x38 * speed;
+        const Vector3 next = slot->pos + slot->field_0x38 * speed;
         slot->field_0x44 -= speed;
-        MoveTo(slot, pos);
+        MoveTo(slot, Vector3(next));
         if (slot->field_0x44 < 10.0f)
             slot->field_0x34 = false;
         return;

@@ -1,7 +1,6 @@
 // Unit 110 (2D geometry): a segment against a circle. The segment's line meets the circle where the
 // quadratic along it has roots in [0, 1]; a touching line gives one contact, a crossing one up to two.
 // With no contact and `flag` set, a segment start inside the circle gives a contact at its middle.
-// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 
 #include "base/math/CVectorOps.h"
@@ -58,10 +57,6 @@ struct UnkContactBuffer {
 
 struct UnkCapsule2D;
 
-inline bool IsNear_l1271d0(const f32& a, const f32& b) {
-    return a + g_unk_7101647774 >= b && a - g_unk_7101647774 <= b;
-}
-
 // Appends a point with the normal of the first shape and that of the second.
 static inline void AddContact(UnkContactBuffer<2>* out, f32 x, f32 y, f32 ax, f32 ay, f32 bx, f32 by) {
     UnkContactPoint& c = out->At(out->count);
@@ -94,20 +89,21 @@ static inline void Normalize(f32& x, f32& y) {
 // The contact where the segment, at `t` along its direction, crosses the circle: the segment's normal
 // and the circle's outward normal there.
 static inline void AddCrossing(const UnkSegment2D* seg, const UnkCircle2D* circle, UnkContactBuffer<2>* out,
-                               f32 direction_x, f32 direction_y, f32 t) {
-    f32 x = direction_x * t + seg->start.x;
-    f32 y = direction_y * t + seg->start.y;
+                               const CVector2D& direction, f32 t) {
+    CVector2D point = seg->start + direction * t;
     UnkVec2Result normal = fn_7100125e78(seg);
-    f32 outward_x = x - circle->x;
-    f32 outward_y = y - circle->y;
+    f32 outward_x = point.x - circle->x;
+    f32 outward_y = point.y - circle->y;
     Normalize(normal.x, normal.y);
     Normalize(outward_x, outward_y);
-    AddContact(out, x, y, normal.x, normal.y, outward_x, outward_y);
+    AddContact(out, point.x, point.y, normal.x, normal.y, outward_x, outward_y);
 }
 
 bool fn_71001271d0(const void* b, const UnkCircle2D* a, UnkContactBuffer<2>* out, bool flag) {
     const UnkSegment2D* seg = static_cast<const UnkSegment2D*>(b);
-    if (IsNear_l1271d0(seg->start.x, seg->end.x) && IsNear_l1271d0(seg->start.y, seg->end.y))
+    // A segment of no length hits nothing.
+    if (seg->start.x - g_unk_7101647774 <= seg->end.x && seg->start.x + g_unk_7101647774 >= seg->end.x &&
+        seg->start.y - g_unk_7101647774 <= seg->end.y && seg->start.y + g_unk_7101647774 >= seg->end.y)
         return false;
     CVector2D direction = seg->end - seg->start;
     f32 qa = LengthSq(direction);
@@ -118,12 +114,12 @@ bool fn_71001271d0(const void* b, const UnkCircle2D* a, UnkContactBuffer<2>* out
     CVector2D from_center = seg->start - Center(*a);
     f32 qb = 2.0f * Dot(direction, from_center);
     f32 qc = LengthSq(from_center) - a->radius * a->radius;
-    f32 disc = qb * qb + qa * -4.0f * qc;
+    f32 disc = qb * qb - 4.0f * qa * qc;
     if (disc < 0.0f)
         return false;
 
     if (disc == 0.0f) {
-        f32 t = qb / (qa * -2.0f);
+        f32 t = -qb / (2.0f * qa);
         if (t >= 0.0f && t <= 1.0f) {
             CVector2D point = seg->start + direction * t;
             CVector2D inward = Center(*a) - point;
@@ -133,13 +129,12 @@ bool fn_71001271d0(const void* b, const UnkCircle2D* a, UnkContactBuffer<2>* out
         }
     } else {
         f32 root = sqrtf(disc);
-        f32 neg_b = -qb;
-        f32 t1 = (neg_b + root) / (qa + qa);
+        f32 t1 = (-qb + root) / (2.0f * qa);
         if (t1 >= 0.0f && t1 <= 1.0f)
-            AddCrossing(seg, a, out, direction.x, direction.y, t1);
-        f32 t2 = (neg_b - root) / (qa + qa);
+            AddCrossing(seg, a, out, direction, t1);
+        f32 t2 = (-qb - root) / (2.0f * qa);
         if (t2 >= 0.0f && t2 <= 1.0f)
-            AddCrossing(seg, a, out, direction.x, direction.y, t2);
+            AddCrossing(seg, a, out, direction, t2);
     }
 
     if (out->count == 0 && flag) {
@@ -153,3 +148,4 @@ bool fn_71001271d0(const void* b, const UnkCircle2D* a, UnkContactBuffer<2>* out
     }
     return out->count != 0;
 }
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.

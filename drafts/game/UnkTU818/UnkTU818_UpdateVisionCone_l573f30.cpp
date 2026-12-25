@@ -42,6 +42,8 @@ void MakeZRotationMatrix(f32 angle, base::math::Matrix44* out);
 void fn_7100149474(UnkSceneObject* object, const base::math::Vector3* angle);
 struct UnkEmmyAI_b63a3;
 bool fn_7100551ce4(UnkEmmyAI_b63a3* self);
+// CVector4D's assignment on the element type of the colour list.
+UnkVector4D& Assign_l573f30(UnkVector4D* self, const UnkVector4D* other) asm("fn_710007b518");
 
 // As src/game/UnkTU437/UnkTU437_SegmentHit_l3523bc.cpp defines them: the segment query's hit, its
 // callback object and the segment.
@@ -292,10 +294,14 @@ void fn_7100573f30(UnkVisionCone_l573f30* self) {
         position.x = self->center.x;
         position.y = self->center.y;
         position.z = 0.0f;
-        CVector4D color = {self->red, self->green, self->blue, 0.1f};
+        UnkVector4D color;
+        color.x = self->red;
+        color.y = self->green;
+        color.z = self->blue;
+        color.w = 0.1f;
         if (self->field_0x60) {
             UnkVector4D highlight(0.8f, 0.8f, 1.0f, 0.5f);
-            fn_710007b518(&color, &highlight);
+            Assign_l573f30(&color, &highlight);
         }
         const f32 start =
             fn_7100030dec(reinterpret_cast<UnkFloatList_b46a1*>(reinterpret_cast<u8*>(self->owner) + 0x2a448)) +
@@ -323,15 +329,17 @@ void fn_7100573f30(UnkVisionCone_l573f30* self) {
                     dy = reach.y;
                 }
             }
-            base::math::Vector3 local(self->center.x + dx - position.x, self->center.y + dy - position.y, 0.0f - position.z);
-            vertices.PushBackCopy(TransformPointByMatrixWithPerspectiveDivide(reinterpret_cast<const UnkMat4f*>(&rotation), &local));
+            vertices.EmplaceBack(TransformPointByMatrixWithPerspectiveDivide(
+                reinterpret_cast<const UnkMat4f*>(&rotation),
+                Address_l573f30(base::math::Vector3(self->center.x + dx - position.x, self->center.y + dy - position.y,
+                                                    0.0f - position.z))));
         }
 
         CRntVector<u16> indices(0xf);
         CRntVector<UnkVector4D> colors(0xf);
         colors.Reserve(42);
         for (u32 i = 0; i < 42; i++)
-            fn_710007b518(fn_7100149230(&colors, i), &color);
+            Assign_l573f30(fn_7100149230(&colors, i), &color);
         indices.Reserve(120);
         for (u32 i = 1; i <= 40; i++) {
             const u16 triangle[3] = {0, static_cast<u16>(i), static_cast<u16>(i + 1)};

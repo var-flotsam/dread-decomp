@@ -70,11 +70,12 @@ struct UnkVoice_l104f08 {
     s32 field_0xcc = 0;
     s32 field_0xd0 = -1;
     s32 field_0xd4 = 0;
-    u64 field_0xd8 = 0;
+    s32 field_0xd8 = 0;
+    s32 field_0xdc = 0;
     s32 field_0xe0 = 16000;
     f32 field_0xe4 = 0.0f;
     f32 field_0xe8 = 0.0f;
-    f32 field_0xec;
+    f32 field_0xec = 1.0f;
     f32 field_0xf0;
     f32 field_0xf4 = 1.0f;
     f32 field_0xf8 = 0.0f;
@@ -90,10 +91,9 @@ struct UnkVoice_l104f08 {
     UnkVoice_l104f08()
         : name(g_empty_str_id), path(g_empty_file_path_id), position(g_unk_710164779c),
           field_0xa4(g_unk_710164779c) {
-        volume.Set(1.0f);
-        field_0xec = 1.0f;
         field_0x14.Set(1.0f);
         field_0xf0 = 1.0f;
+        volume.Set(1.0f);
         field_0x3c.Set(1.0f);
         field_0x64.current = 16000;
         field_0x64.from = 16000;

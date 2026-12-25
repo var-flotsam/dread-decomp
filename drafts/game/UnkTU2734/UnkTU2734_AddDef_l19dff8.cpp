@@ -86,6 +86,33 @@ inline bool Contains(const UnkGuiCache_l19dff8* cache, const CStrId* key) {
     return false;
 }
 
+// CRntDictionary::Insert, but tells in `added` whether there was memory for the node, which it links either way.
+inline UnkGuiCache_l19dff8::TNode* Insert(UnkGuiCache_l19dff8* cache, const CStrId& key,
+                                          UnkGuiEntry_l19dff8&& entry, bool& added) {
+    using TNode = UnkGuiCache_l19dff8::TNode;
+    TNode** bucket = nullptr;
+    if (cache->buckets.count != 0) {
+        u32 index = key.Hash() % cache->buckets.capacity;
+        bucket = cache->buckets.data + index;
+    }
+    TNode* old = *bucket;
+    auto* node = static_cast<TNode*>(cache->allocator->Allocate(sizeof(TNode), 8, cache->flags));
+    if (node)
+        new (node) TNode{key, static_cast<UnkGuiEntry_l19dff8&&>(entry), nullptr, nullptr, nullptr};
+    node->bucket_next = old;
+    *bucket = node;
+    if (!cache->first)
+        cache->first = node;
+    else if (cache->last) {
+        node->Prev() = cache->last;
+        cache->last->Next() = node;
+    }
+    cache->last = node;
+    ++cache->count;
+    added = node != nullptr;
+    return node;
+}
+
 // Moves the slots to `dst`, a new array, destroys the old ones and frees their array.
 inline void MoveSlots(UnkGuiSlot_l19dff8* __restrict dst, CRntVector<UnkGuiSlot_l19dff8>& slots) {
     if (slots.data) {
@@ -142,8 +169,9 @@ void fn_710119dff8(UnkSubAreaGuiCache* cache, base::core::CAsset* resource, bool
     if (def->pooled) {
         u32 n = def->pool_size;
         CStrId key = def->key;
-        UnkGuiCache_l19dff8::TNode* node = self->Insert(key, UnkGuiEntry_l19dff8(key, n));
-        if (node) {
+        bool added;
+        UnkGuiCache_l19dff8::TNode* node = Insert(self, key, UnkGuiEntry_l19dff8(key, n), added);
+        if (added) {
             for (s32 i = 0; i < (s32)n; ++i) {
                 UnkGuiActor_l19dff8* actor = reinterpret_cast<UnkGuiActor_l19dff8*>(
                     fn_710119e5b8(UnkUnusedArg_b49(), reinterpret_cast<UnkPoolOwner_b0231*>(&node->value)));
