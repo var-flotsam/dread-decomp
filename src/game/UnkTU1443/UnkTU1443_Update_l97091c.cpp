@@ -126,7 +126,8 @@ struct UnkMoveState_970f2c;
 void fn_71010d1850(char* p0, f32 f0);
 void fn_71010cc6bc(UnkMovement_l96b9e4* movement, UnkBody_l96b9e4* body);
 void fn_71010cc940(char* p0);
-bool fn_71010ca5d8(void* target);
+struct UnkTurnMovement_l0ca5d8;  // src/game/CEnemyMovement/CEnemyMovement_NeedsTurn_l0ca5d8.cpp
+bool fn_71010ca5d8(UnkTurnMovement_l0ca5d8* movement);
 void fn_7100970f2c(UnkMover_970f2c* self, UnkMoveState_970f2c* state, void* out);
 
 inline bool Near_l97091c(f32 a, f32 b) {
@@ -190,7 +191,7 @@ void fn_710097091c(UnkState_l97091c* self, f32 dt) {
     if (frozen && blocked)
         blocked = !fn_71007f9f20(frozen);
 
-    if (fn_71010ca5d8(self->movement)) {
+    if (fn_71010ca5d8(reinterpret_cast<UnkTurnMovement_l0ca5d8*>(self->movement))) {
         bool canMove = self->movement->CanMove(false);
         if (!blocked && canMove) {
             base::math::Vector3 angle = body->xform.GetAngle();

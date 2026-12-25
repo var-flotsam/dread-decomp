@@ -8,8 +8,6 @@
 #include "game/UnkValueSource.h"
 #include "game/animtree/CAnimTreeElement.h"
 
-// NON_MATCHING(minor): the copy loop compares the widened index in 64 bits (the original compares 32 bits), and the
-// first allocation call sets up its alignment argument one instruction later; behaviour is identical
 void fn_71002d2740(UnkPairOwner* self) {
     UnkPairData* d = self->field_0x18;
     u64 value = (*fn_71002dba48(self))->field_0x30;

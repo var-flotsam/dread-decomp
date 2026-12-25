@@ -27,17 +27,17 @@ struct UnkPairArrays {
 
     // Grows both arrays (the old contents are copied bitwise) when the capacity has to change.
     void Grow(u32 new_capacity) {
-        u64 size = (u64)new_capacity << 3;
-        u64* new_keys = static_cast<u64*>(allocator->Allocate(size, 8, flags));
-        u64* new_values = static_cast<u64*>(allocator->Allocate(size, 8, flags));
+        u64* new_keys = static_cast<u64*>(allocator->Allocate(static_cast<u64>(new_capacity) * 8, 8, flags));
+        u64* new_values = static_cast<u64*>(allocator->Allocate(static_cast<u64>(new_capacity) * 8, 8, flags));
         if (keys) {
             __builtin_memcpy(new_keys, keys, (u64)count << 3);
             allocator->Free(keys);
         }
-        u64* old_values = values;
-        if (old_values) {
-            for (u32 i = 0; i < count; i++)
-                __builtin_memcpy(&new_values[i], &old_values[i], sizeof(u64));
+        if (values) {
+            const u64* from = values;
+            u64* to = new_values;
+            for (u32 i = 0; i < count; ++i, ++from, ++to)
+                *to = *from;
             allocator->Free(values);
         }
         keys = new_keys;
