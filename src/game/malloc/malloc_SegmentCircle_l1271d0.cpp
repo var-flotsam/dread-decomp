@@ -15,7 +15,7 @@ using base::math::CVector3D;
 
 // One contact point (0x2c bytes): the position, two vectors that belong to the first and the
 // second shape of the pair (swapped when the pair is reported the other way round), and flags.
-struct UnkContactPoint {
+struct UnkContactPoint_l1271d0 {
     CVector3D pos;
     CVector3D field_0xc;
     CVector3D field_0x18;
@@ -30,19 +30,18 @@ struct UnkContactPoint {
         flags |= 8;
     }
 };
-static_assert(sizeof(UnkContactPoint) == 0x2c, "UnkContactPoint layout");
+static_assert(sizeof(UnkContactPoint_l1271d0) == 0x2c, "UnkContactPoint_l1271d0 layout");
 
-// The contact points a shape pair test writes: a count, then up to N points.
-template <u32 N>
-struct UnkContactBuffer {
+// The contact points a shape pair test writes: a count, then up to two points.
+struct UnkContactList_l1271d0 {
     u32 count;
-    UnkContactPoint points[N];
+    UnkContactPoint_l1271d0 points[2];
 
     // The point at `index`; the points up to it are zeroed and counted when it lies past the count.
-    UnkContactPoint& At(u32 index) {
+    UnkContactPoint_l1271d0& At(u32 index) {
         u32 size = index + 1;
         if (count < size) {
-            __builtin_memset(&points[count], 0, (u64)(size - count) * sizeof(UnkContactPoint));
+            __builtin_memset(&points[count], 0, (u64)(size - count) * sizeof(UnkContactPoint_l1271d0));
             count = size;
         }
         return points[index];
@@ -50,16 +49,18 @@ struct UnkContactBuffer {
 
     // Counts a first point, zeroed.
     void AddFirst() {
-        __builtin_memset(points, 0, sizeof(UnkContactPoint));
+        points[0] = {};
         count = 1;
     }
 };
 
+template <u32 N>
+struct UnkContactBuffer;
 struct UnkCapsule2D;
 
 // Appends a point with the normal of the first shape and that of the second.
-static inline void AddContact(UnkContactBuffer<2>* out, f32 x, f32 y, f32 ax, f32 ay, f32 bx, f32 by) {
-    UnkContactPoint& c = out->At(out->count);
+static inline void AddContact(UnkContactList_l1271d0* out, f32 x, f32 y, f32 ax, f32 ay, f32 bx, f32 by) {
+    UnkContactPoint_l1271d0& c = out->At(out->count);
     c.pos.x = x;
     c.pos.y = y;
     c.pos.z = 0.0f;
@@ -88,7 +89,7 @@ static inline void Normalize(f32& x, f32& y) {
 
 // The contact where the segment, at `t` along its direction, crosses the circle: the segment's normal
 // and the circle's outward normal there.
-static inline void AddCrossing(const UnkSegment2D* seg, const UnkCircle2D* circle, UnkContactBuffer<2>* out,
+static inline void AddCrossing(const UnkSegment2D* seg, const UnkCircle2D* circle, UnkContactList_l1271d0* out,
                                const CVector2D& direction, f32 t) {
     CVector2D point = seg->start + direction * t;
     UnkVec2Result normal = fn_7100125e78(seg);
@@ -100,7 +101,8 @@ static inline void AddCrossing(const UnkSegment2D* seg, const UnkCircle2D* circl
 }
 
 // NON_MATCHING(minor): the same instructions in another order or with other registers; proved equivalent by tools/equiv_test.py.
-bool fn_71001271d0(const void* b, const UnkCircle2D* a, UnkContactBuffer<2>* out, bool flag) {
+bool fn_71001271d0(const void* b, const UnkCircle2D* a, UnkContactBuffer<2>* buffer, bool flag) {
+    UnkContactList_l1271d0* out = reinterpret_cast<UnkContactList_l1271d0*>(buffer);
     const UnkSegment2D* seg = static_cast<const UnkSegment2D*>(b);
     // A segment of no length hits nothing.
     if (seg->start.x - g_unk_7101647774 <= seg->end.x && seg->start.x + g_unk_7101647774 >= seg->end.x &&

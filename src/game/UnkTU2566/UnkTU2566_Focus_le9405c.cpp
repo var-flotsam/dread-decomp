@@ -77,7 +77,7 @@ struct UnkMinimapState_le9405c {
 };
 
 // This function's own view of the owner.
-struct UnkMinimapOwner {
+struct UnkMinimapOwner_le9405c {
     u8 pad_0x0[0xbc];
     f32 field_0xbc;
     u8 pad_0xc0[0x4];
@@ -85,14 +85,14 @@ struct UnkMinimapOwner {
     u8 pad_0xc8[0xd63d40 - 0xc8];
     UnkMinimapState_le9405c state;  // 0xd63d40
 };
-static_assert(__builtin_offsetof(UnkMinimapOwner, state) == 0xd63d40, "layout");
+static_assert(__builtin_offsetof(UnkMinimapOwner_le9405c, state) == 0xd63d40, "layout");
 
 // The nearest point of a grid of 10.
 static inline UnkFocusVec2_le9405c Snapped(UnkFocusVec2_le9405c point) {
     return {__builtin_roundf(point.x * 0.1f) * 10.0f, __builtin_roundf(point.y * 0.1f) * 10.0f};
 }
 
-void fn_7100e9405c(UnkMinimapOwner* self, const void* v) {
+void fn_7100e9405c(UnkMinimapOwner_le9405c* self, const void* v) {
     const UnkFocusVec2_le9405c& target = *static_cast<const UnkFocusVec2_le9405c*>(v);
     UnkMinimapState_le9405c& state = self->state;
     fn_7100e94a6c(reinterpret_cast<UnkMinimapOwner_le94a6c*>(self));

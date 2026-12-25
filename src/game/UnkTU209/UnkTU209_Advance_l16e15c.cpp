@@ -1,4 +1,4 @@
-// Unit 209 (a particle-style emitter, no reliable name): advances the emitter's time, updates whether
+// Unit 209: advances the emitter's time, updates whether
 // it is active and, once past its duration and its next time (+0x14), moves the fraction at +0x18 and the
 // next time on by randomly varied steps.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.

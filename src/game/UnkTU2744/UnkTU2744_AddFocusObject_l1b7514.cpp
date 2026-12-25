@@ -18,14 +18,14 @@ struct UnkGuiOrderedObject : UnkWeakTarget {
 static_assert(__builtin_offsetof(UnkGuiOrderedObject, FocusIdx) == 0x138, "UnkGuiOrderedObject placeholder layout");
 
 // A counted reference held for the duration of the call.
-struct UnkHeldHandle {
+struct UnkHeldHandle_l1b7514 {
     WeakHandle* handle;
 
-    explicit UnkHeldHandle(WeakHandle* h) : handle(h) {
+    explicit UnkHeldHandle_l1b7514(WeakHandle* h) : handle(h) {
         if (handle)
             ++handle->ref_count;
     }
-    ~UnkHeldHandle() {
+    ~UnkHeldHandle_l1b7514() {
         if (handle) {
             if (--handle->ref_count == 0)
                 handle->vf_0x10();
@@ -104,7 +104,7 @@ static_assert(__builtin_offsetof(UnkGuiRootOrderedView, list) == 0x1b8, "UnkGuiR
 void fn_71011b7514(UnkGuiRoot* root, UnkGuiDisplayObject* object) {
     UnkGuiRootOrderedView* self = reinterpret_cast<UnkGuiRootOrderedView*>(root);
     UnkGuiOrderedObject* target = reinterpret_cast<UnkGuiOrderedObject*>(object);
-    UnkHeldHandle held(GetWeakHandle(target));
+    UnkHeldHandle_l1b7514 held(GetWeakHandle(target));
 
     UnkGuiOrderedNode* found = self->list.head;
     while (found && found->Target() != (held.handle ? held.handle->target : nullptr))

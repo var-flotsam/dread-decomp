@@ -6,17 +6,16 @@
 
 namespace {
 
-// Four bytes copied one by one. The copy loop only matches with the entry's middle word built from parts like
-// these; that they are colour channels is a guess.
-struct UnkByteColor {
-    UnkByteColor(u8 red, u8 green, u8 blue, u8 alpha) : r(red), g(green), b(blue), a(alpha) {}
-    UnkByteColor(const UnkByteColor& o) : UnkByteColor(o.r, o.g, o.b, o.a) {}
-    UnkByteColor& operator=(const UnkByteColor& o) = default;
+// Four bytes copied one by one. The copy loop only matches with the entry's middle word built from parts like these.
+struct UnkBytes_l286420 {
+    UnkBytes_l286420(u8 b0, u8 b1, u8 b2, u8 b3) : field_0x0(b0), field_0x1(b1), field_0x2(b2), field_0x3(b3) {}
+    UnkBytes_l286420(const UnkBytes_l286420& o) : UnkBytes_l286420(o.field_0x0, o.field_0x1, o.field_0x2, o.field_0x3) {}
+    UnkBytes_l286420& operator=(const UnkBytes_l286420& o) = default;
 
-    u8 r;
-    u8 g;
-    u8 b;
-    u8 a;
+    u8 field_0x0;
+    u8 field_0x1;
+    u8 field_0x2;
+    u8 field_0x3;
 };
 
 struct UnkEntryKey_l286420 {
@@ -37,13 +36,15 @@ struct UnkEntry_l286420 {
     }
 
     UnkEntryKey_l286420 key;
-    UnkByteColor field_0x4;
+    UnkBytes_l286420 field_0x4;
     u32 field_0x8;
 };
 
 }  // namespace
 
-struct UnkInner_l282c4c {
+struct UnkInner_l282c4c;
+
+struct UnkEntries_l286420 {
     UnkEntry_l286420* Data() { return reinterpret_cast<UnkEntry_l286420*>(storage); }
     UnkEntry_l286420& At(u32 index) { return Data()[index]; }
     const UnkEntry_l286420* Data() const { return reinterpret_cast<const UnkEntry_l286420*>(storage); }
@@ -53,9 +54,11 @@ struct UnkInner_l282c4c {
 };
 
 // Assigns over the entries both arrays have, then copy-constructs the rest.
-UnkInner_l282c4c* fn_7100286420(UnkInner_l282c4c* self, const UnkInner_l282c4c* other) {
+UnkInner_l282c4c* fn_7100286420(UnkInner_l282c4c* self_, const UnkInner_l282c4c* other_) {
+    UnkEntries_l286420* self = reinterpret_cast<UnkEntries_l286420*>(self_);
+    const UnkEntries_l286420* other = reinterpret_cast<const UnkEntries_l286420*>(other_);
     if (self == other)
-        return self;
+        return self_;
     u32 old = self->count;
     if (old > other->count) {
         for (u64 i = 0; i < other->count; ++i) {
@@ -73,5 +76,5 @@ UnkInner_l282c4c* fn_7100286420(UnkInner_l282c4c* self, const UnkInner_l282c4c* 
         self->count = i + 1;
     }
     self->count = other->count;
-    return self;
+    return self_;
 }

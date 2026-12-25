@@ -26,7 +26,7 @@ bool PolygonHasAdjacentEdgeAlongDirection(UnkPolygon2D* polygon, u32 vertex, con
 UnkSegment2D GetAdjacentPolygonEdgeAlongDirection(UnkPolygon2D* polygon, u32 vertex, const UnkVec2Result* dir, u32* a,
                                                   u32* b);
 
-inline UnkVec2Result operator-(const CVector2D& a, const CVector2D& b) {
+inline UnkVec2Result Difference_l1244ac(const CVector2D& a, const CVector2D& b) {
     return UnkVec2Result(a.x - b.x, a.y - b.y);
 }
 
@@ -66,13 +66,13 @@ bool fn_71001244ac(UnkPolygonCollection2D* self, u32 handle, const UnkPolygonPro
     next.field_0x10 = -1.0f;
     UnkVec2Result ahead(0.0f, 0.0f);
     if (along > 0.99999f) {
-        run = edge.end - edge.start;
+        run = Difference_l1244ac(edge.end, edge.start);
         Assign(&next, FollowingEdge(self->Find(handle), vertex, run));
-        ahead = next.end - next.start;
+        ahead = Difference_l1244ac(next.end, next.start);
     } else {
-        run = edge.start - edge.end;
+        run = Difference_l1244ac(edge.start, edge.end);
         Assign(&next, FollowingEdge(self->Find(handle), vertex, run));
-        ahead = next.start - next.end;
+        ahead = Difference_l1244ac(next.start, next.end);
     }
     f32 turn = ahead.x * normal.x + ahead.y * normal.y;
     s32 side = (turn > 0.0f) - (turn < 0.0f);
