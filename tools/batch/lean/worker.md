@@ -198,10 +198,12 @@ their addresses): the tools find padding by those names only. Each function of t
   the match, keep a struct for that access, with a one-line reason above it. Name each missing, mistyped or misnamed
   member in `blocker`, on a match too: class, offset, and what shows it.
 - Unknown names: `fn_<addr>`, `g_unk_<addr>`, structs `Unk<Something>` with `field_0x<off>` and padding
-  `pad_0x<off>[n]`; use `static_assert(__builtin_offsetof(...))` for deep offsets. Real names only for
-  locals, parameters and helper inlines you introduce.
+  `pad_0x<off>[n]`; use `static_assert(__builtin_offsetof(...))` for deep offsets. Name a member
+  or type only when the game gives the name (a string, reflection) or the code plainly shows it; when unsure, the
+  placeholder stays. Functions and globals keep the name ctx or the tree gives. Locals, parameters and helper inlines
+  are named for what the function does with them.
 - Types from "types.h" (u8..u64, s8..s64, f32, f64). Headers are relative to include/.
-- Real control flow, structs with named fields, no pointer arithmetic soup. Never copy disassembly or
+- Real control flow, structs with typed fields, no pointer arithmetic soup. Never copy disassembly or
   decompiler output into any file.
 - A file starts with a one- to three-line comment: which unit, what the function does, "Names and layouts
   are placeholders."

@@ -34,7 +34,7 @@ static inline f32 Amount_l143a94(UnkInventory_l143a94* self, const CGameBBPropID
 
 static inline void AddOne_l143a94(UnkInventory_l143a94* self, UnkPropertyEx<>& item) {
     const CGameBBPropID& id = ItemId_l143a94(item);
-    fn_7101142a28(reinterpret_cast<UnkInventory*>(self), id, true, true, false, Amount_l143a94(self, id) + 1.0f, 1.0f);
+    fn_7101142a28(reinterpret_cast<UnkInventory*>(self), id, Amount_l143a94(self, id) + 1.0f, true, true, false, 1.0f);
 }
 
 void fn_7101143a94(UnkInventory_l143a94* self, u64 kind) {

@@ -23,7 +23,6 @@ struct UnkNavMeshBounds_b0252 {
 struct UnkNavMeshCellBounds_b0252;
 UnkNavMeshBounds_b0252 fn_71002aff5c(UnkNavMeshCellBounds_b0252* self);
 struct UnkNavMesh_l27d180;
-bool fn_710027d180(UnkNavMesh_l27d180* self, const u16* cell, const u8* side, bool forward, u32 flags);
 
 // The cell with its whole count.
 struct UnkCellSides_l2b00b4 {

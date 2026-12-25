@@ -10,6 +10,7 @@
 #include "game/navmesh/UnkNavMeshIdList.h"
 #include "types.h"
 
+struct UnkNavMesh_l27d180;
 struct UnkNavBoxA710;
 struct UnkNavMeshCell;
 struct UnkNavMesh_l274b48;
@@ -58,3 +59,4 @@ void fn_7100274df0(UnkNavMesh_l274b48* self);
 void fn_710027a24c(UnkNavMesh* navmesh);
 bool fn_710027a710(UnkNavMesh* navmesh, const UnkNavBoxA710* box, UnkNavMeshCell* cell, bool all);
 void fn_7100274b48(UnkNavMesh_l274b48* self);
+bool fn_710027d180(UnkNavMesh_l27d180* mesh, const u16* cell, const u8* side, bool forward, u32 flags);

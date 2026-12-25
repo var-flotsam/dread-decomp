@@ -653,32 +653,6 @@ static inline bool IsAllowed(UnkLaserSelf_l34aa18* self, UnkAnimationComponent* 
     return !fn_710117b348(self->owner->animation, CCharClassIgnoreLaserFXTrack::refl_GetClass());
 }
 
-// Whether the laser may show while the lock-on is held. `moving` is set when the time spent moving decides it.
-static inline bool IsAllowedWhileLocking(UnkLaserSelf_l34aa18* self, const UnkTrackQuery& ignore_aim, f32 dt,
-                                         bool* moving) {
-    if (TrackOf(ignore_aim) && !TrackOf(ignore_aim)->while_locking &&
-        !fn_710117b348(self->owner->animation, fn_7100cf919c()))
-        return false;
-    static const CStrId s_waiting("waiting", true);
-    if (PlaysName(self->owner->animation, s_waiting))
-        return false;
-    if (!self->owner->movement)
-        return true;
-    if (fn_71009e6434(reinterpret_cast<UnkHelper*>(self->owner->movement))) {
-        if (!PlaysName(self->owner->animation, WaitingName_l34aa18()))
-            return false;
-        *moving = true;
-        self->moving_time += dt;
-        return self->moving_time >= 0.12f;
-    }
-    if (self->owner->movement && fn_71009e12d0(self->owner->movement) && !self->owner->movement->IsBusy()) {
-        UnkLaserMovement_l34aa18* movement = self->owner->movement;
-        UnkLaserMoveState_l34aa18* slide = base::FindState(movement->states, 6);
-        return !(slide && movement->current == slide && slide->time <= 0.233f);
-    }
-    return true;
-}
-
 static inline bool IsReady(UnkLaserSelf_l34aa18* self) {
     if (IsInState(self, 2) && self->field_0x67c < 0.12f && self->owner->movement)
         return !fn_71009e6434(reinterpret_cast<UnkHelper*>(self->owner->movement));
@@ -739,15 +713,15 @@ static inline bool InGrappleReach(UnkLaserSelf_l34aa18* self, CGrappleBeamCompon
 }
 
 // Locks on to `entity` when it is near enough or on the screen.
-static inline void LockOn(UnkLaserSelf_l34aa18* self, UnkLaserEntity_l34aa18* entity, const UnkLaserHit_l34aa18& hit,
-                          f32 length, f32 back, bool& lock, bool& update) {
+static inline bool LockOn(UnkLaserSelf_l34aa18* self, UnkLaserEntityRef_l34aa18& target,
+                          UnkLaserEntity_l34aa18* entity, const UnkLaserHit_l34aa18& hit, f32 length, f32 back) {
     if (length * hit.fraction - back < 1400.0f || fn_7100d7bea0(reinterpret_cast<UnkActor*>(entity), 1)) {
         self->misses = 0;
-        self->target.Set(
+        target.Set(
             reinterpret_cast<UnkLaserEntityHandle_l34aa18*>(fn_7100d78378(reinterpret_cast<UnkWeakTarget*>(entity))));
-        lock = true;
-        update = true;
+        return true;
     }
+    return false;
 }
 
 static inline void AddPoint(UnkTileOutline& outline, const CVector2D& p) {
@@ -792,6 +766,12 @@ static inline void PlayLockSound(UnkLaserSelf_l34aa18* self, UnkSoundDesc& sound
     self->sound_time = 0.0f;
 }
 
+static inline void CheckAccepts(const UnkLaserFrame_l34aa18& frame, bool& accepted) {
+    UnkLaserLife_l34aa18* life = frame.target.ptr->target->life;
+    if (life && frame.target.ptr->target->collision)
+        accepted = life->Accepts(reinterpret_cast<UnkLaserCollider_l34aa18*>(
+            fn_71008640a4(frame.target.ptr->target->collision, &frame.name)));
+}
 void fn_710034aa18(UnkLaserSelf_l34aa18* self, f32 dt) {
     UnkAnimationComponent* animation = self->owner->animation;
     UnkEntity* entity = self->owner->entity;
@@ -815,17 +795,49 @@ void fn_710034aa18(UnkLaserSelf_l34aa18* self, f32 dt) {
 
     bool shown = false;
     bool moving = false;
-    if (IsAllowed(self, animation, locking, ignore_aim)) {
-        shown = true;
-        if (IsInState(self, 3) && self->melee_target && self->melee_target->target)
-            shown = self->melee_target->target->life->state != 2;
-        if (lockon && shown)
-            shown = !IsWithin(lockon->field_0x728, 0.0f, 0.7f);
-        if (shown && self->state) {
-            shown = self->state->kind != 1;
-            const bool settled = !locking || shown;
-            if (!settled)
-                shown = IsAllowedWhileLocking(self, ignore_aim, dt, &moving);
+    shown = true;
+    const bool blocked = animation && fn_710117b348(animation, fn_7100cf0d38());
+    if (locking && blocked && IsInState(self, 1))
+        shown = TrackOf(ignore_aim) && TrackOf(ignore_aim)->while_locking;
+    else
+        shown = !blocked;
+    if (shown && CurrentShot(self))
+        shown = CurrentShot(self)->IsReady();
+    if (shown && CurrentMissile(self))
+        shown = CurrentMissile(self)->IsReady();
+    if (shown)
+        shown = !fn_710117b348(self->owner->animation, CCharClassIgnoreLaserFXTrack::refl_GetClass());
+    if (shown && IsInState(self, 3) && self->melee_target && self->melee_target->target)
+        shown = self->melee_target->target->life->state != 2;
+    if (lockon && shown)
+        shown = !IsWithin(lockon->field_0x728, 0.0f, 0.7f);
+    if (shown && self->state) {
+        shown = self->state->kind != 1;
+        if (locking && !shown) {
+            // The lock-on lets it show while nothing the player does forbids it.
+            if (!TrackOf(ignore_aim) || TrackOf(ignore_aim)->while_locking ||
+                fn_710117b348(self->owner->animation, fn_7100cf919c())) {
+                static const CStrId s_waiting("waiting", true);
+                shown = true;
+                if (PlaysName(self->owner->animation, s_waiting)) {
+                    shown = false;
+                } else if (self->owner->movement) {
+                    if (fn_71009e6434(reinterpret_cast<UnkHelper*>(self->owner->movement))) {
+                        shown = PlaysName(self->owner->animation, WaitingName_l34aa18());
+                        if (shown) {
+                            moving = true;
+                            self->moving_time += dt;
+                            shown = self->moving_time >= 0.12f;
+                        }
+                    } else if (self->owner->movement && fn_71009e12d0(self->owner->movement) &&
+                               !self->owner->movement->IsBusy()) {
+                        UnkLaserMovement_l34aa18* movement = self->owner->movement;
+                        UnkLaserMoveState_l34aa18* slide = base::FindState(movement->states, 6);
+                        if (slide && movement->current == slide && slide->time <= 0.233f)
+                            shown = false;
+                    }
+                }
+            }
         }
     }
     if (!moving) {
@@ -845,16 +857,11 @@ void fn_710034aa18(UnkLaserSelf_l34aa18* self, f32 dt) {
         }
     }
     self->sound_time += dt;
-    if (!ready) {
-        fn_7100343eb4(reinterpret_cast<UnkAim_7100343ca8*>(self));
-        self->delay = 0.01f;
-        fn_710034e22c(reinterpret_cast<UnkAimLightSelf_l34e22c*>(self));
-        return;
-    }
+    if (ready) {
+    const Vector3 reach = position + direction * 3000.0f;
     if (self->delay <= 0.0f && !(self->laser && self->laser->IsEnabled()))
         RestartLaser(self);
 
-    const Vector3 reach = direction * 3000.0f;
     if (self->laser) {
         bool autofocus = false;
         if (CCameraComponent* holder = fn_7100defcec(g_unk_7101d47310))
@@ -864,7 +871,7 @@ void fn_710034aa18(UnkLaserSelf_l34aa18* self, f32 dt) {
     }
 
     // The laser starts at the first wall behind the muzzle.
-    CVector2D end{reach.x + position.x, reach.y + position.y};
+    CVector2D end{reach.x, reach.y};
     UnkTree* tree = static_cast<UnkTree*>(g_unk_7101d47310->field_0x608->field_0x820);
     Vector3 start = position - direction * 120.0f;
     f32 back = 120.0f;
@@ -1009,14 +1016,12 @@ void fn_710034aa18(UnkLaserSelf_l34aa18* self, f32 dt) {
     if (self->laser && self->laser->IsEnabled())
         fx = self->owner->fx;
     if (fx) {
-        bool lock;
-        bool update;
+        bool lock = self->grappling;
+        bool update = lock || !blocks;
         if (IsInState(self, 3)) {
             lock = Near(self->frame.angle, self->frame.target_angle, 0.3f);
             update = true;
         } else {
-            lock = self->grappling;
-            update = self->grappling || !blocks;
             if (solid && ColliderOf(*hit)) {
                 UnkLaserBody_l34aa18* body = ColliderOf(*hit)->body;
                 held = body && IsCollisionBody(body) ? body->entity : nullptr;
@@ -1028,13 +1033,19 @@ void fn_710034aa18(UnkLaserSelf_l34aa18* self, f32 dt) {
                     if (held->life) {
                         if (held->life->Accepts(ColliderOf(*hit))) {
                             if ((held->ai && held->ai->Answer(&request) == 0) || held->field_0x230) {
-                                LockOn(self, held, *hit, length, back, lock, update);
+                                if (LockOn(self, self->target, held, *hit, length, back)) {
+lock = true;
+update = true;
+}
                                 held = nullptr;
                             } else if (!(held->ai && held->ai->Answer(&request) != 0)) {
                                 UnkLaserLife_l34aa18* life = held->life;
                                 if (life && fn_710009d50c(life->refl_GetDynamicClass(), fn_71008c94d4()) &&
                                     fn_71008ca960(life))
-                                    LockOn(self, held, *hit, length, back, lock, update);
+                                    if (LockOn(self, self->target, held, *hit, length, back)) {
+lock = true;
+update = true;
+}
                                 held = nullptr;
                             }
                         } else {
@@ -1043,7 +1054,10 @@ void fn_710034aa18(UnkLaserSelf_l34aa18* self, f32 dt) {
                     } else {
                         if (fn_710031ccb0(held) && fn_7100df5b00(g_unk_7101d47310) &&
                             fn_710033fe10(reinterpret_cast<UnkAimTarget_ovb0198f*>(ColliderOf(*hit))))
-                            LockOn(self, held, *hit, length, back, lock, update);
+                            if (LockOn(self, self->target, held, *hit, length, back)) {
+lock = true;
+update = true;
+}
                         held = nullptr;
                     }
                 }
@@ -1057,10 +1071,7 @@ void fn_710034aa18(UnkLaserSelf_l34aa18* self, f32 dt) {
                     fn_71003460ec(reinterpret_cast<UnkAimUpdate_b49*>(self), &frame, 0xf, 100.0f);
                     if (frame.target.ptr && frame.target.ptr->target) {
                         bool accepted = true;
-                        UnkLaserLife_l34aa18* life = frame.target.ptr->target->life;
-                        if (life && frame.target.ptr->target->collision)
-                            accepted = life->Accepts(reinterpret_cast<UnkLaserCollider_l34aa18*>(
-                                fn_71008640a4(frame.target.ptr->target->collision, &frame.name)));
+CheckAccepts(frame, accepted);
                         if (frame.target.ptr->target->ai) {
                             UnkLaserRequest_l34aa18 request;
                             request.flags = self->weapon_flags;
@@ -1248,6 +1259,10 @@ void fn_710034aa18(UnkLaserSelf_l34aa18* self, f32 dt) {
         } else if (self->delay <= 0.0f) {
             self->collecting_ready = true;
         }
+    }
+    } else {
+        fn_7100343eb4(reinterpret_cast<UnkAim_7100343ca8*>(self));
+        self->delay = 0.01f;
     }
     fn_710034e22c(reinterpret_cast<UnkAimLightSelf_l34e22c*>(self));
 }

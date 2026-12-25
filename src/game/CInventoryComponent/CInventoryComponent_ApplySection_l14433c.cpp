@@ -115,7 +115,7 @@ void fn_710114433c(void* self, void* section_data) {
         if (it.Key().data == &g_string_pool->empty)
             continue;
         UnkStrIdHandle id(it.Key());
-        fn_7101142a28(inventory, reinterpret_cast<const CGameBBPropID&>(id), false, false, true, *amount, 0.0f);
+        fn_7101142a28(inventory, reinterpret_cast<const CGameBBPropID&>(id), *amount, false, false, true, 0.0f);
     }
 
     if (fn_7100dffc58(g_unk_7101d47310) == 3) {
@@ -124,8 +124,8 @@ void fn_710114433c(void* self, void* section_data) {
         GetF32_l14433c(blackboard, *reinterpret_cast<const CStrId*>(&GameManagerIdTable().pad_0x0[0x1bd8]),
                        Qid_l14433c(g_unk_717275a218), &max);
         if (max == 15.0f) {
-            fn_7101142a28(inventory, Qid_l14433c(g_unk_717275a218), false, true, true, 30.0f, 0.0f);
-            fn_7101142a28(inventory, Qid_l14433c(g_unk_717275a1d8), false, true, true, 30.0f, 0.0f);
+            fn_7101142a28(inventory, Qid_l14433c(g_unk_717275a218), 30.0f, false, true, true, 0.0f);
+            fn_7101142a28(inventory, Qid_l14433c(g_unk_717275a1d8), 30.0f, false, true, true, 0.0f);
         }
     }
 }

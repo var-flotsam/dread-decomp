@@ -50,7 +50,7 @@ void CMissileBaseGun_ConsumeOneAmmo(UnkMissileGun_ovb0103* self) {
         if (UnkIngameMenuHud* hud = fn_7100deac84(g_unk_7101d47310)->field_0x2d0)
             SendHudEvent_ovb0103(hud, "OnMissileEmpty");
     }
-    fn_7101142a28(self->owner->inventory, self->ammo, true, true, true, amount, 0.0f);
+    fn_7101142a28(self->owner->inventory, self->ammo, amount, true, true, true, 0.0f);
     f32 value = self->vf_0x1e0();
     fn_710003152c(self->field_0x18a0, &value);
 }

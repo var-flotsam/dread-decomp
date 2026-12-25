@@ -23,10 +23,9 @@ static inline const CGameBBPropID& ItemId_lf0bf10(UnkPropertyEx<>& item) {
 }
 
 static inline void SetItemAmount_lf0bf10(UnkInventory* inventory, UnkPropertyEx<>& item, f32 amount) {
-    fn_7101142a28(inventory, ItemId_lf0bf10(item), true, true, true, amount, 0.0f);
+    fn_7101142a28(inventory, ItemId_lf0bf10(item), amount, true, true, true, 0.0f);
 }
 
-// NON_MATCHING(minor): the same instructions in another order or with other registers; proved equivalent by tools/equiv_test.py.
 void fn_7100f0bf10(UnkPlayerInfo_lf0bf10* self) {
     UnkActor* player = reinterpret_cast<UnkActor*>(fn_7100dec788(g_unk_7101d47310));
     if (!player)

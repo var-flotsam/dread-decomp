@@ -141,7 +141,7 @@ s32 fn_7101093740(lua_State* L) {
         if (qid.id.data == &g_string_pool->empty)
             fn_7100ae9a10(&qid, ItemSource(item), base::global::CStrId::Empty());
         f32 amount = has ? 0.0f : 1.0f;
-        fn_7101142a28(inventory, qid, true, true, true, amount, 0.0f);
+        fn_7101142a28(inventory, qid, amount, true, true, true, 0.0f);
     }
     return 0;
 }
