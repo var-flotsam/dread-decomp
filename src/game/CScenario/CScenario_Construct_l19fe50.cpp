@@ -180,7 +180,7 @@ void fn_710119fe50(UnkScenarioScript_ovb0032* scenario, const char* level, const
     fn_71007ed25c(reinterpret_cast<UnkSlotArray<UnkTag_71007ed25c>*>(&self->field_0x828), 0x800);
     self->field_0x850 = nullptr;
     fn_7100e147cc(self->field_0x858);
-    self->field_0x888.vtable = reinterpret_cast<void**>(g_unk_7101a1b030 + 2);
+    self->field_0x888.vtable = &g_unk_7101a1b030[2];
     self->field_0x888.field_0x8 = 0;
     self->field_0x888.field_0x10 = 0;
     self->field_0x888.field_0x18 = 0;

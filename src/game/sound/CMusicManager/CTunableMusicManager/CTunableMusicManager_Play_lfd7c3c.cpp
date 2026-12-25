@@ -90,6 +90,16 @@ struct UnkMusicMgr_lfd7c3c {
 };
 static_assert(__builtin_offsetof(UnkMusicMgr_lfd7c3c, track_count) == 0x250, "UnkMusicMgr_lfd7c3c layout");
 
+struct UnkSoundTunable_lfd7c3c {
+    u8 pad_0x0[0x3c];
+    f32 field_0x3c;
+};
+
+struct UnkSoundManager_lfd7c3c {
+    u8 pad_0x0[0x8];
+    u8 ramps[1];  // 0x8: the ramp table
+};
+
 // What the walks of a track's list end at (fn_7100fd8720 indexes the track again for it too).
 static inline UnkMusicRequest_lfd7c3c* End(const UnkNodeList_b0019&) { return nullptr; }
 
@@ -140,9 +150,9 @@ void fn_7100fd7c3c(UnkMgr_0xf18* manager, u32 index, UnkRequest_7100fd16ec* requ
         }
         fn_7100fd613c(reinterpret_cast<UnkMusicSlots_b0019*>(self), index, immediate);
     } else {
-        UnkSoundMgr* sound = g_unk_7101d4d820;
-        f32 volume = *reinterpret_cast<f32*>(reinterpret_cast<char*>(&g_tunable_sound_system_atk) + 0x3c);
-        fn_71000fbe1c(reinterpret_cast<UnkRampTable*>(reinterpret_cast<char*>(sound) + 8), 5, volume,
+        auto* sound = reinterpret_cast<UnkSoundManager_lfd7c3c*>(g_unk_7101d4d820);
+        const f32 volume = reinterpret_cast<const UnkSoundTunable_lfd7c3c&>(g_tunable_sound_system_atk).field_0x3c;
+        fn_71000fbe1c(reinterpret_cast<UnkRampTable*>(sound->ramps), 5, volume,
                       time >= 0.0f ? time : 1.0f);
     }
 }
