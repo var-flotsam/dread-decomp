@@ -26,7 +26,10 @@
 #include "game/UnkTU2689.h"
 #include "game/UnkTU55.h"
 #include "game/logic/collision/COBoxShape2D.h"
+#include "reflected/CCharClassAIComponent.h"
+#include "reflected/ENavigablePathType.h"
 #include "types.h"
+#include "game/GetPathSegmentEntryOrFallback.h"
 
 using base::math::CVector2D;
 using base::math::CVector3D;
@@ -36,7 +39,6 @@ struct UnkMtx44;
 struct UnkShape;
 struct UnkCollisionContainer_l864e34;
 struct UnkFunction_l115fe8;
-u8 fn_710035e53c(char* p0);
 void fn_7101115fe8(UnkFunction_l115fe8* self, UnkFunction_l115fe8* other);
 bool fn_7100864e34(UnkCollisionContainer_l864e34* self, u32 mask, UnkShape* shape, const UnkMtx44* xf, void* filter,
                    u32 flags);
@@ -80,14 +82,14 @@ struct UnkReachPath_l106af8 {
 };
 static_assert(sizeof(UnkReachPath_l106af8) == 0x48, "UnkReachPath_l106af8 layout");
 
-// The edge visitor of the reach test: a distance, what it is for and the path by value.
+// The edge visitor of the reach test: the class's two cut settings and the path by value.
 struct UnkReachVisitor_l106af8 {
-    u32 mode;
-    f32 distance;
+    f32 max_segment_dot;
+    f32 cut_distance;
     UnkReachPath_l106af8 path;
 
-    UnkReachVisitor_l106af8(u32 mode_, f32 distance_, const UnkReachPath_l106af8& path_)
-        : mode(mode_), distance(distance_), path(path_) {}
+    UnkReachVisitor_l106af8(f32 max_segment_dot_, f32 cut_distance_, const UnkReachPath_l106af8& path_)
+        : max_segment_dot(max_segment_dot_), cut_distance(cut_distance_), path(path_) {}
 };
 
 extern char g_unk_7101cb2648[] __attribute__((visibility("hidden")));
@@ -175,24 +177,6 @@ struct UnkReachMovement_l106af8 {
     }
 };
 
-// The attack's settings.
-struct UnkReachAttack_l106af8 {
-    u8 pad_0x0[0xec];
-    s32 mode;  // 0xec
-    u8 pad_0xf0[0xb0];
-    f32 extra_height;  // 0x1a0
-    f32 box_width;     // 0x1a4, negative: twice the target's half size
-    f32 box_height;    // 0x1a8, the same
-    bool use_circle;   // 0x1ac
-    f32 radius;        // 0x1b0, negative: the target's half size
-    bool check_other;  // 0x1b4
-    bool any_side;     // 0x1b5
-    u32 visit_mode;    // 0x1b8
-    f32 visit_distance;  // 0x1bc
-    u32 path_flags;      // 0x1c0
-};
-static_assert(__builtin_offsetof(UnkReachAttack_l106af8, path_flags) == 0x1c0, "UnkReachAttack_l106af8 layout");
-
 // The owner, with its size past the actor's shared members.
 struct UnkReachOwner_l106af8 : UnkActor {
     f32 size;  // 0x380
@@ -220,9 +204,9 @@ struct UnkReachAI_l106af8 {
     u8 pad_0x38[0x30];
     UnkReachPath_l106af8 path;  // 0x68
     u8 pad_0xb0[0x1560];
-    UnkReachAttack_l106af8* attack;  // 0x1610
+    CCharClassAIComponent* char_class;  // 0x1610
 };
-static_assert(__builtin_offsetof(UnkReachAI_l106af8, attack) == 0x1610, "UnkReachAI_l106af8 layout");
+static_assert(__builtin_offsetof(UnkReachAI_l106af8, char_class) == 0x1610, "UnkReachAI_l106af8 layout");
 
 // The bounds the player's movement keeps, updated when out of date.
 struct UnkReachBounds_l106af8 {
@@ -323,9 +307,10 @@ struct UnkReachTranslation_l106af8 {
 // The distance from `point` to the path's edges and the edge it is at.
 static inline bool FindOnPath(UnkReachAI_l106af8* self, const CVector2D* point, f32& distance, s32& edge, f32 reach) {
     return fn_71001176e8(reinterpret_cast<UnkShakernautArea_b65a4*>(&self->path), point,
-                         reinterpret_cast<u32*>(&distance), &edge, self->attack->path_flags, reach);
+                         reinterpret_cast<u32*>(&distance), &edge, self->char_class->path_distance_mode, reach);
 }
 
+// NON_MATCHING(minor): the same instructions in another order or with other registers; proved equivalent by tools/equiv_test.py.
 void fn_7101106af8(UnkReachAI_l106af8* self, bool* out_near, bool* out_reached, s32* out_edge, CVector2D* out_pos) {
     s32 edge = -1;
     CVector2D pos;
@@ -368,9 +353,9 @@ void fn_7101106af8(UnkReachAI_l106af8* self, bool* out_near, bool* out_reached, 
                 half_size = (own_size.x > own_size.y ? own_size.x : own_size.y) * 0.5f;
             }
             if (target->field_0x208 && fn_71009e12d0(target->field_0x208))
-                height += self->attack->extra_height;
+                height += self->char_class->hanging_target_extra_path_distance;
 
-            if (self->attack->mode == 1) {
+            if (self->char_class->eNavigablePathType == ENavigablePathType::GROUND) {
                 f32 distance = FLT_MAX;
                 if (FindOnPath(self, AddressOf(UnkReachPoint_l106af8(target_pos)), distance, edge, reach)) {
                     if (distance > height) {
@@ -387,13 +372,14 @@ void fn_7101106af8(UnkReachAI_l106af8* self, bool* out_near, bool* out_reached, 
                         reached = true;
                     }
                 }
-            } else if (self->attack->mode == 2) {
+            } else if (self->char_class->eNavigablePathType == ENavigablePathType::STICKY) {
                 reached = PathTest(&self->path);
                 if (self->path.EdgeCount() != 0) {
                     UnkEdgeVisitor visit;
-                    if (self->attack->visit_distance > 0.0f) {
-                        SetVisitor(visit, UnkReachVisitor_l106af8(self->attack->visit_mode,
-                                                                  self->attack->visit_distance, self->path));
+                    if (self->char_class->fReachableSegmentCutDistance > 0.0f) {
+                        SetVisitor(visit, UnkReachVisitor_l106af8(self->char_class->fReachableMaxSegmentDotToCut,
+                                                                  self->char_class->fReachableSegmentCutDistance,
+                                                                  self->path));
                     }
                     f32 t = 0.0f;
                     Copy(pos, UnkReachPoint_l106af8(Position(self->owner)));
@@ -402,32 +388,34 @@ void fn_7101106af8(UnkReachAI_l106af8* self, bool* out_near, bool* out_reached, 
                                   AddressOf(UnkReachPoint_l106af8(target_pos)), &edge, &t, &pos, &distance, false,
                                   UnkPointFilter(), visit);
                     bool touching = false;
-                    if (self->owner->field_0x2a0 && target->field_0x2a0) {
-                        UnkCollisionContainer* container = target->field_0x2a0;
+                    UnkCollisionContainer* own_container = self->owner->field_0x2a0;
+                    UnkCollisionContainer* container = target->field_0x2a0;
+                    if (own_container && container) {
                         UnkSegment2D segment = self->path.Edge(edge);
                         UnkVec2Result normal = fn_7100125e78(&segment);
                         const CVector2D& ahead = AsVector(normal);
-                        if (self->attack->use_circle) {
+                        if (self->char_class->bReachableUseRadius) {
                             f32 radius = half_size;
-                            if (self->attack->radius >= 0.0f)
-                                radius = self->attack->radius;
+                            if (self->char_class->fTargetReachableRadius >= 0.0f)
+                                radius = self->char_class->fTargetReachableRadius;
                             UnkReachPoint_l106af8 at(target_pos);
                             if (target->field_0x200) {
                                 if (UnkReachBounds_l106af8* bounds =
                                         static_cast<UnkReachBounds_l106af8*>(fn_71010d7aac(target->field_0x200)))
                                     static_cast<CVector2D&>(at) = bounds->Center();
                             }
-                            if (self->attack->any_side || Dot(at - pos, ahead) > -0.001f) {
+                            if (self->char_class->bTargetReachableRadiusIgnoreSegmentNormal ||
+                                Dot(at - pos, ahead) > -0.001f) {
                                 CVector2D center = pos + self->owner->size * ahead * 0.5f;
                                 touching = !(LengthSq(at - center) > radius * radius);
                             }
                         } else {
                             f32 whole = half_size * 2.0f;
                             CVector2D size = {whole, whole};
-                            if (self->attack->box_width >= 0.0f)
-                                size.x = self->attack->box_width;
-                            if (self->attack->box_height >= 0.0f)
-                                size.y = self->attack->box_height;
+                            if (self->char_class->fTargetReachableWidth >= 0.0f)
+                                size.x = self->char_class->fTargetReachableWidth;
+                            if (self->char_class->fTargetReachableHeight >= 0.0f)
+                                size.y = self->char_class->fTargetReachableHeight;
                             CVector2D center = pos + ahead * size.y * 0.5f;
                             UnkVec2Result up = fn_7100125e78(&segment);
                             f32 angle = AngleFrom(up, CVector2D{0.0f, 1.0f});
@@ -459,7 +447,7 @@ void fn_7101106af8(UnkReachAI_l106af8* self, bool* out_near, bool* out_reached, 
         near = false;
         reached = false;
     }
-    *out_near = near || (self->attack->check_other && self->vtable->other_reach(self));
+    *out_near = near || (self->char_class->bCheckWeaponReachable && self->vtable->other_reach(self));
     *out_reached = reached;
     *out_edge = edge;
     Copy(*out_pos, pos);

@@ -6,6 +6,7 @@
 #include <new>
 
 #include "base/global/CRntVector.h"
+#include "base/global/CStrId.h"
 #include "base/math/CVectorOps.h"
 #include "base/math/Matrix44.h"
 #include "base/math/Vector3.h"
@@ -33,9 +34,8 @@
 #include "game_s2/WeakHandle.h"
 #include "types.h"
 
-
 extern void* g_unk_7101a22d68[];
-extern __attribute__((visibility("hidden"))) u64 g_unk_71726af4b8;
+extern __attribute__((visibility("hidden"))) base::global::CStrId g_unk_71726af4b8;
 
 struct UnkRefl_fn_710030d850;
 template <>
@@ -113,7 +113,7 @@ struct UnkHitTarget_l30d464 {
     u8 pad_0x8[0x8];
     UnkHitComponent_l30d464* component;  // 0x10
     u8 pad_0x18[0x8];
-    u64 field_0x20;
+    base::global::CStrId field_0x20;
     u8 pad_0x28[0x18];
     f32 field_0x40;
     u8 pad_0x44[0x4];
@@ -135,7 +135,13 @@ static inline f32 ClampCosine(f32 v, f32 lo, f32 hi) {
     return !(v < lo) ? v : lo;
 }
 
-bool fn_710030d464(void* self, UnkShape* shape, const base::math::Vector3* from, const base::math::Vector3* dir, f32* distance) {
+static inline bool IsNearer_l30d464(u32 flags, f32 along, f32 distance) {
+    return (flags & 0x10) && along < distance;
+}
+
+// Shortens `*distance` to what the level or an object puts in the shape's way along the direction.
+bool fn_710030d464(void* self, UnkShape* shape, const base::math::Vector3* from, const base::math::Vector3* dir,
+                   f32* distance) {
     UnkGameManagerSub_0x608* sub = g_unk_7101d47310->field_0x608;
     UnkTree* tree = sub ? static_cast<UnkTree*>(sub->field_0x820) : nullptr;
     base::math::Vector3 back = -*dir;
@@ -154,8 +160,7 @@ bool fn_710030d464(void* self, UnkShape* shape, const base::math::Vector3* from,
     if (!(query.hit.flags & 0x20))
         return false;
     f32 along = length * cosine;
-    const bool nearer = (query.hit.flags & 0x10) && along < *distance;
-    if (nearer) {
+    if (IsNearer_l30d464(query.hit.flags, along, *distance)) {
         UnkHitHandle_l30d464* handle = static_cast<UnkHitHandle_l30d464*>(query.hit.object.ptr);
         UnkHitTarget_l30d464* target = handle ? handle->target : nullptr;
         if (target && target->component) {
@@ -175,11 +180,10 @@ bool fn_710030d464(void* self, UnkShape* shape, const base::math::Vector3* from,
             }
         }
         *distance = along;
+        return true;
     }
-    return nearer;
+    return false;
 }
-
-
 
 using base::math::Matrix44;
 using base::math::Vector3;
@@ -365,6 +369,7 @@ static inline f32 DistanceAlong(const Vector3& dir, const Vector3& delta) {
     return Length(delta) * cosf(angle);
 }
 
+// The same for the actors' collision.
 bool fn_710030d92c(UnkCastAura_l30d92c* self, UnkCastShape_l30d92c* shape, const Vector3* from, const Vector3* dir,
                    f32* distance) {
     UnkCastLife_l30d92c* own_life = self->link->actor->life;
@@ -392,9 +397,9 @@ bool fn_710030d92c(UnkCastAura_l30d92c* self, UnkCastShape_l30d92c* shape, const
                               reinterpret_cast<UnkShape*>(shape), reinterpret_cast<const UnkMtx44*>(&shape->transform),
                               &query, 0)) {
                 f32 along = DistanceAlong(*dir, query.hit.point - *from);
-                const bool touching = IsNearZero(along);
-                const f32 nearest = *distance;
-                if (!touching && along < nearest) {
+                const bool apart = !IsNearZero(along);
+                const bool nearer = along < *distance;
+                if (nearer & apart) {
                     *distance = along;
                     found = true;
                 }
@@ -403,8 +408,6 @@ bool fn_710030d92c(UnkCastAura_l30d92c* self, UnkCastShape_l30d92c* shape, const
     }
     return found;
 }
-
-
 
 using base::math::CVector2D;
 using base::math::CVector3D;
@@ -535,8 +538,9 @@ static inline f32 ActorMargin(const UnkClipAura_l3104e8* self, u32 side, bool on
     return 0.0f;
 }
 
+// NON_MATCHING(minor): the same instructions in another order or with other registers; proved equivalent by tools/equiv_test.py.
 void fn_71003104e8(UnkSelf_710030c0c0* aura, void* capsule_shape, u32 side, void* a3, void* length_out,
-                   UnkGhostAuraTrail_l310164& trail, u32* fraction_out) {
+                   base::global::CRntVector<UnkGhostAuraTrailPoint_l310164>& trail, u32* fraction_out) {
     auto* self = reinterpret_cast<UnkClipAura_l3104e8*>(aura);
     f32* length = static_cast<f32*>(length_out);
     f32* fraction = reinterpret_cast<f32*>(fraction_out);

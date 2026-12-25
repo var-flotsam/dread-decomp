@@ -2,7 +2,7 @@
 // the hit's source, and by the answer passes it to the source's damage receiver, stops the ability and throws the
 // owner back, or sets the hit's field_0x1c.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
-#include "../../../src/game_s2/UnkSpitSend.h"
+#include "../../game_s2/UnkSpitSend.h"
 #include "base/global/CStrId.h"
 #include "base/math/CVector.h"
 #include "base/math/Matrix44.h"
@@ -260,6 +260,7 @@ static inline UnkMovementVec_71010d08d4 Scaled(f32 x, f32 y, f32 z, f32 speed) {
     return {x * speed, y * speed, z * speed};
 }
 
+// CLEANUP(steering): goto: keeps the sent action's two arguments in stack slots of their own
 s32 fn_710032d684(UnkHitAbility_l136bb4* ability, UnkHitInfo_l136bb4* hit_info) {
     UnkShinespark_l32d684* self = reinterpret_cast<UnkShinespark_l32d684*>(ability);
     UnkDamageData_l32d684* hit = reinterpret_cast<UnkDamageData_l32d684*>(hit_info);
@@ -331,10 +332,10 @@ s32 fn_710032d684(UnkHitAbility_l136bb4* ability, UnkHitInfo_l136bb4* hit_info) 
         actor->field_0x1c8->vtable->vf_0x1e0(actor->field_0x1c8, hit);
         result = receiver->vtable->vf_0x188(receiver, &request);
 
-        // The jump skips these, so they keep slots of their own.
         u64 action;
         UnkStruct_7101176ea8* animation;
         if (!actor->field_0x210)
+            // The jump leaves the scope of `mode` and `mask` open, so they keep slots of their own.
             goto own_movement;
         animation = actor->animation;
         action = GameManagerIdTable().field_0x1d78.data->Key();

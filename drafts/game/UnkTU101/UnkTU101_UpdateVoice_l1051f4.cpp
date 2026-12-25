@@ -26,6 +26,11 @@ f32 fn_7100105074(UnkSoundVoice_b56* voice, const f32* listener);
 // Two values this near count as equal: a fade between them is over.
 static constexpr f32 kNear = 0.00001f;
 
+template <typename T>
+static inline bool IsNear(T to, T value) {
+    return (f32(value) - kNear <= f32(to)) & (f32(value) + kNear >= f32(to));
+}
+
 static inline f32 AtMostOne(f32 v) {
     return v >= 1.0f ? 1.0f : v;
 }
@@ -38,6 +43,8 @@ struct UnkFade_l1051f4 {
     T to;          // 0x8
     f32 duration;  // 0xc
     f32 elapsed;   // 0x10
+
+    bool IsDone() const { return IsNear(to, value); }
 
     void Start(T target, f32 time) {
         duration = time;
@@ -206,19 +213,19 @@ void fn_71001051f4(UnkSoundVoice2_b56* voice, void* listener, f32 dt) {
             self->Play();
     }
 
-    if (!(self->pitch.value - kNear <= self->pitch.to && self->pitch.value + kNear >= self->pitch.to)) {
+    if (!self->pitch.IsDone()) {
         f32 pitch = self->pitch.Update(dt);
         self->current_pitch = pitch;
         if (!self->finished && self->owner)
             fn_71000ffbb0(self->owner, self->Ref(), pitch);
     }
-    if (!(self->pan.value - kNear <= self->pan.to && self->pan.value + kNear >= self->pan.to)) {
+    if (!self->pan.IsDone()) {
         f32 pan = self->pan.Update(dt);
         self->current_pan = pan;
         if (!self->finished && self->owner)
             fn_71000ffc24(self->owner, self->Ref(), pan);
     }
-    if (!(f32(self->filter.value) - kNear <= f32(self->filter.to) && f32(self->filter.value) + kNear >= f32(self->filter.to))) {
+    if (!self->filter.IsDone()) {
         s32 filter = self->filter.Update(dt);
         self->current_filter = filter;
         if (!self->finished && self->owner)
@@ -226,7 +233,7 @@ void fn_71001051f4(UnkSoundVoice2_b56* voice, void* listener, f32 dt) {
     }
 
     bool level_changed = false;
-    if (self->fade.value - kNear <= self->fade.to && self->fade.value + kNear >= self->fade.to) {
+    if (self->fade.IsDone()) {
         if (self->positional) {
             self->level.Retarget(self->LevelAt(ear), 0.06f);
             if (!self->finished && self->owner)
@@ -239,12 +246,12 @@ void fn_71001051f4(UnkSoundVoice2_b56* voice, void* listener, f32 dt) {
         self->level.Retarget(self->LevelAt(ear), 0.06f);
         level_changed = true;
     }
-    if (!(self->occlusion.value - kNear <= self->occlusion.to && self->occlusion.value + kNear >= self->occlusion.to)) {
+    if (!self->occlusion.IsDone()) {
         self->occlusion.Update(dt);
         self->level.Retarget(self->volume * fn_7100105074(self->Voice(), ear) * self->occlusion.value, 0.06f);
         level_changed = true;
     }
-    if (level_changed || !(self->level.value - kNear <= self->level.to && self->level.value + kNear >= self->level.to)) {
+    if (level_changed || !self->level.IsDone()) {
         f32 level = self->level.Update(dt);
         self->current_level = level;
         if (!self->finished && self->owner)
@@ -256,7 +263,7 @@ void fn_71001051f4(UnkSoundVoice2_b56* voice, void* listener, f32 dt) {
     if (self->listener && !self->listener->IsOwnerEnabled())
         self->Stop(0.2f, 0.0f);
     if (!self->playing && self->paused && !self->finished && self->owner && self->field_0x120 &&
-        self->fade.value - kNear <= self->fade.to && self->fade.value + kNear >= self->fade.to) {
+        self->fade.IsDone()) {
         fn_71000ff8c4(self->owner, self->Ref2(), self->stop_time);
         self->finished = true;
         self->DropListener();

@@ -148,23 +148,37 @@ struct UnkSupplies_ldca630 {
 
 
 struct UnkScreenSettings_ldca630 {
-    s32 runs = 0;
-    f32 total_time = 0.0f;
-    bool single = false;
-    bool failed = false;
-    f32 penalty = 0.0f;
-    s32 level_count = 12;
+    s32 runs;
+    f32 total_time;
+    bool single;
+    bool failed;
+    f32 penalty;
+    s32 level_count;
     UnkRushResult_ldca630 result;
-    s32 level = 0;
-    f32 previous_time = 0.0f;
-    bool first = false;
-    f32 best_time = -1.0f;
-    bool survival = false;
+    s32 level;
+    f32 previous_time;
+    bool first;
+    f32 best_time;
+    bool survival;
     UnkSupplies_ldca630 previous;
     UnkSupplies_ldca630 current;
-    f32 bonus[3] = {-1.0f, -1.0f, -1.0f};
+    f32 bonus[3];
 
     UnkScreenSettings_ldca630() {
+        single = false;
+        failed = false;
+        penalty = 0.0f;
+        level_count = 12;
+        runs = 0;
+        total_time = 0.0f;
+        level = 0;
+        previous_time = 0.0f;
+        first = false;
+        best_time = -1.0f;
+        survival = false;
+        bonus[0] = -1.0f;
+        bonus[1] = -1.0f;
+        bonus[2] = -1.0f;
         previous.Clear();
         current.Clear();
     }

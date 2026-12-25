@@ -69,7 +69,7 @@ address,size,name,name_source,subsystem,status
 0x7101106aec,4,fn_7101106aec,unknown,unknown,O
 0x7101106af0,4,fn_7101106af0,unknown,unknown,O
 0x7101106af4,4,fn_7101106af4,unknown,game/ai?,O
-0x7101106af8,2496,fn_7101106af8,unknown,unknown,U
+0x7101106af8,2496,fn_7101106af8,unknown,unknown,m
 0x71011074b8,8,fn_71011074b8,unknown,game/ai?,O
 0x71011074c0,1176,fn_71011074c0,unknown,unknown,O
 0x7101107958,1124,fn_7101107958,unknown,unknown,O

@@ -5284,7 +5284,7 @@ address,size,name,name_source,subsystem,status
 0x7100dd1358,156,fn_7100dd1358,unknown,unknown,O
 0x7100dd13f4,168,fn_7100dd13f4,unknown,game/components?,O
 0x7100dd14a0,2452,InitBossRushManagerStatics,inferred,unknown,O
-0x7100dd1e34,2156,fn_7100dd1e34,unknown,unknown,U
+0x7100dd1e34,2156,fn_7100dd1e34,unknown,unknown,m
 0x7100dd26a0,332,fn_7100dd26a0,unknown,unknown,O
 0x7100dd27ec,1140,fn_7100dd27ec,unknown,engine/reflection?,O
 0x7100dd2c60,44,fn_7100dd2c60,unknown,engine/reflection?,O

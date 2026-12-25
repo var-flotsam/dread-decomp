@@ -4,7 +4,9 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <stdio.h>
 
+#include "base/UnkCountedArray.h"
 #include "base/global/CStrId.h"
+#include "game/UnkTU2545.h"
 #include "types.h"
 
 using base::global::CStrId;
@@ -18,6 +20,7 @@ struct UnkUnit2545IdPair {
 };
 void fn_7100dd26a0(UnkUnit2545IdPair* self);
 
+struct UnkBossResultMachine;
 struct UnkBossResultScreen;
 struct UnkBossResultState;
 
@@ -33,8 +36,8 @@ struct UnkBossResultScreenVtbl {
     void* slot_0x8;
     void* slot_0x10;
     void* slot_0x18;
-    void (*OnEntered)(UnkBossResultScreen* self, UnkBossResultState* previous, UnkBossResultState* next);  // 0x20
-    void (*OnLeaving)(UnkBossResultScreen* self, UnkBossResultState* current, UnkBossResultState* next);   // 0x28
+    void (*OnEntered)(UnkBossResultMachine* self, UnkBossResultState* previous, UnkBossResultState* next);  // 0x20
+    void (*OnLeaving)(UnkBossResultMachine* self, UnkBossResultState* current, UnkBossResultState* next);   // 0x28
 };
 
 // A callback bound to its object.
@@ -51,7 +54,7 @@ struct UnkBossResultCallback {
 
 struct UnkBossResultState {
     const UnkBossResultStateVtbl* vtable;
-    UnkBossResultScreen* owner;
+    UnkBossResultMachine* owner;
     u32 id;
     u64 field_0x18;
     u64 field_0x20;
@@ -64,11 +67,58 @@ struct UnkBossResultState {
 };
 static_assert(sizeof(UnkBossResultState) == 0x70, "size");
 
-struct UnkBossResultRect {
-    f32 x;
-    f32 y;
-    f32 width;
-    f32 height;
+struct UnkBossResultMachine {
+    const UnkBossResultScreenVtbl* vtable;
+    void* owner;
+    UnkBossResultState* current;
+    UnkBossResultState* previous;
+    base::UnkCountedArray<UnkBossResultState*, 16> registered;  // 0x20
+    u32 pending;
+    bool busy;
+    bool field_0xa9;
+
+    // Registers `state` unless one with its id is registered already.
+    void AddState(UnkBossResultState* state) {
+        UnkBossResultState** end = registered.end();
+        for (UnkBossResultState** it = registered.begin(); it != end; ++it)
+            if ((*it)->id == state->id)
+                return;
+        state->owner = this;
+        *end = state;
+        ++registered.count;
+    }
+
+    void ChangeState(u32 id) {
+        if (current && current->id == id)
+            return;
+        UnkBossResultState* next = base::FindState(registered, id);
+        if (!next)
+            return;
+        if (current) {
+            current->vtable->Leave(current, id);
+            vtable->OnLeaving(this, current, next);
+        }
+        previous = current;
+        current = next;
+        u32 previous_id = previous ? previous->id : 9;
+        next->vtable->Enter(next, previous_id);
+        vtable->OnEntered(this, previous, next);
+    }
+
+    void Request(u32 id) {
+        pending = id;
+        if (!busy) {
+            ChangeState(id);
+            pending = 9;
+        }
+    }
+};
+static_assert(sizeof(UnkBossResultMachine) == 0xb0, "size");
+
+// Two numbers; fn_7100dd7ca8 prints such pairs as "%.0f/%.0f".
+struct UnkBossResultTally {
+    f32 value;
+    f32 total;
 };
 
 struct UnkBossResultRow {
@@ -76,30 +126,34 @@ struct UnkBossResultRow {
     u32 field_0x20;
 };
 
-struct UnkBossResultScreen {
-    const UnkBossResultScreenVtbl* vtable;
-    UnkBossResultScreen* owner;
-    UnkBossResultState* current;
-    UnkBossResultState* previous;
-    u32 count;
-    u8 storage[16 * sizeof(UnkBossResultState*)];  // 0x24
-    u32 pending;
-    bool busy;
-    bool field_0xa9;
-    u8 pad_0xaa[6];
+struct UnkBossResultScreen : UnkBossResultMachine {
     f32 time;  // 0xb0
     f32 field_0xb4;
     u32 field_0xb8;
     u8 field_0xbc;
     u8 field_0xbd;
-    u64 field_0xc0;
-    u64 field_0xc8;
-    u64 field_0xd0;
+    f32 field_0xc0;
+    f32 field_0xc4;
+    f32 field_0xc8;
+    u32 field_0xcc;
+    u32 field_0xd0;
+    f32 field_0xd4;
     bool field_0xd8;
     f32 field_0xdc;
     bool field_0xe0;
-    UnkBossResultRect field_0xe4[3];
+    UnkBossResultTally field_0xe4[6];
     f32 field_0x114[3];
+
+    // Empties one of the three slots and marks its value unset.
+    void ClearSlot(u32 index) {
+        UnkBossResultTally* slot = &field_0xe4[index * 2];
+        slot[1].value = 0.0f;
+        slot[1].total = 0.0f;
+        field_0x114[index] = -1.0f;
+        slot[0].value = 0.0f;
+        slot[0].total = 0.0f;
+    }
+
     u64 field_0x120[15];
     UnkBossResultRow rows[5];  // 0x198
     u32 row_count;
@@ -107,60 +161,6 @@ struct UnkBossResultScreen {
     bool field_0x268;
     bool field_0x269;
     UnkBossResultState states[8];  // 0x270
-
-    // Empties one of the rectangles and marks its value unset.
-    void ClearSlot(u32 index) {
-        UnkBossResultRect& rect = field_0xe4[index];
-        rect.width = 0.0f;
-        rect.height = 0.0f;
-        field_0x114[index] = -1.0f;
-        rect.x = 0.0f;
-        rect.y = 0.0f;
-    }
-
-    UnkBossResultState** items() { return reinterpret_cast<UnkBossResultState**>(storage); }
-
-    UnkBossResultState* Find(u32 id) {
-        UnkBossResultState** begin = items();
-        UnkBossResultState** end = begin + count;
-        for (UnkBossResultState** it = begin; it != end; ++it) {
-            if ((*it)->id == id)
-                return *it;
-        }
-        return nullptr;
-    }
-
-    void AddState(UnkBossResultState* state) {
-        UnkBossResultState** begin = items();
-        UnkBossResultState** end = begin + count;
-        for (UnkBossResultState** it = begin; it != end; ++it) {
-            if ((*it)->id == state->id)
-                return;
-        }
-        state->owner = this;
-        *end = state;
-        count++;
-    }
-
-    void ChangeState(u32 id) {
-        pending = id;
-        if (busy)
-            return;
-        if (!current || current->id != id) {
-            UnkBossResultState* next = Find(id);
-            if (next) {
-                if (current) {
-                    current->vtable->Leave(current, id);
-                    vtable->OnLeaving(this, current, next);
-                }
-                previous = current;
-                current = next;
-                next->vtable->Enter(next, previous ? previous->id : 9);
-                vtable->OnEntered(this, previous, next);
-            }
-        }
-        pending = 9;
-    }
 };
 static_assert(__builtin_offsetof(UnkBossResultScreen, time) == 0xb0, "layout");
 static_assert(__builtin_offsetof(UnkBossResultScreen, field_0xe4) == 0xe4, "layout");
@@ -202,13 +202,13 @@ static inline void InitState(UnkBossResultState* state, u32 id) {
     state->id = id;
     state->field_0x18 = 0;
     state->field_0x20 = 0;
-    state->enter = UnkBossResultCallback();
-    state->leave = UnkBossResultCallback();
-    state->update = UnkBossResultCallback();
-    state->field_0x60 = UnkBossResultCallback();
-    state->vtable = reinterpret_cast<const UnkBossResultStateVtbl*>(g_unk_7101aa9750 + 0x10);
     state->field_0x28 = 2;
     state->field_0x2c = 1;
+    state->vtable = reinterpret_cast<const UnkBossResultStateVtbl*>(g_unk_7101aa9750 + 0x10);
+    state->enter = {nullptr, nullptr};
+    state->leave = {nullptr, nullptr};
+    state->update = {nullptr, nullptr};
+    state->field_0x60 = {nullptr, nullptr};
 }
 
 template <class Enter, class Update, class Leave>
@@ -220,12 +220,13 @@ static inline void AddState(UnkBossResultScreen* self, UnkBossResultState* state
     state->leave.Bind(self, leave);
 }
 
+// NON_MATCHING(minor): the same instructions in another order or with other registers; proved equivalent by tools/equiv_test.py.
 void fn_7100dd1e34(UnkBossResultScreen* self) {
     self->vtable = reinterpret_cast<const UnkBossResultScreenVtbl*>(g_unk_7101aa9800 + 0x10);
     self->owner = nullptr;
     self->current = nullptr;
     self->previous = nullptr;
-    self->count = 0;
+    self->registered.count = 0;
     self->pending = 9;
     self->busy = false;
     self->field_0xa9 = false;
@@ -234,11 +235,14 @@ void fn_7100dd1e34(UnkBossResultScreen* self) {
     self->field_0xb8 = 0;
     self->field_0xbc = 0;
     self->field_0xbd = 0;
-    self->field_0xc0 = 0;
-    self->field_0xc8 = 0;
+    self->field_0xc0 = 0.0f;
+    self->field_0xc8 = 0.0f;
     self->field_0xd0 = 0;
     self->field_0xd8 = false;
     self->field_0xdc = -1.0f;
+    self->field_0xc4 = 0.0f;
+    self->field_0xcc = 0;
+    self->field_0xd4 = 0.0f;
     self->field_0xe0 = false;
     self->ClearSlot(0);
     self->ClearSlot(1);
@@ -269,7 +273,7 @@ void fn_7100dd1e34(UnkBossResultScreen* self) {
     AddState(self, &self->states[4], fn_7100dd8ec8, fn_7100dd8ecc, fn_7100dd8ed0);
     AddState(self, &self->states[5], fn_7100dd8ed4, fn_7100dd8ed8, fn_7100dd8edc);
     AddState(self, &self->states[7], fn_7100dd8f18, fn_7100dd8f4c, fn_7100dd8f50);
-    self->ChangeState(1);
+    self->Request(1);
 
     for (s32 i = 0; i < 5; i++) {
         UnkBossResultRow& row = self->rows[i];

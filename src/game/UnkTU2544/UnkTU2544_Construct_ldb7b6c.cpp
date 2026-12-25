@@ -6,15 +6,14 @@
 #include "game/CAbilityGhostAura.h"
 #include "base/UnkCountedArray.h"
 #include "game/UnkTU2544.h"
+#include "game/UnkTU2545.h"
 #include "game/UnkSurvivalArray_b42a3.h"
 #include "types.h"
 
 struct UnkRush_b0195;
-struct UnkRushSub_b0195;
 struct UnkRushLevel_db8700;
 
 void fn_7100db8700(UnkRushLevel_db8700* self);
-void fn_7100dd1e34(UnkRushSub_b0195* sub);
 void fn_7100dd11a0();
 void fn_7100dd11a4();
 void fn_7100dd11a8();
@@ -298,7 +297,7 @@ void fn_7100db7b6c(UnkRushSurvival_ldb7b6c* self) {
     self->states[2].Init(3);
     self->timer = 0;
     self->flag_0xdf4 = false;
-    fn_7100dd1e34(reinterpret_cast<UnkRushSub_b0195*>(self->sub));
+    fn_7100dd1e34(reinterpret_cast<UnkBossResultScreen*>(self->sub));
     self->field_0x13e8 = 0;
     self->field_0x13ec = -1.0f;
 

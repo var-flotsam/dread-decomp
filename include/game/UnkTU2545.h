@@ -5,8 +5,10 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 
+struct UnkBossResultScreen;
 struct UnkRushSub_b0195;
 struct UnkPanel_b0277;
 void fn_7100dd60fc(UnkPanel_b0277* self);
+void fn_7100dd1e34(UnkBossResultScreen* self);
 void fn_7100dd27ec(UnkRushSub_b0195* sub);
 void fn_7100dd5ec0(UnkRushSub_b0195* sub);

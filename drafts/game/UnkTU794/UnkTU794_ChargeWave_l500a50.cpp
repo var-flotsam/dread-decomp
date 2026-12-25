@@ -198,8 +198,8 @@ struct UnkContact_l500a50 {
 struct UnkStep_l500a50 {
     f32 x, y;
 
-    explicit UnkStep_l500a50(const CVector3D& v) {
-        fn_710007b430(reinterpret_cast<CVector2D*>(this), &v);
+    explicit UnkStep_l500a50(const Vector3& v) {
+        fn_710007b430(reinterpret_cast<CVector2D*>(this), reinterpret_cast<const CVector3D*>(&v));
     }
     UnkStep_l500a50(const UnkStep_l500a50& other) : x(other.x), y(other.y) {}
 };
@@ -230,20 +230,6 @@ static inline UnkColliderResult Sweep(UnkShapeTester_A5_b68* tester, UnkLavaDrop
                                       UnkStep_l500a50 step, UnkContact_l500a50* contact) {
     return fn_7100d541c0(tester, reinterpret_cast<UnkShape*>(&shape), shape.body,
                          reinterpret_cast<UnkShape*>(&polygons), &transform, &step, contact, false);
-}
-
-// Moves a point to the EMMI's eye where its model has one (as EyePosition).
-static inline void MoveToEye(const UnkActor* actor, Vector3& point) {
-    base::math::Matrix44 node = {};
-    node.m[15] = 1.0f;
-    node.m[10] = 1.0f;
-    node.m[5] = 1.0f;
-    node.m[0] = 1.0f;
-    if (fn_71011735e8(static_cast<UnkEntity*>(actor->field_0x228), &g_unk_7101649d20, &node, 0)) {
-        const Vector3 place(node.m[3], node.m[7], node.m[11]);
-        const Vector3 ahead(node.m[0] * 50.0f, node.m[4] * 50.0f, node.m[8] * 50.0f);
-        point = Vector3(place.x + ahead.x, place.y + ahead.y, place.z + ahead.z);
-    }
 }
 
 // The charge sound rises with the charge; it is started where it does not play yet.
@@ -333,11 +319,9 @@ void fn_7100500a50(UnkUnit794_A3_b70* unit, f32 dt) {
             continue;
         UnkContact_l500a50 contact;
         const Vector3 target(self->target);
-        const UnkActor* actor = self->actor;
-        Vector3 eye(actor->field_0x44, actor->field_0x54, actor->field_0x64);
-        MoveToEye(actor, eye);
+        Vector3 eye = EyePosition(self->actor);
         eye.z = 0.0f;
-        const UnkStep_l500a50 step(CVector3D{target.x - eye.x, target.y - eye.y, target.z - eye.z});
+        const UnkStep_l500a50 step(Vector3(target.x - eye.x, target.y - eye.y, target.z - eye.z));
         UnkLavaDropsShape_A2_b71 wave(&eye, 70.0f);
         UnkPolygonCollection_l500a50 water;
         UnkPoolShape_l500a50* shape = pool->collider->shape;

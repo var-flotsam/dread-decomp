@@ -1,2 +1,0 @@
-address,size,file,difference,similarity,differing_instructions,from,note
-0x7101106af8,2496,drafts/game/UnkTU2702/UnkTU2702_InReach_l106af8.cpp,control flow,68.8,192,lanec7,one block (touching=false gets its own block; original sets it before the two container tests) and 5 fp regist

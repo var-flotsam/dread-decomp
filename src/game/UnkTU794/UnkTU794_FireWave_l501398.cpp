@@ -44,9 +44,7 @@ using base::reflection::ReflectedObject;
 const base::reflection::CType* fn_7100501ea8();
 f32 fn_71009eae0c(char* p0);
 
-struct UnkRefl_fn_7100501bd4;
-template <>
-base::reflection::ReflectedObject* base::reflection::refl_FindTyped<UnkRefl_fn_7100501bd4>(void*);
+base::reflection::ReflectedObject* fn_7100501bd4(void* entity);  // its "MOVEMENT" component
 
 // The wave actor's definition, its collider's name and the four shot sounds.
 __attribute__((visibility("hidden"))) extern CStrId g_unk_71726dda80;
@@ -83,25 +81,24 @@ struct UnkHitRef_l501398 {
 
 struct UnkHitVec_l501398 {
     f32 x, y, z;
-};
 
-// Where and how a hit is.
-struct UnkHitPlace_l501398 {
-    UnkHitVec_l501398 point;
-    UnkHitVec_l501398 field_0xc;
-    UnkHitVec_l501398 normal;
-    u32 field_0x24;
-    u32 flags;
-    u32 field_0x2c;
+    UnkHitVec_l501398(f32 x_, f32 y_, f32 z_) : x(x_), y(y_), z(z_) {}
 };
 
 struct UnkHit_l501398 {
     UnkHitRef_l501398 object;
     UnkHitRef_l501398 field_0x8;
     s32 id;
-    UnkHitPlace_l501398 place;  // 0x14
+    UnkHitVec_l501398 point;  // 0x14
+    UnkHitVec_l501398 field_0x20;
+    UnkHitVec_l501398 normal;  // 0x2c
+    f32 fraction;              // 0x38
+    u32 flags;
+    u32 field_0x40;
 
-    UnkHit_l501398() : id(-1), place{} {}
+    UnkHit_l501398()
+        : id(-1), point(0.0f, 0.0f, 0.0f), field_0x20(0.0f, 0.0f, 0.0f), normal(0.0f, 0.0f, 0.0f), fraction(0.0f),
+          flags(0), field_0x40(0) {}
 };
 static_assert(sizeof(UnkHit_l501398) == 0x48, "UnkHit_l501398 layout");
 
@@ -114,7 +111,7 @@ struct UnkHitQuery_l501398 {
     CVector3D origin;
     u64 field_0x68;
 
-    explicit UnkHitQuery_l501398(const CVector3D& o) {
+    explicit UnkHitQuery_l501398(const Vector3& o) {
         vtable = g_unk_7101a20fa8 + 2;
         found = false;
         origin.x = o.x;
@@ -172,6 +169,10 @@ static inline const UnkWaveTunables& Tunables() {
     return reinterpret_cast<const UnkWaveTunables&>(g_tunable_emmy_ai_component);
 }
 
+static inline Vector3 Position(const UnkActor* actor) {
+    return Vector3(actor->field_0x44, actor->field_0x54, actor->field_0x64);
+}
+
 static inline void SetRotation(UnkActor* actor, const Vector3* rotation, bool flag) {
     reinterpret_cast<void (*)(UnkActor*, const Vector3*, bool)>(actor->vtable[0xd8 / 8])(actor, rotation, flag);
 }
@@ -207,14 +208,15 @@ static inline f32 SpeedScale(UnkActor* target) {
         return 1.0f;
     const UnkWaveTunables& tunables = Tunables();
     const f32 speed = fn_71009eae0c(static_cast<char*>(target->field_0x208));
-    const f32 slow = tunables.field_0xb8;
     const f32 fast = tunables.field_0xbc;
+    const f32 slow = tunables.field_0xb8;
     const f32 clamped = !(speed <= slow) ? (speed >= fast ? fast : speed) : slow;
     const f32 share = (clamped - slow) / (fast - slow);
     const f32 most = tunables.field_0xc0 / tunables.field_0xa8;
-    return 1.0f + (most - 1.0f) * share;
+    return share * (most - 1.0f) + 1.0f;
 }
 
+// NON_MATCHING(minor): the same instructions in another order or with other registers; proved equivalent by tools/equiv_test.py.
 void fn_7100501398(UnkWaveShooter* self) {
     UnkActorDefFactory* factory = g_unk_71726a0220;
     UnkPowerUpLifeType_b52 type;
@@ -272,7 +274,7 @@ void fn_7100501398(UnkWaveShooter* self) {
     SetRotation(wave, &rotation, true);
 
     auto* movement = reinterpret_cast<UnkWaveMovement_l501398*>(
-        base::reflection::refl_FindTyped<UnkRefl_fn_7100501bd4>(wave));
+        fn_7100501bd4(wave));
     if (!movement || !movement->char_class ||
         !fn_710009d50c(movement->char_class->refl_GetDynamicClass(), fn_7100501ea8()))
         return;
@@ -296,13 +298,11 @@ void fn_7100501398(UnkWaveShooter* self) {
     auto* collider = reinterpret_cast<UnkWaveCollider_l501398*>(fn_71008640a4(container, &g_unk_71726dda88));
     if (!body || !collider)
         return;
-    UnkActor* prey = fn_7100d7c990(self->actor);
-    UnkHitQuery_l501398 query(CVector3D{prey->field_0x44, prey->field_0x54, prey->field_0x64});
+    UnkHitQuery_l501398 query(Position(fn_7100d7c990(self->actor)));
     fn_7100d57ca0(static_cast<UnkLavaDropsShape_A2_b71*>(collider->field_0x158), collider->vf_0x70(), body, &query, 0);
     if (query.found) {
         UnkActor* to = fn_7100d7c990(self->actor);
-        UnkActor* at = fn_7100d7c990(self->actor);
-        const Vector3 position(at->field_0x44, at->field_0x54, at->field_0x64);
+        const Vector3 position = Position(fn_7100d7c990(self->actor));
         const UnkHitExtra_l501398 extra;
         movement->vf_0x330(to, &position, &extra, &query.hit, collider);
     }
