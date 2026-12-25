@@ -4,6 +4,7 @@
 #include <new>
 
 #include "game/UnkMask.h"
+#include "game/UnkNodeList_b0019.h"
 #include "game/UnkTU23.h"
 #include "game/UnkTU99.h"
 #include "game/sound/CMusicManager.h"
@@ -89,6 +90,11 @@ struct UnkMusicMgr_lfd7c3c {
 };
 static_assert(__builtin_offsetof(UnkMusicMgr_lfd7c3c, track_count) == 0x250, "UnkMusicMgr_lfd7c3c layout");
 
+// What the walks of a track's list end at (fn_7100fd8720 indexes the track again for it too).
+static inline UnkMusicRequest_lfd7c3c* End(const UnkNodeList_b0019&) { return nullptr; }
+
+static inline UnkNodeList_b0019& List(UnkMusicSlot_0x38& slot) { return reinterpret_cast<UnkNodeList_b0019&>(slot); }
+
 static inline bool SamePath(const UnkPathRecord_b0019& a, const UnkPathRecord_b0019& b) {
     return a.id.data == b.id.data;
 }
@@ -104,43 +110,38 @@ void fn_7100fd7c3c(UnkMgr_0xf18* manager, u32 index, UnkRequest_7100fd16ec* requ
 
     UnkMusicEntry_lfd7c3c& entry = self->entries[index];
     u32 count = self->entries.count;
-    u32 bit = entry.kind;
-    u32 pathCount = entry.paths.count;
-    u32 bits = mask.bits;
+    u32 bit = 1u << entry.kind;
+    bool hasPaths = entry.paths.count != 0;
+    bool masked = (mask.bits & bit) != 0;
 
     bool same = true;
     if (req->paths.count != 0)
         same = SamePath(req->paths.data[0], PathAt(entry.paths, 0));
 
-    bool wanted = index < count && pathCount != 0 && (bits & (1u << bit)) != 0 && same;
+    bool wanted = index < count && hasPaths && masked && same;
     bool immediate = !entry.keep;
-    bool started = false;
     if (wanted) {
         if (!(kind.bits & 2) || self->slots[index].count == 0)
             fn_7100fd5ecc(reinterpret_cast<UnkMusicMgr_lfd5ecc*>(self), index, false, time);
-        started = true;
     }
     if (kind.bits & 8) {
         UnkMask copy(mask);
         fn_7100fd5a90(reinterpret_cast<UnkMusicSlots_b0019*>(self), index, &copy);
     }
-    if (!started)
+    if (!wanted)
         return;
 
-    if (!(kind.bits & 2)) {
+    if (kind.bits & 2) {
+        auto* last = reinterpret_cast<UnkMusicRequest_lfd7c3c*>(List(self->slots[index]).tail);
+        if (last != End(List(self->slots[index]))) {
+            if (!SamePath(PathAt(entry.paths, 0), last->paths.data[0]))
+                fn_7100fd5ecc(reinterpret_cast<UnkMusicMgr_lfd5ecc*>(self), index, false, time);
+        }
+        fn_7100fd613c(reinterpret_cast<UnkMusicSlots_b0019*>(self), index, immediate);
+    } else {
         UnkSoundMgr* sound = g_unk_7101d4d820;
         f32 volume = *reinterpret_cast<f32*>(reinterpret_cast<char*>(&g_tunable_sound_system_atk) + 0x3c);
         fn_71000fbe1c(reinterpret_cast<UnkRampTable*>(reinterpret_cast<char*>(sound) + 8), 5, volume,
-                      time < 0.0f ? 1.0f : time);
-        return;
+                      time >= 0.0f ? time : 1.0f);
     }
-
-    UnkMusicRequest_lfd7c3c* last = static_cast<UnkMusicRequest_lfd7c3c*>(self->slots[index].tail);
-    UnkMusicSlot_0x38& slot = self->slots[index];
-    (void)slot;
-    if (last) {
-        if (!SamePath(PathAt(entry.paths, 0), last->paths.data[0]))
-            fn_7100fd5ecc(reinterpret_cast<UnkMusicMgr_lfd5ecc*>(self), index, false, time);
-    }
-    fn_7100fd613c(reinterpret_cast<UnkMusicSlots_b0019*>(self), index, immediate);
 }

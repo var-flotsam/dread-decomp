@@ -231,7 +231,7 @@ void fn_7100557ae4(UnkEmmyAI_l557ae4* self) {
         return;
 
     base::global::CFilePathStrId explosion("actors/weapons/specialrocket/fx/specialrocket_explosion.bcptl", true);
-    fn_71011aa898(ModelManager_l557ae4(), reinterpret_cast<u64*>(&explosion));
+    fn_71011aa898(ModelManager_l557ae4(), &explosion);
     if (self->central && self->central->unit)
         fn_7100773c88(self->central->unit, reinterpret_cast<UnkEmmy_l773c88*>(self->owner));
     self->vf_0x830();

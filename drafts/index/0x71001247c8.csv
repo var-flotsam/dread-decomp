@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x71001247c8,1980,drafts/game/UnkTU109/fn_71001247c8.cpp,control flow,10.3,396,lean-callee1,control flow: box-check compare order (max first); seg endpoints kept in registers across calls; tie-branch co
+0x71001247c8,1980,drafts/base/spatial/CPolygonCollection2D/CPolygonCollection2D_Contains_l1247c8.cpp,control flow,6.5,449,lanec16,Control flow; 46 branches against 50; opcodes 88.5% in order; frame and stack slots right (attempt 6

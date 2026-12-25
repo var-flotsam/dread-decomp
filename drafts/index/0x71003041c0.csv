@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x71003041c0,2580,drafts/game/CAbilityEnergyWave/fn_71003041c0.cpp,control flow,46.0,343,lean-r6kb,fn_7100dadf20 is defined with no parameters but the original loads *g_unk_71726af0a8 into x0 (draft declares i
+0x71003041c0,2580,drafts/game/CAbilityEnergyWave/CAbilityEnergyWave_Charge_l3041c0.cpp,registers or order,98.4,10,lanec16,One spot left; 0x7100304624-0x7100304640: the constants of the end-of-charge rumble's description. The origina

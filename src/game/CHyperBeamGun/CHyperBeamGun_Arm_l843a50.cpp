@@ -1,5 +1,5 @@
 // CHyperBeamGun unit: arms the gun. Releases a charged shot that is held; unless one is held still, sends the owner's
-// animation the action fitting its current one, sets a timeline value, scales the glow by the charge and restarts the
+// animation the action fitting its current one, sets a timeline value, scales a part of the effects component by the charge and restarts the
 // two sounds. Then looks the current fire action track up. Names and layouts are placeholders.
 #include "../../game_s2/UnkSpitSend.h"
 #include "base/global/CFilePathStrId.h"
@@ -36,8 +36,8 @@ __attribute__((visibility("hidden"))) extern CStrId g_unk_71727265b8;
 __attribute__((visibility("hidden"))) extern CFilePathStrId g_unk_71727265c0;
 __attribute__((visibility("hidden"))) extern CFilePathStrId g_unk_71727265c8;
 
-// The glow part: its slot 0x20 takes a scale.
-struct UnkGlowPart_l843a50 {
+// The part of the effects component: its slot 0x20 takes a scale.
+struct UnkFXPart_l843a50 {
     virtual void vf_0x0();
     virtual void vf_0x8();
     virtual void vf_0x10();
@@ -58,7 +58,7 @@ static inline const CHyperBeamGun::CTunableHyperBeam& Tunable() {
     return reinterpret_cast<const CHyperBeamGun::CTunableHyperBeam&>(g_tunable_hyper_beam);
 }
 
-// Sets how long the charge takes and returns the glow's scale at its start.
+// Sets how long the charge takes and returns the part's scale at its start.
 static inline f32 SetChargeTime(UnkHyperBeamGun_l8435f0* self) {
     if (!self->charged) {
         self->charge_max = Tunable().fFirstTimeChargeTime;
@@ -126,15 +126,15 @@ void fn_7100843a50(char* gun, bool on) {
             self->delay = 0x1.1111p-4f;
         }
 
-        if (auto* glow = reinterpret_cast<UnkGlowPart_l843a50*>(fn_7101152b90(self->owner->fx, 0x805489787ebd4a19))) {
+        if (auto* part = reinterpret_cast<UnkFXPart_l843a50*>(fn_7101152b90(self->owner->fx, 0x805489787ebd4a19))) {
             f32 base = SetChargeTime(self);
             if (self->delay <= 0.0f) {
                 f32 size = base + self->charge / self->charge_max * 0.5f;
                 Vector3 scale(size, size, size);
-                glow->vf_0x20(&scale);
+                part->vf_0x20(&scale);
             } else {
                 Vector3 scale(0.0f, 0.0f, 0.0f);
-                glow->vf_0x20(&scale);
+                part->vf_0x20(&scale);
             }
         }
 

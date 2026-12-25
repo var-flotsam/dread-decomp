@@ -2,7 +2,10 @@
 // camera should take focus and hands the answer to fn_7100dae000.
 // Names and layouts are placeholders.
 
+#include "base/global/CStrId.h"
 #include "base/reflection/UnkReflCast.h"
+#include "game/CAbilityEnergyWave.h"
+#include "game/CAnimationComponent.h"
 #include "game/CAutofocusAimCameraCtrlTunable.h"
 #include "game/UnkCameraCtrl.h"
 #include "game/UnkGameManager.h"
@@ -12,7 +15,37 @@
 #include "reflected/CAutofocusAimCameraCtrl/CTunableAutofocusAimCameraCtrl.h"
 #include "types.h"
 
-bool fn_7100dadf20();
+struct UnkPlayer;
+struct UnkStruct_710117af10;
+struct UnkCls_710117af10;
+
+struct UnkFallMovement_b0025 {
+    virtual void vf_0x0();
+    bool IsBusy() {
+        return reinterpret_cast<bool (*)(UnkFallMovement_b0025*)>((*reinterpret_cast<void***>(this))[0x3b8 / 8])(this);
+    }
+    u8 unk_0x8[0xf1];
+    bool field_0xf9;
+};
+
+struct UnkFallPlayer_b0025 {
+    u8 unk_0x0[0x208];
+    UnkFallMovement_b0025* movement;
+    u8 unk_0x210[0x10];
+    UnkStruct_710117af10* animation;
+};
+
+// Whether the player is in a state where the "fallend" animation could play but its animation
+// does not take it (fn_710117af10). The argument is not read.
+bool fn_7100dadf20(UnkEmmyRegistry_b55*) {
+    auto* player = reinterpret_cast<UnkFallPlayer_b0025*>(fn_7100dec788(g_unk_7101d47310));
+    UnkFallMovement_b0025* movement = player->movement;
+    if (!movement || movement->field_0xf9 || movement->IsBusy() || fn_71009e12d0(movement))
+        return false;
+    UnkStruct_710117af10* animation = player->animation;
+    base::global::CStrId name("fallend", true);
+    return !CAnimationComponent_IsPlayingActionNameContaining(animation, reinterpret_cast<UnkCls_710117af10**>(&name), false);
+}
 
 // The player's movement helper at +0x208.
 struct UnkAimHelper_ldad7d4 {
@@ -122,7 +155,7 @@ static bool ShouldFocus(UnkAimFocus_ldad7d4* self) {
                 return false;
         }
     }
-    return fn_7100dadf20();
+    return fn_7100dadf20(g_unk_71726af0a8);
 }
 
 void fn_7100dad7d4(UnkAimFocus_ldad7d4* self) {

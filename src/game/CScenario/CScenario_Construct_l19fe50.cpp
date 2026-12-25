@@ -1,6 +1,6 @@
 // CScenario unit (unit 2735 of tools/tu_map.py): the scenario's constructor. It builds the members, appends the
-// ids "entities", "sounds" and "lights" to the vector at +0x278, and fills the two area-name tables (sprite images
-// and label texts by scenario) when they are empty. Names and layouts are placeholders.
+// ids "entities", "sounds" and "lights" to the vector at +0x278, and fills the two area-name tables (AreaNames_
+// and TERM_AREANAME_ ids by scenario) when they are empty. Names and layouts are placeholders.
 #include <new>
 
 #include "../../game_aca57c/UnkBufferString.h"
@@ -42,7 +42,7 @@ void fn_71011a4eb4(void* self);
 void fn_71011a1174(void* self);
 void fn_71000d97fc(UnkKeyedArray_b62a1<UnkMovedStrId_b62a1>* self, u32 capacity);
 
-// The label texts and the sprite images by scenario (string ids by string id).
+// The TERM_AREANAME_ and the AreaNames_ ids by scenario (string ids by string id).
 extern UnkGameManagerIdMap g_unk_7172a0bf10;
 extern UnkGameManagerIdMap g_unk_7172a0bee8;
 
@@ -72,7 +72,7 @@ struct UnkScenario_l19fe50 {
     u8 pad_0x3f1[0x7];
     char navmesh[0x428];  // +0x3f8
     void* field_0x820;
-    CRntVector<void*> colliders;  // +0x828
+    CRntVector<void*> field_0x828;
     void* field_0x850;
     char field_0x858[0x30];
     UnkScenarioTable_l19fe50 field_0x888;
@@ -175,8 +175,8 @@ void fn_710119fe50(UnkScenarioScript_ovb0032* scenario, const char* level, const
     fn_71002747f8(reinterpret_cast<UnkNavMesh47f8*>(self->navmesh));
     CBaseObject_ApplyDefaultValues(reinterpret_cast<UnkNode*>(self->navmesh));
     self->field_0x820 = nullptr;
-    new (&self->colliders) CRntVector<void*>(5);
-    fn_71007ed25c(reinterpret_cast<UnkSlotArray<UnkTag_71007ed25c>*>(&self->colliders), 0x800);
+    new (&self->field_0x828) CRntVector<void*>(5);
+    fn_71007ed25c(reinterpret_cast<UnkSlotArray<UnkTag_71007ed25c>*>(&self->field_0x828), 0x800);
     self->field_0x850 = nullptr;
     fn_7100e147cc(self->field_0x858);
     self->field_0x888.vtable = reinterpret_cast<void**>(g_unk_7101a1b030 + 2);
@@ -197,28 +197,28 @@ void fn_710119fe50(UnkScenarioScript_ovb0032* scenario, const char* level, const
         PushBackMoved(&self->field_0x278, CStrId(*UnkText_l19fe50(lower.data).Str(), true));
     }
 
-    UnkAreaNameTable_l19fe50* sprites = reinterpret_cast<UnkAreaNameTable_l19fe50*>(&g_unk_7172a0bee8);
-    if (sprites->count == 0) {
-        sprites->Add(CStrId("s010_cave", true), CStrId("AreaNames_Artaria/ARTARIA", true));
-        sprites->Add(CStrId("s020_magma", true), CStrId("AreaNames_Cataris/CATARIS", true));
-        sprites->Add(CStrId("s030_baselab", true), CStrId("AreaNames_Dairon/DAIRON", true));
-        sprites->Add(CStrId("s040_aqua", true), CStrId("AreaNames_Burenia/BURENIA", true));
-        sprites->Add(CStrId("s050_forest", true), CStrId("AreaNames_Ghavoran/GHAVORAN", true));
-        sprites->Add(CStrId("s060_quarantine", true), CStrId("AreaNames_Elun/ELUN", true));
-        sprites->Add(CStrId("s070_basesanc", true), CStrId("AreaNames_Ferenia/FERENIA", true));
-        sprites->Add(CStrId("s080_shipyard", true), CStrId("AreaNames_Hanubia/HANUBIA", true));
-        sprites->Add(CStrId("s090_skybase", true), CStrId("AreaNames_Itorash/ITORASH", true));
+    UnkAreaNameTable_l19fe50* area_names = reinterpret_cast<UnkAreaNameTable_l19fe50*>(&g_unk_7172a0bee8);
+    if (area_names->count == 0) {
+        area_names->Add(CStrId("s010_cave", true), CStrId("AreaNames_Artaria/ARTARIA", true));
+        area_names->Add(CStrId("s020_magma", true), CStrId("AreaNames_Cataris/CATARIS", true));
+        area_names->Add(CStrId("s030_baselab", true), CStrId("AreaNames_Dairon/DAIRON", true));
+        area_names->Add(CStrId("s040_aqua", true), CStrId("AreaNames_Burenia/BURENIA", true));
+        area_names->Add(CStrId("s050_forest", true), CStrId("AreaNames_Ghavoran/GHAVORAN", true));
+        area_names->Add(CStrId("s060_quarantine", true), CStrId("AreaNames_Elun/ELUN", true));
+        area_names->Add(CStrId("s070_basesanc", true), CStrId("AreaNames_Ferenia/FERENIA", true));
+        area_names->Add(CStrId("s080_shipyard", true), CStrId("AreaNames_Hanubia/HANUBIA", true));
+        area_names->Add(CStrId("s090_skybase", true), CStrId("AreaNames_Itorash/ITORASH", true));
     }
-    UnkAreaNameTable_l19fe50* labels = reinterpret_cast<UnkAreaNameTable_l19fe50*>(&g_unk_7172a0bf10);
-    if (labels->count == 0) {
-        labels->Add(CStrId("s010_cave", true), CStrId("TERM_AREANAME_CAVES_SUBHEADER", true));
-        labels->Add(CStrId("s020_magma", true), CStrId("TERM_AREANAME_MAGMA_SUBHEADER", true));
-        labels->Add(CStrId("s030_baselab", true), CStrId("TERM_AREANAME_LABORATORY_SUBHEADER", true));
-        labels->Add(CStrId("s040_aqua", true), CStrId("TERM_AREANAME_AQUA_SUBHEADER", true));
-        labels->Add(CStrId("s050_forest", true), CStrId("TERM_AREANAME_FOREST_SUBHEADER", true));
-        labels->Add(CStrId("s060_quarantine", true), CStrId("TERM_AREANAME_QUARANTINE_SUBHEADER", true));
-        labels->Add(CStrId("s070_basesanc", true), CStrId("TERM_AREANAME_SANCTUARY_SUBHEADER", true));
-        labels->Add(CStrId("s080_shipyard", true), CStrId("TERM_AREANAME_SHIPYARD_SUBHEADER", true));
-        labels->Add(CStrId("s090_skybase", true), CStrId("TERM_AREANAME_SKYBASE_SUBHEADER", true));
+    UnkAreaNameTable_l19fe50* area_name_terms = reinterpret_cast<UnkAreaNameTable_l19fe50*>(&g_unk_7172a0bf10);
+    if (area_name_terms->count == 0) {
+        area_name_terms->Add(CStrId("s010_cave", true), CStrId("TERM_AREANAME_CAVES_SUBHEADER", true));
+        area_name_terms->Add(CStrId("s020_magma", true), CStrId("TERM_AREANAME_MAGMA_SUBHEADER", true));
+        area_name_terms->Add(CStrId("s030_baselab", true), CStrId("TERM_AREANAME_LABORATORY_SUBHEADER", true));
+        area_name_terms->Add(CStrId("s040_aqua", true), CStrId("TERM_AREANAME_AQUA_SUBHEADER", true));
+        area_name_terms->Add(CStrId("s050_forest", true), CStrId("TERM_AREANAME_FOREST_SUBHEADER", true));
+        area_name_terms->Add(CStrId("s060_quarantine", true), CStrId("TERM_AREANAME_QUARANTINE_SUBHEADER", true));
+        area_name_terms->Add(CStrId("s070_basesanc", true), CStrId("TERM_AREANAME_SANCTUARY_SUBHEADER", true));
+        area_name_terms->Add(CStrId("s080_shipyard", true), CStrId("TERM_AREANAME_SHIPYARD_SUBHEADER", true));
+        area_name_terms->Add(CStrId("s090_skybase", true), CStrId("TERM_AREANAME_SKYBASE_SUBHEADER", true));
     }
 }

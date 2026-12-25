@@ -147,7 +147,7 @@ static_assert(__builtin_offsetof(UnkAnimCamUpdate_l0e9324, target) == 0x4b8, "la
 static_assert(__builtin_offsetof(UnkAnimCamUpdate_l0e9324, field_0x510) == 0x510, "layout");
 static_assert(__builtin_offsetof(UnkAnimCamUpdate_l0e9324, fov_offset) == 0x590, "layout");
 
-static const u64 kRootTrack = 0xf4061ff25a2163d6ull;
+static const u64 kTrack = 0xf4061ff25a2163d6ull;
 
 static inline Vector3& AsVector3(CVector3D& v) { return reinterpret_cast<Vector3&>(v); }
 
@@ -216,11 +216,11 @@ void fn_71010e9324(UnkAnimCamUpdate_l0e9324* self) {
             UnkAnimationComponent* animation = target->animation;
             void* model_updater = target->model_updater;
             if (animation && model_updater) {
-                // The target's offset is followed only until its root action changes.
+                // The target's offset is followed only until the action on that track changes.
                 if (self->field_0x510.data == &g_string_pool->empty)
-                    self->field_0x510 = *fn_7101177ae8(animation, kRootTrack);
+                    self->field_0x510 = *fn_7101177ae8(animation, kTrack);
                 if (!self->field_0x580) {
-                    if (!(self->field_0x510 == *fn_7101177ae8(animation, kRootTrack))) {
+                    if (!(self->field_0x510 == *fn_7101177ae8(animation, kTrack))) {
                         self->field_0x580 = true;
                     } else if (!fn_710117b348(animation,
                                               CCharClassCameraIgnoreDC_FloorOffsetUpdateTrack::refl_GetClass())) {

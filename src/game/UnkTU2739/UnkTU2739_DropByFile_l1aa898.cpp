@@ -68,12 +68,11 @@ static inline base::res::CRes* AsRes_l1aa898(base::core::CAsset* asset) {
                : nullptr;
 }
 
-void fn_71011aa898(UnkModelManager* manager, u64* file) {
-    const base::global::CFilePathStrId& path = *reinterpret_cast<const base::global::CFilePathStrId*>(file);
+void fn_71011aa898(UnkModelManager* manager, const base::global::CFilePathStrId* path) {
     UnkList_l1aa898& items = reinterpret_cast<UnkManager_l1aa898*>(manager)->items;
     UnkNode_l1aa898* node = items.head;
     while (node) {
-        if (AsRes_l1aa898(node->item->asset)->asset_id.path == path) {
+        if (AsRes_l1aa898(node->item->asset)->asset_id.path == *path) {
             UnkItem_l1aa898* item = node->item;
             node = items.Remove(node);
             fn_71011a91c4(manager, item, 0);

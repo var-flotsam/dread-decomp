@@ -2,6 +2,7 @@
 // object (+0x0, +0x10, +0x10) must be a CBreakableTileGroup; the tile at the hit's point (+0x14, with the
 // normal at +0x20 when bit 5 of +0x3c is set) is looked up with fn_7100ca1ecc and its state read with
 // fn_7100c9e960. Names and layouts are placeholders.
+#include "base/UnkNoArg.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/CBreakableTileGroup.h"
@@ -28,7 +29,7 @@ struct UnkWideBeamHit_ovb0088 {
 };
 static_assert(__builtin_offsetof(UnkWideBeamHit_ovb0088, flags) == 0x3c, "layout");
 
-bool fn_7100869734(void* self, UnkWideBeamHit_ovb0088* hit) {
+bool fn_7100869734(UnkNoArg, UnkWideBeamHit_ovb0088* hit) {
     if (!hit->link || !hit->link->link)
         return false;
     base::reflection::ReflectedObject* group = hit->link->link->object;

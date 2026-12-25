@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x7100e2c5b0,3564,drafts/game/UnkTU2562/fn_7100e2c5b0.cpp,calls,0.1,89,pilot14s,partial draft only; 3.5KB function; no reference; layouts unknown; tail movement/sound logic not written
+0x7100e2c5b0,3564,drafts/game/UnkTU2562/UnkTU2562_UpdateSlot_le2c5b0.cpp,control flow,28.7,635,lanec16,The whole function is written; 83.3% of opcodes in order; frame 0x180 and 26 stack slots equal; 893 of 891 ins

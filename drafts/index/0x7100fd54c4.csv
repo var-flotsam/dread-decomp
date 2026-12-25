@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x7100fd54c4,1484,drafts/game/sound/CMusicManager/CTunableMusicManager/fn_7100fd54c4.cpp,calls,5.9,348,pilot14s,one extra call (20 vs 19); frame 0x90 vs 0x80; index kept in extra register; opcodes 92% in order
+0x7100fd54c4,1484,drafts/game/sound/CMusicManager/CTunableMusicManager/CTunableMusicManager_Request_lfd54c4.cpp,operations,35.3,238,lanec16,registers and spills only (KIND says operations because the spill count gives 371 vs 369 instructions; 97.6% o

@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x71001b05f4,2344,drafts/game/UnkTU237/fn_71001b05f4.cpp,control flow,0.7,538,lean-r6k,original keeps each list cursor in a stack slot (stored; reloaded after item stores); ours promotes it to a re
+0x71001b05f4,2344,drafts/game/msapi/res/CProgramResource/CProgramResource_RebasePointers_l1b05f4.cpp,control flow,6.0,547,lanec16,very close (opcodes 93.7% in order; frame and the 6 cursor slots right). Solved: the stack slots need the list

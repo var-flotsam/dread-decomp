@@ -120,7 +120,7 @@ struct UnkWideBeamGun_l868f00 {
 bool fn_71008538e8(UnkPowerBeamGun_ovb0138* self, UnkBeamShot_ovb0138* shot, const UnkBeamVec_ovb0138& pos,
                    const UnkBeamVec_ovb0138& dir, const UnkBeamVec_ovb0138& side, u32 id, bool flag, f32, f32);
 // Whether the hit is on a breakable tile in state 1; the first argument is not read.
-bool fn_7100869734(UnkNoArg self, UnkWideBeamHit_ovb0088* hit);
+bool fn_7100869734(UnkNoArg, UnkWideBeamHit_ovb0088* hit);
 
 // A reference to a counted object, released when the count drops to zero.
 template <int N>

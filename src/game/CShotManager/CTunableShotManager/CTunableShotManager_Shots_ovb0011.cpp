@@ -38,9 +38,9 @@ using base::global::CFilePathStrId;
 // The explosion a shot type and variant makes; three models at +0xa0.
 struct UnkShotGfx_b0011 {
     u8 pad_0x0[0xa0];
-    u64 field_0xa0;
-    u64 field_0xa8;
-    u64 field_0xb0;
+    CFilePathStrId field_0xa0;
+    CFilePathStrId field_0xa8;
+    CFilePathStrId field_0xb0;
 };
 
 // A shot sound: a sound id and its file path.

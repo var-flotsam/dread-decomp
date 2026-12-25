@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x71010cca60,2072,drafts/game/CEnemyMovement/fn_71010cca60.cpp,calls,5.0,454,sib-cloud-a,stack frame 0x230 vs 0x300; 4 fewer calls; original duplicates probe+matrix code per path
+0x71010cca60,2072,drafts/game/CEnemyMovement/CEnemyMovement_CheckGround_l0cca60.cpp,registers or order,99.6,2,lanec16,All 518 instructions in order; one register differs: the product length*step.y of the nav segment's end is s5
