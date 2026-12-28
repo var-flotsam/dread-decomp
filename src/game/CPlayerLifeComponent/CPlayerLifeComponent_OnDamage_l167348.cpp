@@ -19,6 +19,7 @@
 #include "game/UnkGameManager.h"
 #include "game/UnkGameManagerIdTable.h"
 #include "game/UnkModelManager.h"
+#include "game/UnkPlayerPart_b62a3.h"
 #include "game/UnkTU134.h"
 #include "game/UnkTU1730.h"
 #include "game/UnkTU2553.h"
@@ -34,10 +35,6 @@ using base::global::CStrId;
 using base::math::Vector3;
 
 struct UnkGrabComponent_ovb0057;
-struct UnkPlayerPart_b62a3 {
-    u8 pad_0x0[0x178];
-    bool field_0x178;
-};
 struct UnkGun_ovb0091;
 struct UnkMorphBallMovement;
 struct UnkLifePart_l167348;

@@ -12,6 +12,7 @@
 #include "game/UnkAirRequest_B71a6.h"
 #include "game/UnkGameBlackboard.h"
 #include "game/UnkItemProperties.h"
+#include "game/UnkOwner_l97e088.h"
 #include "game/UnkTU1450.h"
 #include "types.h"
 
@@ -31,11 +32,6 @@ struct UnkGunSlot_l97e088 {
 struct UnkGun_l97e088 {
     u8 pad_0x0[0x1888];
     UnkGunSlot_l97e088* slot;
-};
-
-struct UnkOwner_l97e088 {
-    u8 pad_0x0[0x270];
-    UnkInventory* inventory;
 };
 
 struct UnkHandler_l97e088;

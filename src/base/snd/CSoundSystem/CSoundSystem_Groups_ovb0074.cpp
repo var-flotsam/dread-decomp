@@ -13,6 +13,7 @@
 #include "base/global/CStrId.h"
 #include "base/snd/CSoundSystem.h"
 #include "game/UnkPlayingHandle_ovb0074.h"
+#include "game/UnkPlayingSound_ovb0074.h"
 #include "game/UnkTU101.h"
 #include "game/UnkTU99.h"
 #include "types.h"
@@ -98,13 +99,6 @@ void fn_7100108464(UnkSoundSystemMasks_ovb0074* self, bool on, const u32* mask) 
     alignas(8) s32 groups = *mask;
     fn_71000fbce0(reinterpret_cast<UnkSoundSystemATK*>(self->member), on, &groups);
 }
-
-struct UnkPlayingSound_ovb0074 {
-    u8 pad_0x0[0xd8];
-    u32 variant;  // 0xd8
-    u8 pad_0xdc[0x11b - 0xdc];
-    bool field_0x11b;
-};
 
 struct UnkSoundDesc_ovb0074 {
     s32 group;

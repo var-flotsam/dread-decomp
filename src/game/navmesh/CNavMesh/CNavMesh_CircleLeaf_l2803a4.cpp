@@ -4,18 +4,11 @@
 #include "base/math/CVector.h"
 #include "game/UnkCircle2D.h"
 #include "game/UnkNavMeshCell.h"
+#include "game/UnkNavVertex_l27b144.h"
 #include "game/UnkTU107.h"
 #include "game/UnkTU367.h"
 #include "game/malloc.h"
 #include "types.h"
-
-// A copy of a vertex (the mesh's vertices are copied field by field).
-struct UnkNavVertex_l27b144 {
-    f32 x;
-    f32 y;
-
-    UnkNavVertex_l27b144(const UnkNavVertex_l27b144& other) : x(other.x), y(other.y) {}
-};
 
 // A cell record of the mesh's array at +0x290 (0x70 bytes).
 struct UnkNavCellSlot_l27b144 {

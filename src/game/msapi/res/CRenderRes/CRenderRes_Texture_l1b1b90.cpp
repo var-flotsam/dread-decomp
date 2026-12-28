@@ -12,6 +12,7 @@
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"
+#include "game/UnkQueryZero_l01a39c.h"
 #include "game/UnkTU112.h"
 #include "game/UnkTU25.h"
 #include "game/UnkTU27.h"
@@ -88,12 +89,6 @@ struct UnkTextureQuery_l1b1b90 {
     virtual void vf_0x10();
     virtual void vf_0x18();
     virtual void vf_0x20(const UnkPair_l01a39c* pair, UnkTextureInfo_l1b1b90* info, const u32* mask);
-};
-
-// A zero whose constructor isn't constexpr, so the static is guarded.
-struct UnkQueryZero_l01a39c {
-    u32 value;
-    UnkQueryZero_l01a39c() : value(0) {}
 };
 
 inline const UnkQueryZero_l01a39c& UnkQueryZero() {

@@ -8,6 +8,7 @@
 #include "game/CAreaSoundComponent.h"
 #include "game/CAudioComponent.h"
 #include "game/CPositionalSoundComponent.h"
+#include "game/UnkPositionalSound_l14bfac.h"
 #include "game_s2/WeakHandle.h"
 #include "types.h"
 
@@ -42,13 +43,6 @@ struct UnkRefElem_l196ccc {
             if (--p->ref_count == 0)
                 p->Delete();
     }
-};
-
-struct UnkPositionalSound_l14bfac {
-    u8 unk_0x0[0x7c];
-    f32 volume;  // 0x7c
-    u8 unk_0x80[8];
-    base::snd::SoundHandle handles[2];  // 0x88
 };
 
 struct UnkAudio_l199ac4 {

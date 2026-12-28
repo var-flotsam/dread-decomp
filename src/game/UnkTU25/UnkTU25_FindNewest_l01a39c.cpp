@@ -12,6 +12,7 @@
 #include "base/global/CRntStringAssign.h"
 #include "base/global/CStrId.h"
 #include "base/animation/CAnimationResource.h"
+#include "game/UnkQueryZero_l01a39c.h"
 #include "game/UnkTU27.h"
 #include "game/UnkTU57.h"
 #include "../../game_aca57c/UnkBufferString.h"
@@ -83,12 +84,6 @@ struct UnkFileQuery_l01a39c {
     virtual void vf_0x10();
     virtual void vf_0x18();
     virtual void vf_0x20(const UnkPair_l01a39c* pair, UnkFileInfo_l01a39c* info, const u32* mask);
-};
-
-// A zero whose constructor isn't constexpr, so the static is guarded.
-struct UnkQueryZero_l01a39c {
-    u32 value;
-    UnkQueryZero_l01a39c() : value(0) {}
 };
 
 inline const UnkQueryZero_l01a39c& UnkQueryZero() {

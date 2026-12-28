@@ -3,6 +3,7 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/CVector.h"
 #include "base/math/UnkSegment2D.h"
+#include "game/UnkNavVertex_l27b144.h"
 #include "game/malloc.h"
 #include "types.h"
 
@@ -11,13 +12,6 @@ using base::math::CVector3D;
 
 struct UnkCachedSegment2D;
 
-// The segment's normal (unscaled), as src/game/navmesh/CNavMesh/CNavMesh_CircleLeaf_l2803a4.cpp declares it.
-struct UnkNavVertex_l27b144 {
-    f32 x;
-    f32 y;
-
-    UnkNavVertex_l27b144(const UnkNavVertex_l27b144& other) : x(other.x), y(other.y) {}
-};
 struct UnkNavMeshSideSegment;
 UnkNavVertex_l27b144 fn_7100126298(const UnkNavMeshSideSegment* seg);
 

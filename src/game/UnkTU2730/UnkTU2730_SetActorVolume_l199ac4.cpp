@@ -14,6 +14,7 @@
 #include "game/CPositionalSoundComponent.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkMask.h"
+#include "game/UnkPositionalSound_l14bfac.h"
 #include "game/UnkTU2523.h"
 #include "game/UnkTU2553.h"
 #include "game/UnkTU2730.h"
@@ -21,13 +22,6 @@
 #include "types.h"
 
 using base::reflection::ReflectedObject;
-
-struct UnkPositionalSound_l14bfac {
-    u8 unk_0x0[0x7c];
-    f32 volume;  // 0x7c
-    u8 unk_0x80[8];
-    base::snd::SoundHandle handles[2];  // 0x88
-};
 
 // The volumes a sound object is set to.
 struct UnkVolumes_l199ac4 {

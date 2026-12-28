@@ -9,13 +9,8 @@
 #include "game/CAnimationComponent.h"
 #include "game/UnkActor.h"
 #include "game/UnkAnimationComponent.h"
+#include "game/UnkPosition.h"
 #include "types.h"
-
-struct UnkPosition {
-    u32 field_0x0;
-    u32 field_0x4;
-    u32 field_0x8;
-};
 
 struct UnkZeroLaserAim_l4482d0 {
     u8 pad_0x0[0x8];

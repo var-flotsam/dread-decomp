@@ -3,15 +3,12 @@
 // fn_7100300cf4), and otherwise answers whether fn_7100df5740 is false.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkGameManager.h"
+#include "game/UnkPlayerPart_b62a3.h"
 #include "game/UnkTU2553.h"
 #include "types.h"
 
 struct UnkPlayer;
 
-struct UnkPlayerPart_b62a3 {
-    u8 pad_0x0[0x178];
-    bool field_0x178;
-};
 struct UnkPlayerPart2_b62a3;
 
 struct UnkPlayer_b62a3 {

@@ -14,6 +14,7 @@
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/CActorDef.h"
+#include "game/UnkQueryZero_l01a39c.h"
 #include "game/UnkTU112.h"
 #include "game/UnkTU2661.h"
 #include "game/UnkTU2729.h"
@@ -30,12 +31,6 @@ using base::global::CFilePathStrId;
 using base::global::CRntString;
 using base::global::CStrId;
 using base::reflection::ReflectedObject;
-
-// A zero whose constructor isn't constexpr, so the static is guarded.
-struct UnkQueryZero_l01a39c {
-    u32 value;
-    UnkQueryZero_l01a39c() : value(0) {}
-};
 
 inline const UnkQueryZero_l01a39c& UnkQueryZero() {
     static UnkQueryZero_l01a39c s_value asm("g_unk_7101d4e560");

@@ -7,6 +7,7 @@
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkLavaDropsShape_A2_b71.h"
+#include "game/UnkPlayerPart_b62a3.h"
 #include "game/UnkTU0.h"
 #include "game/UnkTU1501.h"
 #include "game/UnkTU2510.h"
@@ -18,10 +19,6 @@
 
 struct UnkPlayerMovementCache;
 
-struct UnkPlayerPart_b62a3 {
-    u8 pad_0x0[0x178];
-    bool field_0x178;
-};
 struct UnkPlayerPart2_b62a3;
 bool fn_710083eb28(UnkPlayerPart_b62a3*);
 bool fn_7100300cf4(UnkPlayerPart2_b62a3*);

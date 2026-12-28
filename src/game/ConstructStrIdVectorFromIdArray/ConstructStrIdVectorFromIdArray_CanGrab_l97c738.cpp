@@ -16,6 +16,7 @@
 #include "game/UnkAirRequest_B71a6.h"
 #include "game/UnkGameBlackboard.h"
 #include "game/UnkItemProperties.h"
+#include "game/UnkOwner_l97e088.h"
 #include "game/UnkTU1450.h"
 #include "types.h"
 
@@ -64,11 +65,6 @@ struct UnkGrappleOwner_l97c738 {
     f32 z;  // 0x64
 
     CVector3D Position() const { return CVector3D{x, y, z}; }
-};
-
-struct UnkOwner_l97e088 {
-    u8 pad_0x0[0x270];
-    UnkInventory* inventory;
 };
 
 // The surface part of the request fn_71009a64cc fills.
