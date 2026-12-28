@@ -10,6 +10,7 @@
 #include "base/global/CStrId.h"
 #include "engine/scene/UnkToggle.h"
 #include "game/UnkFadeQuads_ovb0259.h"
+#include "game/UnkMinimapVec3.h"
 #include "game/UnkQuadNode_ovb0259.h"
 #include "game/UnkQuadRender_ovb0259.h"
 #include "game/UnkRenderManager.h"
@@ -30,7 +31,6 @@ struct UnkWhiteTexture_ovb0259 {
 };
 extern UnkWhiteTexture_ovb0259 g_unk_71726b21e8 __attribute__((visibility("hidden")));
 
-struct UnkMinimapVec3;
 struct UnkStruct_710020a5a0;
 
 void fn_710035d7bc(UnkFadeQuads_ovb0259* self) {
@@ -71,17 +71,7 @@ void fn_710035d7bc(UnkFadeQuads_ovb0259* self) {
     }
     fn_710020ac34(reinterpret_cast<UnkToggle*>(self->second->node), false);
     fn_710019c564(self->second->render->field_0x78, 0.3f, 0.3f, 0.3f, 1.0f);
-    {
-        u32 pos[3];
-        void* node = self->second->node;
-        u32 lo, hi;
-        __builtin_memcpy(&lo, &self->origin.x, 4);
-        __builtin_memcpy(&hi, &self->origin.y, 4);
-        pos[0] = lo;
-        pos[1] = hi;
-        pos[2] = 0;
-        fn_710020a4c4(node, *reinterpret_cast<const UnkMinimapVec3*>(pos));
-    }
+    fn_710020a4c4(self->second->node, UnkMinimapVec3(self->origin.x, self->origin.y, 0.0f));
     {
         f32 scale[2] = {0.4f, 0.015f};
         fn_710020a5a0(reinterpret_cast<UnkStruct_710020a5a0*>(self->second->node),
