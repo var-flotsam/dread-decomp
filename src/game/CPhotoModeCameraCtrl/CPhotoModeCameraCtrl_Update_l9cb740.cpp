@@ -22,8 +22,9 @@ using base::math::Vector3;
 struct UnkPureFollowCameraCtrl;
 
 struct UnkGfxFrameSource {
-    u8 pad_0x0[0x30];
-    f32 dt;  // 0x30
+    u8 unk_0x0[0x2c];
+    f32 field_0x2c;
+    f32 field_0x30;
 };
 
 // The first two members of a CameraView, copied word by word (its CVector3D is copied in another way).
@@ -73,7 +74,7 @@ void fn_71009cb740(UnkPhotoModeCameraCtrl_l9cb740* self) {
         self->view.direction = self->dest_view.direction = self->field_0xbc8.direction;
     }
 
-    const f32 dt = g_unk_7101d47328->dt * 120.0f;
+    const f32 dt = g_unk_7101d47328->field_0x30 * 120.0f;
     f32 move;
     f32 rate;
     if (self->button_0x200) {

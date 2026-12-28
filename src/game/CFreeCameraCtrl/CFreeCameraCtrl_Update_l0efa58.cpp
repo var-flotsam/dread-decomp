@@ -25,8 +25,9 @@ struct UnkPhotoModeCameraCtrl_l9cb740;
 struct UnkPureFollowCameraCtrl;
 
 struct UnkGfxFrameSource {
-    u8 pad_0x0[0x30];
-    f32 dt;  // 0x30
+    u8 unk_0x0[0x2c];
+    f32 field_0x2c;
+    f32 field_0x30;
 };
 
 // The object at the sound holder's +0x8.
@@ -94,7 +95,7 @@ inline f32 Depth_l0efa58(const Vector3& v) {
 void fn_71010efa58(UnkFreeCameraCtrl_l0efa58* self) {
     fn_71010ede94(reinterpret_cast<UnkPhotoModeCameraCtrl_l9cb740*>(self));
 
-    const f32 dt = g_unk_7101d47328->dt * 120.0f;
+    const f32 dt = g_unk_7101d47328->field_0x30 * 120.0f;
     f32 move;
     f32 rate;
     if (self->field_0xbf2) {

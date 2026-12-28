@@ -20,7 +20,7 @@ using base::reflection::UnkTypedRef;
 
 struct UnkGameBlackboard_ovb0064;
 
-UnkReflValue* fn_71000a1d34(UnkReflValue* self, const UnkTypedRef& ref);
+UnkReflValue& fn_71000a1d34(UnkReflValue& self, const UnkTypedRef& ref);
 
 // The object fn_7100aeb78c finds for a property's name: vf_0x30 gives the type its values have.
 struct UnkPropertyDef_laeb1e4 {
@@ -163,7 +163,7 @@ void fn_7100aeb1e4(UnkGameBlackboard_laeb1e4* self) {
                 }
                 UnkTypedRef source_ref;
                 fn_71000a16e0(&source_ref, source_type, source_object);
-                fn_71000a1d34(converted.AsRefl(), source_ref);
+                fn_71000a1d34(*converted.AsRefl(), source_ref);
                 UnkPropertyValue_laeb1e4* value = Find_laeb1e4(&section->data, property.Name());
                 const CType* type = converted.type;
                 const void* object = type ? converted.Object() : nullptr;

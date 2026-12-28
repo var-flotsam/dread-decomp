@@ -490,7 +490,7 @@ address,size,name,name_source,subsystem,status
 0x710101e7d8,836,fn_710101e7d8,unknown,unknown,O
 0x710101eb1c,132,fn_710101eb1c,unknown,unknown,O
 0x710101eba0,840,fn_710101eba0,unknown,engine/reflection?,O
-0x710101eee8,620,fn_710101eee8,unknown,script/bindings?,U
+0x710101eee8,620,fn_710101eee8,unknown,script/bindings?,O
 0x710101f154,640,fn_710101f154,unknown,unknown,O
 0x710101f3d4,684,fn_710101f3d4,unknown,script/bindings?,m
 0x710101f680,240,fn_710101f680,unknown,unknown,O
@@ -1484,9 +1484,9 @@ address,size,name,name_source,subsystem,status
 0x710104643c,220,fn_710104643c,unknown,unknown,O
 0x7101046518,500,fn_7101046518,unknown,engine/reflection?,O
 0x710104670c,220,base::reflection::refl_GetType<CBlackboard::TSectionContainer*>,reflection,engine/reflection,O
-0x71010467e8,396,fn_71010467e8,unknown,engine/reflection?,U
+0x71010467e8,396,fn_71010467e8,unknown,engine/reflection?,O
 0x7101046974,332,fn_7101046974,unknown,game/core?,O
-0x7101046ac0,424,fn_7101046ac0,unknown,game/core?,U
+0x7101046ac0,424,fn_7101046ac0,unknown,game/core?,O
 0x7101046c68,240,fn_7101046c68,unknown,unknown,O
 0x7101046d58,252,fn_7101046d58,unknown,unknown,O
 0x7101046e54,36,fn_7101046e54,unknown,unknown,O

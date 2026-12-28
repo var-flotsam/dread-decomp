@@ -18,7 +18,12 @@ using base::math::CVector2D;
 using base::math::CVector3D;
 
 struct UnkAIPathFollower {
-    u8 pad_0x0[0x30];
+    u8 pad_0x0[0x8];
+    u32 count;
+    u8 pad_0xc[0x20];
+    u8 flag;
+
+    bool IsReady() const { return count != (u32)((count != 0) & !flag); }
 };
 
 struct UnkNavRecord_l1118a8 {
