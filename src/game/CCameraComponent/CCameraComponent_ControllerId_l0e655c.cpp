@@ -33,8 +33,7 @@ s32 fn_71010e655c(void*, void* stream, UnkReflValue* out) {
         const CType* t = base::reflection::ValueType<CStrId>();
         const CType* cur = out->type;
         if (cur && out->by_reference == 0 &&
-            (cur == t ? *reinterpret_cast<void* const*>(reinterpret_cast<const char*>(t) + 0x48) != nullptr
-                      : fn_710009d52c(t, cur))) {
+            (cur == t ? t->m_copyAssign != nullptr : fn_710009d52c(t, cur))) {
             fn_71000a1cc8(out, t, value);
         } else {
             fn_71000a1c60(out);

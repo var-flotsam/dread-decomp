@@ -20,7 +20,7 @@ struct UnkArenaEntries2_b46a3 {
 void fn_7100e148a0(UnkArenaEntries2_b46a3* self) {
     if (!self->count)
         return;
-    void* context = reinterpret_cast<char*>(g_unk_7101d47310) + 0x968;
+    void* context = &g_unk_7101d47310->field_0x968;
     for (UnkArenaEntry2_b46a3* e = self->data; e != self->data + self->count; ++e)
         fn_7100e14908(e, self->owner, context);
 }

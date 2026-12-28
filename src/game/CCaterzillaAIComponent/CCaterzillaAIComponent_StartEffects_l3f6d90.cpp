@@ -7,6 +7,7 @@
 #include "base/reflection/UnkReflStatics.h"
 #include "game/CEnemyMovement.h"
 #include "game/UnkEffectParams_b0117.h"
+#include "game/UnkTU1122.h"
 #include "game/UnkTU55.h"
 #include "game/UnkTimelineCalls.h"
 #include "game/behaviortree/CGoToSideAction.h"
@@ -75,7 +76,10 @@ struct UnkCaterzilla_3f6d90 {
 };
 
 static inline bool Differs_3f6d90(void* sink) {
-    UnkSinkState_3f6d90* state = fn_71010cc3a4(sink) == 1 ? reinterpret_cast<UnkSinkState_3f6d90*>(static_cast<u8*>(sink) + 0x8e8) : nullptr;
+    UnkSinkState_3f6d90* state =
+        fn_71010cc3a4(sink) == 1
+            ? reinterpret_cast<UnkSinkState_3f6d90*>(&static_cast<UnkMovement_l702ec4*>(sink)->state)
+            : nullptr;
     return (state->field_0x124 != 0) ^ (state->field_0x89 != 0);
 }
 

@@ -9,6 +9,7 @@
 #include "base/reflection/UnkReflCast.h"
 #include "game/CAbilityGhostAura.h"
 #include "game/CAnimationComponent.h"
+#include "game/UnkActor.h"
 #include "game/UnkAttack.h"
 #include "game/UnkTU2702.h"
 #include "game_s2/WeakHandle.h"
@@ -27,7 +28,7 @@ struct UnkBigFistTrackLink_A2_b72 {
 
 struct UnkBigFistStart_A2_b72 {
     u8 pad_0x0[0x8];
-    char* owner;
+    UnkActor* owner;
     u8 pad_0x10[0x20];
     u32 field_0x30;
     u8 pad_0x34[0x4];
@@ -36,7 +37,7 @@ struct UnkBigFistStart_A2_b72 {
     bool field_0x58;
 };
 
-static inline ReflectedObject* Ai_A2_b72(char* owner) { return *reinterpret_cast<ReflectedObject**>(owner + 0x240); }
+static inline ReflectedObject* Ai_A2_b72(UnkActor* owner) { return static_cast<ReflectedObject*>(owner->field_0x240); }
 
 struct UnkBigFistAI_A2_b72 {
     u8 pad_0x0[0x14a28];
@@ -59,7 +60,7 @@ void fn_71003e0aac(UnkBigFistStart_A2_b72* self) {
     UnkBigFistTrackLink_A2_b72* link = &self->link;
     link->context = self;
     link->callback = fn_71003e181c;
-    UnkWeakTarget* track = *reinterpret_cast<UnkWeakTarget**>(self->owner + 0x220);
+    UnkWeakTarget* track = static_cast<UnkWeakTarget*>(self->owner->field_0x220);
     UnhookTrackLink_A2_b72(self, link);
     if (track) {
         fn_7100316018(track, &self->handle);
@@ -70,7 +71,7 @@ void fn_71003e0aac(UnkBigFistStart_A2_b72* self) {
     if (ai && fn_710009d50c(ai->refl_GetDynamicClass(), fn_71003e70dc())) {
         UnkBigFistAI_A2_b72* big_fist = reinterpret_cast<UnkBigFistAI_A2_b72*>(ai);
         if (big_fist->field_0x14a28) {
-            fn_7101178010(*reinterpret_cast<void**>(self->owner + 0x220), 0xf4061ff25a2163d6ull, false, 30.0f);
+            fn_7101178010(self->owner->field_0x220, 0xf4061ff25a2163d6ull, false, 30.0f);
             big_fist->field_0x14a28 = false;
             fired = true;
         }

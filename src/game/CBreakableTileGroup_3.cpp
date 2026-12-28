@@ -7,6 +7,7 @@
 #include "game/CBreakableTileGroup.h"
 #include "game/CBreakableTileManager/CTunableBreakableTileManager.h"
 #include "game/UnkGameManager.h"
+#include "reflected/CBreakableTileManager/CTunableBreakableTileManager.h"
 #include "types.h"
 
 typedef u32 a_u32;
@@ -30,9 +31,11 @@ void fn_7100c9fe00(UnkBreakableTile* self, s32 kind, s32 mode, bool flag, bool f
     if (!(self->timer <= 0.0f))
         return;
     if (self->field_0x14 > 0.0f)
-        self->field_0x14 = *reinterpret_cast<f32*>(reinterpret_cast<char*>(g_unk_7101d47310) + 0x2444);
+        self->field_0x14 = g_unk_7101d47310->field_0x2444;
     self->timer = -1.0f;
     fn_7100c9e6ac(reinterpret_cast<UnkQueryObj*>(self), 2, false, flag);
     if (mode == 1 && self->field_0x10 > 0.0f)
-        self->field_0x10 = *reinterpret_cast<f32*>(reinterpret_cast<char*>(&g_tunable_breakable_tile_manager) + 0x48);
+        self->field_0x10 = reinterpret_cast<const CBreakableTileManager::CTunableBreakableTileManager&>(
+                               g_tunable_breakable_tile_manager)
+                               .fRespawnTimeWhenDestroyedWithHyperBeam;
 }

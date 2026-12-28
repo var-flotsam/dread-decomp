@@ -11,6 +11,7 @@
 #include "game/CTriggerLogicAction.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkGameManagerIdTable.h"
+#include "reflected/CCameraRailComponent.h"
 #include "types.h"
 
 using base::global::CStrId;
@@ -48,10 +49,10 @@ void CCameraToRailLogicAction_SwitchCameraToOrFromRail(UnkCameraToRailAction_b53
             return;
         auto* ctrl = reinterpret_cast<UnkRailCameraCtrl_b53*>(fn_71010e389c(holder, &GameManagerIdTable().field_0x1d30));
         if (ctrl && ctrl->vf_0x0() == fn_71009d6164()) {
-            char* rail = reinterpret_cast<char*>(
+            auto* rail = reinterpret_cast<CCameraRailComponent*>(
                 base::reflection::refl_FindTyped<UnkRefl_fn_7100a4df20>(self->entity));
             if (rail)
-                ctrl->field_0x2a0 = rail + 0x30;
+                ctrl->field_0x2a0 = &rail->oCameraRail;
         }
         fn_71010e4168(holder, &GameManagerIdTable().field_0x1d30, false);
     } else {

@@ -3,6 +3,8 @@
 // two copies of its copy constructor (fn_7100c97ae4, fn_7100c97bb4) and the setter of its time
 // (fn_7100c967c8), which snaps to the end, wraps past it and converts to frames (fn_7100b8aff0).
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include <memory>
+
 #include "base/global/timeline/TLayers.h"
 #include "game/CActionInstance.h"
 #include "game/UnkTU1728.h"
@@ -51,7 +53,7 @@ struct UnkActionInstance_ovb0073 {
     void* field_0xb0;
     void* field_0xb8;
     void* field_0xc0;
-    char* field_0xc8;  // shared count (use count at +8)
+    std::__shared_weak_count* field_0xc8;  // shared count (use count at +8)
 };
 
 static inline void CopyTrack(UnkActionTrack_ovb0073* dst, const UnkActionTrack_ovb0073* src) {
@@ -72,10 +74,10 @@ static inline void CopyActionInstance(UnkActionInstance_ovb0073* self, const Unk
     CopyTrack(&self->track_b, &other->track_b);
     __builtin_memcpy(&self->field_0xa8, &other->field_0xa8, 0x18);
     self->field_0xc0 = other->field_0xc0;
-    char* count = other->field_0xc8;
+    std::__shared_weak_count* count = other->field_0xc8;
     self->field_0xc8 = count;
     if (count)
-        __atomic_fetch_add(reinterpret_cast<u64*>(count + 8), 1, __ATOMIC_RELAXED);
+        count->__add_shared();
 }
 
 void fn_7100c97ae4(UnkActionInstance_ovb0073* self, const UnkActionInstance_ovb0073* other) {

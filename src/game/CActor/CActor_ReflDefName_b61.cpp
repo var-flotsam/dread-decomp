@@ -7,6 +7,7 @@
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "base/reflection/UnkReflCast.h"
+#include "base/reflection/UnkReflTypedPtr.h"
 #include "base/reflection/UnkReflValue.h"
 #include "types.h"
 
@@ -27,7 +28,7 @@ struct UnkActorIds_b61 {
 };
 
 UnkReflValue CActor_InvokeGetter_sActorDefName(void*, char* obj) {
-    auto* self = *reinterpret_cast<UnkActorIds_b61**>(obj + 8);
+    auto* self = static_cast<UnkActorIds_b61*>(reinterpret_cast<base::reflection::UnkReflTypedPtr*>(obj)->ptr);
     const base::global::CStrId* value = &base::global::CStrId::Empty();
     if (self->name != &g_string_pool->empty && self->path != &g_file_path_pool->empty) {
         ReflectedObject* def = self->def;

@@ -4,6 +4,7 @@
 // fn_710023e498.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/reflection/ReflectedAttributes.h"
+#include "base/reflection/UnkReflTypedPtr.h"
 #include "base/reflection/UnkReflValue.h"
 #include "game/UnkTU341.h"
 #include "types.h"
@@ -41,7 +42,7 @@ inline void** Find_b41a1(UnkEntries_b41a1* self, const u64* id) {
 
 UnkReflValue fn_710023e7cc(void* data, void* object, base::reflection::FunctionArguments* args) {
     UnkReflValue* a = args->values;
-    auto* target = *reinterpret_cast<UnkEntries_b41a1**>(static_cast<char*>(object) + 8);
+    auto* target = static_cast<UnkEntries_b41a1*>(static_cast<base::reflection::UnkReflTypedPtr*>(object)->ptr);
     const u64* id = static_cast<const u64*>(ArgPtr_b41a1(a));
     void** it = Find_b41a1(target, id);
     void* v = it == target->values + target->count ? nullptr : *it;
