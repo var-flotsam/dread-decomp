@@ -13,6 +13,6 @@ struct UnkAudioComponent {
 
 void fn_710071f574(UnkAudioComponent* self) {
     fn_7100719064(reinterpret_cast<UnkEntitySoundComponent*>(self), true, false, true, true);
-    for (s32& level : self->field_0x118)
-        level = 0;
+    for (s32& value : self->field_0x118)
+        value = 0;
 }

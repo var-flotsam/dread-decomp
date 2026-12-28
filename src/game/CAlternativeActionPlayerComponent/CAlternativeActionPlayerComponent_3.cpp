@@ -14,7 +14,7 @@ struct UnkStateObject;
 struct UnkActionPlayerFields {
     u8 pad_0x0[0x40];
     f32 field_0x40;
-    void* rects;  // 0x48
+    void* field_0x48;
     void* ids;
     u32 count;
     u32 capacity;
@@ -36,7 +36,7 @@ void fn_710071185c(UnkAlternativeActionPlayer* self) {
     self->vtable = g_unk_7101a6c0b8 + 2;
     UnkActionPlayerFields* fields = reinterpret_cast<UnkActionPlayerFields*>(self);
     fields->field_0x40 = 0.5f;
-    fields->rects = nullptr;
+    fields->field_0x48 = nullptr;
     fields->ids = nullptr;
     fields->capacity = 0;
     fields->count = 0;
