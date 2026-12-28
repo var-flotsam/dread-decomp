@@ -85,12 +85,9 @@ void CTunableMenuHelperClass_SetIdPairAndFlag(UnkTunableMenuEntry_b0105* self, c
     self->field_0x20 = b;
 }
 
-// A path element: an id released in two steps (CStrId::Reset).
+// A path element: an id.
 struct UnkTunableMenuPathId_b0105 {
-    union {
-        CStrId id;
-    };
-    ~UnkTunableMenuPathId_b0105() { id.Reset(); }
+    CStrId id;
 };
 
 void fn_7100addec4(UnkTunableMenuHelper_b0105* self, UnkTunableMenuTable* out,
