@@ -11,32 +11,11 @@
 #include "game/UnkCollisionShape.h"
 #include "game/UnkTU2506.h"
 #include "game/UnkTU365.h"
+#include "game/UnkTriggerActor_b0058.h"
+#include "game/UnkTriggerCollider_b0058.h"
 #include "game/logic/collision/CAABoxShape2D.h"
 #include "game/logic/collision/CCollider.h"
 #include "types.h"
-
-// The trigger's collider: created by the collision manager, then configured through its vtable.
-struct UnkTriggerCollider_b0058 {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10();
-    virtual void vf_0x18();
-    virtual void vf_0x20();
-    virtual void vf_0x28();
-    virtual void vf_0x30(bool on);
-    virtual void vf_0x38();
-    virtual void vf_0x40();
-    virtual void vf_0x48();
-    virtual void vf_0x50();
-    virtual void vf_0x58();
-    virtual void vf_0x60(bool on);
-};
-
-// The owning actor: its name.
-struct UnkTriggerActor_b0058 {
-    u8 pad_0x0[0x30];
-    base::global::CStrId name;  // 0x30
-};
 
 // The owning actor as placed in the world: its 3x4 transform follows the name.
 struct UnkPlacedActor_la4c804 {

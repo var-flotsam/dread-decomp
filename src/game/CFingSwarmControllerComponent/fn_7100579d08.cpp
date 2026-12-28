@@ -12,6 +12,7 @@
 #include "game/UnkMessage_579d08.h"
 #include "game/UnkTU1159.h"
 #include "game/UnkTU2560.h"
+#include "game/UnkTypeRef.h"
 #include "types.h"
 #include "game/UnkTarget.h"
 
@@ -41,11 +42,6 @@ struct UnkChain1 {
 struct UnkSelf_7100579d08 {
     u8 pad_0x0[0xe8];
     UnkChain1* field_0xe8;
-};
-
-struct UnkTypeRef {
-    u8 pad_0x0[0x30];
-    u64 field_0x30;
 };
 
 

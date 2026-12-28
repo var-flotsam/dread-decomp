@@ -8,17 +8,13 @@
 #include "base/spatial/UnkPolygon2D.h"
 #include "game/CAutclastChargeAttack.h"
 #include "game/UnkPolygonEdges.h"
+#include "game/UnkUnit110Segment.h"
 #include "game/UnkUnit110Vec2.h"
 #include "game/behaviortree/CAutclastComputeAttackPositionAction.h"
 #include "game/malloc.h"
 #include "types.h"
 
 using base::math::CVector2D;
-
-struct UnkUnit110Segment {
-    UnkUnit110Vec2 start;
-    UnkUnit110Vec2 end;
-};
 
 struct UnkAutclastAction_l3b3e10 {
     u8 pad_0x0[0x18];

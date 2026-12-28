@@ -6,6 +6,8 @@
 #include "game/UnkHeldRef_ld59994.h"
 #include "game/UnkTU2178.h"
 #include "game/UnkTU2510.h"
+#include "game/UnkTrackedGroup_ld59994.h"
+#include "game/UnkTrackedGroups_ld59994.h"
 #include "game_s2/WeakHandle.h"
 #include "types.h"
 
@@ -69,20 +71,6 @@ struct UnkActor_ld59994 : UnkWeakTarget {
         owner = tracker;
         index = slot;
     }
-};
-
-struct UnkTrackedGroup_ld59994 {
-    u8 pad_0x0[8];
-    u32 mask;  // 0x8
-    u8 pad_0xc[0x90 - 0xc];
-};
-
-struct UnkTrackedGroups_ld59994 {
-    u32 count;
-    u8 storage[16 * sizeof(UnkTrackedGroup_ld59994)];
-
-    UnkTrackedGroup_ld59994* begin() { return reinterpret_cast<UnkTrackedGroup_ld59994*>(storage); }
-    UnkTrackedGroup_ld59994* end() { return begin() + count; }
 };
 
 // A fixed-capacity list of actors: the count, then the actors in place (4-byte aligned).

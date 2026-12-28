@@ -22,6 +22,7 @@
 #include "game/UnkTU2566.h"
 #include "game/UnkTU27.h"
 #include "game/UnkTU39.h"
+#include "game/UnkTunableGroupRef_A1b71.h"
 #include "types.h"
 
 using base::global::CFilePathStrId;
@@ -112,9 +113,6 @@ extern CFilePathStrId g_unk_71729cdac8 __attribute__((visibility("hidden")));  /
 // The group a tunable is in, found by its name (or made).
 struct UnkTunableGroup_A1b71;
 struct UnkTunableRegistry_A1b71;
-struct UnkTunableGroupRef_A1b71 {
-    UnkTunableGroup_A1b71* group;
-};
 UnkTunableGroupRef_A1b71 fn_710013c218(UnkTunableRegistry_A1b71* self, const CStrId* name);
 void fn_7100a73fd0(base::DeferredSet<void>* set, void* item);
 void fn_7100a743dc(base::DeferredSet<void>* set, void* item);

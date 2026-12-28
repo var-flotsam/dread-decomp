@@ -11,14 +11,10 @@
 #include "game/UnkMessage_579d08.h"
 #include "game/UnkTU1159.h"
 #include "game/UnkTU2560.h"
+#include "game/UnkTypeRef.h"
 #include "types.h"
 
 using base::reflection::CClass;
-
-struct UnkTypeRef {
-    u8 pad_0x0[0x30];
-    u64 field_0x30;
-};
 
 struct UnkSwarmKeyHolder_l74ddd8 {
     u8 pad_0x0[0x30];

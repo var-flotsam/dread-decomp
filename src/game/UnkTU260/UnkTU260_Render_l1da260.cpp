@@ -6,6 +6,7 @@
 #include "game/UnkTU182.h"
 #include "game/UnkTU259.h"
 #include "game/UnkTU260.h"
+#include "game/UnkTriple_l1da260.h"
 #include "types.h"
 
 using base::global::CStrId;
@@ -16,10 +17,6 @@ struct UnkViewport_b0154s;
 
 extern CStrId g_unk_716e596138 __attribute__((visibility("hidden")));
 
-struct UnkTriple_l1da260 {
-    u32 a, b, c;
-    UnkTriple_l1da260(const UnkTriple_l1da260& o) : a(o.a), b(o.b), c(o.c) {}
-};
 struct UnkRect_l1da260 {
     UnkTriple_l1da260 lo;  // x, y, w
     UnkTriple_l1da260 hi;  // h, and two more

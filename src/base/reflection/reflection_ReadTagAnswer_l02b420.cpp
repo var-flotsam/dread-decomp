@@ -6,6 +6,7 @@
 #include <nn/os.h>
 
 #include "../../base/UnkUnit36/UnkUnit36_Nfp.h"
+#include "base/reflection/UnkUnit36Result.h"
 #include "game/UnkTU36.h"
 #include "types.h"
 
@@ -44,11 +45,6 @@ struct UnkUnit36TagMachine {
     u32 kind;  // 0x2f8
 };
 static_assert(__builtin_offsetof(UnkUnit36TagMachine, kind) == 0x2f8, "");
-
-// The worker's last result (an nn::Result) as a plain struct.
-struct UnkUnit36Result {
-    u32 value;
-};
 
 static inline UnkUnit36Result LastResult(UnkUnit36Static* worker) {
     return reinterpret_cast<UnkUnit36Result (*)(UnkUnit36Static*)>(fn_710002d320)(worker);

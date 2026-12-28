@@ -9,6 +9,7 @@
 #include "base/math/CVector.h"
 #include "base/tunable/CTunable.h"
 #include "game/GUI/CSprite.h"
+#include "game/GUI/UnkTravelPair_lb2788c.h"
 #include "game/UnkGuiDisplayObject.h"
 #include "game/UnkGuiRoot.h"
 #include "game/UnkGuiSprite.h"
@@ -29,11 +30,6 @@ void fn_71011cfc24(UnkGuiObj* object, const UnkColor& color, u32 value);
 // Same layout as unk_gui::UnkColor (four floats).
 struct UnkTravelColor_lb2788c {
     f32 r, g, b, a;
-};
-
-struct UnkTravelPair_lb2788c {
-    u32 first;
-    u32 second;
 };
 
 void fn_71011f92b4(UnkGuiDisplayObject* self, const base::math::CVector2D* value);

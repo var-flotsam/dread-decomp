@@ -12,6 +12,7 @@
 #include "game/UnkTU182.h"
 #include "game/UnkTU259.h"
 #include "game/UnkTU260.h"
+#include "game/UnkTriple_l1da260.h"
 #include "game/UnkU64P_b0237.h"
 #include "types.h"
 #include <string.h>
@@ -50,10 +51,6 @@ extern UnkDockedFlags_l1da83c g_unk_716e596020 __attribute__((visibility("hidden
 extern u8 g_unk_716e59602c __attribute__((visibility("hidden")));
 extern f32 g_unk_716e596040 __attribute__((visibility("hidden")));
 
-struct UnkTriple_l1da260 {
-    u32 a, b, c;
-    UnkTriple_l1da260(const UnkTriple_l1da260& o) : a(o.a), b(o.b), c(o.c) {}
-};
 struct UnkRect_l1da260 {
     UnkTriple_l1da260 lo;  // x, y, w
     UnkTriple_l1da260 hi;  // h, and two more

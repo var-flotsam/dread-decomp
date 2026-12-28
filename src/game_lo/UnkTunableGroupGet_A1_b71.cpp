@@ -3,6 +3,7 @@
 // new one appended for it (fn_710013c2ac).
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
+#include "game/UnkTunableGroupRef_A1b71.h"
 #include "types.h"
 
 using base::global::CStrId;
@@ -30,11 +31,6 @@ UnkTunableGroup_A1b71* AppendEmptyTunableGroupWithId(UnkTunableGroupArrays_A1b71
 struct UnkTunableRegistry_A1b71 {
     u8 pad_0x0[0x30];
     UnkTunableGroupArrays_A1b71 groups;  // 0x30
-};
-
-// The group, returned as a one-pointer handle (a struct in x0).
-struct UnkTunableGroupRef_A1b71 {
-    UnkTunableGroup_A1b71* group;
 };
 
 UnkTunableGroupRef_A1b71 fn_710013c218(UnkTunableRegistry_A1b71* self, const CStrId* name) {

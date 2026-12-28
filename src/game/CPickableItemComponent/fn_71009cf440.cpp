@@ -7,28 +7,12 @@
 #include "game/CPickableItemComponent.h"
 #include "game/UnkAllocator.h"
 #include "game/UnkStrIdField.h"
+#include "game/UnkTree_9cf440.h"
 #include "types.h"
 #include "base/global/CStrId.h"
 
 using base::global::StringPoolEntry;
 using base::global::StringPool;
-
-struct UnkTree_9cf440;
-
-struct UnkTree_9cf440 {
-    base::DeferredSet<void>* root;
-    void* field_0x8;
-    void* field_0x10;
-
-    void Clear() {
-        if (root) {
-            fn_71009d3dc4(root, this);
-            root = nullptr;
-        }
-        field_0x8 = nullptr;
-        field_0x10 = nullptr;
-    }
-};
 
 struct UnkPool {
     UnkTree_9cf440* data;
