@@ -81,7 +81,7 @@ void fn_71011b3840(UnkGuiManager_71011b3840* self, f32 dt) {
                 goto done;
             if (fn_71012037dc(GetOwner()) == 1)
                 goto done;
-            const char* p = *reinterpret_cast<const char**>(reinterpret_cast<char*>(g_unk_7101d47310) + 0x5d0);
+            const char* p = g_unk_7101d47310->field_0x5d0.data;
             if (p && *p)
                 goto done;
         }

@@ -122,7 +122,9 @@ struct UnkGameManager {
     // The current mode (fn_7100dee270 picks it); fn_7100b2de48 calls its vf_0x70, which flips a flag in the
     // in-game mode (fn_710118977c), unless its vf_0x68 says it is set.
     void* field_0x498;
-    u8 pad_0x4a0[0x168];
+    u8 pad_0x4a0[0x130];
+    base::global::CRntString field_0x5d0;
+    u8 pad_0x600[0x8];
     UnkGameManagerSub_0x608* field_0x608;
     base::global::CFilePathStrId field_0x610;  // a path (fn_7100e00b48)
     u8 pad_0x618[0x8];
@@ -209,6 +211,7 @@ struct UnkGameManager {
 static_assert(__builtin_offsetof(UnkGameManager, field_0xc0) == 0xc0, "UnkGameManager placeholder layout");
 static_assert(__builtin_offsetof(UnkGameManager, field_0x2444) == 0x2444, "UnkGameManager placeholder layout");
 static_assert(__builtin_offsetof(UnkGameManager, field_0x498) == 0x498, "UnkGameManager placeholder layout");
+static_assert(__builtin_offsetof(UnkGameManager, field_0x5d0) == 0x5d0, "UnkGameManager placeholder layout");
 static_assert(__builtin_offsetof(UnkGameManager, field_0x1000) == 0x1000, "UnkGameManager placeholder layout");
 static_assert(__builtin_offsetof(UnkGameManager, field_0x1040) == 0x1040, "UnkGameManager placeholder layout");
 static_assert(__builtin_offsetof(UnkGameManager, field_0x1af8) == 0x1af8, "UnkGameManager placeholder layout");

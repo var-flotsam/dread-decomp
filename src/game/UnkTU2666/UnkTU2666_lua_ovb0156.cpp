@@ -53,17 +53,12 @@ s32 SetPadVibrationFor(lua_State* L) {
 }
 }  // namespace lua_bind
 
-struct UnkFlagHolder_ovb0156 {
-    u8 pad_0x0[0x5d0];
-    u8* field_0x5d0;
-};
-
 namespace lua_bind {
 s32 IsGameModeChangePending(lua_State* L) {
     UnkGameManager* manager = g_unk_7101d47310;
-    u8* flag = reinterpret_cast<UnkFlagHolder_ovb0156*>(manager)->field_0x5d0;
-    if (flag)
-        return fn_71010c0b40(L, "b", *flag != 0);
+    const char* mode = manager->field_0x5d0.data;
+    if (mode)
+        return fn_71010c0b40(L, "b", *mode != 0);
     return fn_71010c0b40(L, "b", false);
 }
 

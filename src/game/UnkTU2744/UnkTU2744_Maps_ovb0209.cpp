@@ -260,8 +260,8 @@ bool fn_71011b3778(UnkGuiFlags_b0209* self) {
     }
     if (fn_71012037dc(g_unk_7101d47308) == 1)
         return false;
-    const u8* flag = *reinterpret_cast<const u8* const*>(reinterpret_cast<const u8*>(g_unk_7101d47310) + 0x5d0);
-    return !flag || *flag == 0;
+    const char* mode = g_unk_7101d47310->field_0x5d0.data;
+    return !mode || *mode == 0;
 }
 
 // ---- fn_71011b33cc: the scale of the second layout against the screen size ----
