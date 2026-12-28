@@ -12,6 +12,7 @@
 #include "base/global/CRntStringAssign.h"
 #include "base/global/CStrId.h"
 #include "base/animation/CAnimationResource.h"
+#include "game/UnkFileInfo_l01a39c.h"
 #include "game/UnkQueryZero_l01a39c.h"
 #include "game/UnkTU27.h"
 #include "game/UnkTU57.h"
@@ -69,15 +70,6 @@ struct UnkBuiltPath_l01a39c : FilePathStrIdBase {
     }
 };
 
-// What the file registry reports about a path.
-struct UnkFileInfo_l01a39c {
-    bool found = false;
-    u32 flags = 0;  // 0x4
-    u64 field_0x8;
-    u64 field_0x10;
-    s64 time;  // 0x18
-};
-
 struct UnkFileQuery_l01a39c {
     virtual void vf_0x0();
     virtual void vf_0x8();
@@ -86,6 +78,7 @@ struct UnkFileQuery_l01a39c {
     virtual void vf_0x20(const UnkPair_l01a39c* pair, UnkFileInfo_l01a39c* info, const u32* mask);
 };
 
+// A zero whose constructor isn't constexpr, so the static is guarded.
 inline const UnkQueryZero_l01a39c& UnkQueryZero() {
     static UnkQueryZero_l01a39c s_value asm("g_unk_7101d4e560");
     return s_value;

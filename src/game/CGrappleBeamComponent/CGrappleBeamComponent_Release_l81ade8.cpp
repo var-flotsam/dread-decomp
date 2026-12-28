@@ -10,6 +10,7 @@
 #include "base/UnkCountedArray.h"
 #include "game/UnkGrappleLink.h"
 #include "game/UnkGrappleOwnerComponent.h"
+#include "game/UnkGrappleState_l81ade8.h"
 #include "game/UnkGrappleTarget.h"
 #include "game/UnkGrappleTargetHolder.h"
 #include "game/UnkTU437.h"
@@ -20,15 +21,6 @@
 struct UnkSamusAnimation_l81ade8 : base::reflection::ReflectedObject {
     u8 pad_0x8[0x530 - 0x8];
     u32 field_0x530;
-};
-
-struct UnkGrappleState_l81ade8 {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10(s32 previous);  // entered
-    virtual void vf_0x18(s32 next);      // left
-    u64 field_0x8;
-    s32 id;
 };
 
 struct UnkGrappleStateMachine_l81ade8 {

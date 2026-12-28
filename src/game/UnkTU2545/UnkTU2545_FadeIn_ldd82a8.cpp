@@ -1,6 +1,7 @@
 // Unit 2545 (tools/tu_map.py): adds the elapsed time to the flow's timer, polls for a skip, fades the
 // panel's widgets in over half a second and then (or when skipped) moves to state 8.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "game/UnkFlowState_ldd82a8.h"
 #include "game/UnkGuiDisplayObject.h"
 #include "base/UnkCountedArray.h"
 #include "game/UnkTU223.h"
@@ -19,15 +20,6 @@ struct UnkFlowRender_ldd82a8 {
 struct UnkFlowWidget_ldd82a8 {
     u8 pad_0x0[0x178];
     UnkFlowRender_ldd82a8* render;
-};
-
-struct UnkFlowState_ldd82a8 {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10(s32 previous);  // entered
-    virtual void vf_0x18(s32 next);      // left
-    u64 field_0x8;
-    s32 id;
 };
 
 struct UnkFlowMachine_ldd82a8 {

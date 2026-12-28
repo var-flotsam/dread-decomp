@@ -12,6 +12,11 @@
 #include "game/UnkAIHolder.h"
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkGrabAI.h"
+#include "game/UnkGrabLife_l4411.h"
+#include "game/UnkGrabOwner.h"
+#include "game/UnkGrabRequest_l4411.h"
+#include "game/UnkGrabSelf.h"
 #include "game/UnkPlayerObject.h"
 #include "game/UnkTU1370.h"
 #include "game/UnkTU2523.h"
@@ -26,8 +31,6 @@
 using UnkAttack = UnkAnimationComponent;
 
 struct UnkRequest;
-struct UnkStruct_71008c0c74;
-struct UnkBase_71003cc474;
 extern const u64 g_unk_7101649668 __attribute__((visibility("hidden")));
 
 struct UnkPlayer {
@@ -42,56 +45,6 @@ struct UnkOwner {
     u8 field_0x38[1];
     u8 pad_0x39[0x1e7];
     UnkAttack* field_0x220;
-};
-
-struct UnkGrabRequest_l4411 {
-    u8 pad_0x0[0x8];
-    WeakHandle* source;  // 0x8
-    u8 pad_0x10[0x11];
-    bool field_0x21;
-    u8 pad_0x22[0xd6];
-    f32 field_0xf8;
-    u8 pad_0xfc[0x4];
-
-    UnkGrabRequest_l4411() { fn_71008c0c74(reinterpret_cast<UnkStruct_71008c0c74*>(this)); }
-    ~UnkGrabRequest_l4411() { fn_71008c1558(reinterpret_cast<UnkBase_71003cc474*>(this)); }
-};
-
-struct UnkGrabLife_l4411 {
-    void** vtable;
-    u8 pad_0x8[0x4c];
-    f32 life;  // 0x54
-    u8 pad_0x58[0x4];
-    bool guarded;  // 0x5c
-
-    void vf_0x168(f32 value, bool flag) {
-        reinterpret_cast<void (*)(UnkGrabLife_l4411*, f32, bool)>(vtable[0x168 / 8])(this, value, flag);
-    }
-};
-
-struct UnkGrabAI {
-    void** vtable;
-    u8 pad_0x8[0x15a4];
-    f32 field_0x15ac;
-
-    const base::reflection::CType* vf_0x0() {
-        return reinterpret_cast<const base::reflection::CType* (*)(UnkGrabAI*)>(vtable[0])(this);
-    }
-};
-
-struct UnkGrabOwner {
-    u8 pad_0x0[0x240];
-    UnkAIHolder* holder;
-};
-
-struct UnkGrabSelf {
-    u8 pad_0x0[0x8];
-    UnkGrabOwner* owner;
-    u8 pad_0x10[0x12b];
-    bool used;  // 0x13b
-    u8 pad_0x13c[4];
-    f32 field_0x140;
-    f32 field_0x144;
 };
 
 void fn_7100441134(UnkGrabSelf* self, f32 delta) {

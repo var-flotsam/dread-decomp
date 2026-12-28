@@ -1,12 +1,8 @@
 // base::global::CLut's unit: samples a table of floats at a position from 0 to 1, optionally interpolating between
 // two entries; 0 for an empty table or a position outside the range.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "game/UnkFloatTable.h"
 #include "types.h"
-
-struct UnkFloatTable {
-    f32* values;
-    u32 count;
-};
 
 static inline f32 Clamp01(f32 t) {
     return t <= 0.0f ? 0.0f : t >= 1.0f ? 1.0f : t;

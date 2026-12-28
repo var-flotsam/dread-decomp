@@ -13,19 +13,11 @@
 #include "base/UnkCountedArray.h"
 #include "game/UnkGrappleLink.h"
 #include "game/UnkGrappleOwnerComponent.h"
+#include "game/UnkGrappleState_l81ade8.h"
 #include "game/UnkGrappleTarget.h"
 #include "game/UnkGrappleTargetHolder.h"
 #include "game/UnkXformNode.h"
 #include "types.h"
-
-struct UnkGrappleState_l81ade8 {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10(s32 previous);  // entered
-    virtual void vf_0x18(s32 next);      // left
-    u64 field_0x8;
-    s32 id;
-};
 
 struct UnkGrappleStateMachine_l81ade8 {
     virtual void vf_0x0();
