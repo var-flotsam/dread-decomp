@@ -16,6 +16,12 @@
 #include "game/msapi/material/SAlpha.h"
 #include "types.h"
 #include "game/UnkMaterialValuesVector.h"
+#include "reflected/msapi/material/SAlpha.h"
+#include "reflected/msapi/material/SBlend.h"
+#include "reflected/msapi/material/SCull.h"
+#include "reflected/msapi/material/SDepth.h"
+#include "reflected/msapi/material/SFill.h"
+#include "reflected/msapi/material/SStencil.h"
 
 using base::global::CRntFile;
 using base::global::CStrId;
@@ -73,17 +79,32 @@ extern char unk_7101a1e358[];
 // The material as this reads it: the header blocks read in place and their copies, the values at
 // 0x330, the passes at 0x358 and the ids at 0x3a8 that are emptied after the read.
 struct UnkMaterial {
-    u8 pad_0x0[0x358];
+    u8 pad_0x0[0x18];
+    u32 field_0x18;
+    u8 pad_0x1c[0xc];
+    msapi::material::SBlend field_0x28;
+    msapi::material::SCull field_0x40;
+    msapi::material::SStencil field_0x50;
+    msapi::material::SAlpha field_0x78;
+    msapi::material::SFill field_0x90;
+    msapi::material::SDepth field_0xa0;
+    msapi::material::SBlend field_0xb8;
+    msapi::material::SCull field_0xd0;
+    msapi::material::SStencil field_0xe0;
+    msapi::material::SAlpha field_0x108;
+    msapi::material::SFill field_0x120;
+    msapi::material::SDepth field_0x130;
+    u32 field_0x148;
+    u8 pad_0x14c[0xa4];
+    UnkMaterialValues* field_0x1f0[10];
+    u8 pad_0x240[0xa0];
+    UnkMaterialValues* field_0x2e0[10];
+    UnkMaterialValuesVector field_0x330;
     base::global::CRntVector<UnkMaterialPass> passes;
     u8 pad_0x380[0x28];
     base::global::CRntVector<CStrId> ids;  // 0x3a8
 };
 static_assert(__builtin_offsetof(UnkMaterial, ids) == 0x3a8, "UnkMaterial placeholder layout");
-
-template <class T>
-static inline T& At(UnkMaterial* self, u64 offset) {
-    return *reinterpret_cast<T*>(reinterpret_cast<u8*>(self) + offset);
-}
 
 // The unit's readers: a block at `dst` (the first argument is not read), the material's own fields,
 // a pass's second array, and the steps after the passes.
@@ -97,34 +118,28 @@ void fn_71001a7410(UnkMaterial* self);
 // NON_MATCHING(minor): the first argument of the block readers, which they do not read, is null
 // here; the original leaves x0 as the previous call returned it.
 void fn_71001a6644(UnkMaterial* self, CRntFile* file) {
-    for (u64 o = 0x2e0; o < 0x330; o += 8)
-        At<u64>(self, o) = 0;
-    for (u64 o = 0x200; o < 0x240; o += 8)
-        At<u64>(self, o) = 0;
-    At<u64>(self, 0x1f0) = 0;
-    At<u64>(self, 0x1f8) = 0;
+    for (UnkMaterialValues*& block : self->field_0x2e0)
+        block = nullptr;
+    for (UnkMaterialValues*& block : self->field_0x1f0)
+        block = nullptr;
     CRntFile_Seek(file, 8, 0);
     fn_71001a69a0(UnkNoArg(), file, self);
     fn_71001a6b5c(self);
-    At<u32>(self, 0x148) = At<u32>(self, 0x18);
-    fn_71001a69a0(UnkNoArg(), file, &At<u8>(self, 0xb8));
-    fn_71001a69a0(UnkNoArg(), file, &At<u8>(self, 0xd0));
-    fn_71001a69a0(UnkNoArg(), file, &At<u8>(self, 0xe0));
-    fn_71001a69a0(UnkNoArg(), file, &At<u8>(self, 0x108));
-    fn_71001a69a0(UnkNoArg(), file, &At<u8>(self, 0x120));
-    fn_71001a69a0(UnkNoArg(), file, &At<u8>(self, 0x130));
-    At<u64>(self, 0x30) = At<u64>(self, 0xc0);
-    At<u64>(self, 0x38) = At<u64>(self, 0xc8);
-    At<u32>(self, 0x48) = At<u32>(self, 0xd8);
-    for (u64 i = 0; i < 0x20; i += 8)
-        At<u64>(self, 0x58 + i) = At<u64>(self, 0xe8 + i);
-    At<u32>(self, 0x88) = At<u32>(self, 0x118);
-    At<u64>(self, 0x80) = At<u64>(self, 0x110);
-    At<u32>(self, 0x98) = At<u32>(self, 0x128);
-    At<u8>(self, 0xb0) = At<u8>(self, 0x140);
-    At<u64>(self, 0xa8) = At<u64>(self, 0x138);
-    At<u32>(self, 0x18) = At<u32>(self, 0x148);
-    fn_71001a6f54(nullptr, file, nullptr, &At<UnkMaterialValuesVector>(self, 0x330));
+    self->field_0x148 = self->field_0x18;
+    fn_71001a69a0(UnkNoArg(), file, &self->field_0xb8);
+    fn_71001a69a0(UnkNoArg(), file, &self->field_0xd0);
+    fn_71001a69a0(UnkNoArg(), file, &self->field_0xe0);
+    fn_71001a69a0(UnkNoArg(), file, &self->field_0x108);
+    fn_71001a69a0(UnkNoArg(), file, &self->field_0x120);
+    fn_71001a69a0(UnkNoArg(), file, &self->field_0x130);
+    self->field_0x28 = self->field_0xb8;
+    self->field_0x40 = self->field_0xd0;
+    self->field_0x50 = self->field_0xe0;
+    self->field_0x78 = self->field_0x108;
+    self->field_0x90 = self->field_0x120;
+    self->field_0xa0 = self->field_0x130;
+    self->field_0x18 = self->field_0x148;
+    fn_71001a6f54(nullptr, file, nullptr, &self->field_0x330);
     s32 count = 0;
     CRntFile_Read(file, &count, 4, 1);
     fn_71001a71b8(&self->passes, count);

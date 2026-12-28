@@ -15,7 +15,11 @@ struct UnkNode_3931d0 : UnkBehaviorTreeNodeBase {
     CStrId field_0x30;
     CStrId field_0x38;
     CStrId field_0x40;
-    u8 field_0x48[0xb];
+    f32 wait_time;
+    f32 elapsed_time;
+    bool bWaitTick;
+    bool wait_tick_pending;
+    bool bShouldHaveLOS;
 };
 
 void fn_71003931d0(UnkNode_3931d0* self) {
@@ -25,5 +29,9 @@ void fn_71003931d0(UnkNode_3931d0* self) {
     new (&self->field_0x30) CStrId("", true);
     new (&self->field_0x38) CStrId("", true);
     new (&self->field_0x40) CStrId("", true);
-    __builtin_memset(self->field_0x48, 0, 11);
+    self->wait_time = 0.0f;
+    self->elapsed_time = 0.0f;
+    self->bWaitTick = false;
+    self->wait_tick_pending = false;
+    self->bShouldHaveLOS = false;
 }

@@ -12,7 +12,11 @@ struct UnkSelf_393558 : UnkBehaviorTreeNodeBase {
     u8 id_0x30[8];
     u8 id_0x38[8];
     u8 id_0x40[8];
-    u8 field_0x48[11];
+    f32 wait_time;
+    f32 elapsed_time;
+    bool bWaitTick;
+    bool wait_tick_pending;
+    bool bShouldHaveLOS;
 
     UnkSelf_393558* vf_0x18() { return reinterpret_cast<UnkSelf_393558* (*)(UnkSelf_393558*)>(vtable[3])(this); }
 };
@@ -24,6 +28,10 @@ UnkSelf_393558* fn_7100393558(UnkSelf_393558* self) {
     CStrId_Construct(self->id_0x30, "", true);
     CStrId_Construct(self->id_0x38, "", true);
     CStrId_Construct(self->id_0x40, "", true);
-    __builtin_memset(self->field_0x48, 0, 11);
+    self->wait_time = 0.0f;
+    self->elapsed_time = 0.0f;
+    self->bWaitTick = false;
+    self->wait_tick_pending = false;
+    self->bShouldHaveLOS = false;
     return self->vf_0x18();
 }

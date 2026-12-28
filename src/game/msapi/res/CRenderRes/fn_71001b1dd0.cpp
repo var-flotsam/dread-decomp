@@ -22,7 +22,7 @@ using base::global::CStrId;
 // An element of the record's list of path ids, constructed in place: a pushed temporary is moved in
 // bitwise (the original reloads `count` after storing it), a stored id is copied.
 static void Construct(CFilePathStrId* p, CFilePathStrId&& value) {
-    __builtin_memcpy(p, &value, sizeof(CFilePathStrId));
+    p->data = value.data;
     value.data = &g_file_path_pool->empty;
 }
 static void Construct(CFilePathStrId* p, const CFilePathStrId& value) { new (p) CFilePathStrId(value); }

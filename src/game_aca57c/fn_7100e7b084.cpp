@@ -112,11 +112,10 @@ using base::global::CStrId;
 
 using UnkString40 = UnkBufferString<0x40, g_inline_string_64_allocator_vtable>;
 
-// Copied as a block.
 struct UnkWord_e7b084 {
     u32 value;
 
-    UnkWord_e7b084(const UnkWord_e7b084& other) { __builtin_memcpy(this, &other, 4); }
+    UnkWord_e7b084(const UnkWord_e7b084& other) : value(other.value) {}
 };
 
 // Copied as a 0x14-byte block.
@@ -125,7 +124,7 @@ struct UnkWords5 {
     u64 field_0x8;
     u32 field_0x10;
 
-    UnkWords5(const UnkWords5& other) { __builtin_memcpy(this, &other, 0x14); }
+    UnkWords5(const UnkWords5& other) { *this = other; }
 };
 
 template <class Id>

@@ -197,7 +197,8 @@ bool fn_71006d78e0(UnkVulkranChaseAction* self) {
             params.field_0x8.has = false;
             params.field_0x10.has = false;
             params.kind = 0;
-            __builtin_memset(&params.field_0x28, 0, 13);
+            params.field_0x28.value = {};
+            params.field_0x28.has = false;
             params.field_0x18.value = back;
             params.field_0x18.has = true;
             fn_71010c7e6c(sink, &params, 0);

@@ -3,6 +3,7 @@
 // and moves to state 4.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/timeline/TLayers.h"
+#include "base/math/CVector.h"
 #include "base/math/Matrix44.h"
 #include "base/reflection/UnkReflStatics.h"
 #include "game/CAbilityGhostAura.h"
@@ -28,9 +29,11 @@ struct UnkSinkParams_l44ae1c {
     f32 limit;  // 0x10
     u8 field_0x14;
     u8 pad_0x15[3];
-    u8 field_0x18[13];
+    base::math::CVector3D field_0x18;
+    u8 field_0x24;
     u8 pad_0x25[3];
-    u8 field_0x28[13];
+    base::math::CVector3D field_0x28;
+    u8 field_0x34;
     u8 pad_0x35[3];
     u32 field_0x38;
     u8 pad_0x3c;
@@ -40,7 +43,8 @@ struct UnkSinkParams_l44ae1c {
     u8 pad_0x40;
     u8 field_0x41;
     u8 pad_0x42[2];
-    u8 field_0x44[13];
+    base::math::CVector3D field_0x44;
+    u8 field_0x50;
     u8 pad_0x51;
     u8 field_0x52;
 };
@@ -91,20 +95,22 @@ static inline f32 Sign_l44ae1c(f32 x) {
     return (f32)((x > 0.0f) - (x < 0.0f));
 }
 
-// CLEANUP(steering): fixed-store: the parameter blocks cleared piece by piece, as the original stores them
 void fn_710044ae1c(UnkHyperDashAttackAction_l449e48* action_self) {
     UnkHyperDashAction_l44ae1c* self = reinterpret_cast<UnkHyperDashAction_l44ae1c*>(action_self);
     UnkSinkParams_l44ae1c params;
     if (UnkEffectSink* sink = self->actor->sink) {
         params.field_0xc = 0;
-        __builtin_memset(params.field_0x18, 0, 13);
-        __builtin_memset(params.field_0x28, 0, 13);
+        params.field_0x18 = {};
+        params.field_0x24 = 0;
+        params.field_0x28 = {};
+        params.field_0x34 = 0;
         params.vtable = g_unk_7101a24db8 + 2;
         params.field_0x3d = 0;
         params.field_0x3f = 0;
         params.field_0x41 = 0;
         params.field_0x52 = 0;
-        __builtin_memset(params.field_0x44, 0, 13);
+        params.field_0x44 = {};
+        params.field_0x50 = 0;
         params.field_0x38 = 1;
         params.limit = 3.40282347e+38f;
         params.field_0x14 = 1;

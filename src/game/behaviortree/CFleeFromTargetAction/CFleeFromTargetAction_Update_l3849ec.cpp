@@ -41,12 +41,14 @@ struct UnkFleeFromTarget_l3849ec {
 // The block fn_71006f4b0c takes for kind 5, as this node fills it.
 struct UnkFleeParams_l3849ec {
     void** vtable;
-    u8 field_0x8[13];
+    CVector3D field_0x8;
+    u8 field_0x14;
     u8 pad_0x15[3];
     u32 field_0x18;
     u8 field_0x1c;
     u8 pad_0x1d[3];
-    u8 field_0x20[16];
+    void* field_0x20;
+    void* field_0x28;
     u8 field_0x30;
     u8 pad_0x31[3];
     u32 field_0x34;
@@ -82,8 +84,10 @@ u32 fn_71003849ec(UnkFleeFromTarget_l3849ec* self) {
                 return 2;
         }
         UnkFleeParams_l3849ec params;
-        __builtin_memset(params.field_0x8, 0, 13);
-        __builtin_memset(params.field_0x20, 0, 16);
+        params.field_0x8 = {};
+        params.field_0x14 = 0;
+        params.field_0x20 = nullptr;
+        params.field_0x28 = nullptr;
         params.field_0x30 = 0;
         params.vtable = g_unk_7101a25b10 + 2;
         params.field_0x39 = 0;
