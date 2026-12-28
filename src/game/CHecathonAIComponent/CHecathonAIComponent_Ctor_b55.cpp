@@ -12,6 +12,7 @@
 #include "types.h"
 
 struct UnkComponent_71004076e4;
+struct WeakHandle;
 
 struct UnkHecathonList_b55 {
     void** vtable;
@@ -53,8 +54,8 @@ struct UnkHecathonAI_b55 {
     base::math::CVector3D field_0x14788;
     bool field_0x14794;
     u8 pad_0x14795[0x147d8 - 0x14795];
-    u64 field_0x147d8;
-    u64 field_0x147e0;
+    WeakHandle* field_0x147d8;
+    WeakHandle* field_0x147e0;
 };
 static_assert(__builtin_offsetof(UnkHecathonAI_b55, field_0x147d8) == 0x147d8, "layout");
 
@@ -69,7 +70,7 @@ void fn_71005abd7c(UnkHecathonAI_b55* self) {
     state->list1.Construct();
     self->field_0x14788 = {0.0f, 0.0f, 0.0f};
     self->field_0x14794 = false;
-    self->field_0x147d8 = 0;
-    self->field_0x147e0 = 0;
+    self->field_0x147d8 = nullptr;
+    self->field_0x147e0 = nullptr;
     reinterpret_cast<void (*)(UnkHecathonAI_b55*)>(self->vtable[3])(self);
 }

@@ -4,29 +4,16 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
+#include "reflected/CCharClassChozoWarriorXAIComponent.h"
 #include "types.h"
-
-using base::reflection::CClass;
-
-struct UnkStateActor {
-    void** vtable;
-    u8 pad_0x8[0x800];
-    char field_0x808[0xf0];
-    char field_0x8f8[0xf0];
-    char field_0x9e8[0xf0];
-    char field_0xad8[0xf0];
-    char field_0xbc8[0xf0];
-    char field_0xcb8[1];
-    const CClass* vf_0x0() { return reinterpret_cast<const CClass* (*)(UnkStateActor*)>(vtable[0])(this); }
-};
 
 struct UnkStateComponent {
     u8 pad_0x0[0x10];
-    UnkStateActor* field_0x10;
+    CCharClassChozoWarriorXAIComponent* field_0x10;
     u8 pad_0x18[0x1600];
     u32 field_0x1618;
     u8 pad_0x161c[0x13554];
-    UnkStateActor* actor;  // 0x14b70
+    CCharClassChozoWarriorXAIComponent* actor;  // 0x14b70
     u8 field_0x14b78[0x70];
     u8 field_0x14be8[0x50];
     u8 field_0x14c38[0x68];
@@ -56,22 +43,22 @@ static inline void RegisterState(UnkStateComponent* self, u8* member) {
 // `arg` (x1) reaches the base step untouched in the original (tools/forwarded_args.py).
 bool fn_710048e0e4(UnkStateComponent* self, void* arg) {
     bool result = fn_7100498a38(self, arg);
-    UnkStateActor* obj = self->field_0x10;
-    UnkStateActor* actor = nullptr;
-    if (obj && fn_710009d50c(obj->vf_0x0(), fn_710048d394()))
+    CCharClassChozoWarriorXAIComponent* obj = self->field_0x10;
+    CCharClassChozoWarriorXAIComponent* actor = nullptr;
+    if (obj && fn_710009d50c(obj->refl_GetDynamicClass(), fn_710048d394()))
         actor = obj;
     self->actor = actor;
     RegisterState(self, self->field_0x14b78);
-    fn_7100481794(self->field_0x14b78, self->actor->field_0x808);
+    fn_7100481794(self->field_0x14b78, reinterpret_cast<char*>(&self->actor->oChozoWarriorXGlaiveSpinAttackDef));
     RegisterState(self, self->field_0x14be8);
-    fn_710048cb88(self->field_0x14be8, self->actor->field_0x8f8);
+    fn_710048cb88(self->field_0x14be8, reinterpret_cast<char*>(&self->actor->oChozoWarriorXWallClimbAttackDef));
     RegisterState(self, self->field_0x14c38);
-    fn_71004825c4(self->field_0x14c38, self->actor->field_0x9e8);
+    fn_71004825c4(self->field_0x14c38, reinterpret_cast<char*>(&self->actor->oChozoWarriorXLandAttackDef));
     RegisterState(self, self->field_0x14ca0);
-    fn_710048069c(self->field_0x14ca0, self->actor->field_0xad8);
+    fn_710048069c(self->field_0x14ca0, reinterpret_cast<char*>(&self->actor->oChozoWarriorXChangeWallAttackDef));
     RegisterState(self, self->field_0x14d08);
-    fn_7100483b88(self->field_0x14d08, self->actor->field_0xbc8);
+    fn_7100483b88(self->field_0x14d08, reinterpret_cast<char*>(&self->actor->oChozoWarriorXSpitAttackDef));
     RegisterState(self, self->field_0x14dd0);
-    fn_7100486d84(self->field_0x14dd0, self->actor->field_0xcb8);
+    fn_7100486d84(self->field_0x14dd0, reinterpret_cast<char*>(&self->actor->oChozoWarriorXUltimateGrabAttackDef));
     return result;
 }
