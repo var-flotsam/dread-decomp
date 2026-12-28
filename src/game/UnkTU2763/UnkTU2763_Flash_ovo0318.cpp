@@ -9,8 +9,6 @@
 #include "../../game_s7/UnkGuiS7.h"
 #include "types.h"
 
-typedef u32 a_u32;
-
 float fmodf(float, float);
 
 struct UnkFlashTarget_ovo0318 {
@@ -54,11 +52,11 @@ void fn_71012029e4(UnkFlashUpdate_ovo0318* self, f32 dt) {
         UnkFadeColor_b0242 color = fn_71011c1764(reinterpret_cast<const UnkFadeColor_b0242*>(self->base),
                                                    reinterpret_cast<const UnkFadeColor_b0242*>(self->mask), t);
         if (self->mask[0] < 0.0f)
-            reinterpret_cast<a_u32*>(&color)[0] = reinterpret_cast<const a_u32*>(self->base)[0];
+            color.r = self->base[0];
         if (self->mask[1] < 0.0f)
-            reinterpret_cast<a_u32*>(&color)[1] = reinterpret_cast<const a_u32*>(self->base)[1];
+            color.g = self->base[1];
         if (self->mask[2] < 0.0f)
-            reinterpret_cast<a_u32*>(&color)[2] = reinterpret_cast<const a_u32*>(self->base)[2];
+            color.b = self->base[2];
         unk_gui::fn_71011cfc24(self->handle ? reinterpret_cast<unk_gui::UnkGuiObj*>(self->handle->target) : nullptr,
                                reinterpret_cast<const unk_gui::UnkColor&>(color), 1);
     }

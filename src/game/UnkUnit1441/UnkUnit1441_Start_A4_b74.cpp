@@ -5,6 +5,7 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CAbilityGhostAura.h"
 #include "game/CAnimationComponent.h"
+#include "game/UnkActor.h"
 #include "game/UnkTU1440.h"
 #include "game_s2/WeakHandle.h"
 #include "types.h"
@@ -26,7 +27,7 @@ struct UnkUnit1441Range_A4_b74 {
 
 struct UnkUnit1441Start_A4_b74 {
     u8 pad_0x0[0x30];
-    char* owner;
+    UnkActor* owner;
     u8 pad_0x38[0x8];
     char* field_0x40;
     u8 pad_0x48[0x88];
@@ -42,7 +43,7 @@ struct UnkUnit1441Start_A4_b74 {
 
 void fn_7100969604(UnkUnit1441Start_A4_b74* self) {
     fn_7100969130(reinterpret_cast<char*>(self));
-    if (UnkWeakTarget* track = *reinterpret_cast<UnkWeakTarget**>(self->owner + 0x220)) {
+    if (UnkWeakTarget* track = static_cast<UnkWeakTarget*>(self->owner->field_0x220)) {
         UnkUnit1441TrackLink_A4_b74* link = &self->link;
         link->context = self;
         link->callback = fn_7100969e84;

@@ -735,7 +735,7 @@ bool fn_710118a8d0(UnkPlacedObj* placed) {
                 return false;
         }
     }
-    char* state = reinterpret_cast<char*>(g_unk_7101d47310) + 0x1040;
+    u8* state = g_unk_7101d47310->field_0x1040;
     if (fn_7101053a7c(state) || fn_7101053a0c(state))
         return false;
     if (UnkPlayerInfo_ovb0168* player = reinterpret_cast<UnkPlayerInfo_ovb0168*>(fn_7100dec788(g_unk_7101d47310))) {

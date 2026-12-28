@@ -6,6 +6,8 @@
 #include <new>
 #include <string.h>
 
+#include "base/UnkNodeOwner.h"
+#include "base/UnkPooledChainedMap.h"
 #include "base/global/CRntDictionary.h"
 #include "base/BlockFreeList.h"
 #include "base/UnkChainedMap.h"
@@ -43,22 +45,23 @@ using UnkRumbleFileKey_b0192 = base::UnkStrIdMemberOf<g_file_path_pool>;
 // The destructor of the map of keyed objects by path: marks the pool, releases every node's key and
 // frees the node, then frees the pool's block (as the rumble manager's file map does).
 void fn_71011a96d4(char* self) {
-    *reinterpret_cast<bool*>(self + 0x84) = true;
-    if (*reinterpret_cast<u32*>(self + 0xc)) {
-        char* node = *reinterpret_cast<char**>(self + 0x40);
+    UnkPooledChainedMap* files = reinterpret_cast<UnkPooledChainedMap*>(self);
+    files->pool.ignore_frees = true;
+    if (files->map.count) {
+        auto* node = reinterpret_cast<UnkListNode<0x10>*>(files->map.tail);
         while (node) {
-            char* next = *reinterpret_cast<char**>(node + 0x10);
+            UnkListNode<0x10>* next = node->next;
             reinterpret_cast<UnkRumbleFileKey_b0192*>(node)->~UnkRumbleFileKey_b0192();
-            (*reinterpret_cast<base::IAllocator**>(self))->Free(node);
+            files->map.allocator->Free(node);
             node = next;
         }
-        memset(*reinterpret_cast<void**>(self + 0x10), 0, *reinterpret_cast<u32*>(self + 0x1c) * u64(8));
-        *reinterpret_cast<u32*>(self + 0xc) = 0;
-        *reinterpret_cast<char**>(self + 0x38) = nullptr;
-        *reinterpret_cast<char**>(self + 0x40) = nullptr;
+        memset(files->map.buckets.data, 0, files->map.buckets.capacity * u64(8));
+        files->map.count = 0;
+        files->map.head = nullptr;
+        files->map.tail = nullptr;
     }
-    *reinterpret_cast<char**>(self) = nullptr;
-    reinterpret_cast<base::BlockPool*>(self + 0x48)->~BlockPool();
+    files->map.allocator = nullptr;
+    files->pool.~BlockPool();
     fn_71011ab1d0(self);
 }
 

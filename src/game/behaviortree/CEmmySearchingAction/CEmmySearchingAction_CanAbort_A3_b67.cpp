@@ -9,6 +9,7 @@
 #include "game/CEnemyMovement.h"
 #include "game/UnkActor.h"
 #include "game/UnkAnimationComponent.h"
+#include "game/UnkEmmyAI_b0193.h"
 #include "game/UnkTU39.h"
 #include "types.h"
 
@@ -23,14 +24,16 @@ struct UnkEmmySearchingAction_A3_b67 {
 
 bool CEmmySearchingAction_ShouldDeferSearchStart(UnkEmmySearchingAction_A3_b67* self) {
     auto* ai = static_cast<base::reflection::ReflectedObject*>(self->owner->field_0x240);
-    u8* emmy = ai && fn_710009d50c(ai->refl_GetDynamicClass(), fn_710053b934()) ? reinterpret_cast<u8*>(ai) : nullptr;
+    UnkEmmyAI_b0193* emmy = ai && fn_710009d50c(ai->refl_GetDynamicClass(), fn_710053b934())
+                                ? reinterpret_cast<UnkEmmyAI_b0193*>(ai)
+                                : nullptr;
     void* movement = self->owner->field_0x218;
     if (!movement)
         return false;
     auto* anim = static_cast<UnkAnimationComponent*>(self->owner->field_0x220);
     if (fn_71010cc3a4(movement) == 4 && !fn_710117b348(anim, fn_7100c0f988()))
         return true;
-    if (fn_710002fb70(emmy + 0x29418) || emmy[0x29f26])
+    if (fn_710002fb70(emmy->field_0x29418) || emmy->field_0x29f26)
         return true;
     return fn_71010cab0c(self->owner->field_0x218);
 }

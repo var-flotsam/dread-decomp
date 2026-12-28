@@ -16,6 +16,7 @@
 #include "game/CBreakableTileGroup.h"
 #include "game/CGrabComponent.h"
 #include "game/CTeamManager/CTunableTeamManager.h"
+#include "game/UnkBombLaying.h"
 #include "game/UnkBufferStringPool.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTU2523.h"
@@ -190,16 +191,6 @@ void fn_71010d98bc(UnkPlayerMovementC_b0204* self, UnkWeakTarget* target) {
         AssignRef(&self->handle, static_cast<WeakHandle*>(nullptr));
 }
 
-struct UnkSceneLink_b0204 {
-    u8 pad_0x0[0x10];
-    void* field_0x10;
-};
-
-struct UnkBossActor_b0204 {
-    u8 pad_0x0[0x240];
-    base::reflection::ReflectedObject* field_0x240;
-};
-
 struct UnkBossComponent_b0204 {
     void** vtable;
 };
@@ -211,13 +202,13 @@ void fn_71010db084(void* unused, void* arg) {
         fn_71011a664c(instance);
         g_unk_71726b2398 = instance;
     }
-    auto* link = *reinterpret_cast<UnkSceneLink_b0204**>(instance + 0x100);
+    UnkBombBossHolder* link = reinterpret_cast<UnkBombBossManager*>(instance)->boss;
     if (!link)
         return;
-    auto* actor = static_cast<UnkBossActor_b0204*>(link->field_0x10);
+    UnkBombBossActor* actor = link->actor;
     if (!actor)
         return;
-    base::reflection::ReflectedObject* c = actor->field_0x240;
+    base::reflection::ReflectedObject* c = actor->ai;
     if (!c)
         return;
     if (fn_710009d50c(c->refl_GetDynamicClass(), fn_71003ab524())) {
