@@ -2,6 +2,7 @@
 // state in the plain path) and issuing one set of indexed draws per matrix.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkCmd_l1cfe44.h"
+#include "game/UnkDrawRange_l1cfe44.h"
 #include "game/UnkGfxJ_b0154.h"
 #include "game/UnkTU174.h"
 #include "game/UnkTU177.h"
@@ -10,13 +11,6 @@
 #include "game/UnkTU258.h"
 #include "game/UnkTU259.h"
 #include "types.h"
-
-struct UnkDrawRange_l1cfe44 {
-    u8 pad_0x0[8];
-    u32 field_0x8;
-    u32 field_0xc;
-    u8 pad_0x10[0x18];
-};
 
 struct UnkShape_l1cfe44 {
     void* field_0x0;

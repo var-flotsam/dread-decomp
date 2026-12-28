@@ -11,6 +11,7 @@
 #include "base/reflection/ReflectedAttributes.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/GUI/CDisplayObjectDef.h"
+#include "game/GUI/UnkDisplayReader_ovb0108.h"
 #include "game/UnkTU80.h"
 #include "game/UnkTU83.h"
 #include "game/UnkTU92.h"
@@ -24,11 +25,6 @@ struct UnkVersionEntry;
 struct UnkDisplayReadArg_ovb0108 {
     const base::reflection::CType* type;
     u64* value;
-};
-
-struct UnkDisplayReader_ovb0108 {
-    u8 pad_0x0[0x30];
-    void* reader;
 };
 
 static inline void ReadId(void* reader, u32 flags, UnkDisplayReadArg_ovb0108* arg, u64* id) {

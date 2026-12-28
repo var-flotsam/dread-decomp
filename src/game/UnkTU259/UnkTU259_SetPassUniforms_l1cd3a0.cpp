@@ -6,6 +6,8 @@
 
 #include "base/global/CStrId.h"
 #include "base/math/Matrix44.h"
+#include "game/UnkDecalFades_l1d36bc.h"
+#include "game/UnkDepthBias_l1d36bc.h"
 #include "game/UnkTU180.h"
 #include "game/UnkTU181.h"
 #include "game/UnkTU211.h"
@@ -19,10 +21,6 @@ using base::math::Matrix44;
 
 struct UnkGfxStrId;
 
-struct UnkDepthBias_l1d36bc {
-    f32 field_0x0;
-    f32 field_0x4;
-};
 extern HIDDEN UnkDepthBias_l1d36bc g_unk_7101a1e764;
 extern HIDDEN f32 g_unk_7101a1e76c;
 extern HIDDEN f32 g_unk_716e589b40;
@@ -99,12 +97,6 @@ static_assert(__builtin_offsetof(UnkPassSystem_l1cd3a0, matrices) == 0x317acc8, 
 static_assert(__builtin_offsetof(UnkPassSystem_l1cd3a0, current) == 0x317af68, "layout");
 static_assert(__builtin_offsetof(UnkPassSystem_l1cd3a0, flags) == 0x318366d, "layout");
 
-// The decal manager as this reads it.
-struct UnkDecalFades_l1d36bc {
-    u8 pad_0x0[0xb0];
-    f32 field_0xb0;
-    f32 field_0xb4;
-};
 static inline const UnkDecalFades_l1d36bc* DecalFades() {
     return reinterpret_cast<const UnkDecalFades_l1d36bc*>(g_unk_716e352450);
 }

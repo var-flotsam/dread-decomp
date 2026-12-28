@@ -11,6 +11,7 @@
 #include "base/reflection/UnkReflObjectRead.h"
 #include "base/serialization/CTypedRefWriter/SBaseContext.h"
 #include "game/GUI/CDisplayObjectDef.h"
+#include "game/GUI/UnkDisplayReader_ovb0108.h"
 #include "game/UnkTU80.h"
 #include "game/UnkTU83.h"
 #include "game/UnkTU92.h"
@@ -23,11 +24,6 @@ using base::reflection::UnkTypedRef;
 using base::reflection::ValueType;
 
 struct UnkReadArg_b0026;
-
-struct UnkDisplayReader_ovb0108 {
-    u8 pad_0x0[0x30];
-    void* reader;
-};
 
 struct UnkStream_lb09d80 {
     u8 pad_0x0[0x10];

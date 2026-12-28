@@ -7,6 +7,7 @@
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/GUI/CAmiiboComposition.h"
+#include "game/GUI/UnkCopySlotButton_ovb0131.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkMainMenuSlots.h"
 #include "game/UnkTU2553.h"
@@ -20,12 +21,6 @@ using unk_static_init::UnkEnumType;
 extern UnkEnumType g_unk_71729f01e0;  // The copy button's sound event.
 
 s32 fn_7100df7528(UnkGameManager* manager, const CRntString& scenario, const CRntString& name);
-
-struct UnkCopySlotButton_ovb0131 {
-    u8 pad_0x0[0x2c0];
-    s32 source;  // 0x2c0
-    s32 target;  // 0x2c4
-};
 
 struct UnkMainMenu_lafb2b8 {
     u8 pad_0x0[0x288];

@@ -6,6 +6,7 @@
 #include "base/math/Vector3.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "game/UnkComputeDeltaEvent.h"
+#include "game/UnkDisplacementEvent.h"
 #include "game/UnkTimeline.h"
 #include "game/UnkTimelineEvent.h"
 #include "game/UnkTimelineEventList.h"
@@ -13,11 +14,6 @@
 #include "types.h"
 
 struct UnkAnimTiming;
-
-// A displacement event (CCharClassTweakDisplacementTrack): the translation's scale.
-struct UnkDisplacementEvent : UnkTimelineEvent {
-    f32 scale;
-};
 
 // Which motions were applied (bit 1: the first, bit 2: the second).
 struct UnkMotionMode {

@@ -26,6 +26,9 @@
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkBroadphaseObject.h"
 #include "game/UnkCollisionRecord.h"
+#include "game/UnkCooldownXMsgEntry_ovb0088.h"
+#include "game/UnkCooldownXMsgOwner_ovb0088.h"
+#include "game/UnkCooldownXMsgTarget_ovb0088.h"
 #include "game/UnkTU0.h"
 #include "game/UnkTU1370.h"
 #include "game/UnkTU2702.h"
@@ -234,26 +237,6 @@ void fn_71004d3944(UnkCooldownXHitAI_ovb0088* self) {
 }
 
 struct UnkShakernautCtrl_b53;
-struct UnkCommanderPlayer_b67a2;
-struct UnkEntityState;
-
-struct UnkCooldownXMsgTarget_ovb0088 {
-    u8 pad_0x0[0x10];
-    UnkEntityState* state;  // 0x10
-};
-
-struct UnkCooldownXMsgEntry_ovb0088 {
-    u8 pad_0x0[0x30];
-    UnkCooldownXMsgTarget_ovb0088* target;  // 0x30
-    u8 pad_0x38[0x8];
-};
-
-struct UnkCooldownXMsgOwner_ovb0088 {
-    u8 pad_0x0[0x220];
-    UnkShakernautCtrl_b53* ctrl;  // 0x220
-    u8 pad_0x228[0x50];
-    UnkCommanderPlayer_b67a2* player;  // 0x278
-};
 
 struct UnkCooldownXMsgAI_ovb0088 {
     u8 pad_0x0[0x30];

@@ -2,22 +2,13 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../../game_s7/UnkGuiS7.h"
 #include "base/global/CRntString.h"
+#include "game/CCreditsMode/UnkCreditsRgb_ovb0070.h"
 #include "game/UnkCreditsNode_ovb0070.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTU2553.h"
 #include "types.h"
 
 using base::global::CRntString;
-
-struct UnkCreditsRgb_ovb0070 {
-    f32 r, g, b;
-    // Copied component by component.
-    void Set(const UnkCreditsRgb_ovb0070& o) {
-        r = o.r;
-        g = o.g;
-        b = o.b;
-    }
-};
 
 // A credits line: its text and its shadow, coloured by the tunable colour `kind` selects.
 struct UnkCreditsLine_ovb0070 {

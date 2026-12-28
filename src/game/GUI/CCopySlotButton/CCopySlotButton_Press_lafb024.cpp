@@ -9,6 +9,8 @@
 #include "base/reflection/UnkReflCast.h"
 #include "game/GUI/CCopySlotButton.h"
 #include "game/GUI/CPopUpComposition.h"
+#include "game/GUI/UnkCopySlotButton_ovb0131.h"
+#include "game/GUI/UnkCopySlotCallback_ovb0131.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkGuiDisplayObject.h"
 #include "game/UnkMainMenuSlots.h"
@@ -23,20 +25,8 @@ using base::reflection::ReflectedObject;
 struct UnkMapCallback_ovb0090;
 struct UnkGuiComposition_ovb0090;
 
-struct UnkCopySlotButton_ovb0131 {
-    u8 pad_0x0[0x2c0];
-    s32 source;  // 0x2c0
-    s32 target;  // 0x2c4
-};
-
 void fn_7100afb2b8(UnkCopySlotButton_ovb0131* self);
 void fn_7100afb870(UnkCopySlotButton_ovb0131* self);
-
-// A callback: an object and a function to call on it.
-struct UnkCopySlotCallback_ovb0131 {
-    UnkCopySlotButton_ovb0131* object;
-    void (*function)(UnkCopySlotButton_ovb0131*);
-};
 
 struct UnkCopySlotMenu_ovb0131 {
     u8 unk_0x0[0x540];

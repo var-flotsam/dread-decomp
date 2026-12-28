@@ -15,6 +15,7 @@
 #include "game/UnkBossAI_l3b0754.h"
 #include "game/UnkBossLinkTarget_l3b0300.h"
 #include "game/UnkBossObject_l3b0300.h"
+#include "game/UnkCoreXLink_A2_b73.h"
 #include "game/UnkGameBlackboard.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkItemProperties.h"
@@ -27,12 +28,6 @@ using base::global::CStrId;
 using base::math::CVector3D;
 
 // The component as src/game/CCoreXAIComponent/CCoreXAIComponent_Start_A2_b73.cpp, a caller, defines it.
-struct UnkCoreXLink_A2_b73 {
-    u8 pad_0x0[0x8];
-    void* context;
-    void (*callback)();
-};
-
 struct UnkCoreXState_A2_b73 {
     f32 field_0x0[4];
     CVector3D field_0x10;

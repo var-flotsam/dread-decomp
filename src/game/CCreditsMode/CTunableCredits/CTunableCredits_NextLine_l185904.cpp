@@ -5,6 +5,7 @@
 #include "../../../game_s7/UnkGuiS7.h"
 #include "base/math/IsNear.h"
 #include "game/CBossAIComponent.h"
+#include "game/CCreditsMode/UnkCreditsRgb_ovb0070.h"
 #include "game/UnkGuiDisplayObject.h"
 #include "game/UnkGuiFrame.h"
 #include "game/UnkGuiFrames.h"
@@ -71,16 +72,6 @@ struct UnkCreditsMode_l185904 {
     UnkCreditsLine_l185904* last;  // 0xc8
 };
 static_assert(__builtin_offsetof(UnkCreditsMode_l185904, last) == 0xc8, "placeholder layout");
-
-struct UnkCreditsRgb_ovb0070 {
-    f32 r, g, b;
-    // Copied component by component.
-    void Set(const UnkCreditsRgb_ovb0070& o) {
-        r = o.r;
-        g = o.g;
-        b = o.b;
-    }
-};
 
 struct UnkCreditsColor_ovb0070 {
     UnkCreditsRgb_ovb0070 rgb;
