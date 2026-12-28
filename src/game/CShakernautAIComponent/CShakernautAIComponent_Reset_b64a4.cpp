@@ -1,6 +1,7 @@
 // CShakernautAIComponent unit (tools/tu_map.py): after the base step (fn_7101106490), clears the
 // counter at +0x14808 when `which` is the member at +0x146d0, or the one at +0x1480c when it is the
-// member at +0x14738. Names and layouts are placeholders.
+// member at +0x14738.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 
 struct UnkShakernautAI_b64a4 {

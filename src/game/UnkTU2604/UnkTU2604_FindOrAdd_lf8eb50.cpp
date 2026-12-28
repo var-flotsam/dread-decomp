@@ -1,5 +1,6 @@
 // Unit 2604 of tools/tu_map.py: the record kept under a string id in an owner's dictionary, added when there
-// is none: an empty record is built, moved in and named after the id. Names and layouts are placeholders.
+// is none: an empty record is built, moved in and named after the id.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/global/CRntDictionary.h"

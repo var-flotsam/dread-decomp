@@ -1,5 +1,5 @@
 // Unit 112: a copy of a string with every occurrence of one text replaced by another.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <string.h>
 
 #include "base/UnkTunableLine.h"

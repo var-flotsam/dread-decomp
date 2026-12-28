@@ -2,7 +2,8 @@
 // (src/game/CAIComponent.cpp's UnkAIPathFollower): a 2D polygon, open or closed, with the vertex
 // layout of src/base/spatial/UnkPolygon2D.cpp, and each edge's length at +0x48. Holds the side
 // search fn_710035e8d8: the points of the path nearest to two points, the distance between them
-// along the path and the direction to go. Names and layouts are placeholders inferred from the code.
+// along the path and the direction to go.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <float.h>
 #include <math.h>
 

@@ -1,6 +1,7 @@
 // Unit 1493 (CPickableItemComponent): when the tanks of the item's kind picked up in the current scenario
 // reach the scenario's maximum and its archive is locked, flags the new-item pop-up in the profile and
-// adds the scenario to the profile's list of scenarios. Names and layouts are placeholders.
+// adds the scenario to the profile's list of scenarios.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "../../../src/game_5821e4/UnkStaticInit.h"

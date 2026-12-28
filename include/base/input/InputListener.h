@@ -5,6 +5,7 @@
 // fn_71009ca9fc constructs it with its name and its buttons, fn_710119ba7c puts it in the system's list, fn_710119ae24
 // takes it off and fn_710119ad3c destroys it. Each frame fn_710119b2fc adds the events of its buttons to the listeners in
 // the list; the owner reads them and sets event_count back to 0. The members' names are inferred from those functions.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntString.h"
 #include "types.h"
 

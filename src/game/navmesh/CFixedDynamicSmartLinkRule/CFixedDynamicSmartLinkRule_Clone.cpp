@@ -1,6 +1,6 @@
 // The clone of a callable a std::function wraps in the CFixedDynamicSmartLinkRule unit (a vtable
 // and two captured words, allocated with operator new); the vtable symbol is its address point.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "types.h"

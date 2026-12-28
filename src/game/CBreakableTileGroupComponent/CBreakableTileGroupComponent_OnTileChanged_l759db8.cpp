@@ -1,6 +1,7 @@
 // CBreakableTileGroupComponent's unit (tools/tu_map.py): on a tile event, stores the group's tile states
 // ("TileStates", '0'/'1'/'2' per tile) in the current scenario's blackboard section, breaks the vignettes of
-// the area around a broken tile, then runs fn_7100759440. Names and layouts are placeholders.
+// the area around a broken tile, then runs fn_7100759440.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"
 #include "base/math/UnkScaleTolerance.h"

@@ -1,6 +1,7 @@
 // Unit 213 of tools/tu_map.py, beside UnkUnit213_Dtors.cpp (same layout): activates the pass once,
 // creating its two pooled objects (+0x28 by fn_7100161960, +0x30 by fn_7100154020) for a pair of sizes
-// that it keeps at +0x20. Names and layouts are placeholders.
+// that it keeps at +0x20.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkTU174.h"
 #include "game/UnkTU182.h"
 #include "types.h"

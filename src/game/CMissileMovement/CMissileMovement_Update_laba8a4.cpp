@@ -1,7 +1,7 @@
 // CMissileMovement's unit (tools/tu_map.py unit 1618): the missile's update. Detached, it only moves; otherwise
 // it aims at the player's target when locked on, runs the projectile update, ends the missile once it and the
-// point behind it leave the bounds, then sets the speed: a launch phase, the burst, and an eased boost. Names
-// and layouts are placeholders.
+// point behind it leave the bounds, then sets the speed: a launch phase, the burst, and an eased boost.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 
 #include "base/math/Matrix44.h"

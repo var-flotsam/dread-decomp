@@ -1,6 +1,6 @@
 // CAbilityGhostAura unit (tools/tu_map.py, unit 430): while the gravity suit is owned or the game forces it and the
-// sub-area manager allows it, starts the ability (fn_71002fa070) when it is idle and charged. Names and layouts are
-// placeholders.
+// sub-area manager allows it, starts the ability (fn_71002fa070) when it is idle and charged.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "base/global/CRntVector.h"
 #include "game/CAbility.h"

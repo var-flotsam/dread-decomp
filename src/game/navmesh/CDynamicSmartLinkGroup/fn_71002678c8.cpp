@@ -4,6 +4,7 @@
 // 0x10-byte value) is 2. The class getter is called first: fn_71002678c8, fn_7100267b5c. Also, as
 // fn_7100d2c880 (src/game_aca57c/fn_7100ad4b54.cpp), a bool value: whether the word at 0x40 of the
 // argument's object is above 1 (fn_710011e3b8).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "base/reflection/UnkReflValue.h"

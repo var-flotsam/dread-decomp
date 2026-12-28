@@ -1,6 +1,7 @@
 // behaviortree::CEmmySearchingAction's unit (tools/tu_map.py unit 805): decides what the E.M.M.I. does at the
 // start of a search: plays its stop-and-search animation and listens to it, waits for the movement, or goes
-// straight on. Names and layouts are placeholders.
+// straight on.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/CVector.h"
 #include "base/math/CVectorOps.h"
 #include "base/math/Matrix44.h"

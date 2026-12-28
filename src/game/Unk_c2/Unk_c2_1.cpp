@@ -1,7 +1,7 @@
 // Near gui/scripts/msemenu_ingame.lua's strings: takes the base name of the object's path (+0x58,
 // the text between the last '/' and the last '.'), calls the script function
-// "<name>.OnLuaLibrariesReloaded", then fn_71011b6b5c on the GUI root. Names and layouts are
-// placeholders.
+// "<name>.OnLuaLibrariesReloaded", then fn_71011b6b5c on the GUI root.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntString.h"
 #include "base/global/CRntStringAssign.h"
 #include "game/UnkGuiRoot.h"

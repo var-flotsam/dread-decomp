@@ -6,6 +6,7 @@
 // two words at their defaults. fn_7100ac7f08 records the hit that way (through the movement's virtual slot
 // 0x2a8) unless the class's bAllowMultipleHitsToSameEntity is set, and fn_7100ac79d8 looks an actor and part
 // up in the list. Also what spells the array, base::global::CRntVector<WeaponHit>, as a member.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "types.h"
 

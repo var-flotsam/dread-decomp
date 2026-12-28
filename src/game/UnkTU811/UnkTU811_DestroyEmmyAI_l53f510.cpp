@@ -1,6 +1,7 @@
 // CEmmyAIComponent's unit (tools/tu_map.py unit 811): the E.M.M.I. AI component's destructor. It takes its two
 // labels out of the render manager (fading out the sound that goes with the second), then its members go, last
-// first, and the base AI component. Names and layouts are placeholders.
+// first, and the base AI component.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/DeferredSet.h"
 #include "base/UnkDestructors.h"
 #include "base/global/CRntVector.h"

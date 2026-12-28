@@ -3,6 +3,7 @@
 // The parameter block that a large family of component handlers builds on the stack and hands to
 // fn_71006f4b0c (kind 5 uses the vtable g_unk_7101a25b10; other kinds have their own vtables and
 // store the kind at +0x34). Only the fields the handlers touch are named.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 
 #include "types.h"
 

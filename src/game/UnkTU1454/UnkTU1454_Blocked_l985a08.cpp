@@ -1,6 +1,7 @@
 // Unit 1454: whether nothing blocks the target: queries the collision tree with a circle (the grapple
 // tunable's value at +0x2c plus 50) placed at the target's position, and returns true when it hits
-// nothing. Names and layouts are placeholders.
+// nothing.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CGrappleBeamComponent.h"
 #include "game/CSamusGrappleMovementState.h"
 #include "game/UnkCircle2D.h"

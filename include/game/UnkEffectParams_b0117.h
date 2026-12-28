@@ -1,5 +1,6 @@
 #pragma once
 
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 
 // The block handed to the owner's +0x218 (fn_71010c7e6c); the vtable tells the kinds apart.

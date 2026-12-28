@@ -1,6 +1,7 @@
 // CAttackComponent unit (tools/tu_map.py): picks the damage source of a hit. A frozen owner gives none;
 // otherwise a playing modify-damage track whose sources include the hit's collider sets it, and the
-// owner's source lookup (virtual, at +0x240) may override it. Names and layouts are placeholders.
+// owner's source lookup (virtual, at +0x240) may override it.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "game/CCharClassAttackComponent.h"

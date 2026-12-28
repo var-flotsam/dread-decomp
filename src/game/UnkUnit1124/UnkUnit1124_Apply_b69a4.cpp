@@ -1,7 +1,7 @@
 // From unit 1124 of tools/tu_map.py (0x710070368c-0x7100703cf4, no reflected class): fn_71007038f4 marks the
 // object changed (+0xa8), optionally clears its three optional settings, takes each setting the argument has,
-// then copies the third setting's value (or zero) into the current value at +0x58. Names and layouts are
-// placeholders.
+// then copies the third setting's value (or zero) into the current value at +0x58.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/CVector.h"
 #include "game/UnkTU1124.h"
 #include "types.h"

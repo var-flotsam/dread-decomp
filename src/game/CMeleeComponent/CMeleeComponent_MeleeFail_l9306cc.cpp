@@ -1,6 +1,7 @@
 // CMeleeComponent's unit: plays the melee fail animation on the owner (the action filled in by its
 // CCharClassMeleeFailActionTrack), zeroes the owner's horizontal velocity while a track asks to ignore air
-// movement, then tells the other entity's AI. Names and layouts are placeholders.
+// movement, then tells the other entity's AI.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../game_s2/UnkSpitSend.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "game/ActionInsertRequest.h"

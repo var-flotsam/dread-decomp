@@ -1,7 +1,7 @@
 // Two sends in the CTakumakuAIComponent unit, both under kind 0xbb2ee0d16add63b8 with mode 0 to the
 // owner's sub-object at +0x220 (descriptors as UnkSpitSend, src/game_s2/UnkSpitSend.h), each
-// followed by setting the timer triple at +0x14748 from the tunable at +0x146c8 (addressed from the tunable's slot, pinned). Names are
-// placeholders.
+// followed by setting the timer triple at +0x14748 from the tunable at +0x146c8 (addressed from the tunable's slot, pinned).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../game_s2/UnkSpitSend.h"
 #include "game/CAnimationComponent.h"
 #include "game/UnkAnimationComponent.h"

@@ -1,6 +1,7 @@
 // CYamplotXAIComponent's unit: the base check (fn_71011074b8) narrowed by a probe: when a segment from the target
 // down 800 units hits something, the owner's enemy movement must follow a path (kind 1) and a side search from it
-// toward the hit must hold. Names and layouts are placeholders.
+// toward the hit must hold.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <functional>
 
 #include "base/math/CVector.h"

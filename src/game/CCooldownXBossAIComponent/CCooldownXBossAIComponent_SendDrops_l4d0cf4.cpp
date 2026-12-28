@@ -1,6 +1,7 @@
 // CCooldownXBossAIComponent's unit (tools/tu_map.py unit 754): sends the owner's animation the action that goes
 // with each lava drop: the start or the stop of a held one, picked by its kind's value in the current phase (or in
-// the component's own values), and the idle one of a free one. Names and layouts are placeholders.
+// the component's own values), and the idle one of a free one.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "base/reflection/CClass.h"
 #include "base/reflection/UnkClassGetters.h"

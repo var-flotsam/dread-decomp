@@ -1,7 +1,8 @@
 // Unit 2571 of tools/tu_map.py (no class hint): two small widgets. A list of videos with captions (count at
 // +0x8) that can be stopped (fn_7100ec9a24) and started (fn_7100ec9640: its toggle, labels and first video,
 // via the video manager created on first use), and a store of counters (enabled flag at +0x8) kept in the
-// game manager's blackboard (fn_7100ec78e8 writes true under a name). Names and layouts are placeholders.
+// game manager's blackboard (fn_7100ec78e8 writes true under a name).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CRntString.h"

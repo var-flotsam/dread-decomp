@@ -1,7 +1,8 @@
 // CMagnetSlidingBlockComponent's unit (tools/tu_map.py 1412): the slide's end (fn_710092073c). The rail's glow
 // goes to full, the timer restarts, the owner's object is told the "finished" id; once the block is used up its
 // rail goes dark and the "used" property is set in the current scenario's blackboard section; a running
-// vibration fades out. Names and layouts are placeholders.
+// vibration fades out.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/CountedRef.h"
 #include "base/UnkStrIdTable.h"
 #include "base/global/CStrId.h"

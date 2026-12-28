@@ -1,7 +1,8 @@
 // CMorphBallMovement's unit (hint only): whether the ball may leave the ground. Not while +0x200 is above
 // +0x22ac with +0xf9 set, not on a steep contact fn_71010d9638 accepts, not while turning with +0x2650 set,
 // not (in mode 1 with no contact) over a floor a downward probe finds and fn_71010d9638 accepts, and not
-// in the game manager's state of fn_7100df5a4c. Names and layouts are placeholders.
+// in the game manager's state of fn_7100df5a4c.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkDestructors.h"
 #include "base/math/CVector.h"
 #include "game/CCharacterMovement.h"

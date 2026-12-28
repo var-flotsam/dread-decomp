@@ -1,6 +1,7 @@
 // Unit 259 (the graphics system): loads the render resources of the shaders in a fixed list of 24
 // names and hands each to the program registry, keeping a reference; then looks up three
-// programs. Names and layouts are placeholders.
+// programs.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/core/CAsset.h"

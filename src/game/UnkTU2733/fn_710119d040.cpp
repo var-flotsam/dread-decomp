@@ -1,6 +1,7 @@
 // The language singleton's unit (tools/tu_map.py, unit 2733): the localized text for a key, looked up
 // as given and then in upper case; a missing one reads "[<key>]", and an empty text while the language
-// is not loaded (fn_710119d040). Names and layouts are placeholders.
+// is not loaded (fn_710119d040).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"

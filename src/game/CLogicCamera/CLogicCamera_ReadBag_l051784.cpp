@@ -1,6 +1,7 @@
 // CLogicCamera's unit (tools/tu_map.py unit 2655): sets a logic camera up from a property bag: its controller's id,
 // whether it is static, its position, direction and field of view, its extra distances and its interpolation. A
-// value the bag does not hold gets its default. Names and layouts are placeholders.
+// value the bag does not hold gets its default.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <algorithm>
 
 #include "../../game_aca57c/UnkBufferString.h"

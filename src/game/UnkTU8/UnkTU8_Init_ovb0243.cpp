@@ -1,6 +1,6 @@
 // Unit 8 of tools/tu_map.py (no name hint): a static initialiser. It builds the first global, clears a
-// block and five pairs of words, and registers the pairs' destructors with __cxa_atexit. Names and layouts are
-// placeholders.
+// block and five pairs of words, and registers the pairs' destructors with __cxa_atexit.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkAtExit.h"
 #include "types.h"
 

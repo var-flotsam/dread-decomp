@@ -1,7 +1,8 @@
 // Keyed arrays of string ids (8-byte keys, base::UnkKeyedArray's layout): the "set by key" slots
 // (CCollectionType +0x140 copy, +0x148 move). The key is searched for; when found, the id is
 // copy-assigned, or released in two steps and given the source's (the source left empty).
-// One over string ids, one over file-path ids. Names are placeholders.
+// One over string ids, one over file-path ids.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkCloneCalls.h"
 #include "base/UnkCollectionIter.h"
 #include "base/UnkDestructors.h"

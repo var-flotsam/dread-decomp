@@ -1,6 +1,7 @@
 // Takes the string id at +0x518 of the object at +0x14908, makes a handle of it
 // (fn_7100ae986c) and, unless the id is empty, passes the handle to three services of the
 // global registry (fn_71011437bc, fn_7100301860, fn_7100b30454).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "game/CAbilityEnergyWave.h"
 #include "game/CInventoryComponent.h"

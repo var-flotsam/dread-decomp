@@ -1,6 +1,6 @@
 // base::reflection's unit (tools/tu_map.py unit 79): adds a parent class's function attributes to the class's
 // own function of the same name, parameter by parameter, then marks the function inherited.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "base/reflection.h"
 #include "base/reflection/ReflectedAttributes.h"

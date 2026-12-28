@@ -1,7 +1,7 @@
 // base::reflection::CClass's unit (unit 72): the class's function (CClass+0x110, by name) that a
 // member field's string-id attribute under `key` names; null when the field has no such attribute, its
-// value is not a string id, or the class has no function by that name. Names and layouts are
-// placeholders.
+// value is not a string id, or the class has no function by that name.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "base/global/StrIdInline.h"
 #include "base/reflection/CClass.h"

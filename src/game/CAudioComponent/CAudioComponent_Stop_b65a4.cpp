@@ -2,7 +2,8 @@
 // (fn_71007195bc and fn_71007196d4): forget a sound object. Each 0xd0-byte entry of the first array
 // whose handle (+0x78) still names `object` gets the empty handle and its flag at +0xc0 set, and the
 // live count g_unk_717270f61c drops by one; each 0xb0-byte entry of the second array whose handle
-// (+0x0) names it gets its flag at +0xa9 set. Names and layouts are placeholders.
+// (+0x0) names it gets its flag at +0xa9 set.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CAudioComponent.h"
 #include "base/snd/SoundSlot.h"
 #include "game/UnkTU101.h"

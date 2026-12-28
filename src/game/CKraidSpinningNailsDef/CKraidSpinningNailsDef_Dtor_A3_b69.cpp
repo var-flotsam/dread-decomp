@@ -1,6 +1,7 @@
 // CKraidSpinningNailsDef's unit (tools/tu_map.py unit 909): a destructor (vtable 0x7101a538e0) freeing two
 // arrays of owned-object lists (game_s2/UnkOwnedList.h) at +0x118 and +0xf0, then the shared base's
-// destructor fn_71005dbe04. Names are placeholders.
+// destructor fn_71005dbe04.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkDestructors.h"
 #include "base/global/CRntVector.h"
 #include "game/CCharClassKraidAttack.h"

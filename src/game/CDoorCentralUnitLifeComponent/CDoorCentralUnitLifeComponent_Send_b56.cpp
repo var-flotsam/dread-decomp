@@ -2,11 +2,12 @@
 // fn_71008ca700 in state 1 (+0xc08); otherwise, when the owner (+0x30) has its sub-object at +0x220,
 // sends it the hash of "shieldclosed" (flag set) or "shieldclose" with mode 0 (as UnkSpitSend,
 // src/game_s2/UnkSpitSend.h), then, when the owner has the object fn_71005012bc finds and
-// fn_710024fbc8 says no for it, calls fn_710086c768 and fn_710024fa0c(1) on it. Names are
-// placeholders. fn_71008ca554 (same unit) calls fn_71008d8190, passes the flag at +0xc49 to
+// fn_710024fbc8 says no for it, calls fn_710086c768 and fn_710024fa0c(1) on it.
+// fn_71008ca554 (same unit) calls fn_71008d8190, passes the flag at +0xc49 to
 // fn_71008ca700 and clears it; when the owner has its sub-object at +0x220, sends it the id at +0x30
 // of the id table's entry at +0x1b40 (fn_7100031894; as CAbilityShinespark_Send_b55.cpp) with mode
 // 0; then calls fn_71007e9ea0(1) on the owner's object fn_710030a820 finds, if any.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../game_s2/UnkSpitSend.h"
 #include "base/global/CName.h"
 #include "game/CAbilityGhostAura.h"

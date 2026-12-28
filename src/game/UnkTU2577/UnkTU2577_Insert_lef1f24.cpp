@@ -1,5 +1,6 @@
 // CSubAreaManager::CTunableSubAreaManager unit (tools/tu_map.py unit 2577): moves an owned entry into the
-// array at the given index, shifting the later ones up. Names and layouts are placeholders.
+// array at the given index, shifting the later ones up.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "game/UnkOwnedEntry_b190.h"
 #include "game/UnkTU2577.h"

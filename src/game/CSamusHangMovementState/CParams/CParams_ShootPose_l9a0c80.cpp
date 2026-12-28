@@ -1,6 +1,7 @@
 // CSamusHangMovementState::CParams unit: when the owner's gun (+0x2a8) is busy, holds a ready hyper beam or
 // the game manager says so, plays the hang-to-shooting-pose transition on the owner's animation component
-// (+0x220) unless an ignore track plays; the tweak track fills the request in. Names and layouts are placeholders.
+// (+0x220) unless an ignore track plays; the tweak track fills the request in.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../../game_s2/UnkSpitSend.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkClassGetters.h"

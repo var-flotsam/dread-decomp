@@ -1,7 +1,7 @@
 // CBossAIComponent unit: the constructor. The behaviour-tree base constructor (fn_710036932c), the
 // vtable, then the boss's members from +0x146c8: an empty array, two landmark names, the landmark
 // positions, five game links, timers and flags, the life bar (fn_710035d4e0) and an empty string id.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/ErasedValueVector.h"

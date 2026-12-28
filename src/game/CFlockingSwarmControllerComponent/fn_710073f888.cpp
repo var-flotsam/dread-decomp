@@ -1,7 +1,8 @@
 // CFlockingSwarmControllerComponent unit (unit 1158 of tools/tu_map.py): sends the swarm to the node nearest its
 // target. When a route to that node is found, the route's points become the swarm's path, every member
 // joins the current group's first node (a member changing group leaves its old one first) and is set
-// facing the group's second node. Names and layouts are placeholders.
+// facing the group's second node.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 
 #include "base/global/CRntVector.h"

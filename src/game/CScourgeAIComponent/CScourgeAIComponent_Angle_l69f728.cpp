@@ -1,6 +1,7 @@
 // CScourgeAIComponent's unit (tools/tu_map.py): finds the target point (fn_710069f92c) and writes its
 // distance from a position and its signed angle in degrees from an axis (signed by a second axis,
-// clamped to a half turn). Names and layouts are placeholders.
+// clamped to a half turn).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 
 #include "base/math/CVector.h"

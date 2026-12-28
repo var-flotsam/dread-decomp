@@ -6,7 +6,8 @@
 // scroll handle and posts g_unk_71729f0298), the show (focus remembered at +0x2b8 as a weak handle, "OnShow",
 // the modal panel's set watched at +0x310), the close (event 0x2b to the on-close set at +0x230, focus handed
 // back, the Samus menu's flag cleared when the focus was a GUI::CList in menu state 8, else the environment
-// manager told) and the destructor. Names and layouts are placeholders.
+// manager told) and the destructor.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/DeferredSet.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CRntString.h"

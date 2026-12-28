@@ -2,7 +2,7 @@
 
 // UnkTU2550: functions of this translation unit that other files call (tools/tu_map.py unit 2550,
 // 0x7100dde0c8-0x7100ddebbc). One declaration per function: include this instead of declaring one.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 
 struct UnkIceShard_ovb0122;

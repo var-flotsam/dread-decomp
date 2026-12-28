@@ -2,7 +2,8 @@
 // blackboard section of the current scenario (fn_71010472e0 creates it when missing; the property's name
 // looked up in the key list at +0x290, count +0x298, values at +0x288, as in
 // CEventScenarioComponent_b46.cpp) and, when it is found, switches the entity at +0x18 on unless dead
-// (fn_7100232864). Names and layouts are placeholders.
+// (fn_7100232864).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "game/CBlackboard.h"
 #include "game/CChozoCommanderXLifeComponent.h"

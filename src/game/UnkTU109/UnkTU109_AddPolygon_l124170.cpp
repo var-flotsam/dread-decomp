@@ -1,6 +1,6 @@
 // Unit 109: builds an empty polygon, sets it up with a flag, inserts it into a polygon array at an index
-// and returns the polygon now at that index (growing the array to it first). Names and layouts are
-// placeholders.
+// and returns the polygon now at that index (growing the array to it first).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/global/CRntVector.h"

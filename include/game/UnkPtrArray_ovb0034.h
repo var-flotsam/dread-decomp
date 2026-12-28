@@ -1,5 +1,6 @@
 #pragma once
 
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 
 // An array of pointers that owns its storage (0x28 bytes, laid out as base::global::CRntVector).

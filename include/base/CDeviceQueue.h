@@ -4,6 +4,7 @@
 // base::file::CDeviceQueue::refl_GetClass builds; size 0x40). A device that forwards each call
 // to a list of devices in order, stopping at the first that doesn't report success. The device
 // interface and the list keep placeholder names; members keep offset-based ones.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 
 #include "base/UnkLinkedList.h"
 #include "base/global/CRntVector.h"

@@ -1,5 +1,6 @@
 // Collects the entries (0x30 bytes each, array at +0x48) whose key matches into `out`,
 // first notifying the owner through a virtual for each entry with its flag set.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "game/UnkStruct_71008651c8_Entry.h"
 #include "types.h"

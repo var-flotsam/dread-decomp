@@ -2,6 +2,7 @@
 // several parameters, three values from its transform, the table entry for its key in the
 // navmesh manager's current mesh (game/UnkNavMeshManager.h; the manager is created on first
 // use), and two derived pointers.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/Matrix44.h"
 #include "base/global/CRntVector.h"
 #include "game/CCharClassAIComponent.h"

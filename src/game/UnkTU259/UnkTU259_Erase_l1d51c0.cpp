@@ -1,5 +1,6 @@
 // Unit 259: erases a record from an array of resource references with a string id per record
-// alongside, by moving the last record and id into its place. Names and layouts are placeholders.
+// alongside, by moving the last record and id into its place.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/core/CAsset.h"

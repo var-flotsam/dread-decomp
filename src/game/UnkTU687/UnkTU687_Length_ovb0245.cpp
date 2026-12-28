@@ -2,7 +2,8 @@
 // when the owner's (+0x8) actions (+0x220) have the uppercut timeline (fn_7101176e0c), the length of the translation
 // of the motion fn_71007142e8 sets up as that timeline reports it over its whole duration (fn_7100b8b3bc), as
 // src/game/CChozoCommanderAirChargeAttack/CChozoCommanderAirChargeAttack_Charge_ovb0113.cpp builds the end
-// offset. Names and layouts are placeholders.
+// offset.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 
 #include "game/CAnimationComponent.h"

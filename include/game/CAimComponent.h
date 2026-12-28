@@ -1,7 +1,8 @@
 #pragma once
 
 // The aim component (unit 437 of tools/tu_map.py; CAimComponent by its reflection hint): its message handler
-// and its target record, the one layout every source of the unit uses. Names and layouts are placeholders.
+// and its target record, the one layout every source of the unit uses.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CAbilityShinespark.h"
 #include "game/UnkAssignedSlot.h"
 #include "types.h"

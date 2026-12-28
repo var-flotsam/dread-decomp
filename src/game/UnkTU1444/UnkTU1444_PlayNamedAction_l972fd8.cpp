@@ -1,6 +1,7 @@
 // Unit 1444 of tools/tu_map.py: plays the owner's animation action that a string id names: tells the AI
 // first (keeping its answer in the stored object), then picks the action's variant by `flag` and the unit's
-// flags. Names and layouts are placeholders.
+// flags.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "base/global/timeline/TLayers.h"
 #include "game/CAnimationComponent.h"

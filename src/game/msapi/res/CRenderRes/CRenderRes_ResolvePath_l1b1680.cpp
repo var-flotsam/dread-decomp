@@ -1,7 +1,7 @@
 // msapi::res::CRenderRes's unit (tools/tu_map.py unit 238): builds the file path of a render resource
 // from its key: the directory its name picks (post-process or shader sources by platform, or surfaces),
 // then the name, '.', the type, '.' and the extension, and returns the type and path pair.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../../../game_aca57c/UnkBufferString.h"
 #include "base/UnkResKey.h"
 #include "base/UnkStrIdPathPair.h"

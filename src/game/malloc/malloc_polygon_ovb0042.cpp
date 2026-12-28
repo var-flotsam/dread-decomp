@@ -1,6 +1,7 @@
 // tools/tu_map.py unit 110: a polygon's vertex at an index (the polygon of fn_7100130ab0's callers in
 // src/engine/SystemStartup.cpp), base::global::CRntVector::GrowAt inlined: an index past the end grows the
-// vertex array first. Names and layouts are placeholders.
+// vertex array first.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "base/math/UnkZeroVector3.h"
 #include "types.h"

@@ -2,7 +2,7 @@
 
 // UnkTU1325: functions and globals of this translation unit that other files use (tools/tu_map.py unit 1325,
 // 0x710086f350-0x710087043c). One declaration per function: include this instead of declaring one.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 void fn_710086f870(void* block, void* arg);
 struct UnkTimedList_b0169;

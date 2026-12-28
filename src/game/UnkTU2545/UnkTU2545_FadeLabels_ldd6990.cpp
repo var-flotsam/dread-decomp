@@ -1,6 +1,6 @@
 // Unit 2545 (tools/tu_map.py): polls for a skip and, unless the step is to be passed over (field_0xbc),
 // fades the panel's labels in over half a second, then (or when skipped) moves to state 8.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkGuiDisplayObject.h"
 #include "base/UnkCountedArray.h"
 #include "game/UnkTU2545.h"

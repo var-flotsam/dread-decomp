@@ -1,5 +1,6 @@
 // CFXComponent unit: calls vf_0x158 on every effect of the list at +0x50 and, for an effect of kind 4, hands
-// its part at +0x20 to fn_7100206e84; then the base step. Names and layouts are placeholders.
+// its part at +0x20 to fn_7100206e84; then the base step.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CComponent.h"
 #include "types.h"
 

@@ -1,5 +1,6 @@
 // A vector through the rotation part of a matrix (unit 54, the math helpers; fn_710007a400 in
 // src/game_s1/fn_7100078c9c.cpp calls it).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/Matrix44.h"
 #include "game/UnkXformNode.h"
 

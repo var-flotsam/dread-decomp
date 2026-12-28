@@ -1,6 +1,7 @@
 // Unit 2648: erases the node a string id names from a chained hash map (hashed by the two words at +0x30 of
 // the id's string): the node is unlinked from its bucket chain and from the list of all nodes, its value and
-// id are destroyed and it is freed; returns the node before it in the list. Names and layouts are placeholders.
+// id are destroyed and it is freed; returns the node before it in the list.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "game/UnkTU2647.h"

@@ -2,6 +2,7 @@
 // (0xdeaddead), destroys a member at 0x80 (fn_7100216934), drops a counted object at 0x78 (count
 // at +0x54, freed by fn_710001737c) and releases a string id at 0x10; it has no base destructor.
 // fn_710019e82c is a smaller relative.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 
 #include "base/UnkCloneHelpers.h"
 #include "base/core/CAsset.h"

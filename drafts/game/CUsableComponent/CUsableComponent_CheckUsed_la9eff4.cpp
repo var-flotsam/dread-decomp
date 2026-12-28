@@ -1,8 +1,8 @@
 // CUsableComponent's unit (tools/tu_map.py): unless the usable is already marked used (+0xf8), reads
 // the flag stored under the unit's property g_unk_7172753198 in the blackboard section its vf_0x2d8
 // names; when found, copies it to +0xf8 and +0x538, and while it is clear sends the owner's (+0x30)
-// sub-object at +0x220 the hash at +0x30 of the record +0x150 of +0x500. Names and
-// layouts are placeholders.
+// sub-object at +0x220 the hash at +0x30 of the record +0x150 of +0x500.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../../src/game_s2/UnkSpitSend.h"
 #include "base/global/CStrId.h"
 #include "game/CBlackboard.h"

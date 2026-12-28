@@ -1,5 +1,6 @@
 // UnkTU811 (CEmmyAIComponent's unit): whether the owner is out of the player's view and far enough from its
-// target, told to the game manager's watchers as the opposite flag. Names and layouts are placeholders.
+// target, told to the game manager's watchers as the opposite flag.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/DeferredSet.h"
 #include "base/UnkCloneHelpers.h"
 #include "base/math/CVectorOps.h"

@@ -5,6 +5,7 @@
 // fn_710002ed98 builds it, fn_71000810cc), and a base::global::CRntFile can read its contents in place
 // (CRntFile::buffer). The class's name is inferred from what it does; the member and method names are
 // inferred too.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 
 #include <new>
 

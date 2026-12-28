@@ -1,5 +1,5 @@
 // UnkTU2772 (nn::atk): updates every idle emitter of the list, then runs the second step on every idle one.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkAtkEmitter.h"
 #include "game/UnkAtkListLink_b0148.h"
 #include "game/UnkTU2772.h"

@@ -1,6 +1,7 @@
 #pragma once
 // The boss AI component as CBossAIComponent's unit (tools/tu_map.py unit 549) reads it: the combat start
-// (fn_71003b0300's caller) and the "boss discovered" flag (fn_71003b0300). Names and layouts are placeholders.
+// (fn_71003b0300's caller) and the "boss discovered" flag (fn_71003b0300).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/CountedRef.h"
 #include "base/global/StringPool.h"
 #include "game/UnkLifeHolder.h"

@@ -1,6 +1,6 @@
 // CChozoRobotSoldierCannonShotAttack's unit: after a shot, sets the wait before the next one from the current
 // pattern entry and the number of shots fired, or, when there is to be none, the time to finish the attack.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CChozoRobotSoldierCannonShotPattern.h"
 #include "game/UnkActor.h"
 #include "game/UnkTU1501.h"

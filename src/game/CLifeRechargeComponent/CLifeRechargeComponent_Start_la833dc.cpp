@@ -1,6 +1,6 @@
 // CLifeRechargeComponent's unit (tools/tu_map.py unit 1592): after the base step, triggers the three
 // effects of the owner's world and plays the recharge sound with its fixed parameters.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CStrId.h"
 #include "game/CFXComponent.h"

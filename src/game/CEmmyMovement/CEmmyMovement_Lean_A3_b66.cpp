@@ -1,6 +1,7 @@
 // CEmmyMovement's unit (tools/tu_map.py unit 814): fn_7100571660. In state 1 with a sub-state of
 // 2, 3 or 4, the value at +0x9e8 picks the sub-state (at least 0.7: 2; below -0.7: 4; else 3),
-// which is requested (fn_71010cc214) when it differs. Names and layouts are placeholders.
+// which is requested (fn_71010cc214) when it differs.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CEnemyMovement.h"
 #include "types.h"
 

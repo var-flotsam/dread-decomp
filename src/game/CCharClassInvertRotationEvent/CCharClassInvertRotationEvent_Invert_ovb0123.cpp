@@ -1,7 +1,7 @@
 // CCharClassInvertRotationEvent's unit (tools/tu_map.py): the event negates the angles of the
 // target actor's transform (+0x38, game/UnkXformNode.h), notifies the actor through its slot 0x118
-// (mode 2) when the event's flag (+0xc) is set, and marks the actor's +0x3c0. Names and layouts are
-// placeholders.
+// (mode 2) when the event's flag (+0xc) is set, and marks the actor's +0x3c0.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkXformNode.h"
 #include "types.h"
 

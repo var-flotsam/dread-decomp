@@ -1,5 +1,6 @@
 // GUI::CSlotOptionsComposition: stores a mode at +0x230, then builds a GUI event of kind 0 for itself
-// and hands it to its own vf_0x1a8. The layout is a placeholder.
+// and hands it to its own vf_0x1a8.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkGuiEvent.h"
 
 struct UnkSlotOptions_A5_b69 : UnkGuiDisplayObject {

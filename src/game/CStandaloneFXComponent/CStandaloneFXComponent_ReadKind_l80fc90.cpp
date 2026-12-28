@@ -1,6 +1,6 @@
 // CStandaloneFXComponent's unit: fn_710080fc90 reads an effect file's kind from its path's extension
-// ("bcptl" is 0, "bcmdl" 3); false when the path has no extension or another one. Names and layouts are
-// placeholders.
+// ("bcptl" is 0, "bcmdl" 3); false when the path has no extension or another one.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CRntString.h"
 #include "base/global/CRntStringAssign.h"

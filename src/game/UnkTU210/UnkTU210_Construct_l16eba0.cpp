@@ -1,6 +1,6 @@
 // Unit 210 (no known name): a particle emitter's constructor: builds its particle buffers from the definition, its
 // drawable, the list of free particle indices and the four corners of a particle's quad.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/global/CRntVector.h"

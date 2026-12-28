@@ -1,5 +1,6 @@
 #pragma once
 
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/SDropProbabilities.h"
 #include "game/UnkDropItemName_ovb0136.h"
 #include "game/UnkDropItemVec3_ovb0136.h"

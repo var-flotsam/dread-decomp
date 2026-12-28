@@ -4,6 +4,7 @@
 // no RTTI, reflected type or string names them): an interface without data, at +0x40 of CPositionalSoundComponent and at
 // +0xad0 of CAreaSoundComponent, whose own functions fill its virtual table (the second table of each class).
 // fn_7100106024 keeps it in the sound, at +0x80.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 
 struct UnkSound;

@@ -1,6 +1,7 @@
 // Constructor of a node: runs its base constructor, sets the vtable, names seven string ids,
 // initialises its flag and number fields, leaves an id as the empty string and builds a string
 // with inline storage.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/global/CRntString.h"

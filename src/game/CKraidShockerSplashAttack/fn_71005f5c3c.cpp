@@ -1,7 +1,8 @@
 // CKraidShockerSplashAttack's unit (tools/tu_map.py unit 917): spawns a shocker splash. Loads its actor
 // definition, places it at the owner's splash node (else the owner's position), and gives its movement
 // component a direction 45 degrees up, facing the owner's way, and the launch speed that reaches the
-// player. Names and layouts are placeholders.
+// player.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/Matrix44.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkClassGetters.h"

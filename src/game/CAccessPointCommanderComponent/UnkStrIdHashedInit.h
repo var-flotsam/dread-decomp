@@ -2,6 +2,7 @@
 // A string id built in place from a literal whose length and hash the caller computed at compile
 // time (fn_71000406dc). The hash is fn_7100001570's: the reflected CRC-64 (ECMA polynomial) with an
 // all-ones initial value and no final xor.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "types.h"
 

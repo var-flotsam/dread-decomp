@@ -1,7 +1,8 @@
 // CMorphBallMovement's unit (tools/tu_map.py unit 1428): the morph ball leaving its current state. A ball
 // still rolling stops (fn_710093efdc) and, unless it was falling fast enough, keeps going; a landing ball is
 // swept against the collision tracker along its velocity and moved to where it hits; then the movement is
-// reset (direction, input) and the step is marked done (+0x2489). Names and layouts are placeholders.
+// reset (direction, input) and the step is marked done (+0x2489).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 
 #include "base/math/CVector.h"

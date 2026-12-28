@@ -2,7 +2,8 @@
 // fn_7100fbf55c in src/game/lua_bind/lua_lib_PushTyped_b49a6.cpp): a display object (fn_71010bef20) or a
 // game object (fn_71010beee0) is read as itself and stored through the value (fn_710009d7a8, typed by
 // fn_7100fc036c or fn_7100231b40); anything else, or a failed read, goes through the generic reader
-// fn_7100fc22a0 with mode 2. Names and layout are placeholders.
+// fn_7100fc22a0 with mode 2.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkCloneHelpers.h"
 #include "base/reflection/CClass.h"
 #include "base/reflection/UnkClassGetters.h"

@@ -1,5 +1,6 @@
 // CEnemyMovement's unit: start. Runs the base, caches a flag, hooks a callback up to the owner's
-// track and, unless the manager is busy, notifies the subclass of the previous flag. Names and layouts are placeholders.
+// track and, unless the manager is busy, notifies the subclass of the previous flag.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CAbilityGhostAura.h"
 #include "game/CAnimationComponent.h"
 #include "game/CCharacterMovement.h"

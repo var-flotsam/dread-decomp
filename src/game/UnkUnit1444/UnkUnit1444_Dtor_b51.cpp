@@ -1,7 +1,7 @@
 // Unit 1444 of tools/tu_map.py (no name hint): the destructor pair of its class. It frees the array
 // of 0x18-byte entries at +0x208, destroys the member at +0x90 (vtable g_unk_7101a6bff8, with a
-// 0x100-byte object at its +0x40) and runs the base destructor fn_7100969058. Names and layouts are
-// placeholders.
+// 0x100-byte object at its +0x40) and runs the base destructor fn_7100969058.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "game/UnkObject_0x100.h"
 #include "game/UnkTU1130.h"

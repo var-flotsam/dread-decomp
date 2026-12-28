@@ -1,6 +1,7 @@
 // CGameManager's unit (tools/tu_map.py unit 2553): what the game manager does once its fade is over: it calls the
 // Lua function asked for (fn_7100df6be8 keeps its name, its parameter format and the parameters) with one argument
-// for each letter of the format, then the callback asked for. Names and layouts are placeholders.
+// for each letter of the format, then the callback asked for.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <cstdio>
 #include <memory>
 

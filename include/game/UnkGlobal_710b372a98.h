@@ -2,6 +2,7 @@
 
 // A large global object (reached through the GOT) whose flag at +0x318367c blocks the requests
 // fn_71001c2764 and fn_71001c28f8 forward. Only that flag is known.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 
 #include "types.h"
 

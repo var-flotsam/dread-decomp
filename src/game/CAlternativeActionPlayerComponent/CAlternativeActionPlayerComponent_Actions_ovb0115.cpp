@@ -4,7 +4,8 @@
 // (+0x90); fn_710071263c grows the arrays (as CAlternativeActionPlayerComponent_Add_A3_b74.cpp uses it).
 // fn_7100711c88 plays the request the owner's CCharClassTweakAbortAlternativeActionTrack fills in;
 // fn_71007121e0 builds a named request (an ActionInsertRequest and a name) and fn_7100711fe8 plays an
-// entry's animation once a random draw falls under its building chance. Names and layouts are placeholders.
+// entry's animation once a random draw falls under its building chance.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../game_s2/UnkSpitSend.h"
 #include "base/DeferredSet.h"
 #include "base/global/CRntSmallDictionary.h"

@@ -1,6 +1,7 @@
 // CSamusMagnetGloveMovementState::CParams unit: on a CCharClassCheckMagnetShotEndEvent, unless the owner's gun
 // (+0x2a8) holds a ready hyper beam, is busy or the game manager says so, sends the owner's animation component
-// (+0x220) the shot-end request for the params' pose kind. Names and layouts are placeholders.
+// (+0x220) the shot-end request for the params' pose kind.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../../game_s2/UnkSpitSend.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkClassGetters.h"

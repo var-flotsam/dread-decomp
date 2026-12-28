@@ -1,6 +1,7 @@
 #pragma once
 
-// One object that 2 files viewed in part (fn_7100e8d8b0 returns it to both; views of 14040384 and 14040904 bytes whose shared offsets agree). Names and layouts are placeholders.
+// One object that 2 files viewed in part (fn_7100e8d8b0 returns it to both; views of 14040384 and 14040904 bytes whose shared offsets agree).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 #include "base/global/CStrId.h"
 

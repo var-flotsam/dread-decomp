@@ -1,7 +1,7 @@
 // CVulkranMagmaBallMovementComponent's unit: the hit test. When the ball hits the player and the player
 // is in the state at fn_7100623810 (+0x340), it records a bounce (owner position, reversed direction,
-// angle) and sends it out through two virtual hooks; anything else goes to the base test. Names and
-// layouts are placeholders.
+// angle) and sends it out through two virtual hooks; anything else goes to the base test.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 
 #include "base/global/CFilePathStrId.h"

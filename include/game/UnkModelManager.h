@@ -5,6 +5,7 @@
 // system/engine/models/{damage,damagehard,selected_hi,selected_lo,sedisolve,sedisolver}.bcmdl and
 // system/fx/custommaterials/immune.bcmdl), two chained maps and two pooled containers. Names and
 // the layout of the parts are placeholders inferred from the code.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 
 #include "base/BlockFreeList.h"
 #include "base/UnkChainedMap.h"

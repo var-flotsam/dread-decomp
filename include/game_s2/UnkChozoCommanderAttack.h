@@ -4,6 +4,7 @@
 // puts fn_7100426b54 in): the owner actor sits at +0x8. The derived states pass themselves to the
 // functions of the base unit. Only the members those functions touch are spelled out; the name and
 // the layout are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 
 #include "game/UnkActor.h"
 #include "types.h"

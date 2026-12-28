@@ -1,7 +1,8 @@
 // CDisplayObjectContainer's unit (unit 2748): the hit test of an Enabled container. Asks the children for the
 // object at the point (when the flag at +0x189 is set or the container's vf_0x208 finds the point in it),
 // first to last, until one answers (or all of them, the last answer counting, with `all` set); if none does,
-// the container's own test (fn_71011cff5c) decides. Names and layouts are placeholders.
+// the container's own test (fn_71011cff5c) decides.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/GUI/CDisplayObjectContainer.h"
 #include "game/UnkTU2747.h"
 #include "types.h"

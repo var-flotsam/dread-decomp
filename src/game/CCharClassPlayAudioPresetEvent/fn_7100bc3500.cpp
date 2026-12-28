@@ -2,6 +2,7 @@
 // line (fn_7100067ebc), then the middle class's string ids at 0x10 and 0x18, file path at 0x20,
 // refcounted pointer at 0x28 (count at 0x54, freed by fn_710001737c) and 9 plain bytes at 0x30
 // (copied as one block); the class's own vtable last. Two identical copies each.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/UnkCloneRecords.h"

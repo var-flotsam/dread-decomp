@@ -1,6 +1,6 @@
 // CGroundShockerAIComponent's unit: casts a segment straight down from the owner's position plus an offset and,
 // when it hits, gives the hit point and its distance from the start (-1 as the distance otherwise).
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/RefCounted.h"
 #include "base/math/CVector.h"
 #include "base/math/CVectorOps.h"

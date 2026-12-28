@@ -1,6 +1,6 @@
 // Unit 2602 of tools/tu_map.py: the entry kept under a string id in a dictionary, added when there is none:
 // a new entry is built, moved into the dictionary, named after the id, and the id is added to its list.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/global/CRntDictionary.h"

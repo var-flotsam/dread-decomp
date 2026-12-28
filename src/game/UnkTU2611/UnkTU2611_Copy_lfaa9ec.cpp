@@ -1,6 +1,7 @@
 // UnkTU2611 (tools/tu_map.py unit 2611): the copy constructor of a sub-area's 0x188-byte record: every member
 // is default-constructed (empty ids, empty lists with flags 0xf, cleared counters and flags), then, unless
-// the source is the record itself, each is assigned from the source's. Names and layouts are placeholders.
+// the source is the record itself, each is assigned from the source's.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/global/CRntVector.h"

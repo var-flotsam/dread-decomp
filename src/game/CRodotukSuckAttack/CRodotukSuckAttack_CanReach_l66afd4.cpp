@@ -1,7 +1,8 @@
 // CRodotukSuckAttack's unit: whether the attack reaches the target. The target (or, when `bones` is set and it is
 // out of the cone, its damage collider or its "RightLeg003") has to lie within `max_angle` of the owner's up axis
 // as seen from `back` below the owner, more than `reach` along that axis, and nothing in the collision tree may
-// stand between the two. Names and layouts are placeholders.
+// stand between the two.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkDestructors.h"
 #include "base/global/CStrId.h"
 #include "base/math/CVector.h"

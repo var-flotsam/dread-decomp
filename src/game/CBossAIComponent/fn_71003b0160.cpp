@@ -1,6 +1,7 @@
 // Gets the value (+0x54) of the target the holder at +0x147a0 points at, reporting whether there is one.
 // In state 1 it first builds a counted reference with fn_710023b580 on the member at +0x14770, hands it
 // to the holder (fn_7100234f78) and moves to state 2.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/CountedRef.h"
 #include "game/UnkTargetHolder.h"
 #include "game_s2/WeakHandle.h"

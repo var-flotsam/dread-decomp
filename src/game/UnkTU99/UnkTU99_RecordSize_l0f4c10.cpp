@@ -1,5 +1,6 @@
 // Unit 99 (CTunableSoundSystemATK): records the source's size plus one in the current section,
-// growing the section list to reach it. Names and layouts are placeholders.
+// growing the section list to reach it.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "types.h"

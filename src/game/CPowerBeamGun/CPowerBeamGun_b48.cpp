@@ -1,7 +1,7 @@
 // CPowerBeamGun unit (tools/tu_map.py): fn_7100853674 takes the gun's shot flags (vtable slot 0x198),
 // adds 0x8000000 when the shot asks for it (+4) and the owner's inventory holds the diffusion beam
-// (ITEM_WEAPON_DIFFUSION_BEAM, fn_71011428bc), and hands them to slot 0x1d8. Names and layouts are
-// placeholders.
+// (ITEM_WEAPON_DIFFUSION_BEAM, fn_71011428bc), and hands them to slot 0x1d8.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "game/CInventoryComponent.h"
 #include "game/UnkGameBlackboard.h"

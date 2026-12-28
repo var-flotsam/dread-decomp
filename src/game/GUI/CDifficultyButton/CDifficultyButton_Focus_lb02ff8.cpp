@@ -1,7 +1,8 @@
 // GUI::CDifficultyButton's unit (tools/tu_map.py unit 1666): gaining focus. After the button's own focus
 // step it fills the main menu's pop-up: the description label gets the button's text (+0x2b0), the image
 // sprite the button's image (+0x2e0), greyed when the difficulty is locked (+0x2a0), the "Accept" label is
-// dimmed when locked, and the lock icon shows the lock. Names and layouts are placeholders.
+// dimmed when locked, and the lock icon shows the lock.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../../game_s7/UnkGuiS7.h"
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"

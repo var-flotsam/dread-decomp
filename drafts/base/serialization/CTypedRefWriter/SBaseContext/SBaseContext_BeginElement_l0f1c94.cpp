@@ -1,7 +1,8 @@
 // Unit 94 (base::serialization::CTypedRefWriter's unit): begins an element of the innermost context's collection:
 // opens a context for the element's value and points it at the element under the key, at the arguments of the
 // function that creates elements, or at a new value. Answers 1 to read the element and 2, with the context closed
-// again, to skip it. Names and layouts are placeholders.
+// again, to skip it.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkCloneHelpers.h"
 #include "base/UnkNoArg.h"
 #include "base/reflection.h"
@@ -201,23 +202,23 @@ s32 fn_71000f1c94(UnkReadTarget* target, UnkReadFrame_0108f0* frame, const Typed
             child->constructor = context->create_element;
             const UnkReflValue& object = context->parent->value;
             SetReference(&child->object, object.type, ValueAddress(object));
+            UnkReflSelf* const element_type = context->element_type;
+            UnkReflSelf* const dynamic_type = context->dynamic_type;
             using BindFn = u64 (*)(void*, const CType*, UnkNoArg, void*, const UnkReflValue*, UnkReflSelf*);
             child->bound_arguments = reinterpret_cast<BindFn>(&fn_71000f01d0)(
                 child->arguments, context->type, UnkNoArg(), context->create_element, &context->key,
-                context->dynamic_type ? context->dynamic_type : context->element_type);
+                dynamic_type ? dynamic_type : element_type);
         } else {
             fn_71000a2014(&child->value, collection_type->m_element);
         }
     } else if (is_checked && has_element) {
         UnkReflTypedPtr dynamic = fn_710009c460(UnkValueRef_l0f1c94(child->value));
-        if (!fn_710009d50c(reinterpret_cast<const CType*>(dynamic.type), type))
-            is_skipped = true;
+        is_skipped = !fn_710009d50c(reinterpret_cast<const CType*>(dynamic.type), type);
     }
 
-    s32 result = 1;
     if (is_skipped || (!context->create_element && !child->value.type)) {
         SetCount(self, self->count - 1);
-        result = 2;
+        return 2;
     }
-    return result;
+    return 1;
 }

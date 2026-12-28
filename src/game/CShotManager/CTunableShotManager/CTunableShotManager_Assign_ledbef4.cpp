@@ -1,5 +1,6 @@
 // CShotManager::CTunableShotManager's unit (tools/tu_map.py, unit 2576): the copy-assignment of a record of
-// eight file-path ids, which does nothing when assigned to itself. Names and layouts are placeholders.
+// eight file-path ids, which does nothing when assigned to itself.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CFilePathStrId.h"
 struct UnkSlot_0x40;  // scratch: header declaration with the result changed to UnkSlot_0x40*
 // fn_7100edbef4 is declared in game/CShotManager/CTunableShotManager.h.

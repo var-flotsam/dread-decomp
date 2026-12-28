@@ -2,6 +2,7 @@
 // destroy the entry an index iterator names, then move each later entry down one and destroy the moved-from one.
 // The index goes through a byte offset from the vector itself (build/b67/b67a6.md). Elements: UnkReflValue (copy
 // constructor fn_71000a179c, destructor fn_71000a1c60) and CRntString (move fn_710007eab4, destructor fn_710007ecd4).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/UnkStrIdPathPair.h"

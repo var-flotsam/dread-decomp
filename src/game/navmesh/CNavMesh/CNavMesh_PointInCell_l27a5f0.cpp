@@ -1,5 +1,6 @@
 // navmesh::CNavMesh: whether a 2D point lies inside the polygon of one of the mesh's cells (even-odd
-// crossing test over the cell's sides). Names and layouts are placeholders.
+// crossing test over the cell's sides).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/CVector.h"
 #include "game/UnkNavMeshCell.h"
 #include "game/navmesh/CNavMesh.h"

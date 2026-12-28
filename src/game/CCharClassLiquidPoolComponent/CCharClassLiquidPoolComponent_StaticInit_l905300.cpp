@@ -1,7 +1,8 @@
 // CCharClassLiquidPoolComponent's unit (tools/tu_map.py unit 1394): the unit's static initialiser. The header
 // data, the component's and CLiquidPoolBaseComponent's classes, the iterator value types of
 // CRntSmallDictionary<CStrId, CAABox2D> and the dictionary type, the enum CLiquidPoolBaseComponent::ELiquidType
-// with its int converters, then the splash effect paths. Names and layouts are placeholders.
+// with its int converters, then the splash effect paths.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkAtExit.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CStrId.h"

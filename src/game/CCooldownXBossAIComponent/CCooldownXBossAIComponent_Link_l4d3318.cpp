@@ -1,6 +1,6 @@
 // CCooldownXBossAIComponent unit: while the component is active, links its two lazily resolved targets and
 // clears a flag on the first one's component; hooks a callback up to the picked object.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/CountedRef.h"
 #include "base/UnkDestructors.h"
 #include "game/CBossAIComponent.h"

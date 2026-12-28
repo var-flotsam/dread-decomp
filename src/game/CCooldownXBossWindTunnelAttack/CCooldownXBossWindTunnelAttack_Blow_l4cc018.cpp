@@ -1,6 +1,7 @@
 // CCooldownXBossWindTunnelAttack's unit (tools/tu_map.py): each frame, sets the wind strength the player feels
 // from the distance between the player and the boss along the tunnel, in bands that fade into each other over 100
-// units. Names and layouts are placeholders.
+// units.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/reflection/UnkClassGetters.h"
 #include "game/UnkActor.h"
 #include "game/UnkAnimationComponent.h"

@@ -1,6 +1,7 @@
 // CHeatableShieldComponent unit (unit 1322): adds a named entry to the shield's entries (+0x40) when it is
 // not there yet, then sets its ids and flag from the arguments and looks up the slot its first id's hash
-// names in the owner's (+0x30) table. Names and layouts are placeholders.
+// names in the owner's (+0x30) table.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/global/CStrId.h"

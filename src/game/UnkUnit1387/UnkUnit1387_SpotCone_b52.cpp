@@ -2,7 +2,8 @@
 // (+0x120, its data at +0x138 -> +0x78), fn_71008e9f70. The intensity (+0xac, at least 0) and the
 // range (+0xb0, at least 5; fn_710020c9ac) are set, then the inner and outer cone angles (+0xb4,
 // +0xb8, clamped to 0..180 degrees, the outer one raised to 5 first) with the cosines of their halves; the light is marked dirty
-// (+0x1b8). Names and layouts are placeholders.
+// (+0x1b8).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkTU290.h"
 #include "types.h"
 

@@ -1,6 +1,7 @@
 // GUI::CList unit: lays out the visible entries (first to last): shows each one and, for buttons,
 // places it, its background and its label, sizing them to an equal share of the list when the list's
-// bDebugBehaviour (+0x260) is set. Names and layouts are placeholders.
+// bDebugBehaviour (+0x260) is set.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/CVector.h"
 #include "base/reflection/CClass.h"
 #include "base/reflection/UnkClassGetters.h"

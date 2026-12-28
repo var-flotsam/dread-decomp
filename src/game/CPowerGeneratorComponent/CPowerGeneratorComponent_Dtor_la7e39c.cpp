@@ -1,7 +1,8 @@
 // CPowerGeneratorComponent's unit (tools/tu_map.py unit 1588): the destructor of the class whose vtable
 // the constructor in UnkPowerGeneratorCtor.cpp stores. The listener at +0x140,
 // the callback lists at +0xf8 and +0xb8, the string-id table at +0x90 and the name at +0x88, then the
-// activatable component's destructor (fn_71007b00cc). Names and layouts are placeholders.
+// activatable component's destructor (fn_71007b00cc).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkCloneHelpers.h"
 #include "base/UnkDestructors.h"
 #include "game/CDemolitionBlockComponent.h"

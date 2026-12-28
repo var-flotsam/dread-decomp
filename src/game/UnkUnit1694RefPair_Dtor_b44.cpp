@@ -1,6 +1,7 @@
 // Unit 1694 of tools/tu_map.py (no class name known): the complete destructor of the object whose
 // deleting destructor is fn_7100b4ee5c (src/clones/): its vtable, the references at 0x18 and 0x10
-// released, then the base's vtable and its word at 0x8 cleared. Names and layouts are placeholders.
+// released, then the base's vtable and its word at 0x8 cleared.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkDestructors.h"
 #include "game/GUI/CMainMenu.h"
 #include "types.h"

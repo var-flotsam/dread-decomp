@@ -1,6 +1,6 @@
 // Unit 2737 (a scheduler of timed objects): destroys every object whose flag at +0x4 matches the argument,
 // dropping it from all three lists, then drops matching objects still in the waiting list.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkSList.h"
 #include "base/global/CRntVector.h"
 #include "game/UnkTU2662.h"

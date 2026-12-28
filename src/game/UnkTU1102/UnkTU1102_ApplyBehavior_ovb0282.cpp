@@ -1,7 +1,8 @@
 // Unit 1102 (CXParasiteAIComponent hint): applies a parasite behavior's four (non-negative) float
 // parameters to the component's block at +0x14728, then, by the behavior's kind (vf_0x18), hands
 // the cast behavior's inner part to a setter; kind 5 also looks up the entity its name's hash
-// designates in the game manager. Finally reports the kind. Names and layouts are placeholders.
+// designates in the game manager. Finally reports the kind.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "base/reflection/CClass.h"
 #include "base/reflection/UnkClassGetters.h"

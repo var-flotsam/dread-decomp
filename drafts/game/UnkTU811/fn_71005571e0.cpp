@@ -1,6 +1,6 @@
 // UnkTU811 (CEmmyAIComponent's unit): the cost of a path step for the EMMI, the base cost raised when the step
 // crosses a navigation-mesh side facing away, when the target lies near the segment, or when it changes area.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "game/UnkNavMeshCell.h"
 #include "game/UnkNavMeshManager.h"

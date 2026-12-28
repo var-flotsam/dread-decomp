@@ -2,7 +2,8 @@
 // "clear" (+0x110), move-assignment (+0x50) and destructor (+0x40) slots of the array of 0x48-byte entries (a callback set and a
 // string id) that src/game/CCharClassShootActivatorComponent/fn_71008947b8.cpp copies and assigns. Clearing
 // destroys every entry and keeps the buffer; the move-assignment destroys the entries, then takes the other
-// array's fields, leaving it empty (the old buffer is not freed). Names and layouts are placeholders.
+// array's fields, leaving it empty (the old buffer is not freed).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "base/ErasedValueVector.h"
 #include "base/CountedRef.h"

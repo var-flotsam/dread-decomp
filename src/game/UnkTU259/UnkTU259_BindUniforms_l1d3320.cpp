@@ -1,5 +1,6 @@
 // Engine unit 259 (graphics): binds the four view matrices and an object's two vectors as uniforms of
-// the current program, for each shader stage that has them. Names and layouts are placeholders.
+// the current program, for each shader stage that has them.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/Matrix44.h"
 #include "game/UnkTU180.h"
 #include "game/UnkTU181.h"

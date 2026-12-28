@@ -1,6 +1,6 @@
 // Unit 259 (graphics): when the "OCC_DRAW" parameter is above one half, draws the queued objects once
 // with the occlusion state (stencil push, depth compare, one uniform), then restores the pass state.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "base/math/CVector4D.h"
 #include "game/UnkRenderTargetA1.h"

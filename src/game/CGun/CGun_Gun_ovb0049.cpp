@@ -1,5 +1,6 @@
 // CGun (tools/tu_map.py unit 1302; the name from reflection): the gun's constructor (fn_7100835410) and the
-// creation of one of its billboards (fn_71008366fc). Names and layouts are placeholders.
+// creation of one of its billboards (fn_71008366fc).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/global/CFilePathStrId.h"

@@ -1,5 +1,6 @@
 // CChozoCommanderKiStrikeAttack unit: copy assignment of a record of plain fields (an assignment
-// to itself changes nothing). Names and layouts are placeholders.
+// to itself changes nothing).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 
 struct UnkBlock40_437038 {

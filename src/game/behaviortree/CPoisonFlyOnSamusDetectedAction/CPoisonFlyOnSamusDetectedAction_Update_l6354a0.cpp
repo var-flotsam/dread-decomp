@@ -1,5 +1,6 @@
 // behaviortree::CPoisonFlyOnSamusDetectedAction unit: the update. Waits out the delay and the sent animation, or
-// sends one of two animations by whether the target is on the side the owner faces. Names are placeholders.
+// sends one of two animations by whether the target is on the side the owner faces.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../../game_s2/UnkSpitSend.h"
 #include "base/global/CStrId.h"
 #include "base/math/Matrix44.h"

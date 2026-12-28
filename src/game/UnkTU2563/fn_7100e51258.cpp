@@ -1,6 +1,6 @@
 // The CMinimapData unit (unit 2563): the move assignment of a moving magnet surface record
 // (CMinimapData::SMovingMagnetSurfaceData, include/game/CMinimapData.h), member by member.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "game/UnkArrayPairRecord_le53cac.h"

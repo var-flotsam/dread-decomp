@@ -1,5 +1,6 @@
 // Unit 110 of tools/tu_map.py: the user id and the session id kept by src/engine/SystemStartup.cpp
-// (fn_7100132a00 is used by src/game/UnkPlayReport.cpp). Names are placeholders.
+// (fn_7100132a00 is used by src/game/UnkPlayReport.cpp).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/Uuid.h"
 #include "game/malloc.h"
 #include "types.h"

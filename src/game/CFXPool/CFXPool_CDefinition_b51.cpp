@@ -1,5 +1,6 @@
 // From unit 2654 of tools/tu_map.py (CFXPool::CDefinition): the definition's resource, when it is a
-// base::res::CRes, as the base at +0x10. Names and layouts are placeholders.
+// base::res::CRes, as the base at +0x10.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "types.h"

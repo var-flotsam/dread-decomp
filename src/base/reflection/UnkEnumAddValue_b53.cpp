@@ -1,7 +1,7 @@
 // Unit 22 (tools/tu_map.py): adds a (name, value) pair to an enum type's value list at +0xf0 (the
 // enum registrations in src/clones/ call it once per value). The list grows like
-// base::global::CRntVector::PushBack, through its own reserve (fn_7100014a48). Names and layouts are
-// placeholders.
+// base::global::CRntVector::PushBack, through its own reserve (fn_7100014a48).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/global/CStrId.h"

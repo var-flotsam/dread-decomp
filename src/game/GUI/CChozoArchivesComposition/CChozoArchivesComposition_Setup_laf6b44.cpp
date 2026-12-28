@@ -1,7 +1,7 @@
 // GUI::CChozoArchivesComposition's unit (tools/tu_map.py unit 1655): the composition's set-up. It reads the
 // archives' hidden flags (one per memory and one for the secret), shows each gallery button as hidden or revealed,
-// reveals the memories of the scenarios the profile lists and decides how the secret button shows. Names and
-// layouts are placeholders.
+// reveals the memories of the scenarios the profile lists and decides how the secret button shows.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../../game_5821e4/UnkStaticInit.h"
 #include "base/UnkCloneHelpers.h"
 #include "base/global/CRntString.h"

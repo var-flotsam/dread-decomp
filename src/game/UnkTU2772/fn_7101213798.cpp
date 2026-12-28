@@ -1,5 +1,6 @@
 // nn::atk unit: fills a small result struct from seven flags and two counts: which of the flag cases apply
-// and the two numbers derived from them. Names and layouts are placeholders.
+// and the two numbers derived from them.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 
 struct UnkAtkWeighed {

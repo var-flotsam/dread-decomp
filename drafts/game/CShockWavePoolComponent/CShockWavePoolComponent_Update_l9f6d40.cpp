@@ -2,7 +2,8 @@
 // grows, its two ends move apart from the centre along its line, each stopping at its limit, and the outline and
 // the model's shape and colour follow them; once it is full-grown (or has hit), the model fades out and the owner
 // goes. The owner also follows a node of the source's model or drifts along x between two limits, and an effect is
-// spawned at each step of the way the wave has come. Names and layouts are placeholders.
+// spawned at each step of the way the wave has come.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 
 #include "base/global/CFilePathStrId.h"

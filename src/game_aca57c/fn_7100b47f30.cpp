@@ -1,5 +1,6 @@
 // Deleting destructor of an object (vtable 0x7101a9cb48) holding a reference at 0xf0, over a
 // base (vtable 0x7101a9c8e0) with two strings (at 0x28, and one with inline storage at 0x70).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntString.h"
 #include "game/UnkTU1689.h"
 #include "types.h"

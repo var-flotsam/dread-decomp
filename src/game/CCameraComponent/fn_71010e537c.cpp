@@ -1,5 +1,6 @@
 // A lookup in the CCameraComponent unit (unit 2691 of tools/tu_map.py): the block at +0x38 of the
 // object the holder's reference at +0x60 points to, or a constant default block when there is none.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CCameraComponent.h"
 #include "game/UnkCameraCtrl.h"
 #include "reflected/CCameraComponent.h"

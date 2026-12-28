@@ -1,6 +1,6 @@
 // CShelmitAIComponent's unit (tools/tu_map.py): a name getter. Takes the base component's id
-// (fn_710111203c); in mode 1 (+0x14780) it is replaced by the unit's id g_unk_71727071b0. Names and
-// layouts are placeholders.
+// (fn_710111203c); in mode 1 (+0x14780) it is replaced by the unit's id g_unk_71727071b0.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "types.h"
 

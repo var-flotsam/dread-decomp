@@ -1,5 +1,6 @@
 // navmesh::CNavMesh: from one cell, records every cell reachable through linked sides that is in the
-// allowed list and passes the flags, each one once. Names and layouts are placeholders.
+// allowed list and passes the flags, each one once.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <algorithm>
 #include <new>
 #include "base/UnkCountedArray.h"

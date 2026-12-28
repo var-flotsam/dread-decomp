@@ -3,7 +3,8 @@
 // A reflected property that holds a string id (vtables 0x7101aa52d0, 0x7101a8d830, 0x7101a88970 and
 // 0x7101ca9ea0, one per property type; CBreakableTileManager's "PB_AND_SM" and "VIGNETTE" use the
 // first). Destroying one releases the id at 0x170, then the base property (vtable 0x7101a889c8)
-// destroys its value holder at 0x10: a member at 0xe0, then a name. Names are placeholders.
+// destroys its value holder at 0x10: a member at 0xe0, then a name.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntString.h"
 #include "base/global/UnkTwoStepStrId.h"
 #include "game/CNavMeshItemComponent.h"

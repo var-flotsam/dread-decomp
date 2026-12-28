@@ -1,8 +1,8 @@
 // Unit 2702 (hint CAIComponent): how far the owner is along its path, measured from the nearest edge to
 // a point and the edge the owner faces (its movement's velocity, or straight ahead when it stands still),
 // on the side the owner faces (the enemy movement's flag, or the heading's sign) and, unless only that side
-// is asked for, the other side as a negative distance when that one is nearer. Names and layouts are
-// placeholders.
+// is asked for, the other side as a negative distance when that one is nearer.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <float.h>
 #include <math.h>
 

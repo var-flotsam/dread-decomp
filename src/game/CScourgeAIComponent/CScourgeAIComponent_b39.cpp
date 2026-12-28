@@ -1,6 +1,6 @@
 // CScourgeAIComponent unit (tools/tu_map.py): whether the target is within the range that the object at
-// +0x14738 gives for the actor (vtable slot 0x98); true without a target or that object. Names and
-// layouts are placeholders.
+// +0x14738 gives for the actor (vtable slot 0x98); true without a target or that object.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/CVectorOps.h"
 #include "game/UnkActor.h"
 #include "types.h"

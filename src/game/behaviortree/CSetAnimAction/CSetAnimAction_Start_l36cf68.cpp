@@ -1,6 +1,6 @@
 // behaviortree::CSetAnimAction's unit (tools/tu_map.py, unit 450): the node's start. Builds the animation name,
-// sends it to the owner's animation component, then sets and clears the two timeline ids. Names and layouts are
-// placeholders.
+// sends it to the owner's animation component, then sets and clears the two timeline ids.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../../game_aca57c/UnkBufferString.h"
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"

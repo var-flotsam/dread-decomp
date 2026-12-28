@@ -1,5 +1,6 @@
 // Copy assignment of a 0x68-byte struct: trivially copyable blocks around one non-trivial
 // member at +0x28.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkStruct_0x28.h"
 #include "game/UnkTU83.h"
 #include "types.h"

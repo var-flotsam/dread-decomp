@@ -1,2 +1,0 @@
-address,size,file,difference,similarity,differing_instructions,from,note
-0x71003104e8,3368,drafts/game/CAbilityGhostAura/CAbilityGhostAura_ClipTrail_l3104e8.cpp,registers or order,98.6,12,lanec12,12 instructions; registers only (x21/x27/w22 swapped; one fmul s0/s7). It needs fn_710030d464 and fn_710030d92

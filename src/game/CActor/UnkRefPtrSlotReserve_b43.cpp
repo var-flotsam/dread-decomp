@@ -3,7 +3,7 @@
 // reserve of a growable array of refcounted pointers. When the capacity is below the request, a new
 // array is allocated, each pointer moved over (the new slot cleared, then assigned: the object's count
 // raised, the slot's previous one released; then the old slot released) and the old array freed.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkDestructors.h"
 #include "base/global/CRntVector.h"
 #include "types.h"

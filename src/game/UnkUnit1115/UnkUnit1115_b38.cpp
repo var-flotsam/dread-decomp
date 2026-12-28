@@ -1,5 +1,6 @@
 // From unit 1115 of tools/tu_map.py (0x71006f8120-0x71006fbadc, no reflected class): the copy of an
-// array of arrays. Names and layouts are placeholders.
+// array of arrays.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "game/UnkInnerVec.h"
 #include "types.h"

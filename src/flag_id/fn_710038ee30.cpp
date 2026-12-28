@@ -1,4 +1,5 @@
 // Countdown timer tick. Returns 6 when disabled, else 5 or 2 depending on a flag.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 
 struct UnkTimer {

@@ -3,6 +3,7 @@
 // CRntVector's Insert as the arrays of entries with their own copy, move or destructor have it: growing moves
 // the elements over one by one, and appending and inserting in the middle each work out their own slot. (Arrays
 // of plain entries: CRntVectorInsertValue.h.)
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 
 #include <new>
 

@@ -1,7 +1,8 @@
 // behaviortree::CStorePosInBlcAction's unit (tools/tu_map.py, unit 463): fn_7100375e84 runs the node: it
 // picks the actor whose position is stored (the owner; the owner's target when the source at +0x38 is
 // "Target"; else the entity the blackboard value it names identifies), then stores that actor's position
-// under the name at +0x30 (fn_7100395600). Names and layouts are placeholders.
+// under the name at +0x30 (fn_7100395600).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../../game_aca57c/UnkBufferString.h"
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"

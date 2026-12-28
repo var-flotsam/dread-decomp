@@ -1,6 +1,7 @@
 // CAbilitySonar's unit (tools/tu_map.py unit 434): the sonar's destructor. Unregisters (fn_7100a0f758,
 // fn_7100a0df38), hands its two models back to the model manager, destroys its ids, strings and lists, then
-// CAbility's members and the base destructor fn_7101043934. Names and layouts are placeholders.
+// CAbility's members and the base destructor fn_7101043934.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntString.h"
 #include "base/global/CRntVector.h"
 #include "base/reflection/UnkReflCast.h"

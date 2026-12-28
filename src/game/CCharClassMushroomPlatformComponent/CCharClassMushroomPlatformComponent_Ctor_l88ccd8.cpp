@@ -1,6 +1,6 @@
 // CCharClassMushroomPlatformComponent's unit: the component's constructor: the base, two copies of a default
 // 2D value, an empty bounding box, a member object, four value holders and a listener bound to this object.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/core/CBaseObject.h"
 #include "base/math/CVector.h"
 #include "base/math/UnkZeroVector3.h"

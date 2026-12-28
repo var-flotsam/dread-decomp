@@ -1,7 +1,7 @@
 // CCutscene::CTunableCutscene unit (tools/tu_map.py unit 2661): fn_710106a57c starts a cutscene: it registers
 // it with the cutscene director, runs its script function when the game allows it, steps it to its first frame,
 // stops its sound and clears the two fades the game's player keeps for the director's current cutscene.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"
 #include "base/snd/UnkSound.h"

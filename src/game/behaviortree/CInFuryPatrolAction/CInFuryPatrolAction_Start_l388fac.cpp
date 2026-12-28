@@ -1,5 +1,6 @@
 // behaviortree::CInFuryPatrolAction's unit: the action's start. It measures the named animation's height,
-// picks the patrol state from the AI's reach and listens to the animation. Names and layouts are placeholders.
+// picks the patrol state from the AI's reach and listens to the animation.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 
 #include "base/UnkDestructors.h"

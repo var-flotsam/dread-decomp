@@ -1,7 +1,7 @@
 // Unit 2559: passes the names collected from an object (fn_7100e19b40) to the loading screen, at most
 // five of them, unless the screen (+0x1b0) is already busy. With the flag set each name gets a
 // weight of 1000; without it, a name takes its own weight (+0x14) once there are at least two.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"

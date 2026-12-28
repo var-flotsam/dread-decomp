@@ -1,7 +1,7 @@
 // Unit 1436 of tools/tu_map.py (no name hint): a constructor. The base constructor (fn_71009545b8,
 // passed the second argument), a cleared word at +0x40, the vtable, then two empty string ids at
-// +0x48 and +0x50 (the shape of CNailuggerAcidBallMovementComponent_b40.cpp). Names and layouts
-// are placeholders.
+// +0x48 and +0x50 (the shape of CNailuggerAcidBallMovementComponent_b40.cpp).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "types.h"
 

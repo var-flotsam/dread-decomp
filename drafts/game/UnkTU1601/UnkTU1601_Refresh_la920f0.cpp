@@ -1,7 +1,8 @@
 // Unit 1601 (CThermalDeviceComponent hint): refreshes the device after its state changed.
 // Reads the usable flag from the scenario's blackboard section (as the freeze function does), runs the usable
 // or the unusable handler, tells the owner's character class about it, and sets the render parameters of the
-// current and the previous state. Names and layouts are placeholders.
+// current and the previous state.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "base/math/CVector4D.h"
 #include "base/reflection/UnkReflStatics.h"

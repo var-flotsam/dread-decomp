@@ -1,7 +1,7 @@
 // Unit 1442: puts the walker on the edge of its path polygon nearest to the ground under it: finds the ground
 // point (a collision probe, the movement's last hit or the body's radius under a push track), takes the nearest
 // edge with its normal and direction, works out how far along it the walker is and moves the actor there.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <functional>
 
 #include "base/math/CVector.h"

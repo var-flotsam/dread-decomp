@@ -1,6 +1,7 @@
 // GUI::CHUD unit: appends an owned object to an array of owning pointers (base::global::CRntVector's
 // EmplaceBack): the pointer is taken over and the moved-from slots destroy what they still hold
-// through vtable slot 0x10. Names and layouts are placeholders.
+// through vtable slot 0x10.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "types.h"
 

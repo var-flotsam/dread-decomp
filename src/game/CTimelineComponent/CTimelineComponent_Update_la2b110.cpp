@@ -1,5 +1,6 @@
 // CTimelineComponent unit: the component's update. Steps the tracks, applies the queued removals and
-// additions, and plays a random event when its timer runs out. Names and layouts are placeholders.
+// additions, and plays a random event when its timer runs out.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../game_s2/UnkSpitSend.h"
 #include "base/global/CRntVector.h"
 #include "game/CActorComponent.h"

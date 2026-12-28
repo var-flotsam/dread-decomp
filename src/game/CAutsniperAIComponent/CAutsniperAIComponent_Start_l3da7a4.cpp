@@ -1,6 +1,6 @@
 // CAutsniperAIComponent's unit: the component's start. Hands the default effect block and a state-change
 // callback to the owner's enemy movement, clears the blend, restarts the animation and listens to it again.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/CAbilityGhostAura.h"

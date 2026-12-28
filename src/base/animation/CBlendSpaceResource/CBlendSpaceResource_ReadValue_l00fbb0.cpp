@@ -1,6 +1,7 @@
 // CBlendSpaceResource unit: reads one reflected value from an in-memory file: a CName as its hash, a
 // byte buffer as its size then its bytes, a string in place, or any other type by its assign
-// function straight from the file's data. Names and layouts are placeholders.
+// function straight from the file's data.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkCloneHelpers.h"
 #include "base/UnkHashStream.h"
 #include "base/animation/CBlendSpaceResource.h"

@@ -1,5 +1,5 @@
 // Unit 2571: adds an amount to one of three counters, capped at its maximum, then notifies.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkTU2571.h"
 #include "types.h"
 

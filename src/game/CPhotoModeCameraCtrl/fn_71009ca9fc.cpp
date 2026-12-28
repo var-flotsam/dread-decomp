@@ -1,6 +1,6 @@
 // CPhotoModeCameraCtrl's unit (tools/tu_map.py unit 1490): fn_71009ca9fc constructs the input member the
 // camera controllers own: its name key, a flags word and an empty queue of 120 input events.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkNamedRegistry.h"
 #include "game/CPhotoModeCameraCtrl.h"
 #include "types.h"

@@ -1,7 +1,7 @@
 // Unit 2557 (loading screen): sets the loading screen up when it is not showing yet. In the boss rush it builds
 // the labels of the bosses' count, the times and their difference, the next boss's title and name, its picture and
-// Samus's stats; then it gives the pages their number labels and shows the first page. Names and layouts are
-// placeholders.
+// Samus's stats; then it gives the pages their number labels and shows the first page.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <stdio.h>
 #include <wchar.h>
 

@@ -1,6 +1,7 @@
 // CCharClassSteamJetComponent's unit (tools/tu_map.py): a constructor: the object cleared, the base
 // constructor fn_71011acd10, the vtable and seven empty file-path string ids, built with the flag at
-// +0x58 raised. Names and layouts are placeholders.
+// +0x58 raised.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/global/CFilePathStrId.h"

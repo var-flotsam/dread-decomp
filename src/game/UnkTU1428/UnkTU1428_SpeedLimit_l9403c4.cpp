@@ -1,5 +1,6 @@
 // CMorphBallMovement's unit (hint only): the speed limit for the movement's mode, scaled in slow motion
-// and while the speed booster ability asks for it. Names and layouts are placeholders.
+// and while the speed booster ability asks for it.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CAbilitySpeedBooster.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkSlomoFlags.h"

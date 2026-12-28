@@ -1,5 +1,6 @@
 // CChozoRobotSoldierAIComponent unit: whether a nav-mesh cell passes the filter's optional predicate and
-// side `side` of it lies wholly at or below the filter's height limit. Names and layouts are placeholders.
+// side `side` of it lies wholly at or below the filter's height limit.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkNavMeshCell.h"
 #include "types.h"
 

@@ -1,6 +1,7 @@
 // Unit 2567 (the minimap's items): points a bouncing curve towards its on or off value. `immediately`
 // jumps straight there; otherwise a change of direction starts the curve towards the new end, from the
-// off value or from where it is now. Names and layouts are placeholders.
+// off value or from where it is now.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkTimedCurve.h"
 #include "base/global/CRntString.h"
 #include "types.h"

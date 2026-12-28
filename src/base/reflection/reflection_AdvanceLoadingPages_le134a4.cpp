@@ -1,19 +1,16 @@
 // Unit 2557 (loading screen): advances the loading screen's pages by `dt`: fades the current page's
 // title and text out as its time runs down and places the text under the title, and with more than one
-// page lets the player turn to the next or previous one. Names and layouts are placeholders.
+// page lets the player turn to the next or previous one.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkDefaultAllocator.h"
 #include "base/global/CRntVector.h"
 #include "base/math/CVector.h"
 #include "game/UnkGuiDisplayObject.h"
+#include "game/UnkInputHolder.h"
 #include "game/UnkTU0.h"
 #include "game/UnkTU2747.h"
 #include "game/nn/time.h"
 #include "types.h"
-
-struct UnkPadInput;
-struct UnkInputHolder {
-    UnkPadInput* input;
-};
 
 template <class T, u64 Size, void (*Ctor)(T*), u32 Flags = 0x3f>
 static inline T* Singleton(T*& instance) {

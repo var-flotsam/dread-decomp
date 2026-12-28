@@ -1,6 +1,6 @@
 // behaviortree::CSabotoruIsFarFromCornerCondition's unit: whether a position lies the way the actor moves along
 // its path, from the AI path follower's side search (true when the actor follows no path).
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <functional>
 
 #include "base/math/CVector.h"

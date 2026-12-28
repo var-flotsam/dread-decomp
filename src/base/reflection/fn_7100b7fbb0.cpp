@@ -1,6 +1,7 @@
 // Copy constructors of records holding a vector of 8-byte values: a word, a file path, a word
 // and the vector, or a string id and the vector (base::global::CRntVector's layout, which takes the
 // source's settings, reserves its capacity and copies the values with memcpy).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/global/CRntVector.h"

@@ -1,6 +1,7 @@
 // CEmmyWakeUpComponent unit (tools/tu_map.py): the component's destructor (vtable g_unk_7101a72a18): the listener at
 // +0xc0 unregisters from its link's owner (fn_710117b3f0) and drops the link, the callback set at +0x80 drops its
-// reference and destroys its values, then the base destructor (fn_71007d70d8). Names and layouts are placeholders.
+// reference and destroys its values, then the base destructor (fn_71007d70d8).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/ErasedValueVector.h"
 #include "base/global/CRntVector.h"
 #include "game/CAbilityGhostAura.h"

@@ -3,8 +3,8 @@
 // Unit 2506's group array (tools/tu_map.py unit 2506): groups of up to 128 records of 0x70 bytes (five
 // refcounted pointers, an id, cleared words and a float), each group paired with a refcounted handle, and
 // the array header (groups, handles, count, capacity, step, flags, allocator) that
-// src/game/UnkTU2506/UnkTU2506_Groups_ovb0244.cpp reserves, pops and clears. Names and layouts are
-// placeholders.
+// src/game/UnkTU2506/UnkTU2506_Groups_ovb0244.cpp reserves, pops and clears.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkDestructors.h"
 #include "types.h"
 

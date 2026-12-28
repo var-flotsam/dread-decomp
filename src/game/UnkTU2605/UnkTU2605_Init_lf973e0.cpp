@@ -1,6 +1,6 @@
 // The static initialiser of CEnvironmentSoundPresets's unit (2605, helpers in game/UnkTUInit.h): the header,
 // the class, the sound dictionary's iterator value types and the dictionary itself.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/global/CStrId.h"

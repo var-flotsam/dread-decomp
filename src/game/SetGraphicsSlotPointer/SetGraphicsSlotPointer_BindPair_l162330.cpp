@@ -1,5 +1,6 @@
 // Unit 182 of tools/tu_map.py (the graphics device layer): makes `object` current together with a second
-// layout whose buffers are bound after its own. Names and layouts are placeholders.
+// layout whose buffers are bound after its own.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/SetGraphicsSlotPointer.h"
 #include "game/UnkTU172.h"
 #include "game/UnkTU176.h"

@@ -1,6 +1,6 @@
 // CFlockingSwarmControllerComponent unit: how far the swarm may spread around a point: sixteen rays of
 // twice its radius are cast against its collision shape; the nearest hit inside the radius limits it.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 #include "base/math/CVector.h"
 #include "base/math/Matrix44.h"

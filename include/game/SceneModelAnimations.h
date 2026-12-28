@@ -3,6 +3,7 @@
 // What spells CCharClassSceneModelAnimationComponent's `animations`: its reader (fn_71009f1f60) reads the scene models'
 // names, each with its animations' names and files, and loads each file (CSkeletalAnimation_Create). The struct's name
 // is inferred.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <functional>
 #include <memory>
 

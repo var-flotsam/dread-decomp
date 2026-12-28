@@ -1,7 +1,8 @@
 // Unit 27 of tools/tu_map.py (the resource registry): the resource the ids name. The registry's flat
 // map at +0x8 (0x48-byte values, string-id keys at +0x10, count at +0x18) is searched by the ids'
 // string id, and the found entry's factory (+0x8) makes the resource (vtable slot 1). The flag and
-// the last argument are not read. Names and layouts are placeholders.
+// the last argument are not read.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkAssetResRef.h"
 #include "base/core/CAsset.h"
 #include "base/UnkStrIdPathPair.h"

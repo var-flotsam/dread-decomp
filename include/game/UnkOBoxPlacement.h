@@ -1,5 +1,6 @@
 #pragma once
 
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/spatial/COBox2D.h"
 
 // The box copied member by member (as UnkPlacement2D in src/game/UnkCollisionContacts.cpp).

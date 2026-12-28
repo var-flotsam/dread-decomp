@@ -1,7 +1,7 @@
 // CCentralUnitCannonBeamMovementComponent's unit (tools/tu_map.py unit 607): the copy assignment of
 // the 0x100-byte damage description (built by fn_71008c0c74, reset by fn_71008c0e30). The callers
 // declare it as a free function (game/CCentralUnitCannonBeamMovementComponent.h).
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/CountedRef.h"
 #include "base/global/CStrId.h"
 #include "types.h"

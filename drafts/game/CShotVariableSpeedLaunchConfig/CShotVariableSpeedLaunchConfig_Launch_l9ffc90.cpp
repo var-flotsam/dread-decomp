@@ -1,6 +1,7 @@
 // CShotVariableSpeedLaunchConfig's unit: the launch set-up. After the base set-up it solves the launch
 // speed for the fixed angle (+0x1c, degrees), brings it between the two limits (+0x20, +0x24) and tries the
-// trajectory. Names and layouts are placeholders.
+// trajectory.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 
 #include "game/UnkSegmentHit_ld5b268.h"

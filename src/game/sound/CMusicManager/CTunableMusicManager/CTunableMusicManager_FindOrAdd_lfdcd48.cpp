@@ -1,6 +1,6 @@
 // sound::CMusicManager::CTunableMusicManager's unit: the entry kept under a string id in the manager's
 // dictionary, added when there is none: a new entry is built, moved in and named after the id.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/UnkDestructors.h"

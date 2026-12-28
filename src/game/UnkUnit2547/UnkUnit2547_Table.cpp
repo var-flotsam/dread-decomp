@@ -1,6 +1,7 @@
 // From unit 2547 of tools/tu_map.py (no reflected class): picks an entry of a static table of 8-byte entries:
 // one of twelve from the row at +0x20 or, with the flag, the row at +0x80; out-of-range kinds get the entry at
-// +0x18. Names and layouts are placeholders.
+// +0x18.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 
 struct UnkUnit2547Table {

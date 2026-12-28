@@ -2,7 +2,8 @@
 // records at +0x290 (count +0x298, capacity +0x29c, growth step +0x2a0, growing allowed +0x2a4). A key
 // past the end grows the array (the reserve fn_7100279600 is called twice: to the next multiple of
 // the step, then to the key) and constructs the new cells (fn_71002af630). Only the low 16 bits of the
-// key are the index. Names and layouts are placeholders.
+// key are the index.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "game/UnkNavMeshCell.h"
 #include "game/UnkTU367.h"

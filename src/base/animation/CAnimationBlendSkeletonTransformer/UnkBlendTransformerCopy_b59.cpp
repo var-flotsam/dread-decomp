@@ -2,8 +2,8 @@
 // 0x38 of src/reflection/base_animation_CAnimationBlendSkeletonTransformer.cpp, the same code): the
 // CAnimationSkeletonTransformer part (as in src/base/animation/CAnimationSkeletonTransformer/
 // CAnimationSkeletonTransformer_Ctor_b49.cpp), the vtable, two more members copied by fn_7100014dfc,
-// a shared pointer and plain fields (UnkBlendTransformerCtor.cpp's constructor). Names and layouts
-// are placeholders.
+// a shared pointer and plain fields (UnkBlendTransformerCtor.cpp's constructor).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <memory>
 #include <new>
 

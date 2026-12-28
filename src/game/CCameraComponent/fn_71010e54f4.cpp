@@ -1,6 +1,6 @@
 // CCameraComponent (unit 2691): the 2D box around the position the first controller moves its view
-// towards, from the component's field of view; false when there is no controller. Names and layouts are
-// placeholders.
+// towards, from the component's field of view; false when there is no controller.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 
 #include "base/math/CVector.h"

@@ -1,7 +1,8 @@
 // Unit 2772 (tools/tu_map.py; nn::atk by its library hint): the sound system's shutdown. When it is running:
 // stops the audio renderer, drains the two banks and the part at +0x798, empties the list at +0x890, runs
 // what is queued (fn_7101214040, aborting on a failing result), closes the renderer and its event, and puts
-// the settings and the renderer parameter back to their defaults. Names and layouts are placeholders.
+// the settings and the renderer parameter back to their defaults.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <nn/os.h>
 
 #include "base/global/CFilePathStrId.h"

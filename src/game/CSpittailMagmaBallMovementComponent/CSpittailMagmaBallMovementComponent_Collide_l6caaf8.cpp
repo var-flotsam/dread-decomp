@@ -2,7 +2,8 @@
 // and its own holder's actor; unless already done (+0x5d8), runs fn_71006ca5d4 for anyone but the holder's
 // target. When `other` is the player, not already handled (fn_7100ac79d8) and its part (fn_7100623810) is
 // armed, fires a shot back along the ball's direction (vf_0x338) and hits the player (vf_0x2a8, unless
-// the definition's +0xed says not to); otherwise the base handles it. Names and layouts are placeholders.
+// the definition's +0xed says not to); otherwise the base handles it.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CFilePathStrId.h"
 #include "game/CSpittailMagmaBallMovementComponent.h"
 #include "game/CVulkranMagmaBallMovementComponent.h"

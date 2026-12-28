@@ -1,6 +1,7 @@
 // CShakernautAIComponent unit (tools/tu_map.py unit 1047): the start. After the base's start it resets the two
 // repeated actions to the tuning's interval, gives both slot arrays the tuning's count with every slot idle, takes
-// the facing from the owner's matrix and notes where the movement stands. Names and layouts are placeholders.
+// the facing from the owner's matrix and notes where the movement stands.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/UnkDestructors.h"

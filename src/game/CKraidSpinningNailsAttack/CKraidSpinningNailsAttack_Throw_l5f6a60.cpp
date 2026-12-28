@@ -1,6 +1,7 @@
 // CKraidSpinningNailsAttack's unit (tools/tu_map.py unit 918): throws the current nail from the launch point of
 // the entry's kind, aimed along its angle, with the speed and gravity whose arc reaches the target, and plays
-// the kind's throw on Kraid's animation. Names and layouts are placeholders.
+// the kind's throw on Kraid's animation.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 
 #include "base/global/CStrId.h"

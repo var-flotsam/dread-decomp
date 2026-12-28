@@ -1,6 +1,7 @@
 // CAutsharpAIComponent unit (tools/tu_map.py unit 572): handles a contact while the component waits (state 2):
 // a polygon edge it can climb hands the contact to the owner's movement sink, a kind-4 shape turns it round
-// (state 3); the base handler runs last. Names and layouts are placeholders.
+// (state 3); the base handler runs last.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkDestructors.h"
 #include "base/math/Matrix44.h"
 #include "base/math/CVector.h"

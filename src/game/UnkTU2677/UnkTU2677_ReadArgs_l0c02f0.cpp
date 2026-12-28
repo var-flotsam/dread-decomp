@@ -1,7 +1,7 @@
 // Unit 2677: reads the Lua arguments a format string describes into the variables passed for them, one letter per
 // argument: 'b', 'd', 'f', 'i', 'o', 's', 't' (a table, into a property bag), 'v', and 'B', 'F', 'I', 'S' for a
-// table whose values are added to a list; '_' skips one and '|' marks the rest as optional. Names and layouts
-// are placeholders.
+// table whose values are added to a list; '_' skips one and '|' marks the rest as optional.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 #include <stdarg.h>
 

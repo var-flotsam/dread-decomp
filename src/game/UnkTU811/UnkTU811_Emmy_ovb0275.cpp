@@ -1,7 +1,7 @@
 // CEmmyAIComponent's unit (tools/tu_map.py unit 811, no reliable name): steps the AI state 2. Pushes the
 // target (+0x4) onto one of two stacks and refreshes via fn_7100560b98; when the second stack takes it,
-// asks the source for items (fn_7100560d14) and handles each node (fn_7100560e8c). Names and layouts
-// are placeholders.
+// asks the source for items (fn_7100560d14) and handles each node (fn_7100560e8c).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "game/UnkTU811.h"
 #include "types.h"

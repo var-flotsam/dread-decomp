@@ -1,8 +1,8 @@
 // Unit 426 (tools/tu_map.py, no name hint): looks up a counted resource through the member at +0x8 (its first
 // virtual, handing back a reference) and, when it has none, builds one (fn_71002f6ebc); a resource of the
 // wanted kind (g_unk_71727b9e30) is also added to the cache's two parallel arrays (references at +0x68, ids
-// at +0x70, count +0x78, capacity +0x7c, growth +0x80; fn_71002f7c08 grows them). Names and layouts are
-// placeholders.
+// at +0x70, count +0x78, capacity +0x7c, growth +0x80; fn_71002f7c08 grows them).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/core/CAsset.h"
 #include "base/global/CStrId.h"
 #include "game/UnkTU2527.h"

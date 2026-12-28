@@ -1,6 +1,7 @@
 // CAIGotoPointNavigationState::STarget's unit (tools/tu_map.py): a copy assignment of a target record:
 // three words (+0x8 to +0x10) and a weak reference (+0x18) to the target object, re-taken through
-// the object's own weak handle (game_s2/WeakHandle.h). Names and layouts are placeholders.
+// the object's own weak handle (game_s2/WeakHandle.h).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game_s2/WeakHandle.h"
 #include "types.h"
 

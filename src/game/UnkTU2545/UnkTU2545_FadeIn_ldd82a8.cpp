@@ -1,6 +1,6 @@
 // Unit 2545 (tools/tu_map.py): adds the elapsed time to the flow's timer, polls for a skip, fades the
 // panel's widgets in over half a second and then (or when skipped) moves to state 8.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkGuiDisplayObject.h"
 #include "base/UnkCountedArray.h"
 #include "game/UnkTU223.h"

@@ -1,6 +1,7 @@
 // CEmmyGrabSamusAttack's unit: when the owner's AI is an E.M.M.I. AI with an E.M.M.I. character class,
 // hands it the release value and state, targets the player and, last, gives control back when +0x703 is
-// set. Names and layouts are placeholders.
+// set.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/UnkActor.h"

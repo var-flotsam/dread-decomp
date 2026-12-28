@@ -1,6 +1,6 @@
 // CScorpiusAIComponent unit: the component's destructor: its navigation links, callback lists, pool lists
-// and attacks, last first, then CBossAIComponent's destructor (fn_71003ac388). Names and layouts are
-// placeholders.
+// and attacks, last first, then CBossAIComponent's destructor (fn_71003ac388).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkCloneHelpers.h"
 #include "game/CAbilityGhostAura.h"
 #include "game/CAttack.h"

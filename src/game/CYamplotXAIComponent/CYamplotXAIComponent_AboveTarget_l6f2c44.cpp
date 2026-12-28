@@ -1,6 +1,6 @@
 // CYamplotXAIComponent's unit (tools/tu_map.py): whether the actor (when fn_71010cc3a4 of its +0x218
 // answers 1) is above its target (fn_7100d7c990) by less than 200, unless both stand at the origin.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/CVector.h"
 #include "base/math/UnkZeroVector3.h"
 #include "game/CEnemyMovement.h"

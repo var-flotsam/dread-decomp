@@ -1,6 +1,7 @@
 // CAutclastChargeAttack (tools/tu_map.py): sets the attack's state. State 1 snaps the movement's point to the
 // grid along the owner's up axis and records it with its nav cell for both sides; state 2 starts the wait;
-// state 3 sends the end action and turns the movement when the target is behind. Names and layouts are placeholders.
+// state 3 sends the end action and turns the movement when the target is behind.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CAutclastChargeAttack.h"
 #include "game/UnkActionSend.h"
 #include "base/math/CVector.h"

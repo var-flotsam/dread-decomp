@@ -1,5 +1,6 @@
 // Unit 2702 (hint CAIComponent): an AI component's list of path segments (a key, a start and an end point,
-// their length and direction). Names and layouts are placeholders.
+// their length and direction).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkIdKindKey.h"
 #include "base/UnkLinkedList.h"
 #include "base/global/CRntVector.h"

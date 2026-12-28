@@ -5,6 +5,7 @@
 // names data/reflection_fields.csv gives them: a field typed by one reads
 // DREAD_REFLECTED_FIELD_OF("CGameLink<CActor>", ...) (base/reflection/ReflectedFields.h), which looks
 // it up here at compile time.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 
 #include "base/reflection/CClass.h"
 

@@ -4,8 +4,8 @@
 // save-station question (src/game/CMapAcquisitionComponent/CMapAcquisitionComponent_Question_ovb0090.cpp).
 // fn_7100b33d28: with the in-game menu (a GUI::CIngameMenu) marked busy (+0x2dc), sends it a kind-0x12
 // GUI event for the button (slot 0xb8) and moves it to state 1; then the lazily created singleton
-// g_unk_7172763578 gets fn_7100e19954 and the game manager fn_7100dff93c. Names and layouts are
-// placeholders.
+// g_unk_7172763578 gets fn_7100e19954 and the game manager fn_7100dff93c.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "base/global/CRntVector.h"
 #include "base/reflection/UnkClassGetters.h"

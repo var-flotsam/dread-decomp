@@ -1,5 +1,6 @@
 // CUsableComponent unit (tools/tu_map.py): stores the flag at +0xfa when it changes, runs
-// fn_7100a9f7f0, then the virtual at +0x2c0 (set) or +0x2c8 (cleared). Names are placeholders.
+// fn_7100a9f7f0, then the virtual at +0x2c0 (set) or +0x2c8 (cleared).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CUsableComponent.h"
 #include "types.h"
 

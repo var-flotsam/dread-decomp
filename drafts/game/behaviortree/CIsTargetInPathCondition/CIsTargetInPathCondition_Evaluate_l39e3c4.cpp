@@ -1,5 +1,6 @@
 // behaviortree::CIsTargetInPathCondition: whether the target has ground below it close to the AI's area,
-// unless (when asked) it hangs above the actor and faces the same way. Names and layouts are placeholders.
+// unless (when asked) it hangs above the actor and faces the same way.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkDestructors.h"
 #include "base/math/CVector.h"
 #include "base/math/CVectorOps.h"

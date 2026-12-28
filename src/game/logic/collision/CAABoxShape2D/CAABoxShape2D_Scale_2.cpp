@@ -1,7 +1,7 @@
 // game::logic::collision::CAABoxShape2D (unit 2511 of tools/tu_map.py, the name from reflection):
 // fn_7100d5e3dc scales the box (+0xa8 min, +0xb0 max) uniformly about its centre, then lets the shape
-// update (vtable slot 0x80); the 2D-factor version is fn_7100d5e440 (CAABoxShape2D_Scale.cpp). Names and
-// layouts are placeholders.
+// update (vtable slot 0x80); the 2D-factor version is fn_7100d5e440 (CAABoxShape2D_Scale.cpp).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 
 struct UnkUniformBoxVec2 {

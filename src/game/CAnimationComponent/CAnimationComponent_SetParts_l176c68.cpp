@@ -1,6 +1,7 @@
 // CAnimationComponent unit: when the owner's flag at +0x1b1 is set, hands every track of the array at
 // +0x40 (data at +0xc8, count at +0xd8, both re-read every step) the motion-part flags built from the
-// low two bits of `*mode` (fn_7100714eb4, on the track's +0x38). Names and layouts are placeholders.
+// low two bits of `*mode` (fn_7100714eb4, on the track's +0x38).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkMotionRule.h"
 #include "game/UnkTU1141.h"
 #include "types.h"

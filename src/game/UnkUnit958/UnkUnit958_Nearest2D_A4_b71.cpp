@@ -1,7 +1,8 @@
 // Translation unit 958 (tools/tu_map.py, no class name; the attack-offset registry): the smallest squared
 // 2D distance (x and y of the transform translations at +0x44/+0x54/+0x64, projected by fn_710007b430) from
 // `ref` to the other actors of the list at +0x40; 0 without `ref`, the float maximum with an empty list.
-// As UnkUnit958_Closest_b67a4.cpp. Names and layouts are placeholders.
+// As UnkUnit958_Closest_b67a4.cpp.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/CVector.h"
 #include "types.h"
 

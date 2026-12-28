@@ -1,6 +1,7 @@
 // tools/tu_map.py unit 3 (0x7100001860), a unit with nothing but its static initialiser: the header
 // every unit's initialiser starts with (6, then the "sources" and "binaries" ids, this unit in that
 // order).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/UnkAtExit.h"

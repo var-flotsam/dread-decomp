@@ -1,7 +1,8 @@
 // From unit 2198 of tools/tu_map.py (0x7100c80924-0x7100c81264, no reflected class): a sample handler (see
 // src/game_aca57c/fn_7100c79a80.cpp, whose declaration this copies) that sets a render pass parameter: the
 // hash is the first word of the object at +0x10 of the parameters, the value pointer their first word, with
-// a count of 0. Names and layouts are placeholders.
+// a count of 0.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkRenderManager.h"
 #include "types.h"
 

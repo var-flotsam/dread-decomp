@@ -2,8 +2,8 @@
 // fn_7100af59bc (src/game/GUI/CChangeMenuStateButton/CChangeMenuStateButton_AddButton_ovb0108.cpp) for
 // a list and a template passed in: the button is created from the template (fn_71011b63c4), and, when
 // it is a GUI::CButton, named "Button_<n>" after the list's count, shown, placed one step (its +0x90)
-// per entry down the list, and added to the list (fn_71011d968c). Returns the button, or null. Names
-// and layouts are placeholders.
+// per entry down the list, and added to the list (fn_71011d968c). Returns the button, or null.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../game_aca57c/UnkBufferString.h"
 #include "../../game_s7/UnkGuiS7.h"
 #include "base/global/CRntString.h"

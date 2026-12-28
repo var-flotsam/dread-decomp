@@ -1,6 +1,6 @@
 // The CSamusAirMovementState::CParams unit: refreshes the air state's cached flags (ignore-jump track, rising,
 // height, double jump owned, shinespark ready) from the owner, its movement and its config.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"

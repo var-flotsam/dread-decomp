@@ -1,5 +1,6 @@
 // CAttack unit: whether the target is within the AI component's range of the owner, given
-// a minimum value on the owner's object at +0x218. Names and layouts are placeholders.
+// a minimum value on the owner's object at +0x218.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"

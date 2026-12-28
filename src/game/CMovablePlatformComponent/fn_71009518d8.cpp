@@ -1,6 +1,7 @@
 // CMovablePlatformComponent unit: before the platform moves by `delta`, sweeps its collider one step
 // against the player's shape; returns false (and in `out` the move cut short at the hit) when the player is
-// in the way, true otherwise. `out` starts as the full move. Names and layouts are placeholders.
+// in the way, true otherwise. `out` starts as the full move.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/Matrix44.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"

@@ -1,7 +1,8 @@
 // GUI::CText unit (tools/tu_map.py unit 1724): the destructor and the deleting destructor. Two
 // wide strings (+0x218, +0x1f8; fn_7100066e44), the string at +0x1c0 (CRntString, fn_710007ecd4)
 // and the string id at +0x1a8 are released, then the display object's base destructor
-// (fn_71011ccfb4) runs. Member types are placeholders.
+// (fn_71011ccfb4) runs.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkDestructors.h"
 #include "base/global/CRntString.h"
 #include "base/global/timeline/CEvent.h"

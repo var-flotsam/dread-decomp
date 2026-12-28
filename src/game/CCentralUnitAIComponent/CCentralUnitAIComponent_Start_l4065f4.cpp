@@ -1,6 +1,6 @@
 // CCentralUnitAIComponent's unit: resolves the handle at +0x14788 on first use; when its object has the component
-// fn_71004067a4 looks for, offers an id to the component's entries and hooks fn_710040782c up. Names and layouts
-// are placeholders.
+// fn_71004067a4 looks for, offers an id to the component's entries and hooks fn_710040782c up.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/CountedRef.h"
 #include "base/global/CStrId.h"
 #include "game/CCentralUnitAIComponent.h"

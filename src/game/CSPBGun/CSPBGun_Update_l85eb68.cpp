@@ -1,6 +1,7 @@
 // CSPBGun's unit (tools/tu_map.py unit 1317): the gun's update. Not yet started, it tries to start
 // (fn_710085e504) and says whether it did; started, it stops (fn_710085e918) once it may no longer fire
-// (fn_710085e6d4), and otherwise clears +0x18e8 once fn_710085e7e8 holds. Names and layouts are placeholders.
+// (fn_710085e6d4), and otherwise clears +0x18e8 once fn_710085e7e8 holds.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CSPBGun.h"
 #include "types.h"
 

@@ -1,4 +1,5 @@
 // CSamusGrappleMovementState (unit 1461).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 

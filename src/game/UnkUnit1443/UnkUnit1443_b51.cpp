@@ -1,6 +1,7 @@
 // Unit 1443 of tools/tu_map.py (no name hint): fn_7100971358 updates the target's mode (+0x6c) and
 // distance (+0x74) like unit 1441's fn_7100969da8 (src/game/UnkUnit1441/UnkUnit1441_b48.cpp), then
-// steps the movement at +0x38 (its vtable slot 0x310). Names and layouts are placeholders.
+// steps the movement at +0x38 (its vtable slot 0x310).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CAnimationComponent.h"
 #include "game/CMovementComponent.h"
 #include "types.h"

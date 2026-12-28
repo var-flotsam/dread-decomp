@@ -1,5 +1,6 @@
 // Unit 1115 (the registry of objects): finds the registered object nearest a point that has a neighbour it
-// accepts and that the navigation mesh can reach from the point. Names and layouts are placeholders.
+// accepts and that the navigation mesh can reach from the point.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "base/math/CVector.h"
 #include "base/math/UnkSegment2D.h"

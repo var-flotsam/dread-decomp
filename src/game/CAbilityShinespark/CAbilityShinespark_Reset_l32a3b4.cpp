@@ -1,6 +1,7 @@
 // CAbilityShinespark's unit: clears the travelling name and the two enum fields when the
 // ability is not mid-spark, then plays a feedback (fn_7100df6c78) when the direction's state is
-// not in the given mask. Names and layouts are placeholders.
+// not in the given mask.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "game/CAbilityShinespark.h"

@@ -1,6 +1,7 @@
 // CForcedMovementAreaComponent's unit (1256): when the area's owner is a central unit's door, shuts it (or locks it, by
 // the unit's state) once the player is past it, then switches the emmy doors' effects by whether the player is in the
-// emmy zone. Names and layouts are placeholders.
+// emmy zone.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 
 #include "base/global/CStrId.h"

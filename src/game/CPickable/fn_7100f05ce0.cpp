@@ -1,6 +1,7 @@
 // CPickable's unit (tools/tu_map.py unit 2591): sets a pickable up from its key, position and
 // parameters, takes a weak reference to its target (counting the pickable on the target), clears
-// its owner and name and marks the pickable's attached items. Names and layouts are placeholders.
+// its owner and name and marks the pickable's attached items.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "game_s2/WeakHandle.h"
 #include "types.h"

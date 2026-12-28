@@ -2,7 +2,8 @@
 // (fn_7100900610), keeps the character class (+0x10) when it is a CCharClassLavaPoolComponent
 // (fn_710009d50c against the type in the unit's TU data; the getter runs first so the type is
 // registered) at +0xca8 and, when +0x21 is set, copies five of its values to +0xc90. Answers the base
-// step's result. Names are placeholders.
+// step's result.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "types.h"

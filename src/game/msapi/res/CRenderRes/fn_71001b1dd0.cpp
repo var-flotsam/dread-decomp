@@ -1,6 +1,7 @@
 // Registers the render resource types: each is described by a record built from its type
 // (fn_71000e9a7c), given a type number and, for some, an id, file paths and callbacks, then
-// handed to the registry and destroyed. Names and layouts are placeholders.
+// handed to the registry and destroyed.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/UnkResDesc.h"

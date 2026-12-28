@@ -2,8 +2,8 @@
 
 // Small repeated functions built around one or two calls, matched one family at a time
 // (tools/gen_clones.py scan and reference kinds). The callees differ per copy and come from
-// UnkCallTraits<Tag>; offsets are template arguments. Layouts and names are placeholders
-// inferred from the code.
+// UnkCallTraits<Tag>; offsets are template arguments.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 
 #include "UnkClone.h"
 #include "base/global/CRntVector.h"

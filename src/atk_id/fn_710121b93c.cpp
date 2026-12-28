@@ -1,4 +1,5 @@
 // nn::atk::detail::SequenceSound vtable slot 0x28: true if forced, else state > 2 when started.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 
 struct UnkSequenceSound {

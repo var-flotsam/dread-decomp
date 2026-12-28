@@ -1,5 +1,6 @@
 // CCharacterMovement (tools/tu_map.py; the name from reflection): the field at +0x68 of the object
-// the virtual at slot 0x2d0 returns, or 0 when it returns nothing. Names are placeholders.
+// the virtual at slot 0x2d0 returns, or 0 when it returns nothing.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 
 struct UnkMovementTarget_b45a2 {

@@ -7,6 +7,7 @@
 // a style block (0x88, 0x98..0xcd) from the item's description at +0x108 and passes it to the
 // item's virtual slot 0x30. Names and the layout are placeholders inferred from the callers
 // (src/game_s1/fn_71001f3224.cpp and its siblings); only the members they share are spelled out.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 
 #include "types.h"
 

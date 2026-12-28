@@ -1,6 +1,7 @@
 // Constructor of the object whose state machine fn_7100a9ea64 sets up (destroyed by
 // fn_7100a9e6bc): base constructor, empty ids, unbounded ranges (+-FLT_MAX), the state
 // machine and its seven states (ids 2, 1, 3..7), the member at +0x4c0 and a listener.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/global/CStrId.h"

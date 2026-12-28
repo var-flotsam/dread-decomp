@@ -1,6 +1,7 @@
 // CAutclastChargeAttack (tools/tu_map.py): whether the owner is already in reach of its target: close to
 // it along its facing axis, or (with a navigation record) close to the record's point. Otherwise a clear
-// path check from the owner's position. Names and layouts are placeholders.
+// path check from the owner's position.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/CVector.h"
 #include "base/math/Matrix44.h"
 #include "base/math/Vector3.h"

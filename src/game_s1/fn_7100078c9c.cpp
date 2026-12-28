@@ -1,5 +1,6 @@
 // A translation matrix: the 4x4 identity with (x, y, z) in elements [3], [7] and [11]. The scale
 // matrix counterpart is fn_7100079138. Called by fn_7100aa5e84 and fn_7100aa6a2c.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 
 #include <math.h>
 

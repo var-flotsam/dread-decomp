@@ -1,6 +1,7 @@
 // Unit 2566 (CMinimapManager): finds the record for an id in the owner's buckets (+0xd64210), or adds one;
 // in mode 3 a new record takes the id paired with the key in the table at +0x68. Returns the record's
-// value. Names and layouts are placeholders.
+// value.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "game/UnkTU2566.h"
 #include "types.h"

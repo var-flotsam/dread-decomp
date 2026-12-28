@@ -1,6 +1,6 @@
 // CForbiddenEdgesLogicAction's unit: looks up the edges of the action's shape in the navmesh and hands them to the
-// target's group as the action's mode says (fn_71002885e8 for 0, fn_7100288904 for 1). Names and layouts are
-// placeholders.
+// target's group as the action's mode says (fn_71002885e8 for 0, fn_7100288904 for 1).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/CountedRef.h"
 #include "base/global/CRntVector.h"
 #include "game/CTriggerLogicAction.h"

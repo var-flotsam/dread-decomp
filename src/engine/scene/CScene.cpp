@@ -3,6 +3,7 @@
 // forwards the report to the delegate at its +8 as a tail call of one virtual for "on" and the
 // next for "off"; the virtual receives the delegate and the item, not the flag. Also the pass of a
 // flag to a scene group's items (fn_71001ef280).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "engine/UnkSceneGroupItem.h"
 #include "engine/scene/UnkToggle.h"
 

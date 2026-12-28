@@ -3,7 +3,8 @@
 // base::core::CBaseObject (its class descriptor, g_unk_7101d4e990, inside the getter
 // CBaseObject::refl_GetClass's static) and has a constructor (+0x28), a block of the class's size (+0x18) is
 // taken from the default allocator and constructed; then each 0xb0-byte field entry of the class
-// (+0xe8) is copied over by fn_71000239a8 (also with no block). Names are placeholders.
+// (+0xe8) is copied over by fn_71000239a8 (also with no block).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "base/reflection/CClass.h"
 #include "base/reflection/UnkReflCast.h"

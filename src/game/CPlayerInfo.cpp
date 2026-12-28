@@ -1,5 +1,6 @@
 // CPlayerInfo's unit (the class name from reflection; the object is 0x400 bytes): its constructor.
 // Names and layouts are placeholders inferred from the constructor.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CStrId.h"

@@ -1,7 +1,8 @@
 #pragma once
 
 // The minimap's three-float vector (src/game/CMinimapManager.cpp). It copies word by word; its user-provided
-// copy constructor makes by-value arguments go through a temporary passed by address. The name is a placeholder.
+// copy constructor makes by-value arguments go through a temporary passed by address.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/Vector3.h"  // a_u32
 #include "types.h"
 

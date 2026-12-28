@@ -2,11 +2,12 @@
 // of CEventScenarioComponent_b46.cpp's fn_71007e15d0: the property's name looked up in the key list at
 // +0x58, count +0x60, values at +0x50; the blackboard section of the current scenario) into +0x88. When
 // it was read and is set, the switcher is turned on (fn_7100875ed0) and, if its definition (+0x80) says
-// so at +0x69, the owner's (+0x30) object gets the id 0xb0c1699f8b57b14b (fn_71009c0f1c). Names and
-// layouts are placeholders. fn_710087616c and fn_71008762d8 follow a progress value: when the definition
+// so at +0x69, the owner's (+0x30) object gets the id 0xb0c1699f8b57b14b (fn_71009c0f1c).
+// fn_710087616c and fn_71008762d8 follow a progress value: when the definition
 // asks for it (+0x68) the owner's animation (+0x220 of +0x30) gets it (fn_710117ad18); reaching 1 turns the
 // switcher on, falling below 1 turns it off, and the new state is stored in the section (unless the
 // blackboard is locked; the setter as in CDoorLifeComponent.cpp).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "game/CAbilityShinespark.h"

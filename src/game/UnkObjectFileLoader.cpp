@@ -1,8 +1,8 @@
 // From unit 2605 of tools/tu_map.py (0x7100f92a44-0x7100f977e8, no reflected class; its other
 // functions are reflection helpers and constructors): loads a reflected global object from a
 // file, when the registry the GUI script loader also uses (src/game_hi/fn_71011b69d8.cpp) knows
-// the path. The names and layouts are placeholders.
-// Holds fn_7100f947b0 (the load).
+// the path. Holds fn_7100f947b0 (the load).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkHashStream.h"
 #include "base/UnkRegistry.h"
 #include "base/UnkStrIdPathPair.h"

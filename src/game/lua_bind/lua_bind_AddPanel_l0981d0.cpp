@@ -1,6 +1,6 @@
 // lua_bind unit: a GUI script call that adds a named container to the display object at argument 1 and, when a
 // name was given, fills it with a black white-square "Background" sprite and a list composition.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"

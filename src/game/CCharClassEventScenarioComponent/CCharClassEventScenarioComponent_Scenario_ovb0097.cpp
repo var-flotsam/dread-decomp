@@ -5,8 +5,8 @@
 // (fn_71007e3a8c, through fn_71007e2ecc with mode 3), the timer array rebuilt with one timer per
 // entry (fn_71007e2cf4) and its element accessor (fn_71007e45dc), the size setter of a small id list
 // (fn_71007e572c) and the collider rebuilt from a shape (fn_71007e4328, as fn_7100a4c444 in
-// src/game/CColliderTriggerComponent/CColliderTriggerComponent_Shape_ovb0058.cpp). Names and
-// layouts are placeholders.
+// src/game/CColliderTriggerComponent/CColliderTriggerComponent_Shape_ovb0058.cpp).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/DeferredSet.h"
 #include "base/math/Matrix44.h"
 #include "base/global/CRntVector.h"

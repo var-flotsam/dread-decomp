@@ -1,5 +1,6 @@
 // GUI::CAmiiboComposition: builds a GUI event of kind 0x12 for itself and hands it to the in-game
-// menu's vf_0xb8 (when there is one). The layout is a placeholder.
+// menu's vf_0xb8 (when there is one).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkGameManager.h"
 #include "game/UnkGuiEvent.h"
 

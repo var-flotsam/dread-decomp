@@ -1,6 +1,7 @@
 // CCharClassGroundShockerAIComponent unit. fn_71005a3b98: the check for a hit; 4 when the hitting
 // object's id (+0x20) is the id table's +0xec8 one or its collision id (fn_7100864018) is one of three
-// ids, else 1. Names and layouts are placeholders.
+// ids, else 1.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkAtExit.h"
 #include "base/global/CStrId.h"
 #include "game/CCollisionComponent.h"

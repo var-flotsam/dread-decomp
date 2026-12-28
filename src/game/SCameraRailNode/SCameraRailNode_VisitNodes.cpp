@@ -1,6 +1,6 @@
 // SCameraRailNode and SLogicPathNode units: an owner's array of polymorphic elements (0x50 bytes at
-// +0x10) visited in place, each element's vtable slot 4 called with `arg`. Names and layouts are
-// placeholders.
+// +0x10) visited in place, each element's vtable slot 4 called with `arg`.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 
 struct UnkPolyNode50 {

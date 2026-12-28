@@ -1,6 +1,7 @@
 // Unit 2550: per-frame update of a 0x60-byte singleton that blends a render value in and out (by the
 // sub-area, the player's movement and a timer from the render manager) and hands the scaled result to
-// the render manager. Names and layouts are placeholders.
+// the render manager.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 
 #include "base/global/CRntVector.h"

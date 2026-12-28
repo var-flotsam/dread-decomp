@@ -1,6 +1,7 @@
 // Unit 1501 (tools/tu_map.py, CSamusMovement): updates the movement's state machine at +0x2cf8 (states 0 to 14,
 // none 15). Applies a pending state change, then updates the current state and applies the changes it asks for, at
-// most ten times. Names and layouts are placeholders.
+// most ten times.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkUpdatedStateMachine.h"
 #include "types.h"
 

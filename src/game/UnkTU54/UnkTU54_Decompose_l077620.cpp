@@ -1,5 +1,6 @@
 // Unit 54: splits a transform matrix into its translation, its rotation as a quaternion and the
-// lengths of its rotation columns (the scale). Names and layouts are placeholders.
+// lengths of its rotation columns (the scale).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 
 #include "base/math/Matrix44.h"

@@ -1,6 +1,7 @@
 // CAbilityShinespark's unit (tools/tu_map.py unit 433): asks the ability's state machine (+0x6a0) for
 // state 2, unless it is already there, in which case fn_710032dfdc runs instead. The request is the
-// template of src/game/UnkStateMachineSet_b60.cpp (copied here; "none" is 6). Names are placeholders.
+// template of src/game/UnkStateMachineSet_b60.cpp (copied here; "none" is 6).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkCountedArray.h"
 #include "types.h"
 

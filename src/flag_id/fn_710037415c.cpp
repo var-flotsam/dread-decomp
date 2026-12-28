@@ -1,5 +1,6 @@
 // Constructor: base, vtable, a name member built from a literal (the empty string), a -1 default,
 // then a virtual initialisation call (slot 3).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 
 struct UnkName {

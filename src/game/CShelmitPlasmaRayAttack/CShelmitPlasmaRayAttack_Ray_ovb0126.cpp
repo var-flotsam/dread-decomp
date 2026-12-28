@@ -2,8 +2,8 @@
 // fn_71006b6100 finds, the owner's (+0x8) world (+0x280), the collider's shape (+0x158) and its flag at +0x6a
 // set, the shape's box (vf_0x28) gives the ray's origin (the middle of the box bottom); the effect
 // 0x132e4760c37d0e46 that the world holds is scaled by the distance between the box's top and bottom / 100
-// (vf_0x20), and the objects at +0x58, +0x60 and +0x68 are moved to the origin (vf_0x10). Names and
-// layouts are placeholders.
+// (vf_0x20), and the objects at +0x58, +0x60 and +0x68 are moved to the origin (vf_0x10).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/CVector.h"
 #include "game/CFXComponent.h"
 #include "types.h"

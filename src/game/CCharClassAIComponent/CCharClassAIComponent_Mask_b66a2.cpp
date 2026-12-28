@@ -1,6 +1,7 @@
 // CCharClassAIComponent unit (tools/tu_map.py, the name from reflection): true when one of two masks
 // (+0x454 when vf_0xc0 says so, else +0x450) is non-zero and every flag of the third argument's word at
-// +0xb4 is in it. Names and layouts are placeholders.
+// +0xb4 is in it.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 
 struct UnkMaskInfo_b66a2 {

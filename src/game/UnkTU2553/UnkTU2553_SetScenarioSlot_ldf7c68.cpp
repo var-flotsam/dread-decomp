@@ -1,6 +1,7 @@
 // Unit 2553 (CGameManager::CTunableGameManager): either clears the current scenario name and the four
 // blackboards, or tells the object registered under an id's name about the request's two strings and flags
-// the slot the second string selects. Names and layouts are placeholders.
+// the slot the second string selects.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"
 #include "game/CBlackboard.h"

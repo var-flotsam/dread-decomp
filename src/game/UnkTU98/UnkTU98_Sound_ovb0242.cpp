@@ -3,7 +3,8 @@
 // flag bit is among `flags` raises the target's level at +0x20 to at least 1, bit 1 of `flags` keeps the
 // count at +0x14 from going negative and bit 2 clears the value at +0x24 for a flagged member. fn_71000f413c
 // fades a level (+0x14 to the target at +0x1c, over the time at +0x20) or, with no time, sets it on the
-// sound's effect at once. Names and layouts are placeholders.
+// sound's effect at once.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkEffectRef_b0184.h"
 #include "game/UnkEffect_b0184.h"
 #include "game/UnkTU2772.h"

@@ -1,6 +1,7 @@
 // Unit 2640 (tools/tu_map.py; no reflected class): two more copies of fn_7101005d8c
 // (src/game/UnkUnit2640/UnkUnit2640_b52.cpp), the destructor of a record of two string ids and an
-// object at +0x10. Names and layouts are placeholders.
+// object at +0x10.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkDestructors.h"
 #include "game/UnkTU2640.h"
 #include "types.h"

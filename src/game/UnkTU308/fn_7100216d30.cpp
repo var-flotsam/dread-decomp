@@ -1,5 +1,6 @@
 // Unit 308 (game/UnkSphere.h): scales the sphere's base radius by a factor and caches the radius and its
-// fixed-point (x10000) form. Names and layouts are placeholders.
+// fixed-point (x10000) form.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkSphere.h"
 #include "types.h"
 

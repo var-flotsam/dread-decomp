@@ -1,6 +1,7 @@
 // GUI::CScene3D's unit (tools/tu_map.py): loads the scene's model. With a frame to show it in, the
 // scene takes the frame and the model's name, loads <root>maps/levels/c50_gui/<name>/<name>.bmssd and
-// hands the model to the render manager's "c50_gui" layer. Names and layouts are placeholders.
+// hands the model to the render manager's "c50_gui" layer.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/file/CPackManagerDevice.h"
 #include "base/file/UnkFileDevice.h"
 #include "base/global/CFilePathStrId.h"

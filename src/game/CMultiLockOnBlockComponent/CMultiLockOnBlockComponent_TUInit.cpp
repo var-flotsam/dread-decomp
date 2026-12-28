@@ -1,6 +1,7 @@
 // CMultiLockOnBlockComponent's static initialiser: the unit header, the tunable's and the
 // component's registrations with the tunable itself, the component's id, one bool property, two
 // name prefixes and a global block of three empty vectors.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "base/input/CRumbleManager/CTunableRumbleManager.h"
 #include "base/reflection/UnkClassGetters.h"

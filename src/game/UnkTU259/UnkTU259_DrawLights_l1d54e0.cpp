@@ -1,6 +1,6 @@
 // Unit 259 (the graphics system): draws the frame's lights into the lighting target, one pass for each of
 // their sixteen groups: a flat quad for the first kind, a cone, a sphere or a capsule around the others.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 
 #include "base/UnkCloneHelpers.h"

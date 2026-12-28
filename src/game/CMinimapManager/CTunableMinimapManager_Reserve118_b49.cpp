@@ -2,7 +2,8 @@
 // 0x118-byte records by u32 key (src/game/CMinimapManager/CTunableMinimapManager_Keyed118_b45.cpp):
 // the records are moved over and destroyed (fn_7100ea7034), the keys copied, the old arrays freed.
 // A record's move: a word, three string ids taken over, plain words and blocks, a string moved
-// (fn_710007eab4), and a string with 0x20 bytes of storage copied. Names and layouts are placeholders.
+// (fn_710007eab4), and a string with 0x20 bytes of storage copied.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 #include <string.h>
 

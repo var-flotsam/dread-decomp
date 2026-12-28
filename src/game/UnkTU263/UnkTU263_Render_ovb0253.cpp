@@ -1,6 +1,7 @@
 // Unit 263 (render passes, no reliable name): the texel upload and passes of the owner whose graphics target is at +0xa8;
 // each hands the target a global string id, binds a list and a block, sets the viewport from the
-// screen size, and runs a fixed run of its methods. Names and layouts are placeholders.
+// screen size, and runs a fixed run of its methods.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "game/UnkMinimapRenderStatics.h"
 #include "game/UnkTU177.h"

@@ -1,5 +1,6 @@
 // Unit 99 (base::snd::CSoundSystemATK): under the system's mutex, moves the integer fades by `dt` and queues
-// eight values when they changed. Names and layouts are placeholders.
+// eight values when they changed.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkDefaultAllocator.h"
 #include "base/math/UnkSimd.h"
 #include "base/snd/UnkSoundSystemATK.h"

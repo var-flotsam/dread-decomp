@@ -1,6 +1,6 @@
 // GUI::CSpriteGrid's unit (unit 2757 of tools/tu_map.py, the name from reflection): the constructor,
-// over the display object's (fn_71011cce1c, game/UnkGuiDisplayObject.h). Names and layouts are
-// placeholders.
+// over the display object's (fn_71011cce1c, game/UnkGuiDisplayObject.h).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CFilePathStrId.h"
 #include "game/UnkGuiDisplayObject.h"
 #include "game/UnkTU2746.h"

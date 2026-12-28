@@ -1,7 +1,8 @@
 #pragma once
 
 // CMissionLog's unit (tools/tu_map.py): a 0x38-byte array element, a word and a string-like member
-// destroyed out of line (fn_7100b5a8f0) and moved by taking its buffer. Names and layouts are placeholders.
+// destroyed out of line (fn_7100b5a8f0) and moved by taking its buffer.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "types.h"
 

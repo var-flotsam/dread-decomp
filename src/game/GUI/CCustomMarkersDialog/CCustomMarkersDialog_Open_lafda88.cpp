@@ -1,6 +1,7 @@
 // GUI::CCustomMarkersDialog's unit (tools/tu_map.py unit 1660): the dialog's event handler. On an event of
 // kind 2 it sets up its marker list, then (unless a marker is selected) refreshes its buttons and counter
-// from the world's markers, shows itself and tells the GUI sound selector. Names and layouts are placeholders.
+// from the world's markers, shows itself and tells the GUI sound selector.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntString.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"

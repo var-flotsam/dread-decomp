@@ -1,6 +1,6 @@
 // CAreaFXComponent unit (tools/tu_map.py unit 1263): fits the area's rectangle to the scenario's collision, spawns the
 // effects along its edges, then five columns of effects across it. Returns the fitted rectangle.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkNoArg.h"
 #include "game/CAreaFXComponent.h"
 #include "game/UnkGameManager.h"

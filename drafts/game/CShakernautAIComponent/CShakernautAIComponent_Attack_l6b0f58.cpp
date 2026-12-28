@@ -1,5 +1,6 @@
 // CShakernautAIComponent's unit (tools/tu_map.py unit 1047): tries to start the attack the current mode picks (1 or 2)
-// on the actor's target; when none starts, the component's slot 0x220 is told. Names and layouts are placeholders.
+// on the actor's target; when none starts, the component's slot 0x220 is told.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkVtableList.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"

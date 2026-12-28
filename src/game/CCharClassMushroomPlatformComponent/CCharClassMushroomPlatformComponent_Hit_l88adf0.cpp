@@ -1,5 +1,6 @@
 // CCharClassMushroomPlatformComponent's unit: a hit while the platform is in state 1 or 2 requests state 4,
-// passes the hit to the owner's target and links to that target. Names and layouts are placeholders.
+// passes the hit to the owner's target and links to that target.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkCountedArray.h"
 #include "game/CCharClassMushroomPlatformComponent.h"
 #include "types.h"

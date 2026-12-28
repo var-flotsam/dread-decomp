@@ -1,6 +1,7 @@
 // CWeightActivablePropComponent unit (tools/tu_map.py, unit 1626): restores the prop from the blackboard: reads
 // "Opened" (g_unk_7172755b08) from the section the game manager names (fn_7100de9c30) and requests state 2 from
-// the component's state machine at +0x130 ("none" 3) when it is set. Names and layouts are placeholders.
+// the component's state machine at +0x130 ("none" 3) when it is set.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../UnkSmRequest_A5_b73.h"
 #include "base/global/CStrId.h"
 #include "game/CBlackboard.h"

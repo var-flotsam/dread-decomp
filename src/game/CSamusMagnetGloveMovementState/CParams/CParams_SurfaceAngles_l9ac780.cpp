@@ -1,6 +1,6 @@
 // The CSamusMagnetGloveMovementState::CParams unit: the angles from the actor to both ends of the magnet surface
 // (+0x198, +0x19c), mirrored and swapped when facing the other way, and snapped to the axes when close enough.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 
 #include <utility>

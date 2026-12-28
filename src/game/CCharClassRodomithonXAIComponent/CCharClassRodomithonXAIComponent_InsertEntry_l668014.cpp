@@ -1,5 +1,6 @@
 // CCharClassRodomithonXAIComponent unit (tools/tu_map.py, unit 987): puts a copied or a moved 16-byte entry
-// into an array at an index, shifting the later entries up. Names and layouts are placeholders.
+// into an array at an index, shifting the later entries up.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "base/global/CRntVectorInsertValue.h"
 #include "types.h"

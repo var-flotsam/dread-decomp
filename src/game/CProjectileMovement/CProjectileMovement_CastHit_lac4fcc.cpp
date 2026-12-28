@@ -1,7 +1,8 @@
 // CProjectileMovement unit (tools/tu_map.py unit 1623): checks a step of the projectile, from `from` to `to`, for
 // hits. With a collider to check it asks for overlaps at the start where wanted, then sweeps the collider along
 // the step; without one it casts the step as a segment. The hits go to the hit check (fn_7100ac5b8c), and what it
-// answers is the result. Names and layouts are placeholders.
+// answers is the result.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "base/math/CVector.h"
 #include "base/math/CVectorOps.h"

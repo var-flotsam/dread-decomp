@@ -1,5 +1,6 @@
 // CEmmyGrabSamusAttack's unit: the grab's hit feedback. Plays the unit's two hit sounds through the
-// attack's owner, then the hit-voice vibration. Names and layouts are placeholders.
+// attack's owner, then the hit-voice vibration.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CStrId.h"
 #include "base/math/UnkZeroVector3.h"

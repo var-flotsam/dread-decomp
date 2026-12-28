@@ -1,7 +1,8 @@
 // CScorpiusMovingPoisonousGasAttack unit (tools/tu_map.py, the name from reflection): fn_7100688420 goes on to
 // fn_7100689c08 only when the owner's AI component is a CScorpiusAIComponent with its flag at +0x14cf9 set (and
 // +0x14cfa set or +0x14c29 clear), whose current attack (fn_7101105970) is neither this one nor the one named
-// by g_unk_7172703318 (fn_7101109df4). Names and layouts are placeholders.
+// by g_unk_7172703318 (fn_7101109df4).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/UnkActor.h"

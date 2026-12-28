@@ -2,6 +2,7 @@
 // (src/game/CAbilityEnergyWave/fn_71002fe508.cpp and fn_71002fff00.cpp): virtual slots 0x28 and 0x30 on
 // each child of the array at +0x60 (fn_71008e7c40, fn_71008e7c80), and slot 0x18 with `dt` after the
 // base update fn_71010c424c (fn_71008e7cc4).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CComponent.h"
 #include "types.h"
 

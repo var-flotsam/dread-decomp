@@ -1,7 +1,7 @@
 // CCharClassCentralUnitAIComponent unit (tools/tu_map.py, the name from reflection): a hit result. 3 unless the
 // hit info's bit 15 of the word at +0xb4 is set and the actor's AI component (+0x240) is a CCentralUnitAIComponent
-// (fn_71004030f4); then 2 while that component's byte at +0x146f8 is clear, else 1. Names and layouts are
-// placeholders.
+// (fn_71004030f4); then 2 while that component's byte at +0x146f8 is clear, else 1.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "types.h"

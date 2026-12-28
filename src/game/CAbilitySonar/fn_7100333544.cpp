@@ -1,6 +1,7 @@
 // Destructors of a pair of a string id (default pool) at 0 and a file-path id at 8 (as in
 // fn_710008d8e8, src/game_s1/fn_710001cbd8.cpp): fn_7100333544. The same pair at 0x18 is the sound
 // description's (include/game/sound/UnkSoundDesc.h), whose destructor is fn_710034e0b8.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 
 #include "base/UnkDestructors.h"
 #include "base/global/CFilePathStrId.h"

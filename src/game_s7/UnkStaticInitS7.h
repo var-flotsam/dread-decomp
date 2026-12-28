@@ -1,12 +1,13 @@
 #pragma once
 
 // Additions to slice 3's static-initialiser helpers (../game_5821e4/UnkStaticInit.h) for the
-// larger units. Names and layouts are placeholders.
+// larger units.
 //
 // The units here build each vector of ids from its list inside an immediately called lambda: in
 // the original each global has its own initialiser function, inlined into the unit's, and the
 // inliner then lets lists of the same length share one stack array (so their element addresses
 // are computed once). One block per list in a single function gives each its own array.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 
 #include "../game_5821e4/UnkStaticInit.h"
 #include "base/UnkResType.h"

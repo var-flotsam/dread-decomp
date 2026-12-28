@@ -3,6 +3,7 @@
 // picks how one of its checks is decided. Names and layouts are placeholders; the older per-function
 // sources of the unit are under src/game_s2/.
 // Holds fn_710055b444.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkTU811.h"
 #include "game_s2/UnkChargeComponent.h"
 #include "types.h"

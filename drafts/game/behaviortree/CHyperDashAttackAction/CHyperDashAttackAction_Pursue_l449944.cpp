@@ -1,6 +1,6 @@
 // behaviortree::CHyperDashAttackAction's unit (tools/tu_map.py unit 662): clamps the dash target to the AI's path
 // ends, then retargets or launches the dash by the sides the target, the enemy and the owner's facing are on.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/Matrix44.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"

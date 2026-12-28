@@ -4,6 +4,7 @@
 // the angles come from the third row (with the gimbal-lock cases at +-90 degrees). fn_7100076acc
 // gives one solution, fn_7100077038 both (the second with y mirrored about 180 degrees; in gimbal
 // lock both take the given z).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkXformNode.h"
 
 extern "C" f32 sqrtf(f32);

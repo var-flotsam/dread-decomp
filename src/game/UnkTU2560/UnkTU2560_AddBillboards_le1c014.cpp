@@ -1,6 +1,7 @@
 // Unit 2560 (the billboard manager): makes a set of billboards that share one picture: a node in the map of sets with
 // its elements and what they draw, the render item from a pool or loaded from `path`, and each element's colour, varied
-// at random. Returns the set's id, -1 when nothing was made. Names and layouts are placeholders.
+// at random. Returns the set's id, -1 when nothing was made.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/UnkResKey.h"

@@ -3,7 +3,8 @@
 // fAimMaxSpeedMaxDistance at +0x124, tInitialState at +0x128, tPatterns at +0x168). The base is
 // CCharClassCooldownXBossAttack's (its destructor fn_71004a0a10). tInitialState holds a vtable
 // (unk_7101a3e090) and an array of 0x18-byte polymorphic entries at its +0x18; tPatterns is an array
-// of owned definitions deleted through their vtables. Names and layouts are placeholders.
+// of owned definitions deleted through their vtables.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "game/CCharClassCooldownXBossAttack.h"
 #include "game/CCooldownXBossLavaDropsMovementDef.h"

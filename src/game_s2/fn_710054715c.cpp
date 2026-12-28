@@ -1,5 +1,6 @@
 // Copy assignment of a record that starts with a weak reference: unless assigned to itself, makes the
 // reference refer to what the other one refers to, then copies the remaining fields.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game_s2/WeakHandle.h"
 
 struct UnkRecord_54715c {

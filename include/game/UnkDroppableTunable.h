@@ -5,6 +5,7 @@
 // (tools/gen_fields.py); the type keeps a placeholder name because the generated reflection uses the class's name
 // as a namespace. Its constructor and destructors are in src/game/UnkTU2562/UnkTU2562_Billboard_ovb0208.cpp, its
 // vtable is g_unk_7101aa9cc8 (game/UnkTU2562.h).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntString.h"
 #include "game/UnkTUProperty.h"
 #include "types.h"

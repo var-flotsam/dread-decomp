@@ -1,6 +1,7 @@
 // CEmmyAIComponent unit (tools/tu_map.py): fn_710054abf4 asks whether the player is busy (its part at +0x2a8
 // flagged or answering fn_710083eb28, the game manager's fn_7100df59a8, or the part at +0x2e0 answering
-// fn_7100300cf4), and otherwise answers whether fn_7100df5740 is false. Names and layouts are placeholders.
+// fn_7100300cf4), and otherwise answers whether fn_7100df5740 is false.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkGameManager.h"
 #include "game/UnkTU2553.h"
 #include "types.h"

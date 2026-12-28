@@ -1,6 +1,7 @@
 // Gun sound play shared by CGrappleBeamGun and CGun: plays a sound on the global sound player
 // (fn_7100ed659c) and, when the handle is still live and the parameters ask for it (+0x14b), sets the
-// sound's level (+0x14c) at once (fn_7100105f94). Names are placeholders.
+// sound's level (+0x14c) at once (fn_7100105f94).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #pragma once
 #include "game/CAbilityEnergyWave.h"
 #include "game/UnkTU101.h"

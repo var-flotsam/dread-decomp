@@ -1,7 +1,7 @@
 // CAutsniperShootAttack unit (tools/tu_map.py unit 576): turns the aim toward the target. Picks the target
 // (the AI's check or the actor's position), measures the signed angle between the owner's up axis and the
 // direction to it, steps the current aim angle (+0xac) toward it and writes both into the animation values.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 
 #include "base/math/Matrix44.h"

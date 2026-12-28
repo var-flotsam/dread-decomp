@@ -6,6 +6,7 @@
 // src/base/animation/CAnimationResource/fn_7100005700.cpp) and destroyed at exit by fn_7100004b94
 // (src/base/animation/CAnimationResource/CAnimationResource_Registry_ovb0033.cpp). Names are
 // placeholders; the layout is the one fn_7100004698 fills in.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"

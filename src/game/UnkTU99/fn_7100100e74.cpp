@@ -1,6 +1,7 @@
 // Unit 99 (base::snd::CSoundSystemATK's tunable sound system): takes a reference on a sound group,
 // loading "rom:/packs/sounds/<name>.bfgrp" into the engine heap the first time, registering its id and
-// making it the owner of the entries its keys name that have none. Names and layouts are placeholders.
+// making it the owner of the entries its keys name that have none.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <nn/fs.h>
 #include <nn/os.h>
 

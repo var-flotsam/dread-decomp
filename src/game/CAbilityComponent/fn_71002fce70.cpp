@@ -1,5 +1,6 @@
 // Destructors of static string-id arrays and records outside this slice (base/UnkStaticStrId.h),
 // taken here because they share its template.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkStaticStrId.h"
 #include "base/global/CFilePathStrId.h"
 #include "game/UnkBreakableTile.h"

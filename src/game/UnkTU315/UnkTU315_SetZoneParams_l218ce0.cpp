@@ -1,5 +1,6 @@
 // Render manager's unit (unit 315): resets the lighting/zone shader parameters (light color, guide lights,
-// thermal groups, blackout, escape sequence) on the manager's scene object. Names and layouts are placeholders.
+// thermal groups, blackout, escape sequence) on the manager's scene object.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "game/UnkRenderManager.h"
 #include "types.h"

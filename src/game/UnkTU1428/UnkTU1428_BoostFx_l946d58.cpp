@@ -1,5 +1,6 @@
 // CMorphBallMovement's unit: while the ball rolls at half its speed limit or faster, plays the boost effect at
-// its position, turned with the velocity; otherwise stops it. Names and layouts are placeholders.
+// its position, turned with the velocity; otherwise stops it.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 
 #include "base/math/CVector.h"

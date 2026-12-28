@@ -1,6 +1,6 @@
 // CSamusHangMovementState::CParams unit (unit 1463): finds the kind-6 entry of the owner's list and runs
-// fn_71009eb240 on the movement with the entry's position and its negated direction. Names and layouts are
-// placeholders.
+// fn_71009eb240 on the movement with the entry's position and its negated direction.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/Vector3.h"
 #include "types.h"
 

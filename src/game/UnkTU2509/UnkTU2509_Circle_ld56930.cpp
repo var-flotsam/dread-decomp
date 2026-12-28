@@ -1,6 +1,6 @@
 // Unit 2509 (collision contacts): a swept query against a circle shape placed by a transform. A hit is
 // offered to the shape's filter, then reported to the sink at the shape's depth.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/CVector.h"
 #include "game/UnkCircle2D.h"
 #include "game/logic/collision/UnkShapeQuery_d56604.h"

@@ -1,7 +1,7 @@
 // Unit 2727 (gui/scripts/msemenu_mainmenu.lua): loads the debug main menu composition and creates the
 // main menu object, keeping weak handles to both, adding them to the GUI root's menu container and
-// then starting the main menu in the state the arguments and the mode ask for. Names and layouts are
-// placeholders.
+// then starting the main menu in the state the arguments and the mode ask for.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 
 #include "base/global/CName.h"
 #include "base/global/CRntString.h"

@@ -1,6 +1,7 @@
 // Unit 182 of tools/tu_map.py (the graphics device layer): makes `object` the current one. Unless it
 // already is, it is prepared, each of its 16 buffers in use is bound through a callback at the next
-// binding index, and its two blocks are passed on. Names and layouts are placeholders.
+// binding index, and its two blocks are passed on.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/SetGraphicsSlotPointer.h"
 #include "game/UnkTU172.h"
 #include "game/UnkTU181.h"

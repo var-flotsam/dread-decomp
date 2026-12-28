@@ -1,6 +1,7 @@
 // GUI::CCopySlotButton's constructor (the name from reflection): GUI::CButton's (fn_71011bf0ec),
 // then a press callback bound to the button (fn_7100afb80c), no slot (-1), and the button's set-up
-// (fn_71011cd128). Names and layouts are placeholders.
+// (fn_71011cd128).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/GUI/CButton.h"
 #include "game/UnkGuiDisplayObject.h"
 #include "types.h"

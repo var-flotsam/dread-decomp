@@ -1,5 +1,6 @@
 // Unit 2524 (no reliable name): a table of frame-timed slots. A count followed by inline slots, each a
-// growable array of pointers, and one more array of pointers at +8. Names and layouts are placeholders.
+// growable array of pointers, and one more array of pointers at +8.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "types.h"
 

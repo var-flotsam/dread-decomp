@@ -1,6 +1,7 @@
 // lua_bind (unit 2664): a Lua binding that takes a property name and a group name and returns the
 // text of the blackboard property's qualified id ("" when there is none), building the id on first
-// use. Names and layouts are placeholders.
+// use.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <cstring>
 
 #include "base/animation/CBlendSpaceResource.h"

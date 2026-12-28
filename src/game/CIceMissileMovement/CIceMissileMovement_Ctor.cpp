@@ -1,6 +1,6 @@
 // CIceMissileMovement: its constructor. The base constructor fn_7100aba0c0, the vtable, a set flag at
 // +0x620 and 0x18 at +0x448, then the class-entry pass of base::core::CBaseObject (fn_7100023854).
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/core/CBaseObject.h"
 #include "game/CMissileMovement.h"
 #include "types.h"

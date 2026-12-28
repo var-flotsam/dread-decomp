@@ -4,8 +4,8 @@
 // most likely GUI::CGUIManager. Holds the per-frame update (fn_71011b51c4), the composition file
 // reader (fn_71011b6208), the focus setter (fn_71011b6bbc), the setter of the reference at +0x260
 // (fn_71011b732c) and the sprite sheet file reader (fn_71011b9ce4). The file reader's types repeat
-// those of src/game/UnkObjectFileRead.cpp (the same names and layouts). Names and layouts are
-// placeholders.
+// those of src/game/UnkObjectFileRead.cpp (the same names and layouts).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkCloneHelpers.h"
 #include "base/UnkParentPoolList.h"
 #include "base/UnkHashStream.h"

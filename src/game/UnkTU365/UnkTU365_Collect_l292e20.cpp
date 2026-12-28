@@ -1,6 +1,6 @@
 // navmesh::CNavMeshGenerator's unit: empties the list `out`, then walks every sub-area's objects and adds
 // to it, once each, the key of the component each linked entry's object carries.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkReflStatics.h"

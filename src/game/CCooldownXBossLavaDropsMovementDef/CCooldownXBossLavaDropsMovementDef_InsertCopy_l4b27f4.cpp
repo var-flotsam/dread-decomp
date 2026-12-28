@@ -1,7 +1,7 @@
 // CCooldownXBossLavaDropsMovementDef's unit (tools/tu_map.py): inserts a copy of an element (0x18 bytes: vtable
 // unk_7101a3e068 and three words) into a base::global::CRntVector of them at an index, shifting the
-// later ones up (growing the array first when it is full): CRntVector::InsertCopy written out, as fn_71004b2aa0 moves one. Names and
-// layouts are placeholders.
+// later ones up (growing the array first when it is full): CRntVector::InsertCopy written out, as fn_71004b2aa0 moves one.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/global/CRntVector.h"

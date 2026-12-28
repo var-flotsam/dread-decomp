@@ -1,7 +1,7 @@
 // libc++ std::sort helpers instantiated for a container of object pointers (through its own
 // iterator class), sorted by squared distance from a point (nearest first). The positions come
-// from fn_7100745e24. std::__sort is the adapted copy in lib/libcxx/sort.h. Names and layouts are
-// placeholders.
+// from fn_7100745e24. std::__sort is the adapted copy in lib/libcxx/sort.h.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <algorithm>
 #include "../../../lib/libcxx/sort.h"
 #include "../../game_s7/UnkIter.h"

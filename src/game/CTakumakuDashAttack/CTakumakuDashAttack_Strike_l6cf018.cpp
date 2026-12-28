@@ -1,6 +1,7 @@
 // CTakumakuDashAttack's unit: strikes once in the dash. With the target alive and room ahead, tests the collider
 // picked by where the target stands against the target's collision and, when it hits, plays the action that fits
-// the room and the running track. Whether it was played. Names and layouts are placeholders.
+// the room and the running track. Whether it was played.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "game/CLifeComponent.h"

@@ -1,6 +1,7 @@
 // Unit 2742 (CCharClassComponent's unit): reads the values of a property bag from a file: a count, then each value's
 // key, kind letter and data. `replace` writes over the values the bag has; without it those stay. False at a kind
-// letter it does not know. Names and layouts are placeholders.
+// letter it does not know.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkHashStream.h"
 #include "base/global/CRntFile.h"
 #include "base/math/CVector.h"

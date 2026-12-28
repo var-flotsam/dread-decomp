@@ -1,7 +1,8 @@
 // CColliderTriggerComponent unit (tools/tu_map.py, unit 1564): adds a 0x48-byte record (copied by fn_7100331c7c)
 // to a fixed list of 32 (u32 count at +0x8, records from +0xc) unless one with the same key (first pointer, then
 // +0x10, then +0x10) is there. The result code: 0 already there (a function-local static), 1 added, 2 full,
-// 3 added and now full. Names and layouts are placeholders.
+// 3 added and now full.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CAbilityShinespark.h"
 #include "types.h"
 

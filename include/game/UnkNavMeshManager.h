@@ -13,6 +13,7 @@
 // whose 0x18-byte nodes come from the block pool after it (the UnkPoolList shape of
 // base/UnkCloneHelpers.h; fn_7100ebf2fc constructs it with 100 nodes). Names and layouts are
 // placeholders; only what the hand-written files touch is spelled out.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 
 #include "base/global/CStrId.h"
 #include "types.h"

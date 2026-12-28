@@ -2,7 +2,8 @@
 // the owner's (+0x30) animation component (+0x220) plays a CCharClassInstantMorphballConversionTrack,
 // the target is a fixed state hash with the global blend setting g_anim_time_ref_from_playing_fraction and the flag at
 // +0x30 set; otherwise the target is the key of the id table's "fall2mb" string id (+0xfd8).
-// Returns true either way. Names and layouts are placeholders.
+// Returns true either way.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "game/ActionInsertRequest.h"

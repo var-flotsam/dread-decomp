@@ -1,6 +1,7 @@
 // Unit 2566 (tools/tu_map.py; hint CMinimapManager::CTunableMinimapManager): finds the map's segment for a
 // usable's id and focuses the map view on a rectangle around it, wider across a vertical segment and
-// taller above a horizontal one. Names and layouts are placeholders.
+// taller above a horizontal one.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 
 // As src/game/UnkTU2566/UnkTU2566_Minimap_ovb0200.cpp declares them.

@@ -1,7 +1,7 @@
 // CKraidAcidBlobsMovementComponent's unit (tools/tu_map.py): the blob's update. After the base update
 // (fn_7100ac3a78), a blob still in flight spins its owner about z, faster for a larger size step (+0x5e8,
-// kept in 0..13) and the way its velocity points; then the trail part is placed as at launch. Names and
-// layouts are placeholders.
+// kept in 0..13) and the way its velocity points; then the trail part is placed as at launch.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CFXComponent.h"
 #include "game/CProjectileMovement.h"
 #include "game/UnkAcidBlobDef_ovb0135.h"

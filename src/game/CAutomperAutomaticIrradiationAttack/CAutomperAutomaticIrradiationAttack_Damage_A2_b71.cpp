@@ -1,7 +1,8 @@
 // CAutomperAutomaticIrradiationAttack's unit (tools/tu_map.py unit 564): the attack's damage set-up for a
 // request whose source (+0x60) has the id (+0x20) at 0x1d9 of fn_7100031894's string id table: the
 // request's id at +0xb8 becomes the unit's static id, its value (fn_71008c1538) is what fn_7100789f5c gives
-// for that id and the word at +0xc8 is set to 1. Names and layouts are placeholders.
+// for that id and the word at +0xc8 is set to 1.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "game/UnkGameManagerIdTable.h"

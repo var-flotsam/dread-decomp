@@ -3,6 +3,7 @@
 // UnkHolder: a value-or-reference holder of a string id and an array. Kind 1 holds them in place, kind 2
 // points at them (UnkPairRef), kind 0 is empty. Name and layout are placeholders; the binary has two copies
 // of its functions (CNavMeshItemComponent's and CBreakableTileGroupComponent's units).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/UnkDestructors.h"

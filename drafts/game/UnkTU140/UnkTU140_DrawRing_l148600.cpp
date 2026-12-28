@@ -1,6 +1,7 @@
 // Unit 140: builds a flat ring centred on the origin, a pair of vertices (one on each radius, each with its
 // colour) for every segment and two triangles between neighbouring pairs, and hands it to the object's
-// renderer. Names and layouts are placeholders.
+// renderer.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 
 #include "base/global/CRntVector.h"

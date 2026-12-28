@@ -1,6 +1,7 @@
 // CChozoWarriorGlaiveWalljumpAttack unit: the attack's event handler. When an action ends it picks the next
 // one from the ended action's hash: the AI's own track, or a jump or a turn towards the other actor, chosen by
-// its side, the way the warrior faces and its height. Names and layouts are placeholders.
+// its side, the way the warrior faces and its height.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../../src/game_5821e4/CAttackDtor.h"
 #include "base/global/timeline/TLayers.h"
 #include "base/math/Matrix44.h"

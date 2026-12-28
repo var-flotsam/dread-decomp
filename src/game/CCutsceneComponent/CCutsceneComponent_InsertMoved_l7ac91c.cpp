@@ -1,5 +1,6 @@
 // CCutsceneComponent's unit: moves a 0x88-byte polymorphic entry into an array of them at an index, shifting the
-// later entries up one place. Names and layouts are placeholders.
+// later entries up one place.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "base/global/CRntVectorInsertElement.h"
 #include "game/CCutsceneComponent.h"

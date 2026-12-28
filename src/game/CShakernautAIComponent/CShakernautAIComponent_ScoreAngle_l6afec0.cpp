@@ -1,5 +1,6 @@
 // CShakernautAIComponent unit: scores a candidate aiming angle by how well the transform it gives
-// faces the owner's position, keeping the best one. Names and layouts are placeholders.
+// faces the owner's position, keeping the best one.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 
 #include "types.h"
 #include "base/math/CVector.h"

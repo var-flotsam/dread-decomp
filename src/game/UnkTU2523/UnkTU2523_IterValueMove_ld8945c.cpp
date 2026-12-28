@@ -1,5 +1,6 @@
 // UnkTU2523 (tools/tu_map.py unit 2523): the move assignment of an iterator value over a collection of arrays
-// of 0x40-byte polymorphic elements keyed by string ids. Names and layouts are placeholders.
+// of 0x40-byte polymorphic elements keyed by string ids.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkCollectionIter.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"

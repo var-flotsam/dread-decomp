@@ -1,5 +1,6 @@
 // CDropComponent (unit 1223): rolls the counts of each drop kind from a range, then raises the life drops
-// when the actor's life is low. Names and layouts are placeholders.
+// when the actor's life is low.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 #include <stdlib.h>
 #include "game/CDropComponent.h"

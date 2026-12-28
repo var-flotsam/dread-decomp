@@ -1,7 +1,8 @@
 // CKraidSpinningNailsAttack's unit (tools/tu_map.py unit 918): takes the next entry of the current group
 // (+0x50) of the definition's group arrays (+0x60; +0xf0 or +0x118 by the Kraid component's phase at
 // +0x1140), limited to two unless the component's +0x1170 is set: stores the entry's pointer at +0x58 and
-// advances the counter at +0x54, or clears +0x58 when done. Names and layouts are placeholders.
+// advances the counter at +0x54, or clears +0x58 when done.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "UnkClone.h"
 #include "base/global/CRntVector.h"
 #include "base/reflection/UnkClassGetters.h"

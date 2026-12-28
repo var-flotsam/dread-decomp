@@ -1,6 +1,7 @@
 // CMorphBallMovement's unit: the ball's timers for one frame. Counts the timers down, measures the time
 // and distance since the ball left the ground and the time it has been falling, and drops the flag at
-// +0x2608 once it has fallen for longer than 0.06 seconds. Names and layouts are placeholders.
+// +0x2608 once it has fallen for longer than 0.06 seconds.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 
 #include "game/UnkTU1428.h"

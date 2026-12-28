@@ -1,5 +1,6 @@
 // nn::atk unit: takes a player from the pool's free list (stealing low-priority active players when none is
-// free), sets it up and files it into the active list sorted by priority. Names and layouts are placeholders.
+// free), sets it up and files it into the active list sorted by priority.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 
 // Intrusive doubly linked list node: a lone node links to itself.

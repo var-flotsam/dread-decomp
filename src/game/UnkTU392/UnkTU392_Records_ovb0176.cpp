@@ -1,5 +1,5 @@
-// Unit 392 (no reflected class): a vector of 0x40-byte records that each need tearing down. Names and
-// layouts are placeholders.
+// Unit 392 (no reflected class): a vector of 0x40-byte records that each need tearing down.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkTU377.h"
 #include "types.h"
 

@@ -1,7 +1,8 @@
 #pragma once
 
 // A message of the ingame menu (a word, a string id and a list of string ids), passed by value to the menu's
-// forwarding functions (fn_7100b30fa0, fn_7100b31464). Names and layouts are placeholders.
+// forwarding functions (fn_7100b30fa0, fn_7100b31464).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/UnkPooledStrId.h"

@@ -2,6 +2,7 @@
 // embedded Lua, tools/tu_map.py unit 2676): a boolean argument check (fn_71010a4900), running a
 // buffer as a chunk with the error printed through a hook (fn_71010a58e0), and the hook's default,
 // a printf to stderr (fn_71010a5a70).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <stdarg.h>
 #include <stdio.h>
 

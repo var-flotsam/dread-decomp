@@ -4,6 +4,7 @@
 // +0x30 and, at +0x146c8, the object that names the id its reset sets on the owner's timeline (vf_0xd8).
 // The Autool's AI component (CAutoolAIComponent) derives from it. A placeholder layout: only the members the
 // hand-written files touch are spelled out.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 
 struct UnkActor;

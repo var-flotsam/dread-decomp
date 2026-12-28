@@ -1,8 +1,8 @@
 // CHyperBeamGun's unit (the class name from reflection): ending a hyper beam shot. It sends the
 // end of the shot to the owner's character class (unless one of three tracks is playing), the
 // matching timeline value, fades the shot's sounds out and starts the release sounds, tells the
-// game manager (HYPER_BEAM_COMMANDERX) and starts the release effect. Names and layouts are
-// placeholders inferred from the code.
+// game manager (HYPER_BEAM_COMMANDERX) and starts the release effect.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../game_s2/UnkSpitSend.h"
 #include "base/math/UnkZeroVector3.h"
 #include "base/reflection/UnkReflStatics.h"

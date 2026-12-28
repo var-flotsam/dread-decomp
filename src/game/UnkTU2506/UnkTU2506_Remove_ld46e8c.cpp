@@ -1,6 +1,7 @@
 // Unit 2506: removes a collider entry. While the owner is locked the entry is queued on a pending
 // list; otherwise a collider group is detached first, then the object is deleted and its node
-// unlinked and freed. Names and layouts are placeholders.
+// unlinked and freed.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkSList.h"
 #include "base/reflection/CClass.h"
 #include "base/reflection/UnkClassGetters.h"

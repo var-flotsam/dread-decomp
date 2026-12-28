@@ -1,7 +1,8 @@
 // From unit 32 of tools/tu_map.py (0x71000255c4-0x7100027774), base::core::CAssetLink's unit (its
 // static initialiser is src/game_s1/fn_71000275b0.cpp): a string id, a file-path id and the
 // resource the pair resolves to (base/UnkStrIdPathPair.h's base::core::CAssetLink). Assigning new
-// ids resolves the resource again through the resource registry. Names are placeholders.
+// ids resolves the resource again through the resource registry.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkAssetResRef.h"
 #include "base/core/CAsset.h"
 #include "base/UnkStrIdPathPair.h"

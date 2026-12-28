@@ -6,6 +6,7 @@
 // object that owns a table of each (constructor and destructor), the registry of icon kinds, the kind
 // lookup and reading a reflected resource from its file. Names and layouts are placeholders (siblings:
 // src/game/CMinimapDef_ShrinkToFit_b49.cpp, src/game/sound/CSoundManager/CSoundManager_tables_ovb0038.cpp).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "../../game_aca57c/UnkBufferString.h"

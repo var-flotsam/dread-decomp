@@ -3,7 +3,8 @@
 // "busy" flag at +0xa8): the request stores the pending id, gives up past the last state or while busy,
 // and otherwise switches state as the b59 "apply pending" does. One template per (last state, "none"
 // value), instantiated per component and machine offset; a constant id folds away the range test and
-// the id-0 path. Names are placeholders.
+// the id-0 path.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/core/CBaseObject.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/ReflectedAttributes.h"

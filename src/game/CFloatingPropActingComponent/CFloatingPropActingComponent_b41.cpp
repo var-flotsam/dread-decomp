@@ -1,6 +1,7 @@
 // CFloatingPropActingComponent unit. fn_71007e63b8: after the base step (fn_71010c4228), keeps at
 // +0x40 the weak handle of the object fn_71007e4924 finds for the owner (or nothing), then runs
-// fn_71007e64d0. Names and layouts are placeholders.
+// fn_71007e64d0.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CCharClassEventScenarioComponent.h"
 #include "game/CComponent.h"
 #include "game_s2/WeakHandle.h"

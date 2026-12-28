@@ -1,6 +1,6 @@
 // Unit 47 (tools/tu_map.py): the rumble manager's table of players. Stores a three-float vector at
-// +0x174 of the player registered under `key` and marks it changed (+0x1a4). Names and layouts are
-// placeholders.
+// +0x174 of the player registered under `key` and marks it changed (+0x1a4).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/CVector.h"
 #include "types.h"
 

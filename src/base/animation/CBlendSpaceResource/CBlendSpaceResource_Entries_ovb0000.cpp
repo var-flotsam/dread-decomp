@@ -2,7 +2,8 @@
 // (a value, a file-path id and a counted resource reference, base::global::CRntVector's layout) with its out-of-line reserve
 // (fn_710000e610), push-back (fn_710000e7a4), copy-assignment (fn_710000e890), inserts by copy (fn_710000e9c0) and by
 // move (fn_710000ebe0), erase by index (fn_710000ee20) and by index iterator (fn_710000e08c), growing element access
-// (fn_710000efe0), and the resource's destructor (fn_710000b66c). Names and layouts are placeholders.
+// (fn_710000efe0), and the resource's destructor (fn_710000b66c).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/UnkDestructors.h"

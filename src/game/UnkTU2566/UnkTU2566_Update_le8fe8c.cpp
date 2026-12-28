@@ -1,6 +1,7 @@
 // Unit 2566 (minimap manager): the manager's frame step: works out the map's opacity, steps the icons, moves the
 // map to a requested icon, redraws it while it shows, keeps where the map menu left it and tells the menu when
-// the highlight changes. Names and layouts are placeholders.
+// the highlight changes.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "base/math/CVector.h"
 #include "base/math/UnkZeroVector3.h"
@@ -46,7 +47,6 @@ void fn_7100e931b0(UnkMinimapOwner_u* self);
 void fn_7100e9336c(UnkMinimapManager_e9336c* self);
 void fn_7100e93848(UnkMinimapManager_le93848* self);
 void fn_7100e93e04(UnkMinimapOwner* self);
-void fn_7100e9405c(UnkMinimapOwner* self, const void* v);
 
 // Moves the map so that `place` is in its middle.
 static inline void MoveMapTo(UnkMinimapManager_e9336c* self, const CVector2D& place) {
@@ -59,7 +59,7 @@ static inline void MoveMapTo(UnkMinimapManager_e9336c* self, const CVector2D& pl
     const f32 dy = eye_place.y - self->offset.y;
     {
         const CVector2D target = {place.x - dx, place.y - dy};
-        fn_7100e9405c(reinterpret_cast<UnkMinimapOwner*>(self), &target);
+        fn_7100e9405c(reinterpret_cast<UnkMinimapOwner_le9405c*>(self),&target);
     }
     fn_7100e90e6c(reinterpret_cast<UnkMinimapOwner*>(self));
     UnkMinimapRect rect = fn_7100e948b4(reinterpret_cast<UnkMinimapOwner*>(self), fn_710002fb70(self->timer));

@@ -1,6 +1,7 @@
 // Sets a camera-control flag held in an object's tail state. Clearing it runs the pending
 // step; if the flag changed, the object is notified (vf_0x830) and a boss camera control found
 // through the id table is told the new state.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/reflection/UnkClassGetters.h"
 #include "game/CBossAIComponent.h"
 #include "game/CCameraComponent.h"

@@ -1,6 +1,7 @@
 // CSamusHangMovementState (unit 1463): the hang's update. Counts the time and, while she hangs from a ledge, holds
 // her still and reads the stick for a jump off the ledge (fn_71009a0f30) or a climb (slot 0x98); once she no longer
-// hangs it asks for the next state. Names and layouts are placeholders.
+// hangs it asks for the next state.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 
 #include "base/global/timeline/TLayers.h"

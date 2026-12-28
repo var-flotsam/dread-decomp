@@ -1,6 +1,7 @@
 // Counts an animated node: when the node picked from the argument's holder (inline, or behind
 // a pointer for 9 or more entries or kind 1) is a CAnimatedNode, the counter at 0xa8 of the
 // object at 8 is incremented. Returns an empty result of kind 2.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "types.h"

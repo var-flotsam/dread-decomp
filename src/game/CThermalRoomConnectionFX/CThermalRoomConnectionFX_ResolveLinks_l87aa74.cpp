@@ -2,7 +2,8 @@
 // takes weak references to what they lead to: from the first, its door lock (+0x100) and another object
 // (+0x108), with the owner's component at +0x2e8 (+0x118), clearing the flags at +0x121 and +0x123 once both
 // of a pair are alive; from the second, its object (+0x110), whose state then shows or hides the owner's
-// effect. Names and layouts are placeholders.
+// effect.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/CountedRef.h"
 #include "game/CAbilityMultiLockon.h"
 #include "game/CActorComponent.h"

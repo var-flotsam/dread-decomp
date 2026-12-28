@@ -1,5 +1,6 @@
 // CSamusGrappleMovementState's unit (unit 1461): entering the grapple state with a kind, taking a weak
-// reference to the grapple beam gun's target and requesting its state. Names and layouts are placeholders.
+// reference to the grapple beam gun's target and requesting its state.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../UnkSmRequest_A5_b73.h"
 #include "base/math/CVector.h"
 #include "base/reflection/UnkClassGetters.h"

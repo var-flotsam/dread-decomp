@@ -1,6 +1,6 @@
 // Copy of fn_7100dd0b9c (src/game/CBossRushManager_KeyedWords_b49.cpp) in CAbilityShinespark's unit:
 // appends a u32 value under a u32 key to a keyed array, growing both arrays by the step when full.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntSmallDictionary.h"
 #include "types.h"
 

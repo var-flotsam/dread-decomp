@@ -1,8 +1,8 @@
 // CActor unit (tools/tu_map.py, hint from reflection): the copy constructor of a base::global::CRntVector of
 // 0x40-byte entries, the shape of fn_710077a51c (CCentralUnitComponent): reset, copy the step, flags and
 // allocator, reserve the other's capacity (entries moved with fn_71002458a4, the old ones destroyed
-// through their virtual destructor), then append a copy of each entry (fn_7100246ba8). Names and
-// layouts are placeholders.
+// through their virtual destructor), then append a copy of each entry (fn_7100246ba8).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "game/UnkEntry_b41a1.h"
 #include "game/UnkTU341.h"

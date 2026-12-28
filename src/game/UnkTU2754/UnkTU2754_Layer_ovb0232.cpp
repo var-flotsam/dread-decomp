@@ -1,6 +1,7 @@
 // Unit 2754 of tools/tu_map.py (no reflected class): a screen layer item that sizes itself to its
 // render layer's dimensions (fn_71011f5cd0) and, when given a new name and layer, re-registers with
-// the render manager (fn_71011f5b9c). Names and layouts are placeholders.
+// the render manager (fn_71011f5b9c).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "game/UnkRenderManager.h"
 #include "game/UnkTU315.h"

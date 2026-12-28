@@ -3,8 +3,8 @@
 // fn_7100acd4cc default-constructs, fn_7100acf988 moves, fn_7100ad04c4 destroys) in the array at
 // +0x30; the accessor that grows the array (fn_7100acc418), the insertion (fn_7100acd2a0), adding and
 // erasing nodes while telling the listeners (the 0xd0-byte values of the keyed map at +0x16a8), the
-// lookup by id that adds a node when there is none, and the destructor. Names and layouts are
-// placeholders.
+// lookup by id that adds a node when there is none, and the destructor.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "base/math/CVector.h"

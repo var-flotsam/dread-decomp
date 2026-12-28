@@ -1,6 +1,6 @@
 // CShipRechargeComponent unit (tools/tu_map.py): when the sound handle at +0x540 still names a live
 // sound, has the owner entity (+0x30) stop it (fn_7100d7c510, 0.25 fade) and empties the handle.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkTU101.h"
 #include "game/UnkTU2523.h"
 #include "types.h"

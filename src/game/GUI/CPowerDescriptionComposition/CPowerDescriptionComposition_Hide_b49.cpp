@@ -3,7 +3,8 @@
 // manager, created on first use, stops the old one through fn_7100f011c4), "OnHide" is sent, the state key
 // g_unk_71729f0180 is reported (fn_7100fc9d78), and when the "PopUpComposition.ModalPanel" is a
 // GUI::CDisplayObjectContainer the watch at +0x310 is dropped and the one at +0x2f8 moved to the set at +0x18
-// of what the panel's vf_0x1f8 returns. Names and layouts are placeholders.
+// of what the panel's vf_0x1f8 returns.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/DeferredSet.h"
 #include "base/global/CRntString.h"
 #include "base/reflection/UnkClassGetters.h"

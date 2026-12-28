@@ -1,5 +1,6 @@
 // sound::CMusicManager::CTunableMusicManager unit: switches the manager's state machine to the mode named
-// by a string, unless the game manager is in one of four states. Names and layouts are placeholders.
+// by a string, unless the game manager is in one of four states.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkCountedArray.h"
 #include "base/global/CStrId.h"
 #include "game/UnkGameManager.h"

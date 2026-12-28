@@ -1,6 +1,7 @@
 // CLightManager unit: the move assignment of the iterator value over the map of lights keyed by file-path
 // ids (the values of src/game/CLightManager/CLightManager_Lists_ovb0060.cpp: a 0x58-byte base, a
-// file-path id, an array, a flag and a word). Names and layouts are placeholders.
+// file-path id, an array, a flag and a word).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkCollectionIter.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CStrId.h"

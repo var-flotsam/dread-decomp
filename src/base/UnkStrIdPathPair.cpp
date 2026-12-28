@@ -3,6 +3,7 @@
 // pair's constructor from a string, fn_710001f074, ends with), and two setters of an asset path
 // table's records (base/core/AssetPathTable.h; fn_710001acf8 appends to a record's search paths,
 // fn_710001ae44 sets its directory; both add the key first when it is missing).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 
 #include "../game_aca57c/UnkBufferString.h"
 #include "base/UnkDestructors.h"

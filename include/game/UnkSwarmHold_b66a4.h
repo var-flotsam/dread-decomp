@@ -3,6 +3,7 @@
 // CRedenkiSwarmControllerComponent as its hold step and target read it: a flocking swarm controller
 // (game/UnkFlockingSwarmController.h) that picks its area by `mode` (vf_0x1b8 when set, else vf_0x1b0) and
 // counts the time its position has spent inside that area. A placeholder layout.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkFlockingSwarmController.h"
 #include "game/UnkSwarmArea_b66a4.h"
 

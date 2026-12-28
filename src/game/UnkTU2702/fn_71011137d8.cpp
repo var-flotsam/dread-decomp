@@ -1,5 +1,5 @@
-// Unit 2702: the move assignment of the callback-set array iterator's cached value. Names and layouts are
-// placeholders.
+// Unit 2702: the move assignment of the callback-set array iterator's cached value.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/ErasedValueVector.h"
 #include "base/CountedRef.h"
 #include "types.h"

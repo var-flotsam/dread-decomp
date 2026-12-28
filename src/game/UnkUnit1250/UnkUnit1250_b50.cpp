@@ -1,7 +1,7 @@
 // Unit 1250 of tools/tu_map.py (no class name). fn_71007df12c opens or closes a door: the "door"
 // collision object of the owner's (+0x30) collision container (+0x2a0) gets the opposite of `open`
 // (fn_7100d35a98), and the owner's object (fn_71002b3b84) gets one of two ids (fn_71009c0f1c).
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "game/CNavMeshItemComponent.h"
 #include "game/CQuarentineDoorComponent.h"

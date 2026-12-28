@@ -1,5 +1,6 @@
 // CGunComponent's unit (tools/tu_map.py unit 1304): passes one of two hashed ids (by bit 0 of the
-// flag) to the owner's (+0x30) fn_7100d7c828 with false. Names are placeholders.
+// flag) to the owner's (+0x30) fn_7100d7c828 with false.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkTimelineComponent.h"
 #include "types.h"
 

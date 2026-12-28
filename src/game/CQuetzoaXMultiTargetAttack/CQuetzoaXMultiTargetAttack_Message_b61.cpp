@@ -2,7 +2,8 @@
 // whose sender's track (+0x8 -> +0x10 -> +0x38 -> +0x30) is 0x44b65b68ed9f9dae, while the owner (+0x8)
 // has a character class and a +0x1b8 object not in state 2: counts the hits down (+0x38); until the
 // last one the class is sent that track again with mode 2, at the last one track 0xb60395f638ac5184 with
-// mode 1 (as src/game_s2/UnkSpitSend.h). Always returns true. Names and layouts are placeholders.
+// mode 1 (as src/game_s2/UnkSpitSend.h). Always returns true.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../game_s2/UnkSpitSend.h"
 #include "game/UnkActor.h"
 #include "types.h"

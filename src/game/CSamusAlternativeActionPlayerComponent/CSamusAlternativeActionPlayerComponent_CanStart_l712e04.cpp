@@ -1,7 +1,8 @@
 // CSamusAlternativeActionPlayerComponent's unit (tools/tu_map.py, unit 1139): whether the alternative action
 // may start: fn_7100711e00 allows it, no running slow motion, the owner's movement (+0x1f8) faces up enough,
 // the gun is neither busy nor a grapple beam, no team-manager target, nothing in range of the door registry
-// and no actor in the manager's list is in mode 1. Names and layouts are placeholders.
+// and no actor in the manager's list is in mode 1.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"

@@ -1,5 +1,6 @@
 // CSamusAnalogAimMovementState::CParams unit: in state 15 plays the fall-end transition, swapped for a
-// variant when two probes find something near. Names and layouts are placeholders.
+// variant when two probes find something near.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../../game_s2/UnkSpitSend.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "game/ActionInsertRequest.h"

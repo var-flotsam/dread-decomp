@@ -1,6 +1,6 @@
 // The tunables' registry unit (tools/tu_map.py unit 112): a tunable's reflected value as text, by its type
 // code: "true"/"false", a float with its trailing zeros dropped, an integer, a string or "V3D(x,y,z)".
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <stdio.h>
 #include <string.h>
 

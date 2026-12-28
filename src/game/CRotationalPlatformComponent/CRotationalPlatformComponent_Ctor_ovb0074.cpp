@@ -3,7 +3,8 @@
 // an empty array of callables: step 10, flags 0xf; then the list's vtable and cleared fields), a
 // cleared word and flag, the floats 0 and -90 at +0x8c, the member at +0x98 (fn_71009d92b4), a link at
 // +0xd0 (0, the component and the callback fn_71009d9638), then the post-construction virtual call
-// (slot 3). The fields are addressed by offset. Names and layouts are placeholders.
+// (slot 3). The fields are addressed by offset.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "game/CCentralUnitAIComponent.h"
 #include "game/CComponent.h"

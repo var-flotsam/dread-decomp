@@ -1,6 +1,7 @@
 // CFireComponent unit (tools/tu_map.py unit 1300): the update. Runs the time on; a pending fire request
 // (+0x40) waits while the owner's animation plays a CCharClassScheduleFireTrack, else it is sent (when
-// ready, a missile gun's, or of kind 1) and dropped. Names and layouts are placeholders.
+// ready, a missile gun's, or of kind 1) and dropped.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/CActorComponent.h"

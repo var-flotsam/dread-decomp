@@ -1,7 +1,8 @@
 // CChozoCommanderKiStrikeAttack's unit (tools/tu_map.py): the attack's update. While charging it either goes on with
 // the strike, once the target is in front of the commander or in its strike zone, or gives up and turns; otherwise
 // it keeps the target on the grab bone or plays the closing action at the arena's edge. The distance left goes to the
-// owner's effect sink. Names and layouts are placeholders.
+// owner's effect sink.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 #include <new>
 

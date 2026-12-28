@@ -2,7 +2,7 @@
 // held as a u32 (+0x1c0 / +0x1c4) from its name, a string-id argument compared with the four names
 // of the table g_unk_7101cb6868 (fn_710007f140). A known name sets the value and marks the sprite
 // dirty (+0x184, virtual at 0xa0) once. Reading the name bumps its use count. Returns an empty value.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/ReflectedAttributes.h"

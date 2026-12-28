@@ -1,7 +1,8 @@
 // CShelmitAIComponent's unit (tools/tu_map.py unit 1054): after the base request handler, a request of
 // one kind turns the owner to face along x (by its own speed, or towards the other actor when it is
 // standing still); a playing animation cancels the request's flag; in mode 1 the request's animation is
-// swapped for its mirrored counterpart. Names and layouts are placeholders.
+// swapped for its mirrored counterpart.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "game/CCharClassAttackComponent.h"
 #include "game/UnkAnimationComponent.h"

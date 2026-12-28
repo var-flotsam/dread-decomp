@@ -1,6 +1,6 @@
 // Unit 365 (navmesh::CNavMeshGenerator): creates a 0x188-byte object, retains it, appends it to the
 // owner's list, then sets its owner (0x10), name (0x20) and an index taken from the name's data (0x18).
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "game/logic/collision/CCollider.h"

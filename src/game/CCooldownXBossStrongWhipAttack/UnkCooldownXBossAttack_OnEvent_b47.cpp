@@ -1,7 +1,8 @@
 // Identical event handlers in the CCooldownXBossStrongWhipAttack and CCooldownXBossLaserBiteAttack units
 // (tools/tu_map.py units 750 and 746): on an event of type 1 whose source id (+0x38) is the one the
 // attack's lookup (+0x68, vtable slot 0x18) gives for its key (+0x8), copies the lookup's +0x100 to +0x70.
-// The original lays the store out as the unlikely path (__builtin_expect). Names are placeholders.
+// The original lays the store out as the unlikely path (__builtin_expect).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 
 struct UnkEventSource_b47 {

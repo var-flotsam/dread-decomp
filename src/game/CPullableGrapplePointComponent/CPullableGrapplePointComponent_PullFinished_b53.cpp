@@ -2,7 +2,8 @@
 // finished. With a script, counts the use (+0x44 of the entity its slot-0 getter's +8 names) and calls
 // "OnGrapplePullFinished" with the flag and the entity's name ("" when unset); signals the actor's
 // +0x280 control with a fixed id; then notifies the deferred listener set g_unk_7172724df8 with this
-// component. Names and layouts are placeholders.
+// component.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkCloneHelpers.h"
 #include "game/CAbilityEnergyWave.h"
 #include "game/CFXComponent.h"

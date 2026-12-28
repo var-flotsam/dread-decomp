@@ -1,6 +1,7 @@
 // CPowerBombMovement's unit (tools/tu_map.py unit 1612): tests the bomb's shape (g_unk_710164b850 scaled by
 // size) at position against each collider in the movement's list (+0x530) and hands every hit to the bomb
-// hit handler (fn_7100aaaaf4), tiles to the movement's vf_0x2b0. Names and layouts are placeholders.
+// hit handler (fn_7100aaaaf4), tiles to the movement's vf_0x2b0.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CBombMovement.h"
 #include "game/UnkLavaDropsShape_A2_b71.h"
 #include "game/UnkMatrix44_7100078c9c.h"

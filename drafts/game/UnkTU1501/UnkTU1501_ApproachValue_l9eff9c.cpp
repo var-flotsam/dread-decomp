@@ -1,6 +1,6 @@
 // CSamusMovement's unit (unit 1501): moves the value at +0x5324 towards its target at +0x5328 (or straight onto
 // it when `snap` is set), at a rate that is lower while running with a target and the speed booster is up.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/reflection/UnkClassGetters.h"
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkGameManager.h"

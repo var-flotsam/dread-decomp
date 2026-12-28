@@ -2,8 +2,8 @@
 // and either its own name is a given one or it inherits visibility (+0x24) from its parent (always, with
 // no parent); otherwise its render record's two counters are cleared. Then the base step, a timed colour
 // blend towards the target colour, the render colour scaled by the element's alpha, the position step,
-// and the render record's layer from the element's and the parent's offsets. Names and layouts are
-// placeholders.
+// and the render record's layer from the element's and the parent's offsets.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/color/CColor4F.h"
 #include "game/UnkBBElement_b218.h"
 #include "types.h"

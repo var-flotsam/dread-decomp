@@ -1,7 +1,8 @@
 // CChozoRobotSoldierUppercutAttack's unit (tools/tu_map.py): when the owner's (+0x8) component at +0x240 is
 // a CChozoRobotSoldierAIComponent that accepts the argument (fn_71004745a8), once (flag at +0x40): unless
 // the owner's sub-object at +0x220 knows the hash the member at +0x28 gives, sends it a zero under a fixed
-// hash (refl_SendActionToTrack) and sets the flag (fn_710046aa10's body). Names are placeholders.
+// hash (refl_SendActionToTrack) and sets the flag (fn_710046aa10's body).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/reflection/CClass.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"

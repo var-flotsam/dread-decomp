@@ -1,6 +1,7 @@
 // Component updates around the small state machine update (template copied from
 // src/game/UnkStateMachineUpdateA5_b62.cpp, fn_7100886c10): applies the pending state, then updates the
-// current state and applies what it asked for, at most ten times, while marked busy. Names are placeholders.
+// current state and applies what it asked for, at most ten times, while marked busy.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CSamusMovementState/CParams.h"
 #include "game/CUsableComponent.h"
 #include "game/UnkObj_71011a50cc.h"

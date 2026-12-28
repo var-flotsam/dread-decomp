@@ -1,5 +1,6 @@
 // When the owning actor's AI component (a CCharClassAIComponent) has a flag set, hands the
 // actor to a lazily created manager; then pokes two other actor components.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "base/global/timeline/TLayers.h"
 #include "game/UnkAttack.h"

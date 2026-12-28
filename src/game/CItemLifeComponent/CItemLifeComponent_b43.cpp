@@ -1,8 +1,8 @@
 // CItemLifeComponent unit (tools/tu_map.py, reflection hint). fn_71008e21fc: makes sure the owner's
 // transform (+0x38 of the owner at +0x30) has its angles cached, then, when the owner has an FX world
 // (+0x280), fires the "destroyFX" effect there (fn_710114fe8c) and releases its part
-// (fn_7101152b90 finds it, fn_710115596c releases it). The name is hashed for each call. Names and
-// layouts are placeholders.
+// (fn_7101152b90 finds it, fn_710115596c releases it). The name is hashed for each call.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "game/CFXComponent.h"
 #include "game/UnkXformNode.h"

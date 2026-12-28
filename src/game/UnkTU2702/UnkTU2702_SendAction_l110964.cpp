@@ -1,8 +1,8 @@
 // Unit 2702 (tools/tu_map.py, CAIComponent): sends the owner's (+0x30) animation (+0x220) the id
 // `id` under `*kind` with `*mode` and the values `a` and `b`; when the owner has a
 // CCharClassSetAnimStateTrack record whose sources name a track the animation has, the id's name
-// followed by those sources is sent instead. Says whether the send went through. Names and layouts
-// are placeholders.
+// followed by those sources is sent instead. Says whether the send went through.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkClassGetters.h"

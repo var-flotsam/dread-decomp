@@ -2,6 +2,7 @@
 // its bucket, moves the set's first non-empty bucket and first node on if they were this one's,
 // destroys the node's string buffer and frees the node. An iterator from before the set's last
 // change (its modification count differs) is reset to the end first.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "base/global/StringPoolInternals.h"
 

@@ -12,7 +12,7 @@
 //   (looked up once and kept at +0x5e0).
 // - fn_7100b289f4 fades out the two sounds, resets the selected ids and leaves two deferred sets.
 // - fn_7100b2a898 stores a target and four ids and moves to state 3.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/DeferredSet.h"
 #include "base/UnkDestructors.h"
 #include "base/global/CRntSmallDictionary.h"

@@ -1,7 +1,8 @@
 // base::reflection collection slot 0x128 (src/reflection_types/collection_types_00.cpp) for (data, count)
 // arrays of trivially copyable 2-, 4- and 8-byte elements: copies of src/base/reflection/UnkArrayEraseAt_A6_b68.cpp
 // (fn_7100eb22d0 for 4-byte elements, fn_7100b83f80 for 8-byte ones; fn_71000d15fc has 2-byte ones) in
-// this address range. Names are placeholders.
+// this address range.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 
 template <typename T>

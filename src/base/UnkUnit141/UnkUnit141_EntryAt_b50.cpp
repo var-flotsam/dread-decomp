@@ -1,6 +1,6 @@
 // Unit 141 of tools/tu_map.py: the entry at an index of a pointer vector at +0x10 (base::global::
 // CRntVector's checked operator[]), or null when the index is not below the virtual count (vf_0x18).
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 
 extern "C" [[noreturn]] void __assert_fail(const char* expr, const char* file, int line, const char* func);

@@ -1,5 +1,6 @@
 // CEnemyMovement unit: the navigation cell of the segment the owner's second actor stands on in the
-// owner's path; falls back to the base movement's lookup. Names and layouts are placeholders.
+// owner's path; falls back to the base movement's lookup.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "game/UnkNavMeshCell.h"
 #include "game/UnkNavMeshManager.h"

@@ -4,8 +4,8 @@
 // its unit is tools/tu_map.py unit 107, 0x710010d604-0x7100110c54, src/base/spatial/COBox2D.cpp): an
 // oriented 2D box, its centre, its two unit axes (cos, sin and -sin, cos of the angle plus the
 // offset), its size along them, then an angle offset and the angle. The oriented shapes of the 2D
-// collision code hold one at +0xa8 (src/game/UnkCollisionContacts.cpp). Member names and the
-// layout are placeholders inferred from the code.
+// collision code hold one at +0xa8 (src/game/UnkCollisionContacts.cpp).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 
 #include "base/math/CVector.h"
 #include "types.h"

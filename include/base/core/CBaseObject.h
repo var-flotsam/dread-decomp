@@ -2,7 +2,7 @@
 
 // CBaseObject: functions of this translation unit that other files call (tools/tu_map.py unit 29,
 // 0x7100023460-0x7100024fd4). One declaration per function: include this instead of declaring one.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/reflection/CClass.h"
 #include "types.h"
 

@@ -1,7 +1,7 @@
 #pragma once
 
 // CHecathonAIComponent as its timeline and attack-restart functions read it (tools/tu_map.py unit 865).
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkActor.h"
 #include "types.h"
 

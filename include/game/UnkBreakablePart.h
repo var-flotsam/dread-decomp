@@ -1,7 +1,8 @@
 #pragma once
 
 // A breakable part of a scenario area (0x40 bytes; arrays of them in CBreakableScenarioComponent and
-// CBreakableTileGroupComponent): slot 0x20 says whether it is already broken. Names and layout are placeholders.
+// CBreakableTileGroupComponent): slot 0x20 says whether it is already broken.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 
 struct UnkBreakablePart {

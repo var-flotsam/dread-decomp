@@ -1,7 +1,8 @@
 // CProjectileMovement unit (tools/tu_map.py): one movement step over `dt`. Applies gravity
 // (vf_0x2d0) to the velocity at +0x4b8 when falling (vf_0x180) and the definition allows it, adds the
 // acceleration vf_0x360 gives, then moves `pos` by the velocity, the drift at +0x238 and, while it
-// lasts, the push at +0x4f8 scaled by the decaying strength at +0x508. Names and layouts are placeholders.
+// lasts, the push at +0x4f8 scaled by the decaying strength at +0x508.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkVec3fOps.h"
 #include "game/UnkXformNode.h"
 #include "types.h"

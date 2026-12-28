@@ -1,6 +1,6 @@
 // UnkTU2611 (tools/tu_map.py unit 2611): the destructor of a sub-area's 0x188-byte record. It resets the record
 // (name, sub-record, the nine ids, the id list, two masks), then destroys its members last to first.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "base/reflection.h"

@@ -1,6 +1,7 @@
 // CProtoCentralUnitComponent's unit: after the base update, unless the message is 7, takes the pending
 // target (state 1 -> 2), pings its weak object and, when the manager allows it, sends the target's animation
-// component a fixed action. Names and layouts are placeholders.
+// component a fixed action.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../game_s2/UnkSpitSend.h"
 #include "base/CountedRef.h"
 #include "base/reflection/ReflectedAttributes.h"

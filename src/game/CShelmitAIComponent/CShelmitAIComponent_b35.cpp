@@ -1,7 +1,7 @@
 // Two functions in the CShelmitAIComponent unit that sample a float of the source object (+0x634 or
 // +0x638) into the tracker at +0x146c8: the current value, and its rate of change over the time step;
-// for a time step under 1 ms the rate is cleared and fn_71006badf4 restarts with the value. Names and
-// layouts are placeholders.
+// for a time step under 1 ms the rate is cleared and fn_71006badf4 restarts with the value.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CShelmitAIComponent.h"
 #include "types.h"
 

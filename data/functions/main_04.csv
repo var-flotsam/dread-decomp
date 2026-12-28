@@ -2430,7 +2430,7 @@ address,size,name,name_source,subsystem,status
 0x7100475434,252,fn_7100475434,unknown,game/ai?,O
 0x7100475530,52,fn_7100475530,unknown,unknown,O
 0x7100475564,160,fn_7100475564,unknown,unknown,O
-0x7100475604,1192,fn_7100475604,unknown,unknown,U
+0x7100475604,1192,fn_7100475604,unknown,unknown,m
 0x7100475aac,104,fn_7100475aac,unknown,game/ai?,O
 0x7100475b20,140,fn_7100475b20,unknown,unknown,O
 0x7100475bac,4,querysystem::CChozoRobotSoldierHeightEvaluator::refl_AddAttributes,reflection,ai/querysystem,O

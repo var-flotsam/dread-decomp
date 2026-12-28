@@ -2,8 +2,8 @@
 // its setup id (+0x10) is empty it goes to the sub-area manager g_unk_7101d47360 (created on first use, as
 // src/game/CCharClassPopSetupEvent/CCharClassSetupEvent_Apply_A5_b74.cpp): with no sub-area id (+0x18)
 // through fn_7100eea3fc, otherwise through fn_7100eee1f8 with a copy of the sub-area id (the manager's
-// current one at +0x3f0 when the event names the placeholder id g_unk_717279de58). Names and layouts are
-// placeholders.
+// current one at +0x3f0 when the event names the placeholder id g_unk_717279de58).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "game/UnkTU0.h"

@@ -1,7 +1,8 @@
 // Unit 25: resolves the file path of a key's id in a table of entries: the result starts as the key's
 // id with the empty path; the entry found for the id joins each of two directories (the table's and the
 // caller's) with its own directory and the key's file name, then each of its names with that file name, and
-// the first path the file registry has becomes the result's. Names and layouts are placeholders.
+// the first path the file registry has becomes the result's.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkRegistry.h"
 #include "base/UnkStrIdPathPair.h"
 #include "base/animation/CAnimationResource.h"

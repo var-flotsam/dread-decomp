@@ -1,8 +1,8 @@
 // media::CMediaStream's unit (tools/tu_map.py unit 319): the constructor (called by
 // media::CMovieStreamNx's, src/game/media/CMovieStreamNx.cpp): the shared object's base (vtable
 // unk_7101a203f8, an atomic count at +0x8 cleared with release order), then the stream's vtable
-// (unk_7101a20380), its source (+0x38), the extra argument (+0x30) and cleared fields. Names and
-// layouts are placeholders.
+// (unk_7101a20380), its source (+0x38), the extra argument (+0x30) and cleared fields.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/media/CMediaStream.h"
 #include "types.h"
 

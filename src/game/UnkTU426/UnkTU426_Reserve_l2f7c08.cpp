@@ -1,6 +1,7 @@
 // Unit 426 (tools/tu_map.py): grows two parallel arrays (counted resource references and their string
 // ids) that share a count, a capacity and allocation flags to `capacity` elements; the references are
-// moved over and released, the ids taken over. Names and layouts are placeholders.
+// moved over and released, the ids taken over.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/core/CAsset.h"

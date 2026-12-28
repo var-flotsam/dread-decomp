@@ -3,7 +3,8 @@
 // The record a resource type is registered with (0x90 bytes): base::res's registry keeps an array of
 // them (src/base/UnkResRegistry.cpp builds and copies one, fn_71000e9a7c and fn_71000ec89c);
 // src/game/msapi/res/CRenderRes/fn_71001b1dd0.cpp fills them in, and src/base/res/CRes.cpp is the
-// destructor's unit (fn_71000e8dd0). Names and layout are placeholders inferred from the code.
+// destructor's unit (fn_71000e8dd0).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 
 #include "base/UnkResPathVec.h"
 #include "base/global/CFilePathStrId.h"

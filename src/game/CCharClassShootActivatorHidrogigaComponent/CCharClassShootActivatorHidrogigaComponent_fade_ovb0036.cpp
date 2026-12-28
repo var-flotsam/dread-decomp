@@ -1,7 +1,8 @@
 // CShootActivatorHidrogigaComponent (unit of CCharClassShootActivatorHidrogigaComponent, tools/tu_map.py):
 // switches the flag at +0x602 on or off. On a change it sets the fade (+0x604 from, +0x608 start, +0x60c target,
 // +0x610 time 0.1, +0x614 elapsed) toward 1 when turned on (also marking +0x603) and toward 0 when turned off,
-// then makes the virtual call in slot 62. Names and layouts are placeholders.
+// then makes the virtual call in slot 62.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 
 struct UnkHidrogigaActivator_ovb0036 {

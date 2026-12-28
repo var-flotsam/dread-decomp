@@ -1,7 +1,8 @@
 // CShockWavePoolComponent unit (tools/tu_map.py): near copy of fn_71009f3b68 (CShockWaveComponent_b47.cpp),
 // the reset after the component base's (fn_71010c4228): the member at 0x40 is assigned a freshly constructed
 // one (fn_71009f5730, fn_71009f5d50), the node list at 0x278 is freed and emptied, and the fields after it are
-// cleared. Names and layouts are placeholders.
+// cleared.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "game/CComponent.h"
 #include "game/CShockWavePoolComponent.h"

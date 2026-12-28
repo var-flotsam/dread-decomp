@@ -1,6 +1,7 @@
 // CSabotoruAIComponent's unit (tools/tu_map.py): fills in the positions the Sabotoru's blackboard holds. Keeps the
 // lengths of two of its motions, takes the door of its spawn point, the end of the polygon at +0x68 nearer to it and
-// a home position (from fn_710035e8d8, or the farther end). Names and layouts are placeholders.
+// a home position (from fn_710035e8d8, or the farther end).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 #include <string.h>
 

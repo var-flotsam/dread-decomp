@@ -1,6 +1,6 @@
 // In the CEvacuationCountDown unit: fn_71007db054 reads three curves at the share of the countdown that has
 // passed and, while the countdown pulses, sets the pulse colour's strength from a sine of a running phase.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "base/math/CVector4D.h"
 #include "game/UnkRenderManager.h"

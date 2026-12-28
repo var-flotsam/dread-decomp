@@ -1,6 +1,7 @@
 // Unit 251 (as src/game/UnkSphereOwner.cpp): moves the sphere owner's source (+0x78) to a position (its
 // centre and a flag byte at +0x1b8 set), then re-reads the source's centre and radius into the sphere at
-// +0x20. Names and layouts are placeholders.
+// +0x20.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/global/CRntDictionary.h"

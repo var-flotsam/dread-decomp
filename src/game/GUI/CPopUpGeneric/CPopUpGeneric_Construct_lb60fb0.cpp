@@ -1,6 +1,6 @@
 // GUI::CPopUpGeneric (unit 1709 of tools/tu_map.py): the constructor. After the display object's
 // constructor it sets the vtable, two id records, two groups of three vectors and two bound callbacks.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/global/CFilePathStrId.h"

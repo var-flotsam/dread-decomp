@@ -1,5 +1,6 @@
 // CSamusMovement's unit (unit 1501): a three-state tracker that follows whether a boss is engaged and the
-// facing sign, adding or removing a GUI key on the actor as it changes. Names and layouts are placeholders.
+// facing sign, adding or removing a GUI key on the actor as it changes.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/UnkAnimationComponent.h"

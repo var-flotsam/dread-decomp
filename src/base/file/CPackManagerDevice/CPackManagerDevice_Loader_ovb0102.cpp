@@ -1,7 +1,7 @@
 // base::file::CPackManagerDevice's unit (tools/tu_map.py unit 66): more of the pack sets object
 // (base/file/UnkFileDevice.h): opening a pack set table through the pack manager's device, the
-// loader's service of the request ring, and unmounting a pack set's packs. Names and layouts are
-// placeholders.
+// loader's service of the request ring, and unmounting a pack set's packs.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <nn/os.h>
 
 #include "base/CDeviceQueue.h"

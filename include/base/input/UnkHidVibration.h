@@ -7,6 +7,7 @@
 // polymorphic (a vptr at +0, VibrationNode's): the stand-ins keep that word in their storage and
 // declare no virtual function, so the matching build's layouts stay the game's. The port's runtime
 // defines the members (port/runtime/include/nn/hid.h completes the small types).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 
 #include "types.h"
 

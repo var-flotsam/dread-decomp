@@ -1,7 +1,7 @@
 // CSpawnGroupComponent's static initialiser (tools/tu_map.py unit 2703): the unit header, the
 // component's id, its "Enabled" and "NumDeaths" properties, its registration, the default spawn
-// points value and the two ids the game manager lists the groups under. Names and layouts are
-// placeholders.
+// points value and the two ids the game manager lists the groups under.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkStrIdRegistry.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "game/CSpawnGroupComponent.h"

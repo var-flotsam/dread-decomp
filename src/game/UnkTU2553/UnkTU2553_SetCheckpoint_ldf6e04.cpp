@@ -1,6 +1,7 @@
 // CGameManager::CTunableGameManager's unit (tools/tu_map.py unit 2553): stores three strings (a level id, a
 // scenario id and a start point) in the section of the game manager's blackboard that the id table names at
-// +0x1bd0, unless the blackboard is locked. Names and layouts are placeholders.
+// +0x1bd0, unless the blackboard is locked.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/ReflectedAttributes.h"

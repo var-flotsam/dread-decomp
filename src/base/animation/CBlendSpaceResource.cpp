@@ -2,7 +2,8 @@
 // helpers also serve the reflected-object file readers (src/game/UnkObjectFileRead.cpp and its
 // relatives): fn_710000ccd8 checks a file's version header against the registered one, and
 // fn_7100010c60 parses a value of a given type into a scratch target and drops it (skipping it;
-// the reader types are in base/reflection/UnkReflObjectRead.h). Names and layouts are placeholders.
+// the reader types are in base/reflection/UnkReflObjectRead.h).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/animation/CAnimationResource.h"
 #include "base/animation/CBlendSpace1D.h"
 #include "base/animation/CBlendSpaceResource.h"

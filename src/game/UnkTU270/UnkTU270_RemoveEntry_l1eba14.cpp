@@ -1,6 +1,6 @@
 // Unit 270: takes a pool entry out of the pool: out of the table of its kind (when it is in one) and out of the
 // slot table, each by moving the last entry into its place. Returns false when there is nothing to remove.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 
 constexpr u32 kPoolSize_l1eba14 = 25000;

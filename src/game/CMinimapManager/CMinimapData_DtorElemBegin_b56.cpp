@@ -1,6 +1,7 @@
 // CMinimapData's unit (tools/tu_map.py unit 2563): begin and end (base::refl_Begin, base::refl_End)
 // of an array of 0x138-byte elements destroyed by fn_7100e4e310, whose iterator assignment
-// src/clones/clones_05.cpp instantiates. Names and layouts are placeholders.
+// src/clones/clones_05.cpp instantiates.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkCollectionIter.h"
 #include "game/UnkTU2563.h"
 #include "types.h"

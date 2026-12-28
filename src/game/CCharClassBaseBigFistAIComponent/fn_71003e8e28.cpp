@@ -1,7 +1,7 @@
 // CCharClassBaseBigFistAIComponent's unit (tools/tu_map.py unit 593): after the base character class's check
 // (which wins when it answers), picks 5 or 4 by the other actor's melee component, then 2 when the actor's track
-// allows crazy mode and the other actor is in front of it, or 1 when it allows pushing. Names and layouts are
-// placeholders.
+// allows crazy mode and the other actor is in front of it, or 1 when it allows pushing.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/Matrix44.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "game/CCharClassAIComponent.h"

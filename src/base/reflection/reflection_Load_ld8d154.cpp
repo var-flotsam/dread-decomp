@@ -1,6 +1,7 @@
 // Unit 2525 (base::reflection): resets the record, makes its three owned objects (two 11-bucket maps
 // and a pair of them) and loads each from the path with its extension (".brev", ".bres", ".brem"),
-// then marks the record loaded (fn_7100d8d154). Names and layouts are placeholders.
+// then marks the record loaded (fn_7100d8d154).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/UnkChainedMap.h"

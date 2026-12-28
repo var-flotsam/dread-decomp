@@ -1,6 +1,7 @@
 // CSamusAirMovementState::CParams's unit (tools/tu_map.py unit 1455): a constructor. The movement-state
 // params base (fn_71009b06dc), then this class's vtable and its own members cleared, an id of -1 and the
-// base word at +0x10 set to 1. Names and layouts are placeholders.
+// base word at +0x10 set to 1.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/math/CVector.h"

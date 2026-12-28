@@ -1,6 +1,7 @@
 // In the CSamusMagnetGloveMovementState::CParams unit: fn_71009aaa98 updates the magnet glove state each frame.
 // It falls when either attachment lost its body, cancels to a default move request, counts the two timers
-// down and eases the camera offset towards the attachment point. Names and layouts are placeholders.
+// down and eases the camera offset towards the attachment point.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../../../src/game_s2/UnkSpitSend.h"
 #include "game/AnimTime.h"
 #include "game/CAbilityGhostAura.h"

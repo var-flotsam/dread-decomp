@@ -1,6 +1,7 @@
 // CAIManager's unit: whether any entry of the inline list at +0x8 (a u32 count followed directly by
 // the pointers, at +0xc) leads to an object (entry +0x10, then +0x30) whose flag at +0x1b4 is set and
-// that either has its +0x1b0 flag clear or a pointer at +0x1a8. Names and layouts are placeholders.
+// that either has its +0x1b0 flag clear or a pointer at +0x1a8.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 
 struct UnkAIManagerTarget_A5_b69 {

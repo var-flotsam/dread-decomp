@@ -1,6 +1,7 @@
 // CGoliathXBurstProjectionBombsAttack's unit (tools/tu_map.py, unit 835): the attack's destructor
 // (fn_7100586078): the listener at +0x70, the array of counted references at +0x38 (as UnkAttackRefArray), then CAttack's
-// destructor (game_5821e4/CAttackDtor.h). Names and layouts are placeholders.
+// destructor (game_5821e4/CAttackDtor.h).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../game_5821e4/CAttackDtor.h"
 #include "types.h"
 

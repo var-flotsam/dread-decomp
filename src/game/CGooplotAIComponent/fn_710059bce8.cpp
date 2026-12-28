@@ -1,7 +1,7 @@
 // CGooplotAIComponent (tools/tu_map.py unit 851): the damage handler. After the base handler
 // (fn_7101105e44), state 0 scales the hit (fn_71008c1538) when the owner is attacking and its
-// movement is in mode 3; state 1 drops unflagged hits or clears a flag. Names and layouts are
-// placeholders.
+// movement is in mode 3; state 1 drops unflagged hits or clears a flag.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CAttackComponent.h"
 #include "game/CEnemyMovement.h"
 #include "game/UnkTU1370.h"

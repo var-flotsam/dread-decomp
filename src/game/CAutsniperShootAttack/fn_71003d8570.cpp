@@ -1,6 +1,7 @@
 // Copy assignment of a record: copies its plain fields from `other`, makes the weak reference at +0x48
 // refer to what the other one refers to (unless it is assigned to itself), copies the rest, assigns the
 // sub-record at +0xd0 (fn_71002ad420) and copies the flag byte at +0x12b58.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/navmesh/SNavMeshPath.h"
 #include "game_s2/WeakHandle.h"
 

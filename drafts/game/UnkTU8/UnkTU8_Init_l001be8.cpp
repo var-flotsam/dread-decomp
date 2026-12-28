@@ -1,6 +1,6 @@
 // Unit 8 of tools/tu_map.py (no name hint): sets up the unit's first global, a palette of packed RGBA
-// colours (one of them a darkened copy of another) followed by its default settings. Names and layouts
-// are placeholders.
+// colours (one of them a darkened copy of another) followed by its default settings.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 
 struct UnkColor4f {

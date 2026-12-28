@@ -1,6 +1,6 @@
 // Unit 1449: the point at the owner's reach towards a target: half the collider's width plus 50 (or 100
 // without one, 0 when fn_710097e23c finds something) along the direction from the actor to the target.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "game/UnkCollisionRecord.h"
 #include "game/UnkVec3fOps.h"

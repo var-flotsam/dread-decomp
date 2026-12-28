@@ -1,6 +1,6 @@
 // CBreakableTileGroup's unit: the constructor of one 0xa8-byte breakable tile (game/UnkBreakableTile.h): no
 // index, an empty name id, three id/path slots set from the unit's three static pairs.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkBreakableTile.h"
 #include "types.h"
 

@@ -1,7 +1,8 @@
 // Unit 2730's functions (tools/tu_map.py; no class hint): the callback registry and cutscene manager
 // (g_unk_7101d47330) with its owned-reference list, tracked-object lists and callback list; the
 // vector reallocations of the reference lists; the cutscene-seen count read from the blackboard
-// sections; and the unit's static initialiser. Names and layouts are placeholders.
+// sections; and the unit's static initialiser.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkNoArg.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CFilePathStrId.h"

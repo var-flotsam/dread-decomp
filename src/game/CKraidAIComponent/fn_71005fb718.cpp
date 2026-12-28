@@ -1,7 +1,7 @@
 // CKraidAIComponent's unit (tools/tu_map.py unit 921): the destructor. Its members go last first: the
 // navigation links, the listener, the callback lists, the three parts with their own listeners and the
-// plain objects between them, then the boss base destructor (fn_71003ac388). Names and layouts are
-// placeholders.
+// plain objects between them, then the boss base destructor (fn_71003ac388).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkCloneHelpers.h"
 #include "base/UnkDestructors.h"
 #include "base/global/CRntVector.h"

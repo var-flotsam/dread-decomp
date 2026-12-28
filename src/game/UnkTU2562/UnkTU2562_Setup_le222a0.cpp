@@ -1,6 +1,6 @@
 // Dropped-item manager (unit 2562): registers the billboard requests, sets up two billboard entries and every
-// drop kind, then gives the eight drops their attraction distances and lifetimes. Names and layouts are
-// placeholders.
+// drop kind, then gives the eight drops their attraction distances and lifetimes.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkNoArg.h"
 #include "base/color/CColor4F.h"
 #include "base/global/CStrId.h"

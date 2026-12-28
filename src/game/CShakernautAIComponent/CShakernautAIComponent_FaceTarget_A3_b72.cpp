@@ -1,7 +1,8 @@
 // CShakernautAIComponent unit (tools/tu_map.py, the name from reflection): fn_71006b113c runs the base update
 // (fn_7100369d80), then turns the 2D direction at +0x14810 around when it points away from the target
 // (fn_7100d7c990): the dot product with the normalised (1 / (length + 1e-4)) offset from the owner to the
-// target is negative. Names and layouts are placeholders.
+// target is negative.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 
 #include "game/CBehaviorTreeAIComponent.h"

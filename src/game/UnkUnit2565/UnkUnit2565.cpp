@@ -1,5 +1,5 @@
-// Unit 2565 (tools/tu_map.py; no reflected class): a grid of linked cells. Names and layouts are
-// placeholders inferred from the code.
+// Unit 2565 (tools/tu_map.py; no reflected class): a grid of linked cells.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 
 struct UnkLinkedCell {

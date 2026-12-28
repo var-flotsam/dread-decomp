@@ -1,7 +1,7 @@
 // Unit 244: updates a camera view's projection terms from its field of view, when the flag at +0x27e
 // is set, places the eye from the points at +0xe4 and +0xf0, turned and shifted; then fills the projection
 // parameters.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 
 #include "game/UnkTU244.h"

@@ -1,5 +1,6 @@
 // CGameBlackboard's unit (tools/tu_map.py): adding a section. CBlackboard's own add runs first, then each
-// property the section holds is set in it through fn_7100aeb78c. Names and layouts are placeholders.
+// property the section holds is set in it through fn_7100aeb78c.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkCloneHelpers.h"
 #include "base/UnkCollectionIter.h"
 #include "base/global/CStrId.h"

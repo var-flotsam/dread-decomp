@@ -1,6 +1,6 @@
 // CSwarmControllerComponent unit (tools/tu_map.py unit 1163): the element at an index of an array of
 // 16-byte records, growing the array up to it with zeroed records: CRntVector::GrowAt written out.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "game/UnkSwarmRecord_l74b1ec.h"
 #include "types.h"

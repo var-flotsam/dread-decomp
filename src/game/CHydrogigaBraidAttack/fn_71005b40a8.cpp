@@ -1,5 +1,6 @@
 // CHydrogigaBraidAttack's deleting destructor: its listener (+0x70), then CHydrogigaAttack's
 // part (vtable store, the string-id array at +0x28), CAttack's, and the delete.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../game_5821e4/CAttackDtor.h"
 #include "base/UnkCloneHelpers.h"
 #include "base/global/CRntVector.h"

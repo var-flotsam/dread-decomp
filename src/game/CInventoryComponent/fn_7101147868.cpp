@@ -1,6 +1,7 @@
 // Appends a "SamusInventory" record whose value is a string of 26 digits: for each of 26 item
 // definitions, 1 when the inventory's map holds an amount above zero under the item's qualified
 // id, else 0.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <cstdio>
 
 #include "base/UnkDestructors.h"

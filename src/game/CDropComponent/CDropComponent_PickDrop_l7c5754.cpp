@@ -1,5 +1,6 @@
 // The CDropComponent unit: picks one of six drop kinds at random by weight, counts the pick against
-// its limit and returns it, or null. Names and layouts are placeholders.
+// its limit and returns it, or null.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <stdlib.h>
 
 #include "base/global/CStrId.h"

@@ -1,6 +1,7 @@
 // Registers everything once (flag 0xc8): passes each record to a virtual hook, then adds each
 // collision object to the global collision tracker, as a collider group or as a single collider
 // depending on its reflected class.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkClassGetters.h"

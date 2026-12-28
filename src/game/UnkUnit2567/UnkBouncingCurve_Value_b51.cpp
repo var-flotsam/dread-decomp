@@ -1,7 +1,7 @@
 // From unit 2567 of tools/tu_map.py (no reflected class): the value of a bouncing curve (as in
 // fn_7100eb7470.cpp, the mode at +0xc8) at the fraction `u`: mode 0 clamps u to [0, 1], mode 1 uses
 // it as it is, mode 2 runs up to the middle and back down (fn_7100076450); other modes give 0.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkTimedCurve.h"
 
 f32 fn_7100076450(UnkTimedCurve* curve, f32 u);

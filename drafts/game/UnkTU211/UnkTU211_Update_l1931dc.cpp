@@ -1,5 +1,6 @@
 // Unit 211: updates every child, through one path when any part or child is active and the owner allows
-// it, through another otherwise. Names and layouts are placeholders.
+// it, through another otherwise.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 
 struct UnkPart_71001931dc {

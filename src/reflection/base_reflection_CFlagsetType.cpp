@@ -4,6 +4,7 @@
 // descriptor constructor (T::refl_InitClass), plus the per-type helpers it points to
 // that have a known uniform shape and the attribute/member-field functions that
 // tools/refl_attrs.py reconstructs byte-identically.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/reflection/CClass.h"
 
 // base::reflection::CFlagsetType

@@ -1,5 +1,6 @@
 // Unit 259 (the graphics system): builds a scale-and-offset matrix for the render target and
-// uploads it as a vertex uniform. Names and layouts are placeholders.
+// uploads it as a vertex uniform.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/Matrix44.h"
 #include "base/tunable/CTunable.h"
 #include "game/UnkRenderTargetA1.h"

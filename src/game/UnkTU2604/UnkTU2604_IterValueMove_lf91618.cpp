@@ -1,5 +1,6 @@
 // Unit 2604: the move helper of the iterator value over a reflected array of 0x28-byte elements that begin with
-// a string id as key and a record that begins with a string id (both become the empty string). Names and layouts are placeholders.
+// a string id as key and a record that begins with a string id (both become the empty string).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkCollectionIter.h"
 #include "base/global/CStrId.h"
 #include "base/global/UnkTwoStepStrId.h"

@@ -1,6 +1,7 @@
 // The static initialiser of CSamusMagnetGloveMovementState's unit: the unit header, CParams's
 // registration, the ESurfaceType enum with its converters to and from int, the tunable's
 // registration and the tunable itself, and the state's names and looping vibration file.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CFilePathStrId.h"
 #include "base/input/CRumbleManager/CTunableRumbleManager.h"
 #include "base/reflection/CClass.h"

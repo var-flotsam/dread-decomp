@@ -1,5 +1,6 @@
 // Unit 324 of tools/tu_map.py: a media instance adds a listener (an object and a function) to its list at
-// +0x720 under the lock at +0x960, unless the same pair is already listed. Names and layouts are placeholders.
+// +0x720 under the lock at +0x960, unless the same pair is already listed.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <nn/os.h>
 
 #include "base/UnkDefaultAllocator.h"

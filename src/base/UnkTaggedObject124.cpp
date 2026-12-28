@@ -1,7 +1,8 @@
 // Unit 124 of tools/tu_map.py (0x7100142aac-0x7100142b8c): the destructor of another object tagged
 // for debugging, as in src/base/UnkTaggedObject137.cpp (0x600d600d while alive, 0xdeaddead once
 // destroyed, a counted resource at +0x8), whose sub-object at +0x18 has a destructor
-// (fn_71001b49dc) and no reset. Names and layouts are placeholders.
+// (fn_71001b49dc) and no reset.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/core/CAsset.h"
 #include "types.h"
 

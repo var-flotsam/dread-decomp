@@ -1,7 +1,7 @@
 // Unit 2595 (tools/tu_map.py; no class name known): updates of the music trigger's state machine
 // (src/game/UnkStateMachineSet_b61.cpp's template, the machine at +0x58 of the trigger) that wait on the
-// unit's singleton (fn_7100ec7aec, g_unk_71729dc210) before asking for their state. Names and layouts are
-// placeholders.
+// unit's singleton (fn_7100ec7aec, g_unk_71729dc210) before asking for their state.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/global/CRntVector.h"

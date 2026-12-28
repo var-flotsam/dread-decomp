@@ -3,7 +3,8 @@
 // breaking (fn_71007f9fd0) either unfreezes (fn_71007fa130) or moves to state 2 (fn_71007f9428).
 // Otherwise the request takes the actor's whole life when the AI component (virtual slot 152) says so,
 // else at most the life minus one; when it didn't kill, the breaking flag goes to +0x3f4 and the state
-// to 2. Names and layouts are placeholders.
+// to 2.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CFrozenComponent.h"
 #include "game/UnkTU1370.h"
 #include "types.h"

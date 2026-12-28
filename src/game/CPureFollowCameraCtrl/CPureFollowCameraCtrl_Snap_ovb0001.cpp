@@ -1,5 +1,6 @@
 // CPureFollowCameraCtrl unit (tools/tu_map.py): snaps the followed position (+0x238) to its target
-// (+0x244) and resets the two limits at +0x254 to 1200. Names and layouts are placeholders.
+// (+0x244) and resets the two limits at +0x254 to 1200.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkXformNode.h"
 #include "types.h"
 

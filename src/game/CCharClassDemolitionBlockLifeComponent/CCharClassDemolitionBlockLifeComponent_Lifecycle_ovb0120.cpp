@@ -2,7 +2,8 @@
 // the base constructor fn_71008bca30, the vtable, the member at +0xa8 (fn_71008c2da8), the tunable
 // defaults, then three empty string ids at +0x138..+0x148) and the destructor (fn_71008afa5c; the string
 // ids, the member at +0xa8 (fn_71008c2de0), then the base destructor fn_71008bcb3c), as
-// CCharClassEnemyLifeComponent's. Names and layouts are placeholders.
+// CCharClassEnemyLifeComponent's.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkDestructors.h"
 #include "base/global/CStrId.h"
 #include "game/CCharClassLifeComponent.h"

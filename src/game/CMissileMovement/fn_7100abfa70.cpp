@@ -1,5 +1,6 @@
 // Copies of fn_71007a10c0 (src/game/CCubeMapComponent/fn_71007a10c0.cpp) for other types, with their own callees and data (they name their own callees, data and strings; the comments describe the original): fn_7100abfa70, fn_7100ac87b0.
 // Static initialiser of CCubeMapComponent's unit.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../game_5821e4/UnkStaticInit.h"
 #include "base/reflection/UnkClassGetters.h"
 

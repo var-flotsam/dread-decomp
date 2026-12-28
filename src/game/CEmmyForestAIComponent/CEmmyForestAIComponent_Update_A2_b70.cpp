@@ -1,7 +1,7 @@
 // CEmmyForestAIComponent's unit (tools/tu_map.py): an update. When the owner (+0x30) has a controller
 // (+0x220), sends it id 0x40 through fn_71011785a8 if the game manager's fn_7100df5740 holds, else through
 // fn_7101178564 (as CShakernautAIComponent_Flip_b53.cpp); then the base update fn_710054d16c.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CAnimationComponent.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTU2553.h"

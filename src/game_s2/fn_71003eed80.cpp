@@ -1,4 +1,5 @@
 // Static initialiser of the unit of the SBigkranXSpitLaunchPatternStep, base::reflection::CollectionTypeMapper<TBigkranXSpitLaunchPattern>::TKeyElementIterator::value_type, base::reflection::CollectionTypeMapper<TBigkranXSpitLaunchPattern>::TKeyElementConstIterator::value_type, TBigkranXSpitLaunchPattern, SBigkranXSpitLaunchConfig.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/reflection/UnkReflTypeGlobals.h"
 #include "../game_s7/UnkStaticInitS7.h"
 #include "base/reflection/UnkReflTypeDtors.h"

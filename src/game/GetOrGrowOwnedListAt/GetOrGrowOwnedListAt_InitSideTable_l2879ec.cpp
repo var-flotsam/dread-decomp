@@ -1,6 +1,6 @@
 // Unit 364 (tools/tu_map.py): sets up a per-cell table of side flags for a navigation mesh: one byte array per
-// cell, a cleared byte for each of its sides, and two groups of three empty arrays. Names and layouts are
-// placeholders.
+// cell, a cleared byte for each of its sides, and two groups of three empty arrays.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/global/CRntVector.h"

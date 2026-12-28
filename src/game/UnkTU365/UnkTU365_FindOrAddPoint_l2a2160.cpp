@@ -1,6 +1,6 @@
 // Unit 365 (tools/tu_map.py, hint navmesh::CNavMeshGenerator): the index of a point in an array of
 // 2D points, matching within a tenth on each axis; a point not there yet is appended first.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "types.h"
 

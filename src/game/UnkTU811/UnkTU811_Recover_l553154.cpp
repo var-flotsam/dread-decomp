@@ -1,6 +1,6 @@
 // CEmmyAIComponent unit (UnkTU811): sets the masks of the E.M.M.I.'s tunnel colliders and, when turned off, sends the
 // action that ends the stagger or protector animation being played, or its "_1m" or "_turn" variant.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 
 #include "base/UnkTunableLine.h"

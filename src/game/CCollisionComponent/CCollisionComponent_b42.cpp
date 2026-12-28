@@ -1,8 +1,8 @@
 // CCollisionComponent unit (game/UnkCollisionRecord.h). fn_7100861710: while the container is
 // active (+0xc8) and either refreshing is allowed (+0xc9) or forced, refreshes
 // every record whose flag (the low byte of +0x18) is set through the container's vf_0x170; a record
-// whose object reports nothing (its slot 0x58) instead gets its count at +0x1c cleared. Names and
-// layouts are placeholders.
+// whose object reports nothing (its slot 0x58) instead gets its count at +0x1c cleared.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkCollisionRecord.h"
 
 typedef void (*UnkCollisionRefresh_b42)(void* self, UnkCollisionRecord* record, bool force);

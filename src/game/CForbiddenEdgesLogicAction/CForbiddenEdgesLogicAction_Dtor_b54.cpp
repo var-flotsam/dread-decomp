@@ -1,7 +1,8 @@
 // CForbiddenEdgesLogicAction unit (tools/tu_map.py, the name from reflection): the action's destructor
 // (fn_7100a4f008). The class vtable, then two callback lists (+0x50 with the list vtable g_unk_7101a20950,
 // +0x10 with g_unk_7101a33fa0, both over g_unk_7101a20998), then the logic-action base destructor
-// (fn_7100a55ab8). Names are placeholders.
+// (fn_7100a55ab8).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkCloneHelpers.h"
 #include "base/UnkDestructors.h"
 #include "game/CCentralUnitAIComponent.h"

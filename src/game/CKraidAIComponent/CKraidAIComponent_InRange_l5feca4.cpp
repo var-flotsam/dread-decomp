@@ -1,7 +1,8 @@
 // CKraidAIComponent unit (tools/tu_map.py unit 921). fn_71005feca4: whether `pos` is close enough to Kraid
 // for the attack: never while the flag at +0x149c0 is set, the timer has run out or the scenario controller
 // (fn_7100917c5c) holds; it then compares the squared 2D distance to the owner's shape point (or its
-// position) with the threshold of the class data. Names and layouts are placeholders.
+// position) with the threshold of the class data.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/CVector.h"
 #include "base/math/Matrix44.h"
 #include "game/CMagmaKraidScenarioControllerComponent.h"

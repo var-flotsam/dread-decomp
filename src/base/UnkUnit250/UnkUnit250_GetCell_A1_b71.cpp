@@ -1,6 +1,7 @@
 // Unit 250 of tools/tu_map.py (no class hint): the i-th entry (below the count at +0x98) of two
 // parallel base::global::CRntVector arrays: the 2D position at +0xa8 divided by the size at +0x90 (two
-// u32), and the pair of words at +0xd0. Names and layouts are placeholders.
+// u32), and the pair of words at +0xd0.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 
 extern "C" [[noreturn]] void __assert_fail(const char* expr, const char* file, int line, const char* func);

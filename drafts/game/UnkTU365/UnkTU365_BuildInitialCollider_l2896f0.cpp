@@ -1,6 +1,6 @@
 // UnkTU365 (navmesh generator unit): creates the initial scenario collider and fills its polygon
 // collection shape with the scenario's outlines, joining the open ones end to end.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"

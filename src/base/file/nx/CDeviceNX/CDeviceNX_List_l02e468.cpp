@@ -1,6 +1,6 @@
 // CDeviceNX's unit (tools/tu_map.py unit 38): lists the entries under a path. The device's table fills
 // a list of strings, which are turned into file-path ids appended to the caller's list (cleared first).
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/UnkVtableList.h"

@@ -6,6 +6,7 @@
 // ids are these (its move in fn_710001e4e8 reloads the string id after writing the file-path id).
 // base::UnkStrIdMemberOf (base/UnkDestructors.h) releases the same way but holds the string as its
 // own member, which CActor's fn_7100248e50 needs. Placeholder names.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 
 #include "base/global/CStrId.h"
 #include "types.h"

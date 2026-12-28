@@ -1,6 +1,7 @@
 // CRinkaUnitComponent asks its state machine (the machine of src/game/UnkStateMachineUpdate_b59.cpp at +0x1a8)
 // for a new state after storing its parameters. The request template is a copy of
-// src/game/UnkStateMachineSet_b60.cpp's. Names are placeholders.
+// src/game/UnkStateMachineSet_b60.cpp's.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkSmMachine_b61.h"
 #include "game/UnkSmOwner_b61.h"
 #include "game/UnkSmState_b61.h"

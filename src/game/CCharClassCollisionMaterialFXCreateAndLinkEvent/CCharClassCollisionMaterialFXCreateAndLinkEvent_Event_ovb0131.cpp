@@ -4,8 +4,8 @@
 // src/game/CCharClassFXCreateTrailEvent/CCharClassFXCreateTrailEvent_Copy_ovb0121.cpp); the copy
 // assignment (fn_7100ba1358: the plain fields copied, the ids taken with their counts adjusted); and
 // fn_7100ba0d14, which links the event to the actor's FX (its +0x280, fn_7101154738) unless the event's
-// effect path (+0x20) is one of the two ground landing effects (function-local static paths). Names and
-// layouts are placeholders.
+// effect path (+0x20) is one of the two ground landing effects (function-local static paths).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CStrId.h"
 #include "base/global/UnkTwoStepStrId.h"

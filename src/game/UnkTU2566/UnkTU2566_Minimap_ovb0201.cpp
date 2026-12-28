@@ -3,7 +3,8 @@
 // 0x118-byte record's move and copy assignments (fn_7100eac82c, fn_7100eac64c), the keyed array of 0x100-byte
 // records and its Reserve (fn_7100ea9934), the minimap's cell texture (fn_7100e95480), and the owner's removal
 // of a record by key (fn_7100ea5a48) and of all records (fn_7100ea5f30), which erase the record's two nodes
-// from the hashed set at +0xd64210 (fn_7100ea5c40). Names and layouts are placeholders.
+// from the hashed set at +0xd64210 (fn_7100ea5c40).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 #include <stdio.h>
 #include <string.h>

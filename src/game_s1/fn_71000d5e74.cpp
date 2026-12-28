@@ -2,6 +2,7 @@
 // fn_71000a1c60: a value and a pointer bound to a pair that refers to them (state 2) while the
 // pointer is set, built from the pointer its first argument holds and assigned to the second:
 // fn_71000d5e74.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/reflection/UnkReflCast.h"
 #include "game/CCutsceneComponent.h"
 #include "game/UnkBoundPair.h"

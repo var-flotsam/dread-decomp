@@ -1,7 +1,8 @@
 #pragma once
 
 // The game manager's "MAINMENU" mode (fn_7100deab70) and its three save slots, as the main menu's buttons
-// and compositions (src/game/GUI) read them. Names and layouts are placeholders.
+// and compositions (src/game/GUI) read them.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkEntryData_b0235.h"
 #include "game/UnkTU2553.h"
 #include "types.h"

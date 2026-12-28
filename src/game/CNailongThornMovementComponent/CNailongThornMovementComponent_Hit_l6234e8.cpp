@@ -1,6 +1,7 @@
 // CNailongThornMovementComponent's unit (tools/tu_map.py): the thorn touches `other`. Its holder's actor or
 // a second touch is no hit; an armed player sends the thorn back; anyone else takes the hit, the owner's
-// timeline gets "onimpact" and the base test runs. Names and layouts are placeholders.
+// timeline gets "onimpact" and the base test runs.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CProjectileMovement.h"
 #include "game/CWeaponMovement.h"
 #include "game/UnkGameManager.h"

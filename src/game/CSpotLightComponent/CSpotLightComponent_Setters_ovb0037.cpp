@@ -1,6 +1,7 @@
 // CSpotLightComponent's unit (tools/tu_map.py): three reflected setters that forward a float or a bool
 // to the light object behind the component (+0x58, its member at +0x20: fn_710020c9ac, fn_710020c740,
-// fn_710020c494), as COmniLightComponent_Setters_ovb0033.cpp does. Names and layouts are placeholders.
+// fn_710020c494), as COmniLightComponent_Setters_ovb0033.cpp does.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/reflection/UnkReflValue.h"
 #include "game/UnkTU290.h"
 #include "types.h"

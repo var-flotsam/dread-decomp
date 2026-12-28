@@ -1,5 +1,6 @@
 // The static initialiser of the unit that reflects the enums EInputAction and EWalkInputMode: the
 // unit header, both enum types, and EWalkInputMode's converters to and from int.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/reflection/CClass.h"
 #include "game/UnkTUInit.h"
 #include "base/reflection/TypeObject.h"

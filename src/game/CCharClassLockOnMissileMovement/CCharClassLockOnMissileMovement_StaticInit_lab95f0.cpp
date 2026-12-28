@@ -1,6 +1,7 @@
 // Static initialiser of CCharClassLockOnMissileMovement's unit: the header ids, the three classes'
 // registrations, the movement's tunable, the CLockOnMissileMovement::SSubState enum and the trail
-// material's path. Names and layouts are placeholders.
+// material's path.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../game_5821e4/UnkStaticInit.h"
 #include "base/input/CRumbleManager/CTunableRumbleManager.h"
 #include "base/reflection/UnkClassGetters.h"

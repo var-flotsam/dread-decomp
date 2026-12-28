@@ -1,6 +1,7 @@
 // CTunableAIManager unit: appends `actor`'s weak handle to a fixed array of up to seven counted references
 // (count +0x8, slots from +0xc), gives the actor the parameter of its slot from a table, renumbers the actors
-// by slot and clears the flag at +0x44 when none is listed. Names and layouts are placeholders.
+// by slot and clears the flag at +0x44 when none is listed.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game_s2/WeakHandle.h"
 #include "types.h"
 

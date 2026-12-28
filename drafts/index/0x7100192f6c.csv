@@ -1,2 +1,0 @@
-address,size,file,difference,similarity,differing_instructions,from,note
-0x7100192f6c,624,drafts/game/UnkTU211/UnkTU211_Update_l192f6c.cpp,control flow,83.6,23,lanec5,only the any-alive check at the end is open (instructions 0-122 match): the original keeps the flag as a 0/1 v

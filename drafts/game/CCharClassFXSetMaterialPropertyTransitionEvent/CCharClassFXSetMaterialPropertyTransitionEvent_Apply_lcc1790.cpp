@@ -1,6 +1,7 @@
 // CCharClassFXSetMaterialPropertyTransitionEvent's unit: applies the event's colour (scaled by its intensity) to
 // one named slot or every slot of an effect part through the material table, or hands the event to the effects
-// component when the actor has no table. Names and layouts are placeholders.
+// component when the actor has no table.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/color/CColor4F.h"
 #include "base/global/CStrId.h"
 #include "base/math/CVector4D.h"

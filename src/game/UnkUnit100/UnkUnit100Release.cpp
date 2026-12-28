@@ -1,7 +1,7 @@
 // From unit 100 of tools/tu_map.py (0x71001043e4-0x7100104ef4, no reflected class): drops one use of
 // a key in an object's table of counted keys (12-byte entries at +0x8, as many as the count at
-// +0x10): the first entry with the key has its count decremented unless it is already zero. Names
-// and layouts are placeholders.
+// +0x10): the first entry with the key has its count decremented unless it is already zero.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 
 struct UnkKeyUse {

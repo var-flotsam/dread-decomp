@@ -1,5 +1,6 @@
 // CDoorLifeComponent's unit (tools/tu_map.py unit 1376): unless the door's state machine is already in
-// state 1, requests state 1 from it, then starts a blend to 1.0 when enabled. Names and layouts are placeholders.
+// state 1, requests state 1 from it, then starts a blend to 1.0 when enabled.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkCountedArray.h"
 #include "game/UnkTU1376.h"
 #include "types.h"

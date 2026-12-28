@@ -2,7 +2,8 @@
 // settings (the 0x90-byte record CDropComponent passes to its spawn, see
 // src/game/CDropComponent/CDropComponent_Spawn_ovb0096.cpp) from the event: plain words, the name, two
 // vectors, the item id of the definition at +0x78 (fn_7100cb51a0 of its name) and the kind 2. The record is
-// returned in memory; its type is local here. Names and layouts are placeholders.
+// returned in memory; its type is local here.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CStrId.h"
 #include "game/CCharClassDropItemCrazyEvent.h"

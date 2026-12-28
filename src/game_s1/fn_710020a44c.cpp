@@ -2,6 +2,7 @@
 // (+0xf9): a dirty matrix goes out as the product of the node's matrix (fn_710002614c) and the
 // one at +0x110 (fn_71000127c8) through fn_710019c474; a pending flag at +0xfb calls
 // fn_71001c34f4 with 0. Returns whether the node is active.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkTU223.h"
 #include "game/UnkTU254.h"
 #include "game/UnkXformNode.h"

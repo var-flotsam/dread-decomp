@@ -3,7 +3,8 @@
 // value holder and stores it in the object at +8 when it changes: fn_710023e8f0 then tells the
 // object through vf_0x138 (set) or vf_0x140 (cleared) unless a flag at +0x1b0 is set with nothing
 // at +0x1a8, and always through vf_0x110; fn_710023e9e4 passes it to vf_0xe8 of every object in
-// the array at +0xa0. Both answer the empty status {0, 0, 2, 1}. Names are placeholders.
+// the array at +0xa0. Both answer the empty status {0, 0, 2, 1}.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/reflection/ReflectedAttributes.h"
 #include "base/reflection/UnkReflValue.h"
 #include "types.h"

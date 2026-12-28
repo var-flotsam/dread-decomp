@@ -11,6 +11,7 @@
 // string sites are at or just under it, and a definition inline in the header would also emit the out-of-line
 // copy in every object that uses it. So the attribute steers the compiler, and each function that calls one of
 // these is counted as steered (tools/fakematch.py, kind `inlining`, by the tag).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CStrId.h"

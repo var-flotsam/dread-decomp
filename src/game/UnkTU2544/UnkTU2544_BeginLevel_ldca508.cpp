@@ -1,6 +1,7 @@
 // Unit 2544: begins a level of the survival rush: clears its counters, or in a run already going takes the
 // time settings of the current round, moving to the next one on the last level; then sets the game mode up and
-// starts the screen's flow. Names and layouts are placeholders.
+// starts the screen's flow.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkGameManager.h"
 #include "game/UnkTU2544.h"
 #include "types.h"

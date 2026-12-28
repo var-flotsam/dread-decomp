@@ -1,5 +1,6 @@
 // Unit 92 (the listing of a reflected object's values): hands the current entry's name to the caller's reference,
-// "Root" for the entry without a parent, else the parent's key or its field name. Names and layouts are placeholders.
+// "Root" for the entry without a parent, else the parent's key or its field name.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkCloneHelpers.h"
 #include "base/UnkNoArg.h"
 #include "base/reflection.h"

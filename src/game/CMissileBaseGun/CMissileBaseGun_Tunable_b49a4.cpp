@@ -1,7 +1,7 @@
 // CMissileBaseGun unit (tools/tu_map.py): a tunable float of CTunableMissileBaseGun
 // (g_tunable_spr, +0x24 or +0x28) when the game manager's current object (fn_7100df5460) is in
-// state 6, else 0. An object of kind 7 takes its state from the sub-object at +0x20. Names are
-// placeholders.
+// state 6, else 0. An object of kind 7 takes its state from the sub-object at +0x20.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkGameManager.h"
 #include "game/UnkTU2553.h"
 #include "types.h"

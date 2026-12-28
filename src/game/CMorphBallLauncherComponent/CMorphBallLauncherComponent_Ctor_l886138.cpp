@@ -1,6 +1,7 @@
 // CMorphBallLauncherComponent's unit: the component's constructor. After the component base constructor it
 // sets the two vtables, four states (ids 1 to 4), the state machine, a callback set with an empty string id,
-// a cleared block and two listeners. Names and layouts are placeholders.
+// a cleared block and two listeners.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/global/CRntVector.h"

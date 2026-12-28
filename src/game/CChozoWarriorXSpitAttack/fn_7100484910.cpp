@@ -2,6 +2,7 @@
 // the one at +0x280 by hash (keeping those the kind checks accept) and resets each; finally, when the
 // handle at +0x98 is still current (its serial at +0x8 equals the one at +0xa0, which is not -1),
 // calls fn_7100105a80 on its target with 0.2 and 0.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "base/snd/UnkSound.h"
 #include "game/CFXComponent.h"

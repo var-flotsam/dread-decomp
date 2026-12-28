@@ -1,6 +1,6 @@
 // CRumbleComponent's unit (tools/tu_map.py): plays a rumble from a rumble definition, building the
 // rumble's parameters (its file, kind and tunables) and starting it with fn_71009dacbc.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CStrId.h"
 #include "base/math/UnkZeroVector3.h"

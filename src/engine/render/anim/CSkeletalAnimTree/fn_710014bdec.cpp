@@ -3,6 +3,7 @@
 // flag, or true when the key isn't there. Also whether a key is in the hash set of
 // fn_710019e100's owner (at +8, buckets at +0x18): fn_710019e4fc; and one at 0x108 hashing both
 // key halves: fn_71001ef3f8.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "engine/UnkKeyNode.h"
 #include "game/UnkKeySet.h"
 #include "game/UnkRntVector.h"

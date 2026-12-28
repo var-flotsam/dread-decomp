@@ -5,6 +5,7 @@
 // Also other classes on the same root: groups of words and string ids, a few string ids with a
 // word before or after, and a class on another middle class. Also default constructors on the
 // root that take the class object (from its refl_GetClass), with empty or global string ids.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/global/CRntVector.h"

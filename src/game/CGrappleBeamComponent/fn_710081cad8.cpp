@@ -2,6 +2,7 @@
 // Destructor of an array of records (count at +0x8, each record 0x48 bytes starting at +0xc and
 // holding two reference-counted pointers at its start): sets its vtable, releases both pointers of
 // every record and empties the array.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CDroppableComponent.h"
 #include "game/CGrappleBeamComponent.h"
 #include "game/UnkRecord.h"

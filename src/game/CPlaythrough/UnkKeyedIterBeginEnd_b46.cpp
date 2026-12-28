@@ -1,6 +1,7 @@
 // Copies of fn_7100eb1d08 / fn_7100eb1d6c (src/game/CMinimapData_KeyedIter_b45.cpp) in CPlaythrough's
 // unit: the Begin and End slots of a reflected keyed collection, whose keys are destroyed by
-// fn_71002edacc. Names and layouts are placeholders.
+// fn_71002edacc.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../base/reflection/UnkTempIterValue_b44.h"
 #include "types.h"
 

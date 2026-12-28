@@ -1,6 +1,6 @@
 // Unit 430 (CAbilityGhostAura): the element at an index of an array of 12-byte records, growing the
-// array up to it with zeroed records: CRntVector::GrowAt written out. Names and layouts are
-// placeholders.
+// array up to it with zeroed records: CRntVector::GrowAt written out.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "types.h"
 

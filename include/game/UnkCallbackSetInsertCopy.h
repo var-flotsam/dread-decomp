@@ -4,6 +4,7 @@
 // (UnkCallbackSetVector_7101a33fa0 in game/UnkCallbackSet_7101a33fa0.h, UnkCallbackSetVector in
 // game/UnkCallbackSetVector.h): fn_710090d45c, fn_7100a3bd30, fn_7100a95b08 and fn_7101114828. Their
 // inserts of a moved element are the arrays' own Insert.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 
 #include <new>
 

@@ -1,6 +1,6 @@
 // Unit 1176 (CCentralUnitComponent's neighbours): once a frame, sets the scene's alarm colour: while an
 // E.M.M.I. is alarmed, starts its alarm timeline and pulses the colour's w with a sine, else leaves it white.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 
 #include "base/global/CStrId.h"

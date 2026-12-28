@@ -1,5 +1,6 @@
 // UnkTU1376 (CDoorLifeComponent's unit): unless the door is already in state 2, sends the owner's animation
-// component the open or close action, requests state 2 and registers the door. Names and layouts are placeholders.
+// component the open or close action, requests state 2 and registers the door.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "game/CAutsharpAIComponent.h"
 #include "game/GetHighestCentralUnitValueAndId.h"

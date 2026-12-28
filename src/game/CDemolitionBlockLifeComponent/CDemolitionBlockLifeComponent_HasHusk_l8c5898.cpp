@@ -1,5 +1,6 @@
 // CDemolitionBlockLifeComponent unit (tools/tu_map.py unit 1374): whether the block's owner has a "HUSK"
-// collider that is switched on. Names and layouts are placeholders.
+// collider that is switched on.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "game/UnkCollisionRecord.h"
 #include "types.h"

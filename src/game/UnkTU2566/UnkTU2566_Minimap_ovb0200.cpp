@@ -2,7 +2,7 @@
 // of ids and words (erase, insert, grow-to-index and copy assignment), the same for the string-id and word-pair
 // records, the input queue's per-frame update, the hashed set's find-or-insert, the blackboard flag setters, a
 // tolerance comparison of two tagged records, the map menu toggle, the icon unlocks and the cutscene-end callback.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/UnkAtExit.h"

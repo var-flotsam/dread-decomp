@@ -1,6 +1,7 @@
 // CSamusMagnetGloveMovementState (unit 1466): when an action of hers ends on a magnet surface, picks the next one.
 // If the stick is pushed so that she may move on, that is the run (on a wall or a ceiling) or the way up or down a
-// slope; otherwise the movement's idle action. Names and layouts are placeholders.
+// slope; otherwise the movement's idle action.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 
 #include "base/global/timeline/TLayers.h"

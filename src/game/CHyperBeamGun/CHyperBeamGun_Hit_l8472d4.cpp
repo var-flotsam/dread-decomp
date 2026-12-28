@@ -1,6 +1,7 @@
 // CHyperBeamGun's unit (tools/tu_map.py): handles a beam hit. Optionally places the impact effects (aimed
 // along the gun's model matrix when the owner has a model), then damages the actor hit or breaks the tile
-// hit. Names and layouts are placeholders.
+// hit.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <cmath>
 
 #include "base/UnkNoArg.h"

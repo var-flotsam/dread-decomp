@@ -1,6 +1,7 @@
 // Unit 280 of tools/tu_map.py, beside src/game_s1/fn_71001fcd4c.cpp: fn_71001fd7b4 finds the item with
 // a given id in an array of pointers and, when fn_7100202574 gives something for it, passes the other
-// two arguments on to fn_71002028c4; always false. Names and argument types are placeholders.
+// two arguments on to fn_71002028c4; always false.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/reflection.h"
 #include "game/UnkPtrArray.h"
 #include "types.h"

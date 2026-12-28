@@ -2,7 +2,7 @@
 
 // CItemLifeComponent: functions and globals of this translation unit that other files use (tools/tu_map.py unit 1379,
 // 0x71008dff20-0x71008e2d60). One declaration per function: include this instead of declaring one.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 
 struct UnkItemLife_l8e0f30;

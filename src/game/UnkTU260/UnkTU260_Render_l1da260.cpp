@@ -1,5 +1,6 @@
 // Unit 260 (render passes): one full-screen pass of the owner whose graphics target is at +0xf0; binds a global
-// string id and a cleared block, clears the slots, and scissors a scaled rect. Names and layouts are placeholders.
+// string id and a cleared block, clears the slots, and scissors a scaled rect.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "game/UnkTU177.h"
 #include "game/UnkTU182.h"

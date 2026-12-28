@@ -1,6 +1,7 @@
 // CCharClassGroundShockerAIComponent's unit (tools/tu_map.py): one of two tuning values
 // (g_tunable_char_class_ground_shocker_ai_component +0x24 or +0x28), chosen by whether the actor's animation (+0x220) is in
-// state 11 (fn_7101178e6c). Names and layouts are placeholders.
+// state 11 (fn_7101178e6c).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CAnimationComponent.h"
 #include "game/UnkActor.h"
 #include "types.h"

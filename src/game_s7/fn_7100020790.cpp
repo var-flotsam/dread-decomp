@@ -2,6 +2,7 @@
 // Looks up an entry of a hash table of reference-counted objects, keyed by the object at +0x8 of `key`
 // (its hash is the xor of two words at +0x30), and returns a counted reference to it. A missing entry is
 // created through the table's vtable slot at +0x48.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkCache.h"
 #include "base/core/CAsset.h"
 #include "game/UnkRefCounted_2f7324.h"

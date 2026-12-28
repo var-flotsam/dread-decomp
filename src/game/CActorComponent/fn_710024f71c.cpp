@@ -1,6 +1,7 @@
 // CActorComponent's unit: looks up a reflected type by the id of the owner's name, and when it is
 // a class derived from CActorComponent with an in-place constructor, creates one (allocation flags 5),
-// constructs it and registers it with the owner. Names and layouts are placeholders.
+// constructs it and registers it with the owner.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/animation/CBlendSpaceResource.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"

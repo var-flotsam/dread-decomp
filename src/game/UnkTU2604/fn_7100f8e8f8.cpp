@@ -1,6 +1,6 @@
 // Unit 2604: the move assignment of a record of three ids, a block of plain data and a map from string ids
-// to (string id, data) values; the other record's map entries are inserted into this one's. Names and
-// layouts are placeholders.
+// to (string id, data) values; the other record's map entries are inserted into this one's.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"

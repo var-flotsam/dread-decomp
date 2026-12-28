@@ -2,7 +2,8 @@
 
 // The minimap's box drawing (unit 2566): the colour fn_7100eb8cf0 takes by value, a draw list as the scene
 // objects take it, and a box scaled about its centre. The colour and the declaration are those of
-// src/game/CMinimapManager.cpp. Names and layouts are placeholders.
+// src/game/CMinimapManager.cpp.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/CVector4D.h"
 #include "game/UnkMinimapDrawList.h"
 #include "game/UnkMinimapRect.h"

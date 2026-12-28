@@ -1,5 +1,6 @@
 // CSluggerSpitAttack (reflection: size 0xe8): its copy constructor, out of line; the
 // descriptor's copy and move constructors (fn_71006c3c5c, fn_71006c3c60) branch to it.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CAttack.h"
 #include "game/UnkMember_7100331c7c.h"
 

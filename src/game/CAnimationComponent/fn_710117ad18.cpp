@@ -1,5 +1,6 @@
 // CAnimationComponent's unit: writes a float and a flag into the object at +0x70 of every entry of the list at +0xc8
-// of the owner at +0x40. Names and layouts are placeholders.
+// of the owner at +0x40.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CAnimationComponent.h"
 #include "types.h"
 

@@ -1,5 +1,6 @@
 // Appends a 64-byte element (a 4x4 float matrix, copied word by word) to a fixed-capacity
 // array. Returns 0 when it is full.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 
 typedef u32 a_u32;

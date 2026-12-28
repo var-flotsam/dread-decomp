@@ -1,6 +1,7 @@
 #pragma once
 // Unit 2560 (the billboard manager): the drop requests it keeps per string id, in a hashed map of
-// fixed-capacity lists. Names and layouts are placeholders.
+// fixed-capacity lists.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/global/CRntDictionary.h"

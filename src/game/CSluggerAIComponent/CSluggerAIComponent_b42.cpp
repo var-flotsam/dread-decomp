@@ -1,5 +1,6 @@
 // CSluggerAIComponent unit: fn_71006c59d8, another copy of the 11-bucket table constructor (original
-// fn_71002f75ac in src/base/UnkUnit27/UnkBucketTable_Ctor_b41.cpp). Names and layouts are placeholders.
+// fn_71002f75ac in src/base/UnkUnit27/UnkBucketTable_Ctor_b41.cpp).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <string.h>
 
 #include "base/global/CRntVector.h"

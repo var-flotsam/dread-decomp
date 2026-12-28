@@ -2,7 +2,8 @@
 
 // A slot of CSwarmControllerComponent's map at +0x278 (0x40 bytes, polymorphic): a buffer of its own
 // and the words around it. The map keeps the slots and their keys in two parallel arrays
-// (CRntSmallDictionary); fn_710074a568 erases one. Names and the layout are placeholders.
+// (CRntSmallDictionary); fn_710074a568 erases one.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 
 #include "base/global/CRntSmallDictionary.h"
 #include "base/global/CRntVector.h"

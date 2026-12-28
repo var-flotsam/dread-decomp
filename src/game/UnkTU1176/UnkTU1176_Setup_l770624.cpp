@@ -1,7 +1,7 @@
 // Unit 1176 (near CCentralUnitComponent): sets the central unit up: gives each owned emitter its navigation
 // mesh entries, tells the linked spawn point, listens to or poses the linked actor by the unit's mode, restores
 // the saved state and, from state 5 on, leaves the actor switched off in its end pose.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/CountedRef.h"
 #include "base/UnkParallelFind.h"
 #include "base/global/CStrId.h"

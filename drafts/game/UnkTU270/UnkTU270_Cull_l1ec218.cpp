@@ -1,5 +1,6 @@
 // Unit 270: the pool's per-view pass: rebuilds the box tree when it changed, lists the entries seen from the view,
-// tells the seen objects (scaled by the frame time) and sorts the seen entries. Names and layouts are placeholders.
+// tells the seen objects (scaled by the frame time) and sorts the seen entries.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkNoArg.h"
 #include "base/global/CRntVector.h"
 #include "game/UnkGlobal_710b372a98.h"

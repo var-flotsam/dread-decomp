@@ -1,6 +1,6 @@
 // In GUI::CLabel's unit (unit 2752 of tools/tu_map.py): sets the label's font (a string id at
-// +0x260); on a change it clears +0x298 and has the label lay itself out again (vf_0x88). Names and
-// layouts are placeholders.
+// +0x260); on a change it clears +0x298 and has the label lay itself out again (vf_0x88).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "game/GUI/CLabel.h"
 

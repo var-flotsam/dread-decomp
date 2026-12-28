@@ -1,6 +1,7 @@
 // Move constructor of a two-state holder: state 1 owns a record in place, state 2 refers to
 // one through two pointers (its first word and the rest). Either way the record is moved in
 // and the holder ends in state 1; string ids are stolen and their sources left empty.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 #include "types.h"
 #include "base/global/CStrId.h"

@@ -1,5 +1,6 @@
 // CAccessPointComponent's unit (tools/tu_map.py unit 1581): starts the use of an access point: its names, its two
-// sounds, its linked doors and the scenario's flags. Names and layouts are placeholders.
+// sounds, its linked doors and the scenario's flags.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/CountedRef.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CRntString.h"

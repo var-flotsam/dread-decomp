@@ -1,5 +1,6 @@
 // CEnemyMovementWalkingAnims's unit (tools/tu_map.py, unit 1439): the copy-assignment of the walking
-// animations' seven string ids, leaving the leading word alone. Names and layouts are placeholders.
+// animations' seven string ids, leaving the leading word alone.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "types.h"
 

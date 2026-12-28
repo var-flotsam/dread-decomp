@@ -1,6 +1,6 @@
 // Unit 365 (tools/tu_map.py, hint navmesh::CNavMeshGenerator): the slot holding a breakable part's target,
 // resolved on first use: the weak handle of the actor its reflected property names, kept from then on.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkTU365.h"
 #include "game_s2/WeakHandle.h"
 #include "types.h"

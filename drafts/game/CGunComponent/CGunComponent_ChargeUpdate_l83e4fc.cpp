@@ -1,7 +1,7 @@
 // CGunComponent unit (tools/tu_map.py unit 1304): advances the beam charge by `dt` (signalling the weapon when
 // it reaches the start and the gun when it is full), then, while the secondary charge is on, advances the
-// charge of the secondary weapon (+0x4c8 of the id table) and fires it when full. Names and layouts are
-// placeholders.
+// charge of the secondary weapon (+0x4c8 of the id table) and fires it when full.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../../src/game_s2/UnkSpitSend.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"

@@ -1,6 +1,7 @@
 // CAbilitySonar's unit (tools/tu_map.py unit 434): copies the registered sonar targets into the ability's own
 // list, sorts it nearest first, offers each target's component the pulse until 64 were hit, and empties the
-// list. Names and layouts are placeholders.
+// list.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/UnkCountedArray.h"

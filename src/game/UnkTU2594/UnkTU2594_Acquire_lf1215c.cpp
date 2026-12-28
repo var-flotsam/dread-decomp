@@ -1,5 +1,6 @@
 // Unit 2594: hands out an entry of the navigation state-machine pool: a free one when there is one,
-// otherwise it grows the pool by a freshly built entry. Names and layouts are placeholders.
+// otherwise it grows the pool by a freshly built entry.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <stdio.h>
 #include <new>
 #include "base/global/CRntVector.h"

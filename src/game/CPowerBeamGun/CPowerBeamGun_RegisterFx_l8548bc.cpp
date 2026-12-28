@@ -1,6 +1,6 @@
 // CPowerBeamGun's unit: after the base step, registers the power beam's effects and its waves model
-// with the effect cache of the lazily created model manager, once (flag at +0x1870). Names and
-// layouts are placeholders.
+// with the effect cache of the lazily created model manager, once (flag at +0x1870).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CRntVector.h"
 #include "game/CGun.h"

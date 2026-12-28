@@ -1,6 +1,7 @@
 // CInfesterAIComponent's unit (tools/tu_map.py, unit 892): fn_71005cc96c runs the AI's path follower's
 // side search (fn_710035e8d8) from the movement's position toward the actor's target and returns the
-// point of the path it finds. Names and layouts are placeholders.
+// point of the path it finds.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <functional>
 
 #include "base/math/Matrix44.h"

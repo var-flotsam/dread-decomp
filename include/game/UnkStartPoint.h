@@ -3,7 +3,8 @@
 // A global record of where the game starts: a character and a start point by name ("samus",
 // "StartPoint0") and three other strings, built by unit 2's static initialiser (fn_7100001760,
 // src/base/global/fn_7100001570.cpp) at 0x7101d473c0 and destroyed at exit by fn_7100000584
-// (src/engine/HostArguments.cpp, unit 0). Names and layout are placeholders.
+// (src/engine/HostArguments.cpp, unit 0).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 
 #include "base/global/CRntString.h"
 #include "types.h"

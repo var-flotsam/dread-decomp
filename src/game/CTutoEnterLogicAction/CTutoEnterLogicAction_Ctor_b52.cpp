@@ -3,7 +3,8 @@
 // set at +0x20 (built through its base: a vtable, an empty array with allocator flags 0xf, a cleared
 // word; then its own vtable and a cleared owner), an empty string id at +0x60, a delegate at +0x68
 // bound to the object and fn_7100a59074 (CTutoEnterLogicAction_b48.cpp), then an empty string id at
-// +0x80. Names and layouts are placeholders.
+// +0x80.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/global/CRntVector.h"

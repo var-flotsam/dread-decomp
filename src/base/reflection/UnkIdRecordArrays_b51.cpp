@@ -1,6 +1,7 @@
 // Two parallel arrays (0x18-byte records that start with an id, and a CStrId per record) that
 // share a count, a capacity and allocation flags; the same shape as the tunables' registry
-// (fn_710013ec80, src/base/UnkTunableRegistry.cpp). Names and layouts are placeholders.
+// (fn_710013ec80, src/base/UnkTunableRegistry.cpp).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkIdRecord18B.h"
 #include "base/global/CRntSmallDictionary.h"
 #include "base/global/CRntVector.h"

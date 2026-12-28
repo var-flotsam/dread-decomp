@@ -1,6 +1,6 @@
 // Unit 2566 (CMinimapManager::CTunableMinimapManager): for each marker of the map that the blackboard
 // section of the current map has no entry for yet, stores whether the area around it is in view.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "base/reflection/UnkReflStatics.h"

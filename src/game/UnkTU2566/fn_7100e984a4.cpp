@@ -1,6 +1,7 @@
 // Unit 2566 (CMinimapManager::CTunableMinimapManager): reads a rectangle from the game manager's
 // blackboard (the section g_unk_71727cc990, under the sub-id of `id` within a named definition built
-// on first use); empty (inverted) bounds when it is not there. Names and layouts are placeholders.
+// on first use); empty (inverted) bounds when it is not there.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkCloneHelpers.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkReflValue.h"

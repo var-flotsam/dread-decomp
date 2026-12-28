@@ -1,6 +1,7 @@
 // Unit 2667 (tools/tu_map.py, "lua_bind"): a GUI script function that looks up an item and a label
 // source in the GUI root by name and returns the source's size at the item's frame as a property bag
-// table. Names and layouts are placeholders.
+// table.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../../lib/lua/lua.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/ReflectedAttributes.h"

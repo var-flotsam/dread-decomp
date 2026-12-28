@@ -1,6 +1,7 @@
 // Unit 2666 (Lua bindings): plays the sound file named by argument 1 on the entity named by argument 2, with
 // four values (arguments 3 to 6) and an optional sound kind by name (argument 7; the id table's default
-// otherwise) set in a shared set of play parameters. Names and layouts are placeholders.
+// otherwise) set in a shared set of play parameters.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/global/CFilePathStrId.h"

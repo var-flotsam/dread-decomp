@@ -1,6 +1,7 @@
 // CEntity's unit (tools/tu_map.py unit 2523): after the base initialisation (fn_7100232160) succeeds,
 // takes the source's two flags, copies the character class's physical settings, and keeps a copy of
-// every sound path the class lists that the sound system takes. Names and layouts are placeholders.
+// every sound path the class lists that the sound system takes.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/UnkLinkedList.h"

@@ -2,6 +2,7 @@
 // differs from the current one (read through fn_710002614c), copy it in, mark the matrix valid
 // and clear the flags in a per-type global mask, mark the node dirty, then
 // hand the translation to the sphere at +0x80 (fn_7100216978).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkSphere.h"
 #include "game/UnkXformNode.h"
 

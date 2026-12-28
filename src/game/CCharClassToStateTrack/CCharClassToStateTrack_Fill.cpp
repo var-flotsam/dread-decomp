@@ -3,7 +3,7 @@
 // either one of two global settings (by the mode at +0x24, when +0x20 is set) or an absolute start at
 // the frame count (+0x28); insert flag 2 when +0x2c is set, and the duration (+0x30) in seconds as the
 // time when it is not negative.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/ActionInsertRequest.h"
 #include "game/UnkTU1730.h"
 #include "types.h"

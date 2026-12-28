@@ -1,7 +1,7 @@
 // CWeightActivatedPlatformSmartObjectComponent unit (tools/tu_map.py, unit 1516): requests of state 3 or 4 from the
 // component's state machine at +0x180 (the template of src/game/UnkStateMachineSetA6_b62.cpp, copied here under
-// this file's names; last state 7, "none" 6), each after asking the linked smart object's user. Names are
-// placeholders.
+// this file's names; last state 7, "none" 6), each after asking the linked smart object's user.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CAbilityEnergyWave.h"
 #include "game/CAbilityShinespark.h"
 #include "game/CElectricReactionComponent.h"

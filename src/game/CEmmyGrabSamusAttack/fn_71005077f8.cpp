@@ -1,5 +1,6 @@
 // Builds a string id for a kind: the kind's base id, extended for kinds 7 and 13 with the
 // string of the id at field_0x7a0, then with one of two fixed suffixes for each of two flags.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"
 #include "game/CEmmyGrabSamusAttack.h"

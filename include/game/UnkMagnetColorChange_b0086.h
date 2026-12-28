@@ -1,5 +1,6 @@
 #pragma once
 
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkDestructors.h"
 
 // A material colour change as fn_71009272c4 builds it (kind at +0, a string id at +0x38).

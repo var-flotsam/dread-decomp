@@ -1,7 +1,7 @@
 // CRedenkiSwarmControllerComponent's unit (tools/tu_map.py unit 977): the swarm controller's states,
 // path checks, member handlers and the arrays it keeps. The groups are the 0x148-byte entries at
-// +0x50 of the object at +0x10 of +0xe8, counted at its +0x110; the tuning is at +0x560. Names and
-// layouts are placeholders.
+// +0x50 of the object at +0x10 of +0xe8, counted at its +0x110; the tuning is at +0x560.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 #include "base/UnkDestructors.h"
 #include "base/global/CRntVector.h"

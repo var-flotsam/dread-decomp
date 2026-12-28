@@ -6,6 +6,7 @@
 // thread through fn_71000faac4, which appends records to one of its command buffers under a mutex.
 // Only the members touched so far are spelled out; names and layout are placeholders, and the
 // object's size is unknown.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 
 #include <nn/os.h>
 

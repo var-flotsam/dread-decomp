@@ -1,6 +1,6 @@
 // Unit 1691: shows the chosen rush on the boss rush screen: its record's title, its tip (or why it is locked),
 // its best time or its survival record, and its widgets dimmed for what is not there yet.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../game_aca57c/UnkBufferString.h"
 #include "../../game_s7/UnkGuiS7.h"
 #include "base/global/CRntString.h"

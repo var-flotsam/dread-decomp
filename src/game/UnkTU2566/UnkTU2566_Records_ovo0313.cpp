@@ -1,6 +1,7 @@
 // Unit 2566 (tools/tu_map.py; hint CMinimapManager::CTunableMinimapManager): a refresh of the owner's
 // items for a map id when its scenario is the current one (fn_7100e95130), and the erase of a record
-// table of ids and words (fn_7100e98348). Names and layouts are placeholders.
+// table of ids and words (fn_7100e98348).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTU2553.h"

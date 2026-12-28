@@ -1,6 +1,7 @@
 // CAttackComponent's unit (tools/tu_map.py unit 2706): plays the action `id` names on the owner's
 // (+0x30) usual track (key 0xf4061ff25a2163d6, fn_7101178394) with `flag` as its mode; an empty id
-// counts as played. Names and layouts are placeholders.
+// counts as played.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "game/CAnimationComponent.h"
 #include "game/UnkActor.h"

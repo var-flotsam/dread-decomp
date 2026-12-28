@@ -1,5 +1,6 @@
 // Unit 2635: resets a music state holder: returns its state machine to state 0 and, in mode 2, fades every
-// music channel out. Names and layouts are placeholders.
+// music channel out.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkUpdatedStateMachine.h"
 #include "game/UnkMask.h"
 #include "game/sound/CMusicManager/CTunableMusicManager.h"

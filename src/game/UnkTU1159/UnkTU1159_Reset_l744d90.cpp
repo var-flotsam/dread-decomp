@@ -1,5 +1,6 @@
 // Unit 1159: resets an object's state fields to their defaults, then assigns a colour and clears
-// two flags on its owner. Names and layouts are placeholders.
+// two flags on its owner.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/color/CColor4F.h"
 #include "game/UnkTU1159.h"
 #include "game/UnkTU1160.h"

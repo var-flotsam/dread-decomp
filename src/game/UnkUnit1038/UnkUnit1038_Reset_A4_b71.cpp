@@ -1,6 +1,7 @@
 // Unit 1038 (tools/tu_map.py, no class name): after fn_71006f345c, empties the two lists of refcounted
 // pointers at +0x260 and +0x2d8 (count, head, tail, allocator), releasing each pointer and freeing each
-// node; returns true. Names and layouts are placeholders.
+// node; returns true.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkDestructors.h"
 #include "game/UnkTU1110.h"
 #include "types.h"

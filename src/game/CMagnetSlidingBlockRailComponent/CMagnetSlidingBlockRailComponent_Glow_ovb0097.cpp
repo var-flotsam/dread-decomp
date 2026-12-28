@@ -1,7 +1,8 @@
 // CMagnetSlidingBlockRailComponent's unit (tools/tu_map.py unit 1414): the rail's glow material (key
 // 0x700c49f3f0afc866 in the model's slot table, found through the material id g_unk_710164b250): switched
 // on or off with a 0.1 fade (fn_7100922e30, only on a change of +0x3d) and set to a given value (fn_7100922f28),
-// the other components the material's own, clamped to be non-negative. Names and layouts are placeholders.
+// the other components the material's own, clamped to be non-negative.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/color/CColor4F.h"
 #include "game/UnkSlots.h"
 #include "game/UnkTU218.h"

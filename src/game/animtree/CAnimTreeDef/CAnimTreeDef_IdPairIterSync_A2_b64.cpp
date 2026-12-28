@@ -1,7 +1,8 @@
 // animtree::CAnimTreeDef's unit: copies of the (index, element) iterator Sync in
 // src/game/CLightsDef/CLightsDef_IdPairIterSync_b56.cpp (fn_7100da0208). With an element the
 // two-state variant becomes the pair {iterator, element}, else it is reset. State 1 holds an
-// object with two string ids at +0x8 and +0x10. Names and layouts are placeholders.
+// object with two string ids at +0x8 and +0x10.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkDestructors.h"
 #include "types.h"
 

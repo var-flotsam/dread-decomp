@@ -1,7 +1,7 @@
 // CDoorShieldLifeComponent unit (tools/tu_map.py, the name from reflection): the actor's position
 // (+0x30), moved out along x by half the width at +0x6a4 plus 1 to the side that is open (+0x644 or
-// +0x648, when only one is) unless the object at +0x9f8 has its flag at +0x128 set. Names and layouts
-// are placeholders.
+// +0x648, when only one is) unless the object at +0x9f8 has its flag at +0x128 set.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkVec3Bits.h"
 #include "types.h"
 

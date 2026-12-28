@@ -1,5 +1,6 @@
 // Unit 1127: registers the doors on the owner's navmesh cells that its box touches in a list of weak
-// handles, and drops those the box has left. Names and layouts are placeholders.
+// handles, and drops those the box has left.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/global/CRntVector.h"

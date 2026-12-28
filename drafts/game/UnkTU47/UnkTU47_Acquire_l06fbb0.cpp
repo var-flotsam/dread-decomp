@@ -1,7 +1,7 @@
 // UnkTU47 (tools/tu_map.py unit 47, next to the rumble players): the player of a key: the one the
 // dictionary already holds, or else the first of the sixteen players not in use, recorded under the
-// key and put back to its defaults (fn_71000709bc); null when all are in use. Names and layouts are
-// placeholders.
+// key and put back to its defaults (fn_71000709bc); null when all are in use.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntSmallDictionary.h"
 #include "types.h"
 

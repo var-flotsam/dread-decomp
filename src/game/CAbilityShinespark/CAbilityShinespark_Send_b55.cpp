@@ -1,7 +1,8 @@
 // CAbilityShinespark's unit (tools/tu_map.py): when the actor (+0x30 of the object at +0xc0) has
 // its +0x210 set, sends the sub-object at its +0x220 the id at +0x30 of the id table's entry at
 // +0x1d78 (fn_7100031894) with mode 0 (as UnkSpitSend, src/game_s2/UnkSpitSend.h); unless `kind` is
-// 4, then removes one timeline id from the actor (fn_7100d7c94c). Names are placeholders.
+// 4, then removes one timeline id from the actor (fn_7100d7c94c).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../game_s2/UnkSpitSend.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"

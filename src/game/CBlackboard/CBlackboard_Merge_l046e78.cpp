@@ -1,6 +1,6 @@
 // CBlackboard: copies `other`'s sections into this blackboard, replacing those of the same key. `onlyChanged` leaves
 // out the unchanged ones, except those missing here; with `evenNew` it leaves those out too.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/global/CRntSmallDictionary.h"

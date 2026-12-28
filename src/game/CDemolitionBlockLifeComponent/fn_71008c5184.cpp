@@ -1,7 +1,7 @@
 // CDemolitionBlockLifeComponent unit (tools/tu_map.py unit 1374): the component's reset: the life
 // component's (fn_710115fc5c), the registry table at +0x258 named after the owner's id, and the three
-// id and path pairs at +0x298, +0x2b0 and +0x2c8 built from the unit's path texts. Names and layouts are
-// placeholders.
+// id and path pairs at +0x298, +0x2b0 and +0x2c8 built from the unit's path texts.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkPathIdsFromText.h"
 #include "base/UnkStrIdPathPair.h"
 #include "base/global/CStrId.h"

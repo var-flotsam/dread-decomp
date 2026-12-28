@@ -1,6 +1,6 @@
 // Unit 2565: loads the minimap grid's cell kinds from the run-length row texts the game blackboard holds
 // under the grid's (remapped) id, marks every cell and recomputes the bounds of the solid cells.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <stdlib.h>
 
 #include "../../game_aca57c/UnkBufferString.h"

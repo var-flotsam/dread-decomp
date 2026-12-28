@@ -1,6 +1,7 @@
 // GUI::CMenuEntryDataSet (tools/tu_map.py unit 2760): the index of the first entry of the list at +0x10
 // whose name (the first word of the entry) equals `name` (fn_710007f120), or -1. The element accessor
-// is the shared out-of-line copy (src/clones/, fn_7100affc6c). Names and layout are placeholders.
+// is the shared out-of-line copy (src/clones/, fn_7100affc6c).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "UnkClone.h"
 #include "base/global/CRntVector.h"
 #include "game/UnkTU57.h"

@@ -2,7 +2,8 @@
 // collider must be a CCollisionComponent whose owner is another actor with a +0x1b8 object that is not
 // busy (fn_7101161088), while the attacker's owner has its flag at +0x1b5 clear; an owner playing a
 // CCharClassMeleeTrack track is skipped. Then the hit goes to vtable slot 0x198 and the attacker's
-// effect (fn_71007466f4) fires through its slot 0x248. Names and layouts are placeholders.
+// effect (fn_71007466f4) fires through its slot 0x248.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/CLifeComponent.h"

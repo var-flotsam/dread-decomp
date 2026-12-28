@@ -1,6 +1,6 @@
 // CCharClassSteamJetComponent's unit (tools/tu_map.py unit 1350): on message 1, starts the jet on the linked
 // actor (action, listener, timing, timeline, nav mesh item and water target) and drops the timeline listener.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/CountedRef.h"
 #include "base/global/CStrId.h"
 #include "game/CAbilityGhostAura.h"

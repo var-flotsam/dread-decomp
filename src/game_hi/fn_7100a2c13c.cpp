@@ -1,8 +1,8 @@
 // The timeline component's resource entry for an id (game/UnkTimelineComponent.h): through the owner
 // (+0x30) and its character class (+0x28, when it is a CCharClass), the class's action set (+0xf8, a
 // counted resource held for the lookup) is searched for the id (remapped first through the owner's
-// +0x240 object when there is one) paired with a constant second key. Names and layouts are
-// placeholders.
+// +0x240 object when there is one) paired with a constant second key.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/core/CAsset.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"

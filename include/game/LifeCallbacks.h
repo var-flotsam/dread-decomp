@@ -2,6 +2,7 @@
 
 // What the life components' headers need beyond the reflected types: the callbacks a life component tells of
 // what happens to it. No RTTI, reflected type or string names any of them; the names are inferred from use.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/DeferredSet.h"
 #include "types.h"
 

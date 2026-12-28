@@ -1,6 +1,7 @@
 // CChozoRobotSoldierAIComponent's unit: the per-frame update. Works out the way the owner faces, runs the follow-up
 // steps and gathers the cells of the navigation mesh that the other robot soldiers stand on or move to, without the
-// owner's own. Names and layouts are placeholders.
+// owner's own.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 
 #include "base/UnkCountedArray.h"

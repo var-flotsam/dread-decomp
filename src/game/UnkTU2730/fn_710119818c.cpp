@@ -1,6 +1,6 @@
 // Unit 2730 (tools/tu_map.py): moves the pending weak references of the cutscene manager into its tracked list
-// (each target once, by a new weak handle of its own), then empties the pending list. Names and layouts are
-// placeholders.
+// (each target once, by a new weak handle of its own), then empties the pending list.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/UnkLinkedList.h"

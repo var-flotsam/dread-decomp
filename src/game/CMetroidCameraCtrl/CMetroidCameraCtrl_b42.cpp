@@ -2,7 +2,8 @@
 // distance: the requested one is kept at +0x3c0; a non-positive request falls back to 2250 for the
 // target at +0x258 (and +0x254 with the flag), then to the distance of the camera found through
 // +0xb8 (+0x10, its +0x40) or 1665.8074; the result goes to +0x258 and +0x70 (and +0x40 with the
-// flag). Names and layouts are placeholders.
+// flag).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkCameraCtrl.h"
 #include "types.h"
 

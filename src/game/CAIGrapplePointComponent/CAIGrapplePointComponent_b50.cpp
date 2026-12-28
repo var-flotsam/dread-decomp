@@ -2,7 +2,8 @@
 // (CActionSwitcherOnPullGrapplePointComponent_b50.cpp): after the base test (fn_710082cb24), the
 // collision object its definition (+0x90) names (+0x78) in the owner's (+0x30) collision container
 // (+0x2a0) must be enabled (+0x6a) with flag 0x80 of its vf_0x58 set, and the pull must come from
-// that grapple point. Names and layouts are placeholders.
+// that grapple point.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "game/CPullableGrapplePointComponent.h"
 #include "game/UnkCollisionRecord.h"

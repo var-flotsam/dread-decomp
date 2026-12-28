@@ -1,6 +1,7 @@
 // CSpawnGroupComponent unit (tools/tu_map.py unit 2703): the component's constructor: the component base,
 // its lists (the holders' list reserving one slot), two callback sets, flags, timers, the named strings and
-// the two string ids. Names and layouts are placeholders.
+// the two string ids.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/global/CRntString.h"

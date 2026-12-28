@@ -1,5 +1,6 @@
 // UnkTU1387: clamps the object's colour components to be non-negative and stores them in the
-// light data it points to. Names and layouts are placeholders.
+// light data it points to.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/CVector4D.h"
 #include "base/math/CVectorOps.h"
 #include "types.h"

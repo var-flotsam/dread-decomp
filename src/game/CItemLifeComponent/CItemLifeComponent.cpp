@@ -1,5 +1,6 @@
 // CItemLifeComponent's static initialiser: the unit header, the component's id, two bool
 // properties, a name, the class's registration and a global block of three empty vectors.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "game/CItemLifeComponent.h"

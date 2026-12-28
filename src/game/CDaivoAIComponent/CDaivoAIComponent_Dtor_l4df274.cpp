@@ -1,7 +1,7 @@
 // CDaivoAIComponent's unit (tools/tu_map.py unit 766): the destructor. The attack at +0x14898 (its path
 // data at +0x30, fn_7101059d40), the counted reference at +0x14890, the three callback lists at +0x14840,
-// +0x14800 and +0x147c0, then the base AI component's destructor (fn_71006c5c8c). Names and layouts are
-// placeholders.
+// +0x14800 and +0x147c0, then the base AI component's destructor (fn_71006c5c8c).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkCloneHelpers.h"
 #include "base/UnkDestructors.h"
 #include "game/CAttack.h"

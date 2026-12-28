@@ -1,6 +1,7 @@
 // CEmmyShipyardAIComponent's unit (tools/tu_map.py): what the component does when its E.M.M.I. is destroyed, as
 // src/game/CEmmyCaveAIComponent/UnkEmmyDefeatedMessage_b42.cpp: the "defeated" message to the game manager's callback set,
-// the component's own handler (fn_7100554740), then the scenario script's OnEmmyShipyardDead. Names are placeholders.
+// the component's own handler (fn_7100554740), then the scenario script's OnEmmyShipyardDead.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkDestructors.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"

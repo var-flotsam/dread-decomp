@@ -6,6 +6,7 @@
 // src/game/UnkSphere.cpp (the overlap test fn_7100216c2c is the frozen sample
 // src/flag_id/fn_7100216c2c.cpp); fn_710021685c constructs it, fn_710021693c sets the radius and
 // fn_71002169c4 the offset.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkXformNode.h"
 #include "types.h"
 

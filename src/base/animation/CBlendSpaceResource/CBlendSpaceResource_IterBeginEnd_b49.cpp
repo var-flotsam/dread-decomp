@@ -2,7 +2,8 @@
 // functions (slots 0x160 and 0x168 in src/reflection/base_animation_CBlendSpaceResource.cpp) of
 // its reflected collection of 0x18-byte entries (a word, a file-path id and a counted resource
 // reference, as in CBlendSpaceResource_MapSet_b49.cpp). The iterator's constructor and assignment
-// re-point its cached value through fn_710000c3dc, kept out of line. Names are placeholders.
+// re-point its cached value through fn_710000c3dc, kept out of line.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkCollectionIter.h"
 #include "base/core/CAsset.h"
 #include "base/UnkDestructors.h"

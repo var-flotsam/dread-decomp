@@ -2,7 +2,7 @@
 // vtable, the callback vector at +0x8, the state at +0x30, the refcounted handle at +0x38) into a
 // newly constructed one, as fn_710111fd80 (src/game/CSpawnGroupComponent/
 // CSpawnGroupComponent_Holders_ovb0065.cpp) does for another holder type (vtable g_unk_7101a33fa0).
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/ErasedValueVector.h"

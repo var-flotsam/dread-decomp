@@ -1,5 +1,6 @@
 // CFrozenComponent's unit: when the component counts as frozen (machine state 2 to 4, not 4 while the owner is in
-// an ignore-recovery track), asks its state machine for state 1. Names and layouts are placeholders.
+// an ignore-recovery track), asks its state machine for state 1.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/reflection/UnkClassGetters.h"
 #include "game/UnkAnimationComponent.h"
 #include "base/UnkCountedArray.h"

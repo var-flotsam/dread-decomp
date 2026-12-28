@@ -1,5 +1,6 @@
 // Unit 2200 (CCutSceneDef hint): the copy-assignment of a cut-scene definition record (string ids, file
-// path ids, a keyed id table and a record dictionary). Names and layouts are placeholders.
+// path ids, a keyed id table and a record dictionary).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkKeyedStrIds.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CStrId.h"

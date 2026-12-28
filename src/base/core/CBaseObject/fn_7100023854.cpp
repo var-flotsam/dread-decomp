@@ -4,6 +4,7 @@
 // class and the object as the context: a field with a "DefaultValue" attribute is set from it, and a
 // field of a class type is entered (src/base/reflection/UnkReflFieldWalk.cpp). The name is inferred
 // from that. The callers name the object UnkNode.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkClassEntry.h"
 #include "base/UnkClassEntryContext.h"
 #include "base/core/CBaseObject.h"

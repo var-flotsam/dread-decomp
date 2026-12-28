@@ -1,6 +1,6 @@
 // Unit 2596: creates the rewards screen's four "RewardsSprite_%i" sprites from a table of images, sizes,
-// colours and positions, adds them to the menu and then builds the screen's labels. Names and layouts are
-// placeholders.
+// colours and positions, adds them to the menu and then builds the screen's labels.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "base/math/CVector.h"

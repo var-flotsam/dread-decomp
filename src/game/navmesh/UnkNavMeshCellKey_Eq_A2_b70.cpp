@@ -1,5 +1,6 @@
 // Unit 362 (tools/tu_map.py; no class hint): equality and inequality of a navmesh key (a u16, a byte and two
-// floats compared within 0.001). Names are placeholders.
+// floats compared within 0.001).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 
 struct UnkNavMeshKey_A2_b70 {

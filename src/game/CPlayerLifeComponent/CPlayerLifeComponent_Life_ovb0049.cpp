@@ -2,7 +2,8 @@
 // (fn_71011647b0) and destructor body (fn_7101164904), the reset (fn_7101164a78) and the takeover of
 // another actor's state (fn_7101164b24), the update (fn_7101164e40), the low-life timeline ids
 // (fn_7101167de4), the death message (fn_7101169a18), the life shards (fn_71011697a0) and whether the
-// AI manager blocks damage (fn_7101165e74). Names and layouts are placeholders.
+// AI manager blocks damage (fn_7101165e74).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/global/CRntVector.h"
@@ -273,11 +274,11 @@ void fn_71011697a0(UnkPlayerLife_ovb0049* self, f32 shards) {
         s32 tanks = (s32)(self->life / self->field_0x30c);
         self->field_0x314 = tanks < 0 ? 0 : tanks;
         if (inventory && self->shards <= 0.0f) {
-            fn_7101142a28(inventory, ItemId(g_unk_717275a098), true, true, true, 1.0f, 0.0f);
-            fn_7101142a28(inventory, ItemId(g_unk_717275a098), true, true, true, 0.0f, 0.0f);
+            fn_7101142a28(inventory, ItemId(g_unk_717275a098), 1.0f, true, true, true, 0.0f);
+            fn_7101142a28(inventory, ItemId(g_unk_717275a098), 0.0f, true, true, true, 0.0f);
         }
     } else {
-        fn_7101142a28(inventory, ItemId(g_unk_717275a098), true, true, true, self->shards, 0.0f);
+        fn_7101142a28(inventory, ItemId(g_unk_717275a098), self->shards, true, true, true, 0.0f);
     }
     self->field_0x31c = fn_7101142988(inventory, ItemId(g_unk_717275a0d8), 0.0f) == 16.0f;
 }

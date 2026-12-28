@@ -1,5 +1,6 @@
 // Unit 2563 (CMinimapData hint): the element at an index of a growable array of 0x60-byte records (two
-// vectors and an empty 2D bounds box), growing the array to it first. Names and layouts are placeholders.
+// vectors and an empty 2D bounds box), growing the array to it first.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/UnkFreedVectorPair.h"

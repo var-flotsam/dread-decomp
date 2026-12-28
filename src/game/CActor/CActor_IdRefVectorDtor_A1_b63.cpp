@@ -1,5 +1,6 @@
 // Destructors of a record of a string id and an array of reference-counted pointers (fn_7100239e0c and
-// its copies): the array's elements are released and the array freed, then the id. Names are placeholders.
+// its copies): the array's elements are released and the array freed, then the id.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkDestructors.h"
 #include "base/global/CRntVector.h"
 #include "base/global/UnkTwoStepStrId.h"

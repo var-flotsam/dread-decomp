@@ -1,6 +1,6 @@
 // Unit 1115: sets the value of a registry's record under a key, adding an empty record (and the key to
-// the registry's key list) when there is none; the invalid key is ignored. Names and layouts are
-// placeholders.
+// the registry's key list) when there is none; the invalid key is ignored.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntSmallDictionary.h"
 #include "base/global/CRntVector.h"
 #include "game/UnkInnerVec.h"

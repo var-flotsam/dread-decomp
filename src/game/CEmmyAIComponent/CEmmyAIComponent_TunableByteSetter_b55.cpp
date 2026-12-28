@@ -1,8 +1,8 @@
 // CEmmyAIComponent unit (tools/tu_map.py, the name from reflection): a reflected setter of an 8-bit
 // flag. The byte picked from the argument's holder (inline, or behind a pointer for 9 or more entries or
 // kind 1) goes to the tunables the provider at +0x29ee0 returns from vf_0xd8, at TunableOffset, and then
-// to the component itself at SelfOffset. It returns an empty result of kind 2. Names and layouts are
-// placeholders.
+// to the component itself at SelfOffset. It returns an empty result of kind 2.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 
 

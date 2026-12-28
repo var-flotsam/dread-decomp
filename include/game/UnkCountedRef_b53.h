@@ -1,5 +1,6 @@
 #pragma once
 
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/core/CAsset.h"
 
 // As src/base/UnkUnit27/UnkCountedRefVector_Reserve_b53.cpp defines it.

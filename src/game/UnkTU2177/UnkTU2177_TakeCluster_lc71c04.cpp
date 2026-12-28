@@ -1,6 +1,6 @@
 // Unit 2177: copies the node at an index of one list, then the nodes after it for as long as each lies close to
 // the first (within a wider distance when either belongs to the search's target), to the end of another list.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "types.h"

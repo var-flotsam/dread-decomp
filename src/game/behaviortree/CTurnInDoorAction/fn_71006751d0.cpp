@@ -1,7 +1,8 @@
 // behaviortree::CTurnInDoorAction unit (tools/tu_map.py, unit 996): the action's start. After the behaviour base,
 // a Sabotoru's AI is marked and its controller updated, the door of its spawn point is turned toward the side
 // the owner faces, the enemy movement gets its parameter blocks, and the animation is sent the turn to one side
-// or the other. Names and layouts are placeholders.
+// or the other.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../../game_s2/UnkSpitSend.h"
 #include "base/math/Matrix44.h"
 #include "base/reflection/UnkClassGetters.h"

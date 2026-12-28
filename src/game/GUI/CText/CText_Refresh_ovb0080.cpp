@@ -2,7 +2,8 @@
 // (src/game/GUI/CLabel.cpp). fn_7100b86f00 finds the font by its id once (fn_71011b882c) while the
 // text is dirty, then rebuilds the text object (fn_7100b86de8) and lays it out (fn_7100b86b84).
 // fn_7100b86de8 gives the old text object back to the GUI root, takes a new one for the frame,
-// sets its font and value and keeps its size. Names and layouts are placeholders.
+// sets its font and value and keeps its size.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "base/math/CVector.h"
 #include "game/UnkGuiDisplayObject.h"

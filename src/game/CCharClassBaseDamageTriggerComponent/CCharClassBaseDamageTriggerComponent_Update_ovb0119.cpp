@@ -3,7 +3,8 @@
 // (fn_7100df5c38) and the flag at +0xae9 is set, the value the manager's +0x38 object gives for the
 // owner's character class (+0x30, its +0x28; +0x98 of it, fn_7100f0ec68) less the frame time
 // (g_unk_7101d47328's +0x30), at least zero, goes to fn_7100a45e00; then, when slot 0x1e8 says so,
-// slot 0x1f8 runs with the argument. Names and layouts are placeholders.
+// slot 0x1f8 runs with the argument.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/CCharClassBaseTriggerComponent.h"

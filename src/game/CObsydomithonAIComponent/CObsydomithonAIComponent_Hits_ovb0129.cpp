@@ -6,7 +6,7 @@
 // CObsydomithonAIComponent_Angle_b69a4.cpp); the facing sent to the controller's property bag.
 // fn_710062f490: a track event handler: turn tracks set and clear the turning flag (+0x14764), and an
 // attack-fail track on the animation resets the facing to 90 and stops the attack at +0x146c8.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../game_s2/UnkSpitSend.h"
 #include "../../game_s7/PropertyBagS7.h"
 #include "base/global/CStrId.h"

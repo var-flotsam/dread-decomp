@@ -1,9 +1,10 @@
 // CDeviceNX's unit (tools/tu_map.py unit 38): deletes a directory, optionally deleting the files listed
-// in it first (committing the save data after each if asked). Names and layouts are placeholders.
+// in it first (committing the save data after each if asked).
 //
 // DRAFT: the text is right, but it needs fn_710002e6e0 (not yet written; same unit) defined in this same file: the
 // compiler then knows that the callee keeps no pointer to the list and reads its head only once. With a stand-in
 // body for that callee it graded 0 differing instructions; with the callee only declared it does not match.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkVtableList.h"
 #include "base/file/nx/CDeviceNX.h"
 #include "base/global/CRntString.h"

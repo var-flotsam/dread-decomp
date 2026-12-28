@@ -1,6 +1,6 @@
 // Unit 2648: the string id of a preset: the file path after "/presets/", in lower case and with each '/'
-// turned into '#'; the empty id when the type or path is empty or has no "/presets/". Names and layouts are
-// placeholders.
+// turned into '#'; the empty id when the type or path is empty or has no "/presets/".
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <string.h>
 
 #include "../../../src/game_aca57c/UnkBufferString.h"

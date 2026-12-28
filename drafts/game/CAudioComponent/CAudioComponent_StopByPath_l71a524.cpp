@@ -1,6 +1,7 @@
 // CAudioComponent's unit: stopping every sound slot whose file-path id is `*path`. Each one fades its
 // sound out (fn_7100105a80) and its fader too (fn_7100072328, or fn_7100d7c604 on the owner when it has
-// none), then leaves the slot array, and the live sound count drops. Names and layouts are placeholders.
+// none), then leaves the slot array, and the live sound count drops.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/snd/SoundHandle.h"

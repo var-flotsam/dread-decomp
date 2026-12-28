@@ -2,7 +2,7 @@
 // the point the owner's component at +0x228 gives for `name` (when the name is set and is not one of two ids of
 // the game's table), or else the owner's position; hands the rumble the component's field at +0x40, moves it
 // there and records it with the name and two flags. Returns its handle (the null handle when disabled).
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"

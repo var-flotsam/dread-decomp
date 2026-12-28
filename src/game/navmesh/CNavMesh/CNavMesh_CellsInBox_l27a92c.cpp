@@ -1,6 +1,7 @@
 // navmesh::CNavMesh: the cells a box touches, or with `all` those it holds whole: flooded from the cell under the
 // box's centre, or found through the mesh's box tree or, without one, by testing every cell's corners. When a
-// search without `all` finds none, the cell under the centre is taken. Names and layouts are placeholders.
+// search without `all` finds none, the cell under the centre is taken.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <algorithm>
 
 #include "base/UnkCountedArray.h"

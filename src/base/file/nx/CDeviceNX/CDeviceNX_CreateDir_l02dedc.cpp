@@ -1,6 +1,6 @@
 // base::file::nx::CDeviceNX's unit: counts a use on the file object `*handle` names, builds the full
-// path of its path string, creates that directory and commits the save data. Names and layouts are
-// placeholders.
+// path of its path string, creates that directory and commits the save data.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/file/nx/CDeviceNX.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CRntString.h"

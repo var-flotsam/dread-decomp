@@ -1,7 +1,8 @@
 // Unit 1102 (hint CXParasiteAIComponent): moves the parasite with its prey. While it holds a target point it
 // pulls the prey toward the grabbed object and, once the point is spent and the prey is near the object, keeps
 // the prey's position as the next point. Then it blends its own position toward the prey's (or the attachment
-// point of the prey's model) by the timer. Names and layouts are placeholders.
+// point of the prey's model) by the timer.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/Matrix44.h"
 #include "base/global/CStrId.h"
 #include "game/CModelUpdaterComponent.h"

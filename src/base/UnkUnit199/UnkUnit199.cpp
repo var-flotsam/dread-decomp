@@ -1,6 +1,7 @@
 // Unit 199 of tools/tu_map.py (0x71001695ec-0x710016974c): a perspective's parameters (field of
 // view, never below 0, aspect and near and far distances) turned into its projection matrix
-// (fn_7100079a04) at +0x60 of a target. Names and layouts are placeholders.
+// (fn_7100079a04) at +0x60 of a target.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkMat4f.h"
 #include "types.h"
 

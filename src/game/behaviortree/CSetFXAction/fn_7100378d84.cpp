@@ -1,6 +1,7 @@
 // Clears the done flag at 0x3a, then, when the id at 0x30 isn't the empty one and the owner
 // at 0x18 has its object at 0x280, looks the id's entry up there and calls its slot 0x40 with
 // the flag at 0x38 (setting the done flag).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/behaviortree/CBehavior.h"
 #include "types.h"
 #include "base/global/CStrId.h"

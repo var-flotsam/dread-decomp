@@ -1,7 +1,8 @@
 // CSubAreaManager's unit (tools/tu_map.py unit 2577): releases what a sub-area change drops. The interface and
 // the entities forget the change's ids, which leave the manager's own lists; the rumble, the main camera's
 // animated controller and the render passes are reset; then the change's files are released and the new ones
-// loaded. Names and layouts are placeholders.
+// loaded.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkDestructors.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CRntVector.h"

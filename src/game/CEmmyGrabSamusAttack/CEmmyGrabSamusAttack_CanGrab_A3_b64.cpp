@@ -3,7 +3,8 @@
 // When the EMMI is busy (its part +0x29418 active, or flag +0x29f26) and its track 0xf4061ff25a2163d6 is
 // on (fn_7101179c3c), or its animation plays the CCharClassEmmyFloorSlideAllowedTrack class, a target
 // in state 3 (+0x208's +0x2d08 +0x10) refuses; then neither the target's nor the actor's entity state
-// (+0x1b8, kind +0x70) may be 2. Names and layouts are placeholders.
+// (+0x1b8, kind +0x70) may be 2.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/CAnimationComponent.h"

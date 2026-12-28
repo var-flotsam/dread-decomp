@@ -1,7 +1,8 @@
 // CAbilitySpeedBooster's unit: checks the contacts the owner has this frame against the boost. In mode 1 a
 // contact along the boost's axis that holds no smart object is handed to fn_710033c350. In modes 2 and 3 the
 // first contact that faces the boost ends it, unless the owner is still allowed to drop. Tile groups that
-// answer the contact's query and frozen collisions are skipped. Names and layouts are placeholders.
+// answer the contact's query and frozen collisions are skipped.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/Vector3.h"
 #include "base/reflection/CClass.h"
 #include "base/reflection/UnkClassGetters.h"

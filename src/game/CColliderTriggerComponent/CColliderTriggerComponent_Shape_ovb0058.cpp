@@ -1,6 +1,7 @@
 // CColliderTriggerComponent's unit (tools/tu_map.py unit 1564): rebuilding the trigger's collider from the
 // logic shape of the actor it refers to (fn_7100a4c38c, fn_7100a4c444) and reading the box size
-// (fn_7100a4c780). Names and layouts are placeholders.
+// (fn_7100a4c780).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/CountedRef.h"
 #include "base/global/CRntFile.h"
 #include "base/global/CStrId.h"

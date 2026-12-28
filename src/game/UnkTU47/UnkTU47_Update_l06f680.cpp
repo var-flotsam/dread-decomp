@@ -1,5 +1,6 @@
 // Unit 47 (tools/tu_map.py): the rumble manager's table of players. Updates every player, gathers those
-// that finished into a static list, then removes each of them. Names and layouts are placeholders.
+// that finished into a static list, then removes each of them.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/UnkAtExit.h"

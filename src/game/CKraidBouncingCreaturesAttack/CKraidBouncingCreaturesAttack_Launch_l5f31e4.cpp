@@ -1,7 +1,8 @@
 // CKraidBouncingCreaturesAttack unit (unit 914): launches the next creature of the current pattern. When the
 // pattern's slot holds an entry, loads one of the two creature actor definitions, places it at Kraid's
 // launch point, and gives its movement component the launch direction (the entry's angle, mirrored to
-// Kraid's facing), speed and timings; then moves on to the next slot. Names and layouts are placeholders.
+// Kraid's facing), speed and timings; then moves on to the next slot.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/Matrix44.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkClassGetters.h"

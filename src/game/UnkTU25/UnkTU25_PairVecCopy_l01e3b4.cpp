@@ -1,6 +1,7 @@
 // Unit 25: copy constructor of an array (base::global::CRntVector's layout) of string id and file-path id
 // pairs: takes the other's settings, reserves its capacity and appends a copy of each pair with PushBack's
-// growth. Names and layouts are placeholders.
+// growth.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/global/CFilePathStrId.h"

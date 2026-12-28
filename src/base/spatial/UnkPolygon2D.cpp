@@ -4,6 +4,7 @@
 // optional filter on the closest points and a callback for every edge measured.
 // Holds fn_7100117f98 (the distance) and fn_7100117ba0 (the squared distance), and the bounding box
 // update fn_7100119b88.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 
 #include <functional>

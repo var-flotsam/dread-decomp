@@ -1,6 +1,7 @@
 // The matrix of a transform (Transform, include/game/UnkXformNode.h), rebuilt from its
 // translation, rotation angles and scale (fn_71000791a8) when it is not valid; the angles and
 // scale are derived from the old matrix first if they are not cached yet.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkCloneHelpers.h"
 #include "base/math/Matrix44.h"
 #include "game/UnkTU54.h"

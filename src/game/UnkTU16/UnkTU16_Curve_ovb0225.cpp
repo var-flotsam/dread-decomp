@@ -1,6 +1,7 @@
 // Unit 16 (no reliable name): advances a timed curve. The time at +0x0 grows by the step up to the duration
 // at +0x8 (nothing happens once it has reached it), and the value at +0x4 becomes what the curve function
-// the table entry at +0xc holds gives for (0, 1, time / duration). Names and layouts are placeholders.
+// the table entry at +0xc holds gives for (0, 1, time / duration).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkCurveCallbacks.h"
 #include "types.h"
 

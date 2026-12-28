@@ -1,6 +1,6 @@
 // CShotManager::CTunableShotManager unit: takes the first free effect slot, starts it for a type
-// and variant at the given place and queues it on that type's explosion. Names and layouts are
-// placeholders.
+// and variant at the given place and queues it on that type's explosion.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CExplosionGfx.h"
 #include "game/CShotManager/UnkShotEffect_b0011.h"
 #include "types.h"

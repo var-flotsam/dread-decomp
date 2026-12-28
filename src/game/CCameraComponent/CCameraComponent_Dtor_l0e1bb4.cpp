@@ -1,6 +1,6 @@
 // CCameraComponent's unit (tools/tu_map.py unit 2691): the component's destructor. Releases three
 // references, destroys its members in reverse order and runs the base component's destructor.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkKeyedStrIds.h"
 #include "base/global/CRntVector.h"
 #include "game/CCameraComponent.h"

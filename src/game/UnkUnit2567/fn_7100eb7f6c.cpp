@@ -2,6 +2,7 @@
 // out in full): whether an item is drawn, that is, it has an icon, the product of its alpha
 // modifiers' factors is positive (when it has any) and so is its size times its size modifiers'.
 // Only the members read here are laid out; names are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 
 struct UnkMinimapItemModifier {

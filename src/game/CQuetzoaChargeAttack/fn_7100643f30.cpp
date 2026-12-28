@@ -1,7 +1,8 @@
 // CQuetzoaChargeAttack's unit (tools/tu_map.py): aims the charge. After the base step (fn_71003608ac) it
 // keeps the owner's position, and sends the owner's navigation (+0x298) a kind-5 parameter block
 // (game_s2/UnkParams.h) facing the owner's forward axis, or the direction to the target when that lies
-// between 70 degrees below and 20 degrees above the facing side. Names and layouts are placeholders.
+// between 70 degrees below and 20 degrees above the facing side.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 
 #include "base/math/Matrix44.h"

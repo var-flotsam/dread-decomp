@@ -1,6 +1,7 @@
 // Runs the base step, clears the flag at 0x146f8 and the word at 0x1472c, then asks the two objects
 // the owner's object at +0x220 (+0x30 of the component) has registered under g_unk_71726c40d8 and
 // g_unk_71726c40e0 to run their slot 0x80 when they are of the component's class (fn_71002e6474).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/UnkBehaviorTree.h"

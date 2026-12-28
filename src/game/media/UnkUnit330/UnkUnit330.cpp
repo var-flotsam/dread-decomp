@@ -1,8 +1,8 @@
 // (src/game/UnkUnit330/UnkUnit330Flush.cpp holds another function of the unit.)
 // Unit 330 of tools/tu_map.py (0x7100224d44-0x710022554c): a playing media instance (the one
 // src/base/spatial/UnkModelInstanceSet.cpp calls UnkMediaInstance, state at +0x2c) with an array of
-// tracks at +0x60 (count at +0x68), a lock at +0x960 and a player at +0xad8. Names and layouts are
-// placeholders.
+// tracks at +0x60 (count at +0x68), a lock at +0x960 and a player at +0xad8.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkDefaultAllocator.h"
 #include "game/UnkTU324.h"
 #include "game/UnkTU325.h"

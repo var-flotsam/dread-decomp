@@ -1,5 +1,6 @@
 #pragma once
 
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkTeleporterFx_b0233.h"
 
 struct UnkTeleporterSelf_b0233 {

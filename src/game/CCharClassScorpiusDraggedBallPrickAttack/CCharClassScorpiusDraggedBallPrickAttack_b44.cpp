@@ -2,7 +2,8 @@
 // for the attack. The actor's CScorpiusAIComponent (+0x240, cast) reports two values through its
 // vf_0x5e0 (the second, then the first); the target's x (fn_7100d7c990, +0x44) minus the first is
 // negated when first < second. Below the Scorpius tunable's value at +0x28 that limit is
-// returned, else the distance plus 15. Names and layout are placeholders.
+// returned, else the distance plus 15.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "base/reflection/UnkReflCast.h"

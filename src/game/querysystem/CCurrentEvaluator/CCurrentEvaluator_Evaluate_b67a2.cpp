@@ -1,6 +1,7 @@
 // querysystem::CCurrentEvaluator unit (tools/tu_map.py, the name from reflection): scores a candidate 1 when it is
 // the current one (+0x27760) of the actor's AI component (+0x240), which must be a CChozoRobotSoldierAIComponent
-// (fn_710046ea2c); otherwise 0. Names and layouts are placeholders.
+// (fn_710046ea2c); otherwise 0.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "types.h"

@@ -1,6 +1,7 @@
 // CPattern unit (tools/tu_map.py, unit 936): fn_7100612f4c, a copy of fn_7100514880 (CEmmyPatrolAction_Dtor_A3_b68):
 // the destructor of a class without a base destructor call (vtable 0x7101a561a0) holding a string id at +8 and,
-// at +0x10, a base::global::CRntVector of 0x20-byte polymorphic elements (destroyed through vtable slot 1). Names are placeholders.
+// at +0x10, a base::global::CRntVector of 0x20-byte polymorphic elements (destroyed through vtable slot 1).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkDestructors.h"
 #include "base/global/CRntVector.h"
 #include "types.h"

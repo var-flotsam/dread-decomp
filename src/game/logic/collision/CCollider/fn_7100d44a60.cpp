@@ -3,8 +3,8 @@
 // base::global::CRntDictionary<base::global::CStrId,
 // base::global::CWeakPtr<game::logic::collision::CCollider>>,
 // base::global::CRntVector<game::logic::collision::CCollider*> and others: the header ids, then
-// the unit's own statics and registrations (helpers in UnkStaticInitS7.h). Layouts are
-// placeholders.
+// the unit's own statics and registrations (helpers in UnkStaticInitS7.h).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../../../game_s7/UnkStaticInitS7.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflTypeDtors.h"

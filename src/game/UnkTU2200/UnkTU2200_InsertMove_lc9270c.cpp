@@ -1,6 +1,7 @@
 // Unit 2200 (CCutSceneDef neighbourhood): fn_7100c9270c moves a 0x40-byte entry in at an index of an
 // array of them, moving the later entries up one place; appending grows like PushBack, including its
-// hang. Names and layouts are placeholders.
+// hang.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/UnkPooledStrId.h"

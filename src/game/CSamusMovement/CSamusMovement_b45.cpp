@@ -1,5 +1,6 @@
 // CSamusMovement's unit (tools/tu_map.py; the name from reflection): clears a set of the
-// movement's state fields and sets the flag at +0x22f9. Names and layout are placeholders.
+// movement's state fields and sets the flag at +0x22f9.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkVec2_b45a2.h"
 #include "types.h"
 

@@ -3,6 +3,7 @@
 // the entry is destroyed, each later one is moved down a slot (the moved-from slot destroyed, now
 // empty) and the count decremented; the loop is the one of fn_71005dae94. The first is in the
 // querysystem::CEvaluator unit (tools/tu_map.py); the others are the same code in other units.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game_s2/UnkOwnedList.h"
 #include "types.h"
 

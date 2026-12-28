@@ -1,6 +1,7 @@
 // CTriggerComponent unit (tools/tu_map.py, unit 1578): the component's destructor. Removes its records, deletes
 // its owned objects, hands its collision object back to the manager, destroys its members in reverse order and
-// runs the component base's destructor. Names and layouts are placeholders.
+// runs the component base's destructor.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkStrIdTable.h"
 #include "base/global/CRntString.h"
 #include "base/global/CRntVector.h"

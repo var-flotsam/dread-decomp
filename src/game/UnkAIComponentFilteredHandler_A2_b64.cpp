@@ -1,7 +1,8 @@
 // CAutomperAIComponent (fn_71003bed68) and CAutsniperAIComponent (fn_71003db188): the same handler, which
 // passes the call on to the base handler (fn_71006619f8) unless the message's (+0x60) id at +0x20 is the
 // one kept at +0xec8 of the id table built once by fn_7100031894 (the branch hint keeps the original's
-// block order). Names and layouts are placeholders.
+// block order).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkGameManagerIdTable.h"
 #include "types.h"
 

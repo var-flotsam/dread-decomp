@@ -1,6 +1,7 @@
 // Unit 1176 (near CCentralUnitComponent): handles the event named by one id: unless the state machine is in
 // state 6, turns the target's part off, drops the weak handle, asks for state 5 and looks the target up.
-// Returns whether the message was ignored. Names and layouts are placeholders.
+// Returns whether the message was ignored.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/CountedRef.h"
 #include "base/UnkCountedArray.h"
 #include "base/global/CStrId.h"

@@ -1,5 +1,6 @@
 // nn::atk-ish unit 2772: sound-archive loader lookups and wave-table copy, a sample ring-buffer write and the
-// voice wave queue start. Names and layouts are placeholders.
+// voice wave queue start.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <stddef.h>
 
 #include <nn/audio.h>

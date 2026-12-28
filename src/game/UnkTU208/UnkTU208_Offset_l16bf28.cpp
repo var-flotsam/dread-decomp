@@ -1,5 +1,6 @@
 // Unit 208: moves the listed points of a vector array by their own offsets, or by one common offset when the
-// source has no array, and keeps how far each moved. Names and layouts are placeholders.
+// source has no array, and keeps how far each moved.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/CVector.h"
 #include "base/math/CVectorOps.h"
 #include "types.h"

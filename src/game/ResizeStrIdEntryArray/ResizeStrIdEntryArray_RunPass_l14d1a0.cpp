@@ -1,6 +1,7 @@
 // Unit 151 (tools/tu_map.py): runs a full-screen shader pass: binds its program, uploads its uniforms, constants and
 // named values, binds its textures and targets, and draws it. Returns the texture it drew to, or its first input when
-// the pass is off. Names and layouts are placeholders.
+// the pass is off.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "game/UnkTU151.h"

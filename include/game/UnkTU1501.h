@@ -2,7 +2,7 @@
 
 // UnkTU1501: functions and globals of this translation unit that other files use (tools/tu_map.py unit 1501,
 // 0x71009dc3bc-0x71009f16a8). One declaration per function: include this instead of declaring one.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkXformNode.h"
 #include "game/ActionInsertRequest.h"
 #include "types.h"

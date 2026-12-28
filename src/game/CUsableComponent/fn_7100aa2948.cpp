@@ -1,7 +1,7 @@
 // CUsableComponent's unit (tools/tu_map.py): whether the use animations are over: neither the user's
 // animation (on the user's actor) nor the usable's own (on its owner) for the use kind at +0x10 of the
 // record at +0x110 is still playing, and the user is not busy (its +0x260 in state 1 with a target).
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "game/CUsableComponent.h"
 #include "game/UnkAnimationComponent.h"

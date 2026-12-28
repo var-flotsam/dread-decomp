@@ -1,6 +1,7 @@
 // Unit 2566 (minimap manager): refreshes the icons of a marked place: moves them to it, or above the icon of the
 // place it hangs from, gives the icon, its frame and its arrow their pictures, boxes and the colour of the place's
-// kind. Names and layouts are placeholders.
+// kind.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "game/UnkMinimapManagerView.h"
 #include "game/UnkMinimapVec3.h"

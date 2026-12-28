@@ -1,6 +1,7 @@
 // CCameraComponent's unit (tools/tu_map.py): sets the flag at +0x98 of every entry of the list at
 // +0x80. The flag is written as a plain byte, so the list's array and count are read again after each
-// store, as in the original. Names and layouts are placeholders.
+// store, as in the original.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CCameraComponent.h"
 #include "reflected/CCameraComponent.h"
 #include "types.h"

@@ -1,6 +1,7 @@
 // GUI::CButton's constructor (unit 2745 of tools/tu_map.py, the name from reflection): the display
 // object container's (fn_71011d8d24), then four empty string ids, a callback bound to the button
-// (fn_71011c14e0) and the rest cleared. Names and layouts are placeholders.
+// (fn_71011c14e0) and the rest cleared.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/global/CStrId.h"

@@ -1,6 +1,6 @@
 // Unit 365 (navmesh::CNavMeshGenerator): adds to a set the polygons that no portal touches as they are, and
 // for each portal the outline traced from it either way, unless the set has an edge there already.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/global/CRntVector.h"

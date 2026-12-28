@@ -2,8 +2,8 @@
 // the object of game/UnkSlots.h; its bone queries are src/game_s1/fn_71001c1b70.cpp). Up to nine
 // blends (the entries at +0x308) each move one slot (id, kind, mode) of the slot table from the
 // value it had to a target over a duration: fn_71001c3040 starts or restarts one, fn_71001c113c
-// advances them all and applies the blended values. Names and layouts are placeholders inferred
-// from the code.
+// advances them all and applies the blended values.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/color/CColor4F.h"
 #include "base/math/CVector4D.h"
 #include "game/UnkGlobal_710b372a98.h"

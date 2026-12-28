@@ -1,6 +1,6 @@
 // CScourgeTongueSlashAttack unit: handles an animation event: on kind 3 picks the attack's phase from the
 // event's id, on kind 1 plays the slash action that goes with the id (or runs the follow-up step).
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../game_s2/UnkSpitSend.h"
 #include "game/ActionInsertRequest.h"
 #include "game/CAnimationComponent.h"

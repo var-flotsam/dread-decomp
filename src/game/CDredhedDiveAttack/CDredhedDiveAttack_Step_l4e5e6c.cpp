@@ -1,6 +1,7 @@
 // CDredhedDiveAttack's unit: steps the dive's state machine (state at +0x30). The dive state (6) checks
 // that the owner's Dredhed AI is in its dive mode and turns the dive toward the target when the owner
-// does not face it. Names and layouts are placeholders.
+// does not face it.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/Matrix44.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"

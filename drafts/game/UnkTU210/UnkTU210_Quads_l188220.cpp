@@ -1,6 +1,6 @@
 // A unit with no known name (unit 210): writes one camera-facing quad per live particle into the frame's
 // vertex buffer, every quad the emitter's size and colour, its texture turned by the particle's angle.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 
 #include "base/math/CVector.h"

@@ -1,5 +1,5 @@
 // Unit 2563 (CMinimapData hint): copy constructor of a record of two words and a vector of string ids.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/UnkCloneRecords.h"

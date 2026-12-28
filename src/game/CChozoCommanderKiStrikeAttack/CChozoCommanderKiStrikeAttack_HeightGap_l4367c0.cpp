@@ -1,6 +1,7 @@
 // CChozoCommanderKiStrikeAttack's unit: places the grab bone (string id 0x1a7) on track 0xf4061ff25a2163d6
 // of the owner's character class (fn_7101179e68) and returns how far, in height, the placed point is from
-// the commander's height (+0x15d1c/+0x15d24) on the side the owner faces. Names and layouts are placeholders.
+// the commander's height (+0x15d1c/+0x15d24) on the side the owner faces.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "base/math/Matrix44.h"
 #include "base/reflection/CClass.h"

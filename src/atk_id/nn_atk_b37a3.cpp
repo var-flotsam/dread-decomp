@@ -1,8 +1,9 @@
 // nn::atk unit (unit 2772 of tools/tu_map.py): sound archive info lookups by item id. The id's top byte is the
 // item kind and its low 24 bits an index into a table reached through a self-relative offset; each table is a
-// count followed by (type, offset) references whose offsets are relative to the table. Names and layouts are
-// placeholders. The signatures copy the existing declarations (src/atk_id/nn_atk.cpp, nn_atk_b34a3.cpp; the
+// count followed by (type, offset) references whose offsets are relative to the table.
+// The signatures copy the existing declarations (src/atk_id/nn_atk.cpp, nn_atk_b34a3.cpp; the
 // latter pass the id as `const char*`).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 
 struct UnkAtkInfoTable;

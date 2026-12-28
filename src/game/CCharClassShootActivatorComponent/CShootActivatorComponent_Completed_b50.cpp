@@ -2,7 +2,8 @@
 // activation (+0x44 of the actor's +0x30 entity), calls the scenario script's
 // "OnShootActivationCompleted" with the entity's name (+0x10, "" when unset) and the flag, then
 // notifies one of two deferred listener sets (g_unk_717272c9c0, the second at +0x80 when the flag is
-// clear) with this component. Names and layouts are placeholders.
+// clear) with this component.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkCloneHelpers.h"
 #include "game/CCharClassShootActivatorComponent.h"
 #include "game/UnkTU0.h"

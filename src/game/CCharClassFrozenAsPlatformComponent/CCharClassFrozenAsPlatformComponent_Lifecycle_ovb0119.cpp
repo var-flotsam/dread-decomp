@@ -1,7 +1,7 @@
 // CCharClassFrozenAsPlatformComponent's unit (tools/tu_map.py unit 1261): fn_71007fc9d4, after the
 // base step (fn_71011ace94), appends the id table's string id at +0xec8 (the table fn_7100031894
-// builds) to the string-id list at +0xd8, and returns the base step's result. Names and layouts are
-// placeholders.
+// builds) to the string-id list at +0xd8, and returns the base step's result.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/UnkCloneRecords.h"

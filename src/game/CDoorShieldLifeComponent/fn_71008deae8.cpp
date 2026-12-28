@@ -1,6 +1,6 @@
 // CDoorShieldLifeComponent unit (tools/tu_map.py): whether a hit counts against the shield: the hit's damage flags
 // (+0xb4 of the third argument) share a bit with the shield's mask (+0x240) and include one of the bits 0x7000.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 
 struct UnkDoorShieldLife_l8deae8 {

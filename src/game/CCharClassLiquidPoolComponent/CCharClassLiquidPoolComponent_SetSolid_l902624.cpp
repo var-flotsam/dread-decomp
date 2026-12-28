@@ -1,5 +1,6 @@
 // CCharClassLiquidPoolComponent's unit: turns the pool solid or back to liquid, moving the owner and the
-// collider, switching the model's resources and tagging the navigation item. Names and layouts are placeholders.
+// collider, switching the model's resources and tagging the navigation item.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/Matrix44.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CStrId.h"

@@ -1,6 +1,6 @@
 // Unit 2666 (Lua bindings): looks up the object named by argument "s" and returns a table ("t") mapping
-// each of its entries' names to the name of the entry's character class ("" when it has none). Names and
-// layouts are placeholders.
+// each of its entries' names to the name of the entry's character class ("" when it has none).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <string.h>
 
 #include "base/global/CStrId.h"

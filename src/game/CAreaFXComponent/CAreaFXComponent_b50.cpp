@@ -1,7 +1,8 @@
 // CAreaFXComponent unit (tools/tu_map.py unit 1263). fn_71007fe39c: after the base step
 // (fn_71007f900c) succeeds, caches the object at +0x10 at +0x3f8 when it is a
 // CCharClassFrozenAsPlatformComponent, and resets the state after it (+0x400, the id at +0x408 to
-// the empty id, -1 at +0x410, +0x414, +0x3f4). Names and layouts are placeholders.
+// the empty id, -1 at +0x410, +0x414, +0x3f4).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"

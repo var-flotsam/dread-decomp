@@ -1,5 +1,6 @@
 // behaviortree::CTunableBoolCondition: builds the text describing the condition, either "true"/"false"
-// or "<first>:<second>?" from two string ids. Names and layouts are placeholders.
+// or "<first>:<second>?" from two string ids.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"
 #include "types.h"

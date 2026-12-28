@@ -2,7 +2,7 @@
 // vtable g_unk_7101aa50e0) playing an action's animation. Holds its default constructor (fn_7100c95da8),
 // two copies of its copy constructor (fn_7100c97ae4, fn_7100c97bb4) and the setter of its time
 // (fn_7100c967c8), which snaps to the end, wraps past it and converts to frames (fn_7100b8aff0).
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/timeline/TLayers.h"
 #include "game/CActionInstance.h"
 #include "game/UnkTU1728.h"

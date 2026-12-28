@@ -1,5 +1,6 @@
 // Destructor body: destroys the member at +0xc0, drops two ref-counted pointers and releases
 // twelve string ids, then runs the base destructor.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CChozoCommanderKiGrabAttack.h"
 #include "game/CSmartObjectComponent.h"
 #include "game/UnkComponent.h"

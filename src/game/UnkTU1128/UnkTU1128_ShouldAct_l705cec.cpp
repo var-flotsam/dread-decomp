@@ -1,6 +1,7 @@
 // Unit 1128 (tools/tu_map.py): an answer for a path walker by its actor's movement. In state 1: whether the walker's goal is
 // within `range`, or a random share of what is left of the path segment. In state 4: from fn_71007080dc, or none, and
-// a flag set when the movement's record holds the last node's cell. Names and layouts are placeholders.
+// a flag set when the movement's record holds the last node's cell.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 
 #include "base/math/CVector.h"

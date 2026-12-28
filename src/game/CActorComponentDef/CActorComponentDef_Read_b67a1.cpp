@@ -1,6 +1,7 @@
 // CActorComponentDef's unit (tools/tu_map.py unit 343): reads two words from a file and keeps them at
 // +0x18 and +0x1c unless they are -1 and -2, then reads the rest through the object's vf_0x38
-// (fn_7100253af0). Names and layouts are placeholders.
+// (fn_7100253af0).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntFile.h"
 #include "types.h"
 

@@ -1,6 +1,7 @@
 // In the CPoisonFlyDiveAttack unit: creates the lazily built manager (g_unk_71726af468, 0x2610
 // bytes, as fn_71003f8210 does) when there is none yet, then hands its member at +0x80 to
-// fn_710063c670 and returns what that returns. Names and layouts are placeholders.
+// fn_710063c670 and returns what that returns.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "game/UnkManager_71726af468.h"
 #include "game/UnkTU958.h"

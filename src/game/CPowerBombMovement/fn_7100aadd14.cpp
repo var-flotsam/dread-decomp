@@ -1,6 +1,6 @@
 // CPowerBombMovement unit (tools/tu_map.py): the reset. The bomb movement's base reset runs, then the
 // flag at +0x4ec is cleared, +0x4e8 set to 0.1, and the counter and the five vectors from +0x4f4 zeroed.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CBombMovement.h"
 #include "types.h"
 

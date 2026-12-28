@@ -1,7 +1,7 @@
 // CEnemyMovement unit: a step of the movement: settles a pending virtual call and the state's own step, then,
 // while active and falling is allowed, plays the owner's tweak-fall animation request (the
 // CCharClassTweakFallActionTrack fills it) unless a gravity-ignoring or flying track plays.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../game_s2/UnkSpitSend.h"
 #include "game/UnkGameManagerIdTable.h"
 #include "base/reflection/UnkClassGetters.h"

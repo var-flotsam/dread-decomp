@@ -1,6 +1,7 @@
 // Steps in the CActor unit (unit 341 of tools/tu_map.py): call one virtual on each enabled part
 // (its flag at +0x20) of the actor's part map at +0xa0 (as src/game/CActor/fn_710023259c.cpp walks
-// it). Names and layouts are placeholders.
+// it).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 
 class UnkActorPart_7100233970 {

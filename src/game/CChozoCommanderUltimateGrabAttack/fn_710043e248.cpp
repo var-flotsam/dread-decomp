@@ -1,6 +1,7 @@
 // CChozoCommanderUltimateGrabAttack (unit 658): sets up the attack's state machine. Registers its
 // twelve states (each once, by id), binds their callbacks to the attack, then requests state 1 and
-// enters it unless the machine is locked. Names and layouts are placeholders.
+// enters it unless the machine is locked.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CChozoCommanderUltimateGrabAttack.h"
 #include "base/UnkCountedArray.h"
 #include "types.h"

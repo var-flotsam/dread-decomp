@@ -1,6 +1,7 @@
 // CInventoryComponent unit (tools/tu_map.py unit 2710): clears the item amounts, sets every float
 // property of a blackboard section as an item amount, and refills the missiles when the stored
-// maximum is 15. Names and layouts are placeholders.
+// maximum is 15.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "base/reflection/UnkReflCast.h"
@@ -115,7 +116,7 @@ void fn_710114433c(void* self, void* section_data) {
         if (it.Key().data == &g_string_pool->empty)
             continue;
         UnkStrIdHandle id(it.Key());
-        fn_7101142a28(inventory, reinterpret_cast<const CGameBBPropID&>(id), false, false, true, *amount, 0.0f);
+        fn_7101142a28(inventory, reinterpret_cast<const CGameBBPropID&>(id), *amount, false, false, true, 0.0f);
     }
 
     if (fn_7100dffc58(g_unk_7101d47310) == 3) {
@@ -124,8 +125,8 @@ void fn_710114433c(void* self, void* section_data) {
         GetF32_l14433c(blackboard, *reinterpret_cast<const CStrId*>(&GameManagerIdTable().pad_0x0[0x1bd8]),
                        Qid_l14433c(g_unk_717275a218), &max);
         if (max == 15.0f) {
-            fn_7101142a28(inventory, Qid_l14433c(g_unk_717275a218), false, true, true, 30.0f, 0.0f);
-            fn_7101142a28(inventory, Qid_l14433c(g_unk_717275a1d8), false, true, true, 30.0f, 0.0f);
+            fn_7101142a28(inventory, Qid_l14433c(g_unk_717275a218), 30.0f, false, true, true, 0.0f);
+            fn_7101142a28(inventory, Qid_l14433c(g_unk_717275a1d8), 30.0f, false, true, true, 0.0f);
         }
     }
 }

@@ -8,8 +8,8 @@
 // 4-byte-aligned ref-counted pointers, each entry's actor at +0x10) is told the aim camera is off
 // (fn_7100540810), three members are cleared, the render manager's colour g_unk_710164a910 is set
 // (fn_710021a0b4), the player's aim object (+0x2b0) gets the neutral colours (fn_71003440dc) and the
-// lazily created central-unit registry g_unk_71726bee10 is told (fn_7100ddbb7c). Names and layouts
-// are placeholders.
+// lazily created central-unit registry g_unk_71726bee10 is told (fn_7100ddbb7c).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/CountedRef.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CFilePathStrId.h"

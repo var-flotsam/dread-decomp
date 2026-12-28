@@ -1,6 +1,7 @@
 // CAbilityOpticCamouflage (unit 432): whether the cloak can be used now: not during an animation that ignores
 // it, a grab, a near EMMY, a blocked game state, a charged hyper beam, an active lava pool or the autofocus aim
-// camera. Names and layouts are placeholders.
+// camera.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkAtExit.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"

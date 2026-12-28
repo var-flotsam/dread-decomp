@@ -1,6 +1,7 @@
 // Unit 25 of tools/tu_map.py: moves a string id and file-path id pair in at an index of an array of them
 // (base::global::CRntVector's layout), moving the later pairs up one place; appending grows like PushBack,
-// including its hang. Names and layouts are placeholders.
+// including its hang.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CStrId.h"
 #include "game/UnkTU25.h"

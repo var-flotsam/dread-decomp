@@ -1,6 +1,7 @@
 // Unit 252 of tools/tu_map.py (0x71001bdeac-0x71001c071c): writing a slot's vertex data (12 bytes
 // per vertex) and its 16-byte records after it into the slot's buffer (one of five, 0x18 bytes
-// apart from +0x148), when both fit (fn_71001622e0 is its size). Names and layouts are placeholders.
+// apart from +0x148), when both fit (fn_71001622e0 is its size).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "engine/UnkGfxBufferHolder252.h"
 #include "engine/UnkGfxData252.h"
 #include "engine/UnkGfxSlot252.h"

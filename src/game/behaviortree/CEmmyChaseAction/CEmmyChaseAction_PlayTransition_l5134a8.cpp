@@ -1,6 +1,7 @@
 // behaviortree::CEmmyChaseAction's unit (tools/tu_map.py unit 801): when the owner's animation is in a
 // CCharClassAllowChaseTransitionTrack, plays the action that track asks for and, once it is sent, clears the
-// id property g_unk_71726debd8 of the blackboard's section. Names and layouts are placeholders.
+// id property g_unk_71726debd8 of the blackboard's section.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../../game_s2/UnkSpitSend.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/ReflectedAttributes.h"

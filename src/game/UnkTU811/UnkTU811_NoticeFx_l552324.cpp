@@ -1,7 +1,7 @@
 // UnkTU811 (CEmmyAIComponent's unit): shows where the E.M.M.I. noticed its target. While it hunts, spawns the
 // effect at the place and tints the target's materials; otherwise spawns the noise effect when the place or the
-// time is far enough from the last one. Then plays the sound and remembers the place and the time. Names and
-// layouts are placeholders.
+// time is far enough from the last one. Then plays the sound and remembers the place and the time.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/color/CColor4F.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CRntVector.h"

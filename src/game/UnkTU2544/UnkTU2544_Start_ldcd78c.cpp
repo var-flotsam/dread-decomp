@@ -1,6 +1,6 @@
 // UnkTU2544 (boss rush survival configuration): starts the current stage. Resets the sound, the screen effects
 // and the player's value for the stage, then sets up what stages 3 and 12 need, and wakes the HUD.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "base/math/CVector.h"

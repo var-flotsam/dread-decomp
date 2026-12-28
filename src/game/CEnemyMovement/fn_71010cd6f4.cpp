@@ -1,6 +1,6 @@
 // CEnemyMovement unit: the navigation hit of the segment the owner's second actor stands on in the
 // owner's path (its stored position), falling back to the base movement's hit.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "base/math/CVector.h"
 #include "game/UnkNavMeshHit.h"

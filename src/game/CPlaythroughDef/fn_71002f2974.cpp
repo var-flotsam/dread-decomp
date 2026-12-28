@@ -1,5 +1,6 @@
 // The destructor of a string list with an embedded block pool (base/UnkNodeOwner.h): nodes linked at
 // 0x68, freed with their text.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkNodeOwner.h"
 #include "game/CPlaythroughDef.h"
 

@@ -1,6 +1,7 @@
 // Unit 2553 (CGameManager::CTunableGameManager): after fn_7100dfee18, checks every listed component's actor
 // (fn_7100232c68 for those fn_7100833f4c has nothing for), preloads the missile explosion effects into the
-// model manager and sets a flag of the sound player. Names and layouts are placeholders.
+// model manager and sets a flag of the sound player.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CFilePathStrId.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
@@ -68,9 +69,9 @@ void fn_7100dfef0c(UnkGameManager* self) {
     CFilePathStrId superMissile("actors/weapons/supermissile/fx/explosion.bcptl", true);
     CFilePathStrId iceMissile("actors/weapons/icemissile/fx/explosion.bcptl", true);
     CFilePathStrId lockOn("actors/weapons/lockonmissile/fx/lockon_explosion.bcptl", true);
-    fn_71011aa898(ModelManager(), reinterpret_cast<u64*>(&missile));
-    fn_71011aa898(ModelManager(), reinterpret_cast<u64*>(&superMissile));
-    fn_71011aa898(ModelManager(), reinterpret_cast<u64*>(&iceMissile));
-    fn_71011aa898(ModelManager(), reinterpret_cast<u64*>(&lockOn));
+    fn_71011aa898(ModelManager(), &missile);
+    fn_71011aa898(ModelManager(), &superMissile);
+    fn_71011aa898(ModelManager(), &iceMissile);
+    fn_71011aa898(ModelManager(), &lockOn);
     static_cast<UnkSoundPlayer_ldfef0c*>(g_unk_71726af0b0)->field_0x1270 = true;
 }

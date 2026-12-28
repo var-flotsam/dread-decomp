@@ -1,6 +1,7 @@
 // CModelInstanceComponent's unit (tools/tu_map.py unit 1425): the reflected setter of the model instance's
 // scale (+0x58). A scale within 0.001 of the current one changes nothing; any other is stored and the
-// instance updated (fn_710093704c). Names and layouts are placeholders.
+// instance updated (fn_710093704c).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/CVector.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "base/reflection/UnkReflValue.h"

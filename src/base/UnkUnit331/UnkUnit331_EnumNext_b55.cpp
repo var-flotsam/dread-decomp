@@ -1,4 +1,5 @@
 // Unit 331 (tools/tu_map.py): two small enum conversions, value + 1 for 0..N and 0 beyond.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 
 s32 ConvertToMovieDecoderType(u32 value) {

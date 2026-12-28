@@ -1,6 +1,7 @@
 // A constructor in the ICharClassFXSetActiveEvent unit (copy of fn_7100a377a4): the base constructor
 // fn_7100067ea4, the vtable, an empty string id at +0x10, then the flag at +0x18 set (+0x19 and +0x1a
-// cleared). Names and layouts are placeholders.
+// cleared).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/global/CStrId.h"

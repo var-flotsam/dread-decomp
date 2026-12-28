@@ -1,8 +1,8 @@
 // Unit 2523 (tools/tu_map.py hint 'CEntity'; no reliable name): a collection of the unit's matched functions,
 // grouped in one file. Singly linked list insertion at an index (two copies), a script command that plays a
 // cue, the release of a holder of callback sets, the entity's step, string-id keyed maps (swap-remove, copy
-// assignment), the iterator values of arrays of callback sets (move assignment, equality) and a message send. Names and layouts are
-// placeholders.
+// assignment), the iterator values of arrays of callback sets (move assignment, equality) and a message send.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "../../game_s2/UnkSpitSend.h"

@@ -1,6 +1,7 @@
 // CRinkaAIComponent's unit (tools/tu_map.py unit 980): the damage handler. The base handler's answer wins;
 // a hit with any of the ignored flags gets 0; otherwise 2 unless the owner is frozen and not thawing and
-// the hit carries one of the 0x40800 flags. Names and layouts are placeholders.
+// the hit carries one of the 0x40800 flags.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CFrozenComponent.h"
 #include "game/UnkTU2702.h"
 #include "types.h"

@@ -1,5 +1,5 @@
 // Unit msapi::material::SAlpha: shifts the pointer members of a block by the distance between two bases.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 
 struct UnkSAlphaPointers {

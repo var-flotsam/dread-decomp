@@ -1,6 +1,7 @@
 // CAbilityGhostAura unit: orders two targets by their planar distance to the context's point (-1, 0 or 1);
 // on a tie, when the context has a direction and both targets are flagged (bit 4 at 0x2c), by who faces it
-// more. Names and layouts are placeholders.
+// more.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/CVector.h"
 #include "types.h"
 

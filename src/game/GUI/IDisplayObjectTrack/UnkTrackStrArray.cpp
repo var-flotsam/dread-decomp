@@ -1,6 +1,7 @@
 // The reflected Begin and End of an engine array of 0x38-byte string records
 // (base/UnkCollectionIter.h), as fn_7100ad2728 and fn_71000e0e8c (src/game_aca57c/fn_7100ad2728.cpp,
 // src/game_s1/fn_71000d5888.cpp) for this unit's element type.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkCollectionIter.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CRntString.h"

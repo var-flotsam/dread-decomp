@@ -1,6 +1,7 @@
 // Unit 356: builds the path from a finished search of the navigation mesh. The chain of search nodes becomes a list
 // of portals, the list is pulled taut, and the portals the path turns at become its points, together with the ids of
-// the cells it touches. Names and layouts are placeholders.
+// the cells it touches.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/UnkNoArg.h"

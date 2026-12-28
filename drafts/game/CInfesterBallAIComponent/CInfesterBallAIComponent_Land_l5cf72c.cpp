@@ -1,5 +1,6 @@
 // CInfesterBallAIComponent's unit: finishes a pending turn, then on landing stops the mover and sets the
-// ball's velocity and facing from the surface it rests on. Names and layouts are placeholders.
+// ball's velocity and facing from the surface it rests on.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/IsNear.h"
 #include "base/math/Matrix44.h"
 #include "base/math/UnkZeroVector3.h"

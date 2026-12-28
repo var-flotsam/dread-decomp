@@ -1,6 +1,6 @@
 // UnkTU811 (CEmmyAIComponent's unit): follows the navigation mesh from a side of a cell, adding up the sides'
-// lengths, until the free width on both hands is graded or its grades differ. Names and layouts are
-// placeholders.
+// lengths, until the free width on both hands is graded or its grades differ.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "base/math/CVector.h"
 #include "base/math/UnkSegment2D.h"

@@ -1,6 +1,6 @@
 // CScorpiusAIComponent's unit: leaves a stage of the boss (the reverse of fn_71006935a4). Tells the target's
 // state machine, sets the audio masks and the music back and takes the owner's collision off the player's list.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../game_s2/UnkSpitSend.h"
 #include "base/UnkCountedArray.h"
 #include "game/CAudioComponent.h"

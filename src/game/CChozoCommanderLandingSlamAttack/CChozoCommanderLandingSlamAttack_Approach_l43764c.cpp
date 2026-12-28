@@ -1,6 +1,7 @@
 // CChozoCommanderLandingSlamAttack's unit: sends the owner's navigation object a go-to-point request above the
 // target actor, its x kept inside the commander's arena and its y at least 100 over the floor, with
-// fn_71004385c4 as the callback. Names and layouts are placeholders.
+// fn_71004385c4 as the callback.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/CAnimationComponent.h"

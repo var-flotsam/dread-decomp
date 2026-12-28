@@ -1,7 +1,7 @@
 // navmesh::CDynamicSmartLinkGroup's unit (tools/tu_map.py unit 351): loads the group. Takes its path,
 // reads its reflected object from the file (with this unit's parser callbacks), then resolves each link
-// whose path ends in ".bmslink" in the resource registry. Whether the file parsed. Names and layouts
-// are placeholders.
+// whose path ends in ".bmslink" in the resource registry. Whether the file parsed.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkAssetResRef.h"
 #include "base/core/CAsset.h"
 #include "base/UnkFileReader.h"

@@ -1,6 +1,6 @@
 // GUI::CDisplayObject's unit (tools/tu_map.py, unit 2747): sets the reflected field a property bag's record is
 // named after (a bool, float, int or string id) from the record's value; true when the field took it.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntFile.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/ReflectedAttributes.h"

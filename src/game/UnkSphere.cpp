@@ -1,6 +1,7 @@
 // A positioned sphere (include/game/UnkSphere.h), translation unit 308 of data/tu_map.csv. The
 // unit's overlap test fn_7100216c2c is the frozen Phase 3 sample src/flag_id/fn_7100216c2c.cpp,
 // which keeps its own view of the layout.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 
 #include "game/UnkSphere.h"

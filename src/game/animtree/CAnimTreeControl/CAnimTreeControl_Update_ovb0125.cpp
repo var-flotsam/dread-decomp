@@ -2,7 +2,8 @@
 // (+0x44) the time (+0x3c) advances up to the duration (+0x40) and the weight (time over duration, reversed
 // with +0x38; 1 for a duration within 0.001 of zero) goes to the object vf_0x90 returns; then, while the
 // target's +0x8 is positive, vf_0x80 runs when there is no delay (+0x48), else vf_0x88 with the delay
-// counted down, and the tree is marked dirty. Names and layouts are placeholders.
+// counted down, and the tree is marked dirty.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 
 struct UnkAnimTreeWeight_ovb0125 {

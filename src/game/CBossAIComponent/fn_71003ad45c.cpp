@@ -1,6 +1,7 @@
 // Unless the object at +0x14908 has its flag at +0x50c set, and when the value at +0x1140 is
 // positive and the flag at +0x50e is set, stores the value at +0x14804 (-1 when fn_71003ad4dc
 // accepts it).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CBossAIComponent.h"
 #include "types.h"
 

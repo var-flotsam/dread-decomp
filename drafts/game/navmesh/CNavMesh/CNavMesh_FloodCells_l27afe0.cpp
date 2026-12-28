@@ -1,6 +1,6 @@
 // navmesh::CNavMesh (tools/tu_map.py unit 355): from one cell, visits every cell reachable through
 // linked sides that is in an allowed list and passes the flags, recording each one once.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <algorithm>
 #include "game/UnkNavMeshCell.h"
 #include "game/UnkTU367.h"

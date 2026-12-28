@@ -1,6 +1,7 @@
 // Unit 1441 of tools/tu_map.py (no name hint): fn_7100969da8 updates the target's mode (+0x6c) and
 // distance (+0x74) from the movement at +0x38 and the settings at +0x40, while the movement is active
-// (+0x19f8) and not refused by its vtable slots 0x170 and 0x378. Names and layouts are placeholders.
+// (+0x19f8) and not refused by its vtable slots 0x170 and 0x378.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CAnimationComponent.h"
 #include "game/CMovementComponent.h"
 #include "types.h"

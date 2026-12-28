@@ -1,6 +1,6 @@
 // Unit 2566 (minimap manager): draws the map's magnet surfaces that reach into the view: the fixed ones, or hides
 // the icon of one out of sight, then the moving ones with their paths, in the colours for whether they move now.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../game_aca57c/UnkBufferString.h"
 #include "base/UnkFreedVectorPair.h"
 #include "base/global/CRntString.h"

@@ -4,6 +4,7 @@
 // CCharClassBossAIComponent). The concrete components derive from it and add their own members
 // from +0x528. Only the members the sources share are spelled out; the name and the layout are
 // placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 
 #include "types.h"
 

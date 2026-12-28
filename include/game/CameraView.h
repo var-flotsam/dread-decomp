@@ -10,6 +10,7 @@
 // fn_71010ee0f8 copies `dest_view` into `view`; fn_71010ed5d4 sets the position, direction, field of view,
 // roll and target distance of the two. The names of the last four are inferred from what the parameters'
 // own functions do with them: fn_71001b7eb4 makes the camera's axes, fn_71001b7bb8 sets the parameters up.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/CVector.h"
 #include "types.h"
 

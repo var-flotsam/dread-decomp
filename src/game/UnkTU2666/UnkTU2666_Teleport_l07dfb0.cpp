@@ -1,6 +1,7 @@
 // Unit 2666 (lua_bind): places the entity a name finds at a landmark plus an offset (optionally
 // snapped by its movement), turns it as the landmark is turned and tells its movement the direction;
-// optionally passes a value and the camera flag on. Names and layouts are placeholders.
+// optionally passes a value and the camera flag on.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "base/math/Vector3.h"
 #include "game/CCameraComponent.h"

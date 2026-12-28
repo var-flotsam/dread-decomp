@@ -1,6 +1,7 @@
 // CPureFollowCameraCtrl unit: after the base step (fn_7100764388), stores fn_71010ee560's value at
 // +0x94 and, when there is a player (fn_7100dec788 of the game manager), copies its position
-// (fn_7100d7c9f4) to +0x244. Names and layouts are placeholders.
+// (fn_7100d7c9f4) to +0x244.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CCameraBoundaryCtrl.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTU2523.h"

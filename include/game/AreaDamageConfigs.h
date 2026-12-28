@@ -4,6 +4,7 @@
 // and CLavaPoolConfig (CLavaPoolComponent's oConfig). Neither has a virtual table. The members' names, types and offsets
 // are those their reflection registers (fn_7100a4a5c4 and fn_71008fb2b4 in src/reflection/registration_01.cpp), the
 // sizes their descriptors' (src/reflection/class_descriptors_00.cpp).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 
 struct CDamageTriggerConfig {

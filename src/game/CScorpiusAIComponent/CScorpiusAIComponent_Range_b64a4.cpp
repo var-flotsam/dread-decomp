@@ -1,6 +1,7 @@
 // CScorpiusAIComponent unit (tools/tu_map.py, the name from reflection): asks the virtual at slot
 // 0x5e0 for two heights, makes them relative to the target's translation x (fn_7100d7c990 of the
-// owner at +0x30) and lowers *a and *b to them. Names are placeholders.
+// owner at +0x30) and lowers *a and *b to them.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkActor.h"
 #include "types.h"
 

@@ -1,6 +1,6 @@
 // CTimelineComponent's unit (1542): for every table entry whose object's name contains the given name,
-// collects that name id, then hands each collected id's key to fn_7100a2b7b8. Names and layouts are
-// placeholders.
+// collects that name id, then hands each collected id's key to fn_7100a2b7b8.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/global/CRntString.h"

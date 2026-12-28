@@ -1,5 +1,6 @@
 // sound::CSoundManager unit: for the entry stored under a preset's key, passes each live sound
-// handle's sound to fn_7100105a80 with the two given floats. Names and layouts are placeholders.
+// handle's sound to fn_7100105a80 with the two given floats.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/snd/UnkSound.h"
 #include "game/sound/CSoundManager.h"
 #include "types.h"

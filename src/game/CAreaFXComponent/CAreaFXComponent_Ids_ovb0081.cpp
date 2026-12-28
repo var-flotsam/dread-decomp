@@ -1,6 +1,7 @@
 // CAreaFXComponent unit (tools/tu_map.py unit 1263): fn_7100802418 resets two string ids to the empty
 // id and, when the definition at +0x3f8 has both or neither of its ids (+0x90, +0x98) set, copies them
-// out; whether it did. Names and layouts are placeholders.
+// out; whether it did.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "types.h"
 

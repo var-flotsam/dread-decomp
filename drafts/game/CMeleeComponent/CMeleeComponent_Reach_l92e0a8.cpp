@@ -1,5 +1,6 @@
 // CMeleeComponent unit: whether the owner reaches a target with a melee hit: either of two points in reach
-// with a clear line to it, or the target moving towards the owner's front. Names and layouts are placeholders.
+// with a clear line to it, or the target moving towards the owner's front.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/CVector.h"
 #include "base/math/Vector3.h"
 #include "game/CMeleeComponent.h"

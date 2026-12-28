@@ -1,6 +1,7 @@
 #pragma once
 
-// UnkBoundValueString: one definition for the 4 sources that each wrote it out. Name and layout are placeholders.
+// UnkBoundValueString: one definition for the 4 sources that each wrote it out.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 #include "base/UnkAssignedString.h"
 #include "base/ErasedValueVector.h"

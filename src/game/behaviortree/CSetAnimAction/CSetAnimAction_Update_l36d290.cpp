@@ -1,7 +1,8 @@
 // behaviortree::CSetAnimAction's unit (tools/tu_map.py, unit 450): the node's update. Without its flag at +0x60
 // it fails (6); otherwise it builds the animation name (the id at +0x30, overridden by the blackboard value the
 // id at +0x38 names, with the number at +0x4c appended when set) and, when the owner's animation component plays
-// another one and refuses to switch, returns 2. Names and layouts are placeholders.
+// another one and refuses to switch, returns 2.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../../game_aca57c/UnkBufferString.h"
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"

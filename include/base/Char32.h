@@ -4,6 +4,7 @@
 // 32 bits on the Switch and on Linux. On Windows wchar_t is 16 bits, so these helpers do the same work
 // there on the char32_t text itself. Where wchar_t is 32 bits they are the original calls, inlined, so
 // the matching build is unchanged.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 
 #include <wchar.h>
 

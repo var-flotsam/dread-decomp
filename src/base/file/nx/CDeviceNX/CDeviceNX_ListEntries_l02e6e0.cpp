@@ -1,6 +1,6 @@
 // CDeviceNX's unit (tools/tu_map.py unit 38): deleting a directory and listing one. The two share a file as they do a
 // unit: the first reads the list's head only once because the compiler sees that the second keeps no pointer to it.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 #include <string.h>
 

@@ -1,6 +1,7 @@
 // CAIGrapplePointComponent's unit (tools/tu_map.py): whether the owner's (+0x30) collision container
 // (+0x2a0) has an enabled object (flag +0x6a) named by the definition's (+0x90) id at +0x78 whose
-// flags (virtual slot 0x58) have bit 7 set. Names are placeholders.
+// flags (virtual slot 0x58) have bit 7 set.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "game/UnkCollisionRecord.h"
 #include "types.h"

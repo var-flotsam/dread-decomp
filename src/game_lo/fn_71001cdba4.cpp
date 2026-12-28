@@ -1,6 +1,7 @@
 // Prepares an entry (a count-prefixed list of up to 16 pairs of 32-bit values and one 64-bit
 // value) and appends a copy of it to the array at +0x317a9e0, growing the array as
 // CRntVector::EmplaceBack does but with copy construction; fn_71001cdd18 drops the last one.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "game/UnkTU177.h"
 #include "game/UnkTU179.h"

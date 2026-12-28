@@ -2,7 +2,8 @@
 // (the shape of fn_71003b3028, src/game/behaviortree/CAutclastComputeAttackPositionAction/
 // fn_71003b3028.cpp): the base node's constructor (fn_7100393e68), the vtable, three string ids at
 // +0x30, +0x38 and +0x40 made the empty string (creating the pool first when there is none), and two
-// cleared fields. Names and layouts are placeholders.
+// cleared fields.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "game/UnkBehaviorTree.h"
 #include "types.h"

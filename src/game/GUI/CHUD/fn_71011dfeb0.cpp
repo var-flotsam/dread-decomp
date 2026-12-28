@@ -1,8 +1,8 @@
 // Initialises a GUI panel: after the base part (fn_71011d9b3c) it keeps handles to 18 child
 // objects found by name hash, then four children of known classes (GUI::CDisplayObjectContainer,
 // GUI::CLabel, names from reflection), sets up the time label and the alarm sound. The names in
-// comments are strings whose CRC-64 is the hash; the others aren't in the binary. Layouts are
-// placeholders.
+// comments are strings whose CRC-64 is the hash; the others aren't in the binary.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/UnkDestructors.h"

@@ -1,6 +1,7 @@
 // CChozoCommanderAIComponent: starts stage 2 or stage 3 of the fight when its event arrives. Each stage plays
 // its cutscene (or shows the cutscene's title when it cannot) and asks the music manager for its track; stage 3
-// first listens to the AI manager. Names and layouts are placeholders.
+// first listens to the AI manager.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/CountedRef.h"
 #include "base/UnkCopyVec_b56.h"
 #include "base/UnkDestructors.h"

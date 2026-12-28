@@ -1,6 +1,7 @@
 // CRailCameraCtrl unit (tools/tu_map.py, unit 1497): the rail camera controller's constructor. It runs the shared
 // camera-controller base constructor (fn_7100763ed4), sets the vtable (g_unk_7101a89a80), clears its own
-// fields (-1 at +0x2a8) and sets three base fields. Names and layouts are placeholders.
+// fields (-1 at +0x2a8) and sets three base fields.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CCameraBoundaryCtrl.h"
 #include "game/CRailCameraCtrl.h"
 #include "types.h"

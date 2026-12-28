@@ -1,6 +1,7 @@
 // Sets or clears slot `index` (0-15) of group `group` in a global table. Setting stores the
 // pointer and marks the slot; clearing a set slot nulls it and reports the change through a
 // global callback with the group's id.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkGraphicsState.h"
 #include "game/UnkTU172.h"
 #include "game/UnkTU182.h"

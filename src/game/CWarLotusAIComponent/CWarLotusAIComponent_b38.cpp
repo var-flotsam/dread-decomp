@@ -2,7 +2,7 @@
 // off); the event handler (unless the event's flag says otherwise) and the second step restart it
 // from one of the stored values with factor 1 or -1. Each writes the factor into the property bag
 // of the actor's character class (+0x80 of it) under "BumpToRelaxToImpactFactor".
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "game/UnkActor.h"
 #include "game/UnkAnimationComponent.h"

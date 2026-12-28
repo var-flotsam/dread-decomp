@@ -1,6 +1,7 @@
 // CCharClassEventScenarioComponent's unit (1251): appends an empty list of string ids to a vector of
 // them and returns it; growing moves each list over (its ids copied, the old list emptied with
-// fn_71007e572c). Names and layouts are placeholders.
+// fn_71007e572c).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/global/CRntVector.h"

@@ -1,6 +1,6 @@
 // CBatalloonAIComponent's unit (tools/tu_map.py unit 583): while animation kind 11 plays, fades a value to 0
 // when the Batalloon's shape overlaps the collision tree (else to 1), and writes it to the animation's bag.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/Matrix44.h"
 #include "game/CAnimationComponent.h"
 #include "game/PropertyBag.h"

@@ -1,4 +1,5 @@
-// CSubAreaManager::CTunableSubAreaManager unit (tools/tu_map.py unit 2577): fn_7100ee5bc4: keeps the position the follow actor is moved to: when the actor is far from the anchor it is placed at the stored position (fn_710117b348 tests the character class). Names and layouts are placeholders.
+// CSubAreaManager::CTunableSubAreaManager unit (tools/tu_map.py unit 2577): fn_7100ee5bc4: keeps the position the follow actor is moved to: when the actor is far from the anchor it is placed at the stored position (fn_710117b348 tests the character class).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/reflection/UnkClassGetters.h"
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkXformNode.h"

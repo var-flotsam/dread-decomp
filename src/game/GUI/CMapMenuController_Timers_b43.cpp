@@ -5,7 +5,7 @@
 // set to 0.3; when that one runs out the controller moves to its mode (fn_7100b3e5ac). Then the two
 // transitions (+0x7d0, +0x6f8) advance; when both are done the mode is entered (fn_7100b3feb8),
 // otherwise the game manager's map view (+0x2228) gets the zoom (+0x7c8) and the value at +0x8a0.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/GUI/CAmiiboComposition.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTU1689.h"

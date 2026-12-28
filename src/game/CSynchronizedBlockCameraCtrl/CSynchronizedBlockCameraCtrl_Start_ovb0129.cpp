@@ -2,7 +2,7 @@
 // (fn_7100a20b10: the base camera constructor fn_7100763ed4, then vtable g_unk_7101a8d240 and the members);
 // the start (fn_7100a20e00: as CHydrogigaGrabCameraCtrl's fn_710086ea48, then the player's x and angles
 // kept at +0x314); the end (fn_7100a20f64: as fn_710086eb44, then the spans at +0x2ec cleared).
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/global/CFilePathStrId.h"

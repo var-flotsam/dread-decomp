@@ -1,2 +1,0 @@
-address,size,file,difference,similarity,differing_instructions,from,note
-0x7100d47038,1020,drafts/game/UnkTU2506/UnkTU2506_DropGroup_ld47038.cpp,operations,46.7,132,lanec15,all branches equal in kind; the original keeps the touched group's begin() apart from the mirror iterator

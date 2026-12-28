@@ -1,6 +1,6 @@
 // Unit 2510 (collision world): a shape placed by a transform and swept by a 2D offset against every collider of a
 // sub-tree's plain list, keeping those whose layers and bounds overlap it and adding their results.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/reflection/CClass.h"
 #include "game/QueryCollisionTreeForTransformedShapeOverlaps.h"
 #include "game/UnkTU2510.h"

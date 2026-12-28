@@ -1,5 +1,6 @@
 // Unit 2628 (tools/tu_map.py): asks the music manager (created on first use) to do something once the object
-// at +0x2f8 is in state 6. Names and layouts are placeholders.
+// at +0x2f8 is in state 6.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "game/CBossAIComponent.h"
 #include "game/sound/CMusicManager.h"

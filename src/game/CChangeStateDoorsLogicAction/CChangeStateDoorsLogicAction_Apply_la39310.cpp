@@ -1,5 +1,6 @@
 // CChangeStateDoorsLogicAction's unit (tools/tu_map.py unit 1547): applies each listed entry's state to the door
-// of the actor its link names (closed, opened, locked or unlocked). Names and layouts are placeholders.
+// of the actor its link names (closed, opened, locked or unlocked).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/CountedRef.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"

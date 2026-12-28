@@ -1,7 +1,7 @@
 // CThermalReactionComponent's unit (tools/tu_map.py unit 1540): freezing or thawing the owner's components
 // (fn_7100a2918c): four of them get the flag through their own setters; the last two are disabled while frozen,
-// their enabled flag kept at +0x58 and restored on thawing. Always returns false. Names and layouts are
-// placeholders.
+// their enabled flag kept at +0x58 and restored on thawing. Always returns false.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CActorComponent.h"
 #include "game/CForcedMovementAreaComponent.h"
 #include "game/CPoisonFlyDiveAttack.h"

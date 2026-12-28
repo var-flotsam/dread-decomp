@@ -1,7 +1,8 @@
 // CHeatRoomComponent's unit (tools/tu_map.py unit 1538): the passes that hand each of the heat
 // room's parts' effect objects a value (vtable slots 0x168 and 0x170), whether the room hurts the
 // player (not with the varia or gravity suit), the environment switch when an actor enters or
-// leaves, and the destructor. Names and layouts are placeholders.
+// leaves, and the destructor.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkDestructors.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"

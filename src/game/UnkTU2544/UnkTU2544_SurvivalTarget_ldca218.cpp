@@ -1,5 +1,6 @@
 // UnkTU2544 (boss rush survival configuration): finds the object the configuration works on, from the team
-// manager's target or else by mode, and returns null when its state is 2. Names and layouts are placeholders.
+// manager's target or else by mode, and returns null when its state is 2.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"

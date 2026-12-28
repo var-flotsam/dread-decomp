@@ -3,7 +3,8 @@
 // fn_71000e8728 as the member-field function; the descriptor constructor fn_71000e872c, CClass's constructor for
 // CVariable::refl_Description, is instantiated in src/reflection/class_descriptors_00.cpp), registers its
 // destructor and adds it to the unit's type list. include/base/reflection/UnkClassGetters.h lists it as the class
-// getter returning the descriptor; the original returns nothing. Names and layouts are placeholders.
+// getter returning the descriptor; the original returns nothing.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/UnkAtExit.h"

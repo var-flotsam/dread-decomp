@@ -1,6 +1,7 @@
 // CInputComponent (tools/tu_map.py unit 1326): the constructor. Builds the component base, the input map,
 // the "TEMP_INPUT" listener, the "TEMP_PAD_OBS" table, the action list and the three link arrays, then
-// resets the input state. Names and layouts are placeholders.
+// resets the input state.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/UnkNamedRegistry.h"

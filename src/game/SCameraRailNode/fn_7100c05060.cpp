@@ -2,6 +2,7 @@
 // record's destructor is inlined. It releases the refcounted pointer of its member at 0x18,
 // then destroys the member's base, an array of callback slots freed through its allocator.
 // The record sits at `Record` with the state after it (fn_7100c05060 and its copies).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkDestructors.h"
 #include "base/global/CRntVector.h"
 #include "game/UnkVariantPair.h"

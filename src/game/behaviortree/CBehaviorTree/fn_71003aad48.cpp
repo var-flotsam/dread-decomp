@@ -1,6 +1,7 @@
 // Removes the entry for `key` from a linked list of pending entries. Unless the entry's state
 // was 1, a new entry for the key with state 3 is pushed at the front. Returns true only when
 // the removed entry had state 1; false when there was no entry or a new one was queued.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/global/CRntVector.h"

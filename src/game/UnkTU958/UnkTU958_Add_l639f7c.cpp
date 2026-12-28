@@ -1,6 +1,6 @@
 // Unit 958: adds an actor that has an "AI" component to the record's list of weak references unless the list
 // already refers to it, and makes the record's current one the actor whenever the list holds just one.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkLinkedList.h"
 #include "base/reflection/UnkReflStatics.h"
 #include "game_s2/WeakHandle.h"

@@ -1,6 +1,6 @@
 // UnkTU794 (unit 794): whether an AI may act now. Checks its owner's state, its attack and grab parts, a
 // timer and the shared AI manager, then the target's movement and items and a few tunable switches.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkAtExit.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"

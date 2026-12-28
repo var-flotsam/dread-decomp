@@ -1,6 +1,6 @@
 // Unit 2507: the mask of collision shape kinds that a text names, one bit for each name between its "|"
 // signs; "ALL" names every kind.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/BlockFreeList.h"
 #include "base/global/CRntString.h"
 #include "game/UnkStrIdSplit.h"

@@ -1,6 +1,7 @@
 // Unit 2509 (collision contacts): tests a point against a shape (a polygon collection, type 0x10, through its
 // polygons; any other through its own test) and reports a hit to the sink, when there is one, at the shape's
-// offset. Names and layouts are placeholders.
+// offset.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkShapeHit_A5_b68.h"
 #include "game/UnkTU2509.h"
 #include "game/logic/collision/UnkShapeQuery_d56604.h"

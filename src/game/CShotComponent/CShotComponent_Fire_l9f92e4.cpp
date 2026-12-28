@@ -1,7 +1,7 @@
 // CShotComponent's unit (tools/tu_map.py unit 1508): fires the first entry of the class definition
 // that accepts the request (by key when keys are given), filling a launch state; when one fires and
 // a callback is set, the callback decides whether the stored state is kept or replaced by the new one.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CCharClassShotComponent.h"
 #include "game/UnkAssignedSlot.h"
 #include "game/UnkXformNode.h"

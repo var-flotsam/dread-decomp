@@ -1,6 +1,6 @@
 // Unit 281 (base::reflection): removes the first 0x28-byte entry with the given key from an entry's
-// list, shifting the later entries down, and says whether one was found. Names and layouts are
-// placeholders.
+// list, shifting the later entries down, and says whether one was found.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 #include "../../game_s7/UnkIter.h"
 

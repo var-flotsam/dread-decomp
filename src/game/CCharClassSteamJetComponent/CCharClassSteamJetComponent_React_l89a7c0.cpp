@@ -2,7 +2,7 @@
 // the component's flag at +0xf4 is clear: marks the owner (+0x30) with g_unk_710164af20 (fn_7100d7c828), moves
 // the component's listener (+0x198) onto the owner's timeline (+0x2e8), clears a byte of what fn_710035379c
 // returns for the owner, and sets 0x1000 in the flags of the owner's "collision" object. Returns false.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "game/CPullOffGrapplePointComponent.h"
 #include "game/CTimelineComponent.h"

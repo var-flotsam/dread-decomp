@@ -1,6 +1,7 @@
 // CRedenkiSwarmControllerComponent's unit (977): builds a list of up to `remaining` points along a direction:
 // each step's centre, then points alternating to both sides of it, 55 units apart, as long as the collision
-// tree and the owner's area leave them free. Names and layouts are placeholders.
+// tree and the owner's area leave them free.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "base/math/CVector.h"
 #include "base/math/Matrix44.h"

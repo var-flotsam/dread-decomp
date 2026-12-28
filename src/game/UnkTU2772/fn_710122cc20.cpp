@@ -1,6 +1,6 @@
 // nn::atk unit: constructor of a voice-like object: two sub-objects built with fn_7101230248, then
 // cleared fields, six (1, 1) pairs, an owner pointer and an empty self-linked list at +0x288.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 
 char* fn_7101230248(char* p0);

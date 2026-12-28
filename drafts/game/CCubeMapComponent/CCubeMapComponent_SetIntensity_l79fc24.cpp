@@ -1,5 +1,6 @@
 // CCubeMapComponent's unit: sets the intensity, optionally scaled by the current one, either at once
-// (written to both render objects) or as a fade over a duration. Names and layouts are placeholders.
+// (written to both render objects) or as a fade over a duration.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 
 struct UnkCubeMapRenderData_l79fc24 {

@@ -1,6 +1,7 @@
 // CScorpiusAIComponent unit (tools/tu_map.py unit 1027): the constructor. The boss base constructor, the
 // vtable, the eight attack parts, two pool lists, three callback sets and the navigation links with their
-// callbacks. Names and layouts are placeholders.
+// callbacks.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/ErasedValueVector.h"

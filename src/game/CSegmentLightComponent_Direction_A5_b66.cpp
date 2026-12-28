@@ -1,7 +1,7 @@
 // CSegmentLightComponent's unit: a reflected getter returning the unit direction of the vector at
 // +0x30 of the light reached through the owner's +0x58 object (+0x138, +0x78), as a 3D vector value
 // (divided by its length plus 0.0001). As fn_71008f4c34 (CSpotLightComponent_Length_b50.cpp).
-// Names are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 
 #include "base/math/CVector.h"

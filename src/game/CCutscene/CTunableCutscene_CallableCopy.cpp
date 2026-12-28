@@ -1,5 +1,6 @@
 // Copy constructors of two small polymorphic holders in the CCutscene::CTunableCutscene unit: the
-// vtable, one word, then a 27-byte payload copied as raw bytes. Names and layouts are placeholders.
+// vtable, one word, then a 27-byte payload copied as raw bytes.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkTU2548.h"
 #include "game/UnkTU2661.h"
 #include "types.h"

@@ -1,6 +1,7 @@
 // behaviortree::CEmmySearchingAction's unit (tools/tu_map.py unit 805): starts the search unless the
 // E.M.M.I. is busy; when it can be left, waits for the movement instead (its listener), and when the
-// movement is in mode 4 on one of two targets, does nothing. Names and layouts are placeholders.
+// movement is in mode 4 on one of two targets, does nothing.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/reflection/CClass.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"

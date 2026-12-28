@@ -2,7 +2,8 @@
 // head, tail, allocator and tag, then a deferred callback set at +0x30 told when the list's value changes: the
 // value of the last node, 0 when empty). fn_7100030ce0 clears it; fn_7100030fc0 and fn_7100031140 set the
 // values of a key's node (adding it with -1.0f as the second float when it is not there); fn_71000312c4 removes
-// a key's node. Names and layouts are placeholders.
+// a key's node.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/UnkCloneHelpers.h"

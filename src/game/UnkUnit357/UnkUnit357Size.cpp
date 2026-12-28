@@ -2,7 +2,8 @@
 // object: the override at +0x1a4 when the flag at +0x1a0 is set, else what the first of three
 // providers of the owner at +0x50 answers (the one at the owner's +0x240, then those fn_7100286ad4
 // and fn_7100286bb0 find), else 100 by 100. The size type has a user-provided copy, so it is
-// returned in memory (x8). Names and layouts are placeholders.
+// returned in memory (x8).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkTU357.h"
 #include "types.h"
 

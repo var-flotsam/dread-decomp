@@ -1,6 +1,7 @@
 // CCooldownXBossAIComponent unit: when the linked object's target (+0x200) is `target` and `skip` is clear,
 // stops the rumbles, unregisters the component and tells the entity named by g_unk_71726d8748 to play its
-// action and reset its timeline entry. Names and layouts are placeholders.
+// action and reset its timeline entry.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../game_s2/UnkSpitSend.h"
 #include "base/CountedRef.h"
 #include "base/UnkDestructors.h"

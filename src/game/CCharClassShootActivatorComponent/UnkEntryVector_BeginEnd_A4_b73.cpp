@@ -3,7 +3,8 @@
 // clear is in UnkEntryVector_Clear_A4_b73.cpp. The iterator caches its (index, entry) pair in a holder that is
 // empty, owns a copy, or refers to the iterator's own index and entry (base/UnkCollectionIter.h's shape); the
 // assignment resets an owned copy through the out-of-line pair destructor (fn_71008933d4 / fn_71008a939c), while
-// the temporary's destructor has it inlined. Names and layouts are placeholders.
+// the temporary's destructor has it inlined.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "base/ErasedValueVector.h"
 #include "base/CountedRef.h"

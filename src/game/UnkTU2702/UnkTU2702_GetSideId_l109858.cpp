@@ -1,6 +1,7 @@
 // Unit 2702 (hint CAIComponent): returns one of two ids of the id table for the side a direction points
 // to: by the sign of its x, or, in mode 2 when the owner's check (fn_71010cc3a4) says 1, by its cross
-// product with the owner's up axis. Names and layouts are placeholders.
+// product with the owner's up axis.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "base/math/CVector.h"
 #include "base/math/Matrix44.h"

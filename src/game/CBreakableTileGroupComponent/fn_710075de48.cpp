@@ -1,6 +1,7 @@
 // Move constructor of a holder that is empty (0), holds a keyed record (1), or refers to a key
 // and a record held elsewhere (2). Both non-empty kinds become an owned record: the key and the
 // plain fields are copied, the string id is copied, and the buffer is moved out of the source.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "types.h"
 

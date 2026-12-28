@@ -1,7 +1,8 @@
 // Unit 2733 of tools/tu_map.py (the language singleton of src/game/UnkLanguage.cpp): loading the current language's
 // texts once, under the unit's mutex (fn_710119ca8c), and adding a credits text (fn_710119ce68: a key ending in
 // "_TITLE", "_SUBTITLE" or "_END" marks the entry as a title, a subtitle or the end, the entries after the end
-// carrying a flag). The entry goes after the 0x400 cached texts' count. Names and layouts are placeholders.
+// carrying a flag). The entry goes after the 0x400 cached texts' count.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <nn/os.h>
 
 #include "base/UnkDefaultAllocator.h"

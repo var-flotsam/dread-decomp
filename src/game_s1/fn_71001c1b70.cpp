@@ -2,6 +2,7 @@
 // (Transform at +0x80, include/game/UnkXformNode.h) times the bone's matrix (fn_71000127c8). The
 // bones (0x98-byte entries keyed by u64 ids, in the skeleton reached through +0x78 and +0x80) are
 // updated first (fn_710019b9c8). By index (fn_71001c1b70) or by id (fn_71001c1694).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkCloneCalls.h"
 #include "base/math/Matrix44.h"
 #include "base/color/CColor4F.h"

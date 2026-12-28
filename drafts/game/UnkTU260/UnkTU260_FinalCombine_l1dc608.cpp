@@ -1,6 +1,6 @@
 // Unit 260 (render passes): the final combine pass. It binds the frame, the dirt mask and the bloom textures, then
-// hands the pass its colour settings, the noise flicker, the vignette and the scan lines. Names and layouts are
-// placeholders.
+// hands the pass its colour settings, the noise flicker, the vignette and the scan lines.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 #include <stdlib.h>
 #include <string.h>

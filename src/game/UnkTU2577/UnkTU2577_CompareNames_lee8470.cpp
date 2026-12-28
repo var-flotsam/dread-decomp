@@ -1,5 +1,6 @@
 // Unit 2577 (CSubAreaManager::CTunableSubAreaManager): whether a change between two keys changes the names to
-// keep; if so (or with `all`), copies both lists of names out. Names and layouts are placeholders.
+// keep; if so (or with `all`), copies both lists of names out.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "game/UnkTU2577.h"

@@ -1,5 +1,6 @@
 // CIngameMenu (unit 1681): shows the mission log line of an acquired item ("#MLOG_ABILITY_<name>") and, for
-// some items, points the Samus menu at it and re-registers the menu's callback. Names and layouts are placeholders.
+// some items, points the Samus menu at it and re-registers the menu's callback.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkNoArg.h"
 #include "base/UnkTunableLine.h"
 #include "base/global/CStrId.h"

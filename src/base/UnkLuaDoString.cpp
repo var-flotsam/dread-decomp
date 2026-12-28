@@ -2,7 +2,8 @@
 // the embedded Lua. fn_710109c880 runs a string as a chunk (a string that starts with a space is
 // printed: it runs as "print(...)"), with a scratch array pushed for the length of the run, and
 // reports an error message through a callback; fn_710109c9e0 pops that array again. The start-up settings hand it to the engine
-// (src/engine/HostArguments.cpp). Names and layouts are placeholders.
+// (src/engine/HostArguments.cpp).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <stdio.h>
 #include <string.h>
 

@@ -3,7 +3,8 @@
 // at +0x18, modulus at +0x1c; the nodes chained at a per-map offset) and, when found, erase it with
 // the map's own erase. Return whether it was found. The same as the music manager's
 // (src/game/sound/CMusicManager/CMusicManager_b41.cpp) without the notification; the object pointer
-// is read before the argument. Names and layouts are placeholders.
+// is read before the argument.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "base/reflection/UnkReflValue.h"

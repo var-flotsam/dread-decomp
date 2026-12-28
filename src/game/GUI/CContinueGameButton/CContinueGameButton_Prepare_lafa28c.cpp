@@ -1,7 +1,8 @@
 // GUI::CContinueGameButton's unit: continues the game once nothing is left to ask. The button remembers a
 // value of the current profile's save slot (+0x2a4); over the in-game menu it sends that menu a kind-0x12
 // event, puts it in state 1 and continues with the player's life, and otherwise it starts a fade and waits
-// (+0x2a2). Names and layouts are placeholders.
+// (+0x2a2).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"
 #include "base/math/Vector3.h"

@@ -1,5 +1,6 @@
 // Unit 99 (the sound system's): queue a voice's start command with a snapshot of its parameters,
 // command 0x12 for a voice with the flag at +0x120 set and command 0x6 (positional) for the rest.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/snd/UnkSoundSystemATK.h"
 #include "base/tunable/CTunable.h"
 

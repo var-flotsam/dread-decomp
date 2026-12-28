@@ -2,6 +2,7 @@
 // fn_71000cbae4) and a u16 array copied inline with its settings. The 0xa8-byte record resets
 // its bounds at 0x30 (to an empty box) instead of copying them; the 0x80-byte one holds a string
 // id at 0x10.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/global/CRntVector.h"

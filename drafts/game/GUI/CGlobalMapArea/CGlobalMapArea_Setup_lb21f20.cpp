@@ -1,7 +1,8 @@
 // GUI::CGlobalMapArea's unit (tools/tu_map.py unit 1679): the area's set-up. On first use it builds its ids
 // from its name ("XX_<area>": the area id, "Default<area>", and the focus events), then shows itself when
 // its blackboard section holds the position property, binds the four neighbouring areas and its "Back"
-// and "Highlight" sprites, and sets its text and alpha. Names and layouts are placeholders.
+// and "Highlight" sprites, and sets its text and alpha.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkTunableLine.h"
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"

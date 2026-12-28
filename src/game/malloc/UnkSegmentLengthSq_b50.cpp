@@ -1,5 +1,6 @@
 // tools/tu_map.py unit 110: the squared length (and a relative distance) of a 2D segment whose length is cached at +0x10
-// (negative until first computed). Names are placeholders.
+// (negative until first computed).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 
 #include "types.h"

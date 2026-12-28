@@ -1,6 +1,7 @@
 // CSamusMovementState::CParams: the second copy of its copy constructor (fn_71009b2e58 in
 // CSamusMovementState_CParams.cpp), reached through the reflection descriptor's slot 0x38. Stores the
-// vtable, then copies the members field by field. Names and layouts are placeholders.
+// vtable, then copies the members field by field.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CAbilityGhostAura.h"
 #include "types.h"
 

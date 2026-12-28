@@ -1,5 +1,6 @@
 // UnkTU811 (CEmmyAIComponent's unit): the E.M.M.I.'s answer to a hit; a hit from the player or a moving
-// source also turns the E.M.M.I. to its attacker. Names and layouts are placeholders.
+// source also turns the E.M.M.I. to its attacker.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "game/CAnimationComponent.h"
 #include "game/CGrabComponent.h"

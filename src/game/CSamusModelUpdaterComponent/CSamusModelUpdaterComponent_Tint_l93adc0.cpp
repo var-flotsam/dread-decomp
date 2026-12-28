@@ -1,6 +1,7 @@
 // CSamusModelUpdaterComponent unit (1427): tints a part of the actor's model (+0x30's +0x280, the part named
 // by hash 0x8d58474f6280e6bc) with a colour brightened by half and opaque unless it is black; for a positive
-// time the tint fades in over it, otherwise it is shown at once. Names and layouts are placeholders.
+// time the tint fades in over it, otherwise it is shown at once.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/color/CColor4F.h"
 #include "game/CFXComponent.h"
 #include "game/CSamusModelUpdaterComponent.h"

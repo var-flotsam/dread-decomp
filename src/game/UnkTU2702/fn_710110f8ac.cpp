@@ -1,5 +1,6 @@
 // Unit 2702 (CAIComponent): drops an object from the AI's list of tracked objects (the list at +0x14520), if
-// it is in it, then forwards the AI's link at +0x30 to the list at +0x1928. Names and layouts are placeholders.
+// it is in it, then forwards the AI's link at +0x30 to the list at +0x1928.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "game/CInputComponent.h"
 #include "types.h"

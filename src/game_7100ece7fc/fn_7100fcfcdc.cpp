@@ -1,6 +1,7 @@
 // Constructor of an object with eight 0x150-byte entries: runs the base constructor
 // (fn_7100fe1028), sets both vtables, constructs each entry with its kind (fn_7100fd10cc) and
 // gives all but the first a derived vtable.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkEntry_0x150.h"
 #include "game/UnkTU2635.h"
 #include "game/UnkTU2636.h"

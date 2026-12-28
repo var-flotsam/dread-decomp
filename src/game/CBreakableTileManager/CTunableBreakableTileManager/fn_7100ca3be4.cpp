@@ -2,6 +2,7 @@
 // CBreakableTileManager's "PB_AND_SM" and "VIGNETTE" properties, and 0x7101ca9ea0): the string
 // id at 0x170 is released, then the base property (vtable 0x7101a889c8) destroys its value
 // holder at 0x10 (a member at 0xe0, then a name).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/global/CRntString.h"

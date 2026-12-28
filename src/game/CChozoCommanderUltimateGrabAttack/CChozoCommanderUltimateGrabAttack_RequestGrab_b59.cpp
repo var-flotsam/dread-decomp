@@ -1,6 +1,7 @@
 // CChozoCommanderUltimateGrabAttack's unit (tools/tu_map.py): event handlers that, when the event's id (event->+8->+0x10->+0x38->+0x30)
 // is 0xc9c8736620c032ac, ask the attack's state machine (+0x88) for state 4 (RequestState_b58 of
-// src/game/CSensorDoorComponent/UnkDoorStateMachine_b58.h, inlined). Names are placeholders.
+// src/game/CSensorDoorComponent/UnkDoorStateMachine_b58.h, inlined).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../CSensorDoorComponent/UnkDoorStateMachine_b58.h"
 #include "game/UnkGrabEventData_b59.h"
 #include "game/UnkGrabEventInfo_b59.h"

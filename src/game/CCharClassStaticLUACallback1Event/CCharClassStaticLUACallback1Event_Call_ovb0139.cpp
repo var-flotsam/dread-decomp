@@ -1,7 +1,8 @@
 // CCharClassStaticLUACallback1Event's unit (tools/tu_map.py): the event calls its script function (id at +0x10)
 // with its argument id (+0x18): as a boolean (whether it reads "true") when it contains "true" or "false",
 // otherwise as a string. Same helpers as src/game/CCharClassStaticLUACallback2Event/
-// CCharClassStaticLUACallback2Event_Call_ovb0129.cpp. Names and layouts are placeholders.
+// CCharClassStaticLUACallback2Event_Call_ovb0129.cpp.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/UnkAtExit.h"

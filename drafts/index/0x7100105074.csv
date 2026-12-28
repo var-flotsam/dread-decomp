@@ -1,2 +1,0 @@
-address,size,file,difference,similarity,differing_instructions,from,note
-0x7100105074,296,drafts/game/UnkTU101/UnkTU101_Falloff_l105074.cpp,control flow,11.8,65,lanec2,the clamp of the fade is a branch in the original and a select in ours; the 1.0 result stays in s8 over the ca

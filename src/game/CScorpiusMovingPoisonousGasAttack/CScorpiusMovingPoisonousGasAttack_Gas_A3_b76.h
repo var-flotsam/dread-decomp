@@ -1,7 +1,8 @@
 #pragma once
 
 // The layouts the two copy assignments of CScorpiusMovingPoisonousGasAttack_Assign_A3_b76.cpp and
-// CScorpiusMovingPoisonousGasAttack_BaseAssign_A3_b76.cpp share. Names and layouts are placeholders.
+// CScorpiusMovingPoisonousGasAttack_BaseAssign_A3_b76.cpp share.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game_s2/WeakHandle.h"
 #include "types.h"
 

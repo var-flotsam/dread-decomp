@@ -1,7 +1,7 @@
 // animtree::CBoneControl unit (tools/tu_map.py): copies the bone handle (definition -> +0x10 ->
 // +0x30) to the control and its target, then the definition's settings at +0x18, +0x1d and +0x1c
-// to the target. The original reloads both pointers after each store. Names and layouts are
-// placeholders.
+// to the target. The original reloads both pointers after each store.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 
 // Stores as raw bytes: the original reloads both pointers after each one.

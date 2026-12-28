@@ -1,7 +1,7 @@
 // Unit 1049 of tools/tu_map.py (no class name). fn_71006b5fec forwards to vtable slot 45 of the
 // object at +0x2a0 of the owner's actor (+0x8), with the unit's id (g_unk_7172706938) twice, the
-// empty id, the entry at +0x628 of the id table (fn_7100031894) and constant options. Names and
-// layouts are placeholders.
+// empty id, the entry at +0x628 of the id table (fn_7100031894) and constant options.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "game/CShelmitPlasmaRayAttack.h"
 #include "game/UnkGameManagerIdTable.h"

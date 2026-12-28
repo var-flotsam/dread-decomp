@@ -1,6 +1,7 @@
 // Unit 2618 ("lua_lib"): the typed-value reader's enum case: the Lua argument at the reader's index is
 // read as a string id and the enumerator of that name is stored in the value. Returns whether the
-// argument was a string. Names and layouts are placeholders.
+// argument was a string.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../../lib/lua/lauxlib.h"
 #include "../../../lib/lua/lua.h"
 #include "base/global/CStrId.h"

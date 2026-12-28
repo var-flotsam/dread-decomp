@@ -1,7 +1,7 @@
 // CMovementComponent unit: finds the ground below the owner (virtual +0x198 from a point raised by half the
 // owner's height) and moves the owner there, lifted by dt; through the owner's virtual +0xd0 when
 // teleport is set, else by writing its position. Then runs the pending-flag callback (virtual +0x260).
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkXformNode.h"
 #include "types.h"
 

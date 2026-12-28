@@ -3,7 +3,8 @@
 // pointer for 9 or more entries or kind 1), copies it into two slots of the block fn_71011ce37c hands out
 // (when there is one) and, when the object's own value changes, stores it and tells the object (vf_0xa0,
 // the first time), marks the derived flags stale and sets change bit 0x20. Each returns an empty result
-// of kind 2. Names and layouts are placeholders.
+// of kind 2.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkGuiDisplayObject.h"
 #include "types.h"
 

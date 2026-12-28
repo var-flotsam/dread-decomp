@@ -4,6 +4,7 @@
 // each pointer into the new storage by copying it (taking a reference) and releasing the old
 // slot, then frees the old storage. Four array types share the same body. Also the arrays'
 // destructor and Clear.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/global/CRntVector.h"

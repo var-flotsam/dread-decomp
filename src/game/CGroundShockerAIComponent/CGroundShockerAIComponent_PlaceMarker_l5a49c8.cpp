@@ -1,6 +1,6 @@
 // CGroundShockerAIComponent: reads the target position for the owner's marker object, hides the marker when
 // there is none, and otherwise moves it there (lifted 5 up) unless it already lies near its area shape.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "base/math/CVector.h"
 #include "base/math/Matrix44.h"

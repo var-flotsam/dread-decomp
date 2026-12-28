@@ -6,6 +6,7 @@
 // layouts); names and layouts are placeholders.
 // Holds fn_7100f89450 (reads the reflected global object from a file the path registry knows) and
 // fn_7100f89678 (empties both maps).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkDestructors.h"
 #include "base/UnkHashStream.h"
 #include "base/UnkRegistry.h"

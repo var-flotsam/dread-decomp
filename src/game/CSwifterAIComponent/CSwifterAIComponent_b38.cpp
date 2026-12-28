@@ -1,7 +1,7 @@
 // CSwifterAIComponent: the per-frame update. After the behaviour tree's update, takes the movement
 // component's velocity, replaces it with the speed from the object at +0x146c8 (vf_0xb0) along the
 // third column of the owner's matrix and starts the movement with it (fn_71010d08d4).
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/Matrix44.h"
 #include "game/CMovementComponent.h"
 #include "game/UnkActor.h"

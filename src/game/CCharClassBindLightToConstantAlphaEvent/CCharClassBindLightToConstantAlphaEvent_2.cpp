@@ -2,7 +2,8 @@
 // src/game/CCharClassBindLightToConstantAlphaEvent/CCharClassBindLightToConstantAlphaEvent.cpp
 // (fn_7100cb94fc, fn_7100cc30ac, fn_7100be6a34, fn_7100cae724), one per event unit, each with its
 // own vtable: on the event base (fn_7100067ea4), the vtable, a string id (or file-path id) at +0x10,
-// then the class's own fields. Names and layouts are placeholders.
+// then the class's own fields.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/global/CFilePathStrId.h"

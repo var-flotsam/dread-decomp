@@ -1,6 +1,7 @@
 // Assignments of pairs of a value and a 16- or 12-byte record held in place or by reference (as in
 // fn_7100ffe094 and fn_7100ffe130, src/game_s7/fn_71000d1fec.cpp): fn_71002cb6b8, fn_71002cb754
 // (16 bytes), fn_71003ed8fc, fn_71003ed9a0 (12 bytes).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "UnkValuePairRef.h"
 
 struct UnkValues4 {

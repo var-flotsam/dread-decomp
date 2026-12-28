@@ -1,6 +1,6 @@
 // UnkTU2656: unless the gui is busy, subtracts a frame time from the fade time, starts a fade of a colour
 // on the node at +0x18 and, while time is left, asks the player's input component for an input request.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CInputComponent.h"
 #include "game/UnkFadeColor.h"
 #include "game/UnkGameManager.h"

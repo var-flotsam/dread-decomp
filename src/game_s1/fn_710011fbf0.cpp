@@ -2,6 +2,7 @@
 // own callees and data (the comments are adapted from the original's): fn_710011fbf0, fn_710011fd0c. The reflected
 // collection functions Begin and End (base::refl_Begin/refl_End) of an array of records holding a vector of plain
 // values (an owned vector is freed) and 0x20 more bytes.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkCollectionIter.h"
 #include "game/UnkPlainVector.h"
 #include "types.h"

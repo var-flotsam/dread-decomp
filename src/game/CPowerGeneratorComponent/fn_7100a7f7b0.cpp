@@ -1,6 +1,7 @@
 // Copies of fn_71004f1820 (src/game/CEmmyCaveAIComponent/fn_71004f1820.cpp) for other types, with their own callees and data (they name their own callees, data and strings; the comments describe the original): fn_7100a7f7b0, fn_71009101b0, fn_7100953fa0.
 // Static initialiser of the unit of CEmmyCaveAIComponent: a string id, a property and the class
 // registration.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../game_5821e4/UnkStaticInit.h"
 #include "../../game_5821e4/UnkStatics_71004f1820.h"
 #include "base/reflection/UnkClassGetters.h"

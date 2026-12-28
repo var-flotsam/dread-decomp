@@ -1,6 +1,7 @@
 // CBossRushSurvivalConfiguration's unit: a reflected flat map's erase-by-key slot (CCollectionType +0x128;
 // src/reflection_types/collection_types_00.cpp) with word keys and word values: the entry found is replaced by
-// the last one and the count dropped. Names and layouts are placeholders.
+// the last one and the count dropped.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 
 struct UnkWordFlatMap_A6_b76 {

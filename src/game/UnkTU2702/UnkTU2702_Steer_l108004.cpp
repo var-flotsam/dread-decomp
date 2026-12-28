@@ -1,6 +1,6 @@
 // Unit 2702 (CAIComponent): looks up the actor's animation track, asks the actor's planner (+0x1f0) for a
 // move from the actor's position and angle, and applies it when its weight is above epsilon.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CAnimationComponent.h"
 #include "game/UnkPlannerMove.h"
 #include "game/UnkTU2702.h"

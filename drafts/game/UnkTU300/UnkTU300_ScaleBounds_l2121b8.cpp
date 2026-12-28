@@ -1,5 +1,6 @@
 // A unit with no known name (unit 300): scales an object's bounds about their centre, each axis by its own
-// factor. Names and layouts are placeholders.
+// factor.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/Vector3.h"
 #include "types.h"
 

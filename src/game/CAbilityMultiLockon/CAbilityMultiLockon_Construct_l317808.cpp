@@ -1,6 +1,6 @@
 // CAbilityMultiLockon's unit (tools/tu_map.py unit 431): the multi-lockon ability's constructor. Runs the
 // CAbility part, clears its members, registers three states on its state machine and binds their callbacks.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"

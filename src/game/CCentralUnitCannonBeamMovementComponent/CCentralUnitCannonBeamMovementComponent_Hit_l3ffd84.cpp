@@ -1,6 +1,6 @@
 // CCentralUnitCannonBeamMovementComponent's unit: the beam's hit. Unless the other is null or the one held at
-// +0x230, records the hit, sets the beam's damage, applies it and runs the base hit. Names and layouts are
-// placeholders.
+// +0x230, records the hit, sets the beam's damage, applies it and runs the base hit.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CProjectileMovement.h"
 #include "game/CWeaponMovement.h"
 #include "types.h"

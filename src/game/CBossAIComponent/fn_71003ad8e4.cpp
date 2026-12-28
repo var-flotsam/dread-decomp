@@ -2,6 +2,7 @@
 // +0x14908 is set, passes the owner's actor (when it is a CCharClass) to fn_7100df5cec, then, when
 // the owner's object at +0x1b8 has a usable child at +0x48 (running fn_710115fe20 to make one),
 // stores fn_710112bf20's string id in the manager's name member at +0x2230.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"

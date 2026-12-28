@@ -1,7 +1,8 @@
 // Unit 2601 of tools/tu_map.py: the move constructor of a reflected iterator value
 // (base::refl_IterValueMove, base/UnkCollectionIter.h) with a string id key and an element of two
 // string ids, an array of 0x50-byte records (UnkUnit2601_VecCopy_b56.h), a word and a part copied by
-// fn_7100f84868; none of them has a move constructor. Names and layouts are placeholders.
+// fn_7100f84868; none of them has a move constructor.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "UnkUnit2601_VecCopy_b56.h"
 #include "base/UnkCollectionIter.h"
 #include "base/UnkDestructors.h"

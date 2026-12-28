@@ -2,6 +2,7 @@
 
 // vsnprintf with a bounded result (src/base/UnkFormat.cpp): the formatted length, or when the output
 // did not fit, the length of what was written.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 
 #include <stdarg.h>
 

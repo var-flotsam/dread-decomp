@@ -1,5 +1,6 @@
 // Unit 54: inverts a 4x4 matrix in place by Cramer's rule: the cofactors of the transpose, built from
-// products of pairs of its elements, over the determinant. Names and layouts are placeholders.
+// products of pairs of its elements, over the determinant.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/Matrix44.h"
 #include "types.h"
 

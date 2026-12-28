@@ -1,4 +1,5 @@
-// CCharacterMovement's unit: forwards to the virtuals at slots 0x298 and 0x2a0. Names are placeholders.
+// CCharacterMovement's unit: forwards to the virtuals at slots 0x298 and 0x2a0.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 
 struct UnkCharMoveVirtual_A5_b65 {

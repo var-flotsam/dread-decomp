@@ -2,6 +2,7 @@
 // the cube map's texture path moved, the settings blocks copied, the twelve transition vectors
 // copy-assigned element by element. Names and layouts are placeholders (the field list as
 // src/game/CEnvironmentData/CEnvironmentData_Move.cpp).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/UnkCloneHelpers.h"

@@ -2,6 +2,7 @@
 // when the output did not fit, the length of what was written (the buffer is terminated). Nothing is
 // written without a buffer, a positive size and a format. Written by hand: its callers pass a va_list,
 // which on the port must be the host's (a lift would read an AArch64 one).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <stdio.h>
 #include <string.h>
 

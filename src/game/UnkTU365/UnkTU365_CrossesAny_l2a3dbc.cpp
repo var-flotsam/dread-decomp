@@ -1,5 +1,5 @@
 // Unit 365: whether an edge crosses any edge of a list somewhere other than at their ends.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/CVector.h"
 #include "base/math/UnkSegment2D.h"
 #include "game/UnkContact2D.h"

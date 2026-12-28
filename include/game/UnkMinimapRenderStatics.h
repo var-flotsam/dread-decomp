@@ -1,8 +1,8 @@
 #pragma once
 
 // The statics block of unit 263 (the minimap render passes): a pending texel upload (the flag, the rectangle to
-// write and the pixels, 1024 per row) and the pass string ids its static initialiser fn_71001e50b0 builds. Names
-// and layouts are placeholders.
+// write and the pixels, 1024 per row) and the pass string ids its static initialiser fn_71001e50b0 builds.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "types.h"
 

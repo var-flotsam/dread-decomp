@@ -1,2 +1,0 @@
-address,size,file,difference,similarity,differing_instructions,from,note
-0x7100501398,2108,drafts/game/UnkTU794/UnkTU794_FireWave_l501398.cpp,registers or order,98.3,9,lanec5,store order of the hit query's zeroes; one fmul operand order; one float register; needs include/game/UnkTU794

@@ -1,5 +1,6 @@
 // Unit 2661 (CCutscene::CTunableCutscene): starts a cutscene entry. Finds its target, stops or disables
-// the target's parts, enables the actor and plays its cutscene action. Names and layouts are placeholders.
+// the target's parts, enables the actor and plays its cutscene action.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "base/global/timeline/TLayers.h"
 #include "game/CActionSet.h"

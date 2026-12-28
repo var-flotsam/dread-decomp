@@ -1,6 +1,7 @@
 // Unit 286 (tools/tu_map.py): starts a colour fade on a node: clamps the duration, copies the two colours (alpha
 // near 1 snapped to 1), and either applies the target colour at once (and clears the source's value) when the
-// duration is about zero, or applies the start colour. Names and layouts are placeholders.
+// duration is about zero, or applies the start colour.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/color/CColor4F.h"
 #include "game/UnkSphere.h"
 #include "game/UnkTU223.h"

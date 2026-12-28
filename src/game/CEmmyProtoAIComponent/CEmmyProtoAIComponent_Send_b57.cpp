@@ -1,7 +1,8 @@
 // The CEmmyProtoAIComponent unit: zeroes three speeds (fn_7101103aa8 on the component, slot 0x98 of
 // the owner's +0x298 and +0x218); when the owner's +0x218 is in mode 4 (fn_71010cc3a4), sends a fixed
 // request with mode 0 to the owner's sub-object (+0x220) between fn_71009746ac(+0x17a0 of it, 1) and
-// (.., 0); descriptors as UnkSpitSend (src/game_s2/UnkSpitSend.h). Names are placeholders.
+// (.., 0); descriptors as UnkSpitSend (src/game_s2/UnkSpitSend.h).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../game_s2/UnkSpitSend.h"
 #include "game/CEnemyMovement.h"
 #include "game/UnkTU2702.h"

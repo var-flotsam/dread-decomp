@@ -1,6 +1,7 @@
 #pragma once
 
-// Unit 42: a sorted array of object pointers with its key table. Names and layouts are placeholders.
+// Unit 42: a sorted array of object pointers with its key table.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 #include <iterator>
 

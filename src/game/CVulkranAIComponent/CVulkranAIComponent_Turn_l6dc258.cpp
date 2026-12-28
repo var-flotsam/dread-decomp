@@ -1,6 +1,6 @@
 // CVulkranAIComponent unit: when its timer runs out, plays one of two actions depending on whether the actor
-// it acts against is behind the owner, and in that case steers the owner the other way. Names and layouts
-// are placeholders.
+// it acts against is behind the owner, and in that case steers the owner the other way.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/timeline/TLayers.h"
 #include "base/math/CVectorOps.h"
 #include "base/math/Matrix44.h"

@@ -1,6 +1,6 @@
 // Unit 2744 (gui/scripts/guimanager.lua): builds a string, looks its key up in the registry
 // (g_unk_7101d4b5a0, created on first use) and, when found, hands the key to fn_71011ba714.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkRegistry.h"
 #include "base/UnkStrIdPathPair.h"
 #include "base/global/CRntVector.h"

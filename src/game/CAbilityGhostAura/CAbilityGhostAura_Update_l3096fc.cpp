@@ -1,6 +1,6 @@
 // CAbilityGhostAura (unit 430): hands a slightly shrunk copy of the player's capsule body to the aura
 // (fn_71003104e8), then, unless the sub-area manager is in state 2 or 3, sets the aura's rate.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CAbilityGhostAura.h"
 #include "game/CCharacterMovement.h"
 #include "game/UnkAllSet.h"
@@ -15,8 +15,6 @@
 struct UnkGhostAura_b0040;
 struct UnkSelf_710030c0c0;
 struct UnkTunable;
-
-void fn_71003104e8(UnkSelf_710030c0c0* self, void* a1, u32 a4, void* a3, void* a5, void* a6, u32* out);
 
 extern char g_unk_7101aa8970[];  // CCapsuleShape2D's vtable
 
@@ -102,7 +100,9 @@ void fn_71003096fc(UnkGhostAura_b0040* aura, f32 time) {
                 UnkAuraCapsule_l3096fc capsule(*body);
                 fn_7100d60184(&capsule, 0.9f);
                 fn_71003104e8(reinterpret_cast<UnkSelf_710030c0c0*>(self), &capsule, self->field_0x438,
-                              self->field_0x408, self->field_0x470, self->field_0x3c8, self->field_0x460);
+                              self->field_0x408, self->field_0x470,
+                              *reinterpret_cast<base::global::CRntVector<UnkGhostAuraTrailPoint_l310164>*>(self->field_0x3c8),
+                              self->field_0x460);
             }
         }
     }

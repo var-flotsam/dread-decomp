@@ -1,7 +1,7 @@
 // CYamplotXAIComponent's unit (tools/tu_map.py unit 1109): once a contact with a floor edge is pending, picks where
 // on that edge the Yamplot X has to go (150 units from an end it can't pass, or where the contact is), which of its
-// three step lengths gets it there and to which side, then sends the step's action. Names and layouts are
-// placeholders.
+// three step lengths gets it there and to which side, then sends the step's action.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/timeline/TLayers.h"
 #include "base/math/CVector.h"
 #include "base/math/Matrix44.h"

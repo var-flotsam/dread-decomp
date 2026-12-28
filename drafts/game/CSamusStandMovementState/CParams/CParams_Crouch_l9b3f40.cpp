@@ -1,6 +1,7 @@
 // CSamusStandMovementState::CParams unit: while standing, either marks crouching as blocked (field_0x18c) or,
 // when the crouch conditions hold, asks the state machine for the to-crouch state of the current animation
-// track. Names and layouts are placeholders.
+// track.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkUpdatedStateMachine.h"
 #include "base/global/CStrId.h"
 #include "base/global/timeline/TLayers.h"

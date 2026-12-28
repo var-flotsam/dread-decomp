@@ -1,5 +1,6 @@
 // CAbilityEnergyWave's unit (tools/tu_map.py): ends an effect of a world (the player's by default), at once
-// or fading it out. Names and layouts are placeholders.
+// or fading it out.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 #include "base/UnkNamedRegistry.h"
 #include "base/global/CRntVector.h"

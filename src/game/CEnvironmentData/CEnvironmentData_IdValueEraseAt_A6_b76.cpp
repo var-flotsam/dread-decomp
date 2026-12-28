@@ -2,7 +2,8 @@
 // collection erase slot (0x128) of a base::global::CRntVector of polymorphic {vtable, string id, 8-byte value} elements
 // (base::UnkIdValueElem, include/base/UnkCloneHelpers.h) in CEnvironmentData::SFogTransition's unit: destroy the
 // entry an index iterator names through its vtable, then copy each later entry down one and destroy the
-// copied-from one. Names and layouts are placeholders.
+// copied-from one.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "UnkClone.h"

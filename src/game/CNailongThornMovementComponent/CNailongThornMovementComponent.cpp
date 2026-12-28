@@ -1,7 +1,8 @@
 // CNailongThornMovementComponent: fn_7100623080 advances the sway (when +0x5e0 is set): the phase at
 // +0x5e4 grows by the speed at +0x5ec times `dt` and restarts at zero past 2*pi; the offset at +0x508
 // becomes the amplitude at +0x5e8 times its sine, and the direction at +0x4f8 the perpendicular of the
-// one at +0x40. Then the base update fn_7100ac3a78 runs. Names and layouts are placeholders.
+// one at +0x40. Then the base update fn_7100ac3a78 runs.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 
 #include "game/CProjectileMovement.h"

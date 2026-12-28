@@ -1,5 +1,6 @@
 // Unit 437 (aim component): true unless the hit's collider is a CCollisionComponent whose owner is
-// playing one of the listed animation classes. Names and layouts are placeholders.
+// playing one of the listed animation classes.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/CAimComponent.h"

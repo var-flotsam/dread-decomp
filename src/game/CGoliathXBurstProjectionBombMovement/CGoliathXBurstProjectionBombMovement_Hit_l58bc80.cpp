@@ -1,6 +1,7 @@
 // CGoliathXBurstProjectionBombMovement's unit: the bomb's hit on an actor. Unless the base movement handled it
 // and the point is not a new one for a receiver, sends the damage request built from the template and remembers
-// the point. Names and layouts are placeholders.
+// the point.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/Vector3.h"
 #include "game/CGoliathXBurstProjectionBombMovement.h"
 #include "game/CWeaponMovement.h"

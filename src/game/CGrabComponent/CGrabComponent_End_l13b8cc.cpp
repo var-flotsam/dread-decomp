@@ -1,6 +1,7 @@
 // CGrabComponent unit (tools/tu_map.py unit 2709): ends the grab the component is in (its grabber's, when it is
 // the grabbed one): clears both components, gives both actors their movement back where they stand and tells
-// both actors' scripts ("OnEndGrab", "OnEndGrabbedBy"). Names and layouts are placeholders.
+// both actors' scripts ("OnEndGrab", "OnEndGrabbedBy").
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../game_5821e4/UnkStatics_710113f730.h"
 #include "base/global/CStrId.h"
 #include "base/global/timeline/TLayers.h"

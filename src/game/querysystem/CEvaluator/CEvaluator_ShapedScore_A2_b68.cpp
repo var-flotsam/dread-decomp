@@ -1,7 +1,8 @@
 // querysystem::CEvaluator's unit (unit 378 of tools/tu_map.py, the name from reflection): an evaluator's
 // score, shaped by curve modifier letters. Takes the raw value from vtable slot 0x20; when the string id at +0x18
 // isn't the empty one, bumps a counter in the id's string data (+0x44) and reshapes the value by the id's text
-// (fn_7100076020); then scales it by the weight at +0x10. Names and layouts are placeholders.
+// (fn_7100076020); then scales it by the weight at +0x10.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CStrId.h"
 #include "game/UnkTU53.h"

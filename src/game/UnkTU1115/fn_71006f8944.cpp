@@ -1,4 +1,5 @@
 // Unit 1115: adds a name and an id to an object's lists unless already present.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkCloneRecords.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"

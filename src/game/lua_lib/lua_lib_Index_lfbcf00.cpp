@@ -1,6 +1,7 @@
 // Unit 2617 (tools/tu_map.py, "lua_lib"): a game object's __index. The object's own property, then a
 // reflected field (read through fn_7100fbd670), then a reflected method (a closure over its name); any
-// other name raises a Lua error and gives nil. Names and layouts are placeholders.
+// other name raises a Lua error and gives nil.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../../lib/lua/lauxlib.h"
 #include "../../../lib/lua/lua.h"
 #include "base/global/CStrId.h"

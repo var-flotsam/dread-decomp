@@ -1,5 +1,6 @@
 // Unit 27: removes the entry stored under a key from the registry's flat map of 0x48-byte entries (u64 keys),
-// when the map has one. Names and layouts are placeholders.
+// when the map has one.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 
 struct UnkRegistryEntry_l023028;

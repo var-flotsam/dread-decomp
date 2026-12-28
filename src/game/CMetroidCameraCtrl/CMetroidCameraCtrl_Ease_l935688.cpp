@@ -1,5 +1,6 @@
 // CMetroidCameraCtrl unit: eases the controller's values towards their targets, most of them faster the further
-// away they are; with `reset` it calls a virtual instead. Names and layouts are placeholders.
+// away they are; with `reset` it calls a virtual instead.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 
 #include "game/UnkGameManager.h"

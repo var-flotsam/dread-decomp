@@ -8,7 +8,7 @@
 // and reacting to three action ids; the damage filter (fn_71004d2e14) that lets the hits named by
 // g_unk_71726d86f0, g_unk_71726d8700 and four hashes through with their flags; and the collider switch
 // (fn_71004d2cc4) turning the colliders on while the locator g_unk_7101649bb8 is between -400 and 50 high.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/Matrix44.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"

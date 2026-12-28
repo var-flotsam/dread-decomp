@@ -1,6 +1,6 @@
 // CWaterTriggerChangeComponent unit (unit 1579 of tools/tu_map.py): the water level at the current
-// time of a change, eased (fn_7100076850) between the start and end levels. Names and layouts are
-// placeholders.
+// time of a change, eased (fn_7100076850) between the start and end levels.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkTU53.h"
 #include "types.h"
 

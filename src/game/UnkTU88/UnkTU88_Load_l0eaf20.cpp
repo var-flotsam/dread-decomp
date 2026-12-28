@@ -1,6 +1,7 @@
 // Unit 88 of tools/tu_map.py: the resource registry loads the resource a key names. The type's record
 // gives the class to build and the load's flags; the new object is loaded and, when that works, put in
-// the registry's path map and in its type's own path map. Names and layouts are placeholders.
+// the registry's path map and in its type's own path map.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkCache.h"
 #include "base/UnkResKey.h"
 #include "base/global/CRntVector.h"

@@ -1,6 +1,7 @@
 // CTakumakuAIComponent's unit (tools/tu_map.py unit 1079): the layer weight forwarded to the anim tree
 // (fn_71006d6038), the timeline id picked for an event (fn_71006d5990) and the sideways reach of an
-// animation's motion (fn_71006d4fdc). Names and layouts are placeholders.
+// animation's motion (fn_71006d4fdc).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 
 #include "base/math/Matrix44.h"

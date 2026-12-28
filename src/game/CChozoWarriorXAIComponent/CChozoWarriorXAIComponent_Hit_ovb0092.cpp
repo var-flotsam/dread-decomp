@@ -4,7 +4,8 @@
 // fn_71004530fc does. After the base step (fn_71004990ac), while the manager's value (fn_7100da9260) is
 // set (fn_710048f3c4): unless the player (+0x278 of the owner) is in an ultimate grab attack, runs
 // fn_710048ecbc, the player's slot 0x178 and fn_7101134420 with the entry at +0x14dd0; then
-// fn_7100da928c. Names and layouts are placeholders.
+// fn_7100da928c.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "base/reflection/CClass.h"
 #include "base/reflection/UnkClassGetters.h"

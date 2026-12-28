@@ -1,8 +1,8 @@
 // CGooplotAIComponent's unit (tools/tu_map.py): fn_710059bdec runs the base handler (fn_7101108c9c)
 // and then, unless the owner's +0x218 object is in state 3 (fn_71010cc3a4), builds a damage request
 // (fn_71008c0c74) with flags 0x800, or 0x40000 when the argument's +0x2f8 object passes
-// fn_710092b6f8, copies it (fn_71008c1090) and hands the copy to fn_710059bea4. Names and layouts
-// are placeholders.
+// fn_710092b6f8, copies it (fn_71008c1090) and hands the copy to fn_710059bea4.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CEnemyMovement.h"
 #include "game/CMeleeComponent.h"
 #include "game/UnkTU1370.h"

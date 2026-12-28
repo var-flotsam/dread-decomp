@@ -1,7 +1,7 @@
 // CWaterPlatformUsableComponent unit (tools/tu_map.py): sets the delay before the platform moves (+0x5b8, a
 // countdown) from the water level of the owner's bone-control entry (as fn_7100aa6898 reads it), eased ("qq") and
-// scaled by +0x560, sends the owner's +0x220 sub-object a fixed hash with mode 0 and runs fn_7100aa5980. Names and
-// layouts are placeholders.
+// scaled by +0x560, sends the owner's +0x220 sub-object a fixed hash with mode 0 and runs fn_7100aa5980.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../game_s2/UnkSpitSend.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"

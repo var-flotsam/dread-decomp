@@ -1,6 +1,7 @@
 // Copy assignment of a byte array (base::global::CRntVector<u8>; base::reflection's unit): the array grows
 // to the other's capacity when it is smaller (the old bytes, none after the count is cleared, are
 // copied over and the old array freed), then the other's bytes are copied in (fn_71000e1980).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <string.h>
 
 #include "base/global/CRntVector.h"

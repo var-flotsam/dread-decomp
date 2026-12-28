@@ -3,7 +3,7 @@
 // plays layer 0xb, calls fn_710067342c with 1, hooks the callback fn_71006741bc (link at +0x38, handle at
 // +0x50) up to the class, as src/game/CChozoWarriorXGlaiveSpinAttack/UnkAttackTrackLink_b54.cpp, and hands the
 // owner's navigation object (+0x298) a kind-5 parameter block (game_s2/UnkParams.h, fn_71006f4b0c with 1).
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CAbilityGhostAura.h"
 #include "game/CAnimationComponent.h"
 #include "game/CSabotoruTurnInDoorAttack.h"

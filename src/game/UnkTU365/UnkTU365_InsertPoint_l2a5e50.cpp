@@ -1,6 +1,7 @@
 // Unit 365 (tools/tu_map.py, hint navmesh::CNavMeshGenerator): inserts a point into a sorted pair of
 // parallel singly linked lists (points and their keys along a direction), unless a point with the same key
-// (within a thousandth) is already there. Names and layouts are placeholders.
+// (within a thousandth) is already there.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/global/CRntVector.h"

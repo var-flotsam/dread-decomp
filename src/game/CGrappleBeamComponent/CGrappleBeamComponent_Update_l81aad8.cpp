@@ -1,6 +1,6 @@
 // Unit 1277 (CGrappleBeamComponent): per-frame update of the grapple: advances its timer, re-aims the beam at
 // the grapple point and, while attached, lets go when the point asks for it (state 3 to state 4).
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 
 #include "base/math/Vector3.h"

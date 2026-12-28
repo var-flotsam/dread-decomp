@@ -1,7 +1,8 @@
 // Swap-erase from a flat map of 8-byte values (+0) and string-id keys (+8), count at +0x10: the
 // erased key is released, the last value and key are moved into the freed slot (the moved-from key
 // left empty, then released), and the slot's value is answered. fn_710021d6ec (unit 322) and its
-// identical copy fn_71002332e0 (unit 341). Names and layouts are placeholders.
+// identical copy fn_71002332e0 (unit 341).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkDestructors.h"
 #include "types.h"
 

@@ -1,6 +1,6 @@
 // CCharClassSoundEvent's unit (tools/tu_map.py unit 2297): the event plays its sound (fn_7100cdc2f0) with
-// its parameters and the given target, unless the GUI (g_unk_7101d47330) answers fn_7101198688. Names
-// and layouts are placeholders.
+// its parameters and the given target, unless the GUI (g_unk_7101d47330) answers fn_7101198688.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "base/snd/SoundHandle.h"
 #include "game/UnkTU0.h"

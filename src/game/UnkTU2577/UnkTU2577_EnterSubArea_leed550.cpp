@@ -1,6 +1,6 @@
 // CSubAreaManager::CTunableSubAreaManager unit (tools/tu_map.py unit 2577): enters a sub-area; for the current one
-// without the flag, makes current the sub-area whose polygon holds the camera boundary. Names and layouts are
-// placeholders.
+// without the flag, makes current the sub-area whose polygon holds the camera boundary.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "base/math/CVector.h"
 #include "base/reflection/UnkClassGetters.h"

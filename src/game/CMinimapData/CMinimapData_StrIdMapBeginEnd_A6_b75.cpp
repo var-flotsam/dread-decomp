@@ -1,5 +1,6 @@
 // Unit 2563 (tools/tu_map.py): begin/end slots of a CStrId-keyed flat map of 0x60-byte records
 // (destroyed by fn_7100e4a1d0). Shape in UnkStrIdIterBeginEnd_A6_b75.h.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "UnkStrIdIterBeginEnd_A6_b75.h"
 #include "game/UnkTU2563.h"
 

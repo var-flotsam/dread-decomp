@@ -27,7 +27,7 @@ tables that this merges in (a header is never edited by hand), and a third file 
       (`field_0x50`) when none is known (the rules for names are CLAUDE.md's), `source` what they rest on, ending
       in `(checked #N)` once a second reader has read name and note against the code, `note` a comment written
       after it (above it when it starts "Documented unknown": data/documented_unknowns.csv). A snake_case name
-      is taken as inferred (INFERRED_NAMES): the note says so only of a name of another form, and says where a
+      is taken as a guess (INFERRED_NAMES): the note says so only of a name of another form, and says where a
       snake_case name that is not inferred comes from. A member whose
       type spells void* starts its note "Untyped by design" (an erasure a developer would write) or "Pointee's
       class not known yet" (tools/refl_families.py reads these; UNTYPED_BY_DESIGN), and the second kind's note goes
@@ -119,6 +119,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from dread import global_names  # noqa: E402
 from dread.declared_class import CLASS_BLOCK, declared_class_block  # noqa: E402
+from dread.names import GUESSES  # noqa: E402
 
 ROOT =Path(__file__).resolve().parent.parent
 OUT = ROOT / "include" / "reflected"
@@ -768,8 +769,8 @@ CLASS_NAMESPACE_NOTE = "is a class with no declaration yet; the namespace stands
 
 # Said once per header, not in each member's note: the names chosen here are in snake_case (the game's own are not).
 # A snake_case name with a source has it in its note; an inferred name of another form says so there.
-INFERRED_NAMES = ("// A member's name in snake_case is inferred unless its comment says whose it is, and may be wrong:\n"
-                  "// data/class_members.csv says what it rests on and whether it was checked.")
+INFERRED_NAMES = ("// A member's snake_case name is a guess unless its comment says whose it is or data/class_members.csv marks "
+                  "it checked.")
 
 
 def inferred_form(m: Member) -> bool:
@@ -804,6 +805,7 @@ def header(name: str, types: dict[str, dict], fields: dict, extra: Extra = NO_EX
                  else "// at their offsets."]
         if any(inferred_form(m) for m in members(name, fields, extra)):
             head.append(INFERRED_NAMES)
+    head.append(GUESSES)
     return "\n".join([*head, *incs, "", *lines]) + "\n"
 
 

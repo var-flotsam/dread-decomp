@@ -1,5 +1,6 @@
 // behaviortree::CVulkranChaseAction: the update. Runs its three steps (each always), and answers 2
-// (running) when all of them hold, else 6. Names and layouts are placeholders.
+// (running) when all of them hold, else 6.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/behaviortree/CVulkranChaseAction.h"
 #include "types.h"
 

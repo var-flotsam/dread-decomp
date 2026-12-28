@@ -1,6 +1,7 @@
 // base::reflection's unit (tools/tu_map.py, unit 2610): the destructor of the 0xd0-byte object
 // fn_7100fa45a4 constructs: the two lists, the nine ids, the four leading ids, then the base destructor
-// fn_7101043934. Names and layouts are placeholders.
+// fn_7101043934.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"

@@ -2,7 +2,8 @@
 // manager (g_unk_7101d47320) gets the draw key -0x87, stops the videos 0x49 and 0x4a and plays 0x48 (the
 // title backgrounds of src/tables/video_map_7100ef378c.cpp), the old sound (+0x30) fades out, a new sound
 // (group 7, volume 1.4) is started and kept there, the main menu's sound is started (11.0) and the state is
-// cleared. Names and layouts are placeholders.
+// cleared.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkDestructors.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CRntString.h"

@@ -1,5 +1,6 @@
 // CVulkranAIComponent's unit: picks the aim pattern again (keeping the old one when none fits), counts the spit timer
-// down, spawns a magma ball at the next aim entry and picks the next delay. Names and layouts are placeholders.
+// down, spawns a magma ball at the next aim entry and picks the next delay.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <stdlib.h>
 
 #include "base/global/CStrId.h"

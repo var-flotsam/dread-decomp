@@ -1,7 +1,8 @@
 // CMissileMovement unit (tools/tu_map.py unit 1618): when the sound player's object (fn_7100ed77a0) has a
 // collision component with a record for it, takes the transform of the bone the record names from the
 // component owner's model, moves it to the missile's position, offsets it and hands the result to
-// `target` (slot 0x168). Names and layouts are placeholders.
+// `target` (slot 0x168).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/Matrix44.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"

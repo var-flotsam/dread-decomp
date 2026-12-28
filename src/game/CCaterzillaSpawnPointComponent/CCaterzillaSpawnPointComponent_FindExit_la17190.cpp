@@ -1,7 +1,7 @@
 // CCaterzillaSpawnPointComponent unit (tools/tu_map.py unit 1527): finds the link whose actor lies
 // within 70 units of `pos` and faces a usable way out (its axis, column 2 of its transform, or column 1
 // for the "spawnpointslidle..." actors), storing the distance and returning the index (-1 for none).
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 
 #include "base/math/Matrix44.h"

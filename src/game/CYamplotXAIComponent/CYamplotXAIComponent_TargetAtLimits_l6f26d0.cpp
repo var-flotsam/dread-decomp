@@ -1,6 +1,6 @@
 // CYamplotXAIComponent unit: whether the target's body overlaps a 200 by 200 box at either of the owner's
-// kind-2 limits (fn_71010fc864), each moved out by twice the owner's radius. Names and layouts are
-// placeholders.
+// kind-2 limits (fn_71010fc864), each moved out by twice the owner's radius.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/CVector.h"
 #include "base/math/Matrix44.h"
 #include "game/UnkActor.h"

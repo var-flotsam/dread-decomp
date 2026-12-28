@@ -1,7 +1,8 @@
 // CChozoCommanderPowerPulseAttack's unit (tools/tu_map.py unit 655): where the pulse goes (fn_7100439bd8).
 // An owner facing a side of the commander's range (+0x15d1c, ends at +0 and +8) closer to that end than the
 // attack's distance (+0x10c of its definition) targets its own position moved by that distance away from
-// the end; otherwise the ground attack's choice (fn_710042bb48) decides. Names and layouts are placeholders.
+// the end; otherwise the ground attack's choice (fn_710042bb48) decides.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/Matrix44.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"

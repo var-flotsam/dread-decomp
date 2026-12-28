@@ -1,5 +1,6 @@
 // The string heap's size-class setup: allocates the class's memory, block headers and free
 // stack, then gives every block its slice of the memory (zeroed) and pushes it as free.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <string.h>
 
 #include "base/global/UnkStringHeap.h"

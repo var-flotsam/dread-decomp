@@ -1,5 +1,6 @@
 // CSluggerSpitAttack's unit: runs the aim query fn_71006c1c04 and, when it succeeds or no aim is held
-// yet, keeps its answer (the track, three points and three angles). Names and layouts are placeholders.
+// yet, keeps its answer (the track, three points and three angles).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CSluggerSpitAttack.h"
 #include "game/UnkTU365.h"
 #include "game/UnkXformNode.h"

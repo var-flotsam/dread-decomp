@@ -1,6 +1,7 @@
 #pragma once
 
-// UnkRefPtr_7100d40ba0: one definition for the 2 sources that each wrote it out. Name and layout are placeholders.
+// UnkRefPtr_7100d40ba0: one definition for the 2 sources that each wrote it out.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkCollectionIter.h"
 #include "base/global/CStrId.h"
 #include "base/global/UnkTwoStepStrId.h"

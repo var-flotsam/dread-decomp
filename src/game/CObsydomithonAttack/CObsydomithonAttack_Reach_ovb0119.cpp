@@ -2,8 +2,8 @@
 // reach. With an AI component (+0x240 of the owner) and an actor to act against
 // (fn_7100d7c990), the attack check (slot 0x58) runs on a query built from the AI's attack
 // parameters (+0x1168, fn_71002c6f80, as CScourgeTongueSlashAttack_Tongue_ovb0115.cpp builds it)
-// with both distances set to the x distance to the target, and the AI's mode (+0x1140). Names and
-// layouts are placeholders.
+// with both distances set to the x distance to the target, and the AI's mode (+0x1140).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 #include "base/UnkVtableList.h"
 

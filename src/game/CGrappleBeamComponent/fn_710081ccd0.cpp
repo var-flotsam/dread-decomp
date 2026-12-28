@@ -2,8 +2,8 @@
 // sorted nearest first by distance from the comparator's point, with each entry's position taken
 // at z = 0. Entries within 0.1 (squared distance) of each other put one whose object matches the
 // comparator's mask first. The caller is fn_710081c834. The swaps are inlined in the game's copy
-// despite their size, so the entry has its own always-inline swap with std::swap's steps. Names
-// and layouts are placeholders.
+// despite their size, so the entry has its own always-inline swap with std::swap's steps.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <algorithm>
 #include "base/math/CVectorOps.h"
 #include "types.h"

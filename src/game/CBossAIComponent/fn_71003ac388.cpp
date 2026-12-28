@@ -1,7 +1,8 @@
 // CBossAIComponent's unit (tools/tu_map.py): the destructor. Its vtable, then its members in reverse:
 // two callback lists with a string id between them, the render item pair, a small fixed list, three
 // more callback lists, two string ids and the array of polymorphic entries; then the base AI
-// component's destructor. Names and layouts are placeholders.
+// component's destructor.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkCloneHelpers.h"
 #include "base/UnkDestructors.h"
 #include "base/global/CRntVector.h"

@@ -1,6 +1,7 @@
 // CThreadSafeDevice (unit 68): splits a file-path id "device:path" into the device's string id and
 // the path after the colon; a path without a colon has no device, and the empty path gives two
-// empty ids. Names and layouts are placeholders.
+// empty ids.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <string.h>
 
 #include "../../../game_aca57c/UnkBufferString.h"

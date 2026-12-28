@@ -1,4 +1,5 @@
 // CGameManager (unit of CGameManager::CTunableGameManager): clears a flag on every trigger.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/CTriggerComponent.h"

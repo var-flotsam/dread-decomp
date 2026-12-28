@@ -1,5 +1,6 @@
 // Unit 2566 (minimap): finds the record chained under a key in a hash table of records and returns its part at an
-// index, constructing the parts up to that index first. Names and layouts are placeholders.
+// index, constructing the parts up to that index first.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkTU2566.h"
 #include "game/UnkTU2567.h"
 #include "types.h"

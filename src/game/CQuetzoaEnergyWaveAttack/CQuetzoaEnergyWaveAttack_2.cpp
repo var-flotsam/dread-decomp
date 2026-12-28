@@ -1,5 +1,6 @@
 // CQuetzoaEnergyWaveAttack: offsets a position (fn_7100645568) by 211 units against the sign of the
-// facing value and 78 units up. Names and layouts are placeholders.
+// facing value and 78 units up.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkVec3.h"
 #include "types.h"
 

@@ -1,7 +1,8 @@
 // Unit 267's property setter (tools/tu_map.py; no class hint): copies a value into the field its
 // reflected type names (a 12-byte vector, flags set from a float, the second vector, a flag raised
 // from the third one). The type objects are the unit's own (pointers set by its static
-// initialiser). Names and layouts are placeholders.
+// initialiser).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 
 struct UnkTypeInfo_ovb0259 {

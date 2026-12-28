@@ -2,7 +2,8 @@
 // component's constructor (fn_710036932c), the class's vtable (0x7101a4f7f0), then its own state from
 // +0x146c8: a pair of 1.0 scales, two allocator-backed lists (the 0x48-byte object of
 // src/game/CAIComponent/UnkAIDeviceList.cpp, base vtable 0x7101a20998, final 0x7101a20950) and two
-// cleared runs, then the virtual at slot 3. Names and layouts are placeholders.
+// cleared runs, then the virtual at slot 3.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "game/CBehaviorTreeAIComponent.h"
 #include "game/CHecathonAIComponent.h"

@@ -1,6 +1,7 @@
 // CSamusModelUpdaterComponent's unit (tools/tu_map.py unit 1427): when the suit model is pending (+0x219), selects
 // the model named for the best suit the inventory holds ("Hyper", "Gravity", "Varia", else "Default"), then
-// shows one of two parts by whether Samus holds the central unit energy. Names and layouts are placeholders.
+// shows one of two parts by whether Samus holds the central unit energy.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "game/CInventoryComponent.h"
 #include "game/CModelUpdaterComponent.h"

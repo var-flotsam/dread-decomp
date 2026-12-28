@@ -1,6 +1,7 @@
 // CSluggerSpitAttack unit: picks one of four ids by whether the animation allows it and whether the
 // target lies behind the owner's facing (+0x8 column of its matrix). The empty id when there is no owner
-// or no target. Names and layouts are placeholders.
+// or no target.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/Matrix44.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkClassGetters.h"

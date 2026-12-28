@@ -1,7 +1,7 @@
 // CRockDiverAIComponent's unit (tools/tu_map.py): after the base update, while the state at +0x146dc is 1
 // and the owner is within the tunable radius (+0x50c) of the point at +0x146d0, the squared distance over
 // the scale at +0x146e0, clamped to [0, 1], goes to +0x146e4 and into the owner's property bag.
-// Names are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkBehaviorTree.h"
 #include "types.h"
 #include "../../game_s7/PropertyBagS7.h"

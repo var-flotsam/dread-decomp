@@ -1,7 +1,8 @@
 // base::file::CPackManagerDevice's unit (tools/tu_map.py unit 66: 0x7100089284-0x710008b6d4): the
 // device over the game's .pkg packs ("packs", 0x88 bytes; the name comes from reflection) and the
 // pack sets object that queues pack loads for its "PackLoaderThread" (0x1348 bytes,
-// base/file/UnkFileDevice.h). Names and layouts are placeholders inferred from the code.
+// base/file/UnkFileDevice.h).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 
 #include <stdio.h>
 

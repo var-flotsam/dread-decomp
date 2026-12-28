@@ -1,6 +1,6 @@
 // A deleting destructor in an unnamed unit (0x71006f3390-0x71006f379c; the shape of fn_7100a5054c
 // without a base): restore the vtable, destroy the two members (fn_7100d62bd8) and free the object.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkTU1110.h"
 #include "game/logic/collision/CPolygonCollectionShape.h"
 #include "types.h"

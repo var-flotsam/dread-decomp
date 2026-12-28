@@ -3,6 +3,7 @@
 // kind-5 parameter block (game_s2/UnkParams.h); then the class is sent the animation id at +0x38 with
 // mode 0 (as src/game_s2/UnkSpitSend.h). Names and layouts are placeholders (the action's layout is
 // CAgitateInNervousnessAction.cpp's).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../../game_s2/UnkSpitSend.h"
 #include "game/UnkAIComponent.h"
 #include "game/UnkActor.h"

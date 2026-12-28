@@ -1,6 +1,6 @@
 // CFulmiteBellyMineAIComponent's unit: probes the segment from the owner down its up axis (twice its radius)
 // and, with ground there, sends the owner's +0x298 a kind-5 block and sets the mine's flag.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkDestructors.h"
 #include "base/math/CVector.h"
 #include "base/math/CVectorOps.h"

@@ -1,6 +1,7 @@
 // Unit 2661 (CCutscene::CTunableCutscene): the name of the first node with a payload under an object's
 // "DC_Root" node: among the root's children (a sorted copy), the first that has children of its own and a
-// payload, or a payload node under it; the empty id when there is none. Names and layouts are placeholders.
+// payload, or a payload node under it; the empty id when there is none.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/ReflectedAttributes.h"

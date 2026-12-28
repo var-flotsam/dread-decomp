@@ -3,7 +3,8 @@
 // the player (fn_710089f7a8: while active and the description says so, only without the varia or
 // gravity suit), and the two places that hand the jet's sound target (+0x2b8 of the owner) a volume
 // by strength band on every channel (fn_710071a398): setting the strength (fn_710089f238) and the
-// restart (fn_710089eed0). Names and layouts are placeholders.
+// restart (fn_710089eed0).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "game/CAudioComponent.h"

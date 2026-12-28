@@ -1,5 +1,6 @@
 // Unit 55 of tools/tu_map.py: rounds both components of a 2D float vector to the nearest multiple of 10
-// (halves away from zero). Names are placeholders.
+// (halves away from zero).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 
 struct UnkVec2fR {

@@ -1,6 +1,7 @@
 // UnkTU2563 (CMinimapData's unit): welds a mesh's vertices. Vertices within 0.001 of one already kept
 // are dropped, the indices are pointed at the kept vertices, and the vertex array is rebuilt from them
-// in the order they were first seen. Names and layouts are placeholders.
+// in the order they were first seen.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/BlockFreeList.h"

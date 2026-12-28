@@ -6,6 +6,7 @@
 //
 // base/UnkStrIdPathPair.h has the same layout under a placeholder name, with ids that hold the
 // string as their own member; it is not made an alias of this yet (see the journal, 2026-11-15).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 
 #include "base/UnkPooledStrId.h"
 #include "base/global/CFilePathStrId.h"

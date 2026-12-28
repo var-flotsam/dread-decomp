@@ -1,6 +1,6 @@
 // CTunableMenuHelperClass' unit (tools/tu_map.py): takes an id's text after its last '|', and when it starts
-// with the first of two global ids, sets `out` to the rest, without the second id when it follows. Names and
-// layouts are placeholders.
+// with the first of two global ids, sets `out` to the rest, without the second id when it follows.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntString.h"
 #include "base/global/CRntStringAssign.h"
 #include "base/global/CStrId.h"

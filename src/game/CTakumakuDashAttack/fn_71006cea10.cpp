@@ -2,7 +2,7 @@
 // the owner's Takumaku AI component (+0x30), resets the state, timers and flags, listens to the owner's
 // animation (+0x220) through the link at +0x40, then faces the owner's navigation (+0x298) and movement
 // (+0x218) along one of two constant directions (mirrored when the dash animation is a turn track).
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/Matrix44.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"

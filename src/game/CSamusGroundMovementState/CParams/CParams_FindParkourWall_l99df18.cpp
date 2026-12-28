@@ -1,5 +1,6 @@
 // The CSamusGroundMovementState::CParams unit: whether Samus runs into a wall that they can get over (nothing in the
-// way above it, something to stand on past it), with the distance to it stored. Names and layouts are placeholders.
+// way above it, something to stand on past it), with the distance to it stored.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 
 #include "base/math/CVector.h"

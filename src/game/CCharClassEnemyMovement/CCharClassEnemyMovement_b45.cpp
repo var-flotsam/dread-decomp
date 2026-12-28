@@ -1,6 +1,7 @@
 // CCharClassEnemyMovement's unit (tools/tu_map.py): the new angular speed of the
 // CCharClassOverrideAngularSpeedTrack the actor's animation (+0x220) plays, else the movement's own
-// value at +0x6c. Names are placeholders.
+// value at +0x6c.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/reflection/UnkClassGetters.h"
 #include "game/UnkActor.h"
 #include "game/UnkAnimationComponent.h"

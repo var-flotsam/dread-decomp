@@ -2,7 +2,8 @@
 
 // The string pool's heap (g_unk_7101d58d40): six size classes of 16 to 512 bytes, each a fixed
 // number of blocks carved from one allocation of the default allocator, with a stack of the
-// free ones. fn_7100084030 allocates, fn_7100084144 frees. Names and layouts are placeholders inferred from the code.
+// free ones. fn_7100084030 allocates, fn_7100084144 frees.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 
 #include "base/global/CRntVector.h"
 #include "types.h"

@@ -1,5 +1,6 @@
 // UnkTU811 (CEmmyAIComponent's unit): clears the detection state, marks the player detected when it stands
-// within the range of the current mode, then refreshes the chase flag. Names and layouts are placeholders.
+// within the range of the current mode, then refreshes the chase flag.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/CVectorOps.h"
 
 #include "game/UnkActor.h"

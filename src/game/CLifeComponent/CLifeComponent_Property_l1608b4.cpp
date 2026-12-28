@@ -1,7 +1,7 @@
 // CLifeComponent's unit (tools/tu_map.py unit 2715): the property handler. Writes out the maximum life (+0x50), a
 // flag for state 2, the current life (+0x54) and its share of the maximum; reads three floats, a name and
-// runs a refresh. Other properties go to the base handler (fn_71010c4250). Names and layouts are
-// placeholders.
+// runs a refresh. Other properties go to the base handler (fn_71010c4250).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../game_s7/UnkPropS7.h"
 #include "base/global/CRntString.h"
 #include "game/CLifeComponent.h"

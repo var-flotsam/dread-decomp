@@ -3,8 +3,8 @@
 // a fixed request with mode 0 (descriptors as UnkSpitSend, src/game_s2/UnkSpitSend.h), clears the
 // flag, hands the hash of the id at +0x510 of the object at +0x146c8 to the owner's +0x228
 // (fn_7101172780), clears +0x146d8..+0x146dd and calls fn_71005cb6b4(1); otherwise, when the flag
-// at +0x146df is set, clears it and stops the three layers with 1 for the last. Names are
-// placeholders.
+// at +0x146df is set, clears it and stops the three layers with 1 for the last.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../game_s2/UnkSpitSend.h"
 #include "base/global/CStrId.h"
 #include "game/CAnimationComponent.h"

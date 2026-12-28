@@ -1,6 +1,6 @@
 // CCharClassHydrogigaAIComponent's unit (tools/tu_map.py; the name from reflection): the first
 // entry of the pointer array at +0x528 (count at +0x530) whose key (+8) equals *key, or null.
-// Names are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 
 struct UnkHydrogigaEntry_b45a2 {

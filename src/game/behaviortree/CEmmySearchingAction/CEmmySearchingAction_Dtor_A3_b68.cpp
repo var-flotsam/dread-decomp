@@ -2,7 +2,8 @@
 // constructor fn_710051d360 stores it), the embedded list owner at +0x12af8 (vtable 0x7101a47f48, its list
 // base at +8 emptied as in src/game/CEmmyAIComponent/UnkListOwnerDeletingDtor_b47.cpp), the path object at
 // +0x68 (fn_71002ad0dc), the linked secondary base at +0x40 (refl_ReleaseLink), then the base's destructor
-// fn_7100393ea0. Names are placeholders.
+// fn_7100393ea0.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkDestructors.h"
 #include "game/CAbilityGhostAura.h"
 #include "game/behaviortree/CBaseAction.h"

@@ -1,5 +1,6 @@
 // Default constructor of a record: a null head, the default string id, an unset index, a sub-object and
 // two growable arrays (growth step 10, flags 0x57), followed by cleared state words.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/global/CRntVector.h"

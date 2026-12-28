@@ -1,6 +1,6 @@
 // CAreaFXComponent unit (unit 1263): puts a position at the owner's anchor point, pushes it back along the normal
-// of whatever the owner's collision shape hits on the way, and moves the owner there. Names and layouts are
-// placeholders.
+// of whatever the owner's collision shape hits on the way, and moves the owner there.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/CVector.h"
 #include "base/math/CVectorOps.h"
 #include "base/math/IsNear.h"

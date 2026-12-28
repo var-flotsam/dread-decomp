@@ -1,5 +1,6 @@
 // CBreakableHintComponent's unit: grows a byte array and its parallel string-id name array (+0x8) to
-// `capacity`: the bytes are copied, the keys moved over and released. Names and layouts are placeholders.
+// `capacity`: the bytes are copied, the keys moved over and released.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 #include <string.h>
 

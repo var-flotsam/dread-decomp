@@ -2,8 +2,8 @@
 // game's main function (src/engine/HostArguments.cpp) calls after the render manager is set up. It
 // creates the game's managers that don't exist yet (each from the default allocator, built by its
 // constructor function) and runs their start-up step, sets an empty string through fn_710109cc50,
-// gives the game manager a first step, and ends the console's start-up logo. Names and layouts are
-// placeholders inferred from the code.
+// gives the game manager a first step, and ends the console's start-up logo.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <nn/oe.h>
 
 #include "base/global/CRntVector.h"

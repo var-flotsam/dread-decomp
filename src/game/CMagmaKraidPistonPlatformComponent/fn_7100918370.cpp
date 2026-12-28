@@ -1,6 +1,7 @@
 // CMagmaKraidPistonPlatformComponent's unit (tools/tu_map.py 1404): sets up the piston's state machine at +0x40,
 // registering its four states once by id and binding their callbacks to the component, then asks for state 1
-// and enters it unless the machine is locked. Names and layouts are placeholders.
+// and enters it unless the machine is locked.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkCountedArray.h"
 #include "types.h"
 

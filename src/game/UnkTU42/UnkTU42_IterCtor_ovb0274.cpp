@@ -1,7 +1,7 @@
 // Unit 42 of tools/tu_map.py: the constructor of the filtered walk (UnkTU42_Iter_ovb0274.cpp):
 // everything cleared except the two default masks, each the complement of a guarded zero
-// (two guarded statics apiece; the second is all timeline layers), and the active flag set. Names and
-// layouts are placeholders.
+// (two guarded statics apiece; the second is all timeline layers), and the active flag set.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/timeline/TLayers.h"
 #include "types.h"
 

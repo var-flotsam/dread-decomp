@@ -1,6 +1,6 @@
 // Unit 365 (navmesh::CNavMeshGenerator): rebuilds a mesh's per-cell record tables, then, for every navmesh
 // item in the scene, records what each of its stages changes in them and leaves the item in its first stage.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "UnkClone.h"

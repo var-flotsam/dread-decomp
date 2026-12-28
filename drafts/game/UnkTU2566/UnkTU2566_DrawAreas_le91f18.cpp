@@ -1,6 +1,7 @@
 // Unit 2566 (minimap manager): draws the areas of the scenario's map: the E.M.M.I. zones, the hot and cold
 // rooms, the lava and water pools and the hint spots not used yet, each in the tunable's colour, and hands the
-// lists to the pass's object. Names and layouts are placeholders.
+// lists to the pass's object.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkCloneHelpers.h"
 #include "base/UnkCollectionIter.h"
 #include "base/global/CRntVector.h"

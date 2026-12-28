@@ -2,7 +2,8 @@
 // `count` characters to the localized text of src/base/global/UnkLanguageTextCopy.cpp (0x20 bytes:
 // a vtable, the characters at +0x8, their count at +0x10, an allocator at +0x18). The old buffer is
 // freed unless it is the shared empty string; the new one comes from the text's allocator (the
-// default one when null, flags 0x11). Names and layouts are placeholders.
+// default one when null, flags 0x11).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <stddef.h>
 
 #include "base/global/CRntVector.h"

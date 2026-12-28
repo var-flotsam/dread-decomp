@@ -1,5 +1,6 @@
 // Unit 2611 (tools/tu_map.py): makes the setup named by an id the current one of a setup state: records it on
-// the id vector, hands every kind over and refreshes the name set. Names and layouts are placeholders.
+// the id vector, hands every kind over and refreshes the name set.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkCloneRecords.h"
 #include "base/global/CStrId.h"
 #include "game/UnkGameManager.h"

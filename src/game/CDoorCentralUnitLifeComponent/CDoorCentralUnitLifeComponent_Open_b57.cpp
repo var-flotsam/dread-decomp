@@ -1,9 +1,10 @@
 // CDoorCentralUnitLifeComponent's unit (tools/tu_map.py): fn_71008ca700 sends the owner's (+0x30)
 // sub-object at +0x220, when there is one, the hash of "shieldopened" (flag set) or "shieldopen" with
 // mode 0 (as UnkSpitSend, src/game_s2/UnkSpitSend.h), then calls fn_710024fa0c(0) on the owner's
-// object fn_71005012bc finds, if any. Names are placeholders. The flag is a bool (only a bool
+// object fn_71005012bc finds, if any. The flag is a bool (only a bool
 // parameter gives the original's branch order); the older declarations in
 // CCentralUnitComponent_b46.cpp and CDoorCentralUnitLifeComponent_Send_b56.cpp say u32.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../game_s2/UnkSpitSend.h"
 #include "base/global/CName.h"
 #include "game/CActorComponent.h"

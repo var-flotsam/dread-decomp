@@ -1,6 +1,7 @@
 // Unit 356 (navigation mesh query state): one step of the search. It takes the cheapest open node, stops when that
 // one reaches the goal, and opens the nodes it leads to: through the links, and through the sides of its cell or
-// the sides next to its own. Returns whether the search goes on. Names and layouts are placeholders.
+// the sides next to its own. Returns whether the search goes on.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkCountedArray.h"
 #include "base/math/CVector.h"
 #include "game/InitNavQueryFromActor.h"
@@ -32,8 +33,6 @@ typedef base::UnkCountedArray<UnkNavOpenNode_l281838*, 1200> UnkNavOpenList_l281
 
 void fn_7100281838(UnkNavOpenList_l281838* open);
 void fn_7100283970(UnkNavMeshQueryState* self);
-u32 fn_7100283204(UnkNavSearchState* self, UnkNavNodeHead* node);
-u32 fn_71002842e4(UnkTU356Search* self, UnkTU356Node* node);
 bool fn_710027c7c4(Mesh* mesh, u16* cell, u8* side, u32 flags, f32 limit);
 
 // The query, as far as the step reads it.

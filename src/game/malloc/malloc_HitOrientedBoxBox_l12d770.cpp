@@ -1,5 +1,6 @@
 // Unit 110 (2D geometry): a moving oriented box against a segment: the segment is taken into the box's
-// frame and the contact back to the world's. Names and layouts are placeholders.
+// frame and the contact back to the world's.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/CVector.h"
 #include "base/math/CVectorOps.h"
 #include "base/math/UnkSegment2D.h"

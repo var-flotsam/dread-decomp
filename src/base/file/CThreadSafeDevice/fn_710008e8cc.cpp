@@ -2,6 +2,7 @@
 // flag and stops the object at 0x18 through its slot 0x28; when it owns a mutex (flag at 0x20),
 // finalizes it (fn_7100066918) and frees it (pointer at 0x28); then releases the string id at
 // 0x10. It has no base destructor. Called only through the vtable.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 
 #include <new>
 

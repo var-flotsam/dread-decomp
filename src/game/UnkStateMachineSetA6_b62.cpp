@@ -1,7 +1,8 @@
 // More callers that request a state from a component's small state machine (the template of
 // src/game/UnkStateMachineSet_b61.cpp, copied here: the machine of src/game/UnkStateMachineUpdate_b59.cpp
 // embedded at some offset, followed by a "busy" flag at +0xa8). One template per (last state, "none"
-// value), instantiated per component and machine offset. Names are placeholders.
+// value), instantiated per component and machine offset.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CAccessPointComponent.h"
 #include "game/UnkSaveGamePair_b54.h"
 #include "game/UnkUsableKeys.h"

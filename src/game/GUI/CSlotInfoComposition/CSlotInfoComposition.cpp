@@ -2,8 +2,8 @@
 // src/reflection/GUI_CSlotInfoComposition.cpp). The constructor: GUI::CDisplayObjectContainer's
 // (fn_71011d8d24), the vtable, no slot (-1), and the display object's set-up (fn_71011cd128). The
 // virtual class getter (vtable slot 0): the class's getter, then its class object, as every
-// reflected class's slot 0 (the others' are generated, src/lifted/). Names and layouts are
-// placeholders.
+// reflected class's slot 0 (the others' are generated, src/lifted/).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/reflection/UnkClassGetters.h"
 #include "game/UnkGuiDisplayObject.h"
 #include "types.h"

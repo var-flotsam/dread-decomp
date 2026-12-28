@@ -1,6 +1,7 @@
 // CCharClassMovementComponent: its constructor (fn_710097b304). The base constructor fn_71011acd10, a
 // cleared word at +0x5c, the vtable, a set flag at +0x58, 4000 at +0x18, then the class-entry pass of
-// base::core::CBaseObject (fn_7100023854). Names and layouts are placeholders.
+// base::core::CBaseObject (fn_7100023854).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/core/CBaseObject.h"
 #include "game/CCharClassComponent.h"
 #include "game/CCharClassMovementComponent.h"

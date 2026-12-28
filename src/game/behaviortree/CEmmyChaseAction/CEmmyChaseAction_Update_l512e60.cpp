@@ -1,7 +1,7 @@
 // behaviortree::CEmmyChaseAction unit (tools/tu_map.py unit 801): the chase's update. Advances the action's
 // timers, lets the EMMY's AI follow its target (or give up on it), and once the chase is lost with no id
-// left it stores "lost" in the AI's blackboard and leaves with status 5; otherwise status 2. Names and
-// layouts are placeholders.
+// left it stores "lost" in the AI's blackboard and leaves with status 5; otherwise status 2.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "base/reflection/CClass.h"
 #include "base/reflection/UnkClassGetters.h"

@@ -1,6 +1,7 @@
 // Unit 198: an orthographic camera's projection: the box of its width and height centred on
 // the axis, between its near and far planes (fn_7100079a9c), stored in the target's matrix at
-// +0x60. Names and layouts are placeholders inferred from the code.
+// +0x60.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 
 #include "base/math/Matrix44.h"
 #include "types.h"

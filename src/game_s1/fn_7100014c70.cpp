@@ -2,6 +2,7 @@
 // "base::animation::EBlendFunction", registers its destructor with atexit and adds it to the registry, then
 // fills two handler records (value pairs taken from the enum info and the first enum's info)
 // and registers both.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkAtExit.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/ReflectedAttributes.h"

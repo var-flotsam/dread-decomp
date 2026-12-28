@@ -1,5 +1,6 @@
 // Unit 1159: when the level rises, places the object at a point tilted by a random angle and picks a
-// random speed and its duration. Names and layouts are placeholders.
+// random speed and its duration.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <stdlib.h>
 
 #include "base/math/Matrix44.h"

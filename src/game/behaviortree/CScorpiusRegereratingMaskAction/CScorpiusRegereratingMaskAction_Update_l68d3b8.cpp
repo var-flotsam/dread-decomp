@@ -2,7 +2,8 @@
 // (g_tunable_char_class_tweak_play_rate_track +0xac) with how far the mask has regenerated and, while the owner is idle, walks the
 // action through its stages (+0x2c): 0 waits for the AI to allow it and turns the owner's target away,
 // 1 waits for the regeneration time, 2 waits and then either sends the animation a request or tells the AI
-// to go on. Names and layouts are placeholders.
+// to go on.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../../../src/game_s2/UnkSpitSend.h"
 #include "base/math/Matrix44.h"
 #include "base/math/Vector3.h"

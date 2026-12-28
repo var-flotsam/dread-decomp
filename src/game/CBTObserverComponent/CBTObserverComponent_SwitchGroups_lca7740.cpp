@@ -1,6 +1,7 @@
 // CBTObserverComponent's unit: hands the tile groups over from one setup's id to another's, switching on or
 // off each group of the new setup that the old one does not also hold (all of them, last first, when the old
-// one is not known). Names and layouts are placeholders.
+// one is not known).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntDictionary.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"

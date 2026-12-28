@@ -1,6 +1,7 @@
 // CCharClassShootActivatorComponent unit: activates the linked entities an activation id names, or all of them.
 // One fixed id only tells the component's own linked actor to play a timeline; any other raises the targets of
-// the first list to one and drops those of the second to zero. Names and layouts are placeholders.
+// the first list to one and drops those of the second to zero.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/CountedRef.h"
 #include "base/UnkDestructors.h"
 #include "base/global/CStrId.h"

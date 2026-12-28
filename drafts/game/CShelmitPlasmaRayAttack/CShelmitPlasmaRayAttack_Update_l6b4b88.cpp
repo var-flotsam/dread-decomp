@@ -1,6 +1,7 @@
 // CShelmitPlasmaRayAttack's unit: the attack's update. Walks its states: waiting (1), choosing the moment to fire by
 // the target's distance and aim (2, 3), firing the ray and ending it when its time is up (4 to 6), and, for the
-// sheltered Shelmit, keeping the aim and the looping actions going (7 to 9). Names and layouts are placeholders.
+// sheltered Shelmit, keeping the aim and the looping actions going (7 to 9).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "base/math/CVectorOps.h"
 #include "base/math/Matrix44.h"

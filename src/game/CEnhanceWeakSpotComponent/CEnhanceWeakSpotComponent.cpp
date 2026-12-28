@@ -1,6 +1,7 @@
 // In the CEnhanceWeakSpotComponent unit: when enabled (+0x3d) and the state at +0x3e changes, stores it
 // and hands the actor (+0x30) the definition's (+0x40) timeline id for the new state (+0x58 on,
-// +0x60 off) (fn_7100d7c828). Names and layouts are placeholders.
+// +0x60 off) (fn_7100d7c828).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkTimelineComponent.h"
 #include "types.h"
 

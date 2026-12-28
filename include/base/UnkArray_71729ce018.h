@@ -1,5 +1,6 @@
 #pragma once
 
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/logic/collision/CShape.h"
 
 // An array-like global: three zero words, a growth step of 10, flags 0xe and the default

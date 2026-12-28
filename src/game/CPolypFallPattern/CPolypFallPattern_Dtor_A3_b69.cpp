@@ -1,6 +1,7 @@
 // CPolypFallPattern's unit (tools/tu_map.py unit 871): a destructor (vtable 0x7101a50368) freeing three
 // arrays of owned objects (game_s2/UnkOwnedList.h's UnkOwnedPtr) at +0x150, +0x128 and +0x100, then the
-// base's destructor fn_71005acee8. Names are placeholders.
+// base's destructor fn_71005acee8.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkDestructors.h"
 #include "base/global/CRntVector.h"
 #include "game/CPolypFallPattern.h"

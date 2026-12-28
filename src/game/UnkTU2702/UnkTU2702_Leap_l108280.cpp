@@ -1,6 +1,7 @@
 // Unit 2702 (a CAIComponent unit): sends the owner's action named for the side the target is on (or the
 // plain one), then, when the owner has a movement, probes the floor below it and launches it toward the
-// target, faced its way. Names and layouts are placeholders.
+// target, faced its way.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkDestructors.h"
 #include "base/math/Matrix44.h"
 #include "base/global/CRntString.h"

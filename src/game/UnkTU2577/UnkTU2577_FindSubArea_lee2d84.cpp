@@ -1,6 +1,6 @@
 // CSubAreaManager::CTunableSubAreaManager unit (tools/tu_map.py unit 2577): fn_7100ee2d84: finds the
 // sub-area of the array at +0x860 (0x188 bytes each) that fn_7100fad66c accepts for the id, or null.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "game/UnkTU2611.h"
 #include "types.h"

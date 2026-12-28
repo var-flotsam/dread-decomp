@@ -1,5 +1,6 @@
 // CEntity: forwarding a call to every component of the entity (the components array at +0xa0,
 // its count at +0xb0) that is a CComponent.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CStrId.h"
 #include "base/math/CVectorOps.h"

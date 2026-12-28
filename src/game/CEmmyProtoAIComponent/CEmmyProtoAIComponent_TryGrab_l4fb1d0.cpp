@@ -1,6 +1,7 @@
 // CEmmyProtoAIComponent's unit (tools/tu_map.py unit 791): starts the prototype EMMI's grab when the player is in
 // reach. The EMMI must be ready, on the side the player looks away from, and close enough for the reach of the
-// player's state 3 to cover the gap between the two shapes. Names and layouts are placeholders.
+// player's state 3 to cover the gap between the two shapes.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkCountedArray.h"
 #include "base/global/CStrId.h"
 #include "base/math/Matrix44.h"

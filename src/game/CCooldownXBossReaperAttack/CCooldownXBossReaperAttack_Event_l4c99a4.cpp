@@ -1,7 +1,7 @@
 // CCooldownXBossReaperAttack's unit (tools/tu_map.py): on an event of kind 1 with a fixed id, when the owner
 // (+0x8) has a CCooldownXBossAIComponent (+0x240), sends the owner's character class (+0x220) one of three
 // requests by the AI's state, then drops the weak handle at +0x88 after unlinking +0x70. Returns true.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/reflection/CClass.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"

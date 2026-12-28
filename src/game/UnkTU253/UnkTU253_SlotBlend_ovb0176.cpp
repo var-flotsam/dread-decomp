@@ -1,5 +1,6 @@
 // Unit 253 (the object of game/UnkSlots.h; see src/game/UnkSlotBlend.cpp): more ways to start a timed
-// blend of a slot's colour. Names and layouts are placeholders.
+// blend of a slot's colour.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/UnkInitRecord_0x5c.h"

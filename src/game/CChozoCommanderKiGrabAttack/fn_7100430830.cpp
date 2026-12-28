@@ -3,6 +3,7 @@
 // that replaces the first when the owner's direction is positive), when the global manager's
 // camera controller is a boss camera: its fixed 3.0 is written to the controller's 0x344. The z extent
 // is clamped to include 0.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/Matrix44.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"

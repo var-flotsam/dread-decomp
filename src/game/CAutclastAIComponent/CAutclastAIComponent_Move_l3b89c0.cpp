@@ -1,6 +1,6 @@
 // CAutclastAIComponent: sets the mover's velocity along y from the distance to the target position,
 // signed by the side of the owner's z axis it lies on, scaled by the tunable and dt.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 
 #include "base/math/CVector4D.h"

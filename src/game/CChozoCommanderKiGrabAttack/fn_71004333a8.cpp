@@ -2,6 +2,7 @@
 // null) for a query, runs the owner's attack lookup (with a fixed key) when a flag is set, sets four
 // floats to -1 and continues into the state's next step with the limit read from a member object
 // (or INT_MAX when there is none; the step, fn_71004321a0, takes a float only when there is one).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkActor.h"
 #include "game/UnkAnimationComponent.h"
 #include "game/CChozoCommanderKiGrabAttack.h"

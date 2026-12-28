@@ -1,7 +1,7 @@
 #pragma once
 
-// The statics of the unit of CChozoWarriorAIComponent, which its initialiser (fn_710049d630) builds. Names and layouts are
-// placeholders.
+// The statics of the unit of CChozoWarriorAIComponent, which its initialiser (fn_710049d630) builds.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../game_s7/UnkStaticInitS7.h"
 
 struct UnkStatics_710049d630 {

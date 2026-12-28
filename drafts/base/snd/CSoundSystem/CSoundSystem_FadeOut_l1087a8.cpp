@@ -1,6 +1,6 @@
 // base::snd::CSoundSystem (unit 103): collects the sounds of one group into a static list and fades
 // out (0.2, fn_7100105a80) every one of them that is silent; true when any was faded.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/snd/UnkSound.h"
 #include "types.h"
 

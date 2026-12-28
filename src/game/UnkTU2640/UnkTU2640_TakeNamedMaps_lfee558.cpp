@@ -1,5 +1,6 @@
 // Unit 2640: builds an id map whose values are named maps from another: the empty id and an 11-bucket map,
-// then the other's id taken over and each of its entries inserted. Names and layouts are placeholders.
+// then the other's id taken over and each of its entries inserted.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/global/CRntVector.h"

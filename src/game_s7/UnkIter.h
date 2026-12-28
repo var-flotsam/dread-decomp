@@ -1,6 +1,7 @@
 // A random-access iterator over a plain array, as the game's containers have. Sorting through it
 // instead of through raw pointers changes how libc++'s std::sort helpers are inlined and how their
 // insertion loops walk the elements, which several sort families need to match.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #pragma once
 
 #include <iterator>

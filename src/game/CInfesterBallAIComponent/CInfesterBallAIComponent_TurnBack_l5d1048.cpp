@@ -1,7 +1,7 @@
 // CInfesterBallAIComponent's unit (tools/tu_map.py unit 898): turns the rolling ball back from a contact. The
 // velocity becomes the mover's, along the contact's normal; over a gap the ball bursts or slows down. Then the
-// new direction goes to the mover and the navigation object, and an event tells the side. Names and layouts are
-// placeholders.
+// new direction goes to the mover and the navigation object, and an event tells the side.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/CVector.h"
 #include "base/math/Vector3.h"
 #include "game/CEnemyMovement.h"

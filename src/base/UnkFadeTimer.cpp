@@ -1,7 +1,7 @@
 // From unit 50 of tools/tu_map.py (0x7100071dac-0x7100072564, no reflected class): an object with a
 // value that runs down to zero (+0x94, clamped to 10) and the time it was last set (+0x8c), a hook run
-// once (+0x60) and a listener (+0x58) told when the value runs out or a flag changes. Names and
-// layouts are placeholders inferred from the code.
+// once (+0x60) and a listener (+0x58) told when the value runs out or a flag changes.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkTU50.h"
 #include "types.h"
 

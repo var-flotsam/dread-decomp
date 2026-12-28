@@ -2,8 +2,8 @@
 // a string or integer value appended to an array (fn_7100ec4240 builds a string record,
 // fn_7100ec51e8 grows the array, fn_7100ec50e4 reads a string from a blackboard section). The
 // function here fills the report's header: a profile id kept in the profile blackboard (made from
-// a new UUID the first time), two times, a count, a mode and the session id. Names and layouts
-// are placeholders.
+// a new UUID the first time), two times, a count, a mode and the session id.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkDestructors.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CRntString.h"

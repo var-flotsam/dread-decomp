@@ -1,7 +1,8 @@
 // CBreakableTileGroupComponent unit (tools/tu_map.py, the name from reflection): fn_710075da30 clears a
 // record: the 0x40-byte polymorphic elements of the array at +0x18 (count +0x20, capacity +0x24) are
 // destroyed (vf_0x0), the buffer goes back to the allocator at +0x38 (vf_0x48) and the capacity is
-// cleared; then the id at +0x10 is released. Names and layouts are placeholders.
+// cleared; then the id at +0x10 is released.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "types.h"
 

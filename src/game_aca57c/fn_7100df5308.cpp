@@ -2,6 +2,7 @@
 // object's ability set at 0x2e0, the ability with the given type id is looked up and returned
 // if it is of the expected class (CAbilityShinespark, CAbilityGhostAura,
 // CAbilityOpticCamouflage, CAbilitySpeedBooster, CAbilityMultiLockon).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/CAbilityEnergyWave.h"

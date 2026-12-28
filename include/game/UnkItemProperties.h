@@ -9,6 +9,7 @@
 // qualified id of game/UnkGameBlackboard.h, and the property itself is the object the id names
 // (it starts with a vtable, as GameBBPropDef does). ItemQualifiedId and ItemSource give those two
 // views; a reader builds the id on first use with fn_7100ae9a10(&id, ItemSource(item), prefix).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 
 #include "game/UnkGameBlackboard.h"
 #include "game/UnkTUProperty.h"

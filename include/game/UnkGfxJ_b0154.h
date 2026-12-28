@@ -1,7 +1,8 @@
 #pragma once
 
 // The graphics system (unit 259) as its draw passes see it: the draw objects and the two lists of instanced
-// items. Names and layouts are placeholders.
+// items.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/Matrix44.h"
 #include "types.h"
 

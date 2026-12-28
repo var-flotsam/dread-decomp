@@ -1,4 +1,5 @@
 // Clears a record: resets its string id to the empty one and frees its array.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "types.h"

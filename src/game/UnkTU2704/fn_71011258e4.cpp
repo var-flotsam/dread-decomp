@@ -1,6 +1,7 @@
 // UnkTU2704 (tools/tu_map.py unit 2704, CSpawnPointComponent's unit): the spawn point component's
 // constructor: the base component's, then string ids, strings, flags, callback sets, a string-id list
-// and arrays. Names and layouts are placeholders.
+// and arrays.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/global/CRntString.h"

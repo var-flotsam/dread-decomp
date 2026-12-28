@@ -1,7 +1,7 @@
 // CPositionalSoundComponent unit (tools/tu_map.py, the name from reflection): the property handler.
 // Reads four floats, a flag, a float or the sound paths (one string each, while the stream has more
 // and paths remain) from the property's stream; other keys go to the base handler (fn_71010c4250).
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../game_s7/UnkPropS7.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CRntFile.h"

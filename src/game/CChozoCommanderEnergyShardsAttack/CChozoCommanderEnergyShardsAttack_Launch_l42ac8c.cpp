@@ -1,7 +1,8 @@
 // CChozoCommanderEnergyShardsAttack's unit (tools/tu_map.py unit 647): launches the sphere that
 // lets the shards go. With a sphere already out it is let go and the attack moves on; otherwise the sphere is spawned
 // and held through a weak handle, placed at the owner (or at the owner's launch point) facing the middle
-// of the commander's range, and its movement is aimed there. Names and layouts are placeholders.
+// of the commander's range, and its movement is aimed there.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 
 #include "base/UnkMatrix44Words.h"

@@ -1,7 +1,7 @@
 // From unit 46 of tools/tu_map.py (0x710006d2a0-0x710006f390, no class hint): the controllers'
-// part of the input system (each pad's Npad id, style and vibration devices). Names and layouts are
-// placeholders.
+// part of the input system (each pad's Npad id, style and vibration devices).
 // Holds fn_710006ddc8 (sets up the vibration devices) and fn_710006deac (the per-frame update).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <nn/hid.h>
 
 #include "base/input/UnkHidVibration.h"

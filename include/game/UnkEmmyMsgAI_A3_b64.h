@@ -1,8 +1,8 @@
 #pragma once
 
 // An EMMI's AI component as its message handler (fn_71005519cc) and its stagger request
-// (fn_710054efb0) see it: the owner at +0x30 and the message record at +0x29ef0. Names and layout
-// are placeholders inferred from the code.
+// (fn_710054efb0) see it: the owner at +0x30 and the message record at +0x29ef0.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 
 #include "game/UnkActor.h"
 #include "types.h"

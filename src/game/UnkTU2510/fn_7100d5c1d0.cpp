@@ -1,5 +1,6 @@
 // Unit 2510 (collision world): one collider against every collider of a sub-tree's plain list, keeping those
-// whose layers and bounds overlap it and adding their contact results. Names and layouts are placeholders.
+// whose layers and bounds overlap it and adding their contact results.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/reflection/CClass.h"
 #include "game/UnkTU2510.h"
 #include "game/UnkTU365.h"

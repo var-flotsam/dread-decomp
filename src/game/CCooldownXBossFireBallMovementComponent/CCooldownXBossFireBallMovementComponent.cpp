@@ -1,6 +1,7 @@
 // The constructor of CCooldownXBossFireBallMovementComponent (vtable 0x7101a3f7f8) over the
 // movement base constructor fn_7100ac2c5c: clears 0x5d8..0x5e5 and the pointers at +0x5e8 and
-// +0x5f0, then finishes in fn_7100023854. Names and layouts are placeholders.
+// +0x5f0, then finishes in fn_7100023854.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/core/CBaseObject.h"
 #include "game/CProjectileMovement.h"
 #include "types.h"

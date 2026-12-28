@@ -1,7 +1,7 @@
 // CKraidBackSlapAttack's unit (tools/tu_map.py unit 913). fn_71005f2624: whether the back slap can
 // start: the base test holds and, when the owner's AI is a CKraidAIComponent with a target in mode 1,
-// its attacker list does not hold too many other attacks before the back slap. Names and layouts are
-// placeholders.
+// its attacker list does not hold too many other attacks before the back slap.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/CKraidAIComponent.h"

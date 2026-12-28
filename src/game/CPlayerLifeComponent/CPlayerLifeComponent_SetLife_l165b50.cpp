@@ -1,5 +1,6 @@
 // CPlayerLifeComponent unit: sets the player's life when it differs from the current one, refreshes the low-life
-// warning and the tank count, and stores the life in the inventory. Names and layouts are placeholders.
+// warning and the tank count, and stores the life in the inventory.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "game/CInventoryComponent.h"
 #include "game/CPlayerLifeComponent.h"
@@ -30,6 +31,6 @@ void fn_7101165b50(UnkPlayerLife_ovb0049* self, f32 value, bool flag) {
     self->field_0x314 = tanks < 0 ? 0 : tanks;
     if (self->actor) {
         if (UnkInventory* inventory = self->actor->inventory)
-            fn_7101142a28(inventory, BuiltItemQualifiedId(g_unk_717275a118), true, true, true, self->life, 0.0f);
+            fn_7101142a28(inventory, BuiltItemQualifiedId(g_unk_717275a118), self->life, true, true, true, 0.0f);
     }
 }

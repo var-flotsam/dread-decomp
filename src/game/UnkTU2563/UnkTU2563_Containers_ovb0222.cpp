@@ -3,6 +3,7 @@
 // of a list pair, and a keyed insert of a default item.
 // Names and layouts are placeholders inferred from the code (siblings: src/game/CMinimapData_3.cpp,
 // src/game/CMinimapData/).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/UnkFreedVectorPair.h"

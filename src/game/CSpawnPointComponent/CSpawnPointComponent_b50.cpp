@@ -1,5 +1,5 @@
 // Describes a spawn point's settings in a property bag (game/PropertyBag.h, helpers in game_s7/PropertyBagS7.h).
-// Layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../game_s7/PropertyBagS7.h"
 
 struct UnkObj_7101126e88 {

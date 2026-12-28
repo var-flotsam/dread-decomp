@@ -1,6 +1,7 @@
 // CPositionalSoundComponent unit (tools/tu_map.py, the name from reflection): the four sound paths at
 // +0x50..+0x68 (handed to and back from the sound manager, or one picked at random) and the two sound
-// handles at +0x88/+0x98 (stopped or forgotten). Names and layouts are placeholders.
+// handles at +0x88/+0x98 (stopped or forgotten).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CFilePathStrId.h"
 #include "base/snd/CSoundSystem.h"
 #include "base/snd/UnkSound.h"

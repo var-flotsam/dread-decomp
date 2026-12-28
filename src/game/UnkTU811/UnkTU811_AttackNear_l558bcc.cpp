@@ -1,5 +1,6 @@
 // UnkTU811 (CEmmyAIComponent's unit): when the player is within reach of the EMMI, acts on them through a circle
-// shape sized for the EMMI's current state. Names and layouts are placeholders.
+// shape sized for the EMMI's current state.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/CVectorOps.h"
 #include "game/UnkActor.h"
 #include "game/UnkGameManager.h"

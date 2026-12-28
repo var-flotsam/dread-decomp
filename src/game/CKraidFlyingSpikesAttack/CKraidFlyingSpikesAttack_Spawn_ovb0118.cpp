@@ -3,7 +3,8 @@
 // AI (+0x240) is a CKraidAIComponent, it is not busy, passes fn_71005fdb70 and fails fn_71005ff8c0,
 // and its attacker list (+0x1170 count, +0x1178 head) holds one of its own two attacks before this
 // one. fn_71005f5250: loads the next of the three spike actor definitions (by the count at +0x38)
-// through the actordef factory and hands it to fn_71005f535c. Names and layouts are placeholders.
+// through the actordef factory and hands it to fn_71005f535c.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"

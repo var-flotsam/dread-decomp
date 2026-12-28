@@ -1,6 +1,7 @@
 // CAudioComponent's unit: drops the sound slots that no longer play and counts the ones that do. A dropped slot's
 // preset link (an audio preset with the slot's name) is marked, and when no other link uses that preset its fade
-// entry is restarted towards 1. Names and layouts are placeholders.
+// entry is restarted towards 1.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/UnkPooledStrId.h"

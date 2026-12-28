@@ -1,6 +1,7 @@
 // CChozoRobotSoldierCannonShotAttack's unit (680): the attack's update. Counts down to the next shot (+0x38), warns
 // shortly before it, and when it is due spawns the beam, plays the shot, places the beam at the cannon's muzzle and
-// starts it towards the target (or the first wall between). Names and layouts are placeholders.
+// starts it towards the target (or the first wall between).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "base/math/CVector.h"
 #include "base/math/Matrix44.h"

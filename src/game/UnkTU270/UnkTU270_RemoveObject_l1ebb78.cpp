@@ -1,5 +1,6 @@
 // Unit 270: takes the pool entries that stand for one object out of the pool, or every entry when the object is
-// null (which only unlinks them and empties the table of used entries). Names and layouts are placeholders.
+// null (which only unlinks them and empties the table of used entries).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkEntryPool270.h"
 
 // Takes the entry out of its kind's table when it is one of the pool's own.

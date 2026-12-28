@@ -1,5 +1,6 @@
 // CGameManager::CTunableGameManager's unit (tools/tu_map.py unit 2553): registers an object under an id,
-// appending its weak handle (created on first use) to the id's list. Names and layouts are placeholders.
+// appending its weak handle (created on first use) to the id's list.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/global/CRntVector.h"

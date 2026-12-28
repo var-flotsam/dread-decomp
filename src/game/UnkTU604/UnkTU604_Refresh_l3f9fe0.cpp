@@ -1,7 +1,7 @@
 // Unit 604 of tools/tu_map.py (no name hint): walks a group's entries from `start` on and refreshes the data
 // of each one that holds a value (fn_71003f6cfc); the first one's slot is pointed at `target` through its weak
 // handle (src/game_s2/WeakHandle.h) and flagged. The lists are those of UnkTU604_Lists_ovb0256.cpp.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkNoArg.h"
 #include "game/UnkListEntry_b256.h"
 #include "game/UnkListGroup_b256.h"

@@ -1,6 +1,6 @@
 // CTunableCredits' unit (tools/tu_map.py unit 2724): sets up one credits line from its style (font, position,
-// text, alignment) and places it after the previous line when both share a delay. Names and layouts are
-// placeholders.
+// text, alignment) and places it after the previous line when both share a delay.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "base/global/timeline/CEvent.h"
 #include "base/math/CVector.h"

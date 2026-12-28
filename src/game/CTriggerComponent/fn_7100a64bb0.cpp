@@ -1,7 +1,8 @@
 // Static initialiser of the unit of CTriggerComponent::SActivationCondition,
 // base::global::CRntVector<std::unique_ptr<CTriggerComponent::SActivationCondition>>,
 // CTriggerComponent::EEvent: the header ids, then the unit's own statics and registrations
-// (helpers in UnkStaticInitS7.h). Layouts are placeholders.
+// (helpers in UnkStaticInitS7.h).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../game_s7/UnkStaticInitS7.h"
 #include "base/input/CRumbleManager/CTunableRumbleManager.h"
 #include "base/reflection/UnkClassGetters.h"

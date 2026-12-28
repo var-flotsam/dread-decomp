@@ -1,5 +1,6 @@
 // CSpecialEnergyComponent unit (tools/tu_map.py unit 1535): spends an amount of the energy at +0x44 while some
-// is left and spending is not blocked (+0x48); with none left, +0x4c is cleared. Names and layouts are placeholders.
+// is left and spending is not blocked (+0x48); with none left, +0x4c is cleared.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CSpecialEnergyComponent.h"
 #include "types.h"
 

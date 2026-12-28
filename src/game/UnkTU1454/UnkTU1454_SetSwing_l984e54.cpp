@@ -1,7 +1,8 @@
 // Unit 1454 (tools/tu_map.py): fn_7100984e54 takes a new swing value and kind. Kind 2 hands the grapple state
 // its parameters with the tunable's braking friction; kind 1 picks the swing animation (by the value's side,
 // the grapple track's name or a table id), sends it to the owner's animation component and keeps the value's
-// sign. Names and layouts are placeholders.
+// sign.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "game/CSamusGrappleMovementState.h"

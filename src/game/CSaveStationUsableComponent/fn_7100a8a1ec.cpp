@@ -1,7 +1,7 @@
 // CSaveStationUsableComponent's unit (tools/tu_map.py 1596): the end of a save. Fades the game manager's effect
 // player from black with the char class's timing; outside the main menu calls its own slot 0x2b8, otherwise plays
 // the char class's music again, unmutes the sound system, clears the time and plays the user's timeline id.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntString.h"
 #include "base/math/CVector.h"
 #include "base/reflection.h"

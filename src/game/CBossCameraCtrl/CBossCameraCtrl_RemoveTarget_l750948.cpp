@@ -1,6 +1,6 @@
 // CBossCameraCtrl's unit (tools/tu_map.py, unit 1164): removes a target from the boss camera's list of
 // counted weak handles (+0x2a0) and tells the world (game manager +0x2228) whether the list is now empty.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "../../game_s7/UnkIter.h"

@@ -2,8 +2,8 @@
 // transition stores differently.
 // CSamusHangMovementState::CParams unit: reports the hang state's transition to its target (+0x8): while the
 // owner's (+0x30) part at +0x2b0 is flagged, the params with mode 3, otherwise the params with mode 1 carrying
-// two values of the movement (+0x38); the transition id depends on a movement flag. Names and layouts are
-// placeholders.
+// two values of the movement (+0x38); the transition id depends on a movement flag.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../../game_s2/UnkSpitSend.h"
 #include "game/ActionInsertRequest.h"
 #include "game/CAbilityGhostAura.h"

@@ -1,7 +1,8 @@
 // CHecathonPlanktonFXComponent (tools/tu_map.py unit 1271): initialisation. Keeps the object at +0x10
 // when it is a CCharClassHecathonPlanktonFXComponent, takes its path, loads the component's own model
 // once and creates the ten emitters' models, each shown with a white colour. Returns the base
-// method's result. Names and layouts are placeholders.
+// method's result.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/FixedVector.h"

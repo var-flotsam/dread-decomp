@@ -2,8 +2,8 @@
 // fn_71000ea018 before the render resource types are registered), its constructor, the record a
 // resource type is described by (UnkResDesc, base/UnkResDesc.h: built by fn_71000e9a7c, copied by
 // fn_71000ec89c) and the growth of the registry's two parallel
-// arrays of records and type names (fn_71000ec708). Names and layouts are placeholders inferred
-// from the code.
+// arrays of records and type names (fn_71000ec708).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/BlockFreeList.h"

@@ -1,6 +1,7 @@
 // CAnimationNavMeshItemComponent's unit (tools/tu_map.py unit 1473): the id of the animation the item
 // plays, and the navigation-mesh item's destructor (its layout as
-// src/game/CNavMeshItemComponent/CNavMeshItemComponent_Containers_ovb0100.cpp constructs it). Names and layouts are placeholders.
+// src/game/CNavMeshItemComponent/CNavMeshItemComponent_Containers_ovb0100.cpp constructs it).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"

@@ -1,7 +1,7 @@
 // CAimComponent's unit (tools/tu_map.py unit 437): a reflected invoker (src/reflection/CAimComponent.cpp)
 // that adds the string id argument (null without a type) to, or removes it from, the key list at +0x6e8
 // by the flag argument, as fn_71003448d4 (src/game/CAimComponent/UnkAimKeyListToggle_b43.cpp) does.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/reflection/ReflectedAttributes.h"
 #include "base/reflection/UnkReflValue.h"
 #include "game/UnkGuiRoot.h"

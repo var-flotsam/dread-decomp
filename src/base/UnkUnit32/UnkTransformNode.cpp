@@ -4,7 +4,8 @@
 // slot at +0xc4 (-1 when detached; the parent counts the negative ones at +0xc8) and a flag at
 // +0xcc. It leaves its parent and detaches every child; fn_71000257e0 only leaves the parent (with
 // `reset`, after resetting its transform at +0x28 and updating it). fn_710002589c moves a node under another
-// parent, with an optional local matrix at +0x84. Names and layouts are placeholders.
+// parent, with an optional local matrix at +0x84.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/Matrix44.h"
 #include "game/UnkTU32.h"
 #include "game/UnkTU54.h"

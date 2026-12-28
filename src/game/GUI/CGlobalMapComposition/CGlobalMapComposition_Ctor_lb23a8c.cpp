@@ -1,6 +1,7 @@
 // GUI::CGlobalMapComposition's unit (tools/tu_map.py unit 1680): the composition's constructor: the display
 // object container's, then the vtable, the state machine, six value holders, string ids, strings and the
-// registrations, and last the setup step fn_7100b241f0. Names and layouts are placeholders.
+// registrations, and last the setup step fn_7100b241f0.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntSmallDictionary.h"
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"

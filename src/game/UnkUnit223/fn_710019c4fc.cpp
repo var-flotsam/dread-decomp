@@ -1,6 +1,7 @@
 // From unit 223 of tools/tu_map.py (0x710019bd2c-0x710019c69c, no reflected class): sets a fade
 // layer's colour (+0xf8) and keeps it as bytes too (+0x17c, red to alpha). Unit 224 has the same for
-// another layer (src/game/UnkUnit224/fn_710019db08.cpp). Names and layouts are placeholders.
+// another layer (src/game/UnkUnit224/fn_710019db08.cpp).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/color/CColor4F.h"
 
 struct UnkFadeLayer;

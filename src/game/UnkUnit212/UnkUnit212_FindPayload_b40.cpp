@@ -1,6 +1,6 @@
 // Unit 212 of tools/tu_map.py (0x7100194a9c-0x710019545c, no reflected class): a search of a tree of
 // named nodes (the layout CCutscene.cpp uses): the first child with a payload, depth first, or null.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "game/UnkNamedNode.h"

@@ -1,7 +1,8 @@
 // Unit 1120 (tools/tu_map.py, no reflected class): the parameter-block handler. After the shared step
 // (fn_71007038f4), a block of kind 0 or 7 is merged into the object's own (+0xb0, fn_7100388570); a changed
 // target or frame source, or a raised restart flag, restarts the path query, and the optional frame and
-// ranges are applied. Names and layouts are placeholders.
+// ranges are applied.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkTU1124.h"
 #include "game/UnkTU1130.h"
 #include "types.h"

@@ -1,6 +1,7 @@
 // CSamusGrappleMovementState unit (tools/tu_map.py): the owner's grapple beam gun: the object
 // fn_710083cd30 finds for the component at owner->+0x30->+0x2a8, when it is a CGrappleBeamGun
-// (reflection), else null. Names and layouts are placeholders.
+// (reflection), else null.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/CGunComponent.h"

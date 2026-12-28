@@ -1,5 +1,5 @@
-// The CMinimapData unit (tools/tu_map.py, unit 2563). Names and layouts are placeholders inferred
-// from the code.
+// The CMinimapData unit (tools/tu_map.py, unit 2563).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/global/CRntVector.h"

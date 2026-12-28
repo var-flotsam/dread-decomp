@@ -1,6 +1,7 @@
 // CRedenkiSwarmControllerComponent's unit: probes the navigation mesh between two points. When the way is
 // clear, sets *steps to count + 3 and probes again along `dir` scaled by that many steps; on a hit there,
-// cuts *steps to the fraction reached, but never below `count`. Names and layouts are placeholders.
+// cuts *steps to the fraction reached, but never below `count`.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "game/CRedenkiSwarmControllerComponent.h"
 #include "game/UnkNavMeshManager.h"

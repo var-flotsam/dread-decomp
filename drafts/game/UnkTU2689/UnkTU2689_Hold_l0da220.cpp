@@ -1,6 +1,7 @@
 // Unit 2689 (the player movement): fn_71010da220 starts the held state (+0x18b0): registers the item at +0x18d8
 // with the item list, locks the owner's input, plays the hold's timeline id, saves the movement state (+0x284)
-// into +0x338 and adds the unit's key to g_unk_71726af0a8. Names and layouts are placeholders.
+// into +0x338 and adds the unit's key to g_unk_71726af0a8.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <float.h>
 
 #include "../../../src/game_s2/UnkSpitSend.h"

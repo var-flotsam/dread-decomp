@@ -1,7 +1,8 @@
 // CBreakableTileGroupComponent unit (tools/tu_map.py unit 1167): fn_7100758388 is an assignment of a
 // record: three words, a string id (copied), the flag at +0x40, then the array of 0x40-byte entries at
 // +0x18 taken over from the other record (base::global::CRntVector's move assignment; the entries are destroyed
-// through their vtables first). Names and layouts are placeholders.
+// through their vtables first).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "game/UnkTileEntry_bt.h"

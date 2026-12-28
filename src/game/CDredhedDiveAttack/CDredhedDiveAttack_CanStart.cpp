@@ -1,6 +1,7 @@
 // A CDredhedDiveAttack check: the base attack's check (fn_7100360b84) passes, fn_71004e468c does
 // not, and the target's object at +0x1c0, when it is accepted by fn_7101161088, is not further
-// than half the attack's range (+0x4c). Names and layouts are placeholders.
+// than half the attack's range (+0x4c).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CDredhedDiveAttack.h"
 #include "game/CLifeComponent.h"
 #include "game/UnkActor.h"

@@ -1,7 +1,7 @@
 // CEnemyMovement unit: moves the movement's listener part (+0x6e8) from the ledge it holds (+0x178, a
 // counted reference whose object at +0x10 keeps a singly linked list at +0x128) to the ledge in
 // `slot`: unregisters it from the old list, then registers it with the new one unless already there.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkSList.h"
 #include "game_s2/WeakHandle.h"
 #include "types.h"

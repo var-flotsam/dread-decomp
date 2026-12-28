@@ -2,7 +2,8 @@
 // the owner's inventory, telling the HUD "OnMissileEmpty" when none is left, and passes the gun's value
 // (vf_0x1e0) on to +0x18a0; fn_710084eb44 is whether the gun can fire: not while the current ability is in
 // state 6 below full charge (+0x3d8), only with ammunition, when fn_7100835a14 holds and the sub-area GUI cache
-// counts the gun's name (+0x10). Names and layouts are placeholders.
+// counts the gun's name (+0x10).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CBombGun.h"
 #include "game/CGun.h"
 #include "game/CInventoryComponent.h"
@@ -50,7 +51,7 @@ void CMissileBaseGun_ConsumeOneAmmo(UnkMissileGun_ovb0103* self) {
         if (UnkIngameMenuHud* hud = fn_7100deac84(g_unk_7101d47310)->field_0x2d0)
             SendHudEvent_ovb0103(hud, "OnMissileEmpty");
     }
-    fn_7101142a28(self->owner->inventory, self->ammo, true, true, true, amount, 0.0f);
+    fn_7101142a28(self->owner->inventory, self->ammo, amount, true, true, true, 0.0f);
     f32 value = self->vf_0x1e0();
     fn_710003152c(self->field_0x18a0, &value);
 }

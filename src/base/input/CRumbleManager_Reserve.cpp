@@ -3,7 +3,8 @@
 // with base::global::CRntString's layout, at +8, in parallel) to hold at least `capacity` entries.
 // The object pointers are copied over bitwise, the keys moved (fn_710007eab4) and destroyed; the
 // old arrays are freed (fn_710007547c). The header's layout stops before the allocation flags and
-// the allocator, so the registry is viewed through the full layout here. Names are placeholders.
+// the allocator, so the registry is viewed through the full layout here.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <string.h>
 
 #include "base/UnkNamedRegistry.h"

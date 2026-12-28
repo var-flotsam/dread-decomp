@@ -1,5 +1,6 @@
 // CBTObserverComponent unit: the entry a numeric id names in the manager's arrays at +0x128, or a
-// new one appended for it (fn_7100ca7b08). Names and layouts are placeholders.
+// new one appended for it (fn_7100ca7b08).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 
 struct UnkLinkList {

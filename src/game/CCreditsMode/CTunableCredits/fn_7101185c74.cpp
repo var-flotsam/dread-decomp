@@ -1,6 +1,7 @@
 // Copies of fn_7100b4c2e8 (src/game/GUI/CDialogComposition/fn_7100b021fc.cpp) for other types, with their own callees and data (they name their own callees, data and strings; the comments describe the original): fn_7101185c74.
 // Weak references to GUI objects: setters that take the focused object of the GUI root (its
 // object at 0x230, whose target is at 0x10), and assignments from another object's handle.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/UnkGuiFocusUser238.h"

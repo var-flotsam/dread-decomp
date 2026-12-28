@@ -5,6 +5,7 @@
 // +0x40. CreateShield's function (fn_710086c218) fills it in, the component's update (fn_710086b378) heats and cools it,
 // fn_710086e410 resets it, fn_710086dbb0 copies it and fn_710086e0ac destroys it. Where a member has no name, those
 // functions say no more of it than that it is there.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/DeferredSet.h"
 #include "base/global/CRntSmallDictionary.h"
 #include "base/global/CRntVector.h"

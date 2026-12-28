@@ -3,7 +3,8 @@
 // the handle at +0x3c8 refers to: on the first pass (state 1 at +0x3b8) the slot at +0x3c0 takes the handle fn_7100353be8 builds from
 // +0x390 and the state becomes 2; when the slot's target has an object, that object's name (+0x30) is copied
 // to the pickable's id at +0x120; then, when the player already has the item (fn_71009d377c), the entity at
-// +0x30 is switched off (fn_7100232864). Names and layouts are placeholders.
+// +0x30 is switched off (fn_7100232864).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/CountedRef.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkReflStatics.h"

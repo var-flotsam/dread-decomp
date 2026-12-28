@@ -1,5 +1,5 @@
 // Unit 2661 (CCutscene::CTunableCutscene): the index of the entry (24-byte entries at +0x128) holding a key, or the count when there is none.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkTU2661.h"
 #include "types.h"
 

@@ -1,6 +1,7 @@
 // CCharClassWeaponMovement unit (tools/tu_map.py, the name from reflection): a reflected setter of
 // the string id at +0xd8 of the object at 8; it bumps the new name's use count and caches the kind
-// fn_7100d4bc00 finds for its text at +0xe0, and returns the empty value. Names are placeholders.
+// fn_7100d4bc00 finds for its text at +0xe0, and returns the empty value.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkReflValue.h"

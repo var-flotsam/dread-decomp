@@ -3,7 +3,7 @@
 // (+0x10), or fn_71010d1598 or fn_71009e1fd4 says no, and only when the actor's facing (the third
 // column of its matrix) points against the player's direction (+0x154), the opposite facing is
 // turned into rotation angles (fn_710007a7f0) and set through the actor's vtable slot 0xd8.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/Matrix44.h"
 #include "game/CMovementComponent.h"
 #include "game/UnkActor.h"

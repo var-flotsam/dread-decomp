@@ -1,6 +1,6 @@
 // CInventoryComponent unit (tools/tu_map.py unit 2710): how far the player is along the abilities in the order the
 // game gives them, as the play report records it: the number of abilities held before the first one that is missing.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntDictionary.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"

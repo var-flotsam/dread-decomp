@@ -1,6 +1,7 @@
 // CAudioComponent unit: plays a sound request as fn_710071b550 does, with the other kind of rumble (fn_7100d7c704)
 // when it asks for one, and keeps it in a sound slot. A slot already playing the file is returned as it is; an
-// owner that may not play is refused. Names and layouts are placeholders.
+// owner that may not play is refused.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/snd/SoundHandle.h"
 #include "base/snd/SoundSlot.h"
 #include "game/AudioSoundSlots.h"

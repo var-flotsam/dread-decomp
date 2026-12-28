@@ -1,5 +1,6 @@
 // Unit 437 (CAimComponent): picks the state the aim should move to from `current`: 1 with the aim free, 2 with
-// the button held, 3 on the target, 0 for none. Names and layouts are placeholders.
+// the button held, 3 on the target, 0 for none.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <cmath>
 
 #include "base/CountedRef.h"

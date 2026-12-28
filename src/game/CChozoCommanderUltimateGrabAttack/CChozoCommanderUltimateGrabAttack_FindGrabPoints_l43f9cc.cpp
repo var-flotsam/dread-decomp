@@ -1,7 +1,8 @@
 // CChozoCommanderUltimateGrabAttack's unit (tools/tu_map.py, unit 658): where the grab happens. From the
 // grabbed actor's position, facing away from the target, `distance` ahead; then, when the navigation mesh
 // finds the ground below the position, lifts both holds above it by the heights of the owner's and the
-// player's bodies. Names and layouts are placeholders.
+// player's bodies.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkNoArg.h"
 #include "base/global/CRntVector.h"
 #include "base/math/Vector3.h"

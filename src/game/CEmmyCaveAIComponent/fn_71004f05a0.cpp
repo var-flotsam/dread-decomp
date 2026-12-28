@@ -1,5 +1,6 @@
 // Calls the base routine on the component, then fn_71004f0648 on the member at +0x2a700 with a
 // temporary copy of the other's string id (+0x30).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "types.h"
 

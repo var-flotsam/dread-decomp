@@ -1,6 +1,7 @@
 // CFulmiteBellyMineAIComponent unit (tools/tu_map.py unit 826): whether the point ahead of the owner (along the
 // mine's direction, at its radius plus 50) lies in the central unit's tracked shape, flipped by the mine's
-// flag. Names and layouts are placeholders.
+// flag.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "UnkCentralShapeTest_A3_b70.h"
 
 // The owner: its matrix translation (+0x44/+0x54/+0x64) and a radius at +0x37c.

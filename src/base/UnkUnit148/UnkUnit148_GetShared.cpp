@@ -1,5 +1,6 @@
 // tools/tu_map.py unit 148 (no class hint): returns a copy of the shared pointer held at +0x18 (one
-// more owner). Names are placeholders.
+// more owner).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <memory>
 
 #include "types.h"

@@ -1,7 +1,8 @@
 // CGun unit (tools/tu_map.py unit 1302): when the gun is active (+0x78), `kind` is not 2, the key at
 // +0x80 is set and `skip` is clear, plays the gun's entry (+0x1874) in the manager g_unk_71726af0b0
 // (fn_7100ed6a10), then gives the actor (+0x18) the timeline key at +0x98 unless it is -1
-// (fn_7100d7c828). Names and layouts are placeholders.
+// (fn_7100d7c828).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CAbilityEnergyWave.h"
 #include "game/UnkTimelineComponent.h"
 #include "base/snd/SoundHandle.h"

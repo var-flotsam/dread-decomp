@@ -1,5 +1,6 @@
 // Unit 365 (navmesh::CNavMeshGenerator): the "MergeHorizontalVertical" pass: builds a collision object,
-// registers it under "Changes"/"Layer", outlines it and releases it. Names and layouts are placeholders.
+// registers it under "Changes"/"Layer", outlines it and releases it.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkNoArg.h"
 #include "base/UnkVtableList.h"
 #include "base/global/CRntVector.h"

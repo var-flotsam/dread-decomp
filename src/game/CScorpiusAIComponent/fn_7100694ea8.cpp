@@ -2,7 +2,7 @@
 // message, runs the base handler (fn_71003aea40), registers with the AI manager's two lists, starts the
 // stage-3 target's cutscene unless it is loaded, and hands the manager the death target; when the
 // manager does not take it, it unregisters, shows the death cutscene title and finishes (fn_7100694dc0).
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkDestructors.h"
 #include "base/CountedRef.h"
 #include "base/global/CFilePathStrId.h"

@@ -1,5 +1,6 @@
 // UnkTU1501 (CSamusMovement's unit): builds the action request for running up to a wall: probes the wall ahead at
-// three heights and picks the track's action for what the hands find there. Names and layouts are placeholders.
+// three heights and picks the track's action for what the hands find there.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkDestructors.h"
 #include "base/global/timeline/TLayers.h"
 #include "base/math/CVector.h"

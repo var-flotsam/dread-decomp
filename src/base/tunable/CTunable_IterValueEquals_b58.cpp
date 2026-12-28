@@ -1,7 +1,7 @@
 // Unit 111 (base::tunable::CTunable): equality of cached iterator values (refl_IterValueEqualByValue on
 // UnkIterValue, base/UnkCollectionIter.h) whose index is a 0x30-byte key compared by fn_710007f120
 // and whose element is 64 bits (fn_710013812c, fn_71001384cc: reflection slot 0x58 of two types).
-// Names are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkCollectionIter.h"
 #include "base/UnkCompared_0x30.h"
 #include "base/global/CRntString.h"

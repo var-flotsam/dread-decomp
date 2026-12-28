@@ -1,7 +1,8 @@
 #pragma once
 
 // Static timeline keys of CProjectileMovement's unit, 0x18 bytes each: a pointer to the key's record (its
-// id at +0x30), then two words. Names and layout are placeholders.
+// id at +0x30), then two words.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 
 struct UnkTimelineKeyHead_b46a3 {

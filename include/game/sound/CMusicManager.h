@@ -5,6 +5,7 @@
 // 0x7100fdeaa4) reflects sound::CMusicManager::CTunableMusicManager. Only the parts the
 // constructor touches are spelled out; names and the layout of the parts are placeholders
 // inferred from the code.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 
 #include "base/UnkChainedMap.h"
 #include "base/global/CRntVector.h"

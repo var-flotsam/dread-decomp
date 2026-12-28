@@ -2,7 +2,7 @@
 // array by index, the later entries moved down one, directly (fn_7100119f3c) and as two reflected
 // setters that read the index out of a value holder (in place, or behind a pointer when the holder
 // is in mode 1 or its type is wider than 8 bytes) and answer a 0x18-byte status {0, 0, 2, 1}.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkEntry108.h"
 #include "base/UnkStatus108.h"
 #include "base/UnkValue108.h"

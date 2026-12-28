@@ -1,6 +1,6 @@
 // CPositionalSoundComponent's unit (tools/tu_map.py unit 2711): plays a positional sound from the given
-// path at the owner's position with the component's distance and volume settings. Names and layouts are
-// placeholders.
+// path at the owner's position with the component's distance and volume settings.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CStrId.h"
 #include "base/snd/CSoundSystem.h"

@@ -1,7 +1,8 @@
 // CChozoWarriorXSpitMovementComponent's unit (tools/tu_map.py): after the base launch (fn_7100ac3880),
 // creates the spit's scene object at +0x5d8 when there is none and the owner's collider named
 // g_unk_71726cfd30 exists: half the collider's 2D width sets the object's timing (fn_710014826c), then
-// it is configured (fn_71001beee4) and switched off. Names and layouts are placeholders.
+// it is configured (fn_71001beee4) and switched off.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "base/math/CVector.h"
 #include "game/CProjectileMovement.h"

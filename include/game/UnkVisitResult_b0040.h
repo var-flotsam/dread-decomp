@@ -1,5 +1,6 @@
 #pragma once
 
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 
 // What a visitor answers for one object, a set of flags: 1 when it took the object, 2 to stop the visit (its

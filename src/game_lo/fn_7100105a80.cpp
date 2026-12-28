@@ -1,6 +1,7 @@
 // Stops a sound: tells the callback object and drops it, then, when the sound is started, marks it stopped.
 // One still waiting for its start never starts; any other fades out over `fade` seconds (the stored time
 // when negative), at once or after `delay` seconds (at most 10).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/snd/UnkSound.h"
 #include "types.h"
 

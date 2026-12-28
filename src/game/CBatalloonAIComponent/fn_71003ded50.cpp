@@ -1,6 +1,7 @@
 // CBatalloonAIComponent's unit (tools/tu_map.py unit 583): after the base routine fills `out`, stops the
 // movement (both vectors zeroed) when another Batalloon of the spawn group lies ahead in the direction of
-// travel, within range, and nearer the target than this one is. Names and layouts are placeholders.
+// travel, within range, and nearer the target than this one is.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 
 #include "base/math/CVector.h"

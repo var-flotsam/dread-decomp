@@ -1,6 +1,7 @@
 // CSamusFloorSlideMovementState (unit 1459): once the slide is past its start, asks fn_7100995690 how it
 // ends; for the end-wall kind it sends the end-wall request (filled in by the wall track when it is due),
-// then moves to state 3 and grows the body back. Names and layouts are placeholders.
+// then moves to state 3 and grows the body back.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../../game_s2/UnkSpitSend.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "game/ActionInsertRequest.h"

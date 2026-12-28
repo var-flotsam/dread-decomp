@@ -1,5 +1,6 @@
 // UnkTU257: sets a label node's text and counts its visible characters; a control character 1 to 9
-// and colour tags "{c<digit>}" are not counted. Names and layouts are placeholders.
+// and colour tags "{c<digit>}" are not counted.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/timeline/CEvent.h"
 #include "game/UnkTU257.h"
 #include "types.h"

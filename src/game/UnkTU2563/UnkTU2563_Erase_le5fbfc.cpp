@@ -1,6 +1,6 @@
 // CMinimapData's unit (2563): erasing a record from an array of 0xa8-byte records (three arrays and their
-// bounds) with a string id per record alongside, by moving the last record and id into its place. Names and
-// layouts are placeholders.
+// bounds) with a string id per record alongside, by moving the last record and id into its place.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/UnkFreedVectorPair.h"

@@ -1,7 +1,8 @@
 // CSamusGrappleMovementState's unit (tools/tu_map.py, unit 1461): fn_710099b9e0 turns the aim target's
 // offset from the owner into a pitch angle in degrees (the angle between the target's height above
 // the plane and its horizontal distance) and stores it in the owner's property bag under
-// g_unk_717273bb60. Names and layouts are placeholders.
+// g_unk_717273bb60.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 
 #include "base/math/CVector.h"

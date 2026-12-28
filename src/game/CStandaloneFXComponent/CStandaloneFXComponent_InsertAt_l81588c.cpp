@@ -1,5 +1,6 @@
 // CStandaloneFXComponent's unit: moves an effect instance into the component's instance array at an index,
-// moving the later instances up one place; at the end it appends instead. Names and layouts are placeholders.
+// moving the later instances up one place; at the end it appends instead.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "game/UnkFxInstance_ovb0103.h"

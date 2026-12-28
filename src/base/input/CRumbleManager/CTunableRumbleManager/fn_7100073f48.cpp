@@ -1,7 +1,8 @@
 // The rumble manager's unit (tools/tu_map.py unit 51, base::input::CRumbleManager::CTunableRumbleManager):
 // removes the finished effects (every effect when asked to stop all), stopping the playing ones and dropping
 // their rumble files, then frees the cached files no effect uses any more (every cached file when asked to
-// unload all). Names and layouts are placeholders.
+// unload all).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkCloneHelpers.h"
 #include "base/core/CAsset.h"
 #include "base/global/CRntVector.h"

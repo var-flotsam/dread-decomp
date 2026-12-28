@@ -1,4 +1,5 @@
 // Forwards `dt` to virtual slot 0x70 of the object behind +0x38, then of each child in the array at +0xa0.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game_s2/UnkTarget.h"
 #include "types.h"
 

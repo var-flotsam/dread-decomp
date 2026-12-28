@@ -1,6 +1,7 @@
 // behaviortree::CPoisonFlyOnSamusDetectedAction unit: the start. Turns the owner's navigation towards the target,
 // then sends a reaction animation picked by whether the owner is the registry's closest one and already faces
-// that side, or rolls a new delay. Names and layouts are placeholders.
+// that side, or rolls a new delay.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <stdlib.h>
 #include "base/global/CRntVector.h"
 #include "base/math/Matrix44.h"

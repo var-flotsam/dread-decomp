@@ -1,7 +1,7 @@
 // CSubAreaManager's unit (tools/tu_map.py unit 2577): fn_7100ee5dcc completes a change of sub-area behind the
 // fade: it hides the previous sub-area, releases and applies what the change asked for, shows the new one with its
-// render items, music, environment and camera, runs the listeners, tells everyone and fades back in. Names and
-// layouts are placeholders.
+// render items, music, environment and camera, runs the listeners, tells everyone and fades back in.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/DeferredSet.h"
 #include "base/global/CStrId.h"
 #include "base/math/CVector.h"

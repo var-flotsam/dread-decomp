@@ -1,6 +1,7 @@
 // behaviortree::CHyperDashAttackAction's unit (tools/tu_map.py, unit 662): starts the dash proper. Sends the
 // owner's effect sink a block, plays the dash action that fits the facing, listens to the owner's animation
-// and moves to state 4. Names and layouts are placeholders.
+// and moves to state 4.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/timeline/TLayers.h"
 #include "base/math/Matrix44.h"
 #include "base/reflection/UnkReflStatics.h"

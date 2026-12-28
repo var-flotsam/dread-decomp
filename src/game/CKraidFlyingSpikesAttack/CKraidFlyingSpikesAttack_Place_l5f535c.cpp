@@ -1,6 +1,6 @@
 // CKraidFlyingSpikesAttack's unit. fn_71005f535c: places a freshly spawned spike actor next to Kraid
 // (an offset per spike), turns it, sets its platform's height from Kraid's AI and counts the spike.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/Vector3.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"

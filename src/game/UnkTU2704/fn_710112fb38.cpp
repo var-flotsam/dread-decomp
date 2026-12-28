@@ -1,5 +1,6 @@
 // CSpawnPointComponent's unit (2704): assigns a reflected value to a slot of a value array, growing
-// the array to hold the slot and releasing the payload the slot owned. Names and layouts are placeholders.
+// the array to hold the slot and releasing the payload the slot owned.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/UnkHashStream.h"

@@ -4,6 +4,7 @@
 // getter (T::refl_GetClass) and descriptor constructor (T::refl_InitClass), the functions the
 // descriptor points to (those of a known uniform shape defined, the others declared) and the
 // attribute/member-field functions, defined when tools/refl_attrs.py reconstructs them byte-identically.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/reflection/ReflectedClass.h"
 #include "base/reflection/ReflectedFields.h"
 #include "reflected/base/tunable/CTunable.h"

@@ -1,6 +1,7 @@
 // CAnimationComponent (tools/tu_map.py unit 2720). fn_71011785a8: clears the bits of `id` from the word at
 // +0x74 and sets them in +0x78; when asked, folds +0x74 into +0x70 minus the bits of +0x78 and, if that
-// changed it, lets fn_71011787dc refresh. Names and layouts are placeholders.
+// changed it, lets fn_71011787dc refresh.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CAnimationComponent.h"
 #include "game/UnkShakernautCtrl_b53.h"
 #include "game/UnkShakernautId.h"

@@ -1,6 +1,7 @@
 // Looks up the id registered for `key`, applies a colour to it (unless a global flag blocks it),
 // and on success moves the matching (id, b) entries of the pending list to its end, dropping
 // them from the count.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/color/CColor4F.h"
 #include "game/UnkGlobal_710b372a98.h"
 #include "game/UnkSlots.h"

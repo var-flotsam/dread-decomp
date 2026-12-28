@@ -1,7 +1,8 @@
 // CGoliathXBurstProjectionBombMovement's unit (tools/tu_map.py unit 840): the bomb's update. It eases the bomb
 // to its place, runs the delays before the launch and the detonation, makes a tracker chase the player, turns the
 // bomb with the rotating floor it lies on, and once it has gone off grows its blast and the trail of smaller ones
-// along the directions still free, until all are over and the bomb is removed. Names and layouts are placeholders.
+// along the directions still free, until all are over and the bomb is removed.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 
 #include "base/global/CRntVector.h"

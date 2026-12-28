@@ -2,6 +2,7 @@
 // the boss base constructor, the vtable, then eleven members constructed in place (the launch
 // patterns of src/game/CAcidBlobsLaunchPattern among them) and three flags. The fields are
 // addressed by offset; names are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CDamageSourceFactor.h"
 #include "game/UnkBossAIComponent.h"
 #include "types.h"

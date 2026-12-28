@@ -1,7 +1,8 @@
 // Unit 2517 of tools/tu_map.py (a 2D segment collision shape): a clone: a new 0xc0-byte shape (operator new,
 // fn_7100083b60) built by the shape base constructor from the source's transform (fn_7100d6c034, from +0x8),
 // the class's vtable, an empty segment (+0xa8, its length unset) assigned the source's (fn_7100125b44) and a
-// cleared flag (+0xbc). Names and layouts are placeholders.
+// cleared flag (+0xbc).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/math/CVector.h"

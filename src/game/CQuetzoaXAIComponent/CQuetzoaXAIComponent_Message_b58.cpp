@@ -4,7 +4,8 @@
 // largest-float block (as fn_7100703358 in src/game/UnkUnit1123/UnkUnit1123_b38.cpp), sends the class
 // hash 0x9b214780df6c8f00 with mode 1 (as src/game_s2/UnkSpitSend.h sends), and turns the owner (vtable slot
 // 0xd8) a quarter turn by the sign of the other actor's facing. Messages without 0x240 whose flags miss
-// 0x2800041c, or arrive while +0x14bc8 is clear, answer 2. Names and layouts are placeholders.
+// 0x2800041c, or arrive while +0x14bc8 is clear, answer 2.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../game_s2/UnkSpitSend.h"
 #include "base/math/Matrix44.h"
 #include "base/math/CVector.h"

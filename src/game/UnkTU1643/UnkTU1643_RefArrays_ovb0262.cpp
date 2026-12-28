@@ -1,5 +1,6 @@
 // Unit 1643: a record holding three reference-counted pointer arrays and its owner, which clears an
-// inline array of such records plus three more arrays of its own. Names and layouts are placeholders.
+// inline array of such records plus three more arrays of its own.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "base/global/CRntVectorReloading.h"
 #include "base/global/CStrId.h"

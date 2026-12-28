@@ -1,6 +1,6 @@
 // Unit 852, fn_710059d000: adds `actor` to the record's list of weak references unless the list
 // already refers to it, and makes it the record's current target when that refers to nothing.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkLinkedList.h"
 #include "game_s2/WeakHandle.h"
 

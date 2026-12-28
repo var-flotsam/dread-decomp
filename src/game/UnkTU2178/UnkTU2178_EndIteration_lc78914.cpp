@@ -1,5 +1,6 @@
 // Unit 2178: ends one walk over a handler list. When the last nested walk ends, the removals and the additions
-// queued meanwhile are applied and both queues are emptied. Names and layouts are placeholders.
+// queued meanwhile are applied and both queues are emptied.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "game_s2/WeakHandle.h"
 #include "types.h"

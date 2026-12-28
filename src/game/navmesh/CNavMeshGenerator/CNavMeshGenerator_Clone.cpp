@@ -1,6 +1,7 @@
 // The clone of a callable a std::function wraps in the CNavMeshGenerator unit (a vtable, a
 // captured pointer and two 16-byte captures, allocated with operator new); the vtable symbol is
-// its address point. Names and layouts are placeholders.
+// its address point.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "game/UnkTU365.h"

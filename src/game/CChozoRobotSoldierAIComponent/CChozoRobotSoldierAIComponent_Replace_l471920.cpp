@@ -1,5 +1,6 @@
 // CChozoRobotSoldierAIComponent's unit (tools/tu_map.py unit 694): a copy of a string with every
-// occurrence of one text replaced by another. Names and layouts are placeholders.
+// occurrence of one text replaced by another.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <string.h>
 
 #include "../../game_aca57c/UnkBufferString.h"

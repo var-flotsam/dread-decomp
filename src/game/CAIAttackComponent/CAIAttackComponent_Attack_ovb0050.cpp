@@ -1,4 +1,4 @@
-// CAIAttackComponent unit (tools/tu_map.py unit 2705). Names and layouts are placeholders.
+// CAIAttackComponent unit (tools/tu_map.py unit 2705).
 // - fn_7101133dc8: with the owner's object at +0x218, unregisters the listener at +0x308 from what the
 //   weak handle at +0x320 points at (fn_71010cb2fc), drops the handle, has the object fill the slot
 //   again (fn_71006f552c) and registers the listener with the new target (fn_71010cb2f4).
@@ -6,6 +6,7 @@
 //   +0x138, +0x168 and +0x198.
 // - fn_7101134648: unless the owner's AI (+0x218) is in state 2 (fn_71010cc3a4), starts the attack named
 //   by fn_71003627f8 through vf_0x170.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntFile.h"
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"

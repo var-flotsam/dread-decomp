@@ -1,7 +1,8 @@
 // Units 364 and 369 (tools/tu_map.py, no class hint): two identical destructors of an object holding an
 // array of arrays at 0 and the pair of slot pools (base::refl_SlotPoolPairDtor, the generated clones
 // fn_71002880d4 and fn_71002b17a0) at +0x28: the pools go first, then every inner array is freed and
-// the outer one with them. Names and layouts are placeholders.
+// the outer one with them.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkCloneHelpers.h"
 #include "base/global/CRntVector.h"
 #include "types.h"

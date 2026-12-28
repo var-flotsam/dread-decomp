@@ -1,7 +1,7 @@
 // nn::atk's unit (tools/tu_map.py unit 2772): the refresh of a stream player's data: when its cursor is in
 // another state than 1 or 2 the callback hears so; otherwise every track is asked (fn_7101230254), and when one
-// cannot go on all are stopped, the player leaves the registry and the callback hears that. Names and layouts
-// are placeholders.
+// cannot go on all are stopped, the player leaves the registry and the callback hears that.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkTU2772.h"
 #include "types.h"
 

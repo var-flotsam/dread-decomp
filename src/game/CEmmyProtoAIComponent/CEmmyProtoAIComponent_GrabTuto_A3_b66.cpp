@@ -2,7 +2,7 @@
 // is still to come: the inverse of the flag EMMY_PROTO_GRAB_TUTO_LAUNCHED (the property
 // g_unk_71726dd158, its qualified id built on first use) in the section of the global manager's
 // blackboard (+0x968) that the singleton's id at +0x1bd0 names (fn_7100df6d84); true without one.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "game/CBlackboard.h"
 #include "game/CEmmyProtoAIComponent.h"

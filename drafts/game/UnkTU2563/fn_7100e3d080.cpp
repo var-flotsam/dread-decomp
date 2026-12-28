@@ -1,6 +1,6 @@
 // Unit 2563 (CMinimapData?): fills a layout entry from an object: its position, the one or two
 // part ids chosen by the object's type id, and the rectangles those parts cover.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 
 #include "base/global/CStrId.h"
 #include "game/UnkTU2564.h"

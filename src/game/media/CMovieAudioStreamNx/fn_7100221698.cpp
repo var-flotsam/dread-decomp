@@ -1,7 +1,7 @@
 // media::CMovieAudioStreamNx (unit 326): sets the stream up for a format and channel count under the mutex at
 // +0xcd8: sizes and allocates the source (+0xc50) and its staging buffer, queues the source in chunks, for mono
 // allocates a zeroed buffer of +0xd20 bytes, then opens the decoder (fn_7100220d2c) at 48000 Hz.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 #include <string.h>
 

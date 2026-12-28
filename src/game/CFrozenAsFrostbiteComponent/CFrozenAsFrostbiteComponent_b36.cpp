@@ -1,5 +1,5 @@
-// Functions in the CFrozenAsFrostbiteComponent unit (tools/tu_map.py). Names and layouts are
-// placeholders.
+// Functions in the CFrozenAsFrostbiteComponent unit (tools/tu_map.py).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/CVector4D.h"
 #include "game/UnkActor.h"
 #include "game/UnkTU127.h"

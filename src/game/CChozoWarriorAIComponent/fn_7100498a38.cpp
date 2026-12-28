@@ -2,6 +2,7 @@
 // AI component (null otherwise) and registers three embedded entries in the list at 0x161c, each
 // one initialised from its own fixed offset into that component. Returns bit 0 of the first
 // step's result.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "types.h"

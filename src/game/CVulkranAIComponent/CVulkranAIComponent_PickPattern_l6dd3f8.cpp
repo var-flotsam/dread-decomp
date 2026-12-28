@@ -1,6 +1,7 @@
 // CVulkranAIComponent's unit: picks the attack pattern for the target's angle: the first pattern with a
 // range that holds it, else the one whose range ends lie nearest (fn_71006dd3f8), and the angle in degrees
-// between the owner's up axis and the target's, with its side (fn_71006dd640). Names and layouts are placeholders.
+// between the owner's up axis and the target's, with its side (fn_71006dd640).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "base/math/CVector.h"

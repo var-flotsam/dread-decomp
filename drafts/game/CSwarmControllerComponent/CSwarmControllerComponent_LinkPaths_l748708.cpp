@@ -1,6 +1,7 @@
 // CSwarmControllerComponent's unit: prepares the swarm's paths. It sizes the per-path arrays, makes a segment
 // collider for every pair of neighbouring path points and links each path's nearest point to the ends of the
-// other paths that come close enough. Names and layouts are placeholders.
+// other paths that come close enough.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 #include <stdio.h>
 

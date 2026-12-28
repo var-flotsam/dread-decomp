@@ -1,6 +1,7 @@
 // CSluggerSpitAttack's unit: keeps the spit aimed while the owner is busy or its AI's timer is under the attack's
 // limit. Turns the aim angle by at most 15 degrees, hands it to the owner's property bag, works the spit's start and
-// direction out again when nothing is held, then spits. Names and layouts are placeholders.
+// direction out again when nothing is held, then spits.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "base/math/CVector.h"
 #include "game/CSluggerSpitAttack.h"

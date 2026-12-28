@@ -1,7 +1,7 @@
 // From unit 2563 of tools/tu_map.py (0x7100e31c18-0x7100e65204, CMinimapData by reflection): the
-// minimap data's arrays. Names and layouts are placeholders.
-// Holds fn_7100e62e24 (resizes an array of 0x138-byte entries) and fn_7100e3da0c (places a map
+// minimap data's arrays. Holds fn_7100e62e24 (resizes an array of 0x138-byte entries) and fn_7100e3da0c (places a map
 // marker's segment).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 #include <string.h>
 

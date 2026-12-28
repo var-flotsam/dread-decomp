@@ -3,6 +3,7 @@
 // The kind ids components of each class are registered under: one inline function per kind, its id a
 // function-local static built on first use. The original keeps one object per kind, shared by every unit
 // that names it.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 
 inline const base::global::CStrId& Kind_LIFE() {

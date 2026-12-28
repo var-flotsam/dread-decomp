@@ -1,7 +1,7 @@
 // CPureFollowCameraCtrl unit (tools/tu_map.py, unit 2695): after the base update (fn_710076438c), either
 // snaps through the vtable's +0x148, or eases the followed position (+0x238) towards its target (+0x244),
-// each axis by a weight that grows with its distance (the y axis at 0.075 of the rate). Names and layouts
-// are placeholders.
+// each axis by a weight that grows with its distance (the y axis at 0.075 of the rate).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 
 #include "game/UnkXformNode.h"

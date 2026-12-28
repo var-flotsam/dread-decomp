@@ -1,6 +1,7 @@
 // UnkTU811 (CEmmyAIComponent's unit): stops the E.M.M.I.'s AI: drops the animation listener and the
 // navigation-mesh listeners, switches the alerts off, saves the record, stops its effects and its rumble,
-// and runs the base stop and the timeline reset. Names and layouts are placeholders.
+// and runs the base stop and the timeline reset.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CStrId.h"
 #include "game/CFXComponent.h"

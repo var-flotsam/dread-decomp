@@ -1,6 +1,6 @@
 // CSamusGrappleMovementState's unit (tools/tu_map.py, unit 1461): builds the request for the action the grapple
-// state plays, with the mirrored action when the aim points back against the facing. Names and layouts are
-// placeholders.
+// state plays, with the mirrored action when the aim points back against the facing.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkCountedArray.h"
 #include "base/global/CStrId.h"
 #include "base/global/timeline/TLayers.h"

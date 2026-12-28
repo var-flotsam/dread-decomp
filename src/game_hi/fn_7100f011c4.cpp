@@ -1,5 +1,6 @@
 // The video manager stops an id: drops its entries from two keyed lists (notifying each entry's object
 // first and hiding two items for flagged ids), then forwards the id to fn_7100f00f4c.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "engine/scene/UnkToggle.h"
 #include "game/UnkTU2578.h"
@@ -62,7 +63,7 @@ struct UnkItemHolder {
     UnkToggle item;
 };
 
-struct UnkVideoManager {
+struct UnkVideoManager_f011c4 {
     u8 pad_0x0[0x10];
     UnkHashNode_f011c4** buckets;
     u32 field_0x18;
@@ -86,7 +87,8 @@ struct UnkVideoManager {
     }
 };
 
-void fn_7100f011c4(UnkVideoManager* self, u32 id) {
+void fn_7100f011c4(UnkVideoManager* manager, u32 id) {
+    auto* self = reinterpret_cast<UnkVideoManager_f011c4*>(manager);
     if (self->field_0x121)
         return;
     if (UnkListNode* n = self->field_0x80.Find(id)) {
@@ -103,5 +105,5 @@ void fn_7100f011c4(UnkVideoManager* self, u32 id) {
         fn_710021fafc(ref.ptr);
         self->field_0xb0.Remove(n);
     }
-    fn_7100f00f4c(self, id, true);
+    fn_7100f00f4c(manager, id, true);
 }

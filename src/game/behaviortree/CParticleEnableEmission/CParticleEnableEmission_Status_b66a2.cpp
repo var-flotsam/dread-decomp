@@ -1,7 +1,7 @@
 // behaviortree::CParticleEnableEmission unit (tools/tu_map.py, the name from reflection): the status it
 // reports: 6 before it is set up (+0x3b), 5 when it turns the emission on (+0x38) or does not wait for it to stop
-// (+0x3a), else 2 while the effect at +0x28 of the object at +0x40 is still active (fn_71002084b4). Names and
-// layouts are placeholders.
+// (+0x3a), else 2 while the effect at +0x28 of the object at +0x40 is still active (fn_71002084b4).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkTU285.h"
 #include "types.h"
 

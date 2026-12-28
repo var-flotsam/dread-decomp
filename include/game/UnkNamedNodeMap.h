@@ -1,7 +1,8 @@
 #pragma once
 
 // The nodes of a named tree (game/UnkNamedNode.h) by the key (CRC-64) of their names, and what holds
-// that map. Names and layouts are placeholders.
+// that map.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "game/UnkNamedNode.h"
 #include "types.h"

@@ -1,7 +1,8 @@
 #pragma once
 
 // The reflected collection being read, as each unit's own copy of the collection reader takes it
-// (UnkReadCollection.h). Names and layouts are placeholders.
+// (UnkReadCollection.h).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 
 #include "base/reflection.h"
 #include "types.h"

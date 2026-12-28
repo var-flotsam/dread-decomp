@@ -1,5 +1,6 @@
 // game::logic::collision::CBroadphaseObject's unit: sets the object's flag at +0x6a; a change runs
-// vf_0x98 and then vf_0x48 (game/UnkBroadphaseObject.h). Names and layouts are placeholders.
+// vf_0x98 and then vf_0x48 (game/UnkBroadphaseObject.h).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkBroadphaseObject.h"
 #include "types.h"
 

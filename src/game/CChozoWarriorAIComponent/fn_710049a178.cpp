@@ -1,6 +1,7 @@
 // CChozoWarriorAIComponent's unit (tools/tu_map.py): when the owner's (+0x30) sub-object at +0x220 exists,
 // passes a tuning float to vtable slot 0x838 and, when +0x14999 is set, sends the sub-object a zero and picks
-// one of two attacks at random; then defers to fn_71011088ec. Names and layouts are placeholders.
+// one of two attacks at random; then defers to fn_71011088ec.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/reflection/UnkReflStatics.h"
 #include "../../game_s2/UnkSpitSend.h"
 #include "game/UnkChozoWarriorTuning.h"

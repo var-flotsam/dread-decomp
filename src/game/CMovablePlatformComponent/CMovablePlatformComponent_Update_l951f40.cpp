@@ -1,6 +1,7 @@
 // CMovablePlatformComponent's unit (tools/tu_map.py unit 1431): the per-frame move. Runs the movement, adds
 // the pending offset, and carries the player along when it stands on (or hangs from) the platform; a pending
-// offset left over afterwards notifies the animation. Names and layouts are placeholders.
+// offset left over afterwards notifies the animation.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "base/math/CVector.h"
 #include "base/reflection/UnkClassGetters.h"

@@ -1,6 +1,6 @@
 // Unit 299: draws an item list's handles through the renderer, as unit 293 does (UnkTU293_Draw_l20e56c.cpp), with
-// the shadows of the frame's lights rendered first and the graphics system's shadow scale set afterwards. Names
-// and layouts are placeholders.
+// the shadows of the frame's lights rendered first and the graphics system's shadow scale set afterwards.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "game/UnkDrawItem_b260.h"
 #include "game/UnkDrawParent_b260.h"

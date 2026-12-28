@@ -1,5 +1,6 @@
 // Looks up the component registered under the id "MODELUPDATER" and returns it when it is a
 // CModelUpdaterComponent, else null.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkCloneCalls.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/CClass.h"

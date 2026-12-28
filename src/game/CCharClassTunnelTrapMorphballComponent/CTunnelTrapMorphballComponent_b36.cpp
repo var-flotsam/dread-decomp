@@ -1,5 +1,6 @@
 // Functions in the CCharClassTunnelTrapMorphballComponent unit (tools/tu_map.py; the
-// CTunnelTrapMorphballComponent side). Names and layouts are placeholders.
+// CTunnelTrapMorphballComponent side).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CCharClassTunnelTrapMorphballComponent.h"
 #include "game_s2/WeakHandle.h"
 #include "types.h"

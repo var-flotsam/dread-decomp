@@ -1,5 +1,6 @@
 // Unit 2563 (CMinimapData hint): appends a string-id keyed record (sub-object, u16 array, four words) to a
-// keyed array, growing it when full. Names and layouts are placeholders.
+// keyed array, growing it when full.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/global/CStrId.h"

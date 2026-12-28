@@ -1,5 +1,6 @@
 // CBillboardComponent: collects the active items (0x148-byte entries at +0x50) into a vector and sorts
-// them by distance from a point (fn_710072a110). Names and layouts are placeholders.
+// them by distance from a point (fn_710072a110).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "../../game_s7/UnkIter.h"
 #include "game/CBillboardComponent.h"

@@ -1,7 +1,8 @@
 // CCutsceneComponent's unit (tools/tu_map.py unit 1208): finishes the cutscene unless it is "0112endgame".
 // The first time the GUI (g_unk_7101d47330) is busy with it, it only marks it (+0x215); otherwise it
 // enables the sub-areas the cutscene names (+0x80) again, drops its references (+0x30) and hands the
-// shared records (+0x200) back to the GUI. Names and layouts are placeholders.
+// shared records (+0x200) back to the GUI.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkDestructors.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"

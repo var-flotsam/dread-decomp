@@ -1,5 +1,6 @@
 // Runs fn_7100413ef8 and, when it succeeds and the path id at 0x500 isn't the empty one,
 // passes that id to the global registry (created on first use).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "game/UnkPathRegistry.h"
 #include "types.h"

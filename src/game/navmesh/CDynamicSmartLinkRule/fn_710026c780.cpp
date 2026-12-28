@@ -1,5 +1,6 @@
 // The static initialiser of navmesh::CDynamicSmartLinkRule's unit (helpers in game/UnkTUInit.h): the class, kept
 // after the header, and the vector of rule pointers with its iterator value types.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/global/CStrId.h"

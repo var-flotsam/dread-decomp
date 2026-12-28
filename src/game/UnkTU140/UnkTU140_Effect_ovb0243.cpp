@@ -2,7 +2,8 @@
 // creating an effect object (0x210 bytes: a node at +8 that the pool's set keys by, a named
 // sub-object at +0x20 that holds the counted resource, and a member at +0x138), as fn_710021d3d4
 // (src/base/spatial/UnkModelInstanceSet.cpp) creates a model instance. The result is the object's node
-// (null without an object); `out` gets the object. Names and layouts are placeholders.
+// (null without an object); `out` gets the object.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/core/CAsset.h"

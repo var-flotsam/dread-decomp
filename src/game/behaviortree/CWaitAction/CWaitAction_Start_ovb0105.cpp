@@ -1,7 +1,8 @@
 // behaviortree::CWaitAction's unit (tools/tu_map.py): the action's start. After the base start, the wait
 // time is reset from the node's default (+0x2c); when both tunable names (+0x38, +0x40) are set it is read
 // from the global tunable registry (created on first use), else from the blackboard entry named at +0x30
-// when there is one (fn_7100394e2c). Names and layouts are placeholders.
+// when there is one (fn_7100394e2c).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "base/reflection/UnkTunableRegistry.h"

@@ -1,4 +1,5 @@
-// Unit 54: the matrix of three angles (x, y, z) as a rotation, identity when all are tiny. Names and layouts are placeholders.
+// Unit 54: the matrix of three angles (x, y, z) as a rotation, identity when all are tiny.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 
 #include "base/math/Matrix44.h"

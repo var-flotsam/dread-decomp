@@ -1,6 +1,6 @@
 // Unit 98: per-frame update of the sound controller: applies pending sound settings, steps its two fades
 // (player volume and effect send), and stops the sound once faded out or played enough times.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkTU2772.h"
 #include "types.h"
 

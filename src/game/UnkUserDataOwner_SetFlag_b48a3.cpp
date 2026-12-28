@@ -1,6 +1,7 @@
 // The user data's owner (g_unk_7101d47308; unit 2768, see src/game/UnkUserDataOwner.cpp): sets the
 // flag at 0x2a8, first signalling the light event at 0x254 when the flag at 0x49 (read under the
-// mutex at 0x280) is set. Names and layout are placeholders.
+// mutex at 0x280) is set.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <nn/os.h>
 
 #include "base/UnkDefaultAllocator.h"

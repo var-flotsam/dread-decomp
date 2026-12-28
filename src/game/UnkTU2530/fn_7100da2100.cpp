@@ -1,6 +1,7 @@
 // Unit 2530: updates each liquid simulation of a list, gathers the values of those that ran into one
 // buffer (at most 0x1ff after its first word), tells each one where its values went, and hands the
-// buffer to the render manager. Names and layouts are placeholders.
+// buffer to the render manager.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "game/UnkRefPtrArray.h"

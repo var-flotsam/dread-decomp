@@ -1,8 +1,8 @@
 // Unit 2669 (tools/tu_map.py, no class hint): the script manager's name table. A walk over the items that
 // loads each one and copies the names whose load comes back as 3 into an optional list (fn_710109dc90), the
 // unlink of one item from its bucket chain and the doubly linked item list (fn_710109da60), and the
-// base name of a path (fn_710109e0a0: the text between the last '/' and the first '.'). Names and layouts are
-// placeholders.
+// base name of a path (fn_710109e0a0: the text between the last '/' and the first '.').
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "UnkLeftoverReg.h"
 #include "base/UnkNamedRegistry.h"
 #include "base/global/CRntVector.h"

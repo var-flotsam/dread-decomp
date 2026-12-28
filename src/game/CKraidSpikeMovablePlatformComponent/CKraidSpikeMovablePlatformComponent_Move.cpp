@@ -1,5 +1,6 @@
 // In the CKraidSpikeMovablePlatformComponent unit: fn_7100608994 writes the platform's displacement
-// for a step of `dt` (the speed at +0x258 along -x) unless the game is paused (fn_7100deabe4). Names and layouts are placeholders.
+// for a step of `dt` (the speed at +0x258 along -x) unless the game is paused (fn_7100deabe4).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/CVector.h"
 #include "game/UnkGameManager.h"
 #include "types.h"

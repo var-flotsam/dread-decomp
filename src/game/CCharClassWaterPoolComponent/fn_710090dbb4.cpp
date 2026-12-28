@@ -1,6 +1,7 @@
 // A reflected array of callback sets, three copies (one per array type): Begin and End (an iterator
 // at the first element or one past the last, its cached value re-pointed by the iterator's sync
 // function), Reserve, Truncate, Erase and Insert of a moved element.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/ErasedValueVector.h"
 #include "base/global/CRntVector.h"
 #include "game/CChangeStateDoorsLogicAction.h"

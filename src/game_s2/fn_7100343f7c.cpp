@@ -2,6 +2,7 @@
 // copies the value `name` refers to into +0x978; without an `other`, drops the reference and stores
 // the hash of the empty string (fn_7100001570, the CRC64 of a string) instead. The word is kept
 // pointer-typed: as a u64 its store gets other alias info and the code changes.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "game_s2/WeakHandle.h"
 

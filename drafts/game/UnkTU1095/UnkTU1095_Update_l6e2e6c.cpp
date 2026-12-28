@@ -1,6 +1,7 @@
 // behaviortree::CXParasiteGoToPointAction (unit 1095): its update. Steers the X parasite owner toward the
 // current target point with a speed-limited, turn-limited velocity kept in the AI component, and returns
-// 2 (running), 5 (arrived) or 6 (failed). Names and layouts are placeholders.
+// 2 (running), 5 (arrived) or 6 (failed).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 
 #include "base/reflection/CClass.h"

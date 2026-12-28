@@ -1,6 +1,7 @@
 // CDredhedDiveAttack's unit (tools/tu_map.py unit 772): enters a state of the dive. Each state sends the owner the
 // action it plays, chosen by whether the owner faces its target and by how far the ground is, or goes on to another
-// state. Names and layouts are placeholders.
+// state.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "base/math/Matrix44.h"
 #include "base/math/Vector3.h"

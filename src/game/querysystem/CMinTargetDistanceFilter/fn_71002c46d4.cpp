@@ -1,6 +1,7 @@
 // Whether the filter rejects the second object: true unless the radius (at 0x14) is positive and the
 // first has a target whose squared distance to the second's position (values at 0x44, 0x54, 0x64) is
 // not below the squared radius.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkActor.h"
 #include "game/UnkRadius.h"
 #include "types.h"

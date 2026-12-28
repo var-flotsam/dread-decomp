@@ -1,5 +1,5 @@
 // GUI::CMissionLog: builds a GUI event of kind 0x11 for itself and hands it to its own vf_0xb8.
-// The layout is a placeholder.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkGuiEvent.h"
 
 void fn_7100b5cec0(UnkGuiDisplayObject* self) {

@@ -2,7 +2,8 @@
 // CBreakableTileGroupComponent_b46.cpp): the string-id table at +0xd0 (base/UnkStrIdTable.h) is reset
 // and its arrays freed, the string id at +0xc8 released, the link at +0xa8 dropped from its list
 // (fn_71002b46ec), the word array at +0x78 freed and the member at +0x50 destroyed (fn_71007586b0)
-// before the base destructor (fn_71010c4194). Names and layouts are placeholders.
+// before the base destructor (fn_71010c4194).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkStrIdTable.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"

@@ -1,6 +1,7 @@
 // Unit 224 (tools/tu_map.py, no class hint): the view's matrix, rebuilt on first use from its position and scale
 // (fn_710019d920, which also sets the aspect ratio of the size it is given), and the growth of an array of two-word
-// elements to hold an index (fn_710019cf9c). Names and layouts are placeholders.
+// elements to hold an index (fn_710019cf9c).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/Matrix44.h"
 #include "base/global/CRntVector.h"
 #include "game/UnkSize_ovb0245.h"

@@ -1,6 +1,7 @@
 // Unit 1693 (tools/tu_map.py, no name hint; the screen of UnkUnit1693_CompanyName_b49.cpp): the update. Once
 // the screen has been shown for more than 4 seconds it removes its key from the GUI root's key list (+0xca8)
-// and tells the menu to move on (fn_7100b35704 with 1, true). Names and layouts are placeholders.
+// and tells the menu to move on (fn_7100b35704 with 1, true).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "game/GUI/CMainMenu.h"

@@ -1,6 +1,7 @@
 // base::reflection's unit (unit 82): a visitor's walk over a reflected object: each field it accepts is handed
 // to the field type's visit slot with the field's value, then each function of the class is reported, and
-// the object last. Names and layouts are placeholders.
+// the object last.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/reflection.h"
 #include "base/reflection/CClass.h"
 #include "base/reflection/ReflectedAttributes.h"

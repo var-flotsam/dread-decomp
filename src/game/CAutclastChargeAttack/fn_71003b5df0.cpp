@@ -1,7 +1,8 @@
 // CAutclastChargeAttack (tools/tu_map.py): the attack's start. After the base start (fn_71003608ac), the
 // list of charge entries (+0x90) is sized to twice the Autclast tunable's count (+0x24), new entries
 // unset (x -1), then the owner's movement (+0x218) and animation (+0x298) get their parameter blocks and
-// the state (+0x30) is cleared. Names and layouts are placeholders.
+// the state (+0x30) is cleared.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/global/CRntVector.h"

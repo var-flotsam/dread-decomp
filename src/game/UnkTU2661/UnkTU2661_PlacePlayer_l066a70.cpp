@@ -1,6 +1,6 @@
 // Unit 2661 (tools/tu_map.py; CCutscene::CTunableCutscene by reflection): hands a cutscene entry's actor over to
 // the game's own: it sets the target's animation going and moves the target to where the cutscene leaves the actor.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 
 #include "base/UnkCollectionIter.h"

@@ -1,6 +1,7 @@
 // CCharClassEmmyValveComponent unit (tools/tu_map.py, unit 1212): fn_71007b2334 registers the valve's three
 // states on its machine (+0x40) and binds their two callbacks, then fills the registry map at +0x258 under
-// the owner's name. Names and layouts are placeholders.
+// the owner's name.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkReflStatics.h"
 #include "types.h"

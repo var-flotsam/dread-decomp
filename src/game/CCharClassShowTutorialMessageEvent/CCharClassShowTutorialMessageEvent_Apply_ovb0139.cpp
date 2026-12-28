@@ -1,6 +1,7 @@
 // CCharClassShowTutorialMessageEvent's unit (tools/tu_map.py): applies the event. Shows the tutorial named by the id at +0x10 on the
 // game manager's tutorial composition (+0x2270) unless it is empty, then (unless the message id at +0x18 is empty) logs it as a
-// kind 2 message to the game manager's callback set at +0x2128. Names and layouts are placeholders.
+// kind 2 message to the game manager's callback set at +0x2128.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkDestructors.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"

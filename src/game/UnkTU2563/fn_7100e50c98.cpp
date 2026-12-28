@@ -1,5 +1,6 @@
 // The CMinimapData unit (unit 2563): constructor of a record with an empty string id, a vtable
-// pointer, four empty arrays and two empty bounding boxes. Names and layouts are placeholders.
+// pointer, four empty arrays and two empty bounding boxes.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/global/CRntVector.h"

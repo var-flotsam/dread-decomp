@@ -1,5 +1,5 @@
-// CElectrifyingAreaComponent's unit (tools/tu_map.py unit 1236): the area's shape test. Names and
-// layouts are placeholders.
+// CElectrifyingAreaComponent's unit (tools/tu_map.py unit 1236): the area's shape test.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "base/math/CVector.h"
 #include "game/CLifeComponent.h"

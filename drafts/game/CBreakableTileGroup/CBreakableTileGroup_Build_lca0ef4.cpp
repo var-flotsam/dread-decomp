@@ -1,5 +1,6 @@
 // CBreakableTileGroup's unit: snaps the group's bounds to the 100-unit grid, sets its box and edges, and
-// files every tile in the cell table. Names and layouts are placeholders.
+// files every tile in the cell table.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <string.h>
 
 #include "base/global/CRntVector.h"

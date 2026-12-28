@@ -1,5 +1,6 @@
 // GUI::CMapMenuController's unit (1689): selects the map menu's target area for the current platform
-// and picks the next state from whether the map lists a given id. Names and layouts are placeholders.
+// and picks the next state from whether the map lists a given id.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkGuiRoot.h"

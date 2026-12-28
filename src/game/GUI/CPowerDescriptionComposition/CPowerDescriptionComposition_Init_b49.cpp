@@ -3,7 +3,8 @@
 // fn_71011e8dfc; +0x2d8, its word at +0x2a4 set to 1), the scroll bar composition (+0x2c0) and in it
 // (when it is a GUI::CDisplayObjectContainer) the "Handle" (+0x2d0) and "Bar" (+0x2c8), and the
 // continue-down and continue-up labels (+0x2e8, +0x2f0), which get the big arrow texts
-// (fn_71011ecfbc). Names and layouts are placeholders.
+// (fn_71011ecfbc).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkClassGetters.h"

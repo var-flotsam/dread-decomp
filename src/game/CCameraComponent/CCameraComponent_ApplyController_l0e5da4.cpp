@@ -1,7 +1,8 @@
 // CCameraComponent's unit (tools/tu_map.py): applies a logic camera (CLogicCamera) to the controller
 // its sControllerID names (its v3Position and v3Dir when bStatic), its fFovX to the component and, when asked, its
 // fDefaultInterp too. When asked, it then has that controller, if enabled, take its place by priority
-// (fn_71010e41e0), unless it is already the current one and enabled. Names and layouts are placeholders.
+// (fn_71010e41e0), unless it is already the current one and enabled.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkParallelFind.h"
 #include "base/global/CStrId.h"
 #include "base/math/CVector.h"

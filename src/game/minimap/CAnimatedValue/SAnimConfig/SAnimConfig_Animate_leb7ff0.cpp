@@ -1,6 +1,7 @@
 // Unit 2567 (the minimap's items): starts one of the icon animations on an item: its alpha and its size
 // modifier take the animation's settings (each added to the item the first time) and head for their on or
-// off value. Names and layouts are placeholders.
+// off value.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "../../../../game_aca57c/UnkBufferString.h"

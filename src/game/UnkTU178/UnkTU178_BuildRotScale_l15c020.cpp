@@ -1,5 +1,5 @@
 // Unit 178: builds the two rows of a 2D transform from an angle, a translation and a scale.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 
 #include "types.h"

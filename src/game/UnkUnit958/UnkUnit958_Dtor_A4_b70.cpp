@@ -1,6 +1,7 @@
 // Unit 958's (tools/tu_map.py, no hint) destructor of a class without a base destructor (vtable
 // 0x7101a58cd8): refcounted pointers at +0xa8 and +0xa0, the node owner at +0x30 (fn_710059c7b8), then an
-// array of 0x30-byte polymorphic elements at +8. Names are placeholders.
+// array of 0x30-byte polymorphic elements at +8.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkDestructors.h"
 #include "base/global/CRntVector.h"
 #include "game/UnkTU852.h"

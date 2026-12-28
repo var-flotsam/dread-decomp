@@ -1,6 +1,6 @@
 // Unit 151 (tools/tu_map.py): appends a uniform of up to four float vectors to the shader's list: its name,
-// its values, and its location in the program's uniform tables when the program has them. Names and layouts
-// are placeholders.
+// its values, and its location in the program's uniform tables when the program has them.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/global/CStrId.h"

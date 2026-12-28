@@ -1,6 +1,6 @@
 // Unit 2566 (CMinimapManager::CTunableMinimapManager): reloads the owner's keyed record table (+0xd643f0)
 // from the current scenario section of the blackboard, refreshing every record and the next free key.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../base/reflection/UnkTempIterValue_b44.h"
 #include "base/UnkCloneHelpers.h"
 #include "base/global/CStrId.h"

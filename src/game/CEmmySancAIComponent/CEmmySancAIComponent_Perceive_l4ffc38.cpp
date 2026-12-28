@@ -1,6 +1,7 @@
 // CEmmySancAIComponent's unit (tools/tu_map.py unit 793): looks up the two objects named by `a` and `b`; when
 // the owner's position lies inside the box of the shape tracked for `a`, adds a perception modifier with the
-// unit's name at the position of `b`. Names and layouts are placeholders.
+// unit's name at the position of `b`.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "base/math/CVector.h"
 #include "game/CAIManager/CTunableAIManager.h"

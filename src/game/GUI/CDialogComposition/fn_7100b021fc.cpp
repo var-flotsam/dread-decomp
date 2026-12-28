@@ -1,5 +1,6 @@
 // Weak references to GUI objects: setters that take the focused object of the GUI root (its
 // object at 0x230, whose target is at 0x10), and assignments from another object's handle.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/UnkGuiDisplayObject.h"

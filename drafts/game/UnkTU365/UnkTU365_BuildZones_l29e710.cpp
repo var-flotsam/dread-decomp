@@ -1,6 +1,7 @@
 // UnkTU365 (navmesh::CNavMeshGenerator): groups the mesh's cells into connected regions, makes a named item for
 // each one, links the items whose regions touch at the middle of the border they share, and puts each item's
-// centre at the mean of its cells' corners. Names and layouts are placeholders.
+// centre at the mean of its cells' corners.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <cmath>
 #include <cstdio>
 #include <cstring>

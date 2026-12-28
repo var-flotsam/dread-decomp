@@ -1,5 +1,6 @@
 // Unit 2524: takes an object out of a table of lists, from the main list or else from the first slot list
-// that holds it, and clears the object's flag. Names and layouts are placeholders.
+// that holds it, and clears the object's flag.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkCountedArray.h"
 #include "base/global/CRntVector.h"
 #include "types.h"
@@ -37,17 +38,17 @@ inline void SwapErase_ld8ba60(base::global::CRntVector<void*>& list, u32 index) 
 
 void fn_7100d8ba60(UnkSlotTable_ld8ba60* table, UnkSlotted_ld8ba60* object) {
     void** found = Find_ld8ba60(table->all, object);
-    if (found == table->all.end()) {
-        for (base::global::CRntVector<void*>& slot : table->slots) {
-            void** entry = Find_ld8ba60(slot, object);
-            if (entry != slot.end()) {
-                SwapErase_ld8ba60(slot, entry - slot.begin());
-                object->field_0x3a4 = false;
-                return;
-            }
-        }
+    if (found != table->all.end()) {
+        SwapErase_ld8ba60(table->all, found - table->all.begin());
+        object->field_0x3a4 = false;
         return;
     }
-    SwapErase_ld8ba60(table->all, found - table->all.begin());
-    object->field_0x3a4 = false;
+    for (base::global::CRntVector<void*>& slot : table->slots) {
+        void** entry = Find_ld8ba60(slot, object);
+        if (entry != slot.end()) {
+            SwapErase_ld8ba60(slot, entry - slot.begin());
+            object->field_0x3a4 = false;
+            return;
+        }
+    }
 }

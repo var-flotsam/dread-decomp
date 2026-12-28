@@ -1,5 +1,6 @@
 #pragma once
 
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkSphere.h"
 
 // A box with virtual accessors (0x20 bytes): its minimum and maximum corners. The same class as

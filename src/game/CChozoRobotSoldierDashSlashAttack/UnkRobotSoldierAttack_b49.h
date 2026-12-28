@@ -3,7 +3,8 @@
 // The robot soldier attacks' shared view (CChozoRobotSoldierDashSlashAttack_b49.cpp,
 // CChozoRobotSoldierUppercutAttack_b49.cpp): the attack's actor, its CChozoRobotSoldierAIComponent
 // (+0x240) and the state tests on it, the lazily created manager (g_unk_71726af468) whose +0x2a0 is
-// the actor allowed to attack, and the target's life (+0x208). Names and layouts are placeholders.
+// the actor allowed to attack, and the target's life (+0x208).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"

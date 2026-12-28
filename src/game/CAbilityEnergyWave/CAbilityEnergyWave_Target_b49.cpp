@@ -4,8 +4,8 @@
 // target, and the owner's world (+0x30, +0x280) has the object with hash 0xb1489dc93c1d38dd reset
 // (fn_710114ffb8). fn_71002fe24c runs fn_71002fe318, gives every child slot 0x70 with the argument, then
 // resets the player's world (+0x280; fn_710115372c) and calls fn_71011738f8 with g_unk_7101648d28 on
-// two components (+0x228 of fn_7100defcd4's object, +0x228 of the manager's +0x29a0 +0x10). Names and
-// layouts are placeholders.
+// two components (+0x228 of fn_7100defcd4's object, +0x228 of the manager's +0x29a0 +0x10).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CAbilityEnergyWave.h"
 #include "game/CFXComponent.h"
 #include "game/CInputComponent.h"

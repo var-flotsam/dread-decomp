@@ -1,7 +1,8 @@
 // Translation unit 958 (tools/tu_map.py, no class name; the attack-offset registry): the actor of the
 // list at +0x40 nearest to `ref` (squared distance of the transform translations at +0x44/+0x54/+0x64),
 // optionally only among actors whose AI component (+0x240) has its byte at +0x1220 set; null when the
-// list is empty. Names and layouts are placeholders.
+// list is empty.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 
 struct UnkClosestAI_b67a4 {

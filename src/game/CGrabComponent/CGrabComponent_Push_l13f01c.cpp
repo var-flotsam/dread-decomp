@@ -1,5 +1,6 @@
 // CGrabComponent unit: sends the grabbed actor's grab event with the unit direction from the
-// owner to the other side of the grab. Names and layouts are placeholders.
+// owner to the other side of the grab.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "base/math/CVectorOps.h"
 #include "base/reflection/CClass.h"

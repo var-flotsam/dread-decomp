@@ -1,6 +1,7 @@
 // A constructor in the CCharClassGrapplePointComponent unit: the same shape as fn_7100816cb8 (the base
 // constructor fn_71011acd10, the vtable, the flag at +0x58 set, an empty string id at +0x60) without
-// the post-construction virtual call. Names and layouts are placeholders.
+// the post-construction virtual call.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/global/CStrId.h"

@@ -1,6 +1,6 @@
 // Unit 1141 (animation channels): blends another weighted transform into this one by `t`, with the sum of the
-// weights (mode 1) or the larger one; an empty channel takes the other's transform scaled by `t`. Names and layouts
-// are placeholders.
+// weights (mode 1) or the larger one; an empty channel takes the other's transform scaled by `t`.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/CVector.h"
 #include "base/math/CVector4D.h"
 #include "base/math/CVectorOps.h"

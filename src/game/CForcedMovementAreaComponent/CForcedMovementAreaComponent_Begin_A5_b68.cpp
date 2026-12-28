@@ -1,7 +1,8 @@
 // CForcedMovementAreaComponent's unit: with the object at +0x200 of the argument, runs fn_71010dae74 on it when
 // fn_71007ec92c of +0x18 holds, hands it the hidden object at 0x717271fdd0 (fn_71010db850), resets +0xa0 to the
 // constant CVector2D, runs fn_71010dae74 again, then gives the player's +0x1d8 object the hidden object at
-// 0x717271fdc8 (fn_7100872858). Names are placeholders.
+// 0x717271fdc8 (fn_7100872858).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/UnkZeroVector3.h"
 #include "base/math/CVector.h"
 #include "game/CForcedMovementAreaComponent.h"

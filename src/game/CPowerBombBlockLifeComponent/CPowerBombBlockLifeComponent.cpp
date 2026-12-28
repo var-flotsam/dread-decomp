@@ -1,7 +1,8 @@
 // Constructor of a component in the CPowerBombBlockLifeComponent unit: the base constructor
 // fn_710115f7bc, the vtable, the string-id list at +0x240 (fn_71008e4154), two small objects at
 // +0x278 and +0x298 (each a vtable and cleared words), then the post-construction virtual call
-// (slot 3). Names and layouts are placeholders.
+// (slot 3).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CAbilityGhostAura.h"
 #include "game/CLifeComponent.h"
 #include "game/CPowerBombBlockLifeComponent.h"

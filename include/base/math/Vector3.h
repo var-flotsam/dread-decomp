@@ -12,6 +12,7 @@
 // The plain struct is still needed where the original keeps three floats in s0-s2 or moves them as one block
 // (src/game/UnkCollisionContacts.cpp uses only the plain one). Which original type that code uses is not
 // known.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 
 #include "types.h"
 

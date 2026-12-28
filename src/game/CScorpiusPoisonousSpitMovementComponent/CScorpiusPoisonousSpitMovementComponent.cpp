@@ -2,7 +2,8 @@
 // object at +0x10 cast to its CCharClassScorpiusPoisonousSpitMovementComponent class at +0x5d0, sets up
 // the request at +0x248 with the damage tunable's value at +0x328 of g_tunable_char_class_attack_component (fn_71008c1538),
 // copies a unit-static id into +0x300 and sets the word at +0x2fc, like fn_71006051ec
-// (CKraidBouncingCreaturesMovementComponent_2.cpp). Names and layouts are placeholders.
+// (CKraidBouncingCreaturesMovementComponent_2.cpp).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/ReflectedAttributes.h"

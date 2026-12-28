@@ -8,7 +8,8 @@
 // there (its slot 0xd0). fn_71009f4d18 answers whether an actor is hit: a tracked actor only while
 // active (+0x244) with the timer (+0x298) at 0 or when forced; outside a full circle (+0x168) only
 // within the half angle (+0x28c) around the given direction; then when its box (fn_7100d7bc70) touches
-// the sphere of radius +0x284 around the owner (fn_7100126af0). Names and layouts are placeholders.
+// the sphere of radius +0x284 around the owner (fn_7100126af0).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 #include "base/UnkVtableList.h"
 

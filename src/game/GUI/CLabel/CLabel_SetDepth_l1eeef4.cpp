@@ -1,6 +1,7 @@
 // GUI::CLabel's unit (2752): passes the label's depth on to its runs: every run of every group gets the
 // depth, and so does the object of each of its glyphs (the glyph array grows to the index it is read at,
-// as the engine's growing accessor does). Names and layouts are placeholders.
+// as the engine's growing accessor does).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/global/CRntVector.h"

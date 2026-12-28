@@ -1,7 +1,7 @@
 // Unit 1084 (hint CVulkranAIComponent): projects two of the owner's transform axes to 2D (the first
 // corrected by the owner's pose source, the second snapped to it when near zero), then takes the next
-// entry of a cyclic aim table and turns it into an angle, a value and a scale. Names and layouts are
-// placeholders.
+// entry of a cyclic aim table and turns it into an angle, a value and a scale.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 
 #include "base/math/CVector.h"

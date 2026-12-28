@@ -2,8 +2,8 @@
 // over the base fn_7100023838 builds (vtable g_unk_7101a9a488 + 0x10): a name string (+0x8) and two
 // arrays of owned objects, children deleted through fn_7100b0b96c (+0x38) and polymorphic objects
 // (+0x60, 20 reserved), and a cleared word at +0x88. Also adding an item unless one has its name
-// (fn_7100b0704c) and the case-insensitive search of the tree for a name (fn_7100b0694c). Names and
-// layouts are placeholders.
+// (fn_7100b0704c) and the case-insensitive search of the tree for a name (fn_7100b0694c).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkNamedRegistry.h"
 #include "base/global/CRntVector.h"
 #include "base/core/CBaseObject.h"

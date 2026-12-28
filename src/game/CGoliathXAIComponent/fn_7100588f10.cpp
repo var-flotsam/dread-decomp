@@ -1,6 +1,7 @@
 // CGoliathXAIComponent's unit (tools/tu_map.py unit 838). fn_7100588f10: the owner's bounds: the base
 // bounds, grown sideways toward the target: past the arena's near edge (50 units out), scaled by how
-// far the target is from the arena's centre. Names and layouts are placeholders.
+// far the target is from the arena's centre.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 
 #include "game/UnkAabb.h"

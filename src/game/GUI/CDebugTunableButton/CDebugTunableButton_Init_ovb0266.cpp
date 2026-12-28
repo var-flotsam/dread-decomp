@@ -1,6 +1,7 @@
 // GUI::CDebugTunableButton's setup (after its base step fn_71011bfd28): creates the "TunableLabel" label
 // (as src/game/UnkLoadingScreen.cpp's NewLabel does), keeps it at +0x2a8, shows it in the digital_medium
-// font and adds it to the button. Names and layouts are placeholders.
+// font and adds it to the button.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "game/GUI/CButton.h"

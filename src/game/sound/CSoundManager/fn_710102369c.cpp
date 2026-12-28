@@ -1,6 +1,6 @@
 // Unit 2646 (sound::CSoundManager): registers the sound manager's descriptor, creates the sound
 // singletons on first use and initialises each, and creates the manager's 11-slot array.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/animation/CBlendSpace1D.h"

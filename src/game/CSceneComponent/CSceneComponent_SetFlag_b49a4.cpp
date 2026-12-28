@@ -1,5 +1,6 @@
 // CSceneComponent unit (tools/tu_map.py): stores a flag at +0x44 when it changes and, when the
-// owner's byte at +0x1b3 is set, forwards it to the virtual at +0x168. Names are placeholders.
+// owner's byte at +0x1b3 is set, forwards it to the virtual at +0x168.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CSceneComponent.h"
 #include "types.h"
 

@@ -1,5 +1,6 @@
 #pragma once
 
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 
 // The mode globals (g_unk_71726bc570, game/CBossAIComponent.h). The flag at +0xb8, as

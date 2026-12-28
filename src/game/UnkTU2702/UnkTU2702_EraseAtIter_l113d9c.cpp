@@ -1,5 +1,5 @@
 // Unit 2702: erases the 0x48-byte entry an index iterator names, by index (fn_7101113d9c).
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkCallbackSetVectorFwd.h"
 #include "types.h"
 

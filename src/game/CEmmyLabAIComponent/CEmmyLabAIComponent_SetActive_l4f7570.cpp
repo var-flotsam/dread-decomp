@@ -1,6 +1,7 @@
 // CEmmyLabAIComponent's unit (tools/tu_map.py unit 787): switches the lab EMMI's active state (+0x2a70d),
 // updating the owner's audio and timeline, then while active tracks whether its target is out of range
-// (+0x2a70e), with a timeline id for each change. Names and layouts are placeholders.
+// (+0x2a70e), with a timeline id for each change.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../game_s2/UnkSpitSend.h"
 #include "game/CAudioComponent.h"
 #include "game/CEnemyMovement.h"

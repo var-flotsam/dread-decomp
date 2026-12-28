@@ -1,6 +1,7 @@
 // CSamusFloorSlideMovementState (unit 1459): pushes the slide on with the movement's velocity, x set to the slide
 // speed in the facing direction. A movement that keeps sliding takes the push; otherwise the state asks for the
-// next movement state with it. Names and layouts are placeholders.
+// next movement state with it.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/Matrix44.h"
 #include "base/math/CVector.h"
 #include "base/reflection/UnkClassGetters.h"
@@ -25,16 +26,16 @@ struct UnkDesc16_ovb0004 {
     u64 a, b;
 };
 
-// A movement transition: an id (-1 for none), two descriptors and a mask.
+// A movement transition: an id (-1 for none), two descriptors and a mask of timeline layers.
 struct UnkMoveTransition_ovb0004 {
     s64 id;
     UnkDesc16_ovb0004 desc;
     AnimTimeRef blend;
     u32 field_0x24;
-    u32 mask;
+    u32 layers;
 
     UnkMoveTransition_ovb0004(UnkDesc16_ovb0004 d, AnimTimeRef b, u32 m)
-        : id(-1), desc(d), blend(b), field_0x24(0), mask(m) {}
+        : id(-1), desc(d), blend(b), field_0x24(0), layers(m) {}
     UnkMoveTransition_ovb0004()
         : UnkMoveTransition_ovb0004(*reinterpret_cast<const UnkDesc16_ovb0004*>(&g_action_blend_time_default),
                                     g_anim_time_ref_start,

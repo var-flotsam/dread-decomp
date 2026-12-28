@@ -2,8 +2,8 @@
 // says so; otherwise it looks at the player (fn_7100dec788): no without one, yes without its object at
 // +0x2b0, yes when that object's state (+0x50, its +0x10) is 2, or 3 with the controller's flag (+0x330)
 // set and the player's part at +0x2a8 clear at +0x181 and +0x188; otherwise yes unless the player's
-// character class (+0x220) plays a CCharClassMeleeCameraAllowedTrack (no without a class). Names and
-// layouts are placeholders.
+// character class (+0x220) plays a CCharClassMeleeCameraAllowedTrack (no without a class).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/reflection/UnkClassGetters.h"
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkGameManager.h"

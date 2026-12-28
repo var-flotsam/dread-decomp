@@ -1,7 +1,8 @@
 // Unit 2509 (collision contacts): a polygon collection shape against a capsule shape. The capsule is
 // moved into the collection's frame and run through the collection's tree; when that finds nothing,
 // each polygon is tried by its first vertex (inside the capsule?) and by its outline around the
-// capsule. Names and layouts are placeholders.
+// capsule.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkContactSink.h"
 #include "game/UnkPoint2D_d52bd0.h"
 #include "game/UnkTU108.h"

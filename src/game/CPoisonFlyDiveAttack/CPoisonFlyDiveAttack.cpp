@@ -1,6 +1,7 @@
 // Copy assignment of a record: copies its plain fields from `other`, then (unless it is assigned to
 // itself) makes the weak reference at +0x88 refer to what the other one refers to. Near copy of
 // fn_71004caf24 (src/game/CCooldownXBossStrongWhipAttack/fn_71004caf24.cpp).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game_s2/WeakHandle.h"
 
 

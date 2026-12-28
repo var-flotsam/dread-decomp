@@ -1,6 +1,7 @@
 // From unit 343 (CActorComponentDef): the reflected class's construct-in-place slot (0x28 of
 // src/reflection/CActorComponentDef.cpp): the constructor CActorComponentDef_Ctor.cpp matches
-// (fn_71002536b0, inlined here), then the object's own vtable slot 3. Names are placeholders.
+// (fn_71002536b0, inlined here), then the object's own vtable slot 3.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/core/CBaseObject.h"
 #include "base/global/CStrId.h"
 #include "game/CActorComponentDef.h"

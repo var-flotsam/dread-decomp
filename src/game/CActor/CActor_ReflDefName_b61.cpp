@@ -2,7 +2,7 @@
 // by reference, the string id at +0x98 of the actor's definition (+0x28, cast to CActorDef), or the
 // global empty id when either of the actor's own ids at +0x18 (string pool) and +0x20 (file-path
 // pool) is empty. The cast's null is not checked before taking the field.
-// Names are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/ReflectedAttributes.h"

@@ -1,5 +1,6 @@
 // Destructor of an unidentified polymorphic object: unregisters it from a global registry
 // (keyed by its string id) when registered, resets its sub-blocks, then releases the id.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkDestructors.h"
 #include "game/UnkTU151.h"
 #include "types.h"

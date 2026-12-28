@@ -1,7 +1,7 @@
 // CBigFistAIComponent's unit (tools/tu_map.py unit 592): rebuilds the reach shape (a 2D polygon collection)
 // from the component's path: a band 600 above the path's first and last segments widened by the fist's width,
 // closed by two quarter-circle arcs (fn_71003e6530) of radius 540 down to each side's reach.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "base/math/CVector.h"
 #include "base/math/UnkSegment2D.h"

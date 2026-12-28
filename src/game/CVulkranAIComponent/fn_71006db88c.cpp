@@ -1,6 +1,6 @@
 // CVulkranAIComponent's unit: resets the AI's state after the base update, then (unless the AI's data says
 // not to) plays its current animation on the character class and aims the owner along its forward axis.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <stdlib.h>
 
 #include "../../game_s2/UnkSpitSend.h"

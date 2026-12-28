@@ -1,8 +1,8 @@
 // CCharClassLiquidPoolComponent's unit (tools/tu_map.py): a reflected setter for the file-path id at +0xc18
 // (copy-assigned from the argument, as CStrId's assignment on the file-path pool); when the owner (+0x30) has the
 // object at +0x228 and the id is not empty, it bumps the counter at +0x44 of the id's data and passes the data's
-// string (+0x10) and g_empty_rnt_string to that object (fn_7101174314). Answers the empty status {0, 0, 2, 1}. Names
-// are placeholders.
+// string (+0x10) and g_empty_rnt_string to that object (fn_7101174314). Answers the empty status {0, 0, 2, 1}.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntString.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/reflection/UnkReflValue.h"

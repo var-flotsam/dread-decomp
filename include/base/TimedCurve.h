@@ -4,6 +4,7 @@
 // `target` over `duration`, shaped by a string of modifier letters, 0x50 bytes, as a component holds it by value
 // (CFloatingPropActingComponent's at +0x48). fn_7100075f78 sets one up, fn_71000763c0 advances its time and returns the
 // value there. base/UnkTimedCurve.h is the view the functions of its unit are matched through.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntString.h"
 #include "types.h"
 

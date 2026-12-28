@@ -2,7 +2,8 @@
 // step (fn_710115fbe4), keeps the character class (+0x10) when it is a
 // CCharClassMushroomPlatformComponent (fn_710009d50c against the type in the unit's TU data; the getter
 // runs first so the type is registered) at +0x520, copies two of its values when +0x21 is set, and
-// succeeds only when both the base step did and the class is one. Names are placeholders.
+// succeeds only when both the base step did and the class is one.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "types.h"

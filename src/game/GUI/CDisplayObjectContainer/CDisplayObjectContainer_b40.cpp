@@ -2,7 +2,8 @@
 // of the container at 8 that return a child (a pointer, described by fn_7100fc036c): the first child
 // in the list at +0x1d0 whose id at +0x130 is the argument's, or what fn_71011d9780 finds for a u32
 // and a second argument (null when it has no type); and one that passes the child at the u32 index
-// given to the GUI root's fn_71011b57c4 and returns true. Names and layouts are placeholders.
+// given to the GUI root's fn_71011b57c4 and returns true.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/reflection/ReflectedAttributes.h"
 #include "base/reflection/UnkReflValue.h"
 #include "game/UnkGuiRoot.h"

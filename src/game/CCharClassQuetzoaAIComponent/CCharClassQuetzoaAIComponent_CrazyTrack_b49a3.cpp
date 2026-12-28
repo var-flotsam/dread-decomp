@@ -1,7 +1,7 @@
 // A state code from the actor's character class (its animation component at +0x220): 2 when it has a
 // CCharClassAllowCrazyTrack (fn_710117b348), else 1. The same code is in CCharClassQuetzoaAIComponent's
-// unit (972: fn_71006491cc) and CCharClassYamplotXAIComponent's unit (1108: fn_71006eeb40). Names are
-// placeholders.
+// unit (972: fn_71006491cc) and CCharClassYamplotXAIComponent's unit (1108: fn_71006eeb40).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/reflection/UnkClassGetters.h"
 #include "game/UnkActor.h"
 #include "game/UnkAnimationComponent.h"

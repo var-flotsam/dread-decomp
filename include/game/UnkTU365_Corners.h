@@ -1,7 +1,8 @@
 #pragma once
 
 // UnkTU365: the corners of tile outlines in a doubly linked list sorted by height, as two passes build it
-// (fn_7100297468 over a region's outlines, fn_71002a3088 over one). Names and layouts are placeholders.
+// (fn_7100297468 over a region's outlines, fn_71002a3088 over one).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 #include "base/global/CRntVector.h"
 #include "base/math/CVector.h"

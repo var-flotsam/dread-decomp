@@ -1,6 +1,7 @@
 // Unit 2640: inserts a copy of a 0x78-byte record (a word, an array of file-path records, a block of
 // settings and an array of 8-byte values) at an index of an engine array, moving the later records up; at
-// the end it appends (fn_7101001694). Names and layouts are placeholders.
+// the end it appends (fn_7101001694).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "../UnkUnit2601/UnkUnit2601_VecCopy_b56.h"

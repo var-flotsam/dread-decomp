@@ -2,6 +2,7 @@
 
 // The modes the GUI's display objects are drawn in. The enums' names are inferred; so are the names of TextBorder's
 // values. The others' values have the names the game gives them, which the reflected properties read and set the modes by.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 
 namespace GUI {

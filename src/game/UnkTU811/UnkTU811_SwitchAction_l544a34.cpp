@@ -1,6 +1,7 @@
 // UnkTU811 (CEmmyAIComponent's unit): switches the E.M.M.I. to an action (patrol, search or chase). The action is
 // kept in the blackboard; when it changes, the animation's layers 6 to 9 are set for the new one, and going into a
-// chase from the other two may start a timeline entry. Names and layouts are placeholders.
+// chase from the other two may start a timeline entry.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../game_aca57c/UnkBufferString.h"
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"

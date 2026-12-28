@@ -1,5 +1,6 @@
 // The CKraidAIComponent unit. fn_71006015bc runs the base handler, then reorders the entries of the other
-// object's list according to its track list and the component's state. Names and layouts are placeholders.
+// object's list according to its track list and the component's state.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkSList.h"
 #include "game/UnkTU2702.h"
 #include "types.h"

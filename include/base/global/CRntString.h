@@ -20,6 +20,7 @@
 // The three names below are inferred from what matched code does with the objects (the game has no
 // RTTI); data/global_names.csv maps each to the original's object (tools/rename_global.py).
 // The empty string the copies use; never freed.
+// The name is a guess.
 extern const char g_rnt_string_empty_text[] __attribute__((visibility("hidden")));
 // The vtable of the allocator object that follows a string with 0x100 bytes of inline storage: callers
 // store `g_inline_string_256_allocator_vtable + 2` (the address point) after CRntString_InitWithAllocator.
@@ -71,6 +72,7 @@ static_assert(sizeof(CRntString) == 0x30, "CRntString layout");
 // inline storage (after fn_710007ed40).
 void CRntString_Destroy(base::global::CRntString* self);
 // Replaces the text with a copy of `str` up to its terminator, in a block sized by `length` (fn_710007ebc8).
+// The name is a guess.
 void CRntString_SetText(base::global::CRntString* self, const char* str, u32 length, s64 key);
 // Appends all of str, unless length is 0 or the string is borrowed; length otherwise only sizes the new block.
 void CRntString_AppendText(base::global::CRntString* self, const char* str, u32 length);
@@ -107,7 +109,7 @@ void CRntString_MoveConstruct(base::global::CRntString* self, base::global::CRnt
 void CRntString_Clear(base::global::CRntString* self);
 
 // The global empty string: default strings are copied from it, CPickableItemComponent_GetSetProperty
-// (0x71009cf8f8) reads the pool's empty id as it, and callers of fn_7100075f78 pass it as a curve's modifiers
-// when there are none.
+// (0x71009cf8f8, a guessed name) reads the pool's empty id as it, and callers of fn_7100075f78 pass it as
+// a curve's modifiers when there are none.
 extern base::global::CRntString g_empty_rnt_string;
 inline base::global::CRntString& base::global::CRntString::Empty() { return g_empty_rnt_string; }

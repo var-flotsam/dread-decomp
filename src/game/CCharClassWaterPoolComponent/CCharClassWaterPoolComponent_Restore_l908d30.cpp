@@ -1,6 +1,7 @@
 // CCharClassWaterPoolComponent (unit 1396): restores the pool from the current scenario's blackboard section: reads
 // the stored move count and, for each entry's object, plays its "move", "move2", ... animations up to that count
-// and passes the matching hashes on to the object's timeline. Names and layouts are placeholders.
+// and passes the matching hashes on to the object's timeline.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <string>
 
 #include "../../game_s2/UnkSpitSend.h"

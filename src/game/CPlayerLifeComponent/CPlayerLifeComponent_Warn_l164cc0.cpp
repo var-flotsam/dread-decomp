@@ -1,6 +1,7 @@
 // CPlayerLifeComponent (unit 2716): the low-life warning on the owner's timeline. Without the hyper suit, and
 // unless the owner's grab component says otherwise, life of 50 or less plays one of two keys (25 is the limit
-// between them) and stops the other; in every other case both stop. Names and layouts are placeholders.
+// between them) and stops the other; in every other case both stop.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "game/CGrabComponent.h"
 #include "game/CInventoryComponent.h"

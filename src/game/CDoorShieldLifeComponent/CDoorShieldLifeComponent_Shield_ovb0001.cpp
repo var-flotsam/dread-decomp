@@ -7,7 +7,8 @@
 // fn_71008de71c fades the shield out over `time` (each mesh slot's colour to alpha 0, or the actor's fader at
 // +0x280) and schedules its deletion 0.1 s later; fn_71008de8f4 handles a damage request through virtual
 // slots 0x1d8 (accept), 0x1e0 (apply), 0x1e8 (reject) and 0x1c0 (notify), killing the shield (fn_71008de9d4)
-// when its life runs out. Names and layouts are placeholders.
+// when its life runs out.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/global/CRntVector.h"

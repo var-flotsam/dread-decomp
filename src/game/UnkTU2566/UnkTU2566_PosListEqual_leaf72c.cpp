@@ -1,5 +1,6 @@
 // Unit 2566 (minimap manager): equality of two arrays of keyed positions: the same keys, positions within a
-// tolerance. Names and layouts are placeholders.
+// tolerance.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "base/math/UnkScaleTolerance.h"
 #include "types.h"

@@ -1,6 +1,7 @@
 // Unit 241: gives the animation player its resource. The entries of the old one are freed (each object leaves the
 // scene registry), then every animation of the new one gets an entry: its object, its length over the player's rate
-// and its name in lower case. Names and layouts are placeholders.
+// and its name in lower case.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 #include <string.h>
 

@@ -1,6 +1,6 @@
 // Unit 2560 (the billboard manager): appends a drop request to the list a string id names in the hashed map of
 // drop-request lists, creating an empty list for the id first when there is none.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "game/UnkDropList_le1d620.h"

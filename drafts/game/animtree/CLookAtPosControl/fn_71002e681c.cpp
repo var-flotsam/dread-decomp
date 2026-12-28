@@ -1,7 +1,7 @@
 // animtree::CLookAtPosControl: the per-frame update. The current point eases toward the target (+0x94 per
 // second, snapping when within a unit), is kept inside the control's yaw limits and turned by its roll
 // about the node's facing, and the node's look-at matrix from the bone's position to it is applied.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/Matrix44.h"
 #include "game/CModelUpdaterComponent.h"
 #include "game/UnkVec3fOps.h"

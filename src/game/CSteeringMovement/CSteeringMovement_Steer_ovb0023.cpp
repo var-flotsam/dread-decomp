@@ -2,8 +2,8 @@
 // the owner at +0x30) to face the movement's direction (+0x40). fn_71010df1fc, the update: after the
 // base step (fn_71010d1b60) records the owner's position and angles, adds the steering force
 // (vf_0x280) over the mass (+0x230) to the velocity (direction times speed, +0x7c), keeps its
-// direction and its length capped at +0x234, then runs vf_0x288 and vf_0x290. Names and layouts are
-// placeholders.
+// direction and its length capped at +0x234, then runs vf_0x288 and vf_0x290.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 #include "game/CMovementComponent.h"
 #include "game/UnkVec3fOps.h"

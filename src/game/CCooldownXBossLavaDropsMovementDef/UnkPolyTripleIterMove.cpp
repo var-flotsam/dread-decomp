@@ -1,7 +1,8 @@
 // The move assignments of two reflected iterator values (base/UnkCollectionIter.h, u32 index)
 // over polymorphic 0x18-byte elements whose assignment copies what follows the vtable:
 // fn_71004b20f4 (unit 741 of tools/tu_map.py, CCooldownXBossLavaDropsMovementDef's; three words) and
-// fn_71004bfd04 (unit 744, CCooldownXBossFireBallDef's; two words and a byte). Names and layouts are placeholders.
+// fn_71004bfd04 (unit 744, CCooldownXBossFireBallDef's; two words and a byte).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkCollectionIter.h"
 #include "types.h"
 

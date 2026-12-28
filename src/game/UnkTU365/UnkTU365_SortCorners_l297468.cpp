@@ -1,6 +1,7 @@
 // Unit 365 ("navmesh::CNavMeshGenerator"; no reliable name): classifies every corner of a region's closed
 // outlines by its neighbours (both before it, both after it, or one of each, with the turn given by the summed
-// edge normals) and adds it to a list sorted by height. Names and layouts are placeholders.
+// edge normals) and adds it to a list sorted by height.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 #include "base/UnkNoArg.h"
 #include "base/math/CVector.h"

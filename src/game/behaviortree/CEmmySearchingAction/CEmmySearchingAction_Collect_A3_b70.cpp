@@ -1,7 +1,8 @@
 // Two copies of one function, in the behaviortree::CEmmySearchingAction unit (fn_710051cdd8) and the
 // CEmmyAIComponent unit (fn_7100560d14, its own node vtable and query): empties a node list, asks the
 // owner's source (+0x8) for its items into a temporary array (flags 0xf), and appends one node per
-// item that records the item, the owner and the owner's +0x18 value. Names and layouts are placeholders.
+// item that records the item, the owner and the owner's +0x18 value.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "game/UnkTU811.h"
 #include "game/behaviortree/CEmmySearchingAction.h"

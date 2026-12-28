@@ -1,6 +1,7 @@
 // CDropterDiveAttack's unit (tools/tu_map.py unit 778): whether the point beside the owner, 120 past the movement's
 // reach along the world's x axis on the side it faces, is outside the current sub-area (also true when there is no
-// current one). Names and layouts are placeholders.
+// current one).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "base/math/CVector.h"
 #include "base/math/CVectorOps.h"

@@ -1,6 +1,6 @@
 // Unit 99 of tools/tu_map.py (base::snd::CSoundSystemATK::CTunableSoundSystemATK): loads the packed
 // sound definitions file into one buffer and indexes its three sections by id in hash maps.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 #include <string.h>
 

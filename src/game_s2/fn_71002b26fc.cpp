@@ -1,6 +1,7 @@
 // Inserts a node for a newly created key (the id and kind, base/UnkIdKindKey.h) at the head of its
 // bucket in a chained hash table: the node (hash, key, next) comes from the allocator at 0x50, the
 // lowest used bucket (0x40) and the first node (0x48) follow, and the node count at 0x5c goes up.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkIdKindKey.h"
 #include "game/UnkTU361.h"
 #include "types.h"

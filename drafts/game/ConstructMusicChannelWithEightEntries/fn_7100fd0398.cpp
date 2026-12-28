@@ -1,6 +1,6 @@
 // Unit 2635: per-frame update of a music-state holder: in the "INGAME" gui, counts a delay down to a
 // requested state, then applies pending state requests and runs the current state, at most ten times.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntString.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkSmMachine_b61.h"

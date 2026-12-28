@@ -1,7 +1,8 @@
 // media::CMediaStream's unit (tools/tu_map.py unit 319): the copy and move helpers (CType+0x30 and
 // +0x38) of a reflected class built on a shared object (base vtable unk_7101a203f8, an atomic count
 // at +0x8 cleared with release order) whose own vtable is unk_7101a20380; both copy the fields from
-// +0x10 on. Names and layouts are placeholders.
+// +0x10 on.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/media/CMediaStream.h"
 #include "types.h"
 

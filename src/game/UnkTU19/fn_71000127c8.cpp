@@ -1,5 +1,6 @@
 // Unit 19: the 4x4 matrix product a * b (row-major), accumulated element by element into a zeroed
-// result. Names and layouts are placeholders.
+// result.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/Matrix44.h"
 #include "types.h"
 

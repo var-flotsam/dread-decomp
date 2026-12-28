@@ -1,6 +1,7 @@
 // Unit 259: the loading screen thread. While the graphics system runs it waits for the loading
 // screen flag, then draws a frame under the device mutex every 30 ms until the flag clears or the
-// draw callback reports it is done. Names and layouts are placeholders.
+// draw callback reports it is done.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/timeline/CEvent.h"
 #include "engine/UnkGfxResolutionScale.h"
 #include "engine/UnkGraphicsSystem.h"

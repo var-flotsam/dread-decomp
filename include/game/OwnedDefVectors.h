@@ -5,6 +5,7 @@
 // (CCharClassShotComponent's vLaunchShotConfigs), a trigger's logic actions (CLogicActionTriggerComponent's
 // vLogicActions, CSPRTutoLogicAction's vAfterTutoLogicActions) and the behaviours of an X parasite
 // (CXParasiteDropComponent's vectBehaviors). A member of one needs no more of the element's class than its name.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <memory>
 
 #include "base/global/CRntVector.h"

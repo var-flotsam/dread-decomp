@@ -2,6 +2,7 @@
 // comments are adapted from the original's): fn_710000e2ec. Copy-construction of an array of 0x18-byte elements: the
 // settings are taken over, the array reserves the other's capacity (out of line, fn_710000e610) and appends a copy of
 // each element (fn_710000e7a4).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkFreedVectorPair.h"
 #include "base/global/CRntVector.h"
 #include "types.h"

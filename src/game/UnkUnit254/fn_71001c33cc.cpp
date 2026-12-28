@@ -1,6 +1,7 @@
 // From unit 254 of tools/tu_map.py (0x71001c33cc-0x71001c383c, no reflected class): the constructor of
 // an object whose +0x10 points back at itself, with an embedded part at +0x20 (fn_710021685c), two
-// scales of one at +0xa0 and two counts set to 0x80 and 1. Names and layouts are placeholders.
+// scales of one at +0xa0 and two counts set to 0x80 and 1.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkTU308.h"
 #include "types.h"
 

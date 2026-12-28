@@ -1,7 +1,7 @@
 // CChozoWarriorXAIComponent unit: the destructor. Releases the two counted references (+0x154f0, +0x154e8),
 // destroys the ultimate grab attack (+0x14dd0, fn_710048a60c) and the five other attacks (each with its
-// listener, last first), then runs the base AI component's destructor (fn_710049880c). Names and layouts are
-// placeholders.
+// listener, last first), then runs the base AI component's destructor (fn_710049880c).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../game_5821e4/CAttackDtor.h"
 #include "types.h"
 

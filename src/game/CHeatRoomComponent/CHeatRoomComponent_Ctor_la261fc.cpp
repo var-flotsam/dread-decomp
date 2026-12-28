@@ -1,7 +1,7 @@
 // CHeatRoomComponent unit (tools/tu_map.py unit 1538): the component's constructor: the damage
 // trigger base (fn_7100a45a30), the vtable, an empty list of parts, the sound path and two
-// environment ids, no sound, then the trigger's name "Heat Zone" and settings. Names and layouts are
-// placeholders.
+// environment ids, no sound, then the trigger's name "Heat Zone" and settings.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/global/CFilePathStrId.h"

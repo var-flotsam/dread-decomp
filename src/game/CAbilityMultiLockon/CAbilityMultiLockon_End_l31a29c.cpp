@@ -1,5 +1,6 @@
 // CAbilityMultiLockon's unit (431): ends the ability, resetting the owner's key and passing each aim pair's
 // object on; unless forced, also releases the held targets, locked handles and marks. Placeholder names.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkCountedArray.h"
 #include "base/global/CRntVector.h"
 #include "game/CAbility.h"

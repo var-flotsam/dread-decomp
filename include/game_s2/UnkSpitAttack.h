@@ -5,6 +5,7 @@
 // +0x8, its data block at +0x28, the current state at +0x30 and the requested one at +0x34, and
 // the timers and the table index of the later members. Only the members those functions touch are
 // spelled out; the names and the layout are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 
 #include "game/UnkActor.h"
 #include "types.h"

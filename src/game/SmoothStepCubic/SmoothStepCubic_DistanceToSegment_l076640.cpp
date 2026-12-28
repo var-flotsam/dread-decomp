@@ -1,5 +1,6 @@
 // Unit 53 (SmoothStepCubic): squared distance from a point to the segment a-b; optionally returns the closest
-// point and the segment parameter (0 at a, 1 at b). Names and layouts are placeholders.
+// point and the segment parameter (0 at a, 1 at b).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/CVectorOps.h"
 #include "game/UnkTU108.h"
 #include "game/UnkTU53.h"

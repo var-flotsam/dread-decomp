@@ -1,5 +1,5 @@
 // Unit 163: sends the parameters of a periodic sweep effect (strength and the range it covers).
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <algorithm>
 #include <cmath>
 

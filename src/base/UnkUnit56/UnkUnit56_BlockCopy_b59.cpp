@@ -3,7 +3,7 @@
 // of memory: its allocator (the default one when the source has none), a word at +0x8, the
 // allocation flags (0x16), the block and its size, an owner that frees it (+0x28, not copied),
 // the alignment and four flag bytes. A copy allocates the source's size and copies the bytes.
-// Names and layout are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/global/CRntVector.h"

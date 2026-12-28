@@ -1,7 +1,7 @@
 // CAbilityGhostAura unit (tools/tu_map.py, the name from reflection): in state 4 (+0xb4, or the state at
 // +0x10 of the object at +0x20 in state 7), fn_710030bf8c's answer when the charge (+0x47c) and count
 // (+0x454) are positive or the meter at +0x10 of +0xe8 of +0xc0 is full (+0x44 >= +0x40), else false.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CAbilityGhostAura.h"
 #include "types.h"
 

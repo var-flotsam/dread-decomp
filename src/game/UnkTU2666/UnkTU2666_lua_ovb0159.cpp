@@ -1,6 +1,6 @@
 // Unit 2666 Lua bindings (third batch): each reads its arguments from the script stack and forwards them to
 // the music manager, the game manager, the render manager, the GUI, the debug statistics or a lookup by name.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkNamedRegistry.h"
 #include "base/global/CRntVector.h"
 #include "base/file/UnkFileDevice.h"

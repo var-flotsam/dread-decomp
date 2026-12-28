@@ -1,7 +1,8 @@
 // Unit 259 of tools/tu_map.py (0x71001c6960-0x71001d948c, the graphics system's unit): functions of
 // the large engine object (the graphics system) and of the draw-object table: its draw-pass setters
 // and a few resets, the decal resource manager (constructor and the two destructors, four arrays of slots), and the
-// per-frame draw-object passes. Names and layouts are placeholders.
+// per-frame draw-object passes.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/BlockFreeList.h"

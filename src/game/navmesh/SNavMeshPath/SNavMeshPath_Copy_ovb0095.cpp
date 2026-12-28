@@ -2,7 +2,7 @@
 // record, the 16-bit words and the four entries at +0x12a60, as fn_71002ae5f4 but with only the word copy
 // guarded against self-assignment) and the destructors of its point table (the base at +0x10: clears the
 // 0x120-byte points through their slot 0x8, releases the refcounted pointer at +0x11968, clears again).
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkDestructors.h"
 #include "game/UnkNavMeshPath.h"
 #include "game/navmesh/SNavMeshPath.h"

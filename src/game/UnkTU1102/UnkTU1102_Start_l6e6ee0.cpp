@@ -1,6 +1,7 @@
 // Unit 1102 (tools/tu_map.py, hint CXParasiteAIComponent): the X parasite component's start. It registers with
 // the game manager, levels and turns the owner, publishes its values in the blackboard, shows or hides the owner
-// by state and starts its animation at a random frame. Names and layouts are placeholders.
+// by state and starts its animation at a random frame.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 #include <stdlib.h>
 #include <new>

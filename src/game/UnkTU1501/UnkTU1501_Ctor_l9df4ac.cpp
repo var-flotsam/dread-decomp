@@ -1,6 +1,6 @@
 // UnkTU1501: CSamusMovement's constructor: the player movement's, then the vtable, the input listener, the lists and
 // hits, one block of parameters for each movement state, two timers and the tuning's defaults.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/global/CFilePathStrId.h"

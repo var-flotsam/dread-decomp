@@ -1,7 +1,8 @@
 // CCharClassSoundProofTriggerComponent: its constructor (fn_7100a308b0). The base constructor
 // fn_7100a46a68, an allocator-backed list at +0xac0 (two cleared words, three small defaults and the
 // allocator from fn_7100083990), the class vtable, a word 9, two floats 1.0, a cleared flag, then
-// the object's own vf_0x18. Names and layouts are placeholders.
+// the object's own vf_0x18.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CCharClassBaseTriggerComponent.h"
 #include "game/CCharClassSoundProofTriggerComponent.h"
 #include "types.h"

@@ -1,6 +1,6 @@
 // CThreadSafeDevice (unit 68): splits a file-path id "device:dir/name.ext" into the directory (a file-path id,
-// without its last slash), the name and the extension (string ids); each output may be null. Names and layouts are
-// placeholders.
+// without its last slash), the name and the extension (string ids); each output may be null.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../../game_aca57c/UnkBufferString.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CRntString.h"

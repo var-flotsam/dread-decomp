@@ -1,5 +1,6 @@
 // Unit 39: removes the node holding a given string id from a keyed list, releases its id, frees it and tells
-// the callbacks when the list becomes empty. Names and layouts are placeholders.
+// the callbacks when the list becomes empty.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/DeferredSet.h"
 #include "base/UnkCloneHelpers.h"
 #include "base/global/CRntVector.h"

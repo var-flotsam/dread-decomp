@@ -2,6 +2,7 @@
 // (at 0x24): the distance between the first object's position (values at 0x44, 0x54, 0x64) and
 // the second's, clamped to the limits and scaled. Returns 0 without a position object or with limits
 // that aren't ordered and non-negative.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkActor.h"
 #include "types.h"
 

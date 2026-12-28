@@ -1,7 +1,7 @@
 // CAccessPointComponent unit (tools/tu_map.py, unit 1581): the access point's constructor. After the usable
 // component's constructor it builds a callback set, a chained map of 11 buckets, the state machine with its
-// four states, a listener, two arrays, the registry map and an empty string id. Names and layouts are
-// placeholders.
+// four states, a listener, two arrays, the registry map and an empty string id.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/UnkChainedMap.h"

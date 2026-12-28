@@ -1,7 +1,7 @@
 // Unit 72 (base::reflection::CClass): shrinking a keyed array of 0xb0-byte records by 8-byte key
 // (the layout of src/base/reflection/UnkReflKeyedB0_b44.cpp) to its count: the records are moved
-// (fn_7100097d18) and the old ones destroyed (fn_71000e70c4), the keys copied. Names and layouts
-// are placeholders.
+// (fn_7100097d18) and the old ones destroyed (fn_71000e70c4), the keys copied.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/global/CRntVector.h"

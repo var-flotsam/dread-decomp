@@ -1,6 +1,7 @@
 // CChozoCommanderZeroLaserAttack unit (tools/tu_map.py): when the owner (+0x8) has both its character class
 // (+0x220) and its animation (+0x298), sets the state, sends the class a fixed action with mode 1 and hands
-// the animation a kind-5 parameter block. Names and layouts are placeholders.
+// the animation a kind-5 parameter block.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../game_s2/UnkSpitSend.h"
 #include "game/CChozoCommanderZeroLaserAttack.h"
 #include "game/UnkActor.h"

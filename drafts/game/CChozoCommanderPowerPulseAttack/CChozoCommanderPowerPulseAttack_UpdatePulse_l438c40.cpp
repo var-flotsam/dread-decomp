@@ -1,6 +1,7 @@
 // CChozoCommanderPowerPulseAttack's unit (tools/tu_map.py unit 655): the attack's update. While the pulse is on,
 // it opens to its full angle, aims the two beams' end effects at the walls they hit, hurts the player inside the
-// opening every half second, and ends once it has been open long enough. Names and layouts are placeholders.
+// opening every half second, and ends once it has been open long enough.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 
 #include "base/global/CStrId.h"

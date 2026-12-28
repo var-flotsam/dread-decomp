@@ -1,7 +1,8 @@
 // CChozoCommanderXLifeComponent's unit: when the value at +0x26c reached the AI's limit and the flag at +0x268 is
 // set, marks the commander defeated, sends the owner's animation an action and marks "<scenario>#<owner name>" in
 // the counters singleton; then gives the player back the input, aim keys and hyper beam, sends the player's
-// animation an action and spawns the actor of g_unk_71727302b0 there. Names and layouts are placeholders.
+// animation an action and spawns the actor of g_unk_71727302b0 there.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"
 #include "base/global/timeline/TLayers.h"

@@ -1,6 +1,6 @@
 // CRedenkiSwarmControllerComponent's unit (tools/tu_map.py unit 977): the close check. Unless fn_710065634c
 // says to leave, the state becomes 0 once the target is nearer along the path than the tuned distance.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CFlockingSwarmControllerComponent.h"
 #include "game/CRedenkiSwarmControllerComponent.h"
 #include "types.h"

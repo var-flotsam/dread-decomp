@@ -1,5 +1,6 @@
 // Unit 71 of tools/tu_map.py: the value of one base64 character, from a lazily built table indexed by
-// character. Names and layouts are placeholders.
+// character.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/UnkAtExit.h"

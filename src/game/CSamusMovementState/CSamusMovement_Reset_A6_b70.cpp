@@ -1,5 +1,6 @@
 // Functions in the CSamusMovement unit that walk its state list (a u32 count at +0x2d18 followed
-// directly by the pointers, at +0x2d1c). Names and layouts are placeholders.
+// directly by the pointers, at +0x2d1c).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/CVector.h"
 #include "game/CComponent.h"
 #include "game/UnkTU39.h"

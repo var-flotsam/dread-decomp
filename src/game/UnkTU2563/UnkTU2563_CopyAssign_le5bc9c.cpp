@@ -1,5 +1,6 @@
 // Unit 2563 (CMinimapData hint): copy assignment of the keyed array of 0x28-byte entries: clears it, makes
-// room for the other's count, then copies the entries and the string id keys. Names and layouts are placeholders.
+// room for the other's count, then copies the entries and the string id keys.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/global/CRntSmallDictionary.h"

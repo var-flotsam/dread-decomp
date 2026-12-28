@@ -1,5 +1,6 @@
 // CHyperBeamGun unit: while active, a charged gun resets its charge; otherwise it resets two timeline values, sends
-// the owner's animation the action fitting its current one and stops the two sounds. Names and layouts are placeholders.
+// the owner's animation the action fitting its current one and stops the two sounds.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../game_s2/UnkSpitSend.h"
 #include "base/snd/SoundHandle.h"
 #include "base/snd/SoundSlot.h"

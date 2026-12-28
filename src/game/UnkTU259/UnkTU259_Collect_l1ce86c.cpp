@@ -1,6 +1,6 @@
 // Unit 259: collects the entries whose mask bits overlap the current mask into the active list,
 // optionally repacking each entry's code first, then hands the active range on.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/CVector.h"
 #include "game/UnkDrawGather259.h"
 #include "types.h"

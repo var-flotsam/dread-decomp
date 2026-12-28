@@ -2,7 +2,8 @@
 
 // The navigation component's state-machine pool (0x40 bytes; it is named "NavComponentStateMachinePool"):
 // sixteen entries, each holding the eight handler objects of units 1117 to 1125
-// (src/game/UnkTU2594/UnkTU2594_Fill_lf11e48.cpp). Names and layouts are placeholders.
+// (src/game/UnkTU2594/UnkTU2594_Fill_lf11e48.cpp).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "types.h"

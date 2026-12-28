@@ -1,5 +1,6 @@
 // CCreditsMode::CTunableCredits unit: steps a position by whole units of the space fn_71011b80b8 takes it to, nudging
-// each result until it falls in another cell of the frame's grid. Names and layouts are placeholders.
+// each result until it falls in another cell of the frame's grid.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 #include "game/UnkGuiFrames.h"
 #include "game/UnkGuiRoot.h"

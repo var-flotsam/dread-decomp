@@ -3,7 +3,7 @@
 // (fn_71006ed608), clears two 16-byte records, sets +0x14780 to -1, clears the 48 bytes after it,
 // builds the object at +0x147c8 (fn_71002b57bc), clears +0x148c8 and finishes with vtable slot 0x18.
 // The fields are addressed by offset, as in src/game/CCentralUnitAIComponent/fn_71004076e4.cpp.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CBehaviorTreeAIComponent.h"
 #include "game/CYamplotXAIComponent.h"
 #include "game/UnkObject_0x100.h"

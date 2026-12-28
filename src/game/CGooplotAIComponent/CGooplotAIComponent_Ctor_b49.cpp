@@ -2,7 +2,8 @@
 // (fn_710036932c, as in src/game/CInfesterBallAIComponent/CInfesterBallAIComponent_Ctor_b44.cpp), the
 // class's vtable, then its own state from +0x146c8: flags and counters cleared, three members
 // constructed (fn_7100594308 at +0x146e0, fn_7100596858 at +0x14768, fn_71005999c0 at +0x14800 with
-// 10, 0, 0x13, 0) and the rest cleared. Names and layout are placeholders.
+// 10, 0, 0x13, 0) and the rest cleared.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CBehaviorTreeAIComponent.h"
 #include "game/CGooplotAIComponent.h"
 #include "types.h"

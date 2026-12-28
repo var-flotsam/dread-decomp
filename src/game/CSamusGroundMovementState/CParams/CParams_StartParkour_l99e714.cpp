@@ -1,7 +1,8 @@
 // CSamusGroundMovementState::CParams' unit (tools/tu_map.py, unit 1462): the parkour step for a distance. The close, then
 // the near (which also passes the aim component's value on), then the plain parkour tweak track fills the
 // request in, the first two only within their distances in the player-movement tunable; the request then goes to
-// the animation or to a new movement state. Names and layouts are placeholders.
+// the animation or to a new movement state.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/timeline/TLayers.h"
 #include "base/math/Vector3.h"
 #include "base/reflection/ReflectedAttributes.h"

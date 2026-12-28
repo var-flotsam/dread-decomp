@@ -1,7 +1,8 @@
 // CVulkranMagmaBallMovementComponent unit (tools/tu_map.py). fn_71006df98c tells whether the
 // owner's (+0x30) position, projected to 2D (fn_710007b430), is inside one of the registered
 // objects (fn_71008fbdb4) of the class fn_71008fb79c names that isn't disabled (+0xcb1), by
-// fn_7100a47e00. Names and layouts are placeholders.
+// fn_7100a47e00.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/CVector.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"

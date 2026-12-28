@@ -1,5 +1,6 @@
 #pragma once
 
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 
 // The shots (as src/game/CShotManager/CTunableShotManager/CTunableShotManager_Shots_ovb0011.cpp defines them).

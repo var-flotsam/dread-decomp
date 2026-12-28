@@ -3,7 +3,8 @@
 // reflected values (base::reflection::UnkReflValue, moved with fn_71000a179c and destroyed with
 // fn_71000a1c60) between plain words and an array of reflected values (+0x48); the first derived
 // record adds a word and an owned polymorphic object (+0x88), the second two words, an owned object
-// (+0x90), a flag, another value (+0xa0) and two words. Names and layouts are placeholders.
+// (+0x90), a flag, another value (+0xa0) and two words.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "base/reflection.h"
 #include "base/reflection/UnkReflCast.h"

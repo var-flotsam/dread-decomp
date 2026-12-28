@@ -1,7 +1,7 @@
 // CCharacterMovement's unit (tools/tu_map.py unit 1445): the navigation hit behind a point. The point
 // (optionally adjusted by vf_0x300) is probed along the owner's backward direction (fn_7100ebfa7c), 4000
 // long, as wide as the collider's half extent; the hit found is returned, an empty one otherwise.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/Matrix44.h"
 #include "base/global/CRntVector.h"
 #include "base/math/CVector.h"

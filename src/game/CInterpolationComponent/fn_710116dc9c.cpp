@@ -1,6 +1,7 @@
 // CInterpolationComponent unit (tools/tu_map.py unit 2718): runs the base step (fn_71010c4228), then puts
 // the interpolation state back to its defaults (four value pairs: counters, a unit speed and a [1, -1]
-// range) and drops the pointer at +0x88. Names and layouts are placeholders.
+// range) and drops the pointer at +0x88.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CComponent.h"
 #include "types.h"
 

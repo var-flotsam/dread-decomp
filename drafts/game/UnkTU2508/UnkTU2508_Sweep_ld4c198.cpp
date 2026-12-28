@@ -1,6 +1,7 @@
 // Unit 2508: moves a body through the world for one step: sweeps it along its predicted path, again from
 // each hit until its speed or its time is used up, then moves it over what is left and writes where it ended.
-// A sweep can be resumed from a saved state. Names and layouts are placeholders.
+// A sweep can be resumed from a saved state.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <float.h>
 #include <math.h>
 

@@ -1,7 +1,8 @@
 // CAIAimAngToFrameAction's unit (tools/tu_map.py unit 1733): reads the float "Angle" (0 when it is not a number)
 // from the owner's property bag (+0x220, the bag at +0x80), shifts it by half the aim range (the AI component's
 // +0x1610 +0x3ac, else 2pi), sets the action's time to that share of the length at +0x10 +0x28 (fn_7100c95f74)
-// and refreshes the owner's +0x228 when there is one. Names and layouts are placeholders.
+// and refreshes the owner's +0x228 when there is one.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <algorithm>
 
 #include "../../game_s7/UnkIter.h"

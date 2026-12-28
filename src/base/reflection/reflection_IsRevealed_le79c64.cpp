@@ -1,6 +1,6 @@
 // Unit 2565: over the cells of the 650 x 300 grid (100 units each) that a rectangle covers, whether the share
 // whose kind is above 3 reaches a threshold; stores the largest cell value too when asked.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 
 namespace {

@@ -4,7 +4,8 @@
 //
 // The types here are local views of layouts the rest of the code only declares
 // (CRntSmallDictionary in CRntSmallDictionary.h, CFunction and Attributes in ReflectedAttributes.h); the
-// static_asserts tie them together. Names are placeholders.
+// static_asserts tie them together.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/animation/CBlendSpaceResource.h"

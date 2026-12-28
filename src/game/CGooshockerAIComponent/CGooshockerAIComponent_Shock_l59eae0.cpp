@@ -1,5 +1,6 @@
 // CGooshockerAIComponent unit (tools/tu_map.py unit 854): a step of the shock, which keeps the shock and
-// its sound running and takes a second timer when asked. Names and layouts are placeholders.
+// its sound running and takes a second timer when asked.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CStrId.h"
 #include "base/snd/SoundHandle.h"

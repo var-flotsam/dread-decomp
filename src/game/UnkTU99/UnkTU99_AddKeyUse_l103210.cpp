@@ -1,6 +1,6 @@
 // Unit 99 (base::snd::CSoundSystemATK): counts one more use of an entry whose key has a record in the
 // system's map; the entry's id is listed, and the record's use counted, the first time only.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <nn/os.h>
 
 #include "base/global/CRntDictionary.h"

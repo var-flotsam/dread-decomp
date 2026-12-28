@@ -3,7 +3,7 @@
 // gives it the state-change callback (fn_71003db6e0), which the blend at +0x27230 keeps too; clears the
 // blend. With an animation at the owner's +0x220: stops layer 11, plays layer 6, forwards the blend weight to
 // the layer node and links the listener at +0x27260 (callback fn_71003db714) to the animation again.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/CAbilityGhostAura.h"

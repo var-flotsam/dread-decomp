@@ -1,6 +1,7 @@
 // Unit 437 (CAimComponent): the root motion for a time step: the motion of the owner's and the aimer's
 // animations over the step, plus the fall of a flying character, slid along whatever the owner's collision
-// shape would hit on the way. Names and layouts are placeholders.
+// shape would hit on the way.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/CVector.h"
 #include "base/math/CVectorOps.h"
 #include "base/reflection/UnkClassGetters.h"

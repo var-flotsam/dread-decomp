@@ -1,5 +1,6 @@
 // CCentralUnitComponent unit: erase the 0x80-byte entry an index iterator names from a base::global::CRntVector,
-// moving each later entry down one and destroying the moved-from one. Names and layouts are placeholders.
+// moving each later entry down one and destroying the moved-from one.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/global/CRntVector.h"

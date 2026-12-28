@@ -2,7 +2,7 @@
 // flag at +0x539 is set they copy the name at +0x1e8 / +0x1b8 of the char class (the object at +0x10 when
 // it is a CCharClassShipRechargeComponent, fn_7100a8ae5c; the field is read even when the cast gives
 // null, as in the original), else they return the default (fn_7100a9f704 / fn_7100a9f740).
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntString.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"

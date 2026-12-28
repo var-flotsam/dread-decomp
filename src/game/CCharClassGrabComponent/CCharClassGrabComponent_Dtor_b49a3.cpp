@@ -1,6 +1,6 @@
 // CCharClassGrabComponent unit (tools/tu_map.py, reflection hint). fn_7100790e78: the deleting
 // destructor; the body of fn_7100790da8 (CCharClassGrabComponent_b43.cpp) followed by operator delete.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "game/CCharClassComponent.h"

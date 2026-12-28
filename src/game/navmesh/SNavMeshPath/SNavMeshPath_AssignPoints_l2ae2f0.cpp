@@ -1,6 +1,6 @@
 // navmesh::SNavMeshPath: copy assignment of a counted array of up to 250 path points (0x120 bytes each, from
-// +0x4): assigns the points both arrays hold, copy-constructs the rest and takes the count over. Names and
-// layouts are placeholders.
+// +0x4): assigns the points both arrays hold, copy-constructs the rest and takes the count over.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "game/UnkNavMeshPath.h"

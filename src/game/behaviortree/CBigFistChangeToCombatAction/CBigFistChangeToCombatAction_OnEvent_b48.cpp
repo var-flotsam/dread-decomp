@@ -1,6 +1,7 @@
 // behaviortree::CBigFistChangeToCombatAction unit (tools/tu_map.py): on an event of kind 1 whose
 // action id (+0x8 -> +0x10 -> +0x38) is one of five ids of the table g_unk_71726c09a8 (entries 0,
-// 2, 3, 4, 5), sets the flag at +0x60. It returns true on every path. Names and layouts are placeholders.
+// 2, 3, 4, 5), sets the flag at +0x60. It returns true on every path.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/behaviortree/CBigFistChangeToCombatAction.h"
 #include "types.h"
 

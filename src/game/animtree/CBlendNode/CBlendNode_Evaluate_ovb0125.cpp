@@ -1,7 +1,7 @@
 // animtree::CBlendNode's unit (tools/tu_map.py unit 406): the evaluation (fn_71002e077c). Below full
 // weight the first child evaluates into the pose and channels 1 and 2 are reset; with any weight the
-// second child's pose is blended into those channels by the node's weight (+0x28, +0x38). Names and
-// layouts are placeholders.
+// second child's pose is blended into those channels by the node's weight (+0x28, +0x38).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkAnimChannel_ovb0125.h"
 #include "game/UnkAnimChildren_ovb0125.h"
 #include "game/UnkAnimEvalNode_ovb0125.h"

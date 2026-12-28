@@ -1,5 +1,6 @@
 // CCharClassSteamJetComponent's unit: for a time of zero or less, restarts the timer block at +0xc80 when
-// a target is set (at +0xc58), else disables the component (fn_710024fa0c). Names and layouts are placeholders.
+// a target is set (at +0xc58), else disables the component (fn_710024fa0c).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CActorComponent.h"
 #include "types.h"
 

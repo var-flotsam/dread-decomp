@@ -1,6 +1,7 @@
 // CTunableAIManager unit: turns a link to the player's input on or off. When the state changes, the
 // INPUT component is moved between the player and the owner's actor (fn_7100d7822c) and the actor's
-// controller is told. Names and layouts are placeholders.
+// controller is told.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <initializer_list>
 
 #include "base/global/CStrId.h"

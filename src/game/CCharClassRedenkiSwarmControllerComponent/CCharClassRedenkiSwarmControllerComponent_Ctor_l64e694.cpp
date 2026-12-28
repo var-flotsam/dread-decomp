@@ -1,6 +1,7 @@
 // CCharClassRedenkiSwarmControllerComponent's constructor (tools/tu_map.py unit 976): the base, the vtable, the
 // twelve sound paths (four events, each for a small, a medium and a large group) as empty strings, and the array of
 // links to the assets they name. The struct is a placeholder.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/core/CAssetLink.h"

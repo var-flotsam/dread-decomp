@@ -1,6 +1,6 @@
 // The CEmmyAIComponent unit: fn_71005436e8, a copy of the string-id test in
-// CEmmyAIComponent_IsStateId_b56.cpp (fn_710054aecc) against the id g_unk_71726debd0. Names and
-// layouts are placeholders.
+// CEmmyAIComponent_IsStateId_b56.cpp (fn_710054aecc) against the id g_unk_71726debd0.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "game/CBlackboard.h"
 #include "game/UnkGameManagerIdTable.h"

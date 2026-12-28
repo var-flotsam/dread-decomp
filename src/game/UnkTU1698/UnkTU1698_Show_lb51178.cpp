@@ -1,7 +1,7 @@
 // Unit 1698 (tools/tu_map.py, no name hint): unless the target is in mode 5 or 8, hands the target (+0x270)
 // the composition's root, finds the root's "Content.ListComposition" GUI list and resets its two flags
-// (+0x262 set in mode 4), then lets the target update (fn_7100b364dc) unless it is in mode 1. Names and
-// layouts are placeholders.
+// (+0x262 set in mode 4), then lets the target update (fn_7100b364dc) unless it is in mode 1.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntString.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"

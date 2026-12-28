@@ -1,6 +1,6 @@
 // CScorpiusPoisonousGasAttack's unit: starts the gas cloud. A shock wave is spawned where the actor aims,
-// described from the actor's facing and the tunables, and the cloud's effect is aimed. Names and layouts
-// are placeholders.
+// described from the actor's facing and the tunables, and the cloud's effect is aimed.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "base/math/CVectorOps.h"
 #include "base/math/Matrix44.h"

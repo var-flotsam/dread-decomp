@@ -1,6 +1,6 @@
 // GUI::CMapMenuController's unit (1689): starts a zoom curve from the map's current zoom to `target`,
 // taking a time from the distance and `speed` (or `min_time`), and records the longer of the two.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 
 #include "../../game_aca57c/UnkBufferString.h"

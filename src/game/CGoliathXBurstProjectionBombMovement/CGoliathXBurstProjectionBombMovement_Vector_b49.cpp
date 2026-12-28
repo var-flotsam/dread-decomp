@@ -1,8 +1,8 @@
 // CGoliathXBurstProjectionBombMovement unit (tools/tu_map.py): the constructor of an array of 12-byte
 // values (base::global::CRntVector's layout) from `count` values at `values`: its step, flags and allocator (the
 // default one, fn_7100083990, when none is given), room for all of them, then each appended through
-// the out-of-line PushBack (fn_710058c768, as src/game_s7/fn_7100121f78.cpp declares it). Names and
-// layouts are placeholders.
+// the out-of-line PushBack (fn_710058c768, as src/game_s7/fn_7100121f78.cpp declares it).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/global/CRntVector.h"

@@ -1,6 +1,7 @@
 // navmesh::CNavMesh: the per-side visitor of fn_710027bbf0's nearest-side search. A side that the
 // callbacks accept, that is open for the flags and nearer to the point than the best so far
-// becomes the best. Names and layouts are placeholders.
+// becomes the best.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 
 #include "base/math/CVector.h"

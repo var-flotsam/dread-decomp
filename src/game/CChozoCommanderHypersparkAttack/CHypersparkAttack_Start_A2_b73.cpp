@@ -4,7 +4,7 @@
 // g_unk_71726c79c0, gives it to the sink (vf_0x2b0). It records at +0x68 whether the actor it acts against
 // (fn_7100d7c990) is flagged, then hooks the callback fn_710042e2dc (link at +0x78, handle at +0x90) up to the
 // object the owner tracks (+0x220), as src/game/CChozoWarriorXGlaiveSpinAttack/UnkAttackTrackLink_b54.cpp.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CAbilityGhostAura.h"
 #include "game/CAnimationComponent.h"
 #include "game/CAutsharpAIComponent.h"

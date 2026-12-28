@@ -1,7 +1,7 @@
 // A constructor in the CCharClassQuetzoaXAIComponent unit: the CCharClassQuetzoaAIComponent
 // constructor fn_71006490e8, the vtable, the member at +0x710 (fn_710063d208), the float at +0x4e0
-// (1.2), two cleared flags, then the post-construction virtual call (slot 3). Names and layouts
-// are placeholders.
+// (1.2), two cleared flags, then the post-construction virtual call (slot 3).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkBossAIComponent.h"
 #include "types.h"
 

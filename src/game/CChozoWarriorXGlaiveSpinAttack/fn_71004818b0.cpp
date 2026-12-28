@@ -1,5 +1,6 @@
 // Destructor body: runs the base destructor (fn_7100494c98), then, when the weak handle at +0x68 still has a
 // target, hands the target the object at +0x50 (fn_710117b3f0) and drops the handle.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game_s2/WeakHandle.h"
 
 struct UnkSelf_4818b0 {

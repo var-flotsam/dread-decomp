@@ -3,7 +3,8 @@
 // A list of file-path ids, a base::global::CRntVector of CFilePathStrId (base/global/CRntVector.h): the
 // resource registry's records keep one (src/base/UnkResRegistry.cpp), and a sub-area change builds
 // them (src/game/CSubAreaManager.cpp). Growing it is out of line (fn_7100018450); its copy
-// constructor is inlined where it is used. The name is a placeholder.
+// constructor is inlined where it is used.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 
 #include "base/global/CRntVector.h"
 #include "base/global/CFilePathStrId.h"

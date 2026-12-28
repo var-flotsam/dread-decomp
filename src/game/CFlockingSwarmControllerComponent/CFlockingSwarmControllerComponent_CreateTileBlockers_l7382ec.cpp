@@ -1,6 +1,7 @@
 // CFlockingSwarmControllerComponent unit: creates the swarm's tile blockers once, the ones named
 // "internal_tileblocker_0" to "_15" that the owner's scenario provides, and keeps each one found
-// (after calling its vf_0x60 with false). Names and layouts are placeholders.
+// (after calling its vf_0x60 with false).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <cstdio>
 #include "game/UnkGameManagerIdTable.h"
 #include "base/global/CStrId.h"

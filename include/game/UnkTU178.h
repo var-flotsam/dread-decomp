@@ -2,7 +2,7 @@
 
 // UnkTU178: functions of this translation unit that other files call (tools/tu_map.py unit 178,
 // 0x710015bef0-0x710015c12c). One declaration per symbol: include this instead of declaring one.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 
 struct UnkFlipState_b0151;

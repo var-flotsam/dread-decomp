@@ -9,6 +9,7 @@
 // and, for the minimap's camera, the view (fn_7100205f98). The sub-object at +0x130 belongs to
 // unit 252 (0x71001bdeac-0x71001c071c): fn_71001be020 and fn_71001be430 set its slots. Only the
 // members the callers touch are spelled out; the names and the layout are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 
 #include "base/global/CRntVector.h"
 #include "base/math/CVector4D.h"

@@ -2,8 +2,8 @@
 // src/game/SCameraRailNode/SCameraRailNode_SetPos.cpp: the position setter copies the Vec3 picked from
 // the argument's holder (inline, or behind a pointer for 9 or more entries or kind 1) to +0x8 of the node
 // at 8; fn_710105cc10 stores a CVector3D argument (none when the argument has no type) projected to 2D
-// (fn_710007b430) at +0x0 of its object. Each returns an empty result of kind 2. Names and layouts are
-// placeholders.
+// (fn_710007b430) at +0x0 of its object. Each returns an empty result of kind 2.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/CVector.h"
 #include "types.h"
 

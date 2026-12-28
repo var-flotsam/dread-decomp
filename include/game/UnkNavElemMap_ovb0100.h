@@ -2,7 +2,8 @@
 
 // A small dictionary of string ids to arrays of u64, and its equality: the same keys with equal arrays.
 // The equality is compiled into CNavMeshItemComponent's unit (fn_71009c3d44) and unit 2563's
-// (fn_7100e5d6c0). Names and layouts are placeholders.
+// (fn_7100e5d6c0).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntSmallDictionary.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"

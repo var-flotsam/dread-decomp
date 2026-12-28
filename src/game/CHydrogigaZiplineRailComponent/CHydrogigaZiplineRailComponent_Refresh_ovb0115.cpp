@@ -1,7 +1,8 @@
 // CHydrogigaZiplineRailComponent's unit (tools/tu_map.py unit 1411): refreshes the rail for its "dead" flag
 // (+0x3d): the owner's timeline key (g_unk_710164b218 dead, g_unk_710164b220 alive), every linked part
 // (as CHydrogigaZiplineRailComponent_b49.cpp walks them) and the material 0xb712c6b2c8a50af6 of the
-// owner's model, with a 0.2 fade. Names and layouts are placeholders.
+// owner's model, with a 0.2 fade.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CBossAIComponent.h"
 #include "game/CHydrogigaZiplineComponent.h"
 #include "game/CHydrogigaZiplineRailComponent.h"

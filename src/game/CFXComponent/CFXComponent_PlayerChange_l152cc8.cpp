@@ -1,6 +1,6 @@
 // CFXComponent's unit: hands the effects over when the player changes, clearing the old player's glow and
 // overlay and moving one named effect to whichever component the game's state picks.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "base/math/CVector.h"

@@ -1,6 +1,7 @@
 // Unit 811 (CEmmyAIComponent hint): hands the game manager the string id for the E.M.M.I.'s barrier state:
 // the barrier or no-barrier name when the flag at +0x14c35 is set (by the state at +0x27720), else the
-// default id. Names and layouts are placeholders.
+// default id.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "game/UnkEmmyAI2_b57a3.h"
 #include "game/UnkGameManager.h"

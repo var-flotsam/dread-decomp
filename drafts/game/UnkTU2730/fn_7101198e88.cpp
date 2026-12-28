@@ -1,6 +1,7 @@
 // Unit 2730 (tools/tu_map.py): for every unsigned property of one blackboard's cutscene section (g_unk_7172a0bc98)
 // that holds `match`, stores `match` under the same name in another blackboard's section and `replacement` in the
-// first, then clears both sections' changed flags. Names and layouts are placeholders.
+// first, then clears both sections' changed flags.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkCollectionIter.h"
 #include "base/UnkDestructors.h"
 #include "base/UnkNoArg.h"

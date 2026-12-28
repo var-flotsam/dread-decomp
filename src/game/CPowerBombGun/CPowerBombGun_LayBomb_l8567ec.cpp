@@ -1,7 +1,8 @@
 // CPowerBombGun's unit (tools/tu_map.py unit 1313): lays a power bomb. The actor the owner's tweak track names
 // (the id table's at +0x1c68 without one) is loaded; the bomb is taken from the inventory, placed and set up from
 // the gun's tunables, the player gets the "powerbombcharged" key, the owner's script is told, and the gun keeps a
-// weak handle to the bomb. Names and layouts are placeholders.
+// weak handle to the bomb.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/reflection/UnkReflStatics.h"
 #include "game/CAbilityEnergyWave.h"
 #include "game/CInventoryComponent.h"
@@ -77,7 +78,7 @@ bool fn_71008567ec(UnkPowerBombGun_l8567ec* self) {
 
     if (self->owner && self->owner->inventory) {
         f32 left = fn_7101142928(self->owner->inventory, self->ammo) - 1.0f;
-        fn_7101142a28(self->owner->inventory, self->ammo, true, true, true, left, 0.0f);
+        fn_7101142a28(self->owner->inventory, self->ammo, left, true, true, true, 0.0f);
     }
 
     auto* movement =

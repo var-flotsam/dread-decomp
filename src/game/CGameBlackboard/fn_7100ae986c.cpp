@@ -1,5 +1,6 @@
 // Builds a handle from a string id: stores a copy of the id and, unless it is empty, the
 // object fn_7100ae09a4 looks up for it in a global registry.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/global/CStrId.h"

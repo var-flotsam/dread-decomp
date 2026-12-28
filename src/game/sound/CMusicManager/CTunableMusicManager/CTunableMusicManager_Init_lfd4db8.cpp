@@ -1,6 +1,6 @@
 // sound::CMusicManager::CTunableMusicManager's unit: resets the manager's tuning fields, registers its states with
 // its two state machines, then asks both machines for state 1 and stores the flag it is given.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkMusicState.h"
 #include "base/UnkCountedArray.h"
 #include "types.h"

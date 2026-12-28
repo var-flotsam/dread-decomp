@@ -2,7 +2,8 @@
 // (as src/game/CKraidFlyingSpikesAttack/CKraidFlyingSpikesAttack_Spawn_ovb0118.cpp), and for an entity registers
 // it with the sub-area points, hands it the Kraid AI's value (+0x14d30, less 30) at +0x25c of its component,
 // puts it at `position` plus the platform's offset (+0x7c) and turns it a quarter turn about y, then flags it
-// (+0x3c0). Returns the entity, or null. Names and layouts are placeholders.
+// (+0x3c0). Returns the entity, or null.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"

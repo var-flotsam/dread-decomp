@@ -1,8 +1,8 @@
 // CSegmentLightComponent's unit: a reflected setter for the length of the vector at +0x30 of the light reached
 // through the owner's +0x58 object (+0x138, +0x78): the unit direction (divided by its length plus 0.0001, as the
 // getter fn_71008f49e4 in CSegmentLightComponent_Direction_A5_b66.cpp) times the argument; it marks the light dirty
-// (+0x1b8) and updates the +0x138 object (fn_71001bdc3c). Answers the empty status {0, 0, 2, 1}. Names are
-// placeholders.
+// (+0x1b8) and updates the +0x138 object (fn_71001bdc3c). Answers the empty status {0, 0, 2, 1}.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 
 #include "base/reflection/UnkReflValue.h"

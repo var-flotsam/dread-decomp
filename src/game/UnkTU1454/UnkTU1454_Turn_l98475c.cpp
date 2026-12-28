@@ -1,5 +1,6 @@
 // Unit 1454: applies a pending turn to a target's matrix (the rotation fn_7100983970 builds), then
-// clears it. Names and layouts are placeholders.
+// clears it.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkTU54.h"
 #include "types.h"
 #include "base/math/Matrix44.h"

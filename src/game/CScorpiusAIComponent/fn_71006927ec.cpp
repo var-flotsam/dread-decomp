@@ -1,6 +1,7 @@
 // CScorpiusAIComponent unit: the start step. Resets the timer, tints the owner's glow part, makes two named
 // husks unbreakable, enters the tuned mode, clears the attack state and tells the owner's animation about
-// the start. Names and layouts are placeholders.
+// the start.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../game_s2/UnkSpitSend.h"
 #include "../../game_s7/PropertyBagS7.h"
 #include "base/global/CStrId.h"

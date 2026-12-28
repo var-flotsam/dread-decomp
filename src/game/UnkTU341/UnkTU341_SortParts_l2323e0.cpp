@@ -1,6 +1,6 @@
 // UnkTU341 (tools/tu_map.py unit 341, CActor's): when asked, sorts the actor's keyed array of parts
 // at +0xa0 (values, their string-id keys, a count) with std::sort (fn_7100248e50, src/game/CActor.cpp).
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <iterator>
 
 #include "base/UnkCollectionIter.h"

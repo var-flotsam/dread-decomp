@@ -2,13 +2,14 @@
 // iterator class), sorted by the second string id's text with strcmp. An entry holds three
 // pooled string ids and a string with 0x100 bytes of its own storage; its move assignment
 // (fn_7100133054) and destructor (fn_7100133be4) are out of line. The comparator is internal,
-// so the helpers take no comparator argument. Names and layouts are placeholders.
+// so the helpers take no comparator argument.
 //
 // None match yet. The original reuses the second id's pointer, read for the comparison, when a
 // swap moves that entry; ours reads it again. That needs the alias analysis to know the swap's
 // temporary isn't the entry, which it does only for pointer arguments (our iterators arrive as
 // integers), and sorting raw pointers instead pairs stores the original keeps apart. Same
 // behaviour.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <algorithm>
 #include <cstring>
 #include "../../../game_aca57c/UnkBufferString.h"

@@ -2,7 +2,8 @@
 // (fn_7100ac3880) the blob registers with the game manager under its id (g_unk_71726f4060); when the
 // definition (+0x5d0) asks for it (+0x11a), the target's position (fn_7100d7be08) scaled by +0x11c is
 // added to the velocity (+0x4b8); the owner's trail part (fn_7101152b90) is placed at the owner and
-// turned along the direction at +0x10c. Names and layouts are placeholders.
+// turned along the direction at +0x10c.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CFXComponent.h"
 #include "game/CProjectileMovement.h"
 #include "game/UnkAcidBlobDef_ovb0135.h"

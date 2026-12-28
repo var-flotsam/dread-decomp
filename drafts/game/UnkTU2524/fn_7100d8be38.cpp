@@ -1,8 +1,8 @@
 // UnkTU2524 (tools/tu_map.py unit 2524): the update of a set of entities spread over up to five buckets.
 // Only the bucket whose turn it is advances its entities' clocks to the limit; the others accumulate.
 // Entities that no longer qualify return to the main list, the fullest bucket hands entities to the
-// emptiest, and qualifying entities of the main list join the emptiest bucket. Names and layouts are
-// placeholders.
+// emptiest, and qualifying entities of the main list join the emptiest bucket.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/global/CRntVector.h"

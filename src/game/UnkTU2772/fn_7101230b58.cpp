@@ -1,5 +1,5 @@
 // nn::atk unit: constructor of an object with a base part, an intrusive list at +0xe0 and a sub-object at +0x138.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkAtkListNode.h"
 #include "types.h"
 

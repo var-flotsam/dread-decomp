@@ -1,5 +1,6 @@
 // Unit 2645: removes the entry whose weak handle points at an object from a list of weak handles
-// with a parallel key array (swap with the last entry). Names and layouts are placeholders.
+// with a parallel key array (swap with the last entry).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 
 struct UnkRefObject_l01f770 {

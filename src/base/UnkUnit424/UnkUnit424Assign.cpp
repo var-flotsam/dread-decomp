@@ -1,6 +1,6 @@
 // From unit 424 of tools/tu_map.py: the two copy assignments of the reflected 0x20-byte value
-// described by fn_71002ea654 (seven words, copied as one block). Names and layouts are
-// placeholders.
+// described by fn_71002ea654 (seven words, copied as one block).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 
 namespace {

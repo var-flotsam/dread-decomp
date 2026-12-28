@@ -1,6 +1,7 @@
 // CPullableGrapplePointComponent's unit (tools/tu_map.py, unit 1295): whether the grapple point can be pulled.
 // The hit position (moved 5 units towards the actor when flag 0x20 is set) must pass fn_7100219588; then an
-// actor whose CSamusMovement is in its kind-3 state passes only if fn_7100996edc accepts. Names and layouts are placeholders.
+// actor whose CSamusMovement is in its kind-3 state passes only if fn_7100996edc accepts.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkCountedArray.h"
 #include "base/math/Vector3.h"
 #include "base/reflection/UnkClassGetters.h"

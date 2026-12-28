@@ -1,6 +1,6 @@
 // CCentralUnitAIComponent unit: turns the owner's two look-at controls toward the target at a limited speed, or puts
 // them straight ahead of two of the model's nodes while a track-target track plays or the unit is nearly still.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/CVector.h"
 #include "base/math/CVectorOps.h"
 #include "base/math/Matrix44.h"

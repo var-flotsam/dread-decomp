@@ -1,8 +1,8 @@
 // CActionSwitcherOnPullGrapplePointComponent's unit (tools/tu_map.py): fn_7100826634 passes its
 // arguments to fn_710082cdb0, then for state 0 (or 1) sends the owner's (+0x30) sub-object at
 // +0x220 the hash of the string id at +0x90 (or +0x88) of the object at +0x90 with mode 0 (as
-// UnkSpitSend, src/game_s2/UnkSpitSend.h), unless that id is the pool's empty one. Names are
-// placeholders.
+// UnkSpitSend, src/game_s2/UnkSpitSend.h), unless that id is the pool's empty one.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../game_s2/UnkSpitSend.h"
 #include "base/global/CStrId.h"
 #include "types.h"

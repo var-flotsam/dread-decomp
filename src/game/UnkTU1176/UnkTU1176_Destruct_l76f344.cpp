@@ -1,6 +1,6 @@
 // Unit 1176 (CCentralUnitComponent): the component's destructor. Destroys the members last first (the
 // callback sets, arrays, listeners, string ids and the state machine's states), then runs the base's.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/DeferredSet.h"
 #include "base/UnkStrIdTable.h"
 #include "base/global/CRntVector.h"

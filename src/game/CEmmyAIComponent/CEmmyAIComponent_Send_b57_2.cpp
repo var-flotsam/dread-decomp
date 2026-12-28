@@ -3,7 +3,8 @@
 // 1 at +0x29ef0 through vtable slot 0x850, sends a fixed request with mode 0 under kind
 // 0x7c5476647f60cdaa to the owner's sub-object (+0x220 of the owner at +0x30; descriptors as
 // UnkSpitSend, src/game_s2/UnkSpitSend.h), calls fn_710086c7a8 on the part and enters state g_unk_71726debd0;
-// then fn_710054095c. Names are placeholders.
+// then fn_710054095c.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../game_s2/UnkSpitSend.h"
 #include "game/UnkEmmyAI2_b57a3.h"
 #include "game/UnkTU794.h"

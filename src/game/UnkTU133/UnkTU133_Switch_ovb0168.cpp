@@ -1,6 +1,7 @@
 // Unit 133 of tools/tu_map.py (switch object; see src/game_lo/fn_7100145e94.cpp): the same four
 // functions as unit 116's (src/game/UnkTU116/UnkTU116_Switch_ovb0168.cpp) with this unit's layout
-// (the later members sit 0x58 bytes earlier) and callees. Names and layouts are placeholders.
+// (the later members sit 0x58 bytes earlier) and callees.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "game/UnkTU133.h"
 #include "game/UnkTU284.h"

@@ -6,6 +6,7 @@
 // are registered with. fn_71002ad688 (src/game/navmesh/SNavMeshPath/fn_71002ad688.cpp) retargets it; the copy
 // assignments (fn_71002ae5f4, fn_71002ae6e8) call it with the target of another path's reference.
 // Only the members those functions touch are spelled out; names and layout are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 
 #include "game_s2/WeakHandle.h"
 #include "types.h"

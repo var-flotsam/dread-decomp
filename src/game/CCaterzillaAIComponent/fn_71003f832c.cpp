@@ -2,6 +2,7 @@
 // flag at +0x146e8 when the value at +0x146e4 is negative; going from 2 to 1 hands a parameter block
 // (vtable g_unk_7101a25fb0, kind 6, carrying that flag) to fn_71006f4b0c and stores three components of
 // the owner's matrix as a vector at +0x146e0.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/Matrix44.h"
 #include "game/UnkTU55.h"
 #include "game/behaviortree/CGoToSideAction.h"

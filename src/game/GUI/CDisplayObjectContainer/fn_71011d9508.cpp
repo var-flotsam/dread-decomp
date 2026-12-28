@@ -1,4 +1,5 @@
 // Finds a display object by a dotted path: splits the path on '.' and walks child containers by name.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkCloneHelpers.h"
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"

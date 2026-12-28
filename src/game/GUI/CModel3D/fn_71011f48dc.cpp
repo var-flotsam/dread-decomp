@@ -1,6 +1,7 @@
 // GUI::CModel3D (unit 2753 of tools/tu_map.py): places the model's entity. The depth (+0x224) and the turn
 // (+0x23c) ease toward their targets, the entity is shown while the display object is, and then it is moved to
-// its offset turned by the turn and set back by the depth. Names and layouts are placeholders.
+// its offset turned by the turn and set back by the depth.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkAtExit.h"
 #include "base/global/CStrId.h"
 #include "game/CModelUpdaterComponent.h"

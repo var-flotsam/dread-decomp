@@ -1,6 +1,7 @@
 // CWeightActivatedPlatformSmartObjectComponent unit (tools/tu_map.py, unit 1516): the component's constructor.
 // Sets the timer and colours, the empty track name, the state machine and its seven states, the delegate,
-// the registry and the key. Names and layouts are placeholders.
+// the registry and the key.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/color/CColor4F.h"
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"

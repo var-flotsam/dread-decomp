@@ -1,5 +1,6 @@
 // Copy constructor of an unidentified record: string ids and file-path ids add a reference,
 // a reference-counted object pointer is shared, everything else is copied.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/core/CAsset.h"

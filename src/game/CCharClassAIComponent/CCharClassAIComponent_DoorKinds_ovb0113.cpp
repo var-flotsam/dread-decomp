@@ -1,7 +1,8 @@
 // CCharClassAIComponent's unit (tools/tu_map.py, unit 616): more of the string-id kind setters of
 // src/game/CCharClassAIComponent/UnkStrIdKindSetters_b43.cpp. The door kinds (fn_71004159d0: the text split at
 // "|", "OneWayDoor" giving bit 1 and "All" every bit) and the setter of +0x230 with its kind at +0x238
-// (fn_71004149d8). Names and layouts are placeholders.
+// (fn_71004149d8).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"

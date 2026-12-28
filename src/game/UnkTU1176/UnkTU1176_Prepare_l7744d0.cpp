@@ -1,7 +1,7 @@
 // Unit 1176 (CCentralUnitComponent): sets the central unit up for a mode (other than 7): hooks its callbacks in,
 // binds the linked spawn point's entity and its Emmy AI, places the entity at the tracked object, stores the
-// unit's state in the blackboard, tells the script and unlocks the linked door locks in mode 1. Names and
-// layouts are placeholders.
+// unit's state in the blackboard, tells the script and unlocks the linked door locks in mode 1.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/CountedRef.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkClassGetters.h"

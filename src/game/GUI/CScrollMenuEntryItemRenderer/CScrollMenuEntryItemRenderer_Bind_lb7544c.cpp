@@ -1,6 +1,7 @@
 // GUI::CScrollMenuEntryItemRenderer's unit (tools/tu_map.py unit 1716): binds the renderer's widgets after
 // the base's: its button, every "ValueLabel<n>" label (blanked and listed) and two sprites, each set up
-// the same way. Names and layouts are placeholders.
+// the same way.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <stdio.h>
 
 #include "base/UnkVtableList.h"

@@ -3,6 +3,7 @@
 // fn_7100110a54): each reads a 2D vector out of a value holder (in place, or behind a pointer when the
 // holder is in mode 1 or its type is wider than 8 bytes) and answers a 0x18-byte status {0, 0, 2, 1}.
 // Names of the holder's parts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/CVector.h"
 #include "types.h"
 

@@ -1,8 +1,8 @@
 // CBossRushSurvivalConfiguration's unit (tools/tu_map.py unit 2544): while active (+0xb8) with a
 // current stage (+0x100, 1 to 12), compares an object's id (+0x18) with one of the stage's two ids
 // (0xa8-byte stage records): a match with the first marks the configuration (+0xa44, kind 0), a
-// match with the second goes on to fn_7100dca36c (kind 1). Empty ids never match. Names and
-// layouts are placeholders.
+// match with the second goes on to fn_7100dca36c (kind 1). Empty ids never match.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "game/UnkTU2544.h"
 #include "types.h"

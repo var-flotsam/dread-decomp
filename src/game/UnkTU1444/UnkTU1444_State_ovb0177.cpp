@@ -1,6 +1,7 @@
 // Unit 1444 of tools/tu_map.py (see src/game/UnkUnit1444/): the class built on the base of unit 1440
 // (fn_7100969000): its constructor, the message handler that forwards to the member at +0x90, and
-// the step run when the pending flag at +0x203 is set. Names and layouts are placeholders.
+// the step run when the pending flag at +0x203 is set.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/global/CRntVector.h"

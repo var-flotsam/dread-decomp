@@ -1,6 +1,6 @@
 // CAIAimAction's unit: when the blend space at +0xc0 is a base::animation::CBlendSpace1D, poses it
 // (fn_71000121b0) with an identity matrix and the arguments passed on. Always true.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/Matrix44.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"

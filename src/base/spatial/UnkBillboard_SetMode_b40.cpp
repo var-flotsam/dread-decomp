@@ -3,6 +3,7 @@
 // words into its material at 0x1a8. The word at +0x18 has no type-based alias information (the
 // original reloads the material after storing it). Names and layouts are placeholders; fields are
 // written by offset.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 
 typedef u32 UnkAliasU32;

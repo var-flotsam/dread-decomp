@@ -1,8 +1,8 @@
 // From unit 277 of tools/tu_map.py (0x71001f903c-0x71001faa40, engine::scene::sceneItems::
 // CSceneGroup's unit; its initialiser is src/game_s1/fn_71001fa720.cpp): an item of a scene group
 // passes a flag on to what it refers to, either directly (kind 1) or by its id through the scene's
-// item map. Names and layouts are placeholders.
-// Holds fn_71001f9e34.
+// item map. Holds fn_71001f9e34.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/reflection.h"
 #include "engine/UnkSceneGroupItem.h"
 #include "types.h"

@@ -1,5 +1,6 @@
 // tools/tu_map.py unit 182 (no class hint): a render target's description filled in by its format;
-// each format kind has its own filler. Names are placeholders.
+// each format kind has its own filler.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkTU182.h"
 #include "types.h"
 

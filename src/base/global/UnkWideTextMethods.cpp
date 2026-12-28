@@ -2,7 +2,8 @@
 // text of src/base/global/UnkLanguageTextCopy.cpp (a vtable, the UTF-32 characters at +0x8, their
 // count at +0x10, an allocator at +0x18): the constructor from a CRntString (it allocates
 // length + 1 characters from the default allocator with flags 0x11, starts them empty, converts
-// the narrow text into them with fn_710006c000 and terminates it), and the deleting destructor. Names and layouts are placeholders.
+// the narrow text into them with fn_710006c000 and terminates it), and the deleting destructor.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <stddef.h>
 
 #include "base/global/CRntVector.h"

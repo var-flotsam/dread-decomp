@@ -1,4 +1,5 @@
-// More of the GUI manager's unit (see CGUIManager.cpp). Names and layouts are placeholders.
+// More of the GUI manager's unit (see CGUIManager.cpp).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "game/UnkTU2744.h"
 #include "game/lua_bind.h"

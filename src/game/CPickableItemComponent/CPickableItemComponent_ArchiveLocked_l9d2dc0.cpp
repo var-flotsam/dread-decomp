@@ -1,6 +1,7 @@
 // Unit 1493 (CPickableItemComponent): whether the archive of a scenario is locked: reads the
 // "ArchivesLocked" flags from a blackboard section and picks the scenario's (locked when it has
-// none). Names and layouts are placeholders.
+// none).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../game_5821e4/UnkStaticInit.h"
 #include "base/UnkCloneHelpers.h"
 #include "base/global/CRntVector.h"

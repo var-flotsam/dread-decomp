@@ -3,6 +3,7 @@
 // 0x44, 0x54, 0x64) and the position object's is below the squared radius at 0x608, else 0x5c0 when
 // it is not below the squared radius at 0x60c, else 0x578. Without an object, its body or a
 // position object the answer is 0x578.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkActor.h"
 #include "types.h"
 

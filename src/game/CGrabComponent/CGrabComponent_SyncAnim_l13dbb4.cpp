@@ -1,7 +1,7 @@
 // CGrabComponent unit (tools/tu_map.py unit 2709): advances the grabber's and the grabbed actor's
 // animations by `time`; when both are in their grab tracks and the link mode at +0x128 asks for it,
 // the grabbed one's track is synchronised with the grabber's ("GrabSlaveAnimSync") first.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../game_5821e4/UnkStatics_710113f730.h"
 #include "../../game_s2/UnkSpitSend.h"
 #include "../../game_5821e4/UnkStaticInit.h"

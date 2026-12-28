@@ -1,6 +1,6 @@
 // Unit 2726 (gui/scripts/msemenu_ingame.lua): the in-game menu's per-frame update, which keeps the
 // game ticking while the menu opens and sets the player's highlight parameter for the renderer.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CAbilityEnergyWave.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkGuiRoot.h"

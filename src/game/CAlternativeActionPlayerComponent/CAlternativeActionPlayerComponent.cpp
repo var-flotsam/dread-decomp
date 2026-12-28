@@ -1,6 +1,7 @@
 // In the CAlternativeActionPlayerComponent unit: when the component accepts the request (vtable
 // slot 0x168) and its target at +0x10 (slot 0x170), hands the target and the two floats after it
-// to fn_7100711fe8. Names and layouts are placeholders.
+// to fn_7100711fe8.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 
 struct UnkAltActionTarget {

@@ -1,5 +1,5 @@
 // UnkTU811: picks the E.M.M.I.'s base point for its current state, scales it and returns it as a point.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkEmmyAI_l54b93c.h"
 #include "game/UnkEmmyScaledPoint.h"
 #include "base/math/Vector3.h"

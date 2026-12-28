@@ -1,6 +1,6 @@
 // navmesh::CNavMesh's unit: the leaf test of the circle query's tree walk (fn_710027b144). A cell whose corners
-// fall inside the circle, or whose sides the circle reaches, is added to the query's list. Names and layouts are
-// placeholders.
+// fall inside the circle, or whose sides the circle reaches, is added to the query's list.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/CVector.h"
 #include "game/UnkCircle2D.h"
 #include "game/UnkNavMeshCell.h"

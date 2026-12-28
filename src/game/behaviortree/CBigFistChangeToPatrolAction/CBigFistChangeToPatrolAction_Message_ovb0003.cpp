@@ -1,5 +1,6 @@
 // CBigFistChangeToPatrolAction's unit: a message handler that raises the flag at +0x60 when the message
-// (kind 1) carries the expected id. Names and layouts are placeholders.
+// (kind 1) carries the expected id.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkBigFistAction.h"
 #include "game/UnkBigFistMsg.h"
 #include "game/UnkBigFistMsgData.h"

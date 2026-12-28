@@ -1,5 +1,6 @@
 // CMovementComponent unit: snapshots the previous state, damps a velocity and times how long the flag has
-// been set or clear. Names and layouts are placeholders.
+// been set or clear.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/CVectorOps.h"
 #include "game/CMovementComponent.h"
 #include "types.h"

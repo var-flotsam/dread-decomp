@@ -1,7 +1,8 @@
 // The unit after CBillboardComponent's (tools/tu_map.py unit 1161, no class hint) holds the 0x148-byte
 // entries CBillboardComponent keeps at +0x50 (their destructor fn_7100745b24 is in it). fn_7100745e74
 // moves an entry to a position (relative to the actor at +0x8 when there is one), and unless asked not
-// to, moves each item of its list at +0xb8 back by the same offset. Names and layouts are placeholders.
+// to, moves each item of its list at +0xb8 back by the same offset.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/CVector.h"
 #include "game/UnkActor.h"
 #include "types.h"

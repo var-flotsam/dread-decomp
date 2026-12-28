@@ -1,7 +1,8 @@
 // Unit 1454: tracks the swing from the input's swing value. Near the rest point (or when the swing turns
 // against the current direction) it re-arms the swing; away from it, it starts a swing in the input's
 // direction, or advances the running one's timer. Returns whether a swing is running within the tunable's
-// time. Names and layouts are placeholders.
+// time.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CSamusGrappleMovementState.h"
 #include "game/UnkGrappleSwing_TU1454.h"
 #include "game/UnkTU1454.h"

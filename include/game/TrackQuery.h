@@ -2,6 +2,7 @@
 
 // What an animation component is asked for (fn_710117b08c; the name is inferred: no RTTI, reflected type or string
 // names it): the first of the tracks playing now that is of a class.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 
 namespace base::reflection {

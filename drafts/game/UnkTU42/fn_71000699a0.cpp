@@ -1,5 +1,5 @@
 // Unit 42: finds the first entry whose key is above a value in a sorted key table and returns the matching value slot.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 #include <algorithm>
 

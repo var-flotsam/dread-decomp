@@ -3,7 +3,8 @@
 // from the argument's holder (inline, or behind a pointer for kind 1 or a type of 9 bytes or more) to +0x80 or
 // +0x90 of the component at 8, and returns an empty result of kind 2. fn_71007302e4: when the list at +0x108 is
 // not empty, appends an item to the list at +0xe0, switches off the item's toggle (+0x18; fn_71001f3224 and
-// fn_71001f32b0) and removes it from the list at +0x108. Names and layouts are placeholders.
+// fn_71001f32b0) and removes it from the list at +0x108.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "base/math/CVector.h"
 #include "engine/scene/UnkToggle.h"

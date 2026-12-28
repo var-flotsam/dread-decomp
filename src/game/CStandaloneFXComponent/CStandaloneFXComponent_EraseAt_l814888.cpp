@@ -1,6 +1,7 @@
 // CStandaloneFXComponent unit: the erase slot of the reflected array of 0x40-byte effect records (destructor
 // fn_710081348c): destroys the record an index iterator names and moves the later ones down one, destroying
-// each moved-from one. Names and layouts are placeholders.
+// each moved-from one.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/UnkDestructors.h"

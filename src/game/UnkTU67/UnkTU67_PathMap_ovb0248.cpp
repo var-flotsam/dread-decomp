@@ -1,6 +1,7 @@
 // A unit of tools/tu_map.py (67, no reliable name): the pooled map of file-path ids (a chained map
 // over a block pool, nodes keeping a string id and a list) torn down by its reset, and the node
-// clear that reset calls. Names and layouts are placeholders.
+// clear that reset calls.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <string.h>
 
 #include "base/BlockFreeList.h"

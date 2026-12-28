@@ -1,6 +1,6 @@
 // CCameraCtrl (tools/tu_map.py unit 2693): the camera controller's constructor, on the game object
 // base: its defaults (two camera views), copies of the default string id and two deferred sets.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/DeferredSet.h"

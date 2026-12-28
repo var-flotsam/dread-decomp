@@ -2,7 +2,8 @@
 // (g_unk_7172737e70, CPowerBombBlockLifeComponent_TUInit.cpp) from the given blackboard's section of the
 // current scenario (created when missing), its name looked up in the key list at +0x70 (count +0x78, values
 // at +0x68) as in CEventScenarioComponent_b46.cpp, and hands it to fn_7100925348 (false when it is not
-// found). Names and layouts are placeholders.
+// found).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "game/CBlackboard.h"
 #include "game/CMagnetSurfaceHuskComponent.h"

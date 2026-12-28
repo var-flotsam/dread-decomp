@@ -1,6 +1,7 @@
 // In the CChozoCommanderDropCameraCtrl unit: after the base step (fn_71010ee17c), clears the vector at
 // +0x2a4 and, when there is a player (fn_7100dec788 of the game manager), copies its position
-// (fn_7100d7c9f4) to +0x244 and +0x238; then clears +0x254. Names and layouts are placeholders.
+// (fn_7100d7c9f4) to +0x244 and +0x238; then clears +0x254.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CCameraCtrl.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTU2523.h"

@@ -1,6 +1,7 @@
 // Unit 244: projects a position to viewport pixels through a view matrix and a projection: orthographic, with a
 // scale taken from the eye along the direction to the target, or perspective, from the field of view and the
-// viewport's aspect. Names and layouts are placeholders.
+// viewport's aspect.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 
 #include "base/math/Matrix44.h"

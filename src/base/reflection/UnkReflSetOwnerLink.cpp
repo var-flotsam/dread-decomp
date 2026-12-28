@@ -1,6 +1,7 @@
 // A reflection property setter (base::reflection names; tools/tu_map.py): the pointer picked from the
 // argument's holder (inline, or behind a pointer for 9 or more entries or kind 1) gets the object at 8
-// stored in its field at +0x18. Returns an empty result of kind 2. Names and layouts are placeholders.
+// stored in its field at +0x18. Returns an empty result of kind 2.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 
 struct UnkValueSet_rso {

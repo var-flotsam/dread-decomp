@@ -1,6 +1,7 @@
 // Creates a CEnemyPreset through its reflected class and stores it in the object's list of
 // owned objects: at `index` (replacing and deleting what was there) or, for a negative
 // index, at the end. Returns the new object.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "UnkClone.h"
 #include "base/global/CRntVector.h"
 #include "base/reflection/CClass.h"

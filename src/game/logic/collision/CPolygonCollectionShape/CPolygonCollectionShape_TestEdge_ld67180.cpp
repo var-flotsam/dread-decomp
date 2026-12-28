@@ -1,5 +1,6 @@
 // game::logic::collision::CPolygonCollectionShape: the query box's tree walk leaf visitor. Tests the
-// leaf's edge and reports a contact to the query's sink. Names and layouts are placeholders.
+// leaf's edge and reports a contact to the query's sink.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkContact2D.h"
 #include "game/UnkTU109.h"
 #include "game/UnkTU110.h"

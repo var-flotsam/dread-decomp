@@ -1,6 +1,7 @@
 // CBatalloonAIComponent's unit (tools/tu_map.py unit 583): the lazily resolved weak link of a spawned member
 // (fn_71003df2d0, as CBossAIComponent's door links but looked up through fn_71003df480) and the turn
-// towards the movement's up vector (fn_71003dda84). Names and layouts are placeholders.
+// towards the movement's up vector (fn_71003dda84).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 
 #include "game/CBatalloonAIComponent.h"

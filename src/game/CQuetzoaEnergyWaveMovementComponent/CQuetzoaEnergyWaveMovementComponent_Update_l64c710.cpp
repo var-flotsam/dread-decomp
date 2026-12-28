@@ -2,7 +2,8 @@
 // (+0x5ec 0), once it has waited 0.2 s and passed its target, a holder that is no CQuetzoaXAIComponent
 // ends it; then the base update runs, the wave times its charge against the tunable's
 // fTimeBeforeElectrify and electrifies (fn_710064ca40) when its own sub-area is under it, and ends
-// after fElectrifyTime. Names and layouts are placeholders.
+// after fElectrifyTime.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "base/math/CVector.h"
 #include "base/reflection/UnkClassGetters.h"

@@ -2,6 +2,7 @@
 // callees and data (the comments are adapted from the original's): fn_71000cb2b0, fn_710011feec; fn_71000cb35c,
 // fn_710011ff98. Assignments of a pair of values held either in place or by reference (state 2), from another such
 // pair: read and written through the state-dependent accessors.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkValuePairRef.h"
 #include "types.h"
 

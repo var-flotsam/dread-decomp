@@ -1,6 +1,6 @@
 // Unit 596: copy-assigns an array of 12-byte records: CRntVector::operator= written out (reserve the
-// source's capacity, then append each record, growing by the step). Names and layouts are
-// placeholders.
+// source's capacity, then append each record, growing by the step).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/global/CRntVector.h"

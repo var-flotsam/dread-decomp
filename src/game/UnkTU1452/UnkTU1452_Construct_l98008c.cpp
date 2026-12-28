@@ -1,6 +1,7 @@
 // build-flags: strict-aliasing
 // Unit 1452 of tools/tu_map.py (no name hint): the constructor of an event source with a state record that
-// holds three states (ids 1 to 3), each with up to four callbacks. Names and layouts are placeholders.
+// holds three states (ids 1 to 3), each with up to four callbacks.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/reflection/UnkReflValue.h"
 #include "game/UnkTU1452.h"
 #include "types.h"

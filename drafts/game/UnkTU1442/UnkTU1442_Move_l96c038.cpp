@@ -1,6 +1,7 @@
 // UnkTU1442 (tools/tu_map.py unit 1442): moves the body along its path for one step. It sends the movement's
 // action, turns the walk round when the velocity points against the current segment, stops at a zero limit or
-// takes a smart link, and places the body's next transform. Names and layouts are placeholders.
+// takes a smart link, and places the body's next transform.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/timeline/TLayers.h"
 #include "base/math/CVector.h"
 #include "base/math/CVectorOps.h"

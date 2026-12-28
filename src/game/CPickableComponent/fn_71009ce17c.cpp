@@ -1,6 +1,6 @@
 // CPickableComponent unit (unit 1492 of tools/tu_map.py): plays the pickable's effect (its path id at +0x58)
-// once at the owner's position, unrotated and at full scale, through the model manager. Names and layouts
-// are placeholders.
+// once at the owner's position, unrotated and at full scale, through the model manager.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "game/CAutclastChargeAttack.h"
 #include "game/UnkActor.h"

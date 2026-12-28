@@ -1,6 +1,7 @@
 // Unit 392 (tools/tu_map.py): the destructor and the deleting destructor of a class holding two growable
 // arrays (base/global/CRntVector.h): bytes at +0x40, and at +0x18 0x40-byte records destroyed by fn_71002b67e8
-// (src/game/UnkUnit377/UnkRefVectorHolder_Dtor_b47.cpp). Names are placeholders.
+// (src/game/UnkUnit377/UnkRefVectorHolder_Dtor_b47.cpp).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "game/UnkTU377.h"
 

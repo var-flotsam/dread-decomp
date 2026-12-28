@@ -1,6 +1,7 @@
 // Unit 9: the constructor of the debug UI's context (Dear ImGui's, docs/references.md): its
 // input and output block (window size, frame time, file names, key map, allocator hooks), its style
-// (fn_71000026cc), its lists and its overlay draw list. Names and layouts are placeholders.
+// (fn_71000026cc), its lists and its overlay draw list.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 #include <stdlib.h>
 #include <string.h>

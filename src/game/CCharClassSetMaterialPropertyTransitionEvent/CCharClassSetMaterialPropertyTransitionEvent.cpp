@@ -2,7 +2,8 @@
 // (fn_7100067ea4), the vtable, a string id built from "" and the value fields, ending in two
 // floats of 1 (as the FX material events in
 // src/game/CCharClassFXSetMaterialPropertyEvent/CCharClassFXSetMaterialPropertyEvent.cpp, with one
-// id). Names and the layout are placeholders.
+// id).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/timeline/CEvent.h"
 #include "game/UnkTU0.h"
 #include "types.h"

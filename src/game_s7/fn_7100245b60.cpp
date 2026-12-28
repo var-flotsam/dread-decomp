@@ -1,6 +1,7 @@
 // Copies of fn_7100d87614 (src/base/reflection/fn_7100adae44.cpp) for other types, with their own callees and data (they name their own callees, data and strings; the comments describe the original): fn_7100245b60, fn_7101130b50.
 // Assignments of a pair of values held either in place or by reference (state 2), from another
 // such pair: read and written through the state-dependent accessors.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 #include "base/UnkAssignedString.h"
 

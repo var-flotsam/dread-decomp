@@ -1,6 +1,6 @@
 // Unit 2553 (CGameManager::CTunableGameManager): registers an object: appended to the manager's
 // first list unless the manager already finds it by its id, and dropped from its second list.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkSList.h"
 #include "game/UnkGameManager.h"
 #include "types.h"

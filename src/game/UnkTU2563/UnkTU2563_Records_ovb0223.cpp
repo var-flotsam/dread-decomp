@@ -4,7 +4,8 @@
 // array or a string-id array alongside (copy construction and assignment, shrinking, swap-erase, inserts), maps
 // of string ids to vectors of string ids, keyed arrays of 0x28- and 0x60-byte items with string-id keys (grow,
 // swap-erase), the object file loader and the components that move, flatten and bound every point record of a
-// class of reflected objects. Names and layouts are placeholders inferred from the code.
+// class of reflected objects.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 #include "base/UnkCloneRecords.h"
 #include "base/UnkFreedVectorPair.h"

@@ -1,7 +1,7 @@
 // A constructor in the CPerceptionModifierLogicAction unit: the base constructor fn_7100a55aa4, the
 // vtable, a cleared word at +0x10, the container at +0x18 (base vtable, empty array with step 10
-// and flags 0xf, the default allocator, final vtable), then cleared fields after it. Names and
-// layouts are placeholders.
+// and flags 0xf, the default allocator, final vtable), then cleared fields after it.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "game/CTriggerLogicAction.h"
 #include "game/UnkTU341.h"

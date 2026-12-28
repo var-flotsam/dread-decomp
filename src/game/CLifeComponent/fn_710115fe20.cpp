@@ -1,5 +1,6 @@
 // CLifeComponent's unit: returns the object the component's cached weak handle (+0x48) refers to,
-// looking it up through the owner's id the first time. Names and layouts are placeholders.
+// looking it up through the owner's id the first time.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "game/CAISmartObjectComponent.h"
 #include "game/CLifeComponent.h"

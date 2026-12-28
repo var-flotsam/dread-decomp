@@ -1,6 +1,7 @@
 // base::tunable::CTunable's unit: erases one element of an array of record vectors with a string id
 // per element alongside: the element is freed and the last one moved into its place. Returns the
-// element's slot. Names and layouts are placeholders.
+// element's slot.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/global/CRntVector.h"

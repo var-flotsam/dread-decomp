@@ -1,6 +1,7 @@
 // Grows the capacity of a pair of parallel arrays (string id + 8-byte value entries, and string
 // ids) to at least `capacity`: allocates both, copies the entries and moves the ids over,
 // destroys and frees the old arrays.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/global/CRntSmallDictionary.h"

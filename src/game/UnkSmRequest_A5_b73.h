@@ -1,5 +1,6 @@
 #pragma once
 // State-machine request template (as src/game/UnkStateMachineSetA6_b62.cpp), shared by the _A5_b73 files.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkCountedArray.h"
 #include "types.h"
 struct UnkSmState_A5_b73 {

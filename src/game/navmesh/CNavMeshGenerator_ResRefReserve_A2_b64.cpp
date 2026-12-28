@@ -1,6 +1,7 @@
 // navmesh::CNavMeshGenerator's unit: a copy of the resource-reference array Reserve in
 // src/game/CAnimationComponent/CAnimationComponent_b52.cpp (fn_710117c2e4): grows the array to
-// `capacity` elements, moving each counted reference and releasing the old one. Names are placeholders.
+// `capacity` elements, moving each counted reference and releasing the old one.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "game/navmesh/UnkNavResRef_b64a2.h"
 #include "types.h"

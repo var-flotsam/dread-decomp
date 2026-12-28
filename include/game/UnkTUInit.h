@@ -6,6 +6,7 @@
 // a TU builds its reflected types, each a class, enum, flag-set or collection type made from its name
 // and added to the global list of types (fn_710009ec00), and its converter records, registered with
 // fn_71000a16c4. The TU data is laid out by the compiler; the structs below only mirror it.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 
 #include <new>
 

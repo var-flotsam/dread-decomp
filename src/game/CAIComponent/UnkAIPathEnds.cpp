@@ -2,7 +2,8 @@
 // (its points at +0x68, 12 bytes each, the count at +0x70; +0x94 set when the path is a loop). A
 // path that is not a loop has one leg fewer than points. Each builds the leg's segment
 // (base/math/UnkSegment2D.h) and hands back one word of it: the first leg its first word, the last
-// leg its third. Names and layouts are placeholders.
+// leg its third.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/UnkSegment2D.h"
 #include "game/UnkTU2702.h"
 

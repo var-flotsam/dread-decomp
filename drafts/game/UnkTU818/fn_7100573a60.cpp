@@ -1,6 +1,6 @@
 // Unit 818 (no reliable name): when enabled and the owner's circle overlaps `arg`, sweeps 41 rays across a fan
 // around the owner's heading and reports whether one of them hits a collision component the game manager accepts.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 #include "base/UnkDestructors.h"
 #include "base/global/CRntVector.h"

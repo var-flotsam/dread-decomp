@@ -1,5 +1,6 @@
 // CAbilityGhostAura unit: appends a position to the trail when it lies more than 0.1 from the last one,
-// adding the step to the distance walked. Names and layouts are placeholders.
+// adding the step to the distance walked.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/global/CRntVector.h"

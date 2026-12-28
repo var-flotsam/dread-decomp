@@ -2,6 +2,7 @@
 
 // base::global::CRntString: assigning a counted prefix of a C string. (CRntString.h has the
 // type and the other string functions; this is a separate header so that file stays as it is.)
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 
 #include "base/global/CRntString.h"
 

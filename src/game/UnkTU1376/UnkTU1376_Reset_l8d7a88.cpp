@@ -1,6 +1,6 @@
 // UnkTU1376 (CDoorLifeComponent's unit): resets the door's look: the shield colours on its graphics and light,
 // the fade target, the default colours, and hands the player's input and movement back if they were held.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/color/CColor4F.h"
 #include "base/math/CVector4D.h"
 #include "game/CCharClassLightingComponent.h"

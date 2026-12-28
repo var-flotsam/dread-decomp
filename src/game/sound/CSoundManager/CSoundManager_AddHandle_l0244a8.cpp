@@ -1,6 +1,7 @@
 // sound::CSoundManager unit (tools/tu_map.py, unit 2646): adds a sound handle to the list kept under
 // its sound's key (creating the list when the key has none), unless the list already holds a handle
-// on that sound. Names and layouts are placeholders.
+// on that sound.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/global/CRntVector.h"

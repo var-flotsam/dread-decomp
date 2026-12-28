@@ -1,5 +1,6 @@
 // GUI::CRumbleTunableButton's unit: sets the button up (rumble flag from the manager, overridden by the
-// saved "RumbleTunable" user data setting) and sets its "on"/"off" label. Names and layouts are placeholders.
+// saved "RumbleTunable" user data setting) and sets its "on"/"off" label.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntString.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"

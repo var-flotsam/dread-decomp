@@ -1,7 +1,7 @@
 // Unit 2627 of tools/tu_map.py and its neighbours (the music request units of
 // src/game/sound/UnkMusicPlay_b55.cpp): stops the request through fn_7100fd16ec with the request's value at
 // +0x10, unless it is not forced, flagged at +0x30, and fn_7100fd1ad8 takes it first. Four copies.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkMusicRequest_b55.h"
 #include "game/UnkTU2636.h"
 #include "types.h"

@@ -1,6 +1,6 @@
 // Unit 1119: picks the point to steer at (the alternate point when the current one is close enough), sets the
 // horizontal direction toward it and a vertical part from the height difference, then normalizes the direction.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 
 #include "base/math/CVector.h"

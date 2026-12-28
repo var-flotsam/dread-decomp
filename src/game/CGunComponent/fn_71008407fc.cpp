@@ -1,6 +1,7 @@
 // In CGunComponent's unit (unit 1304 of tools/tu_map.py): the id (+0x20) of the gun's current
 // object, the one at +0x118 while the flag at +0x128 is set and the one at +0x120 otherwise; the
-// global empty id when there is none. Names and layouts are placeholders.
+// global empty id when there is none.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 
 struct UnkGunObject {

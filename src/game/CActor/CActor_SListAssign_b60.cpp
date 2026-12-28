@@ -1,6 +1,7 @@
 // Collection slots 0x48 and 0x50 of a reflected singly linked list of 8-byte values (base::UnkSList):
 // copy-assignment, freeing this list's nodes and pushing a copy of each of other's values
 // (fn_71002403f4; fn_71002404c4 is the same code).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 
 #include "base/UnkSList.h"
 #include "types.h"

@@ -1,6 +1,7 @@
 // CAutsniperShootAttack's unit (tools/tu_map.py unit 576): whether the shot, fired from the muzzle along the
 // ground, reaches its target: a segment query toward the target (or toward three of its collision bones) whose
-// hit lies within twice the target's radius of that point. Names and layouts are placeholders.
+// hit lies within twice the target's radius of that point.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/RefCounted.h"
 #include "base/global/CStrId.h"
 #include "base/math/CVector.h"

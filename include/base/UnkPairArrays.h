@@ -1,9 +1,10 @@
 #pragma once
 
 // A pair of parallel arrays of 8-byte elements (keys, values) that share a count, a capacity and
-// a growth step, allocated from an allocator with the given flags. Names are placeholders. The
+// a growth step, allocated from an allocator with the given flags. The
 // layout is embedded at +0xf0 of the object behind fn_71002d2740's owner and is also built on its own
 // (fn_71002d4e50).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 
 #include "base/global/CRntVector.h"
 #include "types.h"

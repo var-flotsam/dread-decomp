@@ -1,7 +1,8 @@
 // CProjectileMovement (unit 1623 of tools/tu_map.py, the name from reflection): the velocity is the
 // direction (+0x40) times the speed (virtual slot 0x2f8) scaled by +0x7c, stored at +0x4b8. When
 // the object at +0x5c8 has its flag (+0x130) set, the speed and the direction's absolute y and x
-// are also kept (+0x5c0, +0x5b8, +0x5bc). Names and layouts are placeholders.
+// are also kept (+0x5c0, +0x5b8, +0x5bc).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 
 struct UnkProjectileState {

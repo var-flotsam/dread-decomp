@@ -1,6 +1,7 @@
 // CMorphBallMovement's unit: the ball's contact step, after the character movement's. A hit takes the speed off
 // that goes into it, may start or stop sticking, and is followed by a probe for the ground; without one the ball
-// starts to fall when nothing is below. Names and layouts are placeholders.
+// starts to fall when nothing is below.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <float.h>
 #include <math.h>
 

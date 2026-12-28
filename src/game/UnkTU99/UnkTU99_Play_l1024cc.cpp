@@ -1,5 +1,6 @@
 // Unit 99 of tools/tu_map.py (base::snd::CSoundSystemATK's range): starts (or restarts) the sound of an id
-// from a key's record, and releases it again if it cannot be started. Names and layouts are placeholders.
+// from a key's record, and releases it again if it cannot be started.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <nn/os.h>
 
 #include "base/global/CRntDictionary.h"

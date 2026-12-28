@@ -1,6 +1,7 @@
 // CFlockingSwarmControllerComponent unit (1158): sort comparison "a is nearer the player than b" (squared
 // distances from the player's translation, positions from fn_7100745e24). The terms follow fn_710072a110's
-// comparison (src/game/CBillboardComponent/fn_710072a110.cpp). Names and layouts are placeholders.
+// comparison (src/game/CBillboardComponent/fn_710072a110.cpp).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkActor.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTU1161.h"

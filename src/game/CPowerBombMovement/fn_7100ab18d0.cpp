@@ -1,6 +1,7 @@
 // CPowerBombMovement's unit (tools/tu_map.py unit 1612): the bomb explodes. Flashes the screen, sends the
 // explosion event, calls the owner's script, hooks the bomb's listener onto the owner's timeline and
-// starts the explosion's damage area. Names and layouts are placeholders.
+// starts the explosion's damage area.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "game/CAbilityEnergyWave.h"
 #include "game/CPullOffGrapplePointComponent.h"

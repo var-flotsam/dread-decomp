@@ -2,6 +2,7 @@
 
 // base::color::CColor4B_SRGB, a color in four bytes: the reflected primitive type of that name (its descriptor in
 // src/reflection_types/primitive_types_00.cpp gives the size), held by CFadeScreenTrack's vColorStart and vColorEnd.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 
 namespace base::color {

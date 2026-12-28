@@ -1,6 +1,7 @@
 // CChozoRobotSoldierAIComponent's unit (tools/tu_map.py unit 694): picks the actor the soldier paths to
 // (+0x27760) from its three candidate pickers (+0x27628, +0x27690, +0x276f8), asking fn_710047494c for a
-// path to each. Names and layouts are placeholders.
+// path to each.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "game/UnkActor.h"
 #include "game/UnkManager_71726af468.h"

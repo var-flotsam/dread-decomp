@@ -1,7 +1,7 @@
 // The Redenki swarm controller's constructor (tools/tu_map.py: the CRedenkiSwarmControllerComponent unit):
 // base constructor, vtable, three allocator-backed lists, then the timers at -1, then a virtual call.
 // The repeated zero stores are the original's (value-initialised members then their constructors).
-// Names are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "game/CFlockingSwarmControllerComponent.h"
 #include "game/CRedenkiSwarmControllerComponent.h"

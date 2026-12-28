@@ -1,7 +1,7 @@
 // CDoorEmmyFXComponent unit (tools/tu_map.py). The per-frame step: unless the game is paused, tracks
 // the player's distance to the door, counts down the two phase timers (+0x124, then +0x120, which
 // resets every other door effect when it runs out) and plays the door's shake on its effect part.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/CActorComponent.h"

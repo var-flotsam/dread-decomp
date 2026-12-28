@@ -1,4 +1,5 @@
 // Looks up an entry by key in a parallel key/value array, then forwards the request with the entry's field_0x70.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/reflection/UnkReflStatics.h"
 #include "game/AnimTime.h"
 #include "game/CAnimationComponent.h"

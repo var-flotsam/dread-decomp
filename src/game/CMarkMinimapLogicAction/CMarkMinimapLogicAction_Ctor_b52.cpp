@@ -1,7 +1,8 @@
 // CMarkMinimapLogicAction's unit (tools/tu_map.py): its two identical constructors, on the logic-action base
 // (fn_7100a55aa4): the vtable, then two callback sets at +0x10 and +0x50, each built through its base
 // (a vtable, an empty array with allocator flags 0xf, a cleared word) before its own vtable and a
-// cleared owner. Names and layouts are placeholders.
+// cleared owner.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/global/CRntVector.h"

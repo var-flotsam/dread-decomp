@@ -3,7 +3,8 @@
 // array (flags 0xf) at +0x1d8, a pair of distances (1500, 1800), the member at +0x210 (fn_71009ca9fc, with the
 // class name string and a flags word), clears the fields at +0xbb0, sets an angle of 45 and a flag, then makes the
 // post-construction virtual call (slot 3). Defined under the `void()` symbol src/reflection/CPhotoModeCameraCtrl.cpp
-// declares. Names and layouts are placeholders.
+// declares.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "game/CCameraCtrl.h"
 #include "game/CPhotoModeCameraCtrl.h"

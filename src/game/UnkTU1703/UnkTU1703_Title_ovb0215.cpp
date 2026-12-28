@@ -2,7 +2,8 @@
 // src/game/UnkUnit1703/UnkUnit1703_TitleLabels_b49.cpp and the main menu's member at +0x2f8): the destructor
 // of the member that holds a sound handle (+0x30) and fades the sound out, and the title screen's phases that
 // fade their sound (0.2 and 0), have the video manager (g_unk_7101d47320, created on first use) stop and play
-// the title videos 0x48 to 0x4a, and step the screen on. Names and layouts are placeholders.
+// the title videos 0x48 to 0x4a, and step the screen on.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"

@@ -1,6 +1,6 @@
 // UnkTU2523 (the CEntity unit): whether an entity is in view. Asks the render manager (fn_7100219588)
 // about the entity's position (mode 0) or the points of its box (other modes: how many must pass).
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CBillboardComponent.h"
 #include "game/CModelUpdaterComponent.h"
 #include "game/UnkRenderManager.h"

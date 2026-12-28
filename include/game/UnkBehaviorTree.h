@@ -4,7 +4,7 @@
 // in the unit it names after behaviortree::CBaseCondition (the base constructor of a tree node:
 // it sets the node's vtable and its first fields) and fn_71003695b8 in the unit of
 // CBehaviorTreeAIComponent (it runs the component's update steps, the last through its vtable).
-// The names and the layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 
 #include "types.h"
 

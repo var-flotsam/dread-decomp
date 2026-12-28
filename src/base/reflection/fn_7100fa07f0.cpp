@@ -1,6 +1,7 @@
 // base::reflection unit (tools/tu_map.py unit 2609): the "move-assign at index" slot of the reflected
 // CRntVector<std::unique_ptr<CSubareaCharclassGroup>>: grows the array up to the index when it may, then
-// moves the owned entry in, destroying the one it replaces. Names and layouts are placeholders.
+// moves the owned entry in, destroying the one it replaces.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <memory>
 
 #include "base/global/CRntVector.h"

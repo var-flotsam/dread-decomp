@@ -1,5 +1,6 @@
 // CActorComponent's unit: the object of the first ref-counted handle in the list whose object's
-// id matches the key, or null. Names and layouts are placeholders.
+// id matches the key, or null.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <algorithm>
 #include "game_s2/WeakHandle.h"
 #include "types.h"

@@ -1,6 +1,7 @@
 // Unit 1135: sets the entry for `key` in a list of (key, value) pairs kept in descending order of
 // value: removes the old entry for the key, then inserts the new one before the first entry whose
-// value is not greater. Names and layouts are placeholders.
+// value is not greater.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkSList.h"
 #include "types.h"
 

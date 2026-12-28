@@ -1,7 +1,7 @@
 // CPlaythroughDef's unit (tools/tu_map.py unit 425): the invoker of "_strTags_GetterFunction"
 // (src/reflection/CPlaythroughDef.cpp): builds the tags string of the object at +8 (fn_71002f2478, a string with
 // 0x80 bytes of inline storage returned in memory) and returns it as a reflected value of fn_710009fb38's type.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntString.h"
 #include "base/reflection/UnkReflValue.h"
 #include "types.h"

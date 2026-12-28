@@ -1,8 +1,8 @@
 // CScorpiusDefensiveSpikeBallPrickAttack's unit (tools/tu_map.py): the animation event handler. A kind-3
 // event whose name does not contain the first id's text, from a track whose name contains the second's,
 // drops the weak handle at +0x50, sends the owner's track (+0x220) a request with mode 2 under the two
-// ids' hashes, and clears the value at +0x2318 of the owner's target. Always true. Names and layouts are
-// placeholders.
+// ids' hashes, and clears the value at +0x2318 of the owner's target. Always true.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../game_s2/UnkSpitSend.h"
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"

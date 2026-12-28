@@ -1,7 +1,7 @@
 // In the CTrainUsableComponent unit: six getters (the first is fn_7100a99878) that pick one of two
 // string ids of the CCharClassTrainUsableComponent (the object at +0x10, cast to that class) by the
-// side at +0x548. The class is not checked for null, as in the original. Names and layouts are
-// placeholders.
+// side at +0x548. The class is not checked for null, as in the original.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"

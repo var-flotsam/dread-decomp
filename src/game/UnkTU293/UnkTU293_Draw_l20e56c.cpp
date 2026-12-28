@@ -1,6 +1,6 @@
 // Unit 293: draws an item list's handles through the renderer, either the handles collected by the setup object
-// or ones gathered here, with the entries two pools see from the view, then finishes the renderer. Names and
-// layouts are placeholders.
+// or ones gathered here, with the entries two pools see from the view, then finishes the renderer.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkDrawItem_b260.h"
 #include "game/UnkDrawParent_b260.h"
 #include "game/UnkItemList_b260.h"

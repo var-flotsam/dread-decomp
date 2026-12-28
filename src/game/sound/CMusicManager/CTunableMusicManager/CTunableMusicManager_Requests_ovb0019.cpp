@@ -1,7 +1,8 @@
 // sound::CMusicManager::CTunableMusicManager's unit (tools/tu_map.py, unit 2637; the manager's layout
 // is game/sound/CMusicManager.h): lookups in the tune table, the request array at +0xb8 (holding,
 // enabling and re-sending requests), the slot lists at +0xe0 (erasing and stopping nodes) and the two
-// string-id sets at +0x130 and +0x178. Names and layouts are placeholders inferred from the code.
+// string-id sets at +0x130 and +0x178.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/global/CRntDictionary.h"
@@ -341,12 +342,12 @@ struct UnkNodeKind_b0019 {
 };
 
 // Stops and erases every node of the slot whose kind is in the mask.
-void fn_7100fd5a90(UnkMusicSlots_b0019* self, u32 index, UnkMask mask) {
+void fn_7100fd5a90(UnkMusicSlots_b0019* self, u32 index, __attribute__((noescape)) const UnkMask* mask) {
     UnkNodeList_b0019* list = reinterpret_cast<UnkNodeList_b0019*>(&self->slots[index]);
     UnkNode_0x68* next;
     for (UnkNode_0x68* n = list->head; n; n = next) {
         u32 bit = 1 << reinterpret_cast<UnkNodeKind_b0019*>(n)->kind;
-        if (mask.bits & bit) {
+        if (mask->bits & bit) {
             if (n->paths.count)
                 fn_7100108a84(reinterpret_cast<UnkMgr*>(g_unk_7101d4d820), reinterpret_cast<UnkHandle_7100fdd2b4*>(n->paths.data), 0.0f);
             next = fn_7100fd8f98(list, n);
@@ -359,11 +360,11 @@ void fn_7100fd5a90(UnkMusicSlots_b0019* self, u32 index, UnkMask mask) {
 void fn_7100fd8a60(UnkNodeList_b0019* list, UnkMusicRequest_b0019* request);
 
 // Adds the request to the slot's list, first stopping the slot's nodes of the same kind when asked.
-void fn_7100fd5c10(UnkMusicSlots_b0019* self, u32 index, UnkMusicRequest_b0019* request, void* unused, bool replace) {
+void fn_7100fd5c10(UnkMusicSlots_b0019* self, u32 index, UnkMusicRequest_b0019* request, u32 unused, bool replace) {
     if (request->active == 0)
         return;
     if (replace)
-        fn_7100fd5a90(self, index, UnkMask(1 << request->kind));
+        fn_7100fd5a90(self, index, AddressOf(UnkMask(1 << request->kind)));
     fn_7100fd8a60(reinterpret_cast<UnkNodeList_b0019*>(&self->slots[index]), request);
 }
 

@@ -2,6 +2,7 @@
 // local list, gather it with spans from the owner and the caller's pair into a parameter
 // block, and hand that to a handler (one per function) unless the manager declines; five pass it to a
 // second handler then.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkGameManager.h"
 #include "types.h"
 

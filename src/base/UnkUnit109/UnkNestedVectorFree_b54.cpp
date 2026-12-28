@@ -1,7 +1,7 @@
 // Units 108 and 109 of tools/tu_map.py: three identical frees of a base::global::CRntVector of 0x48-byte
 // records, each record starting with a vector of its own that is freed first (the records' other
-// fields need no destruction). One instantiation per record type. Names and layouts are
-// placeholders.
+// fields need no destruction). One instantiation per record type.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "game/UnkTU109.h"
 #include "types.h"

@@ -2,7 +2,8 @@
 // +0x48, the pair at +0x4c to (0, 10 degrees in radians), a random 1 or 2 at +0x54, clears +0x68..+0x8b,
 // copies the empty sound handle (g_unk_7108b6c460) to +0x98 and hooks the callback fn_7100485918 (link at
 // +0xa8, handle at +0xc0) up to the object the owner (+0x8) tracks at +0x220, as
-// src/game/CChozoWarriorXGlaiveSpinAttack/UnkAttackTrackLink_b54.cpp. Names and layouts are placeholders.
+// src/game/CChozoWarriorXGlaiveSpinAttack/UnkAttackTrackLink_b54.cpp.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CAbilityGhostAura.h"
 #include "game/CAnimationComponent.h"
 #include "game/UnkAttack.h"

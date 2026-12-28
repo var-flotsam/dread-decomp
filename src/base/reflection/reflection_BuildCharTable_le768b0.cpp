@@ -1,5 +1,6 @@
 // Unit 2565: builds the character table, a byte vector with the given growth step, allocator (the default one
-// when null) and allocation flags, filled from `chars`. Names and layouts are placeholders.
+// when null) and allocation flags, filled from `chars`.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkTU2565.h"
 
 #include "base/global/CRntVector.h"

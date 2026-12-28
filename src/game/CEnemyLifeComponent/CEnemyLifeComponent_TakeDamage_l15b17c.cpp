@@ -1,7 +1,7 @@
 // CEnemyLifeComponent's unit (tools/tu_map.py unit 2714): the enemy takes a hit. Works out its damage, asks the AI and
 // the frozen component whether they answer it, takes it from the life, then reacts, dies or is told of it. Returns
 // what became of the hit: 0 refused, 1 taken, 2 blocked, or what the AI or the frozen component answered.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkDestructors.h"
 #include "base/global/CStrId.h"
 #include "base/math/CVector.h"

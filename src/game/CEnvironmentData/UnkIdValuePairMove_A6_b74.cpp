@@ -3,7 +3,8 @@
 // include/base/UnkCloneHelpers.h), 0x7101cab338's class in CEnvironmentData::SFogTransition's unit:
 // empty (0), owned (1) or referring to the iterator's key and element (2); the new value is left
 // owned either way. Same shape as src/game/CEnvironmentData/UnkIdValuePairVariant_b42.cpp (16-byte
-// values). Names and layouts are placeholders.
+// values).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "UnkClone.h"
 #include "base/UnkCloneHelpers.h"
 #include "game/UnkTU2599.h"

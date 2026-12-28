@@ -1,4 +1,5 @@
 // CMagnetMovablePlatformComponent (unit 1407).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkTU811.h"
 #include "game_s2/WeakHandle.h"
 

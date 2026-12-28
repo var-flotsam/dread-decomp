@@ -1,5 +1,6 @@
 // Refills an object's list with the addresses of fourteen of its members. Layout is a
 // placeholder; the members' types are unknown.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "types.h"
 

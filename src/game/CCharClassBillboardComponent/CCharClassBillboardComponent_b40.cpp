@@ -1,8 +1,8 @@
 // CCharClassBillboardComponent unit (tools/tu_map.py unit 1154): fn_710072fd94 hands the key at +0x30 of
 // the object at +0xd0 to the billboard manager g_unk_71726da048 (created on first use, as in
 // src/game/CBillboardComponent/CBillboardComponent_b39.cpp; fn_7100e1ceb0), removes every item of the two
-// lists at +0xe0 and +0x108 from the render manager (fn_71002199d8) and empties both lists. Names and
-// layouts are placeholders.
+// lists at +0xe0 and +0x108 from the render manager (fn_71002199d8) and empties both lists.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "game/CDizzeanSwarmControllerComponent.h"
 #include "game/UnkRenderManager.h"

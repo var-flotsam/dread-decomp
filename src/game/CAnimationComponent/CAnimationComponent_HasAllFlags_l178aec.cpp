@@ -1,5 +1,5 @@
 // CAnimationComponent's unit: tests whether every bit of a mask is set in the flags at +0x70.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 
 struct UnkAnimComp_l178aec {

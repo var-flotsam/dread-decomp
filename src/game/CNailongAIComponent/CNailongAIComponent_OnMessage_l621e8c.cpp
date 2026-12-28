@@ -1,6 +1,7 @@
 // CNailongAIComponent's unit: a message handler on top of the behavior-tree base's. The message's flag sets
 // the model's colour and an animation switch; its clearing sends the class's mode-10 request and turns the
-// switch off. Returns the base's answer. Names and layouts are placeholders.
+// switch off. Returns the base's answer.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../game_s2/UnkSpitSend.h"
 #include "base/math/CVector4D.h"
 #include "game/CAnimationComponent.h"

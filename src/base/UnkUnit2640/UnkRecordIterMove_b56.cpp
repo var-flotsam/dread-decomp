@@ -3,8 +3,8 @@
 // unit 2601's copy constructors (src/game/UnkUnit2601/UnkUnit2601_VecCopy_b56.h), which have no move
 // constructor. fn_7100ffcdf8: a u32 index and the 0x50-byte record (as
 // src/base/UnkUnit2640/UnkRecordIterAssign.cpp's); fn_7100fff810: a string id key and a {records,
-// string id} element. Also the 0x50-byte record's implicit copy constructor. Names and layouts are
-// placeholders.
+// string id} element. Also the 0x50-byte record's implicit copy constructor.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkCollectionIter.h"
 #include "base/UnkDestructors.h"
 #include "base/global/CStrId.h"

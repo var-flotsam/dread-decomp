@@ -1,8 +1,8 @@
 // GUI::CChozoArchivesComposition's unit (tools/tu_map.py unit 1655): the composition's event handler (after the
 // gallery's own, fn_7100af8450, the main menu shows its rewards when it has any, or the composition closes
 // through its slot 0x278) and the reveal of a secret entry (unless the profile's "SecretVisited" flag is set:
-// the flag is set, the profile saved, and the entry plays "SecretMemory_Revealed"). Names and layouts are
-// placeholders.
+// the flag is set, the profile saved, and the entry plays "SecretMemory_Revealed").
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/ReflectedAttributes.h"

@@ -1,6 +1,6 @@
 // CQuetzoaAIComponent: after the base step, sends the owner's target object (+0x298) a query whose
 // direction is +1 or -1 along x, the sign of the third element of the owner's matrix.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/Matrix44.h"
 #include "game/UnkActor.h"
 #include "game/UnkTU2702.h"

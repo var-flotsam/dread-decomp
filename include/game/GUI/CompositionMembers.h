@@ -2,6 +2,7 @@
 
 // What some of the GUI's compositions hold by value. No reflection type, RTTI or string names these classes or their
 // members: the names are inferred from what the functions named below do with them.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntString.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"

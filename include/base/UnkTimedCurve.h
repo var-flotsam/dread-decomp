@@ -2,7 +2,8 @@
 
 // A value that runs from `start` to `start + delta` over `duration`, shaped by a string of modifier
 // letters (src/base/UnkCurveModifiers.cpp, unit 53 of tools/tu_map.py); `end` is what it reports once
-// the time has run out. The letters are the data of a string at +0x18. Names are placeholders.
+// the time has run out. The letters are the data of a string at +0x18.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 
 #include "base/global/CRntString.h"
 #include "types.h"

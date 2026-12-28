@@ -1,5 +1,6 @@
 // Unit 2187 (no reflection hint): sets two render pass parameters (by hash) from the pair of floats
-// the object's first member points to. Names and layouts are placeholders.
+// the object's first member points to.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkRenderManager.h"
 
 struct UnkPassParams_A5_b69 {

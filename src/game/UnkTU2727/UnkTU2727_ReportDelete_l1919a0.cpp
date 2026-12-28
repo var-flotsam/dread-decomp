@@ -1,6 +1,6 @@
 // Unit 2727 (gui/scripts/msemenu_mainmenu.lua): reports a finished delete of one of the three profile slots.
 // Shows the delete-report prompt on the main menu's pop-up and fills the slot's empty property bag.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/CClass.h"

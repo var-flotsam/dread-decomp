@@ -4,6 +4,7 @@
 // their moved twins fn_71006681d4 and fn_710075f0a0): appending stores a copy of the value made at that
 // point, while inserting in the middle constructs the entry from the value itself. The two stores are
 // therefore separate statements, where CRntVector::Insert has one after both branches.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 
 #include <new>
 

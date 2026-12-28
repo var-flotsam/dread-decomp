@@ -1,6 +1,7 @@
 // gui/scripts/guimanager.lua unit (tools/tu_map.py unit 2744): fn_71011b9fac asks every entry of the
 // list behind +0x8 (head at +0x40; a node holds its entry at +0x8 and the next node at +0x10) for `key`
-// (fn_7100b7e994) and returns the first answer that isn't null. Names and layouts are placeholders.
+// (fn_7100b7e994) and returns the first answer that isn't null.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 
 struct UnkGuiListEntry_b49;

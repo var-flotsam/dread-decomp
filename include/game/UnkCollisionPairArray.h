@@ -1,7 +1,7 @@
 #pragma once
 
 // The items CCollisionComponent (unit 1319) keeps under each mask key, at most eight a key.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkCountedArray.h"
 #include "base/global/CRntSmallDictionary.h"
 #include "types.h"

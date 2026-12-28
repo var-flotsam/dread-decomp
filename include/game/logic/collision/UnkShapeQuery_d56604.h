@@ -2,8 +2,8 @@
 
 // The types the shape queries of unit 2509 (tools/tu_map.py) pass around: the result bits a query returns in
 // memory, the shared "nothing found" result, a 3D point and the 3x4 transform that places a shape. Used by the
-// dispatch (src/game_hi/fn_7100d56604.cpp) and the type-specific queries it calls. Names and layouts are
-// placeholders.
+// dispatch (src/game_hi/fn_7100d56604.cpp) and the type-specific queries it calls.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 
 // A query's result: bit 0 a hit, bit 1 stop. Returned in memory: its copy is user-written.

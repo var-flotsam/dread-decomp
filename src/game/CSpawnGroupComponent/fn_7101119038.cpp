@@ -1,6 +1,7 @@
 // CSpawnGroupComponent unit (tools/tu_map.py unit 2703): fn_7101119038 is the component's destructor: the
 // collider goes back to the collision manager, the members are released last first, then the base component's
-// destructor runs. Names and layouts are placeholders.
+// destructor runs.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkCloneHelpers.h"
 #include "base/UnkDestructors.h"
 #include "base/UnkStrIdTable.h"

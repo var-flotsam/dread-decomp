@@ -1,7 +1,7 @@
 // CBossRushSurvivalConfiguration's unit (tools/tu_map.py unit 2544): starts a boss rush or dread rush run
 // (survival or not): resets the run's state, fills the survival item list, copies the record the run
-// competes against, enters the "INGAME" mode and requests the running state. Names and layouts are
-// placeholders.
+// competes against, enters the "INGAME" mode and requests the running state.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/global/CRntString.h"

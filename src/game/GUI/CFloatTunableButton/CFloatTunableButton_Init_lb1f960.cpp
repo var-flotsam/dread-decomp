@@ -1,7 +1,7 @@
 // GUI::CFloatTunableButton's unit (tools/tu_map.py, unit 1676): its setup after the base step (fn_71011bfd28).
 // Creates the "TunableLabel" label (+0x2a8) in the digital_medium font, adds it to the button, shows the value
-// on it and, when the button has a script name, calls that script function with the value. Names and layouts
-// are placeholders.
+// on it and, when the button has a script name, calls that script function with the value.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntString.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"

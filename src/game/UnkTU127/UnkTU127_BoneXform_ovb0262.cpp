@@ -1,6 +1,7 @@
 // Unit 127: the transform of one bone of the owner's skinned model: the bone's matrix (identity
 // to start with, then fn_71001c1b70's) with the matrix-valid flag set and the global's bits cleared,
-// or, for a negative index, the owner's own transform (+0x38) copied. Names are placeholders.
+// or, for a negative index, the owner's own transform (+0x38) copied.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/Matrix44.h"
 #include "game/UnkXformNode.h"
 #include "types.h"

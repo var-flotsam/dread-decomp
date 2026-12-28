@@ -2,7 +2,8 @@
 // controller gets the first look at the property; then the component sets itself up from three floats and two
 // objects (Init), has a named controller, if enabled, take its place by priority (ChangeCameraMode), stops the camera
 // animation (StopCameraAnimation), gives or sets two floats (Depth, DefaultInterp) or sets a flag (IgnoreSlomo).
-// Other keys go to the base handler (fn_71010c4250). Names and layouts are placeholders.
+// Other keys go to the base handler (fn_71010c4250).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../game_s7/UnkPropS7.h"
 #include "base/global/CStrId.h"
 #include "game/CCameraComponent.h"

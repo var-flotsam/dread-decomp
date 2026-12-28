@@ -1,6 +1,6 @@
 // CChozoCommanderKiCounterAttack's unit: whether the attack may start (commander ready, its timers past the
-// threshold, target neither attacking nor too close, and no sentence sphere out). Names and layouts are
-// placeholders.
+// threshold, target neither attacking nor too close, and no sentence sphere out).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 
 #include "base/reflection/CClass.h"

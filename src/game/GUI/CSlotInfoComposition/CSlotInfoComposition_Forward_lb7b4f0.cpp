@@ -1,5 +1,5 @@
 // GUI::CSlotInfoComposition unit: forwards its argument to the object's virtual at slot 0x20 with a false flag.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkNoArg.h"
 #include "types.h"
 

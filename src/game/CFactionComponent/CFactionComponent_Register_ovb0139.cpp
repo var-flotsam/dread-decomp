@@ -1,7 +1,7 @@
 // CFactionComponent's unit (tools/tu_map.py): registers the component in the faction lists. Unless the game manager's check
 // (fn_7100deabe4) holds and for a kind (+0x70) from 1 to 7, it is appended to the list of its own faction (1: g_unk_7172a08ad8,
 // 2: g_unk_7172a08b48, 4: g_unk_7172a08bb8) unless already listed, then likewise to the list of all (g_unk_7172a08c28).
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CFactionComponent.h"
 #include "game/UnkFaction_ovb0139.h"
 #include "game/UnkGameManager.h"

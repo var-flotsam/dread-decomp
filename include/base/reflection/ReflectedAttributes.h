@@ -441,7 +441,7 @@ struct CFunction {  // vtable g_unk_7101a1b460
     // Slot 5 (fn_710009b680): the return type.
     virtual const CType* GetReturnType() const;
     // Slots 6 and 7 (fn_710009b688 CFunction_ReturnsReference, fn_710009b690 CFunction_ReturnsMutableReference):
-    // whether the result is a reference, and a reference to a mutable value.
+    // whether the result is a reference, and a reference to a mutable value. The two CFunction_ names are guesses.
     virtual bool ReturnsReference() const;
     virtual bool ReturnsMutableReference() const;
     // Slots 8 and 9 (fn_710009b6b0, fn_710009b6b8, the same body): the function's attributes. The registrations

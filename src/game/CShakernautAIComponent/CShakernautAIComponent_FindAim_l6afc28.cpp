@@ -1,6 +1,6 @@
 // CShakernautAIComponent unit: turns the target position into a starting angle relative to the
 // frame, then steps the angle up and down while fn_71006afec0 keeps improving the aim.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 
 #include "types.h"
 #include "base/math/CVector.h"

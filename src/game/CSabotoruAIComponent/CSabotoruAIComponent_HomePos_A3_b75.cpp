@@ -2,7 +2,8 @@
 // component at +0x10) is a CSabotoruSpawnPointComponent; otherwise runs fn_71006799dc and stores the vector at
 // +0x14704 as "vHomePos" in the blackboard section g_unk_71726b7cb8 (+0x1260), unless the blackboard is locked
 // (as src/game/CYamplotXAIComponent/CYamplotXAIComponent_Message_b69a4.cpp stores "bCombat"), returning what
-// fn_71006799dc returned. Names and layouts are placeholders.
+// fn_71006799dc returned.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "base/math/CVector.h"
 #include "base/reflection/UnkClassGetters.h"

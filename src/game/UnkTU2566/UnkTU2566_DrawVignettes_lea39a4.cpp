@@ -1,6 +1,6 @@
 // Unit 2566 (CMinimapManager): draws the map's vignettes the blackboard section has not revealed and
-// collects the occluders of the current area's vignette components. Names and layouts are
-// placeholders.
+// collects the occluders of the current area's vignette components.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 
 #include "base/global/CRntSmallDictionary.h"
 #include "base/global/CRntVector.h"

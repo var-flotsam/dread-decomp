@@ -1,6 +1,6 @@
 // CAccessPointCommanderComponent's unit: the constructor body (fn_7100a6b000). Runs the base constructor,
 // sets the vtable and the handle source's fields, then calls the object's vtable slot 3.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "game/CAccessPointCommanderComponent.h"
 #include "game/CCentralUnitAIComponent.h"

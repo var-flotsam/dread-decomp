@@ -1,6 +1,7 @@
 // CAttack's unit (unit 444 of tools/tu_map.py): the base check whether an attack may start: what its character
 // class asks of the owner, the target, the distance, the cooldowns, the camera and the sub-area, then whether
-// one of its presets accepts. Names and layouts are placeholders.
+// one of its presets accepts.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 
 #include "base/global/CRntVector.h"

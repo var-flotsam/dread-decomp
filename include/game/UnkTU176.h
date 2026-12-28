@@ -2,7 +2,7 @@
 
 // UnkTU176: functions and globals of this translation unit that other files use (tools/tu_map.py unit 176,
 // 0x7100154770-0x71001587dc). One declaration per symbol: include this instead of declaring one.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 
 struct UnkGfxHeap;
@@ -40,7 +40,7 @@ extern u64 (*g_unk_716e29b140)(void* builder);
 extern void (*g_unk_716e29b148)(void* builder, UnkGfxHeap* heap, u64 offset);
 extern u8 (*g_unk_716e29b288)(void* texture, void* builder);
 extern void (*g_unk_716e29b038)(void* builder);
-extern void (*g_unk_716e29b040)(void* builder, UnkGfxHeap* heap, u64 offset, u32 size);
+extern void (*g_unk_716e29b040)(void* builder, UnkGfxHeap* heap, u64 offset, u64 size);
 extern void (*g_unk_716e29b068)(void* block, void* builder);
 extern u64 (*g_unk_716e29b088)(void*);
 extern void (*g_unk_716e29b108)(void* builder, s32 width, s32 height, s32 depth);

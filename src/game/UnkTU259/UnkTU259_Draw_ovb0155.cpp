@@ -1,5 +1,6 @@
 // Unit 259 (UnkGraphicsSystem, src/engine/UnkGraphicsSystem.cpp): uploads one draw item's uniforms
-// and its buffer ranges. Names and layouts are placeholders.
+// and its buffer ranges.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/Matrix44.h"
 #include "engine/UnkGraphicsSystem.h"
 #include "game/UnkTU174.h"

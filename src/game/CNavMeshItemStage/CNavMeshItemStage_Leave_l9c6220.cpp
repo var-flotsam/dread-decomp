@@ -1,6 +1,7 @@
 // CNavMeshItemStage's unit: a stage stops being the current one. Turns its owner's name on in the stage's items,
 // then has the manager's groups untrack the stage's path records and release the edges of the items' cells (undoes
-// fn_71009c5d6c). Names and layouts are placeholders.
+// fn_71009c5d6c).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "game/CBossAIComponent.h"

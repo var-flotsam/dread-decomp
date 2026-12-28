@@ -69,7 +69,7 @@ address,size,name,name_source,subsystem,status
 0x7101106aec,4,fn_7101106aec,unknown,unknown,O
 0x7101106af0,4,fn_7101106af0,unknown,unknown,O
 0x7101106af4,4,fn_7101106af4,unknown,game/ai?,O
-0x7101106af8,2496,fn_7101106af8,unknown,unknown,U
+0x7101106af8,2496,fn_7101106af8,unknown,unknown,m
 0x71011074b8,8,fn_71011074b8,unknown,game/ai?,O
 0x71011074c0,1176,fn_71011074c0,unknown,unknown,O
 0x7101107958,1124,fn_7101107958,unknown,unknown,O
@@ -1121,7 +1121,7 @@ address,size,name,name_source,subsystem,status
 0x71011428bc,108,fn_71011428bc,unknown,game/components?,O
 0x7101142928,96,fn_7101142928,unknown,game/components?,O
 0x7101142988,160,fn_7101142988,unknown,game/components?,O
-0x7101142a28,3476,fn_7101142a28,unknown,game/components?,U
+0x7101142a28,3476,fn_7101142a28,unknown,game/components?,O
 0x71011437bc,124,fn_71011437bc,unknown,game/components?,O
 0x7101143838,604,CInventoryComponent_GetItemIndex,inferred,game/components?,O
 0x7101143a94,796,fn_7101143a94,unknown,game/components?,O
@@ -2284,7 +2284,7 @@ address,size,name,name_source,subsystem,status
 0x710119f9bc,388,CScenario::CTunableScenario::refl_InitClass,reflection,game/world,O
 0x710119fb40,696,CScenario::CTunableScenario::refl_RegisterTunable,reflection,game/world?,O
 0x710119fdf8,88,fn_710119fdf8,unknown,game/world?,O
-0x710119fe50,4900,fn_710119fe50,unknown,game/world?,U
+0x710119fe50,4900,fn_710119fe50,unknown,game/world?,O
 0x71011a1174,316,fn_71011a1174,unknown,game/world?,O
 0x71011a12b0,1780,fn_71011a12b0,unknown,game/world?,O
 0x71011a19a4,860,fn_71011a19a4,unknown,game/world?,O
@@ -2433,7 +2433,7 @@ address,size,name,name_source,subsystem,status
 0x71011aa5a4,252,fn_71011aa5a4,unknown,unknown,O
 0x71011aa6a0,384,fn_71011aa6a0,unknown,unknown,O
 0x71011aa820,120,fn_71011aa820,unknown,unknown,O
-0x71011aa898,312,fn_71011aa898,unknown,engine/reflection?,U
+0x71011aa898,312,fn_71011aa898,unknown,engine/reflection?,O
 0x71011aa9d0,8,fn_71011aa9d0,unknown,game?,O
 0x71011aa9d8,280,fn_71011aa9d8,unknown,unknown,O
 0x71011aaaf0,604,fn_71011aaaf0,unknown,unknown,O
@@ -2546,7 +2546,7 @@ address,size,name,name_source,subsystem,status
 0x71011b3838,8,fn_71011b3838,unknown,unknown,O
 0x71011b3840,336,fn_71011b3840,unknown,unknown,O
 0x71011b3990,5824,fn_71011b3990,unknown,unknown,U
-0x71011b5050,372,fn_71011b5050,unknown,unknown,U
+0x71011b5050,372,fn_71011b5050,unknown,unknown,O
 0x71011b51c4,980,fn_71011b51c4,unknown,gui?,m
 0x71011b5598,220,fn_71011b5598,unknown,unknown,O
 0x71011b5674,336,base::global::CRntVector<GUI::CDisplayObject*>::GrowAt,reflection,engine/base,O
@@ -2568,7 +2568,7 @@ address,size,name,name_source,subsystem,status
 0x71011b6fe8,836,fn_71011b6fe8,unknown,script/bindings?,O
 0x71011b732c,472,fn_71011b732c,unknown,unknown,O
 0x71011b7504,16,fn_71011b7504,unknown,unknown,O
-0x71011b7514,724,fn_71011b7514,unknown,unknown,U
+0x71011b7514,724,fn_71011b7514,unknown,unknown,O
 0x71011b77e8,516,fn_71011b77e8,unknown,unknown,O
 0x71011b79ec,96,fn_71011b79ec,unknown,unknown,O
 0x71011b7a4c,52,fn_71011b7a4c,unknown,unknown,O

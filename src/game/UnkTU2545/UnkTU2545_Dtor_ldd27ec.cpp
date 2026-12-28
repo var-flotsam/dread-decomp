@@ -1,6 +1,6 @@
 // Unit 2545: a destructor. Destroys eight reflected value holders and five pairs of string ids,
-// last to first, then runs the base destructor (its vtable and cleared fields). Names and
-// layouts are placeholders.
+// last to first, then runs the base destructor (its vtable and cleared fields).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkCloneHelpers.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkReflCast.h"

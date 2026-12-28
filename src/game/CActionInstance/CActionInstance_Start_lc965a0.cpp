@@ -1,7 +1,8 @@
 // CActionInstance's unit: makes an action instance play a segment (builds the segment's animation or blend
 // space, gives it the instance's blend values and hands it to the owner's skeleton transformer) and starts
 // one, giving its target's blend skeleton transformer a shared pointer made from the source's asset, then
-// handing the instance to the target. Names and layouts are placeholders.
+// handing the instance to the target.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 
 // The original has two copies of libc++'s std::__throw_bad_function_call; this unit calls the one at
 // 0x7100c97ed0, so it is declared under that address before <functional> defines it.

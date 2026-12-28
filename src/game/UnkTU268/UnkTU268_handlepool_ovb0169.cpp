@@ -1,5 +1,6 @@
 // Unit 268 (no class hint): a manager of pooled handles: small pools of preallocated handles and the list of the
-// ones handed out to owners. Names and layouts are placeholders.
+// ones handed out to owners.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkTU179.h"
 #include "types.h"
 

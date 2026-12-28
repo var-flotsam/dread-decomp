@@ -1,6 +1,7 @@
 // CCooldownXBossLavaCarpetAttack's unit (tools/tu_map.py): moves on to the carpet pattern's next step. The step
 // gives the phase and may switch the side the carpet comes from; the phase then starts, continues or ends the
-// carpet's animation and adds a stretch of carpet. Names and layouts are placeholders.
+// carpet's animation and adds a stretch of carpet.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "UnkClone.h"

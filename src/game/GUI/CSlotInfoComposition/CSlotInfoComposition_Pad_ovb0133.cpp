@@ -1,6 +1,7 @@
 // GUI::CSlotInfoComposition's unit (tools/tu_map.py): libc++'s __pad_and_output for char, instantiated in
 // this unit: writes [begin, pad point), then the stream's width minus the length in fill characters, then
 // [pad point, end) through the buffer's xsputn, and clears the width; null when a write falls short.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <string>
 
 #include "types.h"

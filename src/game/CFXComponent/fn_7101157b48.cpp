@@ -1,5 +1,6 @@
 // Destructors (deleting, and one complete) of three objects that each hold a list of string-id nodes: restore the vtable,
 // release each node's id and free the node through the list's allocator, then free the object.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/global/CRntVector.h"

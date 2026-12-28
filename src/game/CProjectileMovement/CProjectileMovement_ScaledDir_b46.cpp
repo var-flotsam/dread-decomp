@@ -2,6 +2,7 @@
 // virtual speed (vtable slot 0x2f8) times a factor, stores the velocity and, when the linked
 // object's flag is set, records the speed and the absolute direction components there. The
 // layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CWeaponMovement.h"
 #include "types.h"
 

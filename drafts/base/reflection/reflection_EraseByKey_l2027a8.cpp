@@ -1,5 +1,6 @@
 // Unit 281 (base::reflection): removes the first 0x28-byte entry whose key matches from a list,
-// shifting the later entries down. Names and layouts are placeholders.
+// shifting the later entries down.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <algorithm>
 #include "types.h"
 

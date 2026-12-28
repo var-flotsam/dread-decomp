@@ -1,7 +1,8 @@
 #pragma once
 
 // The edges of a 2D polygon as the checks of its corners walk them: how many there are, one of them, and the
-// one before it. Names are placeholders.
+// one before it.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/UnkSegment2D.h"
 #include "base/spatial/UnkPolygon2D.h"
 #include "types.h"

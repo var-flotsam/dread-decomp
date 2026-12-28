@@ -1,6 +1,7 @@
 // Unit 365 (navmesh::CNavMeshGenerator): splits each outline's edges where the source edges touch or
 // cross them, snapping crossings to the grid, and keeps the refined outlines. Returns the number of
-// edges gained. Names and layouts are placeholders.
+// edges gained.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkNoArg.h"
 #include "base/global/CRntVector.h"
 #include "base/math/CVector.h"

@@ -1,7 +1,8 @@
 // Destructors of CDirLightComponent and (its copy) CSegmentLightComponent (tools/tu_map.py, names from
 // reflection): the vtable, the scene object at +0x58 handed back to the render manager
 // (fn_71002199d8, null when there is none), then the light base destructor (fn_71008ef04c); the
-// deleting forms free the object after. Names and layouts are placeholders.
+// deleting forms free the object after.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CBaseLightComponent.h"
 #include "game/UnkRenderManager.h"
 #include "types.h"

@@ -1,5 +1,6 @@
 // CSmartObjectComponent unit: sets an object's first or second name id (a default one when the given id
-// is empty), then builds that name's "left" and "right" ids from it. Names and layouts are placeholders.
+// is empty), then builds that name's "left" and "right" ids from it.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../game_aca57c/UnkBufferString.h"
 #include "base/UnkStrIdSlot.h"
 #include "base/global/CRntString.h"

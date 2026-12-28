@@ -1,5 +1,6 @@
 // Move-assignment of four arrays of two parallel value lists (sharing a count and capacity) and
 // a trailing value: each array takes over the other's storage and settings, leaving it empty.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "types.h"
 

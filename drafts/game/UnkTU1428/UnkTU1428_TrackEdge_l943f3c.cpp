@@ -1,7 +1,7 @@
 // CMorphBallMovement's unit: follows the polygon edge the ball is on. Takes the edge of a hit, picks the way
 // along the polygon the ball is heading, keeps the edge and the next one that way (as segments, with their
 // normals and materials), and moves on to the neighbouring edge when the ball has left the one it was on.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 
 #include "base/math/CVector.h"
@@ -186,7 +186,7 @@ inline f32 LengthSq_l943f3c(const Vector3& v) {
     return v.x * v.x + v.y * v.y + v.z * v.z;
 }
 // Whether a corner is within a tenth of a unit of (x, y) along each axis.
-inline bool IsAt_l943f3c(const CVector2D& corner, f32 x, f32 y) {
+inline bool IsAt_l943f3c(CVector2D corner, f32 x, f32 y) {
     return fabsf(corner.x - x) < 0.1f && fabsf(corner.y - y) < 0.1f;
 }
 

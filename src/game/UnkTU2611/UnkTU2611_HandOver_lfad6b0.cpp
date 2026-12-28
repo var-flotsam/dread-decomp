@@ -1,5 +1,6 @@
 // The sub-area setup state's unit (tools/tu_map.py, unit 2611): hands every switched-on kind over
-// between the setups two ids name, each both ways (fn_7100fad6b0). Names and layouts are placeholders.
+// between the setups two ids name, each both ways (fn_7100fad6b0).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "types.h"
 

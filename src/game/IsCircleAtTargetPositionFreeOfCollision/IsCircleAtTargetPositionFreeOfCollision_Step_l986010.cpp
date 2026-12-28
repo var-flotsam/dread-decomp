@@ -2,7 +2,7 @@
 // state 1, and the actor allows it, it turns the given object a quarter turn about y towards its matrix's
 // z sign, pushes the actor sideways, and stores a movement-state request (with an animation id picked by
 // the owner's flag) into the reflected value the caller passed; otherwise fn_710097f678 does the work.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/Matrix44.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "base/reflection/UnkReflCast.h"

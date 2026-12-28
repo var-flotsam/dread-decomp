@@ -1,7 +1,7 @@
 // CCollider's unit (2503): the broadphase object's move constructor, on the game object base (fn_7101043904):
 // the vtable, the fields and name id taken over (the source's id left empty), the boxes and transforms copied,
 // and the handler list copied node by node; the source's two handles are cleared last.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/Matrix44.h"
 #include "base/UnkVtableList.h"
 #include "base/global/CRntVector.h"

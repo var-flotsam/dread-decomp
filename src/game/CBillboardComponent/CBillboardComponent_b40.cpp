@@ -2,7 +2,8 @@
 // vtable, the array of 0x148-byte entries at +0x50 (delete[]: each by fn_7100745b24), the two entries
 // at +0x48 and +0x4c in the billboard manager g_unk_71726da048 (released with fn_7100e1c9d8 unless -1,
 // then both reset to -1), the two render items at +0x120 and +0x128 (fn_71002199d8), the member at
-// +0xc0 (fn_7100216934), then the component base (fn_71010c4194). Names and layouts are placeholders.
+// +0xc0 (fn_7100216934), then the component base (fn_71010c4194).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkCloneHelpers.h"
 #include "base/global/CRntVector.h"
 #include "game/CDizzeanSwarmControllerComponent.h"

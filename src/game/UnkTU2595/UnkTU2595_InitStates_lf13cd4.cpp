@@ -1,5 +1,6 @@
 // Unit 2595 (tools/tu_map.py): fn_7100f13cd4 sets up the object's state machine, registering each of its
-// three states once by id and binding their callbacks to the object. Names and layouts are placeholders.
+// three states once by id and binding their callbacks to the object.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 
 struct UnkEffectUser2595_b49a6;

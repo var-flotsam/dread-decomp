@@ -1,6 +1,7 @@
 // CPlayerLifeComponent's unit (2716): applies two upgrades the archive blackboard has and the game blackboard
 // does not have yet: marks each as applied there, then raises the maximum life by 100, or adds 10 to the
-// missile maximum and current counts. Names and layouts are placeholders.
+// missile maximum and current counts.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "game/CAbilityShinespark.h"

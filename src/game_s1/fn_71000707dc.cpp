@@ -1,6 +1,7 @@
 // Destructors (complete and deleting) of a vibration player (vtable unk_7101a1a3a8, derived from
 // nn::hid::VibrationPlayer) with two node connections at 0xf0 and 0x128 and a mutex at 0x1b0
 // (finalized by fn_7100066918): fn_71000707dc and fn_7100070828. Called only through the vtable.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 
 #include <new>
 

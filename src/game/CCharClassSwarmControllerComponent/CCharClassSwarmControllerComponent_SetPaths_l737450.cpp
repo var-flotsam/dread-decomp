@@ -1,5 +1,6 @@
 // CCharClassSwarmControllerComponent's unit: sets three path resources from three path texts. An
-// empty first or third text takes the second resource instead. Names and layouts are placeholders.
+// empty first or third text takes the second resource instead.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkDestructors.h"
 #include "base/UnkPathIdsFromText.h"
 #include "base/UnkStrIdPathPair.h"

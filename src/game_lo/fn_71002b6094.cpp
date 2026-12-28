@@ -1,5 +1,6 @@
 // Destructor of an object holding a string id, four growable arrays and a refcounted
 // pointer: releases them in reverse order of declaration.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkDestructors.h"
 #include "base/UnkEmptyDtorElem.h"
 #include "base/global/CRntVector.h"

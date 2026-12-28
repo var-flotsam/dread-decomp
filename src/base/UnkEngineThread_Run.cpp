@@ -1,7 +1,7 @@
 // The body of the engine's thread wrapper (src/base/UnkEngineThread.cpp; fn_7100066744 passes it to
 // nn::os::CreateThread): waits to be released, then runs the entry at +0x1d8 on the wrapper, signals
-// the second event and goes back to waiting (state 1), until the state is 3 (stopping). Names and
-// layouts are placeholders.
+// the second event and goes back to waiting (state 1), until the state is 3 (stopping).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <atomic>
 
 #include <nn/os.h>

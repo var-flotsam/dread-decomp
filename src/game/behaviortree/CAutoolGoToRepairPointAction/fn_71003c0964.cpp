@@ -1,7 +1,7 @@
 // behaviortree::CAutoolGoToRepairPointAction's unit (tools/tu_map.py): after the node's base step, requests
 // state 1 when the "v3SmartObjectPos" value is set (fn_710039525c); otherwise picks a hash at +0x3a8 from the
 // owner's (+0x18) transform orientation and requests state 2 (state machine at +0x2d0, "none" 7).
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../UnkSmRequest_A5_b73.h"
 #include "base/math/Matrix44.h"
 #include "base/global/CStrId.h"

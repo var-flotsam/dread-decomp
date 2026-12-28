@@ -1,5 +1,5 @@
 // Unit CBigFistAIComponent: picks a float result (1.5 or -1) from the owner's attack state.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/CAttackComponent.h"

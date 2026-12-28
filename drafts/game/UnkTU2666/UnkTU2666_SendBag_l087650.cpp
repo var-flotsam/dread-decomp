@@ -1,6 +1,6 @@
 // Unit 2666 Lua binding: looks up the entity named by the first argument and hands the property bag of the
-// second, with the file path the bag holds, to the game manager's receiver. Names and layouts are
-// placeholders.
+// second, with the file path the bag holds, to the game manager's receiver.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <algorithm>
 
 #include "../../../src/game_s7/PropertyBagS7.h"

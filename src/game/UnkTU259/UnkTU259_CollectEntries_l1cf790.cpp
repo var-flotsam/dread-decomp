@@ -1,5 +1,6 @@
 // Unit 259: fills the active list of draw entries, either from the list of entries by pointer, making each one's sort
-// code anew and sorting the list by it, or from every entry kept by value. Names and layouts are placeholders.
+// code anew and sorting the list by it, or from every entry kept by value.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkDrawGather259.h"
 #include "game/UnkTU259.h"
 

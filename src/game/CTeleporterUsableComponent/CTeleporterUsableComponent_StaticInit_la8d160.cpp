@@ -1,5 +1,6 @@
 // Static initialiser of CTeleporterUsableComponent's unit (with the ETeleporterColorSphere enum): the
-// sphere models' names, a list of them and a table of them by colour. Names and layouts are placeholders.
+// sphere models' names, a list of them and a table of them by colour.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../game_5821e4/UnkStaticInit.h"
 #include "base/reflection/UnkClassGetters.h"
 

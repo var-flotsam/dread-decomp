@@ -1,6 +1,7 @@
 // More copies of fn_71001fb21c (setting an item's owner), one per unit (tools/tu_map.py units
 // 272, 275, 278, 282 and their neighbours): the item reports its effective flags at 0xf8 and 0xf6,
-// gated by the one at 0xf9, to the new owner. Names are placeholders.
+// gated by the one at 0xf9, to the new owner.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "engine/scene/UnkToggle.h"
 
 static inline void SetListener(UnkToggle* self, UnkToggleListener* listener) {

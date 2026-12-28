@@ -6,6 +6,7 @@
 // before no longer resolves. The starting functions return a handle on the record of the slot they took
 // (fn_71000fd43c, src/base/snd/CSoundSystemATK.cpp). The name is inferred: no RTTI, reflection
 // string or mercury-engine-data-structures entry names it. The sound's own type is still a placeholder.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 
 #include "base/snd/SoundHandle.h"
 #include "base/snd/UnkSound.h"

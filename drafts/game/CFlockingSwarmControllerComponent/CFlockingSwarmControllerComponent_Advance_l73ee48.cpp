@@ -1,6 +1,7 @@
 // CFlockingSwarmControllerComponent unit (tools/tu_map.py unit 1158): moves every active member along its way. One
 // that has passed its next node takes the node after it and turns to face it; then each gets the distance to its
-// next node, how far it is to the side of its way and the room it has there. Names and layouts are placeholders.
+// next node, how far it is to the side of its way and the room it has there.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 
 #include "base/math/CVector.h"

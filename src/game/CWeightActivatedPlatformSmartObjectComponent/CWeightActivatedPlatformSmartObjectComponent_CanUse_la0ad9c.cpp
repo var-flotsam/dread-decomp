@@ -1,7 +1,8 @@
 // CWeightActivatedPlatformSmartObjectComponent unit (tools/tu_map.py, unit 1516): fn_7100a0ad9c, whether the
 // platform's smart object can be used now. Hands the player back (fn_7100df31b8) when it holds the game manager's
 // handle and the platform has an action id; uses the linked object when its animation allows it, otherwise
-// blocks the player's input for the track's length. Names and layouts are placeholders.
+// blocks the player's input for the track's length.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "game/CElectricReactionComponent.h"
 #include "game/CInputComponent.h"

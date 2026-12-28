@@ -1,6 +1,7 @@
 // GUI::CList unit (tools/tu_map.py unit 2759): "left" pressed on the list. A list with bDebugBehaviour set
 // raises a kind-0x11 event naming the selected entry and "Left"; otherwise the selected button steps
-// its label. Names and layouts are placeholders.
+// its label.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../../game_s7/PropertyBagS7.h"
 #include "base/UnkNamedRegistry.h"
 #include "base/global/CRntString.h"

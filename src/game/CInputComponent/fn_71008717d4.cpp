@@ -1,6 +1,6 @@
 // CInputComponent unit: constructs an input map: its name string, an empty slot (-1) with its two
 // pointers, 119 bindings that start unbound (0xfe), a trailing unbound binding and an enabled flag.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntString.h"
 #include "types.h"
 

@@ -1,6 +1,6 @@
 // CAbilityGhostAura unit: whether the dash may start now, from the sub-area manager's state, the owner's aim
-// direction, speed and tracks, its movement's state and the game's effect player. Names and layouts are
-// placeholders.
+// direction, speed and tracks, its movement's state and the game's effect player.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 
 #include "base/UnkCountedArray.h"

@@ -1,6 +1,7 @@
 // CChozombieFXComponent's unit (tools/tu_map.py, unit 1270): hides the effect. Each of the ten trail slots'
 // model is taken off the render manager and its scene node released, the slots are cleared, then the base
-// component's handler runs. Names and layouts are placeholders.
+// component's handler runs.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/FixedVector.h"

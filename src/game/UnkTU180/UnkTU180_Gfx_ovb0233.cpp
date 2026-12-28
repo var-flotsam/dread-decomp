@@ -1,7 +1,7 @@
 // Unit 180's device layer (tools/tu_map.py has no name for it): a table that grows its two
 // arrays (fn_710015d5d8), the creation of a shader program record from up to three stages
-// (fn_710015d760) and the release of a program's blocks and tables (fn_710015c770). Names and
-// layouts are placeholders.
+// (fn_710015d760) and the release of a program's blocks and tables (fn_710015c770).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <string.h>
 
 #include "base/global/CRntVector.h"

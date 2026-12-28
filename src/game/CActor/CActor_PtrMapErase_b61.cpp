@@ -2,7 +2,7 @@
 // hash map keyed by an object pointer (hashed by the two words at +0x30 of the object): the key's node
 // is unlinked from its bucket chain (+0x40) and from the list of all nodes (prev +0x30, next +0x38; the
 // map's ends at +0x40 and +0x38), then released through fn_71002486a8, and the count drops.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkTU341.h"
 #include "types.h"
 

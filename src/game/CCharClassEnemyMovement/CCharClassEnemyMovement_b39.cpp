@@ -1,7 +1,8 @@
 // CCharClassEnemyMovement unit (tools/tu_map.py, the name from reflection): angle setters storing radians
 // only, near copies of
 // fn_7100c43308 (src/game/CCharClassOverrideAnalogAimInvalidAnglesTrack/
-// CCharClassOverrideAnalogAimInvalidAnglesTrack_Set.cpp). Names and layouts are placeholders.
+// CCharClassOverrideAnalogAimInvalidAnglesTrack_Set.cpp).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 
 struct UnkValueSet_cem {

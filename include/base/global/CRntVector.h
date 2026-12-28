@@ -119,6 +119,7 @@ struct IAllocator {
 //
 // Creates that allocator over [mem, mem + size) the first time it is called, under the name "Default"
 // (nninitStartup gives it the memory heap's first 0x4e700000 bytes).
+// The name is a guess.
 void InitDefaultAllocator(void* mem, u64 size);
 // Returns the allocator new arrays are created with.
 base::IAllocator* GetDefaultAllocator();
@@ -130,6 +131,7 @@ void* AllocateObject(u64 size, u32 flags);
 // (flags 0x16).
 void* AllocateArray(u64 size, u32 flags);
 // Allocates from `allocator`, or from the default allocator when it is null.
+// The name is a guess.
 void* AllocateFrom(u64 size, u32 flags, u64 align, base::IAllocator* allocator);
 // The game's own operator new, new[], delete and delete[] (0x7100083b60, 0x7100083b80,
 // 0x7100083c00, 0x7100083c30): all through the default allocator (flags 2). Spelled by address,

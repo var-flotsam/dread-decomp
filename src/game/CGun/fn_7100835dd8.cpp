@@ -1,5 +1,6 @@
 // CGun unit: from a non-empty name id, builds the ids "<name>0" and "<name>1" and stores them at
-// +0x50 and +0x58. Names and layouts are placeholders.
+// +0x50 and +0x58.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../game_aca57c/UnkBufferString.h"
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"

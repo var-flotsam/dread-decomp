@@ -1,7 +1,8 @@
 // CAbilityOpticCamouflage (unit 432): the cloak's start. Lets the actor's movement at +0x208 know
 // (fn_71009eaa88), runs the ability base start (fn_71002f9f18), sets the player movement's flag, restarts
 // the colour pulse and moves the listener at +0x3a0 to the actor's current gun component (+0x2a8), then
-// clears the flag at +0x35c of the actor's +0x228 part. Names and layouts are placeholders.
+// clears the flag at +0x35c of the actor's +0x228 part.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CAbility.h"
 #include "game/CAbilityOpticCamouflage.h"
 #include "game/CGunComponent.h"

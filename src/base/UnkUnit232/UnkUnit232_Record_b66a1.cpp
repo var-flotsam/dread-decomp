@@ -1,5 +1,6 @@
 // tools/tu_map.py unit 232 (no class hint): the seven 16-bit fields of a 14-byte record by index,
-// when the table is loaded and enabled and the index is in range. Names and layouts are placeholders.
+// when the table is loaded and enabled and the index is in range.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 
 struct UnkRecord232_b66a1 {

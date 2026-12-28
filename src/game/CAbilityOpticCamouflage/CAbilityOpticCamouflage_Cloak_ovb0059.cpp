@@ -4,7 +4,8 @@
 // destructor fn_71002fa2bc, inlined in the deleting one) and the cloak's colour pulse on the actor's
 // model (+0x280): a phase at +0x394 advancing at 10 or 20 per second (20 while fn_7100a1f84c holds
 // for the special energy, +0xc0's +0xe8 part, its +0x10 component), blending two colours, flat while
-// fn_7100301700 reports the actor's +0x2e0 above zero. Names and layouts are placeholders.
+// fn_7100301700 reports the actor's +0x2e0 above zero.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 
 #include "base/global/CRntVector.h"

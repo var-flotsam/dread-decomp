@@ -1,5 +1,5 @@
 // CInventoryComponent unit: maps an item id to its slot index (0 to 24), or -1 for an id it does not know.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "game/CInventoryComponent.h"
 #include "types.h"

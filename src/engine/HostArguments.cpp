@@ -6,6 +6,7 @@
 // The host argument walk reads every argument after the program's name and keeps none (the
 // release build's option parsing is compiled out). Its parameters are unused; nnMain passes 0 and
 // null.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 
 #include <nn/os.h>
 

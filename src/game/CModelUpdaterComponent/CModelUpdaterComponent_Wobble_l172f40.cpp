@@ -1,6 +1,7 @@
 // CModelUpdaterComponent's unit: advances a timed wobble. Three offsets swing back and forth between
 // random limits and move the base position along axes around a direction, scaled by a curve over the
-// run (1 without a curve). Names and layouts are placeholders.
+// run (1 without a curve).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "game/UnkTU53.h"
 #include "game/UnkVec3fOps.h"

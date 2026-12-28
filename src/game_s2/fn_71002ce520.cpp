@@ -1,4 +1,5 @@
 // Static initialiser of the unit of the SLaunchPatternStep, base::reflection::CollectionTypeMapper<TLaunchPattern>::TKeyElementIterator::value_type, base::reflection::CollectionTypeMapper<TLaunchPattern>::TKeyElementConstIterator::value_type, TLaunchPattern, SLaunchConfig, base::reflection::CollectionTypeMapper<TLaunchConfigs>::TKeyElementIterator::value_type, base::reflection::CollectionTypeMapper<TLaunchConfigs>::TKeyElementConstIterator::value_type, TLaunchConfigs.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/reflection/UnkReflTypeGlobals.h"
 #include "../game_s7/UnkStaticInitS7.h"
 #include "base/reflection/UnkReflTypeDtors.h"

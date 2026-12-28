@@ -1,7 +1,8 @@
 // behaviortree::CBehavior's unit (unit 500 of tools/tu_map.py): the readers of the property a behaviour names. They
 // look the value up in the blackboard section g_unk_71726b7cb8 of the AI component (+0x240) of the behaviour's
 // actor (+0x18) and, failing that, ask the AI component's class data (+0x10) and the component itself through
-// reflection (the field whose name hash matches). Names and layouts are placeholders.
+// reflection (the field whose name hash matches).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkClassGetters.h"

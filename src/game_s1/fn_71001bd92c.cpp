@@ -2,6 +2,7 @@
 // at 0x80 and a counted object at 0xc8 (count at +0x54, freed by fn_710001737c), destroyed in
 // reverse order. fn_7100269170 is a relative. Also one with a counted object at 0 and a file path
 // id at 0x18 (fn_7100071928).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 
 #include "base/UnkCloneHelpers.h"
 #include "base/core/CAsset.h"

@@ -1,6 +1,7 @@
 // CEmmyGrabSamusAttack's unit: when the tutorial flag is set and the game manager has a tutorial
 // composition, shows the grab tutorial, logs its message, starts two animation actions and sends a
-// property bag to the camera holder. Names and layouts are placeholders.
+// property bag to the camera holder.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../game_s7/PropertyBagS7.h"
 #include "base/UnkDestructors.h"
 #include "base/global/CRntVector.h"

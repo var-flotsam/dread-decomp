@@ -3,6 +3,7 @@
 // to at most a step height above its bottom) it casts a segment along a direction through the
 // collision tracker of the game manager's +0x608 (fn_7100d5c518) and accepts the first hit whose
 // normal faces the direction closely enough.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkDestructors.h"
 #include "base/math/CVector.h"
 #include "game/CCharacterMovement.h"

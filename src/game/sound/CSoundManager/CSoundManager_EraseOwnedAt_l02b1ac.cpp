@@ -1,6 +1,6 @@
 // sound::CSoundManager unit (tools/tu_map.py, unit 2646): erases the owned sound object an index iterator
 // names from an array of owning pointers, moving the later ones down one.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "game/sound/CSoundManager.h"
 #include "types.h"

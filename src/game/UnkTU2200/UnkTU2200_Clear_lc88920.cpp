@@ -1,6 +1,6 @@
 // Unit 2200: clears a pair of parallel arrays sharing a count (string ids, and records of two string ids
-// and a word): destroys the ids, then the records, and sets the count to zero. Names and layouts are
-// placeholders.
+// and a word): destroys the ids, then the records, and sets the count to zero.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "base/global/UnkTwoStepStrId.h"

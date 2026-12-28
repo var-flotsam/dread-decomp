@@ -1,5 +1,6 @@
 // CInventoryComponent: appends three report records, each a key id with the inventory's amount
-// of one item (max life, missile max, power bomb max) as an integer. Names and layouts are placeholders.
+// of one item (max life, missile max, power bomb max) as an integer.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkDestructors.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
@@ -36,7 +37,7 @@ static inline f32 AmountOf(UnkInventory_7101147868* self, UnkPropertyEx<>& item)
             }
         }
     }
-    fn_7101142a28(reinterpret_cast<UnkInventory*>(self), qid, false, true, true, 0.0f, 0.0f);
+    fn_7101142a28(reinterpret_cast<UnkInventory*>(self), qid, 0.0f, false, true, true, 0.0f);
     return 0.0f;
 }
 

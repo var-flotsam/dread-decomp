@@ -1,5 +1,6 @@
 #pragma once
 
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 
 // A channel's base (as src/game_7100ece7fc/fn_7100fd0264.cpp defines it).

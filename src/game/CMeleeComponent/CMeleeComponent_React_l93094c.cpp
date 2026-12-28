@@ -1,7 +1,7 @@
 // CMeleeComponent's unit: plays an actor's reaction to a melee hit. The action is the one its AI names for where
 // the hit came from, with the counter suffix, else one of the two default ones, else one its AI picks for the hit;
-// then it stops moving and, when a default played, turns to face the attacker. Whether it reacted. Names and
-// layouts are placeholders.
+// then it stops moving and, when a default played, turns to face the attacker. Whether it reacted.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 
 #include "base/global/CStrId.h"

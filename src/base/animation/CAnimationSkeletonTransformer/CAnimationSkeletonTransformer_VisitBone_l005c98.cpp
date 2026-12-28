@@ -1,5 +1,6 @@
 // CAnimationSkeletonTransformer: visits a bone found by the key of its name, then recurses into its
-// children. Names and layouts are placeholders.
+// children.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/animation/UnkSkeletonTransformer_b49a1.h"
 #include "game/UnkNamedNode.h"
 #include "game/UnkNamedNodeMap.h"

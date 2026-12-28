@@ -1,8 +1,8 @@
 // game::logic::collision::CPolygonCollectionShape's unit (tools/tu_map.py unit 2515): sets the
 // mode (+0x94) and, when it changed, passes it to every segment of every polygon (0x48-byte
 // polygons, data +0xa8, count +0xb0; fn_710011892c per segment). A polygon has one segment per
-// point when it is closed (+0x2c clear) and one fewer when it is open. Names and layouts are
-// placeholders.
+// point when it is closed (+0x2c clear) and one fewer when it is open.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 
 struct UnkPolygon_b46a3 {

@@ -1,7 +1,8 @@
 // navmesh::CNavMeshGenerator's unit (tools/tu_map.py unit 365): generates the mesh of the current scenario:
 // clears the last result, outlines the scenario's colliders, splits the outlines into regions, keeps their
 // polygons and fills the mesh from them, then refreshes what depends on it. The free size the default
-// allocator is asked for between the steps goes unused. Names and layouts are placeholders.
+// allocator is asked for between the steps goes unused.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/UnkNoArg.h"

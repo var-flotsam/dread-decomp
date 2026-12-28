@@ -1,7 +1,8 @@
 // Unit 281 (base::reflection): two getters of an entry's rectangle size as floats. The entries
 // (0x28 bytes) are in a bounds-checked vector at +8 (data, u32 size at +0x10, the RntVector
 // operator[] assertion); an entry whose rectangle at +8 is all zero falls back to the rectangle at
-// +0x30. fn_7100202a14 answers the width, fn_7100202ac0 the height. Names are placeholders.
+// +0x30. fn_7100202a14 answers the width, fn_7100202ac0 the height.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 
 extern "C" [[noreturn]] void __assert_fail(const char* expr, const char* file, int line, const char* func);

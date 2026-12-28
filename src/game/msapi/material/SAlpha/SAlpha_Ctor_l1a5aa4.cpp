@@ -1,6 +1,6 @@
 // msapi::material::SAlpha's unit (tools/tu_map.py unit 229): a constructor over the base object
 // (fn_7100023838): three empty string ids, an index of -1, an empty file path, and scales of one.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/core/CBaseObject.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CStrId.h"

@@ -2,7 +2,7 @@
 // update, in state 2 (+0x30) passes the owner's transform angles (owner +0x38) on with
 // fn_71006c0e38; when turning is on (+0x80), moves the angle at +0xd4 toward the one at +0xd0 by at
 // most pi per second, and hands it in degrees to the owner's property bag (+0x220, its +0x80).
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "game/CSluggerSpitAttack.h"
 #include "game/UnkXformNode.h"

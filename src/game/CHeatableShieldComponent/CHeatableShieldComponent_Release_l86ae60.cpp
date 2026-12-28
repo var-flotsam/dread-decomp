@@ -1,6 +1,6 @@
 // CHeatableShieldComponent unit (unit 1322): releases the shield's four sets of lists, last first; each set
 // clears the slots its first list points at, empties its lists and frees their arrays.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "types.h"
 

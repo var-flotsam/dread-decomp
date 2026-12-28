@@ -1,5 +1,5 @@
-// Unit 2702: an AI component picks the handler for the state of its owner's track and tail-calls it. Names and
-// layouts are placeholders.
+// Unit 2702: an AI component picks the handler for the state of its owner's track and tail-calls it.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/reflection/UnkClassGetters.h"
 #include "game/UnkAnimationComponent.h"
 #include "types.h"

@@ -1,5 +1,6 @@
 // Unit 1383 (a light component): clamps each component of the object's own colour to be non-negative and
-// stores it in the light's data. Names and layouts are placeholders.
+// stores it in the light's data.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/CVector4D.h"
 #include "base/math/CVectorOps.h"
 #include "types.h"

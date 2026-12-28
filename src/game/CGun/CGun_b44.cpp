@@ -2,7 +2,8 @@
 // actor. When the actor's character class (+0x220) has a CCharClassGunCheckBackHangDistanceTrack,
 // a ...BackAnalogDistanceTrack or a ...BackAnalogFallDistanceTrack (tested in that order), the
 // matching distance (+0x30, +0x28, +0x2c) is returned with the flag set; otherwise the default
-// (+0x24) with it clear. Names and layout are placeholders.
+// (+0x24) with it clear.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/reflection/UnkClassGetters.h"
 #include "game/UnkActor.h"
 #include "game/UnkAnimationComponent.h"

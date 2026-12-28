@@ -1,5 +1,6 @@
 // CGunComponent: fn_71008409d0 tells the deferred callback set at +0x198 `true`
-// (fn_71000303c0). Names and layouts are placeholders.
+// (fn_71000303c0).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkCloneHelpers.h"
 #include "base/DeferredSet.h"
 #include "game/UnkTU39.h"

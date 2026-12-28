@@ -1,5 +1,5 @@
 // Unit 2563 (CMinimapData hint): recomputes the 2D bounds of a mesh's vertices (game/UnkDashMesh.h).
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/CVector.h"
 #include "game/UnkDashMesh.h"
 #include "game/UnkTU2563.h"

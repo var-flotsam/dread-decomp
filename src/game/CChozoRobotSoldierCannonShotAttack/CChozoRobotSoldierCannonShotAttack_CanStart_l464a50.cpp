@@ -1,6 +1,7 @@
 // CChozoRobotSoldierCannonShotAttack's unit: whether the cannon shot may start. The base check must pass, a
 // robot soldier must not be cooling down or held back by the others in the list, and the line of fire from
-// the owner's position must be free. Names and layouts are placeholders.
+// the owner's position must be free.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/Vector3.h"
 #include "base/reflection/CClass.h"
 #include "base/reflection/UnkClassGetters.h"

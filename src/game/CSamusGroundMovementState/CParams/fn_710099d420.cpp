@@ -1,8 +1,8 @@
 // CSamusGroundMovementState::CParams' unit (tools/tu_map.py): handles an event of kind 1 whose source
 // is idle. While a CCharClassFloorSlideRunTurnTrack plays, the run-turn track id goes to the animation
 // (fn_7101176690) or, in a request with flag bit 1, to the target (fn_710098ae04); otherwise the event is
-// taken only while both the converting-to-morph-ball and climbing tracks play. Names and layouts are
-// placeholders.
+// taken only while both the converting-to-morph-ball and climbing tracks play.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/reflection/CClass.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/ReflectedAttributes.h"

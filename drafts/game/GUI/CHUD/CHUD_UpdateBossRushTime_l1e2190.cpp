@@ -1,6 +1,7 @@
 // GUI::CHUD (unit 2751): the boss rush's panel. Writes the time that is left, makes its label and the panel behind
 // it blink (faster below ten seconds) with an alarm sound at each step once less than a minute is left, and shows
-// the panel while the game is being played. Names and layouts are placeholders.
+// the panel while the game is being played.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <stdio.h>
 
 #include "../../../../src/game_aca57c/UnkBufferString.h"

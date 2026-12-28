@@ -1,6 +1,6 @@
 // Unit 2746 (tools/tu_map.py, no reliable name): a component-wise blend of two 4-float values by a
-// factor in [0, 1]; a negative component means "unset" and takes the other side's. Names and layouts
-// are placeholders.
+// factor in [0, 1]; a negative component means "unset" and takes the other side's.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkFadeColor_b0242.h"
 #include "game/UnkTU2746.h"
 #include "types.h"

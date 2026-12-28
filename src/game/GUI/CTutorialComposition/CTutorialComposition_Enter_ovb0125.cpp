@@ -1,7 +1,8 @@
 // GUI::CTutorialComposition's unit (tools/tu_map.py unit 1727): fn_7100b88f10 shows the composition, sets
 // the label named by g_unk_7172768b08 (mode 3, the given text, shown), reports the state key
 // g_unk_71729f0178 and sends "OnEnter". The label lookup is the one in
-// src/game/GUI/CDialogComposition/CDialogComposition_Labels_ovb0069.cpp. Names and layouts are placeholders.
+// src/game/GUI/CDialogComposition/CDialogComposition_Labels_ovb0069.cpp.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CRntString.h"
 #include "base/reflection/UnkClassGetters.h"

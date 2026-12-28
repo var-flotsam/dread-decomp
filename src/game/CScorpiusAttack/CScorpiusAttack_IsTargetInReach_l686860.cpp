@@ -1,5 +1,6 @@
 // CScorpiusAttack's unit: whether the target is within the reach the attack's component reports,
-// measured from the Scorpius AI's limit, when the owner faces that limit. Names and layouts are placeholders.
+// measured from the Scorpius AI's limit, when the owner faces that limit.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/Matrix44.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"

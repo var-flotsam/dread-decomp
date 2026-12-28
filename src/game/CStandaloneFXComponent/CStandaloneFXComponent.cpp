@@ -1,5 +1,6 @@
 // Destructors of a component (vtable 0x7101a75008) holding an array (base::global::CRntVector's layout) of
 // 0x40-byte records released by fn_710081348c; the same shape as fn_7100b19f44.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/global/CRntVector.h"

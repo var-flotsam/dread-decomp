@@ -1,5 +1,5 @@
 // Unit 214 (tools/tu_map.py): a camera-like object's lazily built projection matrix (+0xf0).
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/Matrix44.h"
 #include "game/UnkTU178.h"
 #include "game/UnkTU53.h"

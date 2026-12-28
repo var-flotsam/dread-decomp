@@ -1,6 +1,7 @@
 // CChozoWarriorAIComponent unit (tools/tu_map.py unit 733): a visitor step: unless already found, sets the
 // flag when the owner's collision object (+0x2a0) maps the hit target's +0x10 to the string id at
-// 0x71726d1270. Names are placeholders.
+// 0x71726d1270.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "game/CChozoWarriorAIComponent.h"
 #include "game/CCollisionComponent.h"

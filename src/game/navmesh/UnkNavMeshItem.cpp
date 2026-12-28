@@ -3,6 +3,7 @@
 // default-constructs. Names and layouts are placeholders (the same offsets as that file's
 // UnkRecord).
 // Holds fn_71002b2f68 (the constructor from its values).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/global/CRntVector.h"

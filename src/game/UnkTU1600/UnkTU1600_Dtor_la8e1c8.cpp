@@ -1,6 +1,7 @@
 // CTeleporterUsableComponent's unit (tools/tu_map.py unit 1600): the destructor of the usable component
 // fn_7100a8de20 builds: the callback set at +0x590, the listener at +0x568, the five string ids at +0x540,
-// then the usable base destructor (fn_7100a9e6bc). Names and layouts are placeholders.
+// then the usable base destructor (fn_7100a9e6bc).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkCloneHelpers.h"
 #include "base/UnkDestructors.h"
 #include "game/CAbilityGhostAura.h"

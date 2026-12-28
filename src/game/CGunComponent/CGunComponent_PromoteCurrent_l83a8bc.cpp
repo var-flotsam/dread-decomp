@@ -1,6 +1,7 @@
 // CGunComponent unit (tools/tu_map.py unit 1304): moves the highest-priority usable weapon of the first
 // weapon group to the group's front slot, deactivating the old front one, and makes it the current
-// weapon when the old one was current or none is. Names and layouts are placeholders.
+// weapon when the old one was current or none is.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <utility>
 
 #include "base/global/CRntVector.h"

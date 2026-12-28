@@ -1,5 +1,6 @@
 // Unit 2640's unit: the 0x50-byte record (a word, an array of 0x18-byte path records, a plain tail)
-// moved out of an array and in an entry holder, and a named map copied. Names and layouts are placeholders.
+// moved out of an array and in an entry holder, and a named map copied.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/global/CRntVector.h"

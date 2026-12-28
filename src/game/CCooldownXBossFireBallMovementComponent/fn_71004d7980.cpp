@@ -2,6 +2,7 @@
 // `other` instead: the weak handle slot at +0x5e8 is made to refer to `other`'s handle (created on
 // first use), and when that leads to an object, that object's slot at +0x5f0 is made to refer to
 // the weak handle of `self`.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game_s2/WeakHandle.h"
 
 struct UnkLinked_4d7980 : UnkWeakTarget {

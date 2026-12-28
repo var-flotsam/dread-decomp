@@ -1,7 +1,7 @@
 // behaviortree::CGroundShockerFollowPathAction's unit (tools/tu_map.py unit 857): through the owner
 // (+0x18), its +0x298 object and that one's +0xb0 slot, the state word (+0x10) of the current
-// entry's record; 2 is passed through, anything else (or a missing link) gives 6. Names are
-// placeholders.
+// entry's record; 2 is passed through, anything else (or a missing link) gives 6.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 
 struct UnkRecord857 {

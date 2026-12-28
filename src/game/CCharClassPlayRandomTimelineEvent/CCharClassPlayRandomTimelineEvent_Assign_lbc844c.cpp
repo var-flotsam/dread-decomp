@@ -1,6 +1,6 @@
 // CCharClassPlayRandomTimelineEvent's unit (tools/tu_map.py, unit 1828): the event's copy-assignment, which
 // copies the base's word, the block of four words and the eight string ids.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "game/UnkPlayRandomTimelineEvent.h"
 #include "game/UnkTimelineEventParams_lbc844c.h"

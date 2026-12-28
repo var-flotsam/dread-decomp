@@ -1,6 +1,7 @@
 // CChozoCommanderAIComponent's unit (tools/tu_map.py unit 665): fn_710044e7fc registers the component's
 // reflected fields: the ultimate grab test flag and the landmark and cutscene player links (each a link
-// target of kind 6 or 1). Names and layouts are placeholders.
+// target of kind 6 or 1).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "game/UnkTU2536.h"

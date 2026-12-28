@@ -1,7 +1,8 @@
 // CShockWaveComponent unit (tools/tu_map.py): the reset after the component base's (fn_71010c4228):
 // the member at 0x40 is assigned a freshly constructed one (fn_71009f35b0, fn_71009f3bf8), the node list at
 // 0x250 is freed and emptied, and the fields after it are cleared. The layout follows
-// CShockWaveComponent_2.cpp. Names and layouts are placeholders.
+// CShockWaveComponent_2.cpp.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "game/CAutsharpAIComponent.h"
 #include "game/CComponent.h"

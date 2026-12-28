@@ -3,7 +3,8 @@
 // clears the two render parameters (fn_710021a0b4); thawing reads the usable flag from the current
 // scenario's blackboard section (the name looked up in the key list at +0x4d8, count +0x4e0, values at
 // +0x4d0, as in CElevatorUsableComponent_b48.cpp) and runs fn_7100a925a0 or fn_7100a92424 by it, then
-// sets the two render parameters. Names and layouts are placeholders.
+// sets the two render parameters.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/CountedRef.h"
 #include "base/global/CStrId.h"
 #include "base/math/CVector4D.h"

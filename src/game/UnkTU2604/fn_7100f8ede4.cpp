@@ -1,6 +1,7 @@
 // Unit 2604: erases the node a string id names from a map from string id to string id
 // (game/UnkStrIdToIdMap.h): the node is unlinked from its bucket chain and from the list of all nodes, its
-// value and key are released and it is freed; returns the node before it in the list. Names and layouts are placeholders.
+// value and key are released and it is freed; returns the node before it in the list.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "game/UnkStrIdToIdMap.h"
 #include "game/UnkTU2604.h"

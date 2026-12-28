@@ -1,8 +1,8 @@
 // CShelmitAIComponent's unit (tools/tu_map.py): starts the plasma ray. Unless the owner's (+0x30)
 // character class (+0x220) already plays track 0x84b4b8ccfe2bc01d, it is sent that track with mode 1
 // (as src/game_s2/UnkSpitSend.h); when the send succeeds the owner goes to the lazily created manager's
-// +0x3f0 object (fn_71006bd4f0) and the attack at +0x146d0 starts (fn_71006b641c). Names and layouts are
-// placeholders.
+// +0x3f0 object (fn_71006bd4f0) and the attack at +0x146d0 starts (fn_71006b641c).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../game_s2/UnkSpitSend.h"
 #include "base/global/CRntVector.h"
 #include "game/UnkActor.h"

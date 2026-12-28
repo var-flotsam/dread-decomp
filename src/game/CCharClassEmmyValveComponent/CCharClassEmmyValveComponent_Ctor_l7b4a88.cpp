@@ -1,5 +1,6 @@
 // CCharClassEmmyValveComponent's unit: constructor of the component; base ctor, three value holders, a sub-object,
-// then a virtual call. Names and layouts are placeholders.
+// then a virtual call.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CCharClassEmmyValveComponent.h"
 #include "game/CComponent.h"
 #include "types.h"

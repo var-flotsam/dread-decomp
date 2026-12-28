@@ -1,7 +1,7 @@
 // CBossRushSurvivalConfiguration's unit (tools/tu_map.py unit 2544): ends a boss rush. A survival rush only
 // flags itself finished (when the player is not dead); otherwise the first finish is noted in the user data,
 // the run is counted and its record saved. Then the game switches to the rewards mode.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntString.h"
 #include "base/UnkNoArg.h"
 #include "base/global/CRntVector.h"

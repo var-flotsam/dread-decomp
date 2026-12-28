@@ -1,7 +1,8 @@
 // Unit 2189 (tools/tu_map.py): two views of one object's vector (through its first word): its
 // field at +0x10 and its four components rotated one place (the w first) are handed to the render
 // manager as pass parameters (fn_7100219294), the second one only while the main camera ctrl is not
-// the CAnimatedCameraCtrl one. Names and layouts are placeholders.
+// the CAnimatedCameraCtrl one.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/UnkCameraCtrl.h"

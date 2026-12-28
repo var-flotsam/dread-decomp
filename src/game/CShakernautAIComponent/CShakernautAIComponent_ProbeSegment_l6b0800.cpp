@@ -1,5 +1,6 @@
 // CShakernautAIComponent: tests a segment from a point's plane projection along a stored 2D direction,
-// 4000 units long, against the collision tree with mask 0x20. Names and layouts are placeholders.
+// 4000 units long, against the collision tree with mask 0x20.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/RefCounted.h"
 #include "base/math/CVector.h"
 #include "base/math/CVectorOps.h"

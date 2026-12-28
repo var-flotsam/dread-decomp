@@ -1,6 +1,6 @@
 // CAutsharpAIComponent unit (tools/tu_map.py unit 572): the destructor and the deleting destructor of a
-// class there: its vtable, the list link at +0x146f0, then the base destructor (fn_7100661914). Names are
-// placeholders.
+// class there: its vtable, the list link at +0x146f0, then the base destructor (fn_7100661914).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CRobotAIComponent.h"
 #include "game/navmesh/SNavMeshPath.h"
 #include "types.h"

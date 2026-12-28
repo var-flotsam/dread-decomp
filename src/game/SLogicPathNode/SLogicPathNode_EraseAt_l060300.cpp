@@ -1,5 +1,6 @@
 // SLogicPathNode unit: erase the 8-byte entry (two words) an index iterator names from a vector and move the
-// later entries down one. Names and layouts are placeholders.
+// later entries down one.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "types.h"
 

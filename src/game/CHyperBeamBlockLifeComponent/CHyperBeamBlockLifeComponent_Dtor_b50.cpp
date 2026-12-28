@@ -3,8 +3,8 @@
 // src/game/CDoorCentralUnitLifeComponent/CDoorCentralUnitLifeComponent_Dtor_b50.cpp): this class's
 // vtable (g_unk_7101a7ee28); the listener at +0x3a0 (vtable g_unk_7101a77000) detaches itself from the
 // owner of its counted link (fn_7100a2d4d0) and drops the link's reference; the handle at +0x388 is
-// released (fn_7100565ef0) and the slot cleared; then the base destructor fn_71008e05e8. Names and
-// layouts are placeholders.
+// released (fn_7100565ef0) and the slot cleared; then the base destructor fn_71008e05e8.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CItemLifeComponent.h"
 #include "game/CPullOffGrapplePointComponent.h"
 #include "game/CTimelineComponent.h"

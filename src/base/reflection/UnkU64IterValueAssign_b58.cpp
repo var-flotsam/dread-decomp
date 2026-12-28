@@ -1,6 +1,7 @@
 // Unit 271 (base::reflection): copy- and move-assignment (reflection slots 0x48, 0x50) of a cached
 // iterator value (base::UnkIterValue, base/UnkCollectionIter.h) with a 64-bit index and a 64-bit
-// element (fn_71001f1d38, fn_71001f1db4). Names are placeholders.
+// element (fn_71001f1d38, fn_71001f1db4).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkCollectionIter.h"
 #include "types.h"
 

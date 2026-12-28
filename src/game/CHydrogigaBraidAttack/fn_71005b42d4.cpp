@@ -1,6 +1,7 @@
 // CHydrogigaBraidAttack (reflection: size 0x90, parent CHydrogigaAttack): its copy constructor,
 // out of line; the descriptor's copy and move constructors (fn_71005b4260, fn_71005b4264)
 // branch to it.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CAttack.h"
 #include "base/UnkCloneRecords.h"
 #include "game/CHydrogigaAttackLayout.h"

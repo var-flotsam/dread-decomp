@@ -3,7 +3,8 @@
 // src/game/CActor/CActor_SListAssign_b60.cpp, src/game/CActor/CActor_SListInsertAt_A1_b74.cpp,
 // src/game/CEntity/CEntity_SListErase_A6_b63.cpp), a list begin iterator (CEntity_IterBeginEnd_b54.cpp) and
 // the 8-byte array erase (src/base/reflection/UnkArrayEraseAt_A1_b72.cpp), then the display object's parameter
-// blocks. Names are placeholders.
+// blocks.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/UnkDestructors.h"

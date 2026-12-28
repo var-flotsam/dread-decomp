@@ -1,5 +1,6 @@
 // Unit 231 (msapi::res::CCameraAnimationResource): moves the three child blocks of a node from one base
-// address to another, with the pointers each child holds. Names and layouts are placeholders.
+// address to another, with the pointers each child holds.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkBlockRelocation.h"
 #include "game/UnkTU231.h"
 #include "types.h"

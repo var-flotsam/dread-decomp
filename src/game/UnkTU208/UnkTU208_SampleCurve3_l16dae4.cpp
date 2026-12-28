@@ -1,5 +1,5 @@
 // Unit 208: samples the three Hermite curves of a vector at a time and keeps the result in front of them.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/Vector3.h"
 #include "types.h"
 

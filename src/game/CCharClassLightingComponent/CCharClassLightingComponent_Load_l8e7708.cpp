@@ -1,6 +1,7 @@
 // CCharClassLightingComponent (unit 1384): rebuilds the component's lights. The old ones are shut down
 // and deleted; when a lights definition (CLightsDef) is loaded, one light of the matching kind is
-// created and initialised for each entry. Names and layouts are placeholders.
+// created and initialised for each entry.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"

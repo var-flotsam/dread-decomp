@@ -1,6 +1,7 @@
 // Unit 2742 (no reliable name): the destructor of a character class component's function
 // (game/ComponentFunction.h, read by fn_71011ad60c in CCharClassComponent's unit): its parameter bag is
 // destroyed and freed, then the message, then the name is released.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "game/ComponentFunction.h"
 #include "game/PropertyBag.h"

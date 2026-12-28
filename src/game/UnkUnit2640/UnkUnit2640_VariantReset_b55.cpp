@@ -1,7 +1,8 @@
 // Unit 2640 (tools/tu_map.py; no reflected class): Reset of two-state variants whose state-1 object
 // holds an array (base::global::CRntVector) of 0x18-byte records led by a file path id, destroyed inline (the
 // ids released, the array freed). The array sits at +0x20 (state at +0x68) or +0x10 (state at
-// +0x58). Names and layouts are placeholders.
+// +0x58).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkDestructors.h"
 #include "base/global/CRntVector.h"
 #include "types.h"

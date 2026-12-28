@@ -1,7 +1,7 @@
 // CReserveTankInfo's unit (tools/tu_map.py unit 2593): a flag stored in the global blackboard, and
 // another constructor of an object holding two qualified ids (game/UnkGameBlackboard.h), as the pairs
-// of CReserveTankInfo_QidPairCtor_b55.cpp, with a flag after them (+0x30, cleared). Names and layouts
-// are placeholders.
+// of CReserveTankInfo_QidPairCtor_b55.cpp, with a flag after them (+0x30, cleared).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/global/CStrId.h"

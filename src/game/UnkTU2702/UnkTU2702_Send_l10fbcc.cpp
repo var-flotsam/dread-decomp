@@ -1,5 +1,6 @@
 // Unit 2702: an AI component sends its owner's track the hash its target holds, unless the track is an attack
-// track; returns whether the track accepted it. Names and layouts are placeholders.
+// track; returns whether the track accepted it.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../game_s2/UnkSpitSend.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "game/UnkAnimationComponent.h"

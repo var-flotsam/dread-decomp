@@ -1,6 +1,7 @@
 // Unit 99 (base::snd::CSoundSystemATK, the sound system's): shuts the sound system down. It ends the async
 // thread, runs what is still queued, finalizes the archive player and the engine's heaps, and empties the
-// sound lists. Names and layouts are placeholders.
+// sound lists.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/BlockFreeList.h"
 #include "base/UnkAtkHeap.h"
 #include "base/UnkDefaultAllocator.h"

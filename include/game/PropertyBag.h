@@ -9,6 +9,7 @@
 // The type's name and its members' names are inferred from what the code does: mercury-engine-data-structures
 // reads the same parameters (a component function's "params", by name) and gives the type no name. 0x88 bytes;
 // destroyed by fn_710050e8e4.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 
 #include "base/UnkHashStream.h"
 #include "base/global/CRntFile.h"

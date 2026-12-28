@@ -1,6 +1,7 @@
 // CCameraCtrl unit: the camera controller's base activation on a scene camera: saves the camera's state,
 // then, with +0x98 set, runs slot 0x48 and saves it again, or else, after slot 0x88 if the flag argument is set,
-// writes its view to the camera during a screen fade; clears +0x98. Names and layouts are placeholders.
+// writes its view to the camera during a screen fade; clears +0x98.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "game/CCameraComponent.h"
 #include "game/CCameraCtrl.h"

@@ -1,5 +1,6 @@
 // Unit 2596: the rewards screen's play time text: refreshes the "REWARDS" entry and gives the timer's value as
-// "HH:MM:SS" wide text. Names and layouts are placeholders.
+// "HH:MM:SS" wide text.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntString.h"
 #include "base/global/CRntVector.h"
 #include "base/global/timeline/CEvent.h"

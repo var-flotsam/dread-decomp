@@ -1,6 +1,7 @@
 // CTakumakuDashAttack's unit (tools/tu_map.py): counts the delay at +0x60 down and, once it is spent, plays
 // the attack's action when the flag at +0x64 is set, the target is dead or it is out of the range its life
-// component gives. Names and layouts are placeholders.
+// component gives.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 
 #include "game/CLifeComponent.h"

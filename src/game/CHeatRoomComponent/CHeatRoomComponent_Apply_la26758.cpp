@@ -1,7 +1,8 @@
 // CHeatRoomComponent's unit (tools/tu_map.py unit 1538): after the base step (fn_7100a45cac), takes the
 // current heat parameters from the alternative set when the game manager's flag at +0x2441 is up (else
 // the normal set), keeping the first value when that set was already applied, hands the sound system the
-// room's sound path and refreshes the room (fn_7100a26828). Names and layouts are placeholders.
+// room's sound path and refreshes the room (fn_7100a26828).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/snd/CSoundSystem.h"
 #include "game/CCharClassBaseDamageTriggerComponent.h"
 #include "game/CHeatRoomComponent.h"

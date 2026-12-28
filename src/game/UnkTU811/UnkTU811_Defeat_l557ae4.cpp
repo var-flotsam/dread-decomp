@@ -1,6 +1,7 @@
 // UnkTU811 (CEmmyAIComponent's unit): ends the E.M.M.I.'s fight: clears its state and its alerts, counts one more
 // defeated E.M.M.I. in the game's blackboard, puts out its effects, grants its item, finds it and the player a spot
-// side by side and tells the listeners that it stopped. Names and layouts are placeholders.
+// side by side and tells the listeners that it stopped.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/CountedRef.h"
 #include "base/DeferredSet.h"
 #include "base/global/CFilePathStrId.h"
@@ -231,7 +232,7 @@ void fn_7100557ae4(UnkEmmyAI_l557ae4* self) {
         return;
 
     base::global::CFilePathStrId explosion("actors/weapons/specialrocket/fx/specialrocket_explosion.bcptl", true);
-    fn_71011aa898(ModelManager_l557ae4(), reinterpret_cast<u64*>(&explosion));
+    fn_71011aa898(ModelManager_l557ae4(), &explosion);
     if (self->central && self->central->unit)
         fn_7100773c88(self->central->unit, reinterpret_cast<UnkEmmy_l773c88*>(self->owner));
     self->vf_0x830();

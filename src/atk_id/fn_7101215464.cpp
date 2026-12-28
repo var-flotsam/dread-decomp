@@ -1,5 +1,6 @@
 // nn::atk::detail::BiquadFilterLpf vtable slot 0x10: picks one of 112 precomputed
 // coefficient sets from a 0..1 value.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 
 struct UnkBiquadCoef {

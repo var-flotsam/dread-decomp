@@ -4,7 +4,8 @@
 // keyed by ids (UnkKeyedStrIds' layout with the floats as its keys) keyed by ids. Here: the
 // blackboard's destructor, its section removal and the "set unless already present" step, the
 // handle assignment from an id, and the maps' Reserve, erase, push-back, copy constructor,
-// set-by-key move and iterator-value move. Names and layouts are placeholders.
+// set-by-key move and iterator-value move.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/UnkCloneHelpers.h"

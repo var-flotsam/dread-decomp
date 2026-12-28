@@ -1,6 +1,7 @@
 // CMinimapManager unit (tools/tu_map.py): the first 0x118-byte entry of a list (data +0x6c0, count +0x6d0 in a
 // block at +0xd63d30) whose point at +0x24 lies within a Manhattan distance of 200 of the block's rectangle
-// centre. Names are placeholders.
+// centre.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 #include "types.h"
 

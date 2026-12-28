@@ -1,6 +1,7 @@
 // tools/tu_map.py unit 168 (no class hint): a constructor over the base built by fn_710019e76c
 // (fn_7100151684): sets the vtable unk_7101a1d740, an id of -1, two identity 4x4 matrices (+0x2c, +0x6c; zeroed,
-// then the diagonal set from the last element), and clears the rest. Names and layouts are placeholders.
+// then the diagonal set from the last element), and clears the rest.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "game/UnkTU226.h"

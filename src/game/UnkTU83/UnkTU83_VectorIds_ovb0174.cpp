@@ -2,8 +2,8 @@
 // set and id helpers: inserts, grows and copies of base::global::CRntVector instantiations (ids, reflected
 // values, strings, words), the erase of parallel id arrays, the move and copy assignment of id
 // pairs, the attribute arrays' copy assignment and shrink, and the registry
-// (UnkVersionRegistry, src/engine/UnkEngineStart.cpp) constructor and set-up. Names and layouts are
-// placeholders.
+// (UnkVersionRegistry, src/engine/UnkEngineStart.cpp) constructor and set-up.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/BlockFreeList.h"

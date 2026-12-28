@@ -1,6 +1,7 @@
 // Moves a callback (at 0x2a8) to the pop-up composition of the current main menu (its set at
 // 0x260), when there is a main menu and its pop-up (at 0x540) is a GUI::CPopUpComposition.
 // Three identical copies.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/reflection/CClass.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"

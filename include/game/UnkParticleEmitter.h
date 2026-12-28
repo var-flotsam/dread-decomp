@@ -4,6 +4,7 @@
 // the size flags and corners, the live particle count and their indices, and the emitter's matrix. Each
 // builder writes one quad per live particle into the shared vertex buffer (g_unk_716e34c3d0,
 // game/UnkTU210.h). Names and layouts are placeholders; members no builder reads yet are padding.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/CVector.h"
 #include "base/math/Matrix44.h"
 #include "types.h"

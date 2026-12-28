@@ -1,6 +1,7 @@
 // CAbilityMultiLockon's unit (431): one step of aiming at a target. A target not aimed at yet gets a pair (its
 // handle, the collider the aim line meets and a mark placed on it); one aimed at long enough gets another pair
 // for a collider still free. The marks turn to "full" when nothing more can be aimed at. Placeholder names.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 
 #include <new>

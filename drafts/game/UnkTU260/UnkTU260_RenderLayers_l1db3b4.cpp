@@ -1,5 +1,6 @@
 // Unit 260 (render passes): draws the owner's object lists into the current ring slot, then into its three
-// colour targets with the stencil set up, and composes them. Names and layouts are placeholders.
+// colour targets with the stencil set up, and composes them.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <string.h>
 
 #include "base/global/CStrId.h"

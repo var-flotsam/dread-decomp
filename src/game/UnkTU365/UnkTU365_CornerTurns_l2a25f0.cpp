@@ -1,5 +1,6 @@
 // UnkTU365 (navmesh::CNavMeshGenerator): whether two outlines' edges meet without a reflex turn: each
-// outline's previous edge must not point behind the other's next edge. Names and layouts are placeholders.
+// outline's previous edge must not point behind the other's next edge.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 
 #include "base/UnkNoArg.h"

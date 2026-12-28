@@ -2,7 +2,8 @@
 // and two words): the entries' copy, destruction through vtable slot 1, and the vector's copy, assignment,
 // PushBack and Insert; three more copies of the owning-pointer vector erase by index
 // (src/game/querysystem/UnkOwnedPtrVectorErase_b41.cpp); and a constructor (fn_7100416db8's derived class
-// with two empty arrays and the post-construction virtual call). Names and layouts are placeholders.
+// with two empty arrays and the post-construction virtual call).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/global/CRntVector.h"

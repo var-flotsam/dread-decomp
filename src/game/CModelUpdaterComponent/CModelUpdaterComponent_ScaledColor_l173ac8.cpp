@@ -1,6 +1,6 @@
 // CModelUpdaterComponent: scales a message's colour by its intensity (alpha untouched), clamps it
-// non-negative and forwards it, either per named slot or to the whole holder. Names and layouts
-// are placeholders.
+// non-negative and forwards it, either per named slot or to the whole holder.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkSlots.h"
 #include "game/UnkTU127.h"
 #include "types.h"

@@ -1,7 +1,7 @@
 // Unit 1102 (CXParasiteAIComponent hint): the component's initialisation. After the behaviour-tree step it
 // keeps its character class (+0x10) at +0x146c8 when it is a CCharClassXParasiteAIComponent, clears the table
 // of bindings and fills it with one per colour: touch and absorb ids, an effect path and two colours.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/color/CColor4F.h"

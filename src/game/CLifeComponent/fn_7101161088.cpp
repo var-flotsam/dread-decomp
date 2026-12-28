@@ -1,6 +1,6 @@
 // In CLifeComponent's unit (unit 2715 of tools/tu_map.py, the name from reflection): whether the
-// component is alive, that is, it is flagged so (+0x64) or its life (+0x68) is above zero. Names
-// and layouts are placeholders.
+// component is alive, that is, it is flagged so (+0x64) or its life (+0x68) is above zero.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 
 struct UnkLifeComponent {

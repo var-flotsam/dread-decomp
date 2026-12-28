@@ -1,6 +1,7 @@
 // CSpawnGroupComponent unit (tools/tu_map.py unit 2703): fn_7101119fec hands each resolved spawn link's target a
 // link to the group's owner, registers the group with the game manager once a target's id is known, then builds
-// the group's collider from the named (or the owner's) scene shape. Names and layouts are placeholders.
+// the group's collider from the named (or the owner's) scene shape.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/ErasedValueVector.h"
 #include "base/CountedRef.h"
 #include "base/global/CRntVector.h"

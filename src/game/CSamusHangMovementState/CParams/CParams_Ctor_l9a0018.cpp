@@ -1,5 +1,6 @@
 // CSamusHangMovementState::CParams constructor: builds the samus params base, sets the two vtables
-// and clears the state. Names and layouts are placeholders.
+// and clears the state.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CSamusHangMovementState/CParams.h"
 #include "game/CSamusMovementState/CParams.h"
 #include "types.h"

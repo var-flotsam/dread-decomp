@@ -1,6 +1,6 @@
 // Unit 1428 (CMorphBallMovement's neighbourhood): queries the collision tracker with the owner's shape,
 // shrunk to 97% for the query, at the owner's transform moved to the given point, and returns the closest hit.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkDestructors.h"
 #include "base/math/Matrix44.h"
 #include "game/UnkGameManager.h"

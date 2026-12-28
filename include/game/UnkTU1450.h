@@ -2,7 +2,7 @@
 
 // UnkTU1450: functions of this translation unit that other files call (tools/tu_map.py unit 1450,
 // 0x710097f134-0x710097ff8c). One declaration per function: include this instead of declaring one.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/reflection/UnkReflValue.h"
 #include "types.h"
 

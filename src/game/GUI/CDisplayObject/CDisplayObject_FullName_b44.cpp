@@ -1,7 +1,7 @@
 // GUI::CDisplayObject unit (tools/tu_map.py, the name from reflection): the object's full name, its own
 // id's text prefixed by each ancestor's (parent at +0x120, id at +0x130) and a dot. The ids' pooled data
-// holds the text at +0x10 and a count of reads at +0x44, as in src/game/CGameManager.cpp. Names and
-// layouts are placeholders.
+// holds the text at +0x10 and a count of reads at +0x44, as in src/game/CGameManager.cpp.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntString.h"
 #include "game/UnkTU57.h"
 #include "types.h"

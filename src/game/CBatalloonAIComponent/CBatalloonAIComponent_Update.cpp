@@ -1,7 +1,8 @@
 // CBatalloonAIComponent: its per-frame update, skipped while the game manager says so
 // (fn_7100deabe4). The base update (fn_71005a2558), fn_71003ddeec, a countdown at +0x146dc that
 // clears the flag at +0x146d9 when it runs out, then fn_71003de48c and fn_71003de5f4 with the
-// frame time. Names and layouts are placeholders.
+// frame time.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkGameManager.h"
 #include "game/UnkBatalloonAIComponent.h"
 #include "types.h"

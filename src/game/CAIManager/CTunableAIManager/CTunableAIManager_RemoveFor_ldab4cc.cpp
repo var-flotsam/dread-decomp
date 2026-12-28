@@ -1,5 +1,6 @@
 // CAIManager::CTunableAIManager: removes the entries of the list at +0x2528 whose reference has no
-// target or targets the object given. Names and layouts are placeholders.
+// target or targets the object given.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkVtableList.h"
 #include "game/UnkRenderManager.h"
 #include "game_s2/UnkRefPtr.h"

@@ -1,5 +1,6 @@
 // CBossRushSurvivalConfiguration's unit (unit 2544): with a stage running, whether an object is any other than
-// the one the stage names (by its second id when the first is empty). Names and layouts are placeholders.
+// the one the stage names (by its second id when the first is empty).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "types.h"
 

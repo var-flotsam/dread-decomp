@@ -1,6 +1,7 @@
 // CCharClassSetRelativeCameraAnimationBaseEvent's unit (tools/tu_map.py): the event record's copy assignment:
 // a u32, a file path id (+0x10), 12 bytes, a string id, a byte, two string ids, 21 plain bytes, a string id
-// and a u32. Names and layouts are placeholders.
+// and a u32.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CStrId.h"
 #include "types.h"

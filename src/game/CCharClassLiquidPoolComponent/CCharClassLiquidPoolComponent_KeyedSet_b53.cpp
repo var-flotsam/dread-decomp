@@ -1,6 +1,6 @@
 // CCharClassLiquidPoolComponent unit (tools/tu_map.py): a keyed array's set (refl_KeyedSet, as
-// fn_7100251a10) with 8-byte keys and 16-byte values of four words copied one by one. Names are
-// placeholders.
+// fn_7100251a10) with 8-byte keys and 16-byte values of four words copied one by one.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkCloneCalls.h"
 #include "types.h"
 

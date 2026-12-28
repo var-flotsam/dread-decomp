@@ -1,5 +1,6 @@
 // CTeleporterUsableComponent unit (tools/tu_map.py unit 1600): shows or hides the teleporter's dialog: player
 // input off, listener hooked to the player's target, the actor's action, then the travel. Placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../game_s2/UnkSpitSend.h"
 #include "base/UnkCloneHelpers.h"
 #include "base/UnkNamedRegistry.h"

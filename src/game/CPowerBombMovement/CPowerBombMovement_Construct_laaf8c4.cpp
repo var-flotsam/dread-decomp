@@ -1,5 +1,6 @@
 // CPowerBombMovement's unit: the constructor over the bomb movement base: the vtable, an empty array, cleared
-// flags, times and ring points, then its own vf_0x18. Names and layouts are placeholders.
+// flags, times and ring points, then its own vf_0x18.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "types.h"
 

@@ -4,6 +4,7 @@
 // copied inline with its settings) and copies the pointer array. Also the PushBack of a plain
 // array of the same records, and constructors (and copy constructors) of key/record pairs
 // and an iterator's sync, and lookups that insert a default record.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/UnkCollectionIter.h"

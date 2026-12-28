@@ -1,7 +1,8 @@
 // CGameManager::CTunableGameManager's unit (tools/tu_map.py unit 2553): whether the tracked actor in use can
 // take the player's place: unless the player's collider overlaps something, it probes for ground below the
 // player's position (plus the movement offset) and asks the tracked actor's movement whether it fits there,
-// trying once more with the other offset when asked. Names and layouts are placeholders.
+// trying once more with the other offset when asked.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "base/math/CVector.h"
 #include "game/CCharacterMovement.h"

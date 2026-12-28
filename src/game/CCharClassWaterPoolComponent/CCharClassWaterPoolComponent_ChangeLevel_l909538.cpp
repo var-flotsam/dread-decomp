@@ -1,6 +1,6 @@
 // CCharClassWaterPoolComponent (unit 1396): moves the pool `delta` levels up or down, plays the matching
 // "move" action on every entry's object and nav mesh item, and stores the level in the scenario's blackboard.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/CountedRef.h"
 #include "base/ErasedValueVector.h"
 #include "base/global/CRntSmallDictionary.h"

@@ -3,6 +3,7 @@
 // The movie library's decoder (movie::Decoder), whose members are all out of line in the library; the
 // movie stream units hold one at +0x50. Only what the hand-written sources call is declared (the port
 // declares the same names in port/runtime/include/movie.h).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 
 #include "game/MediaData.h"
 #include "game/media/MovieBuffer.h"

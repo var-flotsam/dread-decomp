@@ -1,6 +1,7 @@
 // CCharClassSteamJetComponent's unit (tools/tu_map.py): from a time of at least 1.0, enables the
 // component (fn_710024fa0c) and, with a target at +0xc58, starts the timer block at +0xc80 with
-// that time. Names and layout are placeholders.
+// that time.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CActorComponent.h"
 #include "types.h"
 

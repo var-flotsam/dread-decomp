@@ -2,7 +2,7 @@
 
 // The minimap manager as its icon-drawing steps see it (fn_7100ea03d0, fn_7100e95f60 and fn_7100e95904, which
 // fn_7100e9336c calls): the view, the icons kept by id, the kinds of icon held back and the second pass's items.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/UnkTimedCurve.h"

@@ -1,7 +1,7 @@
 // The CFXPool::CDefinition unit: takes the first free object of a pool of up to 32 (a bit per object
 // in the mask at +0x38), resets it (vf_0x118) and marks it used; null when all are in use. The
 // objects are in a growable array at +0x10 read through its out-of-line accessor fn_7100852548.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "game/CPlasmaBeamGun.h"
 

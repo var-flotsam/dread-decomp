@@ -1,6 +1,7 @@
 // GUI::CCustomMarkersDialog's unit (tools/tu_map.py unit 1660): the dialog's set-up after the base composition's.
 // It keeps weak handles to its list, the list's back button and one button per marker colour (each tinted with
-// its minimap colour), its fade screen, marker count, accept and remove widgets. Names and layouts are placeholders.
+// its minimap colour), its fade screen, marker count, accept and remove widgets.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/global/CRntVector.h"

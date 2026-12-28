@@ -1,6 +1,7 @@
 // Unit 110 (2D geometry): a moving point against a segment it may cross from the front. On a hit it
 // fills the contact: the crossing point, the travel direction, the segment's normal and the
-// fraction of the path. Names and layouts are placeholders.
+// fraction of the path.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/CVectorOps.h"
 #include "base/math/UnkSegment2D.h"
 #include "game/UnkContact2D.h"

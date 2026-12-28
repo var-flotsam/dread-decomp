@@ -1,6 +1,7 @@
 // Unit 110 (2D geometry): a moving box against a still one, as its centre swept against the still box
 // grown by its half size; the contact point is moved back onto the moving box's face and kept inside
-// the still box. Names and layouts are placeholders.
+// the still box.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/CVectorOps.h"
 #include "game/UnkBox2D.h"
 #include "game/UnkContact2D.h"

@@ -1,6 +1,6 @@
 // CSpawnPointComponent unit: when the component is automanaged, reads its "Enabled" flag from the current
-// scenario's blackboard section and enables or disables the component by it. Names and layouts are
-// placeholders.
+// scenario's blackboard section and enables or disables the component by it.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "game/CBlackboard.h"
 #include "game/CScenario.h"

@@ -1,5 +1,6 @@
 // A copy of the sonar's resource loader (src/game/CAbilitySonar.cpp, base/UnkResKey.h) in the CDemolitionBlockSonarTargetComponent
 // unit: it loads a model and keeps its holders at other offsets.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkResKey.h"
 #include "types.h"
 

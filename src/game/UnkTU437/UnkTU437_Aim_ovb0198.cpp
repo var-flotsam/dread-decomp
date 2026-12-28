@@ -1,5 +1,5 @@
 // Unit 437 (no reliable name; hint 'CAimComponent'): twelve aim helpers, each with its own comment below.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/Matrix44.h"
 #include "base/global/CStrId.h"
 #include "base/math/CVector.h"

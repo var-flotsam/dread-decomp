@@ -1,6 +1,6 @@
 // GUI::CMapMenuController's unit (1689): whether the selected entry (+0x4b0) of the map the controller's id (+0x4a8)
-// names has a name of its own, which is not the empty id or one of three reserved ones. Names and layouts are
-// placeholders.
+// names has a name of its own, which is not the empty id or one of three reserved ones.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTU2564.h"

@@ -1,6 +1,7 @@
 // Unit 94 of tools/tu_map.py: resets a slot holder (the id, a cleared word, the flag at +0x5468)
 // and stores a copy of the reflected value `value` in the entry fn_71000f0f38 finds or makes for
-// its type. Names and layouts are placeholders.
+// its type.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/reflection/UnkReflCast.h"
 #include "base/reflection/UnkReflObjectRead.h"
 #include "base/reflection/UnkReflValue.h"

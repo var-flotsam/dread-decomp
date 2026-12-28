@@ -1,6 +1,6 @@
 // CMeleeComponent's unit: whether the direction from one point to another (in the XY plane) lies in the
-// sector a fixed side vector swept about Z bounds, mirrored when the facing points down. Names and layouts
-// are placeholders.
+// sector a fixed side vector swept about Z bounds, mirrored when the facing points down.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 
 #include "game/UnkVec3fOps.h"

@@ -1,5 +1,6 @@
 // Whether an id is known to a keyed table: queued for addition, or already in the table.
 // It first initialises the mask of all timeline layers, which it doesn't use.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/timeline/TLayers.h"
 #include "game/UnkTimelineComponent.h"
 #include "types.h"

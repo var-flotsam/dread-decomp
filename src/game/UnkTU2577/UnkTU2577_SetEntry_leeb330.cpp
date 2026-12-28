@@ -1,5 +1,6 @@
 // CSubAreaManager::CTunableSubAreaManager unit (tools/tu_map.py unit 2577): finds (or appends) the
-// record keyed by two string ids and stores two floats in it. Names and layouts are placeholders.
+// record keyed by two string ids and stores two floats in it.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "types.h"

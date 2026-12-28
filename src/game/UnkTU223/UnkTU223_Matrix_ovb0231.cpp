@@ -1,6 +1,7 @@
 // Unit 223 (tools/tu_map.py): a lazily copied matrix, as src/game_s1/fn_7100196674.cpp: on first use the
 // matrix at +0x20 is copied to +0x108 and its y axis scaled by the aspect ratio of `size`
-// (fn_710015bf40). Names and layouts are placeholders.
+// (fn_710015bf40).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/Matrix44.h"
 #include "game/UnkTU178.h"
 #include "types.h"

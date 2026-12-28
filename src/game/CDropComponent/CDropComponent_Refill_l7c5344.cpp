@@ -1,6 +1,6 @@
 // CDropComponent unit (tools/tu_map.py unit 1223): for each supply the player lacks (life, missiles, and power
-// bombs once owned), copies the two matching drop values into the two matching drop slots. Names and layouts
-// are placeholders.
+// bombs once owned), copies the two matching drop values into the two matching drop slots.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "game/CInventoryComponent.h"
 #include "game/UnkGameBlackboard.h"

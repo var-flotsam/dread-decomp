@@ -1,6 +1,7 @@
 // Unit 1444 of tools/tu_map.py: rebuilds the state's list of links. The old ones are dropped; then, when the
 // stored object is complete, the movement's hits along it are collected and each gets an object of its own (named
-// after the hit's index), kept by a weak handle with the hit's last word. Names and layouts are placeholders.
+// after the hit's index), kept by a weak handle with the hit's last word.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "../../game_aca57c/UnkBufferString.h"

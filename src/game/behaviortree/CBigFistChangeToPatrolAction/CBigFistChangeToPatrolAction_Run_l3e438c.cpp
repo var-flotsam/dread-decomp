@@ -1,5 +1,6 @@
 // CBigFistChangeToPatrolAction unit: the action's run. Stops the attack layers and, on the combat track, asks
-// the AI to patrol and waits for its message. Names and layouts are placeholders.
+// the AI to patrol and waits for its message.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "base/math/Matrix44.h"
 #include "game/CAbilityGhostAura.h"

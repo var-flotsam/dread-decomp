@@ -1,6 +1,7 @@
 // GUI::CGlobalMapComposition's unit (tools/tu_map.py unit 1680): nudges parts of the global map. The first call
 // keeps where five area labels are; every call places them a little off that, moves Artaria's glow and highlight
-// back to their origin and shifts two lines down. Names and layouts are placeholders.
+// back to their origin and shifts two lines down.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkAtExit.h"
 #include "base/global/CStrId.h"
 #include "base/math/CVector.h"

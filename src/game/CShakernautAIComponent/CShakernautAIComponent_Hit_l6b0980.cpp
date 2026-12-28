@@ -1,6 +1,7 @@
 // CShakernautAIComponent's unit: counts a hit box's time down by `dt`; while it lasts, tests the box against
 // the owner's target's movement body and, unless the target is boosting (speed booster or shinespark in
-// state 6), sends the target's life component a damage request with the hit. Names and layouts are placeholders.
+// state 6), sends the target's life component a damage request with the hit.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/CVector.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"

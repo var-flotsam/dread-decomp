@@ -1,6 +1,7 @@
 // Unit 2666 Lua bindings: each reads its arguments from the script stack (fn_71010c0270) and forwards them to
 // the game manager, the render manager, the sound manager or a script manager; most find an object by the
-// hash of a name argument (fn_7100deba8c) or build a string key or id from it. Names and layouts are placeholders.
+// hash of a name argument (fn_7100deba8c) or build a string key or id from it.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 #include <string.h>
 

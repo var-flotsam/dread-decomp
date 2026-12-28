@@ -1,6 +1,7 @@
 // Pre-filters an incoming damage event: clears a pending state, then checks the damage-source
 // and screw-attack tracks of the owner's character class (zeroing or blocking the damage), and
 // reports whether the owner's shield currently absorbs it (2) or not (0).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "game/CCharClassAIComponent.h"

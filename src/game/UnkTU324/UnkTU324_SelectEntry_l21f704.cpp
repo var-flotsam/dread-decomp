@@ -1,5 +1,6 @@
 // Unit 324 (media instance): makes the entry of list `kind` whose name starts with a 3-character
-// prefix the current one, or the list's first entry. Names and layouts are placeholders.
+// prefix the current one, or the list's first entry.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <algorithm>
 
 #include "../../game_s7/UnkIter.h"

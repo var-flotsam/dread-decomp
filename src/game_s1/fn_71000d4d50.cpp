@@ -4,6 +4,7 @@
 // 0x28-byte elements compared by fn_710024693c with 64-bit keys (fn_7100247830, fn_7100247f10),
 // 64-bit keys with 8-byte elements (fn_71000d87c8, fn_71000d8dfc, fn_71000da1b0, fn_71000da828),
 // and 0x30-byte elements compared by fn_710007f120 (fn_71000df9dc, fn_71000dfd00).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkCollectionIter.h"
 #include "base/UnkCompared_0x18.h"
 #include "base/UnkCompared_0x30.h"

@@ -1,6 +1,7 @@
 // UnkTU2661 (CCutscene::CTunableCutscene unit): finishes the cutscene step unless it is not forced and
 // cannot end yet: plays the closing effect (white in one mode when the team instance has nothing set),
-// sets the state to 6, resets the timer and fades out its sound. Names and layouts are placeholders.
+// sets the state to 6, resets the timer and fades out its sound.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "base/snd/SoundHandle.h"
 #include "base/snd/SoundSlot.h"

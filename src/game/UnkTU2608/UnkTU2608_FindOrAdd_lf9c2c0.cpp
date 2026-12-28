@@ -1,6 +1,6 @@
 // Unit 2608 of tools/tu_map.py: the environment data kept under a string id in a dictionary, added when
 // there is none: a new one is built, moved into the dictionary and named after the id.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/global/CRntDictionary.h"

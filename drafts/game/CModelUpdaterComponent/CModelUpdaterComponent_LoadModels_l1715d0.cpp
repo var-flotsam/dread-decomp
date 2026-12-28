@@ -1,6 +1,7 @@
 // CModelUpdaterComponent's unit (tools/tu_map.py unit 2719): when the owner's component is a
 // CCharClassComponent, loads the model of each of its entries of one kind, with the two strings the
-// entry's value bag holds (fn_7101171a08). Names and layouts are placeholders.
+// entry's value bag holds (fn_7101171a08).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <algorithm>
 
 #include "../../../src/game_aca57c/UnkBufferString.h"

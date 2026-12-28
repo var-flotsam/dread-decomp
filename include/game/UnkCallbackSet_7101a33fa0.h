@@ -7,7 +7,8 @@
 // CThermalDeviceComponent units (src/game/CCharClassWaterPoolComponent/fn_710090dbb4.cpp). The address
 // is in the names because the set of vtable 0x7101a20950 (game/UnkCallbackSet_7101a20950.h) has the
 // same layout, and its element and array are UnkCallbackSetElem and UnkCallbackSetVector
-// (game/UnkCallbackSetVector.h). Names are placeholders.
+// (game/UnkCallbackSetVector.h).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 
 #include "base/CountedRef.h"
 #include "base/ErasedValueVector.h"

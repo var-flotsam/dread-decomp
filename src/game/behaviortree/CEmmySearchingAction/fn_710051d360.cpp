@@ -4,6 +4,7 @@
 //
 // The fields are addressed by offset: the original's stores are scheduled by the constant pool of
 // the whole function, which struct member stores don't reproduce.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CAbilityGhostAura.h"
 #include "game/behaviortree/CEmmySearchingAction.h"
 #include "game/behaviortree/CEmmyStateAction.h"

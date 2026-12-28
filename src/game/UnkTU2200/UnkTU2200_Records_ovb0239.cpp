@@ -1,7 +1,8 @@
 // Unit 2200's (no reliable name; hint CCutSceneDef) copy, move and destroy helpers: the 0x40-byte take
 // record (a string id, a number, a path id, three string ids, a 64-bit number and a number), the 0xa0-byte
 // record that holds two arrays and a map of ids, a vector of path ids, and the reflected copies of take
-// records read from a direct or an indirect source. Names and layouts are placeholders.
+// records read from a direct or an indirect source.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntSmallDictionary.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CFilePathStrId.h"

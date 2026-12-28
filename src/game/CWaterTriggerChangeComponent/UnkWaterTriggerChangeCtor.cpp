@@ -3,8 +3,8 @@
 // (fn_7100a68c38), three containers at +0xa8, +0xe8 and +0x128 (base vtable, empty array with step
 // 10 and flags 0xf, allocator, final vtable), a set flag at +0x1a0 and cleared words after it, then
 // the post-construction virtual call (slot 3). The containers' fields are written out flat (as
-// sub-objects, Clang addresses a byte store from the container's base). Names and layouts are
-// placeholders.
+// sub-objects, Clang addresses a byte store from the container's base).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "game/CCentralUnitAIComponent.h"
 #include "game/CComponent.h"

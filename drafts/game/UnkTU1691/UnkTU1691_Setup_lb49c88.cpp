@@ -1,6 +1,7 @@
 // Unit 1691: the boss rush screen's set-up. Looks the "bossrushmain" composition up through the GUI registry
 // (false when there is none), adds it, hidden, to the main menu, finds its widgets by name and registers the
-// screen's three input handlers. Names and layouts are placeholders.
+// screen's three input handlers.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <functional>
 
 #include "base/global/CRntString.h"

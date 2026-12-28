@@ -1,6 +1,7 @@
 // A step in the CSpawnGroupComponent unit (unit 2703 of tools/tu_map.py): counts the word at +0x1a4
 // down; once it has run out, while the flag at +0x1a0 is set and the value at +0x180 is positive, it
-// and the word at +0x17c are reset to zero. Names and layouts are placeholders.
+// and the word at +0x17c are reset to zero.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 
 struct UnkSpawnGroup_710111f5e0 {

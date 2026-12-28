@@ -1,6 +1,7 @@
 // Unit 211 (the effect resource set of UnkUnit211_Ctor_A1_b70.cpp): makes the material a definition asks for:
 // takes the shared material its name's prefix picks, loads the definition's textures into it, then copies its
-// colours and render state. Names and layouts are placeholders.
+// colours and render state.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/UnkResKey.h"

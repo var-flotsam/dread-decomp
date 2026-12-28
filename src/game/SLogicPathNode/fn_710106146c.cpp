@@ -1,6 +1,7 @@
 // SLogicPathNode unit: inserts a copy of a point at an index of an array of 0x20-byte polymorphic
 // points, moving the later ones up one place (growing the array first when it is full):
-// CRntVector::Insert written out. Names and layouts are placeholders.
+// CRntVector::Insert written out.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "game/SLogicPathNode.h"
 #include "game/UnkPathPointEntry.h"

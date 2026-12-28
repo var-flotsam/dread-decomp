@@ -1,7 +1,8 @@
 // Unit 280 (tools/tu_map.py, 0x71001fb9ac-0x71001fe698): the scene manager (src/engine/scene/CSceneManager.cpp) and
 // its entry arrays: show the item with id 3 (fn_71001fbde0), destroy everything (fn_71001fc440), the first
 // element of an item set handed on (fn_71001fd07c, fn_71001fd1b4), and the entry array's copy assignment and
-// PushBack (fn_71001fdacc, fn_71001fe390). Names and layouts are placeholders.
+// PushBack (fn_71001fdacc, fn_71001fe390).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "UnkClone.h"
 #include "base/global/CRntVector.h"
 #include "base/reflection.h"

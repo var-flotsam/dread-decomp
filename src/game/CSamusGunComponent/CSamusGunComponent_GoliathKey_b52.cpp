@@ -2,8 +2,8 @@
 // the actor's (+0x30) timeline key g_unk_710164ad60 when the player's actor (through the global
 // instance, 0x108 bytes created on first use, as in
 // src/game/CCharClassChozoCommanderEvents/CCharClassChozoCommanderCutsceneEvents.cpp) has a
-// CGoliathXAIComponent at +0x240, else g_unk_710164ad68 (fn_7100d7c828). Names and layouts are
-// placeholders.
+// CGoliathXAIComponent at +0x240, else g_unk_710164ad68 (fn_7100d7c828).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"

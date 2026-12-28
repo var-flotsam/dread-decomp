@@ -1,5 +1,6 @@
 // Unit 2621 (the save system): builds an entry for every file the save device lists and appends those
-// that load to the command's list. Names and layouts are placeholders.
+// that load to the command's list.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/UnkVtableList.h"

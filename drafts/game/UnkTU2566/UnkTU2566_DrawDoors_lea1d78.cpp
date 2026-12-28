@@ -1,6 +1,7 @@
 // Unit 2566 (minimap manager): draws the scenario's doors: each door's two sides with their icons, boxes and
 // colour (by the room's temperature, the door's lock and the E.M.M.I. zones), their outlines, and the opening
-// and highlight animations. Names and layouts are placeholders.
+// and highlight animations.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkCloneHelpers.h"
 #include "base/UnkCollectionIter.h"
 #include "base/global/CRntVector.h"

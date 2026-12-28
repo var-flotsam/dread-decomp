@@ -1,7 +1,7 @@
 // Unit 356 (navigation mesh query state): starts a self-> It empties the state, takes the settings over, finds
 // the cells of the two points and measures the way between them, then sets the status: ready, already at the goal
 // (3), out of reach (4), no mesh (5) or nothing to start from (6), and tells the actor's component.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 
 #include "base/math/CVectorOps.h"

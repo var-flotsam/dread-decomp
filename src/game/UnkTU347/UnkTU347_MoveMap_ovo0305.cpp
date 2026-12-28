@@ -1,6 +1,6 @@
 // Unit 347: move-assignment of a named map of bound objects: takes the other's name and settings,
 // rebinds each object to this map (re-inserting it by its key), then empties the other map.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntDictionary.h"
 #include "base/global/CStrId.h"
 #include "game/UnkBoundMap_b260.h"

@@ -2,7 +2,8 @@
 // placed entries (0xe0 bytes each: a transform, a sphere (game/UnkSphere.h) and a box), with a slot
 // table that points at them; fn_71001eaf3c (src/game_s1/fn_71001eaf3c.cpp) places one entry.
 // Holds fn_71001eaa28 (constructor), fn_71001eadd8 (reset) and fn_71001eb7f0 (a box around a list
-// of nodes' points). Names and layouts are placeholders.
+// of nodes' points).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/math/Matrix44.h"
@@ -14,6 +15,7 @@
 #include "game/UnkTU270.h"
 #include "game/UnkTU307.h"
 #include "game/UnkTU308.h"
+#include "base/UnkNoArg.h"
 #include "types.h"
 
 // The vtable of the box class the pool uses (GOT 0x7101cc7410).
@@ -148,7 +150,7 @@ struct UnkBoundsNode {
 
 // Sets `box` to the bounds of every point of every node in `list` (left as it is when the list is
 // empty). The first parameter is unused.
-void fn_71001eb7f0(void*, UnkBoundsList* list, UnkPoolBox* box) {
+void fn_71001eb7f0(UnkNoArg, UnkBoundsList* list, UnkPoolBox* box) {
     u32 count = list->count;
     u64 i = 0;
     bool extend = false;

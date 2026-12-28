@@ -1,6 +1,7 @@
 // A method of the unit of base::file::nx::CDeviceNX: counts a use on the object `*handle` names
 // and looks up its path (a base::global::CRntString built from the C string at +0x10) in the
 // table at +0x10 (fn_710002e168). Also fn_710002f0dc.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/file/nx/CDeviceNX.h"
 #include "base/global/CRntString.h"
 #include "types.h"

@@ -2,7 +2,7 @@
 // moves to state 1, reads the shot's model answer, the owner's facing and its target's position, resets the
 // aim, plays the shooting layers on the owner's character class and sends it a zero, tells an autsniper AI
 // it shoots, then enters state 1 (fn_71003d3cf8) and records whether the owner's movement sits on a wall.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/Matrix44.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"

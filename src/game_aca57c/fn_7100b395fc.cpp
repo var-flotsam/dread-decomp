@@ -3,6 +3,7 @@
 // destroyed). One derived class (0x7101a9ca40) adds a string id at 0xf8, another (0x7101a9cb48)
 // a reference-counted pointer at 0xf0, and two classes derived from that (0x7101a9c938 and
 // 0x7101a9c888) a string id at 0xf8.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"
 #include "base/global/UnkTwoStepStrId.h"

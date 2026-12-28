@@ -1,6 +1,6 @@
 // CSamusStandMovementState::CParams' unit: whether the shape, swept back against its velocity, meets a wall
 // it is moving into, and whether the animation's root motion still pushes into it.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/CVector.h"
 #include "game/CAbilityShinespark.h"
 #include "game/CAnimationComponent.h"

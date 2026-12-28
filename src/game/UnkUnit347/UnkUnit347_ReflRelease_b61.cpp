@@ -1,7 +1,8 @@
 // Unit 347 (tools/tu_map.py, no name hint): a reflected function (fn_71002643b8) taking an object and
 // a bool. When the bool is set it calls the object's vf_0x48 and, if the game manager's check
 // fn_7100deabe4 holds, hands the object to the manager's +0x608 (fn_71011a2770) and to the manager
-// (fn_7100dea774). Answers the empty status {0, 0, 2, 1}. Names are placeholders.
+// (fn_7100dea774). Answers the empty status {0, 0, 2, 1}.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/reflection/UnkReflValue.h"
 #include "game/CScenario.h"
 #include "game/UnkGameManager.h"

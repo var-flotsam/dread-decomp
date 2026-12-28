@@ -1,7 +1,8 @@
 // CMinimapManager::CTunableMinimapManager's unit (tools/tu_map.py unit 2566): two handlers that,
 // when the owner's scenario id (+0x110, as fn_7100e90e6c in src/game/CMinimapManager.cpp reads it) is
 // set and is the game manager's current one (fn_7100de9bf8), pass the argument to the object at +0x118
-// (fn_7100e791a4) with kinds 6 and 4. Names and layouts are placeholders.
+// (fn_7100e791a4) with kinds 6 and 4.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTU2553.h"

@@ -1,7 +1,7 @@
 // CSamusGunComponent unit (unit 1315 of tools/tu_map.py): the gun's per-frame update. With the screw attack it
 // applies a pending beam change; a pending change or reset then either hands the owner's contacts to their
 // listeners in reverse or is applied; last it keeps the animation in step with two states and a timer.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "base/reflection/CClass.h"
 #include "base/reflection/UnkClassGetters.h"

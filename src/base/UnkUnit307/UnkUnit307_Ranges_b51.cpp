@@ -1,5 +1,6 @@
 // From unit 307 of tools/tu_map.py (0x7100215dac-0x710021685c): three (min, max) float ranges from
-// +8; shifts each valid range (min <= max) by its own offset. Names and layouts are placeholders.
+// +8; shifts each valid range (min <= max) by its own offset.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 
 struct UnkUnit307FloatRange {

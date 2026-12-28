@@ -5,6 +5,7 @@
 // whether the player is outside the door's range; fn_71008d1c50 drops the light handles that point at an
 // object; fn_71008d2690 plays the cue of the door's state; fn_71008d564c opens a door that is closing.
 // Names and layouts are placeholders (see src/game/CDoorLifeComponent.cpp for the unit's other functions).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 #include <new>
 

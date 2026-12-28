@@ -1,6 +1,7 @@
 // Unit 2666 Lua bindings (fourth batch): each reads its arguments from the script stack and looks an object up by
 // name (or reaches a manager singleton), then hands it string ids, or fills a property table the script gets
-// back. Names and layouts are placeholders.
+// back.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <string.h>
 #include "base/UnkDestructors.h"
 #include "base/global/CRntVector.h"
@@ -117,7 +118,7 @@ s32 SetItem(lua_State* L) {
         return 1;
     CStrId b(second, true);
     UnkStrIdHandle_b0164 handle(b);
-    fn_7101142a28(static_cast<UnkInventory*>(object), reinterpret_cast<const CGameBBPropID&>(handle), true, true, true, 1.0f,
+    fn_7101142a28(static_cast<UnkInventory*>(object), reinterpret_cast<const CGameBBPropID&>(handle), 1.0f, true, true, true,
                   0.0f);
     return 0;
 }

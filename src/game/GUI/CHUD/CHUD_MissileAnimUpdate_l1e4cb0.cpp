@@ -1,7 +1,8 @@
 // GUI::CHUD (unit 2751): one frame of the missile counter animation: advances its clock, counts the
 // shown ammo from its start to its end value on the missile counter and, at the end, fires
 // "OnMissileFill" with its sound; on its first frame "OnMissileRecover", and "OnAllDefault" once the
-// count is reached. Names and layouts are placeholders.
+// count is reached.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <stdio.h>
 
 #include "base/global/CRntString.h"

@@ -3,6 +3,7 @@
 // (complete and deleting) of an object with a member at 0x20 destroyed out of line (fn_710026ead0) and a string id at
 // 0x88: restore the vtable, release the id, destroy the member and run the base destructor (fn_710026a9fc); the
 // deleting one then frees the object.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "base/global/UnkTwoStepStrId.h"
 #include "game/navmesh/CFixedDynamicSmartLinkRule.h"

@@ -6,7 +6,8 @@
 // handle at +0xa0) up to the animation as src/game/CChozoWarriorXGlaiveSpinAttack/UnkAttackTrackLink_b54.cpp,
 // clears +0xa8, switches the cached component (+0x60) off when it is on (slot 0x58) and tells the owner's world
 // (+0x280) 0x28d8e7efe4423be0, hands the navigation object (+0x298) a query (vtable 0x7101a24b58) facing the
-// other actor and sets the state (+0x58) to 4. Names and layouts are placeholders.
+// other actor and sets the state (+0x58) to 4.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../game_s2/UnkSpitSend.h"
 #include "base/math/CVector.h"
 #include "base/reflection/UnkClassGetters.h"

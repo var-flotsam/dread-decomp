@@ -1,6 +1,6 @@
 // Unit 234 (msapi::res::CLightResource): moves three tracks of a resource block from one base address to
-// another, with the pointer each holds. Names and layouts are
-// placeholders.
+// another, with the pointer each holds.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkBlockRelocation.h"
 #include "types.h"
 

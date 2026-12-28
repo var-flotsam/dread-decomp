@@ -1,6 +1,6 @@
 // CHangableGrapplePointComponent: fn_7100824a58 gives the object at +0x228 of the actor (+0x30),
-// when there is one, the negated angles of the actor's transform (+0x10c). Names and layouts are
-// placeholders.
+// when there is one, the negated angles of the actor's transform (+0x10c).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkActor.h"
 #include "game/UnkXformNode.h"
 #include "types.h"

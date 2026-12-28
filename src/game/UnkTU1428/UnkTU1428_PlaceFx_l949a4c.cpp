@@ -1,5 +1,6 @@
 // CMorphBallMovement's unit (hint only): places the movement's two effect objects at a position, turned to face a
-// direction, and switches them on or off. Names and layouts are placeholders.
+// direction, and switches them on or off.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 
 #include <math.h>
 

@@ -2,7 +2,8 @@
 // cell ids (+0x16, +0x32) are set (not -1) and whose flag (+0x60) is set. fn_71002acce0 searches the bare entry
 // array (count at +0x8, entries from +0x10) and copies the found entry's payload (+0x14) into `out` when given;
 // fn_71002ae0f0 asks the path (whose array is at +0x10) through vtable slot 0x20 first and only tells whether one
-// exists. Names and layouts are placeholders.
+// exists.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkObject_0x100.h"
 #include "game/UnkTU376.h"
 #include "types.h"

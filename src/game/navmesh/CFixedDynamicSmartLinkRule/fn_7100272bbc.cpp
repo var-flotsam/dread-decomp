@@ -1,6 +1,7 @@
 // A copy of fn_7100c0837c (src/base/reflection/fn_7100adae44.cpp) for another value type: the
 // assignment of a pair held in place (state 1) or by reference (state 2) of a word and a record
 // of four values, an array (assigned by fn_7100272348) and 0x15 plain bytes: fn_7100272bbc.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkValuePairRef.h"
 #include "types.h"
 

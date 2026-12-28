@@ -1,6 +1,7 @@
 // game::logic::collision::CAABoxShape2D unit: the shape's 2D box (min at +0xa8, max at +0xb0) moved
 // by a transform's translation (+0xc, +0x1c, +0x2c of a 3x4 matrix) into a 3D box at the
-// translation's z. Names and layouts are placeholders.
+// translation's z.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/CVector.h"
 #include "game/UnkBox3.h"
 #include "game/UnkBoxTransform.h"

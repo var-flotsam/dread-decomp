@@ -1,7 +1,8 @@
 // CGoliathXBurstProjectionBombMovement's unit (tools/tu_map.py unit 840): where the bomb is placed on an
 // actor: finds the surface normal under it (a cast along the actor's motion, the actor's own contact, or two
 // cross-shaped casts the bomb's size wide), lets the base movement place it, pulls it back along the normal and
-// turns it to stand on that surface. Names and layouts are placeholders.
+// turns it to stand on that surface.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 
 #include "game/UnkGameManager.h"

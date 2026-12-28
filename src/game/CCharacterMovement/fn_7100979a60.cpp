@@ -1,5 +1,5 @@
 // CCharacterMovement's unit: position of the owner with the xy offset of an attached object added.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 #include "base/math/CVector.h"
 #include "game/CCharacterMovement.h"

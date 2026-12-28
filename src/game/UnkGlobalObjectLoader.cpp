@@ -3,6 +3,7 @@
 // fn_7100f947b0 in src/game/UnkObjectFileLoader.cpp does with another parser table
 // (g_unk_71729ec650). The file reader's types repeat that file's (the same names and layouts);
 // names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkHashStream.h"
 #include "base/UnkRegistry.h"
 #include "base/UnkStrIdPathPair.h"

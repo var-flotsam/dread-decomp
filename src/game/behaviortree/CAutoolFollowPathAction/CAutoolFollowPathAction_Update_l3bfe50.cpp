@@ -1,6 +1,7 @@
 // behaviortree::CAutoolFollowPathAction unit (tools/tu_map.py unit 568): runs the node. While the Autool AI's
 // movement target is in mode 2 and has a path, it hands the movement a follow-path request (vtable
-// g_unk_7101a264d0, kind 2) built from the AI's path state. Names and layouts are placeholders.
+// g_unk_7101a264d0, kind 2) built from the AI's path state.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "base/math/Vector3.h"
 #include "base/reflection/CClass.h"

@@ -2,6 +2,7 @@
 // each also entered through the secondary base: set both vtables, destroy the entries last to
 // first (fn_7100fd11e8), reset the secondary base and run the primary base's destructor
 // (fn_7100fe1050).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 #include "game/UnkBase_0x30_7100fe1050.h"
 

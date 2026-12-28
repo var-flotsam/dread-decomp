@@ -2,8 +2,8 @@
 // src/game_aca57c/fn_7100e7b084.cpp: three string ids, a word, a string with 0x40 bytes of storage and
 // plain values) to its count: the records are moved over and destroyed (fn_7100e6c960), the string-id
 // keys copied and released, and the old arrays freed. fn_7100e71e04: 0x18-byte records (an id and four
-// words) destroyed inline. Also the 0xc8-byte record's default constructor (fn_7100e6dfbc). Names and
-// layouts are placeholders.
+// words) destroyed inline. Also the 0xc8-byte record's default constructor (fn_7100e6dfbc).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "../game_aca57c/UnkBufferString.h"

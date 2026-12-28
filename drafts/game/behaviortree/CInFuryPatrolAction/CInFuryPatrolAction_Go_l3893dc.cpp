@@ -1,6 +1,7 @@
 // behaviortree::CInFuryPatrolAction's unit: sends the patrolling actor on. It picks the next patrol point for the
 // wanted state (or for state 1) and walks the navigation there; at the end of a path, or when the patrol's two
-// limits lie together, it asks for a turn instead. Names and layouts are placeholders.
+// limits lie together, it asks for a turn instead.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/Vector3.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"

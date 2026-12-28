@@ -3,6 +3,7 @@
 // point for a position on its current mesh (queries the start cell, then probes the cell's crossable
 // edges that the position lies on and keeps the closer of the two results); fn_7100ebf278 is the
 // manager's constructor.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkParallelFind.h"
 #include "base/global/CRntVector.h"
 #include "base/math/UnkSegment2D.h"

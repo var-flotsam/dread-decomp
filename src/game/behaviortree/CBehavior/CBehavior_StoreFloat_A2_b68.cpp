@@ -1,7 +1,7 @@
 // behaviortree::CBehavior's unit (unit 500 of tools/tu_map.py, the name from reflection): stores a float under
 // `name` in the blackboard section g_unk_71726b7cb8 of the AI component (+0x240) of the behaviour's actor (+0x18),
 // unless the blackboard (+0x1260) is locked (the setter as in src/game/CAIComponent/CAIComponent_StoreFloat_b49.cpp).
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "game/CAbilityShinespark.h"

@@ -1,5 +1,6 @@
 // Unit 23: for every key of a keyed vector, copies the value of the same key from another keyed vector
-// when it has one. Names and layouts are placeholders.
+// when it has one.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 
 typedef u32 __attribute__((may_alias)) UnkAliasU32_l015124;

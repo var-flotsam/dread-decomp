@@ -1,5 +1,6 @@
 // CAbilityShinespark's unit: resolves a point's movement for the owner's collider and, when the movement pushed
-// it, sweeps the collider back against the collision tree. Names and layouts are placeholders.
+// it, sweeps the collider back against the collision tree.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/CVector.h"
 #include "base/math/IsNear.h"
 #include "base/math/Vector3.h"

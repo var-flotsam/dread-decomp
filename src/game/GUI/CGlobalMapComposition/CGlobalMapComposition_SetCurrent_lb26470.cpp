@@ -1,7 +1,7 @@
 // GUI::CGlobalMapComposition's unit (tools/tu_map.py unit 1680): makes an area marker the current one:
 // the previous one and the current-area highlight are told first, the world is told the area's name
-// and the areas container is placed (centred on the marker for the sky map). Names and layouts are
-// placeholders.
+// and the areas container is placed (centred on the marker for the sky map).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "base/math/CVector.h"
 #include "base/math/UnkSegment2D.h"

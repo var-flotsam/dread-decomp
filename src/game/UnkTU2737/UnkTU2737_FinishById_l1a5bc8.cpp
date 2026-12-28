@@ -1,5 +1,5 @@
 // UnkTU2737 (unit 2737): finishes every object with a given id and drops the waiting ones with that id.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkTU2737.h"
 #include "types.h"
 #include "game/UnkObj_71011a50cc.h"

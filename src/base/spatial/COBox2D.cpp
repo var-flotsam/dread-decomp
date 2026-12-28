@@ -3,8 +3,8 @@
 // centre, its two unit axes (the rotation src/game_lo/fn_7100110664.cpp rebuilds), its size along
 // them, then an angle offset and the angle.
 // src/engine/SystemStartup.cpp has the same layout as UnkOrientedBox2D.
-// Holds fn_7100110420 (a corner by index) and fn_7100110794 (whether a point lies inside). Names
-// and layouts are placeholders.
+// Holds fn_7100110420 (a corner by index) and fn_7100110794 (whether a point lies inside).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/CVectorOps.h"
 #include "base/math/UnkSegment2D.h"
 #include "base/spatial/COBox2D.h"

@@ -1,7 +1,8 @@
 // CChozoWarriorXGlaiveSpinAttack's unit (the name from reflection): the attack can start when the base test
 // fn_7100494c9c passes and the owner (+0x8) still has life (+0x1d0, +0x54 > 0); when the owner's AI
 // component (+0x240) is a CChozoWarriorXAIComponent, its actor's (+0x30) y must also be at most 50 above the
-// height at +0x149a4. Names and layouts are placeholders.
+// height at +0x149a4.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/UnkActor.h"

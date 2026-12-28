@@ -1,6 +1,6 @@
 // CActorComponent's unit (tools/tu_map.py unit 342): the actor component's property handler: runs a virtual
 // for three keys, sets the enabled flag (switching the component on or off), or looks a member up by name.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../game_s7/UnkPropS7.h"
 #include "base/core/CBaseObject.h"
 #include "base/global/CRntFile.h"

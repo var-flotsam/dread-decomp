@@ -3,7 +3,8 @@
 // is mirrored into the global settings g_tunable_sound_system from +0x21), the two group masks at +0x400918
 // and +0x40091c (fn_71001082a8, fn_7100108464), and two ways of playing a sound under the system's
 // mutex at +0x400920 (fn_7100108620, fn_71001088d4). The temporaries handed to the member by address
-// sit in 8-byte slots in the original (alignas). Names and layouts are placeholders.
+// sit in 8-byte slots in the original (alignas).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <nn/os.h>
 
 #include "base/UnkDefaultAllocator.h"
@@ -126,7 +127,7 @@ struct UnkSoundSystemPlayView_ovb0074 {
 };
 
 UnkPlayingHandle_ovb0074 fn_71000fe418(void* member, StringPoolEntry** path, u32 flags);
-void fn_71000fd9f8(void* member, UnkPlayingRef_ovb0074* ref, u64 serial, UnkSoundDesc_ovb0074* desc);
+void fn_71000fd9f8(void* member, UnkPlayingHandle_ovb0074 handle, UnkSoundDesc_ovb0074* desc);
 u32 fn_71000fef18(void* member, u32 mask);
 UnkPlayingHandle_ovb0074 fn_71000fd43c(void* member, UnkSoundDesc_ovb0074* desc);
 struct UnkInterp_7100105d34;
@@ -157,7 +158,7 @@ UnkPlayingHandle_ovb0074 CSoundSystem_PlayOrRestartSound(UnkSoundSystemPlayView_
     handle = fn_71000fe418(self->member, &desc->path, 0);
     if (handle.IsValid() && handle.ref->sound) {
         if (handle.ref->sound->variant == desc->variant) {
-            fn_71000fd9f8(self->member, handle.ref, handle.serial, desc);
+            fn_71000fd9f8(self->member, handle, desc);
             return handle;
         }
         fn_7100105034(handle.ref->sound);

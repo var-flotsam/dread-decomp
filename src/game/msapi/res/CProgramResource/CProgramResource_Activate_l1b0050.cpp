@@ -1,6 +1,7 @@
 // msapi::res::CProgramResource's unit: brings a loaded program resource to life once: numbers its uniforms by
 // their ids, creates each program from its shaders, looks its uniforms, samplers and blocks up by name and fills
-// the table of variants. Names and layouts are placeholders.
+// the table of variants.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <string.h>
 
 #include "base/global/CRntVector.h"

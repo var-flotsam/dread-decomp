@@ -1,9 +1,8 @@
 // From unit 374 of tools/tu_map.py (0x71002b525c-0x71002b563c, no reflected class): an object
 // with a list of 4-byte keys (an id and a kind, base/UnkIdKindKey.h: built by fn_71002874d0 and
 // destroyed by the empty fn_71002874dc) after two header words, read back from a file in memory:
-// the header, a count, then each key's id and kind as 32-bit words. Names and layouts are
-// placeholders.
-// Holds fn_71002b5338.
+// the header, a count, then each key's id and kind as 32-bit words. Holds fn_71002b5338.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkIdKindKey.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CRntFile.h"

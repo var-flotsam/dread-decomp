@@ -1,6 +1,6 @@
 // Unit 2563 (near CMinimapData): places a minimap marker at its owner's position and picks its icon:
 // missile or power bomb pickups by item, a generic item otherwise, or a life pickup by its kind.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "game/UnkItemProperties.h"
 #include "game/UnkTU2564.h"

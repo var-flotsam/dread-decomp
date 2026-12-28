@@ -1,6 +1,7 @@
 // Unit 259 (the graphics system's unit): binds the shadow-map textures of up to four maps in pairs
 // (a map of kind 0 and the kind-1 map of the same id share two consecutive slots), unbinds the
-// slots left over, then binds the BRDF lookup table. Names and layouts are placeholders.
+// slots left over, then binds the BRDF lookup table.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkParallelFind.h"
 #include "base/global/CStrId.h"
 #include "engine/UnkGfxPairEntry.h"

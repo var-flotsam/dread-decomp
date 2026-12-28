@@ -1,6 +1,7 @@
 // From units 296 and 297 of tools/tu_map.py (0x710020f450-0x710020ffbc): copies the active list to a
 // snapshot, then updates every item of the snapshot with the frame time (fifth virtual). Unit 296's
-// table also re-sorts its second list when it was marked dirty. Names and layouts are placeholders.
+// table also re-sorts its second list when it was marked dirty.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <string.h>
 #include "types.h"
 

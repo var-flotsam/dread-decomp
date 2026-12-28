@@ -1,6 +1,6 @@
 // UnkTU367: whether a navigation cell is about one morph ball (100 units) across: its bounds when no side can be
-// walked round, else the way between the walls seen from its centre, along an axis or a diagonal. Names and
-// layouts are placeholders.
+// walked round, else the way between the walls seen from its centre, along an axis or a diagonal.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "base/math/CVector.h"
 #include "game/UnkNavMeshCell.h"
@@ -23,7 +23,6 @@ struct UnkNavMeshBounds_b0252 {
 struct UnkNavMeshCellBounds_b0252;
 UnkNavMeshBounds_b0252 fn_71002aff5c(UnkNavMeshCellBounds_b0252* self);
 struct UnkNavMesh_l27d180;
-bool fn_710027d180(UnkNavMesh_l27d180* self, const u16* cell, const u8* side, bool forward, u32 flags);
 
 // The cell with its whole count.
 struct UnkCellSides_l2b00b4 {

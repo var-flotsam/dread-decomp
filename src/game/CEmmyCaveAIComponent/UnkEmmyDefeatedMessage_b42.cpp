@@ -1,7 +1,8 @@
 // What each E.M.M.I. AI component does when its E.M.M.I. is destroyed, one function per area (the
 // first in CEmmyCaveAIComponent's unit, the others next to it): a message (kind 0, the "defeated"
 // text id, an empty list of argument ids) is sent to the game manager's callback set at +0x2128,
-// then the scenario script's matching function is called. Names and layouts are placeholders.
+// then the scenario script's matching function is called.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkDestructors.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"

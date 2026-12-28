@@ -1,7 +1,8 @@
 // CCharClassBillboardComponent's unit (tools/tu_map.py unit 1154): the read. After the base read, the
 // billboard's name and its requests (an id and seven values each, handed to the billboard manager with
 // fn_7100e1cd34), then the second name and its records (an id, a flag and a list of offsets, registered
-// with fn_7100e1cfec). Names and layouts are placeholders.
+// with fn_7100e1cfec).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntFile.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"

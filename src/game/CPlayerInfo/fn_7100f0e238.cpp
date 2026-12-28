@@ -1,6 +1,6 @@
 // CPlayerInfo's unit (tools/tu_map.py unit 2592): turns the player info's looping vibration on or off:
 // on starts the unit's vibration file (g_unk_71729db988), off fades the playing one out.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CRntVector.h"
 #include "base/input/UnkRumbleManager.h"

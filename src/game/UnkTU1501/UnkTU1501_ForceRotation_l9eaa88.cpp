@@ -1,6 +1,7 @@
 // CSamusMovement's unit (unit 1501): when the character class has a CCharClassForceRotationOnActionTrack,
 // turns the actor a quarter turn towards the side it moves to, plays that side's action and restarts the
-// animation. Names and layouts are placeholders.
+// animation.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflStatics.h"

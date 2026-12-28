@@ -2,7 +2,8 @@
 // to (fn_0x28). After the life component base constructor (fn_71008e04e8) it sets the vtable, builds an empty
 // string at +0x388 and a second string at +0x3b8 (fn_710007e6c4), sets its tunables, three engine arrays (flags
 // 0xf) and trailing flags, then makes the post-construction virtual call (slot 3). Defined under the `void()`
-// symbol src/reflection/CDoorShieldLifeComponent.cpp declares. Names and layouts are placeholders.
+// symbol src/reflection/CDoorShieldLifeComponent.cpp declares.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/global/CRntVector.h"

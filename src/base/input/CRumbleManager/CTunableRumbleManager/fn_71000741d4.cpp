@@ -1,7 +1,8 @@
 // Copies of base::refl_StrIdHashErase (include/base/UnkCloneHelpers.h; fn_71002430e8 in src/clones/)
 // for maps keyed by CFilePathStrId-pool string ids (g_file_path_pool): fn_71000741d4, fn_71011aa6a0.
 // Erase unlinks the node for `key` from its bucket chain and the list, releases the key and frees the
-// node, returning the next node in list order. Names and fields are placeholders.
+// node, returning the next node in list order.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkCloneHelpers.h"
 #include "base/UnkFileHashMap.h"
 #include "base/input/CRumbleManager/CTunableRumbleManager.h"

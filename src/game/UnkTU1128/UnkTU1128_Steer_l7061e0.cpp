@@ -1,6 +1,6 @@
 // UnkTU1128's unit (tools/tu_map.py): runs the AI path's side search from the owner toward the walker's
 // goal and hands the movement (+0x218) a request along the side found.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 
 #include <cmath>
 #include <functional>

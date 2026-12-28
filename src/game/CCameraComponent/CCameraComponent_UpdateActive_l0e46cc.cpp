@@ -1,5 +1,6 @@
 // CCameraComponent (tools/tu_map.py unit 2691): walks the component's object list, calling each object's virtual
-// 0x48 and moving on while virtual 0x60 is true, then flags the one it settles on. Names and layouts are placeholders.
+// 0x48 and moving on while virtual 0x60 is true, then flags the one it settles on.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CCameraComponent.h"
 #include "reflected/CCameraComponent.h"
 #include "types.h"

@@ -1,6 +1,7 @@
 // libc++ std::sort helpers instantiated for a list of 16-byte entries (through its own iterator
 // class), ordered by the string the first field points to (fn_710007f320). The game's __sort4 was
-// folded into another copy. Names and layouts are placeholders.
+// folded into another copy.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <algorithm>
 #include "../../game_s7/UnkIter.h"
 #include "base/global/CRntString.h"

@@ -5,6 +5,7 @@
 // names with fn_7100e68cac, which also adds each to a list of all of them; fn_7100e68dd0 releases
 // them at exit. Only the ones another file reads are declared here: the kinds the minimap manager
 // shows again by number (fn_7100e9d1f8, src/game/CMinimapManager.cpp).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 
 #include "base/global/CStrId.h"
 

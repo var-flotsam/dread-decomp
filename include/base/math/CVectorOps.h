@@ -18,6 +18,7 @@
 //
 // Not here: the 3D-to-2D projection (fn_710007b430, CVector.h), which callers call out of line;
 // and lerp, which the original writes in several operand orders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 
 #include <math.h>
 

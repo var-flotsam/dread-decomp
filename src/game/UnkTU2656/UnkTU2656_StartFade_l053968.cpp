@@ -1,5 +1,6 @@
 // UnkTU2656: starts a fade on the node at +0x18 of the effects' owner, clamping both colours to be
-// non-negative and scaling their alpha. Names and layouts are placeholders.
+// non-negative and scaling their alpha.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/Vector3.h"
 #include "game/UnkFadeColor.h"
 #include "game/UnkTU2656.h"

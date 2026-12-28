@@ -1,6 +1,6 @@
 // CFrozenComponent's unit (tools/tu_map.py unit 1260): the frozen animation's track ids (from the
-// virtual getters at 0x1f8 and 0x200), the thaw blend and its layer weight, and the destructor. Names
-// and layouts are placeholders.
+// virtual getters at 0x1f8 and 0x200), the thaw blend and its layer weight, and the destructor.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkCloneHelpers.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"

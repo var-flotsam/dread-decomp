@@ -4,6 +4,7 @@
 // namespace here, as in the sources that name the enum. The underlying type is its descriptor's
 // (src/reflection_types/enum_types_00.cpp), the names and values its value registration's
 // (data/reflection_enum_values.csv).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 
 namespace CLiquidPoolBaseComponent {

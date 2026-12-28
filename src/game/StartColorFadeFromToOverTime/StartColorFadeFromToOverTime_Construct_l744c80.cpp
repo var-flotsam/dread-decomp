@@ -1,5 +1,6 @@
 // Unit 1159: constructor of a colour-fading element, setting every field to its default and binding the
-// callback at +0xc8 to the element itself. Names and layouts are placeholders.
+// callback at +0xc8 to the element itself.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/color/CColor4F.h"
 #include "base/math/Vector3.h"
 #include "game/UnkTU1160.h"

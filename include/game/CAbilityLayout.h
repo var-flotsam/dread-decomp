@@ -13,6 +13,7 @@
 // The class names and sizes come from reflection (src/reflection/); the member names and everything the
 // members point to are placeholders. The owning actor (the component's +0x30) is left as the base
 // component's untyped slot: each source still reads it through its own view, until the actor has one layout.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "base/UnkNamedRegistry.h"
 #include "base/global/CStrId.h"

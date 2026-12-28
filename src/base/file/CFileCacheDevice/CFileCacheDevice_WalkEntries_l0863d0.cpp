@@ -1,5 +1,6 @@
 // base::file::CFileCacheDevice unit: walks the file cache's chained hash set from its first node to the end,
-// stopping once the set changes. The work done per node is compiled out. Names and layouts are placeholders.
+// stopping once the set changes. The work done per node is compiled out.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/ChainedHashSet.h"
 #include "types.h"
 

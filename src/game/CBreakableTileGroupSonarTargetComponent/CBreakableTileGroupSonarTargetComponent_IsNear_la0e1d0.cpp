@@ -1,6 +1,7 @@
 // CBreakableTileGroupSonarTargetComponent unit (tools/tu_map.py unit 1517): whether a point (on screen)
 // lies within `range` of the near edge of the target tile group's box, and the group still has an intact
-// tile. Names and layouts are placeholders.
+// tile.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 
 #include "base/math/CVector.h"

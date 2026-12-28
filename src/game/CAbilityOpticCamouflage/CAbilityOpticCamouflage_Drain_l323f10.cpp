@@ -1,7 +1,7 @@
 // CAbilityOpticCamouflage (unit 432): the cloak's per-frame drain, before the colour pulse. The special
 // energy drains at the tunable's rate (faster while fn_7100a1f84c holds); once it is empty, life drains
 // too (never below 1), and the cloak's timeline event follows the energy running out or coming back.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/reflection/ReflectedAttributes.h"
 #include "game/CAbilityOpticCamouflage.h"
 #include "game/CLifeComponent.h"

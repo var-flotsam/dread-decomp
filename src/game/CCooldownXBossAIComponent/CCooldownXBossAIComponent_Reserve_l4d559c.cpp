@@ -1,7 +1,7 @@
 // CCooldownXBossAIComponent's unit (tools/tu_map.py): grows a keyed array of 0x40-byte records (six
 // string ids, a counted reference and a flag) and its string-id keys to hold at least `capacity`; each
 // record is moved over and destroyed (fn_71004d0b00), each key moved and released.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/global/CRntSmallDictionary.h"

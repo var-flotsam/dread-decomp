@@ -1,6 +1,7 @@
 // Unit 2618: the Lua value at a stack index as a reflected value: a bool, a float, a string, a table as an array
 // or map of such values (read through this function again), or the object of a userdata the game made; empty for
-// anything else. Names and layouts are placeholders.
+// anything else.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../../lib/lua/lauxlib.h"
 #include "../../../lib/lua/lua.h"
 #include "base/global/CRntString.h"

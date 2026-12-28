@@ -1,8 +1,8 @@
 // CGrappleBeamComponent unit (1277): classifies what a grapple hit struck. The hit's object (+0x10 of +0x10 of
 // its first word) must be a collision component whose owner (+0x30) is a swingable grapple point; the result is
 // that point with a kind, 2 when the id the collision container maps the hit's ref to has the same name as the
-// table's id at +0x2288, otherwise 1; both zero when it is no swingable point. Names and layouts are
-// placeholders.
+// table's id at +0x2288, otherwise 1; both zero when it is no swingable point.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkNamedRegistry.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"

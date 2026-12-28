@@ -1,7 +1,8 @@
 // CAIGotoPointNavigationState unit (tools/tu_map.py): the parameter-block handler. After the shared
 // step (fn_71007038f4), blocks of kind 0 or 1 go to the member at +0xb0 (fn_710037c884); the flag at
 // +0x38180 is raised on a reset or by a kind-1 block whose optional target (+0x60, set flag +0x68) is
-// present. Names and layouts are placeholders.
+// present.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkTU1124.h"
 #include "types.h"
 

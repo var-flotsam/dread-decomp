@@ -1,6 +1,7 @@
 // CSamusStandMovementState unit (tools/tu_map.py, unit 1470): entering the state. For kind 8 it takes
 // +0x148 from the movement's first state of kind 8; then it arms the +0x18c/+0x190 pair and fires the
-// movement's pending +0xf9 notification (slot 0x260). Names and layouts are placeholders.
+// movement's pending +0xf9 notification (slot 0x260).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CSamusGroundMovementState/CParams.h"
 #include "types.h"
 

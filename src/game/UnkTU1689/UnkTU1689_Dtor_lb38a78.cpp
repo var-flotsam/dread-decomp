@@ -1,7 +1,7 @@
 // GUI::CMapMenuController's unit (tools/tu_map.py unit 1689): the controller's destructor. Its members go
 // last to first: the four text panels, the named records, the value holders, the id lists, the strings and
 // the counted references, then the display object container's destructor.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkCloneHelpers.h"
 #include "base/UnkDestructors.h"
 #include "base/global/CRntString.h"

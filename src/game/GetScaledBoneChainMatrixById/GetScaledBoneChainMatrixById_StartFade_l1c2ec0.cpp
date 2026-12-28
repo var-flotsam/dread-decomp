@@ -1,5 +1,6 @@
 // Unit 253: starts or restarts the timed colour blend of a slot (id, kind, mode) from the slot's present
-// colour, clamped to be non-negative, to the given one. Names and layouts are placeholders.
+// colour, clamped to be non-negative, to the given one.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/color/CColor4F.h"
 #include "base/math/CVector4D.h"
 #include "game/UnkSlots.h"

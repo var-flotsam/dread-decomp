@@ -1,6 +1,7 @@
 // CLogicPathNavMeshItemStage's unit (tools/tu_map.py unit 1481): the stage's direction, from the first point
 // of the owner's path (fn_7100382150) to the last point of its last segment, set through fn_710007b444; zero
-// (g_unk_7101647780) without a path or points. Names and layouts are placeholders.
+// (g_unk_7101647780) without a path or points.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/CVector.h"
 #include "game/UnkTU55.h"
 #include "game/behaviortree/CGoToWallFronPathAction.h"

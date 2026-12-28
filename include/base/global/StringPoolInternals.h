@@ -8,6 +8,7 @@
 // +0x38 with its flags at +0x40, the node count at +0x44 and the modification count at +0x48
 // (StringPoolSet); a node is the key (+0), its StringPoolEntry (+0x8) and the next node (+0x50)
 // (StringPoolNode). Layouts and names here are placeholders inferred from the code.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 
 #include "base/global/CRntString.h"
 #include "base/global/StringPool.h"

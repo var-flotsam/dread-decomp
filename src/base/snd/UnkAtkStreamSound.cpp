@@ -1,6 +1,6 @@
 // nn::atk::detail::StreamSound (the atk library unit, tools/tu_map.py unit 2772; the game links its
-// own copy of the library): a getter the sound system's start-up reaches. Names and layouts are
-// placeholders.
+// own copy of the library): a getter the sound system's start-up reaches.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 
 // The stream player at +0x300.

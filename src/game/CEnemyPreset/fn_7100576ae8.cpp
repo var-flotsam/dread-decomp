@@ -2,6 +2,7 @@
 // (0x20, 0x28) are set, asks the global registry (created on first use) for the value named by
 // the two strings (each use counted on its string data at 0x44) and returns it; the default
 // -1 stays when nothing is found.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "base/reflection/UnkTunableRegistry.h"

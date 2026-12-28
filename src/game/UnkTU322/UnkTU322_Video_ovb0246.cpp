@@ -1,4 +1,5 @@
-// Unit 322 (no reliable name): a player's media object creation and the widget it adds for a video. Names and layouts are placeholders.
+// Unit 322 (no reliable name): a player's media object creation and the widget it adds for a video.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 #include "base/global/CRntVector.h"
 #include "game/UnkTU182.h"

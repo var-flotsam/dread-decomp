@@ -1,8 +1,8 @@
 // behaviortree::CInfesterFleeFromTargetAction unit. fn_71005c804c: the action's start; after the base
 // start (fn_7100394bd0) it keeps the owner's AI when it is a CInfesterAIComponent (+0x30) and its
 // navigation (+0x38), resets its flags and timers, and either marks the action done (+0x5b) when the
-// owner's CEnemyMovement is in state 4 or starts fleeing (fn_71005c8160). Names and layouts are
-// placeholders.
+// owner's CEnemyMovement is in state 4 or starts fleeing (fn_71005c8160).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/CEnemyMovement.h"

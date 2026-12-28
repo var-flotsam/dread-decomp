@@ -1,6 +1,7 @@
 // CFulmiteBellyMineAIComponent's unit: starts a launch from a hit message: records its 2D direction,
 // builds a push from the owner's velocity turned against the hit normal, clamps and scales it, then
-// sends an event. Names and layouts are placeholders.
+// sends an event.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 
 #include "base/math/CVector.h"

@@ -3,7 +3,7 @@
 // asset its cache key (a string id and a file path id) and loads it with a request through its slot 0x20.
 // fn_7100016f88 is the asset's destructor (vtable g_unk_7101a19478): the source path, the map of ids to
 // records (fn_7100017ce8 destroys each), the path and the id, then the base destructor (fn_710002384c).
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/UnkCache.h"

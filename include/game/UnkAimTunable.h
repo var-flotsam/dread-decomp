@@ -1,6 +1,7 @@
 #pragma once
 
-// One object that 3 files viewed in part (the tunable global g_tunable_aim, which all three read; views of 188, 188 and 148 bytes whose shared offsets agree). Names and layouts are placeholders.
+// One object that 3 files viewed in part (the tunable global g_tunable_aim, which all three read; views of 188, 188 and 148 bytes whose shared offsets agree).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 
 struct __attribute__((packed)) UnkAimTunable {

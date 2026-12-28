@@ -1,5 +1,6 @@
 // UnkTU259 unit: when the flag at +0x3183668 equals fn_71001598f0's result, flips it and restarts the
-// counter at +0x317aa68 at 20; returns that result. Names and layouts are placeholders.
+// counter at +0x317aa68 at 20; returns that result.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkRenderTargetA1.h"
 #include "game/UnkTU259.h"
 #include "types.h"

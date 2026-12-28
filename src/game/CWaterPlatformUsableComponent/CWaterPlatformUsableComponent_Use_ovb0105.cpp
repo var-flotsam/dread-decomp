@@ -1,7 +1,8 @@
 // CWaterPlatformUsableComponent's unit (tools/tu_map.py): the platform's set-up after the base step (the
 // body's position and height, the area's bounds, from the owner's collision objects) and the end of a use
 // (the level eases to a half, the script hears "OnUseCompleted", the guide light is set and every E.M.M.I.
-// is told). Names and layouts are placeholders.
+// is told).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkTimedCurve.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CRntString.h"

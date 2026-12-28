@@ -1,7 +1,8 @@
 // CCharClass's unit (tools/tu_map.py unit 2740): the constructors, destructor and reset
 // of a class above the base at fn_7100254d6c (destructor fn_7100254e84, reset fn_7100255158). It
 // holds a table of counted resources and string ids at +0xd0 (cleared by fn_71011ac8e8), a counted
-// resource at +0xf8 and a list of file-path ids at +0x100. Names and layouts are placeholders.
+// resource at +0xf8 and a list of file-path ids at +0x100.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/core/CAsset.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CFilePathStrId.h"

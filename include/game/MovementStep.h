@@ -5,6 +5,7 @@
 // the owner, on the collision manager's list) and the movement states and followers build others. fn_7100978aa8,
 // fn_71009788f4 and fn_7100978740 start one from a transform, fn_7100978c24 works out its end from a velocity and an
 // acceleration, and fn_7100978f18 gives the end to an entity.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/CVector.h"
 #include "base/math/Matrix44.h"
 #include "game/UnkXformNode.h"

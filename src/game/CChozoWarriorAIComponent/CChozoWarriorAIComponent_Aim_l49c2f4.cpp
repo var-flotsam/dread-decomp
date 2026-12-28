@@ -1,6 +1,7 @@
 // CChozoWarriorAIComponent's unit (733): picks a goal x from the path's end less or plus the warrior's reach,
 // aims at it at the height of one animation's motion and turns the owner's target to the side it faces.
-// Returns a string id. Names and layouts are placeholders.
+// Returns a string id.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 
 #include "base/global/CStrId.h"

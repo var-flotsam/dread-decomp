@@ -2,7 +2,7 @@
 // destroys (CCharClassSceneModelAnimationComponent_b50.cpp spells their layout): their default constructor
 // (fn_71009f2814: empty string ids, no object, no deleter) and the array reserve (fn_71009f24c0) that moves
 // each entry (string ids, owned object, std::function deleter) into the new storage and destroys the old one.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <functional>
 #include <new>
 

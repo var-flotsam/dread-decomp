@@ -1,6 +1,7 @@
 // SDropProbabilities' unit (tools/tu_map.py): the move assignment of a drop record: plain values up to
 // +0x5c, an id at +0x60 moved (released, then taken from the other, which gets the empty id), six
-// words at +0x68 and an 11-byte tail at +0x80. Names and layouts are placeholders.
+// words at +0x68 and an 11-byte tail at +0x80.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "types.h"
 

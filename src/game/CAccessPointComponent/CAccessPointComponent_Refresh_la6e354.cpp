@@ -1,6 +1,7 @@
 // CAccessPointComponent unit: refreshes the access point after a load. Reads the unlocked flag and the current id
 // from the scenario's blackboard section, falls back to the default entry when the id is not in the component's
-// table, then tells each usable door whether it is controlled. Names and layouts are placeholders.
+// table, then tells each usable door whether it is controlled.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/CountedRef.h"
 #include "base/global/CStrId.h"
 #include "game/CAccessPointComponent.h"

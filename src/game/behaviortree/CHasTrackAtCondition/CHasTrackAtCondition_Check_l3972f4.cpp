@@ -1,6 +1,7 @@
 // behaviortree::CHasTrackAtCondition (tools/tu_map.py unit 503): true when the type registered under the
 // condition's track id (+0x30 of its data at +0x38) is a class and the owner's character class (+0x220)
-// has a track of it. Names and layouts are placeholders.
+// has a track of it.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/animation/CBlendSpaceResource.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"

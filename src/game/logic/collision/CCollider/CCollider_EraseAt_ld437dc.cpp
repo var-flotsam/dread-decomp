@@ -1,6 +1,7 @@
 // game::logic::collision::CCollider's unit: the erase slot of a reflected array of byte arrays
 // (base::global::CRntVector's layout, 0x28-byte elements): destroys the element an index iterator names and
-// moves the later ones down one, destroying each moved-from one. Names and layouts are placeholders.
+// moves the later ones down one, destroying each moved-from one.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/global/CRntVector.h"

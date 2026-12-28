@@ -1,6 +1,6 @@
 // lua_bind's unit (tools/tu_map.py): a script binding that turns its list of names into string ids
 // and removes every section of the game blackboard not named there (fn_7101048034).
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../../lib/lua/lua.h"
 #include "base/file/nx/CDeviceNX.h"
 #include "base/global/CRntString.h"

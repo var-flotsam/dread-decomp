@@ -1,6 +1,6 @@
 // From unit 41 of tools/tu_map.py (base::global::timeline::CEvent): reads an event's fields from a
-// file, each as its member's hash then a value of the member's type. Names and layouts are
-// placeholders.
+// file, each as its member's hash then a value of the member's type.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/color/CColor4F.h"
 #include "base/global/CName.h"
 #include "base/global/CRntFile.h"

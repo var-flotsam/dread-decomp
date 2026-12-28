@@ -1,7 +1,8 @@
 // CStartCentralUnitCombatLogicAction's unit (tools/tu_map.py): its constructor, on the logic-action
 // base (fn_7100a55aa4): the vtable, then a member object at +0x10 built through its base (a vtable,
 // an empty array with allocator flags 0xf and a cleared word) before its own vtable and a cleared
-// pointer. Names and layouts are placeholders.
+// pointer.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/global/CRntVector.h"

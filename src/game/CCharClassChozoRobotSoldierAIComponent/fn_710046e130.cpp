@@ -1,4 +1,5 @@
 // Node routine that calls fn_71002c6c6c, fn_710041a198, fn_710045ee14, fn_71004623f0, fn_71004632ac, fn_710046424c, fn_71008c2da8, builds the string ids "relax", "walk", "back", "walkinit", "backinit", "walkend", "backend", sets its vtable and initialises or clears fields.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/global/CStrId.h"

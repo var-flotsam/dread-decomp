@@ -1,7 +1,7 @@
 // CDemolitionBlockLifeComponent's static initialiser (tools/tu_map.py unit 1374): the unit header, the
 // EDemolitionPhase enum with its converters to and from int, the component's id, two bool properties,
 // the names, sound presets and dissolve effect the component uses, and the class's registration.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CRntString.h"
 #include "base/reflection/CClass.h"

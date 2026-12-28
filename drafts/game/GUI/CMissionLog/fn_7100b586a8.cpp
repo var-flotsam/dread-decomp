@@ -1,6 +1,7 @@
 // GUI::CMissionLog (unit 1706): the log's event handler. After the base handler it routes the
 // page events to the shown list, moves the focus between the two pages and updates the scroll
-// arrows and the page bar. Names and layouts are placeholders.
+// arrows and the page bar.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkGuiDisplayObject.h"
 #include "game/UnkGuiRoot.h"
 #include "game/UnkTU2747.h"

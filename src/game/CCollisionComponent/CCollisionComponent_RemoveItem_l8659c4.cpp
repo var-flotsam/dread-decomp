@@ -1,6 +1,7 @@
 // CCollisionComponent unit (tools/tu_map.py unit 1319): removes an item from the set kept under a key,
 // dropping the key when its set empties, and takes the key back from every record object and from the
-// collider groups on the given layers. Names and layouts are placeholders.
+// collider groups on the given layers.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <algorithm>
 
 #include "base/global/CRntVector.h"

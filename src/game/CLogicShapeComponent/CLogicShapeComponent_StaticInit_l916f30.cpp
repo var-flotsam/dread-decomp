@@ -1,7 +1,7 @@
 // CLogicShapeComponent's unit (tools/tu_map.py unit 1402): the unit's static initialiser. The header data,
 // the component's class, the reflected types of CRntSmallDictionary<CStrId, bool> (its key-element value
 // types and the dictionary), the "pLogicShape" value and the component's registry id.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/UnkAtExit.h"

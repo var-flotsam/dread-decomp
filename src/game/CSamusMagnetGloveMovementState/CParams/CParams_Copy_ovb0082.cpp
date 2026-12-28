@@ -1,8 +1,8 @@
 // CSamusMagnetGloveMovementState::CParams: the reflected copy and move constructors (fn_0x30, fn_0x38;
 // identical), the counterparts of the assignments in ../CParams_Assign_A4_b72.cpp. The base part (vtable
 // g_unk_7101a22cb8) is copied first, then the derived vtable (g_unk_7101a874f0) is stored and the rest copied;
-// the word at +0x74 is reset to -1 and the two counted pointers (+0x80, +0x88) are shared. Names and layouts
-// are placeholders.
+// the word at +0x74 is reset to -1 and the two counted pointers (+0x80, +0x88) are shared.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CAbilityGhostAura.h"
 #include "game/CSamusMagnetGloveMovementState/CParams.h"
 #include "game_s2/WeakHandle.h"

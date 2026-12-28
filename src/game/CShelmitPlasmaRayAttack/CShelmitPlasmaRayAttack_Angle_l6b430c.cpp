@@ -1,6 +1,7 @@
 // CShelmitPlasmaRayAttack's unit: writes the ray's angle to the owner's property bag (+0x220, the bag at +0x80):
 // with a target, the signed angle in degrees between the aim direction (+0x84) and the direction to the target,
-// else the angle the bag already holds; then keeps the target's position at +0x9c. Names and layouts are placeholders.
+// else the angle the bag already holds; then keeps the target's position at +0x9c.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <algorithm>
 #include <math.h>
 

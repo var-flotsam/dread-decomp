@@ -1,6 +1,6 @@
 // CCutsceneComponent's unit: finds the source's current entry (99999 when there is none) and passes
 // each actor, and the main actor, its flag for that entry (fn_71002334fc).
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/CountedRef.h"
 #include "base/global/CRntVector.h"
 #include "game/CCutsceneComponent.h"

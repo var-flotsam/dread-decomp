@@ -3,8 +3,8 @@
 // A container whose nodes come from an embedded block pool (base/UnkCloneHelpers.h's BlockPool),
 // laid out like UnkPoolList but with the flags before the allocator and an optional parent for the
 // pool at +0x30. Its constructor (fn_71011b250c for 0x18-byte nodes, fn_71010f8804 for 0x28-byte
-// ones) sets the base's vtable, then the class's, and sizes the pool for `n` nodes. Names and layouts
-// are placeholders.
+// ones) sets the base's vtable, then the class's, and sizes the pool for `n` nodes.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 
 #include "base/BlockFreeList.h"
 #include "base/UnkCloneHelpers.h"

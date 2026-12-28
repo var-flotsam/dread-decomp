@@ -1,5 +1,6 @@
 // base::reflection unit (tools/tu_map.py): clears the pointer at +0x88 of every element of a (data, count) list
-// of pointers. Names and layouts are placeholders.
+// of pointers.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 
 struct UnkElem88_A6 {

@@ -1,7 +1,8 @@
 // GUI::CLabel's unit (2752): the copy-assignment of a run's glyph array: the glyphs are destroyed, the
 // array is reserved to the other's capacity and the other's glyphs are appended one by one. The glyph
 // is src/game/GUI/CLabel.cpp's UnkLabelGlyph, read here with the place (0x10, three words) as a member
-// with its own copy constructor. Names and layouts are placeholders.
+// with its own copy constructor.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/global/CRntVector.h"

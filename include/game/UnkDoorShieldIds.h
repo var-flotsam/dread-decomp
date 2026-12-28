@@ -2,8 +2,8 @@
 
 // The door shield's ids among the statics of CDoorLifeComponent's unit (tools/tu_map.py unit 1376): the two
 // flags set or cleared on the actor while the shield opens or closes, and its pair of animations. Used by the
-// shield (src/game/CDoorShieldLifeComponent) and the door's update (src/game/UnkTU1376). Names and layouts are
-// placeholders.
+// shield (src/game/CDoorShieldLifeComponent) and the door's update (src/game/UnkTU1376).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 
 struct UnkDoorShieldFlags_ovb0001 {

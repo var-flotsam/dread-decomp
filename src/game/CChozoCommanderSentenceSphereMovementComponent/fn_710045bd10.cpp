@@ -1,6 +1,7 @@
 // Returns the target object's position (the origin's unused), pulled inside the area the
 // commander's stage defines: when the commander is found and is of the right class, each axis is
 // moved to stay a margin (25 plus the component's value at 0x5dc) away from the area's edge.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/CVector.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"

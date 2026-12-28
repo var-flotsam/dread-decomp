@@ -2,7 +2,8 @@
 // object built like the view of UnkFrustumCull.cpp (the same header words and bounding sphere) that
 // owns a 0x88-byte object entered in the same registry (g_unk_716e34c2e0) and given the
 // "mp_prj_blend_decal000" resource, which suggests a projected decal. fn_7100151090 allocates it and
-// calls the constructor, fn_71001bb7cc. Names and layouts are placeholders.
+// calls the constructor, fn_71001bb7cc.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 #include <utility>
 

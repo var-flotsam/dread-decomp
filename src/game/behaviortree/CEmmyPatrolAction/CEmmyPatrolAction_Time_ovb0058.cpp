@@ -1,6 +1,7 @@
 // behaviortree::CEmmyPatrolAction's unit (tools/tu_map.py unit 802): one of two times of the owner's
 // (+0x18) AI component (+0x240) taken as a CEmmyAIComponent: +0x149e8 while the flag at +0x149e4 is
-// set, +0x149d8 otherwise. Names and layouts are placeholders.
+// set, +0x149d8 otherwise.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "types.h"

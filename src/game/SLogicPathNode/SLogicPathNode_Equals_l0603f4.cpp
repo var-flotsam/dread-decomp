@@ -1,5 +1,5 @@
 // SLogicPathNode unit: equality of two arrays of 2D points, each component within a global tolerance.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "base/math/UnkScaleTolerance.h"
 #include "types.h"

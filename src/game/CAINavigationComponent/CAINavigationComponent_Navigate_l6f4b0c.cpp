@@ -1,6 +1,7 @@
 // CAINavigationComponent's unit (tools/tu_map.py unit 1113): takes a navigation request. A request without a
 // state of its own (kind 0 or 9) goes to the current navigation state; any other is announced to the AI, handed
-// to the state of its kind and makes that state the current one. Names and layouts are placeholders.
+// to the state of its kind and makes that state the current one.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkUpdatedStateMachine.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "game/UnkAnimationComponent.h"

@@ -1,6 +1,6 @@
 // Unit 247 (no reflected class): an object that owns a pooled object (made like
-// src/base/UnkUnit204/UnkPooledCreate_b54.cpp's 0x29d0-byte one) and a list of string ids. Names and
-// layouts are placeholders.
+// src/base/UnkUnit204/UnkPooledCreate_b54.cpp's 0x29d0-byte one) and a list of string ids.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/global/CRntDictionary.h"

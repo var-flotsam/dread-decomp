@@ -1,7 +1,8 @@
 // CSamusGunComponent's unit (tools/tu_map.py unit 1315): handles a shot reaching an actor. While holding, a hit on
 // another actor's collision is refused (6), and so is a hit repeated within 0.2 seconds; otherwise it is listed. The
 // actor's damage target may then stop it before it receives a damage request built from the hit, whose answer is
-// returned. Names and layouts are placeholders.
+// returned.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "base/reflection/CClass.h"
 #include "base/reflection/UnkClassGetters.h"

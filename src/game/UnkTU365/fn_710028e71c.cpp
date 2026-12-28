@@ -1,6 +1,7 @@
 // Unit 365 (navmesh::CNavMeshGenerator's): rebuilds every polygon of a list but one as an outline (the
 // end point of each of its segments, flattened), finishes each outline and appends it to the result,
-// marking the result changed. Names and layouts are placeholders.
+// marking the result changed.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "base/math/CVector.h"
 #include "base/math/UnkSegment2D.h"

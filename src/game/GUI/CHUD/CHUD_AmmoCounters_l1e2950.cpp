@@ -1,7 +1,8 @@
 // GUI::CHUD (unit 2751): the missile and power bomb counters. On a change of the ammo or its maximum,
 // unless the HUD is hidden or the weapon's animation is playing, each shows "current / max" and fires its
 // fill and empty events. They share a file because fn_71011e47d0's bytes show both bodies were visible to
-// it. Names and layouts are placeholders.
+// it.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <stdio.h>
 
 #include "base/global/CRntString.h"

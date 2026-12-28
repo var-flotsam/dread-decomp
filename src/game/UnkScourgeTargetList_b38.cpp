@@ -1,5 +1,6 @@
 // The target list's unit (translation unit 1038 of data/tu_map.csv, see UnkScourgeTargetList.cpp):
 // hands the weak handle of a new target to the two slots at +0x260 and +0x2d8.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkTU2523.h"
 #include "game/UnkTU852.h"
 #include "game_s2/WeakHandle.h"

@@ -1,6 +1,6 @@
 // The map menu's unit (tools/tu_map.py unit 1689, hint GUI::CMapMenuController): returns the label kept for
 // an id, or makes one (digital_big font, the marker kind's name and its gamma-corrected colour) and keeps it.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 #include <new>
 

@@ -1,5 +1,6 @@
 // UnkTU1110: rebuilds two cached half-circle outlines around a position when the frame stamp or the
-// position (beyond 0.1) changed, then copies both cached outlines out. Names and layouts are placeholders.
+// position (beyond 0.1) changed, then copies both cached outlines out.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/Vector3.h"
 #include "game/UnkGameManager.h"
 #include "game/logic/collision/CPolygonCollectionShape.h"

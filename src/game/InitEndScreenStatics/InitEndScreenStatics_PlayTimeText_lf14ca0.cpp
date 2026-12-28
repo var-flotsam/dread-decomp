@@ -1,5 +1,5 @@
 // Unit 2596: the play time as "HH:MM:SS" wide text, "-" when the timer has no value.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "base/global/timeline/CEvent.h"
 #include "base/global/timeline/UnkWideStr_0x20.h"

@@ -1,7 +1,8 @@
 // CTakumakuAIComponent's unit (tools/tu_map.py), fn_71006d56d0: sets id 0x200 on the owner's (+0x30)
 // controller (+0x220) when the owner stands high enough above its target (the test of fn_71006d57f8 in
 // CTakumakuAIComponent_Above_b66a4.cpp, inlined here) and flag 9 is clear, and clears it when the owner is
-// below and flag 9 is set. Names and layouts are placeholders.
+// below and flag 9 is set.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CAnimationComponent.h"
 #include "game/CTakumakuAIComponent.h"
 #include "game/UnkActor.h"

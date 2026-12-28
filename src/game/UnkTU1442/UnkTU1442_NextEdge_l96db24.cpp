@@ -1,6 +1,6 @@
 // Unit 1442 of tools/tu_map.py: puts the owner on the edge it goes to next: takes the edge, steps the index along the
 // path, and, when a turn was waiting, turns the owner and its movement to face along the edge.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 
 #include "base/math/CVectorOps.h"

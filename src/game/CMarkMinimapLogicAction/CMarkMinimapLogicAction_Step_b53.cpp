@@ -3,7 +3,8 @@
 // +0x58, states +0x40 and +0x80, handles +0x48 and +0x88; the shape of
 // src/game/CTutoExitLogicAction/CTutoExitLogicAction_b47.cpp), and hands the +0x30 object of each
 // referenced actor's tracked component to the world (game manager +0x2228): the first through
-// fn_7100e950b4, the second through fn_7100e95038. Names and layouts are placeholders.
+// fn_7100e950b4, the second through fn_7100e95038.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/CountedRef.h"
 #include "base/reflection/UnkReflStatics.h"
 #include "game/CTriggerLogicAction.h"

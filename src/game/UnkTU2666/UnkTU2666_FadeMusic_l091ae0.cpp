@@ -1,6 +1,7 @@
 // Unit 2666 Lua binding: fades the music manager's channels ("f|bs": time, a flag choosing channels 12
 // or 2, an optional layer name) on every layer. The layer name is looked up but its mask is not used:
-// the original passes the all-layers mask whatever the name. Names and layouts are placeholders.
+// the original passes the all-layers mask whatever the name.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkMask.h"
 #include "base/global/CRntVector.h"
 #include "game/CBossAIComponent.h"

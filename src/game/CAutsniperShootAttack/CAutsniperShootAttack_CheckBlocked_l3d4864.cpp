@@ -1,6 +1,6 @@
 // CAutsniperShootAttack unit: decides whether the shot is blocked: clears the flag when the target is close,
 // sets it when a box around the owner touches the target's body, or when the aim angle is out of range.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/CVector.h"
 #include "base/math/CVectorOps.h"
 #include "game/UnkActor.h"

@@ -1,6 +1,7 @@
 // A constructor in the CCharClassFanComponent unit: the base constructor fn_71011acd10, the
 // vtable, cleared members and two empty file-path string ids at +0x50 and +0x58 (the shape of
-// fn_710037d138, on the file-path pool). Names and layouts are placeholders.
+// fn_710037d138, on the file-path pool).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CStrId.h"
 #include "game/CCharClassComponent.h"

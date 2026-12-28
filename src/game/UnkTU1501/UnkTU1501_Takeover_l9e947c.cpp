@@ -1,7 +1,7 @@
 // Unit 1501 (tools/tu_map.py, CSamusMovement): hands the movement over to another one: the base copy
 // (fn_71010da468), the morph ball's flag on the other movement, a transition request to the air target,
-// then clears the pending vectors, stops two timeline effects and resets the flags. Names and layouts
-// are placeholders.
+// then clears the pending vectors, stops two timeline effects and resets the flags.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../game_s2/UnkSpitSend.h"
 #include "game/ActionInsertRequest.h"
 #include "game/CAbilityGhostAura.h"

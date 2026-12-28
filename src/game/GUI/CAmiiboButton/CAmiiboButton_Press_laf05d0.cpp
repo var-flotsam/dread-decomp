@@ -1,6 +1,7 @@
 // GUI::CAmiiboButton's unit (tools/tu_map.py unit 1649): pressing the amiibo button shows why amiibo effects are
 // disabled (taking damage, or the hyper suit's beam) through the GUI composition, or else goes on as the menu
-// state button does (fn_7100af65b4). Names and layouts are placeholders.
+// state button does (fn_7100af65b4).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "game/CInventoryComponent.h"
 #include "game/GUI/CChangeMenuStateButton.h"

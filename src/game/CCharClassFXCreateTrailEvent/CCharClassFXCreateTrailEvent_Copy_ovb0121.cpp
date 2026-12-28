@@ -1,6 +1,7 @@
 // CCharClassFXCreateTrailEvent's unit (tools/tu_map.py): the destructor (fn_7100bb1740: the vtable, the string
 // ids at +0x28, +0x18 (a file path) and +0x10 released, then the base destructor fn_7100067ed4) and the copy
-// assignment (fn_7100bb1abc). Names and layouts are placeholders.
+// assignment (fn_7100bb1abc).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CStrId.h"
 #include "base/global/UnkTwoStepStrId.h"

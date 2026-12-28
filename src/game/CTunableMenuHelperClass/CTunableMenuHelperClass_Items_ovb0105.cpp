@@ -1,6 +1,7 @@
 // CTunableMenuHelperClass's unit (tools/tu_map.py): the tunable menu's items (0x58 bytes each), which
 // hold their child items in an array (grown by fn_7100aded3c, destroyed by fn_7100ade944), an entry's
-// two ids, and the helper's list collected with an empty path. Names and layouts are placeholders.
+// two ids, and the helper's list collected with an empty path.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/global/CRntVector.h"

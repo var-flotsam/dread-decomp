@@ -3,6 +3,7 @@
 // through fn_71002b4538). Then looks every 24-byte entry at +0x128 up by its key, keeps a weak
 // reference to what it finds in the entry, and sets one of the flags at +0x1e8..+0x1ea from the kind
 // of the object's component.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CBTObserverComponent.h"
 #include "game/CBreakableTileGroup.h"
 #include "game/UnkGameManager.h"

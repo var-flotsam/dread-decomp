@@ -1,6 +1,7 @@
 // CTunableTeamManager's unit (tools/tu_map.py unit 2738): empties the sorted list at +0x70, then adds to
 // it, for every member of the list at +0x0 whose actor's component (+0x240) fn_710024fbc8 accepts, that
-// actor's weak handle with the value fn_710110587c makes of the entry's. Names and layouts are placeholders.
+// actor's weak handle with the value fn_710110587c makes of the entry's.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "game/CActorComponent.h"
 #include "game/UnkTU2523.h"

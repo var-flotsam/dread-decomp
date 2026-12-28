@@ -1,6 +1,6 @@
 // Unit 110 (malloc): the circle `a` moving by `step` against the circle `b`: a point swept against b
 // grown by a's radius; on a hit the contact point is moved toward b's centre by a's radius.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 
 #include "base/math/CVector.h"

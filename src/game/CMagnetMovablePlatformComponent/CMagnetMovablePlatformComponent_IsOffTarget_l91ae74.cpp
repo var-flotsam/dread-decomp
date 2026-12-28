@@ -1,5 +1,5 @@
 // CMagnetMovablePlatformComponent: whether the platform position differs from the target on any axis (tolerance ~1e-3).
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 
 struct UnkMagnetOwner_l91ae74 {

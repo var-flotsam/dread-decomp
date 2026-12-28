@@ -1,6 +1,6 @@
 // CCharClassSoundEvent unit (tools/tu_map.py unit 2297): the event's copy-assignment: the base's word, the
 // eight file-path ids, the string id, the block of settings and the two last string ids and word.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CStrId.h"
 #include "types.h"

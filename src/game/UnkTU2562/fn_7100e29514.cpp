@@ -1,6 +1,6 @@
 // UnkTU2562 (the dropped-item manager's unit): sets up the manager's fifth drop as the power bomb
 // billboard, from a table of 15 entries of which the first two are filled in, and makes it the current one.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkNoArg.h"
 #include "base/color/CColor4F.h"
 #include "base/global/CStrId.h"

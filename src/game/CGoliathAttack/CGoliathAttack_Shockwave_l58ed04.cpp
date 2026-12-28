@@ -1,7 +1,7 @@
 // CGoliathAttack: spawns the Goliath's shock wave when the manager's current id is the attack's own id. A
 // shock wave description is filled from the attack's tunables, the owner's position and facing and what the
-// AI component gives (effect, damage, path), spawned for the owner, and its handle is kept. Names and layouts
-// are placeholders.
+// AI component gives (effect, damage, path), spawned for the owner, and its handle is kept.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CStrId.h"
 #include "base/math/CVector.h"

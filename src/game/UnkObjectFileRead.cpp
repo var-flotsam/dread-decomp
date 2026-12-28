@@ -5,6 +5,7 @@
 // repeat that file's (the same names and layouts; the reader types are in
 // base/reflection/UnkReflObjectRead.h); names and layouts are placeholders.
 // Holds fn_7101062398.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkHashStream.h"
 #include "base/animation/CBlendSpaceResource.h"
 #include "base/global/CRntFile.h"

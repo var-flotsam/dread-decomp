@@ -1,6 +1,7 @@
 // CDoorLifeComponent's unit: the reflected invoker of the open/close setter (as fn_71008d51e4,
 // CDoorLifeComponent_Set_A5_b65.cpp): two bool arguments, the empty status {0, 0, 2, 1} as in
-// CEmmyValveComponent_ReflInvoker_A5_b65.cpp. Names are placeholders.
+// CEmmyValveComponent_ReflInvoker_A5_b65.cpp.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/reflection/UnkReflValue.h"
 #include "game/UnkTU1376.h"
 #include "types.h"

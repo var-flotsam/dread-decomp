@@ -2,7 +2,8 @@
 // (CBaseDamageTriggerComponent_b34.cpp) while its state at +0x9b8 is at most one and both the damage
 // and the interval are positive, then spends `dt`: once the delay at +0xbd8 has run out it applies the
 // growing damage (fn_71008c1538 with min(+0xbb8 + +0xbd0, +0xbd4)) once per interval, and keeps the
-// rest of `dt` modulo the interval at +0xbdc. Names and layouts are placeholders.
+// rest of `dt` modulo the interval at +0xbdc.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkTU1370.h"
 #include "types.h"
 

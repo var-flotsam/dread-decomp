@@ -1,6 +1,6 @@
 // Unit 42 of tools/tu_map.py (the timeline events' unit): grows a timeline's timed events (the owned
-// events and their times in two arrays sharing a count) to hold at least `capacity`. Names and
-// layouts are placeholders.
+// events and their times in two arrays sharing a count) to hold at least `capacity`.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <cstring>
 
 #include "base/global/CRntSmallDictionary.h"

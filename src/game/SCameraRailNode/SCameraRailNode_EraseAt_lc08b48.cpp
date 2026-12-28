@@ -1,5 +1,6 @@
 // SCameraRailNode's unit: erase the 0x58-byte camera-rail node an index iterator names from a vector: destroy it,
-// move each later node down one and destroy the moved-from one. Names and layouts are placeholders.
+// move each later node down one and destroy the moved-from one.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/global/CRntVector.h"

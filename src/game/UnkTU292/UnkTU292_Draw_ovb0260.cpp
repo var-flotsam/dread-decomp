@@ -1,5 +1,6 @@
 // Unit 292: hands an item list's handles to the renderer and draws with a position copy, then finishes the
-// renderer. Names and layouts are placeholders.
+// renderer.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkDrawItem_b260.h"
 #include "game/UnkDrawParent_b260.h"
 #include "game/UnkDrawer_b260.h"

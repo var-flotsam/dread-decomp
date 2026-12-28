@@ -1,6 +1,7 @@
 // Unit 2666 (lua_bind): a script binding that takes an entity's name, the name of an entry of its cutscene
 // component and a table of bools; hands the component the bools as a byte array, ordered by the keys of their names
-// (the largest first). Names and layouts are placeholders.
+// (the largest first).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <cstring>
 
 #include "../../../lib/lua/lua.h"

@@ -1,6 +1,7 @@
 // UnkTU2544 (boss rush survival configuration): the rush's update: restores the volume after the fade in, skips
 // a level's intro, notices that the level's boss is beaten and fades out, counts the time, and shows the time a
-// survival run adds. Names and layouts are placeholders.
+// survival run adds.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <stdio.h>
 
 #include "base/global/CRntString.h"

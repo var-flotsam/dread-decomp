@@ -1,5 +1,5 @@
 // Unit 2661 (CCutscene::CTunableCutscene): copy-assigns an engine array of 0x30-byte polymorphic holders.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/global/CRntVector.h"

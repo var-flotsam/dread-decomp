@@ -1,5 +1,6 @@
 // UnkTU1734: a state's entry that notes whether the named mode is "INGAME", starts the ingame music, fades the
-// screen and asks its state machine for the state that fits the mode flags. Names and layouts are placeholders.
+// screen and asks its state machine for the state that fits the mode flags.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkCountedArray.h"
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"

@@ -1,5 +1,6 @@
 // CGameObject's unit (tools/tu_map.py, unit 2650): sets an object's reflected fields from a property bag, each
-// value on the field of its name; bools, floats, integers and strings only. Names and layouts are placeholders.
+// value on the field of its name; bools, floats, integers and strings only.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "../../../src/game_aca57c/UnkBufferString.h"

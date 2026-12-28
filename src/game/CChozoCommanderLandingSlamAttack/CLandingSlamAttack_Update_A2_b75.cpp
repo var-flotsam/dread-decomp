@@ -6,8 +6,8 @@
 // height fn_7100977bec gives plus the AI's offset (+0x15d20), the navigation object gets a query (vtable
 // 0x7101a24b58) facing the other actor's side, the animation a mode-0 request (as src/game_s2/UnkSpitSend.h), and
 // the callback fn_71004385ac (link at +0x60, handle at +0x78) is hooked up to it as
-// src/game/CChozoWarriorXGlaiveSpinAttack/UnkAttackTrackLink_b54.cpp; then the mode becomes 2. Names and layouts
-// are placeholders.
+// src/game/CChozoWarriorXGlaiveSpinAttack/UnkAttackTrackLink_b54.cpp; then the mode becomes 2.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../game_s2/UnkSpitSend.h"
 #include "base/math/CVector.h"
 #include "base/reflection/UnkClassGetters.h"

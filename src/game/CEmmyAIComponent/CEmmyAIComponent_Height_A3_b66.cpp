@@ -1,8 +1,8 @@
 // CEmmyAIComponent's unit (tools/tu_map.py unit 811): fn_7100556d40. The shape (+0x158) of either
 // the owner's collision object under the unit's id g_unk_71726e1f68 (when asked for and found) or
 // what the owner's +0x218 component gives through slot 0x2a8; its segment (slot 0x28) is projected
-// to 2D (fn_710007b430) and the first end's negated y is returned (0 without a shape). Names and
-// layouts are placeholders.
+// to 2D (fn_710007b430) and the first end's negated y is returned (0 without a shape).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "base/math/CVector.h"
 #include "game/UnkCollisionRecord.h"

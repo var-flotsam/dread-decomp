@@ -1,6 +1,6 @@
 // CScorpiusAIComponent unit: the step after the intro cutscenes. Moves the owner and Samus to their landmarks,
 // restarts their animations, makes two husks breakable and picks the two ends of the track it patrols.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "base/math/Matrix44.h"
 #include "base/reflection/UnkReflStatics.h"

@@ -6,7 +6,8 @@
 // +0x30; the point is projected by fn_710007b430 and tested by the lazily created shape tester (as
 // src/game/CLogicShapeComponent/CLogicShapeComponent_Test_A5_b68.cpp). Used by
 // CFulmiteBellyMineAIComponent_InShape_A3_b70.cpp; fn_710057d6f0 and fn_71005d09a8 (CInfesterBallAIComponent)
-// are the same test of a moved point. Names and layouts are placeholders.
+// are the same test of a moved point.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "base/math/CVector.h"
 #include "base/math/UnkZeroVector3.h"

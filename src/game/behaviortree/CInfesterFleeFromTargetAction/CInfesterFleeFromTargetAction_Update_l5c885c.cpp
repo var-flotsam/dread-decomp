@@ -1,6 +1,7 @@
 // behaviortree::CInfesterFleeFromTargetAction's unit (tools/tu_map.py unit 888): the update. Waits for the
 // actor's movement, flees from the target and, after a delay or once the target is inside its reach, makes
-// the actor turn (a kind 5 parameter block and an animation action). Names and layouts are placeholders.
+// the actor turn (a kind 5 parameter block and an animation action).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/CVector.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"

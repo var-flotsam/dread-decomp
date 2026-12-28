@@ -1,5 +1,6 @@
 // Unit 260 (render passes): a pass that binds the current slot target plus two more, sets slot 9's texture and
-// draws in the given mode with a flag raised on the target. Names and layouts are placeholders.
+// draws in the given mode with a flag raised on the target.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <string.h>
 
 #include "base/global/CStrId.h"

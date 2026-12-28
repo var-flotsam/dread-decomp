@@ -1,7 +1,8 @@
 // Unit 1454 (tools/tu_map.py): fn_7100985774 returns false while the owner's animation component plays an
 // ignore-stop-grapple-impulse track; otherwise, when the requested value at +0x3ec changed, sends the animation
 // component an id (when the grapple tunable plays swing animations), takes the new value and switches the
-// state machine at +0xe0 to state 1. Names and layouts are placeholders.
+// state machine at +0xe0 to state 1.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/reflection/UnkClassGetters.h"
 #include "game/CSamusGrappleMovementState.h"
 #include "game/UnkAnimationComponent.h"

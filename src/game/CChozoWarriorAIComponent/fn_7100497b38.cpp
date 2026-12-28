@@ -1,6 +1,7 @@
 // CChozoWarriorAIComponent unit (tools/tu_map.py): constructor of a record of three string ids from a list
 // of up to three: all three start empty (creating the pool first when there is none), then each listed id
-// is copied in order; a longer list leaves them empty. Names and layouts are placeholders.
+// is copied in order; a longer list leaves them empty.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "types.h"
 

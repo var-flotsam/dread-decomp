@@ -1,6 +1,7 @@
 // CCooldownXBossLavaCarpetAttack's unit: an event handler. On a kind-1 event it checks the source's hash against
 // the set the current phase listens for; on a hit it runs fn_71004c4194, in phase 0 sending the owner's
-// animation an action first for one of the hashes. Names and layouts are placeholders.
+// animation an action first for one of the hashes.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/timeline/TLayers.h"
 #include "base/reflection/UnkReflStatics.h"
 #include "game/UnkTU1730.h"

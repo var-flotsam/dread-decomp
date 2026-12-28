@@ -1,6 +1,7 @@
 // Fills a sound play description from a sound definition: copies the ids and settings, picks a
 // random file from the given variation list (falling back to the first list, or to the default
 // path), and randomises volume, pitch and pan within the definition's ranges and given scales.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CStrId.h"
 #include "game/sound/UnkSoundDesc.h"

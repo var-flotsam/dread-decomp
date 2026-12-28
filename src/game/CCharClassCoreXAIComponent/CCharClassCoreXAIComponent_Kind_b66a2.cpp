@@ -1,5 +1,6 @@
 // CCharClassCoreXAIComponent unit (tools/tu_map.py, the name from reflection): picks 1 or 2 from bit 15
-// of the fourth argument's word at +0xb4 (a 32-bit bitfield). Names and layouts are placeholders.
+// of the fourth argument's word at +0xb4 (a 32-bit bitfield).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 
 struct UnkFlaggedCoreX_b66a2 {

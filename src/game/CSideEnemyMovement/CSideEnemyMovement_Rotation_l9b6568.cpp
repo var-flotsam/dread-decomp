@@ -1,7 +1,7 @@
 // CSideEnemyMovement unit (tools/tu_map.py unit 1471): the rotation angles for this frame, turning from the
 // angles at +0x90 toward a basis built on the direction (+0x70, flipped to the owner's facing) by at most
 // the angular speed times dt; defers to the CEnemyMovement version when fn_71010d0e38 says so.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/Matrix44.h"
 #include "game/CMovementComponent.h"
 #include "game/UnkActor.h"

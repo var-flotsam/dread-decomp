@@ -1,6 +1,7 @@
 // CCharClassBaseTriggerComponent's unit (tools/tu_map.py unit 1562): lists, up to 64, the live shots
 // (g_unk_71726af0b0) that touch the trigger's shape: each shot's position is tested and, when it moved since the
-// last frame, so is the path it swept (a circle at its last position). Names and layouts are placeholders.
+// last frame, so is the path it swept (a circle at its last position).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "base/math/CVector.h"
 #include "base/math/Matrix44.h"

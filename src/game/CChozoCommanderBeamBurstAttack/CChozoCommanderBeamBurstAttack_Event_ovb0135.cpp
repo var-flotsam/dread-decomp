@@ -3,7 +3,8 @@
 // the object at +0x10 of its +0x8), it turns the owner's animation (+0x220) towards the target (stopping
 // layer 5 and playing 4 while the target is on the left, the other way round while it is on the right),
 // drops the weak handle at +0xa0 after unlinking +0x88 from its target, marks itself fired (+0xa8) and
-// keeps the event's value (+0x64 of its +0x8). Returns true. Names are placeholders.
+// keeps the event's value (+0x64 of its +0x8). Returns true.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../game_s2/UnkSpitSend.h"
 #include "base/math/Matrix44.h"
 #include "base/global/CStrId.h"

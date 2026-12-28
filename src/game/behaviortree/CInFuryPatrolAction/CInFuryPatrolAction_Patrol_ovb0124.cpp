@@ -2,7 +2,8 @@
 // its destructor. A blackboard flag (a section named by g_unk_71726b7cb8, the property named by the string id
 // at +0x8f0 of the id table built once by fn_7100031894) is cleared when it is found set; the
 // update then stops the patrol (fn_71003893dc) once the actor is within the radius at +0x64 of the point at
-// +0x58. Names and layouts are placeholders.
+// +0x58.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkDestructors.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/ReflectedAttributes.h"

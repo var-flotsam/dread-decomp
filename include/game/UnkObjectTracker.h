@@ -2,7 +2,8 @@
 
 // Unit 369's tracker (tools/tu_map.py): a list of objects per cell, and the listeners told when an object is
 // added to its cell's list or taken out of it. The lists and the listeners hold an object as a u64: its
-// address. Names and layouts are placeholders.
+// address.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 
 #include "base/DeferredSet.h"
 #include "base/UnkCloneHelpers.h"

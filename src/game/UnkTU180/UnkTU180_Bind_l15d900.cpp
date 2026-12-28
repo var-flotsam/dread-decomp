@@ -1,6 +1,7 @@
 // Unit 180's device layer (tools/tu_map.py unit 180): binds a shader program on the command buffer
 // (or unbinds every stage when there is none) and, when asked, binds the uniform blocks of its
-// stages for the current frame's buffer. Names and layouts are placeholders.
+// stages for the current frame's buffer.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkTU172.h"
 #include "game/UnkTU180.h"
 #include "types.h"

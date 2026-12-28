@@ -2,7 +2,7 @@
 // reflected map of {file-path id, word} records (slot 0x148): the record is found or added out of line
 // (fn_710104ff64), its id (from the file-path pool, g_file_path_pool) released as a destructor would (decrement and test in two steps, the empty
 // id of a reloaded pool left) and replaced by the other's (left empty), then the word is copied.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "types.h"
 

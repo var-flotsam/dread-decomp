@@ -1,7 +1,7 @@
 // In unit 2567 of tools/tu_map.py (the minimap's items; src/game/CMinimapManager.cpp lays the item out in full,
 // src/game/UnkUnit2567/fn_7100eb7f6c.cpp reads it): advances every alpha modifier and every size modifier
-// of an item that has an icon by `dt` (fn_7100eb7470, the bouncing curve's step). Names and layouts are
-// placeholders.
+// of an item that has an icon by `dt` (fn_7100eb7470, the bouncing curve's step).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkTU2567.h"
 #include "types.h"
 

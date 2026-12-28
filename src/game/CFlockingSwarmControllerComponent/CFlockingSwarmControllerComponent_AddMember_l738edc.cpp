@@ -1,6 +1,6 @@
 // CFlockingSwarmControllerComponent's unit (tools/tu_map.py 1158): adds a member to the swarm through the
 // base, then records the member's position and the swarm's current value in two growable arrays.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "game/UnkXformNode.h"
 #include "types.h"

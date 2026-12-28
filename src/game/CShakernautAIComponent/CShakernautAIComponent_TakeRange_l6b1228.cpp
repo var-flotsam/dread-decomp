@@ -1,6 +1,6 @@
 // CShakernautAIComponent unit: takes one of two ranges from the enemy movement's parameters (when its
 // mode is 1) and marks it taken, then fades the playing sound or starts a new one.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkClassGetters.h"

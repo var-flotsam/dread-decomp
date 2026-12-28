@@ -1,7 +1,7 @@
 // CChozoCommanderSentenceSphereMovementComponent's unit: the sphere's per-frame update. While it is active it
 // grows its radius toward the definition's maximum, then turns its velocity in the horizontal plane toward the
-// target point (kept over a blocking actor), at most the definition's turn rate. Names and layouts are
-// placeholders.
+// target point (kept over a blocking actor), at most the definition's turn rate.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 
 #include "game/CProjectileMovement.h"

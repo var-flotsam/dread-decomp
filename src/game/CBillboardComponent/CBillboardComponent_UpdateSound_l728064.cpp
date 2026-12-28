@@ -1,6 +1,7 @@
 // CBillboardComponent's unit (tools/tu_map.py unit 1152): fits a box and a sphere around the billboards in use,
 // hands the sphere to the component's entry, then plays, changes or stops the billboards' sound by how many of
-// them are left, louder the nearer the player is. Names and layouts are placeholders.
+// them are left, louder the nearer the player is.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 
 #include "base/global/CFilePathStrId.h"

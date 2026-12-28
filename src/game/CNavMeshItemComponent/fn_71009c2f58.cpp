@@ -1,5 +1,6 @@
 // Move-constructs a value-or-reference holder of a string id and an array (include/game/UnkHolder.h).
 // fn_7100a74794 is an identical copy.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "base/global/CRntVector.h"
 #include "game/UnkHolder.h"

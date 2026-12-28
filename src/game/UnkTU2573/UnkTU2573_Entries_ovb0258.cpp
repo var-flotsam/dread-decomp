@@ -1,5 +1,6 @@
 // Unit 2573 (no reliable name): a growing array of 0x18-byte records (a counted reference and two ids), and the
-// damage request built from an attack. Names and layouts are placeholders.
+// damage request built from an attack.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/CountedRef.h"
 #include "base/global/CRntVector.h"
 #include "base/math/UnkZeroVector3.h"

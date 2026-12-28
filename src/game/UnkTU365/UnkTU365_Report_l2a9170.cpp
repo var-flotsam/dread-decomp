@@ -1,6 +1,7 @@
 // Unit 365 ("navmesh::CNavMeshGenerator"): reports a segment that is not flat to a callback; when
 // the callback declines it and the segment faces along a direction, adds the reversed segment to a
-// list for each polygon it leaves. Names and layouts are placeholders.
+// list for each polygon it leaves.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 // The original has several copies of libc++'s std::__throw_bad_function_call; this unit calls the one
 // at 0x71002a7bf0, so it is declared under that address before <functional> defines it.

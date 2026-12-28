@@ -1,6 +1,6 @@
 // Unit 2730 (the cutscene manager): the manager's destructor: deletes the visor singleton, stops the running
 // scene, puts the changed volumes back, gives its listed item back and destroys the members.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/RefCounted.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CRntString.h"

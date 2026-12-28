@@ -1,7 +1,8 @@
 #pragma once
 
 // Unit 180's three uniform tables: each holds its ranges (by key, and as a plain array) and the
-// blocks they live in, one buffer per frame. Names and layouts are placeholders.
+// blocks they live in, one buffer per frame.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkCloneCalls.h"
 #include "types.h"
 

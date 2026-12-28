@@ -1,6 +1,7 @@
 // CDemolitionBlockLifeComponent unit: on a kind-1 event not sent by one class, shows the model's "_DEBRIS"
 // parts and hides the others (but "Root"); with no debris shown and no object found, takes the entity out;
-// then calls the component's vf_0x1f0 and starts three blends. Names and layouts are placeholders.
+// then calls the component's vf_0x1f0 and starts three blends.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"
 #include "game/CCoreXAIComponent.h"

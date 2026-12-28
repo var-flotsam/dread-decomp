@@ -1,6 +1,6 @@
 // Unit 2702 (hint CAIComponent): an AI component's distance to its path's first point and the
-// handling of a triggered event (forwarded to the owner's target when accepted). Names and layouts
-// are placeholders.
+// handling of a triggered event (forwarded to the owner's target when accepted).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "base/math/CVector.h"
 #include "base/math/UnkSegment2D.h"

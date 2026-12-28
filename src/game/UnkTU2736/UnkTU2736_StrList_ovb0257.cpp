@@ -1,7 +1,7 @@
 // Unit 2736 of tools/tu_map.py (no name hint). fn_71011a4f1c: a destructor of an object made of a list of
 // string-id nodes (base part, allocator at +0x20) and an embedded list of strings (vtable at +0x30,
-// allocator at +0x50): the strings are destroyed and freed, then the ids released and freed. Names and
-// layouts are placeholders.
+// allocator at +0x50): the strings are destroyed and freed, then the ids released and freed.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "base/file/nx/CDeviceNX.h"
 #include "base/global/CRntString.h"

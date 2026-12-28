@@ -1,5 +1,6 @@
 // Unit 958 of tools/tu_map.py: adds a pair of ownerless marks mirrored around the vertical axis to a
-// mark list, at the given angle and distance. Names and layouts are placeholders.
+// mark list, at the given angle and distance.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 
 #include "game/UnkTU958.h"

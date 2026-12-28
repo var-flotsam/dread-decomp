@@ -1,5 +1,6 @@
 // Unit 426: asks the resource manager whether the entry `second` of the asset named `first` names a path
-// the game manager accepts (fn_7100dff1a8 returns 0 for it). Names and layouts are placeholders.
+// the game manager accepts (fn_7100dff1a8 returns 0 for it).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkNamedRegistry.h"
 #include "base/core/CAsset.h"
 #include "base/global/CFilePathStrId.h"

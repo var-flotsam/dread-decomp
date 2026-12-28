@@ -1,7 +1,8 @@
 // Copies of fn_7101120428 (src/game/CSpawnGroupComponent/CSpawnGroupComponent_HandleTyped.cpp) in the
 // CActor and CCentralUnitAIComponent units: the object a handle refers to (its holder's +0x10), with its
 // dynamic type descriptor refined from the class getter as refl_PointeeTyped does, or the class getter's
-// descriptor and null when the handle is empty. Names and layouts are placeholders.
+// descriptor and null when the handle is empty.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflTypedPtr.h"
 #include "game/UnkHandleHolder.h"

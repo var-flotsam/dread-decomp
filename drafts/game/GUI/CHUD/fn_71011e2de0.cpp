@@ -1,6 +1,7 @@
 // GUI::CHUD (unit 2751): on an Aeion change, fills the HUD's Aeion gauges to the new share of the
 // maximum and fires the gauge's "OnAeionDepletion", "OnAeionFill", "OnAeionObtained" or
-// "OnAeionRecharge" event. Names and layouts are placeholders.
+// "OnAeionRecharge" event.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/CVector.h"
 #include "game/CChozoCommanderAIComponent.h"
 #include "game/CTutoEnterLogicAction.h"

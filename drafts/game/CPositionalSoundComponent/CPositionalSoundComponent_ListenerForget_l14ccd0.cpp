@@ -1,6 +1,7 @@
 // CPositionalSoundComponent's unit: the component's sound listener (its base at +0x40) empties the first of the two
 // sound handles (+0x88, +0x98) that still refers to a finished sound, as fn_710114cc50 does through the component
-// itself. Names and layouts are placeholders.
+// itself.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/snd/SoundHandle.h"
 #include "base/snd/SoundSlot.h"
 #include "base/snd/UnkSound.h"

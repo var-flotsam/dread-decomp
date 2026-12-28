@@ -1,6 +1,7 @@
 // Unit 2548 (tools/tu_map.py, no reliable name): sets up the visor texture's scene node once (the
 // texture "system/dev/visor_samus.bctex", on layer 2, hidden, additive-less, white) and stores the
-// HUD's size and position values. Names and layouts are placeholders.
+// HUD's size and position values.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CStrId.h"
 #include "base/global/StrIdInline.h"

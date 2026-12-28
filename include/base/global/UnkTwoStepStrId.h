@@ -4,6 +4,7 @@
 // records and arrays in game code hold them. Which engine type they are is unknown; names are
 // placeholders. CStrId, UnkStrIdMemberOf (base/UnkDestructors.h) and UnkPooledStrId
 // (base/UnkPooledStrId.h) are the forms with copies and assignments.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 
 #include "base/global/CStrId.h"
 

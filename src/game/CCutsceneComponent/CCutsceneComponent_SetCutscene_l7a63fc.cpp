@@ -1,6 +1,6 @@
 // CCutsceneComponent's unit (tools/tu_map.py unit 1208): sets the cutscene's name. A loaded scene of
 // the old name is unloaded and dropped, then the path "cutscenes/<name>/<name>.bmscu" is rebuilt.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/RefCounted.h"
 #include "base/UnkDestructors.h"
 #include "base/global/CFilePathStrId.h"

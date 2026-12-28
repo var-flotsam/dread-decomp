@@ -1,6 +1,7 @@
 // Unit 2566 (tools/tu_map.py; hint CMinimapManager::CTunableMinimapManager): the copy assignment of the keyed
 // array of 0x118-byte records and their u32 keys: the records destroyed, the capacity set to the other's
-// count, the records copied one by one and the keys as a block. Names and layouts are placeholders.
+// count, the records copied one by one and the keys as a block.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 #include <string.h>
 

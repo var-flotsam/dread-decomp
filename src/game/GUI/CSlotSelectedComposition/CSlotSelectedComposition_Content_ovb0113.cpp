@@ -1,6 +1,7 @@
 // GUI::CSlotSelectedComposition unit (tools/tu_map.py, unit 1720): the "NewContent" / "NoContent" state, set
 // from the main menu's ending-rewards (+0x530) and Chozo archives (+0x520) compositions: either one's count
-// (+0x288) being non-zero means new content. Names and layouts are placeholders.
+// (+0x288) being non-zero means new content.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntString.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"

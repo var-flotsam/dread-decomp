@@ -1,6 +1,7 @@
 // From unit 83 of tools/tu_map.py (0x71000a4598-0x71000e5f9c, base::reflection by its names): the
 // out-of-line copy constructor of the engine's array of 3D vectors (base::global::CRntVector<base::math::Vector3>,
 // 12-byte elements copied word by word). Records in src/game_aca57c/ copy their arrays through it.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "game/UnkXformNode.h"
 #include "types.h"

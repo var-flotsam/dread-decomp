@@ -1,7 +1,7 @@
 // CBatalloonAIComponent's unit: answers an animation event. Events 6 and 12 clear the call state; event 11
 // sends a request to the animation and, when it is taken, gives every other Batalloon of the spawn group that is
-// not already receiving or making a call a random delay and marks it as receiving the call. Names and layouts are
-// placeholders.
+// not already receiving or making a call a random delay and marks it as receiving the call.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <stdlib.h>
 
 #include "../../game_s2/UnkSpitSend.h"

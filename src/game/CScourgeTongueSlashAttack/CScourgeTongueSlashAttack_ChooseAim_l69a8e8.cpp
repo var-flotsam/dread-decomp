@@ -1,7 +1,7 @@
 // CScourgeTongueSlashAttack unit (tools/tu_map.py unit 1031): chooses the tongue's angle and distance from the Scourge
 // AI: its own aim when it is within the character class's limits and nothing blocks it, else straight ahead, up or
-// back, whichever way the target lies, at the longest distance. False when nothing fits. Names and layouts are
-// placeholders.
+// back, whichever way the target lies, at the longest distance. False when nothing fits.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 
 #include "base/math/CVector.h"

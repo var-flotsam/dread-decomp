@@ -1,6 +1,6 @@
 // CBatalloonAIComponent unit: a batalloon that closes in on its target turns back once the limit it flies towards
 // is far enough away (or always, by its limits kind); otherwise a full-speed request that is due is sent.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 
 #include "base/math/Vector3.h"

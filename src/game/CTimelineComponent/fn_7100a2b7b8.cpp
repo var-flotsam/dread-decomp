@@ -1,5 +1,6 @@
 // Removes the entry with the given id (-1 = none) from a keyed table: right away (after
 // notifying fn_710070d5dc) unless the table is locked, in which case the id is queued.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "game/UnkTU1134.h"
 #include "game/UnkTimelineComponent.h"

@@ -1,7 +1,7 @@
 // CAIAttackComponent unit (tools/tu_map.py unit 2705): with an attack and an AI component, hands the attack to
 // the AI (fn_7101105990), runs the attack's two timing queries into the AI, updates the component, notifies the
 // AI unless flagged, and clears the AI's crazy-track flag when the owner is not a crazy track.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/reflection/UnkClassGetters.h"
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkTU2702.h"

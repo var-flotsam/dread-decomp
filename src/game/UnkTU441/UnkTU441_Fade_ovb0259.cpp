@@ -1,7 +1,8 @@
 // Unit 441's fade quads (tools/tu_map.py; no class hint, 0x710035d4e0 on): the pair of coloured bars
 // shown for a timed fade. The first call creates both from the shared white texture path (a function
 // static, guarded) and the model map at +0x218 of the render manager, giving them the layer 2 and a
-// sort order; the bars' scale, colour and position follow the fade. Names and layouts are placeholders.
+// sort order; the bars' scale, colour and position follow the fade.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 #include "base/math/CVector.h"
 #include "base/UnkAtExit.h"

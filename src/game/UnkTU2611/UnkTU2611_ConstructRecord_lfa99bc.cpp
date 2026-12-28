@@ -1,6 +1,6 @@
 // UnkTU2611 (tools/tu_map.py unit 2611): the default constructor of a sub-area's 0x188-byte record: empty ids,
 // empty lists, the sub-record built and reset, the nine ids set to the empty id and the id list cleared.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "base/reflection.h"

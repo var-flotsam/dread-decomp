@@ -1,6 +1,7 @@
 // Unit 1442 of tools/tu_map.py: refreshes the owner's ground AI, then either probes the ground along the
 // owner's down axis (char-class AI in mode 2) and keeps the hit, or checks the movement's velocity against
-// the current track edge and flips the direction when it disagrees. Names and layouts are placeholders.
+// the current track edge and flips the direction when it disagrees.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/CVector.h"
 #include "base/math/Matrix44.h"
 #include "base/math/Vector3.h"

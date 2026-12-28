@@ -1,6 +1,7 @@
 // Copy assignment (returns this) of a growable array of 0x50-byte elements: destroys the current
 // elements, reserves the other array's capacity and appends a copy of each of its elements (an
 // assignment to itself changes nothing).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game_s2/UnkItem50.h"
 
 struct UnkRange_4dce50 {

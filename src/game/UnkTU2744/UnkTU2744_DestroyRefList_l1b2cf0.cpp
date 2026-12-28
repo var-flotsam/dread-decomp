@@ -1,6 +1,6 @@
 // Unit 2744 (gui/scripts/guimanager.lua): the destructor of a pooled list of counted references: the
 // nodes are released twice (as the derived and then the base class), the block pool is torn down.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/BlockFreeList.h"
 #include "base/global/CRntVector.h"
 #include "game/UnkTU2744.h"

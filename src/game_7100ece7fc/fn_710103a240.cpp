@@ -1,5 +1,6 @@
 // Copy constructor of a pair of path-id lists: each list copies its settings, reserves the
 // source's capacity and appends a copy of every id.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkResPathVec.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CFilePathStrId.h"

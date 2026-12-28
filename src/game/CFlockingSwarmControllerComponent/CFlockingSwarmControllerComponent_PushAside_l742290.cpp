@@ -1,6 +1,7 @@
 // CFlockingSwarmControllerComponent unit: keeps a point on its side of a link between two swarm
 // members: when the link's gap is negative, the point is pushed along the link's normal, turned
-// towards the point's side, by the gap (at most field_0x5c). Names and layouts are placeholders.
+// towards the point's side, by the gap (at most field_0x5c).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/CVector.h"
 #include "base/math/UnkSegment2D.h"
 #include "game/CSwarmControllerComponent.h"

@@ -1,7 +1,8 @@
 // From unit 237 of tools/tu_map.py (0x71001afb24-0x71001b1228), msapi::res::CProgramResource's
 // unit (its static initialiser is src/game_s1/fn_71001b10b0.cpp): a program resource's variants.
 // The resource keeps a table of (key, variant) pairs whose first entry is the fallback, and a
-// variant for when the table is empty. Names and layouts are placeholders.
+// variant for when the table is empty.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 
 struct UnkProgramVariant {

@@ -1,5 +1,5 @@
 // CMeleeComponent unit: whether any listed owner's linked object has its flag set.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/FixedVector.h"
 #include "types.h"
 

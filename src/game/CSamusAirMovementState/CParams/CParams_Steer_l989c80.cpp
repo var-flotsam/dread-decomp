@@ -1,6 +1,7 @@
 // The CSamusAirMovementState::CParams unit: the air state's horizontal steering. It picks the speed the input
 // asks for, lets a turn or a faster start through unless a push or a dash melee holds the player, and hands
-// the resulting velocity to the movement. Names and layouts are placeholders.
+// the resulting velocity to the movement.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 
 #include "base/math/Vector3.h"

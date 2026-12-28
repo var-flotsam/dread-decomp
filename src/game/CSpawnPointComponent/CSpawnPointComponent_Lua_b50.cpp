@@ -1,6 +1,7 @@
 // A spawn point's update when it spawns `actor`: resolves the weak reference to its spawner once
 // (fn_710023b580), tells the spawner's object (vf_0x178) and calls the Lua function named at +0xd8
-// with the owner and the actor. Names and layouts are placeholders.
+// with the owner and the actor.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CFilePathStrId.h"
 #include "game/CDrop.h"
 #include "game/CSpawnPointComponent.h"

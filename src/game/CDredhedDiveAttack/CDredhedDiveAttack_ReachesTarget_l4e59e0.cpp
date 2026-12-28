@@ -1,6 +1,6 @@
 // CDredhedDiveAttack's unit: whether the target is in a 300 by 50 box set 150 ahead of a point of the owner's
 // model and, unless the attack's flag at +0x34 is set, has an animation that is not a floor slide.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/CVector.h"
 #include "base/math/Matrix44.h"
 #include "base/reflection/UnkClassGetters.h"

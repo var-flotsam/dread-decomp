@@ -2,7 +2,8 @@
 // or the swarm already has too many alerted members, the alert spreads to the members of its group (or
 // of every active group) that accept it, each alerted in turn; otherwise the member leaves: its
 // position is added to the controller's sum, it plays the billboard's effect, or its group lets it go
-// (fn_7100748234 once the group is empty). Names and layouts are placeholders.
+// (fn_7100748234 once the group is empty).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "base/reflection/CClass.h"
 #include "base/reflection/UnkClassGetters.h"

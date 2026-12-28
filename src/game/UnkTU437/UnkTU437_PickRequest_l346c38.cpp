@@ -1,6 +1,6 @@
 // Unit 437 (CAimComponent): builds the animation request for the aim, by how the owner moves and by how much
 // room its two probes find, and tells which kind of request it is (`kind`) and the angle to turn (`angle`).
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "base/global/timeline/TLayers.h"
 #include "game/ActionInsertRequest.h"

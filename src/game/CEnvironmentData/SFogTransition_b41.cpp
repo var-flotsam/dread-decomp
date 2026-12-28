@@ -1,5 +1,6 @@
 // CEnvironmentData::SFogTransition unit (tools/tu_map.py, the name from reflection): a reflected getter that returns a copy of the
-// CFilePathStrId at +0x8 of the object at 8 as a reflected value. Names and layouts are placeholders.
+// CFilePathStrId at +0x8 of the object at 8 as a reflected value.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CFilePathStrId.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "base/reflection/UnkReflValue.h"

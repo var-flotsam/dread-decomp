@@ -4,7 +4,7 @@
 // list's length, nearest-point and bounds queries, the reflected function's registration and
 // parameter list, the point array's resize and insert, and the reflected-collection helpers
 // (iterator begin/end, iterator value move/assign, destructor) for the arrays the unit reflects.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 
 #include "UnkClone.h"

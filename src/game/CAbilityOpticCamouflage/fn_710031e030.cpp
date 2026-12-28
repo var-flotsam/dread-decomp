@@ -2,7 +2,8 @@
 // sorted by the float at +0x24 in ascending order. The first handle is assigned out of line by
 // fn_710031d208, the second by fn_71002a5d1c; the plain members are copied as one block, as an
 // implicit copy does. The swaps are inlined in the game's copy despite their size, so the entry has
-// its own always-inline swap with std::swap's steps. Names and layouts are placeholders.
+// its own always-inline swap with std::swap's steps.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <algorithm>
 #include "types.h"
 

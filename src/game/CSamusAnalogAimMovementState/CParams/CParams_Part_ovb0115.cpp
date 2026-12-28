@@ -1,6 +1,7 @@
 // CSamusAnalogAimMovementState::CParams's unit (tools/tu_map.py unit 1456): the key of one of two string ids
 // of the game manager's id table (game/UnkGameManagerIdTable.h), +0xcb0 when the owner's flag (+0x38, its
-// +0x3a8) is set, +0xfd8 otherwise. Names are placeholders.
+// +0x3a8) is set, +0xfd8 otherwise.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkGameManagerIdTable.h"
 #include "types.h"
 

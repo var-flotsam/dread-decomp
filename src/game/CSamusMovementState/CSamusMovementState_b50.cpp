@@ -2,7 +2,7 @@
 // proceed: not while fn_71009e1310 holds for the object at +0x38; when the owner's (+0x30) flag
 // (+0x2b0, +0x360) is set, only if its animation component (+0x220) has a CCharClassIgnoreAimTrack
 // (fn_710117b348); then unless the owner's ghost aura ability (CAbilityGhostAura) is in state 2.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/CAbilityEnergyWave.h"

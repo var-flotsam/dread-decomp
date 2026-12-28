@@ -1,7 +1,8 @@
 // CCharClassGrappleBeamComponent unit (tools/tu_map.py unit 1275). fn_710081622c: the deleting
 // destructor of the object fn_7100589b94 destroys (same vtable; CCharClassGoliathXBurstProjectionBombMovement.cpp):
 // the string id at +0xd8 released, the two strings at +0x98 and +0x68 destroyed, the base destructor
-// fn_710097b294, then operator delete. Names and layouts are placeholders.
+// fn_710097b294, then operator delete.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"
 #include "game/CCharClassGoliathXBurstProjectionBombMovement.h"

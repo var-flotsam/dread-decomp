@@ -1,7 +1,7 @@
 // CScenario unit (tools/tu_map.py unit 2735): the scenario's destructor. Resets the managers that hold
 // scenario state (creating them on first use), clears the layers, hands back the objects it registered and
 // releases its path list, then destroys its members and runs the base destructor.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkCloneHelpers.h"
 #include "base/UnkDestructors.h"
 #include "base/UnkListedPath.h"

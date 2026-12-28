@@ -1,7 +1,7 @@
 // Unit 2542 (tools/tu_map.py): constructor of the 0x60-byte startup singleton src/engine/UnkStartupManagers.cpp
 // creates (g_unk_7172758b18). Two interface bases (vtables at +0 and +8) and a member at +0x10 built by
-// fn_7100db2fb4(member, 0, 0xe); the class's own vtable group then replaces both. Names and layout are
-// placeholders.
+// fn_7100db2fb4(member, 0, 0xe); the class's own vtable group then replaces both.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 
 extern void* g_unk_7101aa93c8[];

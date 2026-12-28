@@ -1,6 +1,6 @@
 // nn::atk unit 2772: decodes DSP-ADPCM samples (14 to an 8-byte frame) from a sample position on into 16-bit
 // output, keeping the frame header and the last two samples in the context.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 
 struct UnkAtkAdpcmContext_l22ec90 {

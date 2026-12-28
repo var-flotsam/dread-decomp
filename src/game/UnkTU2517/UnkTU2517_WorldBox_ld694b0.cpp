@@ -1,6 +1,7 @@
 // Unit 2517 of tools/tu_map.py (a 2D collision shape): the shape's two corners (+0xa8, +0xb0) moved by a
 // transform's translation (+0xc, +0x1c, +0x2c of a 3x4 matrix), ordered into the min and max of a 3D box at
-// the translation's z. Names and layouts are placeholders.
+// the translation's z.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/CVector.h"
 #include "game/UnkBox3.h"
 #include "game/UnkBoxTransform.h"

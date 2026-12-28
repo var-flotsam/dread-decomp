@@ -2,6 +2,7 @@
 // layout) with an out-of-line Reserve: appending grows like PushBack (including its hang);
 // inserting shifts the later elements up by copying each into the next slot and releasing the
 // old one. Two array types (one Reserve each) have two Insert copies each.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "game/UnkTU432.h"
 #include "game_s2/UnkRefPtr.h"

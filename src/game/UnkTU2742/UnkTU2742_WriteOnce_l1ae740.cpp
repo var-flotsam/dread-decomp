@@ -1,6 +1,6 @@
 // Unit 2742: writes a sized byte buffer (its size, then its bytes) into a property bag under a key that has no
-// record yet: it goes to the end of the stream and a record of kind 'c' is appended. Names and layouts are
-// placeholders.
+// record yet: it goes to the end of the stream and a record of kind 'c' is appended.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkHashStream.h"
 #include "game/PropertyBag.h"
 #include "game/UnkRecordLookup.h"

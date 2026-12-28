@@ -3,7 +3,8 @@
 // +0x1f0: in a track of the class of fn_7100d2ee28 the sub-object gets fn_710117ab64 with 1 and the
 // hidden g_unk_71726fd808 and the component fn_710024fa0c with false; otherwise the sub-object is sent
 // hash 0x7531238cb72381d8 under the usual track kind with mode 0 (UnkSpitSend,
-// src/game_s2/UnkSpitSend.h). Names are placeholders.
+// src/game_s2/UnkSpitSend.h).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../game_s2/UnkSpitSend.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "game/CActorComponent.h"

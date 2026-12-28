@@ -1,6 +1,7 @@
 // sound::CSoundManager unit: creates a sound events definition (an array of owning pointers at +0x58 and
 // a table at +0x80), runs its post-construction slot and loads it by key, destroying it when the load
-// fails. Names and layouts are placeholders.
+// fails.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkCache.h"
 #include "base/UnkResKey.h"
 #include "base/core/CAsset.h"

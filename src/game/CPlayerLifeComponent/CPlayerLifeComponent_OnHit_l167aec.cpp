@@ -1,6 +1,7 @@
 // CPlayerLifeComponent (unit 2716): reacts to a hit. Picks the hit direction, lets the attacker's
 // component answer the hit, passes the resulting push to the player's movement and, for hit kinds
-// 4 and 5, sends the game manager an event with the push's direction. Names and layouts are placeholders.
+// 4 and 5, sends the game manager an event with the push's direction.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 
 #include "base/global/CFilePathStrId.h"

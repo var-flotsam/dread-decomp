@@ -1,6 +1,7 @@
 // CHecathonAIComponent's unit (unit 865): after the behaviour-tree base update the owner is added to the AI
 // manager's set at +0x2b8, weak handles to what fn_7100382150 finds for the two links' actors are kept, then
-// the state is reset from the tunable and the attack is reset. Names and layouts are placeholders.
+// the state is reset from the tunable and the attack is reset.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/CountedRef.h"
 #include "game/CCharClassHecathonAIComponent.h"
 #include "game/CHecathonAIComponent.h"

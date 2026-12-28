@@ -1,7 +1,8 @@
 // CFlockingSwarmControllerComponent unit: after the base update, puts the swarm's free tile blockers
 // along its way: one between the two slots of each active member that is moving into or out of the
 // current group (once per slot), and one on each path segment that members of the current group span.
-// The blockers placed are listed for the group (+0x140). Names and layouts are placeholders.
+// The blockers placed are listed for the group (+0x140).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "base/math/CVector.h"
 #include "game/CFlockingSwarmControllerComponent.h"

@@ -1,6 +1,6 @@
 // Unit 1443 of tools/tu_map.py: updates a movement state. It steps the body, copies the body's
 // translation and angles to the movement, follows the link and turns the second transform.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/reflection/CClass.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"

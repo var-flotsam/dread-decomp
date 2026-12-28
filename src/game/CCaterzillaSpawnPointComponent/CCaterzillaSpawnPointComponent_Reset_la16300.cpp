@@ -1,6 +1,6 @@
 // CCaterzillaSpawnPointComponent unit (1527): after the base spawn point's step, resets the wave state and
 // resolves the linked spawn point; by the spawn order one of the pair leads and the other follows.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/CountedRef.h"
 #include "base/reflection/UnkReflStatics.h"
 #include "game/CGameLink.h"

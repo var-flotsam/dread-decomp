@@ -3,6 +3,7 @@
 // appended to the first (once per entry). The index moves on after an erase, as in the
 // original. The two lists sit at `Offset` + 8 and `Offset` + 0x30. Three more take the last
 // object off the first list, set its flag and append it to the second.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "game/CLightManager.h"
 #include "game/UnkTU290.h"

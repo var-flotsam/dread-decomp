@@ -1,6 +1,6 @@
 // Unit 365 ("navmesh::CNavMeshGenerator"; no reliable name): joins two outlines into a new one, walking
-// each from a start index, then drops both source outlines from the list. Names and layouts are
-// placeholders.
+// each from a start index, then drops both source outlines from the list.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 #include "base/UnkNoArg.h"
 #include "base/UnkVtableList.h"

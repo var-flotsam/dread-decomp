@@ -1,6 +1,6 @@
 // A unit with no known name (unit 210): once per frame, fills the emitter's vertex buffer for its particles
-// from the frame's shared vertex block, or returns its slots when it has none. Names and layouts are
-// placeholders.
+// from the frame's shared vertex block, or returns its slots when it has none.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkSlot_b0235.h"
 #include "game/UnkTU182.h"
 #include "game/UnkTU210.h"

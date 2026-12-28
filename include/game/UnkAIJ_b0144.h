@@ -1,6 +1,7 @@
 #pragma once
 // The UnkTU2702 AI component's layout as far as it is known: the owner at 0x30 and the current and
-// previous modes at 0x14570. Names and layout are placeholders.
+// previous modes at 0x14570.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 
 struct UnkModeOwner_l0ff6f4;

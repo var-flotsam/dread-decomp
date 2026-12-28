@@ -1,6 +1,7 @@
 // Unit 1601 (CThermalDeviceComponent): the copy assignment of the slot that holds a callback set inline or behind a
 // pointer, the callback-set array's push of a copy and its copy and move "set at index" slots, and the component's
-// destructor. Names and layouts are placeholders.
+// destructor.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/ErasedValueVector.h"
 #include "base/CountedRef.h"
 #include "base/global/CRntVector.h"

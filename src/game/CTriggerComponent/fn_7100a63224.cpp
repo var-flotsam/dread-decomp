@@ -1,5 +1,6 @@
 // Move constructor of a record of two string ids, plain fields and an array: the moved-from ids
 // become the empty string and the moved-from array gives up its buffer.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "base/global/CRntVector.h"
 #include "base/global/UnkTwoStepStrId.h"

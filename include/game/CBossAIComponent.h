@@ -2,7 +2,7 @@
 
 // CBossAIComponent: functions and globals of this translation unit that other files use (tools/tu_map.py unit 549,
 // 0x71003ab520-0x71003b11d0). One declaration per function: include this instead of declaring one.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "game/UnkRecord_7101147868.h"
 #include "types.h"

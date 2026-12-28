@@ -1,5 +1,6 @@
 // GUI::CMapMenuController's unit (1689): selects the marker after or before the selected one, or the one nearest
-// to the middle of the map when none is selected, and moves the map onto it. Names and layouts are placeholders.
+// to the middle of the map when none is selected, and moves the map onto it.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkDestructors.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"

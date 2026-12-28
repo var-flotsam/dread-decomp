@@ -2,7 +2,8 @@
 // definition, value-initialised (the whole object is cleared first, as `new (p) T()` does): the base (vtable
 // g_unk_7101a21718, the empty string id base::global::CStrId::Empty() copied to +0x8), then this class's vtable
 // (g_unk_7101a221d0) and -1 in the words at +0x10..+0x28.
-// The copy constructors are in CSamusLegsBoneControlDef_CopyCtor_b48.cpp. Names and layouts are placeholders.
+// The copy constructors are in CSamusLegsBoneControlDef_CopyCtor_b48.cpp.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/global/CStrId.h"

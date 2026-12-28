@@ -1,5 +1,6 @@
 // CScorpiusAIComponent's unit: unregisters the component from its manager, then removes its entity's id
-// from the id list of the game manager's owner. Names and layouts are placeholders.
+// from the id list of the game manager's owner.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkGameManager.h"
 #include "game/UnkTU0.h"
 #include "game/UnkTU2553.h"

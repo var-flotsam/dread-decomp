@@ -2,12 +2,14 @@
 
 // CGunComponent: functions and globals of this translation unit that other files use (tools/tu_map.py unit 1304,
 // 0x710083751c-0x71008424e4). One declaration per function: include this instead of declaring one.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "base/reflection/CClass.h"
 #include "base/UnkCountedDeferredSet.h"
 #include "types.h"
 
+struct UnkGunDispatcher_l841f60;
+struct UnkGunEvent_l841f60;
 struct UnkAuraGunOwner;
 struct UnkGunComponent;
 struct UnkGunComponent_l838f20;  // the component as its destructor reads it
@@ -43,3 +45,4 @@ void fn_710083ec2c(void* gun);
 void fn_710085ab38(UnkSamusGunComponent_b50* gun);
 void fn_7100841270(void* target, void** slot);
 void fn_7100841838(base::UnkCountedDeferredSet<void>* self, void* value);
+void fn_7100841f60(UnkGunDispatcher_l841f60* self, UnkGunEvent_l841f60 event);

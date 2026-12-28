@@ -1,5 +1,5 @@
 // Unit 208: evaluates three Hermite key curves at a time and writes the results into a vector.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 
 #include "types.h"
 

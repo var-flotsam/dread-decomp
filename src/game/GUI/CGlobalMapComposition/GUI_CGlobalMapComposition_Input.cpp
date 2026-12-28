@@ -1,7 +1,8 @@
 // GUI::CGlobalMapComposition (unit 1680 of tools/tu_map.py, the name from reflection): two identical
 // handlers that, when the global input holder (created on first use) has a pad input object, the composition
 // has its object at +0x5f0 and the pad holds button 0x2000 (virtual slot 0x30, pad 0xfd),
-// pass that object to fn_7100b26470. Names and layouts are placeholders.
+// pass that object to fn_7100b26470.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "game/GUI/CGlobalMapComposition.h"
 #include "game/UnkTU0.h"

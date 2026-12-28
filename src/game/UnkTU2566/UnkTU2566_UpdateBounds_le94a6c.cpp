@@ -1,6 +1,7 @@
 // UnkTU2566 (the minimap's unit): recomputes the minimap's bounds from its base
 // rectangle, the area's and map's rectangles, the current area's points and the markers, and
-// limits them around the focus while the view is held. Names and layouts are placeholders.
+// limits them around the focus while the view is held.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "base/math/CVector.h"
 #include "game/UnkMinimapRect.h"

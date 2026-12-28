@@ -8,6 +8,7 @@
 // CMovementComponent's destructor (fn_71010d092c) drops both of each hit, and a copy (fn_71010d0fc8) takes
 // them through fn_71002a5d1c, which points the slot at the weak handle of what the source's handle points
 // to. Where a member's name rests on more than those functions, the comment says what.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/CVector.h"
 #include "types.h"
 

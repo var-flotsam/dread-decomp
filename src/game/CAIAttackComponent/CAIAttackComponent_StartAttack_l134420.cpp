@@ -1,6 +1,6 @@
 // CAIAttackComponent unit (tools/tu_map.py unit 2705): fn_7101134420 starts an attack on the component
-// unless the owner's AI is in state 2, under the given id or the attack's own. Names and layouts are
-// placeholders.
+// unless the owner's AI is in state 2, under the given id or the attack's own.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "game/CAIAttackComponent.h"
 #include "game/CAttack.h"

@@ -2,7 +2,8 @@
 // points to (fn_0x28). The object is value-initialised (cleared), then the char class base constructor
 // (fn_71008fd5b0) runs; it sets the vtable, an empty file-path id at +0x80 and cleared fields after it, then makes
 // the post-construction virtual call (slot 3). Defined under the `void()` symbol
-// src/reflection/CCharClassWaterPoolComponent.cpp declares. Names and layouts are placeholders.
+// src/reflection/CCharClassWaterPoolComponent.cpp declares.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CFilePathStrId.h"
 #include "types.h"
 

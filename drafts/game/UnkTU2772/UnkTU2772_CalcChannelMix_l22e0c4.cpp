@@ -1,6 +1,7 @@
 // nn::atk unit 2772: works out one channel's gains for an output device: its six speaker volumes, given as such
 // or taken from its pan and surround pan, folded down for the device's output mode and laid out over the
-// receiver's buses (a voice may bring its own value). Names and layouts are placeholders.
+// receiver's buses (a voice may bring its own value).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkTU2772.h"
 #include "game/UnkTU99.h"
 #include "types.h"

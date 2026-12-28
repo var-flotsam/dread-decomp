@@ -1,6 +1,6 @@
 // Unit 1102 (CXParasiteAIComponent hint): grows the table of colour bindings and their keys to hold
-// `capacity` entries, moving the bindings over and destroying the old ones. Names and layouts are
-// placeholders.
+// `capacity` entries, moving the bindings over and destroying the old ones.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 #include <string.h>
 

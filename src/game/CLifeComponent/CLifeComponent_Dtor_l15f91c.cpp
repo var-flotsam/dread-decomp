@@ -1,7 +1,7 @@
 // CLifeComponent's unit (tools/tu_map.py unit 2715): the life component's base destructor (fn_710115f91c):
 // destroys and frees the entries at +0x218, releases the two sets of lists (last first), destroys the two
-// strings, drops the reference at +0x48, then runs the component base destructor. Names and layouts are
-// placeholders.
+// strings, drops the reference at +0x48, then runs the component base destructor.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntString.h"
 #include "base/global/CRntVector.h"
 #include "game/CLifeComponent.h"

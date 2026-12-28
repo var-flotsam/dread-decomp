@@ -4,8 +4,8 @@
 // +0x208 object whose count (fn_71009e8590) is above 1. fn_7100473378: after the base step
 // (fn_7101106af4), when the flag at +0x48 is set and +0x14b84 is still 0, sets +0x14b84 to 1 with the
 // tuning's chance (+0x50), unless the state machine (+0x1170 count, +0x1178 node) is in a state other
-// than the two at +0x14a18 and +0x14a90, both itself and in its child (+0x18). Names and layouts are
-// placeholders.
+// than the two at +0x14a18 and +0x14a90, both itself and in its child (+0x18).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CCharClassChozoRobotSoldierAIComponent.h"
 #include "game/UnkActor.h"
 #include "game/UnkTU1501.h"

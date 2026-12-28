@@ -1,6 +1,7 @@
 // CChozoWarriorXLandAttack unit: on a kind-1 event for the landing track, turns the owner toward the side its
 // target is on (when it would face away, through the navigation object at +0x298) and plays the matching landing
-// animation on the owner's animation (+0x220). Names and layouts are placeholders.
+// animation on the owner's animation (+0x220).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/Matrix44.h"
 #include "base/math/Vector3.h"
 #include "game/UnkActionSend.h"

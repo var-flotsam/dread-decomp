@@ -1,5 +1,6 @@
 // CScorpiusFXComponent's unit: spreads the component's effects along a line, one step apart: those between the two
-// limits are placed and switched on, the others are switched off. Names and layouts are placeholders.
+// limits are placed and switched on, the others are switched off.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/Vector3.h"
 #include "game/UnkSwitchObject.h"
 #include "game/UnkTU134.h"

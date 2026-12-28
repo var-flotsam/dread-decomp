@@ -1,7 +1,8 @@
 // game::logic::collision::CPolygonCollectionShape's unit (tools/tu_map.py): its reflected copy and move
 // constructors. Each copies the base shape (fn_7100d6c0e4), sets the vtable, copies or moves the
 // member at +0xa8 (fn_7100123f1c, fn_7100123f58), copies the flag at +0xe8 and starts an empty array
-// (allocator flags 7) at +0xf0 instead of copying it. Names and layouts are placeholders.
+// (allocator flags 7) at +0xf0 instead of copying it.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/global/CRntVector.h"

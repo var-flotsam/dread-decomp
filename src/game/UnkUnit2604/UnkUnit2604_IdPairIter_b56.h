@@ -3,7 +3,8 @@
 // Unit 2604 (tools/tu_map.py; no reflected class): iterators over linked lists whose current element is
 // kept in a two-state variant (the shape of src/game/CLightManager/UnkListIterVariantNext_b43.cpp).
 // State 1 holds an object with two string ids at +0 and +8, released in reverse. Sync makes the variant
-// the pair {node, node + 8} when there is a node, else resets it. Names and layouts are placeholders.
+// the pair {node, node + 8} when there is a node, else resets it.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkDestructors.h"
 #include "types.h"
 

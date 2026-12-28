@@ -1,6 +1,6 @@
 // Unit 212: sets up a skeleton's bone: its local matrix, its matrix in the skeleton (the parent's times its own), on
 // request a matrix to blend and the inverse of its first one, its name and its place among the parent's children.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/global/CRntVector.h"

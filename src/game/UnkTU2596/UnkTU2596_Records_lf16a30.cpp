@@ -1,6 +1,6 @@
 // Unit 2596: the rewards screen's records step: updates its twenty-five record panels, shows those whose
 // time has come, and after three and a half seconds either moves on (a finished entry) or fades.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/GUI/CLabel.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkGuiDisplayObject.h"

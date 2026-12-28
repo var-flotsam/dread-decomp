@@ -1,7 +1,8 @@
 // Unit 1176 (hint 'CCentralUnitComponent'): lets go of the Emmy the central unit holds. Drops the handle at
 // +0x6d8 when it refers to `emmy` (and stops if it refers to another one), resets the render pass colour when
 // the Emmy's character class has its flag set, notifies every door Emmy FX component and requests state 7 from
-// the state machine at +0x30 ("none" 8). Names and layouts are placeholders.
+// the state machine at +0x30 ("none" 8).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../UnkSmRequest_A5_b73.h"
 #include "base/math/CVector4D.h"
 #include "base/math/UnkZeroVector4.h"

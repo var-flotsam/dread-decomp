@@ -1,6 +1,6 @@
 // Unit 90 of tools/tu_map.py (no class hint): the version writer's (UnkVersionWriter_A1_b71.cpp)
-// stack of 32-byte entries, one per nested value being written; these pop the last one. Names and
-// layouts are placeholders.
+// stack of 32-byte entries, one per nested value being written; these pop the last one.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntFile.h"
 #include "base/reflection/CClass.h"
 #include "game/UnkTU80.h"

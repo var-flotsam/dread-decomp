@@ -1,6 +1,7 @@
 // SLogicPathNode unit: moves an entry (0x50 bytes: a vtable, an array of points, a flag and three
 // cleared words) into an array of them at an index, shifting the later entries up one place (growing
-// the array first when it is full): CRntVector::Insert written out. Names and layouts are placeholders.
+// the array first when it is full): CRntVector::Insert written out.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/global/CRntVector.h"

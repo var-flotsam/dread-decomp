@@ -1,7 +1,7 @@
 // CAudioComponent's unit: placing the sounds marked for it. Each one takes the point the owner's
 // component at +0x228 gives for the sound's name (when the name is set and is not one of two ids of
 // the game's table), or else the owner's position, and its sound is moved there (fn_7100105ebc).
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "base/global/StringPool.h"
 #include "base/snd/SoundHandle.h"

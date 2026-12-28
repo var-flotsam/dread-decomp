@@ -1,6 +1,7 @@
 // CBatalloonAIComponent's unit (tools/tu_map.py unit 583): while the owner stands still in state 4 and its
 // enemy movement's animation plays (not kind 11), a timer runs; past 0.5 it resets the state's path. Then it
-// stores the owner's position for the next frame. Names and layouts are placeholders.
+// stores the owner's position for the next frame.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/CAnimationComponent.h"

@@ -1,6 +1,7 @@
 // Unit 99 (base::snd::CSoundSystemATK): the sound thread's update. It runs the queued commands, updates the sounds,
 // ends the effect being faded out, lets the engine step and reports the eight sound players' state to the second
-// queue. Names and layouts are placeholders.
+// queue.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkNoArg.h"
 #include "base/snd/UnkSoundSystemATK.h"
 #include "game/UnkMutexLock.h"

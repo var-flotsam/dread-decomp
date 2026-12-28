@@ -1,6 +1,7 @@
 // CCollisionComponent's unit: picks a named collision object from the owner's facing direction (its
 // forward vector's x past +-0.5 selects one of two id table names) and resets and re-registers the
-// record that carries that name. Names and layouts are placeholders.
+// record that carries that name.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntString.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"

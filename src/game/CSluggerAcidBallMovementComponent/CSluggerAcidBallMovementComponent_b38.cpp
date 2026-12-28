@@ -2,7 +2,8 @@
 // the launcher (when the settings ask for it) to the velocity, copies two settings and, the first
 // time, switches the flag at +0xf9 on and calls vf_0x260. With it, the same update of
 // CVulkranMagmaBallMovementComponent (fn_71006df774, its own unit), whose direction is flattened and
-// capped. Names and layouts are placeholders.
+// capped.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CProjectileMovement.h"
 #include "game/UnkKraidCreatureVec.h"
 #include "game/UnkTU2523.h"

@@ -1,6 +1,7 @@
 // CInventoryComponent unit (tools/tu_map.py unit 2710): when the owner is the player, shows the amount on the
 // HUD and the reserve tank; then tops up the current missiles and power bombs from their maxima and refreshes
-// the owner's missile guns. Names and layouts are placeholders.
+// the owner's missile guns.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "base/reflection/CClass.h"
 #include "base/reflection/ReflectedAttributes.h"
@@ -107,7 +108,7 @@ static inline void TopUp_l14477c(UnkSuppliesInventory_l14477c* items, const CGam
                                  const CGameBBPropID& max) {
     const f32* amount = FindAmount_l14477c(items, max);
     if (amount && *amount > 0.0f)
-        fn_7101142a28(reinterpret_cast<UnkInventory*>(items), current, true, true, true, *amount, 0.0f);
+        fn_7101142a28(reinterpret_cast<UnkInventory*>(items), current, *amount, true, true, true, 0.0f);
 }
 
 void fn_710114477c(UnkSuppliesOwner_l14477c* self, f32 amount) {

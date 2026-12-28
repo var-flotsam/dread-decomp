@@ -1,6 +1,7 @@
 // From unit 1634 of data/tu_map.csv (base::reflection): the unit's static initialiser. It registers the
 // persistence types: TPersistenceTargetFlagset, gameeditor::CGameModelRoot, gameeditor::EPersistenceTarget
-// and its vector, and the converters between them. Names and layouts are placeholders.
+// and its vector, and the converters between them.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/reflection.h"
 #include "base/reflection/CClass.h"
 #include "base/reflection/ReflectedAttributes.h"

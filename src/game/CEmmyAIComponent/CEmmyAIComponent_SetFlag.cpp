@@ -1,6 +1,7 @@
 // In the CEmmyAIComponent unit: a reflected setter of the flag at +0x14c14 of the object (when the
 // value changes it stores it and runs the update fn_7100540dd0; it returns the empty value), and a
-// setter of the flag at +0x27720 that runs a virtual on change. Names are placeholders.
+// setter of the flag at +0x27720 that runs a virtual on change.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/reflection/UnkReflValue.h"
 #include "game/UnkTU811.h"
 #include "types.h"

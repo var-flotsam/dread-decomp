@@ -2,6 +2,7 @@
 // removes the owner's object at +0x2a0 from its registry when it is in it, clears the pointers in
 // the list at +0x78 (when the owner has a manager at +0x280), unregisters the counted reference at
 // 0xb8 and releases it.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "game/CChozoCommanderGroundAttack.h"
 #include "game/CChozoCommanderZeroLaserAttack.h"

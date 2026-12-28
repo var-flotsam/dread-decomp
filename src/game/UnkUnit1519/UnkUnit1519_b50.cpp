@@ -1,7 +1,8 @@
 // Unit 1519 (tools/tu_map.py; no reflection hint): fn_7100a0f210 sets two vector parameters of the
 // owner's (+0x18) render object (+0x150, then +0x88): the colour (0, 1, 1, alpha) at +0x14c and
 // (x, y, 0, value) at +0x15c, each mirrored into the buffer of the binding at +0x1f0 / +0x1f8 when
-// there is one. Names and layouts are placeholders.
+// there is one.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/color/CColor4F.h"
 #include "base/math/CVector.h"
 #include "game/UnkTU132.h"

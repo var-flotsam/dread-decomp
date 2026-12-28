@@ -64,6 +64,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import data_map  # noqa: E402
 import decl_check  # noqa: E402
 import tu_map  # noqa: E402
+from dread.names import GUESSES  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "build" / "decl_plans"
@@ -318,7 +319,7 @@ def header_text(header: str, mine: list[Planned]) -> str:
     lines = ["#pragma once", "",
              f"// {name}: {what} {UNIT_HEADER}{unit['index']},",
              f"// {unit['start']}-{unit['end']}). One declaration per symbol: include this instead of declaring one.",
-             "// Names and layouts are placeholders.",
+             GUESSES,
              *[f'#include "{h}"' for h in sorted({h for p in mine for h in p.includes})], '#include "types.h"', ""]
     return "\n".join(lines + [f"{k} {t};" for t, k in sorted(types.items())]) + "\n"
 

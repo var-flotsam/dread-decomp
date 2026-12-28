@@ -3,7 +3,8 @@
 // is copied, given the component's scale (+0x58) and its matrix passed to the render manager
 // (fn_7100219e64). Creating (fn_7100936da0): with a model path (+0x48) and no instance yet, the game
 // manager's model for the path (fn_7100e04a54) is instanced at that matrix (fn_7100219dd0) and shown
-// as fn_71009f1988 says (fn_7100219e58). Names and layouts are placeholders.
+// as fn_71009f1988 says (fn_7100219e58).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/Matrix44.h"
 #include "base/global/CFilePathStrId.h"
 #include "game/CSceneComponent.h"

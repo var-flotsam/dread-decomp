@@ -1,6 +1,6 @@
 // Unit 1501 (CSamusMovement): picks the contact to slide along (the current one, or the first of the contacts whose
 // height lies in a band) and writes which side it goes to; a fast movement only slides on a 45-degree slope.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 
 #include "base/UnkCountedArray.h"

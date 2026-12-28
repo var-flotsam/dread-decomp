@@ -1,6 +1,6 @@
 // Unit 151 (tools/tu_map.py): resizes an array of 0x20-byte entries (a count, then the entries from +4): new entries
 // are built by fn_710014d930; entries cut off release their owned block (fn_7100083c00) and their string id.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkDestructors.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CFilePathStrId.h"

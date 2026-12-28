@@ -1,7 +1,7 @@
 #pragma once
 
 // CDropterDiveAttack (tools/tu_map.py unit 778): the attack's layout as its start and its update use it.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/CVector.h"
 #include "types.h"
 

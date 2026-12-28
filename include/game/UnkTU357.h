@@ -2,7 +2,7 @@
 
 // UnkTU357: functions of this translation unit that other files call (tools/tu_map.py unit 357,
 // 0x710028659c-0x71002871cc). One declaration per function: include this instead of declaring one.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/CVector.h"
 #include "types.h"
 

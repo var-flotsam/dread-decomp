@@ -1,7 +1,7 @@
 // Unit 222: the destructor of a keyed array of records by 8-byte key (values at +8, keys at +0x10,
 // count at +0x18, allocator at +0x28; 0x98-byte records), the shape of fn_71000dc294
 // (src/base/reflection/UnkReflKeyedB0_b44.cpp); the records are destroyed by fn_710019506c.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "game/UnkTU212.h"
 #include "types.h"

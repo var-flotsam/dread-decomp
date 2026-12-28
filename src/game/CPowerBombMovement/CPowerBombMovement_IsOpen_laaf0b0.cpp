@@ -1,6 +1,7 @@
 // CPowerBombMovement unit (tools/tu_map.py, unit 1612): whether the point at `pos` plus `dir` (turned by the
 // owner's angles) is open: nothing is hit on the way, or the hit is a breakable tile group the movement
-// accepts. Names and layouts are placeholders.
+// accepts.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/CVector.h"
 #include "base/math/Vector3.h"
 #include "base/reflection/UnkClassGetters.h"

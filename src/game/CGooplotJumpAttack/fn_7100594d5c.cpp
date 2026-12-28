@@ -1,6 +1,6 @@
 // CGooplotJumpAttack unit (tools/tu_map.py): sets the jump attack's state (0 to 3) and runs what entering
 // it does: plays the state's animation, registers the owner with the manager, or sweeps for a landing hit.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../game_s2/UnkSpitSend.h"
 #include "base/UnkDestructors.h"
 #include "base/global/CRntVector.h"

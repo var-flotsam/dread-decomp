@@ -1,6 +1,7 @@
 // CShakernautDoubleGroundShockAttack's unit: whether the attack can start: the base attack's check
 // (fn_7100360b84), except that when the actor's target has an object at +0x208 that fn_71009e12d0
-// accepts, it cannot. Names and layouts are placeholders.
+// accepts, it cannot.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkActor.h"
 #include "game/UnkAttack.h"
 #include "game/CAttack.h"

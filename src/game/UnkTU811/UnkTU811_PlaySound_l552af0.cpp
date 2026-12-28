@@ -1,5 +1,6 @@
 // UnkTU811 (CEmmyAIComponent's unit): plays the EMMI's sound g_unk_71726e2058 at the entity's position,
-// fading out the one started before (the handle at +0x29528). Names and layouts are placeholders.
+// fading out the one started before (the handle at +0x29528).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CStrId.h"
 #include "base/snd/UnkSound.h"

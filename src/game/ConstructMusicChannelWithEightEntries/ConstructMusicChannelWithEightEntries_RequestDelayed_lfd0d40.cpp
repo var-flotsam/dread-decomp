@@ -1,5 +1,6 @@
 // Unit 2635: asks a state machine (+0x30) for state `id` once `delay` has run out; with no delay the machine
-// switches at once. Names and layouts are placeholders.
+// switches at once.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkUpdatedStateMachine.h"
 #include "types.h"
 

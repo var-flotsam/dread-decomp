@@ -2,7 +2,8 @@
 // events, sends the "destroyed" id, makes the "_DEBRIS" colliders solid, stores the flag in the scenario's
 // blackboard section, plays the destruction on the timeline and animation and listens for its end (or shows the
 // model's debris parts when the owner has neither), raises "<name>_DemolitionBlock_Destroyed", then runs the
-// base life component's handler. Names and layouts are placeholders.
+// base life component's handler.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/CountedRef.h"
 #include "base/UnkStrIdTable.h"
 #include "base/global/CRntString.h"

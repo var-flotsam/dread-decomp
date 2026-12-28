@@ -1,6 +1,7 @@
 // CChozoRobotSoldierAIComponent unit: the component's sides of a goal cell: the side nearest the goal
 // through the navigation mesh (fn_710027b780, with the query's filter narrowed by fn_7100474f80 to sides
-// at or below the goal), else the base's (fn_710110f318). Names and layouts are placeholders.
+// at or below the goal), else the base's (fn_710110f318).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "base/math/CVector.h"
 #include "game/UnkNavMeshCallback.h"

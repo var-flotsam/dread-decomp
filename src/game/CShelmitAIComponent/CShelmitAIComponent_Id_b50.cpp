@@ -1,6 +1,7 @@
 // CShelmitAIComponent unit (tools/tu_map.py). fn_71006bc188 gives the id for an event: the empty id,
 // or for event 12 the unit's id (g_unk_71727071d8) when the owner's (+0x30) animation component
-// (+0x220) is in state 12 (fn_7101178e6c). Names and layouts are placeholders.
+// (+0x220) is in state 12 (fn_7101178e6c).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "game/CAnimationComponent.h"
 #include "types.h"

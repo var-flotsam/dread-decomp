@@ -1,6 +1,7 @@
 // The CSamusAirMovementState::CParams unit: the air state's update. It runs the base movement state's update,
 // counts its air timers, runs its steps while the machine stays in the air state (15), and while falling in a
-// jump track sends the tweak-jump-to-fall action's track (or a default one). Names and layouts are placeholders.
+// jump track sends the tweak-jump-to-fall action's track (or a default one).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../../game_s2/UnkSpitSend.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "game/CSamusAirMovementState/CParams.h"

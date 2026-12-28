@@ -1,5 +1,6 @@
 // Unit 811 (CEmmyAIComponent hint): drops the top of the heap of targets that starts the component, ordered
-// by the sum of two floats of each target. Names and layouts are placeholders.
+// by the sum of two floats of each target.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <algorithm>
 #include <new>
 

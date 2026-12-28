@@ -1,7 +1,8 @@
 // sound::CMusicManager::CTunableMusicManager's unit: fills the two requests a music id stands for. The id
 // is looked up in the manager's first map (definitions held by pointer), then in its third (held in
 // place); each part of the definition fills the first or the second request and appends its file
-// paths. Names and layouts are placeholders.
+// paths.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "base/global/UnkPooledId.h"
 #include "game/CChozoCommanderAIComponent.h"

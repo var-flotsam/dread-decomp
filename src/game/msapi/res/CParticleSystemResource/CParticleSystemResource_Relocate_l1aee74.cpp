@@ -1,6 +1,6 @@
 // Unit 236 (msapi::res::CParticleSystemResource): moves the pointers in the resource block's six linked
-// lists, and in the data their entries refer to, from one base address to another. Names and layouts are
-// placeholders.
+// lists, and in the data their entries refer to, from one base address to another.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkBlockRelocation.h"
 #include "types.h"
 

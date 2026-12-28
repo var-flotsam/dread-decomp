@@ -1,6 +1,6 @@
 // CChozoWarriorXAIComponent's unit: after the base step for an ended attack, when it is the component's attack at
 // +0x14b78, that attack is enabled and the attack before the last one was the same, runs fn_7101105e14 with 0.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkTU2702.h"
 #include "types.h"
 

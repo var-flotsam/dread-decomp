@@ -2,6 +2,7 @@
 // at +0x528, +0x658, +0x7e8, +0x8e8, +0x9f0 and +0xb38, a growable array at +0xc40 (flags 0xf) and
 // another sub-object at +0xc78, sets a few flags and finishes in vtable slot 0x18. The members are
 // addressed by offset; their types are unknown.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/global/CRntVector.h"

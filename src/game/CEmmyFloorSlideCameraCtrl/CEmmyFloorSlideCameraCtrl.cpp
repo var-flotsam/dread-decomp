@@ -1,7 +1,8 @@
 // CEmmyFloorSlideCameraCtrl: its constructor (fn_71007d3700). The camera controller base constructor
 // fn_71010ed044, the vtable, a cleared flag at +0x1d8 and 24 bytes at +0x1dc, 3 at +0x28, a set flag at
 // +0x35, the floats 0 and 0.3 at +0x1f4, then the class-entry pass of base::core::CBaseObject
-// (fn_7100023854). Names and layouts are placeholders.
+// (fn_7100023854).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/core/CBaseObject.h"
 #include "game/CCameraCtrl.h"
 #include "game/CEmmyFloorSlideCameraCtrl.h"

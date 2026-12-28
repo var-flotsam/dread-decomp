@@ -1,7 +1,7 @@
 // CPositionalSoundComponent unit (tools/tu_map.py unit 2711): its update. While the listener is within the
 // component's range of the owner, a looping sound (bLoop) follows the owner (or a model joint) and is stopped when
-// it drifts out; a sound that doesn't loop is launched again after each fLaunchEvery. Names and layouts are
-// placeholders.
+// it drifts out; a sound that doesn't loop is launched again after each fLaunchEvery.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 
 #include "base/global/CFilePathStrId.h"

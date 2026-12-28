@@ -2,7 +2,8 @@
 // destructor of a class there. The member at +0x650 is destroyed out of line (fn_71004dbc70); the
 // base's destructor (fn_71006c54dc in src/game/CCharClassStartPointComponent/fn_710116baf4.cpp) is
 // inlined: its vtable, the string id at +0x640, the member at +0x510 (fn_71006c0074), then its own
-// base destructor (fn_7100416e80). Names and member types are placeholders.
+// base destructor (fn_7100416e80).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkDestructors.h"
 #include "game/CCharClassBehaviorTreeAIComponent.h"
 #include "game/CCharClassSluggerSpitAttack.h"

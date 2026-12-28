@@ -1,5 +1,6 @@
 // The game::logic::collision::CCollider unit: moving a collider (game/logic/collision/UnkCollider188.h) into
-// place. Names and layouts are placeholders.
+// place.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "game/logic/collision/CCollider.h"
 #include "game/logic/collision/UnkCollider188.h"

@@ -1,7 +1,8 @@
 // CAutsniperShootAttack's unit (tools/tu_map.py unit 576): the attack's per-frame update and its mode
 // switches. The attack keeps a state (+0x50) and an aiming mode (+0x54, 2 while the shot is locked, when
 // the animation key 0xf4061ff25a2163d6 is set on the owner's animation component and the aim sound is
-// stopped). Names and layouts are placeholders.
+// stopped).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/UnkZeroVector3.h"
 #include "base/math/Matrix44.h"
 #include "base/math/CVector.h"

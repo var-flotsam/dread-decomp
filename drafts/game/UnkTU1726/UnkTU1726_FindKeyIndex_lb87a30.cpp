@@ -1,5 +1,5 @@
 // UnkTU1726: returns which of three global keys the object's id (+0x20) equals, or 0x7fffffff.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 
 struct UnkKey {

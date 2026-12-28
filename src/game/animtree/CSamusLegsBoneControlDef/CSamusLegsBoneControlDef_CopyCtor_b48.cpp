@@ -1,8 +1,8 @@
 // animtree::CSamusLegsBoneControlDef unit (tools/tu_map.py): copy constructors of the bone control
 // definition (fn_71002e9378 and fn_71002e93e8 are the same code): the base (vtable
 // g_unk_7101a21718, string id at +0x8), then this class's vtable (g_unk_7101a221d0) and the plain
-// fields at +0x10..+0x33 (see fn_71002e9464.cpp for the assignment). Names and layouts are
-// placeholders.
+// fields at +0x10..+0x33 (see fn_71002e9464.cpp for the assignment).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/global/CStrId.h"

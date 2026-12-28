@@ -2,7 +2,7 @@
 // camera (fn_7100defcec), unless the actor's facing (its matrix's +0x8, fn_710002614c on its transform
 // at +0x38) rules it out for the event's side (+0x18: 1 only when facing left, 2 only when facing
 // right), the camera gets the event's id (+0x10) and near value (+0xc) (fn_71010e4a78).
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/Matrix44.h"
 #include "game/CCameraComponent.h"
 #include "game/UnkGameManager.h"

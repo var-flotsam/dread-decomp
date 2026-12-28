@@ -4,6 +4,7 @@
 // 0x71007bf170-0x71007c0710). One declaration per function: include this instead of declaring one.
 // Names are placeholders; the drop's layout and its table's constructor (fn_71007bf550) are in
 // game/CDropLayout.h.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 
 struct UnkDropVec3_b44a2;

@@ -6,6 +6,7 @@
 // two derived configurations (fn_71009feb78, fn_71009ffc90) work out the angle and the speed and try the trajectory.
 // fn_71009f9ea8 tells which of two is the better shot: one whose trajectory was found first, then by how close each
 // ends to its target, then the newer.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/CVector.h"
 #include "game/CollisionHit.h"
 #include "types.h"

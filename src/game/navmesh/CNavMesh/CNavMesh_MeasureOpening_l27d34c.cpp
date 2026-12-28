@@ -1,6 +1,7 @@
 // navmesh::CNavMesh: how wide the opening at a side of a cell is, up to `width`: the side's own width and, for an
 // upright or level side, that of the open sides in line with it in the neighbouring cells on both ends; for a
-// slanted one, how far the rays along its normal get from its two ends. Names and layouts are placeholders.
+// slanted one, how far the rays along its normal get from its two ends.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 
 #include "base/math/CVectorOps.h"

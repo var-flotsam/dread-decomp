@@ -1,6 +1,7 @@
 // behaviortree::CHyperDashAttackAction's unit (tools/tu_map.py, unit 662): launches the dash. Sets the
 // height band from the commander's base height, aims it at the target, starts the effect and the dash
-// action on the owner and listens to the owner's animation. Names and layouts are placeholders.
+// action on the owner and listens to the owner's animation.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../../game_s2/UnkSpitSend.h"
 #include "base/math/Matrix44.h"
 #include "base/math/Vector3.h"

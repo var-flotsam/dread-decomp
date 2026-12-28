@@ -1,6 +1,6 @@
 // CTakumakuDashAttack's unit: how long the dash attack still takes, from the charge countdown (or the
 // character class's minimum charge time), the start animation and the dash animation's remaining part.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "base/reflection/ReflectedClass.h"
 #include "base/reflection/UnkClassGetters.h"

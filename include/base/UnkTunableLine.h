@@ -4,6 +4,7 @@
 // inline buffer after it. The tunables' registry and its text helpers (fn_710013c834 replaces text in
 // one) build these on the stack; the runtime asset path keeps one as a guarded static. Members by
 // their uses; the names and the layout are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 
 #include "base/global/CRntString.h"
 #include "base/global/CRntStringAssign.h"

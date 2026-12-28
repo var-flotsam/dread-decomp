@@ -4,7 +4,8 @@
 // at +0x28 of the owner). A preset's groups (fog, vertical fog, cube map, ...: the members of
 // CEnvironmentData, whose transition types reflection names) each have their values, the time
 // each value fades over, and a list of transitions that override those times when the visuals
-// change from the named preset. Names and layouts are placeholders.
+// change from the named preset.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <algorithm>
 
 #include "base/global/CFilePathStrId.h"

@@ -2,8 +2,8 @@
 // is a main menu whose pop-up (+0x540) is a GUI::CPopUpComposition (as fn_7100afb5f8), marks the pop-up
 // (+0x3a0) and shows "#GUI_FILESELECT_OPTIONS_PROMPT_SECOND_CONFIRM" with accept and back texts and two
 // callbacks on the button (fn_7100afb878 on accept, fn_7100afb874 on back) through fn_7100b5fde0 (as
-// src/game/CMapAcquisitionComponent/CMapAcquisitionComponent_Question_ovb0090.cpp). Names and layouts
-// are placeholders.
+// src/game/CMapAcquisitionComponent/CMapAcquisitionComponent_Question_ovb0090.cpp).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"

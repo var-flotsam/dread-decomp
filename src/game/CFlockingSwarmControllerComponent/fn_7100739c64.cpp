@@ -1,7 +1,7 @@
 // CFlockingSwarmControllerComponent unit: the swarm's leader, chosen once and cached at +0x2a0: among
 // the active members (0x148 bytes each) standing on the navigation mesh, one outside the excluded
-// group first, then the highest rank within its group, then the smallest distance. Names and layouts
-// are placeholders.
+// group first, then the highest rank within its group, then the smallest distance.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "base/math/CVector.h"
 #include "game/CFlockingSwarmControllerComponent.h"

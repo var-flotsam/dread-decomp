@@ -3,6 +3,7 @@
 // that refers to them (state 2) while the pointer is set. Each function builds one from the pointer held by its first
 // argument and assigns it to the second: the value and the pointer are copied and the target's pair is rebound to the
 // target's own members (or reset). The in-place second value is destroyed out of line. Two record sizes.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntString.h"
 #include "game/UnkBoundPair.h"
 #include "game/UnkBoundRef.h"

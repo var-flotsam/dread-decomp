@@ -1,6 +1,6 @@
 // The clone of a callable a std::function wraps in unit 108 of tools/tu_map.py (a vtable and one
-// captured word, allocated with operator new); the vtable symbol is its address point. Names and
-// layouts are placeholders.
+// captured word, allocated with operator new); the vtable symbol is its address point.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "types.h"

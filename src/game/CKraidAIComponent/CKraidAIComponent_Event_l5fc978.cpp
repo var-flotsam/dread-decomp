@@ -1,7 +1,8 @@
 // The CKraidAIComponent unit. fn_71005fc978, the event handler: for an event of the usual track kind whose
 // id hash is 0xdd97b56941457ece, sets the weight of the anim tree's (owner +0x220) layer node
 // g_unk_71726f3798 to 0 (kind 1) or to 1 and sends the tree a fixed request with mode 1 (kind 3). Always
-// returns true. Names and layouts are placeholders.
+// returns true.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../game_s2/UnkSpitSend.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"

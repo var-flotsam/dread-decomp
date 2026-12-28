@@ -1,5 +1,6 @@
 // behaviortree::CFollowRouteAction's unit (tools/tu_map.py unit 485): fn_7100388344 hands the owner's AI
-// navigation a kind-7 parameter block aimed at the route target's path. Names and layouts are placeholders.
+// navigation a kind-7 parameter block aimed at the route target's path.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkAIComponent.h"
 #include "game/UnkTU365.h"
 #include "game/behaviortree/CGoToWallFronPathAction.h"

@@ -1,6 +1,7 @@
 // CAreaFXComponent unit (tools/tu_map.py unit 1263): loads the effect actor the definition names, keeps a
 // weak handle to it, scales its model to the rectangle and places it at the rectangle's centre, then starts
-// its timeline. Names and layouts are placeholders.
+// its timeline.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "base/math/CVector.h"
 #include "base/reflection/UnkClassGetters.h"

@@ -8,6 +8,7 @@ import unittest
 from tools.tests import _path  # noqa: F401
 import decl_check
 import decl_plan
+from dread.names import GUESSES
 
 UNITS = [
     {"index": "7", "start": "0x7100000100", "end": "0x71000001ff", "class_hint": "game::CFoo", "hint_source": "reflection",
@@ -169,7 +170,7 @@ class Plan(unittest.TestCase):
         ])
         self.assertEqual(dict(why), {})
         text = decl_plan.header_text("include/game/CFoo.h", planned)
-        self.assertIn('// Names and layouts are placeholders.\n#include "base/global/CId.h"\n#include "game/UnkVec.h"\n'
+        self.assertIn(GUESSES + '\n#include "base/global/CId.h"\n#include "game/UnkVec.h"\n'
                       '#include "types.h"\n', text)
         old = '#pragma once\n#include "game/UnkVec.h"\n#include "types.h"\n\nvoid fn_7100000111();\n'
         self.assertEqual(decl_plan.extended(old, planned),

@@ -1,6 +1,7 @@
 // behaviortree::CHyperDashAttackAction's unit (tools/tu_map.py, unit 662): the node's run. While the dash
 // track plays, steps the dash by its phase (+0x6c); before the dash has started, tries to start it and
-// otherwise gives up the attack order. Names and layouts are placeholders.
+// otherwise gives up the attack order.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "game/CAttackComponent.h"

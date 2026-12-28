@@ -1,7 +1,7 @@
 // CRedenkiSwarmControllerComponent's unit (tools/tu_map.py unit 977): every active group follows its path: when its
 // node is behind it, it moves on to the next node at another place, turning when the path bends; then its
-// distance, direction, side offset and speed are updated. True when a group ran out of path. Names and layouts
-// are placeholders.
+// distance, direction, side offset and speed are updated. True when a group ran out of path.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 #include "base/math/CVectorOps.h"
 #include "base/math/Vector3.h"

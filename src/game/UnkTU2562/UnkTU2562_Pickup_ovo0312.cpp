@@ -2,7 +2,8 @@
 // a default drop request handed to the billboard singleton (fn_7100e225e4, like fn_7100e2c124 in
 // UnkTU2562_Billboard_ovb0208.cpp), and picking up an item (fn_7100e2e8a4): unless the player's smart object
 // (fn_71006eb114) holds an object that is busy, the item's amount goes to the actor's life (fn_7101160348)
-// and, with bit 0 of flags, the player is told (fn_7101023f04). Names and layouts are placeholders.
+// and, with bit 0 of flags, the player is told (fn_7101023f04).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkNoArg.h"
 #include "base/color/CColor4F.h"
 #include "base/global/CFilePathStrId.h"

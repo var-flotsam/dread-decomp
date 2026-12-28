@@ -1,6 +1,6 @@
 // Unit 365 ("navmesh::CNavMeshGenerator"): whether a point may be used between two neighbours: at a
-// full weight, a neighbour fails it when the point is not clear of the other point. Names and
-// layouts are placeholders.
+// full weight, a neighbour fails it when the point is not clear of the other point.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/CVector.h"
 #include "types.h"
 

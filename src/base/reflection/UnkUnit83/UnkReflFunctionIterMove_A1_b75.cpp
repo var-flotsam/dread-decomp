@@ -1,7 +1,8 @@
 // Unit 83 (base::reflection): the move helper (CType+0x38) of the iterator value over a keyed
 // array of reflected functions (CFunction, 0xb8 bytes) and their names: base::UnkIterValue
 // keyed by a string id, moved with refl_IterValueMove. The function's move constructor is the one
-// of src/base/reflection/UnkUnit83/UnkReflFunctionArrayInsert_b62a1.cpp. Names are placeholders.
+// of src/base/reflection/UnkUnit83/UnkReflFunctionArrayInsert_b62a1.cpp.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkCollectionIter.h"
 #include "base/global/CStrId.h"
 #include "base/global/UnkTwoStepStrId.h"

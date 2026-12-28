@@ -1,6 +1,6 @@
 // Unit 259: projects the near and far corners of a box, seen along a direction from a point, and
 // returns their depths mapped to [0, 1].
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/CVector4D.h"
 #include "game/UnkMat4f.h"
 #include "game/UnkMatrixArg_l1d54e0.h"

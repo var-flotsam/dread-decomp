@@ -1,6 +1,6 @@
 // GUI::CMapMenuController's unit (tools/tu_map.py unit 1689): sets the teleport prompt's two button
-// labels (select, confirm or none; cancel) and refreshes both buttons. Names and layouts are
-// placeholders.
+// labels (select, confirm or none; cancel) and refreshes both buttons.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "game/GUI/CLabel.h"
 #include "game/UnkGuiDisplayObject.h"

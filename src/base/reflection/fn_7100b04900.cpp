@@ -3,6 +3,7 @@
 // then its reflected types: a class or enum type built from its name and linked into the global list of types
 // (fn_710009ec00, which does not read the byte it is given), and for enums a pair of converter records (to
 // and from the integer type) registered with fn_71000a16c4.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkLoadingScreenData.h"
 #include "base/reflection.h"
 #include "base/reflection/UnkClassGetters.h"

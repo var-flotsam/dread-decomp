@@ -1,7 +1,7 @@
 // UnkTU2702 (CAIComponent's unit): points the owner's "dissolve" and "dissolveinternal" parts against the
 // death direction, then places and turns the death effects of the unit's table (at the death position or
 // at the owner plus an offset), tinting "deathparticles_melee" by the player's best suit.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/Matrix44.h"
 #include "base/global/CStrId.h"
 #include "base/math/CVector4D.h"

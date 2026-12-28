@@ -1,5 +1,6 @@
 #pragma once
 
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 
 // The six id lists fn_7100ee7134 empties (src/game_hi/fn_7100ee7134.cpp: two string-id lists and

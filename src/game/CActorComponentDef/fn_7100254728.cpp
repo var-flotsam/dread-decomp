@@ -2,6 +2,7 @@
 // fn_7100711508 (which returns false): fn_7100254728 and fn_7100254784. Each is followed by a
 // setter that ignores its argument (fn_7100254770, fn_71002547cc). Called only through their
 // function descriptors.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 
 #include "base/reflection/ReflectedAttributes.h"
 #include "base/reflection/UnkReflValue.h"

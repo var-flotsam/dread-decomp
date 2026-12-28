@@ -1,8 +1,8 @@
 // CAIAttackComponent unit (tools/tu_map.py unit 2705): after a hit (fn_7101136f28), when the owner's
 // AttackFailAction track names an action, plays it and turns the owner: to face sideways along the hit (and,
 // for a hit that asks for it, moved onto the target's height), else upright along its own facing. A move is
-// swept through the collision world first and stops short of what it would hit. Names and layouts are
-// placeholders.
+// swept through the collision world first and stops short of what it would hit.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/Matrix44.h"
 #include "base/math/CVector.h"
 #include "base/reflection/CClass.h"

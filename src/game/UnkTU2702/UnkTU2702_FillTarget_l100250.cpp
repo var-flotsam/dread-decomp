@@ -1,6 +1,6 @@
 // Unit 2702 (hint CAIComponent): unless the owner's target is held (its +0x200 object answers
-// fn_7100979ef0, or it has a climbing track), writes the target's position to `out`. Names and layouts are
-// placeholders.
+// fn_7100979ef0, or it has a climbing track), writes the target's position to `out`.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/Vector3.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "game/CCharacterMovement.h"

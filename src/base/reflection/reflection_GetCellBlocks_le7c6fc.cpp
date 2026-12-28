@@ -1,5 +1,6 @@
 // Unit 2565 (tools/tu_map.py): the getter of the reflected property "aGridCellBlocks": the block ids of the
-// grid cells the object at +8 lists, as a vector in a reflected value. Names and layouts are placeholders.
+// grid cells the object at +8 lists, as a vector in a reflected value.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "base/reflection/CTypedValue.h"
 #include "base/reflection/UnkReflValue.h"

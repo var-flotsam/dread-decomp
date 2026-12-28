@@ -1,5 +1,6 @@
 // CHeatableShieldComponent's unit: for the entry keyed by `key` in the flat map at +0x40 (0xd0-byte
-// values, u64 keys at +0x48, count at +0x50), sets the flag at +0xa2 and clears +0x60. Names are placeholders.
+// values, u64 keys at +0x48, count at +0x50), sets the flag at +0xa2 and clears +0x60.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 
 struct UnkHeatableShieldEntry_A5_b66 {

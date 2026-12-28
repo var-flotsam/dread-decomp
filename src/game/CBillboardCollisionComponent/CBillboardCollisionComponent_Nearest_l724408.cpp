@@ -1,6 +1,6 @@
 // CBillboardCollisionComponent's unit: sweeps a moving point against a circle around each live key of
 // the billboard the query names and keeps the contact nearest to the given one.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/UnkContact2D.h"

@@ -1,5 +1,6 @@
 // Unit 1646: a blackboard upgrade step: unless the blackboard already has the section that area names,
-// adds that area to the list of areas the "MINIMAP" section stores. Names and layouts are placeholders.
+// adds that area to the list of areas the "MINIMAP" section stores.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkCloneHelpers.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"

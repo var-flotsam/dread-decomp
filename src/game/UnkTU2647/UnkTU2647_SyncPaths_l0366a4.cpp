@@ -1,6 +1,6 @@
 // Unit 2647 (sound::CAudioPreset): makes an object's file-path list match another: paths the other lacks are
 // released from the sound manager and removed, then the other's new non-empty paths are taken and appended.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/UnkDestructors.h"

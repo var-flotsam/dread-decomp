@@ -1,7 +1,8 @@
 // CProfessorDoorComponent: its constructor (fn_71007ddd8c). The component base constructor
 // fn_71010c4148, the base class's vtable, the string-id list at +0x40 (fn_71007d762c), three cleared
 // flags at +0x78, then its own vtable and the class-entry pass of base::core::CBaseObject
-// (fn_7100023854). Names and layouts are placeholders.
+// (fn_7100023854).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/core/CBaseObject.h"
 #include "game/CComponent.h"
 #include "game/CEmmyWakeUpComponent.h"

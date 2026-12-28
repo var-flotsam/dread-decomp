@@ -1,6 +1,7 @@
 // Move-assignment of a 0xc8-byte record: releases and takes over each string id (leaving the
 // pool's empty string), assigns its string with its own storage out of line (fn_710007eaa0)
 // and copies the plain values.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"
 #include "base/global/UnkTwoStepStrId.h"

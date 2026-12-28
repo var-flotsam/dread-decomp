@@ -1,7 +1,8 @@
 // Unit 1117 of tools/tu_map.py (no class hint): places the object on its path. Along the path's main
 // axis (fixed, or the longer side of the path's bounds), finds the two points around the goal (a set
 // position, or the player's), then clamps the goal to them or interpolates the other coordinate
-// between them, and records the distance from the owner. Names and layouts are placeholders.
+// between them, and records the distance from the owner.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 
 #include "game/UnkGameManager.h"

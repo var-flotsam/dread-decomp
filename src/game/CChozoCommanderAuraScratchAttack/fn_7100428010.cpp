@@ -1,6 +1,7 @@
 // When the owner faces the target (the sign of its direction's x equals the sign of the x offset to
 // the target) and the target's object at +0x1b8 fails a test, hands the owner's component at +0x240
 // to fn_71004554d8 if its class is the commander AI component.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/Matrix44.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"

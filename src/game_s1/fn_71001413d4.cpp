@@ -2,6 +2,7 @@
 // +0x28. Out-of-line angle and scale getters of three of them (each derives and caches the value
 // on first use), and two that apply a transform to the node while keeping their own scale
 // (fn_7100140f8c, fn_7100145f80).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkXformNode.h"
 
 struct UnkXformHolder_0x40 {

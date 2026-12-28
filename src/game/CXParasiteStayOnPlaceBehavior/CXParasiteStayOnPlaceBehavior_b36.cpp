@@ -1,7 +1,8 @@
 // Two identical copy assignments in the CXParasiteStayOnPlaceBehavior unit (as those of
 // CXParasiteGoTransformBehavior_b36.cpp, without the member at +0x60): the three words at +0x8 are
 // copied as a block, then the handle at +0x58, the word at +0x50 and the array at +0x28 are
-// assigned. Names and layouts are placeholders.
+// assigned.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/ErasedValueVector.h"
 #include "base/CountedRef.h"
 #include "types.h"

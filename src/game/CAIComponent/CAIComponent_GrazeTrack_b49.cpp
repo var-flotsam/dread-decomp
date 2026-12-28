@@ -1,6 +1,7 @@
 // CAIComponent (tools/tu_map.py unit 2702): whether the owner's character class (the animation component
 // at +0x220 of the owner at +0x30) allows graze tracking: it has a CCharClassAllowGrazeTrack and neither a
-// CCharClassTurnTrack nor a CCharClassIgnoreGrazeTrack (fn_710117b348). Names and layout are placeholders.
+// CCharClassTurnTrack nor a CCharClassIgnoreGrazeTrack (fn_710117b348).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/reflection/UnkClassGetters.h"
 #include "game/UnkActor.h"
 #include "game/UnkAnimationComponent.h"

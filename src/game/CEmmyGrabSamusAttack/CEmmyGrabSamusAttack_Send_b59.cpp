@@ -2,8 +2,8 @@
 // (+0x8) animation (+0x220); then, under kind 0x7c5476647f60cdaa, the same id or, when the owner's AI
 // component (+0x240) is a CEmmyAIComponent in state 0 (+0x29ef0), the hash of the id's string followed by
 // g_unk_71726de700; when the first send went through, also sends the id to the player's animation and
-// returns that send's result. Descriptors as UnkSpitSend (src/game_s2/UnkSpitSend.h). Names are
-// placeholders.
+// returns that send's result. Descriptors as UnkSpitSend (src/game_s2/UnkSpitSend.h).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../game_s2/UnkSpitSend.h"
 #include "base/global/CRntString.h"
 #include "base/global/timeline/CEvent.h"

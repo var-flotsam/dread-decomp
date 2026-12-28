@@ -1,7 +1,8 @@
 // CPowerBombGun unit. fn_71008566f8: when the gun has nothing left to fire (vtable slot 0x1e0 gives
 // at most zero) and the player's inventory lacks the line bomb (ITEM_WEAPON_LINE_BOMB), gives the
 // actor the timeline key g_unk_710164ad30 and calls "OnBombEmptyPulse" on the in-game menu's HUD
-// (its vtable slot 0x1e8). Names and layouts are placeholders.
+// (its vtable slot 0x1e8).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "game/CInventoryComponent.h"
 #include "game/UnkGameBlackboard.h"

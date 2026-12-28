@@ -1,6 +1,7 @@
 // The clone of a callable a std::function wraps in unit 1036 of tools/tu_map.py (a vtable and one
 // captured word, allocated with operator new); a copy of fn_7100122d70
-// (src/base/UnkUnit108/UnkUnit108_CallableClone.cpp). Names and layouts are placeholders.
+// (src/base/UnkUnit108/UnkUnit108_CallableClone.cpp).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "types.h"

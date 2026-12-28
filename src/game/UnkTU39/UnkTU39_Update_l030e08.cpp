@@ -1,5 +1,6 @@
 // UnkTU39 (unit 39): counts down the timed values of a list, removing the ones whose time ran out,
-// and reports the list's last value when it changed. Names and layouts are placeholders.
+// and reports the list's last value when it changed.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkVtableList.h"
 #include "base/global/CStrId.h"
 #include "game/UnkTU39.h"

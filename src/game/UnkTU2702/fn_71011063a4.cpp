@@ -1,6 +1,6 @@
 // Unit 2702 (hint CAIComponent): an AI component's area box: the player's height as both corners'
 // depth and, around the owner's position, the owner's half extents. Zero when there is no player or owner.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkGameManager.h"
 #include "game/UnkTU2523.h"
 #include "game/UnkTU2553.h"

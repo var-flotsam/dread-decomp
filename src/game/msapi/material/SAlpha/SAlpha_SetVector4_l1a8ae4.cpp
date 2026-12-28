@@ -1,5 +1,6 @@
 // Unit msapi::material::SAlpha: finds a parameter by id (own ones first, then each group's) and copies
-// up to 16 bytes into its data. Names and layouts are placeholders.
+// up to 16 bytes into its data.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <cstring>
 
 #include "../../../../../src/game_s7/UnkIter.h"

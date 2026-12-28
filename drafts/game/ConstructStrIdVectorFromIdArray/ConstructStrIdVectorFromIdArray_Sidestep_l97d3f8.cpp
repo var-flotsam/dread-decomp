@@ -1,6 +1,7 @@
 // Unit 1449: moves the body sideways around what is at the aim's position: queries the collision tree with
 // the body's shape there, averages up to two hits, and steps to the side of the line to the target that the
-// hits are not on. Names and layouts are placeholders.
+// hits are not on.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/CVectorOps.h"
 #include "base/math/Matrix44.h"
 #include "base/math/Vector3.h"

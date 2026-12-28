@@ -1,8 +1,8 @@
 // A path query (tools/tu_map.py unit 1130, no class name), next to UnkNavPathQuery_b50.cpp's
 // fn_7100707c80: whether the path is finished. False without the object at +0x10 or when its
 // vf_0x80 says no; true when the current node index (+0x37fc8) is past the path list (+0x12ac8, its
-// vf_0x28) or the node (0x120-byte entries at +0x12ad4) lacks either link. Names and layouts are
-// placeholders.
+// vf_0x28) or the node (0x120-byte entries at +0x12ad4) lacks either link.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 
 struct UnkPathList_b67a4d {

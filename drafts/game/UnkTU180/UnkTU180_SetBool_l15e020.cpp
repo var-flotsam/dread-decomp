@@ -1,5 +1,6 @@
 // UnkTU180: writes a bool as a 0 or all-ones word into a uniform range of the current frame's buffer
-// and marks the block, its table and the global flag changed. Names and layouts are placeholders.
+// and marks the block, its table and the global flag changed.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkTU172.h"
 #include "game/UnkTU180.h"
 #include "game/UnkUniformTables.h"

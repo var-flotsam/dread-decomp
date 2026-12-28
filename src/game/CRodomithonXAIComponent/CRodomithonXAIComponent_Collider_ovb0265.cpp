@@ -1,6 +1,7 @@
 // CRodomithonXAIComponent's unit (tools/tu_map.py unit 988): finds (or creates through the container's slot 0x168) the
 // collider named by fn_7100666a7c in the owner's collision container (+0x2a0), places its body at the owner's
-// projected direction scaled by the entry's range and activates it. Names and layouts are placeholders.
+// projected direction scaled by the entry's range and activates it.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkAtExit.h"
 #include "base/math/Matrix44.h"
 #include "base/global/CStrId.h"

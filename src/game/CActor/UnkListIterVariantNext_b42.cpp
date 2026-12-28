@@ -3,7 +3,8 @@
 // next node; the variant is reset (state 1 holds an object destroyed out of line, state 2 a pair
 // of pointers) and, when there is a node, takes state 2 with the node and its payload at +8.
 // Reset is read twice as in src/base/animation/CBlendSpaceResource/UnkVariantHolderSet_b42.cpp (the
-// original does not merge the two reads of the state). Names and layouts are placeholders.
+// original does not merge the two reads of the state).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkTU341.h"
 #include "types.h"
 

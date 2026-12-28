@@ -3,7 +3,8 @@
 // element assignments): reset, copy the step, flags and allocator, reserve the other's capacity
 // (fn_7100c8b9c8), then append a copy of each element (fn_7100c8bba4) with the push-back inlined: the
 // capacity grows to the next multiple of the step, and a count that can't grow hangs, as in
-// base::global::CRntVector::PushBack. Names and layouts are placeholders.
+// base::global::CRntVector::PushBack.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "game/UnkElemA0Array_b42a3.h"
 #include "game/UnkTU2200.h"

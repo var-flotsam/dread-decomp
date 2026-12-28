@@ -3,6 +3,7 @@
 // CCameraComponent: functions and globals of this translation unit that other files use (tools/tu_map.py unit 2691,
 // 0x71010df6c0-0x71010e7f8c). One declaration per function: include this instead of declaring one.
 // Names and layouts are placeholders; the class is reflected/CCameraComponent.h.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/reflection/CClass.h"
 #include "base/global/CStrId.h"
 #include "game/CameraLists.h"

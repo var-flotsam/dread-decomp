@@ -1,6 +1,7 @@
 // Unit 852: removes `owner` from the record's list of counted weak references and, when it was the
 // record's current target, moves that on to the list's first entry (or to nothing when the list is now
-// empty). Names and layouts are placeholders.
+// empty).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkHandleList.h"
 #include "game/UnkRefList_l59cecc.h"
 #include "game/UnkTU852.h"

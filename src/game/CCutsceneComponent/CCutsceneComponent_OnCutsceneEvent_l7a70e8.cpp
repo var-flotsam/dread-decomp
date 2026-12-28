@@ -1,7 +1,7 @@
 // CCutsceneComponent's unit: what the component does as its cutscene goes on: when it starts, when it changes take
 // (the cutscene follows the component's actor), when the next component's cutscene can be readied, and when it ends
 // (the actors and listeners are told, some cutscenes leave the player in a given place, the next one is played).
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntString.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"

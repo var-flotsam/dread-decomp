@@ -1,5 +1,6 @@
 // Unit 2666 Lua bindings (fourth batch): arguments read from the script stack, forwarded to the game, sound,
-// render, GUI or script managers. Names and layouts are placeholders.
+// render, GUI or script managers.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <string.h>
 
 #include "../../../lib/lua/lua.h"
@@ -312,7 +313,7 @@ s32 RecoverMissiles(lua_State*) {
     }
     if (UnkInventoryOwner_b0162* player = reinterpret_cast<UnkInventoryOwner_b0162*>(fn_7100dec788(g_unk_7101d47310))) {
         if (UnkInventory* inventory = player->inventory)
-            fn_7101142a28(inventory, GetQualifiedId_b0162(g_unk_717275a1d8), true, true, true, amount, 0.0f);
+            fn_7101142a28(inventory, GetQualifiedId_b0162(g_unk_717275a1d8), amount, true, true, true, 0.0f);
     }
     return 0;
 }

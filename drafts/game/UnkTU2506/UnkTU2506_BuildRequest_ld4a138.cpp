@@ -1,5 +1,6 @@
 // Unit 2506: builds a request (fn_71006d4d4c) from a hit's settings, with the direction and the normal each
-// taken from the other one where the flags say that only that one is there. Names and layouts are placeholders.
+// taken from the other one where the flags say that only that one is there.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkNoArg.h"
 #include "base/math/Vector3.h"
 #include "game/CTakumakuAIComponent.h"

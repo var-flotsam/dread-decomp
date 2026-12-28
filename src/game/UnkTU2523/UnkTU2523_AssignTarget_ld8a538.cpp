@@ -1,6 +1,7 @@
 // Unit 2523 (CEntity hint): assignment of an object, given by a reference to its weak handle, to a
 // callback set behind a lazily resolved handle (vtable g_unk_7101a33fa0): builds a set resolved to the
-// object and moves it in. Names and layouts are placeholders.
+// object and moves it in.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/CountedRef.h"
 #include "base/ErasedValueVector.h"
 #include "base/UnkDestructors.h"

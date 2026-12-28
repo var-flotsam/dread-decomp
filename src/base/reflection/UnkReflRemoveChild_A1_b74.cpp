@@ -1,6 +1,7 @@
 // tools/tu_map.py unit 281 (base::reflection): drops a pointer from the owner's packed pointer list (data at 0xa8,
 // count at 0xb0; the gap is closed with memcpy as in the original), then hands it to the object at 0xa0
-// (fn_71001eed18) when there is one. Names and layout are placeholders.
+// (fn_71001eed18) when there is one.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/reflection.h"
 #include "types.h"
 

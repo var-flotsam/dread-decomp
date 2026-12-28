@@ -1,5 +1,6 @@
 // Unit 395 (base::reflection): the element at an index of an array of 16-byte records, growing the array up
-// to it with default records: CRntVector::GrowAt written out. Names and layouts are placeholders.
+// to it with default records: CRntVector::GrowAt written out.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "game/UnkArrayFill.h"
 #include "types.h"

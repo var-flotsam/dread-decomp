@@ -3,6 +3,7 @@
 // The boss rush results screens' GUI setup: compositions looked up through the GUI registry, and
 // their children found by name hash and class. Class names come from reflection (GUI::CLabel,
 // GUI::CSprite); names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 
 #include <functional>
 

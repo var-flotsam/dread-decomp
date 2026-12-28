@@ -1,5 +1,6 @@
 // Transforms a point by a 4x4 float matrix with the perspective divide: the translation column
 // is added to each row's dot product and every component is scaled by 1 / w.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkMat4f.h"
 #include "game/UnkXformNode.h"
 #include "types.h"

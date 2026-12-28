@@ -3,7 +3,7 @@
 // fn_710110c438 reports, refreshed through its vf_0x98 when its +0x60 flag is set) to +0x15d1c, clears
 // +0x15ec8, enters the mode the tunable asks for (+0x2c of g_tunable_char_class_chozo_commander_ai_component) and hooks the callback
 // fn_710045696c (link at +0x15f08) up to the owner's animation (+0x220).
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/reflection/ReflectedAttributes.h"
 #include "game/CAbilityGhostAura.h"
 #include "game/CAnimationComponent.h"

@@ -1,6 +1,7 @@
 // CChozoWarriorXUltimateGrabAttack's unit (tools/tu_map.py unit 718): starts the grab. Works out where the two
 // bodies stand, puts them there when asked, faces the animations, listens to both of them and hands the grab to
-// the player's grab component. Names and layouts are placeholders.
+// the player's grab component.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/UnkNoArg.h"

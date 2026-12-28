@@ -1,6 +1,7 @@
 // Stores the owner's aim component (when the object at 0x10 is a CCharClassAimComponent) at
 // 0x2b0 and copies three of its values (0x60, 0x58, 0x7c) into the owner; returns what
 // fn_71010c41bc gave. The component is read without a null check, as in the original.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "types.h"

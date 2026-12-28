@@ -1,6 +1,7 @@
 // Unit 2506 (no reliable name): the constructor of the 0x6b0-byte manager the startup code creates
 // (src/engine/UnkStartupManagers.cpp): its pools, its two group arrays reserved to 32 and 64 entries, a
-// collision hit query and cleared words. Names and layouts are placeholders.
+// collision hit query and cleared words.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/global/CRntSmallDictionary.h"

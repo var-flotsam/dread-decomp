@@ -1,7 +1,7 @@
 // CCooldownXBossAIComponent's unit: hands each non-null object of the part at +0x149a0's list (+0xc40, count
 // +0xc48) to fn_7100709f20 with the owner (+0x30), the key g_unk_7101649ba0 and 60, as the CHydrogigaAIComponent
 // message handler does for one (src/game/CHydrogigaAIComponent/CHydrogigaAIComponent_Spawn_A3_b62.cpp).
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CTentacle.h"
 #include "types.h"
 

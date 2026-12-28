@@ -1,6 +1,7 @@
 // Constructor of an object holding two records of the same layout (a vtable pair, cleared
 // words, defaults 10, 1 and 15, and a pointer from fn_7100083990), the second one without
 // its first vtable.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "game/CEmmyOverrideDeathPositionDef.h"
 #include "game/UnkPair.h"

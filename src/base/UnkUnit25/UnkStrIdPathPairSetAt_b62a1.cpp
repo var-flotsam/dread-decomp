@@ -2,8 +2,8 @@
 // type) of an array (base::global::CRntVector's layout) of string id and file-path id pairs, in the shape of
 // src/game/animtree/CAnimTreeDef/CAnimTreeDef_IdPairSetAt_b49.cpp: an index past the end of a
 // growable array first reserves (fn_710001e4e8) and constructs the new pairs as copies of the empty
-// ids (base::global::CStrId::Empty(), g_empty_file_path_id), then the pair is assigned member by member. Names and
-// layouts are placeholders.
+// ids (base::global::CStrId::Empty(), g_empty_file_path_id), then the pair is assigned member by member.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/global/CRntVector.h"

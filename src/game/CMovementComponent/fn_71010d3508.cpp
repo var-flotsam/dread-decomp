@@ -1,6 +1,6 @@
 // Reads or writes one of an object's named settings, some of them on the actor it is attached
-// to (position, angles). Unknown keys go to the base handler (fn_71010c4250). Layouts are
-// placeholders.
+// to (position, angles). Unknown keys go to the base handler (fn_71010c4250).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../game_s7/UnkPropS7.h"
 #include "game/UnkComponent.h"
 #include "base/global/CRntFile.h"

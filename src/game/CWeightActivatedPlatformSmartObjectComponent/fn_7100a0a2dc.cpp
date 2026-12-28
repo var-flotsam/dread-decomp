@@ -1,6 +1,7 @@
 // CWeightActivatedPlatformSmartObjectComponent unit (tools/tu_map.py, unit 1516): fn_7100a0a2dc returns the
 // platform's state machine (+0x180) to its "none" state 6, clears the "Finished" flag in the current scenario's blackboard
-// section when it is stored there, and makes the linked usable component unusable. Names and layouts are placeholders.
+// section when it is stored there, and makes the linked usable component unusable.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "game/CAbilityShinespark.h"

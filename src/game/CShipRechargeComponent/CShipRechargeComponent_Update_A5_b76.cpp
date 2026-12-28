@@ -6,8 +6,7 @@
 // internal globals into one block sorted by size, so each function's 8-byte statics (paths and guards)
 // come first, in the order the functions appear here, and the 0x70-byte sound descriptions after them.
 // A function built apart would find its description right after its own guards.
-//
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../UnkSmRequest_A5_b73.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CRntString.h"

@@ -1,6 +1,7 @@
 // Applies the pending mode at 0x54 (unless the state at 0x50 is 4 to 6 and `force` is clear):
 // mode 2 sends a message through the object at 0x220 of the owner, any other mode hands the
 // vector at 0x7c to fn_71003d5450.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CAnimationComponent.h"
 #include "game/CAutsniperShootAttack.h"
 #include "types.h"

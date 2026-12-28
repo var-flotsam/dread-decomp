@@ -1,6 +1,7 @@
 // Functions in the CCharClassLockOnMissileMovement unit. fn_7100ab9218 resets the movement state: the
 // start position from +0x40 (z cleared) at +0x62c, its rotation angles (fn_710007a7f0) at +0x638, two
-// words copied from the object at +0x30, then the two update steps. Names and layouts are placeholders.
+// words copied from the object at +0x30, then the two update steps.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkTU54.h"
 #include "game/UnkXformNode.h"
 #include "types.h"

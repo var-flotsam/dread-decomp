@@ -1,6 +1,7 @@
 // CAutsharpAIComponent unit (tools/tu_map.py unit 572): whether the way ahead is blocked: sweeps a segment
 // along the facing direction (turned along a steep floor) through the collision tree, else asks the fallback
-// check. Names and layouts are placeholders.
+// check.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/RefCounted.h"
 #include "base/math/CVector.h"
 #include "base/math/UnkSegment2D.h"

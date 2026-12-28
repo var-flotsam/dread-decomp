@@ -1,6 +1,7 @@
 // CTunableMenuHelperClass's unit (tools/tu_map.py): collects an item of the tunable menu into the table. A group
 // adds its name to the path while its children are collected; an item that names a tunable's field gets a record
-// with the path in brackets, its own name and the field's value as text. Names and layouts are placeholders.
+// with the path in brackets, its own name and the field's value as text.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkCloneRecords.h"
 #include "base/UnkCompared_0x30.h"
 #include "base/UnkNoArg.h"

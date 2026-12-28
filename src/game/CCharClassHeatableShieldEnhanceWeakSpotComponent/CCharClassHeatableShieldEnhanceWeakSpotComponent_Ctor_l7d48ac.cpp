@@ -1,5 +1,6 @@
 // CCharClassHeatableShieldEnhanceWeakSpotComponent: its constructor (fn_71007d48ac). Clears the object,
-// runs the base constructor, sets the vtable and six invalid (all-ones) words. Names and layouts are placeholders.
+// runs the base constructor, sets the vtable and six invalid (all-ones) words.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/core/CBaseObject.h"
 #include "game/CCharClassComponent.h"
 #include "types.h"

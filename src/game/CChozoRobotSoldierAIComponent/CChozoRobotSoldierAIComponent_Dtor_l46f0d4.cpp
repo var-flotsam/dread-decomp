@@ -1,6 +1,7 @@
 // CChozoRobotSoldierAIComponent's unit (tools/tu_map.py unit 694): the destructor. The array at +0x27768,
 // the three holders at +0x27628..+0x276f8, the path at +0x14b90, the hit and entry arrays, the callback
-// list at +0x14ad8, four attacks, then the boss AI component's destructor. Names and layouts are placeholders.
+// list at +0x14ad8, four attacks, then the boss AI component's destructor.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CChozoRobotSoldierCannonShotAttack.h"
 #include "base/UnkCloneHelpers.h"
 #include "base/UnkDestructors.h"

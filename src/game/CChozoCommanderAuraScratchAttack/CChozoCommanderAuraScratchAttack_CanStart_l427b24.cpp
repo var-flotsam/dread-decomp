@@ -1,6 +1,7 @@
 // CChozoCommanderAuraScratchAttack's unit (tools/tu_map.py unit 645): whether the scratch may start. The
 // base check must pass and no sentence sphere may be tracked; then a commander AI's target must be within
-// reach unless its request is unset. Names and layouts are placeholders.
+// reach unless its request is unset.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 
 #include "base/reflection/UnkClassGetters.h"

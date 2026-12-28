@@ -1,5 +1,6 @@
 // animtree::CLookAtPosControl: set the look-at target (position plus the control's offset) and the blend
 // time (the default at +0x90 when none is given); when fn_71002d603c refuses, the target becomes current.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/CVectorOps.h"
 #include "game/animtree/CAnimTreeControl.h"
 #include "game/animtree/CLookAtPosControl.h"

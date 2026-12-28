@@ -1,6 +1,7 @@
 // Unit 2666 Lua bindings (batch ovb0160): each reads its arguments from the script stack (fn_71010c0270)
 // and hands them, as string ids, string keys or hashes, to the game manager, the sound, music or
-// effect singletons (created on first use) or the object a name finds. Names and layouts are placeholders.
+// effect singletons (created on first use) or the object a name finds.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 #include "base/UnkVtableList.h"
 
@@ -659,7 +660,7 @@ s32 SwitchSpaceJump(lua_State*) {
     if (player && player->inventory) {
         UnkInventory* inventory = player->inventory;
         bool has = fn_71011428bc(inventory, GetQualifiedId_b0160(g_unk_717275a958));
-        fn_7101142a28(inventory, GetQualifiedId_b0160(g_unk_717275a958), true, true, true, has ? 0.0f : 1.0f, 0.0f);
+        fn_7101142a28(inventory, GetQualifiedId_b0160(g_unk_717275a958), has ? 0.0f : 1.0f, true, true, true, 0.0f);
     }
     return 0;
 }

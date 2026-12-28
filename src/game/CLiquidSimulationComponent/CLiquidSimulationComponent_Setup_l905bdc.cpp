@@ -1,6 +1,6 @@
 // CLiquidSimulationComponent (unit 1395): sets up the liquid simulation for a preset: reads its parameters,
-// clears its columns and hands the platform's weak handle to the shared manager. Names and layouts are
-// placeholders.
+// clears its columns and hands the platform's weak handle to the shared manager.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CLiquidSimulationComponent.h"
 #include "game/UnkTU2530.h"
 #include "game_s2/WeakHandle.h"

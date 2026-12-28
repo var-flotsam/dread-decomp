@@ -4,6 +4,7 @@
 // at 0xfb, the viewport's +0x113, marks a pending update, and the view at +0x178 whose rectangle
 // fn_71001c36c0 applies).
 // Holds fn_71011ee5a8.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/timeline/CEvent.h"
 #include "base/math/CVector.h"
 #include "engine/scene/UnkToggle.h"

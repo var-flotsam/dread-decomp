@@ -1,5 +1,6 @@
 // CAIAttackComponent unit: unless the owner's frost-bite component is frozen while the attack is active,
-// forwards to the attack object's virtual slot 0x38. Names and layouts are placeholders.
+// forwards to the attack object's virtual slot 0x38.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CFrozenComponent.h"
 #include "types.h"
 

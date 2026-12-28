@@ -2,7 +2,7 @@
 
 // UnkTU218: functions and globals of this translation unit that other files use (tools/tu_map.py unit 218,
 // 0x710019706c-0x7100199fcc). One declaration per function: include this instead of declaring one.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 void fn_7100199420(void* self, const u64* hash, bool value);
 void fn_7100198aac(void* self);

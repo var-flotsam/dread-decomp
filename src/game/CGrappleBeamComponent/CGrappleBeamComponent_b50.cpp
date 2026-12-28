@@ -2,7 +2,8 @@
 // object at +0x230) component at +0x228 (fn_710117364c) about an id: the one at +0x30 of the id
 // table's entry at +0xd30 (fn_7100031894), or, while the owner's animation (+0x220) plays a track
 // of the class fn_7100c5aedc names, the one its record gives (+0x30 of +0x18). Returns the answer
-// (empty unless set). Names and layouts are placeholders.
+// (empty unless set).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/reflection/UnkClassGetters.h"
 #include "game/CModelUpdaterComponent.h"
 #include "game/UnkAnimationComponent.h"

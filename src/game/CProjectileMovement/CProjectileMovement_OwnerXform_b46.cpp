@@ -1,6 +1,6 @@
 // CProjectileMovement unit (tools/tu_map.py unit 1623): copies the owner's transform angles
-// (derived lazily, include/game/UnkXformNode.h) and translation into the movement. The layouts
-// are placeholders.
+// (derived lazily, include/game/UnkXformNode.h) and translation into the movement.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CProjectileMovement.h"
 #include "game/UnkXformNode.h"
 

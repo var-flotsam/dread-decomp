@@ -1,6 +1,6 @@
 // tools/tu_map.py unit 322 (beside src/base/spatial/UnkModelInstanceSet.cpp): in pass 0 only,
 // hands the item to the handler for its kind (+0x2c): 3, 5, 6 or 11; other kinds are ignored.
-// Names are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 
 struct UnkItem322 {

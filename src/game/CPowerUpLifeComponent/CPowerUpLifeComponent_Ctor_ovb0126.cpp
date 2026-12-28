@@ -2,7 +2,8 @@
 // fn_71008e04e8, the vtable, the callback list at +0x388 (an empty array of callables with step 10 and flags
 // 0xf from the default allocator, under the list's two vtables, as fn_7100892528 builds its entries), a
 // cleared handle at +0x3c8, a string id built from "" (fn_71000003d4) at +0x3d0 and an empty string id at
-// +0x3d8. Names and layouts are placeholders.
+// +0x3d8.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/ErasedValueVector.h"

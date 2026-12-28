@@ -1,6 +1,7 @@
 // Copy constructor and destructor of a 0x60-byte record (the values of the id map assigned by
 // fn_7100e59f50): plain words, two string ids, and an array of string ids (base::global::CRntVector's
 // layout, with an out-of-line Reserve, fn_710000542c) copied by appending each id.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/UnkCloneRecords.h"

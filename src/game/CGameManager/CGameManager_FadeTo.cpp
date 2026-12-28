@@ -1,6 +1,7 @@
 // CGameManager unit: starts the curve at +0x650 from the current value (+0x6a4) towards `target`
 // over `duration` with the modifiers in g_empty_rnt_string, takes the target at once when the duration
-// is 0, then runs fn_7100df6688. Names and layouts are placeholders.
+// is 0, then runs fn_7100df6688.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntString.h"
 #include "base/UnkTimedCurve.h"
 #include "game/UnkTU2553.h"

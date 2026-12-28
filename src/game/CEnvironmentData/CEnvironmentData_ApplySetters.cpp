@@ -4,8 +4,8 @@
 // them (fn_7100d8f1c0), as fn_7100f5bd64 and its generated copies do for plain values. The values here are
 // a CVector4D (assigned out of line, fn_710007b518), two or three floats, or a file path. Each takes the
 // value picked from the argument's holder (none when the argument has no type; inline, or behind a
-// pointer for 9 or more entries or kind 1) and returns an empty result of kind 2. Names and layouts are
-// placeholders.
+// pointer for 9 or more entries or kind 1) and returns an empty result of kind 2.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CRntVector.h"
 #include "base/math/CVector4D.h"

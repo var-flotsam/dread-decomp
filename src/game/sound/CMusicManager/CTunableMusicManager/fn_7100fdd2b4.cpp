@@ -1,5 +1,6 @@
 // For every active entry whose target matches the given id, asks the manager to fade it out over
 // the given time, or over the entry's own time when the given time is negative.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkReflValue.h"
 #include "base/snd/CSoundSystem.h"

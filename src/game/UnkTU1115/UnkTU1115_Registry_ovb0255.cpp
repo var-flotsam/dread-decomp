@@ -4,7 +4,8 @@
 // (fn_71006fb514), an object refresh from the registry graph (fn_71006facbc), the registry move
 // constructor (fn_71006f8ca0), an object constructor (fn_71006f84a8), the same over copies of the
 // arrays it is given (fn_71006f8120), the function that creates an object and adds it (fn_71006f9524), and
-// the count of entries over copies of the records (fn_71006fa894). Names and layouts are placeholders.
+// the count of entries over copies of the records (fn_71006fa894).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "UnkLeftoverReg.h"
 #include "base/UnkCloneRecords.h"
 #include "base/global/CRntSmallDictionary.h"

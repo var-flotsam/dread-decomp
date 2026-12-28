@@ -1,7 +1,8 @@
 // CProjectileMovement unit (tools/tu_map.py unit 1623): the movement's hit handler: runs the shared hit
 // (fn_7100ac7f08), makes sure the owner's timeline has the first static key unless the hit object is
 // one that is ignored, and when the hit did not stop it applies the definition's follow-ups (moving the
-// owner to the stored position, marking the movement). Names and layouts are placeholders.
+// owner to the stored position, marking the movement).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "game/CProjectileMovement.h"
 #include "game/CTimelineComponent.h"

@@ -3,7 +3,8 @@
 // (+0x260 with 0, +0x210 with that object) and refreshes the items (fn_71002fda50 with true, false);
 // then calls slot 0x78 on every child (+0x40, count +0x48), clears +0xcc, sets +0xd8 to -1 and, when
 // the world behind the manager's +0x29a0 (+0x10, +0x280) has the object with hash 0xb1489dc93c1d38dd,
-// releases it (fn_710114fe8c, as in fn_7100300bd0.cpp). Names and layouts are placeholders.
+// releases it (fn_710114fe8c, as in fn_7100300bd0.cpp).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CAbilityEnergyWave.h"
 #include "game/CFXComponent.h"
 #include "game/CGrabComponent.h"

@@ -1,7 +1,8 @@
 // CAIManager::CTunableAIManager's unit: starts or ends the record's tracking of `target`. Starting
 // clears the timer and keeps a weak reference to the target; ending notes whether the target changed
 // too soon, keeps the previous and the final target, the elapsed time, and tells every registered
-// listener. Names and layouts are placeholders.
+// listener.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game_s2/UnkChargeComponent.h"
 #include "game_s2/WeakHandle.h"
 #include "types.h"

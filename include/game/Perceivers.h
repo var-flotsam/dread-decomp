@@ -2,6 +2,7 @@
 
 // What CPerceptionComponent makes its perceivers from (the names are inferred, after its
 // CreatePerceiversFromCharClass). Neither class is reflected; only the slots the component's functions call are named.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <memory>
 
 #include "base/global/CRntSmallDictionary.h"

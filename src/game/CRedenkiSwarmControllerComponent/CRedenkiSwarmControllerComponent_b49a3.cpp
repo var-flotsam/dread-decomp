@@ -1,6 +1,6 @@
 // CRedenkiSwarmControllerComponent unit (tools/tu_map.py unit 977). fn_7100650ce4: sets the byte at
 // +0x25c, then calls virtual slot 0x2e8 with (0, 0) when the count at +0x530 is set, else slot 0x330.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 
 #define UNK_VF8(n) virtual void vf_##n##_0(); virtual void vf_##n##_1(); virtual void vf_##n##_2(); \

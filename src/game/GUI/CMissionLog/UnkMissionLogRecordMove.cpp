@@ -1,6 +1,7 @@
 // In GUI::CMissionLog's unit: the move-assignment of a value, a string id and an array of ids,
 // as fn_7100e077d0 (src/game/logic/collision/CCollider/fn_7100d3d424.cpp) but checking for
-// self-assignment only before the array. Names and the layout are placeholders.
+// self-assignment only before the array.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkFreedVectorPair.h"
 #include "base/global/CStrId.h"
 #include "types.h"

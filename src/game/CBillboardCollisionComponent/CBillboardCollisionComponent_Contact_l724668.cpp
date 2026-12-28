@@ -1,5 +1,6 @@
 // CBillboardCollisionComponent's unit (tools/tu_map.py): finds the contact between a shape's circle and the
-// circles of the queried billboard's keys that lies nearest a reference point. Names and layouts are placeholders.
+// circles of the queried billboard's keys that lies nearest a reference point.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/CVector.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"

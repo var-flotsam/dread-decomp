@@ -1,5 +1,6 @@
 // Unit 2506: updates the shapes of every collision group and of the loose list, running the pair
-// test for each layer the shape's mask selects. Names and layouts are placeholders.
+// test for each layer the shape's mask selects.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkGameManager.h"
 #include "game/UnkScenarioSub.h"
 #include "game/UnkTU2178.h"

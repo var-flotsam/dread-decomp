@@ -1,7 +1,8 @@
 // CSubAreaManager's unit (tools/tu_map.py unit 2577): fn_7100ee400c builds the sub-area records from the scenario
 // part that lists them: the record array is set to the part's count, and each record is set up from its entry
 // and what every part of the manager has under the entry's id; the record of the entry with the main id becomes
-// the manager's main sub-area. Names and layouts are placeholders.
+// the manager's main sub-area.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/global/CRntVector.h"

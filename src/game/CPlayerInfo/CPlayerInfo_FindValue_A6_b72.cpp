@@ -1,5 +1,6 @@
 // CPlayerInfo unit (tools/tu_map.py): a flat map (values of 0x30 bytes at +0x320, keys at +0x328, count at
-// +0x330) looked up by key; the float at +4 of the found value, or 0. Names and layouts are placeholders.
+// +0x330) looked up by key; the float at +4 of the found value, or 0.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 
 struct UnkInfoValue_A6_b72 {

@@ -1,5 +1,6 @@
 // Unit 2702 (CAIComponent): whether any slot of the component's slot set has both of its ids set, while the
-// two flags allow it. Names and layouts are placeholders.
+// two flags allow it.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkTU2702.h"
 #include "types.h"
 

@@ -1,7 +1,8 @@
 // CAutsniperShootAttack's unit (tools/tu_map.py): advances the timer at 0x94 by `dt`; once it reaches the
 // limit at 0x100 of the object at 0x28 it is cleared, the entity's sub-object at +0x220 is sent a zero
 // (refl_SendActionToTrack) and, unless the state at 0x50 is already 1, the attack switches to state 1
-// (fn_71003d3cf8). Names are placeholders.
+// (fn_71003d3cf8).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/reflection/UnkReflStatics.h"
 #include "../../game_s2/UnkSpitSend.h"
 #include "game/CAutsniperShootAttack.h"

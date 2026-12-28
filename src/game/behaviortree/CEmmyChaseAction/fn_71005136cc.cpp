@@ -2,6 +2,7 @@
 // takes the vector from the owner's position to the record's position, picks the third column of
 // the owner's matrix (as bit patterns; negated when it points against that vector) and hands it in
 // a parameter block (kind 5) to fn_71006f4b0c with 0.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/Matrix44.h"
 #include "game/UnkActor.h"
 #include "game_s2/UnkParams.h"

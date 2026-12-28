@@ -1,7 +1,7 @@
 // Unit 213 of tools/tu_map.py (0x710019545c-0x710019565c): the destructor and the deleting
 // destructor of a class over fn_710019e82c's (vtable unk_7101a1dfe8): while active (+0x38) it
-// returns its two pooled objects (+0x28, +0x30) and clears them and the word at +0x20. Names and
-// layouts are placeholders.
+// returns its two pooled objects (+0x28, +0x30) and clears them and the word at +0x20.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "game/UnkTU174.h"
 #include "game/UnkTU182.h"

@@ -1,6 +1,6 @@
 // Unit near 0x7100d8bb70 (tools/tu_map.py, no name hint): clears +0x10 and the field at +8 of each of the
-// 0x28-byte entries of the inline array at +0x30 (a count followed by the entries). Names and layouts are
-// placeholders.
+// 0x28-byte entries of the inline array at +0x30 (a count followed by the entries).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 
 struct UnkResetEntry_b47a3 {

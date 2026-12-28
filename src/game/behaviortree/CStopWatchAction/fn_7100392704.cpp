@@ -2,6 +2,7 @@
 // time, hands the new value back (fn_71003954fc) and returns the current state (+0x58) while it is
 // below the limit at +0x5c; once it reaches the limit, resets the record when the flag at +0x38 is set
 // and returns 5.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/behaviortree/CBehavior.h"
 #include "types.h"
 

@@ -2,8 +2,8 @@
 // ends a track action: the owner (+0x18) is told, the player at +0x28 is asked to stop and released, the
 // name is reset to the global empty id and the list at +0xb0 is cleared. fn_710070d188 is its
 // constructor: empty links and name, the member at +0x38 and the list at +0xb0 initialised, the start time
-// cleared and the default masks (guarded statics) at +0x16c (all timeline layers) and +0x170. Names and layouts
-// are placeholders.
+// cleared and the default masks (guarded statics) at +0x16c (all timeline layers) and +0x170.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "base/global/timeline/TLayers.h"
 #include "game/CActionInstance.h"

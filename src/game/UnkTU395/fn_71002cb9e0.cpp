@@ -1,5 +1,5 @@
 // Unit 395: erases the 16-byte entry an index iterator names from an array, later entries moved down one.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 
 struct UnkEntry395 {

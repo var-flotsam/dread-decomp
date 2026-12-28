@@ -1,5 +1,6 @@
 // CSpecialEnergyComponent's unit (tools/tu_map.py): fn_7100a20438 tells the energy listeners (a deferred
-// callback set) about a change, through base::refl_DeferredInvoke. Names and layouts are placeholders.
+// callback set) about a change, through base::refl_DeferredInvoke.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkCloneHelpers.h"
 #include "base/DeferredSet.h"
 #include "base/global/CRntVector.h"

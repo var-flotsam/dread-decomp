@@ -4,7 +4,8 @@
 // character class (+0x220) a request (descriptors as UnkSpitSend) and tells the AI component state 0.
 // fn_71003eab78 handles an event of kind 1 whose string id is a fixed one (g_unk_71726c1820): by the
 // squared distance to the actor the owner acts against, against the tunables' near (+0xfc) and far
-// (+0x100) radii, it sends one of three hashes. Names are placeholders.
+// (+0x100) radii, it sends one of three hashes.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "base/math/CVectorOps.h"
 #include "base/reflection/UnkClassGetters.h"

@@ -1,6 +1,6 @@
 // From unit 2677 of tools/tu_map.py (0x71010bee20-0x71010c0fec, no reflected class): two Lua argument getters
 // that look up a userdata box (fn_7100fbc470, fn_71010758e0) and hand out the object it holds (+0x10).
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/lua_lib.h"
 #include "types.h"
 

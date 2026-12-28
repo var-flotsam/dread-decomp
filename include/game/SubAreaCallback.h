@@ -5,6 +5,7 @@
 // first calls the script function "CurrentScenario.OnSubAreaChange" with the same five values: four ids and a flag.
 // SubAreaChange is an inferred name for the record of the five that the callbacks get by address (the projectile's
 // function, fn_7100ac6850, reads the flag at +0x20); it is not laid out here.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/DeferredSet.h"
 
 struct SubAreaChange;

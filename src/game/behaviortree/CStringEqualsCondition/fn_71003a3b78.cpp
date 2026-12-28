@@ -1,4 +1,5 @@
 // Destructor: resets the vtable, releases the string id at +0x68, then the sub-object at +0x38 and the base.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"
 #include "base/global/UnkTwoStepStrId.h"

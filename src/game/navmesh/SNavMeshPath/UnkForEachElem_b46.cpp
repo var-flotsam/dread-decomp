@@ -1,6 +1,7 @@
 // navmesh::SNavMeshPath's unit (tools/tu_map.py unit 366): two loops that call the virtual at +0x30
 // of every 0x120-byte element of an inline array (count at +0x18, elements from +0x1c; count at
-// +0x8, elements from +0xc) with one argument. Names and layouts are placeholders.
+// +0x8, elements from +0xc) with one argument.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 
 struct UnkNavElem_b46a1 {

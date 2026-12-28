@@ -5,6 +5,7 @@
 // (fn_7100711e20), and both as they stand now. The component's update (fn_7100711b24) counts the wait down; once it is
 // over, CAlternativeActionPlayerComponent_TryPlayActionByAccumulatedChance adds to the chance until a random draw falls
 // under it.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntSmallDictionary.h"
 #include "base/global/CStrId.h"
 #include "types.h"

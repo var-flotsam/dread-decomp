@@ -1,7 +1,7 @@
 // CProfessorDoorComponent (tools/tu_map.py unit 1249; the name from reflection): a reflected setter
 // taking a bool. The owner's (+8) object at +0x30 is resolved (fn_71002b3b84); when there is one it
 // gets fn_71009c0f1c with one of two hashed ids picked by the bool. Returns the empty value.
-// Names and layout are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/reflection/UnkReflValue.h"
 #include "game/CNavMeshItemComponent.h"
 #include "game/UnkTU372.h"

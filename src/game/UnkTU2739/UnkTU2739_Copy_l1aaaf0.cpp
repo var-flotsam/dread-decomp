@@ -1,6 +1,7 @@
 // Unit 2739: copy-constructs an array of 16-byte records (a word and a file-path id): CRntVector's
 // copy constructor written out (take the source's settings and allocator, reserve its capacity,
-// then append each record). Names and layouts are placeholders.
+// then append each record).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/global/CFilePathStrId.h"

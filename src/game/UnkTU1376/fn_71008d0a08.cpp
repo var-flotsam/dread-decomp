@@ -1,6 +1,6 @@
 // CDoorLifeComponent's unit (tools/tu_map.py unit 1376; the name is a hint): sets or clears flags on the
 // owner's flag target, either the one named or every listed flag whose name contains it.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"
 #include "game/CModelUpdaterComponent.h"

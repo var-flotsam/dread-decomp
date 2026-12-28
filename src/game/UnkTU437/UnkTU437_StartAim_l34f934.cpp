@@ -1,6 +1,7 @@
 // Unit 437 (CAimComponent by its hint): starts the aim. Resets the aim record, plays the aim action the request
 // builder picks, takes the angle limits of the pose the owner's movement holds, then points the aim the way the
-// owner faces and asks the movement for its aiming state. Names and layouts are placeholders.
+// owner faces and asks the movement for its aiming state.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkDestructors.h"
 #include "base/global/CStrId.h"
 #include "base/global/timeline/TLayers.h"

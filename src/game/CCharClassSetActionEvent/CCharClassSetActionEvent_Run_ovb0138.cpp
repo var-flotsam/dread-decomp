@@ -1,8 +1,8 @@
 // CCharClassSetActionEvent's unit (tools/tu_map.py): running the event on an actor. With a named
 // action (+0x18) and, below certainty, a random draw under the chance (+0x24), the action goes to the
 // actor's attack component (+0x258, fn_7101137a38) when the event's action is an attack (+0x20), else as a
-// request to its animation (+0x220) with the flag (+0xc) and the value (+0x10). Names and layouts are
-// placeholders.
+// request to its animation (+0x220) with the flag (+0xc) and the value (+0x10).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../game_s2/UnkSpitSend.h"
 #include "base/global/CStrId.h"
 #include "game/CAttackComponent.h"

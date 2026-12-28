@@ -3,6 +3,7 @@
 // the component's list and initialised from the actor's data), then creates the two effect objects
 // at +0x14890 and +0x14898 when they are missing (looked up through the manager's pool at +0x218)
 // and configures them.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/ReflectedAttributes.h"

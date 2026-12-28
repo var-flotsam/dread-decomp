@@ -1,5 +1,6 @@
 // CSwarmControllerComponent's unit: clears a member's flags and counts down its group's pending count;
-// at zero, removes the group if it is active. Names and layouts are placeholders.
+// at zero, removes the group if it is active.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CSwarmControllerComponent.h"
 #include "types.h"
 

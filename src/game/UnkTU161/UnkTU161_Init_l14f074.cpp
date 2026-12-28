@@ -1,6 +1,6 @@
 // Unit 161 of tools/tu_map.py (no class hint): sets up the "pp_mixer" post-process shader: its name, its
-// slots, two textures, and the texture matrices and pivots (identity and zero). Names and layouts are
-// placeholders.
+// slots, two textures, and the texture matrices and pivots (identity and zero).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "types.h"
 

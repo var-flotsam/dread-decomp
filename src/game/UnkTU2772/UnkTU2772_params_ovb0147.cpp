@@ -1,5 +1,6 @@
 // nn::atk-ish unit 2772: small accessors on packed parameter blocks, a flag word followed by optional
-// values. Names and layouts are placeholders.
+// values.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkAtkSystem.h"
 #include "game/UnkTU2772.h"
 #include "types.h"

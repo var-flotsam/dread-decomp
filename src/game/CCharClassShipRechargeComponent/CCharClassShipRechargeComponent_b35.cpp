@@ -1,6 +1,7 @@
 // A constructor in the CCharClassShipRechargeComponent unit: the base constructor fn_7100a7b494, the
 // vtable, two strings set up at +0x1b8 and +0x1e8 (fn_710007e6c4), then the post-construction virtual
-// call (slot 3). Names and layouts are placeholders.
+// call (slot 3).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CCharClassUsableComponent.h"
 #include "game/UnkTU57.h"
 #include "types.h"

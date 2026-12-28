@@ -1,6 +1,7 @@
 // Unit 1442: turns the owner to `angle`: steps the index to the next or previous edge of the AI's path, moves
 // the position along the vector at +0xf4, sets the direction and that vector again, and resets the segment to the
-// new position. Names and layouts are placeholders.
+// new position.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 
 #include "base/math/CVector.h"

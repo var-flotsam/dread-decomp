@@ -1,4 +1,5 @@
-// Functions in the CSamusMovement unit: copies of fn_71009ec054 (CSamusMovement_b35.cpp). Names and layouts are placeholders.
+// Functions in the CSamusMovement unit: copies of fn_71009ec054 (CSamusMovement_b35.cpp).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkStrIdPathPair.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"

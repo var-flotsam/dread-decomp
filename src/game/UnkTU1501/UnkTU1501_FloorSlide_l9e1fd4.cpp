@@ -1,5 +1,6 @@
 // Unit 1501 (CSamusMovement): tries to start Samus's floor slide: checks the item, the game state and the
-// can't-slide track, then sends the slide's request to the air target. Names and layouts are placeholders.
+// can't-slide track, then sends the slide's request to the air target.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "base/global/timeline/TLayers.h"
 #include "base/reflection/UnkClassGetters.h"

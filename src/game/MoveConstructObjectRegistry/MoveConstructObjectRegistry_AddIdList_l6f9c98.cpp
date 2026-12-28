@@ -1,6 +1,6 @@
 // Unit 1115 (tools/tu_map.py): files a list of object ids under a key. The objects get the key, the key
 // gets a record if it has none, and the list is appended to the record unless an equal one is there.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntSmallDictionary.h"
 #include "base/global/CRntVector.h"
 #include "game/UnkInnerVec.h"

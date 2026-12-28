@@ -2,7 +2,7 @@
 
 // CGun: functions and globals of this translation unit that other files use (tools/tu_map.py unit 1302,
 // 0x710083463c-0x7100837218). One declaration per function: include this instead of declaring one.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 
 struct UnkSecondaryGun_l83b83c;

@@ -1,5 +1,6 @@
 // base::spatial::CAABox2D's unit: the distance from a point to the box (0 inside it), with the box's
-// closest point to it, if asked. Names and layouts are placeholders.
+// closest point to it, if asked.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/CVectorOps.h"
 #include "base/math/IsNear.h"
 #include "types.h"

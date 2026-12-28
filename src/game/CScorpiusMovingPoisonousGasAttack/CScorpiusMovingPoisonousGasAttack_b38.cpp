@@ -1,7 +1,8 @@
 // CScorpiusMovingPoisonousGasAttack: the start and the end of the attack. Both hand the owner's
 // target (+0x298) a kind-5 parameter block facing along the third column of the owner's matrix; the
 // start also listens (the link at +0x78, calling fn_71006895a0) to the owner's track (+0x220)
-// through its weak handle at +0x90, which the end drops. Names and layouts are placeholders.
+// through its weak handle at +0x90, which the end drops.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/Matrix44.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "game/CAbilityGhostAura.h"

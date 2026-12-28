@@ -1,6 +1,7 @@
 // UnkTU2563 (CMinimapData's unit): fills a minimap icon for a usable component: its position (its anchor's, or its
 // owner's), a box round it, and the icon's name picked by the component's class (recharge
-// stations, save stations, elevators, teleporters...). Names and layouts are placeholders.
+// stations, save stations, elevators, teleporters...).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "base/math/Vector3.h"
 #include "base/reflection/UnkClassGetters.h"

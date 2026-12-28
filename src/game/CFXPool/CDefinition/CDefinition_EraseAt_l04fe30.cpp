@@ -1,5 +1,6 @@
 // CFXPool::CDefinition's unit (tools/tu_map.py): erases the file-path entry (an id and a word, 0x10 bytes) at an
-// index of the definition's array, moving the later entries down. Names and layouts are placeholders.
+// index of the definition's array, moving the later entries down.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CRntVector.h"
 #include "types.h"

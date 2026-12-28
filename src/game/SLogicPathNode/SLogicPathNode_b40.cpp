@@ -1,6 +1,7 @@
 // SLogicPathNode unit (tools/tu_map.py, the name from reflection): a reflected function that passes its u32 first
 // argument and its second (null when it has no type) to fn_71010590dc on the object at 8 and returns the
-// reflected object it gives, by reference, described by its dynamic class. Names are placeholders.
+// reflected object it gives, by reference, described by its dynamic class.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/reflection/CClass.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "base/reflection/UnkReflValue.h"

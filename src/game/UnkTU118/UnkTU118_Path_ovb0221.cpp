@@ -1,5 +1,6 @@
 // Unit 118 (no reflected class): sets a path on the object at +0x128 (fn_71001bb9c8, src/base/UnkUnit246/
-// UnkUnit246_SetMaterial_b40.cpp) through a copy of the path id. Names and layouts are placeholders.
+// UnkUnit246_SetMaterial_b40.cpp) through a copy of the path id.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CFilePathStrId.h"
 #include "types.h"
 

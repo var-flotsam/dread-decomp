@@ -1,5 +1,6 @@
 // Unit 1445 (CCharacterMovement): builds the owner's fall-end animation request: the fall-end track fills it
-// when one plays, else its id is the AI's or the id table's. Names and layouts are placeholders.
+// when one plays, else its id is the AI's or the id table's.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../game_s2/UnkSpitSend.h"
 #include "game/UnkGameManagerIdTable.h"
 #include "base/reflection/UnkClassGetters.h"

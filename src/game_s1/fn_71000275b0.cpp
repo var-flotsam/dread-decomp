@@ -1,5 +1,6 @@
 // The static initialiser of base::core::CAssetLink's unit (helpers in game/UnkTUInit.h): the header ids in the
 // other order, the class, and its converters from string ids and strings and to strings.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/global/CStrId.h"

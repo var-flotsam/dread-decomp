@@ -1,5 +1,6 @@
 // CCharClassWaterPoolComponent unit: copy-constructs the (index, element) value of an iterator over the
-// callback set array. Names and layouts are placeholders.
+// callback set array.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkCallbackSet_7101a33fa0.h"
 #include "game/UnkCallbackValueCopy.h"
 

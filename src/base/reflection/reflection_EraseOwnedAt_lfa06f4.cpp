@@ -1,5 +1,6 @@
 // base::reflection (unit 2609): erases the owned entry an index iterator names from a pointer vector,
-// shifting later entries down. Names and layouts are placeholders.
+// shifting later entries down.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "game/UnkTU2577.h"
 #include "types.h"

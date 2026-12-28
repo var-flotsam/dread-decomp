@@ -1,6 +1,7 @@
 // CCharClassFXComponent's unit: the read. After the base, replaces the effect paths with the ones in the
 // file, each with two words, and preloads each through the model manager; an entry marked as a list adds
-// and preloads every path of that list instead. Names and layouts are placeholders.
+// and preloads every path of that list instead.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/global/CFilePathStrId.h"

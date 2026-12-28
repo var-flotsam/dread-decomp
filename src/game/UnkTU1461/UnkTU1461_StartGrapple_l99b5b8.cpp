@@ -1,6 +1,7 @@
 // CSamusGrappleMovementState's unit (tools/tu_map.py, unit 1461): turns Samus (and what is grappled with them)
 // towards the grapple's target, starts the grapple action there and keeps the direction to the target; false when
-// the target is too near to have a direction. Names and layouts are placeholders.
+// the target is too near to have a direction.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 
 #include "base/math/CVector.h"

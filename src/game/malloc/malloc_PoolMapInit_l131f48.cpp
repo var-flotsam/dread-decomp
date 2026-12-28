@@ -1,5 +1,6 @@
 // malloc unit: sets up a string-keyed map with its own block pool, then empties it (the constructor
-// of the original with the clear inlined). Names and layouts are placeholders.
+// of the original with the clear inlined).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkCloneHelpers.h"
 #include "base/UnkDestructors.h"
 #include "base/global/CRntDictionary.h"

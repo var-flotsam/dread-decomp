@@ -2,6 +2,7 @@
 // rotation about y by `angle` (radians), the 4x4 identity with cos and sin in the x-z block
 // (fn_7100078d1c); also an axis-angle quaternion (fn_7100079e70) and an angle unwrap
 // (fn_710007a170).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 #include "base/UnkAim.h"
 

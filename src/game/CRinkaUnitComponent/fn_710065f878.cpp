@@ -1,7 +1,7 @@
 // CRinkaUnitComponent's unit (tools/tu_map.py unit 981): the component's init. After the component
 // base's (fn_71010c4228) it drops the counted reference at +0x260, binds the callbacks of its three
 // states, registers them on its state machine (+0x1a8) and asks the machine for state 1.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CComponent.h"
 #include "base/UnkCountedArray.h"
 #include "game_s2/WeakHandle.h"

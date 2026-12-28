@@ -2,7 +2,8 @@
 // (vtable g_unk_7101a196f0) that makes sure base::core::CBaseObject's class exists
 // (CBaseObject::refl_GetClass), then runs fn_71000e7b5c over each 0xb0-byte entry of that class's array at
 // +0xe8 (g_unk_7101d4ea78, inside the getter's static) with the object's dynamic class and the
-// object as the context, as fn_7100023854 does. Names are placeholders.
+// object as the context, as fn_7100023854 does.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkClassEntry.h"
 #include "base/UnkClassEntryContext.h"
 #include "base/reflection/CClass.h"

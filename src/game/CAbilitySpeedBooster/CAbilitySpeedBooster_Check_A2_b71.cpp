@@ -3,7 +3,8 @@
 // and the one at +0xc6 clear; otherwise, with the owner actor's (+0x30 of +0xc0) +0x208 object, unless it is in
 // mode 1 or 3 (+0x2d08, +0x10); without it, when the +0x210 object's +0x118 is at most 100 or the +0x200
 // object's speed (+0x10c) points along the facing direction (negative with the byte at +0x3a0 set, else
-// positive). Names and layouts are placeholders.
+// positive).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CAbilitySpeedBooster.h"
 #include "game/UnkGameManager.h"
 #include "types.h"

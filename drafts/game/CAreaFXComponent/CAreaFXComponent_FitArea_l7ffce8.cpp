@@ -1,6 +1,6 @@
 // CAreaFXComponent unit: fits the effect's rectangle to the walls, the slopes and the ceiling around it, moving
 // it (and the offset kept with it) by less than a tile, and returns a copy of the fitted rectangle.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 
 #include "base/RefCounted.h"

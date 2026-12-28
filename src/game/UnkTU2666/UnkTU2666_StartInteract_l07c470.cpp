@@ -1,6 +1,6 @@
 // Unit 2666 Lua binding: puts the player's movement (+0x208) into its interact state (id 12) with default
 // interact params: the state takes the params, then the movement's state machine switches to it.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../game_s2/UnkSpitSend.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"

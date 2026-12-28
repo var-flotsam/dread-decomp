@@ -1,5 +1,6 @@
 // Sets an enabled flag and, when the combined "active" state (flag set and the linked
 // object ready) changes, calls the matching activate/deactivate virtual.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CActorComponent.h"
 #include "types.h"
 

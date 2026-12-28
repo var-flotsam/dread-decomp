@@ -1,7 +1,8 @@
 // The render manager's unit (tools/tu_map.py unit 315; include/game/UnkRenderManager.h): fn_7100219a34
 // sets the layer bits of a scene node (as fn_7100219ae0 does, src/game_lo/fn_7100219ae0.cpp) and hands
 // the type-specific member and the previous layer to the pass list (fn_71001fd490), when the node
-// is enabled; fn_710021a114 and fn_7100218b68 set pass parameters. Names and layouts are placeholders.
+// is enabled; fn_710021a114 and fn_7100218b68 set pass parameters.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/CVector4D.h"
 #include "game/UnkRenderManager.h"
 #include "game/UnkTU258.h"

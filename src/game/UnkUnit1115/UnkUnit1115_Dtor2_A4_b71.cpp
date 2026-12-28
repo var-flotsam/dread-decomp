@@ -1,7 +1,8 @@
 // Unit 1115 (tools/tu_map.py): the destructor of the class with vtable 0x7101a6b820: it removes the
 // entries of the array at +0x68 one by one from the front (fn_71006f9148), frees plain arrays at +0x98
 // and +0x68, a keyed table at +0x40, a keyed table of 0x30-byte records (each an array of arrays) at
-// +0x18 and releases the string id at +8. Names are placeholders.
+// +0x18 and releases the string id at +8.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkDestructors.h"
 #include "base/global/CRntVector.h"
 #include "game/UnkTU1115.h"

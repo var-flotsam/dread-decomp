@@ -1,6 +1,7 @@
 // CCooldownXBossFireBallDef's unit (tools/tu_map.py): the fire ball attack definition's constructor:
 // the CCharClassCooldownXBossAttack base, the vtable, three empty string ids and an empty array of
-// owned-object lists. Names and layouts are placeholders.
+// owned-object lists.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "game/CCharClassCooldownXBossAttack.h"

@@ -1,7 +1,7 @@
 #pragma once
 
-// GUI::CHUD (unit 2751): the unit's data as its static initialiser and the energy counter reach it. Names and
-// layouts are placeholders.
+// GUI::CHUD (unit 2751): the unit's data as its static initialiser and the energy counter reach it.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../../game_s7/UnkStaticInitS7.h"
 #include "types.h"
 

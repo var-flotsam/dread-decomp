@@ -1,8 +1,8 @@
 // The constructors of CCharClassFXSetMaterialPropertyEvent's and
 // CCharClassFXSetMaterialPropertyTransitionEvent's units (the same shape as fn_7100136ecc,
 // src/base/tunable/CTunable/fn_7100138090.cpp): the base constructor (fn_7100067ea4), the vtable,
-// two string ids built from "" and the value fields, with a float of 1 at +0x38 or +0x3c. Names
-// and the layouts are placeholders.
+// two string ids built from "" and the value fields, with a float of 1 at +0x38 or +0x3c.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/timeline/CEvent.h"
 #include "game/UnkTU0.h"
 #include "types.h"

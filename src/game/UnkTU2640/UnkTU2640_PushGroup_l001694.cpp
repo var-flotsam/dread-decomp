@@ -1,5 +1,6 @@
 // Unit 2640: appends a copy of a group (a record with a path-record array and a packed tail, plus an array of u64
-// ids) to an array of 0x78-byte groups after reserving room. Names and layouts are placeholders.
+// ids) to an array of 0x78-byte groups after reserving room.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 #include "base/global/CRntVector.h"
 #include "game/GUI/UnkMissionLogRecords.h"

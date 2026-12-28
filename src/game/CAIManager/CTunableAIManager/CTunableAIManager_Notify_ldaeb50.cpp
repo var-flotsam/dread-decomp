@@ -1,6 +1,6 @@
 // CTunableAIManager's unit: runs fn_71002334fc with the kind's low bit on the actor of every registry
-// entry that is near a position and on the side of it a direction points to. Names and layouts are
-// placeholders.
+// entry that is near a position and on the side of it a direction points to.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CAIManager/CTunableAIManager.h"
 #include "game/CDoorEmmyFXComponent.h"
 #include "game/UnkActor.h"

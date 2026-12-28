@@ -1,6 +1,7 @@
 // CCharClassShootActivatorComponent's unit (tools/tu_map.py unit 1346): after the base's step, caches the
 // owner as the character class it should be, copies two of its words, resolves the component's sound path
-// and, when it names an audio preset, copies two of the preset's values. Names and layouts are placeholders.
+// and, when it names an audio preset, copies two of the preset's values.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkStrIdPathPair.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/CClass.h"

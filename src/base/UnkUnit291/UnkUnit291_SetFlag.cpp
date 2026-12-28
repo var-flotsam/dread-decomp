@@ -1,7 +1,7 @@
 // From unit 291 of tools/tu_map.py (0x710020d0dc-0x710020dfbc, the transform-node unit of
 // src/game_s1/fn_710020d744.cpp): sets the node's flag at 0xf5; the target's byte at +0x70 becomes
 // set when it is, else the inverse of the flag at 0xf7; the byte at +0x110 is the inverse of 0xf5.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 
 struct UnkUnit291Target {

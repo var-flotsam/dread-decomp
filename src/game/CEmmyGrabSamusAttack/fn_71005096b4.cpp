@@ -2,7 +2,7 @@
 // distances at +0x788 and +0x78c (each at most the farthest band), it takes the first for kind 13 when
 // it is the larger, else the second; the id at +0x7a0 becomes "_samus" or "_emmy" followed by the
 // band's name ("4m".."1m"), and the result scales the vector at +0x758 into the player's +0x260 object.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"
 #include "game/CEmmyGrabSamusAttack.h"

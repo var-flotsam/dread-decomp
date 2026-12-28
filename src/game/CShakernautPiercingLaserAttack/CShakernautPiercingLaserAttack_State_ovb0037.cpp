@@ -4,7 +4,8 @@
 // the "right_" or "left_lasertogroundshock_init" id); the copy assignment (the listener at +0x38 shares
 // its owner's weak reference unless assigned to itself, the words at +0x74 copied one by one); and the
 // state step (fn_71006a8fd8: state 1 plays one of two ids, chosen by +0xb0, and moves to 2; 2 and 4 hand
-// over to fn_71006a7448 with 3 and 5; 7 plays a third id). Names and layouts are placeholders.
+// over to fn_71006a7448 with 3 and 5; 7 plays a third id).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "base/math/CVector.h"
 #include "base/reflection/UnkClassGetters.h"

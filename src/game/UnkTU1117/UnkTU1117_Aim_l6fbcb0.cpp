@@ -1,7 +1,8 @@
 // Unit 1117 of tools/tu_map.py (no name hint): after the base step and the object's slot 0xa0, when the
 // owner's effect sink (+0x218) is in mode 3, sends it a kind-3 parameter block (vtable g_unk_7101a2e208)
 // with the values at +0x50 and +0x11c, the vector at +0x44 and the flat direction from the owner to the
-// point at +0x38. Names and layouts are placeholders.
+// point at +0x38.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 #include "base/math/CVector.h"
 #include "game/CAutsharpAIComponent.h"

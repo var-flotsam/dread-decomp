@@ -1,5 +1,6 @@
 // SNavMeshPath unit: walks the path's segments (polymorphic elements, slot 3 answers a position) and finds
-// the segment a distance along the path falls in, with the fraction along it. Names and layouts are placeholders.
+// the segment a distance along the path falls in, with the fraction along it.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 
 #include "game/UnkVec3.h"

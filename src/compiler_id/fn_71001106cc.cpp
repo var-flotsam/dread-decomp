@@ -1,5 +1,6 @@
 // Multiplies a 2D vector by the 2x2 matrix stored at +0x8 (rows at +0x8, +0x10).
 // The result type is returned through x8, so it is not trivially copyable.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkVec2.h"
 #include "types.h"
 

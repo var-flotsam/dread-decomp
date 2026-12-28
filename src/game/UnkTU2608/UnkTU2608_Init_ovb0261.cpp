@@ -1,5 +1,6 @@
 // Unit 2608 (tools/tu_map.py, no reliable name): the static initialiser that registers the class
-// CEnvironmentVisualPresets (helpers in game/UnkTUInit.h). Names and layouts are placeholders.
+// CEnvironmentVisualPresets (helpers in game/UnkTUInit.h).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkTUInit.h"
 
 extern UnkTUHeaderFns g_unk_71729ec638 __attribute__((visibility("hidden")));

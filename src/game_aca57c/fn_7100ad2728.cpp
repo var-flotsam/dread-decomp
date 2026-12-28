@@ -3,6 +3,7 @@
 // second: the value and the pointer are copied and the target's pair is rebound to the target's
 // own members (or reset). The in-place second value is destroyed out of line. Three record
 // sizes.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkBoundPair.h"
 #include "game/UnkBoundRef.h"
 #include "game/UnkTU1629.h"

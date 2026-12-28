@@ -1,6 +1,6 @@
 // CFloorShockWaveComponent's unit: the wave's direction along x, +1 or -1 by the sign of the
 // y angle of the linked object's transform (+0x1c8 -> +0x10, transform at +0x38), +1 without one.
-// Names are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkXformNode.h"
 #include "types.h"
 

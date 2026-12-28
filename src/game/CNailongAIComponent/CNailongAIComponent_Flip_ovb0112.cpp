@@ -1,7 +1,8 @@
 // CNailongAIComponent's unit (tools/tu_map.py): when the facing (+0x148dc) points against the owner's
 // transform (+0x38, fn_710002614c; its x axis, outside a 0.01 band), the facing is flipped, and on a
 // change of side (+0x1483c) the owner's controller (+0x220) gets ids 4 and 8 the other way round (as
-// CNailongAIComponent_Facing_A3_b75.cpp). Names and layouts are placeholders.
+// CNailongAIComponent_Facing_A3_b75.cpp).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CAnimationComponent.h"
 #include "types.h"
 #include "base/math/Matrix44.h"

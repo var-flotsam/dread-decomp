@@ -2,7 +2,7 @@
 // code (game::logic::collision): fn_7100d462b4 reads a collision shape from a stream, creating the
 // shape its type name names (an aligned or oriented box, a segment, a circle, a capsule, a compound
 // or a polygon collection), handing it to its owner and letting it read the rest.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <string.h>
 
 #include "base/UnkNoArg.h"

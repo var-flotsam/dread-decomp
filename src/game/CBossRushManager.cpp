@@ -2,7 +2,8 @@
 // static initialiser is src/game_s7/fn_7100dd14a0.cpp; the manager's set-up, which ends with the
 // function below, is src/tables/boss_rush_7100db8dec.cpp). Reading the manager's records from the
 // user data: the boss rush and dread rush records (CBossRushManager::SRushRecord, by reflection),
-// the survival rush record and its time. Names and layouts are placeholders.
+// the survival rush record and its time.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../game_5821e4/UnkStaticInit.h"
 #include "base/UnkCloneHelpers.h"
 #include "base/global/CStrId.h"

@@ -2,6 +2,7 @@
 
 // sound::CAudioMaterial, a reflected class (0x50 bytes) with one reflected field, vFiles: the files of one material of a
 // sound::CAudioPreset, which holds sixteen, one for each base::snd::EMaterial. The second list has no reflected name.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <array>
 
 #include "base/global/CFilePathStrId.h"

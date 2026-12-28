@@ -1,5 +1,6 @@
 // Constructor: runs the base constructor, stores the class's vtable, clears a 16-bit field and
 // sets the file-path string id at +0x500 to the empty path (creating the pool if needed).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CCharClassBehaviorTreeAIComponent.h"
 #include "game/UnkPathRegistry.h"
 #include "base/global/CFilePathStrId.h"

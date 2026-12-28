@@ -1,7 +1,7 @@
 // The map menu's unit (tools/tu_map.py unit 1689, hint GUI::CMapMenuController): finds the marker at a point of the
 // map. Of the two items of each marker that are shown and within `reach` of the point, the one whose centre is
-// nearest is taken (the marker already picked stays picked, a breakable tile's counts as further away). Names and
-// layouts are placeholders.
+// nearest is taken (the marker already picked stays picked, a breakable tile's counts as further away).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 
 #include "base/global/CStrId.h"

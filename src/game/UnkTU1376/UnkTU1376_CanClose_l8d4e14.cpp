@@ -1,5 +1,6 @@
 // UnkTU1376 (CDoorLifeComponent's unit): whether the door may close, that is, nobody stands in or near it and
-// its collision shape touches nothing. Names and layouts are placeholders.
+// its collision shape touches nothing.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 
 #include "base/global/CStrId.h"

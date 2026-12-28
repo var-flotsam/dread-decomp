@@ -1,6 +1,7 @@
 // Unit 2566 (CMinimapManager): applies the saved broken tiles of the current area's blackboard section to the
 // map's regions: names a kind's shape after its region, and moves each listed tile that isn't there yet over from
-// the region's own tiles. Names and layouts are placeholders.
+// the region's own tiles.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "../../game_aca57c/UnkBufferString.h"

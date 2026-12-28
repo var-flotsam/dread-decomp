@@ -1,7 +1,8 @@
 // CItemLifeComponent unit (tools/tu_map.py unit 1379): the item dies: shows the model's "_DEBRIS" parts and
 // hides the others (but "Root"), turns on only the debris colliders, takes the entity out unless debris shows
 // or its object is still found, stores "Dead" in the scenario's blackboard section and notifies the unit's
-// listeners. Names and layouts are placeholders.
+// listeners.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkCloneHelpers.h"
 #include "base/global/CRntString.h"
 #include "base/global/CRntVector.h"

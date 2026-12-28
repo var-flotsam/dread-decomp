@@ -3,7 +3,8 @@
 // CParams_Request_ovb0131.cpp, with vtable g_unk_7101a22ce8) goes to the movement (fn_71009ed058);
 // when it takes it, the owner gets one of two keys (+0x3a8 of the movement set), the target at +0x8
 // the request (fn_710098ae04), and the movement's flags at +0x2324/+0x2325 are set when fn_71010d1598
-// or fn_71010d15ac holds. Names and layouts are placeholders.
+// or fn_71010d15ac holds.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/reflection/ReflectedAttributes.h"
 #include "game/ActionInsertRequest.h"
 #include "game/CAbilityGhostAura.h"

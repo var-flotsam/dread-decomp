@@ -1,6 +1,6 @@
 // GUI::CMapMenuController's unit (1689): rebuilds the list of marker ids from the map's entries of the eight
-// teleporter kinds, keeping those not next to the player in the current area, sorted by x. Names and layouts
-// are placeholders.
+// teleporter kinds, keeping those not next to the player in the current area, sorted by x.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 
 #include "base/UnkCloneRecords.h"

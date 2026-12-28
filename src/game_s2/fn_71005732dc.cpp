@@ -1,6 +1,7 @@
 // Constructor of a component: runs the base constructor, sets its defaults (a timeout of 1000.0, an
 // angle of pi/4, a third), copies the file path id passed by pointer, makes a second id the empty
 // path and creates three empty arrays (flags 0xf).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/global/CRntVector.h"

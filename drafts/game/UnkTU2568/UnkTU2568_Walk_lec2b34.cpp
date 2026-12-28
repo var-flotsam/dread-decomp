@@ -1,6 +1,7 @@
 // UnkTU2568 unit: moves a walker along the sides of the navigation mesh by `step`. A step shorter than the
 // walker's distance is shortened in front of a sharp corner; a longer one walks on from side to side, as
-// far as the corners allow, then moves on along the last side. Names and layouts are placeholders.
+// far as the corners allow, then moves on along the last side.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 
 #include "base/math/CVector.h"

@@ -1,6 +1,7 @@
 // GUI::CMissionLog (unit 1706): the log's set-up after the base composition's. It finds the scroll bar composition
 // and its two parts, keeps weak handles on the buttons and arrows it finds by name, makes the objectives list and the
-// entries label when missing, and labels the close button "close" or "back". Names and layouts are placeholders.
+// entries label when missing, and labels the close button "close" or "back".
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkClassGetters.h"

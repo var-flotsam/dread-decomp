@@ -1,5 +1,6 @@
 // CCharacterMovement (unit 1445): the flag at +0x3aa that says the owner is held by a track or
-// state (see fn_710117b348). Names and layouts are placeholders.
+// state (see fn_710117b348).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/reflection/UnkClassGetters.h"
 #include "game/CMovementComponent.h"
 #include "game/UnkAnimationComponent.h"

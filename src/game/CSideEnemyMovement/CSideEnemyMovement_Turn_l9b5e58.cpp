@@ -1,7 +1,8 @@
 // CSideEnemyMovement unit (tools/tu_map.py unit 1471): before handing over to the CEnemyMovement
 // handler (fn_71010c9a50), when there is a target and the first flag is set, checks whether the
 // target lies behind the facing (vf_0x370; the direction flips unless the second flag is set) and
-// if so turns around (vf_0x348). Names and layouts are placeholders.
+// if so turns around (vf_0x348).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkActor.h"
 #include "game/UnkXformNode.h"
 #include "types.h"

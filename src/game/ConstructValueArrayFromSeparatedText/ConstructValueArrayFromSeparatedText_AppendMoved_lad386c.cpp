@@ -1,5 +1,6 @@
 // Unit 1632: moves a type-erased value to the end of an array of them, growing the array to the next
-// multiple of its step first. Names and layouts are placeholders.
+// multiple of its step first.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/ErasedValueVector.h"
 #include "base/global/CRntVector.h"
 #include "base/reflection/CClass.h"

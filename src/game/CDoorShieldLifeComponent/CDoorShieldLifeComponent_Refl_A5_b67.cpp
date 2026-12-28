@@ -1,7 +1,8 @@
 // CDoorShieldLifeComponent's unit (tools/tu_map.py): two reflected functions of the door. fn_71008dc7b0 passes three
 // bool arguments to the door's open/close (fn_71008d498c, as fn_71008dc890 in CDoorLifeComponent_ReflInvoker_A5_b66.cpp)
 // and returns its bool result; fn_71008dca58 locks the door (fn_71008d586c with true, 1 and an empty string id, as
-// fn_7100bd37dc in CCharClassSetDoorLockedEvent_Execute.cpp) and returns the int 1. Names are placeholders.
+// fn_7100bd37dc in CCharClassSetDoorLockedEvent_Execute.cpp) and returns the int 1.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "base/reflection/UnkReflValue.h"

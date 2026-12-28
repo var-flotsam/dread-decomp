@@ -1,6 +1,7 @@
 // CPowerBombBlockLifeComponent's unit: restores a destroyed block from the blackboard: when the
 // scenario's section says "Dead", breaks the model's parts, makes the "_BREAK" colliders solid, plays
-// the break animation and sends the "destroyed" id. Names and layouts are placeholders.
+// the break animation and sends the "destroyed" id.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../game_s2/UnkSpitSend.h"
 #include "base/UnkStrIdTable.h"
 #include "base/global/CRntString.h"

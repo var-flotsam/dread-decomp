@@ -1,8 +1,8 @@
 // CCooldownXBossAIComponent's unit (tools/tu_map.py): the reset. After the base reset, clears the state and
 // the keyed records at +0x15658, then for each of the four slots spawns the actor named by g_unk_71726d8710
 // and, when it is an entity, records it under the slot's six ids (keyed by the first) with a weak handle to
-// it; a weak-point life component gets the slot's seventh id's hash. Then fn_71004d0cf4. Names and layouts
-// are placeholders.
+// it; a weak-point life component gets the slot's seventh id's hash. Then fn_71004d0cf4.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/global/CRntSmallDictionary.h"

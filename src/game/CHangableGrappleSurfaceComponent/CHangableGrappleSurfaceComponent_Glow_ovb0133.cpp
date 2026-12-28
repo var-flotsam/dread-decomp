@@ -1,7 +1,7 @@
 // CHangableGrappleSurfaceComponent's unit (tools/tu_map.py): fades the surface's glow material (key
 // 0x117cd46281e7f67a) to its own colour with alpha `factor`, the same code as the magnet sliding
 // block's fn_71009210d4 (src/game/CMagnetSlidingBlockComponent/CMagnetSlidingBlockComponent_Slide_ovb0086.cpp).
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkDestructors.h"
 #include "base/color/CColor4F.h"
 #include "game/CMaterialFXComponent.h"

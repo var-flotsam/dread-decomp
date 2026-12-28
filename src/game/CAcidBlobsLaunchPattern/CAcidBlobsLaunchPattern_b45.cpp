@@ -1,6 +1,7 @@
 // CAcidBlobsLaunchPattern's unit (tools/tu_map.py unit 902): the value at (row, column) of the
 // pattern's rows (0x28-byte entries at +0x110, count at +0x118; each row's own count at +8), read
-// through fn_71005d6c90; 0 out of range. Names are placeholders.
+// through fn_71005d6c90; 0 out of range.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 
 struct UnkAcidBlobsRow_b45a2 {

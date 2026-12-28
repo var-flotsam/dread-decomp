@@ -3,8 +3,8 @@
 // (fn_710016b21c grows it): fn_710016aa9c and fn_710016ac04 mark the target's sub-objects as
 // restoring and add an entry (under a fixed id or under the id they are given), fn_710016ad60
 // restores the materials of a target and drops its entries, fn_710016b34c erases an entry, and
-// fn_710016a8dc swaps the object whose two tints it saves and restores. Names and layouts are
-// placeholders.
+// fn_710016a8dc swaps the object whose two tints it saves and restores.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/global/CRntVector.h"

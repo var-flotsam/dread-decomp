@@ -1,6 +1,7 @@
 // CChozoRobotSoldierAIComponent's unit (tools/tu_map.py): true when the owner's (+0x30) target
 // (fn_7100d7c990) has an object at +0x208 whose count (fn_71009e8590) is above 1; otherwise the
-// base AI component's answer (fn_7101105dac). Names and layouts are placeholders.
+// base AI component's answer (fn_7101105dac).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkActor.h"
 #include "game/UnkTU1501.h"
 #include "types.h"

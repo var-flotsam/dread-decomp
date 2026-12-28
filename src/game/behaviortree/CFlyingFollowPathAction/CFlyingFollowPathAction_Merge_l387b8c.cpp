@@ -1,6 +1,7 @@
 // behaviortree::CFlyingFollowPathAction's unit (tools/tu_map.py unit 484): merges a set of optional parameters
 // into another: each value the source has overrides this one's; `reset` first clears what this one has. The
-// later group applies only when the source's mode is "any" (4) or this one's. Names and layouts are placeholders.
+// later group applies only when the source's mode is "any" (4) or this one's.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "game/UnkTU83.h"
 #include "game/UnkXformNode.h"

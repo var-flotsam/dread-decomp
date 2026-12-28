@@ -1,6 +1,7 @@
 // Unit 2567 (the minimap's items): appends a marker's shape to the minimap's draw lists: its indices
 // rebased past the vertices already there, its vertices moved by `offset`, and one colour for each
-// vertex. Names and layouts are placeholders.
+// vertex.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "game/UnkDashMesh.h"
 #include "game/UnkXformNode.h"

@@ -1,6 +1,7 @@
 // Destructors (complete and deleting) of an object holding an array of polymorphic 0x18-byte
 // elements: restore the vtable, destroy the elements through their vtables and free the array
 // (the deleting one then frees the object).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/global/CRntVector.h"

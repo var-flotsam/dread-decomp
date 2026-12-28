@@ -1,7 +1,8 @@
 #pragma once
 
 // The cells of a breakable tile group's grid (CBreakableTileGroup's unit, 2213 of tools/tu_map.py): 100 units
-// a side, counted from the group's origin. Names are placeholders.
+// a side, counted from the group's origin.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 
 #include "game/UnkQueryObj.h"

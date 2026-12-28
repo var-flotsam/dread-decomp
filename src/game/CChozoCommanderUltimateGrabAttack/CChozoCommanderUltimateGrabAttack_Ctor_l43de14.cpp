@@ -1,6 +1,6 @@
 // CChozoCommanderUltimateGrabAttack's constructor: CAttack's part, the two listeners, the state
-// machine, the timing fields, the machine's twelve states and the trailing points. Names and layouts
-// are placeholders.
+// machine, the timing fields, the machine's twelve states and the trailing points.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CAbilityGhostAura.h"
 #include "types.h"
 

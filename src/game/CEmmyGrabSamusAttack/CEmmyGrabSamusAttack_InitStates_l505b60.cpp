@@ -1,5 +1,6 @@
 // CEmmyGrabSamusAttack: sets up the attack's state machine. Registers its thirteen states (each once,
-// by id), binds their callbacks to the attack, then requests state 1. Names and layouts are placeholders.
+// by id), binds their callbacks to the attack, then requests state 1.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkCountedArray.h"
 #include "types.h"
 

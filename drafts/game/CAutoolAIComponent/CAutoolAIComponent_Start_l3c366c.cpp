@@ -1,7 +1,7 @@
 // CAutoolAIComponent's unit (tools/tu_map.py unit 570): the AI's start. After the base's, it collects the smart
 // objects its links name and where each one's axis meets the path, moves the owner to the one its spawn point names
 // and plays that one's action (or sets off along the path when there is none), then switches the thrusters off.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 
 #include "base/CountedRef.h"

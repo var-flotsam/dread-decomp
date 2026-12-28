@@ -2,8 +2,8 @@
 // `t` of its path: the point there (fn_710091ad8c of the owner's (+0x30) CMagnetMovablePlatformComponent,
 // found with fn_71009224dc) is free when the shape of the collision object at +0x4f0 (its +0x158) placed
 // there (fn_7100078cd8) hits nothing in the collision tracker of the game manager's +0x608
-// (fn_7100d5b484, mask 8) with a query that ignores the owner (vtable g_unk_7101a82e88). Names and
-// layouts are placeholders.
+// (fn_7100d5b484, mask 8) with a query that ignores the owner (vtable g_unk_7101a82e88).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/CVector.h"
 #include "base/reflection/UnkReflStatics.h"
 #include "game/UnkGameManager.h"

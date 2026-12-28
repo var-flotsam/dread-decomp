@@ -1,7 +1,7 @@
 // A routine of CHydrogigaPolypsAttack (fn_71005b548c): after fn_71005b2c58 it takes a timer from
 // its settings at +0x60 (the value at +0xf0 less one), picks a count in [+0xf4, +0xf8) at random
-// (the lower bound when the range is empty) and resets the index at +0x70. Names and layouts are
-// placeholders.
+// (the lower bound when the range is empty) and resets the index at +0x70.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CHydrogigaAttack.h"
 #include "types.h"
 

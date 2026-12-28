@@ -1,7 +1,7 @@
 // Unit 1108 of tools/tu_map.py (no class name). fn_71006eeb8c picks an id for an actor: the unit's
 // own id (g_unk_717270c320) while the actor's animation component (+0x220) plays a
-// CCharClassUseWalkTurnTrack, else the entry at +0x23a8 of the id table (fn_7100031894). Names and
-// layouts are placeholders.
+// CCharClassUseWalkTurnTrack, else the entry at +0x23a8 of the id table (fn_7100031894).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/reflection/UnkClassGetters.h"
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkGameManagerIdTable.h"

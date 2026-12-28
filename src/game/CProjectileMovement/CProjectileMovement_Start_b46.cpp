@@ -2,7 +2,8 @@
 // movement's three timeline entries to the owner's timeline (+0x2e8) once (two static keys and the
 // one the virtual at slot 0x2d8 returns, all with the movement's string id at +0x598), then, when
 // the definition's flag (+0xec) is set, moves the owner to the stored position (+0x3b4) and marks
-// it moved. Names and layouts are placeholders.
+// it moved.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "base/math/CVectorOps.h"
 #include "game/CAIManager/CTunableAIManager.h"

@@ -1,4 +1,5 @@
 // Forwards a request record (unless its id is -1) with the entry found by key and the mask of all timeline layers.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/timeline/TLayers.h"
 #include "game/AnimTime.h"
 #include "game/CAnimationComponent.h"

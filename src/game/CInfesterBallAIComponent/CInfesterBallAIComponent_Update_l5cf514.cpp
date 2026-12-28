@@ -1,7 +1,7 @@
 // CInfesterBallAIComponent's unit (tools/tu_map.py, unit 898): the per-frame update. After the base update it
 // runs the pending requests, advances the roll timer and the looping phase (shown on the model's vector), blends
-// towards 1 over the roll, and starts or stops rolling from the movement's state. Names and layouts are
-// placeholders.
+// towards 1 over the roll, and starts or stops rolling from the movement's state.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/CVector4D.h"
 #include "game/CEnemyMovement.h"
 #include "game/CInfesterBallAIComponent.h"

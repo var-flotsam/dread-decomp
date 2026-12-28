@@ -1,7 +1,7 @@
 // CBigFistAttack's unit (tools/tu_map.py): whether the attack may start (as CGoliathAttack's
 // fn_710058e488 in src/game/CGoliathAttack/CGoliathAttack_Shot_ovb0116.cpp, with the BigFist AI for the
 // distance test) and its hit message handler, which reacts to hits on objects with certain names.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"

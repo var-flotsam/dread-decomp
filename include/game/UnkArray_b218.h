@@ -1,5 +1,6 @@
 #pragma once
 
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkTU83.h"
 
 // base::global::CRntVector's layout; the elements of the u32 and u8 arrays are copied inline.

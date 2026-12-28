@@ -1,6 +1,6 @@
 // Unit 25: grows an array of id and path pairs (the words of base/UnkStrIdPathPair.h; the
 // base::global::CRntVector layout) to a new capacity, moving the pairs over and destroying the old ones.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/UnkPooledStrId.h"

@@ -1,5 +1,6 @@
 // CColliderTriggerComponent's unit (tools/tu_map.py unit 1564): lists what the trigger's shape (+0x58) overlaps,
-// through the collision tree or against the player's shapes only. Names and layouts are placeholders.
+// through the collision tree or against the player's shapes only.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/Matrix44.h"
 #include "base/math/Vector3.h"
 #include "base/global/CRntVector.h"

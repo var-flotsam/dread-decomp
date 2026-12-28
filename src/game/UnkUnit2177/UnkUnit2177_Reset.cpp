@@ -1,7 +1,8 @@
 // Unit 2177 (tools/tu_map.py): hands `arg` to the collision manager (created on first use,
 // fn_7100d476e4), releases every node of the list at +0x10 (fn_7100d62bd8, then the owner's +0x20
 // through its vtable slot 0x48; a node's next link is at +0x120), empties the list and destroys the
-// elements of the global array g_unk_7172791e48. Names and layouts are placeholders.
+// elements of the global array g_unk_7172791e48.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "game/UnkElem188.h"
 #include "game/UnkTU2177.h"

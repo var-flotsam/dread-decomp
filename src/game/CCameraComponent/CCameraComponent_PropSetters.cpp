@@ -2,7 +2,8 @@
 // Vec3 picked from the argument's holder (none when the argument has no type; inline, or behind a pointer
 // for 9 or more entries or kind 1) goes to the current controller, the first of the component's
 // list at +0x50, when there is one: to +0x38, then its vf_0xa0 with the value (fn_71010e717c), or to +0x44 and vf_0xa8 (fn_71010e7278). Each
-// returns an empty result of kind 2. Names and layouts are placeholders.
+// returns an empty result of kind 2.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/CVector.h"
 #include "reflected/CCameraComponent.h"
 #include "types.h"

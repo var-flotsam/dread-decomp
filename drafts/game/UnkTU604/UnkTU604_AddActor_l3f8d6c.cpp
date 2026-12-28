@@ -1,6 +1,6 @@
 // Unit 604 of tools/tu_map.py (no name hint): adds an actor to the list of its AI group. The first actor of a group
 // makes the group's list; a later one keeps a weak handle to the member before it.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/BlockFreeList.h"
 #include "base/global/CRntVector.h"
 #include "game/UnkTU2704.h"

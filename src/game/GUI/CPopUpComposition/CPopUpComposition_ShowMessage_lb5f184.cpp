@@ -1,5 +1,6 @@
 // GUI::CPopUpComposition's unit (tools/tu_map.py): shows a message with its accept prompt, or queues it when a pop-up
-// is shown already. Names and layouts are placeholders.
+// is shown already.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntString.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"

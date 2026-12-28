@@ -1,5 +1,6 @@
 // Move assignment (returns this) of a record: plain fields are copied, the string id at 0x40 is
 // released and taken over (the source ends up empty) and the reference-counted pointer at 0x48 is assigned.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/CountedRef.h"
 #include "base/global/CStrId.h"
 #include "base/global/UnkTwoStepStrId.h"

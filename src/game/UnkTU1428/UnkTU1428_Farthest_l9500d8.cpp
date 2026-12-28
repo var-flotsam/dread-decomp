@@ -1,7 +1,8 @@
 // CMorphBallMovement's unit (tools/tu_map.py unit 1428): a target visitor that keeps one candidate
 // (record at +0x8, flag at +0x50): a candidate replaces the kept one when there is none or it lies
 // farther from the point at +0x54 (x, y, z squared on both sides). Result 1 when taken, else the
-// guarded "skip" 0. Names and layouts are placeholders.
+// guarded "skip" 0.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/CVector.h"
 #include "game/CAimComponent.h"
 #include "game/UnkTU365.h"

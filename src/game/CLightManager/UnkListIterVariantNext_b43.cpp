@@ -1,6 +1,7 @@
 // More copies of fn_710023a094 (src/game/CActor/UnkListIterVariantNext_b42.cpp), advancing an iterator over a
 // linked list whose current element is kept in a two-state variant, each with its own unit's destroy
-// (two in CLightManager's unit, four in unit 2640 of tools/tu_map.py). Names and layouts are placeholders.
+// (two in CLightManager's unit, four in unit 2640 of tools/tu_map.py).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CLightManager.h"
 #include "game/UnkTU2640.h"
 #include "types.h"

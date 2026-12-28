@@ -1,8 +1,8 @@
 // From unit 1120 of tools/tu_map.py (0x710070104c-0x71007019ec, no reflected class): fn_710070104c, the
 // constructor of an object built on the unit 1124 object (fn_7100703814, which takes the id), with an
 // embedded kind-7 parameter block (vtable g_unk_7101a265a8, layout as game_s2/UnkParams7.h) at +0xb0, the
-// path query of unit 1130 (fn_7100706818) at +0x150 and a few cleared fields after it. Names and layouts
-// are placeholders.
+// path query of unit 1130 (fn_7100706818) at +0x150 and a few cleared fields after it.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkTU1124.h"
 #include "game/UnkTU1130.h"
 #include "game_s2/UnkParams7.h"

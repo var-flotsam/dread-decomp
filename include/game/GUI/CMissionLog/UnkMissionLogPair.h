@@ -2,7 +2,8 @@
 
 // CMissionLog's unit (tools/tu_map.py): the iterator over the array of 0x38-byte mission log elements
 // (UnkMissionLogElem.h). The (index, element) pair it caches has an out-of-line destructor of its own
-// (fn_7100b5a8f0), so the element here is its plain contents. Names and layouts are placeholders.
+// (fn_7100b5a8f0), so the element here is its plain contents.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkCollectionIter.h"
 #include "game/GUI/CMissionLog/UnkMissionLogElem.h"
 #include "types.h"

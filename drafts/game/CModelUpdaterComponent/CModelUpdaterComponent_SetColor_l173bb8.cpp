@@ -1,5 +1,6 @@
 // CModelUpdaterComponent: passes a message's colour, clamped to be non-negative, to a parameter of
-// the model. Names and layouts are placeholders.
+// the model.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/CVector4D.h"
 #include "game/UnkTU253.h"
 #include "types.h"

@@ -1,7 +1,8 @@
 // CChozoCommanderAIComponent unit (tools/tu_map.py): fills the movement step's velocity. On a hyper-dash
 // speed track it scales the aim direction (updated by the attack when it is a CChozoCommanderAttack) by
 // the track's speed and the step time, capped once by the speed limit; otherwise, in the animation
-// named by g_unk_71726c9508, it scales the current velocity. Names and layouts are placeholders.
+// named by g_unk_71726c9508, it scales the current velocity.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 
 #include "base/reflection/UnkClassGetters.h"

@@ -1,7 +1,8 @@
 #pragma once
 
 // The list of counted resource references that CAnimationComponent's unit sorts, with the order it sorts them in
-// (src/game/CAnimationComponent/fn_710117d4d0.cpp has the sort). Names and layouts are placeholders.
+// (src/game/CAnimationComponent/fn_710117d4d0.cpp has the sort).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/core/CAsset.h"
 #include "types.h"
 

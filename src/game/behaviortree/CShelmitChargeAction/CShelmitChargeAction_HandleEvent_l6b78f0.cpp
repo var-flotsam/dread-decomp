@@ -1,6 +1,6 @@
 // behaviortree::CShelmitChargeAction: its event handler. A kind-1 event moves stage 2 to 3 (sending the charge
 // action) or stage 4 to 5 (resetting the AI's charge state), by the event's id. Always returns true.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../../game_s2/UnkSpitSend.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/CClass.h"

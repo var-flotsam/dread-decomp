@@ -1,7 +1,7 @@
 // CChozoCommanderSentenceSphereMovementComponent's unit (the name from reflection): with the movement
 // component as second argument, sets its state (+0xc8) to 1, gives its damage request the tunable's value
 // (+0xc0 of g_tunable_char_class_attack_component, fn_71008c1538) and copies the unit's static string id into +0xb8.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "game/CCharClassAttackComponent.h"

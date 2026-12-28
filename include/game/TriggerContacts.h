@@ -1,6 +1,7 @@
 #pragma once
 
 // What CBaseTriggerComponent keeps of what is inside it (the names are inferred).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/FixedVector.h"
 #include "base/math/CVector.h"
 #include "types.h"

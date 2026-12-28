@@ -1,5 +1,6 @@
 // Unit 2640: a map from string ids to named id maps, looked up by key; a missing key gets a new empty map
-// (built out of line, copied into the node), named after the key. Names and layouts are placeholders.
+// (built out of line, copied into the node), named after the key.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/global/CRntVector.h"

@@ -2,7 +2,7 @@
 // (+0x50 the 0x20-byte entries, the effect first; +0x58 the names, whose hash is at +0x30; +0x60 the
 // count), its named groups of parts (+0x78, keyed by string id), two timed overlay effects (+0x140 and
 // +0x158, counted down at +0xcc and +0xd0) and the messages that switch, tint or reset named effects.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../game_s7/UnkPropS7.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"

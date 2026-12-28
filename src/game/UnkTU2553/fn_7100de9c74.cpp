@@ -1,6 +1,6 @@
 // Unit 2553 (CGameManager::CTunableGameManager): makes a name no registered object uses yet, by replacing
-// a trailing "_<n>" with a counter until neither id map nor the object list knows it. Names and layouts are
-// placeholders.
+// a trailing "_<n>" with a counter until neither id map nor the object list knows it.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <stdio.h>
 #include <string.h>
 

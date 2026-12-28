@@ -1,7 +1,7 @@
 // A function in the CCharClassUseSmartObjectEvent unit: fn_7100ce7c3c, for an actor that is set, lets the
 // first of its two components that exists (fn_71007cfd8c: slot 0x250; fn_7100a81ed0: slot 0x178) handle the
-// event with null, else hands the event to the actor's object at +0x200 (fn_71010d99d0). Names and layouts
-// are placeholders.
+// event with null, else hands the event to the actor's object at +0x200 (fn_71010d99d0).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CElectricReactionComponent.h"
 #include "game/CElevatorUsableComponent.h"
 #include "types.h"

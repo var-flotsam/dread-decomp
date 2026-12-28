@@ -1,6 +1,7 @@
 // CInfesterReloadAttack's unit (tools/tu_map.py unit 886): the base attack's check (fn_7100360b84),
 // and the owner's movement (+0x1f0, a CEnemyMovement) in mode 1 (fn_71010cc3a4); then the flag at
-// +0x146dc of the owner's CInfesterAIComponent (+0x240). Names and layouts are placeholders.
+// +0x146dc of the owner's CInfesterAIComponent (+0x240).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/CEnemyMovement.h"

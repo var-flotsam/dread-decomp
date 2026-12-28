@@ -1,6 +1,6 @@
 // UnkTU2702 (CAIComponent's unit): the edge of a path at an index, with each end pulled in along the edge
-// by the path's shift unless the neighbouring edge continues it too straightly. Names and layouts are
-// placeholders.
+// by the path's shift unless the neighbouring edge continues it too straightly.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 
 #include "base/math/UnkSegment2D.h"

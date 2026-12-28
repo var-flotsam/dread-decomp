@@ -1,6 +1,7 @@
 // CYamplotXBiteAttack's unit (tools/tu_map.py, unit 1105): runs the AI's path follower's side search
 // (fn_710035e8d8) toward a point 450 to the side the movement faces, then names the bite by how far
-// along the found point lies ("_h1" to "_h4" appended to a base name). Names and layouts are placeholders.
+// along the found point lies ("_h1" to "_h4" appended to a base name).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 
 #include <functional>

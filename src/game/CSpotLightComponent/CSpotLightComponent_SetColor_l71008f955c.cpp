@@ -1,5 +1,6 @@
 // CSpotLightComponent unit: sets one colour of the light's render data from a vector, clamping each
-// component to be non-negative. Names and layouts are placeholders.
+// component to be non-negative.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/CVector4D.h"
 #include "base/math/CVectorOps.h"
 #include "types.h"

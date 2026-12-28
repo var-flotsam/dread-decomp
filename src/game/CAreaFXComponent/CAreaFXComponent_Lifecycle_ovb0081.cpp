@@ -2,8 +2,8 @@
 // (fn_71007fe1e4: vtable g_unk_7101a74498, a listener with two vtables at +0x3d0 pointing back at the
 // object, a default string id at +0x408 and an empty reference list at +0x438 with flags 0xf) and its
 // destructor (fn_710080260c: the list's references dropped and the list freed, the id released, the
-// reference at +0x3b0 dropped, then the base destructor fn_71007f8d80). Names and layouts are
-// placeholders.
+// reference at +0x3b0 dropped, then the base destructor fn_71007f8d80).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/global/CRntVector.h"

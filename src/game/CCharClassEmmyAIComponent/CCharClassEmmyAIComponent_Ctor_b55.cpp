@@ -1,7 +1,7 @@
 // Constructor in the CCharClassEmmyAIComponent unit (tools/tu_map.py, the name from reflection): the
 // base constructor fn_7100416db8, the vtable (0x7101a480a8), the member at +0x510 (fn_7100504b9c), a
 // count of 1, a copy of the empty string id and an empty id of its own, flag bits and a few bytes.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "game/CCharClassBehaviorTreeAIComponent.h"
 #include "game/CCharClassEmmyAIComponent.h"

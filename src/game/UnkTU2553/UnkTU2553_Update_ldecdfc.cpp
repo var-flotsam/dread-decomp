@@ -1,6 +1,6 @@
 // CGameManager's unit: the game manager's frame update. It steps every manager in turn; while the game's mode is
-// paused or is the editor only the mode and the player seen through a debug camera move. Names and layouts are
-// placeholders.
+// paused or is the editor only the mode and the player seen through a debug camera move.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkTimedCurve.h"
 #include "base/global/CRntString.h"
 #include "base/input/CRumbleManager/CTunableRumbleManager.h"

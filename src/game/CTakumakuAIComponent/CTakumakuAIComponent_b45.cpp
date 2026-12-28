@@ -1,6 +1,7 @@
 // CTakumakuAIComponent's unit (tools/tu_map.py; the name from reflection): runs the shared reset
 // fn_7100369650, then sets the value at +0x14748 to -1.0 and clears the pointer at +0x14750 and the
-// two flags at +0x14758. Names are placeholders.
+// two flags at +0x14758.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 
 #include "game/UnkBehaviorTree.h"

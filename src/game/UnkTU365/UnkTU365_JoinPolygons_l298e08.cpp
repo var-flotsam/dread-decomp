@@ -1,7 +1,8 @@
 // Unit 365 (navmesh::CNavMeshGenerator): joins neighbouring polygons of a region across their shared edges, the
 // longest edge first, while the joined polygon stays convex; a shared edge that a portal of the scratch list runs
 // along is kept. The three functions share a file because the first keeps its list's fields in registers across the
-// calls: the original's compiler saw that the other two only read the list. Names and layouts are placeholders.
+// calls: the original's compiler saw that the other two only read the list.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/UnkNoArg.h"

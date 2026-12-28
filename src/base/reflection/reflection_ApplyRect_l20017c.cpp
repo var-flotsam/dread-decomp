@@ -1,6 +1,7 @@
 // Unit 281 ("base::reflection"): applies a request to the view of a rectangle owner: rescales the selected
 // entry's target when the request's aspect has changed, then hands the view the entry's rectangle (or the
-// owner's fallback) and the innermost parent. Names and layouts are placeholders.
+// owner's fallback) and the innermost parent.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/reflection.h"
 #include "base/reflection/UnkRectEntries_ovb0061.h"
 #include "game/UnkTU244.h"

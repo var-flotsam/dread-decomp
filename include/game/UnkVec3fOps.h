@@ -4,6 +4,7 @@
 // same forms: plain inline (not static), reference parameters, each expression in the order the original
 // evaluates it. base::math::Vector3 copies itself word by word and is returned in memory, so these return
 // through x8 where the ones on the plain CVector3D return in s0-s2; the arithmetic is the same.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 
 #include <math.h>
 

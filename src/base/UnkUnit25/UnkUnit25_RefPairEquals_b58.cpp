@@ -2,7 +2,8 @@
 // reflected values that hold a u32 and a 16-byte key either in place or, when the word at +0x18 is
 // 2, through two pointers. The u32s are compared, then the keys as in
 // src/base/UnkUnit25/UnkUnit25_PairEquals.cpp. fn_710001d24c and fn_710001d8c4 are the same code
-// for two types. Names are placeholders.
+// for two types.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 
 namespace {

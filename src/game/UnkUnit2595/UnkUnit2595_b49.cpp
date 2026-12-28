@@ -1,7 +1,7 @@
 // Unit 2595 (tools/tu_map.py; no class name known): a lazily created 0x60-byte singleton (constructor
 // fn_7100ec7aec, pointer at g_unk_71729dc210). When its flag at 0x59 is set, starts an effect on the game
 // manager's effect player (fn_7101053850) at the origin, then runs the singleton's step fn_7100ec9640.
-// Names and layout are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTU2595.h"

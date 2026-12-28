@@ -3,7 +3,8 @@
 // part at +0x260 that fn_710113d83c says no to, and a CEmmyAIComponent (+0x240) that may act (part
 // +0x29418 not active, flag +0x29f26 clear), the tile at the hit's +0x24 (fn_7100ca1ecc), unless of kind
 // 2, is broken (state 2) when its state is 1, 2 or 7. Any other object goes to the base handler
-// (fn_7101137c8c). Names and layouts are placeholders.
+// (fn_7101137c8c).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/CBreakableTileGroup.h"

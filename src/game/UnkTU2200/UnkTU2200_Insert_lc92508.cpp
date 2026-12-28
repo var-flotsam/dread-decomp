@@ -1,6 +1,6 @@
 // Unit 2200 (CCutSceneDef neighbourhood): fn_7100c92508 inserts a copy of a 0x40-byte entry at an index
 // of an array of them, moving the later entries up one place (appending is fn_7100c8b894).
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/UnkPooledStrId.h"

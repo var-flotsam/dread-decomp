@@ -1,6 +1,6 @@
 // CMinimapData's unit (2563): the body of the move assignment of an iterator value over records of two
-// arrays and four words indexed by u32 (its caller checks for self-assignment). Names and layouts are
-// placeholders.
+// arrays and four words indexed by u32 (its caller checks for self-assignment).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkCollectionIter.h"
 #include "base/global/CRntVector.h"
 #include "game/UnkArrayPairRecord_le53cac.h"

@@ -1,6 +1,6 @@
 // Unit 82 (base::reflection): assigns one reflected value to another when both have a type at +0x8,
-// building each one's argument with fn_71000a1710 and converting through fn_710009d5d4. Names and
-// layouts are placeholders.
+// building each one's argument with fn_71000a1710 and converting through fn_710009d5d4.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkCloneHelpers.h"
 #include "base/reflection.h"
 #include "base/reflection/CType.h"

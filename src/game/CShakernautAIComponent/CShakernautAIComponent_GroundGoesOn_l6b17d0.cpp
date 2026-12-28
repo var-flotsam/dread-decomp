@@ -1,6 +1,7 @@
 // CShakernautAIComponent unit (tools/tu_map.py unit 1047): whether the ground goes on from a point for a distance.
 // Walks along the navmesh sides from the side above the point, each followed to its next one, as long as they keep
-// facing up as the owner's movement does; `distance` ends as what was left. Names and layouts are placeholders.
+// facing up as the owner's movement does; `distance` ends as what was left.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 #include <new>
 

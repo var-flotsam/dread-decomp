@@ -1,7 +1,8 @@
 // CCharClassVulkranAIComponent's unit (tools/tu_map.py unit 1083): the destructor of a class with vtable
 // 0x7101a687e8: a string id at +0x6d8, an array of 0x48-byte records at +0x690, four records at +0x648,
 // +0x600, +0x5b8 and +0x570, then the base's destructor fn_7100416e80. A record is a plain array and a
-// string id. Names are placeholders.
+// string id.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkDestructors.h"
 #include "base/global/CRntVector.h"
 #include "game/CCharClassBehaviorTreeAIComponent.h"

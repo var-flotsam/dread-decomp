@@ -1,6 +1,7 @@
 // CCharacterMovement's unit (tools/tu_map.py): whether the object the link names (its object at
 // +0x10) is the object (+0x10) of one of the entries of the 16-byte array at +0x3f8 (count at
-// +0x400). Names are placeholders.
+// +0x400).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 
 struct UnkMovementLinkTarget_b45a2 {

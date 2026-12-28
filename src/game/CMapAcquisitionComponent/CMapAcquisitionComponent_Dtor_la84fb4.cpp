@@ -1,7 +1,8 @@
 // CMapAcquisitionComponent unit (tools/tu_map.py): the component's destructor. Unregisters the timeline
 // listener at +0x820, clears and frees the id table at +0x7d0, releases the string id at +0x7c8, destroys the
 // four states (last first) and the state machine at +0x548, releases the string id at +0x540 and runs the
-// usable component's destructor (fn_7100a9e6bc). Names and layouts are placeholders.
+// usable component's destructor (fn_7100a9e6bc).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../game_5821e4/CAttackDtor.h"
 #include "base/UnkStrIdTable.h"
 #include "base/global/CStrId.h"

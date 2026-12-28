@@ -3,6 +3,7 @@
 // takes the weak handle of `target` for that reference, registers the links in the lists at +0x90 and
 // +0x110 of the object the reference points at, and takes the weak handle of `target` again for
 // the reference at +0x11978.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkNavMeshPath.h"
 #include "game/navmesh/SNavMeshPath.h"
 

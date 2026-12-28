@@ -1,5 +1,6 @@
 // Unit 2636 (music): sets up a music slot's two requests from the manager, names them from a table and
-// sends them to the manager. Names and layouts are placeholders.
+// sends them to the manager.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "game/CBossAIComponent.h"
 #include "game/sound/CMusicManager.h"

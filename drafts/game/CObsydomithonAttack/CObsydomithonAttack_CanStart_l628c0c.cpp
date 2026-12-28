@@ -1,6 +1,7 @@
 // CObsydomithonAttack unit (tools/tu_map.py unit 945): whether the attack may start. Past the base check it needs
 // a target it can hit; then, with a collision tree, each of the AI's candidate offsets is tried: a box placed by
-// the pose for its angle must hit the tree, and the first one that does is kept. Names and layouts are placeholders.
+// the pose for its angle must hit the tree, and the first one that does is kept.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/CVector.h"
 #include "base/math/CVectorOps.h"
 #include "base/math/Matrix44.h"

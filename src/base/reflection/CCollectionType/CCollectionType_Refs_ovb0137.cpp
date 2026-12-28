@@ -1,5 +1,5 @@
 // base::reflection::CCollectionType's unit (tools/tu_map.py): the types a collection type refers to (vtable slot 0x30): the base's (fn_710009d020), then the key and element types.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "base/reflection/CCollectionType.h"
 #include "base/reflection/CType.h"

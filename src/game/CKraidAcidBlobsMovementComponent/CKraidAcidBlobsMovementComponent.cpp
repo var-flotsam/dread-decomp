@@ -1,7 +1,7 @@
 // In the CKraidAcidBlobsMovementComponent unit: fn_7100604be8 rejects a null `other`, the one held
 // at +0x230 (+0x10) and one whose part at +0x1b8 says so (fn_7101161088); otherwise it forwards to
-// fn_7100ac4ec0 when `other` has a part at +0x240 or +0x200, else to fn_7100ac4c60. Names and layouts
-// are placeholders.
+// fn_7100ac4ec0 when `other` has a part at +0x240 or +0x200, else to fn_7100ac4c60.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CLifeComponent.h"
 #include "game/CProjectileMovement.h"
 #include "types.h"

@@ -1,6 +1,7 @@
 // sound::CMusicManager::CTunableMusicManager's unit: adds a copy of a request to a slot's list, kept in
 // order: before the first node it does not come after, by the list's comparer (or by the first word
-// when the list has none). Names and layouts are placeholders.
+// when the list has none).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/global/CRntVector.h"

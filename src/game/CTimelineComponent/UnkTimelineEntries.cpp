@@ -1,6 +1,7 @@
 // Lookups in the 0x40-byte entries keyed by 8-byte ids at +0x68 of an object in CTimelineComponent's
 // unit (base::UnkKeyedArray, as fn_710079c41c's lookup in
-// src/game/CActorComponent/fn_71002519a8.cpp). Names and the layout are placeholders.
+// src/game/CActorComponent/fn_71002519a8.cpp).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkCloneCalls.h"
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkTU1134.h"

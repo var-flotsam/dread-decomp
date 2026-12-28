@@ -1,5 +1,6 @@
 // CBlackboard's unit: reads a reflected object's fields from the reader, with the blackboard's own steps on
-// the target. Names and layouts are placeholders.
+// the target.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkReadObjectFields.h"
 #include "game/UnkTU92.h"

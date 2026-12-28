@@ -1,6 +1,7 @@
 // CThermalDeviceComponent's unit (tools/tu_map.py unit 1601): after the base update, moves the lit
 // level of the two shared render parameters (eight floats in two vectors) from the previous index to
-// the current one. Names and layouts are placeholders.
+// the current one.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/CVector4D.h"
 #include "game/CComponent.h"
 #include "game/UnkRenderManager.h"

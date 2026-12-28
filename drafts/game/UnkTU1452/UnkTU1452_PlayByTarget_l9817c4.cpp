@@ -1,5 +1,6 @@
 // Unit 1452: asks the object of fn_710097f198 for a target message; a target closer than 42 plays one
-// animation on the owner, else the id table's (+0x1da0) one. Names and layouts are placeholders.
+// animation on the owner, else the id table's (+0x1da0) one.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/UnkAtExit.h"

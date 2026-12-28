@@ -1,7 +1,8 @@
 // Translation unit 1672 of data/tu_map.csv (0x7100b1c56c-0x7100b1c73c, no class hint): a GUI
 // item's display state (0x40 bytes: its anchoring, angle, size, scale, depth, colour and flags)
 // composed with its parent's (fn_7100b1c56c). The anchoring is the one of src/game/UnkGuiAnchor.cpp,
-// whose types are repeated here as they are defined there. Names and layouts are placeholders.
+// whose types are repeated here as they are defined there.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkGuiAnchor.h"
 #include "game/UnkGuiArea.h"
 #include "game/UnkGuiColor.h"

@@ -1,6 +1,7 @@
 // CCharClassLightingComponent: forwards a value (fn_71008e8108) to each light in the array at +0x60
 // whose definition (+0x8, +0x8, +0x30) is the given id, through its vtable slot 0x68; fn_71008e8090
 // does the same with a flag through slot 0x58.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 
 struct UnkLightDef {

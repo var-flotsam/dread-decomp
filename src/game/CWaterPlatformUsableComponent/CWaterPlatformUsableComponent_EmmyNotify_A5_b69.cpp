@@ -1,7 +1,8 @@
 // CWaterPlatformUsableComponent's unit: hands the component's block at +0x5c8 to fn_710110fae4 once per
 // entry of the Emmy registry's inline list (registry +0x8: a u32 count followed directly by the
 // pointers), passing each entry's +0x10 (null for an empty slot); fn_7100aa5718 does the same through
-// fn_710110f97c unless its flag at +0x5c5 is set. Names and layouts are placeholders.
+// fn_710110f97c unless its flag at +0x5c5 is set.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CAbilityEnergyWave.h"
 #include "game/UnkTU2702.h"
 #include "types.h"

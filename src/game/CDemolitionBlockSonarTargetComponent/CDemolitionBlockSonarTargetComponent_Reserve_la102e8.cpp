@@ -1,6 +1,6 @@
 // CDemolitionBlockSonarTargetComponent's unit: grows the array of 0x20-byte entries (a vtable, two counted
-// references and a word) to at least `capacity` entries, copying each over and destroying the old one. Names and
-// layouts are placeholders.
+// references and a word) to at least `capacity` entries, copying each over and destroying the old one.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/CountedRef.h"

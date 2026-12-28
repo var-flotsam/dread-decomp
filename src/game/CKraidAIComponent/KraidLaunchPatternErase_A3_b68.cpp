@@ -1,7 +1,8 @@
 // Copies of the owned-pointer vector erase of src/game/querysystem/UnkOwnedPtrVectorErase_b41.cpp
 // (fn_710036828c): the reflected erase slots (0x128) of the Kraid attacks' launch-pattern vectors, one per
 // unit (CAcidBlobsLaunchPattern, CBouncingCreaturesLaunchPattern, CKraidSpinningNailsDef; tools/tu_map.py).
-// The generated src/reflection_types/collection_types_00.cpp declares them untyped. Names are placeholders.
+// The generated src/reflection_types/collection_types_00.cpp declares them untyped.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game_s2/UnkOwnedList.h"
 #include "types.h"
 

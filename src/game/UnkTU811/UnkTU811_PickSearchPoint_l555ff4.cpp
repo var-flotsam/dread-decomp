@@ -1,7 +1,7 @@
 // UnkTU811 (CEmmyAIComponent's unit): picks the search point of a navigation cell that the E.M.M.I. goes to.
 // Points it would have to turn round for are set aside, unless the target is close and stands with its feet
 // towards the E.M.M.I.; the first point met is kept as the fallback. Null when the cell has none.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 
 #include "base/global/CRntVector.h"

@@ -1,6 +1,7 @@
 // CChozoCommanderTriComboAttack: moves the combo on from the animation action that is playing to the
 // next one, setting the attack's two timers (+0x58, +0x5c) and turning the owner toward its target
-// where needed, then flags the CChozoCommanderAIComponent. Names and layouts are placeholders.
+// where needed, then flags the CChozoCommanderAIComponent.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../game_s2/UnkSpitSend.h"
 #include "base/math/Matrix44.h"
 #include "base/math/CVector.h"

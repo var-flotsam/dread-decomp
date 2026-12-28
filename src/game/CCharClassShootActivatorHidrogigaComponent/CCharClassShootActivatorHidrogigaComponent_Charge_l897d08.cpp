@@ -2,7 +2,8 @@
 // the activator: the charge (+0x4bc) grows by its step (+0x4b4, five times as fast when the shot's
 // flags hold any of 0x08000400) up to the maximum (+0x4b0; 99% of it while the Hydrogiga's state is not 2),
 // when both the owner's and the linked object's entries are found and neither is busy; then plays the
-// charge timeline and notifies itself (vtable slot 0x1f0). Names and layouts are placeholders.
+// charge timeline and notifies itself (vtable slot 0x1f0).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <atomic>
 
 #include "base/CountedRef.h"

@@ -1,6 +1,7 @@
 // In the CSamusMagnetGloveMovementState::CParams unit: the state's constructor (its destructor is fn_71009a61c8):
 // the movement-state base (fn_71009b06dc), the vtable (g_unk_7101a87520), two cleared magnet targets, the capsule
-// shape at +0x278 (fn_7100d5ff7c) and an empty handle; the base's kind becomes 13. Names and layouts are placeholders.
+// shape at +0x278 (fn_7100d5ff7c) and an empty handle; the base's kind becomes 13.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "game/CSamusMagnetGloveMovementState/CParams.h"

@@ -1,6 +1,7 @@
 // SCameraRailNode's unit: builds a temporary argument object (a position and an empty callback set),
 // hands it to the insert function, sets the owner's dirty flag, and runs a follow-up on the inserted
-// target. Names and layouts are placeholders.
+// target.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "game/SCameraRailNode.h"
 #include "game/UnkCallbackSetVector.h"

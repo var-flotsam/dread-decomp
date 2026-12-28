@@ -1,7 +1,7 @@
 // Unit 1176 (near CCentralUnitComponent): runs the base step, then on the first pass takes the handle built from
 // +0x500 into the slot at +0x530; depending on the mode flags it either listens to the door lock's list and
 // opens the lock when the player is outside its bounds, or listens to the other list and asks for state 4.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/CountedRef.h"
 #include "game/CBossAIComponent.h"
 #include "game/UnkGameManager.h"

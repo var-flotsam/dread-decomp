@@ -2,7 +2,8 @@
 // reserve of the attribute arrays (CBlackboard.h's UnkPropertyArrays: 0x18-byte reflected values
 // and their keys' string ids), fn_7100093dd0. Larger arrays are allocated, each value copied
 // (fn_71000a179c) and destroyed (fn_71000a1c60), each key moved over (the old one left empty, then
-// released), and the old arrays freed. Names are placeholders.
+// released), and the old arrays freed.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "base/reflection.h"
 #include "base/reflection/UnkReflCast.h"

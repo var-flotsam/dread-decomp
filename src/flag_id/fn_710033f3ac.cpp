@@ -1,4 +1,5 @@
 // Calls virtual slot 0xa0 with 1, then a follow-up helper.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 
 struct UnkVObj_33f3ac {

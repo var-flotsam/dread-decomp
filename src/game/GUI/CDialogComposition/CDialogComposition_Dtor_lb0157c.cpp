@@ -1,7 +1,8 @@
 // GUI::CDialogComposition's unit (tools/tu_map.py unit 1665): the dialog's destructor. Releases the counted object
 // at +0x318 and the string ids, clears the back pointer of every linked object (+0x268), empties and frees the
 // three arrays in reverse order, releases the page id, unregisters both callbacks and runs the GUI container's
-// destructor (fn_71011d8e90). Names and layouts are placeholders.
+// destructor (fn_71011d8e90).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/DeferredSet.h"
 #include "base/UnkDestructors.h"
 #include "base/global/CRntVector.h"

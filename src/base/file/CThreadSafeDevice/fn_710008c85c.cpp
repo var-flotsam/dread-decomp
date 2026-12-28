@@ -1,6 +1,7 @@
 // Copy of fn_71000853b8 (src/base/fn_71000853b8.cpp) for sets whose nodes link at 0x18, naming its own callees and data
 // (the comments are adapted from the original's): fn_710008c85c. Clears a chained set of trivially destroyed keys
 // (base::refl_ChainedSetClear), drops the flag before it and finishes with fn_710008c9d8.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkHashMap.h"
 #include "base/UnkTrivialKey.h"
 

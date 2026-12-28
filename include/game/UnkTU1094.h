@@ -1,7 +1,8 @@
 #pragma once
 
 // Unit 1094 (behaviortree::CXParasiteChooseWanderPositionAction): globals that other files use. One declaration per
-// symbol: include this instead of declaring one. Names and layouts are placeholders.
+// symbol: include this instead of declaring one.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 
 // Four diagonal angles in degrees; the unit's static initialiser (src/game/UnkDiagonalAngles.cpp) fills them.

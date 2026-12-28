@@ -2,6 +2,7 @@
 // object (copied by fn_71002b58c0, destroyed by fn_71002b6094): base::global::CRntVector's PushBack of a
 // copy, where growing copies each record into the new storage and destroys the old one:
 // fn_71002a1778, fn_7100279ca0.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/global/CRntVector.h"

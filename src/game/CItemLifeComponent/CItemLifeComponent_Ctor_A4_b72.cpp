@@ -2,8 +2,8 @@
 // (fn_0x28). After the life component base constructor (fn_710115f7bc) it sets the vtable, clears the fields at
 // +0x240, builds the string-id list at +0x258 (fn_71008e266c), three engine arrays (flags 0xf), a flag, and the
 // object at +0x318 (vtable g_unk_7101a22d48, a count of 1 at +0x340), then makes the post-construction virtual
-// call (slot 3). Defined under the `void()` symbol src/reflection/CItemLifeComponent.cpp declares. Names and
-// layouts are placeholders.
+// call (slot 3). Defined under the `void()` symbol src/reflection/CItemLifeComponent.cpp declares.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "game/CAbilityGhostAura.h"
 #include "game/CItemLifeComponent.h"

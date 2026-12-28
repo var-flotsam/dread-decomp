@@ -1,7 +1,8 @@
 // CTrainUsableComponentCutScene's unit (tools/tu_map.py): the cutscene use of the train. Runs the
 // "Scenario.OnLevelChangeUse" script, keeps a weak handle to the user, resolves the linked cutscene and ends
 // it if needed, asks the user's movement for the interact state, then starts the use (fn_7100aa0b04) and
-// requests state 6, or calls its own slot 0x2b8. Names and layouts are placeholders.
+// requests state 6, or calls its own slot 0x2b8.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/CountedRef.h"
 #include "base/global/CStrId.h"
 #include "game/CCentralUnitAIComponent.h"

@@ -2,12 +2,12 @@
 // class), sorted by squared distance from a target point to each object's position (the
 // translation of a 3x4 matrix), nearest first. The handle is assigned out of line
 // (fn_71003384e0). The comparator has internal linkage, so every instantiation is internal and
-// std::__sort inlines __insertion_sort_3 as the game's copy does. Names and layouts are
-// placeholders.
+// std::__sort inlines __insertion_sort_3 as the game's copy does.
 //
 // None match yet: the operations and sizes are the same, but the comparisons load the target and
 // the positions in another order (the original starts with the first handle's chain; ours with the
 // target), so the registers differ. No way of writing the distance changed that. Same behaviour.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <algorithm>
 #include "../../game_s7/UnkIter.h"
 #include "base/math/CVector.h"

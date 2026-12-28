@@ -1,6 +1,6 @@
 // CWaterPlatformUsableComponent unit (tools/tu_map.py): advances the platform's sway curve, sets the weight of
 // its bone-control entry from it and rotates the entry by a slow sum of sines of the game time.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 
 #include "base/UnkTimedCurve.h"

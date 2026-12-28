@@ -1,6 +1,6 @@
 // lua_bind unit: a script binding that shows a popup message, then (when asked) fades the music out, mutes a
 // sound group, plays the power-up vibration and starts the power-up jingle.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"

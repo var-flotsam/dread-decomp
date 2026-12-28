@@ -1,7 +1,8 @@
 // CCoreXAIComponent's unit (tools/tu_map.py unit 759): the Core-X absorbed step. Unless the mode flag is set,
 // it passes the tuning's id to the three services, tells the owner's script "OnBigXAbsorbed", mutes the
 // sound manager's group, plays the power-up vibration and the power-up jingle, then runs the owner's
-// follow-up. Names and layouts are placeholders.
+// follow-up.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CRntString.h"
 #include "base/global/CRntVector.h"

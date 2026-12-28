@@ -5,6 +5,7 @@
 // The members' names, types and offsets are those their reflection registers (fn_71003eb5d4 and fn_71003ec95c in
 // src/reflection/registration_00.cpp), the sizes their descriptors' (src/reflection/class_descriptors_00.cpp); the
 // array's element is the one its key-element pair names (fn_71003ebba0 there).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <cstddef>
 
 #include "base/global/CRntVector.h"

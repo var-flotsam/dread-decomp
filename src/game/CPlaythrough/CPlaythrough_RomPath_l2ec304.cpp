@@ -1,6 +1,7 @@
 // Unit 424 (CPlaythrough's neighbours): builds the lower-case file path "rom:" + base + the owner's
 // name + '/' + the entry's record name + '/' + its file name, for the entry stored under a key, and
-// returns it as a file-path id (the empty one when there is none). Names and layouts are placeholders.
+// returns it as a file-path id (the empty one when there is none).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <string.h>
 
 #include "base/global/CFilePathStrId.h"

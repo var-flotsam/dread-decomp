@@ -1,5 +1,6 @@
 // Unit 395 of tools/tu_map.py (0x71002c717c-0x71002ceb78): End (slot 0x168) of a reflected array
-// of 16-byte plain elements, as base::refl_End. Names are placeholders.
+// of 16-byte plain elements, as base::refl_End.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "UnkClone.h"
 #include "base/UnkCollectionIter.h"
 #include "base/global/CRntVector.h"

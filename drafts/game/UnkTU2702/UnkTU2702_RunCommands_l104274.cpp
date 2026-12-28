@@ -1,6 +1,7 @@
 // Unit 2702 (CAIComponent): applies the commands queued on the AI (+0x17e8, +0x17e4 of them): wakes the
 // manager, notifies the actor's handler, cycles the selected attack, starts it, and sends the navigation a
-// goto-point block towards the commanded direction. Names and layouts are placeholders.
+// goto-point block towards the commanded direction.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"
 #include "base/math/Vector3.h"

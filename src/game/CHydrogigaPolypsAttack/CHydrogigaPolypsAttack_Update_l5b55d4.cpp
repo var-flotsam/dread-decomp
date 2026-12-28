@@ -1,7 +1,8 @@
 // CHydrogigaPolypsAttack's unit (tools/tu_map.py unit 877): the update. After the base update, once started
 // (+0x50) it sends the owner's animation (+0x220) three actions with mode 1; otherwise it advances its timer
 // (+0x68) by `dt` and, when it reaches the settings' limit (+0xf0), fires one more polyp (fn_71005b5b04) while
-// any are left (+0x6c) and restarts the timer, or sends the three actions. Names and layouts are placeholders.
+// any are left (+0x6c) and restarts the timer, or sends the three actions.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../game_s2/UnkSpitSend.h"
 #include "game/UnkActor.h"
 #include "types.h"

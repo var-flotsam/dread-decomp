@@ -1,5 +1,6 @@
 // Unit 122: destroys every object in a list of tagged entries (the entry's top byte says which kind of
-// object it holds), then empties the list. Names and layouts are placeholders.
+// object it holds), then empties the list.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkTU118.h"
 #include "game/UnkTU123.h"
 #include "game/UnkTU126.h"

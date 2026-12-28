@@ -15,6 +15,7 @@
 // are the mapper's static members, one instantiation per collection type. They are written for
 // CRntVector<T> (base/global/CRntVector.h), whose key is the element's index; a keyed collection's are
 // not written yet.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 
 #include <new>
 #include <utility>

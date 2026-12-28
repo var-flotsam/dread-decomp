@@ -1,5 +1,6 @@
 // Unit 2571 of tools/tu_map.py: the video list steps to its next entry (labels cleared, the next
-// caption shown or its video started). Names and layouts are placeholders.
+// caption shown or its video started).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../game_s7/UnkGuiS7.h"
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"

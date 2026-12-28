@@ -1,6 +1,6 @@
 // Unit 1436: picks the action a movement mode plays: the idle one while its owner stands or faces along its
 // movement, else the walking one, falling back to the mode's named actions when the movement gives none.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "base/math/CVector.h"
 #include "base/math/Matrix44.h"

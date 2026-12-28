@@ -2,7 +2,8 @@
 // (the first is src/game/CSamusMovement.cpp): the track-driven air friction (fn_71009e73cc, with the run
 // speed fn_71009e754c it scales), track and state checks (fn_71009e5114, fn_71009e69c4, fn_71009e7f20),
 // the animation requests (fn_71009e7a5c, fn_71009e7b78, fn_71009e7d9c, fn_71009e972c, fn_71009ec94c), the
-// hit flags (fn_71009ecd98) and the leg and input updates. Names and layouts are placeholders.
+// hit flags (fn_71009ecd98) and the leg and input updates.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <algorithm>
 
 #include "base/UnkPooledStrId.h"

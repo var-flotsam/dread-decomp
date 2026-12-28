@@ -1,6 +1,7 @@
 // UnkTU180: copies `count` words of each of `stride` elements into a uniform range of the current
 // frame's buffer (clamped to the range's size times `stride`) and marks the block, its table and
-// the global flag changed. Names and layouts are placeholders.
+// the global flag changed.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <string.h>
 
 #include "game/UnkTU172.h"

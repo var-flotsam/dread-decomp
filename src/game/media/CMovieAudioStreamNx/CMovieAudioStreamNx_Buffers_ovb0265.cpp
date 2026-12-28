@@ -1,6 +1,7 @@
 // media::CMovieAudioStreamNx (unit 326): re-queues the stream's input. After the base reset (fn_7100225ef8) and under
 // the mutex at +0xcd8 both movie::Buffer arrays (+0xc70, +0xc98) are emptied, then the source (+0xc50) is cut into
-// +0xc5c chunks of +0xc60 bytes, each appended to the first array. Names and layouts are placeholders.
+// +0xc5c chunks of +0xc60 bytes, each appended to the first array.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/UnkDefaultAllocator.h"

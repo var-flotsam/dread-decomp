@@ -2,7 +2,8 @@
 // effect vectors, the per-type shot sounds, the shot lights and the explosion models; the layout
 // src/game/CShotManager.cpp spells out) and the containers it is built from: a key and value that
 // are held or pointed at, a callback bound to an object, and growable arrays of reference-counted
-// records. Names and layouts are placeholders.
+// records.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/UnkStrIdPathPair.h"
@@ -38,9 +39,9 @@ using base::global::CFilePathStrId;
 // The explosion a shot type and variant makes; three models at +0xa0.
 struct UnkShotGfx_b0011 {
     u8 pad_0x0[0xa0];
-    u64 field_0xa0;
-    u64 field_0xa8;
-    u64 field_0xb0;
+    CFilePathStrId field_0xa0;
+    CFilePathStrId field_0xa8;
+    CFilePathStrId field_0xb0;
 };
 
 // A shot sound: a sound id and its file path.

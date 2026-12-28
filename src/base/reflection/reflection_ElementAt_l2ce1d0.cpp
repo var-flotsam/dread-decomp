@@ -1,6 +1,6 @@
 // Unit 395 (base::reflection): the element at an index of a growable array of 0x48-byte elements (a list, a
-// string id, four numbers and a word); an index past the end grows the array to hold it first. Names and
-// layouts are placeholders.
+// string id, four numbers and a word); an index past the end grows the array to hold it first.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/global/CRntVector.h"

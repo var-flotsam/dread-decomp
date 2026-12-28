@@ -4,7 +4,8 @@
 // (fn_710024fc08) while the stream has data. fn_71009cd8e0, the update: unless the player is busy
 // with input, picks up (vf_0x180) when fn_71009cd9e0 allows it, else counts the timer at +0x50 down,
 // fading out under 1 and removing the owner at 0; then fades the linked object (+0x60, checked
-// against the id at +0x68) to 0. Names and layouts are placeholders.
+// against the id at +0x68) to 0.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "game/CActorComponent.h"
 #include "game/CComponent.h"

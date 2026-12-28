@@ -4,6 +4,7 @@
 // (a field's or a pointer's type) without knowing their kind: globals built by static
 // initialisers, and the getter of one pointer type. Declared as the base CType, the type the
 // generated reflection sources use for them.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 
 #include "base/reflection/CClass.h"
 

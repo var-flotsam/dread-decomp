@@ -3,7 +3,8 @@
 // while the owner (+0x8) has its CShelmitAIComponent (+0x240) and the attack its object at +0x28: kind 3 with
 // id 0x52b2c974f41e0eae runs fn_71006b430c when fn_71006b5c00 allows it; kind 1 with that id moves to state 9
 // (+0x30) and copies the object's word at +0x100 to +0xa8, with ids 0x058e983ee43b033a or 0x9f65ed8ea84722af
-// to state 8. Always returns true. Names and layouts are placeholders.
+// to state 8. Always returns true.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"

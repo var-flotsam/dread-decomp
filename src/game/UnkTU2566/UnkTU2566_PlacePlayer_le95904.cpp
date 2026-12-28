@@ -1,6 +1,6 @@
 // Unit 2566 (minimap manager): keeps the player's icons at the camera's place: moves them there, gives the two
 // their pictures and boxes, hands both to the second pass and records the place in the scenario's visit history.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "base/math/CVector.h"
 #include "game/UnkGameManagerIdTable.h"

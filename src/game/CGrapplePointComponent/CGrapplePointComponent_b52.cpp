@@ -1,5 +1,5 @@
-// CGrapplePointComponent (unit 1278): the grapple beam attaching to the point. Names and layouts are
-// placeholders.
+// CGrapplePointComponent (unit 1278): the grapple beam attaching to the point.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CAbilityEnergyWave.h"
 #include "game/UnkTimelineComponent.h"
 #include "game_s2/WeakHandle.h"

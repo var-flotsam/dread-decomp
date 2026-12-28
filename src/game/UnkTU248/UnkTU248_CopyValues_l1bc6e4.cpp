@@ -1,5 +1,5 @@
 // Unit 248: copies a looked-up array of f32 values out of the model at 0x78 into a caller buffer.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <cstring>
 
 #include "game/UnkTU211.h"

@@ -1,6 +1,7 @@
 // CSabotoruAIComponent unit: starts the turn through a door. The door linked from the spawn point is turned
 // toward the side the owner faces, and when the door's own track is the one named by the manager's id the
-// track gets the AI's value; the enemy movement then gets its parameter blocks. Names and layouts are placeholders.
+// track gets the AI's value; the enemy movement then gets its parameter blocks.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "base/math/Matrix44.h"
 #include "base/reflection/UnkClassGetters.h"

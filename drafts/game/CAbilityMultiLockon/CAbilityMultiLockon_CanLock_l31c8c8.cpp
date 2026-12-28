@@ -1,6 +1,6 @@
 // CAbilityMultiLockon unit: whether the ability may lock on to a target entity: the target's lock-on
 // state allows it, fewer than five locks are held, and the entity is not already taken or held by its life.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/reflection/UnkReflStatics.h"
 #include "types.h"
 

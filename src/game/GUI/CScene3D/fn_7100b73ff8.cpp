@@ -2,6 +2,7 @@
 // (fn_71011cf75c), an event of kind 2 runs fn_7100b73624 and then fn_7100b72e5c, with the flag at
 // 0x468 when the flag at 0x3c of the screen's derived state (fn_71011cde14) and the object at 0x330
 // are both set (else false). fn_7100b73624 fits the scene's own viewport into its parent's.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkGuiAnchor.h"
 #include "game/UnkGuiDisplayObject.h"
 #include "game/UnkGuiFrames.h"

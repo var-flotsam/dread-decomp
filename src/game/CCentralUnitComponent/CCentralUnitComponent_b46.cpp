@@ -3,7 +3,8 @@
 // moves to state 2; when the slot's target has an entity with a door, calls fn_71008ca700 on its
 // +0x30 object's part with 1; runs the unit's update with -1; then, in mode 1 (+0x3f0), calls the scenario's
 // "OnProtoEmmyWalkThroughCentralUnitDoor" script function, else sets the entity at +0x6d8 (its +0x10)
-// active. Names and layouts are placeholders.
+// active.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/CountedRef.h"
 #include "game/CCentralUnitAIComponent.h"
 #include "game/CDoorCentralUnitLifeComponent.h"

@@ -3,7 +3,7 @@
 // (+0x18) AI component (+0x240) cast to CVulkranAIComponent (+0x30) and its +0x10 object cast to
 // CCharClassVulkranAIComponent (+0x38), then hooks the callback fn_71006d847c (link at +0x68, handle at +0x80)
 // up to the owner's character class (+0x220), as src/game/CChozoWarriorXGlaiveSpinAttack/UnkAttackTrackLink_b54.cpp.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"

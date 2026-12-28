@@ -2,6 +2,7 @@
 
 // Destructor parts shared by CAttack's subclasses, written with explicit vtable stores (the
 // vtables are the original's, reached through the GOT).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 
 #include "base/global/CStrId.h"
 #include "game/CAbilityGhostAura.h"

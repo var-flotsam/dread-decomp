@@ -1,4 +1,5 @@
 // Script-call helpers next to UnkLuaCall.cpp: call a pushed function and read its result.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <string.h>
 
 #include "../../lib/lua/lua.h"

@@ -1,6 +1,7 @@
 // CDropterAIComponent's unit (tools/tu_map.py): the freezing impact. Every registered actor of the current
 // sub-area inside the impact's region freezes, or is stunned when it cannot; the player there, unless
-// boosting, takes a frozen-impact hit and is slowed. Names and layouts are placeholders.
+// boosting, takes a frozen-impact hit and is slowed.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "base/math/CVector.h"

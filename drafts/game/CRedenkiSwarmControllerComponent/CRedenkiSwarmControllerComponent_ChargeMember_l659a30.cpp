@@ -1,6 +1,7 @@
 // CRedenkiSwarmControllerComponent's unit (tools/tu_map.py unit 977): one step of a swarm member whose group is
 // charging: it flies out along its way until it gets there or would leave the area, then bounces back and falls.
-// The other members keep their place in the group (fn_71006589cc). Names and layouts are placeholders.
+// The other members keep their place in the group (fn_71006589cc).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 #include <new>
 

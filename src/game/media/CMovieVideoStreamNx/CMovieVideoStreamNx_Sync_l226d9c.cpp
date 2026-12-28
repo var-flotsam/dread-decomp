@@ -1,5 +1,6 @@
 // Unit 333 (media::CMovieVideoStreamNx): checks a frame's time against a clock, counting the late ones and flagging
-// the ones that are far early. Names and layouts are placeholders.
+// the ones that are far early.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkTU0.h"
 #include "game/UnkTU58.h"
 #include "types.h"

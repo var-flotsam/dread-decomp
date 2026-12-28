@@ -1,6 +1,6 @@
 // Unit 958: chooses the mark an actor goes to around its target and gives its offset: the actor's own mark while
 // it can still be reached, else (after checking every mark again) a free one, which the actor then takes.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/RefCounted.h"
 #include "base/UnkNoArg.h"
 #include "base/math/CVectorOps.h"

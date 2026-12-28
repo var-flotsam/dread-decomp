@@ -1,6 +1,7 @@
 // behaviortree::CSetAnimDependsOnDirAction's unit (tools/tu_map.py, unit 452): chooses the animation by whether
 // the way to the target position goes in the owner's direction, sends it, and turns the owner's view when asked
-// to. Names and layouts are placeholders.
+// to.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 #include <string.h>
 

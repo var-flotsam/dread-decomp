@@ -1,5 +1,6 @@
 // CCharClassEventScenarioComponent's unit: the per-frame update. Opens or closes the event when its conditions
-// start or stop holding, runs the open and close timers, then the base update. Names and layouts are placeholders.
+// start or stop holding, runs the open and close timers, then the base update.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CActorComponent.h"
 #include "game/CCharClassEventScenarioComponent.h"
 #include "types.h"

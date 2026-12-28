@@ -1,6 +1,7 @@
 // CSamusMovement unit (tools/tu_map.py): fn_71009e6940, whether the owner's (+0x30) ghost aura
 // ability (CAbilityGhostAura, in its ability set at +0x2e0) is in state 3 to 6 (fn_7100309568), as
-// fn_7100df5630 asks of the player. Names and layouts are placeholders.
+// fn_7100df5630 asks of the player.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/CAbilityEnergyWave.h"

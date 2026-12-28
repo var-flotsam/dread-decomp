@@ -4,6 +4,7 @@
 // hand-written files read it: the recorded positions with their lifetimes, the character class, the clocks,
 // and every member's position and target. CRedenkiSwarmControllerComponent derives from it
 // (game/UnkSwarmHold_b66a4.h). A placeholder layout: only the members those files touch are spelled out.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "base/math/CVector.h"
 #include "game/UnkVec3_cs.h"

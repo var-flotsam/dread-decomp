@@ -1,6 +1,7 @@
 // CForcedMovementAreaComponent's unit (1256): finds the record kept for the collision's id and, in it, the
 // reference whose target has the hit's id; unregisters the component's listener from that target's list and drops
-// the reference. A record left empty ends and is erased. Names and layouts are placeholders.
+// the reference. A record left empty ends and is erased.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/UnkSList.h"

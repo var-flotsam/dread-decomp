@@ -1,5 +1,6 @@
 // Grows an array of 0x60-byte entries to at least the given capacity, copying each entry into
 // the new storage and destroying the old one (each entry owns a file-path id list and a string id).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/global/CRntVector.h"

@@ -1,7 +1,8 @@
 // CYamplotXAIComponent's unit (tools/tu_map.py unit 1109): the component's sides of a goal cell (its
 // vf_0x548, as src/game/UnkNavQuery.cpp calls it): the side nearest the goal through the navigation mesh
 // (fn_710027b780, with the query's filter and this unit's verdict fn_71006f328c), else the base's
-// (fn_710110f318). Names and layouts are placeholders.
+// (fn_710110f318).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "base/math/CVector.h"
 #include "game/UnkNavMeshCallback.h"

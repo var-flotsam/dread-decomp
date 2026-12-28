@@ -1,7 +1,8 @@
 // CCameraFX unit (unit 2696 of tools/tu_map.py, the name from reflection): the base constructor
 // (shaped like fn_7100767fb8, CCameraFX_OscillationShake): the parent constructor fn_7101043904, the
 // class vtable, an empty string id at +0x10 and cleared fields after it. fn_71010f0fa8 also makes the
-// post-construction virtual call (slot 3). Names and layouts are placeholders.
+// post-construction virtual call (slot 3).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/global/CStrId.h"

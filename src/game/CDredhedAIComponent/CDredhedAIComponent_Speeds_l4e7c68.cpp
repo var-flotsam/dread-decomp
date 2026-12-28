@@ -1,7 +1,8 @@
 // CDredhedAIComponent's unit (tools/tu_map.py 775): after the base speeds, with a target that is not on a
 // magnet-spider pose track and is detected, casts a segment 800 units along the target's up axis; when it hits
 // close enough below the target and by the AI's path, the second speed becomes 210. Without a target the two
-// speeds become 260 and 300 when the owner's attack component says so. Names and layouts are placeholders.
+// speeds become 260 and 300 when the owner's attack component says so.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkDestructors.h"
 #include "base/math/CVector.h"
 #include "base/math/CVectorOps.h"

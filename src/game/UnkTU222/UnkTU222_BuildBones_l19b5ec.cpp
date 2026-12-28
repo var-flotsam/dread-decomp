@@ -1,5 +1,6 @@
 // Unit 222: builds a skeleton's bone dictionary (keyed by name hash) from a list of bone definitions,
-// then updates the owner's children. Names and layouts are placeholders.
+// then updates the owner's children.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/global/CRntVector.h"

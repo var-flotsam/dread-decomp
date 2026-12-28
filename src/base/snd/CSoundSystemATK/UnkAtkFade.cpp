@@ -1,7 +1,7 @@
 // The base::snd::CSoundSystemATK unit (tools/tu_map.py unit 99): when the fader is enabled (+0x16c)
 // and `muted` (+0x16e) changes, starts a fade: from the current value (+0x0, kept at +0x4) towards
-// 0 (muted) or 1 (+0x8) over `duration` (+0xc), with the elapsed time (+0x10) reset. Names are
-// placeholders.
+// 0 (muted) or 1 (+0x8) over `duration` (+0xc), with the elapsed time (+0x10) reset.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 
 struct UnkAtkFade99 {

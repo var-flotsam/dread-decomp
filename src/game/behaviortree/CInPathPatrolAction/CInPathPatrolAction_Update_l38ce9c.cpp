@@ -1,7 +1,7 @@
 // behaviortree::CInPathPatrolAction's unit (tools/tu_map.py, unit 488): the update step (fn_710038ce9c). Returns 3
 // while the owner's movement is in state 4; otherwise plays the next animation when the timer ran out, hands the
-// navigation a kind-5 parameter block, clears the AI's blackboard flag and returns 7. Names and layouts are
-// placeholders.
+// navigation a kind-5 parameter block, clears the AI's blackboard flag and returns 7.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "game/UnkGameManagerIdTable.h"

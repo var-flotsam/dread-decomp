@@ -1,5 +1,6 @@
 // Unit 2596: creates the clear time screen's seven labels from a table of positions, fonts, texts, anchors
-// and colours; the first one shows the game mode. Names and layouts are placeholders.
+// and colours; the first one shows the game mode.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "base/math/CVector.h"

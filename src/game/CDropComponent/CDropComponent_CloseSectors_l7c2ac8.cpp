@@ -1,6 +1,6 @@
 // CDropComponent's unit: marks which of eight sectors around the actor a drop may not go into (-1), from the way
-// its movement faces and from a side the parameters choose relative to the actor's axes. Names and layouts are
-// placeholders.
+// its movement faces and from a side the parameters choose relative to the actor's axes.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 
 #include "base/math/Matrix44.h"

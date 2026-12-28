@@ -1,6 +1,6 @@
 // CAutclastChargeAttack unit: starts the charge. Picks its reach and facing from its direction, shortens the reach
-// to where the navigation mesh stops it, and plays the charge effect sized by the reach. Names and layouts are
-// placeholders.
+// to where the navigation mesh stops it, and plays the charge effect sized by the reach.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 
 #include "base/math/CVector.h"

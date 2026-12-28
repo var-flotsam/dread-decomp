@@ -1,6 +1,7 @@
 // More copies of fn_710036828c (src/game/querysystem/UnkOwnedPtrVectorErase_b41.cpp), an erase by index
 // from a base::global::CRntVector of owning pointers, in further units (two in base::reflection's, one in
-// GUI::CHUD's; fn_7100fb6c80 destroys each entry through its deleting destructor instead). Names and layouts are placeholders.
+// GUI::CHUD's; fn_7100fb6c80 destroys each entry through its deleting destructor instead).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game_s2/UnkOwnedList.h"
 #include "types.h"
 

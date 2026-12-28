@@ -3,7 +3,8 @@
 // (src/base/reflection/UnkReflKeyedArrayCopy.cpp, whose types are repeated here), as fn_71000dcd2c
 // (src/base/reflection/UnkKeyedB0_Reserve_b52.cpp) does for string-id keys: each record moved
 // (fn_7100097d18) and the old one destroyed (fn_71000e70c4), the keys copied through the aliasing
-// word type (the count and the key pointer are reloaded). Names are placeholders.
+// word type (the count and the key pointer are reloaded).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkAliasWord_71000dc190.h"
 #include "base/UnkValue_71000dc190.h"
 #include "base/global/CRntSmallDictionary.h"

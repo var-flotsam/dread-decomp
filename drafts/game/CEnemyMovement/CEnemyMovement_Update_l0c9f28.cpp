@@ -1,6 +1,7 @@
 // CEnemyMovement's unit: the movement's update. After the base update it updates the state machine (+0x838) and
 // applies at most ten requested state changes, keeps the moving and stopped times, and tells the listeners
-// (+0x7b8) what the movement's mode (+0x6f8) asks for. Names and layouts are placeholders.
+// (+0x7b8) what the movement's mode (+0x6f8) asks for.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkCountedDeferredSet.h"
 #include "base/UnkUpdatedStateMachine.h"
 #include "base/reflection/CClass.h"

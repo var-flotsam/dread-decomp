@@ -1,7 +1,7 @@
 // Unit 2744 (gui/scripts/guimanager.lua): destroys a display object. While the root defers (+0x70) and the
 // object is listed, its weak handle is queued (+0xc8); otherwise the object leaves its parent, is released
 // (fn_71011cd340), leaves the root's lists and focusable objects, and is destroyed through its slot 0x10.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/global/CRntVector.h"

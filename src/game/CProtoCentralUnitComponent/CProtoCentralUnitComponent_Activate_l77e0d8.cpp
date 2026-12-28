@@ -1,7 +1,7 @@
 // CProtoCentralUnitComponent's unit (tools/tu_map.py unit 1181): the activation. After the central unit's
 // own (fn_7100775fe0), the entity linked at +0xa00 is played a fixed animation id through its character
 // class (+0x220) unless it already plays it, and its weak target gets the same id (fn_71009c0f1c).
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/CountedRef.h"
 #include "game/CNavMeshItemComponent.h"
 #include "game/UnkAnimationComponent.h"

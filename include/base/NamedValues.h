@@ -5,6 +5,7 @@
 // functions are UnkTU39's: fn_71000309ac builds one and fn_7100030a50 destroys it; fn_7100030fc0 sets a name's value
 // and fn_71000312c4 takes the name off; fn_7100030dec gives the last one's value, or 0 when there is none. The
 // callbacks hear when that value changes (fn_710003152c).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/DeferredSet.h"
 #include "base/global/CStrId.h"
 #include "types.h"

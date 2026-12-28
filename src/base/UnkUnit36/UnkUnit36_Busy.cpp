@@ -1,5 +1,6 @@
 // Unit 36 of tools/tu_map.py: whether the worker object has a request pending (+0x9, see
-// UnkUnit36.cpp) while the flag g_unk_7101d50280 is clear. Names and layouts are placeholders.
+// UnkUnit36.cpp) while the flag g_unk_7101d50280 is clear.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "UnkUnit36_Nfp.h"
 #include "types.h"
 

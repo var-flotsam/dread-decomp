@@ -1,6 +1,7 @@
 // CLockOnMissileGun's unit (tools/tu_map.py unit 1308): fires at the current locked-on target. Takes three missiles
 // from the ammunition, plays the shot's sounds and launches the target's three missiles, one a call or all at once
-// as the tunables say, then goes on to the next target. Names and layouts are placeholders.
+// as the tunables say, then goes on to the next target.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkCountedArray.h"
 #include "base/global/CStrId.h"
 #include "base/math/Matrix44.h"

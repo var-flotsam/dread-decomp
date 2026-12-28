@@ -1,6 +1,7 @@
 // Unit 182: the graphics format for a vertex attribute description packed in a word (the low byte
 // the component type, the next byte 1 for normalized, the high half the component layout), or 0
-// when there is none. Names and values are placeholders.
+// when there is none.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 
 static inline u32 PlainFormat(u32 type, u32 layout) {

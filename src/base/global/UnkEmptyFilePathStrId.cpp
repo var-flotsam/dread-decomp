@@ -1,6 +1,7 @@
 // tools/tu_map.py unit 1 (0x7100001480), a unit with nothing but its static initialiser: the global
 // empty file-path id. The file-path pool's counterpart of unit 0's empty string id
 // (fn_7100001390, src/engine/HostArguments.cpp).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkAtExit.h"
 #include "base/global/CFilePathStrId.h"
 #include "types.h"

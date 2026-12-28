@@ -4,6 +4,7 @@
 // vtable slot 0x10. Each id read takes a reference that this function doesn't release.
 // fn_7100223318, from a source object: vtable slots 0x28 and 0x30 of the source give the two
 // values passed to slot 0x18.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <cstdio>
 
 #include "game/UnkTU325.h"

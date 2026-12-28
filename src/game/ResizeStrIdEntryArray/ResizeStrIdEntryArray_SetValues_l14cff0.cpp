@@ -1,5 +1,6 @@
 // Unit 151 (tools/tu_map.py): sets the values of the entry with a string id (and a kind, unless any kind will do) in
-// the array at +0x7cc; false when there is none. Names and layouts are placeholders.
+// the array at +0x7cc; false when there is none.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkDestructors.h"
 #include "base/global/CStrId.h"
 #include "game/ResizeStrIdEntryArray.h"

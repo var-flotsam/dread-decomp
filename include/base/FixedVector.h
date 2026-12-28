@@ -9,6 +9,7 @@
 // component's ten trails, and CCharClassSwarmControllerComponent's three lists of up to ten string ids
 // (0x54 bytes each: a 32-bit count and ten ids), which the swarm controller's destructor
 // (fn_7100736e4c) empties element by element.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 
 #include <new>
 

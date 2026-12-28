@@ -1,6 +1,7 @@
 // Unit 2607 (tools/tu_map.py), the environment's fading render settings (src/game/UnkEnvironmentFade.cpp):
 // stores a flag and sends it, with the word at +0x280, to the render manager's pass parameter
-// 0xbd88e4a69dc0e5c9 (fn_7100219294). Names and layout are placeholders.
+// 0xbd88e4a69dc0e5c9 (fn_7100219294).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkRenderManager.h"
 #include "types.h"
 

@@ -1,6 +1,7 @@
 // sound::SGUISoundEventsSelector's unit (tools/tu_map.py unit 2625): loads the GUI sound events
 // resource ("system/snd/guisoundevents") through the sound manager, or builds it when the manager has
-// none. Names and layouts are placeholders.
+// none.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkResKey.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/global/StrIdInline.h"

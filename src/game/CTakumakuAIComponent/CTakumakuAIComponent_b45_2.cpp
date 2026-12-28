@@ -1,6 +1,7 @@
 // CTakumakuAIComponent's unit (tools/tu_map.py): with a target (+0x146c8), moves the point 60 units
 // down in x and sets its y to one of the target's two values (+0x614 while the id at +0x14708 is 0
-// or 0x7fffffff, else +0x618). Names are placeholders.
+// or 0x7fffffff, else +0x618).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 
 struct UnkTakumakuPoint_b45a2 {

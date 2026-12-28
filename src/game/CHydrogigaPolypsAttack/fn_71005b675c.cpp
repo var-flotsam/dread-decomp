@@ -1,5 +1,6 @@
 // CHydrogigaPolypsAttack (reflection: size 0x78, parent CHydrogigaAttack): its copy
 // constructor (fn_71005b675c) and move constructor (fn_71005b68c0), both the implicit copy.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CAttack.h"
 #include "base/UnkCloneRecords.h"
 #include "game/CHydrogigaAttackLayout.h"

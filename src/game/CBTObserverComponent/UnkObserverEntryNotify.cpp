@@ -1,6 +1,7 @@
 // In the CBTObserverComponent unit: finds the entry a numeric id names in the manager's map of
 // parallel arrays at +0x90 (as fn_7100ca719c does) and, when there is one, passes it and a flag
-// to fn_7100ca3518. Names and the layout are placeholders.
+// to fn_7100ca3518.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkParallelFind.h"
 
 struct UnkObserverEntryMap_7100ca79f0 {

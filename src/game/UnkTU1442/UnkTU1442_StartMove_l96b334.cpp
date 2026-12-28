@@ -1,5 +1,6 @@
 // Unit 1442 of tools/tu_map.py: works out the tangent of a surface's normal and turns it so that it runs with the
-// direction the object at +0x38 gives. Names and layouts are placeholders.
+// direction the object at +0x38 gives.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/CVector.h"
 #include "base/math/UnkSegment2D.h"
 #include "base/math/Vector3.h"

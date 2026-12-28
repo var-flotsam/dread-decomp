@@ -5,6 +5,7 @@
 // ("Default", "Grabber" or "Grabbed"); CGrabComponent holds the one of the grab it is in (+0xf8), copied there by
 // fn_710113ab6c; CUsableComponent holds its own (+0x40), which it hands to the player's grab component when the use
 // animation is a grab (fn_7100aa0b04, fn_710113d940). fn_7100431cec destroys the three ids.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "base/math/CVector.h"
 #include "types.h"

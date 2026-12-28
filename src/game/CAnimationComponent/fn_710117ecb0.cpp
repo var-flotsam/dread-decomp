@@ -1,7 +1,7 @@
 // CAnimationComponent's unit (tools/tu_map.py): ends a walk over the component's listeners (+0x438),
 // a counted deferred set (base/UnkCountedDeferredSet.h; a copy of fn_710113831c): once the walk
 // count is back to zero, the listeners removed meanwhile leave the set and those added join it.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkCountedDeferredSet.h"
 #include "base/global/CRntVector.h"
 #include "types.h"

@@ -1,6 +1,7 @@
 // CAbilitySonar unit (tools/tu_map.py, the name from reflection): when the given ability's id (*(+0xc8)) is
 // "EnergyWave" (fn_7100304140) and the sonar is in state 5 (the word at +0xb4, or for state 7 the mode at +0x10
-// of the object at +0x20), calls its own virtual at vtable +0xa0 with 1. Names and layouts are placeholders.
+// of the object at +0x20), calls its own virtual at vtable +0xa0 with 1.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "types.h"
 

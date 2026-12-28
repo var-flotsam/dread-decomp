@@ -1,5 +1,6 @@
 // tools/tu_map.py unit 2547: the file path at an index of one of five tables, the table picked by the mode
-// flags. Names and layouts are placeholders.
+// flags.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkStaticStrId.h"
 #include "base/global/CFilePathStrId.h"
 #include "game/CBossAIComponent.h"

@@ -1,7 +1,7 @@
 // UnkTU811 (CEmmyAIComponent's unit): offers a neighbour to the path search. A closed one is skipped; an open one
 // takes the new cost when it is lower; any other is copied into the pool and pushed on the open heap, unless a
-// list is full (state 4) or its owner is blocked. Returns whether the open heap changed. Names and layouts are
-// placeholders.
+// list is full (state 4) or its owner is blocked. Returns whether the open heap changed.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <algorithm>
 #include <math.h>
 #include <new>

@@ -1,7 +1,8 @@
 // The CGoliathXBurstProjectionBombsAttack unit's update: after the base update, counts the timer at
 // +0x60 down; when it runs out and the flag at +0x68 is set, restarts it from the value at +0xf0 of
 // the object at +0x28 and sends a fixed request with mode 0 to the owner's sub-object (+0x220 of the
-// owner at +0x8), descriptors as UnkSpitSend (src/game_s2/UnkSpitSend.h). Names are placeholders.
+// owner at +0x8), descriptors as UnkSpitSend (src/game_s2/UnkSpitSend.h).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../game_s2/UnkSpitSend.h"
 #include "game/CAnimationComponent.h"
 #include "game/CGoliathXBurstProjectionBombsAttack.h"

@@ -1,6 +1,6 @@
 // Unit 210 (a GPU particle system's emitters): spawns particles, giving each new one its attributes'
 // default values, a position from the spawn volume (or the default), and the volume's transform.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkMat4f.h"
 #include "game/UnkSpawnVolume.h"
 #include "game/UnkTU54.h"

@@ -1,6 +1,6 @@
 // Unit 2744 (gui/scripts/guimanager.lua): the GUI root sends an event to its target object in three
 // phases, down through the target's ancestors, to the target, then back up when the event bubbles.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "game/UnkGuiRoot.h"
 #include "types.h"

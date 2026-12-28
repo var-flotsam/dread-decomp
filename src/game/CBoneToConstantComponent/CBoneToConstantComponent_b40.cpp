@@ -1,7 +1,7 @@
 // CBoneToConstantComponent unit (tools/tu_map.py unit 1264): initialisation (fn_7100803ef4). Calls the
 // base method, keeps the object at +0x10 when it is a CCharClassBoneToConstantComponent (null otherwise)
 // and copies its settings (+0x58..+0x70) to +0x48..+0x60. Returns bit 0 of the base method's result.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "types.h"

@@ -1,6 +1,7 @@
 // CLogicShapeComponent unit (tools/tu_map.py): iterator-value helpers for a one-byte flag element keyed by a
 // string id: the by-value comparison (refl_IterValueEqualByValue, fn_71000cea70's family) and the move
 // (refl_IterValueMove, as fn_7100251208 in src/game_s1/fn_71000cd580.cpp).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "UnkClone.h"
 #include "base/UnkCollectionIter.h"
 #include "base/global/CStrId.h"

@@ -1,7 +1,7 @@
 // CMagnetSlidingBlockComponent's unit (tools/tu_map.py 1412): restores the block from the blackboard. Fills the
 // property map under the owner's name; when the "used" property is stored in the current scenario's section,
-// the rail's glow goes to full, the machine moves to state 4 and a key joins the key list. Names and layouts
-// are placeholders.
+// the rail's glow goes to full, the machine moves to state 4 and a key joins the key list.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/CountedRef.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkReflStatics.h"

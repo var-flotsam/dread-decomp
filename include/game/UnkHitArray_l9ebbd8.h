@@ -1,8 +1,8 @@
 #pragma once
 
 // A fixed-capacity array of collision hits, its count first and its entries after it. Its erase is compiled
-// into CSamusMovement's unit (fn_71009ebbd8) and unit 2508's (fn_7100d4db00). Names and layouts are
-// placeholders.
+// into CSamusMovement's unit (fn_71009ebbd8) and unit 2508's (fn_7100d4db00).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/RefCounted.h"

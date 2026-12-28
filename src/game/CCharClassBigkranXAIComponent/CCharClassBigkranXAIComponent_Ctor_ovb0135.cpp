@@ -2,7 +2,8 @@
 // destructor. Over the AI base (fn_71003e8db0, destroyed by fn_710041a230) it holds three launch configurations
 // (+0x530, +0x578, +0x5c0: a pattern, a name and the least and most time between balls each; fn_71003f62a8 picks
 // one by distance), the near and far radii (+0x608), a name (+0x610), two more pairs and its two attack definitions
-// (+0x628, +0x730). Names and layouts are placeholders.
+// (+0x628, +0x730).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"

@@ -1,7 +1,7 @@
 // CCentralUnitCannonAIComponent's unit (tools/tu_map.py): the cannon beam's damage set-up for a request. After the base
 // step, the request's id (+0xb8) becomes the damage name of the area kind at +0x146cc (caves, magma, lab, forest,
 // sanctuary) and its value the matching tunable; with the flag at +0x146d0 set the value is then cleared.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "game/CCharClassAttackComponent.h"

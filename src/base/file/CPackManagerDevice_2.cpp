@@ -2,7 +2,8 @@
 // src/base/file/CPackManagerDevice.cpp, which keeps its types to itself, so this file reads it
 // through its own views): whether a pack with the given path (an id compared by its data) is
 // mounted, and whether it is in use (its vf_0x20, the reference count, non-zero). Both under the
-// device's mutex. Names are placeholders.
+// device's mutex.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <nn/os.h>
 
 #include "base/UnkDefaultAllocator.h"

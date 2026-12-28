@@ -1,7 +1,8 @@
 // A path query (tools/tu_map.py unit 1130, no class name). fn_710070699c: sets the target position
 // at +0x18; when it moved (more than 0.001 on some axis), it keeps the new one, hands the path at
 // +0x12ab8 to the object at +0x25540 when +0x12ac0 is set (fn_71002ad420), clears both paths
-// (+0x12ab8 and +0x30, fn_71002adc8c) and clears +0x37fdc. Names and layouts are placeholders.
+// (+0x12ab8 and +0x30, fn_71002adc8c) and clears +0x37fdc.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/CVector.h"
 #include "game/navmesh/SNavMeshPath.h"
 #include "types.h"

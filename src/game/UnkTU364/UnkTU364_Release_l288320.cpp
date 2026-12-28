@@ -1,6 +1,6 @@
 // UnkTU364 (tools/tu_map.py unit 364). fn_7100288320: drops one count of (id, kind) from the per-id
 // byte counters and, when it reaches zero, removes the (id, kind) key from the set at +0x28.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkEmptyDtorElem.h"
 #include "base/UnkIdKindKey.h"
 #include "base/global/CRntVector.h"

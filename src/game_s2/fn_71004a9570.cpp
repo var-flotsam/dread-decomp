@@ -1,6 +1,7 @@
 // Erases the list at the given index from an array of owned-object lists (fn_71004bf588 and its
 // copies are the same): destroys it and moves the later lists down by one (CRntVector::EraseAt,
 // inlined; the moved-from list is destroyed again, its storage reloaded through the array).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game_s2/UnkOwnedList.h"
 
 void fn_71004a9570(base::global::CRntVector<UnkOwnedList>* self, u32 index) {

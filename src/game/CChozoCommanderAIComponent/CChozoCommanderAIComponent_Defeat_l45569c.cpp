@@ -1,6 +1,7 @@
 // CChozoCommanderAIComponent's unit (tools/tu_map.py): the commander's defeat. Posts the defeat and the two ability
 // messages, runs the base's step, then starts the cutscene of the linked actor with its callback and asks the
-// music manager for the piece that goes with it. Names and layouts are placeholders.
+// music manager for the piece that goes with it.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkCopyVec_b56.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CStrId.h"

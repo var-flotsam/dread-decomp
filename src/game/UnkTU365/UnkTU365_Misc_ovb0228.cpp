@@ -1,7 +1,7 @@
 // Unit 365 ("navmesh::CNavMeshGenerator"; no reliable name): array, list and table helpers of the
 // generator's data: edge cursors and polygon segments, node lists with an allocator, growable arrays
-// of records and their copies, and the hash of the edge-kind names. Names and layouts are
-// placeholders.
+// of records and their copies, and the hash of the edge-kind names.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 #include "base/UnkVtableList.h"
 

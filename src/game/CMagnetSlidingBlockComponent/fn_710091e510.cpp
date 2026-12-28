@@ -1,5 +1,6 @@
 // Destructor body: releases the two callback lists (each with a ref-counted owner), the pooled
 // arrays and string ids, resets the five embedded sub-objects, then runs the base destructor.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkStrIdTable.h"
 #include "game/CCentralUnitAIComponent.h"
 #include "game/CMagnetSlidingBlockComponent.h"

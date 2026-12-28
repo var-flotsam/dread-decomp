@@ -1,6 +1,7 @@
 // Unit 108: walks a given distance along a 2D polygon's edges from a point on one of them, forward or
 // backward, and reports where it stops; it ends early at an edge whose normal is not the wanted one (or
-// not upright enough). Names and layouts are placeholders.
+// not upright enough).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 
 #include "base/math/CVector.h"

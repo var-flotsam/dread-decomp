@@ -1,6 +1,6 @@
 // CGooplotAIComponent unit: on a request with flag 0x4 of +0xb6, when the owner moves and is turned
 // sideways enough, sends it off along its side axis, away from its target (fn_710059b0c0).
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/CVector.h"
 #include "base/math/Matrix44.h"
 #include "game/CGooplotAIComponent.h"

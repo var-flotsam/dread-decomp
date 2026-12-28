@@ -1,7 +1,7 @@
 // Unit 1442: moves the walker along the edges of its path polygon. A move is measured along the current edge
 // (or turned into an angle while the walker goes round a corner); when it passes the joint at the end, the
 // walker goes on to the next edge and the rest of the move is made from there. The result is the body's place.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 
 #include "base/UnkAim.h"

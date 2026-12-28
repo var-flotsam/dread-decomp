@@ -1,5 +1,6 @@
 // base::reflection::CType's unit (81): its static initialiser. Builds the unit's two string ids,
-// registers the unit's class, then builds and registers the "void" type. Names and layouts are placeholders.
+// registers the unit's class, then builds and registers the "void" type.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/UnkAtExit.h"

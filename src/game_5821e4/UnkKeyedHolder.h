@@ -3,6 +3,7 @@
 // A holder that is empty (kind 0), holds a key and a record (1), or refers to a key and a record
 // held elsewhere (2). Its move constructor turns both non-empty kinds into an owned value,
 // moving the record (fn_710061bc74 and others in this folder).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 
 #include "types.h"
 

@@ -1,7 +1,8 @@
 // CEmmyAIComponent unit (tools/tu_map.py): fn_710054aa5c answers whether the EMMI may act (flag +0x14c14 on,
 // fn_710002fb70 false for the part at +0x29350, and the owner's animation (+0x220) not playing the class
 // fn_7100c78d04); fn_710054bc28 picks a tunable value (+0x149b0, +0x150, +0x70 or +0xe0 into the tunables)
-// by the first of four state tests that holds, else 0. Names and layouts are placeholders.
+// by the first of four state tests that holds, else 0.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/reflection/UnkClassGetters.h"
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkTU39.h"

@@ -2,7 +2,7 @@
 
 // CCharClassTweakPlayRateTrack: functions and globals of this translation unit that other files use (tools/tu_map.py unit 2163,
 // 0x7100c5eb80-0x7100c61e68). One declaration per symbol: include this instead of declaring one.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 
 // The tunable g_tunable_char_class_tweak_play_rate_track, as far as its readers and writers go.

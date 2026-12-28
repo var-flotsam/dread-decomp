@@ -1,5 +1,6 @@
 // Unit 2666 Lua binding: reads a string argument, looks it up through the game manager (fn_7100dfb1b0)
-// and pushes the resulting string (or an empty one). Names and layouts are placeholders.
+// and pushes the resulting string (or an empty one).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 #include <string.h>
 

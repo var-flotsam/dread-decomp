@@ -1,6 +1,7 @@
 // From unit 46 of tools/tu_map.py (the controllers' part of the input system): removes the entry
 // stored under an id from a flat map (0x28-byte values at +0x18, u32 ids at +0x20, count at +0x28),
-// id 0xfd meaning the current one at +8 (fn_710006d4d0). Names and layouts are placeholders.
+// id 0xfd meaning the current one at +8 (fn_710006d4d0).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 
 struct UnkInputEntry_b67a1 {

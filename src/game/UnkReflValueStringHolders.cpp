@@ -1,7 +1,8 @@
 // Destructors (complete and deleting) of two of the classes in unit 1734 of tools/tu_map.py over one
 // base: each frees a string with inline storage (fn_710007ed40, then fn_710007ecd4) and a string
 // at its own offsets, then the base part restores its vtable (g_unk_7101a9cd68) and destroys its
-// reflected value at +0x18 (fn_71000a1c60). Names and layouts are placeholders.
+// reflected value at +0x18 (fn_71000a1c60).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntString.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/UnkTU1691.h"

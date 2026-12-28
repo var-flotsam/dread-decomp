@@ -1,5 +1,6 @@
 // CMainMenu (unit 1687): sets the wanted state and, when asked to, leaves the current state, enters the new one
-// and takes the focus set of the panel that goes with it. Names and layouts are placeholders.
+// and takes the focus set of the panel that goes with it.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "UnkClone.h"
 #include "base/DeferredSet.h"
 #include "base/global/CRntVector.h"

@@ -3,7 +3,8 @@
 // The resource registry's key and reference types, and the lookups that use them. The registry is
 // the object g_unk_7101d472f8 points at (src/base/UnkResRegistry.cpp builds it); a resource is named
 // by its type's name and its file path, and a holder keeps a counted reference to it
-// (base/core/CAsset.h). Names and layouts are placeholders inferred from the code.
+// (base/core/CAsset.h).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 
 #include "base/core/CAsset.h"
 #include "base/UnkResType.h"

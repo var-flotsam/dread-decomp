@@ -1,6 +1,7 @@
 // Lookups in parallel arrays of values and 8-byte keys (base::UnkKeyedArray): the value stored
 // for a key, or null when the key is absent. With 8-byte values: fn_71002519a8, fn_71000dacdc and
 // fn_71000d92a8; fn_7100251a80 is a relative. Called only through their collection function tables.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 
 #include "base/UnkCloneCalls.h"
 #include "base/global/CRntSmallDictionary.h"

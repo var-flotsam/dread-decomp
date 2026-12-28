@@ -7,6 +7,7 @@
 // known shape as specialisations of the members below
 // (DREAD_REFLECTED_VALUE_MEMBERS, base/reflection/ReflectedValue.h); a member declared and not specialised isn't
 // reconstructed yet.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 
 #include "base/reflection/ReflectedValue.h"
 #include "types.h"

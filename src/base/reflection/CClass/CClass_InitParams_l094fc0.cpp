@@ -1,6 +1,7 @@
 // base::reflection::CClass's unit (72): for each parameter type of a reflected function, takes the next given
 // argument when it has a type; otherwise adds a default value, the parameter type and (when the function has
-// parameter attributes) a copy of the parameter's attributes. Names and layouts are placeholders.
+// parameter attributes) a copy of the parameter's attributes.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/global/CRntVector.h"

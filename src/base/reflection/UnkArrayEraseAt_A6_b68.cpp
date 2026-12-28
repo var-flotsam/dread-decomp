@@ -3,7 +3,8 @@
 // tail down in one block. The index goes through a 64-bit byte offset from the collection itself and a pointer
 // difference (the erase-at-index helper is inlined). One template in twelve functions (CAllowCoolShinesparkLogicAction,
 // GUI::CDisplayObjectDef, GUI::IDisplayObjectTrack, CCollider, CEntity, CMinimapManager::CTunableMinimapManager
-// and others). Names are placeholders.
+// and others).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 
 template <typename T>

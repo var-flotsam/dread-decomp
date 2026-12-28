@@ -8,6 +8,7 @@
 // a user-provided copy constructor. The plain structs below leave it out. The type reflected as CVector3D is
 // base::math::Vector3 (base/math/Vector3.h); which original type the code that needs this plain CVector3D
 // uses is not known.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 
 #include "types.h"
 

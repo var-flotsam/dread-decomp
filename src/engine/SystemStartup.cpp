@@ -8,6 +8,7 @@
 // The SDK calls are declared here in the form the imports carry (their mangled names): lib/nnsdk
 // lacks several of them and the port's runtime defines the same names (port/runtime/include/nn/).
 // Results are taken as s32, which is how they come back in w0.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 
 #include "base/global/CRntVector.h"
 #include "base/math/UnkScaleTolerance.h"

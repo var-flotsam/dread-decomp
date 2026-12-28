@@ -2,7 +2,8 @@
 // three-level look-at definition (fn_71002e5c40; each level resets its vtable and releases its string id,
 // 0x40, 0x10 and 0x8, the last without resetting it since the object is freed) and the copy assignment of
 // its record (fn_71002e6134: the three string ids with CStrId's copy assignment, the words between them
-// copied plainly). Names and layouts are placeholders.
+// copied plainly).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "game/animtree/CAnimatedNodeDef.h"
 #include "game/animtree/CBoneControlDef.h"

@@ -1,6 +1,7 @@
 // navmesh::CNavMesh's unit: gathers the cells a circle touches (through the mesh's box tree when it has one,
 // else every cell with all its corners inside), then hands them to fn_710027afe0, which keeps those reachable
-// from the cell under the circle's centre. Names and layouts are placeholders.
+// from the cell under the circle's centre.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/UnkCountedArray.h"

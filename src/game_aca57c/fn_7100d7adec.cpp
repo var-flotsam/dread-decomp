@@ -1,5 +1,6 @@
 // Calls one virtual function (vf_0x138 to vf_0x158) on each of an entity's components that is a
 // CComponent (null entries skipped). Four slots.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/reflection/CClass.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"

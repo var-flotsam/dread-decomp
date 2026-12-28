@@ -2,8 +2,8 @@
 
 // A singly linked list of counted weak-handle references, and the removal of the node whose reference
 // points at the same object as a given one (dropping the node's reference and freeing it). Compiled into
-// unit 852 (fn_710059cecc) and CRodotukSuckAttack's unit (fn_710066c638). Names and layouts are
-// placeholders.
+// unit 852 (fn_710059cecc) and CRodotukSuckAttack's unit (fn_710066c638).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkVtableList.h"
 #include "game_s2/WeakHandle.h"
 #include "types.h"

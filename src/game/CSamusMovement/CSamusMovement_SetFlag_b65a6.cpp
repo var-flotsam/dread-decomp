@@ -1,4 +1,5 @@
-// CSamusMovement's unit: sets the flag at +0x22f9 only when it changes. Names are placeholders.
+// CSamusMovement's unit: sets the flag at +0x22f9 only when it changes.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 
 struct UnkSamusMovement_b65a6 {

@@ -2,6 +2,7 @@
 
 // What CGunComponent and CSamusGunComponent keep beyond the engine's types (the names are inferred: no RTTI,
 // reflected type or string names them).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/DeferredSet.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"

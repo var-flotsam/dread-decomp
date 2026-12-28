@@ -1,6 +1,7 @@
 // behaviortree::CAutclastComputeAttackPositionAction's unit: looks for a point on the owner's AI path from
 // which to charge the target, probing from four sides of it, then falls back to fn_71003b3e10's pick, and
-// stores the point and the edge's normal under the action's two keys. Names and layouts are placeholders.
+// stores the point and the edge's normal under the action's two keys.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 
 #include "base/math/CVectorOps.h"

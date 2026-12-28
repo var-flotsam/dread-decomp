@@ -1,7 +1,8 @@
 // Unit 1415 (tools/tu_map.py hint CCharClassMagnetSurfaceHuskComponent): a constructor. The base
 // constructor (fn_71011acd10), the vtable, then two empty string ids at +0x58 and +0x60 (cleared,
 // then pointed at the pool's empty string, creating the pool first when there is none; the shape
-// of CNailuggerAcidBallMovementComponent_b40.cpp). Names and layouts are placeholders.
+// of CNailuggerAcidBallMovementComponent_b40.cpp).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "game/CCharClassComponent.h"
 #include "types.h"

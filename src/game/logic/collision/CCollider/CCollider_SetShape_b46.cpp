@@ -1,7 +1,8 @@
 // game::logic::collision::CCollider unit (tools/tu_map.py unit 2503): replaces the object held at
 // +0x158: the old one is released (deleted through its vtable slot 0x10 when it is owned, +0x160)
 // with the change notice (vtable slot 0x38) sent, then the new one and whether it is owned are
-// stored and the notice is sent again. Names and layouts are placeholders.
+// stored and the notice is sent again.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 
 struct UnkColliderShape_b46a3 {

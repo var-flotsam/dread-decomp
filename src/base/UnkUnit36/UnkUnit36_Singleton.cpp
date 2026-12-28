@@ -1,6 +1,7 @@
 // Unit 36 of tools/tu_map.py: builds the unit's static object g_unk_7101d4fc30 in place (base part
 // by fn_710002cff8, then its vtable), records it as the current instance in g_unk_7101d50288 and
-// returns it. Names and layouts are placeholders.
+// returns it.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkUnit36Static.h"
 #include "types.h"
 

@@ -9,6 +9,7 @@
 // default one (fn_71000cdfb0), and Begin over such arrays, as base::refl_VtBegin (the generated
 // fn_7100f75f8c) without the element vtable: the iterator syncs out of line, then the temporary's
 // id is released (fn_71000d0f1c, CFilePathStrId's pool; fn_71000ce8b8, the default one).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "UnkClone.h"
 #include "base/UnkCloneCalls.h"
 #include "base/global/CRntVector.h"

@@ -1,6 +1,7 @@
 // Unit 370: constructs a chained hash table in place: its bucket array (an engine vector with growth
 // step 10 and the given allocation flags), an empty node list and its allocator, then sizes the
-// bucket array to the requested count rounded up to a prime. Names and layouts are placeholders.
+// bucket array to the requested count rounded up to a prime.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/global/CRntVector.h"

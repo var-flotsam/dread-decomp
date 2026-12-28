@@ -1,6 +1,7 @@
 // behaviortree::CStringEqualsCondition's unit (tools/tu_map.py unit 536): unless the id at +0x68 is the
 // empty string, resolves it (fn_7100395044) into a string with inline storage and compares that with the
-// string at +0x38 (fn_710007f120); false for an empty id. Names and layouts are placeholders.
+// string at +0x38 (fn_710007f120); false for an empty id.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"
 #include "game/UnkTU57.h"

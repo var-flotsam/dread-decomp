@@ -1,6 +1,7 @@
 // Out-of-line initialisers of reflected functions (CFunction). A class's member-field
 // function adds each function with fn_7100097550 and then initialises it, inline for getters
 // and through one of these for setters.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/reflection/CClass.h"
 #include "base/reflection/CType.h"
 #include "base/reflection/ReflectedAttributes.h"

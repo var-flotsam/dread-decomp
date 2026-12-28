@@ -1,6 +1,7 @@
 // game::logic::collision::CCollider unit: move assignment of a reflected iterator value (index and a
 // base::global::CRntVector element, held in place or by reference) from another one; unlike
-// base::UnkIterValue's it has no check against assigning to itself. Names and layouts are placeholders.
+// base::UnkIterValue's it has no check against assigning to itself.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "types.h"
 

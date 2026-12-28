@@ -1,6 +1,6 @@
 // CDropComponent (unit 1223): leaves the owner's X parasites: as many as the drop settings say, each made at a place
-// (the given one, or the owner's node), told its kind and what to do, then the drop settings' ordinary items. Names
-// and layouts are placeholders.
+// (the given one, or the owner's node), told its kind and what to do, then the drop settings' ordinary items.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <stdlib.h>
 
 #include "base/UnkMatrix44Words.h"

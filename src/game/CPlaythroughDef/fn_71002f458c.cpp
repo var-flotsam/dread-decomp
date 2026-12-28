@@ -1,6 +1,7 @@
 // Constructor of an object that holds two copies of the default string id (+0x58, +0x60) and a
 // growable array (+0x68, flags 0xf). The base's constructor (fn_7100016ad8) runs first; the
 // object's virtual function in slot 3 is called at the end.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/global/CRntVector.h"

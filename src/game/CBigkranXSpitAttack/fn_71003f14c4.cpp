@@ -1,6 +1,7 @@
 // Constructor tail of a CBigkranXSpitAttack's component: runs the base (fn_71003606c8), and, given
 // an owner's object, stores it cast to the attack class (null when it is not one) and, when that
 // succeeds, clears +0xd0. The state at +0xe8 to +0xf4 (a float at +0xf4) is reset in every case.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/UnkActor_71003b4718.h"

@@ -1,6 +1,6 @@
 // Unit 2545: builds the results' rows, one for each time that counts towards the total: a label with the time
 // ("+HH:MM:SS") and a caption beside it, both placed by the row's number and faded in later.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <stdio.h>
 
 #include "base/global/timeline/CEvent.h"

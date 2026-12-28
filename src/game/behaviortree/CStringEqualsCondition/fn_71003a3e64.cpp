@@ -1,6 +1,7 @@
 // Constructor of a node (as in fn_71003771a8, src/game/behaviortree/CStoreStringInBlcAction/fn_71003771a8.cpp) over the base
 // fn_71003944e8: sets the vtable, builds a runtime string from the empty string and names a string
 // id, then finishes in vtable slot 0x18 of the node.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/global/CRntString.h"

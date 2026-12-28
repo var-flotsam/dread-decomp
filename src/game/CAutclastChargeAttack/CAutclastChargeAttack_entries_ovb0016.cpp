@@ -2,7 +2,7 @@
 // layout; 0x28-byte entries, a position, five words and a counted reference at +0x20): growing it
 // (fn_71003b78f8, copying each entry over and destroying the old one), appending a copy (fn_71003b7a64), and
 // the attack's destructor (fn_71003b457c: the list, the listener at +0x38, then CAttack's destructor).
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "../../game_5821e4/CAttackDtor.h"

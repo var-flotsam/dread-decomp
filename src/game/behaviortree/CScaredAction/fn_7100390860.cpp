@@ -2,6 +2,7 @@
 // payload, or the default id), switches the handler's state word at +0x30 to 3 (kind-3 message,
 // id of the first known hash) or to 5 (kind-1 message, id of the second known hash).
 // Always returns 1.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "game/UnkMessage.h"

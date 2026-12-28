@@ -1,7 +1,7 @@
 // CAINavigationComponent unit (tools/tu_map.py unit 1113). fn_71006f540c and fn_71006f549c pass an
 // argument on to every entry of the navigation set the component reaches through +0xb0 (a count at
-// +0x20 and the entries from +0x24), through vtable slot 0x68 or 0x70; both report true. Names and
-// layouts are placeholders.
+// +0x20 and the entries from +0x24), through vtable slot 0x68 or 0x70; both report true.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 
 struct UnkNavEntry_b50 {

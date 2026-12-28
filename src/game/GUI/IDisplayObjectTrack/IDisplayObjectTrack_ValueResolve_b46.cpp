@@ -1,7 +1,8 @@
 // GUI::IDisplayObjectTrack unit (tools/tu_map.py unit 1671): four copies (one per track value
 // type) of the function that resolves a track value: a stored value (kind 1) is copied, a value
 // given through two pointers (kind 2) is read through them; the result is stored (kind 1) or left
-// empty (kind 0). Names and layouts are placeholders.
+// empty (kind 0).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 
 struct UnkTrackPair_b46a3 {

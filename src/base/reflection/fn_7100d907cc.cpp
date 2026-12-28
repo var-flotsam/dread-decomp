@@ -1,5 +1,6 @@
 // Unit 2525 (base::reflection): the copy-assignment of the environment state (0x450 bytes, the
-// environment manager's +0x28), member by member. Names and layouts are placeholders.
+// environment manager's +0x28), member by member.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkResKey.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/math/CVector4D.h"

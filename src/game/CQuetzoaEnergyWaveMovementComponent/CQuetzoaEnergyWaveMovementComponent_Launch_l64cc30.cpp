@@ -1,6 +1,7 @@
 // CQuetzoaEnergyWaveMovementComponent's unit (tools/tu_map.py): launches the wave once (state +0x5ec
 // from 0 to 1): orients the owner's object along the given direction, sets an id on the owner's
-// timeline, and aims 20 units above the given position. Names and layouts are placeholders.
+// timeline, and aims 20 units above the given position.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../game_s2/UnkSpitSend.h"
 #include "base/math/Matrix44.h"
 #include "base/math/Vector3.h"

@@ -1,6 +1,7 @@
 // navmesh::CFixedDynamicSmartLinkRule unit (tools/tu_map.py, the name from reflection): forwards to
 // the rule's virtual at 0x38, unpacking the link (+0x60 and +0x190) and the cell (+0x100, +0x102)
-// in between the pass-through arguments. Names and layouts are placeholders.
+// in between the pass-through arguments.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 
 struct UnkSmartLinkSource {

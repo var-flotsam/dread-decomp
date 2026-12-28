@@ -1,6 +1,7 @@
 // CSamusModelUpdaterComponent's unit (tools/tu_map.py unit 1427): the name of a model part for the current
 // suit. A name the model has a part for is kept; one that starts with a suit's mesh prefix ("Mesh_Power",
-// "Mesh_Varia", ...) gets the prefix of the suit model in use (+0x210). Names and layouts are placeholders.
+// "Mesh_Varia", ...) gets the prefix of the suit model in use (+0x210).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../game_aca57c/UnkBufferString.h"
 #include "base/global/CRntString.h"
 #include "base/global/CRntStringAssign.h"

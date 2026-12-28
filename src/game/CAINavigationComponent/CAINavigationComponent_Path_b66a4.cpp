@@ -1,7 +1,8 @@
 // CAINavigationComponent's unit (tools/tu_map.py): the current record's path object, when it is
 // ready (its vf_0x20). The record's kind (+0x10) picks the source as in fn_71006f4f28
 // (CAINavigationComponent_Target_b65a4.cpp): kind 1 and kind 7 keep it inside their object
-// (+0x12bf8, +0x12c08), kind 2 answers it with fn_71006fce10. Names and layouts are placeholders.
+// (+0x12bf8, +0x12c08), kind 2 answers it with fn_71006fce10.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkTU1118.h"
 #include "types.h"
 

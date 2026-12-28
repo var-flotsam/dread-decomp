@@ -1,7 +1,7 @@
 // CYamplotXAIComponent's unit (tools/tu_map.py): whether the target's position (fn_7100d7c990 of the
 // actor), projected to 2D (fn_710007b430), is below the limit at +0x90 of the actor's movement
-// component (+0x1f0, cast to CEnemyMovement; its +0x8e8 when fn_71010cc3a4 answers 1). Names and
-// layouts are placeholders.
+// component (+0x1f0, cast to CEnemyMovement; its +0x8e8 when fn_71010cc3a4 answers 1).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/CVector.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"

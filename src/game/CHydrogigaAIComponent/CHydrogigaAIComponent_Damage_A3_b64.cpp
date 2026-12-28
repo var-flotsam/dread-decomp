@@ -1,8 +1,8 @@
 // CHydrogigaAIComponent's unit (tools/tu_map.py): fills a damage request after the base attack's
 // (fn_7101105c90), then marks it (+0xc8 = 1) when the name the owner's collision container (+0x2a0)
 // gives the request's source (+0x98), or the source's own id (+0x20), is one of the unit's five ids at
-// g_unk_71726eb430 (the first against ids 1 and 0, the second against ids 4, 2 and 3). Names and
-// layouts are placeholders.
+// g_unk_71726eb430 (the first against ids 1 and 0, the second against ids 4, 2 and 3).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "game/CCollisionComponent.h"
 #include "game/UnkTU2702.h"

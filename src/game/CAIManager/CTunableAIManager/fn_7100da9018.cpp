@@ -1,5 +1,6 @@
 // Sets a timed weak reference (at 0x2410, time at 0x2418) to `target` when fn_71004067a4 accepts
 // it, running fn_7100da9194 at once when the time is not positive; otherwise clears both.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CAIManager/CTunableAIManager.h"
 #include "game/CCentralUnitAIComponent.h"
 #include "game_s2/WeakHandle.h"

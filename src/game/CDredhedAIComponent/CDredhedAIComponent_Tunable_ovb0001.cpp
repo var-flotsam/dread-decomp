@@ -1,4 +1,5 @@
-// CDredhedAIComponent unit (tools/tu_map.py): one of two tuning values, picked by whether the character class's word at +0x600 is zero. Names and layouts are placeholders.
+// CDredhedAIComponent unit (tools/tu_map.py): one of two tuning values, picked by whether the character class's word at +0x600 is zero.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CCharClassBlockableWarningRadius.h"
 #include "game/UnkAITunablesValue_ovb0001.h"
 #include "game/UnkAITunables_ovb0001.h"

@@ -1,4 +1,5 @@
-// Unit 54: `v` turned by three angles (base/math/RotateByAngles.h). Names and layouts are placeholders.
+// Unit 54: `v` turned by three angles (base/math/RotateByAngles.h).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/RotateByAngles.h"
 #include "base/math/Vector3.h"
 #include "game/UnkTU54.h"

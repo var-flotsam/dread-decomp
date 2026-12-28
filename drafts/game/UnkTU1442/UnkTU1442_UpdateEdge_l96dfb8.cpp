@@ -1,7 +1,7 @@
 // Unit 1442: works out what the walker needs to know of the polygon edge it is on: the corner it is measured
 // from, the edge's normal and direction, and at both ends what kind of joint leads on to the next edge and how
 // far before it the walker has to stop. `keep_place` moves the walker's place along by the stop's length.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 #include <new>
 

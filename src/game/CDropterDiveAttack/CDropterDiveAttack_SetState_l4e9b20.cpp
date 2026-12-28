@@ -1,6 +1,7 @@
 // CDropterDiveAttack's unit (tools/tu_map.py unit 778): switches the dive to a state and plays its action. The
 // dive itself (1) first steers the owner's navigation along the dive's direction and records where it started;
-// its end (2) lets the AI know and steers back along the side the owner faces. Names and layouts are placeholders.
+// its end (2) lets the AI know and steers back along the side the owner faces.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/timeline/TLayers.h"
 #include "base/math/CVector.h"
 #include "base/math/Matrix44.h"

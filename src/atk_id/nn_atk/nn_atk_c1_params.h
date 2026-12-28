@@ -1,5 +1,6 @@
 // Slice-1 helpers for nn::atk's optional parameters (the layout src/atk_id/nn_atk_b34a3.cpp describes):
 // a flag word, then one 4-byte slot for each of its low bits that is set, in bit order.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #pragma once
 #include "types.h"
 

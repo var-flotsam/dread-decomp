@@ -1,5 +1,6 @@
 // CShakernautAIComponent's unit: runs the base's routine fn_71003695fc, then drops the refcounted pointer
-// of every 0x20-byte record in the two arrays at +0x14818 and +0x14840. Names are placeholders.
+// of every 0x20-byte record in the two arrays at +0x14818 and +0x14840.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkDestructors.h"
 #include "game/CBehaviorTreeAIComponent.h"
 #include "types.h"

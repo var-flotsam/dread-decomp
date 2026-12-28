@@ -1,7 +1,7 @@
 // GUI::CButton unit: the button's accept. After the display object's handler, a button inside a GUI::CList
 // tells the list and plays the list sound; otherwise it plays the accept sound (unless bDebugBehaviour is set), sends
 // "OnAccept", and when its target answers to "OnAccept" watches the target's set, else calls vf_0x268.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/DeferredSet.h"
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"

@@ -1,6 +1,6 @@
 // CFXComponent's unit: detaches the component's scene from the two last overlay models and switches
 // off two named effects.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "game/UnkModelManager.h"
 #include "game/UnkSwitchObject.h"

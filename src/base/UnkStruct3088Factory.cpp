@@ -1,6 +1,7 @@
 // A small unit (0x7100150b50-0x710015142c) whose factory creates one of two objects: the
 // 0x3088-byte one (four 0xc10-byte tables at +0x10, +0xc20, +0x1830, +0x2440, constructor
 // fn_71001d81f8) or the 0x178-byte one (constructor fn_71001e83cc).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 #include "base/global/CRntVector.h"
 

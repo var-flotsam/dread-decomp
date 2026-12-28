@@ -6,6 +6,7 @@
 // (fn_71003aad48) takes it out when the node has not started and replaces it with an Aborting one when it has, and
 // the tree's step (fn_71003aa8e0) takes the first off, advances its node and puts it back last if it goes on.
 // Also what spells the lists of nodes, base::global::CPooledList<...>, as members.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CPooledList.h"
 #include "types.h"
 

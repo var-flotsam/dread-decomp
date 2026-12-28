@@ -1,6 +1,7 @@
 // CAIManager::CTunableAIManager's unit: initialises the manager's parts (each reports whether it succeeded)
 // and fills its slot arrays: for each of the three kinds, 64 models of each of the two paths of that kind are
-// created, put on layer 0 and given back as free slots (fn_7100da8f00). Names and layouts are placeholders.
+// created, put on layer 0 and given back as free slots (fn_7100da8f00).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/FixedVector.h"

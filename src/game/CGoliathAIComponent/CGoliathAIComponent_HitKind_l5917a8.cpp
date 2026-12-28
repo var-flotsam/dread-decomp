@@ -1,7 +1,8 @@
 // CGoliathAIComponent's unit (tools/tu_map.py unit 844): the kind of a hit. After the base check
 // (fn_71011061b4), the id the owner's collision container (+0x2a0) gives the hit's object decides:
 // 2 when its text contains the text of the unit's id at 0x71726e6740, 6 or 0 (bit 27 of the hit's
-// flags) when it is the unit's id at 0x71726e6748, else 0. Names and layouts are placeholders.
+// flags) when it is the unit's id at 0x71726e6748, else 0.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"
 #include "game/CCollisionComponent.h"

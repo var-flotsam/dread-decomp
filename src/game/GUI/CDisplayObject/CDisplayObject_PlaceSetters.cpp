@@ -2,7 +2,8 @@
 // object's position, one coordinate and the mode it is measured by (x or y, modes 0 to 3) each, as
 // fn_71011cc65c and its neighbours in src/game/GUI/CDisplayObject.cpp. Each takes the float picked from
 // the argument's holder (inline, or behind a pointer for 9 or more entries or kind 1); a NaN is ignored.
-// Each returns an empty result of kind 2. Names and layouts are placeholders.
+// Each returns an empty result of kind 2.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/UnkScaleTolerance.h"
 #include "game/UnkGuiDisplayObject.h"
 #include "types.h"

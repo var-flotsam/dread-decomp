@@ -1,5 +1,6 @@
 // Sets up an actor's components (two of them through the mask of all timeline layers), then hands a list of
-// nineteen flag values to fn_71008724f8 under a fixed key. Layouts are placeholders.
+// nineteen flag values to fn_71008724f8 under a fixed key.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/timeline/TLayers.h"
 #include "game/CKraidAIComponent.h"
 #include "game/UnkFlagListS7.h"

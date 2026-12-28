@@ -25,6 +25,7 @@
 // and destructor fn_7100004fcc). base::res::CRes keeps a raw owning pointer (`buffer`): its load hands the
 // member's address to the registry's load, and its unload (fn_71000e9670) deletes it through slot 1 and
 // clears it; msapi::res::CRenderRes's load (fn_71001b27ac) does the same once it has built its data.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 
 #include <memory>
 

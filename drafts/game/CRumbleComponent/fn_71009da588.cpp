@@ -1,7 +1,7 @@
 // CRumbleComponent's unit (tools/tu_map.py unit 1500): the rumbles that have ended. A one-shot one is
 // marked stopped; a looping one with some strength is played again from a copy of its parameters,
 // scaled by the component's scale for it, when it is in range of the rumble manager's listener.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "base/input/UnkRumbleManager.h"

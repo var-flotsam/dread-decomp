@@ -1,8 +1,8 @@
 // CBreakableTileGroup's unit (tools/tu_map.py; see src/game/CBreakableTileGroup.cpp): the tile
 // arrays made for a capacity (fn_7100ca0dec), a tile added at a position snapped to the 100-unit grid
 // (fn_7100ca0cb0), three lists cleared and freed (fn_7100c9da0c) and the tiles of a kind set off
-// with a delay that grows with their distance from a tile (fn_7100ca35ec). Names and layouts are
-// placeholders.
+// with a delay that grows with their distance from a tile (fn_7100ca35ec).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "game/CBreakableTileGroup.h"
 #include "game/CBreakableTileManager/CTunableBreakableTileManager.h"

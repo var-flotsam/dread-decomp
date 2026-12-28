@@ -1,6 +1,7 @@
 // CPickableItemComponent's unit (tools/tu_map.py): the property handler. Writes the item's
 // string id (+0x98) as text and a float (+0xa8), reads a float into +0x50; anything else goes to
-// the base handler (fn_71009cd1b4). Names and layouts are placeholders.
+// the base handler (fn_71009cd1b4).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../game_s7/UnkPropS7.h"
 #include "base/global/CRntFile.h"
 #include "base/global/CStrId.h"

@@ -1,6 +1,7 @@
 // base::reflection's unit (tools/tu_map.py, unit 2610): the move constructor of the 0xd0-byte object
 // fn_7100fa45a4 constructs: it is built as that constructor builds it, then takes over the other's ids
-// and lists (the nine ids are copied by fn_7100fa4b64). Names and layouts are placeholders.
+// and lists (the nine ids are copied by fn_7100fa4b64).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"

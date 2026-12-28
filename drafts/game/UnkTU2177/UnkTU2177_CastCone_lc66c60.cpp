@@ -1,6 +1,7 @@
 // Unit 2177: casts a cone of rays (a fan of points around a centre) against the collision tree. Cuts the
 // outlines of what the cone meets to it, gathers their corners by their angle around the centre, and joins them
-// into the one outline that is left visible. Names and layouts are placeholders.
+// into the one outline that is left visible.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 #include <stdio.h>
 

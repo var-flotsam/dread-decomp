@@ -1,5 +1,6 @@
 // CSamusHangMovementState::CParams unit: probes the collision tree with segments above a hang point
-// and behind the surface to tell whether there is room to climb. Names and layouts are placeholders.
+// and behind the surface to tell whether there is room to climb.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 
 #include "base/math/CVector.h"
 #include "base/math/CVectorOps.h"

@@ -1,7 +1,7 @@
 // From unit 2744 of tools/tu_map.py (gui/scripts/guimanager.lua): the GUI manager's per-frame update.
 // The step is scaled by the game manager's time scale; the input deltas are cleared, read again
-// (fn_71011b3990) unless input is blocked, and kept as the previous frame's. Names and layouts are
-// placeholders.
+// (fn_71011b3990) unless input is blocked, and kept as the previous frame's.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTU0.h"

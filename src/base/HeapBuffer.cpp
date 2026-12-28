@@ -1,4 +1,5 @@
 // The heap buffer's out-of-line constructor.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/HeapBuffer.h"
 
 using base::HeapBuffer;

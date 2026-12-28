@@ -1,4 +1,5 @@
 // Sphere overlap test: centre distance (via sqrtf) below the sum of the radii.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 
 extern "C" f32 sqrtf(f32);

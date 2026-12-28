@@ -5,6 +5,7 @@ import unittest
 from tools.tests import _path  # noqa: F401
 from tools.tests._whole_tree import whole_tree
 import gen_classes as gc
+from dread.names import GUESSES
 import gen_reflection as gr
 
 TYPES = {
@@ -222,7 +223,7 @@ class ExtraTables(unittest.TestCase):
         types = {**TYPES, "CBare": {"type": "CBare", "kind": "class", "parent": "CMid", "size": "0x20"}}
         bare = gc.header("CBare", types, FIELDS)
         self.assertNotIn("at their offsets", bare)
-        self.assertIn("// data/class_members.csv and data/class_methods.csv; regenerate rather than edit.\n#", bare)
+        self.assertIn(f"// data/class_members.csv and data/class_methods.csv; regenerate rather than edit.\n{GUESSES}\n#", bare)
         self.assertIn("The class's members\n// at their offsets.", gc.header("CLeaf", TYPES, FIELDS))
 
     def test_descriptor_line_says_its_traits_are_in_the_source(self):

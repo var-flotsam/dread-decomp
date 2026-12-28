@@ -1,7 +1,7 @@
 // CWeightActivablePropComponent's unit (tools/tu_map.py): closes the prop. Gives the owner's weak target the
 // "closed" id, turns the "collision_close" and "player_detector" colliders back on and, when the owner's
 // animation (+0x220) has the closing action, sends it a request with mode 1 (as src/game_s2/UnkSpitSend.h).
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../game_s2/UnkSpitSend.h"
 #include "game/CActorComponent.h"
 #include "game/CAnimationComponent.h"

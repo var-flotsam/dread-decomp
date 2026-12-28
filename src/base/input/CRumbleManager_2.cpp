@@ -1,6 +1,7 @@
 // From unit 51 of tools/tu_map.py (base::input::CRumbleManager; base/input/UnkRumbleManager.h): stops
 // (fn_7100072328 with 0.2 and 0) every rumble in the array at +0x2158 whose channel bit (1 << the
-// word at +0x54) is set in the given mask. Names are placeholders.
+// word at +0x54) is set in the given mask.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/input/UnkRumbleManager.h"
 #include "game/UnkTU50.h"
 #include "types.h"

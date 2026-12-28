@@ -5,6 +5,7 @@
 // (CChangeStateDoorsLogicAction's vDoorStateInfo). None has a virtual table. The members' names, types and offsets are
 // those their reflection registers (fn_710088df40, fn_71008a4858 and fn_7100a37c2c in src/reflection/registration_01.cpp),
 // the sizes their descriptors' (src/reflection/class_descriptors_00.cpp).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "game/CGameLink.h"

@@ -8,6 +8,7 @@
 // crossing test fn_7100ebfa7c uses) and fn_71002afe60 (the vertex pair of a side) belong to the
 // same unit. Only the members the hand-written files touch are spelled out; names and layouts are
 // placeholders inferred from the code.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 
 #include "base/math/CVector.h"
 #include "types.h"

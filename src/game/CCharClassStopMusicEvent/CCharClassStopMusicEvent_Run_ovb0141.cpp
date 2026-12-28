@@ -1,8 +1,8 @@
 // CCharClassStopMusicEvent's unit (tools/tu_map.py): the event's run. The music manager (g_unk_71726bc560,
 // created on first use, game/sound/CMusicManager.h) stops, on every layer, channel 2 or 4 (by the flag at
 // +0x1c) over the event's time (+0x18): fn_7100fd7b44, or fn_7100fd82dc with the name of the file path
-// at +0x10 unless it is the empty one. The full mask is game/UnkMask.h's. Names and
-// layouts are placeholders.
+// at +0x10 unless it is the empty one. The full mask is game/UnkMask.h's.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CStrId.h"

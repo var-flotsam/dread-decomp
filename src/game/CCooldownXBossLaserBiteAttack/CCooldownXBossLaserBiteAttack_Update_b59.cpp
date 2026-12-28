@@ -3,7 +3,8 @@
 // otherwise vf_0xf0 and fn_71004c1e08, then, once the flag at +0x74 is set (it is cleared), sends the class
 // a request (descriptors as UnkSpitSend) unless the actor the owner acts against has its +0x200 object's
 // flag at +0x3a8 set and the owner's +0x228 answers a fixed id with a height within the limit at +0x104 of
-// the tunables at +0x68 of the actor's. Names are placeholders.
+// the tunables at +0x68 of the actor's.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/reflection/UnkClassGetters.h"
 #include "game/CCooldownXBossAttack.h"
 #include "game/CModelUpdaterComponent.h"

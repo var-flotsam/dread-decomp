@@ -1,6 +1,7 @@
 // ICharClassPlayAudioPresetEvent's unit (tools/tu_map.py): setting the event's preset name (+0x10). A
 // non-empty name also resolves "audiopreset:system/snd/presets/<name>" into the id and path pair at
-// +0x18 (fn_710001f074, fn_71000267f8). Names and layouts are placeholders.
+// +0x18 (fn_710001f074, fn_71000267f8).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkPathIdsFromText.h"
 #include "base/UnkStrIdPathPair.h"
 #include "base/global/CFilePathStrId.h"

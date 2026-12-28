@@ -1,7 +1,7 @@
 // From unit 2702 of tools/tu_map.py (0x71010f41a0-0x71011173fc, CAIComponent by reflection; the unit
 // boundary is of medium confidence): the constructor of a container of 0x28-byte nodes over an
-// embedded block pool (base/UnkParentPoolList.h). Names are placeholders.
-// Holds fn_71010f8804.
+// embedded block pool (base/UnkParentPoolList.h). Holds fn_71010f8804.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkParentPoolList.h"
 #include "types.h"
 

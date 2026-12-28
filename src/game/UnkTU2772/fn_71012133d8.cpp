@@ -1,5 +1,6 @@
 // UnkTU2772 (nn::atk): fills a wave-info record (format, loop, rate, frames, per-channel data and ADPCM
-// parameters) from a wave file's info block, or from the other reader kind. Names and layouts are placeholders.
+// parameters) from a wave file's info block, or from the other reader kind.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkTU2772.h"
 #include "types.h"
 

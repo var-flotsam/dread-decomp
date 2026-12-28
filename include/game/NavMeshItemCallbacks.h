@@ -2,6 +2,7 @@
 
 // What CNavMeshItemComponent tells and hears with (the names are inferred: no RTTI, reflected type or string names
 // them).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/DeferredSet.h"
 #include "types.h"
 

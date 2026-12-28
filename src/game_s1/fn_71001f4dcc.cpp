@@ -1,6 +1,7 @@
 // Constructor of a widget-like object (0x108+ bytes): sets the base vtable, an empty string id,
 // the default state and flags, then the derived vtable, builds the member at +0x108 from the
 // argument and finishes by calling virtual slot 0x50 (the tail call).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkInitRecord_0x5c.h"
 #include "base/global/CRntVector.h"
 #include "game/UnkSphere.h"

@@ -1,6 +1,6 @@
 // Unit 424 (CPlaythrough's neighbours): shrinks an array of records (a counted reference and an array
-// of named reflected values each) to its first n, destroying the rest. Names and layouts are
-// placeholders.
+// of named reflected values each) to its first n, destroying the rest.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkReflCast.h"

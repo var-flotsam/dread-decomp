@@ -5,7 +5,7 @@
 // is blocked (kind 2, or the actor has the part fn_71005012bc finds, as its AI may decide) any held grab is
 // released; otherwise, when that actor is alive or its class sets +0x4d5, the gun's owner
 // is pushed away from it and its AI is told.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/CGunComponent.h"

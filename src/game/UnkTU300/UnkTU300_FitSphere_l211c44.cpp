@@ -1,5 +1,6 @@
 // Unit 300: fits a sphere around a bounded object's box: centres it on the object and
-// widens it to take in all eight corners of the box. Names and layouts are placeholders.
+// widens it to take in all eight corners of the box.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/Vector3.h"
 #include "game/UnkBounded.h"
 #include "game/UnkSphere.h"

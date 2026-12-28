@@ -1,5 +1,6 @@
 // CFulmiteBellyMineAIComponent unit: spins the owner's bone control about Z by the angle the mine has rolled
-// over the owner's circumference, signed by its facing. Names and layouts are placeholders.
+// over the owner's circumference, signed by its facing.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 
 #include "base/math/CVector.h"

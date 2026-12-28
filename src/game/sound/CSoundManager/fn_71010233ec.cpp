@@ -1,6 +1,7 @@
 // Destructors (complete and deleting, each also entered through the secondary base at 8) of an
 // object with a table member at 0x68: restore the vtables, clear the table (fn_710102bcf8) and
 // free its two arrays, then the secondary base clears its array (fn_710102be04) and frees it.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "game/sound/CSoundManager.h"
 #include "types.h"

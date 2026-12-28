@@ -1,7 +1,7 @@
 // Unit 307: an axis-aligned box (a minimum and a maximum for each of three axes, from +0x8; a box with
 // the minimum above the maximum is empty on that axis). Its range of an axis (the virtual at 0x50, here
-// fn_7100216020), whether a point lies inside it, and whether it holds or overlaps another box. Names and
-// layouts are placeholders.
+// fn_7100216020), whether a point lies inside it, and whether it holds or overlaps another box.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/UnkSegment2D.h"
 #include "types.h"
 

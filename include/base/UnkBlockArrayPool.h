@@ -3,7 +3,8 @@
 // A pool of fixed-size blocks in one allocation: the free list over the buffer, and an array with an
 // entry per block. The rumble manager keeps one of 0xa8-byte blocks at +0x2180
 // (src/base/input/CRumbleManager.cpp); other units have their own block sizes. (Re)creating it is
-// each unit's copy of one template. Names and layouts are placeholders.
+// each unit's copy of one template.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 
 #include "base/BlockFreeList.h"
 #include "base/UnkCloneHelpers.h"

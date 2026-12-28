@@ -3,6 +3,7 @@
 // A component with a charge and the tunable it reads its rates from (g_tunable_emmy_ai_component, built by
 // src/game/CEmmyOverrideDeathPositionDef/fn_7100536550.cpp's unit initialiser); only what fn_7100502628 and fn_71005028e4 touch
 // is named.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 
 #include "game/UnkTUProperty.h"
 #include "types.h"

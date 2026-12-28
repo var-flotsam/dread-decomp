@@ -1,7 +1,7 @@
 // CTimelineComponent unit (tools/tu_map.py): the component's table of tracks keyed by 8-byte ids at
 // +0x68 (each value a unique_ptr with a std::function deleter, 0x40 bytes; the keys in a parallel
-// array), its timed list of delayed additions at +0x178 and its destructor. Names and layouts are
-// placeholders.
+// array), its timed list of delayed additions at +0x178 and its destructor.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <functional>
 #include <memory>
 #include <new>

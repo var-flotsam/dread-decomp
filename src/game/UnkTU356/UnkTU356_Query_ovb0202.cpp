@@ -1,6 +1,7 @@
 // Unit 356 of tools/tu_map.py (navmesh query state, src/game/navmesh/UnkNavMeshQueryState.cpp): the
 // query state's reset, the search driver that runs it to the end and builds the path, and the one that
-// hands each opened node's cell to a callback until it answers. Names and layouts are placeholders.
+// hands each opened node's cell to a callback until it answers.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/CVector.h"
 #include "base/global/CRntVector.h"
 #include "game/UnkNavMeshCell.h"

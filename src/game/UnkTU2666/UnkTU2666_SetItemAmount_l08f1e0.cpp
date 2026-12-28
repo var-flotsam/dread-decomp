@@ -1,5 +1,6 @@
 // Unit 2666 Lua binding: finds an actor by name in the game manager and sets the amount of one item
-// in its inventory (+0x270). Names and layouts are placeholders.
+// in its inventory (+0x270).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "game/CInventoryComponent.h"
 #include "game/UnkActor.h"
@@ -39,7 +40,7 @@ s32 fn_710108f1e0(lua_State* L) {
             return 1;
         CStrId id(item_name, true);
         UnkStrIdHandle item(id);
-        fn_7101142a28(inventory, reinterpret_cast<const CGameBBPropID&>(item), true, true, true, amount, 0.0f);
+        fn_7101142a28(inventory, reinterpret_cast<const CGameBBPropID&>(item), amount, true, true, true, 0.0f);
     }
     return 0;
 }

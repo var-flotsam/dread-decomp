@@ -1,6 +1,7 @@
 // Static initialiser of the unit of GUI::CGlobalMapComposition::SState: the header ids, the unit's
 // own statics (a string parameter, the transport labels, the fade times) and its registrations
-// (helpers in UnkStaticInitS7.h). Names and layouts are placeholders.
+// (helpers in UnkStaticInitS7.h).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../../game_s7/UnkStaticInitS7.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "game/GUI/CGlobalMapComposition.h"

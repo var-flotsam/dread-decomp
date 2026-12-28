@@ -1,8 +1,8 @@
 #pragma once
 
 // The description of a voice to play (unit 2626 of tools/tu_map.py keeps one in a static). Its destructor,
-// fn_7100d8ef0c (src/game/CAbilitySonar/fn_7100333544.cpp), releases the name, then the path. Names and layout
-// are placeholders.
+// fn_7100d8ef0c (src/game/CAbilitySonar/fn_7100333544.cpp), releases the name, then the path.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"

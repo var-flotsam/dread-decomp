@@ -1,5 +1,6 @@
 // Unit 437 (aim component): looks up the aiming laser's switch object once, switches it on and
-// announces "onanalogaiminglasercreated". Names and layouts are placeholders.
+// announces "onanalogaiminglasercreated".
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "game/CFXComponent.h"
 #include "game/UnkActor.h"

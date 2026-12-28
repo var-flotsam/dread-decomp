@@ -1,6 +1,6 @@
 // CAreaFXComponent unit: fn_71007ff654, the update step of CAreaFXComponent_b41.cpp's fn_71007ff7bc without
-// its last call (it ends with fn_7100802108). The layouts repeat that file's. Names and layouts are
-// placeholders.
+// its last call (it ends with fn_7100802108). The layouts repeat that file's.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CAreaFXComponent.h"
 #include "game/CEnemyMovement.h"
 #include "game/UnkFlagHolder_af41.h"

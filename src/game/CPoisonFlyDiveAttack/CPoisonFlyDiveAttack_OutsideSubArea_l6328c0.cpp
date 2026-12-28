@@ -1,5 +1,6 @@
 // CPoisonFlyDiveAttack unit: whether the point ahead of the actor (in the direction it faces) lies outside
-// the current sub-area of the sub-area manager. Names and layouts are placeholders.
+// the current sub-area of the sub-area manager.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "base/math/CVector.h"

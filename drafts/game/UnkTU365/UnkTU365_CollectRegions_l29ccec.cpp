@@ -1,6 +1,7 @@
 // Unit 365 (navmesh::CNavMeshGenerator): lists the mesh cells that things in the scene can change: a region per
 // breakable tile, a region per stage of each navmesh item (the cells its colliders cover), and a region of its
-// own for every cell two of those share. Names and layouts are placeholders.
+// own for every cell two of those share.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <cstdio>
 #include <new>
 

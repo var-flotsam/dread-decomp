@@ -2,7 +2,8 @@
 // 0x90-byte records with a string id, copied from the source at +0x170 by fn_71007c1ab0 and passed to
 // the spawn fn_71007c21e8 by fn_71007c1fb0, fn_71007c24a4 and fn_71007c26f0, which pick one of six
 // directions toward the player when the record's kind is 9), the drop size from the owner's collision
-// shape (fn_71007c1edc) and one drop spawn (fn_71007c3874). Names and layouts are placeholders.
+// shape (fn_71007c1edc) and one drop spawn (fn_71007c3874).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 #include "base/global/CStrId.h"
 #include "base/math/CVector.h"

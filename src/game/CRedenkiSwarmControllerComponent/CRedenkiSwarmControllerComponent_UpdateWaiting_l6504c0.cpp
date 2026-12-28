@@ -1,7 +1,7 @@
 // CRedenkiSwarmControllerComponent's unit (tools/tu_map.py unit 977): the update of a swarm that waits. Once its
 // delay is over and it stands in the current sub-area, the swarm's path gets the nodes from the kept node to the
 // member furthest ahead, every member of that group moves to the new group they make, and the swarm goes to mode 2.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/global/CRntVector.h"

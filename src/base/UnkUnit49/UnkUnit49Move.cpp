@@ -1,7 +1,7 @@
 // From unit 49 of tools/tu_map.py (0x71000710b0-0x7100071dac): the move assignment of a reflected
 // 0x20-byte value (its descriptor's fn_0x50): a counted resource reference at +0x0 (copied), a
 // 0xc-byte block at +0x8 and a file-path id at +0x18 (moved: the source gets the pool's empty id).
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/core/CAsset.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CStrId.h"

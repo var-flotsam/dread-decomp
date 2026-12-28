@@ -1,6 +1,7 @@
 // Constructs a record holding an empty file path id (base::global::CFilePathStrId's
 // default-constructed state: the file-path pool's empty string, creating the pool first if
 // needed) and three counters (0, -1, 1).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CFilePathStrId.h"
 
 struct UnkPathRecord {

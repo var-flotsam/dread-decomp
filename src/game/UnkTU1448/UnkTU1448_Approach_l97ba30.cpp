@@ -1,5 +1,6 @@
 // Unit 1448: copies the two integer fields of a grapple pose from a target pose and moves each of its three
-// floats towards the target's by at most the tunable's rate times dt. Names and layouts are placeholders.
+// floats towards the target's by at most the tunable's rate times dt.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CSamusGrappleMovementState.h"
 #include "types.h"
 

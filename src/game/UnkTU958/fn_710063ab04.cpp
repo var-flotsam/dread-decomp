@@ -1,6 +1,6 @@
 // Unit 958 (tools/tu_map.py): fn_710063ab04 says whether any entity in the list at +0x40, other than the one
 // to ignore, is frozen or answers fn_71011057fc and lies within twice the radius at +0x37c of the point.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/CVectorOps.h"
 #include "base/math/Vector3.h"
 #include "game/CFrozenComponent.h"

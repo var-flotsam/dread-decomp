@@ -2,7 +2,7 @@
 // owner's (+0x8) AI component gets fn_710111094c with 1; the owner's character class is then sent, with
 // mode 0 (as src/game_s2/UnkSpitSend.h), one of two tracks: the first when the actor it acts against
 // (fn_7100d7c990) lies in front of it (along the third column of its matrix), else the second.
-// Names are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../game_s2/UnkSpitSend.h"
 #include "base/math/Matrix44.h"
 #include "base/reflection/ReflectedAttributes.h"

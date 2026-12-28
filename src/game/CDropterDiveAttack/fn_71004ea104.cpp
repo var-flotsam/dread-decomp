@@ -1,7 +1,8 @@
 // CDropterDiveAttack's unit (tools/tu_map.py unit 778): the dive's update. After the base update, state 0
 // waits for a dive direction and point (fn_71004ea344), then sends the owner's navigation the direction
 // with its vertical part held to 0.7, normalised (a kind-5 parameter block); state 1 flies to the point and,
-// once there, or when a check hits, moves on to state 2. Names and layouts are placeholders.
+// once there, or when a check hits, moves on to state 2.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 
 #include "base/math/CVector.h"

@@ -1,6 +1,7 @@
 // Unit 2514 (the COMPOUND2D collision shape): reads the shape from a file. After the base part,
 // reads a count and that many child shapes, each created from its type name, added to the
-// compound with the compound as its owner, and read in turn. Names and layouts are placeholders.
+// compound with the compound as its owner, and read in turn.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <string.h>
 
 #include <new>

@@ -1,6 +1,6 @@
 // nn::atk unit: carves a buffer into voice objects (each optionally followed by an extension block whose size
 // fn_710120f124 gives), constructs each one and appends it to the pool's free list, once.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkTU2772.h"
 #include "types.h"
 

@@ -3,6 +3,7 @@
 // A lazily created 0x2610-byte manager (fn_7100da7e2c constructs it): actors whose AI component
 // has a flag set are handed to it (fn_71003609b8), and components register their id with the
 // registry at its +0x330 (fn_71003f8210, game_s2). Reached through the GOT.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 
 #include "types.h"
 

@@ -1,5 +1,5 @@
 // Unit 1159: advances a sprite-sheet animation by dt and writes the cell and size into the target.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkBBElement_b218.h"
 #include "types.h"
 

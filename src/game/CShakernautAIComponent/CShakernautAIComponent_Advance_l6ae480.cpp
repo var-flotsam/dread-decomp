@@ -1,5 +1,6 @@
 // CShakernautAIComponent unit: moves one of the two tracked points a step the way the owner faces and records an
-// impact there; whether the ground still goes on from the new point. Names and layouts are placeholders.
+// impact there; whether the ground still goes on from the new point.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/UnkDestructors.h"

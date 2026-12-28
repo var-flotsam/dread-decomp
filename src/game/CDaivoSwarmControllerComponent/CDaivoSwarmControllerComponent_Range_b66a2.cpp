@@ -1,6 +1,7 @@
 // CDaivoSwarmControllerComponent unit (tools/tu_map.py, the name from reflection): a distance by the mode
 // at +0x390: 600, or in mode 0 the value at +0x828 of the object at +0x570 once +0x588 is set, in mode 2
-// fn_710065aa30's, 0 past mode 3. Names and layouts are placeholders.
+// fn_710065aa30's, 0 past mode 3.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 
 struct UnkDaivoSwarmParams_b66a2 {

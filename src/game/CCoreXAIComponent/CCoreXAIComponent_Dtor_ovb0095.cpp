@@ -1,6 +1,7 @@
 // CCoreXAIComponent's unit (tools/tu_map.py unit 759): the destructors (listener at +0x149d8, refcounted
 // pointer at +0x149d0, then fn_71003ac388) and the hit filter that blocks plasma hits on the "block_plasma"
-// collider. Names and layouts are placeholders.
+// collider.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkDestructors.h"
 #include "base/global/CStrId.h"
 #include "game/CAbilityGhostAura.h"

@@ -1,5 +1,6 @@
 // CAbility's unit (tools/tu_map.py unit 427): CAbility's constructor: the base fn_7101043904, the member at
-// +0x10, the state and flags, and six value holders numbered 1 to 6. Names and layouts are placeholders.
+// +0x10, the state and flags, and six value holders numbered 1 to 6.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CAbility.h"
 #include "game/CGameObject.h"
 #include "types.h"

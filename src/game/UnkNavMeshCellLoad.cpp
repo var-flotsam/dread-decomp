@@ -3,7 +3,8 @@
 // reading a cell from a file. A cell has its id at +0, the vertex ids of its corners at +8 and the
 // edge table at +0x30 (base::global::CRntVector, of 0x38-byte records; growable flag at +0x44), then the mesh
 // it belongs to at +0x58.
-// Holds fn_71002afa48 and fn_71002b0880. Names and layouts are placeholders.
+// Holds fn_71002afa48 and fn_71002b0880.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 
 #include "base/global/CRntVector.h"

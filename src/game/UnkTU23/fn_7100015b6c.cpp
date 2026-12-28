@@ -1,5 +1,6 @@
 // Unit 23: appends a (key, 0x40-byte record) pair to a keyed array, growing it by its step when full,
-// and returns the last record. Names and layouts are placeholders.
+// and returns the last record.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntSmallDictionary.h"
 #include "game/UnkWordRecord_0x40.h"
 #include "types.h"

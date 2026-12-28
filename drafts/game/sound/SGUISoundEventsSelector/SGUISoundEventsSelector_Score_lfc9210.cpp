@@ -1,7 +1,8 @@
 // sound::SGUISoundEventsSelector's unit: how well a selector's path of GUI objects fits a display object. The
 // steps are taken from the last to the first, each matched by the object or the nearest of its parents, which
 // the next step goes on from; a step gives one point, less a fifth for every parent it has to climb, and
-// a step with no match makes the whole score zero. Names and layouts are placeholders.
+// a step with no match makes the whole score zero.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/animation/CBlendSpaceResource.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/CClass.h"

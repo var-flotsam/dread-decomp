@@ -1,6 +1,6 @@
 // Unit 85: reads a reflected field of an object into a reflected value (through the field's
 // getter, or by converting the value at a byte offset into a value of the field's type).
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 
 #include <new>
 

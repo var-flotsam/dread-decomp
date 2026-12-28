@@ -1,6 +1,6 @@
 // tools/tu_map.py units 146 and 148 (no class hint; next to fn_710014af28 and fn_710014b350): pass a
 // copy of a shared pointer to the object at +0x10 through a function of the unit, with 1 and -1.
-// Names are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <memory>
 
 #include "base/animation/CAnimationBlendSkeletonTransformer.h"

@@ -1,7 +1,8 @@
 // GUI::CPopUpComposition's unit (tools/tu_map.py): opens the pop-up. Looks up its four labels by
 // path (the text, the hidden one, the accept and back prompts), sets the mode, shows and focuses the
 // composition, fills the labels, keeps the accept and back callbacks and starts the timer (1 when
-// `time` is negative). Names and layouts are placeholders.
+// `time` is negative).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkClassGetters.h"

@@ -1,5 +1,5 @@
-// Functions in the CPoisonFlyAIComponent unit (tools/tu_map.py). Names and layouts are
-// placeholders.
+// Functions in the CPoisonFlyAIComponent unit (tools/tu_map.py).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/reflection/ReflectedAttributes.h"
 #include "game/CAbilityShinespark.h"
 #include "game/CBlackboard.h"

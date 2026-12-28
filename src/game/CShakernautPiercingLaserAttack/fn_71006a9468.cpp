@@ -1,5 +1,6 @@
 // CShakernautPiercingLaserAttack (reflection: size 0xc0): its copy constructor (fn_71006a9468)
 // and move constructor (fn_71006a95bc), both the implicit copy.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CAttack.h"
 
 #include <new>

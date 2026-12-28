@@ -1,5 +1,6 @@
 // CAutectorAIComponent's unit: sends the owner's animation component (+0x220 of +0x30) a mode-0 request
-// under one of two ids, by the state at +0x146f8 (as UnkSpitSend does). Names and layouts are placeholders.
+// under one of two ids, by the state at +0x146f8 (as UnkSpitSend does).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../game_s2/UnkSpitSend.h"
 #include "types.h"
 

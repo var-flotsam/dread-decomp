@@ -1,7 +1,8 @@
 // CChainReactionActionSwitcherComponent's unit (tools/tu_map.py): gives the owner's (+0x30) weak
 // target (fn_71002b3b84), when there is one, the hash of the second string id (fn_71009c0f1c),
 // then sends the owner's sub-object at +0x220, when there is one, the hash of the first with mode
-// 0 (as UnkSpitSend, src/game_s2/UnkSpitSend.h). Names are placeholders.
+// 0 (as UnkSpitSend, src/game_s2/UnkSpitSend.h).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../game_s2/UnkSpitSend.h"
 #include "base/global/CStrId.h"
 #include "game/CNavMeshItemComponent.h"

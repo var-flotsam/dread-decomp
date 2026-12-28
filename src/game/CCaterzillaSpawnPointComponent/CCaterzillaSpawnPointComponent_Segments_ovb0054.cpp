@@ -9,7 +9,8 @@
 // base destructor fn_7101125c90). fn_7100a17628: whether the link `index` (fn_7100247340, its actor
 // resolved from the reflected property on first use) blocks the direction `dir` from `pos`: by the
 // actor's mode (fn_71003f7fa0) when it has one, else when the direction to the actor's position
-// (fn_710007b430) is not within 0.1 of `dir` either way. Names and layouts are placeholders.
+// (fn_710007b430) is not within 0.1 of `dir` either way.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 
 #include "base/UnkCloneHelpers.h"

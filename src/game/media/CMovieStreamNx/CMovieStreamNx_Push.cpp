@@ -1,7 +1,8 @@
 // From the media::CMovieStreamNx unit: pushing a word onto the stream's locked ring of 64 4-byte
 // entries (mutex at +0x2a0, ring at +0x2c8; see fn_7100225ef8.cpp), wrapping the write position.
 // The entry is written as a word that may alias the ring's own fields (the original reloads the
-// write position after it). Names and layouts are placeholders.
+// write position after it).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkDefaultAllocator.h"
 #include "types.h"
 

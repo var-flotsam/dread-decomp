@@ -1,6 +1,7 @@
 // CLightManager's unit (2556): returns a handle to the entry a device path names, counting one more user; when
 // the manager has no such entry it reads the path's file into the entries and then requests the entry's
-// resource. Names and layouts are placeholders.
+// resource.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkCache.h"
 #include "base/UnkHashStream.h"
 #include "base/UnkStrIdPathPair.h"

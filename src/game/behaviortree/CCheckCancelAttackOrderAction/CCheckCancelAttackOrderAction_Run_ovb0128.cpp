@@ -3,8 +3,8 @@
 // and fn_7100362324 holding for the attack in the AI's mode (+0x1140), the attack's check (slot 0x58) runs on
 // a query built from the AI's attack parameters (+0x1168, fn_71002c6f80) with the node's flag (+0x2c); when it
 // fails, the owner is passed to the global instance's fn_71011a75f0 (the instance created on first use, as
-// src/game/CBehaviorTreeAIComponent/fn_7100369650.cpp does). Always returns 2. Names and layouts are
-// placeholders.
+// src/game/CBehaviorTreeAIComponent/fn_7100369650.cpp does). Always returns 2.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "game/CAttack.h"
 #include "game/CTeamManager/CTunableTeamManager.h"

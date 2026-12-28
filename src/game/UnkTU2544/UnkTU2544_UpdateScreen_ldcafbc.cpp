@@ -1,5 +1,6 @@
 // Unit 2544 (tools/tu_map.py): updates the boss rush's screen (+0xdf8), counting its time, and moves the rush
-// to the state the screen's answer asks for. Names and layouts are placeholders.
+// to the state the screen's answer asks for.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkCountedArray.h"
 #include "types.h"
 

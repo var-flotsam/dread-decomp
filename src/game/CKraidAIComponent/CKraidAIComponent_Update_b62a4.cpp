@@ -5,7 +5,8 @@
 // once the countdown at +0x4 has run out (and +0x478 is set when +0x1140 is), it draws a new one between
 // the tunables at +0x53c and +0x540 and, unless a CCharClassAttackFailTrack is playing, alternates
 // between two ids (+0x8 the previous pick, +0xc the new one, the first pick fixed) and sends the
-// chosen id's hash with mode 0 (UnkSpitSend.h). Names and layouts are placeholders.
+// chosen id's hash with mode 0 (UnkSpitSend.h).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../game_s2/UnkSpitSend.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "game/CBossAIComponent.h"

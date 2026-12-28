@@ -1,8 +1,8 @@
 // GUI::CPopUpComposition's unit (tools/tu_map.py): starts the pop-up's entry. Plays the entry
 // animation the mode picks (the top or bottom one, the game's own when the game manager says so or the
 // composition asks, the reduced one otherwise), shows the fade screen, registers the pop-up and its
-// panel in their deferred sets, plays the opening sound and clears the closing flags. Names and layouts
-// are placeholders.
+// panel in their deferred sets, plays the opening sound and clears the closing flags.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/DeferredSet.h"
 #include "base/global/CStrId.h"
 #include "base/global/StrIdInline.h"

@@ -1,5 +1,5 @@
 // Unit 2205: drops the reference to the counted resource at +0x18 (base/core/CAsset.h).
-// Names are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/core/CAsset.h"
 
 struct UnkUnit2205_b65a6 {

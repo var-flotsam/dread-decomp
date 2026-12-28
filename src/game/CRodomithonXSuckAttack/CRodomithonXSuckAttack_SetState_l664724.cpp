@@ -1,7 +1,7 @@
 // CRodomithonXSuckAttack unit: sets the attack's state and, when the owner's AI (+0x240) is a
 // CRodomithonXAIComponent with a CCharClassRodomithonXAIComponent and the owner has an animation component
 // (+0x220), takes the state's two values from the char class and sends the animation the state's request.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../game_s2/UnkSpitSend.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"

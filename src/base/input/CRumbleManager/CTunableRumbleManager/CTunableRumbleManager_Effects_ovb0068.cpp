@@ -2,7 +2,8 @@
 // CTunableRumbleManager; the object is base/input/UnkRumbleManager.h's): its active rumble effects
 // (the fading objects of src/base/UnkFadeTimer.cpp, 0xa8-byte blocks of the pool at +0x2190, listed
 // at +0x2158), the channel mask at +0x2204 that enables them, and the destructor of its map of rumble
-// files by path. Names and layouts are placeholders.
+// files by path.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <string.h>
 
 #include "base/BlockFreeList.h"

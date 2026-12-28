@@ -1,5 +1,6 @@
 // In the CSamusMagnetGloveMovementState::CParams unit: moves the pending magnet surface (+0x208) into the current
-// one (+0x1c0) and clears the pending one by assigning it a fresh surface. Names and layouts are placeholders.
+// one (+0x1c0) and clears the pending one by assigning it a fresh surface.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/CountedRef.h"
 #include "base/math/CVector.h"
 #include "base/math/Vector3.h"

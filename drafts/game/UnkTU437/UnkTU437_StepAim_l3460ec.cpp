@@ -1,6 +1,7 @@
 // Unit 437 (CAimComponent): steps the aim record for the stick's direction: the direction and angle, eased back
 // towards the plain angle or snapped, and the first thing the aim hits. Returns the angle, up from the way the
-// owner faces. The bits of `mode` choose the steps. Names and layouts are placeholders.
+// owner faces. The bits of `mode` choose the steps.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 
 #include "base/RefCounted.h"

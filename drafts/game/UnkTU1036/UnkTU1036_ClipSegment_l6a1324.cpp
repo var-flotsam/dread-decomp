@@ -1,6 +1,7 @@
 // Unit 1036: clips a 2D segment around the other registered actors: for each actor of the manager's list
 // (other than the owner's) that falls within the segment, the segment keeps the longer of the two pieces
-// left on either side of it, twice the owner's radius away. Names and layouts are placeholders.
+// left on either side of it, twice the owner's radius away.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "base/math/CVector.h"
 #include "base/math/UnkSegment2D.h"

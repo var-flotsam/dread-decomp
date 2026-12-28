@@ -1,6 +1,6 @@
 // Unit 1159. fn_71007451d0: steps the element's motion (+0x78), then writes its position (+0x2c) plus
 // offset (+0xac), scaled and moved by its parent unless the mode (+0xd8) is 1, into its render record.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkBBElement_b218.h"
 #include "game/UnkVec3_1161_b42.h"
 #include "types.h"

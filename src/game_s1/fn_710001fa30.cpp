@@ -3,6 +3,7 @@
 // by fn_7100020164 in an object with its own vtable (unk_7101a19590), the array at 8:
 // fn_710001fa30; polymorphic values destroyed through vtable slot 0, the array at 0 (0x60-byte
 // values fn_710025fc54, 0xb8-byte values fn_71000ddd84).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "UnkClone.h"
 #include "base/UnkCloneHelpers.h"
 #include "game/UnkTU27.h"

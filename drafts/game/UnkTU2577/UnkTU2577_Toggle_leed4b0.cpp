@@ -1,6 +1,7 @@
 // CSubAreaManager::CTunableSubAreaManager unit (tools/tu_map.py unit 2577): fn_7100eed4b0 looks a sub-area up
 // by its id's pooled-string hash in the array at +0x860 and, if one is found, hands it with the mask and both
-// flags to fn_7100eed550. Names and layouts are placeholders.
+// flags to fn_7100eed550.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <algorithm>
 
 #include "base/global/CStrId.h"

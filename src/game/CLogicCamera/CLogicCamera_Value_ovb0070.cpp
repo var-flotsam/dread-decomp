@@ -3,7 +3,8 @@
 // the lazily resolved handle at +0x38 of the holder (source +0x8, state +0x30) as a reflected value of
 // the type fn_71010510b4 describes, holding a counted reference to it. The resolver (fn_7101052a30)
 // and the handle assignment (fn_7101052314) are this unit's copies of fn_7100353be8 and
-// fn_710031d208. Names and layouts are placeholders.
+// fn_710031d208.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/ErasedValueVector.h"
 #include "base/CountedRef.h"
 #include "base/reflection/UnkReflValue.h"

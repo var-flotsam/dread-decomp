@@ -1,5 +1,6 @@
 // UnkTU267 (unit 267): sorts a list of entries by kind into three arrays: payloads, flagged entries
-// and the rest. Names and layouts are placeholders.
+// and the rest.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "types.h"
 

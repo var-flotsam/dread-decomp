@@ -1,5 +1,5 @@
 // navmesh::CNavMesh: sends a 16-bit value to the deferred callback set at +0x90 or +0x110 by flag.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkCloneHelpers.h"
 #include "base/DeferredSet.h"
 #include "game/navmesh/CNavMesh.h"

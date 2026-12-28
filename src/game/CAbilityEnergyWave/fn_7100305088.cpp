@@ -2,6 +2,7 @@
 // context. Names already recorded as missing return false; a name the lookup rejects is recorded
 // by its 64-bit hash. Otherwise the variadic arguments are passed on with `fmt`, and the result
 // is whether the final call returns 1.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <stdarg.h>
 #include <stdio.h>
 

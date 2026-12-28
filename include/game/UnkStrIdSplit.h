@@ -3,8 +3,8 @@
 // Splitting a string id at commas into a vector of string ids, as two of the character class
 // tracks' units do (fn_7100d1f764, CCharClassModifyColliderStateBaseTrack's, and fn_7100cfca0c,
 // CCharClassFXControlTrack's). The pieces are collected in a list of strings over a block pool
-// (fn_71007fcdf4 splits, fn_71007fd1dc destroys the list), then turned into ids. Names and layouts
-// are placeholders.
+// (fn_71007fcdf4 splits, fn_71007fd1dc destroys the list), then turned into ids.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 
 #include "base/BlockFreeList.h"
 #include "base/UnkCloneRecords.h"

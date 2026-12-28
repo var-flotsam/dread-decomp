@@ -1,5 +1,6 @@
 // SLogicPathNode unit (unit 2657 of tools/tu_map.py): a point along a list of 0x20-byte nodes whose
-// fourth virtual (+0x18) gives the node's position. Names and layouts are placeholders.
+// fourth virtual (+0x18) gives the node's position.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/CVector.h"
 #include "game/SLogicPathNode.h"
 #include "types.h"

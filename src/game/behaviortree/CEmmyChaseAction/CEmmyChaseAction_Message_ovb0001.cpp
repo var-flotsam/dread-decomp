@@ -2,7 +2,7 @@
 // with the id hash 0xf4061ff25a2163d6): when the sender's id (+0x8, +0x10, +0x38) is the one the owner's
 // CEmmyAIComponent keeps at +0x146c8 it calls fn_7100546654 on the component, otherwise it restarts the
 // chase (fn_710051327c); senders with one of four ids then reset the action (fn_710051270c with 0).
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/UnkTU811.h"

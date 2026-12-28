@@ -1,6 +1,7 @@
 // Loads the beam projectile models (power, plasma, wave and special burst): each model is created
 // through the manager's pool at +0x218 from its path, registered with the manager, configured, and
 // given a cleared 1000-byte buffer.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CStrId.h"
 #include "base/global/CRntVector.h"

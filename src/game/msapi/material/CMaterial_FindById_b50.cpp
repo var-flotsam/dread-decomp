@@ -1,4 +1,5 @@
 // msapi::material unit: lookup of a 0x60-byte entry by its id.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 
 struct UnkMaterialEntry_0x60 {

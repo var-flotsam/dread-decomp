@@ -1,6 +1,7 @@
 // Copies of fn_7100898e80 (src/game_s7/fn_71005b9d70.cpp) for other types, with their own callees and data (they name their own callees, data and strings; the comments describe the original): fn_71006e1010, fn_71006e5a90.
 // Guarded initialisers of global ids (inline variables), copies of fn_7100464520: each constructs
 // its id once and registers its destructor to run at exit.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CXParasiteAIComponent.h"
 #include "game/UnkTU1091.h"
 #include "game/UnkTU881.h"

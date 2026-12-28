@@ -1,6 +1,7 @@
 // Sets the shown flag of a widget-like object; when it changes, tells the listener, copies the
 // style block (fields 0x28..0x6d) from the object at +0x108 into itself and calls virtual slot
 // 0x30 (tail call) with the address of the copied block.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "engine/scene/UnkToggle.h"
 
 void fn_71001f3868(UnkToggle* self, bool on) {

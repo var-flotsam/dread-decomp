@@ -1,6 +1,7 @@
 // CSamusGroundMovementState::CParams unit (tools/tu_map.py, unit 1462): the parkour fall. Lets the current
 // CCharClassTweakParkourFallActionTrack fill in an action request, moves the aim by the aim component's value and plays
-// the action, at once in state 2 and else through the state machine. Names and layouts are placeholders.
+// the action, at once in state 2 and else through the state machine.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/timeline/TLayers.h"
 #include "base/math/Vector3.h"
 #include "base/reflection/ReflectedAttributes.h"

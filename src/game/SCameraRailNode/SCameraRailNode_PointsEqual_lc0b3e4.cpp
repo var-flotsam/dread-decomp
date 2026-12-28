@@ -1,5 +1,5 @@
 // SCameraRailNode unit: equality of two arrays of 2D points, each component within a tolerance.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "base/math/CVector.h"
 #include "base/math/UnkScaleTolerance.h"

@@ -1,7 +1,8 @@
 // CEnemyPreset's unit (tools/tu_map.py): applies the preset to `actor` when it has a live entity state
 // (+0x1b8, kind +0x70 not 2) and an AI component (+0x240): when the preset's flag +0x30 is set, the
 // component's pooled node list (+0x1178, next at +0x18) is given back to its allocator (+0x1190) and its
-// counters cleared; then, when `apply`, the component's vf_0x210 takes the preset. Names are placeholders.
+// counters cleared; then, when `apply`, the component's vf_0x210 takes the preset.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "types.h"
 

@@ -1,6 +1,7 @@
 // CShotVariableAngleLaunchConfig's unit: the angle to launch a shot at so that it lands on its target at a given speed.
 // Two angles do; of the ones within the limits whose trajectory gets there, it keeps the one that hits closer to the
-// target. Names and layouts are placeholders.
+// target.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <float.h>
 #include <math.h>
 

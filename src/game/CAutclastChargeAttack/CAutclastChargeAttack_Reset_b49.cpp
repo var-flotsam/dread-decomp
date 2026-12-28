@@ -1,7 +1,8 @@
 // CAutclastChargeAttack (tools/tu_map.py): the reset. The shared attack reset (fn_71003609b8,
 // game/UnkAttack.h), then the attack unregisters its listener (+0x38) from the object behind the weak
 // handle at +0x50 (fn_71010cb2fc) and drops the handle, and drops the reference each of its entries
-// (+0x90, count +0x98, 0x28 bytes each) holds at +0x20. Names and layouts are placeholders.
+// (+0x90, count +0x98, 0x28 bytes each) holds at +0x20.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CEnemyMovement.h"
 #include "game/UnkAttack.h"
 #include "game_s2/WeakHandle.h"

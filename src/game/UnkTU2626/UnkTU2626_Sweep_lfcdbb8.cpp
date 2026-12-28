@@ -1,5 +1,6 @@
 // Unit 2626: with `all`, stops every live sound of a keyed sound-handle table and empties it;
-// otherwise drops the entries whose sound is gone or finished. Names and layouts are placeholders.
+// otherwise drops the entries whose sound is gone or finished.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/UnkAtExit.h"

@@ -1,6 +1,7 @@
 // CCharClassAIComponent (unit 616): fn_7100413084, the constructor. On the char class component base:
 // the vtable, a vector, an empty string, the AI's tunable defaults (ranges, distances, flags and string
-// ids), three helper objects with their vtables and two more vectors. Names and layouts are placeholders.
+// ids), three helper objects with their vtables and two more vectors.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/global/CRntString.h"

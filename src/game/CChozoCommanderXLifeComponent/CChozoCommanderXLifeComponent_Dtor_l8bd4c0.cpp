@@ -1,6 +1,7 @@
 // CChozoCommanderXLifeComponent's unit (tools/tu_map.py unit 1369): the destructor. The callback lists
 // at +0x2f0 and +0x2b0, the string-id table at +0x288, the name at +0x280 and the listener at +0x248,
-// then the life component base destructor (fn_710115f91c). Names and layouts are placeholders.
+// then the life component base destructor (fn_710115f91c).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkCloneHelpers.h"
 #include "base/UnkDestructors.h"
 #include "base/UnkStrIdTable.h"

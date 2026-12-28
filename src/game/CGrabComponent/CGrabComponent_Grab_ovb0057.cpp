@@ -4,8 +4,8 @@
 // fn_710113b72c adds, fn_710113b7d0 removes), the grab checks (fn_710113d120, fn_710113d25c,
 // fn_710113d378: whether another actor can be grabbed and which of the requests listed at +0x1c8
 // accepts it), taking a grab (fn_710113d940), the weak handle to a target (fn_710113b6ac), the release
-// message (fn_710113ee18) and a pass over all entities (fn_710113bf5c). Names and layouts are
-// placeholders.
+// message (fn_710113ee18) and a pass over all entities (fn_710113bf5c).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "../../game_s2/UnkSpitSend.h"

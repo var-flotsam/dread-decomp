@@ -2,7 +2,7 @@
 // direction (words 4 to 6) points along the visitor's direction (+0x94) by at least +0xa0, and whose slot
 // object does not belong to the excluded owner (+0xa8), replaces the best one (record at +0x8, flag at +0x80)
 // when there is none or it lies nearer to the point at +0x88. Result 1 when taken, else the guarded "skip" 0.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/CVector.h"
 #include "game/CAimComponent.h"
 #include "game/UnkTU365.h"

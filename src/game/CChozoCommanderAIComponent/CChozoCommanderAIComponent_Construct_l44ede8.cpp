@@ -1,5 +1,6 @@
 // CChozoCommanderAIComponent's unit: the constructor. The boss base, the vtable, the sixteen attack parts, the
-// bounds, the callback lists, the listeners and the navigation links. Names and layouts are placeholders.
+// bounds, the callback lists, the listeners and the navigation links.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/ErasedValueVector.h"

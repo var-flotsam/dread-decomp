@@ -1,6 +1,7 @@
 // Copy constructor of an array (base::global::CRntVector's layout) of 0x38-byte elements through an
 // out-of-line Reserve (fn_7100b5c28c) and push-back (fn_7100b593d0): takes the source's settings,
 // reserves its capacity and appends each element.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "game/GUI/UnkMissionLogRecords.h"
 #include "game/UnkElem78.h"

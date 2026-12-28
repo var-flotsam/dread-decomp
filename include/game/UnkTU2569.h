@@ -1,6 +1,7 @@
 #pragma once
 
 // Unit 2569 of tools/tu_map.py. Declarations only; names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "types.h"

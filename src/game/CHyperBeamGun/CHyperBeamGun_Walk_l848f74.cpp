@@ -1,5 +1,6 @@
 // CHyperBeamGun's unit: one step of a walk over navigation-mesh sides: within its budget, takes the side's
-// segment and adds the leg to its far point (or to the goal) to the path. Names and layouts are placeholders.
+// segment and adds the leg to its far point (or to the goal) to the path.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/global/CRntVector.h"

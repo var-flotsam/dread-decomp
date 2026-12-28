@@ -1,5 +1,6 @@
 // CAreaFXComponent's unit: creates the owner's effect entry through the entity manager, checks that the
-// resulting object is of kind 4 and stores a four-float value in it. Names and layouts are placeholders.
+// resulting object is of kind 4 and stores a four-float value in it.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "game/UnkGameManagerIdTable.h"
 #include "types.h"

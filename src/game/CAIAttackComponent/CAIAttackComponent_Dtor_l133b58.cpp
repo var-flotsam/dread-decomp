@@ -1,6 +1,7 @@
 // CAIAttackComponent's unit (tools/tu_map.py unit 2705): the destructor of a member object with no vtable of
 // its own: its three string ids (+0x100, +0xf8, +0xf0), its string (+0xb8) and its node list (+0x10, over a
-// block pool). Names and layouts are placeholders.
+// block pool).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/BlockFreeList.h"
 #include "base/UnkDestructors.h"
 #include "base/global/CRntString.h"

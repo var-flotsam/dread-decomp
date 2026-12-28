@@ -1,6 +1,6 @@
 // CBlackboard's unit: removes every section whose id is not on the list `keep`. The ids to remove
 // are gathered on a list of their own first, then each section is removed through vf_0x30.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/UnkLinkedList.h"

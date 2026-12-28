@@ -1,6 +1,7 @@
 // The actor's tracks (game/UnkAnimationComponent.h): the float at +0x60 of the action of the track
 // looked up by name hash, or 0 when there is no such entry, track or action. The action getter is
 // called twice, once for the test and once for the value, as in the original.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CActionSet.h"
 #include "game/CAnimationComponent.h"
 #include "game/UnkAnimationComponent.h"

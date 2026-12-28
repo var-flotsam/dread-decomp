@@ -6,7 +6,7 @@
 // node. Both free the node through the map's allocator and return the node after it in the list.
 // The maps are the reflected-erase maps of src/game/UnkReflMapRemove_b41.cpp,
 // src/game/sound/CMusicManager/CMusicManager_b41.cpp and src/game/CLightManager/CLightManager_b41.cpp.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkDestructors.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"

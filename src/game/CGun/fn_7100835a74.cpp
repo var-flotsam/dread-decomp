@@ -1,7 +1,8 @@
 // CGun unit (tools/tu_map.py unit 1302): stamps the gun with the game time (g_unk_7101d47310 +0x2444),
 // runs its vf_0x1c8, turns a pending request (+0x1873) into an active one (+0x1872), hands the actor's
 // position (+0x18; +0x44, +0x54, +0x64) to the game manager's set at +0x2028 (fn_710056a010) and lets
-// the actor's object at +0x2b0 update (fn_710035131c). Names and layouts are placeholders.
+// the actor's object at +0x2b0 update (fn_710035131c).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/CVector.h"
 #include "game/UnkActor.h"
 #include "game/UnkGameManager.h"

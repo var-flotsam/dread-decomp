@@ -1,5 +1,6 @@
 // UnkTU211: writes each listed entry of an output table with a pair blended between three keyed pairs by
-// the progress of a timed object. Names and layouts are placeholders.
+// the progress of a timed object.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkTU208.h"
 #include "types.h"
 

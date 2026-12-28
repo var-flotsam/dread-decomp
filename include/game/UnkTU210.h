@@ -2,7 +2,7 @@
 
 // UnkTU210: globals of this translation unit that more than one file uses (tools/tu_map.py unit 210,
 // 0x710016e75c-0x7100170300). One declaration per symbol: include this instead of declaring one.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 
 namespace base {

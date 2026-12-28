@@ -1,5 +1,6 @@
 // CTakumakuAIComponent's unit (tools/tu_map.py unit 1079): starts the reach at -1, then adds the sideways
-// distance of two animations' motion (after the up rotation) when it is positive. Names and layouts are placeholders.
+// distance of two animations' motion (after the up rotation) when it is positive.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/Matrix44.h"
 #include "game/CAnimationComponent.h"
 #include "game/UnkMat4f.h"

@@ -1,6 +1,6 @@
 // CSecondaryGun unit. fn_710085ccf4: the player's amount of the gun's ammo item (its qualified id at
-// +0x1890, read with fn_7101142928 from the inventory), or 1 while the gun has no item. Names and
-// layouts are placeholders.
+// +0x1890, read with fn_7101142928 from the inventory), or 1 while the gun has no item.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "game/CInventoryComponent.h"
 #include "game/UnkGameBlackboard.h"

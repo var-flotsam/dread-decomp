@@ -2,7 +2,8 @@
 // allows interpolated turns, it turns the angle y towards its limit by the class's speed
 // (fn_7100964f8c) and the facing sign (+0x70), and eases the angle z towards its rest value, which
 // is snapped when close to zero; without the turn flag (or with rotation ignored while moving) only
-// angle y is set, to a quarter turn. Names and layouts are placeholders.
+// angle y is set, to a quarter turn.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 
 #include "base/math/CVector.h"

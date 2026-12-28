@@ -1,6 +1,6 @@
 // Unit 392 (tools/tu_map.py): grows an array of 0x40-byte records (a counted reference, a word,
-// an array of words and a count) to `n` elements, moving them over. Names and layouts are
-// placeholders.
+// an array of words and a count) to `n` elements, moving them over.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/UnkDestructors.h"

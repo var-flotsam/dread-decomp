@@ -3,7 +3,7 @@
 // releases the members in reverse order (the arrays, the string id at +0x50, the callback list at
 // +0x10 over g_unk_7101a33fa0/g_unk_7101a20998) and runs the logic action base destructor
 // (fn_7100a55ab8). Layout from src/game/CLockRoomLogicAction/CLockRoomLogicAction_Ctor_b49.cpp.
-// Names are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkCloneHelpers.h"
 #include "base/UnkDestructors.h"
 #include "game/CCentralUnitAIComponent.h"

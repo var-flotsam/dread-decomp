@@ -1,5 +1,6 @@
 // Unit 2562 (CLogicDroppedItemManager): the point on a path of cubics at a share of its length, found by walking
-// the source points to the segment that holds that distance. Names and layouts are placeholders.
+// the source points to the segment that holds that distance.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 
 #include "base/math/Vector3.h"

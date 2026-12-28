@@ -1,7 +1,7 @@
 // CChozoCommanderHypersparkAttack's unit (tools/tu_map.py): two identical constructors of attack
 // objects on the same base (fn_710042baa8): the vtable, a cleared run at +0x5c-0x70 and an embedded
-// listener at +0x78 (vtable g_unk_7101a22d48) with its fields cleared. Names and layouts are
-// placeholders.
+// listener at +0x78 (vtable g_unk_7101a22d48) with its fields cleared.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CAbilityGhostAura.h"
 #include "game/CChozoCommanderGroundAttack.h"
 #include "game/CChozoCommanderHypersparkAttack.h"

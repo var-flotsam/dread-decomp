@@ -1,6 +1,6 @@
 // CFXComponent's unit (tools/tu_map.py): counts down the queued fades on the list at +0x180 and, for each
 // one that ran out or whose effect is gone, drops the effect (fn_7101153c6c) and frees the node.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkLinkedList.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"

@@ -1,5 +1,6 @@
 // Unit 2640: the move helper of the iterator value over a reflected collection of (string id, record) pairs:
-// the ids become the empty string and the record's array gives up its buffer. Names and layouts are placeholders.
+// the ids become the empty string and the record's array gives up its buffer.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkCollectionIter.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"

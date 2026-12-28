@@ -9,6 +9,7 @@
 // fn_7100219da4 switch a layer's flags, fn_71002199d8 hands an object to the pool and fn_7100219bb4 one to
 // the pass list. Only the members the hand-written files touch are spelled out; the names and the layout are
 // placeholders. The object is 0x270 bytes (fn_71002182c0 allocates it).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 
 #include "types.h"
 

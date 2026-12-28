@@ -1,6 +1,7 @@
 // Unit 341 (no reliable name; hint 'CActor'): the actor's part and component lists, the callback sets
 // and their iterator values, the keyed arrays of reference-counted pointers, and the block-pool list's
-// copy constructor. Names and layouts are placeholders.
+// copy constructor.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/BlockFreeList.h"
 #include "base/UnkCloneHelpers.h"
 #include "base/UnkCloneCalls.h"

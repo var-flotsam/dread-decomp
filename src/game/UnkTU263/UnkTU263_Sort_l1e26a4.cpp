@@ -1,5 +1,6 @@
 // Unit 263 (minimap rendering): sorts a list of render items into four lists by their type and
-// kind, then sorts the last list. Names and layouts are placeholders.
+// kind, then sorts the last list.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "types.h"
 

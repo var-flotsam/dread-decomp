@@ -1,6 +1,7 @@
 // CSamusMovementState's unit (tools/tu_map.py unit 1468): when the animation has a CCharClassForceDefaultActionTrack
 // (or when `forced`), builds the request for the next action from the movement's state and hands it to
-// fn_710098ae04, unless the object at +0x8 refuses it. Names and layouts are placeholders.
+// fn_710098ae04, unless the object at +0x8 refuses it.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/CVector.h"
 #include "base/math/Matrix44.h"
 #include "base/reflection/ReflectedAttributes.h"

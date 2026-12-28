@@ -1,5 +1,6 @@
 // SLogicPathNode unit: the 0x50-byte element's move constructor out of line (UnkItem,
-// include/game_s2/UnkItem50.h). Names and layouts are placeholders.
+// include/game_s2/UnkItem50.h).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game_s2/UnkItem50.h"
 
 void fn_710105cf38(UnkItem* self, UnkItem* other) {

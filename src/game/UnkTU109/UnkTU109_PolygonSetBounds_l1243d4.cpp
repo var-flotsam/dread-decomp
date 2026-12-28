@@ -1,5 +1,5 @@
 // Unit 109: recomputes the 2D bounds of a set of polygons from their own boxes, refreshing stale ones first.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/spatial/UnkPolygon2D.h"
 #include "game/UnkTU108.h"
 #include "game/UnkTU109.h"

@@ -1,6 +1,7 @@
 // UnkTU1376 (CDoorLifeComponent's unit): the door's open handler. A door that is still closing only asks
 // its state machine for state 3; otherwise it plays the open animation and shield flags, notifies that it
-// opened, refreshes its two linked lights and registers itself. Names and layouts are placeholders.
+// opened, refreshes its two linked lights and registers itself.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../game_s2/UnkSpitSend.h"
 #include "base/CountedRef.h"
 #include "base/global/CStrId.h"

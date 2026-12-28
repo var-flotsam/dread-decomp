@@ -1,5 +1,6 @@
 // Unit 237: shuts an initialised cache down: frees its hash nodes and entry tables, resets its
-// three slot maps and rebuilds it empty. Names and layouts are placeholders.
+// three slot maps and rebuilds it empty.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <string.h>
 #include "types.h"
 

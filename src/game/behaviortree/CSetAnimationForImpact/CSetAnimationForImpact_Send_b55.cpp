@@ -3,7 +3,8 @@
 // and +0x1f0, picks the string id at +0x30 or +0x38 by the sign of the negated dot product of the
 // first's vector (+0x100) and what the second's vf_0x210 gives, keeps it at +0x40, then sends its
 // hash to the owner's sub-object at +0x220 with mode 0 (as UnkSpitSend, src/game_s2/UnkSpitSend.h)
-// and keeps the result at +0x4a. Names are placeholders.
+// and keeps the result at +0x4a.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../../game_s2/UnkSpitSend.h"
 #include "base/global/CStrId.h"
 #include "game/behaviortree/CBehavior.h"

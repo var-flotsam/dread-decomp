@@ -1,4 +1,5 @@
 // Shutdown step, then release two intrusively reference-counted members.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkBehaviorTree.h"
 #include "types.h"
 

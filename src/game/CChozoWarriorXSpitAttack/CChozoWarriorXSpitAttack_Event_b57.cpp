@@ -1,7 +1,8 @@
 // CChozoWarriorXSpitAttack's unit (tools/tu_map.py): an event handler. On a kind-1 event whose source
 // carries a fixed hash it flags the attack, and while the count at +0x54 is positive sends the owner's
 // (+0x8) sub-object at +0x220 the value 2 under the hash of the object the member at +0x40 returns
-// (refl_SendActionToTrack, base/reflection/UnkReflStatics.h). Names are placeholders.
+// (refl_SendActionToTrack, base/reflection/UnkReflStatics.h).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../game_s2/UnkSpitSend.h"
 #include "types.h"
 

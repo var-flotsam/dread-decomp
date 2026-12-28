@@ -1,7 +1,7 @@
 // CObsydomithonAttack's unit (tools/tu_map.py unit 945): picks the id of the attack's animation from
 // what the owner's character class (+0x220) is playing: one of the unit's ids while a known track
-// plays, the stage's own id once the attack has a stage, or the empty id. Names and layouts are
-// placeholders.
+// plays, the stage's own id once the attack has a stage, or the empty id.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "game/UnkActor.h"
 #include "game/UnkAnimationComponent.h"

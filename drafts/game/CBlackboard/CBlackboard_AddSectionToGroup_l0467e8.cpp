@@ -1,5 +1,6 @@
 // CBlackboard's unit: adds a section to a named group, first adding the key to the group's names when
-// the group does not have it. Names and layouts are placeholders.
+// the group does not have it.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/UnkCloneHelpers.h"

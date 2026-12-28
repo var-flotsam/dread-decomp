@@ -1,7 +1,8 @@
 // CDaivoSwarmControllerComponent's unit (tools/tu_map.py unit 768): whether a member counts: its flag
 // +0x24 must be set; with the component's flag +0x588 set its +0x54 must also be nonzero, else the
 // member may be null (no). A zero +0x54 is the expected case (it lays the "false" return out first, as
-// in the original). Names are placeholders.
+// in the original).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 
 struct UnkSwarmMember768 {

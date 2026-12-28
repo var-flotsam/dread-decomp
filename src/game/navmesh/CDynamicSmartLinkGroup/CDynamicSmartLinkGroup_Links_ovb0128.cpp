@@ -1,6 +1,7 @@
 // navmesh::CDynamicSmartLinkGroup's unit (tools/tu_map.py, unit 351): the group's array of links (a file path
 // and a counted reference to a resource, 0x10 bytes): its copy, growing access, erase, and the group's
-// destructor. Names and layouts are placeholders.
+// destructor.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/global/CRntVector.h"

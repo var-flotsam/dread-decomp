@@ -1,7 +1,7 @@
 // Dropped-item manager (unit 2562, hint CLogicDroppedItemManager::CTunableDroppableBillboard): registers
 // a fifty-key billboard record with the billboard manager (fn_7100e1cfec): zero offsets, a flag byte
-// that ramps up, a scale that grows from 0.75 and an alpha that falls from 1 to 0. Names and layouts are
-// placeholders.
+// that ramps up, a scale that grows from 0.75 and an alpha that falls from 1 to 0.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "game/CDizzeanSwarmControllerComponent.h"

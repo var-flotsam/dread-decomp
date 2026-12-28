@@ -1,7 +1,8 @@
 // CMapAcquisitionComponent unit (tools/tu_map.py, name from reflection): fn_7100a86c40 keeps a weak
 // handle (+0xe8) to the given target, then either runs fn_7100a86d00 (flag at +0x539) or one of two
 // virtual steps chosen by vf_0x188 (vf_0x298 when it holds, vf_0x2a8 otherwise). Always returns
-// false. Names and layouts are placeholders.
+// false.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkTU2523.h"
 #include "game_s2/WeakHandle.h"
 #include "types.h"

@@ -1,6 +1,6 @@
 // CMorphBallMovement's unit (hint only): picks the ball's horizontal drive strength from the move input and
 // the facing, tells fn_710093fab8 when braking changes and adds the drive to the force at +0x208.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkTU1428.h"
 #include "game/UnkVec3fOps.h"
 #include "types.h"

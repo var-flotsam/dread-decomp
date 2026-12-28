@@ -1,6 +1,7 @@
 // CGobblerAIComponent (tools/tu_map.py): whether a source is one of the two gobbler sources (+0x20 is one of
 // the ids at g_unk_71726e5120) while the animation (+0x220 of the owner at +0x30) plays a
-// CCharClassGobblerEyeOpenTrack (fn_7100c20848). Names and layouts are placeholders.
+// CCharClassGobblerEyeOpenTrack (fn_7100c20848).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/reflection/UnkClassGetters.h"
 #include "game/CGobblerAIComponent.h"
 #include "game/UnkAnimationComponent.h"

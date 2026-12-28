@@ -1,6 +1,7 @@
 // Unit 259: sets the entry of a string-id keyed map (at +0x3183628 of a large engine object) to a counted
 // asset and its converted form (fn_71001b363c of the asset when none is given), adding the entry when the
-// id is not in the map yet. Names and layouts are placeholders.
+// id is not in the map yet.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/core/CAsset.h"

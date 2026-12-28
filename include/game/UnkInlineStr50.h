@@ -4,6 +4,7 @@
 // +0x30, its vtable g_unk_7101a479c8. CEmmyGrabSamusAttack's unit keeps several as statics
 // (src/game/CEmmyGrabSamusAttack/fn_71005113b0.cpp) and fills an array of four (fn_7100505000). Members by
 // their uses; the names and the layout are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntString.h"
 #include "game/CEmmyGrabSamusAttack.h"
 #include "types.h"

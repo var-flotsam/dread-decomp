@@ -2,7 +2,8 @@
 // shape of base/UnkNodeOwner.h (fn_71010f9550) with a word between the tail and the allocator (the list of
 // fn_7100b6fe14, src/game_s1/fn_7100219134.cpp): nodes linked at 0x30 whose strings are destroyed
 // (fn_710007ecd4), the sub-object's block freed, then the base part (vtable unk_7101a9e948) runs the list cleanup
-// again. Names and layouts are placeholders.
+// again.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkNodeOwner.h"
 
 extern void* g_unk_7101a9e928[];  // derived part's vtable

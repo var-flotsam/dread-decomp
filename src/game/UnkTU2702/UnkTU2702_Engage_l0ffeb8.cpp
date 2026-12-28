@@ -1,6 +1,7 @@
 // Unit 2702 (CAIComponent): engages a target. With no current target the team manager is asked; with one, the
 // new target takes its place unless engaged and not forced. Either way, when asked to check, the target must be
-// among the candidates the component lists. Names and layouts are placeholders.
+// among the candidates the component lists.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "game/CAttack.h"
 #include "game/CTeamManager/CTunableTeamManager.h"

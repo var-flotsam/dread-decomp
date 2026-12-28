@@ -1,5 +1,6 @@
 // CLiquidSimulationComponent's static initialiser: the unit header, a default pair of -1.0 values
 // and a flag in the unit's data, the class's registration and its id.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkStrIdRegistry.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "game/UnkTUInit.h"

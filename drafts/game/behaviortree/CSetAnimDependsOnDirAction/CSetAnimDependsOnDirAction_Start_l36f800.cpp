@@ -1,6 +1,7 @@
 // behaviortree::CSetAnimDependsOnDirAction unit. fn_710036f800: the action's start; while the owner's
 // CEnemyMovement is in state 4 or a CCharClassTurnTrack plays it waits, else it picks the animation
-// (fn_710036f938). Names and layouts are placeholders.
+// (fn_710036f938).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/CEnemyMovement.h"

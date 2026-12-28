@@ -2,7 +2,8 @@
 
 // The cutscene manager (tools/tu_map.py unit 2730; the singleton g_unk_7101d47330), as far as the sources that
 // include this know it: the names of the cutscenes not played yet and the blackboard section the played flags
-// live in. Names and layouts are placeholders.
+// live in.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkCloneRecords.h"
 #include "base/global/CStrId.h"
 #include "types.h"

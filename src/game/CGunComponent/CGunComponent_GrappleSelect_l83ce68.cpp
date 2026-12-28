@@ -1,6 +1,6 @@
 // CGunComponent unit (tools/tu_map.py unit 1304): decides, from the grapple selection mode of the grapple
 // beam's tunable, whether the gun's alternative weapon switches to the grapple beam or back from it.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkCloneRecords.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkClassGetters.h"

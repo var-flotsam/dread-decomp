@@ -1,7 +1,8 @@
 // CCharClassLiquidPoolComponent unit (unit 1394 of tools/tu_map.py): the copy constructor of a pair
 // of arrays (CBlackboard.h's UnkPropertyArrays) whose values are 16-byte plain records, fn_7100904b48.
 // The storage is reserved (fn_7100904c48, this unit's reserve), the values copied word by word,
-// then the keys copied, counting a use of each. Names and layouts are placeholders.
+// then the keys copied, counting a use of each.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "game/CBlackboard.h"
 #include "game/CCharClassLiquidPoolComponent.h"

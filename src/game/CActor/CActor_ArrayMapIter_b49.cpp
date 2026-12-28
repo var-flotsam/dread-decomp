@@ -1,7 +1,8 @@
 // CActor's unit (tools/tu_map.py unit 341): Begin and End (slots 0x160 and 0x168) of a reflected
 // map from string ids to arrays of 0x40-byte polymorphic elements. The iterator walks the map's
 // nodes (the first at +0x40 of the map, null past the end); its constructor and assignment
-// re-point its cached (key, value) through fn_710023c550, kept out of line. Names are placeholders.
+// re-point its cached (key, value) through fn_710023c550, kept out of line.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkCollectionIter.h"
 #include "base/UnkDestructors.h"
 #include "base/global/CRntVector.h"

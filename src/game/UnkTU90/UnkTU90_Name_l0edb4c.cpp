@@ -1,6 +1,6 @@
 // Unit 90 of tools/tu_map.py (no class hint): the version writer's start of a reflected value: an
 // enum value (kind 2) is written first; a pointer value then writes its type's name as a CName.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkCloneHelpers.h"
 #include "base/global/CName.h"
 #include "base/global/CStrId.h"

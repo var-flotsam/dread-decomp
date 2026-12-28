@@ -1,7 +1,7 @@
 // behaviortree::CIsTargetInsideAreaOfInterestCondition unit (tools/tu_map.py, the name from reflection): true
 // when the area that fn_7101102f3c finds for the owner's (+0x18) AI component (+0x240) contains (its virtual at
-// vtable +0x50) the x and y of the position of the owner's target actor (fn_7100d7c990). Names and layouts are
-// placeholders.
+// vtable +0x50) the x and y of the position of the owner's target actor (fn_7100d7c990).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/CVector.h"
 #include "game/UnkActor.h"
 #include "types.h"

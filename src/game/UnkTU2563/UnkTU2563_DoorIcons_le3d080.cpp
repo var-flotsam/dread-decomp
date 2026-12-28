@@ -1,6 +1,6 @@
 // Unit 2563 (CMinimapData?): fills in a door's record from its actor: the position, the one or two icons its
 // kind of door shows, and the rectangles they cover on the map.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "base/math/CVectorOps.h"
 #include "game/UnkTU2564.h"

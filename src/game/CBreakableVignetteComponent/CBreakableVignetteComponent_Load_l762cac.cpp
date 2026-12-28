@@ -1,7 +1,7 @@
 // CBreakableVignetteComponent's unit: restores vignette_disabled (+0x39) from the
 // blackboard's scenario section (a flag per entity id), passes its negation to the render manager
 // when it is set, and runs fn_7100762f64 when nothing was stored or `bPreventVisibilityOnly` (+0x3b) is set.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/CBlackboard.h"

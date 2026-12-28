@@ -2,6 +2,7 @@
 // (base/core/AssetTypePaths.h), the values of an AssetPathTable. This file holds the record's destructor
 // (fn_7100017ce8); the table dictionary's reserve (fn_7100017948) is a draft
 // (drafts/base/core/CAsset/fn_7100017948.cpp).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 
 #include "base/core/AssetTypePaths.h"
 #include "base/global/CFilePathStrId.h"

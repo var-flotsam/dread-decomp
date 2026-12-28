@@ -1,6 +1,6 @@
 // base::reflection unit: blends two transforms by `weight`: each is split into translation, rotation
-// (a quaternion) and scale, the parts are interpolated and put back together. Names and layouts are
-// placeholders.
+// (a quaternion) and scale, the parts are interpolated and put back together.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/CVector.h"
 #include "base/math/CVector4D.h"
 #include "base/math/CVectorOps.h"

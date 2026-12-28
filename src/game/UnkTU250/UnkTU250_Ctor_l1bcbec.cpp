@@ -1,5 +1,6 @@
 // Unit 250 (tools/tu_map.py): the constructor of an object whose +0x10 points back at itself, with a
-// sphere at +0x20 (fn_710021685c) and four growing arrays from +0xa8. Names and layouts are placeholders.
+// sphere at +0x20 (fn_710021685c) and four growing arrays from +0xa8.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "game/UnkTU308.h"
 #include "types.h"

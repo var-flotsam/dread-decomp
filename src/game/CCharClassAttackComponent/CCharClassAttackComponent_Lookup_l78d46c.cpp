@@ -1,5 +1,6 @@
 // CCharClassAttackComponent (unit 1185): looks a string id up in the component's table of keys and
-// returns the matching value, or the empty string id when there is none. Names and layouts are placeholders.
+// returns the matching value, or the empty string id when there is none.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "types.h"
 

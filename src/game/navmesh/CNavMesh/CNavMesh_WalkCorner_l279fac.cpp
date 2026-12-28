@@ -1,5 +1,6 @@
 // navmesh::CNavMesh: walks round a corner of a cell, from side to side across the neighbouring cells,
-// until it meets a side parallel to the first one. Names and layouts are placeholders.
+// until it meets a side parallel to the first one.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/IsNear.h"
 #include "game/UnkNavMeshCell.h"
 #include "types.h"

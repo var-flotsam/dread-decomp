@@ -1,6 +1,6 @@
 // Unit 2523 (CEntity's unit): an entity's reset. It clears the entity's state, copies its character class's
 // values again, sends its character class components' reset functions and counts the resets.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntFile.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"

@@ -5,7 +5,8 @@
 // one base keep a sub-object at +0x20; classes with a second base at +0x20 keep it at +0x28. Each
 // comes as the complete destructor and the deleting one (the game's operator delete), and the
 // two-base ones also through the second base (the pointer is that base's). The vtables are
-// g_unk_<addr> + 0x10 (the second base's further on). Names and layouts are placeholders.
+// g_unk_<addr> + 0x10 (the second base's further on).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/core/CAsset.h"
 #include "base/global/CRntVector.h"
 #include "game/UnkTU116.h"

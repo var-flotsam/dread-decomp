@@ -1,5 +1,6 @@
 // Unit 99 (the sound system's): setters that queue a (voice id, value) command for a voice, one
 // command for a voice with the flag at +0x120 set and another for the rest.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/snd/UnkSoundSystemATK.h"
 #include "base/tunable/CTunable.h"
 

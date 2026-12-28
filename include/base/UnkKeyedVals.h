@@ -2,7 +2,8 @@
 
 // A keyed array as the reflected collection slots see it: values at +0, u64 keys at +8, the count at
 // +0x10. Its equality is compiled into several units (base::reflection's unit 83, CPlaythrough's,
-// CBlackboard's), each with its own copy. Names and layout are placeholders.
+// CBlackboard's), each with its own copy.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 
 template <class V>

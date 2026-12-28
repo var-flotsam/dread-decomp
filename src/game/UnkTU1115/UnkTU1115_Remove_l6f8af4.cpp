@@ -1,5 +1,6 @@
 // Unit 1115 (tools/tu_map.py, no class name): a registry object forgets a name it answers to and a
-// graph id it knows. Names and layouts are placeholders.
+// graph id it knows.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "types.h"

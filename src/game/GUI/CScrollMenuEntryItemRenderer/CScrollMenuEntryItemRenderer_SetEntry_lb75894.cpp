@@ -2,7 +2,7 @@
 // for entry `index` of a GUI::CMenuEntryDataSet. Without the entry every label is blanked; otherwise the
 // entry's flag (vf_0x48) is kept at +0x278 and, by the mode at +0x240, the first label gets the entry's name
 // or the name is split at '@' (fn_7100b6f1a8) over the labels in turn, the labels left over blanked.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "UnkClone.h"
 #include "base/BlockFreeList.h"
 #include "base/UnkNodeOwner.h"

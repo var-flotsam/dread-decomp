@@ -1,6 +1,7 @@
 // The rumble manager's unit (tools/tu_map.py unit 51, base::input::CRumbleManager::CTunableRumbleManager):
 // removes one effect from the manager, stopping it and dropping its rumble file if it plays, and returns it
-// to the effect pool. Names and layouts are placeholders.
+// to the effect pool.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkCloneHelpers.h"
 #include "base/core/CAsset.h"
 #include "base/global/CRntVector.h"

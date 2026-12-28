@@ -1,5 +1,5 @@
 // Unit 221: refreshes a box's bounding radius and, when enabled, its eight corners moved by its matrix.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 #include "base/math/Vector3.h"
 #include "game/UnkMat4f.h"

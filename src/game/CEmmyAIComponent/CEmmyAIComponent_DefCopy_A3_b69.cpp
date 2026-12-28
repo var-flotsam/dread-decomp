@@ -2,7 +2,8 @@
 // callback lists (the lists src/game/CEmmyOverrideDeathPositionDef/CEmmyOverrideDeathPositionDef_Dtor_A3_b69.cpp
 // destroys). Each list is built empty (base vtable 0x7101a20998, an owning array with flags 0xf), then given
 // the list vtable 0x7101a20950, the other's owner reference, its u32 and a copy of its callables
-// (fn_710023b29c). Names are placeholders.
+// (fn_710023b29c).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkCloneRecords.h"
 #include "base/ErasedValueVector.h"
 #include "base/CountedRef.h"

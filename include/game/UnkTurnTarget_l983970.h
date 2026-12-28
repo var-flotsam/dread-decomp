@@ -1,8 +1,8 @@
 #pragma once
 
 // The target of a turn as the unit 1454 sources see it (src/game/UnkTU1454): the turn limit at +0x0, the matrix
-// the turn is applied to at +0x78 and the transform its direction is read from at +0xb8. Names and layouts are
-// placeholders.
+// the turn is applied to at +0x78 and the transform its direction is read from at +0xb8.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 
 #include "base/math/Matrix44.h"
 #include "types.h"

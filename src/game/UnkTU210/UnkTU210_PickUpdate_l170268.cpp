@@ -1,6 +1,7 @@
 // A unit with no known name (tools/tu_map.py unit 210): picks a GPU particle emitter's update function
 // (+0x430) by which of its optional attribute buffers it has, one variant for each combination of the
-// attribute bits. Names and layouts are placeholders.
+// attribute bits.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 
 struct UnkEmitter_l170268;

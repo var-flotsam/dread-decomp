@@ -1,6 +1,7 @@
 // Unit 1703: the title screen's first phase. While the video 0x48 plays (and is not yet in state
 // 0xd), and the title is armed, any input press stops it, starts the screen fade and opens the main menu;
-// otherwise it sets up the labels. Names and layouts are placeholders.
+// otherwise it sets up the labels.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"
 #include "base/global/CRntVector.h"

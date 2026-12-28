@@ -1,5 +1,6 @@
 // A navigation-mesh cell (include/game/UnkNavMeshCell.h), translation unit 367 of
 // data/tu_map.csv. The edge lookups; a side's segment (fn_71002afea8) is a draft.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkNavMeshCell.h"
 #include "game/UnkNavMeshManager.h"
 #include "game/navmesh/CNavMesh.h"

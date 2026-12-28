@@ -1,7 +1,7 @@
 // GUI::CSpriteGrid unit: lays out the sprite's nine-slice grid. Each of the 3x3 cells shows a third of the
 // source rectangle; the corner columns and rows take the scaled size of a third of the texture, the middle
-// ones what is left of the object's size, and the sprite is centred on the object. Names and layouts are
-// placeholders.
+// ones what is left of the object's size, and the sprite is centred on the object.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/CVector.h"
 #include "game/UnkGuiAnchor.h"
 #include "game/UnkGuiDisplayObject.h"

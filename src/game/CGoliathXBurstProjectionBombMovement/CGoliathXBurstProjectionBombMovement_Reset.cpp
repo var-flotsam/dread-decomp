@@ -1,3 +1,4 @@
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CBombMovement.h"
 #include "types.h"
 #include "base/math/UnkZeroVector3.h"

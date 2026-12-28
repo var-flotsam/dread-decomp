@@ -1,6 +1,6 @@
 // CSamusMovementState::CParams: its copy constructor (fn_71009b2e58). Stores the vtable, then copies the
-// members field by field, +0x10 to +0x2c as one block; the word at +0x34 is padding. Names and
-// layouts are placeholders.
+// members field by field, +0x10 to +0x2c as one block; the word at +0x34 is padding.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CAbilityGhostAura.h"
 #include "types.h"
 

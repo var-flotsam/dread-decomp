@@ -1,5 +1,6 @@
 // CTunableTeamManager's unit (tools/tu_map.py unit 2738): removes the member `target` from the team's
-// member list, dropping its reference and freeing its node. Names and layouts are placeholders.
+// member list, dropping its reference and freeing its node.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "game/UnkTU2523.h"
 #include "game_s2/WeakHandle.h"

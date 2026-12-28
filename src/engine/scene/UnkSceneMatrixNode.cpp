@@ -1,7 +1,7 @@
 // From unit 208 of tools/tu_map.py (0x710016b51c-0x710016e03c, no class hint): a scene object (0x58
 // bytes) that keeps a matrix built from a value and an angle, and the 12-byte entries its owner's
-// scene allocates for it on first use. Names and layouts are placeholders.
-// Holds fn_710016c760 (the constructor).
+// scene allocates for it on first use. Holds fn_710016c760 (the constructor).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/math/Matrix44.h"

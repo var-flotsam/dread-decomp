@@ -4,6 +4,7 @@
 // and glyphs its tags name. The layout (fn_71011ed1e8) makes them and fn_71011ec314 deletes them. No reflection type, RTTI
 // or string names the three structures: their names and their members' are inferred from those functions and from the
 // alignment (fn_71011eec70) and the refresh (fn_71011ec768). Lengths and places are in the units of the stage.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/LinkedList.h"
 #include "base/WideString.h"
 #include "base/global/CRntVector.h"

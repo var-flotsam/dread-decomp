@@ -2,6 +2,7 @@
 // data (the comments are adapted from the original's): fn_71000d6310, fn_71000d73b8. Move-assignment of a pair of an id
 // and a record held either in place or by reference (state 2), from another such pair: the id is moved (released,
 // taken, the other's left empty) and the record assigned out of line (fn_71000a1ba4).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkAssignedRecord_a1ba4.h"
 #include "base/global/CStrId.h"
 #include "base/global/UnkTwoStepStrId.h"

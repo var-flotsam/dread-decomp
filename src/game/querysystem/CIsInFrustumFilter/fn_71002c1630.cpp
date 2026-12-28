@@ -2,6 +2,7 @@
 // matrix's third column by the scale at +0x14 and along the second column by the scale at +0x18 is
 // blocked: calls fn_7100219588 on the global at g_unk_7101d47300 with it and returns whether the
 // answer has bit 0 clear.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/Matrix44.h"
 #include "game/UnkRenderManager.h"
 #include "game/UnkTU315.h"

@@ -1,5 +1,6 @@
 // Unit 1454 (tools/tu_map.py): fn_7100982e34 sets up the object's two state machines, registering each state
-// once by id and binding its three callbacks to the object. Names and layouts are placeholders.
+// once by id and binding its three callbacks to the object.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 
 void fn_7100987fd0();

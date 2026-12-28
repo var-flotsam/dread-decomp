@@ -1,5 +1,6 @@
 // Releases and deletes the record held by a pointer slot (clearing the slot first): its owned
 // object at 0x30 is deleted through its virtual slot 0x10, then its string id at 8 is released.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 #include "base/global/UnkTwoStepStrId.h"
 #include "game_s2/UnkOwnedList.h"

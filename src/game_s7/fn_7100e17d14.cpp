@@ -1,5 +1,6 @@
 // Registers the loading-screen tips: an id, a category (general, EMMI zone, EMMI phase 2, boss)
 // and two lists of values (enum-like) per tip, each passed as a pointer and a count.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 
 #include <initializer_list>
 

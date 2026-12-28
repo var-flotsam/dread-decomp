@@ -1,5 +1,6 @@
 // UnkTU365 (navmesh::CNavMeshGenerator): creates a region's collider and gives it a polygon collection
-// shape holding every outline of the region that is large enough. Names and layouts are placeholders.
+// shape holding every outline of the region that is large enough.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "base/math/CVectorOps.h"

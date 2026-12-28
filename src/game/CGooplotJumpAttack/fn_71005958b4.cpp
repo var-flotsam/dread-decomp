@@ -1,7 +1,8 @@
 // CGooplotJumpAttack unit (tools/tu_map.py): the jump's leap. Lets the AI component know (fn_710059ae78),
 // hands the enemy movement a jump along the attack's direction, turns the owner to face it, moves the owner
 // 60 units along it unless the navigation mesh has a hit on the way (fn_7100ebfa7c), and queues the reverse
-// direction on the AI's list. Names and layouts are placeholders.
+// direction on the AI's list.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 
 #include "base/UnkLinkedList.h"

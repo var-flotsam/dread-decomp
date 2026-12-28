@@ -1,6 +1,7 @@
 // Copy constructor of an unidentified class: a byte buffer (copied into an array of the other's
 // capacity), a string id, a sub-object holding a refcounted handle, a word and an array of
 // 16-byte values, and 11 bytes of plain fields.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/UnkCloneHelpers.h"

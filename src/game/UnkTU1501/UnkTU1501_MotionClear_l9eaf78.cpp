@@ -1,5 +1,6 @@
 // CSamusMovement's unit (unit 1501): where an animation's motion takes the actor, and whether the way
-// there is clear (half way up, then half way across, then the end). Names and layouts are placeholders.
+// there is clear (half way up, then half way across, then the end).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/Matrix44.h"
 #include "game/CAnimationComponent.h"
 #include "game/CCharacterMovement.h"

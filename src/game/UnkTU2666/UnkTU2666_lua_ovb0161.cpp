@@ -1,6 +1,7 @@
 // Unit 2666 Lua bindings (fourth batch): each reads its arguments from the script stack (fn_71010c0270)
 // and forwards them to the game manager, an entity found by the hash or the string id of a name, the
-// music, sound, rumble or item managers, or builds a property bag. Names and layouts are placeholders.
+// music, sound, rumble or item managers, or builds a property bag.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <string.h>
 
 #include "../../../lib/lua/lauxlib.h"
@@ -141,7 +142,7 @@ s32 fn_7101093740(lua_State* L) {
         if (qid.id.data == &g_string_pool->empty)
             fn_7100ae9a10(&qid, ItemSource(item), base::global::CStrId::Empty());
         f32 amount = has ? 0.0f : 1.0f;
-        fn_7101142a28(inventory, qid, true, true, true, amount, 0.0f);
+        fn_7101142a28(inventory, qid, amount, true, true, true, 0.0f);
     }
     return 0;
 }

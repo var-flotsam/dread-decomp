@@ -1,6 +1,7 @@
 // CCharClassFanComponent's unit (tools/tu_map.py, unit 1336): the fan's push on the player. A player whose
 // character class has the ignore-gale track gets none; otherwise the strength falls off along the fan's
-// axis between its radii and points the way the axis does. Names and layouts are placeholders.
+// axis between its radii and points the way the axis does.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/CVector.h"
 #include "base/math/CVectorOps.h"
 #include "base/reflection/UnkClassGetters.h"

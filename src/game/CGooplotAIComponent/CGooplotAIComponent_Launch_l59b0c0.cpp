@@ -1,5 +1,6 @@
 // CGooplotAIComponent unit: launches the Gooplot along a direction, sends its movement an effect block and its
-// animation an action, and sets two flags on the owner's +0x228. Names and layouts are placeholders.
+// animation an action, and sets two flags on the owner's +0x228.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../game_s2/UnkSpitSend.h"
 #include "base/math/CVector.h"
 #include "base/math/Vector3.h"

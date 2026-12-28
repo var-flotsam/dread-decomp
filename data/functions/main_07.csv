@@ -1877,7 +1877,7 @@ address,size,name,name_source,subsystem,status
 0x71007654a0,8,fn_71007654a0,unknown,game?,O
 0x71007654a8,8,fn_71007654a8,unknown,game?,O
 0x71007654b0,1352,fn_71007654b0,unknown,game?,U
-0x71007659f8,3900,fn_71007659f8,unknown,game?,U
+0x71007659f8,3900,fn_71007659f8,unknown,game?,O
 0x7100766934,308,fn_7100766934,unknown,game?,O
 0x7100766a68,1080,fn_7100766a68,unknown,game?,U
 0x7100766ea0,28,CCameraBoundaryCtrl::refl_GetDynamicClass,reflection,game,O
@@ -2920,7 +2920,7 @@ address,size,name,name_source,subsystem,status
 0x7100797d44,92,fn_7100797d44,unknown,game?,O
 0x7100797da0,80,fn_7100797da0,unknown,game?,O
 0x7100797df0,108,fn_7100797df0,unknown,game?,O
-0x7100797e5c,2128,fn_7100797e5c,unknown,game?,U
+0x7100797e5c,2128,fn_7100797e5c,unknown,game?,m
 0x71007986ac,244,fn_71007986ac,unknown,game?,O
 0x71007987a0,40,fn_71007987a0,unknown,game?,O
 0x71007987c8,40,fn_71007987c8,unknown,game?,O

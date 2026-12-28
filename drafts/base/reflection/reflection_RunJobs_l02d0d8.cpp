@@ -1,6 +1,6 @@
 // Unit 36: a worker thread's main loop. Each round runs the queued jobs through a virtual handler,
 // records how far it got, signals the owner and sleeps out the rest of a 600 ms period.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 
 #include <nn/os.h>
 #include <nn/os/os_Event.h>

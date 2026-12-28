@@ -1,7 +1,8 @@
 // Unit 88 (tools/tu_map.py): the resource registry's destructor (its constructor and layout are in
 // src/base/UnkResRegistry.cpp): its members are destroyed last to first: the pooled list, the table of asset
 // paths (its base path, then its records, fn_7100017ce8), the dictionary of descriptions, the pooled type set and
-// the first set. Names and layouts are placeholders.
+// the first set.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/BlockFreeList.h"
 #include "base/UnkCloneHelpers.h"
 #include "base/UnkResDesc.h"

@@ -1,5 +1,6 @@
 // CCameraCtrl unit (tools/tu_map.py unit 2693): moves the camera's view towards the one it is headed for by `t`
-// (straight to it for a negative `t`), keeping its two directions unit length. Names and layouts are placeholders.
+// (straight to it for a negative `t`), keeping its two directions unit length.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 
 #include "base/math/CVector.h"

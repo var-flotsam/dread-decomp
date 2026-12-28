@@ -1,6 +1,7 @@
 // CFlockingSwarmControllerComponent unit: adds an entry to the swarm's group at an index; when the
 // group was empty (and the swarm is not in state 3), it flags every entry of the index's list and
-// drops the index from the swarm's list of empty groups. Names and layouts are placeholders.
+// drops the index from the swarm's list of empty groups.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "game/CFlockingSwarmControllerComponent.h"
 #include "game/UnkBroadphaseObject.h"

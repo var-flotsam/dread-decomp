@@ -1,5 +1,6 @@
 // Stops every active entry in the list at the given slot (growing the slot array on demand),
 // then frees the list's nodes.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/global/CRntVector.h"

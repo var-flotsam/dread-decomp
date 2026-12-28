@@ -3,7 +3,7 @@
 // accessor (+0x18) answers true through vf_0x38; otherwise, when the field's type (+0x10) is a
 // pointer type (base::reflection::CPointerType, fn_710009bedc), whether bit 1 of the flags of the
 // type's descriptor (+0xe8, its +0x20) is clear for a field that has an offset or an accessor.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "types.h"

@@ -1,5 +1,6 @@
 // Unit 2676 of tools/tu_map.py (the game's additions to Lua's auxiliary library, src/base/UnkLuaAux.cpp): a printf to
-// stdout that returns nothing. Names are placeholders.
+// stdout that returns nothing.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <stdarg.h>
 #include <stdio.h>
 

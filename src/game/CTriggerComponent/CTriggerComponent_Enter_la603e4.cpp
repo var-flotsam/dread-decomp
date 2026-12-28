@@ -1,6 +1,6 @@
 // CTriggerComponent's unit (tools/tu_map.py unit 1578): an actor enters the trigger; it is recorded and,
-// for the player, the game manager learns what the triggers it is in say. Names and layouts are
-// placeholders.
+// for the player, the game manager learns what the triggers it is in say.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkLinkedList.h"
 #include "base/global/CStrId.h"
 #include "game/CPlayerInfo.h"

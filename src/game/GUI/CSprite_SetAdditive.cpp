@@ -1,7 +1,7 @@
 // GUI::CSprite unit: setting the sprite's additive-blend flag (+0x1e7) and, when it changed and the
 // sprite has a render object (+0x190), the same flag on that object's blend layer, which then
-// re-derives its blend mode (fn_710019c284, src/game/UnkUnit224/fn_710019db08.cpp). Names and
-// layouts are placeholders.
+// re-derives its blend mode (fn_710019c284, src/game/UnkUnit224/fn_710019db08.cpp).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkTU223.h"
 #include "types.h"
 

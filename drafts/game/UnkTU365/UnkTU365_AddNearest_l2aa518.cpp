@@ -1,6 +1,6 @@
 // Unit 365 ("navmesh::CNavMeshGenerator"; no reliable name): adds an entry to a list with room for 128, kept
-// nearest first to a point, and says whether it fitted, was the last to fit or found the list full. Names and
-// layouts are placeholders.
+// nearest first to a point, and says whether it fitted, was the last to fit or found the list full.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 #include "base/math/CVector.h"
 #include "types.h"

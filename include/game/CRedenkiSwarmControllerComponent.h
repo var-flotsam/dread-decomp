@@ -2,7 +2,7 @@
 
 // CRedenkiSwarmControllerComponent: functions and globals of this translation unit that other files use (tools/tu_map.py unit 977,
 // 0x710064eda0-0x710065b9f4). One declaration per function: include this instead of declaring one.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "base/math/CVector.h"
 #include "types.h"

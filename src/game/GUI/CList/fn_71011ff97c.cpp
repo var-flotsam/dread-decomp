@@ -1,5 +1,6 @@
 // Applies a list selection change: sends "deselected" to the previously selected item and
 // "selected" to the new one, optionally plays the selection sound, and scrolls to the new item.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/GUI/CAmiiboComposition.h"
 #include "game/UnkGuiDisplayObject.h"
 #include "game/UnkGuiEvent.h"

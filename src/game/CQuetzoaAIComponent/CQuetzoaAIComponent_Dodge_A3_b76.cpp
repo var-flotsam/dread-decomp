@@ -2,7 +2,7 @@
 // the weak handle at +0x14b18 (unlinking +0x14b00 from its target first), clears the flag at +0x14ae8, stores what
 // fn_710064b0b4 makes of the actor's (+0x30) position at +0x14af4 and stores false as "bIsDodging" in the blackboard
 // section g_unk_71726b7cb8 (+0x1260), unless the blackboard is locked. Returns whether the message was ignored.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "base/math/CVector.h"
 #include "base/reflection/ReflectedAttributes.h"

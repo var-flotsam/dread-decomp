@@ -1,7 +1,8 @@
 // CMinimapData's unit: a reflected flat map's "set by key" copy slot (CCollectionType +0x140;
 // src/reflection_types/collection_types_00.cpp) with 8-byte keys and 0x80-byte records: four words, a string id
 // (CStrId's copy assignment), the 0x60-byte array part assigned out of line (fn_7100e4f444) and a word. The b72
-// shape (src/game/CNavMeshItemComponent/UnkReflFlatMapSet_A4_b72.cpp). Names and layouts are placeholders.
+// shape (src/game/CNavMeshItemComponent/UnkReflFlatMapSet_A4_b72.cpp).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "game/UnkTU2563.h"
 #include "types.h"

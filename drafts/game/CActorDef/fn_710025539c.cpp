@@ -1,7 +1,8 @@
 // CActorDef's unit (tools/tu_map.py unit 345): the file path of an actor definition. The name, lower
 // cased, plus the "actordef" category's extension is looked for under "actors/<folder>/<name>/charclasses/"
-// in each actor folder in turn; the first one the registry knows is the path. Names and layouts are placeholders.
+// in each actor folder in turn; the first one the registry knows is the path.
 // Needs CFilePathStrId(const CRntString&, bool) asm("fn_710001a270") in base/global/CFilePathStrId.h.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../../src/game_aca57c/UnkBufferString.h"
 #include "base/UnkRegistry.h"
 #include "base/UnkStrIdPathPair.h"

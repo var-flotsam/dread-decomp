@@ -1,6 +1,7 @@
 // CAudioComponent (tools/tu_map.py unit 1148): stops the sound a handle names: the slot playing it fades its sound
 // and its rumble out and leaves the slot array, and the live sound count drops. A slot that already fades out over
-// (about) this time is left. Names and layouts are placeholders.
+// (about) this time is left.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/snd/SoundHandle.h"

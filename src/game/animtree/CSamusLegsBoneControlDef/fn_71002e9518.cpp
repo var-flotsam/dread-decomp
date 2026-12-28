@@ -1,5 +1,6 @@
 // Copy assignment (returns this) of a record: the string id at 0x8 is assigned and the plain
 // fields at 0x10..0x33 are copied (an assignment to itself changes nothing).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "types.h"
 

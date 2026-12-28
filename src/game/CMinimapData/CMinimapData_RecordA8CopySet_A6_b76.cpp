@@ -2,7 +2,8 @@
 // src/reflection_types/collection_types_00.cpp) with 8-byte keys and 0xa8-byte records: the {word, byte} value
 // is copied with its set flag raised, the leading array assigned out of line (fn_710011dac0), a word copied and
 // the trailing arrays assigned out of line (fn_7100e4f444). The b72 shape
-// (src/game/CNavMeshItemComponent/UnkReflFlatMapSet_A4_b72.cpp). Names and layouts are placeholders.
+// (src/game/CNavMeshItemComponent/UnkReflFlatMapSet_A4_b72.cpp).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkTU108.h"
 #include "game/UnkTU2563.h"
 #include "types.h"

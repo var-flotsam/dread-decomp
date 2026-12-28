@@ -3,6 +3,7 @@
 // Clear of a hash map keyed by string ids whose nodes are also chained in a list: unless it is
 // already empty, releases each node's key and frees the node, then empties the buckets and the
 // list.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkDestructors.h"
 #include "base/global/CRntDictionary.h"
 #include "types.h"

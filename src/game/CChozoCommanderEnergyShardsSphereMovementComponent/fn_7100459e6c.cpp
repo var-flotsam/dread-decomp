@@ -2,6 +2,7 @@
 // and takes the "damage" entry's value of its class definition (the component is used when its
 // kind is 2, read without a null check as in the original). Then the counter at 0x600 is cleared and the
 // flag at 0x64 of the object at 0x1b8 set.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "game/CProjectileMovement.h"
 #include "game/UnkCollisionRecord.h"

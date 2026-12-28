@@ -1,6 +1,7 @@
 // Unit 2206 (CActionInstance): applies an action instance's motion between two points of its span:
 // the motion player gives the transform, its translation is scaled by the timeline's displacement and
-// compute-delta events, and the result goes to fn_7100714700. Names and layouts are placeholders.
+// compute-delta events, and the result goes to fn_7100714700.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/Matrix44.h"
 #include "base/math/Vector3.h"
 #include "base/reflection/UnkClassGetters.h"

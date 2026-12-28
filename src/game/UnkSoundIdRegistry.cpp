@@ -1,8 +1,8 @@
 // The unit of the video manager (UnkVideoManager, g_unk_7101d47320), which registers videos under ids and
 // plays them (fn_7100f00af4, fn_7100f00f4c, fn_7100f011c4 in src/game_hi/ have the same layouts as local
 // structs): a chained hash map of registrations by id at +0, lists of (id, playing instance) nodes at +0x50,
-// +0x80 and +0xb0, and the two items that show a video, whose colour it sets. Names and layouts are
-// placeholders inferred from the code.
+// +0x80 and +0xb0, and the two items that show a video, whose colour it sets.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <string.h>
 #include "base/UnkLinkedList.h"
 

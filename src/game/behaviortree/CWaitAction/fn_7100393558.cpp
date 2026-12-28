@@ -1,6 +1,7 @@
 // Constructor: runs the base constructor, sets the derived vtable and a default 1.0 scale, builds
 // three empty string ids (at 0x30, 0x38, 0x40) and clears the following state before calling the
 // object's own virtual slot 3 (a tail call).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkBehaviorTree.h"
 #include "game/UnkTU0.h"
 #include "game/behaviortree/CWaitAction.h"

@@ -1,7 +1,8 @@
 #pragma once
 
 // The ability object CAbilityGhostAura's functions take (src/game/CAbilityGhostAura/): only the part they read
-// and write. Names and layout are placeholders.
+// and write.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 
 struct UnkSelf_710030c0c0 {

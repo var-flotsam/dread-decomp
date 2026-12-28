@@ -2,6 +2,7 @@
 // capsule's centre lies inside a circle, within `tolerance`. The shapes are laid out in
 // src/engine/SystemStartup.cpp (a circle: centre x, y and radius; a capsule: centre x, y first);
 // they are read as floats here so that no other file's layout is repeated.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 
 struct UnkCircle2D;

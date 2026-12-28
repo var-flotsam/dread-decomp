@@ -1,7 +1,7 @@
 // A constructor in the CCharClassYamplotXAIComponent unit: the base constructor fn_7100416db8, the
 // vtable (0x7101a6ad30), the members at +0x510 and +0x600 (fn_71006ec1f8, fn_71006ec5dc), two
-// cleared fields, then the post-construction virtual call (slot 3). Names and layouts are
-// placeholders.
+// cleared fields, then the post-construction virtual call (slot 3).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CCharClassBehaviorTreeAIComponent.h"
 #include "types.h"
 

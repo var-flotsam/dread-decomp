@@ -1,5 +1,6 @@
 // Unit 108: whether two polygons have the same points in the same order within a small tolerance,
-// starting anywhere along the first one. Names and layouts are placeholders.
+// starting anywhere along the first one.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 
 struct UnkPathCopy_b0255;

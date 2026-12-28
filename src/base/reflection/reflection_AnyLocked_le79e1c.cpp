@@ -1,5 +1,5 @@
 // Unit 2565: whether a rectangle covers any used cell of the 650 x 300 grid (cells of 100 units) whose kind is 6.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 
 namespace {

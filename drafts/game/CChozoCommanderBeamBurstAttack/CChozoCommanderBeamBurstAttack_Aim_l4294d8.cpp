@@ -1,6 +1,7 @@
 // CChozoCommanderBeamBurstAttack unit: casts a segment 5000 long along the beam node's x axis, keeps the
 // first hit (or clears the kept one on a miss) and places the beam effect at the node, turned towards the hit
-// point or the segment's end. Names and layouts are placeholders.
+// point or the segment's end.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkDestructors.h"
 #include "base/math/CVector.h"
 #include "base/math/CVectorOps.h"

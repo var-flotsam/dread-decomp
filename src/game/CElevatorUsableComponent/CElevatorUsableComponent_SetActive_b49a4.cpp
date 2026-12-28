@@ -1,7 +1,7 @@
 // CElevatorUsableComponent unit (tools/tu_map.py), and its copy in CTrainUsableComponent: switching
 // on sets the flag at +0x4f8, runs the virtual at +0x3a0, hands the member at +0x540 to the world
-// (fn_7100e9b6ac on the game manager's +0x2228) and runs +0x268; switching off runs +0x270. Names
-// and layouts are placeholders.
+// (fn_7100e9b6ac on the game manager's +0x2228) and runs +0x268; switching off runs +0x270.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkGameManager.h"
 #include "types.h"
 

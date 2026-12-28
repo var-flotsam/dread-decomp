@@ -1,5 +1,6 @@
 // CFXComponent's unit: erases one entry from the component's parallel arrays (entries of 0x20 bytes, their
-// string ids, a count) by moving the last entry and id into its place. Names and layouts are placeholders.
+// string ids, a count) by moving the last entry and id into its place.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "game/CFXComponent.h"
 #include "types.h"

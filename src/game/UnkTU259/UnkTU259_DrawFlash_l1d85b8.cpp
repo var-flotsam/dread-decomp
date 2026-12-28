@@ -1,6 +1,6 @@
 // Unit 259: draws the screen effect: sizes its viewport from the screen and the target's scale, names the pass,
 // binds the target and draws the effect, through a second target copied to the full screen when the copy is on.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "base/math/Vector3.h"
 #include "base/tunable/CTunable.h"

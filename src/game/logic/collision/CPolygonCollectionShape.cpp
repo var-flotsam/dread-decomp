@@ -7,8 +7,8 @@
 // Holds the tree walks fn_7100d636d8 (segment), fn_7100d63870 (box), fn_7100d63c74 (type-8
 // shape), fn_7100d64088 (circle), fn_7100d64d3c, fn_7100d65200 and fn_7100d656a0 (circle, box and
 // type-8 shape moved along a direction) and fn_7100d65b70 (query box), and the edge loops
-// fn_7100d644d0, fn_7100d64f70, fn_7100d65410 and fn_7100d658e0. Names and layouts are
-// placeholders.
+// fn_7100d644d0, fn_7100d64f70, fn_7100d65410 and fn_7100d658e0.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "base/math/CVector.h"
 #include "base/math/UnkSegment2D.h"

@@ -3,6 +3,7 @@
 // derived enabled flag (+0x74) changed, sends the event Enabled or Disabled (kinds 0 and 1). fn_71011cf2a4
 // sets Focusable (+0x181): when the object is enabled under the root's object and the flag changed, adds the
 // object to the GUI root's focusable objects or takes it out.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkGuiDisplayObject.h"
 #include "game/UnkGuiEvent.h"
 #include "game/UnkGuiRoot.h"

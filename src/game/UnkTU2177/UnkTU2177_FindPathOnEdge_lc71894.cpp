@@ -1,5 +1,6 @@
 // Unit 2177: finds, after a given index, the first free target of a list whose world is a path (kind 4)
-// and whose position lies on an edge. Names and layouts are placeholders.
+// and whose position lies on an edge.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/math/CVector.h"

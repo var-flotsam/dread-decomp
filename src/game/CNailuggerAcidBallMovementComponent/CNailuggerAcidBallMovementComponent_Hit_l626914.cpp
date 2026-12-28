@@ -1,7 +1,7 @@
 // CNailuggerAcidBallMovementComponent's unit (tools/tu_map.py): the acid ball touches `other`. Its holder's
 // actor or a second touch is no hit; an armed player sends the ball back; anyone else takes the hit, which a
-// Nailong AI is told of, the owner's timeline gets "onimpact" and the base test runs. Names and layouts are
-// placeholders.
+// Nailong AI is told of, the owner's timeline gets "onimpact" and the base test runs.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/CProjectileMovement.h"

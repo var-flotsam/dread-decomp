@@ -1,7 +1,7 @@
 // Dropped-item manager (CLogicDroppedItemManager's unit, 2562, tools/tu_map.py; its reflected class is
 // CLogicDroppedItemManager::CTunableDroppableBillboard): the billboard tunable's constructor and
-// destructors, the per-entry copy, the manager's frame update and the pickup effects. Names and layouts
-// are placeholders.
+// destructors, the per-entry copy, the manager's frame update and the pickup effects.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntSmallDictionary.h"
 #include "base/global/CRntVector.h"
 #include "base/color/CColor4F.h"
@@ -317,7 +317,7 @@ void fn_7100e2ebf4(void* self_, void* item_, void* arg_, u32 flags) {
             f32 value = 0.0f;
             if (!(total <= 0.0f))
                 value = clamped;
-            fn_7101142a28(inventory, current_id, true, true, true, value, 0.0f);
+            fn_7101142a28(inventory, current_id, value, true, true, true, 0.0f);
         }
     }
     if (flags & 1) {
@@ -357,7 +357,7 @@ void fn_7100e2e9b0(void* self_, void* item_, void* arg_, u32 flags) {
             f32 value = 0.0f;
             if (!(total <= 0.0f))
                 value = clamped;
-            fn_7101142a28(inventory, current_id, true, true, true, value, 0.0f);
+            fn_7101142a28(inventory, current_id, value, true, true, true, 0.0f);
         }
     }
     if (flags & 1) {

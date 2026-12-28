@@ -1,6 +1,6 @@
 // Unit 2206 (CActionInstance): moves an action instance to a time: applies its segment's blend, fires the
 // definition's entries the instance's mask allows and runs both event walks up to the new frame.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 
 #include "game/UnkActionPlayback.h"

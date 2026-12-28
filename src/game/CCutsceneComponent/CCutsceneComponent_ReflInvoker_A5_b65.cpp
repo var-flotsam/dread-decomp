@@ -1,7 +1,8 @@
 // CCutsceneComponent's unit: a reflected function's invoker (set up in src/reflection/function_inits_01.cpp)
 // that passes its argument to fn_7101068f7c on the object at +0x200 of the target (when there is one)
 // and answers the empty status {0, 0, 2, 1}, as fn_71002609ac
-// (src/base/reflection/UnkUnit346/UnkUnit346_ReflSetFlag_b60.cpp). Names are placeholders.
+// (src/base/reflection/UnkUnit346/UnkUnit346_ReflSetFlag_b60.cpp).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/reflection/UnkReflValue.h"
 #include "types.h"
 

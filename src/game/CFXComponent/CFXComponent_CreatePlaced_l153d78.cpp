@@ -1,6 +1,6 @@
 // CFXComponent's unit (tools/tu_map.py unit 2712): creates the effect a description names at its place on the
 // owner, adds it to the component under the description's name, sizes it and starts it.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/color/CColor4F.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CStrId.h"

@@ -1,5 +1,6 @@
 // CAIComponent unit (unit 2702 of tools/tu_map.py): on a change of the flag at 0x14510, stores it with a value
-// (0x14514) and calls slot 0x2e8 (set) or 0x2f0 (cleared). Names and layouts are placeholders.
+// (0x14514) and calls slot 0x2e8 (set) or 0x2f0 (cleared).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 
 struct UnkAIModeState {

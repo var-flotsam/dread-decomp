@@ -1,5 +1,6 @@
 // The lookups of a blackboard's sections by id: whether there is one, the section itself, and the
 // section created when it is missing (the search is inlined into each).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkParallelFind.h"
 #include "game/CBlackboard.h"
 

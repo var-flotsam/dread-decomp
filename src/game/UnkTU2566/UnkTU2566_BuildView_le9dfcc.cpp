@@ -1,7 +1,7 @@
 // Unit 2566 (CMinimapManager::CTunableMinimapManager): builds a minimap view from two others: the
 // entry for one string id, the bounds of the first clamped to the second, a colour from the tunable,
 // and the centre moved to the middle of the two (bounds following) when it is off by more than a margin.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "base/math/CVector.h"
 #include "game/UnkTU2564.h"

@@ -4,6 +4,7 @@
 // same for a single point found with the step reversed and move it along the step by the time of
 // impact; the capsule tests try the capsule's two end circles and its straight body in turn. Names
 // and layouts are placeholders (the types are declared as src/game/UnkCollisionContacts.cpp does).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/UnkSegment2D.h"
 #include "game/UnkBox2D.h"
 #include "game/UnkVec3_b42.h"

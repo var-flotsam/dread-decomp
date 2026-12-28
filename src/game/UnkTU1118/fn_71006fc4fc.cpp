@@ -1,5 +1,6 @@
 // Unit 1118: constructor of a large AI object: runs the base constructor, sets both vtables and clears
-// every member. Names and layouts are placeholders.
+// every member.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/behaviortree/CFlyingFollowPathAction.h"
 #include "types.h"
 #include "base/global/CRntVector.h"

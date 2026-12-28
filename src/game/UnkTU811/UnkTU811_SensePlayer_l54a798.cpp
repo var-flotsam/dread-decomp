@@ -1,6 +1,6 @@
 // Unit 811 (CEmmyAIComponent hint): whether the EMMI senses the player this frame (moving, making noise or
 // busy) within `radius` of the owner; stamps the time it did, or clears the stamp when the player hid.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/reflection/UnkClassGetters.h"
 #include "game/CMeleeComponent.h"
 #include "game/UnkActor.h"

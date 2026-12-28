@@ -3,7 +3,7 @@
 // Samus's movement as CSamusMovement's unit (tools/tu_map.py unit 1501) and the ground state's parameters
 // (src/game/CSamusGroundMovementState/CParams/CParams_Default_ovb0138.cpp) see it. Only the members those
 // touch are spelled out; src/game/CSamusMovement.cpp has another view of the same object (UnkSamusMovement).
-// Names and layout are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 
 struct UnkAnimationComponent;

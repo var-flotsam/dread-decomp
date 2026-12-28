@@ -1,7 +1,8 @@
 #pragma once
 
 // CVulkranMagmaBallMovementComponent: the magma ball's movement, as far as its update, its hit test and the
-// Spittail ball (which derives from it) use it. Names and layouts are placeholders.
+// Spittail ball (which derives from it) use it.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CFilePathStrId.h"
 #include "game/UnkActor.h"
 #include "game/UnkXformNode.h"

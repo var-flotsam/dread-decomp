@@ -1,6 +1,7 @@
 // CUsableComponent's unit: reflected functions' invokers that pass their two arguments (as pointers) to a
 // virtual of the object at +8 (slots 0x278 and 0x280) and return the int it answers, the shape of
-// ../CPickableItemComponent/CPickableItemComponent_ReflInvokers_A6_b63.cpp. Names are placeholders.
+// ../CPickableItemComponent/CPickableItemComponent_ReflInvokers_A6_b63.cpp.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/reflection/ReflectedAttributes.h"
 #include "base/reflection/UnkReflValue.h"
 #include "types.h"

@@ -1,6 +1,6 @@
 // CDemolitionBlockLifeComponent (unit 1374): the constructor. After the life component's constructor it
 // sets the vtable, three id records, three cleared slots, two listeners, a link and three vectors.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/global/CFilePathStrId.h"

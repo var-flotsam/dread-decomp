@@ -2,7 +2,8 @@
 // src/game/CAbilityShinespark/CAbilityShinespark_Glow_ovb0045.cpp keeps the nearest by distance):
 // a candidate that passes the class filter at +0x78 replaces the best one (record at +0x8, flag at
 // +0x70) when there is none or it lies nearer to the point at +0x78 (x, y, z squared on both sides).
-// Result 1 when taken, else the guarded "skip" 0. Names and layouts are placeholders.
+// Result 1 when taken, else the guarded "skip" 0.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/CVector.h"
 #include "game/CAimComponent.h"
 #include "game/UnkTU437.h"

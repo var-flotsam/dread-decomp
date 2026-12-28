@@ -1,8 +1,8 @@
 // CWaterPlatformUsableComponent's unit (tools/tu_map.py): the component's constructor, on its base
 // (fn_7100a9e244): its vtable, two cleared runs (0x24 bytes at +0x53c, 0x18 at +0x564), an empty
 // string, three cleared words, the puzzle member built from the "watervalevepuzzle" id with 800 and 5
-// (fn_71002b2afc), an empty box (min at +FLT_MAX, max at -FLT_MAX) and a set flag. Names and layouts
-// are placeholders.
+// (fn_71002b2afc), an empty box (min at +FLT_MAX, max at -FLT_MAX) and a set flag.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"
 #include "game/CUsableComponent.h"

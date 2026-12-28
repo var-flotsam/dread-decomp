@@ -1,6 +1,7 @@
 // CCharClassTimelineComponent's unit (tools/tu_map.py): the constructor (fn_7100797234): the base
 // constructor fn_71011acd10, the vtable, a cleared word at +0x58, an empty id at +0x60 and the word
-// after it, then the enum default zero (a guarded static) at +0x70. Names and layouts are placeholders.
+// after it, then the enum default zero (a guarded static) at +0x70.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "game/CCharClassComponent.h"

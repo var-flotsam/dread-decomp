@@ -1,2 +1,0 @@
-address,size,file,difference,similarity,differing_instructions,from,note
-0x7100128510,764,drafts/game/malloc/malloc_ClipSegmentBox_l128510.cpp,operations,38.2,116,lanec5,opcodes 90% in order; 189 vs 191 instructions: the miss path's false is set before its tests (mov w0; wzr) and

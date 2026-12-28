@@ -1,4 +1,5 @@
 // Reset routine: state 1 releases the string id at +0x30 and notifies the target; states 1 and 2 clear the state.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "base/global/UnkTwoStepStrId.h"
 #include "game_s2/UnkTarget.h"

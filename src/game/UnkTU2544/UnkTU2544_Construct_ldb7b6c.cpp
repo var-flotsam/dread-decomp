@@ -1,19 +1,19 @@
 // CBossRushSurvivalConfiguration's unit (no reliable name): the boss-rush survival object's constructor.
 // It builds the state machine at +0x8, the 13 levels, the score rows and records, the three states (ids
-// 1 to 3, bound to the object), then enters state 1 unless the machine is busy. Names and layouts are placeholders.
+// 1 to 3, bound to the object), then enters state 1 unless the machine is busy.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "game/CAbilityGhostAura.h"
 #include "base/UnkCountedArray.h"
 #include "game/UnkTU2544.h"
+#include "game/UnkTU2545.h"
 #include "game/UnkSurvivalArray_b42a3.h"
 #include "types.h"
 
 struct UnkRush_b0195;
-struct UnkRushSub_b0195;
 struct UnkRushLevel_db8700;
 
 void fn_7100db8700(UnkRushLevel_db8700* self);
-void fn_7100dd1e34(UnkRushSub_b0195* sub);
 void fn_7100dd11a0();
 void fn_7100dd11a4();
 void fn_7100dd11a8();
@@ -297,7 +297,7 @@ void fn_7100db7b6c(UnkRushSurvival_ldb7b6c* self) {
     self->states[2].Init(3);
     self->timer = 0;
     self->flag_0xdf4 = false;
-    fn_7100dd1e34(reinterpret_cast<UnkRushSub_b0195*>(self->sub));
+    fn_7100dd1e34(reinterpret_cast<UnkBossResultScreen*>(self->sub));
     self->field_0x13e8 = 0;
     self->field_0x13ec = -1.0f;
 

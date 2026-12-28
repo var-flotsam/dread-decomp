@@ -1,6 +1,6 @@
 // Unit 329: a collector of media streams; for a stream list of kind 7, adds every stream whose class
 // (vf_0x18) derives from the stream class (fn_7100225620) to the collector's list at +0x68.
-// Names are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkDefaultAllocator.h"
 #include "base/global/CRntVector.h"
 #include "base/reflection/UnkClassGetters.h"

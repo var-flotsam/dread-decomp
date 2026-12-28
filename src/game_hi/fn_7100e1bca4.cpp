@@ -1,5 +1,6 @@
 // Constructs the billboard manager (src/game/UnkTU2560/UnkTU2560_BillboardMaps_ovb0218.cpp): three
 // dictionaries (and a zeroed counter after the first), each starting with 11 empty buckets.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntDictionary.h"
 #include "base/global/CStrId.h"
 #include "game/UnkTU2560.h"

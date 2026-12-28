@@ -1,7 +1,6 @@
 // From unit 1728 of tools/tu_map.py (0x7100b892d4-0x7100b8bb94, no class hint): an array of 12-byte
-// keys (two words and a value that defaults to 30) read from a file. Names and layouts are
-// placeholders.
-// Holds fn_7100b8948c.
+// keys (two words and a value that defaults to 30) read from a file. Holds fn_7100b8948c.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "base/global/CRntFile.h"
 #include "types.h"

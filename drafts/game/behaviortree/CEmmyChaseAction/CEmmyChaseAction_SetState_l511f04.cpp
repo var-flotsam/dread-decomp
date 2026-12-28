@@ -2,7 +2,7 @@
 // not forced it first checks that nothing blocks it (the animation's actions, the EMMY AI, the time spent in the
 // state). The switch stores the state in the blackboard, restarts the animation layer, sends the matching action
 // to the owner's animation and hands the movement its direction. It finishes with the timers and fn_7100513898.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "base/math/Matrix44.h"
 #include "base/math/Vector3.h"

@@ -1,6 +1,6 @@
 // CSamusFloorSlideMovementState (unit 1459): whether there is room for the slide's collision body (kind 8)
 // at `pos` (or the owner's position), its capsule shrunk slightly, against the collision tree.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkGameManager.h"
 #include "game/UnkMatrix44_7100078c9c.h"
 #include "game/UnkTU2510.h"

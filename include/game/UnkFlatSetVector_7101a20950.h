@@ -1,8 +1,8 @@
 #pragma once
 
 // The callback-set array of game/UnkCallbackSetVector.h (sets of vtable 0x7101a20950) with the vtable as a plain
-// field: the "set at index" functions zero a new element, then construct it (fn_7101113df0, fn_7101113f5c). Names
-// and layouts are placeholders.
+// field: the "set at index" functions zero a new element, then construct it (fn_7101113df0, fn_7101113f5c).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 
 #include <new>
 

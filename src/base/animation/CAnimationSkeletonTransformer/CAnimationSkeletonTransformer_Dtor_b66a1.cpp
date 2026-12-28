@@ -1,7 +1,7 @@
 // base::animation::CAnimationSkeletonTransformer's unit: the destructor and the deleting destructor
 // (the layout of CAnimationSkeletonTransformer_Ctor_b49.cpp): the vtable, then the member at 0x28
 // (destroyed out of line by fn_7100014e88) and the shared pointer, in reverse order of declaration.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <memory>
 
 #include "base/animation/CAnimationSkeletonTransformer.h"

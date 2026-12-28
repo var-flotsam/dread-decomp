@@ -1,8 +1,8 @@
 // CCentralUnitAIComponent's unit (tools/tu_map.py unit 614): the start (fn_7100403b30: the base update,
 // the owner's position kept four times from +0x146fc, and the owner turned to the angles g_unk_7101a337c8
 // unless its own are all within 0.001 of them) and the message handler (fn_7100406880: kind 2 goes to
-// fn_7101199818, kind 0 sends the owner's +0x220 object two mode-2 requests and runs fn_7100406ab0). Names
-// and layouts are placeholders.
+// fn_7101199818, kind 0 sends the owner's +0x220 object two mode-2 requests and runs fn_7100406ab0).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../game_s2/UnkSpitSend.h"
 #include "game/UnkBehaviorTree.h"
 #include "game/UnkTU0.h"

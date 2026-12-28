@@ -1,6 +1,7 @@
 // CCentralUnitCannonAIComponent's unit (tools/tu_map.py): the component's initialisation. After the base step it caches
 // its character class as a CCharClassCentralUnitCannonAIComponent, binds the callbacks of its six states to itself and
-// registers each state (once, by id) with its state machine. Names and layouts are placeholders.
+// registers each state (once, by id) with its state machine.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/reflection/CClass.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"

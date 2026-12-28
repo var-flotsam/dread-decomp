@@ -1,8 +1,8 @@
 // A reflected hash map's "set by key" slot (CCollectionType +0x148) for a map whose key is an object
 // pointer (hashed from its two words at +0x30) and whose value is a growable array of refcounted
 // pointers: the entry is found by key; when found, its array's objects are released (count dropped,
-// the object's slot 2 called at zero) and the given array is moved in. Names and layouts are
-// placeholders.
+// the object's slot 2 called at zero) and the given array is moved in.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 
 

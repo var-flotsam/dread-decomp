@@ -1,6 +1,6 @@
 // Unit 108: whether the x range of any edge of a polygon comes within a tolerance of a value.
 // A closed polygon has one edge per point (the last wraps to the first), an open one one fewer.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/UnkSegment2D.h"
 #include "game/UnkPolygon108.h"
 #include "game/UnkTU108.h"

@@ -1,8 +1,8 @@
 // CChozoWarriorXGlaiveSpinAttack's unit (tools/tu_map.py unit 715): an event handler. On a kind-1 event whose
 // source carries a fixed hash, with a target (fn_7100d7c990) and a character class, the owner either goes on
 // spinning (when it faces the side its target is on) or first turns: its navigation is handed a parameter block
-// (kind 5) pointing back along its facing, and the turn track is sent instead. Names and layouts are
-// placeholders.
+// (kind 5) pointing back along its facing, and the turn track is sent instead.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../game_s2/UnkSpitSend.h"
 #include "base/math/Matrix44.h"
 #include "game/UnkAIComponent.h"

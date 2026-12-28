@@ -1,7 +1,8 @@
 // CGooplotAIComponent's unit (tools/tu_map.py unit 851): the component's destructor (vtable 0x7101a4d0c8).
 // It empties the node owner at +0x14800 (base/UnkNodeOwner.h; nodes with the next link at +0x10 and nothing
 // to destroy), destroys it (vtables 0x7101a4d898 and 0x7101a4d8b8), then the members at +0x14768
-// (fn_710059688c) and +0x146e0 (fn_7100594370) and the base (fn_7100369380). Names are placeholders.
+// (fn_710059688c) and +0x146e0 (fn_7100594370) and the base (fn_7100369380).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkNodeOwner.h"
 #include "game/CBehaviorTreeAIComponent.h"
 #include "game/CGooplotAIComponent.h"

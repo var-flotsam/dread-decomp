@@ -1,6 +1,7 @@
 // CAbilityEnergyWave unit: the energy wave's destructor. Releases its three sets of lists (last first) and
 // its four string ids, then destroys the CAbility part (its six value holders, the member at +0x10) and runs
-// the game object's destructor (fn_7101043934). Names and layouts are placeholders.
+// the game object's destructor (fn_7101043934).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkReflCast.h"

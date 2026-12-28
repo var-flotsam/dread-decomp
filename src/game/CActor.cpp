@@ -1,5 +1,6 @@
 // A function of the CActor unit (unit 341, tools/tu_map.py): the counted weak reference to the actor
 // that a reflected property value holds.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkCloneHelpers.h"
 #include "base/UnkResolvedValue.h"
 #include "base/reflection/CPointerType.h"

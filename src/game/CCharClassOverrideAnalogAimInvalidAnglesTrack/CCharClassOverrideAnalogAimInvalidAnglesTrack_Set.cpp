@@ -2,7 +2,7 @@
 // angle setters. The float picked from the argument's holder (inline, or behind a pointer for 9 or more
 // entries or kind 1) is stored in degrees, followed by its value in radians (computed in double), at
 // +0x18 (fn_7100c43248) or +0x20 (fn_7100c43308) of the object at 8. Returns an empty result of kind 2.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 
 struct UnkValueSet_aia {

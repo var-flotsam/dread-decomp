@@ -3,7 +3,8 @@
 // include/base/UnkCloneHelpers.h): destroy the entry an index iterator names through its vtable,
 // then copy each later entry down one and destroy the copied-from one. b73's erase template
 // (src/base/reflection/UnkCollectionEraseAt_A1_b73.cpp). One copy per element class; the value is
-// 4 bytes except in 0x7101cab2c0's and 0x7101cab2e8's classes (8). Names and layouts are placeholders.
+// 4 bytes except in 0x7101cab2c0's and 0x7101cab2e8's classes (8).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "UnkClone.h"

@@ -1,6 +1,7 @@
 // CChozoWarriorXAIComponent unit: after the base step, removes a key from the player's ability list
 // (+0x5a8), clears id 0x2000 on the owner's controller, and puts every X parasite AI in the registry into
-// state 6 for 1.5 seconds, marking it (+0x146e9). Names and layouts are placeholders.
+// state 6 for 1.5 seconds, marking it (+0x146e9).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkDestructors.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"

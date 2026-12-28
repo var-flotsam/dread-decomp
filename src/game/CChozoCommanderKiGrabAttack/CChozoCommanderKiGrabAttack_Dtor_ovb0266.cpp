@@ -1,7 +1,7 @@
 // CChozoCommanderKiGrabAttack's destructor: the seven property entries at +0x150.. clear their
 // blocks, reset their vtable and destroy their reflected value (last first), then the property
-// list's vtable, the two listeners (+0x68, +0x48) and CAttack's destructor. Names and layouts are
-// placeholders.
+// list's vtable, the two listeners (+0x68, +0x48) and CAttack's destructor.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/reflection/UnkReflCast.h"
 #include "../../game_5821e4/CAttackDtor.h"
 #include "game/CChozoCommanderKiGrabAttack.h"

@@ -1,6 +1,7 @@
 // CCharClassLockOnMissileMovement's unit (tools/tu_map.py, unit 1616): handles a contact. It is tried
 // against the owner's "missile" collider (fn_7100abb448), then, unless that settled it, against the
-// "explosion" collider; when neither takes it the flag at +0x868 is cleared. Names and layouts are placeholders.
+// "explosion" collider; when neither takes it the flag at +0x868 is cleared.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "game/UnkCollisionRecord.h"
 #include "game_s2/WeakHandle.h"

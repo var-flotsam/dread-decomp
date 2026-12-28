@@ -1,6 +1,7 @@
 // CChozoRobotSoldierUppercutAttack's unit (UnkTU687): starts the attack, remembers where the owner stood
 // and, when the owner has a target and its AI component a navigation, hands the navigation a kind-5
-// parameter block that faces the side the target is on. Names and layouts are placeholders.
+// parameter block that faces the side the target is on.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkAIComponent.h"
 #include "game/UnkActor.h"
 #include "game/UnkAttack.h"

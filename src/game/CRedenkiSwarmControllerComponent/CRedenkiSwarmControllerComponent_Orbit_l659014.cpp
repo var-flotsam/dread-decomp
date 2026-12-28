@@ -1,6 +1,6 @@
 // CRedenkiSwarmControllerComponent's unit: moves a swarm member to its point on the area's circle around
 // the parent, turns its heading (0 to 255) towards the way it moved, and takes the controller's speed.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 
 #include "base/math/CVectorOps.h"

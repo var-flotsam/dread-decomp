@@ -2,7 +2,8 @@
 // base::global::CRntVector's Reserve written out, as fn_71000231f4 (src/base/UnkUnit27/
 // UnkCountedRefVector_Reserve_b53.cpp) with a string id in front of the reference. Two copies:
 // fn_71001d7b64 (unit 259) over the string pool and fn_71002682e8 (unit 351,
-// navmesh::CDynamicSmartLinkGroup) over the file-path pool. Names and layouts are placeholders.
+// navmesh::CDynamicSmartLinkGroup) over the file-path pool.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/core/CAsset.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"

@@ -1,8 +1,8 @@
 // Unit 1444 of tools/tu_map.py: starts the state. After the base start (fn_7100969130) it clears the
 // state's bookkeeping, runs fn_71009719e0 when the movement is an enemy movement with its flag set, and,
 // when an object is stored, tells the AI about it and sends the animation component the hash of the
-// current smart-link track's name; it then records whether the state is done. Names and layouts are
-// placeholders.
+// current smart-link track's name; it then records whether the state is done.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../game_s2/UnkSpitSend.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/CClass.h"

@@ -1,5 +1,6 @@
 // CBigFistChangeToCombatAction unit: the action's run. Stops three animation layers and, on a calm track, asks the
-// AI to play the turn towards where the target stands, then listens for its end. Names and layouts are placeholders.
+// AI to play the turn towards where the target stands, then listens for its end.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "base/math/Matrix44.h"
 #include "base/reflection/UnkClassGetters.h"

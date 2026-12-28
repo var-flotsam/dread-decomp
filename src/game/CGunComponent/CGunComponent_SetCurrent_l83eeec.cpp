@@ -1,12 +1,14 @@
 // CGunComponent unit (unit 1304): a weapon was made current. A grapple beam ends the pending grapple, the
 // weapon is equipped, the gun mode is brought up to date and, with `notify`, the weapon's id is sent to the
-// game manager's listeners. Names and layouts are placeholders.
+// game manager's listeners.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/CClass.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/CCharClassTweakPlayRateTrack.h"
+#include "game/CGunComponent.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTU2553.h"
 #include "types.h"
@@ -20,7 +22,6 @@ struct UnkGunEvent_l841f60 {
     u8 field_0xc;
 };
 struct UnkGunDispatcher_l841f60;
-void fn_7100841f60(UnkGunDispatcher_l841f60* self, UnkGunEvent_l841f60 event);
 
 // A weapon of one of the gun's slots.
 struct UnkGunWeapon_l83eeec {

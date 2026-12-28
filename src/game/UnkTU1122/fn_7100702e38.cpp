@@ -1,5 +1,6 @@
 // Unit 1122: a constructor on the unit 1124 object (fn_7100703814, which takes the id): two vtables and
-// cleared state with a state word of 6. Names and layouts are placeholders.
+// cleared state with a state word of 6.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkTU1124.h"
 #include "game/behaviortree/CGoToSideAction.h"
 #include "types.h"

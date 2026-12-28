@@ -1,6 +1,7 @@
 // CAbilityShinespark unit: the shinespark hits a surface. Sends the reversed direction, pushes the mover off
 // a wall it faces unless the surface is a 45-degree slope, records the surface angle in degrees, then asks
-// the ability's state machine (+0x6a0) for state 5. Names and layouts are placeholders.
+// the ability's state machine (+0x6a0) for state 5.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "base/math/Matrix44.h"
 #include "game/PropertyBag.h"

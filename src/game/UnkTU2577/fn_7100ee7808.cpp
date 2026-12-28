@@ -1,6 +1,7 @@
 // Unit 2577 (CSubAreaManager::CTunableSubAreaManager): the files a change of sub-area loads and unloads. The
 // previous sub-area's files the current one lacks go to `unload`, the current one's the previous lacked go to
-// `load`; with `all`, the two lists are the whole of each. Names and layouts are placeholders.
+// `load`; with `all`, the two lists are the whole of each.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/UnkResPathVec.h"

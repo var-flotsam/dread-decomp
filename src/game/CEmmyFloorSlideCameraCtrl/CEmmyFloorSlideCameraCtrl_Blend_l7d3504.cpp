@@ -1,8 +1,8 @@
 // CEmmyFloorSlideCameraCtrl's unit (tools/tu_map.py unit 1237): the blend update. After vtable slot 0x48
 // (with false), while the time (+0x1f4) has not passed the duration (+0x1f8), moves the position (+0x38)
 // from where it started (+0x1dc) along the "s" curve (fn_7100076020) and the direction (+0x44) from its
-// start (+0x1e8) linearly, keeps the direction normalised and runs the time on. Names and layouts are
-// placeholders.
+// start (+0x1e8) linearly, keeps the direction normalised and runs the time on.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/Vector3.h"
 #include "game/UnkTU53.h"
 #include "types.h"

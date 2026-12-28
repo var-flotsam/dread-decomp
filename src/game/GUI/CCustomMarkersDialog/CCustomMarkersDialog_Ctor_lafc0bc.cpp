@@ -1,7 +1,7 @@
 // GUI::CCustomMarkersDialog's unit (tools/tu_map.py unit 1660): the dialog's constructor. After the
 // display object's base, it clears the references and the list, starts with no selection, binds its
 // callback (fn_7100afe1ac) and points its three id and path pairs at their assets.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/UnkStrIdPathPair.h"

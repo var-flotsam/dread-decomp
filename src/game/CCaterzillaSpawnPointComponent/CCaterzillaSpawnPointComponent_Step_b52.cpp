@@ -2,7 +2,8 @@
 // segment layout of CCaterzillaSpawnPointComponent_b47.cpp; next at +0x420). Bit 0 of the flags counts
 // one up at +0x3c0; a pending count at +0x3c4 (and its mirror at +0x3cc) counts down together with the
 // next segment's, and when it runs out the head/tail marks (+0x3dd, +0x3de, +0x430) move along the
-// chain. Names and layouts are placeholders.
+// chain.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 
 struct UnkCaterzillaSegment_b52 {

@@ -1,4 +1,5 @@
 // The handle's out-of-line destructor and target forwarding.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkHandle.h"
 
 using base::UnkHandle;

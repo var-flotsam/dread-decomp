@@ -1,6 +1,7 @@
 // A function in an unnamed unit (tu_map unit 958, 0x7100639cf8-0x710063ce2c): finds the 0x30-byte entry
 // of the array at +8 (count at +0x10) whose object at +0x20 has the key at +0x10 (a missing object counts
-// as a null key). Names and layouts are placeholders.
+// as a null key).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 
 struct UnkUnit958Object {

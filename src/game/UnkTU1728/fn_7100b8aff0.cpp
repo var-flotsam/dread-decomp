@@ -1,5 +1,6 @@
 // Unit 1728 (timeline motion): seconds on an animation's clock turned into frames through its table of
-// time keys, found by binary search, rounded to hundredths. Names and layouts are placeholders.
+// time keys, found by binary search, rounded to hundredths.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <algorithm>
 #include <cmath>
 

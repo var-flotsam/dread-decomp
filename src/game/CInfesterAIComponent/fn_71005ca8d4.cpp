@@ -1,6 +1,7 @@
 // Destructor of an object that embeds two attacks: one with vtable 0x7101a515e8 at +0x14758
 // (listener at +0x30) and a CInfesterShootAttack at +0x146f8 (listener at +0x38). Each runs its
 // listener's destructor and CAttack's, in reverse order; then the base's (fn_7100369380).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../game_5821e4/CAttackDtor.h"
 #include "game/CBehaviorTreeAIComponent.h"
 

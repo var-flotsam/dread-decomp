@@ -3,6 +3,7 @@
 // array of pointer-sized slots (base::global::CRntVector's layout, Reserve out of line): when the array may grow (+0x14) and the
 // index is past the end, it reserves (rounded up to the step), then exactly enough, fills the new slots with nulls and
 // takes the new count; the slot is then assigned (out of line, fn_7100234f78).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/global/CRntVector.h"

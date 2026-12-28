@@ -1,7 +1,8 @@
 // CLifeComponent unit (tools/tu_map.py, the name from reflection): reflected functions that read one
 // value from the stream picked from the argument's holder (none when the argument has no type; inline,
 // or behind a pointer for 9 or more entries or kind 1) through fn_710007cf30 into a field of the
-// component at 8, and return the int 1 as a reflected value. Names and layouts are placeholders.
+// component at 8, and return the int 1 as a reflected value.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../game_s7/UnkPropS7.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "base/reflection/UnkReflValue.h"

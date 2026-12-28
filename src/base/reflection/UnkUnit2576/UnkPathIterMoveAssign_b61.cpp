@@ -2,6 +2,7 @@
 // of the (u64 index, string id) pair another iterator value holds or refers to, without a self check.
 // fn_7100edaebc (unit 2576, CShotManager::CTunableShotManager) on a file path id; fn_7100fb0d68
 // (unit 2612) on a string id.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 
 #include "base/global/CStrId.h"
 #include "types.h"

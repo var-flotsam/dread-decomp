@@ -3,6 +3,7 @@
 // for it in the table's second array (12 bytes per entry). Entries in state 1 are first reset: their
 // handle is replaced by a fresh one and the state becomes 2. When no entry is found the result is
 // the default value.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/CountedRef.h"
 #include "game/UnkNavMeshHit.h"
 #include "game_s2/WeakHandle.h"

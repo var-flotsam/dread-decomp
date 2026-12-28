@@ -1,6 +1,7 @@
 // behaviortree::CAgitateInNervousnessAction (tools/tu_map.py unit 995), fn_7100674bf0: sends the owner's (+0x18)
 // character class (+0x220), when there is one, a fixed hash with mode 1 (written out as src/game_s2/UnkSpitSend.h
-// sends mode 0) and returns 7. Names and layouts are placeholders.
+// sends mode 0) and returns 7.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../../game_s2/UnkSpitSend.h"
 #include "game/UnkActor.h"
 #include "types.h"

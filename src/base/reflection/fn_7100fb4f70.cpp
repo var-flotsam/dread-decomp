@@ -1,6 +1,7 @@
 // Destructors (complete and deleting) of an object holding a string id and an array of owned objects: restores
 // the vtable, deletes the owned objects through their vtables (slot 2) and frees the array,
 // releases the id (the deleting one then frees the object).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/global/CRntVector.h"

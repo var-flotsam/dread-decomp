@@ -1,6 +1,7 @@
 // CCooldownXBossAIComponent's unit (tools/tu_map.py unit 754): runs the base handler, then reorders the
 // component's attacks in the other object's list (+0x28): one goes to the front in state 2, and another to the
-// back or the front by the owner's distance. Names and layouts are placeholders.
+// back or the front by the owner's distance.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkSList.h"
 #include "game/UnkTU2702.h"
 #include "types.h"

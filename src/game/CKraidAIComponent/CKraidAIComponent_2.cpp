@@ -2,7 +2,8 @@
 // sets the flag at +0x49 and the direction at +0x4c to (-1, 0, 0), keeps whether the target's helper
 // (fn_71009e6434) or, while it was already set, the target's record says so in the flag at +0x14a14 (a
 // set flag makes the request's factor at +0xd0 one), and clears the request's amount when the actor's
-// character class allows the ghost-dash grab track. Names and layouts are placeholders.
+// character class allows the ghost-dash grab track.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/reflection/UnkClassGetters.h"
 #include "game/UnkActor.h"
 #include "game/UnkAnimationComponent.h"

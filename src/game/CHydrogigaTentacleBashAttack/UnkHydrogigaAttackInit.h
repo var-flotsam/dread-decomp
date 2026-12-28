@@ -4,6 +4,7 @@
 // (fn_71005b2bf8), the argument cached at +0x60 when it is of the subclass's class-data type, then
 // names appended to the string-id array at +0x28, each moved in (the temporary is left holding the
 // empty id).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 
 #include "base/UnkCloneRecords.h"
 #include "base/reflection/UnkReflCast.h"

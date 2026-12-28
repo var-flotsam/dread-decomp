@@ -1,5 +1,6 @@
 // nn::atk unit: a sound archive ("FSAR") file header, copied out when its magic, byte-order mark and
-// version are valid. Names and layouts are placeholders.
+// version are valid.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkAtkItemRefs.h"
 #include "game/UnkAtkLoader.h"
 #include "game/UnkTU2772.h"

@@ -1,6 +1,6 @@
 // CLogicDroppedItemManager::CTunableDroppableBillboard unit (tools/tu_map.py): sums the byte flag at +0x7d over
-// the 128 slots of 0xf0 bytes, and flags (+0x9c) the active slots whose value at +0x54 exceeds a limit. Names
-// and layouts are placeholders.
+// the 128 slots of 0xf0 bytes, and flags (+0x9c) the active slots whose value at +0x54 exceeds a limit.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 
 struct UnkDroppedSlot_b47a3 {

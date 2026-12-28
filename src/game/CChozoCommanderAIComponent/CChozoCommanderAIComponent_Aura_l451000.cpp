@@ -1,6 +1,7 @@
 // CChozoCommanderAIComponent (unit 665): updates the commander's aura: switches it on or off by the animation's
 // tracks, blends its colour by the time left and the flash, and gives the colour to the parts, the model's slots
-// and the material. Names and layouts are placeholders.
+// and the material.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 
 #include "base/color/CColor4F.h"

@@ -1,6 +1,7 @@
 // Destructor of a pair of identical containers (at +0 and +0x40, destroyed in reverse order).
 // Each releases a reference-counted object, then destroys its 16-byte elements through their
 // per-element operation tables and frees the storage through its allocator.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 
 extern void* unk_7101a20950[];  // the derived container's vtable (reached through the GOT)

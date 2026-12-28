@@ -1,5 +1,6 @@
 // GUI::IDisplayObjectTrack unit: samples a float track at a time, finding the key by binary search and
-// interpolating towards the next key (wrapping when looping). Names and layouts are placeholders.
+// interpolating towards the next key (wrapping when looping).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/GUI/IDisplayObjectTrack.h"
 #include "types.h"
 

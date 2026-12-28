@@ -1,5 +1,6 @@
 // CSamusMovement's unit (unit 1501): eases the run speed (+0x1d8) towards the track's speed limit while the
-// movement is grounded and its timer (+0x7c) is at zero. Names and layouts are placeholders.
+// movement is grounded and its timer (+0x7c) is at zero.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CAbilitySpeedBooster.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTU2553.h"

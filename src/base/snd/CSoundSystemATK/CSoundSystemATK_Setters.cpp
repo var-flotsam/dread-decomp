@@ -1,6 +1,7 @@
 // base::snd::CSoundSystemATK (unit 99): setters that cache a flag in the sound system and queue a
 // command for the sound thread through fn_71000faac4 (fn_71000fbc38, fn_71000fbbe0, fn_71000fbc7c),
-// and the queue of the second buffer set (fn_71000fbaf8). Names and offsets are placeholders.
+// and the queue of the second buffer set (fn_71000fbaf8).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <string.h>
 
 #include <nn/os.h>

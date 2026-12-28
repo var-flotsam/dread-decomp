@@ -1,7 +1,8 @@
 // CChozoCommanderAttack's unit (tools/tu_map.py unit 644): fn_710042679c, whether the attack may start: the
 // base check (fn_7100360b84) must pass and the Chozo commander AI's value at +0x15d10 must not be under its
 // character class's +0x15b4; then the player's power bomb gun decides, as
-// src/game/CChozoWarriorAttack/CChozoWarriorAttack_Check_ovb0125.cpp. Names and layouts are placeholders.
+// src/game/CChozoWarriorAttack/CChozoWarriorAttack_Check_ovb0125.cpp.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "base/reflection/UnkReflStatics.h"

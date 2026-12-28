@@ -65,7 +65,7 @@ static_assert(sizeof(StringPoolNode) == 0x58, "StringPoolNode layout");
 
 // The pool's entries by key: a chained hash set (base/global/ChainedHashSet.h) followed by the block pool
 // its nodes come from. Built with as many buckets as nodes (StringPool_Capacity, FilePathPool_Capacity).
-// The name is inferred.
+// The name is inferred; the two functions' names are guesses.
 using StringPoolSet = PooledChainedHashSet<StringPoolNode>;
 
 // The pool. The names of the type and its members are inferred.
@@ -91,7 +91,9 @@ static_assert(sizeof(StringPool) == 0xe8, "StringPool layout");
 // Sets the set up: gives its node pool room for `nodes` nodes (freeing the memory it had) and makes
 // the pool the set's node allocator, then makes the bucket array `buckets` long (growing it, the new
 // buckets empty, or just cutting the count).
+// The name is a guess.
 void StringPoolSet_Reserve(base::global::StringPoolSet* set, u32 buckets, u32 nodes);
 // Tears the set down: frees every node, empties the buckets, releases the node pool's memory and
 // frees the bucket array.
+// The name is a guess.
 void StringPoolSet_Destroy(base::global::StringPoolSet* set);

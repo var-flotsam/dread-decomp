@@ -1,6 +1,7 @@
 // Unit 2645: plays a sound from a description through a sound player, one sound per path: the handle
 // the player holds for the path is returned, else a new sound is started, kept in the player's map (grown
-// through its allocator) and given the player's +0x8 value. Names and layouts are placeholders.
+// through its allocator) and given the player's +0x8 value.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <cstring>
 
 #include "base/global/CFilePathStrId.h"

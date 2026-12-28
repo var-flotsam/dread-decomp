@@ -1,6 +1,7 @@
 // Static initialiser of the unit of SGeoData, CMinimapData::SEntityData, CMinimapData::SDoorData
 // and others: the header ids, then the unit's own statics and registrations (helpers in
-// UnkStaticInitS7.h). Layouts are placeholders.
+// UnkStaticInitS7.h).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "UnkStaticInitS7.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflTypeDtors.h"

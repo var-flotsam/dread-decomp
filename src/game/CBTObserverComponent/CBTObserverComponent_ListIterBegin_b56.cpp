@@ -1,8 +1,8 @@
 // Begin and end of the lists whose iterators src/game/CBTObserverComponent/
 // CBTObserverComponent_ListIterSync_b55.cpp syncs (fn_7100ca8b88): a temporary iterator from the list
 // head (or null) is synced out of line, assigned to the output, the output synced, and the
-// temporary's variant reset (state 1 holds a {string id, array} object). Names and layouts are
-// placeholders.
+// temporary's variant reset (state 1 holds a {string id, array} object).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkDestructors.h"
 #include "base/global/CRntVector.h"
 #include "types.h"

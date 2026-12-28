@@ -1,6 +1,7 @@
 // CHecathonAIComponent's unit (tools/tu_map.py unit 865): the component's destructor (vtable 0x7101a4f7f0):
 // two refcounted pointers at +0x147e0 and +0x147d8, two callback lists (base::UnkCallbackListShort) at
-// +0x14720 and +0x146d8, then the base's destructor fn_7100369380. Names are placeholders.
+// +0x14720 and +0x146d8, then the base's destructor fn_7100369380.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkCloneHelpers.h"
 #include "base/UnkDestructors.h"
 #include "game/CBehaviorTreeAIComponent.h"

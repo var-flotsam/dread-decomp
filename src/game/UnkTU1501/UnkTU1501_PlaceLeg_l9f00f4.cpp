@@ -1,6 +1,7 @@
 // UnkTU1501 (CSamusMovement's unit): places a leg's bones on the floor: works out the angles that move the foot by
 // the leg control's offset and turn it to the floor's slope, and adds them, by the control's weight, to the hip's, the
-// knee's and the foot's matrices. Names and layouts are placeholders.
+// knee's and the foot's matrices.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkMatrix44Words.h"
 #include "base/UnkNoArg.h"
 #include "base/math/CVector.h"

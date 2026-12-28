@@ -1,8 +1,9 @@
 // base::animation::CBlendSpaceResource (name from reflection,
 // src/reflection/base_animation_CBlendSpaceResource.cpp): the copy assignment its descriptor points
 // at, and that of an iterator value over the same members (0x18 bytes: a word, a file-path id and a
-// counted resource reference). Member names are placeholders. The member types have external
+// counted resource reference). The member types have external
 // linkage: in an anonymous namespace the path id's loads come out in the other order.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkCollectionIter.h"
 #include "base/core/CAsset.h"
 #include "base/global/CFilePathStrId.h"

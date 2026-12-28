@@ -3,6 +3,7 @@
 // divided by a range from the config at +0x50 gives a fraction clamped to [0, 1], which picks a
 // value between the config's two limits. The block's x, y and z (at +0x60) are multiplied by it,
 // and the result is stored twice in a row (+0x60..+0x74).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 
 #include "game/UnkActor.h"

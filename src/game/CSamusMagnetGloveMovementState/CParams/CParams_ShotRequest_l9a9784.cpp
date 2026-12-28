@@ -1,5 +1,6 @@
 // CSamusMagnetGloveMovementState::CParams unit: fills the animation request of a shot, taken in place or (with
-// the morph ball) from the player's movement, and tells which through a flag. Names and layouts are placeholders.
+// the morph ball) from the player's movement, and tells which through a flag.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkCountedArray.h"
 #include "base/global/CStrId.h"
 #include "base/global/timeline/TLayers.h"

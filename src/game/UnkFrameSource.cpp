@@ -1,9 +1,9 @@
 // From unit 250 of tools/tu_map.py (0x71001bcbec-0x71001bd6ec, initialiser fn_71001bd660, no class
 // hint): the per-frame source that src/game/UnkFrameMetrics.cpp reads (the object at +0x18 of its
-// owner): a frame count, a 16-bit count and per-frame vectors with bounds checks. Names and
-// layouts are placeholders.
+// owner): a frame count, a 16-bit count and per-frame vectors with bounds checks.
 // Holds fn_71001bcdf0 (takes a resource and reads its per-frame data), fn_71001bd628 and
 // fn_71001bd5a8.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/core/CAsset.h"

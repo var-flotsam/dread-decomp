@@ -1,5 +1,6 @@
 // Unit 424 (CPlaythrough's neighbours): the move assignment of an iterator value over owned records
-// keyed by string ids. Names and layouts are placeholders.
+// keyed by string ids.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkCollectionIter.h"
 #include "base/global/CStrId.h"
 #include "types.h"

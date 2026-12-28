@@ -1,7 +1,7 @@
 // Unit 1449 (tools/tu_map.py): picks the motion that best covers the grab's offset: for a vertical one (up or
 // down) or a level one (forward or back) plays each motion of the matching list and keeps the one whose reach
-// is closest to it; hands out its id, the scale to apply and whether it goes back. Names and layouts are
-// placeholders.
+// is closest to it; hands out its id, the scale to apply and whether it goes back.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "base/math/CVector.h"
 #include "base/math/CVectorOps.h"

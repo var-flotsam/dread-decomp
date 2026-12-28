@@ -2,7 +2,8 @@
 // (fn_7100a58760). The class vtable, then a string id (+0x80), a registration in a deferred set (+0x68,
 // {set, obj, fn}; removed through fn_71004567dc), a string id (+0x60), a callback list (+0x20, the list
 // vtable g_unk_7101a20950 over g_unk_7101a20998) and a string id (+0x18), then the logic-action base
-// destructor (fn_7100a55ab8). Names are placeholders.
+// destructor (fn_7100a55ab8).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkCloneHelpers.h"
 #include "base/UnkDestructors.h"
 #include "game/CChozoCommanderAIComponent.h"

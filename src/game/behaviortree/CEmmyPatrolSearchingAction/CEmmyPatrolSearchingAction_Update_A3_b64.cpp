@@ -1,7 +1,8 @@
 // behaviortree::CEmmyPatrolSearchingAction's unit (tools/tu_map.py): when the owner's (+0x18) AI
 // component (+0x240) is a CEmmyAIComponent whose search time (+0x14c10) is positive, adds `dt` to the
 // elapsed time (+0x160) and, once it reaches that time, enters the state g_unk_71726ded60; then runs
-// the base update (fn_7100515904). Names are placeholders.
+// the base update (fn_7100515904).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/UnkTU811.h"

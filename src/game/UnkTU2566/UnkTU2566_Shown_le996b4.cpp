@@ -1,5 +1,6 @@
 // Unit 2566 (CMinimapManager::CTunableMinimapManager): collects the map's markers that the
-// blackboard section of the current map says are shown. Names and layouts are placeholders.
+// blackboard section of the current map says are shown.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkReflStatics.h"

@@ -1,6 +1,6 @@
 // Unit 2596: the rewards screen's reveal step: updates its seven panels, shows the panels whose time
 // has come, and once the timer passes five seconds with a pending entry, either finishes or fades.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CBossAIComponent.h"
 #include "game/GUI/CLabel.h"
 #include "game/UnkGameManager.h"

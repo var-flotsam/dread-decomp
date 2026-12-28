@@ -1,7 +1,8 @@
 // CVulkranMagmaBallMovementComponent: fn_71006df684 runs the base step (fn_7100ac3108) and keeps the
 // object at +0x10 cast to its CCharClassVulkranMagmaBallMovementComponent class at +0x5d0, like
 // fn_71006051ec (CKraidBouncingCreaturesMovementComponent_2.cpp); when the cast holds it moves an id
-// built from the class's string at +0x68 into +0x300. Names and layouts are placeholders.
+// built from the class's string at +0x68 into +0x300.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"

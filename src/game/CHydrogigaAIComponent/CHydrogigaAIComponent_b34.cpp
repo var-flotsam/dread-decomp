@@ -1,3 +1,4 @@
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 
 extern u32 g_unk_7101a50bb8;  // the number of slots the counter cycles through

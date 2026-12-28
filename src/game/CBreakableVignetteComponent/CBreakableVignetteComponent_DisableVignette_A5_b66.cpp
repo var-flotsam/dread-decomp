@@ -1,7 +1,7 @@
 // CBreakableVignetteComponent's unit: unless +0x39 is set, sets it, passes its negation to the
 // render manager until that no longer answers 2 (as fn_7100763318), runs fn_7100762f64, then passes
 // the word at +0x18 to the list at +0x60 (fn_710076371c).
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CBreakableVignetteComponent.h"
 #include "game/UnkRenderManager.h"
 #include "game/UnkTU315.h"

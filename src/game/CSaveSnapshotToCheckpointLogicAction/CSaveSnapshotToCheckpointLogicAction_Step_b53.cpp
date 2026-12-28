@@ -2,8 +2,8 @@
 // step. After the base step (fn_7100a55ac8) it reads the texts of its two string ids (+0x10, +0x18; each
 // read bumps the entry's use count at +0x44), resolves its lazily resolved actor reference (source
 // +0x28, state +0x50, handle +0x58) and hands the game manager the two texts, the actor's name (its +0x30
-// id; empty without an actor) as a string and the flag at +0x60 (fn_7100dfc344). Names and layouts are
-// placeholders.
+// id; empty without an actor) as a string and the flag at +0x60 (fn_7100dfc344).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/CountedRef.h"
 #include "base/global/CRntString.h"
 #include "game/CTriggerLogicAction.h"

@@ -1,6 +1,7 @@
 // CCooldownXBossLaserBiteAttack's unit (tools/tu_map.py): fills in a request when the owner (+0x8) has an
 // animation component (+0x220): flags +0x49 and +0xc8, a direction at +0x4c picked by the component's
-// id-4 test (fn_7101178e6c) from two constants, and 1.0 at +0x50. Names and layouts are placeholders.
+// id-4 test (fn_7101178e6c) from two constants, and 1.0 at +0x50.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 
 #include "game/CAnimationComponent.h"
 #include "game/UnkCooldownAttack_ovb0037.h"

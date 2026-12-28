@@ -1,5 +1,6 @@
 // Unit 1115 (tools/tu_map.py): a destructor without a base call (vtable 0x7101a6b7f8): an array of
-// string ids at +0x40, a plain array at +0x18 and a string id at +0x10. Names are placeholders.
+// string ids at +0x40, a plain array at +0x18 and a string id at +0x10.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkDestructors.h"
 #include "base/global/CRntVector.h"
 #include "game/UnkTU1115.h"

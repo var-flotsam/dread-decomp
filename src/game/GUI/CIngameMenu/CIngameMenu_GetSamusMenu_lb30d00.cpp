@@ -1,5 +1,5 @@
 // GUI::CIngameMenu: the Samus menu composition, set up on first use, as a CSamusMenuComposition.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/GUI/CIngameMenu.h"

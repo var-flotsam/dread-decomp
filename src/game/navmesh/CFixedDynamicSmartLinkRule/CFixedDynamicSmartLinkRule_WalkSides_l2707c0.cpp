@@ -1,6 +1,6 @@
 // CFixedDynamicSmartLinkRule's unit: follows the sides of the navigation mesh from a side of a cell, adding up their
 // lengths and recording the sides passed, until the walk is long enough or a side breaks the rule of its kind.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkIdKindKey.h"
 #include "base/global/CRntVector.h"
 #include "base/math/CVector.h"
@@ -19,7 +19,6 @@ using base::math::CVector2D;
 
 struct UnkNavMesh_l27d180;
 struct UnkNavWidthsCd40;
-bool fn_710027d180(UnkNavMesh_l27d180* self, const u16* cell, const u8* side, bool forward, u32 flags);
 bool fn_71002b106c(UnkNavMesh* mesh, u16 cell_id, u8 side, u32 cell_flags, u32 neighbour_flags, u32* reason);
 
 // An edge with the length and direction of its side.

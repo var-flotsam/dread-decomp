@@ -1,5 +1,5 @@
 // Unit 1160: advances a per-frame animation track player by a time step and samples the current frame.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 
 struct UnkTrackVec3 {

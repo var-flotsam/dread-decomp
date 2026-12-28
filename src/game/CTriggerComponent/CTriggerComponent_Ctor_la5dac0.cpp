@@ -1,7 +1,8 @@
 // CTriggerComponent unit (tools/tu_map.py, unit 1578): the component's constructor: the component base,
 // the vtable, the name (empty), two string ids, a string, the record count, an array, two reflected
 // members, then the state reset (both ids set to the global empty id, the flags cleared, the string
-// emptied). Names and layouts are placeholders.
+// emptied).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/global/CRntString.h"

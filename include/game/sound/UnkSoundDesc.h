@@ -6,7 +6,8 @@
 // sound definition. The constructor is inlined into each player with the defaults below. The original
 // destroys it in two forms: out of line through fn_710034e0b8 (UnkSoundDesc,
 // src/game/CAimComponent/UnkSoundDesc.cpp, in unit 437), or inline (UnkInlineSoundDesc); both release
-// the path, then the name. Not reflected. Names and layout are placeholders.
+// the path, then the name. Not reflected.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CStrId.h"
 #include "types.h"
@@ -46,7 +47,7 @@ struct UnkInlineSoundDesc {
     bool field_0x6e;
 
     // The default path is a copy of the empty one. Given a tag, it is copied in the form the tag picks
-    // (CFilePathStrId's tagged copy; fn_7100552af0 passes game/sound/SoundPathCopyTag.h's).
+    // (CFilePathStrId's tagged copy; fn_7100552af0 and fn_7100843a50 pass game/sound/SoundPathCopyTag.h's).
     template <class... PathCopyTag>
     explicit UnkInlineSoundDesc(PathCopyTag... tag)
         : kind{0, 0}, field_0x8{0, 0}, field_0x10(0), name(base::global::CStrId::Empty()),

@@ -1,5 +1,6 @@
 // CActionSet's unit (unit 1729 of tools/tu_map.py, the name from reflection): the lookup in its hash
-// map of actions keyed by two hashes. Names and layouts are placeholders.
+// map of actions keyed by two hashes.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CActionSet.h"
 #include "types.h"
 

@@ -1,5 +1,5 @@
 // CAccessPointComponent's unit: picks one of two members of the object at +0x698 by the flag at +0x590.
-// Names are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 
 struct UnkAccessPointTarget_b65a6 {

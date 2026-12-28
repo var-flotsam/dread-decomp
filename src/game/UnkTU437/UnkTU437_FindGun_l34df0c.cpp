@@ -1,5 +1,6 @@
 // Unit 437 (CAimComponent's neighbourhood): finds the CGun with the given id in a gun component's grouped
-// lists. Names and layouts are placeholders.
+// lists.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/reflection/UnkClassGetters.h"
 #include "game/UnkGunGroups.h"
 #include "game/UnkTU437.h"

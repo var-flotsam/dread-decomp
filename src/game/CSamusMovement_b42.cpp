@@ -2,7 +2,8 @@
 // player's movement to the entity the game manager tracks at +0x29a0 (its +0x10), while the
 // movement's controller (+0x2d08, slot 0x108) allows it: x is the difference of the two entities'
 // +0x37c, y the difference of their shapes' lower bounds (each shape's collider at +0x158 gives a 3D
-// box through slot 0x28); otherwise zero. Names and layouts are placeholders.
+// box through slot 0x28); otherwise zero.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/CVector.h"
 #include "game/CCharacterMovement.h"
 #include "game/UnkGameManager.h"

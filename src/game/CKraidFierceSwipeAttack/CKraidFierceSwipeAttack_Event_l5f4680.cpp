@@ -1,6 +1,6 @@
 // CKraidFierceSwipeAttack's unit: an event handler. On a kind-1 event whose source carries the expected
 // hash, sends the owner's (+0x8) sub-object at +0x220 one of two randomly chosen ids.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <stdlib.h>
 #include "base/global/timeline/TLayers.h"
 #include "base/reflection/UnkReflStatics.h"

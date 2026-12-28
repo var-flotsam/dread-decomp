@@ -3,7 +3,8 @@
 // through the GUI composition (the game manager's +0x2258, its +0x10), with accept and back texts and
 // the button's two callbacks (fn_7100afacd0, fn_7100afacd4), like fn_7100a86d00
 // (src/game/CMapAcquisitionComponent/CMapAcquisitionComponent_Question_ovb0090.cpp); otherwise it
-// continues the game at once (fn_7100afa28c). Names and layouts are placeholders.
+// continues the game at once (fn_7100afa28c).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "game/GUI/CPopUpComposition.h"
 #include "game/UnkGameManager.h"

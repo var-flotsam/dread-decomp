@@ -1,6 +1,6 @@
 // CAbilityGhostAura unit: the position on the recorded trail at a time (turned into a distance by the ability's
 // speed), moving the trail's cursor forward; also reports a marked point passed on the way.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 #include <new>
 

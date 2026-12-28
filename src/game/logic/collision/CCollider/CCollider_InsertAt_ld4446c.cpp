@@ -1,6 +1,6 @@
 // CCollider's unit (2503): moves an array in at an index of an array of arrays, moving the later ones up one
-// place (growing the outer array first when it is full); appending is fn_7100d44688. Names and layouts are
-// placeholders.
+// place (growing the outer array first when it is full); appending is fn_7100d44688.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/global/CRntVector.h"

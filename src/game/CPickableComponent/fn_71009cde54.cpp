@@ -1,5 +1,6 @@
 // Runs a script chunk once per name: strips the spaces from the name, skips names already run (by
 // their hash), else loads the chunk and, when that fails, formats and reports the error message.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <stdarg.h>
 #include "base/global/CRntString.h"
 #include "game/UnkAllocator.h"

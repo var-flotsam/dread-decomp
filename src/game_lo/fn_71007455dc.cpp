@@ -1,5 +1,6 @@
 // A position: the stored offset (0x2c) on its own when the mode at 0xd8 is 1 or there is no
 // parent (0x10); otherwise the parent's position (fn_7100745e24) plus that offset.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkTU1161.h"
 #include "game/UnkVec3Result.h"
 #include "types.h"

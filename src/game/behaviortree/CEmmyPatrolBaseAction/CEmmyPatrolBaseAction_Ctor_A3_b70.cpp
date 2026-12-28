@@ -4,7 +4,8 @@
 // (fn_7100515270: growth 10, flags 4), two arrays at +0xa0 and +0xc8 (growth 20, flags 4), a
 // registration at +0xf8 (no set yet, this object and fn_7100516248 as its callback), the point, wait and
 // flag at +0x110..+0x11c cleared, the member at +0x120 (fn_71006fbadc), which then takes the point
-// wrapped in a temporary (vtable 0x7101a47d80) through fn_7100515388. Names and layouts are placeholders.
+// wrapped in a temporary (vtable 0x7101a47d80) through fn_7100515388.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "game/behaviortree/CEmmyPatrolBaseAction.h"
 #include "game/behaviortree/CEmmyStateAction.h"

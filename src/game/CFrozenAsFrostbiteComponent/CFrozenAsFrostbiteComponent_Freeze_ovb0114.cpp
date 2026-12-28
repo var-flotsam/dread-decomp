@@ -1,7 +1,8 @@
 // CFrozenAsFrostbiteComponent's unit (tools/tu_map.py): the frostbite freeze. Hits (fn_71007f5880) raise
 // a freeze count up to the definition's limit and tint the actor's slots; the update (fn_71007f46e8) runs
 // a delay and a time down and thaws; the definition's parts get one object each (fn_71007f4170,
-// fn_71007f4514), handed back to the lazily created manager on thawing. Names and layouts are placeholders.
+// fn_71007f4514), handed back to the lazily created manager on thawing.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/Matrix44.h"
 #include "base/global/CRntVector.h"
 #include "base/math/CVector4D.h"

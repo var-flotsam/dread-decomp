@@ -1,6 +1,7 @@
 // CEmmyAIComponent unit (UnkTU811): the E.M.M.I.'s update. It follows the zones and doors the target stands in,
 // closes the navigation mesh behind the target, runs the timers and the behaviour tree, reports the grab's camera
-// moments and sets the animation's play rate. Names and layouts are placeholders.
+// moments and sets the animation's play rate.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 
 #include "base/CountedRef.h"

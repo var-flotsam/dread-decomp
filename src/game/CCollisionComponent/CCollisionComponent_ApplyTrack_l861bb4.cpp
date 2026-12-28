@@ -1,6 +1,6 @@
 // CCollisionComponent's unit: applies a collider-state track to every record of the container: a record
 // gains or loses the masks of the id lists that name it, and changed objects get the flags cleared and set.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "game/CCollisionComponent.h"

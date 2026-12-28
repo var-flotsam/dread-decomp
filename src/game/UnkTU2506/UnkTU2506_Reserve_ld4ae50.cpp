@@ -1,6 +1,6 @@
 // Unit 2506: grows an array of handle groups (a count and up to 128 refcounted handles each) and its
 // parallel handle array to `capacity`, copying the handles over and releasing the old ones.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntSmallDictionary.h"
 #include "base/global/CRntVector.h"
 #include "game/UnkGroupArray_ovb0244.h"

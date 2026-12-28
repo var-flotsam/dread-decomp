@@ -1,6 +1,7 @@
 // Unit 2730 (the cutscene manager): stops the current scene and makes the one loaded from a path current, a listed
 // one or (when asked) one created here, starts it under an id and returns a counted reference to it. Empty when the
-// player is dead or nothing was found. Names and layouts are placeholders.
+// player is dead or nothing was found.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CRntVector.h"
 #include "game/UnkGameManager.h"

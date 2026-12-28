@@ -1,5 +1,6 @@
 // CMaterialFXComponent unit (tools/tu_map.py): calls fn_7100926494 for every index of the list at
-// +0x48, last to first. Names are placeholders.
+// +0x48, last to first.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CMaterialFXComponent.h"
 #include "types.h"
 

@@ -1,6 +1,6 @@
 // GUI::CGlobalMapComposition's unit (tools/tu_map.py unit 1680): the teleporter actor of a transport
 // (its name holds the two areas it links, as "MAG-CAV1"), or the empty id for a transport with none.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"
 #include "game/UnkMapNameId.h"

@@ -1,6 +1,7 @@
 #pragma once
 
-// UnkNode_71004c3590: one definition for the 2 sources that each wrote it out. Name and layout are placeholders.
+// UnkNode_71004c3590: one definition for the 2 sources that each wrote it out.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkPacked.h"
 #include "types.h"
 

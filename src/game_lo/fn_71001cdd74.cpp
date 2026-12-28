@@ -1,5 +1,6 @@
 // Applies a viewport (x, y, width, height, depth range): sets it on the device, stores the
 // rectangle with a default 0..1 depth range in the render state, and resets related state.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkTU177.h"
 #include "game/UnkTU259.h"
 #include "types.h"

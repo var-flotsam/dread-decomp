@@ -1,7 +1,7 @@
 // CNailongAIComponent unit (tools/tu_map.py unit 937): the AI's update. After the behaviour tree's step,
 // eases the "UpDownFactor" towards the owner's vertical heading, then, when the owner can attack, runs the
-// AI's attacks with a query built from the owner and the attack parameters. Names and layouts are
-// placeholders.
+// AI's attacks with a query built from the owner and the attack parameters.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 #include "base/math/Matrix44.h"
 #include "base/UnkVtableList.h"

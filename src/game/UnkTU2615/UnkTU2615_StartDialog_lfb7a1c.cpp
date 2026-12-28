@@ -1,6 +1,7 @@
 // Unit 2615 (the dialogs with ADAM, src/game/UnkAdamDialog.cpp): starts a dialog from a list of page ids. The
 // first page opens at once (its speaker is set and, for one of ADAM's, its text goes to the mission log) and the
-// others are queued. Names and layouts are placeholders.
+// others are queued.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/UnkDestructors.h"

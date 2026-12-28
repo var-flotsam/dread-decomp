@@ -1,6 +1,7 @@
 // CAbilityShinespark's unit: when the actor has its shot object (+0x208), either reattaches the object to
 // a collider and sends the actor's animation a ground request (flag set), or builds the request for the
-// other case; then sends it to the animation track or hands it to the object. Names and layouts are placeholders.
+// other case; then sends it to the animation track or hands it to the object.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../game_s2/UnkSpitSend.h"
 #include "base/global/CStrId.h"
 #include "game/ActionInsertRequest.h"

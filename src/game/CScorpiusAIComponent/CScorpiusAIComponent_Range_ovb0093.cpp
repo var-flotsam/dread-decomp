@@ -7,7 +7,8 @@
 // g_unk_7172704218 to 0 (fn_71002e465c) and clears +0x14cc8. fn_7100696d68 (unless the owner's state
 // at +0x1b8 is 2) sets that layer weight to 1, restarts the tree (fn_710117774c), runs fn_710069409c
 // with g_unk_7172704228 and hands a kind-5 parameter block carrying the owner's z axis to the owner's
-// +0x298 (fn_71006f4b0c). Names and layouts are placeholders.
+// +0x298 (fn_71006f4b0c).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/Matrix44.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkClassGetters.h"

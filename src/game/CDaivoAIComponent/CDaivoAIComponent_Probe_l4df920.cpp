@@ -1,5 +1,6 @@
 // CDaivoAIComponent (unit 766): probes the navigation mesh ahead of the owner, then along a
-// fallback direction when the first probe fails. Names and layouts are placeholders.
+// fallback direction when the first probe fails.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 #include "base/math/Matrix44.h"
 #include "game/CDaivoSpitAttack.h"

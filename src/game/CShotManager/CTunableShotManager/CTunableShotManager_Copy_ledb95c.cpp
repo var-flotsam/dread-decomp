@@ -1,5 +1,6 @@
 // CShotManager::CTunableShotManager unit: the copy constructor of an array of eight file-path ids. Each id is
-// built empty, then copied in place with an added reference. Names and layouts are placeholders.
+// built empty, then copied in place with an added reference.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/global/CFilePathStrId.h"

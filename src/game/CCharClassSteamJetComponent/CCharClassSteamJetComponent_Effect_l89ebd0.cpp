@@ -1,6 +1,6 @@
 // CCharClassSteamJetComponent unit (tools/tu_map.py, unit 1350): picks up the owner's effect object, (re)creates
 // the steam jet's main effect from the description's path for its strength band, then the two others.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "base/math/UnkZeroVector3.h"
 #include "game/CFXComponent.h"

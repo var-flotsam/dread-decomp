@@ -1,6 +1,7 @@
 // Unit 299: renders the shadows of a frame's lights. The lights that cast one are gathered from the frame's
 // items, the casters from the scene's objects, and each light's target is drawn with the renderer of its size
-// (0x80, 0x100 or 0x200). Names and layouts are placeholders.
+// (0x80, 0x100 or 0x200).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "base/math/CVector.h"
 #include "base/math/UnkZeroVector3.h"

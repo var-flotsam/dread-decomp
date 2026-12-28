@@ -1,6 +1,7 @@
 // CChozoCommanderZeroLaserAttack unit (tools/tu_map.py unit 659): the attack's update. After the base
 // update, steps the timer at +0x58 and runs the state at +0x90: aim (0), charge (1, stretched when the
-// player's power bomb is active) and fire (2). Names and layouts are placeholders.
+// player's power bomb is active) and fire (2).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"

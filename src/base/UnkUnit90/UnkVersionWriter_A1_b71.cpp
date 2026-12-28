@@ -1,7 +1,8 @@
 // Unit 90 of tools/tu_map.py (no class hint): starts a writer over a base::global::CRntFile: when the
 // version entry has a version (fn_71000e6ce0), the file gets its id (the 64-bit word at +0x30 of the
 // entry's descriptor, +0x8), major and minor first (the header fn_710000ccd8 reads back), then the
-// rest is written by fn_71000ed2b8. Names and layouts are placeholders.
+// rest is written by fn_71000ed2b8.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntFile.h"
 #include "game/UnkTU85.h"
 #include "types.h"

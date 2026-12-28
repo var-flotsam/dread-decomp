@@ -1,7 +1,8 @@
 // CCharClassLavaPumpComponent unit (tools/tu_map.py, the name from reflection): passes the level to
 // the floating prop found for the actor (+0x30, fn_71007e4924; cached at +0x88) through
 // fn_710117ad18, then plays the actor's timeline key g_unk_710164ae00 at a level of 1 or
-// more, or g_unk_710164adf8 at 0 or less (fn_7100d7c828). Names are placeholders.
+// more, or g_unk_710164adf8 at 0 or less (fn_7100d7c828).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CAnimationComponent.h"
 #include "game/CCharClassEventScenarioComponent.h"
 #include "game/UnkActor.h"

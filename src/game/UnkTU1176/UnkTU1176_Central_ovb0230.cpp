@@ -2,7 +2,8 @@
 // vtable 0x7101a20950 each; src/game/CCentralUnitComponent/CCentralUnitComponent_b40.cpp has its Reserve and copies)
 // with its element copy (fn_7100779d34), append (fn_710077a700), grow-and-default-construct (fn_710077ad70,
 // fn_710077ae90), and the small state machine the central unit runs on its current state (+0x40), and the
-// handle source at +0x540. Names and layouts are placeholders.
+// handle source at +0x540.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/UnkDestructors.h"

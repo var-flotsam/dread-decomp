@@ -1,5 +1,6 @@
 // tools/tu_map.py unit 134: binds the link at +0x168 to what a source's virtual returns, once, and
-// records a flag. Names and layouts are placeholders.
+// records a flag.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkTU32.h"
 #include "types.h"
 

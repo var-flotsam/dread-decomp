@@ -1,7 +1,7 @@
 // Unit 373 (tools/tu_map.py): a parser over [begin, end) with three cursor stacks of 512 entries each
 // (+0x20, +0x1024, +0x2028): the constructor, and the entry point that resets it and steps it
 // (fn_71002b49f0) until it stops, succeeding when the bottom cursor of the first stack reached the end.
-// Names are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 
 struct UnkCursor_b47 {

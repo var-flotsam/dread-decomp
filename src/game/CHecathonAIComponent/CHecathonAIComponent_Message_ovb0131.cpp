@@ -4,7 +4,8 @@
 // runs and the plankton FX gets the tunable's +0x28 (as fn_71005a9fd8); the "airexpel" effect's flag (its
 // +0x160, +0x78, +0x258) is remembered at +0x147d2 and the effect switched off. Without it: unless the track
 // plays or the flag at +0x147c8 is set, the state flag is set and fn_71005ab414 runs; the effect is switched
-// on again when remembered. Names and layouts are placeholders.
+// on again when remembered.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/ReflectedAttributes.h"

@@ -1,7 +1,7 @@
 // CDemolitionBlockComponent's unit (tools/tu_map.py 1211): restores the block from the blackboard. Reads the
 // stored "used" flag of the current scenario's section; a used block is activated again and its owner told an id
-// and disabled, an unused one has the objects of its two lists told an id and disabled or enabled. Names and
-// layouts are placeholders.
+// and disabled, an unused one has the objects of its two lists told an id and disabled or enabled.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/CountedRef.h"
 #include "base/UnkStrIdTable.h"
 #include "base/global/CStrId.h"

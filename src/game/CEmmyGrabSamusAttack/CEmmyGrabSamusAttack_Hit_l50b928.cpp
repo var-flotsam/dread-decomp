@@ -1,6 +1,7 @@
 // CEmmyGrabSamusAttack's unit: the grab's hit on the player. Builds a damage request from the E.M.M.I. to
 // the player; an impact-only track hands it over and staggers the AI, else it carries the grab animation id
-// and, unless the player dies of it, fades and registers "EmmyGrab". Names and layouts are placeholders.
+// and, unless the player dies of it, fades and registers "EmmyGrab".
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "base/math/CVector.h"
 #include "base/math/CVectorOps.h"

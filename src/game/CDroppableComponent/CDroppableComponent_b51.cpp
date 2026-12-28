@@ -1,7 +1,8 @@
 // CDroppableComponent unit (tools/tu_map.py unit 1216): binds the component's two callbacks to
 // the object behind the weak handle at +0xa0, after making sure the handle is set (fn_71007ba354);
 // fn_71007ba580 stops the playing sound (the handle at +0x78), releases the path at +0x88 and
-// drops the unit's live count. Names and layouts are placeholders.
+// drops the unit's live count.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkStrIdPathPair.h"
 #include "game/CComponent.h"
 #include "game/CDroppableComponent.h"

@@ -4,6 +4,7 @@
 // base::global::CRntVector holds (unit 2177 grows one, fn_7100c77bcc): fn_7100d36624 constructs one in place,
 // fn_7100d36688 moves one over and its vf_0x8 (fn_7100d3b4c8) destroys it. A placeholder layout: only the
 // members those functions touch are spelled out.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "types.h"
 

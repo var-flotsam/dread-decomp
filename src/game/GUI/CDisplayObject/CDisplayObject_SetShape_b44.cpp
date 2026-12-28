@@ -4,7 +4,8 @@
 // root looks the shape up by the id's key (fn_71011ba9dc) into +0x148 and the id's text is copied to
 // +0x150. Returns whether the object has a shape (true for the empty id) as a bool value. The id's
 // pooled data holds the text at +0x10 (its key at +0x30) and a count of reads at +0x44, as in
-// src/game/CGameManager.cpp. Names and layouts are placeholders.
+// src/game/CGameManager.cpp.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/ReflectedAttributes.h"

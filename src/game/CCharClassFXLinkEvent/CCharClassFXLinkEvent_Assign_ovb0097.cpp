@@ -1,6 +1,6 @@
 // CCharClassFXLinkEvent's unit (tools/tu_map.py unit 1790): the event's copy assignment (fn_7100bb2e24): every
-// member but the vtable, the three string ids (+0x10, +0x20, +0x40) assigned as ids. Names and layouts are
-// placeholders.
+// member but the vtable, the three string ids (+0x10, +0x20, +0x40) assigned as ids.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "types.h"
 

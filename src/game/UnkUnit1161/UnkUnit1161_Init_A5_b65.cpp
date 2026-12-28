@@ -1,5 +1,5 @@
 // Unit 1161 (tools/tu_map.py, no name hint): fills a small record (three pointers, an id, a scale of 1).
-// Names are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 
 struct UnkRecord_A5_b65 {

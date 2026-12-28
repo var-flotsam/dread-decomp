@@ -2,11 +2,13 @@
 // (g_unk_7101a19948, run by fn_710002c1b0) and their helpers. Each handler waits for the worker's
 // answer event without blocking, reads the answer and either moves the machine on or clears the
 // request (its two slot-event arrays at +0xb8/+0xc0, the slot index at +0xb4 and the words at +0x44)
-// and goes back. Names and layouts are placeholders.
+// and goes back.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <nn/os.h>
 
 #include "../../base/UnkUnit36/UnkUnit36_Nfp.h"
 #include "base/global/CRntVector.h"
+#include "game/UnkInputHolder.h"
 #include "game/UnkTU0.h"
 #include "game/UnkTU36.h"
 #include "game/UnkTU58.h"
@@ -17,9 +19,6 @@
 struct UnkPadInput_b0183 {
     u8 unk_0x0[0x40];
     u32 field_0x40;
-};
-struct UnkInputHolder {
-    UnkPadInput_b0183* input;
 };
 
 // Creates the object on first use: storage from the default allocator (flags 0x3f unless given),
@@ -208,7 +207,7 @@ void fn_710002ad90() {
         UnkInputHolder* holder = Singleton<UnkInputHolder, 0x48, fn_710006cd9c>(g_unk_7101d47340);
         u32 slot;
         if (holder->input) {
-            slot = holder->input->field_0x40;
+            slot = reinterpret_cast<UnkPadInput_b0183*>(holder->input)->field_0x40;
             *slot_word = slot;
         } else {
             slot = *slot_word;

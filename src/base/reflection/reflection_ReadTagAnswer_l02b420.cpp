@@ -1,6 +1,6 @@
 // Unit 36 of tools/tu_map.py (the NFP worker): the state handler that reads a tag's answer once the
 // worker's answer event fired, then stores the outcome and moves the machine to state 8.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <string.h>
 
 #include <nn/os.h>

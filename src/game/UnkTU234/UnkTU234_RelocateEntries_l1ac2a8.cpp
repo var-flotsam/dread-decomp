@@ -1,5 +1,6 @@
 // Unit 234 (msapi::res::CLightResource): moves the pointers in the resource block's linked list of
-// entries from one base address to another. Names and layouts are placeholders.
+// entries from one base address to another.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 
 struct UnkData_71001ac448;

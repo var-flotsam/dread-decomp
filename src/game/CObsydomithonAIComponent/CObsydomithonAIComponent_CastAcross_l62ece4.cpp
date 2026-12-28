@@ -1,6 +1,7 @@
 // CObsydomithonAIComponent unit (tools/tu_map.py, the name from reflection). fn_710062ece4: casts a segment
 // along the oriented box of the AI's collider through the collision tree, both ways, and adds the point and
-// normal of each hit to the list (up to eight); true when either cast hits. Names and layouts are placeholders.
+// normal of each hit to the list (up to eight); true when either cast hits.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkDestructors.h"
 #include "base/math/CVector.h"
 #include "base/math/Matrix44.h"

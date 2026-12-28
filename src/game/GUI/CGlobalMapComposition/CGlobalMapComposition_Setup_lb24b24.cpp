@@ -1,7 +1,8 @@
 // GUI::CGlobalMapComposition's unit (tools/tu_map.py unit 1680): sets the map up. Loads the transport prompt,
 // finds the areas' container and the ship's objects in it, and gathers a region for every map area: its
 // transports ("TELEPORT_*") and connections ("ItemOrb_*"), each with its glow, all hidden, and the two item
-// cubes. Names and layouts are placeholders.
+// cubes.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/UnkDestructors.h"

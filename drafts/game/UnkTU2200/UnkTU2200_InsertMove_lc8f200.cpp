@@ -1,6 +1,7 @@
 // Unit 2200 (CCutSceneDef neighbourhood): fn_7100c8f200 moves a 0xa0-byte entry in at an index of an
 // array of them, moving the later entries up one place; appending grows like PushBack, including its
-// hang. Names and layouts are placeholders.
+// hang.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/UnkDestructors.h"

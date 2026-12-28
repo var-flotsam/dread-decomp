@@ -3,7 +3,7 @@
 // The render instance of the plankton strip's model (fn_71001be428 of the model's +0x130,
 // game/UnkTU252.h): two shader parameters, each mirrored into a material block when there is one.
 // CHecathonPlanktonFXComponent writes its intensity (+0x14c) and its owner's position (+0x240).
-// Names and layout are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 
 #include "base/math/CVector4D.h"
 #include "types.h"

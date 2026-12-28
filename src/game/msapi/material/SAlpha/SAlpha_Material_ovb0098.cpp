@@ -3,6 +3,7 @@
 // its passes (vtable unk_7101a1e358) and their texture stages (vtable unk_7101a1e328), the render
 // state and uniforms it applies, reading a reflected object field by field, and the unit's static
 // initialiser. Names and layouts are placeholders (see src/game/msapi/material/SAlpha.cpp).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkNoArg.h"
 #include <new>
 

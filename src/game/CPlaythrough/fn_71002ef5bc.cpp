@@ -1,4 +1,5 @@
 // Constructor of a small record: an empty string id followed by a null/zero 8-byte field.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "game/UnkTUProperty.h"
 #include "types.h"

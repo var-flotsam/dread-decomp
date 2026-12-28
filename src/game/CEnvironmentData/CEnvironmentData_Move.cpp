@@ -6,6 +6,7 @@
 // moved, the settings blocks are copied, and the twelve transition vectors are copy-assigned.
 // Layouts inside the blocks follow the copy and the defaults; names past the reflected ones are
 // placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/UnkCloneHelpers.h"  // g_unk_7101cab1f8, STransition's vtable

@@ -6,6 +6,7 @@
 // Only fn_7100dd8f54 is defined here. fn_7100acb14c (the file's name), fn_7100b2bb00, fn_7100b486dc and
 // fn_7100dd1250 match as instances of the same switch in src/game/UnkStateMachineUpdate_b59.cpp and
 // src/game/UnkStateMachineUpdate_2_b59.cpp.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 
 struct UnkState_acb14c {

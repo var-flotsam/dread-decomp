@@ -1,6 +1,6 @@
 // Unit 1689 (GUI::CMapMenuController): opens a map page: closes the menu's pending entry when asked, centres
-// the map on its box, refreshes the menu, sets the zoom and logs the page's message. Names and layouts are
-// placeholders.
+// the map on its box, refreshes the menu, sets the zoom and logs the page's message.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkDestructors.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"

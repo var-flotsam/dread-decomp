@@ -1,5 +1,6 @@
 // sound::SGUISoundEventsSelector's unit: forgets the playing event whose sound is the given one, moving
-// the last entry into its place. Names and layouts are placeholders.
+// the last entry into its place.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/snd/SoundHandle.h"
 #include "base/snd/SoundSlot.h"
 #include "types.h"

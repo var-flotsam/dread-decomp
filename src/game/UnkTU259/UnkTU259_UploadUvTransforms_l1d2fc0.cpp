@@ -1,6 +1,6 @@
 // Unit 259: uploads the two texture-coordinate transforms (scale, rotation, offset) of a draw item's
 // material when they differ from the ones last uploaded; without an item, resets both to the identity.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/UnkScaleTolerance.h"
 #include "game/UnkTU180.h"
 #include "types.h"

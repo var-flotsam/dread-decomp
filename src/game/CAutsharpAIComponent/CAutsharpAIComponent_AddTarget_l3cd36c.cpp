@@ -1,6 +1,7 @@
 // Unit 572 (CAutsharpAIComponent): adds a target to the fixed list of 64 (u32 count at +0x8, 0x48-byte
 // records from +0xc), then sorts the list by the comparator kept after it (+0x120c). Result: 1 added,
-// 2 full, 3 added and now full. Names and layouts are placeholders.
+// 2 full, 3 added and now full.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/FixedVector.h"
 #include "game/CAimComponent.h"
 #include "types.h"

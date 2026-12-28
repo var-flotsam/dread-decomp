@@ -3,6 +3,7 @@
 // The grapple swing object of unit 1454 (tools/tu_map.py unit 1454) as its swing functions read it, and the
 // input they are given each step. Only the members those functions read are spelled out; the names and the
 // layout are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 
 // What the swing step is given: the requested value, the swing input and the rope's state.

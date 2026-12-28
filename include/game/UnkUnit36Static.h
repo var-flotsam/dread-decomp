@@ -3,6 +3,7 @@
 // The unit 36 worker object (tools/tu_map.py unit 36, the NFP worker), the static g_unk_7101d4fc30:
 // built in place by fn_710002cbec, its base part by fn_710002cff8, which starts the worker thread.
 // Names and layout are placeholders; the offsets are the ones fn_710002cff8 writes.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <nn/os.h>
 
 #include "types.h"

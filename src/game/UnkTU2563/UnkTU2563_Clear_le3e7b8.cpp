@@ -1,5 +1,6 @@
 // CMinimapData's unit (2563): empties the arrays and tables at the end of a CMinimapData (from +0x5fd8),
-// keeping their storage. Names and layouts are placeholders.
+// keeping their storage.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkFreedVectorPair.h"
 #include "base/global/CRntSmallDictionary.h"
 #include "base/global/CRntVector.h"

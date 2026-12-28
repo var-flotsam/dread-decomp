@@ -1,5 +1,6 @@
 // UnkTU2604: move-assignment of a string id followed by five values: destroys the old id, then moves the
-// other's over (the other is left with the empty id). Names and layouts are placeholders.
+// other's over (the other is left with the empty id).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/global/CStrId.h"

@@ -2,7 +2,8 @@
 // of two reflected singly linked lists (base::UnkSList), replacing the value at an index. The node there is
 // unlinked and freed; the value then goes before the node that followed it through that list's out-of-line
 // InsertBefore (fn_7100d83598, fn_7100d836b0, tools/gen_clones.py copies), or is pushed back inline when there
-// was none or the index is out of range. Names are placeholders.
+// was none or the index is out of range.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkSList.h"
 #include "types.h"
 

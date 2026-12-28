@@ -1,5 +1,6 @@
 // tools/tu_map.py unit 16 (0x7100011824-0x7100011a60): a linear blend of two floats by a factor,
-// all three passed by pointer; the first argument is unused. Names are placeholders.
+// all three passed by pointer; the first argument is unused.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 
 static inline f32 Lerp16(f32 a, f32 b, f32 t) {

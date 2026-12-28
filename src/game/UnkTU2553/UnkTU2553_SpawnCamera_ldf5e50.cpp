@@ -1,5 +1,6 @@
 // Unit 2553 (game manager): creates the camera entity `name` from the character class of the same name
-// unless it exists, and places it above the player. Names and layouts are placeholders.
+// unless it exists, and places it above the player.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/core/CAsset.h"
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"

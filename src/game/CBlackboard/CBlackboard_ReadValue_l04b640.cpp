@@ -1,6 +1,6 @@
 // CBlackboard's unit: reads one value of a reflected type from the reader into the blackboard's own target: a
-// pointer's object, a class's fields, a collection's elements or a plain value. Names and layouts are
-// placeholders.
+// pointer's object, a class's fields, a collection's elements or a plain value.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "base/reflection.h"
 #include "base/reflection/CPointerType.h"

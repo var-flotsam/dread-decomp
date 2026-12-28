@@ -1,6 +1,7 @@
 // Unit 1207 (CCubeMapComponent): creates a 0x130-byte scene object (constructor fn_710014194c), prepares
 // its node, hands it the resource (also to its node, which is then updated) and enters it in the pool's
-// chained hash map. Names and layouts are placeholders.
+// chained hash map.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/core/CAsset.h"
 #include "base/global/CRntDictionary.h"
 #include "types.h"

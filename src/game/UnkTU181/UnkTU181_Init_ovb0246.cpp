@@ -1,4 +1,5 @@
-// Unit 181 (no reliable name): the unit's static initialiser and the flush of changed uniform blocks. Names and layouts are placeholders.
+// Unit 181 (no reliable name): the unit's static initialiser and the flush of changed uniform blocks.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 #include "base/UnkAtExit.h"
 #include "base/UnkPairArrays.h"

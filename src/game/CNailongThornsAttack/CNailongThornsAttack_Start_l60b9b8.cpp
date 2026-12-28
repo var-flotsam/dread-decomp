@@ -2,7 +2,8 @@
 // AI when it is a CNailongAIComponent (+0x60), sends the owner's character class one of two tracks (and, when
 // a turn track plays, hands the owner's +0x298 a kind-5 parameter block), copies two values from the
 // description (+0x28), and hooks the callback fn_710060dd9c (link at +0x30, handle at +0x48) up to the
-// character class. Names and layouts are placeholders.
+// character class.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/CAbilityGhostAura.h"

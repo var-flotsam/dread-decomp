@@ -1,7 +1,7 @@
 // Unit 1161 (tools/tu_map.py, no name hint). fn_7100745b74: the deleting destructor beside fn_7100745b24
 // (src/game/UnkUnit1161/UnkUnit1161_b42.cpp): the vtable, then the member at +0xe8 (fn_7100745804
 // destroys it) and the array of pointers at +0xb8 (freed when it holds one), then the object is freed.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "game/UnkTU1160.h"
 #include "game/UnkTU1161.h"

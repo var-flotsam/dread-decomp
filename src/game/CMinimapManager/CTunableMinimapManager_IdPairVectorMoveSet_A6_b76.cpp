@@ -1,8 +1,8 @@
 // CTunableMinimapManager's unit: a reflected flat map's "set by key" move slot (CCollectionType +0x148;
 // src/reflection_types/collection_types_00.cpp) with 8-byte keys and engine arrays (base::global::CRntVector) of 0x10-byte
 // {string id, word} records as values, moved in by the array's move assignment. The ids are released in two
-// steps (as CStrId::Reset). As src/game/CMinimapData/CMinimapData_IdVectorMoveSet_A6_b76.cpp. Names and layouts
-// are placeholders.
+// steps (as CStrId::Reset). As src/game/CMinimapData/CMinimapData_IdVectorMoveSet_A6_b76.cpp.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "types.h"

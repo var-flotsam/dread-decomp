@@ -15,6 +15,7 @@
 // port it decodes the ARM form. Use it only where the pointer comes from the game (a field, a
 // table, a capture); a constant the source itself names, such as a template argument
 // `template <void (C::*M)()>`, is encoded by the compiler that calls it and stays `(obj->*M)()`.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 
 #include "types.h"
 

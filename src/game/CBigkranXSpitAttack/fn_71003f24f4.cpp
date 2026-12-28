@@ -3,6 +3,7 @@
 // (+0x28, at +0xf0); state 2 takes a position from the sub-object that fn_7100d7c990 finds in
 // the owner (+0x8) plus two values of the owner object; state 3 forwards a request (under two
 // fixed 64-bit ids) to the sub-object at +0x220 of the owner.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../game_s2/UnkSpitSend.h"
 #include "game/UnkActor.h"
 #include "game_s2/UnkSpitAttack.h"

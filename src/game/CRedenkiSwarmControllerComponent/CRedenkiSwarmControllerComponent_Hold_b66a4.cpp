@@ -1,7 +1,8 @@
 // CRedenkiSwarmControllerComponent's unit (tools/tu_map.py): an update step. Takes the position
 // fn_710064fef8 answers and the area the component's vf_0x1b8 (mode +0x390 set) or vf_0x1b0 gives;
 // while the area contains the position in 2D (its vf_0x50), the time in the area (+0x56c) grows by
-// `dt`, else it is cleared; then the base step fn_7100741aa8. Names and layouts are placeholders.
+// `dt`, else it is cleared; then the base step fn_7100741aa8.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/CVector.h"
 #include "game/CFlockingSwarmControllerComponent.h"
 #include "game/CRedenkiSwarmControllerComponent.h"

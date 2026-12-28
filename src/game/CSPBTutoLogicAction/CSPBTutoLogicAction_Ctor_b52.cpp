@@ -3,7 +3,8 @@
 // +0x60 (each built through its base: a vtable, an empty array with allocator flags 0xf, a cleared
 // word; then its own vtable and a cleared owner), an embedded CSPRTutoLogicAction-like object at +0xa0
 // (fn_7100a5340c, CSPRTutoLogicAction_Ctor_b52.cpp), a cleared flag, then a delegate at +0x198 bound to
-// the object and fn_7100a52ebc. Names and layouts are placeholders.
+// the object and fn_7100a52ebc.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/global/CRntVector.h"

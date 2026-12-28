@@ -1,6 +1,6 @@
 // UnkTU34 (unit 34 of tools/tu_map.py, keyed float curves): samples a curve with a mode per segment (step,
 // linear or Hermite), with f32 times and keys of a value, an incoming and an outgoing tangent.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkKeyedCurve.h"
 #include "types.h"
 

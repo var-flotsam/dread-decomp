@@ -2,6 +2,7 @@
 // (keyed in the first, as in fn_7100f00af4's list): restore the vtable, release each node's
 // reference and free the node through the list's allocator, then empty the list (the deleting
 // ones then free the object).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkVtableList.h"
 #include "base/global/CRntVector.h"
 #include "game/UnkTU2578.h"

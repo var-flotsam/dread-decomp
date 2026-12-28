@@ -1,5 +1,6 @@
 // Unit 259 (the graphics system's unit): runs one draw pass of the graphics system, either the full
-// per-object pass or the simple entry list. Names and layouts are placeholders.
+// per-object pass or the simple entry list.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkRenderTargetA1.h"
 #include "game/UnkTU259.h"
 #include "game/UnkTU58.h"

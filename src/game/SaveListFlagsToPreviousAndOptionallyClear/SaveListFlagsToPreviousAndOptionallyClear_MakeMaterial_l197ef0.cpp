@@ -1,6 +1,6 @@
 // Unit 218 (tools/tu_map.py): makes the material a definition asks for: loads the template its name starts with (or
-// "error"), binds the up to three textures it names, and copies its colours and settings. Names and layouts are
-// placeholders.
+// "error"), binds the up to three textures it names, and copies its colours and settings.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "../../game_aca57c/UnkBufferString.h"

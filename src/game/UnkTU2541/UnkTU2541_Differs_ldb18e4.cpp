@@ -1,5 +1,6 @@
 // Unit 2541: builds a temporary 0xd0-byte record from a source's data and reports whether its
-// three version fields differ from another record's. Names and layouts are placeholders.
+// three version fields differ from another record's.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 #include "base/UnkNoArg.h"
 

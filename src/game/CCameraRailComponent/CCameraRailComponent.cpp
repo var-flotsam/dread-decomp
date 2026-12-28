@@ -2,6 +2,7 @@
 // fn_7100acd5d0 in src/base/reflection/fn_7100adcf10.cpp, with the class registered first):
 // CCameraRailComponent, CLandmarkComponent, CLogicCameraComponent, CLogicPathComponent and
 // CSonarTargetComponent.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkStrIdRegistry.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "game/UnkTUInit.h"

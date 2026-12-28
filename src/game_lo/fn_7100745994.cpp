@@ -1,7 +1,8 @@
 // Starts a transition toward a target (fn_7100745994) unless it already runs toward one with the same
 // first word: stores the target (+0x20), the mode (+0x28) and the duration in seconds (frames / 30,
 // +0x2c), and the value (+0x30), or the current one (+0x18) when the value is negative. The unit has
-// no class name. Names and layouts are placeholders.
+// no class name.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 
 struct UnkTransitionTarget {

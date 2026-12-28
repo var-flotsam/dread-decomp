@@ -2,8 +2,8 @@
 // fn_7100a232d4 (as fn_7100a241c4 in CFreezeRoomComponent_b34.cpp does when it reaches 1), then, when
 // the environment manager's current id (fn_7100d8efc8) is the id at +0xc38 and the id at +0xc40 is
 // set, switches the manager to that one (fn_7100d8e32c). The manager g_unk_7101d47368 is created
-// lazily (0x4c8 bytes with flags 0x3f, constructed by fn_7100d8ced8). Names and layouts are
-// placeholders.
+// lazily (0x4c8 bytes with flags 0x3f, constructed by fn_7100d8ced8).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "base/reflection.h"

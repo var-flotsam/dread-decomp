@@ -2,7 +2,8 @@
 // told to fade and emptied), its destructor, the popup set-up that also hands the menu's two
 // compositions (+0x68 and +0x70) back to the GUI root, a name lookup over the id table's two
 // entries (the slot of the matching 0x140-byte entry), and the id assignment that attaches a menu
-// item to its parent. Names and layouts are placeholders.
+// item to its parent.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"
 #include "base/global/StringPool.h"

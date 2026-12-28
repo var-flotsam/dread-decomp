@@ -1,7 +1,8 @@
 // CAbilityShinespark's unit (tools/tu_map.py): unlinks the listener at +0x3b8 and drops the weak handle at
 // +0x3d0, sends the actor the id table's +0x1d78 id when it can play it, then, when the weak handle at +0x468
 // points at a collision component, passes its owner's object (fn_710030a820) to fn_71007ebd0c and drops
-// that handle too. Names and layouts are placeholders.
+// that handle too.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../game_s2/UnkSpitSend.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"

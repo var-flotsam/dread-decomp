@@ -1,7 +1,8 @@
 // Default constructors of event classes on the event base (fn_7100067ea4, the base constructor):
 // the vtable, a string id (or file-path id) built from "" at +0x10, then the class's own fields.
 // One per unit: CCharClassBindLightToConstantAlphaEvent's (a second id and a cleared word) and
-// those of the events named at each. Names and layouts are placeholders.
+// those of the events named at each.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/global/CFilePathStrId.h"

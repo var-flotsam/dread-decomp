@@ -1,5 +1,6 @@
 // CEnemyMovement unit (2686): asks the state machine at +0x700 for state `mode` unless it is current, then
-// tells the owner's component at +0x240 (virtual 0x510). Names and layouts are placeholders.
+// tells the owner's component at +0x240 (virtual 0x510).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../UnkSmRequest_A5_b73.h"
 #include "game/CEnemyMovement.h"
 #include "types.h"

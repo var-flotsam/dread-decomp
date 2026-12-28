@@ -7,6 +7,7 @@
 // component's list at +0x438 (fn_710117b3e8); the destructor (fn_71003149a8) takes it off that list
 // (fn_710117b3f0) while the component is alive and drops the handle's count. The component calls the callback
 // with each message about the actions it plays (kind 1 when an action ends).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/WeakHandleRef.h"
 #include "types.h"
 

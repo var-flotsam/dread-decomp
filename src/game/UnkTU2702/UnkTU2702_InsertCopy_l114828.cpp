@@ -1,5 +1,6 @@
 // CAIComponent unit (tools/tu_map.py unit 2702): inserts a copy of an element at an index of the callback set
-// array; at the end it appends (fn_7101114588). Names and layouts are placeholders.
+// array; at the end it appends (fn_7101114588).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkCallbackSetInsertCopy.h"
 #include "game/UnkCallbackSetVector.h"
 #include "game/UnkTU2702.h"

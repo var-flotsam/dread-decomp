@@ -1,6 +1,7 @@
 // CSpawnGroupComponent (tools/tu_map.py; the name from reflection): whether another spawn is allowed.
 // A forced flag allows it; otherwise two counters must stay below their limits (a limit of 0 or less
-// means none). Field names and layout are placeholders.
+// means none).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 
 struct UnkSpawnGroup_b48a3 {

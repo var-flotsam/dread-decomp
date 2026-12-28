@@ -2,6 +2,7 @@
 // type of an object through a descriptor's getter, and the assignment of a typed value into
 // another type's value (declared in base/reflection/UnkReflTypedPtr.h and
 // base/UnkCloneHelpers.h).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkCloneHelpers.h"
 #include "base/animation/CBlendSpaceResource.h"
 #include "base/reflection/CClass.h"

@@ -1,6 +1,7 @@
 // CSamusAimAction's unit (tools/tu_map.py unit 2209): while the animation (+0xb0, its type's hash at +0x30) is one
 // of two aim animations, the blend space at +0xc0 (a base::animation::CBlendSpace1D) is posed (fn_71000121b0)
-// with an identity matrix and the arguments passed on. Always true. Names and layouts are placeholders.
+// with an identity matrix and the arguments passed on. Always true.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/Matrix44.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"

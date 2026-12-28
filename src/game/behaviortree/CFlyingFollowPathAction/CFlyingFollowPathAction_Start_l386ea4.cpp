@@ -1,7 +1,7 @@
 // behaviortree::CFlyingFollowPathAction's unit (tools/tu_map.py unit 484): the start. After the base start it
 // asks for the patrol animation when the action sets one, takes the path of the AI's link, and hands the AI's
 // navigation a follow-path request: of kind 4, with the enemy movement's limits, when +0x72 is set, else of kind 2.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "base/reflection/UnkReflStatics.h"

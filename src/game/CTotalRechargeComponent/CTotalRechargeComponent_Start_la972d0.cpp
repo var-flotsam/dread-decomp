@@ -1,7 +1,7 @@
 // CTotalRechargeComponent's unit (tools/tu_map.py, unit 1602): starts the recharge. After the base step
 // (fn_7100aa2850) the owner's world (+0x280 of +0x30) gets the three effects named at +0x548, +0x540 and
 // +0x550, and the owner plays the recharge sound with a set of sound parameters kept in a static.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkAtExit.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CStrId.h"

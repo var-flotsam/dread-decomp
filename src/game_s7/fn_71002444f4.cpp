@@ -6,6 +6,7 @@
 // copies). The vector is moved field by field, leaving the source's data and sizes empty. The
 // referenced vector is the engine's (another type with the same layout: the original keeps the
 // two moves' loads apart).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/UnkDestructors.h"

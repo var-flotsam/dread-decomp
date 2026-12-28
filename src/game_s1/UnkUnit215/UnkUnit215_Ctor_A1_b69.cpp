@@ -1,7 +1,8 @@
 // tools/tu_map.py unit 215 (no class hint): a constructor over the base built by fn_710019e76c
 // (fn_7100196480): sets the vtable unk_7101a1e078, an embedded 0x5c-byte record at +0x30 (fn_7100025624), two
 // small ints (6, 7), an identity 4x4 matrix at +0xbc, a count of 3, then stores the four screen corners moved by
-// half a pixel (as in src/engine/UnkScreenCorners.cpp) into four globals. Names and layouts are placeholders.
+// half a pixel (as in src/engine/UnkScreenCorners.cpp) into four globals.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/UnkInitRecord_0x5c.h"

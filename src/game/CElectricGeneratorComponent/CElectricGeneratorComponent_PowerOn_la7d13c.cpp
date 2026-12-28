@@ -2,7 +2,8 @@
 // (+0x540) that the sub-area manager has a record of, switches on what the scenario lists under the record
 // (kind 4: slot 0x168 with 1) and lights what it lists as kind 1 (fn_710079fc24); then stores true under the
 // generator's property in the current scenario's blackboard section and calls the script named at +0x570
-// with the owner. Names and layouts are placeholders.
+// with the owner.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkDestructors.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"

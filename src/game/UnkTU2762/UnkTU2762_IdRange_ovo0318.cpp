@@ -1,6 +1,6 @@
 // Unit 2762 (tools/tu_map.py): opens the file at a path for reading and keeps its contents: the data
 // pointer at +0x68 and the range of ids its first two halfwords give (+0x70 the first, +0x72 how many).
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkHashStream.h"
 #include "base/UnkStrIdPathPair.h"
 #include "base/file/CThreadSafeDevice.h"

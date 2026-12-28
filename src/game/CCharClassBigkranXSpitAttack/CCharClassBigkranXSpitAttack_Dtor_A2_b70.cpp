@@ -1,7 +1,7 @@
 // CCharClassBigkranXSpitAttack's unit (the name from reflection): the destructor (and its deleting form) of
 // the class with vtable 0x7101a312d0: the string id at +0x170 (released as base::file::UnkDeviceName, decrement
-// and test in two steps), the array at +0x148 freed, then the base destructor fn_7100364430. Names and
-// layouts are placeholders.
+// and test in two steps), the array at +0x148 freed, then the base destructor fn_7100364430.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/CDeviceQueue.h"
 #include "base/global/CRntVector.h"
 #include "game/CCharClassAttack.h"

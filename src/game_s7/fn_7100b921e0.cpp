@@ -1,7 +1,7 @@
 // Sets up the boss rush practice results screen: looks up its composition ("bossrushresults"),
 // finds its labels, shows the practice time, the boss's name and the difference from the boss's
-// best time (coloured by sign), and binds the buttons to vf_0x48 and fn_7100b92b3c. Names and
-// layouts are placeholders.
+// best time (coloured by sign), and binds the buttons to vf_0x48 and fn_7100b92b3c.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "UnkGuiS7.h"
 
 using namespace unk_gui;

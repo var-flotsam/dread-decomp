@@ -1,4 +1,5 @@
 // The constructor of the 0x70-byte registry (unit 63, engine/base).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <string.h>
 
 #include "base/UnkRegistry.h"

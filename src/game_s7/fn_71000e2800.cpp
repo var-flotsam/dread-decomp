@@ -2,8 +2,8 @@
 // so on, with their iterators' value types): each type getter's result is added to its list
 // (fn_710009ec00), each class object is built from its name (a CClass constructor), its
 // destructor registered and the object added to its list, and conversions between types are
-// registered (helpers in UnkStaticInitS7.h). Every global is reached through the GOT. Layouts are
-// placeholders.
+// registered (helpers in UnkStaticInitS7.h). Every global is reached through the GOT.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "UnkStaticInitS7.h"
 #include "base/animation/CBlendSpaceResource.h"
 #include "base/reflection/CCollectionType.h"

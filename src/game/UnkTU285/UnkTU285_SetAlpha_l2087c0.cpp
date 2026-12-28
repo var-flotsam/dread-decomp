@@ -1,6 +1,6 @@
 // Unit 285: stores a new alpha and applies it (clamped at zero) to the colour of every entry of the
 // owner's list, reading each colour (fn_71001934e0) and setting it back as a vector (fn_7100193410).
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/color/CColor4F.h"
 #include "game/UnkTU211.h"
 #include "types.h"

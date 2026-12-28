@@ -1,6 +1,7 @@
 // CTutoEnterLogicAction unit (tools/tu_map.py unit 1576): the action's update. Unless the player's state forbids
 // it, an action that is on shows its pop-up or its tutorial text, tells the linked actor's component and
-// logs its message; one that is off closes the tutorial. Names and layouts are placeholders.
+// logs its message; one that is off closes the tutorial.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/CountedRef.h"
 #include "base/UnkDestructors.h"
 #include "base/global/CRntVector.h"

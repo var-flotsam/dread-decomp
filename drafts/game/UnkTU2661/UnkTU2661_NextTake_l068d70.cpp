@@ -1,6 +1,6 @@
 // Unit 2661 (CCutscene::CTunableCutscene): while the cutscene plays, seeks just past the start of the take after
 // the current one (the first after the last), and starts the cutscene when that is past its end.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 
 #include "base/global/CStrId.h"

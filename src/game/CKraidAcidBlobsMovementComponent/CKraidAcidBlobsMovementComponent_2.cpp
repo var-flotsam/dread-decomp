@@ -3,7 +3,8 @@
 // request at +0x248 with the damage tunable's value at +0x274 of g_tunable_char_class_attack_component (fn_71008c1538) and
 // copies a unit-static id into +0x300, like fn_71006051ec (CKraidBouncingCreaturesMovementComponent_2.cpp).
 // It sets the word at +0x2fc only when the argument's object is a CCharClass whose record at +0x98
-// holds a given hash at +0x30. Names and layouts are placeholders.
+// holds a given hash at +0x30.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/ReflectedAttributes.h"

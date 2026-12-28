@@ -1,5 +1,6 @@
 // Unit 307: grows an axis-aligned box to hold another box (each non-empty range of the other is added
-// to this box's range of the same axis). Names and layouts are placeholders.
+// to this box's range of the same axis).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/UnkSegment2D.h"
 #include "types.h"
 

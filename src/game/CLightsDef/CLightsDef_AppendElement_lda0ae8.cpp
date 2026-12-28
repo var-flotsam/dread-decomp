@@ -1,5 +1,6 @@
 // CLightsDef's unit: reflected method that appends a default-constructed 0x60-byte element to the
-// array of the object it wraps and returns the last element by reference. Names and layouts are placeholders.
+// array of the object it wraps and returns the last element by reference.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/reflection/UnkReflValue.h"
 #include "game/CLightsDef.h"
 #include "game/UnkLightsArray_b42a3.h"

@@ -1,7 +1,8 @@
 // CSwifterAIComponent's unit (tools/tu_map.py): a start. After the base update it sends the owner's character
 // class the track named g_unk_7172709018 followed by a random digit (0 or 1), blended in over 0.6 seconds and
 // started at a random frame up to 6, then points the owner's +0x298 (a kind-5 block) and movement +0x218 (a kind-3 block) along its
-// forward axis. Names and layouts are placeholders.
+// forward axis.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <cstdlib>
 #include <string>
 

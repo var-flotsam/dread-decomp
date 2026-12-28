@@ -1,6 +1,6 @@
 // querysystem::CChozoRobotSoldierIsInFrustumFilter's unit: rejects a position for a Chozo robot soldier
 // when the box around it, the actor's target and the other soldiers no longer fits the camera's view.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 
 #include "base/global/CRntVector.h"

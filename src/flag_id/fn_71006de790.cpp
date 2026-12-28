@@ -1,4 +1,5 @@
 // Constructor with no base: vtable, two scalar fields, and a member built with arguments.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 
 struct UnkMember_710059c644 {

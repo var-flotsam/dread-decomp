@@ -1,6 +1,7 @@
 // CChozoCommanderAIComponent unit (tools/tu_map.py): the component's reset. After the base reset, puts the
 // component's own state back to its defaults (flags, the zero aim direction, no speed limit), then resets
-// three of its attacks. Names and layouts are placeholders.
+// three of its attacks.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/Vector3.h"
 #include "game/CBossAIComponent.h"
 #include "types.h"

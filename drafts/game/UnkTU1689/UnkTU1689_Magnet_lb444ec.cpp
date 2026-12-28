@@ -1,5 +1,6 @@
 // GUI::CMapMenuController's unit (1689): while the stick is near rest, pulls the map view toward the nearest
-// record (doors get a shifted box) or snaps onto it. Names and layouts are placeholders.
+// record (doors get a shifted box) or snaps onto it.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 
 #include "base/global/CStrId.h"

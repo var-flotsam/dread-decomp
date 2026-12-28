@@ -1,6 +1,7 @@
 // CMovementComponent (unit 2688): probes for ground below a point with a downward segment query
 // from 40 units above it; on a hit facing up, reports it to the component and returns the point at
-// the hit's height. Names and layouts are placeholders.
+// the hit's height.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/RefCounted.h"
 #include "base/math/CVector.h"
 #include "base/math/CVectorOps.h"

@@ -5,7 +5,7 @@
 // - the sorted insert of a point into three parallel lists (fn_71002a8f58);
 // - the generator pass naming and handing out the regions (fn_7100297250);
 // - the copy constructor of an object holding three linked lists (fn_71002a9710).
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 #include <stdio.h>
 #include "base/UnkVtableList.h"

@@ -3,6 +3,7 @@
 // scale component to the entry's sphere at +0x48 (fn_7100216978, fn_7100216d30), then latches
 // the owner's flag at +0x5e9b87 (set, or set from whether the entry's +0xd8 is zero). Returns
 // false for a null or out-of-pool entry.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkSphere.h"
 #include "game/UnkXformNode.h"
 

@@ -1,5 +1,6 @@
 // CChozoCommanderZeroLaserGroundedAttack (tools/tu_map.py): its copy assignment. The array and the
-// listener's owner are left alone when assigning to itself. Names and layouts are placeholders.
+// listener's owner are left alone when assigning to itself.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "game/CAttack.h"
 #include "game/CChozoCommanderAttack.h"

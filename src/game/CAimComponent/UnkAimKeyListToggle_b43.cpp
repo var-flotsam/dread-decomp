@@ -1,6 +1,7 @@
 // Adding a string id to, or removing it from, one of two key lists an object in CAimComponent's
 // unit keeps at +0x6e8 and +0x798 (game/UnkGuiRoot.h's UnkGuiKeyList: fn_710002fd10 adds,
 // fn_710002ffb4 removes). The owner's name and layout are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkGuiRoot.h"
 
 struct UnkAimKeyListOwner {

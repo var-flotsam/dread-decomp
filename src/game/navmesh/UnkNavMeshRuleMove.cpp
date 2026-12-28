@@ -1,8 +1,8 @@
 // From unit 354 of tools/tu_map.py (navmesh::CFixedDynamicSmartLinkRule's unit): the move
 // assignment of the reflected 0x50-byte value described by fn_710026d954 (its descriptor's
 // fn_0x50). Four words at +0x0, an array of 0x50-byte entries at +0x10 (destroyed by
-// fn_710026ead0, taken over from the source) and a 0x15-byte block at +0x38. Names and layouts are
-// placeholders.
+// fn_710026ead0, taken over from the source) and a 0x15-byte block at +0x38.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "game/navmesh/CFixedDynamicSmartLinkRule.h"
 #include "types.h"

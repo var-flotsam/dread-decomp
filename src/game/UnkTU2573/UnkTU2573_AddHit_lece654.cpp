@@ -1,6 +1,6 @@
 // Unit 2573 (tools/tu_map.py): appends a hit on `actor` to the owner's hit list: a counted reference to its weak
 // handle and the part it was hit on (the collision record index, or the lowest s32 when it has none).
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/global/CRntVector.h"

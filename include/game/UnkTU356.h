@@ -2,12 +2,16 @@
 
 // UnkTU356: functions of this translation unit that other files call (tools/tu_map.py unit 356,
 // 0x71002810b0-0x710028659c). One declaration per symbol: include this instead of declaring one.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/math/CVector.h"
 #include "types.h"
 
+struct UnkNavNodeHead;
+struct UnkNavSearchState;
+struct UnkTU356Node;
+struct UnkTU356Search;
 struct UnkNavMeshQueryState;
 struct UnkObject_0x100;
 struct UnkNavSearch;
@@ -245,3 +249,6 @@ struct UnkPoint_l284cac {
 UnkPoint_l284cac fn_71002860bc(UnkNavMeshQueryState* self, u16 cell, u8 side);
 u32 fn_710028340c(UnkNavMeshQueryState* self, u16 cell, u8 side, UnkNavPathNode* parent, const UnkObject_0x100* data);
 bool fn_7100283064(UnkNavSearch* self, const UnkNavStep* node);
+u32 fn_7100283204(UnkNavSearchState* self, UnkNavNodeHead* node);
+u32 fn_71002842e4(UnkTU356Search* self, UnkTU356Node* node);
+bool fn_71002847a4(UnkNavMeshQueryState* self, u16 cell, u8 side, UnkNavPathNode* parent, const UnkObject_0x100* data, u32* result);

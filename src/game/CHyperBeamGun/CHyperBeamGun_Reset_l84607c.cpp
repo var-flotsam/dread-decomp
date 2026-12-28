@@ -1,7 +1,7 @@
 // CHyperBeamGun's unit (tools/tu_map.py unit 1305): the gun's reset. After the base reset (fn_71008358b4) it
 // clears two fields, loads its two effect objects through the overlay-model manager (created on first use) and
 // switches them off, then takes every weapon and gadget item from the player's inventory (sets each to zero).
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "game/CAutclastChargeAttack.h"

@@ -1,5 +1,6 @@
 // base::core::CBaseObject's unit (unit 29): copies the reflected field of `src` into the field of the same
-// name in `dst`, reading and writing the value as the field's type code says. Names and layouts are placeholders.
+// name in `dst`, reading and writing the value as the field's type code says.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/core/CBaseObject.h"
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"

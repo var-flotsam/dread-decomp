@@ -2,7 +2,8 @@
 // kind at +0x170 contains "tank") whose item the player already has, by the id its name gives without "_MAX"
 // and "_CURRENT" (else its own ids at +0x98 or +0xa0), shows the item's other message (+0x88); a life shard
 // adds one to the player's shards and shows the message for the shard count. The component's slot 0x1a8 is
-// told whether it was new and the message is shown. Names and layouts are placeholders.
+// told whether it was new and the message is shown.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkTunableLine.h"
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"
@@ -145,7 +146,7 @@ void fn_71009d0e28(UnkPickableItem_l9d0e28* self) {
     if (self->itemId == CStrId("fLifeShards", true)) {
         if (UnkInventory* inventory = player->inventory) {
             f32 shards = fn_7101142988(inventory, ItemId_71009d0e28(g_unk_717275a0d8), 0.0f) + 1.0f;
-            fn_7101142a28(inventory, ItemId_71009d0e28(g_unk_717275a0d8), true, true, true, shards, 0.0f);
+            fn_7101142a28(inventory, ItemId_71009d0e28(g_unk_717275a0d8), shards, true, true, true, 0.0f);
         }
         if (UnkPickableLife_l9d0e28* life = player->life) {
             switch ((static_cast<s32>(life->shards) + 1) % 4) {

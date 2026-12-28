@@ -1,8 +1,8 @@
 // The pack destructor and deleting destructor of tools/tu_map.py unit 65 (the packs of
 // src/base/file/CPackManagerDevice_3.cpp; the constructor is fn_7100088dfc,
 // src/base/file/UnkMountedPack_Ctor_A1_b71.cpp): sets the vtable, destroys the reader at +0x28, drops the
-// file (its vf_0x8), takes the pack off the serial counter and releases the path id. Names and layouts are
-// placeholders.
+// file (its vf_0x8), takes the pack off the serial counter and releases the path id.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkDestructors.h"
 #include "base/global/CRntVector.h"
 #include "game/UnkTU65.h"

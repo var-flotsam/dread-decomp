@@ -1,6 +1,6 @@
 // Unit 424 (CPlaythrough's neighbours): two parallel arrays (owned records, and a string id per
 // record) sharing a count, a capacity and allocation flags. Grows both to a new capacity.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/global/CRntVector.h"

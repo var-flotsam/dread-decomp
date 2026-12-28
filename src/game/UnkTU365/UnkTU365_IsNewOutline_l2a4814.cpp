@@ -1,5 +1,6 @@
 // Unit 365: whether a traced outline can be added to a set: it encloses an area, does not retrace itself and is
-// not in the set yet. Names and layouts are placeholders.
+// not in the set yet.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkNoArg.h"
 #include "base/math/CVectorOps.h"
 #include "base/math/IsNear.h"
