@@ -10,6 +10,7 @@
 #include "game/UnkGameManager.h"
 #include "game/UnkGuiDisplayObject.h"
 #include "game/UnkMask.h"
+#include "game/UnkMenuWidgets_l189e6c.h"
 #include "game/UnkTU0.h"
 #include "game/UnkTU23.h"
 #include "game/UnkTU2553.h"
@@ -24,11 +25,6 @@ using base::global::CStrId;
 
 void fn_710118a284(UnkMenu_l18a284* self);
 
-// The menu's two labels and its two render items.
-struct UnkMenuWidgets_l189e6c {
-    UnkGuiDisplayObject* labels[2];
-    UnkMenuItem_l187f44* items[2];
-};
 __attribute__((visibility("hidden"))) extern UnkMenuWidgets_l189e6c g_unk_7172a0b8e0;
 
 struct UnkColorStore_l1898b4 {

@@ -24,6 +24,7 @@
 #include "game/SyncSourceSettingsAndApplyBSphereRadius.h"
 #include "game/UnkBreakableTarget.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkModel_ovb0032.h"
 #include "game/UnkNavMeshManager.h"
 #include "game/UnkRenderManager.h"
 #include "game/UnkScaledRecord.h"
@@ -50,15 +51,6 @@ struct UnkSphere;
 __attribute__((visibility("hidden"))) extern const CFilePathStrId g_unk_7172744c80[2];
 
 // ---- The models ----
-
-struct UnkModelSlots_ovb0032;
-
-// The model the updater loaded: its render item at +8 and its slot table at +0x138.
-struct UnkModel_ovb0032 {
-    u8 pad_0x0[0x8];
-    u8 item[0x130];  // 0x8
-    UnkModelSlots_ovb0032* slots;  // 0x138
-};
 
 // A model's render item.
 struct UnkModelItem_la180e4 {

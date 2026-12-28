@@ -13,6 +13,7 @@
 #include "game/GUI/CIngameMenu.h"
 #include "game/GUI/CLoadCheckPointButton.h"
 #include "game/GUI/CPopUpComposition.h"
+#include "game/GUI/UnkLoadCheckPointMenu_ovb0118.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkGuiEvent.h"
 #include "game/UnkGuiRef_ovb0118.h"
@@ -50,17 +51,6 @@ void CLoadCheckPointButton_ShowLoadCheckpointPrompt(UnkLoadCheckPointButton_ovb0
     CPopUpComposition_ShowAcceptBackPrompt(gui, &text, &accept, &back, reinterpret_cast<const UnkMapCallback_ovb0090*>(&accept_callback),
                   reinterpret_cast<const UnkMapCallback_ovb0090*>(&back_callback), 0, -1.0f);
 }
-
-// The in-game menu, as this unit sees it.
-struct UnkLoadCheckPointMenu_ovb0118 {
-    void** vtable;
-    u8 pad_0x8[0x2d4];
-    bool busy;  // 0x2dc
-
-    void vf_0xb8(UnkGuiEvent* event) {
-        reinterpret_cast<void (*)(UnkLoadCheckPointMenu_ovb0118*, UnkGuiEvent*)>(vtable[0xb8 / 8])(this, event);
-    }
-};
 
 struct UnkStateOwner;
 bool fn_7100b30d70(UnkLoadCheckPointMenu_ovb0118* menu, bool flag);

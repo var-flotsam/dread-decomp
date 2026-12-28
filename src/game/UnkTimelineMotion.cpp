@@ -9,13 +9,13 @@
 #include "base/reflection/UnkClassGetters.h"
 #include "game/UnkComputeDeltaEvent.h"
 #include "game/UnkDisplacementEvent.h"
+#include "game/UnkMotionMode.h"
 #include "game/UnkTU1728.h"
 #include "game/UnkTimeline.h"
 #include "game/UnkTimelineEvent.h"
 #include "game/UnkTimelineEventList.h"
 #include "game/nn/time.h"
 #include "types.h"
-
 
 // A motion source: the transform for a span of its own time.
 struct UnkMotionSource {
@@ -46,15 +46,6 @@ struct UnkMotionTracks {
     u8 pad_0x0[0x8];
     UnkMotionTrack* data;
     u32 count;
-};
-
-// Which motions were applied (bit 1: the first, bit 2: the second). fn_7100714700 reads it through a
-// pointer to a copy (the original's by-value pass of a type with a non-trivial copy, spelled out).
-struct UnkMotionMode {
-    u32 bits;
-
-    explicit UnkMotionMode(u32 b) : bits(b) {}
-    UnkMotionMode(const UnkMotionMode& other) : bits(other.bits) {}
 };
 
 void fn_7100714700(f32 frames, void* target, const base::math::Matrix44* motion, const UnkMotionMode* mode);

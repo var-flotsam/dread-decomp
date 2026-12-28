@@ -1,11 +1,8 @@
 // Unit 1445 (CCharacterMovement): sets up a movement state from a scale and a parameter block, kept twice
 // (current and initial), with a cleared offset pair and an identity transform.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "game/UnkMovementParams_l978740.h"
 #include "types.h"
-
-struct UnkMovementParams_l978740 {
-    u32 values[23];
-};
 
 struct UnkMovementState_l978740 {
     f32 scale;                          // 0x0

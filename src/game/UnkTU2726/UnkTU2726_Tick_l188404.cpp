@@ -11,6 +11,7 @@
 #include "game/UnkGameManager.h"
 #include "game/UnkGuiDisplayObject.h"
 #include "game/UnkGuiRoot.h"
+#include "game/UnkMenuWidgets_l189e6c.h"
 #include "game/UnkNavMeshManager.h"
 #include "game/UnkRenderManager.h"
 #include "game/UnkTU0.h"
@@ -48,11 +49,6 @@ void fn_7100ed6c08(UnkShotManager* self, f32 dt);
 void fn_7100dacd00(UnkEmmyRegistry_b55* self, f32 dt);
 void fn_7100e1bf68(void* self, f32 dt);
 
-// The menu's two labels and its two render items.
-struct UnkMenuWidgets_l189e6c {
-    UnkGuiDisplayObject* labels[2];
-    UnkMenuItem_l187f44* items[2];
-};
 __attribute__((visibility("hidden"))) extern UnkMenuWidgets_l189e6c g_unk_7172a0b8e0;
 // The language the items were made for.
 __attribute__((visibility("hidden"))) extern s32 g_unk_7101cb51b0;

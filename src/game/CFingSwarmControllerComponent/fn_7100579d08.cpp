@@ -9,6 +9,7 @@
 #include "base/reflection/UnkReflCast.h"
 #include "game/CDizzeanSwarmControllerComponent.h"
 #include "game/CSwarmControllerComponent.h"
+#include "game/UnkMessage_579d08.h"
 #include "game/UnkTU1159.h"
 #include "game/UnkTU2560.h"
 #include "types.h"
@@ -45,10 +46,6 @@ struct UnkSelf_7100579d08 {
 struct UnkTypeRef {
     u8 pad_0x0[0x30];
     u64 field_0x30;
-};
-
-struct UnkMessage_579d08 {
-    UnkTypeRef* field_0x0;
 };
 
 

@@ -6,6 +6,7 @@
 #include "game/UnkActor.h"
 #include "game/UnkBreakableTarget.h"
 #include "game/UnkFollowPathRequest.h"
+#include "game/UnkMagnetPathHolder_b52.h"
 #include "game/UnkTU365.h"
 #include "game/behaviortree/CBehavior.h"
 #include "game/behaviortree/CGoToWallFronPathAction.h"
@@ -15,13 +16,6 @@
 using base::reflection::ReflectedObject;
 
 extern char g_unk_7101a264a8[];
-
-// As src/game/CMagnetMovablePlatformComponent/CMagnetMovablePlatformComponent_Point_b52.cpp declares it.
-struct UnkDashPath;
-struct UnkMagnetPathHolder_b52 {
-    u8 unk_0x0[0x40];
-    UnkDashPath* path;
-};
 
 // The kind-4 follow-path block (vtable g_unk_7101a264a8): each value with its "set" flag after it.
 struct UnkFollowPathParams_l6bd8bc : UnkFollowPathRequest {
