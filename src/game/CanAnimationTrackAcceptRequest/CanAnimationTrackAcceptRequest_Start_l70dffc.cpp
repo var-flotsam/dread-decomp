@@ -8,6 +8,7 @@
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/AnimTime.h"
+#include "game/UnkRefObj_b257a.h"
 #include "types.h"
 
 using base::global::CStrId;
@@ -18,17 +19,6 @@ struct UnkAnimPlayer;
 struct UnkAnimTiming;
 
 f32 fn_7100b8dff0(const AnimTimeRef* ref, const UnkAnimPlayer* player, const UnkAnimTiming* timing);
-
-struct UnkRefObj_b257a {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10();
-    s32 ref_count;  // 0x8
-    void Release() {
-        if (--ref_count == 0)
-            vf_0x10();
-    }
-};
 
 struct UnkArgs_b257a {
     UnkRefObj_b257a* obj;

@@ -8,6 +8,7 @@
 #include "base/global/timeline/TLayers.h"
 #include "game/CActionInstance.h"
 #include "game/UnkMotionRule.h"
+#include "game/UnkRefObj_b257a.h"
 #include "game/UnkTU1134.h"
 #include "game/UnkTU1141.h"
 #include "game/UnkTU1728.h"
@@ -20,17 +21,6 @@ struct UnkPlayer_b42;
 struct UnkAnimTiming;
 struct UnkTimeline;
 struct UnkMotionTracks;
-
-struct UnkRefObj_b257a {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10();
-    s32 ref_count;  // 0x8
-    void Release() {
-        if (--ref_count == 0)
-            vf_0x10();
-    }
-};
 
 struct UnkOwner_b257a {
     virtual void vf_0x0();

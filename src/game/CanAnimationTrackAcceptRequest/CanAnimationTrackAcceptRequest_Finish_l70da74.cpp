@@ -4,23 +4,13 @@
 #include "base/global/CStrId.h"
 #include "game/CActionInstance.h"
 #include "game/UnkMotionRule.h"
+#include "game/UnkRefObj_b257a.h"
 #include "game/UnkTU1141.h"
 #include "types.h"
 
 using base::global::CStrId;
 
 struct UnkPlayer_b42;
-
-struct UnkRefObj_b257a {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10();
-    s32 ref_count;  // 0x8
-    void Release() {
-        if (--ref_count == 0)
-            vf_0x10();
-    }
-};
 
 struct UnkArgs_b257a {
     UnkRefObj_b257a* obj;

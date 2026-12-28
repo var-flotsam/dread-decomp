@@ -19,6 +19,7 @@
 #include "game/UnkFxObject_ovb0041.h"
 #include "game/UnkManager_71726af468.h"
 #include "game/UnkModelManager.h"
+#include "game/UnkSonarBounds_la0fbd8.h"
 #include "game/UnkSwitchObject.h"
 #include "game/UnkTU133.h"
 #include "game/UnkTU134.h"
@@ -37,15 +38,6 @@ struct UnkSlotOwner_b0025;
 extern const u8 g_unk_7172720e28[] __attribute__((visibility("hidden")));  // the effect's path
 
 void fn_71007f7620(UnkSwitchObject** first, UnkSwitchObject** last);
-
-// The bounds of the actor's collision, returned in memory.
-struct UnkSonarBounds_la0fbd8 {
-    f32 min_x, min_y;
-    f32 max_x, max_y;
-
-    UnkSonarBounds_la0fbd8(const UnkSonarBounds_la0fbd8& o)
-        : min_x(o.min_x), min_y(o.min_y), max_x(o.max_x), max_y(o.max_y) {}
-};
 
 struct UnkFrostbiteName_l7f513c {
     u8 pad_0x0[0x30];

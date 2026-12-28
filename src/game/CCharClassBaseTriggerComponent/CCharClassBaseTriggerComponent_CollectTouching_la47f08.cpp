@@ -11,6 +11,7 @@
 #include "game/CAbilityGhostAura.h"
 #include "game/CCollisionComponent.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkSonarBounds_la0fbd8.h"
 #include "game/UnkTU2509.h"
 #include "game/UnkTU2553.h"
 #include "game/UnkTU365.h"
@@ -30,13 +31,6 @@ struct UnkCollisionContainer_l864374;
 // The records fn_7100864374 fills (a shared scratch vector).
 extern base::global::CRntVector<UnkCollisionRecord_l864374*> g_unk_717274ac30;
 
-struct UnkSonarBounds_la0fbd8 {
-    f32 min_x, min_y;
-    f32 max_x, max_y;
-
-    UnkSonarBounds_la0fbd8(const UnkSonarBounds_la0fbd8& o)
-        : min_x(o.min_x), min_y(o.min_y), max_x(o.max_x), max_y(o.max_y) {}
-};
 // The box of the object's shapes in a mask (fn_71008653c0: on one layer).
 UnkSonarBounds_la0fbd8 fn_7100865548(void* object, s32 mask, u32 flags);
 

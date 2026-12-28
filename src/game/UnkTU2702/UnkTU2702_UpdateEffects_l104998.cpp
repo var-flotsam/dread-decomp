@@ -9,6 +9,7 @@
 #include "game/CCollisionComponent.h"
 #include "game/CFXComponent.h"
 #include "game/UnkActor.h"
+#include "game/UnkSonarBounds_la0fbd8.h"
 #include "game/UnkTU2712.h"
 #include "game/UnkTU54.h"
 #include "game/UnkVec3fOps.h"
@@ -24,15 +25,6 @@ void fn_710110e554(UnkStartSelf_i* self);
 
 __attribute__((visibility("hidden"))) extern CStrId g_unk_7172a06318;
 __attribute__((visibility("hidden"))) extern CStrId g_unk_7172a06320;
-
-// The bounds fn_71008653c0 returns.
-struct UnkSonarBounds_la0fbd8 {
-    f32 min_x, min_y;
-    f32 max_x, max_y;
-
-    UnkSonarBounds_la0fbd8(const UnkSonarBounds_la0fbd8& o)
-        : min_x(o.min_x), min_y(o.min_y), max_x(o.max_x), max_y(o.max_y) {}
-};
 
 struct UnkFxShaderConst_l104998 {
     u8 pad_0x0[0x30];

@@ -5,16 +5,8 @@
 
 #include "game/CActorComponent.h"
 #include "game/CCollisionComponent.h"
+#include "game/UnkSonarBounds_la0fbd8.h"
 #include "types.h"
-
-// A 2D box, returned through memory (its copy constructor is not trivial).
-struct UnkSonarBounds_la0fbd8 {
-    f32 min_x, min_y;
-    f32 max_x, max_y;
-
-    UnkSonarBounds_la0fbd8(const UnkSonarBounds_la0fbd8& o)
-        : min_x(o.min_x), min_y(o.min_y), max_x(o.max_x), max_y(o.max_y) {}
-};
 
 struct UnkSonarPoint_la0fbd8 {
     f32 x, y;

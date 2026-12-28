@@ -1,6 +1,7 @@
 // Unit 2206 (CActionInstance): restarts an action instance: clears and re-dispatches its two event sets,
 // fires the definition's entries the instance's mask allows and hands the instance to its owner.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "game/UnkRefObj_b257a.h"
 #include "types.h"
 
 struct UnkEventDispatch;
@@ -28,17 +29,6 @@ struct UnkActionDef {
     u32 entry_count;          // 0x1a0
 };
 static_assert(__builtin_offsetof(UnkActionDef, entries) == 0x198, "");
-
-struct UnkRefObj_b257a {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10();
-    s32 ref_count;  // 0x8
-    void Release() {
-        if (--ref_count == 0)
-            vf_0x10();
-    }
-};
 
 struct UnkArgs_b257a {
     UnkRefObj_b257a* obj;

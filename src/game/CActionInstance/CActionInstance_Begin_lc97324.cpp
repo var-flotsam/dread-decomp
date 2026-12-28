@@ -7,6 +7,7 @@
 #include "base/global/timeline/TLayers.h"
 #include "game/AnimTime.h"
 #include "game/UnkActionPlayback.h"
+#include "game/UnkRefObj_b257a.h"
 #include "game/UnkTU0.h"
 #include "types.h"
 
@@ -28,17 +29,6 @@ void fn_7100c965a0(UnkActionInstance_lc965a0* self, UnkActionInstance_lc965a0** 
 struct UnkFrameTimer_l1080b4 {
     u8 pad_0x0[0x2c];
     f32 time;  // 0x2c
-};
-
-struct UnkRefObj_b257a {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10();
-    s32 ref_count;  // 0x8
-    void Release() {
-        if (--ref_count == 0)
-            vf_0x10();
-    }
 };
 
 struct UnkContext_l70dffc {

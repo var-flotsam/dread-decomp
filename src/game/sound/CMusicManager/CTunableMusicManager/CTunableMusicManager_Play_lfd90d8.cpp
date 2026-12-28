@@ -5,6 +5,7 @@
 #include "base/global/CRntString.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
+#include "game/UnkMusicKind_l08cdc0.h"
 #include "game/UnkMusicMode.h"
 #include "game/sound/CMusicManager.h"
 #include "game/sound/CMusicManager/CTunableMusicManager.h"
@@ -48,13 +49,6 @@ struct UnkMusicRequest;
 struct UnkMusicRequest_l08cdc0;
 struct UnkMusicSlotOwner_fd8720;
 struct UnkMusicSlots_b0019;
-
-// A word taken by value; its copy constructor makes a caller pass a copy's address.
-struct UnkMusicKind_l08cdc0 {
-    u32 value;
-    UnkMusicKind_l08cdc0(u32 v) : value(v) {}
-    UnkMusicKind_l08cdc0(const UnkMusicKind_l08cdc0& other) : value(other.value) {}
-};
 
 bool fn_7100fd90d8(f32 a, f32 b, void* music, const base::global::CRntString* name, u32 channel,
                    const UnkMusicMode* mode, u32 e, u32 f, void* g) {

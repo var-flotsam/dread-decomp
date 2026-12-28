@@ -4,6 +4,7 @@
 #include <math.h>
 
 #include "game/UnkActionPlayback.h"
+#include "game/UnkRefObj_b257a.h"
 #include "game/UnkTU1730.h"
 #include "game/UnkWalkVisit.h"
 #include "types.h"
@@ -38,17 +39,6 @@ struct UnkEntryCall {
     f32 priority;
     u64 field_0x10;
     u32 field_0x18;
-};
-
-struct UnkRefObj_b257a {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10();
-    s32 ref_count;  // 0x8
-    void Release() {
-        if (--ref_count == 0)
-            vf_0x10();
-    }
 };
 
 struct UnkRestartArgs_lc95f74 {
