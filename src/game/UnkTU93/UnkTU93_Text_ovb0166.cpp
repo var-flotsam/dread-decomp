@@ -33,9 +33,7 @@ struct UnkCountedStrData_b0166 {
     u8 pad_0x0[0x10];
     const char* str;
     u8 pad_0x18[0x2c];
-    union {
-        s32 field_0x44;
-    };
+    s32 field_0x44;
 };
 
 // Reading the string bumps the data's use count (as in src/game/lua_bind/lua_lib_PushTyped_b49a6.cpp).

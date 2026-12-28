@@ -35,15 +35,6 @@ struct UnkGuiRefs_b0209 {
     UnkGuiRefMap_b0209* map;  // 0x8
 };
 
-// A string id built from a run-time string (fn_7100000850).
-struct UnkBuiltId_b0209 {
-    union {
-        CStrId id;
-    };
-    explicit UnkBuiltId_b0209(const CRntString& str) { CStrId_ConstructFromRntString(&id, str, true); }
-    ~UnkBuiltId_b0209() { id.~CStrId(); }
-};
-
 // As its definition (src/game/UnkUnit2744/UnkUnit2744_Remove_b51.cpp) has it.
 struct UnkOwner_71011b9bc4;
 void fn_71011b9bc4(UnkOwner_71011b9bc4* self, const char* const* name);
@@ -83,12 +74,12 @@ void fn_71011b9a1c(UnkGuiRoot* root, const CRntString* sheet) {
     map = self->map;
     UnkGuiRefCount_b0209* ref;
     {
-        UnkBuiltId_b0209 id(*sheet);
-        auto* d = reinterpret_cast<UnkIdHashData_b0209*>(id.id.data);
+        CStrId id(*sheet, true);
+        auto* d = reinterpret_cast<UnkIdHashData_b0209*>(id.data);
         u32 hash = d->hash_a ^ d->hash_b;
         u32 index = hash % map->bucket_capacity;
         UnkGuiRefNode_b0209* n = map->buckets[index];
-        while (n->key.data != id.id.data)
+        while (n->key.data != id.data)
             n = n->chain;
         ref = n->value;
     }

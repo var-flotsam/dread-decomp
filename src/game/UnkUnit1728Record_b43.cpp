@@ -12,19 +12,6 @@
 
 using base::global::CStrId;
 
-struct UnkEmptyStrId_b43a3 {
-    union {
-        CStrId id;
-    };
-    UnkEmptyStrId_b43a3() {
-        id.data = nullptr;
-        if (!g_string_pool)
-            base::global::EnsureStringPool();
-        id.data = &g_string_pool->empty;
-    }
-    ~UnkEmptyStrId_b43a3() { id.~CStrId(); }
-};
-
 struct UnkMember30_b43a3 {
     u8 data[0xc8];
     UnkMember30_b43a3() { fn_7100068eb4(this); }
@@ -36,7 +23,7 @@ struct UnkMemberF8_b43a3 {
 };
 
 struct UnkUnit1728Record_b43a3 {
-    UnkEmptyStrId_b43a3 name;
+    CStrId name;
     base::global::CRntVector<void*> list{0x58};  // 0x8
     UnkMember30_b43a3 field_0x30;
     UnkMemberF8_b43a3 field_0xf8;

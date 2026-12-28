@@ -120,13 +120,10 @@ struct UnkPolygon2D;
 // The key as fn_7100926874.cpp's, with its id released in two steps.
 struct UnkMaterialKey_b0166 {
     u64 field_0x0;
-    union {
-        CStrId field_0x8;
-    };
+    CStrId field_0x8;
     u32 field_0x10;
     u32 field_0x14;
     UnkMaterialKey_b0166(u32 index) : field_0x0(0), field_0x8(base::global::CStrId::Empty()), field_0x10(index), field_0x14(1) {}
-    ~UnkMaterialKey_b0166() { field_0x8.Reset(); }
 };
 
 struct UnkShapeList_b0166 {
@@ -205,23 +202,20 @@ void fn_71005c4630(UnkHydrogigaTable_b0166* self, u32 n) {
         UnkHydrogigaEntry_b0166* src = self->values;
         UnkHydrogigaEntry_b0166* dst = v;
         for (u32 i = 0; i < self->count; ++i, ++src, ++dst) {
-            union Slot {
-                base::global::StringPoolEntry* p;
-            };
             dst->field_0x0 = src->field_0x0;
             dst->field_0x8.data = src->field_0x8.data;
-            reinterpret_cast<Slot*>(&src->field_0x8.data)->p = &g_string_pool->empty;
+            src->field_0x8.data = &g_string_pool->empty;
             __builtin_memcpy(dst->unk_0x10, src->unk_0x10, sizeof(dst->unk_0x10));
             dst->field_0x30.data = src->field_0x30.data;
-            reinterpret_cast<Slot*>(&src->field_0x30.data)->p = &g_string_pool->empty;
+            src->field_0x30.data = &g_string_pool->empty;
             dst->field_0x38.data = src->field_0x38.data;
-            reinterpret_cast<Slot*>(&src->field_0x38.data)->p = &g_string_pool->empty;
+            src->field_0x38.data = &g_string_pool->empty;
             dst->field_0x40.data = src->field_0x40.data;
-            reinterpret_cast<Slot*>(&src->field_0x40.data)->p = &g_string_pool->empty;
+            src->field_0x40.data = &g_string_pool->empty;
             dst->field_0x48.data = src->field_0x48.data;
-            reinterpret_cast<Slot*>(&src->field_0x48.data)->p = &g_string_pool->empty;
+            src->field_0x48.data = &g_string_pool->empty;
             dst->field_0x50.data = src->field_0x50.data;
-            reinterpret_cast<Slot*>(&src->field_0x50.data)->p = &g_string_pool->empty;
+            src->field_0x50.data = &g_string_pool->empty;
             fn_71005bdf1c(src);
         }
         self->allocator->Free(self->values);
@@ -230,11 +224,8 @@ void fn_71005c4630(UnkHydrogigaTable_b0166* self, u32 n) {
         base::UnkStrIdMember* src = self->keys;
         base::UnkStrIdMember* dst = k;
         for (u32 i = 0; i < self->count; ++i, ++src, ++dst) {
-            union Slot {
-                base::global::StringPoolEntry* p;
-            };
             dst->data = src->data;
-            reinterpret_cast<Slot*>(&src->data)->p = &g_string_pool->empty;
+            src->data = &g_string_pool->empty;
             src->~UnkStrIdMemberOf();
         }
         self->allocator->Free(self->keys);

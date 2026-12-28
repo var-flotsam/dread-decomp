@@ -151,9 +151,7 @@ struct UnkNamePart_ovb0259 {
     u8 pad_0x0[0x10];
     base::global::CRntString field_0x10;
     u8 pad_0x40[4];
-    union {
-        s32 counter;  // 0x44: reloaded after the increment
-    };
+    s32 counter;  // 0x44
 };
 
 struct UnkNameSet_ovb0259 {

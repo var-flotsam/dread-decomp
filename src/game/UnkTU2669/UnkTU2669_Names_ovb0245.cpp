@@ -111,15 +111,9 @@ struct UnkScriptData_ovb0245;
 struct UnkScriptItem_ovb0245 {
     CRntString name;                  // 0x0
     UnkScriptData_ovb0245* data;      // 0x30
-    union {
-        UnkScriptItem_ovb0245* next;  // 0x38
-    };
-    union {
-        UnkScriptItem_ovb0245* prev;  // 0x40
-    };
-    union {
-        UnkScriptItem_ovb0245* chain;  // 0x48
-    };
+    UnkScriptItem_ovb0245* next;      // 0x38
+    UnkScriptItem_ovb0245* prev;      // 0x40
+    UnkScriptItem_ovb0245* chain;     // 0x48
 };
 
 struct UnkScriptTable_ovb0245 {

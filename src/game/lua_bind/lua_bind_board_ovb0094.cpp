@@ -30,14 +30,12 @@ int fn_710109f3e0(lua_State* L) {
 }
 
 // A string id handle (fn_7100ae986c) on the stack, its id released when it goes.
-struct UnkLuaIdHandle_ovb0094 {
-    union {
-        CStrId id;
-    };
+struct UnkLuaIdHandle_ovb0094 : CStrId {
     void* field_0x8;
 
-    explicit UnkLuaIdHandle_ovb0094(const CStrId& from) { fn_7100ae986c(reinterpret_cast<UnkStrIdHandle*>(this), from); }
-    ~UnkLuaIdHandle_ovb0094() { id.~CStrId(); }
+    explicit UnkLuaIdHandle_ovb0094(const CStrId& from) : CStrId(BuiltOutOfLine()) {
+        fn_7100ae986c(reinterpret_cast<UnkStrIdHandle*>(this), from);
+    }
 };
 
 // Whether the blackboard's section (first argument) has the name (second argument).
@@ -50,7 +48,7 @@ int fn_710109f4b0(lua_State* L) {
         CBlackboard* blackboard = Blackboard_ovb0094(manager);
         CStrId name_id(name, true);
         UnkLuaIdHandle_ovb0094 handle(name_id);
-        has = fn_71010474f4(blackboard, CStrId(section, true), handle.id);
+        has = fn_71010474f4(blackboard, CStrId(section, true), handle);
     }
     return fn_71010c0b40(L, "b", has);
 }

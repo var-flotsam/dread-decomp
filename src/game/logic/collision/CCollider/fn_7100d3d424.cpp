@@ -46,9 +46,7 @@ struct UnkIdRef {
 };
 
 struct UnkIdRefVariant {
-    union {
-        UnkIdRef id_ref;
-    };
+    UnkIdRef id_ref;
     s32 state;
 
     void Reset() {

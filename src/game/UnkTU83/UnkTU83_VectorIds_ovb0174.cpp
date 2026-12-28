@@ -336,8 +336,8 @@ UnkPropertyArrays* fn_71000d8088(UnkPropertyArrays* self, const UnkPropertyArray
 }
 
 // ---- erase of parallel id arrays (fn_71000d9de8, fn_71000db82c) ----
-// A string id over `Pool` taken over on a move (the moved-from id left empty through an untyped
-// store: the original reloads the count after it), released in two steps.
+// A string id over `Pool` taken over on a move (the moved-from id left empty), released in two
+// steps.
 template <base::global::StringPool*& Pool>
 struct UnkMovedId_b0174 : base::global::StrIdBase {
     UnkMovedId_b0174(UnkMovedId_b0174&& other) : StrIdBase(other) {

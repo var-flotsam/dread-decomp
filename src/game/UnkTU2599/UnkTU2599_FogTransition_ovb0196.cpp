@@ -280,8 +280,8 @@ using UnkIdValueVecElem_b43a3 = base::UnkIdValueElem<UnkIdValueVecTag_b43a3<Vtab
 template <char* Vtable>
 using UnkIdValueVec_b43a3 = base::global::CRntVector<UnkIdValueVecElem_b43a3<Vtable>>;
 
-__attribute__((noinline)) void fn_7100f6e784(UnkIdValueVec_b43a3<g_unk_7101cab338>* v,
-                                             const UnkIdValueVecElem_b43a3<g_unk_7101cab338>& x);
+void fn_7100f6e784(UnkIdValueVec_b43a3<g_unk_7101cab338>* v,
+                   const UnkIdValueVecElem_b43a3<g_unk_7101cab338>& x);
 
 template <>
 struct base::UnkIdValueTraits<UnkIdValueVecTag_b43a3<g_unk_7101cab338>> {

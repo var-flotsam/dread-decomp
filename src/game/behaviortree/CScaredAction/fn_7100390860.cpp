@@ -19,13 +19,8 @@ struct UnkHashedString {
 struct UnkHandler_390860 {
     u8 pad_0x0[0x2c];
     u32 field_0x2c;
-    // Union members: the original reloads the message kind after the stores.
-    union {
-        u32 field_0x30;
-    };
-    union {
-        u32 field_0x34;
-    };
+    u32 field_0x30;
+    u32 field_0x34;
 };
 
 u32 CScaredAction_SetStateFromMessageId(UnkHandler_390860* self, UnkMessage* message) {

@@ -13,11 +13,7 @@ struct UnkTimed_b0253 {
     u8 pad_0x4[0x1];
     u8 field_0x5;  // 0x5
     u8 pad_0x6[0x2];
-    // A union member: no type-based alias info, so the countdown's store forces the reloads
-    // the original has.
-    union {
-        f32 remaining;  // 0x8
-    };
+    f32 remaining;  // 0x8
 };
 
 struct UnkListTag_b0253 {};

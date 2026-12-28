@@ -19,10 +19,7 @@ struct UnkTunableName_ovb0121 {
     u8 unk_0x0[0x10];
     const char* text;
     u8 unk_0x18[0x2c];
-    // A union member: the original reloads the ids after the increment.
-    union {
-        u32 uses;
-    };
+    u32 uses;
 };
 
 // An operand: a constant, a blackboard property when its name is set, or a tunable when both its
@@ -97,10 +94,7 @@ struct UnkNamedString_ovb0121 {
     u8 unk_0x0[0x10];
     CRntString text;
     u8 unk_0x40[0x4];
-    // A union member: the original reloads the ids after the increment.
-    union {
-        u32 uses;
-    };
+    u32 uses;
 };
 
 // An operand: a constant, overridden by a blackboard property when its name is set.
