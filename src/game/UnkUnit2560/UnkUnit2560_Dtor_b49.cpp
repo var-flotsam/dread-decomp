@@ -8,9 +8,7 @@
 using base::global::CStrId;
 
 struct UnkUnit2560Record {
-    union {
-        CStrId id;
-    };
+    CStrId id;
     u64 field_0x8;
     base::global::CRntVector<void*> field_0x10;
     base::global::CRntVector<void*> field_0x38;

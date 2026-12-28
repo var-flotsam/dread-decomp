@@ -9,10 +9,7 @@
 struct UnkInputCallbackTarget_b46a3 {
     u8 pad_0x0[0x10];
     u8 field_0x10[0x34];
-    // A union member: no type-based alias info, so the target is reloaded after the increment.
-    union {
-        u32 uses;  // 0x44
-    };
+    u32 uses;  // 0x44
 };
 
 struct UnkInputCallbackEvent_b46a3 {

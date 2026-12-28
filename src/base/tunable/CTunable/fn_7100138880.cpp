@@ -13,10 +13,7 @@ struct UnkTunableObject138880;
 struct UnkKeyedObjects138880 {
     UnkTunableObject138880** objects;
     base::UnkNamedEntry* keys;
-    // A union member: the original reloads the count after storing the object pointer.
-    union {
-        u32 count;
-    };
+    u32 count;
 
     UnkTunableObject138880** Find(const base::UnkNamedEntry* key) const {
         for (u32 i = 0; i < count; ++i)

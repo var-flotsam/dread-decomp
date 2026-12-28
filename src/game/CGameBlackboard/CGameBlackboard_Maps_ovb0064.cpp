@@ -37,8 +37,7 @@ void fn_7101046ac0(CBlackboard* self);
 extern void* g_unk_7101a978b8[];
 
 // A string id whose destructor decrements and tests in two steps (the original reloads the id
-// after the decrement). Its move stores the pointer bytewise, so the moved-from id's release
-// reloads the pool.
+// after the decrement).
 struct UnkReleasedId_ovb0064 {
     StringPoolEntry* data;
 
@@ -142,7 +141,7 @@ struct UnkIdSet_ovb0064 {
 // The sets by section id, as base/UnkParallelFind.h sees them.
 using UnkIdSetMap_ovb0064 = base::global::CRntSmallDictionary<CStrId, UnkIdSet_ovb0064*>;
 
-// An owning pointer to a set; the move stores bytewise (the original reloads the moved-from slot).
+// An owning pointer to a set.
 struct UnkOwnedSet_ovb0064 {
     void* ptr;
 

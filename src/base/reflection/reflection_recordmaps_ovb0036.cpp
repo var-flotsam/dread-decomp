@@ -259,9 +259,7 @@ struct UnkKeyData_ovb0036 {
     u8 pad_0x0[0x10];
     const char* text;  // 0x10
     u8 pad_0x18[0x2c];
-    union {
-        s32 uses;  // 0x44
-    };
+    s32 uses;  // 0x44
 };
 
 UnkMapRecord_ovb0036* fn_710025bb90(UnkRecordMapOwner_ovb0036* self, const UnkMapKey_ovb0036* key) {

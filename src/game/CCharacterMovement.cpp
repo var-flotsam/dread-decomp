@@ -17,7 +17,6 @@ using base::math::CVector2D;
 using base::math::CVector3D;
 
 // A reference to a counted object (base::RefCounted), released when the count drops to zero.
-// The second one keeps its pointer in a union: the original reloads it after the count increment.
 struct UnkHitRefA {
     base::RefCounted* ptr;
 
@@ -46,9 +45,7 @@ struct UnkHitRefA {
     }
 };
 struct UnkHitRefB {
-    union {
-        base::RefCounted* ptr;
-    };
+    base::RefCounted* ptr;
 
     UnkHitRefB() : ptr(nullptr) {}
     UnkHitRefB(const UnkHitRefB& other) : ptr(nullptr) { Set(other.ptr); }

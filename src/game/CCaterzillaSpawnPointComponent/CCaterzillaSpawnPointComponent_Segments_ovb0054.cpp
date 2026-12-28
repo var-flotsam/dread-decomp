@@ -28,13 +28,9 @@
 
 struct UnkCaterzillaSegment_ovb0054 {
     u8 pad_0x0[0x3c4];
-    union {
-        u32 field_0x3c4;
-    };
+    u32 field_0x3c4;
     u8 pad_0x3c8[0x4];
-    union {
-        u32 field_0x3cc;
-    };
+    u32 field_0x3cc;
     bool field_0x3d0;
     u8 pad_0x3d1[0xb];
     bool field_0x3dc;
@@ -43,9 +39,7 @@ struct UnkCaterzillaSegment_ovb0054 {
     u8 pad_0x428[0x38];
     bool field_0x460;
     u8 pad_0x461[3];
-    union {
-        u32 field_0x464;
-    };
+    u32 field_0x464;
 };
 static_assert(__builtin_offsetof(UnkCaterzillaSegment_ovb0054, field_0x464) == 0x464, "segment layout");
 
@@ -81,9 +75,7 @@ struct UnkCaterzillaSpawn2_ovb0054 {
     bool field_0x3de;
     bool field_0x3df;
     u8 pad_0x3e0[0x40];
-    union {
-        UnkCaterzillaSpawn2_ovb0054* next;  // 0x420
-    };
+    UnkCaterzillaSpawn2_ovb0054* next;  // 0x420
     f32 fTimeToRespawnAllCaterzillas;
     f32 field_0x42c;
     bool field_0x430;

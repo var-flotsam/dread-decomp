@@ -20,9 +20,7 @@ struct UnkEntry_0x98 {
 extern void* g_unk_7101cb5818[];
 
 struct UnkObject_71011ace00 : UnkBase_0x30_710025373c {
-    union {
-        base::global::CRntVector<UnkEntry_0x98> entries;
-    };
+    base::global::CRntVector<UnkEntry_0x98> entries;
 
     ~UnkObject_71011ace00() {
         vtable = &g_unk_7101cb5818[2];

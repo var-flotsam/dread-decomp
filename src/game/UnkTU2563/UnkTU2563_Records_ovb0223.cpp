@@ -421,9 +421,7 @@ inline UnkPart48::UnkPart48(const UnkPart48& other) { fn_71000cbae4(this, &other
 
 // base::global::CRntVector<u16>'s layout.
 struct UnkU16Array_b0223 {
-    union {
-        u16* data;
-    };
+    u16* data;
     u32 count;
     u32 capacity;
     u32 step;
@@ -714,7 +712,7 @@ bool fn_7100e3e5c8(UnkMinimapFile_b0223* self, const UnkMinimapLoadRequest_b0223
 using namespace base::global;
 
 // A string id whose destructor decrements and tests in two steps (the original reloads the id after the
-// decrement). Its pointer is stored bytewise, so the destructor of the moved-from id reloads the pool.
+// decrement).
 struct UnkMinimapId_b0223 {
     StringPoolEntry* data;
 

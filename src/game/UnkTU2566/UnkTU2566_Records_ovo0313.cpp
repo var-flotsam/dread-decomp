@@ -64,9 +64,7 @@ struct UnkIdRecord_o0313 {
 struct UnkIdRecordTable_o0313 {
     UnkIdRecord_o0313* records;
     u32* words;
-    union {
-        u32 field_0x10;
-    };
+    u32 field_0x10;
 };
 
 // Removes `it` by moving the last record (and its word) into its place.

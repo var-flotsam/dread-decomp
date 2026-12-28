@@ -15,11 +15,7 @@ struct UnkOwnedObj_7101025a9c {
 
 // An owning pointer: cleared, then its object deleted.
 struct UnkOwnedPtr_01025a9c {
-    // A union member (no type-based alias info): the array is reloaded after the pointer is
-    // cleared.
-    union {
-        UnkOwnedObj_7101025a9c* ptr;
-    };
+    UnkOwnedObj_7101025a9c* ptr;
 
     ~UnkOwnedPtr_01025a9c() {
         UnkOwnedObj_7101025a9c* p = ptr;
@@ -46,19 +42,16 @@ struct UnkTable_0x28_01025a9c {
     }
 };
 
+struct UnkOwnedPtrs_01025a9c : base::global::CRntVector<UnkOwnedPtr_01025a9c> {
+    ~UnkOwnedPtrs_01025a9c() { Free(); }
+};
+
 struct UnkObject_7101025a9c : UnkBase_0x58 {
-    union {
-        base::global::CRntVector<UnkOwnedPtr_01025a9c> objects;
-    };
-    // Destroyed before the array above, so both are destroyed by hand.
-    union {
-        UnkTable_0x28_01025a9c table;
-    };
+    UnkOwnedPtrs_01025a9c objects;
+    UnkTable_0x28_01025a9c table;
 
     inline ~UnkObject_7101025a9c() {
         vtable = &g_unk_7101cac688[2];
-        table.~UnkTable_0x28_01025a9c();
-        objects.Free();
     }
 };
 

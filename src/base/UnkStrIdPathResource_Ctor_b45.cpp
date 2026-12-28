@@ -12,11 +12,7 @@ struct UnkPathSource_b45a1 {
     u8 pad_0x0[0x10];
     base::global::CRntString text;  // 0x10
     u8 pad_0x40[0x4];
-    // A union member (no type-based alias info): the original reloads the source pointer after
-    // the increment.
-    union {
-        u32 use_count;  // 0x44
-    };
+    u32 use_count;  // 0x44
 };
 
 struct UnkPathSourceRef_b45a1 {

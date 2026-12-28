@@ -27,10 +27,7 @@ struct UnkQuarentineBody_ovb0127 {
 
 struct UnkQuarentineDoor_ovb0127 {
     u8 pad_0x0[0x30];
-    union {
-        UnkQuarentineOwner_ovb0127* owner;
-        UnkQuarentineBody_ovb0127* body;
-    };
+    UnkQuarentineOwner_ovb0127* owner;
     u8 pad_0x38[0x42];
     bool field_0x7a;
     u8 pad_0x7b[0x2a0 - 0x7b];
@@ -61,7 +58,7 @@ void fn_71007df218(UnkQuarentineDoor_ovb0127* self) {
             CAnimationComponent_SendActionToTrack(target, hash, 0xf4061ff25a2163d6, &mode, &params, &g_anim_time_ref_start, &mask);
         }
     }
-    if (auto* collision = self->body->collision)
+    if (auto* collision = reinterpret_cast<UnkQuarentineBody_ovb0127*>(self->owner)->collision)
         CCollisionComponent_SyncAnimationColliderTracks(collision);
     ApplyDoorOpenState(reinterpret_cast<UnkQuarentineDoor_b54*>(self), false);
 }

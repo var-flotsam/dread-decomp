@@ -3,8 +3,7 @@
 // through the sign of the difference (as in fn_7100354e10.cpp). The comparator type has external
 // linkage, so std::__sort keeps __insertion_sort_3 out of line as the game's copy does.
 //
-// The position's x and z are union members: their access type is then char, so a copy reads them
-// again after each store as in the game.
+// The position's z is a union member.
 //
 // The two insertion sorts are not exact: when the held entry is stored back, the original
 // addresses its middle words from the loop's base register, ours from the destination pointer.
@@ -15,9 +14,7 @@
 #include "types.h"
 
 struct UnkPos_71002aa690 {
-    union {
-        f32 x;
-    };
+    f32 x;
     f32 y;
     union {
         f32 z;

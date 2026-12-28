@@ -53,10 +53,7 @@ struct UnkActorDefMap {
     base::IAllocator* allocator;
     u32 flags;
     u32 count;
-    // A union member: the original rereads it after storing to an item while walking the map.
-    union {
-        u32 version;
-    };
+    u32 version;
     BlockPool pool;
 
     UnkActorDefMap()

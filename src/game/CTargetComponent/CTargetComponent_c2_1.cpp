@@ -9,15 +9,12 @@ using namespace unk_prop;
 using base::global::CRntString;
 
 
-// A shared record with a name; the use count is a union member, so the owner's pointer is
-// reloaded after the increment.
+// A shared record with a name.
 struct UnkNamed_7101181d70 {
     u8 unk_0x0[0x10];
     CRntString name;
     u8 unk_pad[0x44 - 0x10 - sizeof(CRntString)];
-    union {
-        u32 use_count;
-    };
+    u32 use_count;
 };
 
 struct UnkSub_7101181d70 {

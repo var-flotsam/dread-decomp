@@ -18,10 +18,7 @@ struct UnkChainReactionOwner_b54 {
 
 struct UnkChainReactionSwitcher_b54 {
     u8 pad_0x0[0x30];
-    union {
-        UnkWeakTarget* owner;
-        UnkChainReactionOwner_b54* owner_actor;
-    };
+    UnkChainReactionOwner_b54* owner;
 };
 
 static inline u64 StrIdHash_b54(const base::global::CStrId& id) {
@@ -30,8 +27,8 @@ static inline u64 StrIdHash_b54(const base::global::CStrId& id) {
 
 void fn_7100876a38(UnkChainReactionSwitcher_b54* self, const base::global::CStrId& first,
                    const base::global::CStrId& second) {
-    if (void* target = fn_71002b3b84(self->owner))
+    if (void* target = fn_71002b3b84(reinterpret_cast<UnkWeakTarget*>(self->owner)))
         fn_71009c0f1c(target, StrIdHash_b54(second));
-    if (void* target = self->owner_actor->field_0x220)
+    if (void* target = self->owner->field_0x220)
         UnkSpitSend(target, StrIdHash_b54(first), 0xf4061ff25a2163d6);
 }

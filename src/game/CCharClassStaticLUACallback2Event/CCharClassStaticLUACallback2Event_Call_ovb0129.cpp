@@ -18,15 +18,12 @@ using base::global::StrIdBase;
 extern "C" int __cxa_guard_acquire(u64* guard);
 extern "C" void __cxa_guard_release(u64* guard);
 
-// A string id's pooled data: its text at +0x10 and a count of reads at +0x44 (a union member: the
-// original reloads the id's data pointer after the increment).
+// A string id's pooled data: its text at +0x10 and a count of reads at +0x44.
 struct UnkLuaIdData_b0129 {
     u8 pad_0x0[0x10];
     CRntString text;
     u8 pad_0x40[0x4];
-    union {
-        s32 reads;
-    };
+    s32 reads;
 };
 
 struct UnkLuaId_b0129 {

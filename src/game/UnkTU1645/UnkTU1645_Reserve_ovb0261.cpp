@@ -13,8 +13,7 @@
 using namespace base::global;
 
 // A string id whose destructor decrements and tests in two steps (the original reloads the id
-// after the decrement). Its move stores the pointer bytewise, so the moved-from id's release
-// reloads the pool.
+// after the decrement).
 struct UnkReleasedId_b0261 {
     StringPoolEntry* data;
 
@@ -44,9 +43,7 @@ struct UnkOwnedObj_b0261 {
 };
 
 struct UnkOwnedSlot_b0261 {
-    union {
-        UnkOwnedObj_b0261* ptr;
-    };
+    UnkOwnedObj_b0261* ptr;
     UnkOwnedSlot_b0261(UnkOwnedSlot_b0261&& other) {
         UnkOwnedObj_b0261* p = other.ptr;
         other.ptr = nullptr;
@@ -92,9 +89,7 @@ void fn_7100ae3834(UnkOwnedMap_b0261* self, u32 capacity) {
 
 // An owned table of string ids, destroyed and freed with the slot.
 struct UnkKeyedSlot_b0261 {
-    union {
-        UnkKeyedStrIds* ptr;
-    };
+    UnkKeyedStrIds* ptr;
     UnkKeyedSlot_b0261(UnkKeyedSlot_b0261&& other) {
         UnkKeyedStrIds* p = other.ptr;
         other.ptr = nullptr;

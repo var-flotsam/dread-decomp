@@ -1100,16 +1100,10 @@ struct UnkOwnedVector_ovb0084 {
     }
 };
 
-// A word copied bytewise.
-struct UnkRawWord_ovb0084 {
-    u32 value;
-    UnkRawWord_ovb0084(const UnkRawWord_ovb0084& other) { value = other.value; }
-};
-
 // An entry of 0x38 bytes: a list of ids, a value and a name.
 struct UnkRedenkiNamedList_ovb0084 {
     UnkOwnedVector_ovb0084<u32> items;
-    UnkRawWord_ovb0084 field_0x28;
+    u32 field_0x28;
     base::UnkStrIdMember name;  // 0x30
 
     UnkRedenkiNamedList_ovb0084(UnkRedenkiNamedList_ovb0084&& other)

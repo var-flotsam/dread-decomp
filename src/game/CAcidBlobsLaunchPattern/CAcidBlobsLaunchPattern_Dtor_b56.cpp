@@ -13,12 +13,9 @@
 using base::global::StringPoolEntry;
 using base::global::StringPool;
 
-// The string id at +0xf0: its pointer is a union member (no type-based alias info), so the release
-// reloads it after the count decrement, as the original does.
+// The string id at +0xf0.
 struct UnkPatternStrId_b56a3 {
-    union {
-        StringPoolEntry* data;
-    };
+    StringPoolEntry* data;
     void Release() {
         if (StringPool* pool = g_string_pool) {
             if (data && data != &pool->empty) {

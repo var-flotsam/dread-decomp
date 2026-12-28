@@ -117,19 +117,11 @@ struct UnkEntryListNode_b0235 {
 
 struct UnkEntryList_b0235 {
     void** vtable;
-    union {
-        u32 count;
-    };
+    u32 count;
     UnkEntryListNode_b0235* head;
-    union {
-        UnkEntryListNode_b0235* tail;
-    };
-    union {
-        base::IAllocator* allocator;
-    };
-    union {
-        u32 flags;
-    };
+    UnkEntryListNode_b0235* tail;
+    base::IAllocator* allocator;
+    u32 flags;
 
     ~UnkEntryList_b0235() {
         vtable = reinterpret_cast<void**>(g_unk_7101aa9ac0 + 0x10);

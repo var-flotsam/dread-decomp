@@ -363,11 +363,7 @@ struct UnkRefCounted_b0011 {
     virtual void vf_0x0();
     virtual void vf_0x8();
     virtual void vf_0x10();  // destroys
-    // A union member: Clang gives union accesses no type-based alias info, so the pointer is
-    // reloaded after the count changes, as in the original.
-    union {
-        u32 ref_count;
-    };
+    u32 ref_count;
 };
 
 // A counted pointer; a copy takes the other's object when it has one.
@@ -430,9 +426,7 @@ struct UnkCopyVec_b0011 {
 
 struct UnkRefRecord10_b0011 {
     UnkRefPtr_b0011 ref;
-    union {  // stored without type-based alias info: the count is read again after it
-        u32 field_0x8;
-    };
+    u32 field_0x8;
 };
 using UnkRefRecord10Vec_b0011 = UnkCopyVec_b0011<UnkRefRecord10_b0011>;
 void fn_7100ecf4c8(UnkRefRecord10Vec_b0011* self, u32 n);

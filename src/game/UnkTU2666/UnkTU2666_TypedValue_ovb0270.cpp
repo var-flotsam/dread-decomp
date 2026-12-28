@@ -57,16 +57,7 @@ struct UnkRcBinding_b0163 {
 };
 
 s32 fn_7101095cf0(lua_State* L) {
-    union Slot {
-        Slot() {}
-        ~Slot() { id.~CStrId(); }
-        CStrId id;
-    } slot;
-    CStrId& id = slot.id;
-    id.data = nullptr;
-    if (!g_string_pool)
-        base::global::EnsureStringPool();
-    id.data = &g_string_pool->empty;
+    CStrId id;
     bool ok = false;
     {
         UnkTypedRef idRef = {base::reflection::ValueType<CStrId>(), &id};

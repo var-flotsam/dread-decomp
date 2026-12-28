@@ -17,9 +17,7 @@ struct UnkHudOwned_33a8 {
 
 // An owning pointer, as src/game/GUI/CHUD/CHUD_PushOwned.cpp spells it.
 struct UnkHudOwnedRef_33a8 {
-    union {
-        UnkHudOwned_33a8* ptr;
-    };
+    UnkHudOwned_33a8* ptr;
     explicit UnkHudOwnedRef_33a8(UnkHudOwned_33a8* p) : ptr(p) {}
     ~UnkHudOwnedRef_33a8() {
         UnkHudOwned_33a8* old = ptr;

@@ -17,9 +17,7 @@ struct UnkValueOps_71007a8eec {
 
 struct UnkValue_71007a8eec {
     void* storage;
-    union {
-        UnkValueOps_71007a8eec* ops;
-    };
+    UnkValueOps_71007a8eec* ops;
 
     ~UnkValue_71007a8eec() {
         if (ops) {

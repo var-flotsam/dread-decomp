@@ -95,12 +95,8 @@ struct UnkGuiNode_b0231 {
     u8 pad_0x20[0x10];
     base::IAllocator* slot_allocator;  // 0x30
     u8 pad_0x38[8];
-    union {
-        UnkGuiNode_b0231* list_next;       // 0x40
-    };
-    union {
-        UnkGuiNode_b0231* list_prev;       // 0x48
-    };
+    UnkGuiNode_b0231* list_next;  // 0x40
+    UnkGuiNode_b0231* list_prev;  // 0x48
     UnkGuiNode_b0231* chain_next;      // 0x50
 };
 

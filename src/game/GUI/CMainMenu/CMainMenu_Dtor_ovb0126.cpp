@@ -34,9 +34,7 @@ struct UnkMainMenuRefObj_ovb0126 {
     virtual void vf_0x0();
     virtual void vf_0x8();
     virtual void Delete();  // 0x10
-    union {
-        s32 ref_count;
-    };
+    s32 ref_count;
 };
 
 struct UnkMainMenuRef_ovb0126 {

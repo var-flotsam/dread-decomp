@@ -15,9 +15,7 @@ struct UnkTextEntry_l3a4774 {
     u8 pad_0x0[0x10];
     CRntString text;
     u8 pad_0x40[0x4];
-    union {
-        s32 ref_count;
-    };
+    s32 ref_count;
 };
 static_assert(__builtin_offsetof(UnkTextEntry_l3a4774, ref_count) == 0x44, "ref_count offset");
 

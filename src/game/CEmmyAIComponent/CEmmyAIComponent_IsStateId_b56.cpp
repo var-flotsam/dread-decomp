@@ -22,32 +22,13 @@ struct UnkEmmyStateIdTest_b56a3 {
     CBlackboard blackboard;
 };
 
-namespace {
-
-// A string id built empty inline (as CScenario.cpp's UnkScenarioEmptyStrId).
-struct UnkEmptyStrId_b56a3 {
-    union {
-        CStrId id;
-    };
-
-    UnkEmptyStrId_b56a3() {
-        id.data = nullptr;
-        if (!g_string_pool)
-            base::global::EnsureStringPool();
-        id.data = &g_string_pool->empty;
-    }
-    ~UnkEmptyStrId_b56a3() { id.~CStrId(); }
-};
-
-}  // namespace
-
 static inline __attribute__((always_inline)) bool IsStateId_b56a3(UnkEmmyStateIdTest_b56a3* self, const CStrId& want) {
-    UnkEmptyStrId_b56a3 value;
+    CStrId value;
     CBlackboard* blackboard = &self->blackboard;
     const CStrId& section = *reinterpret_cast<const CStrId*>(reinterpret_cast<char*>(&GameManagerIdTable()) + 0x1b58);
     if (CBlackboard::CSection* s = fn_7101047270(blackboard, section))
-        fn_710051d464(s, g_unk_71726e20a8, &value.id);
-    return value.id.data == want.data;
+        fn_710051d464(s, g_unk_71726e20a8, &value);
+    return value.data == want.data;
 }
 
 bool fn_7100543b30(UnkEmmyStateIdTest_b56a3* self) { return IsStateId_b56a3(self, *reinterpret_cast<const CStrId*>(g_unk_71726df1a0)); }

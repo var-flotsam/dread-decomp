@@ -20,9 +20,7 @@ struct UnkStringRecord_ovb0137 {
     u8 pad_0x0[0x10];
     CRntString text;
     u8 pad_0x40[4];
-    union {
-        u32 uses;  // 0x44
-    };
+    u32 uses;  // 0x44
 };
 
 struct UnkAudioPresetParams_ovb0137 {

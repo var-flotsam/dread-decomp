@@ -197,14 +197,12 @@ void fn_71011607ac(UnkLifeKill_ovb0000* self, bool flag, bool by_player) {
 
 struct UnkScriptCaller;
 
-// A shared record with a name; the use count is a union member.
+// A shared record with a name and a use count.
 struct UnkDamageNamed_ovb0000 {
     u8 unk_0x0[0x10];
     CRntString name;
     u8 unk_pad[0x44 - 0x10 - sizeof(CRntString)];
-    union {
-        u32 use_count;
-    };
+    u32 use_count;
 };
 
 struct UnkDamageSourceTarget_ovb0000 {

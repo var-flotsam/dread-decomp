@@ -125,23 +125,7 @@ void SetStrIdPathResourceFromResource(base::core::CAssetLink* self, base::core::
         self->resource = resource;
     }
     const UnkResourceIds_ovb0177* ids = reinterpret_cast<const UnkResourceIds_ovb0177*>(resource);
-    union Temps {
-        struct {
-            base::global::CStrId id;
-            base::global::CFilePathStrId path;
-        };
-        Temps() {}
-        ~Temps() {}
-    } t;
-    if (resource) {
-        new (&t.id) base::global::CStrId(ids->id);
-        new (&t.path) base::global::CFilePathStrId(ids->path);
-    } else {
-        new (&t.id) base::global::CStrId(base::global::CStrId::Empty());
-        new (&t.path) base::global::CFilePathStrId(g_empty_file_path_id);
-    }
+    base::core::AssetID t = resource ? base::core::AssetID(ids->id, ids->path) : base::core::AssetID();
     self->ids.id = t.id;
     self->ids.path = t.path;
-    t.path.~CFilePathStrId();
-    t.id.~CStrId();
 }

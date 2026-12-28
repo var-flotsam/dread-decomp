@@ -52,14 +52,6 @@ struct UnkUsable_laa0810 {
     UnkUsableOwner_laa0810* owner;
 };
 
-// Room for a string id built by the out-of-line constructor (fn_7100000850); it has no destructor, since
-// its string is always handed on.
-union UnkStrIdSlot_laa0810 {
-    CStrId id;
-    UnkStrIdSlot_laa0810() {}
-    ~UnkStrIdSlot_laa0810() {}
-};
-
 struct UnkUsableVec_laa0810 {
     f32 x;
     f32 y;
@@ -121,10 +113,6 @@ void fn_7100aa0810(UnkUsable_laa0810* self, const CStrId* prefix, CStrId* side, 
         fn_7100066630(&key, &copy);
         found = fn_7101176e78(reinterpret_cast<UnkStruct_7101176ea8*>(animation), reinterpret_cast<void*>(key), nullptr);
     }
-    if (found) {
-        UnkStrIdSlot_laa0810 slot;
-        CStrId_ConstructFromRntString(&slot.id, *name.Str(), true);
-        animation_id->Reset();
-        animation_id->data = slot.id.data;
-    }
+    if (found)
+        animation_id->ReleaseAndTake(CStrId(*name.Str(), true));
 }

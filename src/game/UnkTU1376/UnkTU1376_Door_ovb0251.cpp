@@ -56,18 +56,13 @@ using base::global::CStrId;
 // named values and the section setter of src/game/CDoorLifeComponent.cpp, and the state machine
 // at +0x420 (as there).
 struct UnkDoorCounted_b0251 : base::RefCounted {
-    union {
-        void* object;
-        u64 raw_object;
-    };
+    void* object;
 };
 
 using UnkRef = base::UnkRefPtrMember;
 
 struct UnkDoorHandle_b0251 {
-    union {
-        UnkDoorCounted_b0251* ptr;
-    };
+    UnkDoorCounted_b0251* ptr;
 };
 
 struct UnkDoorSlot_b0251 {

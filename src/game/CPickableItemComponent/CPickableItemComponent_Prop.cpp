@@ -17,9 +17,7 @@ struct UnkNamedData_9cf8f8 {
     u8 unk_0x0[0x10];
     CRntString text;
     u8 unk_0x40[0x4];
-    union {
-        u32 use_count;
-    };
+    u32 use_count;
 };
 
 struct UnkPickableItem_9cf8f8 {

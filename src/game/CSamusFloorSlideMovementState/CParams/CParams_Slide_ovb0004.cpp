@@ -575,9 +575,7 @@ struct UnkPathSource_ovb0004 {
     u8 pad_0x0[0x10];
     base::global::CRntString text;  // 0x10
     u8 pad_0x40[0x4];
-    union {
-        u32 use_count;  // 0x44
-    };
+    u32 use_count;  // 0x44
 };
 extern UnkPathSource_ovb0004* g_unk_717273b7d8 __attribute__((visibility("hidden")));
 

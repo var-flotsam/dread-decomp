@@ -398,14 +398,12 @@ void CBossAIComponent_UpdateDamageFX(UnkBossBlinkAI_ovb0102* self, f32 dt) {
 }
 
 // The pooled data behind an id as its text accessor sees it: the text at +0x10 and a count of the
-// reads at +0x44 (a union member: the original reloads the id after the increment).
+// reads at +0x44.
 struct UnkBossDeathIdText_ovb0102 {
     u8 pad_0x0[0x10];
     CRntString str;
     u8 pad_0x40[0x4];
-    union {
-        s32 reads;
-    };
+    s32 reads;
 };
 
 static inline const CRntString& IdText(const CStrId& id) {

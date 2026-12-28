@@ -14,9 +14,7 @@ struct UnkSecondaryBase_0x30_010233ec;
 
 struct UnkSecondaryBase_0x30_010233ec {
     void** vtable;
-    union {
-        base::global::CRntVector<u64> array;
-    };
+    base::global::CRntVector<u64> array;
 
     ~UnkSecondaryBase_0x30_010233ec() {
         vtable = &g_unk_7101cac6e8[2];

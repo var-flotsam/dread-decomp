@@ -14,14 +14,12 @@ using base::global::CStrId;
 namespace {
 
 // A string id's data as the name read sees it: the text at +0x10 and a use count at +0x44 that
-// every read bumps (a union member: the original reloads the id after the increment).
+// every read bumps.
 struct UnkStrIdText {
     u8 pad_0x0[0x10];
     const char* str;
     u8 pad_0x18[0x2c];
-    union {
-        s32 field_0x44;
-    };
+    s32 field_0x44;
 };
 
 const char* CStr(const CStrId& id) {

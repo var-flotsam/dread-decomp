@@ -11,11 +11,6 @@
 using base::global::StringPoolEntry;
 using base::global::StringPool;
 
-// The moved-from id is cleared through a union, so the pool is reloaded after the store.
-union UnkSmartLinkIdSlot_b49a1 {
-    StringPoolEntry* p;
-};
-
 struct UnkSmartLinkPathId_b49a1 {
     StringPoolEntry* data;
 
@@ -46,7 +41,7 @@ struct UnkSmartLinkPathId_b49a1 {
             }
             data = &pool->empty;
         }
-        reinterpret_cast<UnkSmartLinkIdSlot_b49a1*>(&data)->p = other.data;
+        data = other.data;
         other.data = &g_file_path_pool->empty;
         return *this;
     }

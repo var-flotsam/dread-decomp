@@ -14,10 +14,7 @@ struct UnkGuiIdData_b44a3 {
     u8 pad_0x0[0x10];
     CRntString text;
     u8 pad_0x40[0x4];
-    // A union member: the original reloads the id's data pointer after the increment.
-    union {
-        s32 reads;
-    };
+    s32 reads;
 };
 
 struct UnkGuiNamedNode_b44a3 {

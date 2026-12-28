@@ -49,9 +49,7 @@ struct UnkBeamBox_ovb0134 {
     u64 field_0x460;
     UnkBeamBox_ovb0134* callback_object;  // 0x468
     void (*callback)(UnkBeamBox_ovb0134*);  // 0x470
-    union {
-        CStrId id;  // 0x478
-    };
+    CStrId id;  // 0x478
 };
 static_assert(__builtin_offsetof(UnkBeamBox_ovb0134, id) == 0x478, "layout");
 

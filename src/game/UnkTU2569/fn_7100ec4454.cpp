@@ -43,6 +43,7 @@ struct UnkReport_lec4454 {
         UnkReportBody_lec4454 body;
     };
 
+    UnkReport_lec4454(u32 kind, CStrId a, CStrId b);
     UnkReport_lec4454(const UnkReport_lec4454& other) {
         fn_7100ec536c(reinterpret_cast<UnkPlayReportCopy*>(this), reinterpret_cast<const UnkPlayReportCopy*>(&other));
     }
@@ -53,6 +54,9 @@ static_assert(sizeof(UnkReport_lec4454) == 0x40, "");
 // The record as the constructor names it (src/game/UnkTU2569/UnkTU2569_Construct_lec489c.cpp).
 struct UnkIdRecord_lec489c;
 void fn_7100ec489c(UnkIdRecord_lec489c* self, u32 kind, const CStrId* a, const CStrId* b);
+inline UnkReport_lec4454::UnkReport_lec4454(u32 kind, CStrId a, CStrId b) {
+    fn_7100ec489c(reinterpret_cast<UnkIdRecord_lec489c*>(this), kind, &a, &b);
+}
 
 // The record as the header fill names it (src/game/UnkPlayReport.cpp).
 struct UnkPlayReport;
@@ -66,17 +70,6 @@ using UnkIdVec_ovb0245 = base::global::CRntVector<UnkIdEntryT_ovb0245<true>>;
 struct UnkIdOwner_ovb0245;
 void fn_7100ec4ad8(void* unused, UnkIdOwner_ovb0245* owner, UnkIdVec_ovb0245* src);
 using AppendEntriesNoArg_lec4454 = void (*)(UnkNoArg, UnkIdOwner_ovb0245*, UnkIdVec_ovb0245*);
-
-// Holds a report built by fn_7100ec489c and destroys it at the end of the scope.
-struct UnkReportHolder_lec4454 {
-    union {
-        UnkReport_lec4454 report;
-    };
-    UnkReportHolder_lec4454(u32 kind, CStrId a, CStrId b) {
-        fn_7100ec489c(reinterpret_cast<UnkIdRecord_lec489c*>(&report), kind, &a, &b);
-    }
-    ~UnkReportHolder_lec4454() { report.~UnkReport_lec4454(); }
-};
 
 // nn::prepo::PlayReport::Add with a float value (in the SDK this game links; lib/nnsdk's header lacks it).
 nn::Result PlayReportAddFloat_lec4454(nn::prepo::PlayReport* report, const char* key, f32 value) asm(
@@ -108,8 +101,7 @@ bool fn_7100ec4454(UnkReporter_lec4454* self, u32 kind, CStrId a, CStrId b,
                    base::global::CRntVector<UnkReportEntry_lec4454>* extra) {
     if (!self->enabled)
         return false;
-    UnkReportHolder_lec4454 holder(kind, a, b);
-    UnkReport_lec4454& report = holder.report;
+    UnkReport_lec4454 report(kind, a, b);
     if (!fn_7100ec32c0(reinterpret_cast<UnkPlayReport*>(&report), kind == 0))
         return false;
     if (extra)

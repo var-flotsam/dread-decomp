@@ -19,9 +19,7 @@ inline UnkPart48::UnkPart48(const UnkPart48& other) { fn_71000cbae4(this, &other
 
 // base::global::CRntVector<u16>'s layout.
 struct UnkU16Array {
-    union {
-        u16* data;
-    };
+    u16* data;
     u32 count;
     u32 capacity;
     u32 step;

@@ -31,9 +31,7 @@ struct UnkResource_b260 {
     u8 unk_0x0[0x10];
     CFilePathStrId path;  // 0x10
     u8 unk_0x18[0x3c];
-    union {
-        s32 ref_count;  // 0x54
-    };
+    s32 ref_count;  // 0x54
     u8 unk_0x58[0x20];
     s32 kind;  // 0x78
 };

@@ -20,11 +20,7 @@ struct UnkOwnedObj {
 
 // An owning pointer: cleared, then its object deleted.
 struct UnkOwnedPtr_fb4f70 {
-    // A union member (no type-based alias info): the array's count is reloaded after the
-    // pointer is cleared.
-    union {
-        UnkOwnedObj* ptr;
-    };
+    UnkOwnedObj* ptr;
 
     ~UnkOwnedPtr_fb4f70() {
         UnkOwnedObj* p = ptr;

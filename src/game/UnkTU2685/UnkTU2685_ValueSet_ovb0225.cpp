@@ -22,12 +22,8 @@ struct UnkValueElem_b0225 : base::reflection::UnkReflValue {
 static_assert(sizeof(UnkValueElem_b0225) == 0x18, "element layout");
 
 struct UnkValueSet_b0225 {
-    union {
-        CStrId name;  // 0x0
-    };
-    union {
-        CStrId key;  // 0x8
-    };
+    CStrId name;  // 0x0
+    CStrId key;  // 0x8
     base::global::CRntVector<UnkValueElem_b0225> values;  // 0x10
     base::global::CRntFile stream;                   // 0x38
     void* arg;                                   // 0x70

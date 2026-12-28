@@ -19,7 +19,7 @@ static_assert(sizeof(UnkSetElem_b0220c) == 0x40, "layout");
 using UnkSetVector_b0220c = base::global::CRntVector<UnkSetElem_b0220c>;
 
 // CRntVector's reallocation with the old element advanced where it is destroyed.
-static inline __attribute__((always_inline)) UnkSetElem_b0220c* MoveTo_b0220(UnkSetVector_b0220c* v,
+static inline UnkSetElem_b0220c* MoveTo_b0220(UnkSetVector_b0220c* v,
                                                                            u32 new_capacity) {
     UnkSetElem_b0220c* p =
         static_cast<UnkSetElem_b0220c*>(v->allocator->Allocate((u64)new_capacity * sizeof(UnkSetElem_b0220c), 8, v->flags));

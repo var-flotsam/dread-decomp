@@ -64,15 +64,12 @@ struct UnkCreditEntry_ovb0215 : UnkLanguageText {
     UnkCreditEntry_ovb0215(const UnkLanguageText& text) : UnkLanguageText(text) {}
 };
 
-// What a string id points at: the string at +0x10 and a count of the reads at +0x44 (a union member: the original
-// reloads the id after the increment).
+// What a string id points at: the string at +0x10 and a count of the reads at +0x44.
 struct UnkIdEntry_ovb0215 {
     u8 unk_0x0[0x10];
     CRntString buffer;
     u8 unk_0x40[4];
-    union {
-        u32 reads;
-    };
+    u32 reads;
 };
 
 // The id's string (counting the use), null for the empty id.

@@ -204,8 +204,6 @@ struct UnkHudIdValue_ovb0017 {
     CStrId id;
     u64 value;
 
-    // The value is copied bitwise: the original reloads the array's count and the string pool
-    // after storing it.
     UnkHudIdValue_ovb0017(const UnkHudIdValue_ovb0017& other) : id(other.id) {
         value = other.value;
     }
@@ -251,9 +249,7 @@ struct UnkHudOwned_ovb0017 {
 
 // An owning pointer, as src/game/GUI/CHUD/CHUD_PushOwned.cpp spells it.
 struct UnkHudOwnedRef_ovb0017 {
-    union {
-        UnkHudOwned_ovb0017* ptr;
-    };
+    UnkHudOwned_ovb0017* ptr;
     UnkHudOwnedRef_ovb0017(UnkHudOwnedRef_ovb0017&& other) {
         UnkHudOwned_ovb0017* p = other.ptr;
         other.ptr = nullptr;

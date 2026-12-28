@@ -17,9 +17,7 @@ struct UnkSPBTrack_b0058 {
     u8 pad_0x0[0x10];
     CRntString name;  // 0x10
     u8 pad_0x40[4];
-    union {  // no type-based alias info: the track pointer is reloaded after the increment
-        s32 uses;  // 0x44
-    };
+    s32 uses;  // 0x44
 };
 
 struct UnkSPBGunOwner_b0058 {

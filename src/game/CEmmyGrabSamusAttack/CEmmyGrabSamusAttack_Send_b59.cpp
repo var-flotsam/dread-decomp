@@ -26,9 +26,7 @@ struct UnkGrabIdData_b59a3 {
     u8 pad_0x0[0x10];
     CRntString str;
     u8 pad_0x40[0x4];
-    union {  // keeps the reload of the id's data the original has after the bump
-        s32 field_0x44;
-    };
+    s32 field_0x44;
 };
 
 struct UnkGrabId_b59a3 {

@@ -16,18 +16,13 @@
 using base::global::StringPoolEntry;
 using base::global::StringPool;
 
-// The moved-from id is cleared through a union, so its pool is reloaded after the store.
-union UnkRegistryIdSlot_b49 {
-    StringPoolEntry* p;
-};
-
 // As UnkResFactoryRegistry.cpp's UnkRegistryEntryId: released in two steps.
 template <StringPool** Pool>
 struct UnkRegistryEntryId {
     StringPoolEntry* data;
 
     UnkRegistryEntryId(UnkRegistryEntryId&& other) : data(other.data) {
-        reinterpret_cast<UnkRegistryIdSlot_b49*>(&other.data)->p = &(*Pool)->empty;
+        other.data = &(*Pool)->empty;
     }
     ~UnkRegistryEntryId() {
         if (StringPool* pool = *Pool) {

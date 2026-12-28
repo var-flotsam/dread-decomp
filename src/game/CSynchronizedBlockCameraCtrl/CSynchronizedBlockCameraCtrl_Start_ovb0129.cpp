@@ -104,9 +104,7 @@ struct UnkSyncArg_b0129 {
 struct UnkSyncSettings_b0129 {
     u8 pad_0x0[0x10];
     u8 body[0x34];
-    union {
-        s32 ref_count;  // 0x44
-    };
+    s32 ref_count;  // 0x44
 };
 
 struct UnkSyncPlayer2_b0129 {

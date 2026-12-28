@@ -11,9 +11,7 @@ struct UnkStrData_71000a5e00 {
     u8 pad_0x0[0x10];
     const char* str;
     u8 pad_0x18[0x2c];
-    union {
-        s32 field_0x44;
-    };
+    s32 field_0x44;
 };
 
 // A string handle: reading it bumps the data's use count.

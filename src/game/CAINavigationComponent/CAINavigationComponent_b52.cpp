@@ -37,10 +37,7 @@ struct UnkNavCallback_b52 {
     void** vtable;
     void* object;
     bool (*method)(UnkNavComponent_b50*, u32);
-    union {
-        u64 adjust;
-        UnkNavLink_b52* link;
-    };
+    UnkNavLink_b52* link;
 };
 
 // As src/game/CAINavigationComponent/CAINavigationComponent_b39.cpp and
@@ -104,9 +101,9 @@ void fn_71006f411c(UnkNavComponent_b52* self) {
     tail->on_a.vtable = g_unk_7101a2aef8 + 2;
     tail->on_b.vtable = g_unk_7101a6b780 + 2;
     tail->on_a.method = fn_71006f540c;
-    tail->on_a.adjust = 0;
+    tail->on_a.link = nullptr;
     tail->on_b.method = fn_71006f549c;
-    tail->on_b.adjust = 0;
+    tail->on_b.link = nullptr;
     tail->field_0xa8 = 0;
     tail->field_0xb0 = 0;
     tail->on_a.object = self;

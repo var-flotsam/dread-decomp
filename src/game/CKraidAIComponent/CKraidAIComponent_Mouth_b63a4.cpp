@@ -24,9 +24,7 @@ struct UnkKraidMouthIdData_b63a4 {
     u8 pad_0x0[0x10];
     const char* text;  // a CRntString starts here
     u8 pad_0x18[0x2c];
-    union {
-        s32 count;  // a union member: the original reloads around its stores
-    };
+    s32 count;
 };
 
 struct UnkKraidMouthId_b63a4 {

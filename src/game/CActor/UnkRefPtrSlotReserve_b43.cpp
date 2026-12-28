@@ -23,9 +23,7 @@ static inline void DeleteObject(UnkRefCounted30_b43a2* p) { delete p; }
 
 template <class Obj>
 struct RefSlot_b43a2 {
-    union {
-        Obj* ptr;
-    };
+    Obj* ptr;
 
     void Assign(Obj* p) {
         if (p) {

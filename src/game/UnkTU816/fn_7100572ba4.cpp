@@ -4,6 +4,7 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/color/CColor4F.h"
 #include "base/global/CStrId.h"
+#include "base/global/UnkTwoStepStrId.h"
 #include "base/math/CVector4D.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
@@ -131,15 +132,12 @@ static_assert(__builtin_offsetof(UnkEmmyOwner_l572ba4, mode) == 0x29f08, "UnkEmm
 // A material colour change as fn_71009271d4 builds it.
 struct UnkColorChange_l572ba4 {
     u8 pad_0x0[0x38];
-    union {
-        base::UnkStrIdMember id;  // 0x38
-    };
+    UnkStrIdTwoStep id;  // 0x38
     u8 pad_0x40[0x10];
     f32 duration;  // 0x50
     u8 pad_0x54[4];
 
     UnkColorChange_l572ba4() {}  // built by fn_71009271d4
-    ~UnkColorChange_l572ba4() { id.~UnkStrIdMemberOf(); }
 };
 
 struct UnkEmmyGlow_l572ba4 {

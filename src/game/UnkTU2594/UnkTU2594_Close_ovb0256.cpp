@@ -32,10 +32,7 @@ struct UnkSlotKey_b256 {
 };
 
 struct UnkSlot_b256 {
-    union {
-        UnkSlotKey_b256* key;  // 0x0
-        UnkSlotObj_b256* first;
-    };
+    UnkSlotKey_b256* key;  // 0x0
     UnkSlotObj_b256* parts[8];  // 0x8
     u32 field_0x48;
     u8 closed;  // 0x4c

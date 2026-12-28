@@ -42,9 +42,7 @@ struct UnkActor_71010d3508 {
     u8 unk_0x8[0x18];
     UnkXformNode node;
     u8 unk_0x130[0x24c];
-    union {
-        f32 field_0x37c;
-    };
+    f32 field_0x37c;
     u8 unk_0x380[0x8];
     base::math::Vector3 field_0x388;
 

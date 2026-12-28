@@ -14,20 +14,15 @@ using base::global::StringPool;
 // bumped whenever the string is read.
 struct UnkStringData_71005077f8 {
     u8 pad_0x0[0x8];
-    union {
-        s32 ref_count;
-    };
+    s32 ref_count;
     u8 pad_0xc[0x4];
     CRntString str;
     u8 pad_0x40[0x4];
-    union {
-        s32 field_0x44;
-    };
+    s32 field_0x44;
 };
 
 // A pooled string id. Its destructor is not needed here (the temporaries are emptied by the
-// move and the result is returned); the ref_count/field_0x44 unions keep the reloads the
-// original has.
+// move and the result is returned).
 struct UnkStrId_71005077f8 {
     UnkStringData_71005077f8* data;
 

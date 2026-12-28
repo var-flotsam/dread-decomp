@@ -10,10 +10,7 @@
 #include "types.h"
 
 struct UnkCounted_b45a2 : base::RefCounted {
-    union {
-        void* field_0x10;
-        u64 raw_0x10;
-    };
+    void* field_0x10;
 };
 
 using UnkRef = base::UnkRefPtrMember;

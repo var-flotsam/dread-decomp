@@ -36,7 +36,6 @@ void fn_710001871c(CRntSmallDictionary<CStrId, AssetTypePaths>* self) {
             CStrId* src = self->keys;
             u64 j = 0;
             for (u32 i = 0; i < self->count; ++i, ++j, ++src) {
-                asm("" : "+r"(src));  // the old keys are walked by pointer
                 new (&keys[j]) CStrId(*src);
                 src->~CStrId();
             }

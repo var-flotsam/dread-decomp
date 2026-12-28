@@ -10,10 +10,7 @@
 #include "types.h"
 
 struct UnkCountedHidrogiga_b47 : base::RefCounted {
-    union {
-        void* field_0x10;
-        u64 raw_0x10;
-    };
+    void* field_0x10;
 };
 
 using UnkRef = base::UnkRefPtrMember;
@@ -41,7 +38,7 @@ void fn_7100898498(UnkShootActivatorHidrogiga_b47* self, bool value) {
         self->state = 2;
     }
     auto* c = static_cast<UnkCountedHidrogiga_b47*>(self->handle.ptr);
-    if (!c || !c->raw_0x10)
+    if (!c || !c->field_0x10)
         return;
     // the original reloads the object after the test
     if (auto* target = reinterpret_cast<UnkHidrogigaTarget_b47*>(

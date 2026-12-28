@@ -10,10 +10,7 @@ struct UnkCounted_b260 {
     virtual void vf_0x0();
     virtual void vf_0x8();
     virtual void Destroy();  // vf_0x10
-    // A union member: the original reloads the node's value after the increment.
-    union {
-        s32 ref_count;       // 0x8
-    };
+    s32 ref_count;       // 0x8
 };
 
 struct UnkCountedNode_b260 {

@@ -139,9 +139,7 @@ struct UnkCamRef_b0101 {
     virtual void vf_0x0();
     virtual void vf_0x8();
     virtual void vf_0x10();
-    union {
-        s32 ref_count;
-    };
+    s32 ref_count;
 };
 
 // A file-path id released in two steps (the count reloaded after the decrement, as CStrId::Reset).

@@ -23,7 +23,6 @@ struct UnkCacheCursor_l0863d0 {
     bool Valid() const { return set && set->version == version; }
 
     // Moves to the next node; a set changed since the walk began ends it.
-    // CLEANUP(steering): barrier: keeps the walk's null test of a node the step already found not null
     void Next() {
         if (!Valid()) {
             node = nullptr;
@@ -39,12 +38,9 @@ struct UnkCacheCursor_l0863d0 {
             }
             node = set->buckets.data[bucket];
         }
-        // keeps the walk's own test of the node after each step
-        asm("" : "+r"(node));
     }
 };
 
-// CLEANUP(steering): barrier: keeps the walk's null test of a node the step already found not null
 void fn_71000863d0(UnkCacheSet_l0863d0* set) {
     UnkCacheCursor_l0863d0 cur(set->first_node, set, set->first_bucket);
     for (; cur.node; cur.Next()) {

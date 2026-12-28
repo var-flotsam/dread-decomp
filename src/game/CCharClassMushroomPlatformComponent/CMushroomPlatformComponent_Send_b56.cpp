@@ -26,10 +26,7 @@ struct UnkMushroomOwner_b56 {
 
 struct UnkMushroomPlatform_b56 {
     u8 pad_0x0[0x30];
-    union {
-        UnkMushroomOwner_b56* owner;
-        UnkWeakTarget* weak_owner;
-    };
+    UnkMushroomOwner_b56* owner;
 };
 
 void fn_710088b1f0(UnkMushroomPlatform_b56* self) {
@@ -40,7 +37,7 @@ void fn_710088b1f0(UnkMushroomPlatform_b56* self) {
                 UnkSpitSend(target, 0xe2ea001660c8ac66, 0xf4061ff25a2163d6);
         }
     }
-    if (void* target = fn_71002b3b84(self->weak_owner))
+    if (void* target = fn_71002b3b84(reinterpret_cast<UnkWeakTarget*>(self->owner)))
         fn_71009c0f1c(target, 0xb43f302c7cd8f802);
 }
 
