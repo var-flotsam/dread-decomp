@@ -13,6 +13,7 @@
 #include "game/CAbilityShinespark.h"
 #include "game/CActorComponent.h"
 #include "game/CArenaManager/CTunableArenaManager.h"
+#include "game/CArenaManager/UnkArenaEntry_ovb0108.h"
 #include "game/CArenaManager/UnkArenaItemDef_ovb0108.h"
 #include "game/CArenaManager/UnkArenaRefArray_ovb0108.h"
 #include "game/CArenaManager/UnkArenaRefObj_ovb0108.h"
@@ -39,27 +40,10 @@ class TRntString256;
 }  // namespace base::global
 extern template const CType& PrimitiveType<base::global::TRntString256>::Get();
 
-// An intrusively refcounted object.
-struct UnkArenaItemDef_ovb0108;
-
-struct UnkArenaEntry_ovb0108 {
-    base::UnkStrIdMember field_0x0;
-    UnkArenaRefArray_ovb0108 field_0x8;
-    base::UnkStrIdMember field_0x30;
-    base::UnkRefPtrMember field_0x38;
-    bool all_dead;  // 0x40
-    u8 unk_0x41[0xf];
-    base::UnkStrIdMember field_0x50;
-    UnkOwnedStrIdTable field_0x58;
-};
-static_assert(sizeof(UnkArenaEntry_ovb0108) == 0x80, "UnkArenaEntry_ovb0108 layout");
-
 struct UnkArenaItemName_ovb0108 {
     u8 unk_0x0[0x30];
     CStrId name;  // 0x30
 };
-
-struct UnkSwifterComponent_ovb0114;
 
 UnkSwifterActor_ovb0114** fn_71003df2d0(UnkSwifterMember_ovb0114* member);
 

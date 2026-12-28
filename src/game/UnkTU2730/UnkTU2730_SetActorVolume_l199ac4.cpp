@@ -20,17 +20,12 @@
 #include "game/UnkTU2523.h"
 #include "game/UnkTU2553.h"
 #include "game/UnkTU2730.h"
+#include "game/UnkVolumeSetting_l199ac4.h"
 #include "game/UnkVolumes_l199ac4.h"
 #include "game_s2/WeakHandle.h"
 #include "types.h"
 
 using base::reflection::ReflectedObject;
-
-// What a list entry keeps after its weak handle: the volumes and the fade time last set.
-struct UnkVolumeSetting_l199ac4 {
-    UnkVolumes_l199ac4 volumes;
-    f32 time;
-};
 
 struct UnkSoundCtl_l199ac4 {
     u8 pad_0x0[0xb34];

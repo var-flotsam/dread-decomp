@@ -11,15 +11,10 @@
 #include "game/UnkAudio_l199ac4.h"
 #include "game/UnkPositionalSound_l14bfac.h"
 #include "game/UnkSoundId_l199ac4.h"
+#include "game/UnkVolumeSetting_l199ac4.h"
 #include "game/UnkVolumes_l199ac4.h"
 #include "game_s2/WeakHandle.h"
 #include "types.h"
-
-// What a list entry keeps after its weak handle: the volumes and the fade time last set.
-struct UnkVolumeSetting_l199ac4 {
-    UnkVolumes_l199ac4 volumes;
-    f32 time;
-};
 
 struct UnkRefElem_l196ccc {
     base::RefCounted* ref;

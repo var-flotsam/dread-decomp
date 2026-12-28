@@ -4,11 +4,12 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
-#include "game/Array.h"
 #include "game/CBossAIComponent.h"
 #include "game/CNavMeshItemStage.h"
-#include "game/Link.h"
-#include "game/PathRecord.h"
+#include "game/CNavMeshItemStage/Array.h"
+#include "game/CNavMeshItemStage/Item.h"
+#include "game/CNavMeshItemStage/Link.h"
+#include "game/CNavMeshItemStage/PathRecord.h"
 #include "game/UnkNavMeshCell.h"
 #include "game/UnkNavMeshManager.h"
 #include "game/UnkTU364.h"
@@ -145,11 +146,6 @@ struct Owner {
     Array<Link> links;  // 0x188
 };
 static_assert(__builtin_offsetof(Owner, links) == 0x188, "Owner layout");
-
-struct Item {
-    u8 pad_0x0[0xc8];
-    Array<u16> cells;  // the mesh cells it covers
-};
 
 struct Stage {
     u8 pad_0x0[0x8];

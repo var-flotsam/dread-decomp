@@ -19,7 +19,7 @@ struct UnkModeOwner257 {
     s32 mode;  // 0xd8
 };
 
-struct UnkBlendLayer224;  // src/game/UnkUnit224/fn_710019db08.cpp
+struct UnkBlendLayer224;
 void fn_710019dbf4(UnkBlendLayer224* self);
 
 void fn_71001c465c(UnkModeOwner257* self, s32 mode) {

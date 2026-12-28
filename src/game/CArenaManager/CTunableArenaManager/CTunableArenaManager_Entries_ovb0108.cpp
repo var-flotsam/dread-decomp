@@ -14,6 +14,7 @@
 #include "base/reflection/ReflectedAttributes.h"
 #include "game/CAbilityShinespark.h"
 #include "game/CArenaManager/CTunableArenaManager.h"
+#include "game/CArenaManager/UnkArenaEntry_ovb0108.h"
 #include "game/CArenaManager/UnkArenaItemDef_ovb0108.h"
 #include "game/CArenaManager/UnkArenaRefArray_ovb0108.h"
 #include "game/CArenaManager/UnkArenaRefObj_ovb0108.h"
@@ -29,21 +30,6 @@
 
 #include "../../../game_s7/UnkIter.h"
 #include "game/UnkTypedValue.h"
-
-// An intrusively refcounted object.
-struct UnkArenaItemDef_ovb0108;
-
-struct UnkArenaEntry_ovb0108 {
-    base::UnkStrIdMember field_0x0;
-    UnkArenaRefArray_ovb0108 field_0x8;
-    base::UnkStrIdMember field_0x30;
-    base::UnkRefPtrMember field_0x38;
-    bool all_dead;  // 0x40
-    u8 unk_0x41[0xf];
-    base::UnkStrIdMember field_0x50;
-    UnkOwnedStrIdTable field_0x58;
-};
-static_assert(sizeof(UnkArenaEntry_ovb0108) == 0x80, "UnkArenaEntry_ovb0108 layout");
 
 __attribute__((flatten)) void CArenaManager_DestroyArenaEntry(char* self) {
     reinterpret_cast<UnkArenaEntry_ovb0108*>(self)->~UnkArenaEntry_ovb0108();

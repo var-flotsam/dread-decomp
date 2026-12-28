@@ -7,6 +7,7 @@
 #include "base/tunable/CTunable.h"
 #include "game/SetGraphicsSlotPointer.h"
 #include "game/UnkBindList_b0237.h"
+#include "game/UnkRect_l1da260.h"
 #include "game/UnkTU177.h"
 #include "game/UnkTU179.h"
 #include "game/UnkTU182.h"
@@ -51,10 +52,6 @@ extern UnkDockedFlags_l1da83c g_unk_716e596020 __attribute__((visibility("hidden
 extern u8 g_unk_716e59602c __attribute__((visibility("hidden")));
 extern f32 g_unk_716e596040 __attribute__((visibility("hidden")));
 
-struct UnkRect_l1da260 {
-    UnkTriple_l1da260 lo;  // x, y, w
-    UnkTriple_l1da260 hi;  // h, and two more
-};
 extern UnkRect_l1da260 g_unk_716e596540 __attribute__((visibility("hidden")));
 
 extern u8 g_unk_7101a1e968 __attribute__((visibility("hidden")));
