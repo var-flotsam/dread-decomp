@@ -9,20 +9,15 @@
 #include "base/math/Vector3.h"
 #include "game/CAnimationComponent.h"
 #include "game/UnkAIComponent.h"
+#include "game/UnkTU2702Component.h"
+#include "game/UnkTU2702ComponentVtbl.h"
+#include "game/UnkTU2702NavState.h"
+#include "game/UnkTU2702OptValue.h"
+#include "game/UnkTU2702Owner.h"
+#include "game/UnkTU2702Settings.h"
 #include "game/behaviortree/CFlyingFollowPathAction.h"
 #include "game_s2/UnkParams.h"
 #include "types.h"
-
-// A value with a flag saying whether it is set.
-struct UnkTU2702OptValue {
-    u32 value;
-    bool has = false;
-
-    void Set(u32 v) {
-        value = v;
-        has = true;
-    }
-};
 
 // What every navigation request asks for: optional values, each followed by whether it is set. It sits behind
 // the request's vtable; the offsets are the request's.
@@ -132,12 +127,6 @@ static_assert(__builtin_offsetof(UnkTU2702NavRequest4, has_0x10c) == 0x10c, "");
 static_assert(__builtin_offsetof(UnkTU2702NavRequest4, has_0x170) == 0x170, "");
 static_assert(sizeof(UnkTU2702NavRequest4) == 0x178, "");
 
-// What the navigation follows; its kind says how.
-struct UnkTU2702NavState {
-    u8 pad_0x0[0x10];
-    u32 kind;
-};
-
 // The counted handle target through which the navigation holds it; the object is at +0x10.
 struct UnkTU2702NavTarget : base::RefCounted {
     std::atomic<UnkTU2702NavState*> object;
@@ -145,39 +134,7 @@ struct UnkTU2702NavTarget : base::RefCounted {
     UnkTU2702NavState* Get() const { return object.load(std::memory_order_relaxed); }
 };
 
-struct UnkTU2702Owner {
-    u8 pad_0x0[0x220];
-    UnkActorTarget* animation;  // 0x220
-    u8 pad_0x228[0x298 - 0x228];
-    UnkNavigation* navigation;  // 0x298
-};
-
-struct UnkTU2702Settings {
-    u8 pad_0x0[0x49d];
-    bool field_0x49d;
-    u8 pad_0x49e[2];
-    u32 field_0x4a0;
-    u32 field_0x4a4;
-    u32 field_0x4a8;
-    u32 field_0x4ac;
-};
-
 struct UnkTU2702Component;
-struct UnkTU2702ComponentVtbl {
-    void* pad_0x0[0x440 / 8];
-    bool (*vf_0x440)(UnkTU2702Component* self);
-};
-
-struct UnkTU2702Component {
-    UnkTU2702ComponentVtbl* vtable;
-    u8 pad_0x8[0x28];
-    UnkTU2702Owner* owner;  // 0x30
-    u8 pad_0x38[0x1610 - 0x38];
-    UnkTU2702Settings* settings;  // 0x1610
-    u8 pad_0x1618[0x14688 - 0x1618];
-    bool field_0x14688;
-};
-static_assert(__builtin_offsetof(UnkTU2702Component, field_0x14688) == 0x14688, "");
 
 // The handle target of what the navigation follows, or null.
 static inline UnkTU2702NavTarget* CurrentTarget(UnkNavigation* navigation) {

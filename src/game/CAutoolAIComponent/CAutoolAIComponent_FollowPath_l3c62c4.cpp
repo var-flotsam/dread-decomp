@@ -15,6 +15,7 @@
 #include "game/CAnimationComponent.h"
 #include "game/CBlackboard.h"
 #include "game/UnkPointEntryB56.h"
+#include "game/UnkTimerB56.h"
 #include "game/UnkTypedValue.h"
 #include "game/UnkUnit443Vec3.h"
 #include "game/behaviortree/CBehavior.h"
@@ -47,13 +48,6 @@ static inline bool Near(f32 a, f32 b) {
 static inline bool operator==(const CVector3D& a, const CVector3D& b) {
     return Near(a.x, b.x) && Near(a.y, b.y) && Near(a.z, b.z);
 }
-
-struct UnkTimerB56 {
-    u8 pad_0x0[0x48];
-    u32 start;  // 0x48
-    u8 pad_0x4c[0x4];
-    u32 value;  // 0x50
-};
 
 bool fn_7100360120(UnkTimerB56* self);
 

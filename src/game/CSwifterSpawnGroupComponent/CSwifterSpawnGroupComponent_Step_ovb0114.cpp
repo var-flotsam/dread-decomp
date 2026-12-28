@@ -5,6 +5,8 @@
 #include "base/global/CRntString.h"
 #include "game/CActorComponent.h"
 #include "game/CBatalloonAIComponent.h"
+#include "game/UnkSwifterActor_ovb0114.h"
+#include "game/UnkSwifterMember_ovb0114.h"
 #include "types.h"
 
 using base::global::CRntString;
@@ -32,16 +34,6 @@ struct UnkSwifterDef_ovb0114 {
 struct UnkSwifterComponent_ovb0114 {
     u8 pad_0x0[0x18];
     UnkSwifterDef_ovb0114* def;  // 0x18
-};
-
-struct UnkSwifterActor_ovb0114 {
-    u8 pad_0x0[0x10];
-    UnkSwifterComponent_ovb0114* component;  // 0x10
-};
-
-// A spawned member (0x40 bytes); fn_71003df2d0 gives its actor.
-struct UnkSwifterMember_ovb0114 {
-    u8 pad_0x0[0x40];
 };
 
 struct UnkSwifterSpawnGroup_ovb0114 {

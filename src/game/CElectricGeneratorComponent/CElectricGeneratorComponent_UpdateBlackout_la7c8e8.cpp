@@ -18,6 +18,7 @@
 #include "game/UnkRecordArray_la7d13c.h"
 #include "game/UnkRenderManager.h"
 #include "game/UnkSubAreaManager_la7d13c.h"
+#include "game/UnkSwitchable_la7d13c.h"
 #include "game/UnkTU0.h"
 #include "game/UnkTU2577.h"
 #include "game/UnkTU2611.h"
@@ -32,13 +33,6 @@ using base::math::CVector4D;
 struct UnkScenarioKey_ovb0032;
 struct UnkScenarioLayer_ovb0032;
 struct UnkSubArea;
-
-struct UnkSwitchable_la7d13c {
-    void** vtable;
-    void vf_0x168(bool on) {
-        reinterpret_cast<void (*)(UnkSwitchable_la7d13c*, bool)>(vtable[0x168 / 8])(this, on);
-    }
-};
 
 // A record as this function reads it: its sub-area id first.
 struct UnkGeneratorRecordView_la7d13c {

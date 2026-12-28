@@ -20,6 +20,7 @@
 #include "game/UnkTU2578.h"
 #include "game/UnkTUProperty.h"
 #include "game/UnkSubId_7100fc4b34.h"
+#include "game/UnkToggleHolder_b0166.h"
 #include "types.h"
 #include "game/UnkTypedValue.h"
 
@@ -52,11 +53,6 @@ struct UnkGuiLabel_b0166 {
     u32 field_0x13c;
     u8 pad_0x140[0x46];
     u8 field_0x186;
-};
-
-struct UnkToggleHolder_b0166 {
-    u8 pad_0x0[0x18];
-    u8 toggle[0xf9];  // 0x18
 };
 
 struct UnkVideoList_b0166 {

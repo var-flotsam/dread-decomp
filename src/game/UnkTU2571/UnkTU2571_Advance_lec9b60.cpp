@@ -10,6 +10,7 @@
 #include "game/UnkTU0.h"
 #include "game/UnkTU2571.h"
 #include "game/UnkTU2578.h"
+#include "game/UnkToggleHolder_b0166.h"
 #include "types.h"
 
 using base::global::CRntString;
@@ -31,11 +32,6 @@ static inline UnkVideoManager* VideoManager() {
 struct UnkVideoEntry_b0166 {
     u32 video;
     u32 field_0x4;
-};
-
-struct UnkToggleHolder_b0166 {
-    u8 pad_0x0[0x18];
-    u8 toggle[0xf9];  // 0x18
 };
 
 struct UnkVideoList_b0166 {

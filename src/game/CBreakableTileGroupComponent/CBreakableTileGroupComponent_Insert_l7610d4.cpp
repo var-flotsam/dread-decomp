@@ -7,6 +7,7 @@
 #include "base/global/CStrId.h"
 #include "game/CBreakableTileGroupComponent.h"
 #include "game/UnkTileEntry_bt.h"
+#include "game/UnkTileEntry_l758e8c.h"
 #include "game/UnkTileRecordElem_b43a2.h"
 #include "types.h"
 
@@ -29,12 +30,6 @@ struct UnkTileRecordPush_l7615e8 {
 static_assert(sizeof(UnkTileRecordPush_l7615e8) == 0x48, "record layout");
 
 void fn_71007615e8(base::global::CRntVector<UnkTileRecordElem_b43a2>* array, UnkTileRecordPush_l7615e8* record);
-
-// An entry of a record's array; destroyed through its vtable.
-struct UnkTileEntry_l758e8c {
-    virtual ~UnkTileEntry_l758e8c();
-    u8 pad_0x8[0x38];
-};
 
 // The record's entries, freed with the record.
 struct UnkTileEntries_l758e8c {

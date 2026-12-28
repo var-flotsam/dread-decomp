@@ -19,6 +19,7 @@
 #include "game/UnkPart_la7d13c.h"
 #include "game/UnkRecordArray_la7d13c.h"
 #include "game/UnkSubAreaManager_la7d13c.h"
+#include "game/UnkSwitchable_la7d13c.h"
 #include "game/UnkTU0.h"
 #include "game/UnkTU2577.h"
 #include "game/UnkTU2611.h"
@@ -29,19 +30,10 @@
 
 using base::global::CStrId;
 
-
 struct UnkScenarioKey_ovb0032;
 struct UnkScenarioLayer_ovb0032;
 
 struct UnkSubArea;
-// The record's id for the scenario's layer of the given kind (as src/game/CSubAreaManager.cpp declares it).
-
-struct UnkSwitchable_la7d13c {
-    void** vtable;
-    void vf_0x168(bool on) {
-        reinterpret_cast<void (*)(UnkSwitchable_la7d13c*, bool)>(vtable[0x168 / 8])(this, on);
-    }
-};
 
 // A record as this function reads it: its sub-area id first.
 struct UnkGeneratorRecordView_la7d13c {

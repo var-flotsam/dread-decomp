@@ -19,6 +19,8 @@
 #include "game/CBlackboard.h"
 #include "game/CScenario.h"
 #include "game/CSpawnGroupComponent.h"
+#include "game/UnkSwifterActor_ovb0114.h"
+#include "game/UnkSwifterMember_ovb0114.h"
 #include "game/UnkTU341.h"
 #include "game/UnkTUProperty.h"
 #include "game/UnkTypedValue.h"
@@ -83,15 +85,6 @@ struct UnkArenaItemName_ovb0108 {
 
 struct UnkSwifterComponent_ovb0114;
 
-struct UnkSwifterActor_ovb0114 {
-    u8 pad_0x0[0x10];
-    UnkSwifterComponent_ovb0114* component;  // 0x10
-};
-
-// A spawned member (0x40 bytes); fn_71003df2d0 gives its actor.
-struct UnkSwifterMember_ovb0114 {
-    u8 pad_0x0[0x40];
-};
 UnkSwifterActor_ovb0114** fn_71003df2d0(UnkSwifterMember_ovb0114* member);
 
 struct UnkComponent_71011199cc;

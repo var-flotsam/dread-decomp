@@ -12,15 +12,11 @@
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/UnkTU57.h"
+#include "game/UnkTextWriter_b0166.h"
 #include "types.h"
 
 using base::global::CStrId;
 using base::reflection::ReflectedObject;
-
-struct UnkTextWriter_b0166 {
-    u8 unk_0x0[0xc];
-    char text[0x200];
-};
 
 struct UnkTypedValue_b0166 {
     ReflectedObject* type;
