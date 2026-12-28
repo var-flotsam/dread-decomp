@@ -35,9 +35,9 @@ UnkKeyedStrIdMapA_ovb0062* fn_7100251e10(UnkKeyedStrIdMapA_ovb0062* self, const 
     self->count = other->count;
     self->count = other->count;
     for (u64 i = 0; i < self->count; ++i) {
-        // Copy-constructs the key; the pointer is stored as bytes, so the count is reloaded.
+        // Copy-constructs the key; the count is reloaded.
         StringPoolEntry* data = other->keys[i].data;
-        __builtin_memcpy(&self->keys[i], &data, sizeof(data));
+        self->keys[i].data = data;
         if (&g_string_pool->empty != data)
             ++data->ref_count;
     }

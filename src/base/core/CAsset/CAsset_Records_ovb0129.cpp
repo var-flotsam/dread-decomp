@@ -38,12 +38,7 @@ static inline void CopyConstruct(CRntVector<CFilePathStrId>* self, const CRntVec
             for (;;) {
             }
         fn_7100018450(self, new_capacity);
-        // Copied bitwise, then the reference taken: count is reloaded after the store.
-        CFilePathStrId* slot = &self->data[self->count];
-        base::global::StringPoolEntry* value = p->data;
-        __builtin_memcpy(slot, &value, sizeof(value));
-        if (&g_file_path_pool->empty != value)
-            ++value->ref_count;
+        new (&self->data[self->count]) CFilePathStrId(*p);
         ++self->count;
     }
 }

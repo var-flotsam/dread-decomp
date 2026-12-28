@@ -44,10 +44,10 @@ void fn_7100096b54(UnkKeyedB0Array_b51* self) {
         self->allocator->Free(self->values);
     }
     if (u64* src = self->keys) {
-        // Copied bytewise: the original reloads the count after each key.
+        // The original reloads the count after each key.
         u64* dst = keys;
         for (u32 i = 0; i < self->count; ++i, ++dst, ++src)
-            __builtin_memcpy(dst, src, sizeof(u64));
+            *dst = *src;
         self->allocator->Free(self->keys);
     }
     self->values = values;

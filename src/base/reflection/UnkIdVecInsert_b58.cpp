@@ -1,7 +1,7 @@
 // Unit 83 (base::reflection): fn_71000ce49c and fn_71000d0c58 move a string id in at `index` of
 // an id vector, shifting the later ids up: base::global::CRntVector's Insert written out over the out-of-line Reserve. fn_71000ce49c works on
 // a CStrId vector (base::UnkStrIdVec, Reserve fn_710000542c), fn_71000d0c58 on a file-path id
-// vector (UnkResPathVec, Reserve fn_7100018450). Each shifted id is taken bitwise and its slot
+// vector (UnkResPathVec, Reserve fn_7100018450). Each shifted id is taken and its slot
 // released in two steps (decrement, then reload and test).
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkCloneRecords.h"
@@ -51,8 +51,8 @@ inline void Insert(Vec* self, base::UnkPooledString* value, u32 index) {
                 break;
         }
     }
-    // Copied bitwise: the original reloads the count after storing the id.
-    __builtin_memcpy(&(*data)[index], &value->data, sizeof(StringPoolEntry*));
+    StringPoolEntry** slot = &(*data)[index];
+    *slot = value->data;
     value->data = &(*Pool)->empty;
     ++self->count;
 }

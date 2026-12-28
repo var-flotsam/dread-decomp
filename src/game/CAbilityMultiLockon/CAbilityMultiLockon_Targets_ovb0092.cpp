@@ -80,7 +80,7 @@ struct UnkGrowArray_ovb0092 {
             T* dst = p;
             T* src = old;
             for (u32 i = 0; i < count; ++i, ++dst, ++src)
-                __builtin_memcpy(dst, src, sizeof(T));
+                *dst = *src;
             allocator->Free(data);
         }
         data = p;
@@ -252,7 +252,7 @@ void fn_710031a13c(UnkMultiLockon_ovb0092* self, UnkActor* actor, bool flag) {
         }
     fn_710031da18(reinterpret_cast<UnkSlotArray<UnkTag_710031da18>*>(&v), capacity);
     WeakHandle** slot = &v.data[v.count].p;
-    // Cleared as raw memory: the original reloads the count after it.
+    // The original reloads the count after it.
     *slot = {};
     AssignRef(slot, ref.p);
     ++v.count;

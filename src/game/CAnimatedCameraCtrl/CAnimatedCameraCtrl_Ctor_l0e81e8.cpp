@@ -56,7 +56,11 @@ struct UnkTriple_l0e81e8 {
     u64 field_0x8 = 0;
     u64 field_0x10 = 0;
 
-    void Clear() { __builtin_memset(this, 0, sizeof(*this)); }
+    void Clear() {
+        field_0x0 = 0;
+        field_0x8 = 0;
+        field_0x10 = 0;
+    }
 };
 
 using UnkScriptString_l0e81e8 = UnkBufferString<0x80, g_unk_7101a1b750>;
@@ -171,7 +175,6 @@ static_assert(__builtin_offsetof(UnkAnimatedCameraCtrl_l0e81e8, field_0x658) == 
 
 }  // namespace
 
-// CLEANUP(steering): fixed-store: the order of the constructor's stores into the members
 void fn_71010e81e8(void* self) {
     new (self) UnkAnimatedCameraCtrl_l0e81e8();
 }
