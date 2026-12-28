@@ -133,7 +133,8 @@ struct UnkEffectSink;
 // The kind-6 block handed to fn_71006f4b0c.
 struct UnkParams6_b0117 {
     void** vtable;
-    u8 field_0x8[13];
+    CVector3D field_0x8;
+    bool field_0x14;
     u8 pad_0x15[3];
     f32 field_0x18;
     u8 field_0x1c;
@@ -278,7 +279,8 @@ void fn_71003c9eac(UnkAutsharpAI_b0117* self, bool flag) {
         movement->vf_0x260();
     }
     UnkParams6_b0117 params;
-    __builtin_memset(params.field_0x8, 0, 13);
+    params.field_0x8 = {};
+    params.field_0x14 = false;
     params.vtable = g_unk_7101a25fb0 + 2;
     params.field_0x34 = 6;
     params.field_0x38 = self->field_0x14708;
@@ -412,9 +414,11 @@ struct UnkEffectParams2_b0117 {
     u8 pad_0xd[7];
     u8 field_0x14;
     u8 pad_0x15[3];
-    u8 field_0x18[13];
+    CVector3D field_0x18;
+    bool field_0x24;
     u8 pad_0x25[3];
-    u8 field_0x28[13];
+    CVector3D field_0x28;
+    bool field_0x34;
     u8 pad_0x35[3];
     u32 field_0x38;
 };
@@ -459,8 +463,10 @@ bool fn_71003cbb18(UnkAutsharpAI_b0117* self) {
         reinterpret_cast<u8*>(sink)[0x1c10] = 0;
         UnkEffectParams2_b0117 params;
         params.field_0x14 = 0;
-        __builtin_memset(params.field_0x18, 0, 13);
-        __builtin_memset(params.field_0x28, 0, 13);
+        params.field_0x18 = {};
+        params.field_0x24 = false;
+        params.field_0x28 = {};
+        params.field_0x34 = false;
         params.vtable = g_unk_7101a2e1c0 + 2;
         params.field_0x38 = 2;
         params.field_0x8 = 1.0f;
@@ -556,7 +562,8 @@ struct UnkEffectParams3_b0117 {
     u8 pad_0xd[7];
     u8 field_0x14;
     u8 pad_0x15[3];
-    u8 field_0x18[13];
+    CVector3D field_0x18;
+    bool field_0x24;
     u8 pad_0x25[3];
     base::math::Vector3 field_0x28;
     u8 field_0x34;
@@ -580,7 +587,8 @@ s32 fn_71003cca50(UnkAutsharpAI_b0117* self, UnkAutsharpEvent_b0117* event) {
             UnkEffectParams3_b0117 params;
             params.field_0xc = 0;
             params.field_0x14 = 0;
-            __builtin_memset(params.field_0x18, 0, 13);
+            params.field_0x18 = {};
+            params.field_0x24 = false;
             params.vtable = g_unk_7101a2e208 + 2;
             params.field_0x3d = 0;
             params.field_0x38 = 3;

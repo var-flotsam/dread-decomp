@@ -85,9 +85,7 @@ static inline u32 PosX(UnkActor* actor) {
 }
 
 static inline f32 AsF32(u32 bits) {
-    f32 value;
-    __builtin_memcpy(&value, &bits, 4);
-    return value;
+    return __builtin_bit_cast(f32, bits);
 }
 
 void CChozoCommanderLandingSlamAttack_UpdateStage(UnkSlamUpdate_A2_b75* self, f32 dt) {

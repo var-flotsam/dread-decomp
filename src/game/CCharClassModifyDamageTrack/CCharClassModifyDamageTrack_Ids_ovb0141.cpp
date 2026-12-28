@@ -28,8 +28,7 @@ static inline void PushBackMove(base::UnkStrIdVec* v, CStrId& id) {
         for (;;) {
         }
     v->Reserve(c);
-    __builtin_memcpy(&v->data[v->count], &id.data, 8);
-    id.data = &g_string_pool->empty;
+    CStrId::MoveConstruct(&v->data[v->count], id);
     ++v->count;
 }
 

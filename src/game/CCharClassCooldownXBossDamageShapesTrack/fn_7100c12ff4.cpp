@@ -4,23 +4,17 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkCloneRecords.h"
 #include "base/global/CStrId.h"
-#include "base/global/timeline/CTrack.h"
 #include "game/CCharClassCooldownXBossDamageShapesTrack.h"
 #include "game/CCharClassForceBumpFXTrack.h"
 #include "game/CCharClassIgnoreBumpFXTrack.h"
 #include "game/CCharClassModifyDamageTrack.h"
+#include "game/UnkRootFourIds.h"
 #include "types.h"
 
 using base::UnkStrIdVec;
 using base::global::CStrId;
 
-struct UnkStrIdRecordBase {
-    char* vtable;
-    u64 field_0x8;
-    u64 field_0x10;
-};
-
-struct UnkStrIdVecRecord : UnkStrIdRecordBase {
+struct UnkStrIdVecRecord : UnkRoot {
     CStrId field_0x18;
     UnkStrIdVec field_0x20;
 };
@@ -33,9 +27,8 @@ struct UnkStrIdRecord : UnkStrIdVecRecord {
 template <void** Vtable>
 static inline void CopyConstruct(UnkStrIdVecRecord* self,
                                  const UnkStrIdVecRecord* other) {
-    self->vtable = reinterpret_cast<char*>(g_unk_7101a1a138) + 0x10;
-    __builtin_memcpy(&self->field_0x8, &other->field_0x8, 0x10);
-    self->vtable = reinterpret_cast<char*>(Vtable + 2);
+    new (static_cast<UnkRoot*>(self)) UnkRoot(*other);
+    self->SetVtable(Vtable);
     new (&self->field_0x18) CStrId(other->field_0x18);
     new (&self->field_0x20) UnkStrIdVec(other->field_0x20);
 }
