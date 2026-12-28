@@ -13,6 +13,8 @@
 #include "base/math/CVector.h"
 #include "game/CBreakableTileGroup.h"
 #include "game/CNavMeshItemComponent.h"
+#include "game/UnkNavRefreshEntry.h"
+#include "game/UnkNavRefreshList.h"
 #include "game/UnkObject_0x100.h"
 #include "game/UnkActor_l28a764.h"
 #include "game/UnkRenderManager.h"
@@ -292,17 +294,6 @@ struct UnkMesh_l29a3c0 {
 };
 static_assert(__builtin_offsetof(UnkMesh_l29a3c0, regions) == 0x3d8, "UnkMesh_l29a3c0 layout");
 
-// The registry fn_71009c0ba4 returns: an array of entries, each holding the object to refresh at +0x10.
-struct UnkNavRefreshEntry {
-    u8 pad_0x0[0x10];
-    void* object;
-};
-struct UnkNavRefreshList {
-    UnkNavRefreshEntry** data;
-    u32 count;
-    UnkNavRefreshEntry** begin() const { return data; }
-    UnkNavRefreshEntry** end() const { return data + count; }
-};
 void fn_71009c0eb0(UnkOwner* self, u32 stage);  // switches the item to a stage
 
 // The entity a navmesh item belongs to.

@@ -13,6 +13,9 @@
 #include "game/behaviortree/CBehavior.h"
 #include "game/behaviortree/CFlyingFollowPathAction.h"
 #include "game/behaviortree/UnkHeldRef_l5a5b98.h"
+#include "game/behaviortree/UnkOptVec3_l5a5b98.h"
+#include "game/behaviortree/UnkParamList_l5a5b98.h"
+#include "game/behaviortree/UnkParamSlot_l5a5b98.h"
 #include "game_s2/UnkParams.h"
 #include "game_s2/WeakHandle.h"
 #include "types.h"
@@ -31,18 +34,6 @@ struct UnkOpt_l5a5b98 {
     }
 };
 
-struct UnkOptVec3_l5a5b98 {
-    base::math::Vector3 value;
-    bool has;
-
-    void Clear() {
-        value.x = 0.0f;
-        value.y = 0.0f;
-        value.z = 0.0f;
-        has = false;
-    }
-};
-
 // An optional path, 4-byte aligned.
 struct __attribute__((packed, aligned(4))) UnkOptPath_l5a5b98 {
     u64 value;
@@ -51,33 +42,6 @@ struct __attribute__((packed, aligned(4))) UnkOptPath_l5a5b98 {
     void Set(u64 v) {
         value = v;
         has = true;
-    }
-};
-
-struct UnkParamSlot_l5a5b98 {
-    bool flag;
-    u64 field_0x8;
-    u64 field_0x10;
-
-    void Clear() {
-        flag = false;
-        field_0x8 = 0;
-        field_0x10 = 0;
-    }
-};
-
-// A list the request owns, freed through its allocator.
-struct UnkParamList_l5a5b98 {
-    bool flag;
-    void* data;
-    u32 size;
-    u32 capacity;
-
-    void Clear() {
-        flag = false;
-        data = nullptr;
-        size = 0;
-        capacity = 0;
     }
 };
 

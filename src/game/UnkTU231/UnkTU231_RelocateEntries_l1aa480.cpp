@@ -1,6 +1,7 @@
 // Unit 231 (msapi::res::CCameraAnimationResource): moves the pointers in the resource block's
 // linked list of entries from one base address to another.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "game/UnkOwner_71001aa480.h"
 #include "types.h"
 
 struct UnkData_71001aa620;
@@ -13,11 +14,6 @@ struct UnkEntry_71001aa480 {
 struct UnkBlock_71001aa480 {
     u8 pad_0x0[0x8];
     UnkEntry_71001aa480* head;  // 0x8
-};
-
-struct UnkOwner_71001aa480 {
-    u8 pad_0x0[0x10];
-    UnkBlock_71001aa480* block;  // 0x10
 };
 
 void fn_71001aa620(UnkOwner_71001aa480* self, UnkData_71001aa620* data, u8* from, u8* to);

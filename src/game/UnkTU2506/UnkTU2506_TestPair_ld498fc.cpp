@@ -12,6 +12,7 @@
 #include "base/reflection/UnkReflCast.h"
 #include "game/CAbilityShinespark.h"
 #include "game/UnkBounds_ld47a40.h"
+#include "game/UnkPairTest_ld497b0.h"
 #include "game/UnkTU2506.h"
 #include "game/UnkTU2510.h"
 #include "game/UnkTU55.h"
@@ -186,17 +187,6 @@ struct UnkPair_ld498fc {
     ~UnkPair_ld498fc() { reinterpret_cast<UnkContact_ld498fc*>(storage)->~UnkContact_ld498fc(); }
 };
 static_assert(sizeof(UnkPair_ld498fc) == 0x60, "UnkPair_ld498fc layout");
-
-// The pair test's settings, held by reference as a capturing lambda would.
-struct UnkPairTest_ld497b0 {
-    UnkShape_ld47a40*& shape;
-    u32& value;
-    u32& layers;
-    u16& flags;
-    f32& time;
-    const UnkBounds_ld47a40& bounds;
-    UnkWorld_ld47a40* world;
-};
 
 static inline UnkCollider_ld498fc* AsCollider(UnkShape_ld47a40* shape) {
     return reinterpret_cast<UnkCollider_ld498fc*>(shape);
