@@ -49,18 +49,19 @@ struct UnkMultiLockon_l31a29c {
 static_assert(__builtin_offsetof(UnkMultiLockon_l31a29c, owner) == 0x600, "UnkMultiLockon_l31a29c layout");
 static_assert(__builtin_offsetof(UnkMultiLockon_l31a29c, marks) == 0x700, "UnkMultiLockon_l31a29c layout");
 
-void fn_710031a460(UnkMultiLockon_l31a29c* self, UnkActor* actor, bool flag);
+void fn_710031a460(UnkMultiLockon_ovb0092* self, UnkActor* actor, bool flag);
 
-void fn_710031a29c(UnkMultiLockon_l31a29c* self, bool forced) {
+void fn_710031a29c(UnkMultiLockon_ovb0092* ability, bool forced) {
+    auto* self = reinterpret_cast<UnkMultiLockon_l31a29c*>(ability);
     if (self->owner)
         fn_7100d7c828(self->owner, &g_unk_7101648dc8, false);
     for (UnkAimPair_l31a29c& pair : self->pairs)
-        fn_710031a460(self, pair.actor, !forced);
+        fn_710031a460(ability, pair.actor, !forced);
     if (!forced) {
         for (u32 i = 0; i < 5; ++i) {
             WeakHandle* slot = self->slots[i];
             if (slot && slot->target)
-                fn_710031965c(reinterpret_cast<UnkMultiLockon_ovb0092*>(self),
+                fn_710031965c(ability,
                               reinterpret_cast<UnkStruct_71002334fc*>(slot->target));
         }
         self->locked.Clear();

@@ -384,7 +384,8 @@ void fn_710096eee8(UnkUnit1442Step* self) {
 }
 
 // ---- b720 ----
-bool fn_71010ca5d8(void* target);
+struct UnkTurnMovement_l0ca5d8;  // src/game/CEnemyMovement/CEnemyMovement_NeedsTurn_l0ca5d8.cpp
+bool fn_71010ca5d8(UnkTurnMovement_l0ca5d8* movement);
 struct UnkEnemyMovement_f;
 bool fn_71010caa64(UnkEnemyMovement_f* self);
 
@@ -423,7 +424,7 @@ struct UnkUnit1442Turn {
 
 void fn_710096b720(UnkUnit1442Turn* self) {
     UnkAnimationComponent* animation = self->owner->animation;
-    if (!fn_71010ca5d8(self->target))
+    if (!fn_71010ca5d8(reinterpret_cast<UnkTurnMovement_l0ca5d8*>(self->target)))
         return;
     if (fn_71010caa64(reinterpret_cast<UnkEnemyMovement_f*>(self->target))) {
         if (!fn_710117b348(animation, fn_7100bf6df8()))

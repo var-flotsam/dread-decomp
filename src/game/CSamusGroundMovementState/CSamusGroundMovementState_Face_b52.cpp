@@ -56,6 +56,6 @@ void fn_710099d76c(UnkGroundMovementState_b52* self) {
         return;
     UnkActor* actor = self->actor;
     const base::math::Matrix44& n = fn_710002614c(reinterpret_cast<const base::math::Matrix44*>(actor->field_0x38));
-    base::math::Vector3 angles = ((base::math::Vector3(*)(const base::math::Vector3&))fn_710007a7f0)(base::math::Vector3(-n.m[2], -n.m[6], -n.m[10]));
+    base::math::Vector3 angles = fn_710007a7f0(base::math::Vector3(-n.m[2], -n.m[6], -n.m[10]));
     reinterpret_cast<UnkGroundSetAngles_b52>((*reinterpret_cast<void***>(actor))[0xd8 / 8])(actor, &angles, true);
 }

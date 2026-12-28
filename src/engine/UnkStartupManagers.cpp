@@ -94,7 +94,8 @@ void fn_7100deacd0(UnkGameManager* self);
 void fn_7100e00900(UnkGameManager* self, bool a, bool b);
 void fn_7100dfff10(UnkGameManager* self);
 
-void fn_7100ed4454(void* self);
+struct UnkShotManager_led4454;  // src/game/CShotManager/CTunableShotManager/CTunableShotManager_Ctor_led4454.cpp
+void fn_7100ed4454(UnkShotManager_led4454* self);
 
 struct UnkManager_7100863a8c;  // src/game/CCollisionComponent/fn_7100863a8c.cpp
 
@@ -133,7 +134,8 @@ void fn_7100adfb20(const UnkStartupFlags* flags, CFilePathStrId root) {
     fn_7100db256c(Singleton<void, 0x60, 0x3f, fn_7100db23bc>(g_unk_7172758b18));
     fn_7100deacd0(Singleton<UnkGameManager, 0x2b38, 0x3f, fn_7100de4b98>(g_unk_7101d47310));
     fn_7100e00900(g_unk_7101d47310, true, false);
-    Singleton<void, 0x1278, 0x3f, fn_7100ed4454>(g_unk_71726af0b0);
+    Singleton<UnkShotManager_led4454, 0x1278, 0x3f, fn_7100ed4454>(
+        reinterpret_cast<UnkShotManager_led4454*&>(g_unk_71726af0b0));
     Singleton<UnkManager_7100863a8c, 0x6b0, 0x3f, fn_7100d46804>(g_unk_71726a4788);
     fn_7100ebf558(Singleton<UnkNavMeshManager, 0x62ec8, 0x3f, fn_7100ebf278>(g_unk_71726a4510));
     fn_7100e1bf64(Singleton<void, 0xe0, 0x3f, fn_7100e1bca4>(g_unk_71726da048));

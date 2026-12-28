@@ -159,8 +159,8 @@ void fn_7100b3d6b8(UnkMapMenu_lb3d404* menu, f32 dt) {
         fn_7100b444ec(controller, &x, &y);
 
     self->pan_length = sqrtf(x * x + y * y);
-    f32 pan_x = x;
     f32 pan_y = y;
+    f32 pan_x = x;
     const f32 norm = sqrtf(x * x + y * y);
     if (norm != 0.0f) {
         pan_x /= norm;
@@ -168,25 +168,28 @@ void fn_7100b3d6b8(UnkMapMenu_lb3d404* menu, f32 dt) {
     }
     const f32 length = self->pan_length;
     const f32 ease = length * length * (2.0f - length);
-    pan_x *= ease;
-    pan_y *= ease;
     const f32 max_zoom = world->max_zoom;
-    const f32 headroom = (max_zoom * 0.5f - world->zoom) / max_zoom;
-    const f32 speed = (!self->held ? Tunables_lb3d6b8().pan_speed : Tunables_lb3d6b8().pan_speed_held) *
-                      (world->zoom + (headroom > 0.0f ? headroom : 0.0f));
-    position.x = view.offset.x + pan_x * speed;
-    position.y = view.offset.y + pan_y * speed;
+    const f32 half_zoom = max_zoom * 0.5f;
+    const CVector2D eased = CVector2D{pan_x, pan_y} * ease;
+    const f32 headroom = (half_zoom - world->zoom) / max_zoom;
+    const f32 extra_zoom = headroom > 0.0f ? headroom : 0.0f;
+    const f32 pan_speed = !self->held ? Tunables_lb3d6b8().pan_speed : Tunables_lb3d6b8().pan_speed_held;
+    position = view.offset + eased * (pan_speed * (world->zoom + extra_zoom));
     fn_7100e9405c(reinterpret_cast<UnkMinimapOwner_le9405c*>(world), &position);
 
     const bool zoom_in = input->IsDown(0x100000, 0xfd);
     const bool zoom_out = input->IsDown(0x200000, 0xfd);
     if (!zoom_in && !zoom_out)
         return;
-    const f32 amount = ((zoom_out ? 1.0f : 0.0f) - (zoom_in ? 1.0f : 0.0f)) * dt * world->zoom_rate;
-    const f32 zoom = world->zoom + amount * world->zoom;
+    const f32 grow = zoom_out ? 1.0f : 0.0f;
+    const f32 shrink = zoom_in ? 1.0f : 0.0f;
+    const f32 zoom_rate = world->zoom_rate;
+    const f32 old_zoom = world->zoom;
+    const f32 min_zoom = world->min_zoom;
+    const f32 zoom = old_zoom + (grow - shrink) * dt * zoom_rate * old_zoom;
     fn_7100e94054(reinterpret_cast<UnkMapTimersView_b43a3*>(world),
-                  zoom <= world->min_zoom ? world->min_zoom : zoom >= max_zoom ? max_zoom : zoom);
-    if (x == 0.0f && y == 0.0f && self->id.data != &g_string_pool->empty) {
+                  zoom <= min_zoom ? min_zoom : zoom >= max_zoom ? max_zoom : zoom);
+    if (y == 0.0f && x == 0.0f && self->id.data != &g_string_pool->empty) {
         fn_7100e90e6c(reinterpret_cast<UnkMinimapOwner*>(world));
         fn_7100e910fc(reinterpret_cast<UnkMapData*>(world), &self->target);
     }

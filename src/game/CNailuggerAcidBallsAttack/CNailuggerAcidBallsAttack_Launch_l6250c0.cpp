@@ -134,8 +134,7 @@ void fn_71006250c0(UnkNailAttack_ovb0134* attack, UnkNailPatternEntry_ovb0134* e
     position.y = 0.0f;
     position.z = 0.0f;
     fn_710117364c(self->owner->model, &point_key, reinterpret_cast<UnkGrappleAnswer_b50*>(&position));
-    // fn_710007a7f0 reads the direction in place (UnkTU54.h declares it by value).
-    Vector3 angles = reinterpret_cast<Vector3 (*)(const Vector3&)>(fn_710007a7f0)(direction);
+    Vector3 angles = fn_710007a7f0(direction);
     ball->SetPosition(&position, true);
     ball->SetRotation(&angles, true);
     movement->field_0x570 = false;

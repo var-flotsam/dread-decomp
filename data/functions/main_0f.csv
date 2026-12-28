@@ -5007,7 +5007,7 @@ address,size,name,name_source,subsystem,status
 0x7100fc24d0,296,fn_7100fc24d0,unknown,unknown,O
 0x7100fc2600,252,fn_7100fc2600,unknown,engine/reflection?,O
 0x7100fc2700,744,fn_7100fc2700,unknown,engine/reflection?,O
-0x7100fc29e8,848,fn_7100fc29e8,unknown,engine/reflection?,U
+0x7100fc29e8,848,fn_7100fc29e8,unknown,engine/reflection?,O
 0x7100fc2d40,624,fn_7100fc2d40,unknown,engine/reflection?,O
 0x7100fc2fb0,880,fn_7100fc2fb0,unknown,engine/reflection?,O
 0x7100fc3320,284,fn_7100fc3320,unknown,engine/reflection?,O

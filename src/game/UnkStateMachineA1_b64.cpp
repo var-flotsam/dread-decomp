@@ -876,7 +876,7 @@ struct UnkSmLockonEntry_A1_b64 {
     WeakHandle* owner;
     WeakHandle* target;
     u8 pad_0x10[0x18 - 0x10];
-    u64 id;
+    UnkActor* actor;  // 0x18
     u8 pad_0x20[0x30 - 0x20];
     ~UnkSmLockonEntry_A1_b64() {
         Drop_A1_b64(target);
@@ -948,12 +948,14 @@ struct UnkSmLockonActor_A1_b64 {
     UnkSmLockonAI_A1_b64* ai;
 };
 
-void fn_710031a13c(UnkSmLockon_A1_b64*, u64, bool);
+struct UnkMultiLockon_ovb0092;
+void fn_710031a13c(UnkMultiLockon_ovb0092* self, UnkActor* actor, bool flag);
 struct UnkBillboardCollision_ovb0137;
 struct UnkEntry;
 void CBillboardCollisionComponent_RemoveEntry(UnkBillboardCollision_ovb0137* self, UnkEntry* entry);
 
-void fn_7100319e98(UnkSmLockon_A1_b64* self, s32 reason) {
+void fn_7100319e98(UnkMultiLockon_ovb0092* ability, s32 reason) {
+    auto* self = reinterpret_cast<UnkSmLockon_A1_b64*>(ability);
     fn_71002fa068(self, reason);
     RequestState_A1_b64<7, 0x7fffffff>(&self->machine, 1);
     UnkSamusGunComponent_b50* gun = self->owner->gun;
@@ -970,7 +972,7 @@ void fn_7100319e98(UnkSmLockon_A1_b64* self, s32 reason) {
         UnkSmLockonEntry_A1_b64* end = self->entries + self->count;
         UnkSmLockonEntry_A1_b64* e = self->entries;
         do {
-            fn_710031a13c(self, e->id, false);
+            fn_710031a13c(ability, e->actor, false);
             if (Get_A1_b64(e->target) && Get_A1_b64(e->owner)) {
                 if (UnkSmLockonAI_A1_b64* ai =
                         reinterpret_cast<UnkSmLockonActor_A1_b64*>(Get_A1_b64(e->owner))->ai) {

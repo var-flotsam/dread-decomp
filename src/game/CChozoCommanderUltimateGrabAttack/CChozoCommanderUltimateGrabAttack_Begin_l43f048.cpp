@@ -249,9 +249,8 @@ static inline void Clear_l43f048(u8 (&bytes)[N]) {
         byte = 0;
 }
 
-// fn_710007a7f0 reads the direction in place (UnkTU54.h declares it by value).
 static inline Vector3 AngleOf_l43f048(const Vector3& direction) {
-    return reinterpret_cast<Vector3 (*)(const Vector3&)>(fn_710007a7f0)(direction);
+    return fn_710007a7f0(direction);
 }
 
 void fn_710043f048(UnkUltimateGrab_l43f048* self, u32, f32 distance, bool snap) {

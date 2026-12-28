@@ -22,6 +22,8 @@ using base::global::CStrId;
 
 struct UnkPlaythroughDef425;
 struct UnkPlaythroughEntry425;
+struct UnkPlaythroughEntry_A2_b69;
+struct UnkEntryAsset_l2f70b0;
 UnkPlaythroughEntry425* CPlaythroughDef_FindCheckpointDef(const UnkPlaythroughDef425* self, const u64* id);
 
 struct UnkRecordArrays_l2ef2d0;
@@ -75,6 +77,7 @@ struct UnkRecordMap_l2ebe84 {
     u32 capacity;
     u32 step;
 
+    UnkCheckpointRecord_l2ebe84** Begin() { return records; }
     UnkCheckpointRecord_l2ebe84** End() { return &records[count]; }
     UnkCheckpointRecord_l2ebe84** Find(const CStrId& key) {
         for (u64 i = 0; i < count; ++i)
@@ -84,7 +87,7 @@ struct UnkRecordMap_l2ebe84 {
     }
     UnkCheckpointRecord_l2ebe84*& Get(const CStrId& key) {
         u64 i = 0;
-        for (; i < count; ++i)
+        for (const u64 n = count; i != n; ++i)
             if (names[i] == key)
                 break;
         return records[i];
@@ -116,7 +119,7 @@ struct UnkPlaythrough_l2ebe84 {
 static_assert(__builtin_offsetof(UnkPlaythrough_l2ebe84, records) == 0x78, "playthrough layout");
 
 // The file path of a checkpoint's save.
-CFilePathStrId fn_71002ec304(UnkPlaythrough_l2ebe84* self, const CStrId* name);
+CFilePathStrId fn_71002ec304(UnkEntryAsset_l2f70b0* asset, const CStrId& entry_id);
 
 struct UnkRegistryVtable_l2ebe84 {
     void* pad_0x0[9];
@@ -128,23 +131,20 @@ struct UnkGameInfo_l2ebe84 {
     u32 version;
 };
 
-inline bool SaveExists_l2ebe84(const CFilePathStrId& path) {
-    UnkRegistry_0x70* reg = g_unk_7101d4b5a0;
-    if (!reg) {
-        reg = static_cast<UnkRegistry_0x70*>(AllocateObject(0x70, 0x3f));
-        fn_7100087388(reg);
-        g_unk_7101d4b5a0 = reg;
+inline UnkRegistry_0x70* FileRegistry_l2ebe84() {
+    if (!g_unk_7101d4b5a0) {
+        UnkRegistry_0x70* registry = static_cast<UnkRegistry_0x70*>(AllocateObject(0x70, 0x3f));
+        fn_7100087388(registry);
+        g_unk_7101d4b5a0 = registry;
     }
-    UnkStrPair_0x10 key;
-    fn_710008d2ec(&key, &path);
-    const bool exists = static_cast<UnkRegistryVtable_l2ebe84*>(reg->vtable)->exists(reg, &key);
-    fn_710008d8e8(reinterpret_cast<UnkStrIdPathPair*>(&key));
-    return exists;
+    return g_unk_7101d4b5a0;
 }
 
-bool fn_71002ebe84(UnkPlaythrough_l2ebe84* self) {
-    UnkPlaythroughDef_l2ebe84* def = self->def;
-    if (!def || !fn_710009d50c(def->vf_0x0(), fn_71002effc4()))
+bool fn_71002ebe84(UnkPlaythroughEntry_A2_b69* entry) {
+    UnkPlaythrough_l2ebe84* self = reinterpret_cast<UnkPlaythrough_l2ebe84*>(entry);
+    UnkPlaythroughDef_l2ebe84* object = self->def;
+    UnkPlaythroughDef_l2ebe84* def = object && fn_710009d50c(object->vf_0x0(), fn_71002effc4()) ? object : nullptr;
+    if (!def)
         return false;
 
     UnkCheckpointRecord_l2ebe84* prev = nullptr;
@@ -160,8 +160,7 @@ bool fn_71002ebe84(UnkPlaythrough_l2ebe84* self) {
         }
     }
 
-    UnkCheckpointRecord_l2ebe84** it = self->records.records;
-    for (UnkCheckpointRecord_l2ebe84** end = it + self->records.count; it != end; ++it) {
+    for (UnkCheckpointRecord_l2ebe84 **it = self->records.Begin(), **end = self->records.End(); it != end; ++it) {
         if (!CPlaythroughDef_FindCheckpointDef(reinterpret_cast<const UnkPlaythroughDef425*>(def),
                                                reinterpret_cast<const u64*>(&(*it)->name))) {
             (*it)->status = -1;
@@ -175,13 +174,22 @@ bool fn_71002ebe84(UnkPlaythrough_l2ebe84* self) {
             (*it)->result = -1;
             continue;
         }
-        CFilePathStrId path = fn_71002ec304(self, &(*it)->name);
-        if (SaveExists_l2ebe84(path)) {
+        CFilePathStrId path = fn_71002ec304(reinterpret_cast<UnkEntryAsset_l2f70b0*>(self), (*it)->name);
+        bool exists;
+        {
+            UnkRegistry_0x70* registry = FileRegistry_l2ebe84();
+            UnkStrPair_0x10 key;
+            fn_710008d2ec(&key, &path);
+            exists = static_cast<UnkRegistryVtable_l2ebe84*>(registry->vtable)->exists(registry, &key);
+            fn_710008d8e8(reinterpret_cast<UnkStrIdPathPair*>(&key));
+        }
+        if (exists) {
             const u64 saved = (*it)->version;
             const u32 current = static_cast<UnkGameInfo_l2ebe84*>(g_unk_71726ad550)->version;
             (*it)->status = 1;
+            s32& result = (*it)->result;
             if (saved == current) {
-                (*it)->result = 1;
+                result = 1;
             } else {
                 (*it)->error = -97;
                 (*it)->result = 0;
@@ -193,9 +201,10 @@ bool fn_71002ebe84(UnkPlaythrough_l2ebe84* self) {
         }
     }
 
-    for (it = self->records.records; it != self->records.End();) {
+    UnkRecordMap_l2ebe84* records = &self->records;
+    for (UnkCheckpointRecord_l2ebe84** it = records->records; records->End() != it;) {
         if ((*it)->error == -99)
-            it = self->records.Erase(it);
+            it = records->Erase(it);
         else
             ++it;
     }

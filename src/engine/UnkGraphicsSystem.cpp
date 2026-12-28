@@ -411,6 +411,7 @@ extern u32 g_unk_7101a1dbcc;
 struct UnkGfxFrameSource {
     u8 unk_0x0[0x2c];
     f32 field_0x2c;
+    f32 field_0x30;
 };
 
 // Values the device layer reads (through the GOT), changed under the mutex below.
