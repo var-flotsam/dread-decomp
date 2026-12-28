@@ -9,6 +9,7 @@
 #include "game/CAbilityGhostAura.h"
 #include "game/CAnimationComponent.h"
 #include "game/CCharClassTweakPlayRateTrack.h"
+#include "game/UnkAnimationComponent.h"
 #include "game/behaviortree/CBehavior.h"
 #include "game_s2/WeakHandle.h"
 #include "types.h"
@@ -16,7 +17,6 @@
 struct UnkSelf;
 struct UnkStruct_0x68;
 void fn_710068db84();
-struct UnkAnimationComponent;
 
 struct UnkGlobal2;
 extern char g_unk_7172703bd8[] __attribute__((visibility("hidden")));  // the bag key
@@ -38,7 +38,7 @@ struct UnkMaskTrack_A3_b73 {
 
 struct UnkMaskOwner_A3_b73 {
     u8 pad_0x0[0x220];
-    char* field_0x220;
+    UnkAnimationComponent* field_0x220;
 };
 
 struct UnkMaskTrackLink_A3_b73 {
@@ -86,7 +86,7 @@ void fn_710068ce30(UnkMaskStart_A3_b73* self) {
     bool kind = t->kind->kind == 0x9f3eb4d219b29df9;
     self->field_0x30 = 0;
     self->field_0x2c = kind;
-    fn_710033187c(reinterpret_cast<PropertyBag*>(self->owner->field_0x220 + 0x80),
+    fn_710033187c(reinterpret_cast<PropertyBag*>(self->owner->field_0x220->field_0x80),
                                 *reinterpret_cast<const base::global::CStrId*>(g_unk_7172703bd8), 1.0f);
     reinterpret_cast<UnkMaskTunable_A3_b73*>(&g_tunable_char_class_tweak_play_rate_track)->field_0xac = 1.0f;
 }

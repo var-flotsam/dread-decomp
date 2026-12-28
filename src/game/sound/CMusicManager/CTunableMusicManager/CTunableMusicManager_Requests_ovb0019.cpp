@@ -23,6 +23,7 @@
 #include "game/sound/CMusicManager.h"
 #include "game/sound/CMusicManager/CTunableMusicManager.h"
 #include "game/sound/UnkMusicPathVec.h"
+#include "reflected/base/snd/CSoundSystemATK/CTunableSoundSystemATK.h"
 #include "types.h"
 
 struct UnkSoundMgr;
@@ -382,7 +383,9 @@ void fn_7100fd613c(UnkMusicSlots_b0019* self, u32 index, bool immediate) {
         fn_7100fd8f98(reinterpret_cast<UnkNodeList_b0019*>(&self->slots[index]), last);
     } else if (index == 0 && immediate) {
         UnkSoundMgr* sound = g_unk_7101d4d820;
-        f32 volume = *reinterpret_cast<f32*>(reinterpret_cast<char*>(&g_tunable_sound_system_atk) + 0x3c);
+        const auto& tunable =
+            reinterpret_cast<const base::snd::CSoundSystemATK::CTunableSoundSystemATK&>(g_tunable_sound_system_atk);
+        f32 volume = tunable.fEnvironmentStreamsVolume;
         fn_71000fbe1c(reinterpret_cast<UnkRampTable*>(reinterpret_cast<char*>(sound) + 8), 5, volume, 0.5f);
     }
 }

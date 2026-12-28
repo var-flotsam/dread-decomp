@@ -4,6 +4,7 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 
 #include "base/reflection/ReflectedAttributes.h"
+#include "base/reflection/UnkReflTypedPtr.h"
 #include "base/reflection/UnkReflValue.h"
 #include "game/CActorComponent.h"
 #include "game/CCutsceneComponent.h"
@@ -24,7 +25,7 @@ struct UnkF32Pair_71001109c4 {
 // 0xa4 (an inline helper changes how the value is returned).
 #define UNK_SET_F32_PAIR(name, at)                                                                          \
     UnkReflValue name(void*, char* obj, UnkReflValue* const* args) {                                        \
-        char* target = *reinterpret_cast<char**>(obj + 8);                                                  \
+        char* target = static_cast<char*>(reinterpret_cast<base::reflection::UnkReflTypedPtr*>(obj)->ptr);  \
         UnkReflValue* arg = args[0];                                                                        \
         auto* field = reinterpret_cast<UnkF32Pair_71001109c4*>(target + at);                                \
         const UnkF32Pair_71001109c4* value = base::reflection::refl_ArgValue<UnkF32Pair_71001109c4>(arg); \
@@ -40,7 +41,7 @@ UNK_SET_F32_PAIR(fn_7100eaa2b0, 0xa4)
 // A getter (an invoker) returning the sum of the floats at 0x24 and 0x20 as a reflected float
 // (fn_7100110a98).
 UnkReflValue fn_7100110a98(void*, char* obj) {
-    char* target = *reinterpret_cast<char**>(obj + 8);
+    char* target = static_cast<char*>(reinterpret_cast<base::reflection::UnkReflTypedPtr*>(obj)->ptr);
     f32 value = *reinterpret_cast<f32*>(target + 0x24) + *reinterpret_cast<f32*>(target + 0x20);
     const base::reflection::CType* type = base::reflection::ValueType<f32>();
     UnkReflValue r;
@@ -63,7 +64,9 @@ static inline UnkReflValue MakeValue(T value) {
     return r;
 }
 
-static inline char* Target(char* obj) { return *reinterpret_cast<char**>(obj + 8); }
+static inline char* Target(char* obj) {
+    return static_cast<char*>(reinterpret_cast<base::reflection::UnkReflTypedPtr*>(obj)->ptr);
+}
 
 // Clear a word of the object and return 1 as an int.
 template <u32 Offset>

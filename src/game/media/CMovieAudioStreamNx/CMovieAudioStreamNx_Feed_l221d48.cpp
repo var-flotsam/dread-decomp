@@ -20,6 +20,7 @@ enum SampleFormat : int;
 #include "game/UnkTU0.h"
 #include "game/UnkTU58.h"
 #include "game/media/MovieBuffer.h"
+#include "game/media/UnkMedia324.h"
 #include "types.h"
 
 namespace nn::audio {
@@ -67,7 +68,7 @@ static_assert(__builtin_offsetof(UnkMovieAudioOut, opened) == 0x2b1, "layout");
 
 struct UnkMovieAudioStream_7100221d48 {
     u8 pad_0x0[0x30];
-    char* movie;  // 0x30
+    UnkMedia324* movie;  // 0x30
     u8 pad_0x38[0x10];
     s64 played_time;  // 0x48
     u8 pad_0x50[0xbd0];
@@ -177,7 +178,7 @@ s32 fn_7100221d48(UnkMovieAudioStream_b68a1* stream) {
 
         self->time = time;
         if (self->field_0xcf8 == -1) {
-            fn_7100220710(self->movie + 0xae0, time);
+            fn_7100220710(self->movie->field_0xae0, time);
             self->field_0xcf8 = self->time;
         }
         if (self->field_0xcf8 >= 0) {
@@ -190,10 +191,10 @@ s32 fn_7100221d48(UnkMovieAudioStream_b68a1* stream) {
             if (elapsed > played)
                 elapsed = played;
             s64 position = elapsed + first;
-            fn_710022073c(reinterpret_cast<UnkMovieClock_b50*>(self->movie + 0xae0), position, now, self->time);
+            fn_710022073c(reinterpret_cast<UnkMovieClock_b50*>(self->movie->field_0xae0), position, now, self->time);
             if (self->field_0xd00 == -1) {
                 self->field_0xd00 = fn_7100080b7c(g_unk_7101d47328);
-                fn_7100220710(self->movie + 0xae0, self->field_0xcf8);
+                fn_7100220710(self->movie->field_0xae0, self->field_0xcf8);
             }
         }
 
