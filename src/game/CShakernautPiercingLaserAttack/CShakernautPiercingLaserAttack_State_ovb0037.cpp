@@ -138,7 +138,7 @@ struct UnkShakernautPiercingLaserAttackAssign_ovb0037 : CAttack {
     u64 field_0xa8;
     u64 field_0xb0;
     u64 field_0xb8;
-    __attribute__((always_inline)) UnkShakernautPiercingLaserAttackAssign_ovb0037& operator=(
+    UnkShakernautPiercingLaserAttackAssign_ovb0037& operator=(
         const UnkShakernautPiercingLaserAttackAssign_ovb0037&) = default;
 };
 static_assert(__builtin_offsetof(UnkShakernautPiercingLaserAttackAssign_ovb0037, field_0xb8) == 0xb8, "layout");

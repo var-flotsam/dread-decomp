@@ -610,9 +610,7 @@ struct UnkRefCounted_ovb0198d {
     virtual void vf_0x0();
     virtual void vf_0x8();
     virtual void Delete();
-    union {
-        s32 ref_count;
-    };
+    s32 ref_count;
 };
 
 struct __attribute__((packed)) UnkWord_ovb0198d {

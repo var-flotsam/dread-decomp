@@ -17,9 +17,7 @@ struct UnkShootEntity {
     u8 unk_0x0[0x10];
     const char* name;  // 0x10
     u8 unk_0x18[0x2c];
-    union {
-        u32 activations;  // 0x44 (no type-based alias info: the original reloads after the count)
-    };
+    u32 activations;
 };
 
 struct UnkShootActor {

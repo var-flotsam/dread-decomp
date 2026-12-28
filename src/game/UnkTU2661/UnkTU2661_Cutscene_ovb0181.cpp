@@ -25,9 +25,7 @@ struct UnkSharedRep_b0181 {
     u8 pad_0x0[0x10];
     CRntString str;  // 0x10
     u8 pad_0x40[4];
-    union {
-        u32 ref_count;  // 0x44
-    };
+    u32 ref_count;  // 0x44
 };
 struct UnkSharedStr_b0181 {
     UnkSharedRep_b0181* rep;
@@ -330,9 +328,7 @@ struct UnkRefObj_b0181 {
     virtual void vf_0x0();
     virtual void vf_0x8();
     virtual void vf_0x10();
-    union {
-        s32 ref_count;  // 0x8
-    };
+    s32 ref_count;  // 0x8
 };
 
 struct UnkInner_b0181 {

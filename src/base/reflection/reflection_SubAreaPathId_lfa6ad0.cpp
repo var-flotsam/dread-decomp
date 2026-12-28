@@ -17,9 +17,7 @@ struct UnkNamedIdData_lfa6ad0 {
     CRntString name;  // 0x10
     u32 field_0x40;
     // A union member, so the count's store forces the reload of the id the original has.
-    union {
-        s32 use_count;  // 0x44
-    };
+    s32 use_count;  // 0x44
 };
 static_assert(__builtin_offsetof(UnkNamedIdData_lfa6ad0, use_count) == 0x44, "use_count");
 

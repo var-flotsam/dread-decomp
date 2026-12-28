@@ -236,9 +236,7 @@ struct UnkNode28_ovb0229 {
 
 struct UnkList28_ovb0229 {
     void* vtable;  // 0x0
-    union {
-        u32 count;  // 0x8
-    };
+    u32 count;  // 0x8
     UnkNode28_ovb0229* head;  // 0x10
     UnkNode28_ovb0229* tail;  // 0x18
     u32 flags;  // 0x20

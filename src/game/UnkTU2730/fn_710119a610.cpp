@@ -54,9 +54,7 @@ struct UnkIdText_l19a610 {
     u8 pad_0x0[0x10];
     CRntString text;
     u8 pad_0x40[4];
-    union {
-        u32 reads;
-    };
+    u32 reads;
 };
 
 static inline const CRntString* UseText(StringPoolEntry* data) {

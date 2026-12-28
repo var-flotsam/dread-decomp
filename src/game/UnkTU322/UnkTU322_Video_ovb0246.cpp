@@ -100,9 +100,7 @@ struct UnkCd80Render_b0246 {
     u8 pad_0x0[0x78];
     u8* field_0x78;
     u8 pad_0x80[8];
-    union {
-        u32 field_0x88;
-    };
+    u32 field_0x88;
 };
 
 struct UnkCd80Widget_b0246 {

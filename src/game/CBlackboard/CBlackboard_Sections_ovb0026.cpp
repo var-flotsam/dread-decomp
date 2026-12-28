@@ -320,9 +320,7 @@ struct UnkBlackboardUserInfo_b0026 {
     CRntString name;
     u8 pad_0x40[0x4];
     // A union member: the original reloads the pointer to it after the increment.
-    union {
-        s32 field_0x44;
-    };
+    s32 field_0x44;
 };
 
 struct UnkBlackboardUser_b0026 {

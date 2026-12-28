@@ -23,9 +23,7 @@ struct UnkIdData_b0086 {
     u8 pad_0x0[0x30];
     u64 hash;
     u8 pad_0x38[0x44 - 0x38];
-    union {
-        u32 use_count;
-    };
+    u32 use_count;
 };
 
 struct UnkAttackTarget_b0086 {
@@ -37,16 +35,12 @@ struct UnkAttackTarget_b0086 {
     virtual f32 vf_0x28(UnkActor* owner);
     virtual f32 vf_0x30(UnkActor* owner);
     u8 pad_0x8[0x30];
-    union {
-        UnkIdData_b0086* id;
-    };
+    UnkIdData_b0086* id;
 };
 
 struct UnkAttackAI_b0086 {
     u8 pad_0x0[0x1780];
-    union {
-        UnkIdData_b0086* id;
-    };
+    UnkIdData_b0086* id;
     u32 value;
 };
 
@@ -177,9 +171,7 @@ struct UnkIdText_b0086 {
     u8 pad_0x0[0x10];
     CRntString text;
     u8 pad_0x40[4];
-    union {
-        u32 reads;
-    };
+    u32 reads;
 };
 
 static inline const CRntString* UseText(UnkIdText_b0086* const* id) {
