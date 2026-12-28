@@ -13,10 +13,7 @@ using base::UnkStrIdMember;
 
 struct __attribute__((packed)) UnkEntry_b0249 {
     base::UnkStrIdMember id;  // 0x0
-    union {
-        void* owned;  // 0x8
-        f32* values;
-    };
+    f32* values;    // 0x8
     u32 count;      // 0x10
     s32 kind;       // 0x14
     u64 location;   // 0x18
@@ -38,9 +35,9 @@ void ResizeStrIdEntryArray(UnkEntryArray_b0249* self, u32 count) {
     } else if (old > count) {
         for (u64 i = count; i < self->count; ++i) {
             UnkEntry_b0249* e = &self->items[i];
-            if (e->owned) {
-                fn_7100083c00(e->owned);
-                e->owned = nullptr;
+            if (e->values) {
+                fn_7100083c00(e->values);
+                e->values = nullptr;
             }
             e->id.~UnkStrIdMember();
         }

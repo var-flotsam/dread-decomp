@@ -156,14 +156,9 @@ template <void** VTABLE>
 struct UnkRequest_b152 : UnkParamsVtable_b152 {
     ActionInsertRequest params = DefaultRequest_b152();  // 0x8
     u32 field_0x38;
-    u32 field_0x3c;
-    u32 field_0x40;
-    u32 field_0x44;
+    base::math::Vector3 field_0x3c;
 
-    UnkRequest_b152() {
-        field_0x38 = 3;
-        __builtin_memset(&field_0x3c, 0, 8);
-        field_0x44 = 0;
+    UnkRequest_b152() : field_0x38(3), field_0x3c(0.0f, 0.0f, 0.0f) {
         vtable = VTABLE + 2;
     }
 };
@@ -390,8 +385,7 @@ bool fn_71009e73cc(UnkMove_b152* self, UnkVec2_b152* out) {
     if (!cls)
         return true;
     if (fn_710117b348(static_cast<UnkAnimationComponent*>(cls), fn_7100d001f8())) {
-        u32 bits = 0x7f7fffff;
-        __builtin_memcpy(out, &bits, sizeof(bits));
+        out->x = 3.4028235e+38f;
         out->y = 0.0f;
         return true;
     }

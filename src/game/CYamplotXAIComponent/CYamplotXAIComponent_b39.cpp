@@ -2,7 +2,6 @@
 // (fn_710036932c) and the vtable it builds the members at +0x146c8 (fn_71006ec9f0) and +0x146f8
 // (fn_71006ed608), clears two 16-byte records, sets +0x14780 to -1, clears the 48 bytes after it,
 // builds the object at +0x147c8 (fn_71002b57bc), clears +0x148c8 and finishes with vtable slot 0x18.
-// The fields are addressed by offset, as in src/game/CCentralUnitAIComponent/fn_71004076e4.cpp.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CBehaviorTreeAIComponent.h"
 #include "game/CYamplotXAIComponent.h"
@@ -20,31 +19,39 @@ struct UnkZero16_yxa {
 };
 
 struct UnkZero48_yxa {
-    u64 words[6];
+    u32 words[12];
 };
-
-template <class T>
-static inline T& At_yxa(void* base, u64 offset) {
-    return *reinterpret_cast<T*>(reinterpret_cast<char*>(base) + offset);
-}
 
 struct UnkYamplotXAI_yxa {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10();
-    virtual void vf_0x18();
+    void** vtable;
+    u8 pad_0x8[0x146c0];
+    u8 field_0x146c8[0x30];
+    u8 field_0x146f8[0x30];
+    u8 pad_0x14728[8];
+    UnkZero16_yxa field_0x14730;
+    u8 pad_0x14740[0x30];
+    UnkZero16_yxa field_0x14770;
+    s32 field_0x14780;
+    UnkZero48_yxa field_0x14784;
+    u8 pad_0x147b4[0x14];
+    u8 field_0x147c8[0x100];
+    u32 field_0x148c8;
+
+    void vf_0x18() { reinterpret_cast<void (*)(UnkYamplotXAI_yxa*)>(vtable[0x18 / 8])(this); }
 };
+static_assert(__builtin_offsetof(UnkYamplotXAI_yxa, field_0x14770) == 0x14770, "layout");
+static_assert(__builtin_offsetof(UnkYamplotXAI_yxa, field_0x148c8) == 0x148c8, "layout");
 
 void fn_71006f3190(UnkYamplotXAI_yxa* self) {
     fn_710036932c(reinterpret_cast<UnkComponent_71004076e4*>(self));
-    At_yxa<void**>(self, 0) = g_unk_7101a6ae18 + 2;
-    fn_71006ec9f0(reinterpret_cast<char*>(self) + 0x146c8);
-    fn_71006ed608(reinterpret_cast<char*>(self) + 0x146f8);
-    At_yxa<UnkZero16_yxa>(self, 0x14730) = {};
-    At_yxa<UnkZero16_yxa>(self, 0x14770) = {};
-    At_yxa<u32>(self, 0x14780) = 0xffffffff;
-    At_yxa<UnkZero48_yxa>(self, 0x14784) = {};
-    fn_71002b57bc(reinterpret_cast<UnkObject_0x100*>(reinterpret_cast<char*>(self) + 0x147c8));
-    At_yxa<u32>(self, 0x148c8) = 0;
+    self->vtable = g_unk_7101a6ae18 + 2;
+    fn_71006ec9f0(self->field_0x146c8);
+    fn_71006ed608(self->field_0x146f8);
+    self->field_0x14730 = {};
+    self->field_0x14770 = {};
+    self->field_0x14780 = -1;
+    self->field_0x14784 = {};
+    fn_71002b57bc(reinterpret_cast<UnkObject_0x100*>(self->field_0x147c8));
+    self->field_0x148c8 = 0;
     self->vf_0x18();
 }
