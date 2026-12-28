@@ -6,6 +6,7 @@
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "game/CGrabComponent.h"
+#include "game/UnkAnimState_l1757f4.h"
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkTU2553.h"
 #include "types.h"
@@ -22,11 +23,6 @@ struct UnkKraidAI_b57a4 {
     UnkKraidOwner_b57a4* owner;
 };
 
-static inline u64 HashOf_b57a4(const void* obj, u32 offset) {
-    const CStrId* id = reinterpret_cast<const CStrId*>(reinterpret_cast<const char*>(obj) + offset);
-    return id->data->Key();
-}
-
 static inline void Send_b57a4(void* target, u64 hash, u64 kind, u32 m) {
     base::reflection::UnkReflTypeIdArg mode;
     mode.id = m;
@@ -38,7 +34,7 @@ static inline void Send_b57a4(void* target, u64 hash, u64 kind, u32 m) {
 void fn_71005fe634(UnkKraidAI_b57a4* self) {
     UnkAnimationComponent* target = self->owner->field_0x220;
     if (target && !fn_710117b348(target, fn_7100c38c48()))
-        Send_b57a4(target, HashOf_b57a4(target, 0x2b8), 0xf4061ff25a2163d6, 2);
+        Send_b57a4(target, reinterpret_cast<const UnkAnimState_l1757f4*>(target)->name_a.data->Key(), 0xf4061ff25a2163d6, 2);
 }
 
 // fn_71005fcc40: the component at +0x10 of the owner's +0x260 object, when it is a CCharClassGrabComponent (the

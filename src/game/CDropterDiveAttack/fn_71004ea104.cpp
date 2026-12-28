@@ -26,7 +26,8 @@ struct UnkDiveParams_l4ea104 {
     u32 field_0x18;
     bool field_0x1c;
     u8 pad_0x1d[3];
-    u8 field_0x20[16];
+    void* field_0x20;
+    void* field_0x28;
     bool field_0x30;
     u8 pad_0x31[3];
     u32 kind;  // 0x34
@@ -62,7 +63,6 @@ bool fn_71004ea914(UnkDropterDive_ovb0132* self);
 static inline f32 Sign(f32 v) { return (s32)((v > 0.0f) - (v < 0.0f)); }
 
 // NON_MATCHING(minor): the same instructions in another order or with other registers; passes tools/equiv_test.py.
-// CLEANUP(steering): fixed-store: two words of the dive parameters are cleared in one run
 void fn_71004ea104(UnkDropterDive_ovb0132* self, f32 dt) {
     fn_71003609a8(reinterpret_cast<UnkSpitAttack*>(self), dt);
     switch (self->state) {
@@ -77,7 +77,8 @@ void fn_71004ea104(UnkDropterDive_ovb0132* self, f32 dt) {
             void* navigation = self->owner->field_0x298;
             UnkDiveParams_l4ea104 params;
             params.field_0x30 = false;
-            __builtin_memset(params.field_0x20, 0, 16);
+            params.field_0x20 = nullptr;
+            params.field_0x28 = nullptr;
             params.vtable = g_unk_7101a25b10 + 2;
             params.field_0x39 = false;
             params.field_0x3b = false;

@@ -82,7 +82,7 @@ void fn_7100926874(UnkTable_926874* self, const UnkKey& key, u32 id, const CVect
         u32 n = e->field_0x4;
         Assign(s->field_0x240[n], e->field_0xc);
         if (UnkSlotTarget* t = s->field_0x2e0[n])
-            __builtin_memcpy(t->field_0x30, &e->field_0xc, sizeof(CVector4D));
+            *t->field_0x30 = e->field_0xc;
         break;
     }
     case 1: {
@@ -90,7 +90,7 @@ void fn_7100926874(UnkTable_926874* self, const UnkKey& key, u32 id, const CVect
         u32 n = e->field_0x4;
         Assign(s->field_0x14c[n], e->field_0xc);
         if (UnkSlotTarget* t = s->field_0x1f0[n])
-            __builtin_memcpy(t->field_0x30, &e->field_0xc, sizeof(CVector4D));
+            *t->field_0x30 = e->field_0xc;
         break;
     }
     }

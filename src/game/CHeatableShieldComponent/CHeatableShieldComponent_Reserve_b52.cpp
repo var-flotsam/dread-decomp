@@ -32,7 +32,7 @@ void fn_710086da20(UnkPropertyArrays* self, u32 capacity) {
         if (CStrId* old = self->ids) {
             u64 j = 0;
             for (u32 i = 0; i < self->count; ++i, ++j, ++old) {
-                __builtin_memcpy(&ids[j], old, sizeof(CStrId));
+                ids[j].data = old->data;
                 StringPool* pool = g_string_pool;
                 old->data = &pool->empty;
                 if ((pool = g_string_pool)) {

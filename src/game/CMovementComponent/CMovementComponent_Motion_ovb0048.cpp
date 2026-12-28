@@ -572,7 +572,9 @@ struct UnkSplitVec_ovb0048 {
     f32 z;
 
     void Clear() {
-        __builtin_memset(this, 0, sizeof(*this));
+        xy.x = 0.0f;
+        xy.y = 0.0f;
+        z = 0.0f;
     }
 };
 

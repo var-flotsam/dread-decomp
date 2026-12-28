@@ -54,18 +54,19 @@ struct UnkFreeCameraEntry_b0058 {
 
 using UnkFreeCameraList_b0058 = base::UnkVtableList<UnkFreeCameraEntry_b0058>;
 
-// The input state the frame's inputs are folded into (+0xbf0), cleared by the constructor as one block.
+// The input state the frame's inputs are folded into (+0xbf0), cleared by the constructor.
 struct UnkFreeCameraState_b0058 {
     u8 field_0xbf0;
     u8 field_0xbf1;
     bool field_0xbf2;
     u8 field_0xbf3;
-    u32 field_0xbf4;
-    u32 field_0xbf8;
-    u32 field_0xbfc;
-    u32 field_0xc00;
-    u8 unk_0xc04[0x9];
-    u8 pad_0xc0d[3];
+    f32 field_0xbf4;
+    f32 field_0xbf8;
+    f32 field_0xbfc;
+    f32 field_0xc00;
+    f32 field_0xc04;
+    f32 field_0xc08;
+    bool field_0xc0c;
 };
 
 // One input of the frame: the key (bit), its kind (1 pressed, 2 released) and its value.
@@ -152,7 +153,17 @@ static inline void ConstructRest(T* self) {
     self->entries.flags = 0x13;
     self->field_0x248 = -1;
     fn_71009ca9fc(self->member, "FreeCameraCtrl", 0x03f00f33);
-    __builtin_memset(&self->state, 0, 0x1d);  // up to +0xc0d
+    self->state.field_0xbf0 = 0;
+    self->state.field_0xbf1 = 0;
+    self->state.field_0xbf2 = false;
+    self->state.field_0xbf3 = 0;
+    self->state.field_0xbf4 = 0.0f;
+    self->state.field_0xbf8 = 0.0f;
+    self->state.field_0xbfc = 0.0f;
+    self->state.field_0xc00 = 0.0f;
+    self->state.field_0xc04 = 0.0f;
+    self->state.field_0xc08 = 0.0f;
+    self->state.field_0xc0c = false;
     self->field_0xc10 = 45.0f;
     self->field_0x28 = 6;
     self->field_0x284 = true;

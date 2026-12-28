@@ -179,7 +179,8 @@ static inline UnkShapeTester_A5_b68* Tester_l7399c4() {
 
 static inline base::math::Matrix44 Identity_l7399c4() {
     base::math::Matrix44 m;
-    __builtin_memset(&m, 0, sizeof(m));
+    for (f32& v : m.m)
+        v = 0.0f;
     m.m[15] = 1.0f;
     m.m[10] = 1.0f;
     m.m[5] = 1.0f;
@@ -192,7 +193,6 @@ static inline const UnkMtx34* AsMtx34_l7399c4(const base::math::Matrix44& m) {
     return reinterpret_cast<const UnkMtx34*>(&m);
 }
 
-// CLEANUP(steering): fixed-store: the identity matrix zeroed whole and then its diagonal stored (Identity_l7399c4)
 f32 fn_71007399c4(UnkFlockingSwarm_fsc* self, const CVector2D* pos) {
     f32 radius = self->vf_0x2d8();
     const f32 length = radius + radius;

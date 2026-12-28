@@ -28,7 +28,8 @@ struct UnkBombsParams_l5848f0 {
     u8 pad_0x15[0x7];
     bool field_0x1c;
     u8 pad_0x1d[0x3];
-    u64 field_0x20[2];
+    void* field_0x20;
+    void* field_0x28;
     bool field_0x30;
     u8 pad_0x31[0x3];
     u32 field_0x34;
@@ -67,7 +68,8 @@ struct UnkBombsParams_l5848f0 {
         field_0x34 = 1;
         field_0x30 = true;
         __builtin_memset(field_0x48, 0, 16);
-        __builtin_memset(field_0x20, 0, 16);
+        field_0x20 = nullptr;
+        field_0x28 = nullptr;
     }
     ~UnkBombsParams_l5848f0() {
         vtable = g_unk_7101a25b38 + 2;

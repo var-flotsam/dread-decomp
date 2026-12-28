@@ -56,6 +56,8 @@ void fn_71007d7724(UnkEmmyWakeUpComponent* self) {
     self->field_0x80 = g_unk_7101a20950 + 2;
     self->field_0xb8 = 0;
     self->field_0xc0 = g_unk_7101a22d48 + 2;
-    __builtin_memset(&self->field_0xc8, 0, 24);
+    self->field_0xc8 = 0;
+    self->field_0xd0 = 0;
+    self->field_0xd8 = 0;
     reinterpret_cast<void (*)(UnkEmmyWakeUpComponent*)>(self->vtable[3])(self);
 }

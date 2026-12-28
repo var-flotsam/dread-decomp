@@ -7,6 +7,7 @@
 // CPoisonFlyAIComponent_b36.cpp).
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
+#include "base/math/CVector.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "game/CAbilityShinespark.h"
 #include "game/CAutsharpAIComponent.h"
@@ -54,9 +55,11 @@ struct UnkPoisonFlyParams_b55 {
     u8 pad_0xd[7];
     u8 field_0x14;
     u8 pad_0x15[3];
-    u8 field_0x18[13];
+    base::math::CVector3D field_0x18;
+    bool field_0x24;
     u8 pad_0x25[3];
-    u8 field_0x28[13];
+    base::math::CVector3D field_0x28;
+    bool field_0x34;
     u8 pad_0x35[3];
     u32 field_0x38;
     u8 field_0x3c;
@@ -77,10 +80,12 @@ u32 fn_71006394d0(UnkPoisonFlyAI_b55* self, UnkPoisonFlyMessage_b55* msg) {
         UnkEffectSink* sink = self->owner->field_0x218;
         UnkPoisonFlyParams_b55 params;
         params.field_0x14 = 0;
-        __builtin_memset(params.field_0x18, 0, 13);
-        __builtin_memset(params.field_0x28, 0, 13);
-        params.field_0x8 = 0;
+        params.field_0x18 = {};
+        params.field_0x24 = false;
+        params.field_0x28 = {};
+        params.field_0x34 = false;
         params.vtable = g_unk_7101a2e208 + 2;
+        params.field_0x8 = 0;
         params.field_0x38 = 3;
         params.field_0x3c = 0;
         params.field_0x3d = 1;
