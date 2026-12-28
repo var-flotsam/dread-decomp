@@ -5,13 +5,10 @@
 #include <new>
 
 #include "game/UnkGroupArray_ovb0244.h"
+#include "game/UnkRec48_b0244.h"
 #include "game/UnkTU2506.h"
 #include "game_s2/WeakHandle.h"
 #include "types.h"
-
-struct UnkRec48_b0244 {
-    u64 unk_0x0[9];
-};
 
 struct UnkTargetSrc_b0244 {
     UnkRefObject* field_0x0;

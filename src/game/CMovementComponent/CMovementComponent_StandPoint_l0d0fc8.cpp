@@ -3,6 +3,9 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkDestructors.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkProbeMovement_ovb0048.h"
+#include "game/UnkProbeOwner_ovb0048.h"
+#include "game/UnkProbeShape_ovb0048.h"
 #include "game/UnkTU2510.h"
 #include "game/UnkAssignedSlot.h"
 #include "game/UnkTU365.h"
@@ -58,23 +61,6 @@ struct UnkProbeHit_l0d0fc8 {
     }
 };
 static_assert(sizeof(UnkProbeHit_l0d0fc8) == 0x48, "UnkProbeHit_l0d0fc8 layout");
-
-struct UnkProbeShape_ovb0048 {
-    u8 pad_0x0[0x60];
-    f32 height;
-};
-
-struct UnkProbeOwner_ovb0048 {
-    u8 pad_0x0[0x228];
-    UnkProbeShape_ovb0048* shape;  // 0x228
-    u8 pad_0x230[0x378 - 0x230];
-    u32 collision_mask;  // 0x378
-};
-
-struct UnkProbeMovement_ovb0048 {
-    u8 pad_0x0[0x30];
-    UnkProbeOwner_ovb0048* owner;  // 0x30
-};
 
 // Without a shape, `pos` itself. Otherwise the floor point found below `pos` (or `pos` lowered by
 // `depth` when there is none), raised by the shape's height; `found` and `out_hit` take the probe's result.

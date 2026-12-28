@@ -1,10 +1,7 @@
 // Unit 54: the product of two quaternions.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "game/UnkQuatMulVal.h"
 #include "types.h"
-
-struct UnkQuatMulVal {
-    f32 x, y, z, w;
-};
 
 UnkQuatMulVal fn_7100079de0(const UnkQuatMulVal* a, const UnkQuatMulVal* b) {
     UnkQuatMulVal r;

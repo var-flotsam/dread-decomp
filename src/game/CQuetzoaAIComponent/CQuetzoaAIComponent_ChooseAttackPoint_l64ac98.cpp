@@ -8,6 +8,7 @@
 #include "game/CQuetzoaAIComponent.h"
 #include "game/UnkActor.h"
 #include "game/UnkEnergyWaveAttack_ovb0102.h"
+#include "game/UnkQuetzoaAI_l646760.h"
 #include "game/UnkQuetzoaVec_A3_b76.h"
 #include "game_s2/UnkItem50.h"
 #include "types.h"
@@ -139,12 +140,6 @@ inline UnkQuetzoaVec_A3_b76 NearestOnPath_l64ac98(UnkQuetzoaAI_l64ac98* self, co
     return fn_710064b0b4(reinterpret_cast<UnkQuetzoaDodgeAI_A3_b76*>(self),
                          reinterpret_cast<const UnkQuetzoaPos_A3_b76&>(point));
 }
-
-// As src/game/behaviortree/CQuetzoaFollowInPathAction/CQuetzoaFollowInPathAction_Start_l646760.cpp declares it.
-struct UnkQuetzoaAI_l646760 {
-    u8 pad_0x0[0x14ae8];
-    bool following;  // 0x14ae8
-};
 
 bool fn_710064ac98(UnkQuetzoaAI_l646760* ai) {
     UnkQuetzoaAI_l64ac98* self = reinterpret_cast<UnkQuetzoaAI_l64ac98*>(ai);

@@ -8,6 +8,7 @@
 #include "game/UnkActor.h"
 #include "game/UnkXformNode.h"
 #include "game/behaviortree/CQuetzoaFollowInPathAction.h"
+#include "game/behaviortree/UnkQuetzoaFollowInPath_l646760.h"
 #include "game_s2/UnkParams.h"
 #include "game_s2/WeakHandle.h"
 #include "types.h"
@@ -124,15 +125,6 @@ struct UnkQuetzoaOwner_l646760 {
     ReflectedObject* ai;  // 0x240
     u8 pad_0x248[0x298 - 0x248];
     void* navigation;  // 0x298
-};
-
-struct UnkQuetzoaFollowInPath_l646760 {
-    u8 pad_0x0[0x18];
-    UnkQuetzoaOwner_l646760* owner;  // 0x18
-    u8 pad_0x20[0xc];
-    f32 distance;  // 0x2c
-    f32 facing;    // 0x30
-    bool arrived;  // 0x34
 };
 
 void fn_71006469ac(UnkQuetzoaFollowInPath_l646760* self) {

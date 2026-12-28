@@ -17,6 +17,7 @@
 #include "game/UnkGameManager.h"
 #include "game/UnkPartList_la7d13c.h"
 #include "game/UnkPart_la7d13c.h"
+#include "game/UnkRecordArray_la7d13c.h"
 #include "game/UnkTU0.h"
 #include "game/UnkTU2577.h"
 #include "game/UnkTU2611.h"
@@ -44,11 +45,6 @@ struct UnkSwitchable_la7d13c {
 // A record as this function reads it: its sub-area id first.
 struct UnkGeneratorRecordView_la7d13c {
     CStrId id;
-};
-
-struct UnkRecordArray_la7d13c {
-    UnkGeneratorRecord_ovb0120* data;
-    u32 count;
 };
 
 struct UnkSubAreaManager_la7d13c {

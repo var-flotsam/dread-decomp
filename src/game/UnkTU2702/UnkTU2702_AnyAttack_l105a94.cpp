@@ -4,15 +4,11 @@
 #include "base/UnkVtableList.h"
 #include "game/CAttack.h"
 #include "game/UnkActor.h"
+#include "game/UnkQueryNode_l696088.h"
+#include "game/UnkQueryRef_l696088.h"
 #include "game/UnkTU394.h"
 #include "game_s2/UnkRefObject.h"
 #include "types.h"
-
-// A node of the list below: its link to the next node is at +8.
-struct UnkQueryNode_l696088 {
-    u64 field_0x0;
-    UnkQueryNode_l696088* next;
-};
 
 // A list of nodes freed through the allocator.
 struct UnkQueryNodeList_l696088 : base::UnkVtableList<void> {
@@ -27,17 +23,6 @@ struct UnkQueryNodeList_l696088 : base::UnkVtableList<void> {
         count = 0;
         head = nullptr;
         tail = nullptr;
-    }
-};
-
-// A counted reference released on destruction.
-struct UnkQueryRef_l696088 {
-    UnkRefObject* p;
-    ~UnkQueryRef_l696088() {
-        if (p) {
-            if (--p->ref_count == 0)
-                p->vf_0x10();
-        }
     }
 };
 

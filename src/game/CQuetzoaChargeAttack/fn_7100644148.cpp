@@ -14,6 +14,7 @@
 #include "game/UnkChargeAnim_l644148.h"
 #include "game/UnkChargeVec_l644148.h"
 #include "game/UnkChargeVtable_l644148.h"
+#include "game/UnkQuetzoaChargeAttack_l644148.h"
 #include "game/behaviortree/CSwitchBetweenAIModesAction.h"
 #include "game_s2/UnkParams.h"
 #include "game_s2/UnkSpitAttack.h"
@@ -38,15 +39,6 @@ struct UnkChargeQuery_l644148 {
           field_0x34(0) {
         field_0x14 = 1;
     }
-};
-
-struct UnkQuetzoaChargeAttack_l644148;
-
-struct UnkQuetzoaChargeAttack_l644148 {
-    const UnkChargeVtable_l644148* vtable;
-    UnkActor* owner;  // 0x8
-    u8 pad_0x10[0x20];
-    UnkChargeVec_l644148 origin;  // 0x30
 };
 
 bool fn_71006444ac(UnkQuetzoaChargeAttack_l644148* self, const UnkChargeVec_l644148* from,

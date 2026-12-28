@@ -3,6 +3,7 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkBounds_ld47a40.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkRecordIter_ld47a40.h"
 #include "game/UnkScenarioSub.h"
 #include "game/UnkTU2178.h"
 #include "game/UnkTU2506.h"
@@ -46,22 +47,6 @@ struct UnkShape_ld47a40 {
 struct UnkShapeRecord_ld47a40 {
     u8 pad_0x0[0x10];
     UnkShape_ld47a40* shape;
-};
-
-// Walks a list of record slots, skipping the empty ones.
-struct UnkRecordIter_ld47a40 {
-    UnkShapeRecord_ld47a40** it;
-    UnkShapeRecord_ld47a40** last;
-
-    // Moves to the first filled slot from the current one; false once past the end.
-    bool FindLive() {
-        while (it != last) {
-            if (*it)
-                return true;
-            ++it;
-        }
-        return false;
-    }
 };
 
 #pragma pack(push, 4)

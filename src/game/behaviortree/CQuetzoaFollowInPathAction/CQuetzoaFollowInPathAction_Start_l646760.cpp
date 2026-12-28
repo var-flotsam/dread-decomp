@@ -5,10 +5,12 @@
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/CQuetzoaAIComponent.h"
+#include "game/UnkQuetzoaAI_l646760.h"
 #include "game/UnkQuetzoaPos_A3_b76.h"
 #include "game/UnkQuetzoaVec_A3_b76.h"
 #include "game/UnkXformNode.h"
 #include "game/behaviortree/CBehavior.h"
+#include "game/behaviortree/UnkQuetzoaFollowInPath_l646760.h"
 #include "game_s2/UnkParams.h"
 #include "reflected/CAIGotoPointNavigationState/SPointTarget.h"
 #include "types.h"
@@ -21,14 +23,8 @@ struct UnkQuetzoaDodgeAI_A3_b76;
 
 extern void* g_unk_7101a25b60[];
 
-struct UnkQuetzoaFollowInPath_l646760;
 void fn_71006469ac(UnkQuetzoaFollowInPath_l646760* self);
 void fn_7100647090(UnkQuetzoaFollowInPath_l646760* self);
-
-struct UnkQuetzoaAI_l646760 {
-    u8 pad_0x0[0x14ae8];
-    bool following;  // 0x14ae8
-};
 
 bool fn_710064ac98(UnkQuetzoaAI_l646760* ai);
 
@@ -39,15 +35,6 @@ struct UnkQuetzoaOwner_l646760 {
     ReflectedObject* ai;  // 0x240
     u8 pad_0x248[0x298 - 0x248];
     void* navigation;  // 0x298
-};
-
-struct UnkQuetzoaFollowInPath_l646760 {
-    u8 pad_0x0[0x18];
-    UnkQuetzoaOwner_l646760* owner;  // 0x18
-    u8 pad_0x20[0xc];
-    f32 distance;  // 0x2c
-    f32 facing;    // 0x30
-    bool arrived;  // 0x34
 };
 
 struct UnkGotoPoint_l646760 {
