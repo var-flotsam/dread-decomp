@@ -234,23 +234,22 @@ static_assert(sizeof(UnkShotIdRecord) == 0x18, "UnkShotIdRecord placeholder layo
 
 // Eight records (0xc0 bytes); the manager holds a table of them per shot type.
 struct UnkShotIdRecordSet {
-    UnkShotIdRecord records[8];
+    base::core::CAssetLink records[8];
 };
 
 struct UnkIdPair;
 
 // The record set's constructor.
 void fn_7100ede778(UnkShotIdRecordSet* self) {
-    for (UnkShotIdRecord& r : self->records)
-        new (&r) UnkShotIdRecord;
+    for (base::core::CAssetLink& r : self->records)
+        new (&r) base::core::CAssetLink;
 }
 
 // Resets each record of the set to a default one.
 void fn_7100ed5f2c(UnkShotIdRecordSet* self) {
     for (u32 i = 0; i < 8; ++i) {
         UnkShotIdRecord tmp;
-        fn_7100027118(reinterpret_cast<base::core::CAssetLink*>(&self->records[i]),
-                      reinterpret_cast<base::core::CAssetLink*>(&tmp));
+        fn_7100027118(&self->records[i], reinterpret_cast<base::core::CAssetLink*>(&tmp));
         fn_7100026f70(reinterpret_cast<UnkIdPair*>(&tmp));
     }
 }

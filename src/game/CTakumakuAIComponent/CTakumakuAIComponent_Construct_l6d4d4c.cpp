@@ -39,7 +39,7 @@ struct UnkTakumakuRequest {
     UnkTakumakuRequest(UnkWeakTarget* owner_, const UnkTakumakuSettings* src, UnkWeakTarget* other_);
 };
 
-__attribute__((always_inline)) inline UnkTakumakuRequest::UnkTakumakuRequest(UnkWeakTarget* owner_, const UnkTakumakuSettings* src,
+inline inline UnkTakumakuRequest::UnkTakumakuRequest(UnkWeakTarget* owner_, const UnkTakumakuSettings* src,
                                               UnkWeakTarget* other_)
     : owner(owner_), other(other_) {
     settings.field_0x0 = src->field_0x0;

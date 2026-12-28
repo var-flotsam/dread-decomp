@@ -18,10 +18,7 @@ static inline void DestroyOwned(UnkTriggerOwned_b56* p) {
 }
 
 struct UnkTriggerOwnedPtr_ovb0067 {
-    // A union member: the array is reloaded after every element, as in the original.
-    union {
-        UnkTriggerOwned_b56* ptr;
-    };
+    UnkTriggerOwned_b56* ptr;
 
     ~UnkTriggerOwnedPtr_ovb0067() {
         UnkTriggerOwned_b56* p = ptr;

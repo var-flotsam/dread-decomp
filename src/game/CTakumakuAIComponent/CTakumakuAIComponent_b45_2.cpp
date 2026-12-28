@@ -17,11 +17,7 @@ struct UnkTakumakuTarget2_b45a2 {
 
 struct UnkTakumakuAI2_b45a2 {
     u8 pad_0x0[0x146c8];
-    // A union member: Clang gives it no type-based alias info, so the original reloads it after
-    // the store to the point.
-    union {
-        UnkTakumakuTarget2_b45a2* target;
-    };
+    UnkTakumakuTarget2_b45a2* target;
     u8 pad_0x146d0[0x38];
     s32 id;  // 0x14708
 };

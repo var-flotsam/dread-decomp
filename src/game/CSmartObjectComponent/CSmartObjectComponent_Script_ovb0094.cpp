@@ -58,9 +58,7 @@ struct UnkSmartScriptName_ovb0094 {
     u8 unk_0x0[0x10];
     const char* str;
     u8 unk_0x18[0x2c];
-    union {
-        u32 uses;
-    };
+    u32 uses;
 };
 
 struct UnkSmartLink_ovb0094 {
@@ -128,8 +126,7 @@ void fn_7100a042e0(UnkSmartObject2_ovb0094* self, const CStrId& id) {
     if (player->field_0x220 && self->link && self->link->entity && player->grabber) {
         self->grab.field_0x24 = self->field_0x40;
         self->grab.name = id;
-        // Stored as a plain byte: the original reloads the grabber afterwards.
-        *reinterpret_cast<char*>(&self->grab.field_0x2b) = false;
+        self->grab.field_0x2b = false;
         fn_710113d940(player->grabber, reinterpret_cast<UnkKraidGrab_b57a4*>(&self->grab),
                       self->link ? self->link->entity : nullptr);
     }

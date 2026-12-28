@@ -141,11 +141,7 @@ void fn_7100b2b660(UnkMapRegions_ovb0109* self, u32 n) {
         UnkStrIdMember* src = self->keys;
         UnkStrIdMember* dst = k;
         for (u32 i = 0; i < self->count; ++i, ++src, ++dst) {
-            union Slot {
-                base::global::StringPoolEntry* p;
-            };
-            dst->data = src->data;
-            reinterpret_cast<Slot*>(&src->data)->p = &g_string_pool->empty;
+            new (dst) UnkStrIdMember(static_cast<UnkStrIdMember&&>(*src));
             src->~UnkStrIdMember();
         }
         self->allocator->Free(self->keys);

@@ -33,14 +33,11 @@ struct UnkTriggerTarget_ovb0067 {
     f32 x, y, z;  // 0x84
 };
 
-// A string id's data as read here: its text at +0x10 and a use count at +0x44 (a union member: the
-// original reloads the id after the increment).
+// A string id's data as read here: its text at +0x10 and a use count at +0x44.
 struct UnkTriggerName_ovb0067 {
     u8 pad_0x0[0x10];
     u8 text[0x34];  // a CRntString
-    union {
-        u32 uses;
-    };
+    u32 uses;
 };
 
 struct UnkTriggerActor_ovb0067 {

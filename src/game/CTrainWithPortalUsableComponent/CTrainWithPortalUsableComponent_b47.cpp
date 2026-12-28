@@ -8,10 +8,7 @@
 #include "types.h"
 
 struct UnkCounted_TrainB47 : base::RefCounted {
-    union {
-        void* field_0x10;
-        u64 raw_0x10;
-    };
+    void* field_0x10;
 };
 
 using UnkRef = base::UnkRefPtrMember;
@@ -33,7 +30,7 @@ struct UnkLazyHandle_TrainB47 {
             state = 2;
         }
         auto* c = static_cast<UnkCounted_TrainB47*>(handle.ptr);
-        return c && c->raw_0x10;
+        return c && c->field_0x10;
     }
     // The object (the original reloads it after the test).
     void* Object() {

@@ -31,15 +31,11 @@ struct UnkWeightIdHolder_b0266 {
     u64 hash;  // 0x30
 };
 
-struct UnkWeightIdRef_b0266 {
-    u8 pad_0x0[0x78];
-    UnkWeightIdHolder_b0266* holder;  // 0x78
-};
-
 struct UnkWeightDef_b0266 {
     u8 pad_0x0[0x70];
     bool field_0x70;
     u8 pad_0x71[7];
+    UnkWeightIdHolder_b0266* holder;  // 0x78
 };
 
 struct UnkWeightAnimation_b0266 {
@@ -54,15 +50,9 @@ struct UnkWeightOwner_b0266 {
 
 struct UnkWeightPlatform_b0266 {
     u8 pad_0x0[0x30];
-    union {
-        UnkWeakTarget* owner;
-        UnkWeightOwner_b0266* owner_actor;
-    };
+    UnkWeightOwner_b0266* owner;  // 0x30
     u8 pad_0x38[0x218];
-    union {
-        UnkWeightDef_b0266* def;
-        UnkWeightIdRef_b0266* def_ids;
-    };                                  // 0x250
+    UnkWeightDef_b0266* def;            // 0x250
     u8 pad_0x258[0x20];
     bool on;                            // 0x278
     u8 pad_0x279[0x17];
@@ -91,15 +81,15 @@ void fn_71009533fc(UnkWeightPlatform_b0266* self) {
     if (CBlackboard::CSection* section = fn_7101047270(blackboard, section_id)) {
         bool* on = &self->on;
         if (fn_710006d11c(section, &values[index].id, on) && *on) {
-            self->owner_actor->animation->field_0x2c8 = 1;
-            UnkWeightAnimation_b0266* animation = self->owner_actor->animation;
-            u64 hash = self->def_ids->holder->hash;
+            self->owner->animation->field_0x2c8 = 1;
+            UnkWeightAnimation_b0266* animation = self->owner->animation;
+            u64 hash = self->def->holder->hash;
             base::reflection::UnkReflTypeIdArg mode;
             mode.id = 0;
             base::reflection::UnkReflTypeIdArg mask;
             mask.id = base::global::timeline::AllLayers().bits;
             CAnimationComponent_SendActionToTrack(animation, hash, 0xf4061ff25a2163d6ull, &mode, &g_action_blend_time_default, &g_anim_time_ref_end, &mask);
-            if (void* object = fn_71002b3b84(self->owner)) {
+            if (void* object = fn_71002b3b84(reinterpret_cast<UnkWeakTarget*>(self->owner))) {
                 u64 id;
                 if (self->def->field_0x70) {
                     id = 0xb0c1699f8b57b14bull;

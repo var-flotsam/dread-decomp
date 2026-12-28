@@ -18,16 +18,6 @@ struct UnkVideoManager_laa86cc {
     CFilePathStrId path;  // 0x50
 };
 
-// A string id built from a string out of line (fn_7100000850), released like CStrId.
-struct UnkBuiltStrId_laa86cc {
-    union {
-        CStrId id;
-    };
-
-    explicit UnkBuiltStrId_laa86cc(const CRntString& str) { CStrId_ConstructFromRntString(&id, str, true); }
-    ~UnkBuiltStrId_laa86cc() { id.~CStrId(); }
-};
-
 // A file-path id built from a string out of line (fn_710001a270), released like CFilePathStrId.
 struct UnkBuiltPathId_laa86cc {
     union {
@@ -53,13 +43,13 @@ void fn_7100aa86cc(UnkVideoManager_laa86cc* self, const CFilePathStrId& path) {
     }
     ++path.data->reads;
     if (path.data != &g_file_path_pool->empty && CRntString_Contains(&path.data->String(), "rom:")) {
-        self->video = static_cast<CStrId&&>(UnkBuiltStrId_laa86cc(IdString(path)).id);
+        self->video = CStrId(IdString(path), true);
         self->path = static_cast<CFilePathStrId&&>(UnkBuiltPathId_laa86cc(IdString(self->video)).id);
     } else {
         CRntString name("rom:");
         const CRntString& text = IdString(path);
         CRntString_AppendText(&name, text.data ? text.data : g_empty_text, text.length);
-        self->video = static_cast<CStrId&&>(UnkBuiltStrId_laa86cc(name).id);
+        self->video = CStrId(name, true);
         self->path = static_cast<CFilePathStrId&&>(UnkBuiltPathId_laa86cc(IdString(self->video)).id);
     }
 }

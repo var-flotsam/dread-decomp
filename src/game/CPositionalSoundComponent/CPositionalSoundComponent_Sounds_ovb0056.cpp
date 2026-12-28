@@ -97,11 +97,7 @@ extern "C" int rand();
 struct UnkPathRecord_ovb56 {
     u8 unk_0x0[0x10];
     char text[0x34];
-    // A union member: Clang gives union accesses no type-based alias info, so the id's record is
-    // read again after the count is raised.
-    union {
-        s32 uses;  // 0x44
-    };
+    s32 uses;  // 0x44
 };
 
 static inline const char* Use_ovb56(const CFilePathStrId* path) {
