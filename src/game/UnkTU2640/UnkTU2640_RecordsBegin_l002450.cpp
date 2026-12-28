@@ -5,16 +5,11 @@
 #include "base/UnkDestructors.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
+#include "game/UnkPathRecord_l0025e8.h"
 #include "game/UnkTU2640.h"
 #include "types.h"
 
 // Destroys an owned (index, record) pair.
-
-// A file-path id and 0x10 more bytes.
-struct UnkPathRecord_l0025e8 {
-    base::UnkStrIdMemberOf<g_file_path_pool> id;  // CFilePathStrId's pool
-    u8 unk_0x8[0x10];
-};
 
 struct UnkRecord78_l0025e8 {
     u64 field_0x0;

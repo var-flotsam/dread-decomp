@@ -13,6 +13,11 @@
 #include "game/UnkActor.h"
 #include "game/UnkAimMatrix.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkPlasmaCollider_l6b5c00.h"
+#include "game/UnkPlasmaHitComponent_l6b5c00.h"
+#include "game/UnkPlasmaHitEntity_l6b5c00.h"
+#include "game/UnkPlasmaHitObject_l6b5c00.h"
+#include "game/UnkPlasmaVec_l6b5c00.h"
 #include "game/UnkShape.h"
 #include "game/UnkTU365.h"
 #include "game/UnkTU54.h"
@@ -33,22 +38,6 @@ struct UnkShakernaut_l6af8ec {
     UnkActor* actor;  // 0x30
 };
 
-// The component a hit belongs to; +0x30 is the actor that owns it.
-struct UnkPlasmaHitComponent_l6b5c00 {
-    virtual const base::reflection::CType* GetClass();
-    u8 pad_0x8[0x28];
-    UnkActor* actor;  // 0x30
-};
-
-struct UnkPlasmaHitEntity_l6b5c00 {
-    u8 pad_0x0[0x10];
-    UnkPlasmaHitComponent_l6b5c00* component;  // 0x10
-};
-
-struct UnkPlasmaHitObject_l6b5c00 : base::RefCounted {
-    UnkPlasmaHitEntity_l6b5c00* entity;  // 0x10
-};
-
 // A counted reference, released when the count drops to zero.
 template <class T>
 struct UnkPlasmaRef_l6b5c00 {
@@ -61,11 +50,6 @@ struct UnkPlasmaRef_l6b5c00 {
                 p->Delete();
         }
     }
-};
-
-struct UnkPlasmaVec_l6b5c00 {
-    f32 x, y, z;
-    UnkPlasmaVec_l6b5c00() : x(0.0f), y(0.0f), z(0.0f) {}
 };
 
 struct UnkPlasmaHit_l6b5c00 {
@@ -93,11 +77,6 @@ struct UnkPlasmaQuery_l6b5c00 {
         field_0x50 = false;
     }
     ~UnkPlasmaQuery_l6b5c00() { vtable = g_unk_7101a20ed8 + 2; }
-};
-
-struct UnkPlasmaCollider_l6b5c00 {
-    u8 pad_0x0[0x3cc];
-    u32 mask;  // 0x3cc
 };
 
 // The actor that owns what was hit, if it was a collision component.

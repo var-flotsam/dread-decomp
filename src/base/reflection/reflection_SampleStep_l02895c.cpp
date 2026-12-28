@@ -3,13 +3,8 @@
 // before it.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/reflection/UnkLinearCurve.h"
+#include "base/reflection/UnkPlainKeys.h"
 #include "types.h"
-
-struct UnkPlainKeys {
-    f32 values[1];
-
-    f32 Value(s32 i) const { return values[i]; }
-};
 
 static inline f32 SampleStep(const UnkLinearCurve* curve, f32 time) {
     const f32* times = curve->Times();

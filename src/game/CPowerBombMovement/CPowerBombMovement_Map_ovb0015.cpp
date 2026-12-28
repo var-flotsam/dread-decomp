@@ -17,6 +17,8 @@
 #include "game/UnkBroadphaseObject.h"
 #include "game/UnkCollisionRecord.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkPbCounted_ovb0015.h"
+#include "game/UnkPbNode_ovb0015.h"
 #include "game/UnkTU2656.h"
 #include "types.h"
 
@@ -27,16 +29,6 @@ void CBombMovement_Construct(UnkBombMovement* self);  // the base constructor
 struct UnkPbMovementBase_ovb0015;
 struct UnkHandleOwner_71010c4230;
 
-// A counted object (count at +0x8, released through slot 0x10); the listener's link has its owner
-// at +0x10.
-struct UnkPbCounted_ovb0015 {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void Release();  // 0x10
-    u32 ref_count;           // 0x8
-    void* owner;             // 0x10
-};
-
 // What the map's nodes hold at +0x8.
 struct UnkPbCountedRef_ovb0015 {
     UnkPbCounted_ovb0015* ptr;
@@ -44,12 +36,6 @@ struct UnkPbCountedRef_ovb0015 {
         if (auto* held = ptr; held && --held->ref_count == 0)
             held->Release();
     }
-};
-
-struct UnkPbNode_ovb0015 {
-    u8 pad_0x0[0x8];
-    UnkPbCounted_ovb0015* object;  // 0x8
-    UnkPbNode_ovb0015* next;       // 0x10
 };
 
 struct UnkPbListener_ovb0015 {

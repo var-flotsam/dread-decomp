@@ -14,6 +14,7 @@
 #include "game/UnkBreakableTarget.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkPartList_la7d13c.h"
+#include "game/UnkPart_la7d13c.h"
 #include "game/UnkRenderManager.h"
 #include "game/UnkTU0.h"
 #include "game/UnkTU2577.h"
@@ -50,11 +51,6 @@ struct UnkRecordArray_la7d13c {
 struct UnkSubAreaManager_la7d13c {
     u8 pad_0x0[0x860];
     UnkRecordArray_la7d13c records;  // 0x860
-};
-
-// What a scenario layer holds under a key: 0x40-byte parts.
-struct UnkPart_la7d13c {
-    u8 bytes[0x40];
 };
 
 // A generator property: its name id first.

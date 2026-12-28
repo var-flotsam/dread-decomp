@@ -16,6 +16,8 @@
 #include "base/reflection/UnkReflCast.h"
 #include "game/CHydrogigaAIComponent.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkPbCounted_ovb0015.h"
+#include "game/UnkPbNode_ovb0015.h"
 #include "game/UnkTU2562.h"
 #include "game/UnkTU2656.h"
 #include "game/UnkTU341.h"
@@ -27,22 +29,6 @@
 #include "game/UnkTU1102.h"
 
 using base::reflection::ReflectedObject;
-
-// A counted object (count at +0x8, released through slot 0x10); the listener's link has its owner
-// at +0x10.
-struct UnkPbCounted_ovb0015 {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void Release();  // 0x10
-    u32 ref_count;           // 0x8
-    void* owner;             // 0x10
-};
-
-struct UnkPbNode_ovb0015 {
-    u8 pad_0x0[0x8];
-    UnkPbCounted_ovb0015* object;  // 0x8
-    UnkPbNode_ovb0015* next;       // 0x10
-};
 
 // The chained hash map (the layout of base/UnkHashMap.h's): 11 buckets to start with.
 struct UnkPbMap_ovb0015 {

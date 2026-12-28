@@ -13,6 +13,7 @@
 #include "game/behaviortree/UnkOptVec3_l5a5b98.h"
 #include "game/behaviortree/UnkParamList_l5a5b98.h"
 #include "game/behaviortree/UnkParamSlot_l5a5b98.h"
+#include "game/behaviortree/UnkPathHolder_l5a5b98.h"
 #include "game_s2/UnkParams.h"
 #include "game_s2/WeakHandle.h"
 #include "types.h"
@@ -125,11 +126,6 @@ struct UnkFollowPathRequest_l5a5b98 {
 static_assert(__builtin_offsetof(UnkFollowPathRequest_l5a5b98, node) == 0x98, "layout");
 static_assert(__builtin_offsetof(UnkFollowPathRequest_l5a5b98, list) == 0xd0, "layout");
 static_assert(sizeof(UnkFollowPathRequest_l5a5b98) == 0x108, "layout");
-
-struct UnkPathHolder_l5a5b98 {
-    u8 pad_0x0[0x30];
-    u8 path[8];  // 0x30
-};
 
 // The Hecathon AI's path state.
 struct UnkPathState_l5a5b98 {

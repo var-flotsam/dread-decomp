@@ -14,6 +14,7 @@
 #include "game/UnkActionSend.h"
 #include "game/UnkActor.h"
 #include "game/UnkAttack.h"
+#include "game/UnkPlasmaRayKey_ovb0126.h"
 #include "game/UnkXformNode.h"
 #include "game/behaviortree/CSwitchBetweenAIModesAction.h"
 #include "game_s2/UnkParams.h"
@@ -30,10 +31,6 @@ void fn_71006b430c(UnkPlasmaRayAttack_ovb0126* self);
 void CShelmitPlasmaRayAttack_SendNavigationParamsByTargetXDistance(UnkPlasmaRayNav_ovb0126* self, bool flag);
 void fn_71006b6db0();
 
-// The directions for an owner looking forward and backward.
-struct UnkPlasmaRayKey_ovb0126 {
-    u8 bytes[12];
-};
 extern const UnkPlasmaRayKey_ovb0126 g_unk_710164a6d0 __attribute__((visibility("hidden")));
 extern const UnkPlasmaRayKey_ovb0126 g_unk_710164a6dc __attribute__((visibility("hidden")));
 

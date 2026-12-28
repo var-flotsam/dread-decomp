@@ -11,6 +11,13 @@
 #include "game/CCharacterMovement.h"
 #include "game/UnkActor.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkPlasmaCollider_l6b5c00.h"
+#include "game/UnkPlasmaHitComponent_l6b5c00.h"
+#include "game/UnkPlasmaHitEntity_l6b5c00.h"
+#include "game/UnkPlasmaHitObject_l6b5c00.h"
+#include "game/UnkPlasmaRayAttack_ovb0126.h"
+#include "game/UnkPlasmaRayTarget_ovb0126.h"
+#include "game/UnkPlasmaVec_l6b5c00.h"
 #include "game/UnkShape.h"
 #include "game/UnkTU365.h"
 #include "game/logic/collision/UnkBvhTreeSweep.h"
@@ -19,22 +26,6 @@
 using base::math::CVector2D;
 using base::math::CVector3D;
 using base::reflection::ReflectedObject;
-
-// The component a hit belongs to; +0x30 is the actor that owns it.
-struct UnkPlasmaHitComponent_l6b5c00 {
-    virtual const base::reflection::CType* GetClass();
-    u8 pad_0x8[0x28];
-    UnkActor* actor;  // 0x30
-};
-
-struct UnkPlasmaHitEntity_l6b5c00 {
-    u8 pad_0x0[0x10];
-    UnkPlasmaHitComponent_l6b5c00* component;  // 0x10
-};
-
-struct UnkPlasmaHitObject_l6b5c00 : base::RefCounted {
-    UnkPlasmaHitEntity_l6b5c00* entity;  // 0x10
-};
 
 // A counted reference, released when the count drops to zero.
 template <class T>
@@ -48,11 +39,6 @@ struct UnkPlasmaRef_l6b5c00 {
                 p->Delete();
         }
     }
-};
-
-struct UnkPlasmaVec_l6b5c00 {
-    f32 x, y, z;
-    UnkPlasmaVec_l6b5c00() : x(0.0f), y(0.0f), z(0.0f) {}
 };
 
 struct UnkPlasmaHit_l6b5c00 {
@@ -82,29 +68,9 @@ struct UnkPlasmaQuery_l6b5c00 {
     ~UnkPlasmaQuery_l6b5c00() { vtable = g_unk_7101a20ed8 + 2; }
 };
 
-struct UnkPlasmaCollider_l6b5c00 {
-    u8 pad_0x0[0x3cc];
-    u32 mask;  // 0x3cc
-};
-
 struct UnkPlasmaRayOwner_ovb0126 {
     u8 pad_0x0[0x240];
     ReflectedObject* ai;
-};
-
-struct UnkPlasmaRayTarget_ovb0126 {
-    u8 pad_0x0[0x100];
-    u32 field_0x100;
-};
-
-struct UnkPlasmaRayAttack_ovb0126 {
-    u8 pad_0x0[0x8];
-    UnkPlasmaRayOwner_ovb0126* owner;
-    u8 pad_0x10[0x18];
-    UnkPlasmaRayTarget_ovb0126* target;  // 0x28
-    u32 state;  // 0x30
-    u8 pad_0x34[0xa8 - 0x34];
-    u32 field_0xa8;
 };
 
 // The owner as the actor it is.

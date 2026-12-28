@@ -14,6 +14,7 @@
 #include "game/CAbilityShinespark.h"
 #include "game/CAnimationComponent.h"
 #include "game/CBlackboard.h"
+#include "game/UnkPointEntryB56.h"
 #include "game/UnkTypedValue.h"
 #include "game/UnkUnit443Vec3.h"
 #include "game/behaviortree/CBehavior.h"
@@ -60,11 +61,6 @@ bool fn_7100360120(UnkTimerB56* self);
 struct UnkSmartObject_l3c62c4 {
     u8 pad_0x0[0x4c];
     f32 wait;  // 0x4c
-};
-
-struct UnkPointEntryB56 {
-    u8 pad_0x0[0x10];
-    UnkTimerB56* timer;  // 0x10
 };
 
 // The entries by position: values and keys in two parallel arrays, searched in order.
