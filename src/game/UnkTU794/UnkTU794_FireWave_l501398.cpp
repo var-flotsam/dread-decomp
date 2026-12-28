@@ -20,6 +20,7 @@
 #include "game/UnkActor.h"
 #include "game/UnkCollisionRecord.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkPowerUpLifeType_b52.h"
 #include "game/UnkTU2510.h"
 #include "game/UnkTU2523.h"
 #include "game/UnkTU2656.h"
@@ -53,10 +54,6 @@ __attribute__((visibility("hidden"))) extern CFilePathStrId g_unk_71726dda98;
 __attribute__((visibility("hidden"))) extern CFilePathStrId g_unk_71726ddaa0;
 __attribute__((visibility("hidden"))) extern CFilePathStrId g_unk_71726ddaa8;
 __attribute__((visibility("hidden"))) extern CFilePathStrId g_unk_71726ddab0;
-
-struct alignas(8) UnkPowerUpLifeType_b52 {
-    u32 id;
-};
 
 namespace {
 

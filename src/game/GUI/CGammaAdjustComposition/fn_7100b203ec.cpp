@@ -9,17 +9,13 @@
 #include "game/GUI/CDisplayObjectContainer.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkGuiDisplayObject.h"
+#include "game/UnkGuiEvent_b49.h"
 #include "game/UnkTU2553.h"
 #include "game/UnkTU2747.h"
 #include "game/sound/SGUISoundEventsSelector.h"
 #include "types.h"
 
 using base::global::CStrId;
-
-struct UnkGuiEvent_b49 {
-    u8 pad_0x0[0x20];
-    u64 kind;  // 0x20
-};
 
 // As src/game/GUI/CDisplayObject.cpp defines it.
 void fn_71011cc65c(f32 x, UnkGuiDisplayObject* self);

@@ -11,17 +11,13 @@
 #include "base/global/CRntString.h"
 #include "base/global/CRntVector.h"
 #include "base/snd/CSoundSystem.h"
+#include "game/UnkFileRequestArgs.h"
 #include "game/UnkTU23.h"
 #include "game/operator_new.h"
 #include "types.h"
 
 using base::global::CFilePathStrId;
 using base::global::CRntVector;
-
-struct UnkFileRequestArgs {
-    u64 field_0x0;
-    u64 field_0x8;
-};
 
 CFilePathStrId* fn_71000d0dc0(CRntVector<CFilePathStrId>* self, CFilePathStrId* it);
 

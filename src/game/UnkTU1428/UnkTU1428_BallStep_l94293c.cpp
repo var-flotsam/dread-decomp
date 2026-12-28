@@ -16,6 +16,7 @@
 #include "game/UnkTU399.h"
 #include "game/UnkTU54.h"
 #include "game/UnkVec3fOps.h"
+#include "game/UnkWaterLevel_b57.h"
 #include "game/UnkXformNode.h"
 #include "game/animtree/CBoneControl.h"
 #include "game_s2/WeakHandle.h"
@@ -31,14 +32,6 @@ void fn_7100976344(char* p0);
 void fn_71010db084(void* unused, void* arg);
 bool fn_710033e288(UnkAbility* ability);
 extern __attribute__((visibility("hidden"))) char g_unk_71727394b0[];
-
-struct UnkWaterLevel_b57 {
-    u8 pad_0x0[0x1c];
-    f32 field_0x1c;
-    u8 pad_0x20[0x8];
-    u64 field_0x28;
-    u8 pad_0x30[0x10];
-};
 
 struct UnkBallBone_293c {
     void** vtable;

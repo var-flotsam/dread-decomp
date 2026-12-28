@@ -6,6 +6,7 @@
 
 #include "base/global/CRntVector.h"
 #include "game/CShotManager/CTunableShotManager.h"
+#include "game/UnkObj290_b43a3.h"
 #include "types.h"
 
 using base::global::CRntVector;
@@ -23,11 +24,6 @@ void CShotManager_LoadProjectileModels(UnkProjectiles* self);
 // As src/game/CShotManager/CTunableShotManager/CTunableShotManager_Shots_ovb0011.cpp defines it.
 void CShotManager_AcquireShotLights(UnkShotManager_b0011* self);
 
-// As src/game/CShotManager/CTunableShotManager_Resize_b43.cpp defines it.
-struct UnkObj290_b43a3 {
-    virtual void vf_0x0();  // destroys
-    u8 pad_0x8[0x288];
-};
 static_assert(sizeof(UnkObj290_b43a3) == 0x290, "UnkObj290_b43a3 layout");
 
 // An element of the array at +0x30 (0xfc bytes).

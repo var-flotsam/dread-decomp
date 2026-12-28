@@ -13,6 +13,7 @@
 #include "game/CMovementComponent.h"
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkKraidCreatureVec.h"
 #include "game/UnkTU2510.h"
 #include "game/UnkTU2523.h"
 #include "game/UnkTU399.h"
@@ -27,14 +28,6 @@ using base::math::CVector3D;
 
 struct UnkLegNode;
 void fn_71002d60c4(UnkLegNode* self, f32 weight);
-
-// As in src/game/CKraidBouncingCreaturesMovementComponent/CKraidBouncingCreaturesMovementComponent_3.cpp.
-struct UnkKraidCreatureVec {
-    f32 x;
-    f32 y;
-    f32 z;
-    UnkKraidCreatureVec(const UnkKraidCreatureVec& other) : x(other.x), y(other.y), z(other.z) {}
-};
 
 struct UnkBallTunable_l9459b8;
 extern UnkBallTunable_l9459b8 g_tunable_morph_ball_movement;

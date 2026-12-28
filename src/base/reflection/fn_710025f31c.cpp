@@ -6,6 +6,7 @@
 #include "base/UnkAssignedString.h"
 
 #include "base/ErasedValueVector.h"
+#include "base/UnkCallbackSet.h"
 #include "base/UnkFreedString.h"
 #include "base/UnkFreedVectorPair.h"
 #include "base/UnkHandleCallbackSet.h"
@@ -189,23 +190,6 @@ inline UnkPolyVector& UnkPolyVector::operator=(const UnkPolyVector& other) {
 static_assert(sizeof(UnkIdPolyRecord) == 0x138, "");
 
 using UnkU32PolyRecordPair = UnkValuePairRef<u32, UnkIdPolyRecord>;
-
-// A callback set (as in src/game/CCharClassShootActivatorComponent/fn_71008947b8.cpp): a vtable, an array assigned by
-// fn_710023b29c, a value and an owner reference assigned by fn_710031d208.
-struct UnkCallbackSet {
-    void* vtable;
-    ErasedValueVector path;
-    u32 field_0x30;
-    base::CountedRef owner;
-
-    __attribute__((always_inline)) UnkCallbackSet& operator=(const UnkCallbackSet& other) {
-        const base::CountedRef* from = &other.owner;
-        fn_710031d208(&owner, from);
-        field_0x30 = other.field_0x30;
-        fn_710023b29c(&path, &other.path);
-        return *this;
-    }
-};
 
 using UnkU32CallbacksPair = UnkValuePairRef<u32, UnkCallbackSet>;
 

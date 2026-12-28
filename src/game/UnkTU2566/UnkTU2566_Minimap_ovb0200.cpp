@@ -24,6 +24,7 @@
 #include "game/UnkGameBlackboard.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkMapMenuController.h"
+#include "game/UnkMinimapManagerView.h"
 #include "game/UnkMinimapRecord.h"
 #include "game/UnkTU2564.h"
 #include "game/UnkTU1645.h"
@@ -192,33 +193,6 @@ void fn_7100e94254(UnkMinimapInput_b0200* self) {
 }
 
 using base::global::CStrId;
-
-struct UnkKeyObject_b0200 {
-    u8 pad_0x0[0x30];
-    u32 hash_a;
-    u32 hash_b;
-};
-
-struct UnkKeyRecord_b0200 {
-    UnkKeyObject_b0200* key;
-    u8 value[0x15f0];  // 0x8
-    UnkKeyRecord_b0200* next;  // 0x15f8
-};
-
-struct UnkKeyBuckets_b0200 {
-    UnkKeyRecord_b0200** data;
-    u32 count;
-    u32 capacity;
-};
-
-struct UnkKeyIter_b0200 {
-    UnkKeyRecord_b0200* node;
-    u64 field_0x8;
-    u64 field_0x10;
-    u64 field_0x18;
-    UnkKeyIter_b0200(const UnkKeyIter_b0200& o)
-        : node(o.node), field_0x8(o.field_0x8), field_0x10(o.field_0x10), field_0x18(o.field_0x18) {}
-};
 
 struct UnkKeyOwner_b0200 {
     u8 pad_0x0[0xd64210];

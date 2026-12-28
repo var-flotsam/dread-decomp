@@ -4,6 +4,7 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <cstring>
 
+#include "base/UnkPlayingRef_ovb0074.h"
 #include "base/global/CRntVector.h"
 #include "base/snd/CSoundSystem.h"
 #include "game/UnkTU101.h"
@@ -17,11 +18,6 @@ struct UnkPlayingSound_ovb0074 {
     u32 variant;  // 0xd8
     u8 pad_0xdc[0x11b - 0xdc];
     bool field_0x11b;
-};
-
-struct UnkPlayingRef_ovb0074 {
-    UnkPlayingSound_ovb0074* sound;
-    u64 serial;
 };
 
 struct UnkPlayingHandle_ovb0074 {

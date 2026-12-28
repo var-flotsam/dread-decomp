@@ -10,6 +10,7 @@
 #include "game/CCharacterMovement.h"
 #include "game/UnkAssignedSlot.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkMatrix44_7100078c9c.h"
 #include "game/UnkTU2510.h"
 #include "game/UnkTU2553.h"
 #include "game/UnkTU365.h"
@@ -23,10 +24,6 @@ using base::math::CVector3D;
 struct UnkNearSelf_l63ab04;
 struct UnkNearEntity_l63ab04;
 bool fn_710063ab04(UnkNearSelf_l63ab04* self, base::math::Vector3 pos, UnkNearEntity_l63ab04* ignore);
-
-struct UnkMatrix44_7100078c9c {
-    f32 m[16];
-};
 
 // A reference to a counted object (base::RefCounted), released when the count drops to zero.
 struct UnkHitRefA_l63a7ec {

@@ -10,6 +10,7 @@
 #include "game/UnkFlags_7101176ea8.h"
 #include "game/UnkShakernautId.h"
 #include "game/UnkSphereEntry.h"
+#include "game/UnkSphereList.h"
 #include "game/UnkTU341.h"
 #include "game_s2/UnkParams.h"
 #include "game_s2/WeakHandle.h"
@@ -72,11 +73,6 @@ struct UnkBombsParams_l5848f0 {
         vtable = g_unk_7101a25b38 + 2;
         fn_71000a1c60(&value);
     }
-};
-
-struct UnkSphereList {
-    UnkSphereEntry** data;
-    u32 count;
 };
 
 struct UnkBombMovement_l5848f0 : ReflectedObject {

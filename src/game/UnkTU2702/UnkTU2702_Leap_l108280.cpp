@@ -13,6 +13,7 @@
 #include "game/UnkBufferStringPool.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkGameManagerIdTable.h"
+#include "game/UnkSegmentShape.h"
 #include "game/UnkTU2510.h"
 #include "game/UnkTU2517.h"
 #include "game/UnkTU365.h"
@@ -139,9 +140,6 @@ struct UnkSegmentQuery_l108280 {
     ~UnkSegmentQuery_l108280() { vtable = g_unk_7101a20ed8 + 2; }
 };
 
-struct UnkSegmentShape {
-    u8 data[0xc0];
-};
 struct UnkTree;
 struct UnkShape;
 struct UnkMtx44;

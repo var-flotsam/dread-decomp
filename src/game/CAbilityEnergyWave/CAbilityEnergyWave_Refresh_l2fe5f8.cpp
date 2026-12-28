@@ -8,6 +8,7 @@
 #include "game/UnkActor.h"
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkScenarioLinks_l1a3a5c.h"
 #include "game/UnkTU0.h"
 #include "game/UnkTU2553.h"
 #include "game/UnkTU2577.h"
@@ -22,11 +23,6 @@ char* fn_7100a0a2d0();
 bool fn_710097a56c(char* p0);
 void* AllocateObject(u64 size, u32 flags);
 extern const u64 g_unk_7101648d38;
-
-struct UnkManager {
-    u8 unk_0x0[0x110];
-    u32 ready;
-};
 
 // What the player's +0x1f8 points to, as far as this function reads it.
 struct UnkTrackedSub {

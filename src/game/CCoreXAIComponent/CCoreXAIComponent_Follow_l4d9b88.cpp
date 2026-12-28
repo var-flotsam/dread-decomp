@@ -4,32 +4,19 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 
+#include "base/UnkMatrix44Words.h"
 #include "base/math/Matrix44.h"
 #include "base/global/CStrId.h"
 #include "game/CComponent.h"
 #include "game/CModelUpdaterComponent.h"
 #include "game/UnkActor.h"
+#include "game/UnkKraidCreatureVec.h"
 #include "game/UnkTU2523.h"
 #include "game/UnkTU2702.h"
 #include "game/UnkTU54.h"
 #include "game/UnkXformNode.h"
 #include "types.h"
 
-struct UnkKraidCreatureVec {
-    f32 x;
-    f32 y;
-    f32 z;
-    UnkKraidCreatureVec(const UnkKraidCreatureVec& other) : x(other.x), y(other.y), z(other.z) {}
-};
-
-struct UnkMatrix44Words {
-    u32 m[16];
-
-    UnkMatrix44Words() {}
-    UnkMatrix44Words(const UnkMatrix44Words& other);
-};
-
-UnkMatrix44Words CopyMatrixWithoutTranslation(const UnkMatrix44Words* src);
 base::math::Vector3 RotateVec3AboutZ(const base::math::Vector3& v, f32 angle);
 void fn_71000769f0(base::math::Matrix44* out, const void* a, const void* b, const void* c, const void* d);
 

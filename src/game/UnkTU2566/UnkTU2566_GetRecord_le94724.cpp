@@ -3,37 +3,11 @@
 // value.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
+#include "game/UnkMinimapManagerView.h"
 #include "game/UnkTU2566.h"
 #include "types.h"
 
 using base::global::CStrId;
-
-struct UnkKeyObject_b0200 {
-    u8 pad_0x0[0x30];
-    u32 hash_a;
-    u32 hash_b;
-};
-
-struct UnkKeyRecord_b0200 {
-    UnkKeyObject_b0200* key;
-    u8 value[0x15f0];  // 0x8
-    UnkKeyRecord_b0200* next;  // 0x15f8
-};
-
-struct UnkKeyBuckets_b0200 {
-    UnkKeyRecord_b0200** data;
-    u32 count;
-    u32 capacity;
-};
-
-struct UnkKeyIter_b0200 {
-    UnkKeyRecord_b0200* node;
-    u64 field_0x8;
-    u64 field_0x10;
-    u64 field_0x18;
-    UnkKeyIter_b0200(const UnkKeyIter_b0200& o)
-        : node(o.node), field_0x8(o.field_0x8), field_0x10(o.field_0x10), field_0x18(o.field_0x18) {}
-};
 
 // The record as this function sees it: the id it takes in mode 3 sits at the end of the value.
 struct UnkIdRecord_e94724 {

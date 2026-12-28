@@ -48,7 +48,8 @@ struct UnkKeyIter_b0200 {
         : node(o.node), field_0x8(o.field_0x8), field_0x10(o.field_0x10), field_0x18(o.field_0x18) {}
 };
 
-// The minimap's two-float vector, which copies word by word (src/game/CMinimapManager.cpp).
+// The minimap's two-float vector, which copies word by word. Its user-provided copy constructor makes a by-value
+// argument go through a temporary passed by address.
 struct UnkMinimapVec2 {
     f32 x;
     f32 y;

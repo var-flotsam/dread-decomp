@@ -5,6 +5,7 @@
 #include "game/CCharacterMovement.h"
 #include "game/UnkAllSet.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkScenarioLinks_l1a3a5c.h"
 #include "game/UnkTU0.h"
 #include "game/UnkTU2553.h"
 #include "game/UnkTU2577.h"
@@ -17,11 +18,6 @@ struct UnkSelf_710030c0c0;
 struct UnkTunable;
 
 extern char g_unk_7101aa8970[];  // CCapsuleShape2D's vtable
-
-struct UnkManager {
-    u8 unk_0x0[0x110];
-    u32 ready;
-};
 
 // CAbilityGhostAura::CTunableAbilityGhostAura (src/reflection/CAbilityGhostAura.cpp).
 struct UnkAuraTunables_l3096fc {

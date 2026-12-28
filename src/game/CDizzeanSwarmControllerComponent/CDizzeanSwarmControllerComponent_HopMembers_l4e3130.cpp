@@ -14,20 +14,12 @@
 #include "game/UnkTU1159.h"
 #include "game/UnkTU1161.h"
 #include "game/UnkTU2560.h"
+#include "game/UnkVec3Result.h"
 #include "types.h"
 
 struct UnkTarget;
 
 using base::reflection::CClass;
-
-// As src/game_lo/fn_71007455dc.cpp defines it.
-struct UnkVec3Result {
-    f32 x;
-    f32 y;
-    f32 z;
-    UnkVec3Result(f32 x_, f32 y_, f32 z_) : x(x_), y(y_), z(z_) {}
-    UnkVec3Result(const UnkVec3Result& o) : x(o.x), y(o.y), z(o.z) {}
-};
 
 struct UnkStruct_71007455dc;
 struct UnkSwarmMember_l73f888;

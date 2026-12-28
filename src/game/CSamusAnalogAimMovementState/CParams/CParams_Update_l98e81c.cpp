@@ -17,16 +17,13 @@
 #include "game/CCharacterMovement.h"
 #include "game/CSamusAirMovementState/CParams.h"
 #include "game/CSamusMovementState/CParams.h"
+#include "game/UnkDesc16_ovb0004.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkGameManagerIdTable.h"
 #include "game/UnkTU1455.h"
 #include "game/UnkTU1501.h"
 #include "game/UnkTU1730.h"
 #include "types.h"
-
-struct UnkDesc16_ovb0004 {
-    u64 a, b;
-};
 
 // A movement transition: an id (-1 for none), the two descriptors of UnkSpitSend.h and a mask of timeline
 // layers.

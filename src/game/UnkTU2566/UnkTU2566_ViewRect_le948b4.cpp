@@ -6,6 +6,7 @@
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "base/math/CVector.h"
+#include "game/UnkMinimapManagerView.h"
 #include "game/UnkMinimapRect.h"
 #include "game/UnkMinimapVec3.h"
 #include "game/UnkSceneObject.h"
@@ -18,17 +19,6 @@ using base::math::CVector2D;
 using base::math::CVector3D;
 
 // The owner and the types it holds, as src/game/CMinimapManager.cpp defines them.
-struct UnkMinimapVec2 {
-    f32 x;
-    f32 y;
-    UnkMinimapVec2() {}
-    UnkMinimapVec2(f32 x_, f32 y_) : x(x_), y(y_) {}
-    UnkMinimapVec2(const UnkMinimapVec2& o) {
-        ((a_u32*)this)[0] = ((const a_u32*)&o)[0];
-        ((a_u32*)this)[1] = ((const a_u32*)&o)[1];
-    }
-};
-
 struct UnkMinimapIconDef {
     u8 unk_0x0[0xb0];
     bool sized_by_box;

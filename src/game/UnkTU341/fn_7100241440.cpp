@@ -2,16 +2,8 @@
 #include <new>
 
 #include "base/global/CRntVector.h"
+#include "game/UnkRcObject.h"
 #include "types.h"
-
-struct UnkRcObject {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10();
-    union {
-        u32 field_0x8;
-    };
-};
 
 // Local to this unit: unlike the shared UnkRcRef (include/game/UnkRcRef.h), whose copy constructor clears the
 // pointer through a memset, this one initialises it in the member list, which is the code the original has.
