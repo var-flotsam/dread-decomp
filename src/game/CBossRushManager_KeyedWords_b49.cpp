@@ -13,8 +13,8 @@ u32* fn_7100dd0b9c(UnkKeyedWords* self, const u32* key, const u32* value) {
         self->Grow(self->step + self->count);
     u32* key_slot = &self->keys[self->count];
     *key_slot = *key;
-    // Copied as a block (the original reloads the array after it).
-    __builtin_memcpy(&self->values[self->count], value, sizeof(u32));
+    u32* value_slot = &self->values[self->count];
+    *value_slot = *value;
     u32 count = self->count + 1;
     u32* data = self->values;
     self->count = count;

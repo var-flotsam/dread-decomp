@@ -16,8 +16,13 @@ struct UnkDoorLifeComponent {
     u8 pad_0x11d[3];
     f32 field_0x120;
     f32 field_0x124;
-    u8 field_0x128[7];
-    u8 pad_0x12f;
+    bool bUsesPresenceDetection;  // 0x128
+    bool bPresenceOpenEnabled;
+    bool bUseDoorLockOnLocked;
+    bool bVerticalDimensionInFrustum;
+    bool bHorizontalDimensionInFrustum;
+    bool bUseHeatDeviceActivation;
+    bool bStartOpened;
     f32 field_0x130[8];
 };
 
@@ -30,7 +35,13 @@ static inline void InitDefaults(UnkDoorLifeComponent* self) {
 }
 
 static inline void InitFloats(UnkDoorLifeComponent* self) {
-    __builtin_memset(self->field_0x128, 0, sizeof(self->field_0x128));
+    self->bUsesPresenceDetection = false;
+    self->bPresenceOpenEnabled = false;
+    self->bUseDoorLockOnLocked = false;
+    self->bVerticalDimensionInFrustum = false;
+    self->bHorizontalDimensionInFrustum = false;
+    self->bUseHeatDeviceActivation = false;
+    self->bStartOpened = false;
     self->field_0x130[0] = 1.0f;
     self->field_0x130[1] = 0.8f;
     self->field_0x130[2] = 0.34f;

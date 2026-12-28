@@ -109,7 +109,8 @@ static inline void RemoveAt(UnkBillboardCollision_ovb0137* self, UnkEntry** p,
     fn_7100d35a98(entry, false);
     u32 index = (u32)(p - map.values);
     if (map.count - 1 != index) {
-        __builtin_memcpy(&map.values[index], &map.values[map.count - 1], sizeof(UnkEntry*));
+        UnkEntry** slot = &map.values[index];
+        *slot = map.values[map.count - 1];
         map.keys[index] = map.keys[map.count - 1];
         index = map.count - 1;
     }

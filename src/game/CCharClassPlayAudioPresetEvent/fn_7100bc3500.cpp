@@ -19,26 +19,29 @@ extern char unk_7101aa15b8[];  // the middle class's vtable
 extern char unk_7101aa1588[];
 extern char unk_7101aa15e8[];
 
-struct UnkPathRefRecord {
+struct UnkPathRefRoot {
     char* vtable;
-    u8 unk_0x8[0x8];
-    CStrId a;
+    u32 field_0x8;
+
+    UnkPathRefRoot(const UnkPathRefRoot& other) {
+        fn_7100067ebc(reinterpret_cast<char*>(this), reinterpret_cast<const char*>(&other));
+        vtable = unk_7101aa15b8 + 0x10;
+    }
+};
+
+struct UnkPathRefRecord : UnkPathRefRoot {
+    CStrId a;  // 0x10
     CStrId b;
     CFilePathStrId path;
     UnkShared54Ptr shared;
-    u64 field_0x30;
-    u8 field_0x38;
+    f32 fVolume;  // 0x30
+    f32 fPitch;
+    bool bApplyModifier;
 };
 
 template <char* Vtable>
 static inline void CopyRecord(UnkPathRefRecord* self, const UnkPathRefRecord* other) {
-    fn_7100067ebc(reinterpret_cast<char*>(self), reinterpret_cast<const char*>(other));
-    self->vtable = unk_7101aa15b8 + 0x10;
-    new (&self->a) CStrId(other->a);
-    new (&self->b) CStrId(other->b);
-    new (&self->path) CFilePathStrId(other->path);
-    new (&self->shared) UnkShared54Ptr(other->shared);
-    __builtin_memcpy(&self->field_0x30, &other->field_0x30, 9);
+    new (self) UnkPathRefRecord(*other);
     self->vtable = Vtable + 0x10;
 }
 

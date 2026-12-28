@@ -50,17 +50,27 @@ extern char g_unk_7101aa06b8[];
 extern char g_unk_7101aa2058[];
 extern char g_unk_7101aa5920[];
 
-struct UnkFadeInEvent {
+struct UnkFadeInRoot {
     char* vtable;
-    u8 unk_0x8[0x4];
-    u8 data[0x14];
+    u32 field_0x8;
+
+    UnkFadeInRoot(const UnkFadeInRoot& other) {
+        fn_7100067ebc(reinterpret_cast<char*>(this), reinterpret_cast<const char*>(&other));
+        vtable = g_unk_7101aa06b8 + 0x10;
+    }
+};
+
+struct UnkFadeInEvent : UnkFadeInRoot {
+    f32 fTime;  // 0xc
+    f32 fDelay;
+    f32 fR;
+    f32 fG;
+    f32 fB;
 };
 
 template <char* Vtable>
 static inline void CopyFadeIn(UnkFadeInEvent* self, const UnkFadeInEvent* other) {
-    fn_7100067ebc(reinterpret_cast<char*>(self), reinterpret_cast<const char*>(other));
-    self->vtable = g_unk_7101aa06b8 + 0x10;
-    __builtin_memcpy(self->data, other->data, sizeof(self->data));
+    new (self) UnkFadeInEvent(*other);
     self->vtable = Vtable + 0x10;
 }
 
@@ -71,18 +81,29 @@ void fn_7100cba1b4(UnkFadeInEvent* self, const UnkFadeInEvent* other) { CopyFade
 
 // A string id at 0x10, then 0x1c plain bytes: CCharClassSetMaterialPropertyEvent's unit.
 
-struct UnkIdBytesEvent {
+struct UnkIdBytesRoot {
     char* vtable;
-    u8 unk_0x8[0x8];
-    CStrId id;
-    u8 data[0x1c];
+    u32 field_0x8;
+
+    UnkIdBytesRoot(const UnkIdBytesRoot& other) {
+        fn_7100067ebc(reinterpret_cast<char*>(this), reinterpret_cast<const char*>(&other));
+        vtable = g_unk_7101aa6108 + 0x10;
+    }
+};
+
+struct UnkIdBytesEvent : UnkIdBytesRoot {
+    CStrId sMaterialName;  // 0x10
+    s32 ePropertyName;
+    s32 eStage;
+    f32 fColorR;
+    f32 fColorG;
+    f32 fColorB;
+    f32 fColorA;
+    f32 fHDR;
 };
 
 static inline void CopyIdBytes(UnkIdBytesEvent* self, const UnkIdBytesEvent* other) {
-    fn_7100067ebc(reinterpret_cast<char*>(self), reinterpret_cast<const char*>(other));
-    self->vtable = g_unk_7101aa6108 + 0x10;
-    new (&self->id) CStrId(other->id);
-    __builtin_memcpy(self->data, other->data, sizeof(self->data));
+    new (self) UnkIdBytesEvent(*other);
 }
 
 void fn_7100cd49fc(UnkIdBytesEvent* self, const UnkIdBytesEvent* other) { CopyIdBytes(self, other); }

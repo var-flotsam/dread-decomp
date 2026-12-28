@@ -187,21 +187,17 @@ void fn_7100d0094c(UnkRootWordIds<g_unk_7101aa7080, 2>* self, const UnkRootWordI
 // word; its vtable is 0x7101aa4890.
 extern void* g_unk_7101aa8090[];
 
-// (The middle class copies its two words and word as one 0x14-byte block.)
-struct UnkWords2Word {
-    u64 field_0x0;
-    u64 field_0x8;
-    u32 field_0x10;
+struct UnkIdBlockRoot : UnkRoot {
+    UnkIdBlockRoot(const UnkIdBlockRoot& other) : UnkRoot(other) { SetVtable(g_unk_7101aa8090); }
 };
 
-struct UnkIdBlockMiddle : UnkRoot {
+struct UnkIdBlockMiddle : UnkIdBlockRoot {
     CStrId id;
-    UnkWords2Word block;
-
-    UnkIdBlockMiddle(const UnkIdBlockMiddle& other)
-        : UnkRoot(other), id((SetVtable(g_unk_7101aa8090), other.id)) {
-        __builtin_memcpy(&block, &other.block, 0x14);
-    }
+    bool bMaintainFrame;
+    s32 eMaintainFrameMode;
+    s32 iFrame;
+    bool bForce;
+    f32 fBlendTime;
 };
 
 struct UnkThreeIdsOnMiddle : UnkIdBlockMiddle {

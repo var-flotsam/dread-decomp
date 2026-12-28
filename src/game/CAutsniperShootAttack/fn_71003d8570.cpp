@@ -2,15 +2,15 @@
 // refer to what the other one refers to (unless it is assigned to itself), copies the rest, assigns the
 // sub-record at +0xd0 (fn_71002ad420) and copies the flag byte at +0x12b58.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "game/UnkCallback_kr.h"
 #include "game/navmesh/SNavMeshPath.h"
 #include "game_s2/WeakHandle.h"
+#include "reflected/CAttack.h"
 
-struct UnkRecord_3d8570 {
-    u8 pad_0x0[0x8];
-    u8 field_0x8[32];
+struct UnkRecord_3d8570 : CAttack {
     u64 field_0x28;
-    u8 pad_0x30[0x8];
-    u8 field_0x38[16];
+    void* field_0x30;
+    UnkCallback_kr field_0x38;
     WeakHandle* field_0x48;
     u64 field_0x50;
     u32 field_0x58;
@@ -34,9 +34,9 @@ struct UnkRecord_3d8570 {
 };
 
 UnkRecord_3d8570* fn_71003d8570(UnkRecord_3d8570* self, const UnkRecord_3d8570* other) {
-    __builtin_memcpy(self->field_0x8, other->field_0x8, 32);
+    static_cast<CAttack&>(*self) = *other;
     self->field_0x28 = other->field_0x28;
-    __builtin_memcpy(self->field_0x38, other->field_0x38, 16);
+    self->field_0x38 = other->field_0x38;
     if (self != other)
         CopyWeakRef(&self->field_0x48, other->field_0x48);
     self->field_0x50 = other->field_0x50;

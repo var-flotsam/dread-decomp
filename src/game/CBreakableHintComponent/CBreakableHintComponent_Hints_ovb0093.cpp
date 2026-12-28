@@ -102,7 +102,8 @@ void fn_7100752fbc(UnkHintMap_ovb0093* self, u32 new_capacity) {
 UnkHintRef_ovb0093* fn_7100752eec(UnkHintMap_ovb0093* self, const u64& key, UnkHintRef_ovb0093&& value) {
     if (self->count == self->capacity)
         fn_7100752fbc(self, self->count + self->step);
-    __builtin_memcpy(&self->keys[self->count], &key, sizeof(u64));
+    u64* slot = &self->keys[self->count];
+    *slot = key;
     new (&self->values[self->count]) UnkHintRef_ovb0093(static_cast<UnkHintRef_ovb0093&&>(value));
     u32 n = self->count + 1;
     self->count = n;

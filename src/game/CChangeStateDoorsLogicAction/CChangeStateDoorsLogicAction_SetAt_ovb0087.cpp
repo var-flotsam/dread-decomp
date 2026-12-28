@@ -5,6 +5,8 @@
 // assignment of the iterator's cached (index, element) value, which may own its pair or refer to the iterator's
 // (state 2).
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include <new>
+
 #include "base/ErasedValueVector.h"
 #include "base/CountedRef.h"
 #include "base/global/CRntVector.h"
@@ -13,7 +15,7 @@
 #include "game/UnkTU341.h"
 #include "types.h"
 
-struct UnkDoorSetElem_ovb0087 {
+struct UnkDoorSet_ovb0087 {
     void* vtable;
     ErasedValue* list_data;  // 0x8, an ErasedValueVector written as flat members
     u32 list_count;
@@ -24,12 +26,11 @@ struct UnkDoorSetElem_ovb0087 {
     base::IAllocator* list_allocator;
     u32 field_0x30;
     base::CountedRef owner;  // 0x38
-    u32 field_0x40;
 
     ErasedValueVector* List() { return reinterpret_cast<ErasedValueVector*>(&list_data); }
     const ErasedValueVector* List() const { return reinterpret_cast<const ErasedValueVector*>(&list_data); }
 
-    void Construct() {
+    UnkDoorSet_ovb0087() {
         vtable = reinterpret_cast<char*>(g_unk_7101a20998) + 0x10;
         list_data = nullptr;
         list_count = 0;
@@ -42,6 +43,11 @@ struct UnkDoorSetElem_ovb0087 {
         vtable = reinterpret_cast<char*>(g_unk_7101a33fa0) + 0x10;
         owner.ptr = nullptr;
     }
+};
+
+struct UnkDoorSetElem_ovb0087 : UnkDoorSet_ovb0087 {
+    u32 field_0x40;
+
     void Assign(const UnkDoorSetElem_ovb0087& other) {
         const base::CountedRef* src = &other.owner;
         fn_710031d208(&owner, src);
@@ -73,8 +79,7 @@ struct UnkDoorSetVector_ovb0087 {
             for (u32 i = count; i < index + 1; ++i)
             {
                 UnkDoorSetElem_ovb0087* e = &data[i];
-                __builtin_memset(e, 0, sizeof(UnkDoorSetElem_ovb0087));
-                e->Construct();
+                new (e) UnkDoorSetElem_ovb0087();
             }
             count = index + 1;
         }
