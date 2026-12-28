@@ -12,7 +12,7 @@ extern void* g_unk_7101a85148[];  // the class's vtable
 
 struct UnkOptVector_1441 {
     base::math::CVector3D value;
-    bool has;
+    bool field_0xc;
 };
 
 struct UnkUnit1441 {
@@ -45,9 +45,9 @@ void fn_710096939c(UnkUnit1441* self, u32 arg) {
     self->field_0x9c = false;
     self->field_0xa4 = false;
     self->field_0xa8.value = {};
-    self->field_0xa8.has = false;
+    self->field_0xa8.field_0xc = false;
     self->field_0xb8.value = {};
-    self->field_0xb8.has = false;
+    self->field_0xb8.field_0xc = false;
     self->field_0x90 = g_unk_7101a2e1c0 + 2;
     self->field_0xc8 = 2;
     self->field_0xd0 = g_unk_7101a22d48 + 2;

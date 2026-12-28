@@ -28,7 +28,7 @@ struct UnkGasTrackEvent_b67a4 {
     UnkGasTrackSource_b67a4* source;  // 0x8
 };
 
-// The kind-5 block with its first fields seen as a direction.
+// The kind-5 block with its first fields seen as a vector.
 struct UnkGasTrackParams_b67a4 {
     void** vtable;
     base::math::CVector3D field_0x8;

@@ -10,11 +10,11 @@
 using base::global::StringPoolEntry;
 using base::global::StringPool;
 
-struct UnkIdValueBase_0x18 {
+struct UnkIdValueBase_f49614 {
     char* vtable;
     StringPoolEntry* id;  // CStrId; released in two steps (decrement, then test)
 
-    ~UnkIdValueBase_0x18() {
+    ~UnkIdValueBase_f49614() {
         vtable = g_unk_7101cab1f8 + 0x10;
         if (StringPool* pool = g_string_pool) {
             if (id && id != &pool->empty) {
@@ -33,7 +33,7 @@ struct UnkIdValueBase_0x18 {
 template <u32 StateOffset>
 struct UnkValueHolder {
     u8 unk_0x0[0x18];
-    UnkIdValueBase_0x18 value;
+    UnkIdValueBase_f49614 value;
     u8 unk_0x28[StateOffset - 0x28];
     s32 state;
 };
@@ -41,7 +41,7 @@ struct UnkValueHolder {
 template <u32 StateOffset>
 static inline void Reset(UnkValueHolder<StateOffset>* self) {
     if (self->state == 1) {
-        self->value.~UnkIdValueBase_0x18();
+        self->value.~UnkIdValueBase_f49614();
     } else if (self->state != 2) {
         return;
     }

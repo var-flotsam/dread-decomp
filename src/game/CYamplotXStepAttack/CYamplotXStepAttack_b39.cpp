@@ -9,7 +9,7 @@
 #include "game_s2/UnkParams.h"
 #include "types.h"
 
-// The kind-5 block with its first fields seen as a direction.
+// The kind-5 block with its first fields seen as a vector.
 struct UnkStepParams_yxs {
     void** vtable;
     base::math::CVector3D field_0x8;
