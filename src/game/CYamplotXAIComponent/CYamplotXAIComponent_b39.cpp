@@ -35,7 +35,10 @@ struct UnkHitTail_yxa {
 };
 
 struct UnkYamplotXAI_yxa {
-    void** vtable;
+    virtual void vf_0x0();
+    virtual void vf_0x8();
+    virtual void vf_0x10();
+    virtual void vf_0x18();
     u8 pad_0x8[0x146c0];
     u8 field_0x146c8[0x30];
     u8 field_0x146f8[0x30];
@@ -48,15 +51,13 @@ struct UnkYamplotXAI_yxa {
     u8 pad_0x147b4[0x14];
     UnkObject_0x100 field_0x147c8;
     u32 field_0x148c8;
-
-    void vf_0x18() { reinterpret_cast<void (*)(UnkYamplotXAI_yxa*)>(vtable[0x18 / 8])(this); }
 };
 static_assert(__builtin_offsetof(UnkYamplotXAI_yxa, field_0x14770) == 0x14770, "layout");
 static_assert(__builtin_offsetof(UnkYamplotXAI_yxa, field_0x148c8) == 0x148c8, "layout");
 
 void fn_71006f3190(UnkYamplotXAI_yxa* self) {
     fn_710036932c(reinterpret_cast<UnkComponent_71004076e4*>(self));
-    self->vtable = g_unk_7101a6ae18 + 2;
+    *reinterpret_cast<void***>(self) = g_unk_7101a6ae18 + 2;
     fn_71006ec9f0(self->field_0x146c8);
     fn_71006ed608(self->field_0x146f8);
     self->field_0x14730.object = nullptr;
