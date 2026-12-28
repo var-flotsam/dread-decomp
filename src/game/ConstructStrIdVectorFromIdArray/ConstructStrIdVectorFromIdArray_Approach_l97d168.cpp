@@ -11,6 +11,7 @@
 #include "game/CInventoryComponent.h"
 #include "game/CSamusGrappleMovementState.h"
 #include "game/CSamusMagnetGloveMovementState/CParams.h"
+#include "game/UnkAirMoveState_B71a6.h"
 #include "game/UnkAirRequest_B71a6.h"
 #include "game/UnkGameBlackboard.h"
 #include "game/UnkItemProperties.h"
@@ -43,12 +44,6 @@ struct UnkGrappleSetup_l97d168 {
     f32 field_0x8;
     f32 field_0xc;
     f32 field_0x10;
-};
-
-struct UnkAirMoveState_B71a6 {
-    void* vtable;
-    u8 pad_0x8[0x8];
-    s32 id;
 };
 
 struct UnkMovement_l97d168 {

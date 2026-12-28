@@ -21,6 +21,8 @@
 #include "game/CEnemyMovement.h"
 #include "game/UnkAIPathSearch.h"
 #include "base/reflection/UnkReflStatics.h"
+#include "game/UnkBigFistKind_ovb0050.h"
+#include "game/UnkBigFistLimit_ovb0050.h"
 #include "game/UnkFlags_7101176ea8.h"
 #include "game/UnkMotionRule.h"
 #include "game/UnkStruct_71007142e8.h"
@@ -45,18 +47,6 @@ using base::math::Vector3;
 using base::reflection::ReflectedObject;
 
 extern "C" int rand();
-
-// A point of the limits fn_71010fc864 reports (zero unless set).
-struct UnkBigFistLimit_ovb0050 {
-    f32 x, y, z;
-    UnkBigFistLimit_ovb0050() : x(0.0f), y(0.0f), z(0.0f) {}
-};
-
-// The kind of limits asked for (an 8-byte slot).
-struct UnkBigFistKind_ovb0050 {
-    u32 value;
-    u32 unk_0x4;
-};
 
 // An animation name, from a string id (CRntString_AssignStrId) or from another name.
 struct UnkAnimName_l36f938 : UnkBufferString<0x100, g_inline_string_256_allocator_vtable> {

@@ -12,6 +12,7 @@
 #include "base/math/Vector3.h"
 #include "game/CInventoryComponent.h"
 #include "game/CSamusMagnetGloveMovementState/CParams.h"
+#include "game/UnkAirMoveState_B71a6.h"
 #include "game/UnkAirRequest_B71a6.h"
 #include "game/UnkGameBlackboard.h"
 #include "game/UnkItemProperties.h"
@@ -26,12 +27,6 @@ using base::math::CVector3D;
 
 struct UnkInventory;
 struct UnkGrappleStart_l97c268;
-
-struct UnkAirMoveState_B71a6 {
-    void* vtable;
-    u8 pad_0x8[0x8];
-    s32 id;
-};
 
 struct UnkMovement_l97c738 {
     u8 pad_0x0[0x2d18];

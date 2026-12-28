@@ -7,6 +7,7 @@
 #include "base/global/CStrId.h"
 #include "base/global/timeline/TLayers.h"
 #include "game/CActionInstance.h"
+#include "game/UnkArgs_b257a.h"
 #include "game/UnkMotionRule.h"
 #include "game/UnkRefObj_b257a.h"
 #include "game/UnkTU1134.h"
@@ -33,15 +34,6 @@ struct UnkOwner_b257a {
     virtual void vf_0x38();
     virtual void vf_0x40();
     virtual void vf_0x48();
-};
-
-struct UnkArgs_b257a {
-    UnkRefObj_b257a* obj;
-    s32 value;
-    ~UnkArgs_b257a() {
-        if (obj)
-            obj->Release();
-    }
 };
 
 struct UnkStruct_71007142e8_ovb0257 {

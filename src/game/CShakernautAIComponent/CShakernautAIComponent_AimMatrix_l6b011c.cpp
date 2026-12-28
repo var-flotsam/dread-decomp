@@ -4,6 +4,7 @@
 #include "base/math/CVector.h"
 #include "base/math/Matrix44.h"
 #include "game/CChozoRobotSoldierCannonShotAttack.h"
+#include "game/UnkAimMatrix.h"
 #include "game/UnkTU54.h"
 #include "types.h"
 
@@ -58,16 +59,6 @@ struct UnkAngleCache_l6b011c {
             count = newCount;
         }
         return data[index];
-    }
-};
-
-struct UnkAimMatrix {
-    f32 m[16];
-
-    UnkAimMatrix& operator=(const UnkAimMatrix& other) {
-        for (s32 i = 0; i < 16; i++)
-            m[i] = other.m[i];
-        return *this;
     }
 };
 

@@ -4,6 +4,8 @@
 #include "base/math/CVector.h"
 #include "base/math/Matrix44.h"
 #include "game/UnkActor.h"
+#include "game/UnkBigFistKind_ovb0050.h"
+#include "game/UnkBigFistLimit_ovb0050.h"
 #include "game/UnkTU2510.h"
 #include "game/UnkTU2689.h"
 #include "game/UnkTU2702.h"
@@ -13,18 +15,6 @@
 
 using base::math::CVector2D;
 using base::math::CVector3D;
-
-// A point of the limits fn_71010fc864 reports (zero unless set).
-struct UnkBigFistLimit_ovb0050 {
-    f32 x, y, z;
-    UnkBigFistLimit_ovb0050() : x(0.0f), y(0.0f), z(0.0f) {}
-};
-
-// The kind of limits asked for (an 8-byte slot).
-struct UnkBigFistKind_ovb0050 {
-    u32 value;
-    u32 unk_0x4;
-};
 
 struct UnkHitObj_l64b884 {
     virtual void vf_0x0();

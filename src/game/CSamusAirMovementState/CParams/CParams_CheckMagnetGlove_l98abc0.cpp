@@ -7,6 +7,7 @@
 #include "game/CAbilityGhostAura.h"
 #include "game/CInventoryComponent.h"
 #include "game/CSamusMagnetGloveMovementState/CParams.h"
+#include "game/UnkAirMoveState_B71a6.h"
 #include "game/UnkGameBlackboard.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkItemProperties.h"
@@ -20,12 +21,6 @@ struct UnkMagnetRequest_ovb0082;
 
 bool fn_71009a6310(UnkMagnetCheckState_ovb0082* self, f32 x, f32 y, f32 speed, const UnkAirWords_B71a6* words,
                    UnkMagnetRequest_ovb0082* req);
-
-struct UnkAirMoveState_B71a6 {
-    void* vtable;
-    u8 pad_0x8[0x8];
-    s32 id;
-};
 
 struct UnkAirMove_B71a6 {
     u8 pad_0x0[0x2d18];

@@ -2,6 +2,7 @@
 // faces the owner's position, keeping the best one.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 
+#include "game/UnkAimMatrix.h"
 #include "types.h"
 #include "base/math/CVector.h"
 
@@ -9,16 +10,6 @@
 
 using base::math::CVector2D;
 using base::math::CVector3D;
-
-struct UnkAimMatrix {
-    f32 m[16];
-
-    UnkAimMatrix& operator=(const UnkAimMatrix& other) {
-        for (s32 i = 0; i < 16; i++)
-            m[i] = other.m[i];
-        return *this;
-    }
-};
 
 struct UnkShakernautAim {
     void* field_0x0;

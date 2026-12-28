@@ -10,6 +10,7 @@
 #include "game/CAbilityGhostAura.h"
 #include "game/CInventoryComponent.h"
 #include "game/CSamusMagnetGloveMovementState/CParams.h"
+#include "game/UnkAirMoveState_B71a6.h"
 #include "game/UnkAirRequest_B71a6.h"
 #include "game/UnkGameBlackboard.h"
 #include "game/UnkGameManager.h"
@@ -20,12 +21,6 @@
 
 struct UnkInventory;
 struct UnkAbility;
-
-struct UnkAirMoveState_B71a6 {
-    void* vtable;
-    u8 pad_0x8[0x8];
-    s32 id;
-};
 
 struct UnkAirMove_B71a6 {
     u8 pad_0x0[0x2d18];

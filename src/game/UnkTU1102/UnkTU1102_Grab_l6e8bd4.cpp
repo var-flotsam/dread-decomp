@@ -12,6 +12,7 @@
 #include "game/UnkTU1102.h"
 #include "game/UnkTU1730.h"
 #include "game/UnkXParasiteAI.h"
+#include "game/UnkXParasiteKeyed_8208.h"
 #include "game/UnkXParasiteMode_A3_b75.h"
 #include "game/behaviortree/CBehavior.h"
 #include "types.h"
@@ -22,11 +23,6 @@ extern UnkPropertyName g_unk_717270b8d8 __attribute__((visibility("hidden")));  
 struct UnkWorld;
 struct UnkPart;
 struct UnkRinkaControl_ruc;
-
-struct UnkXParasiteKeyed_8208 {
-    u8 pad_0x0[0x30];
-    u64 key;  // 0x30
-};
 
 struct UnkXParasitePartHandle_8208 {
     u8 pad_0x0[0xb];

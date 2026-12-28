@@ -26,6 +26,7 @@
 #include "game/UnkTU2553.h"
 #include "game/UnkTypedValue.h"
 #include "game/UnkXParasiteAI.h"
+#include "game/UnkXParasiteKeyed_8208.h"
 #include "game/UnkXformNode.h"
 #include "game/behaviortree/CBehavior.h"
 #include "types.h"
@@ -44,11 +45,6 @@ extern UnkPropertyName g_unk_717270b8d0 __attribute__((visibility("hidden")));
 extern UnkPropertyName g_unk_717270b8d8 __attribute__((visibility("hidden")));
 
 static const u64 kTrack = 0xf4061ff25a2163d6;
-
-struct UnkXParasiteKeyed_8208 {
-    u8 pad_0x0[0x30];
-    u64 key;  // 0x30
-};
 
 // The component's definition (+0x146c8) and the two values copied from it, which UnkXParasiteAI does not
 // have yet.

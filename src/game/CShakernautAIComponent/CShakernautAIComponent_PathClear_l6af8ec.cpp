@@ -11,6 +11,7 @@
 #include "base/reflection/UnkReflCast.h"
 #include "game/CAbilityShinespark.h"
 #include "game/UnkActor.h"
+#include "game/UnkAimMatrix.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkShape.h"
 #include "game/UnkTU365.h"
@@ -20,16 +21,6 @@
 
 using base::math::CVector2D;
 using base::math::CVector3D;
-
-struct UnkAimMatrix {
-    f32 m[16];
-
-    UnkAimMatrix& operator=(const UnkAimMatrix& other) {
-        for (s32 i = 0; i < 16; i++)
-            m[i] = other.m[i];
-        return *this;
-    }
-};
 
 void fn_71006afc28(void* self, const UnkAimMatrix* frame, const CVector3D* targetPos, f32* outAngle,
                    UnkAimMatrix* outMatrix, bool* inRange);

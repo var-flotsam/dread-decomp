@@ -8,6 +8,7 @@
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/AnimTime.h"
+#include "game/UnkArgs_b257a.h"
 #include "game/UnkRefObj_b257a.h"
 #include "types.h"
 
@@ -19,15 +20,6 @@ struct UnkAnimPlayer;
 struct UnkAnimTiming;
 
 f32 fn_7100b8dff0(const AnimTimeRef* ref, const UnkAnimPlayer* player, const UnkAnimTiming* timing);
-
-struct UnkArgs_b257a {
-    UnkRefObj_b257a* obj;
-    s32 value;
-    ~UnkArgs_b257a() {
-        if (obj)
-            obj->Release();
-    }
-};
 
 void fn_7100c976e4(UnkRefObj_b257a* self, UnkArgs_b257a* args);
 

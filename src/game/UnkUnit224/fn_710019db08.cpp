@@ -3,6 +3,7 @@
 // (src/game/UnkUnit223/fn_710019c4fc.cpp); and its blend mode (fn_710019dbf4).
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/color/CColor4F.h"
+#include "game/UnkBlendLayer224.h"
 #include "game/UnkTU223.h"
 
 struct UnkColorLayer224 {
@@ -20,18 +21,6 @@ void SetColorAndCacheRGBA8Bytes(UnkColorLayer224* self, const base::color::CColo
     self->bytes[2] = (u8)(s32)(self->color.b * 255.0f);
     self->bytes[3] = (u8)(s32)(self->color.a * 255.0f);
 }
-
-// The layer's blend mode (+0x1a4) from its kind (+0x148, 1 or another) and whether it is additive
-// (+0x1af): 0 or 1 when it is, 2 or 3 when not.
-struct UnkBlendLayer224 {
-    u8 pad_0x0[0x148];
-    s32 kind;  // 0x148
-    u8 pad_0x14c[0x58];
-    u32 mode;  // 0x1a4
-    u8 pad_0x1a8[0x7];
-    bool additive;  // 0x1af
-};
-static_assert(__builtin_offsetof(UnkBlendLayer224, additive) == 0x1af, "UnkBlendLayer224 layout");
 
 template <class Self>
 static inline void SetMode(Self* self) {

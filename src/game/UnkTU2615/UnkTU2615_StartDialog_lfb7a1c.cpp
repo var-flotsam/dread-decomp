@@ -12,6 +12,7 @@
 #include "base/snd/SoundHandle.h"
 #include "game/CChozoCommanderAIComponent.h"
 #include "game/GUI/UnkMissionLogRecords.h"
+#include "game/UnkApCallback_la6faf0.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkGuiFocusUser318.h"
 #include "game/UnkMissionLogTarget_ovb0079.h"
@@ -35,15 +36,6 @@ void fn_7100b021fc(UnkGuiFocusUser318* self);
 void fn_7100b59b58(UnkMissionLogFind_ovb0079* self, const CStrId* id);
 void fn_7100b5cbf0(UnkElem38* self);  // the record's constructor
 UnkMissionLog_b2de48* CIngameMenu_GetOrCreateMissionMenu(UnkStateOwner* self);
-
-struct UnkAp_la6faf0;
-
-struct UnkApCallback_la6faf0 {
-    UnkAp_la6faf0* object;
-    void (*function)(UnkAp_la6faf0*);
-    UnkApCallback_la6faf0(UnkAp_la6faf0* o, void (*f)(UnkAp_la6faf0*)) : object(o), function(f) {}
-    UnkApCallback_la6faf0(const UnkApCallback_la6faf0& other) : object(other.object), function(other.function) {}
-};
 
 struct UnkWordPair_fb89b4 {
     u64 field_0x0;

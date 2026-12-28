@@ -18,6 +18,7 @@
 #include "game/UnkSlots.h"
 #include "game/UnkSwitchObject.h"
 #include "game/UnkTU1102.h"
+#include "game/UnkXParasiteKeyed_8208.h"
 #include "game/UnkXParasiteResult.h"
 #include "game/UnkTU134.h"
 #include "game/UnkTU2523.h"
@@ -147,11 +148,6 @@ struct UnkRinkaControl_ruc;
 struct UnkRinkaControl_ovb0090;
 struct UnkRinkaEntry_ruc;
 struct UnkFxObject_ovb0041;
-
-struct UnkXParasiteKeyed_8208 {
-    u8 pad_0x0[0x30];
-    u64 key;  // 0x30
-};
 
 struct UnkXParasitePartHandle_8208 {
     u8 pad_0x0[0xb];

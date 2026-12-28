@@ -9,6 +9,7 @@
 #include "game/CAccessPointComponent.h"
 #include "game/GUI/CPopUpComposition.h"
 #include "game/UnkAnimationComponent.h"
+#include "game/UnkApCallback_la6faf0.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTU0.h"
 #include "game/UnkTU83.h"
@@ -26,15 +27,6 @@ void fn_7100a6fe44(UnkAccessPointPair_A6_b62* self);
 void fn_7100a74650(UnkAp_la6faf0* self);
 void fn_7100a7465c(UnkAp_la6faf0* self);
 void fn_7100a74668(UnkAp_la6faf0* self);
-
-// A callback: an object and a function to call on it, taken by value; its copy constructor makes a caller
-// pass a copy's address.
-struct UnkApCallback_la6faf0 {
-    UnkAp_la6faf0* object;
-    void (*function)(UnkAp_la6faf0*);
-    UnkApCallback_la6faf0(UnkAp_la6faf0* o, void (*f)(UnkAp_la6faf0*)) : object(o), function(f) {}
-    UnkApCallback_la6faf0(const UnkApCallback_la6faf0& other) : object(other.object), function(other.function) {}
-};
 
 struct UnkGuiComposition_ovb0090;
 struct UnkMapCallback_ovb0090;

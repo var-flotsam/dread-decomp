@@ -15,6 +15,7 @@
 #include "game/CBlackboard.h"
 #include "game/CDoorShieldLifeComponent.h"
 #include "game/CUsableComponent.h"
+#include "game/UnkApCallback_la6faf0.h"
 #include "game/UnkGameBlackboard.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkGameManagerIdTable.h"
@@ -55,15 +56,6 @@ extern UnkPropertyEx<> g_unk_7172759378;  // "ShowSamusShip"
 // The files of the access point's two sounds.
 static CFilePathStrId g_unk_717274f540("props/emmydoor/emmydoor_loophigh.wav", true);
 static CFilePathStrId g_unk_717274f548("props/fakeadam/FakeAdam_Loop.wav", true);
-
-// A callback: an object and a function to call on it, taken by value; its copy constructor makes a caller
-// pass a copy's address.
-struct UnkApCallback_la6faf0 {
-    UnkAp_la6faf0* object;
-    void (*function)(UnkAp_la6faf0*);
-    UnkApCallback_la6faf0(UnkAp_la6faf0* o, void (*f)(UnkAp_la6faf0*)) : object(o), function(f) {}
-    UnkApCallback_la6faf0(const UnkApCallback_la6faf0& other) : object(other.object), function(other.function) {}
-};
 
 struct UnkApComposition_la6ef4c {
     u8 pad_0x0[0xb4];
