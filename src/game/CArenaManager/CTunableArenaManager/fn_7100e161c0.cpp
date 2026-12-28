@@ -18,10 +18,10 @@ using base::global::CRntString;
 using UnkNameBuffer_le161c0 = UnkBufferString<0x100, g_inline_string_256_allocator_vtable>;
 
 // The object the manager holds under the key of `name` (its CRC-64), looked up with `flags`.
-inline void* FindByName_le161c0(UnkGameManager* manager, u32 kind, const CRntString* name) {
+inline void* FindByName_le161c0(UnkGameManager* manager, u32 flags_value, const CRntString* name) {
     u64 id;
     fn_7100066630(&id, name);
-    alignas(8) u32 flags = kind;
+    alignas(8) u32 flags = flags_value;
     return fn_7100deba8c(manager, &id, &flags);
 }
 

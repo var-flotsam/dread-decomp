@@ -14,7 +14,7 @@
 #include "game/UnkGuiDisplayObject.h"
 #include "game/UnkGuiRoot.h"
 #include "game/UnkItemProperties.h"
-#include "game/UnkSoundHolder.h"
+#include "game/UnkInputHolder.h"
 #include "game/UnkTU0.h"
 #include "game/UnkTU1645.h"
 #include "game/UnkTU2747.h"
@@ -78,10 +78,10 @@ static inline void ReadInt_lb400cc(CBlackboard* blackboard, const CStrId& sectio
         fn_7100395a30(s, &qid.id, out);
 }
 
-static inline UnkSoundHolder* SoundHolder_lb400cc() {
-    UnkSoundHolder* holder = g_unk_7101d47340;
+static inline UnkInputHolder* InputHolder_lb400cc() {
+    UnkInputHolder* holder = g_unk_7101d47340;
     if (!holder) {
-        holder = static_cast<UnkSoundHolder*>(AllocateObject(0x48, 0x3f));
+        holder = static_cast<UnkInputHolder*>(AllocateObject(0x48, 0x3f));
         fn_710006cd9c(holder);
         g_unk_7101d47340 = holder;
     }
@@ -113,7 +113,7 @@ void fn_7100b400cc(UnkMapMenu_lb400cc* self) {
             {
                 UnkGuiDisplayObject* label = self->CounterLabel();
                 CStrId id(text.data ? text.data : g_empty_text, true);
-                fn_71011ecfbc(static_cast<UnkGuiLabel*>(label), reinterpret_cast<const char32_t*>(&id));
+                fn_71011ecfbc(static_cast<UnkGuiLabel*>(label), id);
             }
             fn_71011cd5a0(self->CounterLabel());
         }
@@ -123,8 +123,8 @@ void fn_7100b400cc(UnkMapMenu_lb400cc* self) {
     reinterpret_cast<void (*)(UnkMapMenu_lb400cc*, const char*, bool)>(self->vtable[0x1e8 / 8])(
         self, "Background_Highlight_MapMenu", false);
 
-    UnkSoundHolder* holder = SoundHolder_lb400cc();
-    if (holder->group)
-        fn_710006d2a0(holder->group, 0xfd);
+    UnkInputHolder* holder = InputHolder_lb400cc();
+    if (holder->input)
+        fn_710006d2a0(holder->input, 0xfd);
     fn_71011b6bbc(g_unk_717271e8f8, self->Background(), false);
 }

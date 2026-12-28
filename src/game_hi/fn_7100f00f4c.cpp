@@ -1,5 +1,5 @@
-// Unregisters an id: unless forced, a locked id is refused; otherwise any running entries for it
-// are stopped (fn_7100f011c4) and its registration node is removed. Returns false if not found.
+// The video manager unregisters an id: unless forced, a locked id is refused; otherwise any running entries
+// for it are stopped (fn_7100f011c4) and its registration node is removed. Returns false if not found.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "game/UnkTU2578.h"
@@ -59,7 +59,7 @@ struct UnkHashNode_f00f4c {
     UnkHashNode_f00f4c* next;
 };
 
-struct UnkStruct_0x128 {
+struct UnkVideoManager_f00f4c {
     u8 pad_0x0[0x10];
     UnkHashNode_f00f4c** buckets;
     u32 field_0x18;
@@ -94,7 +94,8 @@ struct UnkStruct_0x128 {
     }
 };
 
-bool fn_7100f00f4c(UnkStruct_0x128* self, u32 id, bool force) {
+bool fn_7100f00f4c(UnkVideoManager* manager, u32 id, bool force) {
+    auto* self = reinterpret_cast<UnkVideoManager_f00f4c*>(manager);
     if (!force) {
         UnkHashNode_f00f4c* h = self->Find(id);
         if (h && h->field_0x1b) {
@@ -105,7 +106,7 @@ bool fn_7100f00f4c(UnkStruct_0x128* self, u32 id, bool force) {
     if (!self->field_0x50.Find(id))
         return true;
     if (self->IsActive(id) || self->field_0xb0.Find(id))
-        fn_7100f011c4(self, id);
+        fn_7100f011c4(manager, id);
     if (UnkListNode_7100f00f4c* n = self->field_0x50.Find(id)) {
         fn_710021ea60(n->ref.ptr);
         self->field_0x50.Remove(n);

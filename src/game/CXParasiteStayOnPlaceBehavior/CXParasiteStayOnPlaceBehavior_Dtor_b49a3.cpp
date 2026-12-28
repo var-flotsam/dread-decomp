@@ -1,6 +1,6 @@
 // CXParasiteStayOnPlaceBehavior unit (tools/tu_map.py unit 1229). Its destructors: the vtable, then the
 // callback set at +0x20 (its vtable, the counted owner at +0x58 dropped, the base vtable, then the owned
-// array of type-erased callbacks at +0x28); fn_71007ce2ec also frees the object.
+// array of type-erased values, the path, at +0x28); fn_71007ce2ec also frees the object.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/ErasedValueVector.h"
 #include "game/CXParasiteStayOnPlaceBehavior.h"
@@ -10,7 +10,7 @@
 
 struct UnkCallbackSet_b49a3 {
     void** vtable;  // 0x20
-    OwnedErasedValueVector callbacks;  // 0x28
+    OwnedErasedValueVector path;  // 0x28
     u32 field_0x50;
     UnkRefObject* owner;  // 0x58
 };

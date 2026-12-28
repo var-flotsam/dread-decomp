@@ -97,10 +97,10 @@ static_assert(__builtin_offsetof(UnkSubAreaMgr_leed550, field_0x930) == 0x930, "
 // The main camera entity, or null.
 static inline void* MainCamera() {
     UnkGameManager* gm = g_unk_7101d47310;
-    u32 kind_value = g_unk_71727bebb8;
+    u32 flags_value = g_unk_71727bebb8;
     u64 name = StringCrc64("MainCamera", 10);
-    alignas(8) u32 kind = kind_value;  // stored after the hash, in an 8-byte slot
-    return fn_7100deba8c(gm, &name, &kind);
+    alignas(8) u32 flags = flags_value;  // stored after the hash, in an 8-byte slot
+    return fn_7100deba8c(gm, &name, &flags);
 }
 
 // CLEANUP(steering): barrier: keeps the null test of an empty slot before the virtual call

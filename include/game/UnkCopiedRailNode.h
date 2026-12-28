@@ -11,11 +11,11 @@
 #include "game/UnkTU341.h"
 #include "types.h"
 
-// The callback set a node holds: a base with the callbacks, and the counted owner. Its vtable is the base's
+// The callback set a node holds: a base with the path, and the counted owner. Its vtable is the base's
 // (g_unk_7101a20998) while the base part is built and the set's own (g_unk_7101a20950) after.
 struct UnkCopiedRailSetBase {
     void** vtable;
-    OwnedErasedValueVector callbacks;
+    OwnedErasedValueVector path;
     u32 field_0x30;
 
     UnkCopiedRailSetBase() : vtable(&g_unk_7101a20998[2]), field_0x30(0) {}
@@ -29,7 +29,7 @@ struct UnkCopiedRailSet : UnkCopiedRailSetBase {
         owner.ptr = nullptr;
         owner.Set(other.owner.ptr);
         field_0x30 = other.field_0x30;
-        fn_710023b29c(&callbacks, &other.callbacks);
+        fn_710023b29c(&path, &other.path);
     }
 };
 static_assert(sizeof(UnkCopiedRailSet) == 0x40, "UnkCopiedRailSet layout");

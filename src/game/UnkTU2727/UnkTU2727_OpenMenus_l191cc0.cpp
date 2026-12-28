@@ -136,7 +136,7 @@ bool fn_7101191cc0(void* owner, void* arg) {
         fn_71011cde44(Target(handle), 2);
         reinterpret_cast<UnkOffsetObject_l191cc0*>(self->field_0x68->target)->SetOffset(-140.0f, 0);
         HideBackgrounds(Target(self->field_0x68));
-        fn_71011d968c(g_unk_717271e8f8->menu, Target(self->field_0x68));
+        fn_71011d968c(g_unk_717271e8f8->root_object, Target(self->field_0x68));
     }
 
     WeakHandle* handle;
@@ -148,7 +148,7 @@ bool fn_7101191cc0(void* owner, void* arg) {
         AssignRef(&self->field_0x70, handle);
     }
     fn_71011cde44(Target(self->field_0x70), 2);
-    fn_71011d968c(g_unk_717271e8f8->menu, Target(self->field_0x70));
+    fn_71011d968c(g_unk_717271e8f8->root_object, Target(self->field_0x70));
     self->field_0x50 = Target(self->field_0x70);
     fn_7100e02988(g_unk_7101d47310, self->field_0x50);
 

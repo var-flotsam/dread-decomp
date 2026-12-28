@@ -242,7 +242,7 @@ static inline void SetLayout(UnkGuiLabel* label, u32 anchor, u32 mode) {
 }
 
 static inline void AddToMenu(UnkGuiLabel* label) {
-    fn_71011d968c(g_unk_717271e8f8->menu, label);
+    fn_71011d968c(g_unk_717271e8f8->root_object, label);
 }
 
 static inline void SetDepth(UnkGuiLabel* label) {
@@ -527,7 +527,8 @@ void fn_7100e10d80(UnkLoadingScreen_le10d80* self) {
             const UnkLabelColor_le10d80 color(0.44787085f, 0.8433697f, 0.9075472f, 1.0f);
             SetColor(label, color);
             SetShown(label, false);
-            fn_71011ecfbc(label, reinterpret_cast<const char32_t*>(fn_7100ddb6b0(self->boss, false)));
+            fn_71011ecfbc(label,
+                          *reinterpret_cast<const base::global::CStrId*>(fn_7100ddb6b0(self->boss, false)));
             SetShown(label, true);
         }
         {

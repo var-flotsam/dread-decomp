@@ -447,7 +447,8 @@ static inline UnkGuiObjectState* State(T* self) {
 
 template <class T>
 static inline void* Font(T* self) {
-    if (!self->font && State(self)->frame != 0x7fffffff && self->font_path.data != &g_string_pool->empty) {
+    if (!self->font && State(self)->stage_key != 0x7fffffff &&
+        self->font_path.data != &g_string_pool->empty) {
         auto lookup = reinterpret_cast<void* (*)(UnkGuiRoot*, const base::UnkStrIdMember*)>(CGUIManager_GetOrLoadCachedByPath);
         self->font = lookup(g_unk_717271e8f8, &self->font_path);
     }
@@ -474,7 +475,7 @@ f32 CLabel_GetLineHeight(UnkLabelFontView_b0035* self) {
     else
         height = (f32)fn_71001479dc(font, 0x20);
     UnkGuiObjectState* state = State(self);
-    return fn_71011b7e7c(g_unk_717271e8f8, state->frame,
+    return fn_71011b7e7c(g_unk_717271e8f8, state->stage_key,
                          &static_cast<const base::math::CVector2D&>(base::math::CVector2D{0.0f, height}))
         .y;
 }

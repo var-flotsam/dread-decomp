@@ -105,7 +105,7 @@ void fn_7100a669ac(UnkWaterTriggerChange_la669ac* self, CBlackboard* blackboard)
 static inline CActor* PoolActor(CGameLink<CActor>& link) {
     if (link.state == 1) {
         {
-            base::UnkRefPtrMember handle = fn_7100353be8(&link.callbacks);
+            base::UnkRefPtrMember handle = fn_7100353be8(&link.path);
             fn_710031d208(&link.handle, reinterpret_cast<base::CountedRef*>(&handle));
         }
         link.state = 2;

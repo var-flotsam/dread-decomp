@@ -140,17 +140,17 @@ void fn_7100f14118(UnkSmOwner_b0225* self, f32 dt) {
     }
 }
 
-struct UnkSoundHolder;
+struct UnkInputHolder;
 struct UnkMgr_0xf18;
 using base::global::CRntString;
 
-// The state's entry: the base's step (which also takes the argument), the sound holder, an "Ingame" string id built and dropped, the GUI root
-// told, state 1 requested and the "SamusStory" music started.
+// The state's entry: the base's step (which also takes the argument), the input holder, an "Ingame" string
+// id built and dropped, the GUI root told, state 1 requested and the "SamusStory" music started.
 void fn_7100f135d8(UnkSmOwner_b0225* self, void* arg) {
     fn_7100132aa0(true);
     reinterpret_cast<void (*)(char*, void*)>(fn_71011867ec)(reinterpret_cast<char*>(self), arg);
     if (!g_unk_7101d47340) {
-        UnkSoundHolder* p = static_cast<UnkSoundHolder*>(AllocateObject(0x48, 0x3f));
+        UnkInputHolder* p = static_cast<UnkInputHolder*>(AllocateObject(0x48, 0x3f));
         fn_710006cd9c(p);
         g_unk_7101d47340 = p;
     }

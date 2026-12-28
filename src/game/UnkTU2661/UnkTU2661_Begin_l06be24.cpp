@@ -253,11 +253,11 @@ struct UnkBeginRequest_l06be24 {
     ActionBlendTime time;
     AnimTimeRef start;
     s32 idx;
-    UnkFlags_7101176ea8 mask;
+    UnkFlags_7101176ea8 layers;
 
     explicit UnkBeginRequest_l06be24(void* a)
         : action(a), flags(0), time(g_action_blend_time_zero), start(g_anim_time_ref_start), idx(-1),
-          mask(base::global::timeline::AllLayers().bits) {}
+          layers(base::global::timeline::AllLayers().bits) {}
 };
 
 // ---- Helpers -----------------------------------------------------------------------------------

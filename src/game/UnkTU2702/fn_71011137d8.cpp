@@ -6,7 +6,7 @@
 
 struct UnkAssignElem_l1137d8 {
     void* vtable;
-    ErasedValueVector callbacks;  // 0x8
+    ErasedValueVector path;  // 0x8
     u32 field_0x30;
     base::CountedRef owner;  // 0x38
     u32 field_0x40;
@@ -46,9 +46,9 @@ UnkAssignValue_l1137d8* fn_71011137d8(UnkAssignValue_l1137d8* self, UnkAssignVal
     UnkAssignElem_l1137d8& dst = self->Element();
     fn_7100234f78(&dst.owner, &src->owner);
     dst.field_0x30 = src->field_0x30;
-    fn_710023b29c(&dst.callbacks, &src->callbacks);
+    fn_710023b29c(&dst.path, &src->path);
     src->field_0x30 = 0;
-    fn_7100ad3588(&src->callbacks);
+    fn_7100ad3588(&src->path);
     src->owner.Set(nullptr);
     dst.field_0x40 = src->field_0x40;
     return self;

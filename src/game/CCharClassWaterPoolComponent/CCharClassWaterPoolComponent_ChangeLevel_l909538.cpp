@@ -36,11 +36,11 @@ extern UnkProperty g_unk_7172734638;  // "ChangeIdx"
 // A callback set (vtable 0x7101a33fa0 over the base 0x7101a20998) with a lazily resolved handle.
 struct UnkWaterSet_l909538 {
     void* vtable;
-    OwnedErasedValueVector callbacks;  // 0x8
+    OwnedErasedValueVector path;  // 0x8
     u32 state;                         // 0x30
     base::CountedRef handle;           // 0x38
 
-    UnkWaterSet_l909538() : vtable(&g_unk_7101a20998[2]), callbacks(), state(0) {
+    UnkWaterSet_l909538() : vtable(&g_unk_7101a20998[2]), path(), state(0) {
         vtable = &g_unk_7101a33fa0[2];
         handle.ptr = nullptr;
     }
@@ -49,7 +49,7 @@ struct UnkWaterSet_l909538 {
     UnkCountedWater_b51* Counted() {
         if (state == 1) {
             {
-                base::UnkRefPtrMember fresh = fn_7100353be8(&callbacks);
+                base::UnkRefPtrMember fresh = fn_7100353be8(&path);
                 fn_710031d208(&handle, reinterpret_cast<const base::CountedRef*>(&fresh));
             }
             state = 2;

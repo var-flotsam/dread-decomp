@@ -8,8 +8,8 @@
 #include "base/math/Matrix44.h"
 #include "base/math/Vector3.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkInputHolder.h"
 #include "game/UnkMat4f.h"
-#include "game/UnkSoundHolder.h"
 #include "game/UnkTU0.h"
 #include "game/UnkTU2523.h"
 #include "game/UnkTU2553.h"
@@ -30,7 +30,7 @@ struct UnkGfxFrameSource {
     f32 field_0x30;
 };
 
-// The object at the sound holder's +0x8.
+// The object at the input holder's +0x8.
 struct UnkHolderInput_l0efa58 {
     virtual void vf_0x0();
     virtual void vf_0x8();
@@ -45,7 +45,7 @@ struct UnkHolderInput_l0efa58 {
     virtual void vf_0x50(f32* x, f32* y);
 };
 
-struct UnkSoundHolder_l0efa58 {
+struct UnkInputHolder_l0efa58 {
     u8 pad_0x0[0x8];
     UnkHolderInput_l0efa58* field_0x8;
 };
@@ -80,11 +80,11 @@ f32 fn_71010ee560(UnkPureFollowCameraCtrl* self);
 
 inline UnkHolderInput_l0efa58* HolderInput_l0efa58() {
     if (!g_unk_7101d47340) {
-        UnkSoundHolder* holder = static_cast<UnkSoundHolder*>(AllocateObject(0x48, 0x3f));
+        UnkInputHolder* holder = static_cast<UnkInputHolder*>(AllocateObject(0x48, 0x3f));
         fn_710006cd9c(holder);
         g_unk_7101d47340 = holder;
     }
-    return reinterpret_cast<UnkSoundHolder_l0efa58*>(g_unk_7101d47340)->field_0x8;
+    return reinterpret_cast<UnkInputHolder_l0efa58*>(g_unk_7101d47340)->field_0x8;
 }
 
 // How far a direction points along the depth axis.

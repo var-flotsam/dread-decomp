@@ -215,14 +215,14 @@ struct UnkInsertRequest_l32d684 {
     ActionBlendTime time;                // 0x8
     AnimTimeRef start;                   // 0x18
     UnkInsertFlags_l32d684 insertFlags;  // 0x24
-    UnkInsertFlags_l32d684 mask;         // 0x28
+    UnkInsertFlags_l32d684 layers;       // 0x28
 
-    UnkInsertRequest_l32d684(ActionBlendTime time_, AnimTimeRef start_, u32 mask_)
-        : action(-1), time(time_), start(start_), insertFlags(0), mask(mask_) {}
+    UnkInsertRequest_l32d684(ActionBlendTime time_, AnimTimeRef start_, u32 layers_)
+        : action(-1), time(time_), start(start_), insertFlags(0), layers(layers_) {}
 };
 static_assert(sizeof(UnkInsertRequest_l32d684) == sizeof(ActionInsertRequest), "layout");
 
-// The default request: no action, the default time and start, no insert flags and the all-flags mask.
+// The default request: no action, the default time and start, no insert flags and all timeline layers.
 static inline UnkInsertRequest_l32d684 DefaultRequest_l32d684() {
     return UnkInsertRequest_l32d684(ActionInsertRequest::DefaultTime(), ActionInsertRequest::DefaultStart(),
                                     base::global::timeline::AllLayers().bits);

@@ -22,8 +22,8 @@ struct UnkSetDoorLockedEvent {
 
 void fn_7100bd37dc(UnkSetDoorLockedEvent* self) {
     UnkGameManager* manager = g_unk_7101d47310;
-    alignas(8) u32 kind = g_unk_71727bebb8;
-    UnkWeakTarget* entity = fn_7100debbc8(manager, &self->key, &kind);
+    alignas(8) u32 flags = g_unk_71727bebb8;
+    UnkWeakTarget* entity = fn_7100debbc8(manager, &self->key, &flags);
     if (!entity)
         return;
     UnkDoorLock* door = fn_71002af860(entity);

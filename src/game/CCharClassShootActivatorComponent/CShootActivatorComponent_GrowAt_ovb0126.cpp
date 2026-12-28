@@ -20,7 +20,7 @@ using base::global::StringPoolEntry;
 
 struct UnkGrowSetBase_ovb0126 {
     char* vtable;
-    OwnedErasedValueVector callbacks;
+    OwnedErasedValueVector path;
     u32 field_0x30;
 
     UnkGrowSetBase_ovb0126() : vtable(reinterpret_cast<char*>(g_unk_7101a20998) + 0x10), field_0x30(0) {}

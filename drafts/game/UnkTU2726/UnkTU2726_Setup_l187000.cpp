@@ -42,8 +42,8 @@ extern UnkTwoWords_l187000 g_unk_710164d1cc;
 extern UnkTwoWords_l187000 g_unk_7172a0b7f8;
 extern UnkGuiDisplayObject* g_unk_7172a0b8e0;
 extern UnkGuiDisplayObject* g_unk_7172a0b8e8;
-extern const char32_t g_unk_7172a0b880[];
-extern const char32_t g_unk_7172a0b878[];
+extern const base::global::CStrId g_unk_7172a0b880;
+extern const base::global::CStrId g_unk_7172a0b878;
 
 struct UnkMenuLabelView_l187000 {
     u8 pad_0x0[0x130];
@@ -76,7 +76,7 @@ void fn_7101187000(char* self, const CRntString* mode) {
     fn_7100df6c6c(g_unk_7101d47310);
     fn_71011867ec(self, mode);
     if (!g_unk_7101d47340) {
-        UnkSoundHolder* holder = static_cast<UnkSoundHolder*>(AllocateObject(0x48, 0x3f));
+        UnkInputHolder* holder = static_cast<UnkInputHolder*>(AllocateObject(0x48, 0x3f));
         fn_710006cd9c(holder);
         g_unk_7101d47340 = holder;
     }
@@ -122,7 +122,7 @@ void fn_7101187000(char* self, const CRntString* mode) {
         }
         fn_71011ed018(static_cast<UnkGuiLabel*>(g_unk_7172a0b8e0), 1);
         fn_71011ed084(g_unk_7172a0b8e0, 1);
-        fn_71011d968c(g_unk_717271e8f8->menu, g_unk_7172a0b8e0);
+        fn_71011d968c(g_unk_717271e8f8->root_object, g_unk_7172a0b8e0);
         fn_71011ecfbc(static_cast<UnkGuiLabel*>(g_unk_7172a0b8e0), g_unk_7172a0b880);
         fn_71011cdce8(g_unk_7172a0b8e0, false);
         fn_71011cdc30(g_unk_7172a0b8e0, false);
@@ -157,7 +157,7 @@ void fn_7101187000(char* self, const CRntString* mode) {
         }
         fn_71011ed018(static_cast<UnkGuiLabel*>(g_unk_7172a0b8e8), 1);
         fn_71011ed084(g_unk_7172a0b8e8, 1);
-        fn_71011d968c(g_unk_717271e8f8->menu, g_unk_7172a0b8e8);
+        fn_71011d968c(g_unk_717271e8f8->root_object, g_unk_7172a0b8e8);
         fn_71011ecfbc(static_cast<UnkGuiLabel*>(g_unk_7172a0b8e8), g_unk_7172a0b878);
         fn_71011cdce8(g_unk_7172a0b8e8, false);
         fn_71011cdc30(g_unk_7172a0b8e8, false);

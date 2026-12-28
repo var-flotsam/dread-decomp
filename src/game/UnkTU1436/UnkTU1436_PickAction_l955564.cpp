@@ -71,7 +71,7 @@ struct UnkRequest_l955564 {
     ActionBlendTime time;
     AnimTimeRef start;
     UnkFlags_l955564 insertFlags;
-    UnkFlags_l955564 mask;
+    UnkFlags_l955564 layers;
 };
 static_assert(sizeof(UnkRequest_l955564) == sizeof(ActionInsertRequest), "layout");
 

@@ -1,7 +1,7 @@
-// CAutoolAIComponent's unit (tools/tu_map.py): sets a key on the timeline of the part reached through +0x14768
-// (+0x10, +0x30; fn_71003c6c3c) to the all-flags mask, unless it is already known. Kinds 0-2 pick one of three
-// name hashes (their names are not recovered; the switch becomes a lookup table); any other kind uses the hash of
-// the empty name.
+// CAutoolAIComponent's unit (tools/tu_map.py): sets a key on the timeline of the part reached through
+// +0x14768 (+0x10, +0x30; fn_71003c6c3c) to the mask of all timeline layers, unless it is already known.
+// Kinds 0-2 pick one of three name hashes (their names are not recovered; the switch becomes a lookup table);
+// any other kind uses the hash of the empty name.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../game_s2/UnkSpitSend.h"
 #include "base/global/CName.h"

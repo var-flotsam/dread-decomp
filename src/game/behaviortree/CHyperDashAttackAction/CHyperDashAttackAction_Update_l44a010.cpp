@@ -147,7 +147,7 @@ void fn_710044a010(UnkHyperDashAttackAction_l449e48* action) {
                                                                      &dir);
             }
 
-            // The event is set to the all-flags mask.
+            // The event is set to the mask of all timeline layers.
             const u64 event = 0x1910be2ebaae6614;
             auto* timeline = static_cast<UnkTimelineComponent*>(self->owner->field_0x2e8);
             base::reflection::UnkReflTypeIdArg mask;

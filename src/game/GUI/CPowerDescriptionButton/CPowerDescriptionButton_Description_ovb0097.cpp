@@ -39,7 +39,7 @@ static inline UnkGuiObj* Label(UnkPowerDescriptionButton_ovb0097* self) {
 void fn_7100b62f9c(UnkPowerDescriptionButton_ovb0097* self, const CStrId* text) {
     self->sLabelName = *text;
     if (self->sLabelName.data != &g_string_pool->empty) {
-        fn_71011ecfbc(static_cast<UnkGuiLabel*>(Label(self)), reinterpret_cast<const char32_t*>(&self->sLabelName));
+        fn_71011ecfbc(static_cast<UnkGuiLabel*>(Label(self)), self->sLabelName);
         fn_71011cd5a0(Label(self));
     }
 }

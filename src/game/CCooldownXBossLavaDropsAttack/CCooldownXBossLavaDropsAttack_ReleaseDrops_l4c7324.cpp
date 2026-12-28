@@ -60,7 +60,7 @@ struct UnkLavaDropsAttack_l4c7324 {
     u32 field_0x31c;
 };
 
-// Sets the timeline value `id` to the all-bits mask.
+// Sets the timeline value `id` to the mask of all timeline layers.
 static inline void SetTimeline(UnkTimelineComponent* timeline, const u64* id) {
     if (timeline) {
         u32 all = base::global::timeline::AllLayers().bits;
