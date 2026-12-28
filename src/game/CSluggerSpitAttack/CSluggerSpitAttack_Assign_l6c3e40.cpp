@@ -4,29 +4,11 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/CVector.h"
 #include "game/UnkAssignedSlot.h"
+#include "game/UnkSpitBlock_3f3e04.h"
+#include "game/UnkSpitPair_3f3e04.h"
+#include "game/UnkSpitVec3_3f3e04.h"
 #include "game_s2/WeakHandle.h"
 #include "types.h"
-
-// Three floats assigned one by one.
-struct UnkSpitVec3_3f3e04 {
-    f32 x, y, z;
-
-    UnkSpitVec3_3f3e04& operator=(const UnkSpitVec3_3f3e04& other) {
-        x = other.x;
-        y = other.y;
-        z = other.z;
-        return *this;
-    }
-};
-
-struct UnkSpitPair_3f3e04 {
-    u64 field_0x0;
-    u64 field_0x8;
-};
-
-struct UnkSpitBlock_3f3e04 {
-    u64 field_0x0[4];
-};
 
 // The aim: two slots, four vectors and a float; assigning to itself does nothing.
 struct UnkSpitAim_3f3e04 {

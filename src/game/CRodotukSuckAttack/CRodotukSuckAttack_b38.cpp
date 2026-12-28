@@ -5,14 +5,8 @@
 #include "base/reflection/UnkReflCast.h"
 #include "game/UnkActor.h"
 #include "game/UnkRodotukAI.h"
+#include "game/UnkSuckAttack.h"
 #include "types.h"
-
-struct UnkSuckAttack {
-    u8 pad_0x0[0x8];
-    UnkActor* owner;
-    u8 pad_0x10[0x58];
-    bool field_0x68;
-};
 
 f32 fn_7100672328(UnkRodotukAI* ai);
 f32 fn_7100672364(UnkRodotukAI* ai);

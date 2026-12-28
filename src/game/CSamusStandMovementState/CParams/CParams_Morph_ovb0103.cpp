@@ -11,6 +11,7 @@
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkGameBlackboard.h"
 #include "game/UnkItemProperties.h"
+#include "game/UnkStandState_ovb0103.h"
 #include "types.h"
 
 struct UnkInventory;
@@ -49,16 +50,6 @@ struct UnkStandMovement_ovb0103 {
     u8 pad_0x80[0x208 - 0x80];
     u64 field_0x208;
     u32 field_0x210;
-};
-
-struct UnkStandState_ovb0103 {
-    u8 pad_0x0[0x30];
-    UnkStandOwner_ovb0103* owner;  // 0x30
-    UnkStandMovement_ovb0103* movement;  // 0x38
-    u8 pad_0x40[0x194 - 0x40];
-    f32 field_0x194;
-    u8 pad_0x198[0x1a0 - 0x198];
-    f32 field_0x1a0;
 };
 
 struct UnkStandTarget_ovb0103 {

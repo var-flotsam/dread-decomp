@@ -4,14 +4,8 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CBossAIComponent.h"
 #include "game/UnkSelf_71003ad45c.h"
+#include "game/UnkSubject.h"
 #include "types.h"
-
-struct UnkSubject {
-    u8 pad_0x0[0x50c];
-    u8 field_0x50c;
-    u8 pad_0x50d;
-    u8 field_0x50e;
-};
 
 // The base event handler: `event` is passed on by the derived handlers but not read here.
 void fn_71003ad45c(UnkSelf_71003ad45c* self, const void* event) {

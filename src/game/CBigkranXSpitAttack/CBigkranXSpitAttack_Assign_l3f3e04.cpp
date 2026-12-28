@@ -3,6 +3,9 @@
 // to, the two slots are assigned by fn_71002a5d1c and the list at +0x100 by fn_71000cf3b4.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkAssignedSlot.h"
+#include "game/UnkSpitBlock_3f3e04.h"
+#include "game/UnkSpitPair_3f3e04.h"
+#include "game/UnkSpitVec3_3f3e04.h"
 #include "game_s2/WeakHandle.h"
 #include "types.h"
 
@@ -15,27 +18,6 @@ UnkCopiedVector<UnkWord>* fn_71000cf3b4(UnkCopiedVector<UnkWord>* self, const Un
 // A growable array (base::global::CRntVector's layout) copied element by element (fn_71000cf3b4).
 struct UnkSpitList_3f3e04 {
     u8 storage[0x20];
-};
-
-// Three floats assigned one by one.
-struct UnkSpitVec3_3f3e04 {
-    f32 x, y, z;
-
-    UnkSpitVec3_3f3e04& operator=(const UnkSpitVec3_3f3e04& other) {
-        x = other.x;
-        y = other.y;
-        z = other.z;
-        return *this;
-    }
-};
-
-struct UnkSpitPair_3f3e04 {
-    u64 field_0x0;
-    u64 field_0x8;
-};
-
-struct UnkSpitBlock_3f3e04 {
-    u64 field_0x0[4];
 };
 
 struct UnkSpitWords_3f3e04 {

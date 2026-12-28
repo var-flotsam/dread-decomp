@@ -10,6 +10,7 @@
 #include "base/snd/UnkSoundSystemATK.h"
 #include "game/UnkAtkHeapHooks_l102a40.h"
 #include "game/UnkSndIdPayload_l102a40.h"
+#include "game/UnkSndResource_l102a40.h"
 #include "game/UnkTU58.h"
 #include "game/UnkTU99.h"
 
@@ -104,12 +105,6 @@ struct UnkSndMap_l102a40 {
     }
 };
 static_assert(sizeof(UnkSndMap_l102a40<u32>) == 0x48, "layout");
-
-// The resource a request names: its handle and id.
-struct UnkSndResource_l102a40 {
-    u64 handle;  // 0x0
-    u32 id;      // 0x8
-};
 
 struct UnkSndSys_l102a40 {
     u8 pad_0x0[0x4007d0];

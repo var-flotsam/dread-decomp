@@ -15,6 +15,7 @@
 #include "game/UnkGameManager.h"
 #include "game/UnkGameManagerIdTable.h"
 #include "game/UnkRodotukAI.h"
+#include "game/UnkSuckAttack.h"
 #include "game/UnkTU2510.h"
 #include "game/UnkTU365.h"
 #include "game/UnkTU55.h"
@@ -26,13 +27,6 @@
 using base::global::CStrId;
 using base::math::CVector2D;
 using base::math::CVector3D;
-
-struct UnkSuckAttack {
-    u8 pad_0x0[0x8];
-    UnkActor* owner;
-    u8 pad_0x10[0x58];
-    bool field_0x68;
-};
 
 struct UnkCollisionContainer;
 struct UnkCollisionObject;

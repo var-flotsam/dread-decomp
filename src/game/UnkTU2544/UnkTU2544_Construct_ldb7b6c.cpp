@@ -5,6 +5,7 @@
 #include "base/global/CRntVector.h"
 #include "game/CAbilityGhostAura.h"
 #include "base/UnkCountedArray.h"
+#include "game/UnkSurvivalConfiguration_b42a3.h"
 #include "game/UnkTU2544.h"
 #include "game/UnkTU2545.h"
 #include "game/UnkSurvivalArray_b42a3.h"
@@ -25,14 +26,6 @@ char* fn_7100dd11bc(char* p0, f64 f0);
 void fn_7100dd11c0(UnkRush_b0195* self, s32 mode);
 
 extern void* g_unk_7101aa95b0[];  // the states' vtable
-
-struct UnkSurvivalConfiguration_b42a3 {
-    UnkSurvivalArray_b42a3 a;
-    UnkSurvivalArray_b42a3 b;  // built out of line (fn_7100dcf890)
-    UnkSurvivalArray_b42a3 c;
-    UnkSurvivalArray_b42a3 d;
-    u64 field_0xa0;
-};
 
 struct UnkRushMachine_ldb7b6c;
 struct UnkRushState_ldb7b6c;

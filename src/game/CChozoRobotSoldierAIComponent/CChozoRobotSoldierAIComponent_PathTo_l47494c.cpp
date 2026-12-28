@@ -7,6 +7,8 @@
 #include "game/UnkNavMeshHit.h"
 #include "game/UnkNavMeshHits.h"
 #include "game/UnkNavMeshManager.h"
+#include "game/UnkSoldierAI.h"
+#include "game/UnkSoldierAIRef.h"
 #include "game/UnkTU2568.h"
 #include "game/UnkTU357.h"
 #include "game/behaviortree/CGoToPointAction.h"
@@ -35,15 +37,6 @@ struct UnkSoldierNavHits {
 
     UnkSoldierNavHits() { hits.count = 0; }
     ~UnkSoldierNavHits() { hits.Clear(); }
-};
-
-struct UnkSoldierAI {
-    u8 pad_0x0[0x30];
-    UnkActor* owner;
-};
-
-struct UnkSoldierAIRef {
-    UnkSoldierAI* ai;
 };
 
 static inline void UnkBind(UnkNavCallback* cb, void* obj, void (*fn)()) {

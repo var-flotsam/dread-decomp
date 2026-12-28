@@ -10,6 +10,7 @@
 #include "game/UnkContext_l70dffc.h"
 #include "game/UnkFrameTimer_l1080b4.h"
 #include "game/UnkRefObj_b257a.h"
+#include "game/UnkStartArgs_l70dffc.h"
 #include "game/UnkTU0.h"
 #include "types.h"
 
@@ -17,8 +18,6 @@ struct UnkEventDispatchA1;
 struct UnkTrackAction_b50;
 struct UnkTrackStart_b50;
 struct UnkActionInstance_lc965a0;
-struct UnkTrackData_l70dffc;
-struct UnkActionAsset_l70dffc;
 
 void fn_7100068678(UnkWalk_ovb0274* self);  // puts the walk's cursor on the list's first object
 void fn_710006868c(UnkWalk_ovb0274* self, f32 frame);  // puts it on the first object from a frame on
@@ -27,25 +26,6 @@ void fn_7100068a40(UnkEventDispatchA1* self, bool exclusive);
 void fn_7100005dd4(UnkPlaybackTransformer* transformer, f32 value);
 void fn_710070d8a8(UnkTrackAction_b50* self, UnkTrackStart_b50* start);
 void fn_7100c965a0(UnkActionInstance_lc965a0* self, UnkActionInstance_lc965a0** out);
-
-// What the new instance is started with.
-struct UnkStartArgs_l70dffc {
-    UnkRefObj_b257a* obj;
-    UnkActionAsset_l70dffc* action;  // 0x8
-    u32 flags;                       // 0x10
-    u32 layers;                      // 0x14
-    s32 idx;                         // 0x18
-    ActionBlendTime time;            // 0x20
-    f32 start;                       // 0x30
-    bool same_group;                 // 0x34
-
-    UnkStartArgs_l70dffc()
-        : obj(nullptr), action(nullptr), flags(0), layers(base::global::timeline::AllLayers().bits) {}
-    ~UnkStartArgs_l70dffc() {
-        if (obj)
-            obj->Release();
-    }
-};
 
 // One of an action's sets of segments, as its array holds them.
 struct UnkSegmentSet_lc97324 : UnkPlaybackSegmentList {

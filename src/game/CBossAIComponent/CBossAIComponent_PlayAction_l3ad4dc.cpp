@@ -6,15 +6,9 @@
 #include "game/AnimTime.h"
 #include "game/CBossAIComponent.h"
 #include "game/UnkSelf_71003ad45c.h"
+#include "game/UnkSubject.h"
 #include "game/UnkTU1730.h"
 #include "types.h"
-
-struct UnkSubject {
-    u8 pad_0x0[0x50c];
-    u8 field_0x50c;
-    u8 pad_0x50d;
-    u8 field_0x50e;
-};
 
 struct UnkBossOwner_l3ad4dc {
     u8 pad_0x0[0x220];

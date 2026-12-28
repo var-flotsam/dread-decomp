@@ -9,6 +9,7 @@
 #include "game/CAudioComponent.h"
 #include "game/CPositionalSoundComponent.h"
 #include "game/UnkPositionalSound_l14bfac.h"
+#include "game/UnkSoundId_l199ac4.h"
 #include "game_s2/WeakHandle.h"
 #include "types.h"
 
@@ -51,11 +52,6 @@ struct UnkAudio_l199ac4 {
 };
 
 struct UnkSoundCtl_l199ac4;
-
-struct UnkSoundId_l199ac4 {
-    u8 pad_0x0[0x30];
-    u64 id;  // 0x30
-};
 
 struct UnkSoundActor_l199ac4 : base::reflection::ReflectedObject {
     u8 pad_0x8[0x28];
