@@ -14,7 +14,7 @@ void fn_710066c9d8(char* self, const char* other);
 namespace {
 inline void CopyConstruct(char* self, const char* other) {
     *reinterpret_cast<void***>(self) = &g_unk_7101a24060[2];
-    __builtin_memcpy(self + 0x8, other + 0x8, 32);
+    __builtin_memcpy(&reinterpret_cast<CAttack*>(self)->owner, &reinterpret_cast<const CAttack*>(other)->owner, 32);
     *reinterpret_cast<void***>(self) = &g_unk_7101a5da10[2];
     fn_710066c9d8(self + 0x28, other + 0x28);
     __builtin_memcpy(self + 0x58, other + 0x58, 18);

@@ -2,6 +2,7 @@
 // returning the entry of the object's list (+0x68, count +0x70) whose id (+0x10) is the string id argument,
 // or null, as a value of fn_71002f239c's pointer type.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "base/reflection/UnkReflTypedPtr.h"
 #include "base/reflection/UnkReflValue.h"
 #include "types.h"
 
@@ -34,7 +35,8 @@ static inline UnkPlaythroughEntry_A2_b71* Find_A2_b71(
 }
 
 UnkReflValue fn_71002f466c(void*, char* obj, UnkReflValue* const* args) {
-    auto* target = *reinterpret_cast<UnkPlaythroughList_A2_b71**>(obj + 8);
+    auto* target =
+        static_cast<UnkPlaythroughList_A2_b71*>(reinterpret_cast<base::reflection::UnkReflTypedPtr*>(obj)->ptr);
     UnkReflValue* arg = args[0];
     const CStrId* key = arg->type ? refl_ArgValue<CStrId>(arg) : nullptr;
     UnkPlaythroughEntry_A2_b71* found = Find_A2_b71(target, key);

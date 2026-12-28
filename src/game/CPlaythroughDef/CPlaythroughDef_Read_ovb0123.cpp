@@ -14,6 +14,7 @@
 #include "base/reflection/ReflectedAttributes.h"
 #include "base/reflection/UnkReflCast.h"
 #include "base/reflection/UnkReflObjectRead.h"
+#include "base/reflection/UnkReflTypedPtr.h"
 #include "base/reflection/UnkReflValue.h"
 #include "game/UnkPathPairTemp_b45a1.h"
 #include "game/UnkTU25.h"
@@ -112,7 +113,8 @@ static inline const CStrId* Find(const UnkPlaythroughIds_ovb0123* self, const CS
 }
 
 UnkReflValue fn_71002f500c(void*, char* obj, UnkReflValue* const* args) {
-    const UnkPlaythroughIds_ovb0123* self = *reinterpret_cast<UnkPlaythroughIds_ovb0123**>(obj + 8);
+    const UnkPlaythroughIds_ovb0123* self =
+        static_cast<UnkPlaythroughIds_ovb0123*>(reinterpret_cast<base::reflection::UnkReflTypedPtr*>(obj)->ptr);
     CStrId id(*static_cast<CStrId*>(ArgPtr(args[0])));
     bool value = Find(self, id) != self->ids + self->count;
     const base::reflection::CType* type = base::reflection::ValueType<bool>();

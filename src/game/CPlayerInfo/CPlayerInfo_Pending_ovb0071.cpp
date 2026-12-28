@@ -16,6 +16,7 @@
 #include "game/CGunComponent.h"
 #include "game/CInventoryComponent.h"
 #include "game/CPlayerInfo.h"
+#include "game/UnkActor.h"
 #include "game/UnkTU0.h"
 #include "game/UnkTU2553.h"
 #include "game/UnkTU2577.h"
@@ -141,8 +142,8 @@ static inline const CGameBBPropID& GetQualifiedId_ovb0071(UnkPropertyEx<>& item)
 bool CPlayerInfo_RefreshHasItemFlagOnMessage(UnkPlayerInfo_ovb0071* self, UnkPlayerInfoMsg_ovb0071 msg) {
     const CGameBBPropID& item = GetQualifiedId_ovb0071(g_unk_717275a458);
     if (msg.id.data == item.id.data) {
-        char* player = reinterpret_cast<char*>(fn_7100dec788(g_unk_7101d47310));
-        UnkInventory* inventory = *reinterpret_cast<UnkInventory**>(player + 0x270);
+        UnkActor* player = reinterpret_cast<UnkActor*>(fn_7100dec788(g_unk_7101d47310));
+        UnkInventory* inventory = player->field_0x270;
         bool old = self->field_0x8e;
         bool has = fn_71011428bc(inventory, GetQualifiedId_ovb0071(g_unk_717275a458));
         self->field_0x8e = has;
@@ -229,12 +230,12 @@ void fn_7100f0bc50(UnkPlayerInfo_ovb0071* self) {
     }
     map.count = 0;
     self->field_0x8e = false;
-    if (char* player = reinterpret_cast<char*>(fn_7100defcd4(g_unk_7101d47310)))
-        fn_7101178e08(*reinterpret_cast<UnkActorTarget**>(player + 0x220), 1, 1, 1, -1.0f);
-    char* entry = reinterpret_cast<char*>(g_unk_7101d47310->field_0x29a0);
+    if (UnkActor* player = reinterpret_cast<UnkActor*>(fn_7100defcd4(g_unk_7101d47310)))
+        fn_7101178e08(static_cast<UnkActorTarget*>(player->field_0x220), 1, 1, 1, -1.0f);
+    WeakHandle* entry = g_unk_7101d47310->field_0x29a0;
     if (entry) {
-        if (char* owner = *reinterpret_cast<char**>(entry + 0x10))
-            fn_7101178e08(*reinterpret_cast<UnkActorTarget**>(owner + 0x220), 1, 1, 1, -1.0f);
+        if (UnkActor* owner = reinterpret_cast<UnkActor*>(entry->target))
+            fn_7101178e08(static_cast<UnkActorTarget*>(owner->field_0x220), 1, 1, 1, -1.0f);
     }
     self->field_0xec = true;
     self->field_0xed = false;

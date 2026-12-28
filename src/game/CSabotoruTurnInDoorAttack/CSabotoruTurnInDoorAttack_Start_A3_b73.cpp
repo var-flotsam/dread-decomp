@@ -1,12 +1,13 @@
 // CSabotoruTurnInDoorAttack's unit (tools/tu_map.py): the attack's start: after the base (fn_71003608ac)
-// clears +0x30, keeps the owner's (+0x8) character class (+0x220) at +0x58, stops its layers 6 and 0xc and
+// clears +0x30, keeps the owner's (+0x8) animation component (+0x220) at +0x58, stops its layers 6 and 0xc and
 // plays layer 0xb, calls fn_710067342c with 1, hooks the callback fn_71006741bc (link at +0x38, handle at
-// +0x50) up to the class, as src/game/CChozoWarriorXGlaiveSpinAttack/UnkAttackTrackLink_b54.cpp, and hands the
+// +0x50) up to that component, as src/game/CChozoWarriorXGlaiveSpinAttack/UnkAttackTrackLink_b54.cpp, and hands the
 // owner's navigation object (+0x298) a kind-5 parameter block (game_s2/UnkParams.h, fn_71006f4b0c with 1).
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CAbilityGhostAura.h"
 #include "game/CAnimationComponent.h"
 #include "game/CSabotoruTurnInDoorAttack.h"
+#include "game/UnkActor.h"
 #include "game/UnkAttack.h"
 #include "game_s2/UnkParams.h"
 #include "game_s2/WeakHandle.h"
@@ -22,13 +23,13 @@ struct UnkSabotoruTrackLink_A3_b73 {
     void (*callback)();
 };
 
-static inline UnkWeakTarget*& Track_A3_b73(char* owner) {
-    return *reinterpret_cast<UnkWeakTarget**>(owner + 0x220);
+static inline UnkWeakTarget* Track_A3_b73(UnkActor* owner) {
+    return static_cast<UnkWeakTarget*>(owner->field_0x220);
 }
 
 struct UnkSabotoruAttack_A3_b73 {
     u8 pad_0x0[0x8];
-    char* owner;
+    UnkActor* owner;
     u8 pad_0x10[0x20];
     u32 field_0x30;
     u8 pad_0x34[0x4];
@@ -37,7 +38,7 @@ struct UnkSabotoruAttack_A3_b73 {
     UnkActorTarget* anim;              // 0x58
 };
 
-// Takes `link` off the class the attack's handle still refers to, and drops the handle.
+// Takes `link` off the component the attack's handle still refers to, and drops the handle.
 static inline void UnhookTrackLink_A3_b73(UnkSabotoruAttack_A3_b73* self, UnkSabotoruTrackLink_A3_b73* link) {
     WeakHandle* handle = self->handle.handle;
     if (!handle)
@@ -70,7 +71,7 @@ void CSabotoruTurnInDoorAttack_BeginAttack(UnkSabotoruAttack_A3_b73* self) {
             fn_710117b3e8(self->handle.handle ? self->handle.handle->target : nullptr, link);
         }
     }
-    void* nav = *reinterpret_cast<void**>(self->owner + 0x298);
+    void* nav = self->owner->field_0x298;
     UnkParams params;
     params.field_0x1c = 0;
     params.vtable = g_unk_7101a25b10 + 2;

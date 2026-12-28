@@ -3,23 +3,23 @@
 // g_unk_7101647790, cleared fields up to +0x6c and a member at +0x70 (vtable g_unk_7101a2aef8) with
 // its fields cleared.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
-#include "base/math/CVector.h"
 #include "base/math/UnkZeroVector3.h"
+#include "base/math/Vector3.h"
 #include "game/CAttack.h"
 #include "game/CAutclastChargeAttack.h"
 #include "types.h"
 
 extern void* g_unk_7101a57f68[];
 
-using base::math::CVector3D;
+using base::math::Vector3;
 
 struct UnkPoisonFlyDiveAttack {
     void** vtable;
     u8 pad_0x8[0x20];
     u64 field_0x28;
-    CVector3D field_0x30;
-    CVector3D field_0x3c;
-    CVector3D field_0x48;
+    Vector3 field_0x30;
+    Vector3 field_0x3c;
+    Vector3 field_0x48;
     u32 field_0x54;
     u8 pad_0x58[0x4];
     u32 field_0x5c[4];
@@ -35,19 +35,10 @@ static inline void Construct(UnkPoisonFlyDiveAttack* self) {
     self->vtable = g_unk_7101a57f68 + 2;
     self->field_0x28 = 0;
     // Copied word by word; the third word is read after the first two are stored.
-    const CVector3D& zero = *reinterpret_cast<const CVector3D*>(&g_unk_7101647790);
-    u32 x = reinterpret_cast<const u32*>(&zero)[0];
-    u32 y = reinterpret_cast<const u32*>(&zero)[1];
-    reinterpret_cast<u32*>(&self->field_0x30)[0] = x;
-    reinterpret_cast<u32*>(&self->field_0x30)[1] = y;
-    u32 z = reinterpret_cast<const u32*>(&zero)[2];
-    reinterpret_cast<u32*>(&self->field_0x30)[2] = z;
-    reinterpret_cast<u32*>(&self->field_0x3c)[0] = x;
-    reinterpret_cast<u32*>(&self->field_0x3c)[1] = y;
-    reinterpret_cast<u32*>(&self->field_0x3c)[2] = z;
-    reinterpret_cast<u32*>(&self->field_0x48)[0] = x;
-    reinterpret_cast<u32*>(&self->field_0x48)[1] = y;
-    reinterpret_cast<u32*>(&self->field_0x48)[2] = z;
+    const Vector3& zero = *reinterpret_cast<const Vector3*>(&g_unk_7101647790);
+    self->field_0x30 = zero;
+    self->field_0x3c = zero;
+    self->field_0x48 = zero;
     self->field_0x54 = 0;
     __builtin_memset(self->field_0x5c, 0, sizeof(self->field_0x5c));
     self->field_0x70 = g_unk_7101a2aef8 + 2;

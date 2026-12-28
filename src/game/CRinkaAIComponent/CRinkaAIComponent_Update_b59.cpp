@@ -9,6 +9,7 @@
 #include "game/UnkActor.h"
 #include "game/UnkTU2702.h"
 #include "game/UnkTimelineCalls.h"
+#include "reflected/CDropComponent.h"
 #include "types.h"
 
 struct UnkRinkaKey_b59a4;
@@ -26,7 +27,7 @@ void fn_710065e014(UnkRinkaAI_b59a4* self, void* arg) {
     fn_710110cca4(self, arg);
     char* p = fn_71004dad10(self->owner);
     if (p && self->field_0x146c0)
-        fn_71007c21e8(p, p + 0x40, nullptr);
+        fn_71007c21e8(p, reinterpret_cast<char*>(&reinterpret_cast<CDropComponent*>(p)->oDropProbabilities), nullptr);
     if (auto* timeline = static_cast<UnkTimelineComponent*>(self->owner->field_0x2e8)) {
         base::reflection::UnkReflTypeIdArg mask;
         mask.id = base::global::timeline::AllLayers().bits;

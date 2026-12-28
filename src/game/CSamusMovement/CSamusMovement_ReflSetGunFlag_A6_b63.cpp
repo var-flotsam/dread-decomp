@@ -6,12 +6,14 @@
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "base/reflection/UnkReflCast.h"
+#include "base/reflection/UnkReflTypedPtr.h"
 #include "base/reflection/UnkReflValue.h"
 #include "game/CSamusGunComponent.h"
 #include "types.h"
 
 using base::reflection::CType;
 using base::reflection::ReflectedObject;
+using base::reflection::UnkReflTypedPtr;
 using base::reflection::UnkReflValue;
 
 struct UnkGunOwner_A6_b63 {
@@ -33,7 +35,7 @@ static inline void* ArgPtr_A6s_b63(UnkReflValue* arg) {
 }
 
 UnkReflValue fn_71009f0fc4(char* obj, UnkReflValue* const* args) {
-    UnkSamusMovement_A6_b63* self = *reinterpret_cast<UnkSamusMovement_A6_b63**>(obj + 8);
+    auto* self = static_cast<UnkSamusMovement_A6_b63*>(reinterpret_cast<const UnkReflTypedPtr*>(obj)->ptr);
     void* stream = ArgPtr_A6s_b63(args[0]);
     u8 value = 0;
     s32 one;

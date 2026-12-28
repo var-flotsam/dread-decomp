@@ -21,7 +21,7 @@ struct UnkSamusMovementB47 {
 };
 
 bool fn_71009ebe04(UnkSamusMovementB47* self) {
-    if (self->field_0x2314 > 0.0f || fn_7100f0ca8c(reinterpret_cast<char*>(g_unk_7101d47310) + 0x38))
+    if (self->field_0x2314 > 0.0f || fn_7100f0ca8c(g_unk_7101d47310->field_0x38))
         return true;
     return fn_710117b348(self->field_0x30->field_0x220, fn_7100d0ccb8());
 }

@@ -36,7 +36,7 @@ struct UnkPerceptionModifierAction_b55 {
             }
             state = 2;
         }
-        return *reinterpret_cast<char**>(reinterpret_cast<char*>(handle.ptr) + 0x10);
+        return reinterpret_cast<char*>(reinterpret_cast<WeakHandle*>(handle.ptr)->target);
     }
 };
 
