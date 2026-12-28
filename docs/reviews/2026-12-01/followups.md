@@ -19,7 +19,8 @@ the detail goes in the file. Delete these pages when the open tables are empty.
 [al](items/al.md), [s](items/s.md)). For notice: [v](items/v.md), [w](items/w.md), [x](items/x.md),
 [p](items/p.md).
 
-**The queue, nearest first** (the handoff's, 2026-12-10): (bn), (bu), (bm) with (ac), (bb) and (bh), (bt), (bv),
+**The queue, nearest first** (the handoff's, 2026-12-10; the naming items (bm), (ac), (bb) and (bh) left it on 2026-12-28,
+names being proven as the code around them is finished): (bn), (bu), (bt), (bv),
 (bl), (aw), (am), (an), (ag), (af), (y), (ad), (v), (p), (z), (t), (q), (r), (n).
 
 ## Open: the review's findings

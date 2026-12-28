@@ -177,6 +177,12 @@ never `--admin`. Since #1277 (2026-12-15):
   fast-forward`) when it is on `main`, no tracked file in it is changed and no `check.py` of its own holds the
   check lock; otherwise it prints why and the command for later. It never resets or checks out anything.
 
+**Merging from the cloud** (owner, 2026-12-28: the project runs from the cloud, and nothing waits for the owner's PC,
+until they say it is back). `SELF_HOSTED_CHECK` is `false`, so `check` is skipped and the merge script stops. Merge
+current `main` into the branch, run the check job's steps on that head by hand (above; a change to documentation only
+needs none), and merge on GitHub, one pull request at a time, once they pass and `policy` and `compile` are green (or
+`compile` is skipped by the `docs-only` rule).
+
 **A pull request's description is its record.** It is read on GitHub (`gh pr view <n>`); nothing copies it into a
 tracked file. `docs/JOURNAL.md` and the rolled `docs/JOURNAL_through_*.md` files are frozen history: search them for
 what was found before 2026-12-15, and edit none of them. `tools/journal_sync.py`, the journal's rollovers and the
@@ -270,17 +276,18 @@ audit's.
   kinds the audit calls L (game data or excerpts getting in), C (wrong bytes counting, or a match lost) or D (shared
   state lost or corrupted), fixes that unblock landing, and tool work that could yield new matches. A new gate starts
   on `main` and nightly ("Gate admission", above), with no review round.
-- **The batch pool and pacing** (2.2). Any function not yet matched may enter a batch without asking, ranked by
-  similarity to matched code. Spending is paced by a `/usage` check of the weekly allowance each round, not by a
-  dollars-per-KB stop line or a cap on Opus sessions; a per-pool stop (tokens per matched KB) stops only the worst
-  pool, and larger functions open one similarity slice at a time, each with its own stop. The model choices stand:
-  an Opus coordinator, no Fable. Landing and `finish` jobs run on Sonnet.
+- **The batch pool and pacing** (2.2). Any function not yet matched may enter a batch without asking, the biggest and
+  the boot path first; a round that lands fewer than one in ten is the last until the owner answers. Spending is paced
+  by a `/usage` check of the weekly allowance each round, not by a dollars-per-KB stop line or a cap on Opus sessions;
+  a per-pool stop (tokens per matched KB) stops only the worst pool. The model choices stand: an Opus coordinator, no
+  Fable. Landing and `finish` jobs run on Sonnet.
 - **The port** (2.1). It waits until the owner starts it: then at most one port session at a time, on 10-15% of the
   weekly allowance, with port fixes only in `port/` or `build/`. Matching keeps priority.
 - **Reviews.** One independent review round (`.claude/agents/adversarial-reviewer.md`), only for a change to
   `tools/check.py` and its comparers, the relocation and statics verification, the provers, the counting code
   (`tools/progress.py` and what its figures read), `tools/table_merge.py`, `tools/policy_check.py` or the git hooks
-  (`tools/hooks/`). New tests are required only for those. Everything else merges on green checks.
+  (`tools/hooks/`). New tests are required only for those. Everything else merges on green checks, once a
+  second reader has checked the new names and comments that several files share (`docs/reference.md`, "Names").
 - **The owner's checkpoints, handed to the coordinator** (2.9). The coordinator decides these and reports each in
   the pull request: the admission line (0.35 stays the default), the stop line, a re-judged row that needs more than
   480 seconds, carry predicates after a rise of `RULES`, a regeneration that reaches a static with a registered
@@ -293,7 +300,6 @@ audit's.
   of its own beside matching, never a gate on it.
 - **State between sessions** is `build/coordinator-state.md` in the main checkout, kept current as work changes
   (`CLAUDE.md`, "State and handoffs"); there are no other handover notes.
-- **Jobs for a cloud session** go through comments on an issue, not through the owner relaying messages.
 - **"Next" and "Needs the owner"** are kept in that state file; their public copy goes to one pinned issue, and
   stays in `docs/HANDOFF.md` until it is open ("Merging a pull request", above). Briefs name the job and its
   inputs and carry no process rules: those live in
@@ -322,8 +328,8 @@ checkout is fast-forwarded after the merge (above).
 
 `.github/workflows/check-local.yml` runs `tools/check.py --update` on a runner you host on the PC
 that holds the dump, so merges can rely on a green check instead of a local run. It runs only
-while the repository variable `SELF_HOSTED_CHECK` is `true` (set on 2026-10-24). The job never
-uploads artifacts or logs; only `check.py`'s own status lines reach GitHub.
+while the repository variable `SELF_HOSTED_CHECK` is `true` (`false` while the project runs from the cloud).
+The job never uploads artifacts or logs; only `check.py`'s own status lines reach GitHub.
 
 **Forks and the runner (review finding S1, 2026-12-01).** The job's `if:` skips pull requests
 from forks, but that is a convenience so an honest fork does not wait on a job it cannot run:
