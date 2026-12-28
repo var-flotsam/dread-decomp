@@ -8,6 +8,7 @@
 #include "game/UnkTU177.h"
 #include "game/UnkTU182.h"
 #include "game/UnkTU259.h"
+#include "game/UnkViewport_b0154r.h"
 #include "types.h"
 
 using base::math::Vector3;
@@ -18,11 +19,6 @@ struct UnkEffect_l1d85b8;
 
 extern UnkHandle* g_unk_716e595ee8;
 extern __attribute__((visibility("hidden"))) base::global::CStrId g_unk_716e595fa8;
-
-struct UnkViewport_b0154r {
-    s32 x, y, width, height;
-    f32 min_depth, max_depth;
-};
 
 static inline UnkViewport_b0154r ScreenViewport(s32 width, s32 height) {
     return {0, 0, width, height, 0.0f, 1.0f};

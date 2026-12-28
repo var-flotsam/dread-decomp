@@ -10,13 +10,9 @@
 #include "game/CPositionalSoundComponent.h"
 #include "game/UnkPositionalSound_l14bfac.h"
 #include "game/UnkSoundId_l199ac4.h"
+#include "game/UnkVolumes_l199ac4.h"
 #include "game_s2/WeakHandle.h"
 #include "types.h"
-
-// The volumes a sound object is set to.
-struct UnkVolumes_l199ac4 {
-    f32 values[11];
-};
 
 // What a list entry keeps after its weak handle: the volumes and the fade time last set.
 struct UnkVolumeSetting_l199ac4 {

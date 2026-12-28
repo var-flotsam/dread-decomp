@@ -7,19 +7,11 @@
 #include "base/math/CVector.h"
 #include "base/math/CVectorOps.h"
 #include "game/UnkCollisionRecord.h"
+#include "game/UnkVec3Result_b44a2.h"
 #include "types.h"
 
 using base::math::CVector2D;
 using base::math::CVector3D;
-
-// Returned through x8, so the original's result type is not trivially copyable.
-struct UnkVec3Result_b44a2 {
-    f32 x;
-    f32 y;
-    f32 z;
-    UnkVec3Result_b44a2(f32 x_, f32 y_, f32 z_) : x(x_), y(y_), z(z_) {}
-    UnkVec3Result_b44a2(const UnkVec3Result_b44a2& o) : x(o.x), y(o.y), z(o.z) {}
-};
 
 struct UnkDoorGrapplePoint_b44a2;
 

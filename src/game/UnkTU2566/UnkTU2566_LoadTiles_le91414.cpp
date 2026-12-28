@@ -16,6 +16,7 @@
 #include "game/UnkItemProperties.h"
 #include "game/UnkTU2566.h"
 #include "game/UnkTU57.h"
+#include "game/UnkValue_le98090.h"
 #include "types.h"
 
 namespace unk_static_init {
@@ -28,13 +29,6 @@ using unk_static_init::UnkEnumType;
 
 extern UnkPropertyEx<> g_unk_7172711588;  // MINIMAP_TILES
 extern UnkEnumType g_unk_71727122c0;      // its value type
-
-// As src/game/UnkTU2566/UnkTU2566_SetKind_le98090.cpp defines them.
-struct UnkValue_le98090 {
-    f32 x;
-    f32 y;
-    f32 z;
-};
 
 struct UnkEntry_le98090 {
     u64 field_0x0[6];

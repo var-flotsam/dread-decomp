@@ -4,13 +4,8 @@
 #include <new>
 
 #include "game/UnkTU2566.h"
+#include "game/UnkValue_le98090.h"
 #include "types.h"
-
-struct UnkValue_le98090 {
-    f32 x;
-    f32 y;
-    f32 z;
-};
 
 struct UnkEntry_le98090 {
     u64 field_0x0[6];

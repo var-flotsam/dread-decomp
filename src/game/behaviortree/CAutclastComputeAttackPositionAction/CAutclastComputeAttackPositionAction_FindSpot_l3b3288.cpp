@@ -19,6 +19,7 @@
 #include "game/UnkCachedSegment2D.h"
 #include "game/UnkContact2D.h"
 #include "game/UnkPolygonEdges.h"
+#include "game/UnkVec2fP.h"
 #include "game/behaviortree/CAutclastComputeAttackPositionAction.h"
 #include "game/behaviortree/CBehavior.h"
 #include "game/malloc.h"
@@ -29,10 +30,6 @@ using base::math::CVector3D;
 using base::math::Vector3;
 using base::reflection::CType;
 using base::reflection::ReflectedObject;
-
-struct UnkVec2fP {
-    f32 x, y;
-};
 
 struct UnkContact_710012be70;
 struct UnkSelf;

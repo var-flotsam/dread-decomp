@@ -19,15 +19,11 @@
 #include "game/UnkTU2523.h"
 #include "game/UnkTU2553.h"
 #include "game/UnkTU2730.h"
+#include "game/UnkVolumes_l199ac4.h"
 #include "game_s2/WeakHandle.h"
 #include "types.h"
 
 using base::reflection::ReflectedObject;
-
-// The volumes a sound object is set to.
-struct UnkVolumes_l199ac4 {
-    f32 values[11];
-};
 
 // What a list entry keeps after its weak handle: the volumes and the fade time last set.
 struct UnkVolumeSetting_l199ac4 {

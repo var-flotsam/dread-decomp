@@ -8,19 +8,9 @@
 #include "game/UnkGuiOwner_gdo.h"
 #include "game/UnkResult_0x18_gdo.h"
 #include "game/UnkTU2747.h"
+#include "game/UnkValueSet_gdo.h"
+#include "game/UnkValueSource_gdo.h"
 #include "types.h"
-
-struct UnkValueSet_gdo {
-    u8 unk_0x0[0x18];
-    u64 count;
-};
-
-struct UnkValueSource_gdo {
-    void* holder;
-    UnkValueSet_gdo* set;
-    u8 unk_0x10[4];
-    s32 kind;
-};
 
 // A parameter block: a dirty flag at +8, then the values.
 struct UnkGuiParams_gdo {

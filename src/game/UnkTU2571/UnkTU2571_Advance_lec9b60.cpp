@@ -11,6 +11,8 @@
 #include "game/UnkTU2571.h"
 #include "game/UnkTU2578.h"
 #include "game/UnkToggleHolder_b0166.h"
+#include "game/UnkVideoEntry_b0166.h"
+#include "game/UnkVideoList_b0166.h"
 #include "types.h"
 
 using base::global::CRntString;
@@ -28,25 +30,6 @@ static inline UnkVideoManager* VideoManager() {
     }
     return m;
 }
-
-struct UnkVideoEntry_b0166 {
-    u32 video;
-    u32 field_0x4;
-};
-
-struct UnkVideoList_b0166 {
-    u8 pad_0x0[8];
-    u32 count;  // 0x8
-    u8 pad_0xc[0x1c];
-    u64 field_0x28;
-    UnkToggleHolder_b0166* holder;  // 0x30
-    UnkGuiDisplayObject* field_0x38;
-    UnkGuiDisplayObject* field_0x40;
-    u32 field_0x48;
-    u8 pad_0x4c[0xc];
-    bool field_0x58;
-    bool field_0x59;
-};
 
 void fn_7100ec9a24(UnkVideoList_b0166* self);
 

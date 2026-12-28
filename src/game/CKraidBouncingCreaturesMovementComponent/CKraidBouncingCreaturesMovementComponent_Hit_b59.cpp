@@ -14,6 +14,7 @@
 #include "game/UnkActor.h"
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkTimelineCalls.h"
+#include "game/UnkUnused_b59a4.h"
 #include "types.h"
 #include "UnkLeftoverReg.h"
 
@@ -50,8 +51,6 @@ struct UnkBouncing_b59a4 {
     u32 field_0x4c0;
 };
 
-// The two middle arguments are not used: empty values whose registers the caller leaves as they are.
-struct UnkUnused_b59a4 : UnkLeftoverReg {};
 bool fn_7100605790(UnkBouncing_b59a4* self, UnkUnused_b59a4, UnkUnused_b59a4, void* a4);
 
 bool fn_7100605d64(UnkBouncing_b59a4* self, UnkBouncingOther_b59a4* other, void* a2, void* a3, void* a4,

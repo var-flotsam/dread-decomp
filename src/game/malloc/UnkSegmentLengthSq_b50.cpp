@@ -4,6 +4,7 @@
 #include <math.h>
 
 #include "game/UnkCachedSegment2D.h"
+#include "game/UnkVec2fP.h"
 #include "types.h"
 
 static inline f32 CachedLength(UnkCachedSegment2D* self) {
@@ -19,10 +20,6 @@ f32 fn_7100126238(UnkCachedSegment2D* self) {
     f32 len = CachedLength(self);
     return len * len;
 }
-
-struct UnkVec2fP {
-    f32 x, y;
-};
 
 // The distance from the start to a point as a fraction of the length, clamped to [0, 1].
 f32 fn_7100125f00(UnkCachedSegment2D* self, const UnkVec2fP* p) {

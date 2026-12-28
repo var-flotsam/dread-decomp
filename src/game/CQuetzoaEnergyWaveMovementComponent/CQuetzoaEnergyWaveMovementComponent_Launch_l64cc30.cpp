@@ -9,6 +9,7 @@
 #include "game/UnkActor.h"
 #include "game/UnkTU54.h"
 #include "game/UnkTimelineCalls.h"
+#include "game/UnkUnused_b65a4.h"
 #include "game/UnkVec3fOps.h"
 #include "types.h"
 #include "UnkLeftoverReg.h"
@@ -63,9 +64,6 @@ struct UnkEnergyWave_l64cc30 {
 // The names the unit's hit handler (fn_710064cb94) declares the parameters with.
 struct UnkEnergyWave_b65a4;
 struct UnkEnergyWaveHit_b65a4;
-
-// The second argument is unused (the original leaves x1 as it is).
-struct UnkUnused_b65a4 : UnkLeftoverReg {};
 
 void fn_710064cc30(UnkEnergyWave_b65a4* wave, UnkUnused_b65a4, const UnkEnergyWaveHit_b65a4* hit) {
     auto* self = reinterpret_cast<UnkEnergyWave_l64cc30*>(wave);
