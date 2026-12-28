@@ -239,7 +239,7 @@ static inline void CopyAssignVector(UnkTileElemVector_ovb0028* dst, const UnkTil
     dst->count = src->count;
 }
 
-// A new reference to a key, stored bytewise (no alias info: the original reloads the count after it).
+// A new reference to a key.
 static inline void CopyKey(CStrId* dst, const CStrId* src) {
     StringPoolEntry* d = src->data;
     dst->data = d;
@@ -257,12 +257,7 @@ UnkTileElemVector_ovb0028* fn_71007616e8(UnkTileStatesMap_ovb0028* self, UnkTile
     if (last != index) {
         MoveVector(&self->values[index], &self->values[last]);
         self->values[self->count - 1].Free();
-        // The key moves bytewise (no alias info): the original reloads the pool, the count and the keys.
-        CStrId* keys = self->keys;
-        u32 last_key = self->count - 1;
-        keys[index].data = keys[last_key].data;
-        StringPoolEntry* empty = &g_string_pool->empty;
-        keys[last_key].data = empty;
+        CStrId::MoveConstruct(&self->keys[index], self->keys[self->count - 1]);
         self->keys[self->count - 1].Reset();
     }
     --self->count;
@@ -380,8 +375,8 @@ UnkTileStatesPair_ovb0028* fn_710075f8f0(UnkTileStatesPair_ovb0028* self, UnkTil
     return self;
 }
 
-// The key move of the move assignment: the id is released like CStrId::ReleaseAndTake, then the other's
-// is taken bytewise (no alias info: the original reloads the pair's state after it).
+// The key move of the move assignment: the id is released like CStrId::ReleaseAndTake, then
+// the other's is taken.
 static inline void MoveKey(CStrId* dst, CStrId* src) {
     if (base::global::StringPool* pool = g_string_pool) {
         if (dst->data && dst->data != &pool->empty) {

@@ -109,18 +109,14 @@ void fn_7101048420(CBlackboard::CSection* self) {
 }
 
 // Removes the entry in `slot`: its id is released and the last entry moved into its place.
-// Returns the slot. The moves are untyped (the original reloads the arrays after each).
+// Returns the slot.
 CBlackboard::CSection** fn_7101048588(UnkSectionArray_b0026* self, CBlackboard::CSection** slot) {
     u32 i = slot - self->values;
     self->keys[i].Reset();
     u32 last = self->count - 1;
     if (last != i) {
         self->values[i] = self->values[last];
-        CStrId* keys = self->keys;
-        last = self->count - 1;
-        __builtin_memcpy(&keys[i], &keys[last], sizeof(CStrId));
-        base::global::StringPoolEntry* empty = &g_string_pool->empty;
-        __builtin_memcpy(&keys[last], &empty, sizeof(empty));
+        CStrId::MoveConstruct(&self->keys[i], self->keys[self->count - 1]);
         self->keys[self->count - 1].Reset();
     }
     --self->count;
@@ -163,36 +159,16 @@ struct UnkNameList_b0026 {
     UnkNameListItem_b0026* first;
 };
 
-// A string id built from a string out of line (fn_7100000850), released like CStrId.
-struct UnkBuiltStrId_b0026 {
-    union {
-        CStrId id;
-    };
-
-    explicit UnkBuiltStrId_b0026(const base::global::CRntString& str) { CStrId_ConstructFromRntString(&id, str, true); }
-    ~UnkBuiltStrId_b0026() { id.~CStrId(); }
-};
-
-// Constructs a copy of `src` at `dst`; the pointer is stored untyped (the original reloads the
-// array after it).
-static inline void CopyId(CStrId* dst, const CStrId& src) {
-    base::global::StringPoolEntry* data = src.data;
-    __builtin_memcpy(dst, &data, sizeof(data));
-    if (&g_string_pool->empty != data)
-        ++data->ref_count;
-}
-
 // Creates the group named `key` with the names on `list`.
 UnkSectionGroup_b0026* CBlackboard_CreateGroupWithNames(UnkBlackboardGroups_b0026* self, const CStrId& key, UnkNameList_b0026* list) {
     UnkSectionGroup_b0026* group = fn_71010486bc(self, key);
     for (UnkNameListItem_b0026* item = list->first; item; item = item->next) {
-        UnkBuiltStrId_b0026 built(*reinterpret_cast<const base::global::CRntString*>(item));
-        const CStrId& name = built.id;
+        CStrId name(*reinterpret_cast<const base::global::CRntString*>(item), true);
         if (group->names.count == group->names.capacity)
             fn_71000d97fc(reinterpret_cast<UnkKeyedArray_b62a1<UnkMovedStrId_b62a1>*>(&group->names),
                           group->names.count + group->names.step);
-        CopyId(&group->names.keys[group->names.count], name);
-        CopyId(&group->names.values[group->names.count], name);
+        new (&group->names.keys[group->names.count]) CStrId(name);
+        new (&group->names.values[group->names.count]) CStrId(name);
         ++group->names.count;
     }
     return group;
@@ -228,7 +204,7 @@ void fn_71010489c4(UnkBlackboardView_b0026* self, const CStrId& key, CBlackboard
     if (self->sections.count == self->sections.capacity)
         reinterpret_cast<base::UnkCloneKeyedArray<UnkClone_fn_710104afb4>*>(&self->sections)
             ->Reserve(self->sections.count + self->sections.step);
-    CopyId(&self->sections.keys[self->sections.count], key);
+    new (&self->sections.keys[self->sections.count]) CStrId(key);
     self->sections.values[self->sections.count] = section;
     ++self->sections.count;
     for (UnkGroupNode_b0026* node = self->groups.first; node; node = node->next) {
@@ -319,7 +295,6 @@ struct UnkBlackboardUserInfo_b0026 {
     u8 pad_0x0[0x10];
     CRntString name;
     u8 pad_0x40[0x4];
-    // A union member: the original reloads the pointer to it after the increment.
     s32 field_0x44;
 };
 
@@ -357,7 +332,7 @@ UnkSectionArray_b0026* fn_710104b114(UnkSectionArray_b0026* self, const UnkSecti
         self->count = other->count;
         self->count = other->count;
         for (u64 i = 0; i < self->count; ++i)
-            CopyId(&self->keys[i], other->keys[i]);
+            new (&self->keys[i]) CStrId(other->keys[i]);
     }
     return self;
 }
