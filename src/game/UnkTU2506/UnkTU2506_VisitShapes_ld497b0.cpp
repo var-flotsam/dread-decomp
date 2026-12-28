@@ -4,15 +4,11 @@
 #include "game/UnkPairTest_ld497b0.h"
 #include "game/UnkRecordIter_ld47a40.h"
 #include "game/UnkScenarioSub.h"
+#include "game/UnkShapeRecord_ld47a40.h"
 #include "game/UnkTU2178.h"
 #include "game/UnkTU2506.h"
 #include "game/UnkTU2510.h"
 #include "types.h"
-
-struct UnkShapeRecord_ld47a40 {
-    u8 pad_0x0[0x10];
-    UnkShape_ld47a40* shape;
-};
 
 #pragma pack(push, 4)
 struct UnkRecordList_ld47a40 {

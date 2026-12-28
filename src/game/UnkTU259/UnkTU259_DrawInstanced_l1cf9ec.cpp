@@ -9,6 +9,7 @@
 #include "game/UnkDrawRange_l1cfe44.h"
 #include "game/UnkGfxJ_b0154.h"
 #include "game/UnkItem_l1cfe44.h"
+#include "game/UnkShape_l1cfe44.h"
 #include "game/UnkTU174.h"
 #include "game/UnkTU177.h"
 #include "game/UnkTU180.h"
@@ -27,14 +28,6 @@ extern __attribute__((visibility("hidden"))) s32 g_unk_716e595b78;  // flips bet
 extern __attribute__((visibility("hidden"))) f32 g_unk_716e589b68[];  // the matrices being uploaded
 void fn_7100162330(void* indices, UnkGfxBuffer252* instances);
 void fn_710015ac00(u32 a, u32 unused, u32 index, u32 b, u32 c, u32 d);
-
-struct UnkShape_l1cfe44 {
-    void* field_0x0;
-    void* field_0x8;
-    u8 pad_0x10[4];
-    u32 range_count;               // 0x14
-    UnkDrawRange_l1cfe44* ranges;  // 0x18
-};
 
 // The model of a batch: one instance buffer per frame in flight, and the frame each was filled in.
 struct UnkModel_l1cf9ec {

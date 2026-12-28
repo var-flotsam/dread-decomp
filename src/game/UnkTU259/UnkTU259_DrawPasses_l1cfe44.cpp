@@ -5,6 +5,7 @@
 #include "game/UnkDrawRange_l1cfe44.h"
 #include "game/UnkGfxJ_b0154.h"
 #include "game/UnkItem_l1cfe44.h"
+#include "game/UnkShape_l1cfe44.h"
 #include "game/UnkTU174.h"
 #include "game/UnkTU177.h"
 #include "game/UnkTU181.h"
@@ -12,14 +13,6 @@
 #include "game/UnkTU258.h"
 #include "game/UnkTU259.h"
 #include "types.h"
-
-struct UnkShape_l1cfe44 {
-    void* field_0x0;
-    void* field_0x8;
-    u8 pad_0x10[4];
-    u32 range_count;               // 0x14
-    UnkDrawRange_l1cfe44* ranges;  // 0x18
-};
 
 static inline void BindBuffers(void* vertices, void* indices) {
     fn_7100161800(indices);

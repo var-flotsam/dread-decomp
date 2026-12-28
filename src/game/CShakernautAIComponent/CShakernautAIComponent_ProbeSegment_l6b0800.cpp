@@ -7,6 +7,7 @@
 #include "base/math/Vector3.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkShakernautFacing_l6a6eac.h"
 #include "game/UnkTU2510.h"
 #include "game/UnkTU365.h"
 #include "types.h"
@@ -15,11 +16,6 @@ using base::math::CVector2D;
 using base::math::CVector3D;
 using base::math::Vector3;
 using base::reflection::ReflectedObject;
-
-struct UnkShakernautFacing_l6a6eac {
-    f32 x;
-    f32 y;
-};
 
 struct UnkShakernautAI_l6a6eac : ReflectedObject {
     u8 pad_0x8[0x14810 - 0x8];

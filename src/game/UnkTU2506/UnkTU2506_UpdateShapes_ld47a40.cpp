@@ -5,6 +5,7 @@
 #include "game/UnkGameManager.h"
 #include "game/UnkRecordIter_ld47a40.h"
 #include "game/UnkScenarioSub.h"
+#include "game/UnkShapeRecord_ld47a40.h"
 #include "game/UnkTU2178.h"
 #include "game/UnkTU2506.h"
 #include "game/UnkTU2510.h"
@@ -42,11 +43,6 @@ struct UnkShape_ld47a40 {
     u8 pad_0x61[0x8];
     bool use_bounds;                 // 0x69
     bool enabled;                    // 0x6a
-};
-
-struct UnkShapeRecord_ld47a40 {
-    u8 pad_0x0[0x10];
-    UnkShape_ld47a40* shape;
 };
 
 #pragma pack(push, 4)

@@ -2,12 +2,9 @@
 // slots, as an iterator.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CShotManager/CTunableShotManager.h"
+#include "game/CShotManager/UnkSlot_0x40.h"
 #include "game/UnkBoundPair.h"
 #include "types.h"
-
-struct UnkSlot_0x40 {
-    u64 words[8];
-};
 
 struct UnkSlotValue_ledd0f8 {
     UnkSlot_0x40 slot;

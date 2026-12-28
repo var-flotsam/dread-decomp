@@ -9,16 +9,12 @@
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
+#include "game/UnkShootAttack_b56a3.h"
 #include "types.h"
 #include "base/reflection/CClass.h"
 
 using base::global::CStrId;
 using base::reflection::ReflectedObject;
-
-struct UnkShootAttack_b56a3 {
-    u8 pad_0x0[0x58];
-    void* target;
-};
 
 struct UnkInfesterComponents_l5c6ffc {
     u8 pad_0x0[0x240];

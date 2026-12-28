@@ -10,6 +10,7 @@
 #include "base/global/CRntVector.h"
 #include "base/snd/UnkSoundSystemATK.h"
 #include "game/UnkAtkHeapHooks_l102a40.h"
+#include "game/UnkSndIdPayload_l102a40.h"
 #include "game/UnkTU58.h"
 #include "game/UnkTU99.h"
 
@@ -167,13 +168,6 @@ struct UnkTrackList_l102d50 {
 };
 
 static inline UnkAtkHeapHooks_l102a40* Heap() { return reinterpret_cast<UnkAtkHeapHooks_l102a40*>(&g_unk_7108b69038); }
-
-// A command's payload for the second queue: an id and two words.
-struct UnkSndIdPayload_l102a40 {
-    u32 id;
-    u32 a;
-    u32 b;
-};
 
 static inline void Notify(UnkSndSys_l102a40* self, s32 command, u32 id, u32 a, u32 b) {
     nn::os::GetCurrentThread();

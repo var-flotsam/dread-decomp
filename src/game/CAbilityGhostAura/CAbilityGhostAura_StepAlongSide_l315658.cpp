@@ -7,6 +7,7 @@
 #include "base/math/CVectorOps.h"
 #include "base/math/UnkSegment2D.h"
 #include "game/UnkNavMeshCell.h"
+#include "game/UnkSideWalkStep_l315658.h"
 #include "types.h"
 
 using base::global::CRntVector;
@@ -18,15 +19,6 @@ struct UnkSideWalk_l315658 {
     u8 pad_0x4[0x4];
     CRntVector<UnkVec2Result> points;   // 0x8
     CRntVector<UnkVec2Result> normals;  // 0x30
-};
-
-// The callback's captures, all by reference.
-struct UnkSideWalkStep_l315658 {
-    UnkSideWalk_l315658** walk;
-    f32* remaining;
-    UnkVec2Result* position;
-    u8* reversed;  // not 0: the walk goes from the sides' end points to their start points
-    f32* max_distance;
 };
 
 // Scales `v` to unit length, leaving a zero vector as it is.

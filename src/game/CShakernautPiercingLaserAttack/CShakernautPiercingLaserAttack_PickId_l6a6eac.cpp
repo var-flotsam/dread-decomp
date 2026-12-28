@@ -10,6 +10,7 @@
 #include "game/UnkActor.h"
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkMotionRule.h"
+#include "game/UnkShakernautFacing_l6a6eac.h"
 #include "game/UnkStruct_71007142e8.h"
 #include "game/UnkTU1141.h"
 #include "game/UnkTU1728.h"
@@ -21,11 +22,6 @@
 using base::global::CStrId;
 using base::math::Vector3;
 using base::reflection::ReflectedObject;
-
-struct UnkShakernautFacing_l6a6eac {
-    f32 x;
-    f32 y;
-};
 
 struct UnkShakernautAI_l6a6eac : ReflectedObject {
     u8 pad_0x8[0x14810 - 0x8];
