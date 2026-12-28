@@ -2,12 +2,9 @@
 // ids of the comma-separated parts of one string id.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkStrIdSplit.h"
-#include "UnkLeftoverReg.h"
+#include "game/UnkUpdateFn.h"
 
 using base::global::CStrId;
-
-// The first argument is not read.
-struct UnkUpdateFn : UnkLeftoverReg {};
 
 // The id at `index`, growing the ids to hold it (new ones empty) when they may grow.
 static inline CStrId& GrowAt(base::UnkStrIdVec* ids, u32 index) {
@@ -24,6 +21,7 @@ static inline CStrId& GrowAt(base::UnkStrIdVec* ids, u32 index) {
     return ids->data[index];
 }
 
+// The first argument is not read.
 void fn_7100c12c00(UnkUpdateFn, const CStrId* id, void* next) {
     base::UnkStrIdVec* ids = static_cast<base::UnkStrIdVec*>(next);
 

@@ -8,6 +8,7 @@
 #include "game/CAutsharpAIComponent.h"
 #include "game/CEnemyMovement.h"
 #include "game/CMovementComponent.h"
+#include "game/Unk2_7100703fec.h"
 #include "game/UnkActor.h"
 #include "game/UnkKraidCreatureVec.h"
 #include "game/UnkTU1124.h"
@@ -16,20 +17,6 @@
 
 using base::math::CVector2D;
 using base::math::CVector3D;
-
-struct Unk2_7100703fec {
-    f32 x;
-    f32 y;
-    f32 z;
-    Unk2_7100703fec(f32 x_, f32 y_, f32 z_) : x(x_), y(y_), z(z_) {}
-    Unk2_7100703fec(const Unk2_7100703fec& other) : x(other.x), y(other.y), z(other.z) {}
-    Unk2_7100703fec& operator=(const Unk2_7100703fec& other) {
-        x = other.x;
-        y = other.y;
-        z = other.z;
-        return *this;
-    }
-};
 
 struct UnkSteerMovement_l703dd4 {
     u8 pad_0x0[0x3cc];

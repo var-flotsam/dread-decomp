@@ -9,6 +9,7 @@
 #include "game/CBossAIComponent.h"
 #include "game/CChozoCommanderUltimateGrabAttack.h"
 #include "game/CPlayerLifeComponent.h"
+#include "game/UnkAIHolder.h"
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkPlayerObject.h"
@@ -76,11 +77,6 @@ struct UnkGrabAI {
     const base::reflection::CType* vf_0x0() {
         return reinterpret_cast<const base::reflection::CType* (*)(UnkGrabAI*)>(vtable[0])(this);
     }
-};
-
-struct UnkAIHolder {
-    u8 pad_0x0[0x10];
-    UnkGrabAI* ai;
 };
 
 struct UnkGrabOwner {
