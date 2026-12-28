@@ -1,6 +1,8 @@
 // nn::atk unit: takes a voice slot from the sound system's pool, sets its priority, links it with this
 // handle both ways and resets the handle's parameters to their defaults.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "game/UnkAtkParams_l230264.h"
+#include "game/UnkAtkSlotOwner_l230264.h"
 #include "game/UnkTU99.h"
 #include "types.h"
 
@@ -10,19 +12,9 @@ struct UnkAtkVoice_b48a3;
 UnkAtkSlot* fn_7101230118(UnkAtkSlotPool* pool);
 void fn_710122f5a4(UnkAtkVoice_b48a3* self, s32 priority);
 
-struct UnkAtkParams_l230264 {
-    f32 values[24];
-};
-
 __attribute__((visibility("hidden"))) extern const UnkAtkParams_l230264 g_unk_7101653990;
 
 struct UnkAtkHandle_l230264;
-
-// The slot as this function sees it: its back link to the handle that owns it.
-struct UnkAtkSlotOwner_l230264 {
-    u8 pad_0x00[0xe0];
-    UnkAtkHandle_l230264* owner;
-};
 
 struct UnkAtkHandle_l230264 {
     s32 priority;

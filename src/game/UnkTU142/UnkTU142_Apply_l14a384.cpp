@@ -3,6 +3,7 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkCloneCalls.h"
 #include "base/math/Matrix44.h"
+#include "game/UnkBoneArrayHolder.h"
 #include "game/UnkTU23.h"
 #include "game/UnkTU54.h"
 #include "types.h"
@@ -30,12 +31,6 @@ struct UnkBoneArray {
     };
     u8 pad_0x20[0x10];
     bool field_0x30;
-};
-
-struct UnkBoneArrayHolder {
-    u8 pad_0x0[0x80];
-    UnkBoneArray* bones;
-    base::math::Matrix44 matrix;
 };
 
 struct UnkPoseModel {

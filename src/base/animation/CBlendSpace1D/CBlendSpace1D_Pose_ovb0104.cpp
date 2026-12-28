@@ -9,6 +9,7 @@
 
 #include "base/UnkDestructors.h"
 #include "base/UnkSharedFn.h"
+#include "base/animation/UnkBlendStaticZero13.h"
 #include "base/global/CRntVector.h"
 #include "base/animation/CBlendSpace1D.h"
 #include "base/global/CStrId.h"
@@ -18,11 +19,6 @@
 extern void* g_unk_7101a19158[];
 
 // A zero whose constructor isn't constexpr, so the static is guarded.
-struct UnkBlendStaticZero13 {
-    u32 value;
-    UnkBlendStaticZero13() : value(0) {}
-};
-
 inline const UnkBlendStaticZero13& UnkBlendStaticZero() {
     static UnkBlendStaticZero13 s_value asm("g_unk_7101d4bbd8");
     return s_value;

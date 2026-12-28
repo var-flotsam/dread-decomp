@@ -12,6 +12,9 @@
 #include "game/CSceneComponent.h"
 #include "game/CWeaponMovement.h"
 #include "game/UnkActor.h"
+#include "game/UnkBombHitData_ovb0078.h"
+#include "game/UnkBombHitSource_ovb0078.h"
+#include "game/UnkBombRequest_ovb0078.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTU1370.h"
 #include "game/UnkTU2553.h"
@@ -165,33 +168,6 @@ void fn_7100aabc9c(UnkBombHitMovement_ovb0078* self, UnkBombHitActor_ovb0078* ac
 
 struct UnkBase_71003cc474;
 struct UnkGooplotRequest_b63a3;
-
-struct UnkBombHitSource_ovb0078 {
-    u8 pad_0x0[0x10];
-    void* field_0x10;
-};
-
-struct UnkBombHitData_ovb0078 {
-    UnkBombHitSource_ovb0078* source;
-    u8 pad_0x8[0xc];
-    base::math::Vector3 point;   // 0x14
-    u8 pad_0x20[0xc];
-    base::math::Vector3 normal;  // 0x2c
-    u8 pad_0x38[4];
-    u8 flags;         // 0x3c
-};
-
-struct UnkBombRequest_ovb0078 {
-    u8 pad_0x0[0x60];
-    void* field_0x60;
-    s32 field_0x68;
-    base::math::Vector3 origin;  // 0x6c
-    base::math::Vector3 dir;     // 0x78
-    base::math::Vector3 back;    // 0x84
-    u32 field_0x90;
-    u32 field_0x94;
-    u8 pad_0x98[0x100 - 0x98];
-};
 
 struct UnkBombReceiver_ovb0078 {
     void** vtable;

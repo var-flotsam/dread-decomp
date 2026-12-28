@@ -1,20 +1,12 @@
 // nn::atk unit: claims one or two voice handles at a priority, rolling back on failure, and on success
 // resets the owner's playback parameters and marks it active.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "game/UnkAtkParams_l230264.h"
+#include "game/UnkAtkSlotOwner_l230264.h"
 #include "types.h"
 
 struct UnkAtkSlotPool;
 struct UnkAtkHandle_l230264;
-
-// The slot as this function sees it: its back link to the handle that owns it.
-struct UnkAtkSlotOwner_l230264 {
-    u8 pad_0x00[0xe0];
-    UnkAtkHandle_l230264* owner;
-};
-
-struct UnkAtkParams_l230264 {
-    f32 values[24];
-};
 
 struct UnkAtkHandle_l230264 {
     s32 priority;
