@@ -11,8 +11,8 @@ is its `--help`. Once per clone: `git config core.hooksPath tools/hooks && git s
 
 - **Goal.** Anyone builds a native port from their own files; the project hosts none. No translation layer in the
   product: lifts are scaffolding and shrink to zero. `nn::atk` is decompiled too.
-- **Done** = matching or verified equivalent; steer by it. **Complete** = matching and readable, with nothing in it
-  false: each name is proven or plainly shown as unknown. Names the compiler threw away are not required.
+- **Done** = matching or verified equivalent; steer by it. **Complete** = matching and real source, with nothing in
+  it false: each name is proven or plainly shown as unknown. Names the compiler threw away are not required.
 - **Proof tiers.** 1: a byte match, tried first. 2: a registers-or-order difference `tools/equiv_test.py` records as
   `proved`; its match is then the permuter's job, not a model's. 3: anything else, never done. The proof machinery
   is frozen unless a counted row is shown wrong.
@@ -66,10 +66,10 @@ Agents run on Sonnet and Opus, never Fable.
 
 ## State and handoffs
 
-- **One state file,** `build/coordinator-state.md` in the main checkout (in the cloud, the project's shared folder):
-  `main`'s head; each open batch and job (worktree, branch, tag, step); what is next, in order; functions held and
-  why; what needs the owner. Update it whenever one changes, so a crash loses one step at most. It is untracked:
-  read it before you rewrite it.
+- **One state file,** `build/coordinator-state.md` in the main checkout (in the cloud, `decomp-lanes/`
+  in the project's shared folder): `main`'s head; each open batch and job (worktree, branch, tag, step); what is
+  next, in order; functions held and why; what needs the owner. Update it whenever one changes, so a crash loses one
+  step at most. It is untracked: read it before you rewrite it.
 - **Starting,** whether new, after a restart or after compaction: read it, and `COORDINATOR.md` if a batch is open;
   check it against `git fetch`, the open pull requests, `git worktree list` and each batch's `build/lean/queue.json`;
   then go on with what is next.

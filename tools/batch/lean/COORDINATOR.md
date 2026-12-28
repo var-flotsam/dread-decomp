@@ -278,4 +278,4 @@ changed it since its merge base with `origin/main`, or while a merge, rebase, ch
     came on (`matched_on_attempt`; when matches came on the cap's own attempt, the body says the cap bound and to
     raise it once to measure), the matches with and without a reference (`references`), API-equivalent dollars
     per matched KB, the share spent on jobs where nothing matched, and one recommendation for the next batch's
-    settings. The next batch needs no go-ahead.
+    settings. The next batch needs no go-ahead, unless this one landed fewer than one in ten.

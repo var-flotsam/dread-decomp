@@ -15,8 +15,8 @@ while one runs.
 
 ## Inputs
 
-- What to match: a unit, a class, or a list of addresses. Any status-`U` function may be chosen, best first by
-  similarity to matched code (owner, 2026-12-15); `python tools/hubs.py --version 2.1.0 --ready` lists those whose
+- What to match: a unit, a class, or a list of addresses. Any status-`U` function may be chosen, the biggest and the
+  boot path first (owner, 2026-12-24); `python tools/hubs.py --version 2.1.0 --ready` lists those whose
   callees are done.
 - The branch: `claude/<topic>-<YYYYMMDD>`, from `origin/main`.
 
@@ -25,7 +25,8 @@ while one runs.
 - No game data in git: nothing from `orig/` or `build/`, no disassembly, no `trymatch -v` or Ghidra output
   in files, commits or pull request text. Scratch work goes in `build/` (gitignored).
 - `src/` and `include/` are your own C++. Placeholder names (`fn_<addr>`, `g_unk_<addr>`, `field_0x18`,
-  `UnkFoo`) unless RTTI, reflection, strings or mercury-engine-data-structures give the real one.
+  `UnkFoo`) unless RTTI, reflection, strings or mercury-engine-data-structures give the real one or the code
+  proves it; a comment says only what the game or the code shows.
 - Never `--no-verify`. Never edit a generated directory (`src/reflection*/`, `src/clones/`, `src/lifted/`,
   `src/tables/`): change its generator.
 
@@ -81,7 +82,7 @@ functions, marked or not. `volatile`, an empty `if`, an untyped store, an offset
 never stay. Padding statics only in `tools/gen_reflection.py`'s form and names (`unk_statics_...`), with the mark
 on each function of the file.
 
-## When it does not match (about 30 to 60 minutes a function)
+## When it does not match
 
 What the last `KIND` line says decides where the function goes.
 

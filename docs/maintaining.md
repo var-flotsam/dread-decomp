@@ -64,7 +64,7 @@ compared the two were deleted on 2026-12-15 (#1266). Read it with `gh api repos/
 | Block force pushes | History on `main` can't be rewritten |
 | Require a pull request | No direct pushes; no approving review required (every PR is opened under the maintainer's account, so a code-owner approval could never be given; `.github/CODEOWNERS`, which requested no one, was removed on 2026-12-15); review threads need not be resolved; merge commits only |
 | Require status checks | `policy` (`.github/workflows/policy.yml`), `compile` (`build.yml`) and `check` (`check-local.yml`, self-hosted: it stays pending while the runner is offline) must pass. GitHub counts a skipped required check as passing; the merge script counts a skip only by its own rule ("Merging a pull request", below). **The branch need not be up to date with `main`** since 2026-12-15: "require branches to be up to date" is off (the owner's decision 4, once #1277 had split the drafts index into one file a row and given the merge script a local merge of `main`). In its place, the push checks on `main` test what merged, and a red one ("CI failure on main") is fixed or reverted before the next merge |
-| Bypass | **None**: the live ruleset lists no bypass actor (read on 2026-12-15, after that day's change to it: `bypass_actors` is empty and `current_user_can_bypass` is `never` for the admin account), so no one can push to `main` directly or merge a pull request whose required checks have not passed. Until then repository admins could, through a pull request only, and the bypass was **used without being asked for** (found 2026-12-01): a plain `gh pr merge <n> --merge` from the admin account merged a pull request whose required checks had not passed, and GitHub recorded it as a bypass; 40 of the 88 rule evaluations on `main` then were such bypasses, #782 and #800 among them, which merged into a tree that did not build. Merge only through the merge script (below): `CLEAN`, the three checks finished green on the head, `--match-head-commit <sha>`, never `--admin` (`CLAUDE.md`, "Pushing and merging") |
+| Bypass | **None**: the live ruleset lists no bypass actor (read on 2026-12-15, after that day's change to it: `bypass_actors` is empty and `current_user_can_bypass` is `never` for the admin account), so no one can push to `main` directly or merge a pull request whose required checks have not passed. Until then repository admins could, through a pull request only, and the bypass was **used without being asked for** (found 2026-12-01): a plain `gh pr merge <n> --merge` from the admin account merged a pull request whose required checks had not passed, and GitHub recorded it as a bypass; 40 of the 88 rule evaluations on `main` then were such bypasses, #782 and #800 among them, which merged into a tree that did not build. Merge only through the merge script (below; from the cloud, "Merging from the cloud"): `CLEAN`, the three checks finished green on the head, `--match-head-commit <sha>`, never `--admin` (`CLAUDE.md`, "Pushing and merging") |
 
 When there are other maintainers, require one approving review again, so every change gets a second pair of eyes.
 Until then the required checks are the review, and the coordinator of a piece of work merges it. Since 2026-12-15
@@ -179,9 +179,10 @@ never `--admin`. Since #1277 (2026-12-15):
 
 **Merging from the cloud** (owner, 2026-12-28: the project runs from the cloud, and nothing waits for the owner's PC,
 until they say it is back). `SELF_HOSTED_CHECK` is `false`, so `check` is skipped and the merge script stops. Merge
-current `main` into the branch, run the check job's steps on that head by hand (above; a change to documentation only
-needs none), and merge on GitHub, one pull request at a time, once they pass and `policy` and `compile` are green (or
-`compile` is skipped by the `docs-only` rule).
+current `main` into the branch and run by hand, on that head, every step `check-local.yml` runs for a pull request, the
+re-judge of its verdict rows included (none for a change that `check` would skip anyway). Once they pass, `policy` and
+`compile` are green (or `compile` is skipped by the `docs-only` rule) and GitHub says `CLEAN`, merge that head by its
+sha, one pull request at a time. The nightly run is off too: `check.py --no-cache` by hand stands in for it.
 
 **A pull request's description is its record.** It is read on GitHub (`gh pr view <n>`); nothing copies it into a
 tracked file. `docs/JOURNAL.md` and the rolled `docs/JOURNAL_through_*.md` files are frozen history: search them for
@@ -277,9 +278,9 @@ audit's.
   state lost or corrupted), fixes that unblock landing, and tool work that could yield new matches. A new gate starts
   on `main` and nightly ("Gate admission", above), with no review round.
 - **The batch pool and pacing** (2.2). Any function not yet matched may enter a batch without asking, the biggest and
-  the boot path first; a round that lands fewer than one in ten is the last until the owner answers. Spending is paced
-  by a `/usage` check of the weekly allowance each round, not by a dollars-per-KB stop line or a cap on Opus sessions;
-  a per-pool stop (tokens per matched KB) stops only the worst pool. The model choices stand: an Opus coordinator, no
+  the boot path first (`docs/reference.md`, "The batch pool and its pacing"). Spending is paced by a
+  `/usage` check of the weekly allowance each round, not by a dollars-per-KB stop line or a cap on Opus sessions; a
+  per-pool stop (tokens per matched KB) stops only the worst pool. The model choices stand: an Opus coordinator, no
   Fable. Landing and `finish` jobs run on Sonnet.
 - **The port** (2.1). It waits until the owner starts it: then at most one port session at a time, on 10-15% of the
   weekly allowance, with port fixes only in `port/` or `build/`. Matching keeps priority.
@@ -298,8 +299,8 @@ audit's.
 - **Steer by done** (2.10): matching, plus the minors proved equivalent. The default report
   (`tools/progress.py`) is done, the headline (matched, clean code), read and right, and U left. Readability is work
   of its own beside matching, never a gate on it.
-- **State between sessions** is `build/coordinator-state.md` in the main checkout, kept current as work changes
-  (`CLAUDE.md`, "State and handoffs"); there are no other handover notes.
+- **State between sessions** is the one state file of `CLAUDE.md`, "State and handoffs"; there are no other handover
+  notes.
 - **"Next" and "Needs the owner"** are kept in that state file; their public copy goes to one pinned issue, and
   stays in `docs/HANDOFF.md` until it is open ("Merging a pull request", above). Briefs name the job and its
   inputs and carry no process rules: those live in

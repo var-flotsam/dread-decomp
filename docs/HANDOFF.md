@@ -20,7 +20,7 @@ Target: **Metroid Dread 2.1.0**, `main` build ID `646761F643AFEBB379EDD5E6A5151A
   (#1215). The port waits for the owner.
 - **Next:** matching (below), then the follow-ups index; read the item before starting anything on proofs,
   relocations or drafts.
-- **Needs the owner:** the matches held on relocation classes `data/reloc_classes.csv` does not approve.
+- **Needs the owner:** whether a `goto` with its comment counts as a steering form (`docs/reference.md`).
   **Candidate jobs:** the `.bss` order of guard statics, per unit; the `CAsset` record layouts deferred in #1110.
 - **The headline** (owner, 2026-11-23, #641): matched, clean code, hand-written with no steering form or
   from a generated family that passed its sampled read (`data/family_reads.csv`); names a second figure beside
@@ -72,8 +72,8 @@ items are in the follow-ups index, by code.
 
 | Stream | Next |
 |---|---|
-| Hand matching | The 18 untried minors of the 15-to-19 band ((y)); the lean waves' near misses by `equiv_test.py --any-kind` and the permuter; the twin re-harvest ((n)). Lean batches overlap |
-| Layouts, a class at a time | What is left of `reflection-undeclared` ((bl)); #1054's types ((bt)); leftovers ((bp), (bv), (af), (am), (ag), (as), (at), (bd), (bf), (br), (ai), (aj)); the id-table slots ((r)). Worked example: `include/game/UnkXParasiteAI.h` |
+| Hand matching | The biggest functions and the boot path; the lean waves' near misses by `equiv_test.py --any-kind` and the permuter; the twin re-harvest ((n)). Lean batches overlap |
+| Layouts, a class at a time | What is left of `reflection-undeclared` ((bl)); #1054's types ((bt)); leftovers ((au), (bi), (bp), (bv), (af), (am), (ag), (as), (at), (bd), (bf), (br), (ai), (aj)); the id-table slots ((r)). Worked example: `include/game/UnkXParasiteAI.h` |
 | Proof and drafts | The seven minors differing in a value ((q)); the permuter's write-back ((t)); held drafts ((b), (l)); the void-return question ((s)); the harness's reach (B5); the drafts that do not build ((aq)) |
 | Readability | The reads' open points ((bn), (bu), (aw)); a re-read after each large layout or generator batch ((bg)); the old-style invokers ((an)); `flatten` ((v)); names through `rename.py` only |
 | Tooling | `tu_map.py --function` ((av)); `gen_classes.py` ((bc), (ap)); unchecked relocations (V1, (p), (z), (w)); the model-output screen and compile limits (T2, T6); the kit ((r), lean kit #848); the flaky Windows test ((ae); the s18 cause is fixed, #1229) |
@@ -85,7 +85,7 @@ main checkout after a `.claude/` merge: `docs/maintaining.md`.
 ## Decisions
 
 The owner's, in force: `docs/reference.md`, "Decisions made"; the review's: the follow-ups' `decided.md`. In brief:
-only proofs grant tier 2; merges one at a time on `CLEAN`, no merge queue, the admin bypass stays; the batch tools' default model is `claude-opus-5-5`;
+only proofs grant tier 2; merges one at a time on `CLEAN`, no merge queue; the batch tools' default model is `claude-opus-5-5`;
 emulator classes B and J strict, G strict but for its narrow version; P1 on hold and the port waiting for the owner; V3 off; standing
 ceiling classes for inline-helper statics and guards, a function's own jump tables (2026-12-04) and its own local
 statics and guards (2026-12-08), raised by the coordinator only; no API batch jobs in December; one `CStrId` and
