@@ -23,6 +23,7 @@
 #include "game/UnkTimelineComponent.h"
 #include "game/UnkZiplineLink_b49.h"
 #include "game_s2/WeakHandle.h"
+#include "reflected/CCharClassCooldownXBossLavaCarpetAttack/CTunableCharClassCooldownXBossLavaCarpetAttack.h"
 #include "types.h"
 
 using base::reflection::CClass;
@@ -115,7 +116,10 @@ void fn_71004c3664(UnkCarpetStart_b62a2* self) {
     self->field_0x58 = 0;
     UnkCarpetStartAI_b62a2* ai = self->owner->field_0x240;
     if (ai && fn_710009d50c(ai->vf_0x0(), fn_71004cf318())) {
-        s32 pattern = *reinterpret_cast<s32*>(reinterpret_cast<char*>(&g_tunable_char_class_cooldown_x_boss_lava_carpet_attack) + 0x24);
+        s32 pattern =
+            reinterpret_cast<CCharClassCooldownXBossLavaCarpetAttack::CTunableCharClassCooldownXBossLavaCarpetAttack*>(
+                &g_tunable_char_class_cooldown_x_boss_lava_carpet_attack)
+                ->iPattern;
         if (pattern == -1) {
             if (ai->field_0x1581c > 0.0f) {
                 pattern = (fn_71012395a0() & 1) ? 3 : 0;

@@ -7,6 +7,7 @@
 #include "game/CAutsharpAIComponent.h"
 #include "game/CChozoWarriorAIComponent.h"
 #include "game/CEnemyMovement.h"
+#include "game/UnkActor.h"
 #include "game/UnkAttack.h"
 #include "game/UnkRenderManager.h"
 #include "game/UnkSceneObject.h"
@@ -38,7 +39,7 @@ struct UnkWallClimbParams_ovb0137 {
 
 struct UnkWallClimbAttack_ovb0137 {
     u8 pad_0x0[0x8];
-    char* owner;
+    UnkActor* owner;
     u8 pad_0x10[0x38];
     UnkSceneObject* trail;  // 0x48
 };
@@ -47,9 +48,9 @@ struct UnkWallClimbAttack_ovb0137 {
 // the AI's pick for the negated facing x (as fn_71004954d4), then a new trail effect at +0x48.
 void fn_710048cbe8(UnkWallClimbAttack_ovb0137* self) {
     fn_71003608ac(reinterpret_cast<UnkAttackBase*>(self));
-    ReflectedObject* ai = *reinterpret_cast<ReflectedObject**>(self->owner + 0x240);
+    ReflectedObject* ai = static_cast<ReflectedObject*>(self->owner->field_0x240);
     if (ai) {
-        UnkEffectSink* sink = *reinterpret_cast<UnkEffectSink**>(self->owner + 0x218);
+        UnkEffectSink* sink = static_cast<UnkEffectSink*>(self->owner->field_0x218);
         if (fn_710009d50c(ai->refl_GetDynamicClass(), fn_710048db44()) && sink) {
             UnkWallClimbParams_ovb0137 params;
             params.field_0xc = 0;
@@ -60,7 +61,8 @@ void fn_710048cbe8(UnkWallClimbAttack_ovb0137* self) {
             params.field_0x3d = 0;
             params.field_0x38 = 3;
             fn_71010c7e6c(sink, &params, 1);
-            const base::math::Matrix44& m = fn_710002614c(reinterpret_cast<const base::math::Matrix44*>(self->owner + 0x38));
+            const base::math::Matrix44& m =
+                fn_710002614c(reinterpret_cast<const base::math::Matrix44*>(self->owner->field_0x38));
             fn_710049c2f4(ai, -m.m[2]);
         }
     }

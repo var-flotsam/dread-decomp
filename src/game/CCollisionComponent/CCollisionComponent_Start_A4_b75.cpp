@@ -9,6 +9,7 @@
 #include "base/reflection/UnkReflCast.h"
 #include "game/CAbilityGhostAura.h"
 #include "game/CAnimationComponent.h"
+#include "game/UnkActor.h"
 #include "game/UnkCollisionRecord.h"
 #include "game_s2/WeakHandle.h"
 #include "types.h"
@@ -43,7 +44,7 @@ struct UnkCollisionStart_A4_b75 {
     u8 pad_0x0[0x10];
     ReflectedObject* actor;
     u8 pad_0x18[0x18];
-    char* owner;
+    UnkActor* owner;
     u8 pad_0x38[0x10];
     base::global::CRntVector<UnkCollisionRecord> records;  // 0x48
     u8 pad_0x70[0x50];
@@ -69,12 +70,12 @@ void fn_7100860ee0(UnkCollisionStart_A4_b75* self) {
     for (u32 i = 0; i < self->records.count; ++i)
         reinterpret_cast<UnkCollisionNotified_A4_b75*>(fn_71007253b8(&self->records, i).field_0x28)
             ->vf_0x60(*reinterpret_cast<u32*>(&fn_71007253b8(&self->records, i).field_0x20));
-    if (UnkCollisionNotified_A4_b75* o = *reinterpret_cast<UnkCollisionNotified_A4_b75**>(self->owner + 0x1f0))
+    if (UnkCollisionNotified_A4_b75* o = static_cast<UnkCollisionNotified_A4_b75*>(self->owner->field_0x1f0))
         (*reinterpret_cast<void (***)(UnkCollisionNotified_A4_b75*)>(o))[0x258 / 8](o);
     UnkCollisionTrackLink_A4_b75* link = &self->link;
     link->context = self;
     link->callback = fn_7100866c4c;
-    UnkWeakTarget* track = *reinterpret_cast<UnkWeakTarget**>(self->owner + 0x220);
+    UnkWeakTarget* track = static_cast<UnkWeakTarget*>(self->owner->field_0x220);
     if (WeakHandle* handle = self->handle.handle) {
         if (UnkWeakTarget* target = handle->target)
             fn_710117b3f0(target, link);

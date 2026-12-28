@@ -14,6 +14,7 @@
 #include "game/CAutsharpAIComponent.h"
 #include "game/CChozoWarriorAIComponent.h"
 #include "game/CEnemyMovement.h"
+#include "game/UnkActor.h"
 #include "game/UnkAttack.h"
 #include "game_s2/WeakHandle.h"
 #include "types.h"
@@ -48,7 +49,7 @@ struct UnkWalljumpLink_A2_b73 {
 
 struct UnkWalljumpStart_A2_b73 {
     u8 pad_0x0[0x8];
-    char* owner;
+    UnkActor* owner;
     u8 pad_0x10[0x38];
     UnkWalljumpLink_A2_b73 link;  // 0x48
     UnkWeakRef handle;        // 0x60
@@ -65,9 +66,9 @@ static inline void WalljumpDetachLink(UnkWalljumpStart_A2_b73* self, UnkWalljump
 
 void fn_71004954d4(UnkWalljumpStart_A2_b73* self) {
     fn_71003608ac(reinterpret_cast<UnkAttackBase*>(self));
-    ReflectedObject* ai = *reinterpret_cast<ReflectedObject**>(self->owner + 0x240);
+    ReflectedObject* ai = static_cast<ReflectedObject*>(self->owner->field_0x240);
     if (ai) {
-        UnkEffectSink* sink = *reinterpret_cast<UnkEffectSink**>(self->owner + 0x218);
+        UnkEffectSink* sink = static_cast<UnkEffectSink*>(self->owner->field_0x218);
         if (fn_710009d50c(ai->refl_GetDynamicClass(), fn_7100497f2c()) && sink) {
             UnkWalljumpParams_A2_b73 params;
             params.field_0xc = 0;
@@ -78,14 +79,15 @@ void fn_71004954d4(UnkWalljumpStart_A2_b73* self) {
             params.field_0x3d = 0;
             params.field_0x38 = 3;
             fn_71010c7e6c(sink, &params, 1);
-            const base::math::Matrix44& m = fn_710002614c(reinterpret_cast<const base::math::Matrix44*>(self->owner + 0x38));
+            const base::math::Matrix44& m =
+                fn_710002614c(reinterpret_cast<const base::math::Matrix44*>(self->owner->field_0x38));
             fn_710049c2f4(ai, -m.m[2]);
         }
     }
     UnkWalljumpLink_A2_b73* link = &self->link;
     link->context = self;
     link->callback = fn_7100496570;
-    UnkWeakTarget* track = *reinterpret_cast<UnkWeakTarget**>(self->owner + 0x220);
+    UnkWeakTarget* track = static_cast<UnkWeakTarget*>(self->owner->field_0x220);
     WalljumpDetachLink(self, link);
     if (!track)
         return;

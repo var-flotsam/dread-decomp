@@ -5,12 +5,14 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CFilePathStrId.h"
 #include "base/reflection/ReflectedAttributes.h"
+#include "base/reflection/UnkReflTypedPtr.h"
 #include "base/reflection/UnkReflValue.h"
 #include "game/UnkTU0.h"
 #include "game/UnkTU2730.h"
 #include "types.h"
 
 using base::global::CFilePathStrId;
+using base::reflection::UnkReflTypedPtr;
 using base::reflection::UnkReflValue;
 
 // As src/game/CCutsceneComponent/CCutsceneComponent_IsLoaded_b53.cpp declares them.
@@ -29,7 +31,7 @@ static inline bool IsLoaded_A3_b72(UnkCutsceneComponent_A3_b72* self) {
 // A base::reflection::FunctionInvoker with no arguments.
 UnkReflValue CCutsceneComponent_InvokeHasCutsceneBeenPlayed(void* data, void* object,
                                                             base::reflection::FunctionArguments* args) {
-    bool value = IsLoaded_A3_b72(*reinterpret_cast<UnkCutsceneComponent_A3_b72**>(static_cast<char*>(object) + 8));
+    bool value = IsLoaded_A3_b72(static_cast<UnkCutsceneComponent_A3_b72*>(static_cast<UnkReflTypedPtr*>(object)->ptr));
     const base::reflection::CType* type = base::reflection::ValueType<bool>();
     UnkReflValue r;
     r.alloc_flags = 2;

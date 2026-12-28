@@ -3,12 +3,14 @@
 // manager (fn_710021a0f0). Answers the empty status {0, 0, 2, 1}.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
+#include "base/reflection/UnkReflTypedPtr.h"
 #include "base/reflection/UnkReflValue.h"
 #include "game/UnkRenderManager.h"
 #include "game/UnkXformNode.h"
 #include "types.h"
 
 using base::global::CStrId;
+using base::reflection::UnkReflTypedPtr;
 using base::reflection::UnkReflValue;
 
 
@@ -23,7 +25,7 @@ struct UnkCubeMap_A5_b67 {
 
 UnkReflValue fn_71007a0e04(void*, char* obj, UnkReflValue* const* args) {
     UnkReflValue* arg = args[0];
-    UnkCubeMap_A5_b67* self = *reinterpret_cast<UnkCubeMap_A5_b67**>(obj + 8);
+    UnkCubeMap_A5_b67* self = static_cast<UnkCubeMap_A5_b67*>(reinterpret_cast<UnkReflTypedPtr*>(obj)->ptr);
     self->name = *base::reflection::refl_ArgValue<CStrId>(arg);
     UnkRenderManager* manager = g_unk_7101d47300;
     const f32* m = reinterpret_cast<const f32*>(self->xform);

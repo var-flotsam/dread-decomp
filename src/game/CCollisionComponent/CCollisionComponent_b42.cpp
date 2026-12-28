@@ -39,7 +39,7 @@ void fn_7100861710(UnkCollisionContainer_b42* self, bool force) {
                 if (reinterpret_cast<UnkCollisionQuery_b42*>(record.field_0x28)->vf_0x58())
                     self->vtable[0x170 / 8](self, &record, force);
                 else
-                    reinterpret_cast<u32*>(&record.field_0x18)[1] = 0;
+                    record.field_0x1c = 0;
             }
         }
     }
