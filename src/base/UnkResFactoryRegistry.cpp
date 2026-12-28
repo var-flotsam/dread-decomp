@@ -120,11 +120,7 @@ __attribute__((noinline)) inline UnkRegistryEntry* fn_7100022cd8(UnkRegistryEntr
         fn_7100022e2c(self, self->step + n);
         n = self->count;
     }
-    // The key is copied as raw bytes, then retained: the original reloads the count after the copy.
-    UnkRegistryEntryId<&g_string_pool>* k = &self->keys[n];
-    __builtin_memcpy(k, &key, sizeof(*k));
-    if (&g_string_pool->empty != k->data)
-        ++k->data->ref_count;
+    new (&self->keys[n]) UnkRegistryEntryId<&g_string_pool>(key);
     new (&self->values[self->count]) UnkRegistryEntry(entry);
     u32 count = ++self->count;
     return count ? &self->values[count] - 1 : self->values;

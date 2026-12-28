@@ -5,6 +5,7 @@
 // vf_0x48) or the target (vf_0x28, vf_0x30, offset by the acted-against actor's radius) for distances.
 // fn_71003627f8 builds the attack's animation id and fn_71003606c8 sets the preset and its hash.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "base/UnkTunableLine.h"
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"
 #include "base/global/timeline/CEvent.h"
@@ -19,12 +20,9 @@
 
 struct UnkAttackTarget_A2_b68;
 
-struct UnkIdData_b0086 {
-    u8 pad_0x0[0x30];
-    u64 hash;
-    u8 pad_0x38[0x44 - 0x38];
-    u32 use_count;
-};
+using base::global::CRntString;
+using base::global::CStrId;
+using base::global::StringPoolEntry;
 
 struct UnkAttackTarget_b0086 {
     virtual void vf_0x0();
@@ -35,12 +33,12 @@ struct UnkAttackTarget_b0086 {
     virtual f32 vf_0x28(UnkActor* owner);
     virtual f32 vf_0x30(UnkActor* owner);
     u8 pad_0x8[0x30];
-    UnkIdData_b0086* id;
+    StringPoolEntry* id;
 };
 
 struct UnkAttackAI_b0086 {
     u8 pad_0x0[0x1780];
-    UnkIdData_b0086* id;
+    StringPoolEntry* id;
     u32 value;
 };
 
@@ -73,12 +71,12 @@ static inline UnkAttackEntry_b0086* GetEntry(UnkAttackTarget_b0086* target, u32 
 static inline UnkAttackEntry_b0086* FindEntry(UnkAttack_b0086* self, u32 value) {
     if (UnkActor* owner = self->owner) {
         if (UnkAttackAI_b0086* ai = static_cast<UnkAttackAI_b0086*>(owner->field_0x240)) {
-            if (reinterpret_cast<void*>(ai->id) != &g_string_pool->empty) {
-                ++ai->id->use_count;
-                UnkIdData_b0086* id = ai->id;
+            if (ai->id != &g_string_pool->empty) {
+                ++ai->id->reads;
+                StringPoolEntry* id = ai->id;
                 UnkAttackTarget_b0086* target = self->target;
-                ++target->id->use_count;
-                bool same = id->hash == target->id->hash;
+                ++target->id->reads;
+                bool same = id->Key() == target->id->Key();
                 if (same)
                     return GetEntry(self->target, ai->value);
             }
@@ -114,12 +112,12 @@ void CAttack_GetDistanceRange(UnkAttack_b0086* self, u32 value, f32* first, f32*
     UnkAttackTarget_b0086* target = self->target;
     if (UnkActor* owner = self->owner) {
         if (UnkAttackAI_b0086* ai = static_cast<UnkAttackAI_b0086*>(owner->field_0x240)) {
-            if (reinterpret_cast<void*>(ai->id) != &g_string_pool->empty) {
-                ++ai->id->use_count;
-                UnkIdData_b0086* id = ai->id;
+            if (ai->id != &g_string_pool->empty) {
+                ++ai->id->reads;
+                StringPoolEntry* id = ai->id;
                 UnkAttackTarget_b0086* t = self->target;
-                ++t->id->use_count;
-                bool same = id->hash == t->id->hash;
+                ++t->id->reads;
+                bool same = id->Key() == t->id->Key();
                 target = self->target;
                 if (same)
                     value = ai->value;
@@ -139,44 +137,9 @@ void CAttack_GetDistanceRange(UnkAttack_b0086* self, u32 value, f32* first, f32*
         *second = radius + self->target->vf_0x30(self->owner);
 }
 
-using base::global::CRntString;
-using base::global::CStrId;
-using base::global::StringPoolEntry;
-
-// A string with 0x100 bytes of inline storage (0x148 bytes), as in src/base/UnkLuaDoString_b50.cpp.
-struct UnkInlineString_b0086 {
-    u8 str[0x30];
-    char* storage_vtable;  // +0x30
-    u8 buffer[0x100];
-    u64 field_0x138;
-    u32 field_0x140;
-
-    CRntString* Str() { return reinterpret_cast<CRntString*>(str); }
-    UnkInlineString_b0086() {
-        CRntString_InitWithAllocator(Str(), reinterpret_cast<base::IAllocator*>(&storage_vtable));
-        storage_vtable = reinterpret_cast<char*>(g_inline_string_256_allocator_vtable + 2);
-        field_0x138 = 0;
-        field_0x140 = 0;
-    }
-    explicit UnkInlineString_b0086(const char* text) : UnkInlineString_b0086() { CRntString_AssignCString(Str(), text); }
-    ~UnkInlineString_b0086() {
-        CRntString_Clear(Str());
-        CRntString_Destroy(Str());
-    }
-};
-
-// The pooled data behind a string id as its text accessor sees it: the text at +0x10 and a count of
-// the reads at +0x44 (a union member: the original reloads the id after the increment).
-struct UnkIdText_b0086 {
-    u8 pad_0x0[0x10];
-    CRntString text;
-    u8 pad_0x40[4];
-    u32 reads;
-};
-
-static inline const CRntString* UseText(UnkIdText_b0086* const* id) {
+static inline const CRntString* UseText(StringPoolEntry* const* id) {
     ++(*id)->reads;
-    return &(*id)->text;
+    return &(*id)->string;
 }
 
 struct UnkAttackOwner3_b0086 {
@@ -190,8 +153,8 @@ struct UnkAttack3_b0086 {
     u8 pad_0x10[0x10];
     void* target;  // 0x20
 
-    UnkIdText_b0086* const* vf_0xb0() {
-        return reinterpret_cast<UnkIdText_b0086* const* (*)(UnkAttack3_b0086*)>(vtable[0xb0 / 8])(this);
+    StringPoolEntry* const* vf_0xb0() {
+        return reinterpret_cast<StringPoolEntry* const* (*)(UnkAttack3_b0086*)>(vtable[0xb0 / 8])(this);
     }
 };
 
@@ -202,7 +165,7 @@ CStrId CAttack_MakeIdWithAnimState(UnkGoliathXSlamAttack_b58a3* attack, UnkActor
     if (!self->target)
         return base::global::CStrId::Empty();
     const CRntString* name = UseText(self->vf_0xb0());
-    UnkInlineString_b0086 str;
+    UnkTunableLine str;
     CRntString_Assign(str.Str(), name);
     UnkTrackQuery query;
     query.cls = fn_7100c4c1b8();
@@ -210,20 +173,14 @@ CStrId CAttack_MakeIdWithAnimState(UnkGoliathXSlamAttack_b58a3* attack, UnkActor
     query.value = -1.0f;
     fn_710117b08c(self->owner->animation, &query);
     if (query.result)
-        CRntString_Append(str.Str(), UseText(reinterpret_cast<UnkIdText_b0086* const*>(
-                                         &static_cast<CCharClassSetAnimStateTrack*>(query.result)->sAnimState)));
+        CRntString_Append(str.Str(), UseText(&static_cast<CCharClassSetAnimStateTrack*>(query.result)->sAnimState.data));
     return CStrId(*str.Str(), true);
 }
-
-struct UnkIdHash_b0086 {
-    u8 pad_0x0[0x30];
-    u64 hash;
-};
 
 struct UnkAttackPreset_b0086 {
     void** vtable;
     u8 pad_0x8[0x30];
-    UnkIdText_b0086* name;  // 0x38, a string id
+    StringPoolEntry* name;  // 0x38, a string id
 
     const CStrId* vf_0x58() {
         return reinterpret_cast<const CStrId* (*)(UnkAttackPreset_b0086*)>(vtable[0x58 / 8])(this);
@@ -240,7 +197,7 @@ struct UnkAttack4_b0086 {
 static inline const CRntString* Addr(const CRntString& tmp) { return &tmp; }
 
 // `text` in lower case (ASCII letters only), at most 0xff characters.
-static inline UnkInlineString_b0086 LowerCase(const char* text) {
+static inline UnkTunableLine LowerCase(const char* text) {
     char lower[0x100];
     lower[0] = 0;
     u32 length = __builtin_strlen(text);
@@ -251,7 +208,7 @@ static inline UnkInlineString_b0086 LowerCase(const char* text) {
         }
         lower[length] = 0;
     }
-    return UnkInlineString_b0086(lower);
+    return UnkTunableLine(lower);
 }
 
 // Sets the preset (+0x20) and the hash at +0x18: the preset's own id (vf_0x58) when it has one,
@@ -261,11 +218,10 @@ void fn_71003606c8(UnkAttack4_b0086* self, UnkAttackPreset_b0086* preset) {
     if (!preset)
         return;
     if (preset->vf_0x58()->data != &g_string_pool->empty) {
-        self->hash = reinterpret_cast<UnkIdHash_b0086*>(self->preset->vf_0x58()->data)->hash;
+        self->hash = self->preset->vf_0x58()->data->Key();
         return;
     }
     u64 hash;
-    UnkIdText_b0086* const* id = self->preset ? &self->preset->name
-                                              : reinterpret_cast<UnkIdText_b0086* const*>(&base::global::CStrId::Empty());
+    StringPoolEntry* const* id = self->preset ? &self->preset->name : &CStrId::Empty().data;
     self->hash = (fn_7100066630(&hash, Addr(CRntString_ConcatCString(LowerCase(UseText(id)->data).Str(), "_end"))), hash);
 }

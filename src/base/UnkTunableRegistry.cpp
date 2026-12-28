@@ -80,12 +80,7 @@ void fn_710013ec80(UnkTunableGroupArrays* self, u32 new_capacity) {
         if (CStrId* old = self->names) {
             CStrId* dst = names;
             for (u32 i = 0; i < self->count; ++i, ++old, ++dst) {
-                // The moved-from id is cleared through a union, so its pool is reloaded.
-                union Slot {
-                    base::global::StringPoolEntry* p;
-                };
-                dst->data = old->data;
-                reinterpret_cast<Slot*>(&old->data)->p = &g_string_pool->empty;
+                CStrId::MoveConstruct(dst, *old);
                 old->Reset();
             }
             self->allocator->Free(self->names);

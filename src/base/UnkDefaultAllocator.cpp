@@ -117,8 +117,8 @@ void BlockFreeList_Init(BlockFreeList* list, void* buffer, u64 size, u64 elem) {
         u64 offset = 0;
         u64 i = 1;
         do {
-            // Stored bytewise: the list's count and buffer are reread for each block.
-            __builtin_memcpy(static_cast<char*>(list->buffer) + offset, &i, sizeof(i));
+            void* block = static_cast<char*>(list->buffer) + offset;
+            *static_cast<u64*>(block) = i;
             offset += elem;
         } while (i++ < list->count);
     }
