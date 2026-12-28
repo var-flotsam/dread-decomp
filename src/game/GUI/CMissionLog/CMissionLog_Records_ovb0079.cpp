@@ -37,7 +37,7 @@ struct UnkMissionLogRecordDtor_ovb0079 {
 
 using Rec = UnkMissionLogRecordDtor_ovb0079;
 
-inline static inline void ClearRecords(UnkElem38Array* self) {
+static inline void ClearRecords(UnkElem38Array* self) {
     for (u64 i = 0; i < self->count; ++i)
         reinterpret_cast<Rec*>(&self->data[i])->~Rec();
     self->count = 0;

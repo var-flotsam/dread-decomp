@@ -8,7 +8,7 @@
 struct UnkActionPlayerFields {
     u8 pad_0x0[0x40];
     f32 field_0x40;
-    void* rects;  // 0x48
+    void* field_0x48;
     void* ids;
     u32 count;
     u32 capacity;
