@@ -3,6 +3,7 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "base/reflection.h"
+#include "game/UnkSceneLayerDesc.h"
 #include "types.h"
 
 struct UnkRectOwner_ovb0061;
@@ -19,22 +20,6 @@ struct UnkEntry_l1fc1c4 {
     u8 pad_0x4[0x13f];
     u8 field_0x143;
     u8 field_0x144;
-};
-
-// The kinds of layer the manager knows (the arguments are placeholders).
-struct UnkSceneLayerDesc {
-    u32 field_0x0;
-    u32 field_0x4;
-    u32 index;
-    u32 mask;
-    bool field_0x10;
-    bool field_0x11;
-    bool field_0x12;
-    bool field_0x13;
-    bool field_0x14;
-    bool field_0x15;
-    bool field_0x16;
-    bool field_0x17;
 };
 
 // The manager starts with its vector of entries (src/engine/scene/CSceneManager.cpp).

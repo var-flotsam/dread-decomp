@@ -9,6 +9,8 @@
 #include "game/CBlackboard.h"
 #include "game/GUI/CButton.h"
 #include "game/GUI/CLabel.h"
+#include "game/GUI/UnkRumbleTunableButton_ovb0085.h"
+#include "game/UnkRumbleManagerFlags_l06cea8.h"
 #include "game/UnkTU0.h"
 #include "game/UnkTU2747.h"
 #include "game/UnkTU2768.h"
@@ -21,20 +23,6 @@ using base::input::UnkRumbleManager;
 using UnkGuiObj = UnkGuiDisplayObject;
 // As src/game/GUI/CMissionLog/CMissionLog_Lifecycle_ovb0079.cpp declares it: the button's label.
 struct UnkMissionLogButton_ovb0079;
-
-struct UnkRumbleTunableButton_ovb0085 {
-    u8 unk_0x0[0x2a1];
-    bool enabled;  // 0x2a1
-};
-
-// The manager's flags at +0x2208 (the header has them as one u16 for now): the second says whether
-// rumble is enabled.
-struct UnkRumbleManagerFlags_l06cea8 {
-    u8 pad_0x0[0x2209];
-    bool enabled;  // 0x2209
-};
-
-// The button's base setup.
 
 static inline UnkGuiObj* Label(UnkRumbleTunableButton_ovb0085* self) {
     return fn_71011c08dc(reinterpret_cast<UnkMissionLogButton_ovb0079*>(self));

@@ -7,18 +7,10 @@
 #include "game/UnkEntryPool_l20e56c.h"
 #include "game/UnkItemList_b260.h"
 #include "game/UnkRenderer_l20e56c.h"
+#include "game/UnkSetup_l20e56c.h"
 #include "game/UnkTU167.h"
 #include "game/UnkXformNode.h"
 #include "types.h"
-
-struct UnkSetup_l20e56c {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10();
-    virtual void vf_0x18();
-    virtual void Prepare(UnkDrawParent_b260* parent);                      // vf_0x20
-    virtual void Collect(UnkItemList_b260* list, void*** out, bool flag);  // vf_0x28
-};
 
 struct UnkDrawer_l20e56c {
     u8 pad_0x0[8];

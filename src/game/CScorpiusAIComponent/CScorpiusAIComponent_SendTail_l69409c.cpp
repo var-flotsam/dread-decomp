@@ -8,27 +8,13 @@
 #include "base/global/timeline/CEvent.h"
 #include "game/CAnimationComponent.h"
 #include "game/UnkActor.h"
+#include "game/UnkScorpiusAIVtbl_b59a4.h"
+#include "game/UnkScorpiusAI_b59a4.h"
 #include "game/UnkTU1730.h"
 #include "game/UnkTU57.h"
 #include "types.h"
 
 using base::global::CRntString;
-
-struct UnkScorpiusAI_b59a4;
-struct UnkScorpiusAIVtbl_b59a4 {
-    void* slots[0x518 / 8];
-    void (*vf_0x518)(UnkScorpiusAI_b59a4* self);
-};
-
-struct UnkScorpiusAI_b59a4 {
-    UnkScorpiusAIVtbl_b59a4* vtable;
-    u8 pad_0x8[0x28];
-    UnkActor* owner;
-    u8 pad_0x38[0x14cc0 - 0x38];
-    bool field_0x14cc0;
-    u8 pad_0x14cc1[0x14cd4 - 0x14cc1];
-    u32 field_0x14cd4;
-};
 
 // A string id: its pooled data.
 struct UnkScorpiusKey_b59a4 {

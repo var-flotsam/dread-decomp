@@ -5,6 +5,7 @@
 #include "base/reflection/UnkReflStatics.h"
 #include "game/AnimTime.h"
 #include "game/CBossAIComponent.h"
+#include "game/UnkSelf_71003ad45c.h"
 #include "game/UnkTU1730.h"
 #include "types.h"
 
@@ -13,15 +14,6 @@ struct UnkSubject {
     u8 field_0x50c;
     u8 pad_0x50d;
     u8 field_0x50e;
-};
-
-struct UnkSelf_71003ad45c {
-    u8 pad_0x0[0x1140];
-    s32 field_0x1140;
-    u8 pad_0x1144[0x136c0];
-    s32 field_0x14804;
-    u8 pad_0x14808[0x100];
-    UnkSubject* field_0x14908;
 };
 
 struct UnkBossOwner_l3ad4dc {
