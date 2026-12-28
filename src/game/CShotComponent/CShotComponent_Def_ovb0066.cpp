@@ -41,7 +41,7 @@ struct UnkShotComponent_ovb0066 : UnkBaseComponent {
     u64 field_0x48;
     char* (*callback)(char*, char*, char*, char*);  // 0x50
 
-    ReflectedObject* Owner() const { return *reinterpret_cast<ReflectedObject* const*>(unk_0x8 + 0x8); }
+    ReflectedObject* Owner() const { return static_cast<ReflectedObject*>(field_0x10); }
 };
 
 bool fn_71009f922c(UnkShotComponent_ovb0066* self, void* arg) {

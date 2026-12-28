@@ -6,11 +6,13 @@
 #include "base/math/Matrix44.h"
 #include "base/math/UnkOneVector3.h"
 #include "base/math/UnkZeroVector3.h"
+#include "base/reflection/UnkReflTypedPtr.h"
 #include "base/reflection/UnkReflValue.h"
 #include "game/UnkTU54.h"
 #include "game/UnkXformNode.h"
 #include "types.h"
 
+using base::reflection::UnkReflTypedPtr;
 using base::reflection::UnkReflValue;
 
 struct UnkFxOwner_A5_b67 {
@@ -79,7 +81,7 @@ struct UnkStandaloneFX_A5_b67 {
 
 UnkReflValue fn_7100815304(void*, char* obj, UnkReflValue* const* args) {
     UnkReflValue* arg = args[0];
-    UnkStandaloneFX_A5_b67* self = *reinterpret_cast<UnkStandaloneFX_A5_b67**>(obj + 8);
+    auto* self = static_cast<UnkStandaloneFX_A5_b67*>(reinterpret_cast<const UnkReflTypedPtr*>(obj)->ptr);
     const u32* v = base::reflection::refl_ArgValue<u32>(arg);
     self->pos[0] = v[0];
     self->pos[1] = v[1];
@@ -95,7 +97,7 @@ UnkReflValue fn_7100815304(void*, char* obj, UnkReflValue* const* args) {
 
 UnkReflValue fn_710081541c(void*, char* obj, UnkReflValue* const* args) {
     UnkReflValue* arg = args[0];
-    UnkStandaloneFX_A5_b67* self = *reinterpret_cast<UnkStandaloneFX_A5_b67**>(obj + 8);
+    auto* self = static_cast<UnkStandaloneFX_A5_b67*>(reinterpret_cast<const UnkReflTypedPtr*>(obj)->ptr);
     const u32* v = base::reflection::refl_ArgValue<u32>(arg);
     u32* angle = reinterpret_cast<u32*>(&self->angle);
     angle[0] = v[0];

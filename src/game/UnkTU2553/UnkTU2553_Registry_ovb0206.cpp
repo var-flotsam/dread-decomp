@@ -16,6 +16,7 @@
 #include "base/UnkNamedRegistry.h"
 #include "base/UnkSList.h"
 #include "base/UnkVtableList.h"
+#include "base/WideString.h"
 #include "base/file/CPackManagerDevice.h"
 #include "base/file/UnkFileDevice.h"
 #include "base/global/CFilePathStrId.h"
@@ -37,6 +38,7 @@
 #include "game/GUI/CLoadCheckPointButton.h"
 #include "game/GUI/CPopUpComposition.h"
 #include "game/GUI/CTutorialComposition.h"
+#include "game/UnkActor.h"
 #include "game/UnkGameBlackboard.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkGameManagerIdTable.h"
@@ -70,6 +72,7 @@
 #include "game/sound/CMusicManager.h"
 #include "game/sound/CMusicManager/CTunableMusicManager.h"
 #include "game_s2/WeakHandle.h"
+#include "reflected/CPlayerLifeComponent.h"
 #include "types.h"
 
 // ---- fn_7100df5cec ----
@@ -343,7 +346,9 @@ struct UnkLanguage;
 // The text the language gives (as src/game/CScenario.cpp declares it).
 struct UnkDialogText : UnkGuiText {
     ~UnkDialogText() { fn_7100066e44(this); }
-    const u32* Chars() const { return *reinterpret_cast<const u32* const*>(unk_0x0 + 8); }
+    const u32* Chars() const {
+        return reinterpret_cast<const u32*>(reinterpret_cast<const base::WideString*>(this)->characters);
+    }
 };
 
 // A string with 0x100 bytes of inline storage (0x148 bytes), as in src/base/UnkLuaDoString_b50.cpp.
@@ -722,14 +727,16 @@ struct UnkEntity_dea304 {
     virtual const CClass* vf_0x0();
     u8 pad_0x8[0x20];
     UnkCharClass_dea304* field_0x28;
-    u8 pad_0x30[0x4];
+    u8 field_0x30[0x8];
 };
 
 void fn_7100dea304(UnkGameManager* self, void* entity) {
     UnkListsView_dea304* view = reinterpret_cast<UnkListsView_dea304*>(self);
     UnkEntity_dea304* object = static_cast<UnkEntity_dea304*>(entity);
-    fn_71002430e8(reinterpret_cast<UnkKeyMap_b60*>(view->field_0x25f8), reinterpret_cast<UnkKeyNode_b60*>(reinterpret_cast<char*>(entity) + 0x30));
-    fn_71002430e8(reinterpret_cast<UnkKeyMap_b60*>(view->field_0x2640), reinterpret_cast<UnkKeyNode_b60*>(reinterpret_cast<char*>(entity) + 0x30));
+    fn_71002430e8(reinterpret_cast<UnkKeyMap_b60*>(view->field_0x25f8),
+                  reinterpret_cast<UnkKeyNode_b60*>(object->field_0x30));
+    fn_71002430e8(reinterpret_cast<UnkKeyMap_b60*>(view->field_0x2640),
+                  reinterpret_cast<UnkKeyNode_b60*>(object->field_0x30));
     Remove_dea304(view->field_0x2688, reinterpret_cast<u64>(entity));
     Remove_dea304(view->field_0x27d8, reinterpret_cast<u64>(entity));
     if (object && fn_710009d50c(object->vf_0x0(), fn_7100d70c20())) {
@@ -770,7 +777,8 @@ struct UnkEntity_de6ee8 {
     virtual const CClass* vf_0x0();
     u8 pad_0x8[0x20];
     UnkCharClass_de6ee8* field_0x28;
-    u8 pad_0x30[0x182];
+    u8 field_0x30[0x8];
+    u8 pad_0x38[0x17a];
     u8 field_0x1b2;
 };
 
@@ -786,7 +794,7 @@ void fn_7100de6ee8(UnkGameManager* self) {
     UnkManagerView_de6ee8* view = reinterpret_cast<UnkManagerView_de6ee8*>(self);
     for (UnkEntityNode_de6ee8* node = view->field_0x2700.head; node; node = node->next) {
         UnkEntity_de6ee8* object = static_cast<UnkEntity_de6ee8*>(node->object);
-        UnkKeyNode_b60* key = reinterpret_cast<UnkKeyNode_b60*>(reinterpret_cast<char*>(object) + 0x30);
+        UnkKeyNode_b60* key = reinterpret_cast<UnkKeyNode_b60*>(object->field_0x30);
         fn_71002430e8(reinterpret_cast<UnkKeyMap_b60*>(view->field_0x2640), key);
         fn_71002430e8(reinterpret_cast<UnkKeyMap_b60*>(view->field_0x25f8), key);
         if (object && fn_710009d50c(object->vf_0x0(), fn_7100d70c20())) {
@@ -835,7 +843,7 @@ struct UnkGameManagerIngame_dfe36c {
     u8 pad_0xa58[0x58];
     CBlackboard field_0xab0;
     u8 pad_0xba0[0x1e18];
-    u8* field_0x29b8;
+    WeakHandle* field_0x29b8;
 };
 static_assert(__builtin_offsetof(UnkGameManagerIngame_dfe36c, field_0x600) == 0x600, "layout");
 static_assert(__builtin_offsetof(UnkGameManagerIngame_dfe36c, field_0x968) == 0x968, "layout");
@@ -854,14 +862,14 @@ static inline T* Singleton_dfe36c(T*& instance) {
 
 void fn_7100dfe36c(UnkGameManager* manager) {
     UnkGameManagerIngame_dfe36c* self = reinterpret_cast<UnkGameManagerIngame_dfe36c*>(manager);
-    char* mode = static_cast<char*>(manager->field_0x498);
-    if (!mode || StringBuffer_Differs(mode + 8, "INGAME")) {
+    auto* mode = static_cast<UnkNamedMode*>(manager->field_0x498);
+    if (!mode || StringBuffer_Differs(reinterpret_cast<char*>(&mode->name), "INGAME")) {
         CRntString ingame("INGAME");
         CRntString_Assign(&self->field_0x5d0, &ingame);
         self->field_0x5c8 = 1;
         self->field_0x600 = 0x200000000;
     } else {
-        CRntString* current = reinterpret_cast<CRntString*>(static_cast<char*>(manager->field_0x498) + 8);
+        CRntString* current = &static_cast<UnkNamedMode*>(manager->field_0x498)->name;
         CRntString_Assign(&self->field_0x438, current);
     }
     fn_7100def888(reinterpret_cast<char*>(manager));
@@ -875,10 +883,10 @@ void fn_7100dfe36c(UnkGameManager* manager) {
     }
     fn_7100dfe560(reinterpret_cast<UnkResetManager_ldfe560*>(manager), 0);
     fn_7100e19954(Singleton_dfe36c<UnkLoadCheckPointSingleton_ovb0118, 0x28, fn_7100e17cc8>(g_unk_7172763578), false);
-    if (u8* a = self->field_0x29b8) {
-        if (u8* b = *reinterpret_cast<u8**>(a + 0x10)) {
-            if (u8* c = *reinterpret_cast<u8**>(b + 0x1c0))
-                c[0x324] = 1;
+    if (WeakHandle* handle = self->field_0x29b8) {
+        if (UnkActor* player = reinterpret_cast<UnkActor*>(handle->target)) {
+            if (auto* life = reinterpret_cast<CPlayerLifeComponent*>(player->field_0x1c0))
+                life->upgrades_pending = true;
         }
     }
     fn_7101198c0c(g_unk_7101d47330);

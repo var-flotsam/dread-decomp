@@ -12,6 +12,7 @@
 #include "game/UnkActor.h"
 #include "game/UnkAttack.h"
 #include "game/UnkTakumakuDir_b58.h"
+#include "game/UnkTimeline.h"
 #include "game/behaviortree/CSwitchBetweenAIModesAction.h"
 #include "game/nn/time.h"
 #include "game_s2/UnkParams.h"
@@ -164,9 +165,9 @@ void fn_71006cea10(UnkTakumakuInit_l6cea10* self) {
     self->field_0x76 = false;
     const base::math::Matrix44& m = fn_710002614c(reinterpret_cast<const base::math::Matrix44*>(self->owner->field_0x38));
     UnkTakumakuDir_b58 dir = m.m[2] >= 0.0f ? g_unk_710164a7a0 : g_unk_710164a7ac;
-    u8* entry = static_cast<u8*>(
+    UnkTimeline* entry = static_cast<UnkTimeline*>(
         fn_7101176d34(static_cast<UnkStruct_7101176ea8*>(animation), (*self->vf_0xb0())->key));
-    bool turn = entry && fn_710006ba58(entry + 0x170, fn_7100d2b3a8());
+    bool turn = entry && fn_710006ba58(&entry->events, fn_7100d2b3a8());
     UnkTakumakuDir_b58 facing_dir = turn ? Mirrored(dir) : dir;
     if (navigation) {
         UnkTakumakuFacing_l6cea10 facing(facing_dir);

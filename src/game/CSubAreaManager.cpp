@@ -250,7 +250,7 @@ struct CSubAreaManager {
     base::global::CRntVector<UnkNamedIdsPtr> field_0x888;
     u8 pad_0x8b0[0x28];
     UnkSubAreaColliders field_0x8d8;
-    u8 pad_0x920[0x10];
+    u8 field_0x920[0x10];
     void* field_0x930;
     u8 pad_0x938[0x80];
     bool field_0x9b8;
@@ -720,7 +720,7 @@ void CSubAreaManager_LoadColliders(CSubAreaManager* self, const char* path) {
     fn_7100860830(&reader, path, &records, true, nullptr);
     for (u64 i = 0; i < records.count; ++i) {
         auto* object = reinterpret_cast<UnkSubAreaCollision*>(records.data[i].field_0x28);
-        object->owner = reinterpret_cast<u8*>(self) + 0x920;
+        object->owner = self->field_0x920;
         const CStrId& name = object->name;
         WeakHandle* handle = GetWeakHandle(object);
         if (handle)
@@ -810,10 +810,10 @@ void CSubAreaManager_ChangeSubAreaResources(CSubAreaManager* self, UnkSubArea* p
     fn_7100ee7808(self, prev, cur, &set->field_0x50, &set->field_0x78, all);
     UnkResPathVec cur_files(0xf);
     if (cur)
-        fn_7100ee7e74(reinterpret_cast<u8*>(cur) + 0x38, &cur_files);
+        fn_7100ee7e74(cur->field_0x38, &cur_files);
     UnkResPathVec prev_files(0xf);
     if (prev)
-        fn_7100ee7e74(reinterpret_cast<u8*>(prev) + 0x38, &prev_files);
+        fn_7100ee7e74(prev->field_0x38, &prev_files);
     DiffFiles(set, prev_files, cur_files, all);
 }
 

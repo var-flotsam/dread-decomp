@@ -127,7 +127,7 @@ static inline bool StaysAllowed(bool allowed, const UnkTriggerState_la603e4* sta
 
 // The game manager's part at +0x38 that the player's trigger state goes to.
 static inline char* TriggerState() {
-    return reinterpret_cast<char*>(g_unk_7101d47310) + 0x38;
+    return reinterpret_cast<char*>(g_unk_7101d47310->field_0x38);
 }
 
 void fn_7100a603e4(UnkTriggerComponent_la603e4* self, UnkTriggerArg_la603e4* arg) {

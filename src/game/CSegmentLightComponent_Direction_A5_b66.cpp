@@ -6,15 +6,18 @@
 
 #include "base/math/CVector.h"
 #include "base/reflection/ReflectedAttributes.h"
+#include "base/reflection/UnkReflTypedPtr.h"
 #include "base/reflection/UnkReflValue.h"
+#include "reflected/CSegmentLightComponent.h"
 #include "types.h"
 
 using base::math::CVector3D;
+using base::reflection::UnkReflTypedPtr;
 using base::reflection::UnkReflValue;
 
 UnkReflValue CSegmentLightComponent_InvokeGetter_vDir(void*, char* obj) {
-    char* target = *reinterpret_cast<char**>(obj + 8);
-    char* a = *reinterpret_cast<char**>(target + 0x58);
+    auto* target = static_cast<CSegmentLightComponent*>(reinterpret_cast<const UnkReflTypedPtr*>(obj)->ptr);
+    char* a = reinterpret_cast<char*>(target->light);
     char* b = *reinterpret_cast<char**>(a + 0x138);
     const f32* v = reinterpret_cast<const f32*>(*reinterpret_cast<char**>(b + 0x78) + 0x30);
     f32 inv = 1.0f / (sqrtf(v[0] * v[0] + v[1] * v[1] + v[2] * v[2]) + 0.0001f);

@@ -8,6 +8,7 @@
 // default one) and fn_71011a4050 (the scenario's start).
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkStrIdPathPair.h"
+#include "base/WideString.h"
 #include "base/file/CThreadSafeDevice.h"
 #include "base/global/CStrId.h"
 #include "base/global/timeline/CEvent.h"
@@ -175,7 +176,9 @@ struct UnkLanguage;
 // The text the label is given (game/UnkGuiLabel.h), with its destructor.
 struct UnkDialogText : UnkGuiText {
     ~UnkDialogText() { fn_7100066e44(this); }
-    const u32* Chars() const { return *reinterpret_cast<const u32* const*>(unk_0x0 + 8); }
+    const u32* Chars() const {
+        return reinterpret_cast<const u32*>(reinterpret_cast<const base::WideString*>(this)->characters);
+    }
 };
 static inline UnkLanguage* Language() {
     UnkLanguage* language = g_unk_7101d47358;

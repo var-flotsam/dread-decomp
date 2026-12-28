@@ -5,15 +5,18 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../game_s7/UnkPropS7.h"
 #include "base/reflection/ReflectedAttributes.h"
+#include "base/reflection/UnkReflTypedPtr.h"
 #include "base/reflection/UnkReflValue.h"
 #include "game/CUsableComponent.h"
+#include "reflected/CUsableComponent.h"
 #include "types.h"
 
+using base::reflection::UnkReflTypedPtr;
 using base::reflection::UnkReflValue;
 
 UnkReflValue fn_7100aa41d0(void*, char* obj, UnkReflValue* const* args) {
     UnkReflValue* arg = args[0];
-    char* target = *reinterpret_cast<char**>(obj + 8);
+    char* target = static_cast<char*>(reinterpret_cast<const UnkReflTypedPtr*>(obj)->ptr);
     void* stream;
     if (!arg->type)
         stream = nullptr;
@@ -24,7 +27,7 @@ UnkReflValue fn_7100aa41d0(void*, char* obj, UnkReflValue* const* args) {
     bool value = true;
     CRntFile_ReadFormat(stream, "b", &value);
     bool v = value;
-    bool* flag = reinterpret_cast<bool*>(target + 0xfa);
+    bool* flag = &reinterpret_cast<CUsableComponent*>(target)->activated;
     if (*flag != v) {
         *flag = v;
         fn_7100a9f7f0(target);

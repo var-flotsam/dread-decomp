@@ -3,10 +3,12 @@
 // ../CPickableItemComponent/CPickableItemComponent_ReflInvokers_A6_b63.cpp.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/reflection/ReflectedAttributes.h"
+#include "base/reflection/UnkReflTypedPtr.h"
 #include "base/reflection/UnkReflValue.h"
 #include "types.h"
 
 using base::reflection::CType;
+using base::reflection::UnkReflTypedPtr;
 using base::reflection::UnkReflValue;
 
 static inline void* ArgPtr_A6u_b63(UnkReflValue* arg, const CType* type) {
@@ -20,7 +22,7 @@ static inline void* ArgPtr_A6u_b63(UnkReflValue* arg, const CType* type) {
 template <u32 Slot>
 static inline UnkReflValue InvokeInt2_A6u_b63(char* obj, UnkReflValue* const* args) {
     typedef s32 (*Fn)(void*, void*, void*);
-    void* self = *reinterpret_cast<void**>(obj + 8);
+    void* self = reinterpret_cast<const UnkReflTypedPtr*>(obj)->ptr;
     void** vtable = *reinterpret_cast<void***>(self);
     asm("" ::: "memory");  // the object and its vtable are read before the arguments
     UnkReflValue* a = args[0];

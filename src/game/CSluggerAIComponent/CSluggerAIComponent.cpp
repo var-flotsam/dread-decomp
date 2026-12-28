@@ -6,6 +6,7 @@
 #include "base/UnkDestructors.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
+#include "game/UnkActor.h"
 #include "game/UnkTU2702.h"
 #include "types.h"
 
@@ -16,7 +17,7 @@ void fn_71006c7d1c(base::reflection::ReflectedObject* movement, UnkSluggerEvent*
 
 // The handle's target (base::RefCounted's layout); its owner is at +0x10.
 struct UnkSluggerTarget : base::RefCounted {
-    char* field_0x10;
+    UnkActor* field_0x10;
 };
 
 namespace {
@@ -43,9 +44,9 @@ u32 fn_71006c6a78(UnkSluggerAI* self, UnkSluggerEvent* event) {
     u32 handled = fn_7101105e44(self, event);
     UnkHeldRef ref(reinterpret_cast<UnkSluggerAI_71006c6a78*>(self)->field_0x147a8);
     if (ref.ptr) {
-        if (char* owner = static_cast<UnkSluggerTarget*>(ref.ptr)->field_0x10) {
+        if (UnkActor* owner = static_cast<UnkSluggerTarget*>(ref.ptr)->field_0x10) {
             if (base::reflection::ReflectedObject* movement =
-                    *reinterpret_cast<base::reflection::ReflectedObject**>(owner + 0x1f0)) {
+                    static_cast<base::reflection::ReflectedObject*>(owner->field_0x1f0)) {
                 if (fn_710009d50c(movement->refl_GetDynamicClass(), fn_71006c7734()))
                     fn_71006c7d1c(movement, event);
             }

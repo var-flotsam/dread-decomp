@@ -3,11 +3,13 @@
 // +0x228 sets one of two flags and clears the other (fn_7101172764, fn_7101172780), by whether the
 // value is non-zero; returns an empty value.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "base/reflection/UnkReflTypedPtr.h"
 #include "base/reflection/UnkReflValue.h"
 #include "game/CModelUpdaterComponent.h"
 #include "game/CShelmitAIComponent.h"
 #include "types.h"
 
+using base::reflection::UnkReflTypedPtr;
 using base::reflection::UnkReflValue;
 
 struct UnkShelmitOwner_b66a4 {
@@ -30,7 +32,7 @@ static inline void* ArgPtr_b66a4(UnkReflValue* arg) {
 
 UnkReflValue fn_71006bcbcc(void*, char* obj, UnkReflValue* const* args) {
     UnkReflValue* a = args[0];
-    UnkShelmitAI_b66a4* self = *reinterpret_cast<UnkShelmitAI_b66a4**>(obj + 8);
+    UnkShelmitAI_b66a4* self = static_cast<UnkShelmitAI_b66a4*>(reinterpret_cast<const UnkReflTypedPtr*>(obj)->ptr);
     u32 mode = *static_cast<const u32*>(ArgPtr_b66a4(a));
     self->mode = mode;
     if (self->owner && self->owner->flags) {
