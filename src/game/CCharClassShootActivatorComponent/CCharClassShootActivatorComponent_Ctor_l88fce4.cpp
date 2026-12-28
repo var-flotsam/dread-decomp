@@ -79,7 +79,6 @@ static_assert(__builtin_offsetof(UnkShootActivator, field_0x450) == 0x450, "layo
 static_assert(__builtin_offsetof(UnkShootActivator, field_0x4bc) == 0x4bc, "layout");
 static_assert(__builtin_offsetof(UnkShootActivator, field_0x574) == 0x574, "layout");
 
-// CLEANUP(steering): fixed-store: one memset clears the words from 0x4bc with the original's wide stores
 void fn_710088fce4(UnkShootActivator* self) {
     fn_71008e04e8(reinterpret_cast<UnkLifeComponent_A5_b71*>(self));
     self->vtable = reinterpret_cast<char*>(g_unk_7101a7c540) + 0x10;
@@ -100,7 +99,11 @@ void fn_710088fce4(UnkShootActivator* self) {
     fn_7100893a1c(self->list);
     self->field_0x4b0 = 2.0f;
     self->field_0x4b4 = 0.3f;
-    __builtin_memset(self->field_0x4bc, 0, sizeof(self->field_0x4bc));
+    self->field_0x4bc[0] = 0;
+    self->field_0x4bc[1] = 0;
+    self->field_0x4bc[2] = 0;
+    self->field_0x4bc[3] = 0;
+    self->field_0x4bc[4] = 0;
     new (&self->field_0x4d0) CStrId();
     new (&self->field_0x4d8) CStrId();
     new (&self->field_0x4e0) CRntVector<void*>(0xf);

@@ -1,31 +1,38 @@
 // Copy assignment of a record: copies its plain fields from `other`, then (unless it is assigned to
 // itself) makes the weak reference at +0x60 refer to what the other one refers to.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "base/math/Vector3.h"
 #include "game_s2/WeakHandle.h"
+#include "reflected/CAttack.h"
 
-struct UnkRecord_4963fc {
-    u8 pad_0x0[0x8];
-    u8 field_0x8[32];
-    u64 field_0x28;
-    u32 field_0x30;
-    u32 field_0x34;
-    u32 field_0x38;
-    u8 pad_0x3c[0x4];
-    u64 field_0x40;
-    u8 pad_0x48[0x8];
-    u8 field_0x50[16];
-    WeakHandle* field_0x60;
+struct UnkWeakRef_4963fc {
+    WeakHandle* handle;
+
+    inline UnkWeakRef_4963fc& operator=(const UnkWeakRef_4963fc& other) {
+        if (this != &other)
+            CopyWeakRef(&handle, other.handle);
+        return *this;
+    }
 };
 
-UnkRecord_4963fc* fn_71004963fc(UnkRecord_4963fc* self, const UnkRecord_4963fc* other) {
-    __builtin_memcpy(self->field_0x8, other->field_0x8, 32);
-    self->field_0x28 = other->field_0x28;
-    self->field_0x30 = other->field_0x30;
-    self->field_0x34 = other->field_0x34;
-    self->field_0x38 = other->field_0x38;
-    self->field_0x40 = other->field_0x40;
-    __builtin_memcpy(self->field_0x50, other->field_0x50, 16);
-    if (self != other)
-        CopyWeakRef(&self->field_0x60, other->field_0x60);
-    return self;
-}
+struct UnkListener_4963fc {
+    virtual ~UnkListener_4963fc();
+    u64 field_0x8;
+    u64 field_0x10;
+    UnkWeakRef_4963fc field_0x18;
+};
+
+struct UnkAttack_4963fc : CAttack {
+    ~UnkAttack_4963fc() override;
+    u64 field_0x28;
+    base::math::Vector3 field_0x30;
+};
+
+struct UnkRecord_4963fc : UnkAttack_4963fc {
+    ~UnkRecord_4963fc() override;
+    UnkRecord_4963fc& operator=(const UnkRecord_4963fc& other) asm("_Z13fn_71004963fcP16UnkRecord_4963fcPKS_");
+    u64 field_0x40;
+    UnkListener_4963fc field_0x48;
+};
+
+UnkRecord_4963fc& UnkRecord_4963fc::operator=(const UnkRecord_4963fc& other) = default;

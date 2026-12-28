@@ -231,7 +231,6 @@ struct UnkBurstAimPoint_ovb0135 {
 // Places the beam effect (fn_7101152b90, switched on when off) at the point's x and y and the beam node's
 // depth, turned a quarter turn past the node's x axis (its transform from fn_71011735e8 with the id
 // table's id at +0xd58).
-// CLEANUP(steering): fixed-store: the node's depth is copied through an integer, twice
 void fn_710042995c(UnkBurstAim_ovb0135* self, const UnkBurstAimPoint_ovb0135* point) {
     UnkObject* model = self->owner->model;
     UnkEntity* entity = self->owner->entity;
@@ -250,8 +249,7 @@ void fn_710042995c(UnkBurstAim_ovb0135* self, const UnkBurstAimPoint_ovb0135* po
     }
     f32 ax = m.m[0], ay = m.m[4];
     f32 len2 = ax * ax + ay * ay + 0.0f;
-    u32 z;
-    __builtin_memcpy(&z, &m.m[11], 4);
+    f32 z = m.m[11];
     f32 len = __builtin_sqrtf(len2);
     auto* fx = reinterpret_cast<UnkBurstBeamFx_ovb0135*>(fn_7101152b90(reinterpret_cast<UnkWorld*>(model),
                                                                        0x28d8e7efe4423be0ull));
@@ -263,7 +261,7 @@ void fn_710042995c(UnkBurstAim_ovb0135* self, const UnkBurstAimPoint_ovb0135* po
     if (!fx->active)
         fn_7101152c0c(model, fx, 1, 1);
     base::math::Vector3 pos = point->pos;
-    __builtin_memcpy(&pos.z, &z, 4);
+    pos.z = z;
     fn_7100146d84(reinterpret_cast<UnkFxObject_ovb0041*>(fx), &pos);
     base::math::Vector3 angle(0.0f, 0.0f, atan2f(ny, nx) + 1.5707964f);
     fn_7100146d98(reinterpret_cast<UnkFxObject_ovb0041*>(fx), &angle);

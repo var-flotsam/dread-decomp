@@ -1,60 +1,52 @@
 // Copy assignment of a record: copies its plain fields from `other`, then (unless it is assigned to
 // itself) makes the weak reference at +0xc0 refer to what the other one refers to.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "base/math/Vector3.h"
+#include "base/snd/SoundHandle.h"
 #include "game_s2/WeakHandle.h"
+#include "reflected/CAttack.h"
 
-struct UnkRecord_48572c {
-    u8 pad_0x0[0x8];
-    u8 field_0x8[32];
-    u64 field_0x28;
-    u32 field_0x30;
-    u32 field_0x34;
-    u32 field_0x38;
-    u8 pad_0x3c[0x4];
-    u64 field_0x40;
-    u8 field_0x48[32];
-    u32 field_0x68;
-    u32 field_0x6c;
-    u32 field_0x70;
-    u32 field_0x74;
-    u32 field_0x78;
-    u32 field_0x7c;
-    u32 field_0x80;
-    u32 field_0x84;
-    u32 field_0x88;
-    u32 field_0x8c;
-    u32 field_0x90;
-    u32 field_0x94;
-    u8 field_0x98[16];
-    u8 pad_0xa8[0x8];
-    u8 field_0xb0[16];
-    WeakHandle* field_0xc0;
+struct UnkWeakRef_48572c {
+    WeakHandle* handle;
+
+    inline UnkWeakRef_48572c& operator=(const UnkWeakRef_48572c& other) {
+        if (this != &other)
+            CopyWeakRef(&handle, other.handle);
+        return *this;
+    }
 };
 
-UnkRecord_48572c* fn_710048572c(UnkRecord_48572c* self, const UnkRecord_48572c* other) {
-    __builtin_memcpy(self->field_0x8, other->field_0x8, 32);
-    self->field_0x28 = other->field_0x28;
-    self->field_0x30 = other->field_0x30;
-    self->field_0x34 = other->field_0x34;
-    self->field_0x38 = other->field_0x38;
-    self->field_0x40 = other->field_0x40;
-    __builtin_memcpy(self->field_0x48, other->field_0x48, 32);
-    self->field_0x68 = other->field_0x68;
-    self->field_0x6c = other->field_0x6c;
-    self->field_0x70 = other->field_0x70;
-    self->field_0x74 = other->field_0x74;
-    self->field_0x78 = other->field_0x78;
-    self->field_0x7c = other->field_0x7c;
-    self->field_0x80 = other->field_0x80;
-    self->field_0x84 = other->field_0x84;
-    self->field_0x88 = other->field_0x88;
-    self->field_0x8c = other->field_0x8c;
-    self->field_0x90 = other->field_0x90;
-    self->field_0x94 = other->field_0x94;
-    __builtin_memcpy(self->field_0x98, other->field_0x98, 16);
-    __builtin_memcpy(self->field_0xb0, other->field_0xb0, 16);
-    if (self != other)
-        CopyWeakRef(&self->field_0xc0, other->field_0xc0);
+struct UnkListener_48572c {
+    virtual ~UnkListener_48572c();
+    u64 field_0x8;
+    u64 field_0x10;
+    UnkWeakRef_48572c field_0x18;
+};
 
-    return self;
-}
+struct UnkAttack_48572c : CAttack {
+    ~UnkAttack_48572c() override;
+    u64 field_0x28;
+    base::math::Vector3 field_0x30;
+};
+
+struct UnkRecord_48572c : UnkAttack_48572c {
+    ~UnkRecord_48572c() override;
+    UnkRecord_48572c& operator=(const UnkRecord_48572c& other) asm("_Z13fn_710048572cP16UnkRecord_48572cPKS_");
+    u64 field_0x40;
+    bool field_0x48;
+    f32 field_0x4c;
+    f32 field_0x50;
+    s32 field_0x54;
+    f32 field_0x58;
+    f32 field_0x5c;
+    f32 field_0x60;
+    f32 field_0x64;
+    base::math::Vector3 field_0x68;
+    base::math::Vector3 field_0x74;
+    base::math::Vector3 field_0x80;
+    base::math::Vector3 field_0x8c;
+    base::snd::SoundHandle field_0x98;
+    UnkListener_48572c field_0xa8;
+};
+
+UnkRecord_48572c& UnkRecord_48572c::operator=(const UnkRecord_48572c& other) = default;
