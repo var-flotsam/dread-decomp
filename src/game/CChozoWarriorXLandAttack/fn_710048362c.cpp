@@ -1,38 +1,31 @@
 // Copy assignment of a record: copies its plain fields from `other`, then (unless it is assigned to
 // itself) makes the weak reference at +0x60 refer to what the other one refers to.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
-#include "base/math/Vector3.h"
 #include "game_s2/WeakHandle.h"
-#include "reflected/CAttack.h"
 
-struct UnkWeakRef_48362c {
-    WeakHandle* handle;
-
-    inline UnkWeakRef_48362c& operator=(const UnkWeakRef_48362c& other) {
-        if (this != &other)
-            CopyWeakRef(&handle, other.handle);
-        return *this;
-    }
-};
-
-struct UnkListener_48362c {
-    virtual ~UnkListener_48362c();
-    u64 field_0x8;
-    u64 field_0x10;
-    UnkWeakRef_48362c field_0x18;
-};
-
-struct UnkAttack_48362c : CAttack {
-    ~UnkAttack_48362c() override;
+struct UnkRecord_48362c {
+    u8 pad_0x0[0x8];
+    u8 field_0x8[32];
     u64 field_0x28;
-    base::math::Vector3 field_0x30;
-};
-
-struct UnkRecord_48362c : UnkAttack_48362c {
-    ~UnkRecord_48362c() override;
-    UnkRecord_48362c& operator=(const UnkRecord_48362c& other) asm("_Z13fn_710048362cP16UnkRecord_48362cPKS_");
+    u32 field_0x30;
+    u32 field_0x34;
+    u32 field_0x38;
+    u8 pad_0x3c[0x4];
     u64 field_0x40;
-    UnkListener_48362c field_0x48;
+    u8 pad_0x48[0x8];
+    u8 field_0x50[16];
+    WeakHandle* field_0x60;
 };
 
-UnkRecord_48362c& UnkRecord_48362c::operator=(const UnkRecord_48362c& other) = default;
+UnkRecord_48362c* fn_710048362c(UnkRecord_48362c* self, const UnkRecord_48362c* other) {
+    __builtin_memcpy(self->field_0x8, other->field_0x8, 32);
+    self->field_0x28 = other->field_0x28;
+    self->field_0x30 = other->field_0x30;
+    self->field_0x34 = other->field_0x34;
+    self->field_0x38 = other->field_0x38;
+    self->field_0x40 = other->field_0x40;
+    __builtin_memcpy(self->field_0x50, other->field_0x50, 16);
+    if (self != other)
+        CopyWeakRef(&self->field_0x60, other->field_0x60);
+    return self;
+}

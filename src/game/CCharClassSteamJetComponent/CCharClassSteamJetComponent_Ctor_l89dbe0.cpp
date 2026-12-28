@@ -13,22 +13,10 @@ using base::global::CFilePathStrId;
 
 extern void* g_unk_7101a7cc60[];
 
-struct UnkComponentDef_l89dbe0 {
+struct UnkSteamJetDef_l89dbe0 {
     void** vtable;
     u8 pad_0x8[0x50];
-
-    UnkComponentDef_l89dbe0() { fn_71011acd10(reinterpret_cast<UnkStruct_71008bca30*>(this)); }
-};
-
-struct UnkTriggerDef_l89dbe0 : UnkComponentDef_l89dbe0 {
-    bool field_0x58 = true;
-};
-
-struct UnkDamageTriggerDef_l89dbe0 : UnkTriggerDef_l89dbe0 {
-    UnkDamageTriggerDef_l89dbe0() : UnkTriggerDef_l89dbe0() {}
-};
-
-struct UnkSteamJetDef_l89dbe0 : UnkDamageTriggerDef_l89dbe0 {
+    bool field_0x58;
     CFilePathStrId path_a;  // 0x60
     CFilePathStrId path_b;
     CFilePathStrId path_c;
@@ -40,7 +28,9 @@ struct UnkSteamJetDef_l89dbe0 : UnkDamageTriggerDef_l89dbe0 {
 static_assert(__builtin_offsetof(UnkSteamJetDef_l89dbe0, path_a) == 0x60, "layout");
 
 void fn_710089dbe0(UnkSteamJetDef_l89dbe0* self) {
-    new (static_cast<UnkDamageTriggerDef_l89dbe0*>(self)) UnkDamageTriggerDef_l89dbe0();
+    __builtin_memset(self, 0, 0x59);
+    fn_71011acd10(reinterpret_cast<UnkStruct_71008bca30*>(self));
+    self->field_0x58 = true;
     self->vtable = g_unk_7101a7cc60 + 2;
     new (&self->path_a) CFilePathStrId();
     new (&self->path_b) CFilePathStrId();

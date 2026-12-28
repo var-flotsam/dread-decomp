@@ -6,36 +6,18 @@
 
 using base::global::CStrId;
 
-struct UnkMovedStrId_2e1dc0 : CStrId {
-    UnkMovedStrId_2e1dc0& operator=(UnkMovedStrId_2e1dc0&& other) {
-        ReleaseAndTake(other);
-        return *this;
-    }
-};
-
-struct UnkRecordBase_2e1dc0 {
+struct UnkRecord_2e1dc0 {
     u64 field_0x0;
     CStrId sName;
-
-    UnkRecordBase_2e1dc0& operator=(const UnkRecordBase_2e1dc0& other) {
-        sName = other.sName;
-        return *this;
-    }
-};
-
-struct UnkRecord_2e1dc0 : UnkRecordBase_2e1dc0 {
-    UnkMovedStrId_2e1dc0 sBone;
-    s32 eSpace;
-    bool bAdditive;
-    bool bApplyTranslation;
-    f32 fBlendInTime;
-    f32 fBlendOutTime;
-
-    inline UnkRecord_2e1dc0& operator=(UnkRecord_2e1dc0&& other) = default;
+    CStrId sBone;
+    u8 field_0x18[16];
 };
 
 UnkRecord_2e1dc0* fn_71002e1dc0(UnkRecord_2e1dc0* self, UnkRecord_2e1dc0* other) {
-    if (self != other)
-        *self = static_cast<UnkRecord_2e1dc0&&>(*other);
+    if (self != other) {
+        self->sName = other->sName;
+        self->sBone.ReleaseAndTake(other->sBone);
+        __builtin_memcpy(self->field_0x18, other->field_0x18, sizeof(self->field_0x18));
+    }
     return self;
 }

@@ -2,36 +2,24 @@
 // and makes the weak reference at +0x50 refer to what the other one refers to.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game_s2/WeakHandle.h"
-#include "reflected/CAttack.h"
 
-struct UnkWeakRef_49f0c8 {
-    WeakHandle* handle;
-
-    inline UnkWeakRef_49f0c8& operator=(const UnkWeakRef_49f0c8& other) {
-        if (this != &other)
-            CopyWeakRef(&handle, other.handle);
-        return *this;
-    }
-};
-
-struct UnkListener_49f0c8 {
-    virtual ~UnkListener_49f0c8();
-    u64 field_0x8;
-    u64 field_0x10;
-    UnkWeakRef_49f0c8 field_0x18;
-};
-
-struct UnkRecord_49f0c8 : CAttack {
-    ~UnkRecord_49f0c8() override;
-    u64 field_0x28;
-    u32 field_0x30;
-    UnkListener_49f0c8 field_0x38;
-    UnkWeakTarget* field_0x58;
-    f32 field_0x60;
+struct UnkRecord_49f0c8 {
+    u8 pad_0x0[0x8];
+    u8 field_0x8[32];
+    u8 field_0x28[12];
+    u8 pad_0x34[0xc];
+    u8 field_0x40[16];
+    WeakHandle* field_0x50;
+    u8 field_0x58[12];
 };
 
 UnkRecord_49f0c8* fn_710049f0c8(UnkRecord_49f0c8* self, const UnkRecord_49f0c8* other) {
-    if (self != other)
-        *self = *other;
+    if (self != other) {
+        __builtin_memcpy(self->field_0x8, other->field_0x8, 32);
+        __builtin_memcpy(self->field_0x28, other->field_0x28, 12);
+        __builtin_memcpy(self->field_0x40, other->field_0x40, 16);
+        CopyWeakRef(&self->field_0x50, other->field_0x50);
+        __builtin_memcpy(self->field_0x58, other->field_0x58, 12);
+    }
     return self;
 }
