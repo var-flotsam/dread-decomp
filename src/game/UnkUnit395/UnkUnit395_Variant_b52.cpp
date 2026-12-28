@@ -4,23 +4,19 @@
 // 4-byte value and 16 bytes, kind 2 holds pointers to them; the copy always holds kind 1, and any
 // other kind gives kind 0.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "game/SLaunchConfig.h"
 #include "types.h"
 
 namespace {
 
-struct UnkVariantBlock_b52 {
-    u64 lo;
-    u64 hi;
-};
-
 struct UnkVariantValue_b52 {
     u32 head;
-    u32 body[4];
+    SLaunchPatternStep body;
 };
 
 struct UnkVariantRef_b52 {
     const u32* head;
-    const UnkVariantBlock_b52* body;
+    const SLaunchPatternStep* body;
 };
 
 struct UnkVariant_b52 {
@@ -46,7 +42,7 @@ static inline void UnkVariant_b52_Copy(void* dst, const void* src) {
         self->kind = 1;
         UnkVariantRef_b52 ref = other->ref;
         self->value.head = *ref.head;
-        __builtin_memcpy(self->value.body, ref.body, sizeof(UnkVariantBlock_b52));
+        self->value.body = *ref.body;
         break;
     }
     }

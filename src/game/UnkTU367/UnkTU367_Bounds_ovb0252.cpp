@@ -45,10 +45,10 @@ UnkNavMeshBounds_b0252 fn_71002aff5c(UnkNavMeshCellBounds_b0252* self) {
             b.max_y = b.max_y > v->y ? b.max_y : v->y;
         }
     } else {
-        const u64 lo = 0x7f7fffff7f7fffffull;
-        const u64 hi = 0xff7fffffff7fffffull;
-        __builtin_memcpy(&b.min_x, &lo, 8);
-        __builtin_memcpy(&b.max_x, &hi, 8);
+        b.min_x = 3.4028235e38f;
+        b.min_y = 3.4028235e38f;
+        b.max_x = -3.4028235e38f;
+        b.max_y = -3.4028235e38f;
     }
     return b;
 }

@@ -21,7 +21,7 @@ struct UnkUnit2640Record {
     bool field_0x4c;
 };
 void fn_7100ffc49c(UnkUnit2640Record* self) {
-    __builtin_memset(self, 0, 0x50);
+    *self = UnkUnit2640Record{};
     self->step = 10;
     self->field_0x1c = true;
     self->flags = 0xf;

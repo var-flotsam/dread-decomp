@@ -41,7 +41,10 @@ extern UnkTU8Pair g_unk_7101d47630;
 void fn_7100001ee0() {
     fn_7100001be8(&g_unk_7101d47560);
     g_unk_7101d476c0.tail = UnkTU8Tail{};
-    __builtin_memset(&g_unk_7101d476c0, 0, 0x31);
+    g_unk_7101d476c0.field_0x0 = UnkTU8Pair{};
+    g_unk_7101d476c0.field_0x10 = UnkTU8Pair{};
+    g_unk_7101d476c0.field_0x20 = UnkTU8Pair{};
+    g_unk_7101d476c0.field_0x30 = 0;
     g_unk_7101d475f0 = UnkTU8Pair{};
     fn_7100000250(fn_7100001ec0, &g_unk_7101d475f0, &g_unk_7101a19000);
     g_unk_7101d47600 = UnkTU8Pair{};

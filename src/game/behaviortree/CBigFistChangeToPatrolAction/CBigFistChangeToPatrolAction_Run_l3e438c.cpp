@@ -38,12 +38,15 @@ struct UnkFacing_l3e438c {
 extern const UnkFacing_l3e438c g_unk_7101649320 __attribute__((visibility("hidden")));
 extern const UnkFacing_l3e438c g_unk_710164932c __attribute__((visibility("hidden")));
 
-// A direction that may be unset: three floats and a flag, cleared as 13 bytes.
+// A direction that may be unset: three floats and a flag.
 struct UnkOptDir_l3e438c {
     UnkFacing_l3e438c value;
     bool set;
 
-    void Clear() { __builtin_memset(this, 0, 13); }
+    void Clear() {
+        value = {};
+        set = false;
+    }
 };
 
 // The kind-5 block with its direction at +0x8.
@@ -53,7 +56,8 @@ struct UnkDirParams_l3e438c {
     u32 field_0x18;
     u8 field_0x1c;
     u8 pad_0x1d[3];
-    u8 field_0x20[16];
+    void* field_0x20;
+    void* field_0x28;
     u8 field_0x30;
     u8 pad_0x31[3];
     u32 field_0x34;
@@ -116,7 +120,6 @@ static inline UnkFacing_l3e438c Side_l3e438c(f32 z) {
     return z > 0.0f ? g_unk_7101649320 : g_unk_710164932c;
 }
 
-// CLEANUP(steering): fixed-store: the 13-byte clear of the unset direction (three floats and the flag)
 u32 fn_71003e438c(UnkBigFistChangeToPatrol_l3e438c* self) {
     if (self->done)
         return 5;
@@ -148,7 +151,8 @@ u32 fn_71003e438c(UnkBigFistChangeToPatrol_l3e438c* self) {
         UnkDirParams_l3e438c params;
         params.dir.Clear();
         params.field_0x30 = 0;
-        __builtin_memset(params.field_0x20, 0, 16);
+        params.field_0x20 = nullptr;
+        params.field_0x28 = nullptr;
         params.vtable = g_unk_7101a25b10 + 2;
         params.field_0x39 = 0;
         params.field_0x3b = 0;

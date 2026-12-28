@@ -88,7 +88,9 @@ struct UnkChaseAction_ovb0132 {
     u8 pad_0x0[0x18];
     UnkActor* actor;  // +0x18
     u8 pad_0x20[0xc];
-    u8 field_0x2c[0x1c];
+    f32 field_0x2c;
+    CVector3D field_0x30;
+    CVector3D field_0x3c;
     u8 pad_0x48[0x11];
     bool bFaceObstacleFreeTargetSide;
     bool bUseRandomCenter;
@@ -190,7 +192,9 @@ void fn_710037a4bc(UnkChaseAction_ovb0132* self) {
     self->field_0xd0.x = 0.0f;
     self->field_0xd0.y = 0.0f;
     self->field_0xd0.z = 0.0f;
-    __builtin_memset(self->field_0x2c, 0, 0x1c);
+    self->field_0x2c = 0.0f;
+    self->field_0x30 = {};
+    self->field_0x3c = {};
     if (UnkActor* actor = self->actor) {
         if (UnkChaseMover_ovb0132* mover = static_cast<UnkChaseMover_ovb0132*>(actor->field_0x240)) {
             fn_710037b5c4(self, self->field_0x70);

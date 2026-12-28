@@ -20,7 +20,8 @@ struct UnkUnit2573_b51 {
 void fn_7100ecf450(UnkUnit2573_b51* self, void* source) {
     if (!self->flags[0])
         return;
-    __builtin_memset(self->flags, 0, sizeof(self->flags));
+    for (bool& flag : self->flags)
+        flag = false;
     f32 v = self->value;
     if (!(v + 0.1f >= 0.0f) || !(v - 0.1f <= 0.0f))
         fn_7101024b28(g_unk_7101d47318, self->record, source ? source : self->source, nullptr, 0);

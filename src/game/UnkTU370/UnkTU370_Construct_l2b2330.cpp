@@ -44,7 +44,7 @@ struct UnkPrimeTable_2b2330 {
                 if (UnkPrimeBucket_2b2330** old = data) {
                     UnkPrimeBucket_2b2330** dst = p;
                     for (u32 i = 0; i < count; ++i, ++dst, ++old)
-                        __builtin_memcpy(dst, old, sizeof(*dst));
+                        *dst = *old;
                     allocator->Free(data);
                 }
                 c = count;

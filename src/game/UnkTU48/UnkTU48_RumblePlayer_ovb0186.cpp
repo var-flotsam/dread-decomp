@@ -40,10 +40,18 @@ struct UnkVibrationPlayer_ovb0186 : UnkVibrationPlayerBase_ovb0186 {
     f32 current;  // 0x188
     f32 frequency;
     f32 field_0x190;
-    u8 field_0x194[0xf];
+    u32 field_0x194;
+    u32 field_0x198;
+    s32 field_0x19c;
+    bool field_0x1a0;
+    bool field_0x1a1;
+    bool field_0x1a2;
     bool dirty;  // 0x1a3
     bool field_0x1a4;
-    u8 field_0x1a5[4];
+    u8 field_0x1a5;
+    bool field_0x1a6;
+    bool field_0x1a7;
+    bool field_0x1a8;
     u8 pad_0x1a9[3];
     u32 field_0x1ac;
     UnkOwnedMutex_ovb0186 mutex;  // 0x1b0
@@ -64,11 +72,19 @@ struct UnkVibrationPlayer_ovb0186 : UnkVibrationPlayerBase_ovb0186 {
         current = 1.0f;
         frequency = 1.0f;
         field_0x190 = 1.0f;
-        __builtin_memset(field_0x194, 0, sizeof(field_0x194));
+        field_0x194 = 0;
+        field_0x198 = 0;
+        field_0x19c = 0;
+        field_0x1a0 = false;
+        field_0x1a1 = false;
+        field_0x1a2 = false;
         dirty = true;
         field_0x1a4 = true;
         field_0x1ac = 0;
-        __builtin_memset(field_0x1a5, 0, sizeof(field_0x1a5));
+        field_0x1a5 = 0;
+        field_0x1a6 = false;
+        field_0x1a7 = false;
+        field_0x1a8 = false;
         fn_71000668f8(&mutex.mutex);
     }
 };

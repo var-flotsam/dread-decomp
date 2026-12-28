@@ -68,7 +68,9 @@ static inline void GetTargetPosition(UnkActor* owner, base::math::CVector3D* out
     *out = Position(target);
     if (target->field_0x1f8) {
         UnkVec3Bits place = fn_7100979a60(static_cast<UnkPlace*>(target->field_0x1f8));
-        __builtin_memcpy(out, &place, sizeof(*out));
+        out->x = place.x;
+        out->y = place.y;
+        out->z = place.z;
     }
 }
 

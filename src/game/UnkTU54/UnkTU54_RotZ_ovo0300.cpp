@@ -7,7 +7,7 @@
 void MakeZRotationMatrix(f32 angle, base::math::Matrix44* out) {
     f32 s = sinf(angle);
     f32 c = cosf(angle);
-    __builtin_memset(out, 0, sizeof(*out));
+    *out = base::math::Matrix44{};
     out->m[0] = c;
     out->m[1] = -s;
     out->m[4] = s;
