@@ -110,7 +110,8 @@ static inline void ShowButtons(UnkMissionLog_lb58054* self, bool show) {
 void fn_7100b58054(UnkMissionLog_lb58054* self, UnkMissionLogEvent_lb58054* event) {
     if (event->kind == 2) {
         if (!self->dialog) {
-            UnkGuiDisplayObject* found = fn_71011d94d4(static_cast<UnkGuiDisplayObjectContainer*>(g_unk_717271e8f8->menu), g_unk_7172765050);
+            UnkGuiDisplayObject* found = fn_71011d94d4(
+                static_cast<UnkGuiDisplayObjectContainer*>(g_unk_717271e8f8->root_object), g_unk_7172765050);
             if (AsDialog(found)) {
                 self->dialog = found;
             } else {
@@ -122,7 +123,7 @@ void fn_7100b58054(UnkMissionLog_lb58054* self, UnkMissionLogEvent_lb58054* even
                     fn_71011cf364(dialog, -1);
                     CallVf78(dialog, -2000, true);
                     fn_71011cde44(dialog, 2);
-                    fn_71011d968c(g_unk_717271e8f8->menu, dialog);
+                    fn_71011d968c(g_unk_717271e8f8->root_object, dialog);
                     fn_7100e02e98(g_unk_7101d47310, dialog);
                     fn_7100b017fc(dialog);
                 }

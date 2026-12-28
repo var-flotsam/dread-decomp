@@ -1,5 +1,5 @@
-// CAbilityEnergyWave's unit (tools/tu_map.py unit 429): through the life component's handle at +0xe8, hands its
-// +0x10 object the amount clamped to that object's +0x44 value, when the result is above
+// CAbilityEnergyWave's unit (tools/tu_map.py unit 429): takes the amount, or what is left if that is
+// less (+0x44), from the special energy component the handle at +0xe8 points to, when the result is above
 // FLT_EPSILON (fn_7100a1feac).
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CAbilityLayout.h"
@@ -12,11 +12,11 @@ struct UnkTarget429 {
 };
 
 void fn_710030171c(CAbilityComponent* self, f32 amount) {
-    WeakHandle* life = self->life;
-    if (life == nullptr) {
+    WeakHandle* handle = self->special_energy;
+    if (handle == nullptr) {
         return;
     }
-    UnkTarget429* target = reinterpret_cast<UnkTarget429*>(life->target);
+    UnkTarget429* target = reinterpret_cast<UnkTarget429*>(handle->target);
     if (target == nullptr) {
         return;
     }

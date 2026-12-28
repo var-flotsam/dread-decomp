@@ -127,17 +127,17 @@ static inline ReflectedObject* AsBossAI(ReflectedObject* object) {
 }
 
 // The entity registered under `name`.
-static inline UnkWeakTarget* FindEntity(UnkGameManager* manager, const CStrId& name, u32 kind) {
+static inline UnkWeakTarget* FindEntity(UnkGameManager* manager, const CStrId& name, u32 flags) {
     u64 key = name.data->Key();
-    alignas(8) u32 wanted = kind;
-    return fn_7100debbc8(manager, &key, &wanted);
+    alignas(8) u32 flags_copy = flags;
+    return fn_7100debbc8(manager, &key, &flags_copy);
 }
 
 // The object registered under `name`.
-static inline void* FindObject(UnkGameManager* manager, const CStrId& name, u32 kind) {
+static inline void* FindObject(UnkGameManager* manager, const CStrId& name, u32 flags) {
     u64 key = name.data->Key();
-    alignas(8) u32 wanted = kind;
-    return fn_7100deba8c(manager, &key, &wanted);
+    alignas(8) u32 flags_copy = flags;
+    return fn_7100deba8c(manager, &key, &flags_copy);
 }
 
 void fn_7100dcd78c(UnkModeFlags* flags) {

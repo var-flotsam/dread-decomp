@@ -225,7 +225,7 @@ bool fn_71009ad794(UnkMagnetState_l9ad794* self, bool down, bool up, const UnkSe
         bool morphed = false;
         if (!*turned && FindHang(self, body->xform, &hang, &hang_request, &morphed)) {
             self->movement->SetDirection(-self->direction);
-            body->xform.SetAngle(reinterpret_cast<Vector3 (*)(const Vector3&)>(fn_710007a7f0)(-self->direction));
+            body->xform.SetAngle(fn_710007a7f0(-self->direction));
             fn_710098ae04(self->target, reinterpret_cast<UnkAirRequest_B71a6*>(&hang));
             if (morphed)
                 fn_71009e8218(reinterpret_cast<UnkMove_b152*>(self->movement),

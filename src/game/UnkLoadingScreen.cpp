@@ -34,19 +34,18 @@ struct UnkLoadingScreen {
     u8 unk_0x4[0x14];
     void* field_0x18;  // a render object handed back to the render manager (pool 3)
     UnkLoadingFade* field_0x20;
-    s32 field_0x28;  // the scene state; 0x50 once restored
+    s32 field_0x28;  // the loading video's id; 0x50 once it is stopped
     u8 unk_0x2c[0x1bc];
     bool field_0x1e8;
 };
 static_assert(__builtin_offsetof(UnkLoadingScreen, field_0x1e8) == 0x1e8, "UnkLoadingScreen placeholder layout");
 
-// The scene-state singleton (0x150 bytes, created on first use; the type is src/game_hi's
-// UnkStruct_0x128).
-struct UnkStruct_0x128;
-static inline UnkStruct_0x128* SceneState() {
-    UnkStruct_0x128* s = g_unk_7101d47320;
+// The video manager (0x150 bytes, created on first use; game/UnkTU2578.h).
+struct UnkVideoManager;
+static inline UnkVideoManager* VideoManager() {
+    UnkVideoManager* s = g_unk_7101d47320;
     if (!s) {
-        s = static_cast<UnkStruct_0x128*>(AllocateObject(0x150, 0x3f));
+        s = static_cast<UnkVideoManager*>(AllocateObject(0x150, 0x3f));
         fn_7100ef3494(s);
         g_unk_7101d47320 = s;
     }
@@ -71,7 +70,7 @@ void fn_71002199b4(UnkRenderManager* self);
 void fn_7100e13238(UnkLoadingScreen* self);
 
 // Closes the loading screen: the fade node goes from black to clear over 0.3, then is hidden; the
-// render objects go back to the render manager, the scene state is restored once (state 0x50) with
+// render objects go back to the render manager, the loading video is stopped once (id 0x50 then) with
 // the music brought back on all channels, and the music and the GUI root are reset.
 // NON_MATCHING(minor): scheduling only: the fade's 0.3 duration is materialised after the second
 // colour's constant and store instead of before them (its constant then lands in x8, not x9).
@@ -92,8 +91,8 @@ void fn_7100e10aac(UnkLoadingScreen* self) {
         g_unk_71727c0708 = nullptr;
     }
     if (self->field_0x28 != 0x50) {
-        fn_7100f011c4(SceneState(), self->field_0x28);
-        fn_7100f00714(SceneState());
+        fn_7100f011c4(VideoManager(), self->field_0x28);
+        fn_7100f00714(VideoManager());
         self->field_0x28 = 0x50;
         fn_7100fd7b44(static_cast<UnkMusicMgr_b0019*>(MusicManager()), UnkMask(4),
                       UnkMaskOf<UnkMusicMaskTag>::All(), 0.2f);

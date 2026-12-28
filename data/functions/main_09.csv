@@ -1557,7 +1557,7 @@ address,size,name,name_source,subsystem,status
 0x71009433ac,608,fn_71009433ac,unknown,game?,M
 0x710094360c,732,fn_710094360c,unknown,game?,O
 0x71009438e8,244,fn_71009438e8,unknown,game?,O
-0x71009439dc,1376,fn_71009439dc,unknown,game?,U
+0x71009439dc,1376,fn_71009439dc,unknown,game?,O
 0x7100943f3c,3428,fn_7100943f3c,unknown,game?,U
 0x7100944ca0,872,fn_7100944ca0,unknown,game?,m
 0x7100945008,560,fn_7100945008,unknown,game?,m
@@ -3900,7 +3900,7 @@ address,size,name,name_source,subsystem,status
 0x71009cb530,468,fn_71009cb530,unknown,game?,O
 0x71009cb704,52,fn_71009cb704,unknown,game?,O
 0x71009cb738,8,fn_71009cb738,unknown,game?,O
-0x71009cb740,1668,fn_71009cb740,unknown,game?,U
+0x71009cb740,1668,fn_71009cb740,unknown,game?,O
 0x71009cbdc4,28,CPhotoModeCameraCtrl::refl_GetDynamicClass,reflection,game,O
 0x71009cbde0,8,fn_71009cbde0,unknown,game?,O
 0x71009cbde8,8,fn_71009cbde8,unknown,game?,O

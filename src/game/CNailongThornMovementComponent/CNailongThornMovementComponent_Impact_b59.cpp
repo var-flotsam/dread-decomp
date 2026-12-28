@@ -1,6 +1,6 @@
 // CNailongThornMovementComponent's unit (tools/tu_map.py): two impact handlers with one body. The first
 // time (flag at +0x5d9), when the owner (+0x30) has its timeline (+0x2e8), each sets the id hashed
-// from "onimpact" to the all-flags mask (as the acid ball's,
+// from "onimpact" to the mask of all timeline layers (as the acid ball's,
 // src/game/CNailuggerAcidBallMovementComponent/CNailuggerAcidBallMovementComponent_Impact_b59.cpp), and
 // answers true.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.

@@ -31,7 +31,7 @@ const CType* fn_7100fc1020(); // the display object handle's type
 extern char g_unk_7101d5e6c8[];  // base::global::CRntVector<base::reflection::CTypedValue>
 
 bool fn_71010bee20(lua_State* L, bool* out, u32 index);
-UnkReflValue& fn_710009efb8(UnkReflValue* value, const void* other);  // Copy-assigns a reflected value.
+UnkReflValue& fn_710009efb8(UnkReflValue* value, const UnkReflValue* other);  // Copy-assigns a reflected value.
 
 namespace {
 
@@ -153,7 +153,7 @@ UnkReflValue fn_7100fbdfd0(lua_State* L, s32 index) {
     }
     case LUA_TUSERDATA:
         if (void* value = fn_71010a4740(L, index, "__TypedValueType"))
-            fn_710009efb8(&result, value);
+            fn_710009efb8(&result, static_cast<const UnkReflValue*>(value));
         else if (void* vector = fn_71010a4740(L, index, "base::math::CVector3D"))
             SetValue(&result, &fn_71000246e4(), vector);
         else if (void* object = fn_71010a4740(L, index, "__GameObjectType"))

@@ -10,7 +10,7 @@ struct UnkSceneEntry;
 struct UnkSceneManager;
 struct UnkStruct_7100219588_View;
 bool fn_71001fc69c(void* passes, u32 layer);
-void fn_71001fc7bc(void* passes, u64 hash, const f32* value, u32 count);
+void fn_71001fc7bc(void* passes, u64 hash, const f32* value, u32 layer);
 UnkStruct_7100219588_View* fn_71001fce38(void* views, u32 a, u32 b);
 extern UnkSceneManager* g_unk_716e598008 __attribute__((visibility("hidden")));  // An instance.
 void fn_71001fe390(base::global::CRntVector<UnkSceneEntry>* self, const UnkSceneEntry* entry);

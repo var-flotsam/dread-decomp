@@ -853,7 +853,7 @@ bool fn_71010c9338(UnkEnemyMovement_q* self, UnkMessage_q* message) {
     if (!actions)
         return true;
     s32 mode = self->mode;
-    // No action, the default time and start, no insert flags and the all-flags mask.
+    // No action, the default time and start, no insert flags and the mask of all timeline layers.
     ActionInsertRequest req(ActionInsertRequest::DefaultTime(), ActionInsertRequest::DefaultStart(),
                             base::global::timeline::AllLayers().bits);
     actions->vf_0x60(&mode, &req, false);

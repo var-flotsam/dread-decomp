@@ -1,2 +1,0 @@
-address,size,file,difference,similarity,differing_instructions,from,note
-0x71010efa58,1688,drafts/game/CFreeCameraCtrl/fn_71010efa58.cpp,operations,14.5,357,sib-cloud-1,budget spent; 5 insns off (x23 saved for old fwd; look struct slot; hi compare; spill slot sp+0xc; R z operand

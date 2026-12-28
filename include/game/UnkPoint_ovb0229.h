@@ -1,8 +1,10 @@
 #pragma once
 
-// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+// Names, layouts and comments in this file: (checked #1412)
+
 #include "types.h"
 
+// A 2D point: x and y hold floats, copied here as words.
 struct UnkPoint_ovb0229 {
     u32 x;
     u32 y;

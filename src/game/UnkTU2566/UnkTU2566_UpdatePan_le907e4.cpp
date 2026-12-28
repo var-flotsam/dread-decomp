@@ -11,7 +11,7 @@
 #include "game/UnkGameManager.h"
 #include "game/UnkMapMenuController.h"
 #include "game/UnkPlayer.h"
-#include "game/UnkSoundHolder.h"
+#include "game/UnkInputHolder.h"
 #include "game/UnkTU0.h"
 #include "game/UnkTU2553.h"
 #include "game/UnkTU2566.h"
@@ -100,10 +100,10 @@ struct UnkInputAxes_le907e4 {
     virtual f32 GetAxis(u32 axis, u32 mask);
 };
 
-static UnkSoundHolder* GetHolder() {
-    UnkSoundHolder* holder = g_unk_7101d47340;
+static UnkInputHolder* GetHolder() {
+    UnkInputHolder* holder = g_unk_7101d47340;
     if (holder == nullptr) {
-        holder = static_cast<UnkSoundHolder*>(AllocateObject(0x48, 0x3f));
+        holder = static_cast<UnkInputHolder*>(AllocateObject(0x48, 0x3f));
         fn_710006cd9c(holder);
         g_unk_7101d47340 = holder;
     }
@@ -140,7 +140,7 @@ static inline bool MoveByStick(UnkMinimapManager_le907e4* self, UnkPlayer* playe
     }
     if (!pan->field_0x475)
         return false;
-    UnkInputAxes_le907e4* axes = reinterpret_cast<UnkInputAxes_le907e4*>(GetHolder()->group);
+    UnkInputAxes_le907e4* axes = reinterpret_cast<UnkInputAxes_le907e4*>(GetHolder()->input);
     base::math::CVector2D dir;
     dir.x = axes->GetAxis(0x1000000, 0xfd);
     dir.y = axes->GetAxis(0x2000000, 0xfd);

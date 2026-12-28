@@ -86,9 +86,9 @@ struct UnkEngineObject_0x58;
 extern UnkEngineObject_0x58* g_unk_7101d4d818;
 void fn_7100131e48(UnkEngineObject_0x58* self);  // constructor
 
-// The sound holder (0x48 bytes; src/game/CGameManager.cpp).
-struct UnkSoundHolder;
-void fn_710006cdb8(UnkSoundHolder* holder);
+// The input holder (0x48 bytes; src/game/CGameManager.cpp).
+struct UnkInputHolder;
+void fn_710006cdb8(UnkInputHolder* holder);
 
 // base::snd::CSoundSystem (0x400940 bytes, allocated with flags 0xb).
 struct UnkSoundMgr {
@@ -135,8 +135,8 @@ void fn_7100015c70(const UnkStartupSettings* settings, CFilePathStrId root) {
     fn_71000ea018();
     Singleton<UnkEngineObject_0x58, 0x58, fn_7100131e48>(g_unk_7101d4d818);
     fn_710007baa0();
-    Singleton<UnkSoundHolder, 0x48, fn_710006cd9c>(g_unk_7101d47340);
-    fn_710006cdb8(Singleton<UnkSoundHolder, 0x48, fn_710006cd9c>(g_unk_7101d47340));
+    Singleton<UnkInputHolder, 0x48, fn_710006cd9c>(g_unk_7101d47340);
+    fn_710006cdb8(Singleton<UnkInputHolder, 0x48, fn_710006cd9c>(g_unk_7101d47340));
     reinterpret_cast<UnkSoundMgr*>(Singleton<UnkSoundSystem_l10790c, 0x400940, fn_710010790c, 0xb>(
         reinterpret_cast<UnkSoundSystem_l10790c*&>(g_unk_7101d4d820)))->vf_0x18();
     Singleton<UnkRumbleManager, 0x2210, fn_71000733e4>(g_unk_7101d47348);

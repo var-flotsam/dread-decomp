@@ -8,6 +8,7 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 #include "base/UnkCountedArray.h"
+#include "base/UnkNoArg.h"
 #include "base/UnkPooledStrId.h"
 #include "base/UnkResKey.h"
 #include "base/global/CRntDictionary.h"
@@ -149,7 +150,7 @@ struct UnkSonarEffectOwner_ovb0085 {
 
 struct UnkAbilitySonar_ovb0085;
 
-void fn_71003356ac(UnkAbilitySonar_ovb0085* self, UnkSonarEffect_ovb0085* effect, UnkSonarEffectOwner_ovb0085* owner) {
+void fn_71003356ac(UnkNoArg, UnkSonarEffect_ovb0085* effect, UnkSonarEffectOwner_ovb0085* owner) {
     if (!effect)
         return;
     effect->vf_0x170();

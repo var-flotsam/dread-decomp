@@ -96,9 +96,9 @@ static inline bool IsPlaying(UnkAnimationComponent* animation, const base::refle
     return fn_710117b348(animation, track);
 }
 
-// The rotation that looks along a direction (fn_710007a7f0 reads the direction in place).
+// The rotation that looks along a direction.
 static inline Vector3 AnglesOf(const Vector3& direction) {
-    return reinterpret_cast<Vector3 (*)(const Vector3&)>(fn_710007a7f0)(direction);
+    return fn_710007a7f0(direction);
 }
 
 // Scales `v` to unit length in place.

@@ -88,9 +88,9 @@ struct UnkGridState_l1fd39c {
     f32 scale_y;
     f32 depth;
     u8 pad_0x28[0x10];
-    s32 frame;
+    s32 stage_key;
 };
-static_assert(__builtin_offsetof(UnkGridState_l1fd39c, frame) == 0x38, "state layout");
+static_assert(__builtin_offsetof(UnkGridState_l1fd39c, stage_key) == 0x38, "state layout");
 
 struct UnkSpriteGrid;
 
@@ -115,16 +115,18 @@ void fn_71011fd39c(UnkSpriteGrid* grid) {
         f32 y = source->y;
         f32 source_w = source->width;
         f32 source_h = source->height;
-        UnkLabelVec2 texture = fn_7100b82b18(reinterpret_cast<const UnkLabelSource*>(source), state->frame);
+        UnkLabelVec2 texture =
+            fn_7100b82b18(reinterpret_cast<const UnkLabelSource*>(source), state->stage_key);
         UnkLabelVec2 cell(source_w * (1.0f / 3.0f), source_h * (1.0f / 3.0f));
 
         UnkLabelVec2 size(state->width * state->scale_x, state->height * state->scale_y);
         UnkLabelVec2 margin((state->scale_x - 1.0f) * 6.0f, (state->scale_y - 1.0f) * 6.0f);
-        UnkLabelVec2 border = fn_71011b8078(state->frame, margin);
+        UnkLabelVec2 border = fn_71011b8078(state->stage_key, margin);
         UnkLabelVec2 inner(size.x - (border.x + border.x), size.y - (border.y + border.y));
         UnkLabelVec2 origin = fn_71011f6344(&state->anchor);
         UnkLabelVec2 center = (size - inner) * 0.5f + origin;
-        UnkLabelVec2 placed = reinterpret_cast<UnkFramePixelsFn>(fn_71011b7ec0)(state->frame, &center, false);
+        UnkLabelVec2 placed =
+            reinterpret_cast<UnkFramePixelsFn>(fn_71011b7ec0)(state->stage_key, &center, false);
         self->sprite->SetPosition(placed, state->depth);
 
         UnkLabelVec2 corner(texture.x * (1.0f / 3.0f), texture.y * (1.0f / 3.0f));
@@ -137,7 +139,7 @@ void fn_71011fd39c(UnkSpriteGrid* grid) {
                         inner.y -= corner.y;
                     if (row == 0)
                         inner.x -= corner.x;
-                    UnkLabelVec2 edge = fn_71011b7f48(state->frame, corner);
+                    UnkLabelVec2 edge = fn_71011b7f48(state->stage_key, corner);
                     edge.x += edge.x;
                     edge.y += edge.y;
                     self->sprite->SetColumnWidth(col, edge.x);
@@ -146,7 +148,7 @@ void fn_71011fd39c(UnkSpriteGrid* grid) {
             }
         }
 
-        UnkLabelVec2 middle = fn_71011b7f48(state->frame, inner);
+        UnkLabelVec2 middle = fn_71011b7f48(state->stage_key, inner);
         middle.x += middle.x;
         middle.y += middle.y;
         self->sprite->SetColumnWidth(1, middle.x);

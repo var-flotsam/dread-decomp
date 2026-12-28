@@ -77,6 +77,6 @@ void fn_7100558394(UnkSelf_l558394* self) {
         }
         ItemId_l558394(g_unk_717275aa58);  // ITEM_OPTIC_CAMOUFLAGE
         fn_7100b30454(fn_7100deac84(g_unk_7101d47310), handle);
-        fn_7100301860(fn_7100df5440(g_unk_7101d47310), handle);
+        fn_7100301860(static_cast<CAbilityComponent*>(fn_7100df5440(g_unk_7101d47310)), handle);
     }
 }

@@ -2,7 +2,9 @@
 
 // UnkTU54: functions of this translation unit that other files call (tools/tu_map.py unit 54,
 // 0x71000769f0-0x710007b430). One declaration per function: include this instead of declaring one.
-// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+// Names and layouts are placeholders.
+//
+// Names, layouts and comments in this file: (checked #1412)
 #include "base/math/Matrix44.h"
 #include "game/UnkXformNode.h"
 #include "base/math/Vector3.h"
@@ -22,7 +24,7 @@ void fn_71000774fc(Transform* x);
 base::math::Matrix44 fn_7100078834(const UnkKeyedEntry* entry, const base::math::Matrix44* matrix, f32 weight);
 base::math::Matrix44 fn_71000791a8(const base::math::Vector3& translation, const base::math::Vector3& angle, const base::math::Vector3& scale);
 base::math::Vector3 fn_7100076acc(const Transform* x);  // The rotation angles of a transform.
-base::math::Vector3 fn_710007a7f0(base::math::Vector3 dir);  // Direction to rotation angles.
+base::math::Vector3 fn_710007a7f0(const base::math::Vector3& dir);  // Direction to rotation angles.
 UnkMatrix44_7100078c9c BuildTranslationMatrixFromVec3(const base::math::Vector3& t);
 base::math::Vector3 WrapAngles3ToPi(const base::math::Vector3* v);
 base::math::Vector3 TransformDirectionByMatrix3x3(const base::math::Matrix44& m, const base::math::Vector3& v);

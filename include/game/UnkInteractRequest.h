@@ -21,7 +21,7 @@ struct UnkInteractParams {
     UnkU64Align4_InteractRequest field_0x3c;
     u32 field_0x44;
 
-    // No action, the default time and start, no insert flags and the all-flags mask.
+    // No action, the default time and start, no insert flags and the mask of all timeline layers.
     static ActionInsertRequest DefaultRequest() {
         return ActionInsertRequest(ActionInsertRequest::DefaultTime(), ActionInsertRequest::DefaultStart(),
                                    base::global::timeline::AllLayers().bits);

@@ -138,9 +138,9 @@ static inline UnkSpawnEachFn_ovb0065 MemberPointer(u64 function, u64 adjust) {
     return fn;
 }
 
-static inline void* FindByName(UnkGameManager* manager, const char* name, u32 kind) {
+static inline void* FindByName(UnkGameManager* manager, const char* name, u32 flags_value) {
     u64 hash = StringCrc64(name, __builtin_strlen(name));
-    alignas(8) u32 flags = kind;
+    alignas(8) u32 flags = flags_value;
     return fn_7100deba8c(manager, &hash, &flags);
 }
 
@@ -222,7 +222,7 @@ s32 GetFirstAliveInstanceOfCharClass(lua_State* L) {
 }  // namespace lua_bind
 
 struct UnkStateSink;
-void fn_710101eee8(void* self, const CFilePathStrId* path, bool flag, u32 mode, f32 a, f32 b, f32 c);
+void fn_710101eee8(void* self, const CFilePathStrId* path, f32 a, f32 b, bool flag, f32 c, u32 mode);
 base::snd::SoundHandle fn_7100fc8dec(void* self, const CFilePathStrId* path, bool flag, bool rumble, f32 a, f32 b,
                                      f32 c);
 
@@ -236,7 +236,7 @@ s32 PlaySound(lua_State* L) {
     if (fn_71010c0270(L, "sffbf", &path, &a, &b, &flag, &c)) {
         void* fx = g_unk_71727b85d0;
         CFilePathStrId id(path, true);
-        fn_710101eee8(fx, &id, flag, 0, a, b, c);
+        fn_710101eee8(fx, &id, a, b, flag, c, 0);
     }
     return 0;
 }
@@ -515,9 +515,9 @@ struct UnkLuaOwner_b0160 {
     UnkLifeValues_b49* field_0x1b8;  // the life component
 };
 
-static inline UnkLuaOwner_b0160* FindById(UnkGameManager* manager, const CStrId& id, u32 kind) {
+static inline UnkLuaOwner_b0160* FindById(UnkGameManager* manager, const CStrId& id, u32 flags_value) {
     u64 key = id.data->Key();
-    alignas(8) u32 flags = kind;
+    alignas(8) u32 flags = flags_value;
     return reinterpret_cast<UnkLuaOwner_b0160*>(fn_7100debbc8(manager, &key, &flags));
 }
 

@@ -1,5 +1,5 @@
-// CVideoManagerComponent's unit (tools/tu_map.py): calls on the scene-state singleton (g_unk_7101d47320,
-// created on first use as src/engine/HostArguments.cpp's SceneState). Stopping the two videos whose
+// CVideoManagerComponent's unit (tools/tu_map.py): calls on the video manager (g_unk_7101d47320,
+// created on first use). Stopping the two videos whose
 // string ids (+0x40, +0x48) are set (channels 0x19 and 0x1a, fn_7100f00f4c), and playing a video on a
 // channel: unless its id is empty, the id's text (a CRntString at +0x10 of its data, whose count at +0x44
 // is raised and never lowered, as in the original) becomes a file path (fn_710001a270), and the channel is
@@ -15,13 +15,13 @@
 using base::global::CFilePathStrId;
 using base::global::CStrId;
 
-struct UnkStruct_0x128;
-bool fn_7100f00af4(UnkStruct_0x128* self, u32 channel, const CFilePathStrId* path, bool flag);
+struct UnkVideoManager;
+bool fn_7100f00af4(UnkVideoManager* self, u32 channel, const CFilePathStrId* path, bool flag);
 
-static inline UnkStruct_0x128* SceneState() {
-    UnkStruct_0x128* s = g_unk_7101d47320;
+static inline UnkVideoManager* VideoManager() {
+    UnkVideoManager* s = g_unk_7101d47320;
     if (!s) {
-        s = static_cast<UnkStruct_0x128*>(AllocateObject(0x150, 0x3f));
+        s = static_cast<UnkVideoManager*>(AllocateObject(0x150, 0x3f));
         fn_7100ef3494(s);
         g_unk_7101d47320 = s;
     }
@@ -36,9 +36,9 @@ struct UnkVideoManager_ovb0088 {
 
 void fn_7100aa85d0(UnkVideoManager_ovb0088* self) {
     if (self->video_0x40.data != &g_string_pool->empty)
-        fn_7100f00f4c(SceneState(), 0x19, false);
+        fn_7100f00f4c(VideoManager(), 0x19, false);
     if (self->video_0x48.data != &g_string_pool->empty)
-        fn_7100f00f4c(SceneState(), 0x1a, false);
+        fn_7100f00f4c(VideoManager(), 0x1a, false);
 }
 
 struct UnkVideoIdData_ovb0088 {
@@ -64,7 +64,7 @@ void fn_7100aa8494(UnkVideoManager_ovb0088* self, u32 channel, const UnkVideoId_
     ++id->data->count;
     UnkVideoPath_ovb0088 path;
     fn_710001a270(&path, *reinterpret_cast<const base::global::CRntString*>(id->data->text), true);
-    fn_7100f00f4c(SceneState(), channel, true);
-    fn_7100f00af4(SceneState(), channel, reinterpret_cast<const CFilePathStrId*>(&path), true);
-    fn_7100f01838(SceneState(), channel);
+    fn_7100f00f4c(VideoManager(), channel, true);
+    fn_7100f00af4(VideoManager(), channel, reinterpret_cast<const CFilePathStrId*>(&path), true);
+    fn_7100f01838(VideoManager(), channel);
 }

@@ -147,7 +147,7 @@ void fn_710044a010(UnkHyperDashAttackAction_l449e48* action) {
                                                                      &dir);
             }
 
-            // The event is set to the all-flags mask.
+            // The event is set to the mask of all timeline layers.
             const u64 event = 0x1910be2ebaae6614;
             auto* timeline = static_cast<UnkTimelineComponent*>(self->owner->field_0x2e8);
             base::reflection::UnkReflTypeIdArg mask;
@@ -177,7 +177,7 @@ void fn_710044a010(UnkHyperDashAttackAction_l449e48* action) {
         fn_71006f4b0c(navigation, &query, 0);
         {
             UnkActor* actor = self->owner;
-            const Vector3 angles = ((Vector3(*)(const Vector3&))fn_710007a7f0)(dir);
+            const Vector3 angles = fn_710007a7f0(dir);
             reinterpret_cast<void (*)(UnkActor*, const Vector3*, bool)>(actor->vtable[0xd8 / 8])(actor, &angles, true);
         }
 

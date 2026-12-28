@@ -1,0 +1,159 @@
+// CAbilityMultiLockon's unit (431): removes one actor's pair. Two timelines are played on the owner unless
+// fn_710084f828 gives more for the gun than three times the count at +0x390 plus 2 (a count above 4 always plays
+// them), the pairs of the same object are cleared, and the pair is replaced by the last one.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "base/CountedRef.h"
+#include "base/UnkCountedArray.h"
+#include "base/reflection/CClass.h"
+#include "base/reflection/UnkClassGetters.h"
+#include "base/reflection/UnkReflCast.h"
+#include "game/CGunComponent.h"
+#include "game/UnkActor.h"
+#include "game/UnkTU2523.h"
+#include "game/UnkTU365.h"
+#include "game/UnkTimelineComponent.h"
+#include "game_s2/WeakHandle.h"
+#include "types.h"
+
+struct UnkMissileBaseGun_b45a2;
+struct UnkMultiLockon_ovb0092;
+struct UnkBillboard_l31a460;
+
+s32 fn_710084f828(UnkMissileBaseGun_b45a2* self);
+void fn_710031a13c(UnkMultiLockon_ovb0092* self, UnkActor* actor, bool flag);
+void fn_7100725aa8(UnkBillboard_l31a460* self, UnkWeakTarget* target);
+
+extern const u64 g_unk_7101648dd0[];
+extern const u64 g_unk_7101648e18;
+extern const u64 g_unk_7101648e00;
+extern const u64 g_unk_7101648e08;
+
+// A counted reference to a weak handle.
+struct UnkLockonRef_l31a460 : base::CountedRef {
+    UnkLockonRef_l31a460(const UnkLockonRef_l31a460& other) {
+        ptr = other.ptr;
+        if (ptr)
+            ++ptr->ref_count;
+    }
+    ~UnkLockonRef_l31a460() {
+        if (base::RefCounted* old = ptr) {
+            if (--old->ref_count == 0)
+                old->Delete();
+        }
+    }
+    UnkWeakTarget* Get() const { return ptr ? reinterpret_cast<WeakHandle*>(ptr)->target : nullptr; }
+};
+
+// Two references whose assignments are out of line.
+struct UnkLockonRef0_l31a460 : UnkLockonRef_l31a460 {
+    UnkLockonRef0_l31a460& operator=(const UnkLockonRef0_l31a460& other) {
+        fn_710031d208(this, &other);
+        return *this;
+    }
+};
+struct UnkLockonRef8_l31a460 : UnkLockonRef_l31a460 {
+    UnkLockonRef8_l31a460& operator=(const UnkLockonRef8_l31a460& other) {
+        fn_71002a5d1c(reinterpret_cast<UnkAssignedSlot*>(this), reinterpret_cast<const UnkAssignedSlot*>(&other));
+        return *this;
+    }
+};
+
+struct UnkAimPair_l31a460 {
+    UnkLockonRef0_l31a460 object;  // 0x0
+    UnkLockonRef8_l31a460 field_0x8;
+    u32 field_0x10;
+    s32 field_0x14;
+    UnkActor* actor;  // 0x18
+    u64 field_0x20;
+    bool field_0x28;
+};
+static_assert(sizeof(UnkAimPair_l31a460) == 0x30, "UnkAimPair_l31a460 layout");
+
+struct UnkAimPairs_l31a460 : base::UnkCountedArray<UnkAimPair_l31a460, 5> {
+    UnkAimPair_l31a460* begin() { return reinterpret_cast<UnkAimPair_l31a460*>(&storage); }
+    UnkAimPair_l31a460* end() { return begin() + count; }
+
+    // Growing starts from an empty array here: the only call passes count - 1, above count when it is 0.
+    void Resize(u64 n) {
+        if (n > count) {
+            __builtin_memset(storage, 0, n * sizeof(UnkAimPair_l31a460));
+        } else {
+            for (u64 i = n; i < count; ++i)
+                begin()[i].~UnkAimPair_l31a460();
+        }
+        count = n;
+    }
+
+    // Removes the actor's pair, putting the last one in its place.
+    void Remove(UnkActor* actor) {
+        UnkAimPair_l31a460* last = end();
+        UnkAimPair_l31a460* it = begin();
+        while (it != last && it->actor != actor)
+            ++it;
+        if (last - 1 != it)
+            *it = last[-1];
+        Resize(count - 1);
+    }
+};
+
+struct UnkMultiLockon_l31a460 {
+    u8 pad_0x0[0x390];
+    s32 field_0x390;
+    u8 pad_0x394[0x600 - 0x394];
+    UnkActor* owner;  // 0x600
+    u8 pad_0x608[0x4];
+    UnkAimPairs_l31a460 pairs;  // 0x60c
+
+    // Clears +0x28 of the pairs that hold an object, or of all when it is gone.
+    void ClearPairs(UnkLockonRef_l31a460 object) {
+        for (UnkAimPair_l31a460& pair : pairs) {
+            UnkWeakTarget* target = object.Get();
+            UnkWeakTarget* aimed = pair.object.Get();
+            if ((!target || aimed == target) && pair.field_0x28) {
+                pair.field_0x28 = false;
+                fn_7100d7c94c(pair.actor, &g_unk_7101648e00);
+                fn_7100d7c828(pair.actor, &g_unk_7101648e08, false);
+            }
+        }
+    }
+};
+static_assert(__builtin_offsetof(UnkMultiLockon_l31a460, pairs) == 0x60c, "UnkMultiLockon_l31a460 layout");
+
+using base::reflection::ReflectedObject;
+
+// The object as the class asked for, or null.
+static inline ReflectedObject* Cast(ReflectedObject* object, const base::reflection::CClass* (*get_class)()) {
+    if (object && !fn_710009d50c(object->refl_GetDynamicClass(), get_class()))
+        object = nullptr;
+    return object;
+}
+
+void fn_710031a460(UnkMultiLockon_ovb0092* ability, UnkActor* actor, bool flag) {
+    auto* self = reinterpret_cast<UnkMultiLockon_l31a460*>(ability);
+    ReflectedObject* gun = Cast(static_cast<ReflectedObject*>(fn_710083cd30(
+                                    static_cast<UnkComponent_710035131c*>(self->owner->field_0x2a8))),
+                                fn_710084bb24);
+    for (UnkAimPair_l31a460& pair : self->pairs) {
+        if (pair.actor != actor)
+            continue;
+
+        if (!gun || self->field_0x390 > 4 ||
+            fn_710084f828(reinterpret_cast<UnkMissileBaseGun_b45a2*>(gun)) <= self->field_0x390 * 3 + 2) {
+            fn_7100d7c94c(self->owner, &g_unk_7101648dd0[self->field_0x390]);
+            fn_7100d7c828(self->owner, &g_unk_7101648e18, false);
+        }
+
+        if (UnkActor* target = reinterpret_cast<UnkActor*>(pair.object.Get())) {
+            auto* collision = reinterpret_cast<ReflectedObject*>(target->field_0x2a0);
+            if (collision && fn_710009d50c(collision->refl_GetDynamicClass(), fn_7100723914()))
+                fn_7100725aa8(reinterpret_cast<UnkBillboard_l31a460*>(collision), pair.field_0x8.Get());
+            else
+                self->ClearPairs(pair.object);
+        }
+
+        fn_710031a13c(ability, pair.actor, flag);
+        self->field_0x390 -= pair.field_0x14;
+        self->pairs.Remove(pair.actor);
+        return;
+    }
+}

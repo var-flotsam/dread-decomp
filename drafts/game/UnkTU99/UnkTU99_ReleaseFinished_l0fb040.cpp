@@ -53,6 +53,21 @@ static inline bool IsDone(void* sound) {
     return static_cast<UnkSoundState_lfb040*>(sound)->done;
 }
 
+// The key's node, or null.
+static inline UnkSndNode_b0185<u64>* FindNode_l0fb040(const UnkSndMap_b0185<u64>& map, u64 key) {
+    UnkSndNode_b0185<u64>* const* bucket = nullptr;
+    if (map.buckets.count) {
+        u32 index = static_cast<u32>(key) % map.buckets.capacity;
+        bucket = map.buckets.data + index;
+    }
+    if (!bucket)
+        return nullptr;
+    for (UnkSndNode_b0185<u64>* node = *bucket; node; node = node->bucket_next)
+        if (node->key == key)
+            return node;
+    return nullptr;
+}
+
 struct UnkIdPayload_lfb040 {
     u32 id;
     u32 a;
@@ -135,23 +150,11 @@ void fn_71000fb040(UnkSndSys_b0185* self, f32 dt, bool flag) {
         UnkSndSound_b0185* sound = static_cast<UnkSndSound_b0185*>(value);
         nn::os::GetCurrentThread();
         if (sound) {
-            UnkSndMap_b0185<u64>& uses = *self->map_d;
-            u64 sound_key = sound->key;
+            const UnkSndMap_b0185<u64>& uses = *self->map_d;
+            const u64 sound_key = sound->key;
             UnkSndKeyUse_b0185* use = nullptr;
-            if (uses.buckets.count) {
-                UnkSndNode_b0185<u64>** bucket = static_cast<u32>(sound_key) % uses.buckets.capacity + uses.buckets.data;
-                if (bucket) {
-                    for (UnkSndNode_b0185<u64>* p = *bucket; p; p = p->bucket_next) {
-                        if (p->key == sound_key) {
-                            UnkSndNode_b0185<u64>* q = *bucket;
-                            while (q->key != sound_key)
-                                q = q->bucket_next;
-                            use = static_cast<UnkSndKeyUse_b0185*>(q->value);
-                            break;
-                        }
-                    }
-                }
-            }
+            if (FindNode_l0fb040(uses, sound_key))
+                use = static_cast<UnkSndKeyUse_b0185*>(FindNode_l0fb040(uses, sound_key)->value);
             fn_71000f3768(sound);
             nn::os::GetCurrentThread();
             if (use && use->users >= 2)
