@@ -3,6 +3,7 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../game_s7/UnkIter.h"
 #include "game/CCollisionComponent.h"
+#include "game/UnkHeldRef_ld59994.h"
 #include "game/UnkTU2178.h"
 #include "game/UnkTU2510.h"
 #include "game_s2/WeakHandle.h"
@@ -144,22 +145,6 @@ static inline WeakHandle* WeakHandleOf(UnkWeakTarget* target) {
     }
     return handle;
 }
-
-// A counted reference to a weak handle, held for the length of a scope.
-struct UnkHeldRef_ld59994 {
-    WeakHandle* handle;
-
-    explicit UnkHeldRef_ld59994(WeakHandle* h) : handle(h) {
-        if (handle)
-            ++handle->ref_count;
-    }
-    ~UnkHeldRef_ld59994() {
-        if (handle) {
-            if (--handle->ref_count == 0)
-                handle->vf_0x10();
-        }
-    }
-};
 
 template <class Tag, void (*Reserve)(UnkSlotArray<Tag>*, u32)>
 static inline void Append(UnkSlotArray<Tag>* self, const UnkHeldRef_ld59994& value) {

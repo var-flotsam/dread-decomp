@@ -6,6 +6,9 @@
 #include "game/CAbilityShinespark.h"
 #include "game/CCharacterMovement.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkHitObj_l64b884.h"
+#include "game/UnkHitRef_l64b884.h"
+#include "game/UnkHitVec_l64b884.h"
 #include "game/UnkMatrix44_7100078c9c.h"
 #include "game/UnkTU2702.h"
 #include "game/UnkTU365.h"
@@ -16,30 +19,6 @@
 #include "types.h"
 
 struct UnkQuetzoaPart_l64b884;
-
-struct UnkHitObj_l64b884 {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10();
-    s32 ref_count;
-};
-
-struct UnkHitRef_l64b884 {
-    UnkHitObj_l64b884* ptr;
-
-    UnkHitRef_l64b884() : ptr(nullptr) {}
-    ~UnkHitRef_l64b884() {
-        if (UnkHitObj_l64b884* p = ptr) {
-            if (--p->ref_count == 0)
-                p->vf_0x10();
-        }
-    }
-};
-
-struct UnkHitVec_l64b884 {
-    f32 x, y, z;
-    UnkHitVec_l64b884(f32 x_, f32 y_, f32 z_) : x(x_), y(y_), z(z_) {}
-};
 
 struct UnkCollisionHit_l64b884 {
     UnkHitRef_l64b884 object;

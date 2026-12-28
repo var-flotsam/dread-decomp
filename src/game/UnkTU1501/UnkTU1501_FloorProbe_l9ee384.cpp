@@ -6,54 +6,17 @@
 #include "base/math/CVector.h"
 #include "game/UnkAssignedSlot.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkHitKind_l9ee384.h"
+#include "game/UnkHitObject_l9ee384.h"
+#include "game/UnkHitOwner_l9ee384.h"
+#include "game/UnkHitRef_l9ee384.h"
+#include "game/UnkHitVec_l9ee384.h"
 #include "game/UnkTU2510.h"
 #include "game/UnkTU365.h"
 #include "types.h"
 
 using base::math::CVector2D;
 using base::math::CVector3D;
-
-// What a hit object belongs to, and that owner's kind (its hash at +0x30).
-struct UnkHitKind_l9ee384 {
-    u8 pad_0x0[0x30];
-    u64 hash;
-};
-struct UnkHitOwner_l9ee384 {
-    u8 pad_0x0[0x20];
-    UnkHitKind_l9ee384* kind;
-};
-struct UnkHitObject_l9ee384 : base::RefCounted {
-    UnkHitOwner_l9ee384* owner;
-};
-
-// A reference to a counted object, released when the count drops to zero; assigned out of line.
-struct UnkHitRef_l9ee384 {
-    UnkHitObject_l9ee384* ptr;
-
-    UnkHitRef_l9ee384() : ptr(nullptr) {}
-    ~UnkHitRef_l9ee384() {
-        if (UnkHitObject_l9ee384* p = ptr) {
-            if (--p->ref_count == 0)
-                p->Delete();
-        }
-    }
-    UnkHitRef_l9ee384& operator=(const UnkHitRef_l9ee384& other) {
-        fn_71002a5d1c(reinterpret_cast<UnkAssignedSlot*>(this), reinterpret_cast<const UnkAssignedSlot*>(&other));
-        return *this;
-    }
-};
-
-struct UnkHitVec_l9ee384 {
-    f32 x, y, z;
-
-    UnkHitVec_l9ee384(f32 x_, f32 y_, f32 z_) : x(x_), y(y_), z(z_) {}
-    UnkHitVec_l9ee384& operator=(const UnkHitVec_l9ee384& o) {
-        x = o.x;
-        y = o.y;
-        z = o.z;
-        return *this;
-    }
-};
 
 // A collision hit (0x48 bytes): the object hit and a second reference, an id, the point, two
 // vectors and flags.

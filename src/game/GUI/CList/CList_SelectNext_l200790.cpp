@@ -6,19 +6,13 @@
 #include "base/reflection/UnkReflCast.h"
 #include "game/GUI/CButton.h"
 #include "game/GUI/CList.h"
+#include "game/GUI/UnkListButton_l200790.h"
 #include "game/UnkGuiDisplayObject.h"
 #include "game/UnkGuiRoot.h"
 #include "game/UnkTU39.h"
 #include "types.h"
 
 struct UnkStruct_71011ff97c;
-
-// A button entry: the label ids of its states.
-struct UnkListButton_l200790 : UnkGuiDisplayObject {
-    u8 pad_0x198[0x98];
-    base::global::CStrId labels[2];  // 0x230
-};
-static_assert(__builtin_offsetof(UnkListButton_l200790, labels) == 0x230, "layout");
 
 struct UnkListLink_l200790 {
     UnkGuiDisplayObject* item;

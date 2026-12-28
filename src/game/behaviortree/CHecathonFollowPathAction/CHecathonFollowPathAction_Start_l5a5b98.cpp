@@ -9,6 +9,7 @@
 #include "base/reflection/UnkReflCast.h"
 #include "game/behaviortree/CBehavior.h"
 #include "game/behaviortree/CFlyingFollowPathAction.h"
+#include "game/behaviortree/UnkHeldRef_l5a5b98.h"
 #include "game_s2/UnkParams.h"
 #include "game_s2/WeakHandle.h"
 #include "types.h"
@@ -160,19 +161,6 @@ struct UnkFollowPathRequest_l5a5b98 {
 static_assert(__builtin_offsetof(UnkFollowPathRequest_l5a5b98, node) == 0x98, "layout");
 static_assert(__builtin_offsetof(UnkFollowPathRequest_l5a5b98, list) == 0xd0, "layout");
 static_assert(sizeof(UnkFollowPathRequest_l5a5b98) == 0x108, "layout");
-
-// Keeps a counted reference for as long as it lives.
-struct UnkHeldRef_l5a5b98 {
-    WeakHandle* handle;
-
-    explicit UnkHeldRef_l5a5b98(WeakHandle* h) : handle(h) {
-        if (handle)
-            ++handle->ref_count;
-    }
-    ~UnkHeldRef_l5a5b98() { ResetRef(&handle); }
-
-    UnkWeakTarget* Target() const { return handle ? handle->target : nullptr; }
-};
 
 struct UnkPathHolder_l5a5b98 {
     u8 pad_0x0[0x30];
