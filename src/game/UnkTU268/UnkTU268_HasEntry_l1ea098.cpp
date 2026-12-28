@@ -9,7 +9,7 @@ bool fn_71001ea098(UnkSlotTable_l1ea098* table, UnkOwner_l1ea098* owner) {
         if (table->field_0x178 != 0) {
             u64 i = 0;
             do {
-                if (table->field_0xd8[i].owner == owner)
+                if (table->field_0xd8[i].field_0x8 == owner)
                     found = true;
                 i++;
             } while (i < table->field_0x178 && !found);

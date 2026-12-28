@@ -72,7 +72,7 @@ struct UnkSweepHits_l0cb9c0 {
 #pragma pack(pop)
 static_assert(sizeof(UnkSweepHit_l0cb9c0) == 0x48, "hit");
 
-// What the sweeps found: the hits and the closest one, and the velocity they were made with.
+// What the sweeps fill in: the hits, a single hit at +0x960, and the velocity they were made with.
 struct UnkSweepResult_l0cb9c0 {
     bool field_0x0;
     u64 field_0x8;
@@ -83,21 +83,20 @@ struct UnkSweepResult_l0cb9c0 {
     u64 field_0x28[6];
     UnkSweepHits_l0cb9c0 hits;  // 0x58
     u32 field_0x95c;
-    UnkSweepHit_l0cb9c0 closest;  // 0x960
+    UnkSweepHit_l0cb9c0 field_0x960;
 
     UnkSweepResult_l0cb9c0()
         : field_0x0(false), field_0x8(0), field_0x10(0), velocity(), field_0x20(0), field_0x24(0), field_0x28(),
           field_0x95c(0) {}
 };
-static_assert(__builtin_offsetof(UnkSweepResult_l0cb9c0, closest) == 0x960, "result");
+static_assert(__builtin_offsetof(UnkSweepResult_l0cb9c0, field_0x960) == 0x960, "result");
 
 struct UnkSweepCallback_l0cb9c0 {
     void* owner;
     void (*fn)();
 };
 
-// Objects the sweep passes through.
-struct UnkSweepIgnoreList_l0cb9c0 {
+struct UnkSweepList_l0cb9c0 {
     u32 count = 0;
     void* items[2] __attribute__((packed, aligned(4)));
 
@@ -122,7 +121,7 @@ struct UnkSweepQuery_l0cb9c0 {
     u64 field_0x40 = 0;
     u64 field_0x48 = 0;
     UnkShape* shape = nullptr;  // 0x50
-    UnkSweepIgnoreList_l0cb9c0 ignored;  // 0x58
+    UnkSweepList_l0cb9c0 field_0x58;
     bool field_0x6c = true;
     u32 layers[3] = {};  // 0x70
     base::math::Vector3 down;  // 0x7c
@@ -178,9 +177,9 @@ struct UnkSweepClass_l0cb9c0 {
     bool field_0x1c1;
 };
 
-struct UnkSweepIgnore_l0cb9c0 {
+struct UnkSweepObject_l0cb9c0 {
     u8 pad_0x0[0x1b0];
-    void* ignored;  // 0x1b0
+    void* field_0x1b0;
 };
 
 struct UnkSweepOwner_l0cb9c0 {
@@ -236,13 +235,13 @@ static inline const base::global::CStrId& PlayerColliderName_l0cb9c0() {
 }
 
 // The object of the holder's cached handle, looked up when there is none yet.
-static inline UnkSweepIgnore_l0cb9c0* HeldObject_l0cb9c0(UnkLifeHolder* life) {
+static inline UnkSweepObject_l0cb9c0* HeldObject_l0cb9c0(UnkLifeHolder* life) {
     if (life->handle) {
-        if (auto* object = reinterpret_cast<UnkSweepIgnore_l0cb9c0*>(life->handle->target))
+        if (auto* object = reinterpret_cast<UnkSweepObject_l0cb9c0*>(life->handle->target))
             return object;
     }
     fn_710115fe20(life);
-    return life->handle ? reinterpret_cast<UnkSweepIgnore_l0cb9c0*>(life->handle->target) : nullptr;
+    return life->handle ? reinterpret_cast<UnkSweepObject_l0cb9c0*>(life->handle->target) : nullptr;
 }
 
 static inline CVector3D Scaled(f32 s, const CVector3D& v) {
@@ -328,9 +327,9 @@ void fn_71010cb9c0(UnkEnemyMovement_l0cb9c0* self, UnkSweepTransforms_l0cb9c0* x
     }
     query.field_0x6c = char_class->field_0x1c1;
     if (UnkLifeHolder* life = self->owner->life) {
-        if (UnkSweepIgnore_l0cb9c0* object = HeldObject_l0cb9c0(life)) {
-            if (object->ignored)
-                query.ignored.Add(object->ignored);
+        if (UnkSweepObject_l0cb9c0* object = HeldObject_l0cb9c0(life)) {
+            if (object->field_0x1b0)
+                query.field_0x58.Add(object->field_0x1b0);
         }
     }
 

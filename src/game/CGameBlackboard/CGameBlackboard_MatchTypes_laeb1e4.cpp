@@ -1,5 +1,5 @@
-// CGameBlackboard's unit (tools/tu_map.py unit 1647): brings every property of the sections that have no name set
-// to the type the registry's object for its name gives, converting the value where the types allow it and
+// CGameBlackboard's unit (tools/tu_map.py unit 1647): brings every property of the sections whose key +0xf0 doesn't
+// hold to the type the registry's object for its name gives, converting the value where the types allow it and
 // resetting it otherwise.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkCloneHelpers.h"
@@ -34,9 +34,9 @@ struct UnkPropertyDef_laeb1e4 {
 };
 
 struct UnkGameBlackboard_laeb1e4 : CBlackboard {
-    base::global::CRntSmallDictionary<CStrId, void*> name_sets;  // 0xf0
+    base::global::CRntSmallDictionary<CStrId, void*> field_0xf0;
 };
-static_assert(__builtin_offsetof(UnkGameBlackboard_laeb1e4, name_sets) == 0xf0, "layout");
+static_assert(__builtin_offsetof(UnkGameBlackboard_laeb1e4, field_0xf0) == 0xf0, "layout");
 
 // A property's value (a reflected value's fields), released by its destructor. The fields are its own, not a base
 // or a member of type UnkReflValue: the iterator's element then has one address expression.
@@ -130,7 +130,7 @@ struct UnkPropertyIter_laeb1e4 {
 void fn_7100aeb1e4(UnkGameBlackboard_laeb1e4* self) {
     for (CBlackboard::CSection **it = self->sections, **end = self->sections + self->count; it != end; ++it) {
         CBlackboard::CSection* section = *it;
-        if (UnkParallelFindSlot(&self->name_sets, section->key) != &self->name_sets.values[self->name_sets.count])
+        if (UnkParallelFindSlot(&self->field_0xf0, section->key) != &self->field_0xf0.values[self->field_0xf0.count])
             continue;
         for (UnkPropertyIter_laeb1e4 property(&section->data, section->data.properties.ids, Values_laeb1e4(&section->data));
              !property.AtEnd(); ++property) {

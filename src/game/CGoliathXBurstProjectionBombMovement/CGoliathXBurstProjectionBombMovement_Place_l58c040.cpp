@@ -1,7 +1,7 @@
-// CGoliathXBurstProjectionBombMovement's unit (tools/tu_map.py unit 840): where the bomb is placed on an
-// actor: finds the surface normal under it (a cast along the actor's motion, the actor's own contact, or two
-// cross-shaped casts the bomb's size wide), lets the base movement place it, pulls it back along the normal and
-// turns it to stand on that surface.
+// CGoliathXBurstProjectionBombMovement's unit (tools/tu_map.py unit 840): where the bomb is placed on an actor: finds
+// a surface normal there (a cast along +0x9ec of the object at the actor's +0x1d8, the actor's own contact, or two
+// crossed casts the bomb's size wide), lets the base movement place it, pulls it back along the normal and turns it
+// to stand on that surface.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 
@@ -30,11 +30,10 @@ struct UnkContact_l58c040 {
     base::math::Vector3 normal;  // 0x154
 };
 
-// The actor's motion: the direction it moves in, in the plane.
-struct UnkMotion_l58c040 {
+struct UnkField_0x1d8_l58c040 {
     u8 pad_0x0[0x9ec];
-    f32 dir_x;
-    f32 dir_y;
+    f32 field_0x9ec;
+    f32 field_0x9f0;
 };
 
 struct UnkBombActor_l58c040 {
@@ -45,7 +44,7 @@ struct UnkBombActor_l58c040 {
     u8 pad_0x58[0xc];
     f32 z;  // 0x64
     u8 pad_0x68[0x170];
-    UnkMotion_l58c040* motion;  // 0x1d8
+    UnkField_0x1d8_l58c040* field_0x1d8;
     u8 pad_0x1e0[0x30];
     UnkContact_l58c040* contact;  // 0x210
     u8 pad_0x218[0x164];
@@ -78,12 +77,12 @@ static inline bool HasNormal(const UnkContact_l58c040* contact) {
     return contact && !contact->field_0xf9 && contact->source && contact->source->field_0x10;
 }
 
-// The normal of what lies between `pos` and `ahead`, when the actor moves, or else of what the actor stands on.
-static inline bool FindNormal(UnkTree* tree, bool moves, const base::math::Vector3& pos,
+// The normal of what lies between `pos` and `ahead`, when `has_ahead`, or else the contact's.
+static inline bool FindNormal(UnkTree* tree, bool has_ahead, const base::math::Vector3& pos,
                               const base::math::Vector3& ahead, const UnkContact_l58c040* contact,
                               UnkHit_ld5b268& hit, base::math::Vector3& normal) {
     base::math::Vector3 surface;
-    if (moves && CastSegment(tree, pos, ahead, hit) && (hit.flags & 0x10))
+    if (has_ahead && CastSegment(tree, pos, ahead, hit) && (hit.flags & 0x10))
         surface = Normal(hit);
     else if (HasNormal(contact))
         surface = base::math::Vector3(contact->normal.x, contact->normal.y, contact->normal.z);
@@ -116,21 +115,21 @@ void fn_710058c040(UnkGoliathBombMovement_l58c040* self, UnkBombActor_l58c040* a
     UnkGameManagerSub_0x608* sub = g_unk_7101d47310->field_0x608;
     UnkTree* tree = static_cast<UnkTree*>(sub ? sub->field_0x820 : nullptr);
     const f32 size = self->size;
-    UnkMotion_l58c040* motion = actor ? actor->motion : nullptr;
+    UnkField_0x1d8_l58c040* field_0x1d8 = actor ? actor->field_0x1d8 : nullptr;
 
     UnkHit_ld5b268 hit;  // bit 4 of the flags: the normal is set
     Vector3 normal;
     bool found;
-    // Along the actor's motion first, then its own contact,
+    // Along field_0x9ec and field_0x9f0 first, then the actor's own contact,
     {
         Vector3 ahead;
-        bool moves = false;
-        if (motion && (motion->dir_x != 0.0f || motion->dir_y != 0.0f)) {
-            const Vector3 step(size * motion->dir_x, size * motion->dir_y, size * 0.0f);
+        bool has_ahead = false;
+        if (field_0x1d8 && (field_0x1d8->field_0x9ec != 0.0f || field_0x1d8->field_0x9f0 != 0.0f)) {
+            const Vector3 step(size * field_0x1d8->field_0x9ec, size * field_0x1d8->field_0x9f0, size * 0.0f);
             ahead = Vector3(step.x + pos->x, step.y + pos->y, step.z + pos->z);
-            moves = true;
+            has_ahead = true;
         }
-        found = FindNormal(tree, moves, *pos, ahead, contact, hit, normal);
+        found = FindNormal(tree, has_ahead, *pos, ahead, contact, hit, normal);
     }
     // then a cross of the bomb's size.
     if (!found) {

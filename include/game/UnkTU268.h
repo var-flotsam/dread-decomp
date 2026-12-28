@@ -1,6 +1,6 @@
 #pragma once
 
-// Unit 268: the table of the objects that owners hold, of two kinds.
+// Unit 268: a table of two lists of objects and, for each, the entries that pair an object with a pointer.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 
@@ -16,10 +16,9 @@ struct UnkOwner_l1ea098 {
 
 struct UnkBoundTarget;
 
-// An object and the owner that has it.
 struct UnkSlotEntry_l1ea0ec {
-    UnkBoundTarget* object;
-    UnkOwner_l1ea098* owner;
+    UnkBoundTarget* field_0x0;
+    UnkOwner_l1ea098* field_0x8;
 };
 
 struct UnkSlotTable_l1ea098 {
