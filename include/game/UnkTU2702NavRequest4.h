@@ -4,7 +4,7 @@
 #include "game/UnkTU2702NavRequest.h"
 #include "types.h"
 
-struct UnkTU2702NavRequest4 : UnkTU2702NavRequest {
+struct UnkTU2702NavRequest4 : UnkTU2702NavRequest {  // vtable g_unk_7101a264a8
     virtual void vf_0x0();
     u32 field_0x108;
     bool has_0x10c = false;
