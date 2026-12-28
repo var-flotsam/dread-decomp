@@ -8,6 +8,7 @@
 #include "game/CQuetzoaAIComponent.h"
 #include "game/UnkActor.h"
 #include "game/UnkEnergyWaveAttack_ovb0102.h"
+#include "game/UnkQuetzoaVec_A3_b76.h"
 #include "game_s2/UnkItem50.h"
 #include "types.h"
 
@@ -124,20 +125,6 @@ struct UnkQuetzoaAI_l64ac98 {
     bool CanAttackFrom(const UnkVector3_l64ac98& from) {
         return fn_710064b228(reinterpret_cast<UnkQuetzoaAIComponent*>(this),
                              reinterpret_cast<const UnkVec3_ovb0102*>(&from));
-    }
-};
-
-// As src/game/CQuetzoaAIComponent/CQuetzoaAIComponent_PathPoint_l64b0b4.cpp declares it.
-struct UnkQuetzoaVec_A3_b76 {
-    f32 x, y, z;
-    u32 unk_0xc;
-    UnkQuetzoaVec_A3_b76() = default;
-    UnkQuetzoaVec_A3_b76(const UnkQuetzoaVec_A3_b76& o) : x(o.x), y(o.y), z(o.z) {}
-    UnkQuetzoaVec_A3_b76& operator=(const UnkQuetzoaVec_A3_b76& o) {
-        x = o.x;
-        y = o.y;
-        z = o.z;
-        return *this;
     }
 };
 

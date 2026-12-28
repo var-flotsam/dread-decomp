@@ -27,6 +27,7 @@
 #include "engine/UnkGfxPairEntry.h"
 #include "engine/UnkGfxResolutionScale.h"
 #include "engine/UnkGraphicsSystem.h"
+#include "game/UnkGfxFrameSource.h"
 #include "game/UnkGfxSceneRegistry.h"
 #include "game/UnkTU0.h"
 #include "game/UnkTU174.h"
@@ -406,13 +407,6 @@ extern __attribute__((visibility("hidden"))) bool g_unk_716e595b70;
 extern __attribute__((visibility("hidden"))) base::global::CStrId g_unk_716e595b90;
 extern __attribute__((visibility("hidden"))) s32 g_unk_716e595b78;  // flips between 0 and 1 each frame
 extern u32 g_unk_7101a1dbcc;
-
-// The object whose float at +0x2c fn_71001cc464 eases towards (through the GOT).
-struct UnkGfxFrameSource {
-    u8 unk_0x0[0x2c];
-    f32 field_0x2c;
-    f32 field_0x30;
-};
 
 // Values the device layer reads (through the GOT), changed under the mutex below.
 extern __attribute__((visibility("hidden"))) nn::os::MutexType g_unk_716e595cb8;

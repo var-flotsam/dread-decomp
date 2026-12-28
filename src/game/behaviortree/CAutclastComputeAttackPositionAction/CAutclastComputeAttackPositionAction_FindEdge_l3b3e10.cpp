@@ -8,19 +8,12 @@
 #include "base/spatial/UnkPolygon2D.h"
 #include "game/CAutclastChargeAttack.h"
 #include "game/UnkPolygonEdges.h"
+#include "game/UnkUnit110Vec2.h"
 #include "game/behaviortree/CAutclastComputeAttackPositionAction.h"
 #include "game/malloc.h"
 #include "types.h"
 
 using base::math::CVector2D;
-
-struct UnkUnit110Vec2 {
-    f32 x;
-    f32 y;
-    UnkUnit110Vec2() {}
-    UnkUnit110Vec2(f32 x_, f32 y_) : x(x_), y(y_) {}
-    UnkUnit110Vec2(const UnkUnit110Vec2& o) : x(o.x), y(o.y) {}
-};
 
 struct UnkUnit110Segment {
     UnkUnit110Vec2 start;

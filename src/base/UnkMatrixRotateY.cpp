@@ -7,6 +7,7 @@
 #include "base/UnkAim.h"
 
 #include "base/math/Matrix44.h"
+#include "game/UnkQuat_7100079e70.h"
 #include "game/UnkTU54.h"
 #include "game/UnkXformNode.h"
 #include "types.h"
@@ -25,10 +26,6 @@ base::math::Matrix44 fn_7100078d1c(f32 angle) {
 }
 
 // The rotation by `angle` (radians) about the unit `axis` as a quaternion (fn_7100079e70).
-struct UnkQuat_7100079e70 {
-    f32 x, y, z, w;
-};
-
 UnkQuat_7100079e70 fn_7100079e70(const base::math::Vector3& axis, f32 angle) {
     f32 half = angle * 0.5f;
     f32 s = sinf(half);

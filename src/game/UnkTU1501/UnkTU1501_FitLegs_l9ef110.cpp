@@ -18,6 +18,7 @@
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkAssignedSlot.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkQuat_7100079e70.h"
 #include "game/UnkSamusMovement.h"
 #include "game/UnkShakernautId.h"
 #include "game/UnkTU2553.h"
@@ -158,9 +159,6 @@ struct UnkAnimFlag_l9ef110 {
     UnkAnimFlag_l9ef110(const UnkAnimFlag_l9ef110& o) : value(o.value) {}
 };
 
-struct UnkQuat_7100079e70 {
-    f32 x, y, z, w;
-};
 struct UnkQuatToMat;
 struct UnkProbeOwner_l9ee384;
 struct UnkSelf_l9eef24;

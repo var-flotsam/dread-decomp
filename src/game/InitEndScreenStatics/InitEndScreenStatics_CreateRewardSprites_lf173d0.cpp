@@ -9,6 +9,7 @@
 #include "game/UnkGuiRoot.h"
 #include "game/UnkGuiSprite.h"
 #include "game/UnkRenderManager.h"
+#include "game/UnkRewardEntry_b0242.h"
 #include "game/UnkTU2744.h"
 #include "game/UnkTU2747.h"
 #include "game/UnkTU315.h"
@@ -21,12 +22,6 @@ using base::global::CStrId;
 extern "C" int sprintf(char* buf, const char* fmt, ...);
 void fn_7100f15530(u32 mode);
 void fn_7100f15e30(u32 mode);
-
-struct UnkRewardEntry_b0242 {
-    s32 field_0x0;
-    s32 kind;  // 0x4
-    u8 pad_0x8[0xc];
-};
 
 struct UnkRewardsMode_b0242 {
     u8 pad_0x0[0x50];

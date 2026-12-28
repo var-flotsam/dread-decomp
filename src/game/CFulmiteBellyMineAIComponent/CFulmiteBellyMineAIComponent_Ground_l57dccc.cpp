@@ -7,6 +7,9 @@
 #include "base/math/Matrix44.h"
 #include "game/UnkAssignedSlot.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkHitRefA_ovb0198u.h"
+#include "game/UnkHitRefB_ovb0198u.h"
+#include "game/UnkHitVec_ovb0198u.h"
 #include "game/UnkTU2510.h"
 #include "game/UnkTU365.h"
 #include "game_s2/UnkParams.h"
@@ -14,77 +17,6 @@
 
 using base::math::CVector2D;
 using base::math::CVector3D;
-
-// A reference to a counted object (base::RefCounted), released when the count drops to zero.
-struct UnkHitRefA_ovb0198u {
-    base::RefCounted* ptr;
-
-    UnkHitRefA_ovb0198u() : ptr(nullptr) {}
-    UnkHitRefA_ovb0198u(const UnkHitRefA_ovb0198u& other) : ptr(nullptr) { Set(other.ptr); }
-    ~UnkHitRefA_ovb0198u() {
-        if (base::RefCounted* p = ptr) {
-            if (--p->ref_count == 0)
-                p->Delete();
-        }
-    }
-    UnkHitRefA_ovb0198u& operator=(const UnkHitRefA_ovb0198u& other) {
-        fn_71002a5d1c(reinterpret_cast<UnkAssignedSlot*>(this), reinterpret_cast<const UnkAssignedSlot*>(&other));
-        return *this;
-    }
-    void Set(base::RefCounted* p) {
-        if (ptr != p) {
-            if (p)
-                ++p->ref_count;
-            if (base::RefCounted* old = ptr) {
-                if (--old->ref_count == 0)
-                    old->Delete();
-            }
-            ptr = p;
-        }
-    }
-};
-struct UnkHitRefB_ovb0198u {
-    base::RefCounted* ptr;
-
-    UnkHitRefB_ovb0198u() : ptr(nullptr) {}
-    UnkHitRefB_ovb0198u(const UnkHitRefB_ovb0198u& other) : ptr(nullptr) { Set(other.ptr); }
-    ~UnkHitRefB_ovb0198u() {
-        if (base::RefCounted* p = ptr) {
-            if (--p->ref_count == 0)
-                p->Delete();
-        }
-    }
-    UnkHitRefB_ovb0198u& operator=(const UnkHitRefB_ovb0198u& other) {
-        fn_71002a5d1c(reinterpret_cast<UnkAssignedSlot*>(this), reinterpret_cast<const UnkAssignedSlot*>(&other));
-        return *this;
-    }
-    void Set(base::RefCounted* p) {
-        if (ptr != p) {
-            if (p)
-                ++p->ref_count;
-            if (base::RefCounted* old = ptr) {
-                if (--old->ref_count == 0)
-                    old->Delete();
-            }
-            ptr = p;
-        }
-    }
-};
-
-// A vector copied component by component.
-struct UnkHitVec_ovb0198u {
-    f32 x, y, z;
-
-    UnkHitVec_ovb0198u() {}
-    UnkHitVec_ovb0198u(f32 x_, f32 y_, f32 z_) : x(x_), y(y_), z(z_) {}
-    UnkHitVec_ovb0198u(const UnkHitVec_ovb0198u& o) : x(o.x), y(o.y), z(o.z) {}
-    UnkHitVec_ovb0198u& operator=(const UnkHitVec_ovb0198u& o) {
-        x = o.x;
-        y = o.y;
-        z = o.z;
-        return *this;
-    }
-};
 
 // A collision hit (0x48 bytes): the object hit and a second reference, an id, the point, the
 // reversed normal and the normal, and flags.
