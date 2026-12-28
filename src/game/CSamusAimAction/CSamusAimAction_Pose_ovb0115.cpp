@@ -5,12 +5,9 @@
 #include "base/math/Matrix44.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
+#include "game/UnkAimBlendSpace_b8fb48.h"
 #include "game/UnkTU19.h"
 #include "types.h"
-
-struct UnkAimBlendSpace_b8fb48 {
-    virtual const base::reflection::CType* GetClass();
-};
 
 struct UnkAimAnimType_ovb0115 {
     u8 pad_0x0[0x30];

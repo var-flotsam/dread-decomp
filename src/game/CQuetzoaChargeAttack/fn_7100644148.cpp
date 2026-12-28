@@ -11,14 +11,11 @@
 #include "game/CQuetzoaChargeAttack.h"
 #include "game/UnkActor.h"
 #include "game/UnkAnimationComponent.h"
+#include "game/UnkChargeVec_l644148.h"
 #include "game/behaviortree/CSwitchBetweenAIModesAction.h"
 #include "game_s2/UnkParams.h"
 #include "game_s2/UnkSpitAttack.h"
 #include "types.h"
-
-struct UnkChargeVec_l644148 {
-    f32 x, y, z;
-};
 
 // The steering block handed to the owner's navigation (+0x298).
 struct UnkChargeQuery_l644148 {

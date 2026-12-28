@@ -19,6 +19,8 @@
 #include "base/global/CRntVector.h"
 #include "base/math/CVector.h"
 #include "game/UnkActor.h"
+#include "game/UnkCaterzillaActor_ovb0054.h"
+#include "game/UnkCaterzillaTargetRef_ovb0054.h"
 #include "game/UnkTU2523.h"
 #include "game/UnkTU2704.h"
 #include "game/UnkTU341.h"
@@ -166,20 +168,6 @@ void fn_7100a16170(UnkCaterzillaSpawnPoint_ovb0054* self) {
 
 using base::math::CVector2D;
 using base::math::CVector3D;
-
-struct UnkCaterzillaActor_ovb0054 {
-    u8 pad_0x0[0x44];
-    f32 x;  // 0x44
-    u8 pad_0x48[0xc];
-    f32 y;  // 0x54
-    u8 pad_0x58[0xc];
-    f32 z;  // 0x64
-};
-
-struct UnkCaterzillaTargetRef_ovb0054 {
-    u8 pad_0x0[0x10];
-    UnkCaterzillaActor_ovb0054* actor;  // 0x10
-};
 
 struct UnkCaterzillaLink_ovb0054 {
     u8 pad_0x0[0x8];

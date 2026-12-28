@@ -6,6 +6,7 @@
 #include "game/CAbilityShinespark.h"
 #include "game/CCharacterMovement.h"
 #include "game/UnkActor.h"
+#include "game/UnkChargeVec_l644148.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkMatrix44_7100078c9c.h"
 #include "game/UnkTU2510.h"
@@ -18,10 +19,6 @@
 
 struct UnkQuetzoaPart_l64b884;
 UnkTree* fn_710110c498(UnkQuetzoaPart_l64b884* part);
-
-struct UnkChargeVec_l644148 {
-    f32 x, y, z;
-};
 
 struct UnkChargeAnim_l644148 {
     u8 pad_0x0[0x30];

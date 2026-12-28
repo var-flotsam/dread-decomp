@@ -14,6 +14,7 @@
 #include "game/CFrozenAsPlatformComponent.h"
 #include "game/CMovementComponent.h"
 #include "game/CSceneComponent.h"
+#include "game/UnkAreaFXNames.h"
 #include "game/UnkCollisionRecord.h"
 #include "game/UnkTU54.h"
 #include "game/UnkTimelineComponent.h"
@@ -34,12 +35,6 @@ void fn_710088c1b8(char* self);
 struct UnkAreaFXColl_ovb0081;
 void CAreaFXComponent_ReleaseColliderList(UnkAreaFXColl_ovb0081* self);
 char* fn_71007fae70(char* p0);
-
-// The effect ids: one at +0x20, the numbered ones from +0x30.
-struct UnkAreaFXNames {
-    u64 pad_0x0[6];
-    u64 names[20];  // 0x30
-};
 
 static inline const CStrId* AsId_l801b78(const u64* name) {
     return reinterpret_cast<const CStrId*>(name);

@@ -5,15 +5,11 @@
 #include "game/CAreaFXComponent.h"
 #include "game/CCollisionComponent.h"
 #include "game/CFrozenAsPlatformComponent.h"
+#include "game/UnkAreaFXNames.h"
 #include "game/UnkGameManagerIdTable.h"
 #include "types.h"
 
 using base::global::CStrId;
-
-struct UnkAreaFXNames {
-    u64 pad_0x0[6];
-    u64 names[20];  // 0x30
-};
 
 struct UnkFXObject;
 struct UnkFXManager;

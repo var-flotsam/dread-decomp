@@ -9,6 +9,7 @@
 #include "base/reflection/UnkReflValue.h"
 #include "game/CEnemyMovement.h"
 #include "game/UnkAIComponent.h"
+#include "game/UnkAIPathFollower.h"
 #include "game/UnkActor.h"
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkNavMeshHit.h"
@@ -24,17 +25,6 @@ using base::reflection::UnkReflValue;
 extern void* g_unk_7101a25b60[];
 
 struct UnkAIComponentVtbl;
-
-// The follower at +0x68 of the component: it is ready when its count is above one, or one with
-// its flag clear.
-struct UnkAIPathFollower {
-    u8 pad_0x0[0x8];
-    u32 count;
-    u8 pad_0xc[0x20];
-    u8 flag;
-
-    bool IsReady() const { return count != (u32)((count != 0) & !flag); }
-};
 
 struct UnkAIPathFlags;
 

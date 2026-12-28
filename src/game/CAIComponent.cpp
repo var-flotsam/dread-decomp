@@ -11,6 +11,7 @@
 #include "base/global/CRntVector.h"
 #include "base/math/CVector.h"
 #include "game/CCharacterMovement.h"
+#include "game/UnkAIPathFollower.h"
 #include "game/UnkAIPathSearch.h"
 #include "game/UnkAIReach.h"
 #include "game/UnkActor.h"
@@ -123,17 +124,6 @@ struct UnkAIPathHits {
 struct UnkAIPathPoint_CAIComponent {
     f32 x, y;
     bool set;
-};
-
-// The follower at +0x68 of the component: it is ready when its count is above one, or one with
-// its flag clear.
-struct UnkAIPathFollower {
-    u8 pad_0x0[0x8];
-    u32 count;
-    u8 pad_0xc[0x20];
-    u8 flag;
-
-    bool IsReady() const { return count != (u32)((count != 0) & !flag); }
 };
 
 struct UnkAIPathFlags {

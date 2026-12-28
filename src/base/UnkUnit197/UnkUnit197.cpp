@@ -2,11 +2,8 @@
 // bytes) that builds a 4x4 matrix from them (fn_71000797b4) into a target at +0x20.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkMatrix44_197.h"
+#include "game/UnkVec3_197.h"
 #include "types.h"
-
-struct UnkVec3_197 {
-    f32 x, y, z;
-};
 
 UnkMatrix44_197 fn_71000797b4(const UnkVec3_197* a, const UnkVec3_197* b, const UnkVec3_197* c);
 

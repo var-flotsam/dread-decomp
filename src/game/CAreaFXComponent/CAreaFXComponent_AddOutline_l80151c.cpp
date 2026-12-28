@@ -6,6 +6,7 @@
 #include "game/CAreaFXComponent.h"
 #include "game/CCollisionComponent.h"
 #include "game/CFrozenAsPlatformComponent.h"
+#include "game/UnkAreaFXNames.h"
 #include "game/UnkGameManagerIdTable.h"
 #include "game/UnkTU108.h"
 #include "game/UnkTileOutline.h"
@@ -16,12 +17,6 @@ using base::global::CStrId;
 
 struct UnkTileOutlines;
 struct UnkVec3_71003e6530;
-
-// The outline names: twenty string ids after 0x30 bytes of other statics.
-struct UnkAreaFXNames {
-    u64 pad_0x0[6];
-    u64 names[20];  // 0x30
-};
 
 // The shape a layer entry draws; kind 16 is an outline list.
 struct UnkShape_l80151c {

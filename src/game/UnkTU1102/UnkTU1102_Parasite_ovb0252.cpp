@@ -19,6 +19,7 @@
 #include "game/UnkSwitchObject.h"
 #include "game/UnkTU1102.h"
 #include "game/UnkXParasiteKeyed_8208.h"
+#include "game/UnkXParasitePartHandle_8208.h"
 #include "game/UnkXParasiteResult.h"
 #include "game/UnkTU134.h"
 #include "game/UnkTU2523.h"
@@ -148,11 +149,6 @@ struct UnkRinkaControl_ruc;
 struct UnkRinkaControl_ovb0090;
 struct UnkRinkaEntry_ruc;
 struct UnkFxObject_ovb0041;
-
-struct UnkXParasitePartHandle_8208 {
-    u8 pad_0x0[0xb];
-    u8 field_0xb;
-};
 
 using base::math::CVector3D;
 

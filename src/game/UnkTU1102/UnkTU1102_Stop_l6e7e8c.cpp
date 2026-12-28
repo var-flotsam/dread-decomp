@@ -16,12 +16,8 @@
 #include "game/UnkTimelineComponent.h"
 #include "game/UnkXParasiteAI.h"
 #include "game/UnkXParasiteKeyed_8208.h"
+#include "game/UnkXParasitePartHandle_8208.h"
 #include "types.h"
-
-struct UnkXParasitePartHandle_8208 {
-    u8 pad_0x0[0xb];
-    u8 field_0xb;
-};
 
 extern const u64 g_unk_710164a838;
 extern UnkSpawnGroupKey g_unk_717270b8b0 __attribute__((visibility("hidden")));

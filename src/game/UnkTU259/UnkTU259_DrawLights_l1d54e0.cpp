@@ -25,17 +25,12 @@
 #include "game/UnkTU308.h"
 #include "game/UnkTU54.h"
 #include "game/UnkVec3fOps.h"
+#include "game/UnkVec4f.h"
 #include "types.h"
 
 using base::global::CStrId;
 using base::math::Matrix44;
 using base::math::Vector3;
-
-struct UnkVec4f {
-    f32 x, y, z, w;
-    UnkVec4f() {}
-    UnkVec4f(const UnkVec4f& o) : x(o.x), y(o.y), z(o.z), w(o.w) {}
-};
 
 struct UnkLightOwner_l1c7830;
 struct UnkView_l1c7830;

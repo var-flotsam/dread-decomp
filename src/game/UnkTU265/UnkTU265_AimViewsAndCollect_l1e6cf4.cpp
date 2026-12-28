@@ -9,16 +9,13 @@
 #include "game/UnkTU265.h"
 #include "game/UnkTU308.h"
 #include "game/UnkTU54.h"
+#include "game/UnkVec3_197.h"
 #include "game/UnkVec3fOps.h"
 #include "types.h"
 
 using base::global::CRntVector;
 
 bool fn_7100216c2c(const UnkSphere* a, const UnkSphere* b);
-
-struct UnkVec3_197 {
-    f32 x, y, z;
-};
 
 UnkMatrix44_197 fn_71000797b4(const UnkVec3_197* a, const UnkVec3_197* b, const UnkVec3_197* c);
 

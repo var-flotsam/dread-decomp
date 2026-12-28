@@ -3,6 +3,7 @@
 #include "base/UnkCountedDeferredSet.h"
 #include "base/core/CAsset.h"
 #include "base/global/CRntVector.h"
+#include "game/UnkAnimResRef_b52.h"
 #include "types.h"
 
 struct UnkOwner_710070f240;  // src/game_lo/fn_710070f240.cpp
@@ -21,30 +22,6 @@ void fn_7101178e08(UnkAnimComponent_b52* self, u32 value, bool apply, bool flag,
     if (apply)
         CAnimationComponent_ResendActionsToAllTracks(self, flag, time);
 }
-
-// A counted reference whose move constructor starts empty and assigns: it takes a new reference to the other's
-// resource (the other keeps its own until it is destroyed).
-struct UnkAnimResRef_b52 {
-    base::core::CAsset* ptr;
-
-    UnkAnimResRef_b52(UnkAnimResRef_b52&& other) {
-        ptr = nullptr;
-        if (ptr != other.ptr) {
-            base::core::CAsset* p = other.ptr;
-            if (p)
-                ++p->ref_count;
-            base::core::CAsset* old = ptr;
-            if (old && --old->ref_count == 0)
-                fn_710001737c(old);
-            ptr = p;
-        }
-    }
-    ~UnkAnimResRef_b52() {
-        base::core::CAsset* p = ptr;
-        if (p && --p->ref_count == 0)
-            fn_710001737c(p);
-    }
-};
 
 // Grows the array of resource references to `capacity` elements (base::global::CRntVector's Reserve, written
 // out: the element type's move and destroy).

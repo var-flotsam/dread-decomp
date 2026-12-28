@@ -3,11 +3,8 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/Matrix44.h"
 #include "game/UnkMatrix44_197.h"
+#include "game/UnkVec3_197.h"
 #include "types.h"
-
-struct UnkVec3_197 {
-    f32 x, y, z;
-};
 
 // The product (fn_71000127c8), returned as the callers' matrix type.
 using UnkMatrixProductFn_l0797b4 = UnkMatrix44_197 (*)(const base::math::Matrix44&, const base::math::Matrix44&);

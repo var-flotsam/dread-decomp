@@ -5,13 +5,10 @@
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/CAIAimAction.h"
+#include "game/UnkAimBlendSpace_b8fb48.h"
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkTU19.h"
 #include "types.h"
-
-struct UnkAimBlendSpace_b8fb48 {
-    virtual const base::reflection::CType* GetClass();
-};
 
 struct UnkAIAimAction_lb8fa7c {
     u8 pad_0x0[0xc0];
