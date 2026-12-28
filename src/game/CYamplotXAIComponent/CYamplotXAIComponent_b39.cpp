@@ -18,8 +18,20 @@ struct UnkZero16_yxa {
     u64 words[2];
 };
 
-struct UnkZero48_yxa {
-    u32 words[12];
+struct UnkYamplotXAI_yxa;
+
+struct UnkYamplotCallback_yxa {
+    UnkYamplotXAI_yxa* object;
+    void (*function)(UnkYamplotXAI_yxa* self);
+};
+
+struct UnkHitTail_yxa {
+    f32 field_0x0[3];
+    f32 field_0xc[3];
+    f32 field_0x18[3];
+    u32 field_0x24;
+    u32 field_0x28;
+    u32 field_0x2c;
 };
 
 struct UnkYamplotXAI_yxa {
@@ -28,13 +40,13 @@ struct UnkYamplotXAI_yxa {
     u8 field_0x146c8[0x30];
     u8 field_0x146f8[0x30];
     u8 pad_0x14728[8];
-    UnkZero16_yxa field_0x14730;
+    UnkYamplotCallback_yxa field_0x14730;
     u8 pad_0x14740[0x30];
     UnkZero16_yxa field_0x14770;
     s32 field_0x14780;
-    UnkZero48_yxa field_0x14784;
+    UnkHitTail_yxa field_0x14784;
     u8 pad_0x147b4[0x14];
-    u8 field_0x147c8[0x100];
+    UnkObject_0x100 field_0x147c8;
     u32 field_0x148c8;
 
     void vf_0x18() { reinterpret_cast<void (*)(UnkYamplotXAI_yxa*)>(vtable[0x18 / 8])(this); }
@@ -47,11 +59,12 @@ void fn_71006f3190(UnkYamplotXAI_yxa* self) {
     self->vtable = g_unk_7101a6ae18 + 2;
     fn_71006ec9f0(self->field_0x146c8);
     fn_71006ed608(self->field_0x146f8);
-    self->field_0x14730 = {};
+    self->field_0x14730.object = nullptr;
+    self->field_0x14730.function = nullptr;
     self->field_0x14770 = {};
     self->field_0x14780 = -1;
     self->field_0x14784 = {};
-    fn_71002b57bc(reinterpret_cast<UnkObject_0x100*>(self->field_0x147c8));
+    fn_71002b57bc(&self->field_0x147c8);
     self->field_0x148c8 = 0;
     self->vf_0x18();
 }
