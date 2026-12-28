@@ -29,7 +29,8 @@ struct UnkFadeInit {
     f32 field_0x328;       // 0x328
     u8 block_0x32c[0x19];  // 0x32c
     u8 pad_0x345[3];
-    u64 zero_0x348[0x1d];  // 0x348
+    f32 progress[29];      // 0x348
+    f32 duration[29];      // 0x3bc
     bool done[29];         // 0x430
 };
 static_assert(__builtin_offsetof(UnkFadeInit, path) == 0x278, "layout");
@@ -38,7 +39,8 @@ static_assert(__builtin_offsetof(UnkFadeInit, done) == 0x430, "layout");
 // NON_MATCHING(minor): the same instructions in another order or with other registers; passes tools/equiv_test.py.
 void fn_7100f97d90(void* state) {
     UnkFadeInit* s = static_cast<UnkFadeInit*>(state);
-    __builtin_memset(s->field_0x0, 0, sizeof(s->field_0x0));
+    for (f32& v : s->field_0x0)
+        v = 0.0f;
     s->field_0x30[0] = 1.0f;
     s->field_0x30[1] = 1.0f;
     s->field_0x30[2] = 1.0f;
@@ -62,6 +64,10 @@ void fn_7100f97d90(void* state) {
     s->field_0x320[1] = 1.0f;
     s->field_0x328 = 1.0f;
     __builtin_memset(s->block_0x32c, 0, sizeof(s->block_0x32c));
-    __builtin_memset(s->zero_0x348, 0, sizeof(s->zero_0x348));
-    __builtin_memset(s->done, 1, sizeof(s->done));
+    for (f32& p : s->progress)
+        p = 0.0f;
+    for (f32& d : s->duration)
+        d = 0.0f;
+    for (bool& d : s->done)
+        d = true;
 }

@@ -32,7 +32,14 @@ static_assert(__builtin_offsetof(UnkScreenFade, field_0x28) == 0x28, "UnkScreenF
 void fn_7101053650(UnkScreenFade* self, u32 layer, bool enabled) {
     self->enabled = enabled;
     self->armed = false;
-    __builtin_memset(&self->r, 0, 0x20);
+    self->r = 0.0f;
+    self->g = 0.0f;
+    self->b = 0.0f;
+    self->a = 0.0f;
+    self->duration = 0.0f;
+    self->delay = 0.0f;
+    self->elapsed = 0.0f;
+    self->field_0x28 = 0;
     UnkRenderManager* render = g_unk_7101d47300;
     UnkFadeTarget* node;
     {

@@ -25,7 +25,8 @@ void fn_710014a32c(UnkMatrixApplier_ovb0176* self) {
     self->field_0x10 = nullptr;
     self->vtable = g_unk_7101a1cd78 + 0x10;
     f32* m = self->matrix.m;
-    __builtin_memset(m, 0, sizeof(self->matrix));
+    for (u32 i = 0; i < 16; ++i)
+        m[i] = 0.0f;
     m[15] = 1.0f;
     m[10] = 1.0f;
     m[5] = 1.0f;

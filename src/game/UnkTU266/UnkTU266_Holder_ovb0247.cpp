@@ -53,9 +53,12 @@ void fn_71001e74bc(UnkHolder_b0247* self) {
     self->field_0x38 = 0;
     self->field_0x40 = 0;
     self->field_0x20 = 0;
-    __builtin_memset(&self->field_0x10, 0, 16);
-    __builtin_memset(&self->field_0x48, 0, 16);
-    __builtin_memset(&self->field_0x58, 0, 16);
+    self->field_0x10 = 0;
+    self->field_0x18 = 0;
+    self->field_0x48 = 0;
+    self->field_0x50 = 0;
+    self->field_0x58 = 0;
+    self->field_0x60 = 0;
     self->field_0x68 = 1.0f;
     self->matrix = base::math::Matrix44{};
     self->matrix.m[15] = 1.0f;

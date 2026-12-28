@@ -27,8 +27,7 @@ struct UnkHandleSlotsB_b0169 {
                 if (*p == h) {
                     used = --n;
                     UnkHandle* last = slots[n];
-                    // Untyped store: the original reloads the count after it.
-                    __builtin_memcpy(p, &last, sizeof(last));
+                    *p = last;
                     slots[used] = h;
                     break;
                 }
@@ -60,8 +59,7 @@ struct UnkHandlePool_b0169 {
                 if (*p == h) {
                     used = --n;
                     UnkHandle* last = slots[n];
-                    // Untyped store: the original reloads the count after it.
-                    __builtin_memcpy(p, &last, sizeof(last));
+                    *p = last;
                     slots[used] = h;
                     break;
                 }
@@ -72,7 +70,8 @@ struct UnkHandlePool_b0169 {
     void ReleaseAll() {
         for (u64 i = 0; i < use_count; ++i) {
             Release(uses[i].handle);
-            __builtin_memset(&uses[i], 0, sizeof(uses[i]));
+            uses[i].handle = nullptr;
+            uses[i].owner = nullptr;
         }
     }
 };

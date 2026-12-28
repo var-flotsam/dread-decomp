@@ -70,17 +70,21 @@ struct UnkDoorHandle_b0251 {
     };
 };
 
-// The handle and source are given as raw byte offsets of the door, so the address calculations stay
-// separate from the member reads.
-static inline void ResolveHandle_b0251(void* door, u32 state_off, u32 source_off, u32 handle_off) {
-    s32* state = reinterpret_cast<s32*>(static_cast<u8*>(door) + state_off);
-    if (*state == 1) {
+struct UnkDoorSlot_b0251 {
+    u8 source[0x28];
+    s32 state;  // 0x28
+    u8 pad_0x2c[4];
+    UnkDoorHandle_b0251 handle;  // 0x30
+};
+
+static inline void ResolveHandle_b0251(UnkDoorSlot_b0251* slot) {
+    if (slot->state == 1) {
         {
-            UnkRef r = fn_7100353be8(static_cast<u8*>(door) + source_off);
-            fn_710031d208(reinterpret_cast<base::CountedRef*>(static_cast<u8*>(door) + handle_off),
+            UnkRef r = fn_7100353be8(slot->source);
+            fn_710031d208(reinterpret_cast<base::CountedRef*>(&slot->handle),
                           reinterpret_cast<const base::CountedRef*>(&r));
         }
-        *state = 2;
+        slot->state = 2;
     }
 }
 
@@ -353,15 +357,9 @@ bool IsPlayerOutsideDoorBounds(UnkDoorLife* door) {
 
 struct UnkDoorHandles_b0251 {
     u8 pad_0x0[0x390];
-    u8 source_a[0x28];
-    s32 state_a;
-    u8 pad_0x3bc[4];
-    UnkDoorHandle_b0251 handle_a;
+    UnkDoorSlot_b0251 a;
     u8 pad_0x3c8[8];
-    u8 source_b[0x28];
-    s32 state_b;
-    u8 pad_0x3fc[4];
-    UnkDoorHandle_b0251 handle_b;
+    UnkDoorSlot_b0251 b;
     u8 pad_0x408[0x430 - 0x408];
     UnkDoorState_b0251* current;
     u8 pad_0x438[0xa14 - 0x438];
@@ -377,21 +375,21 @@ static inline void Drop_b0251(UnkDoorHandle_b0251* handle) {
 }
 
 bool fn_71008d1c50(UnkDoorHandles_b0251* self, void* target) {
-    ResolveHandle_b0251(self, 0x3b8, 0x390, 0x3c0);
+    ResolveHandle_b0251(&self->a);
     bool a = false;
     {
-        void* held = self->handle_a.ptr ? self->handle_a.ptr->object : nullptr;
+        void* held = self->a.handle.ptr ? self->a.handle.ptr->object : nullptr;
         if (held == target) {
-            Drop_b0251(&self->handle_a);
+            Drop_b0251(&self->a.handle);
             a = true;
-            self->state_a = 0;
+            self->a.state = 0;
         }
     }
-    ResolveHandle_b0251(self, 0x3f8, 0x3d0, 0x400);
-    void* held = self->handle_b.ptr ? self->handle_b.ptr->object : nullptr;
+    ResolveHandle_b0251(&self->b);
+    void* held = self->b.handle.ptr ? self->b.handle.ptr->object : nullptr;
     if (held == target) {
-        Drop_b0251(&self->handle_b);
-        self->state_b = 0;
+        Drop_b0251(&self->b.handle);
+        self->b.state = 0;
     } else if (!a) {
         return false;
     }

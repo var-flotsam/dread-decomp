@@ -221,7 +221,7 @@ bool fn_7100fab880(UnkNameSet_ovb0259* self_, bool flag) {
     kinds->Reserve(c);
     CStrId* slot = &self->data[self->count];
     StringPoolEntry* d = key.data;
-    __builtin_memcpy(slot, &d, 8);
+    slot->data = d;
     if (&g_string_pool->empty != d)
         ++d->ref_count;
     ++self->count;

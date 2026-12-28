@@ -119,7 +119,9 @@ void fn_7100e5dd0c(UnkStrIdVecMap_b0223* map) {
             dst->field_0x14 = src->field_0x14;
             dst->flags = src->flags;
             dst->allocator = src->allocator;
-            __builtin_memset(src, 0, 16);
+            src->data = nullptr;
+            src->count = 0;
+            src->capacity = 0;
         }
         self->allocator->Free(self->values);
     }

@@ -37,7 +37,10 @@ void fn_7100d9bffc(UnkRecord_ovb0259* self, void*) {
         base::global::EnsureStringPool();
     self->id_0x10.data = &g_string_pool->empty;
     self->flag_0x5f = false;
-    __builtin_memset(&self->field_0x18[0], 0, 0x38);
+    for (u32 i = 0; i < 6; ++i)
+        self->field_0x18[i] = 0.0f;
+    self->vec_0x30 = {};
+    self->vec_0x40 = {};
 }
 
 UnkRecord_ovb0259* fn_7100d9b27c(UnkRecord_ovb0259* self, UnkRecord_ovb0259* other) {

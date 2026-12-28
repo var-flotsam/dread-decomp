@@ -34,9 +34,11 @@ struct UnkGroundHit_ovb0146 {
     UnkGroundRef_ovb0146 object;
     UnkGroundRef_ovb0146 field_0x8;
     s32 id;
-    f32 values[12];
+    f32 values[10];
+    u32 field_0x3c;
+    u32 field_0x40;
 
-    UnkGroundHit_ovb0146() : id(-1), values() {}
+    UnkGroundHit_ovb0146() : id(-1), values(), field_0x3c(0), field_0x40(0) {}
 };
 
 struct UnkGroundOwner_ovb0146 {
@@ -98,9 +100,9 @@ void fn_7101110030(UnkGroundAI_ovb0146* self) {
         y -= uy * extent;
         z -= uz * extent;
         const base::math::Matrix44& m2 = fn_710002614c(reinterpret_cast<const base::math::Matrix44*>(&self->owner->xform));
-        u32 nx = *reinterpret_cast<const u32*>(&m2.m[1]);
-        u32 ny = *reinterpret_cast<const u32*>(&m2.m[5]);
-        u32 nz = *reinterpret_cast<const u32*>(&m2.m[9]);
+        f32 nx = m2.m[1];
+        f32 ny = m2.m[5];
+        f32 nz = m2.m[9];
         const base::math::Matrix44& m3 = fn_710002614c(reinterpret_cast<const base::math::Matrix44*>(&self->owner->xform));
         f32 dx = -m3.m[1], dy = -m3.m[5], dz = -m3.m[9];
         hit.id = -1;
@@ -110,12 +112,11 @@ void fn_7101110030(UnkGroundAI_ovb0146* self) {
         hit.values[3] = dx;
         hit.values[4] = dy;
         hit.values[5] = dz;
-        __builtin_memcpy(&hit.values[6], &nx, 4);
-        __builtin_memcpy(&hit.values[7], &ny, 4);
-        __builtin_memcpy(&hit.values[8], &nz, 4);
+        hit.values[6] = nx;
+        hit.values[7] = ny;
+        hit.values[8] = nz;
         hit.values[9] = 0.0f;
-        u32 flags = 0x38;
-        __builtin_memcpy(&hit.values[10], &flags, 4);
+        hit.field_0x3c = 0x38;
     }
     movement->vf_0x218(&hit);
     reinterpret_cast<void (*)(void*)>((*reinterpret_cast<void***>(self->owner->ai))[0x3d8 / 8])(self->owner->ai);

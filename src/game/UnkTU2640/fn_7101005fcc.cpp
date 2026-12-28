@@ -31,7 +31,9 @@ struct UnkMapValue_b0213 {
         field_0x1c = o.field_0x1c;
         field_0x20 = o.field_0x20;
         field_0x28 = o.field_0x28;
-        __builtin_memset(&o.ptr, 0, 16);
+        o.ptr = nullptr;
+        o.field_0x10 = 0;
+        o.field_0x14 = 0;
     }
 };
 

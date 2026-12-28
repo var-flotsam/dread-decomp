@@ -66,7 +66,8 @@ void fn_7100194ba4(UnkNode_b0253* self, UnkNode_b0253* other) {
     self->list.allocator = other->list.allocator;
     __builtin_memset(&other->list, 0, 0x10);
     __builtin_memset(&other->field_0x0, 0, 0x18);
-    __builtin_memset(&other->field_0x58, 0, 0x10);
+    other->field_0x58 = nullptr;
+    other->field_0x60 = nullptr;
 }
 
 struct UnkXformOwner_b0253 {

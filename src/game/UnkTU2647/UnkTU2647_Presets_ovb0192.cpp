@@ -77,8 +77,7 @@ struct UnkPresetList_b0192 {
 struct UnkAudioPresetPair_b0192 {
     UnkPresetList_b0192 first;
     UnkPresetList_b0192 second;
-    UnkAudioPresetPair_b0192() {
-        __builtin_memset(this, 0, sizeof(*this));
+    UnkAudioPresetPair_b0192() : first(), second() {
         first.Init();
         second.Init();
     }
