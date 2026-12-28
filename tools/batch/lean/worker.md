@@ -200,7 +200,7 @@ their addresses): the tools find padding by those names only. Each function of t
 - Unknown names: `fn_<addr>`, `g_unk_<addr>`, structs `Unk<Something>` with `field_0x<off>` and padding
   `pad_0x<off>[n]`; use `static_assert(__builtin_offsetof(...))` for deep offsets. Name a member
   or type only when the game gives the name (a string, reflection) or the code plainly shows it; when unsure, the
-  placeholder stays. Functions and globals keep the name ctx or the tree gives. Locals, parameters and helper inlines
+  placeholder stays. A comment, too, says only what the game or the code shows. Functions and globals keep the name ctx or the tree gives. Locals, parameters and helper inlines
   are named for what the function does with them.
 - Types from "types.h" (u8..u64, s8..s64, f32, f64). Headers are relative to include/.
 - Real control flow, structs with typed fields, no pointer arithmetic soup. Never copy disassembly or

@@ -11,7 +11,8 @@ is its `--help`. Once per clone: `git config core.hooksPath tools/hooks && git s
 
 - **Goal.** Anyone builds a native port from their own files; the project hosts none. No translation layer in the
   product: lifts are scaffolding and shrink to zero. `nn::atk` is decompiled too.
-- **Done** = matching or verified equivalent; steer by it. **Complete** = matching and readable.
+- **Done** = matching or verified equivalent; steer by it. **Complete** = matching and real source, with nothing in
+  it false: each name is proven or plainly shown as unknown. Names the compiler threw away are not required.
 - **Proof tiers.** 1: a byte match, tried first. 2: a registers-or-order difference `tools/equiv_test.py` records as
   `proved`; its match is then the permuter's job, not a model's. 3: anything else, never done. The proof machinery
   is frozen unless a counted row is shown wrong.
@@ -53,8 +54,9 @@ Agents run on Sonnet and Opus, never Fable.
 1. **Keep every worker slot full.** Refill as each worker returns; when a batch's queue runs dry, fill the slots from
    the next one, in its own worktree. Only `check.py`, generators and `merge.sh` run one at a time.
 2. **Land what is finished.** Drafts that already match or are proved come before new attempts at others.
-3. **Match** any `U` function, by similarity to matched code, and the `M` last mile; the minors stay parked. When
-   several drafts stop on one cause, give the cause one Opus job.
+3. **Match** any `U` function, the biggest and the boot path first, and the `M` last mile; the minors stay parked. No
+   function has a limit of tries, but a retry needs something new to go on. When a round lands fewer than one in ten,
+   finish it and ask the owner before the next. When several drafts stop on one cause, give the cause one Opus job.
 4. **Make generated and lifted code readable** through the generator or its data tables, so a whole family reads as
    source at once: most bytes first (`src/lifted/` is the largest), byte-identical after each change; a `src/reflection/`
    family then gets its read.
@@ -64,9 +66,10 @@ Agents run on Sonnet and Opus, never Fable.
 
 ## State and handoffs
 
-- **One state file,** `build/coordinator-state.md` in the main checkout: `main`'s head; each open batch and job
-  (worktree, branch, tag, step); what is next, in order; functions held and why; what needs the owner. Update it
-  whenever one changes, so a crash loses one step at most. It is untracked: read it before you rewrite it.
+- **One state file,** `build/coordinator-state.md` in the main checkout (in the cloud, `decomp-lanes/`
+  in the project's shared folder): `main`'s head; each open batch and job (worktree, branch, tag, step); what is
+  next, in order; functions held and why; what needs the owner. Update it whenever one changes, so a crash loses one
+  step at most. It is untracked: read it before you rewrite it.
 - **Starting,** whether new, after a restart or after compaction: read it, and `COORDINATOR.md` if a batch is open;
   check it against `git fetch`, the open pull requests, `git worktree list` and each batch's `build/lean/queue.json`;
   then go on with what is next.
@@ -88,7 +91,8 @@ Agents run on Sonnet and Opus, never Fable.
 - Push only `claude/*` branches of var-flotsam/dread-decomp, never to its archive or to MPT-Decomp.
 - **The coordinator merges its own work,** one pull request at a time, only with
   `bash .claude/skills/dread-merge/merge.sh <n>`: `policy`, `compile` and `check` green on the current head, and
-  `CLEAN`. If it stops, say why. A pull request touching `.claude/settings.json` or `tools/hooks/` waits for the
+  `CLEAN`. If it stops, say why. From the cloud, where the self-hosted `check` is off: `docs/maintaining.md`,
+  "Merging from the cloud". A pull request touching `.claude/settings.json` or `tools/hooks/` waits for the
   owner's review.
 - Fix or revert a red `main` before the next merge. A nightly full check that has not passed for two days comes before
   other tool work: only it catches a fault in `check.py`'s cache.
@@ -99,10 +103,11 @@ The detail is in `.claude/skills/dread-match`, `CONTRIBUTING.md` and `docs/refer
 
 - **Generated sources** (`.gitattributes` lists them) are regenerated only through
   `tools/verify.py --regen`, never hand-edited; a `RELOC` line in one is a generator bug.
-- **Names.** Unless the game gives it or the code plainly shows it, a placeholder (`fn_<addr>`, `UnkStruct_0x40`,
-  `field_0x18`). Real ones come from RTTI, reflection, strings, mercury-engine-data-structures or, for `nn::atk`, its
-  relatives with symbols; an inferred one only through `tools/rename.py`, and it is uncertain until its evidence ends
-  in `(checked #N)`. A member the binary gives no meaning for is a "Documented unknown", with a row in
+- **Names.** A new name or comment only when the game or the code proves it; else a placeholder (`fn_<addr>`,
+  `UnkStruct_0x40`, `field_0x18`) and no comment. Proving is no job of its own: whoever finishes the code does it.
+  Real ones come from RTTI, reflection, strings, mercury-engine-data-structures or, for `nn::atk`, its relatives with
+  symbols; an inferred one only through `tools/rename.py`, and it is uncertain until its evidence ends in
+  `(checked #N)`. A member the binary gives no meaning for is a "Documented unknown", with a row in
   `data/documented_unknowns.csv`.
 - **Matching standard.** `O` means the bytes match and `check.py` passes. A `proved` registers-only function stays in
   `src/`, marked `// NON_MATCHING(minor): <reason>` directly above it; any other new non-match goes to `drafts/`

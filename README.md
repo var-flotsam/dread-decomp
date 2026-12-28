@@ -30,7 +30,8 @@ expected version (`data/hashes.json`) before using it.
 Progress is measured over the game's own code (libraries excluded) by `tools/progress.py`, which
 prints done (matching, or a proved registers-or-order difference), the headline (matched, clean code), read
 and right, and the code not yet decompiled. `--quality` reports matched and readable apart,
-and `--slice boot` the boot path (everything reachable from `nnMain`), which has no priority of its own.
+and `--slice boot` the boot path (everything reachable from `nnMain`), which is matched first, with the
+biggest functions.
 Current numbers, what each part of the tree is and what to work on next are in
 [`docs/HANDOFF.md`](docs/HANDOFF.md); the route from matching source to a running PC build, and
 what it needs, is in [`docs/PORT_PLAN.md`](docs/PORT_PLAN.md); the history is in

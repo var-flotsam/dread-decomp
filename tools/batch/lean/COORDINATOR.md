@@ -19,12 +19,11 @@ with a variable matches none of them and asks for approval, and an unattended ru
    known match as proof). Its `build/` is a real folder of its own: never replace it with a junction to the main
    checkout's `build/` (`drafts.py` resolves paths through it, and a run would read and write the main checkout's
    files). Work only in that worktree from here on.
-2. The queue. `PY tools/batch/lean/prepare.py --all --order nearest --top 100` is a batch: the 100 status-`U`
-   functions most like a matched hand-written one, of any unit, sized from `--min` (24) to `--max` bytes
-   (2000; 0 for no bound; larger functions open one similarity slice at a time, each with its own stop rule), ranked by the best `lined` score `similar.py` finds (recorded in each queue entry as
-   `nearest`; the owner's decision of 2026-12-15: any U function, ranked by similarity, no unit or class of its own
-   and no 400-byte shape). `--addrs FILE` takes a list instead (one hex address per line, or a CSV with an
-   `address` column, such as a ranking's output), and `--sample N` a seeded sample. The tiered recipe
+2. The queue: any status-`U` functions, of any unit, the biggest and the boot path first (owner, 2026-12-24), listed
+   in a file for `PY tools/batch/lean/prepare.py --addrs FILE --order given` (one hex address per line, or a CSV with
+   an `address` column). `--all --order nearest --top 100` queues instead the 100 most like a matched hand-written
+   one, sized from `--min` (24) to `--max` bytes (2000; 0 for no bound), ranked by the best `lined` score
+   `similar.py` finds (recorded in each queue entry as `nearest`), and `--sample N` a seeded sample. The tiered recipe
    (`coord.py`'s docstring): Sonnet first for every function, one Opus retry only for a Sonnet non-match whose
    best reached `--retry-at`, 75% by default; `--per-worker K`, 10 by default, puts up to K functions of one unit
    in a worker's job. `--model X --budget N` gives every function one job on one model instead, with no retry
@@ -279,4 +278,4 @@ changed it since its merge base with `origin/main`, or while a merge, rebase, ch
     came on (`matched_on_attempt`; when matches came on the cap's own attempt, the body says the cap bound and to
     raise it once to measure), the matches with and without a reference (`references`), API-equivalent dollars
     per matched KB, the share spent on jobs where nothing matched, and one recommendation for the next batch's
-    settings. The next batch needs no go-ahead.
+    settings. The next batch needs no go-ahead, unless this one landed fewer than one in ten.

@@ -25,7 +25,8 @@ to be purged from the history.
    `REGRESSION`, `DUPLICATE` or (on hand-written files) `RELOC` lines before you open a PR. A
    function is `O` only when its bytes match *and* every callee, global and GOT slot it names is
    the original's.
-6. Names you can't justify keep address-based placeholders (`fn_7100123456`, `field_0x18`).
+6. Names you can't prove keep address-based placeholders (`fn_7100123456`, `field_0x18`), and a comment says only what
+   the game or the code shows.
    Real names come from RTTI, reflection data, strings or
    [mercury-engine-data-structures](https://github.com/randovania/mercury-engine-data-structures).
    An inferred name or a comment is unchecked, and may be wrong, unless marked `(checked #N)`: a comment at its end,
