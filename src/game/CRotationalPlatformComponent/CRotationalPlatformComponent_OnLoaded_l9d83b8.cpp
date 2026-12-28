@@ -16,6 +16,7 @@
 #include "game/UnkBroadphaseObject.h"
 #include "game/UnkCollisionRecord.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkRotationalPlatformTU.h"
 #include "game/UnkTU372.h"
 #include "game/UnkTU437.h"
 #include "game/UnkTUInit.h"
@@ -25,19 +26,6 @@
 #include "types.h"
 
 using base::global::CStrId;
-
-// The unit's data (its statics, merged into one block).
-struct UnkRotationalPlatformTU {
-    UnkTUHeader header;
-    u64 field_0x18;
-    CStrId player_detector_right;  // 0x20
-    CStrId player_detector_left;   // 0x28
-    CStrId collision_opened;       // 0x30
-    CStrId collision_closed;       // 0x38
-    CStrId initial;                // 0x40
-    CStrId finished;               // 0x48
-    UnkReflType type;              // 0x50
-};
 
 struct UnkRefl_fn_71009d8744;
 extern template bool base::reflection::refl_InitPropertyBlackboardIds<UnkRefl_fn_71009d8744>(

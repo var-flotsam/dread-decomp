@@ -4,6 +4,7 @@
 #include "base/math/CVector.h"
 #include "game/CAbilityShinespark.h"
 #include "game/CQuetzoaEnergyWaveAttack.h"
+#include "game/UnkEnergyWaveAttack_ovb0102.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkMatrix44_7100078c9c.h"
 #include "game/UnkTU2702.h"
@@ -15,10 +16,6 @@
 #include "types.h"
 
 struct UnkQuetzoaPart_l64b884;
-
-struct UnkVec3_ovb0102 {
-    f32 x, y, z;
-};
 
 // What a hit record points at: its flags come from virtual slot 0x58.
 struct UnkWaveHitTarget_l6457c4 {

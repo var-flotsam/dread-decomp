@@ -8,6 +8,7 @@
 #include "game/CCharacterMovement.h"
 #include "game/UnkCollisionRecord.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkMatrix44_7100078c9c.h"
 #include "game/UnkTU2553.h"
 #include "game/UnkTU365.h"
 #include "game/UnkTU54.h"
@@ -21,10 +22,6 @@ using base::global::CStrId;
 using base::math::CVector2D;
 using base::math::CVector3D;
 using base::math::Vector3;
-
-struct UnkMatrix44_7100078c9c {
-    f32 m[16];
-};
 
 extern void* g_unk_7101a84990[];  // A vtable.
 

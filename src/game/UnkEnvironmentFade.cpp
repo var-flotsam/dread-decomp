@@ -25,7 +25,7 @@ using base::global::StringPoolEntry;
 using base::global::StringPool;
 
 // The colours faded are vectors: their assignment is the vector's (fn_710007b518, as
-// src/game/CMinimapManager.cpp's colour), and a local one is zeroed and copied member-wise as the
+// include/game/UnkMinimapDraw.h's colour), and a local one is zeroed and copied member-wise as the
 // original's CVector4D is (so one returned by value comes back in memory).
 using UnkEnvFadeColor = base::math::UnkVector4D;
 

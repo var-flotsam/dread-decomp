@@ -7,6 +7,7 @@
 #include "game/CYamplotXAIComponent.h"
 #include "game/UnkBox2D.h"
 #include "game/UnkCollisionRecord.h"
+#include "game/UnkCollisionShape.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTU2510.h"
 #include "game/logic/collision/CAABoxShape2D.h"
@@ -38,9 +39,6 @@ struct UnkBoundsObject_l6efe18 {
     UnkBox3_l6efe18 Bounds() { return field_0x158->vf_0x28(&field_0x158->field_0x8); }
 };
 
-struct UnkCollisionShape {
-    u8 data[0xc0];
-};
 void fn_7100d5e260(UnkCollisionShape* shape, const base::math::Matrix44* xf, const UnkBox2D* box);
 
 struct UnkOwnerSub_l6efe18 {

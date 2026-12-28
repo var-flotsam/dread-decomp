@@ -11,6 +11,7 @@
 #include "base/reflection/UnkReflTypeDtors.h"
 #include "game/CGameManager/CTunableGameManager.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkRefPtrArray.h"
 #include "game/UnkTU2553.h"
 #include "types.h"
 
@@ -75,16 +76,6 @@ struct UnkGraphicSettingsTunable_le06590 : UnkTunable {
 };
 
 // As src/game/GUI/CCustomMarkersDialog/fn_7100afe1d0.cpp defines it.
-struct UnkRefPtr;
-struct UnkRefPtrArray {
-    UnkRefPtr* data;
-    u32 count;
-    u32 capacity;
-    u32 step;
-    bool field_0x14;
-    u32 flags;
-    base::IAllocator* allocator;
-};
 void fn_7100de49cc(UnkRefPtrArray* self);
 
 extern char g_unk_71727be868[];

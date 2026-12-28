@@ -21,7 +21,9 @@
 #include "game/UnkBufferStringPool.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkMinimapCallback.h"
+#include "game/UnkMinimapDraw.h"
 #include "game/UnkMinimapDrawList.h"
+#include "game/UnkMinimapManagerView.h"
 #include "game/UnkMinimapRect.h"
 #include "game/UnkMinimapStatics.h"
 #include "game/UnkMinimapView.h"
@@ -44,41 +46,6 @@
 #include "types.h"
 
 #define HIDDEN __attribute__((visibility("hidden")))
-
-// The vectors and the colour copy word by word; their user-provided copy constructors make
-// by-value arguments go through a temporary passed by address.
-struct UnkMinimapVec2 {
-    f32 x;
-    f32 y;
-    UnkMinimapVec2() {}
-    UnkMinimapVec2(f32 x_, f32 y_) : x(x_), y(y_) {}
-    UnkMinimapVec2(const UnkMinimapVec2& o) {
-        ((a_u32*)this)[0] = ((const a_u32*)&o)[0];
-        ((a_u32*)this)[1] = ((const a_u32*)&o)[1];
-    }
-};
-
-// The colour is a vector (its assignment is the vector's, fn_710007b518).
-struct UnkMinimapColor : base::math::CVector4D {
-    UnkMinimapColor() {
-        x = 0.0f;
-        y = 0.0f;
-        z = 0.0f;
-        w = 0.0f;
-    }
-    UnkMinimapColor(const UnkMinimapVec3& rgb, f32 a_) {
-        x = rgb.x;
-        y = rgb.y;
-        z = rgb.z;
-        w = a_;
-    }
-    UnkMinimapColor(const UnkMinimapColor& o) {
-        ((a_u32*)this)[0] = ((const a_u32*)&o)[0];
-        ((a_u32*)this)[1] = ((const a_u32*)&o)[1];
-        ((a_u32*)this)[2] = ((const a_u32*)&o)[2];
-        ((a_u32*)this)[3] = ((const a_u32*)&o)[3];
-    }
-};
 
 // An item's icon definition: whether it is sized from the item's box (0xb0), which of the
 // owner's two scales it uses (0xb1), and four margins that must all be positive for the boxed
@@ -613,9 +580,6 @@ void fn_7100ea3f7c(UnkMinimapOwner* self) {
         }
     }
 }
-
-void fn_7100eb8cf0(UnkMinimapDrawList* lists0, UnkMinimapDrawList* lists3, UnkMinimapDrawList* lists1,
-                   const void* shape, UnkMinimapColor color, bool flag, f32 size);
 
 // Draws every region's points, then the outline segments that overlap the view (kind 2 dimmed to
 // three quarters, the others at 5% opacity).

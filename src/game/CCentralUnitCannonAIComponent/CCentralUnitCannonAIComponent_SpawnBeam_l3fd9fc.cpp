@@ -8,6 +8,7 @@
 #include "base/reflection/UnkReflStatics.h"
 #include "game/CModelUpdaterComponent.h"
 #include "game/UnkActor.h"
+#include "game/UnkPowerUpLifeType_b52.h"
 #include "game/UnkTU2729.h"
 #include "game/UnkTU344.h"
 #include "game/UnkTU54.h"
@@ -20,10 +21,6 @@ using base::reflection::ReflectedObject;
 struct UnkActorDefFactory;
 struct UnkPowerUpLifeEntry_b52;
 struct UnkEntity;
-
-struct alignas(8) UnkPowerUpLifeType_b52 {
-    u32 id;
-};
 
 struct UnkCannonAI_l3fd9fc {
     u8 pad_0x0[0x30];

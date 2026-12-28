@@ -9,6 +9,7 @@
 #include "game/CMovementComponent.h"
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkSlomoFlags.h"
 #include "game/UnkStaticZero_71726b5354.h"
 #include "game/UnkTU2553.h"
 #include "game/UnkXformNode.h"
@@ -43,13 +44,6 @@ void fn_71010db084(void* unused, void* arg);
 void fn_71010db138(UnkMorphBallMovement_293c* self, UnkMorphBallStep_293c* step, f32 dt);
 void fn_7100301750(CAbilityComponent* self, void* arg);
 extern base::reflection::UnkTunable g_tunable_player_movement;
-
-// The slow motion bytes of the game manager (+0xc4).
-struct UnkSlomoFlags {
-    bool enabled;  // 0xc4
-    u8 unk_0xc5;
-    bool paused;  // 0xc6
-};
 
 // The slow motion tunable: its time scale.
 struct UnkSlomoTunable_l9e2c34 {

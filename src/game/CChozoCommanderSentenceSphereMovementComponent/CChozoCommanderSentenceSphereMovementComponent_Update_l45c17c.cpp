@@ -2,6 +2,7 @@
 // (state 0) the owner sits on the holder's point plus an offset; once the owner's life is over it sends its
 // timeline the end's id and spawns its effect, once; and its height is eased back to zero.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "base/UnkMatrix44Words.h"
 #include "base/math/Matrix44.h"
 #include "base/global/CRntVector.h"
 #include "base/reflection/UnkReflStatics.h"
@@ -20,15 +21,6 @@
 #include "game/UnkXformNode.h"
 #include "../../../src/game_s2/UnkSpitSend.h"
 #include "types.h"
-
-struct UnkMatrix44Words {
-    u32 m[16];
-
-    UnkMatrix44Words() {}
-    UnkMatrix44Words(const UnkMatrix44Words& other);
-};
-
-UnkMatrix44Words CopyMatrixWithoutTranslation(const UnkMatrix44Words* src);
 
 extern const u64 g_unk_7101649750;
 extern const u64 g_unk_7101649738;

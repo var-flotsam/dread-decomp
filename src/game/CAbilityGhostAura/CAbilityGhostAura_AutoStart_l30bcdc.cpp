@@ -9,6 +9,7 @@
 #include "game/UnkGameBlackboard.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkItemProperties.h"
+#include "game/UnkScenarioLinks_l1a3a5c.h"
 #include "game/UnkTU0.h"
 #include "game/UnkTU2577.h"
 #include "types.h"
@@ -17,11 +18,6 @@ struct UnkTunable;
 struct UnkGhostAura_b66a2;
 
 // CAbilityGhostAura::CTunableAbilityGhostAura (src/reflection/CAbilityGhostAura.cpp).
-
-struct UnkManager {
-    u8 unk_0x0[0x110];
-    u32 ready;
-};
 
 struct UnkGhostAuraTunables_l30bcdc {
     u8 pad_0x0[0xa5];

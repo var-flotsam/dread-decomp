@@ -4,15 +4,11 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "game/CAbility.h"
+#include "game/UnkScenarioLinks_l1a3a5c.h"
 #include "game/UnkTU0.h"
 #include "game/UnkSelf_710030c0c0.h"
 #include "game/UnkTU2577.h"
 #include "types.h"
-
-struct UnkManager {
-    u8 unk_0x0[0x110];
-    u32 ready;
-};
 
 void fn_710030c0c0(UnkSelf_710030c0c0* self) {
     UnkManager* manager = g_unk_7101d47360;

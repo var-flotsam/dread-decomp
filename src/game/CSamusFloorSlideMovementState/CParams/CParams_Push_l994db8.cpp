@@ -12,6 +12,7 @@
 #include "game/CMovementComponent.h"
 #include "game/CSamusFloorSlideMovementState/CParams.h"
 #include "game/UnkAnimationComponent.h"
+#include "game/UnkDesc16_ovb0004.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkGameManagerIdTable.h"
 #include "game/UnkTU1455.h"
@@ -21,10 +22,6 @@
 #include "types.h"
 
 using base::math::CVector3D;
-
-struct UnkDesc16_ovb0004 {
-    u64 a, b;
-};
 
 // A movement transition: an id (-1 for none), two descriptors and a mask of timeline layers.
 struct UnkMoveTransition_ovb0004 {

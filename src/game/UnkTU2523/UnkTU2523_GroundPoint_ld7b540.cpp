@@ -7,6 +7,7 @@
 #include "game/CCharacterMovement.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkSegmentHit_ld5b268.h"
+#include "game/UnkSegmentShape.h"
 #include "game/UnkTU2510.h"
 #include "game/UnkTU2517.h"
 #include "game/UnkTU365.h"
@@ -27,11 +28,6 @@ struct UnkGroundPoint : CVector3D {
         y = o.y;
         z = o.z;
     }
-};
-
-// A collision shape (0xc0 bytes) built from a segment and destroyed by fn_7100d69400.
-struct UnkSegmentShape {
-    u8 data[0xc0];
 };
 
 // The query's callback object: the closest hit so far and the segment's origin.

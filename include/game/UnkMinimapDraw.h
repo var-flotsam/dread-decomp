@@ -1,8 +1,7 @@
 #pragma once
 
 // The minimap's box drawing (unit 2566): the colour fn_7100eb8cf0 takes by value, a draw list as the scene
-// objects take it, and a box scaled about its centre. The colour and the declaration are those of
-// src/game/CMinimapManager.cpp.
+// objects take it, and a box scaled about its centre.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/CVector4D.h"
 #include "game/UnkMinimapDrawList.h"
@@ -11,6 +10,7 @@
 #include "game/UnkSceneObject.h"
 #include "types.h"
 
+// The colour is a vector (its assignment is the vector's, fn_710007b518) that copies word by word, like UnkMinimapVec2.
 struct UnkMinimapColor : base::math::CVector4D {
     UnkMinimapColor() {
         x = 0.0f;

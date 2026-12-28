@@ -10,6 +10,7 @@
 #include "game/UnkTU0.h"
 #include "game/UnkTU2553.h"
 #include "game/UnkTU2577.h"
+#include "game/UnkVec3Result.h"
 #include "types.h"
 
 using base::math::CVector2D;
@@ -23,15 +24,6 @@ bool fn_7100ee2bd8(UnkObjMgrB_b189* self, base::global::CRntVector<UnkRecB_b189*
 
 struct UnkRedenkiCheck_ovb0084;
 bool fn_7100655390(UnkRedenkiCheck_ovb0084* self, CVector2D* point, bool flag);
-
-// As src/game/CRedenkiSwarmControllerComponent/CRedenkiSwarmControllerComponent_b38.cpp defines it.
-struct UnkVec3Result {
-    f32 x;
-    f32 y;
-    f32 z;
-    UnkVec3Result(f32 x_, f32 y_, f32 z_) : x(x_), y(y_), z(z_) {}
-    UnkVec3Result(const UnkVec3Result& o) : x(o.x), y(o.y), z(o.z) {}
-};
 
 struct UnkSubAreaManager_l655b6c {
     u8 pad_0x0[0x3f0];

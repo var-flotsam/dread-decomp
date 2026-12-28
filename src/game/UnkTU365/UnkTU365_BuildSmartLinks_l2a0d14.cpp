@@ -12,6 +12,8 @@
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/CActorDef.h"
+#include "game/UnkBreakablePart.h"
+#include "game/UnkBreakableTarget.h"
 #include "game/UnkGameManagerIdTable.h"
 #include "game/UnkNavMeshManager.h"
 #include "game/UnkRenderManager.h"
@@ -74,21 +76,6 @@ struct UnkSmartLinkObject_l2a0d14 {
 struct UnkSmartLink_l2a0d14 {
     UnkLinkPath_ovb0128 path;
     UnkSmartLinkObject_l2a0d14 object;
-};
-
-struct UnkBreakablePart {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10();
-    virtual void vf_0x18();
-    virtual bool vf_0x20();
-    u8 pad_0x8[0x38];
-};
-static_assert(sizeof(UnkBreakablePart) == 0x40, "UnkBreakablePart placeholder layout");
-
-struct UnkBreakableTarget {
-    u8 pad_0x0[0x10];
-    void* field_0x10;
 };
 
 struct UnkActorDef345;

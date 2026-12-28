@@ -11,6 +11,7 @@
 #include "game/CScenario.h"
 #include "game/UnkActor.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkPowerUpLifeType_b52.h"
 #include "game/UnkTU2729.h"
 #include "game/UnkTU344.h"
 #include "types.h"
@@ -20,10 +21,6 @@ using base::math::Vector3;
 using base::reflection::ReflectedObject;
 
 struct UnkInfesterAI_b57a3;
-
-struct alignas(8) UnkPowerUpLifeType_b52 {
-    u32 id;
-};
 
 // The name of the owner's node the projectile starts at.
 extern const char g_unk_710164a110[] __attribute__((visibility("hidden")));

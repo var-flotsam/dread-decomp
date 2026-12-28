@@ -8,15 +8,10 @@
 #include "game/CAttack.h"
 #include "game/CEnemyMovement.h"
 #include "game/UnkActor.h"
+#include "game/UnkVec2f_A5.h"
 #include "types.h"
 
 using base::reflection::ReflectedObject;
-
-struct UnkVec2f_A5 {
-    f32 x, y;
-    UnkVec2f_A5(f32 x_, f32 y_) : x(x_), y(y_) {}
-    UnkVec2f_A5(const UnkVec2f_A5& o) : x(o.x), y(o.y) {}
-};
 
 struct UnkInfesterSelf_l5cc96c;
 struct UnkInfesterAI_ovb0130;

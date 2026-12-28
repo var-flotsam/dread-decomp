@@ -4,6 +4,7 @@
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/UnkActor.h"
+#include "game/UnkBreakableTarget.h"
 #include "game/UnkFollowPathRequest.h"
 #include "game/UnkTU365.h"
 #include "game/behaviortree/CBehavior.h"
@@ -14,11 +15,6 @@
 using base::reflection::ReflectedObject;
 
 extern char g_unk_7101a264a8[];
-
-struct UnkBreakableTarget {
-    u8 pad_0x0[0x10];
-    void* field_0x10;
-};
 
 // As src/game/CMagnetMovablePlatformComponent/CMagnetMovablePlatformComponent_Point_b52.cpp declares it.
 struct UnkDashPath;

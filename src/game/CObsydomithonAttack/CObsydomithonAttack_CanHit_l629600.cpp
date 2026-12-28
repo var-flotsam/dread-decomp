@@ -10,6 +10,7 @@
 #include "game/CCharClassObsydomithonAttack.h"
 #include "game/CObsydomithonAIComponent.h"
 #include "game/UnkActor.h"
+#include "game/UnkActorPosition.h"
 #include "game/UnkPolygonEdgeQuery.h"
 #include "game/UnkTU2523.h"
 #include "game/UnkTUProperty.h"
@@ -18,13 +19,6 @@
 using base::math::CVector2D;
 using base::math::CVector3D;
 using base::reflection::ReflectedObject;
-
-// As src/game/behaviortree/CTargetIsInHightPositionCondition/CTargetIsInHightPositionCondition.cpp
-// defines it.
-struct UnkActorPosition {
-    f32 x, y, z, w;
-    UnkActorPosition(const UnkActorPosition& other);
-};
 
 // The Obsydomithon tunable's value this file reads.
 struct UnkObsydomithonTunable_l629600 {

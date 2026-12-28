@@ -13,8 +13,11 @@
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/CActorDef.h"
+#include "game/UnkBreakablePart.h"
+#include "game/UnkBreakableTarget.h"
 #include "game/UnkGameManagerIdTable.h"
 #include "game/UnkRenderManager.h"
+#include "game/UnkSpawnDefRef_b52.h"
 #include "game/UnkTU2729.h"
 #include "game/UnkTU315.h"
 #include "game/UnkTU344.h"
@@ -26,30 +29,6 @@
 #include "types.h"
 
 using namespace base::global;
-
-// A counted reference to a resource whose destructor reads the pointer once (as in
-// src/game/CSpawnPointComponent/CSpawnPointComponent_b52.cpp).
-struct UnkSpawnDefRef_b52 {
-    base::core::CAsset* ptr;
-
-    UnkSpawnDefRef_b52& operator=(const UnkSpawnDefRef_b52& other) {
-        base::core::CAsset* p = other.ptr;
-        if (ptr != p) {
-            if (p)
-                ++p->ref_count;
-            base::core::CAsset* old = ptr;
-            if (old && --old->ref_count == 0)
-                fn_710001737c(old);
-            ptr = p;
-        }
-        return *this;
-    }
-    ~UnkSpawnDefRef_b52() {
-        base::core::CAsset* p = ptr;
-        if (p && --p->ref_count == 0)
-            fn_710001737c(p);
-    }
-};
 
 // A file-path id (on CFilePathStrId's pool) that moves, and whose release reloads the id and its
 // count after the decrement.
@@ -100,21 +79,6 @@ struct UnkSmartLinkObject_l29b5dc {
 struct UnkSmartLink_l29b5dc {
     UnkLinkPath_ovb0128 path;
     UnkSmartLinkObject_l29b5dc object;
-};
-
-struct UnkBreakablePart {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10();
-    virtual void vf_0x18();
-    virtual bool vf_0x20();
-    u8 pad_0x8[0x38];
-};
-static_assert(sizeof(UnkBreakablePart) == 0x40, "UnkBreakablePart placeholder layout");
-
-struct UnkBreakableTarget {
-    u8 pad_0x0[0x10];
-    void* field_0x10;
 };
 
 struct UnkActorDef345;

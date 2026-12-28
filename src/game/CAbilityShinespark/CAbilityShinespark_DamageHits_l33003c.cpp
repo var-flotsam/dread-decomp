@@ -14,6 +14,7 @@
 #include "game/CDamageSourceFactor.h"
 #include "game/UnkCollisionRecord.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkMatrix44_7100078c9c.h"
 #include "game/UnkTU1370.h"
 #include "game/UnkTU2510.h"
 #include "game/UnkTU2523.h"
@@ -27,10 +28,6 @@
 
 using base::global::CStrId;
 using base::reflection::ReflectedObject;
-
-struct UnkMatrix44_7100078c9c {
-    f32 m[16];
-};
 
 struct UnkRefl_fn_710032df00;
 template <>

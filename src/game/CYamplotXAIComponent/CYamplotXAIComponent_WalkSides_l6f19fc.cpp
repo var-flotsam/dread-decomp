@@ -11,16 +11,11 @@
 #include "game/UnkNavMeshCell.h"
 #include "game/UnkNavMeshHits.h"
 #include "game/UnkNavMeshManager.h"
+#include "game/UnkVec2f_A5.h"
 #include "game/navmesh/CNavMesh.h"
 #include "types.h"
 
 using base::math::CVector2D;
-
-struct UnkVec2f_A5 {
-    f32 x, y;
-    UnkVec2f_A5(f32 x_, f32 y_) : x(x_), y(y_) {}
-    UnkVec2f_A5(const UnkVec2f_A5& o) : x(o.x), y(o.y) {}
-};
 
 struct UnkEnemyMovement_A5;
 UnkVec2f_A5 fn_71010c9a1c(UnkEnemyMovement_A5* self);

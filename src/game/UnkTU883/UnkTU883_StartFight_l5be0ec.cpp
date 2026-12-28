@@ -8,6 +8,7 @@
 #include "game/CCharClassShootActivatorHidrogigaComponent.h"
 #include "game/CCutsceneComponent.h"
 #include "game/UnkBroadphaseObject.h"
+#include "game/UnkCallback_kr.h"
 #include "game/UnkCollisionRecord.h"
 #include "game/UnkTU0.h"
 #include "game/UnkTU2702.h"
@@ -31,11 +32,6 @@ struct UnkCoreXQuery_A2_b73 {
     u8 pad_0x0[0x8];
     WeakHandle** field_0x8;
     u32 field_0x10;
-};
-
-struct UnkCallback_kr {
-    void* object;
-    void (*fn)();
 };
 
 void fn_71003aff64(UnkCoreXAI_A2_b73* self, u32 a, u32 b);

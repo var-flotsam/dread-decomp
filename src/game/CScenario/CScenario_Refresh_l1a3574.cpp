@@ -6,61 +6,10 @@
 #include "base/reflection.h"
 #include "game/CScenario.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkScenarioLinks_l1a3a5c.h"
 #include "game/UnkTU341.h"
 #include "game_s2/WeakHandle.h"
 #include "types.h"
-
-struct UnkScenarioKey_l1a3574 {
-    u8 pad_0x0[0x30];
-    u32 lo;  // 0x30
-    u32 hi;  // 0x34
-};
-
-struct UnkScenarioActorName_l1a3574 {
-    u8 pad_0x0[0x30];
-    u64 id;  // 0x30
-};
-
-struct UnkScenarioActor_l1a3574 {
-    u8 pad_0x0[0x30];
-    UnkScenarioActorName_l1a3574* name;  // 0x30
-    u8 pad_0x38[0x170];
-    void* field_0x1a8;
-    u8 pad_0x1b0[5];
-    u8 field_0x1b5;
-};
-static_assert(__builtin_offsetof(UnkScenarioActor_l1a3574, field_0x1b5) == 0x1b5, "UnkScenarioActor layout");
-
-struct UnkScenarioActorTarget_l1a3574 {
-    u8 pad_0x0[0x10];
-    UnkScenarioActor_l1a3574* actor;  // 0x10
-};
-
-struct UnkScenarioLink_l1a3574 {
-    u8 pad_0x0[8];
-    u8 member[0x28];  // 0x8
-    s32 state;  // 0x30
-    u8 pad_0x34[4];
-    UnkScenarioActorTarget_l1a3574* target;  // 0x38
-};
-
-struct UnkScenarioEntry_l1a3574 {
-    UnkScenarioKey_l1a3574* key;
-    u8 links[8];  // 0x8
-    u32 count;  // 0x10
-    u8 pad_0x14[0x2c];
-    UnkScenarioEntry_l1a3574* next;  // 0x40
-};
-
-struct UnkScenarioLayer_l1a3574 {
-    u8 pad_0x0[0x20];
-    u8 field_0x20[0x90];
-    UnkScenarioEntry_l1a3574** buckets;  // 0xb0
-    u32 modulus;  // 0xb8 (count)
-    u32 divisor;  // 0xbc
-    u8 pad_0xc0[8];
-};
-static_assert(sizeof(UnkScenarioLayer_l1a3574) == 0xc8, "UnkScenarioLayer layout");
 
 struct UnkCaterzillaLink_ovb0054;
 struct UnkCaterzillaLinks_ovb0054;

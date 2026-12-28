@@ -20,6 +20,8 @@
 #include "game/UnkTU2656.h"
 #include "game/UnkTU341.h"
 #include "game/UnkTU53.h"
+#include "game/UnkTgmRefVector_b205.h"
+#include "game/UnkTgmRef_b205.h"
 #include "game/UnkXformNode.h"
 #include "types.h"
 #include "game/UnkTU1102.h"
@@ -77,17 +79,6 @@ struct UnkPbMap_ovb0015 {
     }
 };
 static_assert(sizeof(UnkPbMap_ovb0015) == 0x48, "UnkPbMap_ovb0015 layout");
-
-// The X parasites (fn_71006e9fb4's list, as src/game/UnkTU2553/UnkTU2553_Manager_ovb0205.cpp names it).
-struct UnkTgmHolder_b205;
-struct UnkTgmRef_b205 : base::RefCounted {
-    u8 pad_0xc[4];
-    UnkTgmHolder_b205* target;
-};
-struct UnkTgmRefVector_b205 {
-    UnkTgmRef_b205** data;
-    u32 count;
-};
 
 struct UnkXParasiteAI;
 struct UnkVector3_b55;
