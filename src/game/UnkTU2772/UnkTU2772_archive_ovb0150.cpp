@@ -41,49 +41,43 @@ struct UnkAtkDst_b0150 {
 
 #define SYNC() asm volatile("" ::: "memory")
 
-// Stores into the destination go through an untyped copy so the flag word is re-read after each one.
-template <class T>
-static inline void Put(void* dst, T v) {
-    __builtin_memcpy(dst, &v, sizeof(T));
-}
-
 void fn_7101212c28(UnkAtkDst_b0150* d, UnkAtkSrc_b0150* s) {
     if (!s)
         return;
     if (s->flags & 1) {
-        Put(&d->f0, s->v4);
-        Put(&d->f4, s->v8);
+        d->f0 = s->v4;
+        d->f4 = s->v8;
     }
     if (s->flags & 4)
-        Put(&d->f14, s->v10);
+        d->f14 = s->v10;
     if (s->flags & 2)
-        Put(&d->f18, s->vc);
+        d->f18 = s->vc;
     if (s->flags & 8)
-        Put(&d->f1c, s->v14);
+        d->f1c = s->v14;
     if (s->flags & 0x10)
-        Put(&d->p20, (void*)s->blk18);
+        d->p20 = (void*)s->blk18;
     if (s->flags & 0x20)
-        Put(&d->p28, (void*)s->blk38);
+        d->p28 = (void*)s->blk38;
     if (s->flags & 0x400)
-        Put(&d->p30, (void*)s->blk78);
+        d->p30 = (void*)s->blk78;
     if (s->flags & 0x800)
-        Put(&d->p38, (void*)s->blk108);
+        d->p38 = (void*)s->blk108;
     if (s->flags & 0x40)
-        Put(&d->p40, (void*)s->blk118);
+        d->p40 = (void*)s->blk118;
     if (s->flags & 0x1000)
-        Put(&d->f8, s->v148);
+        d->f8 = s->v148;
     if ((s->flags & 0x3000) == 0x2000)
-        Put(&d->fc, s->v14c);
+        d->fc = s->v14c;
     if (s->flags & 0x4000)
-        Put(&d->f10, s->v150);
+        d->f10 = s->v150;
     if (s->flags & 0x8000)
-        Put(&d->f50, s->v154);
+        d->f50 = s->v154;
     if (s->flags & 0x10000)
-        Put(&d->f58, s->v158);
+        d->f58 = s->v158;
     if (s->flags & 0x20000)
-        Put(&d->p48, (void*)s->blk130);
+        d->p48 = (void*)s->blk130;
     if (s->flags & 0x40000)
-        Put(&d->f60, s->v160);
+        d->f60 = s->v160;
 }
 
 struct UnkAtkArchive;

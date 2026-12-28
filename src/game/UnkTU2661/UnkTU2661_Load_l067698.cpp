@@ -34,6 +34,7 @@
 #include "game/UnkTU344.h"
 #include "game/UnkTU56.h"
 #include "game/UnkTU57.h"
+#include "game/UnkTunableHolderInsert_l06f88c.h"
 #include "types.h"
 
 using base::global::CFilePathStrId;
@@ -44,22 +45,8 @@ using base::global::CStrId;
 // This unit's parser callbacks.
 extern UnkParseCallbacks g_unk_7172a014c8 __attribute__((visibility("hidden")));
 
-// A 0x30-byte holder: a destructor slot, a word and a 27-byte payload.
-struct UnkHolder_b0181;
-struct UnkHolderVtable_b0181 {
-    void (*dtor)(UnkHolder_b0181* self);
-};
-struct UnkHolder_b0181 {
-    const UnkHolderVtable_b0181* vtable;
-    u64 field_0x8;
-    u8 payload[27];
-
-    UnkHolder_b0181(UnkHolder_b0181&& other)
-        : vtable(reinterpret_cast<const UnkHolderVtable_b0181*>(g_unk_7101cac988 + 2)), field_0x8(other.field_0x8) {
-        __builtin_memcpy(payload, other.payload, sizeof(payload));
-    }
-    ~UnkHolder_b0181() { vtable->dtor(this); }
-};
+// A 0x30-byte holder: a destructor slot and its data.
+struct UnkHolder_b0181 : UnkTunableHolder_l06f88c {};
 
 struct UnkSceneObject_b0181;
 struct UnkSceneNode;
@@ -71,7 +58,7 @@ struct UnkNodeEntry_b0181 {
     u32 field_0xc;
     UnkSceneNode* node;
 
-    UnkNodeEntry_b0181(UnkNodeEntry_b0181&& other) { __builtin_memcpy(this, &other, sizeof(*this)); }
+    UnkNodeEntry_b0181(UnkNodeEntry_b0181&& other) = default;
     ~UnkNodeEntry_b0181() {
         fn_71002199d8(g_unk_7101d47300, reinterpret_cast<UnkItemBase_71011a91c4*>(node), 0);
         node = nullptr;

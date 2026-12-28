@@ -204,10 +204,10 @@ void fn_710021cd80(UnkCd80Player_b0246* self, UnkCd80Ref_b0246* ref) {
         fn_710021d58c(&self->widgets, self->widgets.step + self->widgets.count);
     u64* values = self->widgets.values;
     base::global::StringPoolEntry* name = res->name.data;
-    __builtin_memcpy(&values[self->widgets.count], &name, 8);
+    values[self->widgets.count] = reinterpret_cast<u64>(name);
     if (&g_string_pool->empty != name)
         ++name->ref_count;
     u64* keys = self->widgets.keys;
-    __builtin_memcpy(&keys[self->widgets.count], &widget, 8);
+    keys[self->widgets.count] = reinterpret_cast<u64>(widget);
     self->widgets.count++;
 }
