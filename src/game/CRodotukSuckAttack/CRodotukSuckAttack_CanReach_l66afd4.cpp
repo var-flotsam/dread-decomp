@@ -14,6 +14,7 @@
 #include "game/UnkCollisionRecord.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkGameManagerIdTable.h"
+#include "game/UnkRodotukAI.h"
 #include "game/UnkTU2510.h"
 #include "game/UnkTU365.h"
 #include "game/UnkTU55.h"
@@ -25,13 +26,6 @@
 using base::global::CStrId;
 using base::math::CVector2D;
 using base::math::CVector3D;
-
-struct UnkRodotukAI {
-    void** vtable;
-    const base::reflection::CClass* vf_0x0() {
-        return reinterpret_cast<const base::reflection::CClass* (*)(UnkRodotukAI*)>(vtable[0])(this);
-    }
-};
 
 struct UnkSuckAttack {
     u8 pad_0x0[0x8];

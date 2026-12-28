@@ -7,6 +7,8 @@
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "game/CInputComponent.h"
+#include "game/UnkRefObj_011a78a8.h"
+#include "game/UnkRef_011a78a8.h"
 #include "game/UnkTU0.h"
 #include "game/UnkTU2661.h"
 #include "game/UnkTU2732.h"
@@ -27,21 +29,6 @@ void fn_7100ddbd14(void* self);
 void* fn_7100ddbf58(void* self);
 void fn_7101196ccc(void* self);
 void fn_7100141e6c(void* deleter, void* object);
-
-struct UnkRefObj_011a78a8 {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10();
-    s32 ref_count;
-};
-
-struct UnkRef_011a78a8 {
-    UnkRefObj_011a78a8* ptr;
-    ~UnkRef_011a78a8() {
-        if (auto* held = ptr; held && --held->ref_count == 0)
-            held->vf_0x10();
-    }
-};
 
 struct UnkRefNode_0x10 {
     UnkRef_011a78a8 ref;

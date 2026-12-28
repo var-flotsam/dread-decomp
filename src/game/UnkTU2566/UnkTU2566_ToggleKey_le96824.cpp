@@ -7,6 +7,7 @@
 #include "base/tunable/CTunable.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkGuiRoot.h"
+#include "game/UnkRect_le96824.h"
 #include "game/UnkTU252.h"
 #include "game/UnkTU2553.h"
 #include "game/UnkTU2566.h"
@@ -17,23 +18,6 @@ using base::global::CFilePathStrId;
 using base::global::CStrId;
 
 struct UnkMinimapOwner;
-
-// A rectangle, copied side by side.
-struct UnkRect_le96824 {
-    f32 x;
-    f32 y;
-    f32 width;
-    f32 height;
-
-    UnkRect_le96824(f32 x_, f32 y_, f32 width_, f32 height_) : x(x_), y(y_), width(width_), height(height_) {}
-    UnkRect_le96824& operator=(const UnkRect_le96824& other) {
-        x = other.x;
-        y = other.y;
-        width = other.width;
-        height = other.height;
-        return *this;
-    }
-};
 
 // The minimap's view settings.
 struct UnkMinimapView_le96824 {

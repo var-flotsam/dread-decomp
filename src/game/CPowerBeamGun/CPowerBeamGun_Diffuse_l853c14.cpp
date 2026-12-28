@@ -12,6 +12,8 @@
 #include "game/CBreakableTileGroup.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkLavaDropsShape_A2_b71.h"
+#include "game/UnkRefCounted_aaac80.h"
+#include "game/UnkRef_aaac80.h"
 #include "game/UnkTU1370.h"
 #include "game/UnkTU2510.h"
 #include "game/UnkTU2523.h"
@@ -34,22 +36,6 @@ struct UnkTU2573Actor;
 struct UnkTU2573Source;
 struct UnkTU2573Owner;
 bool fn_7100ecf1ec(UnkTU2573Owner* self, UnkTU2573Actor* actor, UnkTU2573Source* source);
-
-struct UnkRefCounted_aaac80 {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void Delete();
-    s32 ref_count;
-};
-
-struct UnkRef_aaac80 {
-    UnkRefCounted_aaac80* ptr = nullptr;
-
-    ~UnkRef_aaac80() {
-        if (auto* held = ptr; held && --held->ref_count == 0)
-            held->Delete();
-    }
-};
 
 struct UnkQueryObj;
 

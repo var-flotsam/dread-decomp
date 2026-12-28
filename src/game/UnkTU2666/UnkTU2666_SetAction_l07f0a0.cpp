@@ -7,6 +7,7 @@
 #include "game/CCharClassEventScenarioComponent.h"
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkReturnAreaEntry_la064c4.h"
 #include "game/UnkTU1730.h"
 #include "game/UnkTU2553.h"
 #include "game/UnkTU2677.h"
@@ -14,11 +15,6 @@
 
 // As src/game/CAnimationComponent/fn_7101176ea8.cpp declares it (the key is a hash).
 struct UnkStruct_7101176ea8;
-
-struct UnkReturnAreaEntry_la064c4 {
-    u8 pad_0x0[0x28];
-    f32 time;  // 0x28
-};
 
 // The entries fn_7101176ce8 finds: a count and, packed after it, the entries.
 #pragma pack(push, 4)

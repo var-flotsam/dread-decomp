@@ -7,24 +7,11 @@
 #include "base/global/CRntVector.h"
 #include "game/CRodotukSuckAttack.h"
 #include "game/CTeamManager/CTunableTeamManager.h"
+#include "game/UnkRefObj_011a78a8.h"
+#include "game/UnkRef_011a78a8.h"
 #include "game/UnkTU2744.h"
 #include "game/UnkTU852.h"
 #include "types.h"
-
-struct UnkRefObj_011a78a8 {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10();
-    s32 ref_count;
-};
-
-struct UnkRef_011a78a8 {
-    UnkRefObj_011a78a8* ptr;
-    ~UnkRef_011a78a8() {
-        if (auto* held = ptr; held && --held->ref_count == 0)
-            held->vf_0x10();
-    }
-};
 
 struct UnkRefNode_0x18 {
     UnkRef_011a78a8 ref;

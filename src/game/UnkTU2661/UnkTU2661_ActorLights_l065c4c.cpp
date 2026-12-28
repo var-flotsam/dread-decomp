@@ -15,6 +15,7 @@
 #include "base/reflection/UnkReflCast.h"
 #include "game/CActorDef.h"
 #include "game/UnkQueryZero_l01a39c.h"
+#include "game/UnkRegistryLookup_l0774b0.h"
 #include "game/UnkTU112.h"
 #include "game/UnkTU2661.h"
 #include "game/UnkTU2729.h"
@@ -32,6 +33,7 @@ using base::global::CRntString;
 using base::global::CStrId;
 using base::reflection::ReflectedObject;
 
+// A zero whose constructor isn't constexpr, so the static is guarded.
 inline const UnkQueryZero_l01a39c& UnkQueryZero() {
     static UnkQueryZero_l01a39c s_value asm("g_unk_7101d4e560");
     return s_value;
@@ -42,14 +44,6 @@ inline u32 UnkQueryDefaultMask() {
     static u32 s_mask asm("g_unk_7101d4e550") = ~UnkQueryZero().value & 0x1f;
     return s_mask;
 }
-
-// What the registry's lookup (vf_0x20) fills in.
-struct UnkRegistryLookup_l0774b0 {
-    bool found;
-    u32 field_0x4;
-    u64 size;  // 0x8
-    u8 unk_0x10[0x20];
-};
 
 // The registry's namer (at +0x58 of the registry): vf_0x18 gives the id the entries go by.
 struct UnkRegistryNamer_l065c4c;

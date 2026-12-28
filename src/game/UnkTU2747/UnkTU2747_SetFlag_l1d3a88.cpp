@@ -4,6 +4,7 @@
 #include "game/UnkGuiDisplayObject.h"
 #include "game/UnkGuiOwner_gdo.h"
 #include "game/UnkGuiRoot.h"
+#include "game/UnkResult_0x18_gdo.h"
 #include "game/UnkTU2747.h"
 #include "types.h"
 
@@ -17,11 +18,6 @@ struct UnkValueSource_gdo {
     UnkValueSet_gdo* set;
     u8 unk_0x10[4];
     s32 kind;
-};
-
-struct UnkResult_0x18_gdo {
-    u64 empty[2];
-    u64 kind_and_flag;
 };
 
 template <class T>
