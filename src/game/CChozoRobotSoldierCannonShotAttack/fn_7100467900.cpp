@@ -3,11 +3,14 @@
 #include "game/CAttack.h"
 #include "game/CChozoRobotSoldierCannonShotAttack.h"
 #include "game/UnkRefObj.h"
+#include "reflected/CAttack.h"
 #include "types.h"
 
 void fn_7100467900(char* self, const char* other) {
+    auto* attack = reinterpret_cast<CAttack*>(self);
+    auto* source = reinterpret_cast<const CAttack*>(other);
     *reinterpret_cast<void***>(self) = &g_unk_7101a24060[2];
-    __builtin_memcpy(self + 0x8, other + 0x8, 32);
+    __builtin_memcpy(&attack->owner, &source->owner, 32);
     *reinterpret_cast<void***>(self) = &g_unk_7101a383a0[2];
     __builtin_memcpy(self + 0x28, other + 0x28, 37);
     *reinterpret_cast<u32*>(self + 0x50) = *reinterpret_cast<const u32*>(other + 0x50);

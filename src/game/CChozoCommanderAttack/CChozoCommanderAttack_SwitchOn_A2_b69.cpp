@@ -4,6 +4,7 @@
 // (src/game/CChozoCommanderBeamBurstAttack/CChozoCommanderBeamBurstAttack_Start_b61.cpp).
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CFXComponent.h"
+#include "game/UnkAcidBlobPart_ovb0135.h"
 #include "game/UnkSwitchObject.h"
 #include "types.h"
 
@@ -31,7 +32,9 @@ static inline UnkComponent* Find_A2_b69(UnkChozoCommanderAttack_A2_b69* self, Un
         UnkComponent* component = reinterpret_cast<UnkComponent*>(fn_7101152b90(reinterpret_cast<UnkWorld*>(object),
                                                                                 0x8b2dcb0a00297e03ull));
         if (component)
-            component = fn_710114e680(object, reinterpret_cast<u8*>(component)[0xb]) ? component : nullptr;
+            component = fn_710114e680(object, reinterpret_cast<UnkAcidBlobPart_ovb0135*>(component)->kind)
+                            ? component
+                            : nullptr;
         self->field_0x40 = component;
     }
     return self->field_0x40;

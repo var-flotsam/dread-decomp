@@ -55,7 +55,7 @@ void fn_710045b780(UnkSentenceSphere_b61a2* self) {
     fn_7100ac3880(reinterpret_cast<UnkSelf*>(self));
     self->field_0x5d8 = 0;
     if (UnkSentenceSphereMark_b61a2* mark = self->owner->field_0x1b8)
-        reinterpret_cast<u8*>(mark)[0x64] = 1;
+        mark->field_0x64 = 1;
     if (UnkStruct_71008618cc* collision = self->owner->field_0x2a0)
         fn_71008618cc(collision);
     self->field_0x5dc = self->field_0x5d0->field_0x13c;

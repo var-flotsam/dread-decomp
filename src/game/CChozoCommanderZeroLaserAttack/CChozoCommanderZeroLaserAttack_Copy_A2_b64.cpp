@@ -7,15 +7,18 @@
 #include "game/CAttack.h"
 #include "game/CChozoCommanderAirAttack.h"
 #include "game/CChozoCommanderAttack.h"
+#include "reflected/CChozoCommanderZeroLaserAttack.h"
 #include "types.h"
 
 static inline void CopyZeroLaser(char* self, const char* other) {
+    auto* attack = reinterpret_cast<CChozoCommanderZeroLaserAttack*>(self);
+    auto* source = reinterpret_cast<const CChozoCommanderZeroLaserAttack*>(other);
     *reinterpret_cast<void***>(self) = &g_unk_7101a24060[2];
-    __builtin_memcpy(self + 0x8, other + 0x8, 32);
+    __builtin_memcpy(&attack->owner, &source->owner, 32);
     *reinterpret_cast<void***>(self) = &g_unk_7101a35248[2];
-    __builtin_memcpy(self + 0x28, other + 0x28, 32);
+    __builtin_memcpy(&attack->aim_angle, &source->aim_angle, 32);
     *reinterpret_cast<void***>(self) = &g_unk_7101a35018[2];
-    __builtin_memcpy(self + 0x48, other + 0x48, 8);
+    __builtin_memcpy(&attack->chozo_commander_air_char_class, &source->chozo_commander_air_char_class, 8);
     *reinterpret_cast<void***>(self) = &g_unk_7101a364e8[2];
     __builtin_memcpy(self + 0x50, other + 0x50, 20);
 
