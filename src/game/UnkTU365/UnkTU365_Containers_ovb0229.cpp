@@ -18,6 +18,7 @@
 #include "game/UnkSortedList_ovb0229.h"
 #include "game/UnkTU109.h"
 #include "game/UnkTU365.h"
+#include "game/UnkTU365_Corners.h"
 #include "game/UnkVec2_ovb0229.h"
 #include "types.h"
 
@@ -83,8 +84,12 @@ struct UnkNavRecord_ovb0229 {
         other.id = &g_string_pool->empty;
         field_0xa = other.field_0xa;
         field_0x8 = other.field_0x8;
-        __builtin_memcpy(&first, &other.first, 16);
-        __builtin_memset(&other.first, 0, 16);
+        first.data = other.first.data;
+        first.count = other.first.count;
+        first.capacity = other.first.capacity;
+        other.first.data = nullptr;
+        other.first.count = 0;
+        other.first.capacity = 0;
         first.step = other.first.step;
         first.field_0x14 = other.first.field_0x14;
         first.flags = other.first.flags;
@@ -219,64 +224,17 @@ u32 fn_7100297250(UnkNavGenerator_ovb0229* self, void* arg, UnkNavRegions_ovb022
 // copied sub-objects (fn_7100123f58) at +0 and +0xa8, a third at +0x118, and three reflected linked lists
 // (+0x48, +0x78, +0xe8) whose nodes are copied one by one. Names and layouts are placeholders.
 
-// A doubly linked node of 0x28 bytes.
-struct UnkNode28_ovb0229 {
-    u32 field_0x0;
-    u32 field_0x4;
-    u8 field_0x8[0x10];
-    UnkNode28_ovb0229* next;  // 0x18
-    UnkNode28_ovb0229* prev;  // 0x20
-
-    UnkNode28_ovb0229(const UnkNode28_ovb0229& other) : field_0x0(other.field_0x0), field_0x4(other.field_0x4) {
-        __builtin_memcpy(field_0x8, other.field_0x8, sizeof(field_0x8));
-        next = nullptr;
-        prev = nullptr;
-    }
-};
-
-struct UnkList28_ovb0229 {
-    void* vtable;  // 0x0
-    u32 count;  // 0x8
-    UnkNode28_ovb0229* head;  // 0x10
-    UnkNode28_ovb0229* tail;  // 0x18
-    u32 flags;  // 0x20
-    base::IAllocator* allocator;  // 0x28
-
-    void PushBackCopy(const UnkNode28_ovb0229& value) {
-        auto* node = static_cast<UnkNode28_ovb0229*>(allocator->Allocate(sizeof(UnkNode28_ovb0229), 8, flags));
-        if (!node)
-            return;
-        new (node) UnkNode28_ovb0229(value);
-        if (count == 0) {
-            head = tail = node;
-            count = 1;
-        } else {
-            tail->next = node;
-            node->prev = tail;
-            tail = node;
-            ++count;
-        }
-    }
-};
-
 // A singly linked node of 0x38 bytes.
 struct UnkNode38_ovb0229 {
-    u8 field_0x0[0x1c];
-    u32 field_0x1c;
-    u32 field_0x20;
-    u32 field_0x24;
-    u32 field_0x28;
+    UnkTileOutline* outline_a;  // 0x0
+    u32 index_a;                // 0x8
+    UnkTileOutline* outline_b;  // 0x10
+    u32 index_b;                // 0x18
+    UnkPoint_l297468 field_0x1c;
+    UnkPoint_l297468 field_0x24;
     UnkNode38_ovb0229* next;  // 0x30
-
-    UnkNode38_ovb0229(const UnkNode38_ovb0229& other) {
-        __builtin_memcpy(field_0x0, other.field_0x0, sizeof(field_0x0));
-        field_0x1c = other.field_0x1c;
-        field_0x20 = other.field_0x20;
-        field_0x24 = other.field_0x24;
-        field_0x28 = other.field_0x28;
-        next = nullptr;
-    }
 };
+static_assert(sizeof(UnkNode38_ovb0229) == 0x38, "UnkNode38_ovb0229 layout");
 
 struct UnkList38_ovb0229 : base::UnkVtableList<UnkNode38_ovb0229> {
     void PushBackCopy(const UnkNode38_ovb0229& value) {
@@ -284,6 +242,7 @@ struct UnkList38_ovb0229 : base::UnkVtableList<UnkNode38_ovb0229> {
         if (!node)
             return;
         new (node) UnkNode38_ovb0229(value);
+        node->next = nullptr;
         if (count == 0) {
             head = tail = node;
             count = 1;
@@ -325,7 +284,7 @@ struct UnkList10_ovb0229 : base::UnkVtableList<UnkNode10_ovb0229> {
 struct UnkShape_ovb0229 {
     u8 field_0x0[0x40];
     u64 field_0x40;
-    UnkList28_ovb0229 first;  // 0x48
+    UnkCornerList_l297468 first;  // 0x48
     UnkList38_ovb0229 second;  // 0x78
     u8 field_0xa8[0x40];
     UnkList10_ovb0229 third;  // 0xe8
@@ -342,8 +301,8 @@ void fn_71002a9710(UnkShape_ovb0229* self, UnkShape_ovb0229* other) {
     self->first.head = self->first.tail = nullptr;
     self->first.flags = other->first.flags;
     self->first.allocator = other->first.allocator;
-    for (UnkNode28_ovb0229* n = other->first.head; n; n = n->next)
-        self->first.PushBackCopy(*n);
+    for (UnkCornerList_l297468::Node* n = other->first.head; n; n = n->next)
+        self->first.PushBack(n->value);
     self->second.vtable = g_unk_7101a20f68 + 0x10;
     self->second.count = 0;
     self->second.head = self->second.tail = nullptr;

@@ -132,7 +132,8 @@ struct UnkEffectParams_b0269 {
     u8 pad_0x40;
     u8 field_0x41;
     u8 pad_0x42[2];
-    u8 field_0x44[13];
+    f32 field_0x44[3];
+    u8 field_0x50;
     u8 field_0x51;
     u8 field_0x52;
 };
@@ -161,13 +162,22 @@ void fn_710110fec0(UnkEffectAI_b0269* self) {
     UnkEffectParams_b0269 params;
     params.field_0xc = 0;
     params.field_0x14 = 0;
-    __builtin_memset(&params.field_0x18, 0, 13);
-    __builtin_memset(&params.field_0x28, 0, 13);
+    params.field_0x18.dir.x = 0.0f;
+    params.field_0x18.dir.y = 0.0f;
+    params.field_0x18.dir.z = 0.0f;
+    params.field_0x18.flag = 0;
+    params.field_0x28.dir.x = 0.0f;
+    params.field_0x28.dir.y = 0.0f;
+    params.field_0x28.dir.z = 0.0f;
+    params.field_0x28.flag = 0;
     params.vtable = g_unk_7101a24db8 + 2;
     params.field_0x3d = 0;
     params.field_0x41 = 0;
     params.field_0x52 = 0;
-    __builtin_memset(params.field_0x44, 0, 13);
+    params.field_0x44[0] = 0.0f;
+    params.field_0x44[1] = 0.0f;
+    params.field_0x44[2] = 0.0f;
+    params.field_0x50 = 0;
     params.field_0x38 = 1;
     params.field_0x3e = 1;
     params.field_0x3f = 1;
@@ -176,8 +186,8 @@ void fn_710110fec0(UnkEffectAI_b0269* self) {
     params.field_0x28.flag = 1;
     params.field_0x18.dir = dir;
     params.field_0x18.flag = 1;
-    u16 both = 0x101;
-    __builtin_memcpy(&params.field_0x51, &both, 2);
+    params.field_0x51 = 1;
+    params.field_0x52 = 1;
     fn_71010c7e6c(reinterpret_cast<UnkEffectSink*>(self->owner->effect), &params, 1);
     self->owner->effect->field_0x1a08 = 0;
 }
