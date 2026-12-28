@@ -60,11 +60,7 @@ struct UnkPooledString {
     u8 unk_0x1c[0x14];
     s64 key;  // +0x30
     u8 unk_0x38[0xc];
-    // A union member: Clang gives union accesses no type-based alias info, so the copies below
-    // reload the id after the increment, as the original does.
-    union {
-        u32 copies;  // +0x44
-    };
+    u32 copies;  // +0x44
 };
 
 struct UnkPooledStrId {

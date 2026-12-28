@@ -22,9 +22,7 @@ struct UnkStrData_7100134020 {
     u8 pad_0x0[0x10];
     const char* str;
     u8 pad_0x18[0x2c];
-    union {
-        s32 field_0x44;
-    };
+    s32 field_0x44;
 };
 
 // A pooled string id: moving it leaves the pool's empty string behind, and reading it bumps the

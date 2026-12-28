@@ -15,11 +15,6 @@
 using base::global::StringPoolEntry;
 using base::global::StringPool;
 
-// The moved-from id is cleared through a union, so the pool is reloaded after the store.
-union UnkIdSlot_b62a1 {
-    StringPoolEntry* p;
-};
-
 template <StringPool*& Pool>
 inline void CopyAssignId_b62a1(StringPoolEntry*& data, StringPoolEntry* const& other) {
     if (data != other) {
@@ -43,18 +38,7 @@ struct UnkPairId_b62a1 : base::global::CStrId {
         return *this;
     }
     UnkPairId_b62a1& operator=(UnkPairId_b62a1&& other) {
-        if (StringPool* pool = g_string_pool) {
-            if (data && data != &pool->empty) {
-                --data->ref_count;
-                if (data->ref_count == 0) {
-                    StringPool_Release(pool, data);
-                    pool = g_string_pool;
-                }
-            }
-            data = &pool->empty;
-        }
-        reinterpret_cast<UnkIdSlot_b62a1*>(&data)->p = other.data;
-        other.data = &g_string_pool->empty;
+        ReleaseAndTake(other);
         return *this;
     }
 };

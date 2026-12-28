@@ -11,9 +11,7 @@
 struct UnkNamedRegistryCopy111 {
     base::UnkNamedObject** objects;
     base::UnkNamedEntry* entries;
-    union {
-        u32 count;
-    };
+    u32 count;
     u32 capacity;
     u32 step;
     u32 field_0x1c;

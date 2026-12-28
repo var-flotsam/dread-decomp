@@ -11,23 +11,17 @@ struct UnkIdData_A2_b68 {
     u8 pad_0x0[0x30];
     u64 hash;
     u8 pad_0x38[0x44 - 0x38];
-    union {
-        u32 use_count;
-    };
+    u32 use_count;
 };
 
 struct UnkAttackTarget_A2_b68 {
     u8 pad_0x0[0x38];
-    union {
-        UnkIdData_A2_b68* id;
-    };
+    UnkIdData_A2_b68* id;
 };
 
 struct UnkAttackAI_A2_b68 {
     u8 pad_0x0[0x1780];
-    union {
-        UnkIdData_A2_b68* id;
-    };
+    UnkIdData_A2_b68* id;
     u32 value;
 };
 

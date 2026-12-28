@@ -93,13 +93,12 @@ struct UnkShared_ovb0015 {
     u8 unk_0x0[0x54];
     s32 ref_count;
 };
-typedef s32 UnkAliasS32_ovb0015;
 
 struct UnkRef_ovb0015 {
     UnkShared_ovb0015* ptr;
     UnkRef_ovb0015(const UnkRef_ovb0015& other) : ptr(nullptr) {
         if (UnkShared_ovb0015* p = other.ptr) {
-            ++*reinterpret_cast<UnkAliasS32_ovb0015*>(&p->ref_count);
+            ++p->ref_count;
             if (auto* held = ptr; held && --held->ref_count == 0)
                 fn_710001737c(reinterpret_cast<base::core::CAsset*>(held));
             ptr = p;

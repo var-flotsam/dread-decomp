@@ -38,11 +38,7 @@ void fn_71000a6ca8(UnkIdRecord18BArrays* self, u32 new_capacity) {
         if (CStrId* old = self->keys) {
             CStrId* dst = names;
             for (u32 i = 0; i < self->count; ++i, ++old, ++dst) {
-                union Slot {
-                    base::global::StringPoolEntry* p;
-                };
-                dst->data = old->data;
-                reinterpret_cast<Slot*>(&old->data)->p = &g_string_pool->empty;
+                CStrId::MoveConstruct(dst, *old);
                 old->Reset();
             }
             self->allocator->Free(self->keys);

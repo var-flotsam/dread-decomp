@@ -12,12 +12,9 @@
 #include "game/UnkTU2677.h"
 #include "game/lua_lib.h"
 
-// A 64-bit name hash (CRC-64 of the string), built out of line. The value is a union member:
-// the original reloads the array's count after each element store.
+// A 64-bit name hash (CRC-64 of the string), built out of line.
 struct UnkNameHash {
-    union {
-        u64 value;
-    };
+    u64 value;
     explicit UnkNameHash(const char* str);  // fn_710006663c
     UnkNameHash(UnkNameHash&& other) : value(other.value) {}
 };
