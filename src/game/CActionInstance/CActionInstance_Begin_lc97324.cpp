@@ -7,6 +7,7 @@
 #include "base/global/timeline/TLayers.h"
 #include "game/AnimTime.h"
 #include "game/UnkActionPlayback.h"
+#include "game/UnkFrameTimer_l1080b4.h"
 #include "game/UnkRefObj_b257a.h"
 #include "game/UnkTU0.h"
 #include "types.h"
@@ -25,11 +26,6 @@ void fn_7100068a40(UnkEventDispatchA1* self, bool exclusive);
 void fn_7100005dd4(UnkPlaybackTransformer* transformer, f32 value);
 void fn_710070d8a8(UnkTrackAction_b50* self, UnkTrackStart_b50* start);
 void fn_7100c965a0(UnkActionInstance_lc965a0* self, UnkActionInstance_lc965a0** out);
-
-struct UnkFrameTimer_l1080b4 {
-    u8 pad_0x0[0x2c];
-    f32 time;  // 0x2c
-};
 
 struct UnkContext_l70dffc {
     UnkTrackData_l70dffc* track;

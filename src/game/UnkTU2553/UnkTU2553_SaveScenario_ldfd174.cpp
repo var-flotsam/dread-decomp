@@ -15,6 +15,7 @@
 #include "game/CBlackboard.h"
 #include "game/CBossAIComponent.h"
 #include "game/CReserveTankInfo.h"
+#include "game/UnkDef_7100fc4b34.h"
 #include "game/UnkGameBlackboard.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkGameManagerIdTable.h"
@@ -63,12 +64,6 @@ void fn_7100ec6a24(UnkCounters2571* self, u32 index, u32 amount);
 bool fn_7101046e78(CBlackboard* self, CBlackboard* other, bool a, bool b);
 void fn_71011990e8(UnkIdHolder_b0188* self);
 s32 fn_7100dfde4c(UnkGameManager* manager);
-
-// A definition's qualified id (game/UnkGameBlackboard.h), built on first use.
-struct UnkDef_7100fc4b34 : GameBBPropDef {
-    u64 field_0x8;
-    CGameBBPropID qid;
-};
 
 static inline const CGameBBPropID& Qid(UnkDef_7100fc4b34& def) {
     if (def.qid.id.data == &g_string_pool->empty)

@@ -5,6 +5,7 @@
 #include "game/CAbilityEnergyWave.h"
 #include "game/CAbilityShinespark.h"
 #include "game/CTriggerLogicAction.h"
+#include "game/UnkCoolShinesparkMask_ovb0137.h"
 #include "types.h"
 
 using base::reflection::ReflectedObject;
@@ -12,15 +13,8 @@ using base::reflection::ReflectedObject;
 struct UnkTutoExitAction_b47;
 struct UnkAbilitySet;
 struct UnkAbility;
-struct UnkCoolShinesparkMask_ovb0137;
 void fn_71003312a8(ReflectedObject* ability, const UnkCoolShinesparkMask_ovb0137* allowed_a, const UnkCoolShinesparkMask_ovb0137* allowed_b, void* arg, bool flag);
 void fn_710032a3b4(ReflectedObject* ability, const UnkCoolShinesparkMask_ovb0137* allowed_a, const UnkCoolShinesparkMask_ovb0137* allowed_b, bool flag);
-
-// A flag set as the ability takes it: the bits, 8-byte aligned.
-struct alignas(8) UnkCoolShinesparkMask_ovb0137 {
-    u32 bits;
-    u8 pad_0x4[0x4];
-};
 
 struct UnkCoolShinesparkPlayer_ovb0137 {
     u8 pad_0x0[0x208];

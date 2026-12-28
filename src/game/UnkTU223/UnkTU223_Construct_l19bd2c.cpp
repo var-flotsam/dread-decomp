@@ -5,6 +5,7 @@
 #include <new>
 
 #include "base/global/CStrId.h"
+#include "game/UnkCount_710016e75c.h"
 #include "game/UnkTU174.h"
 #include "game/UnkTU182.h"
 #include "game/UnkTU226.h"
@@ -20,19 +21,6 @@ struct UnkColors_7101a1e224 {
     f32 values[8];
 };
 extern UnkColors_7101a1e224 g_unk_7101a1e224;
-
-// The value fn_7100154020 takes by pointer: one u32 that starts at zero. The default one is a
-// function-local static (g_unk_716e34c2a0, guard g_unk_716e34c2a8).
-struct UnkCount_710016e75c {
-    u32 field_0x0;  // 0x0
-
-    UnkCount_710016e75c() { field_0x0 = 0; }
-
-    static UnkCount_710016e75c GetDefault() {
-        static UnkCount_710016e75c s_default;
-        return s_default;
-    }
-};
 
 struct UnkDrawObj_710019bd2c {
     char* vtable;                          // 0x0

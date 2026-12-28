@@ -11,6 +11,7 @@
 #include "base/reflection.h"
 #include "base/reflection/UnkReflTypedPtr.h"
 #include "base/reflection/UnkReflValue.h"
+#include "game/UnkLuaVisitor_ovb0016.h"
 #include "game/UnkTU2676.h"
 #include "game/lua_lib.h"
 #include "types.h"
@@ -26,15 +27,6 @@ struct UnkCompared_0x18;
 
 // The unit's small stack visitor (vtable 0x7101cab628, address point 0x7101cab638), as in
 // src/script/lua_lib_PushTyped_A6_b72.cpp.
-
-struct UnkLuaVisitor_ovb0016 {
-    void** vtable;
-    u32 kind;
-    void* state;
-    s32 arg0;
-    s32 arg1;
-    s32 result;
-};
 
 // fn_7100fbde70 without the type refinement: the value is walked as given.
 s32 fn_7100fbde20(void* state, UnkFormatArgs* value, s32 arg0, s32 arg1) {

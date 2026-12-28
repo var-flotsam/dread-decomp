@@ -12,6 +12,7 @@
 #include "game/CMovementComponent.h"
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkCollisionRecord.h"
+#include "game/UnkDirOut_b56.h"
 #include "game/UnkMovementVec_71010d08d4.h"
 #include "game/UnkTU1730.h"
 #include "game/UnkTU2523.h"
@@ -21,12 +22,6 @@
 
 using base::math::CVector3D;
 using base::math::Vector3;
-
-struct UnkDirOut_b56 {
-    f32 x;
-    f32 y;
-    f32 z;
-};
 
 struct UnkSmShinespark_A1_b64;
 struct UnkShinespark_l32ec84;

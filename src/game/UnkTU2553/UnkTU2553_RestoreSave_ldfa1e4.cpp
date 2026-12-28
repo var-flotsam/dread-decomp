@@ -13,6 +13,7 @@
 #include "game/CReserveTankInfo.h"
 #include "game/GUI/CPopUpComposition.h"
 #include "game/GUI/CTutorialComposition.h"
+#include "game/UnkDef_7100fc4b34.h"
 #include "game/UnkGameBlackboard.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkGameManagerIdTable.h"
@@ -41,12 +42,6 @@ struct UnkLoadRequest_dfa010 {
     u32 field_0x40;
     u8 pad_0x44[0x14];
     UnkRequestSource_dfa010* field_0x58;
-};
-
-// A definition's qualified id (game/UnkGameBlackboard.h), built on first use (as in fn_710092f204).
-struct UnkDef_7100fc4b34 : GameBBPropDef {
-    u64 field_0x8;
-    CGameBBPropID qid;
 };
 
 static inline const CGameBBPropID& DefId(UnkDef_7100fc4b34& def) {

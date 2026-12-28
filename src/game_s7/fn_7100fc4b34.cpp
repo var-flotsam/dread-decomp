@@ -10,6 +10,7 @@
 #include "game/CBlackboard.h"
 #include "game/CReserveTankInfo.h"
 #include "game/CWaterTriggerChangeComponent.h"
+#include "game/UnkDef_7100fc4b34.h"
 #include "game/UnkGameBlackboard.h"
 #include "game/UnkItemProperties.h"
 #include "game/UnkTU1645.h"
@@ -18,12 +19,6 @@
 #include "game/UnkSubId_7100fc4b34.h"
 
 using namespace unk_prop;
-
-// A definition's qualified id (game/UnkGameBlackboard.h), built on first use (as in fn_710092f204).
-struct UnkDef_7100fc4b34 : GameBBPropDef {
-    u64 field_0x8;
-    CGameBBPropID qid;
-};
 
 static inline const CGameBBPropID& Qid(UnkDef_7100fc4b34& def) {
     if (def.qid.id.data == &g_string_pool->empty)

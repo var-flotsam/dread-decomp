@@ -6,32 +6,12 @@
 #include "game/CCharacterMovement.h"
 #include "game/UnkActor.h"
 #include "game/UnkAnimationComponent.h"
+#include "game/UnkGrappleLink.h"
+#include "game/UnkGrappleOwnerComponent.h"
+#include "game/UnkGrappleTarget.h"
+#include "game/UnkGrappleTargetHolder.h"
 #include "game/UnkXformNode.h"
 #include "types.h"
-
-// A component: its actor at +0x10.
-struct UnkGrappleOwnerComponent {
-    u8 unk_0x0[0x10];
-    UnkActor* actor;
-};
-
-// What the grapple is attached to: a value at +0x118 and a word passed on at +0x3c8.
-struct UnkGrappleTarget {
-    u8 unk_0x0[0x118];
-    f32 field_0x118;
-    u8 unk_0x11c[0x2ac];
-    u32 field_0x3c8;
-};
-
-struct UnkGrappleTargetHolder {
-    u8 unk_0x0[0x208];
-    UnkGrappleTarget* target;
-};
-
-struct UnkGrappleLink {
-    u8 unk_0x0[0x18];
-    UnkGrappleTargetHolder* holder;
-};
 
 struct UnkGrappleComponent {
     u8 unk_0x0[0x230];
