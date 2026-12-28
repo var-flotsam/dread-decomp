@@ -13,6 +13,8 @@
 #include "game/UnkActor.h"
 #include "game/UnkBehaviorTree.h"
 #include "game/UnkBossAI_l3b0754.h"
+#include "game/UnkBossLinkTarget_l3b0300.h"
+#include "game/UnkBossObject_l3b0300.h"
 #include "game/UnkGameBlackboard.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkItemProperties.h"
@@ -50,20 +52,6 @@ struct UnkBossLinkedActor_l3b0300 {
     u8 pad_0x0[0x30];
     CStrId name;
 };
-
-struct UnkBossLinkTarget_l3b0300 : base::RefCounted {
-    UnkBossLinkedActor_l3b0300* actor;  // 0x10
-};
-
-// The boss object: a link to an actor at +0x68, resolved on first use.
-struct UnkBossObject_l3b0300 {
-    u8 pad_0x0[0x68];
-    u8 path[0x28];  // 0x68
-    u32 state;           // 0x90
-    u8 pad_0x94[0x4];
-    base::CountedRef handle;  // 0x98
-};
-static_assert(__builtin_offsetof(UnkBossObject_l3b0300, handle) == 0x98, "layout");
 
 // The two landmarks by name, and where each was found.
 struct UnkBossLandmarks_l3acb5c {

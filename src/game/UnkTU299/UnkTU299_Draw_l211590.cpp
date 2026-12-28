@@ -2,6 +2,7 @@
 // the shadows of the frame's lights rendered first and the graphics system's shadow scale set afterwards.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
+#include "game/UnkBoxPool_l20e56c.h"
 #include "game/UnkDrawItem_b260.h"
 #include "game/UnkDrawParent_b260.h"
 #include "game/UnkGlobal_710b372a98.h"
@@ -41,12 +42,6 @@ struct UnkEntryPool_l20e56c {
     void* seen;  // 0x5e9ac8: the entries seen from the view
     u8 pad_0x5e9ad0[0xa8];
     u32 seenCount;  // 0x5e9b78
-};
-
-struct UnkBoxPool_l20e56c {
-    u8 pad_0x0[0xa810];
-    u8 seen[0x1004];  // 0xa810
-    u32 seenCount;    // 0xb814
 };
 
 struct UnkBoundObj_l1ea1e8;

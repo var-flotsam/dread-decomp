@@ -11,6 +11,7 @@
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/CAbilityShinespark.h"
+#include "game/UnkBounds_ld47a40.h"
 #include "game/UnkTU2506.h"
 #include "game/UnkTU2510.h"
 #include "game/UnkTU55.h"
@@ -45,15 +46,6 @@ void fn_7100d4a740(UnkPairRec_ovb0244* self, UnkWeakTarget* first, UnkWeakTarget
 UnkTargetArray_l9f0c34* fn_7100d4a544(UnkTargetArray_l9f0c34* self, const UnkTargetArray_l9f0c34* other);
 s32 fn_7100d35cfc(UnkDispatcher* self, UnkEvent_d35cfc* event);
 s32 fn_7100d35d98(UnkDispatcher* self, UnkEvent_d35cfc* event);
-
-struct UnkBounds_ld47a40 {
-    f32 min_x;
-    f32 min_y;
-    f32 max_x;
-    f32 max_y;
-
-    UnkBounds_ld47a40(const UnkBounds_ld47a40& o) : min_x(o.min_x), min_y(o.min_y), max_x(o.max_x), max_y(o.max_y) {}
-};
 
 // The empty result (game/logic/collision/UnkColliderResult.h).
 inline const UnkColliderResult& NoColliderResult() {

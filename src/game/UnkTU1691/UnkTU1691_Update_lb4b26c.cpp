@@ -3,6 +3,7 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"
+#include "game/UnkBossRushCallback_lb4b26c.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkGuiHandle.h"
 #include "game/UnkGuiRoot.h"
@@ -23,15 +24,6 @@ UnkReportRef* fn_7100b4c2e8(UnkReportRef* self, const UnkReportRef* other);
 void fn_7100b4ccc0(char* p0);
 bool fn_7100b61748(UnkPopUpGeneric_lb61748* self, UnkWeakTarget* focus, const base::global::CStrId* text0,
                    const base::global::CStrId* text1, const base::global::CStrId* text2);
-
-struct UnkBossRushCallback_lb4b26c {
-    void* object;
-    void (*function)(char*);
-
-    UnkBossRushCallback_lb4b26c(void* object, void (*function)(char*)) : object(object), function(function) {}
-    UnkBossRushCallback_lb4b26c(const UnkBossRushCallback_lb4b26c& other)
-        : object(other.object), function(other.function) {}
-};
 
 void fn_7100af5bcc(UnkWeakTarget* target, UnkBossRushCallback_lb4b26c callback);
 

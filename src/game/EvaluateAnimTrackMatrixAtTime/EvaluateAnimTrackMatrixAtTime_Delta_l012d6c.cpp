@@ -4,6 +4,7 @@
 #include "base/UnkAnimTrack_b67a1.h"
 #include "base/math/Matrix44.h"
 #include "base/math/Vector3.h"
+#include "game/UnkChannelSet_ovb0262p.h"
 #include "game/UnkTU20.h"
 #include "game/UnkTU54.h"
 #include "types.h"
@@ -17,13 +18,6 @@ struct UnkTrackSet_7100004f50;
 
 Matrix44 fn_71000782c4(const Matrix44* src);
 extern f32 (*g_unk_7101a19088[2])(void* channels, u32 index, f32 t);
-
-// A track's nine channels (translation, angles, scale) and which of the two functions reads each.
-struct UnkChannelSet_ovb0262p {
-    u8 pad_0x0[8];
-    u32 flags;  // 0x8
-    u8 channels[1];  // 0xc
-};
 
 static inline f32 Channel(UnkChannelSet_ovb0262p* self, u32 index, f32 t) {
     using ReadChannel = f32 (*)(f32 t, void* channels, u32 index);

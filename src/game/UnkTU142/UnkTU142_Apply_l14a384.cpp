@@ -4,6 +4,7 @@
 #include "base/UnkCloneCalls.h"
 #include "base/math/Matrix44.h"
 #include "game/UnkBoneArrayHolder.h"
+#include "game/UnkBone_0x98.h"
 #include "game/UnkTU23.h"
 #include "game/UnkTU54.h"
 #include "types.h"
@@ -12,14 +13,6 @@ struct UnkMatrixApplier_ovb0176;
 struct UnkKeyedEntry;
 
 void fn_710014a5c4(UnkMatrixApplier_ovb0176* self, UnkKeyedEntry* entry, const base::math::Matrix44* matrix);
-
-struct UnkBone_0x98 {
-    UnkBone_0x98* parent;
-    u8 pad_0x8[0x8];
-    const base::math::Matrix44* matrix_0x10;
-    base::math::Matrix44 matrix;
-    u8 pad_0x58[0x40];
-};
 
 struct UnkBoneArrayTag;
 

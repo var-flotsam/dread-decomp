@@ -11,6 +11,7 @@
 #include "game/UnkActor.h"
 #include "game/UnkTU2702.h"
 #include "game/behaviortree/CBehavior.h"
+#include "game/behaviortree/UnkChaseStaticZero_ovb0132.h"
 #include "types.h"
 
 struct UnkStruct_0x68;
@@ -159,11 +160,6 @@ bool fn_710037a680(UnkChaseAction_ovb0132* self, UnkChaseSizeFilter_ovb0132* fil
 }
 
 // A zero whose constructor is not constexpr, so the static is guarded.
-struct UnkChaseStaticZero_ovb0132 {
-    u32 value;
-    UnkChaseStaticZero_ovb0132() : value(0) {}
-};
-
 inline const UnkChaseStaticZero_ovb0132& UnkChaseStaticZero() {
     static UnkChaseStaticZero_ovb0132 s_value asm("g_unk_71726b5354");
     return s_value;

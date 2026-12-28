@@ -16,6 +16,7 @@
 #include "game/GetPathSegmentEntryOrFallback.h"
 #include "game/UnkAIPath.h"
 #include "game/UnkActor.h"
+#include "game/UnkCachedSegment2D.h"
 #include "game/UnkContact2D.h"
 #include "game/UnkPolygonEdges.h"
 #include "game/behaviortree/CAutclastComputeAttackPositionAction.h"
@@ -28,12 +29,6 @@ using base::math::CVector3D;
 using base::math::Vector3;
 using base::reflection::CType;
 using base::reflection::ReflectedObject;
-
-struct UnkCachedSegment2D {
-    f32 x0, y0;  // 0x0
-    f32 x1, y1;  // 0x8
-    f32 length;  // 0x10, < 0 when not computed yet
-};
 
 struct UnkVec2fP {
     f32 x, y;

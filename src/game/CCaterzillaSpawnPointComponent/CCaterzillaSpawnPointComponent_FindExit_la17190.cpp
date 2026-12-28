@@ -12,6 +12,7 @@
 #include "base/math/IsNear.h"
 #include "game/CCaterzillaSpawnPointComponent.h"
 #include "game/UnkCaterzillaActor_ovb0054.h"
+#include "game/UnkCaterzillaLink_ovb0054.h"
 #include "game/UnkCaterzillaTargetRef_ovb0054.h"
 #include "game/UnkTU341.h"
 #include "game_s2/WeakHandle.h"
@@ -21,26 +22,6 @@ using base::global::CRntString;
 using base::global::CStrId;
 using base::math::CVector2D;
 using base::math::CVector3D;
-
-struct UnkCaterzillaLink_ovb0054 {
-    u8 pad_0x0[0x8];
-    u8 property[0x28];  // 0x8, a reflected property naming the actor
-    u32 state;          // 0x30
-    u8 pad_0x34[0x4];
-    UnkCaterzillaTargetRef_ovb0054* target;  // 0x38, a base::CountedRef
-
-    UnkCaterzillaTargetRef_ovb0054* Target() {
-        if (state == 1) {
-            {
-                UnkRefPtr ref = fn_710023b580(property);
-                fn_7100234f78(reinterpret_cast<base::CountedRef*>(&target),
-                              reinterpret_cast<const base::CountedRef*>(&ref));
-            }
-            state = 2;
-        }
-        return target;
-    }
-};
 
 struct UnkNameHolder_b0161 {
     CStrId id;
