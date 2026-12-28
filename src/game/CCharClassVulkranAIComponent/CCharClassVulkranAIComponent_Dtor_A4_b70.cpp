@@ -7,6 +7,7 @@
 #include "base/global/CRntVector.h"
 #include "game/CCharClassBehaviorTreeAIComponent.h"
 #include "game/CCharClassVulkranAIComponent.h"
+#include "reflected/CCharClassVulkranAIComponent.h"
 #include "types.h"
 
 struct UnkStruct_7100416e80;
@@ -32,7 +33,9 @@ struct base::UnkDtorTraits<UnkCharClassVulkranDtor_A4_b70> {
 
 struct UnkVulkranRecords_A4_b70 {
     static void Release(char* self) {
-        reinterpret_cast<base::global::CRntVector<UnkVulkranRecord_A4_b70>*>(self + 0x690)->Free();
+        reinterpret_cast<base::global::CRntVector<UnkVulkranRecord_A4_b70>*>(
+            &reinterpret_cast<CCharClassVulkranAIComponent*>(self)->tLaunchConfigs)
+            ->Free();
     }
 };
 

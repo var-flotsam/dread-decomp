@@ -6,6 +6,7 @@
 #include "base/reflection/UnkReflCast.h"
 #include "game/CActorComponent.h"
 #include "game/CCharClassLightingComponent.h"
+#include "reflected/CCharClassLightingComponent.h"
 #include "types.h"
 #include "game/UnkComponent.h"
 
@@ -88,7 +89,7 @@ bool fn_71008e74f0(UnkLightingComponent3* self, void* arg) {
         fn_71008e6bd0();
         if (fn_710009d50c(type, &g_unk_7172732948)) {
             self->lighting = object;
-            fn_71008e756c(self, reinterpret_cast<char*>(object) + 0x58);
+            fn_71008e756c(self, &reinterpret_cast<CCharClassLightingComponent*>(object)->sLightsDefPath);
             return result;
         }
     }

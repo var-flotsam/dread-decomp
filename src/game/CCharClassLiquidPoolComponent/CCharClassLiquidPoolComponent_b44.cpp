@@ -6,6 +6,7 @@
 #include "base/DeferredSet.h"
 #include "game/CCharClassBaseDamageTriggerComponent.h"
 #include "game/CCharClassLiquidPoolComponent.h"
+#include "game/UnkCooldownManager_ldf2b68.h"
 #include "game/UnkGameManager.h"
 #include "types.h"
 
@@ -22,12 +23,12 @@ void fn_7100901144(UnkLiquidPool_b44a2* self) {
     bool active = g_unk_7101d47310->field_0x2441 ? true : self->field_0xc11;
     reinterpret_cast<void (*)(UnkLiquidPool_b44a2*, bool)>(self->vtable[0x208 / 8])(self, active);
     base::DeferredSet<void>** slot = &self->field_0xbe8;
-    char* manager = reinterpret_cast<char*>(g_unk_7101d47310);
+    auto* manager = reinterpret_cast<UnkCooldownManager_ldf2b68*>(g_unk_7101d47310);
     if (*slot) {
         fn_71004f3ea4(*slot, slot);
         *slot = nullptr;
     }
-    *slot = reinterpret_cast<base::DeferredSet<void>*>(manager + 0x1e28);
+    *slot = reinterpret_cast<base::DeferredSet<void>*>(&manager->cooldown_watchers);
     fn_71004f3cf0(*slot, slot);
     fn_7100900cf4(self);
 }

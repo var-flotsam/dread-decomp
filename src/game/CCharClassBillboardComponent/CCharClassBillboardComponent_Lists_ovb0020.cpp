@@ -8,6 +8,7 @@
 #include "base/global/CRntVector.h"
 #include "base/math/CVector.h"
 #include "engine/scene/UnkToggle.h"
+#include "game/UnkBillboardItem_l72fe60.h"
 #include "game/UnkTU272.h"
 #include "types.h"
 
@@ -81,7 +82,7 @@ void CCharClassBillboardComponent_ReturnItemToPool(UnkCharClassBillboardLists_ov
     if (self->hidden.count == 0)
         return;
     self->shown.PushBack(item);
-    UnkToggle* toggle = reinterpret_cast<UnkToggle*>(item + 0x18);
+    UnkToggle* toggle = reinterpret_cast<UnkToggle*>(reinterpret_cast<UnkBillboardItem_l72fe60*>(item)->toggle);
     fn_71001f3224(toggle, 0);
     fn_71001f32b0(toggle, false);
     self->hidden.Remove(item);

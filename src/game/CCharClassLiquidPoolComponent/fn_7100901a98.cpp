@@ -100,8 +100,7 @@ void fn_7100901a98(UnkLiquidPoolTouch_l901a98* self, UnkLiquidPoolToucher_l901a9
 
     base::reflection::ReflectedObject* morph_ball = AsMorphBallMovement(actor->movement);
     UnkActor* player = reinterpret_cast<UnkActor*>(fn_7100dec788(g_unk_7101d47310));
-    UnkFlagList_A6_b72* flags =
-        reinterpret_cast<UnkFlagList_A6_b72*>(reinterpret_cast<char*>(g_unk_7101d47310) + 0x38);
+    UnkFlagList_A6_b72* flags = reinterpret_cast<UnkFlagList_A6_b72*>(g_unk_7101d47310->field_0x38);
 
     bool first = self->vf_0x188(&LiquidId_l901a98(), nullptr);
     CPlayerInfo_SetEntryFlagAndRecomputeAny(flags, self, morph_ball != nullptr || first);

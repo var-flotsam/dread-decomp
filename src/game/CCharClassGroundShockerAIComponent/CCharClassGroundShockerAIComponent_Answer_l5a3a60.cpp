@@ -6,6 +6,7 @@
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/CGroundShockerAIComponent.h"
+#include "game/UnkColliderNode.h"
 #include "game/UnkGameManagerIdTable.h"
 #include "types.h"
 
@@ -35,7 +36,7 @@ u32 fn_71005a3a60(void* unused0, UnkShockerOwner_l5a3a60* owner, void* unused1, 
     if (holder) {
         u8* inner = holder->field_0x60;
         if (inner)
-            id = reinterpret_cast<CStrId*>(inner + 0x20);
+            id = &reinterpret_cast<UnkColliderNode*>(inner)->name;
     }
     if (comp && id->data != &g_string_pool->empty && __builtin_expect(fn_71005a4be8(reinterpret_cast<UnkShockerAI_b62a3*>(comp)) & 1, 1)) {
         const UnkGameManagerIdTable& table = GameManagerIdTable();

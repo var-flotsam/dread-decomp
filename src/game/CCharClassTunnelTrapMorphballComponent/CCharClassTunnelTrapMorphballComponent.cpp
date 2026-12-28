@@ -2,6 +2,8 @@
 // name id at +0x30 (fn_7100a4386c), a copy of fn_710090f4a8 with another member offset (CLogicActionTriggerComponent.cpp).
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkCloneHelpers.h"
+#include "game/UnkActor.h"
+#include "reflected/CTunnelTrapMorphballComponent.h"
 #include "types.h"
 
 using base::UnkStrIdMember;
@@ -9,9 +11,11 @@ using base::UnkStrIdMember;
 void fn_7100a4386c(char* member, base::UnkStrIdMember* id);
 
 void CTunnelTrapMorphballComponent_BuildPropertyMap(char* self) {
-    char* m = self + 0x70;
+    CTunnelTrapMorphballComponent* component = reinterpret_cast<CTunnelTrapMorphballComponent*>(self);
+    char* m = reinterpret_cast<char*>(&component->blackboard_ids);
     base::global::StringPoolEntry* d =
-        *reinterpret_cast<base::global::StringPoolEntry* const*>(*reinterpret_cast<char**>(self + 0x18) + 0x30);
+        *reinterpret_cast<base::global::StringPoolEntry* const*>(
+            reinterpret_cast<UnkActor*>(component->owner)->field_0x30);
     union Id {
         base::UnkStrIdMember id;
         Id() {}

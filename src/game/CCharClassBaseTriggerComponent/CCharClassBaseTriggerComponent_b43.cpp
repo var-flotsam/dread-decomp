@@ -3,10 +3,13 @@
 // member at +0xa10 of the object at 8 and returns the empty value; a copy of fn_7100f0f428
 // (src/game/CPlayerInfo/CPlayerInfo_b40.cpp).
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "base/reflection/UnkReflTypedPtr.h"
 #include "base/reflection/UnkReflValue.h"
 #include "game/UnkTU39.h"
+#include "reflected/CBaseTriggerComponent.h"
 #include "types.h"
 
+using base::reflection::UnkReflTypedPtr;
 using base::reflection::UnkReflValue;
 
 static inline void* ArgPtr_b43a2(UnkReflValue* arg) {
@@ -19,9 +22,9 @@ static inline void* ArgPtr_b43a2(UnkReflValue* arg) {
 
 UnkReflValue CBaseTriggerComponent_InvokeDisableLogic(void*, char* obj, UnkReflValue* const* args) {
     UnkReflValue* a = args[0];
-    char* target = *reinterpret_cast<char**>(obj + 8);
+    auto* target = static_cast<CBaseTriggerComponent*>(reinterpret_cast<const UnkReflTypedPtr*>(obj)->ptr);
     bool flag = *base::reflection::refl_ArgValue<bool>(&a[0]);
     void* p1 = ArgPtr_b43a2(&a[1]);
-    fn_7100030128(target + 0xa10, flag, p1);
+    fn_7100030128(reinterpret_cast<char*>(&target->disable_holds), flag, p1);
     return base::reflection::refl_EmptyValue();
 }

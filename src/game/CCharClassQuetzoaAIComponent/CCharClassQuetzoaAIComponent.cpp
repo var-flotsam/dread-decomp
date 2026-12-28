@@ -20,7 +20,7 @@ static inline void ConstructQuetzoa(UnkQuetzoaDef* self) {
     self->vtable = g_unk_7101a5a128 + 2;
     fn_7100642cd0(self->oQuetzoaChargeAttackDef);
     fn_7100643980(self->field_0x618);
-    reinterpret_cast<u8*>(self)[0x50c] = 1;
+    self->field_0x50c = 1;
     self->field_0x4e0 = 0.8f;
     self->field_0x4fc = 0x101;
 }

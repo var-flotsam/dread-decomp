@@ -7,6 +7,7 @@
 #include "game/CCharClassHydrogigaAIComponent.h"
 #include "game/CDamageSourceFactor.h"
 #include "game/UnkBossAIComponent.h"
+#include "reflected/CCharClassAIComponent.h"
 #include "types.h"
 
 struct UnkOwned_hg {
@@ -69,5 +70,5 @@ void fn_71005b981c(UnkCharClassHydrogigaAIComponent* self) {
     self->field_0x409 = 0;
     self->field_0x40b = 1;
     self->field_0x4fc = 0x101;
-    reinterpret_cast<u8*>(self)[0x4dc] = 1;
+    reinterpret_cast<CCharClassAIComponent*>(self)->debug_label_fixed_on_screen = true;
 }

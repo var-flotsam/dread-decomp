@@ -14,6 +14,7 @@
 #include "game/UnkTU1370.h"
 #include "game/UnkTU2523.h"
 #include "game/UnkTU2553.h"
+#include "reflected/CCharClass.h"
 #include "types.h"
 #include "game_s2/WeakHandle.h"
 
@@ -61,9 +62,9 @@ void fn_7100a45cf0(UnkDamageTrigger_b0119* self, void* arg) {
         return;
     if (!self->field_0xae9)
         return;
-    char* table = reinterpret_cast<char*>(g_unk_7101d47310) + 0x38;
-    ReflectedObject* cls = CharClass(self->owner->char_class);
-    f32 t = CPlayerInfo_LookupTimedEntryFloat(table, reinterpret_cast<char*>(cls) + 0x98);
+    char* table = reinterpret_cast<char*>(g_unk_7101d47310->field_0x38);
+    auto* cls = reinterpret_cast<CCharClass*>(CharClass(self->owner->char_class));
+    f32 t = CPlayerInfo_LookupTimedEntryFloat(table, reinterpret_cast<char*>(&cls->name));
     t -= *reinterpret_cast<const f32*>(reinterpret_cast<const u8*>(g_unk_7101d47328) + 0x30);
     CBaseDamageTriggerComponent_RestartDamageAndAdvanceTime(reinterpret_cast<UnkBaseDamageTrigger2*>(self), !(t < 0.0f) ? t : 0.0f);
     if (self->vf_0x1e8())
