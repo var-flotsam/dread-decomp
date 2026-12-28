@@ -5,6 +5,7 @@
 
 #include "game/UnkActionEntry_lc976e4.h"
 #include "game/UnkActionPlayback.h"
+#include "game/UnkEntryCall.h"
 #include "game/UnkRefObj_b257a.h"
 #include "game/UnkTU1730.h"
 #include "game/UnkWalkVisit.h"
@@ -28,13 +29,6 @@ struct UnkActionDef_lc95f74 {
     u32 entry_count;  // 0x1a0
 };
 static_assert(__builtin_offsetof(UnkActionDef_lc95f74, entries) == 0x198, "");
-
-struct UnkEntryCall {
-    UnkActionEntry_lc976e4* entry;
-    f32 priority;
-    u64 field_0x10;
-    u32 field_0x18;
-};
 
 struct UnkRestartArgs_lc95f74 {
     UnkRefObj_b257a* obj;

@@ -6,6 +6,8 @@
 #include "game/CCollisionComponent.h"
 #include "game/CFrozenAsPlatformComponent.h"
 #include "game/UnkAreaFXNames.h"
+#include "game/UnkFXEntry.h"
+#include "game/UnkFXManager.h"
 #include "game/UnkGameManagerIdTable.h"
 #include "types.h"
 
@@ -13,11 +15,6 @@ using base::global::CStrId;
 
 struct UnkFXObject;
 struct UnkFXManager;
-
-struct UnkFXEntry {
-    u8 pad_0x0[0x158];
-    UnkFXObject* object;  // 0x158
-};
 
 struct UnkFXObjectVt {
     void* pad_0x0[3];
@@ -37,10 +34,6 @@ struct UnkFXManagerVt {
     UnkFXEntry* (*Create)(UnkFXManager*, const void* a, const void* b, const base::global::CStrId* id,
                           const void* table, int c, int d, int e, u64 f, int g, void* h, int i, u64 j, int k,
                           bool l, bool m, bool n);  // 0x168
-};
-
-struct UnkFXManager {
-    const UnkFXManagerVt* vt;
 };
 
 struct UnkFXOwner_l7ff210 {

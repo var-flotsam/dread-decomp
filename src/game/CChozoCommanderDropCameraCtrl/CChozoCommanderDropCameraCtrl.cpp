@@ -3,17 +3,12 @@
 // (fn_7100d7c9f4) to +0x244 and +0x238; then clears +0x254.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CCameraCtrl.h"
+#include "game/UnkDropCameraVec3.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTU2523.h"
 #include "game/UnkTU2553.h"
 
 struct UnkPlayer;
-
-struct UnkDropCameraVec3 {
-    u32 x;
-    u32 y;
-    u32 z;
-};
 
 struct UnkChozoCommanderDropCameraCtrl {
     u8 pad_0x0[0x238];

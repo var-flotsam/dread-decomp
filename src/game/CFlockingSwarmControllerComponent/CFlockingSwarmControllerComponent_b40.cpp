@@ -5,15 +5,11 @@
 #include "game/CFlockingSwarmControllerComponent.h"
 #include "game/UnkArray_fs.h"
 #include "game/UnkBroadphaseObject.h"
+#include "game/UnkEntryList_fs.h"
 #include "types.h"
 
 struct UnkGroup_fs {
     u8 pad_0x0[0x8];
-    u32 count;
-};
-
-struct UnkEntryList_fs {
-    UnkEntry** data;
     u32 count;
 };
 

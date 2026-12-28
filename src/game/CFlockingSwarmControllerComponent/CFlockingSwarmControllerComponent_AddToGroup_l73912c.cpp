@@ -6,12 +6,8 @@
 #include "game/CFlockingSwarmControllerComponent.h"
 #include "game/UnkArray_fs.h"
 #include "game/UnkBroadphaseObject.h"
+#include "game/UnkEntryList_fs.h"
 #include "types.h"
-
-struct UnkEntryList_fs {
-    UnkEntry** data;
-    u32 count;
-};
 
 // A group: the entries in it (a base::global::CRntVector of pointers), then more.
 struct UnkSwarmGroup_l73912c {

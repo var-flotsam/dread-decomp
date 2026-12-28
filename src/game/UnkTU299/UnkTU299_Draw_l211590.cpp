@@ -5,6 +5,7 @@
 #include "game/UnkBoxPool_l20e56c.h"
 #include "game/UnkDrawItem_b260.h"
 #include "game/UnkDrawParent_b260.h"
+#include "game/UnkEntryPool_l20e56c.h"
 #include "game/UnkGlobal_710b372a98.h"
 #include "game/UnkItemList_b260.h"
 #include "game/UnkTU167.h"
@@ -34,14 +35,6 @@ struct UnkRenderer_l20e56c {
     virtual void SetEntries(void* entries, u32 count);   // vf_0x40
     virtual void SetBoxes(void* boxes, u32 count);       // vf_0x48
     virtual void Finish();                               // vf_0x50
-};
-
-// The pool of placed entries (src/game/UnkTU270/UnkTU270_Cull_l1ec218.cpp) as far as read here.
-struct UnkEntryPool_l20e56c {
-    u8 pad_0x0[0x5e9ac8];
-    void* seen;  // 0x5e9ac8: the entries seen from the view
-    u8 pad_0x5e9ad0[0xa8];
-    u32 seenCount;  // 0x5e9b78
 };
 
 struct UnkBoundObj_l1ea1e8;

@@ -3,54 +3,15 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CFXComponent.h"
 #include "base/global/CRntVector.h"
+#include "game/UnkFXEffectEntry_l153c6c.h"
+#include "game/UnkFXEffectList_l153c6c.h"
+#include "game/UnkFXEffectVtable_l153c6c.h"
+#include "game/UnkFXEffect_l153c6c.h"
 #include "game/UnkModelManager.h"
 #include "game/UnkTU2739.h"
 #include "types.h"
 
 struct UnkFXEffect_l153c6c;
-struct UnkFXEffectVtable_l153c6c {
-    void* unk_0x0[9];
-    void (*set_visible)(UnkFXEffect_l153c6c* self, bool on);  // 0x48
-    void* unk_0x50[34];
-    void (*stop)(UnkFXEffect_l153c6c* self);  // 0x160
-};
-struct UnkFXEffect_l153c6c {
-    UnkFXEffectVtable_l153c6c* vtable;
-};
-
-struct UnkFXEffectEntry_l153c6c {
-    UnkFXEffect_l153c6c* effect;
-    bool visible;  // 0x8
-    u8 pad_0x9[0x17];
-};
-
-struct UnkFXEffectList_l153c6c {
-    UnkFXEffectEntry_l153c6c* values;
-    void** keys;
-    u32 count;
-
-    UnkFXEffectEntry_l153c6c* begin() { return values; }
-    UnkFXEffectEntry_l153c6c* end() { return &values[count]; }
-    // The entry holding `effect`, null when there is none.
-    UnkFXEffectEntry_l153c6c* Find(UnkFXEffect_l153c6c* effect) {
-        UnkFXEffectEntry_l153c6c* it = begin();
-        if (it != end()) {
-            if (it->effect == effect)
-                return it;
-            for (++it; it != end(); ++it)
-                if (it->effect == effect)
-                    return it;
-        }
-        return nullptr;
-    }
-    // The index of `key` in keys, count when it is not there.
-    u64 IndexOf(void* key) {
-        for (u64 i = 0; i < count; ++i)
-            if (keys[i] == key)
-                return static_cast<u32>(i);
-        return count;
-    }
-};
 
 struct UnkFXComponent_l153c6c {
     u8 pad_0x0[0x40];

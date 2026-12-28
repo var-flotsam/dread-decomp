@@ -7,6 +7,7 @@
 #include "base/math/CVector.h"
 #include "game/CActorComponent.h"
 #include "game/CBreakableTileGroup.h"
+#include "game/UnkEntryInfo.h"
 #include "game/UnkVec3fOps.h"
 #include "game_s2/WeakHandle.h"
 #include "types.h"
@@ -14,11 +15,6 @@
 using base::math::CVector2D;
 using base::math::CVector3D;
 using base::math::Vector3;
-
-struct UnkEntryInfo {
-    u8 pad_0x0[0x38];
-    s32 field_0x38;
-};
 
 // An axis-aligned box.
 struct UnkBox_la0e1d0 {

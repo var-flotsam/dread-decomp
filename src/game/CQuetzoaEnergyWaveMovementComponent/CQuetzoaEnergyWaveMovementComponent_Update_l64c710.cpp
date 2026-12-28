@@ -10,6 +10,7 @@
 #include "base/reflection/UnkReflCast.h"
 #include "game/CProjectileMovement.h"
 #include "game/UnkActor.h"
+#include "game/UnkEnergyWaveTunable_l6457c4.h"
 #include "game/UnkTU0.h"
 #include "game/UnkTU2523.h"
 #include "game/UnkTU2577.h"
@@ -25,11 +26,6 @@ struct UnkObjB_b189;
 bool fn_7100ee2bd8(UnkObjMgrB_b189* self, base::global::CRntVector<UnkRecB_b189*>* out, const base::math::CVector2D* pos,
                    u32 mask, UnkObjB_b189* skip);
 
-// CCharClassQuetzoaEnergyWaveAttack::CTunableCharClassQuetzoaEnergyWaveAttack
-struct UnkEnergyWaveTunable_l6457c4 {
-    u8 pad_0x0[0x24];
-    f32 sweep_length;  // 0x24
-};
 extern UnkEnergyWaveTunable_l6457c4 g_tunable_char_class_quetzoa_energy_wave_attack;
 
 struct UnkEnergyWaveTunable_l64c710 {

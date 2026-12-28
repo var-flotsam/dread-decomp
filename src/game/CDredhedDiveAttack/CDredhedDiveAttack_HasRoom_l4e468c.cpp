@@ -5,6 +5,7 @@
 #include "base/math/CVector.h"
 #include "game/CDredhedDiveAttack.h"
 #include "game/UnkActor.h"
+#include "game/UnkDredhedDiveAttack.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTU2510.h"
 #include "game/UnkTU365.h"
@@ -84,13 +85,6 @@ struct UnkSegment_l4e468c {
 struct UnkDredhedTarget_l4e468c {
     u8 pad_0x0[0x210];
     void* field_0x210;
-};
-
-struct UnkDredhedDiveAttack {
-    void** vtable;
-    UnkActor* actor;
-    u8 pad_0x10[0x3c];
-    f32 field_0x4c;
 };
 
 // The point `length` along `dir` from `from`.

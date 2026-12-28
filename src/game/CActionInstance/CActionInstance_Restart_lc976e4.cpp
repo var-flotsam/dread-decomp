@@ -4,6 +4,7 @@
 #include "game/UnkActionArgs.h"
 #include "game/UnkActionEntry_lc976e4.h"
 #include "game/UnkArgs_b257a.h"
+#include "game/UnkEntryCall.h"
 #include "game/UnkRefObj_b257a.h"
 #include "types.h"
 
@@ -44,13 +45,6 @@ struct UnkActionInstance : UnkRefObj_b257a {
     u64 field_0x80;
     u8 pad_0x88[0x20];
     s32 field_0xa8;
-};
-
-struct UnkEntryCall {
-    UnkActionEntry_lc976e4* entry;
-    f32 priority;
-    u64 field_0x10;
-    u32 field_0x18;
 };
 
 void fn_710070da74(void* owner, UnkArgs_b257a* args);
