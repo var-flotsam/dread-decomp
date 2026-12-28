@@ -45,43 +45,27 @@ void CLookAtEntityControlDef_DestroyAndDelete(UnkLookAtDef_ovb0125* self) {
 
 using base::global::CStrId;
 
-struct UnkRecordBase_ovb0125 {
+struct UnkLookAtPair_ovb0125 {
+    u64 field_0x0;
+    u64 field_0x8;
+};
+
+struct UnkLookAtRecord_ovb0125 {
     void** vtable;
     CStrId sName;
-
-    UnkRecordBase_ovb0125& operator=(const UnkRecordBase_ovb0125& other) {
-        sName = other.sName;
-        return *this;
-    }
-};
-
-struct UnkBoneRecord_ovb0125 : UnkRecordBase_ovb0125 {
     CStrId sBone;
-    s32 eSpace;
-    bool bAdditive;
-    bool bApplyTranslation;
-    f32 fBlendInTime;
-    f32 fBlendOutTime;
-
-    inline UnkBoneRecord_ovb0125& operator=(const UnkBoneRecord_ovb0125& other) = default;
-};
-
-struct UnkLookAtPosRecord_ovb0125 : UnkBoneRecord_ovb0125 {
-    f32 fMinAttAngle;
-    f32 fMaxAttAngle;
-    f32 fWorldOffsetAngZ;
-    s32 eLookAxis;
-    s32 eUpAxis;
-
-    inline UnkLookAtPosRecord_ovb0125& operator=(const UnkLookAtPosRecord_ovb0125& other) = default;
-};
-
-struct UnkLookAtRecord_ovb0125 : UnkLookAtPosRecord_ovb0125 {
+    UnkLookAtPair_ovb0125 field_0x18;
+    UnkLookAtPair_ovb0125 field_0x28;
+    u32 field_0x38;
+    u32 pad_0x3c;
     CStrId sEntity;
 };
 
 UnkLookAtRecord_ovb0125* fn_71002e6134(UnkLookAtRecord_ovb0125* self, const UnkLookAtRecord_ovb0125* other) {
-    static_cast<UnkLookAtPosRecord_ovb0125&>(*self) = *other;
+    self->sName = other->sName;
+    self->sBone = other->sBone;
+    self->field_0x18 = other->field_0x18;
+    __builtin_memcpy(&self->field_0x28, &other->field_0x28, 0x14);
     self->sEntity = other->sEntity;
     return self;
 }

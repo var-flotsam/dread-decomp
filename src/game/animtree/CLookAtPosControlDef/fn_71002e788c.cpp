@@ -6,46 +6,20 @@
 
 using base::global::CStrId;
 
-struct UnkMovedStrId_2e788c : CStrId {
-    UnkMovedStrId_2e788c& operator=(UnkMovedStrId_2e788c&& other) {
-        ReleaseAndTake(other);
-        return *this;
-    }
-};
-
-struct UnkRecordBase_2e788c {
+struct UnkRecord_2e788c {
     u64 field_0x0;
     CStrId sName;
-
-    UnkRecordBase_2e788c& operator=(const UnkRecordBase_2e788c& other) {
-        sName = other.sName;
-        return *this;
-    }
-};
-
-struct UnkBoneRecord_2e788c : UnkRecordBase_2e788c {
-    UnkMovedStrId_2e788c sBone;
-    s32 eSpace;
-    bool bAdditive;
-    bool bApplyTranslation;
-    f32 fBlendInTime;
-    f32 fBlendOutTime;
-
-    inline UnkBoneRecord_2e788c& operator=(UnkBoneRecord_2e788c&& other) = default;
-};
-
-struct UnkRecord_2e788c : UnkBoneRecord_2e788c {
-    f32 fMinAttAngle;
-    f32 fMaxAttAngle;
-    f32 fWorldOffsetAngZ;
-    s32 eLookAxis;
-    s32 eUpAxis;
-
-    inline UnkRecord_2e788c& operator=(UnkRecord_2e788c&& other) = default;
+    CStrId sBone;
+    u8 field_0x18[16];
+    u8 field_0x28[20];
 };
 
 UnkRecord_2e788c* fn_71002e788c(UnkRecord_2e788c* self, UnkRecord_2e788c* other) {
-    if (self != other)
-        *self = static_cast<UnkRecord_2e788c&&>(*other);
+    if (self != other) {
+        self->sName = other->sName;
+        self->sBone.ReleaseAndTake(other->sBone);
+        __builtin_memcpy(self->field_0x18, other->field_0x18, sizeof(self->field_0x18));
+        __builtin_memcpy(self->field_0x28, other->field_0x28, sizeof(self->field_0x28));
+    }
     return self;
 }
