@@ -117,6 +117,7 @@ void BlockFreeList_Init(BlockFreeList* list, void* buffer, u64 size, u64 elem) {
         u64 offset = 0;
         u64 i = 1;
         do {
+            // The list's count and buffer are reread for each block.
             void* block = static_cast<char*>(list->buffer) + offset;
             *static_cast<u64*>(block) = i;
             offset += elem;

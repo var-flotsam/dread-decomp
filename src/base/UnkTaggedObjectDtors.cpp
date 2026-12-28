@@ -43,12 +43,12 @@ static inline void ReleaseTagged(UnkTaggedHeader* self) {
 
 struct UnkTaggedOneBase : UnkTaggedHeader {
     u8 sub[0x108];      // 0x20
-    void* field_0x128;  // the sub-object's +0x108
+    void* field_0x128;
 };
 struct UnkTaggedTwoBase : UnkTaggedHeader {
     void* vtable2;      // 0x20
     u8 sub[0x108];      // 0x28
-    void* field_0x130;  // the sub-object's +0x108
+    void* field_0x130;
 };
 template <class Base, u32 MemberOffset>
 struct UnkTaggedWithMember : Base {

@@ -10,7 +10,7 @@
 #include "types.h"
 
 struct UnkBoxEntry269 {
-    u64 field_0x0;
+    void* field_0x0;
     base::math::Matrix44 matrix;  // 0x8
     UnkSphere sphere;             // 0x48
     s64 field_0x98;
@@ -22,12 +22,7 @@ struct UnkBoxPool269 {
     bool field_0x8;
     u8 pad_0x9[0x807];
     UnkBoxEntry269 entries[256];  // 0x810
-    u8 pad_0xa810[0x1000];
-    u32 field_0xb810;
-    u32 field_0xb814;
-    u32 field_0xb818;
-    bool field_0xb81c;
-    u8 pad_0xb81d[0x323];
+    u8 pad_0xa810[0x1330];
     u32 field_0xbb40;
 };
 static_assert(__builtin_offsetof(UnkBoxPool269, field_0xbb40) == 0xbb40, "UnkBoxPool269 layout");
@@ -44,12 +39,9 @@ void fn_71001ea42c(char* object) {
         m.m[5] = 1.0f;
         m.m[0] = 1.0f;
         fn_710021685c(&entry.sphere);
-        entry.field_0x0 = 0;
+        entry.field_0x0 = nullptr;
         entry.field_0x98 = -1;
     }
     self->field_0xbb40 = 0;
-    self->field_0xb810 = 0;
-    self->field_0xb814 = 0;
-    self->field_0xb818 = 0;
-    self->field_0xb81c = false;
+    __builtin_memset(object + 0xb810, 0, 13);
 }
