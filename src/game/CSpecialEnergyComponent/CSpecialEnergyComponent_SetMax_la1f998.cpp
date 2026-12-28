@@ -10,18 +10,12 @@
 #include "game/UnkGameManager.h"
 #include "game/UnkItemProperties.h"
 #include "game/UnkPlayer.h"
+#include "game/UnkSpecialEnergyEvent_ovb0043.h"
 #include "game/UnkTU2553.h"
 #include "types.h"
 
 using base::DeferredCallback;
 using base::DeferredSet;
-
-// What the energy listeners receive: the energy, its maximum and a flag.
-struct UnkSpecialEnergyEvent_ovb0043 {
-    f32 energy;
-    f32 max;
-    bool field_0x8;
-};
 
 struct UnkLifeComponent;
 

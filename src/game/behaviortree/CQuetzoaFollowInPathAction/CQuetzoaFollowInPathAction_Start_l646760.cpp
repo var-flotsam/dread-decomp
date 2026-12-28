@@ -5,6 +5,7 @@
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/CQuetzoaAIComponent.h"
+#include "game/UnkQuetzoaPos_A3_b76.h"
 #include "game/UnkQuetzoaVec_A3_b76.h"
 #include "game/UnkXformNode.h"
 #include "game/behaviortree/CBehavior.h"
@@ -15,16 +16,6 @@
 using base::reflection::CType;
 using base::reflection::ReflectedObject;
 using base::reflection::UnkReflValue;
-
-// As src/game/CQuetzoaAIComponent/CQuetzoaAIComponent_Dodge_A3_b76.cpp declares them.
-struct UnkQuetzoaPos_A3_b76 {
-    alignas(8) u32 v[4];  // 16 bytes: shares the name's slot and keeps its own place
-    UnkQuetzoaPos_A3_b76(u32 x, u32 y, u32 z) {
-        v[0] = x;
-        v[1] = y;
-        v[2] = z;
-    }
-};
 
 struct UnkQuetzoaDodgeAI_A3_b76;
 

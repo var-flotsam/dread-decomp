@@ -15,6 +15,7 @@
 #include "game/CAnimationComponent.h"
 #include "game/CBlackboard.h"
 #include "game/UnkTypedValue.h"
+#include "game/UnkUnit443Vec3.h"
 #include "game/behaviortree/CBehavior.h"
 #include "game/behaviortree/CSwitchBetweenAIModesAction.h"
 #include "game_s2/UnkParams.h"
@@ -30,16 +31,6 @@ extern base::reflection::UnkTunable g_tunable_char_class_autool_ai_component;
 struct UnkAutoolPathTunable_l3c62c4 {
     u8 pad_0x0[0x21];
     bool follows_path;  // 0x21
-};
-
-struct UnkUnit443Vec3 {
-    f32 x;
-    f32 y;
-    f32 z;
-    UnkUnit443Vec3(f32 x_, f32 y_, f32 z_) : x(x_), y(y_), z(z_) {}
-    UnkUnit443Vec3(const UnkUnit443Vec3& o) : x(o.x), y(o.y), z(o.z) {}
-    UnkUnit443Vec3 operator*(f32 s) const { return UnkUnit443Vec3(x * s, y * s, z * s); }
-    UnkUnit443Vec3 operator+(const UnkUnit443Vec3& o) const { return UnkUnit443Vec3(x + o.x, y + o.y, z + o.z); }
 };
 
 struct UnkUnit443Self;

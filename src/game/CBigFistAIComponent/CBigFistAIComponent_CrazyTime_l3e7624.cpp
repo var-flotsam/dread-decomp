@@ -5,19 +5,13 @@
 
 #include "base/global/CStrId.h"
 #include "game/CAnimationComponent.h"
+#include "game/UnkTimelineEntry_ovb0044.h"
 #include "game/UnkTimelineRun.h"
 #include "reflected/CCharClassAutoLockOnForbiddenTrack.h"
 #include "reflected/CCharClassCrazyTrack.h"
 #include "types.h"
 
 using base::global::CStrId;
-
-struct UnkTimelineEntry_ovb0044 {
-    void* vtable;
-    u64 id;     // 0x8
-    f32 start;  // 0x10
-    f32 end;    // 0x14
-};
 
 struct UnkAnimTiming;
 f32 fn_7100b8af0c(f32 frames, const UnkAnimTiming* timing);  // frames to seconds

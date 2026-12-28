@@ -13,6 +13,7 @@
 #include "game/PropertyBag.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkMainMenuSlots.h"
+#include "game/UnkSaveCommand_b0235.h"
 #include "game/UnkTU2553.h"
 #include "game/UnkTU2621.h"
 #include "game/UnkTU57.h"
@@ -21,15 +22,6 @@
 
 using base::global::CRntString;
 using base::global::CStrId;
-
-struct UnkSaveTarget_b0235;
-
-struct UnkSaveCommand_b0235 {
-    u32 kind;  // 0x0
-    u8 flag;   // 0x4
-    u8 pad_0x5[0xb];
-    UnkSaveTarget_b0235* target;  // 0x10
-};
 
 // The slot a command is about, as this command reads it.
 struct UnkSaveProfile_lfc3cc0 {

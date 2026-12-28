@@ -18,6 +18,7 @@
 #include "base/global/CStrId.h"
 #include "game/CGameManager/CTunableGameManager.h"
 #include "game/UnkEntryData_b0235.h"
+#include "game/UnkSaveCommand_b0235.h"
 #include "game/UnkTU0.h"
 #include "game/UnkTU2621.h"
 #include "game/UnkTU2768.h"
@@ -290,13 +291,6 @@ struct UnkSaveTarget_b0235 {
     CRntString save_path;  // 0x30
     u8 pad_0x60[0x238 - 0x60];
     CRntString dest_path;  // 0x238
-};
-
-struct UnkSaveCommand_b0235 {
-    u32 kind;  // 0x0
-    u8 flag;   // 0x4
-    u8 pad_0x5[0xb];
-    UnkSaveTarget_b0235* target;  // 0x10
 };
 
 struct UnkSaveWriter_b0235 {

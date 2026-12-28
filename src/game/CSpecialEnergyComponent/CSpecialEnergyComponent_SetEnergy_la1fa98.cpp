@@ -11,6 +11,7 @@
 #include "game/UnkGameBlackboard.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkItemProperties.h"
+#include "game/UnkSpecialEnergyEvent_ovb0043.h"
 #include "game/UnkTU2553.h"
 #include "game/UnkTimelineCalls.h"
 #include "game/UnkTimelineComponent.h"
@@ -24,13 +25,6 @@ void fn_7100301810(CAbilityComponent* self, float dt);
 char* fn_7100f10af8(char* p0);
 
 extern const u64 g_unk_710164b508;
-
-// What the energy listeners receive: the energy, its maximum and a flag.
-struct UnkSpecialEnergyEvent_ovb0043 {
-    f32 energy;
-    f32 max;
-    bool field_0x8;
-};
 
 // The game manager's energy reserve at +0x1b8.
 struct UnkEnergyReserve_la1fa98 {

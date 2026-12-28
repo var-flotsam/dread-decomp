@@ -6,6 +6,7 @@
 #include "base/math/CVector.h"
 #include "game/SLogicPathNode.h"
 #include "game/UnkMinimapPathPoint.h"
+#include "game/UnkQuetzoaPos_A3_b76.h"
 #include "game/UnkQuetzoaVec_A3_b76.h"
 #include "game_s2/UnkItem50.h"
 #include "types.h"
@@ -67,15 +68,6 @@ struct UnkQuetzoaAI_l64b0b4 {
 
 // As src/game/CQuetzoaAIComponent/CQuetzoaAIComponent_Dodge_A3_b76.cpp declares them.
 struct UnkQuetzoaDodgeAI_A3_b76;
-
-struct UnkQuetzoaPos_A3_b76 {
-    alignas(8) u32 v[4];  // 16 bytes: shares the name's slot and keeps its own place
-    UnkQuetzoaPos_A3_b76(u32 x, u32 y, u32 z) {
-        v[0] = x;
-        v[1] = y;
-        v[2] = z;
-    }
-};
 
 UnkQuetzoaVec_A3_b76 fn_710064b0b4(UnkQuetzoaDodgeAI_A3_b76* ai, const UnkQuetzoaPos_A3_b76& pos) {
     UnkQuetzoaAI_l64b0b4* self = reinterpret_cast<UnkQuetzoaAI_l64b0b4*>(ai);

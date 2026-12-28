@@ -9,6 +9,7 @@
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "game/CGameManager/CTunableGameManager.h"
+#include "game/UnkSaveCommand_b0235.h"
 #include "game/UnkTU2621.h"
 #include "game/UnkTU57.h"
 #include "types.h"
@@ -111,14 +112,6 @@ static_assert(sizeof(UnkSlotEntry_lfc41e4) == 0x208, "UnkSlotEntry_lfc41e4 layou
 
 struct UnkSaveSystem_b0235;
 struct UnkEntry_b0235;
-struct UnkSaveTarget_b0235;
-
-struct UnkSaveCommand_b0235 {
-    u32 kind;  // 0x0
-    u8 flag;   // 0x4
-    u8 pad_0x5[0xb];
-    UnkSaveTarget_b0235* target;  // 0x10
-};
 
 u32 fn_710002e3ec(void* table, const CRntString* path, u32 mode, bool a, bool b, UnkNameList_lfc41e4* out);
 struct UnkSaveSlot_fc4640;

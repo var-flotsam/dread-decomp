@@ -13,6 +13,7 @@
 #include "base/reflection/UnkReflValue.h"
 #include "game/UnkLuaVisitor_ovb0016.h"
 #include "game/UnkTU2676.h"
+#include "game/UnkTypedPair_ovb0016.h"
 #include "game/lua_lib.h"
 #include "types.h"
 
@@ -24,9 +25,6 @@ using base::reflection::UnkReflValue;
 struct UnkFormatArgs;
 struct UnkTextBuffer200;
 struct UnkCompared_0x18;
-
-// The unit's small stack visitor (vtable 0x7101cab628, address point 0x7101cab638), as in
-// src/script/lua_lib_PushTyped_A6_b72.cpp.
 
 // fn_7100fbde70 without the type refinement: the value is walked as given.
 s32 fn_7100fbde20(void* state, UnkFormatArgs* value, s32 arg0, s32 arg1) {
@@ -62,11 +60,6 @@ int fn_7100fc0710(lua_State* L) {
     lua_pushboolean(L, fn_71000a1ed4(reinterpret_cast<UnkCompared_0x18*>(a), reinterpret_cast<UnkCompared_0x18*>(b)));
     return 1;
 }
-
-struct UnkTypedPair_ovb0016 {
-    char* type;
-    void* obj;
-};
 
 void fn_7100fc0a80(lua_State* L, UnkTypedPair_ovb0016* value, CStrId* name);
 
