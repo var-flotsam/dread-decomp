@@ -7,6 +7,7 @@
 #include "base/math/CVector.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
+#include "game/UnkAimFilterSelf_ovb0198u.h"
 #include "game/UnkAssignedSlot.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkHitRefA_ovb0198u.h"
@@ -135,10 +136,6 @@ struct UnkHitObject_ovb0198u {
 static inline CVector3D OnPlane_ovb0198u(const CVector2D& p) {
     return CVector3D{p.x, p.y, 0.0f};
 }
-
-struct UnkAimFilterSelf_ovb0198u {
-    void** target;
-};
 
 bool fn_71003523bc(UnkAimFilterSelf_ovb0198u* self, const CVector3D* a, const CVector3D* b) {
     UnkGameManager* gm = g_unk_7101d47310;

@@ -7,6 +7,7 @@
 #include "base/math/Matrix44.h"
 #include "base/math/Vector3.h"
 #include "game/CEnemyMovement.h"
+#include "game/UnkAimFilterSelf_ovb0198u.h"
 #include "game/UnkCentralUnitEntry.h"
 #include "game/UnkCentralUnitList.h"
 #include "game/UnkTU1176.h"
@@ -17,9 +18,6 @@
 using base::math::CVector3D;
 using base::math::Vector3;
 
-struct UnkAimFilterSelf_ovb0198u {
-    void** target;
-};
 bool fn_71003523bc(UnkAimFilterSelf_ovb0198u* self, const CVector3D* a, const CVector3D* b);
 
 struct UnkUnit1444_o0309;

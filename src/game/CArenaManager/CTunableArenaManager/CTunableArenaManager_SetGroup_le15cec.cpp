@@ -13,6 +13,9 @@
 #include "game/CAbilityShinespark.h"
 #include "game/CActorComponent.h"
 #include "game/CArenaManager/CTunableArenaManager.h"
+#include "game/CArenaManager/UnkArenaItemDef_ovb0108.h"
+#include "game/CArenaManager/UnkArenaRefObj_ovb0108.h"
+#include "game/CArenaManager/UnkArenaRefPtr_ovb0108.h"
 #include "game/CBlackboard.h"
 #include "game/CScenario.h"
 #include "game/CSpawnGroupComponent.h"
@@ -35,27 +38,6 @@ extern template const CType& PrimitiveType<base::global::TRntString256>::Get();
 
 // An intrusively refcounted object.
 struct UnkArenaItemDef_ovb0108;
-struct UnkArenaRefObj_ovb0108 {
-    virtual void vf_0x0();
-    virtual ~UnkArenaRefObj_ovb0108();
-    s32 ref_count;
-    UnkArenaItemDef_ovb0108* def;  // 0x10
-};
-
-struct UnkArenaRefPtr_ovb0108 {
-    UnkArenaRefObj_ovb0108* ptr;
-
-    UnkArenaRefPtr_ovb0108(const UnkArenaRefPtr_ovb0108& other) : ptr(other.ptr) {
-        if (ptr)
-            ++ptr->ref_count;
-    }
-    ~UnkArenaRefPtr_ovb0108() {
-        if (UnkArenaRefObj_ovb0108* p = ptr) {
-            if (--p->ref_count == 0)
-                delete p;
-        }
-    }
-};
 
 struct UnkArenaRefArray_ovb0108 {
     UnkArenaRefPtr_ovb0108* data;
@@ -97,11 +79,6 @@ static_assert(sizeof(UnkArenaEntry_ovb0108) == 0x80, "UnkArenaEntry_ovb0108 layo
 struct UnkArenaItemName_ovb0108 {
     u8 unk_0x0[0x30];
     CStrId name;  // 0x30
-};
-
-struct UnkArenaItemDef_ovb0108 {
-    u8 unk_0x0[0x30];
-    UnkArenaItemName_ovb0108* name;  // 0x30
 };
 
 struct UnkSwifterComponent_ovb0114;

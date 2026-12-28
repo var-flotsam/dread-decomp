@@ -7,6 +7,9 @@
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/AnimTime.h"
+#include "game/UnkAimBlendTimes_c9a818.h"
+#include "game/UnkAimInput_c9a818.h"
+#include "game/UnkAimMode_c9a818.h"
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkGameManagerIdTable.h"
 #include "game/UnkTU1730.h"
@@ -64,19 +67,6 @@ struct UnkSamusAnimation_c9a818 {
         was_aiming = aiming;
         aiming = now;
     }
-};
-
-struct UnkAimInput_c9a818 {
-    u8 pad_0x0[0x12a];
-    bool fire;        // 0x12a
-    f32 fire_amount;  // 0x12c
-
-    bool IsFiring() const { return fire || fire_amount > 0.0f; }
-};
-
-struct UnkAimMode_c9a818 {
-    u8 pad_0x0[0x10];
-    s32 mode;
 };
 
 // The aim component (CAimComponent) as read here.
@@ -141,14 +131,6 @@ struct UnkAimRequest_c9a818 {
 
 static const UnkId64 kNoMask = {~0ull};
 
-// The default blend times.
-struct UnkAimBlendTimes_c9a818 {
-    u8 pad_0x0[0x24];
-    f32 aim;          // 0x24
-    f32 from_recoil;  // 0x28
-    f32 to_aim;       // 0x2c
-    f32 to_default;   // 0x30
-};
 extern UnkAimBlendTimes_c9a818 g_tunable_samus_animation_component;
 extern UnkId64 g_unk_7101647910 __attribute__((visibility("hidden")));  // the default bone mask
 

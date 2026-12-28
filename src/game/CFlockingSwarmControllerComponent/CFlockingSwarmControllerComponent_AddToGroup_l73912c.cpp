@@ -4,16 +4,12 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "game/CFlockingSwarmControllerComponent.h"
+#include "game/UnkArray_fs.h"
 #include "game/UnkBroadphaseObject.h"
 #include "types.h"
 
 struct UnkEntryList_fs {
     UnkEntry** data;
-    u32 count;
-};
-
-struct UnkArray_fs {
-    void* data;
     u32 count;
 };
 

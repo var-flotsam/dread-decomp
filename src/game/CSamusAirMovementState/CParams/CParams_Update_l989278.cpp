@@ -5,6 +5,12 @@
 #include "../../../game_s2/UnkSpitSend.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "game/CSamusAirMovementState/CParams.h"
+#include "game/CSamusAirMovementState/UnkAirConfig_l989278.h"
+#include "game/CSamusAirMovementState/UnkAirGrab_l989278.h"
+#include "game/CSamusAirMovementState/UnkAirMachine_l989278.h"
+#include "game/CSamusAirMovementState/UnkAirMovement_l989278.h"
+#include "game/CSamusAirMovementState/UnkAirOwner_l989278.h"
+#include "game/CSamusAirMovementState/UnkAirState_l989278.h"
 #include "game/CSamusMovementState/CParams.h"
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkGameManager.h"
@@ -23,56 +29,6 @@ struct UnkStandState_ovb0103;
 void fn_7100989754(UnkAirState_l989754* self);
 void fn_710098d8b8(UnkAirSend_b56* self);
 bool fn_71009b16c0(CSamusMovementState3* self);
-
-struct UnkAirMachine_l989278 {
-    u8 pad_0x0[0xa4];
-    s32 state;  // 0xa4
-};
-
-struct UnkAirGrab_l989278 {
-    u8 pad_0x0[0x134];
-    s32 state;  // 0x134
-    u8 pad_0x138[0x178 - 0x138];
-    bool active;  // 0x178
-};
-
-struct UnkAirOwner_l989278 {
-    u8 pad_0x0[0x220];
-    UnkAnimationComponent* animation;  // 0x220
-    u8 pad_0x228[0x2a8 - 0x228];
-    UnkAirGrab_l989278* grab;  // 0x2a8
-};
-
-struct UnkAirMovement_l989278 {
-    u8 pad_0x0[0x1dc];
-    f32 speed_y;  // 0x1dc
-    u8 pad_0x1e0[0x7e4 - 0x1e0];
-    bool field_0x7e4;
-    u8 pad_0x7e5[0x2325 - 0x7e5];
-    bool field_0x2325;
-};
-
-struct UnkAirConfig_l989278 {
-    u8 pad_0x0[0xd8];
-    f32 field_0xd8;
-};
-
-struct UnkAirState_l989278 {
-    void** vtable;
-    UnkAirMachine_l989278* machine;  // 0x8
-    u8 pad_0x10[0x30 - 0x10];
-    UnkAirOwner_l989278* owner;  // 0x30
-    UnkAirMovement_l989278* movement;  // 0x38
-    UnkAirConfig_l989278* config;  // 0x40
-    u8 pad_0x48[0x190 - 0x48];
-    f32 field_0x190;
-    f32 field_0x194;
-    f32 field_0x198;
-    f32 field_0x19c;
-    u8 pad_0x1a0[0x20c - 0x1a0];
-    f32 field_0x20c;
-};
-static_assert(__builtin_offsetof(UnkAirState_l989278, field_0x20c) == 0x20c, "layout");
 
 // CPlayerMovement's tunable, the two flags read here.
 struct UnkMoveTunable_l989278 {

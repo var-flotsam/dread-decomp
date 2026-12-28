@@ -6,6 +6,7 @@
 #include "base/math/IsNear.h"
 #include "game/CAbilityGhostAura.h"
 #include "game/CInventoryComponent.h"
+#include "game/CSamusAirMovementState/UnkAirMove_B71a6.h"
 #include "game/CSamusMagnetGloveMovementState/CParams.h"
 #include "game/UnkAirMoveState_B71a6.h"
 #include "game/UnkGameBlackboard.h"
@@ -21,11 +22,6 @@ struct UnkMagnetRequest_ovb0082;
 
 bool fn_71009a6310(UnkMagnetCheckState_ovb0082* self, f32 x, f32 y, f32 speed, const UnkAirWords_B71a6* words,
                    UnkMagnetRequest_ovb0082* req);
-
-struct UnkAirMove_B71a6 {
-    u8 pad_0x0[0x2d18];
-    base::UnkCountedArray<UnkAirMoveState_B71a6*, 1> states;  // capacity unknown
-};
 
 // The stick as the owner keeps it, copied member by member.
 struct UnkStick_l98abc0 {

@@ -10,6 +10,10 @@
 #include "game/GUI/CAmiiboComposition.h"
 #include "game/GUI/CDisplayObjectContainer.h"
 #include "game/GUI/CPopUpComposition.h"
+#include "game/GUI/UnkAmiiboChild_laf0d38.h"
+#include "game/GUI/UnkAmiiboComposition_laf0d38.h"
+#include "game/GUI/UnkAmiiboGuiRef_laf0d38.h"
+#include "game/GUI/UnkAmiiboMessages_laf0d38.h"
 #include "game/UnkAmiiboCallback_laf0d38.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkGuiDisplayObject.h"
@@ -46,40 +50,12 @@ extern UnkAmiiboRewards_laf1044* g_unk_717275c388;
 void fn_7100daf6d8(UnkAmiiboRewards_laf1044* self);  // constructor
 u32 fn_7100daf6dc(UnkAmiiboRewards_laf1044* self, u32 reward);
 
-struct UnkAmiiboComposition_laf0d38;
 void fn_7100af1d78(UnkAmiiboComposition_laf0d38* self);
 void fn_7100af1e1c(UnkGuiDisplayObject* self);
 void fn_7100af1bfc(UnkComposition* composition);
 void fn_7100b6026c(UnkPopUpComposition_ovb0085* self, bool value);
 
 extern UnkEnumType g_unk_71729f0270;
-
-struct UnkAmiiboMessages_laf0d38 {
-    u8 pad_0x0[0x2e3];
-    bool field_0x2e3;
-    u8 pad_0x2e4[0x14];
-    u32 field_0x2f8;
-};
-
-struct UnkAmiiboGuiRef_laf0d38 {
-    u8 pad_0x0[0x10];
-    UnkAmiiboMessages_laf0d38* messages;  // 0x10
-};
-
-struct UnkAmiiboChild_laf0d38 {
-    void** vtable;
-
-    void PlayAnimation(const char* name, bool flag) {
-        reinterpret_cast<void (*)(UnkAmiiboChild_laf0d38*, const char*, bool)>(vtable[0x1e8 / 8])(this, name, flag);
-    }
-};
-
-struct UnkAmiiboComposition_laf0d38 {
-    u8 pad_0x0[0x230];
-    bool field_0x230;
-    u8 pad_0x231[7];
-    UnkAmiiboChild_laf0d38* child;  // 0x238
-};
 
 // What a rumble is played from (UnkRumbleParams), with its defaults.
 struct UnkRumbleTunableParams_lb6575c {

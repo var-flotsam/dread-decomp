@@ -8,6 +8,7 @@
 #include "base/UnkDefaultAllocator.h"
 #include "base/global/CRntVector.h"
 #include "base/snd/UnkSoundSystemATK.h"
+#include "game/UnkAtkHeapHooks_l102a40.h"
 #include "game/UnkTU58.h"
 #include "game/UnkTU99.h"
 
@@ -130,19 +131,6 @@ struct UnkSndStartRequest_l102a40 {
     u32 pad_0x28;
     f32 start_b;  // 0x2c
     f32 start_a;  // 0x30
-};
-
-// The engine heap as the sounds use it: a sub-allocator, a hook after each allocation (which may replace
-// the result) and one before each free.
-struct UnkAtkHeapHooks_l102a40 {
-    u64 field_0x0;
-    base::UnkSubAllocator allocator;  // 0x8
-    u8 heap[8];                       // 0x40
-    void* last;                       // 0x48
-    void (*on_alloc)(void* arg, UnkAtkHeapHooks_l102a40* heap);  // 0x50
-    void* on_alloc_arg;                                          // 0x58
-    void (*on_free)(void* arg, UnkAtkHeapHooks_l102a40* heap);   // 0x60
-    void* on_free_arg;                                           // 0x68
 };
 
 static inline UnkAtkHeapHooks_l102a40* Heap() { return reinterpret_cast<UnkAtkHeapHooks_l102a40*>(&g_unk_7108b69038); }

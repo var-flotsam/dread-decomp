@@ -3,6 +3,7 @@
 // sets the flag of each entry of its list in the array at +0x140 (fn_7100738c9c, fn_7100d35a98).
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CFlockingSwarmControllerComponent.h"
+#include "game/UnkArray_fs.h"
 #include "game/UnkBroadphaseObject.h"
 #include "types.h"
 
@@ -13,11 +14,6 @@ struct UnkGroup_fs {
 
 struct UnkEntryList_fs {
     UnkEntry** data;
-    u32 count;
-};
-
-struct UnkArray_fs {
-    void* data;
     u32 count;
 };
 

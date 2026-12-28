@@ -14,6 +14,9 @@
 #include "base/reflection/ReflectedAttributes.h"
 #include "game/CAbilityShinespark.h"
 #include "game/CArenaManager/CTunableArenaManager.h"
+#include "game/CArenaManager/UnkArenaItemDef_ovb0108.h"
+#include "game/CArenaManager/UnkArenaRefObj_ovb0108.h"
+#include "game/CArenaManager/UnkArenaRefPtr_ovb0108.h"
 #include "game/CBlackboard.h"
 #include "game/CScenario.h"
 #include "game/CSpawnGroupComponent.h"
@@ -28,27 +31,6 @@
 
 // An intrusively refcounted object.
 struct UnkArenaItemDef_ovb0108;
-struct UnkArenaRefObj_ovb0108 {
-    virtual void vf_0x0();
-    virtual ~UnkArenaRefObj_ovb0108();
-    s32 ref_count;
-    UnkArenaItemDef_ovb0108* def;  // 0x10
-};
-
-struct UnkArenaRefPtr_ovb0108 {
-    UnkArenaRefObj_ovb0108* ptr;
-
-    UnkArenaRefPtr_ovb0108(const UnkArenaRefPtr_ovb0108& other) : ptr(other.ptr) {
-        if (ptr)
-            ++ptr->ref_count;
-    }
-    ~UnkArenaRefPtr_ovb0108() {
-        if (UnkArenaRefObj_ovb0108* p = ptr) {
-            if (--p->ref_count == 0)
-                delete p;
-        }
-    }
-};
 
 struct UnkArenaRefArray_ovb0108 {
     UnkArenaRefPtr_ovb0108* data;
@@ -170,11 +152,6 @@ void fn_7100e14ec0(UnkArenaEntries_ovb0108* self, const CStrId& key) {
 struct UnkArenaItemName_ovb0108 {
     u8 unk_0x0[0x30];
     CStrId name;  // 0x30
-};
-
-struct UnkArenaItemDef_ovb0108 {
-    u8 unk_0x0[0x30];
-    UnkArenaItemName_ovb0108* name;  // 0x30
 };
 
 UnkArenaItemDef_ovb0108* fn_7100e15bb0(UnkArenaEntry_ovb0108* self, const CStrId& name);
