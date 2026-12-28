@@ -58,14 +58,14 @@ struct UnkAnimRequest {
     ActionBlendTime time;
     AnimTimeRef start;
     s32 idx;
-    UnkFlags_7101176ea8 mask;
+    UnkFlags_7101176ea8 layers;
 
     UnkAnimRequest()
         : action(nullptr), flags(0), time(g_action_blend_time_zero), start(g_anim_time_ref_start), idx(-1),
-          mask(base::global::timeline::AllLayers().bits) {}
+          layers(base::global::timeline::AllLayers().bits) {}
     UnkAnimRequest(void* a, UnkFlags_7101176ea8 f)
         : action(a), flags(f), time(g_action_blend_time_zero), start(g_anim_time_ref_start), idx(-1),
-          mask(base::global::timeline::AllLayers().bits) {}
+          layers(base::global::timeline::AllLayers().bits) {}
 };
 
 bool fn_710070dffc(UnkTrack* track, UnkAnimRequest* request);
@@ -157,6 +157,6 @@ void fn_7100a2c200(UnkTimelineComponent* component, void* entry, __attribute__((
     if (it == &table->values[table->count])
         return;
     UnkAnimRequest request(action, 2);
-    request.mask = *value;
+    request.layers = *value;
     fn_710070dffc(reinterpret_cast<UnkTrack*>(it->get()), &request);
 }

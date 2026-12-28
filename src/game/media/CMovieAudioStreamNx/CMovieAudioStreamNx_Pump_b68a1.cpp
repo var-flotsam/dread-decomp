@@ -23,7 +23,7 @@ struct UnkMovieAudioWorker_b68a1 {
     UnkMovieAudioStream_b68a1* stream;  // 0x1f0
 };
 
-void fn_7100221d48(UnkMovieAudioStream_b68a1* stream);
+s32 fn_7100221d48(UnkMovieAudioStream_b68a1* stream);
 
 void CMovieAudioStreamNx_ThreadMain(UnkMovieAudioWorker_b68a1* self) {
     UnkMovieAudioStream_b68a1* stream = self->stream;

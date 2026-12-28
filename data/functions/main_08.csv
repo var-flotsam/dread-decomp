@@ -1660,7 +1660,7 @@ address,size,name,name_source,subsystem,status
 0x710084e8fc,288,fn_710084e8fc,unknown,game?,O
 0x710084ea1c,296,fn_710084ea1c,unknown,game?,O
 0x710084eb44,264,CMissileBaseGun_CanFire,inferred,game?,O
-0x710084ec4c,1504,fn_710084ec4c,unknown,game?,U
+0x710084ec4c,1504,fn_710084ec4c,unknown,game?,O
 0x710084f22c,224,CMissileBaseGun_ConsumeOneAmmo,inferred,game?,O
 0x710084f30c,1004,fn_710084f30c,unknown,game?,U
 0x710084f6f8,100,fn_710084f6f8,unknown,game?,O

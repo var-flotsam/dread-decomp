@@ -57,9 +57,9 @@ __attribute__((visibility("hidden"))) extern UnkMenuWidgets_l189e6c g_unk_7172a0
 // The language the items were made for.
 __attribute__((visibility("hidden"))) extern s32 g_unk_7101cb51b0;
 
-struct UnkSceneState_l188404 {
+struct UnkVideoManager_l188404 {
     u8 pad_0x0[0x11c];
-    f32 field_0x11c;
+    f32 brightness;
 };
 
 struct UnkPlayer_l188404 {
@@ -96,11 +96,11 @@ struct UnkSortView_l188404 {
 };
 static_assert(__builtin_offsetof(UnkSortView_l188404, sort_key_changed) == 0x186, "layout");
 
-static inline UnkStruct_0x128* SceneState() {
+static inline UnkVideoManager* VideoManager() {
     if (!g_unk_7101d47320) {
-        auto* state = static_cast<UnkStruct_0x128*>(AllocateObject(0x150, 0x3f));
-        fn_7100ef3494(state);
-        g_unk_7101d47320 = state;
+        auto* manager = static_cast<UnkVideoManager*>(AllocateObject(0x150, 0x3f));
+        fn_7100ef3494(manager);
+        g_unk_7101d47320 = manager;
     }
     return g_unk_7101d47320;
 }
@@ -154,8 +154,8 @@ static inline f32 FrameTime_l188404() {
     return fn_7100081020(reinterpret_cast<UnkFrameTimer*>(g_unk_7101d47328));
 }
 
-static inline void SetFadeLevel_l188404(f32 level) {
-    reinterpret_cast<UnkSceneState_l188404*>(SceneState())->field_0x11c = level;
+static inline void SetVideoBrightness_l188404(f32 level) {
+    reinterpret_cast<UnkVideoManager_l188404*>(VideoManager())->brightness = level;
 }
 
 static inline void SetSortKey_l188404(UnkGuiDisplayObject* object, s32 key) {
@@ -173,7 +173,7 @@ static inline f32 Clamp01_l188404(f32 v) {
     return !(v <= 0.0f) ? (!(v >= 1.0f) ? v : 1.0f) : 0.0f;
 }
 
-// Hides the menu's pictures and gives the scene its light back.
+// Hides the menu's pictures and stops the game-over videos.
 static inline void HidePictures_l188404(UnkIngameMenu_l188404* self) {
     fn_710020ac34(&g_unk_7172a0b8e0.items[0]->toggle, false);
     fn_710020ac34(&g_unk_7172a0b8e0.items[1]->toggle, false);
@@ -182,10 +182,10 @@ static inline void HidePictures_l188404(UnkIngameMenu_l188404* self) {
     fn_71011cdce8(g_unk_7172a0b8e0.labels[1], false);
     fn_71011cdc30(g_unk_7172a0b8e0.labels[1], false);
 
-    fn_7100f011c4(SceneState(), 0x4c);
-    fn_7100f011c4(SceneState(), 0x4d);
-    SetFadeLevel_l188404(1.0f);
-    fn_7100f00714(SceneState());
+    fn_7100f011c4(VideoManager(), 0x4c);
+    fn_7100f011c4(VideoManager(), 0x4d);
+    SetVideoBrightness_l188404(1.0f);
+    fn_7100f00714(VideoManager());
 
     self->time_left = -1.0f;
 }
@@ -194,7 +194,7 @@ void fn_7101188404(UnkIngameMenu_l188404* self, f32 dt) {
     if (self->field_0x2bc && !fn_7101053a98(g_unk_7101d47310->field_0x1040)) {
         fn_7100deac9c(g_unk_7101d47310, CRntString("MAINMENU"));
         self->field_0x2bc = false;
-        if (fn_7100f00a24(SceneState(), 0x4c) || fn_7100f00a24(SceneState(), 0x4d))
+        if (fn_7100f00a24(VideoManager(), 0x4c) || fn_7100f00a24(VideoManager(), 0x4d))
             HidePictures_l188404(self);
     }
 
@@ -236,7 +236,7 @@ void fn_7101188404(UnkIngameMenu_l188404* self, f32 dt) {
 
     if (self->time_left >= 0.0f) {
         const f32 alpha = self->time_left / -1.5f + 1.0f;
-        SetFadeLevel_l188404(fn_7100f00a24(SceneState(), 0x4d) ? alpha * 0.9f : alpha);
+        SetVideoBrightness_l188404(fn_7100f00a24(VideoManager(), 0x4d) ? alpha * 0.9f : alpha);
         self->time_left = Clamp01_l188404(self->time_left - dt);
         SetSortKey_l188404(g_unk_7172a0b8e0.labels[0], -2004);
         SetSortKey_l188404(g_unk_7172a0b8e0.labels[1], -2004);

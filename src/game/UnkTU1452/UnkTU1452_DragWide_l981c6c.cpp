@@ -35,8 +35,8 @@ struct UnkAltNamedRequest_ovb0115 {
     u64 action;
     ActionBlendTime time;  // 0x8
     AnimTimeRef start;     // 0x18
-    u32 insertFlags;      // 0x24
-    u32 mask;             // 0x28
+    u32 insertFlags;       // 0x24
+    u32 layers;           // 0x28
     u8 pad_0x2c[4];
     union {
         CStrId name;  // 0x30
@@ -87,7 +87,7 @@ struct UnkActionRequest_l981c6c {
     ActionBlendTime time;  // 0x8
     AnimTimeRef start;     // 0x18
     UnkMask insert_flags;  // 0x24
-    UnkMask mask;          // 0x28
+    UnkMask layers;        // 0x28
 };
 static_assert(sizeof(UnkActionRequest_l981c6c) == sizeof(ActionInsertRequest), "layout");
 

@@ -357,10 +357,10 @@ s32 SetCameraCtrlValue(lua_State* L) {
 // ---- objects found by the hash of a name ----
 
 static inline void* FindByName_b0161(UnkGameManager* manager, const char* name) {
-    u32 kind_value = g_unk_71727bebb8;
+    u32 flags_value = g_unk_71727bebb8;
     u64 key = StringCrc64(name, strlen(name));
-    alignas(8) u32 kind = kind_value;
-    return fn_7100deba8c(manager, &key, &kind);
+    alignas(8) u32 flags = flags_value;
+    return fn_7100deba8c(manager, &key, &flags);
 }
 
 struct UnkObj_7101129240;
@@ -646,11 +646,11 @@ s32 KillAllEnemies(lua_State*) {
 
 // ---- entities found by a string id ----
 // The entity registered under a string id, looked up by the id's hash.
-static inline UnkWeakTarget* FindById_b0161(UnkGameManager* manager, const CStrId& id, u64& key, u32& kind) {
-    u32 kind_value = g_unk_71727bebb8;
+static inline UnkWeakTarget* FindById_b0161(UnkGameManager* manager, const CStrId& id, u64& key, u32& flags) {
+    u32 flags_value = g_unk_71727bebb8;
     key = *reinterpret_cast<const u64*>(reinterpret_cast<const char*>(id.data) + 0x30);
-    kind = kind_value;
-    return fn_7100debbc8(manager, &key, &kind);
+    flags = flags_value;
+    return fn_7100debbc8(manager, &key, &flags);
 }
 
 struct UnkVtable_b0161 {
@@ -674,7 +674,7 @@ typedef void (*SlotFn_b0161)(UnkSlotTarget_b0161*, bool, f32);
 namespace lua_bind {
 s32 RecoverEntityLife(lua_State* L) {
     u64 key;
-    alignas(8) u32 kind;
+    alignas(8) u32 flags;
     const char* name;
     if (!fn_71010c0270(L, "s", &name))
         return 0;
@@ -682,7 +682,7 @@ s32 RecoverEntityLife(lua_State* L) {
     UnkWeakTarget* entity;
     {
         CStrId id(name, true);
-        entity = FindById_b0161(manager, id, key, kind);
+        entity = FindById_b0161(manager, id, key, flags);
     }
     if (entity) {
         if (UnkSlotTarget_b0161* target = reinterpret_cast<UnkSlotTarget_b0161*>(reinterpret_cast<UnkEntity_b0161*>(entity)->field_0x1b8))
@@ -693,7 +693,7 @@ s32 RecoverEntityLife(lua_State* L) {
 
 s32 SetEntityLife(lua_State* L) {
     u64 key;
-    alignas(8) u32 kind;
+    alignas(8) u32 flags;
     const char* name;
     f32 value;
     if (!fn_71010c0270(L, "sf", &name, &value))
@@ -702,7 +702,7 @@ s32 SetEntityLife(lua_State* L) {
     UnkWeakTarget* entity;
     {
         CStrId id(name, true);
-        entity = FindById_b0161(manager, id, key, kind);
+        entity = FindById_b0161(manager, id, key, flags);
     }
     if (entity) {
         if (UnkSlotTarget_b0161* target = reinterpret_cast<UnkSlotTarget_b0161*>(reinterpret_cast<UnkEntity_b0161*>(entity)->field_0x1b8))
@@ -713,7 +713,7 @@ s32 SetEntityLife(lua_State* L) {
 
 s32 SetEntityLifePct(lua_State* L) {
     u64 key;
-    alignas(8) u32 kind;
+    alignas(8) u32 flags;
     const char* name;
     f32 value;
     if (!fn_71010c0270(L, "sf", &name, &value))
@@ -722,7 +722,7 @@ s32 SetEntityLifePct(lua_State* L) {
     UnkWeakTarget* entity;
     {
         CStrId id(name, true);
-        entity = FindById_b0161(manager, id, key, kind);
+        entity = FindById_b0161(manager, id, key, flags);
     }
     if (entity) {
         if (UnkSlotTarget_b0161* target = reinterpret_cast<UnkSlotTarget_b0161*>(reinterpret_cast<UnkEntity_b0161*>(entity)->field_0x1b8))
@@ -733,7 +733,7 @@ s32 SetEntityLifePct(lua_State* L) {
 
 s32 StopEntityFor(lua_State* L) {
     u64 key;
-    alignas(8) u32 kind;
+    alignas(8) u32 flags;
     const char* name;
     f32 value;
     if (!fn_71010c0270(L, "sf", &name, &value))
@@ -742,7 +742,7 @@ s32 StopEntityFor(lua_State* L) {
     UnkWeakTarget* entity;
     {
         CStrId id(name, true);
-        entity = FindById_b0161(manager, id, key, kind);
+        entity = FindById_b0161(manager, id, key, flags);
     }
     if (!entity)
         return 1;
@@ -759,7 +759,7 @@ static inline s32 PushObject_b0161(lua_State* L, void* object) {
 namespace lua_bind {
 s32 GetTarget(lua_State* L) {
     u64 key;
-    alignas(8) u32 kind;
+    alignas(8) u32 flags;
     const char* name;
     if (!fn_71010c0270(L, "s", &name))
         return 0;
@@ -767,7 +767,7 @@ s32 GetTarget(lua_State* L) {
     UnkWeakTarget* entity;
     {
         CStrId id(name, true);
-        entity = FindById_b0161(manager, id, key, kind);
+        entity = FindById_b0161(manager, id, key, flags);
     }
     if (!entity)
         return 0;
@@ -778,17 +778,17 @@ s32 GetTarget(lua_State* L) {
 }
 }  // namespace lua_bind
 
-static inline void* FindByIdOld_b0161(UnkGameManager* manager, const CStrId& id, u64& key, u32& kind) {
-    u32 kind_value = g_unk_71727bebb8;
+static inline void* FindByIdOld_b0161(UnkGameManager* manager, const CStrId& id, u64& key, u32& flags) {
+    u32 flags_value = g_unk_71727bebb8;
     key = *reinterpret_cast<const u64*>(reinterpret_cast<const char*>(id.data) + 0x30);
-    kind = kind_value;
-    return fn_7100deba8c(manager, &key, &kind);
+    flags = flags_value;
+    return fn_7100deba8c(manager, &key, &flags);
 }
 
 namespace lua_bind {
 s32 GetActor(lua_State* L) {
     u64 key;
-    alignas(8) u32 kind;
+    alignas(8) u32 flags;
     const char* name;
     if (!fn_71010c0270(L, "s", &name))
         return 0;
@@ -796,7 +796,7 @@ s32 GetActor(lua_State* L) {
     void* object;
     {
         CStrId id(name, true);
-        object = FindByIdOld_b0161(manager, id, key, kind);
+        object = FindByIdOld_b0161(manager, id, key, flags);
     }
     if (!object)
         return 0;

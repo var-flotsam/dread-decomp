@@ -78,8 +78,8 @@ void CLightManager_Init(void* self);
 struct UnkGameObject_0x150;  // src/engine/HostArguments.cpp
 void fn_7100dde0e4(UnkGameObject_0x150* self);
 
-struct UnkStruct_0x128;  // the scene state, src/game/UnkLoadingScreen.cpp
-void fn_7100ef378c(UnkStruct_0x128* self);
+struct UnkVideoManager;  // the video manager (game/UnkTU2578.h)
+void fn_7100ef378c(UnkVideoManager* self);
 
 struct UnkGameObject_0x60;  // src/engine/HostArguments.cpp
 void fn_7100dde79c(UnkGameObject_0x60* self);
@@ -94,7 +94,8 @@ void fn_7100deacd0(UnkGameManager* self);
 void fn_7100e00900(UnkGameManager* self, bool a, bool b);
 void fn_7100dfff10(UnkGameManager* self);
 
-void fn_7100ed4454(void* self);
+struct UnkShotManager_led4454;  // src/game/CShotManager/CTunableShotManager/CTunableShotManager_Ctor_led4454.cpp
+void fn_7100ed4454(UnkShotManager_led4454* self);
 
 struct UnkManager_7100863a8c;  // src/game/CCollisionComponent/fn_7100863a8c.cpp
 
@@ -127,13 +128,14 @@ void fn_7100adfb20(const UnkStartupFlags* flags, CFilePathStrId root) {
     fn_710119b048(Singleton<void, 0x2208, 0x3f, fn_710119aee8>(g_unk_7172729910));
     CLightManager_Init(Singleton<void, 0x198, 0x3f, fn_7100359118>(g_unk_71726b1688));
     fn_7100dde0e4(Singleton<UnkGameObject_0x150, 0x150, 0x3f, fn_7100dde0c8>(g_unk_7101d47370));
-    fn_7100ef378c(Singleton<UnkStruct_0x128, 0x150, 0x3f, fn_7100ef3494>(g_unk_7101d47320));
+    fn_7100ef378c(Singleton<UnkVideoManager, 0x150, 0x3f, fn_7100ef3494>(g_unk_7101d47320));
     fn_7100dde79c(Singleton<UnkGameObject_0x60, 0x60, 0x3f, fn_7100dde718>(g_unk_7101d47378));
     fn_710109cc50(0, CRntString(g_empty_text));
     fn_7100db256c(Singleton<void, 0x60, 0x3f, fn_7100db23bc>(g_unk_7172758b18));
     fn_7100deacd0(Singleton<UnkGameManager, 0x2b38, 0x3f, fn_7100de4b98>(g_unk_7101d47310));
     fn_7100e00900(g_unk_7101d47310, true, false);
-    Singleton<void, 0x1278, 0x3f, fn_7100ed4454>(g_unk_71726af0b0);
+    Singleton<UnkShotManager_led4454, 0x1278, 0x3f, fn_7100ed4454>(
+        reinterpret_cast<UnkShotManager_led4454*&>(g_unk_71726af0b0));
     Singleton<UnkManager_7100863a8c, 0x6b0, 0x3f, fn_7100d46804>(g_unk_71726a4788);
     fn_7100ebf558(Singleton<UnkNavMeshManager, 0x62ec8, 0x3f, fn_7100ebf278>(g_unk_71726a4510));
     fn_7100e1bf64(Singleton<void, 0xe0, 0x3f, fn_7100e1bca4>(g_unk_71726da048));

@@ -60,11 +60,11 @@ void fn_71004cc42c(UnkWindTunnelEnd_ovb0265* self) {
     }
     UnkGameManager* manager = g_unk_7101d47310;
     u64 key;
-    alignas(8) u32 kind;
-    u32 kind_value = g_unk_71727bebb8;
+    alignas(8) u32 flags;
+    u32 flags_value = g_unk_71727bebb8;
     key = *reinterpret_cast<u64*>(reinterpret_cast<char*>(g_unk_71726d8110.data) + 0x30);
-    kind = kind_value;
-    UnkWeakTarget* entity = fn_7100debbc8(manager, &key, &kind);
+    flags = flags_value;
+    UnkWeakTarget* entity = fn_7100debbc8(manager, &key, &flags);
     if (!entity)
         return;
     void* anim = *reinterpret_cast<void**>(reinterpret_cast<char*>(entity) + 0x220);

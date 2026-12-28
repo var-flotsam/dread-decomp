@@ -64,7 +64,8 @@ void fn_7100f973e0() {
               fn_7100f941c4, fn_7100f93e40, AsUnk(&g_unk_7101d5e2e0));
     fn_710009ec00(&g_unk_71729eb8d8, &g_unk_71729eb7a0);
     fn_710009ec00(&g_unk_71729eb8d9, refl_TypeOf<fn_7100f94348>());
-    InitVector(AsUnk(&g_unk_71729eb8e0), "base::global::CRntDictionary<base::global::CStrId, CEnvironmentSoundData>",
+    InitCollection(AsUnk(&g_unk_71729eb8e0),
+                   "base::global::CRntDictionary<base::global::CStrId, CEnvironmentSoundData>",
                fn_7100f94424);
     fn_710009ec00(&g_unk_71729eba50, &g_unk_71729eb8e0);
     fn_710009ec00(&g_unk_71729eba51, refl_TypeOf<fn_7100f945f8>());

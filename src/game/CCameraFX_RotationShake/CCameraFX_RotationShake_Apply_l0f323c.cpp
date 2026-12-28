@@ -57,9 +57,7 @@ void fn_71010f323c(UnkRotationShake_l0f323c* self, f32 dt, void* camera, base::m
             f32 sx = scale * nx;
             f32 sy = scale * ny;
             f32 sz = scale * nz;
-            // fn_710007a7f0 reads the direction in place (UnkTU54.h declares it by value).
-            base::math::Vector3 angles =
-                reinterpret_cast<base::math::Vector3 (*)(const base::math::Vector3&)>(fn_710007a7f0)(*rot);
+            base::math::Vector3 angles = fn_710007a7f0(*rot);
             base::math::Vector3 v = Rotate(base::math::Vector3(0.0f, 0.0f, 1.0f),
                                            base::math::Vector3(sx * -kDegToRad, sy * -kDegToRad, sz * kDegToRad));
             v = Rotate(v, angles);

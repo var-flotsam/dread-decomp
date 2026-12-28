@@ -1,8 +1,8 @@
-// CSluggerAcidBallMovementComponent's unit (tools/tu_map.py): the hit test. A null `other` or the one
-// held at +0x230 (+0x10) is no hit; one that fn_7100d7b50c accepts and whose melee component (+0x2f8)
-// plays a melee track (fn_710092b604) sets the id g_unk_710164a780 on the owner's (+0x30) timeline
-// (+0x2e8) to the all-flags mask (as src/game/CKraidAIComponent/fn_7100600c98.cpp) and hits; anything
-// else goes to the base test fn_7100ac4ec0 (as in
+// CSluggerAcidBallMovementComponent's unit (tools/tu_map.py): the hit test. A null `other` or the one held at
+// +0x230 (+0x10) is no hit; one that fn_7100d7b50c accepts and whose melee component (+0x2f8) plays a melee
+// track (fn_710092b604) sets the id g_unk_710164a780 on the owner's (+0x30) timeline (+0x2e8) to the mask of
+// all timeline layers (as src/game/CKraidAIComponent/fn_7100600c98.cpp) and hits; anything else goes to the
+// base test fn_7100ac4ec0 (as in
 // src/game/CKraidAcidBlobsMovementComponent/CKraidAcidBlobsMovementComponent.cpp).
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../game_s2/UnkSpitSend.h"

@@ -1,6 +1,6 @@
 // CObsydomithonAIComponent's unit (tools/tu_map.py): a message handler override. After the base AI
 // component's handler (fn_710036974c): with the message's flag (+8) set, the owner's (+0x30) timeline
-// (+0x2e8) gets g_unk_710164a340 set to the all-flags mask when its +0x220 object is in kind 0xb
+// (+0x2e8) gets g_unk_710164a340 set to the mask of all timeline layers when its +0x220 object is in kind 0xb
 // (fn_7101178e6c), that object gets fn_710117ab64 with 1 and the hidden g_unk_71726f9430, and the object
 // at +0x147a8 its slot 12 with 0. Otherwise the value at +0x1475c is copied to +0x14760 and, while the
 // owner's +0x1b8 object is not in state 2, the attack at +0x146c8 is stopped (fn_710062a268) when its

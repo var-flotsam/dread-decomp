@@ -27,7 +27,7 @@ using base::reflection::UnkTypedRef;
 
 struct UnkEnumType;
 UnkEnumType* fn_71000b4b24();  // the type of an iterator over a class's fields
-UnkReflValue* fn_71000a1d34(UnkReflValue* self, const UnkTypedRef& ref);
+UnkReflValue& fn_71000a1d34(UnkReflValue& self, const UnkTypedRef& ref);
 
 static inline void SetEmpty(UnkReflValue* value) {
     value->data = nullptr;
@@ -129,7 +129,7 @@ struct UnkFieldIterator_l0edfc0 {
 static inline void SetIterator(UnkReflValue* value, const CVariable* field) {
     UnkFieldIterator_l0edfc0 it = {field};
     UnkTypedRef ref = {reinterpret_cast<const CType*>(fn_71000b4b24()), &it};
-    fn_71000a1d34(value, ref);
+    fn_71000a1d34(*value, ref);
 }
 
 void fn_71000edfc0(UnkListEntry_b0236* out, const UnkReflValue* value, void* arg) {

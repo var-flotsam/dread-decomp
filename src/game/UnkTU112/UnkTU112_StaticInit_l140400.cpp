@@ -101,7 +101,8 @@ void fn_7100140400() {
               fn_710013a3d8, fn_710013a054, AsUnk(&g_unk_7101d5e2e0));
     fn_710009ec00(&g_unk_710b372018, &g_unk_710b371ee0);
     fn_710009ec00(&g_unk_710b372019, refl_TypeOf<fn_710013a55c>());
-    InitVector(&g_unk_710b372020, "base::global::CRntVector<base::tunable::CTunableManager*>", fn_710013a638);
+    InitCollection(&g_unk_710b372020, "base::global::CRntVector<base::tunable::CTunableManager*>",
+                   fn_710013a638);
     fn_710009ec00(&g_unk_710b372190, &g_unk_710b372020);
 
     InitId(tu.id_0x10, g_unk_71015abdba);

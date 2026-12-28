@@ -158,7 +158,7 @@ void fn_7101197e90(UnkCutscene_l197e90* self, f32 time) {
             it2 = self->targets.Erase(it2);
             continue;
         }
-        fn_7100d7b1c0(it2->handle->target, 1, time);
+        fn_7100d7b1c0(it2->handle->target, true, time);
         ++it2;
     }
     fn_7101198348(reinterpret_cast<UnkEventSource_b0188*>(self));

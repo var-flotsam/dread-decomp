@@ -11,8 +11,8 @@
 #include "game/UnkTrackRecord_ovb0082.h"
 #include "types.h"
 
-// The request these start from: no action, the default time and start, insert flag bit 0 and the all-flags
-// mask.
+// The request these start from: no action, the default time and start, insert flag bit 0 and the mask of all
+// timeline layers.
 static inline ActionInsertRequest DefaultRequest_ovb0082() {
     ActionInsertRequest params(ActionInsertRequest::DefaultTime(), ActionInsertRequest::DefaultStart(),
                                base::global::timeline::AllLayers().bits);

@@ -15,20 +15,20 @@
 
 struct UnkFlatSetElem_7101a20950 {
     void* vtable;
-    ErasedValueVector callbacks;  // 0x8
+    ErasedValueVector path;  // 0x8
     u32 field_0x30;
     base::CountedRef owner;  // 0x38
     u32 field_0x40;
 
     void Construct() {
         vtable = &g_unk_7101a20998[2];
-        callbacks.data = nullptr;
-        callbacks.count = 0;
-        callbacks.capacity = 0;
-        callbacks.step = 10;
-        callbacks.grow_on_access = true;
-        callbacks.flags = 0xf;
-        callbacks.allocator = GetDefaultAllocator();
+        path.data = nullptr;
+        path.count = 0;
+        path.capacity = 0;
+        path.step = 10;
+        path.grow_on_access = true;
+        path.flags = 0xf;
+        path.allocator = GetDefaultAllocator();
         field_0x30 = 0;
         vtable = &g_unk_7101a20950[2];
         owner.ptr = nullptr;

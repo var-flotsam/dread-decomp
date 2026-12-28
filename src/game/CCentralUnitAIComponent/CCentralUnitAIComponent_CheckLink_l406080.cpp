@@ -28,7 +28,7 @@ struct UnkLinkHandle_l406080 {
 
 struct UnkLinkBase_l406080 {
     void** vtable;
-    OwnedErasedValueVector callbacks;  // 0x8
+    OwnedErasedValueVector path;  // 0x8
     u32 state;                         // 0x30: 1 not resolved yet, 2 resolved
 
     UnkLinkBase_l406080() {}
@@ -51,7 +51,7 @@ struct UnkLink_l406080 : UnkLinkBase_l406080 {
             owner.handle.ptr = p;
         }
         state = other.state;
-        fn_710023b29c(&callbacks, &other.callbacks);
+        fn_710023b29c(&path, &other.path);
     }
     ~UnkLink_l406080() {
         vtable = &g_unk_7101a20950[2];
@@ -64,7 +64,7 @@ struct UnkLink_l406080 : UnkLinkBase_l406080 {
     void* Target() {
         if (state == 1) {
             {
-                UnkRefPtr ref = fn_710023b580(&callbacks);
+                UnkRefPtr ref = fn_710023b580(&path);
                 owner = reinterpret_cast<const base::CountedRef&>(ref);
             }
             state = 2;

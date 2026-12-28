@@ -96,7 +96,7 @@ struct UnkAutoolHandle_l3c366c {
 // A link to an actor, resolved on first use into a reference to the actor's weak handle.
 struct UnkAutoolLinkBase_l3c366c {
     void** vtable;
-    OwnedErasedValueVector callbacks;  // 0x8
+    OwnedErasedValueVector path;  // 0x8
 
     UnkAutoolLinkBase_l3c366c() { vtable = &g_unk_7101a20998[2]; }
     ~UnkAutoolLinkBase_l3c366c() { vtable = &g_unk_7101a20998[2]; }
@@ -110,7 +110,7 @@ struct UnkAutoolLink_l3c366c : UnkAutoolLinkBase_l3c366c {
         vtable = &g_unk_7101a20950[2];
         AssignRef(&handle.ptr, other.handle.ptr);
         state = other.state;
-        fn_710023b29c(&callbacks, &other.callbacks);
+        fn_710023b29c(&path, &other.path);
     }
     ~UnkAutoolLink_l3c366c() { vtable = &g_unk_7101a20950[2]; }
 
@@ -118,7 +118,7 @@ struct UnkAutoolLink_l3c366c : UnkAutoolLinkBase_l3c366c {
     WeakHandle* Handle() {
         if (state == 1) {
             {
-                UnkRefPtr found = fn_710023b580(&callbacks);
+                UnkRefPtr found = fn_710023b580(&path);
                 handle = found;
             }
             state = 2;

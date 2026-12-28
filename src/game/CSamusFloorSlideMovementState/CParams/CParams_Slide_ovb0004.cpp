@@ -511,7 +511,8 @@ bool fn_71009954ec(UnkSlideState_ovb0004* self, ActionInsertRequest* out) {
 
 // ---- fn_7100994c08: an event while sliding ----
 
-// The default request: no action, the default time and start, no insert flags and the all-flags mask.
+// The default request: no action, the default time and start, no insert flags and the mask of all timeline
+// layers.
 static inline ActionInsertRequest DefaultRequest_ovb0004() {
     return ActionInsertRequest(ActionInsertRequest::DefaultTime(), ActionInsertRequest::DefaultStart(),
                                base::global::timeline::AllLayers().bits);

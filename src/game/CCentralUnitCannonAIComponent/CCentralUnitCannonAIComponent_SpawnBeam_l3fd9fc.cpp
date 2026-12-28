@@ -91,9 +91,7 @@ bool fn_71003fd9fc(UnkCannonAI_l3fd9fc* self) {
         position = base::math::Vector3(muzzle.m[3], muzzle.m[7], muzzle.m[11]);
         direction = base::math::Vector3(muzzle.m[0], muzzle.m[4], muzzle.m[8]);
     }
-    // fn_710007a7f0 reads the direction in place (UnkTU54.h declares it by value).
-    base::math::Vector3 angle =
-        reinterpret_cast<base::math::Vector3 (*)(const base::math::Vector3&)>(fn_710007a7f0)(direction);
+    base::math::Vector3 angle = fn_710007a7f0(direction);
     beam->SetPosition(position, true);
     beam->SetAngle(angle, true);
 

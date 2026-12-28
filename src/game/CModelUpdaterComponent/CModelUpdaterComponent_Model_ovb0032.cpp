@@ -344,7 +344,7 @@ s32 fn_7101173ddc(void* object, const void* stream) {
     if (!self->model)
         return 0;
     u64 id;
-    alignas(8) u32 kind;
+    alignas(8) u32 flags;
     char entity_name[0x80];
     char part_name[0x80];
     bool flag;
@@ -355,8 +355,8 @@ s32 fn_7101173ddc(void* object, const void* stream) {
     UnkGameManager* manager = g_unk_7101d47310;
     u32 k = g_unk_71727bebb8;
     id = StringCrc64(entity_name, __builtin_strlen(entity_name));
-    kind = k;
-    void* entity = fn_7100deba8c(manager, &id, &kind);
+    flags = k;
+    void* entity = fn_7100deba8c(manager, &id, &flags);
     if (!entity)
         return 0;
     auto* target = reinterpret_cast<UnkModelUpdater_ovb0032*>(

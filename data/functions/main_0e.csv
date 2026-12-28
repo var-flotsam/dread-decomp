@@ -2424,7 +2424,7 @@ address,size,name,name_source,subsystem,status
 0x7100e8b904,60,fn_7100e8b904,unknown,unknown,O
 0x7100e8b940,60,fn_7100e8b940,unknown,unknown,O
 0x7100e8b980,264,fn_7100e8b980,unknown,unknown,O
-0x7100e8ba88,748,fn_7100e8ba88,unknown,engine/reflection?,U
+0x7100e8ba88,748,fn_7100e8ba88,unknown,engine/reflection?,O
 0x7100e8bd74,824,fn_7100e8bd74,unknown,engine/reflection?,m
 0x7100e8c0ac,104,fn_7100e8c0ac,unknown,unknown,O
 0x7100e8c114,2760,fn_7100e8c114,unknown,unknown,m
@@ -2555,7 +2555,7 @@ address,size,name,name_source,subsystem,status
 0x7100ea5a38,16,fn_7100ea5a38,unknown,gui?,O
 0x7100ea5a48,504,fn_7100ea5a48,unknown,gui?,O
 0x7100ea5c40,316,CMinimapManager_EraseHashSetNodeAtIterator,inferred,unknown,O
-0x7100ea5d7c,436,fn_7100ea5d7c,unknown,engine/reflection?,U
+0x7100ea5d7c,436,fn_7100ea5d7c,unknown,engine/reflection?,O
 0x7100ea5f30,496,fn_7100ea5f30,unknown,gui?,O
 0x7100ea6120,68,fn_7100ea6120,unknown,gui?,O
 0x7100ea6164,96,fn_7100ea6164,unknown,gui?,O
@@ -2987,7 +2987,7 @@ address,size,name,name_source,subsystem,status
 0x7100eadfb0,172,fn_7100eadfb0,unknown,engine/reflection?,O
 0x7100eae05c,48,fn_7100eae05c,unknown,engine/reflection?,O
 0x7100eae08c,192,fn_7100eae08c,unknown,engine/reflection?,O
-0x7100eae14c,488,fn_7100eae14c,unknown,engine/reflection?,U
+0x7100eae14c,488,fn_7100eae14c,unknown,engine/reflection?,O
 0x7100eae334,524,fn_7100eae334,unknown,engine/reflection?,O
 0x7100eae540,572,fn_7100eae540,unknown,engine/reflection?,M
 0x7100eae77c,524,fn_7100eae77c,unknown,engine/reflection?,O
@@ -3419,7 +3419,7 @@ address,size,name,name_source,subsystem,status
 0x7100ed4024,184,fn_7100ed4024,unknown,game?,O
 0x7100ed40dc,192,fn_7100ed40dc,unknown,game?,O
 0x7100ed419c,696,CShotManager::CTunableShotManager::refl_RegisterTunable,reflection,game?,O
-0x7100ed4454,1672,fn_7100ed4454,unknown,game?,U
+0x7100ed4454,1672,fn_7100ed4454,unknown,game?,O
 0x7100ed4adc,140,fn_7100ed4adc,unknown,game?,O
 0x7100ed4b68,336,fn_7100ed4b68,unknown,unknown,O
 0x7100ed4cb8,2116,CShotManager_LoadProjectileModels,inferred,game/components?,O
