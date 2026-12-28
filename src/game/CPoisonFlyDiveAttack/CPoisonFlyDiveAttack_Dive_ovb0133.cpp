@@ -156,7 +156,8 @@ struct UnkPoisonFlyParams_ovb0133 {
     u32 field_0x18;
     u8 field_0x1c;
     u8 pad_0x1d[3];
-    u8 field_0x20[16];
+    void* field_0x20;
+    void* field_0x28;
     u8 field_0x30;
     u8 pad_0x31[3];
     u32 field_0x34;
@@ -193,7 +194,8 @@ static inline void EnterState4(UnkPoisonFlyDive_ovb0133* self) {
     void* target = self->owner->field_0x298;
     UnkPoisonFlyParams_ovb0133 params;
     params.field_0x30 = 0;
-    __builtin_memset(params.field_0x20, 0, 16);
+    params.field_0x20 = nullptr;
+    params.field_0x28 = nullptr;
     params.vtable = g_unk_7101a25b10 + 2;
     params.field_0x39 = 0;
     params.field_0x3b = 0;

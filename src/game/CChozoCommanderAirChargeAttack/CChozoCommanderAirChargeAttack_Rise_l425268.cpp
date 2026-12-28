@@ -116,10 +116,10 @@ struct UnkRiseParams {
     UnkReflValue target;  // 0x70
     bool has_target;  // 0x88
 
-    // CLEANUP(steering): fixed-store: the optional direction with its flag, and the pair at +0x48, are each zeroed in one run
     UnkRiseParams() {
         field_0x1c = false;
-        __builtin_memset(&dir, 0, 13);
+        dir.value = {};
+        dir.set = false;
         owner = nullptr;
         callback = nullptr;
         vtable = g_unk_7101a25b38 + 2;
@@ -134,7 +134,8 @@ struct UnkRiseParams {
         field_0x34 = 1;
         field_0x3d = false;
         field_0x3e = true;
-        __builtin_memset(field_0x48, 0, 16);
+        field_0x48[0] = 0;
+        field_0x48[1] = 0;
     }
     void SetDir(const UnkRiseVec& value) {
         dir.value = value;
@@ -167,7 +168,6 @@ static_assert(__builtin_offsetof(UnkRiseParams, field_0x1c) == 0x1c, "");
 static_assert(__builtin_offsetof(UnkRiseParams, target) == 0x70, "");
 static_assert(__builtin_offsetof(UnkRiseParams, has_target) == 0x88, "");
 
-// CLEANUP(steering): fixed-store: the parameter block's constructor zeroes two groups of members in one run each
 void fn_7100425268(UnkAirChargeAttack_A2_b75* attack) {
     UnkRiseAttack* self = reinterpret_cast<UnkRiseAttack*>(attack);
     self->field_0x14 = true;

@@ -30,7 +30,7 @@ void fn_7100004f50(UnkAnimResource_7100004f50* self, UnkMatrix44_7100004f50* out
         fn_7100012d6c(self->tracks, a, b, out, rate * t0, rate * t1, rate);
         return;
     }
-    __builtin_memset(out, 0, sizeof(*out));
+    *out = {};
     out->m[15] = 1.0f;
     out->m[10] = 1.0f;
     out->m[5] = 1.0f;

@@ -53,8 +53,10 @@ bool fn_710059bb18(UnkGooplotPickAI_l59bb18* self, UnkGooplotPick_l59bb18* out) 
         UnkMoveParams_l59bb18 params;
         params.field_0x8.has = false;
         params.field_0x10.has = false;
-        __builtin_memset(&params.field_0x18, 0, 13);
-        __builtin_memset(&params.field_0x28, 0, 13);
+        params.field_0x18.value = {};
+        params.field_0x18.has = false;
+        params.field_0x28.value = {};
+        params.field_0x28.has = false;
         params.vtable = g_unk_7101a2e1c0 + 2;
         params.kind = 2;
         fn_71010c7e6c(static_cast<UnkEffectSink*>(movement), &params, 1);

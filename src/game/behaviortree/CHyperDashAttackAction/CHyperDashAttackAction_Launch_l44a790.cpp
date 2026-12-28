@@ -3,6 +3,7 @@
 // action on the owner and listens to the owner's animation.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../../game_s2/UnkSpitSend.h"
+#include "base/math/CVector.h"
 #include "base/math/Matrix44.h"
 #include "base/math/Vector3.h"
 #include "base/reflection/UnkClassGetters.h"
@@ -22,16 +23,18 @@
 struct UnkCommanderAI_l45488c;
 void CChozoCommanderAIComponent_SetDirectionAndAngleParam(UnkCommanderAI_l45488c* self, const base::math::Vector3* dir);
 
-struct UnkParamsSmall {
+struct UnkParamsSmall_l44a790 {
     void** vtable;
     u8 pad_0x8[4];
     u8 field_0xc;
     u8 pad_0xd[7];
     u8 field_0x14;
     u8 pad_0x15[3];
-    u8 field_0x18[13];
+    base::math::CVector3D field_0x18;
+    u8 field_0x24;
     u8 pad_0x25[3];
-    u8 field_0x28[13];
+    base::math::CVector3D field_0x28;
+    u8 field_0x34;
     u8 pad_0x35[3];
     u32 field_0x38;
     u8 pad_0x3c;
@@ -120,11 +123,13 @@ bool fn_710044a790(UnkHyperDashAction_l44a790* self) {
     self->field_0x6c = 1;
     self->side = (s32)Sign_l44a790(Xform_l44a790(self->owner).m[2]);
 
-    UnkParamsSmall params;
+    UnkParamsSmall_l44a790 params;
     params.field_0xc = 0;
     params.field_0x14 = 0;
-    __builtin_memset(params.field_0x18, 0, 13);
-    __builtin_memset(params.field_0x28, 0, 13);
+    params.field_0x18 = {};
+    params.field_0x24 = 0;
+    params.field_0x28 = {};
+    params.field_0x34 = 0;
     params.vtable = g_unk_7101a2e208 + 2;
     params.field_0x38 = 3;
     params.field_0x3d = 0;

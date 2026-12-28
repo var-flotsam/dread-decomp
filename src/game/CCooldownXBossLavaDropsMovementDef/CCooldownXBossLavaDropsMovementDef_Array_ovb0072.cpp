@@ -26,10 +26,8 @@ struct UnkLavaMoveDef_ovb0072 {
     const UnkLavaMoveDefVtable_ovb0072* vtable;
     UnkLavaMoveDefData_ovb0072 data;  // 0x8
 
-    // The vtable is stored untyped: the original reloads the array after it.
     UnkLavaMoveDef_ovb0072() {
-        const char* vt = g_unk_7101a3e068 + 0x10;
-        __builtin_memcpy(&vtable, &vt, sizeof(vt));
+        vtable = reinterpret_cast<const UnkLavaMoveDefVtable_ovb0072*>(g_unk_7101a3e068 + 0x10);
         data.field_0x4 = 3.5f;
         data.field_0x8 = 1.0f;
     }

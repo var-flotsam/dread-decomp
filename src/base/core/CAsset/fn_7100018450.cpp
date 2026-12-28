@@ -1,5 +1,5 @@
 // Grows a list of file-path ids (base/UnkResPathVec.h): a larger array is allocated through the
-// list's allocator, each id is moved over bitwise (the source is left holding the empty id, then
+// list's allocator, each id is moved over (the source is left holding the empty id, then
 // released), and the old array is freed. The string-id list's copy is src/base/UnkStrIdVec.cpp.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkResPathVec.h"
@@ -17,7 +17,7 @@ void fn_7100018450(CRntVector<CFilePathStrId>* self, u32 capacity) {
             // 32 bits.
             u64 j = 0;
             for (u32 i = 0; i < self->count; ++i, ++j, ++old) {
-                __builtin_memcpy(&ids[j], old, sizeof(CFilePathStrId));
+                ids[j].data = old->data;
                 StringPool* pool = g_file_path_pool;
                 old->data = &pool->empty;
                 if ((pool = g_file_path_pool)) {

@@ -2,6 +2,7 @@
 // turn track check, the owner's navigation told it is blocked (a kind-5 parameter block) and the effect
 // sink and movement told of a new kind (a kind-2 block and the zero vector).
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "base/math/CVector.h"
 #include "base/math/UnkZeroVector3.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "game/CAutsharpAIComponent.h"
@@ -102,16 +103,20 @@ void fn_710096b5a4(UnkUnit1442Update* self) {
             u8 pad_0xd[7];
             u8 field_0x14;
             u8 pad_0x15[3];
-            u8 field_0x18[13];
+            base::math::CVector3D field_0x18;
+            u8 field_0x24;
             u8 pad_0x25[3];
-            u8 field_0x28[13];
+            base::math::CVector3D field_0x28;
+            u8 field_0x34;
             u8 pad_0x35[3];
             u32 kind;  // 0x38
         } ev;
         ev.field_0xc = 0;
         ev.field_0x14 = 0;
-        __builtin_memset(ev.field_0x18, 0, 13);
-        __builtin_memset(ev.field_0x28, 0, 13);
+        ev.field_0x18 = {};
+        ev.field_0x24 = 0;
+        ev.field_0x28 = {};
+        ev.field_0x34 = 0;
         ev.vtable = g_unk_7101a2e1c0 + 2;
         ev.kind = 2;
         fn_71010c7e6c(reinterpret_cast<UnkEffectSink*>(self->target), &ev, 1);

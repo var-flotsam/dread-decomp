@@ -40,7 +40,7 @@ struct UnkOwnedPtrVector {
     base::IAllocator* allocator;
 
     // A capacity that doesn't grow past the count (no step) hangs, as CRntVector::PushBack does.
-    // Pointers are stored bitwise: the original reloads `count` after each store.
+    // The original reloads `count` after each store.
     inline void PushBack(UnkChild_9b7ddc* child) {
         u32 n = count;
         u32 old_capacity = capacity;
@@ -58,7 +58,7 @@ struct UnkOwnedPtrVector {
                 UnkOwnedPtr_9b7ddc* dst = p;
                 for (u32 i = 0; i < count; ++i, ++src, ++dst) {
                     UnkChild_9b7ddc* moved = src->Release();
-                    __builtin_memcpy(dst, &moved, sizeof(UnkOwnedPtr_9b7ddc));
+                    dst->ptr = moved;
                     src->~UnkOwnedPtr_9b7ddc();
                 }
                 allocator->Free(data);
@@ -69,7 +69,7 @@ struct UnkOwnedPtrVector {
         } else {
             p = data;
         }
-        __builtin_memcpy(&p[n], &child, sizeof(UnkOwnedPtr_9b7ddc));
+        p[n].ptr = child;
         ++count;
     }
 };

@@ -416,6 +416,8 @@ void fn_7100f1641c(UnkRewardsMode_b0242* object) {
     self->field_0xa48 = -1;
     self->field_0xa4c = -1;
     CRntString_AssignCString(&self->name, "REWARDS");
-    __builtin_memset(g_unk_71729dc270, 0, 0x38);
-    __builtin_memset(g_unk_71729dc2a8, 0, 0xc8);
+    for (u32 i = 0; i < 7; ++i)
+        g_unk_71729dc270[i] = nullptr;
+    for (u32 i = 0; i < 25; ++i)
+        g_unk_71729dc2a8[i] = nullptr;
 }

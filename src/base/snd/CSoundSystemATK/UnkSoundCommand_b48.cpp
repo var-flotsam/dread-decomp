@@ -21,7 +21,14 @@ void fn_71000f44cc(void* self, void* target, UnkSoundCommand* command);
 
 void fn_71000f4488(void* self, void* target, u32 id, u64 a, u32 b, u32 c, u32 d) {
     UnkSoundCommand cmd;
-    __builtin_memset(&cmd, 0, 0x24);
+    cmd.kind = 0;
+    cmd.id = 0;
+    cmd.field_0x8 = 0;
+    cmd.field_0xc = 0;
+    cmd.field_0x14 = 0;
+    cmd.field_0x18 = 0;
+    cmd.field_0x1c = 0;
+    cmd.field_0x20 = 0;
     cmd.kind = 1;
     cmd.id = id;
     cmd.field_0xc = a;

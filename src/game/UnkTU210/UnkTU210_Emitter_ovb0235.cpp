@@ -91,9 +91,8 @@ struct UnkGfxBuffer252;
 extern UnkSlot_b0235* g_unk_716e34e420;
 
 void fn_710016e910() {
-    u8 zeros[0x24000];
+    u8 zeros[0x24000] = {};
     alignas(8) u32 kind;
-    __builtin_memset(zeros, 0, sizeof(zeros));
     UnkSlot_b0235* slots = static_cast<UnkSlot_b0235*>(AllocateArray(0x4000, 0x30));
     for (UnkSlot_b0235 *p = slots, *end = slots + 0x400; p != end; ++p) {
         p->resource = nullptr;

@@ -13,6 +13,7 @@
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"
+#include "base/math/CVector.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/CAnimationComponent.h"
@@ -114,9 +115,8 @@ struct UnkGuiModel3D_ovb0109 {
     f32 field_0x234;
     f32 field_0x238;
     f32 field_0x23c;
-    u64 field_0x240;
-    u32 field_0x248;
-    f32 field_0x24c[3];
+    base::math::CVector3D field_0x240;
+    base::math::CVector3D field_0x24c;
     bool field_0x258;
     u8 pad_0x259[0x7];
     UnkModelEntity_ovb0109* entity;  // 0x260
@@ -157,9 +157,8 @@ void CModel3D_ResetDefaultsWithCustomCharClass(UnkGuiModel3D_ovb0109* self) {
     self->field_0x190 = 100.0f;
     self->field_0x189 = true;
     self->field_0x194 = false;
-    self->field_0x240 = 0;
-    __builtin_memset(&self->field_0x248, 0, 8);
-    __builtin_memset(&self->field_0x24c[1], 0, 8);
+    self->field_0x240 = {};
+    self->field_0x24c = {};
     self->field_0x258 = false;
     self->field_0x22c = -3.4028235e38f;
     self->field_0x230 = 3.4028235e38f;
@@ -240,9 +239,7 @@ void fn_71011f46a0(UnkGuiModel3D_ovb0109* self) {
         return;
     fn_7100232938(self->entity);
     fn_710023298c(reinterpret_cast<UnkTreeNode*>(self->entity));
-    self->field_0x24c[0] = 0.0f;
-    self->field_0x24c[1] = 0.0f;
-    self->field_0x24c[2] = 0.0f;
+    self->field_0x24c = {};
     self->field_0x258 = true;
     if (!Display(self)->field_0x184) {
         Display(self)->field_0x184 = true;

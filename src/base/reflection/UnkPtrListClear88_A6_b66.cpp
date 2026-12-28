@@ -5,7 +5,7 @@
 
 struct UnkElem88_A6 {
     char pad[0x88];
-    struct { u32 a, b; } field_0x88;
+    void* field_0x88;
 };
 struct UnkPtrList_A6 {
     char pad[8];
@@ -15,5 +15,5 @@ struct UnkPtrList_A6 {
 
 void fn_7100b774b8(UnkPtrList_A6* self) {
     if (self->count == 0) return;
-    for (UnkElem88_A6** it = self->data; it != self->data + self->count; ++it) __builtin_memset(&(*it)->field_0x88, 0, 8);
+    for (UnkElem88_A6** it = self->data; it != self->data + self->count; ++it) (*it)->field_0x88 = nullptr;
 }

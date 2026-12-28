@@ -140,10 +140,9 @@ void fn_7100219fa0(UnkRenderManager* self, UnkEnvFadeColor* rect, u32 view) {
 
 // The other way round: sets the view's rectangle to `rect`, keeping the two values it had.
 void fn_7100219ef4(UnkRenderManager* self, const f32* rect, u32 view) {
-    f32 old[4];
     f32 x = 0;
     f32 y = 0;
-    __builtin_memset(old, 0, sizeof(old));
+    f32 old[4] = {};
     fn_71001fd8dc(self->field_0x220, old, &x, &y, view);
     fn_71001fd868(self->field_0x220, rect, view, x, y);
 }

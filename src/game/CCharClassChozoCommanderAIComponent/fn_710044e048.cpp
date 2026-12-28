@@ -1,7 +1,5 @@
 // Constructor of a component: runs the base constructor, then constructs seventeen members in place
 // (each by its own constructor) and sets a few defaults (four pairs of tuning floats and two flags).
-//
-// The two flag bytes at +0x4fc and +0x4fd (one u16 member of the base) are addressed by offset.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CDamageSourceFactor.h"
 #include "game/UnkBossAIComponent.h"
@@ -56,11 +54,6 @@ void fn_710041f538(void* member);
 void fn_710042315c(void* member);
 void fn_71004206fc(void* member);
 
-template <class T>
-static inline T& At(void* base, u64 offset) {
-    return *reinterpret_cast<T*>(reinterpret_cast<char*>(base) + offset);
-}
-
 void fn_710044e048(UnkComponent_44e048* self) {
     fn_710041a198(self);
     self->vtable = g_unk_7101a369a8 + 2;
@@ -91,6 +84,5 @@ void fn_710044e048(UnkComponent_44e048* self) {
     fn_71008c2da8(self->oDamageSourceFactorShortShootingGrab);
     fn_71008c2da8(self->oDamageSourceFactorLongShootingGrab);
     self->field_0x409 = 0;
-    At<u8>(self, 0x4fc) = 1;
-    At<u8>(self, 0x4fd) = 1;
+    self->field_0x4fc = 0x101;
 }

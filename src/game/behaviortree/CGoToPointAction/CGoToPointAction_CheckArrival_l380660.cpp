@@ -45,12 +45,14 @@ static_assert(__builtin_offsetof(UnkGoToPointAction_l380660, settings) == 0x12ae
 // The kind-5 parameter block (game_s2/UnkParams.h) with the byte at +0x3a named.
 struct UnkParams5_l380660 {
     void** vtable;
-    u8 field_0x8[13];
+    CVector3D field_0x8;
+    u8 field_0x14;
     u8 pad_0x15[3];
     u32 field_0x18;
     u8 field_0x1c;
     u8 pad_0x1d[3];
-    u8 field_0x20[16];
+    void* field_0x20;
+    void* field_0x28;
     u8 field_0x30;
     u8 pad_0x31[3];
     u32 kind;  // 0x34
@@ -76,7 +78,7 @@ static inline bool IsNearInSpace(const UnkGoToPointAction_l380660* self) {
            self->settings.radius * self->settings.radius;
 }
 
-// CLEANUP(steering): fixed-store: runs of the two parameter blocks' members are zeroed in one block each
+// CLEANUP(steering): fixed-store: runs of the effect block's members are zeroed in one block each
 void fn_7100380660(UnkGoToPointAction_l380660* self) {
     auto* movement = static_cast<UnkPlaneMovement_l380660*>(self->owner->field_0x218);
     if (!(fn_71010cc3a4(movement) == 1 ? IsNearInPlane(self, movement) : IsNearInSpace(self)))
@@ -93,8 +95,10 @@ void fn_7100380660(UnkGoToPointAction_l380660* self) {
 
     UnkParams5_l380660 params;
     params.field_0x1c = 0;
-    __builtin_memset(params.field_0x20, 0, 16);
-    __builtin_memset(params.field_0x8, 0, 13);
+    params.field_0x20 = nullptr;
+    params.field_0x28 = nullptr;
+    params.field_0x8 = {};
+    params.field_0x14 = 0;
     params.field_0x30 = 0;
     params.vtable = g_unk_7101a25b10 + 2;
     params.field_0x39 = 0;

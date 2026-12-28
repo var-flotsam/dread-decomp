@@ -65,5 +65,6 @@ void fn_710122cf1c(UnkAtkListOwner* owner) {
         if (self->callback)
             self->callback(self, 3, self->user);
     }
-    __builtin_memset(self->flags, 0, sizeof(self->flags));
+    self->flags[0] = 0;
+    self->flags[1] = 0;
 }

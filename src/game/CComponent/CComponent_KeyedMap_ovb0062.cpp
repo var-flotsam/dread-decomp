@@ -42,11 +42,7 @@ UnkKeyedStrIdMap_ovb0062* fn_71010c6a10(UnkKeyedStrIdMap_ovb0062* self, const Un
     self->count = other->count;
     self->count = other->count;
     for (u64 i = 0; i < self->count; ++i) {
-        // Copy-constructs the key; the pointer is stored as bytes, so the count is reloaded.
-        StringPoolEntry* data = other->keys[i].data;
-        __builtin_memcpy(&self->keys[i], &data, sizeof(data));
-        if (&g_string_pool->empty != data)
-            ++data->ref_count;
+        new (&self->keys[i]) CStrId(other->keys[i]);
     }
     return self;
 }

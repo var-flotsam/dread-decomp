@@ -2,6 +2,7 @@
 // over the display object's (fn_71011cce1c, game/UnkGuiDisplayObject.h).
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CFilePathStrId.h"
+#include "base/math/CVector.h"
 #include "game/UnkGuiDisplayObject.h"
 #include "game/UnkTU2746.h"
 
@@ -19,11 +20,15 @@ struct UnkGuiSpriteGrid {
     u64 field_0x1a0;
     u64 field_0x1a8;
     u8 color[0x10];  // 0x1b0
-    u64 field_0x1c0;
-    u64 field_0x1c8;
-    u64 field_0x1d0;
-    u64 field_0x1d8;
-    u8 field_0x1e0[0x3];  // cleared with the four words before it
+    base::math::CVector2D field_0x1c0;
+    base::math::CVector2D field_0x1c8;
+    u32 field_0x1d0;
+    s32 field_0x1d4;
+    s32 field_0x1d8;
+    u32 field_0x1dc;
+    bool field_0x1e0;
+    bool field_0x1e1;
+    bool field_0x1e2;
 };
 static_assert(__builtin_offsetof(UnkGuiSpriteGrid, field_0x1d8) == 0x1d8, "UnkGuiSpriteGrid layout");
 
@@ -40,5 +45,15 @@ void fn_71011fca70(UnkGuiSpriteGrid* self) {
     self->field_0x1a0 = 0;
     self->field_0x1a8 = 0;
     fn_71011c1728(self->color);
-    __builtin_memset(&self->field_0x1c0, 0, 0x23);
+    self->field_0x1c0.x = 0.0f;
+    self->field_0x1c0.y = 0.0f;
+    self->field_0x1c8.x = 0.0f;
+    self->field_0x1c8.y = 0.0f;
+    self->field_0x1d0 = 0;
+    self->field_0x1d4 = 0;
+    self->field_0x1d8 = 0;
+    self->field_0x1dc = 0;
+    self->field_0x1e0 = false;
+    self->field_0x1e1 = false;
+    self->field_0x1e2 = false;
 }

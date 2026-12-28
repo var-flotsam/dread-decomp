@@ -40,13 +40,12 @@ struct UnkRumbleTable_l06f914 {
             ++i;
         return values[i].player;
     }
-    // Removes the entry at `it` by moving the last entry into its place; the table copies its
-    // elements bitwise, as the engine's arrays do, so the count is read again after each copy.
+    // Removes the entry at `it` by moving the last entry into its place; the count is read again after each copy.
     void Erase(UnkRumbleSlot_l06f914* it) {
         u32 index = static_cast<u32>(it - values);
         if (index != count - 1) {
-            __builtin_memcpy(&values[index], &values[count - 1], sizeof(UnkRumbleSlot_l06f914));
-            __builtin_memcpy(&keys[index], &keys[count - 1], sizeof(UnkRumbleKey_l06f914));
+            values[index] = values[count - 1];
+            keys[index] = keys[count - 1];
         }
         count = count - 1;
     }

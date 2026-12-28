@@ -9,6 +9,7 @@
 #include <new>
 
 #include "base/global/CRntVector.h"
+#include "game/AttackHit.h"
 #include "game/CAttackComponent.h"
 #include "game/CComponent.h"
 #include "game/UnkComponent.h"
@@ -35,8 +36,8 @@ struct UnkAttackComponent_c3 : UnkBaseComponent {
     u16 field_0x48;
     u8 field_0x4a;
     u32 field_0x4c;
-    s32 field_0x50;
-    u8 field_0x54[0x2d];
+    HitPoint last_hit;  // 0x50
+    bool field_0x80;
     u8 pad_0x81[3];
     u32 field_0x84;
     u32 field_0x88;
@@ -57,11 +58,16 @@ void fn_7101135f04(UnkAttackComponent_c3* self) {
     self->field_0x48 = 0;
     self->field_0x4a = 0;
     self->field_0x4c = 0;
-    self->field_0x50 = -1;
+    self->last_hit.field_0x0 = -1;
     self->field_0x84 = 0;
     self->field_0x88 = 0;
     self->field_0x90 = 0;
-    __builtin_memset(self->field_0x54, 0, sizeof(self->field_0x54));
+    self->last_hit.point = {};
+    self->last_hit.movement = {};
+    self->last_hit.normal = {};
+    self->last_hit.field_0x28 = 0.0f;
+    self->last_hit.field_0x2c = 0;
+    self->field_0x80 = false;
     new (&self->part) UnkAttackPart_c3();
     self->field_0x118 = 0;
     self->field_0x120 = 0;

@@ -212,7 +212,7 @@ struct UnkValue_b0011 {
 struct UnkSlot_0x40;
 
 // Either a key and a value held here (kind 1) or pointers to them elsewhere (kind 2); kind 0 is
-// empty. The key is stored bytewise, so the kind is read again after it.
+// empty.
 struct UnkKeyValueRef_b0011 {
     union {
         struct {
@@ -229,7 +229,7 @@ struct UnkKeyValueRef_b0011 {
     UnkValue_b0011* Value() { return kind == 2 ? ref.value : &own.value; }
     void SetKey(u64 key) {
         u64* p = kind == 2 ? ref.key : &own.key;
-        __builtin_memcpy(p, &key, sizeof(u64));
+        *p = key;
     }
 };
 static_assert(__builtin_offsetof(UnkKeyValueRef_b0011, kind) == 0x48, "UnkKeyValueRef_b0011 layout");
@@ -267,7 +267,7 @@ struct UnkKeyPathRef_b0011 {
     UnkPathMember_b0011* Path() { return kind == 2 ? path_ref : reinterpret_cast<UnkPathMember_b0011*>(&path); }
     void SetKey(u64 value) {
         u64* p = Key();
-        __builtin_memcpy(p, &value, sizeof(u64));
+        *p = value;
     }
 };
 static_assert(sizeof(UnkKeyPathRef_b0011) == 0x18, "UnkKeyPathRef_b0011 layout");

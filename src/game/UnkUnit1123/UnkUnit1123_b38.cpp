@@ -3,17 +3,12 @@
 // receives (kind 0 and its own kind) after passing them to the shared step fn_71007038f4 (the
 // sending side of unit 1123, fn_71007033c8, is not matched yet).
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "base/math/CVector.h"
 #include "game/CEnemyMovement.h"
 #include "game/UnkTU1124.h"
 #include "game/behaviortree/CSwitchBetweenAIModesAction.h"
 #include "game_s2/UnkParams.h"
 #include "types.h"
-
-struct UnkVec3_b38 {
-    u32 x;
-    u32 y;
-    u32 z;
-};
 
 typedef u64 u64_a4 __attribute__((aligned(4)));
 
@@ -37,7 +32,7 @@ struct UnkOptByte {
 template <class Tail>
 struct UnkHandlerParams {
     void** vtable;
-    UnkOpt<UnkVec3_b38> field_0x8;
+    UnkOpt<base::math::CVector3D> field_0x8;
     UnkOpt<u32> field_0x18;
     UnkOpt<UnkWords4> field_0x20;
     u32 kind;  // 0x34
@@ -69,7 +64,7 @@ struct UnkBytes1 {
 
 struct UnkWordVec {
     UnkOpt<u32> field_0x0;
-    UnkOpt<UnkVec3_b38> field_0x8;
+    UnkOpt<base::math::CVector3D> field_0x8;
 };
 
 template <class Tail>
@@ -157,14 +152,16 @@ void fn_71007032cc(UnkHandler<UnkBytes3>* self, u32 id) {
     fn_7100703814(reinterpret_cast<UnkUnit1124Object*>(self), id);
     UnkHandlerParams<UnkBytes3>* params = &self->params;
     params->field_0x18.has = false;
-    __builtin_memset(&params->field_0x20.value, 0, 16);
+    params->field_0x20.value.lo = 0;
+    params->field_0x20.value.hi = 0;
     params->vtable = g_unk_7101a25b10 + 2;
     self->vtable = g_unk_7101a6bcd8 + 2;
     params->field_0x20.has = false;
     params->tail.field_0x0.has = false;
     params->tail.field_0x2.has = false;
     params->tail.field_0x4.has = false;
-    __builtin_memset(&params->field_0x8, 0, 13);
+    params->field_0x8.value = {};
+    params->field_0x8.has = false;
     params->kind = 5;
 }
 
@@ -173,8 +170,8 @@ struct UnkSinkParams {
     void** vtable;
     UnkOpt<u32> field_0x8;
     UnkOpt<f32> field_0x10;
-    UnkOpt<UnkVec3_b38> field_0x18;
-    UnkOpt<UnkVec3_b38> field_0x28;
+    UnkOpt<base::math::CVector3D> field_0x18;
+    UnkOpt<base::math::CVector3D> field_0x28;
     u32 kind;  // 0x38
 };
 
@@ -195,8 +192,10 @@ void fn_7100703358(UnkHandler<UnkBytes3>* self) {
     params.field_0x8.has = false;
     params.field_0x10.has = false;
     params.kind = 0;
-    __builtin_memset(&params.field_0x18, 0, 13);
-    __builtin_memset(&params.field_0x28, 0, 13);
+    params.field_0x18.value = {};
+    params.field_0x18.has = false;
+    params.field_0x28.value = {};
+    params.field_0x28.has = false;
     params.field_0x10.value = 3.4028235e+38f;
     params.field_0x10.has = true;
     fn_71010c7e6c(sink, &params, 0);

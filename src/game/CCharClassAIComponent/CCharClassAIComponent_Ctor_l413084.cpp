@@ -9,6 +9,7 @@
 #include "base/global/CStrId.h"
 #include "game/CCharClassAIComponent.h"
 #include "game/CCharClassComponent.h"
+#include "reflected/SDeathImpactDisplacement.h"
 #include "types.h"
 
 using base::global::CRntString;
@@ -158,7 +159,11 @@ struct UnkCharClassAI_l413084 {
     bool field_0x489;
     bool field_0x48a;
     u8 pad_0x48b[0x25];
-    u8 field_0x4b0[0x26];
+    f32 fDashMeleeLimitToAdd;  // 0x4b0
+    SDeathImpactDisplacement oDeathImpactDisplacementDefault;
+    SDeathImpactDisplacement oDeathImpactDisplacementStrong;
+    bool bWantsForceBarelyFrozenDeath;
+    bool bWantsForceScrewBounceOnDead;
     bool field_0x4d6;
     u8 pad_0x4d7[5];
     bool field_0x4dc;
@@ -179,7 +184,7 @@ static_assert(__builtin_offsetof(UnkCharClassAI_l413084, field_0x399) == 0x399, 
 static_assert(__builtin_offsetof(UnkCharClassAI_l413084, field_0x3b8) == 0x3b8, "layout");
 static_assert(__builtin_offsetof(UnkCharClassAI_l413084, field_0x440) == 0x440, "layout");
 static_assert(__builtin_offsetof(UnkCharClassAI_l413084, field_0x478) == 0x478, "layout");
-static_assert(__builtin_offsetof(UnkCharClassAI_l413084, field_0x4b0) == 0x4b0, "layout");
+static_assert(__builtin_offsetof(UnkCharClassAI_l413084, fDashMeleeLimitToAdd) == 0x4b0, "layout");
 static_assert(__builtin_offsetof(UnkCharClassAI_l413084, field_0x4e8) == 0x4e8, "layout");
 
 // An id of the default pool's empty string, the pool created first if needed.
@@ -306,7 +311,17 @@ void fn_7100413084(UnkObject_7100416db8* object) {
     self->field_0x488 = false;
     self->field_0x489 = false;
     self->field_0x48a = true;
-    __builtin_memset(self->field_0x4b0, 0, sizeof(self->field_0x4b0));
+    self->fDashMeleeLimitToAdd = 0.0f;
+    self->oDeathImpactDisplacementDefault.fInitialSpeed = 0.0f;
+    self->oDeathImpactDisplacementDefault.fMidSpeed = 0.0f;
+    self->oDeathImpactDisplacementDefault.fTimeToMidSpeed = 0.0f;
+    self->oDeathImpactDisplacementDefault.fEndSpeed = 0.0f;
+    self->oDeathImpactDisplacementStrong.fInitialSpeed = 0.0f;
+    self->oDeathImpactDisplacementStrong.fMidSpeed = 0.0f;
+    self->oDeathImpactDisplacementStrong.fTimeToMidSpeed = 0.0f;
+    self->oDeathImpactDisplacementStrong.fEndSpeed = 0.0f;
+    self->bWantsForceBarelyFrozenDeath = false;
+    self->bWantsForceScrewBounceOnDead = false;
     self->field_0x4d6 = true;
     self->field_0x4dc = false;
     self->field_0x4e0 = 0.8f;

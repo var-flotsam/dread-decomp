@@ -36,7 +36,7 @@ struct UnkResTable_b0253 {
     u32 count_2;        // 0x1274
     u32 count_0;        // 0x1278
     u32 count_1;        // 0x127c
-    u32 pad_0x1280;
+    u32 field_0x1280;
     s32 default_entry;  // 0x1284
     UnkResSlot_b0253* entries;  // 0x1288
     void* field_0x1290;         // 0x1290
@@ -54,5 +54,12 @@ void fn_71001afcc4(UnkResTable_b0253* self, void* owner) {
     self->owner = owner;
     new (&self->map) UnkChainedMap();
     self->map.ResizeBuckets(11);
-    __builtin_memset(&self->entry_count, 0, 0x28);
+    self->entry_count = 0;
+    self->count_2 = 0;
+    self->count_0 = 0;
+    self->count_1 = 0;
+    self->field_0x1280 = 0;
+    self->default_entry = 0;
+    self->entries = nullptr;
+    self->field_0x1290 = nullptr;
 }

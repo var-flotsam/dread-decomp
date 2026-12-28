@@ -4,6 +4,8 @@
 // default-constructed (an empty callback list, scale -1.0f); then the entry at the index is assigned from the given
 // one.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include <new>
+
 #include "base/ErasedValueVector.h"
 #include "base/CountedRef.h"
 #include "base/global/CRntVector.h"
@@ -12,7 +14,7 @@
 #include "game/UnkTU341.h"
 #include "types.h"
 
-struct UnkSetElem_A4_b72 {
+struct UnkSet_A4_b72 {
     void* vtable;
     ErasedValue* list_data;  // 0x8, an ErasedValueVector written as flat members
     u32 list_count;
@@ -23,12 +25,11 @@ struct UnkSetElem_A4_b72 {
     base::IAllocator* list_allocator;
     u32 field_0x30;
     base::CountedRef owner;  // 0x38
-    f32 field_0x40;
 
     ErasedValueVector* List() { return reinterpret_cast<ErasedValueVector*>(&list_data); }
     const ErasedValueVector* List() const { return reinterpret_cast<const ErasedValueVector*>(&list_data); }
 
-    void Construct() {
+    UnkSet_A4_b72() {
         vtable = reinterpret_cast<char*>(g_unk_7101a20998) + 0x10;
         list_data = nullptr;
         list_count = 0;
@@ -40,8 +41,11 @@ struct UnkSetElem_A4_b72 {
         field_0x30 = 0;
         vtable = reinterpret_cast<char*>(g_unk_7101a33fa0) + 0x10;
         owner.ptr = nullptr;
-        field_0x40 = -1.0f;
     }
+};
+
+struct UnkSetElem_A4_b72 : UnkSet_A4_b72 {
+    f32 field_0x40 = -1.0f;
 };
 static_assert(sizeof(UnkSetElem_A4_b72) == 0x48, "layout");
 
@@ -66,8 +70,7 @@ struct UnkSetVector_A4_b72 {
             for (u32 i = count; i < index + 1; ++i)
             {
                 UnkSetElem_A4_b72* e = &data[i];
-                __builtin_memset(e, 0, sizeof(UnkSetElem_A4_b72));
-                e->Construct();
+                new (e) UnkSetElem_A4_b72();
             }
             count = index + 1;
         }

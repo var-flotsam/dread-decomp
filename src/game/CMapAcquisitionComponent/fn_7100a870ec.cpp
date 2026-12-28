@@ -109,7 +109,8 @@ bool fn_7100a870ec(UnkMap_la870ec* self, UnkMapUser_la870ec* user) {
     UnkMapOwner_la870ec* owner = self->owner;
     if (void* component = owner->field_0x260) {
         UnkMatrix4_b0233 matrix;
-        __builtin_memset(&matrix, 0, sizeof(matrix));
+        for (f32& v : matrix.m)
+            v = 0.0f;
         matrix.m[15] = 1.0f;
         matrix.m[10] = 1.0f;
         matrix.m[5] = 1.0f;

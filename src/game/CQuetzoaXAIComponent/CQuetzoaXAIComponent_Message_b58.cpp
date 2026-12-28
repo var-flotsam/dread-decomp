@@ -70,8 +70,10 @@ u32 fn_710063f944(UnkQuetzoaXAI_b58* self, UnkQuetzoaXMessage_b58* msg) {
             params.field_0x8.has = false;
             params.field_0x10.has = false;
             params.kind = 0;
-            __builtin_memset(&params.field_0x18, 0, 13);
-            __builtin_memset(&params.field_0x28, 0, 13);
+            params.field_0x18.value = {};
+            params.field_0x18.has = false;
+            params.field_0x28.value = {};
+            params.field_0x28.has = false;
             params.field_0x10.value = 3.4028235e+38f;
             params.field_0x10.has = true;
             fn_71010c7e6c(sink, &params, 0);

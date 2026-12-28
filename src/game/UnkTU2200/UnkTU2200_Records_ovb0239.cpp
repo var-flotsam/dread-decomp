@@ -127,7 +127,8 @@ static inline void AppendAll_b239(UnkPathArray_b239* self, const UnkPathArray_b2
         fn_7100c8c210(reinterpret_cast<base::global::CRntVector<UnkFXPathEntry_b0068>*>(self), capacity);
         UnkPathEntry_b239* d = &self->data[self->count];
         new (&d->path) CFilePathStrId(it->path);
-        __builtin_memcpy(&d->value, &it->value, sizeof(u64));
+        u64* value = &d->value;
+        *value = it->value;
         ++self->count;
     }
 }

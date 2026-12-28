@@ -291,36 +291,15 @@ struct UnkPathEntry_ovb0224 {
 // A 0x50-byte record holding an array of path entries (UnkRecord50b_b56's layout, movable).
 struct UnkRec50_ovb0224 {
     u32 field_0x0;
-    UnkPathEntry_ovb0224* data;  // 0x8
-    u32 count;
-    u32 capacity;
-    u32 step;
-    bool field_0x1c;
-    u32 flags;
-    base::IAllocator* allocator;  // 0x28
+    base::global::CRntVector<UnkPathEntry_ovb0224> field_0x8;
     u64 field_0x30;
     u64 field_0x38;
     u64 field_0x40;
     u32 field_0x48;
     bool field_0x4c;
 
-    UnkRec50_ovb0224(UnkRec50_ovb0224&& o)
-        : field_0x0(o.field_0x0), data(o.data), count(o.count), capacity(o.capacity), step(o.step),
-          field_0x1c(o.field_0x1c), flags(o.flags), allocator(o.allocator) {
-        o.data = nullptr;
-        o.count = 0;
-        o.capacity = 0;
-        __builtin_memcpy(&field_0x30, &o.field_0x30, 0x1d);
-    }
-    ~UnkRec50_ovb0224() {
-        if (data) {
-            for (u64 j = 0; j < count; ++j)
-                data[j].path.~UnkStrIdMemberOf();
-            count = 0;
-            allocator->Free(data);
-            capacity = 0;
-        }
-    }
+    UnkRec50_ovb0224(UnkRec50_ovb0224&& o) = default;
+    ~UnkRec50_ovb0224() { field_0x8.Free(); }
 };
 static_assert(sizeof(UnkRec50_ovb0224) == 0x50, "layout");
 

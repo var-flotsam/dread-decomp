@@ -13,7 +13,8 @@ void fn_7100015378(UnkRecordsByKeyStore* self, u32 capacity);
 UnkWordRecord_0x40& fn_7100015b6c(UnkRecordsByKeyStore* self, const u64* key, const UnkWordRecord_0x40* record) {
     if (self->count == self->capacity)
         fn_7100015378(self, self->count + self->step);
-    __builtin_memcpy(&self->keys[self->count], key, sizeof(u64));
+    u64* new_key = &self->keys[self->count];
+    *new_key = *key;
     UnkWordRecord_0x40* dst = &self->values[self->count];
     for (u32 w = 0; w < 16; ++w)
         dst->words[w] = record->words[w];

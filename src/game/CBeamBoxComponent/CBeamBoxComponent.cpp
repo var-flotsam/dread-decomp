@@ -26,7 +26,7 @@ struct UnkCallbackIdList {
 
 void fn_71008a9c2c(void* p) {
     UnkCallbackIdList* self = static_cast<UnkCallbackIdList*>(p);
-    __builtin_memset(&self->data, 0, 0x40);
+    *self = {};
     self->flags = 0xf;
     self->vtable = reinterpret_cast<char*>(g_unk_7101a20998) + 0x10;
     self->step = 10;

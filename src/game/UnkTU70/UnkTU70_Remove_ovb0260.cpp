@@ -25,7 +25,7 @@ UnkReflValue* fn_7100093a50(UnkPropertyArrays* self, UnkReflValue* slot) {
         fn_71000a1c60(&static_cast<UnkReflValue*>(self->values)[self->count - 1]);
         CStrId* ids = self->ids;
         last = self->count - 1;
-        __builtin_memcpy(&ids[i], &ids[last], sizeof(CStrId));
+        ids[i].data = ids[last].data;
         base::global::StringPoolEntry* empty = &g_string_pool->empty;
         ids[last].data = empty;
         self->ids[self->count - 1].Reset();

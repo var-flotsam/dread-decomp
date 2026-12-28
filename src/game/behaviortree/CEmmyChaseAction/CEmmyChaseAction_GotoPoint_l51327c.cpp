@@ -1,6 +1,7 @@
 // behaviortree::CEmmyChaseAction's unit: when the owner's EMMI AI component accepts, sends its navigation object a
 // go-to-point request for the AI's chase point, with this action as the callback's context.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "base/math/CVector.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "base/reflection/UnkReflValue.h"
@@ -61,7 +62,8 @@ struct UnkPointTarget_l51327c {
 
 struct UnkGotoParams_l51327c {
     void** vtable;
-    u8 field_0x8[13];
+    base::math::CVector3D field_0x8;
+    u8 field_0x14;
     u8 pad_0x15[0x3];
     f32 field_0x18;
     bool field_0x1c;
@@ -90,7 +92,8 @@ struct UnkGotoParams_l51327c {
     bool field_0x88;
 
     UnkGotoParams_l51327c() {
-        __builtin_memset(field_0x8, 0, 13);
+        field_0x8 = {};
+        field_0x14 = 0;
         has_callback = false;
         context = nullptr;
         callback = nullptr;
@@ -127,7 +130,6 @@ struct UnkGotoParams_l51327c {
     }
 };
 
-// CLEANUP(steering): fixed-store: the order of the request's vtable and member stores (UnkGotoParams_l51327c)
 bool fn_710051327c(UnkEmmyChaseAction3_ovb0001* self) {
     UnkEmmyAI_l51327c* component = reinterpret_cast<UnkGotoAction_l51327c*>(self)->owner->ai;
     UnkEmmyAI_l51327c* ai =

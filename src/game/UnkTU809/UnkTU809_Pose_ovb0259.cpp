@@ -8,6 +8,7 @@
 #include "game/CEnemyMovement.h"
 #include "game/UnkNavMeshCell.h"
 #include "game/UnkTU811.h"
+#include "reflected/CEnemyMovementWalkingAnims.h"
 #include "types.h"
 
 struct UnkEmmyAIView;
@@ -119,18 +120,14 @@ struct UnkEmmyOwner_ovb0259 {
 
 struct UnkEmmyMovement_ovb0259 {
     u8 pad_0x0[0x1d0];
-    u8 poses[0x1d0];  // 0x1d0, in entries of 0x40
+    CEnemyMovementWalkingAnims poses[8];  // 0x1d0
 };
 
-static inline char* Entry(UnkEmmyMovement_ovb0259* self, u32 offset) {
-    return reinterpret_cast<char*>(self) + offset;
-}
-
 // The entry for the owner's heading (the matrix element at +0x18 of its transform).
-static inline char* ByHeading(UnkEmmyMovement_ovb0259* self, UnkEmmyOwner_ovb0259* owner, u32 positive, u32 other) {
+static inline CEnemyMovementWalkingAnims* ByHeading(UnkEmmyMovement_ovb0259* self, UnkEmmyOwner_ovb0259* owner, u32 positive, u32 other) {
     f32 heading = fn_710002614c(&owner->xform).m[6];
-    char* a = Entry(self, positive);
-    char* b = Entry(self, other);
+    CEnemyMovementWalkingAnims* a = &self->poses[positive];
+    CEnemyMovementWalkingAnims* b = &self->poses[other];
     return heading > 0.0f ? a : b;
 }
 
@@ -139,27 +136,27 @@ void* fn_710052d718(UnkEmmyMovement_ovb0259* self, UnkEmmyOwner_ovb0259* owner) 
     if (target) {
         UnkNavMeshCell* cell = target->vf_0x2d0();
         if (cell && fn_71002b005c(cell))
-            return Entry(self, 0x390);
+            return &self->poses[7];
         base::reflection::ReflectedObject* ai = owner->ai;
         if (ai && fn_710009d50c(ai->refl_GetDynamicClass(), fn_710053b934()) &&
             (fn_710054ad2c(reinterpret_cast<UnkEmmyAIView*>(ai)) ||
              fn_710054aecc(reinterpret_cast<UnkEmmyAI2_b62a3*>(ai)))) {
             switch (fn_71010cc38c(target)) {
             case 2:
-                return Entry(self, 0x290);
+                return &self->poses[3];
             case 3:
-                return ByHeading(self, owner, 0x2d0, 0x310);
+                return ByHeading(self, owner, 4, 5);
             case 4:
-                return Entry(self, 0x350);
+                return &self->poses[6];
             }
         } else {
             switch (fn_71010cc38c(target)) {
             case 2:
                 return fn_7100964f50(self, owner);
             case 3:
-                return ByHeading(self, owner, 0x1d0, 0x210);
+                return ByHeading(self, owner, 0, 1);
             case 4:
-                return Entry(self, 0x250);
+                return &self->poses[2];
             }
         }
     }

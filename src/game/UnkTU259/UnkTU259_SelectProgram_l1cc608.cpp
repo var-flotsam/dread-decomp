@@ -71,8 +71,17 @@ struct UnkProgramUniforms_l1cc608 {
     UnkShadeUniforms_l1cc608 shade;      // 0x58
 
     UnkProgramUniforms_l1cc608() {
-        __builtin_memset(&view, 0, __builtin_offsetof(UnkProgramUniforms_l1cc608, field_0x50));
-        __builtin_memset(&shade, 0, sizeof(shade));
+        view = 0;
+        projection = 0;
+        field_0x10[0] = 0;
+        field_0x10[1] = 0;
+        matrix = 0;
+        surface.field_0x0 = 0;
+        surface.uv[0] = 0;
+        surface.uv[1] = 0;
+        surface.field_0x18 = 0;
+        surface.field_0x20 = 0;
+        shade = {};
     }
 };
 static_assert(sizeof(UnkProgramUniforms_l1cc608) == 0x158, "layout");
@@ -208,9 +217,9 @@ bool fn_71001cc608(UnkGraphicsSystem_l1cc608* self, void* program) {
     if (program == nullptr || !fn_71001aa11c(program, 0)) {
         if (fn_710015db80()) {
             BindProgramAndUniformBlocks(nullptr, true, true);
-            __builtin_memset(&self->transforms, 0, sizeof(self->transforms));
-            __builtin_memset(&self->surface, 0, sizeof(self->surface));
-            __builtin_memset(&self->shade, 0, sizeof(self->shade));
+            self->transforms = {};
+            self->surface = {};
+            self->shade = {};
         }
         self->tables = nullptr;
         self->program = nullptr;

@@ -3,6 +3,7 @@
 // embedded kind-7 parameter block (vtable g_unk_7101a265a8, layout as game_s2/UnkParams7.h) at +0xb0, the
 // path query of unit 1130 (fn_7100706818) at +0x150 and a few cleared fields after it.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "base/math/CVector.h"
 #include "game/UnkTU1124.h"
 #include "game/UnkTU1130.h"
 #include "game_s2/UnkParams7.h"
@@ -16,12 +17,14 @@ extern void* g_unk_7101a6ba98[];  // the object's vtable
 
 struct UnkParamsBlock_b69a4 {
     void** vtable;
-    u8 field_0x8[13];
+    base::math::CVector3D field_0x8;
+    u8 field_0x14;
     u8 pad_0x15[3];
     f32 field_0x18;
     u8 field_0x1c;
     u8 pad_0x1d[3];
-    u64 field_0x20[2];
+    void* field_0x20;
+    void* field_0x28;
     u8 field_0x30;
     u8 pad_0x31[3];
     u32 field_0x34;
@@ -68,9 +71,10 @@ void fn_710070104c(UnkUnit1120Object_b69a4* self, u32 id) {
     self->vtable = &g_unk_7101a6ba98[2];
     UnkParamsBlock_b69a4& p = self->params;
     p.field_0x1c = 0;
-    __builtin_memset(p.field_0x8, 0, sizeof(p.field_0x8));
-    p.field_0x20[0] = 0;
-    p.field_0x20[1] = 0;
+    p.field_0x8 = {};
+    p.field_0x14 = 0;
+    p.field_0x20 = nullptr;
+    p.field_0x28 = nullptr;
     p.field_0x30 = 0;
     p.vtable = &g_unk_7101a265a8[2];
     p.field_0x40 = 0;

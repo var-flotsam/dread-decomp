@@ -127,8 +127,8 @@ struct UnkAim_b0258y {
     bool active;                  // 0x28
     u8 pad_0x29[0x1b];
     f32 cap;      // 0x44
-    u32 pos_x;    // 0x48
-    u32 pos_y;    // 0x4c
+    f32 pos_x;    // 0x48
+    f32 pos_y;    // 0x4c
     u8 dir[0x8];  // 0x50
     bool pending; // 0x58
     u8 pad_0x59[3];
@@ -157,8 +157,8 @@ void fn_71005735b8(UnkAim_b0258y* self, f32 dt) {
         pos.y = m.m[7];
         pos.z = m.m[11];
         fn_710007b430(&flat, &pos);
-        __builtin_memcpy(&self->pos_x, &flat.x, 4);
-        __builtin_memcpy(&self->pos_y, &flat.y, 4);
+        self->pos_x = flat.x;
+        self->pos_y = flat.y;
         pos.x = m.m[0];
         pos.y = m.m[4];
         pos.z = m.m[8];

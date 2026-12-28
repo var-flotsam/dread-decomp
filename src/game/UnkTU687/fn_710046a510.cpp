@@ -26,7 +26,8 @@ struct UnkParams5Facing_l46a510 {
     u32 field_0x18;
     u8 field_0x1c;
     u8 pad_0x1d[3];
-    u8 field_0x20[16];
+    void* field_0x20;
+    void* field_0x28;
     u8 field_0x30;
     u8 pad_0x31[3];
     u32 field_0x34;
@@ -67,7 +68,8 @@ void fn_710046a510(UnkUppercutAttack_l46a510* self) {
         return;
     UnkParams5Facing_l46a510 params;
     params.field_0x30 = 0;
-    __builtin_memset(params.field_0x20, 0, 16);
+    params.field_0x20 = nullptr;
+    params.field_0x28 = nullptr;
     params.field_0x34 = 5;
     params.vtable = g_unk_7101a25b10 + 2;
     params.field_0x39 = 0;

@@ -40,8 +40,10 @@ void fn_7100a44f10(UnkTunnelTrapMorphballComponent* self) {
     self->vtable = g_unk_7101a8e700 + 2;
     self->vtable_0x40 = g_unk_7101a8e700 + 53;
     self->field_0x48 = false;
+    self->field_0x58 = 0;
+    self->field_0x60 = 0;
+    self->field_0x68 = 0;
     self->field_0x50 = g_unk_7101a22d48 + 2;
-    __builtin_memset(&self->field_0x58, 0, 24);
     fn_7100a44d38(reinterpret_cast<char*>(self->field_0x70));
     self->field_0xa8 = 0;
     self->field_0xb0 = 0;

@@ -15,7 +15,7 @@ struct UnkSlotElem252 {
     u8 flag;  // 0x8
 
     UnkSlotElem252() {
-        __builtin_memset(&field_0x0, 0, sizeof(field_0x0));
+        field_0x0 = nullptr;
         flag = 0;
     }
     UnkSlotElem252(UnkSlotElem252&& other) { __builtin_memcpy(this, &other, sizeof(*this)); }

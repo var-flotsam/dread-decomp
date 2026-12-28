@@ -27,7 +27,7 @@ struct UnkKeyedPtrs_b52 {
             allocator->Free(values);
         }
         if (u64* src = keys) {
-            // Copied bytewise: the original rereads the count after each key.
+            // The original rereads the count after each key.
             u64 j = 0;
             for (u32 i = 0; i < count; ++i, ++j)
                 new_keys[j] = src[j];
@@ -48,8 +48,8 @@ void CType_AddConversion(UnkKeyedPtrsOwner_b52* self, const u64* key, void* valu
     UnkKeyedPtrs_b52& a = self->entries;
     if (a.count == a.capacity)
         a.Grow(a.step + a.count);
-    // Both stored bytewise: the original rereads the arrays and the count after each.
-    __builtin_memcpy(&a.keys[a.count], key, sizeof(u64));
+    u64* slot = &a.keys[a.count];
+    *slot = *key;
     a.values[a.count] = value;
     ++a.count;
 }

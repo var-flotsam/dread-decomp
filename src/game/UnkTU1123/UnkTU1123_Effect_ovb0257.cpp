@@ -2,7 +2,7 @@
 // sink (+0x218) a parameter block (vtable g_unk_7101a24b80, as
 // src/game/CCharClassSetDesiredViewDirToPlayerEvent/CCharClassSetDesiredViewDirToPlayerEvent_Run_b49.cpp builds
 // one): a zero at +0x8 from two flags depending on whether the owner's AI is a CAutclastAIComponent, the
-// pair at +0xb8 when +0xc4 is set, a zero at +0x10 when both +0xea and +0xeb are set; the request flag
+// vector at +0xb8 when +0xc4 is set, a zero at +0x10 when both +0xea and +0xeb are set; the request flag
 // (+0xe9) is cleared afterwards.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/CVector.h"
@@ -22,18 +22,12 @@ struct UnkOpt_b257c {
     bool has;
 };
 
-struct UnkPair_b257c {
-    u64 first;
-    u32 second;
-    bool has;
-};
-
 // The block sent to the effect sink (vtable g_unk_7101a24b80, kind 0).
 struct UnkSinkParams_b257c {
     void** vtable;
     UnkOpt_b257c<u32> field_0x8;
     UnkOpt_b257c<f32> field_0x10;
-    UnkPair_b257c field_0x18;
+    UnkOpt_b257c<CVector3D> field_0x18;
     UnkOpt_b257c<CVector3D> field_0x28;
     u32 kind;  // 0x38
 };
@@ -51,8 +45,7 @@ struct UnkTU1123_b257c {
     u8 pad_0x0[0x30];
     UnkOwner_b257c* owner;  // 0x30
     u8 pad_0x38[0x80];
-    u64 field_0xb8;
-    u32 field_0xc0;
+    CVector3D field_0xb8;
     bool field_0xc4;
     u8 pad_0xc5[0x23];
     u8 field_0xe8;
@@ -72,8 +65,10 @@ void fn_71007033c8(UnkTU1123_b257c* self) {
     params.field_0x8.has = false;
     params.field_0x10.has = false;
     params.kind = 0;
-    __builtin_memset(&params.field_0x18, 0, 13);
-    __builtin_memset(&params.field_0x28, 0, 13);
+    params.field_0x18.value = {};
+    params.field_0x18.has = false;
+    params.field_0x28.value = {};
+    params.field_0x28.has = false;
     base::reflection::ReflectedObject* ai = self->owner->ai;
     bool set = false;
     if (ai && fn_710009d50c(ai->refl_GetDynamicClass(), fn_71003b8554())) {
@@ -87,10 +82,7 @@ void fn_71007033c8(UnkTU1123_b257c* self) {
         params.field_0x8.has = true;
     }
     if (self->field_0xc4) {
-        u64 first = self->field_0xb8;
-        u32 second = self->field_0xc0;
-        params.field_0x18.first = first;
-        params.field_0x18.second = second;
+        params.field_0x18.value = self->field_0xb8;
         params.field_0x18.has = true;
     }
     if (self->field_0xeb && self->field_0xea) {

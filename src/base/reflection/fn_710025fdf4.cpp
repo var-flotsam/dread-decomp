@@ -21,10 +21,9 @@ struct UnkId_710025fdf4 {
         if (&g_string_pool->empty != data)
             ++data->ref_count;
     }
-    // Moves bitwise: the original reloads the array count after the copy, which a typed
-    // pointer store wouldn't force.
+    // The original reloads the array count after the copy.
     UnkId_710025fdf4(UnkId_710025fdf4&& other) {
-        __builtin_memcpy(this, &other, sizeof(*this));
+        data = other.data;
         other.data = &g_string_pool->empty;
     }
     ~UnkId_710025fdf4() {

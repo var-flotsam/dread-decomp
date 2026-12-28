@@ -209,7 +209,7 @@ void fn_7100a69c70(UnkCommanderUsable_la69c70* self, f32 dt) {
         UnkCommanderOwner_la69c70* owner = self->owner;
         if (void* component = owner->field_0x260) {
             UnkMatrix4_b0233 matrix;
-            __builtin_memset(&matrix, 0, sizeof(matrix));
+            matrix = {};
             matrix.m[15] = 1.0f;
             matrix.m[10] = 1.0f;
             matrix.m[5] = 1.0f;

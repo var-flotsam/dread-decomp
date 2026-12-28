@@ -8,6 +8,7 @@
 #include "../../../game_s2/UnkSpitSend.h"
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"
+#include "base/math/CVector.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "game/CAnimationComponent.h"
 #include "game/CEnemyMovement.h"
@@ -28,12 +29,14 @@ struct UnkIdleAnimName_l38dffc : UnkBufferString<0x100, g_inline_string_256_allo
 // The kind-5 navigation parameter block (vtable g_unk_7101a25b10), with the flags at +0x38 to +0x3d named.
 struct UnkIdleParams_l38dffc {
     void** vtable;
-    u8 field_0x8[13];
+    base::math::CVector3D field_0x8;
+    u8 field_0x14;
     u8 pad_0x15[3];
     u32 field_0x18;
     bool field_0x1c;
     u8 pad_0x1d[3];
-    u8 field_0x20[16];
+    void* field_0x20;
+    void* field_0x28;
     bool field_0x30;
     u8 pad_0x31[3];
     u32 kind;  // 0x34
@@ -86,9 +89,11 @@ u32 fn_710038dffc(UnkStopInIdleAction_l38dffc* self, f32 dt) {
 
             params.field_0x1c = false;
             params.vtable = g_unk_7101a25b10 + 2;
-            __builtin_memset(params.field_0x8, 0, 13);
+            params.field_0x8 = {};
+            params.field_0x14 = 0;
             params.field_0x30 = false;
-            __builtin_memset(params.field_0x20, 0, 16);
+            params.field_0x20 = nullptr;
+            params.field_0x28 = nullptr;
             params.field_0x38 = true;
             params.field_0x39 = true;
             params.field_0x3a = true;

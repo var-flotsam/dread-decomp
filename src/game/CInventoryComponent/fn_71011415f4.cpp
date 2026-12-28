@@ -50,10 +50,8 @@ struct UnkFlagSet_71011415f4 {
     void Add(const CStrId& key, bool value) {
         if (count == capacity)
             Reserve(count + grow);
-        // The id is copied as raw bytes, then retained: the original reloads the count after the
-        // copy on both paths.
         CStrId* k = &keys[count].id;
-        __builtin_memcpy(k, &key, sizeof(*k));
+        k->data = key.data;
         if (&g_string_pool->empty != k->data)
             ++k->data->ref_count;
         values[count] = value;

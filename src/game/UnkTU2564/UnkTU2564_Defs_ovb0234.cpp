@@ -194,26 +194,19 @@ using UnkMovedStrId_b0234 = UnkMovedStrId;
 
 using UnkString40_b0234 = UnkBufferString<0x40, g_inline_string_64_allocator_vtable>;
 
-// Copied as a block.
 struct UnkWord_b0234 {
     u32 value;
 
-    UnkWord_b0234(const UnkWord_b0234& other) { __builtin_memcpy(this, &other, 4); }
+    UnkWord_b0234(const UnkWord_b0234& other) : value(other.value) {}
 };
 
 // Copied as a 0x14-byte block.
 struct UnkWords5_b0234 {
-    u64 field_0x0;
-    u64 field_0x8;
+    u32 field_0x0;
+    u32 field_0x4;
+    u32 field_0x8;
+    u32 field_0xc;
     u32 field_0x10;
-
-    UnkWords5_b0234(const UnkWords5_b0234& other) {
-        __builtin_memcpy(this, &other, 0x14);
-    }
-    UnkWords5_b0234& operator=(const UnkWords5_b0234& other) {
-        __builtin_memcpy(this, &other, 0x14);
-        return *this;
-    }
 };
 
 // The same block copied through loads (the original loads in a path of its own and merges only the

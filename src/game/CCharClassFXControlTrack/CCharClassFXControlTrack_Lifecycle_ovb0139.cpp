@@ -9,6 +9,7 @@
 #include "base/global/CRntVector.h"
 #include "base/global/timeline/CTrack.h"
 #include "game/CCharClassFXControlTrack.h"
+#include "game/UnkRootFourIds.h"
 #include "types.h"
 
 using base::global::CStrId;
@@ -32,9 +33,7 @@ void fn_7100cfc7f8(UnkFXControlTrack_ovb0139* self) {
     fn_710006b5dc(self);
 }
 
-struct UnkFXControlTrackData_ovb0139 {
-    void** vtable;
-    u8 pad_0x8[0x10];
+struct UnkFXControlTrackData_ovb0139 : UnkRoot {
     CStrId name_0x18;
     base::UnkStrIdVec ids_0x20;
     CStrId name_0x48;
@@ -42,8 +41,7 @@ struct UnkFXControlTrackData_ovb0139 {
 };
 
 void fn_7100cfce30(UnkFXControlTrackData_ovb0139* self, const UnkFXControlTrackData_ovb0139* other) {
-    self->vtable = g_unk_7101a1a138 + 2;
-    __builtin_memcpy(&self->pad_0x8, &other->pad_0x8, 0x10);
+    new (static_cast<UnkRoot*>(self)) UnkRoot(*other);
     self->vtable = g_unk_7101aa6f40 + 2;
     new (&self->name_0x18) CStrId(other->name_0x18);
     new (&self->ids_0x20) base::UnkStrIdVec(other->ids_0x20);

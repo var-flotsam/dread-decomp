@@ -7,6 +7,7 @@
 #include <string>
 
 #include "../../game_s2/UnkSpitSend.h"
+#include "base/math/CVector.h"
 #include "base/math/Matrix44.h"
 #include "base/global/CRntString.h"
 #include "base/global/timeline/CEvent.h"
@@ -29,12 +30,15 @@ struct UnkOptF32_l6cd5c8 {
     bool set;
 };
 
-// A direction that may be unset: three floats and a flag, cleared as 13 bytes.
+// A direction that may be unset: three floats and a flag.
 struct UnkOptDir_l6cd5c8 {
-    base::math::Vector3 value;
+    base::math::CVector3D value;
     bool set;
 
-    void Clear() { __builtin_memset(this, 0, 13); }
+    void Clear() {
+        value = {};
+        set = false;
+    }
 };
 
 // The kind-5 block (game_s2/UnkParams.h) with its direction and scale written out.
@@ -42,7 +46,8 @@ struct UnkDirParams_l6cd5c8 {
     void** vtable;
     UnkOptDir_l6cd5c8 dir;    // 0x8
     UnkOptF32_l6cd5c8 scale;  // 0x18
-    u8 field_0x20[16];
+    void* field_0x20;
+    void* field_0x28;
     u8 field_0x30;
     u8 pad_0x31[3];
     u32 kind;  // 0x34
@@ -124,7 +129,8 @@ void fn_71006cd5c8(UnkSwifterAI_l6cd5c8* self) {
     UnkDirParams_l6cd5c8 params;
     params.scale.set = false;
     params.dir.Clear();
-    __builtin_memset(params.field_0x20, 0, 16);
+    params.field_0x20 = nullptr;
+    params.field_0x28 = nullptr;
     params.field_0x30 = 0;
     params.kind = 5;
     params.vtable = g_unk_7101a25b10 + 2;
@@ -132,7 +138,7 @@ void fn_71006cd5c8(UnkSwifterAI_l6cd5c8* self) {
     params.field_0x3b = 0;
     params.field_0x3d = 0;
     const base::math::Matrix44& m = Matrix(self->owner);
-    params.dir.value = base::math::Vector3(m.m[2], m.m[6], m.m[10]);
+    params.dir.value = {m.m[2], m.m[6], m.m[10]};
     params.dir.set = true;
     params.scale.value = 1.0f;
     params.scale.set = true;
@@ -148,7 +154,7 @@ void fn_71006cd5c8(UnkSwifterAI_l6cd5c8* self) {
     move.scale.value = 1.0f;
     move.scale.set = true;
     const base::math::Matrix44& n = Matrix(self->owner);
-    move.dir.value = base::math::Vector3(n.m[2], n.m[6], n.m[10]);
+    move.dir.value = {n.m[2], n.m[6], n.m[10]};
     move.dir.set = true;
     auto* movement = static_cast<UnkSwifterMovement_l6cd5c8*>(self->owner->field_0x218);
     fn_71010c7e6c(reinterpret_cast<UnkEffectSink*>(movement), &move, 1);

@@ -183,7 +183,7 @@ UnkResPathVec* fn_71000d0958(UnkResPathVec* self, const UnkResPathVec* other) {
             fn_7100018450(self, c);
             CFilePathStrId* slot = &self->data[self->count];
             base::global::StringPoolEntry* d = p->data;
-            __builtin_memcpy(slot, &d, 8);
+            slot->data = d;
             if (&g_file_path_pool->empty != d)
                 ++d->ref_count;
             ++self->count;
@@ -242,10 +242,10 @@ template <class V>
 struct UnkStrIdTable;
 void ShrinkU32StrIdTableToFit(UnkStrIdTable<u32>* self);
 
-// A new reference to an id, stored bytewise (no alias info: the original reloads after it).
+// A new reference to an id.
 static inline void CopyId(base::global::StringPoolEntry** dst, base::global::StringPoolEntry* const* src) {
     base::global::StringPoolEntry* d = *src;
-    __builtin_memcpy(dst, &d, sizeof(d));
+    *dst = d;
     if (&g_string_pool->empty != d)
         ++d->ref_count;
 }

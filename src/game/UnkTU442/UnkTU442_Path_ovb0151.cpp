@@ -99,7 +99,8 @@ UnkVec2Result fn_710035f500(UnkPath_b0151* path, UnkPath_b0151* other, CVector2D
                 continue;
             UnkSegment2D leg(q[j].pos, j == other->points.count - 1 ? q[0].pos : q[j + 1].pos);
             UnkSegment2D hit;
-            __builtin_memset(&hit, 0, 16);
+            hit.start = CVector2D{};
+            hit.end = CVector2D{};
             hit.field_0x10 = -1.0f;
             if (!fn_710012c1b0(&seg, &leg, &hit))
                 continue;

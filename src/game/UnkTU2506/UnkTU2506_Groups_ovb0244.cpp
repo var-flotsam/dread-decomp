@@ -118,9 +118,9 @@ void fn_7100d47d1c(UnkWorld_ovb0244* self, void* a, void* b) {
             p->capacity = grown;
         }
     }
-    // The stores go through an untyped path: the original reloads the array pointers and count after them.
-    __builtin_memcpy(&p->keys[n], &a, 8);
-    __builtin_memcpy(&p->values[p->count], &b, 8);
+    // The original reloads the array pointers and count after the stores.
+    p->keys[n] = reinterpret_cast<u64>(a);
+    p->values[p->count] = reinterpret_cast<u64>(b);
     p->count = p->count + 1;
 }
 

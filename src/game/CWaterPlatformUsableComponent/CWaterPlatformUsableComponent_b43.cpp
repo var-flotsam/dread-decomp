@@ -5,6 +5,7 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"
+#include "base/math/Vector3.h"
 #include "game/CUsableComponent.h"
 #include "game/UnkWaterPuzzle_b43a3.h"
 #include "types.h"
@@ -21,9 +22,20 @@ void fn_71002b2afc(UnkWaterPuzzle_b43a3* self, const CStrId& id, f32 a, f32 b);
 struct UnkWaterPlatformUsable_b43a3 {
     char* vtable;
     u8 pad_0x8[0x534];
-    u8 field_0x53c[0x24];
+    base::math::Vector3 field_0x53c;
+    f32 field_0x548;
+    f32 field_0x54c;
+    f32 field_0x550;
+    f32 field_0x554;
+    f32 field_0x558;
+    f32 field_0x55c;
     u8 pad_0x560[0x4];
-    u8 field_0x564[0x18];
+    f32 field_0x564;
+    f32 field_0x568;
+    f32 field_0x56c;
+    f32 field_0x570;
+    f32 field_0x574;
+    f32 field_0x578;
     u8 pad_0x57c[0x4];
     CRntString name;  // 0x580
     u32 field_0x5b0;
@@ -38,8 +50,21 @@ static_assert(__builtin_offsetof(UnkWaterPlatformUsable_b43a3, min) == 0x608, "U
 void fn_7100aa5338(UnkWaterPlatformUsable_b43a3* self) {
     fn_7100a9e244(self);
     self->vtable = g_unk_7101a94758 + 0x10;
-    __builtin_memset(self->field_0x53c, 0, sizeof(self->field_0x53c));
-    __builtin_memset(self->field_0x564, 0, sizeof(self->field_0x564));
+    self->field_0x53c.x = 0.0f;
+    self->field_0x53c.y = 0.0f;
+    self->field_0x53c.z = 0.0f;
+    self->field_0x548 = 0.0f;
+    self->field_0x54c = 0.0f;
+    self->field_0x550 = 0.0f;
+    self->field_0x554 = 0.0f;
+    self->field_0x558 = 0.0f;
+    self->field_0x55c = 0.0f;
+    self->field_0x564 = 0.0f;
+    self->field_0x568 = 0.0f;
+    self->field_0x56c = 0.0f;
+    self->field_0x570 = 0.0f;
+    self->field_0x574 = 0.0f;
+    self->field_0x578 = 0.0f;
     new (&self->name) CRntString("");
     self->field_0x5b0 = 0;
     self->field_0x5b8 = 0;

@@ -14,6 +14,7 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
+#include "base/DeferredSet.h"
 #include "base/UnkCloneHelpers.h"
 #include "base/UnkDestructors.h"
 #include "base/UnkPairArrays.h"
@@ -728,12 +729,18 @@ static inline void* CallbackManager() {
     return manager;
 }
 
-static inline void Attach(void** link, void* manager, u32 offset) {
+struct UnkCallbackLists_ovb0055 {
+    u8 unk_0x0[0x9e0];
+    base::DeferredSet<void> field_0x9e0;
+    base::DeferredSet<void> field_0xa60;
+};
+
+static inline void Attach(void** link, void* manager, base::DeferredSet<void> UnkCallbackLists_ovb0055::*member) {
     if (*link) {
         fn_71005c4828(*link, link);
         *link = nullptr;
     }
-    void* list = static_cast<char*>(manager) + offset;
+    void* list = &(static_cast<UnkCallbackLists_ovb0055*>(manager)->*member);
     *link = list;
     fn_71005c41bc(list, reinterpret_cast<UnkCallback_ac3184*>(link));
 }
@@ -762,6 +769,6 @@ void fn_7100ca6ba0(UnkObserverSetUp_ovb0055* self) {
     UnkLinkList* events = reinterpret_cast<UnkLinkList*>(&g_unk_7172795e08);
     *link = events;
     fn_71002b4538(events, link);
-    Attach(&self->link_0xf8, CallbackManager(), 0xa60);
-    Attach(&self->link_0x110, CallbackManager(), 0x9e0);
+    Attach(&self->link_0xf8, CallbackManager(), &UnkCallbackLists_ovb0055::field_0xa60);
+    Attach(&self->link_0x110, CallbackManager(), &UnkCallbackLists_ovb0055::field_0x9e0);
 }

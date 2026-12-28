@@ -51,7 +51,12 @@ void CEmmyFloorSlideCameraCtrl_Construct(UnkSlideCamera_b44a2* self) {
     fn_71010ed044(reinterpret_cast<UnkBase_7100763ed4*>(self));
     self->field_0x1d8 = false;
     self->vtable = g_unk_7101a72188 + 2;
-    __builtin_memset(&self->slide_pos, 0, 0x18);
+    self->slide_pos.x = 0.0f;
+    self->slide_pos.y = 0.0f;
+    self->slide_pos.z = 0.0f;
+    self->slide_dir.x = 0.0f;
+    self->slide_dir.y = 0.0f;
+    self->slide_dir.z = 0.0f;
     self->priority = 3;
     self->remove_when_replaced = true;
     self->field_0x1f4 = 0;

@@ -133,12 +133,7 @@ void fn_710001acf8(AssetPathTable* self, const CStrId* key,
             for (;;) {
             }
         fn_7100018450(&list, new_capacity);
-        // Copied bitwise, then the reference taken: the pool is reloaded after the store.
-        CFilePathStrId* slot = &list.data[list.count];
-        StringPoolEntry* value = it->data;
-        __builtin_memcpy(slot, &value, sizeof(value));
-        if (&g_file_path_pool->empty != value)
-            ++value->ref_count;
+        new (&list.data[list.count]) CFilePathStrId(*it);
         ++list.count;
     }
 }

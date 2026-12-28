@@ -440,11 +440,9 @@ void fn_710083db50(UnkGun_ovb0091* self, f32 dt) {
     fn_710083c17c(self);
     VCall<void, f32>(self, 0x188, dt);
     if (self->field_0x12c > 0.0f) {
-        f32 t = self->field_0x12c - dt;
-        self->field_0x12c = t;
-        // Cleared through an untyped store, so the clamp isn't folded into one store.
-        if (t < 0.0f)
-            __builtin_memset(&self->field_0x12c, 0, sizeof(f32));
+        self->field_0x12c -= dt;
+        if (self->field_0x12c < 0.0f)
+            self->field_0x12c = 0.0f;
     }
     UnkGunWeapon_ovb0091* weapon = ActiveWeapon(self);
     if (weapon)

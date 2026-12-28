@@ -210,11 +210,10 @@ struct UnkMinimapKeyedItem3 {
 };
 static_assert(sizeof(UnkMinimapKeyedItem3) == 0x60, "layout");
 
-// Copies a key into its slot, bitwise (the original reloads the count after the store); a string
-// id also takes a reference.
+// Copies a key into its slot; a string id also takes a reference.
 static inline void CopyKey(base::global::CStrId* slot, const base::global::CStrId* key) {
     base::global::StringPoolEntry* data = key->data;
-    __builtin_memcpy(slot, &data, sizeof(data));
+    slot->data = data;
     if (&g_string_pool->empty != data)
         ++data->ref_count;
 }

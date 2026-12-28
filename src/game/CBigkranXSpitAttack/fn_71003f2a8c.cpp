@@ -18,7 +18,7 @@ struct UnkPos {
 };
 
 // The layout of base::global::CRntVector, with another PushBack: the old elements are copied one by one
-// through a pointer (the original reloads the count after each), and the new one bitwise.
+// through a pointer (the original reloads the count after each).
 struct UnkHashList {
     UnkHash* data;
     u32 count;
@@ -43,7 +43,7 @@ struct UnkHashList {
             if (UnkHash* old = data) {
                 UnkHash* dst = p;
                 for (u32 i = 0; i < count; ++i, ++dst, ++old)
-                    __builtin_memcpy(dst, old, sizeof(UnkHash));
+                    *dst = *old;
                 allocator->Free(data);
             }
             n = count;

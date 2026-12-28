@@ -8,6 +8,8 @@
 #include "game/CWeaponMovement.h"
 #include "types.h"
 
+struct WeakHandle;
+
 using base::global::CFilePathStrId;
 
 struct UnkBombMovement_b46a3 {
@@ -15,8 +17,14 @@ struct UnkBombMovement_b46a3 {
     u8 unk_0x8[0x478];
     CFilePathStrId sCollisionFX;
     bool field_0x488;
-    u32 field_0x48c[8];
-    u64 field_0x4b0;
+    f32 explosion_radius;  // 0x48c
+    f32 explosion_radius_player;
+    f32 time_laid;
+    f32 explosion_time;
+    f32 spin;
+    WeakHandle* rotating_floor;
+    f32 rotating_floor_angle;
+    WeakHandle* sucked_by;  // 0x4b0
 
     void vf_0x18() { reinterpret_cast<void (*)(UnkBombMovement_b46a3*)>(vtable[3])(this); }
 };
@@ -28,7 +36,13 @@ void fn_7100aac26c(UnkBombMovement_b46a3* self) {
     self->vtable = &g_unk_7101a94c90[2];
     new (&self->sCollisionFX) CFilePathStrId("", true);
     self->field_0x488 = false;
-    self->field_0x4b0 = 0;
-    __builtin_memset(self->field_0x48c, 0, sizeof(self->field_0x48c));
+    self->sucked_by = nullptr;
+    self->explosion_radius = 0.0f;
+    self->explosion_radius_player = 0.0f;
+    self->time_laid = 0.0f;
+    self->explosion_time = 0.0f;
+    self->spin = 0.0f;
+    self->rotating_floor = nullptr;
+    self->rotating_floor_angle = 0.0f;
     self->vf_0x18();
 }

@@ -34,10 +34,9 @@ struct UnkTypeView {
 // Reads the rest of a track from the file.
 void fn_710006afd4(UnkTrack_06b6e4* track, base::global::CRntFile* file);
 
-// The array's slots are written as raw words (the original's stores may alias the array's own
-// fields: its count is read again after each one).
+// The original's stores may alias the array's own fields: its count is read again after each one.
 static inline void StoreSlot(UnkTrack_06b6e4** slot, UnkTrack_06b6e4* value) {
-    __builtin_memcpy(slot, &value, sizeof(value));
+    *slot = value;
 }
 
 // The tracks' array: owning pointers, moved when it grows.

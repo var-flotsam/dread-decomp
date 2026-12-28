@@ -28,7 +28,10 @@ struct UnkGuiButton {
     u64 field_0x280;
     bool field_0x288;
     u8 pad_0x289[0x3];
-    u8 field_0x28c[0x15];  // cleared
+    f32 field_0x28c;
+    void* field_0x290;
+    void* field_0x298;
+    bool field_0x2a0;
 };
 static_assert(__builtin_offsetof(UnkGuiButton, field_0x28c) == 0x28c, "UnkGuiButton layout");
 
@@ -47,5 +50,8 @@ void fn_71011bf0ec(UnkGuiButton* self) {
     self->field_0x278 = 0;
     self->field_0x280 = 0;
     self->field_0x288 = true;
-    __builtin_memset(self->field_0x28c, 0, sizeof(self->field_0x28c));
+    self->field_0x28c = 0.0f;
+    self->field_0x290 = nullptr;
+    self->field_0x298 = nullptr;
+    self->field_0x2a0 = false;
 }

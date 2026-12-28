@@ -16,14 +16,24 @@
 using base::global::CStrId;
 using base::UnkStrIdMember;
 
-struct UnkAnimatedNodeDef_ovb0138 {
+struct UnkAnimTreeElementDef_ovb0138 {
     char* vtable;
-    UnkStrIdMember name;                         // 0x8
+    UnkStrIdMember name;  // 0x8
+
+    UnkAnimTreeElementDef_ovb0138& operator=(const UnkAnimTreeElementDef_ovb0138& other) {
+        name = other.name;
+        return *this;
+    }
+};
+
+struct UnkAnimatedNodeDef_ovb0138 : UnkAnimTreeElementDef_ovb0138 {
     u64 field_0x10;
     base::global::CRntVector<UnkStrIdMember> bones;        // 0x18
     base::global::CRntVector<UnkStrIdMember> hierarchies;  // 0x40
     bool launch_events;                           // 0x68
     bool allow_root_motion;                       // 0x69
+
+    UnkAnimatedNodeDef_ovb0138& operator=(UnkAnimatedNodeDef_ovb0138&& other) = default;
 };
 static_assert(__builtin_offsetof(UnkAnimatedNodeDef_ovb0138, launch_events) == 0x68,
               "UnkAnimatedNodeDef_ovb0138 layout");
@@ -54,12 +64,7 @@ void* fn_71002d44dc(void* dst, const void* src) {
     UnkAnimatedNodeDef_ovb0138* self = static_cast<UnkAnimatedNodeDef_ovb0138*>(dst);
     UnkAnimatedNodeDef_ovb0138* other =
         const_cast<UnkAnimatedNodeDef_ovb0138*>(static_cast<const UnkAnimatedNodeDef_ovb0138*>(src));
-    if (self != other) {
-        self->name = other->name;
-        self->field_0x10 = other->field_0x10;
-        self->bones = static_cast<base::global::CRntVector<UnkStrIdMember>&&>(other->bones);
-        self->hierarchies = static_cast<base::global::CRntVector<UnkStrIdMember>&&>(other->hierarchies);
-        __builtin_memcpy(&self->launch_events, &other->launch_events, 2);
-    }
+    if (self != other)
+        *self = static_cast<UnkAnimatedNodeDef_ovb0138&&>(*other);
     return self;
 }

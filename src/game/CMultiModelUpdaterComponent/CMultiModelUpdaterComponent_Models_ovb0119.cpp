@@ -57,7 +57,7 @@ bool CMultiModelUpdaterComponent_SelectModelByName(UnkMultiModel_b0119* self, co
 // copy-constructed into the new array (fn_7100939804) and destroyed (fn_7100938dec), each key moved;
 // the old arrays are freed. Names and layouts are placeholders.
 
-// Its keys are string ids moved bitwise, the old one left holding the empty id and then released in
+// Its keys are string ids, each moved, the old one left holding the empty id and then released in
 // two steps (as CStrId::Reset).
 using UnkModelMap_b0119 = base::global::CRntSmallDictionary<base::UnkPooledString, UnkModelValue_b0119>;
 
@@ -81,7 +81,7 @@ void fn_7100939678(UnkModelMap_b0119* self, u32 capacity) {
         base::UnkPooledString* src = self->keys;
         u64 j = 0;
         for (u32 i = 0; i < self->count; ++i, ++j, ++src) {
-            __builtin_memcpy(&keys[j], src, sizeof(base::UnkPooledString));
+            keys[j].data = src->data;
             StringPool* pool = g_string_pool;
             src->data = &pool->empty;
             if ((pool = g_string_pool)) {

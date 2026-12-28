@@ -66,12 +66,12 @@ void fn_710093fd88(UnkMorphBall_fd88* self, const u32* a, const u32* b, f32 spee
     self->field_0x58[2] = b[2];
     if (flag && moving) {
         if (self->field_0x1d8 > 0.0f) {
-            u64 xy = 0x3f800000;
-            __builtin_memcpy(&self->field_0x58[0], &xy, 8);
+            self->field_0x58[0] = 0x3f800000;
+            self->field_0x58[1] = 0;
             self->field_0x58[2] = 0;
         } else if (self->field_0x1d8 < 0.0f) {
-            u64 xy = 0xbf800000;
-            __builtin_memcpy(&self->field_0x58[0], &xy, 8);
+            self->field_0x58[0] = 0xbf800000;
+            self->field_0x58[1] = 0;
             self->field_0x58[2] = 0;
         }
     }

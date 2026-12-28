@@ -54,10 +54,10 @@ static inline void SetRef_b0151(WeakHandle** slot, WeakHandle* p) {
 void fn_7100a0ed5c(UnkFollowPair_b0151* self, UnkWeakTarget* first, UnkWeakTarget* second, u64 value) {
     self->vtable = g_unk_7101a8b8a0 + 0x10;
     WeakHandle* handle = GetWeakHandle(first);
-    __builtin_memset(&self->first, 0, sizeof(self->first));
+    self->first = nullptr;
     SetRef_b0151(&self->first, handle);
     handle = GetWeakHandle(second);
-    __builtin_memset(&self->second, 0, sizeof(self->second));
+    self->second = nullptr;
     SetRef_b0151(&self->second, handle);
     self->field_0x18 = value;
 }

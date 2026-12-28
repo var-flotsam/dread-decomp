@@ -4,6 +4,7 @@
 // its id with the mask of all timeline layers.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/timeline/TLayers.h"
+#include "base/math/CVector.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "base/reflection/UnkReflStatics.h"
@@ -34,9 +35,11 @@ struct UnkSinkParams_l44a540 {
     u8 pad_0xd[7];
     u8 field_0x14;
     u8 pad_0x15[3];
-    u8 field_0x18[13];
+    base::math::CVector3D field_0x18;
+    u8 field_0x24;
     u8 pad_0x25[3];
-    u8 field_0x28[13];
+    base::math::CVector3D field_0x28;
+    u8 field_0x34;
     u8 pad_0x35[3];
     u32 field_0x38;
     u8 pad_0x3c;
@@ -46,7 +49,8 @@ struct UnkSinkParams_l44a540 {
     u8 pad_0x40;
     u8 field_0x41;
     u8 pad_0x42[2];
-    u8 field_0x44[13];
+    base::math::CVector3D field_0x44;
+    u8 field_0x50;
     u8 pad_0x51;
     u8 field_0x52;
 };
@@ -99,14 +103,17 @@ void fn_710044a540(UnkHyperDashAttackAction_l44a540* self, s32 status) {
             UnkSinkParams_l44a540 params;
             params.field_0xc = 0;
             params.field_0x14 = 0;
-            __builtin_memset(params.field_0x18, 0, 13);
-            __builtin_memset(params.field_0x28, 0, 13);
+            params.field_0x18 = {};
+            params.field_0x24 = 0;
+            params.field_0x28 = {};
+            params.field_0x34 = 0;
             params.vtable = g_unk_7101a24db8 + 2;
             params.field_0x3d = 0;
             params.field_0x3f = 0;
             params.field_0x41 = 0;
             params.field_0x52 = 0;
-            __builtin_memset(params.field_0x44, 0, 13);
+            params.field_0x44 = {};
+            params.field_0x50 = 0;
             params.field_0x38 = 1;
             fn_71010c7e6c(sink, &params, 1);
         }

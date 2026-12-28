@@ -24,9 +24,9 @@ struct UnkTransformNode {
     bool field_0xcd;               // when set, a child's arrival updates the node (fn_7100025d10)
 };
 
-// Links are written as raw words: the original reloads the node's own links after each one.
+// The original reloads the node's own links after each one.
 static inline void StoreLink(UnkTransformNode** link, UnkTransformNode* value) {
-    __builtin_memcpy(link, &value, sizeof(value));
+    *link = value;
 }
 
 static inline void Clear(UnkTransformNode* node) {

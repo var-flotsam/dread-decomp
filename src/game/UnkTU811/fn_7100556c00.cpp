@@ -2,6 +2,7 @@
 // parameter block (the two callbacks, the target or the AI's own one at +0x14718, an optional third
 // callback). Returns whether the move was handed over (UnkTU811.h declares it void).
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "base/math/CVector.h"
 #include "game/UnkAIComponent.h"
 #include "game_s2/UnkParams.h"
 #include "types.h"
@@ -41,7 +42,8 @@ struct UnkEmmyAIComponent_l556c00 {
 // The kind-7 parameter block (game_s2/UnkParams7.h) as this function fills it.
 struct UnkMoveParams_l556c00 {
     void** vtable;
-    u8 field_0x8[13];
+    base::math::CVector3D field_0x8;
+    bool field_0x14;
     u8 pad_0x15[3];
     f32 speed;
     bool field_0x1c;
@@ -86,7 +88,8 @@ bool fn_7100556c00(UnkEmmyAI_b0068* ai, bool pending, const UnkEmmySearchCallbac
         return false;
 
     UnkMoveParams_l556c00 params;
-    __builtin_memset(params.field_0x8, 0, sizeof(params.field_0x8));
+    params.field_0x8 = {};
+    params.field_0x14 = false;
     params.vtable = &g_unk_7101a265a8[2];
     params.onExtra.value = UnkEmmySearchCallback_b0068();
     params.kind = 7;

@@ -122,7 +122,9 @@ void fn_7100003344(UnkBlendOwner_ovb0003* self) {
         UnkBlendNode_ovb0003* node = self->nodes.data[i];
         if (node->entry >= self->entries.data && node->entry < self->entries.data + self->entries.count) {
             ClearPointer(&node->entry);
-            __builtin_memset(&self->nodes.data[i]->field_0x4e, 0, 2);
+            UnkBlendNode_ovb0003* cleared = self->nodes.data[i];
+            cleared->field_0x4e = 0;
+            cleared->field_0x4f = 0;
         }
     }
     self->entries.Clear();

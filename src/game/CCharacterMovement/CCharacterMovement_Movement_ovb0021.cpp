@@ -47,9 +47,8 @@ struct UnkTimedRef_ovb0021 {
     WeakHandle* handle;
     f32 time;
 
-    // The handle is cleared through memset: the original reloads the list's array after it.
     UnkTimedRef_ovb0021() {
-        __builtin_memset(&handle, 0, sizeof(handle));
+        handle = nullptr;
         time = -1.0f;
     }
     UnkTimedRef_ovb0021(const UnkTimedRef_ovb0021& other) : handle(nullptr) {
@@ -765,21 +764,14 @@ static_assert(__builtin_offsetof(UnkCharacterMovementXform_ovb0021, previous) ==
 
 void CMovementComponent_SetPositionAndAngleFromXform(UnkCharacterMovementXform_ovb0021* self, Transform* xform, const u32* changed);
 
-// Read untyped: the original reloads the mask after the translation is stored.
-static inline u32 Changed(const u32* changed) {
-    u32 value;
-    __builtin_memcpy(&value, changed, sizeof(value));
-    return value;
-}
-
 // Takes the translation (bit 0 of `changed`) and the angles (bit 1) of `xform` into both poses.
 void fn_7100979854(UnkCharacterMovementXform_ovb0021* self, Transform* xform, const u32* changed) {
     CMovementComponent_SetPositionAndAngleFromXform(self, xform, changed);
-    if (Changed(changed) & 1) {
+    if (*changed & 1) {
         self->current.SetTranslation(xform->GetTranslation());
         self->previous.SetTranslation(xform->GetTranslation());
     }
-    if (Changed(changed) & 2) {
+    if (*changed & 2) {
         self->current.SetAngle(xform->GetAngle());
         self->previous.SetAngle(xform->GetAngle());
     }

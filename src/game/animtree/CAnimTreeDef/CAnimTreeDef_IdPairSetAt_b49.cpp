@@ -81,7 +81,8 @@ static inline void Grow_b49a1(UnkAnimTreeIdPairs_b49a1* self, u32 index) {
     fn_71002da674(self, n);
     for (u32 i = self->count; i < n; ++i) {
         UnkAnimTreeIdPair_b49a1_b49* p = &self->data[i];
-        __builtin_memset(p, 0, sizeof(*p));
+        p->first.data = nullptr;
+        p->second.data = nullptr;
         fn_71002dacc0(reinterpret_cast<UnkIdPair_2dacc0*>(p));
     }
     self->count = n;

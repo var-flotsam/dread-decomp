@@ -10,48 +10,33 @@ using base::global::CFilePathStrId;
 using base::global::CStrId;
 
 struct UnkCameraEvent_b0141 {
-    u8 pad_0x0[8];
+    virtual ~UnkCameraEvent_b0141();
+    UnkCameraEvent_b0141& operator=(const UnkCameraEvent_b0141& other)
+        asm("_Z13fn_7100bdb724P20UnkCameraEvent_b0141PKS_");
     u32 field_0x8;
     CFilePathStrId path;  // 0x10
-    u64 field_0x18;
-    u32 field_0x20;
-    u8 unk_0x24[4];
+    bool bRawChange;  // 0x18
+    f32 fInitInterpTime;
+    f32 fExitInterpTime;
     CStrId id_0x28;
-    u8 field_0x30;
-    u8 unk_0x31[7];
+    bool bExitInterpStoringValues;  // 0x30
     CStrId id_0x38;
     CStrId id_0x40;
-    u8 data_0x48[0x15];
-    u8 unk_0x5d[3];
+    bool bHideGUI;  // 0x48
+    bool bInitialInterp;
+    bool bInvertSide;
+    bool bInvertAng;
+    s32 iIniFrame;
+    f32 fInitInterpFactor;
+    bool bExitWantsToForceEntitiesInFOV;
+    bool bResetInterpOnPossess;
+    f32 fDuration;
+    bool bReplaceCurrentCameraAnimation;
     CStrId id_0x60;
-    u32 field_0x68;
+    bool bUpdateGoalParamsOnExitInterpolation;  // 0x68
+    bool bLoopAnim;
+    bool bUseRelativeAnimTime;
+    bool bUseBoundaries;
 };
 
-UnkCameraEvent_b0141* fn_7100bdb724(UnkCameraEvent_b0141* self, const UnkCameraEvent_b0141* other_) {
-    const UnkCameraEvent_b0141& other = *other_;
-    self->field_0x8 = other.field_0x8;
-    if (self->path.data != other.path.data) {
-        base::global::StringPoolEntry* d = other.path.data;
-        base::global::StringPool* pool = g_file_path_pool;
-        if (d != &pool->empty)
-            ++d->ref_count;
-        if (self->path.data != &pool->empty) {
-            --self->path.data->ref_count;
-            if (self->path.data->ref_count == 0)
-                StringPool_Release(pool, self->path.data);
-        }
-        self->path.data = d;
-    }
-    u64 v18 = other.field_0x18;
-    u32 v20 = other.field_0x20;
-    self->field_0x20 = v20;
-    self->field_0x18 = v18;
-    self->id_0x28 = other.id_0x28;
-    self->field_0x30 = other.field_0x30;
-    self->id_0x38 = other.id_0x38;
-    self->id_0x40 = other.id_0x40;
-    __builtin_memcpy(self->data_0x48, other.data_0x48, sizeof(self->data_0x48));
-    self->id_0x60 = other.id_0x60;
-    self->field_0x68 = other.field_0x68;
-    return self;
-}
+UnkCameraEvent_b0141& UnkCameraEvent_b0141::operator=(const UnkCameraEvent_b0141& other) = default;

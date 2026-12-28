@@ -174,12 +174,9 @@ struct UnkPopUpEntry_ovb0017 {
     UnkPopUpComposition_ovb0017* composition;
 };
 
-// The game manager's pop-up entry (+0x2258), read untyped: the original reloads it after the flag
-// store.
+// The game manager's pop-up entry (+0x2258).
 static inline UnkPopUpEntry_ovb0017* PopUpEntry(UnkGameManager* manager) {
-    UnkPopUpEntry_ovb0017* entry;
-    __builtin_memcpy(&entry, &manager->field_0x2258, sizeof(entry));
-    return entry;
+    return static_cast<UnkPopUpEntry_ovb0017*>(manager->field_0x2258);
 }
 
 // Aeion acquired: the pop-up, an empty gauge whose recovery is turned on at the default speeds and the

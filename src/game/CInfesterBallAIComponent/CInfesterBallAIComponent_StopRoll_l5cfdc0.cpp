@@ -1,6 +1,7 @@
 // CInfesterBallAIComponent's unit: stops the roll, optionally turning round, then hands the mover and the
 // owner's animation the new facing.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "base/math/CVector.h"
 #include "base/math/IsNear.h"
 #include "base/math/Vector3.h"
 #include "game/CEnemyMovement.h"
@@ -16,7 +17,7 @@ struct UnkOptVector_l5cfdc0 {
     Vector3 value;
     bool set;
 
-    UnkOptVector_l5cfdc0() { __builtin_memset(this, 0, 13); }
+    UnkOptVector_l5cfdc0() : value(0.0f, 0.0f, 0.0f), set(false) {}
     void Set(const Vector3& v) {
         value = v;
         set = true;
@@ -71,9 +72,11 @@ struct UnkMoverParams_l5cfdc0 {
     u8 pad_0xd[7];
     u8 field_0x14;
     u8 pad_0x15[3];
-    u8 field_0x18[13];
+    base::math::CVector3D field_0x18;
+    bool field_0x24;
     u8 pad_0x25[3];
-    u8 field_0x28[13];
+    base::math::CVector3D field_0x28;
+    bool field_0x34;
     u8 pad_0x35[3];
     u32 field_0x38;
     u8 pad_0x3c;
@@ -83,7 +86,8 @@ struct UnkMoverParams_l5cfdc0 {
     u8 pad_0x40;
     u8 field_0x41;
     u8 pad_0x42[2];
-    u8 field_0x44[13];
+    base::math::CVector3D field_0x44;
+    bool field_0x50;
     u8 pad_0x51;
     u8 field_0x52;
 };
@@ -140,7 +144,6 @@ struct UnkInfesterBallAI_l5cfdc0 {
 static_assert(__builtin_offsetof(UnkInfesterBallAI_l5cfdc0, field_0x146d8) == 0x146d8, "layout");
 static_assert(__builtin_offsetof(UnkInfesterBallAI_l5cfdc0, direction) == 0x14778, "layout");
 
-// CLEANUP(steering): fixed-store: the 13-byte clear of each unset vector (three floats and the flag), as one store group
 void fn_71005cfdc0(UnkInfesterBallAI_l5cfdc0* self, bool turn) {
     if (self->state != 1)
         self->state = 1;
@@ -153,13 +156,16 @@ void fn_71005cfdc0(UnkInfesterBallAI_l5cfdc0* self, bool turn) {
 
     UnkMoverParams_l5cfdc0 params;
     params.field_0x14 = 0;
-    __builtin_memset(params.field_0x18, 0, 13);
-    __builtin_memset(params.field_0x28, 0, 13);
+    params.field_0x18 = {};
+    params.field_0x24 = false;
+    params.field_0x28 = {};
+    params.field_0x34 = false;
     params.vtable = g_unk_7101a24db8 + 2;
     params.field_0x3d = 0;
     params.field_0x41 = 0;
     params.field_0x52 = 0;
-    __builtin_memset(params.field_0x44, 0, 13);
+    params.field_0x44 = {};
+    params.field_0x50 = false;
     params.field_0x38 = 1;
     params.field_0x8 = 1.0f;
     params.field_0xc = 1;

@@ -8,6 +8,7 @@
 // the object's flag at +0xf9 is cleared through its slot 0x260. The state ends at 0x7fffffff.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
+#include "base/math/CVector.h"
 #include "game/CAnimationComponent.h"
 #include "game/CAutsharpAIComponent.h"
 #include "game/CEnemyMovement.h"
@@ -33,9 +34,11 @@ struct UnkPlasmaRayKind3Params_ovb0126 {
     u8 pad_0xd[7];
     u8 field_0x14;
     u8 pad_0x15[3];
-    u8 field_0x18[13];
+    base::math::CVector3D field_0x18;
+    u8 field_0x24;
     u8 pad_0x25[3];
-    u8 field_0x28[13];
+    base::math::CVector3D field_0x28;
+    u8 field_0x34;
     u8 pad_0x35[3];
     u32 field_0x38;
     u8 pad_0x3c;
@@ -128,8 +131,10 @@ void fn_71006b46c8(UnkPlasmaRayStop_ovb0126* self) {
                 UnkPlasmaRayKind3Params_ovb0126 p3;
                 p3.field_0xc = 0;
                 p3.field_0x14 = 0;
-                __builtin_memset(p3.field_0x18, 0, 13);
-                __builtin_memset(p3.field_0x28, 0, 13);
+                p3.field_0x18 = {};
+                p3.field_0x24 = 0;
+                p3.field_0x28 = {};
+                p3.field_0x34 = 0;
                 p3.vtable = g_unk_7101a2e208 + 2;
                 p3.field_0x3d = 0;
                 p3.field_0x38 = 3;

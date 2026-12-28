@@ -17,7 +17,8 @@ struct UnkSaveStationUsable_b49a4 {
     s64 field_0x548;
     bool field_0x550;
     u8 pad_0x551[3];
-    u32 field_0x554[2];
+    f32 field_0x554;
+    f32 field_0x558;
     f32 field_0x55c;
     bool field_0x560;
     u8 pad_0x561[3];
@@ -31,7 +32,8 @@ void fn_7100a8acb8(UnkSaveStationUsable_b49a4* self) {
     self->field_0x540 = nullptr;
     self->field_0x548 = -1;
     self->field_0x550 = false;
-    __builtin_memset(self->field_0x554, 0, sizeof(self->field_0x554));
+    self->field_0x554 = 0.0f;
+    self->field_0x558 = 0.0f;
     self->field_0x55c = 0.5f;
     self->field_0x560 = true;
     self->field_0x564 = 1.0f;

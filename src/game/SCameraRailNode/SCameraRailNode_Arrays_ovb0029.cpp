@@ -376,19 +376,16 @@ UnkRailNodeValue_b29* fn_7100c08480(UnkRailNodeValue_b29* self, UnkRailNodeValue
     return self;
 }
 
-// A pair of words, copied and cleared word by word through untyped copies (the original reloads
+// A pair of words, copied and cleared word by word (the original reloads
 // the array's fields after each store).
 struct UnkWordPair_b29 {
     u32 words[2];
 
     UnkWordPair_b29() {
-        __builtin_memset(&words[0], 0, sizeof(u32));
-        __builtin_memset(&words[1], 0, sizeof(u32));
+        words[0] = 0;
+        words[1] = 0;
     }
-    UnkWordPair_b29(const UnkWordPair_b29& other) {
-        __builtin_memcpy(&words[0], &other.words[0], sizeof(u32));
-        words[1] = other.words[1];
-    }
+    UnkWordPair_b29(const UnkWordPair_b29& other) : words{other.words[0], other.words[1]} {}
 };
 
 // An engine array (base::global::CRntVector's layout) of word pairs.
