@@ -139,7 +139,7 @@ struct UnkSweepProbe_l0cb9c0 {
     base::math::Vector3 field_0x28;
     base::math::Vector3 field_0x34;
     base::math::Vector3 move;      // 0x40
-    base::math::Vector3 move_too;  // 0x4c
+    base::math::Vector3 field_0x4c;
     f32 field_0x58;
     f32 field_0x5c;
 };
@@ -200,12 +200,12 @@ struct UnkSweepPlayer_l0cb9c0 {
 struct UnkEnemyMovement_l0cb9c0;
 struct UnkEnemyMovementVtbl_l0cb9c0 {
     void* slots_0x0[0x1a8 / 8];
-    base::math::Vector3 (*Down)(UnkEnemyMovement_l0cb9c0* self);  // 0x1a8
+    base::math::Vector3 (*vf_0x1a8)(UnkEnemyMovement_l0cb9c0* self);
     void* slots_0x1b0[(0x290 - 0x1b0) / 8];
-    f32 (*SweepMargin)(UnkEnemyMovement_l0cb9c0* self);  // 0x290
+    f32 (*vf_0x290)(UnkEnemyMovement_l0cb9c0* self);
     void* slots_0x298[(0x398 - 0x298) / 8];
-    void (*Step)(UnkEnemyMovement_l0cb9c0* self, UnkSweepTransforms_l0cb9c0* xf, f32 dt,
-                 UnkSweepResult_l0cb9c0* result);  // 0x398
+    void (*vf_0x398)(UnkEnemyMovement_l0cb9c0* self, UnkSweepTransforms_l0cb9c0* xf, f32 dt,
+                 UnkSweepResult_l0cb9c0* result);
 };
 
 struct UnkEnemyMovement_l0cb9c0 {
@@ -260,7 +260,7 @@ static inline void Fill(UnkSweepProbe_l0cb9c0* probe, UnkEnemyMovement_l0cb9c0* 
     probe->field_0x1c = self->field_0x1e4;
     base::math::Vector3 move(result.velocity.x * dt, result.velocity.y * dt, result.velocity.z * dt);
     probe->move = move;
-    probe->move_too = move;
+    probe->field_0x4c = move;
 }
 
 static inline void Apply(UnkEnemyMovement_l0cb9c0* self, UnkSweepTransforms_l0cb9c0* xf, const UnkSweepOut_l0cb9c0& out) {
@@ -272,7 +272,7 @@ static inline void Apply(UnkEnemyMovement_l0cb9c0* self, UnkSweepTransforms_l0cb
 void fn_71010cb9c0(UnkEnemyMovement_l0cb9c0* self, UnkSweepTransforms_l0cb9c0* xf, f32 dt) {
     UnkSweepResult_l0cb9c0 result;
     result.velocity = Scaled(1.0f / dt, xf->velocity);
-    base::math::Vector3 down = self->vtable->Down(self);
+    base::math::Vector3 down = self->vtable->vf_0x1a8(self);
 
     UnkSweepPlayer_l0cb9c0* player = reinterpret_cast<UnkSweepPlayer_l0cb9c0*>(fn_7100dec788(g_unk_7101d47310));
     if (player && player->life && !fn_7101161088(player->life)) {
@@ -304,7 +304,7 @@ void fn_71010cb9c0(UnkEnemyMovement_l0cb9c0* self, UnkSweepTransforms_l0cb9c0* x
         }
     }
 
-    self->vtable->Step(self, xf, dt, &result);
+    self->vtable->vf_0x398(self, xf, dt, &result);
 
     UnkSweepQuery_l0cb9c0 query;
     query.shape = fn_7100976588(reinterpret_cast<UnkFlagged*>(self));
@@ -338,7 +338,7 @@ void fn_71010cb9c0(UnkEnemyMovement_l0cb9c0* self, UnkSweepTransforms_l0cb9c0* x
     probe.field_0x58 = -0.3f;
     probe.field_0x5c = g_unk_710164baa0;
     Fill(&probe, self, xf, result, dt);
-    probe.field_0x58 = self->vtable->SweepMargin(self);
+    probe.field_0x58 = self->vtable->vf_0x290(self);
     UnkSweepOut_l0cb9c0 out;
     fn_7100d4c198(self->collider, reinterpret_cast<UnkGrabQuery_l13cf3c*>(&query),
                   reinterpret_cast<const UnkGrabProbe_l13cf3c*>(&probe),

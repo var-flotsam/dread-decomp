@@ -40,12 +40,12 @@ struct UnkUnit36TagTable {
 
 // The words of the request block g_unk_7101d4f508 this handler uses.
 struct UnkUnit36ScanRequest {
-    u8 answer[0x28];  // nn::os::EventType
+    u8 field_0x0[0x28];  // nn::os::EventType
     u8 unk_0x28[0x18];
-    bool cancelled;  // 0x40
+    bool field_0x40;
     u8 unk_0x41[3];
     UnkUnit36TagTable tags;  // 0x44
-    s32 slot;  // 0xb4
+    s32 field_0xb4;
     UnkUnit36SystemEvent* activate;  // 0xb8
     UnkUnit36SystemEvent* deactivate;  // 0xc0
 };
@@ -82,7 +82,7 @@ static inline void DestroyEvents(UnkUnit36SystemEvent*& events, const s32& count
 static inline void ReleaseTags(UnkUnit36ScanRequest& request) {
     DestroyEvents(request.activate, request.tags.count);
     DestroyEvents(request.deactivate, request.tags.count);
-    request.slot = 0;
+    request.field_0xb4 = 0;
     memset(&request.tags, 0, sizeof(request.tags));
 }
 
@@ -106,7 +106,7 @@ void fn_710002a790() {
     UnkUnit36ScanRequest& request = reinterpret_cast<UnkUnit36ScanRequest&>(g_unk_7101d4f508);
     if (!nn::os::TryWaitEvent(UnkUnit36RequestEvent(g_unk_7101d4f508))) {
         if (machine.field_0x21c == 2)
-            request.cancelled = true;
+            request.field_0x40 = true;
         return;
     }
 
@@ -127,7 +127,7 @@ void fn_710002a790() {
         return;
     }
     s32 next;
-    if (request.cancelled) {
+    if (request.field_0x40) {
         next = 0x16;
     } else if (request.tags.count >= 1) {
         UnkUnit36SystemEvent* activateEvents = BuildEvents(g_unk_7101d4f8d0, request.tags.count);

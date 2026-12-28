@@ -73,7 +73,7 @@ struct UnkRecord118_leae14c {
     CStrId field_0x10;
     CStrId field_0x18;
     u32 field_0x20;
-    UnkPoint_leae14c position;  // 0x24
+    UnkPoint_leae14c field_0x24;
     UnkBounds_leae14c bounds;   // 0x2c
     UnkModifier_leae14c field_0x40;
 };

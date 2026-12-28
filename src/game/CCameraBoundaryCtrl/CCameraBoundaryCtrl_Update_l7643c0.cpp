@@ -84,7 +84,7 @@ struct UnkCtrl_l7643c0 {
     UnkPush_l7643c0 last_push;  // 0x284
     bool field_0x28c;
     bool outside;  // 0x28d
-    bool pending;  // 0x28e
+    bool field_0x28e;
     bool field_0x28f;
     bool field_0x290;
     bool field_0x291;
@@ -106,15 +106,13 @@ struct UnkCtrl_l7643c0 {
     // Whether a point is outside the area, and past which of its four limits.
     bool IsOutside(const Vector3& point, bool* limits) { return Call<bool>(0x1b0, &point, limits); }
 
-    // Whether the placement may stay where it was a while longer: not while a change is due (0x28f asks for one) or
-    // an effect plays.
     bool CanHold() const {
-        return !field_0x28f && !pending && !fn_7101053a98(&g_unk_7101d47310->field_0x1040) &&
+        return !field_0x28f && !field_0x28e && !fn_7101053a98(&g_unk_7101d47310->field_0x1040) &&
                !fn_7101053a7c(&g_unk_7101d47310->field_0x1040);
     }
 
     void Hold() {
-        pending = true;
+        field_0x28e = true;
         current.pos.x = saved.pos.x;
         current.pos.y = saved.pos.y;
     }
@@ -161,7 +159,7 @@ void fn_71007643c0(UnkDropCameraCtrl_ovb0109* ctrl, bool reset) {
         }
         self->field_0x28c = ready;
         if (self->field_0x28f) {
-            self->pending = true;
+            self->field_0x28e = true;
             self->field_0x28f = false;
         }
 
@@ -172,10 +170,10 @@ void fn_71007643c0(UnkDropCameraCtrl_ovb0109* ctrl, bool reset) {
                 return;
             }
         } else {
-            change = self->pending;
+            change = self->field_0x28e;
         }
         if (change) {
-            self->pending = false;
+            self->field_0x28e = false;
             if (self->Call<bool>(0x198)) {
                 fn_71010e6278(self->Object(), target, 10.0f, -1.0f, 0.01f);
             } else {

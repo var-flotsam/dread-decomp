@@ -31,7 +31,7 @@ struct UnkTurnOwner_l0ca5d8 {
     u8 pad_0x228[0x240 - 0x228];
     UnkTurnWorld_l0ca5d8* field_0x240;
     u8 pad_0x248[0x2c8 - 0x248];
-    void* field_0x2c8;  // the frozen component
+    void* field_0x2c8;
 };
 
 struct UnkTurnMode_l0ca5d8 {
