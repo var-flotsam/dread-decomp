@@ -192,6 +192,8 @@ static inline void RequestMode(UnkGameManager* manager, const CRntString& mode) 
     request->field_0x604 = 2;
 }
 
+// CLEANUP(steering): union: the request's entries and the walk's string are built and destroyed outside their members' own
+// constructors and destructors
 s32 fn_7100dff1a8(UnkGameManager* manager, const base::UnkNamedEntry* key, bool a, bool b) {
     EndProfileOperation(manager);
     auto* self = reinterpret_cast<UnkGameManagerSave_ldff1a8*>(manager);
