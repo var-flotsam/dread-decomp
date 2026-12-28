@@ -8,6 +8,7 @@
 #include "base/UnkCloneRecords.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CFilePathStrId.h"
+#include "base/global/CName.h"
 #include "base/global/CStrId.h"
 #include "game/UnkTimelineEventParams_lbc844c.h"
 #include "types.h"
@@ -171,7 +172,7 @@ extern char unk_7101aa1a68[];
 
 struct UnkArrayRecord : UnkEventBase_ba22f0<unk_7101aa1a68> {
     base::global::CRntVector<CEntity*> entities;
-    u64 sEntityName;
+    base::global::CName sEntityName;
     f32 fSpeed;
     bool bState;
     bool bUseTransitionAnims;

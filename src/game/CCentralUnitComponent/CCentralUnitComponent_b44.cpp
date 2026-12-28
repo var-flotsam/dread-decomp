@@ -4,6 +4,7 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
+#include "base/CountedRef.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "game/UnkQuetzoaAI.h"
@@ -11,11 +12,11 @@
 #include "types.h"
 
 struct UnkCentralUnitList_b44a2 : UnkCallbackBase_l649b44 {
-    u64 field_0x38;
+    base::CountedRef field_0x38;
 
     UnkCentralUnitList_b44a2() {
         vtable = g_unk_7101a20950 + 2;
-        field_0x38 = 0;
+        field_0x38.ptr = nullptr;
     }
 };
 
