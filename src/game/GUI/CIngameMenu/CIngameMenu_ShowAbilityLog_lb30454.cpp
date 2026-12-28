@@ -58,7 +58,7 @@ static inline bool NameContains(const CStrId& id, const char* text) {
     return id.data != &g_string_pool->empty && CRntString_Contains(&id.data->string, text);
 }
 
-// CLEANUP(steering): offset-form: the manager's callback set at +0x2128 and the composition's flag at +0x260, passed at their offsets
+// CLEANUP(steering): offset-form: the composition's flag at +0x260, passed at its offset
 void fn_7100b30454(UnkIngameMenu* menu, const UnkStrIdHandle& handle) {
     UnkMenu_lb30454* self = reinterpret_cast<UnkMenu_lb30454*>(menu);
     const CStrId& item = handle.id;
@@ -83,7 +83,7 @@ void fn_7100b30454(UnkIngameMenu* menu, const UnkStrIdHandle& handle) {
     UnkTunableLine text("#MLOG_ABILITY_");
     CRntString_Append(text.Str(), name.Str());
     UnkMlogMessage_b42a1 message(CStrId(text.CStr(), true));
-    fn_7100456b7c(reinterpret_cast<u8*>(g_unk_7101d47310) + 0x2128, &message);
+    fn_7100456b7c(g_unk_7101d47310->field_0x2128, &message);
 
     if (!fn_7100b30928(UnkNoArg(), item))
         return;

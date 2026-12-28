@@ -74,9 +74,8 @@ static inline const u64* PowerBombId() {
     return reinterpret_cast<const u64*>(&GameManagerIdTable().field_0x4c8);
 }
 
-// CLEANUP(steering): offset-form: the game manager's player link at +0x29a0, read at its offset
 static inline bool PowerBombActive() {
-    auto* link = *reinterpret_cast<UnkZeroLaserPlayerLink_l443eac**>(reinterpret_cast<u8*>(g_unk_7101d47310) + 0x29a0);
+    auto* link = reinterpret_cast<UnkZeroLaserPlayerLink_l443eac*>(g_unk_7101d47310->field_0x29a0);
     if (!link || !link->player || !link->player->guns)
         return false;
     auto* gun = reinterpret_cast<UnkZeroLaserGun_l443eac*>(fn_710083e9d4(link->player->guns, PowerBombId(), false));

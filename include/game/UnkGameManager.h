@@ -157,9 +157,11 @@ struct UnkGameManager {
     // A callback set called with a position (fn_710056a010; CBombMovement and CGun call it,
     // CEventScenarioComponent registers with it).
     u8 field_0x20a8[1];
+    u8 pad_0x20a9[0x7f];
     // +0x2128: a callback set CIngameMenu registers with (fn_7100b2f250); tutorials and boss defeats call it
     // with a message (fn_7100456b7c).
-    u8 pad_0x20a9[0xff];
+    u8 field_0x2128[1];
+    u8 pad_0x2129[0x7f];
     // A callback set CPickableItemComponent registers with (fn_71009d0404); fn_7100dfd174 calls it with a
     // bool.
     u8 field_0x21a8[1];
@@ -181,7 +183,9 @@ struct UnkGameManager {
     void* field_0x2270;  // the weak handle of the GUI::CTutorialComposition, set by fn_7100e03120
     u8 pad_0x2278[0xc];
     u32 field_0x2284;  // a stamp that caches compare against to see whether to rebuild (fn_71006f3494)
-    u8 pad_0x2288[0x1bc];
+    u8 pad_0x2288[0x1b9];
+    bool field_0x2441;
+    u8 pad_0x2442[0x2];
     // The game time in seconds: fn_7100decdfc adds the time step to it; fn_7100a5ee80 compares sums of stored
     // times with it; fn_7101105990 copies it.
     f32 field_0x2444;
@@ -197,7 +201,9 @@ struct UnkGameManager {
     UnkGameManagerListNode* field_0x2778;
     u8 pad_0x2780[0xc8];
     u8 field_0x2848[1];  // objects by character class kind, 0x100 bytes each (fn_7100d8ba60, fn_7100d8be38)
-    u8 pad_0x2849[0x177];
+    u8 pad_0x2849[0x157];
+    WeakHandle* field_0x29a0;
+    u8 pad_0x29a8[0x18];
     u8 field_0x29c0;       // a flag that blocks fn_71002fe470
 };
 static_assert(__builtin_offsetof(UnkGameManager, field_0xc0) == 0xc0, "UnkGameManager placeholder layout");
@@ -206,12 +212,15 @@ static_assert(__builtin_offsetof(UnkGameManager, field_0x498) == 0x498, "UnkGame
 static_assert(__builtin_offsetof(UnkGameManager, field_0x1000) == 0x1000, "UnkGameManager placeholder layout");
 static_assert(__builtin_offsetof(UnkGameManager, field_0x1040) == 0x1040, "UnkGameManager placeholder layout");
 static_assert(__builtin_offsetof(UnkGameManager, field_0x1af8) == 0x1af8, "UnkGameManager placeholder layout");
+static_assert(__builtin_offsetof(UnkGameManager, field_0x2128) == 0x2128, "UnkGameManager placeholder layout");
 static_assert(__builtin_offsetof(UnkGameManager, field_0x2238) == 0x2238, "UnkGameManager placeholder layout");
+static_assert(__builtin_offsetof(UnkGameManager, field_0x2441) == 0x2441, "UnkGameManager placeholder layout");
 static_assert(__builtin_offsetof(UnkGameManager, field_0x2450) == 0x2450, "UnkGameManager placeholder layout");
 static_assert(__builtin_offsetof(UnkGameManager, field_0x2608) == 0x2608, "UnkGameManager placeholder layout");
 static_assert(__builtin_offsetof(UnkGameManager, field_0x2650) == 0x2650, "UnkGameManager placeholder layout");
 static_assert(__builtin_offsetof(UnkGameManager, field_0x2698) == 0x2698, "UnkGameManager placeholder layout");
 static_assert(__builtin_offsetof(UnkGameManager, field_0x2778) == 0x2778, "UnkGameManager placeholder layout");
+static_assert(__builtin_offsetof(UnkGameManager, field_0x29a0) == 0x29a0, "UnkGameManager placeholder layout");
 static_assert(__builtin_offsetof(UnkGameManager, field_0x29c0) == 0x29c0, "UnkGameManager placeholder layout");
 
 extern UnkGameManager* g_unk_7101d47310;

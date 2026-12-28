@@ -51,7 +51,7 @@ void fn_71004d3318(UnkCooldownBoss_l4d3318* self);
 
 void fn_71004d2fc4(UnkCooldownXDefeatAI_l4d2fc4* self, void* arg) {
     UnkMlogMessage_l4d2fc4 message(CStrId("#MLOG_DEFEAT_BOSS_COOLDOWN_X", true));
-    fn_7100456b7c(reinterpret_cast<u8*>(g_unk_7101d47310) + 0x2128,
+    fn_7100456b7c(g_unk_7101d47310->field_0x2128,
                   reinterpret_cast<const UnkMlogMessage_b42a1*>(&message));
     fn_71003aea40(reinterpret_cast<UnkBossAIComponent*>(self), arg);
     fn_7100400364(reinterpret_cast<UnkWeaponDamage_ovb0054*>(self->damage),

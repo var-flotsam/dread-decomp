@@ -173,7 +173,7 @@ static inline void* CutsceneMessages() {
 void fn_7100694ea8(UnkScorpiusAI_l694ea8* self, UnkScorpiusDefeat_l694ea8* defeat) {
     fn_7100fdbd84(MusicManager(), 1);
     UnkMlogMessage_b42a1 message = MlogMessage(CStrId("#MLOG_DEFEAT_BOSS_SCORPIUS", true));
-    fn_7100456b7c(reinterpret_cast<u8*>(g_unk_7101d47310) + 0x2128, &message);
+    fn_7100456b7c(g_unk_7101d47310->field_0x2128, &message);
     fn_71003aea40(reinterpret_cast<UnkBossAIComponent*>(self), defeat);
     f32 time = (TargetOf(defeat->field_0x8) || TargetOf(defeat->field_0x10)) ? 0.26f : 0.0f;
 

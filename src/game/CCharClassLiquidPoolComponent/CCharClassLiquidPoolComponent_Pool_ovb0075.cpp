@@ -86,7 +86,7 @@ void fn_7100a46f74(UnkLiquidPoolSelf_ovb0075* self);
 
 void fn_7100900b40(UnkLiquidPoolSelf_ovb0075* self) {
     fn_7100a46f74(self);
-    bool active = reinterpret_cast<char*>(g_unk_7101d47310)[0x2441] ? true : self->field_0xc11;
+    bool active = g_unk_7101d47310->field_0x2441 ? true : self->field_0xc11;
     reinterpret_cast<void (*)(UnkLiquidPoolSelf_ovb0075*, bool)>(self->vtable[0x208 / 8])(self, active);
     base::DeferredSet<void>** slot = &self->field_0xbe8;
     char* manager = reinterpret_cast<char*>(g_unk_7101d47310);

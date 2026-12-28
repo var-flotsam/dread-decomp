@@ -122,7 +122,7 @@ static inline void WatchDeath(UnkKraidAI_l5ffb40* self, UnkWeakTarget* target, f
 
 void fn_71005ffb40(UnkKraidAI_l5ffb40* self, void* arg) {
     UnkMlogMessage_b42a1 message = MlogMessage(CStrId("#MLOG_DEFEAT_BOSS_KRAID", true));
-    fn_7100456b7c(reinterpret_cast<u8*>(g_unk_7101d47310) + 0x2128, &message);
+    fn_7100456b7c(g_unk_7101d47310->field_0x2128, &message);
     fn_71003aea40(reinterpret_cast<UnkBossAIComponent*>(self), arg);
 
     UnkAnimationComponent* animation =

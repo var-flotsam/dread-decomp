@@ -54,7 +54,7 @@ static inline void* MusicManager() {
 
 bool fn_71005bfb88(UnkHydrogigaAI_l5bfb88* self) {
     UnkMlogMessage_b42a1 message = MlogMessage(CStrId("#MLOG_DEFEAT_BOSS_HYDROGIGA", true));
-    fn_7100456b7c(reinterpret_cast<u8*>(g_unk_7101d47310) + 0x2128, &message);
+    fn_7100456b7c(g_unk_7101d47310->field_0x2128, &message);
 
     if (UnkCollisionContainer* collision = self->owner->field_0x2a0)
         fn_7100861148(reinterpret_cast<UnkStruct_7100861148*>(collision));

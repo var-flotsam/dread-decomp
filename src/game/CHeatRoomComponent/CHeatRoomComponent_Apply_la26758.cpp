@@ -43,7 +43,7 @@ static_assert(__builtin_offsetof(UnkHeatRoom_la26758, normal_was_set) == 0xc80, 
 
 void CHeatRoomComponent_ApplyConfigAndPassEnterZoneSound(UnkHeatRoom_la26758* self) {
     fn_7100a45cac(reinterpret_cast<UnkLiquidPool_b44a2*>(self));
-    u32 useAlt = reinterpret_cast<u8*>(g_unk_7101d47310)[0x2441];
+    u32 useAlt = g_unk_7101d47310->field_0x2441;
     self->use_alt = useAlt;
     if (useAlt)
         ApplyHeat_la26758(self->current, self->alt, self->alt_was_set);

@@ -37,7 +37,7 @@ void fn_7100541fd4(UnkEmmyAI_b60* self) {
             fn_7100a2cb7c(timeline, reinterpret_cast<const u64*>(&g_unk_7101649de0), &mask.id, false, -1.0f);
         }
     }
-    auto* link = *reinterpret_cast<UnkEmmyLink_b60**>(reinterpret_cast<char*>(g_unk_7101d47310) + 0x29a0);
+    auto* link = reinterpret_cast<UnkEmmyLink_b60*>(g_unk_7101d47310->field_0x29a0);
     if (link && link->actor) {
         if (auto* timeline = static_cast<UnkTimelineComponent*>(link->actor->field_0x2e8)) {
             mask2.id = base::global::timeline::AllLayers().bits;

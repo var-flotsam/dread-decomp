@@ -42,6 +42,6 @@ void fn_7100dada0c(char* self) {
             best = fn_710054ac7c((*it)->Get());
     }
     fn_7100dae6dc(self, best, fn_7100defcd4(g_unk_7101d47310));
-    char* handle = *reinterpret_cast<char**>(reinterpret_cast<char*>(g_unk_7101d47310) + 0x29a0);
+    char* handle = reinterpret_cast<char*>(g_unk_7101d47310->field_0x29a0);
     fn_7100dae6dc(self, best, handle ? *reinterpret_cast<void**>(handle + 0x10) : nullptr);
 }

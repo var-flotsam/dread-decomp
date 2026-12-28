@@ -354,7 +354,7 @@ s32 SetCooldownFlag(lua_State* L) {
         fn_7100e00cc0(g_unk_7101d47310, flag);
         if (!flag) {
             UnkMlogMessage_b0164 message(CStrId("#MLOG_COOLDOWN_EVENT", true));
-            fn_7100456b7c(reinterpret_cast<u8*>(g_unk_7101d47310) + 0x2128,
+            fn_7100456b7c(g_unk_7101d47310->field_0x2128,
                           reinterpret_cast<const UnkMlogMessage_b42a1*>(&message));
         }
     }

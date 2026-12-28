@@ -21,7 +21,7 @@ static inline void Apply_ovb0071(UnkActorTarget* target, bool flag) {
 void fn_7100f0be58(UnkPlayerInfo_ovb0071* self, bool flag) {
     if (char* player = reinterpret_cast<char*>(fn_7100defcd4(g_unk_7101d47310)))
         Apply_ovb0071(*reinterpret_cast<UnkActorTarget**>(player + 0x220), flag);
-    char* entry = *reinterpret_cast<char**>(reinterpret_cast<char*>(g_unk_7101d47310) + 0x29a0);
+    char* entry = reinterpret_cast<char*>(g_unk_7101d47310->field_0x29a0);
     if (entry) {
         if (char* owner = *reinterpret_cast<char**>(entry + 0x10))
             Apply_ovb0071(*reinterpret_cast<UnkActorTarget**>(owner + 0x220), flag);
