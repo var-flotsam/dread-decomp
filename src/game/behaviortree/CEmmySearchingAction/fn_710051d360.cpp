@@ -8,15 +8,18 @@
 #include "game/navmesh/SNavMeshPath.h"
 #include "types.h"
 
+struct UnkEmmySearchingAction_b0068;
+struct WeakHandle;
+
 struct UnkComponent_710051d360 {
     void** vtable;
     u8 pad_0x8[0x28];
     u64 field_0x30;
     u64 field_0x38;
     void** field_0x40;
-    u64 field_0x48;
-    u64 field_0x50;
-    void* field_0x58;
+    void* field_0x48;
+    void (*field_0x50)();
+    WeakHandle* field_0x58;
     u32 field_0x60;
     bool field_0x64;
     u8 pad_0x65[3];
@@ -37,8 +40,8 @@ struct UnkComponent_710051d360 {
     bool field_0x12b35;
     bool field_0x12b36;
     u64 field_0x12b38;
-    u64 field_0x12b40;
-    u64 field_0x12b48;
+    UnkEmmySearchingAction_b0068* field_0x12b40;
+    void (*field_0x12b48)(UnkEmmySearchingAction_b0068*, s32, s32);
 };
 static_assert(__builtin_offsetof(UnkComponent_710051d360, field_0x12b48) == 0x12b48, "layout");
 
@@ -50,8 +53,8 @@ void fn_710051d360(UnkComponent_710051d360* self) {
     self->field_0x30 = ~0ull;
     self->field_0x38 = ~0ull;
     self->field_0x40 = g_unk_7101a22d48 + 2;
-    self->field_0x48 = 0;
-    self->field_0x50 = 0;
+    self->field_0x48 = nullptr;
+    self->field_0x50 = nullptr;
     self->field_0x58 = nullptr;
     self->field_0x60 = 0;
     self->field_0x64 = false;
@@ -72,7 +75,7 @@ void fn_710051d360(UnkComponent_710051d360* self) {
     self->field_0x12b30 = 0;
     self->field_0x12b36 = false;
     self->field_0x12b38 = ~0ull;
-    self->field_0x12b40 = 0;
-    self->field_0x12b48 = 0;
+    self->field_0x12b40 = nullptr;
+    self->field_0x12b48 = nullptr;
     reinterpret_cast<void (*)(UnkComponent_710051d360*)>(self->vtable[3])(self);
 }

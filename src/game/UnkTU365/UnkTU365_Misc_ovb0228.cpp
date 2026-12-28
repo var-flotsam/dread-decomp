@@ -487,11 +487,15 @@ struct UnkSubObject_b0228 {
     }
 };
 
+struct UnkNavLoadItem;
+
 struct UnkRecord_b0228 {
     u16 id;                  // 0x0
     UnkU16Array_b0228 list;  // 0x8
     UnkSubObject_b0228 sub;  // 0x30
-    u64 words[3];            // 0x58
+    u64 field_0x58;
+    u64 field_0x60;
+    UnkNavLoadItem* field_0x68;
 
     UnkRecord_b0228(const UnkRecord_b0228& o) = default;
 };
