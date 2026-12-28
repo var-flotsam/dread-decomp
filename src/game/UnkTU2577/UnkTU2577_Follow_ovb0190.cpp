@@ -69,9 +69,9 @@ void fn_7100ee5bc4(UnkSubAreaMgr_b190_ee5bc4* self) {
                         a_u32 cx = *(a_u32*)&actor->pos_x;
                         a_u32 cy = *(a_u32*)&actor->pos_y;
                         a_u32 cz = *(a_u32*)&actor->pos_z;
-                        ((a_u32*)&self->field_0x134)[0] = cx;
-                        ((a_u32*)&self->field_0x134)[1] = cy;
-                        ((a_u32*)&self->field_0x134)[2] = cz;
+                        *(a_u32*)&self->field_0x134.x = cx;
+                        *(a_u32*)&self->field_0x134.y = cy;
+                        *(a_u32*)&self->field_0x134.z = cz;
                     }
                 } else {
                     go_far = sqrtf(dist_sq) > 200.0f;
@@ -79,9 +79,9 @@ void fn_7100ee5bc4(UnkSubAreaMgr_b190_ee5bc4* self) {
                 if (go_far) {
                     if (character && fn_710117b348(character, fn_7100d24338())) {
                         base::math::Vector3 v;
-                        a_u32 vx = ((a_u32*)&self->field_0x134)[0];
+                        a_u32 vx = *(a_u32*)&self->field_0x134.x;
                         a_u32 vy = *(a_u32*)&actor->pos_y;
-                        a_u32 vz = ((a_u32*)&self->field_0x134)[2];
+                        a_u32 vz = *(a_u32*)&self->field_0x134.z;
                         ((a_u32*)&v)[0] = vx;
                         ((a_u32*)&v)[1] = vy;
                         ((a_u32*)&v)[2] = vz;

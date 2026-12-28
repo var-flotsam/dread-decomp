@@ -222,7 +222,8 @@ void fn_7100dcb178(UnkRush_b0195* rush, u32 level, bool flag) {
         self->lives[index].damage = damage;
 
     UnkGameManager* manager = g_unk_7101d47310;
-    if (!manager->field_0x498 || StringBuffer_Differs(static_cast<char*>(manager->field_0x498) + 8, "INGAME"))
+    auto* mode = static_cast<UnkNamedMode*>(manager->field_0x498);
+    if (!mode || StringBuffer_Differs(reinterpret_cast<char*>(&mode->name), "INGAME"))
         fn_7100deac9c(g_unk_7101d47310, CRntString("INGAME"));
     if (flag)
         reinterpret_cast<UnkManagerLoad_ldcb178*>(g_unk_7101d47310)->field_0x578 = true;

@@ -180,8 +180,8 @@ static inline void Request(UnkLoadRequest_ldff1a8* request, u32 kind, const CRnt
 }
 
 static inline bool IsMode(UnkGameManager* manager, const char* name) {
-    char* mode = static_cast<char*>(manager->field_0x498);
-    return mode && !StringBuffer_Differs(mode + 8, name);
+    auto* mode = static_cast<UnkNamedMode*>(manager->field_0x498);
+    return mode && !StringBuffer_Differs(reinterpret_cast<char*>(&mode->name), name);
 }
 
 static inline void RequestMode(UnkGameManager* manager, const CRntString& mode) {

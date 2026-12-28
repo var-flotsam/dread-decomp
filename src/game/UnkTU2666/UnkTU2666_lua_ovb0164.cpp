@@ -30,6 +30,7 @@
 #include "game/UnkTU341.h"
 #include "game/UnkTU604.h"
 #include "game/nn/time.h"
+#include "reflected/CActorComponentDef.h"
 #include "types.h"
 #include "base/UnkVtableList.h"
 #include "reflected/CCameraComponent.h"
@@ -179,7 +180,7 @@ s32 fn_710107d680(lua_State* L) {
                     continue;
                 if (!fn_710009d50c(object->refl_GetDynamicClass(), fn_71002525c0()))
                     continue;
-                CStrId* key = reinterpret_cast<CStrId*>(reinterpret_cast<u8*>(object) + 8);
+                CStrId* key = &reinterpret_cast<CActorComponentDef*>(object)->name;
                 bool flag = fn_710024fbc8(entry);
                 fn_710050f4ac(&bag, *key, flag);
             }

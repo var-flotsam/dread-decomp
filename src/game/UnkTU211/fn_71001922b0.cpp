@@ -6,6 +6,7 @@
 
 #include "base/global/CRntVector.h"
 #include "game/UnkKeyRequest_b0197.h"
+#include "game/UnkParticleEmitter.h"
 #include "game/UnkTU208.h"
 #include "game/UnkTU211.h"
 #include "types.h"
@@ -41,7 +42,7 @@ struct UnkEntry_l1922b0 {
 
 struct UnkTrack_l1922b0 {
     void* vtable;
-    void* scene;  // 0x8
+    UnkParticleEmitter* scene;  // 0x8
     u8 pad_0x10[0x10];
     UnkEntry_l1922b0* entries;  // 0x20
 };
@@ -274,30 +275,30 @@ u64 fn_71001922b0(UnkKeyPlayer_b0197* self, const UnkKeyRequest_b0197* request, 
     case 10: {
         const UnkDescSlot_l1922b0* desc = reinterpret_cast<const UnkDescSlot_l1922b0*>(request);
         UnkEmitter_ovb0167* node = static_cast<UnkEmitter_ovb0167*>(AllocateObject(0x18, 0x1a));
-        char* slot = nullptr;
+        void* slot = nullptr;
         {
-            char* scene = static_cast<char*>(track->scene);
+            UnkParticleEmitter* scene = track->scene;
             switch (desc->slot) {
             case 1:
-                slot = scene + 0x68;
+                slot = &scene->position;
                 break;
             case 2:
-                slot = scene + 0x90;
+                slot = &scene->rotation;
                 break;
             case 3:
-                slot = scene + 0xb8;
+                slot = &scene->sizeA;
                 break;
             case 4:
-                slot = scene + 0xe0;
+                slot = &scene->sizeB;
                 break;
             case 5:
-                slot = scene + 0x108;
+                slot = reinterpret_cast<char*>(scene) + 0x108;
                 break;
             case 6:
-                slot = scene + 0x130;
+                slot = &scene->color;
                 break;
             case 11:
-                slot = scene + 0x1d8;
+                slot = reinterpret_cast<char*>(scene) + 0x1d8;
                 break;
             }
         }

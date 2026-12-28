@@ -35,7 +35,14 @@ struct UnkLoadEntry_b0246 {
     CRntString s3;        // 0xc0
     UnkRequestList_b0246 blackboards;  // 0xf0
     CRntString c;         // 0x120
-    u8 unk_0x150[0x88];
+    bool field_0x150;
+    u8 pad_0x151[7];
+    u8 field_0x158;
+    u8 pad_0x159[0x2b];
+    u32 field_0x184;
+    u8 pad_0x188[0x1f];
+    u8 field_0x1a7;
+    u8 pad_0x1a8[0x30];
     CRntString field_0x1d8;
 
     inline ~UnkLoadEntry_b0246() {}
@@ -92,13 +99,13 @@ static inline void InitEntry_b0246(UnkLoadEntry_b0246* e) {
     e->blackboards.flags = 3;
     new (&e->c) CRntString(g_empty_text);
     u8* raw = reinterpret_cast<u8*>(e);
-    raw[0x150] = 1;
-    raw[0x158] = 0;
-    *reinterpret_cast<u32*>(raw + 0x184) = 0;
+    e->field_0x150 = true;
+    e->field_0x158 = 0;
+    e->field_0x184 = 0;
     __builtin_memset(raw + 0x15c, 0, 0x25);
     *reinterpret_cast<u32*>(raw + 0x1a0) = 0;
     __builtin_memset(raw + 0x1a3, 0, 4);
-    raw[0x1a7] = 1;
+    e->field_0x1a7 = 1;
     *reinterpret_cast<u64*>(raw + 0x1b8) = 0;
     *reinterpret_cast<u16*>(raw + 0x1c0) = 0;
     __builtin_memset(raw + 0x1a8, 0, 16);

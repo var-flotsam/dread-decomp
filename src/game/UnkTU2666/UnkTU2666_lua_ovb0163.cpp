@@ -764,7 +764,7 @@ s32 FormatSavedGames(lua_State*) {
         reinterpret_cast<UnkRegistryNotify_b0163*>(Registry_b0163())->Notify(node, true);
     fn_7100df9728(g_unk_7101d47310);
     fn_7100000790("slots.SetAllDirty", g_empty_text);
-    reinterpret_cast<u8*>(g_unk_7101d47310)[0x1aa8] = 1;
+    g_unk_7101d47310->field_0x1aa8 = true;
     fn_7100133020();
     return 0;
 }

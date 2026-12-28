@@ -22,7 +22,12 @@ extern char g_unk_7101a1d9c8[];
 extern char g_unk_7101a1d998[];
 
 struct UnkScene_ovb0167 {
-    u8 pad_0x0[0x38c];
+    u8 pad_0x0[0x8];
+    u8 field_0x8[0x60];
+    u8 field_0x68[0x28];
+    u8 field_0x90[0x78];
+    u8 field_0x108[0xd0];
+    u8 field_0x1d8[0x38c - 0x1d8];
     u32 count;  // 0x38c
 };
 
@@ -65,9 +70,9 @@ void fn_710016bdec(UnkEmitter_ovb0167* self, UnkOwner_ovb0167* owner) {
     self->vtable = g_unk_7101a1db18 + 0x10;
     EnsureEntries(owner);
     self->vtable = g_unk_7101a1d968 + 0x10;
-    u8* scene = reinterpret_cast<u8*>(self->owner->scene);
-    self->field_0x10 = scene + 0x108;
-    self->field_0x18 = scene + 0x1d8;
+    UnkScene_ovb0167* scene = self->owner->scene;
+    self->field_0x10 = scene->field_0x108;
+    self->field_0x18 = scene->field_0x1d8;
 }
 
 void fn_710016c9a8(UnkEmitter_ovb0167* self, UnkOwner_ovb0167* owner, void* arg) {
@@ -94,11 +99,9 @@ void fn_710016c038(UnkEmitter2_ovb0167* self, UnkOwner_ovb0167* owner, void* arg
     self->field_0x20 = nullptr;
     self->field_0x18 = nullptr;
     self->field_0x10 = arg;
-    u8* scene = reinterpret_cast<u8*>(self->owner->scene);
-    self->field_0x18 = reinterpret_cast<UnkOwner_ovb0167*>(scene + 0x90);
+    self->field_0x18 = reinterpret_cast<UnkOwner_ovb0167*>(self->owner->scene->field_0x90);
     EnsureEntries(self->field_0x18);
-    u8* scene2 = reinterpret_cast<u8*>(self->owner->scene);
-    self->field_0x20 = reinterpret_cast<UnkOwner_ovb0167*>(scene2 + 0x108);
+    self->field_0x20 = reinterpret_cast<UnkOwner_ovb0167*>(self->owner->scene->field_0x108);
     EnsureEntries(self->field_0x20);
 }
 
@@ -118,9 +121,9 @@ void fn_710016c3e8(UnkEmitter3_ovb0167* self, UnkOwner_ovb0167* owner, bool flag
     self->vtable = g_unk_7101a1d9c8 + 0x10;
     self->field_0x20 = value;
     self->field_0x24 = flag;
-    u8* scene = reinterpret_cast<u8*>(self->owner->scene);
-    self->field_0x10 = scene + 0x68;
-    self->field_0x18 = scene + 8;
+    UnkScene_ovb0167* scene = self->owner->scene;
+    self->field_0x10 = scene->field_0x68;
+    self->field_0x18 = scene->field_0x8;
 }
 
 extern char g_unk_7101a1da58[];

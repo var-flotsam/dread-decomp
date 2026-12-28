@@ -1,6 +1,6 @@
 // Minimap manager unit (translation unit 2566 of data/tu_map.csv; reflected as CMinimapManager::
 // CTunableMinimapManager, the same unit as src/game/CMinimapManager.cpp). The functions here work on
-// the minimap owner (the object behind the game manager world pointer) at raw offsets: the hidden
+// the minimap owner (the object behind the game manager world pointer): the hidden
 // icon kinds (+0xd642c8) that callbacks show again, the kind ids (+0xd642f0), the keyed table
 // (+0xd643f0), the camera follow (fn_7100e910fc) and the blackboard properties it publishes
 // (fn_7100ea585c, fn_7100e9b6ac). Names and layouts are placeholders; the owner is declared by
@@ -24,6 +24,7 @@
 #include "game/CBlackboard.h"
 #include "game/UnkGameBlackboard.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkMinimapManagerView.h"
 #include "game/UnkMinimapRecord.h"
 #include "game/UnkMinimapRect.h"
 #include "game/UnkMmOwner_b0199.h"
@@ -285,14 +286,14 @@ void fn_7100e9b6ac(void* world, void* item) {
 // Moves the map to a position: the camera offset from the view centre, then the new view rectangle.
 
 void fn_7100e910fc(UnkMmOwner_b0199* self, const f32* pos) {
-    u8* base = (u8*)self + 0xd63d30;
-    UnkXformNode* camera = *(UnkXformNode**)(base + 0x218);
+    UnkMinimapManager_e9336c* manager = (UnkMinimapManager_e9336c*)self;
+    UnkSceneObject* camera = manager->camera;
     base::math::CVector2D v;
     {
-        base::math::Vector3 eye = fn_7100206154((UnkXformNode*)((u8*)camera + 0x20));
+        base::math::Vector3 eye = fn_7100206154((UnkXformNode*)&camera->field_0x20);
         fn_710007b430(&v, (const base::math::CVector3D*)&eye);
     }
-    const f32* off = (const f32*)(base + 0x20);
+    const f32* off = self->offset;
     f32 dx = v.x - off[0];
     f32 dy = v.y - off[1];
     {
@@ -301,7 +302,7 @@ void fn_7100e910fc(UnkMmOwner_b0199* self, const f32* pos) {
         fn_7100e9405c((UnkMinimapOwner_le9405c*)self,&out);
     }
     fn_7100e90e6c((UnkMinimapOwner*)self);
-    UnkMinimapRect rect = fn_7100e948b4((UnkMinimapOwner*)self, fn_710002fb70((u8*)self + 0xd63e40));
+    UnkMinimapRect rect = fn_7100e948b4((UnkMinimapOwner*)self, fn_710002fb70(manager->timer));
     self->view = rect;
 }
 
@@ -333,7 +334,7 @@ void fn_7100e9867c(void* world, const CStrId& area) {
     const CStrId* current = fn_7100de9bf8(g_unk_7101d47310);
     if (area.data != current->data && !(g_unk_710164b8b4 > 3))
         fn_7100e98768((UnkMinimapOwner*)self);
-    UnkTimedCurve* curve = (UnkTimedCurve*)((u8*)self + 0xd64620);
+    UnkTimedCurve* curve = &((UnkMinimapManager_e9336c*)self)->fade_curve;
     const f32* v = g_unk_71727cc010;
     f32 x = v[0], y = v[1], z = v[2];
     UnkMmName_b0199 name;

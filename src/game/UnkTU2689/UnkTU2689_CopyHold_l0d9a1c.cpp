@@ -9,6 +9,7 @@
 #include "game/UnkTimelineComponent.h"
 #include "game_s2/UnkChargeComponent.h"
 #include "game/UnkTU2689.h"
+#include "reflected/CPlayerMovement/CTunablePlayerMovement.h"
 #include "types.h"
 
 extern const u64 g_unk_710164ced8 __attribute__((visibility("hidden")));
@@ -92,7 +93,8 @@ void fn_71010d9a1c(UnkSamusMovement_e9390* movement, UnkSamusMovementOwner_e9390
     if (from->held) {
         const f32* charge = g_tunable_emmy_ai_component.field_0xd8;
         fn_71010da220(reinterpret_cast<UnkPlayerMovementD_b0204*>(to), charge[0], charge[1],
-                      *reinterpret_cast<const f32*>(reinterpret_cast<const char*>(&g_tunable_player_movement) + 0x60));
+                      reinterpret_cast<const CPlayerMovement::CTunablePlayerMovement*>(&g_tunable_player_movement)
+                          ->fFrozenDamage);
         to->field_0x18b4 = from->field_0x18b4;
         to->field_0x18b8 = from->field_0x18b8;
     } else {

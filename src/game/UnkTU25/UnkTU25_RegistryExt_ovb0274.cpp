@@ -60,11 +60,10 @@ struct UnkExtPathId_ovb0274 {
 // count is written untyped as the original reads the id again afterwards.
 template <class Id>
 static inline const CRntString* IdText(const Id& id) {
-    u8* data = reinterpret_cast<u8*>(id.data);
     u32 uses;
-    __builtin_memcpy(&uses, data + 0x44, sizeof(uses));
+    __builtin_memcpy(&uses, &id.data->reads, sizeof(uses));
     ++uses;
-    __builtin_memcpy(data + 0x44, &uses, sizeof(uses));
+    __builtin_memcpy(&id.data->reads, &uses, sizeof(uses));
     return &id.data->String();
 }
 
@@ -74,12 +73,12 @@ UnkExtPair_ovb0274 fn_710001a0ac(const UnkExtKey_ovb0274* key) {
     if (!e)
         return UnkExtPair_ovb0274();
     IdText(key->path);
-    u8* stemData = reinterpret_cast<u8*>(key->path.data);
+    const auto* stemData = key->path.data;
     IdText(key->path);
     s32 dot = CRntString_FindChar(&key->path.data->String(), '.', 0);
     if (dot == -1)
-        dot = reinterpret_cast<const CRntString*>(stemData + 0x10)->length;
-    const char* stemChars = reinterpret_cast<const CRntString*>(stemData + 0x10)->data;
+        dot = stemData->string.length;
+    const char* stemChars = stemData->string.data;
     UnkBufferString<0x100, g_inline_string_256_allocator_vtable> text;
     CRntString_AssignPrefix(text.Str(), stemChars, dot);
     CRntString_AppendChar(text.Str(), '.');

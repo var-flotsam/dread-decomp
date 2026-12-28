@@ -40,19 +40,19 @@ struct UnkMinimapIconKind {
 
 struct UnkMinimapIconSelf {
     u8 unk_0x0[0x18];
-    u8* obj;  // 0x18
+    UnkMinimapIconObj* obj;  // 0x18
     u8 unk_0x20[0x468];
     UnkMinimapIconKind* kind;  // 0x488
 };
 
 // NON_MATCHING(minor): the same instructions in another order or with other registers; passes tools/equiv_test.py.
 void fn_7100e3cee0(UnkMinimapIconSelf* self, UnkMinimapIconOut* out) {
-    u32 vb = *(u32*)(self->obj + 0x54);
-    u32 va = *(u32*)(self->obj + 0x44);
-    u32 vc = *(u32*)(self->obj + 0x64);
+    u32 vb = *(u32*)&self->obj->xform.m[7];
+    u32 va = *(u32*)&self->obj->xform.m[3];
+    u32 vc = *(u32*)&self->obj->xform.m[11];
     UnkVec3 v = {va, vb, vc};
     fn_710007b444(out, &v);
-    f32 z = fn_710002614c(reinterpret_cast<const base::math::Matrix44*>(self->obj + 0x38)).m[2];
+    f32 z = fn_710002614c(&self->obj->xform).m[2];
     bool neg = z < 0.0f;
     f32 x = out->x;
     f32 y = out->y;
