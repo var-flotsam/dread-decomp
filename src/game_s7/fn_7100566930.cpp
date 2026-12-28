@@ -9,9 +9,7 @@ struct UnkRefCounted_7100566930 {
     virtual void vf_0x0();
     virtual void vf_0x8();
     virtual void Delete();
-    union {
-        s32 ref_count;
-    };
+    s32 ref_count;
 };
 
 // A handle: assigned out of line (fn_71002a5d1c), copied by assigning to an empty one.
@@ -39,11 +37,9 @@ struct UnkHandleA_7100566930 {
     }
 };
 
-// The same with the pointer as a union member: the copy reloads it after the increment.
+// The same.
 struct UnkHandleB_7100566930 {
-    union {
-        UnkRefCounted_7100566930* ptr;
-    };
+    UnkRefCounted_7100566930* ptr;
 
     UnkHandleB_7100566930(const UnkHandleB_7100566930& o) {
         ptr = nullptr;

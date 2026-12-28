@@ -12,9 +12,7 @@ struct UnkShapedStrData_A2_b68 {
     u8 pad_0x0[0x10];
     const char* text;
     u8 pad_0x18[0x44 - 0x18];
-    union {
-        u32 use_count;
-    };
+    u32 use_count;
 };
 
 struct UnkShapedEvaluator_A2_b68 {
@@ -22,9 +20,7 @@ struct UnkShapedEvaluator_A2_b68 {
     u8 pad_0x8[0x8];
     f32 weight;
     u8 pad_0x14[0x4];
-    union {
-        UnkShapedStrData_A2_b68* modifiers;
-    };
+    UnkShapedStrData_A2_b68* modifiers;
 
     f32 vf_0x20(void* a, void* b) {
         return reinterpret_cast<f32 (*)(UnkShapedEvaluator_A2_b68*, void*, void*)>(vtable[4])(this, a, b);

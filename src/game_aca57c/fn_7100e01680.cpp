@@ -31,26 +31,13 @@ struct UnkObj_7100e01680 {
     UnkGameManagerSub_0x608* field_0x608;  // the start points
 };
 
-// A string id built from a string out of line and released like CStrId.
-struct UnkBuiltId_e01680 {
-    union {
-        CStrId id;
-    };
-
-    explicit UnkBuiltId_e01680(const UnkInlineString_e01680& str) {
-        CStrId_ConstructFromRntString(&id, *reinterpret_cast<const base::global::CRntString*>(&str), true);
-    }
-    ~UnkBuiltId_e01680() { id.~CStrId(); }
-};
-
 struct UnkHashedName {
     u8 unk_0x0[0x30];
     u64 hash;
 };
 
 void* fn_7100e01680(UnkObj_7100e01680* self) {
-    UnkBuiltId_e01680 built(self->field_0x518);
-    CStrId& id = built.id;
+    CStrId id(*reinterpret_cast<const base::global::CRntString*>(&self->field_0x518), true);
     PropertyBag bag;
     if (fn_7100e03d78(&bag, "CurrentScenario.GetStartPointOverride", "")) {
         UnkInlineString_e01680 s;
@@ -65,12 +52,7 @@ void* fn_7100e01680(UnkObj_7100e01680* self) {
             found = fn_7100e03f50(&bag, &key, &s, false);
         }
         if (found && s.str && *s.str) {
-            UnkBuiltId_e01680 built_tmp(s);
-            CStrId& tmp = built_tmp.id;
-            // Move-assign: release the old id, then take over the new one.
-            id.~CStrId();
-            id.data = tmp.data;
-            tmp.data = &g_string_pool->empty;
+            id.ReleaseAndTake(CStrId(*str, true));
         }
         CRntString_Clear(str);
         CRntString_Destroy(str);

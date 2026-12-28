@@ -8,10 +8,7 @@
 
 struct UnkObj_71002c5c00 {
     u8 pad_0x0[0x38];
-    // In a union: the original reloads it after each store of an element.
-    union {
-        f32 field_0x38;
-    };
+    f32 field_0x38;
 };
 
 namespace {

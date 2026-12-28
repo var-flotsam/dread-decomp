@@ -14,7 +14,7 @@ struct UnkIdValueBase_0x18 {
     char* vtable;
     StringPoolEntry* id;  // CStrId; released in two steps (decrement, then test)
 
-    __attribute__((always_inline)) ~UnkIdValueBase_0x18() {
+    ~UnkIdValueBase_0x18() {
         vtable = g_unk_7101cab1f8 + 0x10;
         if (StringPool* pool = g_string_pool) {
             if (id && id != &pool->empty) {

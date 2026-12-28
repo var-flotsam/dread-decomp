@@ -1,7 +1,5 @@
 // libc++ std::sort helpers instantiated for a list of object pointers (through its own iterator
-// class), largest key first: the s32 at +0x140, or the one at +0x13c while that is INT32_MAX. The
-// field at +0x140 is a union member, so the inserted element's key is read again after each store
-// as in the game.
+// class), largest key first: the s32 at +0x140, or the one at +0x13c while that is INT32_MAX.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <algorithm>
 #include "UnkIter.h"
@@ -10,9 +8,7 @@
 struct UnkObj_71011bc0b0 {
     u8 pad_0x0[0x13c];
     s32 field_0x13c;
-    union {
-        s32 field_0x140;
-    };
+    s32 field_0x140;
 
     s32 Key() const { return field_0x140 != 0x7fffffff ? field_0x140 : field_0x13c; }
 };

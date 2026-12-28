@@ -39,9 +39,7 @@ struct UnkStrUse_7101105e44 {
     u8 unk_0x0[0x10];
     const char* str;
     u8 unk_0x18[0x2c];
-    union {
-        u32 use_count;
-    };
+    u32 use_count;
 };
 
 struct UnkShield_7101105e44;

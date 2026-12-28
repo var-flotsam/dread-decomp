@@ -257,12 +257,10 @@ struct UnkInlineString256_ovb56 {
     u32 field_0x140;
 };
 
-// The string data's use count, a union member like ref_count.
+// The string data's use count.
 struct UnkStringUse_ovb56 {
     u8 unk_0x0[0x44];
-    union {
-        u32 use_count;
-    };
+    u32 use_count;
 };
 
 // The id's string (a CRntString at +0x10 of the string data), with its use count raised.

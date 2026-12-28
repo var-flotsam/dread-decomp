@@ -56,7 +56,7 @@ struct UnkIterValue_7101132350 {
 
     UnkIterValue_7101132350() : state(0) {}
     // An owned value either way: a reference's element is moved into a value of its own.
-    __attribute__((always_inline)) void MoveFrom(UnkIterValue_7101132350& other) {
+    void MoveFrom(UnkIterValue_7101132350& other) {
         state = 0;
         Value* value = reinterpret_cast<Value*>(storage);
         if (other.state == 1) {

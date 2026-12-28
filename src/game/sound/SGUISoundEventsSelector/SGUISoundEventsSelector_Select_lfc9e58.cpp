@@ -11,20 +11,21 @@ namespace base::core { class CAssetLink; }
 struct UnkIdPair;
 
 
-// The id/path resource record; released out of line (fn_7100026f70), so the ids sit in a union.
+// The id/path resource record; released out of line (fn_7100026f70).
 struct UnkSoundEventRecord {
-    union {
-        base::global::CStrId id;
-    };
-    union {
-        base::global::CFilePathStrId path;
-    };
+    base::global::StrIdBase id;
+    base::global::FilePathStrIdBase path;
     base::core::CAsset* resource;
 
-    UnkSoundEventRecord(const base::global::CStrId& i, const base::global::CFilePathStrId& p)
-        : id(i), path(p), resource(nullptr) {}
-    UnkSoundEventRecord(const UnkSoundEventRecord& other) : id(other.id), path(other.path) {
+    UnkSoundEventRecord(const base::global::StrIdBase& i, const base::global::FilePathStrIdBase& p) : id(i) {
+        if (&g_string_pool->empty != id.data)
+            ++id.data->ref_count;
+        path = p;
+        if (&g_file_path_pool->empty != path.data)
+            ++path.data->ref_count;
         resource = nullptr;
+    }
+    UnkSoundEventRecord(const UnkSoundEventRecord& other) : UnkSoundEventRecord(other.id, other.path) {
         if (base::core::CAsset* r = other.resource) {
             ++r->ref_count;
             resource = r;

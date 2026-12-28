@@ -73,8 +73,11 @@ struct UnkNavRuleTail_A1_b75 {
     bool field_0x14;
     UnkNavRuleTail_A1_b75()
         : field_0x0(false), field_0x4(0), field_0x8(6), field_0xc(2), field_0x10(0), field_0x14(true) {}
-    UnkNavRuleTail_A1_b75(const UnkNavRuleTail_A1_b75& other) { *this = other; }
-    UnkNavRuleTail_A1_b75& operator=(const UnkNavRuleTail_A1_b75& other) = default;
+    UnkNavRuleTail_A1_b75(const UnkNavRuleTail_A1_b75& other) { __builtin_memcpy(this, &other, 0x15); }
+    UnkNavRuleTail_A1_b75& operator=(const UnkNavRuleTail_A1_b75& other) {
+        __builtin_memcpy(this, &other, 0x15);
+        return *this;
+    }
 };
 
 struct UnkNavRuleValue_A1_b75 {

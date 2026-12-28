@@ -14,11 +14,7 @@
 struct UnkListNode_f00af4 {
     u32 key;
     UnkRef ref;
-    // A union member (no type-based alias info): the original reloads the list count after
-    // the link stores.
-    union {
-        UnkListNode_f00af4* next;
-    };
+    UnkListNode_f00af4* next;
 };
 
 struct UnkList_f00af4 : base::UnkLinkedList<UnkListNode_f00af4> {
