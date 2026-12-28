@@ -3,6 +3,7 @@
 // nodes linked at +0x8 and their own vtables.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkCloneHelpers.h"
+#include "base/UnkNodeOwner.h"
 #include "types.h"
 
 extern char g_unk_7101cb5888[];
@@ -11,8 +12,8 @@ extern char g_unk_7101cb58a8[];
 struct UnkWidePoolListBase_b44a3g {
     char* vtable;
     u32 count;
-    char* head;
-    char* tail;
+    UnkListNode<0x8>* head;
+    UnkListNode<0x8>* tail;
     u64 field_0x20;
     base::IAllocator* allocator;
     u32 flags;
@@ -25,8 +26,8 @@ struct UnkWidePoolListBase_b44a3g {
         tail = nullptr;
     }
     void FreeNodes() {
-        for (char* n = head; n;) {
-            char* next = *reinterpret_cast<char**>(n + 0x8);
+        for (UnkListNode<0x8>* n = head; n;) {
+            UnkListNode<0x8>* next = n->next;
             allocator->Free(n);
             n = next;
         }

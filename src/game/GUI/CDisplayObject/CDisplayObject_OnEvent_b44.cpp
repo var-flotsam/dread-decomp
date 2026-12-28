@@ -7,6 +7,7 @@
 #include "base/UnkDestructors.h"
 #include "game/UnkGuiDisplayObject.h"
 #include "game/UnkGuiRoot.h"
+#include "reflected/GUI/CDisplayObject.h"
 #include "types.h"
 
 struct UnkGuiEvent_b44a3 {
@@ -29,6 +30,6 @@ void fn_71011cf7e4(UnkGuiDisplayObject* self, UnkGuiEvent_b44a3* event) {
         fn_71011b5d94(g_unk_717271e8f8, self);
     (*reinterpret_cast<void (***)(UnkGuiDisplayObject*, bool)>(self))[0x1e0 / 8](self, true);
     using Id = base::UnkStrIdMember;
-    reinterpret_cast<Id*>(reinterpret_cast<char*>(self) + 0x20)->~Id();
+    reinterpret_cast<Id*>(&reinterpret_cast<GUI::CDisplayObject*>(self)->skin_state_name)->~Id();
     event->handled = true;
 }

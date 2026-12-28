@@ -15,6 +15,7 @@
 #include "game/UnkMlogMessage_b42a1.h"
 #include "game/UnkStrIdHandle.h"
 #include "game/UnkTU57.h"
+#include "reflected/GUI/CPopUpComposition.h"
 #include "types.h"
 
 using base::global::CStrId;
@@ -58,7 +59,6 @@ static inline bool NameContains(const CStrId& id, const char* text) {
     return id.data != &g_string_pool->empty && CRntString_Contains(&id.data->string, text);
 }
 
-// CLEANUP(steering): offset-form: the composition's flag at +0x260, passed at its offset
 void fn_7100b30454(UnkIngameMenu* menu, const UnkStrIdHandle& handle) {
     UnkMenu_lb30454* self = reinterpret_cast<UnkMenu_lb30454*>(menu);
     const CStrId& item = handle.id;
@@ -100,7 +100,7 @@ void fn_7100b30454(UnkIngameMenu* menu, const UnkStrIdHandle& handle) {
             fn_71004567dc(slot, &slot);
             slot = nullptr;
         }
-        slot = owner + 0x260;
-        fn_7100a58e80(owner + 0x260, &slot);
+        slot = &reinterpret_cast<GUI::CPopUpComposition*>(owner)->on_closed;
+        fn_7100a58e80(slot, &slot);
     }
 }
