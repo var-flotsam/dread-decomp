@@ -26,9 +26,7 @@ struct UnkPowerDescriptionButton_ovb0097 {
         CStrId sLabelName;  // 0x308
         base::UnkStrIdMember sLabelName_member;
     };
-    union {
-        base::UnkStrIdMember field_0x310;
-    };
+    base::UnkStrIdMember field_0x310;
 };
 static_assert(__builtin_offsetof(UnkPowerDescriptionButton_ovb0097, field_0x310) == 0x310, "layout");
 

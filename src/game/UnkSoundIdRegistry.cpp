@@ -61,11 +61,7 @@ struct UnkSoundIdEntry {
     u8 field_0x18;
     bool field_0x19;
     u8 field_0x1a;
-    // A union member (no type-based alias info): the original reloads the map's buckets after
-    // the store.
-    union {
-        bool field_0x1b;
-    };
+    bool field_0x1b;
     u8 pad_0x1c[0x4];
     UnkSoundIdEntry* list_next;  // 0x20
     u8 pad_0x28[0x8];

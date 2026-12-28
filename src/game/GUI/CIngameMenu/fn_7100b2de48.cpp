@@ -921,27 +921,9 @@ static inline void SwitchPage(UnkStateOwner* self, const UnkInputEvent* event) {
 void CIngameMenu_StepPageTowardSamusMenu(UnkStateOwner* self, const UnkInputEvent* event) { SwitchPage<9, 8>(self, event); }
 void fn_7100b2ee88(UnkStateOwner* self, const UnkInputEvent* event) { SwitchPage<8, 9>(self, event); }
 
-// A string id and a file-path id copied from globals for an assignment (fn_71000267f8), the
-// path released as a two-step member.
-struct UnkIdPairValue_b2de48 {
-    union {
-        CStrId id;
-    };
-    union {
-        CFilePathStrId path_init;
-        base::UnkStrIdMemberOf<g_file_path_pool> path;
-    };
-
-    UnkIdPairValue_b2de48(const CStrId& a, const CFilePathStrId& b) : id(a) { new (&path_init) CFilePathStrId(b); }
-    ~UnkIdPairValue_b2de48() {
-        path.~UnkStrIdMemberOf();
-        id.~CStrId();
-    }
-};
-
 // fn_71000267f8 on the id pair: the pair is the ids and the resource, the value the ids alone.
-static inline void AssignIds(UnkIdPair* pair, const UnkIdPairValue_b2de48& value) {
-    fn_71000267f8(reinterpret_cast<base::core::CAssetLink*>(pair), reinterpret_cast<const base::core::AssetID&>(value));
+static inline void AssignIds(UnkIdPair* pair, const base::core::AssetID& value) {
+    fn_71000267f8(reinterpret_cast<base::core::CAssetLink*>(pair), value);
 }
 void fn_71011d931c(UnkMenuStates* self);
 void CIngameMenu_BuildStateTable(UnkMenuStates* self);
@@ -956,10 +938,10 @@ extern CFilePathStrId g_unk_7172763000 __attribute__((visibility("hidden")));
 // power description and mission menu are set up.
 void CIngameMenu_InitStateTableAndPowerDescMissionMenus(UnkMenuStates* self) {
     fn_71011d931c(self);
-    AssignIds(&self->field_0x2f0, UnkIdPairValue_b2de48(g_unk_71727b9d30, g_unk_7172762ff0));
-    AssignIds(&self->field_0x308, UnkIdPairValue_b2de48(g_unk_71727b9d30, g_unk_7172762ff8));
-    AssignIds(&self->field_0x368, UnkIdPairValue_b2de48(g_unk_71727b9d30, g_unk_7172762fe8));
-    AssignIds(&self->field_0x320, UnkIdPairValue_b2de48(g_unk_71727b9d30, g_unk_7172763000));
+    AssignIds(&self->field_0x2f0, base::core::AssetID(g_unk_71727b9d30, g_unk_7172762ff0));
+    AssignIds(&self->field_0x308, base::core::AssetID(g_unk_71727b9d30, g_unk_7172762ff8));
+    AssignIds(&self->field_0x368, base::core::AssetID(g_unk_71727b9d30, g_unk_7172762fe8));
+    AssignIds(&self->field_0x320, base::core::AssetID(g_unk_71727b9d30, g_unk_7172763000));
     CIngameMenu_BuildStateTable(self);
     self->field_0x2e0 = -1;
     self->field_0x2e4 = -1;

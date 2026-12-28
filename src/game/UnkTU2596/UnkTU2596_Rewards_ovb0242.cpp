@@ -352,21 +352,14 @@ struct UnkKeyText_b0242 {
     ~UnkKeyText_b0242() { CRntString_Destroy(reinterpret_cast<CRntString*>(raw)); }
 };
 
-union UnkIdSlot_b0242 {
-    CStrId id;
-    UnkIdSlot_b0242() {}
-    ~UnkIdSlot_b0242() { id.~CStrId(); }
-};
-
 bool fn_7100f14f80(s32 kind, s32 variant) {
     UnkKeyText_b0242 text;
     if ((u32)kind <= 3)
         CRntString_AppendCString(text.raw, g_unk_7101cab158[kind]);
     if ((u32)variant <= 2)
         CRntString_AppendCString(text.raw, g_unk_7101cab178[variant]);
-    UnkIdSlot_b0242 slot;
-    CStrId_ConstructFromRntString(&slot.id, *reinterpret_cast<CRntString*>(text.raw), true);
-    return fn_7100f15054(&slot.id);
+    CStrId id(*reinterpret_cast<CRntString*>(text.raw), true);
+    return fn_7100f15054(&id);
 }
 
 struct UnkMusicTrigger;

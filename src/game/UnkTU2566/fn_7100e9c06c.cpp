@@ -37,7 +37,7 @@ struct UnkDoorOwner_j {
 };
 
 template <const CClass* (*Getter)()>
-__attribute__((always_inline)) static inline bool IsA(ReflectedObject* object) {
+static inline bool IsA(ReflectedObject* object) {
     return fn_710009d50c(object->refl_GetDynamicClass(), Getter());
 }
 

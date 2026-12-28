@@ -137,13 +137,6 @@ struct UnkReturnedValue_b0217 : UnkValue {
     }
 };
 
-// A string id built in place by the out-of-line constructor and released at the end.
-union UnkStrIdSlot_b0217 {
-    CStrId id;
-    UnkStrIdSlot_b0217() {}
-    ~UnkStrIdSlot_b0217() { id.~CStrId(); }
-};
-
 // The value a piece of text stands for: "[number]" is an unsigned, anything else a string id.
 UnkReturnedValue_b0217 ParseValueFromBracketedNumberOrStrId(UnkNoArg, const CRntString* text) {
     const char* data = text->data;
@@ -151,9 +144,7 @@ UnkReturnedValue_b0217 ParseValueFromBracketedNumberOrStrId(UnkNoArg, const CRnt
         u32 number = strtol(data + 1, nullptr, 10);
         return UnkReturnedValue_b0217(number, refl_TypeOf<base::reflection::ValueType<u32>>);
     }
-    UnkStrIdSlot_b0217 slot;
-    CStrId_ConstructFromRntString(&slot.id, *text, true);
-    return UnkReturnedValue_b0217(slot.id, refl_TypeOf<base::reflection::ValueType<CStrId>>);
+    return UnkReturnedValue_b0217(CStrId(*text, true), refl_TypeOf<base::reflection::ValueType<CStrId>>);
 }
 
 // A counted part of a string, on 0x100 bytes of inline storage.

@@ -28,9 +28,7 @@ struct UnkStringEntry_b0279 {
     u8 pad_0x0[0x10];
     const char* text;  // 0x10
     u8 pad_0x18[0x2c];
-    union {
-        s32 readers;  // 0x44
-    };
+    s32 readers;  // 0x44
 };
 
 struct UnkThermalDevice_A5_b73;

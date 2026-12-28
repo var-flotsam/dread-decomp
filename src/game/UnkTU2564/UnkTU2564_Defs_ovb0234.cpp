@@ -181,7 +181,7 @@ void fn_7100e6e4a0(void* self) { new (self) UnkIdTail_b0234(); }
 
 // ---- The records ----
 
-// CStrId's copy constructor, with the pointer copied untyped (the count is reloaded after it).
+// CStrId's copy constructor.
 static inline void CopyId(CStrId* dst, const CStrId* src) {
     StringPoolEntry* data = src->data;
     dst->data = data;
@@ -298,16 +298,12 @@ template <class T>
 using UnkKeyedArray_b0234 = base::global::CRntSmallDictionary<CStrId, T>;
 
 // A key as the growth moves it (as src/game/CMinimapDef_ShrinkToFit_b49.cpp's UnkKeyId_b49): the
-// moved-from id is cleared through a union, then released in two steps.
-union UnkKeyIdSlot_b0234 {
-    StringPoolEntry* p;
-};
-
+// moved-from id is cleared, then released in two steps.
 struct UnkKeyId_b0234 {
     StringPoolEntry* data;
 
     UnkKeyId_b0234(UnkKeyId_b0234&& other) : data(other.data) {
-        reinterpret_cast<UnkKeyIdSlot_b0234*>(&other.data)->p = &g_string_pool->empty;
+        other.data = &g_string_pool->empty;
     }
     ~UnkKeyId_b0234() {
         if (StringPool* pool = g_string_pool) {
