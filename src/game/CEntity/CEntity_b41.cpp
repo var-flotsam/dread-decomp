@@ -4,9 +4,11 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/CVector.h"
 #include "base/reflection/ReflectedAttributes.h"
+#include "base/reflection/UnkReflTypedPtr.h"
 #include "base/reflection/UnkReflValue.h"
 #include "game/CBillboardComponent.h"
 #include "game/CModelUpdaterComponent.h"
+#include "game/UnkActor.h"
 #include "game/UnkEntityBox.h"
 #include "game/UnkRenderManager.h"
 #include "game/UnkTU105.h"
@@ -20,7 +22,8 @@ struct UnkEntityBounds;
 UnkEntityBox fn_7100d7bcc8(const UnkEntityBounds* self);
 
 UnkReflValue CEntity_InvokeGetter_oBBox(void*, char* obj) {
-    UnkEntityBox box = fn_7100d7bcc8(*reinterpret_cast<const UnkEntityBounds**>(obj + 8));
+    UnkEntityBox box = fn_7100d7bcc8(
+        static_cast<const UnkEntityBounds*>(reinterpret_cast<base::reflection::UnkReflTypedPtr*>(obj)->ptr));
     UnkReflValue r;
     r.data = nullptr;
     r.type = nullptr;
@@ -38,8 +41,9 @@ struct alignas(16) UnkEntityPos_b41a3 {
 };
 
 UnkReflValue CEntity_InvokeGetter_bIsInFrustum(void*, char* obj) {
-    char* self = *reinterpret_cast<char**>(obj + 8);
-    void* component = *reinterpret_cast<void**>(self + 0x228);
+    char* self = static_cast<char*>(reinterpret_cast<base::reflection::UnkReflTypedPtr*>(obj)->ptr);
+    UnkActor* entity = reinterpret_cast<UnkActor*>(self);
+    void* component = entity->field_0x228;
     UnkEntityPos_b41a3 pos;
     bool result;
     if (component && fn_7101173964(component)) {
@@ -48,9 +52,9 @@ UnkReflValue CEntity_InvokeGetter_bIsInFrustum(void*, char* obj) {
         result = fn_7100729978(found);
     } else {
         UnkRenderManager* manager = g_unk_7101d47300;
-        u32 x = *reinterpret_cast<u32*>(self + 0x44);
-        u32 y = *reinterpret_cast<u32*>(self + 0x54);
-        u32 z = *reinterpret_cast<u32*>(self + 0x64);
+        u32 x = reinterpret_cast<const u32&>(entity->field_0x44);
+        u32 y = reinterpret_cast<const u32&>(entity->field_0x54);
+        u32 z = reinterpret_cast<const u32&>(entity->field_0x64);
         pos.x = x;
         pos.y = y;
         pos.z = z;

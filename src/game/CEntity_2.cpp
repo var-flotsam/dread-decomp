@@ -14,6 +14,7 @@
 #include "game/CEnemyMovement.h"
 #include "game/CRumbleComponent.h"
 #include "game/GUI/CAmiiboComposition.h"
+#include "game/UnkActor.h"
 #include "game/UnkEntityBox.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkHandle.h"
@@ -30,6 +31,7 @@
 #include "game/logic/collision/CCollider.h"
 #include "base/snd/SoundHandle.h"
 #include "game/UnkTU2689.h"
+#include "game/sound/UnkSoundDesc.h"
 #include "types.h"
 
 struct UnkEntityComponent {
@@ -147,7 +149,7 @@ base::snd::SoundHandle fn_710071b550(UnkEntitySoundComponent* self, const u32* p
 
 base::snd::SoundHandle fn_7100d7c2f0(UnkEntityWithSound* self, const u32* params, bool a, bool b, bool c) {
     if (self->sound) return fn_710071b550(self->sound, params, a, b, c);
-    if (reinterpret_cast<const u8*>(params)[0x6c]) return g_unk_7108b6c460;
+    if (reinterpret_cast<const UnkInlineSoundDesc*>(params)->field_0x6c) return g_unk_7108b6c460;
     if (*params == 0) return fn_710101f154(g_unk_71727b85d0, params);
     if (*params == 4) return fn_7100fca8cc(g_unk_717275c380, params);
     return g_unk_7108b6c460;
@@ -185,7 +187,7 @@ void fn_7100d7c48c(UnkEntityWithLinks* self, void* a, f32 x, f32 y) {
 // The id at +0x30 of the object two links down from +0x398, or the empty id.
 struct UnkEntityIdSource {
     u8 pad_0x0[0x30];
-    base::global::CStrId* field_0x30;
+    UnkActor* field_0x30;
 };
 struct UnkEntityIdLink {
     u8 pad_0x0[0x10];
@@ -199,8 +201,8 @@ struct UnkEntityWithIdLink {
 const base::global::CStrId& fn_7100d7ba84(const UnkEntityWithIdLink* self) {
     UnkEntityIdSource* src = self->field_0x398 ? self->field_0x398->field_0x10 : nullptr;
     if (!src) return base::global::CStrId::Empty();
-    base::global::CStrId* p = src->field_0x30;
-    base::global::CStrId* name = reinterpret_cast<base::global::CStrId*>(reinterpret_cast<char*>(p) + 0x30);
+    UnkActor* p = src->field_0x30;
+    base::global::CStrId* name = reinterpret_cast<base::global::CStrId*>(p->field_0x30);
     const base::global::CStrId* empty = &base::global::CStrId::Empty();
     asm("" : "+r"(empty), "+r"(name), "+r"(p));
     return p ? *name : *empty;
@@ -268,8 +270,8 @@ struct UnkEntityCollider {
 };
 
 UnkEntityBox fn_7100d7bcc8(const UnkEntityBounds* self) {
-    const char* raw = reinterpret_cast<const char*>(self);
-    UnkEntityComponent* movement = *reinterpret_cast<UnkEntityComponent* const*>(raw + 0x1f0);
+    const UnkActor* actor = reinterpret_cast<const UnkActor*>(self);
+    UnkEntityComponent* movement = static_cast<UnkEntityComponent*>(actor->field_0x1f0);
     if (movement && fn_710009d50c(movement->vf_0x0(), fn_7100975b3c())) {
         if (auto* shape = reinterpret_cast<UnkEntityShape*>(fn_7100976588(reinterpret_cast<UnkFlagged*>(movement)))) {
             if (shape->dirty) shape->vf_0x98();
@@ -279,7 +281,7 @@ UnkEntityBox fn_7100d7bcc8(const UnkEntityBounds* self) {
             return r;
         }
     }
-    UnkEntityCollider* collider = *reinterpret_cast<UnkEntityCollider* const*>(raw + 0x228);
+    UnkEntityCollider* collider = static_cast<UnkEntityCollider*>(actor->field_0x228);
     if (collider && collider->sphere) {
         const UnkEntitySphere* s = collider->sphere;
         f32 r = s->radius;
