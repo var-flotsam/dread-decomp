@@ -9,6 +9,7 @@ namespace {
 struct UnkLineData {
     u8 pad_0x0[0x1c];
     f32 field_0x1c;
+    u8 pad_0x20[0x10];
 };
 
 struct UnkLineBlock {
@@ -18,7 +19,7 @@ struct UnkLineBlock {
     f32 field_0x34;
     f32 field_0x38;
     u8 pad_0x3c[0x4];
-    u8* field_0x40;  // entries of 0x30 bytes
+    UnkLineData* field_0x40;
     u32 field_0x48;
 };
 
@@ -111,7 +112,7 @@ void fn_71011eec70(UnkGuiDisplayObject* object) {
         if (b->field_0x48 != 0) {
             f32 v = y / m->field_0x1c;
             for (u64 i = 0; i < b->field_0x48; i++)
-                __builtin_memcpy(b->field_0x40 + i * 0x30 + 0x1c, &v, sizeof(v));
+                b->field_0x40[i].field_0x1c = v;
         }
         line = line->next;
         if (!line)

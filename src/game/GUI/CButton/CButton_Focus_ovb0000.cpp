@@ -107,7 +107,10 @@ struct UnkGuiButtonInit_ovb0000 {
     u64 field_0x280;
     bool field_0x288;
     u8 pad_0x289[0x3];
-    u8 field_0x28c[0x15];  // cleared
+    f32 field_0x28c;
+    void* field_0x290;
+    void* field_0x298;
+    bool field_0x2a0;
 
     void vf_0x18() { reinterpret_cast<void (*)(UnkGuiButtonInit_ovb0000*)>(
         reinterpret_cast<void**>(vtable)[0x18 / 8])(this); }
@@ -129,7 +132,10 @@ void fn_71011c1410(UnkGuiButtonInit_ovb0000* self) {
     self->field_0x278 = 0;
     self->field_0x280 = 0;
     self->field_0x288 = true;
-    __builtin_memset(self->field_0x28c, 0, sizeof(self->field_0x28c));
+    self->field_0x28c = 0.0f;
+    self->field_0x290 = nullptr;
+    self->field_0x298 = nullptr;
+    self->field_0x2a0 = false;
     self->vf_0x18();
 }
 

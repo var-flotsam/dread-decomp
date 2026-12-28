@@ -811,14 +811,14 @@ void fn_7100b2e978(UnkStateOwner* self, const UnkInputEvent* event) {
 }
 
 // The state table (0x380) gives each state's enter and exit functions.
-// Three member functions per state (enter, exit and one more); zeroed and copied as raw bytes
+// Three member functions per state (enter, exit and one more); copied as raw bytes
 // (the original reloads the count and the array around each element).
 struct UnkStateFns {
     void (UnkStateOwner::*enter)();
     void (UnkStateOwner::*exit)();
     void (UnkStateOwner::*field_0x20)();
 
-    UnkStateFns() { __builtin_memset(this, 0, sizeof(*this)); }
+    UnkStateFns() : enter(nullptr), exit(nullptr), field_0x20(nullptr) {}
     UnkStateFns(UnkStateFns&& other) { __builtin_memcpy(this, &other, sizeof(*this)); }
 };
 struct UnkStateTable;

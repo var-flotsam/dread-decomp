@@ -47,8 +47,15 @@ void fn_7100640918(UnkQuetzoaXAIComponent* self) {
     self->field_0x14bb8 = 0;
     self->field_0x14b88 = g_unk_7101a20950 + 2;
     self->field_0x14bc0 = 0;
-    __builtin_memset(self->field_0x14bd0, 0, sizeof(self->field_0x14bd0));
+    self->field_0x14bd0[0] = 0;
+    self->field_0x14bd0[1] = 0;
+    self->field_0x14bd0[2] = 0;
+    self->field_0x14bd0[3] = 0;
+    self->field_0x14bd0[4] = 0;
+    self->field_0x14bd0[5] = 0;
     self->field_0x14c08 = g_unk_7101a22d48 + 2;
-    __builtin_memset(self->field_0x14c10, 0, sizeof(self->field_0x14c10));
+    self->field_0x14c10[0] = 0;
+    self->field_0x14c10[1] = 0;
+    self->field_0x14c10[2] = 0;
     reinterpret_cast<void (*)(UnkQuetzoaXAIComponent*)>(self->vtable[3])(self);
 }
