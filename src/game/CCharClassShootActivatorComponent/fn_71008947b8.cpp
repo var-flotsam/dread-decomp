@@ -23,13 +23,13 @@ struct UnkEntry {
     UnkId id;
 
     UnkEntry(const UnkEntry& other) = default;
-    __attribute__((always_inline)) UnkEntry& operator=(const UnkEntry& other) {
+    UnkEntry& operator=(const UnkEntry& other) {
         set = other.set;
         static_cast<CStrId&>(id) = other.id;
         return *this;
     }
-    __attribute__((always_inline)) ~UnkEntry() {}
-    __attribute__((always_inline)) UnkEntry& operator=(UnkEntry&& other) {
+    ~UnkEntry() {}
+    inline UnkEntry& operator=(UnkEntry&& other) {
         set = static_cast<UnkCallbackSet_7101a33fa0&&>(other.set);
         id = static_cast<UnkId&&>(other.id);
         return *this;
@@ -81,9 +81,6 @@ void fn_71008947b8(UnkHolder_71008947b8* self, const UnkHolder_71008947b8* other
 void fn_71008aa61c(UnkHolder_71008947b8* self, const UnkHolder_71008947b8* other) {
     CopyHolder(self, other);
 }
-
-
-
 
 struct UnkMovedEntry {
     UnkCallbackSet_7101a33fa0 set;
@@ -150,7 +147,7 @@ struct UnkEntryVector {
     }
 
     template <void (*Reserve)(UnkEntryVector*, u32), void (*PushBack)(UnkEntryVector*, const UnkEntry*)>
-    __attribute__((always_inline)) UnkEntryVector* Assign(const UnkEntryVector& other) {
+    UnkEntryVector* Assign(const UnkEntryVector& other) {
         if (this != &other) {
             for (u64 i = 0; i < count; ++i)
                 reinterpret_cast<UnkMovedEntry*>(data)[i].~UnkMovedEntry();
@@ -163,7 +160,7 @@ struct UnkEntryVector {
     }
 
     template <void (*Reserve)(UnkEntryVector*, u32), void (*PushBack)(UnkEntryVector*, const UnkEntry*)>
-    __attribute__((always_inline)) void CopyConstruct(const UnkEntryVector& other) {
+    void CopyConstruct(const UnkEntryVector& other) {
         data = nullptr;
         count = 0;
         capacity = 0;

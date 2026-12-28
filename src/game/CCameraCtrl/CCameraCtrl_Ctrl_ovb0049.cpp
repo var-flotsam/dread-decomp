@@ -43,14 +43,12 @@ struct UnkCameraTarget_ovb0049 {
 };
 
 // A string id's entry as its text is read: the text at +0x10 and a count at +0x44 that each read
-// bumps (a union member: the original reloads the id's data after it).
+// bumps.
 struct UnkStringEntry_ovb0049 {
     u8 pad_0x0[0x10];
     const char* text;  // 0x10
     u8 pad_0x18[0x2c];
-    union {
-        s32 readers;  // 0x44
-    };
+    s32 readers;  // 0x44
 };
 
 // Three arrays (growth step 10, allocator flags 0xf) and a flag.

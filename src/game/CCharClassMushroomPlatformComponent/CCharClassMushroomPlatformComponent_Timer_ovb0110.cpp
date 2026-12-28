@@ -119,9 +119,7 @@ void fn_710088af9c(UnkSmMachine_ov110* self, f32 dt);
 
 struct UnkMushroomTimer_ov110 {
     u8 pad_0x0[0x30];
-    union {
-        UnkAnimationOwner_ov110* anim_owner;
-    };
+    UnkAnimationOwner_ov110* anim_owner;
     u8 pad_0x38[0x228];
     UnkSmMachine_ov110 machine;  // 0x260
     u8 pad_0x310[0xe0];

@@ -11,8 +11,6 @@
 #include <new>
 
 using base::global::CStrId;
-using base::global::StringPoolEntry;
-using base::global::StringPool;
 
 struct UnkKeyedValues_71002eef6c;
 using UnkValuesByKey = base::UnkKeyedArray<UnkKeyedValues_71002eef6c, u64, u64>;
@@ -47,44 +45,18 @@ UnkKeyedStrIdMap_ovb0062* fn_71010c6a10(UnkKeyedStrIdMap_ovb0062* self, const Un
     return self;
 }
 
-// A key as the erase moves it: the moved-from id is cleared through a union, then released in
-// two steps.
-union UnkSwapKeySlot_ovb0062 {
-    StringPoolEntry* p;
-};
-
-struct UnkSwapKey_ovb0062 {
-    StringPoolEntry* data;
-
-    UnkSwapKey_ovb0062(UnkSwapKey_ovb0062&& other) : data(other.data) {
-        reinterpret_cast<UnkSwapKeySlot_ovb0062*>(&other.data)->p = &g_string_pool->empty;
-    }
-    ~UnkSwapKey_ovb0062() {
-        if (StringPool* pool = g_string_pool) {
-            if (data && data != &pool->empty) {
-                --data->ref_count;
-                if (data->ref_count == 0) {
-                    StringPool_Release(pool, data);
-                    pool = g_string_pool;
-                }
-            }
-            data = &pool->empty;
-        }
-    }
-};
-
 struct UnkSwapMap_ovb0062 {
     u64* values;
-    UnkSwapKey_ovb0062* keys;
+    CStrId* keys;
     u32 count;
 
     __attribute__((always_inline)) u64* Erase(u64* it) {
         u32 index = it - values;
-        keys[index].~UnkSwapKey_ovb0062();
+        keys[index].~CStrId();
         if (index != count - 1) {
             values[index] = values[count - 1];
-            new (&keys[index]) UnkSwapKey_ovb0062(static_cast<UnkSwapKey_ovb0062&&>(keys[count - 1]));
-            keys[count - 1].~UnkSwapKey_ovb0062();
+            CStrId::MoveConstruct(&keys[index], keys[count - 1]);
+            keys[count - 1].~CStrId();
         }
         --count;
         return &values[index];

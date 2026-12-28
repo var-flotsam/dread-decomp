@@ -10,13 +10,9 @@
 #include "game/UnkTU437.h"
 #include "types.h"
 
-// The handle's target (base::RefCounted's layout); the object is at +0x10 (tested as a word and
-// reloaded as a pointer, as in the Kraid file).
+// The handle's target (base::RefCounted's layout); the object is at +0x10.
 struct UnkCounted_b44a2 : base::RefCounted {
-    union {
-        void* field_0x10;
-        u64 raw_0x10;
-    };
+    void* field_0x10;
 };
 
 // A counted reference; the destructor decrements and tests in one step.
@@ -42,7 +38,7 @@ void fn_7100897458(UnkHidrogigaActivator_b44a2* self) {
         self->state = 2;
     }
     auto* c = static_cast<UnkCounted_b44a2*>(self->handle.ptr);
-    if (!c || !c->raw_0x10)
+    if (!c || !c->field_0x10)
         return;
     asm("" ::: "memory");  // the original reloads the object after the test
     if (UnkHidrogigaPart_b44a2* part = fn_7100897b0c(c->field_0x10))

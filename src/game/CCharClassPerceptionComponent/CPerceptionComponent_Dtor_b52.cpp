@@ -19,10 +19,7 @@ struct UnkPerceptionOwned_b52 {
 };
 
 struct UnkPerceptionOwnedPtr_b52 {
-    // A union member, as UnkOwnedPtr: the count is reloaded after every element.
-    union {
-        UnkPerceptionOwned_b52* ptr;
-    };
+    UnkPerceptionOwned_b52* ptr;
     ~UnkPerceptionOwnedPtr_b52() {
         UnkPerceptionOwned_b52* old = ptr;
         ptr = nullptr;
@@ -32,9 +29,7 @@ struct UnkPerceptionOwnedPtr_b52 {
 };
 
 struct UnkPerceptionOwnedList_b52 {
-    union {
-        UnkPerceptionOwnedPtr_b52* data;
-    };
+    UnkPerceptionOwnedPtr_b52* data;
     u32 count;
     u32 capacity;
     u32 step;
