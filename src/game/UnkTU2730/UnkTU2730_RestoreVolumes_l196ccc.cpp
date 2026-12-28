@@ -8,6 +8,7 @@
 #include "game/CAreaSoundComponent.h"
 #include "game/CAudioComponent.h"
 #include "game/CPositionalSoundComponent.h"
+#include "game/UnkAudio_l199ac4.h"
 #include "game/UnkPositionalSound_l14bfac.h"
 #include "game/UnkSoundId_l199ac4.h"
 #include "game/UnkVolumes_l199ac4.h"
@@ -40,11 +41,6 @@ struct UnkRefElem_l196ccc {
             if (--p->ref_count == 0)
                 p->Delete();
     }
-};
-
-struct UnkAudio_l199ac4 {
-    u8 pad_0x0[0xec];
-    UnkVolumes_l199ac4 volumes;  // 0xec
 };
 
 struct UnkSoundCtl_l199ac4;

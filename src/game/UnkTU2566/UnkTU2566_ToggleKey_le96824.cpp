@@ -7,6 +7,7 @@
 #include "base/tunable/CTunable.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkGuiRoot.h"
+#include "game/UnkMinimapView_le96824.h"
 #include "game/UnkRect_le96824.h"
 #include "game/UnkTU252.h"
 #include "game/UnkTU2553.h"
@@ -18,19 +19,6 @@ using base::global::CFilePathStrId;
 using base::global::CStrId;
 
 struct UnkMinimapOwner;
-
-// The minimap's view settings.
-struct UnkMinimapView_le96824 {
-    base::math::CVector3D position;
-    UnkRect_le96824 rect;  // 0xc
-    f32 field_0x1c;
-    f32 field_0x20;
-    u32 field_0x24;
-    u32 field_0x28;
-    u32 field_0x2c;
-    u32 field_0x30;
-    bool field_0x34;
-};
 
 struct UnkMinimapMaterial_le96824 {
     CStrId name;

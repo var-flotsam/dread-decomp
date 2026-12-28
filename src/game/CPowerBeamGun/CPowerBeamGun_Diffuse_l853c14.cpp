@@ -11,6 +11,7 @@
 #include "base/reflection/UnkReflCast.h"
 #include "game/CBreakableTileGroup.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkHit.h"
 #include "game/UnkLavaDropsShape_A2_b71.h"
 #include "game/UnkRefCounted_aaac80.h"
 #include "game/UnkRef_aaac80.h"
@@ -38,15 +39,6 @@ struct UnkTU2573Owner;
 bool fn_7100ecf1ec(UnkTU2573Owner* self, UnkTU2573Actor* actor, UnkTU2573Source* source);
 
 struct UnkQueryObj;
-
-// A tile the tile query found.
-struct UnkHit {
-    UnkQueryObj* obj;
-    UnkRef_aaac80 field_0x8;
-    UnkRef_aaac80 field_0x10;
-    s32 field_0x18 = -1;
-    f32 field_0x1c[12] = {};
-};
 
 bool fn_7100ca257c(void* where, void* filter, bool each_contact, u32 max, UnkHit* hits, u32* count, f32 f);
 

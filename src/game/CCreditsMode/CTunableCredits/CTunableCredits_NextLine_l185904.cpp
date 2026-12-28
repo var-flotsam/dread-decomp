@@ -5,6 +5,7 @@
 #include "../../../game_s7/UnkGuiS7.h"
 #include "base/math/IsNear.h"
 #include "game/CBossAIComponent.h"
+#include "game/CCreditsMode/UnkCreditsColor_ovb0070.h"
 #include "game/CCreditsMode/UnkCreditsRgb_ovb0070.h"
 #include "game/UnkGuiDisplayObject.h"
 #include "game/UnkGuiFrame.h"
@@ -72,13 +73,6 @@ struct UnkCreditsMode_l185904 {
     UnkCreditsLine_l185904* last;  // 0xc8
 };
 static_assert(__builtin_offsetof(UnkCreditsMode_l185904, last) == 0xc8, "placeholder layout");
-
-struct UnkCreditsColor_ovb0070 {
-    UnkCreditsRgb_ovb0070 rgb;
-    f32 a;
-    UnkCreditsColor_ovb0070(UnkCreditsRgb_ovb0070 rgb_, f32 a_) : rgb(rgb_), a(a_) {}
-    UnkCreditsColor_ovb0070(f32 r, f32 g, f32 b, f32 a_) : rgb{r, g, b}, a(a_) {}
-};
 
 #define HIDDEN __attribute__((visibility("hidden")))
 extern const s32 g_unk_7101647918[] HIDDEN;  // the screen's height in pixels, by resolution

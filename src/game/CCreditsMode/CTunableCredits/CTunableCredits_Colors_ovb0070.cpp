@@ -2,6 +2,7 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../../game_s7/UnkGuiS7.h"
 #include "base/global/CRntString.h"
+#include "game/CCreditsMode/UnkCreditsColor_ovb0070.h"
 #include "game/CCreditsMode/UnkCreditsRgb_ovb0070.h"
 #include "game/UnkCreditsNode_ovb0070.h"
 #include "game/UnkGameManager.h"
@@ -24,13 +25,6 @@ struct UnkCreditsMenu_ovb0070 {
 
 // The tunable colours by line kind.
 extern UnkCreditsRgb_ovb0070* g_unk_7101cb4fb0[] __attribute__((visibility("hidden")));
-
-struct UnkCreditsColor_ovb0070 {
-    UnkCreditsRgb_ovb0070 rgb;
-    f32 a;
-    UnkCreditsColor_ovb0070(UnkCreditsRgb_ovb0070 rgb_, f32 a_) : rgb(rgb_), a(a_) {}
-    UnkCreditsColor_ovb0070(f32 r, f32 g, f32 b, f32 a_) : rgb{r, g, b}, a(a_) {}
-};
 
 static inline void SetColor(unk_gui::UnkGuiObj* object, const UnkCreditsColor_ovb0070& color) {
     unk_gui::fn_71011cfc24(object, reinterpret_cast<const unk_gui::UnkColor&>(color), 1);

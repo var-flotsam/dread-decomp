@@ -12,6 +12,7 @@
 #include "game/CAreaSoundComponent.h"
 #include "game/CAudioComponent.h"
 #include "game/CPositionalSoundComponent.h"
+#include "game/UnkAudio_l199ac4.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkMask.h"
 #include "game/UnkPositionalSound_l14bfac.h"
@@ -29,11 +30,6 @@ using base::reflection::ReflectedObject;
 struct UnkVolumeSetting_l199ac4 {
     UnkVolumes_l199ac4 volumes;
     f32 time;
-};
-
-struct UnkAudio_l199ac4 {
-    u8 pad_0x0[0xec];
-    UnkVolumes_l199ac4 volumes;  // 0xec
 };
 
 struct UnkSoundCtl_l199ac4 {

@@ -5,6 +5,7 @@
 #include "base/UnkIdKindKey.h"
 #include "base/UnkLinkedList.h"
 #include "base/global/CRntVector.h"
+#include "game/UnkPathNode_ovb0146.h"
 #include "game/UnkPathSeg_ovb0146.h"
 #include "game/UnkPathShape_ovb0146.h"
 #include "game/UnkTU2702.h"
@@ -12,11 +13,6 @@
 #include "types.h"
 
 float sqrtf(float);
-
-struct UnkPathNode_ovb0146 : UnkPathSeg_ovb0146 {
-    UnkPathNode_ovb0146* next;  // 0x20
-};
-static_assert(sizeof(UnkPathNode_ovb0146) == 0x28, "UnkPathNode_ovb0146 layout");
 
 struct UnkPathList_ovb0146 {
     u8 pad_0x0[8];

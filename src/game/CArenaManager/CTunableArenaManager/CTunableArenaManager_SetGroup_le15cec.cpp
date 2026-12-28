@@ -14,6 +14,7 @@
 #include "game/CActorComponent.h"
 #include "game/CArenaManager/CTunableArenaManager.h"
 #include "game/CArenaManager/UnkArenaItemDef_ovb0108.h"
+#include "game/CArenaManager/UnkArenaRefArray_ovb0108.h"
 #include "game/CArenaManager/UnkArenaRefObj_ovb0108.h"
 #include "game/CArenaManager/UnkArenaRefPtr_ovb0108.h"
 #include "game/CBlackboard.h"
@@ -40,31 +41,6 @@ extern template const CType& PrimitiveType<base::global::TRntString256>::Get();
 
 // An intrusively refcounted object.
 struct UnkArenaItemDef_ovb0108;
-
-struct UnkArenaRefArray_ovb0108 {
-    UnkArenaRefPtr_ovb0108* data;
-    u32 count;
-    u32 capacity;
-    u8 unk_0x10[0x10];
-    base::IAllocator* allocator;  // 0x20
-
-    UnkArenaRefPtr_ovb0108* begin() { return data; }
-    UnkArenaRefPtr_ovb0108* end() { return data + count; }
-
-    ~UnkArenaRefArray_ovb0108() {
-        if (data) {
-            if (count) {
-                u64 i = 0;
-                do {
-                    data[i].~UnkArenaRefPtr_ovb0108();
-                } while (++i < count);
-            }
-            count = 0;
-            allocator->Free(data);
-            capacity = 0;
-        }
-    }
-};
 
 struct UnkArenaEntry_ovb0108 {
     base::UnkStrIdMember field_0x0;

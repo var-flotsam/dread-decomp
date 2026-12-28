@@ -2,19 +2,12 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CBreakableTileGroup.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkHit.h"
 #include "game/UnkRefCounted_aaac80.h"
 #include "game/UnkRef_aaac80.h"
 #include "types.h"
 
 struct UnkQueryObj;
-
-struct UnkHit {
-    UnkQueryObj* obj;
-    UnkRef_aaac80 field_0x8;
-    UnkRef_aaac80 field_0x10;
-    s32 field_0x18 = -1;
-    f32 field_0x1c[12] = {};
-};
 
 bool fn_7100ca257c(void* where, void* filter, bool each_contact, u32 max, UnkHit* hits, u32* count, f32 f);
 

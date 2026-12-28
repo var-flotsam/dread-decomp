@@ -16,6 +16,7 @@
 #include "base/reflection/UnkReflCast.h"
 #include "base/tunable/CTunableManager.h"
 #include "game/UnkBufferStringPool.h"
+#include "game/UnkMinimapView_le96824.h"
 #include "game/UnkRect_le96824.h"
 #include "game/UnkTU2563.h"
 #include "game/UnkTU2564.h"
@@ -27,19 +28,6 @@
 
 using base::global::CFilePathStrId;
 using base::global::CStrId;
-
-// The minimap's view settings.
-struct UnkMinimapView_le96824 {
-    base::math::CVector3D position;
-    UnkRect_le96824 rect;  // 0xc
-    f32 field_0x1c;
-    f32 field_0x20;
-    u32 field_0x24;
-    u32 field_0x28;
-    u32 field_0x2c;
-    u32 field_0x30;
-    bool field_0x34;
-};
 
 // The registry's entry for a kind of resource, built inline with the default id, the default path and the two
 // default callbacks.
@@ -111,7 +99,6 @@ extern UnkIconLook_le8d8c4 g_unk_71727cc910;
 extern CFilePathStrId g_unk_71729cdac8 __attribute__((visibility("hidden")));  // the map definition's file
 
 // The group a tunable is in, found by its name (or made).
-struct UnkTunableGroup_A1b71;
 struct UnkTunableRegistry_A1b71;
 UnkTunableGroupRef_A1b71 fn_710013c218(UnkTunableRegistry_A1b71* self, const CStrId* name);
 void fn_7100a73fd0(base::DeferredSet<void>* set, void* item);

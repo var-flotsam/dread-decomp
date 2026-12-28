@@ -11,6 +11,7 @@
 #include "base/reflection/UnkReflCast.h"
 #include "game/CBlackboard.h"
 #include "game/UnkBufferStringPool.h"
+#include "game/UnkEntry_le98090.h"
 #include "game/UnkGameBlackboard.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkItemProperties.h"
@@ -29,16 +30,6 @@ using unk_static_init::UnkEnumType;
 
 extern UnkPropertyEx<> g_unk_7172711588;  // MINIMAP_TILES
 extern UnkEnumType g_unk_71727122c0;      // its value type
-
-struct UnkEntry_le98090 {
-    u64 field_0x0[6];
-    u32 kind;                // 0x30
-    UnkValue_le98090 value;  // 0x34
-    u64 field_0x40[2];
-
-    UnkEntry_le98090() : field_0x0{}, kind(0), value{}, field_0x40{} { fn_7100ea9dcc(this); }
-};
-static_assert(sizeof(UnkEntry_le98090) == 0x50, "UnkEntry_le98090 layout");
 
 struct UnkEntryTable_le98090 {
     UnkEntry_le98090* values;  // 0x0

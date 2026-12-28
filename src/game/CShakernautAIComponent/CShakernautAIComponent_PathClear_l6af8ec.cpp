@@ -17,6 +17,8 @@
 #include "game/UnkPlasmaHitComponent_l6b5c00.h"
 #include "game/UnkPlasmaHitEntity_l6b5c00.h"
 #include "game/UnkPlasmaHitObject_l6b5c00.h"
+#include "game/UnkPlasmaHit_l6b5c00.h"
+#include "game/UnkPlasmaQuery_l6b5c00.h"
 #include "game/UnkPlasmaRef_l6b5c00.h"
 #include "game/UnkPlasmaVec_l6b5c00.h"
 #include "game/UnkShape.h"
@@ -37,33 +39,6 @@ __attribute__((visibility("hidden"))) extern base::math::Vector3 g_unk_710164a6a
 struct UnkShakernaut_l6af8ec {
     u8 pad_0x0[0x30];
     UnkActor* actor;  // 0x30
-};
-
-struct UnkPlasmaHit_l6b5c00 {
-    UnkPlasmaRef_l6b5c00<UnkPlasmaHitObject_l6b5c00> object;
-    UnkPlasmaRef_l6b5c00<base::RefCounted> field_0x8;
-    s32 id;
-    UnkPlasmaVec_l6b5c00 point;
-    UnkPlasmaVec_l6b5c00 field_0x20;
-    UnkPlasmaVec_l6b5c00 normal;
-    f32 fraction;
-    u32 flags;
-    u32 field_0x40;
-
-    UnkPlasmaHit_l6b5c00() : id(-1), fraction(0), flags(0), field_0x40(0) {}
-};
-static_assert(sizeof(UnkPlasmaHit_l6b5c00) == 0x48, "UnkPlasmaHit_l6b5c00 layout");
-
-struct UnkPlasmaQuery_l6b5c00 {
-    void** vtable;
-    UnkPlasmaHit_l6b5c00 hit;
-    bool field_0x50;
-
-    UnkPlasmaQuery_l6b5c00() {
-        vtable = g_unk_7101a23590 + 2;
-        field_0x50 = false;
-    }
-    ~UnkPlasmaQuery_l6b5c00() { vtable = g_unk_7101a20ed8 + 2; }
 };
 
 // The actor that owns what was hit, if it was a collision component.
