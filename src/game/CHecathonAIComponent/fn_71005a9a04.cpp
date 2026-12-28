@@ -109,7 +109,7 @@ void fn_71005a9a04(UnkHecathonAI_l5a9a04* self) {
         fn_7100da7e2c(m);
         g_unk_71726af468 = m;
     }
-    fn_71005ac8f4(reinterpret_cast<UnkNodeSet_b43a1*>(reinterpret_cast<char*>(m) + 0x2b8), self->owner);
+    fn_71005ac8f4(reinterpret_cast<UnkNodeSet_b43a1*>(m->field_0x2b8), self->owner);
     if (self->first_link.Actor() && fn_7100382150(self->first_link.Actor())) {
         auto* found = reinterpret_cast<UnkWeakTarget*>(fn_7100382150(self->first_link.Actor()));
         AssignRef(&self->first, GetWeakHandle(found));

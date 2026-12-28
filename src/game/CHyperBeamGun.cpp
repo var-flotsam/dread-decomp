@@ -196,7 +196,7 @@ void fn_71008449ec(UnkHyperBeamGun* self, bool charged, bool cancelled) {
             self->field_0x18a8 = fn_7100ed6910(g_unk_71726af0b0, &pos, self->field_0x1874, 3, false);
         }
     }
-    UnkWorld* world = *reinterpret_cast<UnkWorld**>(reinterpret_cast<char*>(self->owner) + 0x280);
+    UnkWorld* world = static_cast<UnkWorld*>(self->owner->field_0x280);
     if (UnkHyperBeamPart* part = reinterpret_cast<UnkHyperBeamPart*>(fn_7101152b90(world, 0x805489787ebd4a19ull))) {
         UnkVec arg;
         arg.field_0x0 = 0;

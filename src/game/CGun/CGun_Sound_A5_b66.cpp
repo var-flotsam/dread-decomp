@@ -28,16 +28,16 @@ void fn_7100836340(UnkGunSoundOwner_A5_b66* self, u32 flags, void* sound, u32 mo
     u32 kind = GunSoundKind_A5_b66(flags);
     void* player = g_unk_71726af0b0;
     PlayGunSound_A5_b66(player, self, sound, kind, mode, params);
-    fn_710056a010(reinterpret_cast<char*>(g_unk_7101d47310) + 0x20a8, sound);
+    fn_710056a010(g_unk_7101d47310->field_0x20a8, sound);
 }
 
 // With the mode from the parameters (2 without them): first copies the game manager's +0x2444 to +0x48.
 void fn_71008363e4(UnkGunSoundOwner_A5_b66* self, u32 flags, void* sound, void*, UnkGunSoundParams_A5_b66* params) {
-    self->field_0x48 = *reinterpret_cast<s32*>(reinterpret_cast<char*>(g_unk_7101d47310) + 0x2444);
+    self->field_0x48 = reinterpret_cast<const s32&>(g_unk_7101d47310->field_0x2444);
     u32 kind = GunSoundKind_A5_b66(flags);
     u32 mode = GunSoundMode_A5_b66(params, 2);
     PlayGunSound_A5_b66(g_unk_71726af0b0, self, sound, kind, mode, params);
-    fn_710056a010(reinterpret_cast<char*>(g_unk_7101d47310) + 0x20a8, sound);
+    fn_710056a010(g_unk_7101d47310->field_0x20a8, sound);
 }
 
 // Same without the notification, mode 3 without parameters.

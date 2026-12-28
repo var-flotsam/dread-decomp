@@ -9,6 +9,7 @@
 #include "base/reflection/UnkReflCast.h"
 #include "game/CAbilityGhostAura.h"
 #include "game/CAnimationComponent.h"
+#include "game/UnkActor.h"
 #include "game/UnkAttack.h"
 #include "game_s2/UnkParams.h"
 #include "game_s2/WeakHandle.h"
@@ -65,7 +66,7 @@ struct UnkInfesterTrackLink_A3_b73 {
 
 struct UnkInfesterShoot_A3_b73 {
     u8 pad_0x0[0x8];
-    char* owner;
+    UnkActor* owner;
     u8 pad_0x10[0x20];
     u32 field_0x30;
     u8 pad_0x34[0x4];
@@ -79,15 +80,15 @@ bool fn_71005c6458(UnkInfesterShoot_A3_b73* self);
 void fn_71005c6914(UnkInfesterShoot_A3_b73* self) {
     fn_71003608ac(reinterpret_cast<UnkAttackBase*>(self));
     self->field_0x30 = 1;
-    self->anim = *reinterpret_cast<UnkActorTarget**>(self->owner + 0x220);
+    self->anim = static_cast<UnkActorTarget*>(self->owner->field_0x220);
     fn_7101178e08(self->anim, 0xb, 0, 0, -1.0f);
     fn_7101178e08(self->anim, 0xc, 0, 0, -1.0f);
     fn_710117662c(self->anim, 6, 0, false, false, -1.0f);
-    if (*reinterpret_cast<UnkWeakTarget**>(self->owner + 0x220)) {
+    if (self->owner->field_0x220) {
         UnkInfesterTrackLink_A3_b73* link = &self->link;
         link->context = self;
         link->callback = fn_71005c7824;
-        UnkWeakTarget* track = *reinterpret_cast<UnkWeakTarget**>(self->owner + 0x220);
+        UnkWeakTarget* track = static_cast<UnkWeakTarget*>(self->owner->field_0x220);
         if (WeakHandle* handle = self->handle.handle) {
             if (UnkWeakTarget* target = handle->target)
                 fn_710117b3f0(target, link);
@@ -104,8 +105,8 @@ void fn_71005c6914(UnkInfesterShoot_A3_b73* self) {
             fn_710117b3e8(self->handle.handle ? self->handle.handle->target : nullptr, link);
         }
     }
-    void* nav = *reinterpret_cast<void**>(self->owner + 0x298);
-    ReflectedObject* m = *reinterpret_cast<ReflectedObject**>(self->owner + 0x1f0);
+    void* nav = self->owner->field_0x298;
+    ReflectedObject* m = static_cast<ReflectedObject*>(self->owner->field_0x1f0);
     UnkInfesterMovement_A3_b73* movement =
         m && fn_710009d50c(m->refl_GetDynamicClass(), fn_71010c74e0()) ? static_cast<UnkInfesterMovement_A3_b73*>(m) : nullptr;
     UnkInfesterParams_A3_b73 params;

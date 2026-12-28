@@ -29,7 +29,22 @@ struct UnkHyperListener_ovb0134 {
     void** vtable;
     UnkHyperBeamBlockLife_ovb0134* context;               // 0x8
     void (*callback)(UnkHyperBeamBlockLife_ovb0134*);     // 0x10
-    WeakHandle* link;                                  // 0x18
+    UnkRefPtr link;                                    // 0x18
+
+    void Detach() {
+        if (UnkRefObject* handle = link.ptr) {
+            if (UnkWeakTarget* target = static_cast<WeakHandle*>(handle)->target)
+                fn_7100a2d4d0(target, this);
+            ResetRef(&link.ptr);
+        }
+    }
+
+    void Attach(UnkTimelineComponent* timeline) {
+        Detach();
+        UnkWeakRef* ref = reinterpret_cast<UnkWeakRef*>(&link);
+        fn_710082efe8(timeline, &ref->handle);
+        fn_7100a2d4c8(ref->handle ? ref->handle->target : nullptr, this);
+    }
 };
 
 struct UnkHyperBeamBlockLife_ovb0134 {
@@ -46,17 +61,7 @@ u32 fn_71008df930(UnkHyperBeamBlockLife_ovb0134* self) {
         UnkHyperListener_ovb0134* listener = &self->listener;
         listener->context = self;
         listener->callback = fn_71008dfe04;
-        if (WeakHandle* link = listener->link) {
-            if (UnkWeakTarget* target = link->target)
-                fn_7100a2d4d0(target, listener);
-            if (WeakHandle* p = listener->link) {
-                if (--p->ref_count == 0)
-                    p->vf_0x10();
-                listener->link = nullptr;
-            }
-        }
-        fn_710082efe8(timeline, reinterpret_cast<WeakHandle**>(reinterpret_cast<u8*>(self) + 0x3b8));
-        fn_7100a2d4c8(listener->link ? listener->link->target : nullptr, listener);
+        listener->Attach(timeline);
     }
     if (void* switcher = fn_71002b3b84(reinterpret_cast<UnkWeakTarget*>(self->owner)))
         fn_71009c0f1c(switcher, 0xa6a4b8f65b760be7);

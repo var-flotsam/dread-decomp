@@ -9,6 +9,7 @@
 #include "game/CCollisionComponent.h"
 #include "game/UnkBroadphaseObject.h"
 #include "game/UnkCollisionRecord.h"
+#include "game/UnkStruct_71008651c8_Entry.h"
 #include "game/UnkTU883.h"
 #include "game/UnkTimelineCalls.h"
 #include "game/UnkTimelineComponent.h"
@@ -46,7 +47,7 @@ void fn_71005c2500(UnkHydrogigaAI_b59a3* self) {
         UnkOut_71008651c8 found(0xf);
         CCollisionComponent_CollectRecordsBySecondaryId(reinterpret_cast<UnkStruct_71008651c8*>(container), &g_unk_71726eb438, &found);
         for (UnkStruct_71008651c8_Entry **it = found.data, **end = found.data + found.count; it != end; ++it)
-            fn_7100d35a98(*reinterpret_cast<UnkEntry**>(reinterpret_cast<char*>(*it) + 0x28), false);
+            fn_7100d35a98(static_cast<UnkEntry*>((*it)->field_0x28), false);
         fn_7100d35a98(reinterpret_cast<UnkEntry*>(fn_71008640a4(container, &g_unk_71726eb440)), true);
         found.Free();
     }

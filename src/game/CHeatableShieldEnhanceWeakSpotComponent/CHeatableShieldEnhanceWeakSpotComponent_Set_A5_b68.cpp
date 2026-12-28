@@ -8,6 +8,7 @@
 #include "game/UnkTU2553.h"
 #include "game/UnkTU794.h"
 #include "game/UnkTimelineComponent.h"
+#include "reflected/CHeatableShieldComponent.h"
 #include "types.h"
 
 struct UnkDoorLifeOwner_b56;
@@ -38,7 +39,7 @@ void CHeatableShieldEnhanceWeakSpotComponent_SetWeakSpotAimed(UnkWeakSpot_A5_b68
         return;
     self->field_0x48 = on;
     UnkDoorLifePart_b56* part = fn_71005012bc(reinterpret_cast<UnkDoorLifeOwner_b56*>(self->owner));
-    if (part && reinterpret_cast<u8*>(part)[0x20] && !fn_710086c89c(part)) {
+    if (part && reinterpret_cast<CHeatableShieldComponent*>(part)->bWantsEnabled && !fn_710086c89c(part)) {
         UnkWeakSpotDesc_A5_b68* desc = self->field_0x50;
         fn_7100d7c828(self->owner, on ? &desc->field_0x68 : &desc->field_0x78, false);
     } else {

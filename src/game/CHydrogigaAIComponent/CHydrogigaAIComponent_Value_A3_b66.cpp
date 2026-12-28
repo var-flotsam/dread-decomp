@@ -4,6 +4,7 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "../../game_s7/PropertyBagS7.h"
+#include "game/UnkAnimationComponent.h"
 #include "types.h"
 
 using base::global::CStrId;
@@ -21,8 +22,8 @@ struct UnkHydrogigaAI_A3_b66 {
 };
 
 void CHydrogigaAIComponent_PublishAndDecayValue(UnkHydrogigaAI_A3_b66* self, f32 dt) {
-    if (char* component = self->owner->field_0x220) {
-        PropertyBag* bag = reinterpret_cast<PropertyBag*>(component + 0x80);
+    if (auto* component = reinterpret_cast<UnkAnimationComponent*>(self->owner->field_0x220)) {
+        PropertyBag* bag = reinterpret_cast<PropertyBag*>(component->field_0x80);
         CStrId key("Value", true);
         fn_710033187c(bag, key, self->value);
     }

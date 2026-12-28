@@ -6,6 +6,7 @@
 #include "game/CGunComponent.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTU2553.h"
+#include "reflected/CGunComponent.h"
 #include "types.h"
 
 struct UnkGunModeSource {
@@ -20,9 +21,8 @@ struct UnkGunModeState {
     s32 kind;  // 0xb4
 };
 
-static inline s32 GunMode(char* self) {
-    u32 off = *reinterpret_cast<bool*>(self + 0x128) ? 0x118 : 0x120;
-    if (*reinterpret_cast<void**>(self + off) == nullptr)
+static inline s32 GunMode(CGunComponent* self) {
+    if ((self->use_primary ? self->primary_gun : self->secondary_gun) == nullptr)
         return 1;
     auto* state = static_cast<UnkGunModeState*>(fn_7100df5460(g_unk_7101d47310));
     if (state == nullptr)
@@ -37,10 +37,10 @@ static inline s32 GunMode(char* self) {
 }
 
 void fn_7100839cc8(char* self, bool flag) {
-    s32 mode = GunMode(self);
-    s32* current = reinterpret_cast<s32*>(self + 0x134);
-    if (*current == mode)
+    CGunComponent* component = reinterpret_cast<CGunComponent*>(self);
+    s32 mode = GunMode(component);
+    if (component->mode == mode)
         return;
-    *current = mode;
+    component->mode = mode;
     fn_7100839b00(self, flag);
 }

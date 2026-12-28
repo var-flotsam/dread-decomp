@@ -15,6 +15,7 @@
 #include "game/UnkGameManager.h"
 #include "game/UnkTU0.h"
 #include "game/UnkXformNode.h"
+#include "reflected/CCharClass.h"
 #include "types.h"
 
 using base::global::CStrId;
@@ -136,8 +137,8 @@ void fn_7100a23fd0(UnkFreezeRoomEnter_ovb0106* self, UnkFreezeActor_ovb0106* act
     }
     if (!fn_7100df5c38(g_unk_7101d47310, actor))
         return;
-    u8* manager_0x38 = reinterpret_cast<u8*>(g_unk_7101d47310) + 0x38;
+    u8* manager_0x38 = g_unk_7101d47310->field_0x38;
     ReflectedObject* c = self->owner->char_class;
     c = c && fn_710009d50c(c->refl_GetDynamicClass(), fn_71011abbd4()) ? c : nullptr;
-    fn_7100f0e98c(manager_0x38, reinterpret_cast<u8*>(c) + 0x98, self->owner->field_0x30, actor->field_0x30);
+    fn_7100f0e98c(manager_0x38, &reinterpret_cast<CCharClass*>(c)->name, self->owner->field_0x30, actor->field_0x30);
 }

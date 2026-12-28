@@ -14,6 +14,7 @@
 #include "game/CModelUpdaterComponent.h"
 #include "game/CMovementComponent.h"
 #include "game/UnkActor.h"
+#include "reflected/CDropComponent.h"
 #include "types.h"
 
 using base::math::CVector3D;
@@ -61,7 +62,7 @@ struct UnkGooplotAI_A3_b68 {
 void fn_710059aa2c(UnkGooplotAI_A3_b68* self) {
     if (self->field_0x147f0->field_0x6f0 <= 1) {
         if (char* p = fn_71004dad10(reinterpret_cast<UnkActor*>(self->owner)))
-            p[0x168] = 1;
+            reinterpret_cast<CDropComponent*>(p)->field_0x168 = true;
     }
     UnkGooplotMovement_A3_b68* movement = self->owner->field_0x218;
     typedef u32 word;
