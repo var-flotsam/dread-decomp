@@ -14,6 +14,7 @@
 #include "game/CComponent.h"
 #include "game/CShotManager/CTunableShotManager.h"
 #include "game/UnkActor.h"
+#include "game/UnkCommanderList_ovb0073.h"
 #include "game/UnkManager_71726af468.h"
 #include "game/UnkTU2702.h"
 #include "types.h"
@@ -75,11 +76,6 @@ struct UnkCommanderEntryOwner_ovb0073 {
 struct UnkCommanderEntry_ovb0073 {
     u8 pad_0x0[0x10];
     UnkCommanderEntryOwner_ovb0073* owner;  // 0x10
-};
-
-struct UnkCommanderList_ovb0073 {
-    UnkCommanderEntry_ovb0073** data;
-    u32 count;
 };
 
 UnkCommanderList_ovb0073* fn_7100459f94();

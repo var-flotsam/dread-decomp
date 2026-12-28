@@ -1,6 +1,7 @@
 // Engine unit 259: draws the queued instanced items of the current pass, binding each item (or testing its
 // state in the plain path) and issuing one set of indexed draws per matrix.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "game/UnkCmd_l1cfe44.h"
 #include "game/UnkGfxJ_b0154.h"
 #include "game/UnkTU174.h"
 #include "game/UnkTU177.h"
@@ -36,11 +37,6 @@ struct UnkItem_l1cfe44 {
     u8 field_0xa9;
     u8 pad_0xaa[0xb0 - 0xaa];
     u8 field_0xb0;
-};
-
-struct UnkCmd_l1cfe44 {
-    UnkShape_l1cfe44* shape;
-    UnkItem_l1cfe44* item;
 };
 
 static inline void BindBuffers(void* vertices, void* indices) {

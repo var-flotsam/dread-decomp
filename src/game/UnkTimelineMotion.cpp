@@ -7,6 +7,7 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/Matrix44.h"
 #include "base/reflection/UnkClassGetters.h"
+#include "game/UnkComputeDeltaEvent.h"
 #include "game/UnkTU1728.h"
 #include "game/UnkTimeline.h"
 #include "game/UnkTimelineEvent.h"
@@ -17,12 +18,6 @@
 // A displacement event (CCharClassTweakDisplacementTrack): the translation's scale.
 struct UnkDisplacementEvent : UnkTimelineEvent {
     f32 scale;
-};
-// A compute-delta event (CCharClassTweakComputeDeltaTrack): a scale per axis.
-struct UnkComputeDeltaEvent : UnkTimelineEvent {
-    f32 x;
-    f32 y;
-    f32 z;
 };
 
 

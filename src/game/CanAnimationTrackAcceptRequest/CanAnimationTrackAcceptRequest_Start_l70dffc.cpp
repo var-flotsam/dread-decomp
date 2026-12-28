@@ -9,6 +9,7 @@
 #include "base/reflection/UnkReflCast.h"
 #include "game/AnimTime.h"
 #include "game/UnkArgs_b257a.h"
+#include "game/UnkContext_l70dffc.h"
 #include "game/UnkRefObj_b257a.h"
 #include "types.h"
 
@@ -91,12 +92,6 @@ struct UnkTrackData_l70dffc {
     bool field_0x168;
     u8 pad_0x169[3];
     u32 layers;  // 0x16c
-};
-
-struct UnkContext_l70dffc {
-    UnkTrackData_l70dffc* track;
-    u64 field_0x8;
-    u64 field_0x10;
 };
 
 // What the new instance is started with.

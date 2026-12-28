@@ -15,6 +15,8 @@
 #include "base/reflection/UnkReflCast.h"
 #include "game/CAnimationComponent.h"
 #include "game/UnkAnimationComponent.h"
+#include "game/UnkContactShape_ovb0048.h"
+#include "game/UnkContact_ovb0048.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkMotionRule.h"
 #include "game/UnkTU1141.h"
@@ -111,17 +113,6 @@ void fn_71010d17c0(UnkMovement_ovb0048* self) {
     self->field_0x20c = y;
     self->field_0x210 = z;
 }
-
-struct UnkContactShape_ovb0048 {
-    u8 pad_0x0[0x10];
-    void* field_0x10;
-};
-
-struct UnkContact_ovb0048 {
-    UnkContactShape_ovb0048* shape;
-    u8 pad_0x8[0x18];
-    f32 normal_x, normal_y, normal_z;  // 0x20
-};
 
 static inline base::math::Vector3 Cross(f32 ax, f32 ay, f32 az, f32 bx, f32 by, f32 bz) {
     base::math::Vector3 r;

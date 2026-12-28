@@ -7,15 +7,11 @@
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "game/CPickableComponent.h"
+#include "game/UnkCollectList_ovb0065Node.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTU341.h"
 #include "game/UnkTU604.h"
 #include "types.h"
-
-struct UnkCollectList_ovb0065Node {
-    u64 value;
-    UnkCollectList_ovb0065Node* next;
-};
 
 struct UnkCollectList_ovb0065 : base::UnkVtableList<UnkCollectList_ovb0065Node> {
     using Node = UnkCollectList_ovb0065Node;

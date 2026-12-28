@@ -5,6 +5,7 @@
 #include <string.h>
 
 #include "base/math/CVector.h"
+#include "game/UnkCmd_l1cfe44.h"
 #include "game/UnkGfxJ_b0154.h"
 #include "game/UnkTU174.h"
 #include "game/UnkTU177.h"
@@ -51,11 +52,6 @@ struct UnkItem_l1cfe44 {
     u8 field_0xa9;
     u8 pad_0xaa[0xb0 - 0xaa];
     u8 field_0xb0;
-};
-
-struct UnkCmd_l1cfe44 {
-    UnkShape_l1cfe44* shape;
-    UnkItem_l1cfe44* item;
 };
 
 // The model of a batch: one instance buffer per frame in flight, and the frame each was filled in.

@@ -3,16 +3,12 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/CVectorOps.h"
 #include "game/CCharacterMovement.h"
+#include "game/UnkContact_l9778e8.h"
 #include "types.h"
 
 struct UnkCharacterMovement_l9778e8 {
     u8 pad_0x0[0x3f8];
     u8 field_0x3f8;
-};
-
-struct UnkContact_l9778e8 {
-    u8 pad_0x0[0x20];
-    base::math::CVector3D normal;
 };
 
 struct UnkMoveState_l9778e8 {

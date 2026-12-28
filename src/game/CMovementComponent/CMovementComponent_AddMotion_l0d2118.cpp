@@ -10,6 +10,8 @@
 #include "game/CAnimationComponent.h"
 #include "game/CMovementComponent.h"
 #include "game/UnkAnimationComponent.h"
+#include "game/UnkContactShape_ovb0048.h"
+#include "game/UnkContact_ovb0048.h"
 #include "game/UnkTU54.h"
 #include "game/UnkXformNode.h"
 #include "reflected/CCharClassProjectDisplacementOnFloorTrack.h"
@@ -80,17 +82,6 @@ Vector3 fn_71010d23c4(UnkMoveComp_l0d23c4* self, const Vector3* floor, const Vec
         result.y = move->y + result.y;
     return result;
 }
-
-struct UnkContactShape_ovb0048 {
-    u8 pad_0x0[0x10];
-    void* field_0x10;
-};
-
-struct UnkContact_ovb0048 {
-    UnkContactShape_ovb0048* shape;
-    u8 pad_0x8[0x18];
-    f32 normal_x, normal_y, normal_z;  // 0x20
-};
 
 struct UnkRootMotionOwner_l0d2118 {
     u8 pad_0x0[0x220];

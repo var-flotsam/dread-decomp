@@ -9,6 +9,7 @@
 #include "game/CCharacterMovement.h"
 #include "game/CLifeComponent.h"
 #include "game/UnkCollisionRecord.h"
+#include "game/UnkContactPoint_ov110.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTU0.h"
 #include "game/UnkTU2510.h"
@@ -22,9 +23,6 @@ struct UnkPlayer;
 struct UnkFlagged;
 struct UnkShape;
 struct UnkBox2D;
-struct UnkContactPoint_ov110 {
-    u8 data[0x2c];
-};
 template <u32 N>
 struct UnkContactBuffer {
     u32 count;

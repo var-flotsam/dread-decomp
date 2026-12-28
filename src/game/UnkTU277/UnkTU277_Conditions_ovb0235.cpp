@@ -5,24 +5,9 @@
 // reserved, each condition appended).
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
+#include "game/UnkConditionList_b0235.h"
+#include "game/UnkCondition_b0235.h"
 #include "types.h"
-
-// A condition. The destructor makes it non-trivially copyable, so the array's growth moves its
-// elements one by one (a block copy each).
-struct UnkCondition_b0235 {
-    u64 key;       // 0x0
-    u64 field_0x8;
-    u32 kind;      // 0x10
-    u32 field_0x14;
-
-    ~UnkCondition_b0235() {}
-};
-
-struct UnkConditionList_b0235 {
-    u8 pad_0x0[0x10];
-    UnkCondition_b0235* data;  // 0x10
-    u32 count;                 // 0x18
-};
 
 // Removes the first condition equal to `key`, shifting the later ones down.
 void fn_71001f9d74(UnkConditionList_b0235* self, const UnkCondition_b0235* key) {

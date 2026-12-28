@@ -3,15 +3,9 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
+#include "game/UnkColor4f.h"
+#include "game/UnkColorBytes4f.h"
 #include "types.h"
-
-struct UnkColor4f {
-    f32 r, g, b, a;
-};
-
-struct UnkColorBytes4f {
-    f32 r, g, b, a;
-};
 
 u32 fn_7100002c40(const UnkColor4f* c);
 UnkColorBytes4f fn_7100002c00(u32 packed);
