@@ -144,7 +144,7 @@ static inline void SetStringValue(CBlackboard* blackboard, const CStrId& section
 // of the original's instructions are covered.
 bool fn_7100ec32c0(UnkPlayReport* self, bool fixed_mode) {
     UnkGameManager* gm = g_unk_7101d47310;
-    CBlackboard* profile = reinterpret_cast<CBlackboard*>(reinterpret_cast<char*>(gm) + 0x820);
+    CBlackboard* profile = &gm->field_0x820;
     f32 time_a = fn_7100dfd15c(gm);
     f32 time_b = fn_7100dffc44(g_unk_7101d47310);
     s32 count = 0;

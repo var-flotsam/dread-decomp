@@ -12,6 +12,8 @@
 #include "game/UnkTU1102.h"
 #include "game/UnkXParasiteAI.h"
 #include "game/UnkTU2553.h"
+#include "reflected/CXParasiteGoSpawnBehavior.h"
+#include "reflected/CXParasiteGoTransformBehavior.h"
 #include "types.h"
 
 using base::global::CStrId;
@@ -46,11 +48,15 @@ void fn_71006ea210(UnkXParasiteAI* self, UnkParasiteBehavior_b0282* behavior) {
         weights->weight_1 = behavior->param_0x1c;
     s32 kind = behavior->vf_0x18();
     if (kind == 4) {
-        u8* cast = fn_710009d50c(behavior->refl_GetDynamicClass(), fn_71007cc85c()) ? reinterpret_cast<u8*>(behavior) : nullptr;
-        fn_71006ea584(self, cast + 0x20);
+        auto* cast = fn_710009d50c(behavior->refl_GetDynamicClass(), fn_71007cc85c())
+                         ? reinterpret_cast<CXParasiteGoSpawnBehavior*>(behavior)
+                         : nullptr;
+        fn_71006ea584(self, &cast->tSpawnPoints);
     } else if (kind == 5) {
-        u8* cast = fn_710009d50c(behavior->refl_GetDynamicClass(), fn_71007ccf84()) ? reinterpret_cast<u8*>(behavior) : nullptr;
-        fn_71006ea584(self, cast + 0x60);
+        auto* cast = fn_710009d50c(behavior->refl_GetDynamicClass(), fn_71007ccf84())
+                         ? reinterpret_cast<CXParasiteGoTransformBehavior*>(behavior)
+                         : nullptr;
+        fn_71006ea584(self, &cast->tToSpawnPoints);
         UnkGameManager* manager = g_unk_7101d47310;
         UnkWeakTarget* entity;
         {

@@ -120,8 +120,8 @@ struct UnkBlockOwner133_ovb0168 {
 };
 
 bool fn_71001462b0(void** base2, UnkBlock133_ovb0168* out) {
-    if (reinterpret_cast<char*>(base2) + 0x20 != reinterpret_cast<char*>(out)) {
-        UnkBlockOwner133_ovb0168* self = reinterpret_cast<UnkBlockOwner133_ovb0168*>(reinterpret_cast<char*>(base2) - 0x20);
+    UnkBlockOwner133_ovb0168* self = reinterpret_cast<UnkBlockOwner133_ovb0168*>(reinterpret_cast<char*>(base2) - 0x20);
+    if (&self->block != out) {
         // Keeps the object's address as computed (not folded into the compare's operand).
         asm("" : "+r"(self));
         for (u32 i = 0; i < 23; i++)

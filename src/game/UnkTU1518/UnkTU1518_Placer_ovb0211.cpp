@@ -6,6 +6,7 @@
 #include "base/math/CVector4D.h"
 #include "base/math/CVectorOps.h"
 #include "game/UnkMatrix44_7100078c9c.h"
+#include "game/UnkModel.h"
 #include "game/UnkRenderManager.h"
 #include "game/UnkTU127.h"
 #include "game/UnkTU315.h"
@@ -62,11 +63,11 @@ struct UnkTargetSlots_b0211 {
 
 struct UnkTargetOwner_b0211 {
     u8 pad_0x0[0x18];
-    u8* slots;  // 0x18
+    UnkModel* slots;  // 0x18
 };
 
 static inline UnkTargetBlock_b0211* Block(UnkTargetOwner_b0211* self) {
-    UnkTargetSlots_b0211* s = *reinterpret_cast<UnkTargetSlots_b0211**>(self->slots + 0x138);
+    UnkTargetSlots_b0211* s = reinterpret_cast<UnkTargetSlots_b0211*>(self->slots->field_0x138);
     return *s->table->block;
 }
 

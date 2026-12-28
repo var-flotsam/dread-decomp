@@ -3,12 +3,14 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "base/reflection/ReflectedAttributes.h"
+#include "base/reflection/UnkReflTypedPtr.h"
 #include "base/reflection/UnkReflValue.h"
 #include "game/UnkStrIdToIdMap.h"
 #include "game/UnkTU2604.h"
 #include "types.h"
 
 using base::global::CStrId;
+using base::reflection::UnkReflTypedPtr;
 using base::reflection::UnkReflValue;
 
 struct UnkKeyData_A6_b63r {
@@ -19,7 +21,7 @@ struct UnkKeyData_A6_b63r {
 
 template <u32 MapOffset, UnkStrIdToIdNode* (*Erase)(UnkStrIdToIdMap*, const CStrId*)>
 static inline UnkReflValue RemoveById_A6_b63(char* obj, UnkReflValue* const* args) {
-    char* target = *reinterpret_cast<char**>(obj + 8);
+    char* target = static_cast<char*>(reinterpret_cast<UnkReflTypedPtr*>(obj)->ptr);
     asm("" ::: "memory");  // the object is read before the argument
     UnkReflValue* arg = args[0];
     const CStrId* id;

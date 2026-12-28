@@ -27,7 +27,8 @@ struct UnkThermalValue_b0237 {
 static_assert(__builtin_offsetof(UnkThermalValue_b0237, field_0x40) == 0x40, "UnkThermalValue_b0237 layout");
 
 struct UnkThermalSlot_b0237 {
-    u8 storage[0x50];
+    u8 storage[8];
+    u8 field_0x8[0x48];
     u32 kind;  // 0x50
 };
 
@@ -38,7 +39,7 @@ static inline u32* ThermalFirst(UnkThermalSlot_b0237* slot) {
 }
 
 static inline UnkThermalValue_b0237* ThermalSecond(UnkThermalSlot_b0237* slot) {
-    UnkThermalValue_b0237* inline_value = reinterpret_cast<UnkThermalValue_b0237*>(slot->storage + 8);
+    UnkThermalValue_b0237* inline_value = reinterpret_cast<UnkThermalValue_b0237*>(slot->field_0x8);
     if (slot->kind == 2)
         return *reinterpret_cast<UnkThermalValue_b0237**>(inline_value);
     return inline_value;

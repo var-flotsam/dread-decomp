@@ -24,7 +24,7 @@ struct UnkTrackWorld_b260 {
 struct UnkTargetSlot_b260 {
     u32 index;       // 0x37fc8
     f32 position[3]; // 0x37fcc
-    u8 unk_0x10[0x14];
+    u8 unk_0x10[4];
     u8 field_0x37fdc;
 };
 
@@ -59,14 +59,14 @@ bool fn_7100704a1c(UnkTrackSelf_b260* self, f32 range, f32 offset) {
         self->world[0x37fdc] = 1;
         return true;
     }
-    u32* slot = reinterpret_cast<u32*>(self->world + 0x37fc8);
-    u32 index = slot[0];
+    UnkTargetSlot_b260* slot = reinterpret_cast<UnkTargetSlot_b260*>(self->world + 0x37fc8);
+    u32 index = slot->index;
     if (index == (u32)-1)
         return false;
     UnkTrackEntry_b260* entry = &reinterpret_cast<UnkTrackWorld_b260*>(self->world)->entries[index];
     if (entry->field_0x1a != -1 && entry->field_0x36 != -1)
         return false;
-    f32 px = reinterpret_cast<f32*>(slot)[1], py = reinterpret_cast<f32*>(slot)[2], pz = reinterpret_cast<f32*>(slot)[3];
+    f32 px = slot->position[0], py = slot->position[1], pz = slot->position[2];
     UnkTrackBody_b260* body = self->body;
     f32 bx = body->x, by = body->y, bz = body->z;
     f32 dx = px - bx;
