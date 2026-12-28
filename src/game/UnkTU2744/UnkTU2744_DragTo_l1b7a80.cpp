@@ -7,21 +7,10 @@
 #include "game/UnkGuiDisplayObject.h"
 #include "game/UnkGuiEvent.h"
 #include "game/UnkGuiRoot.h"
+#include "game/UnkGuiRootDrag.h"
 #include "game/UnkTU2747.h"
 #include "game_s2/WeakHandle.h"
 #include "types.h"
-
-// The drag state of the GUI root (the members after its focus handles).
-struct UnkGuiRootDrag {
-    u8 pad_0x0[0x242];
-    bool dragging;       // 0x242
-    u8 pad_0x243;
-    f32 offset_x;        // 0x244
-    f32 offset_y;        // 0x248
-    u8 pad_0x24c[0x14];
-    WeakHandle* dragged;  // 0x260
-};
-static_assert(__builtin_offsetof(UnkGuiRootDrag, dragged) == 0x260, "UnkGuiRootDrag placeholder layout");
 
 // The dragged object's further virtual functions.
 struct UnkGuiDraggable : UnkGuiDisplayObject {

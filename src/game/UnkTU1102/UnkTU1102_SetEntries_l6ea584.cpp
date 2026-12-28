@@ -4,6 +4,8 @@
 #include <new>
 
 #include "game/CAISmartObjectComponent.h"
+#include "game/UnkHandleRef_ea584.h"
+#include "game/UnkHandleSlot_ea584.h"
 #include "game/UnkTU1102.h"
 #include "game/UnkTU365.h"
 #include "game/UnkXParasiteAI.h"
@@ -23,20 +25,6 @@ struct UnkPartList_ea584 {
     u32 count;
 };
 
-// A counted reference to a weak handle, held while it is appended.
-struct UnkHandleRef_ea584 {
-    WeakHandle* handle;
-
-    explicit UnkHandleRef_ea584(WeakHandle* p) : handle(p) {
-        if (handle)
-            ++handle->ref_count;
-    }
-    ~UnkHandleRef_ea584() {
-        if (handle && --handle->ref_count == 0)
-            handle->vf_0x10();
-    }
-};
-
 // The weak handle of `target`, created on first use (GetWeakHandle with the count set before the
 // vtable, the order this unit stores them in).
 static inline WeakHandle* WeakHandleOf(UnkWeakTarget* target) {
@@ -53,22 +41,6 @@ static inline WeakHandle* WeakHandleOf(UnkWeakTarget* target) {
     }
     return handle;
 }
-
-// A slot of the entries: a counted reference to a weak handle.
-struct UnkHandleSlot_ea584 {
-    WeakHandle* handle;
-
-    void Assign(WeakHandle* p) {
-        if (p) {
-            ++p->ref_count;
-            if (WeakHandle* old = handle) {
-                if (--old->ref_count == 0)
-                    old->vf_0x10();
-            }
-            handle = p;
-        }
-    }
-};
 
 static inline void AppendHandle(base::global::CRntVector<WeakHandle*>& list, const UnkHandleRef_ea584& value) {
     u32 n = list.count;

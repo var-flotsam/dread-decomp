@@ -11,6 +11,8 @@
 #include "game/UnkAirMoveState_B71a6.h"
 #include "game/UnkAirRequest_B71a6.h"
 #include "game/UnkGameBlackboard.h"
+#include "game/UnkGunSlot_l97e088.h"
+#include "game/UnkGun_l97e088.h"
 #include "game/UnkItemProperties.h"
 #include "game/UnkOwner_l97e088.h"
 #include "game/UnkTU1450.h"
@@ -22,16 +24,6 @@ struct UnkMovement_l97e088 {
     u8 pad_0x0[0x280];
     u8 field_0x280[0x2d18 - 0x280];
     base::UnkCountedArray<UnkAirMoveState_B71a6*, 15> states;  // 0x2d18
-};
-
-struct UnkGunSlot_l97e088 {
-    u8 pad_0x0[0x10];
-    UnkTarget1449* target;
-};
-
-struct UnkGun_l97e088 {
-    u8 pad_0x0[0x1888];
-    UnkGunSlot_l97e088* slot;
 };
 
 struct UnkHandler_l97e088;

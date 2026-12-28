@@ -7,16 +7,13 @@
 #include "base/global/CStrId.h"
 #include "game/CBlackboard.h"
 #include "game/CHeatableShieldComponent.h"
+#include "game/UnkHeatableValue_0xd0.h"
 #include "game/UnkTU1323.h"
 #include "game/UnkTU218.h"
 #include "types.h"
 
 using base::global::CStrId;
 
-// As src/game/CHeatableShieldComponent/CHeatableShieldComponent_Reserve_b52.cpp has it.
-struct UnkHeatableValue_0xd0 {
-    u8 raw[0xd0];
-};
 void fn_710086df48(UnkHeatableValue_0xd0* self);  // default constructor
 void fn_710086da20(UnkPropertyArrays* self, u32 capacity);
 

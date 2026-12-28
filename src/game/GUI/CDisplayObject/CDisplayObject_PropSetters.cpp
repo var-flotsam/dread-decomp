@@ -5,6 +5,7 @@
 // own dirty flag at +8). Each returns an empty result of kind 2.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkGuiDisplayObject.h"
+#include "game/UnkGuiOwner_gdo.h"
 #include "game/UnkTU2747.h"
 #include "types.h"
 
@@ -23,11 +24,6 @@ struct UnkValueSource_gdo {
 struct UnkResult_0x18_gdo {
     u64 empty[2];
     u64 kind_and_flag;
-};
-
-struct UnkGuiOwner_gdo {
-    u8 unk_0x0[8];
-    UnkGuiDisplayObject* target;
 };
 
 // A parameter block: a dirty flag at +8, then the values.

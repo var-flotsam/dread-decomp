@@ -23,6 +23,7 @@
 #include "game/UnkGameBlackboard.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkGameManagerIdTable.h"
+#include "game/UnkGunReleaseArgs_ovb0091.h"
 #include "game/UnkItemProperties.h"
 #include "game/UnkTU1501.h"
 #include "game/UnkTU2553.h"
@@ -168,11 +169,6 @@ void fn_710083c17c(UnkGun_ovb0091* self);
 // base::global::CRntVector<void*>::GrowAt, out of line.
 void** fn_7100841e10(base::global::CRntVector<void*>* self, u32 index);
 
-struct UnkGunReleaseArgs_ovb0091 {
-    s32 mode;
-    bool full;
-    bool field_0x5;
-};
 struct UnkSecondaryGun_l83b83c;  // the gun it adds (CGunComponent_AddSecondary_l83b83c.cpp)
 UnkSecondaryGun_l83b83c* CGunComponent_CreateGunByTypeNameAndAddToSlot(char* self, const char* a, const char* b, const char* c, f32 value, const char* d,
                    const char* e, const char* f, const char* g, const char* h, s32 i, s32 j);

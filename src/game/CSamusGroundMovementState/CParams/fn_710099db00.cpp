@@ -12,6 +12,9 @@
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkGameManagerIdTable.h"
+#include "game/UnkGroundRequestBase_l99db00.h"
+#include "game/UnkGroundSpeed_l99db00.h"
+#include "game/UnkGroundTrack_l99db00.h"
 #include "game/UnkSamusGroundState.h"
 #include "game/UnkTU1455.h"
 #include "game/UnkTU1730.h"
@@ -25,17 +28,6 @@ struct UnkPlayer;
 struct UnkSpeedBoosterTunable_l99db00 {
     u8 pad_0x0[0x30];
     f32 field_0x30;  // the speed factor while the speed booster runs
-};
-
-struct UnkGroundRequestBase_l99db00 {
-    void* vtable;
-    UnkGroundRequestBase_l99db00() { vtable = g_unk_7101a22cb8 + 2; }
-};
-
-// The request's speed: x the facing speed.
-struct UnkGroundSpeed_l99db00 {
-    f32 x;
-    f32 y;
 };
 
 struct UnkGroundRequest_l99db00 : UnkGroundRequestBase_l99db00 {
@@ -53,14 +45,6 @@ struct UnkGroundRequest_l99db00 : UnkGroundRequestBase_l99db00 {
     }
 };
 static_assert(__builtin_offsetof(UnkGroundRequest_l99db00, mode) == 0x38, "layout");
-
-// The track that fills the request in.
-struct UnkGroundTrack_l99db00 {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10();
-    virtual void vf_0x18(ActionInsertRequest* params);
-};
 
 struct UnkAnimEntry_l99db00 {
     u8 pad_0x0[0x34];

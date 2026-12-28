@@ -1,6 +1,7 @@
 // Passes the weak handle of `target` (created on first use) to a handler as a reference held for
 // the call.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "game/UnkHeldHandle.h"
 #include "game_s2/WeakHandle.h"
 
 void fn_7100c77fec(void* self, WeakHandle** ref);
@@ -33,22 +34,6 @@ struct UnkHandleList_c782d0 {
     u8 unk_0x0[0x10];
     WeakHandle** data;
     u32 count;
-};
-
-struct UnkHeldHandle {
-    WeakHandle* ptr;
-
-    explicit UnkHeldHandle(WeakHandle* p) : ptr(p) {
-        if (p)
-            ++p->ref_count;
-    }
-    ~UnkHeldHandle() {
-        if (WeakHandle* p = ptr) {
-            if (--p->ref_count == 0)
-                p->vf_0x10();
-        }
-    }
-    UnkWeakTarget* Get() const { return ptr ? ptr->target : nullptr; }
 };
 
 // NON_MATCHING(minor): the null-handle flag is tested with cbz instead of tbz.
