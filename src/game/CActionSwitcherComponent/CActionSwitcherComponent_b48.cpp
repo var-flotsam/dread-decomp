@@ -40,10 +40,7 @@ static inline void SetSectionBool(CBlackboard* blackboard, const CStrId& section
 }
 
 struct UnkActionSwitcherValue_b48 {
-    union {
-        CStrId id;
-        UnkPropertyName name;
-    };
+    CStrId id;
     u64 field_0x8;
 };
 
@@ -62,10 +59,7 @@ struct UnkActionSwitcherDef_b48 {
 
 struct UnkActionSwitcher_b48 {
     u8 pad_0x0[0x30];
-    union {
-        UnkWeakTarget* owner;
-        UnkActionSwitcherOwner_b48* owner_actor;
-    };
+    UnkActionSwitcherOwner_b48* owner;
     u8 pad_0x38[0x18];
     UnkActionSwitcherValue_b48* values;
     u64* keys;
@@ -91,7 +85,7 @@ struct UnkActionSwitcher_b48 {
         }
         UnkActionSwitcherValue_b48* v = values;
         *value = on;
-        SetSectionBool(blackboard, section_id, &v[index].name, value);
+        SetSectionBool(blackboard, section_id, reinterpret_cast<UnkPropertyName*>(&v[index].id), value);
     }
 };
 
@@ -117,7 +111,7 @@ void CActionSwitcherComponent_RestoreStateFromBlackboard(UnkActionSwitcher_b48* 
         if (fn_710006d11c(section, &values[index].id, on) && *on) {
             fn_7100875ed0(self, true, true);
             if (self->def->notify) {
-                if (void* object = fn_71002b3b84(self->owner))
+                if (void* object = fn_71002b3b84(reinterpret_cast<UnkWeakTarget*>(self->owner)))
                     fn_71009c0f1c(object, 0xb0c1699f8b57b14b);
             }
         }
@@ -126,7 +120,7 @@ void CActionSwitcherComponent_RestoreStateFromBlackboard(UnkActionSwitcher_b48* 
 
 void CActionSwitcherComponent_SwitchOnWhenProgressReachesOne(UnkActionSwitcher_b48* self, f32 progress) {
     if (self->def->animate)
-        fn_710117ad18(self->owner_actor->animation, false, progress);
+        fn_710117ad18(self->owner->animation, false, progress);
     if (!self->on && progress == 1.0f) {
         fn_7100875ed0(self, true, false);
         bool value;
@@ -136,7 +130,7 @@ void CActionSwitcherComponent_SwitchOnWhenProgressReachesOne(UnkActionSwitcher_b
 
 void CActionSwitcherComponent_ApplyProgressAndSwitchOffBelowOne(UnkActionSwitcher_b48* self, f32 progress) {
     if (self->def->animate)
-        fn_710117ad18(self->owner_actor->animation, false, progress);
+        fn_710117ad18(self->owner->animation, false, progress);
     if (self->on && progress < 1.0f) {
         fn_7100875ed0(self, false, false);
         bool value;

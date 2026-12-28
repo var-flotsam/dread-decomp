@@ -19,10 +19,7 @@ struct UnkMushroomOwner_b54 {
 
 struct UnkMushroomPlatform_b54 {
     u8 pad_0x0[0x30];
-    union {
-        UnkMushroomOwner_b54* owner;
-        UnkWeakTarget* weak_owner;
-    };
+    UnkMushroomOwner_b54* owner;
     u8 pad_0x38[0x468 - 0x38];
     u32 field_0x468;
     u32 field_0x46c;
@@ -41,7 +38,7 @@ void fn_710088bf64(UnkMushroomPlatform_b54* self) { SendUnlessPlaying_b54(self, 
 
 void fn_710088bbbc(UnkMushroomPlatform_b54* self) {
     SendUnlessPlaying_b54(self, 0xb12cbc38a8207d70);
-    if (void* target = fn_71002b3b84(self->weak_owner))
+    if (void* target = fn_71002b3b84(reinterpret_cast<UnkWeakTarget*>(self->owner)))
         fn_71009c0f1c(target, 0xa2f2cc13b58b67b4);
     self->field_0x468 = self->field_0x46c;
 }

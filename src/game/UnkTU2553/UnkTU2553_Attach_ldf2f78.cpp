@@ -17,9 +17,7 @@ struct UnkScriptNameData_ldf2f78 {
     u8 pad_0x0[0x10];
     const char* str;  // 0x10
     u8 pad_0x18[0x2c];
-    union {
-        s32 use_count;  // 0x44
-    };
+    s32 use_count;  // 0x44
 };
 
 // A pooled name: reading its text counts a use.

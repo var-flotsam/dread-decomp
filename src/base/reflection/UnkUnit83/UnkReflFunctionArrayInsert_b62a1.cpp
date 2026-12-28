@@ -97,7 +97,7 @@ void fn_71000dd958(UnkKeyedArray<UnkReflFunctionData>* self, const CStrId* name,
         fn_7100097f80(self, self->step + self->count);
     CStrId* key = &self->keys[self->count];
     StringPoolEntry* data = name->data;
-    __builtin_memcpy(key, &data, sizeof(data));
+    key->data = data;
     if (&g_string_pool->empty != data)
         ++data->ref_count;
     new (&self->data[self->count]) UnkReflFunctionData(static_cast<UnkReflFunctionData&&>(*value));

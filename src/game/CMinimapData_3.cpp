@@ -210,11 +210,10 @@ struct UnkMinimapKeyedItem3 {
 };
 static_assert(sizeof(UnkMinimapKeyedItem3) == 0x60, "layout");
 
-// Copies a key into its slot, bitwise (the original reloads the count after the store); a string
-// id also takes a reference.
+// Copies a key into its slot; a string id also takes a reference.
 static inline void CopyKey(base::global::CStrId* slot, const base::global::CStrId* key) {
     base::global::StringPoolEntry* data = key->data;
-    __builtin_memcpy(slot, &data, sizeof(data));
+    slot->data = data;
     if (&g_string_pool->empty != data)
         ++data->ref_count;
 }
@@ -233,7 +232,7 @@ struct UnkMinimapKeyedItems {
     u32 step;
 
     // Appends `item` (moved) under `key`; returns the new item. `grow` grows both arrays.
-    __attribute__((always_inline)) Item* Add(void (*grow)(void*, u32), const Key* key, Item* item) {
+    Item* Add(void (*grow)(void*, u32), const Key* key, Item* item) {
         if (count == capacity)
             grow(this, step + count);
         CopyKey(&keys[count], key);
@@ -361,7 +360,7 @@ struct UnkMinimapAreaItem {
     UnkMinimapPath path0;  // +0x78
     UnkMinimapPath path1;  // +0xd8
 
-    __attribute__((always_inline)) UnkMinimapAreaItem(const UnkMinimapAreaItem& other)
+    UnkMinimapAreaItem(const UnkMinimapAreaItem& other)
         : name(other.name), field_0x8(other.field_0x8), item(other.item), field_0x60(other.field_0x60),
           field_0x64(other.field_0x64), field_0x68(other.field_0x68), field_0x6c(other.field_0x6c),
           field_0x70(other.field_0x70), path0(other.path0), path1(other.path1) {}

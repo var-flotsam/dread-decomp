@@ -16,10 +16,7 @@ struct UnkCaterzillaSegment_b52 {
     u8 field_0x3dd;
     u8 field_0x3de;
     u8 pad_0x3df[0x420 - 0x3df];
-    // A union member: no type-based alias info, so the original reloads it after every byte store.
-    union {
-        UnkCaterzillaSegment_b52* next;
-    };
+    UnkCaterzillaSegment_b52* next;
     u8 pad_0x428[8];
     u8 field_0x430;
 };

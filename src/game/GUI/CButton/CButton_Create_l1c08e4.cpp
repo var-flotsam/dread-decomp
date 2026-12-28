@@ -58,7 +58,10 @@ struct UnkGuiButton_l1c08e4 : UnkGuiDisplayObject {
     UnkGuiDisplayObject* label;   // 0x280
     bool field_0x288;
     u8 pad_0x289[0x3];
-    u8 field_0x28c[0x15];
+    f32 field_0x28c;
+    void* field_0x290;
+    void* field_0x298;
+    bool field_0x2a0;
 };
 static_assert(__builtin_offsetof(UnkGuiButton_l1c08e4, field_0x28c) == 0x28c, "UnkGuiButton layout");
 
@@ -78,7 +81,10 @@ static inline void Construct_l1c08e4(UnkGuiButton_l1c08e4* self) {
     self->sprite = nullptr;
     self->label = nullptr;
     self->field_0x288 = true;
-    __builtin_memset(self->field_0x28c, 0, sizeof(self->field_0x28c));
+    self->field_0x28c = 0.0f;
+    self->field_0x290 = nullptr;
+    self->field_0x298 = nullptr;
+    self->field_0x2a0 = false;
 }
 
 static inline void Setup_l1c08e4(UnkGuiRoot* root, UnkGuiDisplayObject* object, const CStrId& name) {

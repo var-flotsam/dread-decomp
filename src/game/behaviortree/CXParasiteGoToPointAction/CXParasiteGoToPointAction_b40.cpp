@@ -4,6 +4,7 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
+#include "base/math/CVector.h"
 #include "game/UnkBehaviorTree.h"
 #include "game/UnkTU1095.h"
 #include "types.h"
@@ -13,7 +14,14 @@ struct UnkXParasiteGoToPointAction : UnkBehaviorTreeNodeBase {
     base::global::StringPoolEntry* field_0x30;
     base::global::StringPoolEntry* field_0x38;
     u8 pad_0x40[4];
-    u8 field_0x44[0x2d];
+    base::math::CVector3D field_0x44;
+    base::math::CVector3D field_0x50;
+    f32 fMotionSpeed;
+    f32 fAccelerationForce;
+    f32 fBrakeForce;
+    f32 fBrakeDistance;
+    f32 fTurningForce;
+    bool field_0x70;
     u8 pad_0x71[3];
     u32 field_0x74;
     base::global::CRntVector<void*> field_0x78;
@@ -31,7 +39,14 @@ void fn_71006e2404(UnkXParasiteGoToPointAction* self) {
     self->vtable = g_unk_7101a69e10 + 2;
     InitEmpty_xp(&self->field_0x30);
     InitEmpty_xp(&self->field_0x38);
-    __builtin_memset(self->field_0x44, 0, sizeof(self->field_0x44));
+    self->field_0x44 = {};
+    self->field_0x50 = {};
+    self->fMotionSpeed = 0.0f;
+    self->fAccelerationForce = 0.0f;
+    self->fBrakeForce = 0.0f;
+    self->fBrakeDistance = 0.0f;
+    self->fTurningForce = 0.0f;
+    self->field_0x70 = false;
     self->field_0x74 = 0;
     new (&self->field_0x78) base::global::CRntVector<void*>(0xf);
 }

@@ -13,9 +13,7 @@ struct UnkUnit1134Player_b68a4 {
     virtual void vf_0x0();
     virtual void vf_0x8();
     virtual void vf_0x10();
-    union {
-        s32 ref_count;
-    };
+    s32 ref_count;
     void* current;  // 0x10
     u8 pad_0x18[0x4c];
     f32 field_0x64;

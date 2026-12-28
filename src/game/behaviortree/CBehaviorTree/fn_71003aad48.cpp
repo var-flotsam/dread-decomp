@@ -18,9 +18,7 @@ struct UnkNode_71003aad48 {
 
 struct UnkStruct_71003aad48 {
     u8 pad_0x0[0x20];
-    union {  // no type-based alias info: reloaded after the node's link is stored
-        u32 count;
-    };
+    u32 count;
     UnkNode_71003aad48* head;
     UnkNode_71003aad48* tail;
     base::IAllocator* allocator;

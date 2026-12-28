@@ -3,6 +3,7 @@
 // track gets the AI's value; the enemy movement then gets its parameter blocks.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
+#include "base/math/CVector.h"
 #include "base/math/Matrix44.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
@@ -124,9 +125,11 @@ struct UnkMovementParams_l67a1f8 {
     u8 pad_0xd[7];
     u8 field_0x14;
     u8 pad_0x15[3];
-    u8 field_0x18[13];
+    base::math::CVector3D field_0x18;
+    bool field_0x24;
     u8 pad_0x25[3];
-    u8 field_0x28[13];
+    base::math::CVector3D field_0x28;
+    bool field_0x34;
     u8 pad_0x35[3];
     u32 field_0x38;
     u8 field_0x3c;
@@ -184,8 +187,10 @@ void fn_710067a1f8(UnkSabotoruAI_l67a1f8* self) {
         UnkMovementParams_l67a1f8 params;
         params.field_0xc = 0;
         params.field_0x14 = 0;
-        __builtin_memset(params.field_0x18, 0, 13);
-        __builtin_memset(params.field_0x28, 0, 13);
+        params.field_0x18 = {};
+        params.field_0x24 = false;
+        params.field_0x28 = {};
+        params.field_0x34 = false;
         params.vtable = g_unk_7101a2e208 + 2;
         params.field_0x38 = 3;
         params.field_0x3c = 0;

@@ -332,9 +332,12 @@ void fn_71010c7de4(UnkEnemyMovement_7de4* self, void* xform, const u32* changed)
     params.field_0x8.has = false;
     params.field_0x10.has = false;
     params.kind = 0;
-    __builtin_memset(&params.field_0x28, 0, 13);
+    params.field_0x28.value = {};
+    params.field_0x28.has = false;
     base::math::Vector3 dir = self->vf_0x370();
-    __builtin_memcpy(&params.field_0x18.value, &dir, sizeof(CVector3D));
+    params.field_0x18.value.x = dir.x;
+    params.field_0x18.value.y = dir.y;
+    params.field_0x18.value.z = dir.z;
     params.field_0x18.has = true;
     fn_71010c7e6c(reinterpret_cast<UnkEffectSink*>(self), &params, 0);
 }
@@ -892,15 +895,11 @@ struct UnkLockedListPending {
     base::global::CRntVector<UnkPendingElem> pending_add;     // 0x0
     base::global::CRntVector<UnkPendingElem> pending_remove;  // 0x28
     base::global::CRntVector<void*> items;                    // 0x50
-    union {
-        s32 lock;  // 0x78
-    };
+    s32 lock;  // 0x78
 };
 
 struct UnkLockedListLock {
-    union {
-        UnkLockedListPending* list;
-    };
+    UnkLockedListPending* list;
 };
 
 void fn_71010ce92c(UnkLockedListLock* self) {

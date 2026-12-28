@@ -43,7 +43,7 @@ struct UnkClearVector_A4_b73 {
     u32 flags;
     base::IAllocator* allocator;
 
-    __attribute__((always_inline)) void Clear() {
+    void Clear() {
         for (u64 i = 0; i < count; ++i)
             data[i].Destroy();
         count = 0;

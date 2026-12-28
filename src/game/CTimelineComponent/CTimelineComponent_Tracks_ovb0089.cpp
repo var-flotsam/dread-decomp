@@ -106,11 +106,11 @@ void fn_7100a2d678(UnkTimelineTrackTable_ovb0089* self, u32 n) {
         self->allocator->Free(self->values);
     }
     if (u64* old = self->keys) {
-        // Copied bitwise: the original reloads the count after each key.
+        // The original reloads the count after each key.
         u64* d = keys;
         u64* s = old;
         for (u32 i = 0; i < self->count; ++i, ++d, ++s)
-            __builtin_memcpy(d, s, sizeof(u64));
+            *d = *s;
         self->allocator->Free(self->keys);
     }
     self->values = values;

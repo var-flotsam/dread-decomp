@@ -16,11 +16,10 @@ struct UnkTimelineEvent_068f5c {
 // Reads one event (created by its class id) from the file.
 UnkTimelineEvent_068f5c* CEvent_ReadNewFromFile(base::global::CRntFile* file);
 
-// The arrays' slots are written as raw words (the original's stores may alias the arrays' own
-// fields: their counts are read again after each one).
+// The original's stores may alias the arrays' own fields: their counts are read again after each one.
 template <class T>
 static inline void StoreSlot(T* slot, T value) {
-    __builtin_memcpy(slot, &value, sizeof(value));
+    *slot = value;
 }
 
 // An array of owning event pointers (base::global::CRntVector's layout), moved when it grows.

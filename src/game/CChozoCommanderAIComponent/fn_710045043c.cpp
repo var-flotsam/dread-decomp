@@ -5,6 +5,7 @@
 #include <math.h>
 #include "../../game_s2/UnkSpitSend.h"
 #include "../../game_s7/PropertyBagS7.h"
+#include "base/math/CVector.h"
 #include "base/math/Matrix44.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
@@ -49,10 +50,10 @@ struct UnkSinkParams_l45043c {
     u8 pad_0xd[7];
     u8 field_0x14;
     u8 pad_0x15[3];
-    u8 field_0x18[13];
-    u8 pad_0x25[3];
-    u8 field_0x28[13];
-    u8 pad_0x35[3];
+    base::math::CVector3D field_0x18;
+    bool field_0x24;
+    base::math::CVector3D field_0x28;
+    bool field_0x34;
     u32 field_0x38;
     u8 pad_0x3c;
     u8 field_0x3d;
@@ -61,7 +62,8 @@ struct UnkSinkParams_l45043c {
     u8 pad_0x40;
     u8 field_0x41;
     u8 pad_0x42[2];
-    u8 field_0x44[13];
+    base::math::CVector3D field_0x44;
+    bool field_0x50;
     u8 pad_0x51;
     u8 field_0x52;
 };
@@ -131,14 +133,17 @@ void fn_710045043c(UnkCommanderAI_l45043c* self, f32 dt) {
             UnkSinkParams_l45043c params;
             params.field_0xc = 0;
             params.field_0x14 = 0;
-            __builtin_memset(params.field_0x18, 0, 13);
-            __builtin_memset(params.field_0x28, 0, 13);
+            params.field_0x18 = {};
+            params.field_0x24 = false;
+            params.field_0x28 = {};
+            params.field_0x34 = false;
             params.vtable = g_unk_7101a24db8 + 2;
             params.field_0x3d = 0;
             params.field_0x3f = 0;
             params.field_0x41 = 0;
             params.field_0x52 = 0;
-            __builtin_memset(params.field_0x44, 0, 13);
+            params.field_0x44 = {};
+            params.field_0x50 = false;
             params.field_0x38 = 1;
             fn_71010c7e6c(static_cast<UnkEffectSink*>(self->owner->field_0x218), &params, 1);
             base::reflection::UnkReflTypeIdArg value;

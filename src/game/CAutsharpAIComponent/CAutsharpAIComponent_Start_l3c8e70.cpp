@@ -2,6 +2,7 @@
 // taken from the owner's matrix, the walk tuning copied in, the movement and the animation told the facing,
 // and the patrol state cleared.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "base/math/CVector.h"
 #include "game/CEnemyMovement.h"
 #include "game/UnkBehaviorTree.h"
 #include "game/UnkEffectParams_b0117.h"
@@ -105,12 +106,15 @@ static_assert(__builtin_offsetof(UnkAutsharpAI_l3c8e70, field_0x14784) == 0x1478
 
 struct UnkEffectSink;
 
-// A direction that may be unset: three floats and a flag, cleared as 13 bytes.
+// A direction that may be unset: three floats and a flag.
 struct UnkOptDir_l3c8e70 {
-    base::math::Vector3 value;
+    base::math::CVector3D value;
     bool set;
 
-    void Clear() { __builtin_memset(this, 0, 13); }
+    void Clear() {
+        value = {};
+        set = false;
+    }
 };
 
 // The kind-5 block with its direction at +0x8.
@@ -120,7 +124,8 @@ struct UnkDirParams_l3c8e70 {
     u32 field_0x18;
     u8 field_0x1c;
     u8 pad_0x1d[3];
-    u8 field_0x20[16];
+    void* field_0x20;
+    void* field_0x28;
     u8 field_0x30;
     u8 pad_0x31[3];
     u32 field_0x34;
@@ -160,7 +165,8 @@ void fn_71003c8e70(UnkAutsharpAI_l3c8e70* self) {
     if (self->owner->field_0x298) {
         UnkDirParams_l3c8e70 params;
         params.field_0x1c = 0;
-        __builtin_memset(params.field_0x20, 0, 16);
+        params.field_0x20 = nullptr;
+        params.field_0x28 = nullptr;
         params.field_0x30 = 0;
         params.vtable = g_unk_7101a25b10 + 2;
         params.field_0x39 = 0;
@@ -169,7 +175,7 @@ void fn_71003c8e70(UnkAutsharpAI_l3c8e70* self) {
         params.field_0x3d = 0;
         params.field_0x34 = 5;
         const base::math::Matrix44& n = self->owner->xform.GetMatrix();
-        params.dir.value = base::math::Vector3(n.m[2], n.m[6], n.m[10]);
+        params.dir.value = {n.m[2], n.m[6], n.m[10]};
         params.dir.set = true;
         fn_71006f4b0c(self->owner->field_0x298, &params, 1);
     }

@@ -3,6 +3,7 @@
 // listening (the link at +0x38) through the weak handle at +0x50 and resets the tunable value at
 // +0xac of g_tunable_char_class_tweak_play_rate_track to 1.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "base/math/CVector.h"
 #include "base/math/Matrix44.h"
 #include "game/CCharClassTweakPlayRateTrack.h"
 #include "game/UnkActor.h"
@@ -11,18 +12,17 @@
 #include "game_s2/WeakHandle.h"
 #include "types.h"
 
-// The kind-5 block (game_s2/UnkParams.h) with its first fields seen as words.
+// The kind-5 block (game_s2/UnkParams.h).
 struct UnkMaskParams {
     void** vtable;
-    u32 field_0x8;
-    u32 field_0xc;
-    u32 field_0x10;
+    base::math::CVector3D field_0x8;
     u8 field_0x14;
     u8 pad_0x15[3];
     u32 field_0x18;
     u8 field_0x1c;
     u8 pad_0x1d[3];
-    u8 field_0x20[16];
+    void* field_0x20;
+    void* field_0x28;
     u8 field_0x30;
     u8 pad_0x31[3];
     u32 field_0x34;
@@ -49,21 +49,17 @@ struct UnkMaskAction {
     WeakHandle* handle;  // 0x50
 };
 
-static inline u32 AsU32(const f32& value) {
-    u32 bits;
-    __builtin_memcpy(&bits, &value, 4);
-    return bits;
-}
-
 void fn_710068cf4c(UnkMaskAction* self) {
     fn_7100394bd4(self);
     UnkActor* owner = self->owner;
     if (owner) {
         if (void* target = owner->field_0x298) {
             UnkMaskParams params;
-            __builtin_memset(&params.field_0x8, 0, 13);
+            params.field_0x8 = {};
+            params.field_0x14 = 0;
             params.field_0x30 = 0;
-            __builtin_memset(params.field_0x20, 0, 16);
+            params.field_0x20 = nullptr;
+            params.field_0x28 = nullptr;
             params.vtable = g_unk_7101a25b10 + 2;
             params.field_0x39 = 0;
             params.field_0x3b = 0;
@@ -72,12 +68,10 @@ void fn_710068cf4c(UnkMaskAction* self) {
             params.field_0x18 = 0;
             params.field_0x1c = 1;
             const base::math::Matrix44& m = fn_710002614c(reinterpret_cast<const base::math::Matrix44*>(owner->field_0x38));
-            u32 x = AsU32(m.m[2]);
-            u32 y = AsU32(m.m[6]);
-            u32 z = AsU32(m.m[10]);
-            params.field_0x8 = x;
-            params.field_0xc = y;
-            params.field_0x10 = z;
+            f32 x = m.m[2];
+            f32 y = m.m[6];
+            f32 z = m.m[10];
+            params.field_0x8 = {x, y, z};
             params.field_0x14 = 1;
             fn_71006f4b0c(target, &params, 0);
         }

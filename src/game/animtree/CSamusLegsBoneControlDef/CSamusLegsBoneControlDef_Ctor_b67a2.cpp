@@ -27,5 +27,7 @@ void fn_71002e9308(UnkSamusLegsBoneControlDef_b67a2* self) {
     self->vtable = reinterpret_cast<char*>(g_unk_7101a21718) + 0x10;
     new (&self->name) CStrId(base::global::CStrId::Empty());
     self->vtable = g_unk_7101a221d0 + 0x10;
-    __builtin_memset(&self->field_0x10, 0xff, 0x18);
+    self->field_0x10 = ~0ull;
+    self->field_0x18 = ~0ull;
+    self->field_0x20 = ~0ull;
 }

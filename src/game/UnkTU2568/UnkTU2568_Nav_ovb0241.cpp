@@ -64,24 +64,11 @@ void* fn_7100ec1278(UnkNavMeshManager* self, const CStrId* name) {
 
 // ---- Looking a group up by name ----
 
-// A string id built from a string (fn_7100000850), released in two steps.
-struct UnkBuiltId_a0dc4 {
-    union {
-        CStrId id;
-    };
-
-    explicit UnkBuiltId_a0dc4(const CRntString& str) { CStrId_ConstructFromRntString(&id, str, true); }
-    ~UnkBuiltId_a0dc4() { id.~CStrId(); }
-};
-
 struct UnkNavGroupName_a0dc4 {
     u8 pad_0x0[0x10];
     CRntString name;  // 0x10
     u8 pad_0x40[0x4];
-    // A union member: the original reloads the owner's pointer after the increment.
-    union {
-        s32 uses;  // 0x44
-    };
+    s32 uses;  // 0x44
 };
 
 struct UnkNavGroupNode_a0dc4 {
@@ -109,8 +96,8 @@ void* fn_7100ec0dc4(UnkNavMeshManager* self, const CStrId* key) {
         base::global::StringPoolEntry* data;
         base::global::StringPoolEntry* wanted;
         {
-            UnkBuiltId_a0dc4 built((*holder)->name);
-            data = built.id.data;
+            CStrId built((*holder)->name, true);
+            data = built.data;
             wanted = key->data;
         }
         if (data == wanted)
@@ -198,11 +185,8 @@ void fn_7100ec3068(UnkNavPairArray_a3068* self, u32 n) {
         base::UnkStrIdMember* src = a->keys;
         base::UnkStrIdMember* dst = k;
         for (u32 i = 0; i < a->count; ++i, ++src, ++dst) {
-            union Slot {
-                base::global::StringPoolEntry* p;
-            };
             dst->data = src->data;
-            reinterpret_cast<Slot*>(&src->data)->p = &g_string_pool->empty;
+            src->data = &g_string_pool->empty;
             src->~UnkIdMember_a3068();
         }
         a->allocator->Free(a->keys);

@@ -34,16 +34,6 @@ struct UnkStorePosInBlc_l375e84 {
     CStrId source;  // 0x38
 };
 
-// An id built from a string out of line, released like CStrId.
-struct UnkBuiltId_l375e84 {
-    union {
-        CStrId id;
-    };
-
-    explicit UnkBuiltId_l375e84(const CRntString& str) { CStrId_ConstructFromRntString(&id, str, true); }
-    ~UnkBuiltId_l375e84() { id.~CStrId(); }
-};
-
 s32 CStorePosInBlcAction_StoreEntityPositionInProp(UnkStorePosInBlc_l375e84* self) {
     alignas(8) u32 flags;
     UnkActor* actor = self->owner;
@@ -66,9 +56,9 @@ s32 CStorePosInBlcAction_StoreEntityPositionInProp(UnkStorePosInBlc_l375e84* sel
         UnkActor* found;
         {
             u64 key;
-            UnkBuiltId_l375e84 built(*value.Str());
+            CStrId built(*value.Str(), true);
             u32 flagsValue = g_unk_71727bebb8;
-            key = built.id.data->Key();
+            key = built.data->Key();
             flags = flagsValue;
             found = static_cast<UnkActor*>(fn_7100deba8c(manager, &key, &flags));
         }

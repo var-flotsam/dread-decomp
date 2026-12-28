@@ -352,21 +352,14 @@ struct UnkKeyText_b0242 {
     ~UnkKeyText_b0242() { CRntString_Destroy(reinterpret_cast<CRntString*>(raw)); }
 };
 
-union UnkIdSlot_b0242 {
-    CStrId id;
-    UnkIdSlot_b0242() {}
-    ~UnkIdSlot_b0242() { id.~CStrId(); }
-};
-
 bool fn_7100f14f80(s32 kind, s32 variant) {
     UnkKeyText_b0242 text;
     if ((u32)kind <= 3)
         CRntString_AppendCString(text.raw, g_unk_7101cab158[kind]);
     if ((u32)variant <= 2)
         CRntString_AppendCString(text.raw, g_unk_7101cab178[variant]);
-    UnkIdSlot_b0242 slot;
-    CStrId_ConstructFromRntString(&slot.id, *reinterpret_cast<CRntString*>(text.raw), true);
-    return fn_7100f15054(&slot.id);
+    CStrId id(*reinterpret_cast<CRntString*>(text.raw), true);
+    return fn_7100f15054(&id);
 }
 
 struct UnkMusicTrigger;
@@ -416,6 +409,8 @@ void fn_7100f1641c(UnkRewardsMode_b0242* object) {
     self->field_0xa48 = -1;
     self->field_0xa4c = -1;
     CRntString_AssignCString(&self->name, "REWARDS");
-    __builtin_memset(g_unk_71729dc270, 0, 0x38);
-    __builtin_memset(g_unk_71729dc2a8, 0, 0xc8);
+    for (u32 i = 0; i < 7; ++i)
+        g_unk_71729dc270[i] = nullptr;
+    for (u32 i = 0; i < 25; ++i)
+        g_unk_71729dc2a8[i] = nullptr;
 }

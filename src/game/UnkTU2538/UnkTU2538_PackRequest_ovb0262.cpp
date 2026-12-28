@@ -5,13 +5,13 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CRntString.h"
+#include "base/global/UnkTwoStepStrId.h"
 #include "game/UnkCallback_kr.h"
 #include "game/UnkPackRefTarget_b0163.h"
 #include "game/UnkPackRef_b0163.h"
 #include "game/UnkTU0.h"
 #include "game/UnkTU2201.h"
 #include "game/UnkTU2730.h"
-#include <new>
 
 #include "types.h"
 
@@ -20,12 +20,9 @@ using base::global::CRntString;
 using base::global::CStrId;
 
 struct UnkMaskedId {
-    union {
-        CStrId id;
-    };
+    UnkStrIdTwoStep id;
     u8 pad_0x8[0x18];
     UnkMaskedId();
-    ~UnkMaskedId() { id.~CStrId(); }
 };
 inline UnkMaskedId::UnkMaskedId() { fn_7100c939dc(this); }
 
@@ -34,12 +31,6 @@ struct UnkPackManager_b0163;
 UnkPackRef_b0163 fn_7101197008(UnkPackManager_b0163* self, const CFilePathStrId& path, const UnkMaskedId& id,
                                   bool flag);
 void fn_7100da6748();
-
-union UnkPackSlot_b0163 {
-    UnkPackSlot_b0163() {}
-    ~UnkPackSlot_b0163() {}
-    UnkPackRef_b0163 ref;
-};
 
 struct UnkUnaligned64_b0163 {
     u64 value;
@@ -63,13 +54,9 @@ void fn_7100da635c(char* self_) {
         
         CRntString_AssignCString(reinterpret_cast<CRntString*>(self->name), g_empty_text);
         self->count = 0;
-        UnkPackSlot_b0163 first;
-        UnkPackSlot_b0163 second;
         if (self->pending)
         {
-            new (&first.ref) UnkPackRef_b0163(
-                fn_7101199f08(static_cast<UnkPackManager_b0163*>(g_unk_7101d47330), self->path));
-            first.ref.~UnkPackRef_b0163();
+            fn_7101199f08(static_cast<UnkPackManager_b0163*>(g_unk_7101d47330), self->path);
         }
         {
             UnkCallback_kr callback = {self, fn_7100da6748};
@@ -77,9 +64,7 @@ void fn_7100da635c(char* self_) {
         }
         {
             auto* manager = static_cast<UnkPackManager_b0163*>(g_unk_7101d47330);
-            UnkMaskedId id;
-            new (&second.ref) UnkPackRef_b0163(fn_7101197008(manager, self->path, id, false));
-            second.ref.~UnkPackRef_b0163();
+            fn_7101197008(manager, self->path, UnkMaskedId(), false);
         }
         if (self->path.data != g_empty_file_path_id.data) {
             StringPoolEntry* d = g_empty_file_path_id.data;

@@ -9,12 +9,8 @@ struct UnkOwner_ld5afa4;
 
 struct UnkTarget_ld5afa4 {
     u8 pad_0x0[0x30];
-    union {
-        UnkOwner_ld5afa4* owner;  // 0x30
-    };
-    union {
-        s32 index;  // 0x38
-    };
+    UnkOwner_ld5afa4* owner;  // 0x30
+    s32 index;  // 0x38
 };
 
 struct UnkRefObj_ld5afa4 {

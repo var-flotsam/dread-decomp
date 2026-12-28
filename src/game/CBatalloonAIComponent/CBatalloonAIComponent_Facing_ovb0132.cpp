@@ -17,7 +17,7 @@
 struct UnkRef_c3 {
     WeakHandle* ptr;
 
-    __attribute__((always_inline)) UnkRef_c3& operator=(const UnkRef_c3& other) {
+    inline UnkRef_c3& operator=(const UnkRef_c3& other) {
         if (this != &other)
             CopyWeakRef(&ptr, other.ptr);
         return *this;

@@ -77,8 +77,7 @@ void fn_710099d8f4(UnkStandState_ovb0103* object) {
     fn_710098ae04(self->target, reinterpret_cast<UnkAirRequest_B71a6*>(&req));
     fn_71009ea070(self->movement);
     if (fn_71010d1598(reinterpret_cast<UnkGroundPlayer_b52*>(self->movement)) || fn_71010d15ac(self->movement)) {
-        // Byte stores (the original reloads the movement between them).
-        __builtin_memset(&self->movement->field_0x2324, 1, 1);
-        __builtin_memset(&self->movement->field_0x2325, 1, 1);
+        self->movement->field_0x2324 = 1;
+        self->movement->field_0x2325 = 1;
     }
 }

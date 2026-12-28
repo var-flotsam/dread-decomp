@@ -84,7 +84,7 @@ void fn_7100e4fd1c(UnkIdsRecord60* self, const UnkIdsRecord60* other) {
         // A bitwise copy of the id (the original reloads the count after it), then the reference.
         UnkReleasedStrId* slot = &ids->data[ids->count];
         StringPoolEntry* d = it->data;
-        __builtin_memcpy(slot, &d, sizeof(d));
+        slot->data = d;
         if (&g_string_pool->empty != d)
             ++d->ref_count;
         ++ids->count;

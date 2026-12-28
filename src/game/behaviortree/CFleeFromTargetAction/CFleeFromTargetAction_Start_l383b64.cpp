@@ -55,12 +55,14 @@ struct UnkFleeFromTargetAction_383b64 {
 // The kind-6 block.
 struct UnkParams6_383b64 {
     void** vtable;
-    u8 field_0x8[13];
+    CVector3D field_0x8;
+    u8 field_0x14;
     u8 pad_0x15[3];
     f32 field_0x18;
     u8 field_0x1c;
     u8 pad_0x1d[3];
-    u8 field_0x20[16];
+    void* field_0x20;
+    void* field_0x28;
     u8 field_0x30;
     u8 pad_0x31[3];
     u32 field_0x34;
@@ -68,7 +70,6 @@ struct UnkParams6_383b64 {
     u8 field_0x39;
 };
 
-// CLEANUP(steering): fixed-store: the parameter block built inline, its first members zeroed in one run
 bool fn_7100383b64(UnkFleeFromTarget_l3849ec* action) {
     auto* self = reinterpret_cast<UnkFleeFromTargetAction_383b64*>(action);
     UnkMovement_383b64* movement = self->field_0x18->field_0x218;
@@ -92,9 +93,11 @@ bool fn_7100383b64(UnkFleeFromTarget_l3849ec* action) {
     }
 
     UnkParams6_383b64 params;
-    __builtin_memset(params.field_0x8, 0, 13);
+    params.field_0x8 = {};
+    params.field_0x14 = 0;
     params.field_0x30 = 0;
-    __builtin_memset(params.field_0x20, 0, 16);
+    params.field_0x20 = nullptr;
+    params.field_0x28 = nullptr;
     params.vtable = g_unk_7101a25fb0 + 2;
     params.field_0x34 = 6;
     params.field_0x18 = 1.0f;

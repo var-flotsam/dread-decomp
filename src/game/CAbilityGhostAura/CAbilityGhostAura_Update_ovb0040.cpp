@@ -5,6 +5,7 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "base/core/CBaseObject.h"
+#include "base/math/Vector3.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "game/CAbility.h"
 #include "game/CAbilityGhostAura.h"
@@ -331,51 +332,137 @@ struct UnkGhostAuraBase_b0040;
 
 void fn_7100314d94(void* self);
 
-template <class T>
-static inline T& At_b0040(void* base, u64 offset) {
-    return *reinterpret_cast<T*>(reinterpret_cast<char*>(base) + offset);
-}
+struct UnkLinkList;
+struct WeakHandle;
 
 struct UnkGhostAuraBase_b0040 {
     void** vtable;
+    u8 pad_0x8[0x388];
+    void** field_0x390;
+    u64 field_0x398;
+    u64 field_0x3a0;
+    u64 field_0x3a8;
+    UnkLinkList* field_0x3b0;
+    void* field_0x3b8;
+    void (*field_0x3c0)(void*);
+    void* field_0x3c8;
+    u32 field_0x3d0;
+    u32 field_0x3d4;
+    u32 field_0x3d8;
+    bool field_0x3dc;
+    u32 field_0x3e0;
+    base::IAllocator* field_0x3e8;
+    base::math::Vector3 field_0x3f0;
+    base::math::Vector3 field_0x3fc;
+    base::math::Vector3 field_0x408;
+    base::math::Vector3 field_0x414;
+    f32 field_0x420;
+    f32 field_0x424;
+    f32 field_0x428;
+    f32 field_0x42c;
+    f32 field_0x430;
+    u8 pad_0x434[4];
+    s32 field_0x438;
+    u8 pad_0x43c[4];
+    WeakHandle* field_0x440;
+    s32 state;  // 0x448
+    s32 field_0x44c;
+    u8 pad_0x450[4];
+    s32 field_0x454;
+    f32 field_0x458;
+    f32 field_0x45c;
+    f32 field_0x460;
+    f32 field_0x464;
+    f32 field_0x468;
+    f32 field_0x46c;
+    f32 field_0x470;
+    f32 field_0x474;
+    f32 field_0x478;
+    f32 field_0x47c;
+    f32 field_0x480;
+    f32 field_0x484;
+    f32 field_0x488;
+    f32 field_0x48c;
+    f32 field_0x490;
+    bool field_0x494;
+    bool field_0x495;
+    bool field_0x496;
+    bool field_0x497;
+    bool field_0x498;
+    bool field_0x499;
+    bool field_0x49a;
+    bool field_0x49b;
+    bool field_0x49c;
+    bool field_0x49d;
+    bool field_0x49e;
+    bool field_0x49f;
+    bool field_0x4a0;
+    bool field_0x4a1;
 };
+static_assert(__builtin_offsetof(UnkGhostAuraBase_b0040, field_0x3e8) == 0x3e8, "layout");
+static_assert(__builtin_offsetof(UnkGhostAuraBase_b0040, field_0x438) == 0x438, "layout");
+static_assert(__builtin_offsetof(UnkGhostAuraBase_b0040, field_0x4a1) == 0x4a1, "layout");
 
 void fn_7100314ac8(UnkGhostAuraBase_b0040* self) {
     fn_71002f8414(self);
     self->vtable = g_unk_7101a22a88 + 2;
-    At_b0040<void**>(self, 0x390) = g_unk_7101a22d48 + 2;
-    At_b0040<u64>(self, 0x398) = 0;
-    At_b0040<u64>(self, 0x3a0) = 0;
-    At_b0040<u64>(self, 0x3a8) = 0;
-    At_b0040<u64>(self, 0x3b0) = 0;
-    At_b0040<void*>(self, 0x3b8) = self;
-    At_b0040<void (*)(void*)>(self, 0x3c0) = fn_7100314d94;
-    At_b0040<u64>(self, 0x3c8) = 0;
-    At_b0040<u64>(self, 0x3d0) = 0;
-    At_b0040<u32>(self, 0x3d8) = 10;
-    At_b0040<bool>(self, 0x3dc) = true;
-    At_b0040<u32>(self, 0x3e0) = 0xf;
-    At_b0040<base::IAllocator*>(self, 0x3e8) = GetDefaultAllocator();
-    At_b0040<u32>(self, 0x438) = 0;
-    At_b0040<u64>(self, 0x454) = 0;
-    At_b0040<u32>(self, 0x45c) = 0;
-    At_b0040<f32>(self, 0x460) = 1.0f;
-    At_b0040<f32>(self, 0x464) = 1.0f;
-    for (u64 offset = 0x3f0; offset < 0x430; offset += 8)
-        At_b0040<u64>(self, offset) = 0;
-    At_b0040<u32>(self, 0x430) = 0;
-    At_b0040<u64>(self, 0x440) = 0;
-    At_b0040<u64>(self, 0x448) = 0;
-    At_b0040<u64>(self, 0x468) = 0;
-    At_b0040<u64>(self, 0x470) = 0;
-    At_b0040<u32>(self, 0x478) = 0;
-    At_b0040<f32>(self, 0x47c) = -1.0f;
-    At_b0040<u32>(self, 0x480) = 0;
-    At_b0040<f32>(self, 0x484) = -1.0f;
-    At_b0040<f32>(self, 0x488) = -1.0f;
-    At_b0040<f32>(self, 0x48c) = -1.0f;
-    At_b0040<f32>(self, 0x490) = -1.0f;
-    __builtin_memset(&At_b0040<u8>(self, 0x494), 0, 14);
+    self->field_0x390 = g_unk_7101a22d48 + 2;
+    self->field_0x398 = 0;
+    self->field_0x3a0 = 0;
+    self->field_0x3a8 = 0;
+    self->field_0x3b0 = nullptr;
+    self->field_0x3b8 = self;
+    self->field_0x3c0 = fn_7100314d94;
+    self->field_0x3c8 = nullptr;
+    self->field_0x3d0 = 0;
+    self->field_0x3d4 = 0;
+    self->field_0x3d8 = 10;
+    self->field_0x3dc = true;
+    self->field_0x3e0 = 0xf;
+    self->field_0x3e8 = GetDefaultAllocator();
+    self->field_0x438 = 0;
+    self->field_0x454 = 0;
+    self->field_0x45c = 0.0f;
+    self->field_0x458 = 0.0f;
+    self->field_0x460 = 1.0f;
+    self->field_0x464 = 1.0f;
+    self->field_0x3f0 = base::math::Vector3(0.0f, 0.0f, 0.0f);
+    self->field_0x3fc = base::math::Vector3(0.0f, 0.0f, 0.0f);
+    self->field_0x408 = base::math::Vector3(0.0f, 0.0f, 0.0f);
+    self->field_0x414 = base::math::Vector3(0.0f, 0.0f, 0.0f);
+    self->field_0x420 = 0.0f;
+    self->field_0x424 = 0.0f;
+    self->field_0x428 = 0.0f;
+    self->field_0x42c = 0.0f;
+    self->field_0x430 = 0.0f;
+    self->field_0x440 = nullptr;
+    self->state = 0;
+    self->field_0x44c = 0;
+    self->field_0x468 = 0.0f;
+    self->field_0x46c = 0.0f;
+    self->field_0x470 = 0.0f;
+    self->field_0x474 = 0.0f;
+    self->field_0x478 = 0.0f;
+    self->field_0x47c = -1.0f;
+    self->field_0x480 = 0.0f;
+    self->field_0x484 = -1.0f;
+    self->field_0x488 = -1.0f;
+    self->field_0x48c = -1.0f;
+    self->field_0x490 = -1.0f;
+    self->field_0x494 = false;
+    self->field_0x495 = false;
+    self->field_0x496 = false;
+    self->field_0x497 = false;
+    self->field_0x498 = false;
+    self->field_0x499 = false;
+    self->field_0x49a = false;
+    self->field_0x49b = false;
+    self->field_0x49c = false;
+    self->field_0x49d = false;
+    self->field_0x49e = false;
+    self->field_0x49f = false;
+    self->field_0x4a0 = false;
+    self->field_0x4a1 = false;
     CBaseObject_ApplyDefaultValues(reinterpret_cast<UnkNode*>(self));
 }
 
@@ -386,10 +473,7 @@ struct UnkGhostAuraEntry_b0040 {
     f32 field_0xc;
     u16 field_0x10;
 
-    UnkGhostAuraEntry_b0040() {
-        const UnkGhostAuraEntry_b0040 init = {{0, 0, 0}, -1.0f, 0};
-        __builtin_memcpy(this, &init, 0x12);
-    }
+    UnkGhostAuraEntry_b0040() : UnkGhostAuraEntry_b0040({0, 0, 0}, -1.0f, 0) {}
     constexpr UnkGhostAuraEntry_b0040(const u32 (&w)[3], f32 c, u16 h) : words{w[0], w[1], w[2]}, field_0xc(c), field_0x10(h) {}
     UnkGhostAuraEntry_b0040(UnkGhostAuraEntry_b0040&& o) {
         words[0] = o.words[0];

@@ -14,14 +14,6 @@
 using base::global::CRntString;
 using base::global::CStrId;
 
-// Room for a string id that the out-of-line constructor (fn_7100000850) builds; it is left
-// without a destructor, since its string is always handed on.
-union UnkStrIdSlot_l5096b4 {
-    CStrId id;
-    UnkStrIdSlot_l5096b4() {}
-    ~UnkStrIdSlot_l5096b4() {}
-};
-
 struct UnkGrabVec_l5096b4 {
     f32 x;
     f32 y;
@@ -48,26 +40,6 @@ struct UnkGrabAttack_l5096b4 {
     CStrId id;
 };
 
-// Releases `id` and takes `other`'s string, leaving `other` the pool's empty id (CStrId's move
-// assignment, with the take written out on both paths).
-inline void Take_l5096b4(CStrId& id, CStrId& other) {
-    base::global::StringPool* pool = g_string_pool;
-    if (pool) {
-        if (id.data && id.data != &pool->empty) {
-            --id.data->ref_count;
-            if (id.data->ref_count == 0) {
-                StringPool_Release(pool, id.data);
-                pool = g_string_pool;
-            }
-        }
-        id.data = other.data;
-        other.data = &pool->empty;
-    } else {
-        id.data = other.data;
-        other.data = &g_string_pool->empty;
-    }
-}
-
 inline f32 Min_l5096b4(f32 a, f32 b) { return a < b ? a : b; }
 
 void fn_71005096b4(UnkStruct_71005077f8* self_, u32 kind) {
@@ -85,12 +57,7 @@ void fn_71005096b4(UnkStruct_71005077f8* self_, u32 kind) {
     for (u32 i = 0; i < 4; ++i) {
         if (value >= g.bands[i]) {
             step = g.bands[i];
-            {
-                UnkStrIdSlot_l5096b4 slot;
-                CRntString text = CRntString_Concat(name.Str(), g.band_names[i].Str());
-                CStrId_ConstructFromRntString(&slot.id, text, true);
-                Take_l5096b4(self->id, slot.id);
-            }
+            self->id.ReleaseAndTake(CStrId(CRntString_Concat(name.Str(), g.band_names[i].Str()), true));
             *chosen -= step;
             break;
         }

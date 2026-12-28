@@ -96,15 +96,18 @@ void fn_71005a5488(UnkGroundShockerFaceAI_l5a5488* self, UnkActor* target) {
     params.field_0x8.has = false;
     params.field_0x10.has = false;
     params.kind = 0;
-    __builtin_memset(&params.field_0x18, 0, 13);
-    __builtin_memset(&params.field_0x28, 0, 13);
+    params.field_0x18.value = {};
+    params.field_0x18.has = false;
+    params.field_0x28.value = {};
+    params.field_0x28.has = false;
     params.field_0x18.value = {dir, 0.0f, 0.0f};
     params.field_0x18.has = true;
     fn_71010c7e6c(static_cast<UnkEffectSink*>(self->owner->field_0x218), &params, 0);
 
     UnkFaceQuery_l5a5488 query;
     query.vtable = g_unk_7101a24b58 + 2;
-    __builtin_memset(&query.dir, 0, 13);
+    query.dir.value = {};
+    query.dir.has = false;
     query.field_0x1c = false;
     query.field_0x20 = 0;
     query.field_0x28 = 0;

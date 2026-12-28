@@ -89,10 +89,10 @@ static inline void Add(CCameraComponent* self, UnkCtrl_71010e2278* s) {
     auto& controllers = self->ctrls;
     if (controllers.count == controllers.capacity)
         fn_71010e7a04(&controllers, controllers.count + controllers.step);
-    // The name is copied as raw bytes, then retained: the original reloads the count after
+    // The name is copied, then retained: the original reloads the count after
     // the copy on both paths.
     CStrId* k = &controllers.keys[controllers.count];
-    __builtin_memcpy(k, &s->name, sizeof(*k));
+    k->data = s->name.data;
     if (&g_string_pool->empty != k->data)
         ++k->data->ref_count;
     controllers.values[controllers.count] = reinterpret_cast<CCameraCtrl*>(s);

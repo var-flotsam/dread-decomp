@@ -5,8 +5,6 @@
 // Then the id at +0x70 is applied (flag +0x78) and, when the argument is the game manager's player (after
 // fn_7100e01fc8 if it was already), the argument is handed to the global at g_unk_71726bee10.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
-#include <new>
-
 #include "base/global/CRntVector.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CRntString.h"
@@ -28,12 +26,6 @@ using base::global::CRntString;
 
 struct lua_State;
 
-union UnkStringSlot {
-    CRntString value;
-    UnkStringSlot() {}
-    ~UnkStringSlot() {}
-};
-
 struct UnkStartPointComponentA {
     void** vtable;
     void vf_0x180(void* actor) { reinterpret_cast<void (*)(UnkStartPointComponentA*, void*)>(vtable[0x180 / 8])(this, actor); }
@@ -50,9 +42,7 @@ struct UnkStartPointActor {
 
 struct UnkStartPointSelf {
     u8 pad_0x0[0x30];
-    union {
-        UnkStartPointActor* actor;  // 0x30
-    };
+    UnkStartPointActor* actor;  // 0x30
     u8 pad_0x38[8];
     CRntString name;                // 0x40
     base::global::CStrId id;        // 0x70
@@ -64,15 +54,12 @@ struct UnkPlayer;
 struct UnkDoorRegistry_b61;
 void fn_7100ddb9a4(UnkDoorRegistry_b61* self, UnkStartPointSelf* component);
 
-// A string id's entry as this reads it: the text at +0x10 and a use count at +0x44, a union member because its
-// store makes the original reload the id.
+// A string id's entry as this reads it: the text at +0x10 and a use count at +0x44.
 struct UnkScenarioEntry {
     u8 pad_0x0[0x10];
     CRntString text;  // 0x10
     u8 pad_0x40[0x4];
-    union {
-        u32 uses;  // 0x44
-    };
+    u32 uses;  // 0x44
 };
 
 struct UnkScenarioInfo {
@@ -83,6 +70,14 @@ struct UnkScenarioInfo {
 static inline const CRntString* ScenarioName(UnkScenarioEntry* const& id) {
     ++id->uses;
     return &id->text;
+}
+
+static inline CRntString Concat(const CRntString& a, const CRntString& b) {
+    return CRntString_Concat(&a, &b);
+}
+
+static inline s32 CallNamed(lua_State* L, const CRntString& name) {
+    return fn_71010c0bb0(L, name.data ? name.data : g_empty_text);
 }
 
 void fn_710116c644(UnkStartPointSelf* self, UnkPlayer* player) {
@@ -99,14 +94,11 @@ void fn_710116c644(UnkStartPointSelf* self, UnkPlayer* player) {
             found = fn_71010c0bb0(L, self->name.data ? self->name.data : g_empty_text);
         } else {
             lua_State* L = g_unk_7172a01d18;
-            UnkStringSlot full;  // declared first: it gets the lower slot
-            UnkStringSlot prefix;
-            new (&prefix.value) CRntString(CRntString_ConcatCString(
-                ScenarioName(reinterpret_cast<UnkScenarioInfo*>(g_unk_7101d47310->field_0x608)->name), "."));
-            new (&full.value) CRntString(CRntString_Concat(&prefix.value, &self->name));
-            found = fn_71010c0bb0(L, full.value.data ? full.value.data : g_empty_text);
-            full.value.~CRntString();
-            prefix.value.~CRntString();
+            found = CallNamed(
+                L,
+                Concat(CRntString_ConcatCString(
+                           ScenarioName(reinterpret_cast<UnkScenarioInfo*>(g_unk_7101d47310->field_0x608)->name), "."),
+                       self->name));
         }
         if (found) {
             fn_7100fbc4e0(g_unk_7172a01d18, self->actor);

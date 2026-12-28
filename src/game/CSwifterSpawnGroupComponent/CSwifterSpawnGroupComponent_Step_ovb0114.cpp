@@ -16,9 +16,7 @@ struct UnkSwifterIdData_ovb0114 {
     u8 pad_0x0[0x30];
     s64 key;  // 0x30
     u8 pad_0x38[0xc];
-    union {
-        s32 reads;  // 0x44
-    };
+    s32 reads;  // 0x44
 };
 
 struct UnkSwifterDef_ovb0114 {

@@ -30,7 +30,8 @@ struct UnkCannonShotParams_l464fc4 {
     u32 field_0x18;
     u8 field_0x1c;
     u8 pad_0x1d[3];
-    u8 field_0x20[16];
+    void* field_0x20;
+    void* field_0x28;
     u8 field_0x30;
     u8 pad_0x31[3];
     u32 kind;  // 0x34
@@ -129,9 +130,13 @@ void fn_7100464fc4(UnkCannonShot_l464fc4* self) {
         if (ai) {
             if (UnkNavigation* nav = fn_71010fccf8(ai)) {
                 UnkCannonShotParams_l464fc4 params;
-                __builtin_memset(&params.direction, 0, 13);
+                params.direction.value.x = 0.0f;
+                params.direction.value.y = 0.0f;
+                params.direction.value.z = 0.0f;
+                params.direction.has = false;
                 params.field_0x30 = 0;
-                __builtin_memset(params.field_0x20, 0, 16);
+                params.field_0x20 = nullptr;
+                params.field_0x28 = nullptr;
                 params.vtable = g_unk_7101a25b10 + 2;
                 params.kind = 5;
                 params.field_0x39 = 0;

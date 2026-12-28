@@ -18,8 +18,7 @@ static inline bool Differs(f32 current, f32 value) {
 
 // NON_MATCHING(minor): the same instructions in another order or with other registers; passes tools/equiv_test.py.
 base::math::Matrix44 fn_710019da10(UnkView_ovb0245* self, UnkSize_ovb0245* size, f32 x, f32 y) {
-    base::math::Matrix44 result;
-    __builtin_memset(&result, 0, sizeof(result));
+    base::math::Matrix44 result = {};
     result.m[15] = 1.0f;
     result.m[10] = 1.0f;
     result.m[5] = 1.0f;

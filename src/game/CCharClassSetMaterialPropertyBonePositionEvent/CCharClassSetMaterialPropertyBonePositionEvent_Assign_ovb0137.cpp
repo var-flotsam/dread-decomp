@@ -7,22 +7,21 @@ using base::global::CStrId;
 
 struct UnkMaterialBoneEvent_ovb0137 {
     virtual ~UnkMaterialBoneEvent_ovb0137();
+    UnkMaterialBoneEvent_ovb0137& operator=(const UnkMaterialBoneEvent_ovb0137& other)
+        asm("_Z13fn_7100bd8864P28UnkMaterialBoneEvent_ovb0137PKS_");
     u32 field_0x8;
     CStrId sNode;
     CStrId sActor;
     CStrId sFXId;
     CStrId sMaterialName;
-    u8 field_0x30[0x15];  // plain values, copied as bytes
+    s32 ePropertyName;  // 0x30
+    s32 eStage;
+    f32 fColorASrc;
+    f32 fColorADst;
+    f32 fTime;
+    bool bLocalPosition;
 };
 
 // The event's copy assignment.
-UnkMaterialBoneEvent_ovb0137* fn_7100bd8864(UnkMaterialBoneEvent_ovb0137* self,
-                                            const UnkMaterialBoneEvent_ovb0137* other) {
-    self->field_0x8 = other->field_0x8;
-    self->sNode = other->sNode;
-    self->sActor = other->sActor;
-    self->sFXId = other->sFXId;
-    self->sMaterialName = other->sMaterialName;
-    __builtin_memcpy(self->field_0x30, other->field_0x30, sizeof(self->field_0x30));
-    return self;
-}
+UnkMaterialBoneEvent_ovb0137& UnkMaterialBoneEvent_ovb0137::operator=(const UnkMaterialBoneEvent_ovb0137& other) =
+    default;

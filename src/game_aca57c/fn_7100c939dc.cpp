@@ -18,7 +18,7 @@ struct UnkMaskedId {
     u32 field_0x18;
     bool field_0x1c;
 
-    __attribute__((always_inline)) explicit UnkMaskedId(u32 v)
+    inline explicit UnkMaskedId(u32 v)
         : id(base::global::CStrId::Empty()), field_0x8(v), mask(base::global::timeline::AllLayers().bits),
           field_0x10(0), field_0x18(0), field_0x1c(false) {}
 };

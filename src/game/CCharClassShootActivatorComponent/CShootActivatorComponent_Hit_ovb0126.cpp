@@ -138,9 +138,7 @@ struct UnkShootCameraAnim_ovb0126 {
     u8 pad_0x0[0x10];
     base::global::CRntString name;
     u8 pad_0x10[0x44 - 0x10 - sizeof(base::global::CRntString)];
-    union {
-        s32 use_count;  // 0x44 (no type-based alias info: the original reloads the animation after it)
-    };
+    s32 use_count;  // 0x44
 };
 
 struct UnkShootAnimatedCamera_ovb0126 {
@@ -155,39 +153,10 @@ struct UnkShootPlayer_ovb0126 {
     UnkShootPlayerPart_ovb0126* part;  // 0x2a8
 };
 
-// A string id built from a string out of line (fn_7100000850); moved from, its release folds away.
-struct UnkShootBuiltId_ovb0126 {
-    union {
-        base::global::CStrId id;
-    };
-
-    explicit UnkShootBuiltId_ovb0126(const base::global::CRntString& str) { CStrId_ConstructFromRntString(&id, str, true); }
-    ~UnkShootBuiltId_ovb0126() { id.~CStrId(); }
-};
-
 struct UnkShootCamera_ovb0126 {
     u8 pad_0x0[0x4d0];
     base::global::CStrId id;
 };
-
-// The id's move assignment: the old string released (count tested in two steps, the pool reloaded after a
-// release), then the other's taken, the other left the empty string of a freshly loaded pool.
-static inline void MoveId(base::global::CStrId* self, base::global::CStrId* other) {
-    using base::global::StringPool;
-    StringPool* pool = g_string_pool;
-    if (pool) {
-        if (self->data && self->data != &pool->empty) {
-            --self->data->ref_count;
-            if (self->data->ref_count == 0) {
-                StringPool_Release(pool, self->data);
-                pool = g_string_pool;
-            }
-        }
-        self->data = &pool->empty;
-    }
-    self->data = other->data;
-    other->data = &g_string_pool->empty;
-}
 
 void fn_71008917c4(UnkShootCamera_ovb0126* self) {
     CCameraComponent* holder = fn_7100defcec(g_unk_7101d47310);
@@ -201,8 +170,8 @@ void fn_71008917c4(UnkShootCamera_ovb0126* self) {
             fn_710009d50c(ctrl->vf_0x0(), fn_71010e7f90()) ? ctrl : nullptr);
         ++camera->animation->use_count;
         {
-            UnkShootBuiltId_ovb0126 name(camera->animation->name);
-            MoveId(&self->id, &name.id);
+            CStrId name(camera->animation->name, true);
+            self->id.ReleaseAndTake(name);
         }
         auto* player = reinterpret_cast<UnkShootPlayer_ovb0126*>(fn_7100dec788(g_unk_7101d47310));
         if (!player)

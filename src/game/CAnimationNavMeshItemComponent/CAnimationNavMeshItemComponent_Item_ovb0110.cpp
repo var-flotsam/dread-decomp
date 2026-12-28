@@ -92,9 +92,7 @@ struct UnkNavMeshItemDtor_ov110 {
     u8 pad_0x8[0x38];
     void** vtable_0x40;
     u8 fields[0x100];                                     // 0x48, destroyed by fn_71009b81f0
-    union {
-        UnkOwnedList sources;  // 0x148
-    };
+    UnkOwnedList sources;  // 0x148
     u8 pad_0x170[0x18];
     base::global::CRntVector<UnkNavMeshEntry_ov110> entries;       // 0x188
 };

@@ -3,6 +3,8 @@
 // The storage is reserved (fn_7100904c48, this unit's reserve), the values copied word by word,
 // then the keys copied, counting a use of each.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include <new>
+
 #include "base/global/CStrId.h"
 #include "game/CBlackboard.h"
 #include "game/CCharClassLiquidPoolComponent.h"
@@ -40,10 +42,7 @@ void fn_7100904b48(UnkPropertyArrays* self, const UnkPropertyArrays* other) {
     }
     self->count = other->count;
     for (u64 i = 0; i < self->count; ++i) {
-        StringPoolEntry* data = other->ids[i].data;
-        __builtin_memcpy(&self->ids[i], &data, sizeof(data));
-        if (&g_string_pool->empty != data)
-            ++data->ref_count;
+        new (&self->ids[i]) base::global::CStrId(other->ids[i]);
     }
 }
 
@@ -71,7 +70,7 @@ void fn_7100904c48(UnkPropertyArrays* self, u32 capacity) {
         if (base::global::CStrId* old = self->ids) {
             u64 j = 0;
             for (u32 i = 0; i < self->count; ++i, ++j, ++old) {
-                __builtin_memcpy(&ids[j], old, sizeof(base::global::CStrId));
+                ids[j].data = old->data;
                 base::global::StringPool* pool = g_string_pool;
                 old->data = &pool->empty;
                 if ((pool = g_string_pool)) {

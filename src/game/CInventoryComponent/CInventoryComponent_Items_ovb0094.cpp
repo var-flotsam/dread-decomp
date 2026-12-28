@@ -94,16 +94,6 @@ bool fn_7101144178(UnkInventory* self, void* stream) {
 
 void fn_710114433c(void* self, void* section_data);
 
-// A string id built from a CRntString (fn_7100000850).
-struct UnkInvRntId_ovb0094 {
-    union {
-        CStrId id;
-    };
-
-    explicit UnkInvRntId_ovb0094(const base::global::CRntString& str) { CStrId_ConstructFromRntString(&id, str, true); }
-    ~UnkInvRntId_ovb0094() { id.~CStrId(); }
-};
-
 struct UnkInvSection_ovb0094 {
     u8 unk_0x0[0x88];
     CStrId id;  // 0x88
@@ -111,8 +101,8 @@ struct UnkInvSection_ovb0094 {
 
 // Sets the id at +0x88 from the string and applies the section it names in the game manager's blackboard.
 void fn_7101149354(UnkInvSection_ovb0094* self, const base::global::CRntString& name) {
-    UnkInvRntId_ovb0094 id(name);
-    self->id = id.id;
+    CStrId id(name, true);
+    self->id = id;
     if (self->id.data != base::global::CStrId::Empty().data && fn_7101047208(&g_unk_7101d47310->field_0x968, self->id))
         fn_710114433c(self, &fn_71010472e0(&g_unk_7101d47310->field_0x968, self->id)->data);
 }

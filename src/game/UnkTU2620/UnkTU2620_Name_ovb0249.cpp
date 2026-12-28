@@ -8,6 +8,7 @@
 #include "base/global/CRntVector.h"
 #include "base/animation/CBlendSpaceResource.h"
 #include "base/global/CStrId.h"
+#include "base/global/UnkTwoStepStrId.h"
 #include "base/reflection.h"
 #include "base/reflection/CClass.h"
 #include "base/reflection/UnkClassGetters.h"
@@ -67,11 +68,9 @@ struct UnkLuaArgs_b0249 {
     s32 first;
     u32 pad_0xc;
     s32 count;
-    // Built out of line (fn_7100fc17d0), so held in unions: no member constructor runs here.
-    union {
-        base::UnkStrIdMember field_0x18;
-    };
+    UnkStrIdTwoStep field_0x18;
     u64 pad_0x20;
+    // Built out of line (fn_7100fc17d0), so held in a union: no member constructor runs here.
     union {
         base::global::CRntVector<base::UnkStrIdMember> names;  // 0x28
     };
@@ -79,7 +78,6 @@ struct UnkLuaArgs_b0249 {
     UnkLuaArgs_b0249(lua_State* L_, u32 first_) { fn_7100fc17d0(this, L_, first_); }
     inline ~UnkLuaArgs_b0249() {
         names.Free();
-        field_0x18.~UnkStrIdMember();
     }
 
     // True when the argument is missing: the last one given (or the first when none are).

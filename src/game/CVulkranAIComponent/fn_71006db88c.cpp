@@ -4,6 +4,7 @@
 #include <stdlib.h>
 
 #include "../../game_s2/UnkSpitSend.h"
+#include "base/math/CVector.h"
 #include "base/math/Matrix44.h"
 #include "base/reflection/UnkReflStatics.h"
 #include "game/UnkActor.h"
@@ -69,22 +70,17 @@ struct UnkVulkranAI_l6db88c {
 };
 static_assert(__builtin_offsetof(UnkVulkranAI_l6db88c, field_0x14730) == 0x14730, "UnkVulkranAI_l6db88c layout");
 
-// The direction a kind-5 parameter block carries, and whether it is set.
-struct UnkAimDir_l6db88c {
-    f32 x;
-    f32 y;
-    f32 z;
-    bool set;
-};
-
 // A kind-5 parameter block (game_s2/UnkParams.h) seen as an aim: its +0x8 holds a direction.
 struct UnkAimParams_l6db88c {
     void** vtable;
-    UnkAimDir_l6db88c dir;  // 0x8
+    base::math::CVector3D dir;  // 0x8
+    bool field_0x14;
+    u8 pad_0x15[3];
     u32 field_0x18;
     u8 field_0x1c;
     u8 pad_0x1d[3];
-    u8 field_0x20[16];
+    void* field_0x20;
+    void* field_0x28;
     u8 field_0x30;
     u8 pad_0x31[3];
     u32 field_0x34;
@@ -144,8 +140,10 @@ void fn_71006db88c(UnkVulkranAI_l6db88c* self) {
     if (playing && (cls && sink)) {
         UnkAimParams_l6db88c params;
         params.field_0x1c = 0;
-        __builtin_memset(&params.dir, 0, 13);
-        __builtin_memset(params.field_0x20, 0, 16);
+        params.dir = {};
+        params.field_0x14 = false;
+        params.field_0x20 = nullptr;
+        params.field_0x28 = nullptr;
         params.vtable = g_unk_7101a25b10 + 2;
         params.field_0x30 = 0;
         params.field_0x39 = 0;
@@ -159,7 +157,7 @@ void fn_71006db88c(UnkVulkranAI_l6db88c* self) {
         params.dir.x = x;
         params.dir.y = y;
         params.dir.z = z;
-        params.dir.set = true;
+        params.field_0x14 = true;
         fn_71006f4b0c(sink, &params, 0);
     }
 }

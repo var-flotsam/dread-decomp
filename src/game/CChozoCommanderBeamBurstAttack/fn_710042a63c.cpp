@@ -2,29 +2,41 @@
 // itself) makes the weak reference at +0xa0 refer to what the other one refers to.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game_s2/WeakHandle.h"
+#include "reflected/CChozoCommanderAirAttack.h"
 
-struct UnkRecord_42a63c {
-    u8 pad_0x0[0x8];
-    u8 field_0x8[32];
-    u8 field_0x28[32];
-    u64 field_0x48;
-    u8 field_0x50[24];
-    u8 field_0x68[28];
-    u8 pad_0x84[0xc];
-    u8 field_0x90[16];
-    WeakHandle* field_0xa0;
-    u64 field_0xa8;
+struct UnkWeakRef_42a63c {
+    WeakHandle* handle;
+
+    inline UnkWeakRef_42a63c& operator=(const UnkWeakRef_42a63c& other) {
+        if (this != &other)
+            CopyWeakRef(&handle, other.handle);
+        return *this;
+    }
 };
 
-UnkRecord_42a63c* fn_710042a63c(UnkRecord_42a63c* self, const UnkRecord_42a63c* other) {
-    __builtin_memcpy(self->field_0x8, other->field_0x8, 32);
-    __builtin_memcpy(self->field_0x28, other->field_0x28, 32);
-    self->field_0x48 = other->field_0x48;
-    __builtin_memcpy(self->field_0x50, other->field_0x50, 24);
-    __builtin_memcpy(self->field_0x68, other->field_0x68, 28);
-    __builtin_memcpy(self->field_0x90, other->field_0x90, 16);
-    if (self != other)
-        CopyWeakRef(&self->field_0xa0, other->field_0xa0);
-    self->field_0xa8 = other->field_0xa8;
-    return self;
-}
+struct UnkListener_42a63c {
+    virtual ~UnkListener_42a63c();
+    u64 field_0x8;
+    u64 field_0x10;
+    UnkWeakRef_42a63c field_0x18;
+};
+
+struct UnkRecord_42a63c : CChozoCommanderAirAttack {
+    ~UnkRecord_42a63c() override;
+    UnkRecord_42a63c& operator=(const UnkRecord_42a63c& other) asm("_Z13fn_710042a63cP16UnkRecord_42a63cPKS_");
+    u64 field_0x50;
+    s32 field_0x58;
+    void* field_0x60;
+    bool field_0x68;
+    f32 field_0x6c;
+    f32 field_0x70;
+    f32 field_0x74;
+    f32 field_0x78;
+    f32 field_0x7c;
+    f32 field_0x80;
+    UnkListener_42a63c field_0x88;
+    bool field_0xa8;
+    u32 field_0xac;
+};
+
+UnkRecord_42a63c& UnkRecord_42a63c::operator=(const UnkRecord_42a63c& other) = default;

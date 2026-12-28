@@ -9,10 +9,7 @@
 #include "types.h"
 
 struct UnkCountedPowerGen_b47 : base::RefCounted {
-    union {
-        void* field_0x10;
-        u64 raw_0x10;
-    };
+    void* field_0x10;
 };
 
 using UnkRef = base::UnkRefPtrMember;
@@ -44,7 +41,7 @@ void CPowerGeneratorComponent_ClearUsableTargetFlagUnlessUsed(UnkPowerGenerator_
         self->state = 2;
     }
     auto* c = static_cast<UnkCountedPowerGen_b47*>(self->handle.ptr);
-    if (!c || !c->raw_0x10)
+    if (!c || !c->field_0x10)
         return;
     // the original reloads the object after the test
     if (UnkPowerGenTarget_b47* target = fn_7100a7eba0(*reinterpret_cast<void* volatile*>(&c->field_0x10)))
@@ -61,7 +58,7 @@ void fn_7100a7f0c4(UnkPowerGenerator_b47* self, bool value) {
         self->state = 2;
     }
     auto* c = static_cast<UnkCountedPowerGen_b47*>(self->handle.ptr);
-    if (!c || !c->raw_0x10)
+    if (!c || !c->field_0x10)
         return;
     if (UnkPowerGenTarget_b47* target = fn_7100a7eba0(*reinterpret_cast<void* volatile*>(&c->field_0x10)))
         target->field_0x568 = value;

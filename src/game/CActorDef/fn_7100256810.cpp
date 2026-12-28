@@ -1,7 +1,7 @@
 // libc++ std::sort helpers instantiated for a list of object pointers (through its own iterator
 // class), ordered by the s32 at +0x18, largest first. The comparator has internal linkage, so
 // std::__sort inlines __insertion_sort_3 as the game's copy does; __sort3 and __sort5 are inlined
-// too. The field is a union member, so it is read again after an element store as in the game.
+// too.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <algorithm>
 #include "../../game_s7/UnkIter.h"
@@ -9,9 +9,7 @@
 
 struct UnkObj_7100256810 {
     u8 pad_0x0[0x18];
-    union {
-        s32 field_0x18;
-    };
+    s32 field_0x18;
 };
 
 namespace {

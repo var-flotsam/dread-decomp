@@ -56,7 +56,13 @@ struct UnkKiGrabPoints_l43399c {
     UnkKiGrabVec2_l43399c data[Capacity];
     u32 count;
 
-    void Clear() { __builtin_memset(this, 0, sizeof(*this)); }
+    void Clear() {
+        for (UnkKiGrabVec2_l43399c& point : data) {
+            point.x = 0.0f;
+            point.y = 0.0f;
+        }
+        count = 0;
+    }
 };
 
 // The property list.
@@ -104,7 +110,6 @@ static_assert(__builtin_offsetof(UnkKiGrab_l43399c, entries) == 0x150, "layout")
 static_assert(__builtin_offsetof(UnkKiGrab_l43399c, field_0x460) == 0x460, "layout");
 static_assert(__builtin_offsetof(UnkKiGrab_l43399c, scale) == 0x4c8, "layout");
 
-// CLEANUP(steering): fixed-store: each list of points and its count are zeroed in one block
 void fn_710043399c(UnkKiGrab_l43399c* self) {
     fn_7100426700(self);
     self->vtable = g_unk_7101a35b28 + 2;

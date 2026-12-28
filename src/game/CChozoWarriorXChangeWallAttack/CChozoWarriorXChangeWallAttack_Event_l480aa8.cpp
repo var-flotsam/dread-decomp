@@ -5,6 +5,7 @@
 #include "../../game_5821e4/CAttackDtor.h"
 #include "../../game_s2/UnkSpitSend.h"
 #include "base/global/CStrId.h"
+#include "base/math/CVector.h"
 #include "base/math/Matrix44.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
@@ -24,10 +25,10 @@ struct UnkWallParams_l480aa8 {
     u8 pad_0xd[7];
     u8 field_0x14;
     u8 pad_0x15[3];
-    u8 field_0x18[13];
-    u8 pad_0x25[3];
-    u8 field_0x28[13];
-    u8 pad_0x35[3];
+    base::math::CVector3D field_0x18;
+    bool field_0x24;
+    base::math::CVector3D field_0x28;
+    bool field_0x34;
     u32 field_0x38;
     u8 pad_0x3c;
     u8 field_0x3d;
@@ -85,7 +86,6 @@ static inline void SendAction_l480aa8(void* animation, u64 hash, UnkActionArg_l4
                                           &g_anim_time_ref_start, &mask.arg);
 }
 
-// CLEANUP(steering): fixed-store: each optional vector and its flag are zeroed in one run
 bool fn_7100480aa8(UnkChangeWallAttack_l480aa8* self, const UnkEvent_l480aa8* event) {
     if (event->kind == 1) {
         UnkEventAction_l480aa8* action = event->data->action;
@@ -117,8 +117,10 @@ bool fn_7100480aa8(UnkChangeWallAttack_l480aa8* self, const UnkEvent_l480aa8* ev
                     UnkWallParams_l480aa8 params;
                     params.field_0xc = 0;
                     params.field_0x14 = 0;
-                    __builtin_memset(params.field_0x18, 0, 13);
-                    __builtin_memset(params.field_0x28, 0, 13);
+                    params.field_0x18 = {};
+                    params.field_0x24 = false;
+                    params.field_0x28 = {};
+                    params.field_0x34 = false;
                     params.vtable = g_unk_7101a2e208 + 2;
                     params.field_0x3d = 0;
                     params.field_0x38 = 3;

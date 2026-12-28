@@ -12,9 +12,7 @@ struct UnkGoRefCounted_ovb0124 {
     virtual void vf_0x0();
     virtual void vf_0x8();
     virtual void Delete();
-    union {
-        s32 ref_count;
-    };
+    s32 ref_count;
 };
 
 // A callback set (vtable 0x7101a20950 over its base 0x7101a20998): the path and a refcounted owner.

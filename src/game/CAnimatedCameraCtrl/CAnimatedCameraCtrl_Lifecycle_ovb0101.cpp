@@ -139,9 +139,7 @@ struct UnkCamRef_b0101 {
     virtual void vf_0x0();
     virtual void vf_0x8();
     virtual void vf_0x10();
-    union {
-        s32 ref_count;
-    };
+    s32 ref_count;
 };
 
 // A file-path id released in two steps (the count reloaded after the decrement, as CStrId::Reset).
@@ -313,7 +311,10 @@ struct UnkAnimatedCameraStart_b0101 {
     u8 pad_0x54d[0x33];
     bool field_0x580;
     u8 pad_0x581[0x3];
-    u32 field_0x584[4];
+    f32 field_0x584;
+    f32 field_0x588;
+    f32 field_0x58c;
+    f32 field_0x590;
     u8 pad_0x594[0xc4];
     bool field_0x658;
 
@@ -328,7 +329,10 @@ void CAnimatedCameraCtrl_InitFromArgNodeAndDef(UnkAnimatedCameraStart_b0101* sel
         self->field_0x518 = false;
         self->field_0x54c = false;
         self->field_0x580 = false;
-        __builtin_memset(self->field_0x584, 0, 0x10);
+        self->field_0x584 = 0.0f;
+        self->field_0x588 = 0.0f;
+        self->field_0x58c = 0.0f;
+        self->field_0x590 = 0.0f;
         self->field_0x260 = 0.01f;
         self->field_0x658 = false;
         if (self->field_0x510.data != &g_string_pool->empty)

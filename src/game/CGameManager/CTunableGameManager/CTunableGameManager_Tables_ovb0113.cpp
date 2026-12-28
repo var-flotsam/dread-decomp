@@ -26,12 +26,9 @@ struct UnkTunableValue_ovb0113 {
     virtual void vf_0x8();  // deleting destructor
 };
 
-// An owned value's slot, a union member (no type-based alias info: the original reloads the count after
-// clearing it).
+// An owned value's slot.
 struct UnkTunableSlot_ovb0113 {
-    union {
-        UnkTunableValue_ovb0113* ptr;
-    };
+    UnkTunableValue_ovb0113* ptr;
 };
 
 struct UnkTunableId_ovb0113 {

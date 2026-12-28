@@ -101,8 +101,8 @@ struct UnkActorDefFile_ovb0118 {
     base::UnkStrIdVec names;  // 0x70
 };
 
-// Appends the id, taking it over (the id is left empty). The element is stored untyped: the
-// original reloads the count after it.
+// Appends the id, taking it over (the id is left empty). The original reloads the count
+// after the element is stored.
 static inline void PushBackMove(base::UnkStrIdVec* names, CStrId& id) {
     u32 n = names->count;
     u32 c = names->capacity;
@@ -112,8 +112,7 @@ static inline void PushBackMove(base::UnkStrIdVec* names, CStrId& id) {
         for (;;) {
         }
     names->Reserve(c);
-    __builtin_memcpy(&names->data[names->count], &id.data, 8);
-    id.data = &g_string_pool->empty;
+    CStrId::MoveConstruct(&names->data[names->count], id);
     ++names->count;
 }
 

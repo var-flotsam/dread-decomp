@@ -7,9 +7,7 @@
 
 
 struct RefSlot_b43a3 {
-    union {
-        base::RefCounted* ptr;
-    };
+    base::RefCounted* ptr;
 
     void Assign(base::RefCounted* p) {
         if (p) {

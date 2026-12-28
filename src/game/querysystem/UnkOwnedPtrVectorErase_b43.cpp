@@ -45,9 +45,7 @@ struct UnkOwned8_b43a3 {
 };
 
 struct UnkOwned8Ptr_b43a3 {
-    union {
-        UnkOwned8_b43a3* ptr;
-    };
+    UnkOwned8_b43a3* ptr;
     ~UnkOwned8Ptr_b43a3() {
         UnkOwned8_b43a3* old = ptr;
         ptr = nullptr;

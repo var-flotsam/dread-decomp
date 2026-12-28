@@ -4,6 +4,7 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
+#include "UnkNavRuleValues_A1_b75.h"
 #include "game/navmesh/CFixedDynamicSmartLinkRule.h"
 #include "types.h"
 
@@ -12,24 +13,14 @@ struct UnkSmartLinkEntry {
     u32 field_0x4;
     u32 field_0x8;
     u32 field_0xc;
-    void* data;  // 0x10
-    u32 count;   // 0x18
-    u32 capacity;
-    u32 step;    // 0x20
-    bool field_0x24;
-    u32 flags;   // 0x28
-    void* allocator;  // 0x30
-    u8 field_0x38[0x15];
+    base::global::CRntVector<navmesh::UnkNavRuleValue_A1_b75> field_0x10;
+    navmesh::UnkNavRuleTail_A1_b75 field_0x38;
 
     UnkSmartLinkEntry(UnkSmartLinkEntry&& o)
         : field_0x0(o.field_0x0), field_0x4(o.field_0x4), field_0x8(o.field_0x8),
-          field_0xc(o.field_0xc), data(o.data), count(o.count), capacity(o.capacity),
-          step(o.step), field_0x24(o.field_0x24), flags(o.flags), allocator(o.allocator) {
-        o.data = nullptr;
-        o.count = 0;
-        o.capacity = 0;
-        __builtin_memcpy(field_0x38, o.field_0x38, sizeof(field_0x38));
-    }
+          field_0xc(o.field_0xc),
+          field_0x10(static_cast<base::global::CRntVector<navmesh::UnkNavRuleValue_A1_b75>&&>(o.field_0x10)),
+          field_0x38(o.field_0x38) {}
 };
 
 struct UnkSmartLinkEntryArray {

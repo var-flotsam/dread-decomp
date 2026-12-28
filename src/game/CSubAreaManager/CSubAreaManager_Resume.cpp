@@ -9,10 +9,7 @@ struct CSubAreaManager;
 struct UnkSubArea;
 struct UnkSubAreaView {
     u8 pad_0x0[0x181];
-    // A union member (no type-based alias info), as in CSubAreaManager.cpp: reloaded after every store.
-    union {
-        bool field_0x181;
-    };
+    bool field_0x181;
 };
 struct UnkSubAreaManagerView {
     u8 pad_0x0[0x108];

@@ -29,11 +29,7 @@ struct UnkOwned_7100243aac {
 };
 
 struct UnkOwnedPtr_7100243aac {
-    // A union member: the pointer stores get no type-based alias info, so the array is reloaded
-    // after every element.
-    union {
-        UnkOwned_7100243aac* ptr;
-    };
+    UnkOwned_7100243aac* ptr;
 
     ~UnkOwnedPtr_7100243aac() {
         UnkOwned_7100243aac* old = ptr;
@@ -46,9 +42,7 @@ struct UnkOwnedPtr_7100243aac {
 };
 
 struct UnkOwnedArray_7100243aac {
-    union {
-        UnkOwnedPtr_7100243aac* data;
-    };
+    UnkOwnedPtr_7100243aac* data;
     u32 count;
     u32 capacity;
     u8 pad_0x10[0x10];

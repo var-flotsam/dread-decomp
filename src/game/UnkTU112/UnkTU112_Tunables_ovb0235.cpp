@@ -63,8 +63,8 @@ void MoveConstructTunableGroup(UnkTunableGroup* self, UnkTunableGroup* other) {
     for (UnkTunableMember **p = other->members.data, **end = other->members.data + other->members.count; p != end;
          ++p) {
         UnkTunableMember* member = *p;
-        // An untyped store: the original reloads the list's count after it.
-        __builtin_memcpy(member, &self, sizeof(self));
+        // The original reloads the list's count after the store.
+        member->owner = self;
         self->members.PushBack(member);
     }
     other->members.count = 0;
@@ -97,9 +97,9 @@ UnkTunableGroup_A1b71* AppendEmptyTunableGroupWithId(UnkTunableGroupArrays_A1b71
         fn_710013ec80(reinterpret_cast<UnkTunableGroupArrays*>(self), self->step + n);
         n = self->count;
     }
-    // The key is copied as raw bytes, then retained: the original reloads the count after the copy.
+    // The key is copied, then retained: the original reloads the count after the copy.
     CStrId* k = &self->keys[n];
-    __builtin_memcpy(k, key, sizeof(*k));
+    k->data = key->data;
     if (&g_string_pool->empty != k->data)
         ++k->data->ref_count;
     new (&self->values[self->count]) UnkNewTunableGroup();

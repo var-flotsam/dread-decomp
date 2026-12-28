@@ -3,9 +3,6 @@
 // GUI::CLabel, names from reflection), sets up the time label and the alarm sound. The names in
 // comments are strings whose CRC-64 is the hash; the others aren't in the binary.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
-#include <new>
-
-#include "base/UnkDestructors.h"
 #include "base/UnkStrIdPathPair.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CStrId.h"
@@ -37,29 +34,9 @@ struct UnkLabel_71011dfeb0 : UnkGuiObj_71011dfeb0 {
     u32 field_0x2f8;
 };
 
-// A string id and a file-path id for an assignment (fn_71000267f8), the path released as a
-// two-step member.
-struct UnkIdPairValue_71011dfeb0 {
-    union {
-        CStrId id;
-    };
-    union {
-        CFilePathStrId path_init;
-        base::UnkStrIdMemberOf<g_file_path_pool> path;
-    };
-
-    UnkIdPairValue_71011dfeb0(const CStrId& a, const CFilePathStrId& b) : id(a) {
-        new (&path_init) CFilePathStrId(b);
-    }
-    ~UnkIdPairValue_71011dfeb0() {
-        path.~UnkStrIdMemberOf();
-        id.~CStrId();
-    }
-};
-
 // fn_71000267f8 on the resource pair stored in `pair`: the value is the ids alone.
-static inline void AssignIds(u8* pair, const UnkIdPairValue_71011dfeb0& value) {
-    fn_71000267f8(reinterpret_cast<base::core::CAssetLink*>(pair), reinterpret_cast<const base::core::AssetID&>(value));
+static inline void AssignIds(u8* pair, const base::core::AssetID& value) {
+    fn_71000267f8(reinterpret_cast<base::core::CAssetLink*>(pair), value);
 }
 
 struct UnkPanel_71011dfeb0;
@@ -142,8 +119,8 @@ void CHUD_BindLayoutChildren(UnkPanel_71011dfeb0* self) {
     fn_71011ec3fc(self->field_0x328, true);
     self->field_0x328->field_0x2f8 = 3;
     AssignIds(self->field_0x4a8,
-              UnkIdPairValue_71011dfeb0(g_unk_71727b9d30,
-                                        CFilePathStrId(StrIdInline(),
-                                                       "system/snd/presets/gui/timealarm_01", true)));
+              base::core::AssetID(g_unk_71727b9d30,
+                                  CFilePathStrId(StrIdInline(),
+                                                 "system/snd/presets/gui/timealarm_01", true)));
     fn_71011e1404(self);
 }

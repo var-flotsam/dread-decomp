@@ -52,13 +52,10 @@ struct UnkFollow_b67a4 {
 static inline void OwnerPos_b67a4(UnkFollow_b67a4* self, CVector3D* p,
                                          UnkFollowVec2_b67a4* out) {
     const f32* m = self->owner->m;
-    u32 x, y, z;
-    __builtin_memcpy(&x, &m[3], 4);
-    __builtin_memcpy(&y, &m[7], 4);
-    __builtin_memcpy(&z, &m[11], 4);
-    __builtin_memcpy(&p->x, &x, 4);
-    __builtin_memcpy(&p->y, &y, 4);
-    __builtin_memcpy(&p->z, &z, 4);
+    f32 x = m[3], y = m[7], z = m[11];
+    p->x = x;
+    p->y = y;
+    p->z = z;
     fn_710007b430(reinterpret_cast<CVector2D*>(out), p);
 }
 

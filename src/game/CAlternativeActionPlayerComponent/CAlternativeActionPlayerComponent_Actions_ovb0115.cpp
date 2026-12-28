@@ -108,7 +108,7 @@ void fn_710071263c(UnkAltActionArrays_A3_b74* arrays, u32 capacity) {
         u64 j = 0;
         for (u32 i = 0; i < self->count; ++i, ++j, ++src) {
             StringPoolEntry* data = src->data;
-            __builtin_memcpy(&ids[j], &data, sizeof(data));
+            ids[j].data = data;
             src->data = &g_string_pool->empty;
             // The moved-from id's release, decrement and test in two steps.
             if (base::global::StringPool* pool = g_string_pool) {

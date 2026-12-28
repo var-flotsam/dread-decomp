@@ -44,9 +44,7 @@ void fn_7100aa85d0(UnkVideoManager_ovb0088* self) {
 struct UnkVideoIdData_ovb0088 {
     u8 pad_0x0[0x10];
     u8 text[0x34];  // a CRntString starts here
-    union {
-        s32 count;  // 0x44
-    };
+    s32 count;  // 0x44
 };
 
 struct UnkVideoId_ovb0088 {

@@ -25,9 +25,7 @@ struct UnkPowerUpLifeType_b52;
 struct UnkGrappleName_l833538 {
     u8 unk_0x0[0x10];
     char text[0x34];
-    union {
-        u32 use_count;  // 0x44
-    };
+    u32 use_count;  // 0x44
 };
 
 struct alignas(8) UnkGrappleDefType_l833538 {

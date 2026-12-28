@@ -36,7 +36,7 @@ static inline Map* Assign(Map* self, const Map* other) {
         self->count = other->count;
         for (u32 i = 0; i < self->count; ++i) {
             StringPoolEntry* data = other->keys[i].data;
-            __builtin_memcpy(&self->keys[i], &data, sizeof(data));
+            self->keys[i].data = data;
             if (&g_string_pool->empty != data)
                 ++data->ref_count;
         }

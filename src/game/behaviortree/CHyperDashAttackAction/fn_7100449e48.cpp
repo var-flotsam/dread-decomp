@@ -3,6 +3,7 @@
 // otherwise gives up the attack order.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
+#include "base/math/CVector.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "game/CAttackComponent.h"
 #include "game/CEnemyMovement.h"
@@ -25,17 +26,13 @@ struct UnkOpt_l449e48 {
     bool has;
 };
 
-struct UnkVec3_l449e48 {
-    f32 x, y, z;
-};
-
 // The block sent to the effect sink (vtable g_unk_7101a24b80, kind 0).
 struct UnkSinkParams_l449e48 {
     void** vtable;
     UnkOpt_l449e48<u32> field_0x8;
     UnkOpt_l449e48<f32> field_0x10;
-    UnkOpt_l449e48<UnkVec3_l449e48> field_0x18;
-    UnkOpt_l449e48<UnkVec3_l449e48> field_0x28;
+    UnkOpt_l449e48<base::math::CVector3D> field_0x18;
+    UnkOpt_l449e48<base::math::CVector3D> field_0x28;
     u32 kind;  // 0x38
 };
 
@@ -88,8 +85,10 @@ u32 fn_7100449e48(UnkHyperDashAttackAction_l449e48* self) {
             params.vtable = g_unk_7101a24b80 + 2;
             params.field_0x8.has = false;
             params.kind = 0;
-            __builtin_memset(&params.field_0x18, 0, 13);
-            __builtin_memset(&params.field_0x28, 0, 13);
+            params.field_0x18.value = {};
+            params.field_0x18.has = false;
+            params.field_0x28.value = {};
+            params.field_0x28.has = false;
             params.field_0x10.value = fabsf(delta);
             params.field_0x10.has = true;
             fn_71010c7e6c(sink, &params, 0);

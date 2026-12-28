@@ -70,9 +70,7 @@ struct UnkStruct_71011a91c4 {
     u32 count;
     u32 bucket_count;
     u8 unk_0x58[0x128];
-    union {
-        u32 queue_count;
-    };
+    u32 queue_count;
     UnkListNode_71011a91c4* queue_head;
     UnkListNode_71011a91c4* queue_tail;
     UnkAllocator_71011a91c4* allocator;

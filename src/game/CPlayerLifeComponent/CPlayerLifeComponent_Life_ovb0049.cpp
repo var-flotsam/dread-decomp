@@ -80,7 +80,10 @@ void fn_71011647b0(UnkPlayerLife_ovb0049* self) {
     // The empty file path (CFilePathStrId's default constructor), with the fields 0x310..0x31c
     // cleared in between.
     self->id_0x328.data = nullptr;
-    __builtin_memset(&self->field_0x310, 0, 0xd);
+    self->field_0x310 = 0.0f;
+    self->field_0x314 = 0;
+    self->shards = 0.0f;
+    self->field_0x31c = false;
     if (!g_file_path_pool)
         base::global::EnsureFilePathPool();
     self->id_0x328.data = &g_file_path_pool->empty;

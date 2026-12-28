@@ -11,9 +11,20 @@
 #include "game_s2/WeakHandle.h"
 #include "types.h"
 
+// The volumes a sound object is set to.
+struct UnkVolumes_l199ac4 {
+    f32 values[11];
+};
+
+// What a list entry keeps after its weak handle: the volumes and the fade time last set.
+struct UnkVolumeSetting_l199ac4 {
+    UnkVolumes_l199ac4 volumes;
+    f32 time;
+};
+
 struct UnkRefElem_l196ccc {
     base::RefCounted* ref;
-    u64 fields[6];
+    UnkVolumeSetting_l199ac4 setting;
 
     UnkRefElem_l196ccc() : ref(nullptr) {}
     UnkRefElem_l196ccc(UnkRefElem_l196ccc&& o) : ref(nullptr) {
@@ -24,7 +35,7 @@ struct UnkRefElem_l196ccc {
                     old->Delete();
             ref = p;
         }
-        __builtin_memcpy(fields, o.fields, sizeof(fields));
+        setting = o.setting;
     }
     ~UnkRefElem_l196ccc() {
         if (base::RefCounted* p = ref)
@@ -39,21 +50,6 @@ struct UnkPositionalSound_l14bfac {
     u8 unk_0x80[8];
     base::snd::SoundHandle handles[2];  // 0x88
 };
-
-// The volumes a sound object is set to.
-struct UnkVolumes_l199ac4 {
-    f32 values[11];
-};
-
-// What a list entry keeps after its weak handle: the volumes and the fade time last set.
-struct UnkVolumeSetting_l199ac4 {
-    UnkVolumes_l199ac4 volumes;
-    f32 time;
-};
-
-static inline UnkVolumeSetting_l199ac4& Setting(UnkRefElem_l196ccc& entry) {
-    return *reinterpret_cast<UnkVolumeSetting_l199ac4*>(entry.fields);
-}
 
 struct UnkAudio_l199ac4 {
     u8 pad_0x0[0xec];
@@ -93,7 +89,7 @@ void fn_7101196ccc(void* self) {
         auto* actor = reinterpret_cast<UnkSoundActor_l199ac4*>(handle->target);
         if (!actor)
             continue;
-        UnkVolumeSetting_l199ac4& setting = Setting(entry);
+        UnkVolumeSetting_l199ac4& setting = entry.setting;
         if (UnkAudio_l199ac4* audio = actor->audio) {
             for (u32 i = 0; i < 11; ++i) {
                 alignas(8) u32 bits = 1u << i;

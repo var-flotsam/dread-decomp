@@ -112,17 +112,16 @@ bool FindNearestPolygonEdgeAndAdjacentEdgeAtVertex(const UnkPolygon2D* polygon, 
         if (e == 0)
             e = EdgeCount(polygon);
         *out_edge = e - 1;
-        const u32 one = 0x3f800000;
-        __builtin_memcpy(out_end, &one, 4);
+        *out_end = 1.0f;
+        return true;
     } else {
         if (!(hi >= 1.0f && lo <= 1.0f))
             return false;
         s32 e = *edge;
         *out_edge = (EdgeCount(polygon) - 1 == e) ? 0 : e + 1;
-        const u32 zero = 0;
-        __builtin_memcpy(out_end, &zero, 4);
+        *out_end = 0.0f;
+        return true;
     }
-    return true;
 }
 
 // Recomputes the polygon's bounding box from its vertices (an empty polygon gets an inverted one) and

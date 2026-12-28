@@ -32,9 +32,7 @@ struct UnkPopUpIdData_b5fde0 {
     u8 pad_0x0[0x10];
     const char* text;  // 0x10
     u8 pad_0x18[0x2c];
-    union {
-        s32 reads;  // 0x44
-    };
+    s32 reads;  // 0x44
 };
 
 // The label paths (string ids' data): the text, the hidden one, the accept and the back prompt.

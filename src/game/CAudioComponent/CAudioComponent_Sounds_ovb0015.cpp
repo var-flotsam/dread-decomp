@@ -19,6 +19,7 @@
 #include "game/UnkTU32.h"
 #include "game/UnkTU50.h"
 #include "base/snd/SoundHandle.h"
+#include "base/math/CVector.h"
 #include "types.h"
 #include "base/snd/SoundSlot.h"
 
@@ -92,13 +93,12 @@ struct UnkShared_ovb0015 {
     u8 unk_0x0[0x54];
     s32 ref_count;
 };
-typedef s32 UnkAliasS32_ovb0015;
 
 struct UnkRef_ovb0015 {
     UnkShared_ovb0015* ptr;
     UnkRef_ovb0015(const UnkRef_ovb0015& other) : ptr(nullptr) {
         if (UnkShared_ovb0015* p = other.ptr) {
-            ++*reinterpret_cast<UnkAliasS32_ovb0015*>(&p->ref_count);
+            ++p->ref_count;
             if (auto* held = ptr; held && --held->ref_count == 0)
                 fn_710001737c(reinterpret_cast<base::core::CAsset*>(held));
             ptr = p;
@@ -341,7 +341,9 @@ struct UnkAudioComponent_ovb0015 {
     UnkAudioPairList_ovb0015 pairs;                        // 0x98
     u16 field_0xc0;
     u8 pad_0xc2[0x2];
-    u8 field_0xc4[0x24];
+    base::math::CVector3D field_0xc4;
+    base::math::CVector3D field_0xd0;
+    base::math::CVector3D field_0xdc;
     u8 pad_0xe8[0x30];
     s32 group_levels[8];  // 0x118
     u8 pad_0x138[0x20];
@@ -377,7 +379,9 @@ void fn_7100718c80(UnkAudioComponent_ovb0015* self) {
     new (&self->pairs) UnkAudioPairList_ovb0015();
     self->field_0xc0 = 0;
     self->field_0x158 = 0;
-    __builtin_memset(self->field_0xc4, 0, sizeof(self->field_0xc4));
+    self->field_0xc4 = {};
+    self->field_0xd0 = {};
+    self->field_0xdc = {};
 }
 
 // Stops every slot: a sound still playing has its values saved into the slot and is stopped
@@ -395,9 +399,7 @@ void CAudioComponent_ClearSoundSlots(UnkAudioComponent_ovb0015* self, bool flag)
             s->field_0x30[0] = state->field_0x98[0];
             s->field_0x30[1] = state->field_0x98[1];
             s->field_0x30[2] = state->field_0x98[2];
-            // Read again without type-based alias information (the original reloads it).
-            UnkAudioSoundState_ovb0015* current;
-            __builtin_memcpy(&current, &s->handle.ref->object, sizeof(current));
+            auto* current = reinterpret_cast<UnkAudioSoundState_ovb0015*>(s->handle.ref->object);
             s->field_0x44 = current->field_0xe8;
             s->field_0x48 = current->field_0xe4;
             fn_7100105034(state);

@@ -17,7 +17,6 @@ struct UnkStruct_71008bca30;
 extern void* g_unk_7101a88cb0[];  // the perception's base vtable
 extern void* g_unk_7101caa358[];  // the perception's vtable
 
-
 struct UnkPerceptionRaw_b0266 {
     virtual void vf_0x0();
     virtual void vf_0x8();
@@ -25,10 +24,7 @@ struct UnkPerceptionRaw_b0266 {
 };
 
 struct UnkPerceptionPtr_b0266 {
-    // A union member: the list's count is reloaded after the element is stored.
-    union {
-        UnkPerceptionRaw_b0266* ptr;
-    };
+    UnkPerceptionRaw_b0266* ptr;
     UnkPerceptionPtr_b0266() : ptr(nullptr) {}
     UnkPerceptionPtr_b0266(UnkPerceptionPtr_b0266&& other) {
         UnkPerceptionRaw_b0266* p = other.ptr;

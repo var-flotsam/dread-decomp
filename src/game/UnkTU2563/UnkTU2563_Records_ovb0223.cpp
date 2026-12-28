@@ -263,7 +263,7 @@ struct UnkWithShape : UnkPoolComp_b0223 {
 
 // Shifts and bounds of one record: the points of the record moved by the owner's position, flattened to a height,
 // then the 2D bounds of the points.
-template <u32 ShapeOff, u32 RoomOff, u32 ZBits, bool ViaTracker, class Cls>
+template <u32 ShapeOff, u32 RoomOff, s32 Z, bool ViaTracker, class Cls>
 static inline void ForEachPlace(UnkRoom_b0223* self, UnkHandleList_b0223* list, Cls cls) {
     for (UnkHandle_b0223 **it = list->data, **end = list->data + list->count; it != end; ++it) {
         UnkHandle_b0223* handle = *it;
@@ -303,7 +303,7 @@ static inline void ForEachPlace(UnkRoom_b0223* self, UnkHandleList_b0223* list, 
                     v->y += oy;
                     v->z += oz;
                 }
-                { u32 zbits = ZBits; __builtin_memcpy(&v->z, &zbits, 4); }
+                v->z = Z;
             }
         }
         u32 kMaxBits = 0x7f7fffff;
@@ -331,15 +331,15 @@ static inline void ForEachPlace(UnkRoom_b0223* self, UnkHandleList_b0223* list, 
 }
 
 void fn_7100e41028(UnkRoom_b0223* self) {
-    ForEachPlace<0xc00, 0x60f0, 0x437a0000, false>(self, reinterpret_cast<UnkHandleList_b0223*>(fn_71009088a0()), fn_71008fe62c);
+    ForEachPlace<0xc00, 0x60f0, 250, false>(self, reinterpret_cast<UnkHandleList_b0223*>(fn_71009088a0()), fn_71008fe62c);
 }
 
 void fn_7100e41268(UnkRoom_b0223* self) {
-    ForEachPlace<0x30, 0x6050, 0x43fa0000, false>(self, reinterpret_cast<UnkHandleList_b0223*>(fn_7100914230()), fn_710076238c);
+    ForEachPlace<0x30, 0x6050, 500, false>(self, reinterpret_cast<UnkHandleList_b0223*>(fn_7100914230()), fn_710076238c);
 }
 
 void fn_7100e41d40(UnkRoom_b0223* self) {
-    ForEachPlace<0x30, 0x6118, 0x43c80000, false>(self, reinterpret_cast<UnkHandleList_b0223*>(fn_7100914230()), fn_7100751c60);
+    ForEachPlace<0x30, 0x6118, 400, false>(self, reinterpret_cast<UnkHandleList_b0223*>(fn_7100914230()), fn_7100751c60);
 }
 
 void fn_7100e40a34(UnkRoom_b0223* self) {
@@ -421,9 +421,7 @@ inline UnkPart48::UnkPart48(const UnkPart48& other) { fn_71000cbae4(this, &other
 
 // base::global::CRntVector<u16>'s layout.
 struct UnkU16Array_b0223 {
-    union {
-        u16* data;
-    };
+    u16* data;
     u32 count;
     u32 capacity;
     u32 step;
@@ -517,9 +515,9 @@ void fn_7100e56634(UnkRec60IdArray_b0223* self, const UnkRec60IdArray_b0223* oth
         new (&self->data[i]) UnkRec60_b0223(other->data[i]);
     self->count = other->count;
     for (u64 i = 0; i < self->count; ++i) {
-        // Stored bytewise (the original reloads the count after it), then retained.
+        // Stored (the original reloads the count after it), then retained.
         base::global::StringPoolEntry* id = other->ids[i].data;
-        __builtin_memcpy(&self->ids[i], &id, sizeof(id));
+        self->ids[i].data = id;
         if (&g_string_pool->empty != id)
             ++id->ref_count;
     }
@@ -563,9 +561,9 @@ UnkRec60IdArray_b0223* fn_7100e56a74(UnkRec60IdArray_b0223* self, const UnkRec60
             new (&self->data[i]) UnkRec60_b0223(other->data[i]);
         self->count = other->count;
         for (u64 i = 0; i < self->count; ++i) {
-            // Stored bytewise (the original reloads the count after it), then retained.
+            // Stored (the original reloads the count after it), then retained.
             base::global::StringPoolEntry* id = other->ids[i].data;
-            __builtin_memcpy(&self->ids[i], &id, sizeof(id));
+            self->ids[i].data = id;
             if (&g_string_pool->empty != id)
                 ++id->ref_count;
         }
@@ -606,9 +604,9 @@ void fn_7100e5d924(UnkStrIdVecMap_b0223* self, const UnkStrIdVecMap_b0223* other
         new (&self->values[i]) UnkStrIdVec(other->values[i]);
     self->count = other->count;
     for (u64 i = 0; i < self->count; ++i) {
-        // Stored bytewise (the original reloads the count after it), then retained.
+        // Stored (the original reloads the count after it), then retained.
         base::global::StringPoolEntry* id = other->keys[i].data;
-        __builtin_memcpy(&self->keys[i], &id, sizeof(id));
+        self->keys[i].data = id;
         if (&g_string_pool->empty != id)
             ++id->ref_count;
     }
@@ -627,7 +625,7 @@ UnkStrIdVecMap_b0223* fn_7100e5db10(UnkStrIdVecMap_b0223* self, const UnkStrIdVe
         self->count = other->count;
         for (u64 i = 0; i < self->count; ++i) {
             base::global::StringPoolEntry* id = other->keys[i].data;
-            __builtin_memcpy(&self->keys[i], &id, sizeof(id));
+            self->keys[i].data = id;
             if (&g_string_pool->empty != id)
                 ++id->ref_count;
         }
@@ -714,7 +712,7 @@ bool fn_7100e3e5c8(UnkMinimapFile_b0223* self, const UnkMinimapLoadRequest_b0223
 using namespace base::global;
 
 // A string id whose destructor decrements and tests in two steps (the original reloads the id after the
-// decrement). Its pointer is stored bytewise, so the destructor of the moved-from id reloads the pool.
+// decrement).
 struct UnkMinimapId_b0223 {
     StringPoolEntry* data;
 

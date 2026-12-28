@@ -13,10 +13,7 @@
 struct UnkEntityState;
 
 struct UnkCountedTuto_b47 : base::RefCounted {
-    union {
-        void* field_0x10;
-        u64 raw_0x10;
-    };
+    void* field_0x10;
 };
 
 using UnkRef = base::UnkRefPtrMember;
@@ -42,7 +39,7 @@ void fn_7100a597f4(UnkTutoExitAction_b47* self) {
         self->state = 2;
     }
     auto* c = static_cast<UnkCountedTuto_b47*>(self->handle.ptr);
-    if (!c || !c->raw_0x10)
+    if (!c || !c->field_0x10)
         return;
     // the original reloads the object after the test
     fn_7100232864(reinterpret_cast<UnkEntityState*>(*reinterpret_cast<void* volatile*>(&c->field_0x10)), false);

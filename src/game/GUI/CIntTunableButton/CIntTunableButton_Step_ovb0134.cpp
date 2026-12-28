@@ -37,9 +37,7 @@ struct UnkScriptName_ovb0134 {
     u8 pad_0x0[0x10];
     const char* text;  // 0x10
     u8 pad_0x18[0x2c];
-    union {
-        s32 use_count;  // 0x44
-    };
+    s32 use_count;  // 0x44
 };
 
 struct UnkTextEntry_ovb0134 {

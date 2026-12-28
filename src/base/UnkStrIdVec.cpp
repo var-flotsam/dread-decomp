@@ -1,5 +1,5 @@
 // Reserve of the string-id vector (base::UnkStrIdVec, base/UnkCloneRecords.h): a larger array
-// is allocated through the vector's allocator, each id is moved over bitwise (the source is
+// is allocated through the vector's allocator, each id is moved over (the source is
 // left holding the empty id, then released), and the old array is freed.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkCloneRecords.h"
@@ -13,19 +13,8 @@ void fn_710000542c(base::UnkStrIdVec* self, u32 capacity) {
             // 32 bits.
             u64 j = 0;
             for (u32 i = 0; i < self->count; ++i, ++j, ++old) {
-                __builtin_memcpy(&ids[j], old, sizeof(base::global::CStrId));
-                base::global::StringPool* pool = g_string_pool;
-                old->data = &pool->empty;
-                if ((pool = g_string_pool)) {
-                    if (old->data != &pool->empty) {
-                        --old->data->ref_count;
-                        if (old->data->ref_count == 0) {
-                            StringPool_Release(pool, old->data);
-                            pool = g_string_pool;
-                        }
-                    }
-                    old->data = &pool->empty;
-                }
+                base::global::CStrId::MoveConstruct(&ids[j], *old);
+                old->~CStrId();
             }
             self->allocator->Free(self->data);
         }

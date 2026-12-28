@@ -68,7 +68,12 @@ struct UnkContactList_l126bf0 {
 
     // Counts a first point, zeroed.
     void AddFirst() {
-        __builtin_memset(storage, 0, sizeof(UnkContactPoint_l126bf0));
+        UnkContactPoint_l126bf0* first = Begin();
+        first->point = {};
+        first->normal_a = {};
+        first->normal_b = {};
+        first->param = 0.0f;
+        first->flags = 0;
         count = 1;
     }
 };

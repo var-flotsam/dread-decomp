@@ -15,9 +15,7 @@
 
 // An entry: moved by taking a new reference and dropping the old one.
 struct UnkGunShot_ovb0070 {
-    union {
-        UnkRefObject* ref;
-    };
+    UnkRefObject* ref;
     u64 field_0x8;
     u32 field_0x10;
 

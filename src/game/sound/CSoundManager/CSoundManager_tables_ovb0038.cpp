@@ -108,16 +108,12 @@ void fn_710102a344(UnkSoundIdTable_b0038* self) {
 }
 
 // A key as the growth moves it (as src/game/CMinimapDef_ShrinkToFit_b49.cpp's UnkKeyId_b49): the
-// moved-from id is cleared through a union, then released in two steps.
-union UnkSoundKeyIdSlot_b0038 {
-    base::global::StringPoolEntry* p;
-};
-
+// moved-from id is cleared, then released in two steps.
 struct UnkSoundKeyId_b0038 {
     base::global::StringPoolEntry* data;
 
     UnkSoundKeyId_b0038(UnkSoundKeyId_b0038&& other) : data(other.data) {
-        reinterpret_cast<UnkSoundKeyIdSlot_b0038*>(&other.data)->p = &g_string_pool->empty;
+        other.data = &g_string_pool->empty;
     }
     ~UnkSoundKeyId_b0038() {
         if (base::global::StringPool* pool = g_string_pool) {
@@ -161,7 +157,7 @@ void fn_7101029ec8(UnkSoundIdTable_b0038* self, u32 capacity) {
     self->capacity = capacity;
 }
 
-// CStrId's copy constructor, with the pointer copied untyped (the count is reloaded after it).
+// CStrId's copy constructor.
 static inline void CopyId(CStrId* dst, const CStrId* src) {
     base::global::StringPoolEntry* data = src->data;
     dst->data = data;
@@ -337,9 +333,7 @@ void fn_710102796c(UnkSoundOwned_b0038* self) {
 // An owning pointer: moved by taking the other's object (an assignment destroys the old one);
 // cleared, then its object destroyed (fn_710102796c) and freed.
 struct UnkSoundOwnedPtr_b0038 {
-    union {
-        UnkSoundOwned_b0038* ptr;
-    };
+    UnkSoundOwned_b0038* ptr;
 
     UnkSoundOwnedPtr_b0038(UnkSoundOwnedPtr_b0038&& other) {
         UnkSoundOwned_b0038* p = other.ptr;
@@ -565,7 +559,6 @@ void fn_710102b828(UnkSoundPtrArray_b0038* self, UnkSoundIter_b0038<0>* out) {
 // (released, taken, the other's left empty) and the record assigned by fn_7100027118. Names and
 // layouts are placeholders.
 
-// The id pointers are moved bitwise (the original reloads the pair's state after them).
 static inline void MoveAssign(UnkStrIdTwoStep* self,
                                      UnkStrIdTwoStep* other) {
     self->~UnkStrIdTwoStep();

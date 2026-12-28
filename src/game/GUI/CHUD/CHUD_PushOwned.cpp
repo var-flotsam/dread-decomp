@@ -12,11 +12,7 @@ struct UnkHudOwned {
 };
 
 struct UnkHudOwnedPtr {
-    // A union member: the pointer stores get no type-based alias info (the array's fields are
-    // reloaded after them, as in the original).
-    union {
-        UnkHudOwned* ptr;
-    };
+    UnkHudOwned* ptr;
     UnkHudOwnedPtr(UnkHudOwnedPtr&& other) {
         UnkHudOwned* p = other.ptr;
         other.ptr = nullptr;

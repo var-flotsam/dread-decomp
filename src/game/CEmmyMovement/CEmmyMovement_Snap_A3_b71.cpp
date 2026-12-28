@@ -86,7 +86,9 @@ void fn_7100571808(UnkEmmyMovement_A3_b71* self) {
     dir.z = 0.0f;
     if (self->source) {
         UnkEmmyMoveDir_A3_b71 d = self->source->vf_0xb0();
-        __builtin_memcpy(&dir, &d, sizeof(dir));
+        dir.x = d.x;
+        dir.y = d.y;
+        dir.z = d.z;
     }
     if (CEnemyMovement_ProbeHitAlongDirFromOwnerPos(self, &dir, &hit, 30.0f, nullptr))
         self->Apply(&hit);

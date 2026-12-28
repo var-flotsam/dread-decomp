@@ -33,17 +33,13 @@ struct UnkPlasmaRayWords_ovb0126 {
 };
 
 struct UnkPlasmaRayAttackBase_ovb0126 {
-    void* vtable;
     UnkActor* field_0x8;
     u32 field_0x10;
     bool field_0x14;
     s64 field_0x18;
     u64 field_0x20;
 
-    UnkPlasmaRayAttackBase_ovb0126& operator=(const UnkPlasmaRayAttackBase_ovb0126& other) {
-        __builtin_memcpy(&field_0x8, &other.field_0x8, 0x20);
-        return *this;
-    }
+    virtual ~UnkPlasmaRayAttackBase_ovb0126();
 };
 
 struct UnkPlasmaRayAttackCopy_ovb0126 : UnkPlasmaRayAttackBase_ovb0126 {

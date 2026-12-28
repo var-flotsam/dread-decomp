@@ -64,11 +64,11 @@ struct UnkOwnerList_l727688 {
         return it;
     }
 
-    // Removes the item at `it`, moving the ones after it down (copied bitwise, as the engine's
+    // Removes the item at `it`, moving the ones after it down (as the engine's
     // arrays copy their elements).
     void Erase(void** it) {
         for (void** next = it + 1; next != end(); ++next)
-            __builtin_memcpy(next - 1, next, sizeof(void*));
+            next[-1] = *next;
         Resize(count - 1);
     }
 
@@ -253,7 +253,6 @@ static inline void StartEffect_l727688(UnkBillboard_l727688* self, CStrId UnkBil
     fn_7100745440(reinterpret_cast<UnkUnit2560Element*>(member), found, RandomBelow_l727688(found->count));
 }
 
-// CLEANUP(steering): fixed-store: the owner list's items are copied and zeroed as raw bytes
 void fn_7100727688(UnkBillboard_l727688* self) {
     fn_7100728df0(reinterpret_cast<UnkBillboard_l728df0*>(self));
     for (s32 i = 0; i < self->group_count; ++i)

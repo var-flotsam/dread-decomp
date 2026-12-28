@@ -17,9 +17,7 @@ struct UnkName_71011275d8 {
     u8 pad_0x0[0x10];
     const char* str;
     u8 pad_0x18[0x2c];
-    union {
-        u32 use_count;
-    };
+    u32 use_count;
 };
 
 struct UnkOwnerDef_71011275d8 {

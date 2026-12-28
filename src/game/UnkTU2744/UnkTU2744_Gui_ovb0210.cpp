@@ -128,12 +128,9 @@ void fn_71011bbf08(UnkGuiRootQueue_b0210* root, UnkQueuedObject_b0210* item, con
 
 // ---- fn_71011b94ac and fn_71011b97bc: the map of counted records ----
 
-// A counted record: a reference count (a union member, so the callers' string ids are reloaded after it
-// is bumped), an empty path and a list of 8-byte entries.
+// A counted record: a reference count, an empty path and a list of 8-byte entries.
 struct UnkRecord_b0210 {
-    union {
-        s32 ref_count;
-    };
+    s32 ref_count;
     CFilePathStrId path;  // 0x8
     u64 field_0x10;
     base::global::CRntVector<void*> items;  // 0x18
@@ -161,13 +158,6 @@ struct UnkRecordOwner_b0210 {
     UnkRecordMap_b0210* map;  // 0x8
 };
 
-// Room for a string id that the out-of-line constructor (fn_7100000850) builds; destroyed like any id.
-union UnkIdSlot_b0210 {
-    CStrId id;
-    UnkIdSlot_b0210() {}
-    ~UnkIdSlot_b0210() { id.~CStrId(); }
-};
-
 void fn_71011b9968(UnkRecordOwner_b0210* self, const CRntString* name);
 
 void fn_71011b97bc(UnkRecordOwner_b0210* self, const CRntString* name) {
@@ -179,11 +169,10 @@ void fn_71011b97bc(UnkRecordOwner_b0210* self, const CRntString* name) {
         }
         if (found) {
             UnkRecordMap_b0210* m = self->map;
-            UnkIdSlot_b0210 slot;
-            CStrId_ConstructFromRntString(&slot.id, *name, true);
-            u32 index = slot.id.Hash() % m->buckets.capacity;
+            CStrId id(*name, true);
+            u32 index = id.Hash() % m->buckets.capacity;
             UnkRecordNode_b0210* n = m->buckets.data[index];
-            while (n->key.data != slot.id.data)
+            while (n->key.data != id.data)
                 n = n->bucket_next;
             ++n->value->ref_count;
             return;

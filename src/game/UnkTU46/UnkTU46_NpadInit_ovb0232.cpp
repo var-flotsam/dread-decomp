@@ -67,6 +67,6 @@ void fn_710006daf0(UnkPadInput_710006cdb8* self_) {
     self->modes[0] = 2;
     for (u32 i = 1; i < 9; ++i)
         self->modes[i] = 1;
-    u64 pair = 0x200000001ULL;
-    __builtin_memcpy(&self->field_0xc, &pair, 8);
+    self->field_0xc = 1;
+    self->field_0x10 = 2;
 }

@@ -90,17 +90,6 @@ void CUnlockAreaSmartObjectComponent_SendGrabRequest(UnkUnlockAreaSmartObject2_b
     self->field_0x148 = base::global::CStrId::Empty();
 }
 
-// The pooled data behind a string id as its hash accessor sees it: the hash at +0x30 and a count of
-// the reads at +0x44 (a union member: the original reloads the id after the increment).
-struct UnkIdData_b0086ua {
-    u8 pad_0x0[0x30];
-    u64 hash;
-    u8 pad_0x38[0xc];
-    union {
-        u32 use_count;
-    };
-};
-
 struct UnkInputComponent;
 
 // The language singleton (as src/game/UnkAdamDialog.cpp declares it): created on first use, it
@@ -128,16 +117,6 @@ struct UnkUnlockAreaTunable_b0086 {
     base::global::CRntString text_key;  // 0x28
 };
 
-// A string id built from a run-time string (fn_7100000850).
-struct UnkBuiltStrId_b0086 {
-    union {
-        CStrId id;
-    };
-
-    explicit UnkBuiltStrId_b0086(const base::global::CRntString& str) { CStrId_ConstructFromRntString(&id, str, true); }
-    ~UnkBuiltStrId_b0086() { id.~CStrId(); }
-};
-
 struct UnkUnlockAreaInputPlayer_b0086 {
     u8 pad_0x0[0x1d8];
     UnkInputComponent* input;  // 0x1d8
@@ -155,10 +134,7 @@ struct UnkUnlockAreaSmartObject3_b0086 {
     u8 pad_0x8[0x28];
     UnkUnlockAreaOwner3_b0086* owner;  // 0x30
     u8 pad_0x38[0x110];
-    union {
-        CStrId field_0x148;
-        UnkIdData_b0086ua* field_0x148_data;
-    };
+    CStrId field_0x148;
     bool field_0x150;
 
     bool vf_0x188(bool flag) {
@@ -179,10 +155,10 @@ void fn_7100a0746c(UnkUnlockAreaSmartObject3_b0086* self, const CStrId* name) {
     if (name->data != &g_string_pool->empty) {
         self->field_0x148 = *name;
         UnkGameManagerIdTable& table = GameManagerIdTable();
-        ++reinterpret_cast<struct UnkIdData_b0086ua*>(table.field_0x2438.data)->use_count;
-        UnkIdData_b0086ua* entry = reinterpret_cast<struct UnkIdData_b0086ua*>(table.field_0x2438.data);
-        ++self->field_0x148_data->use_count;
-        if (self->field_0x148_data->hash == entry->hash) {
+        ++table.field_0x2438.data->reads;
+        const base::global::StringPoolEntry* entry = table.field_0x2438.data;
+        ++self->field_0x148.data->reads;
+        if (self->field_0x148.data->Key() == entry->Key()) {
             self->vf_0x1a8();
             return;
         }
@@ -192,5 +168,5 @@ void fn_7100a0746c(UnkUnlockAreaSmartObject3_b0086* self, const CStrId* name) {
     self->field_0x150 = true;
     UnkLanguage* language = Language();
     UnkDialogText text = fn_710119d040(
-        language, UnkBuiltStrId_b0086(reinterpret_cast<UnkUnlockAreaTunable_b0086*>(&g_tunable_unlock_area_smart_object_component)->text_key).id);
+        language, CStrId(reinterpret_cast<UnkUnlockAreaTunable_b0086*>(&g_tunable_unlock_area_smart_object_component)->text_key, true));
 }

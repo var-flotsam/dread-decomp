@@ -17,9 +17,7 @@ struct UnkCls_710117af10 {
     u8 unk_0x0[0x10];
     UnkClsStr_710117af10 name;
     u8 unk_0x18[0x2c];
-    union {
-        s32 field_0x44;
-    };
+    s32 field_0x44;
 };
 
 struct UnkObj_710117af10;

@@ -143,7 +143,7 @@ UnkColMatDict_ovb0046* fn_710079c9ec(UnkColMatDict_ovb0046* self, const UnkColMa
     self->count = other->count;
     for (u64 i = 0; i < self->count; ++i) {
         base::global::StringPoolEntry* d = other->keys[i].data;
-        __builtin_memcpy(&self->keys[i], &d, sizeof(d));
+        self->keys[i].data = d;
         if (&g_string_pool->empty != d)
             ++d->ref_count;
     }

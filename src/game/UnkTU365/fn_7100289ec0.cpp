@@ -22,10 +22,7 @@ struct UnkObj_l289ec0 {
 
 struct UnkNode_l289ec0 {
     UnkObj_l289ec0* obj;
-    // A union member: the original reloads the list count after storing it.
-    union {
-        UnkNode_l289ec0* next;
-    };
+    UnkNode_l289ec0* next;
 };
 
 struct UnkList_l289ec0 {

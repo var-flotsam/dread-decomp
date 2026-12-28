@@ -10,9 +10,7 @@
 struct UnkNamedIds;  // src/game/CSubAreaManager.cpp
 
 struct UnkOwnedIds_ovb0066 {
-    union {  // no type-based alias information, as in the original
-        UnkNamedIds* ptr;
-    };
+    UnkNamedIds* ptr;
 
     UnkOwnedIds_ovb0066(UnkOwnedIds_ovb0066&& other) { ptr = other.Release(); }
     UnkOwnedIds_ovb0066& operator=(UnkOwnedIds_ovb0066&& other) {

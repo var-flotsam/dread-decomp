@@ -11,15 +11,12 @@
 using base::global::CRntString;
 using base::global::CStrId;
 
-// A string id's data as the name read sees it: the text at +0x10 and a use count at +0x44 (a union
-// member: the original reloads the id after the increment).
+// A string id's data as the name read sees it: the text at +0x10 and a use count at +0x44.
 struct UnkStrIdText_ovb0092 {
     u8 pad_0x0[0x10];
     const char* text;
     u8 pad_0x18[0x2c];
-    union {
-        s32 field_0x44;
-    };
+    s32 field_0x44;
 };
 
 struct UnkMaskTrack_ovb0092 {

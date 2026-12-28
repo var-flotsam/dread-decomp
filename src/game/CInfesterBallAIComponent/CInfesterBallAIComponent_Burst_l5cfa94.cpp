@@ -1,6 +1,7 @@
 // CInfesterBallAIComponent's unit (898): the ball bursts once. It stops, fires a shock wave at the owner's
 // position, sets an id on the owner's timeline and schedules the owner's removal.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "base/math/CVector.h"
 #include "base/reflection/UnkReflStatics.h"
 #include "base/global/CStrId.h"
 #include "base/global/timeline/TLayers.h"
@@ -26,12 +27,14 @@ __attribute__((visibility("hidden"))) extern CStrId g_unk_71726ecb68;
 // The kind-5 parameter block, with both of its trailing flags.
 struct UnkParams5_l5cfa94 {
     void** vtable;
-    u8 field_0x8[13];
+    base::math::CVector3D field_0x8;
+    bool field_0x14;
     u8 pad_0x15[3];
     u32 field_0x18;
     u8 field_0x1c;
     u8 pad_0x1d[3];
-    u8 field_0x20[16];
+    void* field_0x20;
+    void* field_0x28;
     u8 field_0x30;
     u8 pad_0x31[3];
     u32 field_0x34;
@@ -119,7 +122,6 @@ static inline f32 SetEffect(UnkShockWaveDesc_l5cfa94* desc) {
     return reinterpret_cast<const UnkAttackTunables_l5cfa94&>(g_tunable_char_class_attack_component).burst_damage;
 }
 
-// CLEANUP(steering): fixed-store: the parameter block cleared piece by piece, as the original stores it
 void fn_71005cfa94(UnkInfesterBallAI_l5cfa94* self, bool flag) {
     if (self->ball.burst)
         return;
@@ -132,8 +134,10 @@ void fn_71005cfa94(UnkInfesterBallAI_l5cfa94* self, bool flag) {
     base::reflection::UnkReflTypeIdArg mask;
     UnkParams5_l5cfa94 params;
     params.field_0x1c = 0;
-    __builtin_memset(params.field_0x8, 0, 13);
-    __builtin_memset(params.field_0x20, 0, 16);
+    params.field_0x8 = {};
+    params.field_0x14 = false;
+    params.field_0x20 = nullptr;
+    params.field_0x28 = nullptr;
     params.field_0x30 = 0;
     params.field_0x34 = 5;
     params.vtable = g_unk_7101a25b10 + 2;

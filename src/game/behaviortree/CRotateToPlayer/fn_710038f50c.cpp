@@ -20,7 +20,10 @@ struct UnkOpt_l38f50c {
     bool has;
 
     // Clears the value and the flag together (the original zeroes both in one store run).
-    void Clear() { __builtin_memset(this, 0, sizeof(T) + 1); }
+    void Clear() {
+        value = {};
+        has = false;
+    }
 };
 
 // The query sent to the target object (vtable g_unk_7101a24b58).

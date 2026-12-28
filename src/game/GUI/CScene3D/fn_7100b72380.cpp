@@ -14,10 +14,6 @@ extern u32 g_unk_710164d27c;
 extern u32 g_unk_710164d278;
 extern u32 g_unk_710164d274;
 
-struct __attribute__((packed)) UnkWords_lb72380 {
-    u64 value;
-};
-
 struct UnkScene3DCtor_lb72380 {
     void** vtable;
     u8 pad_0x8[0x280];
@@ -26,7 +22,8 @@ struct UnkScene3DCtor_lb72380 {
     u8 pad_0x2bc[0x24];
     u8 field_0x2e0[0x30];
     u32 field_0x310;
-    u8 field_0x314[0x18];
+    base::math::CVector3D field_0x314;
+    base::math::CVector3D field_0x320;
     u8 pad_0x32c[0xc];
     u8 field_0x338[0x30];
     u8 pad_0x368[0x8];
@@ -41,10 +38,8 @@ struct UnkScene3DCtor_lb72380 {
     u32 field_0x3a0;
     u32 field_0x3a4;
     u32 field_0x3a8;
-    UnkWords_lb72380 field_0x3ac;
-    UnkWords_lb72380 field_0x3b4;
-    f32 field_0x3bc;
-    f32 field_0x3c0;
+    base::math::CVector3D field_0x3ac;
+    base::math::CVector3D field_0x3b8;
     f32 field_0x3c4;
     u8 pad_0x3c8[0x8];
     u8 maps[0x98];  // 0x3d0
@@ -75,7 +70,12 @@ void fn_7100b72380(UnkScene3DCtor_lb72380* self) {
     fn_710007e6c4(self->field_0x2e0);
     u32 value = g_unk_710164d27c;
     self->field_0x310 = value;
-    __builtin_memset(self->field_0x314, 0, 0x18);
+    self->field_0x314.x = 0.0f;
+    self->field_0x314.y = 0.0f;
+    self->field_0x314.z = 0.0f;
+    self->field_0x320.x = 0.0f;
+    self->field_0x320.y = 0.0f;
+    self->field_0x320.z = 0.0f;
     fn_710007e6c4(self->field_0x338);
     self->list_vtable = &g_unk_7101a9ebb8[2];
     self->list_count = 0;
@@ -86,10 +86,12 @@ void fn_7100b72380(UnkScene3DCtor_lb72380* self) {
     self->field_0x398 = 0x13;
     self->field_0x3a0 = g_unk_710164d278;
     self->field_0x3a4 = g_unk_710164d274;
-    __builtin_memset(&self->field_0x3b4, 0, 8);
-    self->field_0x3bc = 0.0f;
-    __builtin_memset(&self->field_0x3ac, 0, 8);
-    self->field_0x3c0 = -1.0f;
+    self->field_0x3ac.x = 0.0f;
+    self->field_0x3ac.y = 0.0f;
+    self->field_0x3ac.z = 0.0f;
+    self->field_0x3b8.x = 0.0f;
+    self->field_0x3b8.y = 0.0f;
+    self->field_0x3b8.z = -1.0f;
     self->field_0x3c4 = -500.0f;
     fn_7100b724a4(reinterpret_cast<UnkScene3DMaps_ovb0076*>(self->maps));
     self->field_0x468 = 0;

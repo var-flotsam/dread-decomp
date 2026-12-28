@@ -3,7 +3,7 @@
 // allocator flags and an allocator. fn_71009c81cc is the component's destructor (the vtable, the map, then
 // the component destructor fn_71010c4194); fn_71009c8338 runs the base component's step (fn_71010c41bc), caches
 // the owner (+0x10) cast to CCharClassPerceptionComponent at +0x40 and fills the map with a perceiver created by
-// each of that class's entries (+0x58, count at +0x60) under the entry's name (copied as raw bytes, then
+// each of that class's entries (+0x58, count at +0x60) under the entry's name (copied, then
 // referenced); fn_71009c86a0 grows the map, moving both arrays into new storage.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
@@ -105,7 +105,7 @@ void fn_71009c86a0(UnkPerceptionMap_ovb0126* self, u32 n) {
     if (UnkPerceptionStrId_ovb0126* old = self->keys) {
         u64 j = 0;
         for (u32 i = 0; i < self->count; ++i, ++j, ++old) {
-            __builtin_memcpy(&new_keys[j], old, sizeof(*old));
+            new_keys[j].data = old->data;
             old->data = &g_string_pool->empty;
             old->Release();
         }
@@ -153,10 +153,10 @@ bool CPerceptionComponent_CreatePerceiversFromCharClass(UnkPerceptionComponent_o
         if (map->count == map->capacity)
             fn_71009c86a0(map, map->count + map->step);
         UnkPerceptionStrId_ovb0126* k = &map->keys[map->count];
-        __builtin_memcpy(k, &entry->name, sizeof(*k));
+        k->data = entry->name.data;
         if (&g_string_pool->empty != k->data)
             ++k->data->ref_count;
-        __builtin_memcpy(&map->values[map->count], &perceiver, sizeof(perceiver));
+        map->values[map->count].ptr = perceiver;
         ++map->count;
     }
     return r;

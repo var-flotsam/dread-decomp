@@ -45,14 +45,11 @@ void CLogicCameraComponent_DestroyAndDelete(UnkLogicCameraComponent_ovb0106* sel
 }
 
 // The camera's fields as its assignment sees them.
-// A refcounted object deleted through its vtable; the count is a union member (the original reloads
-// the holder after raising it).
+// A refcounted object deleted through its vtable.
 struct UnkLogicCameraRef_ovb0106 {
     virtual void vf_0x0();
     virtual ~UnkLogicCameraRef_ovb0106();
-    union {
-        s32 ref_count;
-    };
+    s32 ref_count;
 };
 
 struct UnkLogicCameraTail_ovb0106 {

@@ -33,7 +33,8 @@ struct UnkSlotPool_e3e25c {
         field_0x5f40 = 195000;
         slot_count = kSlots;
         table = slots;
-        __builtin_memset(slots, 0xff, sizeof(slots));
+        for (s32& slot : slots)
+            slot = -1;
     }
 };
 static_assert(sizeof(UnkSlotPool_e3e25c) == 0x5f60, "UnkSlotPool_e3e25c layout");

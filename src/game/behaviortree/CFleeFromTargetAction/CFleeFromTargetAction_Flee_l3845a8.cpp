@@ -130,12 +130,13 @@ struct UnkFleeGotoParams_l3845a8 {
 // The parameter block of kind 5 (game_s2/UnkParams.h), with the flag at +0x3a.
 struct UnkFleeStopParams_l3845a8 {
     void** vtable;
-    u8 field_0x8[13];
+    CVector3D field_0x8;
+    u8 field_0x14;
     u8 pad_0x15[3];
     u32 field_0x18;
     u8 field_0x1c;
     u8 pad_0x1d[3];
-    u8 field_0x20[16];
+    UnkFleeCallback_l3845a8 field_0x20;
     u8 field_0x30;
     u8 pad_0x31[3];
     u32 kind;  // 0x34
@@ -173,8 +174,10 @@ bool fn_71003845a8(UnkFleeFromTarget_l3849ec* action) {
     if (self->reached) {
         if (TextIs(self, CRntString(g_empty_text))) {
             UnkFleeStopParams_l3845a8 params;
-            __builtin_memset(params.field_0x8, 0, 13);
-            __builtin_memset(params.field_0x20, 0, 16);
+            params.field_0x8 = {};
+            params.field_0x14 = 0;
+            params.field_0x20.context = nullptr;
+            params.field_0x20.function = nullptr;
             params.field_0x30 = 0;
             params.vtable = g_unk_7101a25b10 + 2;
             params.kind = 5;

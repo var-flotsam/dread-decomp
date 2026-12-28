@@ -65,7 +65,6 @@ static inline f32 Sign_l59b0c0(f32 v) {
     return static_cast<f32>(static_cast<s32>(v > 0.0f) - static_cast<s32>(v < 0.0f));
 }
 
-// CLEANUP(steering): fixed-store: the 13-byte clear of each unset vector (three floats and the flag), as one store group
 void fn_710059b0c0(UnkGooplotAI_l59b0c0* self, const CVector3D* dir, bool keepVertical, bool vertical) {
     UnkGooplotMovement_l59b0c0* movement = self->owner->movement;
     self->velocity = movement->velocity;
@@ -83,8 +82,10 @@ void fn_710059b0c0(UnkGooplotAI_l59b0c0* self, const CVector3D* dir, bool keepVe
     UnkMoveParams_l59b0c0 params;
     params.field_0x8.has = false;
     params.field_0x10.has = false;
-    __builtin_memset(&params.field_0x18, 0, 13);
-    __builtin_memset(&params.field_0x28, 0, 13);
+    params.field_0x18.value = {};
+    params.field_0x18.has = false;
+    params.field_0x28.value = {};
+    params.field_0x28.has = false;
     params.vtable = g_unk_7101a2e1c0 + 2;
     params.kind = 2;
     fn_71010c7e6c(reinterpret_cast<UnkEffectSink*>(movement), &params, 1);

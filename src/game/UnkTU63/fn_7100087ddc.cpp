@@ -45,7 +45,7 @@ struct UnkRegistry_l087ddc {
     void* context;                        // 0x60
     void (*on_error)(void* context, UnkRegistryHandler_l087ddc* handler, u32 result);  // 0x68
 
-    __attribute__((always_inline)) UnkRegistryHandler_l087ddc** Slot(UnkRegistryString_l087ddc* const* pkey) {
+    UnkRegistryHandler_l087ddc** Slot(UnkRegistryString_l087ddc* const* pkey) {
         auto* empty = reinterpret_cast<UnkRegistryString_l087ddc*>(g_unk_7101d592c8.data);
         UnkRegistryString_l087ddc* key = *pkey;
         if (key != empty) {
@@ -64,7 +64,7 @@ struct UnkRegistry_l087ddc {
         return &default_a;
     }
 
-    __attribute__((always_inline)) bool Done(UnkRegistryHandler_l087ddc* handler, u32 result) {
+    bool Done(UnkRegistryHandler_l087ddc* handler, u32 result) {
         if (result == 0)
             return true;
         if (result != 1 && on_error)

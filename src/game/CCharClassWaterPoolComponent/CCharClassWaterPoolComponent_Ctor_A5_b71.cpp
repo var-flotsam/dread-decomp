@@ -4,6 +4,8 @@
 // the post-construction virtual call (slot 3). Defined under the `void()` symbol
 // src/reflection/CCharClassWaterPoolComponent.cpp declares.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include <new>
+
 #include "base/global/CFilePathStrId.h"
 #include "types.h"
 
@@ -11,27 +13,28 @@ struct UnkCharClassBase_A5_b71;
 void fn_71008fd5b0(UnkCharClassBase_A5_b71* self);
 extern void* g_unk_7101a811a8[];
 
-struct UnkCharClassWaterPoolCtor_A5_b71 {
+struct UnkCharClassLiquidPool_A5_b71 {
     void** vtable;
     u8 pad_0x8[0x78];
-    base::global::StringPoolEntry* path;  // 0x80
-    u64 field_0x88;
-    u64 field_0x90;
-    u32 field_0x98;
+
+    UnkCharClassLiquidPool_A5_b71() {
+        fn_71008fd5b0(reinterpret_cast<UnkCharClassBase_A5_b71*>(this));
+        vtable = &g_unk_7101a811a8[2];
+    }
+};
+
+struct UnkCharClassWaterPoolCtor_A5_b71 : UnkCharClassLiquidPool_A5_b71 {
+    base::global::CFilePathStrId path;  // 0x80
+    f32 fDamagePerTime = 0.0f;
+    f32 fInBetweenDamageTime = 0.0f;
+    f32 fInitTimeDamageIncrease = 0.0f;
+    f32 fDamageIncreaseAmount = 0.0f;
+    f32 fMaxDamage = 0.0f;
 };
 static_assert(sizeof(UnkCharClassWaterPoolCtor_A5_b71) == 0xa0, "layout");
 
 void fn_710090bba4_A5_b71(UnkCharClassWaterPoolCtor_A5_b71* self) asm("_Z13fn_710090bba4v");
 void fn_710090bba4_A5_b71(UnkCharClassWaterPoolCtor_A5_b71* self) {
-    __builtin_memset(self, 0, sizeof(*self));
-    fn_71008fd5b0(reinterpret_cast<UnkCharClassBase_A5_b71*>(self));
-    self->vtable = &g_unk_7101a811a8[2];
-    self->path = nullptr;
-    if (!g_file_path_pool)
-        base::global::EnsureFilePathPool();
-    self->path = &g_file_path_pool->empty;
-    self->field_0x88 = 0;
-    self->field_0x90 = 0;
-    self->field_0x98 = 0;
+    new (self) UnkCharClassWaterPoolCtor_A5_b71();
     reinterpret_cast<void (*)(UnkCharClassWaterPoolCtor_A5_b71*)>(self->vtable[3])(self);
 }

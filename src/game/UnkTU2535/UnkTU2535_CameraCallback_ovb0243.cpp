@@ -21,9 +21,7 @@ struct UnkPathRecord_a4dcc {
     u8 pad_0x0[0x10];
     CRntString text;  // 0x10
     u8 pad_0x40[4];
-    union {
-        s32 ref_count;  // 0x44
-    };
+    s32 ref_count;  // 0x44
 };
 
 struct UnkPathId_a4dcc {

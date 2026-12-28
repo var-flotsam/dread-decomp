@@ -1,5 +1,6 @@
 // Functions in the CCharClassScourgeAIComponent unit (tools/tu_map.py).
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "base/math/CVector.h"
 #include "game/CCharClassBehaviorTreeAIComponent.h"
 #include "types.h"
 
@@ -14,9 +15,16 @@ struct UnkScourgeDef {
     u8 pad_0x8[0x508];
     u8 oScourgeTongueSlashAttackDef[0xf8];
     u8 oTongue[0x40];
-    u8 field_0x648[0x14];
-    u8 pad_0x65c[0x8];
-    u8 field_0x664[0x14];
+    f32 fTentacleWidth;  // 0x648
+    base::math::CVector3D vTentacleZAxisThreshold;
+    f32 fTongueCheckWidth;
+    f32 fTongueArcCheckBigWidth;
+    f32 fTongueArcCheckSmallWidth;
+    f32 fTongueScenarioCheckWidth;
+    f32 fDefaultShootOffset;
+    f32 fCrouchingShootOffset;
+    f32 fHangingAboveVerticalShootOffset;
+    f32 fHangingHorizontalShootOffset;
 };
 
 // The constructor: the base constructor fn_7100416db8, the vtable, the members at +0x510 and
@@ -27,7 +35,13 @@ void fn_710069e970(UnkScourgeDef* self) {
     self->vtable = g_unk_7101a61dc8 + 2;
     fn_7100699e48(self->oScourgeTongueSlashAttackDef);
     fn_71007089a8(self->oTongue);
-    __builtin_memset(self->field_0x648, 0, sizeof(self->field_0x648));
-    __builtin_memset(self->field_0x664, 0, sizeof(self->field_0x664));
+    self->fTentacleWidth = 0.0f;
+    self->vTentacleZAxisThreshold = {};
+    self->fTongueCheckWidth = 0.0f;
+    self->fTongueScenarioCheckWidth = 0.0f;
+    self->fDefaultShootOffset = 0.0f;
+    self->fCrouchingShootOffset = 0.0f;
+    self->fHangingAboveVerticalShootOffset = 0.0f;
+    self->fHangingHorizontalShootOffset = 0.0f;
     reinterpret_cast<void (*)(UnkScourgeDef*)>(self->vtable[3])(self);
 }

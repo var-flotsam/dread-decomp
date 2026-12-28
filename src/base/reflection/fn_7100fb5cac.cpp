@@ -13,16 +13,13 @@ struct UnkCallbackSlot_fb5cac {
     u32 id;
     void* target;
     void* field_0x10;
-    union {
-        UnkOwnedCallable* owned;  // kind 1
-        void* bound;              // kind 2
-    };
+    void* bound;  // kind 1: an UnkOwnedCallable*; kind 2: a void*
     u32 kind;
 
     void Reset() {
         if (kind == 1) {
-            UnkOwnedCallable* p = owned;
-            owned = nullptr;
+            UnkOwnedCallable* p = static_cast<UnkOwnedCallable*>(bound);
+            bound = nullptr;
             if (p)
                 p->vf_0x8();
         } else if (kind != 2) {
@@ -35,8 +32,8 @@ struct UnkCallbackSlot_fb5cac {
     void Clear() {
         switch (kind) {
         case 1: {
-            UnkOwnedCallable* p = owned;
-            owned = nullptr;
+            UnkOwnedCallable* p = static_cast<UnkOwnedCallable*>(bound);
+            bound = nullptr;
             if (p)
                 p->vf_0x8();
             kind = 0;

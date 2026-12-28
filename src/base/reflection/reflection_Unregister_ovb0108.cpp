@@ -59,9 +59,7 @@ struct UnkRegNameData_ovb0108 {
     u8 pad_0x0[0x10];
     const char* text;
     u8 pad_0x18[0x44 - 0x18];
-    union {
-        u32 use_count;
-    };
+    u32 use_count;
 };
 
 struct UnkRegKind_ovb0108 {
@@ -71,9 +69,7 @@ struct UnkRegKind_ovb0108 {
 struct UnkRegObject_ovb0108 {
     void** vtable;
     u8 pad_0x8[0x8];
-    union {
-        UnkRegNameData_ovb0108* name;  // 0x10
-    };
+    UnkRegNameData_ovb0108* name;  // 0x10
 
     const UnkRegKind_ovb0108* vf_0x88() {
         return reinterpret_cast<const UnkRegKind_ovb0108* (*)(UnkRegObject_ovb0108*)>(vtable[0x88 / 8])(this);

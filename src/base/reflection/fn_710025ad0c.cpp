@@ -35,7 +35,7 @@ struct UnkKeyedArray_710025ad0c {
         count = 0;
     }
 
-    __attribute__((always_inline)) ~UnkKeyedArray_710025ad0c() {
+    ~UnkKeyedArray_710025ad0c() {
         Clear();
         if (keys)
             allocator->Free(keys);

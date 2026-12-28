@@ -54,12 +54,16 @@ struct UnkRecord_ovb0214 {
 
     UnkRecord_ovb0214(UnkRecord_ovb0214&& other) : records(UnkNoInit_ovb0214{}) {
         field_0x0 = other.field_0x0;
-        __builtin_memcpy(&records, &other.records, 0x10);  // array, count and capacity
+        records.data = other.records.data;
+        records.count = other.records.count;
+        records.capacity = other.records.capacity;
         records.step = other.records.step;
         records.field_0x14 = other.records.field_0x14;
         records.flags = other.records.flags;
         records.allocator = other.records.allocator;
-        __builtin_memset(&other.records, 0, 0x10);
+        other.records.data = nullptr;
+        other.records.count = 0;
+        other.records.capacity = 0;
         tail = other.tail;
     }
     UnkRecord_ovb0214& operator=(UnkRecord_ovb0214&& other) {

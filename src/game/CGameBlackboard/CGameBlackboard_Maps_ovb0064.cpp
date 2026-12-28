@@ -37,8 +37,7 @@ void fn_7101046ac0(CBlackboard* self);
 extern void* g_unk_7101a978b8[];
 
 // A string id whose destructor decrements and tests in two steps (the original reloads the id
-// after the decrement). Its move stores the pointer bytewise, so the moved-from id's release
-// reloads the pool.
+// after the decrement).
 struct UnkReleasedId_ovb0064 {
     StringPoolEntry* data;
 
@@ -61,10 +60,10 @@ struct UnkReleasedId_ovb0064 {
     }
 };
 
-// A new reference to an id, stored bytewise (no alias info: the original reloads after it).
+// A new reference to an id.
 static inline void CopyId(StringPoolEntry** dst, StringPoolEntry* const* src) {
     StringPoolEntry* d = *src;
-    __builtin_memcpy(dst, &d, sizeof(d));
+    *dst = d;
     if (&g_string_pool->empty != d)
         ++d->ref_count;
 }
@@ -142,7 +141,7 @@ struct UnkIdSet_ovb0064 {
 // The sets by section id, as base/UnkParallelFind.h sees them.
 using UnkIdSetMap_ovb0064 = base::global::CRntSmallDictionary<CStrId, UnkIdSet_ovb0064*>;
 
-// An owning pointer to a set; the move stores bytewise (the original reloads the moved-from slot).
+// An owning pointer to a set.
 struct UnkOwnedSet_ovb0064 {
     void* ptr;
 
@@ -257,7 +256,7 @@ void fn_7100aef764(UnkIdMap_ovb0064<UnkOwnedSet_ovb0064>* self, u32 capacity) {
 }
 
 // Erases the float table in `slot`: it is destroyed and its id released, then the last entry
-// moves into its place. Returns the slot. The id moves bytewise (the original reloads after it).
+// moves into its place. Returns the slot.
 UnkKeyedStrIds* fn_7100aef1d8(UnkIdMap_ovb0064<UnkKeyedStrIds>* self, UnkKeyedStrIds* slot) {
     u32 i = slot - self->values;
     fn_71000df388(&self->values[i]);
@@ -268,9 +267,9 @@ UnkKeyedStrIds* fn_7100aef1d8(UnkIdMap_ovb0064<UnkKeyedStrIds>* self, UnkKeyedSt
         fn_71000df388(&self->values[self->count - 1]);
         UnkReleasedId_ovb0064* keys = self->keys;
         last = self->count - 1;
-        __builtin_memcpy(&keys[i], &keys[last], sizeof(UnkReleasedId_ovb0064));
+        keys[i].data = keys[last].data;
         StringPoolEntry* empty = &g_string_pool->empty;
-        __builtin_memcpy(&keys[last], &empty, sizeof(empty));
+        keys[last].data = empty;
         self->keys[self->count - 1].~UnkReleasedId_ovb0064();
     }
     --self->count;

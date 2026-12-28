@@ -5,6 +5,7 @@
 #include <math.h>
 
 #include "base/global/CStrId.h"
+#include "base/math/CVector.h"
 #include "base/math/Matrix44.h"
 #include "game/CAnimationComponent.h"
 #include "game/CCharacterMovement.h"
@@ -31,26 +32,24 @@ struct UnkMotionTracks;
 // The block sent to the owner's +0x298 to turn it (vtable g_unk_7101a24b58).
 struct UnkFacingQuery_l49c2f4 {
     void** vtable;
-    f32 field_0x8;
-    u32 field_0xc;
-    u32 field_0x10;
-    u8 field_0x14;
+    base::math::CVector3D field_0x8;
+    bool field_0x14;
     u8 pad_0x15[7];
     u8 field_0x1c;
     u8 pad_0x1d[3];
-    u64 field_0x20;
-    u64 field_0x28;
+    void* field_0x20;
+    void* field_0x28;
     u8 field_0x30;
     u8 pad_0x31[3];
     u32 field_0x34;
 
-    // CLEANUP(steering): fixed-store: the original zeroes the block's first members in one run
     UnkFacingQuery_l49c2f4() {
         vtable = g_unk_7101a24b58 + 2;
-        __builtin_memset(&field_0x8, 0, 13);
+        field_0x8 = {};
+        field_0x14 = false;
         field_0x1c = 0;
-        field_0x20 = 0;
-        field_0x28 = 0;
+        field_0x20 = nullptr;
+        field_0x28 = nullptr;
         field_0x30 = 0;
         field_0x34 = 0;
     }
@@ -104,7 +103,6 @@ static inline void Sample(UnkTimeline* timeline, UnkStruct_71007142e8* motion) {
     fn_7100b8b3bc(timeline, motion, tracks, &flags.bits, 0.0f, timeline->frame_count);
 }
 
-// CLEANUP(steering): fixed-store: the turn block built inline, its members zeroed in one run
 CStrId fn_710049c2f4(base::reflection::ReflectedObject* ai_in, f32 facing) {
     UnkWarriorAI_l49c2f4* self = reinterpret_cast<UnkWarriorAI_l49c2f4*>(ai_in);
     UnkChozoWarriorAI_b66a2* ai = reinterpret_cast<UnkChozoWarriorAI_b66a2*>(self);
@@ -140,10 +138,10 @@ CStrId fn_710049c2f4(base::reflection::ReflectedObject* ai_in, f32 facing) {
     if (void* target = owner->target) {
         UnkFacingQuery_l49c2f4 query;
         const f32 side = fn_710002614c(reinterpret_cast<const base::math::Matrix44*>(&owner->xform)).m[2];
-        query.field_0x8 = static_cast<f32>((side > 0.0f) - (side < 0.0f));
-        query.field_0xc = 0;
-        query.field_0x10 = 0;
-        query.field_0x14 = 1;
+        query.field_0x8.x = static_cast<f32>((side > 0.0f) - (side < 0.0f));
+        query.field_0x8.y = 0.0f;
+        query.field_0x8.z = 0.0f;
+        query.field_0x14 = true;
         fn_71006f4b0c(target, &query, 0);
     }
     return g_unk_71726d1278;

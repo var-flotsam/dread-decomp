@@ -12,9 +12,7 @@ struct UnkShakeStrData_ovb0108 {
     u8 pad_0x0[0x10];
     const char* text;
     u8 pad_0x18[0x44 - 0x18];
-    union {
-        u32 use_count;
-    };
+    u32 use_count;
 };
 
 struct UnkShakePos_ovb0108 {
@@ -31,9 +29,7 @@ struct UnkCameraShake_ovb0108 {
     f32 outer;   // 0x3c
     f32 factor;  // 0x40
     u8 pad_0x44[0x4];
-    union {
-        UnkShakeStrData_ovb0108* curve;  // 0x48
-    };
+    UnkShakeStrData_ovb0108* curve;  // 0x48
 };
 
 static inline f32 Saturate(f32 t) {

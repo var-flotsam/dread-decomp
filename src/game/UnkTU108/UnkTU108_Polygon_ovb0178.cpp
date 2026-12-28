@@ -159,8 +159,12 @@ struct UnkPolygon48 {
 
     UnkPolygon48(UnkPolygon48&& other) {
         dirty = true;
-        __builtin_memcpy(&vertices, &other.vertices, 16);
-        __builtin_memset(&other.vertices, 0, 16);
+        vertices.data = other.vertices.data;
+        vertices.count = other.vertices.count;
+        vertices.capacity = other.vertices.capacity;
+        other.vertices.data = nullptr;
+        other.vertices.count = 0;
+        other.vertices.capacity = 0;
         vertices.step = other.vertices.step;
         vertices.field_0x14 = other.vertices.field_0x14;
         vertices.flags = other.vertices.flags;
@@ -245,16 +249,16 @@ void ErasePolygonArrayElementAt(UnkEntryVector108_b67a1* v, u32 index) {
 
 // ---- A polygon's vertices ----
 
-// A 12-byte vertex, zeroed on construction and moved a word at a time (untyped).
+// A 12-byte vertex, zeroed on construction and moved a word at a time.
 struct UnkVertex12 {
     u32 field_0x0;
     u32 field_0x4;
     u32 field_0x8;
 
     UnkVertex12() {
-        __builtin_memset(&field_0x0, 0, sizeof(u32));
-        __builtin_memset(&field_0x4, 0, sizeof(u32));
-        __builtin_memset(&field_0x8, 0, sizeof(u32));
+        field_0x0 = 0;
+        field_0x4 = 0;
+        field_0x8 = 0;
     }
     UnkVertex12(UnkVertex12&& other) {
         field_0x0 = other.field_0x0;

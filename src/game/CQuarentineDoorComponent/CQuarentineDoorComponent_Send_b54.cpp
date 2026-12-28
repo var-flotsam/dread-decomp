@@ -23,10 +23,7 @@ struct UnkQuarentineOwner_b54 {
 
 struct UnkQuarentineDoor_b54 {
     u8 pad_0x0[0x30];
-    union {
-        UnkQuarentineOwner_b54* owner;
-        UnkWeakTarget* weak_owner;
-    };
+    UnkQuarentineOwner_b54* owner;
     u8 pad_0x38[0x42];
     bool field_0x7a;
     u8 pad_0x7b[0x2a0 - 0x7b];
@@ -65,7 +62,7 @@ void fn_71007df384(UnkQuarentineDoor_b54* self) {
     if (self->owner)
         if (void* target = self->owner->field_0x220)
             UnkSpitSend(target, 0xa0e33be014f44bd7, 0xf4061ff25a2163d6);
-    if (void* target = fn_71002b3b84(self->weak_owner))
+    if (void* target = fn_71002b3b84(reinterpret_cast<UnkWeakTarget*>(self->owner)))
         fn_71009c0f1c(target, base::global::CName("opened").hash);
     self->field_0x2a1 = true;
 }

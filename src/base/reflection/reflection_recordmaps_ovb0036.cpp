@@ -259,9 +259,7 @@ struct UnkKeyData_ovb0036 {
     u8 pad_0x0[0x10];
     const char* text;  // 0x10
     u8 pad_0x18[0x2c];
-    union {
-        s32 uses;  // 0x44
-    };
+    s32 uses;  // 0x44
 };
 
 UnkMapRecord_ovb0036* fn_710025bb90(UnkRecordMapOwner_ovb0036* self, const UnkMapKey_ovb0036* key) {
@@ -273,7 +271,7 @@ UnkMapRecord_ovb0036* fn_710025bb90(UnkRecordMapOwner_ovb0036* self, const UnkMa
         fn_710025fdf4(reinterpret_cast<UnkIdVirtualRecordMap*>(map), map->step + map->count);
     UnkMapKey_ovb0036* slot = &map->keys[map->count];
     StringPoolEntry* data = key->data;
-    __builtin_memcpy(slot, &data, sizeof(data));
+    slot->data = data;
     if (&g_string_pool->empty != data)
         ++data->ref_count;
     fn_7100262f74(&map->values[map->count], reinterpret_cast<UnkMapRecord_ovb0036*>(&record));

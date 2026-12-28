@@ -48,17 +48,12 @@ struct UnkInnerMap {
 };
 static_assert(sizeof(UnkInnerMap) == 0x28, "UnkInnerMap layout");
 
-// A key as the reserve moves it: the moved-from id is cleared through a union, then released in
-// two steps.
-union UnkKeyIdSlot {
-    StringPoolEntry* p;
-};
-
+// A key as the reserve moves it: the moved-from id is cleared, then released in two steps.
 struct UnkKeyId {
     StringPoolEntry* data;
 
     UnkKeyId(UnkKeyId&& other) : data(other.data) {
-        reinterpret_cast<UnkKeyIdSlot*>(&other.data)->p = &g_string_pool->empty;
+        other.data = &g_string_pool->empty;
     }
     ~UnkKeyId() {
         if (StringPool* pool = g_string_pool) {

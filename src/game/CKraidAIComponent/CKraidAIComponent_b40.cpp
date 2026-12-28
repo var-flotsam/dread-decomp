@@ -31,10 +31,7 @@
 
 // The handle the component refers to (base::RefCounted's layout); its target is at +0x10.
 struct UnkCounted_b40 : base::RefCounted {
-    union {
-        void* field_0x10;
-        u64 raw_0x10;
-    };
+    void* field_0x10;
 };
 
 // A counted reference; the destructor decrements and tests in one step.
@@ -69,7 +66,7 @@ static inline bool Names_kr(UnkLazyHandle_kr* h, void* owner, u32 skip) {
         h->state = 2;
     }
     UnkCounted_b40* c = static_cast<UnkCounted_b40*>(h->handle.ptr);
-    if (!c || !c->raw_0x10)
+    if (!c || !c->field_0x10)
         return false;
     // field_0x10 is loaded again after its null test, not reused from it
     asm("" ::: "memory");

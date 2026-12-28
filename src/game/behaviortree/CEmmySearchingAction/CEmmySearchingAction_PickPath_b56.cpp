@@ -38,9 +38,7 @@ struct UnkPathNode_b56a3 {
 
 struct UnkPathList_b56a3 {
     u8 pad_0x0[0x10];
-    union {
-        u32 count;
-    };
+    u32 count;
     u8 pad_0x14[4];
     UnkPathNode_b56a3* head;
     UnkPathNode_b56a3* tail;

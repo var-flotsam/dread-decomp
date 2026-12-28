@@ -125,13 +125,8 @@ bool fn_7100fd6f74(UnkMusicManager* self, const base::global::CRntString* name, 
     UnkMusicRequest first;
     UnkMusicRequest second;
     {
-        union UnkBuiltId {
-            CStrId id;
-            UnkBuiltId() {}
-            ~UnkBuiltId() { id.~CStrId(); }
-        } built;
-        CStrId_ConstructFromRntString(&built.id, *name, true);
-        fn_7100fd73a4(self, &built.id, &first, &second);
+        CStrId built(*name, true);
+        fn_7100fd73a4(self, &built, &first, &second);
     }
     if (first.files.count == 0 && second.files.count == 0)
         return false;

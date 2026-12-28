@@ -92,8 +92,10 @@ u64* AppendU32KeyU64ValueToSmallDictionary(void* map, const u32* key, UnkQueryEn
             self->capacity = new_capacity;
         }
     }
-    __builtin_memcpy(&self->keys[n], key, 4);
-    __builtin_memcpy(&self->values[self->count], value, 8);
+    u32* new_key = &self->keys[n];
+    *new_key = *key;
+    u64* new_value = &self->values[self->count];
+    *new_value = *value;
     n = self->count + 1;
     self->count = n;
     u64* end = &self->values[n];

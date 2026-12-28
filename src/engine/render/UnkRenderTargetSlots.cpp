@@ -16,8 +16,8 @@ struct UnkRenderTargetSlot {
 };
 static_assert(sizeof(UnkRenderTargetSlot) == 0x18, "UnkRenderTargetSlot placeholder layout");
 
-// The slots' array (base::global::CRntVector's layout). Its elements are copied as raw words (the original's
-// stores may alias the array's own fields: its count is read again after each one).
+// The slots' array (base::global::CRntVector's layout). The original's stores may alias the array's
+// own fields: its count is read again after each one.
 struct UnkRenderTargetSlots : base::global::CRntVector<UnkRenderTargetSlot> {
     void Grow(u32 n) {
         auto* p = static_cast<UnkRenderTargetSlot*>(allocator->Allocate((u64)n * sizeof(UnkRenderTargetSlot), 8, flags));
@@ -25,7 +25,7 @@ struct UnkRenderTargetSlots : base::global::CRntVector<UnkRenderTargetSlot> {
             UnkRenderTargetSlot* dst = p;
             const UnkRenderTargetSlot* src = data;
             for (u32 i = 0; i < count; ++i)
-                __builtin_memcpy(dst++, src++, sizeof(UnkRenderTargetSlot));
+                *dst++ = *src++;
             allocator->Free(data);
         }
         data = p;

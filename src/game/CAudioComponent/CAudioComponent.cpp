@@ -8,10 +8,11 @@ struct UnkEntitySoundComponent;
 
 struct UnkAudioComponent {
     u8 pad_0x0[0x118];
-    u64 field_0x118[4];
+    s32 field_0x118[8];
 };
 
 void fn_710071f574(UnkAudioComponent* self) {
     fn_7100719064(reinterpret_cast<UnkEntitySoundComponent*>(self), true, false, true, true);
-    __builtin_memset(self->field_0x118, 0, sizeof(self->field_0x118));
+    for (s32& value : self->field_0x118)
+        value = 0;
 }

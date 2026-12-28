@@ -31,7 +31,7 @@ static inline f32 Channel(UnkChannelSet_ovb0262p* self, u32 index, f32 t) {
 }
 
 static inline void SetIdentity(Matrix44* m) {
-    __builtin_memset(m, 0, sizeof(*m));
+    *m = Matrix44();
     m->m[15] = 1.0f;
     m->m[10] = 1.0f;
     m->m[5] = 1.0f;

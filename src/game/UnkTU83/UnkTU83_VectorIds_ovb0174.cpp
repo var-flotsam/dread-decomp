@@ -134,7 +134,7 @@ void ShrinkReflValueStrIdTableToFit(UnkPropertyArrays* self) {
 // ---- grow of a word vector (fn_71000cf92c) ----
 struct UnkNegKey_b0174 {
     u64 v;
-    UnkNegKey_b0174() { __builtin_memset(&v, 0xff, 8); }
+    UnkNegKey_b0174() : v(~0ull) {}
     UnkNegKey_b0174(UnkNegKey_b0174&& o) { v = o.v; }
 };
 // GrowAt inlined whole (flatten): the original's out-of-line GrowAt copy for this array.
@@ -336,8 +336,8 @@ UnkPropertyArrays* fn_71000d8088(UnkPropertyArrays* self, const UnkPropertyArray
 }
 
 // ---- erase of parallel id arrays (fn_71000d9de8, fn_71000db82c) ----
-// A string id over `Pool` taken over on a move (the moved-from id left empty through an untyped
-// store: the original reloads the count after it), released in two steps.
+// A string id over `Pool` taken over on a move (the moved-from id left empty), released in two
+// steps.
 template <base::global::StringPool*& Pool>
 struct UnkMovedId_b0174 : base::global::StrIdBase {
     UnkMovedId_b0174(UnkMovedId_b0174&& other) : StrIdBase(other) {

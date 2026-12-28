@@ -102,7 +102,8 @@ void fn_7100752fbc(UnkHintMap_ovb0093* self, u32 new_capacity) {
 UnkHintRef_ovb0093* fn_7100752eec(UnkHintMap_ovb0093* self, const u64& key, UnkHintRef_ovb0093&& value) {
     if (self->count == self->capacity)
         fn_7100752fbc(self, self->count + self->step);
-    __builtin_memcpy(&self->keys[self->count], &key, sizeof(u64));
+    u64* slot = &self->keys[self->count];
+    *slot = key;
     new (&self->values[self->count]) UnkHintRef_ovb0093(static_cast<UnkHintRef_ovb0093&&>(value));
     u32 n = self->count + 1;
     self->count = n;
@@ -193,10 +194,7 @@ struct UnkBreakableHint_ovb0093 {
     u8 pad_0x38[0x4];
     f32 timer;  // 0x3c
     bool entered;  // 0x40
-    union {
-        bool empty;  // 0x41
-        u8 shown;
-    };
+    bool field_0x41;
     u8 pad_0x42[0x6];
     UnkHintMap_ovb0093 hints;  // 0x48
     UnkLinkList* link;  // 0x70
@@ -265,7 +263,7 @@ void fn_7100752208(UnkBreakableHint_ovb0093* self) {
         ref->Assign(&item->hints, self, reinterpret_cast<void*>(CBreakableHintComponent_EraseItemEntry));
     }
     if (hints->count == 0) {
-        self->empty = true;
+        self->field_0x41 = true;
         fn_71007523e8(reinterpret_cast<UnkBreakableHint_A3_b72*>(self));
     }
 }
@@ -347,11 +345,11 @@ using unk_static_init::UnkEnumType;
 
 // The stored hints: whether each entity's hint is shown, keyed by the entity id.
 struct UnkHintFlags_ovb0093 {
-    u8* values;
+    bool* values;
     u64* keys;
     u32 count;
 
-    u8* Find(const u64& key) {
+    bool* Find(const u64& key) {
         for (u64 i = 0; i < count; ++i)
             if (keys[i] == key)
                 return &values[i];
@@ -391,9 +389,9 @@ void fn_7100751ffc(UnkBreakableHint_ovb0093* self, CBlackboard* blackboard) {
             void* p = v->by_reference == 1 || v->type->m_size > 8 ? v->data : v;
             bool ok = fn_710009d50c(v->type, reinterpret_cast<const base::reflection::CType*>(&g_unk_7172735f58));
             if (UnkHintFlags_ovb0093* flags = ok ? static_cast<UnkHintFlags_ovb0093*>(p) : nullptr) {
-                u8* it = flags->Find(self->entity->id);
+                bool* it = flags->Find(self->entity->id);
                 if (it != &flags->values[flags->count]) {
-                    self->shown = *it;
+                    self->field_0x41 = *it;
                     self->entered = true;
                 }
             }

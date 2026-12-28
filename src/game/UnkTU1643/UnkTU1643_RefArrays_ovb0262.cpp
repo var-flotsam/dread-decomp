@@ -49,9 +49,7 @@ void fn_7100ae01d0(UnkHolder_ovb0262a* self) {
 
 struct UnkPlainArray_ovb0262a {
     void* data;
-    union {
-        u32 count;
-    };
+    u32 count;
     u32 capacity;
 };
 

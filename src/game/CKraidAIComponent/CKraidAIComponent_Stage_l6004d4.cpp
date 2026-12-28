@@ -15,10 +15,7 @@
 
 // As src/game/CKraidAIComponent/CKraidAIComponent_b40.cpp declares them.
 struct UnkCounted_b40 : base::RefCounted {
-    union {
-        void* field_0x10;
-        u64 raw_0x10;
-    };
+    void* field_0x10;
 };
 
 struct UnkList_kr {

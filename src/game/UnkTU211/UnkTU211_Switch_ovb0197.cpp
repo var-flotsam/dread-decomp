@@ -6,41 +6,51 @@
 
 struct UnkKeyPlayer_b0197;
 struct UnkKeyTracks_b0197 {
-    u8 pad_0x0[0x348];
+    u8 pad_0x0[0x48];
+    u8 field_0x48[0x20];
+    u8 field_0x68[0x28];
+    u8 field_0x90[0x28];
+    u8 field_0xb8[0x28];
+    u8 field_0xe0[0x28];
+    u8 field_0x108[0x28];
+    u8 field_0x130[0x28];
+    u8 field_0x158[0x20];
+    u8 field_0x178[0x20];
+    u8 field_0x198[0x20];
+    u8 field_0x1b8[0x20];
+    u8 pad_0x1d8[0x348 - 0x1d8];
     u32 state_0x348;
 };
 
 u64 fn_71001922b0(UnkKeyPlayer_b0197* self, const UnkKeyRequest_b0197* request, void* track, void* owner);
 
-static inline u8* At(UnkKeyTracks_b0197* tracks, u64 offset) { return reinterpret_cast<u8*>(tracks) + offset; }
-
 u64 fn_7100190a8c(UnkKeyPlayer_b0197* self, const UnkKeyRequest_b0197* request, UnkKeyTracks_b0197* tracks) {
     switch (request->kind_0x0) {
     case 0:
-        return fn_710019199c(self, request, At(tracks, 0x48));
+        return fn_710019199c(self, request, tracks->field_0x48);
     case 1:
-        return fn_71001922b0(self, request, At(tracks, 0x68), nullptr);
+        return fn_71001922b0(self, request, tracks->field_0x68, nullptr);
     case 2:
-        return fn_71001922b0(self, request, At(tracks, 0x90), nullptr);
+        return fn_71001922b0(self, request, tracks->field_0x90, nullptr);
     case 3:
-        return fn_71001922b0(self, request, At(tracks, 0xb8), nullptr);
+        return fn_71001922b0(self, request, tracks->field_0xb8, nullptr);
     case 4: {
-        u64 r = fn_71001922b0(self, request, At(tracks, 0xe0), nullptr);
+        u64 r = fn_71001922b0(self, request, tracks->field_0xe0, nullptr);
         tracks->state_0x348 = request->mode_0x4 == 2 ? 2 : 1;
         return r;
     }
     case 5:
-        return fn_71001922b0(self, request, At(tracks, 0x108), tracks);
+        return fn_71001922b0(self, request, tracks->field_0x108, tracks);
     case 6:
-        return fn_71001922b0(self, request, At(tracks, 0x130), nullptr);
+        return fn_71001922b0(self, request, tracks->field_0x130, nullptr);
     case 7:
-        return fn_710019199c(self, request, At(tracks, 0x158));
+        return fn_710019199c(self, request, tracks->field_0x158);
     case 8:
-        return fn_7100191d40(self, request, At(tracks, 0x178));
+        return fn_7100191d40(self, request, tracks->field_0x178);
     case 9:
-        return fn_710019199c(self, request, At(tracks, 0x198));
+        return fn_710019199c(self, request, tracks->field_0x198);
     case 10:
-        return fn_7100191d40(self, request, At(tracks, 0x1b8));
+        return fn_7100191d40(self, request, tracks->field_0x1b8);
     default:
         return 0;
     }

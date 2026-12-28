@@ -48,8 +48,7 @@ void fn_7100072428(UnkUnit50Value_b65a1* self, bool scaled, f32 target, f32 time
     UnkUnit50Listener_b65a1* listener = self->listener;
     if (listener) {
         typedef void (*Fn)(UnkUnit50Listener_b65a1*, f32, UnkUnit50Value_b65a1*);
-        f32 value;
-        __builtin_memcpy(&value, &bits, sizeof(value));
+        f32 value = self->value.v;
         reinterpret_cast<Fn>(listener->vtable[0x28 / 8])(listener, value, self);
     }
 }

@@ -31,19 +31,27 @@ struct UnkMoveParams_l702ec4 {
     bool field_0x51;
     bool has_0x51;
 
-    // CLEANUP(steering): fixed-store: each optional vector and its flag are zeroed in one run
     UnkMoveParams_l702ec4() {
         speed.has = false;
         field_0x10.has = false;
-        __builtin_memset(&field_0x18, 0, 13);
-        __builtin_memset(&dir, 0, 13);
+        field_0x18.value.x = 0.0f;
+        field_0x18.value.y = 0.0f;
+        field_0x18.value.z = 0.0f;
+        field_0x18.has = false;
+        dir.value.x = 0.0f;
+        dir.value.y = 0.0f;
+        dir.value.z = 0.0f;
+        dir.has = false;
         vtable = g_unk_7101a24db8 + 2;
         kind = 1;
         field_0x3c.has = false;
         field_0x3e.has = false;
         field_0x40.has = false;
         has_0x51 = false;
-        __builtin_memset(&field_0x44, 0, 13);
+        field_0x44.x = 0.0f;
+        field_0x44.y = 0.0f;
+        field_0x44.z = 0.0f;
+        has_0x44 = false;
     }
 };
 static_assert(__builtin_offsetof(UnkMoveParams_l702ec4, field_0x44) == 0x44, "layout");
@@ -51,7 +59,6 @@ static_assert(__builtin_offsetof(UnkMoveParams_l702ec4, field_0x44) == 0x44, "la
 // The original passes the time step on; the one-parameter declaration lacks it.
 using UnkBaseStepFn = void (*)(UnkTU1123_b257c* self, f32 dt);
 
-// CLEANUP(steering): fixed-store: the parameter block's constructor zeroes each optional vector and its flag in one run
 void fn_7100702ec4(UnkHandler_l702ec4* self, f32 dt) {
     UnkMovement_l702ec4* movement = self->owner->movement;
     if (!movement || fn_71010cc3a4(movement) != 1 || fn_71010cab0c(movement))

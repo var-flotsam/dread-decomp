@@ -232,9 +232,9 @@ void fn_7100fc9084(UnkSoundEventsSelector2_ovb56* self, const CStrId* id) {
     UnkSelectorRegistry_ovb56& registry = SelectorRegistry_ovb56();
     if (registry.count == registry.capacity)
         fn_7100fcbde4(&registry, registry.count + registry.step);
-    // The id is copied as raw bytes, then retained.
+    // The id is copied, then retained.
     CStrId* slot = &registry.ids[registry.count];
-    __builtin_memcpy(slot, &self->id, sizeof(CStrId));
+    slot->data = self->id.data;
     if (&g_string_pool->empty != slot->data)
         ++slot->data->ref_count;
     registry.selectors[registry.count] = self;
@@ -257,12 +257,10 @@ struct UnkInlineString256_ovb56 {
     u32 field_0x140;
 };
 
-// The string data's use count, a union member like ref_count.
+// The string data's use count.
 struct UnkStringUse_ovb56 {
     u8 unk_0x0[0x44];
-    union {
-        u32 use_count;
-    };
+    u32 use_count;
 };
 
 // The id's string (a CRntString at +0x10 of the string data), with its use count raised.

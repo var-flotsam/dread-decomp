@@ -20,7 +20,7 @@ struct UnkKey12Array : base::global::CRntVector<UnkKey12> {
             UnkKey12* dst = p;
             const UnkKey12* src = data;
             for (u32 i = 0; i < count; ++i)
-                __builtin_memcpy(dst++, src++, sizeof(UnkKey12));
+                *dst++ = *src++;
             allocator->Free(data);
         }
         data = p;

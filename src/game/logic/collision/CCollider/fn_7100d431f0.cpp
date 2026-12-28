@@ -12,9 +12,7 @@ struct UnkVecIterValue {
     };
     struct Ref {
         const u32* index;
-        union {
-            base::global::CRntVector<u8>* element;
-        };
+        base::global::CRntVector<u8>* element;
     };
     union {
         Value value;

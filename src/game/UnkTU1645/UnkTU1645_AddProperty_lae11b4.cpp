@@ -41,11 +41,8 @@ struct UnkOwnedObj_b0261 {
     virtual void vf_0x8();
 };
 
-// CLEANUP(steering): union: the map's value slot has no default construction; only the move and release run
 struct UnkOwnedSlot_b0261 {
-    union {
-        UnkOwnedObj_b0261* ptr;
-    };
+    UnkOwnedObj_b0261* ptr;
     UnkOwnedSlot_b0261(UnkOwnedSlot_b0261&& other) {
         UnkOwnedObj_b0261* p = other.ptr;
         other.ptr = nullptr;
@@ -74,7 +71,6 @@ struct UnkPropertyOwner_lae11b4 {
 struct UnkVersionEntry;
 struct UnkBBProperty_l074560;
 
-// CLEANUP(steering): union: the owned slot of UnkOwnedSlot_b0261, moved into the map without a default value
 UnkBBProperty_l074560* fn_7100ae11b4(void* registry, CStrId name, UnkVersionEntry* value_type) {
     UnkOwnedMap_b0261& map = static_cast<UnkPropertyOwner_lae11b4*>(registry)->properties;
     if (map.FindIf([&](const UnkReleasedId_b0261& id) { return reinterpret_cast<const CStrId&>(id) == name; }) != map.End())

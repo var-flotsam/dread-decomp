@@ -182,7 +182,7 @@ static inline const CStrId* OrFallback(const CStrId* id, const CStrId* fallback)
     return id->data == &g_string_pool->empty ? fallback : id;
 }
 
-// CLEANUP(steering): union: the ids fn_7100aa0810 fills in are read once and never released here
+// CLEANUP(steering): union: the ids fn_7100aa0810 fills in are read once
 void fn_7100aa030c(UnkUsable_laa030c* self) {
     UnkPlayer_laa030c* player = reinterpret_cast<UnkPlayer_laa030c*>(fn_7100dec788(g_unk_7101d47310));
     if (UnkAccessTarget_la70e48* movement = player->movement) {

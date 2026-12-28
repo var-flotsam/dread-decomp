@@ -19,9 +19,7 @@ struct UnkVolumeIdData_ovb0114 {
     u8 pad_0x0[0x10];
     const char* text;  // 0x10
     u8 pad_0x18[0x2c];
-    union {
-        s32 uses;  // 0x44 (a union member: no type-based alias info, so the id is read again after it)
-    };
+    s32 uses;  // 0x44
 };
 
 // Sets the named actor's volume for the sound groups in `mask`.

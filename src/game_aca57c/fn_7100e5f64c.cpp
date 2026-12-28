@@ -41,7 +41,7 @@ static inline UnkRecordIdArray_7100e5f64c<Size>* Assign(UnkRecordIdArray_7100e5f
     for (u64 i = 0; i < self->count; ++i) {
         // A bitwise copy (the original reloads the count after it), then the reference.
         base::global::StringPoolEntry* data = other.ids[i].data;
-        __builtin_memcpy(&self->ids[i], &data, sizeof(data));
+        self->ids[i].data = data;
         if (&g_string_pool->empty != data)
             ++data->ref_count;
     }

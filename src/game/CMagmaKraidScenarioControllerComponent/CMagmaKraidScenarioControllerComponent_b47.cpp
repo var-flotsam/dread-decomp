@@ -10,10 +10,7 @@
 #include "types.h"
 
 struct UnkCountedMagma_b47 : base::RefCounted {
-    union {
-        void* field_0x10;
-        u64 raw_0x10;
-    };
+    void* field_0x10;
 };
 
 using UnkRef = base::UnkRefPtrMember;
@@ -42,7 +39,7 @@ struct UnkLazyHandle_b47 {
             state = 2;
         }
         auto* c = static_cast<UnkCountedMagma_b47*>(handle.ptr);
-        return c && c->raw_0x10;
+        return c && c->field_0x10;
     }
     // The object (the original reloads it after the test).
     void* Object() {

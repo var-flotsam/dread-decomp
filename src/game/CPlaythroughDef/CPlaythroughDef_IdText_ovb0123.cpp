@@ -26,16 +26,6 @@ struct UnkPlaythroughIdsOwner_ovb0123 {
     base::UnkStrIdVec ids;  // 0xa8
 };
 
-// A string id built from a run-time string (fn_7100000850).
-struct UnkPlaythroughBuiltId_ovb0123 {
-    union {
-        CStrId id;
-    };
-
-    explicit UnkPlaythroughBuiltId_ovb0123(const CRntString& str) { CStrId_ConstructFromRntString(&id, str, true); }
-    ~UnkPlaythroughBuiltId_ovb0123() { id.~CStrId(); }
-};
-
 // Appends the id, taking it over (the id is left empty).
 static inline void PushBackMove(base::UnkStrIdVec* ids, CStrId& id) {
     u32 n = ids->count;
@@ -66,8 +56,8 @@ void fn_71002f25ec(UnkPlaythroughIdsOwner_ovb0123* self, const char* const* text
     tokens.field_0x6c = 0;
     fn_71002f271c(*text, ",", &tokens);
     for (UnkListNode<0x68>* node = tokens.field_0x10; node; node = node->next) {
-        UnkPlaythroughBuiltId_ovb0123 id(*reinterpret_cast<const CRntString*>(node));
-        PushBackMove(&self->ids, id.id);
+        CStrId id(*reinterpret_cast<const CRntString*>(node), true);
+        PushBackMove(&self->ids, id);
     }
     fn_71002f2974(&tokens);
 }
@@ -105,9 +95,7 @@ struct UnkPlaythroughIdData_ovb0123 {
     u8 pad_0x0[0x10];
     CRntString text;  // 0x10
     u8 pad_0x40[4];
-    union {
-        u32 use_count;  // 0x44
-    };
+    u32 use_count;  // 0x44
 };
 
 // A counted reference to an id's data, released without a null check.

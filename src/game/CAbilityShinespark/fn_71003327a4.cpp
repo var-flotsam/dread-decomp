@@ -14,9 +14,7 @@ struct UnkStruct_71003327a4_Key {
     u32 field_0x30;
     u32 field_0x34;
     u8 pad_0x38[0xc];
-    union {  // no type-based alias info: the key pointer is reloaded after the increment
-        s32 field_0x44;
-    };
+    s32 field_0x44;
 };
 
 struct UnkStruct_71003327a4_Node {

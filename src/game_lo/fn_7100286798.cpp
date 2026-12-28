@@ -90,9 +90,9 @@ struct UnkStruct_7100286798 {
     u32 field_0x15c;
     u32 field_0x160;
     u32 field_0x164;
-    u32 field_0x168;
-    u32 field_0x16c;
-    u32 field_0x170;
+    f32 field_0x168;
+    f32 field_0x16c;
+    f32 field_0x170;
     u8 unk_0x174[4];
     UnkEntry_7100286798* field_0x178;
     u64 field_0x180;
@@ -100,13 +100,6 @@ struct UnkStruct_7100286798 {
     void* field_0x190;
     void* field_0x198;
 };
-
-// The bit pattern of a float in memory (a word load, as the original reads it).
-static inline u32 AsU32(const f32& value) {
-    u32 bits;
-    __builtin_memcpy(&bits, &value, 4);
-    return bits;
-}
 
 void InitNavQueryFromActor(UnkStruct_7100286798* self, UnkActor_7100286798* actor) {
     self->actor = actor;
@@ -125,9 +118,9 @@ void InitNavQueryFromActor(UnkStruct_7100286798* self, UnkActor_7100286798* acto
     self->field_0x160 = src->field_0xec;
     self->field_0x164 = src->field_0xf0;
     const base::math::Matrix44& t = fn_710002614c(reinterpret_cast<const base::math::Matrix44*>(&self->actor->field_0x38));
-    u32 a = AsU32(t.m[1]);  // the second column, as bit patterns
-    u32 b = AsU32(t.m[5]);
-    u32 c = AsU32(t.m[9]);
+    f32 a = t.m[1];  // the second column
+    f32 b = t.m[5];
+    f32 c = t.m[9];
     self->field_0x168 = a;
     self->field_0x16c = b;
     self->field_0x170 = c;

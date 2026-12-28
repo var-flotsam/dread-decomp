@@ -688,12 +688,8 @@ using base::global::CStrId;
 // The file reader and the id and path pair, as src/game/CSubAreaManager.cpp names them.
 
 // A string id built out of line from a C string (fn_71000003d4), released on scope exit.
-struct UnkNavLoadId {
-    union {
-        CStrId id;
-    };
-    explicit UnkNavLoadId(const char* str) { CStrId_Construct(&id, str, true); }
-    ~UnkNavLoadId() { id.~CStrId(); }
+struct UnkNavLoadId : CStrId {
+    explicit UnkNavLoadId(const char* str) : CStrId(BuiltOutOfLine()) { CStrId_Construct(this, str, true); }
 };
 
 static inline void Read(UnkFileReader* r, void* dest, u64 size) { CRntFile_Read(&r->file, dest, size, 1); }
@@ -905,6 +901,7 @@ struct alignas(8) UnkNavLoadLink {
     u32 field_0x38;
     u32 pad_0x3c;
 
+    explicit UnkNavLoadLink(UnkNavMeshItem* item) { fn_71002b525c(this, item); }
     UnkNavLoadLink(const UnkNavLoadLink& other) : field_0x0(other.field_0x0) {
         fn_710027e258(keys, other.keys);
         field_0x30 = other.field_0x30;
@@ -914,13 +911,6 @@ struct alignas(8) UnkNavLoadLink {
     ~UnkNavLoadLink() { fn_71002b52a4(this); }
 };
 static_assert(sizeof(UnkNavLoadLink) == 0x40, "UnkNavLoadLink layout");
-
-union UnkNavLoadLinkBuf {
-    UnkNavLoadLink link;
-
-    explicit UnkNavLoadLinkBuf(UnkNavMeshItem* item) { fn_71002b525c(&link, item); }
-    ~UnkNavLoadLinkBuf() { link.~UnkNavLoadLink(); }
-};
 
 // The items (0x208 bytes), moved by fn_71002b3114 and destroyed by fn_71002b3328. The ids of the
 // cells an item covers are at +0xc8, its links at +0xf0.
@@ -934,19 +924,16 @@ void fn_71002b3524(UnkNavMeshItem* self, base::global::CRntFile* file);  // read
 struct alignas(8) UnkNavLoadItem {
     u8 raw[0x208];
 
+    UnkNavLoadItem(u64 field_0x0, const CStrId& id, s32 field_0x10, bool flag, const UnkNavMeshItemEntries* entries,
+                   const UnkNavMeshItemPair* pair, u16 field_0x1ec, u8 field_0x1ee) {
+        fn_71002b2f68(Get(), field_0x0, id, field_0x10, flag, entries, pair, field_0x1ec, field_0x1ee);
+    }
     UnkNavLoadItem(UnkNavLoadItem&& other) { fn_71002b3114(Get(), other.Get()); }
     ~UnkNavLoadItem() { fn_71002b3328(Get()); }
 
     UnkNavMeshItem* Get() { return reinterpret_cast<UnkNavMeshItem*>(this); }
     base::global::CRntVector<u16>* Cells() { return reinterpret_cast<base::global::CRntVector<u16>*>(raw + 0xc8); }
     base::global::CRntVector<UnkNavLoadLink>* Links() { return reinterpret_cast<base::global::CRntVector<UnkNavLoadLink>*>(raw + 0xf0); }
-};
-
-union UnkNavLoadItemBuf {
-    UnkNavLoadItem item;
-
-    UnkNavLoadItemBuf() {}
-    ~UnkNavLoadItemBuf() { item.~UnkNavLoadItem(); }
 };
 
 // The item array's element accessor (it grows a growable array to cover the index).
@@ -1161,7 +1148,7 @@ __attribute__((always_inline)) static inline void ReadRecordBody(UnkNavLoadRecor
     r->field_0x18 = fn_710026d2e4(ReadName(f));
     r->field_0x34 = fn_710026d2e4(ReadName(f));
     UnkNavLoadId id(ReadName(f));
-    r->field_0x38 = id.id;
+    r->field_0x38 = id;
 }
 
 // A key list: the count, then each key's id and kind as words.
@@ -1286,9 +1273,9 @@ void fn_710027563c(UnkNavMesh* mesh, const char* path) {
                 auto& map = m->field_0x2e8;
                 if (map.count == map.capacity)
                     fn_710027ee38(AsIdMap(&map), map.step + map.count);
-                InitVector(map.AppendKey(key.id), static_cast<u16*>(nullptr), 0, a);
+                InitVector(map.AppendKey(key), static_cast<u16*>(nullptr), 0, a);
                 ++map.count;
-                base::global::CRntVector<u16>* list = &map.values[map.IndexOf(key.id)];
+                base::global::CRntVector<u16>* list = &map.values[map.IndexOf(key)];
                 list->Reserve(n);
                 for (s32 j = 0; j < n; ++j) {
                     u32 v = 0;
@@ -1315,9 +1302,9 @@ void fn_710027563c(UnkNavMesh* mesh, const char* path) {
             auto& map = m->field_0x310;
             if (map.count == map.capacity)
                 fn_710027efe8(AsIdMap(&map), map.step + map.count);
-            InitVector(map.AppendKey(key.id), data, capacity, a);
+            InitVector(map.AppendKey(key), data, capacity, a);
             ++map.count;
-            base::global::CRntVector<UnkIdKindKey>* keys = &map.values[map.IndexOf(key.id)];
+            base::global::CRntVector<UnkIdKindKey>* keys = &map.values[map.IndexOf(key)];
             s32 ngroups = 0;
             Read(f, &ngroups, 4);
             for (s32 j = 0; j < ngroups; ++j) {
@@ -1348,9 +1335,9 @@ void fn_710027563c(UnkNavMesh* mesh, const char* path) {
             auto& map = m->field_0x338;
             if (map.count == map.capacity)
                 fn_710027f198(AsIdMap(&map), map.step + map.count);
-            InitVector(map.AppendKey(key.id), static_cast<UnkNavLoadSlot338*>(nullptr), 0, a);
+            InitVector(map.AppendKey(key), static_cast<UnkNavLoadSlot338*>(nullptr), 0, a);
             ++map.count;
-            base::global::CRntVector<UnkNavLoadSlot338>* cells = &map.values[map.IndexOf(key.id)];
+            base::global::CRntVector<UnkNavLoadSlot338>* cells = &map.values[map.IndexOf(key)];
             cells->Reserve(ncells);
             for (s32 j = 0; j < ncells; ++j)
                 SlotAt<void>(cells, j) = nullptr;
@@ -1378,21 +1365,21 @@ void fn_710027563c(UnkNavMesh* mesh, const char* path) {
         for (s32 i = 0; i < nsets; ++i) {
             UnkNavLoadId key(ReadName(f));
             auto& outer = m->field_0x360;
-            if (!outer.Contains(key.id)) {
+            if (!outer.Contains(key)) {
                 base::IAllocator* a = GetDefaultAllocator();
                 if (outer.count == outer.capacity)
                     fn_710027f348(&outer, outer.step + outer.count);
-                InitMap(outer.AppendKey(key.id), a);
+                InitMap(outer.AppendKey(key), a);
                 ++outer.count;
             }
-            UnkNavLoadCellRecordMap* inner = &outer.values[outer.IndexOf(key.id)];
+            UnkNavLoadCellRecordMap* inner = &outer.values[outer.IndexOf(key)];
             UnkNavLoadId key2(ReadName(f));
             base::IAllocator* a = GetDefaultAllocator();
             if (inner->count == inner->capacity)
                 fn_710027f54c(AsIdMap(inner), inner->step + inner->count);
-            InitVector(inner->AppendKey(key2.id), static_cast<UnkNavLoadSlot360*>(nullptr), 0, a);
+            InitVector(inner->AppendKey(key2), static_cast<UnkNavLoadSlot360*>(nullptr), 0, a);
             ++inner->count;
-            base::global::CRntVector<UnkNavLoadSlot360>* cells = &inner->values[inner->IndexOf(key2.id)];
+            base::global::CRntVector<UnkNavLoadSlot360>* cells = &inner->values[inner->IndexOf(key2)];
             cells->Reserve(ncells);
             for (s32 j = 0; j < ncells; ++j)
                 SlotAt<void>(cells, j) = nullptr;
@@ -1428,9 +1415,9 @@ void fn_710027563c(UnkNavMesh* mesh, const char* path) {
             auto& map = m->field_0x388;
             if (map.count == map.capacity)
                 fn_710027f6fc(AsIdMap(&map), map.step + map.count);
-            InitVector(map.AppendKey(key.id), static_cast<UnkNavLoadRecordMaps*>(nullptr), 0, a);
+            InitVector(map.AppendKey(key), static_cast<UnkNavLoadRecordMaps*>(nullptr), 0, a);
             ++map.count;
-            base::global::CRntVector<UnkNavLoadRecordMaps>* graphs = &map.values[map.IndexOf(key.id)];
+            base::global::CRntVector<UnkNavLoadRecordMaps>* graphs = &map.values[map.IndexOf(key)];
             s32 ngraph = 0;
             Read(f, &ngraph, 4);
             for (s32 j = 0; j < ngraph; ++j) {
@@ -1450,16 +1437,16 @@ void fn_710027563c(UnkNavMesh* mesh, const char* path) {
                 Read(f, &nnodes, 4);
                 for (s32 k = 0; k < nnodes; ++k) {
                     UnkNavLoadId key2(ReadName(f));
-                    if (!graph->Contains(key2.id)) {
+                    if (!graph->Contains(key2)) {
                         UnkNavLoadRecordMap tmp;
                         InitMap(&tmp, GetDefaultAllocator());
                         if (graph->count == graph->capacity)
                             fn_710027fc88(graph, graph->step + graph->count);
-                        MoveMap(graph->AppendKey(key2.id), &tmp);
+                        MoveMap(graph->AppendKey(key2), &tmp);
                         ++graph->count;
                         DestroyMap(&tmp, [](UnkNavLoadRecordMap* p) { fn_710027fb10(p); });
                     }
-                    UnkNavLoadRecordMap* node = &graph->values[graph->IndexOf(key2.id)];
+                    UnkNavLoadRecordMap* node = &graph->values[graph->IndexOf(key2)];
                     const char* name3 = ReadName(f);
                     s32 n = 0;
                     Read(f, &n, 4);
@@ -1472,9 +1459,9 @@ void fn_710027563c(UnkNavMesh* mesh, const char* path) {
                                  : nullptr;
                     if (node->count == node->capacity)
                         fn_710027fe8c(AsIdMap(node), node->step + node->count);
-                    InitVector(node->AppendKey(key3.id), data, capacity, a3);
+                    InitVector(node->AppendKey(key3), data, capacity, a3);
                     ++node->count;
-                    base::global::CRntVector<UnkNavLoadPathRecord>* list = &node->values[node->IndexOf(key3.id)];
+                    base::global::CRntVector<UnkNavLoadPathRecord>* list = &node->values[node->IndexOf(key3)];
                     for (s32 r = 0; r < n; ++r) {
                         s32 word = -1;
                         Read(f, &word, 4);
@@ -1507,7 +1494,7 @@ void fn_710027563c(UnkNavMesh* mesh, const char* path) {
                     const char* entry = ReadName(f);
                     Read(f, &value, 4);
                     UnkNavLoadId id(entry);
-                    new (entries.At(entries.count)) UnkNavLoadEntry(id.id, value);
+                    new (entries.At(entries.count)) UnkNavLoadEntry(id, value);
                     ++entries.count;
                 }
                 u16 field_0x1ec = 0;
@@ -1522,11 +1509,10 @@ void fn_710027563c(UnkNavMesh* mesh, const char* path) {
                     // The list and the pair are passed by value.
                     UnkNavLoadEntryList entries_arg(entries);
                     u32 pair_arg[2] = {pair[0], pair[1]};
-                    UnkNavLoadItemBuf item;
-                    fn_71002b2f68(item.item.Get(), reinterpret_cast<u64>(mesh), id.id, i, flag != 0,
-                                  reinterpret_cast<const UnkNavMeshItemEntries*>(&entries_arg),
-                                  reinterpret_cast<const UnkNavMeshItemPair*>(pair_arg), field_0x1ec, field_0x1ee);
-                    m->items.EmplaceBack(static_cast<UnkNavLoadItem&&>(item.item));
+                    UnkNavLoadItem item(reinterpret_cast<u64>(mesh), id, i, flag != 0,
+                                        reinterpret_cast<const UnkNavMeshItemEntries*>(&entries_arg),
+                                        reinterpret_cast<const UnkNavMeshItemPair*>(pair_arg), field_0x1ec, field_0x1ee);
+                    m->items.EmplaceBack(static_cast<UnkNavLoadItem&&>(item));
                 }
                 UnkNavLoadItem* it = ItemAt(m, m->items.count - 1);
                 fn_71002b3524(it->Get(), &reader.file);
@@ -1553,8 +1539,8 @@ void fn_710027563c(UnkNavMesh* mesh, const char* path) {
                 UnkNavLoadItem* source = ItemAt(m, from);
                 UnkNavLoadItem* target = ItemAt(m, to);
                 {
-                    UnkNavLoadLinkBuf link(target->Get());
-                    source->Links()->PushBackCopy(link.link);
+                    UnkNavLoadLink link(target->Get());
+                    source->Links()->PushBackCopy(link);
                 }
                 UnkNavLoadItem* a = ItemAt(m, from);
                 UnkNavLoadItem* b = ItemAt(m, from);

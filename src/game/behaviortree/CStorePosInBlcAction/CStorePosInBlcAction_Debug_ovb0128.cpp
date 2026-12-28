@@ -24,10 +24,7 @@ struct UnkBlcName_ovb0128 {
     u8 pad_0x0[0x10];
     CRntString text;  // 0x10
     u8 pad_0x40[0x4];
-    // A union member: the original reloads the name's pointer after the increment.
-    union {
-        s32 reads;  // 0x44
-    };
+    s32 reads;  // 0x44
 };
 
 struct UnkStorePosInBlc_ovb0128 {

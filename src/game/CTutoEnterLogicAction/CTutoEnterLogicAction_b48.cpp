@@ -15,9 +15,7 @@ struct UnkScriptName_b48 {
     u8 pad_0x0[0x10];
     const char* str;
     u8 pad_0x18[0x2c];
-    union {
-        u32 uses;
-    };
+    u32 uses;
 };
 
 struct UnkTutoEnterAction_b48 {

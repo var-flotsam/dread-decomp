@@ -60,7 +60,6 @@ static inline UnkCommanderOwner_l4546e0* Owner(UnkCommanderAI_A2_b71* self) {
     return reinterpret_cast<UnkCommanderOwner_l4546e0*>(self->owner);
 }
 
-// CLEANUP(steering): barrier: keeps the animation test on the path where there is no actor
 void fn_71004546e0(UnkCommanderAI_A2_b71* self) {
     if (!Owner(self)->grab || !Owner(self)->attack)
         return;
@@ -73,8 +72,6 @@ void fn_71004546e0(UnkCommanderAI_A2_b71* self) {
     UnkCommanderParts_l4546e0 parts = GetParts(actor);
     UnkCommanderBody_l4546e0* actor_body = parts.body;
     bool no_animation = !parts.animation;
-    // Barrier: the original tests the animation pointer again on the path with no actor.
-    asm("" : "+r"(parts.animation));
     bool no_body = !actor_body;
     UnkGrabComponent_ovb0057* grab = Owner(self)->grab;
     if (no_animation || no_body)

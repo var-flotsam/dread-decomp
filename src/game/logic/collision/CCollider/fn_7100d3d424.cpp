@@ -46,9 +46,7 @@ struct UnkIdRef {
 };
 
 struct UnkIdRefVariant {
-    union {
-        UnkIdRef id_ref;
-    };
+    UnkIdRef id_ref;
     s32 state;
 
     void Reset() {
@@ -347,7 +345,7 @@ static inline void ShrinkToFit(UnkIdMap<V>* self) {
     if (UnkReleasedStrId* src = self->keys) {
         for (u32 i = 0; i < self->count; ++i, ++src) {
             StringPoolEntry* data = src->data;
-            __builtin_memcpy(&keys[i], &data, sizeof(data));
+            keys[i].data = data;
             if (&g_string_pool->empty != data)
                 ++data->ref_count;
             src->~UnkReleasedStrId();
@@ -380,7 +378,7 @@ static inline UnkIdMap<V>* Assign(UnkIdMap<V>* self, const UnkIdMap<V>* other) {
         self->count = other->count;
         for (u32 i = 0; i < self->count; ++i) {
             StringPoolEntry* data = other->keys[i].data;
-            __builtin_memcpy(&self->keys[i], &data, sizeof(data));
+            self->keys[i].data = data;
             if (&g_string_pool->empty != data)
                 ++data->ref_count;
         }

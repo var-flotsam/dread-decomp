@@ -86,7 +86,7 @@ struct UnkRecord118 {
     u32 unk_0x10c;
     UnkPod110 field_0x110;
 
-    __attribute__((always_inline)) UnkRecord118(UnkRecord118&& other)
+    UnkRecord118(UnkRecord118&& other)
         : field_0x0(other.field_0x0), field_0x8(static_cast<base::UnkStrIdMember&&>(other.field_0x8)),
           field_0x10(static_cast<base::UnkStrIdMember&&>(other.field_0x10)),
           field_0x18(static_cast<base::UnkStrIdMember&&>(other.field_0x18)), field_0x20(other.field_0x20),

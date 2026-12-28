@@ -181,7 +181,7 @@ void fn_7100e6e4a0(void* self) { new (self) UnkIdTail_b0234(); }
 
 // ---- The records ----
 
-// CStrId's copy constructor, with the pointer copied untyped (the count is reloaded after it).
+// CStrId's copy constructor.
 static inline void CopyId(CStrId* dst, const CStrId* src) {
     StringPoolEntry* data = src->data;
     dst->data = data;
@@ -194,26 +194,19 @@ using UnkMovedStrId_b0234 = UnkMovedStrId;
 
 using UnkString40_b0234 = UnkBufferString<0x40, g_inline_string_64_allocator_vtable>;
 
-// Copied as a block.
 struct UnkWord_b0234 {
     u32 value;
 
-    UnkWord_b0234(const UnkWord_b0234& other) { __builtin_memcpy(this, &other, 4); }
+    UnkWord_b0234(const UnkWord_b0234& other) : value(other.value) {}
 };
 
 // Copied as a 0x14-byte block.
 struct UnkWords5_b0234 {
-    u64 field_0x0;
-    u64 field_0x8;
+    u32 field_0x0;
+    u32 field_0x4;
+    u32 field_0x8;
+    u32 field_0xc;
     u32 field_0x10;
-
-    UnkWords5_b0234(const UnkWords5_b0234& other) {
-        __builtin_memcpy(this, &other, 0x14);
-    }
-    UnkWords5_b0234& operator=(const UnkWords5_b0234& other) {
-        __builtin_memcpy(this, &other, 0x14);
-        return *this;
-    }
 };
 
 // The same block copied through loads (the original loads in a path of its own and merges only the
@@ -305,16 +298,12 @@ template <class T>
 using UnkKeyedArray_b0234 = base::global::CRntSmallDictionary<CStrId, T>;
 
 // A key as the growth moves it (as src/game/CMinimapDef_ShrinkToFit_b49.cpp's UnkKeyId_b49): the
-// moved-from id is cleared through a union, then released in two steps.
-union UnkKeyIdSlot_b0234 {
-    StringPoolEntry* p;
-};
-
+// moved-from id is cleared, then released in two steps.
 struct UnkKeyId_b0234 {
     StringPoolEntry* data;
 
     UnkKeyId_b0234(UnkKeyId_b0234&& other) : data(other.data) {
-        reinterpret_cast<UnkKeyIdSlot_b0234*>(&other.data)->p = &g_string_pool->empty;
+        other.data = &g_string_pool->empty;
     }
     ~UnkKeyId_b0234() {
         if (StringPool* pool = g_string_pool) {

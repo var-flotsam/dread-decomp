@@ -15,7 +15,7 @@ struct UnkTarget_2c1630 {
     u8 pad_0x48[0xc];
     f32 field_0x54;
     u8 pad_0x58[0xc];
-    u32 field_0x64;
+    f32 field_0x64;
 };
 
 struct UnkSelf_2c1630 {
@@ -30,7 +30,7 @@ u32 fn_71002c1630(UnkSelf_2c1630* self, void* unused, UnkTarget_2c1630* target) 
     f32 x = target->field_0x44;
     f32 y = target->field_0x54;
     alignas(16) f32 point[4];
-    __builtin_memcpy(&point[2], &target->field_0x64, 4);
+    point[2] = target->field_0x64;
     const base::math::Matrix44* m = &fn_710002614c(reinterpret_cast<const base::math::Matrix44*>(target->field_0x38));
     f32 z0 = m->m[2];
     f32 z1 = m->m[6];

@@ -47,14 +47,12 @@ bool CBigFistAttack_CanStart(CAttack* self, void* arg, u32 mode) {
 
 
 // A string id's entry as these checks see it (base::global::StringPoolEntry): the text at +0x10 and
-// a use count at +0x44, a union member because its store makes the original reload the id.
+// a use count at +0x44.
 struct UnkBigFistNameEntry_ovb0127 {
     u8 pad_0x0[0x10];
     base::global::CRntString text;  // 0x10
     u8 pad_0x40[0x4];
-    union {
-        u32 uses;  // 0x44
-    };
+    u32 uses;  // 0x44
 };
 
 // Ids whose text a hit's name may contain, and ids it may be.

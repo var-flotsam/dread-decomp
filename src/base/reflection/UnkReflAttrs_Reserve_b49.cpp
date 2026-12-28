@@ -33,7 +33,7 @@ void fn_7100093dd0(UnkPropertyArrays* self, u32 capacity) {
             // A 64-bit index for the new array beside the 32-bit counter (as fn_710000542c).
             u64 j = 0;
             for (u32 i = 0; i < self->count; ++i, ++j, ++old) {
-                __builtin_memcpy(&ids[j], old, sizeof(CStrId));
+                ids[j].data = old->data;
                 StringPool* pool = g_string_pool;
                 old->data = &pool->empty;
                 if ((pool = g_string_pool)) {

@@ -9,17 +9,13 @@
 using base::global::StringPoolEntry;
 using base::global::StringPool;
 
-// A key as the erase moves it (the b75 navmesh reserve's UnkKeyId): the moved-from id is cleared
-// through a union, then released in two steps.
-union UnkSwapKeySlotA1 {
-    StringPoolEntry* p;
-};
-
+// A key as the erase moves it (the b75 navmesh reserve's UnkKeyId): the moved-from id is cleared,
+// then released in two steps.
 struct UnkSwapKeyA1 {
     StringPoolEntry* data;
 
     UnkSwapKeyA1(UnkSwapKeyA1&& other) : data(other.data) {
-        reinterpret_cast<UnkSwapKeySlotA1*>(&other.data)->p = &g_string_pool->empty;
+        other.data = &g_string_pool->empty;
     }
     ~UnkSwapKeyA1() {
         if (StringPool* pool = g_string_pool) {

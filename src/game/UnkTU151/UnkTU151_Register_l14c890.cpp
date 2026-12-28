@@ -45,15 +45,7 @@ static inline const CRntString& RntText(const CFilePathStrId& id) {
     return id.data->string;
 }
 
-// Ids built out of line from a pooled string's text (fn_7100000850, fn_710001a270).
-struct UnkTextId_l14c890 {
-    union {
-        CStrId id;
-    };
-    explicit UnkTextId_l14c890(const CRntString& text) { CStrId_ConstructFromRntString(&id, text, true); }
-    ~UnkTextId_l14c890() { id.~CStrId(); }
-    CStrId&& Take() { return static_cast<CStrId&&>(id); }
-};
+// An id built out of line from a pooled string's text (fn_710001a270).
 struct UnkTextPathId_l14c890 {
     union {
         CFilePathStrId id;
@@ -65,7 +57,7 @@ struct UnkTextPathId_l14c890 {
 void fn_710014c890(UnkRegistered_l14c890* self, const char* name) {
     if (self->handle)
         return;
-    self->id = UnkTextId_l14c890(RntText(fn_7100169c74(CStrId(name, true)))).Take();
+    self->id = CStrId(RntText(fn_7100169c74(CStrId(name, true))), true);
     UnkResKey key(g_unk_716e453ef8.name, UnkTextPathId_l14c890(RntText(self->id)).id);
     UnkResRef resource = fn_71000ead80(g_unk_7101d472f8, &key, 1, nullptr);
     fn_7100169d28(unk_710b372d68, self->id, resource.ptr);

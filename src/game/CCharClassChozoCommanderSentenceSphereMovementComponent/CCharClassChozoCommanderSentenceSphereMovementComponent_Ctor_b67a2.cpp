@@ -4,6 +4,8 @@
 // tunables at +0x134..+0x14c (90, pi/2, 30, 90, 200, 1, 4), then runs the class entries (fn_7100023854). Defined
 // under the `void()` symbol the generated reflection file declares (the b64a4 alias pattern).
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include <new>
+
 #include "base/core/CBaseObject.h"
 #include "types.h"
 
@@ -15,30 +17,29 @@ void fn_7100ac14f8(UnkComponent_0x138* self);
 
 extern void* g_unk_7101a37420[];
 
-struct UnkSentenceSphereMovement_b67a2 {
+struct UnkProjectileMovement_b67a2 {
     void* vtable;
     u8 pad_0x8[0x134 - 0x8];
-    f32 field_0x134;
-    f32 field_0x138;
-    f32 fInitialRadius;
-    f32 fMinRadius;
-    f32 fMaxRadius;
-    f32 fTimeToReachMinRadius;
-    f32 fTimeToReachMaxRadius;
+
+    UnkProjectileMovement_b67a2() {
+        fn_7100ac14f8(reinterpret_cast<UnkComponent_0x138*>(this));
+        vtable = reinterpret_cast<char*>(g_unk_7101a37420) + 0x10;
+    }
+};
+
+struct UnkSentenceSphereMovement_b67a2 : UnkProjectileMovement_b67a2 {
+    f32 field_0x134 = 90.0f;
+    f32 field_0x138 = 1.57079637f;
+    f32 fInitialRadius = 30.0f;
+    f32 fMinRadius = 90.0f;
+    f32 fMaxRadius = 200.0f;
+    f32 fTimeToReachMinRadius = 1.0f;
+    f32 fTimeToReachMaxRadius = 4.0f;
 };
 static_assert(sizeof(UnkSentenceSphereMovement_b67a2) == 0x150, "layout");
 
 void fn_710045928c_b67a2(UnkSentenceSphereMovement_b67a2* self) asm("_Z13fn_710045928cv");
 void fn_710045928c_b67a2(UnkSentenceSphereMovement_b67a2* self) {
-    __builtin_memset(self, 0, sizeof(*self));
-    fn_7100ac14f8(reinterpret_cast<UnkComponent_0x138*>(self));
-    self->vtable = reinterpret_cast<char*>(g_unk_7101a37420) + 0x10;
-    self->field_0x134 = 90.0f;
-    self->field_0x138 = 1.57079637f;
-    self->fInitialRadius = 30.0f;
-    self->fMinRadius = 90.0f;
-    self->fMaxRadius = 200.0f;
-    self->fTimeToReachMinRadius = 1.0f;
-    self->fTimeToReachMaxRadius = 4.0f;
+    new (self) UnkSentenceSphereMovement_b67a2();
     CBaseObject_ApplyDefaultValues(reinterpret_cast<UnkNode*>(self));
 }

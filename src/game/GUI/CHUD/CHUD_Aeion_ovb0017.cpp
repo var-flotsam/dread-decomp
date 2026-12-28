@@ -174,12 +174,9 @@ struct UnkPopUpEntry_ovb0017 {
     UnkPopUpComposition_ovb0017* composition;
 };
 
-// The game manager's pop-up entry (+0x2258), read untyped: the original reloads it after the flag
-// store.
+// The game manager's pop-up entry (+0x2258).
 static inline UnkPopUpEntry_ovb0017* PopUpEntry(UnkGameManager* manager) {
-    UnkPopUpEntry_ovb0017* entry;
-    __builtin_memcpy(&entry, &manager->field_0x2258, sizeof(entry));
-    return entry;
+    return static_cast<UnkPopUpEntry_ovb0017*>(manager->field_0x2258);
 }
 
 // Aeion acquired: the pop-up, an empty gauge whose recovery is turned on at the default speeds and the
@@ -207,8 +204,6 @@ struct UnkHudIdValue_ovb0017 {
     CStrId id;
     u64 value;
 
-    // The value is copied bitwise: the original reloads the array's count and the string pool
-    // after storing it.
     UnkHudIdValue_ovb0017(const UnkHudIdValue_ovb0017& other) : id(other.id) {
         value = other.value;
     }
@@ -254,9 +249,7 @@ struct UnkHudOwned_ovb0017 {
 
 // An owning pointer, as src/game/GUI/CHUD/CHUD_PushOwned.cpp spells it.
 struct UnkHudOwnedRef_ovb0017 {
-    union {
-        UnkHudOwned_ovb0017* ptr;
-    };
+    UnkHudOwned_ovb0017* ptr;
     UnkHudOwnedRef_ovb0017(UnkHudOwnedRef_ovb0017&& other) {
         UnkHudOwned_ovb0017* p = other.ptr;
         other.ptr = nullptr;

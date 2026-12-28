@@ -10,8 +10,11 @@ using base::global::StringPoolEntry;
 
 struct UnkNode_38db9c : UnkBehaviorTreeNodeBase {
     u8 pad_0x2c[4];
-    u8 field_0x30[0xb];
-    u8 field_0x3b;
+    void* field_0x30;
+    bool in_smart_link;
+    bool stop_after_smart_link;
+    bool turning;
+    bool field_0x3b;
     u8 pad_0x3c[4];
     u32 field_0x40;
     u8 pad_0x44[4];
@@ -24,8 +27,11 @@ extern void* g_unk_7101a267e0[];
 void fn_710038db9c(UnkNode_38db9c* self) {
     fn_7100393e68(self);
     self->vtable = g_unk_7101a267e0 + 2;
-    __builtin_memset(self->field_0x30, 0, 11);
-    self->field_0x3b = 1;
+    self->field_0x30 = nullptr;
+    self->in_smart_link = false;
+    self->stop_after_smart_link = false;
+    self->turning = false;
+    self->field_0x3b = true;
     self->field_0x40 = 0;
     self->field_0x48 = 0;
     if (!g_string_pool)

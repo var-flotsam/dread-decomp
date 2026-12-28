@@ -84,7 +84,7 @@ struct UnkOBoxShape2DRead_ovb0062 {
 // src/game/logic/collision/CCapsuleShape2D/CCapsuleShape2D_Read_ovb0015.cpp has it), then the box's
 // angle in degrees and its size (all zero once the file is exhausted): the box is centred on the
 // origin, its axes turned by the angle, which is kept as the offset with a zero angle, and the shape
-// updates itself (slot 0x80). The size is stored as read, without a float type.
+// updates itself (slot 0x80).
 bool COBoxShape2D_ReadFromRntFile(UnkOBoxShape2DRead_ovb0062* self, CRntFile* file) {
     fn_7100d6c288(reinterpret_cast<UnkPolygonCollectionShape*>(self), file);
     f32 degrees = 0.0f;
@@ -96,9 +96,8 @@ bool COBoxShape2D_ReadFromRntFile(UnkOBoxShape2DRead_ovb0062* self, CRntFile* fi
         CRntFile_Read(file, &height, 4, 1);
     }
     f32 radians = (f32)((f64)degrees * 3.141592653589793 / 180.0);
-    u32 width_bits, height_bits;
-    __builtin_memcpy(&width_bits, &width, 4);
-    __builtin_memcpy(&height_bits, &height, 4);
+    f32 size_x = width;
+    f32 size_y = height;
     f32 c = cosf(radians);
     f32 s = sinf(radians);
     f32 ns = -sinf(radians);
@@ -109,8 +108,8 @@ bool COBoxShape2D_ReadFromRntFile(UnkOBoxShape2DRead_ovb0062* self, CRntFile* fi
     self->axis_x_y = s;
     self->axis_y_x = ns;
     self->axis_y_y = c2;
-    __builtin_memcpy(&self->size_x, &width_bits, 4);
-    __builtin_memcpy(&self->size_y, &height_bits, 4);
+    self->size_x = size_x;
+    self->size_y = size_y;
     self->angle = 0.0f;
     self->offset = radians;
     self->vf_0x80();
