@@ -7,6 +7,8 @@
 #include "base/global/CRntVector.h"
 #include "game/CRodotukSuckAttack.h"
 #include "game/CTeamManager/CTunableTeamManager.h"
+#include "game/UnkRefList.h"
+#include "game/UnkRefListOwner.h"
 #include "game/UnkRefObj_011a78a8.h"
 #include "game/UnkRef_011a78a8.h"
 #include "game/UnkTU2744.h"
@@ -22,36 +24,6 @@ struct UnkRefNode_0x18 {
 struct UnkRefNode_0x10 {
     UnkRef_011a78a8 ref;
     UnkRefNode_0x10* next;
-};
-
-// Pad: the bytes between the tail and the allocator.
-template <class Node, u32 Pad>
-struct UnkRefList {
-    u32 count;
-    Node* head;
-    Node* tail;
-    u8 unk_0x18[Pad];
-    base::IAllocator* allocator;
-
-    ~UnkRefList() {
-        for (Node* n = head; n;) {
-            Node* next = n->next;
-            n->ref.~UnkRef_011a78a8();
-            allocator->Free(n);
-            n = next;
-        }
-        count = 0;
-        head = nullptr;
-        tail = nullptr;
-    }
-};
-
-template <void** Vtable, class Node, u32 Pad>
-struct UnkRefListOwner {
-    void** vtable;
-    UnkRefList<Node, Pad> list;
-
-    ~UnkRefListOwner() { vtable = &Vtable[2]; }
 };
 
 using UnkOwnerA = UnkRefListOwner<g_unk_7101cb5608, UnkRefNode_0x18, 0>;

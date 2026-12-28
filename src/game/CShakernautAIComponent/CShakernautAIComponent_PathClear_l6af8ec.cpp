@@ -17,6 +17,7 @@
 #include "game/UnkPlasmaHitComponent_l6b5c00.h"
 #include "game/UnkPlasmaHitEntity_l6b5c00.h"
 #include "game/UnkPlasmaHitObject_l6b5c00.h"
+#include "game/UnkPlasmaRef_l6b5c00.h"
 #include "game/UnkPlasmaVec_l6b5c00.h"
 #include "game/UnkShape.h"
 #include "game/UnkTU365.h"
@@ -36,20 +37,6 @@ __attribute__((visibility("hidden"))) extern base::math::Vector3 g_unk_710164a6a
 struct UnkShakernaut_l6af8ec {
     u8 pad_0x0[0x30];
     UnkActor* actor;  // 0x30
-};
-
-// A counted reference, released when the count drops to zero.
-template <class T>
-struct UnkPlasmaRef_l6b5c00 {
-    T* ptr;
-
-    UnkPlasmaRef_l6b5c00() : ptr(nullptr) {}
-    ~UnkPlasmaRef_l6b5c00() {
-        if (T* p = ptr) {
-            if (--p->ref_count == 0)
-                p->Delete();
-        }
-    }
 };
 
 struct UnkPlasmaHit_l6b5c00 {

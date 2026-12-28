@@ -11,6 +11,7 @@
 #include "base/snd/UnkSoundSystemATK.h"
 #include "game/UnkAtkHeapHooks_l102a40.h"
 #include "game/UnkSndIdPayload_l102a40.h"
+#include "game/UnkSndNode_l102a40.h"
 #include "game/UnkSndResource_l102a40.h"
 #include "game/UnkTU58.h"
 #include "game/UnkTU99.h"
@@ -21,18 +22,6 @@ struct UnkSoundCommand;
 struct UnkSoundStart;
 void fn_71000f43c0(void* sound);
 void fn_71000f44cc(void* self, void* target, UnkSoundCommand* command);
-
-template <class K>
-struct UnkSndNode_l102a40 {
-    K key;                      // 0x0
-    void* value;                // 0x8
-    UnkSndNode_l102a40* next;   // 0x10: the list of all nodes
-    UnkSndNode_l102a40* prev;   // 0x18
-    UnkSndNode_l102a40* chain;  // 0x20: the next node of the bucket
-
-    // The back link, through an accessor (its store may alias the map's own links).
-    UnkSndNode_l102a40*& Prev() { return prev; }
-};
 
 template <class K>
 struct UnkSndMap_l102a40 {

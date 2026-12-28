@@ -14,6 +14,7 @@
 #include "game/behaviortree/CFlyingFollowPathAction.h"
 #include "game/behaviortree/UnkHeldRef_l5a5b98.h"
 #include "game/behaviortree/UnkOptVec3_l5a5b98.h"
+#include "game/behaviortree/UnkOpt_l5a5b98.h"
 #include "game/behaviortree/UnkParamList_l5a5b98.h"
 #include "game/behaviortree/UnkParamSlot_l5a5b98.h"
 #include "game/behaviortree/UnkPathHolder_l5a5b98.h"
@@ -22,18 +23,6 @@
 #include "types.h"
 
 using base::reflection::ReflectedObject;
-
-// An optional value: the value, then whether it is set.
-template <class T>
-struct UnkOpt_l5a5b98 {
-    T value;
-    bool has;
-
-    void Set(const T& v) {
-        value = v;
-        has = true;
-    }
-};
 
 // An optional path, 4-byte aligned.
 struct __attribute__((packed, aligned(4))) UnkOptPath_l5a5b98 {

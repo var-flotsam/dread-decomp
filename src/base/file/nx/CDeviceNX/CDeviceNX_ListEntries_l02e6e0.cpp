@@ -6,6 +6,7 @@
 
 #include "base/UnkVtableList.h"
 #include "base/file/nx/CDeviceNX.h"
+#include "base/file/nx/DirectoryHandle.h"
 #include "base/file/nx/UnkStrList_l02e468.h"
 #include "base/global/CRntString.h"
 #include "base/global/CRntVector.h"
@@ -15,9 +16,6 @@
 
 // The SDK calls in the form the imports carry (results as s32).
 namespace nn::fs {
-struct DirectoryHandle {
-    void* handle;
-};
 struct DirectoryEntry {
     char name[0x301];
     u8 pad_0x301[3];

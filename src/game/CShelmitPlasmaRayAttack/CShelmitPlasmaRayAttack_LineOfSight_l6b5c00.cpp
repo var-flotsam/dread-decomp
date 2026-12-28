@@ -17,6 +17,7 @@
 #include "game/UnkPlasmaHitObject_l6b5c00.h"
 #include "game/UnkPlasmaRayAttack_ovb0126.h"
 #include "game/UnkPlasmaRayTarget_ovb0126.h"
+#include "game/UnkPlasmaRef_l6b5c00.h"
 #include "game/UnkPlasmaVec_l6b5c00.h"
 #include "game/UnkShape.h"
 #include "game/UnkTU365.h"
@@ -26,20 +27,6 @@
 using base::math::CVector2D;
 using base::math::CVector3D;
 using base::reflection::ReflectedObject;
-
-// A counted reference, released when the count drops to zero.
-template <class T>
-struct UnkPlasmaRef_l6b5c00 {
-    T* ptr;
-
-    UnkPlasmaRef_l6b5c00() : ptr(nullptr) {}
-    ~UnkPlasmaRef_l6b5c00() {
-        if (T* p = ptr) {
-            if (--p->ref_count == 0)
-                p->Delete();
-        }
-    }
-};
 
 struct UnkPlasmaHit_l6b5c00 {
     UnkPlasmaRef_l6b5c00<UnkPlasmaHitObject_l6b5c00> object;

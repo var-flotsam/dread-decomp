@@ -22,6 +22,8 @@
 #include "game/UnkWaterCollider_laa6a2c.h"
 #include "game/UnkWaterEntry_b57.h"
 #include "game/UnkWaterLevel_b57.h"
+#include "game/UnkWaterOwner_laa6a2c.h"
+#include "game/UnkWaterShape_laa6a2c.h"
 #include "game/UnkWaterSub_b57.h"
 #include "game/animtree/CAnimTreeControl.h"
 #include "game/animtree/CBoneControl.h"
@@ -32,32 +34,6 @@ using base::global::CStrId;
 void fn_7100aa675c(UnkWaterPlatform2_b0105* self);
 
 struct UnkLegNode;
-
-struct UnkWaterShape_laa6a2c {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10();
-    virtual void vf_0x18();
-    virtual void vf_0x20();
-    virtual void vf_0x28();
-    virtual void vf_0x30();
-    virtual void vf_0x38();
-    virtual void vf_0x40();
-    virtual void vf_0x48();
-    virtual void vf_0x50();
-    virtual void vf_0x58();
-    virtual void vf_0x60();
-    virtual base::math::Vector3 GetPosition();  // 0x68
-    virtual void SetPosition(const base::math::Vector3& pos);  // 0x70
-};
-
-struct UnkWaterOwner_laa6a2c {
-    u8 pad_0x0[0x220];
-    UnkWaterSub_b57* field_0x220;
-    u8 pad_0x228[0x78];
-    UnkCollisionContainer* collision;  // 0x2a0
-};
-static_assert(__builtin_offsetof(UnkWaterOwner_laa6a2c, collision) == 0x2a0, "layout");
 
 struct UnkWaterPlatformStep_laa5e84 {
     u8 pad_0x0[0x30];

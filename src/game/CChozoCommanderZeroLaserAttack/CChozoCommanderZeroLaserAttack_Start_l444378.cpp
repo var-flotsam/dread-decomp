@@ -5,23 +5,10 @@
 #include "../../game_s2/UnkSpitSend.h"
 #include "game/CChozoCommanderZeroLaserAttack.h"
 #include "game/UnkActor.h"
+#include "game/UnkZeroLaserAttack_b47.h"
+#include "game/UnkZeroLaserTunable_b47.h"
 #include "game_s2/UnkParams.h"
 #include "types.h"
-
-struct UnkZeroLaserTunable_b47 {
-    u8 pad_0x0[0xf8];
-    f32 field_0xf8;
-};
-
-struct UnkZeroLaserAttack_b47 {
-    u8 pad_0x0[0x8];
-    UnkActor* owner;                    // 0x8
-    u8 pad_0x10[0x40];
-    UnkZeroLaserTunable_b47* tunable;   // 0x50
-    f32 field_0x58;                     // 0x58
-    u8 pad_0x5c[0x34];
-    u32 field_0x90;                     // 0x90
-};
 
 void fn_7100444378(UnkZeroLaserAttack_b47* self) {
     void* cls = self->owner->field_0x220;

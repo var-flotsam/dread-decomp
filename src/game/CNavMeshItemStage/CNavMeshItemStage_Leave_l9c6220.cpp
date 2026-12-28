@@ -4,7 +4,10 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
+#include "game/Array.h"
 #include "game/CBossAIComponent.h"
+#include "game/Link.h"
+#include "game/PathRecord.h"
 #include "game/UnkNavMeshCell.h"
 #include "game/UnkNavMeshManager.h"
 #include "game/UnkTU364.h"
@@ -22,22 +25,6 @@ struct UnkOwner_71002b3828;
 namespace navmesh_item_stage {
 
 using base::global::CStrId;
-
-// A growable array as it is walked here.
-template <class T>
-struct Array {
-    T* data;
-    u32 count;
-    u32 capacity;
-    u32 step;
-    bool grow_on_access;
-    u32 flags;
-    base::IAllocator* allocator;
-
-    T* begin() const { return data; }
-    T* end() const { return data + count; }
-    T& At(u32 index) const { return data[index]; }
-};
 
 template <class V>
 struct NamedEntry;
@@ -74,13 +61,6 @@ struct NamedArrays {
         return found != EndValue() ? found : nullptr;
     }
 };
-
-// One path record; the groups track the part after its first word.
-struct PathRecord {
-    u64 field_0x0;
-    u8 data[0x100];
-};
-static_assert(sizeof(PathRecord) == 0x108, "PathRecord layout");
 
 // Path records by name; it owns its arrays.
 struct RecordMap : NamedArrays<Array<PathRecord>> {
@@ -151,10 +131,6 @@ struct Named {
 struct LinkTarget {
     u8 pad_0x0[0x10];
     Named* object;
-};
-
-struct Link {
-    u8 pad_0x0[0x40];
 };
 
 struct Owner {

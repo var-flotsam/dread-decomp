@@ -3,15 +3,13 @@
 // (it is closed again), 1 when the path is not found (result 0x202), 4 for any other failure.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/file/nx/CDeviceNX.h"
+#include "base/file/nx/DirectoryHandle.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CRntString.h"
 #include "types.h"
 
 // The SDK calls in the form the imports carry (results as s32, as in src/engine/SystemStartup.cpp).
 namespace nn::fs {
-struct DirectoryHandle {
-    void* handle;
-};
 s32 OpenDirectory(DirectoryHandle* out, const char* path, s32 mode);
 void CloseDirectory(DirectoryHandle handle);
 }  // namespace nn::fs
