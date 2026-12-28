@@ -27,6 +27,7 @@
 #include "game/UnkTU2730.h"
 #include "game/sound/CMusicManager.h"
 #include "game/sound/CMusicManager/CTunableMusicManager.h"
+#include "reflected/GUI/CPopUpComposition.h"
 #include "types.h"
 
 using base::global::CFilePathStrId;
@@ -143,7 +144,7 @@ void fn_7100dab040(void* component, UnkNoArg, s32 state) {
     if (!g_unk_71726bc570->field_0xb8) {
         auto* ref = static_cast<UnkPopUpRef_ldab040*>(g_unk_7101d47310->field_0x2258);
         if (ref && ref->object) {
-            u8* popup = ref->object;
+            auto* popup = reinterpret_cast<GUI::CPopUpComposition*>(ref->object);
             CStrId text("#GUI_ITEM_ACQUIRED_OPTICAL_CAMO", true);
             fn_7100b5fd6c(popup, &text.data, &g_empty_str_id, false, false);
             auto* hud = reinterpret_cast<UnkHudSlots_ldab040*>(fn_7100deac84(g_unk_7101d47310)->field_0x2d0);
@@ -152,8 +153,8 @@ void fn_7100dab040(void* component, UnkNoArg, s32 state) {
                 fn_71004567dc(*slot, slot);
                 *slot = nullptr;
             }
-            *slot = popup + 0x260;
-            fn_7100a58e80(popup + 0x260, slot);
+            *slot = &popup->on_closed;
+            fn_7100a58e80(&popup->on_closed, slot);
             fn_7100108b34(g_unk_7101d4d820, 5, true, 0.2f);
             alignas(8) u32 mask = 0x20;
             fn_7100108464(reinterpret_cast<UnkSoundSystemMasks_ovb0074*>(g_unk_7101d4d820), true, &mask);

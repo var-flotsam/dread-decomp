@@ -12,8 +12,7 @@ using FileKey = base::UnkStrIdMemberOf<g_file_path_pool>;
 static inline UnkFileHashNode* Erase(UnkFileHashMap* m, const FileKey* key) {
     using Node = UnkFileHashNode;
     base::global::StringPoolEntry* k = key->data;
-    const char* raw = reinterpret_cast<const char*>(k);
-    u32 h = *reinterpret_cast<const u32*>(raw + 0x30) ^ *reinterpret_cast<const u32*>(raw + 0x34);
+    u32 h = k->Hash();
     u32 i = h % m->bucket_count;
     Node** slot = m->buckets + i;
     Node* n = *slot;

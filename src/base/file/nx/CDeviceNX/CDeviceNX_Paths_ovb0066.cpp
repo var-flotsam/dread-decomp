@@ -59,12 +59,11 @@ struct UnkDeviceFile_ovb0066 {
 // The holder is read through a union, which keeps the file reloaded after the count's store.
 union UnkDeviceFileRef_ovb0066 {
     UnkDeviceFile_ovb0066* file;
-    u8* bytes;
 };
 
 static inline const CRntString& Use_ovb0066(UnkDeviceFileRef_ovb0066* ref) {
     ref->file->use_count++;
-    return *reinterpret_cast<const CRntString*>(ref->bytes + 0x10);
+    return ref->file->path;
 }
 
 s32 CDeviceNX_DeleteFileAndCommit(u8* self, UnkDeviceFileRef_ovb0066* handle, bool commit) {

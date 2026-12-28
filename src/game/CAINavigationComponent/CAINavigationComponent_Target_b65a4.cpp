@@ -42,7 +42,7 @@ struct UnkNavTarget_b65a4 {
 typedef u64 UnkNavPair_b65a4;
 static inline void CopyVec(UnkNavVec_b65a4* out, const char* src) {
     UnkNavPair_b65a4 xy = *reinterpret_cast<const UnkNavPair_b65a4*>(src);
-    f32 z = *reinterpret_cast<const f32*>(src + 8);
+    f32 z = reinterpret_cast<const UnkNavVec_b65a4*>(src)->z;
     *reinterpret_cast<UnkNavPair_b65a4*>(out) = xy;
     out->z = z;
 }

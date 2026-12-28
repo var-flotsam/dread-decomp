@@ -18,6 +18,7 @@
 #include "game/UnkTU811.h"
 #include "game/UnkTUProperty.h"
 #include "game_s2/WeakHandle.h"
+#include "reflected/CCharClassAIComponent.h"
 #include "types.h"
 
 struct UnkTimedRef;
@@ -152,7 +153,21 @@ struct UnkAIManagerLink_da92b0 {
 struct UnkAIManager_da92b0 {
     u8 pad_0x0[0x20];
     UnkAIManagerLink_da92b0* field_0x20;  // the AIs whose state may get a debug label (fn_7100da9bd4)
-    u8 pad_0x28[0x2410 - 0x28];
+    u8 pad_0x28[0x80 - 0x28];
+    u8 field_0x80[1];
+    u8 pad_0x81[0x228 - 0x81];
+    u8 field_0x228[1];
+    u8 pad_0x229[0x330 - 0x229];
+    u8 field_0x330[1];
+    u8 pad_0x331[0x368 - 0x331];
+    u8 field_0x368[1];
+    u8 pad_0x369[0x3f0 - 0x369];
+    u8 field_0x3f0[1];
+    u8 pad_0x3f1[0x470 - 0x3f1];
+    u8 field_0x470[1];
+    u8 pad_0x471[0x5e0 - 0x471];
+    u8 field_0x5e0[1];
+    u8 pad_0x5e1[0x2410 - 0x5e1];
     WeakHandle* field_0x2410;  // while its object lives, field_0x2418 counts down to fn_7100da9194
     f32 field_0x2418;
     bool field_0x241c;  // while set, field_0x2420 counts down to zero
@@ -215,14 +230,13 @@ bool DebugLabelsShown() {
 // NON_MATCHING(major): written for the port from the original's behaviour (1,760 bytes); not compared
 // instruction by instruction.
 void fn_7100da92b0(UnkAIManager_da92b0* self, f32 dt) {
-    u8* base = reinterpret_cast<u8*>(self);
-    fn_710063a7d4(base + 0x80, dt);
-    fn_7100475604(base + 0x228, dt);
-    fn_71003fa378(base + 0x330, dt);
-    fn_71006dee0c(base + 0x368, dt);
-    fn_71006bd5a8(base + 0x3f0, dt);
-    fn_71006bd5a8(base + 0x470, dt);
-    fn_71006a1ef0(base + 0x5e0, dt);
+    fn_710063a7d4(self->field_0x80, dt);
+    fn_7100475604(self->field_0x228, dt);
+    fn_71003fa378(self->field_0x330, dt);
+    fn_71006dee0c(self->field_0x368, dt);
+    fn_71006bd5a8(self->field_0x3f0, dt);
+    fn_71006bd5a8(self->field_0x470, dt);
+    fn_71006a1ef0(self->field_0x5e0, dt);
 
     if (self->field_0x2410 && self->field_0x2410->target) {
         self->field_0x2418 -= dt;
@@ -286,7 +300,8 @@ void fn_7100da92b0(UnkAIManager_da92b0* self, f32 dt) {
             f32 position[3];
             base::reflection::ReflectedObject* pin = target->field_0x240 ? reinterpret_cast<base::reflection::ReflectedObject*>(target->field_0x240->target)
                                                      : nullptr;
-            if (pin && fn_710009d50c(pin->refl_GetDynamicClass(), fn_7100408b2c()) && reinterpret_cast<u8*>(pin)[0x4dc]) {
+            if (pin && fn_710009d50c(pin->refl_GetDynamicClass(), fn_7100408b2c()) &&
+                reinterpret_cast<CCharClassAIComponent*>(pin)->debug_label_fixed_on_screen) {
                 position[0] = -0.1f;
                 position[1] = -0.5f;
                 position[2] = 0.0f;

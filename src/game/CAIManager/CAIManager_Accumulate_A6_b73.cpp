@@ -5,6 +5,7 @@
 // calls the entry's slot 0x10.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkTU2702.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 namespace {
@@ -23,8 +24,8 @@ void fn_7100dada0c(char* self);
 
 void fn_7100dad940(char* self, float delta) {
     fn_7100dada0c(self);
-    char* owner = *reinterpret_cast<char**>(self + 0x118);
-    if (!owner || !*reinterpret_cast<void**>(owner + 0x10))
+    WeakHandle* handle = *reinterpret_cast<WeakHandle**>(self + 0x118);
+    if (!handle || !handle->target)
         return;
     u64 bytes = (u64)*reinterpret_cast<u32*>(self + 8) * 8;
     asm("" : "+r"(bytes));  // the original counts the byte size down

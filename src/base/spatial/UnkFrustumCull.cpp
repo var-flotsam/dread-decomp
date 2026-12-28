@@ -99,6 +99,13 @@ void fn_710016947c(void* self);  // +0x15c (0x14 bytes)
 extern "C" f32 sinf(f32);
 extern "C" f32 cosf(f32);
 
+struct UnkQuantPlane {
+    s32 x, y, z;  // the normal, in thousandths
+    u32 pad_0xc;
+    s64 d;        // the distance term, in ten-thousandths
+};
+static_assert(sizeof(UnkQuantPlane) == 0x18, "UnkQuantPlane placeholder layout");
+
 // The view object (UnkFrustumView above: the frustum planes at +0x178). The defaults suggest a
 // camera: a 45-degree field of view at +0x80, near/far-like distances (100, 100000, 1000) and a
 // 1280x720 viewport at +0xa0.
@@ -147,7 +154,7 @@ struct UnkCullView {
     u8 field_0x15c[0x14];
     UnkCullObject* cull;  // 0x170, entered in g_unk_716e34c2e0
     UnkPlane planes[6];   // 0x178
-    u8 pad_0x1d8[0x90];
+    UnkQuantPlane field_0x1d8[6];
     f32 sinHalfFov;     // 0x268
     f32 cosHalfFov;     // 0x26c
     f32 invCosHalfFov;  // 0x270
@@ -334,19 +341,12 @@ using base::math::CVector3D;
 
 // The view's fields this update reads and writes, by offset (the constructor's layout above keeps
 // them as raw words): the eye at +0xa8, its forward, right and up axes after it, the corners of the
-// two cross-sections at +0x280 (the one at +0x8c's distance) and +0x2b0 (+0x88's), the quantised
-// planes at +0x1d8 and the orthographic size at +0x15c.
+// two cross-sections at +0x280 (the one at +0x8c's distance) and +0x2b0 (+0x88's), and the
+// orthographic size at +0x15c.
 inline CVector3D& Vec(UnkCullView* v, u32 offset) { return *reinterpret_cast<CVector3D*>(reinterpret_cast<u8*>(v) + offset); }
 inline f32 Word(const UnkCullView* v, u32 offset) {
     return *reinterpret_cast<const f32*>(reinterpret_cast<const u8*>(v) + offset);
 }
-
-struct UnkQuantPlane {
-    s32 x, y, z;  // the normal, in thousandths
-    u32 pad_0xc;
-    s64 d;        // the distance term, in ten-thousandths
-};
-static_assert(sizeof(UnkQuantPlane) == 0x18, "UnkQuantPlane placeholder layout");
 
 // Rounded toward zero by floor or ceiling, as the original does.
 inline s32 Quantise(f32 v, f32 scale) {
@@ -400,7 +400,7 @@ __attribute__((always_inline)) static inline void Rebuild(UnkCullView* self, CVe
     PlaneFrom(&self->planes[3], far[1], near[3], near[1]);
     PlaneFrom(&self->planes[4], near[0], near[1], near[3]);
     PlaneFrom(&self->planes[5], far[1], far[0], far[2]);
-    auto* quant = reinterpret_cast<UnkQuantPlane*>(reinterpret_cast<u8*>(self) + 0x1d8);
+    auto* quant = self->field_0x1d8;
     for (u32 i = 0; i < 6; ++i) {
         quant[i].x = Quantise(self->planes[i].x, 1000.0f);
         quant[i].y = Quantise(self->planes[i].y, 1000.0f);

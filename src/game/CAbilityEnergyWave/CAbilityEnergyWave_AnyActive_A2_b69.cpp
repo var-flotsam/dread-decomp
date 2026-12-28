@@ -3,6 +3,7 @@
 // state 7 deferring to the ability at +0x20) of 2 or more.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/reflection/ReflectedAttributes.h"
+#include "base/reflection/UnkReflTypedPtr.h"
 #include "base/reflection/UnkReflValue.h"
 #include "game/CAbilityLayout.h"
 #include "types.h"
@@ -18,7 +19,8 @@ static inline bool AnyActive(const CAbilityComponent* self) {
 }
 
 UnkReflValue fn_7100302aa4(void*, char* obj) {
-    CAbilityComponent* owner = *reinterpret_cast<CAbilityComponent**>(obj + 8);
+    CAbilityComponent* owner =
+        static_cast<CAbilityComponent*>(reinterpret_cast<base::reflection::UnkReflTypedPtr*>(obj)->ptr);
     bool value = AnyActive(owner);
     const base::reflection::CType* type = base::reflection::ValueType<bool>();
     UnkReflValue r;
