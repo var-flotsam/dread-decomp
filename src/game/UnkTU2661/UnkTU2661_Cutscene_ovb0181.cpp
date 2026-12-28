@@ -273,7 +273,7 @@ static inline u32* RefA(UnkTuple_b0181* t) { return t->tag == 2 ? t->p.a : &t->v
 static inline UnkTupleHolder_b0181* RefH(UnkTuple_b0181* t) { return t->tag == 2 ? t->p.h : &t->v.h; }
 static inline const UnkTupleHolder_b0181* GetH(const UnkTuple_b0181* t) { return t->tag == 2 ? t->p.h : &t->v.h; }
 
-// Assignment: the word and the holder's word and payload.
+// Assignment: the word and the holder's data.
 void fn_710106eb44(UnkTuple_b0181* self, const UnkTuple_b0181* other) {
     if (self == other)
         return;
