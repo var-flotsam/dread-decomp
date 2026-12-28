@@ -470,16 +470,6 @@ void fn_71010d1e88(UnkMovement3_ovb0048* self, void* a, void* b, f32 t, void* c,
 
 struct UnkWeakTarget;
 
-// A string id built from a string out of line (fn_7100000850), released like CStrId.
-struct UnkBuiltStrId_ovb0048 {
-    union {
-        CStrId id;
-    };
-
-    explicit UnkBuiltStrId_ovb0048(const CRntString& str) { CStrId_ConstructFromRntString(&id, str, true); }
-    ~UnkBuiltStrId_ovb0048() { id.~CStrId(); }
-};
-
 struct UnkNameData_ovb0048 {
     u8 pad_0x0[0x30];
     u64 hash;
@@ -511,9 +501,9 @@ bool CMovementComponent_HasOppositeSignToNamedEntity(UnkObj_71010d3508* obj, con
     u64 key;
     alignas(8) u32 flags;
     {
-        UnkBuiltStrId_ovb0048 built(name);
+        CStrId built(name, true);
         u32 flags_value = g_unk_71727bebb8;
-        key = reinterpret_cast<UnkNameData_ovb0048*>(built.id.data)->hash;
+        key = reinterpret_cast<UnkNameData_ovb0048*>(built.data)->hash;
         flags = flags_value;
         entity = reinterpret_cast<UnkFoundEntity_ovb0048*>(fn_7100debbc8(manager, &key, &flags));
     }

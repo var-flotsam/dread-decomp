@@ -20,9 +20,7 @@ struct UnkInputComponentState {
     u64 field_0x9e0;
     u32 field_0x9e8;
     u8 pad_0x9ec[0xbc];
-    union {
-        u32 listener_count;  // 0xaa8; a union member, so it is reread after the node stores
-    };
+    u32 listener_count;  // 0xaa8
     UnkInputListenerNode* listeners;  // 0xab0
     UnkInputListenerNode* last;       // 0xab8
     base::IAllocator* allocator;    // 0xac0

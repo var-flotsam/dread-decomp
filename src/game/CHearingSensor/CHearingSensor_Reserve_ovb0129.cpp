@@ -14,10 +14,7 @@ extern char g_unk_7101caa330[];  // the holder's base vtable
 struct UnkHearingShared_b0129 {
     virtual ~UnkHearingShared_b0129();
     u8 pad_0x8[0x28];
-    // A union member: the holder's pointer is reloaded after a count update.
-    union {
-        s32 ref_count;
-    };
+    s32 ref_count;
 };
 
 // The holder (as fn_7100f03818 destroys it): a word and a counted shared object.

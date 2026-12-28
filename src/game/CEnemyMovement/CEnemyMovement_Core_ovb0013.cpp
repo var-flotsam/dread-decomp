@@ -895,15 +895,11 @@ struct UnkLockedListPending {
     base::global::CRntVector<UnkPendingElem> pending_add;     // 0x0
     base::global::CRntVector<UnkPendingElem> pending_remove;  // 0x28
     base::global::CRntVector<void*> items;                    // 0x50
-    union {
-        s32 lock;  // 0x78
-    };
+    s32 lock;  // 0x78
 };
 
 struct UnkLockedListLock {
-    union {
-        UnkLockedListPending* list;
-    };
+    UnkLockedListPending* list;
 };
 
 void fn_71010ce92c(UnkLockedListLock* self) {

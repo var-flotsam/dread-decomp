@@ -2,8 +2,7 @@
 // class), ordered by a float key and then by id. The comparator has internal linkage, so
 // std::__sort inlines __insertion_sort_3 as the game's copy does.
 //
-// The key is a union member: its access type is then char, which may alias the id, so the key is
-// read again after a store as in the game. The swap assigns the two members in turn.
+// The swap assigns the two members in turn.
 //
 // std::__sort is one instruction off: in its partition loop the original advances the pointer and
 // then loads the key, where ours loads with a pre-indexed address. Same behaviour.
@@ -13,9 +12,7 @@
 #include "types.h"
 
 struct UnkEntry_7100744000 {
-    union {
-        f32 key;
-    };
+    f32 key;
     u32 id;
 
     UnkEntry_7100744000(const UnkEntry_7100744000& o) : key(o.key), id(o.id) {}

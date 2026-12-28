@@ -47,9 +47,7 @@ struct UnkIdRef_aee918 {
 };
 
 struct UnkIdRefVariant_aee918 {
-    union {
-        UnkIdRef_aee918 id_ref;
-    };
+    UnkIdRef_aee918 id_ref;
     s32 state;
 
     void Reset() {

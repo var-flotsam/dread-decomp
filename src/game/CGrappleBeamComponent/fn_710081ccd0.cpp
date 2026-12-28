@@ -27,9 +27,7 @@ struct UnkRefCounted_710081ccd0 {
     virtual void vf_0x0();
     virtual void vf_0x8();
     virtual void Delete();
-    union {
-        s32 ref_count;
-    };
+    s32 ref_count;
     UnkObj_710081ccd0* field_0x10;
 };
 
@@ -58,11 +56,9 @@ struct UnkHandleA_710081ccd0 {
     }
 };
 
-// The same with the pointer as a union member: the copy reloads it after the increment.
+// The same.
 struct UnkHandleB_710081ccd0 {
-    union {
-        UnkRefCounted_710081ccd0* ptr;
-    };
+    UnkRefCounted_710081ccd0* ptr;
 
     UnkHandleB_710081ccd0(const UnkHandleB_710081ccd0& o) {
         ptr = nullptr;

@@ -21,13 +21,9 @@ struct UnkPickablePart {
 struct UnkPickableParts {
     u8 pad_0x0[0x20];
     UnkPickablePart* parts[2];
-    union {
-        u32 count;  // a union member: the original reloads it after each part's flag
-    };
+    u32 count;
     u8 pad_0x34[0x41];
-    union {
-        bool field_0x75;  // reloaded after the parts' flags as well
-    };
+    bool field_0x75;
     bool field_0x76;
     u8 pad_0x77[0x29];
     f32 alpha;

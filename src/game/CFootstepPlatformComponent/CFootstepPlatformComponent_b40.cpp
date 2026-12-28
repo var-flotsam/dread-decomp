@@ -18,10 +18,7 @@ struct UnkStringEntry_fp {
     u8 pad_0x0[0x10];
     const char* text;
     u8 pad_0x18[0x2c];
-    // A union member (no type-based alias info): the original reloads the id after the increment.
-    union {
-        u32 uses;
-    };
+    u32 uses;
 };
 
 struct UnkFootstepPlatform_fp {

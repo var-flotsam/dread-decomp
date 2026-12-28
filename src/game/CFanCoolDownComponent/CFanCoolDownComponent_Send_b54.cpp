@@ -23,10 +23,7 @@ struct UnkSendOwner_b54 {
 
 struct UnkSendComponent_b54 {
     u8 pad_0x0[0x30];
-    union {
-        UnkSendOwner_b54* owner;
-        UnkWeakTarget* weak_owner;
-    };
+    UnkSendOwner_b54* owner;
 };
 
 static inline void SendNamed_b54(UnkSendComponent_b54* self, const char* name) {
@@ -41,7 +38,7 @@ void fn_7100880b80(UnkSendComponent_b54* self) { SendNamed_b54(self, "relax"); }
 void fn_71007ddb9c(UnkSendComponent_b54* self) { SendNamed_b54(self, "open"); }
 
 void fn_71007dda00(UnkSendComponent_b54* self) {
-    if (void* target = fn_71002b3b84(self->weak_owner))
+    if (void* target = fn_71002b3b84(reinterpret_cast<UnkWeakTarget*>(self->owner)))
         fn_71009c0f1c(target, 0xb0c1699f8b57b14b);
     if (self->owner)
         if (void* target = self->owner->field_0x220)
