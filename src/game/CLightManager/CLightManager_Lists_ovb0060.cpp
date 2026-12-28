@@ -16,6 +16,7 @@
 #include "base/core/CAsset.h"
 #include "base/global/CStrId.h"
 #include "game/CLightsDef.h"
+#include "game/UnkSegmentLightObject.h"
 #include "game/UnkTU290.h"
 #include "types.h"
 
@@ -204,7 +205,7 @@ void fn_7100e0bf48(char* self, UnkListedObj* obj) {
     if (!obj)
         return;
     UnkListPair_ovb0060* lists = reinterpret_cast<UnkListPair_ovb0060*>(self + 0xf0);
-    fn_710020c8ac(reinterpret_cast<char*>(obj) + 0x20, false);
+    fn_710020c8ac(&reinterpret_cast<UnkSegmentLightObject*>(obj)->node, false);
     for (u64 i = 0; i < lists->pending.count; ++i) {
         if (*fn_7100e0a88c(&lists->pending, i) == obj) {
             lists->pending.EraseAt(i);
@@ -218,7 +219,7 @@ UnkListedObj* fn_7100e0b9a0(char* self) {
     if (lists->active.count == 0)
         return nullptr;
     UnkListedObj* obj = *(lists->active.data + lists->active.count - 1);
-    fn_710020c8ac(reinterpret_cast<char*>(obj) + 0x20, true);
+    fn_710020c8ac(&reinterpret_cast<UnkSegmentLightObject*>(obj)->node, true);
     --lists->active.count;
     lists->pending.PushBack(obj);
     return obj;

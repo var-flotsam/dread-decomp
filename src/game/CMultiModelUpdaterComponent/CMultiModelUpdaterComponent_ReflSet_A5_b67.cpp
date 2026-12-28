@@ -9,6 +9,7 @@
 #include "base/global/CStrId.h"
 #include "base/UnkCloneCalls.h"
 #include "base/reflection/ReflectedAttributes.h"
+#include "base/reflection/UnkReflTypedPtr.h"
 #include "base/reflection/UnkReflValue.h"
 #include "game/CMultiModelUpdaterComponent.h"
 #include "types.h"
@@ -29,7 +30,7 @@ static inline void* ArgPtr_A5_b67(UnkReflValue* arg) {
 }
 
 UnkReflValue fn_71009395b8(void*, char* obj, UnkReflValue* const* args) {
-    char* self = *reinterpret_cast<char**>(obj + 8);
+    char* self = static_cast<char*>(reinterpret_cast<base::reflection::UnkReflTypedPtr*>(obj)->ptr);
     void* stream = ArgPtr_A5_b67(args[0]);
     u8 value = 0;
     s32 one;
@@ -96,7 +97,8 @@ static inline bool Select_A5_b67(UnkMultiModel_A5_b67* self, const CStrId& name)
 }
 
 UnkReflValue fn_7100939440(void*, char* obj, UnkReflValue* const* args) {
-    UnkMultiModel_A5_b67* self = *reinterpret_cast<UnkMultiModel_A5_b67**>(obj + 8);
+    UnkMultiModel_A5_b67* self =
+        static_cast<UnkMultiModel_A5_b67*>(reinterpret_cast<base::reflection::UnkReflTypedPtr*>(obj)->ptr);
     const CStrId* value = static_cast<const CStrId*>(ArgPtrNull_A5_b67(args[0]));
     bool done = Select_A5_b67(self, *value);
     const CType* type = base::reflection::ValueType<bool>();

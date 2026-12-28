@@ -5,6 +5,7 @@
 // with both distances set to the x distance to the target, and the AI's mode (+0x1140).
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
+#include "base/UnkNodeOwner.h"
 #include "base/UnkVtableList.h"
 
 #include "base/global/CRntVector.h"
@@ -21,12 +22,12 @@
 using base::global::CStrId;
 
 // A list of nodes (link at +8) freed through the allocator.
-struct UnkAttackNodeList_b0119 : base::UnkVtableList<void> {
+struct UnkAttackNodeList_b0119 : base::UnkVtableList<UnkListNode<0x8>> {
     ~UnkAttackNodeList_b0119() {
         vtable = g_unk_7101a21540 + 0x10;
-        void* n = head;
+        UnkListNode<0x8>* n = head;
         while (n) {
-            void* next = *reinterpret_cast<void**>(static_cast<char*>(n) + 8);
+            UnkListNode<0x8>* next = n->next;
             allocator->Free(n);
             n = next;
         }

@@ -22,6 +22,7 @@
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/CEnumType.h"
+#include "base/reflection/UnkReflTypedPtr.h"
 #include "base/reflection/UnkReflValue.h"
 #include "game/CBossAIComponent.h"
 #include "game/CComponent.h"
@@ -123,7 +124,8 @@ struct UnkNavOwner_ovb0100 {
 // first listed source with it (none for id -1 or when no source has it).
 UnkReflValue fn_71009c2c2c(void*, char* obj, UnkReflValue* const* args) {
     UnkReflValue* arg = args[0];
-    UnkNavOwner_ovb0100* self = *reinterpret_cast<UnkNavOwner_ovb0100**>(obj + 8);
+    UnkNavOwner_ovb0100* self =
+        static_cast<UnkNavOwner_ovb0100*>(reinterpret_cast<base::reflection::UnkReflTypedPtr*>(obj)->ptr);
     u64 id = (*refl_ArgValue<UnkNavSourceDesc_ovb0100*>(arg))->id;
     if (!self->current || self->current->desc->id != id) {
         UnkNavSource_ovb0100* found = nullptr;
@@ -145,7 +147,8 @@ UnkReflValue fn_71009c2c2c(void*, char* obj, UnkReflValue* const* args) {
 // descriptor the first one gives.
 UnkReflValue CNavMeshItemComponent_InvokeAddStageCollider(void*, char* obj, UnkReflValue* const* values) {
     UnkReflValue* args = *values;
-    UnkNavOwner_ovb0100* self = *reinterpret_cast<UnkNavOwner_ovb0100**>(obj + 8);
+    UnkNavOwner_ovb0100* self =
+        static_cast<UnkNavOwner_ovb0100*>(reinterpret_cast<base::reflection::UnkReflTypedPtr*>(obj)->ptr);
     UnkNavSourceDesc_ovb0100* const* desc =
         args[0].type ? refl_ArgValue<UnkNavSourceDesc_ovb0100*>(&args[0]) : nullptr;
     UnkSourceArg* value = args[1].type ? const_cast<UnkSourceArg*>(refl_ArgValue<UnkSourceArg>(&args[1])) : nullptr;
@@ -166,7 +169,8 @@ UnkReflValue CNavMeshItemComponent_InvokeAddStageCollider(void*, char* obj, UnkR
 // first argument gives.
 UnkReflValue CNavMeshItemComponent_InvokeSetStageSide(void*, char* obj, UnkReflValue* const* values) {
     UnkReflValue* args = *values;
-    UnkNavOwner_ovb0100* self = *reinterpret_cast<UnkNavOwner_ovb0100**>(obj + 8);
+    UnkNavOwner_ovb0100* self =
+        static_cast<UnkNavOwner_ovb0100*>(reinterpret_cast<base::reflection::UnkReflTypedPtr*>(obj)->ptr);
     UnkNavSourceDesc_ovb0100* const* desc =
         args[0].type ? refl_ArgValue<UnkNavSourceDesc_ovb0100*>(&args[0]) : nullptr;
     const base::global::CStrId* name = args[1].type ? refl_ArgValue<base::global::CStrId>(&args[1]) : nullptr;

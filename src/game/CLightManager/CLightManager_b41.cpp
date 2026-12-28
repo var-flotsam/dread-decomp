@@ -6,6 +6,7 @@
 #include "base/UnkCache.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/ReflectedAttributes.h"
+#include "base/reflection/UnkReflTypedPtr.h"
 #include "base/reflection/UnkReflValue.h"
 #include "types.h"
 
@@ -35,7 +36,7 @@ void* fn_7100e0b52c(UnkLightMap_b41a3* map, const CStrId* key);
 
 UnkReflValue fn_7100e0dbf4(void*, char* obj, UnkReflValue* const* args) {
     UnkReflValue* arg = args[0];
-    char* target = *reinterpret_cast<char**>(obj + 8);
+    char* target = static_cast<char*>(reinterpret_cast<base::reflection::UnkReflTypedPtr*>(obj)->ptr);
     const CStrId* id;
     if (!arg->type)
         id = nullptr;

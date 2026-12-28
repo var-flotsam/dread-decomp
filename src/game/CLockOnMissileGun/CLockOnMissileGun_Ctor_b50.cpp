@@ -6,6 +6,7 @@
 #include "base/reflection/ReflectedAttributes.h"
 #include "game/CMissileBaseGun.h"
 #include "game_s2/WeakHandle.h"
+#include "reflected/CLockOnMissileGun/CTunableLockOnMissile.h"
 #include "types.h"
 
 struct UnkNode;
@@ -97,8 +98,8 @@ void fn_710084ccd0(UnkLockOnMissileGun* self, f32 dt) {
     fn_7100835bbc(self, dt);
     if (!self->field_0x199c)
         return;
-    const u8* tunable = reinterpret_cast<const u8*>(&g_tunable_lock_on_missile);
-    if (tunable[0x28]) {
+    const auto& tunable = reinterpret_cast<const CLockOnMissileGun::CTunableLockOnMissile&>(g_tunable_lock_on_missile);
+    if (tunable.bSwarmMode) {
         f32 t = self->field_0x19a8 - dt;
         self->field_0x19a8 = t;
         if (!(t <= 0.0f))
@@ -106,7 +107,7 @@ void fn_710084ccd0(UnkLockOnMissileGun* self, f32 dt) {
         self->field_0x19a8 = self->field_0x19ac;
         fn_710084cd84(self);
         return;
-    } else if (tunable[0x29]) {
+    } else if (tunable.bMachineGunMode) {
         f32 t = self->field_0x19b0 - dt;
         self->field_0x19b0 = t;
         if (!(t <= 0.0f))

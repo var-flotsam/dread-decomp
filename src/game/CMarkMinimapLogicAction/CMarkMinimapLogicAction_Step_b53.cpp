@@ -11,6 +11,7 @@
 #include "game/UnkGameManager.h"
 #include "game/UnkTU2566.h"
 #include "game_s2/WeakHandle.h"
+#include "reflected/CLogicShapeComponent.h"
 #include "types.h"
 
 struct UnkTutoExitAction_b47;
@@ -37,14 +38,15 @@ struct UnkMarkMinimapRef_b53 {
             state = 2;
         }
         if (base::RefCounted* target = handle.ptr) {
-            void* actor = *reinterpret_cast<void**>(reinterpret_cast<char*>(target) + 0x10);
+            void* actor = reinterpret_cast<WeakHandle*>(target)->target;
             if (actor) {
                 // the actor pointer is loaded again after its null test, not reused from it
                 asm("" : "+r"(target));
-                char* comp = reinterpret_cast<char*>(base::reflection::refl_FindTyped<UnkRefl_fn_710028aca8>(
-                    *reinterpret_cast<void**>(reinterpret_cast<char*>(target) + 0x10)));
+                auto* comp =
+                    reinterpret_cast<CLogicShapeComponent*>(base::reflection::refl_FindTyped<UnkRefl_fn_710028aca8>(
+                        reinterpret_cast<WeakHandle*>(target)->target));
                 if (comp)
-                    return *reinterpret_cast<void**>(comp + 0x30);
+                    return comp->pLogicShape.get();
             }
         }
         return nullptr;

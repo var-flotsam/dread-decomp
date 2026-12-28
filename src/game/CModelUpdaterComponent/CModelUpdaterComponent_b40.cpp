@@ -6,6 +6,7 @@
 #include "base/global/timeline/CEvent.h"
 #include "base/math/CVector.h"
 #include "base/reflection/ReflectedAttributes.h"
+#include "base/reflection/UnkReflTypedPtr.h"
 #include "base/reflection/UnkReflValue.h"
 #include "game/UnkTU218.h"
 #include "types.h"
@@ -17,7 +18,7 @@ using base::math::CVector3D;
 template <u32 Offset>
 static inline UnkReflValue ReadVector_b40a3(char* obj, UnkReflValue* const* args) {
     UnkReflValue* arg = args[0];
-    char* target = *reinterpret_cast<char**>(obj + 8);
+    char* target = static_cast<char*>(reinterpret_cast<base::reflection::UnkReflTypedPtr*>(obj)->ptr);
     void* stream;
     if (!arg->type)
         stream = nullptr;
@@ -55,7 +56,7 @@ UnkReflValue fn_7101174880(void*, char* obj, UnkReflValue* const* args) {
 // when it did, else 0.
 UnkReflValue fn_71011745dc(void*, char* obj, UnkReflValue* const* args) {
     UnkReflValue* arg = args[0];
-    char* target = *reinterpret_cast<char**>(obj + 8);
+    char* target = static_cast<char*>(reinterpret_cast<base::reflection::UnkReflTypedPtr*>(obj)->ptr);
     void* stream;
     if (!arg->type)
         stream = nullptr;

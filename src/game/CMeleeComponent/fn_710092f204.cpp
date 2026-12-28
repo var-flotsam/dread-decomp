@@ -16,7 +16,7 @@ using base::global::CStrId;
 // An item's qualified id, built on first use.
 static inline const CGameBBPropID& GetQualifiedId(UnkPropertyEx<>& item) {
     CGameBBPropID& qid = ItemQualifiedId(item);
-    if ((u64)qid.id.data == (u64)g_string_pool + 0x10)
+    if ((u64)qid.id.data == (u64)&g_string_pool->empty)
         fn_7100ae9a10(&qid, ItemSource(item), base::global::CStrId::Empty());
     return qid;
 }

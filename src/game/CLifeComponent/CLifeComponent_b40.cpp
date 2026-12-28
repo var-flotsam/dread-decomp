@@ -5,14 +5,17 @@
 #include "../../game_s7/UnkPropS7.h"
 #include "base/global/CRntString.h"
 #include "base/reflection/ReflectedAttributes.h"
+#include "base/reflection/UnkReflTypedPtr.h"
 #include "base/reflection/UnkReflValue.h"
+#include "reflected/CLifeComponent.h"
 #include "types.h"
 
 using base::reflection::UnkReflValue;
 
 UnkReflValue fn_7101161298(void*, char* obj, UnkReflValue* const* args) {
     UnkReflValue* arg = args[0];
-    char* target = *reinterpret_cast<char**>(obj + 8);
+    CLifeComponent* target =
+        static_cast<CLifeComponent*>(reinterpret_cast<base::reflection::UnkReflTypedPtr*>(obj)->ptr);
     void* stream;
     if (!arg->type)
         stream = nullptr;
@@ -22,7 +25,7 @@ UnkReflValue fn_7101161298(void*, char* obj, UnkReflValue* const* args) {
         stream = arg;
     const char* str;
     CRntFile_ReadCString(stream, &str);
-    CRntString_AssignCString(reinterpret_cast<base::global::CRntString*>(target + 0xb0), str);
+    CRntString_AssignCString(&target->on_damaged_callback, str);
     s32 zero = 0;
     const base::reflection::CType* type = base::reflection::ValueType<s32>();
     UnkReflValue r;

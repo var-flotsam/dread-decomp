@@ -15,6 +15,7 @@
 #include "base/math/CVector.h"
 #include "base/math/UnkZeroVector3.h"
 #include "base/reflection/ReflectedAttributes.h"
+#include "base/reflection/UnkReflTypedPtr.h"
 #include "base/reflection/UnkReflValue.h"
 #include "game/CActorComponent.h"
 #include "game/CBreakableHintComponent.h"
@@ -215,7 +216,8 @@ struct UnkLogicShapeTest_ovb0037 {
 };
 
 UnkReflValue fn_7100915970(void*, char* obj, UnkReflValue* const* args) {
-    UnkLogicShapeTest_ovb0037* self = *reinterpret_cast<UnkLogicShapeTest_ovb0037**>(obj + 8);
+    UnkLogicShapeTest_ovb0037* self =
+        static_cast<UnkLogicShapeTest_ovb0037*>(reinterpret_cast<base::reflection::UnkReflTypedPtr*>(obj)->ptr);
     const UnkShapeObject_ovb0037* target = *base::reflection::refl_ArgValue<const UnkShapeObject_ovb0037*>(args[0]);
     bool value = self->Contains(target);
     const base::reflection::CType* type = base::reflection::ValueType<bool>();
