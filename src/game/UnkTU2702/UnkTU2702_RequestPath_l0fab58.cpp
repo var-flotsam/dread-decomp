@@ -2,7 +2,7 @@
 // path state at +0x68, fills a path request from the owner, its movement and the tunables at +0x1610,
 // runs it (fn_71010fb43c) and, when it succeeds, refreshes the path flags.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
-#include "base/UnkEmptyDtorElem.h"
+#include "base/UnkIdKindKey.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkClassGetters.h"
@@ -27,19 +27,13 @@ struct UnkEnemyMovementFlags;
 bool fn_71009745f0(void*);
 void fn_71010c9b08(UnkEnemyMovementFlags* self);
 
-// A 4-byte element whose out-of-line destructor is empty.
-struct UnkPathKey_l0fab58 {
-    u32 value;
-    ~UnkPathKey_l0fab58() { fn_71002874dc(this); }
-};
-
 // The path state at +0x68 (the object fn_7100119f98 enables, game/UnkTU108.h).
 struct UnkPathFields_l0fab58 {
     UnkTileOutline outline;
     u8 pad_0x48[0x8];
     u32 field_0x50;
     u8 pad_0x54[0x1c];
-    UnkPathKey_l0fab58* keys;  // 0x70
+    UnkIdKindKey* keys;        // 0x70
     u32 key_count;              // 0x78
     u8 pad_0x7c[0x1c];
     u32 field_0x98;
@@ -51,7 +45,7 @@ struct UnkPathFields_l0fab58 {
         outline.field_0x28 = 0.0f;
         field_0x50 = 0;
         for (u64 i = 0; i < key_count; ++i)
-            keys[i].~UnkPathKey_l0fab58();
+            keys[i].~UnkIdKindKey();
         key_count = 0;
         field_0x98 = 0;
         fn_7100119f98(&outline, false);

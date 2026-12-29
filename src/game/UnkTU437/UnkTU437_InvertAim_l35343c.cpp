@@ -9,19 +9,12 @@
 #include "game/CAnimationComponent.h"
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkTimeline.h"
+#include "game/UnkTrackRecord_ovb0082.h"
 #include "game/UnkXformNode.h"
 #include "game/nn/time.h"
 #include "types.h"
 
 const base::global::CStrId* fn_7101177cac(UnkAnimationComponent* self, u64 key);
-
-// A track or timeline event that fills a request in.
-struct UnkInvertSource_l35343c {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10();
-    virtual void vf_0x18(ActionInsertRequest* request);
-};
 
 struct UnkInvertAim_l35343c {
     u8 pad_0x0[0x58];
@@ -89,7 +82,7 @@ bool fn_710035343c(void* component) {
     fn_710117b08c(animation, &query);
     ActionInsertRequest request = DefaultRequest();
     if (query.result)
-        reinterpret_cast<UnkInvertSource_l35343c*>(query.result)->vf_0x18(&request);
+        reinterpret_cast<UnkTrackRecord_ovb0082*>(query.result)->vf_0x18(&request);
     if (request.action == -1) {
         u64 action = fn_7101177cac(animation, kActionTrack)->data->Key();
         auto* timeline = static_cast<UnkTimeline*>(fn_7101176d34(
@@ -102,7 +95,7 @@ bool fn_710035343c(void* component) {
         if (!event)
             return false;
         request = DefaultRequest();
-        reinterpret_cast<UnkInvertSource_l35343c*>(event)->vf_0x18(&request);
+        reinterpret_cast<UnkTrackRecord_ovb0082*>(event)->vf_0x18(&request);
     }
     return request.action != -1 && SendRequest(animation, request);
 }

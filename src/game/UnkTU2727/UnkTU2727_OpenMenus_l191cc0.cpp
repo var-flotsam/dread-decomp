@@ -9,6 +9,7 @@
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/GUI/CMainMenu.h"
+#include "game/GUI/UnkListLink_l200790.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkGuiDisplayObject.h"
 #include "game/UnkGuiHandle.h"
@@ -53,14 +54,9 @@ struct UnkOffsetObject_l191cc0 {
     virtual void SetOffset(f32 value, s32 mode);
 };
 
-struct UnkChildNode_l191cc0 {
-    UnkGuiDisplayObject* child;
-    UnkChildNode_l191cc0* next;
-};
-
 struct UnkContainer_l191cc0 {
     u8 pad_0x0[0x1d0];
-    UnkChildNode_l191cc0* children;
+    UnkListLink_l200790* children;
 };
 
 struct UnkChildNamed_l191cc0 {
@@ -104,8 +100,8 @@ static inline void HideBackgrounds(UnkGuiDisplayObject* menu) {
     UnkGuiDisplayObject* main = fn_71011d99ac(menu, CName("Main").hash);
     if (!main || !IsKindOf(main, fn_71011d7b84))
         return;
-    for (UnkChildNode_l191cc0* node = reinterpret_cast<UnkContainer_l191cc0*>(main)->children; node; node = node->next) {
-        UnkGuiDisplayObject* child = node->child;
+    for (UnkListLink_l200790* node = reinterpret_cast<UnkContainer_l191cc0*>(main)->children; node; node = node->next) {
+        UnkGuiDisplayObject* child = node->item;
         if (HasName(reinterpret_cast<UnkChildNamed_l191cc0*>(child), CStrId("Background", true)))
             fn_71011cdce8(child, false);
     }

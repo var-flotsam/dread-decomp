@@ -7,20 +7,16 @@
 #include "base/math/CVector.h"
 #include "base/math/CVectorOps.h"
 #include "base/math/UnkSegment2D.h"
+#include "base/spatial/UnkPolygon2D.h"
 #include "game/UnkPath442.h"
 #include "game/malloc.h"
 #include "types.h"
 
 using base::math::CVector2D;
 
-struct UnkPathVertex_l107958 {
-    CVector2D pos;
-    f32 field_0x8;
-};
-
 // The path the component follows (an UnkPath442).
 struct UnkPath_l107958 {
-    UnkPathVertex_l107958* vertices;
+    UnkPolygonVertex* vertices;
     u32 count;
     u8 pad_0xc[0x20];
     u8 closed;  // 0x2c

@@ -59,10 +59,6 @@ struct UnkMenuPause_l18a5c4 {
     bool started;
 };
 
-struct UnkColor4_l18a5c4 {
-    f32 r, g, b, a;
-    UnkColor4_l18a5c4(f32 r_, f32 g_, f32 b_, f32 a_) : r(r_), g(g_), b(b_), a(a_) {}
-};
 struct UnkColorStore_l1898b4 {
     f32 r, g, b, a;
 };

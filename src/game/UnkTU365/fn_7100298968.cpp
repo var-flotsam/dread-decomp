@@ -6,15 +6,11 @@
 #include "base/UnkNoArg.h"
 #include "base/math/CVector.h"
 #include "base/math/UnkSegment2D.h"
+#include "base/spatial/UnkPolygon2D.h"
 #include "game/UnkTU108.h"
 #include "types.h"
 
 using base::math::CVector2D;
-
-struct UnkNavVertex_l298968 {
-    CVector2D pos;
-    f32 field_0x8;
-};
 
 struct UnkBox2D_l298968 {
     CVector2D min;
@@ -61,7 +57,7 @@ struct UnkEdgeLinks_l298968 {
 };
 
 struct UnkNavPolygon_l298968 {
-    UnkNavVertex_l298968* vertices;
+    UnkPolygonVertex* vertices;
     u32 count;
     u8 pad_0xc[0x20];
     u8 closed;        // 0x2c

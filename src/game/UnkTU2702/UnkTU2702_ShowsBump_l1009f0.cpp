@@ -7,6 +7,7 @@
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "game/CCollisionComponent.h"
+#include "game/UnkActor.h"
 #include "game/UnkAnimationComponent.h"
 #include "types.h"
 
@@ -36,14 +37,6 @@ struct UnkHit_l1009f0 {
 };
 static_assert(__builtin_offsetof(UnkHit_l1009f0, flags) == 0xb7, "layout");
 
-struct UnkBumpOwner_l1009f0 {
-    u8 pad_0x0[0x220];
-    UnkAnimationComponent* animation;  // 0x220
-    u8 pad_0x228[0x2a0 - 0x228];
-    UnkCollisionContainer* collision;  // 0x2a0
-};
-static_assert(__builtin_offsetof(UnkBumpOwner_l1009f0, collision) == 0x2a0, "layout");
-
 struct UnkBumpData_l1009f0 {
     u8 pad_0x0[0x4d6];
     u8 bump;  // 0x4d6
@@ -51,7 +44,7 @@ struct UnkBumpData_l1009f0 {
 
 struct UnkBumpAI_l1009f0 {
     u8 pad_0x0[0x30];
-    UnkBumpOwner_l1009f0* owner;  // 0x30
+    UnkActor* owner;              // 0x30
     u8 pad_0x38[0x1610 - 0x38];
     UnkBumpData_l1009f0* data;  // 0x1610
 };
@@ -95,8 +88,8 @@ static inline const UnkTrackIds_l1009f0* Ids_l1009f0(const UnkTrackQuery& query)
 }
 
 bool fn_71011009f0(UnkBumpAI_l1009f0* self, UnkHit_l1009f0* hit, CFilePathStrId* path) {
-    UnkAnimationComponent* animation = self->owner->animation;
-    UnkCollisionContainer* collision = self->owner->collision;
+    UnkAnimationComponent* animation = static_cast<UnkAnimationComponent*>(self->owner->field_0x220);
+    UnkCollisionContainer* collision = self->owner->field_0x2a0;
     UnkHitSource_l1009f0* source = hit->source;
     const CStrId& name = source ? source->name : g_empty_str_id;
     bool bump = self->data->bump != 0;
