@@ -142,11 +142,14 @@ from dread import documented_unknowns as du  # noqa: E402
 
 DIR = "reflection"
 SUBFAMILIES = {
-    "reflection-declared": "class declared to its source, no function registration, no placeholder in reach but field_0x<offset> members",
+    "reflection-declared": "class declared to its source, no function registration, no placeholder in reach "
+                           "but field_0x<offset> members",
     "reflection-open": "class declared, a placeholder in the function's text or in a declaration it uses",
-    "reflection-untyped-pointee": "class declared, no placeholder in reach but field_0x<offset> members, but a class in its reach holds a pointer "
+    "reflection-untyped-pointee": "class declared, no placeholder in reach but field_0x<offset> members, "
+                                  "but a class in its reach holds a pointer "
                                   "whose pointee's class is not known yet and not recorded",
-    "reflection-functions": "class declared, registers reflected functions or properties, no placeholder in reach but field_0x<offset> members",
+    "reflection-functions": "class declared, registers reflected functions or properties, no placeholder in "
+                            "reach but field_0x<offset> members",
     "reflection-undeclared": "class not declared to its source (namespace form, fields at bare offsets)",
     "reflection-other": "not a described class's function (type getters and descriptors, names by address)",
 }
