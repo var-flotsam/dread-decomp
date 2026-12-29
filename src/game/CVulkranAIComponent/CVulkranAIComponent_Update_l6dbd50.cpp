@@ -10,21 +10,13 @@
 #include "game/CFrozenComponent.h"
 #include "game/UnkBehaviorTree.h"
 #include "game/UnkGameManager.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 extern "C" int rand();
 
-// An intrusively counted object: count at +8, the entity it refers to at +0x10; vf_0x10 deletes it.
-struct UnkVulkranRef_l6dbd50 {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10();
-    s32 ref_count;  // 0x8
-    void* entity;   // 0x10
-};
-
 struct UnkVulkranRefPtr_l6dbd50 {
-    UnkVulkranRef_l6dbd50* ptr = nullptr;
+    WeakHandle* ptr = nullptr;
 
     UnkVulkranRefPtr_l6dbd50(const UnkVulkranRefPtr_l6dbd50& other) {
         if (other.ptr)
@@ -33,7 +25,7 @@ struct UnkVulkranRefPtr_l6dbd50 {
     ~UnkVulkranRefPtr_l6dbd50() { Release(); }
 
     UnkVulkranRefPtr_l6dbd50& operator=(const UnkVulkranRefPtr_l6dbd50& other) {
-        UnkVulkranRef_l6dbd50* held = other.ptr;
+        WeakHandle* held = other.ptr;
         if (held)
             ++held->ref_count;
         Release();
@@ -42,13 +34,13 @@ struct UnkVulkranRefPtr_l6dbd50 {
     }
 
     void Release() {
-        if (UnkVulkranRef_l6dbd50* held = ptr) {
+        if (WeakHandle* held = ptr) {
             if (--held->ref_count == 0)
                 held->vf_0x10();
         }
     }
 
-    bool IsDead() const { return !ptr || !ptr->entity; }
+    bool IsDead() const { return !ptr || !ptr->target; }
 };
 
 struct UnkVulkranRefList_l6dbd50 : base::global::CRntVector<UnkVulkranRefPtr_l6dbd50> {

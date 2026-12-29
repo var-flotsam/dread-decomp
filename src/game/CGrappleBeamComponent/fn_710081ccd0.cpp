@@ -7,63 +7,56 @@
 #include <algorithm>
 #include "base/math/CVectorOps.h"
 #include "game/UnkObj_710081ccd0.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
-
-struct UnkRefCounted_710081ccd0 {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void Delete();
-    s32 ref_count;
-    UnkObj_710081ccd0* field_0x10;
-};
 
 // A handle: assigned out of line (fn_71002a5d1c), copied by assigning to an empty one.
 struct UnkHandleA_710081ccd0 {
-    UnkRefCounted_710081ccd0* ptr;
+    WeakHandle* ptr;
 
     UnkHandleA_710081ccd0(const UnkHandleA_710081ccd0& o) {
         ptr = nullptr;
-        UnkRefCounted_710081ccd0* p = o.ptr;
+        WeakHandle* p = o.ptr;
         if (ptr != p) {
             if (p)
                 ++p->ref_count;
-            if (UnkRefCounted_710081ccd0* old = ptr) {
+            if (WeakHandle* old = ptr) {
                 if (--old->ref_count == 0)
-                    old->Delete();
+                    old->vf_0x10();
             }
             ptr = p;
         }
     }
     UnkHandleA_710081ccd0& operator=(const UnkHandleA_710081ccd0& o);  // fn_71002a5d1c
     ~UnkHandleA_710081ccd0() {
-        UnkRefCounted_710081ccd0* old = ptr;
+        WeakHandle* old = ptr;
         if (old && --old->ref_count == 0)
-            old->Delete();
+            old->vf_0x10();
     }
 };
 
 // The same.
 struct UnkHandleB_710081ccd0 {
-    UnkRefCounted_710081ccd0* ptr;
+    WeakHandle* ptr;
 
     UnkHandleB_710081ccd0(const UnkHandleB_710081ccd0& o) {
         ptr = nullptr;
-        UnkRefCounted_710081ccd0* p = o.ptr;
+        WeakHandle* p = o.ptr;
         if (ptr != p) {
             if (p)
                 ++p->ref_count;
-            if (UnkRefCounted_710081ccd0* old = ptr) {
+            if (WeakHandle* old = ptr) {
                 if (--old->ref_count == 0)
-                    old->Delete();
+                    old->vf_0x10();
             }
             ptr = p;
         }
     }
     UnkHandleB_710081ccd0& operator=(const UnkHandleB_710081ccd0& o);  // fn_71002a5d1c
     ~UnkHandleB_710081ccd0() {
-        UnkRefCounted_710081ccd0* old = ptr;
+        WeakHandle* old = ptr;
         if (old && --old->ref_count == 0)
-            old->Delete();
+            old->vf_0x10();
     }
 };
 
@@ -134,7 +127,7 @@ struct UnkCmp_710081ccd0 {
     UnkMask_710081ccd0 mask;
 
     bool Has(const UnkEntry_710081ccd0& e) const {
-        return (e.a.ptr->field_0x10->vf_0x58() & mask.words[0]) != 0;
+        return (reinterpret_cast<UnkObj_710081ccd0*>(e.a.ptr->target)->vf_0x58() & mask.words[0]) != 0;
     }
     bool operator()(const UnkEntry_710081ccd0& a, const UnkEntry_710081ccd0& b) const {
         CVector3D pb = {b.x, b.y, 0.0f};

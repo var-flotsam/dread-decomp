@@ -9,6 +9,7 @@
 #include "base/reflection/UnkReflCast.h"
 #include "base/snd/SoundHandle.h"
 #include "base/snd/SoundSlot.h"
+#include "game/UnkFadeRamp.h"
 #include "game/UnkTU101.h"
 #include "types.h"
 
@@ -69,20 +70,10 @@ struct UnkAudioSlot_l71f208 {
 };
 static_assert(sizeof(UnkAudioSlot_l71f208) == 0xd0, "layout");
 
-// A ramp from one value to another over a duration, and the time spent on it so far.
-struct UnkFadeRamp_l71f208 {
-    f32 from;
-    f32 to;
-    f32 duration;
-    f32 elapsed;
-
-    UnkFadeRamp_l71f208(f32 from, f32 to, f32 duration) : from(from), to(to), duration(duration), elapsed(0.0f) {}
-};
-
 struct UnkFade_l71f208 {
     f32 field_0x0;
     f32 field_0x4;
-    UnkFadeRamp_l71f208 ramp;
+    UnkFadeRamp ramp;
 };
 
 struct UnkVec3_l71f208 {
@@ -167,7 +158,7 @@ void fn_710071f208(UnkAudioComponent_l71f208* self, UnkAudioEntry_l71f208* entry
             fade->field_0x0 > preset->field_0x5b8) {
             f32 start = fade->field_0x4;
             if (IsNear_l71f208(start, fade->ramp.to)) {
-                fade->ramp = UnkFadeRamp_l71f208(start, preset->field_0x5b4, preset->field_0x5bc);
+                fade->ramp = UnkFadeRamp(start, preset->field_0x5b4, preset->field_0x5bc);
                 fn_71001060e8(reinterpret_cast<char*>(GetSoundObject_l71f208(handle)), preset->field_0x5b4,
                               preset->field_0x5bc, 1.0f);
             } else {

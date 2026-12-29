@@ -9,6 +9,7 @@
 #include "base/global/UnkTwoStepStrId.h"
 #include "base/reflection/CClass.h"
 #include "base/reflection/UnkReflFunctionVtable.h"
+#include "base/reflection/UnkReflKeyedArray.h"
 #include "types.h"
 
 using base::global::CRntVector;
@@ -16,21 +17,6 @@ using base::global::CStrId;
 using base::global::StringPoolEntry;
 
 namespace refl_function_shrink_l096c80 {
-
-template <class T>
-struct UnkKeyedArray {
-    T* data;
-    CStrId* keys;
-    u32 count;
-    u32 capacity;
-    u32 step;
-    u32 flags;
-    base::IAllocator* allocator;
-
-    UnkKeyedArray(const UnkKeyedArray& other)
-        : data(other.data), keys(other.keys), count(other.count), capacity(other.capacity), step(other.step),
-          flags(other.flags), allocator(other.allocator) {}
-};
 
 struct UnkReflFunctionData;
 
@@ -61,7 +47,7 @@ struct UnkReflFunctionData {
     const void* return_type;
     void* field_0x40;
     void* invoker;
-    UnkKeyedArray<void> field_0x50;
+    UnkReflKeyedArray<void> field_0x50;
     Pair field_0x78;
     CRntVector<void*> param_attrs;
     u32 field_0xb0_w;
@@ -82,7 +68,7 @@ static_assert(sizeof(UnkReflFunctionData) == 0xb8, "CFunction layout");
 using namespace refl_function_shrink_l096c80;
 
 void fn_7100096c80(base::global::CRntSmallDictionary<CStrId, base::reflection::CFunction>* dict) {
-    auto* self = reinterpret_cast<UnkKeyedArray<UnkReflFunctionData>*>(dict);
+    auto* self = reinterpret_cast<UnkReflKeyedArray<UnkReflFunctionData>*>(dict);
     if (self->count == self->capacity)
         return;
     UnkReflFunctionData* values = static_cast<UnkReflFunctionData*>(

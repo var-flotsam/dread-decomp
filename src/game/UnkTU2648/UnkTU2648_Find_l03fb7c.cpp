@@ -2,47 +2,29 @@
 // or null when there is none or the key's type or path is empty.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkResKey.h"
+#include "base/global/CRntDictionary.h"
 #include "base/global/CStrId.h"
 #include "base/global/StringPool.h"
-#include "game/UnkIdNodeOf.h"
 #include "game/UnkTU2648.h"
 #include "types.h"
 
 using base::global::CStrId;
-using base::global::StringPoolEntry;
 
-// The value a node holds (0x5e0 bytes).
+struct UnkIdMap_l03fb7c;
+
+// The value a node holds (0x5d0 bytes).
 struct UnkEntry_l03fb7c {
-    u8 unk_0x0[0x5e0];
+    u8 unk_0x0[0x5d0];
 };
 
-static_assert(__builtin_offsetof(UnkIdNodeOf<UnkEntry_l03fb7c>, chain) == 0x5e8, "chain");
+using UnkMap_l03fb7c = base::global::CRntDictionary<CStrId, UnkEntry_l03fb7c>;
+static_assert(__builtin_offsetof(UnkMap_l03fb7c::TNode, bucket_next) == 0x5e8, "chain");
 
-struct UnkIdMap_l03fb7c {
-    u8 unk_0x0[0x10];
-    UnkIdNodeOf<UnkEntry_l03fb7c>** buckets;  // 0x10
-    u32 count;                                // 0x18
-    u32 capacity;                             // 0x1c: the hash modulus
-
-    // The node of a key, or null.
-    UnkIdNodeOf<UnkEntry_l03fb7c>* Find(StringPoolEntry* const& key) const {
-        if (!count)
-            return nullptr;
-        u32 i = key->Hash() % capacity;
-        UnkIdNodeOf<UnkEntry_l03fb7c>** slot = buckets + i;
-        if (!slot)
-            return nullptr;
-        UnkIdNodeOf<UnkEntry_l03fb7c>* n = *slot;
-        while (n && n->key != key)
-            n = n->chain;
-        return n;
-    }
-};
-
-UnkEntry_l03fb7c* fn_710103fb7c(UnkIdMap_l03fb7c* self, const UnkResKey& key) {
+UnkEntry_l03fb7c* fn_710103fb7c(UnkIdMap_l03fb7c* map, const UnkResKey& key) {
+    const auto* self = reinterpret_cast<const UnkMap_l03fb7c*>(map);
     if (key.type.data == &g_string_pool->empty || key.path.data == &g_file_path_pool->empty)
         return nullptr;
     CStrId id = fn_710103edc0(key);
-    UnkIdNodeOf<UnkEntry_l03fb7c>* node = self->Find(id.data);
+    UnkMap_l03fb7c::TNode* node = self->FindNode(id);
     return node ? &node->value : nullptr;
 }

@@ -5,7 +5,7 @@
 
 #include "base/UnkStrIdPair.h"
 #include "base/global/CStrId.h"
-#include "game/animtree/CAnimTreeDef.h"
+#include "game/animtree/UnkIdPairArray_l2da8b8.h"
 #include "types.h"
 
 using base::global::CStrId;
@@ -17,15 +17,6 @@ static inline void MoveFrom(UnkStrIdPair* self, UnkStrIdPair& other) {
     CStrId::MoveConstruct(&self->first, other.first);
     CStrId::MoveConstruct(&self->second, other.second);
 }
-
-struct UnkIdPairArray_l2da8b8 {
-    UnkStrIdPair* data;
-    u32 count;
-    u32 capacity;
-    u32 step;
-
-    void Reserve(u32 n) { fn_71002da674(reinterpret_cast<UnkAnimTreeIdPairs_b49a1*>(this), n); }
-};
 
 void fn_71002da8b8(UnkIdPairArray_l2da8b8* self, const UnkIdPair_l2da8b8* pair, u32 index) {
     const UnkStrIdPair* value = reinterpret_cast<const UnkStrIdPair*>(pair);

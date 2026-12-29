@@ -10,6 +10,7 @@
 #include "base/global/CStrId.h"
 #include "base/math/CVector.h"
 #include "base/math/UnkSegment2D.h"
+#include "game/UnkPolygonVertices.h"
 #include "game/UnkTU108.h"
 #include "game/UnkTU109.h"
 #include "game/UnkTU2506.h"
@@ -46,34 +47,9 @@ void fn_710029567c(UnkNoArg, UnkCollisionObject* entry, UnkPolygon_l295550* poly
 void fn_71002943b0(UnkNavGenerator_ovb0229* self, UnkPolygonSet_l294e9c** from, UnkPolygonSet_l294e9c** to,
                    UnkPolygonSet_l294e9c* merged);
 
-// The vertex array of a polygon, in base::global::CRntVector's layout.
-struct UnkVertices_l294e9c {
-    CVector3D* data;
-    u32 count;
-    u32 capacity;
-    u32 step;
-    bool field_0x14;
-    u32 flags;
-    base::IAllocator* allocator;
-
-    explicit UnkVertices_l294e9c(u32 flags)
-        : data(nullptr), count(0), capacity(0), step(10), field_0x14(true), flags(flags),
-          allocator(GetDefaultAllocator()) {}
-    UnkVertices_l294e9c(const UnkVertices_l294e9c& other) {
-        fn_710011d8b4(reinterpret_cast<UnkPart0*>(this), reinterpret_cast<const UnkPart0*>(&other));
-    }
-    void Free() {
-        if (data) {
-            count = 0;
-            allocator->Free(data);
-            capacity = 0;
-        }
-    }
-};
-
 // A polygon: its vertex array, then the cached length, flags, bounds and winding state.
 struct UnkPolygon_l294e9c {
-    UnkVertices_l294e9c vertices;
+    UnkPolygonVertices vertices;
     f32 field_0x28;
     bool closed;  // 0x2c
     bool dirty;   // 0x2d

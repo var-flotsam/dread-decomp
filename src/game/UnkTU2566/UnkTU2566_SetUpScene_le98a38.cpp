@@ -3,6 +3,7 @@
 // three fade styles, then draws the shapes, loads the room's model and passes the colours on.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../game_aca57c/UnkBufferString.h"
+#include "base/core/AssetID.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"
@@ -29,6 +30,7 @@
 #include "game_s2/WeakHandle.h"
 #include "types.h"
 
+using base::core::AssetID;
 using base::global::CFilePathStrId;
 using base::global::CRntString;
 using base::global::CStrId;
@@ -117,16 +119,11 @@ struct UnkFade_le98a38 {
 };
 static_assert(sizeof(UnkFade_le98a38) == 0xd8, "layout");
 
-struct UnkMaterial_le98a38 {
-    CStrId name;
-    CFilePathStrId path;
-};
-
 struct UnkMinimapDef_le98a38 {
     u8 pad_0x0[0x60];
-    UnkMaterial_le98a38 material_a;  // 0x60
+    AssetID material_a;  // 0x60
     u8 pad_0x70[8];
-    UnkMaterial_le98a38 material_b;  // 0x78
+    AssetID material_b;  // 0x78
 };
 
 // This function's own view of the owner.
@@ -217,17 +214,17 @@ void fn_7100e98a38(UnkMinimapOwner_le98a38* self) {
     SetDepth(self->object_0xd63fa8, 1000.0f);
     {
         UnkSceneObject* object = self->object_0xd63f98;
-        const UnkMaterial_le98a38 material = self->def->material_a;
+        const AssetID material = self->def->material_a;
         fn_71001be020(object->field_0x130, reinterpret_cast<const u64*>(&material.path));
     }
     {
         UnkSceneObject* object = self->object_0xd63fa8;
-        const UnkMaterial_le98a38 material = self->def->material_a;
+        const AssetID material = self->def->material_a;
         fn_71001be020(object->field_0x130, reinterpret_cast<const u64*>(&material.path));
     }
     {
         UnkSceneObject* object = self->object_0xd63fa0;
-        const UnkMaterial_le98a38 material = self->def->material_b;
+        const AssetID material = self->def->material_b;
         fn_71001be020(object->field_0x130, reinterpret_cast<const u64*>(&material.path));
     }
 

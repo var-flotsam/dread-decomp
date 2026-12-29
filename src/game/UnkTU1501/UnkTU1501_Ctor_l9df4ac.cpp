@@ -12,6 +12,7 @@
 #include "game/CAbilityLayout.h"
 #include "game/CharacterSweep.h"
 #include "game/UnkInputValueList_l872690.h"
+#include "game/UnkListener_7101a22d48.h"
 #include "game/UnkTU39.h"
 #include "types.h"
 
@@ -82,13 +83,6 @@ struct UnkStateMachine_l9df4ac {
     UnkStateMachine_l9df4ac()
         : vtable(g_unk_7101a8a498 + 2), field_0x8(nullptr), current(nullptr), next(nullptr), count(0), field_0xa4(0xf),
           field_0xa8(false), field_0xa9(false) {}
-};
-
-struct UnkMelee2_l9df4ac {
-    void** vtable;
-    u64 field_0x8;
-    u64 field_0x10;
-    u64 field_0x18;
 };
 
 struct UnkSamusMovement_l9df4ac {
@@ -191,7 +185,7 @@ struct UnkSamusMovement_l9df4ac {
     bool field_0x5344;
     u64 field_0x5348[4];
     u32 field_0x5368;
-    UnkMelee2_l9df4ac listener2;  // 0x5370
+    UnkListener_7101a22d48 listener2;  // 0x5370
     void* field_0x5390;
     bool field_0x5398;
     u8 pad_0x5399[7];

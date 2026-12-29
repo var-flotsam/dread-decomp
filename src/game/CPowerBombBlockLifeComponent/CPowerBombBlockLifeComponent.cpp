@@ -7,6 +7,7 @@
 #include "game/CLifeComponent.h"
 #include "game/CPowerBombBlockLifeComponent.h"
 #include "game/CPullOffGrapplePointComponent.h"
+#include "game/UnkListener_7101a22d48.h"
 #include "types.h"
 
 void fn_71008e4154(char* self);
@@ -18,19 +19,12 @@ struct UnkPowerBombBlockSlotA {
     u64 field_0x18;
 };
 
-struct UnkPowerBombBlockSlotB {
-    void** vtable;
-    u64 field_0x8;
-    u64 field_0x10;
-    u64 field_0x18;
-};
-
 struct UnkPowerBombBlockLifeComponent {
     void** vtable;
     u8 pad_0x8[0x238];
     u8 field_0x240[0x38];
     UnkPowerBombBlockSlotA field_0x278;
-    UnkPowerBombBlockSlotB field_0x298;
+    UnkListener_7101a22d48 field_0x298;
 };
 
 void fn_71008e43a8(UnkPowerBombBlockLifeComponent* self) {

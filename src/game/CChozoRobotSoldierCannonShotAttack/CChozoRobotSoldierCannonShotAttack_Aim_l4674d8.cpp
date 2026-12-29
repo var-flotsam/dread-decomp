@@ -4,37 +4,9 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/Matrix44.h"
 #include "game/CChozoRobotSoldierCannonShotAttack.h"
-#include "game/UnkAimSample_b8fb48.h"
+#include "game/UnkAimSampleArray.h"
 #include "game/UnkTU54.h"
 #include "types.h"
-
-#include <new>
-
-struct UnkAimSamples_b8fb48;
-
-struct UnkCannonSamples_l4674d8 {
-    UnkAimSample_b8fb48* data;  // 0x0
-    u32 count;                  // 0x8
-    u32 capacity;               // 0xc
-    u32 growStep;               // 0x10
-    bool autoGrow;              // 0x14
-
-    UnkAimSample_b8fb48& At(u32 index) {
-        if (autoGrow && index >= count) {
-            u32 newCapacity = capacity;
-            if (index >= newCapacity && growStep != 0)
-                newCapacity = (index / growStep + 1) * growStep;
-            UnkAimSamples_b8fb48* self = reinterpret_cast<UnkAimSamples_b8fb48*>(this);
-            fn_7100467cc4(self, newCapacity);
-            u32 newCount = index + 1;
-            fn_7100467cc4(self, newCount);
-            for (u32 i = count; i < newCount; i++)
-                new (&data[i]) UnkAimSample_b8fb48(0.0f);
-            count = newCount;
-        }
-        return data[index];
-    }
-};
 
 // Turns m by the rotation angles.
 inline void Rotate(base::math::Matrix44* m, const base::math::Vector3& angles) {
@@ -59,7 +31,7 @@ base::math::Matrix44 fn_71004674d8(void* self, const base::math::Matrix44& frame
     base::math::Vector3 rotation = fn_7100076acc(reinterpret_cast<const Transform*>(&frame));
     u32 index = static_cast<u32>(angle + 180.0f);
 
-    UnkCannonSamples_l4674d8* samples = reinterpret_cast<UnkCannonSamples_l4674d8*>(&g_unk_71726cb9c8);
+    UnkAimSampleArray* samples = reinterpret_cast<UnkAimSampleArray*>(&g_unk_71726cb9c8);
     base::math::CopyMatrix(&result, samples->At(index).matrix);
     Rotate(&result, rotation);
     result.m[3] = x + result.m[3];

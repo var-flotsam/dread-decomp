@@ -22,6 +22,7 @@
 #include "game/UnkTU365.h"
 #include "game/UnkUnit110Vec2.h"
 #include "game/logic/collision/CCollider.h"
+#include "game/logic/collision/UnkColliderRefOf.h"
 #include "game/logic/collision/UnkShapeQuery_d56604.h"
 #include "game/malloc.h"
 #include "types.h"
@@ -95,17 +96,8 @@ struct UnkCollider_l700734 {
     UnkShape_l700734* shape;  // 0x158
 };
 
-// A reference-counted handle on a collider.
-struct UnkColliderRef_l700734 {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void Destroy();
-    s32 ref_count;
-    UnkCollider_l700734* collider;  // 0x10
-};
-
 // The collider a reference names, as fn_7100d36a2c takes it.
-static inline UnkShape* Target_l700734(UnkColliderRef_l700734* ref) {
+static inline UnkShape* Target_l700734(UnkColliderRefOf<UnkCollider_l700734>* ref) {
     return reinterpret_cast<UnkShape*>(ref ? ref->collider : nullptr);
 }
 
@@ -113,7 +105,7 @@ static inline UnkShape_l700734* ShapeOf_l700734(UnkShape* collider) {
     return reinterpret_cast<UnkCollider_l700734*>(collider)->shape;
 }
 
-static inline void Release_l700734(UnkColliderRef_l700734* ref) {
+static inline void Release_l700734(UnkColliderRefOf<UnkCollider_l700734>* ref) {
     if (ref && --ref->ref_count == 0)
         ref->Destroy();
 }
@@ -121,8 +113,8 @@ static inline void Release_l700734(UnkColliderRef_l700734* ref) {
 #pragma pack(push, 4)
 // One contact the tree query reports.
 struct UnkContact_l700734 {
-    UnkColliderRef_l700734* ref;
-    UnkColliderRef_l700734* other;
+    UnkColliderRefOf<UnkCollider_l700734>* ref;
+    UnkColliderRefOf<UnkCollider_l700734>* other;
     u32 handle;       // 0x10
     CVector3D point;  // 0x14
     u8 pad_0x20[0xc];

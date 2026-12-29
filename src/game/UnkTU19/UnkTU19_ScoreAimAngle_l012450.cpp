@@ -5,24 +5,14 @@
 #include "base/math/CVector.h"
 #include "base/math/CVectorOps.h"
 #include "base/math/Matrix44.h"
+#include "game/UnkAimCandidate.h"
 #include "game/UnkTU23.h"
 
 using base::math::CVector2D;
 using base::math::CVector3D;
 using base::math::Matrix44;
 
-struct UnkAimBlendSpace_b8fb48;
-struct UnkAimPose_b8fb48;
-
 void fn_710000771c(UnkAimBlendSpace_b8fb48* blend, f32 time, UnkAimPose_b8fb48* pose);
-
-struct UnkAimCandidate {
-    UnkAimBlendSpace_b8fb48* blend;
-    UnkAimPose_b8fb48* pose;
-    const u64* boneId;
-    const Matrix44* frame;
-    const CVector2D* target;
-};
 
 static inline f32 Sign(f32 x) {
     return (f32)((x > 0.0f) - (x < 0.0f));
