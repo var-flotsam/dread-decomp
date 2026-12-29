@@ -6,6 +6,7 @@
 #include <new>
 
 #include "base/global/CRntDictionary.h"
+#include "game/UnkPool252.h"
 #include "game/UnkTU204.h"
 #include "game/UnkTextNode257.h"
 #include "types.h"
@@ -13,15 +14,10 @@
 struct UnkObject224_b69a1;
 void fn_710019c6c0(UnkObject224_b69a1* self);
 
-struct UnkPool_b0202 {
-    u64 field_0x0;
-    base::global::CRntDictionary<u64, u64> objects;  // 0x8: each object its own value
-};
-
 struct UnkHolder_b0202;
 
 void fn_71001c3d80(UnkHolder_b0202* self) {
-    UnkPool_b0202* pool = static_cast<UnkPool_b0202*>(g_unk_716e34c2e0);
+    UnkPool252* pool = static_cast<UnkPool252*>(g_unk_716e34c2e0);
     void* obj = AllocateObject(0x1c0, 0x3b);
     fn_710019c6c0(static_cast<UnkObject224_b69a1*>(obj));
     if (obj)

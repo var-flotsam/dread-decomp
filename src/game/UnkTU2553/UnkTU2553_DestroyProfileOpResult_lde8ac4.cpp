@@ -9,6 +9,7 @@
 #include "base/global/CRntString.h"
 #include "base/global/CRntVector.h"
 #include "game/CGameManager/CTunableGameManager.h"
+#include "game/UnkPtrListNode.h"
 #include "game/UnkTU2553.h"
 #include "types.h"
 
@@ -16,11 +17,7 @@ using base::global::CRntString;
 using base::global::CRntVector;
 
 // A list of pointers (vtable g_unk_7101aa9ac0), its nodes from `allocator`; emptied when destroyed.
-struct UnkResultListNode_de8ac4 {
-    void* value;
-    UnkResultListNode_de8ac4* next;
-};
-struct UnkResultList_de8ac4 : base::UnkVtableList<UnkResultListNode_de8ac4> {
+struct UnkResultList_de8ac4 : base::UnkVtableList<UnkPtrListNode> {
     ~UnkResultList_de8ac4() {
         vtable = reinterpret_cast<void**>(g_unk_7101aa9ac0 + 0x10);
         Clear();

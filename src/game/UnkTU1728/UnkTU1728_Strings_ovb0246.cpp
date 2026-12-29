@@ -3,10 +3,10 @@
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CRntFile.h"
 #include "base/global/CStrId.h"
+#include "game/UnkCountedRef_b53.h"
 #include "game/UnkTU1728.h"
 #include "types.h"
 #include <new>
-#include "base/core/CAsset.h"
 #include "base/global/CRntVector.h"
 #include "game_s2/UnkOwnedList.h"
 
@@ -101,37 +101,15 @@ struct UnkRawVec_b0246 {
     }
 };
 
-struct UnkCountedRef_b0246 {
-    base::core::CAsset* ptr;
-
-    UnkCountedRef_b0246(UnkCountedRef_b0246&& other) {
-        ptr = nullptr;
-        if (ptr != other.ptr) {
-            base::core::CAsset* p = other.ptr;
-            if (p)
-                ++p->ref_count;
-            base::core::CAsset* old = ptr;
-            if (old && --old->ref_count == 0)
-                fn_710001737c(old);
-            ptr = p;
-        }
-    }
-    ~UnkCountedRef_b0246() {
-        base::core::CAsset* p = ptr;
-        if (p && --p->ref_count == 0)
-            fn_710001737c(p);
-    }
-};
-
 struct UnkElem_b0246 {
     u64 field_0x0;
     UnkRawVec_b0246 first;   // 0x8
     UnkRawVec_b0246 second;  // 0x30
-    UnkCountedRef_b0246 ref;  // 0x58
+    UnkCountedRef_b53 ref;  // 0x58
 
     UnkElem_b0246(UnkElem_b0246&& other)
         : field_0x0(other.field_0x0), first(static_cast<UnkRawVec_b0246&&>(other.first)),
-          second(static_cast<UnkRawVec_b0246&&>(other.second)), ref(static_cast<UnkCountedRef_b0246&&>(other.ref)) {}
+          second(static_cast<UnkRawVec_b0246&&>(other.second)), ref(static_cast<UnkCountedRef_b53&&>(other.ref)) {}
 };
 static_assert(sizeof(UnkElem_b0246) == 0x60, "UnkElem_b0246 layout");
 

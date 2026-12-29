@@ -1,6 +1,7 @@
 // Unit 1454 (tools/tu_map.py): fn_7100982e34 sets up the object's two state machines, registering each state
 // once by id and binding its three callbacks to the object.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "base/StateMachine.h"
 #include "types.h"
 
 void fn_7100987fd0();
@@ -18,19 +19,14 @@ void fn_71009882b0();
 
 struct UnkMachine_l982e34;
 
-struct UnkDelegate_l982e34 {
-    void* object;
-    void (*function)();
-};
-
 struct UnkState_l982e34 {
     void** vtable;
     UnkMachine_l982e34* machine;
     u32 id;
     u8 pad_0x14[0x30 - 0x14];
-    UnkDelegate_l982e34 field_0x30;
-    UnkDelegate_l982e34 field_0x40;
-    UnkDelegate_l982e34 field_0x50;
+    base::StateCallback field_0x30;
+    base::StateCallback field_0x40;
+    base::StateCallback field_0x50;
     u8 pad_0x60[0x70 - 0x60];
 };
 static_assert(sizeof(UnkState_l982e34) == 0x70, "layout");

@@ -20,32 +20,23 @@ struct base::UnkCallbackTraits<UnkUsableCallbacks_la8e1c8> {
 };
 using UnkUsableCallbackList_la8e1c8 = base::UnkCallbackListShort<UnkUsableCallbacks_la8e1c8>;
 
-// The counted link a listener holds; the object it is registered with is at +0x10.
-struct UnkUsableLink_la8e1c8 {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void Release();  // 0x10
-    u32 ref_count;
-    void* owner;
-};
-
-// A listener that unregisters from its link's owner (fn_710117b3f0) on destruction.
+// A listener that unregisters from its link's target (fn_710117b3f0) on destruction.
 struct UnkUsableListener_la8e1c8 {
     void** vtable;
     u8 pad_0x8[0x10];
-    UnkUsableLink_la8e1c8* link;
+    WeakHandle* link;
 
     ~UnkUsableListener_la8e1c8() {
         vtable = &g_unk_7101a22d48[2];
-        if (UnkUsableLink_la8e1c8* l = link) {
+        if (WeakHandle* l = link) {
             bool held = true;
-            if (void* owner = l->owner) {
-                fn_710117b3f0(static_cast<UnkWeakTarget*>(owner), this);
+            if (UnkWeakTarget* target = l->target) {
+                fn_710117b3f0(target, this);
                 l = link;
                 held = l != nullptr;
             }
             if (held && --l->ref_count == 0)
-                l->Release();
+                l->vf_0x10();
         }
     }
 };

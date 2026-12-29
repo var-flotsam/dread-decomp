@@ -31,6 +31,7 @@
 #include "game/UnkGameBlackboard.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkGameManagerIdTable.h"
+#include "game/UnkGroundRequestBase_l99db00.h"
 #include "game/UnkGuiRoot.h"
 #include "game/UnkHitFlags_b152.h"
 #include "game/UnkItemProperties.h"
@@ -39,6 +40,7 @@
 #include "game/UnkModelUpdater_l171a08.h"
 #include "game/UnkMove_b152.h"
 #include "game/UnkProbeResult.h"
+#include "game/UnkRecord.h"
 #include "game/UnkSamusSettings.h"
 #include "game/UnkStaticZero_b152.h"
 #include "game/UnkTU1455.h"
@@ -105,12 +107,6 @@ struct UnkInput_b152 {
     u8 data[1];
 };
 
-struct UnkEntry48_b152 {
-    UnkRefObject* field_0x0;
-    UnkRefObject* field_0x8;
-    u8 pad_0x10[0x38];
-} __attribute__((packed));
-
 struct UnkSpanArg_b152 {
     const void* data;
     u64 count;
@@ -148,13 +144,8 @@ static inline ActionInsertRequest DefaultRequest_b152() {
                                base::global::timeline::AllLayers().bits);
 }
 
-struct UnkParamsVtable_b152 {
-    void* vtable;
-    UnkParamsVtable_b152() { vtable = g_unk_7101a22cb8 + 2; }
-};
-
 template <void** VTABLE>
-struct UnkRequest_b152 : UnkParamsVtable_b152 {
+struct UnkRequest_b152 : UnkGroundRequestBase_l99db00 {
     ActionInsertRequest params = DefaultRequest_b152();  // 0x8
     u32 field_0x38;
     base::math::Vector3 field_0x3c;
@@ -317,7 +308,7 @@ void fn_71009e51dc(UnkMove_b152* self, void* a1, void* a2, UnkInput_b152* input)
     if (void* obj = self->actor->field_0x2e0)
         fn_71002fdf5c(obj, input);
     CallVf<void>(self->mode, 0x90, a1, a2, input);
-    UnkEntry48_b152* entries = reinterpret_cast<UnkEntry48_b152*>(self->field_0x23dc);
+    UnkRecord* entries = reinterpret_cast<UnkRecord*>(self->field_0x23dc);
     for (u64 i = 0; i < self->field_0x23d8; ++i) {
         ReleaseRef_b152(entries[i].field_0x8);
         ReleaseRef_b152(entries[i].field_0x0);

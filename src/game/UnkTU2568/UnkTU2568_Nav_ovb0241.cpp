@@ -21,6 +21,7 @@
 #include "game/UnkNavCallback_b0194.h"
 #include "game/UnkNavMeshCell.h"
 #include "game/UnkNavMeshManager.h"
+#include "game/UnkOffsetScratch_b65a4.h"
 #include "game/UnkTU2568.h"
 #include "game/UnkTU356.h"
 #include "game/UnkTU357.h"
@@ -261,17 +262,11 @@ static_assert(sizeof(UnkNavQuery) == 0x1b8, "UnkNavQuery layout");
 
 struct UnkNavMeshHits;
 struct UnkStruct_7100286624;
-struct UnkObject_71002ad0dc;
+struct UnkScratch_ec1710;
 
 struct UnkLocalQuery_ec1710 : UnkNavQuery {
     UnkLocalQuery_ec1710() { fn_710028659c(this); }
     ~UnkLocalQuery_ec1710() { fn_7100286624(reinterpret_cast<UnkStruct_7100286624*>(this)); }
-};
-
-struct UnkScratch_ec1710 {
-    u8 data[0x12a88];
-    UnkScratch_ec1710() { fn_71002acfe4(this); }
-    ~UnkScratch_ec1710() { fn_71002ad0dc(reinterpret_cast<UnkObject_71002ad0dc*>(this)); }
 };
 
 struct UnkCandidate_ec1710 {
@@ -338,12 +333,12 @@ void fn_7100ec1710(UnkNavMeshManager* self, const CVector2D* start, const CVecto
     f32 best = 3.4028235e38f;
     for (u32 i = 0; i < candidates->count; ++i) {
         UnkCandidate_ec1710* candidate = fn_710054cdac(candidates, i);
-        UnkScratch_ec1710 scratch;
+        UnkOffsetScratch_b65a4 scratch;
         UnkLocalQuery_ec1710 query;
         fn_7100286920(&query, goal, cell, 0xff);
         query.flags = 1;
         fn_7100286964(&query, &candidate->point, candidate->cell, nullptr);
-        if (fn_71002811b4(&GetRegistry()->state, &query, &scratch)) {
+        if (fn_71002811b4(&GetRegistry()->state, &query, reinterpret_cast<UnkScratch_ec1710*>(&scratch))) {
             f32 d = fn_71002aca24(scratch.data + 0x10);
             candidate->distance = d;
             if (d < best) {

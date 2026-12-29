@@ -5,6 +5,7 @@
 #include "base/global/CRntVector.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CStrId.h"
+#include "base/global/StringPool.h"
 #include "game/UnkTU180.h"
 #include "game/UnkTU230.h"
 #include "types.h"
@@ -45,14 +46,6 @@ void ResizeStrIdEntryArray(UnkEntryArray_b0249* self, u32 count) {
     self->count = count;
 }
 
-// A string id's pooled data as this reads it: the text and a read counter.
-struct UnkIdData_b0249 {
-    u8 pad_0x0[0x10];
-    const char* text;  // 0x10
-    u8 pad_0x18[0x2c];
-    s32 reads;  // 0x44
-};
-
 struct __attribute__((packed)) UnkEntryHolder_b0249 {
     u8 pad_0x0[0x38];
     void* program;  // 0x38
@@ -73,10 +66,10 @@ void fn_710014ce5c(UnkEntryHolder_b0249* self, u32 kind, const base::global::CSt
     auto* state = static_cast<UnkUniformTables*>(fn_71001aa028(self->program));
     u64* location = &e->location;
     if (state) {
-        UnkIdData_b0249* data = reinterpret_cast<UnkIdData_b0249*>(e->id.data);
+        base::global::StringPoolEntry* data = e->id.data;
         ++data->reads;
-        data = reinterpret_cast<UnkIdData_b0249*>(e->id.data);
-        FindUniformLocationByName(state, kind, location, data->text ? data->text : g_empty_text);
+        data = e->id.data;
+        FindUniformLocationByName(state, kind, location, data->string.data ? data->string.data : g_empty_text);
     } else {
         *location = 0;
     }

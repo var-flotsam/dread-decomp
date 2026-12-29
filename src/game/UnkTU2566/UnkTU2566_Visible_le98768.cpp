@@ -2,6 +2,7 @@
 // section of the current map has no entry for yet, stores whether the area around it is in view.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
+#include "base/math/CVector.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "base/reflection/UnkReflStatics.h"
 #include "game/CAbilityShinespark.h"
@@ -23,14 +24,9 @@ struct UnkMinimapView_le98768;
 struct UnkArea_le98768;
 bool fn_7100e79c64(UnkMinimapView_le98768* self, const UnkArea_le98768* area, void* arg, f32 scale);
 
-struct UnkPoint_le98768 {
-    f32 x;
-    f32 y;
-};
-
 // A marker record (0x80 bytes), its position first.
 struct UnkMapMarker_le98768 {
-    UnkPoint_le98768 pos;
+    base::math::CVector2D pos;
     u8 pad_0x8[0x78];
 };
 
@@ -90,21 +86,21 @@ struct UnkMarkersOwner_le98768 {
 };
 static_assert(sizeof(UnkMarkersOwner_le98768) == 0x118, "UnkMarkersOwner_le98768 layout");
 
-static inline UnkPoint_le98768 Min(const UnkPoint_le98768& a, const UnkPoint_le98768& b) {
+static inline base::math::CVector2D Min(const base::math::CVector2D& a, const base::math::CVector2D& b) {
     return {!(a.x >= b.x) ? a.x : b.x, !(a.y >= b.y) ? a.y : b.y};
 }
 
-static inline UnkPoint_le98768 Max(const UnkPoint_le98768& a, const UnkPoint_le98768& b) {
+static inline base::math::CVector2D Max(const base::math::CVector2D& a, const base::math::CVector2D& b) {
     return {!(a.x <= b.x) ? a.x : b.x, !(a.y <= b.y) ? a.y : b.y};
 }
 
 // A bounding area: empty (inverted) until points are added to it.
 struct UnkArea_le98768 {
-    UnkPoint_le98768 min;
-    UnkPoint_le98768 max;
+    base::math::CVector2D min;
+    base::math::CVector2D max;
 
     UnkArea_le98768() : min{__FLT_MAX__, __FLT_MAX__}, max{-__FLT_MAX__, -__FLT_MAX__} {}
-    void Add(const UnkPoint_le98768& p) {
+    void Add(const base::math::CVector2D& p) {
         min = Min(p, min);
         max = Max(p, max);
     }

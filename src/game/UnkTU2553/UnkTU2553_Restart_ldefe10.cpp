@@ -27,6 +27,7 @@
 #include "game/UnkTU57.h"
 #include "game/UnkXformNode.h"
 #include "game/nn/time.h"
+#include "game_s2/UnkRefObject.h"
 #include "types.h"
 
 using base::global::CFilePathStrId;
@@ -49,14 +50,8 @@ struct UnkManager;
 __attribute__((visibility("hidden"))) extern base::math::Vector3 g_unk_710164bdb4;
 
 // The object behind g_unk_7101d47330: a list of counted objects at +0x68 and a flag at +0xb14.
-struct UnkRestartCounted {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10();
-    s32 ref_count;
-};
 struct UnkRestartNode {
-    UnkRestartCounted* object;
+    UnkRefObject* object;
     UnkRestartNode* next;
 };
 struct UnkRestartAllocator {

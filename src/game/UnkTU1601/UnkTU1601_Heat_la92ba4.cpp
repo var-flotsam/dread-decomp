@@ -16,6 +16,7 @@
 #include "game/UnkTU315.h"
 #include "game/UnkTUProperty.h"
 #include "game/UnkTypedValue.h"
+#include "game/UnkUsableValue_b48.h"
 #include "types.h"
 
 using base::global::CStrId;
@@ -34,16 +35,11 @@ static inline void SetSectionBool(CBlackboard* blackboard, const CStrId& section
     }
 }
 
-struct UnkThermalValue_la92ba4 {
-    UnkPropertyName name;
-    u64 field_0x8;
-};
-
 struct UnkThermalDevice_la92ba4 {
     u8 pad_0x0[0x4d0];
-    UnkThermalValue_la92ba4* values;  // 0x4d0
-    u64* keys;                        // 0x4d8
-    u32 key_count;                    // 0x4e0
+    UnkUsableValue_b48* values;  // 0x4d0
+    u64* keys;                   // 0x4d8
+    u32 key_count;               // 0x4e0
     u8 pad_0x4e4[0x53c - 0x4e4];
     s32 previous_level;  // 0x53c
     s32 level;           // 0x540
@@ -103,7 +99,7 @@ void fn_7100a92ba4(UnkThermalDevice_la92ba4* self) {
                     break;
             }
         }
-        UnkThermalValue_la92ba4* values = self->values;
+        UnkUsableValue_b48* values = self->values;
         bool value = true;
         SetSectionBool(blackboard, section_id, &values[index].name, &value);
     }
