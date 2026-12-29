@@ -15,6 +15,7 @@
 #include "game/UnkNavMeshManager.h"
 #include "game/UnkTU2509.h"
 #include "game/UnkTU365.h"
+#include "game/UnkVec3Result.h"
 #include "game/logic/collision/UnkBvhTree.h"
 #include "game/logic/collision/UnkShapeQuery_d56604.h"
 #include "types.h"
@@ -147,15 +148,6 @@ bool fn_71006580e0(UnkRedenkiSwarm_l6580e0* self, const Vec2* from, const Vec2* 
 
 using base::math::CVector3D;
 using base::math::Vector3;
-
-// As src/game/CRedenkiSwarmControllerComponent/CRedenkiSwarmControllerComponent_b38.cpp defines it.
-struct UnkVec3Result {
-    f32 x;
-    f32 y;
-    f32 z;
-    UnkVec3Result(f32 x_, f32 y_, f32 z_) : x(x_), y(y_), z(z_) {}
-    UnkVec3Result(const UnkVec3Result& o) : x(o.x), y(o.y), z(o.z) {}
-};
 
 // As src/game/CRedenkiSwarmControllerComponent/CRedenkiSwarmControllerComponent_Swarm_ovb0084.cpp defines them.
 struct UnkRedenkiPathPoint_l6580e0 {
