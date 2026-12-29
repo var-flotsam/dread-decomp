@@ -6,6 +6,7 @@
 #include "game/UnkGameManager.h"
 #include "game/UnkGameManagerIdTable.h"
 #include "game/UnkGuiRoot.h"
+#include "game/UnkMinimapManagerView.h"
 #include "game/UnkMinimapRect.h"
 #include "game/UnkTU2566.h"
 #include "game/UnkTU2567.h"
@@ -26,23 +27,6 @@ void fn_7100e9336c(UnkMinimapManager_e9336c* self);
 void fn_7100e9867c(void* world, const CStrId& area);
 void fn_7100b44e88(UnkMapMenuController_ovb0203* self, bool keep);
 extern u8 g_unk_71729cdb08[] __attribute__((visibility("hidden")));
-
-struct UnkMinimapKey_le9b1f8 {
-    u8 pad_0x0[0x30];
-    u32 hashA;  // 0x30
-    u32 hashB;  // 0x34
-};
-
-// The record kept for one map.
-struct UnkMinimapRecord_le9b1f8 {
-    UnkMinimapKey_le9b1f8* key;
-    u32 loaded;  // 0x8
-    u8 part[0x10];
-    UnkMinimapRect bounds;  // 0x1c
-    u8 pad_0x2c[0x15f8 - 0x2c];
-    UnkMinimapRecord_le9b1f8* next;  // 0x15f8
-};
-static_assert(__builtin_offsetof(UnkMinimapRecord_le9b1f8, next) == 0x15f8, "");
 
 struct UnkMinimapMenuRef_le9b1f8 {
     u8 pad_0x0[0x10];
@@ -90,18 +74,18 @@ void fn_7100e9b1f8(void* target, bool value) {
         fn_7100e9405c(static_cast<UnkMinimapOwner_le9405c*>(target),&self->areaCenter);
     } else {
         UnkGameManagerIdTable& table = GameManagerIdTable();
-        UnkMinimapKey_le9b1f8* key = reinterpret_cast<UnkMinimapKey_le9b1f8*>(table.field_0x1f00.data);
-        u32 bucket = (key->hashA ^ key->hashB) % self->bucketCount;
-        UnkMinimapRecord_le9b1f8* record = *reinterpret_cast<UnkMinimapRecord_le9b1f8**>(
+        UnkKeyObject_b0200* key = reinterpret_cast<UnkKeyObject_b0200*>(table.field_0x1f00.data);
+        u32 bucket = (key->hash_a ^ key->hash_b) % self->bucketCount;
+        UnkMinimapIconNode* record = *reinterpret_cast<UnkMinimapIconNode**>(
             fn_7100eb3814(reinterpret_cast<UnkRecordBuckets*>(self->records), bucket));
-        while (record->key != reinterpret_cast<UnkMinimapKey_le9b1f8*>(table.field_0x1f00.data))
+        while (record->key != reinterpret_cast<UnkKeyObject_b0200*>(table.field_0x1f00.data))
             record = record->next;
-        if (record->loaded == 0) {
-            fn_7100eb7680(record->part);
-            record->loaded = 1;
+        if (record->count == 0) {
+            fn_7100eb7680(record->items());
+            record->count = 1;
         }
-        f32 sumX = record->bounds.min_x + record->bounds.max_x;
-        f32 sumY = record->bounds.min_y + record->bounds.max_y;
+        f32 sumX = record->items()->box.min_x + record->items()->box.max_x;
+        f32 sumY = record->items()->box.min_y + record->items()->box.max_y;
         f32 centerX = sumX * 0.5f;
         f32 centerY = sumY * 0.5f;
         CVector2D eye;

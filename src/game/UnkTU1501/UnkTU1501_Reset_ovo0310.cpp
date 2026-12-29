@@ -25,6 +25,7 @@
 #include "game/UnkTrackLink_b152.h"
 #include "game/UnkTrackRec_b152.h"
 #include "game/UnkXformNode.h"
+#include "reflected/CInputComponent.h"
 #include "types.h"
 #include "game/UnkAimTunable.h"
 
@@ -130,10 +131,10 @@ void fn_71009e9268(UnkMove_b152* self, bool flag) {
     block->field_0x34 = 0;
     small->field_0x6 = 0;
     block->field_0x88 = 0;
-    if (void* gui = self->actor->field_0x1d8) {
-        fn_710002ffb4(reinterpret_cast<UnkGuiKeyList*>(reinterpret_cast<u8*>(gui) + 0xb10),
+    if (auto* input = static_cast<CInputComponent*>(self->actor->field_0x1d8)) {
+        fn_710002ffb4(reinterpret_cast<UnkGuiKeyList*>(&input->move_holds),
                       reinterpret_cast<base::global::CStrId*>(&g_unk_7172740ff0));
-        fn_710002ffb4(reinterpret_cast<UnkGuiKeyList*>(reinterpret_cast<u8*>(gui) + 0xbc0),
+        fn_710002ffb4(reinterpret_cast<UnkGuiKeyList*>(&input->move_holds_until_pushed),
                       reinterpret_cast<base::global::CStrId*>(&g_unk_7172740ff0));
     }
     block->field_0xa0 = 2;

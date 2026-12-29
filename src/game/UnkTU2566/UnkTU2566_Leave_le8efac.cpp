@@ -20,6 +20,7 @@
 #include "game/UnkItemBase_71011a91c4.h"
 #include "game/UnkMinimapCallback.h"
 #include "game/UnkRenderManager.h"
+#include "game/UnkMinimapManagerView.h"
 #include "game/UnkTU2566.h"
 #include "game/UnkTU372.h"
 #include "game/UnkTU39.h"
@@ -92,22 +93,16 @@ struct UnkMinimapEntry_le8efac {
     void* object;            // 0x10
 };
 
-// A record of the pooled set: its value, then the next record of its bucket.
-struct UnkMinimapRecord_le8efac {
-    char value[0x15f8];
-    UnkMinimapRecord_le8efac* next;
-};
-
-struct UnkMinimapRecordSet_le8efac : base::global::PooledChainedHashSet<UnkMinimapRecord_le8efac> {
+struct UnkMinimapRecordSet_le8efac : base::global::PooledChainedHashSet<UnkMinimapIconNode> {
     void Clear() {
         if (node_count) {
             const u32 n = buckets.count;
             for (u32 i = 0; i < n; ++i) {
-                UnkMinimapRecord_le8efac* record = *reinterpret_cast<UnkMinimapRecord_le8efac**>(
+                UnkMinimapIconNode* record = *reinterpret_cast<UnkMinimapIconNode**>(
                     fn_7100eb3814(reinterpret_cast<UnkRecordBuckets*>(this), i));
                 while (record) {
-                    UnkMinimapRecord_le8efac* next = record->next;
-                    fn_7100eb3d9c(record->value);
+                    UnkMinimapIconNode* next = record->next;
+                    fn_7100eb3d9c(reinterpret_cast<char*>(record));
                     node_allocator->Free(record);
                     ++version;
                     record = next;

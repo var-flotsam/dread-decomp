@@ -20,6 +20,7 @@
 #include "game/UnkAttackComponent.h"
 #include "game/UnkCameraCtrl.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkSPRTutoLogicAction.h"
 #include "game/UnkTU0.h"
 #include "game/nn/time.h"
 #include "game_s2/WeakHandle.h"
@@ -73,7 +74,7 @@ struct UnkSPBTutoAction_b55 {
     u8 pad_0x13;
     s32 step;       // 0x14
     u8 pad_0x18[0xa0 - 0x18];
-    u8 inner[0x190 - 0xa0];  // 0xa0
+    UnkSPRTutoLogicAction_b52 inner;  // 0xa0
     bool inner_on;           // 0x190
     u8 pad_0x191[0x1f];
     UnkAttackComponent* field_0x1b0;
@@ -90,7 +91,7 @@ static inline UnkInputHolder* InputHolder() {
 
 void CSPBTutoLogicAction_UpdateCentralUnitTutoPrompts(char* self_, void* arg) {
     auto* self = reinterpret_cast<UnkSPBTutoAction_b55*>(self_);
-    if (!*reinterpret_cast<bool*>(self_ + 0x159))
+    if (!self->inner.enabled)
         return;
     fn_7100a55ac8(reinterpret_cast<UnkTutoExitAction_b47*>(self));
     if (!g_unk_7101d47310->field_0x2270)
@@ -145,5 +146,5 @@ void CSPBTutoLogicAction_UpdateCentralUnitTutoPrompts(char* self_, void* arg) {
         }
     }
     if (self->inner_on)
-        fn_7100a5377c(reinterpret_cast<UnkSPBInner_b55*>(self->inner), arg);
+        fn_7100a5377c(reinterpret_cast<UnkSPBInner_b55*>(&self->inner), arg);
 }

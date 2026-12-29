@@ -2,31 +2,12 @@
 // records and three single ones, by `dt`.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/ChainedHashSet.h"
+#include "game/UnkMinimapManagerView.h"
 #include "game/UnkTU2567.h"
 #include "types.h"
 
 struct UnkMinimapItem_ovb0187;
 void fn_7100eb8978(UnkMinimapItem_ovb0187* item, f32 dt);
-
-struct UnkMinimapItemSlot {
-    u8 pad_0x0[0x578];
-};
-
-struct UnkMinimapItemSlots {
-    u32 count;
-    alignas(4) u8 storage[4 * sizeof(UnkMinimapItemSlot)];
-
-    UnkMinimapItemSlot* begin() { return reinterpret_cast<UnkMinimapItemSlot*>(storage); }
-    UnkMinimapItemSlot* end() { return begin() + count; }
-};
-
-struct UnkMinimapItemNode {
-    u8 pad_0x0[8];
-    UnkMinimapItemSlots slots;  // 0x8
-    u8 pad_0x15ec[0xc];
-    UnkMinimapItemNode* next;
-};
-static_assert(__builtin_offsetof(UnkMinimapItemNode, next) == 0x15f8, "UnkMinimapItemNode layout");
 
 struct UnkMinimapTransition {
     u8 data[0xd8];
@@ -49,7 +30,7 @@ struct UnkMinimapTransitionArray {
     UnkMinimapTransitionRecord* end() { return data + count; }
 };
 
-using UnkMinimapItemSet = base::global::PooledChainedHashSet<UnkMinimapItemNode>;
+using UnkMinimapItemSet = base::global::PooledChainedHashSet<UnkMinimapIconNode>;
 
 struct UnkMinimapItemTable {
     UnkMinimapItemSet items;  // 0x0
@@ -72,7 +53,7 @@ struct UnkMinimapManager_le90540 {
 
 struct UnkMinimapItemIter {
     UnkMinimapItemSet* set;
-    UnkMinimapItemNode* node;
+    UnkMinimapIconNode* node;
     u32 bucket;
     u32 version;
 
@@ -101,7 +82,7 @@ struct UnkMinimapItemIter {
 void fn_7100e90540(UnkMinimapManager_le90540* self, f32 dt) {
     UnkMinimapItemTable& table = self->table;
     for (UnkMinimapItemIter it(&table.items); it.node; it.Next()) {
-        for (UnkMinimapItemSlot& slot : it.node->slots)
+        for (UnkMinimapNodeItem& slot : *it.node)
             fn_7100eb8978(reinterpret_cast<UnkMinimapItem_ovb0187*>(&slot), dt);
     }
     if (table.b.count) {

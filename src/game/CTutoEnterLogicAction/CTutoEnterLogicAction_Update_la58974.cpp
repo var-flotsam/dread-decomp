@@ -8,6 +8,8 @@
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkReflStatics.h"
 #include "game/CChozoCommanderAIComponent.h"
+#include "game/CGameLink.h"
+#include "game/CSpawnPointComponent.h"
 #include "game/CTutoEnterLogicAction.h"
 #include "game/GUI/CPopUpComposition.h"
 #include "game/GUI/CTutorialComposition.h"
@@ -68,32 +70,10 @@ struct UnkMlogMessage_la58974 {
     inline ~UnkMlogMessage_la58974() { args.Free(); }
 };
 
-struct UnkTutoCounted_la58974 : base::RefCounted {
-    void* target;  // 0x10
-};
-
-// A link resolved from its source on first use (state 1 becomes 2).
-struct UnkTutoLink_la58974 {
-    void* vtable;
-    u8 source[0x28];          // 0x8
-    u32 state;                // 0x30
-    base::CountedRef handle;  // 0x38
-
-    UnkTutoCounted_la58974* Resolve() {
-        if (state == 1) {
-            {
-                UnkRefPtr fresh = fn_710023b580(source);
-                fn_7100234f78(&handle, reinterpret_cast<const base::CountedRef*>(&fresh));
-            }
-            state = 2;
-        }
-        return static_cast<UnkTutoCounted_la58974*>(handle.ptr);
-    }
-    void* Target() {
-        UnkTutoCounted_la58974* counted = Resolve();
-        return counted ? counted->target : nullptr;
-    }
-};
+static inline void* Target(CGameLink<CActor>& link) {
+    CSpawnPointComponent::ResolveLink(link);
+    return link.Target();
+}
 
 // The callback in a tutorial composition's set.
 struct UnkTutoRegistration_la58974 {
@@ -115,7 +95,7 @@ struct UnkTutoEnterAction_la58974 {
     bool popup;  // 0x11
     u8 pad_0x12[6];
     CStrId text;                               // 0x18
-    UnkTutoLink_la58974 link;                  // 0x20
+    CGameLink<CActor> wpObserver;              // 0x20
     CStrId on_close;                           // 0x60
     UnkTutoRegistration_la58974 registration;  // 0x68
     u8 pad_0x70[0x10];
@@ -140,8 +120,8 @@ void fn_7100a58974(UnkTutoEnterAction_la58974* self) {
             return;
     }
     void* component = nullptr;
-    if (self->link.Target())
-        component = base::reflection::refl_FindTyped<UnkRefl_fn_7100a58d88>(self->link.Target());
+    if (Target(self->wpObserver))
+        component = base::reflection::refl_FindTyped<UnkRefl_fn_7100a58d88>(Target(self->wpObserver));
     if (!self->on) {
         if (component)
             fn_7100cab24c(component);

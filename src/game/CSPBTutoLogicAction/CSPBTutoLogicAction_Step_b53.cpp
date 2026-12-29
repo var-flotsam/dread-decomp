@@ -10,6 +10,9 @@
 #include "base/CountedRef.h"
 #include "base/reflection/UnkReflStatics.h"
 #include "game/CEmmyWakeUpComponent.h"
+#include "game/CGameLink.h"
+#include "game/CSpawnPointComponent.h"
+#include "game/UnkSPRTutoLogicAction.h"
 #include "game/UnkTU811.h"
 #include "game_s2/WeakHandle.h"
 #include "reflected/CHeatableShieldComponent.h"
@@ -28,55 +31,19 @@ struct UnkCentralUnitProto;
 
 void fn_7100a53778(void* self, void* arg);
 
-// A lazily resolved actor reference: the source property, a state (1 until the handle takes its
-// value, 2 after) and the handle.
-struct UnkSPBTutoRef_b53 {
-    void* vtable;
-    ErasedValueVector source;  // 0x8
-    u32 state;               // 0x30
-    u8 pad_0x34[4];
-    base::CountedRef handle;  // 0x38
-
-    base::RefCounted* Resolve() {
-        if (state == 1) {
-            {
-                UnkRefPtr fresh = fn_710023b580(&source);
-                fn_7100234f78(&handle, reinterpret_cast<const base::CountedRef*>(&fresh));
-            }
-            state = 2;
-        }
-        return handle.ptr;
-    }
-    void CopyFrom(UnkSPBTutoRef_b53& other) {
-        const base::CountedRef* from = &other.handle;
-        fn_7100234f78(&handle, from);
-        state = other.state;
-        fn_710023b29c(&source, &other.source);
-    }
-};
-static_assert(sizeof(UnkSPBTutoRef_b53) == 0x40, "UnkSPBTutoRef_b53 layout");
-
-// The handle's target (base::RefCounted's layout); its actor is at +0x10.
-struct UnkSPBTutoTarget_b53 : base::RefCounted {
-    void* field_0x10;
-};
-
-static inline void* Actor(base::RefCounted* target) {
-    return static_cast<UnkSPBTutoTarget_b53*>(target)->field_0x10;
+static inline void CopyLink(CGameLink<CActor>& link, CGameLink<CActor>& other) {
+    const base::CountedRef* from = &other.handle;
+    fn_7100234f78(&link.handle, from);
+    link.state = other.state;
+    fn_710023b29c(&link.path, &other.path);
 }
 
-struct UnkSPBTutoInner_b53 {
-    u8 pad_0x0[0x10];
-    UnkSPBTutoRef_b53 first;   // 0x10
-    UnkSPBTutoRef_b53 second;  // 0x50
-
-    // Takes copies of both references, then runs its step.
-    void Run(UnkSPBTutoRef_b53& a, UnkSPBTutoRef_b53& b, void* arg) {
-        first.CopyFrom(a);
-        second.CopyFrom(b);
-        fn_7100a53778(this, arg);
-    }
-};
+// Takes copies of both references, then runs the action's step.
+static inline void Run(UnkSPRTutoLogicAction_b52& action, CGameLink<CActor>& a, CGameLink<CActor>& b, void* arg) {
+    CopyLink(action.wpCentralUnitDoor, a);
+    CopyLink(action.wpCentralUnit, b);
+    fn_7100a53778(&action, arg);
+}
 
 // Keeps the unit's test after the link's.
 static inline char* Pin(char* p) {
@@ -87,10 +54,10 @@ static inline char* Pin(char* p) {
 struct UnkSPBTutoAction_b53 {
     void* vtable;
     u8 pad_0x8[0x18];
-    UnkSPBTutoRef_b53 first;   // 0x20
-    UnkSPBTutoRef_b53 second;  // 0x60
-    UnkSPBTutoInner_b53 inner;  // 0xa0, the embedded action
-    u8 pad_0x130[0x198 - 0x130];
+    CGameLink<CActor> wpCentralUnitDoor;  // 0x20
+    CGameLink<CActor> wpCentralUnit;      // 0x60
+    UnkSPRTutoLogicAction_b52 inner;  // 0xa0, the embedded action
+    u8 pad_0x190[0x8];
     UnkTutoHandle* slot;  // 0x198
     u8 pad_0x1a0[0x10];
     void* field_0x1b0;
@@ -122,19 +89,19 @@ struct UnkSPBTutoUnit_b53 {
 };
 
 // Resolves the reference and gives the actor it names, or null.
-static inline void* ResolveActor(UnkSPBTutoRef_b53& ref) {
-    base::RefCounted* target = ref.Resolve();
-    return target ? Actor(target) : nullptr;
+static inline void* ResolveActor(CGameLink<CActor>& ref) {
+    CSpawnPointComponent::ResolveLink(ref);
+    return ref.Target();
 }
 
 void CSPBTutoLogicAction_ResolveCentralUnitLinksAndRunSPRTuto(UnkSPBTutoAction_b53* self, void* arg) {
     fn_7100a55ac0(self, arg);
-    if (ResolveActor(self->first) != nullptr) {
+    if (ResolveActor(self->wpCentralUnitDoor) != nullptr) {
         if (auto* comp = reinterpret_cast<CHeatableShieldComponent*>(
-                base::reflection::refl_FindTyped<UnkRefl_fn_71005012bc>(ResolveActor(self->first))))
+                base::reflection::refl_FindTyped<UnkRefl_fn_71005012bc>(ResolveActor(self->wpCentralUnitDoor))))
             self->Attach(comp);
-    } else if (ResolveActor(self->second) != nullptr) {
-        UnkSPBTutoUnit_b53* unit = reinterpret_cast<UnkSPBTutoUnit_b53*>(fn_71007d74b0(ResolveActor(self->second)));
+    } else if (ResolveActor(self->wpCentralUnit) != nullptr) {
+        UnkSPBTutoUnit_b53* unit = reinterpret_cast<UnkSPBTutoUnit_b53*>(fn_71007d74b0(ResolveActor(self->wpCentralUnit)));
         UnkSPBTutoLink_b53* link = unit->field_0x6d8;
         if (link && Pin(reinterpret_cast<char*>(unit))) {  // the link is read before the unit is tested
             UnkSPBTutoEntity_b53* entity = link->field_0x10;
@@ -146,5 +113,5 @@ void CSPBTutoLogicAction_ResolveCentralUnitLinksAndRunSPRTuto(UnkSPBTutoAction_b
             }
         }
     }
-    self->inner.Run(self->first, self->second, arg);
+    Run(self->inner, self->wpCentralUnitDoor, self->wpCentralUnit, arg);
 }

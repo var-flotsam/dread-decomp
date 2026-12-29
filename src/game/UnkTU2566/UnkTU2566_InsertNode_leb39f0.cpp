@@ -9,6 +9,7 @@
 #include "base/global/StringPoolInternals.h"
 #include "base/global/UnkTwoStepStrId.h"
 #include "game/UnkMinimapManagerView.h"
+#include "game/UnkMinimapNodeItems.h"
 #include "game/UnkTU2566.h"
 #include "game/UnkTU2567.h"
 #include "types.h"
@@ -34,11 +35,8 @@ struct UnkMinimapPart_leb39f0 {
 static_assert(sizeof(UnkMinimapPart_leb39f0) == 0x578, "UnkMinimapPart_leb39f0 size");
 
 // Up to four parts in raw storage, the count first (a fixed-capacity vector).
-struct UnkMinimapParts_leb39f0 {
-    u32 count;
-    alignas(4) u8 storage[4 * sizeof(UnkMinimapPart_leb39f0)];
-
-    UnkMinimapParts_leb39f0() : count(0) {}
+struct UnkMinimapParts_leb39f0 : UnkMinimapNodeItems {
+    UnkMinimapParts_leb39f0() { count = 0; }
     UnkMinimapPart_leb39f0* data() { return reinterpret_cast<UnkMinimapPart_leb39f0*>(storage); }
 
     void Resize(u32 size) {

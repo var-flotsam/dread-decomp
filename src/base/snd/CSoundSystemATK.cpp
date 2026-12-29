@@ -21,10 +21,12 @@
 #include "base/global/CRntVector.h"
 #include "base/snd/SoundHandle.h"
 #include "base/snd/SoundSlot.h"
+#include "base/snd/UnkAtkStatics_7108b6abc8.h"
 #include "base/snd/UnkSound.h"
 #include "base/snd/UnkSoundSystemATK.h"
 #include "base/snd/UnkSoundVoiceDesc.h"
 #include "base/tunable/CTunable.h"
+#include "game/UnkAtkListNode.h"
 #include "game/UnkBufferStringPool.h"
 #include "game/UnkMutexLock.h"
 #include "game/UnkPlayingHandle_ovb0074.h"
@@ -37,6 +39,7 @@
 #include "game/UnkTU57.h"
 #include "game/UnkTU58.h"
 #include "game/UnkTU99.h"
+#include "game/UnkUnit2771Obj.h"
 #include "game/operator_new.h"
 
 using base::snd::UnkSoundSystemATK;
@@ -1211,20 +1214,20 @@ bool fn_71000f7800(UnkSoundSystemATK* object) {
                                         reinterpret_cast<void (*)()>(fn_71000204cc)};
             fn_710002002c(g_unk_7101d4bbc0, *reinterpret_cast<const UnkEntry_7100d92158*>(&entry));
         }
-        u8* archive = g_unk_7108b6bd10;
+        auto* archive = reinterpret_cast<UnkUnit2771Obj*>(g_unk_7108b6bd10);
         if (!fn_7101204810(archive, g_unk_7101a1bb18))
             goto fail;
-        u8* block = g_unk_7108b6abc8;
-        u32 archive_size = fn_710120fa40(archive + 0x2a0);
+        auto* block = reinterpret_cast<UnkAtkStatics_7108b6abc8*>(g_unk_7108b6abc8);
+        u32 archive_size = fn_710120fa40(archive->field_0x2a0);
         void* buffer = fn_71000813e4(&g_unk_7108b69000, archive_size, 0x1000, 0xb);
         self->field_0x58 = buffer;
         fn_7101204aa8(archive, buffer, archive_size);
-        u8* data_manager = block + 0x7f8;
+        u8* data_manager = block->field_0x108.data_manager;
         u64 dm_size = fn_7101208d84(data_manager, archive);
         void* dm_buffer = fn_71000813e4(&g_unk_7108b69000, dm_size, 8, 0xb);
         self->field_0x68 = dm_buffer;
         fn_7101208db0(data_manager, archive, dm_buffer, dm_size);
-        u8* player = block + 0xa38;
+        u8* player = block->field_0x108.player;
         u64 stream_unit = fn_71012079b0(player, archive);
         s32 stream_count = fn_71012079b8(player, archive);
         u64 stream_size = stream_unit * stream_count;
@@ -1234,14 +1237,14 @@ bool fn_71000f7800(UnkSoundSystemATK* object) {
         self->field_0x50 = player_buffer;
         fn_7101207598(player, archive, data_manager, player_buffer, player_size, self->field_0x60,
                       stream_size, 0);
-        u8* manager = block + 0x108;
+        auto* manager = reinterpret_cast<UnkArchiveManager_7108b6acd0*>(block->field_0x108.manager);
         u64 manager_size = fn_7101206088(manager, archive);
         void* manager_buffer = fn_71000813e4(&g_unk_7108b69000, manager_size, 0x1000, 0xb);
         self->field_0x78 = manager_buffer;
         fn_71012060d8(manager, archive, manager_buffer, manager_size);
         fn_710120621c(manager, block);
-        *reinterpret_cast<u32*>(block + 0x148) = 0x20;
-        *reinterpret_cast<f32*>(block + 0x150) = 5.6666665f;
+        manager->field_0x40 = 0x20;
+        manager->field_0x48 = 5.6666665f;
 
         // The listener: at (0, 0, -3), up (0, 1, 0), facing along -z.
         self->field_0xa0[0] = 0.0f;
@@ -1267,15 +1270,15 @@ bool fn_71000f7800(UnkSoundSystemATK* object) {
         fn_710120602c(listener, 5.0f);
         fn_7101206034(listener, 5.0f);
         fn_7101206024(listener, 5.0f);
-        // Swaps the heads of two intrusive lists (at +0x248 and +0), with their back links.
+        // Exchanges the `prev` links of two intrusive list nodes (at +0x248 and +0) and repairs the `next` links.
         {
-            u8** head_a = reinterpret_cast<u8**>(listeners + 0x248);
-            u8** head_b = reinterpret_cast<u8**>(listeners);
-            u8* a = *head_a;
-            *head_a = *head_b;
-            *reinterpret_cast<u8***>(a + 8) = head_b;
-            *reinterpret_cast<u8***>(*head_a + 8) = head_a;
-            *head_b = a;
+            auto* head_a = reinterpret_cast<UnkAtkListNode*>(listeners + 0x248);
+            auto* head_b = reinterpret_cast<UnkAtkListNode*>(listeners);
+            UnkAtkListNode* a = head_a->prev;
+            head_a->prev = head_b->prev;
+            a->next = head_b;
+            head_a->prev->next = head_a;
+            head_b->prev = a;
         }
         fn_7100104600(&self->field_0x278);
         for (u64 i = 0; i < 8; ++i)

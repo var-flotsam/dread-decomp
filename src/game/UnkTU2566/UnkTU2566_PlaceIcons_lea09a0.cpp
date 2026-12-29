@@ -4,6 +4,7 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "game/UnkMinimapManagerView.h"
+#include "game/UnkMinimapNodeItems.h"
 #include "game/UnkMinimapVec3.h"
 #include "game/UnkTU2564.h"
 #include "types.h"
@@ -40,21 +41,14 @@ struct __attribute__((packed, aligned(4))) UnkArrowIcon_lea09a0 {
     UnkMinimapVec3 back_color;  // 0x40
 };
 
-// The icons of a node, as its key is mapped to them.
-struct UnkIconList_lea09a0 {
-    u32 count;
-    alignas(4) u8 storage[4 * sizeof(UnkMinimapNodeItem)];
-
-    UnkMinimapNodeItem* items() { return reinterpret_cast<UnkMinimapNodeItem*>(storage); }
-
-    UnkMinimapNodeItem* First() {
-        if (count < 1) {
-            fn_7100eb7680(items());
-            count = 1;
-        }
-        return items();
+// A node's first icon, built when there is none yet.
+static inline UnkMinimapNodeItem* First(UnkMinimapNodeItems* icons) {
+    if (icons->count < 1) {
+        fn_7100eb7680(icons->items());
+        icons->count = 1;
     }
-};
+    return icons->items();
+}
 
 struct UnkMinimapColors_lea09a0 {
     u8 pad_0x0[0x24];
@@ -102,7 +96,7 @@ inline bool HasNode(UnkKeyBuckets_b0200* buckets, const CStrId& id) {
 }
 
 // The icons kept for an id, or null when it has none.
-inline UnkIconList_lea09a0* FindIcons(UnkMinimapManager_e9336c* self, const CStrId& id) {
+inline UnkMinimapNodeItems* FindIcons(UnkMinimapManager_e9336c* self, const CStrId& id) {
     if (self->records.count) {
         UnkKeyObject_b0200* object = reinterpret_cast<UnkKeyObject_b0200*>(id.data);
         const u32 hash = object->hash_a ^ object->hash_b;
@@ -112,7 +106,7 @@ inline UnkIconList_lea09a0* FindIcons(UnkMinimapManager_e9336c* self, const CStr
                 fn_7100eb3814(reinterpret_cast<UnkRecordBuckets*>(&self->records.data), i));
             for (; node; node = node->next)
                 if (node->key == reinterpret_cast<UnkKeyObject_b0200*>(id.data))
-                    return reinterpret_cast<UnkIconList_lea09a0*>(&node->count);
+                    return reinterpret_cast<UnkMinimapNodeItems*>(&node->count);
         }
     }
     return nullptr;
@@ -155,7 +149,7 @@ void fn_7100ea09a0(UnkMinimapManager_e9336c* self, void* record, u32 flag) {
     frame->box = place->box;
 
     if (place->anchor_id.data != &g_string_pool->empty && HasNode(&self->records, place->anchor_id)) {
-        UnkMinimapNodeItem* anchor = FindIcons(self, place->anchor_id)->First();
+        UnkMinimapNodeItem* anchor = First(FindIcons(self, place->anchor_id));
         const f32 reach = ScaledReach(self, (icon->box.max_y - icon->box.min_y) * 0.5f, icon->icon);
         f32 anchor_reach = (anchor->box.max_y - anchor->box.min_y) * 0.5f;
         if (anchor->icon)

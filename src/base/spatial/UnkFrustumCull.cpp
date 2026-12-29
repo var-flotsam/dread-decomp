@@ -4,6 +4,7 @@
 // order a next-plane table gives. Holds fn_71001bab30 and the frustum's update, fn_71001b83f8.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkPlane.h"
+#include "game/UnkObject196.h"
 #include "game/UnkPoolBox.h"
 #include "game/UnkTU204.h"
 #include "game/UnkTU225.h"
@@ -150,7 +151,7 @@ struct UnkCullView {
     f32 field_0x164;
     f32 field_0x168;
     u8 pad_0x16c[4];
-    UnkCullObject* cull;  // 0x170, entered in g_unk_716e34c2e0
+    UnkObject196_b68a1* cull;  // 0x170, entered in g_unk_716e34c2e0
     UnkPlane planes[6];   // 0x178
     UnkQuantPlane field_0x1d8[6];
     f32 sinHalfFov;     // 0x268
@@ -281,7 +282,7 @@ void fn_71001b7a60(UnkCullView* self) {
     fn_71001691ac(cull);
     if (cull)
         registry->objects.InsertChecked((u64)cull, (u64)cull);
-    self->cull = cull;
+    self->cull = reinterpret_cast<UnkObject196_b68a1*>(cull);
 }
 
 // ---- fn_71001ba864: aiming the view at a point ----
@@ -446,7 +447,7 @@ __attribute__((always_inline)) static inline void Rebuild(UnkCullView* self, CVe
 void fn_71001b83f8(UnkCullView* self) {
     CVector3D* far = self->field_0x280;
     CVector3D* near = self->field_0x2b0;
-    if (reinterpret_cast<const u8*>(self->cull)[0xb0]) {
+    if (self->cull->field_0xb0) {
         f32 near_d = self->field_0x88;
         // The size times the axis, halved.
         CVector3D r = self->field_0xc0 * self->field_0x160 * 0.5f;

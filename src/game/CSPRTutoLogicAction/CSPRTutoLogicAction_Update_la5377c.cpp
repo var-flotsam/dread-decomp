@@ -14,10 +14,13 @@
 #include "base/reflection/UnkReflStatics.h"
 #include "game/CChozoCommanderAIComponent.h"
 #include "game/CEmmyWakeUpComponent.h"
+#include "game/CGameLink.h"
+#include "game/CSpawnPointComponent.h"
 #include "game/CTriggerLogicAction.h"
 #include "game/GUI/CTutorialComposition.h"
 #include "game/UnkCameraCtrl.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkSPRTutoLogicAction.h"
 #include "game/UnkTU0.h"
 #include "game/UnkTU367.h"
 #include "game/navmesh/SNavMeshPath.h"
@@ -72,33 +75,10 @@ struct UnkMlogMessage_la5377c {
     inline ~UnkMlogMessage_la5377c() { args.Free(); }
 };
 
-struct UnkSPRTutoCounted_la5377c : base::RefCounted {
-    void* target;  // 0x10
-};
-
-// A link resolved from its source on first use (state 1 becomes 2).
-struct UnkSPRTutoLink_la5377c {
-    void* vtable;
-    u8 source[0x28];          // 0x8
-    u32 state;                // 0x30
-    base::CountedRef handle;  // 0x38
-
-    UnkSPRTutoCounted_la5377c* Resolve() {
-        if (state == 1) {
-            {
-                UnkRefPtr fresh = fn_710023b580(source);
-                fn_7100234f78(&handle, reinterpret_cast<const base::CountedRef*>(&fresh));
-            }
-            state = 2;
-        }
-        return static_cast<UnkSPRTutoCounted_la5377c*>(handle.ptr);
-    }
-    void* Target() {
-        UnkSPRTutoCounted_la5377c* counted = Resolve();
-        return counted ? counted->target : nullptr;
-    }
-};
-static_assert(sizeof(UnkSPRTutoLink_la5377c) == 0x40, "layout");
+static inline void* Target(CGameLink<CActor>& link) {
+    CSpawnPointComponent::ResolveLink(link);
+    return link.Target();
+}
 
 struct UnkSPRTutoLife_la5377c {
     u8 pad_0x0[0x70];
@@ -141,24 +121,6 @@ struct UnkSPRTutoOwner_la5377c {
     CStrId name;  // 0x30
 };
 
-struct UnkSPRTutoAction_la5377c {
-    void* vtable;
-    UnkSPRTutoOwner_la5377c* owner;       // 0x8
-    UnkSPRTutoLink_la5377c door;          // 0x10
-    UnkSPRTutoLink_la5377c central_unit;  // 0x50
-    u8 pad_0x90[0x28];
-    bool shown;    // 0xb8
-    bool enabled;  // 0xb9
-    bool closed;   // 0xba
-    s32 step;      // 0xbc
-    u8 pad_0xc0[0x8];
-    UnkLinkList* door_listeners;  // 0xc8
-    u8 pad_0xd0[0x10];
-    UnkSPRTutoCentralUnit_la5377c* unit;  // 0xe0
-    UnkSPRTutoAttacks_la5377c* attacks;   // 0xe8
-};
-static_assert(__builtin_offsetof(UnkSPRTutoAction_la5377c, attacks) == 0xe8, "layout");
-
 static inline UnkTutorialComposition* Tutorial() {
     auto* ref = static_cast<UnkGuiRef_la5377c*>(g_unk_7101d47310->field_0x2270);
     return ref ? ref->object : nullptr;
@@ -185,7 +147,7 @@ static inline void Log(const UnkMlogMessage_la5377c& message) {
 }
 
 void fn_7100a5377c(UnkSPBInner_b55* action, void* arg) {
-    auto* self = reinterpret_cast<UnkSPRTutoAction_la5377c*>(action);
+    auto* self = reinterpret_cast<UnkSPRTutoLogicAction_b52*>(action);
     if (!self->enabled)
         return;
     fn_7100a55ac8(reinterpret_cast<UnkTutoExitAction_b47*>(self));
@@ -225,9 +187,9 @@ void fn_7100a5377c(UnkSPBInner_b55* action, void* arg) {
         return;
 
     if (self->step == -1 && !self->shown) {
-        if (self->door.Target()) {
+        if (Target(self->wpCentralUnitDoor)) {
             auto* door = reinterpret_cast<UnkSPRTutoDoor_la5377c*>(
-                fn_71002af860(static_cast<UnkWeakTarget*>(self->door.Target())));
+                fn_71002af860(static_cast<UnkWeakTarget*>(Target(self->wpCentralUnitDoor))));
             if (door && !self->door_listeners) {
                 self->door_listeners = door->Listeners();
                 fn_71002af070(self->door_listeners, &self->door_listeners);
@@ -236,8 +198,8 @@ void fn_7100a5377c(UnkSPBInner_b55* action, void* arg) {
                     Log(message);
                 }
             }
-        } else if (self->central_unit.Target() && !self->unit) {
-            self->unit = reinterpret_cast<UnkSPRTutoCentralUnit_la5377c*>(fn_71007d74b0(self->central_unit.Target()));
+        } else if (Target(self->wpCentralUnit) && !self->unit) {
+            self->unit = reinterpret_cast<UnkSPRTutoCentralUnit_la5377c*>(fn_71007d74b0(Target(self->wpCentralUnit)));
             if (self->unit) {
                 if (UnkSPRTutoEnemy_la5377c* enemy = self->unit->Enemy())
                     self->attacks = enemy->attacks;
