@@ -4,30 +4,10 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
-#include "../UnkUnit2601/UnkUnit2601_VecCopy_b56.h"
 #include "game/GUI/UnkMissionLogRecords.h"
+#include "game/UnkFilePathArray.h"
 #include "game/UnkTU2640.h"
 #include "types.h"
-
-// The file-path records: copied through unit 2601's copy, moved by taking the other's array.
-struct UnkPathRecords_l001948 {
-    UnkPathRecordVec_b56 vec;
-
-    UnkPathRecords_l001948(const UnkPathRecords_l001948& other) { fn_7100f85f00(&vec, &other.vec); }
-    UnkPathRecords_l001948(UnkPathRecords_l001948&& other) {
-        vec.data = other.vec.data;
-        vec.count = other.vec.count;
-        vec.capacity = other.vec.capacity;
-        vec.step = other.vec.step;
-        vec.field_0x14 = other.vec.field_0x14;
-        vec.flags = other.vec.flags;
-        vec.allocator = other.vec.allocator;
-        other.vec.data = nullptr;
-        other.vec.count = 0;
-        other.vec.capacity = 0;
-    }
-    ~UnkPathRecords_l001948() { vec.Free(); }
-};
 
 // An array of 8-byte values, copied bitwise.
 struct UnkValueArray_l001948 {
@@ -73,7 +53,7 @@ struct UnkValueArray_l001948 {
 
 struct UnkRecord78_l001948 {
     u32 field_0x0;
-    UnkPathRecords_l001948 records;
+    UnkFilePathArray records;
     u64 field_0x30;
     f32 field_0x38;
     f32 field_0x3c;
