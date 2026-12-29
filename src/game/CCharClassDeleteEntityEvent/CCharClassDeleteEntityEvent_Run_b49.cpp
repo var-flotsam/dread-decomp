@@ -48,7 +48,7 @@ void CCharClassDeleteEntityEvent_DeleteActorAfterTimeToDelete(UnkDeleteEntityEve
     if (g_unk_71726bc570->field_0xb8 && actor->ai &&
         fn_710009d50c(actor->ai->refl_GetDynamicClass(), reinterpret_cast<const base::reflection::CType*>(fn_710046ea2c()))) {
         UnkManager_71726af468* manager = GetManager();
-        if (!fn_7100475564(reinterpret_cast<UnkNodeSet695_b43a1*>(manager->pad_0x0 + 0x228))) {
+        if (!fn_7100475564(reinterpret_cast<UnkNodeSet695_b43a1*>(manager->field_0x228))) {
             fn_7100d7b054(context->actor, 10.0f);
             return;
         }

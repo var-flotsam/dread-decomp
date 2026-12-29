@@ -10,7 +10,8 @@
 struct UnkManager_71726af468 {
     u8 pad_0x0[0x80];
     u8 field_0x80[0xb8];  // a registry the dive attacks query (fn_710063c10c)
-    u8 pad_0x138[0x2b8 - 0x138];
+    u8 pad_0x138[0x228 - 0x138];
+    u8 field_0x228[0x2b8 - 0x228];
     u8 field_0x2b8[0x330 - 0x2b8];  // a set of values (fn_71005ac994 removes one)
     u8 field_0x330[0x38];  // the registry at +0x330
     u8 field_0x368[0x4f0 - 0x368];  // a registry Vulkran registers with (fn_71006ded20)
@@ -21,5 +22,6 @@ struct UnkManager_71726af468 {
     void* field_0x2410;
     u8 pad_0x2418[0x2610 - 0x2418];
 };
+static_assert(__builtin_offsetof(UnkManager_71726af468, field_0x228) == 0x228, "layout");
 extern UnkManager_71726af468* g_unk_71726af468;  // the manager instance
 void fn_7100da7e2c(UnkManager_71726af468* self);  // constructor

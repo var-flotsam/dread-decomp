@@ -316,7 +316,7 @@ void fn_71009e51dc(UnkMove_b152* self, void* a1, void* a2, UnkInput_b152* input)
     if (void* obj = self->actor->field_0x2e0)
         fn_71002fdf5c(obj, input);
     CallVf<void>(self->mode, 0x90, a1, a2, input);
-    UnkEntry48_b152* entries = reinterpret_cast<UnkEntry48_b152*>(reinterpret_cast<u8*>(self) + 0x23dc);
+    UnkEntry48_b152* entries = reinterpret_cast<UnkEntry48_b152*>(self->field_0x23dc);
     for (u64 i = 0; i < self->field_0x23d8; ++i) {
         ReleaseRef_b152(entries[i].field_0x8);
         ReleaseRef_b152(entries[i].field_0x0);

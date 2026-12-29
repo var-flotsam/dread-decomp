@@ -65,7 +65,8 @@ struct UnkMove_b152 {
     u32 field_0x2340;  // 0x2340
     u8 pad_0x2344[0x94];
     u32 field_0x23d8;  // 0x23d8
-    u8 pad_0x23dc[0x22c];
+    u8 field_0x23dc[1];  // 0x23dc
+    u8 pad_0x23dd[0x22b];
     u8 field_0x2608;  // 0x2608
     u8 pad_0x2609[0x6d3];
     u32 field_0x2cdc[6];  // 0x2cdc
@@ -74,7 +75,8 @@ struct UnkMove_b152 {
     UnkMode_b152* mode;  // 0x2d08
     u8 pad_0x2d10[0x8];
     u32 mode_count;  // 0x2d18
-    u8 pad_0x2d1c[0x2474];
+    u8 field_0x2d1c[1];  // 0x2d1c
+    u8 pad_0x2d1d[0x2473];
     u64 field_0x5190;  // 0x5190
     u8 field_0x5198;  // 0x5198
     u8 pad_0x5199[0x3];
@@ -119,3 +121,5 @@ struct UnkMove_b152 {
     UnkLeg_b152* leg0;  // 0x5468
     UnkLeg_b152* leg1;  // 0x5470
 };
+static_assert(__builtin_offsetof(UnkMove_b152, field_0x23dc) == 0x23dc, "layout");
+static_assert(__builtin_offsetof(UnkMove_b152, field_0x2d1c) == 0x2d1c, "layout");

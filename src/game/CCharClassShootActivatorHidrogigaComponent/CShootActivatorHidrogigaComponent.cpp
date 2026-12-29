@@ -6,6 +6,7 @@
 #include "base/CountedRef.h"
 #include "game/UnkTU437.h"
 #include "game/UnkTU883.h"
+#include "game/UnkWaterTriggerChange_la68480.h"
 #include "game_s2/WeakHandle.h"
 #include "types.h"
 
@@ -40,7 +41,8 @@ void fn_7100897298(UnkHidrogigaShootActivator* self) {
                 // the pointer is loaded again after its null test, not reused from it
                 asm("" : "+r"(target));
                 if (char* other = fn_71005c1008(reinterpret_cast<u64>(target->target)))
-                    *reinterpret_cast<char**>(other + 0xa0) = found;
+                    reinterpret_cast<UnkWaterTriggerChange_la68480*>(other)->field_0xa0 =
+                        reinterpret_cast<UnkWaterTriggerChange_la68480*>(found);
             }
         }
     }
