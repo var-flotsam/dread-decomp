@@ -23,10 +23,10 @@ inline namespace __1 {
 #include "base/UnkSharedFn.h"
 #include "base/animation/UnkAnimInstanceMaker.h"
 #include "base/core/CAsset.h"
-#include "base/global/CRntDictionary.h"
 #include "base/global/CStrId.h"
 #include "base/math/Matrix44.h"
 #include "game/UnkGlobal_710b372a98.h"
+#include "game/UnkPool252.h"
 #include "game/UnkPoolBox.h"
 #include "game/UnkSphere.h"
 #include "game/UnkTU204.h"
@@ -153,22 +153,16 @@ struct UnkModel_l1c09c4 {
     void* animation_source;  // 0x70
 };
 
-// The pool of model instances: a set of pointers.
-struct UnkModelPool_l1c09c4 {
-    u64 field_0x0;
-    base::global::CRntDictionary<u64, u64> objects;  // 0x8: each object its own value
-
-    void* Create(void* owner, u32 flags) {
-        void* obj = AllocateObject(0x29d0, flags);
-        fn_7100198aac(obj);
-        if (obj) {
-            if (owner)
-                fn_710019e95c(obj, owner);
-            objects.InsertChecked(reinterpret_cast<u64>(obj), reinterpret_cast<u64>(obj));
-        }
-        return obj;
+static inline void* Create(UnkPool252* pool, void* owner, u32 flags) {
+    void* obj = AllocateObject(0x29d0, flags);
+    fn_7100198aac(obj);
+    if (obj) {
+        if (owner)
+            fn_710019e95c(obj, owner);
+        pool->objects.InsertChecked(reinterpret_cast<u64>(obj), reinterpret_cast<u64>(obj));
     }
-};
+    return obj;
+}
 
 // The made animation, shared (std::shared_ptr's layout), built from the unique one.
 struct UnkSharedAnimation_l1c09c4 {
@@ -203,8 +197,9 @@ static inline bool IsShown(const CStrId& name) {
     return known && value != 0;
 }
 
-static inline UnkModelPool_l1c09c4* Pool() {
-    return static_cast<UnkModelPool_l1c09c4*>(g_unk_716e34c2e0);
+// The pool of model instances: a set of pointers.
+static inline UnkPool252* Pool() {
+    return static_cast<UnkPool252*>(g_unk_716e34c2e0);
 }
 
 static inline void SetOffset(UnkSphere* sphere, const Vector3& offset) {
@@ -228,7 +223,7 @@ void fn_71001c09c4(UnkSource_710020c780* source, base::reflection::ReflectedObje
     if (!model)
         return;
 
-    self->model = static_cast<UnkModelInstance_l1c09c4*>(Pool()->Create(model, 0x1e));
+    self->model = static_cast<UnkModelInstance_l1c09c4*>(Create(Pool(), model, 0x1e));
 
     alignas(8) u8 storage[sizeof(UnkPoolBox)];
     UnkPoolBox* box = reinterpret_cast<UnkPoolBox*>(storage);

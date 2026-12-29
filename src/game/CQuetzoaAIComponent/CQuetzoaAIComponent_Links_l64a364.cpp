@@ -5,43 +5,31 @@
 #include "../../game_s2/UnkSpitSend.h"
 #include "base/CountedRef.h"
 #include "game/CBossAIComponent.h"
+#include "game/CGameLink.h"
 #include "game/UnkTimelineCalls.h"
 #include "game/UnkTimelineComponent.h"
 #include "game/behaviortree/CGoToWallFronPathAction.h"
 #include "game_s2/WeakHandle.h"
 #include "types.h"
 
+struct CActor;
 struct UnkActor;
 struct UnkMagnetPathHolder_b52;
 
 struct UnkQuetzoaTimelineKey_l64a364;
 extern UnkQuetzoaTimelineKey_l64a364 g_unk_710164a3c8;  // reached through the GOT
 
-// A handle to an actor, resolved from its reflected source on first use.
-struct UnkQuetzoaLink_l64a364 {
-    u8 pad_0x0[0x8];
-    u8 source[0x28];
-    u32 state;
-    u32 pad_0x34;
-    base::CountedRef handle;
-
-    WeakHandle* Handle() {
-        if (state == 1) {
-            {
-                UnkRefPtr fresh = fn_710023b580(source);
-                fn_7100234f78(&handle, reinterpret_cast<const base::CountedRef*>(&fresh));
-            }
-            state = 2;
+// The actor of a link resolved from its path on first use.
+static inline UnkActor* Actor(CGameLink<CActor>& link) {
+    if (link.state == 1) {
+        {
+            UnkRefPtr fresh = fn_710023b580(&link.path);
+            fn_7100234f78(&link.handle, reinterpret_cast<const base::CountedRef*>(&fresh));
         }
-        return reinterpret_cast<WeakHandle*>(handle.ptr);
+        link.state = 2;
     }
-
-    UnkActor* Actor() {
-        WeakHandle* h = Handle();
-        return h ? reinterpret_cast<UnkActor*>(h->target) : nullptr;
-    }
-};
-static_assert(sizeof(UnkQuetzoaLink_l64a364) == 0x40, "layout");
+    return reinterpret_cast<UnkActor*>(link.Target());
+}
 
 struct UnkQuetzoaOwner_l64a364 {
     u8 pad_0x0[0x2e8];
@@ -52,9 +40,9 @@ struct UnkQuetzoaAI_l64a364 {
     u8 pad_0x0[0x30];
     UnkQuetzoaOwner_l64a364* owner;  // 0x30
     u8 pad_0x38[0x14a30 - 0x38];
-    UnkQuetzoaLink_l64a364 first_link;   // 0x14a30
+    CGameLink<CActor> first_link;   // 0x14a30
     u8 pad_0x14a70[0x8];
-    UnkQuetzoaLink_l64a364 second_link;  // 0x14a78
+    CGameLink<CActor> second_link;  // 0x14a78
     u8 pad_0x14ab8[0x8];
     WeakHandle* first;   // 0x14ac0
     WeakHandle* second;  // 0x14ac8
@@ -63,12 +51,12 @@ static_assert(__builtin_offsetof(UnkQuetzoaAI_l64a364, second) == 0x14ac8, "layo
 
 void fn_710064a364(UnkQuetzoaAI_l64a364* self) {
     fn_71003acb5c(reinterpret_cast<UnkCoreXAI_A2_b73*>(self));
-    if (self->first_link.Actor() && fn_7100382150(self->first_link.Actor())) {
-        auto* found = reinterpret_cast<UnkWeakTarget*>(fn_7100382150(self->first_link.Actor()));
+    if (Actor(self->first_link) && fn_7100382150(Actor(self->first_link))) {
+        auto* found = reinterpret_cast<UnkWeakTarget*>(fn_7100382150(Actor(self->first_link)));
         AssignRef(&self->first, GetWeakHandle(found));
     }
-    if (self->second_link.Actor() && fn_7100382150(self->second_link.Actor())) {
-        auto* found = reinterpret_cast<UnkWeakTarget*>(fn_7100382150(self->second_link.Actor()));
+    if (Actor(self->second_link) && fn_7100382150(Actor(self->second_link))) {
+        auto* found = reinterpret_cast<UnkWeakTarget*>(fn_7100382150(Actor(self->second_link)));
         AssignRef(&self->second, GetWeakHandle(found));
     }
     if (UnkTimelineComponent* timeline = self->owner->timeline) {

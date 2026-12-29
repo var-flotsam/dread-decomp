@@ -6,17 +6,18 @@
 #include "base/math/Matrix44.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
-#include "game/CAbilityGhostAura.h"
 #include "game/CAnimationComponent.h"
 #include "game/CAutsharpAIComponent.h"
 #include "game/CEnemyMovement.h"
 #include "game/CShelmitAIComponent.h"
 #include "game/UnkActionSend.h"
 #include "game/UnkActor.h"
+#include "game/UnkAnimationLink.h"
 #include "game/UnkAttack.h"
 #include "game/UnkPlasmaRayKey_ovb0126.h"
 #include "game/UnkXformNode.h"
 #include "game/behaviortree/CSwitchBetweenAIModesAction.h"
+#include "game/behaviortree/UnkOptVec3_l5a5b98.h"
 #include "game_s2/UnkParams.h"
 #include "game_s2/WeakHandle.h"
 #include "types.h"
@@ -34,24 +35,15 @@ void fn_71006b6db0();
 extern const UnkPlasmaRayKey_ovb0126 g_unk_710164a6d0 __attribute__((visibility("hidden")));
 extern const UnkPlasmaRayKey_ovb0126 g_unk_710164a6dc __attribute__((visibility("hidden")));
 
+static inline void Set(UnkOptVec3_l5a5b98* direction, const Vector3& v) {
+    direction->value = v;
+    direction->has = true;
+}
+
 // A direction that may be unset: its value and flag.
-struct UnkOptVec3Data_l6b3904 {
-    Vector3 value;
-    bool set;
-
-    void Set(const Vector3& v) {
-        value = v;
-        set = true;
-    }
-    void Clear() {
-        value = Vector3(0.0f, 0.0f, 0.0f);
-        set = false;
-    }
-};
-
 // The optional wrapper: constructing it clears the value and the flag (up to the flag, 13 bytes).
-struct UnkOptVec3_l6b3904 : UnkOptVec3Data_l6b3904 {
-    UnkOptVec3_l6b3904() : UnkOptVec3Data_l6b3904() {}
+struct UnkOptVec3_l6b3904 : UnkOptVec3_l5a5b98 {
+    UnkOptVec3_l6b3904() : UnkOptVec3_l5a5b98() {}
 };
 
 // The block handed to the movement (fn_71010c7e6c) to stop it (kind 3).
@@ -82,8 +74,8 @@ struct UnkTurnParams_l6b3904 {
     bool field_0xc;
     u8 pad_0xd[7];
     bool field_0x14;
-    UnkOptVec3Data_l6b3904 view;  // 0x18
-    UnkOptVec3Data_l6b3904 dir;   // 0x28
+    UnkOptVec3_l5a5b98 view;  // 0x18
+    UnkOptVec3_l5a5b98 dir;   // 0x28
     u32 kind;                     // 0x38
 
     UnkTurnParams_l6b3904() : vtable(g_unk_7101a24b80 + 2), field_0xc(false), field_0x14(false) {
@@ -129,36 +121,13 @@ struct UnkPlasmaRayOwner_l6b3904 {
     void* navigation;  // 0x298
 };
 
-// A listener on an animation: the callback with its context, and the weak handle of what it listens to.
-struct UnkPlasmaRayListener_l6b3904 {
-    u8 pad_0x0[0x8];
-    void* context;
-    void (*callback)();
-    UnkWeakRef ref;  // 0x18
-
-    // Stops listening to the animation the handle points at, and drops the handle.
-    void Detach() {
-        if (WeakHandle* h = ref.handle) {
-            if (UnkWeakTarget* target = h->target)
-                fn_710117b3f0(target, this);
-            ResetRef(&ref.handle);
-        }
-    }
-    // Listens to `animation` instead.
-    void Attach(UnkWeakTarget* animation) {
-        Detach();
-        fn_7100316018(animation, &ref);
-        fn_710117b3e8(ref.handle ? ref.handle->target : nullptr, this);
-    }
-};
-
 struct UnkPlasmaRayStart_l6b3904 {
     u8 pad_0x0[0x8];
     UnkPlasmaRayOwner_l6b3904* owner;  // 0x8
     u8 pad_0x10[0x20];
     u32 state;  // 0x30
     u8 pad_0x34[4];
-    UnkPlasmaRayListener_l6b3904 listener;  // 0x38
+    UnkAnimationLink listener;  // 0x38
     u64 field_0x58;
     u64 field_0x60;
     u64 field_0x68;
@@ -253,12 +222,12 @@ void fn_71006b3904(UnkPlasmaRayStart_l6b3904* self) {
                         self->owner->xform.GetMatrix().m[2] >= 0.0f ? g_unk_710164a6d0 : g_unk_710164a6dc);
                     if (navigation) {
                         UnkNavTurnParams_l6b3904 params;
-                        params.view.Set(view);
+                        Set(&params.view, view);
                         fn_71006f4b0c(navigation, &params, 0);
                     }
                     if (movement) {
                         UnkTurnParams_l6b3904 params;
-                        params.view.Set(view);
+                        Set(&params.view, view);
                         fn_71010c7e6c(movement, &params, 0);
                     }
                 }

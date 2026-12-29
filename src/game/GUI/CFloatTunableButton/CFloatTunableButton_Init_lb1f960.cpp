@@ -15,6 +15,7 @@
 #include "game/UnkTU2744.h"
 #include "game/UnkTU2747.h"
 #include "game/UnkTU57.h"
+#include "game/UnkTunableLabelView_b0266.h"
 #include "types.h"
 
 using base::global::CRntString;
@@ -23,17 +24,6 @@ using base::global::CStrId;
 struct UnkStruct_71011ebdb4;
 struct UnkMissionLogButton_ovb0079;
 struct UnkRumbleTunableButton_ovb0085;
-
-struct UnkFloatTunableLabelView_lb1f960 {
-    u8 pad_0x0[0x130];
-    CStrId name;
-    u8 pad_0x138[0x4c];
-    bool field_0x184;
-    u8 pad_0x185[2];
-    bool field_0x187;
-    bool field_0x188;
-};
-static_assert(__builtin_offsetof(UnkFloatTunableLabelView_lb1f960, field_0x188) == 0x188, "layout");
 
 struct UnkFloatTunableButton_lb1f960 {
     u8 pad_0x0[0x2a8];
@@ -56,7 +46,7 @@ void CFloatTunableButton_CreateTunableLabel(UnkFloatTunableButton_lb1f960* self)
         fn_71011ebdb4(reinterpret_cast<UnkStruct_71011ebdb4*>(label));
         if (label) {
             label->vf_0x18();
-            auto* v = reinterpret_cast<UnkFloatTunableLabelView_lb1f960*>(label);
+            auto* v = reinterpret_cast<UnkTunableLabelView_b0266*>(label);
             v->name = id;
             if (!v->field_0x187 &&
                 (v->field_0x188 || v->field_0x184 ||

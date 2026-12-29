@@ -9,17 +9,12 @@
 #include "game/UnkActor.h"
 #include "game/UnkAttack.h"
 #include "game/UnkXformNode.h"
+#include "game/behaviortree/UnkOptVec3_l5a5b98.h"
 #include "game_s2/UnkParams.h"
 #include "types.h"
 
 struct UnkQuetzoaChargeVec_l643f30 {
     f32 x, y, z;
-};
-
-// The facing a parameter block carries (its +0x8), and whether it is set.
-struct UnkQuetzoaChargeFacing_l643f30 {
-    base::math::Vector3 dir;
-    bool flag;
 };
 
 static inline UnkQuetzoaChargeVec_l643f30 Position(const UnkActor* actor) {
@@ -66,8 +61,9 @@ void fn_7100643f30(UnkQuetzoaChargeAttack_l643f30* self) {
     params.field_0x34 = 5;
     params.field_0x18 = 0;
     params.field_0x1c = 1;
-    UnkQuetzoaChargeFacing_l643f30* facing = reinterpret_cast<UnkQuetzoaChargeFacing_l643f30*>(params.field_0x8);
-    facing->dir = dir;
-    facing->flag = true;
+    // The facing a parameter block carries (its +0x8), and whether it is set.
+    UnkOptVec3_l5a5b98* facing = reinterpret_cast<UnkOptVec3_l5a5b98*>(params.field_0x8);
+    facing->value = dir;
+    facing->has = true;
     fn_71006f4b0c(nav, &params, 1);
 }

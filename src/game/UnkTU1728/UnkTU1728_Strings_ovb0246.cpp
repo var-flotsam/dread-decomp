@@ -1,5 +1,6 @@
 // Unit 1728 (no reliable name): string ids read from a file, a vector growth and a destructor.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "base/UnkFreedVectorPair.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CRntFile.h"
 #include "base/global/CStrId.h"
@@ -70,46 +71,15 @@ u64 ReadLengthPrefixedStrIdFromFile(CRntFile* file, CStrId* out) {
 
 namespace {
 
-// A growable array's fields, moved by taking its settings and storage.
-struct UnkRawVec_b0246 {
-    u8* data;
-    u32 count;
-    u32 capacity;
-    u32 step;
-    bool field_0x14;
-    u32 flags;
-    base::IAllocator* allocator;
-
-    UnkRawVec_b0246(UnkRawVec_b0246&& other) {
-        data = other.data;
-        count = other.count;
-        capacity = other.capacity;
-        step = other.step;
-        field_0x14 = other.field_0x14;
-        flags = other.flags;
-        allocator = other.allocator;
-        other.data = nullptr;
-        other.count = 0;
-        other.capacity = 0;
-    }
-    ~UnkRawVec_b0246() {
-        if (data) {
-            count = 0;
-            allocator->Free(data);
-            capacity = 0;
-        }
-    }
-};
-
 struct UnkElem_b0246 {
     u64 field_0x0;
-    UnkRawVec_b0246 first;   // 0x8
-    UnkRawVec_b0246 second;  // 0x30
+    UnkFreedVector<u8> first;   // 0x8
+    UnkFreedVector<u8> second;  // 0x30
     UnkCountedRef_b53 ref;  // 0x58
 
     UnkElem_b0246(UnkElem_b0246&& other)
-        : field_0x0(other.field_0x0), first(static_cast<UnkRawVec_b0246&&>(other.first)),
-          second(static_cast<UnkRawVec_b0246&&>(other.second)), ref(static_cast<UnkCountedRef_b53&&>(other.ref)) {}
+        : field_0x0(other.field_0x0), first(static_cast<UnkFreedVector<u8>&&>(other.first)),
+          second(static_cast<UnkFreedVector<u8>&&>(other.second)), ref(static_cast<UnkCountedRef_b53&&>(other.ref)) {}
 };
 static_assert(sizeof(UnkElem_b0246) == 0x60, "UnkElem_b0246 layout");
 

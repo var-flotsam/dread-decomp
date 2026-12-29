@@ -4,26 +4,12 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CSamusMovementState/CParams.h"
 #include "base/UnkCountedArray.h"
+#include "game/UnkSmMachine_b60.h"
 #include "game/UnkSmState_b60.h"
 #include "game/UnkTU2523.h"
 #include "types.h"
 
 extern const u64 g_unk_710164b368;
-
-struct UnkGrappleMachine_l99b000 {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10();
-    virtual void vf_0x18();
-    virtual void vf_0x20(UnkSmState_b60* previous, UnkSmState_b60* next);
-    virtual void vf_0x28(UnkSmState_b60* current, UnkSmState_b60* next);
-    u64 field_0x8;
-    UnkSmState_b60* current;
-    UnkSmState_b60* previous;
-    base::UnkCountedArray<UnkSmState_b60*, 16> states;
-    u32 pending;
-    bool busy;
-};
 
 struct UnkGrappleRef_l99b000 {
     virtual void vf_0x0();
@@ -36,20 +22,20 @@ struct UnkGrappleMovement_l99b000 {
     u8 pad_0x0[0x30];
     UnkActor* owner;  // 0x30
     u8 pad_0x38[0x150];
-    UnkGrappleMachine_l99b000 machine;  // 0x188
+    UnkSmMachine_b60 machine;  // 0x188
     u8 pad_0x238[0x8e0];
     UnkGrappleRef_l99b000* field_0xb18;
     u8 pad_0xb20[0x68];
     u64 field_0xb88;
 };
 static_assert(__builtin_offsetof(UnkGrappleMovement_l99b000, machine) == 0x188, "layout");
-static_assert(__builtin_offsetof(UnkGrappleMachine_l99b000, pending) == 0xa4, "layout");
+static_assert(__builtin_offsetof(UnkSmMachine_b60, pending) == 0xa4, "layout");
 static_assert(__builtin_offsetof(UnkGrappleMovement_l99b000, field_0xb18) == 0xb18, "layout");
 static_assert(__builtin_offsetof(UnkGrappleMovement_l99b000, field_0xb88) == 0xb88, "layout");
 
 // Switches to state `id` and clears the pending id.
 template <u32 None>
-static inline void SwitchState_l99b000(UnkGrappleMachine_l99b000* self, u32 id, UnkSmState_b60* current) {
+static inline void SwitchState_l99b000(UnkSmMachine_b60* self, u32 id, UnkSmState_b60* current) {
     if (!current || current->id != id) {
         UnkSmState_b60* found = base::FindState(self->states, id);
         if (found) {
@@ -68,7 +54,7 @@ static inline void SwitchState_l99b000(UnkGrappleMachine_l99b000* self, u32 id, 
 
 // Asks for state `id` unless the machine is in it already; switches now unless the machine is busy.
 template <u32 None>
-static inline void RequestState_l99b000(UnkGrappleMachine_l99b000* self, u32 id) {
+static inline void RequestState_l99b000(UnkSmMachine_b60* self, u32 id) {
     UnkSmState_b60* current = self->current;
     if (current && current->id == id)
         return;
