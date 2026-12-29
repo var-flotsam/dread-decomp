@@ -5,6 +5,7 @@
 #include "game/CBombMovement.h"
 #include "game/UnkLavaDropsShape_A2_b71.h"
 #include "game/UnkMatrix44_7100078c9c.h"
+#include "game/UnkRecord.h"
 #include "game/UnkTU2510.h"
 #include "game/UnkTU437.h"
 #include "game/UnkTU54.h"
@@ -23,22 +24,17 @@ static inline void ReleaseRef_lab13c8(UnkRefObject* p) {
 }
 
 #pragma pack(push, 4)
-struct UnkPbHitRecord_lab13c8 {
-    UnkRefObject* first;
-    UnkRefObject* second;
-    u8 pad_0x10[0x38];
-};
 
 // The hits of one query (vtable g_unk_7101a23c58): the records and the collision components among them.
 struct UnkPbHitList_lab13c8 {
     void** vtable;
     u32 count;
-    u8 storage[64 * sizeof(UnkPbHitRecord_lab13c8)];  // 0xc
+    u8 storage[64 * sizeof(UnkRecord)];  // 0xc
     u32 pad_0x120c;
     u32 componentCount;  // 0x1210
     u8 componentStorage[64 * sizeof(void*)];
 
-    UnkPbHitRecord_lab13c8* items() { return reinterpret_cast<UnkPbHitRecord_lab13c8*>(storage); }
+    UnkRecord* items() { return reinterpret_cast<UnkRecord*>(storage); }
 
     UnkPbHitList_lab13c8() {
         vtable = g_unk_7101a23c58 + 2;
@@ -52,14 +48,13 @@ struct UnkPbHitList_lab13c8 {
     }
     void Clear() {
         for (u64 i = 0; i < count; i++) {
-            ReleaseRef_lab13c8(items()[i].second);
-            ReleaseRef_lab13c8(items()[i].first);
+            ReleaseRef_lab13c8(items()[i].field_0x8);
+            ReleaseRef_lab13c8(items()[i].field_0x0);
         }
         count = 0;
     }
 };
 #pragma pack(pop)
-static_assert(sizeof(UnkPbHitRecord_lab13c8) == 0x48, "record");
 static_assert(__builtin_offsetof(UnkPbHitList_lab13c8, componentCount) == 0x1210, "list");
 
 // The query's visitor (vtable g_unk_7101a956b8).
@@ -126,7 +121,7 @@ void fn_7100ab13c8(UnkPbMovement_lab13c8* self, const base::math::Vector3& posit
         UnkMatrix44_7100078c9c xf = BuildTranslationMatrixFromVec3(position);
         if (!fn_7100d57ca0(&shape, &xf, collider, &hits, 0))
             continue;
-        for (UnkPbHitRecord_lab13c8 *it = hits.items(), *end = it + hits.count; it != end; ++it)
+        for (UnkRecord *it = hits.items(), *end = it + hits.count; it != end; ++it)
             CBombMovement_DispatchHitByClass(self, nullptr, const_cast<base::math::Vector3*>(&position), reinterpret_cast<UnkBombHitInfo_ovb0078*>(it),
                           size, nullptr, static_cast<UnkBombOnTiles_ovb0078>(&UnkPbMovement_lab13c8::vf_0x2b0));
         hits.Clear();

@@ -2,7 +2,6 @@
 // vertical against the movement asks for the default action; inside one, a turn against the motion
 // plays the tweak-turn action request.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
-#include "../../../game_s2/UnkSpitSend.h"
 #include "base/math/Matrix44.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "game/ActionInsertRequest.h"
@@ -12,6 +11,7 @@
 #include "game/UnkStruct_71007142e8.h"
 #include "game/UnkTU1141.h"
 #include "game/UnkTU1501.h"
+#include "game/UnkTrackRecord_ovb0082.h"
 #include "game/UnkXformNode.h"
 #include "types.h"
 
@@ -22,14 +22,6 @@ struct UnkForceDefaultTrack_l9b170c {
     u8 pad_0x0[0x18];
     bool force;      // 0x18
     bool force_alt;  // 0x19
-};
-
-// The tweak-turn track that fills the request in.
-struct UnkTurnTrack_l9b170c {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10();
-    virtual void vf_0x18(ActionInsertRequest* request);
 };
 
 struct UnkTurnActor_l9b170c {
@@ -119,7 +111,8 @@ void fn_71009b170c(UnkStandState_ovb0103* state) {
         return;
     ActionInsertRequest request(ActionInsertRequest::DefaultTime(), ActionInsertRequest::DefaultStart(),
                                 base::global::timeline::AllLayers().bits);
-    reinterpret_cast<UnkTurnTrack_l9b170c*>(query.result)->vf_0x18(&request);
+    // The tweak-turn track fills the request in.
+    reinterpret_cast<UnkTrackRecord_ovb0082*>(query.result)->vf_0x18(&request);
     if (request.action == -1)
         return;
     request.insertFlags.bits |= 1;

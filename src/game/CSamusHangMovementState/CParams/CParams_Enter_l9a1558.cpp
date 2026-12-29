@@ -13,6 +13,7 @@
 #include "game/UnkTU437.h"
 #include "game/UnkXformNode.h"
 #include "game_s2/WeakHandle.h"
+#include "reflected/CInputComponent.h"
 #include "types.h"
 
 using base::math::Vector3;
@@ -129,15 +130,9 @@ struct UnkHangGrab_l9a1558 {
     u8 grabbing;  // 0x360
 };
 
-struct UnkHangInput_l9a1558 {
-    u8 pad_0x0[0x9ec];
-    f32 x;  // 0x9ec
-    f32 y;  // 0x9f0
-};
-
 struct UnkHangOwner_l9a1558 {
     u8 pad_0x0[0x1d8];
-    UnkHangInput_l9a1558* input;  // 0x1d8
+    CInputComponent* input;  // 0x1d8
     u8 pad_0x1e0[0x220 - 0x1e0];
     void* animation;  // 0x220
     u8 pad_0x228[0x2b0 - 0x228];
@@ -278,9 +273,9 @@ void fn_71009a1558(UnkHangState_l9a1558* self) {
         self->field_0x1c4 = 0.0f;
     }
 
-    if (UnkHangInput_l9a1558* input = self->owner->input) {
-        self->start_x = input->x;
-        self->start_y = input->y;
+    if (CInputComponent* input = self->owner->input) {
+        self->start_x = input->move.direction.x;
+        self->start_y = input->move.direction.y;
     }
     self->moved_x = false;
     self->moved_y = false;

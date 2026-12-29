@@ -5,6 +5,7 @@
 // CGoliathXAIComponent at +0x240, else g_unk_710164ad68 (fn_7100d7c828).
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
+#include "base/reflection/CClass.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/CSamusGunComponent.h"
@@ -14,15 +15,9 @@
 #include "game/UnkTimelineComponent.h"
 #include "types.h"
 
-using base::reflection::CClass;
-
-struct UnkGunAIComponent_b52 {
-    void** vtable;
-    const CClass* vf_0x0() { return reinterpret_cast<const CClass* (*)(UnkGunAIComponent_b52*)>(vtable[0])(this); }
-};
 struct UnkGunPlayerActor_b52 {
     u8 unk_0x0[0x240];
-    UnkGunAIComponent_b52* component;
+    base::reflection::ReflectedObject* component;
 };
 struct UnkGunPlayer_b52 {
     u8 unk_0x0[0x10];
@@ -33,7 +28,7 @@ struct UnkGunInstance_b52 {
     UnkGunPlayer_b52* player;
 };
 
-static inline UnkGunAIComponent_b52* PlayerGoliathX_b52() {
+static inline base::reflection::ReflectedObject* PlayerGoliathX_b52() {
     char* instance = g_unk_71726b2398;
     if (!instance) {
         instance = static_cast<char*>(AllocateObject(0x108, 0x3f));
@@ -46,8 +41,8 @@ static inline UnkGunAIComponent_b52* PlayerGoliathX_b52() {
     UnkGunPlayerActor_b52* actor = player->actor;
     if (!actor)
         return nullptr;
-    UnkGunAIComponent_b52* component = actor->component;
-    if (!component || !fn_710009d50c(component->vf_0x0(), fn_7100587ee4()))
+    base::reflection::ReflectedObject* component = actor->component;
+    if (!component || !fn_710009d50c(component->refl_GetDynamicClass(), fn_7100587ee4()))
         return nullptr;
     return component;
 }

@@ -14,6 +14,7 @@
 #include "game/UnkMatrix44_7100078c9c.h"
 #include "game/UnkTU2510.h"
 #include "game/UnkTU54.h"
+#include "game/UnkTrackRecord_ovb0082.h"
 #include "game/UnkXformNode.h"
 #include "reflected/CCharClassForceDefaultActionTrack.h"
 #include "types.h"
@@ -58,20 +59,12 @@ struct UnkMagnetUpdate_l9acd24 {
     Transform placement;  // 0x4
 };
 
-// The tweak-turn track, which fills a request in.
-struct UnkTurnTrack_l9acd24 {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10();
-    virtual void vf_0x18(ActionInsertRequest* request);
-};
-
 // Fills the request in for a turn: from the animation's tweak-turn track, or else with the default turn.
 static inline void FillTurnRequest(UnkMagnetState_l9acd24* self, ActionInsertRequest* request) {
     UnkTrackQuery query = {fn_7100d34868(), nullptr, -1.0f};
     fn_710117b08c(self->owner->animation, &query);
     if (query.result)
-        reinterpret_cast<UnkTurnTrack_l9acd24*>(query.result)->vf_0x18(request);
+        reinterpret_cast<UnkTrackRecord_ovb0082*>(query.result)->vf_0x18(request);
     if (request->action == -1) {
         request->action = 0x97ce96259171ec79;
         if (fn_710117ae38(self->owner->animation, request->action, false))

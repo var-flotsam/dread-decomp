@@ -11,9 +11,9 @@
 #include "game/UnkTU85.h"
 #include "game/UnkTimelineCalls.h"
 #include "game/UnkTimelineComponent.h"
+#include "game/UnkTypedValue.h"
 #include "types.h"
 
-using base::reflection::CType;
 using base::reflection::UnkReflTypedPtr;
 
 extern const u64 g_unk_710164a5e0;  // reached through the GOT
@@ -68,18 +68,13 @@ struct UnkScorpiusObject_l6920f8 {
     virtual UnkScorpiusClass_l6920f8* GetClass();
 };
 
-struct UnkScorpiusValue_l6920f8 {
-    const CType* type;
-    void* value;
-};
-
 // Writes the float at `in` to the object's field named by `key`, if it has one.
 static inline void SetTunable(UnkScorpiusObject_l6920f8* obj, u64 key, f32* in) {
     UnkScorpiusClass_l6920f8* cls = obj->GetClass();
     UnkReflTypedPtr typed;
     typed.type = reinterpret_cast<char*>(obj->GetClass());
     typed.ptr = obj;
-    UnkScorpiusValue_l6920f8 value = {base::reflection::ValueType<f32>(), in};
+    UnkTypedValue value = {base::reflection::ValueType<f32>(), in};
     if (UnkScorpiusField_l6920f8* field = cls->FindField(key))
         SetReflectedFieldValue(reinterpret_cast<UnkReflField*>(field),
                                reinterpret_cast<const UnkReflFieldObject*>(&typed),

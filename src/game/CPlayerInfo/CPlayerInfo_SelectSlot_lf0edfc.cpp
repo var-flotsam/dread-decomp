@@ -2,6 +2,7 @@
 // with that name the Input tunable's current one and returns the int 1 as a reflected value.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntString.h"
+#include "base/global/StringPool.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "base/reflection/UnkReflValue.h"
 #include "game/UnkTU56.h"
@@ -13,24 +14,17 @@ using base::reflection::UnkReflValue;
 
 extern UnkTunable g_tunable_input_component;
 
-struct UnkSlotNameData_lf0edfc {
-    u8 pad_0x0[0x10];
-    CRntString text;  // 0x10
-    u8 pad_0x40[0x4];
-    s32 reads;  // 0x44
-};
-
 // The head of a slot; the slots are 0x38 bytes apart.
 struct __attribute__((packed)) UnkSlot_lf0edfc {
     enum { kStride = 0x38 };
 
     u32 field_0x0;
     u32 field_0x4;
-    UnkSlotNameData_lf0edfc* name;  // 0x8
+    base::global::StringPoolEntry* name;  // 0x8
 
     s64 NameKey() const {
         ++name->reads;
-        return name->text.key;
+        return name->string.key;
     }
     UnkSlot_lf0edfc* Ahead(u64 count) {
         return reinterpret_cast<UnkSlot_lf0edfc*>(reinterpret_cast<u8*>(this) + count * kStride);

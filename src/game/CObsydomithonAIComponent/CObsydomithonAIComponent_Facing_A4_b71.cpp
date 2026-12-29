@@ -4,22 +4,17 @@
 // CShakernautAIComponent_Flip_b53.cpp).
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CAnimationComponent.h"
+#include "game/UnkKraidCreatureVec.h"
 #include "types.h"
 #include "game/UnkShakernautId.h"
 
 // As src/game/CShakernautAIComponent/CShakernautAIComponent_Flip_b53.cpp declares them.
 struct UnkShakernautCtrl_b53;
 
-// Returned in memory: the type is not trivially copyable.
-struct UnkObsyVec_A4_b71 {
-    f32 x, y, z;
-    UnkObsyVec_A4_b71(const UnkObsyVec_A4_b71& o) : x(o.x), y(o.y), z(o.z) {}
-};
-
 struct UnkObsyMover_A4_b71 {
     void** vtable;
-    UnkObsyVec_A4_b71 Get() {
-        using Fn = UnkObsyVec_A4_b71 (*)(UnkObsyMover_A4_b71*);
+    UnkKraidCreatureVec Get() {
+        using Fn = UnkKraidCreatureVec (*)(UnkObsyMover_A4_b71*);
         return reinterpret_cast<Fn>(vtable[0x210 / 8])(this);
     }
 };
@@ -42,7 +37,7 @@ void fn_710062cc94(UnkObsyAI_A4_b71* self) {
     UnkObsyMover_A4_b71* mover = owner->mover;
     if (!ctrl || !mover)
         return;
-    UnkObsyVec_A4_b71 v = mover->Get();
+    UnkKraidCreatureVec v = mover->Get();
     if (v.x < -0.001f) {
         UnkShakernautId_b53 a;
         a.value = 8;

@@ -6,6 +6,7 @@
 #include "base/math/UnkSegment2D.h"
 #include "game/UnkTU108.h"
 #include "game/UnkTU109.h"
+#include "game/logic/collision/UnkPolygonShape_ee29a0.h"
 #include "game/malloc.h"
 #include "types.h"
 
@@ -54,18 +55,9 @@ struct UnkMagnetPolygon_l9ade14 {
 
 }  // namespace
 
-struct UnkMagnetCollection_l9ade14 {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10();
-    virtual s32 GetType();
-    u8 pad_0x8[0xa0];
-    u8 polygons[1];  // 0xa8
-};
-
 struct UnkMagnetShape_l9ade14 {
     u8 pad_0x0[0x158];
-    UnkMagnetCollection_l9ade14* collection;
+    UnkPolygonShape_ee29a0* collection;
 };
 
 struct UnkMagnetFloor_l9ade14 {
@@ -100,10 +92,10 @@ static inline bool Near(f32 value, f32 target) {
 
 bool fn_71009ade14(UnkMagnetState_l9ade14* self, const CVector2D* dir, UnkMagnetSurface_l9ade14* surface,
                    u32* outHandle) {
-    UnkMagnetCollection_l9ade14* collection = self->floor->shape->collection;
-    UnkMagnetCollection_l9ade14* polygons = collection && collection->GetType() == 16 ? collection : nullptr;
+    UnkPolygonShape_ee29a0* collection = self->floor->shape->collection;
+    UnkPolygonShape_ee29a0* polygons = collection && collection->Kind() == 16 ? collection : nullptr;
     UnkMagnetPolygon_l9ade14* polygon = reinterpret_cast<UnkMagnetPolygon_l9ade14*>(
-        ResolveHandleToPoolSlot(reinterpret_cast<UnkPool_0x48*>(polygons->polygons), self->handle));
+        ResolveHandleToPoolSlot(reinterpret_cast<UnkPool_0x48*>(&polygons->field_0xa8), self->handle));
     u32 index = (u16)self->handle;
 
     UnkSegment2D seg;

@@ -7,15 +7,8 @@
 #include "game/ActionInsertRequest.h"
 #include "game/CAnimationComponent.h"
 #include "game/UnkAnimationComponent.h"
+#include "game/UnkTrackRecord_ovb0082.h"
 #include "types.h"
-
-// The track that fills the request in.
-struct UnkFallTrack_l989754 {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10();
-    virtual void vf_0x18(ActionInsertRequest* request);
-};
 
 struct UnkAirParams_l989754 {
     u8 pad_0x0[0x7c];
@@ -47,7 +40,7 @@ static inline void FillFromTrack(UnkAnimationComponent* animation, UnkTrackQuery
     query.value = -1.0f;
     fn_710117b08c(animation, &query);
     if (query.result)
-        reinterpret_cast<UnkFallTrack_l989754*>(query.result)->vf_0x18(request);
+        reinterpret_cast<UnkTrackRecord_ovb0082*>(query.result)->vf_0x18(request);
 }
 
 void fn_7100989754(UnkAirState_l989754* self) {

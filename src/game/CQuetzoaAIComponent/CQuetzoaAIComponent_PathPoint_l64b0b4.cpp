@@ -9,19 +9,13 @@
 #include "game/UnkQuetzoaPos_A3_b76.h"
 #include "game/UnkQuetzoaVec_A3_b76.h"
 #include "game_s2/UnkItem50.h"
+#include "reflected/SLogicPathNode.h"
 #include "types.h"
 
 using base::math::CVector3D;
 
 struct UnkPathShapes;
 void fn_7101059fec(UnkPathShapes* self, const CVector3D* p, s32* shape, s32* segment, f32* t, f32* distance);
-
-// A point of a path (0x20 bytes, polymorphic).
-struct UnkPathNode_l64b0b4 {
-    virtual void vf_0x0();
-    virtual ~UnkPathNode_l64b0b4();
-    u8 pad_0x8[0x18];
-};
 
 // A copy of a path item that frees its points when it goes.
 struct UnkPathCopy_l64b0b4 {
@@ -43,7 +37,7 @@ struct UnkPathCopy_l64b0b4 {
     }
     ~UnkPathCopy_l64b0b4() {
         vtable = g_unk_7101cac938 + 2;
-        reinterpret_cast<base::global::CRntVector<UnkPathNode_l64b0b4>*>(&field_0x8)->Free();
+        reinterpret_cast<base::global::CRntVector<SLogicPathNode>*>(&field_0x8)->Free();
     }
 };
 
