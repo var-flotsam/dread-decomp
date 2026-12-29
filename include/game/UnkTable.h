@@ -1,6 +1,6 @@
 #pragma once
 
-// UnkTable: one definition for the 2 sources that each wrote it out.
+// UnkTable: one definition for the sources that each wrote it out.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkRefCounted_2f7324.h"
 #include "game_s2/UnkKey.h"

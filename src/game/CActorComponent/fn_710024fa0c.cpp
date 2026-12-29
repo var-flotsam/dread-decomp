@@ -2,31 +2,24 @@
 // object ready) changes, calls the matching activate/deactivate virtual.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CActorComponent.h"
+#include "game/UnkActorActiveState.h"
 #include "types.h"
 
-struct UnkStruct_710024fa0c_Link {
-    u8 pad_0x0[0x1a8];
-    void* field_0x1a8;
-    bool field_0x1b0;
-    u8 pad_0x1b1[3];
-    bool field_0x1b4;
-
-    bool IsReady() const {
-        if (!field_0x1b4)
-            return false;
-        if (!field_0x1b0)
-            return true;
-        return field_0x1a8 != nullptr;
-    }
-};
+static inline bool IsReady(const UnkActorActiveState* link) {
+    if (!link->field_0x1b4)
+        return false;
+    if (!link->field_0x1b0)
+        return true;
+    return link->field_0x1a8 != nullptr;
+}
 
 struct UnkStruct_710024fa0c {
     void (**vtable)(UnkStruct_710024fa0c*);
     u8 pad_0x8[0x10];
-    UnkStruct_710024fa0c_Link* field_0x18;
+    UnkActorActiveState* field_0x18;
     bool field_0x20;
 
-    bool IsActive() const { return field_0x20 && field_0x18 && field_0x18->IsReady(); }
+    bool IsActive() const { return field_0x20 && field_0x18 && IsReady(field_0x18); }
 };
 
 void fn_710024fa0c(UnkStruct_710024fa0c* self, bool enabled) {

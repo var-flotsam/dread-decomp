@@ -4,12 +4,11 @@
 // to 0xa8).
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/CVector.h"
-#include "base/math/CVector4D.h"
 #include "game/CDemolitionBlockLifeComponent.h"
+#include "game/ColorLerp.h"
 #include "types.h"
 
 using base::math::CVector3D;
-using base::math::CVector4D;
 
 static inline bool Near(f32 a, f32 b) {
     return a - 1e-5f <= b && a + 1e-5f >= b;
@@ -73,18 +72,10 @@ struct UnkTween3_l8e583c {
     }
 };
 
-struct UnkTween4_l8e583c {
-    CVector4D current;
-    CVector4D start;
-    CVector4D target;
-    f32 duration;
-    f32 elapsed;
-
-    bool Done() const {
-        return Near(current.x, target.x) && Near(current.y, target.y) && Near(current.z, target.z) &&
-               NearW(current.w, target.w);
-    }
-};
+static inline bool Done(const ColorLerp& lerp) {
+    return Near(lerp.current.x, lerp.target.x) && Near(lerp.current.y, lerp.target.y) &&
+           Near(lerp.current.z, lerp.target.z) && NearW(lerp.current.w, lerp.target.w);
+}
 
 struct UnkTween1_l8e583c {
     f32 current;
@@ -133,8 +124,8 @@ public:
     u8 pad_0x8[0x14];
     UnkTween3_l8e583c field_0x1c;
     UnkTween3_l8e583c field_0x48;
-    UnkTween4_l8e583c field_0x74;
-    UnkTween4_l8e583c field_0xac;
+    ColorLerp field_0x74;
+    ColorLerp field_0xac;
     UnkTween1_l8e583c field_0xe4;
     UnkTween1_l8e583c field_0xf8;
     UnkTween1_l8e583c field_0x10c;
@@ -149,11 +140,11 @@ void fn_71008e583c(UnkTweenSet_l8e583c* self, f32 dt) {
     if (!self->field_0x48.Done())
         self->field_0x48.Step(dt);
     self->vf_0x80();
-    if (!self->field_0x74.Done()) {
+    if (!Done(self->field_0x74)) {
         fn_71008c6b0c(reinterpret_cast<UnkColorLerp_A4_b75*>(&self->field_0x74), dt);
         self->vf_0x88();
     }
-    if (!self->field_0xac.Done()) {
+    if (!Done(self->field_0xac)) {
         fn_71008c6b0c(reinterpret_cast<UnkColorLerp_A4_b75*>(&self->field_0xac), dt);
         self->vf_0x90();
     }

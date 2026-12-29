@@ -11,15 +11,8 @@
 
 using base::reflection::UnkReflValue;
 
-struct UnkValueEntry {
-    void* stored;
-    const char* type;
-    u32 kind;
-    u32 by_pointer;
-};
-
 struct UnkValueTable {
-    UnkValueEntry* entries;
+    UnkReflValue* entries;
     u64* keys;
     u32 count;
 };
@@ -33,7 +26,7 @@ struct UnkBlendSpaceHolder {
 static_assert(__builtin_offsetof(UnkBlendSpaceHolder, table) == 0x38);
 
 // Returns the entry for `key`, or the slot past the last entry when there is none.
-static inline UnkValueEntry* FindEntry(UnkValueTable* t, const u64* key) {
+static inline UnkReflValue* FindEntry(UnkValueTable* t, const u64* key) {
     u64* keys = t->keys;
     for (u64 i = 0; i != t->count; ++i) {
         if (keys[i] == *key) return &t->entries[i];
@@ -41,20 +34,20 @@ static inline UnkValueEntry* FindEntry(UnkValueTable* t, const u64* key) {
     return &t->entries[t->count];
 }
 
-static inline void ReadEntry(UnkReflValue* out, UnkValueEntry* e) {
+static inline void ReadEntry(UnkReflValue* out, UnkReflValue* e) {
     out->data = nullptr;
     out->type = nullptr;
-    out->alloc_flags = e->kind;
-    const char* type = e->type;
+    out->alloc_flags = e->alloc_flags;
+    const base::reflection::CType* type = e->type;
     const void* value;
     if (!type) {
         value = nullptr;
-    } else if (e->by_pointer == 1 || reinterpret_cast<const base::reflection::CType*>(type)->m_size > 8) {
-        value = e->stored;
+    } else if (e->by_reference == 1 || type->m_size > 8) {
+        value = e->data;
     } else {
         value = e;
     }
-    fn_71000a18d4(out, (const base::reflection::CType*)type, value, 0);
+    fn_71000a18d4(out, type, value, 0);
 }
 
 // NON_MATCHING(minor): two argument-register moves (x20/x21) at the top are in the other order
@@ -62,7 +55,7 @@ UnkReflValue fn_710000cf10(void* holder, const base::reflection::AttributeKey& a
     const u64* key = (const u64*)&attr_key;
     UnkBlendSpaceHolder* self = (UnkBlendSpaceHolder*)holder;
     UnkReflValue result;
-    UnkValueEntry* e = FindEntry(&self->table, key);
+    UnkReflValue* e = FindEntry(&self->table, key);
     if (e == &self->table.entries[self->table.count]) {
         result.data = nullptr;
         result.type = nullptr;
@@ -74,7 +67,7 @@ UnkReflValue fn_710000cf10(void* holder, const base::reflection::AttributeKey& a
     if (use_parent && !result.type) {
         UnkValueTable* table = (UnkValueTable*)fn_710009dd04(self->parent);
         UnkReflValue other;
-        UnkValueEntry* p = FindEntry(table, key);
+        UnkReflValue* p = FindEntry(table, key);
         if (p == &table->entries[table->count]) {
             other.data = nullptr;
             other.type = nullptr;

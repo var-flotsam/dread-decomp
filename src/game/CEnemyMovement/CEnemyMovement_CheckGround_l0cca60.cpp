@@ -17,6 +17,7 @@
 #include "game/UnkTU1444.h"
 #include "game/UnkTU376.h"
 #include "game/UnkTU54.h"
+#include "game/navmesh/UnkNavProbeSegment.h"
 #include "game_s2/WeakHandle.h"
 #include "reflected/CCharClassCanFallTrack.h"
 #include "types.h"
@@ -149,14 +150,6 @@ struct UnkGroundMovement_l0cca60 {
 };
 static_assert(__builtin_offsetof(UnkGroundMovement_l0cca60, link_state) == 0x17a0, "layout");
 
-struct UnkGroundSegment_l0cca60 {
-    UnkPlainPoint2D start;
-    UnkPlainPoint2D end;
-    UnkPlainPoint2D delta;
-    UnkGroundSegment_l0cca60(const UnkPlainPoint2D& s, const UnkPlainPoint2D& e)
-        : start(s), end(e), delta(e.x - s.x, e.y - s.y) {}
-};
-
 // fn_7100ebfa7c's result: no cell (0xffff), no side (0xff), points cleared.
 struct UnkGroundResult_l0cca60 {
     u16 cell;
@@ -288,7 +281,7 @@ void fn_71010cca60(UnkGroundMovement_l0cca60* self) {
             fn_710007b430(&step, reinterpret_cast<const CVector3D*>(&dir));
             const f32 length = fn_7100977bec(reinterpret_cast<UnkFlagged*>(self)) + 10.0f;
             const CVector2D end = start + step * length;
-            const UnkGroundSegment_l0cca60 segment(UnkPlainPoint2D(start.x, start.y), UnkPlainPoint2D(end.x, end.y));
+            const UnkNavProbeSegment segment(UnkPlainPoint2D(start.x, start.y), UnkPlainPoint2D(end.x, end.y));
             const f32 half = fn_7100977b90(self).radius * 0.5f;
             if (fn_7100ebfa7c(manager, reinterpret_cast<const UnkSweep2D*>(&segment),
                               reinterpret_cast<Result*>(&result), half,

@@ -9,63 +9,22 @@
 #include "base/math/UnkProjected2D.h"
 #include "game/CCharacterMovement.h"
 #include "game/UnkBox3.h"
+#include "game/UnkCollisionHit_ovb0198u.h"
 #include "game/UnkGameManager.h"
-#include "game/UnkHitRefA_ovb0198u.h"
-#include "game/UnkHitRefB_ovb0198u.h"
 #include "game/UnkHitSegment2D.h"
-#include "game/UnkHitVec_ovb0198u.h"
 #include "game/UnkTU2510.h"
 #include "game/UnkTU365.h"
 #include "types.h"
 
 using base::math::CVector3D;
 
-// A collision hit (0x48 bytes): the object hit and a second reference, an id, the point, the
-// reversed normal and the normal, and flags.
-struct UnkCollisionHit {
-    UnkHitRefA_ovb0198u object;
-    UnkHitRefB_ovb0198u field_0x8;
-    s32 id;
-    UnkHitVec_ovb0198u point;
-    UnkHitVec_ovb0198u field_0x20;
-    UnkHitVec_ovb0198u normal;
-    u32 field_0x38;
-    u32 flags;
-    u32 field_0x40;
-
-    UnkCollisionHit()
-        : id(-1), point(0.0f, 0.0f, 0.0f), field_0x20(0.0f, 0.0f, 0.0f), normal(0.0f, 0.0f, 0.0f), field_0x38(0),
-          flags(0), field_0x40(0) {}
-    // The hit as seen from the other side: the id kept only when flag 0 says it is set, the
-    // second vector the reversed normal, flags 0x21 added.
-    struct Reversed {};
-    UnkCollisionHit(const UnkCollisionHit& o, Reversed)
-        : object(o.object), field_0x8(o.field_0x8), id(o.flags & 1 ? o.id : -1), point(o.point), normal(o.normal),
-          field_0x38(o.field_0x38), flags(o.flags | 0x21), field_0x40(o.field_0x40) {
-        field_0x20 = UnkHitVec_ovb0198u(-normal.x, -normal.y, -normal.z);
-    }
-    UnkCollisionHit& operator=(const UnkCollisionHit& o) {
-        if (this == &o)
-            return *this;
-        object = o.object;
-        field_0x8 = o.field_0x8;
-        id = o.id;
-        point = o.point;
-        field_0x20 = o.field_0x20;
-        normal = o.normal;
-        field_0x38 = o.field_0x38;
-        flags = o.flags;
-        field_0x40 = o.field_0x40;
-        return *this;
-    }
-};
-static_assert(sizeof(UnkCollisionHit) == 0x48, "UnkCollisionHit layout");
-
 // The segment query's callback object: the closest hit so far and the segment's origin. The
 // vtables (reached through the GOT) are the callback's and its base's.
 struct UnkSegmentHitQuery {
     void** vtable;
-    UnkCollisionHit hit;
+    // A collision hit (0x48 bytes): the object hit and a second reference, an id, the point, the
+    // reversed normal and the normal, and flags.
+    UnkCollisionHit_ovb0198u hit;
     bool field_0x50;
     u32 field_0x54;
     CVector3D origin;
@@ -139,12 +98,15 @@ bool fn_7100977e50(UnkCharacterMovement* self, f32 max_dot, f32 extra, f32 step,
     if (tree == nullptr || !fn_7100d5c518(tree, mask, reinterpret_cast<const UnkBox*>(&segment), &query, 2)) {
         result = false;
     } else {
-        UnkCollisionHit hit(query.hit, UnkCollisionHit::Reversed());
+        auto* out = reinterpret_cast<UnkCollisionHit_ovb0198u*>(out_hit);
+        // The hit as seen from the other side: the id kept only when flag 0 says it is set, the
+        // second vector the reversed normal, flags 0x21 added.
+        UnkCollisionHit_ovb0198u hit(query.hit, UnkCollisionHit_ovb0198u::Reversed());
         f32 d = dir->x * hit.normal.x + dir->y * hit.normal.y + dir->z * hit.normal.z;
         result = d <= max_dot;
         if (result) {
-            if (out_hit != nullptr)
-                *out_hit = hit;
+            if (out != nullptr)
+                *out = hit;
             if (out_point != nullptr) {
                 out_point->x = hit.point.x + 0.0f;
                 out_point->y = hit.point.y - bounds.min.y;

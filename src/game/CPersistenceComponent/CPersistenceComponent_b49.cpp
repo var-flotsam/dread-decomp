@@ -7,6 +7,7 @@
 #include "base/global/CStrId.h"
 #include "game/CBlackboard.h"
 #include "game/CScenario.h"
+#include "game/UnkGameBlackboard.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTU341.h"
 #include "game/UnkTU500.h"
@@ -16,19 +17,12 @@ using base::global::CStrId;
 
 struct UnkEntityState;
 
-struct UnkPersistenceKey_b49 {
-    CStrId id;
-    u64 field_0x8;
-
-    bool IsSet() const { return id.data != &g_string_pool->empty; }
-};
-
 struct UnkPersistenceDef_b49 {
     u8 pad_0x0[0x58];
     CStrId section;
-    UnkPersistenceKey_b49 bool_key;
-    UnkPersistenceKey_b49 int_key;
-    UnkPersistenceKey_b49 float_key;
+    CGameBBPropID bool_key;
+    CGameBBPropID int_key;
+    CGameBBPropID float_key;
 };
 
 struct UnkPersistence_b49 {
@@ -44,23 +38,23 @@ static inline CStrId SectionId(UnkPersistenceDef_b49* def) {
     return def->section;
 }
 
-static inline bool BoolSet(CBlackboard::CSection* section, const UnkPersistenceKey_b49& key, bool* flag) {
-    if (!key.IsSet())
+static inline bool BoolSet(CBlackboard::CSection* section, const CGameBBPropID& key, bool* flag) {
+    if (key.id.data == &g_string_pool->empty)
         return false;
     if (!fn_710006d11c(section, &key.id, flag))
         return false;
     return *flag;
 }
 
-static inline bool IntPositive(CBlackboard::CSection* section, const UnkPersistenceKey_b49& key) {
-    if (!key.IsSet())
+static inline bool IntPositive(CBlackboard::CSection* section, const CGameBBPropID& key) {
+    if (key.id.data == &g_string_pool->empty)
         return false;
     s32 value = 0;
     return fn_7100395a30(section, &key.id, &value) && value > 0;
 }
 
-static inline bool FloatPositive(CBlackboard::CSection* section, const UnkPersistenceKey_b49& key) {
-    if (!key.IsSet())
+static inline bool FloatPositive(CBlackboard::CSection* section, const CGameBBPropID& key) {
+    if (key.id.data == &g_string_pool->empty)
         return false;
     f32 value = 0.0f;
     return fn_7100395b34(section, &key.id, &value) && value > 0.0f;

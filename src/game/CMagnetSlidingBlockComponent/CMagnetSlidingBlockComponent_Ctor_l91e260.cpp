@@ -2,7 +2,7 @@
 // component's constructor it builds the five sliding states and their state machine, the embedded object at
 // +0x358, the tunables, an empty string id and the two callback lists.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
-#include "base/StateMachine.h"
+#include "base/UnkCallbackStateFields.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "game/CCentralUnitAIComponent.h"
@@ -17,31 +17,13 @@ using base::global::CStrId;
 extern void* g_unk_7101a82ba8[];  // the states' vtable
 void fn_71009216d8(char* self);  // base::refl_StrIdListCtor<..>, instantiated in src/clones
 
-struct UnkMagnetMachine_l91e260;
-
-struct UnkMagnetState_l91e260 {
-    void** vtable;
-    UnkMagnetMachine_l91e260* machine;
-    u32 id;
-    u64 field_0x18;
-    u64 field_0x20;
-    u32 field_0x28;
-    u32 field_0x2c;
-    base::StateCallback field_0x30;
-    base::StateCallback field_0x40;
-    base::StateCallback field_0x50;
-    u64 field_0x60;
-    u64 field_0x68;
-};
-static_assert(sizeof(UnkMagnetState_l91e260) == 0x70, "layout");
-
 struct UnkMagnetMachine_l91e260 {
     void** vtable;
     void* owner;
-    UnkMagnetState_l91e260* current;
-    UnkMagnetState_l91e260* previous;
+    UnkCallbackStateFields* current;
+    UnkCallbackStateFields* previous;
     u32 count;
-    u32 states[0x20];  // UnkMagnetState_l91e260* entries, 4-byte aligned
+    u32 states[0x20];  // UnkCallbackStateFields* entries, 4-byte aligned
     u32 pending;
     bool busy;
     bool field_0xa9;
@@ -82,7 +64,7 @@ struct UnkMagnetSlidingBlock_l91e260 {
     u8 pad_0x8[0x40 - 0x8];
     void* char_class;                        // 0x40
     bool field_0x48;                         // 0x48
-    UnkMagnetState_l91e260 states[5];        // 0x50
+    UnkCallbackStateFields states[5];        // 0x50
     UnkMagnetMachine_l91e260 machine;        // 0x280
     u64 field_0x330;
     u32 field_0x338;
@@ -112,8 +94,8 @@ static_assert(__builtin_offsetof(UnkMagnetSlidingBlock_l91e260, field_0x408) == 
 static_assert(__builtin_offsetof(UnkMagnetSlidingBlock_l91e260, field_0x418) == 0x418, "layout");
 static_assert(__builtin_offsetof(UnkMagnetSlidingBlock_l91e260, field_0x4e8) == 0x4e8, "layout");
 
-static inline void InitState(UnkMagnetState_l91e260* state, u32 id) {
-    state->machine = nullptr;
+static inline void InitState(UnkCallbackStateFields* state, u32 id) {
+    state->owner = nullptr;
     state->id = id;
     state->field_0x18 = 0;
     state->field_0x20 = 0;

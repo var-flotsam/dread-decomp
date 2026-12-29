@@ -5,6 +5,7 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/CVector.h"
 #include "game/CEnemyMovement.h"
+#include "game/UnkParams_7101a24b80.h"
 #include "game/UnkTU1124.h"
 #include "game/behaviortree/CSwitchBetweenAIModesAction.h"
 #include "game/behaviortree/UnkOpt_l5a5b98.h"
@@ -160,16 +161,6 @@ void fn_71007032cc(UnkHandler<UnkBytes3>* self, u32 id) {
     params->kind = 5;
 }
 
-// The block the kind-5 handler sends to its owner's effect sink (vtable g_unk_7101a24b80, kind 0).
-struct UnkSinkParams {
-    void** vtable;
-    UnkOpt_l5a5b98<u32> field_0x8;
-    UnkOpt_l5a5b98<f32> field_0x10;
-    UnkOpt_l5a5b98<base::math::CVector3D> field_0x18;
-    UnkOpt_l5a5b98<base::math::CVector3D> field_0x28;
-    u32 kind;  // 0x38
-};
-
 struct UnkEffectSink;
 
 struct UnkHandlerOwner {
@@ -182,7 +173,8 @@ void fn_7100703358(UnkHandler<UnkBytes3>* self) {
     UnkEffectSink* sink = self->field_0x30->field_0x218;
     if (!sink)
         return;
-    UnkSinkParams params;
+    // The block the kind-5 handler sends to its owner's effect sink (vtable g_unk_7101a24b80, kind 0).
+    UnkParams_7101a24b80 params;
     params.vtable = g_unk_7101a24b80 + 2;
     params.field_0x8.has = false;
     params.field_0x10.has = false;

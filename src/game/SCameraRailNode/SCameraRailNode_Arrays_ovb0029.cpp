@@ -16,6 +16,7 @@
 #include "base/reflection/ReflectedAttributes.h"
 #include "base/reflection/UnkReflValue.h"
 #include "game/SCameraRailNode.h"
+#include "game/UnkMovedArray.h"
 #include "game/UnkPolyRecord_0x58.h"
 #include "game/UnkTU108.h"
 #include "game/UnkTU341.h"
@@ -51,25 +52,6 @@ void CFunction_AddParameters_u32_SCameraRailNode(CFunction* fn) {
     fn->params.PushBack(reinterpret_cast<const CType*>(g_unk_717277cb68));
 }
 
-// An array moved by taking over its storage (the source keeps its step and allocator).
-struct UnkMovedArray_b29 {
-    void* data;
-    u32 count;
-    u32 capacity;
-    u32 step;
-    bool field_0x14;
-    u32 flags;
-    void* allocator;
-
-    UnkMovedArray_b29(UnkMovedArray_b29&& other)
-        : data(other.data), count(other.count), capacity(other.capacity), step(other.step),
-          field_0x14(other.field_0x14), flags(other.flags), allocator(other.allocator) {
-        other.data = nullptr;
-        other.count = 0;
-        other.capacity = 0;
-    }
-};
-
 struct UnkElem50_b29;
 
 struct UnkElem50Vtbl_b29 {
@@ -79,13 +61,13 @@ struct UnkElem50Vtbl_b29 {
 
 struct UnkElem50_b29 {
     const UnkElem50Vtbl_b29* vtable;
-    UnkMovedArray_b29 field_0x8;
+    UnkMovedArray field_0x8;
     bool field_0x30;
     u32 field_0x34[6];
 
     UnkElem50_b29(UnkElem50_b29&& other)
         : vtable(reinterpret_cast<const UnkElem50Vtbl_b29*>(&g_unk_7101aa28d8[2])),
-          field_0x8(static_cast<UnkMovedArray_b29&&>(other.field_0x8)), field_0x30(other.field_0x30),
+          field_0x8(static_cast<UnkMovedArray&&>(other.field_0x8)), field_0x30(other.field_0x30),
           field_0x34() {}
     void Destroy() { vtable->Destroy(this); }
 };

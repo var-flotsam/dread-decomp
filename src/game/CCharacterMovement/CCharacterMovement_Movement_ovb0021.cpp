@@ -411,7 +411,7 @@ struct UnkMovementComponent_c4;
 struct UnkHeightOut_c4;
 void fn_71010d1ca4(UnkMovementComponent_c4* self, UnkHeightOut_c4* out);
 
-// The collision hit fn_7100977e50 fills in (0x48 bytes, UnkCollisionHit of src/game/CCharacterMovement.cpp).
+// The collision hit fn_7100977e50 fills in (0x48 bytes, UnkCollisionHit_ovb0198u).
 struct UnkProbeHit_ovb0021 {
     UnkBallHitRef_l5cf2e8 object;
     UnkBallHitRef_l5cf2e8 field_0x8;
@@ -550,7 +550,7 @@ struct UnkHitVec_ovb0021 {
     }
 };
 
-// A collision hit (0x48 bytes, UnkCollisionHit of src/game/CCharacterMovement.cpp).
+// A collision hit (0x48 bytes, UnkCollisionHit_ovb0198u).
 struct UnkMoveHit_ovb0021 {
     UnkHitRef_ovb0021 object;
     UnkHitRef_ovb0021 field_0x8;

@@ -1,7 +1,7 @@
 // CChozoCommanderUltimateGrabAttack's constructor: CAttack's part, the two listeners, the state
 // machine, the timing fields, the machine's twelve states and the trailing points.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
-#include "base/StateMachine.h"
+#include "base/UnkCallbackStateFields.h"
 #include "game/CAbilityGhostAura.h"
 #include "types.h"
 
@@ -21,31 +21,13 @@ struct UnkUltimateGrabListener_43de14 {
         : vtable(g_unk_7101a22d48 + 2), field_0x8(nullptr), field_0x10(nullptr), owner(nullptr) {}
 };
 
-struct UnkUltimateGrabMachine_43de14;
-
-struct UnkUltimateGrabState_43de14 {
-    void** vtable;
-    UnkUltimateGrabMachine_43de14* machine;
-    u32 id;
-    u64 field_0x18;
-    u64 field_0x20;
-    u32 field_0x28;
-    u32 field_0x2c;
-    base::StateCallback field_0x30;
-    base::StateCallback field_0x40;
-    base::StateCallback field_0x50;
-    u64 field_0x60;
-    u64 field_0x68;
-};
-static_assert(sizeof(UnkUltimateGrabState_43de14) == 0x70, "layout");
-
 struct UnkUltimateGrabMachine_43de14 {
     void** vtable;
     void* owner;
-    UnkUltimateGrabState_43de14* current;
-    UnkUltimateGrabState_43de14* previous;
+    UnkCallbackStateFields* current;
+    UnkCallbackStateFields* previous;
     u32 count;
-    u32 states[0x20];  // UnkUltimateGrabState_43de14* entries, 4-byte aligned
+    u32 states[0x20];  // UnkCallbackStateFields* entries, 4-byte aligned
     u32 pending;       // 0xa4
     bool busy;         // 0xa8
     bool field_0xa9;
@@ -81,15 +63,15 @@ struct UnkUltimateGrab_43de14 {
     f32 field_0x144;
     f32 field_0x148;
     f32 field_0x14c;
-    UnkUltimateGrabState_43de14 states[12];  // 0x150
+    UnkCallbackStateFields states[12];       // 0x150
     UnkUltimateGrabPoints_43de14 tail;       // 0x690
 };
 static_assert(__builtin_offsetof(UnkUltimateGrab_43de14, field_0x140) == 0x140, "layout");
 static_assert(__builtin_offsetof(UnkUltimateGrab_43de14, tail) == 0x690, "layout");
 static_assert(sizeof(UnkUltimateGrab_43de14) == 0x718, "layout");
 
-static inline void InitState(UnkUltimateGrabState_43de14* state, u32 id) {
-    state->machine = nullptr;
+static inline void InitState(UnkCallbackStateFields* state, u32 id) {
+    state->owner = nullptr;
     state->id = id;
     state->field_0x18 = 0;
     state->field_0x20 = 0;

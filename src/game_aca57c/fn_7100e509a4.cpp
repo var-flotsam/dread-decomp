@@ -5,11 +5,12 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
-#include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "game/UnkBounds.h"
+#include "game/UnkPart48.h"
 #include "game/UnkTU108.h"
 #include "game/UnkTU83.h"
+#include "game/UnkU16Array_b0228.h"
 #include "types.h"
 
 struct UnkPart0 {
@@ -19,48 +20,7 @@ struct UnkPart0 {
 };
 inline UnkPart0::UnkPart0(const UnkPart0& other) { fn_710011d8b4(this, &other); }
 
-// base::global::CRntVector's layout, copied out of line.
-struct UnkPart48 {
-    void* data;
-    u32 count;
-    u32 capacity;
-    u32 step;
-    bool field_0x14;
-    u32 flags;
-    base::IAllocator* allocator;
-
-    UnkPart48(const UnkPart48& other);
-};
 inline UnkPart48::UnkPart48(const UnkPart48& other) { fn_71000cbae4(this, &other); }
-
-// base::global::CRntVector<u16>'s layout.
-struct UnkU16Array_e509a4 {
-    u16* data;
-    u32 count;
-    u32 capacity;
-    u32 step;
-    bool field_0x14;
-    u32 flags;
-    base::IAllocator* allocator;
-
-    // Takes the settings, reserves the source's capacity and copies the elements.
-    UnkU16Array_e509a4(const UnkU16Array_e509a4& other)
-        : data(nullptr), count(0), capacity(0), step(other.step), field_0x14(other.field_0x14),
-          flags(other.flags), allocator(other.allocator) {
-        u32 n = other.capacity;
-        if (capacity < n) {
-            u16* p = static_cast<u16*>(allocator->Allocate((u64)n * sizeof(u16), 8, flags));
-            if (data) {
-                __builtin_memcpy(p, data, (u64)count * sizeof(u16));
-                allocator->Free(data);
-            }
-            data = p;
-            capacity = n;
-        }
-        __builtin_memcpy(data, other.data, (u64)other.count * sizeof(u16));
-        count = other.count;
-    }
-};
 
 struct UnkRecordA8_e509a4 {
     UnkPart0 field_0x0;
@@ -70,7 +30,7 @@ struct UnkRecordA8_e509a4 {
     UnkBounds field_0x30;
     u32 field_0x40;
     UnkPart48 field_0x48;
-    UnkU16Array_e509a4 field_0x70;
+    UnkU16Array_b0228 field_0x70;
     u32 field_0x98;
     u32 field_0x9c;
     u32 field_0xa0;
@@ -93,7 +53,7 @@ struct UnkRecord80_7100e509a4 {
     u32 field_0xc;
     base::global::CStrId field_0x10;
     UnkPart48 field_0x18;
-    UnkU16Array_e509a4 field_0x40;
+    UnkU16Array_b0228 field_0x40;
     u32 field_0x68;
     u32 field_0x6c;
     u32 field_0x70;

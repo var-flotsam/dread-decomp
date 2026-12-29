@@ -22,6 +22,7 @@
 #include "game/UnkTU54.h"
 #include "game/UnkVec3fOps.h"
 #include "game/UnkXformNode.h"
+#include "game/behaviortree/UnkOptVec3_l5a5b98.h"
 #include "game/navmesh/UnkNavProbeSegment.h"
 #include "types.h"
 
@@ -37,14 +38,9 @@ struct UnkGooplotJump_l5958b4 {
 };
 
 // A direction that may be unset: its value and flag.
-struct UnkOptVec3Data_l5958b4 {
-    base::math::Vector3 value;
-    bool set;
-};
-
 // The optional wrapper: constructing it clears the value and the flag (up to the flag, 13 bytes).
-struct UnkOptVec3_l5958b4 : UnkOptVec3Data_l5958b4 {
-    UnkOptVec3_l5958b4() : UnkOptVec3Data_l5958b4() {}
+struct UnkOptVec3_l5958b4 : UnkOptVec3_l5a5b98 {
+    UnkOptVec3_l5958b4() : UnkOptVec3_l5a5b98() {}
 };
 
 // The block handed to the movement (fn_71010c7e6c); the vtable tells the kinds apart.
@@ -91,7 +87,7 @@ void fn_71005958b4(UnkGooplotJump_l5958b4* self) {
 
     UnkJumpParams_l5958b4 params;
     params.dir.value = self->dir;
-    params.dir.set = true;
+    params.dir.has = true;
     params.field_0x3c = false;
     params.field_0x3d = true;
     params.field_0x8 = self->field_0x80;

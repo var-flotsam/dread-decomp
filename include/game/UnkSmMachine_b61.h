@@ -1,6 +1,6 @@
 #pragma once
 
-// UnkSmMachine_b61: one definition for the 3 sources that each wrote it out.
+// UnkSmMachine_b61: one definition for the sources that each wrote it out.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkCountedArray.h"
 #include "game/UnkSmState_b61.h"

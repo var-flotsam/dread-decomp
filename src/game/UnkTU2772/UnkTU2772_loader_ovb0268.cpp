@@ -6,6 +6,7 @@
 #include <nn/audio.h>
 #include "game/UnkAtkEntryIndex_b0148.h"
 #include "game/UnkAtkInfo_b0150.h"
+#include "game/UnkAtkLoader.h"
 
 #include "game/UnkAtkWave_b0150.h"
 #include "game/UnkTU2772.h"
@@ -78,18 +79,10 @@ struct UnkAtkHeap_b0268 {
     virtual void* Alloc(u64 size) = 0;  // 0x10
 };
 
-struct UnkAtkLoaderObject_b0148 {
-    virtual void vf_0x0() = 0;
-    virtual void vf_0x8() = 0;
-    virtual void Register(u32 file_id, void* data) = 0;  // 0x10
-    virtual void vf_0x18() = 0;
-    virtual void* Find(u32 file_id) = 0;  // 0x20
-    UnkAtkArchive* archive;  // 0x8
-};
-
 bool fn_7101213100(char* p0);
 
-void fn_710121279c(UnkAtkLoaderObject_b0148* self, u32 id, void* arg) {
+void fn_710121279c(UnkAtkLoaderObject_b0148* object, u32 id, void* arg) {
+    auto* self = reinterpret_cast<UnkAtkLoader*>(object);
     UnkAtkInfo_b0150 info;
     info.field_0x0 = -1;
     info.flag = 0;

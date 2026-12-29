@@ -6,6 +6,7 @@
 #include "game/UnkActionSend.h"
 #include "game/UnkActor.h"
 #include "game/UnkAnimationComponent.h"
+#include "game/behaviortree/UnkOptVec3_l5a5b98.h"
 #include "game_s2/UnkParams.h"
 #include "reflected/CCharClassObsydomithonIdleTrack.h"
 #include "types.h"
@@ -16,23 +17,11 @@ using base::reflection::ReflectedObject;
 struct UnkObsyAI_A4_b71;
 void fn_710062cc94(UnkObsyAI_A4_b71* self);
 
-// A direction that may be absent.
-struct UnkOptionalDirection_l62f260 {
-    Vector3 value;
-    bool present;  // 0xc
-
-    void Clear() {
-        value.x = 0.0f;
-        value.y = 0.0f;
-        value.z = 0.0f;
-        present = false;
-    }
-};
-
 // The kind-5 parameter block of game_s2/UnkParams.h, with the direction it carries spelled out.
 struct UnkFacingParams_l62f260 {
     void** vtable;
-    UnkOptionalDirection_l62f260 direction;  // 0x8
+    // A direction that may be absent.
+    UnkOptVec3_l5a5b98 direction;  // 0x8
     u32 field_0x18;
     u8 field_0x1c;
     u8 pad_0x1d[3];
@@ -110,7 +99,7 @@ bool fn_710062f260(ReflectedObject* object) {
         UnkFacingParams_l62f260 params;
         if (receiver) {
             params.direction.value = facing;
-            params.direction.present = true;
+            params.direction.has = true;
             fn_71006f4b0c(receiver, &params, 0);
         }
     }

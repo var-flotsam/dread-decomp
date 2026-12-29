@@ -2,11 +2,10 @@
 // and the player's animations an action and places the "ev_commanderx_rock01" actor.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
-#include "game/CAbilityGhostAura.h"
-#include "game/CAnimationComponent.h"
 #include "game/CInputComponent.h"
 #include "game/UnkActionSend.h"
 #include "game/UnkActor.h"
+#include "game/UnkAnimationLink.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTU0.h"
 #include "game/UnkTU2553.h"
@@ -19,29 +18,6 @@ using base::global::CStrId;
 
 void fn_71008c0268();
 extern __attribute__((visibility("hidden"))) char g_unk_71727302a0[];
-
-// A listener on an animation: the callback with its context, and the weak handle of what it listens to.
-struct UnkCommanderXAnimLink_l8bf4fc {
-    u8 pad_0x0[0x8];
-    void* context;
-    void (*callback)();
-    UnkWeakRef ref;  // 0x18
-
-    // Stops listening to the animation the handle points at, and drops the handle.
-    void Detach() {
-        if (WeakHandle* h = ref.handle) {
-            if (UnkWeakTarget* target = h->target)
-                fn_710117b3f0(target, this);
-            ResetRef(&ref.handle);
-        }
-    }
-    // Listens to `animation` instead.
-    void Attach(UnkWeakTarget* animation) {
-        Detach();
-        fn_7100316018(animation, &ref);
-        fn_710117b3e8(ref.handle ? ref.handle->target : nullptr, this);
-    }
-};
 
 struct UnkCommanderXPosition_l8bf4fc {
     u32 x;
@@ -82,7 +58,7 @@ struct UnkCommanderXLife_l8bf4fc {
     u8 pad_0x0[0x30];
     UnkCommanderXActor_l8bf4fc* owner;  // 0x30
     u8 pad_0x38[0x210];
-    UnkCommanderXAnimLink_l8bf4fc link;  // 0x248
+    UnkAnimationLink link;  // 0x248
 };
 static_assert(__builtin_offsetof(UnkCommanderXLife_l8bf4fc, link.ref) == 0x260, "layout");
 

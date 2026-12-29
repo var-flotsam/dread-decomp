@@ -2,38 +2,32 @@
 #include "types.h"
 #include "base/math/CVector.h"
 #include "game/CSpawnerActorBlueprint.h"
+#include "game/UnkRefObj.h"
 #include "game/UnkTU2510.h"
 #include "game/UnkTU365.h"
 #include "game/logic/collision/UnkBvhTree.h"
 
-struct Unk2_71006b2318 {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10();
-    u32 field_0x8;  // 0x8
-
-    void AddRef() { ++field_0x8; }
-    void Release() {
-        if (--field_0x8 == 0)
-            vf_0x10();
-    }
-};
+static inline void AddRef(UnkRefObj* self) { ++self->ref_count; }
+static inline void Release(UnkRefObj* self) {
+    if (--self->ref_count == 0)
+        self->vf_0x10();
+}
 
 struct Unk3_71006b2318 {
-    Unk2_71006b2318* field_0x0;  // 0x0
+    UnkRefObj* field_0x0;  // 0x0
 
     Unk3_71006b2318(const Unk3_71006b2318& other) : field_0x0(nullptr) { *this = other; }
     ~Unk3_71006b2318() {
         if (field_0x0)
-            field_0x0->Release();
+            Release(field_0x0);
     }
     Unk3_71006b2318& operator=(const Unk3_71006b2318& other) {
-        Unk2_71006b2318* obj = other.field_0x0;
+        UnkRefObj* obj = other.field_0x0;
         if (obj != field_0x0) {
             if (obj)
-                obj->AddRef();
+                AddRef(obj);
             if (field_0x0)
-                field_0x0->Release();
+                Release(field_0x0);
             field_0x0 = obj;
         }
         return *this;

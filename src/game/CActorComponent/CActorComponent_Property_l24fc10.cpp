@@ -7,6 +7,7 @@
 #include "base/global/CStrId.h"
 #include "base/reflection/CClass.h"
 #include "base/UnkClassEntry.h"
+#include "game/UnkActorActiveState.h"
 #include "game/UnkComponent.h"
 #include "types.h"
 
@@ -14,16 +15,9 @@ using namespace unk_prop;
 using base::reflection::CClass;
 using base::reflection::ReflectedObject;
 
-// The entity the component belongs to, as far as the enabled state depends on it.
-struct UnkEntity_l24fc10 {
-    u8 pad_0x0[0x1a8];
-    void* field_0x1a8;
-    bool field_0x1b0;
-    u8 pad_0x1b1[3];
-    bool field_0x1b4;
-
-    bool IsOn() const { return field_0x1b4 && (!field_0x1b0 || field_0x1a8 != nullptr); }
-};
+static inline bool IsOn(const UnkActorActiveState* entity) {
+    return entity->field_0x1b4 && (!entity->field_0x1b0 || entity->field_0x1a8 != nullptr);
+}
 
 struct UnkActorComponent_l24fc10 : ReflectedObject {
     virtual void vf_0x18();
@@ -60,10 +54,10 @@ struct UnkActorComponent_l24fc10 : ReflectedObject {
     virtual void vf_0x110();
 
     u8 pad_0x8[0x10];
-    UnkEntity_l24fc10* entity;  // 0x18
-    bool enabled;               // 0x20
+    UnkActorActiveState* entity;  // 0x18: the entity the component belongs to
+    bool enabled;                 // 0x20
 
-    bool IsOn() const { return enabled && entity && entity->IsOn(); }
+    bool IsOn() const { return enabled && entity && ::IsOn(entity); }
 };
 
 // CLEANUP(steering): union: the lifetime of the property test's temporary

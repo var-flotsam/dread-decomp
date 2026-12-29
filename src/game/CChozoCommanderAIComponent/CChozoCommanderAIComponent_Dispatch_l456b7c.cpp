@@ -3,6 +3,7 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
+#include "base/DeferredSet.h"
 #include "base/UnkPooledStrId.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
@@ -90,12 +91,7 @@ struct UnkListener_l456b7c {
     UnkMsgHandler_l457274 handler;  // 0x8
 };
 
-struct UnkDispatcher_l456b7c {
-    base::global::CRntVector<UnkListener_l456b7c*> listeners;  // 0x0
-    base::global::CRntVector<UnkListener_l456b7c*> added;      // 0x28
-    base::global::CRntVector<UnkListener_l456b7c*> removed;    // 0x50
-    bool dispatching;                                          // 0x78
-};
+struct UnkDispatcher_l456b7c;
 
 // The listeners' GrowAt.
 UnkListener_l456b7c** fn_7100457124(UnkDispatcher_l456b7c* self, u32 index);
@@ -125,24 +121,24 @@ static inline void RemoveUnordered(base::global::CRntVector<UnkListener_l456b7c*
 }
 
 void fn_7100456b7c(void* callbacks, const UnkMlogMessage_b42a1* message) {
-    auto* self = static_cast<UnkDispatcher_l456b7c*>(callbacks);
+    auto* self = static_cast<base::DeferredSet<UnkListener_l456b7c>*>(callbacks);
     const auto& msg = *reinterpret_cast<const UnkMsg_l457274*>(message);
-    self->dispatching = true;
-    for (s32 i = self->listeners.count - 1; i >= 0; --i) {
-        UnkListener_l456b7c* listener = *fn_7100457124(self, i);
+    self->locked = true;
+    for (s32 i = self->items.count - 1; i >= 0; --i) {
+        UnkListener_l456b7c* listener = *fn_7100457124(reinterpret_cast<UnkDispatcher_l456b7c*>(self), i);
         if (fn_7100457274(&listener->handler, UnkMsg_l457274(msg))) {
             listener->field_0x0 = nullptr;
-            if (self->listeners.count > static_cast<u32>(i))
-                EraseUnordered(self->listeners, i);
+            if (self->items.count > static_cast<u32>(i))
+                EraseUnordered(self->items, i);
         }
     }
-    self->dispatching = false;
+    self->locked = false;
 
-    for (UnkListener_l456b7c* const& listener : self->removed)
-        RemoveUnordered(self->listeners, listener);
-    self->removed.Clear();
+    for (UnkListener_l456b7c* const& listener : self->pending_remove)
+        RemoveUnordered(self->items, listener);
+    self->pending_remove.Clear();
 
-    for (UnkListener_l456b7c* listener : self->added)
-        self->listeners.PushBack(listener);
-    self->added.Clear();
+    for (UnkListener_l456b7c* listener : self->pending_add)
+        self->items.PushBack(listener);
+    self->pending_add.Clear();
 }

@@ -46,8 +46,7 @@ struct UnkSwingState_TU1454 {
     u32 id;
 };
 
-// The swing's state machine (the same shape as fn_7100985774's): states by id, switched on request
-// unless a switch is in progress.
+// The swing's state machine: states by id, switched on request unless a switch is in progress.
 struct UnkSwingMachine_TU1454 {
     virtual void vf_0x0();
     virtual void vf_0x8();

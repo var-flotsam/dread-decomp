@@ -9,6 +9,7 @@
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/CEnemyMovement.h"
+#include "game/UnkPointTarget.h"
 #include "game/UnkStoredReflValue.h"
 #include "game/UnkTU2702.h"
 #include "game/behaviortree/CBehavior.h"
@@ -19,8 +20,6 @@
 using base::math::Vector3;
 using base::reflection::CType;
 using base::reflection::ReflectedObject;
-
-extern void* g_unk_7101a25b60[];  // CAIGotoPointNavigationState::SPointTarget's vtable
 
 // The owner's CEnemyMovement as the turn reads it.
 struct UnkAutsniperMovement_l3d9e00 {
@@ -48,13 +47,6 @@ struct UnkAutsniperOwner_l3d9e00 {
 struct UnkChangeAutsniperDir_l3d9e00 {
     u8 pad_0x0[0x18];
     UnkAutsniperOwner_l3d9e00* owner;  // 0x18
-};
-
-// The navigation's point target (CAIGotoPointNavigationState::SPointTarget's layout).
-struct UnkPointTarget_l3d9e00 {
-    void** vtable;
-    Vector3 point;
-    explicit UnkPointTarget_l3d9e00(const Vector3& point_) : vtable(g_unk_7101a25b60 + 2), point(point_) {}
 };
 
 // The parameter block's options: a value and whether it was given.
@@ -184,7 +176,7 @@ void fn_71003d9e00(UnkChangeAutsniperDir_l3d9e00* self) {
         to = far_limit;
 
     UnkGotoParams_l3d9e00 params;
-    UnkPointTarget_l3d9e00 target(to);
+    UnkPointTarget target(to);  // vtable g_unk_7101a25b60, CAIGotoPointNavigationState::SPointTarget's
     params.target.set = true;
     params.target.value.Store(CAIGotoPointNavigationState::SPointTarget::refl_GetClass(), &target);
     params.field_0x18.Set(1.0f);

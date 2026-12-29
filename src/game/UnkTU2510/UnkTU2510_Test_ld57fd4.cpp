@@ -7,13 +7,13 @@
 #include "base/reflection/CClass.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
+#include "game/UnkShapeFilter_590ac.h"
 #include "game/UnkTU2509.h"
 #include "game/UnkTU365.h"
 #include "game/UnkVisitResult_b0040.h"
 #include "game/logic/collision/CCollider.h"
 #include "game/logic/collision/UnkColliderResult.h"
 #include "types.h"
-#include "game/UnkTU2510.h"
 
 using base::reflection::ReflectedObject;
 
@@ -81,18 +81,6 @@ struct UnkTestedCollider_d57fd4 {
     void* owner;  // 0x158
 };
 
-
-// The filter the tester calls back for each candidate (vtable g_unk_7101aa8898).
-struct UnkShapeFilter_d57fd4 {
-    void** vtable;
-    UnkTestedCollider_d57fd4* node;
-    u64 field_0x10;
-    void* filter;
-    bool field_0x20;
-    UnkShapeFilter_d57fd4(UnkTestedCollider_d57fd4* n, void* f)
-        : vtable(g_unk_7101aa8898 + 2), node(n), field_0x10(0), filter(f), field_0x20(false) {}
-};
-
 struct UnkTileGroup;
 struct UnkTileQueryShape;
 struct UnkTileVisitor;
@@ -109,7 +97,8 @@ UnkColliderResult fn_7100d57fd4(void* a, void* b, UnkCollider* collider, void* c
         self->UpdateBounds();
     if (self->maxX >= box->minX && self->minX <= box->maxX && self->maxY >= box->minY && self->minY <= box->maxY) {
         if (d) {
-            UnkShapeFilter_d57fd4 filter(self, d);
+            // The filter the tester calls back for each candidate (vtable g_unk_7101aa8898).
+            UnkShapeFilter_590ac filter(collider, d);
             InitSkip();
             UnkColliderResult result(g_unk_71726a4778.value);
             UnkShapeTester_A5_b68* tester = Tester();

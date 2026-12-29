@@ -7,30 +7,21 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
-#include "base/ErasedValueVector.h"
 #include "base/CountedRef.h"
 #include "base/global/CStrId.h"
 #include "base/global/UnkTwoStepStrId.h"
 #include "game/CCentralUnitAIComponent.h"
 #include "game/CCharClassShootActivatorComponent.h"
-#include "game/UnkTU341.h"
+#include "game/UnkCallbackSetGrow.h"
 #include "types.h"
 
 using base::global::StringPoolEntry;
 
-struct UnkGrowSetBase_ovb0126 {
-    char* vtable;
-    OwnedErasedValueVector path;
-    u32 field_0x30;
-
-    UnkGrowSetBase_ovb0126() : vtable(reinterpret_cast<char*>(g_unk_7101a20998) + 0x10), field_0x30(0) {}
-};
-
-struct UnkGrowSet_ovb0126 : UnkGrowSetBase_ovb0126 {
+struct UnkGrowSet_ovb0126 : UnkGrownSetBase {
     base::CountedRef owner;
 
     UnkGrowSet_ovb0126() {
-        vtable = reinterpret_cast<char*>(g_unk_7101a33fa0) + 0x10;
+        vtable = &g_unk_7101a33fa0[2];
         owner.ptr = nullptr;
     }
 };

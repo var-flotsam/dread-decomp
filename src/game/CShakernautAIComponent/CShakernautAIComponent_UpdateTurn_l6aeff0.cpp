@@ -17,6 +17,7 @@
 #include "game/UnkTU2577.h"
 #include "game/behaviortree/CSetAnimDependsOnDirAction.h"
 #include "game/behaviortree/CSwitchBetweenAIModesAction.h"
+#include "game/behaviortree/UnkOptVec3_l5a5b98.h"
 #include "game_s2/UnkParams.h"
 #include "reflected/CCharClassIgnoreAttackTrack.h"
 #include "types.h"
@@ -36,20 +37,15 @@ void fn_7101101c44(UnkAI_l101c44* self, f32 dt, bool flag);
 bool fn_71006af438(UnkShakernautAI_l6a6eac* self, const Vector3* target, bool* out);
 bool fn_71006af848(UnkShakernautAI_b65a4* self);
 
+static inline void Set(UnkOptVec3_l5a5b98* direction, const Vector3& v) {
+    direction->value = v;
+    direction->has = true;
+}
+
 // A direction that may be unset: its value and flag.
-struct UnkOptVec3Data_l6aeff0 {
-    Vector3 value;
-    bool set;
-
-    void Set(const Vector3& v) {
-        value = v;
-        set = true;
-    }
-};
-
 // The optional wrapper: constructing it clears the value and the flag (up to the flag, 13 bytes).
-struct UnkOptVec3_l6aeff0 : UnkOptVec3Data_l6aeff0 {
-    UnkOptVec3_l6aeff0() : UnkOptVec3Data_l6aeff0() {}
+struct UnkOptVec3_l6aeff0 : UnkOptVec3_l5a5b98 {
+    UnkOptVec3_l6aeff0() : UnkOptVec3_l5a5b98() {}
 };
 
 // The block handed to the movement (fn_71010c7e6c) to turn it.
@@ -74,7 +70,7 @@ struct UnkMoveParamsHead_l6aeff0 {
 };
 
 // The whole block: another optional vector follows the head at +0x44, and the flags after it use its tail padding.
-struct UnkMoveParams_l6aeff0 : UnkMoveParamsHead_l6aeff0, UnkOptVec3Data_l6aeff0 {
+struct UnkMoveParams_l6aeff0 : UnkMoveParamsHead_l6aeff0, UnkOptVec3_l5a5b98 {
     u8 pad_0x51;
     bool field_0x52;
 
@@ -84,7 +80,7 @@ struct UnkMoveParams_l6aeff0 : UnkMoveParamsHead_l6aeff0, UnkOptVec3Data_l6aeff0
         field_0x3f = false;
         field_0x41 = false;
         field_0x52 = false;
-        new (static_cast<UnkOptVec3Data_l6aeff0*>(this)) UnkOptVec3_l6aeff0();
+        new (static_cast<UnkOptVec3_l5a5b98*>(this)) UnkOptVec3_l6aeff0();
         kind = 1;
     }
 };
@@ -172,9 +168,9 @@ void fn_71006aeff0(UnkShakernautAI_l6aeff0* self, f32 dt, bool flag) {
         auto* movement = static_cast<UnkShakernautMovement_l6aeff0*>(self->owner->field_0x218);
         UnkNavTurnParams_l6aeff0 turn;
         UnkMoveParams_l6aeff0 move;
-        move.dir.Set(-movement->Direction());
+        Set(&move.dir, -movement->Direction());
         fn_71010c7e6c(reinterpret_cast<UnkEffectSink*>(movement), &move, 0);
-        turn.dir.Set(-movement->Direction());
+        Set(&turn.dir, -movement->Direction());
         fn_71006f4b0c(self->owner->field_0x298, &turn, 0);
         movement->SetLastDirection(-movement->Direction());
         self->turn_pending = false;

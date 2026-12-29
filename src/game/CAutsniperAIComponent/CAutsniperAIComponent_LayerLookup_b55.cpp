@@ -4,6 +4,7 @@
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/CAutsniperAIComponent.h"
+#include "game/UnkAnimTreeNodeMap.h"
 #include "game/animtree/CLayerNode.h"
 #include "types.h"
 
@@ -11,16 +12,9 @@ using base::reflection::ReflectedObject;
 
 struct UnkLayerNode;
 
-struct UnkNodeMapB55 {
-    u8 pad_0x0[0x78];
-    ReflectedObject** values;  // 0x78
-    u64* keys;               // 0x80
-    u32 count;               // 0x88
-};
-
 struct UnkTreeB55 {
     u8 pad_0x0[0x40];
-    UnkNodeMapB55* map;  // 0x40
+    UnkAnimTreeNodeMap* map;  // 0x40
 };
 
 struct UnkOwnerB55 {
@@ -33,22 +27,13 @@ struct UnkSelfB55 {
     UnkOwnerB55* owner;  // 0x30
 };
 
-static inline ReflectedObject** Find(UnkNodeMapB55* map, const u64& key) {
-    for (u64 i = 0; i != map->count; ++i) {
-        if (map->keys[i] == key) {
-            return &map->values[i];
-        }
-    }
-    return map->values + map->count;
-}
-
 static inline void ForwardToLayer(UnkSelfB55* self, f32 value) {
     UnkTreeB55* tree = self->owner->tree;
     if (tree == nullptr) {
         return;
     }
-    UnkNodeMapB55* map = tree->map;
-    ReflectedObject** it = Find(map, g_unk_71726bfcb0);
+    UnkAnimTreeNodeMap* map = tree->map;
+    ReflectedObject** it = map->Find(g_unk_71726bfcb0);
     if (it == map->values + map->count) {
         return;
     }

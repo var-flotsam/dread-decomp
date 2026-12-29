@@ -2,6 +2,7 @@
 // block. Fields the file's version does not have yet get their defaults. Answers whether the id is a stream.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkAtkRef.h"
+#include "game/UnkAtkRefTable.h"
 #include "types.h"
 
 struct UnkAtkNamedTable;
@@ -44,19 +45,14 @@ struct UnkAtkTrackBlock_l210c34 {
     }
 };
 
-struct UnkAtkTrackTable_l210c34 {
-    u32 count;
-    UnkAtkRef items[1];
-
-    const UnkAtkTrackBlock_l210c34* Get(u32 index) const {
-        if (index >= count)
-            return nullptr;
-        if (items[index].type != 0x220e)
-            return nullptr;
-        return reinterpret_cast<const UnkAtkTrackBlock_l210c34*>(reinterpret_cast<const u8*>(this) +
-                                                                 items[index].offset);
-    }
-};
+static inline const UnkAtkTrackBlock_l210c34* GetTrack(const UnkAtkRefTable* table, u32 index) {
+    if (index >= table->count)
+        return nullptr;
+    if (table->refs[index].type != 0x220e)
+        return nullptr;
+    return reinterpret_cast<const UnkAtkTrackBlock_l210c34*>(reinterpret_cast<const u8*>(table) +
+                                                             table->refs[index].offset);
+}
 
 struct UnkAtkStreamBlock_l210c34 {
     u16 track_flags;
@@ -110,7 +106,7 @@ struct UnkAtkInfoReader_l210c34 {
 const UnkAtkNamedRecord2* fn_710120fc5c(const UnkAtkNamedTable* table, const char* name);
 u32 fn_710120ff8c(const UnkAtkNamedRecord2* record);
 const UnkAtkStreamBlock_l210c34* fn_710120ffbc(const UnkAtkNamedRecord2* record);
-const UnkAtkTrackTable_l210c34* fn_7101210480(const UnkAtkStreamBlock_l210c34* block);
+const UnkAtkRefTable* fn_7101210480(const UnkAtkStreamBlock_l210c34* block);
 const void* fn_71012104a0(const UnkAtkBlockRefOwner* self);
 const UnkAtkSend_l210c34* fn_71012104cc(const UnkAtkStreamBlock_l210c34* block);
 
@@ -155,13 +151,13 @@ bool fn_7101210c34(const UnkAtkInfoReader_l210c34* self, const char* name, UnkAt
     const u32 file_type = block->file_type;
     info->file_type = has_file_type ? file_type : static_cast<u32>(-1);
 
-    const UnkAtkTrackTable_l210c34* tracks = fn_7101210480(block);
+    const UnkAtkRefTable* tracks = fn_7101210480(block);
     if (tracks == nullptr)
         return true;
 
     const u32 track_count = tracks->count;
     for (u32 i = 0; i < 8 && i < track_count; ++i) {
-        const UnkAtkTrackBlock_l210c34* track = tracks->Get(i);
+        const UnkAtkTrackBlock_l210c34* track = GetTrack(tracks, i);
         info->tracks[i].volume = track->volume;
         info->tracks[i].pan = track->pan;
         info->tracks[i].span = track->span;

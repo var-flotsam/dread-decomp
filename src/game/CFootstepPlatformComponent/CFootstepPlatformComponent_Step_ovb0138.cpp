@@ -11,6 +11,7 @@
 #include "game/CAbilityShinespark.h"
 #include "game/CFootstepPlatformComponent.h"
 #include "game/CSamusMagnetGloveMovementState/CParams.h"
+#include "game/UnkFootstepMovement.h"
 #include "game/UnkFootstepStatic_b45a2.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTU1501.h"
@@ -22,24 +23,10 @@ using base::reflection::ReflectedObject;
 struct UnkPlayer;
 struct UnkAbility;
 struct UnkAbilitySet;
-struct UnkFootstepMode;
-
-struct UnkStepMode_ovb0138 {
-    u8 pad_0x0[0x10];
-    u32 kind;
-};
-
-struct UnkStepMovement_ovb0138 {
-    u8 pad_0x0[0x2d08];
-    UnkStepMode_ovb0138* mode;
-    u8 pad_0x2d10[0x8];
-    u32 count;
-    UnkStepMode_ovb0138* modes[1];
-} __attribute__((packed));
 
 struct UnkStepPlayer_ovb0138 {
     u8 pad_0x0[0x208];
-    UnkStepMovement_ovb0138* movement;
+    UnkFootstepMovement* movement;
     u8 pad_0x210[0x2e0 - 0x210];
     UnkAbilitySet* abilities;
 };
@@ -88,14 +75,14 @@ static inline ReflectedObject* PlayerAbility(const base::global::CStrId& (*id)()
 }
 
 // The mode of the given kind (as fn_71007e8744 in CFootstepPlatformComponent.cpp finds it).
-static inline UnkStepMode_ovb0138* FindMode(UnkStepMovement_ovb0138* movement, u32 kind) {
-    UnkStepMode_ovb0138** it = movement->modes;
+static inline UnkFootstepMode* FindMode(UnkFootstepMovement* movement, u32 kind) {
+    UnkFootstepMode** it = movement->modes;
     u64 size = (u64)movement->count << 3;
     // the byte size, not the count, is tested for zero and counted down to zero
     asm("" : "+r"(size));
     if (size != 0) {
         do {
-            UnkStepMode_ovb0138* mode = *it;
+            UnkFootstepMode* mode = *it;
             if (mode->kind == kind)
                 return mode;
             ++it;
@@ -117,11 +104,11 @@ u32 fn_71007e81a0(UnkFootstepPlatform_ovb0138* self, UnkStepEvent_ovb0138* event
         if (charge && charge->state == 4)
             return 0;
     }
-    if (UnkStepMovement_ovb0138* movement = Player()->movement) {
+    if (UnkFootstepMovement* movement = Player()->movement) {
         u32 kind = fn_71009a60fc();
         if (kind <= 14) {
-            UnkStepMode_ovb0138* mode = FindMode(movement, kind);
-            if (mode && movement->mode == mode && fn_71009ae798(reinterpret_cast<UnkFootstepMode*>(mode)))
+            UnkFootstepMode* mode = FindMode(movement, kind);
+            if (mode && movement->mode == mode && fn_71009ae798(mode))
                 return 0;
         }
         if (fn_71009e12d0(movement))

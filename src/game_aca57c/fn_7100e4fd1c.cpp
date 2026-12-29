@@ -5,9 +5,9 @@
 #include <new>
 
 #include "base/UnkCloneRecords.h"
-#include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "base/global/UnkTwoStepStrId.h"
+#include "game/UnkIdVector.h"
 #include "game/UnkTU2563.h"
 #include "types.h"
 
@@ -18,34 +18,16 @@ using base::global::StringPool;
 // after the decrement).
 using UnkReleasedStrId = UnkStrIdTwoStep;
 
-struct UnkReleasedStrIdArray {
-    UnkReleasedStrId* data;
-    u32 count;
-    u32 capacity;
-    u32 step;
-    bool field_0x14;
-    u32 flags;
-    base::IAllocator* allocator;
-
-    ~UnkReleasedStrIdArray() {
-        if (data) {
-            for (u64 i = 0; i < count; ++i)
-                data[i].~UnkReleasedStrId();
-            count = 0;
-            allocator->Free(data);
-            capacity = 0;
-        }
-    }
-
-    // The out-of-line Reserve takes the header's vector of string ids, which has this layout.
-    void Reserve(u32 n) { fn_710000542c(reinterpret_cast<base::UnkStrIdVec*>(this), n); }
-};
+// The out-of-line Reserve takes the header's vector of string ids, which has this layout.
+static inline void Reserve(UnkIdVector* self, u32 n) {
+    fn_710000542c(reinterpret_cast<base::UnkStrIdVec*>(self), n);
+}
 
 struct UnkIdsRecord60 {
     u32 field_0x0[10];
     UnkReleasedStrId id_0x28;
     UnkReleasedStrId id_0x30;
-    UnkReleasedStrIdArray ids;
+    UnkIdVector ids;
 
     __attribute__((always_inline)) ~UnkIdsRecord60() {}
 };
@@ -63,7 +45,7 @@ void fn_7100e4fd1c(UnkIdsRecord60* self, const UnkIdsRecord60* other) {
     self->id_0x30.data = data;
     if (empty != data)
         ++data->ref_count;
-    UnkReleasedStrIdArray* ids = &self->ids;
+    UnkIdVector* ids = &self->ids;
     ids->data = nullptr;
     ids->count = 0;
     ids->capacity = 0;
@@ -71,7 +53,7 @@ void fn_7100e4fd1c(UnkIdsRecord60* self, const UnkIdsRecord60* other) {
     ids->field_0x14 = other->ids.field_0x14;
     ids->flags = other->ids.flags;
     ids->allocator = other->ids.allocator;
-    ids->Reserve(other->ids.capacity);
+    Reserve(ids, other->ids.capacity);
     for (const UnkReleasedStrId *it = other->ids.data, *end = it + other->ids.count; it != end; ++it) {
         u32 n = ids->count;
         u32 new_capacity = ids->capacity;
@@ -80,7 +62,7 @@ void fn_7100e4fd1c(UnkIdsRecord60* self, const UnkIdsRecord60* other) {
         if ((s32)n >= (s32)new_capacity)
             for (;;) {
             }
-        ids->Reserve(new_capacity);
+        Reserve(ids, new_capacity);
         // A bitwise copy of the id (the original reloads the count after it), then the reference.
         UnkReleasedStrId* slot = &ids->data[ids->count];
         StringPoolEntry* d = it->data;
@@ -96,8 +78,7 @@ void fn_7100e4a1d0(UnkIdsRecord60* self) { self->~UnkIdsRecord60(); }
 // Move-assignment: copies the words, releases and takes over each id (leaving the pool's empty
 // string), and unless assigning to itself, releases the ids in the array and takes over the
 // other's array (the old storage is not freed).
-static inline void MoveAssign(UnkReleasedStrIdArray* self,
-                                                            UnkReleasedStrIdArray* other) {
+static inline void MoveAssign(UnkIdVector* self, UnkIdVector* other) {
     if (self != other) {
         for (u64 i = 0; i < self->count; ++i)
             self->data[i].~UnkReleasedStrId();

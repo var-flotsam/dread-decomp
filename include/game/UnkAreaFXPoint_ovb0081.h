@@ -1,6 +1,6 @@
 #pragma once
 
-// UnkAreaFXPoint_ovb0081: one definition for the 2 sources that each wrote it out.
+// UnkAreaFXPoint_ovb0081: one definition for the sources that each wrote it out.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CAreaFXComponent.h"
 #include "types.h"

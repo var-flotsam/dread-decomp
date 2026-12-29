@@ -7,10 +7,9 @@
 #include "../../game_s7/UnkIter.h"
 #include "base/global/CRntFile.h"
 #include "base/global/CStrId.h"
-#include "game/CAbilityGhostAura.h"
-#include "game/CAnimationComponent.h"
 #include "game/PropertyBag.h"
 #include "game/UnkActionSend.h"
+#include "game/UnkAnimationLink.h"
 #include "game/UnkTU56.h"
 #include "game_s2/WeakHandle.h"
 #include "types.h"
@@ -41,36 +40,11 @@ struct UnkOwner_l3308b0 {
     UnkActor_l3308b0* actor;  // 0x30
 };
 
-// A listener on an animation: the callback with its context, and the weak handle of what it listens to.
-struct UnkLink_l3308b0 {
-    u8 pad_0x0[0x8];
-    void* context;
-    void (*callback)();
-    UnkWeakRef ref;  // 0x18
-
-    // Stops listening to the animation the handle points at, and drops the handle.
-    void Detach() {
-        if (WeakHandle* h = ref.handle) {
-            if (UnkWeakTarget* target = h->target)
-                fn_710117b3f0(target, this);
-            ResetRef(&ref.handle);
-        }
-    }
-    // Listens to `animation` instead.
-    void Attach(UnkWeakTarget* animation) {
-        Detach();
-        if (animation) {
-            fn_7100316018(animation, &ref);
-            fn_710117b3e8(ref.handle ? ref.handle->target : nullptr, this);
-        }
-    }
-};
-
 struct UnkShinespark_l3308b0 {
     u8 pad_0x0[0xc0];
     UnkOwner_l3308b0* owner;  // 0xc0
     u8 pad_0xc8[0x3d8 - 0xc8];
-    UnkLink_l3308b0 link;  // 0x3d8
+    UnkAnimationLink link;  // 0x3d8
     u8 pad_0x3f8[0x438 - 0x3f8];
     u64 launch;  // 0x438, -1 when not chosen
 };

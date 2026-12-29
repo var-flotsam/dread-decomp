@@ -8,6 +8,7 @@
 #include "game/CAbility.h"
 #include "game/CAbilitySonar.h"
 #include "game/CGameObject.h"
+#include "game/UnkAbilityMember.h"
 #include "game/UnkModelManager.h"
 #include "game/UnkTU2739.h"
 #include "game/UnkTU32.h"
@@ -55,20 +56,12 @@ struct UnkSonarValueHolder_l334e24 {
 };
 static_assert(sizeof(UnkSonarValueHolder_l334e24) == 0x70, "holder size");
 
-struct UnkSonarMember_l334e24 {
-    void** vtable;
-    u64 field_0x8;
-    u64 field_0x10;
-    u64 field_0x18;
-    u32 field_0x20;
-
-    void Destroy() {
-        vtable = &g_unk_7101a22650[2];
-        field_0x20 = 0;
-        field_0x10 = 0;
-        field_0x18 = 0;
-    }
-};
+static inline void Destroy(UnkAbilityMember* member) {
+    member->vtable = &g_unk_7101a22650[2];
+    member->field_0x20 = 0;
+    member->field_0x10 = 0;
+    member->field_0x18 = 0;
+}
 
 // base::global::CRntVector's layout, of counted references.
 struct UnkSonarTargetList_l334e24 {
@@ -98,7 +91,7 @@ struct UnkSonarTargetList_l334e24 {
 struct UnkAbilitySonar_l334e24 {
     void** vtable;
     u64 field_0x8;
-    UnkSonarMember_l334e24 member;  // 0x10
+    UnkAbilityMember member;  // 0x10
     u8 pad_0x38[0xe8 - 0x38];
     UnkSonarValueHolder_l334e24 holders[6];  // 0xe8
     u8 pad_0x388[0x390 - 0x388];
@@ -145,6 +138,6 @@ void fn_7100334e24(UnkAbilitySonar_l334e24* self) {
     self->vtable = &g_unk_7101a223f8[2];
     for (int i = 5; i >= 0; --i)
         self->holders[i].Destroy();
-    self->member.Destroy();
+    Destroy(&self->member);
     fn_7101043934(reinterpret_cast<UnkCameraCtrl_ovb0049*>(self));
 }

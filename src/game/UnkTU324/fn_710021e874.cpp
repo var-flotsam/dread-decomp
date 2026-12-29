@@ -6,18 +6,10 @@
 #include "game/UnkRefObj.h"
 #include "game/UnkTU324.h"
 #include "game/media/CMediaStream.h"
+#include "game/media/UnkMedia324.h"
 #include "types.h"
 #include "base/global/timeline/CEvent.h"
 
-
-
-struct UnkMovieWordRing_b0217 {
-    void** vtable;
-    u32* read;
-    u32* write;
-    u64 count;
-    u32 entries[64];
-};
 
 struct UnkMediaObject_b0217 {
     void** vtable;
@@ -36,7 +28,7 @@ struct UnkMediaObject_b0217 {
     nn::os::MutexType lock;           // 0x960
     u8 event_0x980[0x10];
     nn::os::MutexType command_lock;   // 0x990
-    UnkMovieWordRing_b0217 commands;  // 0x9b0
+    UnkMovieWordRing324 commands;  // 0x9b0
 };
 
 static_assert(__builtin_offsetof(UnkMediaObject_b0217, list_0x6d0) == 0x6d0, "layout");

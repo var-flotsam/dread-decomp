@@ -2,7 +2,7 @@
 // constructor it clears the acquired flag, sets an empty string id, builds the state machine with its four
 // states, the registry map, two tunables and the timeline listener.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
-#include "base/StateMachine.h"
+#include "base/UnkCallbackStateFields.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkReflStatics.h"
 #include "game/CMapAcquisitionComponent.h"
@@ -15,31 +15,13 @@ using base::global::CStrId;
 extern void* g_unk_7101a921c0[];  // the states' vtable
 void fn_7100a87f5c(char* self);  // base::refl_StrIdListCtor<..>, instantiated in src/clones
 
-struct UnkMapMachine_la84d78;
-
-struct UnkMapState_la84d78 {
-    void** vtable;
-    UnkMapMachine_la84d78* machine;
-    u32 id;
-    u64 field_0x18;
-    u64 field_0x20;
-    u32 field_0x28;
-    u32 field_0x2c;
-    base::StateCallback field_0x30;
-    base::StateCallback field_0x40;
-    base::StateCallback field_0x50;
-    u64 field_0x60;
-    u64 field_0x68;
-};
-static_assert(sizeof(UnkMapState_la84d78) == 0x70, "layout");
-
 struct UnkMapMachine_la84d78 {
     void** vtable;
     void* owner;
-    UnkMapState_la84d78* current;
-    UnkMapState_la84d78* previous;
+    UnkCallbackStateFields* current;
+    UnkCallbackStateFields* previous;
     u32 count;
-    u32 states[0x20];  // UnkMapState_la84d78* entries, 4-byte aligned
+    u32 states[0x20];  // UnkCallbackStateFields* entries, 4-byte aligned
     u32 pending;
     bool busy;
     bool field_0xa9;
@@ -52,7 +34,7 @@ struct UnkMapAcquisition_la84d78 {
     bool acquired;                     // 0x539
     CStrId name;                       // 0x540
     UnkMapMachine_la84d78 machine;     // 0x548
-    UnkMapState_la84d78 states[4];     // 0x5f8
+    UnkCallbackStateFields states[4];  // 0x5f8
     bool field_0x7b8;
     bool field_0x7b9;
     u8 pad_0x7ba[0x7c0 - 0x7ba];
@@ -74,8 +56,8 @@ static_assert(__builtin_offsetof(UnkMapAcquisition_la84d78, machine) == 0x548, "
 static_assert(__builtin_offsetof(UnkMapAcquisition_la84d78, registry) == 0x7c0, "layout");
 static_assert(__builtin_offsetof(UnkMapAcquisition_la84d78, listener_vtable) == 0x820, "layout");
 
-static inline void InitState(UnkMapState_la84d78* state, u32 id) {
-    state->machine = nullptr;
+static inline void InitState(UnkCallbackStateFields* state, u32 id) {
+    state->owner = nullptr;
     state->id = id;
     state->field_0x18 = 0;
     state->field_0x20 = 0;
