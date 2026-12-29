@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x710002a074,1192,drafts/base/reflection/reflection_UpdateNfp_l02a074.cpp,match,100.0,0,groups3,every byte matches; and all five switch tables equal the original's (compared by hand); held: the function has an indirect jump; so the check can't verify its value table; and the reference stays in class other; which is not approved
