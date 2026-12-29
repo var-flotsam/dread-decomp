@@ -2,38 +2,17 @@
 // when the path at +0x12ac0 is active and the current node (index at +0x37fc8 into 0x120-byte entries at
 // +0x12ad4) has both links set, copies the node's point (+0x24) out and answers true.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "game/navmesh/UnkSelf_nq41.h"
 #include "types.h"
 
-struct UnkPathList_b67a4 {
-    virtual void vf_0();
-    virtual void vf_1();
-    virtual void vf_2();
-    virtual void vf_3();
-    virtual void vf_4();
-    virtual u32 vf_5();
-};
-
-struct UnkPathPoint_b67a4 {
-    f32 x, y, z;
-};
-
-struct UnkPathNode_b67a4 {
-    u8 pad_0x0[0x1a];
-    s16 field_0x1a;
-    u8 pad_0x1c[0x8];
-    UnkPathPoint_b67a4 point;  // 0x24
-    u8 pad_0x30[0x6];
-    s16 field_0x36;
-    u8 pad_0x38[0xe8];
-};
-
-bool fn_7100707df4(char* self, UnkPathPoint_b67a4* out) {
-    char* path = self + 0x12ac0;
-    if (*path) {
-        u32* index = (u32*)(self + 0x37fc8);
-        if (*index < ((UnkPathList_b67a4*)(path + 8))->vf_5()) {
+bool fn_7100707df4(char* self_, UnkPathPoint_b67a4* out) {
+    UnkSelf_nq41* self = reinterpret_cast<UnkSelf_nq41*>(self_);
+    if (self->path_0x12ab8.field_0x8) {
+        u32* index = &self->field_0x37fc8;
+        UnkPathList_b67a4* list = &self->path_0x12ab8.field_0x10;
+        if (*index < list->vf_5()) {
             u32 i = *index;
-            UnkPathNode_b67a4* nodes = (UnkPathNode_b67a4*)(self + 0x12ad4);
+            UnkPathNode_b67a4* nodes = list->nodes;
             if (nodes[i].field_0x1a != -1 && nodes[i].field_0x36 != -1) {
                 // Copied as a word pair (the original stores the low 8 bytes first).
                 const UnkPathPoint_b67a4* p = &nodes[i].point;

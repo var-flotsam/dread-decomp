@@ -2,6 +2,7 @@
 // run, or asks the run's state machine for the next level.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkCountedArray.h"
+#include "game/UnkRushLevelTime.h"
 #include "game/UnkRushTunable_ldca36c.h"
 #include "game/UnkTU2544.h"
 #include "types.h"
@@ -86,12 +87,6 @@ static inline void RequestState_ldca36c(UnkSmMachine_ldca36c* self, u32 id) {
 }
 
 // The survival run, as far as this function touches it.
-struct UnkScoreRow_ldca36c {
-    f32 field_0x0;
-    f32 field_0x4;
-    f32 field_0x8;
-};
-
 struct UnkSurvivalRun_ldca36c {
     void** vtable;
     UnkSmMachine_ldca36c machine;  // 0x8
@@ -103,7 +98,7 @@ struct UnkSurvivalRun_ldca36c {
     u8 pad_0xd4[0x100 - 0xd4];
     u32 level;  // 0x100
     u8 pad_0x104[0x998 - 0x104];
-    UnkScoreRow_ldca36c scores[13];  // 0x998: one row a level
+    UnkRushLevelTime scores[13];  // 0x998: one row a level
     u8 pad_0xa34[4];
     f64 field_0xa38;
 };
@@ -121,7 +116,7 @@ void fn_7100dca36c(UnkSurvivalConfiguration_b46a3* configuration) {
     UnkSurvivalRun_ldca36c* self = reinterpret_cast<UnkSurvivalRun_ldca36c*>(configuration);
     f32 f = (f32)self->field_0xa38;
     // Truncates toward zero.
-    self->scores[(s32)self->level].field_0x0 = f > 0.0f ? __builtin_floorf(f) : __builtin_ceilf(f);
+    self->scores[(s32)self->level].time = f > 0.0f ? __builtin_floorf(f) : __builtin_ceilf(f);
     fn_7100dcca90(reinterpret_cast<UnkRush_dcca90*>(self));
     if (self->flag_0xba) {
         fn_7100dccd90(reinterpret_cast<UnkBossRush_dccd90*>(self));

@@ -16,6 +16,7 @@
 #include "game/UnkGuiRoot.h"
 #include "game/UnkItemProperties.h"
 #include "base/UnkCountedArray.h"
+#include "game/UnkRushLevelTime.h"
 #include "game/UnkTU0.h"
 #include "game/UnkTU23.h"
 #include "game/UnkTU2544.h"
@@ -194,7 +195,8 @@ struct UnkRush_b0195 {
     u8 pad_0x104[4];
     UnkRefObject* ref_0x108;
     u8 field_0x110[13][0xa8];
-    u8 pad_0x998[0xa38 - 0x998];
+    UnkRushLevelTime levels[13];  // 0x998
+    u8 pad_0xa34[4];
     f64 field_0xa38;
     s32 field_0xa40;
     union {
@@ -358,16 +360,6 @@ void fn_7100dcdc2c(UnkRush_b0195* self) {
     fn_7101053850(effects, reinterpret_cast<UnkVec_710048a194*>(v), 1, 0.3f, 1.0f);
 }
 
-struct UnkRushScoreRow_b0195 {
-    u8 pad_0x0[0x998];  // rows of 12 bytes start at +0x998, viewed from the object start
-    f32 field_0x998;
-    f32 field_0x99c;
-    f32 field_0x9a0;
-};
-static inline UnkRushScoreRow_b0195* ScoreRowAt_b0195(UnkRush_b0195* self, s32 index) {
-    return reinterpret_cast<UnkRushScoreRow_b0195*>(reinterpret_cast<char*>(self) + 0xc * (s64)index);
-}
-
 void fn_7100dcc110(UnkRush_b0195* self) {
     ++self->count_0xc74;
     if (self->flag_0xb8 && self->flag_0xbb) {
@@ -376,8 +368,8 @@ void fn_7100dcc110(UnkRush_b0195* self) {
         fn_7100dcc404(self, flag, true, false);
         return;
     }
-    UnkRushScoreRow_b0195* row = ScoreRowAt_b0195(self, (s32)self->level);
-    row->field_0x9a0 = row->field_0x99c;
+    UnkRushLevelTime* row = &self->levels[(s32)self->level];
+    row->field_0x8 = row->field_0x4;
     if (self->flag_0xb8) {
         bool flag = self->flag_0xba;
         if (flag)
