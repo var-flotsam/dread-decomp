@@ -9,6 +9,7 @@
 #include "game/UnkGameManager.h"
 #include "game/UnkItemProperties.h"
 #include "game/UnkTU1645.h"
+#include "reflected/CAutofocusAimCameraCtrl.h"
 #include "types.h"
 
 using base::reflection::ReflectedObject;
@@ -46,7 +47,7 @@ u64 CSamusGunComponent_GetPrimaryWeaponKey(UnkEnergyGun_ovb0070* self) {
         if (CCameraComponent* player = fn_7100defcec(g_unk_7101d47310)) {
             ReflectedObject* object = fn_71010e37f4(player);
             if (object && fn_710009d50c(object->refl_GetDynamicClass(), fn_7100720464()) &&
-                !reinterpret_cast<const bool*>(object)[0x240]) {
+                !reinterpret_cast<const CAutofocusAimCameraCtrl*>(object)->field_0x240) {
                 if (self->field_0x128) {
                     UnkInventory* inv = self->owner->inventory;
                     if (!inv || !fn_71011428bc(inv, GetQualifiedId_ovb0070(g_unk_717275ac58)))

@@ -4,13 +4,15 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/reflection/UnkReflTypedPtr.h"
 #include "base/reflection/UnkReflValue.h"
+#include "reflected/CMorphBallMovement/CTunableMorphBallMovement.h"
 #include "types.h"
 
 using base::reflection::UnkReflValue;
 
 UnkReflValue fn_710094ffe4(void*, char* obj, UnkReflValue* const* args) {
     UnkReflValue* arg = args[0];
-    char* target = static_cast<char*>(reinterpret_cast<base::reflection::UnkReflTypedPtr*>(obj)->ptr);
+    auto* target = static_cast<CMorphBallMovement::CTunableMorphBallMovement*>(
+        reinterpret_cast<base::reflection::UnkReflTypedPtr*>(obj)->ptr);
     const f32* in;
     if (arg->by_reference == 1 || arg->type->m_size > 8)
         in = reinterpret_cast<const f32*>(arg->data);
@@ -21,7 +23,7 @@ UnkReflValue fn_710094ffe4(void*, char* obj, UnkReflValue* const* args) {
     f32 out = 0.1f;
     if (!(v <= 0.1f))
         out = lo;
-    *reinterpret_cast<f32*>(target + 0x5c) = out;
+    target->field_0x5c = out;
     UnkReflValue r;
     r.data = nullptr;
     r.type = nullptr;

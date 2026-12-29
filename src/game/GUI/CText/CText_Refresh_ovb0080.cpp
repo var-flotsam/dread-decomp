@@ -6,6 +6,7 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "base/math/CVector.h"
+#include "game/UnkFrameOwner.h"
 #include "game/UnkGuiDisplayObject.h"
 #include "game/UnkGuiFrames.h"
 #include "game/UnkGuiRoot.h"
@@ -63,7 +64,7 @@ void fn_7100b86de8(UnkText_b0080* self, void* font, const UnkTextValue_b0080* va
     fn_71011bab10(*root, &self->object, frame);
     UnkLabelTextObject* object = self->object;
     object->font = font;
-    fn_71001c3ec0(object->node, static_cast<char*>(font) + 0x18);
+    fn_71001c3ec0(object->node, &static_cast<UnkFrameOwner*>(font)->source);
     object->field_0x11b = true;
     object = self->object;
     const s32* v = value->value;

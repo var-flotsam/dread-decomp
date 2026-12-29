@@ -6,6 +6,7 @@
 
 #include "base/math/Matrix44.h"
 #include "base/global/CRntVector.h"
+#include "game/UnkParticleEmitter.h"
 #include "game/UnkTU54.h"
 #include "types.h"
 
@@ -42,7 +43,7 @@ void fn_710016c760(UnkSceneMatrixNode* self, UnkSceneEntryOwner* owner, const vo
     self->vtable = unk_7101a1db18 + 0x10;
     self->owner = owner;
     if (!owner->entries) {
-        u32 n = *reinterpret_cast<const u32*>(owner->scene + 0x38c);
+        u32 n = reinterpret_cast<const UnkParticleEmitter*>(owner->scene)->field_0x38c;
         u64 size = (u64)n * sizeof(UnkSceneEntry_UnkSceneMatrixNode);
         UnkSceneEntry_UnkSceneMatrixNode* p = static_cast<UnkSceneEntry_UnkSceneMatrixNode*>(AllocateArray(size, 0x1a));
         if (n) {

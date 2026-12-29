@@ -8,6 +8,7 @@
 #include "base/reflection/ReflectedAttributes.h"
 #include "base/reflection/UnkReflTypedPtr.h"
 #include "base/reflection/UnkReflValue.h"
+#include "game/UnkModelUpdater_ovb0032.h"
 #include "game/UnkTU218.h"
 #include "types.h"
 
@@ -56,7 +57,8 @@ UnkReflValue fn_7101174880(void*, char* obj, UnkReflValue* const* args) {
 // when it did, else 0.
 UnkReflValue fn_71011745dc(void*, char* obj, UnkReflValue* const* args) {
     UnkReflValue* arg = args[0];
-    char* target = static_cast<char*>(reinterpret_cast<base::reflection::UnkReflTypedPtr*>(obj)->ptr);
+    auto* target =
+        static_cast<UnkModelUpdater_ovb0032*>(reinterpret_cast<base::reflection::UnkReflTypedPtr*>(obj)->ptr);
     void* stream;
     if (!arg->type)
         stream = nullptr;
@@ -69,11 +71,11 @@ UnkReflValue fn_71011745dc(void*, char* obj, UnkReflValue* const* args) {
     CRntFile_ReadFormat(stream, "sb", name, &flag);
     s32& done = *reinterpret_cast<s32*>(name);
     s32 v = 0;
-    if (*reinterpret_cast<char**>(target + 0x50)) {
+    if (target->model) {
         u64 hash;
         fn_710006663c(&hash, name);
-        if (char* c = *reinterpret_cast<char**>(target + 0x50))
-            fn_7100199420(*reinterpret_cast<void**>(*reinterpret_cast<char**>(c + 0x138) + 0x78), &hash, flag);
+        if (UnkModel_ovb0032* model = target->model)
+            fn_7100199420(model->slots->parts, &hash, flag);
         v = 1;
     }
     done = v;

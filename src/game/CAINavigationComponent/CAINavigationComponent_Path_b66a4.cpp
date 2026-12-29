@@ -26,12 +26,22 @@ struct UnkNavHead_b66a4 {
 
 struct UnkNavKind2_b66a4;
 
+struct UnkNavKind1_b66a4 {
+    u8 pad_0x0[0x12bf8];
+    UnkNavPath_b66a4 field_0x12bf8;
+};
+
+struct UnkNavKind7_b66a4 {
+    u8 pad_0x0[0x12c08];
+    UnkNavPath_b66a4 field_0x12c08;
+};
+
 struct UnkNavTable_b66a4 {
     UnkNavHead_b66a4* head;    // 0x0
-    char* kind1;               // 0x8
+    UnkNavKind1_b66a4* kind1;  // 0x8
     UnkNavKind2_b66a4* kind2;  // 0x10
     u8 pad_0x18[0x20];
-    char* kind7;  // 0x38
+    UnkNavKind7_b66a4* kind7;  // 0x38
 };
 
 struct UnkNavComponent_b66a4 {
@@ -48,9 +58,9 @@ UnkNavPath_b66a4* fn_71006f4e78(UnkNavComponent_b66a4* self) {
     {
         UnkNavRecord_b66a4* record = head->record;
         if (record->kind == 1 && table->kind1)
-            path = reinterpret_cast<UnkNavPath_b66a4*>(table->kind1 + 0x12bf8);
+            path = &table->kind1->field_0x12bf8;
         else if (record->kind == 7 && table->kind7)
-            path = reinterpret_cast<UnkNavPath_b66a4*>(table->kind7 + 0x12c08);
+            path = &table->kind7->field_0x12c08;
         else if (record->kind == 2 && table->kind2) {
             path = fn_71006fce10(table->kind2);
             if (!path)

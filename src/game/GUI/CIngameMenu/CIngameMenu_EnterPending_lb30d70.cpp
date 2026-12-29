@@ -5,6 +5,7 @@
 #include "base/DeferredSet.h"
 #include "base/global/CStrId.h"
 #include "game/GUI/CIngameMenu.h"
+#include "game/GUI/UnkGuiObjectSub_0x118.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkGuiDisplayObject.h"
 #include "game/UnkGuiRoot.h"
@@ -12,11 +13,6 @@
 #include "types.h"
 
 using base::global::CStrId;
-
-struct UnkWatched_lb30d70 {
-    u8 pad_0x0[0x18];
-    base::DeferredSet<void> set;  // 0x18
-};
 
 struct UnkContentInfo_lb30d70 {
     s32 count;
@@ -26,8 +22,8 @@ struct UnkContent_lb30d70 {
     u8 pad_0x0[0x30];
     UnkContentInfo_lb30d70** field_0x30;
 
-    UnkWatched_lb30d70* GetWatched() {
-        using Fn = UnkWatched_lb30d70* (*)(UnkContent_lb30d70*);
+    UnkGuiObjectSub_0x118* GetWatched() {
+        using Fn = UnkGuiObjectSub_0x118* (*)(UnkContent_lb30d70*);
         return (*reinterpret_cast<Fn**>(this))[0x1f8 / 8](this);
     }
 };
@@ -144,13 +140,13 @@ bool fn_7100b30d70(UnkLoadCheckPointMenu_ovb0118* menu, bool) {
             reinterpret_cast<UnkContent_lb30d70*>(fn_71011d94d4(self->current, CStrId("Content", true)));
         if (content && content->field_0x30 && (*content->field_0x30)->count >= 2 && !self->field_0x260) {
             fn_710002fd10(&g_unk_717271e8f8->field_0xca8, &g_unk_7172762fd8);
-            UnkWatched_lb30d70* watched = content->GetWatched();
+            UnkGuiObjectSub_0x118* watched = content->GetWatched();
             if (self->field_0x260) {
                 fn_71004f3ea4(self->field_0x260, &self->field_0x260);
                 self->field_0x260 = nullptr;
             }
-            self->field_0x260 = &watched->set;
-            fn_71004f3cf0(&watched->set, &self->field_0x260);
+            self->field_0x260 = &watched->field_0x18;
+            fn_71004f3cf0(&watched->field_0x18, &self->field_0x260);
             return false;
         }
     }

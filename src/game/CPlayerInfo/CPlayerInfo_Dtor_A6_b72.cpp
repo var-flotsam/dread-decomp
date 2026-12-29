@@ -12,7 +12,11 @@ struct UnkPlayerInfoElem_A6_b72 {
     void* field_0x8;
 };
 
-struct UnkPlayerInfoDtor_A6_b72;
+struct UnkPlayerInfoDtor_A6_b72 {
+    void** vtable;
+    base::UnkStrIdMember field_0x8;
+    base::global::CRntVector<UnkPlayerInfoElem_A6_b72> field_0x10;
+};
 
 template <>
 struct base::UnkDtorTraits<UnkPlayerInfoDtor_A6_b72> {
@@ -21,7 +25,7 @@ struct base::UnkDtorTraits<UnkPlayerInfoDtor_A6_b72> {
 
 struct UnkPlayerInfoVector_A6_b72 {
     static void Release(char* self) {
-        reinterpret_cast<base::global::CRntVector<UnkPlayerInfoElem_A6_b72>*>(self + 0x10)->Free();
+        reinterpret_cast<UnkPlayerInfoDtor_A6_b72*>(self)->field_0x10.Free();
     }
 };
 

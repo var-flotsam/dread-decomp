@@ -17,6 +17,7 @@
 #include "game/GUI/CDialogComposition.h"
 #include "game/GUI/CDisplayObjectContainer.h"
 #include "game/GUI/CLabel.h"
+#include "game/GUI/UnkGuiObjectSub_0x118.h"
 #include "game/UnkDlgIdData_ovb0069.h"
 #include "game/UnkDlgId_ovb0069.h"
 #include "game/UnkGuiDisplayObject.h"
@@ -93,7 +94,7 @@ struct UnkStateKey;
 struct UnkDialogClose_ovb0069 {
     void** vtable;
     u8 pad_0x8[0x28];
-    char* owner;  // 0x30
+    UnkGuiObjectSub_0x118* owner;  // 0x30
     u8 pad_0x38[0x210];
     base::DeferredSet<void>* watch;  // 0x248
     u8 pad_0x250[0x10];
@@ -118,13 +119,13 @@ void CDialogComposition_ClosePage(UnkDialogClose_ovb0069* self) {
     }
     if (Differ(self->page, CStrId("OnPageClose", true)))
         fn_7100fc9d78(g_unk_717275c380, &g_unk_71729f0180, self);
-    if (char* owner = self->owner) {
+    if (UnkGuiObjectSub_0x118* owner = self->owner) {
         base::DeferredSet<void>** slot = &self->watch;
         if (*slot) {
             fn_71004f3ea4(*slot, slot);
             *slot = nullptr;
         }
-        *slot = reinterpret_cast<base::DeferredSet<void>*>(owner + 0x18);
+        *slot = &owner->field_0x18;
         fn_71004f3cf0(*slot, slot);
     }
 }

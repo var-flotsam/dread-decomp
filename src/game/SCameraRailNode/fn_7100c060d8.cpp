@@ -4,6 +4,7 @@
 // state after it (fn_7100c060d8 and its copies), as in fn_7100c05060.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkDestructors.h"
+#include "game/UnkVariantValueHolder.h"
 #include "game/UnkVariantPair.h"
 #include "types.h"
 
@@ -60,10 +61,11 @@ void fn_7100c09ea4(char* self) { ResetArrayVariant<0x8, unk_7101aa28d8>(self); }
 
 template <char* Vtable = unk_7101aa28d8, class Record = UnkRecord58_c060d8>
 __attribute__((always_inline)) static inline void SetArrayVariant(char* self) {
-    void* value = *reinterpret_cast<void**>(self + 8);
+    auto* holder = reinterpret_cast<UnkVariantValueHolder<UnkRecordArrayVariant<Record>>*>(self);
+    void* value = holder->value;
     if (value) {
         ResetArrayVariant<0x18, Vtable, false, Record>(self);
-        *reinterpret_cast<u32*>(self + 0x68) = 2;
+        holder->payload.state = 2;
         UnkVariantPair* pair = reinterpret_cast<UnkVariantPair*>(self + 0x10);
         pair->owner = self;
         pair->value = value;

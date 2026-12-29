@@ -8,9 +8,6 @@
 #include "game/UnkFreedVectorRecord.h"
 #include "types.h"
 
-// The data pointer is a union member (no type-based alias info: it is reloaded after the
-// element's other fields are moved).
-
 UnkMovedArray<UnkFreedVectorRecord>* fn_710011eff4(UnkMovedArray<UnkFreedVectorRecord>* self,
                                                    UnkMovedArray<UnkFreedVectorRecord>* other) {
     if (self != other)

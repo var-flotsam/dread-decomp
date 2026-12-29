@@ -8,6 +8,7 @@
 #include "base/global/CRntVector.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CStrId.h"
+#include "base/snd/UnkSoundMgr.h"
 #include "game/CSwarmControllerComponent.h"
 #include "game/GUI/CAmiiboComposition.h"
 #include "game/UnkGameManager.h"
@@ -34,16 +35,6 @@ using base::global::CStrId;
 // src/game/CShotManager.cpp), updates three sound objects and reports the sound count to the
 // statistics object as "NUM_SOUNDS".
 
-// base::snd::CSoundSystem as far as its update (slot 0x28).
-struct UnkSoundMgr;
-struct UnkSoundSystem_ovb0039 {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10();
-    virtual void vf_0x18();
-    virtual void vf_0x20();
-    virtual void vf_0x28(f32 dt);
-};
 void fn_7100108290(UnkSoundMgr* self, bool enabled);
 void fn_710010829c(UnkSoundMgr* self, bool enabled);
 u32 fn_7100108288(UnkSoundMgr* self);  // the number of sounds
@@ -76,7 +67,7 @@ void CSoundManager_UpdateSoundSystemAndPruneDeadRefs(UnkSoundManager_ovb0039* se
     fn_7100108290(g_unk_7101d4d820, game_running);
     bool render_running = !fn_7100219970(g_unk_7101d47300);
     fn_710010829c(g_unk_7101d4d820, render_running);
-    reinterpret_cast<UnkSoundSystem_ovb0039*>(g_unk_7101d4d820)->vf_0x28(dt);
+    g_unk_7101d4d820->vf_0x28(dt);
 
     for (base::global::CRntVector<UnkShotWeakRef>* list = self->lists; list != self->lists + self->list_count;
          ++list) {

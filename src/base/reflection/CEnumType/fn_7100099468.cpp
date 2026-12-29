@@ -42,14 +42,23 @@ void CEnumType_DestroyAndDelete(char* self) {
 
 using UnkWordIdRecord = UnkCloneStrIdElem<UnkIdRecordOwner_0xf0, 8, 0x10, UnkCloneStrId<UnkIdRecordOwner_0xf0>>;
 
+struct UnkWordIdOwner {
+    char* vtable;
+    u8 pad_0x8[0x8];
+    base::global::CRntVector<UnkWordIdRecord> field_0x10;
+};
+
+static inline void DestroyWordIds(UnkWordIdOwner* self) {
+    self->vtable = unk_7101a1d8b8 + 0x10;
+    self->field_0x10.Free();
+}
+
 void fn_710016a714(char* self) {
-    *reinterpret_cast<char**>(self) = unk_7101a1d8b8 + 0x10;
-    reinterpret_cast<base::global::CRntVector<UnkWordIdRecord>*>(self + 0x10)->Free();
+    DestroyWordIds(reinterpret_cast<UnkWordIdOwner*>(self));
 }
 
 void fn_710016a7f8(char* self) {
-    *reinterpret_cast<char**>(self) = unk_7101a1d8b8 + 0x10;
-    reinterpret_cast<base::global::CRntVector<UnkWordIdRecord>*>(self + 0x10)->Free();
+    DestroyWordIds(reinterpret_cast<UnkWordIdOwner*>(self));
     __builtin_operator_delete(self);
 }
 

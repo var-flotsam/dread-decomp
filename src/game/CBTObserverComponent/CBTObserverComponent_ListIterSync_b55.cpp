@@ -61,13 +61,13 @@ struct UnkListVariant_b55 {
 
 template <int Tag>
 struct UnkListIter_b55 {
-    u8* node;
+    UnkIdArrayObject_b55<Tag>* node;
     UnkListVariant_b55<Tag> variant;
 
     __attribute__((always_inline)) void Sync() {
-        u8* n = node;
+        UnkIdArrayObject_b55<Tag>* n = node;
         if (n)
-            variant.SetPair(n, n + 8);
+            variant.SetPair(n, &n->items);
         else
             variant.Reset();
     }

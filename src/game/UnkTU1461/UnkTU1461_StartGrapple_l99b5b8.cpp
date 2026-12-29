@@ -9,6 +9,7 @@
 #include "base/math/Vector3.h"
 #include "game/ActionInsertRequest.h"
 #include "game/UnkActor.h"
+#include "game/UnkActor1449.h"
 #include "game/UnkMatrix44_7100078c9c.h"
 #include "game/UnkMovementParams_l978740.h"
 #include "game/UnkTU54.h"
@@ -32,7 +33,6 @@ struct UnkMovementState_l978740 {
     u8 pad_0x117;
 };
 
-struct UnkActor1449;
 struct UnkGrappleState_b9e0;
 struct UnkGrappleState_l99bab0;
 void fn_710099b9e0(UnkGrappleState_b9e0* self);
@@ -103,28 +103,6 @@ struct UnkGrappleFollower_l99b5b8 {
     u8 pad_0x0[0xb8];
     Transform xform;  // 0xb8
 };
-
-struct UnkGrappleComponent_l99b5b8 {
-    u8 pad_0x0[0x30];
-    UnkGrappleActor_l99b5b8* actor;  // 0x30
-};
-
-struct UnkGrappleMachine_l99b5b8 {
-    u8 pad_0x0[0x8];
-    UnkGrappleComponent_l99b5b8* component;  // 0x8
-};
-
-struct UnkActor1449 {
-    u8 pad_0x0[0x8];
-    UnkGrappleMachine_l99b5b8* machine;  // 0x8
-    u8 pad_0x10[0xb18 - 0x10];
-    UnkGrappleHold_l99b5b8* hold;  // 0xb18
-    u8 pad_0xb20[0xb68 - 0xb20];
-    f32 direction[3];  // 0xb68
-    u8 pad_0xb74[0xb88 - 0xb74];
-    UnkGrappleFollower_l99b5b8* follower;  // 0xb88
-};
-static_assert(__builtin_offsetof(UnkActor1449, follower) == 0xb88, "layout");
 
 // A transform made of a translation, angles and a unit scale.
 struct UnkPlacement_l99b5b8 {

@@ -17,6 +17,7 @@
 #include "game/UnkTU2702.h"
 #include "game/UnkTU315.h"
 #include "game/UnkXformNode.h"
+#include "game/UnkEmmyRegistry_b55.h"
 #include "types.h"
 
 using base::global::CStrId;
@@ -93,21 +94,12 @@ void fn_7100aa54c0(UnkWaterPlatformUsable_b0105* self) {
     }
 }
 
-struct UnkEmmyRegistry_b55;
 struct UnkScriptCaller;
 
 struct UnkEmmyEntry_b0105 {
     u8 pad_0x0[0x10];
     void* emmy;
 };
-
-#pragma pack(push, 4)
-struct UnkEmmyRegistry_b0105 {
-    u8 pad_0x0[0x8];
-    u32 count;
-    UnkEmmyEntry_b0105* items[1];  // 0xc, 4-byte aligned
-};
-#pragma pack(pop)
 
 struct UnkWaterPlatformOwner2_b0105 {
     u8 pad_0x0[0x1e0];
@@ -152,10 +144,11 @@ void fn_7100aa675c(UnkWaterPlatform2_b0105* self) {
     colour.z = 15.0f;
     colour.w = 1.0f;
     fn_710021a0b4(render, &hash, &colour);
-    UnkEmmyRegistry_b0105* registry = reinterpret_cast<UnkEmmyRegistry_b0105*>(g_unk_71726af0a8);
-    u64 bytes = (u64)registry->count * sizeof(void*);
+    UnkEmmyList_b55& list = g_unk_71726af0a8->field_0x8;
+    u64 bytes = (u64)list.count * sizeof(void*);
     // the byte size, not the count, is tested for zero
     asm("" : "+r"(bytes));
-    for (UnkEmmyEntry_b0105 **it = registry->items, **end = (UnkEmmyEntry_b0105**)((char*)it + bytes); it != end; ++it)
+    for (UnkEmmyEntry_b0105 **it = reinterpret_cast<UnkEmmyEntry_b0105**>(list.storage),
+         **end = (UnkEmmyEntry_b0105**)((char*)it + bytes); it != end; ++it)
         fn_710110fae4(*it ? (*it)->emmy : nullptr, self->block);
 }

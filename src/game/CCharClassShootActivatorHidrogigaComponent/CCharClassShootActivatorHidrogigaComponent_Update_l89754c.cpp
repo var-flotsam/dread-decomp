@@ -17,6 +17,7 @@
 #include "game/UnkBufferStringPool.h"
 #include "game/UnkTU437.h"
 #include "game/UnkTU883.h"
+#include "game/UnkWaterTriggerChange_la68480.h"
 #include "types.h"
 
 using base::math::CVector4D;
@@ -27,7 +28,6 @@ void fn_7100891690(UnkShootActivator_ovb0126* self, f32 dt);  // the base update
 struct UnkHydrogigaAI_b57a3;
 f32 fn_71005befec(char* p0);
 char* fn_71005befd8(char* p0);
-struct UnkWaterTriggerChange_la68480;
 char* fn_7100a6777c(char* p0);
 
 struct UnkSteamJetParts_b49;
@@ -60,14 +60,6 @@ struct UnkLazyLink_l89754c {
         Resolve();
         return static_cast<const UnkLinked_l89754c*>(handle.ptr);
     }
-};
-
-// The owner's AI as this component drives it.
-struct UnkShooterAI_l89754c {
-    u8 pad_0x0[0xb0];
-    UnkLazyLink_l89754c target;  // 0xb0
-    u8 pad_0xe8[0x168 - 0xe8];
-    f32 field_0x168;
 };
 
 struct UnkHydrogigaState_l89754c {
@@ -169,8 +161,8 @@ static inline bool GetHydrogiga(UnkHydrogigaAI_l89754c*& out) {
     return false;
 }
 
-static inline UnkShooterAI_l89754c* OwnerAI(UnkHydrogigaShooter_l89754c* self) {
-    return reinterpret_cast<UnkShooterAI_l89754c*>(fn_71005c1008(self->owner));
+static inline UnkWaterTriggerChange_la68480* OwnerAI(UnkHydrogigaShooter_l89754c* self) {
+    return reinterpret_cast<UnkWaterTriggerChange_la68480*>(fn_71005c1008(self->owner));
 }
 
 static inline f32 RecoveryTime(UnkHydrogigaAI_l89754c* ai) {
@@ -178,9 +170,9 @@ static inline f32 RecoveryTime(UnkHydrogigaAI_l89754c* ai) {
 }
 
 // Restarts the owner's timer, with the attack on or off.
-static inline void Restart(UnkShooterAI_l89754c* owner_ai, UnkHydrogigaAI_l89754c* ai, bool attack) {
-    owner_ai->field_0x168 = RecoveryTime(ai);
-    fn_7100a68480(reinterpret_cast<UnkWaterTriggerChange_la68480*>(owner_ai), attack);
+static inline void Restart(UnkWaterTriggerChange_la68480* owner_ai, UnkHydrogigaAI_l89754c* ai, bool attack) {
+    owner_ai->duration = RecoveryTime(ai);
+    fn_7100a68480(owner_ai, attack);
 }
 
 static inline void StopTargetAttack(UnkHydrogigaShooter_l89754c* self) {
@@ -247,7 +239,7 @@ void fn_710089754c(UnkHydrogigaShooter_l89754c* self, f32 dt) {
         f32 limit = fn_71005befec(reinterpret_cast<char*>(ai)) < 0.5f ? 0.3f : 1.0f;
         if (elapsed >= limit || self->field_0x4bc <= 0.0f) {
             self->hit = false;
-            if (UnkShooterAI_l89754c* owner_ai = OwnerAI(self)) {
+            if (UnkWaterTriggerChange_la68480* owner_ai = OwnerAI(self)) {
                 Restart(owner_ai, ai, false);
                 StopTargetAttack(self);
             }
@@ -259,8 +251,8 @@ void fn_710089754c(UnkHydrogigaShooter_l89754c* self, f32 dt) {
     if (self->tinted)
         Tint(self);
 
-    if (UnkShooterAI_l89754c* owner_ai = OwnerAI(self))
-        owner_ai->target.Resolve();
+    if (UnkWaterTriggerChange_la68480* owner_ai = OwnerAI(self))
+        owner_ai->first.Resolve();
 
     if (!is_hydrogiga || !self->shot_pending)
         return;
@@ -268,7 +260,7 @@ void fn_710089754c(UnkHydrogigaShooter_l89754c* self, f32 dt) {
         static_cast<u32>(fn_71005c0f2c(reinterpret_cast<UnkHydrogigaAI_b57a3*>(ai))) <= 1) {
         if (ai->state && ai->state->id == 2)
             ai->field_0x149c4 = 0.0f;
-        if (UnkShooterAI_l89754c* owner_ai = OwnerAI(self)) {
+        if (UnkWaterTriggerChange_la68480* owner_ai = OwnerAI(self)) {
             Restart(owner_ai, ai, true);
             self->shot_pending = false;
             for (u32 i = 0; i < self->shot_count; ++i) {

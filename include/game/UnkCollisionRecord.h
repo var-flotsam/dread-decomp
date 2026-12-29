@@ -59,7 +59,10 @@ struct UnkCollisionContainer {
     base::global::CRntVector<UnkCollisionRecord> records;
     u8 unk_0x70[0x28];
     base::global::CRntVector<UnkCollisionObject*> objects;
+    u8 unk_0xc0[0x68];
+    bool field_0x128;
 };
+static_assert(__builtin_offsetof(UnkCollisionContainer, field_0x128) == 0x128, "UnkCollisionContainer placeholder layout");
 
 // Unregisters the object stored under the string id `id`: detaches it from the collision tracker,
 // removes its record and hands it to the manager. Defined in src/game/CCollisionComponent/fn_7100863a8c.cpp.

@@ -13,12 +13,14 @@
 #include "base/global/CRntVector.h"
 #include "base/color/CColor4F.h"
 #include "base/global/CStrId.h"
+#include "base/spatial/UnkPolygon2D.h"
 #include "game/CMaterialFXComponent.h"
 #include "game/UnkHydrogigaAI_b0166.h"
 #include "game/UnkHydrogigaEntry_b0166.h"
 #include "game/UnkTU108.h"
 #include "game/UnkTU2702.h"
 #include "game/UnkTU883.h"
+#include "game/UnkWaterTriggerChange_la68480.h"
 #include "types.h"
 
 using base::global::CStrId;
@@ -115,7 +117,6 @@ s32 fn_71005c0f2c(UnkHydrogigaAI_b0166* self) {
 
 struct UnkTable_926874;
 struct UnkKey;
-struct UnkPolygon2D;
 
 // The key as fn_7100926874.cpp's, with its id released in two steps.
 struct UnkMaterialKey_b0166 {
@@ -153,18 +154,6 @@ struct UnkActorWith_b0166 {
     UnkTable_926874* field_0x288;
 };
 
-struct UnkFoundObject_b0166 {
-    u8 pad_0x0[0x2d];
-    bool field_0x2d;
-    u8 pad_0x2e[0xe];
-    f32 field_0x3c;
-};
-
-struct UnkFound_b0166 {
-    u8 pad_0x0[0x48];
-    UnkFoundObject_b0166* object;
-};
-
 void fn_71005c18dc(UnkHydrogigaAI_b0166* self, UnkActorWith_b0166* actor) {
     UnkActorSub_b0166* sub = actor->field_0x228;
     UnkTable_926874* table = actor->field_0x288;
@@ -173,13 +162,13 @@ void fn_71005c18dc(UnkHydrogigaAI_b0166* self, UnkActorWith_b0166* actor) {
     UnkShape_b0166* shape = sub->shape;
     if (!shape)
         return;
-    auto* found = reinterpret_cast<UnkFound_b0166*>(fn_71005c1008(self->parts[0]->object->id));
-    UnkFoundObject_b0166* object = found->object;
+    auto* found = reinterpret_cast<UnkWaterTriggerChange_la68480*>(fn_71005c1008(self->parts[0]->object->id));
+    UnkPolygon2D* object = found->field_0x48;
     if (!object)
         return;
-    if (object->field_0x2d)
-        fn_7100119b88(reinterpret_cast<UnkPolygon2D*>(object));
-    f32 red = object->field_0x3c;
+    if (object->box_dirty)
+        fn_7100119b88(object);
+    f32 red = object->box_max.y;
     base::color::CColor4F color(red <= 0.0f ? 0.0f : red, 0.0f, 0.0f, 0.0f);
     u32 count = shape->holder->list->count;
     for (u32 i = 0; i != count; ++i) {

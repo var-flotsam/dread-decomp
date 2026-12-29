@@ -9,6 +9,7 @@
 #include "game/CCharClassAttackComponent.h"
 #include "game/CCharClassChozoWarriorXLandAttack.h"
 #include "game/CShockWaveComponent.h"
+#include "game/UnkShockWaveDesc_l4697e8.h"
 #include "game/UnkTU1370.h"
 #include "game/UnkTU2523.h"
 #include "game/UnkXformNode.h"
@@ -34,49 +35,6 @@ static inline const UnkLandTunables_l482aec& LandTunables() {
     return reinterpret_cast<const UnkLandTunables_l482aec&>(g_tunable_char_class_chozo_warrior_x_land_attack);
 }
 
-// The shock wave description fn_71009f35b0 builds and fn_71003cc474 destroys (0x210 bytes).
-struct UnkLandWave_l482aec {
-    u8 pad_0x0[0x8];
-    u8 request[0xb8];                       // 0x8
-    base::global::StringPoolEntry* effect;  // 0xc0: a string id
-    u8 pad_0xc8[0x44];
-    s32 field_0x10c;
-    bool field_0x110;
-    u8 pad_0x111[0x3];
-    base::math::Vector3 position;  // 0x114
-    bool field_0x120;
-    u8 pad_0x121[0x3];
-    f32 size;  // 0x124
-    u8 pad_0x128[0x8];
-    f32 field_0x130;
-    f32 field_0x134;
-    bool field_0x138;
-    u8 pad_0x139[0x4f];
-    WeakHandle* owner;  // 0x188
-    u8 pad_0x190[0x20];
-    base::global::StringPoolEntry* name;  // 0x1b0: a string id
-    u8 pad_0x1b8[0x10];
-    f32 speed;      // 0x1c8
-    f32 direction;  // 0x1cc
-    f32 left_x;     // 0x1d0
-    f32 right_x;    // 0x1d4
-    u8 pad_0x1d8[0x24];
-    bool field_0x1fc;
-    u8 pad_0x1fd[0x3];
-    f32 time;  // 0x200
-    u8 pad_0x204[0xc];
-
-    UnkLandWave_l482aec() { fn_71009f35b0(reinterpret_cast<char*>(this)); }
-    ~UnkLandWave_l482aec() { fn_71003cc474(reinterpret_cast<UnkShockWaveMember*>(this)); }
-
-    CStrId& Effect() { return reinterpret_cast<CStrId&>(effect); }
-    CStrId& Name() { return reinterpret_cast<CStrId&>(name); }
-    UnkRequest* Request() { return reinterpret_cast<UnkRequest*>(request); }
-};
-static_assert(sizeof(UnkLandWave_l482aec) == 0x210, "UnkLandWave_l482aec layout");
-static_assert(__builtin_offsetof(UnkLandWave_l482aec, owner) == 0x188, "UnkLandWave_l482aec layout");
-static_assert(__builtin_offsetof(UnkLandWave_l482aec, time) == 0x200, "UnkLandWave_l482aec layout");
-
 struct UnkWarriorAI;
 f32 CChozoWarriorAIComponent_GetOffsetPathEndX(UnkWarriorAI* self);
 f32 CChozoWarriorAIComponent_GetOffsetPathStartX(UnkWarriorAI* self);
@@ -97,8 +55,8 @@ struct UnkHandleRef_l482aec {
 struct UnkWarriorXAI_l482aec {
     void** vtable;
 
-    // The effect of the landing's waves (vtable slot 0x648), or `fallback`.
-    CStrId WaveEffect(const CStrId& fallback) {
+    // The damage id of the landing's waves (vtable slot 0x648), or `fallback`.
+    CStrId WaveDamageId(const CStrId& fallback) {
         return reinterpret_cast<CStrId (*)(UnkWarriorXAI_l482aec*, const CStrId&)>(vtable[0x648 / 8])(this,
                                                                                                       fallback);
     }
@@ -116,8 +74,8 @@ struct UnkLandOwner_l482aec : UnkWeakTarget {
 static_assert(__builtin_offsetof(UnkLandOwner_l482aec, ai) == 0x240, "UnkLandOwner_l482aec layout");
 
 // Spawns the described wave for the owner.
-static inline UnkWeakTarget* SpawnWave(UnkLandWave_l482aec& wave, UnkLandOwner_l482aec* owner) {
-    return reinterpret_cast<UnkWeakTarget*>(fn_71009f51f8(reinterpret_cast<UnkShockWaveDesc_l4697e8*>(&wave),
+static inline UnkWeakTarget* SpawnWave(UnkShockWaveDesc_l4697e8& wave, UnkLandOwner_l482aec* owner) {
+    return reinterpret_cast<UnkWeakTarget*>(fn_71009f51f8(&wave,
                                                           reinterpret_cast<UnkActor*>(owner)));
 }
 
@@ -143,31 +101,31 @@ void fn_7100482aec(UnkLandAttack_l482aec* self) {
 
     f32 left_x = CChozoWarriorAIComponent_GetOffsetPathEndX(reinterpret_cast<UnkWarriorAI*>(ai));
     f32 right_x = CChozoWarriorAIComponent_GetOffsetPathStartX(reinterpret_cast<UnkWarriorAI*>(ai));
-    UnkLandWave_l482aec wave;
+    UnkShockWaveDesc_l4697e8 wave;
     AssignRef(&wave.owner, GetWeakHandle(self->owner));
     wave.Name() = g_unk_71726cf060;
     wave.position = self->owner->xform.GetTranslation();
     wave.field_0x120 = true;
-    wave.size = LandTunables().wave_size;
+    wave.radius = LandTunables().wave_size;
     wave.field_0x130 = 0.1f;
     wave.field_0x134 = -1.0f;
-    wave.field_0x10c = 1;
+    wave.kind = 1;
 
-    CStrId effect = ai->WaveEffect(g_unk_71726cf068);
-    const CStrId& chosen = effect.data == &g_string_pool->empty ? g_unk_71726cf068 : effect;
+    CStrId damage_id = ai->WaveDamageId(g_unk_71726cf068);
+    const CStrId& chosen = damage_id.data == &g_string_pool->empty ? g_unk_71726cf068 : damage_id;
     UnkRequest* request = wave.Request();
-    wave.Effect() = chosen;
-    fn_71008c1538(request, fn_7100789f5c(&wave.Effect()));
+    wave.Damage().damage_id = chosen;
+    fn_71008c1538(request, fn_7100789f5c(&wave.Damage().damage_id));
     wave.field_0x138 = true;
-    wave.time = LandTunables().wave_time;
+    wave.field_0x200 = LandTunables().wave_time;
     wave.speed = LandTunables().wave_speed;
     wave.field_0x1fc = true;
-    wave.left_x = left_x;
+    wave.field_0x1d0 = left_x;
     wave.field_0x110 = true;
     wave.direction = 1.0f;
     UnkWeakTarget* left = SpawnWave(wave, self->owner);
     wave.direction = -1.0f;
-    wave.right_x = right_x;
+    wave.field_0x1d4 = right_x;
     UnkWeakTarget* right = SpawnWave(wave, self->owner);
     f32 t = (left_x - self->owner->xform.m[0][3]) / LandTunables().wave_speed;
     UnkHandleRef_l482aec left_ref(fn_7100d78378(left));

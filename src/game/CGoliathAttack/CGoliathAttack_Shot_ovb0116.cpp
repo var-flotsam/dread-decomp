@@ -18,6 +18,7 @@
 #include "game/UnkActor.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkGoliathTunables_gla.h"
+#include "game/UnkShockWaveDesc_l4697e8.h"
 #include "types.h"
 
 using base::reflection::ReflectedObject;
@@ -46,8 +47,6 @@ bool fn_710058e488(CAttack* self, void* arg, u32 mode) {
     return fn_71003e60ac(BigFistAI_gla(OwnerActor(self)), &out);
 }
 
-// The shot description fn_71009f35b0 builds (0x210 bytes, its file path at +0x1d8) and
-// fn_71003cc474 destroys.
 struct UnkShockWaveMember;
 void fn_71009f5470(char* self, void* owner);
 
@@ -71,13 +70,10 @@ struct UnkGoliathAttack_gla : CAttack {
 
 void fn_710058f1c8(UnkGoliathAttack_gla* self) {
     void* owner = self->link ? self->link->owner : nullptr;
-    alignas(8) char shot[0x210];
-    fn_71009f35b0(shot);
+    UnkShockWaveDesc_l4697e8 shot;
     ReflectedObject* ai = static_cast<ReflectedObject*>(OwnerActor(self)->field_0x240);
     if (ai && fn_710009d50c(ai->refl_GetDynamicClass(), fn_71005908ac())) {
-        base::global::CFilePathStrId* path = reinterpret_cast<base::global::CFilePathStrId*>(shot + 0x1d8);
-        *path = base::global::CFilePathStrId(*reinterpret_cast<UnkGoliathAI_gla*>(ai)->ShotPath());
+        shot.Path() = base::global::CFilePathStrId(*reinterpret_cast<UnkGoliathAI_gla*>(ai)->ShotPath());
     }
-    fn_71009f5470(shot, owner);
-    fn_71003cc474(reinterpret_cast<UnkShockWaveMember*>(shot));
+    fn_71009f5470(reinterpret_cast<char*>(&shot), owner);
 }

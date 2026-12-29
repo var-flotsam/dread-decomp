@@ -7,6 +7,7 @@
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/CAttackComponent.h"
+#include "game/UnkScourgeTargetList.h"
 #include "game/UnkTU2523.h"
 #include "game_s2/WeakHandle.h"
 #include "types.h"
@@ -25,21 +26,6 @@ struct UnkScourgeTarget {
     void* field_0x278;  // fn_7101136308 says whether it holds the target
 };
 
-struct UnkWeakHandleNode {
-    WeakHandle* handle;
-    UnkWeakHandleNode* next;
-};
-
-struct UnkScourgeTargetList {
-    u8 unk_0x0[0x2d0];
-    WeakHandle* current;
-    u8 unk_0x2d8[0x8];
-    u32 count;
-    UnkWeakHandleNode* head;
-    UnkWeakHandleNode* tail;
-    base::IAllocator* allocator;
-};
-
 static inline UnkScourgeTarget* TargetOf(WeakHandle* handle) {
     return reinterpret_cast<UnkScourgeTarget*>(handle->target);
 }
@@ -51,8 +37,8 @@ void fn_71006a1ef0(UnkScourgeTargetList* self, f32 /*dt*/) {
     if (!(current && current->target && TargetOf(current)->field_0x278 &&
           fn_7101136308(TargetOf(current)->field_0x278))) {
         f32 best = -3.4028235e+38f;
-        for (UnkWeakHandleNode* node = self->head; node; node = node->next) {
-            WeakHandle* handle = node->handle;
+        for (UnkRefNode_l59cecc* node = self->field_0x2d8.head; node; node = node->next) {
+            WeakHandle* handle = static_cast<WeakHandle*>(node->ref.ptr);
             if (!handle)
                 continue;
             ++handle->ref_count;
@@ -68,16 +54,16 @@ void fn_71006a1ef0(UnkScourgeTargetList* self, f32 /*dt*/) {
                 handle->vf_0x10();
         }
     }
-    for (UnkWeakHandleNode* node = self->head; node;) {
-        UnkWeakHandleNode* next = node->next;
-        if (WeakHandle* handle = node->handle) {
+    for (UnkRefNode_l59cecc* node = self->field_0x2d8.head; node;) {
+        UnkRefNode_l59cecc* next = node->next;
+        if (WeakHandle* handle = static_cast<WeakHandle*>(node->ref.ptr)) {
             if (--handle->ref_count == 0)
                 handle->vf_0x10();
         }
-        self->allocator->Free(node);
+        self->field_0x2d8.allocator->Free(node);
         node = next;
     }
-    self->count = 0;
-    self->head = nullptr;
-    self->tail = nullptr;
+    self->field_0x2d8.count = 0;
+    self->field_0x2d8.head = nullptr;
+    self->field_0x2d8.tail = nullptr;
 }

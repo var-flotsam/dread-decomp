@@ -12,6 +12,7 @@
 #include "base/reflection/UnkReflTypedPtr.h"
 #include "base/reflection/UnkReflValue.h"
 #include "game/UnkDirLightObject.h"
+#include "game/UnkSceneLight_0x140.h"
 #include "game/UnkTU251.h"
 #include "game/UnkTU290.h"
 #include "game/UnkTU54.h"
@@ -30,31 +31,30 @@ static inline f32 NonNegative_ovb0036(f32 v) {
     return v <= 0.0f ? 0.0f : v;
 }
 
-// Each component of `color` clamped to be non-negative, assigned to the colour at `offset` of the light.
+// Each component of `color` clamped to be non-negative, assigned to the colour `member` of the light.
 static inline void SetLightColor_ovb0036(char* self, const CColor4F* color,
-                                         u32 offset) {
-    char* a = reinterpret_cast<char*>(reinterpret_cast<CDirLightComponent*>(self)->light);
-    char* b = *reinterpret_cast<char**>(a + 0x138);
-    char* light = *reinterpret_cast<char**>(b + 0x78);
+                                         CVector4D UnkSceneLightSource::*member) {
+    auto* scene_light = reinterpret_cast<UnkSceneLight_0x140*>(reinterpret_cast<CDirLightComponent*>(self)->light);
+    UnkSceneLightSource* light = scene_light->field_0x138->field_0x78;
     CColor4F c(NonNegative_ovb0036(color->r), NonNegative_ovb0036(color->g), NonNegative_ovb0036(color->b),
                NonNegative_ovb0036(color->a));
-    Assign(*reinterpret_cast<CVector4D*>(light + offset), *reinterpret_cast<const CVector4D*>(&c));
+    Assign(light->*member, *reinterpret_cast<const CVector4D*>(&c));
 }
 
 void fn_71008eb574(char* self, const CColor4F* color) {
-    SetLightColor_ovb0036(self, color, 0x4c);
+    SetLightColor_ovb0036(self, color, &UnkSceneLightSource::field_0x4c);
 }
 
 void fn_71008eb5ec(char* self, const CColor4F* color) {
-    SetLightColor_ovb0036(self, color, 0x3c);
+    SetLightColor_ovb0036(self, color, &UnkSceneLightSource::field_0x3c);
 }
 
 void fn_71008eb664(char* self, const CColor4F* color) {
-    SetLightColor_ovb0036(self, color, 0x5c);
+    SetLightColor_ovb0036(self, color, &UnkSceneLightSource::field_0x5c);
 }
 
 void fn_71008eb6dc(char* self, const CColor4F* color) {
-    SetLightColor_ovb0036(self, color, 0x6c);
+    SetLightColor_ovb0036(self, color, &UnkSceneLightSource::field_0x6c);
 }
 
 UnkReflValue fn_71008ebb88(void*, char* obj, UnkReflValue* const* args) {
@@ -107,10 +107,10 @@ void CDirLightComponent_SyncDirectionFromOwnerAngles(UnkDirLightComponent_ovb003
         self->angle[2] = angle.z;
         base::math::Vector3 direction =
             Rotate_ovb0036(fn_7100078fc8(angle), base::math::Vector3(1.0f, 0.0f, 0.0f));
-        char* b = *reinterpret_cast<char**>(reinterpret_cast<char*>(self->light) + 0x138);
-        char* light = *reinterpret_cast<char**>(b + 0x78);
-        *reinterpret_cast<base::math::Vector3*>(light + 0x30) = direction;
-        *reinterpret_cast<u8*>(light + 0x1b8) = 1;
-        fn_71001bdc3c(b);
+        UnkSceneLightHolder* holder = reinterpret_cast<UnkSceneLight_0x140*>(self->light)->field_0x138;
+        UnkSceneLightSource* light = holder->field_0x78;
+        light->field_0x30 = direction;
+        light->field_0x1b8 = true;
+        fn_71001bdc3c(holder);
     }
 }

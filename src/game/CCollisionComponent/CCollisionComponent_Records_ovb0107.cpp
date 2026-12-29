@@ -34,6 +34,7 @@
 #include "game/UnkTU365.h"
 #include "game/UnkTU54.h"
 #include "game/UnkTU58.h"
+#include "game/UnkCharClassCollision_ovb0107.h"
 #include "game/UnkVisitResult_b0040.h"
 #include "game/UnkXformNode.h"
 #include "game/logic/collision/CBroadphaseObject.h"
@@ -751,16 +752,6 @@ done:
 }
 
 // Loading the collision file the CCharClassCollisionComponent names.
-
-// The component's CCharClassCollisionComponent: the collision file's path and two flags.
-struct UnkCharClassCollision_ovb0107 : ReflectedObject {
-    u8 unk_0x8[0x50];
-    CRntString path;  // 0x58
-    u8 unk_0x58_end[0x30 - sizeof(CRntString)];
-    bool active;   // 0x88
-    bool field_0x89;
-};
-static_assert(__builtin_offsetof(UnkCharClassCollision_ovb0107, active) == 0x88, "layout");
 
 struct UnkLoadedShapeOwner_ovb0107 {
     virtual void vf_0x0();

@@ -16,6 +16,7 @@
 #include "game/CChozoCommanderAIComponent.h"
 #include "game/CDrop.h"
 #include "game/CInventoryComponent.h"
+#include "game/UnkActor.h"
 #include "game/UnkGameBlackboard.h"
 #include "game/UnkGameManager.h"
 #include "../../game_s7/PropertyBagS7.h"
@@ -384,7 +385,7 @@ s32 EnableSpawnGroup(lua_State* L) {
     {
         PropertyBag bag;
         for (UnkList_b0164::Node* node = list.head; node; node = node->next) {
-            CStrId* key = reinterpret_cast<CStrId*>(static_cast<u8*>(node->value) + 0x30);
+            CStrId* key = reinterpret_cast<CStrId*>(static_cast<UnkActor*>(node->value)->field_0x30);
             fn_710050e4dc(&bag, *key, UseBagName(reinterpret_cast<UnkBagName* const&>(key->data)));
         }
         result = fn_71010c0b40(L, "t", &bag);

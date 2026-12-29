@@ -100,9 +100,18 @@ struct UnkRecordsByKeyHolder_71001c147c {
     base::UnkKeyedArray<UnkRecord_0x98, u64, UnkRecord_0x98> records;
 };
 
+struct UnkObjectSub_71001c147c {
+    u8 pad_0x0[0x80];
+    UnkRecordsByKeyHolder_71001c147c* field_0x80;
+};
+
+struct UnkObject_71001c147c {
+    u8 pad_0x0[0x78];
+    UnkObjectSub_71001c147c* field_0x78;
+};
+
 bool fn_71001c147c(char* self, const u64* key) {
-    char* owner = *reinterpret_cast<char**>(self + 0x78);
-    auto* holder = *reinterpret_cast<UnkRecordsByKeyHolder_71001c147c**>(owner + 0x80);
+    UnkRecordsByKeyHolder_71001c147c* holder = reinterpret_cast<UnkObject_71001c147c*>(self)->field_0x78->field_0x80;
     UnkRecord_0x98* p = holder->records.Find(*key);
     if (p == holder->records.End())
         p = nullptr;

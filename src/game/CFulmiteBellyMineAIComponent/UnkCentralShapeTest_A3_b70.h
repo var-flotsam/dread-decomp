@@ -17,6 +17,7 @@
 #include "game/UnkTU2547.h"
 #include "game/UnkTU365.h"
 #include "game/UnkShapeHit_A5_b68.h"
+#include "reflected/CLogicShapeComponent.h"
 #include "types.h"
 
 struct UnkDoorRegistry_b61;
@@ -63,10 +64,11 @@ inline bool CentralShapeTest_A3_b70(Point point) {
         return false;
     if (!target->actor)
         return false;
-    char* comp = reinterpret_cast<char*>(base::reflection::refl_FindTyped<UnkRefl_fn_710028aca8>(target->actor));
+    auto* comp =
+        reinterpret_cast<CLogicShapeComponent*>(base::reflection::refl_FindTyped<UnkRefl_fn_710028aca8>(target->actor));
     if (!comp)
         return false;
-    if (!*reinterpret_cast<void**>(comp + 0x30))
+    if (!comp->pLogicShape)
         return false;
     UnkShapeTester_A5_b68* tester = g_unk_71726a47a0;
     if (!tester) {
@@ -79,5 +81,5 @@ inline bool CentralShapeTest_A3_b70(Point point) {
         base::math::CVector3D v = point();
         fn_710007b430(&pos, &v);
     }
-    return fn_7100d572f8(tester, *reinterpret_cast<void**>(comp + 0x30), &pos, &g_unk_710164779c, 0).flags & 1;
+    return fn_7100d572f8(tester, comp->pLogicShape.get(), &pos, &g_unk_710164779c, 0).flags & 1;
 }

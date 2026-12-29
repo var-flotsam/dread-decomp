@@ -2,8 +2,7 @@
 
 // Reference-counted objects and the weak handles an object hands out: a 0x18-byte handle (vtable
 // g_unk_7101a209e0) that is created on first use and kept in a slot the object reports through
-// its vtable (slot 5). The count is in a union (no type-based alias info: the original reloads the
-// slots after count updates).
+// its vtable (slot 5).
 //
 // Names, layouts and comments in this file: (checked #1411)
 

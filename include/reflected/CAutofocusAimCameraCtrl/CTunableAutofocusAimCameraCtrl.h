@@ -52,7 +52,7 @@ public:
     f32 fAimNewCameraFreeAimInterpolationSpeed;  // 0x64
     f32 fAimNewCameraDistance;  // 0x68
     f32 fAimNewCameraOffsetY;  // 0x6c
-    u8 pad_0x70[0x8];
+    f32 field_0x70;  // 0x70
 };
 static_assert(sizeof(CAutofocusAimCameraCtrl::CTunableAutofocusAimCameraCtrl) == 0x78, "CAutofocusAimCameraCtrl::CTunableAutofocusAimCameraCtrl size");
 #pragma GCC diagnostic push
@@ -71,4 +71,5 @@ static_assert(offsetof(CAutofocusAimCameraCtrl::CTunableAutofocusAimCameraCtrl, 
 static_assert(offsetof(CAutofocusAimCameraCtrl::CTunableAutofocusAimCameraCtrl, fAimNewCameraFreeAimInterpolationSpeed) == 0x64, "CAutofocusAimCameraCtrl::CTunableAutofocusAimCameraCtrl::fAimNewCameraFreeAimInterpolationSpeed");
 static_assert(offsetof(CAutofocusAimCameraCtrl::CTunableAutofocusAimCameraCtrl, fAimNewCameraDistance) == 0x68, "CAutofocusAimCameraCtrl::CTunableAutofocusAimCameraCtrl::fAimNewCameraDistance");
 static_assert(offsetof(CAutofocusAimCameraCtrl::CTunableAutofocusAimCameraCtrl, fAimNewCameraOffsetY) == 0x6c, "CAutofocusAimCameraCtrl::CTunableAutofocusAimCameraCtrl::fAimNewCameraOffsetY");
+static_assert(offsetof(CAutofocusAimCameraCtrl::CTunableAutofocusAimCameraCtrl, field_0x70) == 0x70, "CAutofocusAimCameraCtrl::CTunableAutofocusAimCameraCtrl::field_0x70");
 #pragma GCC diagnostic pop

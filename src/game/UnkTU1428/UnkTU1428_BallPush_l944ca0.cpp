@@ -10,6 +10,7 @@
 #include "base/reflection/CClass.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
+#include "game/UnkCharClassCollision_ovb0107.h"
 #include "game/UnkTU109.h"
 #include "game/UnkTU53.h"
 #include "game/logic/collision/CCollider.h"
@@ -27,14 +28,9 @@ struct UnkActor_l944ca0 {
     ReflectedObject* ai;  // 0x240
 };
 
-struct UnkCharClass_l944ca0 : ReflectedObject {
-    u8 pad_0x8[0xc9 - 0x8];
-    bool field_0xc9;
-};
-
 struct UnkCollisionComponent_l944ca0 : ReflectedObject {
     u8 pad_0x8[0x10 - 0x8];
-    UnkCharClass_l944ca0* char_class;  // 0x10
+    UnkCharClassCollision_ovb0107* char_class;  // 0x10
     u8 pad_0x18[0x30 - 0x18];
     UnkActor_l944ca0* actor;  // 0x30
 };
@@ -164,10 +160,11 @@ void fn_7100944ca0(UnkBallMovement_l944ca0* self, const CVector3D* dir, f32 dt) 
     if (UnkCollider_l944ca0* collider = self->contact.Collider()) {
         UnkCollisionComponent_l944ca0* component = collider->component;
         if (component && IsA<fn_710085fc44>(component)) {
-            UnkCharClass_l944ca0* char_class = component->char_class;
+            UnkCharClassCollision_ovb0107* char_class = component->char_class;
             if (char_class && IsA<fn_710079a218>(char_class)) {
                 UnkActor_l944ca0* actor = component->actor;
-                if (actor && ((actor->ai && IsA<fn_710053b934>(actor->ai)) || char_class->field_0xc9)) {
+                if (actor && ((actor->ai && IsA<fn_710053b934>(actor->ai)) ||
+                              char_class->bForceSlopeDirectionOnFloorHit)) {
                     UnkContactShape_l944ca0* shape = self->contact.object->collider->shape;
                     if (shape && shape->vf_0x18() == 0x10) {
                         CVector2D point;

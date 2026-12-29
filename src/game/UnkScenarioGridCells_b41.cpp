@@ -5,6 +5,7 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/reflection/UnkReflTypedPtr.h"
 #include "base/reflection/UnkReflValue.h"
+#include "game/UnkGridCells.h"
 #include "types.h"
 
 using base::reflection::UnkReflTypedPtr;
@@ -21,7 +22,7 @@ struct UnkU32Array_b41a3 {
 
 UnkReflValue fn_7100e7c8cc(void*, char* obj, UnkReflValue* const* args) {
     UnkReflValue* a = args[0];
-    char* target = static_cast<char*>(reinterpret_cast<UnkReflTypedPtr*>(obj)->ptr);
+    auto* target = static_cast<UnkGridCells*>(reinterpret_cast<UnkReflTypedPtr*>(obj)->ptr);
     const UnkU32Array_b41a3* src;
     if (!a->type)
         src = nullptr;
@@ -29,8 +30,8 @@ UnkReflValue fn_7100e7c8cc(void*, char* obj, UnkReflValue* const* args) {
         src = static_cast<const UnkU32Array_b41a3*>(a->data);
     else
         src = reinterpret_cast<const UnkU32Array_b41a3*>(a);
-    const u32* count = reinterpret_cast<const u32*>(target + 0x5f5c);
-    u32* cells = reinterpret_cast<u32*>(target + 0x20);
+    const u32* count = &target->count;
+    u32* cells = target->blocks;
     for (u64 i = 0; i < src->count; ++i) {
         if (i < *count)
             cells[i] = src->data[i];

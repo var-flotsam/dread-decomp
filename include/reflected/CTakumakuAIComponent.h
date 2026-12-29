@@ -24,6 +24,11 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CTakumakuAIComponent() override;
-    u8 pad_0x146c8[0x98];
+    u8 pad_0x146c8[0x90];
+    bool field_0x14758;  // 0x14758
 };
 static_assert(sizeof(CTakumakuAIComponent) == 0x14760, "CTakumakuAIComponent size");
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Winvalid-offsetof"
+static_assert(offsetof(CTakumakuAIComponent, field_0x14758) == 0x14758, "CTakumakuAIComponent::field_0x14758");
+#pragma GCC diagnostic pop

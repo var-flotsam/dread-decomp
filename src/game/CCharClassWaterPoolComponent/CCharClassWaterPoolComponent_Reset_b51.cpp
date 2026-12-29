@@ -7,6 +7,7 @@
 #include "game/CCharClassSteamJetComponent.h"
 #include "game/UnkCountedWater_b51.h"
 #include "game/UnkTU437.h"
+#include "game/UnkWaterPool.h"
 #include "game/UnkTimelineComponent.h"
 
 using UnkRef = base::UnkRefPtrMember;
@@ -19,30 +20,6 @@ struct UnkLavaPool_b48;
 extern u64 g_unk_710164b1e8;
 extern u64 g_unk_710164b1f0;
 
-struct UnkWaterEntry {
-    u8 pad_0x0[0x8];
-    u8 source[0x28];
-    u32 state;  // 0x30
-    u32 pad_0x34;
-    base::CountedRef handle;  // 0x38
-    u8 pad_0x40[0x8];
-};
-
-struct UnkWaterOwner {
-    u8 pad_0x0[0x2e8];
-    UnkTimelineComponent* timeline;
-};
-
-struct UnkWaterPool {
-    u8 pad_0x0[0x30];
-    UnkWaterOwner* owner;
-    u8 pad_0x38[0xc90 - 0x38];
-    UnkWaterEntry* entries;  // 0xc90
-    u32 count;               // 0xc98
-    u8 pad_0xc9c[0xd48 - 0xc9c];
-    bool field_0xd48;
-};
-
 void fn_7100909cdc(UnkWaterPool* self) {
     if (self->owner) {
         if (UnkTimelineComponent* timeline = self->owner->timeline) {
@@ -50,11 +27,11 @@ void fn_7100909cdc(UnkWaterPool* self) {
             fn_7100a2b7b8(timeline, &g_unk_710164b1f0);
         }
     }
-    for (u64 i = 0; i < self->count; ++i) {
-        UnkWaterEntry* entry = &self->entries[i];
+    for (u64 i = 0; i < self->entries.count; ++i) {
+        UnkWaterSet* entry = &self->entries.data[i].set;
         if (entry->state == 1) {
             {
-                UnkRef fresh = fn_7100353be8(entry->source);
+                UnkRef fresh = fn_7100353be8(&entry->path);
                 fn_710031d208(&entry->handle, reinterpret_cast<const base::CountedRef*>(&fresh));
             }
             entry->state = 2;

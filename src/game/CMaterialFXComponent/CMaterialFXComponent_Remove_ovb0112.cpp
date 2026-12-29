@@ -5,26 +5,13 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/CVector4D.h"
 #include "base/math/CVectorOps.h"
+#include "game/UnkSlotRecord252.h"
 #include "game/UnkTU1273.h"
 #include "types.h"
 
 using base::math::CVector4D;
 
 struct UnkKey;
-struct UnkSlots_926874;
-
-struct UnkMaterialFXTarget_ovb0112 {
-    u8 pad_0x0[0x30];
-    CVector4D* value;  // 0x30
-};
-
-struct UnkMaterialFXSlots_ovb0112 {
-    u8 pad_0x0[0x14c];
-    CVector4D field_0x14c[10];
-    UnkMaterialFXTarget_ovb0112* field_0x1f0[10];
-    CVector4D field_0x240[10];
-    UnkMaterialFXTarget_ovb0112* field_0x2e0[10];
-};
 
 struct UnkMaterialFXEntry_ovb0112 {
     u32 field_0x0;
@@ -46,8 +33,8 @@ struct UnkMaterialFXList_ovb0112 {
 };
 
 template <class K>
-static inline UnkMaterialFXSlots_ovb0112* Slots(K& key) {
-    return reinterpret_cast<UnkMaterialFXSlots_ovb0112*>(fn_710080fa28(reinterpret_cast<UnkKey*>(&key)));
+static inline UnkSlotRecord252* Slots(K& key) {
+    return reinterpret_cast<UnkSlotRecord252*>(fn_710080fa28(reinterpret_cast<UnkKey*>(&key)));
 }
 
 void fn_7100926494(UnkMaterialFX_b49a4* self_, s32 index_) {
@@ -59,19 +46,19 @@ void fn_7100926494(UnkMaterialFX_b49a4* self_, s32 index_) {
     if (fn_710080fb08(reinterpret_cast<UnkKey*>(e->key))) {
         switch (e->kind) {
         case 0: {
-            UnkMaterialFXSlots_ovb0112* s = Slots(e->key);
+            UnkSlotRecord252* s = Slots(e->key);
             u32 n = e->slot;
             Assign(s->field_0x240[n], e->field_0x1c);
-            if (UnkMaterialFXTarget_ovb0112* t = s->field_0x2e0[n])
-                *t->value = e->field_0x1c;
+            if (UnkColorTarget252* t = s->field_0x2e0[n])
+                *t->color = e->field_0x1c;
             break;
         }
         case 1: {
-            UnkMaterialFXSlots_ovb0112* s = Slots(e->key);
+            UnkSlotRecord252* s = Slots(e->key);
             u32 n = e->slot;
             Assign(s->field_0x14c[n], e->field_0x1c);
-            if (UnkMaterialFXTarget_ovb0112* t = s->field_0x1f0[n])
-                *t->value = e->field_0x1c;
+            if (UnkColorTarget252* t = s->field_0x1f0[n])
+                *t->color = e->field_0x1c;
             break;
         }
         }

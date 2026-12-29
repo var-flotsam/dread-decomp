@@ -3,30 +3,16 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/CVector4D.h"
 #include "base/math/CVectorOps.h"
+#include "game/UnkSceneLight_0x140.h"
 #include "types.h"
 
 using base::math::CVector4D;
-
-struct UnkLightData_l8e6a5c {
-    u8 pad_0x0[0x3c];
-    CVector4D color;
-};
-
-struct UnkLightOwner_l8e6a5c {
-    u8 pad_0x0[0x78];
-    UnkLightData_l8e6a5c* data;
-};
-
-struct UnkLightBase_l8e6a5c {
-    u8 pad_0x0[0x138];
-    UnkLightOwner_l8e6a5c* owner;
-};
 
 struct UnkColored_l8e6a5c {
     u8 pad_0x0[0x74];
     CVector4D color;
     u8 pad_0x84[0x9c];
-    UnkLightBase_l8e6a5c* base;  // 0x120
+    UnkSceneLight_0x140* base;  // 0x120
 };
 static_assert(__builtin_offsetof(UnkColored_l8e6a5c, base) == 0x120, "layout");
 
@@ -42,9 +28,9 @@ static inline CVector4D UnkClampColor(const CVector4D* v) {
 }
 
 void fn_71008e6a5c(UnkColored_l8e6a5c* self) {
-    UnkLightOwner_l8e6a5c* owner = self->base->owner;
+    UnkSceneLightHolder* owner = self->base->field_0x138;
     CVector4D value = self->color;
-    CVector4D* color = &owner->data->color;
+    CVector4D* color = &owner->field_0x78->field_0x3c;
     CVector4D c = UnkClampColor(&value);
     Assign(*color, c);
 }

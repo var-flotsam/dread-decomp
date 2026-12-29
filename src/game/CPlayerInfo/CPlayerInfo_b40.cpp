@@ -5,6 +5,7 @@
 #include "base/reflection/UnkReflTypedPtr.h"
 #include "base/reflection/UnkReflValue.h"
 #include "game/UnkTU39.h"
+#include "reflected/CPlayerInfo.h"
 #include "types.h"
 
 using base::reflection::UnkReflValue;
@@ -19,9 +20,9 @@ static inline void* ArgPtr_b40a3(UnkReflValue* arg) {
 
 UnkReflValue CPlayerInfo_InvokeIgnoreHang(void*, char* obj, UnkReflValue* const* args) {
     UnkReflValue* a = args[0];
-    char* target = static_cast<char*>(reinterpret_cast<base::reflection::UnkReflTypedPtr*>(obj)->ptr);
+    auto* target = static_cast<CPlayerInfo*>(reinterpret_cast<base::reflection::UnkReflTypedPtr*>(obj)->ptr);
     bool flag = *base::reflection::refl_ArgValue<bool>(&a[0]);
     void* p1 = ArgPtr_b40a3(&a[1]);
-    fn_7100030128(target + 0x348, flag, p1);
+    fn_7100030128(reinterpret_cast<char*>(&target->field_0x348), flag, p1);
     return base::reflection::refl_EmptyValue();
 }

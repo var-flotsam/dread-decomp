@@ -6,6 +6,7 @@
 #include "base/snd/UnkSound.h"
 #include "game/CAIManager/CTunableAIManager.h"
 #include "base/snd/SoundSlot.h"
+#include "game/UnkEmmyRegistry_b55.h"
 #include "game/UnkTU101.h"
 #include "game/UnkTU23.h"
 #include "game/UnkTU39.h"
@@ -15,34 +16,7 @@
 
 void fn_7100108be8(UnkSoundMgr* self, const u32* mask, f32 time);
 
-// As src/game/CAudioComponent/CAudioComponent_b50.cpp defines them.
-// A counted reference kept 4-aligned in the record's small array.
-struct UnkPackedRef_dac2e4 {
-    UnkRefObject* p;
-} __attribute__((packed, aligned(4)));
-
-struct UnkAIRecord_dac2e4 {
-    void* vtable;
-    u32 count;
-    UnkPackedRef_dac2e4 items[2];
-    u8 unk_0x1c[0x20 - 0x1c];
-    base::snd::SoundHandle sound_0x20;
-    base::snd::SoundHandle sound_0x30;
-    u8 unk_0x40[0x45 - 0x40];
-    bool muted_0x45;
-    bool muted_0x46;
-    u8 unk_0x47[0x48 - 0x47];
-    UnkRefObject* field_0x48;
-    UnkRefObject* field_0x50;
-    UnkRefObject* field_0x58;
-    u8 unk_0x60[0x68 - 0x60];
-    u8 field_0x68[0x118 - 0x68];
-    UnkRefObject* field_0x118;
-    u8 unk_0x120[0x128 - 0x120];
-    UnkRefObject* field_0x128;
-    UnkRefObject* field_0x130;
-};
-static_assert(__builtin_offsetof(UnkAIRecord_dac2e4, field_0x130) == 0x130, "layout");
+struct UnkAIRecord_dac2e4;
 
 // One counted reference less; the last one deletes the object (vtable slot 0x10).
 static inline void Release(UnkRefObject* p) {
@@ -59,22 +33,23 @@ static inline void FadeOut(base::snd::SoundHandle& handle) {
     }
 }
 
-void fn_7100dac2e4(UnkAIRecord_dac2e4* self) {
+void fn_7100dac2e4(UnkAIRecord_dac2e4* record) {
+    auto* self = reinterpret_cast<UnkEmmyRegistry_b55*>(record);
     self->vtable = reinterpret_cast<char*>(g_unk_7101aa9328) + 0x10;
-    FadeOut(self->sound_0x20);
-    FadeOut(self->sound_0x30);
+    FadeOut(self->field_0x20);
+    FadeOut(self->field_0x30);
 
     UnkSoundMgr*& sound = g_unk_7101d4d820;
     alignas(8) u32 duck_mask;
     alignas(8) u32 mute_mask;
-    if (self->muted_0x45) {
-        self->muted_0x45 = false;
+    if (self->field_0x45) {
+        self->field_0x45 = false;
         mute_mask = 0x41;
         fn_7100108be8(sound, &mute_mask, 0.0f);
     }
     fn_7100108c24(sound, 6);
-    if (self->muted_0x46) {
-        self->muted_0x46 = false;
+    if (self->field_0x46) {
+        self->field_0x46 = false;
         duck_mask = 0x40;
         fn_7100108c2c(sound, &duck_mask, 0, 0.2f);
     }
@@ -86,7 +61,7 @@ void fn_7100dac2e4(UnkAIRecord_dac2e4* self) {
     Release(self->field_0x58);
     Release(self->field_0x50);
     Release(self->field_0x48);
-    for (u64 i = 0; i < self->count; ++i)
-        Release(self->items[i].p);
-    self->count = 0;
+    for (u64 i = 0; i < self->field_0x8.count; ++i)
+        Release(reinterpret_cast<UnkRefObject*>(self->field_0x8.items()[i].h.ptr));
+    self->field_0x8.count = 0;
 }

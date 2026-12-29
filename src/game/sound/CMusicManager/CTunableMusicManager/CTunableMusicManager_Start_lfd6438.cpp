@@ -11,6 +11,7 @@
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "base/snd/CSoundSystem.h"
+#include "base/snd/UnkSoundMgr.h"
 #include "game/UnkMask.h"
 #include "game/UnkPlayingHandle_ovb0074.h"
 #include "game/UnkTU23.h"
@@ -215,11 +216,6 @@ struct UnkSoundTunable_lfd6438 {
     f32 music_volume;  // 0x3c
 };
 
-struct UnkSoundSystem_lfd6438 {
-    void** vtable;
-    u8 ramps[0x8];  // 0x8
-};
-
 UnkPlayingHandle_ovb0074 fn_71001088d4(UnkSoundSystemPlayView_ovb0074* self, UnkSoundDesc_ovb0074* desc, void* arg);
 
 using UnkString256_lfd6438 = UnkBufferString<0x100, g_inline_string_256_allocator_vtable>;
@@ -292,10 +288,11 @@ void fn_7100fd6438(UnkMgr_0xf18* manager, u32 index, const UnkRequest_7100fd16ec
             fn_71001088d4(reinterpret_cast<UnkSoundSystemPlayView_ovb0074*>(g_unk_7101d4d820),
                           reinterpret_cast<UnkSoundDesc_ovb0074*>(&desc), &files);
         if (handle.Get()) {
-            auto* sound = reinterpret_cast<UnkSoundSystem_lfd6438*>(g_unk_7101d4d820);
+            UnkSoundMgr* sound = g_unk_7101d4d820;
             f32 volume =
                 request.level * reinterpret_cast<UnkSoundTunable_lfd6438&>(g_tunable_sound_system_atk).music_volume;
-            fn_71000fbe1c(reinterpret_cast<UnkRampTable*>(sound->ramps), 5, volume, desc.field_0x30 + desc.field_0x34);
+            fn_71000fbe1c(reinterpret_cast<UnkRampTable*>(&sound->field_0x8), 5, volume,
+                          desc.field_0x30 + desc.field_0x34);
             if (self->hold_count > 0 && !(kind.bits & 0x40))
                 fn_7100108a98(g_unk_7101d4d820, reinterpret_cast<u64>(&first), true, 0.2f);
         }

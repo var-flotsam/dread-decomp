@@ -3,6 +3,7 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkAtkItemRefs.h"
 #include "game/UnkAtkLoader.h"
+#include "game/UnkAtkRecords.h"
 #include "game/UnkAtkVoiceMix.h"
 #include "game/UnkTU2772.h"
 #include "game/UnkTU99.h"
@@ -30,11 +31,6 @@ UnkAtkFileHeader* fn_71012106d0(UnkAtkFileHeader* out, const UnkAtkFileHeader* i
     return out;
 }
 
-// An info record found by name: its first word, a value derived from it (fn_710121062c) and its byte at +4.
-struct UnkAtkNamedRecord {
-    u32 field_0x0;
-    u8 field_0x4;
-};
 struct UnkAtkNamedTable;
 const UnkAtkNamedRecord* fn_710120fda0(const UnkAtkNamedTable* table, const char* name);
 u32 fn_710121062c(const UnkAtkNamedRecord* record);

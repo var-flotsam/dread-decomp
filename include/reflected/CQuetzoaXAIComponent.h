@@ -27,10 +27,12 @@ public:
     ~CQuetzoaXAIComponent() override;
     u8 pad_0x14b20[0x68];
     CGameLink<CActor> wpCoreXSpawnPoint;  // 0x14b88
-    u8 pad_0x14bc8[0x60];
+    bool field_0x14bc8;  // 0x14bc8
+    u8 pad_0x14bc9[0x5f];
 };
 static_assert(sizeof(CQuetzoaXAIComponent) == 0x14c28, "CQuetzoaXAIComponent size");
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
 static_assert(offsetof(CQuetzoaXAIComponent, wpCoreXSpawnPoint) == 0x14b88, "CQuetzoaXAIComponent::wpCoreXSpawnPoint");
+static_assert(offsetof(CQuetzoaXAIComponent, field_0x14bc8) == 0x14bc8, "CQuetzoaXAIComponent::field_0x14bc8");
 #pragma GCC diagnostic pop

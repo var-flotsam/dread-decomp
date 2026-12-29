@@ -138,13 +138,12 @@ void fn_710002ac00() {
     UnkUnit36Machine& machine = UnkUnit36GetMachine();
     if (result == 0) {
         char* raw = Raw(request);
-        char* mach = reinterpret_cast<char*>(&machine);
-        __builtin_memcpy(mach + 0x1c, raw + 0x94, 8);
-        __builtin_memcpy(mach + 0x24, raw + 0x9c, 8);
-        __builtin_memcpy(mach + 0x2c, raw + 0xa4, 8);
-        __builtin_memcpy(mach + 0x34, raw + 0xac, 4);
-        __builtin_memcpy(mach + 0x38, raw + 0xb0, 4);
-        __builtin_memcpy(mach + 0x14, raw + 0x8c, 8);
+        __builtin_memcpy(&machine.field_0x14[2], raw + 0x94, 8);
+        __builtin_memcpy(&machine.field_0x14[4], raw + 0x9c, 8);
+        __builtin_memcpy(&machine.field_0x14[6], raw + 0xa4, 8);
+        __builtin_memcpy(&machine.field_0x14[8], raw + 0xac, 4);
+        __builtin_memcpy(&machine.field_0x38, raw + 0xb0, 4);
+        __builtin_memcpy(&machine.field_0x14[0], raw + 0x8c, 8);
         machine.state = 5;
         machine.field_0x218 = 0;
         machine.field_0x21c = 0;
@@ -296,7 +295,7 @@ void fn_710002b710() {
         request.field_0x2c = 0x17;
         request.field_0x38 = result;
     } else {
-        u8 length = static_cast<u8>(raw[0xda]);
+        u8 length = request.field_0xda;
         if (length == static_cast<u8>(mach[0x4a]) && memcmp(raw + 0xd0, mach + 0x40, length) == 0) {
             reinterpret_cast<void (*)()>(request.field_0x30)();
             next = 0xd;

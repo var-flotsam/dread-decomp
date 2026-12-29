@@ -4,33 +4,18 @@
 #include "base/color/CColor4F.h"
 #include "base/global/CStrId.h"
 #include "base/math/CVector4D.h"
+#include "game/UnkSlotRecord252.h"
 #include "game/UnkTU218.h"
 #include "game/UnkTU2185.h"
 #include "types.h"
 
 [[noreturn]] void fn_7100c7f3e0();
 
-struct UnkColorSink_f13c {
-    u8 pad_0x0[0x30];
-    base::math::CVector4D* value;  // 0x30
-};
-
-struct UnkPart_f13c {
-    u8 pad_0x0[0x14c];
-    base::math::CVector4D geometryColors[10];  // 0x14c
-    u8 pad_0x1ec[4];
-    UnkColorSink_f13c* geometrySinks[10];      // 0x1f0
-    base::math::CVector4D materialColors[10];  // 0x240
-    UnkColorSink_f13c* materialSinks[10];      // 0x2e0
-};
-static_assert(__builtin_offsetof(UnkPart_f13c, geometrySinks) == 0x1f0, "layout");
-static_assert(__builtin_offsetof(UnkPart_f13c, materialSinks) == 0x2e0, "layout");
-
 struct UnkPartTable_f13c {
     u8 pad_0x0[0x2c];
     u32 count;                // 0x2c
     u8 pad_0x30[0x18];
-    UnkPart_f13c** parts;     // 0x48
+    UnkSlotRecord252** parts;     // 0x48
 };
 
 struct UnkModel_f13c {
@@ -69,11 +54,11 @@ struct UnkColorParams_f13c {
 };
 
 // Stores a color in one slot of a part and in the slot's sink, if it has one.
-static inline void SetSlot(base::math::CVector4D* colors, UnkColorSink_f13c** sinks, u32 slot,
+static inline void SetSlot(base::math::CVector4D* colors, UnkColorTarget252** sinks, u32 slot,
                            const base::math::UnkVector4D& v) {
     fn_710007b518(&colors[slot], &v);
-    if (UnkColorSink_f13c* sink = sinks[slot])
-        *sink->value = v;
+    if (UnkColorTarget252* sink = sinks[slot])
+        *sink->color = v;
 }
 
 // The sampled parameter block (src/game_aca57c/fn_7100c79a80.cpp's UnkSampleParams), seen through this
@@ -112,16 +97,16 @@ void fn_7100c7f13c(UnkSampleParams* p_) {
 
     if (params->key->part == (u64)-1) {
         for (u32 i = 0; i < holder->model->table->count; i++) {
-            UnkPart_f13c* part = holder->model->table->parts[i];
+            UnkSlotRecord252* part = holder->model->table->parts[i];
             switch (kind) {
             case 0: {
                 base::math::UnkVector4D v = fn_7100030878(&color);
-                SetSlot(part->materialColors, part->materialSinks, slot, v);
+                SetSlot(part->field_0x240, part->field_0x2e0, slot, v);
                 break;
             }
             case 1: {
                 base::math::UnkVector4D v = fn_7100030878(&color);
-                SetSlot(part->geometryColors, part->geometrySinks, slot, v);
+                SetSlot(part->field_0x14c, part->field_0x1f0, slot, v);
                 break;
             }
             }
@@ -130,16 +115,16 @@ void fn_7100c7f13c(UnkSampleParams* p_) {
         u32 id = (u32)-1;
         if (!fn_7100199d88(holder->model->table, &params->key->part, &id))
             return;
-        UnkPart_f13c* part = holder->model->table->parts[id];
+        UnkSlotRecord252* part = holder->model->table->parts[id];
         switch (kind) {
         case 0: {
             base::math::UnkVector4D v = fn_7100030878(&color);
-            SetSlot(part->materialColors, part->materialSinks, slot, v);
+            SetSlot(part->field_0x240, part->field_0x2e0, slot, v);
             break;
         }
         case 1: {
             base::math::UnkVector4D v = fn_7100030878(&color);
-            SetSlot(part->geometryColors, part->geometrySinks, slot, v);
+            SetSlot(part->field_0x14c, part->field_0x1f0, slot, v);
             break;
         }
         }

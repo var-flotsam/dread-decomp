@@ -24,6 +24,7 @@
 #include "game/UnkTU2747.h"
 #include "game/UnkTU57.h"
 #include "game/UnkValueArg.h"
+#include "game/UnkBlendLayer_710019c284.h"
 #include "types.h"
 
 using base::global::CRntString;
@@ -39,22 +40,17 @@ struct UnkStrIdText_ovb0076 {
     s32 field_0x44;
 };
 
-struct UnkSpriteLayer_ovb0076 {
-    u8 pad_0x0[0x181];
-    bool visible;
-};
-
 struct UnkSpriteView_ovb0076 {
     u8 pad_0x0[0x78];
-    UnkSpriteLayer_ovb0076* layer;
+    UnkBlendLayer_710019c284* layer;
     u8 pad_0x80[0x8];
     u32 field_0x88;
 
     void SetMode(u32 mode) { fn_71001c3770(reinterpret_cast<UnkMinimapView*>(this), mode); }
     void SetVisible(bool visible) {
-        UnkSpriteLayer_ovb0076* target = layer;
-        target->visible = visible;
-        fn_710019c284(reinterpret_cast<UnkBlendLayer_710019c284*>(target));
+        UnkBlendLayer_710019c284* target = layer;
+        target->additive = visible;
+        fn_710019c284(target);
     }
 };
 

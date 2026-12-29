@@ -11,6 +11,7 @@
 #include "game/UnkActor.h"
 #include "game/UnkGameManagerIdTable.h"
 #include "game/UnkScorpiusTunable.h"
+#include "game/UnkShockWaveDesc_l4697e8.h"
 #include "game/UnkTU1370.h"
 #include "game/UnkTU2523.h"
 #include "game_s2/WeakHandle.h"
@@ -18,8 +19,6 @@
 
 using base::global::CStrId;
 using base::math::CVector3D;
-
-struct UnkShockWaveDesc_l4697e8;
 
 struct UnkModelPart_l1f48dc;
 char* fn_710080f38c(char* p0, char* p1, char* p2);
@@ -40,44 +39,6 @@ struct UnkIdTableView_l68a200 {
     CStrId field_0x1030;
 };
 
-// The shock wave description fn_71009f35b0 builds and fn_71003cc474 destroys.
-struct UnkShockWaveDesc_l68a200 {
-    u8 pad_0x0[0x8];
-    u8 damage[0x21];  // 0x8
-    u8 field_0x29;
-    u8 pad_0x2a[0xbc - 0x2a];
-    u32 field_0xbc;
-    base::global::StringPoolEntry* effect;  // 0xc0: a string id
-    u8 pad_0xc8[0x10c - 0xc8];
-    u32 kind;  // 0x10c
-    u8 pad_0x110[0x4];
-    CVector3D position;  // 0x114
-    bool field_0x120;
-    u8 pad_0x121[0x3];
-    f32 radius;  // 0x124
-    u8 pad_0x128[0x4];
-    f32 field_0x12c;
-    f32 field_0x130;
-    f32 field_0x134;
-    u8 pad_0x138[0x188 - 0x138];
-    WeakHandle* owner;  // 0x188
-    bool tinted;        // 0x190
-    u8 pad_0x191[0x1b0 - 0x191];
-    base::global::StringPoolEntry* name;  // 0x1b0: a string id
-    u8 pad_0x1b8[0x204 - 0x1b8];
-    u8 field_0x204;
-    u8 pad_0x205[3];
-    f32 field_0x208;
-    u8 pad_0x20c[4];
-
-    UnkShockWaveDesc_l68a200() { fn_71009f35b0(reinterpret_cast<char*>(this)); }
-    ~UnkShockWaveDesc_l68a200() { fn_71003cc474(reinterpret_cast<UnkShockWaveMember*>(this)); }
-
-    CStrId& Effect() { return reinterpret_cast<CStrId&>(effect); }
-    CStrId& Name() { return reinterpret_cast<CStrId&>(name); }
-};
-static_assert(sizeof(UnkShockWaveDesc_l68a200) == 0x210, "");
-
 struct UnkGasAttack_l68a200 {
     void** vtable;
     UnkActor* actor;  // 0x8
@@ -92,9 +53,9 @@ struct UnkGasAttack_l68a200 {
 
 typedef base::math::Vector3 (*UnkAimFn_l68a200)(void* self, const void* from, f32 range, void* a, void* b);
 
-// Sets the shock wave's effect and returns the damage that goes with it.
-static inline f32 SetEffect(UnkShockWaveDesc_l68a200* desc) {
-    desc->Effect() = g_unk_71727034c0;
+// Sets the shock wave's damage id and returns the damage that goes with it.
+static inline f32 SetDamageId(UnkShockWaveDesc_l4697e8* desc) {
+    desc->Damage().damage_id = g_unk_71727034c0;
     return reinterpret_cast<const UnkAttackTunables_l68a200&>(g_tunable_char_class_attack_component).gas_damage;
 }
 
@@ -122,7 +83,7 @@ void fn_710068a200(UnkGasAttack_l68a200* self) {
         self->aim.z = aim.z;
     }
 
-    UnkShockWaveDesc_l68a200 desc;
+    UnkShockWaveDesc_l4697e8 desc;
     AssignRef(&desc.owner, GetWeakHandle(reinterpret_cast<UnkWeakTarget*>(self->actor)));
     desc.Name() = reinterpret_cast<const UnkIdTableView_l68a200&>(GameManagerIdTable()).field_0x1030;
     desc.position.x = self->aim.x;
@@ -134,16 +95,16 @@ void fn_710068a200(UnkGasAttack_l68a200* self) {
     desc.field_0x134 = g_tunable_char_class_scorpius_poisonous_gas_attack.time_at_max;
     const base::math::Matrix44& facing =
         fn_710002614c(reinterpret_cast<const base::math::Matrix44*>(self->actor->field_0x38));
-    desc.field_0x12c = facing.m[2] > -0.001f ? 1.5707964f : -1.5707964f;
+    desc.angle = facing.m[2] > -0.001f ? 1.5707964f : -1.5707964f;
     desc.kind = 1;
-    fn_71008c1538(reinterpret_cast<UnkRequest*>(desc.damage), SetEffect(&desc));
-    desc.field_0xbc = 0x10000000;
-    desc.field_0x29 = 1;
-    desc.field_0x204 = 1;
+    fn_71008c1538(desc.Request(), SetDamageId(&desc));
+    desc.Damage().field_0xb4 = 0x10000000;
+    desc.Damage().field_0x21 = 1;
+    desc.field_0x204 = true;
     desc.field_0x208 = 1.0f;
     desc.tinted = false;
     if (UnkWeakTarget* spawned = reinterpret_cast<UnkWeakTarget*>(
-            fn_71009f51f8(reinterpret_cast<UnkShockWaveDesc_l4697e8*>(&desc), self->actor)))
+            fn_71009f51f8(&desc, self->actor)))
         AssignRef(&self->handle, fn_7100d78378(spawned));
 
     char* cloud = self->cloud;

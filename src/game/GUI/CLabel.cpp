@@ -9,6 +9,7 @@
 #include "base/math/CVector.h"
 #include "engine/scene/UnkToggle.h"
 #include "game/GUI/CLabel.h"
+#include "game/UnkFrameOwner.h"
 #include "game/UnkGuiDisplayObject.h"
 #include "game/UnkGuiRoot.h"
 #include "game/UnkGuiFrames.h"
@@ -490,7 +491,7 @@ void fn_71011ed1e8(UnkLabelLayout* self, bool only_if_enabled) {
         line->y = y;
         UnkLabelTextObject* object = line->object;
         object->font = font;
-        fn_71001c3ec0(object->node, static_cast<char*>(font) + 0x18);
+        fn_71001c3ec0(object->node, &static_cast<UnkFrameOwner*>(font)->source);
         object->field_0x11b = true;
         page->lines.PushBack(reinterpret_cast<u64>(line));
         if (page->lines.count == 1)

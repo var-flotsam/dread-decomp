@@ -292,13 +292,13 @@ u64 fn_71001922b0(UnkKeyPlayer_b0197* self, const UnkKeyRequest_b0197* request, 
                 slot = &scene->sizeB;
                 break;
             case 5:
-                slot = reinterpret_cast<char*>(scene) + 0x108;
+                slot = &scene->field_0x108;
                 break;
             case 6:
                 slot = &scene->color;
                 break;
             case 11:
-                slot = reinterpret_cast<char*>(scene) + 0x1d8;
+                slot = &scene->field_0x1d8;
                 break;
             }
         }

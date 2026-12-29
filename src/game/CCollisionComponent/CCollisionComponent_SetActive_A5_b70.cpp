@@ -42,6 +42,6 @@ void fn_7100866668(UnkCollisionContainer* self) {
             }
         }
     }
-    if (*reinterpret_cast<bool*>(raw + 0x128))
+    if (self->field_0x128)
         CCollisionComponent_SyncAnimationColliderTracks(self);
 }

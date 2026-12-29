@@ -53,12 +53,19 @@ struct UnkBbTableRel_A4_b71 {
     }
 };
 
+struct UnkBbComponent_A4_b71 {
+    char* vtable;
+    u8 pad_0x8[0x38];
+    char* field_0x40;
+};
+
 }  // namespace
 
 void fn_7100723b6c(char* self) {
     char* vt = reinterpret_cast<char*>(g_unk_7101a6d048);
-    *reinterpret_cast<char**>(self) = vt + 0x10;
-    *reinterpret_cast<char**>(self + 0x40) = vt + 0x1b8;
+    auto* component = reinterpret_cast<UnkBbComponent_A4_b71*>(self);
+    component->vtable = vt + 0x10;
+    component->field_0x40 = vt + 0x1b8;
     base::UnkMembers<UnkBbLink_A4_b71<0x1b8>, UnkBbVec_A4_b71<0x190>, UnkBbVec_A4_b71<0x168>,
                      UnkBbTableRel_A4_b71<0x140>, base::UnkRefPtrAt<0x138>,
                      base::UnkRefPtrAt<0x130>>::Release(self);

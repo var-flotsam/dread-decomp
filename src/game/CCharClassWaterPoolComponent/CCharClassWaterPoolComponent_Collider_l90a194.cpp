@@ -6,7 +6,6 @@
 #include "base/math/CVector.h"
 #include "base/spatial/CPolygonCollection2D.h"
 #include "game/CCharClassEventScenarioComponent.h"
-#include "game/CCharClassWaterPoolComponent.h"
 #include "game/Unk1_7100a48de8.h"
 #include "game/Unk2_7100a48de8.h"
 #include "game/UnkBox2D.h"
@@ -18,6 +17,7 @@
 #include "game/UnkTU2506.h"
 #include "game/UnkTU365.h"
 #include "game/UnkTU83.h"
+#include "game/UnkWaterPool.h"
 #include "game/logic/collision/CAABoxShape2D.h"
 #include "game/logic/collision/CCollider.h"
 #include "types.h"
@@ -96,22 +96,6 @@ struct UnkTracker_710090a194 {
     UnkLogicShape_710090a194* shape;  // 0x30
 };
 
-struct UnkActor_710090a194 {
-    u8 pad_0x0[0x30];
-    base::global::CStrId name;  // 0x30
-};
-
-struct UnkWaterPool_710090a194 {
-    u8 pad_0x0[0x30];
-    UnkActor_710090a194* owner;  // 0x30
-    u8 pad_0x38[0xd00 - 0x38];
-    base::global::CRntVector<f32> levels;  // 0xd00
-    u8 pad_0xd28[8];
-    bool enabled;                 // 0xd30
-    Unk2_7100a48de8* collider;    // 0xd38
-    UnkCollisionShape* shape;     // 0xd40
-};
-
 static inline UnkManager_7100863a8c* Manager_710090a194() {
     UnkManager_7100863a8c* m = g_unk_71726a4788;
     if (!m) {
@@ -130,12 +114,12 @@ static inline Unk2_7100a48de8* CreateCollider_710090a194(UnkManager_7100863a8c* 
 }
 
 void fn_710090a194(UnkWaterPool1396* pool) {
-    auto* self = reinterpret_cast<UnkWaterPool_710090a194*>(pool);
-    if (!self->enabled)
+    auto* self = reinterpret_cast<UnkWaterPool*>(pool);
+    if (!self->field_0xd30)
         return;
-    if (self->collider) {
-        fn_7100d46c60(Manager_710090a194(), reinterpret_cast<UnkCollisionObject*>(self->collider));
-        self->collider = nullptr;
+    if (self->field_0xd38) {
+        fn_7100d46c60(Manager_710090a194(), self->field_0xd38);
+        self->field_0xd38 = nullptr;
     }
 
     UnkTracker_710090a194* tracker = reinterpret_cast<UnkTracker_710090a194*>(fn_710028aca8(self->owner));
@@ -163,8 +147,8 @@ void fn_710090a194(UnkWaterPool1396* pool) {
     }
 
     f32 level = 1.0f;
-    if (self->levels.count > 1)
-        level = *fn_71000d4a50(reinterpret_cast<UnkFrameVector<f32>*>(&self->levels), 1);
+    if (self->field_0xd00.count > 1)
+        level = *fn_71000d4a50(reinterpret_cast<UnkFrameVector<f32>*>(&self->field_0xd00), 1);
     base::math::CVector3D& right_corner = polygon.vertices.data[right];
     const f32 missing = height * __builtin_fabsf(1.0f - level);
     right_corner.y = top - missing;
@@ -175,9 +159,10 @@ void fn_710090a194(UnkWaterPool1396* pool) {
     const base::math::CVector2D size = polygon.GetSize();
     const base::math::CVector2D center = polygon.GetCenter();
     UnkManager_7100863a8c* manager = Manager_710090a194();
-    self->collider = CreateCollider_710090a194(manager, self, base::global::CStrId(self->owner->name));
-    self->collider->vf_0x60(0);
-    self->collider->vf_0x30(true);
+    self->field_0xd38 = reinterpret_cast<UnkCollisionObject*>(
+        CreateCollider_710090a194(manager, self, base::global::CStrId(self->owner->field_0x30)));
+    reinterpret_cast<Unk2_7100a48de8*>(self->field_0xd38)->vf_0x60(0);
+    reinterpret_cast<Unk2_7100a48de8*>(self->field_0xd38)->vf_0x30(true);
 
     const f32 half_w = size.x * 0.5f;
     const f32 half_h = size.y * 0.5f;
@@ -189,7 +174,7 @@ void fn_710090a194(UnkWaterPool1396* pool) {
     fn_710007b430(reinterpret_cast<base::math::CVector2D*>(&box2d.x0), &box.field_0x0);
     fn_710007b430(reinterpret_cast<base::math::CVector2D*>(&box2d.x1), &box.field_0xc);
     fn_7100d5e1f8(shape, &box2d);
-    self->shape = shape;
-    fn_7100d36e24(reinterpret_cast<UnkTriggerCollider_b0058*>(self->collider), shape);
-    fn_7100d35a98(reinterpret_cast<UnkEntry*>(self->collider), true);
+    self->field_0xd40 = shape;
+    fn_7100d36e24(reinterpret_cast<UnkTriggerCollider_b0058*>(self->field_0xd38), shape);
+    fn_7100d35a98(reinterpret_cast<UnkEntry*>(self->field_0xd38), true);
 }

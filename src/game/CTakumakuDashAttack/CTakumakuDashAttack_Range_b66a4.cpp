@@ -7,6 +7,7 @@
 #include "base/reflection/UnkReflCast.h"
 #include "game/UnkActor.h"
 #include "game/UnkTU2702.h"
+#include "reflected/CTakumakuAIComponent.h"
 #include "types.h"
 
 struct UnkTakumakuDashAttack_b66a4 {
@@ -21,7 +22,7 @@ f32 fn_71006cdecc(UnkTakumakuDashAttack_b66a4* self, UnkActor* actor) {
         if (actor) {
             auto* ai = static_cast<base::reflection::ReflectedObject*>(actor->field_0x240);
             if (ai && fn_710009d50c(ai->refl_GetDynamicClass(), fn_71006d3ba8())) {
-                if (reinterpret_cast<u8*>(ai)[0x14758])
+                if (reinterpret_cast<CTakumakuAIComponent*>(ai)->field_0x14758)
                     range = -1.0f;
                 else if (fn_71010fc778(ai, &dist))
                     range = __builtin_fminf(range, dist);

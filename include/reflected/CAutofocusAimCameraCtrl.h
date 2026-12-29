@@ -26,6 +26,11 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CAutofocusAimCameraCtrl() override;
-    u8 pad_0x1d8[0x70];
+    u8 pad_0x1d8[0x68];
+    bool field_0x240;  // 0x240
 };
 static_assert(sizeof(CAutofocusAimCameraCtrl) == 0x248, "CAutofocusAimCameraCtrl size");
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Winvalid-offsetof"
+static_assert(offsetof(CAutofocusAimCameraCtrl, field_0x240) == 0x240, "CAutofocusAimCameraCtrl::field_0x240");
+#pragma GCC diagnostic pop

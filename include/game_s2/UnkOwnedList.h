@@ -16,11 +16,7 @@ struct UnkOwned {
 };
 
 struct UnkOwnedPtr {
-    // A union member: the pointer stores get no type-based alias info, so the list's count is
-    // reloaded after every element, as in the original.
-    union {
-        UnkOwned* ptr;
-    };
+    UnkOwned* ptr;
     ~UnkOwnedPtr() {
         UnkOwned* old = ptr;
         ptr = nullptr;
@@ -30,11 +26,7 @@ struct UnkOwnedPtr {
 };
 
 struct UnkOwnedList {
-    // Also a union member, so the moves below reload the array pointer of the container they
-    // are in.
-    union {
-        UnkOwnedPtr* data;
-    };
+    UnkOwnedPtr* data;
     u32 count;
     u32 capacity;
     u32 step;

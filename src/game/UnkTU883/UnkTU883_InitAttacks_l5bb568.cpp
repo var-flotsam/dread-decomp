@@ -9,6 +9,7 @@
 #include "game/UnkBossAIComponent.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkStrIdHandle.h"
+#include "game/UnkSubAreaCallbackSets.h"
 #include "game/UnkTU0.h"
 #include "game/UnkTU2577.h"
 #include "game/UnkTU883.h"
@@ -52,20 +53,15 @@ struct UnkHydrogigaAttackList_l5bb568 {
 };
 
 // The component's link into the sub-area manager's list.
-struct UnkSubAreaManager_l5bb568 {
-    u8 pad_0x0[0xa60];
-    u8 list[0x8];  // +0xa60
-};
-
 struct UnkHydrogigaLink_l5bb568 {
     void* list;
 
-    void Connect(UnkSubAreaManager_l5bb568* manager) {
+    void Connect(UnkSubAreaCallbackSets* manager) {
         if (list) {
             fn_71005c4828(list, &list);
             list = nullptr;
         }
-        list = manager->list;
+        list = &manager->field_0xa60;
         fn_71005c41bc(list, reinterpret_cast<UnkCallback_ac3184*>(this));
     }
 };
@@ -98,14 +94,14 @@ static inline ReflectedObject* Data(u8* part) {
     return reinterpret_cast<ReflectedObject*>(part);
 }
 
-static inline UnkSubAreaManager_l5bb568* SubAreaManager() {
+static inline UnkSubAreaCallbackSets* SubAreaManager() {
     void* manager = g_unk_7101d47360;
     if (!manager) {
         manager = AllocateObject(0xae8, 0x3f);
         fn_7100ee1f34(manager);
         g_unk_7101d47360 = static_cast<UnkManager*>(manager);
     }
-    return static_cast<UnkSubAreaManager_l5bb568*>(manager);
+    return static_cast<UnkSubAreaCallbackSets*>(manager);
 }
 
 // `arg` reaches the base step untouched.

@@ -164,7 +164,7 @@ static inline void FlushStage_b0246(UnkFlushStage_b0246* stage) {
     for (u64 i = 0; i < stage->block_count; ++i) {
         UnkGfxUniformBlock* blocks = stage->blocks;
         UnkGfxUniformBlock* block = &blocks[i];
-        if (block->dirty && *reinterpret_cast<s32*>(reinterpret_cast<u8*>(block) + 0x30) >= 0) {
+        if (block->dirty && block->field_0x30 >= 0) {
             u32 frame = fn_7100153da0();
             void* context = fn_7100153d50();
             u8* slot = reinterpret_cast<u8*>(blocks) + (u64)frame * 8 + i * 0xd8;

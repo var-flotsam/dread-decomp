@@ -7,6 +7,7 @@
 #include <cstddef>
 
 #include "reflected/CChozoCommanderAirAttack.h"
+#include "base/math/Vector3.h"
 #include "base/reflection/ReflectedClass.h"
 #include "types.h"
 
@@ -28,6 +29,12 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CChozoCommanderAirChargeAttack() override;
-    u8 pad_0x50[0x38];
+    u8 pad_0x50[0xc];
+    base::math::Vector3 field_0x5c;  // 0x5c
+    u8 pad_0x68[0x20];
 };
 static_assert(sizeof(CChozoCommanderAirChargeAttack) == 0x88, "CChozoCommanderAirChargeAttack size");
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Winvalid-offsetof"
+static_assert(offsetof(CChozoCommanderAirChargeAttack, field_0x5c) == 0x5c, "CChozoCommanderAirChargeAttack::field_0x5c");
+#pragma GCC diagnostic pop

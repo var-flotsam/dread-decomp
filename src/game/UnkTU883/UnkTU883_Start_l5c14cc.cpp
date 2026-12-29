@@ -11,8 +11,10 @@
 #include "game/UnkActionSend.h"
 #include "game/UnkBroadphaseObject.h"
 #include "game/UnkCollisionRecord.h"
+#include "game/UnkHydrogigaAI_b0166.h"
 #include "game/UnkTU2702.h"
 #include "game/UnkTU883.h"
+#include "game/UnkWaterTriggerChange_la68480.h"
 #include "game/sound/CMusicManager.h"
 #include "game/sound/CMusicManager/CTunableMusicManager.h"
 #include "game_s2/WeakHandle.h"
@@ -20,7 +22,6 @@
 
 void fn_71005c49b8();
 
-struct UnkHydrogigaAI_b0166;
 struct UnkActorWith_b0166;
 
 struct UnkRecord_l5c14cc {
@@ -40,26 +41,9 @@ struct UnkHydrogigaOwner_l5c14cc {
     UnkCollisionContainer* collision;
 };
 
-struct UnkHydrogigaPart_l5c14cc {
-    u8 pad_0x0[0x44];
-    u8 active;
-    u8 pad_0x45[0x178 - 0x45];
-    f32 level;
-};
-
-struct UnkHydrogigaPartRef_l5c14cc {
-    u8 pad_0x0[0x18];
-    u64 id;
-};
-
-struct UnkHydrogigaPartLink_l5c14cc {
-    u8 pad_0x0[0x10];
-    UnkHydrogigaPartRef_l5c14cc* ref;
-
-    UnkHydrogigaPart_l5c14cc* Part() const {
-        return reinterpret_cast<UnkHydrogigaPart_l5c14cc*>(fn_71005c1008(ref->id));
-    }
-};
+static inline UnkWaterTriggerChange_la68480* Part(const UnkHydrogigaPart_b0166* link) {
+    return reinterpret_cast<UnkWaterTriggerChange_la68480*>(fn_71005c1008(link->object->id));
+}
 
 // A listener on an animation: the callback with its context, and the weak handle of what it listens to.
 struct UnkAnimLink_l5c14cc {
@@ -85,7 +69,7 @@ struct UnkAnimLink_l5c14cc {
 };
 
 struct UnkHydrogigaState_l5c14cc {
-    UnkHydrogigaPartLink_l5c14cc* parts[2];
+    UnkHydrogigaPart_b0166* parts[2];
     u8 pad_0x10[4];
     u32 field_0x14;
     bool field_0x18;
@@ -93,11 +77,11 @@ struct UnkHydrogigaState_l5c14cc {
     UnkAnimLink_l5c14cc link;
 
     f32 Level() const {
-        UnkHydrogigaPart_l5c14cc* first = parts[0]->Part();
-        UnkHydrogigaPart_l5c14cc* second = parts[1]->Part();
+        UnkWaterTriggerChange_la68480* first = Part(parts[0]);
+        UnkWaterTriggerChange_la68480* second = Part(parts[1]);
         if (first->active | second->active)
             return fn_7100a68874(reinterpret_cast<char*>(first->active ? first : second));
-        return first->level;
+        return first->startLevel;
     }
 };
 

@@ -6,6 +6,7 @@
 #include "base/reflection/UnkReflCast.h"
 #include "game/CCharClassAIComponent.h"
 #include "game/UnkActor.h"
+#include "reflected/CQuetzoaXAIComponent.h"
 #include "types.h"
 
 struct UnkQuetzoaXAI {
@@ -31,7 +32,8 @@ u32 fn_710063ee0c(UnkQuetzoaXCharClass* self, UnkActor* actor, void* arg, UnkQue
     if (!(info->flags & 0x8000))
         return 3;
     UnkQuetzoaXAI* ai = static_cast<UnkQuetzoaXAI*>(actor->field_0x240);
-    if (ai && fn_710009d50c(ai->vf_0x0(), fn_710063efe4()) && !reinterpret_cast<char*>(ai)[0x14bc8])
+    if (ai && fn_710009d50c(ai->vf_0x0(), fn_710063efe4()) &&
+        !reinterpret_cast<CQuetzoaXAIComponent*>(ai)->field_0x14bc8)
         return 3;
     return 2;
 }

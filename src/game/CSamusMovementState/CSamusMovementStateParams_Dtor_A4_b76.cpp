@@ -13,6 +13,13 @@
 extern void* g_unk_7101a879b8[];
 
 struct UnkSamusParamsMember_A4_b76;
+
+struct UnkSamusParams_A4_b76 {
+    u8 pad_0x0[0x18];
+    base::reflection::UnkReflValue field_0x18;
+};
+static_assert(__builtin_offsetof(UnkSamusParams_A4_b76, field_0x18) == 0x18, "layout");
+
 void fn_71009b08c8(UnkSamusParamsMember_A4_b76* self);
 
 struct UnkSamusParamsDtor_A4_b76;
@@ -39,7 +46,7 @@ struct UnkSamusParamsMember48_A4_b76 {
 
 struct UnkSamusParamsValue_A4_b76 {
     static void Release(char* self) {
-        fn_71000a1c60(reinterpret_cast<base::reflection::UnkReflValue*>(self + 0x18));
+        fn_71000a1c60(&reinterpret_cast<UnkSamusParams_A4_b76*>(self)->field_0x18);
     }
 };
 

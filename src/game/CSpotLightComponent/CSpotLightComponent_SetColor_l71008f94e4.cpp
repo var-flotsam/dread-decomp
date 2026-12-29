@@ -3,28 +3,14 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/CVector4D.h"
 #include "base/math/CVectorOps.h"
+#include "game/UnkSceneLight_0x140.h"
 #include "types.h"
 
 using base::math::CVector4D;
 
-struct UnkLightDataB {
-    u8 pad_0x0[0x3c];
-    CVector4D color;
-};
-
-struct UnkLightRenderB {
-    u8 pad_0x0[0x78];
-    UnkLightDataB* data;
-};
-
-struct UnkLightOwnerB {
-    u8 pad_0x0[0x138];
-    UnkLightRenderB* render;
-};
-
 struct UnkSpotLightB {
     u8 pad_0x0[0x58];
-    UnkLightOwnerB* owner;
+    UnkSceneLight_0x140* owner;
 };
 
 static inline f32 UnkClampPositive(f32 x) { return x <= 0.0f ? 0.0f : x; }
@@ -39,7 +25,7 @@ static inline CVector4D UnkClampColor(const CVector4D* v) {
 }
 
 void fn_71008f94e4(UnkSpotLightB* self, const CVector4D* value) {
-    CVector4D* dst = &self->owner->render->data->color;
+    CVector4D* dst = &self->owner->field_0x138->field_0x78->field_0x3c;
     CVector4D c = UnkClampColor(value);
     Assign(*dst, c);
 }

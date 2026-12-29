@@ -21,9 +21,16 @@ struct CGrappleBeamGun;
 struct UnkUnit1452_b56;
 struct UnkUnit1452Owner_b56;
 
+struct UnkGunTarget_b0249 {
+    u8 pad_0x0[0x538];
+    f32 field_0x538;
+    u8 pad_0x53c[4];
+    f32 field_0x540;
+};
+
 struct UnkGunSlot_b0249 {
     u8 pad_0x0[0x10];
-    char* target;  // 0x10
+    UnkGunTarget_b0249* target;  // 0x10
 };
 
 struct UnkGun_b0249 {
@@ -62,13 +69,13 @@ void fn_7100981514(UnkStep_b0249* self, void* arg) {
     UnkAuraGunOwner* owner = static_cast<UnkAuraGunOwner*>(actor->field_0x2a8);
     if (UnkGun_b0249* gun = reinterpret_cast<UnkGun_b0249*>(fn_710030c5fc(owner, Name_b0249()))) {
         UnkGunSlot_b0249* slot = gun->slot;
-        char* t = reinterpret_cast<char*>(slot);
+        UnkGunTarget_b0249* t = reinterpret_cast<UnkGunTarget_b0249*>(slot);
         if (slot)
             t = slot->target;
-        f32 v = *reinterpret_cast<f32*>(t + 0x538);
+        f32 v = t->field_0x538;
         v = !(v >= 350.0f) ? v : 350.0f;
-        *reinterpret_cast<f32*>(t + 0x538) = v;
-        *reinterpret_cast<f32*>(t + 0x540) = v;
+        t->field_0x538 = v;
+        t->field_0x540 = v;
     }
     self->vf_0x70(arg);
 }

@@ -6,6 +6,7 @@
 #include "base/global/CStrId.h"
 #include "base/math/CVector4D.h"
 #include "base/math/CVectorOps.h"
+#include "game/UnkIdRecord60.h"
 #include "game/UnkSetStatus.h"
 #include "game/UnkValueHolder.h"
 #include "game/UnkValueType.h"
@@ -45,7 +46,7 @@ template <u32 Offset>
 static inline UnkSetStatus SetStrId(UnkValueHolder* holder, UnkValueArg_d9c2b8* const* arg) {
     char* owner = holder->owner;
     const CStrId* value = (*arg)->Get<CStrId>();
-    owner[0x5f] = true;
+    reinterpret_cast<UnkIdRecord60*>(owner)->field_0x5f = true;
     *reinterpret_cast<CStrId*>(owner + Offset) = *value;
     return Done();
 }
@@ -54,7 +55,7 @@ template <u32 Offset>
 static inline UnkSetStatus SetVector(UnkValueHolder* holder, UnkValueArg_d9c2b8* const* arg) {
     char* owner = holder->owner;
     const CVector4D* value = (*arg)->Get<CVector4D>();
-    owner[0x5f] = true;
+    reinterpret_cast<UnkIdRecord60*>(owner)->field_0x5f = true;
     Assign(*reinterpret_cast<CVector4D*>(owner + Offset), *value);
     return Done();
 }

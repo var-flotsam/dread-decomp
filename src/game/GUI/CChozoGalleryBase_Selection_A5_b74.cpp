@@ -11,6 +11,7 @@
 #include "game/GUI/CAmiiboComposition.h"
 #include "game/GUI/CChozoGalleryBase.h"
 #include "game/GUI/CDisplayObjectContainer.h"
+#include "game/GUI/UnkGuiObjectSub_0x118.h"
 #include "game/UnkGuiDisplayObject.h"
 #include "game/sound/SGUISoundEventsSelector.h"
 #include "types.h"
@@ -37,7 +38,7 @@ struct UnkGalleryEntry_A5_b74 {
 
 struct UnkGalleryWatched_A5_b74 {
     u8 pad_0x0[0x30];
-    char* field_0x30;  // its set at +0x18
+    UnkGuiObjectSub_0x118* field_0x30;
 };
 
 struct UnkGallery_A5_b74 {
@@ -154,7 +155,7 @@ void fn_7100af8648(UnkGallery_A5_b74* self) {
             self->watch = nullptr;
         }
         auto* watched = reinterpret_cast<UnkGalleryWatched_A5_b74*>(background);
-        self->watch = reinterpret_cast<base::DeferredSet<void>*>(watched->field_0x30 + 0x18);
+        self->watch = &watched->field_0x30->field_0x18;
         fn_71004f3cf0(self->watch, &self->watch);
     }
 }

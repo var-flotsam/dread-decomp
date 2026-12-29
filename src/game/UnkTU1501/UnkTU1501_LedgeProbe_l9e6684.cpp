@@ -8,6 +8,7 @@
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/UnkAnimationComponent.h"
+#include "game/UnkCharClassCollision_ovb0107.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkMatrix44_7100078c9c.h"
 #include "game/UnkPool_0x48.h"
@@ -49,16 +50,10 @@ struct UnkSamusMovement_l9e6684 {
 };
 static_assert(__builtin_offsetof(UnkSamusMovement_l9e6684, state) == 0x2d08, "layout");
 
-struct UnkCharClass_l9e6684 {
-    virtual const base::reflection::CType* GetType();
-    u8 pad_0x8[0xc0];
-    bool field_0xc8;
-};
-
 struct UnkCollisionComponent_l9e6684 {
     virtual const base::reflection::CType* GetType();
     u8 pad_0x8[0x8];
-    UnkCharClass_l9e6684* charClass;
+    UnkCharClassCollision_ovb0107* charClass;
 };
 
 struct UnkCollection_l9e6684 {
@@ -140,8 +135,9 @@ bool fn_71009e6684(UnkSamusMovement_l9e6684* self, UnkQueryTag_b50 unused, const
 
     if (UnkCollisionComponent_l9e6684* component = contact->owner->collider->component) {
         if (fn_710009d50c(component->GetType(), fn_710085fc44())) {
-            if (UnkCharClass_l9e6684* charClass = component->charClass) {
-                if (fn_710009d50c(charClass->GetType(), fn_710079a218()) && charClass->field_0xc8)
+            if (UnkCharClassCollision_ovb0107* charClass = component->charClass) {
+                if (fn_710009d50c(charClass->refl_GetDynamicClass(), fn_710079a218()) &&
+                    charClass->bShouldIgnoreSlopeSupport)
                     return true;
             }
         }

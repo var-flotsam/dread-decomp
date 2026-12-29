@@ -8,13 +8,19 @@
 
 extern char g_unk_7101a9cf08[];
 
+struct UnkUnit1694Base_b44a3 {
+    char* vtable;
+    u64 field_0x8;
+};
+
 struct UnkUnit1694RefPair_b44a3;
 template <>
 struct base::UnkDtorTraits<UnkUnit1694RefPair_b44a3> {
     static char* vtable() { return g_unk_7101a9cf08; }
     static void base(char* self) {
-        *reinterpret_cast<char**>(self) = g_unk_7101a9c360 + 0x10;
-        *reinterpret_cast<u64*>(self + 0x8) = 0;
+        auto* object = reinterpret_cast<UnkUnit1694Base_b44a3*>(self);
+        object->vtable = g_unk_7101a9c360 + 0x10;
+        object->field_0x8 = 0;
     }
 };
 

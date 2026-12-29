@@ -8,6 +8,7 @@
 #include "game/CAutsharpAIComponent.h"
 #include "game/CBossAIComponent.h"
 #include "game/CEnemyMovement.h"
+#include "game/UnkRushTunable_ldca508.h"
 #include "game/CModelUpdaterComponent.h"
 #include "game/UnkTU2544.h"
 #include "game/behaviortree/CSetAnimDependsOnDirAction.h"
@@ -51,12 +52,6 @@ struct UnkManager_7100453eec {
     u8 field_0xbb;
     u8 pad_0xbc[4];
     s32 field_0xc0;
-};
-
-struct UnkTuning {
-    u8 pad_0x0[0x14];
-    f32 field_0x14;
-    f32 field_0x18;
 };
 
 // The two parameter blocks differ in their vtable and in how far their fields go.
@@ -104,7 +99,7 @@ struct UnkParamsLarge {
 };
 
 struct UnkModeFlags;
-extern UnkTuning* g_unk_7101a37310[];
+extern UnkRound_ldca508* g_unk_7101a37310[];
 struct UnkTunable_71727bd078;
 extern char g_unk_71016496c0[];
 extern char g_unk_71016496c8[];
@@ -162,7 +157,8 @@ void fn_7100453eec(UnkRecord_453eec* self) {
         if (!manager->field_0xb8 || !manager->field_0xbb)
             return;
         f32 value = (u32)manager->field_0xc0 <= 2 ? g_unk_7101a37310[manager->field_0xc0]->field_0x18
-                                                  : reinterpret_cast<UnkTuning*>(reinterpret_cast<char*>(&g_unk_71727bd078) + 0x98)->field_0x18;
+                                                  : reinterpret_cast<UnkRushTunable_ldca508&>(g_unk_71727bd078)
+                                                        .later_rounds.field_0x18;
         fn_7100dcdce4(manager, (s32)value, value);
     } else if (self->field_0x1140 == 1) {
         UnkParamsSmall params;
@@ -190,7 +186,8 @@ void fn_7100453eec(UnkRecord_453eec* self) {
         if (!manager->field_0xb8 || !manager->field_0xbb)
             return;
         f32 value = (u32)manager->field_0xc0 <= 2 ? g_unk_7101a37310[manager->field_0xc0]->field_0x14
-                                                  : reinterpret_cast<UnkTuning*>(reinterpret_cast<char*>(&g_unk_71727bd078) + 0x98)->field_0x14;
+                                                  : reinterpret_cast<UnkRushTunable_ldca508&>(g_unk_71727bd078)
+                                                        .later_rounds.field_0x14;
         fn_7100dcdce4(manager, (s32)value, value);
     }
 }

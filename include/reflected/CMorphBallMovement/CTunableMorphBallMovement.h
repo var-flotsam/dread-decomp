@@ -50,6 +50,7 @@ public:
     f32 fCornerAssistHorizontalVelocityToConsiderMoving;  // 0x50
     f32 fCornerAssistMovingAwayFromCornerThresholdFactor;  // 0x54
     f32 fAirTimeBeforeSoundRelauch;  // 0x58
+    f32 field_0x5c;  // 0x5c
 };
 static_assert(sizeof(CMorphBallMovement::CTunableMorphBallMovement) == 0x60, "CMorphBallMovement::CTunableMorphBallMovement size");
 #pragma GCC diagnostic push
@@ -68,4 +69,5 @@ static_assert(offsetof(CMorphBallMovement::CTunableMorphBallMovement, fCornerAss
 static_assert(offsetof(CMorphBallMovement::CTunableMorphBallMovement, fCornerAssistHorizontalVelocityToConsiderMoving) == 0x50, "CMorphBallMovement::CTunableMorphBallMovement::fCornerAssistHorizontalVelocityToConsiderMoving");
 static_assert(offsetof(CMorphBallMovement::CTunableMorphBallMovement, fCornerAssistMovingAwayFromCornerThresholdFactor) == 0x54, "CMorphBallMovement::CTunableMorphBallMovement::fCornerAssistMovingAwayFromCornerThresholdFactor");
 static_assert(offsetof(CMorphBallMovement::CTunableMorphBallMovement, fAirTimeBeforeSoundRelauch) == 0x58, "CMorphBallMovement::CTunableMorphBallMovement::fAirTimeBeforeSoundRelauch");
+static_assert(offsetof(CMorphBallMovement::CTunableMorphBallMovement, field_0x5c) == 0x5c, "CMorphBallMovement::CTunableMorphBallMovement::field_0x5c");
 #pragma GCC diagnostic pop

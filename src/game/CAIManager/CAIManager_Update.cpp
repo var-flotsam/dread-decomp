@@ -19,6 +19,7 @@
 #include "game/UnkTUProperty.h"
 #include "game_s2/WeakHandle.h"
 #include "reflected/CCharClassAIComponent.h"
+#include "game/UnkTextNode257.h"
 #include "types.h"
 
 struct UnkTimedRef;
@@ -66,19 +67,19 @@ struct UnkTextStyle_da92b0 {
     u8 pad_0x0[0x150];
     f32 r, g, b;
 };
-struct UnkText_da92b0 {
-    u8 pad_0x0[0x78];
-    UnkTextStyle_da92b0* style;
-};
 struct UnkLabel_da92b0 {
     u8 pad_0x0[0x20];
     u8 position[0xfb];
     bool changed;
     u8 pad_0x11c[0x14];
-    UnkText_da92b0* text;
+    UnkTextNode257* text;
 };
 static_assert(__builtin_offsetof(UnkLabel_da92b0, changed) == 0x11b, "UnkLabel_da92b0 placeholder layout");
 static_assert(__builtin_offsetof(UnkLabel_da92b0, text) == 0x130, "UnkLabel_da92b0 placeholder layout");
+
+static inline UnkTextStyle_da92b0* Style(UnkLabel_da92b0* label) {
+    return reinterpret_cast<UnkTextStyle_da92b0*>(label->text->layer);
+}
 
 static UnkItemBase_71011a91c4* AsItem(UnkLabel_da92b0* label) {
     return reinterpret_cast<UnkItemBase_71011a91c4*>(label);
@@ -330,10 +331,10 @@ void fn_7100da92b0(UnkAIManager_da92b0* self, f32 dt) {
             f32 position[3];
             ToScreen(node->position, position);
             fn_710020bbe4(node->label->position, position);
-            UnkTextStyle_da92b0* style = node->label->text->style;
+            UnkTextStyle_da92b0* style = Style(node->label);
             f32 alpha = running ? (node->time < 0.5f ? node->time : 0.5f) * 2.0f : 0.0f;
             const f32 colour[4] = {style->r, style->g, style->b, alpha};
-            SetColorAndCacheRGBA8Bytes(node->label->text->style, colour);
+            SetColorAndCacheRGBA8Bytes(Style(node->label), colour);
             node = node->next;
             continue;
         }

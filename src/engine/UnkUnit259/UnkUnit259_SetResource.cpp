@@ -20,8 +20,13 @@ struct UnkResourceSlot259 {
     void* converted;
 };
 
+struct UnkGraphicsSystem259 {
+    u8 pad_0x0[0x317ac98];
+    UnkResourceSlot259 field_0x317ac98;
+};
+
 void fn_71001d5434(char* self, UnkCountedObject259* const* source) {
-    UnkResourceSlot259* slot = reinterpret_cast<UnkResourceSlot259*>(self + 0x317ac98);
+    UnkResourceSlot259* slot = &reinterpret_cast<UnkGraphicsSystem259*>(self)->field_0x317ac98;
     UnkCountedObject259* p = *source;
     if (slot->resource != p) {
         if (p)

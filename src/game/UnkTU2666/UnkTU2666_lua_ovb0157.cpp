@@ -11,6 +11,7 @@
 #include "base/reflection.h"
 #include "base/reflection/UnkTunableRegistry.h"
 #include "base/snd/CSoundSystem.h"
+#include "base/snd/UnkSoundMgr.h"
 #include "base/tunable/CTunable.h"
 #include "game/CAbilityEnergyWave.h"
 #include "game/CBossAIComponent.h"
@@ -38,7 +39,6 @@
 using base::global::CRntString;
 
 struct lua_State;
-struct UnkSoundMgr;
 struct UnkSoundHandle_b46a1;
 
 // ---- game manager, one name key ----
@@ -93,7 +93,7 @@ s32 SetSFXVolume(lua_State* L) {
     f32 a = 1.0f;
     f32 b = 0.2f;
     if (fn_71010c0270(L, "ff", &a, &b))
-        fn_71000fbe1c(reinterpret_cast<UnkRampTable*>(reinterpret_cast<u8*>(g_unk_7101d4d820) + 8), 0, a, b);
+        fn_71000fbe1c(reinterpret_cast<UnkRampTable*>(&g_unk_7101d4d820->field_0x8), 0, a, b);
     return 0;
 }
 }  // namespace lua_bind
@@ -107,7 +107,7 @@ s32 fn_7101092690(lua_State* L) {
         f32 factor = scale;
         using Tunable = base::snd::CSoundSystemATK::CTunableSoundSystemATK;
         f32 volume = reinterpret_cast<const Tunable*>(&g_tunable_sound_system_atk)->fEnvironmentStreamsVolume;
-        fn_71000fbe1c(reinterpret_cast<UnkRampTable*>(reinterpret_cast<u8*>(sound) + 8), 5, factor * volume, 0.0f);
+        fn_71000fbe1c(reinterpret_cast<UnkRampTable*>(&sound->field_0x8), 5, factor * volume, 0.0f);
     }
     return 0;
 }
@@ -278,8 +278,8 @@ struct UnkMusicFlag_b0157 {
 namespace lua_bind {
 s32 IsMusicEnabled(lua_State* L) {
     bool music = static_cast<UnkMusicFlag_b0157*>(MusicManager())->field_0xaa != 0;
-    bool sound = reinterpret_cast<u8*>(g_unk_7101d4d820)[0x400911] != 0;
-    return fn_71010c0b40(L, "b", music & sound);
+    bool sound = g_unk_7101d4d820->field_0x400910[1];
+    return fn_71010c0b40(L, "b", music && sound);
 }
 
 // ---- game manager name lookups ----

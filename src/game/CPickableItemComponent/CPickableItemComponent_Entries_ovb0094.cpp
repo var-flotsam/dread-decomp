@@ -17,6 +17,7 @@
 #include "game/CPickableItemComponent.h"
 #include "game/CPullableGrapplePointComponent.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkPickLists.h"
 #include "game/UnkTU2553.h"
 #include "game/UnkTU341.h"
 #include "game/UnkTUProperty.h"
@@ -276,7 +277,8 @@ static inline void StorePickedFirst_ovb0094(UnkPickPicked_ovb0094* self) {
 // Hands the item to its two lists.
 static inline void AddToLists_ovb0094(UnkPickPicked_ovb0094* self) {
     fn_710082d0ac(reinterpret_cast<UnkPickList_ovb0094*>(self->field_0x250), self);
-    fn_710082d0ac(reinterpret_cast<UnkPickList_ovb0094*>(g_unk_717273fe60 + 0x80), self);
+    auto& lists = reinterpret_cast<UnkPickLists&>(g_unk_717273fe60);
+    fn_710082d0ac(reinterpret_cast<UnkPickList_ovb0094*>(&lists.sets[1]), self);
 }
 
 // Marks the item picked in the blackboard, shows the entity and hands the item to its lists.

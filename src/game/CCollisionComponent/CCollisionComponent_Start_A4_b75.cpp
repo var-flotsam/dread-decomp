@@ -10,6 +10,7 @@
 #include "game/CAbilityGhostAura.h"
 #include "game/CAnimationComponent.h"
 #include "game/UnkActor.h"
+#include "game/UnkCharClassCollision_ovb0107.h"
 #include "game/UnkCollisionRecord.h"
 #include "game_s2/WeakHandle.h"
 #include "types.h"
@@ -66,7 +67,7 @@ void fn_7100860ee0(UnkCollisionStart_A4_b75* self) {
     ReflectedObject* actor = self->actor;
     ReflectedObject* cast = actor && fn_710009d50c(actor->refl_GetDynamicClass(), fn_710079a218()) ? actor : nullptr;
     self->cast = cast;
-    self->field_0xc9 = *reinterpret_cast<u8*>(reinterpret_cast<char*>(cast) + 0x88);
+    self->field_0xc9 = static_cast<UnkCharClassCollision_ovb0107*>(cast)->active;
     for (u32 i = 0; i < self->records.count; ++i)
         reinterpret_cast<UnkCollisionNotified_A4_b75*>(fn_71007253b8(&self->records, i).field_0x28)
             ->vf_0x60(*reinterpret_cast<u32*>(&fn_71007253b8(&self->records, i).field_0x20));

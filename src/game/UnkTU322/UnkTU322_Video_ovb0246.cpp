@@ -12,6 +12,7 @@
 #include "base/math/CVector.h"
 #include "engine/UnkGraphicsSystem.h"
 #include "engine/scene/UnkToggle.h"
+#include "game/UnkBlendLayer_710019c284.h"
 #include "game/UnkGlobal_710b372a98.h"
 #include "game/UnkRenderManager.h"
 #include "game/UnkTU254.h"
@@ -91,14 +92,13 @@ using base::global::CStrId;
 struct UnkWidget;
 struct UnkStruct_710020a5a0;
 struct UnkMinimapVec3;
-struct UnkBlendLayer_710019c284;
 
 void* fn_71001d086c(UnkGraphicsSystem* self, const CStrId* key);
 void fn_710021d58c(base::UnkPairArrays* self, u32 n);
 
 struct UnkCd80Render_b0246 {
     u8 pad_0x0[0x78];
-    u8* field_0x78;
+    UnkBlendLayer_710019c284* field_0x78;
     u8 pad_0x80[8];
     u32 field_0x88;
 };
@@ -193,9 +193,9 @@ void fn_710021cd80(UnkCd80Player_b0246* self, UnkCd80Ref_b0246* ref) {
     fn_71001606c0(entry, &height, &width);
     SetScale_b0246(node, (f32)width / (f32)height);
     SetOrigin_b0246(node);
-    u8* layer = widget->render->field_0x78;
-    layer[0x181] = 0;
-    fn_710019c284(reinterpret_cast<UnkBlendLayer_710019c284*>(layer));
+    UnkBlendLayer_710019c284* layer = widget->render->field_0x78;
+    layer->additive = false;
+    fn_710019c284(layer);
     widget->render->field_0x88 = 0;
     fn_710019c564(widget->render->field_0x78, 1.0f, 1.0f, 1.0f, 1.0f);
     fn_710020ad90(node, -30000);

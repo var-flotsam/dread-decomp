@@ -25,10 +25,7 @@ struct UnkChargeTunable : UnkTunable {
 
 struct UnkFlagged {
     u8 pad_0x0[0x64];
-    // A union member: no type-based alias info, so the owner pointer is reloaded after the store.
-    union {
-        u8 field_0x64;
-    };
+    u8 field_0x64;
 };
 
 struct UnkWorld;

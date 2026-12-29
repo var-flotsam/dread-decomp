@@ -15,7 +15,7 @@
 #include "base/global/CRntVector.h"
 #include "base/core/CAsset.h"
 #include "base/global/CStrId.h"
-#include "game/CLightsDef.h"
+#include "game/UnkLightManager.h"
 #include "game/UnkSegmentLightObject.h"
 #include "game/UnkTU290.h"
 #include "types.h"
@@ -31,114 +31,12 @@ struct UnkLightHashView_ovb0060 {
     u64 hash;
 };
 
-struct UnkLightArray_ovb0060 {
-    void* data;
-    u32 count;
-    u32 capacity;
-    u32 step;
-    bool field_0x14;
-    u32 flags;
-    base::IAllocator* allocator;
-
-    void MoveFrom(UnkLightArray_ovb0060& other) {
-        if (this != &other) {
-            fn_7100da0870(reinterpret_cast<UnkClearedArray*>(this), 0);
-            allocator = other.allocator;
-            flags = other.flags;
-            step = other.step;
-            field_0x14 = other.field_0x14;
-            count = other.count;
-            capacity = other.capacity;
-            data = other.data;
-            other.data = nullptr;
-            other.count = 0;
-            other.capacity = 0;
-        }
-    }
-};
-
-struct UnkLightPathId_ovb0060 {
-    StringPoolEntry* data;
-
-    void Take(UnkLightPathId_ovb0060& other) {
-        StringPool* pool = g_file_path_pool;
-        if (pool) {
-            if (data && data != &pool->empty) {
-                --data->ref_count;
-                if (data->ref_count == 0) {
-                    StringPool_Release(pool, data);
-                    pool = g_file_path_pool;
-                }
-            }
-            data = &pool->empty;
-        }
-        data = other.data;
-        other.data = &pool->empty;
-    }
-};
-
-struct UnkLightValue_ovb0060 {
-    void** vtable;
-    u8 base_0x8[0x50];
-    UnkLightPathId_ovb0060 path;  // 0x58
-    UnkLightArray_ovb0060 array;  // 0x60
-    bool field_0x88;
-    u32 field_0x8c;
-
-    void ConstructFrom(UnkLightValue_ovb0060& other) {
-        fn_7100016ad8(this);
-        vtable = &g_unk_7101aa9140[2];
-        path.data = other.path.data;
-        other.path.data = &g_file_path_pool->empty;
-        array.data = other.array.data;
-        array.count = other.array.count;
-        array.capacity = other.array.capacity;
-        array.step = other.array.step;
-        array.field_0x14 = other.array.field_0x14;
-        array.flags = other.array.flags;
-        array.allocator = other.array.allocator;
-        other.array.data = nullptr;
-        other.array.count = 0;
-        other.array.capacity = 0;
-        field_0x88 = other.field_0x88;
-        field_0x8c = other.field_0x8c;
-    }
-
-    void MoveFrom(UnkLightValue_ovb0060& other) {
-        array.MoveFrom(other.array);
-        path.Take(other.path);
-        field_0x88 = other.field_0x88;
-        field_0x8c = other.field_0x8c;
-    }
-};
-
-struct UnkLightNode_ovb0060 {
-    StringPoolEntry* key;
-    UnkLightValue_ovb0060 value;  // 0x8
-    UnkLightNode_ovb0060* next;   // 0x98
-    UnkLightNode_ovb0060* prev;   // 0xa0
-    UnkLightNode_ovb0060* chain;  // 0xa8
-};
-static_assert(__builtin_offsetof(UnkLightNode_ovb0060, chain) == 0xa8, "UnkLightNode_ovb0060 layout");
-
-struct UnkLightMap_ovb0060 {
-    base::IAllocator* allocator;
-    u32 flags;
-    u32 count;
-    UnkLightNode_ovb0060** buckets;  // 0x10
-    u32 bucket_count;                // 0x18
-    u32 bucket_capacity;             // 0x1c
-    u8 pad_0x20[0x18];
-    UnkLightNode_ovb0060* tail;  // 0x38
-    UnkLightNode_ovb0060* head;  // 0x40
-};
-
 void fn_7100e0e9cc(UnkLightMap_ovb0060* self, const UnkLightPathId_ovb0060* key, UnkLightValue_ovb0060* value) {
-    if (!self->bucket_count)
+    if (!self->count)
         return;
     StringPoolEntry* k = key->data;
     u64 h = reinterpret_cast<const UnkLightHashView_ovb0060*>(k)->hash;
-    u32 i = ((u32)(h >> 32) ^ (u32)h) % self->bucket_capacity;
+    u32 i = ((u32)(h >> 32) ^ (u32)h) % self->capacity;
     UnkLightNode_ovb0060** bucket = &self->buckets[i];
     if (!bucket)
         return;
@@ -155,9 +53,9 @@ void fn_7100e0e9cc(UnkLightMap_ovb0060* self, const UnkLightPathId_ovb0060* key,
 
 void fn_7100e0e788(UnkLightMap_ovb0060* self, const UnkLightPathId_ovb0060* key, UnkLightValue_ovb0060* value) {
     UnkLightNode_ovb0060** slot = nullptr;
-    if (self->bucket_count) {
+    if (self->count) {
         u64 h = reinterpret_cast<const UnkLightHashView_ovb0060*>(key->data)->hash;
-        u32 i = ((u32)(h >> 32) ^ (u32)h) % self->bucket_capacity;
+        u32 i = ((u32)(h >> 32) ^ (u32)h) % self->capacity;
         slot = &self->buckets[i];
     }
     UnkLightNode_ovb0060* chain = *slot;
@@ -178,13 +76,13 @@ void fn_7100e0e788(UnkLightMap_ovb0060* self, const UnkLightPathId_ovb0060* key,
         self->tail->next = n;
     }
     self->tail = n;
-    ++self->count;
+    ++self->size;
 }
 
 struct UnkListedObj;
 
 // Erasing moves the later entries down with memcpy.
-struct UnkPtrList_ovb0060 : base::global::CRntVector<UnkListedObj*> {
+struct UnkPtrList_ovb0060 : base::global::CRntVector<UnkSegmentLightObject*> {
     void EraseAt(u64 index) {
         if (index < count) {
             __builtin_memcpy(&data[index], &data[index + 1], (u64)(u32)(count - 1 - (u32)index) * 8);
@@ -193,34 +91,33 @@ struct UnkPtrList_ovb0060 : base::global::CRntVector<UnkListedObj*> {
     }
 };
 
-struct UnkListPair_ovb0060 {
-    u8 unk_0x0[0x8];
-    base::global::CRntVector<UnkListedObj*> active;
-    UnkPtrList_ovb0060 pending;
-};
-
 UnkListedObj** fn_7100e0a88c(UnkPtrList_ovb0060* list, u32 index);
 
 void fn_7100e0bf48(char* self, UnkListedObj* obj) {
     if (!obj)
         return;
-    UnkListPair_ovb0060* lists = reinterpret_cast<UnkListPair_ovb0060*>(self + 0xf0);
-    fn_710020c8ac(&reinterpret_cast<UnkSegmentLightObject*>(obj)->node, false);
-    for (u64 i = 0; i < lists->pending.count; ++i) {
-        if (*fn_7100e0a88c(&lists->pending, i) == obj) {
-            lists->pending.EraseAt(i);
-            lists->active.PushBack(obj);
+    UnkSegmentLightObject* light = reinterpret_cast<UnkSegmentLightObject*>(obj);
+    UnkLightManager* manager = reinterpret_cast<UnkLightManager*>(self);
+    auto& active = manager->segment_lights;
+    auto* pending = static_cast<UnkPtrList_ovb0060*>(&manager->segment_lights_2);
+    fn_710020c8ac(&light->node, false);
+    for (u64 i = 0; i < pending->count; ++i) {
+        if (*fn_7100e0a88c(pending, i) == obj) {
+            pending->EraseAt(i);
+            active.PushBack(light);
         }
     }
 }
 
 UnkListedObj* fn_7100e0b9a0(char* self) {
-    UnkListPair_ovb0060* lists = reinterpret_cast<UnkListPair_ovb0060*>(self + 0xf0);
-    if (lists->active.count == 0)
+    UnkLightManager* manager = reinterpret_cast<UnkLightManager*>(self);
+    auto& active = manager->segment_lights;
+    auto* pending = static_cast<UnkPtrList_ovb0060*>(&manager->segment_lights_2);
+    if (active.count == 0)
         return nullptr;
-    UnkListedObj* obj = *(lists->active.data + lists->active.count - 1);
-    fn_710020c8ac(&reinterpret_cast<UnkSegmentLightObject*>(obj)->node, true);
-    --lists->active.count;
-    lists->pending.PushBack(obj);
-    return obj;
+    UnkSegmentLightObject* light = *(active.data + active.count - 1);
+    fn_710020c8ac(&light->node, true);
+    --active.count;
+    pending->PushBack(light);
+    return reinterpret_cast<UnkListedObj*>(light);
 }

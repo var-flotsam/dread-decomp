@@ -27,11 +27,13 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CEnemyMovement() override;
-    u8 pad_0x6e8[0x1530];
+    u8 pad_0x6e8[0x1528];
+    bool field_0x1c10;  // 0x1c10
     CCharClassEnemyMovement* enemy_movement_def;  // 0x1c18
 };
 static_assert(sizeof(CEnemyMovement) == 0x1c20, "CEnemyMovement size");
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
+static_assert(offsetof(CEnemyMovement, field_0x1c10) == 0x1c10, "CEnemyMovement::field_0x1c10");
 static_assert(offsetof(CEnemyMovement, enemy_movement_def) == 0x1c18, "CEnemyMovement::enemy_movement_def");
 #pragma GCC diagnostic pop

@@ -4,12 +4,15 @@
 // The signatures copy the existing declarations (src/atk_id/nn_atk.cpp, nn_atk_b34a3.cpp; the
 // latter pass the id as `const char*`).
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "game/UnkAtkRecords.h"
 #include "types.h"
 
-struct UnkAtkInfoTable;
+struct UnkAtkInfoTable {
+    u8 pad_0x0[0x34];
+    s32 field_0x34;
+};
+
 struct UnkAtkNamedTable;
-struct UnkAtkInfoRecord;
-struct UnkAtkNamedRecord;
 struct UnkAtkNamedRecord2;
 struct UnkAtkNamedRecord3;
 
@@ -60,9 +63,8 @@ const UnkAtkNamedRecord* fn_710120fda0(const UnkAtkNamedTable* table, const char
 }
 // The one table looked up without a kind check.
 const UnkAtkInfoRecord* fn_710120fde8(const UnkAtkInfoTable* block, u32 id) {
-    const char* self = (const char*)block;
     u32 index = id & 0xffffff;
-    const UnkAtkItemTable* table = (const UnkAtkItemTable*)(self + *(const s32*)(self + 0x34));
+    const UnkAtkItemTable* table = (const UnkAtkItemTable*)((const char*)block + block->field_0x34);
     if (index >= table->count)
         return nullptr;
     return (const UnkAtkInfoRecord*)((const char*)table + table->items[index].offset);
@@ -125,22 +127,6 @@ struct UnkAtkKind1Summary {
     bool field_0x1a;
 };
 
-// Optional parameters after a flag word at +0x14 of a kind-1 record: one 4-byte slot for each low bit that is
-// set, in bit order (as in src/atk_id/nn_atk_b34a3.cpp). Bit 1's slot holds two bytes.
-struct UnkAtkKind1Params {
-    u32 flags;
-    u32 slots[2];
-};
-
-struct UnkAtkKind1Record {
-    u32 field_0x0;
-    u32 field_0x4;
-    u8 field_0x8;
-    u8 field_0x9;
-    u8 pad_0xa[0xa];
-    UnkAtkKind1Params field_0x14;
-};
-
 struct UnkAtkNamedReader2 {
     u8 pad_0x0[0x40];
     const UnkAtkNamedTable* table;
@@ -172,7 +158,7 @@ bool fn_710121080c(const UnkAtkNamedReader2* self, const char* name, UnkAtkKind1
     return true;
 }
 
-#define KIND1_PARAM_BYTE(record, byte)                                                             do {                                                                                               const UnkAtkKind1Params* params = &(record)->field_0x14;         u32 flags = params->flags;                                                                     asm("" : "+r"(params)); /* the original addresses the slots from the flag word */              if (!(flags & 2))                                                                                  return 0;                                                                                  return ((const u8*)&params->slots[flags & 1])[byte];                                       } while (0)
+#define KIND1_PARAM_BYTE(record, byte)                                                             do {                                                                                               const UnkAtkKind1Params* params = &(record)->field_0x14;         u32 flags = params->field_0x0[0];                                                                     asm("" : "+r"(params)); /* the original addresses the slots from the flag word */              if (!(flags & 2))                                                                                  return 0;                                                                                  return ((const u8*)&params->field_0x0[1 + (flags & 1)])[byte];                                       } while (0)
 
 __attribute__((noinline)) u32 fn_71012101d8(const UnkAtkKind1Record* record) { KIND1_PARAM_BYTE(record, 0); }
 __attribute__((noinline)) u32 fn_71012101f8(const UnkAtkKind1Record* record) { KIND1_PARAM_BYTE(record, 1); }

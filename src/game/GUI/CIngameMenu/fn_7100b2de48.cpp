@@ -22,6 +22,7 @@
 #include "game/CChozoCommanderAIComponent.h"
 #include "game/GUI/CAmiiboComposition.h"
 #include "game/GUI/CIngameMenu.h"
+#include "game/GUI/UnkGuiObjectSub_0x118.h"
 #include "game/UnkBufferStringPool.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkGuiDisplayObject.h"
@@ -59,16 +60,14 @@ using UnkWatchSet = base::DeferredSet<void>;
 struct UnkCountRef {
     s32 count;
 };
-struct UnkWatched {
-    u8 unk_0x0[0x18];
-    UnkWatchSet set;
-};
 struct UnkGuiChild {
     void** vtable;
     u8 unk_0x8[0x28];
     UnkCountRef** field_0x30;
 
-    UnkWatched* Watched() { return reinterpret_cast<UnkWatched* (*)(UnkGuiChild*)>(vtable[0x1f8 / 8])(this); }
+    UnkGuiObjectSub_0x118* Watched() {
+        return reinterpret_cast<UnkGuiObjectSub_0x118* (*)(UnkGuiChild*)>(vtable[0x1f8 / 8])(this);
+    }
 };
 
 // A GUI item. Only vf_0x0 (the reflected type) and vf_0x1e8 (an event by name) are used.
@@ -351,13 +350,13 @@ void fn_7100b2d0a4(UnkStateOwner* self) {
     if (content && content->field_0x30 && (*content->field_0x30)->count >= 2 && !self->watch) {
         fn_710002fd10(&g_unk_717271e8f8->field_0xca8, &g_unk_7172762fd8);
         self->field_0x278 = true;
-        UnkWatched* watched = content->Watched();
+        UnkGuiObjectSub_0x118* watched = content->Watched();
         if (self->watch) {
             fn_71004f3ea4(self->watch, &self->watch);
             self->watch = nullptr;
         }
-        self->watch = &watched->set;
-        fn_71004f3cf0(&watched->set, &self->watch);
+        self->watch = &watched->field_0x18;
+        fn_71004f3cf0(&watched->field_0x18, &self->watch);
         return;
     }
     fn_71011cdce8(reinterpret_cast<UnkGuiDisplayObject*>(self->current), false);
@@ -870,13 +869,13 @@ void fn_7100b2eaac(UnkStateOwner* self, s32 state, bool from_game, bool now) {
         fn_71011d94d4(reinterpret_cast<UnkGuiDisplayObjectContainer*>(self->current), CStrId("Content", true)));
         if (content && content->field_0x30 && (*content->field_0x30)->count >= 2 && !self->field_0x260) {
             fn_710002fd10(&g_unk_717271e8f8->field_0xca8, &g_unk_7172762fd8);
-            UnkWatched* watched = content->Watched();
+            UnkGuiObjectSub_0x118* watched = content->Watched();
             if (self->field_0x260) {
                 fn_71004f3ea4(self->field_0x260, &self->field_0x260);
                 self->field_0x260 = nullptr;
             }
-            self->field_0x260 = &watched->set;
-            fn_71004f3cf0(&watched->set, &self->field_0x260);
+            self->field_0x260 = &watched->field_0x18;
+            fn_71004f3cf0(&watched->field_0x18, &self->field_0x260);
             return;
         }
     }

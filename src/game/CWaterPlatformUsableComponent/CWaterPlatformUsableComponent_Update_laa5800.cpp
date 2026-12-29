@@ -1,12 +1,12 @@
 // CWaterPlatformUsableComponent unit: the update. With the player inside the platform's area every Emmy gets the
 // block (and is stopped while busy), otherwise it is taken back.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
-#include "base/UnkCountedArray.h"
 #include "base/math/CVector.h"
 #include "game/CAbilityEnergyWave.h"
 #include "game/CComponent.h"
 #include "game/CWaterPlatformUsableComponent.h"
 #include "game/UnkActor.h"
+#include "game/UnkEmmyRegistry_b55.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTU2553.h"
 #include "game/UnkTU2702.h"
@@ -28,11 +28,6 @@ static_assert(__builtin_offsetof(UnkEmmy_laa5800, field_0x29f26) == 0x29f26, "la
 struct UnkEmmyEntry_laa5800 {
     u8 pad_0x0[0x10];
     UnkEmmy_laa5800* emmy;
-};
-
-struct UnkEmmyRegistry_laa5800 {
-    u8 pad_0x0[0x8];
-    base::UnkCountedArray<UnkEmmyEntry_laa5800*, 1> entries;
 };
 
 struct UnkWaterPlatform_laa5800 {
@@ -65,7 +60,10 @@ void fn_7100aa5800(UnkWaterPlatform_laa5800* self) {
             point.y <= self->area_max.y)
             inside = true;
     }
-    for (UnkEmmyEntry_laa5800* entry : reinterpret_cast<UnkEmmyRegistry_laa5800*>(g_unk_71726af0a8)->entries) {
+    UnkEmmyList_b55& list = g_unk_71726af0a8->field_0x8;
+    UnkEmmyEntry_laa5800** items = reinterpret_cast<UnkEmmyEntry_laa5800**>(list.storage);
+    for (UnkEmmyEntry_laa5800 **it = items, **end = items + list.count; it != end; ++it) {
+        UnkEmmyEntry_laa5800* entry = *it;
         UnkEmmy_laa5800* emmy = entry ? entry->emmy : nullptr;
         if (inside) {
             fn_710110f97c(emmy, self->block);

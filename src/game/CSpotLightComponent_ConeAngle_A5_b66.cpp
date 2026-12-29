@@ -6,6 +6,7 @@
 
 #include "base/reflection/UnkReflTypedPtr.h"
 #include "base/reflection/UnkReflValue.h"
+#include "game/UnkSceneLight_0x140.h"
 #include "reflected/CSpotLightComponent.h"
 #include "types.h"
 
@@ -21,12 +22,11 @@ static inline void* ArgPtr_A5_b66(UnkReflValue* arg) {
 UnkReflValue fn_71008f9e20(void*, char* obj, UnkReflValue* const* args) {
     auto* target = static_cast<CSpotLightComponent*>(reinterpret_cast<const UnkReflTypedPtr*>(obj)->ptr);
     f32 value = *static_cast<const f32*>(ArgPtr_A5_b66(&args[0][0]));
-    char* a = reinterpret_cast<char*>(target->light);
-    char* b = *reinterpret_cast<char**>(a + 0x138);
-    char* light = *reinterpret_cast<char**>(b + 0x78);
+    auto* light = reinterpret_cast<UnkSceneLight_0x140*>(target->light);
+    UnkSceneLightSource* source = light->field_0x138->field_0x78;
     f32 angle = value <= 0.0f ? 0.0f : (value > 180.0f ? 180.0f : value);
-    *reinterpret_cast<f32*>(light + 0x84) = angle;
-    *reinterpret_cast<f32*>(light + 0x8c) = cosf((f32)((angle * 0.5f) * 3.141592653589793 / 180.0));
+    source->field_0x84 = angle;
+    source->field_0x8c = cosf((f32)((angle * 0.5f) * 3.141592653589793 / 180.0));
     UnkReflValue r;
     r.data = nullptr;
     r.type = nullptr;
@@ -39,13 +39,12 @@ UnkReflValue fn_71008f9e20(void*, char* obj, UnkReflValue* const* args) {
 UnkReflValue fn_71008f9f50(void*, char* obj, UnkReflValue* const* args) {
     auto* target = static_cast<CSpotLightComponent*>(reinterpret_cast<const UnkReflTypedPtr*>(obj)->ptr);
     f32 value = *static_cast<const f32*>(ArgPtr_A5_b66(&args[0][0]));
-    char* a = reinterpret_cast<char*>(target->light);
-    char* b = *reinterpret_cast<char**>(a + 0x138);
-    char* light = *reinterpret_cast<char**>(b + 0x78);
+    auto* light = reinterpret_cast<UnkSceneLight_0x140*>(target->light);
+    UnkSceneLightSource* source = light->field_0x138->field_0x78;
     f32 angle = value <= 0.0f ? 0.0f : (value > 180.0f ? 180.0f : value);
-    *reinterpret_cast<f32*>(light + 0x88) = angle;
-    *reinterpret_cast<f32*>(light + 0x90) = cosf((f32)((angle * 0.5f) * 3.141592653589793 / 180.0));
-    *reinterpret_cast<bool*>(light + 0x1b8) = true;
+    source->field_0x88 = angle;
+    source->field_0x90 = cosf((f32)((angle * 0.5f) * 3.141592653589793 / 180.0));
+    source->field_0x1b8 = true;
     UnkReflValue r;
     r.data = nullptr;
     r.type = nullptr;

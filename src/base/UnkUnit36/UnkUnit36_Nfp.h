@@ -15,7 +15,9 @@ struct UnkUnit36Machine {
     s32 state;
     u8 unk_0x4[4];
     u32 field_0x8;
-    u8 unk_0xc[0x30];
+    u8 unk_0xc[0x8];
+    u32 field_0x14[9];
+    s32 field_0x38;
     u32 field_0x3c;
     u8 unk_0x40[0x1d8];
     u32 field_0x218;
@@ -24,6 +26,8 @@ struct UnkUnit36Machine {
     u32 field_0x2f8;
     u32 field_0x2fc;
 };
+static_assert(__builtin_offsetof(UnkUnit36Machine, field_0x14) == 0x14, "UnkUnit36Machine placeholder layout");
+static_assert(__builtin_offsetof(UnkUnit36Machine, field_0x38) == 0x38, "UnkUnit36Machine placeholder layout");
 
 struct UnkUnit36Buffer {
     u8 unk_0x0[0x28];
@@ -39,9 +43,12 @@ struct UnkUnit36Request {
     u32 field_0x38;
     u8 unk_0x3c[0x8c];
     UnkUnit36Buffer* buffer;  // 0xc8
-    u8 unk_0xd0[0x214];
+    u8 unk_0xd0[0xa];
+    u8 field_0xda;
+    u8 unk_0xdb[0x209];
     u32 field_0x2e4;
 };
+static_assert(__builtin_offsetof(UnkUnit36Request, field_0xda) == 0xda, "UnkUnit36Request placeholder layout");
 
 struct UnkUnit36Object;  // UnkUnit36.cpp's view of the worker object
 struct UnkUnit36Static;  // the worker object, g_unk_7101d4fc30

@@ -13,6 +13,7 @@
 #include "engine/UnkGfxSlots252.h"
 #include "game/UnkColor_ovb0092.h"
 #include "game/UnkPool252.h"
+#include "game/UnkSlotRecord252.h"
 #include "game/UnkTU182.h"
 #include "game/UnkTU204.h"
 #include "game/UnkTU252.h"
@@ -24,7 +25,7 @@ using base::math::UnkVector4D;
 
 struct UnkLockonModel_ovb0092 {
     u8 pad_0x0[0xe8];
-    char* state;  // 0xe8: colours at +0x14c
+    UnkSlotRecord252* state;  // 0xe8
 };
 
 static inline f32 NonNegative(f32 v) {
@@ -34,7 +35,7 @@ static inline f32 NonNegative(f32 v) {
 // Unit 252: reads colour `index` of the shared state, through the vector assignment, into `color`.
 void fn_71001bff28(UnkLockonModel_ovb0092* model, u32 index, UnkColor_ovb0092* color) {
     UnkVector4D out;
-    const u32* src = reinterpret_cast<const u32*>(reinterpret_cast<CVector4D*>(model->state + 0x14c) + index);
+    const u32* src = reinterpret_cast<const u32*>(&model->state->field_0x14c[index]);
     CVector4D v;
     u32* dst = reinterpret_cast<u32*>(&v);
     dst[0] = src[0];

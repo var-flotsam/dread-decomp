@@ -3,6 +3,7 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/CVector4D.h"
 #include "base/math/CVectorOps.h"
+#include "game/UnkSlotRecord252.h"
 #include "game/UnkTU1273.h"
 #include "types.h"
 
@@ -22,19 +23,6 @@ struct UnkMaterialFXRecord_l9265e0 {
     f32 delay;     // 0x50
 };
 
-struct UnkMaterialFXTarget_l9265e0 {
-    u8 pad_0x0[0x30];
-    CVector4D* value;  // 0x30
-};
-
-struct UnkMaterialFXSlots_l9265e0 {
-    u8 pad_0x0[0x14c];
-    CVector4D field_0x14c[10];
-    UnkMaterialFXTarget_l9265e0* field_0x1f0[10];
-    CVector4D field_0x240[10];
-    UnkMaterialFXTarget_l9265e0* field_0x2e0[10];
-};
-
 struct UnkMaterialFXList_l9265e0 {
     u8 pad_0x0[0x48];
     u32 count;  // 0x48
@@ -46,27 +34,27 @@ static inline UnkKey* Key_l9265e0(UnkMaterialFXRecord_l9265e0* record) {
     return reinterpret_cast<UnkKey*>(record->key);
 }
 
-static inline UnkMaterialFXSlots_l9265e0* Slots_l9265e0(UnkKey* key) {
-    return reinterpret_cast<UnkMaterialFXSlots_l9265e0*>(fn_710080fa28(key));
+static inline UnkSlotRecord252* Slots_l9265e0(UnkKey* key) {
+    return reinterpret_cast<UnkSlotRecord252*>(fn_710080fa28(key));
 }
 
 // Applies `color` to the record's slot of its key, by the record's kind.
 static inline void ApplyColor_l9265e0(UnkMaterialFXRecord_l9265e0* r, const CVector4D& color) {
     switch (r->kind) {
     case 0: {
-        UnkMaterialFXSlots_l9265e0* s = Slots_l9265e0(Key_l9265e0(r));
+        UnkSlotRecord252* s = Slots_l9265e0(Key_l9265e0(r));
         u32 n = r->slot;
         Assign(s->field_0x240[n], color);
-        if (UnkMaterialFXTarget_l9265e0* t = s->field_0x2e0[n])
-            *t->value = color;
+        if (UnkColorTarget252* t = s->field_0x2e0[n])
+            *t->color = color;
         break;
     }
     case 1: {
-        UnkMaterialFXSlots_l9265e0* s = Slots_l9265e0(Key_l9265e0(r));
+        UnkSlotRecord252* s = Slots_l9265e0(Key_l9265e0(r));
         u32 n = r->slot;
         Assign(s->field_0x14c[n], color);
-        if (UnkMaterialFXTarget_l9265e0* t = s->field_0x1f0[n])
-            *t->value = color;
+        if (UnkColorTarget252* t = s->field_0x1f0[n])
+            *t->color = color;
         break;
     }
     }
@@ -76,19 +64,19 @@ static inline void ApplyColor_l9265e0(UnkMaterialFXRecord_l9265e0* r, const CVec
 static inline void ApplyTarget_l9265e0(UnkMaterialFXRecord_l9265e0* r) {
     switch (r->kind) {
     case 0: {
-        UnkMaterialFXSlots_l9265e0* s = Slots_l9265e0(Key_l9265e0(r));
+        UnkSlotRecord252* s = Slots_l9265e0(Key_l9265e0(r));
         u32 n = r->slot;
         Assign(s->field_0x240[n], r->target);
-        if (UnkMaterialFXTarget_l9265e0* t = s->field_0x2e0[n])
-            *t->value = r->target;
+        if (UnkColorTarget252* t = s->field_0x2e0[n])
+            *t->color = r->target;
         break;
     }
     case 1: {
-        UnkMaterialFXSlots_l9265e0* s = Slots_l9265e0(Key_l9265e0(r));
+        UnkSlotRecord252* s = Slots_l9265e0(Key_l9265e0(r));
         u32 n = r->slot;
         Assign(s->field_0x14c[n], r->target);
-        if (UnkMaterialFXTarget_l9265e0* t = s->field_0x1f0[n])
-            *t->value = r->target;
+        if (UnkColorTarget252* t = s->field_0x1f0[n])
+            *t->color = r->target;
         break;
     }
     }

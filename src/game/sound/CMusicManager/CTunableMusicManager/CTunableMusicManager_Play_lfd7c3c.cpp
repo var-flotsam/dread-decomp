@@ -3,6 +3,7 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
+#include "base/snd/UnkSoundMgr.h"
 #include "game/UnkMask.h"
 #include "game/UnkNodeList_b0019.h"
 #include "game/UnkTU23.h"
@@ -95,11 +96,6 @@ struct UnkSoundTunable_lfd7c3c {
     f32 field_0x3c;
 };
 
-struct UnkSoundManager_lfd7c3c {
-    u8 pad_0x0[0x8];
-    u8 ramps[1];  // 0x8: the ramp table
-};
-
 // What the walks of a track's list end at (fn_7100fd8720 indexes the track again for it too).
 static inline UnkMusicRequest_lfd7c3c* End(const UnkNodeList_b0019&) { return nullptr; }
 
@@ -150,9 +146,8 @@ void fn_7100fd7c3c(UnkMgr_0xf18* manager, u32 index, UnkRequest_7100fd16ec* requ
         }
         fn_7100fd613c(reinterpret_cast<UnkMusicSlots_b0019*>(self), index, immediate);
     } else {
-        auto* sound = reinterpret_cast<UnkSoundManager_lfd7c3c*>(g_unk_7101d4d820);
+        UnkSoundMgr* sound = g_unk_7101d4d820;
         const f32 volume = reinterpret_cast<const UnkSoundTunable_lfd7c3c&>(g_tunable_sound_system_atk).field_0x3c;
-        fn_71000fbe1c(reinterpret_cast<UnkRampTable*>(sound->ramps), 5, volume,
-                      time >= 0.0f ? time : 1.0f);
+        fn_71000fbe1c(reinterpret_cast<UnkRampTable*>(&sound->field_0x8), 5, volume, time >= 0.0f ? time : 1.0f);
     }
 }

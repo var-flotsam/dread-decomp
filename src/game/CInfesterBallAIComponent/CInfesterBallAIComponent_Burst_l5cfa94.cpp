@@ -9,6 +9,7 @@
 #include "game/CCharClassAttackComponent.h"
 #include "game/CShockWaveComponent.h"
 #include "game/UnkActor.h"
+#include "game/UnkShockWaveDesc_l4697e8.h"
 #include "game/UnkTU1370.h"
 #include "game/UnkTU2523.h"
 #include "game/UnkTimelineCalls.h"
@@ -59,44 +60,6 @@ struct UnkInfesterTuning_l5cfa94 {
     f32 field_0x518;
 };
 
-struct UnkPoint_l5cfa94 {
-    f32 x;
-    f32 y;
-    f32 z;
-};
-
-// The shock wave description fn_71009f35b0 builds and fn_71003cc474 destroys.
-struct UnkShockWaveDesc_l5cfa94 {
-    u8 pad_0x0[0x8];
-    u8 damage[0xb8];                        // 0x8
-    base::global::StringPoolEntry* effect;  // 0xc0: a string id
-    u8 pad_0xc8[0x10c - 0xc8];
-    u32 kind;  // 0x10c
-    u8 pad_0x110[0x4];
-    UnkPoint_l5cfa94 position;  // 0x114
-    bool field_0x120;
-    u8 pad_0x121[0x3];
-    f32 radius;  // 0x124
-    u8 pad_0x128[0x8];
-    f32 field_0x130;
-    f32 field_0x134;
-    u8 pad_0x138[0x188 - 0x138];
-    WeakHandle* owner;  // 0x188
-    bool tinted;        // 0x190
-    u8 pad_0x191[0x1b0 - 0x191];
-    base::global::StringPoolEntry* name;  // 0x1b0: a string id
-    u8 pad_0x1b8[0x210 - 0x1b8];
-
-    UnkShockWaveDesc_l5cfa94() { fn_71009f35b0(reinterpret_cast<char*>(this)); }
-    ~UnkShockWaveDesc_l5cfa94() { fn_71003cc474(reinterpret_cast<UnkShockWaveMember*>(this)); }
-
-    CStrId& Effect() { return reinterpret_cast<CStrId&>(effect); }
-    CStrId& Name() { return reinterpret_cast<CStrId&>(name); }
-};
-static_assert(sizeof(UnkShockWaveDesc_l5cfa94) == 0x210, "");
-
-struct UnkShockWaveDesc_l4697e8;
-
 // The ball's state at +0x146d0.
 struct UnkInfesterState_l5cfa94 {
     UnkInfesterTuning_l5cfa94* tuning;  // 0x0
@@ -116,9 +79,9 @@ struct UnkInfesterBallAI_l5cfa94 {
 };
 static_assert(__builtin_offsetof(UnkInfesterBallAI_l5cfa94, ball) == 0x146d0, "");
 
-// Sets the burst's effect and returns the damage that goes with it.
-static inline f32 SetEffect(UnkShockWaveDesc_l5cfa94* desc) {
-    desc->Effect() = g_unk_71726ecb60;
+// Sets the burst's damage id and returns the damage that goes with it.
+static inline f32 SetDamageId(UnkShockWaveDesc_l4697e8* desc) {
+    desc->Damage().damage_id = g_unk_71726ecb60;
     return reinterpret_cast<const UnkAttackTunables_l5cfa94&>(g_tunable_char_class_attack_component).burst_damage;
 }
 
@@ -148,12 +111,12 @@ void fn_71005cfa94(UnkInfesterBallAI_l5cfa94* self, bool flag) {
     fn_71006f4b0c(self->actor->field_0x298, &params, 0);
     ball.burst = true;
 
-    UnkShockWaveDesc_l5cfa94 desc;
+    UnkShockWaveDesc_l4697e8 desc;
     AssignRef(&desc.owner, fn_7100d78378(reinterpret_cast<UnkWeakTarget*>(self->actor)));
     UnkInfesterTuning_l5cfa94* const& tuning = ball.tuning;
     desc.Name() = g_unk_71726ecb68;
     UnkActor* actor = self->actor;
-    UnkPoint_l5cfa94 position = {actor->field_0x44, actor->field_0x54, actor->field_0x64};
+    base::math::Vector3 position(actor->field_0x44, actor->field_0x54, actor->field_0x64);
     desc.position = position;
     desc.field_0x120 = false;
     const UnkInfesterTuning_l5cfa94* values = tuning;
@@ -161,9 +124,9 @@ void fn_71005cfa94(UnkInfesterBallAI_l5cfa94* self, bool flag) {
     desc.field_0x130 = values->field_0x514;
     desc.field_0x134 = values->field_0x518;
     desc.kind = 1;
-    fn_71008c1538(reinterpret_cast<UnkRequest*>(desc.damage), SetEffect(&desc));
+    fn_71008c1538(desc.Request(), SetDamageId(&desc));
     desc.tinted = false;
-    fn_71009f51f8(reinterpret_cast<UnkShockWaveDesc_l4697e8*>(&desc), self->actor);
+    fn_71009f51f8(&desc, self->actor);
 
     if (auto* timeline = static_cast<UnkTimelineComponent*>(self->actor->field_0x2e8)) {
         mask.id = base::global::timeline::AllLayers().bits;

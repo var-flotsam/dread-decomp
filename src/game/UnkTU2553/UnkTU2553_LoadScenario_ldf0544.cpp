@@ -20,6 +20,7 @@
 #include "base/reflection/UnkReflCast.h"
 #include "base/snd/CSoundSystem.h"
 #include "base/UnkTimedCurve.h"
+#include "base/snd/UnkSoundMgr.h"
 #include "game/CBlackboard.h"
 #include "game/CBombGun.h"
 #include "game/CBossAIComponent.h"
@@ -401,15 +402,8 @@ static inline void EnableRumble(base::input::UnkRumbleManager* rumble, bool enab
     fn_7100075020(reinterpret_cast<UnkTunableRumbleManager_b0068*>(rumble), enable, &channels.bits);
 }
 
-// The sound manager, for its volume ramps (an UnkRampTable, whose layout unit 99 has).
-struct UnkSoundRamps_ldf0544 {
-    void* vtable;
-    u8 ramps[8];  // 0x8
-};
-
 static inline void SetVolume(UnkSoundMgr* sounds, s32 channel, f32 volume, f32 duration) {
-    auto* ramps = reinterpret_cast<UnkSoundRamps_ldf0544*>(sounds)->ramps;
-    fn_71000fbe1c(reinterpret_cast<UnkRampTable*>(ramps), channel, volume, duration);
+    fn_71000fbe1c(reinterpret_cast<UnkRampTable*>(&sounds->field_0x8), channel, volume, duration);
 }
 
 static inline UnkCharClass_ldf0544* AsCharClass(base::reflection::ReflectedObject* object) {

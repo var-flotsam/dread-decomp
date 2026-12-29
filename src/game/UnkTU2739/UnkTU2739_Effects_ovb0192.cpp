@@ -36,7 +36,6 @@ using base::global::CStrId;
 struct UnkFxPooledObject;
 struct UnkSwitchObject116;
 struct UnkTaggedObject116_ovb0168;
-struct UnkSwitchModel_ovb0192;
 
 void fn_71011ab1d0(char* self);
 
@@ -78,6 +77,12 @@ struct SwitchArg<void (*)(A, B)> {
     using type = A;
 };
 
+struct UnkSwitchModel_ovb0192 {
+    virtual void vf_0x0();
+    virtual void vf_0x8();
+    UnkSceneNode node;
+};
+
 template <class T, auto Create, auto Switch>
 static inline void Fill(UnkFxObjectPool_ovb0192* self, CFilePathStrId* path, u32 wanted) {
     u32 i = self->objects.count;
@@ -91,8 +96,7 @@ static inline void Fill(UnkFxObjectPool_ovb0192* self, CFilePathStrId* path, u32
         UnkRenderManager* render = g_unk_7101d47300;
         T* object = nullptr;
         Create(render->field_0x218, path, &object, &base::global::CStrId::Empty());
-        fn_7100219ae0(render, object ? reinterpret_cast<UnkSceneNode*>(reinterpret_cast<u8*>(object) + 8) : nullptr,
-                      0);
+        fn_7100219ae0(render, object ? &object->node : nullptr, 0);
         T* created = object;
         if (created) {
             Switch(reinterpret_cast<typename SwitchArg<decltype(Switch)>::type>(created), false);
@@ -106,12 +110,6 @@ struct UnkResHolder;
 bool fn_71011ab410(UnkResHolder* self, const CFilePathStrId& path);
 
 using UnkModelSet_ovb0192 = base::global::CRntDictionary<u64, u64>;
-
-struct UnkSwitchModel_ovb0192 {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    UnkSceneNode node;
-};
 
 // The render pool's creator for a 0x2a0-byte switch object (fn_7100140bbc constructs it with its name),
 // loaded from `path` by fn_71011ab410 unless the path is empty (a failed load deletes it), then added to

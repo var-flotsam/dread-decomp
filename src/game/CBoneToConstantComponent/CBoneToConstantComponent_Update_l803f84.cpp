@@ -7,32 +7,18 @@
 #include "game/UnkBoneConstantOwner.h"
 #include "game/UnkBoneConstantResource.h"
 #include "game/UnkBoneConstantSlots.h"
+#include "game/UnkSlotRecord252.h"
 #include "game/UnkTU218.h"
 #include "game/UnkTU253.h"
 #include "types.h"
 
 using base::math::CVector4D;
 
-struct UnkBoneConstantTarget {
-    u8 pad_0x0[0x30];
-    CVector4D* value;  // 0x30
-};
-
-struct UnkBoneConstantNode {
-    u8 pad_0x0[0x14c];
-    CVector4D constantsA[10];                // 0x14c
-    u8 pad_0x1ec[4];
-    UnkBoneConstantTarget* targetsA[10];     // 0x1f0
-    CVector4D constantsB[10];                // 0x240
-    UnkBoneConstantTarget* targetsB[10];     // 0x2e0
-};
-static_assert(__builtin_offsetof(UnkBoneConstantNode, targetsB) == 0x2e0, "UnkBoneConstantNode layout");
-
 struct UnkBoneConstantModelData {
     u8 pad_0x0[0x138];
     UnkBoneConstantResource* resource;  // 0x138
 
-    UnkBoneConstantNode* Node(u32 index) const { return resource->slots->nodes[index]; }
+    UnkSlotRecord252* Node(u32 index) const { return reinterpret_cast<UnkSlotRecord252*>(resource->slots->nodes[index]); }
 };
 
 struct UnkBoneToConstant {
@@ -45,16 +31,16 @@ struct UnkBoneToConstant {
     u32 useA;      // 0x5c
 };
 
-static inline void SetConstant(UnkBoneConstantNode* node, const UnkBoneToConstant* self, const CVector4D& value) {
+static inline void SetConstant(UnkSlotRecord252* node, const UnkBoneToConstant* self, const CVector4D& value) {
     u32 slot = self->slot;
     if (self->useA == 1) {
-        Assign(node->constantsA[slot], value);
-        if (UnkBoneConstantTarget* target = node->targetsA[slot])
-            *target->value = value;
+        Assign(node->field_0x14c[slot], value);
+        if (UnkColorTarget252* target = node->field_0x1f0[slot])
+            *target->color = value;
     } else {
-        Assign(node->constantsB[slot], value);
-        if (UnkBoneConstantTarget* target = node->targetsB[slot])
-            *target->value = value;
+        Assign(node->field_0x240[slot], value);
+        if (UnkColorTarget252* target = node->field_0x2e0[slot])
+            *target->color = value;
     }
 }
 

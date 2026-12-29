@@ -23,9 +23,7 @@ void fn_71004260c0(char* self, const char* other) {
     attack->chozo_commander_air_char_class = source->chozo_commander_air_char_class;
     *reinterpret_cast<void***>(self) = &g_unk_7101a35130[2];
     __builtin_memcpy(self + 0x50, other + 0x50, 12);
-    __builtin_memcpy(self + 0x5c, other + 0x5c, 4);
-    __builtin_memcpy(self + 0x60, other + 0x60, 4);
-    __builtin_memcpy(self + 0x64, other + 0x64, 4);
+    attack->field_0x5c = source->field_0x5c;
     *reinterpret_cast<void***>(listener) = &g_unk_7101a22d48[2];
     listener->context = source_listener->context;
     listener->callback = source_listener->callback;

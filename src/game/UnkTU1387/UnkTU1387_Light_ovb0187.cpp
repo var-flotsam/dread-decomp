@@ -7,34 +7,17 @@
 
 #include "game/UnkTU251.h"
 #include "game/UnkTU290.h"
+#include "game/UnkSceneLight_0x140.h"
 #include "types.h"
-
-struct UnkLight_b0187j {
-    u8 pad_0x0[0x30];
-    f32 direction[3];  // 0x30
-    u8 pad_0x3c[0x17c];
-    bool dirty;  // 0x1b8
-};
-static_assert(__builtin_offsetof(UnkLight_b0187j, dirty) == 0x1b8, "UnkLight_b0187j layout");
-
-struct UnkLightHolder_b0187j {
-    u8 pad_0x0[0x78];
-    UnkLight_b0187j* light;  // 0x78
-};
-
-struct UnkLightOwner_b0187j {
-    u8 pad_0x0[0x20];
-    u8 member[0x118];  // 0x20
-    UnkLightHolder_b0187j* holder;  // 0x138
-};
 
 struct UnkLightSelf_b0187j {
     u8 pad_0x0[0x120];
-    UnkLightOwner_b0187j* owner;  // 0x120
+    UnkSceneLight_0x140* owner;  // 0x120
 };
 
 void fn_71008ea140(UnkLightSelf_b0187j* self, const f32* from, const f32* to) {
-    fn_710020ca64(reinterpret_cast<UnkMatrixNode*>(self->owner->member), reinterpret_cast<const base::math::Vector3*>(from));
+    fn_710020ca64(reinterpret_cast<UnkMatrixNode*>(&self->owner->field_0x20),
+                  reinterpret_cast<const base::math::Vector3*>(from));
     f32 dx = to[0] - from[0];
     f32 dy = to[1] - from[1];
     f32 dz = to[2] - from[2];
@@ -45,11 +28,11 @@ void fn_71008ea140(UnkLightSelf_b0187j* self, const f32* from, const f32* to) {
         dy *= inv;
         dz *= inv;
     }
-    UnkLightHolder_b0187j* holder = self->owner->holder;
-    UnkLight_b0187j* light = holder->light;
-    light->direction[0] = dx;
-    light->direction[1] = dy;
-    light->direction[2] = dz;
-    light->dirty = true;
+    UnkSceneLightHolder* holder = self->owner->field_0x138;
+    UnkSceneLightSource* light = holder->field_0x78;
+    light->field_0x30.x = dx;
+    light->field_0x30.y = dy;
+    light->field_0x30.z = dz;
+    light->field_0x1b8 = true;
     fn_71001bdc3c(holder);
 }

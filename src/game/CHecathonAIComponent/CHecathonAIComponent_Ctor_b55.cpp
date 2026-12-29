@@ -48,6 +48,11 @@ struct UnkHecathonState_b55 {
     UnkHecathonList_b55 list1;  // 0x58
 };
 
+struct UnkHecathonStateOwner_b55 {
+    u8 pad_0x0[0x146c8];
+    UnkHecathonState_b55 field_0x146c8;
+};
+
 struct UnkHecathonAI_b55 {
     void** vtable;
     u8 pad_0x8[0x14788 - 0x8];
@@ -61,7 +66,7 @@ static_assert(__builtin_offsetof(UnkHecathonAI_b55, field_0x147d8) == 0x147d8, "
 
 void fn_71005abd7c(UnkHecathonAI_b55* self) {
     UnkHecathonState_b55* state =
-        reinterpret_cast<UnkHecathonState_b55*>(reinterpret_cast<u8*>(self) + 0x146c8);
+        &reinterpret_cast<UnkHecathonStateOwner_b55*>(self)->field_0x146c8;
     fn_710036932c(reinterpret_cast<UnkComponent_71004076e4*>(self));
     self->vtable = g_unk_7101a4f7f0 + 2;
     state->scale[0] = 1.0f;

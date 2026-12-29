@@ -28,11 +28,16 @@ struct UnkOwnerActor_l0cd6f4 {
     u32 segment;  // 0x984
 };
 
+struct UnkPathFollower_l0cd6f4 {
+    u8 pad_0x0[0x68];
+    UnkPath442 field_0x68;
+};
+
 struct UnkOwner_l0cd6f4 {
     u8 pad_0x0[0x218];
     UnkOwnerActor_l0cd6f4* actor;  // 0x218
     u8 pad_0x220[0x20];
-    u8* path;  // 0x240
+    UnkPathFollower_l0cd6f4* path;  // 0x240
 };
 
 struct UnkEnemyMovement_l0cd6f4 {
@@ -52,11 +57,11 @@ static inline UnkNavMeshManager* NavManager() {
 UnkNavMeshHit fn_71010cd6f4(UnkEnemyMovement_l0cd6f4* self) {
     UnkNavMesh* mesh = NavManager()->navmesh;
     UnkOwner_l0cd6f4* owner = self->owner;
-    u8* path = owner->path;
+    UnkPathFollower_l0cd6f4* path = owner->path;
     if (mesh && path) {
         UnkOwnerActor_l0cd6f4* actor = owner->actor;
         if (actor && actor->field_0x848 && actor->field_0x848->kind == 1) {
-            UnkPath442* line = reinterpret_cast<UnkPath442*>(path + 0x68);
+            UnkPath442* line = &path->field_0x68;
             u32 index = actor->segment;
             if (index < line->SegmentCount()) {
                 const u32* entry = GetPathSegmentEntryOrFallback(line, index);

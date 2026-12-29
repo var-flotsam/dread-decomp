@@ -9,6 +9,7 @@
 #include "game/GUI/CMainMenu.h"
 #include "game/GUI/CMainMenuComposition.h"
 #include "game/GUI/CSlotSelectedComposition.h"
+#include "game/GUI/UnkGuiObjectSub_0x118.h"
 #include "game/UnkGuiDisplayObject.h"
 #include "game/UnkGuiRoot.h"
 #include "types.h"
@@ -38,18 +39,13 @@ struct UnkMenuPanelHandle_lb35704 {
     bool field_0x11;
 };
 
-struct UnkMenuFocusTarget_lb35704 {
-    u8 pad_0x0[0x18];
-    base::DeferredSet<void> set;  // 0x18
-};
-
 struct UnkMenuPanel_lb35704 {
     virtual const base::reflection::CClass* GetClass();
     u8 pad_0x8[0x28];
     UnkMenuPanelHandle_lb35704* handle;  // 0x30
 
-    UnkMenuFocusTarget_lb35704* GetFocusTarget() {
-        using Fn = UnkMenuFocusTarget_lb35704* (*)(UnkMenuPanel_lb35704*);
+    UnkGuiObjectSub_0x118* GetFocusTarget() {
+        using Fn = UnkGuiObjectSub_0x118* (*)(UnkMenuPanel_lb35704*);
         return (*reinterpret_cast<Fn**>(this))[0x1f8 / 8](this);
     }
 };
@@ -102,13 +98,13 @@ static inline UnkGuiDisplayObject* As(UnkGuiDisplayObject* obj) {
 static inline bool TakeFocus(UnkMainMenu_lb35704* self, UnkMenuPanel_lb35704* panel) {
     if (panel && panel->handle && panel->handle->info->count >= 2 && !panel->handle->field_0x11 && !self->focus_in) {
         fn_710002fd10(&g_unk_717271e8f8->field_0xca8, &g_unk_7172763718);
-        UnkMenuFocusTarget_lb35704* focus_target = panel->GetFocusTarget();
+        UnkGuiObjectSub_0x118* focus_target = panel->GetFocusTarget();
         if (self->focus_in) {
             fn_71004f3ea4(self->focus_in, &self->focus_in);
             self->focus_in = nullptr;
         }
-        self->focus_in = &focus_target->set;
-        fn_71004f3cf0(&focus_target->set, &self->focus_in);
+        self->focus_in = &focus_target->field_0x18;
+        fn_71004f3cf0(&focus_target->field_0x18, &self->focus_in);
         return true;
     }
     return false;

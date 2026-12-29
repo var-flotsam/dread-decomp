@@ -30,6 +30,11 @@ struct UnkMovieFrameRing_l226b70 {
     }
 };
 
+struct UnkMovieTexture_l226b70 {
+    u8 pad_0x0[0x18];
+    u8 field_0x18[8];
+};
+
 struct UnkMovieVideoStreamNx_l226b70 {
     u8 pad_0x0[0x40];
     u8 field_0x40;  // bit 2: paused
@@ -41,7 +46,7 @@ struct UnkMovieVideoStreamNx_l226b70 {
     u64 field_0x400;
     UnkMovieFrameRing_l226b70 field_0x408;
     u8 pad_0xa28[0xc28 - 0xa28];
-    u8* field_0xc28;  // the frame texture
+    UnkMovieTexture_l226b70* field_0xc28;  // the frame texture
     u8 pad_0xc30[0x18];
     s32 field_0xc48;  // frames still to skip
     u8 pad_0xc4c[0xc];
@@ -111,10 +116,10 @@ s32 fn_7100226b70(UnkMovieVideoStreamNx2_b50* stream) {
             if (self->field_0x50.GetOutputBufferFormat(frame->field_0x0, &format) == 0)
                 fn_71002268dc(reinterpret_cast<UnkMovieVideoStreamNx_b50*>(self), &format);
             format.Clear();
-            u8* texture = self->field_0xc28;
+            UnkMovieTexture_l226b70* texture = self->field_0xc28;
             buffer.SetNvnDev(fn_7100153cd0());
             buffer.SetNvnSync(fn_7100153d30(0));
-            buffer.SetDataAndCapacity(texture + 0x18, 8);
+            buffer.SetDataAndCapacity(texture->field_0x18, 8);
             buffer.SetRange(0, 0);
             if (self->field_0x50.GetOutputBuffer(frame->field_0x0, &buffer) == 0) {
                 self->field_0x50.ReleaseOutputBufferIndex(frame->field_0x0);

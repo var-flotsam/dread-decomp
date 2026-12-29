@@ -8,6 +8,7 @@
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"
+#include "game/UnkLightManager.h"
 #include "game/UnkPathPairTemp_b45a1.h"
 #include "game/UnkTU25.h"
 #include "game/UnkTU2528.h"
@@ -16,60 +17,10 @@
 using base::global::CFilePathStrId;
 using base::global::CRntString;
 using base::global::CStrId;
-using base::global::StringPoolEntry;
 
 struct UnkDevicePath_ovb0109;
 
-struct UnkHashedStr_le0b170 {
-    u8 pad_0x0[0x30];
-    u32 hash_lo;
-    u32 hash_hi;
-};
-
-struct UnkLightRes_le0b170 {
-    u8 pad_0x0[0x54];
-    u32 users;  // 0x54
-    u8 pad_0x58[0x38];
-};
-
-struct UnkLightNode_le0b170 {
-    CFilePathStrId key;
-    UnkLightRes_le0b170 res;       // 0x8
-    UnkLightNode_le0b170* prev;    // 0x98
-    UnkLightNode_le0b170* next;    // 0xa0
-    UnkLightNode_le0b170* chain;   // 0xa8
-};
-
-struct UnkLightMap_le0b170 {
-    void* allocator;
-    u8 pad_0x8[0x4];
-    u32 size;                        // 0xc
-    UnkLightNode_le0b170** buckets;  // 0x10
-    u32 count;                       // 0x18
-    u32 bucket_count;                // 0x1c
-
-    u32 Bucket(StringPoolEntry* key) const {
-        const UnkHashedStr_le0b170* h = reinterpret_cast<const UnkHashedStr_le0b170*>(key);
-        return (h->hash_lo ^ h->hash_hi) % bucket_count;
-    }
-    UnkLightNode_le0b170* Find(const CFilePathStrId& key) const {
-        if (!count)
-            return nullptr;
-        u32 b = Bucket(key.data);
-        UnkLightNode_le0b170** slot = buckets + b;
-        if (!slot)
-            return nullptr;
-        for (UnkLightNode_le0b170* n = *slot; n; n = n->chain)
-            if (n->key == key)
-                return n;
-        return nullptr;
-    }
-};
-
-struct UnkLightManager_le0b170 {
-    u8 pad_0x0[0x148];
-    UnkLightMap_le0b170 entries;  // 0x148
-};
+struct UnkLightManager_le0b170;
 
 // A device path: the device's name and the path on it.
 struct UnkLightPath_le0b170 {
@@ -79,10 +30,10 @@ struct UnkLightPath_le0b170 {
 
 // A counted reference to an entry's resource, returned in memory.
 struct UnkLightHandle_le0b170 {
-    UnkLightRes_le0b170* res;
+    UnkLightValue_ovb0060* res;
 
     UnkLightHandle_le0b170() = default;
-    explicit UnkLightHandle_le0b170(UnkLightRes_le0b170* r) : res(r) {}
+    explicit UnkLightHandle_le0b170(UnkLightValue_ovb0060* r) : res(r) {}
     UnkLightHandle_le0b170(const UnkLightHandle_le0b170& other);
 };
 
@@ -92,13 +43,14 @@ inline const UnkDevicePath_ovb0109* AsDevicePath(const UnkPathPairTemp_b45a1& pa
 }
 
 // CLEANUP(steering): union: UnkPathId_ovb0109 holds its id in one, so the id is built and released as here.
-UnkLightHandle_le0b170 fn_7100e0b170(UnkLightManager_le0b170* self, UnkLightPath_le0b170* path) {
+UnkLightHandle_le0b170 fn_7100e0b170(UnkLightManager_le0b170* manager, UnkLightPath_le0b170* path) {
+    UnkLightManager* self = reinterpret_cast<UnkLightManager*>(manager);
     if (path->device.data == &g_string_pool->empty || path->path.data == &g_file_path_pool->empty)
         return UnkLightHandle_le0b170();
     CFilePathStrId key = fn_7100d9b3e0(fn_710008dd5c(AsDevicePath(fn_710001ab24(path))));
-    UnkLightNode_le0b170* n = self->entries.Find(key);
+    UnkLightNode_ovb0060* n = self->entries.Find(key.data);
     if (!n)
         return UnkLightHandle_le0b170();
-    ++n->res.users;
-    return UnkLightHandle_le0b170(&n->res);
+    ++n->value.users;
+    return UnkLightHandle_le0b170(&n->value);
 }

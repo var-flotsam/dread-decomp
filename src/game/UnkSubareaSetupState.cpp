@@ -20,6 +20,7 @@
 #include "game/UnkRenderManager.h"
 #include "game/UnkSubareaRenderOut.h"
 #include "game/UnkTU0.h"
+#include "game/UnkTU1176NamedList.h"
 #include "game/UnkTU2577.h"
 #include "game/UnkTU2611.h"
 #include "game/UnkTU315.h"
@@ -396,16 +397,6 @@ UnkSubareaNamedEntry* fn_7100fab838(UnkSubareaNamedList* self, const CStrId* id)
 }
 
 // A copy in another unit, on a list at 0x610 of entries with the id at 0x8.
-struct UnkNamedEntry_7100772cb0 {
-    u8 pad_0x0[0x8];
-    CStrId id;
-};
-struct UnkNamedList_7100772cb0 {
-    u8 pad_0x0[0x610];
-    UnkNamedEntry_7100772cb0** data;
-    u32 count;
-};
-
 UnkNamedEntry_7100772cb0* fn_7100772cb0(UnkNamedList_7100772cb0* self, const CStrId* id) {
     return FindNamed<UnkNamedEntry_7100772cb0>(self, id);
 }

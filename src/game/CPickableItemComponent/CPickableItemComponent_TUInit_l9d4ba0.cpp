@@ -5,15 +5,13 @@
 #include <new>
 
 #include "base/UnkStrIdRegistry.h"
-#include "base/global/CRntVector.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "game/CPickableItemComponent.h"
+#include "game/UnkPickLists.h"
 #include "game/UnkTUInit.h"
 #include "game/UnkTUProperty.h"
 #include "game/UnkTUSymbols.h"
 #include "types.h"
-
-using base::global::CRntVector;
 
 // The unit's data (its statics, merged into one block).
 struct UnkPickableItemTU {
@@ -28,20 +26,6 @@ struct UnkPickableItemTU {
     UnkReflType type;  // 0x120
 };
 static_assert(__builtin_offsetof(UnkPickableItemTU, type) == 0x120, "layout");
-
-// Three lists and a flag; the element types are unknown.
-struct UnkPickListSet_l9d4ba0 {
-    CRntVector<void*> lists[3];
-    bool field_0x78;
-
-    UnkPickListSet_l9d4ba0() : lists{CRntVector<void*>(0xf), CRntVector<void*>(0xf), CRntVector<void*>(0xf)} {
-        field_0x78 = false;
-    }
-};
-
-struct UnkPickLists_l9d4ba0 {
-    UnkPickListSet_l9d4ba0 sets[2];
-};
 
 extern UnkPickableItemTU g_unk_717273ffa0 __attribute__((visibility("hidden")));
 extern base::global::CStrId g_unk_717273fe00;
@@ -71,6 +55,6 @@ void CPickableItemComponent_InitStatics() {
     fn_7100000250(CStrId_Destroy, &tu.item_complete, &g_unk_7101a19000);
     new (&tu.event_log_label) CStrId("Event log when all items are obtained", true);
     fn_7100000250(CStrId_Destroy, &tu.event_log_label, &g_unk_7101a19000);
-    new (g_unk_717273fe60) UnkPickLists_l9d4ba0;
+    new (g_unk_717273fe60) UnkPickLists;
     fn_7100000250(fn_71009cef20, g_unk_717273fe60, &g_unk_7101a19000);
 }

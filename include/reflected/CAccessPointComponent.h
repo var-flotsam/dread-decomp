@@ -30,19 +30,22 @@ public:
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CAccessPointComponent() override;
     CGameLink<CEntity> wpThermalDevice;  // 0x540
-    u8 pad_0x580[0x8];
+    base::global::CStrId field_0x580;  // 0x580
     base::global::CStrId sInteractionLiteralID;  // 0x588
     u8 pad_0x590[0x10];
     base::global::CRntDictionary<base::global::CStrId, base::global::CRntVector<base::global::CStrId>> tCaptionList;  // 0x5a0
     u8 pad_0x5e8[0x2b0];
     base::global::CRntVector<CGameLink<CEntity>> vDoorsToChange;  // 0x898
-    u8 pad_0x8c0[0xe0];
+    u8 pad_0x8c0[0xd8];
+    bool field_0x998;  // 0x998
 };
 static_assert(sizeof(CAccessPointComponent) == 0x9a0, "CAccessPointComponent size");
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
 static_assert(offsetof(CAccessPointComponent, wpThermalDevice) == 0x540, "CAccessPointComponent::wpThermalDevice");
+static_assert(offsetof(CAccessPointComponent, field_0x580) == 0x580, "CAccessPointComponent::field_0x580");
 static_assert(offsetof(CAccessPointComponent, sInteractionLiteralID) == 0x588, "CAccessPointComponent::sInteractionLiteralID");
 static_assert(offsetof(CAccessPointComponent, tCaptionList) == 0x5a0, "CAccessPointComponent::tCaptionList");
 static_assert(offsetof(CAccessPointComponent, vDoorsToChange) == 0x898, "CAccessPointComponent::vDoorsToChange");
+static_assert(offsetof(CAccessPointComponent, field_0x998) == 0x998, "CAccessPointComponent::field_0x998");
 #pragma GCC diagnostic pop

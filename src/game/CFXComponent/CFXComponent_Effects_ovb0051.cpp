@@ -12,6 +12,7 @@
 #include "game/CActorComponent.h"
 #include "game/CFXComponent.h"
 #include "game/CSceneComponent.h"
+#include "game/UnkFXTriggerModel.h"
 #include "game/UnkModelManager.h"
 #include "game/UnkSwitchObject.h"
 #include "game/UnkTU132.h"
@@ -577,6 +578,6 @@ void fn_7101157088(UnkFXComponent_ovb51* self, f32 t, f32 delay, bool force) {
         self->attached_scene = holder->scene;
     }
     if (t - last > t * 0.5f)
-        fn_71001bc068(*reinterpret_cast<UnkResetOwner**>(reinterpret_cast<char*>(Manager()->models[4]) + 0x150));
+        fn_71001bc068(reinterpret_cast<UnkFXTriggerModel*>(Manager()->models[4])->field_0x150);
     fn_71001457fc(Manager()->models[4], self->attached_scene, 0);
 }

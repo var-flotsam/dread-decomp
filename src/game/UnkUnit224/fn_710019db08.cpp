@@ -4,6 +4,7 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/color/CColor4F.h"
 #include "game/UnkBlendLayer224.h"
+#include "game/UnkBlendLayer_710019c284.h"
 #include "game/UnkTU223.h"
 
 struct UnkColorLayer224 {
@@ -43,16 +44,6 @@ struct UnkBlendLayer_710019639c {
     bool additive;  // 0x136
 };
 static_assert(__builtin_offsetof(UnkBlendLayer_710019639c, additive) == 0x136, "UnkBlendLayer_710019639c layout");
-
-struct UnkBlendLayer_710019c284 {
-    u8 pad_0x0[0xf0];
-    s32 kind;  // 0xf0
-    u8 pad_0xf4[0x54];
-    u32 mode;  // 0x148
-    u8 pad_0x14c[0x35];
-    bool additive;  // 0x181
-};
-static_assert(__builtin_offsetof(UnkBlendLayer_710019c284, additive) == 0x181, "UnkBlendLayer_710019c284 layout");
 
 void fn_710019639c(UnkBlendLayer_710019639c* self) { SetMode(self); }
 void fn_710019c284(UnkBlendLayer_710019c284* self) { SetMode(self); }

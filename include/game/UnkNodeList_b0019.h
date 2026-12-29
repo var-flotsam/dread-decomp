@@ -6,9 +6,7 @@
 // The two types the declaration in CTunableMusicManager_Requests_ovb0019.cpp names.
 struct UnkNodeList_b0019 {
     char* vtable;
-    union {
-        u32 count;  // a union member: the original reloads the links after updating it
-    };
+    u32 count;
     UnkNode_0x68* head;
     UnkNode_0x68* tail;
     u32 flags;

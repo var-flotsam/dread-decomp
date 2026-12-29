@@ -3,43 +3,30 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkTU250.h"
 #include "game/UnkTU2553.h"
+#include "game/UnkTextNode257.h"
 #include "types.h"
 
-struct UnkFrameSource;
 struct UnkLabelTextNode;
 
-struct UnkTextBuffer_l1c4510 {
-    void* vtable;
-    const char32_t* data;  // 0x8
-    u32 length;            // 0x10
+static inline const char32_t* Characters(const base::WideString* text) {
+    return text->characters ? text->characters : reinterpret_cast<const char32_t*>(g_unk_7101648434);
+}
 
-    const char32_t* Data() const {
-        return data ? data : reinterpret_cast<const char32_t*>(g_unk_7101648434);
-    }
-    u32 Length() const { return data ? length : 0; }
-};
-
-struct UnkTextNode_l1c4510 {
-    u8 pad_0x0[0x80];
-    UnkFrameSource* font;  // 0x80
-    u8 pad_0x88[0x28];
-    UnkTextBuffer_l1c4510 text;  // 0xb0
-};
-static_assert(__builtin_offsetof(UnkTextNode_l1c4510, text) == 0xb0, "layout");
+static inline u32 Length(const base::WideString* text) { return text->characters ? text->length : 0; }
 
 // Whether a colour tag "{c<digit>}" (or "{C<digit>}") starts at `i`.
-inline bool IsColorTag(const UnkTextBuffer_l1c4510& text, u32 i) {
-    if (i + 4 > text.Length())
+static inline bool IsColorTag(const base::WideString& text, u32 i) {
+    if (i + 4 > Length(&text))
         return false;
-    const char32_t* s = text.Data();
+    const char32_t* s = Characters(&text);
     return s[i] == U'{' && s[i + 3] == U'}' && s[i + 2] >= U'0' && s[i + 2] <= U'9' &&
            (s[i + 1] == U'c' || s[i + 1] == U'C');
 }
 
 u32 fn_71001c4510(UnkLabelTextNode* node) {
-    const UnkTextNode_l1c4510* self = reinterpret_cast<const UnkTextNode_l1c4510*>(node);
-    const char32_t* characters = self->text.Data();
-    const u32 length = self->text.Length();
+    const UnkTextNode257* self = reinterpret_cast<const UnkTextNode257*>(node);
+    const char32_t* characters = Characters(&self->text);
+    const u32 length = Length(&self->text);
     u32 total = 0;
     u32 control = 0;  // the control character read last, until a character is measured
     for (u32 i = 0; i < length; ++i) {

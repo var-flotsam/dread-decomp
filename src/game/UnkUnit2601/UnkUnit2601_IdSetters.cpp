@@ -67,8 +67,13 @@ static inline void SetId_ids(char* target, CStrId id) {
     *reinterpret_cast<CStrId*>(target) = id;
 }
 
+struct UnkPathTarget_ids {
+    u8 pad_0x0[0x8];
+    CFilePathStrId path;  // 0x8
+};
+
 static inline void SetPath_ids(char* target, CFilePathStrId path) {
-    AssignPath_ids(reinterpret_cast<CFilePathStrId*>(target + 8), path);
+    AssignPath_ids(&reinterpret_cast<UnkPathTarget_ids*>(target)->path, path);
 }
 
 static inline UnkResult_0x18_ids SetIdArg_ids(UnkIdOwner_ids* owner,

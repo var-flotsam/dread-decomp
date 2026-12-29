@@ -28,6 +28,7 @@
 #include "game/UnkTU2744.h"
 #include "game/UnkTU2747.h"
 #include "game/UnkTU39.h"
+#include "game/UnkTextNode257.h"
 #include "types.h"
 
 using base::DeferredCallback;
@@ -547,14 +548,9 @@ void fn_71011ef164(UnkLabelUpdate_b0035* self) {
 // Typing: the characters of all the lines' text objects (+0x314), how many of them are shown +0x310 (up
 // to +0x30c, those of the lines on show), how many are typed so far +0x318 (negative when not typing) and
 // the part of them to show +0x31c; the set at +0x198 is told when the last character is reached.
-
-struct UnkLabelCountTextNode_b0035 {
-    u8 pad_0x0[0xdc];
-    s32 length;  // 0xdc: its characters
-};
 struct UnkLabelCountObject_b0035 {
     u8 pad_0x0[0x130];
-    UnkLabelCountTextNode_b0035* node;  // 0x130
+    UnkTextNode257* node;  // 0x130
 };
 struct UnkLabelCountLine_b0035 {
     u8 pad_0x0[0x68];
@@ -598,7 +594,7 @@ void fn_71011ef574(UnkLabelTyper_b0035* self) {
     self->total_char_count = 0;
     for (auto* page = self->pages; page; page = page->next) {
         for (auto* line = page->data->lines; line; line = line->next) {
-            s32 total_char_count = self->total_char_count + line->data->object->node->length;
+            s32 total_char_count = self->total_char_count + line->data->object->node->visible_count;
             self->total_char_count = total_char_count;
         }
     }

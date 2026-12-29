@@ -19,6 +19,7 @@
 #include "game/UnkTU1722.h"
 #include "game/UnkTU2744.h"
 #include "game/UnkTU287.h"
+#include "game/UnkTextNode257.h"
 #include "types.h"
 
 using base::color::CColor4F;
@@ -108,36 +109,22 @@ struct UnkLabelLineLayer_l1ec768 {
 };
 static_assert(__builtin_offsetof(UnkLabelLineLayer_l1ec768, field_0x1bc) == 0x1bc, "layout");
 
-// A line's text node: its layer, scale and length.
-struct UnkLabelLineText_l1ec768 {
-    u8 pad_0x0[0x78];
-    UnkLabelLineLayer_l1ec768* layer;
-    u8 pad_0x80[0x14];
-    f32 scale_x;  // 0x94
-    f32 scale_y;
-    u8 pad_0x9c[0x40];
-    s32 length;  // 0xdc
-
-    void SetScale(const UnkLabelVec2& scale) {
-        scale_x = scale.x;
-        scale_y = scale.y;
-    }
-};
-static_assert(__builtin_offsetof(UnkLabelLineText_l1ec768, length) == 0xdc, "layout");
-
 // The GUI root's text object a line draws with.
 struct UnkLabelLineObject_l1ec768 {
     u8 pad_0x0[0x20];
     UnkToggle node;                  // 0x20
-    UnkLabelLineText_l1ec768* text;  // 0x130
+    UnkTextNode257* text;  // 0x130
 
-    void SetBorder(u32 border) { text->layer->SetBorder(border); }
+    UnkLabelLineLayer_l1ec768* layer() { return reinterpret_cast<UnkLabelLineLayer_l1ec768*>(text->layer); }
+    void SetBorder(u32 border) { layer()->SetBorder(border); }
     void SetMode(s32 mode) { fn_71001c465c(reinterpret_cast<UnkModeOwner257*>(text), mode); }
-    void SetField0x1b4(bool value) { text->layer->field_0x1b4 = value; }
-    void SetField0x1b8(u32 value) { text->layer->field_0x1b8 = value; }
-    void SetField0x1bc(u32 value) { text->layer->field_0x1bc = value; }
+    void SetField0x1b4(bool value) { layer()->field_0x1b4 = value; }
+    void SetField0x1b8(u32 value) { layer()->field_0x1b8 = value; }
+    void SetField0x1bc(u32 value) { layer()->field_0x1bc = value; }
     void SetScale(const UnkLabelVec2& scale) {
-        text->SetScale(scale);
+        CVector2D& own = text->scale;
+        own.x = scale.x;
+        own.y = scale.y;
         node.flag_0xfb = true;
     }
     void SetPosition(const UnkLabelVec2& place, f32 depth) {
@@ -349,15 +336,15 @@ void fn_71011ec768(UnkLabelLayout* layout) {
                     continue;
                 }
 
-                s32 length = line->object->text->length;
+                s32 length = line->object->text->visible_count;
                 self->char_count += length;
                 if (reveal < 0) {
-                    line->object->text->layer->shown = length;
+                    line->object->layer()->shown = length;
                 } else if (left < length) {
-                    line->object->text->layer->shown = left;
+                    line->object->layer()->shown = left;
                     left = 0;
                 } else {
-                    line->object->text->layer->shown = length;
+                    line->object->layer()->shown = length;
                     left -= length;
                 }
                 u32 border = self->Outline ? skin->border : 0;
