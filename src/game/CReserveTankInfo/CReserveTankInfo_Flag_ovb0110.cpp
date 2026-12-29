@@ -12,6 +12,7 @@
 #include "game/CReserveTankInfo.h"
 #include "game/UnkGameBlackboard.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkGameManagerDef.h"
 #include "game/UnkGameManagerIdTable.h"
 #include "game/UnkTUProperty.h"
 #include "types.h"
@@ -23,14 +24,8 @@ extern char g_unk_7101caa570[];
 
 struct UnkDef_7100fc4b34;
 
-// The view of a definition this file uses.
-struct UnkDefView_ov110 : GameBBPropDef {
-    u64 field_0x8;
-    CGameBBPropID qid;
-};
-
 static inline const CGameBBPropID& Qid_ov110(UnkDef_7100fc4b34& def_) {
-    UnkDefView_ov110& def = reinterpret_cast<UnkDefView_ov110&>(def_);
+    UnkGameManagerDef& def = reinterpret_cast<UnkGameManagerDef&>(def_);
     if (def.qid.id.data == &g_string_pool->empty)
         fn_7100ae9a10(&def.qid, &def, base::global::CStrId::Empty());
     return def.qid;

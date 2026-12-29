@@ -2,11 +2,11 @@
 // ground under the owner is found through the collision tree, stretches the ray's segment shape from the
 // owner to the hit and refreshes it; returns the collider.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
-#include "base/RefCounted.h"
 #include "base/math/CVectorOps.h"
 #include "game/CAbilityShinespark.h"
 #include "game/CModelUpdaterComponent.h"
 #include "game/CShelmitPlasmaRayAttack.h"
+#include "game/UnkBallHitRef_l5cf2e8.h"
 #include "game/UnkBroadphaseObject.h"
 #include "game/UnkCollisionRecord.h"
 #include "game/UnkGameManager.h"
@@ -23,27 +23,14 @@ struct UnkRayAttack_ovb0126;
 using base::math::CVector2D;
 using base::math::CVector3D;
 
-// A counted reference, released when the count drops to zero.
-struct UnkRayRef_l6b6100 {
-    base::RefCounted* ptr;
-
-    UnkRayRef_l6b6100() : ptr(nullptr) {}
-    ~UnkRayRef_l6b6100() {
-        if (base::RefCounted* p = ptr) {
-            if (--p->ref_count == 0)
-                p->Delete();
-        }
-    }
-};
-
 struct UnkRayVec_l6b6100 {
     f32 x, y, z;
     UnkRayVec_l6b6100() : x(0.0f), y(0.0f), z(0.0f) {}
 };
 
 struct UnkRayHit_l6b6100 {
-    UnkRayRef_l6b6100 object;
-    UnkRayRef_l6b6100 field_0x8;
+    UnkBallHitRef_l5cf2e8 object;
+    UnkBallHitRef_l5cf2e8 field_0x8;
     s32 id;
     UnkRayVec_l6b6100 point;
     UnkRayVec_l6b6100 field_0x20;

@@ -11,6 +11,7 @@
 #include "game/CScorpiusPoisonousGasAttack.h"
 #include "game/UnkActor.h"
 #include "game/UnkAnimationComponent.h"
+#include "game/UnkCoreXLink_A2_b73.h"
 #include "game_s2/UnkParams.h"
 #include "game_s2/WeakHandle.h"
 #include "types.h"
@@ -38,19 +39,13 @@ struct UnkGasParams {
     u8 field_0x3d;
 };
 
-struct UnkGasLink {
-    u8 pad_0x0[0x8];
-    void* context;
-    void (*callback)();
-};
-
 struct UnkGasAttack {
     u8 pad_0x0[0x8];
     UnkActor* owner;
     u8 pad_0x10[0x60];
     u32 field_0x70;
     u8 pad_0x74[0x4];
-    UnkGasLink link;  // 0x78
+    UnkCoreXLink_A2_b73 link;  // 0x78
     WeakHandle* handle;  // 0x90
 };
 
@@ -65,7 +60,7 @@ static inline u32 AsU32(const f32& value) {
     return bits;
 }
 
-static inline void DropHandle(UnkGasAttack* self, UnkGasLink* link) {
+static inline void DropHandle(UnkGasAttack* self, UnkCoreXLink_A2_b73* link) {
     if (WeakHandle* handle = self->handle) {
         if (UnkWeakTarget* target = handle->target)
             fn_710117b3f0(target, link);
@@ -104,7 +99,7 @@ void CScorpiusMovingPoisonousGasAttack_SendFacingAndLinkTrackListener(UnkGasAtta
         fn_71006f4b0c(target, &params, 0);
     }
     UnkWeakTarget* track = static_cast<UnkWeakTarget*>(self->owner->field_0x220);
-    UnkGasLink* link = &self->link;
+    UnkCoreXLink_A2_b73* link = &self->link;
     link->context = self;
     link->callback = reinterpret_cast<void (*)()>(&CScorpiusMovingPoisonousGasAttack_OnEventSendFacingToTarget);
     DropHandle(self, link);

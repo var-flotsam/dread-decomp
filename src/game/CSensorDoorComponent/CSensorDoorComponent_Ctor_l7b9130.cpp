@@ -1,6 +1,7 @@
 // CSensorDoorComponent's unit: constructor of the component; base ctor, two vectors, a sub-object, two
 // value holders, then the default values.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "base/StateMachine.h"
 #include "base/core/CBaseObject.h"
 #include "base/math/CVector.h"
 #include "base/math/UnkZeroVector3.h"
@@ -12,11 +13,6 @@ using base::math::CVector2D;
 
 extern void* g_unk_7101a70c00[];
 
-struct UnkSensorDoorDelegate_l7b9130 {
-    void* object;
-    void (*function)();
-};
-
 struct UnkSensorDoorHolder_l7b9130 {
     void** vtable;
     void* owner;
@@ -25,9 +21,9 @@ struct UnkSensorDoorHolder_l7b9130 {
     u64 field_0x20;
     u32 field_0x28;
     u32 field_0x2c;
-    UnkSensorDoorDelegate_l7b9130 field_0x30;
-    UnkSensorDoorDelegate_l7b9130 field_0x40;
-    UnkSensorDoorDelegate_l7b9130 field_0x50;
+    base::StateCallback field_0x30;
+    base::StateCallback field_0x40;
+    base::StateCallback field_0x50;
     u64 field_0x60;
     u64 field_0x68;
 };

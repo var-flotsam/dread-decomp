@@ -3,12 +3,13 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 
-#include "base/RefCounted.h"
 #include "base/math/CVector.h"
 #include "base/math/CVectorOps.h"
 #include "base/math/Matrix44.h"
 #include "game/CModelUpdaterComponent.h"
+#include "game/UnkBallHitRef_l5cf2e8.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkHitVec_l64b884.h"
 #include "game/UnkTU2510.h"
 #include "game/UnkTU365.h"
 #include "types.h"
@@ -21,33 +22,14 @@ extern const u64 g_unk_710164a660;  // the laser node's id
 
 namespace {
 
-// A counted reference, released when the query goes away.
-struct UnkLaserRef {
-    base::RefCounted* ptr;
-
-    UnkLaserRef() : ptr(nullptr) {}
-    ~UnkLaserRef() {
-        if (base::RefCounted* p = ptr) {
-            if (--p->ref_count == 0)
-                p->Delete();
-        }
-    }
-};
-
-struct UnkLaserVec {
-    f32 x, y, z;
-
-    UnkLaserVec(f32 x_, f32 y_, f32 z_) : x(x_), y(y_), z(z_) {}
-};
-
 // The closest hit found by the query.
 struct UnkLaserHit {
-    UnkLaserRef object;
-    UnkLaserRef field_0x8;
+    UnkBallHitRef_l5cf2e8 object;
+    UnkBallHitRef_l5cf2e8 field_0x8;
     s32 id;
-    UnkLaserVec point;
-    UnkLaserVec field_0x20;
-    UnkLaserVec normal;
+    UnkHitVec_l64b884 point;
+    UnkHitVec_l64b884 field_0x20;
+    UnkHitVec_l64b884 normal;
     u32 field_0x38;
     u32 flags;
     u32 field_0x40;

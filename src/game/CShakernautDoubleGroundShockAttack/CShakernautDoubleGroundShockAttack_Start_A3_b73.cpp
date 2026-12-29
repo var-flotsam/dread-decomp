@@ -14,6 +14,7 @@
 #include "game/CAnimationComponent.h"
 #include "game/UnkActor.h"
 #include "game/UnkAttack.h"
+#include "game/UnkCoreXLink_A2_b73.h"
 #include "game/UnkShakernautAI_l6a6eac.h"
 #include "game_s2/WeakHandle.h"
 #include "types.h"
@@ -26,19 +27,13 @@ void fn_71006a5d94();
 struct UnkAnimationComponent;
 
 
-struct UnkShakernautTrackLink_A3_b73 {
-    u8 pad_0x0[0x8];
-    void* context;
-    void (*callback)();
-};
-
 struct UnkShakernautAttack_A3_b73 {
     u8 pad_0x0[0x8];
     UnkActor* owner;
     u8 pad_0x10[0x20];
     u32 field_0x30;
     u32 field_0x34;
-    UnkShakernautTrackLink_A3_b73 link;  // 0x38
+    UnkCoreXLink_A2_b73 link;            // 0x38
     UnkWeakRef handle;               // 0x50
     UnkWeakTarget* anim;                 // 0x58
     u32 field_0x60;
@@ -59,7 +54,7 @@ void fn_71006a441c(UnkShakernautAttack_A3_b73* self) {
                         (id.data == ids[3].data))
                            ? 2
                            : 1;
-    UnkShakernautTrackLink_A3_b73* link = &self->link;
+    UnkCoreXLink_A2_b73* link = &self->link;
     link->context = self;
     link->callback = fn_71006a5d94;
     UnkWeakTarget* track = self->anim;

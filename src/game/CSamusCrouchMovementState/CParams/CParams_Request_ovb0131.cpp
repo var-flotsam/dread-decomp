@@ -7,6 +7,7 @@
 #include "base/reflection/ReflectedAttributes.h"
 #include "game/ActionInsertRequest.h"
 #include "game/CAbilityGhostAura.h"
+#include "game/UnkGroundRequestBase_l99db00.h"
 #include "game/UnkTU1455.h"
 #include "game/UnkTU1730.h"
 #include "types.h"
@@ -21,12 +22,7 @@ static inline ActionInsertRequest DefaultRequest_ovb0131() {
                                base::global::timeline::AllLayers().bits);
 }
 
-struct UnkCrouchParamsVtable_ovb0131 {
-    void* vtable;
-    UnkCrouchParamsVtable_ovb0131() { vtable = g_unk_7101a22cb8 + 2; }
-};
-
-struct UnkCrouchRequest_ovb0131 : UnkCrouchParamsVtable_ovb0131 {
+struct UnkCrouchRequest_ovb0131 : UnkGroundRequestBase_l99db00 {
     ActionInsertRequest params = DefaultRequest_ovb0131();  // 0x8
     u32 field_0x38;
     u32 field_0x3c;

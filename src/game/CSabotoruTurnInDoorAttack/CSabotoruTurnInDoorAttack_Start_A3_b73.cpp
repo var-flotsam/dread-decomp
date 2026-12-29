@@ -9,6 +9,7 @@
 #include "game/CSabotoruTurnInDoorAttack.h"
 #include "game/UnkActor.h"
 #include "game/UnkAttack.h"
+#include "game/UnkCoreXLink_A2_b73.h"
 #include "game_s2/UnkParams.h"
 #include "game_s2/WeakHandle.h"
 #include "types.h"
@@ -16,12 +17,6 @@
 struct UnkAttackBase;
 void fn_71006741bc();
 struct UnkActorTarget;
-
-struct UnkSabotoruTrackLink_A3_b73 {
-    u8 pad_0x0[0x8];
-    void* context;
-    void (*callback)();
-};
 
 static inline UnkWeakTarget* Track_A3_b73(UnkActor* owner) {
     return static_cast<UnkWeakTarget*>(owner->field_0x220);
@@ -33,13 +28,13 @@ struct UnkSabotoruAttack_A3_b73 {
     u8 pad_0x10[0x20];
     u32 field_0x30;
     u8 pad_0x34[0x4];
-    UnkSabotoruTrackLink_A3_b73 link;  // 0x38
+    UnkCoreXLink_A2_b73 link;          // 0x38
     UnkWeakRef handle;             // 0x50
     UnkActorTarget* anim;              // 0x58
 };
 
 // Takes `link` off the component the attack's handle still refers to, and drops the handle.
-static inline void UnhookTrackLink_A3_b73(UnkSabotoruAttack_A3_b73* self, UnkSabotoruTrackLink_A3_b73* link) {
+static inline void UnhookTrackLink_A3_b73(UnkSabotoruAttack_A3_b73* self, UnkCoreXLink_A2_b73* link) {
     WeakHandle* handle = self->handle.handle;
     if (!handle)
         return;
@@ -61,7 +56,7 @@ void CSabotoruTurnInDoorAttack_BeginAttack(UnkSabotoruAttack_A3_b73* self) {
     fn_710117662c(self->anim, 0xb, 0, false, false, -1.0f);
     fn_710067342c(self, true);
     if (Track_A3_b73(self->owner)) {
-        UnkSabotoruTrackLink_A3_b73* link = &self->link;
+        UnkCoreXLink_A2_b73* link = &self->link;
         link->context = self;
         link->callback = fn_71006741bc;
         UnkWeakTarget* track = Track_A3_b73(self->owner);

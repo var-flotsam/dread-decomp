@@ -7,6 +7,7 @@
 #include "game/CCentralUnitAIComponent.h"
 #include "game/CScenario.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkScenarioLinks_l1a3a5c.h"
 #include "game/UnkTU341.h"
 #include "game_s2/WeakHandle.h"
 #include "types.h"
@@ -16,34 +17,6 @@ struct UnkScenarioKey_l1a32d8 {
     u8 pad_0x0[0x30];
     u32 lo;  // 0x30
     u32 hi;  // 0x34
-};
-
-struct UnkScenarioActorName_l1a32d8 {
-    u8 pad_0x0[0x30];
-    u64 id;  // 0x30
-};
-
-struct UnkScenarioActor_l1a32d8 {
-    u8 pad_0x0[0x30];
-    UnkScenarioActorName_l1a32d8* name;  // 0x30
-    u8 pad_0x38[0x170];
-    void* field_0x1a8;
-    u8 pad_0x1b0[5];
-    u8 field_0x1b5;
-};
-static_assert(__builtin_offsetof(UnkScenarioActor_l1a32d8, field_0x1b5) == 0x1b5, "UnkScenarioActor layout");
-
-struct UnkScenarioActorTarget_l1a32d8 {
-    u8 pad_0x0[0x10];
-    UnkScenarioActor_l1a32d8* actor;  // 0x10
-};
-
-struct UnkScenarioLink_l1a32d8 {
-    u8 pad_0x0[8];
-    u8 member[0x28];  // 0x8
-    s32 state;  // 0x30
-    u8 pad_0x34[4];
-    UnkScenarioActorTarget_l1a32d8* target;  // 0x38
 };
 
 struct UnkScenarioEntry_l1a32d8 {
@@ -68,7 +41,7 @@ struct UnkCaterzillaLink_ovb0054;
 struct UnkCaterzillaLinks_ovb0054;
 void fn_7100dea774(UnkGameManager* manager, void* actor);
 
-static UnkScenarioActor_l1a32d8* ResolveActor_l1a32d8(UnkScenarioLink_l1a32d8* link) {
+static UnkScenarioActor_l1a3574* ResolveActor_l1a32d8(UnkScenarioLink_l1a3574* link) {
     if (link->state == 1) {
         {
             UnkRefPtr ref = fn_710023b580(link->member);
@@ -79,7 +52,7 @@ static UnkScenarioActor_l1a32d8* ResolveActor_l1a32d8(UnkScenarioLink_l1a32d8* l
     }
     if (!link->target)
         return nullptr;
-    UnkScenarioActor_l1a32d8* actor = link->target->actor;
+    UnkScenarioActor_l1a3574* actor = link->target->actor;
     if (!actor || actor->field_0x1b5)
         return nullptr;
     return actor;
@@ -107,9 +80,9 @@ u64 fn_71011a32d8(UnkGameManagerSub_0x608* self, u32 index, const base::global::
             return 1;
     }
     for (s32 i = (s32)entry->count - 1; i != -1; --i) {
-        UnkScenarioLink_l1a32d8* link = reinterpret_cast<UnkScenarioLink_l1a32d8*>(
+        UnkScenarioLink_l1a3574* link = reinterpret_cast<UnkScenarioLink_l1a3574*>(
             fn_7100247340(reinterpret_cast<UnkCaterzillaLinks_ovb0054*>(entry->links), i));
-        UnkScenarioActor_l1a32d8* actor = ResolveActor_l1a32d8(link);
+        UnkScenarioActor_l1a3574* actor = ResolveActor_l1a32d8(link);
         if (!actor)
             continue;
         if (flag) {

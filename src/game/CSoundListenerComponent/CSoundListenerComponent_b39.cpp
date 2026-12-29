@@ -2,6 +2,7 @@
 // same code as fn_710105ce04 (src/game/SLogicPathNode/SLogicPathNode_SetPos.cpp).
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/CVector.h"
+#include "game/UnkResult_0x18_gdo.h"
 #include "types.h"
 
 struct UnkValueSet_slc {
@@ -16,11 +17,6 @@ struct UnkValueSource_slc {
     s32 kind;
 };
 
-struct UnkResult_0x18_slc {
-    u64 empty[2];
-    u64 kind_and_flag;
-};
-
 using base::math::CVector3D;
 
 struct UnkTarget_slc {
@@ -33,7 +29,7 @@ struct UnkOwner_slc {
     UnkTarget_slc* target;
 };
 
-UnkResult_0x18_slc fn_710090eeb0(void* unused, UnkOwner_slc* owner, UnkValueSource_slc** source) {
+UnkResult_0x18_gdo fn_710090eeb0(void* unused, UnkOwner_slc* owner, UnkValueSource_slc** source) {
     UnkTarget_slc* target = owner->target;
     UnkValueSource_slc* src = *source;
     CVector3D* v;
@@ -44,7 +40,7 @@ UnkResult_0x18_slc fn_710090eeb0(void* unused, UnkOwner_slc* owner, UnkValueSour
     target->pos.x = v->x;
     target->pos.y = v->y;
     target->pos.z = v->z;
-    UnkResult_0x18_slc result = {};
+    UnkResult_0x18_gdo result = {};
     result.kind_and_flag = 0x100000002;
     return result;
 }

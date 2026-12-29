@@ -5,26 +5,9 @@
 #include "base/math/Vector3.h"
 #include "game/CAbilityShinespark.h"
 #include "game/CScourgeAIComponent.h"
-#include "game/UnkAssignedSlot.h"
+#include "game/UnkHitRef_l59aec4.h"
 #include "game/UnkTU365.h"
 #include "types.h"
-
-// A reference to a counted object, released when the count drops to zero; assigned out of line.
-struct UnkProbeRef_l6a01f8 {
-    base::RefCounted* ptr;
-
-    UnkProbeRef_l6a01f8() : ptr(nullptr) {}
-    ~UnkProbeRef_l6a01f8() {
-        if (base::RefCounted* p = ptr) {
-            if (--p->ref_count == 0)
-                p->Delete();
-        }
-    }
-    UnkProbeRef_l6a01f8& operator=(const UnkProbeRef_l6a01f8& other) {
-        fn_71002a5d1c(reinterpret_cast<UnkAssignedSlot*>(this), reinterpret_cast<const UnkAssignedSlot*>(&other));
-        return *this;
-    }
-};
 
 struct UnkProbeVec_l6a01f8 {
     f32 x, y, z;
@@ -40,8 +23,8 @@ struct UnkProbeVec_l6a01f8 {
 
 // A collision hit (0x48 bytes).
 struct UnkProbeHit_l6a01f8 {
-    UnkProbeRef_l6a01f8 object;
-    UnkProbeRef_l6a01f8 field_0x8;
+    UnkHitRef_l59aec4 object;
+    UnkHitRef_l59aec4 field_0x8;
     s32 id;
     UnkProbeVec_l6a01f8 point;
     UnkProbeVec_l6a01f8 field_0x20;

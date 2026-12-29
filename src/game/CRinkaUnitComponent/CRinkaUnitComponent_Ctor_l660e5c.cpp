@@ -1,6 +1,7 @@
 // CRinkaUnitComponent's unit: constructor of the component; base ctor, three limits, three value holders and a
 // member object, then the class defaults.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "base/StateMachine.h"
 #include "base/core/CBaseObject.h"
 #include "game/CComponent.h"
 #include "game/CRinkaUnitComponent.h"
@@ -10,11 +11,6 @@ struct UnkNode;
 
 extern void* g_unk_7101a5bda8[];
 
-struct UnkRinkaDelegate_l660e5c {
-    void* object;
-    void (*function)();
-};
-
 struct UnkRinkaHolder_l660e5c {
     void** vtable;
     void* owner;
@@ -23,9 +19,9 @@ struct UnkRinkaHolder_l660e5c {
     u64 field_0x20;
     u32 field_0x28;
     u32 field_0x2c;
-    UnkRinkaDelegate_l660e5c field_0x30;
-    UnkRinkaDelegate_l660e5c field_0x40;
-    UnkRinkaDelegate_l660e5c field_0x50;
+    base::StateCallback field_0x30;
+    base::StateCallback field_0x40;
+    base::StateCallback field_0x50;
     u64 field_0x60;
     u64 field_0x68;
 };
