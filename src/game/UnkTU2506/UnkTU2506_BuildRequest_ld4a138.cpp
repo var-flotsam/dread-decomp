@@ -17,15 +17,6 @@ struct UnkHitSettings_ld4a138 {
     Vector3 normal;     // 0x1c
     u32 field_0x28;
     u32 flags;
-
-    UnkHitSettings_ld4a138(s32 kind_, Vector3 origin_, Vector3 direction_, Vector3 normal_, u32 field_0x28_,
-                           u32 flags_)
-        : kind(kind_),
-          origin(origin_),
-          direction(direction_),
-          normal(normal_),
-          field_0x28(field_0x28_),
-          flags(flags_) {}
 };
 
 struct UnkHitLink_ld4a138 {
@@ -34,9 +25,14 @@ struct UnkHitLink_ld4a138 {
 };
 
 struct UnkHit_ld4a138 {
-    UnkHitLink_ld4a138* other;        // 0x0
-    UnkHitLink_ld4a138* owner;        // 0x8
-    UnkHitSettings_ld4a138 settings;  // 0x10
+    UnkHitLink_ld4a138* other;  // 0x0
+    UnkHitLink_ld4a138* owner;  // 0x8
+    s32 kind;                   // 0x10; from here on the settings' members
+    Vector3 origin;             // 0x14
+    Vector3 direction;          // 0x20
+    Vector3 normal;             // 0x2c
+    u32 field_0x38;
+    u32 flags;                  // 0x3c
 };
 
 // What fn_71006d4d4c builds: weak references to the two objects, and the settings.
@@ -53,32 +49,40 @@ struct UnkRequest_ld4a138 {
 };
 
 // The hit's direction and its flags; its normal, with the direction marked too, when it has only that one.
-inline Vector3 Direction(const UnkHitSettings_ld4a138* in, u32* flags) {
-    Vector3 direction = in->direction;
-    *flags = in->flags;
-    if (in->flags & 0x10) {
-        direction = in->normal;
+inline Vector3 Direction(const UnkHit_ld4a138* hit, u32* flags) {
+    Vector3 direction = hit->direction;
+    *flags = hit->flags;
+    if (hit->flags & 0x10) {
+        direction = hit->normal;
         *flags |= 0x20;
     }
     return Vector3(direction.x, direction.y, direction.z);
 }
 
+// NON_MATCHING(minor): register allocation only: the normal's y, field_0x28 and the flags take turns in w12, w13 and w14.
 UnkRequest_ld4a138 fn_7100d4a138(UnkNoArg, const UnkHit_ld4a138* hit) {
-    const UnkHitSettings_ld4a138& in = hit->settings;
-    const Vector3 origin = in.origin;
-    const f32 direction_x = in.direction.x;
-    Vector3 normal = in.normal;
-    const u32 field_0x28 = in.field_0x28;
+    const Vector3 origin = hit->origin;
+    Vector3 normal = hit->normal;
+    const u32 field_0x38 = hit->field_0x38;
     u32 flags;
-    const Vector3 direction = Direction(&in, &flags);
-    if (in.flags & 0x20) {
-        normal = Vector3(direction_x, in.direction.y, in.direction.z);
+    const Vector3 direction = Direction(hit, &flags);
+    if (hit->flags & 0x20) {
         flags |= 0x10;
+        normal = hit->direction;
     }
-    UnkHitSettings_ld4a138 settings(-1, origin, direction, normal, field_0x28, (in.flags & 0x200) | flags);
-    if (in.flags & 1) {
+
+    UnkHitSettings_ld4a138 settings;
+    settings.flags = flags;
+    if (hit->flags & 0x200)
+        settings.flags |= 0x200;
+    settings.kind = -1;
+    settings.origin = origin;
+    settings.direction = direction;
+    settings.normal = normal;
+    settings.field_0x28 = field_0x38;
+    if (hit->flags & 1) {
+        settings.kind = hit->kind;
         settings.flags |= 1;
-        settings.kind = in.kind;
     }
     return UnkRequest_ld4a138(hit->owner ? hit->owner->target : nullptr, settings,
                               hit->other ? hit->other->target : nullptr);

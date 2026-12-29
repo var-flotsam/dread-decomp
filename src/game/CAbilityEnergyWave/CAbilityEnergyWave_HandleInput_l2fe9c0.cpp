@@ -18,6 +18,7 @@
 #include "game/CAbilitySpeedBooster.h"
 #include "game/CGrabComponent.h"
 #include "game/UnkActor.h"
+#include "game/UnkAimTunable.h"
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkGameManagerIdTable.h"
@@ -125,13 +126,6 @@ struct UnkLockonTunable_l2fe9c0 {
     u8 pad_0x0[0x54];
     f32 min_charge;   // 0x54
     f32 full_charge;  // 0x58
-};
-
-struct UnkAimLimits_l2fe9c0 {
-    u8 pad_0x0[0xa8];
-    f32 max_angle;  // 0xa8
-    u8 pad_0xac[0xc];
-    f32 min_angle;  // 0xb8
 };
 
 struct UnkManagerTimes_l2fe9c0 {
@@ -245,15 +239,16 @@ static inline bool IsReleased(bool held) { return !held; }
 static inline bool IsShinesparkBlocked(const CAbilityComponent* self) {
     UnkActor* owner = Owner(self);
     if (owner->field_0x208 && static_cast<UnkMovementFlag_l2fe9c0*>(owner->field_0x1f0)->field_0xf9) {
-        return fn_71009e75e8(static_cast<UnkFlagged*>(owner->field_0x208)) ||
-               static_cast<UnkMorph_l2fe9c0*>(Owner(self)->field_0x208)->field_0x40 != 0.0f;
+        if (!fn_71009e75e8(static_cast<UnkFlagged*>(owner->field_0x208)) &&
+            static_cast<UnkMorph_l2fe9c0*>(Owner(self)->field_0x208)->field_0x40 == 0.0f)
+            return false;
+        return true;
     }
     if (owner->field_0x208 || owner->field_0x210) {
         auto* stick = static_cast<UnkInputStick_l2fe9c0*>(owner->field_0x1d8);
         f32 length = stick->length;
         f32 angle = atan2f(stick->y, fabsf(stick->x));
-        const auto& limits = reinterpret_cast<const UnkAimLimits_l2fe9c0&>(g_tunable_aim);
-        return length > 0.0f && angle > limits.min_angle && angle < limits.max_angle;
+        return length > 0.0f && angle > g_tunable_aim.field_0xb8 && angle < g_tunable_aim.field_0xa8;
     }
     return false;
 }
@@ -282,7 +277,10 @@ struct UnkSelectedId_l2fe9c0 : base::global::StrIdBase {
 void fn_71002fe9c0(CAbilityComponent* self, f32 dt) {
     auto* input = reinterpret_cast<UnkComponentEvents_l2fe9c0*>(self);
     void* grab = Owner(self)->field_0x260;
-    if (!(grab && fn_710113d83c(grab)) && self->field_0xd1) {
+    bool blocked = grab && fn_710113d83c(grab);
+    if (!self->field_0xd1)
+        blocked = true;
+    if (!blocked) {
         CAbility* optic = fn_7100300380(self, &fn_7100323590());
         const auto& optic_tunable = reinterpret_cast<const UnkOpticTunable_l2fe9c0&>(g_tunable_ability_optic_camouflage);
         s32 hold_mode = optic_tunable.hold_mode;
@@ -384,7 +382,8 @@ void fn_71002fe9c0(CAbilityComponent* self, f32 dt) {
                 Start(optic);
                 if (optic->Virtual<bool>(0x120) && shinespark->sub_state && shinespark->sub_state->state == 2)
                     fn_710032e220(reinterpret_cast<UnkShinesparkSet_A2_b65*>(shinespark));
-            } else if (optic->Virtual<bool>(0x120) && optic->State() == 4 && HasNoTrack(self, CCharClassIgnoreOpticCamouflageTrack::refl_GetClass)) {
+            } else if (optic->Virtual<bool>(0x120) && optic->State() == 4 &&
+                       HasNoTrack(self, CCharClassIgnoreOpticCamouflageTrack::refl_GetClass)) {
                 fn_7100300bd0(self, 1);
             }
         } else if (CanStop(optic)) {
@@ -399,7 +398,8 @@ void fn_71002fe9c0(CAbilityComponent* self, f32 dt) {
         bool charged = false;
         if (Owner(self)->field_0x208) {
             if (fn_710031c798(reinterpret_cast<UnkMultiLockon_l304c84*>(lockon)) ||
-                fn_710117b348(static_cast<UnkAnimationComponent*>(Owner(self)->field_0x220), CCharClassCantChargeTrack::refl_GetClass())) {
+                fn_710117b348(static_cast<UnkAnimationComponent*>(Owner(self)->field_0x220),
+                              CCharClassCantChargeTrack::refl_GetClass())) {
                 self->timer = 0.0f;
             } else if (CanCharge(charge_held, wave, lockon)) {
                 // The lockon charges while its button is held.
@@ -472,7 +472,7 @@ void fn_71002fe9c0(CAbilityComponent* self, f32 dt) {
             self->field_0xcc = 0.0f;
 
         // The sonar starts when it was asked for, with nothing on the owner in the way.
-        bool sonar_wanted = false;
+        u8 sonar_wanted = false;
         if (sonar_pressed) {
             auto* character = static_cast<UnkAnimationComponent*>(Owner(self)->field_0x220);
             if (!(character && fn_710117b348(character, CCharClassIgnoreSonarTrack::refl_GetClass())) &&

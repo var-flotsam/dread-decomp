@@ -20,7 +20,7 @@ struct UnkHandleRef_d49508 : base::CountedRef {
     UnkHandleRef_d49508& operator=(const UnkHandleRef_d49508& other) asm("fn_7100d4a2e4");
 };
 
-// What the listeners are told: two counted references, the hit and two words (fn_7100d4b638 is its assignment).
+// What the listeners are told (fn_7100d4b638 is its assignment): two counted references, the hit and two words.
 struct UnkLinkEvent_d49508 {
     UnkHandleRef_d49508 ref_0x0;
     UnkHandleRef_d49508 ref_0x8;
@@ -28,12 +28,24 @@ struct UnkLinkEvent_d49508 {
     u32 field_0x58;
     u32 field_0x5c;
 
+    // The hit's members one by one, not through its own assignment: written that way the compiler keeps the whole
+    // assignment inside the erase loop, as the original does.
     UnkLinkEvent_d49508& operator=(const UnkLinkEvent_d49508& other) {
-        ref_0x0 = other.ref_0x0;
-        ref_0x8 = other.ref_0x8;
-        hit = other.hit;
-        field_0x58 = other.field_0x58;
-        field_0x5c = other.field_0x5c;
+        if (this != &other) {
+            ref_0x0 = other.ref_0x0;
+            ref_0x8 = other.ref_0x8;
+            hit.object = other.hit.object;
+            hit.field_0x8 = other.hit.field_0x8;
+            hit.id = other.hit.id;
+            hit.point = other.hit.point;
+            hit.field_0x20 = other.hit.field_0x20;
+            hit.normal = other.hit.normal;
+            hit.field_0x38 = other.hit.field_0x38;
+            hit.flags = other.hit.flags;
+            hit.field_0x40 = other.hit.field_0x40;
+            field_0x58 = other.field_0x58;
+            field_0x5c = other.field_0x5c;
+        }
         return *this;
     }
 };
@@ -43,13 +55,6 @@ struct UnkLinkRecord_d49508 {
     UnkHandleRef_d49508 handle;
     UnkLinkEvent_d49508 event;  // 0x8
     f32 value;                  // 0x68
-
-    UnkLinkRecord_d49508& operator=(const UnkLinkRecord_d49508& other) {
-        handle = other.handle;
-        event = other.event;
-        value = other.value;
-        return *this;
-    }
 };
 static_assert(sizeof(UnkLinkRecord_d49508) == 0x70, "record size");
 
@@ -62,8 +67,9 @@ struct UnkLinkGroup_d49508 {
     UnkLinkRecord_d49508* end() { return begin() + count; }
     // Removes `it`, moving the records after it down by one.
     void Erase(UnkLinkRecord_d49508* it) {
-        for (UnkLinkRecord_d49508* next = it + 1; next != end(); ++next)
-            next[-1] = *next;
+        UnkLinkRecord_d49508* to = it;
+        for (UnkLinkRecord_d49508* from = it + 1; from != end(); ++from, ++to)
+            *to = *from;
         fn_7100d4b4b0(reinterpret_cast<UnkSlotGroup_ovb0244*>(this));
     }
 };

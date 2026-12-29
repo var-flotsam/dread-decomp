@@ -100,8 +100,9 @@ struct UnkNameParts_lb6d740 : UnkNamePartsBase_lb6d740 {
                 node = node->next;
             return &node->string;
         }
+        u32 left = count;
         const UnkNamePart_lb6d740* node = tail;
-        for (u32 left = count; --left != n;)
+        while (--left != n)
             node = node->prev;
         return &node->string;
     }
@@ -231,6 +232,7 @@ static inline void SetDescription(UnkGuiDisplayObject* button, const char* text)
         &As<GUI::CPowerDescriptionButton, GUI::CPowerDescriptionButton::refl_GetClass>(button)->sPowerDescription, text);
 }
 
+// CLEANUP(steering): barrier: keeps the list, the count of items shown and the empty text in registers
 void fn_7100b6d740(UnkSamusMenu_lb6d740* self, UnkGuiEvent_b49* event) {
     UnkGuiDisplayObjectContainer* menu = reinterpret_cast<UnkGuiDisplayObjectContainer*>(self);
     fn_71011d99e4(menu, event);
@@ -351,8 +353,6 @@ void fn_7100b6d740(UnkSamusMenu_lb6d740* self, UnkGuiEvent_b49* event) {
         UnkMenuList_lb6d740* list = nullptr;
         u32 shown = 0;
         for (UnkMenuItem_lb6d740* item = category->begin(); item != category->end(); ++item) {
-            // Keeps the list and the count of items shown in registers through the loop.
-            asm("" : "+r"(list), "+r"(shown));
             auto* button = As<UnkGuiDisplayObject, fn_71011be400>(fn_71011d9508(container, PathOf(item->button_name)));
             if (!button)
                 continue;
@@ -383,6 +383,8 @@ void fn_7100b6d740(UnkSamusMenu_lb6d740* self, UnkGuiEvent_b49* event) {
                 continue;
             }
 
+            // Keeps the list, the count of items shown and the empty text in registers through the loop.
+            asm("" : "+r"(container));
             if (fn_71011428bc(inventory, item->item)) {
                 fn_71011cdce8(button, true);
                 ++shown;

@@ -171,11 +171,13 @@ void fn_710119dff8(UnkSubAreaGuiCache* cache, base::core::CAsset* resource, bool
         CStrId key = def->key;
         bool added;
         UnkGuiCache_l19dff8::TNode* node = Insert(self, key, UnkGuiEntry_l19dff8(key, n), added);
-        if (added) {
+        if (node && added) {
+            UnkGuiEntry_l19dff8& entry = node->value;
+            CRntVector<UnkGuiSlot_l19dff8>& slots = entry.slots;
             for (s32 i = 0; i < (s32)n; ++i) {
                 UnkGuiActor_l19dff8* actor = reinterpret_cast<UnkGuiActor_l19dff8*>(
-                    fn_710119e5b8(UnkUnusedArg_b49(), reinterpret_cast<UnkPoolOwner_b0231*>(&node->value)));
-                AddSlot(node->value.slots, UnkGuiSlot_l19dff8(actor));
+                    fn_710119e5b8(UnkUnusedArg_b49(), reinterpret_cast<UnkPoolOwner_b0231*>(&entry)));
+                AddSlot(slots, UnkGuiSlot_l19dff8(actor));
             }
         }
     }
