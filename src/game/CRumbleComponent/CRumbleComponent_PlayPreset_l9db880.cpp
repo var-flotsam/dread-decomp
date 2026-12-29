@@ -4,6 +4,8 @@
 #include <cstdint>
 
 #include "base/UnkNoArg.h"
+#include "base/core/CAsset.h"
+#include "base/core/CAssetLink.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CStrId.h"
 #include "base/input/UnkRumbleDesc.h"
@@ -16,9 +18,9 @@
 #include "reflected/sound/CAudioPreset.h"
 #include "types.h"
 
-using base::global::CFilePathStrId;
+using base::core::CAsset;
+using base::core::CAssetLink;
 using base::global::CStrId;
-using base::reflection::ReflectedObject;
 
 struct CRumbleComponent;
 struct UnkHyperBeamEffectDesc;
@@ -35,20 +37,14 @@ struct UnkAudioPreset_l9db880 {
     bool flag_b;  // 0x5c7
 };
 
-// A reference to a preset: its id, its file and the loaded object.
-struct UnkPresetRef_l9db880 {
-    CStrId id;
-    CFilePathStrId path;
-    ReflectedObject* object;
-};
-
 UnkHandle fn_71009db880(CRumbleComponent* self, void* a, void* b, u32 index) {
-    const UnkPresetRef_l9db880* ref = static_cast<const UnkPresetRef_l9db880*>(a);
+    // A reference to a preset: its ids and the loaded object.
+    const CAssetLink* ref = static_cast<const CAssetLink*>(a);
     f32* scales = static_cast<f32*>(b);
     UnkRumbleDesc desc;
-    if (ref->id.data == &g_string_pool->empty || ref->path.data == &g_file_path_pool->empty)
+    if (ref->ids.id.data == &g_string_pool->empty || ref->ids.path.data == &g_file_path_pool->empty)
         return g_unk_7101d586c0;
-    ReflectedObject* object = ref->object;
+    CAsset* object = ref->resource;
     if (!object || !fn_710009d50c(object->refl_GetDynamicClass(), sound::CAudioPreset::refl_GetClass()))
         return g_unk_7101d586c0;
     UnkAudioPreset_l9db880* preset = reinterpret_cast<UnkAudioPreset_l9db880*>(object);

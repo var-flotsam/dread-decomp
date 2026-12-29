@@ -9,6 +9,7 @@
 #include "base/animation/CBlendSpaceResource.h"
 #include "base/file/CThreadSafeDevice.h"
 #include "base/global/CRntFile.h"
+#include "base/global/CRntDictionary.h"
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"
 #include "base/global/StringPool.h"
@@ -18,7 +19,6 @@
 #include "base/reflection/UnkReflValue.h"
 #include "game/UnkAudioPresetBank_b0192.h"
 #include "game/UnkEntry_0x30.h"
-#include "game/UnkIdNodeOf.h"
 #include "game/UnkPathPairTemp_b45a1.h"
 #include "game/UnkTU25.h"
 #include "game/UnkTU2647.h"
@@ -29,35 +29,17 @@
 #include "types.h"
 
 using base::global::CStrId;
-using base::global::StringPoolEntry;
 
 // This unit's parser callbacks.
 
+struct UnkIdMap_l03f140;
+
 struct UnkEntry_l03f140 {
-    u8 unk_0x0[0x5e0];
+    u8 unk_0x0[0x5d0];
 };
 
-static_assert(__builtin_offsetof(UnkIdNodeOf<UnkEntry_l03f140>, chain) == 0x5e8, "chain");
-
-struct UnkIdMap_l03f140 {
-    u8 unk_0x0[0x10];
-    UnkIdNodeOf<UnkEntry_l03f140>** buckets;  // 0x10
-    u32 count;                                // 0x18
-    u32 capacity;                             // 0x1c: the hash modulus
-
-    UnkIdNodeOf<UnkEntry_l03f140>* Find(StringPoolEntry* const& key) const {
-        if (!count)
-            return nullptr;
-        u32 i = key->Hash() % capacity;
-        UnkIdNodeOf<UnkEntry_l03f140>** slot = buckets + i;
-        if (!slot)
-            return nullptr;
-        UnkIdNodeOf<UnkEntry_l03f140>* n = *slot;
-        while (n && n->key != key)
-            n = n->chain;
-        return n;
-    }
-};
+using UnkMap_l03f140 = base::global::CRntDictionary<CStrId, UnkEntry_l03f140>;
+static_assert(__builtin_offsetof(UnkMap_l03f140::TNode, bucket_next) == 0x5e8, "chain");
 
 static inline void Parse(UnkFileReader* reader, UnkReadTarget* target) {
     UnkParseContext ctx(g_unk_71729fc168, reader, target);
@@ -71,12 +53,13 @@ static inline s32 ParseResult(UnkFileReader* reader, UnkReadTarget* target) {
     return fn_710000f750(&ctx, target->count ? end[-1].field_0x0->field_0x10 : nullptr);
 }
 
-UnkEntry_l03f140* fn_710103f140(UnkIdMap_l03f140* self, const UnkResKey& key) {
+UnkEntry_l03f140* fn_710103f140(UnkIdMap_l03f140* map, const UnkResKey& key) {
+    const auto* self = reinterpret_cast<const UnkMap_l03f140*>(map);
     if (key.type.data == &g_string_pool->empty || key.path.data == &g_file_path_pool->empty)
         return nullptr;
     CStrId id = fn_710103edc0(key);
-    if (self->Find(id.data))
-        return &self->Find(id.data)->value;
+    if (self->FindNode(id))
+        return &self->FindNode(id)->value;
 
     UnkEntry_l03f140* result = nullptr;
     UnkFileReader reader;
@@ -105,8 +88,8 @@ UnkEntry_l03f140* fn_710103f140(UnkIdMap_l03f140* self, const UnkResKey& key) {
     }
     if (reader.file.position < reader.file.size && reader.field_0x38 == 0) {
         if (ParseResult(&reader, &target)) {
-            if (self->Find(id.data)) {
-                result = &self->Find(id.data)->value;
+            if (self->FindNode(id)) {
+                result = &self->FindNode(id)->value;
                 fn_71000171a0(result, reinterpret_cast<const char*>(const_cast<UnkResKey*>(&key)), nullptr);
                 fn_7101037664(reinterpret_cast<UnkAudioPresetBank_b0192*>(result));
             }

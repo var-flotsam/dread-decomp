@@ -11,6 +11,7 @@
 #include "base/global/CRntVector.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CStrId.h"
+#include "base/input/InputListener.h"
 #include "game/CCameraCtrl.h"
 #include "game/CInputComponent.h"
 #include "game/CPhotoModeCameraCtrl.h"
@@ -64,15 +65,6 @@ struct UnkFreeCameraState_b0058 {
     bool field_0xc0c;
 };
 
-// One input of the frame: the key (bit), its kind (1 pressed, 2 released) and its value.
-struct UnkFreeCameraInput_b0058 {
-    u32 key;
-    u32 kind;
-    u32 field_0x8;
-    u32 value;  // 0xc
-    u32 field_0x10;
-};
-
 struct UnkFreeCameraCtrl_b0058 {
     void** vtable;
     u8 pad_0x8[0x20];
@@ -95,7 +87,7 @@ struct UnkFreeCameraCtrl_b0058 {
     u8 member[0x34];  // 0x250
     bool field_0x284;
     u8 pad_0x285[3];
-    UnkFreeCameraInput_b0058 inputs[120];  // 0x288
+    base::input::InputEvent inputs[120];  // 0x288
     u32 input_count;  // 0xbe8
     u8 pad_0xbec[4];
     UnkFreeCameraState_b0058 state;  // 0xbf0

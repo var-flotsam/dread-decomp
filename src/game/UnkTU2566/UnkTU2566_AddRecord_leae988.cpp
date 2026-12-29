@@ -4,12 +4,15 @@
 #include <new>
 
 #include "../../game_aca57c/UnkBufferString.h"
+#include "base/global/CRntSmallDictionary.h"
 #include "base/global/CStrId.h"
 #include "base/global/UnkMoveBuiltString.h"
 #include "base/global/UnkTwoStepStrId.h"
 #include "game/UnkBufferStringPool.h"
 #include "game/UnkTU2566.h"
 #include "types.h"
+
+using base::global::CRntSmallDictionary;
 
 // As src/game/CMinimapManager/CTunableMinimapManager_Reserve118_b49.cpp defines it.
 struct UnkKeyed118Array_b49;
@@ -68,25 +71,20 @@ struct UnkRecord118_leae988 {
 };
 static_assert(sizeof(UnkRecord118_leae988) == 0x118, "UnkRecord118_leae988 layout");
 
-struct UnkRecordArray_leae988 {
-    UnkRecord118_leae988* values;
-    u32* keys;
-    u32 count;
-    u32 capacity;
-    u32 step;
+// Appends `record` (moved) under `key`; returns the new last record.
+static inline UnkRecord118_leae988* AddMove(CRntSmallDictionary<u32, UnkRecord118_leae988>* records, const u32* key,
+                                            UnkRecord118_leae988* record) {
+    if (records->count == records->capacity)
+        fn_7100eae334(reinterpret_cast<UnkKeyed118Array_b49*>(records), records->step + records->count);
+    u32* slot = &records->keys[records->count];
+    *slot = *key;
+    new (&records->values[records->count]) UnkRecord118_leae988(static_cast<UnkRecord118_leae988&&>(*record));
+    u32 n = ++records->count;
+    return n != 0 ? &records->values[n] - 1 : records->values;
+}
 
-    // Appends `record` (moved) under `key`; returns the new last record.
-    UnkRecord118_leae988* AddMove(const u32* key, UnkRecord118_leae988* record) {
-        if (count == capacity)
-            fn_7100eae334(reinterpret_cast<UnkKeyed118Array_b49*>(this), step + count);
-        u32* slot = &keys[count];
-        *slot = *key;
-        new (&values[count]) UnkRecord118_leae988(static_cast<UnkRecord118_leae988&&>(*record));
-        u32 n = ++count;
-        return n != 0 ? &values[n] - 1 : values;
-    }
-};
+struct UnkRecordArray_leae988;
 
 UnkRecord118_leae988* fn_7100eae988(UnkRecordArray_leae988* self, const u32* key, UnkRecord118_leae988* record) {
-    return self->AddMove(key, record);
+    return AddMove(reinterpret_cast<CRntSmallDictionary<u32, UnkRecord118_leae988>*>(self), key, record);
 }

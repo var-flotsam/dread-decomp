@@ -3,25 +3,11 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
+#include "base/global/CRntSmallDictionary.h"
 #include "game/UnkEntry_le98090.h"
 #include "game/UnkTU2566.h"
 #include "game/UnkValue_le98090.h"
 #include "types.h"
-
-struct UnkEntryTable_le98090 {
-    UnkEntry_le98090* values;  // 0x0
-    u32* keys;                 // 0x8
-    u32 count;                 // 0x10
-    u32 capacity;              // 0x14
-    u32 step;                  // 0x18
-
-    UnkEntry_le98090* Find(u32 key) {
-        for (u64 i = 0; i < count; ++i)
-            if (keys[i] == key)
-                return &values[i];
-        return values + count;
-    }
-};
 
 void fn_7100ea9c1c(UnkEntryTable_le98090* self, u32 capacity);
 
@@ -57,15 +43,16 @@ static inline const UnkValue_le98090& DefaultValue(u32 kind) {
     }
 }
 
-static inline UnkEntry_le98090* Back_le98090(UnkEntryTable_le98090* self) {
+static inline UnkEntry_le98090* Back_le98090(base::global::CRntSmallDictionary<u32, UnkEntry_le98090>* self) {
     return self->count ? self->values + self->count - 1 : self->values;
 }
 
-UnkShape_le91414* fn_7100e98090(UnkEntryTable_le98090* self, u32 kind) {
+UnkShape_le91414* fn_7100e98090(UnkEntryTable_le98090* table, u32 kind) {
+    auto* self = reinterpret_cast<base::global::CRntSmallDictionary<u32, UnkEntry_le98090>*>(table);
     UnkEntry_le98090* entry = self->Find(kind);
     if (entry == self->values + self->count) {
         if (self->count == self->capacity)
-            fn_7100ea9c1c(self, self->step + self->count);
+            fn_7100ea9c1c(table, self->step + self->count);
         self->keys[self->count] = kind;
         new (&self->values[self->count]) UnkEntry_le98090();
         ++self->count;

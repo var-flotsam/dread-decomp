@@ -10,6 +10,7 @@
 #include "base/global/CStrId.h"
 #include "game/GUI/CCustomMarkersDialog.h"
 #include "game/UnkGuiDisplayObject.h"
+#include "game/UnkRefSlot_b49a3.h"
 #include "game/UnkTU2527.h"
 #include "types.h"
 
@@ -26,20 +27,6 @@ struct UnkMarkersRef_lafc0bc {
     void* ptr;
 
     UnkMarkersRef_lafc0bc() : ptr(nullptr) {}
-};
-
-struct UnkMarkersRefs_lafc0bc {
-    void** data;
-    u32 count;
-    u32 capacity;
-    u32 step;
-    bool field_0x14;
-    u32 flags;
-    base::IAllocator* allocator;
-
-    UnkMarkersRefs_lafc0bc()
-        : data(nullptr), count(0), capacity(0), step(10), field_0x14(true), flags(15),
-          allocator(GetDefaultAllocator()) {}
 };
 
 // A bound callback: the object and the function called with it.
@@ -77,7 +64,7 @@ struct UnkCustomMarkersDialog_lafc0bc {
     void** vtable;
     u8 pad_0x8[0x228];
     UnkMarkersRef_lafc0bc refs[6];     // 0x230
-    UnkMarkersRefs_lafc0bc list;       // 0x260
+    base::global::CRntVector<UnkRefSlot_b49a3> list;  // 0x260
     CStrId name;                       // 0x288
     u32 field_0x290;
     s32 field_0x294;
@@ -106,7 +93,7 @@ void fn_7100afc0bc(UnkCustomMarkersDialog_lafc0bc* self) {
     self->vtable = g_unk_7101a99520 + 2;
     for (UnkMarkersRef_lafc0bc& ref : self->refs)
         new (&ref) UnkMarkersRef_lafc0bc();
-    new (&self->list) UnkMarkersRefs_lafc0bc();
+    new (&self->list) base::global::CRntVector<UnkRefSlot_b49a3>(15);
     InitEmptyStrId(&self->name);
     self->field_0x290 = 0;
     self->field_0x294 = -1;
