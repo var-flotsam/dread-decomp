@@ -20,6 +20,7 @@
 #include "game/UnkActor.h"
 #include "game/UnkCollisionRecord.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkHitVec_l64b884.h"
 #include "game/UnkPowerUpLifeType_b52.h"
 #include "game/UnkTU2510.h"
 #include "game/UnkTU2523.h"
@@ -76,19 +77,13 @@ struct UnkHitRef_l501398 {
     }
 };
 
-struct UnkHitVec_l501398 {
-    f32 x, y, z;
-
-    UnkHitVec_l501398(f32 x_, f32 y_, f32 z_) : x(x_), y(y_), z(z_) {}
-};
-
 struct UnkHit_l501398 {
     UnkHitRef_l501398 object;
     UnkHitRef_l501398 field_0x8;
     s32 id;
-    UnkHitVec_l501398 point;  // 0x14
-    UnkHitVec_l501398 field_0x20;
-    UnkHitVec_l501398 normal;  // 0x2c
+    UnkHitVec_l64b884 point;  // 0x14
+    UnkHitVec_l64b884 field_0x20;
+    UnkHitVec_l64b884 normal;  // 0x2c
     f32 fraction;              // 0x38
     u32 flags;
     u32 field_0x40;

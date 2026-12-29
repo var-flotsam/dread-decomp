@@ -1,5 +1,6 @@
 // Unit 437 (no reliable name; hint 'CAimComponent'): twelve aim helpers, each with its own comment below.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "base/RefCounted.h"
 #include "base/math/Matrix44.h"
 #include "base/global/CStrId.h"
 #include "base/math/CVector.h"
@@ -607,13 +608,6 @@ void fn_710034f374(UnkAimShot_ovb0198v* self) {
 // Unit 437: sets the on/off flag at +0x640; on a change releases the handle at +0x630 and every
 // handle of the array at +0x648 (count +0x650), then restores the saved block at +0x4f8..0x514 into
 // +0x510..0x528. Names and layouts are placeholders.
-struct UnkRefCounted_ovb0198d {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void Delete();
-    s32 ref_count;
-};
-
 struct __attribute__((packed)) UnkWord_ovb0198d {
     u64 v;
 };
@@ -629,12 +623,12 @@ struct UnkAimState_ovb0198d {
     UnkWord_ovb0198d field_0x51c;
     u32 field_0x524;
     u8 pad_0x528[0x108];
-    UnkRefCounted_ovb0198d* handle;  // 0x630
+    base::RefCounted* handle;  // 0x630
     u8 pad_0x638[8];
     bool flag;                       // 0x640
     u8 field_0x641;
     u8 pad_0x642[6];
-    UnkRefCounted_ovb0198d** handles;  // 0x648
+    base::RefCounted** handles;        // 0x648
     u32 handleCount;                   // 0x650
 };
 static_assert(__builtin_offsetof(UnkAimState_ovb0198d, handleCount) == 0x650, "layout");
@@ -643,13 +637,13 @@ void fn_7100352a2c(UnkAimState_ovb0198d* self, bool on) {
     if (self->flag == on)
         return;
     self->flag = on;
-    if (UnkRefCounted_ovb0198d* h = self->handle) {
+    if (base::RefCounted* h = self->handle) {
         if (--h->ref_count == 0)
             h->Delete();
         self->handle = nullptr;
     }
     for (u64 i = 0; i < self->handleCount; ++i) {
-        UnkRefCounted_ovb0198d* h = self->handles[i];
+        base::RefCounted* h = self->handles[i];
         if (h && --h->ref_count == 0)
             h->Delete();
     }

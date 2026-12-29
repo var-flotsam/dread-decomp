@@ -4,6 +4,7 @@
 #include "base/global/CRntVector.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
+#include "game/UnkPtrListNode.h"
 #include "game/UnkTU811.h"
 #include "game/behaviortree/CEmmySearchingAction.h"
 #include "types.h"
@@ -104,16 +105,11 @@ struct UnkPath_l51b290 {
     }
 };
 
-struct UnkTempListNode_l51b290 {
-    void* value;
-    UnkTempListNode_l51b290* next;  // 0x8
-};
-
 struct UnkTempList_l51b290 {
     void* vtable;
     u32 count;
-    UnkTempListNode_l51b290* head;
-    UnkTempListNode_l51b290* tail;
+    UnkPtrListNode* head;
+    UnkPtrListNode* tail;
     base::IAllocator* allocator;
     u32 tag;
 
@@ -122,10 +118,10 @@ struct UnkTempList_l51b290 {
           allocator(GetDefaultAllocator()), tag(0x13) {}
     ~UnkTempList_l51b290() {
         vtable = g_unk_7101a47fd0 + 0x10;
-        if (UnkTempListNode_l51b290* node = head) {
+        if (UnkPtrListNode* node = head) {
             base::IAllocator* freer = allocator;
             do {
-                UnkTempListNode_l51b290* next = node->next;
+                UnkPtrListNode* next = node->next;
                 freer->Free(node);
                 node = next;
             } while (node);

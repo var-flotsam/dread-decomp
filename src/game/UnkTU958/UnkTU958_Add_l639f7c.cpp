@@ -3,6 +3,7 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkLinkedList.h"
 #include "base/reflection/UnkReflStatics.h"
+#include "game/UnkHeldRef_ld59994.h"
 #include "game_s2/WeakHandle.h"
 #include "types.h"
 
@@ -27,28 +28,12 @@ struct UnkAIList_639f7c {
 };
 static_assert(__builtin_offsetof(UnkAIList_639f7c, current) == 0xa0, "layout");
 
-// A counted reference to a weak handle, held for the length of a scope.
-struct UnkHeldWeakRef_639f7c {
-    WeakHandle* handle;
-
-    explicit UnkHeldWeakRef_639f7c(WeakHandle* h) : handle(h) {
-        if (handle)
-            ++handle->ref_count;
-    }
-    ~UnkHeldWeakRef_639f7c() {
-        if (handle) {
-            if (--handle->ref_count == 0)
-                handle->vf_0x10();
-        }
-    }
-};
-
 static inline UnkWeakTarget* TargetOf(WeakHandle* handle) {
     return handle ? handle->target : nullptr;
 }
 
 static inline s32 IndexOf(UnkWeakRefList_639f7c* list, UnkWeakTarget* actor) {
-    UnkHeldWeakRef_639f7c ref(GetWeakHandle(actor));
+    UnkHeldRef_ld59994 ref(GetWeakHandle(actor));
     s32 index = 0;
     for (UnkWeakRefNode_639f7c* node = list->head; node; node = node->next, ++index) {
         if (TargetOf(node->ref) == TargetOf(ref.handle))
@@ -58,7 +43,7 @@ static inline s32 IndexOf(UnkWeakRefList_639f7c* list, UnkWeakTarget* actor) {
 }
 
 static inline void Append(UnkWeakRefList_639f7c* list, UnkWeakTarget* actor) {
-    UnkHeldWeakRef_639f7c ref(GetWeakHandle(actor));
+    UnkHeldRef_ld59994 ref(GetWeakHandle(actor));
     auto* node = static_cast<UnkWeakRefNode_639f7c*>(
         list->allocator->Allocate(sizeof(UnkWeakRefNode_639f7c), 8, list->flags));
     if (node) {

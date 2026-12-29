@@ -2,6 +2,7 @@
 // (fn_7100023854), binds the callbacks of four of the action's six states, then registers all six on its
 // state machine (+0x2d0), each once by id.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "base/StateMachine.h"
 #include "base/core/CBaseObject.h"
 #include "types.h"
 
@@ -15,19 +16,14 @@ void fn_71003c28d8();
 
 struct UnkAutoolMachine_l3c0760;
 
-struct UnkAutoolDelegate_l3c0760 {
-    void* object;
-    void (*function)();
-};
-
 struct UnkAutoolState_l3c0760 {
     void** vtable;
     UnkAutoolMachine_l3c0760* machine;
     u32 id;
     u8 pad_0x14[0x30 - 0x14];
-    UnkAutoolDelegate_l3c0760 field_0x30;
-    UnkAutoolDelegate_l3c0760 field_0x40;
-    UnkAutoolDelegate_l3c0760 field_0x50;
+    base::StateCallback field_0x30;
+    base::StateCallback field_0x40;
+    base::StateCallback field_0x50;
     u8 pad_0x60[0x70 - 0x60];
 };
 static_assert(sizeof(UnkAutoolState_l3c0760) == 0x70, "layout");

@@ -10,6 +10,7 @@
 #include "game/UnkActionSend.h"
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkGameManagerIdTable.h"
+#include "game/UnkGroundRequestBase_l99db00.h"
 #include "game/UnkTU1501.h"
 #include "game/UnkTU1730.h"
 #include "game/UnkTU437.h"
@@ -121,18 +122,13 @@ static inline const base::global::CStrId& CrouchStateId() { return IdTable().fie
 static inline const base::global::CStrId& StandId() { return IdTable().field_0x1d98; }
 static inline const base::global::CStrId& StandStateId() { return IdTable().field_0x1da8; }
 
-struct UnkReqBase_l34ff84 {
-    void* vtable;
-    UnkReqBase_l34ff84() { vtable = g_unk_7101a22cb8 + 2; }
-};
-
 struct UnkReqSpeed_l34ff84 {
     f32 x;
     f32 y;
 };
 
 // The parameters of a movement state (the vtable names the state).
-struct UnkRequest_l34ff84 : UnkReqBase_l34ff84 {
+struct UnkRequest_l34ff84 : UnkGroundRequestBase_l99db00 {
     ActionInsertRequest params;
     u32 mode;
     UnkReqSpeed_l34ff84 speed;

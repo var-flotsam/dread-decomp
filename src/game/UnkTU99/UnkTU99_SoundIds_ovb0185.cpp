@@ -18,6 +18,7 @@
 #include "base/snd/UnkSoundSystemATK.h"
 #include "base/tunable/CTunable.h"
 #include "game/UnkKeyUseSystem_l103210.h"
+#include "game/UnkSndIdPayload_l102a40.h"
 #include "game/UnkTU101.h"
 #include "game/UnkTU58.h"
 #include "game/UnkTU98.h"
@@ -88,19 +89,13 @@ static inline void EraseNode_b0185(UnkSndMap_b0185<K, V>& m, const K& key) {
     --m.count;
 }
 
-// A command's payload for the second queue: an id and two words.
-struct UnkSndIdPayload_b0185 {
-    u32 id;
-    u32 a;
-    u32 b;
-};
-
 void fn_7100101e78(UnkSndSys_b0185* self, const u32* id) {
     u32 key = *id;
     if (FindNode_b0185(self->field_0x400788, key))
         return;
     nn::os::GetCurrentThread();
-    UnkSndIdPayload_b0185 payload = {key, 0, 0};
+    // The command's payload for the second queue: an id and two words.
+    UnkSndIdPayload_l102a40 payload = {key, 0, 0};
     CSoundSystemATK_PushCommandToSecondQueue(Atk(self), 0, &payload);
     self->field_0x400788.Insert(*id, nullptr);
 }
@@ -110,7 +105,7 @@ void fn_71001021d4(UnkSndSys_b0185* self, const u32* id) {
     if (FindNode_b0185(self->field_0x4007d0, key))
         return;
     nn::os::GetCurrentThread();
-    UnkSndIdPayload_b0185 payload = {key, 1, 0};
+    UnkSndIdPayload_l102a40 payload = {key, 1, 0};
     CSoundSystemATK_PushCommandToSecondQueue(Atk(self), 0, &payload);
     self->field_0x4007d0.Insert(*id, nullptr);
 }
@@ -172,7 +167,7 @@ void fn_7100102310(UnkSndSys_b0185* self, const u32* id) {
     }
     u32 key = *id;
     nn::os::GetCurrentThread();
-    UnkSndIdPayload_b0185 payload = {key, 1, 1};
+    UnkSndIdPayload_l102a40 payload = {key, 1, 1};
     CSoundSystemATK_PushCommandToSecondQueue(Atk(self), 0, &payload);
     EraseNode_b0185(m, *id);
 }
@@ -218,7 +213,7 @@ void fn_7100101fb0(UnkSndSys_b0185* self, const u32* id) {
     }
     u32 key = *id;
     nn::os::GetCurrentThread();
-    UnkSndIdPayload_b0185 payload = {key, 0, 1};
+    UnkSndIdPayload_l102a40 payload = {key, 0, 1};
     CSoundSystemATK_PushCommandToSecondQueue(Atk(self), 0, &payload);
     EraseNode_b0185(m, *id);
 }

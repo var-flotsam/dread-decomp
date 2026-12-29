@@ -10,6 +10,7 @@
 #include "base/reflection/UnkReflValue.h"
 #include "game/UnkAIComponent.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkHitVec_l64b884.h"
 #include "game/UnkTU2510.h"
 #include "game/UnkTU365.h"
 #include "game/behaviortree/CBehavior.h"
@@ -63,18 +64,13 @@ struct UnkPathHolder_l381e60 {
 
 // ---- the collision-tree segment query ----
 
-struct UnkHitVec_l381e60 {
-    f32 x, y, z;
-    UnkHitVec_l381e60(f32 x_, f32 y_, f32 z_) : x(x_), y(y_), z(z_) {}
-};
-
 struct UnkCollisionHit_l381e60 {
     base::UnkRefPtrMember object;
     base::UnkRefPtrMember field_0x8;
     s32 id;
     base::math::Vector3 point;
-    UnkHitVec_l381e60 field_0x20;
-    UnkHitVec_l381e60 normal;
+    UnkHitVec_l64b884 field_0x20;
+    UnkHitVec_l64b884 normal;
     u32 field_0x38;
     u32 flags;
     u32 field_0x40;

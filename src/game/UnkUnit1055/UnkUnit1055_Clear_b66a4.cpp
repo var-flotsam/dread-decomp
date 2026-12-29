@@ -2,17 +2,11 @@
 // then frees every node of the list at +0x20 (each node's reference dropped first) through the
 // allocator at +0x30, and resets the count and the list.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "game_s2/UnkRefObject.h"
 #include "types.h"
 
-struct UnkRefCounted_b66a4 {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10();  // destroys the object once the last reference is dropped
-    s32 ref_count;           // 0x8
-};
-
 struct UnkRefNode_b66a4 {
-    UnkRefCounted_b66a4* obj;
+    UnkRefObject* obj;
     UnkRefNode_b66a4* next;  // 0x8
 };
 
@@ -31,7 +25,7 @@ struct UnkNodeAllocator_b66a4 {
 
 struct UnkUnit1055Object_b66a4 {
     u8 pad_0x0[0x8];
-    UnkRefCounted_b66a4* ref;  // 0x8
+    UnkRefObject* ref;  // 0x8
     u8 pad_0x10[0x8];
     u32 count;  // 0x18
     u8 pad_0x1c[4];
@@ -40,7 +34,7 @@ struct UnkUnit1055Object_b66a4 {
     UnkNodeAllocator_b66a4* allocator;  // 0x30
 };
 
-static inline void Release_b66a4(UnkRefCounted_b66a4* p) {
+static inline void Release_b66a4(UnkRefObject* p) {
     if (--p->ref_count == 0)
         p->vf_0x10();
 }

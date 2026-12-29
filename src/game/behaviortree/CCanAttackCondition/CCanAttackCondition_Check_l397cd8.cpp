@@ -7,9 +7,10 @@
 #include "game/CAttack.h"
 #include "game/UnkActor.h"
 #include "game/UnkAnimationComponent.h"
+#include "game/UnkQueryNode_l696088.h"
+#include "game/UnkQueryRef_l696088.h"
 #include "game/UnkTU2702.h"
 #include "game/UnkTU394.h"
-#include "game_s2/UnkRefObject.h"
 #include "types.h"
 
 #include <math.h>
@@ -18,19 +19,13 @@ struct UnkScorpiusAI_b69a4;
 struct UnkAIAttackComponent4_ovb0050;
 struct UnkGoliathXSlamAttack_b58a3;
 
-// A node of the list below: its link to the next node is at +8.
-struct UnkQueryNode_l397cd8 {
-    u64 field_0x0;
-    UnkQueryNode_l397cd8* next;
-};
-
 // A list of nodes freed through the allocator.
 struct UnkQueryNodeList_l397cd8 : base::UnkVtableList<void> {
     ~UnkQueryNodeList_l397cd8() {
         vtable = g_unk_7101a21540 + 0x10;
-        UnkQueryNode_l397cd8* n = static_cast<UnkQueryNode_l397cd8*>(head);
+        UnkQueryNode_l696088* n = static_cast<UnkQueryNode_l696088*>(head);
         while (n) {
-            UnkQueryNode_l397cd8* next = n->next;
+            UnkQueryNode_l696088* next = n->next;
             allocator->Free(n);
             n = next;
         }
@@ -40,20 +35,9 @@ struct UnkQueryNodeList_l397cd8 : base::UnkVtableList<void> {
     }
 };
 
-// A counted reference released on destruction.
-struct UnkQueryRef_l397cd8 {
-    UnkRefObject* p;
-    ~UnkQueryRef_l397cd8() {
-        if (p) {
-            if (--p->ref_count == 0)
-                p->vf_0x10();
-        }
-    }
-};
-
 // The query an attack check takes: built by fn_71002c6f80 from the actor and the parameters.
 struct UnkAttackQuery_l397cd8 {
-    UnkQueryRef_l397cd8 ref;
+    UnkQueryRef_l696088 ref;
     f32 field_0x8;  // the distance to the target
     f32 field_0xc;
     u8 pad_0x10[0x9];
