@@ -67,7 +67,7 @@ static_assert(__builtin_offsetof(UnkCache, nodeCount) == 0x1234, "");
 static_assert(__builtin_offsetof(UnkCache, head) == 0x1268, "");
 static_assert(__builtin_offsetof(UnkCache, field_0x1290) == 0x1290, "");
 
-void fn_71001b05f4(UnkCache* self, void* p, void* q);
+bool fn_71001b05f4(UnkCache* self, void* p, void* q);
 
 void fn_71001afe88(UnkCache* self) {
     if (self->field_0x10 == nullptr || !self->initialised) {

@@ -13,7 +13,7 @@ struct UnkGfxShader_b0233;
 struct UnkGfxProgram_b0233d4;
 struct UnkUnit181Cache;
 
-void fn_71001b05f4(UnkCache* self, void* p, void* q);
+bool fn_71001b05f4(UnkCache* self, void* p, void* q);
 void fn_710015c9b0(UnkGfxShader_b0233** out, u32 stage, const void* code, u32 size);  // creates a shader
 void fn_710015d760(UnkGfxProgram_b0233d4** out, UnkGfxShader_b0233* a, UnkGfxShader_b0233* b, UnkGfxShader_b0233* c);
 void fn_710015e5a0(UnkUnit181Cache* self, u32 slot, const void* key, u32* out);

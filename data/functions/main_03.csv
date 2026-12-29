@@ -4303,7 +4303,7 @@ address,size,name,name_source,subsystem,status
 0x71003c3388,36,fn_71003c3388,unknown,game/ai?,O
 0x71003c33ac,120,fn_71003c33ac,unknown,game/ai?,O
 0x71003c3424,584,CAutoolAIComponent_ResetState,inferred,game/ai?,O
-0x71003c366c,5136,fn_71003c366c,unknown,game/ai?,U
+0x71003c366c,5136,fn_71003c366c,unknown,game/ai?,O
 0x71003c4a7c,220,fn_71003c4a7c,unknown,game/ai?,O
 0x71003c4b58,780,fn_71003c4b58,unknown,game/ai?,O
 0x71003c4e64,332,fn_71003c4e64,unknown,game/ai?,O

@@ -79,17 +79,12 @@ static inline const Vector3& Vec(const UnkHitVec_ld5b268& v) {
     return reinterpret_cast<const Vector3&>(v);
 }
 
-// Up to eight hits, collected by a query.
-struct UnkHitList_l9eb240 {
-    void** vtable;
+struct UnkHitEntries_l9eb240 {
     u32 count;
-    u8 storage[8 * sizeof(UnkHit_l9eb240)];  // 0xc
+    u8 storage[8 * sizeof(UnkHit_l9eb240)];  // 0x4
 
-    UnkHitList_l9eb240() : vtable(g_unk_7101a23478 + 2), count(0) {}
-    ~UnkHitList_l9eb240() {
-        vtable = g_unk_7101a23478 + 2;
-        DestroyAll();
-    }
+    UnkHitEntries_l9eb240() : count(0) {}
+    ~UnkHitEntries_l9eb240() { DestroyAll(); }
 
     UnkHit_l9eb240* begin() { return reinterpret_cast<UnkHit_l9eb240*>(storage); }
     UnkHit_l9eb240* end() { return begin() + count; }
@@ -101,7 +96,23 @@ struct UnkHitList_l9eb240 {
         DestroyAll();
         count = 0;
     }
-    void Erase(UnkHit_l9eb240* hit) { fn_71009ebbd8(reinterpret_cast<UnkHitArray_l9ebbd8*>(&count), hit); }
+    void Erase(UnkHit_l9eb240* hit) { fn_71009ebbd8(reinterpret_cast<UnkHitArray_l9ebbd8*>(this), hit); }
+};
+
+// Up to eight hits, collected by a query.
+struct UnkHitList_l9eb240 {
+    void** vtable;
+    UnkHitEntries_l9eb240 entries;  // 0x8
+
+    UnkHitList_l9eb240() : vtable(g_unk_7101a23478 + 2) {}
+    ~UnkHitList_l9eb240() {
+        vtable = g_unk_7101a23478 + 2;
+    }
+
+    UnkHit_l9eb240* begin() { return entries.begin(); }
+    UnkHit_l9eb240* end() { return entries.end(); }
+    void Clear() { entries.Clear(); }
+    void Erase(UnkHit_l9eb240* hit) { entries.Erase(hit); }
 };
 
 // A circle shape around a point.
@@ -119,14 +130,12 @@ static inline bool Overlaps(UnkTree* tree, u32 mask, UnkCircle_l9eb240& circle, 
                                                          reinterpret_cast<const UnkMtx44*>(&g_unk_7101a1a680), &query, 1);
 }
 
-static inline bool Within(const f32& a, const f32& b, f32 tolerance) {
-    f32 low = a - tolerance;
-    f32 high = a + tolerance;
-    return (low <= b) & (high >= b);
+inline bool Within_l9eb240(const f32& a, const f32& b, f32 tolerance) {
+    return (a - tolerance <= b) & (a + tolerance >= b);
 }
 
-static inline bool IsNear(const UnkHitVec_ld5b268& a, const UnkHitVec_ld5b268& b) {
-    return Within(a.x, b.x, 0.001f) && Within(a.y, b.y, 0.001f) && Within(a.z, b.z, 0.001f);
+inline bool IsNear_l9eb240(const UnkHitVec_ld5b268& a, const UnkHitVec_ld5b268& b) {
+    return Within_l9eb240(a.x, b.x, 0.001f) && Within_l9eb240(a.y, b.y, 0.001f) && Within_l9eb240(a.z, b.z, 0.001f);
 }
 
 // The collision component that a hit is on.
@@ -192,7 +201,7 @@ bool fn_71009eb240(UnkHangMovement_l9a2a84* movement, const Vector3& position, c
     UnkCircle_l9eb240 circle(position, radius);
     if (!Overlaps(tree, movement->mask, circle, hits))
         return false;
-    if (hits.count > 2) {
+    if (hits.entries.count > 2) {
         // Too many: only what is closer.
         hits.Clear();
         UnkCircle_l9eb240 closer(position, radius * 0.5f);
@@ -203,13 +212,13 @@ bool fn_71009eb240(UnkHangMovement_l9a2a84* movement, const Vector3& position, c
     for (UnkHit_l9eb240* hit = hits.begin(); hit != hits.end(); ++hit) {
         // One hit for each place.
         for (UnkHit_l9eb240* other = hit + 1; other != hits.end(); ++other) {
-            if (IsNear(hit->point, other->point) && IsNear(hit->normal, other->normal)) {
+            if (IsNear_l9eb240(hit->point, other->point) && IsNear_l9eb240(hit->normal, other->normal)) {
                 hits.Erase(other);
                 break;
             }
         }
     }
-    if (hits.count != 2)
+    if (hits.entries.count != 2)
         return false;
 
     UnkHit_l9eb240* wall = nullptr;

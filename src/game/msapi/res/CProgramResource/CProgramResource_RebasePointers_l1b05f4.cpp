@@ -50,19 +50,17 @@ struct UnkProgramResource_l1b05f4 {
 };
 
 // Makes a pointer that is still written for the block at `from` point into the present block.
-template <class T>
-inline void ResolvePointer_l1b05f4(T*& pointer, const void* from, const void* block) {
+inline void ResolveAddress_l1b05f4(void*& pointer, const void* from, const void* block) {
     if (pointer && from != block)
-        pointer = reinterpret_cast<T*>(reinterpret_cast<u8*>(pointer) +
-                                       (static_cast<const u8*>(block) - static_cast<const u8*>(from)));
+        pointer = static_cast<u8*>(pointer) + (static_cast<const u8*>(block) - static_cast<const u8*>(from));
 }
 
 // Moves a pointer into the block at `from` to the same place in the block at `to`.
 template <class T>
 inline void RebasePointer_l1b05f4(T*& pointer, const void* from, const void* to) {
     if (pointer && from != to)
-        pointer = reinterpret_cast<T*>(reinterpret_cast<u64>(pointer) + reinterpret_cast<u64>(to) -
-                                       reinterpret_cast<u64>(from));
+        pointer = reinterpret_cast<T*>(const_cast<char*>(static_cast<const char*>(to)) - reinterpret_cast<u64>(from) +
+                                       reinterpret_cast<u64>(pointer));
 }
 
 inline void RebaseObject_l1b05f4(UnkProgramCode_l1b0050* program, const void* from, const void* to) {
@@ -90,15 +88,20 @@ struct UnkLinkRebaser_l1b05f4 {
     UnkLinkRebaser_l1b05f4(UnkLink_l1b0050<T>*& cursor, const void* from, const void* block, const void* to)
         : cursor(cursor), from(from), block(block), to(to) {}
 
-    void RebaseNext() {
-        ResolvePointer_l1b05f4(cursor, from, block);
-        ResolvePointer_l1b05f4(cursor->object, from, block);
+    inline void RebaseNext() {
+        ResolveAddress_l1b05f4(reinterpret_cast<void*&>(cursor), from, block);
+        ResolveAddress_l1b05f4(reinterpret_cast<void*&>(cursor->object), from, block);
         UnkLink_l1b0050<T>* link = cursor;
         T* object = link->object;
         RebasePointer_l1b05f4(link->object, block, to);
         cursor = link->next;
         RebasePointer_l1b05f4(link->next, from, to);
         RebaseObject_l1b05f4(object, from, to);
+    }
+
+    inline void RebaseAll() {
+        while (cursor)
+            RebaseNext();
     }
 };
 
@@ -110,40 +113,34 @@ bool fn_71001b05f4(UnkCache* resource, void* from, void* to) {
 
     auto* program = self->source->programs;
     UnkLinkRebaser_l1b05f4<UnkProgramCode_l1b0050> programs(program, from, block, to);
-    while (program)
-        programs.RebaseNext();
+    programs.RebaseAll();
     RebasePointer_l1b05f4(self->source->programs, from, to);
 
     auto* variant = self->source->variants;
     UnkLinkRebaser_l1b05f4<UnkVariantCode_l1b0050> variants(variant, from, block, to);
-    while (variant)
-        variants.RebaseNext();
+    variants.RebaseAll();
     RebasePointer_l1b05f4(self->source->variants, from, to);
 
     RebasePointer_l1b05f4(self->source->default_program, from, to);
 
     auto* name_2 = self->source->names_2;
     UnkLinkRebaser_l1b05f4<UnkProgramName_l1b0050> names_2(name_2, from, block, to);
-    while (name_2)
-        names_2.RebaseNext();
+    names_2.RebaseAll();
     RebasePointer_l1b05f4(self->source->names_2, from, to);
 
     auto* name_0 = self->source->names_0;
     UnkLinkRebaser_l1b05f4<UnkProgramName_l1b0050> names_0(name_0, from, block, to);
-    while (name_0)
-        names_0.RebaseNext();
+    names_0.RebaseAll();
     RebasePointer_l1b05f4(self->source->names_0, from, to);
 
     auto* name_1 = self->source->names_1;
     UnkLinkRebaser_l1b05f4<UnkProgramName_l1b0050> names_1(name_1, from, block, to);
-    while (name_1)
-        names_1.RebaseNext();
+    names_1.RebaseAll();
     RebasePointer_l1b05f4(self->source->names_1, from, to);
 
     auto* block_name = self->source->blocks;
     UnkLinkRebaser_l1b05f4<UnkProgramName_l1b0050> blocks(block_name, from, block, to);
-    while (block_name)
-        blocks.RebaseNext();
+    blocks.RebaseAll();
     RebasePointer_l1b05f4(self->source->blocks, from, to);
     return true;
 }
