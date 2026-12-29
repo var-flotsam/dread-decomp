@@ -276,8 +276,8 @@ void fn_710106838c(void* p) {
             if (self->controller.Get()->field_0x18)
                 fn_71010e9c24(reinterpret_cast<UnkAnimCamUpdate_l0e9324*>(self->controller.Get()));
             fn_71010ea4fc(reinterpret_cast<UnkCameraCtrl*>(self->controller.Get()));
-            fn_71010ea7cc(reinterpret_cast<UnkCameraCtrl*>(self->controller.Get()), nullptr, nullptr, &g_empty_file_path_id,
-                          nullptr, UnkCameraCallback(), UnkCameraCallback());
+            fn_71010ea7cc(reinterpret_cast<UnkAnimatedCamera_l0ea7cc*>(self->controller.Get()), nullptr, nullptr,
+                          &g_empty_file_path_id, nullptr, UnkCameraCallback(), UnkCameraCallback());
         }
         fn_71010e46cc(self->camera.Get(), cut);
         fn_7100450950(self->camera.Get());
