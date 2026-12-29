@@ -31,24 +31,24 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CQuarentineDoorComponent() override;
-    base::math::CVector2D open_sensor_min;  // 0x7c
-    base::math::CVector2D open_sensor_max;  // 0x84
-    base::math::CVector2D close_sensor_min;  // 0x8c
-    base::math::CVector2D close_sensor_max;  // 0x94
+    base::math::CVector2D field_0x7c;  // 0x7c
+    base::math::CVector2D field_0x84;  // 0x84
+    base::math::CVector2D field_0x8c;  // 0x8c
+    base::math::CVector2D field_0x94;  // 0x94
     base::StateMachine state_machine;  // 0xa0
-    std::array<base::CallbackState, 3> states;  // 0x150
-    bool forced_open;  // 0x2a0
-    bool opening;  // 0x2a1
+    std::array<base::CallbackState, 3> field_0x150;  // 0x150
+    bool field_0x2a0;  // 0x2a0
+    bool field_0x2a1;  // 0x2a1
 };
 static_assert(sizeof(CQuarentineDoorComponent) == 0x2a8, "CQuarentineDoorComponent size");
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
-static_assert(offsetof(CQuarentineDoorComponent, open_sensor_min) == 0x7c, "CQuarentineDoorComponent::open_sensor_min");
-static_assert(offsetof(CQuarentineDoorComponent, open_sensor_max) == 0x84, "CQuarentineDoorComponent::open_sensor_max");
-static_assert(offsetof(CQuarentineDoorComponent, close_sensor_min) == 0x8c, "CQuarentineDoorComponent::close_sensor_min");
-static_assert(offsetof(CQuarentineDoorComponent, close_sensor_max) == 0x94, "CQuarentineDoorComponent::close_sensor_max");
+static_assert(offsetof(CQuarentineDoorComponent, field_0x7c) == 0x7c, "CQuarentineDoorComponent::field_0x7c");
+static_assert(offsetof(CQuarentineDoorComponent, field_0x84) == 0x84, "CQuarentineDoorComponent::field_0x84");
+static_assert(offsetof(CQuarentineDoorComponent, field_0x8c) == 0x8c, "CQuarentineDoorComponent::field_0x8c");
+static_assert(offsetof(CQuarentineDoorComponent, field_0x94) == 0x94, "CQuarentineDoorComponent::field_0x94");
 static_assert(offsetof(CQuarentineDoorComponent, state_machine) == 0xa0, "CQuarentineDoorComponent::state_machine");
-static_assert(offsetof(CQuarentineDoorComponent, states) == 0x150, "CQuarentineDoorComponent::states");
-static_assert(offsetof(CQuarentineDoorComponent, forced_open) == 0x2a0, "CQuarentineDoorComponent::forced_open");
-static_assert(offsetof(CQuarentineDoorComponent, opening) == 0x2a1, "CQuarentineDoorComponent::opening");
+static_assert(offsetof(CQuarentineDoorComponent, field_0x150) == 0x150, "CQuarentineDoorComponent::field_0x150");
+static_assert(offsetof(CQuarentineDoorComponent, field_0x2a0) == 0x2a0, "CQuarentineDoorComponent::field_0x2a0");
+static_assert(offsetof(CQuarentineDoorComponent, field_0x2a1) == 0x2a1, "CQuarentineDoorComponent::field_0x2a1");
 #pragma GCC diagnostic pop

@@ -35,79 +35,79 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CIngameMenu() override;
-    base::DeferredCallback<GUI::Event*> item_pop_up_closed;  // 0x230
-    base::DeferredCallback<bool> hide_finished;  // 0x248
-    base::DeferredCallback<bool> show_finished;  // 0x260
-    bool hiding_menu = false;  // 0x278
-    bool from_or_to_game;  // 0x279
-    GUI::CDisplayObject* current_menu = nullptr;  // 0x280
-    GUI::CDisplayObject* menu_to_hide = nullptr;  // 0x288
-    GUI::CDisplayObject* config_menu = nullptr;  // 0x290
-    GUI::CDisplayObject* gamma_adjust = nullptr;  // 0x298
-    GUI::CDisplayObject* system_menu = nullptr;  // 0x2a0
-    GUI::CDisplayObject* amiibo_menu = nullptr;  // 0x2a8
-    GUI::CDisplayObject* controls_menu = nullptr;  // 0x2b0
+    base::DeferredCallback<GUI::Event*> field_0x230;  // 0x230
+    base::DeferredCallback<bool> field_0x248;  // 0x248
+    base::DeferredCallback<bool> field_0x260;  // 0x260
+    bool field_0x278 = false;  // 0x278
+    bool field_0x279;  // 0x279
+    GUI::CDisplayObject* field_0x280 = nullptr;  // 0x280
+    GUI::CDisplayObject* field_0x288 = nullptr;  // 0x288
+    GUI::CDisplayObject* field_0x290 = nullptr;  // 0x290
+    GUI::CDisplayObject* field_0x298 = nullptr;  // 0x298
+    GUI::CDisplayObject* field_0x2a0 = nullptr;  // 0x2a0
+    GUI::CDisplayObject* field_0x2a8 = nullptr;  // 0x2a8
+    GUI::CDisplayObject* field_0x2b0 = nullptr;  // 0x2b0
     // Documented unknown (data/documented_unknowns.csv)
     u64 field_0x2b8 = 0;  // 0x2b8
-    GUI::CDisplayObject* samus_menu = nullptr;  // 0x2c0
-    GUI::CDisplayObject* boss_rush_config_menu = nullptr;  // 0x2c8
-    GUI::CDisplayObject* icons_hud = nullptr;  // 0x2d0
+    GUI::CDisplayObject* field_0x2c0 = nullptr;  // 0x2c0
+    GUI::CDisplayObject* field_0x2c8 = nullptr;  // 0x2c8
+    GUI::CDisplayObject* field_0x2d0 = nullptr;  // 0x2d0
     f32 input_block_time_left = -1.0f;  // 0x2d8
-    bool mute_closing_sounds = false;  // 0x2dc
-    bool hid_pop_up;  // 0x2dd
-    bool hid_tutorial;  // 0x2de
+    bool field_0x2dc = false;  // 0x2dc
+    bool field_0x2dd;  // 0x2dd
+    bool field_0x2de;  // 0x2de
     s32 state;  // 0x2e0
-    s32 previous_state;  // 0x2e4
-    s32 next_state;  // 0x2e8
-    base::core::CAssetLink open_sound;  // 0x2f0
-    base::core::CAssetLink close_sound;  // 0x308
-    base::core::CAssetLink back_sound;  // 0x320
+    s32 field_0x2e4;  // 0x2e4
+    s32 field_0x2e8;  // 0x2e8
+    base::core::CAssetLink field_0x2f0;  // 0x2f0
+    base::core::CAssetLink field_0x308;  // 0x308
+    base::core::CAssetLink field_0x320;  // 0x320
     // Documented unknown (data/documented_unknowns.csv)
     base::core::CAssetLink field_0x338;  // 0x338
     // Documented unknown (data/documented_unknowns.csv)
     base::core::CAssetLink field_0x350;  // 0x350
-    base::core::CAssetLink accept_sound;  // 0x368
-    base::global::CRntVector<GUI::IngameMenuState> states;  // 0x380
-    base::DeferredCallback<bool> death_screen_shown;  // 0x3a8
-    base::DeferredCallback<const GUI::MissionLogEntry&> mission_log_entry_added;  // 0x3c0
+    base::core::CAssetLink field_0x368;  // 0x368
+    base::global::CRntVector<GUI::IngameMenuState> field_0x380;  // 0x380
+    base::DeferredCallback<bool> field_0x3a8;  // 0x3a8
+    base::DeferredCallback<const GUI::MissionLogEntry&> field_0x3c0;  // 0x3c0
     // Documented unknown (data/documented_unknowns.csv)
     base::NamedHolds field_0x3d8;  // 0x3d8
-    WeakHandle* power_description = nullptr;  // 0x488
-    WeakHandle* mission_menu = nullptr;  // 0x490
+    WeakHandle* field_0x488 = nullptr;  // 0x488
+    WeakHandle* field_0x490 = nullptr;  // 0x490
 };
 }  // namespace GUI
 static_assert(sizeof(GUI::CIngameMenu) == 0x498, "GUI::CIngameMenu size");
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
-static_assert(offsetof(GUI::CIngameMenu, item_pop_up_closed) == 0x230, "GUI::CIngameMenu::item_pop_up_closed");
-static_assert(offsetof(GUI::CIngameMenu, hide_finished) == 0x248, "GUI::CIngameMenu::hide_finished");
-static_assert(offsetof(GUI::CIngameMenu, show_finished) == 0x260, "GUI::CIngameMenu::show_finished");
-static_assert(offsetof(GUI::CIngameMenu, hiding_menu) == 0x278, "GUI::CIngameMenu::hiding_menu");
-static_assert(offsetof(GUI::CIngameMenu, from_or_to_game) == 0x279, "GUI::CIngameMenu::from_or_to_game");
-static_assert(offsetof(GUI::CIngameMenu, current_menu) == 0x280, "GUI::CIngameMenu::current_menu");
-static_assert(offsetof(GUI::CIngameMenu, menu_to_hide) == 0x288, "GUI::CIngameMenu::menu_to_hide");
-static_assert(offsetof(GUI::CIngameMenu, config_menu) == 0x290, "GUI::CIngameMenu::config_menu");
-static_assert(offsetof(GUI::CIngameMenu, gamma_adjust) == 0x298, "GUI::CIngameMenu::gamma_adjust");
-static_assert(offsetof(GUI::CIngameMenu, system_menu) == 0x2a0, "GUI::CIngameMenu::system_menu");
-static_assert(offsetof(GUI::CIngameMenu, amiibo_menu) == 0x2a8, "GUI::CIngameMenu::amiibo_menu");
-static_assert(offsetof(GUI::CIngameMenu, controls_menu) == 0x2b0, "GUI::CIngameMenu::controls_menu");
-static_assert(offsetof(GUI::CIngameMenu, samus_menu) == 0x2c0, "GUI::CIngameMenu::samus_menu");
-static_assert(offsetof(GUI::CIngameMenu, boss_rush_config_menu) == 0x2c8, "GUI::CIngameMenu::boss_rush_config_menu");
-static_assert(offsetof(GUI::CIngameMenu, icons_hud) == 0x2d0, "GUI::CIngameMenu::icons_hud");
+static_assert(offsetof(GUI::CIngameMenu, field_0x230) == 0x230, "GUI::CIngameMenu::field_0x230");
+static_assert(offsetof(GUI::CIngameMenu, field_0x248) == 0x248, "GUI::CIngameMenu::field_0x248");
+static_assert(offsetof(GUI::CIngameMenu, field_0x260) == 0x260, "GUI::CIngameMenu::field_0x260");
+static_assert(offsetof(GUI::CIngameMenu, field_0x278) == 0x278, "GUI::CIngameMenu::field_0x278");
+static_assert(offsetof(GUI::CIngameMenu, field_0x279) == 0x279, "GUI::CIngameMenu::field_0x279");
+static_assert(offsetof(GUI::CIngameMenu, field_0x280) == 0x280, "GUI::CIngameMenu::field_0x280");
+static_assert(offsetof(GUI::CIngameMenu, field_0x288) == 0x288, "GUI::CIngameMenu::field_0x288");
+static_assert(offsetof(GUI::CIngameMenu, field_0x290) == 0x290, "GUI::CIngameMenu::field_0x290");
+static_assert(offsetof(GUI::CIngameMenu, field_0x298) == 0x298, "GUI::CIngameMenu::field_0x298");
+static_assert(offsetof(GUI::CIngameMenu, field_0x2a0) == 0x2a0, "GUI::CIngameMenu::field_0x2a0");
+static_assert(offsetof(GUI::CIngameMenu, field_0x2a8) == 0x2a8, "GUI::CIngameMenu::field_0x2a8");
+static_assert(offsetof(GUI::CIngameMenu, field_0x2b0) == 0x2b0, "GUI::CIngameMenu::field_0x2b0");
+static_assert(offsetof(GUI::CIngameMenu, field_0x2c0) == 0x2c0, "GUI::CIngameMenu::field_0x2c0");
+static_assert(offsetof(GUI::CIngameMenu, field_0x2c8) == 0x2c8, "GUI::CIngameMenu::field_0x2c8");
+static_assert(offsetof(GUI::CIngameMenu, field_0x2d0) == 0x2d0, "GUI::CIngameMenu::field_0x2d0");
 static_assert(offsetof(GUI::CIngameMenu, input_block_time_left) == 0x2d8, "GUI::CIngameMenu::input_block_time_left");
-static_assert(offsetof(GUI::CIngameMenu, mute_closing_sounds) == 0x2dc, "GUI::CIngameMenu::mute_closing_sounds");
-static_assert(offsetof(GUI::CIngameMenu, hid_pop_up) == 0x2dd, "GUI::CIngameMenu::hid_pop_up");
-static_assert(offsetof(GUI::CIngameMenu, hid_tutorial) == 0x2de, "GUI::CIngameMenu::hid_tutorial");
+static_assert(offsetof(GUI::CIngameMenu, field_0x2dc) == 0x2dc, "GUI::CIngameMenu::field_0x2dc");
+static_assert(offsetof(GUI::CIngameMenu, field_0x2dd) == 0x2dd, "GUI::CIngameMenu::field_0x2dd");
+static_assert(offsetof(GUI::CIngameMenu, field_0x2de) == 0x2de, "GUI::CIngameMenu::field_0x2de");
 static_assert(offsetof(GUI::CIngameMenu, state) == 0x2e0, "GUI::CIngameMenu::state");
-static_assert(offsetof(GUI::CIngameMenu, previous_state) == 0x2e4, "GUI::CIngameMenu::previous_state");
-static_assert(offsetof(GUI::CIngameMenu, next_state) == 0x2e8, "GUI::CIngameMenu::next_state");
-static_assert(offsetof(GUI::CIngameMenu, open_sound) == 0x2f0, "GUI::CIngameMenu::open_sound");
-static_assert(offsetof(GUI::CIngameMenu, close_sound) == 0x308, "GUI::CIngameMenu::close_sound");
-static_assert(offsetof(GUI::CIngameMenu, back_sound) == 0x320, "GUI::CIngameMenu::back_sound");
-static_assert(offsetof(GUI::CIngameMenu, accept_sound) == 0x368, "GUI::CIngameMenu::accept_sound");
-static_assert(offsetof(GUI::CIngameMenu, states) == 0x380, "GUI::CIngameMenu::states");
-static_assert(offsetof(GUI::CIngameMenu, death_screen_shown) == 0x3a8, "GUI::CIngameMenu::death_screen_shown");
-static_assert(offsetof(GUI::CIngameMenu, mission_log_entry_added) == 0x3c0, "GUI::CIngameMenu::mission_log_entry_added");
-static_assert(offsetof(GUI::CIngameMenu, power_description) == 0x488, "GUI::CIngameMenu::power_description");
-static_assert(offsetof(GUI::CIngameMenu, mission_menu) == 0x490, "GUI::CIngameMenu::mission_menu");
+static_assert(offsetof(GUI::CIngameMenu, field_0x2e4) == 0x2e4, "GUI::CIngameMenu::field_0x2e4");
+static_assert(offsetof(GUI::CIngameMenu, field_0x2e8) == 0x2e8, "GUI::CIngameMenu::field_0x2e8");
+static_assert(offsetof(GUI::CIngameMenu, field_0x2f0) == 0x2f0, "GUI::CIngameMenu::field_0x2f0");
+static_assert(offsetof(GUI::CIngameMenu, field_0x308) == 0x308, "GUI::CIngameMenu::field_0x308");
+static_assert(offsetof(GUI::CIngameMenu, field_0x320) == 0x320, "GUI::CIngameMenu::field_0x320");
+static_assert(offsetof(GUI::CIngameMenu, field_0x368) == 0x368, "GUI::CIngameMenu::field_0x368");
+static_assert(offsetof(GUI::CIngameMenu, field_0x380) == 0x380, "GUI::CIngameMenu::field_0x380");
+static_assert(offsetof(GUI::CIngameMenu, field_0x3a8) == 0x3a8, "GUI::CIngameMenu::field_0x3a8");
+static_assert(offsetof(GUI::CIngameMenu, field_0x3c0) == 0x3c0, "GUI::CIngameMenu::field_0x3c0");
+static_assert(offsetof(GUI::CIngameMenu, field_0x488) == 0x488, "GUI::CIngameMenu::field_0x488");
+static_assert(offsetof(GUI::CIngameMenu, field_0x490) == 0x490, "GUI::CIngameMenu::field_0x490");
 #pragma GCC diagnostic pop

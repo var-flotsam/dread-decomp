@@ -32,7 +32,7 @@ bool fn_710088a88c(char* self, void* arg) {
     auto* component = reinterpret_cast<CMushroomPlatformComponent*>(self);
     CCharClassMushroomPlatformComponent* cls = AsMushroom(reinterpret_cast<ReflectedObject*>(component->definition));
     asm("" : "+r"(cls));  // the original tests the stored class again instead of threading the jumps
-    component->mushroom_platform_def = cls;
+    component->field_0x520 = cls;
     if (cls && component->bUseDefaultValues) {
         component->fAlertTimeToRetract = cls->fTimeToRetract;
         component->fRetractedTimeToRelax = cls->fRetractedTime;

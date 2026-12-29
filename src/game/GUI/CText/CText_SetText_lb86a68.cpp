@@ -60,7 +60,7 @@ struct UnkInlineText_lb86a68 : UnkTextBase_lb86a68 {
 void fn_7100b86a68(char* self, UnkTextEntry_lb86a68** entry) {
     (*entry)->AddRef();
     UnkInlineText_lb86a68 text((*entry)->text);
-    if (!fn_7100067130(reinterpret_cast<const UnkWideTextCmp*>(&reinterpret_cast<GUI::CText*>(self)->source_text),
+    if (!fn_7100067130(reinterpret_cast<const UnkWideTextCmp*>(&reinterpret_cast<GUI::CText*>(self)->field_0x1f8),
                        reinterpret_cast<const UnkWideTextCmp*>(&text)))
         fn_7100b868b0(self, reinterpret_cast<UnkNumberText_b41a3*>(&text));
 }

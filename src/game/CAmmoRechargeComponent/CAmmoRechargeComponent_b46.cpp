@@ -32,6 +32,6 @@ bool fn_7100a776fc(UnkAmmoRecharge_b46a2* self) {
         can = false;
         flag = false;
     }
-    reinterpret_cast<GUI::CHUD*>(menu->field_0x2d0)->ship_recharge_in_use = flag;
+    reinterpret_cast<GUI::CHUD*>(menu->field_0x2d0)->field_0x235 = flag;
     return can;
 }

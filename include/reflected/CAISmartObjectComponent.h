@@ -31,20 +31,20 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CAISmartObjectComponent() override;
-    CCharClassAISmartObjectComponent* ai_smart_object_def;  // 0x40
+    CCharClassAISmartObjectComponent* field_0x40;  // 0x40
     f32 fResetTime;  // 0x48
     f32 fUseTime;  // 0x4c
-    f32 reset_time_left = 0.0f;  // 0x50
+    f32 field_0x50 = 0.0f;  // 0x50
     s32 iSpawnDirection;  // 0x54
     bool autool_skips_spawn_anim;  // 0x58
 };
 static_assert(sizeof(CAISmartObjectComponent) == 0x60, "CAISmartObjectComponent size");
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
-static_assert(offsetof(CAISmartObjectComponent, ai_smart_object_def) == 0x40, "CAISmartObjectComponent::ai_smart_object_def");
+static_assert(offsetof(CAISmartObjectComponent, field_0x40) == 0x40, "CAISmartObjectComponent::field_0x40");
 static_assert(offsetof(CAISmartObjectComponent, fResetTime) == 0x48, "CAISmartObjectComponent::fResetTime");
 static_assert(offsetof(CAISmartObjectComponent, fUseTime) == 0x4c, "CAISmartObjectComponent::fUseTime");
-static_assert(offsetof(CAISmartObjectComponent, reset_time_left) == 0x50, "CAISmartObjectComponent::reset_time_left");
+static_assert(offsetof(CAISmartObjectComponent, field_0x50) == 0x50, "CAISmartObjectComponent::field_0x50");
 static_assert(offsetof(CAISmartObjectComponent, iSpawnDirection) == 0x54, "CAISmartObjectComponent::iSpawnDirection");
 static_assert(offsetof(CAISmartObjectComponent, autool_skips_spawn_anim) == 0x58, "CAISmartObjectComponent::autool_skips_spawn_anim");
 #pragma GCC diagnostic pop

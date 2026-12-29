@@ -28,24 +28,24 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CEmmyWaveMovementComponent() override;
-    CCharClassEmmyWaveMovementComponent* emmy_wave_movement_def;  // 0x5d0
-    u32 impact_kind = 0;  // 0x5d8
-    f32 size = -1.0f;  // 0x5dc
-    f32 collider_radius = 0.0f;  // 0x5e0
+    CCharClassEmmyWaveMovementComponent* field_0x5d0;  // 0x5d0
+    u32 field_0x5d8 = 0;  // 0x5d8
+    f32 field_0x5dc = -1.0f;  // 0x5dc
+    f32 field_0x5e0 = 0.0f;  // 0x5e0
     bool end_started = false;  // 0x5e4
-    base::math::CVector2D start_pos = {};  // 0x5e8
-    base::math::CVector2D end_pos = {};  // 0x5f0
-    f32 speed_factor = 1.0f;  // 0x5f8
+    base::math::CVector2D field_0x5e8 = {};  // 0x5e8
+    base::math::CVector2D field_0x5f0 = {};  // 0x5f0
+    f32 field_0x5f8 = 1.0f;  // 0x5f8
 };
 static_assert(sizeof(CEmmyWaveMovementComponent) == 0x600, "CEmmyWaveMovementComponent size");
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
-static_assert(offsetof(CEmmyWaveMovementComponent, emmy_wave_movement_def) == 0x5d0, "CEmmyWaveMovementComponent::emmy_wave_movement_def");
-static_assert(offsetof(CEmmyWaveMovementComponent, impact_kind) == 0x5d8, "CEmmyWaveMovementComponent::impact_kind");
-static_assert(offsetof(CEmmyWaveMovementComponent, size) == 0x5dc, "CEmmyWaveMovementComponent::size");
-static_assert(offsetof(CEmmyWaveMovementComponent, collider_radius) == 0x5e0, "CEmmyWaveMovementComponent::collider_radius");
+static_assert(offsetof(CEmmyWaveMovementComponent, field_0x5d0) == 0x5d0, "CEmmyWaveMovementComponent::field_0x5d0");
+static_assert(offsetof(CEmmyWaveMovementComponent, field_0x5d8) == 0x5d8, "CEmmyWaveMovementComponent::field_0x5d8");
+static_assert(offsetof(CEmmyWaveMovementComponent, field_0x5dc) == 0x5dc, "CEmmyWaveMovementComponent::field_0x5dc");
+static_assert(offsetof(CEmmyWaveMovementComponent, field_0x5e0) == 0x5e0, "CEmmyWaveMovementComponent::field_0x5e0");
 static_assert(offsetof(CEmmyWaveMovementComponent, end_started) == 0x5e4, "CEmmyWaveMovementComponent::end_started");
-static_assert(offsetof(CEmmyWaveMovementComponent, start_pos) == 0x5e8, "CEmmyWaveMovementComponent::start_pos");
-static_assert(offsetof(CEmmyWaveMovementComponent, end_pos) == 0x5f0, "CEmmyWaveMovementComponent::end_pos");
-static_assert(offsetof(CEmmyWaveMovementComponent, speed_factor) == 0x5f8, "CEmmyWaveMovementComponent::speed_factor");
+static_assert(offsetof(CEmmyWaveMovementComponent, field_0x5e8) == 0x5e8, "CEmmyWaveMovementComponent::field_0x5e8");
+static_assert(offsetof(CEmmyWaveMovementComponent, field_0x5f0) == 0x5f0, "CEmmyWaveMovementComponent::field_0x5f0");
+static_assert(offsetof(CEmmyWaveMovementComponent, field_0x5f8) == 0x5f8, "CEmmyWaveMovementComponent::field_0x5f8");
 #pragma GCC diagnostic pop

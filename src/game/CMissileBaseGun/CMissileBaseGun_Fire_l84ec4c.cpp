@@ -241,7 +241,7 @@ bool fn_710084ec4c(UnkMissileGun_l84ec4c* self, UnkMissileShot_l84ec4c* shot) {
             UnkTrackQuery query = {fn_7100beff48(), nullptr, -1.0f};
             if (fn_710117b08c(reinterpret_cast<UnkAnimationComponent*>(self->owner->animation), &query) &&
                 query.result)
-                movement->timeline_suffix = static_cast<CCharClassAddWeaponTimelineSuffixTrack*>(query.result)->sSuffix;
+                movement->field_0x598 = static_cast<CCharClassAddWeaponTimelineSuffixTrack*>(query.result)->sSuffix;
         }
         Vector3 velocity(0.0f, 0.0f, 0.0f);
         if (!self->owner->grab || !fn_710113d83c(self->owner->grab)) {

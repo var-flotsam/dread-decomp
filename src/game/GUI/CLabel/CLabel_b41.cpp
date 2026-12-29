@@ -30,9 +30,9 @@ static inline UnkReflValue GetValueName_b41a3(char* obj) {
 }
 
 UnkReflValue CLabel_InvokeGetter_TextAlignment(void*, char* obj) {
-    return GetValueName_b41a3<&GUI::CLabel::text_alignment, fn_7100b87ac0>(obj);
+    return GetValueName_b41a3<&GUI::CLabel::field_0x2b4, fn_7100b87ac0>(obj);
 }
 
 UnkReflValue CLabel_InvokeGetter_TextVerticalAlignment(void*, char* obj) {
-    return GetValueName_b41a3<&GUI::CLabel::text_vertical_alignment, fn_7100b87b10>(obj);
+    return GetValueName_b41a3<&GUI::CLabel::field_0x328, fn_7100b87b10>(obj);
 }

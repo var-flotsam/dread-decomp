@@ -32,27 +32,27 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CDialogComposition() override;
-    base::DeferredCallback<bool> page_text_finished;  // 0x230
-    base::DeferredCallback<bool> close_finished;  // 0x248
+    base::DeferredCallback<bool> field_0x230;  // 0x230
+    base::DeferredCallback<bool> field_0x248;  // 0x248
     base::global::CStrId page_close_state;  // 0x260
-    base::DeferredSet<base::DeferredCallback<GUI::Event*>> on_closed;  // 0x268
-    base::global::CStrId accept_script;  // 0x2e8
-    GUI::ObjectCallback on_accept = {};  // 0x2f0
-    base::global::CStrId cancel_script;  // 0x300
-    GUI::ObjectCallback on_cancel = {};  // 0x308
-    WeakHandle* previous_focus = nullptr;  // 0x318
+    base::DeferredSet<base::DeferredCallback<GUI::Event*>> field_0x268;  // 0x268
+    base::global::CStrId field_0x2e8;  // 0x2e8
+    GUI::ObjectCallback field_0x2f0 = {};  // 0x2f0
+    base::global::CStrId field_0x300;  // 0x300
+    GUI::ObjectCallback field_0x308 = {};  // 0x308
+    WeakHandle* field_0x318 = nullptr;  // 0x318
 };
 }  // namespace GUI
 static_assert(sizeof(GUI::CDialogComposition) == 0x320, "GUI::CDialogComposition size");
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
-static_assert(offsetof(GUI::CDialogComposition, page_text_finished) == 0x230, "GUI::CDialogComposition::page_text_finished");
-static_assert(offsetof(GUI::CDialogComposition, close_finished) == 0x248, "GUI::CDialogComposition::close_finished");
+static_assert(offsetof(GUI::CDialogComposition, field_0x230) == 0x230, "GUI::CDialogComposition::field_0x230");
+static_assert(offsetof(GUI::CDialogComposition, field_0x248) == 0x248, "GUI::CDialogComposition::field_0x248");
 static_assert(offsetof(GUI::CDialogComposition, page_close_state) == 0x260, "GUI::CDialogComposition::page_close_state");
-static_assert(offsetof(GUI::CDialogComposition, on_closed) == 0x268, "GUI::CDialogComposition::on_closed");
-static_assert(offsetof(GUI::CDialogComposition, accept_script) == 0x2e8, "GUI::CDialogComposition::accept_script");
-static_assert(offsetof(GUI::CDialogComposition, on_accept) == 0x2f0, "GUI::CDialogComposition::on_accept");
-static_assert(offsetof(GUI::CDialogComposition, cancel_script) == 0x300, "GUI::CDialogComposition::cancel_script");
-static_assert(offsetof(GUI::CDialogComposition, on_cancel) == 0x308, "GUI::CDialogComposition::on_cancel");
-static_assert(offsetof(GUI::CDialogComposition, previous_focus) == 0x318, "GUI::CDialogComposition::previous_focus");
+static_assert(offsetof(GUI::CDialogComposition, field_0x268) == 0x268, "GUI::CDialogComposition::field_0x268");
+static_assert(offsetof(GUI::CDialogComposition, field_0x2e8) == 0x2e8, "GUI::CDialogComposition::field_0x2e8");
+static_assert(offsetof(GUI::CDialogComposition, field_0x2f0) == 0x2f0, "GUI::CDialogComposition::field_0x2f0");
+static_assert(offsetof(GUI::CDialogComposition, field_0x300) == 0x300, "GUI::CDialogComposition::field_0x300");
+static_assert(offsetof(GUI::CDialogComposition, field_0x308) == 0x308, "GUI::CDialogComposition::field_0x308");
+static_assert(offsetof(GUI::CDialogComposition, field_0x318) == 0x318, "GUI::CDialogComposition::field_0x318");
 #pragma GCC diagnostic pop

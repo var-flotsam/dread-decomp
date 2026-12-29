@@ -32,29 +32,29 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CArchivesInspectorComposition() override;
-    base::DeferredCallback<bool> hide_finished;  // 0x230
-    base::DeferredCallback<bool> show_finished;  // 0x248
-    base::DeferredSet<base::DeferredCallback<GUI::Event*>> on_closed;  // 0x260
-    GUI::CSprite* image = nullptr;  // 0x2e0
-    GUI::CLabel* number_label = nullptr;  // 0x2e8
-    GUI::CDisplayObjectContainer* content = nullptr;  // 0x2f0
-    GUI::CLabel* left_label = nullptr;  // 0x2f8
-    GUI::CLabel* right_label = nullptr;  // 0x300
-    bool labels_shown = true;  // 0x308
+    base::DeferredCallback<bool> field_0x230;  // 0x230
+    base::DeferredCallback<bool> field_0x248;  // 0x248
+    base::DeferredSet<base::DeferredCallback<GUI::Event*>> field_0x260;  // 0x260
+    GUI::CSprite* field_0x2e0 = nullptr;  // 0x2e0
+    GUI::CLabel* field_0x2e8 = nullptr;  // 0x2e8
+    GUI::CDisplayObjectContainer* field_0x2f0 = nullptr;  // 0x2f0
+    GUI::CLabel* field_0x2f8 = nullptr;  // 0x2f8
+    GUI::CLabel* field_0x300 = nullptr;  // 0x300
+    bool field_0x308 = true;  // 0x308
     f32 input_block_time_left = -1.0f;  // 0x30c
 };
 }  // namespace GUI
 static_assert(sizeof(GUI::CArchivesInspectorComposition) == 0x310, "GUI::CArchivesInspectorComposition size");
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
-static_assert(offsetof(GUI::CArchivesInspectorComposition, hide_finished) == 0x230, "GUI::CArchivesInspectorComposition::hide_finished");
-static_assert(offsetof(GUI::CArchivesInspectorComposition, show_finished) == 0x248, "GUI::CArchivesInspectorComposition::show_finished");
-static_assert(offsetof(GUI::CArchivesInspectorComposition, on_closed) == 0x260, "GUI::CArchivesInspectorComposition::on_closed");
-static_assert(offsetof(GUI::CArchivesInspectorComposition, image) == 0x2e0, "GUI::CArchivesInspectorComposition::image");
-static_assert(offsetof(GUI::CArchivesInspectorComposition, number_label) == 0x2e8, "GUI::CArchivesInspectorComposition::number_label");
-static_assert(offsetof(GUI::CArchivesInspectorComposition, content) == 0x2f0, "GUI::CArchivesInspectorComposition::content");
-static_assert(offsetof(GUI::CArchivesInspectorComposition, left_label) == 0x2f8, "GUI::CArchivesInspectorComposition::left_label");
-static_assert(offsetof(GUI::CArchivesInspectorComposition, right_label) == 0x300, "GUI::CArchivesInspectorComposition::right_label");
-static_assert(offsetof(GUI::CArchivesInspectorComposition, labels_shown) == 0x308, "GUI::CArchivesInspectorComposition::labels_shown");
+static_assert(offsetof(GUI::CArchivesInspectorComposition, field_0x230) == 0x230, "GUI::CArchivesInspectorComposition::field_0x230");
+static_assert(offsetof(GUI::CArchivesInspectorComposition, field_0x248) == 0x248, "GUI::CArchivesInspectorComposition::field_0x248");
+static_assert(offsetof(GUI::CArchivesInspectorComposition, field_0x260) == 0x260, "GUI::CArchivesInspectorComposition::field_0x260");
+static_assert(offsetof(GUI::CArchivesInspectorComposition, field_0x2e0) == 0x2e0, "GUI::CArchivesInspectorComposition::field_0x2e0");
+static_assert(offsetof(GUI::CArchivesInspectorComposition, field_0x2e8) == 0x2e8, "GUI::CArchivesInspectorComposition::field_0x2e8");
+static_assert(offsetof(GUI::CArchivesInspectorComposition, field_0x2f0) == 0x2f0, "GUI::CArchivesInspectorComposition::field_0x2f0");
+static_assert(offsetof(GUI::CArchivesInspectorComposition, field_0x2f8) == 0x2f8, "GUI::CArchivesInspectorComposition::field_0x2f8");
+static_assert(offsetof(GUI::CArchivesInspectorComposition, field_0x300) == 0x300, "GUI::CArchivesInspectorComposition::field_0x300");
+static_assert(offsetof(GUI::CArchivesInspectorComposition, field_0x308) == 0x308, "GUI::CArchivesInspectorComposition::field_0x308");
 static_assert(offsetof(GUI::CArchivesInspectorComposition, input_block_time_left) == 0x30c, "GUI::CArchivesInspectorComposition::input_block_time_left");
 #pragma GCC diagnostic pop

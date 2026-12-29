@@ -112,7 +112,7 @@ struct UnkFreeAimSetReg_b53 {
             fn_71004f3ea4(set, &set);
             set = nullptr;
         }
-        set = reinterpret_cast<base::DeferredSet<void>*>(&owner->on_fire);
+        set = reinterpret_cast<base::DeferredSet<void>*>(&owner->field_0x198);
         fn_71004f3cf0(set, &set);
     }
     ~UnkFreeAimSetReg_b53() {

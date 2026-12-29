@@ -32,18 +32,18 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CPowerGeneratorComponent() override;
-    base::reflection::PropertyBlackboardIds blackboard_ids;  // 0x80
+    base::reflection::PropertyBlackboardIds field_0x80;  // 0x80
     CGameLink<CEntity> wpPowerGeneratorUsable;  // 0xb8
     CGameLink<CEntity> wpPowerGeneratorUsablePlatform;  // 0xf8
     bool used;  // 0x138
-    AnimationListener animation_listener;  // 0x140
+    AnimationListener field_0x140;  // 0x140
 };
 static_assert(sizeof(CPowerGeneratorComponent) == 0x160, "CPowerGeneratorComponent size");
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
-static_assert(offsetof(CPowerGeneratorComponent, blackboard_ids) == 0x80, "CPowerGeneratorComponent::blackboard_ids");
+static_assert(offsetof(CPowerGeneratorComponent, field_0x80) == 0x80, "CPowerGeneratorComponent::field_0x80");
 static_assert(offsetof(CPowerGeneratorComponent, wpPowerGeneratorUsable) == 0xb8, "CPowerGeneratorComponent::wpPowerGeneratorUsable");
 static_assert(offsetof(CPowerGeneratorComponent, wpPowerGeneratorUsablePlatform) == 0xf8, "CPowerGeneratorComponent::wpPowerGeneratorUsablePlatform");
 static_assert(offsetof(CPowerGeneratorComponent, used) == 0x138, "CPowerGeneratorComponent::used");
-static_assert(offsetof(CPowerGeneratorComponent, animation_listener) == 0x140, "CPowerGeneratorComponent::animation_listener");
+static_assert(offsetof(CPowerGeneratorComponent, field_0x140) == 0x140, "CPowerGeneratorComponent::field_0x140");
 #pragma GCC diagnostic pop

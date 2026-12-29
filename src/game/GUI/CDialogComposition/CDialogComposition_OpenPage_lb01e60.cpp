@@ -72,7 +72,7 @@ bool fn_7100b01e60(void* target, const UnkDialogText* text, const CStrId& page, 
         fn_71004f3ea4(*slot, slot);
         *slot = nullptr;
     }
-    *slot = reinterpret_cast<base::DeferredSet<void>*>(&reinterpret_cast<GUI::CLabel*>(label)->on_typing_finished);
+    *slot = reinterpret_cast<base::DeferredSet<void>*>(&reinterpret_cast<GUI::CLabel*>(label)->field_0x198);
     fn_71004f3cf0(*slot, slot);
     fn_71011cdce8(reinterpret_cast<UnkGuiObj*>(self), true);
     fn_71011cdc30(reinterpret_cast<UnkGuiObj*>(self), true);

@@ -37,34 +37,34 @@ public:
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CVulkranChaseAction() override;
     CVulkranAIComponent* ai;  // 0x30
-    CCharClassVulkranAIComponent* ai_def;  // 0x38
-    base::global::CStrId start_anim;  // 0x40
-    bool has_goal = false;  // 0x48
-    bool desired_clockwise;  // 0x49
-    base::math::CVector3D goal = {};  // 0x4c
+    CCharClassVulkranAIComponent* field_0x38;  // 0x38
+    base::global::CStrId field_0x40;  // 0x40
+    bool field_0x48 = false;  // 0x48
+    bool field_0x49;  // 0x49
+    base::math::CVector3D field_0x4c = {};  // 0x4c
     // Documented unknown (data/documented_unknowns.csv)
     bool field_0x58;  // 0x58
-    bool anim_started = false;  // 0x59
-    bool chasing = false;  // 0x5a
-    bool first_attack = true;  // 0x5b
-    f32 attack_time_left = -1.0f;  // 0x5c
-    f32 time_to_next_attack = -1.0f;  // 0x60
-    AnimationListener animation_listener;  // 0x68
+    bool field_0x59 = false;  // 0x59
+    bool field_0x5a = false;  // 0x5a
+    bool field_0x5b = true;  // 0x5b
+    f32 field_0x5c = -1.0f;  // 0x5c
+    f32 field_0x60 = -1.0f;  // 0x60
+    AnimationListener field_0x68;  // 0x68
 };
 }  // namespace behaviortree
 static_assert(sizeof(behaviortree::CVulkranChaseAction) == 0x88, "behaviortree::CVulkranChaseAction size");
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
 static_assert(offsetof(behaviortree::CVulkranChaseAction, ai) == 0x30, "behaviortree::CVulkranChaseAction::ai");
-static_assert(offsetof(behaviortree::CVulkranChaseAction, ai_def) == 0x38, "behaviortree::CVulkranChaseAction::ai_def");
-static_assert(offsetof(behaviortree::CVulkranChaseAction, start_anim) == 0x40, "behaviortree::CVulkranChaseAction::start_anim");
-static_assert(offsetof(behaviortree::CVulkranChaseAction, has_goal) == 0x48, "behaviortree::CVulkranChaseAction::has_goal");
-static_assert(offsetof(behaviortree::CVulkranChaseAction, desired_clockwise) == 0x49, "behaviortree::CVulkranChaseAction::desired_clockwise");
-static_assert(offsetof(behaviortree::CVulkranChaseAction, goal) == 0x4c, "behaviortree::CVulkranChaseAction::goal");
-static_assert(offsetof(behaviortree::CVulkranChaseAction, anim_started) == 0x59, "behaviortree::CVulkranChaseAction::anim_started");
-static_assert(offsetof(behaviortree::CVulkranChaseAction, chasing) == 0x5a, "behaviortree::CVulkranChaseAction::chasing");
-static_assert(offsetof(behaviortree::CVulkranChaseAction, first_attack) == 0x5b, "behaviortree::CVulkranChaseAction::first_attack");
-static_assert(offsetof(behaviortree::CVulkranChaseAction, attack_time_left) == 0x5c, "behaviortree::CVulkranChaseAction::attack_time_left");
-static_assert(offsetof(behaviortree::CVulkranChaseAction, time_to_next_attack) == 0x60, "behaviortree::CVulkranChaseAction::time_to_next_attack");
-static_assert(offsetof(behaviortree::CVulkranChaseAction, animation_listener) == 0x68, "behaviortree::CVulkranChaseAction::animation_listener");
+static_assert(offsetof(behaviortree::CVulkranChaseAction, field_0x38) == 0x38, "behaviortree::CVulkranChaseAction::field_0x38");
+static_assert(offsetof(behaviortree::CVulkranChaseAction, field_0x40) == 0x40, "behaviortree::CVulkranChaseAction::field_0x40");
+static_assert(offsetof(behaviortree::CVulkranChaseAction, field_0x48) == 0x48, "behaviortree::CVulkranChaseAction::field_0x48");
+static_assert(offsetof(behaviortree::CVulkranChaseAction, field_0x49) == 0x49, "behaviortree::CVulkranChaseAction::field_0x49");
+static_assert(offsetof(behaviortree::CVulkranChaseAction, field_0x4c) == 0x4c, "behaviortree::CVulkranChaseAction::field_0x4c");
+static_assert(offsetof(behaviortree::CVulkranChaseAction, field_0x59) == 0x59, "behaviortree::CVulkranChaseAction::field_0x59");
+static_assert(offsetof(behaviortree::CVulkranChaseAction, field_0x5a) == 0x5a, "behaviortree::CVulkranChaseAction::field_0x5a");
+static_assert(offsetof(behaviortree::CVulkranChaseAction, field_0x5b) == 0x5b, "behaviortree::CVulkranChaseAction::field_0x5b");
+static_assert(offsetof(behaviortree::CVulkranChaseAction, field_0x5c) == 0x5c, "behaviortree::CVulkranChaseAction::field_0x5c");
+static_assert(offsetof(behaviortree::CVulkranChaseAction, field_0x60) == 0x60, "behaviortree::CVulkranChaseAction::field_0x60");
+static_assert(offsetof(behaviortree::CVulkranChaseAction, field_0x68) == 0x68, "behaviortree::CVulkranChaseAction::field_0x68");
 #pragma GCC diagnostic pop
