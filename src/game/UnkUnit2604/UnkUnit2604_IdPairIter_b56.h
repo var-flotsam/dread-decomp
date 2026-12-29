@@ -8,9 +8,14 @@
 #include "base/UnkDestructors.h"
 #include "types.h"
 
+struct UnkIdPairNode_b56 {
+    base::UnkStrIdMember first;
+    base::UnkStrIdMember second;
+};
+
 template <int Tag>
 struct UnkIdPairListIter_b56 {
-    u8* node;
+    UnkIdPairNode_b56* node;
     union {
         struct {
             base::UnkStrIdMember first;
@@ -61,9 +66,9 @@ struct UnkIdPairListIter_b56 {
     }
 
     void Sync() {
-        u8* n = node;
+        UnkIdPairNode_b56* n = node;
         if (n)
-            SetPair(n, n + 8);
+            SetPair(&n->first, &n->second);
         else
             Reset();
     }

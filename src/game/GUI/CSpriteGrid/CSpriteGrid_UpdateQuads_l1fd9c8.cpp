@@ -5,6 +5,7 @@
 #include "base/math/CVector4D.h"
 #include "game/UnkGuiDisplayObject.h"
 #include "game/UnkGuiFrames.h"
+#include "game/UnkSpriteNode.h"
 #include "types.h"
 
 using base::color::CColor4F;
@@ -14,25 +15,6 @@ struct UnkQuadGrid_l195854;
 struct UnkSpriteGrid;
 struct UnkSpriteGrid_l1fcd00;
 struct UnkSpriteImage_l1fd9c8;
-
-struct UnkSpriteRenderer_l1fd9c8 {
-    u8 pad_0x0[0x48];
-    f32 width;            // 0x48
-    f32 height;           // 0x4c
-    UnkLabelVec2 origin;  // 0x50: the texture rectangle's corner
-    UnkLabelVec2 extent;  // 0x58: and its size
-    CVector4D color;      // 0x60
-
-    void SetColor(const CColor4F& value) {
-        const CVector4D& channels = fn_7100030878(&value);
-        fn_710007b518(&color, &channels);
-    }
-};
-
-struct UnkSpriteModel_l1fd9c8 {
-    u8 pad_0x0[0x78];
-    UnkSpriteRenderer_l1fd9c8* renderer;  // 0x78
-};
 
 void fn_71011fd8d4(UnkSpriteGrid_l1fcd00* self);
 void fn_7100b7eb68(UnkSpriteImage_l1fd9c8* image, UnkLabelVec2* origin, UnkLabelVec2* extent);
@@ -45,38 +27,35 @@ static inline void SetPoint(UnkLabelVec2& point, const UnkLabelVec2& value) {
     point.y = value.y;
 }
 
-struct UnkSpriteNode_l1fd9c8 {
-    u8 pad_0x0[0x113];
-    bool dirty;  // 0x113
-    u8 pad_0x114[0x14];
-    UnkSpriteModel_l1fd9c8* model;  // 0x128
-
-    void SetWidth(f32 width) {
-        model->renderer->width = width;
-        dirty = true;
-    }
-    void SetHeight(f32 height) {
-        model->renderer->height = height;
-        dirty = true;
-    }
-    void SetColor(const CColor4F& color) {
-        model->renderer->SetColor(color);
-        dirty = true;
-    }
-    void SetExtent(const UnkLabelVec2& extent) {
-        SetPoint(model->renderer->extent, extent);
-        dirty = true;
-    }
-    void SetOrigin(const UnkLabelVec2& origin) {
-        SetPoint(model->renderer->origin, origin);
-        dirty = true;
-    }
-    void SetGrid(u32 cols, u32 rows) {
-        fn_7100195854(reinterpret_cast<UnkQuadGrid_l195854*>(model->renderer), cols, rows);
-        dirty = true;
-    }
-    void SetMode(s32 mode) { fn_71001c39c8(model, mode); }
-};
+static inline void SetWidth(UnkSpriteNode* node, f32 width) {
+    node->model->renderer->width = width;
+    node->field_0x18.flag_0xfb = true;
+}
+static inline void SetHeight(UnkSpriteNode* node, f32 height) {
+    node->model->renderer->height = height;
+    node->field_0x18.flag_0xfb = true;
+}
+static inline void SetColor(UnkSpriteRenderer* renderer, const CColor4F& value) {
+    const CVector4D& channels = fn_7100030878(&value);
+    fn_710007b518(&renderer->color, &channels);
+}
+static inline void SetColor(UnkSpriteNode* node, const CColor4F& color) {
+    SetColor(node->model->renderer, color);
+    node->field_0x18.flag_0xfb = true;
+}
+static inline void SetExtent(UnkSpriteNode* node, const UnkLabelVec2& extent) {
+    SetPoint(node->model->renderer->extent, extent);
+    node->field_0x18.flag_0xfb = true;
+}
+static inline void SetOrigin(UnkSpriteNode* node, const UnkLabelVec2& origin) {
+    SetPoint(node->model->renderer->origin, origin);
+    node->field_0x18.flag_0xfb = true;
+}
+static inline void SetGrid(UnkSpriteNode* node, u32 cols, u32 rows) {
+    fn_7100195854(reinterpret_cast<UnkQuadGrid_l195854*>(node->model->renderer), cols, rows);
+    node->field_0x18.flag_0xfb = true;
+}
+static inline void SetMode(UnkSpriteNode* node, s32 mode) { fn_71001c39c8(node->model, mode); }
 
 struct UnkSpriteImageRef_l1fd9c8 {
     u8 pad_0x0[0x18];
@@ -85,7 +64,7 @@ struct UnkSpriteImageRef_l1fd9c8 {
 
 struct UnkSpriteGrid_l1fd9c8 {
     u8 pad_0x0[0x190];
-    UnkSpriteNode_l1fd9c8* node;  // 0x190
+    UnkSpriteNode* node;  // 0x190
     u8 pad_0x198[0x8];
     UnkSpriteImageRef_l1fd9c8* image;  // 0x1a0
     u8 pad_0x1a8[0x8];
@@ -134,9 +113,9 @@ void fn_71011fd9c8(UnkSpriteGrid_l1fcd00* grid) {
     UnkLabelVec2 size = fn_71011b7f48(state->stage_key, cell);
     size.x *= 2.0f;
     size.y *= 2.0f;
-    self->node->SetWidth(size.x);
-    self->node->SetHeight(size.y);
-    self->node->SetColor(Tinted(self->color));
+    SetWidth(self->node, size.x);
+    SetHeight(self->node, size.y);
+    SetColor(self->node, Tinted(self->color));
 
     UnkLabelVec2 origin = self->origin;
     UnkLabelVec2 extent = self->extent;
@@ -150,10 +129,10 @@ void fn_71011fd9c8(UnkSpriteGrid_l1fcd00* grid) {
     }
     if (self->image)
         fn_7100b7eb68(self->image->image, &origin, &extent);
-    self->node->SetExtent(extent);
-    self->node->SetOrigin(origin);
-    self->node->SetGrid(self->cols, self->rows);
-    self->node->SetMode(self->mode);
+    SetExtent(self->node, extent);
+    SetOrigin(self->node, origin);
+    SetGrid(self->node, self->cols, self->rows);
+    SetMode(self->node, self->mode);
     if (self->cols == 3 && self->rows == 3)
         fn_71011fd39c(reinterpret_cast<UnkSpriteGrid*>(self));
 }

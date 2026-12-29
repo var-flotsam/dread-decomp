@@ -6,10 +6,10 @@
 
 struct UnkIdPairListOwner_b56 {
     u8 unk_0x0[0x40];
-    u8* head;
+    UnkIdPairNode_b56* head;
 };
 
-__attribute__((always_inline)) inline void UnkIdPairListAt_b56(u8* node, UnkIdPairListIter_b56<0>* out) {
+__attribute__((always_inline)) inline void UnkIdPairListAt_b56(UnkIdPairNode_b56* node, UnkIdPairListIter_b56<0>* out) {
     UnkIdPairListIter_b56<0> it;
     it.node = node;
     it.state = 0;

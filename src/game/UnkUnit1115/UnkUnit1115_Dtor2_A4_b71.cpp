@@ -5,6 +5,7 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkDestructors.h"
 #include "base/global/CRntVector.h"
+#include "game/UnkRegistry_b0255.h"
 #include "game/UnkTU1115.h"
 #include "types.h"
 
@@ -81,7 +82,7 @@ struct UnkU1115RecordTable_A4_b71 {
 
 struct UnkU1115Drain_A4_b71 {
     static void Release(char* self) {
-        while (*reinterpret_cast<u32*>(self + 0x70) != 0)
+        while (reinterpret_cast<UnkRegistry_b0255*>(self)->objects.count != 0)
             fn_71006f9148(self, 0);
     }
 };
