@@ -12,6 +12,7 @@
 #include "game/UnkGameManager.h"
 #include "game/UnkItemProperties.h"
 #include "game/UnkTU2523.h"
+#include "game/UnkEmmyRegistry_b55.h"
 #include "game/UnkTU2553.h"
 #include "game/sound/CMusicManager.h"
 #include "game/sound/CMusicManager/CTunableMusicManager.h"
@@ -25,8 +26,6 @@ struct UnkPlayer;
 struct UnkInventory;
 struct UnkActor;
 struct UnkStruct_710024fa0c;
-
-struct UnkEmmyRegistry_b55;
 
 // The music manager, created on first use.
 static inline void* MusicManager() {
@@ -47,16 +46,6 @@ struct UnkChaseEmmyEntity_ovb0137 {
 struct UnkChaseEmmy_ovb0137 {
     u8 pad_0x0[0x10];
     UnkChaseEmmyEntity_ovb0137* entity;  // 0x10
-};
-
-struct __attribute__((packed, aligned(4))) UnkChaseEmmyPtr_ovb0137 {
-    UnkChaseEmmy_ovb0137* ptr;
-};
-
-// The E.M.M.I. list of the registry (+0x8: a count and the entries).
-struct UnkChaseEmmyList_ovb0137 {
-    u32 count;
-    UnkChaseEmmyPtr_ovb0137 items[2];
 };
 
 struct UnkChasePlayer_ovb0137 {
@@ -87,10 +76,10 @@ void fn_7100717108(UnkChaseMusicTrigger_ovb0137* self, f32 dt) {
         fn_7100ae9a10(&qid, ItemSource(g_unk_717275ac18), base::global::CStrId::Empty());
     if (!fn_71011428bc(inventory, qid))
         return;
-    UnkChaseEmmyList_ovb0137* list =
-        reinterpret_cast<UnkChaseEmmyList_ovb0137*>(reinterpret_cast<char*>(g_unk_71726af0a8) + 8);
-    for (UnkChaseEmmyPtr_ovb0137 *it = list->items, *end = list->items + list->count; it != end; ++it) {
-        if (!fn_7100d7bea0(it->ptr->entity->actor, true))
+    UnkEmmyList_b55& list = g_unk_71726af0a8->field_0x8;
+    UnkChaseEmmy_ovb0137** items = reinterpret_cast<UnkChaseEmmy_ovb0137**>(list.storage);
+    for (UnkChaseEmmy_ovb0137 **it = items, **end = items + list.count; it != end; ++it) {
+        if (!fn_7100d7bea0((*it)->entity->actor, true))
             continue;
         void* manager = MusicManager();
         bool playing;

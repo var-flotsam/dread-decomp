@@ -21,6 +21,7 @@
 #include "game/CAutsharpAIComponent.h"
 #include "game/CCameraCtrl.h"
 #include "game/GetHighestCentralUnitValueAndId.h"
+#include "game/UnkEmmyRegistry_b55.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkRenderManager.h"
 #include "game/UnkTU0.h"
@@ -59,22 +60,6 @@ struct UnkAutofocusTunable_afc {
 
 struct UnkEmmyActor_afc;
 void fn_7100540810(UnkEmmyActor_afc* actor, bool on);
-
-struct UnkEmmyEntry_afc : base::RefCounted {
-    u8 pad_0xc[4];
-    UnkEmmyActor_afc* actor;  // 0x10
-};
-
-struct __attribute__((packed, aligned(4))) UnkEmmyEntryPtr_afc {
-    base::CountedRef h;
-};
-
-struct UnkEmmyList_afc {
-    u32 count;
-    UnkEmmyEntryPtr_afc items[2];
-};
-
-struct UnkEmmyRegistry_b55;
 
 struct UnkPlayerAim_afc {
     u8 pad_0x0[0x2b0];
@@ -115,11 +100,11 @@ struct UnkAutofocusCtrl_afc {
 static_assert(__builtin_offsetof(UnkAutofocusCtrl_afc, pending) == 0x240, "UnkAutofocusCtrl_afc layout");
 
 static inline void NotifyEmmys_afc(bool on) {
-    UnkEmmyList_afc* list =
-        reinterpret_cast<UnkEmmyList_afc*>(reinterpret_cast<char*>(g_unk_71726af0a8) + 8);
-    for (UnkEmmyEntryPtr_afc *it = list->items, *end = list->items + list->count; it != end; ++it) {
-        UnkEmmyActor_afc* actor = it->h.ptr ? static_cast<UnkEmmyEntry_afc*>(it->h.ptr)->actor : nullptr;
-        fn_7100540810(actor, on);
+    UnkEmmyList_b55& list = g_unk_71726af0a8->field_0x8;
+    UnkEmmyEntry_b55** items = reinterpret_cast<UnkEmmyEntry_b55**>(list.storage);
+    for (UnkEmmyEntry_b55 **it = items, **end = items + list.count; it != end; ++it) {
+        UnkEmmyActor_b55* actor = *it ? (*it)->actor : nullptr;
+        fn_7100540810(reinterpret_cast<UnkEmmyActor_afc*>(actor), on);
     }
 }
 

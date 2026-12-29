@@ -12,13 +12,14 @@
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/CAIManager/CTunableAIManager.h"
-#include "game/UnkBlendLayer224.h"
+#include "game/UnkFrameOwner.h"
 #include "game/UnkGuiRoot.h"
 #include "game/UnkRenderManager.h"
 #include "game/UnkTU2523.h"
 #include "game/UnkTU257.h"
 #include "game/UnkTU2744.h"
 #include "game_s2/WeakHandle.h"
+#include "game/UnkTextNode257.h"
 #include "types.h"
 
 using base::global::CStrId;
@@ -31,8 +32,6 @@ struct UnkSceneObject_lc93ff8;
 UnkSceneObject_lc93ff8* fn_7100c93ff8(UnkSceneMap_lc93ff8* map, base::core::CAsset* resource,
                                       UnkSceneObject_lc93ff8** out, const void* arg);
 
-void fn_710019dbf4(UnkBlendLayer224* self);
-void fn_710019db74(UnkBlendLayer224* self, f32 r, f32 g, f32 b, f32 a);
 void fn_710020c248(void* self, s32 value);
 
 // The AI tunables: whether labels are shown (+0x30).
@@ -41,39 +40,19 @@ struct UnkAITunables_lda9bd4 {
     bool show_labels;
 };
 
-// The label's text: its layer (+0x78) and its scale (+0x94).
-struct UnkAILabelText_lda9bd4 {
-    u8 pad_0x0[0x78];
-    UnkBlendLayer224* layer;  // 0x78
-    u8 pad_0x80[0x14];
-    base::math::CVector2D scale;  // 0x94
-
-    void SetAdditive(bool additive) {
-        UnkBlendLayer224* l = layer;
-        l->additive = additive;
-        fn_710019dbf4(l);
-    }
-    void SetColour(f32 r, f32 g, f32 b, f32 a) { fn_710019db74(layer, r, g, b, a); }
-};
-
-struct UnkAILabelFont_lda9bd4 {
-    u8 pad_0x0[0x18];
-    u8 data[1];  // 0x18
-};
-
 // The label's scene object.
 struct UnkAILabel_lda9bd4 {
     u8 pad_0x0[0x20];
     u8 field_0x20[0xfb];
     bool dirty;  // 0x11b
     u8 pad_0x11c[0x14];
-    UnkAILabelText_lda9bd4* text;  // 0x130
-    UnkAILabelFont_lda9bd4* font;  // 0x138
+    UnkTextNode257* text;  // 0x130
+    UnkFrameOwner* font;  // 0x138
 
-    void SetFont(UnkAILabelFont_lda9bd4* new_font) {
-        UnkAILabelText_lda9bd4* t = text;
+    void SetFont(UnkFrameOwner* new_font) {
+        UnkTextNode257* t = text;
         font = new_font;
-        fn_71001c3ec0(reinterpret_cast<UnkLabelTextNode*>(t), new_font->data);
+        fn_71001c3ec0(reinterpret_cast<UnkLabelTextNode*>(t), &new_font->source);
         dirty = true;
     }
     void SetScale(const base::math::CVector2D& scale) {
@@ -155,10 +134,10 @@ void fn_7100da9bd4(UnkAIManager_da92b0* manager, UnkAITarget_da92b0* target) {
         return;
 
     UnkGuiRoot* gui = g_unk_717271e8f8;
-    UnkAILabelFont_lda9bd4* font;
+    UnkFrameOwner* font;
     {
         CStrId name("digital_small", true);
-        font = reinterpret_cast<UnkAILabelFont_lda9bd4*>(CGUIManager_GetOrLoadCachedByPath(gui, &name));
+        font = reinterpret_cast<UnkFrameOwner*>(CGUIManager_GetOrLoadCachedByPath(gui, &name));
     }
     if (!font)
         return;

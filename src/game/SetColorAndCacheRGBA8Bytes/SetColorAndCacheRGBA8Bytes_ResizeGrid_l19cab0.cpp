@@ -1,79 +1,12 @@
 // Unit 224 (tools/tu_map.py): sets a quad grid's size and, when it outgrows what was built before, regrows
 // its per-cell vectors, its vertex array and its index array and rebuilds the vertex and index buffers.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
-#include <new>
-
-#include "base/global/CRntVector.h"
+#include "game/UnkFrameSource.h"
 #include "game/UnkTU174.h"
 #include "game/UnkTU182.h"
 #include "game/UnkTU224.h"
 #include "game/UnkTU83.h"
 #include "types.h"
-
-extern "C" [[noreturn]] void __assert_fail(const char* expr, const char* file, int line, const char* func);
-
-// base::global::CRntVector (the engine's growable array, base/global/CRntVector.h's layout) with its
-// bounds-checked element access and its resize.
-template <class T>
-struct UnkFrameVector : base::global::CRntVector<T> {
-    const T& operator[](u32 i) const {
-        if (!(i < this->count))
-            __assert_fail("i < m_iSize", "..\\Base/global/RntVector.h", 0x15b, "operator[]");
-        return this->data[i];
-    }
-
-    // Grows to `n` value-initialised elements or drops the ones past `n`. Trivially copyable
-    // elements are moved with memcpy and cleared with memset, others one by one.
-    void Resize(u32 n) {
-        if (this->count < n) {
-            if constexpr (__is_trivially_copyable(T)) {
-                T* p;
-                if (this->capacity < n) {
-                    p = static_cast<T*>(this->allocator->Allocate((u64)n * sizeof(T), 8, this->flags));
-                    if (this->data) {
-                        __builtin_memcpy(p, this->data, (u64)this->count * sizeof(T));
-                        this->allocator->Free(this->data);
-                    }
-                    this->data = p;
-                    this->capacity = n;
-                } else {
-                    p = this->data;
-                }
-                __builtin_memset(&p[this->count], 0, (u64)(n - this->count) * sizeof(T));
-            } else {
-                if (this->capacity < n) {
-                    T* p = static_cast<T*>(this->allocator->Allocate((u64)n * sizeof(T), 8, this->flags));
-                    if (this->data) {
-                        T* src = this->data;
-                        T* dst = p;
-                        for (u32 i = 0; i < this->count; ++i, ++dst, ++src)
-                            new (dst) T(*src);
-                        this->allocator->Free(this->data);
-                    }
-                    this->data = p;
-                    this->capacity = n;
-                }
-                for (u32 i = this->count; i < n; ++i)
-                    new (&this->data[i]) T();
-            }
-            this->count = n;
-        } else if (n < this->count) {
-            this->count = n;
-        }
-    }
-};
-
-// A per-frame pair of floats.
-struct UnkFramePair {
-    f32 x, y;
-
-    UnkFramePair() : x(0.0f), y(0.0f) {}
-    UnkFramePair(f32 x_, f32 y_) : x(x_), y(y_) {}
-    UnkFramePair(const UnkFramePair& other) {
-        x = other.x;
-        y = other.y;
-    }
-};
 
 struct UnkQuadGrid_l19d174;
 void fn_710019d174(UnkQuadGrid_l19d174* self, bool with_attributes);

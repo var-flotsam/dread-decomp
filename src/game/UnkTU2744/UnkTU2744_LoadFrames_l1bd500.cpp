@@ -2,11 +2,10 @@
 // frame source that reads its per-frame data.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkResKey.h"
+#include "game/UnkFrameSource.h"
 #include "game/msapi/res/CRenderRes.h"
 #include "types.h"
 
-struct UnkFrameSource;
-struct UnkFrameResource;
 void fn_71001bcdf0(UnkFrameSource* self, UnkFrameResource* resource);
 
 struct UnkFrameHolder {
@@ -15,9 +14,7 @@ struct UnkFrameHolder {
     u8 pad_0x3[0x5];
     UnkResRef resource;  // 0x8
     u8 pad_0x10[0x8];
-    u8 frames[0x8];  // 0x18, the frame source given the resource
-
-    UnkFrameSource* Frames() { return reinterpret_cast<UnkFrameSource*>(frames); }
+    UnkFrameSource frames;  // 0x18, the frame source given the resource
 };
 
 bool fn_71011bd500(UnkFrameHolder* self, const base::global::CFilePathStrId& path) {
@@ -31,6 +28,6 @@ bool fn_71011bd500(UnkFrameHolder* self, const base::global::CFilePathStrId& pat
     if (!resource.ptr)
         return false;
     self->resource = resource;
-    fn_71001bcdf0(self->Frames(), reinterpret_cast<UnkFrameResource*>(self->resource.ptr));
+    fn_71001bcdf0(&self->frames, reinterpret_cast<UnkFrameResource*>(self->resource.ptr));
     return true;
 }

@@ -6,6 +6,7 @@
 #include "game/UnkGuiDisplayObject.h"
 #include "game/UnkGuiFrames.h"
 #include "game/UnkGuiRoot.h"
+#include "game/UnkTextNode257.h"
 #include "types.h"
 
 struct UnkModeOwner257;
@@ -56,17 +57,6 @@ struct UnkTextStyle_lb86b84 {
     u32 style_bits;  // 0x160
 };
 
-// The text object's node.
-struct UnkTextNode_lb86b84 {
-    u8 pad_0x0[0x78];
-    UnkTextStyle_lb86b84* style;  // 0x78
-    u8 pad_0x80[0x14];
-    UnkLabelVec2 scale;  // 0x94
-    u8 pad_0x9c[0x40];
-    u32 style_bits;  // 0xdc
-};
-static_assert(__builtin_offsetof(UnkTextNode_lb86b84, style_bits) == 0xdc, "UnkTextNode_lb86b84 layout");
-
 // Where the text object is placed.
 struct UnkTextPlacement_lb86b84 {
     UnkLabelVec2 pos;
@@ -78,12 +68,15 @@ struct UnkTextObject_lb86b84 {
     u8 toggle[0xfb];  // 0x20
     bool dirty;       // 0x11b
     u8 pad_0x11c[0x14];
-    UnkTextNode_lb86b84* node;  // 0x130
+    UnkTextNode257* node;  // 0x130
 
+    UnkTextStyle_lb86b84* style() { return reinterpret_cast<UnkTextStyle_lb86b84*>(node->layer); }
     void SetVisible(bool on) { fn_710020c128(reinterpret_cast<UnkToggle*>(toggle), on); }
     void SetMode(s32 mode) { fn_71001c465c(reinterpret_cast<UnkModeOwner257*>(node), mode); }
     void SetScale(UnkLabelVec2 scale) {
-        SetPoint(node->scale, scale);
+        base::math::CVector2D& own = node->scale;
+        own.x = scale.x;
+        own.y = scale.y;
         dirty = true;
     }
     void Place(f32 depth, const UnkLabelVec2& pos) {
@@ -91,7 +84,7 @@ struct UnkTextObject_lb86b84 {
         fn_710020bbe4(toggle, &placement.pos.x);
     }
     void SetColor(const base::color::CColor4F& color) {
-        SetColorAndCacheRGBA8Bytes(reinterpret_cast<UnkTextStyle_da92b0*>(node->style), &color.r);
+        SetColorAndCacheRGBA8Bytes(reinterpret_cast<UnkTextStyle_da92b0*>(node->layer), &color.r);
     }
 };
 static_assert(__builtin_offsetof(UnkTextObject_lb86b84, node) == 0x130, "UnkTextObject_lb86b84 layout");
@@ -145,7 +138,7 @@ void fn_7100b86b84(UnkText_b0080* self) {
                 break;
             }
             text->offset_x = x;
-            text->object->node->style->style_bits = text->object->node->style_bits;
+            text->object->style()->style_bits = text->object->node->visible_count;
             text->object->SetMode(text->mode);
 
             // The text's corner, scaled into its frame and then to the frame's pixels.

@@ -11,11 +11,12 @@
 #include "base/math/CVector.h"
 #include "base/math/Vector3.h"
 #include "game/CAIManager/CTunableAIManager.h"
-#include "game/UnkBlendLayer224.h"
+#include "game/UnkFrameOwner.h"
 #include "game/UnkGuiRoot.h"
 #include "game/UnkRenderManager.h"
 #include "game/UnkTU257.h"
 #include "game/UnkTU2744.h"
+#include "game/UnkTextNode257.h"
 #include "types.h"
 
 using base::global::CStrId;
@@ -34,31 +35,9 @@ void fn_7100219698(UnkRenderManager* self, const f32* position, s32* a, s32* b, 
 u32 fn_7100219780(UnkRenderManager* self);
 u32 fn_7100219744(UnkRenderManager* self);
 
-void fn_710019dbf4(UnkBlendLayer224* self);
-void fn_710019db74(UnkBlendLayer224* self, f32 r, f32 g, f32 b, f32 a);
 void fn_710020c248(void* self, s32 value);
 
 void fn_710020bbe4(void* position, const f32* value);
-
-// The label's text: its layer (+0x78) and its scale (+0x94).
-struct UnkFloatingText_ldab61c {
-    u8 pad_0x0[0x78];
-    UnkBlendLayer224* layer;  // 0x78
-    u8 pad_0x80[0x14];
-    base::math::CVector2D scale;  // 0x94
-
-    void SetAdditive(bool additive) {
-        UnkBlendLayer224* l = layer;
-        l->additive = additive;
-        fn_710019dbf4(l);
-    }
-    void SetColour(f32 r, f32 g, f32 b, f32 a) { fn_710019db74(layer, r, g, b, a); }
-};
-
-struct UnkFloatingFont_ldab61c {
-    u8 pad_0x0[0x18];
-    u8 data[1];  // 0x18
-};
 
 // The label's scene object.
 struct UnkFloatingLabel_ldab61c {
@@ -66,13 +45,13 @@ struct UnkFloatingLabel_ldab61c {
     u8 field_0x20[0xfb];
     bool dirty;  // 0x11b
     u8 pad_0x11c[0x14];
-    UnkFloatingText_ldab61c* text;  // 0x130
-    UnkFloatingFont_ldab61c* font;  // 0x138
+    UnkTextNode257* text;  // 0x130
+    UnkFrameOwner* font;  // 0x138
 
-    void SetFont(UnkFloatingFont_ldab61c* new_font) {
-        UnkFloatingText_ldab61c* t = text;
+    void SetFont(UnkFrameOwner* new_font) {
+        UnkTextNode257* t = text;
         font = new_font;
-        fn_71001c3ec0(reinterpret_cast<UnkLabelTextNode*>(t), new_font->data);
+        fn_71001c3ec0(reinterpret_cast<UnkLabelTextNode*>(t), &new_font->source);
         dirty = true;
     }
     void SetScale(const base::math::CVector2D& scale) {
@@ -177,10 +156,10 @@ void fn_7100dab61c(UnkManager_71726af468* manager, const base::math::CVector3D* 
         return;
 
     UnkGuiRoot* gui = g_unk_717271e8f8;
-    UnkFloatingFont_ldab61c* font;
+    UnkFrameOwner* font;
     {
         CStrId name("digital_small", true);
-        font = reinterpret_cast<UnkFloatingFont_ldab61c*>(CGUIManager_GetOrLoadCachedByPath(gui, &name));
+        font = reinterpret_cast<UnkFrameOwner*>(CGUIManager_GetOrLoadCachedByPath(gui, &name));
     }
     if (!font)
         return;

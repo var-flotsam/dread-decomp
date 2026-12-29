@@ -7,6 +7,7 @@
 
 #include "base/global/CRntDictionary.h"
 #include "game/UnkTU204.h"
+#include "game/UnkTextNode257.h"
 #include "types.h"
 
 struct UnkObject224_b69a1;
@@ -17,10 +18,7 @@ struct UnkPool_b0202 {
     base::global::CRntDictionary<u64, u64> objects;  // 0x8: each object its own value
 };
 
-struct UnkHolder_b0202 {
-    u8 pad_0x0[0x78];
-    void* object;  // 0x78
-};
+struct UnkHolder_b0202;
 
 void fn_71001c3d80(UnkHolder_b0202* self) {
     UnkPool_b0202* pool = static_cast<UnkPool_b0202*>(g_unk_716e34c2e0);
@@ -28,5 +26,5 @@ void fn_71001c3d80(UnkHolder_b0202* self) {
     fn_710019c6c0(static_cast<UnkObject224_b69a1*>(obj));
     if (obj)
         pool->objects.InsertChecked(reinterpret_cast<u64>(obj), reinterpret_cast<u64>(obj));
-    self->object = obj;
+    reinterpret_cast<UnkTextNode257*>(self)->layer = static_cast<UnkBlendLayer224*>(obj);
 }
