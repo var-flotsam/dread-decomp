@@ -1,18 +1,11 @@
 // CMissileMovement's unit (tools/tu_map.py unit 1618).
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkTU341.h"
+#include "game_s2/UnkRefObject.h"
 #include "types.h"
 
-// An intrusively counted result (count at +8, deleted through its slot 2).
-struct UnkMissileMoveResult_ovb0070 {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10();
-    s32 ref_count;
-};
-
 struct UnkMissileMoveResultRef_ovb0070 {
-    UnkMissileMoveResult_ovb0070* ptr = nullptr;
+    UnkRefObject* ptr = nullptr;
     void Release() {
         if (ptr && --ptr->ref_count == 0)
             ptr->vf_0x10();

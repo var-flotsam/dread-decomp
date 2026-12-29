@@ -7,6 +7,7 @@
 #include "game/CAnimationComponent.h"
 #include "game/UnkActor.h"
 #include "game/UnkAttack.h"
+#include "game/UnkCoreXLink_A2_b73.h"
 #include "game_s2/WeakHandle.h"
 #include "types.h"
 
@@ -14,12 +15,6 @@ extern "C" int rand();
 
 struct UnkAttackBase;
 void fn_710063e878();
-
-struct UnkQuetzoaMTLink_A4_b71 {
-    u8 pad_0x0[0x8];
-    void* context;
-    void (*callback)();
-};
 
 struct UnkQuetzoaMTSource_A4_b71 {
     u8 pad_0x0[0xec];
@@ -34,8 +29,8 @@ struct UnkQuetzoaMTAttack_A4_b71 {
     bool field_0x30;
     u32 field_0x34;
     u32 field_0x38;
-    f32 side;                       // +0x3c
-    UnkQuetzoaMTLink_A4_b71 link;   // +0x40
+    f32 side;                  // +0x3c
+    UnkCoreXLink_A2_b73 link;  // +0x40
     UnkWeakRef handle;          // +0x58
 };
 
@@ -49,7 +44,7 @@ void fn_710063d6d4(UnkQuetzoaMTAttack_A4_b71* self) {
     UnkWeakTarget* track = static_cast<UnkWeakTarget*>(self->owner->field_0x220);
     if (!track)
         return;
-    UnkQuetzoaMTLink_A4_b71* link = &self->link;
+    UnkCoreXLink_A2_b73* link = &self->link;
     link->context = self;
     link->callback = fn_710063e878;
     if (WeakHandle* handle = self->handle.handle) {

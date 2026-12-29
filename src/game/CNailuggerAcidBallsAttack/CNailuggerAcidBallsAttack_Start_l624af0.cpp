@@ -11,6 +11,7 @@
 #include "game/UnkActor.h"
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkAttack.h"
+#include "game/UnkCoreXLink_A2_b73.h"
 #include "game_s2/UnkParams.h"
 #include "game_s2/WeakHandle.h"
 #include "types.h"
@@ -42,17 +43,11 @@ struct UnkAcidBallsParams_l624af0 {
     u8 field_0x3d;
 };
 
-struct UnkAcidBallsLink_l624af0 {
-    u8 pad_0x0[0x8];
-    void* context;
-    void (*callback)();
-};
-
 struct UnkAcidBallsAttack_l624af0 {
     void** vtable;
     UnkActor* owner;  // 0x8
     u8 pad_0x10[0x20];
-    UnkAcidBallsLink_l624af0 link;  // 0x30
+    UnkCoreXLink_A2_b73 link;       // 0x30
     UnkWeakRef handle;              // 0x48
     u32 state;                      // 0x50
     u8 pad_0x54[4];
@@ -67,7 +62,7 @@ struct UnkAcidBallsAttack_l624af0 {
 static_assert(__builtin_offsetof(UnkAcidBallsAttack_l624af0, field_0x78) == 0x78, "");
 
 // Takes `link` off the animation the attack's handle still refers to, and drops the handle.
-static inline void Unhook(UnkAcidBallsAttack_l624af0* self, UnkAcidBallsLink_l624af0* link) {
+static inline void Unhook(UnkAcidBallsAttack_l624af0* self, UnkCoreXLink_A2_b73* link) {
     WeakHandle* handle = self->handle.handle;
     if (!handle)
         return;
@@ -115,7 +110,7 @@ void fn_7100624af0(UnkAcidBallsAttack_l624af0* self) {
     UnkActor* owner = self->owner;
     self->animation = owner->field_0x220;
     if (owner->field_0x220) {
-        UnkAcidBallsLink_l624af0* link = &self->link;
+        UnkCoreXLink_A2_b73* link = &self->link;
         link->context = self;
         link->callback = fn_7100625b98;
         UnkWeakTarget* track = static_cast<UnkWeakTarget*>(owner->field_0x220);

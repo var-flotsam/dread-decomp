@@ -11,6 +11,7 @@
 #include "game/UnkActor.h"
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkAttack.h"
+#include "game/UnkCoreXLink_A2_b73.h"
 #include "game_s2/UnkParams.h"
 #include "game_s2/WeakHandle.h"
 #include "game/UnkActionSend.h"
@@ -50,18 +51,12 @@ struct UnkThornsDesc_l60b9b8 {
     u32 field_0x118;
 };
 
-struct UnkThornsLink_l60b9b8 {
-    u8 pad_0x0[0x8];
-    void* context;
-    void (*callback)();
-};
-
 struct UnkNailongThornsAttack_l60b9b8 {
     void** vtable;
     UnkActor* owner;  // 0x8
     u8 pad_0x10[0x28 - 0x10];
     UnkThornsDesc_l60b9b8* desc;  // 0x28
-    UnkThornsLink_l60b9b8 link;   // 0x30
+    UnkCoreXLink_A2_b73 link;     // 0x30
     UnkWeakRef handle;            // 0x48
     u32 field_0x50;
     u32 pad_0x54;
@@ -79,7 +74,7 @@ struct UnkNailongThornsAttack_l60b9b8 {
 static_assert(__builtin_offsetof(UnkNailongThornsAttack_l60b9b8, field_0x90) == 0x90, "layout");
 
 // Takes `link` off the class the attack's handle still refers to, and drops the handle.
-static inline void Unhook(UnkNailongThornsAttack_l60b9b8* self, UnkThornsLink_l60b9b8* link) {
+static inline void Unhook(UnkNailongThornsAttack_l60b9b8* self, UnkCoreXLink_A2_b73* link) {
     WeakHandle* handle = self->handle.handle;
     if (!handle)
         return;
@@ -130,7 +125,7 @@ void fn_710060b9b8(UnkNailongThornsAttack_l60b9b8* self) {
     UnkActor* owner = self->owner;
     self->field_0x58 = owner->field_0x220;
     if (owner->field_0x220) {
-        UnkThornsLink_l60b9b8* link = &self->link;
+        UnkCoreXLink_A2_b73* link = &self->link;
         link->context = self;
         link->callback = fn_710060dd9c;
         UnkWeakTarget* track = static_cast<UnkWeakTarget*>(owner->field_0x220);

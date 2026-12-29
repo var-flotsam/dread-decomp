@@ -10,6 +10,7 @@
 #include "game/UnkGuiRoot.h"
 #include "game/UnkTU0.h"
 #include "game/UnkTU39.h"
+#include "game/UnkTimedHead_ovb0071.h"
 #include "types.h"
 
 using base::global::CStrId;
@@ -92,13 +93,8 @@ struct UnkPlayerProps_lf0e4e4 {
     }
 };
 
-struct UnkTimedHead_lf0e4e4 {
-    u8 counter;
-    f32 time;
-};
-
 struct UnkTimedEntry_lf0e4e4 {
-    UnkTimedHead_lf0e4e4 head;
+    UnkTimedHead_ovb0071 head;
     UnkPlayerProps_lf0e4e4 properties;  // 0x8
 
     explicit UnkTimedEntry_lf0e4e4(base::IAllocator* allocator) : head(), properties(allocator) {}
