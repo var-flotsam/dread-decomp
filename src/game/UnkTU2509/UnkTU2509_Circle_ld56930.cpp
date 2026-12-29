@@ -3,6 +3,7 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/CVector.h"
 #include "game/UnkCircle2D.h"
+#include "game/UnkIdSweepContact.h"
 #include "game/UnkSweepContact.h"
 #include "game/UnkSweepSinkOf.h"
 #include "game/logic/collision/UnkShapeQuery_d56604.h"
@@ -27,25 +28,10 @@ static inline base::math::CVector2D Add2(const base::math::CVector2D& a, const b
     return base::math::CVector2D{a.x + b.x, a.y + b.y};
 }
 
-// What the sink receives: which part of the shape (-1: all of it), the contact and its flags.
-struct UnkSweepHit_d56930 {
-    s32 id;
-    Vec3_d56604 point;
-    Vec3_d56604 normal_a;
-    Vec3_d56604 normal_b;
-    f32 param;
-    u32 flags;
-
-    UnkSweepHit_d56930(s32 id_, const Vec3_d56604& point_, const UnkSweepContact& c)
-        : id(id_), point(point_), normal_a(c.normal_a), normal_b(c.normal_b), param(c.param), flags(c.flags | 8) {}
-    UnkSweepHit_d56930(const UnkSweepHit_d56930& o)
-        : id(o.id), point(o.point), normal_a(o.normal_a), normal_b(o.normal_b), param(o.param), flags(o.flags) {}
-};
-
 // The contact reported to the sink at `point`, for the whole shape.
 static inline UnkFlags_d56604 Report_d56930(void* sink, const Vec3_d56604& point, const UnkSweepContact& contact) {
-    UnkFlags_d56604 reply = static_cast<UnkSweepSinkOf<UnkSweepHit_d56930>*>(sink)->vf_0x10(
-        UnkSweepHit_d56930(-1, point, contact));
+    UnkFlags_d56604 reply = static_cast<UnkSweepSinkOf<UnkIdSweepContact>*>(sink)->vf_0x10(
+        UnkIdSweepContact(-1, point, contact));
     return reply;
 }
 

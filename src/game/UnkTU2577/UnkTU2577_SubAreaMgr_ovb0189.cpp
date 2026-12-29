@@ -20,6 +20,7 @@
 #include "game/UnkCameraEvent_b0058.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkIdSet.h"
+#include "game/UnkObjB_b189.h"
 #include "game/UnkSubArea.h"
 #include "game/UnkSubAreaCallbackSets.h"
 #include "game/UnkSubAreaRequestFlags.h"
@@ -653,25 +654,6 @@ void fn_7100eecca0(void*, bool enable) {
 struct UnkRecB_b189 {
     u8 pad_0x0[0x105];
     u8 field_0x105;
-};
-
-struct UnkObjB_b189 {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10();
-    virtual void vf_0x18();
-    virtual void vf_0x20();
-    virtual void vf_0x28();
-    virtual void vf_0x30();
-    virtual void vf_0x38();
-    virtual void vf_0x40();
-    virtual void vf_0x48();
-    virtual void vf_0x50();
-    virtual u32 vf_0x58();
-    u8 pad_0x8[0x18];
-    CStrId field_0x20;
-    u8 pad_0x28[0x130];
-    UnkShape_ee29a0* field_0x158;
 };
 
 struct UnkObjEntryB_b189 {

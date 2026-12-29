@@ -2,6 +2,7 @@
 // offered to the shape's filter, then reported to the sink at the shape's depth.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/UnkSegment2D.h"
+#include "game/UnkIdSweepContact.h"
 #include "game/UnkSweepContact.h"
 #include "game/UnkSweepSinkOf.h"
 #include "game/UnkTU110.h"
@@ -22,26 +23,11 @@ static inline Vec3_d56604 Add(const Vec3_d56604& a, const Vec3_d56604& b) {
     return Vec3_d56604(a.x + b.x, a.y + b.y, a.z + b.z);
 }
 
-// What the sink receives: which part of the shape (-1: all of it), the contact and its flags.
-struct UnkSweepHit_d56cec {
-    s32 id;
-    Vec3_d56604 point;
-    Vec3_d56604 normal_a;
-    Vec3_d56604 normal_b;
-    f32 param;
-    u32 flags;
-
-    UnkSweepHit_d56cec(s32 id_, const Vec3_d56604& point_, const UnkSweepContact& c, u32 flags_)
-        : id(id_), point(point_), normal_a(c.normal_a), normal_b(c.normal_b), param(c.param), flags(flags_) {}
-    UnkSweepHit_d56cec(const UnkSweepHit_d56cec& o)
-        : id(o.id), point(o.point), normal_a(o.normal_a), normal_b(o.normal_b), param(o.param), flags(o.flags) {}
-};
-
 // Reports the contact to the sink at `point`, for the whole shape, and keeps the reply in `result`.
 static inline void Report_d56cec(UnkFlags_d56604& result, void* sink, const Vec3_d56604& point,
                                  const UnkSweepContact& contact) {
-    result = static_cast<UnkSweepSinkOf<UnkSweepHit_d56cec>*>(sink)->vf_0x10(
-        UnkSweepHit_d56cec(-1, point, contact, contact.flags | 8));
+    result = static_cast<UnkSweepSinkOf<UnkIdSweepContact>*>(sink)->vf_0x10(
+        UnkIdSweepContact(-1, point, contact, contact.flags | 8));
 }
 
 typedef UnkFlags_d56604 (*UnkShapeFilter_d56cec)(void* ctx, const UnkQueryBox* box, UnkShape1* shape, const UnkMtx34* xf,
