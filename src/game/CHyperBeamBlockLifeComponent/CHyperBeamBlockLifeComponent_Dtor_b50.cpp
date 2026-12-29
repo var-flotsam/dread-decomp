@@ -9,24 +9,17 @@
 #include "game/CPullOffGrapplePointComponent.h"
 #include "game/CTimelineComponent.h"
 #include "game/UnkTU811.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 extern void* g_unk_7101a7ee28[];
 
 struct UnkTutoHandle;
 
-struct UnkBlockLink {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void Release();  // 0x10
-    u32 ref_count;           // 0x8
-    void* owner;             // 0x10
-};
-
 struct UnkBlockListener {
     void** vtable;
     u8 pad_0x8[0x10];
-    UnkBlockLink* link;  // 0x18
+    WeakHandle* link;  // 0x18
 };
 
 struct UnkHyperBeamBlockLife {
@@ -42,15 +35,15 @@ static inline void Destroy(UnkHyperBeamBlockLife* self) {
     self->vtable = &g_unk_7101a7ee28[2];
     UnkBlockListener* l = &self->listener;
     l->vtable = &g_unk_7101a77000[2];
-    if (UnkBlockLink* link = l->link) {
+    if (WeakHandle* link = l->link) {
         bool held = true;
-        if (void* owner = link->owner) {
+        if (void* owner = link->target) {
             fn_7100a2d4d0(owner, l);
             link = l->link;
             held = link != nullptr;
         }
         if (held && --link->ref_count == 0)
-            link->Release();
+            link->vf_0x10();
     }
     UnkTutoHandle** slot = &self->handle;
     if (UnkTutoHandle* handle = *slot) {

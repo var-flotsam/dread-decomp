@@ -6,6 +6,7 @@
 #include "game/CAbilityEnergyWave.h"
 #include "game/CShotManager/CTunableShotManager.h"
 #include "game/UnkActor.h"
+#include "game/UnkAirMoveState_B71a6.h"
 #include "types.h"
 
 struct UnkAirState_B71a6;
@@ -16,17 +17,11 @@ struct UnkKraidLife_l5fcea4 {
     s32 state;  // 0x70: 2 when dead
 };
 
-struct UnkKraidMoveState_l5fcea4 {
-    void* vtable;
-    u8 pad_0x8[0x8];
-    s32 id;  // 0x10
-};
-
 struct UnkKraidTargetMove_l5fcea4 {
     u8 pad_0x0[0x280];
     u8 field_0x280[0x8];  // an object, passed by address
     u8 pad_0x288[0x2d18 - 0x288];
-    base::UnkCountedArray<UnkKraidMoveState_l5fcea4*, 16> states;  // 0x2d18
+    base::UnkCountedArray<UnkAirMoveState_B71a6*, 16> states;  // 0x2d18
 };
 
 struct UnkKraidAI_l5fcea4 {
@@ -60,7 +55,7 @@ void fn_71005fcea4(UnkKraidAI_l5fcea4* self) {
         if (target && life->state != 2) {
             auto* move = static_cast<UnkKraidTargetMove_l5fcea4*>(fn_7100d7c990(self->owner)->field_0x208);
             if (move) {
-                if (UnkKraidMoveState_l5fcea4* state = base::FindState(move->states, 1)) {
+                if (UnkAirMoveState_B71a6* state = base::FindState(move->states, 1)) {
                     id = StringCrc64("magnetwallrelaxshot", 19);
                     fn_710098b590(reinterpret_cast<UnkAirState_B71a6*>(state), move->field_0x280, &id);
                 }

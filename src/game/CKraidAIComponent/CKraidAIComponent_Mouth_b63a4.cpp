@@ -10,6 +10,7 @@
 #include "../../game_s2/UnkSpitSend.h"
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"
+#include "base/global/StringPool.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "game/CAnimationComponent.h"
 #include "game/CKraidAIComponent.h"
@@ -20,15 +21,8 @@
 struct UnkKraidAI_b56a3;
 void CKraidAIComponent_CloseMouth(UnkKraidAI_b56a3* self);
 
-struct UnkKraidMouthIdData_b63a4 {
-    u8 pad_0x0[0x10];
-    const char* text;  // a CRntString starts here
-    u8 pad_0x18[0x2c];
-    s32 count;
-};
-
 struct UnkKraidMouthId_b63a4 {
-    UnkKraidMouthIdData_b63a4* data;
+    base::global::StringPoolEntry* data;
 };
 
 using base::global::CStrId;
@@ -54,13 +48,13 @@ struct UnkKraidMouthAI_b63a4 {
 
 static inline bool Contains_b63a4(UnkKraidMouthValue_b63a4* value,
                                                              const UnkKraidMouthId_b63a4& other) {
-    ++value->id.data->count;
-    UnkKraidMouthIdData_b63a4* d = value->id.data;
-    if (d == reinterpret_cast<UnkKraidMouthIdData_b63a4*>(&g_string_pool->empty))
+    ++value->id.data->reads;
+    base::global::StringPoolEntry* d = value->id.data;
+    if (d == &g_string_pool->empty)
         return false;
-    UnkKraidMouthIdData_b63a4* o = other.data;
-    ++o->count;
-    return CRntString_Contains(reinterpret_cast<const base::global::CRntString*>(&d->text), o->text ? o->text : "");
+    base::global::StringPoolEntry* o = other.data;
+    ++o->reads;
+    return CRntString_Contains(&d->String(), o->string.data ? o->string.data : "");
 }
 
 void fn_71005fd5cc(UnkKraidMouthAI_b63a4* self, f32 dt) {

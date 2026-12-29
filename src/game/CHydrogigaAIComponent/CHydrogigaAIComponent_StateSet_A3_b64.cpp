@@ -5,47 +5,24 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../game_s2/UnkSpitSend.h"
 #include "base/UnkCountedArray.h"
+#include "game/UnkSmMachine_b60.h"
 #include "game/UnkTimelineCalls.h"
 #include "types.h"
-struct UnkSmState_A3_b64 {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10(s32 previous);  // entered
-    virtual void vf_0x18(s32 next);      // left
-    u64 field_0x8;
-    u32 id;
-};
 
-struct UnkSmMachine_A3_b64 {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10();
-    virtual void vf_0x18();
-    virtual void vf_0x20(UnkSmState_A3_b64* previous, UnkSmState_A3_b64* next);
-    virtual void vf_0x28(UnkSmState_A3_b64* current, UnkSmState_A3_b64* next);
-
-    u64 field_0x8;
-    UnkSmState_A3_b64* current;
-    UnkSmState_A3_b64* previous;
-    base::UnkCountedArray<UnkSmState_A3_b64*, 16> states;
-    u32 pending;
-    bool busy;
-};
-
-static inline bool FindState_A3_b64(UnkSmMachine_A3_b64* self, u32 id, UnkSmState_A3_b64*& out) {
+static inline bool FindState_A3_b64(UnkSmMachine_b60* self, u32 id, UnkSmState_b60*& out) {
     u8* storage = self->states.storage;
     // Keeps the states' address from being derived from the machine's.
     asm("" : "+r"(storage));
-    UnkSmState_A3_b64** slot;
+    UnkSmState_b60** slot;
     out = base::FindStateSlot(storage, self->states.count, id, slot) ? *slot : nullptr;
     return out != nullptr;
 }
 
 template <u32 None>
-static inline void SwitchState_A3_b64(UnkSmMachine_A3_b64* self, u32 id, UnkSmState_A3_b64* current) {
+static inline void SwitchState_A3_b64(UnkSmMachine_b60* self, u32 id, UnkSmState_b60* current) {
     if (!current || current->id != id) {
-        UnkSmState_A3_b64* found;
-        UnkSmState_A3_b64* next;
+        UnkSmState_b60* found;
+        UnkSmState_b60* next;
         u32 enter;
         if (FindState_A3_b64(self, id, found)) {
             next = found;
@@ -63,7 +40,7 @@ static inline void SwitchState_A3_b64(UnkSmMachine_A3_b64* self, u32 id, UnkSmSt
         self->previous = self->current;
         self->current = found;
         if (enter) {
-            typedef void (*EnteredFn)(UnkSmState_A3_b64*, s32);
+            typedef void (*EnteredFn)(UnkSmState_b60*, s32);
             s32 previous_id = self->previous ? self->previous->id : None;
             EnteredFn entered = (*reinterpret_cast<EnteredFn**>(found))[2];
             entered(next, previous_id);
@@ -75,7 +52,7 @@ done:
 }
 
 template <u32 Last, u32 None>
-static inline void RequestState_A3_b64(UnkSmMachine_A3_b64* self, u32 id) {
+static inline void RequestState_A3_b64(UnkSmMachine_b60* self, u32 id) {
     u32* pending = &self->pending;
     *pending = id;
     if (id > Last)
@@ -99,7 +76,7 @@ struct UnkHydrogigaSm_A3_b64 {
     u8 pad_0x38[0x149c4 - 0x38];
     f32 timer;  // 0x149c4
     u8 pad_0x149c8[0x14ca8 - 0x149c8];
-    UnkSmMachine_A3_b64 machine;
+    UnkSmMachine_b60 machine;
 };
 
 #define UNK_HYDROGIGA_REQUEST_A3_B64(owner, id)                                                               \

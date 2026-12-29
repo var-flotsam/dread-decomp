@@ -10,33 +10,26 @@
 #include "game/CPullOffGrapplePointComponent.h"
 #include "game/CTimelineComponent.h"
 #include "game/UnkComponent.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
-
-struct UnkMultiLockLink_l8826c8 {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void Release();  // 0x10
-    u32 ref_count;           // 0x8
-    void* owner;             // 0x10
-};
 
 // A listener on a counted link; it detaches itself from the link's owner on destruction.
 struct UnkMultiLockListener_l8826c8 {
     void** vtable;
     u8 pad_0x8[0x10];
-    UnkMultiLockLink_l8826c8* link;  // 0x18
+    WeakHandle* link;  // 0x18
 
     ~UnkMultiLockListener_l8826c8() {
         vtable = &g_unk_7101a77000[2];
-        if (UnkMultiLockLink_l8826c8* l = link) {
+        if (WeakHandle* l = link) {
             bool held = true;
-            if (void* owner = l->owner) {
+            if (void* owner = l->target) {
                 fn_7100a2d4d0(owner, this);
                 l = link;
                 held = l != nullptr;
             }
             if (held && --l->ref_count == 0)
-                l->Release();
+                l->vf_0x10();
         }
     }
 };

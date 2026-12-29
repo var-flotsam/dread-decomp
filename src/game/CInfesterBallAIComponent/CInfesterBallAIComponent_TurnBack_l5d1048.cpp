@@ -7,6 +7,7 @@
 #include "game/CEnemyMovement.h"
 #include "game/CInfesterBallAIComponent.h"
 #include "game/behaviortree/CSwitchBetweenAIModesAction.h"
+#include "game/behaviortree/UnkOpt_l5a5b98.h"
 #include "game_s2/UnkParams.h"
 #include "types.h"
 
@@ -66,19 +67,13 @@ struct UnkInfesterContact_l5d1048 {
     CVector3D normal;  // 0x2c
 };
 
-template <class T>
-struct UnkInfesterOpt_l5d1048 {
-    T value;
-    bool has;
-};
-
 // The block that turns the mover towards a direction (vtable g_unk_7101a24b80, kind 0).
 struct UnkInfesterTurnParams_l5d1048 {
     void** vtable;
-    UnkInfesterOpt_l5d1048<u32> field_0x8;
-    UnkInfesterOpt_l5d1048<f32> field_0x10;
-    UnkInfesterOpt_l5d1048<CVector3D> direction;    // 0x18
-    UnkInfesterOpt_l5d1048<CVector3D> field_0x28;
+    UnkOpt_l5a5b98<u32> field_0x8;
+    UnkOpt_l5a5b98<f32> field_0x10;
+    UnkOpt_l5a5b98<CVector3D> direction;  // 0x18
+    UnkOpt_l5a5b98<CVector3D> field_0x28;
     u32 kind;  // 0x38
 
     UnkInfesterTurnParams_l5d1048() {
@@ -98,7 +93,7 @@ struct UnkInfesterTurnParams_l5d1048 {
 // The block that turns the navigation object towards a direction (vtable g_unk_7101a24b58).
 struct UnkInfesterTurnQuery_l5d1048 {
     void** vtable;
-    UnkInfesterOpt_l5d1048<CVector3D> direction;  // 0x8
+    UnkOpt_l5a5b98<CVector3D> direction;  // 0x8
     u8 pad_0x18[4];
     u8 field_0x1c;
     u64 field_0x20;

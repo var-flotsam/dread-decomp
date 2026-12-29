@@ -12,6 +12,7 @@
 #include "game/UnkGameBlackboard.h"
 #include "game/UnkItemProperties.h"
 #include "game/UnkPlayerLifeTunable.h"
+#include "game/UnkPlayerLife_ovb0049.h"
 #include "game/UnkTU437.h"
 #include "game/UnkXformNode.h"
 #include "game_s2/WeakHandle.h"
@@ -32,13 +33,6 @@ struct UnkLifeHashHolder_l169448 {
 struct UnkLifeTrack_l169448 {
     u8 pad_0x0[0x2b8];
     UnkLifeHashHolder_l169448* field_0x2b8;
-};
-
-struct UnkLifeTarget_l169448 {
-    void** vtable;
-    void vf_0x1e8(bool value) {
-        reinterpret_cast<void (*)(UnkLifeTarget_l169448*, bool)>(vtable[0x1e8 / 8])(this, value);
-    }
 };
 
 // A sub-object with two flags whose changes it is told about.
@@ -104,7 +98,7 @@ struct UnkLifeOwner_l169448 {
     u8 pad_0x8[0x1d0];
     UnkInputComponentState* input;  // 0x1d8
     u8 pad_0x1e0[0x20];
-    UnkLifeTarget_l169448* field_0x200;
+    UnkLifeTarget_ovb0049* field_0x200;
     UnkLifeWatcher_l169448* field_0x208;
     u8 pad_0x210[0x10];
     UnkLifeTrack_l169448* track;  // 0x220
@@ -183,7 +177,7 @@ void fn_7101169448(UnkPlayerLife_l169448* self) {
         self->vf_0x170(max_life);
         self->vf_0x168(true, self->max_life);
     }
-    if (UnkLifeTarget_l169448* target = self->owner->field_0x200)
+    if (UnkLifeTarget_ovb0049* target = self->owner->field_0x200)
         target->vf_0x1e8(true);
     if (UnkInputComponentState* input = self->owner->input)
         fn_7100871d7c(input);

@@ -5,21 +5,13 @@
 #include "base/reflection/UnkReflCast.h"
 #include "base/math/CVector.h"
 #include "game/CBombMovement.h"
+#include "game/UnkActor.h"
 #include "types.h"
 
 using base::reflection::ReflectedObject;
 
-struct UnkLauncherXform_ovb0123 {
-    u8 pad_0x0[0x44];
-    f32 x;  // 0x44
-    u8 pad_0x48[0xc];
-    f32 y;  // 0x54
-    u8 pad_0x58[0xc];
-    f32 z;  // 0x64
-};
-
-static inline base::math::CVector3D Pos(const UnkLauncherXform_ovb0123* t) {
-    return {t->x, t->y, t->z};
+static inline base::math::CVector3D Pos(const UnkActor* t) {
+    return {t->field_0x44, t->field_0x54, t->field_0x64};
 }
 
 struct UnkLauncherTarget_ovb0123 {
@@ -48,7 +40,7 @@ static inline UnkLauncherEntry_ovb0123** End(UnkLauncherList_ovb0123* list) {
 
 struct UnkMorphBallLauncher_ovb0123 {
     u8 pad_0x0[0x30];
-    UnkLauncherXform_ovb0123* xform;  // 0x30
+    UnkActor* xform;  // 0x30
 };
 
 ReflectedObject* CMorphBallLauncherComponent_FindNearestEntity(UnkMorphBallLauncher_ovb0123* self) {
@@ -58,7 +50,7 @@ ReflectedObject* CMorphBallLauncherComponent_FindNearestEntity(UnkMorphBallLaunc
     for (; it != End(List());) {
         ReflectedObject* e = (*it)->target->entity;
         ReflectedObject* cast = fn_710009d50c(e->refl_GetDynamicClass(), fn_7100d70c20()) ? e : nullptr;
-        const UnkLauncherXform_ovb0123* a = reinterpret_cast<const UnkLauncherXform_ovb0123*>((*it++)->target->entity);
+        const UnkActor* a = reinterpret_cast<const UnkActor*>((*it++)->target->entity);
         base::math::CVector3D p = Pos(a);
         base::math::CVector3D q = Pos(self->xform);
         f32 dx = p.x - q.x;

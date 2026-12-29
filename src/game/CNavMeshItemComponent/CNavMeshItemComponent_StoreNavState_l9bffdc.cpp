@@ -24,6 +24,7 @@
 #include "game/UnkSubId_7100fc4b34.h"
 #include "game/UnkTUProperty.h"
 #include "game/UnkTypedValue.h"
+#include "game/UnkVec2.h"
 #include "types.h"
 
 using base::global::CRntVector;
@@ -36,13 +37,6 @@ bool fn_7100df255c(UnkGameManager* self);
 UnkNavElemVector_ovb0100* fn_71009c09a8(UnkNavElemMap_ovb0100* self, UnkNavElemVector_ovb0100* it);
 UnkNavElemVector_ovb0100* fn_71009c478c(UnkNavElemMap_ovb0100* self, const CStrId* key,
                                          const UnkNavElemVector_ovb0100* value);
-
-// A position as the sources hand it back (by hidden pointer: it is not trivially copyable).
-struct UnkNavPoint_l9bffdc {
-    f32 x;
-    f32 y;
-    UnkNavPoint_l9bffdc(const UnkNavPoint_l9bffdc& other) : x(other.x), y(other.y) {}
-};
 
 struct UnkNavNode_l9bffdc {
     virtual void vf_0x0();
@@ -68,7 +62,8 @@ struct UnkNavSource_l9bffdc {
     virtual void vf_0x10();
     virtual void vf_0x18();
     virtual UnkNavNode_l9bffdc* vf_0x20(u32 index);
-    virtual UnkNavPoint_l9bffdc vf_0x28();
+    // Its position, handed back by hidden pointer (UnkVec2 is not trivially copyable).
+    virtual UnkVec2 vf_0x28();
 
     u8 pad_0x8[0x44];
     u32 count;  // 0x4c
@@ -243,7 +238,7 @@ void fn_71009bffdc(UnkOwner* owner, bool force) {
         CRntVector<u64>* entry = map.Find(actor->name);
         if (self->field_0x20 && actor->field_0x1b4 && self->current && self->field_0x1b8) {
             CRntVector<u64> nodes(0xf);
-            UnkNavPoint_l9bffdc pos = self->current->vf_0x28();
+            UnkVec2 pos = self->current->vf_0x28();
             // Only a position away from zero, on either axis.
             const base::math::CVector2D& zero = g_unk_7101647780;
             if (pos.x - g_unk_7101647774 > zero.x || pos.x + g_unk_7101647774 < zero.x ||

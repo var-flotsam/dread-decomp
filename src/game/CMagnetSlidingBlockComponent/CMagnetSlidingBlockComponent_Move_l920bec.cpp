@@ -3,6 +3,7 @@
 // state machine at +0x280 for state 1 and plays the block's timeline key.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/CountedRef.h"
+#include "base/StateMachine.h"
 #include "game/CMagnetSlidingBlockComponent.h"
 #include "game/CMagnetSlidingBlockRailComponent.h"
 #include "base/UnkCountedArray.h"
@@ -10,26 +11,17 @@
 #include "game/UnkTU437.h"
 #include "types.h"
 
-struct UnkSlideState_l920bec {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10(s32 previous);  // entered
-    virtual void vf_0x18(s32 next);      // left
-    u64 field_0x8;
-    s32 id;
-};
-
 struct UnkSlideMachine_l920bec {
     virtual void vf_0x0();
     virtual void vf_0x8();
     virtual void vf_0x10();
     virtual void vf_0x18();
-    virtual void vf_0x20(UnkSlideState_l920bec* previous, UnkSlideState_l920bec* next);
-    virtual void vf_0x28(UnkSlideState_l920bec* current, UnkSlideState_l920bec* next);
+    virtual void vf_0x20(base::State* previous, base::State* next);
+    virtual void vf_0x28(base::State* current, base::State* next);
     u64 field_0x8;
-    UnkSlideState_l920bec* current;
-    UnkSlideState_l920bec* previous;
-    base::UnkCountedArray<UnkSlideState_l920bec*, 16> states;
+    base::State* current;
+    base::State* previous;
+    base::UnkCountedArray<base::State*, 16> states;
     s32 pending;
     bool busy;
 };
@@ -100,16 +92,16 @@ static inline void RequestState(UnkSlideMachine_l920bec* self, s32 id) {
     self->pending = id;
     if (self->busy)
         return;
-    UnkSlideState_l920bec* current = self->current;
+    base::State* current = self->current;
     if (!current || current->id != id) {
-        if (UnkSlideState_l920bec* next = base::FindState(self->states, id)) {
+        if (base::State* next = base::FindState(self->states, id)) {
             if (current) {
-                current->vf_0x18(id);
+                current->OnLeave(id);
                 self->vf_0x28(self->current, next);
             }
             self->previous = self->current;
             self->current = next;
-            next->vf_0x10(self->previous ? self->previous->id : 6);
+            next->OnEnter(self->previous ? self->previous->id : 6);
             self->vf_0x20(self->previous, next);
         }
     }
@@ -144,7 +136,7 @@ void fn_7100920bec(UnkSlidingBlock_l920bec* self, f32 dt) {
                 self->remaining = 0.0f;
                 self->from = self->to;
             }
-            UnkSlideState_l920bec* state = self->machine.current;
+            base::State* state = self->machine.current;
             switch (state ? state->id : 0) {
             case 5: {
                 f32 lerp = self->Lerp(left);

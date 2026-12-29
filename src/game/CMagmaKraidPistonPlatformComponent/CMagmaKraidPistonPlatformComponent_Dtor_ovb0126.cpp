@@ -3,6 +3,7 @@
 // member at +0x40, then the component destructor (fn_71010c4194).
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../game_5821e4/CAttackDtor.h"
+#include "base/UnkCloneHelpers.h"
 #include "base/reflection/UnkReflCast.h"
 #include "base/reflection/UnkReflValue.h"
 #include "game/CMagmaKraidPistonPlatformComponent.h"
@@ -10,14 +11,6 @@
 #include "types.h"
 
 extern char g_unk_7101a81de8[];
-
-struct UnkKraidPair_ovb0126 {
-    u64 a, b;
-    ~UnkKraidPair_ovb0126() {
-        a = 0;
-        b = 0;
-    }
-};
 
 struct UnkKraidValueHolderBase_ovb0126 {
     char* vtable;
@@ -31,7 +24,7 @@ struct UnkKraidValueHolderBase_ovb0126 {
 };
 
 struct UnkKraidValueHolder_ovb0126 : UnkKraidValueHolderBase_ovb0126 {
-    UnkKraidPair_ovb0126 pairs[4];
+    base::UnkClearedPair pairs[4];
 };
 static_assert(sizeof(UnkKraidValueHolder_ovb0126) == 0x70, "value holder layout");
 

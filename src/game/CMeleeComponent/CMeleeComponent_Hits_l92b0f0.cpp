@@ -11,6 +11,7 @@
 #include "game/CBillboardCollisionComponent.h"
 #include "game/CDroppableComponent.h"
 #include "game/CMeleeComponent.h"
+#include "game/UnkActor.h"
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkCollisionRecord.h"
 #include "game/UnkGameManager.h"
@@ -44,19 +45,10 @@ struct UnkMeleeActor_l92b738;
 struct UnkMeleeRequest_l92b738;
 struct UnkMeleeHit_l92b738;
 
-struct UnkMeleeVictim_l92b0f0 {
-    u8 pad_0x0[0x44];
-    f32 x;  // 0x44
-    u8 pad_0x48[0xc];
-    f32 y;  // 0x54
-    u8 pad_0x58[0xc];
-    f32 z;  // 0x64
-};
-
 // The collision component of a hit: its +0x30 is the victim.
 struct UnkMeleeCollision_l92b0f0 : ReflectedObject {
     u8 pad_0x8[0x28];
-    UnkMeleeVictim_l92b0f0* victim;  // 0x30
+    UnkActor* victim;  // 0x30
 };
 
 // The billboard parts of a billboard collision component's victim.
@@ -151,8 +143,8 @@ struct UnkMeleeVictimList_l92b0f0 {
     u32 count;
     u8 storage[8];  // 0xc, more follow
 
-    UnkMeleeVictim_l92b0f0** begin() { return reinterpret_cast<UnkMeleeVictim_l92b0f0**>(storage); }
-    UnkMeleeVictim_l92b0f0** end() { return begin() + count; }
+    UnkActor** begin() { return reinterpret_cast<UnkActor**>(storage); }
+    UnkActor** end() { return begin() + count; }
 };
 
 struct UnkMelee_l92b0f0 {
@@ -220,7 +212,7 @@ void fn_710092b0f0(UnkMeleeUpdate_l929558* melee) {
             continue;
         if (!fn_710009d50c(object->refl_GetDynamicClass(), CCollisionComponent::refl_GetClass()))
             continue;
-        UnkMeleeVictim_l92b0f0* victim = object->victim;
+        UnkActor* victim = object->victim;
         if (std::find(self->victims_hit.begin(), self->victims_hit.end(), victim) != self->victims_hit.end())
             continue;
 
@@ -238,8 +230,8 @@ void fn_710092b0f0(UnkMeleeUpdate_l929558* melee) {
             UnkVec3Result at = fn_7100745e24(reinterpret_cast<UnkParent_71007455dc*>(part));
             pos = reinterpret_cast<const CVector3D&>(at);
         } else {
-            UnkMeleeVictim_l92b0f0* at = object->victim;
-            pos = {at->x, at->y, at->z};
+            UnkActor* at = object->victim;
+            pos = {at->field_0x44, at->field_0x54, at->field_0x64};
         }
 
         f32 scale = ArcProgress_l92b0f0(self->owner->anim);

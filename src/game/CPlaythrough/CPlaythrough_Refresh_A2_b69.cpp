@@ -4,6 +4,7 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CStrId.h"
+#include "base/reflection/CTypedValue.h"
 #include "types.h"
 
 using base::global::CFilePathStrId;
@@ -23,24 +24,17 @@ struct UnkPlaythroughArg_A2_b69 {
     UnkPlaythroughEntry_A2_b69* entry;  // +0x8
 };
 
-struct UnkPlaythroughResult_A2_b69 {
-    u64 field_0x0;
-    u64 field_0x8;
-    u32 field_0x10;
-    u32 field_0x14;
-};
-
 bool fn_71002ebe84(UnkPlaythroughEntry_A2_b69* entry);
 
-UnkPlaythroughResult_A2_b69 fn_71002ee14c(void* self, UnkPlaythroughArg_A2_b69* arg) {
+base::reflection::CTypedValue fn_71002ee14c(void* self, UnkPlaythroughArg_A2_b69* arg) {
     UnkPlaythroughEntry_A2_b69* entry = arg->entry;
     entry->valid = entry->id_a.data != &g_string_pool->empty && entry->id_b.data != &g_string_pool->empty &&
                    entry->path.data != &g_file_path_pool->empty;
     entry->valid = fn_71002ebe84(entry);
-    UnkPlaythroughResult_A2_b69 result;
-    result.field_0x0 = 0;
-    result.field_0x8 = 0;
-    result.field_0x10 = 2;
-    result.field_0x14 = 1;
+    base::reflection::CTypedValue result;
+    result.data = nullptr;
+    result.type = nullptr;
+    result.alloc_flags = 2;
+    result.by_reference = 1;
     return result;
 }
