@@ -22,6 +22,7 @@
 #include "game/UnkTU500.h"
 #include "game/UnkTUProperty.h"
 #include "game/UnkTypedValue.h"
+#include "game/UnkUsableValue_b48.h"
 #include "types.h"
 
 using base::global::CStrId;
@@ -46,19 +47,14 @@ struct UnkWaterTracker_la669ac {
     UnkWaterShape_la669ac* shape;
 };
 
-struct UnkWaterValue_la669ac {
-    UnkPropertyName name;
-    u64 field_0x8;
-};
-
 // A table of the blackboard names, keyed by property name.
 struct UnkWaterNames_la669ac {
-    UnkWaterValue_la669ac* values;
+    UnkUsableValue_b48* values;
     u64* keys;
     u32 count;
 
     // The value stored under `property`'s name (one past the end when there is none).
-    UnkWaterValue_la669ac* Find(const UnkProperty& property) {
+    UnkUsableValue_b48* Find(const UnkProperty& property) {
         u64 index = 0;
         u32 n = count;
         if (n) {
@@ -133,7 +129,7 @@ static inline void Copy(CVector2D& to, const CVector2D& from) {
 
 // Stores `value` under the name of `entry` in the blackboard section `section` names (unless the blackboard is locked).
 template <class T>
-static inline void Store(CBlackboard* blackboard, const CStrId& section, UnkWaterValue_la669ac* entry, T* value) {
+static inline void Store(CBlackboard* blackboard, const CStrId& section, UnkUsableValue_b48* entry, T* value) {
     if (CBlackboard::CSection* s = fn_71010472e0(blackboard, section)) {
         if (!blackboard->field_0xe8) {
             UnkPropertyName* name = &entry->name;

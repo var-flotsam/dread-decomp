@@ -13,6 +13,7 @@
 #include "base/reflection/UnkReflValue.h"
 #include "game/CBlackboard.h"
 #include "game/GUI/CDisplayObjectContainer.h"
+#include "game/GUI/UnkListLink_l200790.h"
 #include "game/UnkGameBlackboard.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkGameManagerIdTable.h"
@@ -56,14 +57,9 @@ struct UnkGalleryButton_laf6b44 {
     }
 };
 
-struct UnkChildNode_laf6b44 {
-    UnkGuiDisplayObject* item;
-    UnkChildNode_laf6b44* next;
-};
-
 struct UnkGallery_laf6b44 {
     u8 pad_0x0[0x1d0];
-    UnkChildNode_laf6b44* children;  // 0x1d0
+    UnkListLink_l200790* children;  // 0x1d0
 };
 
 // A button of the gallery and whether its memory is hidden.
@@ -179,7 +175,7 @@ void fn_7100af6b44(UnkChozoArchives_laf6b44* self) {
     s32 shown = 0;
     if (gallery) {
         bool* hidden = self->hidden.data;
-        for (UnkChildNode_laf6b44* node = reinterpret_cast<UnkGallery_laf6b44*>(gallery)->children; node;
+        for (UnkListLink_l200790* node = reinterpret_cast<UnkGallery_laf6b44*>(gallery)->children; node;
              node = node->next, ++hidden) {
             UnkGuiDisplayObject* object = node->item;
             if (!object || !IfContainer(object))

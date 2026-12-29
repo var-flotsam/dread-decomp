@@ -6,6 +6,7 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/UnkScaleTolerance.h"
 #include "game/UnkGuiDisplayObject.h"
+#include "game/UnkResult_0x18_gdo.h"
 #include "types.h"
 
 struct UnkValueSet_gdp {
@@ -18,11 +19,6 @@ struct UnkValueSource_gdp {
     UnkValueSet_gdp* set;
     u8 unk_0x10[4];
     s32 kind;
-};
-
-struct UnkResult_0x18_gdp {
-    u64 empty[2];
-    u64 kind_and_flag;
 };
 
 struct UnkGuiOwner_gdp {
@@ -72,7 +68,7 @@ static inline void MarkPlaced_gdp(UnkGuiDisplayObject* self,
 }
 
 template <bool Y, u32 Mode>
-static inline UnkResult_0x18_gdp SetCoord_gdp(UnkGuiOwner_gdp* owner,
+static inline UnkResult_0x18_gdo SetCoord_gdp(UnkGuiOwner_gdp* owner,
                                               UnkValueSource_gdp** source) {
     UnkValueSource_gdp* src = *source;
     UnkGuiDisplayObject* target = owner->target;
@@ -93,32 +89,32 @@ static inline UnkResult_0x18_gdp SetCoord_gdp(UnkGuiOwner_gdp* owner,
             }
         }
     }
-    UnkResult_0x18_gdp result = {};
+    UnkResult_0x18_gdo result = {};
     result.kind_and_flag = 0x100000002;
     return result;
 }
 
-UnkResult_0x18_gdp fn_71011d41d8(void*, UnkGuiOwner_gdp* owner, UnkValueSource_gdp** source) {
+UnkResult_0x18_gdo fn_71011d41d8(void*, UnkGuiOwner_gdp* owner, UnkValueSource_gdp** source) {
     return SetCoord_gdp<false, 0>(owner, source);
 }
-UnkResult_0x18_gdp fn_71011d437c(void*, UnkGuiOwner_gdp* owner, UnkValueSource_gdp** source) {
+UnkResult_0x18_gdo fn_71011d437c(void*, UnkGuiOwner_gdp* owner, UnkValueSource_gdp** source) {
     return SetCoord_gdp<false, 2>(owner, source);
 }
-UnkResult_0x18_gdp fn_71011d4524(void*, UnkGuiOwner_gdp* owner, UnkValueSource_gdp** source) {
+UnkResult_0x18_gdo fn_71011d4524(void*, UnkGuiOwner_gdp* owner, UnkValueSource_gdp** source) {
     return SetCoord_gdp<false, 3>(owner, source);
 }
-UnkResult_0x18_gdp fn_71011d46cc(void*, UnkGuiOwner_gdp* owner, UnkValueSource_gdp** source) {
+UnkResult_0x18_gdo fn_71011d46cc(void*, UnkGuiOwner_gdp* owner, UnkValueSource_gdp** source) {
     return SetCoord_gdp<false, 1>(owner, source);
 }
-UnkResult_0x18_gdp fn_71011d4870(void*, UnkGuiOwner_gdp* owner, UnkValueSource_gdp** source) {
+UnkResult_0x18_gdo fn_71011d4870(void*, UnkGuiOwner_gdp* owner, UnkValueSource_gdp** source) {
     return SetCoord_gdp<true, 0>(owner, source);
 }
-UnkResult_0x18_gdp fn_71011d4a14(void*, UnkGuiOwner_gdp* owner, UnkValueSource_gdp** source) {
+UnkResult_0x18_gdo fn_71011d4a14(void*, UnkGuiOwner_gdp* owner, UnkValueSource_gdp** source) {
     return SetCoord_gdp<true, 2>(owner, source);
 }
-UnkResult_0x18_gdp fn_71011d4bbc(void*, UnkGuiOwner_gdp* owner, UnkValueSource_gdp** source) {
+UnkResult_0x18_gdo fn_71011d4bbc(void*, UnkGuiOwner_gdp* owner, UnkValueSource_gdp** source) {
     return SetCoord_gdp<true, 3>(owner, source);
 }
-UnkResult_0x18_gdp fn_71011d4d64(void*, UnkGuiOwner_gdp* owner, UnkValueSource_gdp** source) {
+UnkResult_0x18_gdo fn_71011d4d64(void*, UnkGuiOwner_gdp* owner, UnkValueSource_gdp** source) {
     return SetCoord_gdp<true, 1>(owner, source);
 }

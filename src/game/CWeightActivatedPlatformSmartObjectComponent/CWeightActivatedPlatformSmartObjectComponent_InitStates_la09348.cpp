@@ -2,6 +2,7 @@
 // platform's state machine (+0x180): registers its seven states (each once, by id) and binds their callbacks
 // to the platform, fills the registry map at +0x560 under the owner's name, and caches a name's hash at +0x5a0.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "base/StateMachine.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkReflStatics.h"
 #include "types.h"
@@ -35,19 +36,14 @@ void fn_7100a0d714();
 
 struct UnkWapMachine_la09348;
 
-struct UnkWapDelegate_la09348 {
-    void* object;
-    void (*function)();
-};
-
 struct UnkWapState_la09348 {
     void** vtable;
     UnkWapMachine_la09348* machine;
     u32 id;
     u8 pad_0x14[0x30 - 0x14];
-    UnkWapDelegate_la09348 field_0x30;
-    UnkWapDelegate_la09348 field_0x40;
-    UnkWapDelegate_la09348 field_0x50;
+    base::StateCallback field_0x30;
+    base::StateCallback field_0x40;
+    base::StateCallback field_0x50;
     u8 pad_0x60[0x70 - 0x60];
 };
 static_assert(sizeof(UnkWapState_la09348) == 0x70, "layout");

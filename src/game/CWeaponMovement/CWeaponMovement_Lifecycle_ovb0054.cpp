@@ -11,6 +11,7 @@
 #include "game/CCentralUnitCannonBeamMovementComponent.h"
 #include "game/CMovementComponent.h"
 #include "game/CWeaponMovement.h"
+#include "game/UnkRefSlot_b49a3.h"
 #include "game/UnkTU1370.h"
 #include "game/UnkTU2523.h"
 #include "game_s2/WeakHandle.h"
@@ -23,18 +24,8 @@ struct UnkBase_71003cc474;
 
 extern char g_unk_7101a96ea8[];  // the CWeaponMovement vtable
 
-struct UnkWeaponShotRef_ovb0054 {
-    UnkRefObject* ptr;
-    ~UnkWeaponShotRef_ovb0054() {
-        if (UnkRefObject* p = ptr) {
-            if (--p->ref_count == 0)
-                p->vf_0x10();
-        }
-    }
-};
-
 struct UnkWeaponShot_ovb0054 {
-    UnkWeaponShotRef_ovb0054 ref;
+    UnkRefSlot_b49a3 ref;
     u64 field_0x8;
     u64 field_0x10;
 };

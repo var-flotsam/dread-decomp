@@ -5,25 +5,20 @@
 #include "game/CAttack.h"
 #include "game/UnkActor.h"
 #include "game/UnkAttack.h"
+#include "game/UnkQueryNode_l696088.h"
+#include "game/UnkQueryRef_l696088.h"
 #include "game/UnkTU2702.h"
 #include "game/UnkTU394.h"
 #include "game/UnkYamplotXAI_l6efc80.h"
-#include "game_s2/UnkRefObject.h"
 #include "types.h"
-
-// A node of the list below: its link to the next node is at +8.
-struct UnkYamplotNode_l6efc80 {
-    u64 field_0x0;
-    UnkYamplotNode_l6efc80* next;
-};
 
 // A list of nodes freed through the allocator.
 struct UnkYamplotNodeList_l6efc80 : base::UnkVtableList<void> {
     ~UnkYamplotNodeList_l6efc80() {
         vtable = g_unk_7101a21540 + 0x10;
-        UnkYamplotNode_l6efc80* n = static_cast<UnkYamplotNode_l6efc80*>(head);
+        UnkQueryNode_l696088* n = static_cast<UnkQueryNode_l696088*>(head);
         while (n) {
-            UnkYamplotNode_l6efc80* next = n->next;
+            UnkQueryNode_l696088* next = n->next;
             allocator->Free(n);
             n = next;
         }
@@ -33,20 +28,9 @@ struct UnkYamplotNodeList_l6efc80 : base::UnkVtableList<void> {
     }
 };
 
-// A counted reference released on destruction.
-struct UnkYamplotRef_l6efc80 {
-    UnkRefObject* p;
-    ~UnkYamplotRef_l6efc80() {
-        if (p) {
-            if (--p->ref_count == 0)
-                p->vf_0x10();
-        }
-    }
-};
-
 // The query an attack check takes: built by fn_71002c6f80 from the actor and the parameters.
 struct UnkYamplotQuery_l6efc80 {
-    UnkYamplotRef_l6efc80 ref;
+    UnkQueryRef_l696088 ref;
     f32 field_0x8;
     f32 distance;  // 0xc
     u8 pad_0x10[0x9];

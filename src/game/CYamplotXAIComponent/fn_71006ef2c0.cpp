@@ -8,24 +8,13 @@
 #include "game/CYamplotXAIComponent.h"
 #include "game/UnkObject_0x100.h"
 
-struct UnkRefPtrRaw_71006ef2c0 {
-    UnkAttackOwner* ptr;
-
-    void Release() {
-        if (UnkAttackOwner* p = ptr) {
-            if (--p->ref_count == 0)
-                p->Delete();
-        }
-    }
-};
-
 struct UnkOwner_71006ef2c0 {
     void** vtable;
     u8 pad_0x8[0x146c0];
     u8 field_0x146c8[0x30];
     u8 field_0x146f8[0x78];
-    UnkRefPtrRaw_71006ef2c0 field_0x14770;
-    UnkRefPtrRaw_71006ef2c0 field_0x14778;
+    UnkAttackRefPtrRaw field_0x14770;
+    UnkAttackRefPtrRaw field_0x14778;
     u8 pad_0x14780[0x48];
     UnkObject_0x100 field_0x147c8;
 

@@ -11,6 +11,7 @@
 #include "base/global/timeline/TLayers.h"
 #include "game/CTimelineComponent.h"
 #include "game/UnkBoundFunction.h"
+#include "game/UnkFlags_7101176ea8.h"
 #include "game/UnkTU1134.h"
 #include "game/UnkTU1730.h"
 #include "game/operator_new.h"
@@ -61,17 +62,6 @@ struct UnkTimelineTrackTable_ovb0089 {
 };
 
 void fn_7100a2d678(UnkTimelineTrackTable_ovb0089* self, u32 n);
-
-// A request's mode (passed by value, through memory).
-struct UnkFlags_7101176ea8 {
-    u32 value;
-    UnkFlags_7101176ea8(u32 v) : value(v) {}
-    UnkFlags_7101176ea8(const UnkFlags_7101176ea8& o) : value(o.value) {}
-    UnkFlags_7101176ea8& operator=(const UnkFlags_7101176ea8& o) {
-        value = o.value;
-        return *this;
-    }
-};
 
 // What fn_710070dffc is given: the action, its mode, a blend time, a start, a variant index and a mask.
 struct UnkAnimRequest {

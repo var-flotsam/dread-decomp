@@ -9,6 +9,7 @@
 #include "game/UnkGameManager.h"
 #include "game/UnkTU2553.h"
 #include "game/UnkTUProperty.h"
+#include "game/UnkUsableValue_b48.h"
 #include "types.h"
 #include "game/UnkTypedValue.h"
 
@@ -25,11 +26,6 @@ static inline void SetSectionBool(CBlackboard* blackboard, const CStrId& section
     }
 }
 
-struct UnkWeightValue_laca57c {
-    UnkPropertyName name;
-    u64 field_0x8;
-};
-
 struct UnkWeightState_laca57c {
     u8 pad_0x0[0x10];
     s32 state;
@@ -39,7 +35,7 @@ struct UnkWeightSave_laca57c {
     u8 pad_0x0[0x140];
     UnkWeightState_laca57c* field_0x140;
     u8 pad_0x148[0x210 - 0x148];
-    UnkWeightValue_laca57c* values;
+    UnkUsableValue_b48* values;
     u64* keys;
     u32 count;
 };
@@ -62,7 +58,7 @@ void fn_7100aca57c(UnkSmOwner_b61<0x130>* owner) {
                 break;
         }
     }
-    UnkWeightValue_laca57c* values = self->values;
+    UnkUsableValue_b48* values = self->values;
     bool opened = self->field_0x140 && self->field_0x140->state == 2;
     SetSectionBool(blackboard, section_id, &values[index].name, &opened);
 }

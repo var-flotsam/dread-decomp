@@ -19,6 +19,7 @@
 #include "game/UnkTU2557.h"
 #include "game/UnkTUProperty.h"
 #include "game/UnkTypedValue.h"
+#include "game/UnkUsableValue_b48.h"
 #include "types.h"
 
 using base::global::CRntString;
@@ -31,14 +32,9 @@ extern template void base::refl_DeferredInvoke<UnkClone_fn_710082d0ac, u64>(UnkT
 // The unit's listeners (built by its static initialiser).
 struct UnkLinkGroups;
 
-struct UnkTrainValue_la99e70 {
-    UnkPropertyName name;
-    u64 field_0x8;
-};
-
 struct UnkTrainUsable_la99e70 {
     u8 pad_0x0[0x4d0];
-    UnkTrainValue_la99e70* values;  // 0x4d0
+    UnkUsableValue_b48* values;  // 0x4d0
     u64* keys;  // 0x4d8
     u32 count;  // 0x4e0
     u8 pad_0x4e4[0x64];
@@ -109,7 +105,7 @@ void CTrainUsableComponent_SetLoadingScreenAndTravelToTarget(UnkTrainUsable_la99
                     break;
             }
         }
-        UnkTrainValue_la99e70* values = self->values;
+        UnkUsableValue_b48* values = self->values;
         bool used = true;
         SetSectionBool(blackboard, section_id, &values[index].name, &used);
     }

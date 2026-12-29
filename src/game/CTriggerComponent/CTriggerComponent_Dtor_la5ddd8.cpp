@@ -11,6 +11,7 @@
 #include "game/UnkComponent.h"
 #include "game/UnkTU2506.h"
 #include "game/UnkTU365.h"
+#include "game_s2/UnkRefObject.h"
 #include "types.h"
 
 using base::global::CRntString;
@@ -18,21 +19,13 @@ using base::global::CStrId;
 
 // The collision manager (as src/game/CBreakableTileGroup_Reset_b49.cpp declares it).
 
-// A reference-counted object, deleted through its vtable slot at +0x10 when the last reference goes.
-struct UnkTriggerRefTarget {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10();
-    u32 ref_count;
-};
-
 // A record of the inline array at +0x64: a counted reference and two words.
 struct __attribute__((packed)) UnkTriggerRecord_la5ddd8 {
-    UnkTriggerRefTarget* target;
+    UnkRefObject* target;
     u8 pad_0x8[0x10];
 
     void Release() {
-        if (UnkTriggerRefTarget* t = target) {
+        if (UnkRefObject* t = target) {
             if (--t->ref_count == 0)
                 t->vf_0x10();
         }

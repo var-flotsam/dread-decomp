@@ -14,6 +14,7 @@
 #include "game/GUI/UnkGuiObjectSub_0x118.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkGuiDisplayObject.h"
+#include "game/UnkRefSlot_b49a3.h"
 #include "game/UnkTU32.h"
 #include "game/sound/SGUISoundEventsSelector.h"
 #include "game_s2/WeakHandle.h"
@@ -166,18 +167,6 @@ void fn_7100afd4c0(UnkMarkersDialog_ovb0124* self) {
 
 struct UnkIdPair;
 
-// A counted reference released (not cleared) on destruction.
-struct UnkMarkersRef_ovb0124 {
-    UnkRefObject* ptr;
-
-    ~UnkMarkersRef_ovb0124() {
-        if (UnkRefObject* p = ptr) {
-            if (--p->ref_count == 0)
-                p->vf_0x10();
-        }
-    }
-};
-
 // An array of counted references.
 struct UnkMarkersRefs_ovb0124 {
     UnkRefObject** data;
@@ -228,7 +217,7 @@ struct UnkMarkersIdPair_ovb0124 {
 struct UnkMarkersDialogFull_ovb0124 {
     void** vtable;
     u8 pad_0x8[0x228];
-    UnkMarkersRef_ovb0124 refs_0x230[6];  // 0x230
+    UnkRefSlot_b49a3 refs_0x230[6];  // 0x230
     UnkMarkersRefs_ovb0124 list;  // 0x260
     base::UnkStrIdMember name;    // 0x288
     u8 pad_0x290[0x10];
@@ -248,6 +237,6 @@ void fn_7100afc540(UnkMarkersDialogFull_ovb0124* self) {
     self->name.~UnkStrIdMemberOf();
     self->list.~UnkMarkersRefs_ovb0124();
     for (s32 i = 5; i >= 0; --i)
-        self->refs_0x230[i].~UnkMarkersRef_ovb0124();
+        self->refs_0x230[i].~UnkRefSlot_b49a3();
     fn_71011d8e90(reinterpret_cast<UnkGuiContainer_l1d8e90*>(self));
 }

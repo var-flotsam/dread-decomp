@@ -2,12 +2,8 @@
 // down in x and sets its y to one of the target's two values (+0x614 while the id at +0x14708 is 0
 // or 0x7fffffff, else +0x618).
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "base/math/CVector.h"
 #include "types.h"
-
-struct UnkTakumakuPoint_b45a2 {
-    f32 x;
-    f32 y;
-};
 
 struct UnkTakumakuTarget2_b45a2 {
     u8 pad_0x0[0x614];
@@ -22,7 +18,10 @@ struct UnkTakumakuAI2_b45a2 {
     s32 id;  // 0x14708
 };
 
-void fn_71006d5da4(UnkTakumakuAI2_b45a2* self, UnkTakumakuPoint_b45a2* point) {
+struct UnkTakumakuPoint_b45a2;
+
+void fn_71006d5da4(UnkTakumakuAI2_b45a2* self, UnkTakumakuPoint_b45a2* p) {
+    base::math::CVector2D* point = reinterpret_cast<base::math::CVector2D*>(p);
     if (!self->target)
         return;
     point->x -= 60.0f;

@@ -7,6 +7,7 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkFade_b0242.h"
 #include "game/UnkGuiDisplayObject.h"
+#include "game/UnkResult_0x18_gdo.h"
 #include "types.h"
 
 struct UnkValueSet_gdc {
@@ -19,11 +20,6 @@ struct UnkValueSource_gdc {
     UnkValueSet_gdc* set;
     u8 unk_0x10[4];
     s32 kind;
-};
-
-struct UnkResult_0x18_gdc {
-    u64 empty[2];
-    u64 kind_and_flag;
 };
 
 struct UnkGuiOwner_gdc {
@@ -41,7 +37,7 @@ static inline f32 PickArg_gdc(UnkValueSource_gdc* src) {
 }
 
 template <u32 Index, f32 UnkFadeColor_b0242::*Channel>
-static inline UnkResult_0x18_gdc SetValue_gdc(UnkGuiOwner_gdc* owner,
+static inline UnkResult_0x18_gdo SetValue_gdc(UnkGuiOwner_gdc* owner,
                                               UnkValueSource_gdc** source) {
     UnkValueSource_gdc* src = *source;
     UnkGuiDisplayObject* target = owner->target;
@@ -60,20 +56,20 @@ static inline UnkResult_0x18_gdc SetValue_gdc(UnkGuiOwner_gdc* owner,
         target->field_0x183 = true;
         target->field_0x144 |= 0x20;
     }
-    UnkResult_0x18_gdc result = {};
+    UnkResult_0x18_gdo result = {};
     result.kind_and_flag = 0x100000002;
     return result;
 }
 
-UnkResult_0x18_gdc fn_71011d52ac(void*, UnkGuiOwner_gdc* owner, UnkValueSource_gdc** source) {
+UnkResult_0x18_gdo fn_71011d52ac(void*, UnkGuiOwner_gdc* owner, UnkValueSource_gdc** source) {
     return SetValue_gdc<0, &UnkFadeColor_b0242::r>(owner, source);
 }
-UnkResult_0x18_gdc fn_71011d53b0(void*, UnkGuiOwner_gdc* owner, UnkValueSource_gdc** source) {
+UnkResult_0x18_gdo fn_71011d53b0(void*, UnkGuiOwner_gdc* owner, UnkValueSource_gdc** source) {
     return SetValue_gdc<1, &UnkFadeColor_b0242::g>(owner, source);
 }
-UnkResult_0x18_gdc fn_71011d54b4(void*, UnkGuiOwner_gdc* owner, UnkValueSource_gdc** source) {
+UnkResult_0x18_gdo fn_71011d54b4(void*, UnkGuiOwner_gdc* owner, UnkValueSource_gdc** source) {
     return SetValue_gdc<2, &UnkFadeColor_b0242::b>(owner, source);
 }
-UnkResult_0x18_gdc fn_71011d55b8(void*, UnkGuiOwner_gdc* owner, UnkValueSource_gdc** source) {
+UnkResult_0x18_gdo fn_71011d55b8(void*, UnkGuiOwner_gdc* owner, UnkValueSource_gdc** source) {
     return SetValue_gdc<3, &UnkFadeColor_b0242::a>(owner, source);
 }

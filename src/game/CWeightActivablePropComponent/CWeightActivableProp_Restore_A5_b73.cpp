@@ -8,21 +8,16 @@
 #include "game/CWeightActivablePropComponent.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTU2553.h"
-#include "game/UnkTUProperty.h"
+#include "game/UnkUsableValue_b48.h"
 #include "types.h"
 
 using base::global::CStrId;
-
-struct UnkPropValue_A5_b73 {
-    UnkPropertyName name;
-    u64 field_0x8;
-};
 
 struct UnkPropRestore_A5_b73 {
     u8 pad_0x0[0x130];
     UnkSmMachine_A5_b73 machine;
     u8 pad_0x1e0[0x210 - 0x1e0];
-    UnkPropValue_A5_b73* values;
+    UnkUsableValue_b48* values;
     u64* keys;
     u32 count;
 };
