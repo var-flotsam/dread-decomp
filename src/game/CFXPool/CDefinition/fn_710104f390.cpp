@@ -4,6 +4,7 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflValue.h"
+#include "game/UnkDefIterValue.h"
 #include "types.h"
 
 using base::reflection::CType;
@@ -11,20 +12,9 @@ using base::reflection::UnkReflValue;
 
 extern const CType g_unk_71729fdbd0 __attribute__((visibility("hidden")));  // CFXPool::CDefinition's type
 
-struct UnkFxDefIterValue {
-    u64 unk_0x0;
-    union {
-        u8 value[0x10];
-        void* ref;
-    };
-    s32 state;
-
-    void* Get() { return state == 2 ? ref : value; }
-};
-
 struct UnkFxDefArgument {
     u8 unk_0x0[8];
-    UnkFxDefIterValue* field_0x8;
+    UnkDefIterValue<0x10>* field_0x8;
 };
 
 static inline UnkReflValue GetDefinition(UnkFxDefArgument* argument) {

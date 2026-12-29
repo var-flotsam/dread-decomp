@@ -24,6 +24,7 @@
 #include "game/UnkActor.h"
 #include "game/UnkCollisionRecord.h"
 #include "game/UnkCommanderAI_l42c1f0.h"
+#include "game/UnkMinMaxBox2D.h"
 #include "game/UnkPlanarPoint.h"
 #include "game/UnkTU2702.h"
 #include "game/behaviortree/CSwitchBetweenAIModesAction.h"
@@ -47,26 +48,21 @@ extern base::global::CStrId g_unk_71726c7f78 __attribute__((visibility("hidden")
 extern const CVector3D g_unk_71016494f8 __attribute__((visibility("hidden")));
 extern const CVector3D g_unk_7101649504 __attribute__((visibility("hidden")));
 
-struct UnkPlaneBox_l43559c {
-    CVector2D min;
-    CVector2D max;
-
-    bool Contains(const CVector2D& p) const {
-        return p.x >= min.x && p.x <= max.x && p.y >= min.y && p.y <= max.y;
-    }
-};
+static inline bool Contains(const UnkMinMaxBox2D& box, CVector2D p) {
+    return p.x >= box.min.x && p.x <= box.max.x && p.y >= box.min.y && p.y <= box.max.y;
+}
 
 // The collision object the target must be in.
 struct UnkKiStrikeZone_l43559c {
     void** vtable;
     u8 pad_0x8[0x40 - 0x8];
-    UnkPlaneBox_l43559c box;  // 0x40
+    UnkMinMaxBox2D box;  // 0x40
     u8 pad_0x50[0x60 - 0x50];
     bool stale;  // 0x60: the box needs a refresh
     u8 pad_0x61[0x158 - 0x61];
     void* shape;  // 0x158
 
-    const UnkPlaneBox_l43559c& Bounds() {
+    const UnkMinMaxBox2D& Bounds() {
         if (stale)
             reinterpret_cast<void (*)(UnkKiStrikeZone_l43559c*)>(vtable[0x98 / 8])(this);
         return box;
@@ -199,7 +195,7 @@ void fn_710043559c(CChozoCommanderKiStrikeAttack* self, f32 dt) {
                     UnkKiStrikeZone_l43559c* zone;
                     if (Dot(Direction(position, Position(OwnerActor(self))), Forward(OwnerActor(self))) > 0.7f ||
                         ((zone = StrikeZone(OwnerActor(self))) && zone->shape &&
-                         zone->Bounds().Contains(UnkPlanarPoint(position))) ||
+                         Contains(zone->Bounds(), UnkPlanarPoint(position))) ||
                         strike) {
                         auto* melee = static_cast<UnkMeleeComponent*>(target->field_0x2f8);
                         if (melee && fn_710092b604(melee) &&

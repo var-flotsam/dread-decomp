@@ -1,7 +1,7 @@
 // CMagmaKraidPistonPlatformComponent's unit: the constructor: the component base, a member at +0x40, four
 // value holders (1 to 4) and a listener, then the default values.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
-#include "base/StateMachine.h"
+#include "base/UnkCallbackStateFields.h"
 #include "base/core/CBaseObject.h"
 #include "game/CAbilityGhostAura.h"
 #include "game/CComponent.h"
@@ -18,22 +18,6 @@ struct UnkKraidMember_l9195c4 {
     u32 field_0x20;
 };
 
-struct UnkKraidHolder_l9195c4 {
-    char* vtable;
-    void* owner;
-    u32 id;
-    u64 field_0x18;
-    u64 field_0x20;
-    u32 field_0x28;
-    u32 field_0x2c;
-    base::StateCallback field_0x30;
-    base::StateCallback field_0x40;
-    base::StateCallback field_0x50;
-    u64 field_0x60;
-    u64 field_0x68;
-};
-static_assert(sizeof(UnkKraidHolder_l9195c4) == 0x70, "holder size");
-
 struct UnkKraidPistonPlatform_l9195c4 {
     char* vtable;
     u8 pad_0x8[0x38];
@@ -42,7 +26,7 @@ struct UnkKraidPistonPlatform_l9195c4 {
     u32 field_0xe4;
     u16 field_0xe8;
     u8 pad_0xea[6];
-    UnkKraidHolder_l9195c4 holders[4];  // 0xf0
+    UnkCallbackStateFields holders[4];  // 0xf0
     u32 field_0x2b0;
     u8 pad_0x2b4[4];
     void** listener_vtable;  // 0x2b8
@@ -53,14 +37,14 @@ struct UnkKraidPistonPlatform_l9195c4 {
 static_assert(__builtin_offsetof(UnkKraidPistonPlatform_l9195c4, holders) == 0xf0, "layout");
 static_assert(__builtin_offsetof(UnkKraidPistonPlatform_l9195c4, listener_vtable) == 0x2b8, "layout");
 
-static inline void InitHolder(UnkKraidHolder_l9195c4* holder, u32 id) {
+static inline void InitHolder(UnkCallbackStateFields* holder, u32 id) {
     holder->owner = nullptr;
     holder->id = id;
     holder->field_0x18 = 0;
     holder->field_0x20 = 0;
     holder->field_0x28 = 2;
     holder->field_0x2c = 1;
-    holder->vtable = g_unk_7101a81d90 + 0x10;
+    holder->vtable = reinterpret_cast<void**>(g_unk_7101a81d90 + 0x10);
     holder->field_0x30 = {nullptr, nullptr};
     holder->field_0x40 = {nullptr, nullptr};
     holder->field_0x50 = {nullptr, nullptr};

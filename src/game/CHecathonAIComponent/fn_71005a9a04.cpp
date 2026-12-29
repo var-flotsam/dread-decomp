@@ -4,6 +4,7 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/CountedRef.h"
 #include "game/CCharClassHecathonAIComponent.h"
+#include "game/CGameLink.h"
 #include "game/CHecathonAIComponent.h"
 #include "game/UnkBehaviorTree.h"
 #include "game/UnkManager_71726af468.h"
@@ -11,6 +12,7 @@
 #include "game_s2/WeakHandle.h"
 #include "types.h"
 
+struct CActor;
 struct UnkActor;
 struct UnkNodeSet_b43a1;
 void fn_71005ac8f4(UnkNodeSet_b43a1* self, u64 v);
@@ -28,39 +30,25 @@ struct UnkHecathonTunable_l5a9a04 {
     f32 field_0x64;
 };
 
-// A handle to an actor, resolved from its reflected source on first use.
-struct UnkHecathonLink_l5a9a04 {
-    u8 pad_0x0[0x8];
-    u8 source[0x28];
-    u32 state;
-    u32 pad_0x34;
-    base::CountedRef handle;
-
-    WeakHandle* Handle() {
-        if (state == 1) {
-            {
-                UnkRefPtr fresh = fn_710023b580(source);
-                fn_7100234f78(&handle, reinterpret_cast<const base::CountedRef*>(&fresh));
-            }
-            state = 2;
+// The actor of a link resolved from its path on first use.
+static inline UnkActor* Actor(CGameLink<CActor>& link) {
+    if (link.state == 1) {
+        {
+            UnkRefPtr fresh = fn_710023b580(&link.path);
+            fn_7100234f78(&link.handle, reinterpret_cast<const base::CountedRef*>(&fresh));
         }
-        return reinterpret_cast<WeakHandle*>(handle.ptr);
+        link.state = 2;
     }
-
-    UnkActor* Actor() {
-        WeakHandle* h = Handle();
-        return h ? reinterpret_cast<UnkActor*>(h->target) : nullptr;
-    }
-};
-static_assert(sizeof(UnkHecathonLink_l5a9a04) == 0x40, "layout");
+    return reinterpret_cast<UnkActor*>(link.Target());
+}
 
 struct UnkHecathonAI_l5a9a04 {
     u8 pad_0x0[0x30];
     u64 owner;  // 0x30
     u8 pad_0x38[0x146d8 - 0x38];
-    UnkHecathonLink_l5a9a04 first_link;   // 0x146d8
+    CGameLink<CActor> first_link;   // 0x146d8
     u8 pad_0x14718[0x8];
-    UnkHecathonLink_l5a9a04 second_link;  // 0x14720
+    CGameLink<CActor> second_link;  // 0x14720
     u8 pad_0x14760[0x1477c - 0x14760];
     f32 field_0x1477c;
     f32 field_0x14780;
@@ -110,12 +98,12 @@ void fn_71005a9a04(UnkHecathonAI_l5a9a04* self) {
         g_unk_71726af468 = m;
     }
     fn_71005ac8f4(reinterpret_cast<UnkNodeSet_b43a1*>(m->field_0x2b8), self->owner);
-    if (self->first_link.Actor() && fn_7100382150(self->first_link.Actor())) {
-        auto* found = reinterpret_cast<UnkWeakTarget*>(fn_7100382150(self->first_link.Actor()));
+    if (Actor(self->first_link) && fn_7100382150(Actor(self->first_link))) {
+        auto* found = reinterpret_cast<UnkWeakTarget*>(fn_7100382150(Actor(self->first_link)));
         AssignRef(&self->first, GetWeakHandle(found));
     }
-    if (self->second_link.Actor() && fn_7100382150(self->second_link.Actor())) {
-        auto* found = reinterpret_cast<UnkWeakTarget*>(fn_7100382150(self->second_link.Actor()));
+    if (Actor(self->second_link) && fn_7100382150(Actor(self->second_link))) {
+        auto* found = reinterpret_cast<UnkWeakTarget*>(fn_7100382150(Actor(self->second_link)));
         AssignRef(&self->second, GetWeakHandle(found));
     }
 

@@ -5,25 +5,14 @@
 
 #include "base/global/CRntVector.h"
 #include "game/CWeaponMovement.h"
+#include "game/UnkBombHitData_ovb0078.h"
+#include "game/UnkBombHitSource_ovb0078.h"
 #include "game/UnkBombRequest_ovb0078.h"
 #include "game/UnkTU1370.h"
 #include "game/UnkXformNode.h"
 #include "types.h"
 
-struct UnkPbHitSource_laaeb6c {
-    u8 pad_0x0[0x10];
-    void* field_0x10;
-};
-
-struct UnkPbHitData_laaeb6c {
-    UnkPbHitSource_laaeb6c* source;
-    u8 pad_0x8[0xc];
-    base::math::Vector3 point;  // 0x14
-    u8 pad_0x20[0xc];
-    base::math::Vector3 normal;  // 0x2c
-    u8 pad_0x38[4];
-    u8 flags;  // 0x3c
-};
+struct UnkPbHitData_laaeb6c;
 
 struct UnkPbOwner_laaeb6c {
     u8 pad_0x0[0x44];
@@ -54,9 +43,9 @@ struct UnkPbReceiver_laaeb6c {
         return reinterpret_cast<s32 (*)(UnkPbReceiver_laaeb6c*, UnkBombRequest_ovb0078*)>(vtable[0x188 / 8])(
             this, request);
     }
-    s32 vf_0x190(UnkPbOwner_laaeb6c* owner, UnkBombRequest_ovb0078* request, UnkPbHitData_laaeb6c* hit) {
+    s32 vf_0x190(UnkPbOwner_laaeb6c* owner, UnkBombRequest_ovb0078* request, UnkBombHitData_ovb0078* hit) {
         return reinterpret_cast<s32 (*)(UnkPbReceiver_laaeb6c*, UnkPbOwner_laaeb6c*, UnkBombRequest_ovb0078*,
-                                        UnkPbHitData_laaeb6c*)>(vtable[0x190 / 8])(this, owner, request, hit);
+                                        UnkBombHitData_ovb0078*)>(vtable[0x190 / 8])(this, owner, request, hit);
     }
 };
 
@@ -74,7 +63,7 @@ struct UnkPbCollideMovement_laaeb6c;
 struct UnkPbCollideMovementVtbl_laaeb6c {
     void* slots[0x2a8 / 8];
     void (*vf_0x2a8)(UnkPbCollideMovement_laaeb6c* self, UnkPbTargetActor_laaeb6c* actor,
-                     UnkPbHitData_laaeb6c* hit);
+                     UnkBombHitData_ovb0078* hit);
 };
 
 struct UnkPbCollideMovement_laaeb6c {
@@ -108,7 +97,8 @@ static inline bool HasPoint(const base::global::CRntVector<base::math::Vector3>&
 
 // NON_MATCHING(minor): the same instructions in another order or with other registers; proved equivalent by tools/equiv_test.py.
 void fn_7100aaeb6c(UnkPbCollideMovement_laaeb6c* self, UnkPbTargetActor_laaeb6c* actor, const base::math::Vector3* pos,
-                   void*, UnkPbHitData_laaeb6c* hit) {
+                   void*, UnkPbHitData_laaeb6c* hit_data) {
+    UnkBombHitData_ovb0078* hit = reinterpret_cast<UnkBombHitData_ovb0078*>(hit_data);
     bool handled = fn_7100ac79d8(self, actor, hit);
     UnkPbReceiver_laaeb6c* receiver = actor->field_0x1b8;
     bool fresh = receiver && receiver->field_0x54 >= receiver->field_0x50 && !HasPoint(self->points, *pos);

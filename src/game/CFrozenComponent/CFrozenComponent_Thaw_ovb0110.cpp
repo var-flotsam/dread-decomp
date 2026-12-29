@@ -9,6 +9,7 @@
 #include "game/CAbilityGhostAura.h"
 #include "game/CAnimationComponent.h"
 #include "game/CFrozenComponent.h"
+#include "game/UnkAnimTreeNodeMap.h"
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkAnimationListenerView.h"
 #include "game/UnkComponent.h"
@@ -27,17 +28,9 @@ struct UnkSmOwner_A5_b62;  // src/game/UnkStateMachineUpdateA5_b62.cpp
 
 struct UnkLayerNode;
 
-// The animation's tree nodes by name (parallel key and value arrays).
-struct UnkFrozenNodeMap_ov110 {
-    u8 pad_0x0[0x78];
-    base::reflection::ReflectedObject** values;  // 0x78
-    StringPoolEntry** keys;                      // 0x80
-    u32 count;                                 // 0x88
-};
-
-static inline base::reflection::ReflectedObject** Find_ov110(UnkFrozenNodeMap_ov110* map, StringPoolEntry* const& key) {
+static inline base::reflection::ReflectedObject** Find_ov110(UnkAnimTreeNodeMap* map, StringPoolEntry* const& key) {
     for (u32 i = 0; i < map->count; ++i)
-        if (map->keys[i] == key)
+        if (map->keys[i] == reinterpret_cast<u64>(key))
             return &map->values[i];
     return &map->values[map->count];
 }
@@ -140,7 +133,8 @@ void CFrozenComponent_SetBlendLayerNodeWeight(CFrozenComponent2* component, f32 
         if (track.data != &pool->empty && blend.data != &pool->empty) {
             UnkAnimationComponent* animation = self->owner->animation;
             if (animation) {
-                UnkFrozenNodeMap_ov110* map = reinterpret_cast<UnkFrozenNodeMap_ov110*>(animation->field_0x40);
+                // The animation's tree nodes by name (parallel key and value arrays).
+                UnkAnimTreeNodeMap* map = reinterpret_cast<UnkAnimTreeNodeMap*>(animation->field_0x40);
                 base::reflection::ReflectedObject** it = Find_ov110(map, blend.data);
                 if (it != &map->values[map->count]) {
                     base::reflection::ReflectedObject* node = *it;

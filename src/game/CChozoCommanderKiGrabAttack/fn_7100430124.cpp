@@ -3,6 +3,7 @@
 // entries (numbered 1 to 7) and two zeroed arrays of 2D vectors.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/CVector.h"
+#include "base/reflection/CTypedValue.h"
 #include "game/CAbilityGhostAura.h"
 #include "game/CChozoCommanderKiGrabAttack.h"
 #include "types.h"
@@ -25,28 +26,21 @@ struct UnkKiGrabListener_l430124 {
     }
 };
 
-struct UnkKiGrabValue_l430124 {
-    void* field_0x0;
-    const char* type;
-    u32 kind;
-    u32 field_0x14;
-};
-
 struct UnkKiGrabEntry_l430124 {
     void** vtable;
     u64 field_0x8;
     u32 index;
     u32 pad_0x14;
-    UnkKiGrabValue_l430124 value;
+    base::reflection::CTypedValue value;
     u64 block[8];
 
     void Init(u32 i) {
         field_0x8 = 0;
         index = i;
-        value.field_0x0 = nullptr;
+        value.data = nullptr;
         value.type = nullptr;
-        value.kind = 2;
-        value.field_0x14 = 1;
+        value.alloc_flags = 2;
+        value.by_reference = 1;
         vtable = g_unk_7101a35c40 + 2;
         for (int k = 0; k < 8; k++)
             block[k] = 0;
