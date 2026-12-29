@@ -5,33 +5,12 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "game/UnkRenderManager.h"
-#include "game/UnkSoundIdInstance.h"
+#include "game/UnkSoundIdListNode.h"
+#include "game/UnkSoundIdRef.h"
 #include "game/UnkTU287.h"
 #include "game/UnkTU324.h"
 #include "types.h"
 #include "base/UnkLinkedList.h"
-
-struct UnkSoundIdRef_ovb0221 {
-    UnkSoundIdInstance* ptr;
-
-    UnkSoundIdRef_ovb0221(const UnkSoundIdRef_ovb0221& other) : ptr(other.ptr) {
-        if (ptr)
-            __atomic_fetch_add(&ptr->ref_count, 1, __ATOMIC_SEQ_CST);
-    }
-    ~UnkSoundIdRef_ovb0221() {
-        if (UnkSoundIdInstance* p = ptr) {
-            __atomic_fetch_sub(&p->ref_count, 1, __ATOMIC_SEQ_CST);
-            if (__builtin_expect(__atomic_load_n(&p->ref_count, __ATOMIC_SEQ_CST) == 0, 1))
-                p->vf_0x10();
-        }
-    }
-};
-
-struct UnkSoundIdListNode_ovb0221 {
-    u32 key;
-    UnkSoundIdRef_ovb0221 ref;
-    UnkSoundIdListNode_ovb0221* next;
-};
 
 struct UnkRefObj_7100f011c4;
 struct UnkSoundIdRegistry;
@@ -45,7 +24,7 @@ struct UnkSoundIdItemHolder {
 
 struct UnkVideoManager_f00600 {
     u8 pad_0x0[0x80];
-    base::UnkLinkedList<UnkSoundIdListNode_ovb0221> field_0x80;
+    base::UnkLinkedList<UnkSoundIdListNode> field_0x80;
     u8 pad_0xa8[0x60];
     UnkSoundIdItemHolder* field_0x108;
     UnkSoundIdItemHolder* field_0x110;
@@ -56,9 +35,9 @@ struct UnkVideoManager_f00600 {
 
 void fn_7100f00600(UnkVideoManager* manager) {
     auto* self = reinterpret_cast<UnkVideoManager_f00600*>(manager);
-    UnkSoundIdListNode_ovb0221* node = self->field_0x80.head;
+    UnkSoundIdListNode* node = self->field_0x80.head;
     while (node) {
-        UnkSoundIdRef_ovb0221 ref = node->ref;
+        UnkSoundIdRef ref = node->ref;
         fn_710021fafc(reinterpret_cast<UnkRefObj_7100f011c4*>(ref.ptr));
         node = node->next;
     }

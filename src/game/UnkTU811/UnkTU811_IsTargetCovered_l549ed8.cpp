@@ -9,6 +9,7 @@
 #include "game/CCharClassAIComponent.h"
 #include "game/CSamusMagnetGloveMovementState/CParams.h"
 #include "game/UnkActor.h"
+#include "game/UnkAirMoveState_B71a6.h"
 #include "game/UnkNavMeshManager.h"
 #include "game/UnkSweep2D.h"
 #include "game/UnkTU1501.h"
@@ -21,12 +22,6 @@
 using base::math::CVector2D;
 using base::math::CVector3D;
 
-struct UnkMoveState_l549ed8 {
-    void* vtable;
-    u8 pad_0x8[0x8];
-    s32 id;  // 0x10
-};
-
 struct UnkMove_l549ed8;
 struct UnkMoveVtable_l549ed8 {
     u8 pad_0x0[0x3b8];
@@ -36,9 +31,9 @@ struct UnkMoveVtable_l549ed8 {
 struct UnkMove_l549ed8 {
     UnkMoveVtable_l549ed8* vtable;
     u8 pad_0x8[0x2d08 - 0x8];
-    UnkMoveState_l549ed8* current;  // 0x2d08
+    UnkAirMoveState_B71a6* current;  // 0x2d08
     u8 pad_0x2d10[0x2d18 - 0x2d10];
-    base::UnkCountedArray<UnkMoveState_l549ed8*, 15> states;  // 0x2d18
+    base::UnkCountedArray<UnkAirMoveState_B71a6*, 15> states;  // 0x2d18
 };
 
 // The target's component at +0x1f0: its flag says whether the target can be looked for at all.
@@ -164,7 +159,7 @@ inline CVector3D Position_l549ed8(const UnkActor* actor) {
 static inline bool Near(f32 a, f32 b) { return a - 0.001f <= b && a + 0.001f >= b; }
 
 // Whether there is a state and it is the current one.
-static inline bool IsCurrent(const UnkMoveState_l549ed8* state, const UnkMoveState_l549ed8* current) {
+static inline bool IsCurrent(const UnkAirMoveState_B71a6* state, const UnkAirMoveState_B71a6* current) {
     return state && current == state;
 }
 
@@ -180,7 +175,7 @@ bool fn_7100549ed8(UnkEmmyAI_l549ed8* self) {
         const u32 id = fn_71009a60fc();
         if (id > 14)
             return false;
-        UnkMoveState_l549ed8* state = base::FindState(move->states, id);
+        UnkAirMoveState_B71a6* state = base::FindState(move->states, id);
         if (!IsCurrent(state, move->current))
             return false;
         void* hold = fn_71009ad440(reinterpret_cast<UnkHangMoveState_A6_b70*>(state));

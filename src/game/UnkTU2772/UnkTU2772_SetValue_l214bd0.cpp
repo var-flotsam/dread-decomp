@@ -2,6 +2,7 @@
 // and, if the mixer is on, refreshes every item and the main bank.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <nn/os.h>
+#include "game/UnkAtkListLink_b0148.h"
 #include "game/UnkTU99.h"
 #include "types.h"
 
@@ -18,14 +19,9 @@ UnkAtkCmd_b0151* fn_71012279f8(UnkAtkCmdQueue_b0151* queue, u32 size, u32 align,
 void fn_7101227fb8(UnkAtkCmdQueue_b0151* queue, UnkAtkCmd_b0151* cmd);
 void fn_7101236ba0(void* item);
 
-struct UnkAtkLink_b0151 {
-    UnkAtkLink_b0151* prev;
-    UnkAtkLink_b0151* next;
-};
-
 struct UnkAtkItem_b0151 {
     u8 pad_0x0[0x40];
-    UnkAtkLink_b0151 link;  // 0x40
+    UnkAtkListLink_b0148 link;  // 0x40
 };
 
 struct UnkAtkMixer_b0151 {
@@ -33,7 +29,7 @@ struct UnkAtkMixer_b0151 {
     u32 values[1];  // 0xe0
     u8 pad_0xe4[0x558 - 0xe4];
     u8 bank[0x338];  // 0x558
-    UnkAtkLink_b0151 items;  // 0x890
+    UnkAtkListLink_b0148 items;  // 0x890
     u8 pad_0x8a0[0x950 - 0x8a0];
     bool on;  // 0x950
 };
@@ -48,7 +44,7 @@ static inline nn::os::MutexType* AtkLock_b0151() {
     return &static_cast<UnkAtkGlobals_b0151*>(fn_71001039f8())->lock;
 }
 
-static inline UnkAtkItem_b0151* ItemOf_b0151(UnkAtkLink_b0151* link) {
+static inline UnkAtkItem_b0151* ItemOf_b0151(UnkAtkListLink_b0148* link) {
     return reinterpret_cast<UnkAtkItem_b0151*>(reinterpret_cast<u8*>(link) - __builtin_offsetof(UnkAtkItem_b0151, link));
 }
 
@@ -71,7 +67,7 @@ static inline void SetValue(UnkAtkMixer_b0151* self, u32 value, u32 index) {
     if (!self->on)
         return;
     nn::os::LockMutex(AtkLock_b0151());
-    for (UnkAtkLink_b0151* it = self->items.next; it != &self->items; it = it->next)
+    for (UnkAtkListLink_b0148* it = self->items.next; it != &self->items; it = it->next)
         fn_7101236ba0(ItemOf_b0151(it));
     nn::os::UnlockMutex(AtkLock_b0151());
     fn_7101236ba0(self->bank);

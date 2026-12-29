@@ -2,25 +2,20 @@
 // and, when the owner has a target and its AI component a navigation, hands the navigation a kind-5
 // parameter block that faces the side the target is on.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "base/math/CVector.h"
 #include "game/UnkAIComponent.h"
 #include "game/UnkActor.h"
 #include "game/UnkAttack.h"
 #include "game_s2/UnkParams.h"
 #include "types.h"
 
-struct UnkFacing_l46a510 {
-    f32 x;
-    f32 y;
-    f32 z;
-};
-
-extern const UnkFacing_l46a510 g_unk_71016497a0 __attribute__((visibility("hidden")));
-extern const UnkFacing_l46a510 g_unk_71016497ac __attribute__((visibility("hidden")));
+extern const base::math::CVector3D g_unk_71016497a0 __attribute__((visibility("hidden")));
+extern const base::math::CVector3D g_unk_71016497ac __attribute__((visibility("hidden")));
 
 // The kind-5 block with a facing at +0x8 and its flag at +0x14.
 struct UnkParams5Facing_l46a510 {
     void** vtable;
-    UnkFacing_l46a510 facing;  // 0x8
+    base::math::CVector3D facing;  // 0x8
     u8 field_0x14;
     u8 pad_0x15[3];
     u32 field_0x18;

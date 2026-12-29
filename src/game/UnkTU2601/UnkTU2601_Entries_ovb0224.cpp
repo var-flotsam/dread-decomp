@@ -113,12 +113,6 @@ struct UnkEntryMap_ovb0224 {
     UnkEntryNode_ovb0224* head;
 };
 
-struct UnkStrDataHash_ovb0224 {
-    u8 unk_0x0[0x30];
-    u32 hash_lo;
-    u32 hash_hi;
-};
-
 UnkEntryNode_ovb0224* fn_7100f87368(UnkEntryMap_ovb0224* self, const CStrId* key, UnkEntry_ovb0224* value) {
     UnkEntryNode_ovb0224* node = (UnkEntryNode_ovb0224*)self->allocator->Allocate(sizeof(UnkEntryNode_ovb0224), 8, self->flags);
     if (node) {
@@ -144,10 +138,7 @@ UnkEntryNode_ovb0224* fn_7100f87368(UnkEntryMap_ovb0224* self, const CStrId* key
 static inline UnkEntryNode_ovb0224** FindSlot_ovb0224(UnkEntryMap_ovb0224* self, const CStrId* key) {
     UnkEntryNode_ovb0224** slot = nullptr;
     if (self->bucket_used) {
-        const UnkStrDataHash_ovb0224* d = reinterpret_cast<const UnkStrDataHash_ovb0224*>(key->data);
-        u32 hash = d->hash_lo;
-        hash ^= d->hash_hi;
-        u32 index = hash % self->bucket_count;
+        u32 index = key->data->Hash() % self->bucket_count;
         slot = &self->buckets[index];
     }
     // keeps the null slot of an empty table from being assumed away (the callers read it unchecked)

@@ -6,14 +6,10 @@
 #include "base/reflection/UnkClassGetters.h"
 #include "game/CModelUpdaterComponent.h"
 #include "game/UnkAnimationComponent.h"
+#include "game/UnkBox3.h"
 #include "game/UnkTU2702.h"
 #include "reflected/CCharClassReferenceBoneToCreateBoundingBoxTrack.h"
 #include "types.h"
-
-struct UnkBox_l1061d0 {
-    base::math::CVector3D min;
-    base::math::CVector3D max;
-};
 
 inline base::math::CVector3D UnkMin_l1061d0(const base::math::CVector3D& a, const base::math::CVector3D& b) {
     return base::math::CVector3D{a.x < b.x ? a.x : b.x, a.y < b.y ? a.y : b.y, a.z < b.z ? a.z : b.z};
@@ -26,7 +22,7 @@ inline base::math::CVector3D UnkMax_l1061d0(const base::math::CVector3D& a, cons
 struct UnkBoundsListener_l1061d0;
 struct UnkBoundsListenerVtbl_l1061d0 {
     void* pad_0x0[26];
-    void (*vf_0xd0)(UnkBoundsListener_l1061d0* self, UnkBox_l1061d0* box);
+    void (*vf_0xd0)(UnkBoundsListener_l1061d0* self, UnkBox3* box);
 };
 struct UnkBoundsListener_l1061d0 {
     UnkBoundsListenerVtbl_l1061d0* vtable;
@@ -72,7 +68,7 @@ struct UnkBoneRecord_l1061d0 {
 void fn_71011061d0(UnkBoundsComponent* component, UnkAabb* aabb) {
     using base::math::CVector3D;
     auto* self = reinterpret_cast<UnkBoundsSelf_l1061d0*>(component);
-    auto* out = reinterpret_cast<UnkBox_l1061d0*>(aabb);
+    auto* out = reinterpret_cast<UnkBox3*>(aabb);
     out->min = CVector3D{0.0f, 0.0f, 0.0f};
     out->max = CVector3D{0.0f, 0.0f, 0.0f};
     UnkBoundsOwner_l1061d0* owner = self->owner;
@@ -92,8 +88,8 @@ void fn_71011061d0(UnkBoundsComponent* component, UnkAabb* aabb) {
 
     const CVector3D half = self->owner->extent * 0.5f;
     const CVector3D margin{100.0f, 100.0f, 100.0f};
-    const UnkBox_l1061d0 grown{pos - half - margin, pos + half + margin};
-    const UnkBox_l1061d0 united{UnkMin_l1061d0(out->min, grown.min), UnkMax_l1061d0(out->max, grown.max)};
+    const UnkBox3 grown{pos - half - margin, pos + half + margin};
+    const UnkBox3 united{UnkMin_l1061d0(out->min, grown.min), UnkMax_l1061d0(out->max, grown.max)};
     *out = united;
 
     if (UnkBoundsLink_l1061d0* link = self->owner->field_0x278) {

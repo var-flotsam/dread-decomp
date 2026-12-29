@@ -8,6 +8,7 @@
 #include "game/UnkTU0.h"
 #include "game/UnkTU2553.h"
 #include "game/UnkTU811.h"
+#include "game/UnkVec2.h"
 #include "game_s2/WeakHandle.h"
 #include "types.h"
 
@@ -85,19 +86,11 @@ struct UnkHandleRef_l558ed8 {
     }
 };
 
-// A 2D position that copies itself component by component.
-struct UnkPoint_l558ed8 {
-    f32 x;
-    f32 y;
-
-    UnkPoint_l558ed8(const UnkPoint_l558ed8& other) : x(other.x), y(other.y) {}
-};
-
 struct UnkTrack_l558ed8 {
     UnkHandleRef_l558ed8 handle;
     u32 id;
     f32 time;
-    UnkPoint_l558ed8 pos;
+    UnkVec2 pos;
     u16 cell;
     u8 field_0x1a;
     u8 field_0x1b;

@@ -10,16 +10,9 @@
 using base::global::CStrId;
 using base::global::StringPoolEntry;
 
-struct UnkHashedStr_lf8ede4 {
-    u8 pad_0x0[0x30];
-    u32 hash_lo;
-    u32 hash_hi;
-};
-
 UnkStrIdToIdNode* fn_7100f8ede4(UnkStrIdToIdMap* self, const CStrId* key) {
     StringPoolEntry* k = key->data;
-    const UnkHashedStr_lf8ede4* h = reinterpret_cast<const UnkHashedStr_lf8ede4*>(k);
-    u32 b = (h->hash_lo ^ h->hash_hi) % self->divisor;
+    u32 b = k->Hash() % self->divisor;
     UnkStrIdToIdNode** slot = self->buckets + b;
     UnkStrIdToIdNode* n = *slot;
     if (!n)

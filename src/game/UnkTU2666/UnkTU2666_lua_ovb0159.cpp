@@ -31,6 +31,7 @@
 #include "game/UnkTU315.h"
 #include "game/UnkTU341.h"
 #include "game/UnkTU365.h"
+#include "game/UnkZeroVec_b0012.h"
 #include "game/lua_lib.h"
 #include "game/malloc.h"
 #include "game/sound/CMusicManager.h"
@@ -110,15 +111,10 @@ s32 ForceConvertToSamus(lua_State*) {
 }
 }  // namespace lua_bind
 
-struct UnkLuaVec3_b0159 {
-    f32 x, y, z;
-    UnkLuaVec3_b0159() : x(0.0f), y(0.0f), z(0.0f) {}
-};
-
 struct UnkTarget_b0159;
 struct UnkTargetVTable_b0159 {
     void* pad_0x0[26];
-    void (*vf_0xd0)(UnkTarget_b0159* self, const UnkLuaVec3_b0159* v, bool flag);
+    void (*vf_0xd0)(UnkTarget_b0159* self, const UnkZeroVec_b0012* v, bool flag);
 };
 struct UnkTarget_b0159 {
     UnkTargetVTable_b0159* vtable;
@@ -127,7 +123,7 @@ struct UnkTarget_b0159 {
 namespace lua_bind {
 s32 SetActorPosition(lua_State* L) {
     const char* name;
-    UnkLuaVec3_b0159 v;
+    UnkZeroVec_b0012 v;
     bool flag;
     if (fn_71010c0270(L, "svb", &name, &v, &flag)) {
         UnkGameManager* manager = g_unk_7101d47310;
@@ -300,18 +296,13 @@ s32 IsPlayingPreset(lua_State* L) {
 
 struct UnkVec;
 
-struct UnkZero3_b0159 {
-    f32 x, y, z;
-    UnkZero3_b0159() : x(0.0f), y(0.0f), z(0.0f) {}
-};
-
 namespace lua_bind {
 s32 PlayCameraFXPreset(lua_State* L) {
     const char* name;
     if (fn_71010c0270(L, "s", &name)) {
         UnkGameManager* manager = g_unk_7101d47310;
         CStrId id(name, true);
-        UnkZero3_b0159 v;
+        UnkZeroVec_b0012 v;
         fn_7100e038b0(manager, &id, reinterpret_cast<UnkVec*>(&v), 0);
     }
     return 0;
@@ -319,7 +310,7 @@ s32 PlayCameraFXPreset(lua_State* L) {
 
 s32 PlayDirectionalCameraFXPreset(lua_State* L) {
     const char* name;
-    UnkZero3_b0159 v;
+    UnkZeroVec_b0012 v;
     if (fn_71010c0270(L, "sv", &name, &v)) {
         UnkGameManager* manager = g_unk_7101d47310;
         CStrId id(name, true);

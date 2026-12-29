@@ -7,6 +7,7 @@
 #include "game/CEnemyMovement.h"
 #include "game/UnkTU1124.h"
 #include "game/behaviortree/CSwitchBetweenAIModesAction.h"
+#include "game/behaviortree/UnkOpt_l5a5b98.h"
 #include "game_s2/UnkParams.h"
 #include "types.h"
 
@@ -15,12 +16,6 @@ typedef u64 u64_a4 __attribute__((aligned(4)));
 struct UnkWords4 {
     u64_a4 lo;
     u64_a4 hi;
-};
-
-template <class T>
-struct UnkOpt {
-    T value;
-    bool has;
 };
 
 struct UnkOptByte {
@@ -32,9 +27,9 @@ struct UnkOptByte {
 template <class Tail>
 struct UnkHandlerParams {
     void** vtable;
-    UnkOpt<base::math::CVector3D> field_0x8;
-    UnkOpt<u32> field_0x18;
-    UnkOpt<UnkWords4> field_0x20;
+    UnkOpt_l5a5b98<base::math::CVector3D> field_0x8;
+    UnkOpt_l5a5b98<u32> field_0x18;
+    UnkOpt_l5a5b98<UnkWords4> field_0x20;
     u32 kind;  // 0x34
     Tail tail;  // 0x38
 };
@@ -63,8 +58,8 @@ struct UnkBytes1 {
 };
 
 struct UnkWordVec {
-    UnkOpt<u32> field_0x0;
-    UnkOpt<base::math::CVector3D> field_0x8;
+    UnkOpt_l5a5b98<u32> field_0x0;
+    UnkOpt_l5a5b98<base::math::CVector3D> field_0x8;
 };
 
 template <class Tail>
@@ -168,10 +163,10 @@ void fn_71007032cc(UnkHandler<UnkBytes3>* self, u32 id) {
 // The block the kind-5 handler sends to its owner's effect sink (vtable g_unk_7101a24b80, kind 0).
 struct UnkSinkParams {
     void** vtable;
-    UnkOpt<u32> field_0x8;
-    UnkOpt<f32> field_0x10;
-    UnkOpt<base::math::CVector3D> field_0x18;
-    UnkOpt<base::math::CVector3D> field_0x28;
+    UnkOpt_l5a5b98<u32> field_0x8;
+    UnkOpt_l5a5b98<f32> field_0x10;
+    UnkOpt_l5a5b98<base::math::CVector3D> field_0x18;
+    UnkOpt_l5a5b98<base::math::CVector3D> field_0x28;
     u32 kind;  // 0x38
 };
 

@@ -1,6 +1,7 @@
 // nn::atk-ish unit 2772: small accessors on packed parameter blocks, a flag word followed by optional
 // values.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "game/UnkAtkListLink_b0148.h"
 #include "game/UnkAtkRecords.h"
 #include "game/UnkAtkSystem.h"
 #include "game/UnkTU2772.h"
@@ -169,15 +170,10 @@ void fn_710122d7f0(UnkAtkLevel_b0147* self, f32 level, u32 mode) {
         self->flags |= 0x20;
 }
 
-struct UnkAtkListLink_b0147 {
-    UnkAtkListLink_b0147* prev;
-    UnkAtkListLink_b0147* next;
-};
-
 struct UnkAtkRegistry_b0147 {
     u8 field_0x0;
-    UnkAtkListLink_b0147 first;  // 0x8
-    UnkAtkListLink_b0147 second;  // 0x18
+    UnkAtkListLink_b0148 first;  // 0x8
+    UnkAtkListLink_b0148 second;  // 0x18
 };
 
 struct UnkAtkRegistryGuarded_b0147 {

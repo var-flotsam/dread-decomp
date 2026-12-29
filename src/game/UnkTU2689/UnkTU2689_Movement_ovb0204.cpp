@@ -16,6 +16,7 @@
 #include "game/CBreakableTileGroup.h"
 #include "game/CGrabComponent.h"
 #include "game/CTeamManager/CTunableTeamManager.h"
+#include "game/UnkActor.h"
 #include "game/UnkBombLaying.h"
 #include "game/UnkBufferStringPool.h"
 #include "game/UnkGameManager.h"
@@ -126,18 +127,9 @@ struct UnkHit_b0204 {
     u8 flags;  // 0x3c
 };
 
-struct UnkOwnerXform_b0204 {
-    u8 pad_0x0[0x44];
-    f32 x;
-    u8 pad_0x48[0xc];
-    f32 y;
-    u8 pad_0x58[0xc];
-    f32 z;
-};
-
 struct UnkHitOwner_b0204 {
     u8 pad_0x0[0x30];
-    UnkOwnerXform_b0204* field_0x30;
+    UnkActor* field_0x30;
 };
 
 bool fn_71010d9638(UnkHitOwner_b0204* self, UnkHit_b0204* hit, UnkTileQuery_A3_b64** out) {
@@ -156,9 +148,9 @@ bool fn_71010d9638(UnkHitOwner_b0204* self, UnkHit_b0204* hit, UnkTileQuery_A3_b
         u32 u[3];
     } pos;
     if (!(hit->flags & 0x20)) {
-        UnkOwnerXform_b0204* x = self->field_0x30;
+        UnkActor* x = self->field_0x30;
         f32 px = hit->pos[0], py = hit->pos[1], pz = hit->pos[2];
-        f32 tx = x->x, ty = x->y, tz = x->z;
+        f32 tx = x->field_0x44, ty = x->field_0x54, tz = x->field_0x64;
         pos.f[0] = px - tx;
         pos.f[1] = py - ty;
         pos.f[2] = pz - tz;
