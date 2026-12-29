@@ -14,6 +14,7 @@
 #include "game/UnkFxObjectVtable_ovb0041.h"
 #include "game/UnkFxObject_ovb0041.h"
 #include "game/UnkModelManager.h"
+#include "game/UnkShockWaveDesc_l4697e8.h"
 #include "game/UnkSwitchObject.h"
 #include "game/UnkTU134.h"
 #include "game/UnkTU2729.h"
@@ -40,13 +41,6 @@ struct UnkWaveDefName_l9f51f8 {
 
 struct alignas(8) UnkWaveDefType_l9f51f8 {
     u32 id;
-};
-
-struct UnkWaveDesc_l9f51f8 {
-    u8 pad_0x0[0x150];
-    CStrId effect;  // 0x150
-    u8 pad_0x158[0x58];
-    CStrId actor_def;  // 0x1b0
 };
 
 struct UnkWaveSpawned_l9f51f8 {
@@ -137,8 +131,7 @@ static inline void PlayEffect(UnkModelManager* manager, const CStrId& effect, ba
 }
 
 ReflectedObject* fn_71009f51f8(UnkShockWaveDesc_l4697e8* desc, UnkActor* owner) {
-    UnkWaveDesc_l9f51f8* wave = reinterpret_cast<UnkWaveDesc_l9f51f8*>(desc);
-    ReflectedObject* spawned = SpawnActor(wave->actor_def);
+    ReflectedObject* spawned = SpawnActor(desc->Name());
     if (!spawned)
         return nullptr;
     if (!fn_710009d50c(spawned->refl_GetDynamicClass(), fn_7100d70c20()))
@@ -166,10 +159,11 @@ ReflectedObject* fn_71009f51f8(UnkShockWaveDesc_l4697e8* desc, UnkActor* owner) 
     if (auto* user = static_cast<UnkWaveUser_l9f51f8*>(fn_710048fba4(spawned)))
         user->SetSource(desc);
 
-    if (wave->effect.data == &g_file_path_pool->empty)
+    if (desc->field_0x150 == &g_file_path_pool->empty)
         return spawned;
     UnkModelManager* manager = ModelManager();
     Transform& xform = reinterpret_cast<UnkWaveSpawned_l9f51f8*>(spawned)->xform;
-    PlayEffect(manager, wave->effect, xform.GetTranslation(), xform.GetAngle(), base::math::Vector3(1.0f, 1.0f, 1.0f));
+    PlayEffect(manager, reinterpret_cast<const CStrId&>(desc->field_0x150), xform.GetTranslation(), xform.GetAngle(),
+               base::math::Vector3(1.0f, 1.0f, 1.0f));
     return spawned;
 }

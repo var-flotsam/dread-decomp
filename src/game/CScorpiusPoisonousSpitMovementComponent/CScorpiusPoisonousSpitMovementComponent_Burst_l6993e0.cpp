@@ -9,6 +9,7 @@
 #include "game/CWeaponMovement.h"
 #include "game/UnkActor.h"
 #include "game/UnkGameManagerIdTable.h"
+#include "game/UnkShockWaveDesc_l4697e8.h"
 #include "game/UnkTU1370.h"
 #include "game/UnkTUProperty.h"
 #include "game_s2/WeakHandle.h"
@@ -40,49 +41,6 @@ struct UnkIdTableView_l6993e0 {
     u8 pad_0x0[0x2090];
     CStrId field_0x2090;
 };
-
-// The damage request fn_71008c1538 fills.
-struct UnkDamage_l6993e0 {
-    u8 pad_0x0[0x21];
-    u8 field_0x21;
-    u8 pad_0x22[0xb4 - 0x22];
-    u32 field_0xb4;
-};
-static_assert(sizeof(UnkDamage_l6993e0) == 0xb8, "");
-
-// The shock wave description fn_71009f35b0 builds and fn_71003cc474 destroys.
-struct UnkShockWaveDesc_l6993e0 {
-    u8 pad_0x0[0x8];
-    UnkDamage_l6993e0 damage;               // 0x8
-    base::global::StringPoolEntry* effect;  // 0xc0: a string id
-    u8 pad_0xc8[0x10c - 0xc8];
-    u32 kind;  // 0x10c
-    u8 pad_0x110[0x4];
-    UnkPoint_l6993e0 position;  // 0x114
-    bool field_0x120;
-    u8 pad_0x121[0x3];
-    f32 radius;  // 0x124
-    u8 pad_0x128[0x8];
-    f32 field_0x130;
-    f32 field_0x134;
-    u8 pad_0x138[0x188 - 0x138];
-    WeakHandle* owner;  // 0x188
-    bool tinted;        // 0x190
-    u8 pad_0x191[0x1b0 - 0x191];
-    base::global::StringPoolEntry* name;  // 0x1b0: a string id
-    u8 pad_0x1b8[0x204 - 0x1b8];
-    bool field_0x204;
-    u8 pad_0x205[0x3];
-    f32 field_0x208;
-    u8 pad_0x20c[0x4];
-
-    UnkShockWaveDesc_l6993e0() { fn_71009f35b0(reinterpret_cast<char*>(this)); }
-    ~UnkShockWaveDesc_l6993e0() { fn_71003cc474(reinterpret_cast<UnkShockWaveMember*>(this)); }
-
-    CStrId& Effect() { return reinterpret_cast<CStrId&>(effect); }
-    CStrId& Name() { return reinterpret_cast<CStrId&>(name); }
-};
-static_assert(sizeof(UnkShockWaveDesc_l6993e0) == 0x210, "");
 
 // What the hit test hands over; the first three values are the point of the hit.
 struct UnkHit_l6993e0 {
@@ -137,9 +95,9 @@ static_assert(__builtin_offsetof(UnkSpit_l6993e0, field_0x4b8) == 0x4b8, "");
 
 struct UnkSplash_b59a4;
 
-// Sets the burst's effect and returns the damage that goes with it.
-static inline f32 SetEffect(UnkShockWaveDesc_l6993e0* desc, const UnkSpitTunable_l6993e0& tunable) {
-    desc->Effect() = g_unk_7172704518;
+// Sets the burst's damage id and returns the damage that goes with it.
+static inline f32 SetDamageId(UnkShockWaveDesc_l4697e8* desc, const UnkSpitTunable_l6993e0& tunable) {
+    desc->Damage().damage_id = g_unk_7172704518;
     return tunable.damage;
 }
 
@@ -148,7 +106,7 @@ void fn_71006993e0(UnkSpit_l6993e0* self, UnkSplash_b59a4* source, UnkHit_l6993e
     fn_7100861148(reinterpret_cast<UnkStruct_7100861148*>(self->owner->field_0x2a0));
     const UnkSpitTunable_l6993e0& tunable = reinterpret_cast<const UnkSpitTunable_l6993e0&>(g_tunable_char_class_scorpius_poisonous_spit_attack);
 
-    UnkShockWaveDesc_l6993e0 desc;
+    UnkShockWaveDesc_l4697e8 desc;
     AssignRef(&desc.owner, GetWeakHandle(reinterpret_cast<UnkWeakTarget*>(self->owner)));
     desc.Name() = reinterpret_cast<const UnkIdTableView_l6993e0&>(GameManagerIdTable()).field_0x2090;
     f32 z;
@@ -171,13 +129,13 @@ void fn_71006993e0(UnkSpit_l6993e0* self, UnkSplash_b59a4* source, UnkHit_l6993e
     desc.field_0x130 = tunable.field_0x30;
     desc.field_0x134 = tunable.field_0x34;
     desc.field_0x120 = false;
-    fn_71008c1538(reinterpret_cast<UnkRequest*>(&desc.damage), SetEffect(&desc, tunable));
-    desc.damage.field_0xb4 = 0x10000000;
-    desc.damage.field_0x21 = 1;
+    fn_71008c1538(desc.Request(), SetDamageId(&desc, tunable));
+    desc.Damage().field_0xb4 = 0x10000000;
+    desc.Damage().field_0x21 = 1;
     desc.field_0x204 = true;
     desc.field_0x208 = 1.0f;
     desc.tinted = false;
-    fn_71009f51f8(reinterpret_cast<UnkShockWaveDesc_l4697e8*>(&desc), self->target ? self->target->actor : nullptr);
+    fn_71009f51f8(&desc, self->target ? self->target->actor : nullptr);
     if (source) {
         f32 v0 = hit->point.x;
         f32 v1 = hit->point.y;

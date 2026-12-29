@@ -1,6 +1,7 @@
 // nn::atk (unit 2772 of tools/tu_map.py): small setters.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkAtkListNode.h"
+#include "game/UnkAtkRecords.h"
 #include "game/UnkTU2772.h"
 #include "types.h"
 
@@ -49,10 +50,6 @@ const void* fn_710120fae8(const UnkAtkTableHolder* self, s32 index) {
     return table + t->items[index].offset;
 }
 
-// An info record found by id: its first word and a value derived from it (fn_710121060c).
-struct UnkAtkInfoRecord {
-    u32 field_0x0;
-};
 struct UnkAtkInfoTable;
 const UnkAtkInfoRecord* fn_710120fcd4(const UnkAtkInfoTable* table, u32 id);
 u32 fn_710121060c(const UnkAtkInfoRecord* record);

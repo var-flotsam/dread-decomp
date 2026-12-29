@@ -29,6 +29,7 @@
 #include "game/UnkMapNamedDef_b49.h"
 #include "game/UnkMinimapRect.h"
 #include "game/UnkStruct_7172731438.h"
+#include "game/UnkSubAreaCallbackSets.h"
 #include "game/UnkSubId_7100fc4b34.h"
 #include "game/UnkTU0.h"
 #include "game/UnkTU106.h"
@@ -206,12 +207,6 @@ struct UnkModeSets_le99ff8 {
     u8 pad_0x0[0x408];
     base::DeferredSet<void> modes;  // 0x408
 };
-struct UnkSubAreaSets_le99ff8 {
-    u8 pad_0x0[0x9e0];
-    base::DeferredSet<void> entered;  // 0x9e0
-    base::DeferredSet<void> changed;  // 0xa60
-};
-
 struct UnkInputOwner_le99ff8 {
     u8 pad_0x0[0x1d8];
     UnkEnergyWaveTargetComp_b49* input;  // 0x1d8
@@ -373,14 +368,14 @@ static inline void StoreBounds_le99ff8(CBlackboard* blackboard, const UnkSubId_7
 }
 
 // The sub-area manager, created on first use.
-static inline UnkSubAreaSets_le99ff8* SubAreaManager_le99ff8() {
+static inline UnkSubAreaCallbackSets* SubAreaManager_le99ff8() {
     UnkManager* manager = g_unk_7101d47360;
     if (!manager) {
         manager = static_cast<UnkManager*>(AllocateObject(0xae8, 0x3f));
         fn_7100ee1f34(manager);
         g_unk_7101d47360 = manager;
     }
-    return reinterpret_cast<UnkSubAreaSets_le99ff8*>(manager);
+    return reinterpret_cast<UnkSubAreaCallbackSets*>(manager);
 }
 
 void fn_7100e99ff8(UnkMinimapManager_le99ff8* self) {
@@ -430,11 +425,11 @@ void fn_7100e99ff8(UnkMinimapManager_le99ff8* self) {
     self->callbacks[3].Register<UnkHintSet_le99ff8>(&usables[1]);
     self->callbacks[0].Register<UnkHintSet_le99ff8>(&usables[2]);
     self->callbacks[1].Register<UnkHintSet_le99ff8>(&usables[4]);
-    u8* doors = reinterpret_cast<u8*>(&g_unk_7172731438);
-    self->callbacks[4].Register<UnkHintSet_le99ff8>(doors + 0x180);
-    self->callbacks[5].Register<UnkHintSet_le99ff8>(doors + 0x200);
+    UnkLinkGroup* doors = reinterpret_cast<UnkLinkGroups&>(g_unk_7172731438).groups;
+    self->callbacks[4].Register<UnkHintSet_le99ff8>(&doors[3]);
+    self->callbacks[5].Register<UnkHintSet_le99ff8>(&doors[4]);
     self->callbacks[7].Register<UnkHintSet_le99ff8>(&g_unk_7172731438.field_0x100);
-    self->callbacks[6].Register<UnkHintSet_le99ff8>(doors);
+    self->callbacks[6].Register<UnkHintSet_le99ff8>(&doors[0]);
     self->callbacks[8].Register<UnkHintSet_le99ff8>(&g_unk_7172732378);
     self->callbacks[9].Register<UnkHintSet_le99ff8>(g_unk_7172a09b98);
     self->callbacks[10].Register<UnkHintSet_le99ff8>(g_unk_717273fe60);
@@ -447,9 +442,9 @@ void fn_7100e99ff8(UnkMinimapManager_le99ff8* self) {
     self->callbacks[16].Register<UnkModeSet_le99ff8>(
         reinterpret_cast<UnkModeSets_le99ff8*>(g_unk_7101d47310->field_0x608), &UnkModeSets_le99ff8::modes);
     reinterpret_cast<UnkMinimapCallback_le99ff8&>(g_unk_71727cbd60)
-        .Register<UnkSubAreaSet_le99ff8>(SubAreaManager_le99ff8(), &UnkSubAreaSets_le99ff8::entered);
+        .Register<UnkSubAreaSet_le99ff8>(SubAreaManager_le99ff8(), &UnkSubAreaCallbackSets::field_0x9e0);
     reinterpret_cast<UnkMinimapCallback_le99ff8&>(g_unk_71727cbd78)
-        .Register<UnkSubAreaSet_le99ff8>(SubAreaManager_le99ff8(), &UnkSubAreaSets_le99ff8::changed);
+        .Register<UnkSubAreaSet_le99ff8>(SubAreaManager_le99ff8(), &UnkSubAreaCallbackSets::field_0xa60);
     self->callbacks[19].Register<UnkTileSet_le99ff8>(&g_unk_7172795e08);
     self->callbacks[18].Register<UnkGunSet_le99ff8>(
         reinterpret_cast<UnkGameManagerSets_le99ff8*>(g_unk_7101d47310), &UnkGameManagerSets_le99ff8::guns);
