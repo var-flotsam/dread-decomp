@@ -11,6 +11,7 @@
 #include "game/CAnimationComponent.h"
 #include "game/CComponent.h"
 #include "game/UnkAnimationComponent.h"
+#include "game/UnkFlags_7101176ea8.h"
 #include "game/UnkTU1730.h"
 #include "game/UnkTU39.h"
 #include "game/animtree/CAnimTreeNode.h"
@@ -18,17 +19,6 @@
 
 using base::global::CStrId;
 using base::reflection::ReflectedObject;
-
-// A request's mode (passed by value, through memory).
-struct UnkFlags_7101176ea8 {
-    u32 value;
-    UnkFlags_7101176ea8(u32 v) : value(v) {}
-    UnkFlags_7101176ea8(const UnkFlags_7101176ea8& o) : value(o.value) {}
-    UnkFlags_7101176ea8& operator=(const UnkFlags_7101176ea8& o) {
-        value = o.value;
-        return *this;
-    }
-};
 
 // Defined in src/game/animtree/CAnimTreeNode/CAnimTreeNode_GlobalWeight_ovb0097.cpp.
 struct UnkAnimTreeNode_ovb0097;

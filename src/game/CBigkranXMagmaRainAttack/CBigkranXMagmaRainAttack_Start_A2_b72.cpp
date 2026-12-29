@@ -8,6 +8,7 @@
 #include "game/CAbilityGhostAura.h"
 #include "game/CAnimationComponent.h"
 #include "game/UnkAttack.h"
+#include "game/UnkCoreXLink_A2_b73.h"
 #include "game/UnkTU2702.h"
 #include "game_s2/WeakHandle.h"
 #include "types.h"
@@ -16,12 +17,6 @@ using base::reflection::ReflectedObject;
 
 struct UnkAttackBase;
 void fn_71003eb3cc();
-
-struct UnkMagmaRainLink_A2_b72 {
-    u8 pad_0x0[0x8];
-    void* context;
-    void (*callback)();
-};
 
 struct UnkMagmaRainOwner_A2_b72 {
     u8 pad_0x0[0x220];
@@ -36,14 +31,14 @@ struct UnkMagmaRainAttack_A2_b72 {
     u8 pad_0x10[0x20];
     u32 field_0x30;
     u32 field_0x34;
-    UnkMagmaRainLink_A2_b72 link;  // 0x38
+    UnkCoreXLink_A2_b73 link;  // 0x38
     UnkWeakRef handle;         // 0x50
     f32 field_0x58;
     f32 field_0x5c;
 };
 
 // Takes `link` out of the list of the object the attack's handle refers to, then drops the handle.
-static inline void UnhookTrackLink(UnkMagmaRainAttack_A2_b72* self, UnkMagmaRainLink_A2_b72* link) {
+static inline void UnhookTrackLink(UnkMagmaRainAttack_A2_b72* self, UnkCoreXLink_A2_b73* link) {
     if (WeakHandle* handle = self->handle.handle) {
         if (UnkWeakTarget* target = handle->target)
             fn_710117b3f0(target, link);
@@ -63,7 +58,7 @@ void CBigkranXMagmaRainAttack_Start(UnkMagmaRainAttack_A2_b72* self) {
         UnkWeakTarget* track = owner->field_0x220;
         ReflectedObject* ai = owner->field_0x240;
         if (track) {
-            UnkMagmaRainLink_A2_b72* link = &self->link;
+            UnkCoreXLink_A2_b73* link = &self->link;
             link->context = self;
             link->callback = fn_71003eb3cc;
             UnhookTrackLink(self, link);

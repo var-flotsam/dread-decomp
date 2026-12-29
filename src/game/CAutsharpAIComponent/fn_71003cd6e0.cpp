@@ -7,27 +7,21 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <algorithm>
 #include <cmath>
+#include "base/RefCounted.h"
 #include "base/math/CVectorOps.h"
 #include "types.h"
 
-struct UnkRefCounted_71003cd6e0 {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void Delete();
-    s32 ref_count;
-};
-
 // A handle: assigned out of line (fn_71002a5d1c), copied by assigning to an empty one.
 struct UnkHandleA_71003cd6e0 {
-    UnkRefCounted_71003cd6e0* ptr;
+    base::RefCounted* ptr;
 
     UnkHandleA_71003cd6e0(const UnkHandleA_71003cd6e0& o) {
         ptr = nullptr;
-        UnkRefCounted_71003cd6e0* p = o.ptr;
+        base::RefCounted* p = o.ptr;
         if (ptr != p) {
             if (p)
                 ++p->ref_count;
-            if (UnkRefCounted_71003cd6e0* old = ptr) {
+            if (base::RefCounted* old = ptr) {
                 if (--old->ref_count == 0)
                     old->Delete();
             }
@@ -36,7 +30,7 @@ struct UnkHandleA_71003cd6e0 {
     }
     UnkHandleA_71003cd6e0& operator=(const UnkHandleA_71003cd6e0& o);  // fn_71002a5d1c
     ~UnkHandleA_71003cd6e0() {
-        UnkRefCounted_71003cd6e0* old = ptr;
+        base::RefCounted* old = ptr;
         if (old && --old->ref_count == 0)
             old->Delete();
     }
@@ -44,15 +38,15 @@ struct UnkHandleA_71003cd6e0 {
 
 // The same.
 struct UnkHandleB_71003cd6e0 {
-    UnkRefCounted_71003cd6e0* ptr;
+    base::RefCounted* ptr;
 
     UnkHandleB_71003cd6e0(const UnkHandleB_71003cd6e0& o) {
         ptr = nullptr;
-        UnkRefCounted_71003cd6e0* p = o.ptr;
+        base::RefCounted* p = o.ptr;
         if (ptr != p) {
             if (p)
                 ++p->ref_count;
-            if (UnkRefCounted_71003cd6e0* old = ptr) {
+            if (base::RefCounted* old = ptr) {
                 if (--old->ref_count == 0)
                     old->Delete();
             }
@@ -61,7 +55,7 @@ struct UnkHandleB_71003cd6e0 {
     }
     UnkHandleB_71003cd6e0& operator=(const UnkHandleB_71003cd6e0& o);  // fn_71002a5d1c
     ~UnkHandleB_71003cd6e0() {
-        UnkRefCounted_71003cd6e0* old = ptr;
+        base::RefCounted* old = ptr;
         if (old && --old->ref_count == 0)
             old->Delete();
     }

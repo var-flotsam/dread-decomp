@@ -9,21 +9,11 @@
 #include "game/AnimTime.h"
 #include "game/UnkActor.h"
 #include "game/UnkAnimationComponent.h"
+#include "game/UnkFlags_7101176ea8.h"
 #include "game/animtree/CAnimTreeElement.h"
 #include "types.h"
 
 using base::global::CStrId;
-
-// A request's mode (passed by value, through memory).
-struct UnkFlags_7101176ea8 {
-    u32 value;
-    UnkFlags_7101176ea8(u32 v) : value(v) {}
-    UnkFlags_7101176ea8(const UnkFlags_7101176ea8& o) : value(o.value) {}
-    UnkFlags_7101176ea8& operator=(const UnkFlags_7101176ea8& o) {
-        value = o.value;
-        return *this;
-    }
-};
 
 // What an action of a track was started with.
 struct UnkActionInfo_l17a620 {

@@ -7,6 +7,7 @@
 #include "base/math/CVector.h"
 #include "base/math/UnkSegment2D.h"
 #include "game/CAutsharpAIComponent.h"
+#include "game/UnkBallHit_l5cf2e8.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTU109.h"
 #include "game/UnkTU2510.h"
@@ -88,42 +89,9 @@ struct UnkContact_l3cbed0 {
 
 // ---- the collision-tree segment query ----
 
-struct UnkHitRef_l3cbed0 {
-    base::RefCounted* ptr;
-
-    UnkHitRef_l3cbed0() : ptr(nullptr) {}
-    ~UnkHitRef_l3cbed0() {
-        if (base::RefCounted* p = ptr) {
-            if (--p->ref_count == 0)
-                p->Delete();
-        }
-    }
-};
-
-struct UnkHitVec_l3cbed0 {
-    f32 x, y, z;
-    UnkHitVec_l3cbed0(f32 x_, f32 y_, f32 z_) : x(x_), y(y_), z(z_) {}
-};
-
-struct UnkCollisionHit_l3cbed0 {
-    UnkHitRef_l3cbed0 object;
-    UnkHitRef_l3cbed0 field_0x8;
-    s32 id;
-    UnkHitVec_l3cbed0 point;
-    UnkHitVec_l3cbed0 field_0x20;
-    UnkHitVec_l3cbed0 normal;
-    u32 field_0x38;
-    u32 flags;
-    u32 field_0x40;
-
-    UnkCollisionHit_l3cbed0()
-        : id(-1), point(0.0f, 0.0f, 0.0f), field_0x20(0.0f, 0.0f, 0.0f), normal(0.0f, 0.0f, 0.0f), field_0x38(0),
-          flags(0), field_0x40(0) {}
-};
-
 struct UnkSegmentHitQuery_l3cbed0 {
     void** vtable;
-    UnkCollisionHit_l3cbed0 hit;
+    UnkBallHit_l5cf2e8 hit;
     bool field_0x50;
     u32 field_0x54;
     CVector3D origin;

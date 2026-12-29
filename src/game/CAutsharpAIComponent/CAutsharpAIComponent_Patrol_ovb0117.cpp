@@ -17,6 +17,7 @@
 #include "game/CMovementComponent.h"
 #include "game/UnkActor.h"
 #include "game/UnkAutsharpAI_b0117.h"
+#include "game/UnkBallHit_l5cf2e8.h"
 #include "game/UnkBehaviorTree.h"
 #include "game/UnkEffectParams_b0117.h"
 #include "game/UnkGameManager.h"
@@ -35,42 +36,9 @@ using base::math::CVector3D;
 
 // ---- the collision-tree segment query (as src/game/CCharacterMovement.cpp spells it) ----
 
-struct UnkHitRef_b0117 {
-    base::RefCounted* ptr;
-
-    UnkHitRef_b0117() : ptr(nullptr) {}
-    ~UnkHitRef_b0117() {
-        if (base::RefCounted* p = ptr) {
-            if (--p->ref_count == 0)
-                p->Delete();
-        }
-    }
-};
-
-struct UnkHitVec_b0117 {
-    f32 x, y, z;
-    UnkHitVec_b0117(f32 x_, f32 y_, f32 z_) : x(x_), y(y_), z(z_) {}
-};
-
-struct UnkCollisionHit_b0117 {
-    UnkHitRef_b0117 object;
-    UnkHitRef_b0117 field_0x8;
-    s32 id;
-    UnkHitVec_b0117 point;
-    UnkHitVec_b0117 field_0x20;
-    UnkHitVec_b0117 normal;
-    u32 field_0x38;
-    u32 flags;
-    u32 field_0x40;
-
-    UnkCollisionHit_b0117()
-        : id(-1), point(0.0f, 0.0f, 0.0f), field_0x20(0.0f, 0.0f, 0.0f), normal(0.0f, 0.0f, 0.0f), field_0x38(0),
-          flags(0), field_0x40(0) {}
-};
-
 struct UnkSegmentHitQuery_b0117 {
     void** vtable;
-    UnkCollisionHit_b0117 hit;
+    UnkBallHit_l5cf2e8 hit;
     bool field_0x50;
     u32 field_0x54;
     CVector3D origin;

@@ -9,6 +9,7 @@
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "game/CFrozenComponent.h"
+#include "game_s2/UnkRefObject.h"
 #include "types.h"
 
 using base::global::CStrId;
@@ -16,18 +17,11 @@ using base::global::StringPoolEntry;
 
 extern void* g_unk_7101a74498[];
 
-struct UnkRefObj_ovb0081 {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10();
-    u32 ref_count;
-};
-
 // An owning reference: drops the count on destruction and destroys the object at zero.
 struct UnkRefPtr_ovb0081 {
-    UnkRefObj_ovb0081* ptr;
+    UnkRefObject* ptr;
     ~UnkRefPtr_ovb0081() {
-        if (UnkRefObj_ovb0081* held = ptr; held && --held->ref_count == 0)
+        if (UnkRefObject* held = ptr; held && --held->ref_count == 0)
             held->vf_0x10();
     }
 };
@@ -35,7 +29,7 @@ struct UnkRefPtr_ovb0081 {
 struct UnkAreaFXBase_ovb0081 {
     void** vtable;
     u8 pad_0x8[0x3a8];
-    UnkRefObj_ovb0081* field_0x3b0;
+    UnkRefObject* field_0x3b0;
     u8 pad_0x3b8[0x50];
     u8 field_0x408[0x8];  // a CStrId
     u8 pad_0x410[0x28];
@@ -49,7 +43,7 @@ void fn_710080260c(UnkAreaFXBase_ovb0081* self) {
     self->vtable = g_unk_7101a74498 + 2;
     self->refs.Free();
     reinterpret_cast<CStrId*>(self->field_0x408)->Reset();
-    if (UnkRefObj_ovb0081* ref = self->field_0x3b0) {
+    if (UnkRefObject* ref = self->field_0x3b0) {
         if (--ref->ref_count == 0)
             ref->vf_0x10();
     }

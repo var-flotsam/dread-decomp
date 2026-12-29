@@ -7,6 +7,7 @@
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/CFrozenComponent.h"
+#include "game_s2/UnkRefObject.h"
 #include "types.h"
 
 using base::global::CStrId;
@@ -39,27 +40,20 @@ bool fn_71007fe39c(UnkAreaFX_b50* self, void* arg) {
     return true;
 }
 
-// fn_71007fe318: after the base step (fn_71007f954c), drops the references in the list at +0x438
-// (count +0x440) and empties it.
-struct UnkRefObj_b50fx {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10();
-    u32 ref_count;
-};
-
 struct UnkAreaFXRefs_b50 {
     u8 pad_0x0[0x438];
-    UnkRefObj_b50fx** refs;  // 0x438
-    u32 ref_count;           // 0x440
+    UnkRefObject** refs;  // 0x438
+    u32 ref_count;        // 0x440
 };
 
 void CFrozenComponent_RelinkAndResetLayerWeight(UnkAreaFXRefs_b50* self);
 
+// fn_71007fe318: after the base step (fn_71007f954c), drops the references in the list at +0x438
+// (count +0x440) and empties it.
 void fn_71007fe318(UnkAreaFXRefs_b50* self) {
     CFrozenComponent_RelinkAndResetLayerWeight(self);
     for (u64 i = 0; i < self->ref_count; ++i) {
-        if (UnkRefObj_b50fx* ref = self->refs[i]) {
+        if (UnkRefObject* ref = self->refs[i]) {
             if (--ref->ref_count == 0)
                 ref->vf_0x10();
         }

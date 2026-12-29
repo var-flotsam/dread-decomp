@@ -2,6 +2,7 @@
 // its character class as a CCharClassCentralUnitCannonAIComponent, binds the callbacks of its six states to itself and
 // registers each state (once, by id) with its state machine.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "base/StateMachine.h"
 #include "base/reflection/CClass.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
@@ -11,15 +12,10 @@ using base::reflection::ReflectedObject;
 
 struct UnkCannonStateMachine_l3fbaac;
 
-struct UnkCannonDelegate_l3fbaac {
-    void* object;
-    void (*function)();
-};
-
 // A callback bound to an object.
-static inline UnkCannonDelegate_l3fbaac MakeDelegate(void* object, void (*function)()) {
-    UnkCannonDelegate_l3fbaac delegate;
-    delegate.object = object;
+static inline base::StateCallback MakeDelegate(void* object, void (*function)()) {
+    base::StateCallback delegate;
+    delegate.context = object;
     delegate.function = function;
     return delegate;
 }
@@ -29,9 +25,9 @@ struct UnkCannonState_l3fbaac {
     UnkCannonStateMachine_l3fbaac* machine;  // 0x8
     u32 id;                                  // 0x10
     u8 pad_0x14[0x1c];
-    UnkCannonDelegate_l3fbaac field_0x30;
-    UnkCannonDelegate_l3fbaac field_0x40;
-    UnkCannonDelegate_l3fbaac field_0x50;
+    base::StateCallback field_0x30;
+    base::StateCallback field_0x40;
+    base::StateCallback field_0x50;
     u8 pad_0x60[0x10];
 };
 static_assert(sizeof(UnkCannonState_l3fbaac) == 0x70, "UnkCannonState_l3fbaac layout");

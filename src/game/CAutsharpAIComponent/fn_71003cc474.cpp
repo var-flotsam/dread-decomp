@@ -6,6 +6,7 @@
 #include "base/global/CStrId.h"
 #include "game/CAutsharpAIComponent.h"
 #include "game/UnkTU1370.h"
+#include "game_s2/UnkRefObject.h"
 #include "types.h"
 
 using base::global::StringPoolEntry;
@@ -26,13 +27,6 @@ static inline void ReleaseId(StringPoolEntry*& data, StringPool*& global) {
     }
 }
 
-struct UnkRefCounted_71003cc474 {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10();  // destroys the object when the count drops to zero
-    s32 ref_count;
-};
-
 struct UnkMember_71003cc474 {
     u8 unk_0x0[0x30];
 };
@@ -48,7 +42,7 @@ struct UnkStruct_71003cc474 {
     u8 unk_0x148[8];
     StringPoolEntry* field_0x150;  // CFilePathStrId
     UnkMember_71003cc474 field_0x158;
-    UnkRefCounted_71003cc474* field_0x188;
+    UnkRefObject* field_0x188;
     u8 unk_0x190[0x20];
     StringPoolEntry* field_0x1b0;  // CStrId
     u8 unk_0x1b8[0x20];
@@ -59,7 +53,7 @@ void fn_71003cc474(UnkStruct_71003cc474* self) {
     self->vtable = &g_unk_7101a2e1e8[2];
     ReleaseId(self->field_0x1d8, g_file_path_pool);
     ReleaseId(self->field_0x1b0, g_string_pool);
-    if (UnkRefCounted_71003cc474* p = self->field_0x188) {
+    if (UnkRefObject* p = self->field_0x188) {
         if (--p->ref_count == 0)
             p->vf_0x10();
     }
