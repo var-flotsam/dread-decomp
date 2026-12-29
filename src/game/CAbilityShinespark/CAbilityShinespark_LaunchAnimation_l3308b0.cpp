@@ -4,7 +4,7 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <algorithm>
 
-#include "../../../src/game_s7/UnkIter.h"
+#include "../../game_s7/UnkIter.h"
 #include "base/global/CRntFile.h"
 #include "base/global/CStrId.h"
 #include "game/CAbilityGhostAura.h"

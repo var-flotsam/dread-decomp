@@ -14,6 +14,7 @@
 #include "base/reflection/UnkReflCast.h"
 #include "game/CFlockingSwarmControllerComponent.h"
 #include "game/CRedenkiSwarmControllerComponent.h"
+#include "game/CSwarmControllerComponent.h"
 #include "game/UnkBroadphaseObject.h"
 #include "game/UnkGameManagerIdTable.h"
 #include "game/UnkNavMeshCell.h"
@@ -30,7 +31,6 @@ using base::math::CVector3D;
 struct UnkCloneSubVecTag;
 struct UnkRedenkiNamedList_ovb0084;
 struct UnkSwarmController_l748424;
-struct UnkSwarmController_l74e028;
 
 template <class T>
 static inline void ReserveFor(CRntVector<T>& vector, u32 n) {

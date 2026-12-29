@@ -173,6 +173,7 @@ static inline bool FindNode(UnkEntity* model, const base::global::CStrId& name, 
     return fn_71011735e8(model, &key, out, 0);
 }
 
+// NON_MATCHING(minor): the same instructions in another order or with other registers; proved equivalent by tools/equiv_test.py.
 void fn_7100427048(UnkBeamBurstUpdate_l428d50* attack, f32 dt, f32 width, const void* first, const void* second,
                    UnkBurstHit_l428d50* burst_hit) {
     auto* self = reinterpret_cast<UnkCommanderAttack_l427048*>(attack);

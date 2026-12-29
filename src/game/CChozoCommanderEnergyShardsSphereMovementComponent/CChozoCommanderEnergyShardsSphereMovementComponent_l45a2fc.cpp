@@ -6,7 +6,7 @@
 #include <math.h>
 #include <stdlib.h>
 
-#include "../../../src/game_s2/UnkSpitSend.h"
+#include "../../game_s2/UnkSpitSend.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkReflStatics.h"
 #include "game/UnkActor.h"
@@ -105,8 +105,11 @@ inline WeakHandle* HandleOf(UnkWeakTarget* target) {
     return handle;
 }
 
+struct UnkShardsSphereMovement_l459fb4;
+
 // NON_MATCHING(minor): the position's z is loaded before the first add of the random offset.
-void fn_710045a2fc(UnkSphereMovement_l45a2fc* self) {
+void fn_710045a2fc(UnkShardsSphereMovement_l459fb4* data) {
+    UnkSphereMovement_l45a2fc* self = reinterpret_cast<UnkSphereMovement_l45a2fc*>(data);
     if (UnkTimelineComponent* timeline = static_cast<UnkTimelineComponent*>(self->owner->field_0x2e8)) {
         base::reflection::UnkReflTypeIdArg mask;
         mask.id = base::global::timeline::AllLayers().bits;

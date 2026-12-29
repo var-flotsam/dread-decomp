@@ -4,7 +4,7 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <float.h>
 
-#include "../../../src/game_s2/UnkSpitSend.h"
+#include "../../game_s2/UnkSpitSend.h"
 #include "base/global/CStrId.h"
 #include "base/math/Vector3.h"
 #include "game/CAIManager/CTunableAIManager.h"
@@ -114,6 +114,7 @@ static_assert(__builtin_offsetof(UnkPlayerMovementD_b0204, saved) == 0x338, "lay
 static_assert(__builtin_offsetof(UnkPlayerMovementD_b0204, hold) == 0x18b0, "layout");
 static_assert(__builtin_offsetof(UnkPlayerMovementD_b0204, item) == 0x18d8, "layout");
 
+// NON_MATCHING(minor): the same instructions in another order or with other registers; proved equivalent by tools/equiv_test.py.
 void fn_71010da220(UnkPlayerMovementD_b0204* self, f32 a, f32 b, f32 c) {
     if (self->hold.held)
         return;
