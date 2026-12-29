@@ -4,6 +4,7 @@
 // sub-area manager is loading, and gives the player in use.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
+#include "base/math/CVector.h"
 #include "base/math/Matrix44.h"
 #include "base/math/Vector3.h"
 #include "base/reflection/UnkClassGetters.h"
@@ -20,6 +21,7 @@
 #include "game/UnkGameManager.h"
 #include "game/UnkGameManagerIdTable.h"
 #include "game/UnkGroundRequestBase_l99db00.h"
+#include "game/UnkRefObj_b257a.h"
 #include "game/UnkTU0.h"
 #include "game/UnkTU1428.h"
 #include "game/UnkTU1501.h"
@@ -57,22 +59,9 @@ struct UnkSwapPosition {
     }
 };
 
-// An object that counts its references and goes away (vf_0x10) with the last one.
-struct UnkSwapCounted {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10();
-    s32 ref_count;
-
-    void Release() {
-        if (--ref_count == 0)
-            vf_0x10();
-    }
-};
-
 // A counted reference that lets go of its object when it dies.
 struct UnkSwapRef {
-    UnkSwapCounted* object;
+    UnkRefObj_b257a* object;
 
     UnkSwapRef() : object(nullptr) {}
     ~UnkSwapRef() {
@@ -118,22 +107,18 @@ struct UnkSwapActionId {
     UnkSwapActionId(const UnkSwapActionId& other) : hash(other.hash) {}
 };
 
-struct UnkSwapSpeed {
-    f32 x;
-    f32 y;
-};
 // The request passed to the movement: the reflected params base (vtable g_unk_7101a22cb8) with the action insert
 // request, then the part of the state asked for (its vtable).
 struct UnkSwapParams : UnkGroundRequestBase_l99db00 {
     ActionInsertRequest params;  // 0x8
     u32 mode;                    // 0x38
-    UnkSwapSpeed speed;          // 0x3c
+    base::math::CVector2D speed;          // 0x3c
     u32 field_0x44;
 
     UnkSwapParams(void* state_vtable, const ActionBlendTime& time, const AnimTimeRef& start)
         : params(time, start, base::global::timeline::AllLayers().bits) {
         mode = 3;
-        speed = UnkSwapSpeed();
+        speed = base::math::CVector2D();
         field_0x44 = 0;
         vtable = state_vtable;
     }

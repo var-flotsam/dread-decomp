@@ -7,6 +7,7 @@
 #include "base/math/CVector.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
+#include "game/UnkActor.h"
 #include "game/UnkTU108.h"
 #include "game/UnkTU1176.h"
 #include "game/UnkTU365.h"
@@ -25,18 +26,9 @@ struct UnkSinkHandle_l773018 : base::RefCounted {
     void* field_0x10;
 };
 
-struct UnkEventPosition_l773018 {
-    u8 pad_0x0[0x44];
-    f32 x;
-    u8 pad_0x48[0xc];
-    f32 y;
-    u8 pad_0x58[0xc];
-    f32 z;
-};
-
 struct UnkEvent_l773018 {
     u8 pad_0x0[0x30];
-    UnkEventPosition_l773018* position;
+    UnkActor* position;
 };
 
 struct UnkOwnerActor_l773018 {
@@ -110,10 +102,10 @@ void fn_7100773018(UnkCentralUnit* unit, void* arg) {
     if (sink && sink->field_0x10) {
         base::math::CVector2D projected;
         {
-            UnkEventPosition_l773018* position = event->position;
-            f32 x = position->x;
-            f32 y = position->y;
-            f32 z = position->z;
+            UnkActor* position = event->position;
+            f32 x = position->field_0x44;
+            f32 y = position->field_0x54;
+            f32 z = position->field_0x64;
             base::math::CVector3D point;
             point.x = x;
             point.y = y;

@@ -15,49 +15,38 @@
 #include "game/behaviortree/CBehavior.h"
 #include "game/behaviortree/CFlyingFollowPathAction.h"
 #include "game/behaviortree/CGoToWallFronPathAction.h"
+#include "game/behaviortree/UnkOpt_l5a5b98.h"
 #include "game/behaviortree/UnkParamSlot_l5a5b98.h"
 #include "game_s2/UnkParams.h"
 #include "types.h"
 
 using base::reflection::ReflectedObject;
 
-// An optional value: the value, then whether it is set.
-template <class T>
-struct UnkOpt_l5a1c40 {
-    T value;
-    bool has;
-
-    void Set(const T& v) {
-        value = v;
-        has = true;
-    }
-};
-
 // A navigation request (CFlyingFollowPathAction's kind, vtable g_unk_7101a264d0).
 struct UnkFollowPathRequest_l5a1c40 {
     void* vtable;
     UnkRequestVector field_0x8;
-    UnkOpt_l5a1c40<f32> speed;  // 0x18
+    UnkOpt_l5a5b98<f32> speed;  // 0x18
     u64 field_0x20;
     u64 field_0x28;
     bool field_0x30;
     u32 kind;                                    // 0x34
     UnkRequestPath path;                         // 0x38
-    UnkOpt_l5a1c40<u32> path_index;              // 0x44
-    UnkOpt_l5a1c40<f32> field_0x4c;
-    UnkOpt_l5a1c40<f32> hare_distance;            // 0x54
-    UnkOpt_l5a1c40<f32> acceleration;            // 0x5c
-    UnkOpt_l5a1c40<f32> field_0x64;
-    UnkOpt_l5a1c40<f32> field_0x6c;
-    UnkOpt_l5a1c40<f32> field_0x74;
+    UnkOpt_l5a5b98<u32> path_index;              // 0x44
+    UnkOpt_l5a5b98<f32> field_0x4c;
+    UnkOpt_l5a5b98<f32> hare_distance;            // 0x54
+    UnkOpt_l5a5b98<f32> acceleration;            // 0x5c
+    UnkOpt_l5a5b98<f32> field_0x64;
+    UnkOpt_l5a5b98<f32> field_0x6c;
+    UnkOpt_l5a5b98<f32> field_0x74;
     UnkRequestVector direction;                  // 0x7c
     f32 field_0x8c;
     bool field_0x90;
-    UnkOpt_l5a1c40<bool> field_0x91;
-    UnkOpt_l5a1c40<bool> field_0x93;
+    UnkOpt_l5a5b98<bool> field_0x91;
+    UnkOpt_l5a5b98<bool> field_0x93;
     s32 node;       // 0x98
     bool has_node;  // 0x9c
-    UnkOpt_l5a1c40<bool> field_0x9d;
+    UnkOpt_l5a5b98<bool> field_0x9d;
     UnkParamSlot_l5a5b98 field_0xa0[2];
     UnkRequestBytes list;  // 0xd0
     u32 field_0xe8;
@@ -65,9 +54,9 @@ struct UnkFollowPathRequest_l5a1c40 {
     u32 field_0xf0;
     base::IAllocator* allocator;               // 0xf8
     bool field_0x100;
-    UnkOpt_l5a1c40<bool> field_0x101;
-    UnkOpt_l5a1c40<bool> field_0x103;
-    UnkOpt_l5a1c40<bool> field_0x105;
+    UnkOpt_l5a5b98<bool> field_0x101;
+    UnkOpt_l5a5b98<bool> field_0x103;
+    UnkOpt_l5a5b98<bool> field_0x105;
 
     UnkFollowPathRequest_l5a1c40() {
         field_0x8.Clear();

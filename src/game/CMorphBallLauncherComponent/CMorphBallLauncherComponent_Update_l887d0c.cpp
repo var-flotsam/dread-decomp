@@ -4,6 +4,7 @@
 // drives a track value through a named curve, and when the last timer runs out the state machine is asked for state
 // 4.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "base/StateMachine.h"
 #include "base/UnkCountedArray.h"
 #include "base/global/CStrId.h"
 #include "base/math/Vector3.h"
@@ -25,26 +26,17 @@ ReflectedObject* CMorphBallLauncherComponent_FindNearestEntity(UnkMorphBallLaunc
 f32 fn_71000768a0(f32 f0);
 __attribute__((visibility("hidden"))) extern const u64 g_unk_710164aea8;
 
-struct UnkLauncherState_l887d0c {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10(s32 previous);  // entered
-    virtual void vf_0x18(s32 next);      // left
-    u64 field_0x8;
-    s32 id;
-};
-
 struct UnkLauncherMachine_l887d0c {
     virtual void vf_0x0();
     virtual void vf_0x8();
     virtual void vf_0x10();
     virtual void vf_0x18();
-    virtual void vf_0x20(UnkLauncherState_l887d0c* previous, UnkLauncherState_l887d0c* next);
-    virtual void vf_0x28(UnkLauncherState_l887d0c* current, UnkLauncherState_l887d0c* next);
+    virtual void vf_0x20(base::State* previous, base::State* next);
+    virtual void vf_0x28(base::State* current, base::State* next);
     u64 field_0x8;
-    UnkLauncherState_l887d0c* current;
-    UnkLauncherState_l887d0c* previous;
-    base::UnkCountedArray<UnkLauncherState_l887d0c*, 16> states;
+    base::State* current;
+    base::State* previous;
+    base::UnkCountedArray<base::State*, 16> states;
     s32 pending;
     bool busy;
 };
@@ -115,16 +107,16 @@ static inline void RequestState_l887d0c(UnkLauncherMachine_l887d0c* self, s32 id
     self->pending = id;
     if (self->busy)
         return;
-    UnkLauncherState_l887d0c* current = self->current;
+    base::State* current = self->current;
     if (!current || current->id != id) {
-        if (UnkLauncherState_l887d0c* next = base::FindState(self->states, id)) {
+        if (base::State* next = base::FindState(self->states, id)) {
             if (current) {
-                current->vf_0x18(id);
+                current->OnLeave(id);
                 self->vf_0x28(self->current, next);
             }
             self->previous = self->current;
             self->current = next;
-            next->vf_0x10(self->previous ? self->previous->id : 5);
+            next->OnEnter(self->previous ? self->previous->id : 5);
             self->vf_0x20(self->previous, next);
         }
     }

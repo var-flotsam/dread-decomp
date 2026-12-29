@@ -5,6 +5,7 @@
 // Names of the holder's parts are placeholders.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/CVector.h"
+#include "base/reflection/CTypedValue.h"
 #include "types.h"
 
 using base::math::CVector2D;
@@ -34,27 +35,20 @@ struct UnkOwner106 {
     UnkAABox2D106* box;  // 0x8
 };
 
-struct UnkStatus106 {
-    u64 field_0x0;
-    u64 field_0x8;
-    u32 field_0x10;
-    u32 field_0x14;
-};
-
 static inline const u8* ValueData106(const UnkValue106* v) {
     return (v->mode == 1 || v->type->size >= 9) ? v->data : v->inline_data;
 }
 
-static inline UnkStatus106 Done106() {
-    UnkStatus106 status;
-    status.field_0x0 = 0;
-    status.field_0x8 = 0;
-    status.field_0x10 = 2;
-    status.field_0x14 = 1;
+static inline base::reflection::CTypedValue Done106() {
+    base::reflection::CTypedValue status;
+    status.data = nullptr;
+    status.type = nullptr;
+    status.alloc_flags = 2;
+    status.by_reference = 1;
     return status;
 }
 
-UnkStatus106 fn_710010d464(void* context, UnkOwner106* owner, UnkValue106* const* value) {
+base::reflection::CTypedValue fn_710010d464(void* context, UnkOwner106* owner, UnkValue106* const* value) {
     UnkValue106* v = *value;
     UnkAABox2D106* self = owner->box;
     const CVector2D* corner = reinterpret_cast<const CVector2D*>(ValueData106(v));
@@ -65,7 +59,7 @@ UnkStatus106 fn_710010d464(void* context, UnkOwner106* owner, UnkValue106* const
     return Done106();
 }
 
-UnkStatus106 fn_710010d4f4(void* context, UnkOwner106* owner, UnkValue106* const* value) {
+base::reflection::CTypedValue fn_710010d4f4(void* context, UnkOwner106* owner, UnkValue106* const* value) {
     UnkValue106* v = *value;
     UnkAABox2D106* self = owner->box;
     const CVector2D* corner = reinterpret_cast<const CVector2D*>(ValueData106(v));

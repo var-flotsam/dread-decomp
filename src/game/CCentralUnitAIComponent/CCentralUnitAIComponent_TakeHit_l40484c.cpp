@@ -4,6 +4,7 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../../src/game_s2/UnkSpitSend.h"
 #include "base/global/CStrId.h"
+#include "base/math/CVector.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "game/CAbilityShinespark.h"
 #include "game/CAnimationComponent.h"
@@ -23,17 +24,11 @@ using base::global::CStrId;
 struct UnkSelf;
 f32 CCharClassCentralUnitAIComponent_GetArmorLifeTunableValue(UnkSelf* self);
 
-struct UnkCentralVec_l40484c {
-    f32 x;
-    f32 y;
-    f32 z;
-};
-
-static inline UnkCentralVec_l40484c operator+(const UnkCentralVec_l40484c& a, const UnkCentralVec_l40484c& b) {
+static inline base::math::CVector3D operator+(const base::math::CVector3D& a, const base::math::CVector3D& b) {
     return {a.x + b.x, a.y + b.y, a.z + b.z};
 }
 
-static inline UnkCentralVec_l40484c operator*(f32 scale, const UnkCentralVec_l40484c& v) {
+static inline base::math::CVector3D operator*(f32 scale, const base::math::CVector3D& v) {
     return {scale * v.x, scale * v.y, scale * v.z};
 }
 
@@ -41,7 +36,7 @@ struct UnkCentralUnitHit_l40484c {
     u8 pad_0x0[0x20];
     bool handled;  // 0x20
     u8 pad_0x21[0x57];
-    UnkCentralVec_l40484c dir;  // 0x78
+    base::math::CVector3D dir;  // 0x78
     u8 pad_0x84[0x30];
     u32 flags;  // 0xb4: bit 0 a near push, bit 15 a hit that destroys at once
     u8 pad_0xb8[0x40];
@@ -61,7 +56,7 @@ struct UnkCentralUnitDamageOwner_l40484c {
 };
 static_assert(__builtin_offsetof(UnkCentralUnitDamageOwner_l40484c, field_0x220) == 0x220, "layout");
 
-static inline UnkCentralVec_l40484c Pos(const UnkCentralUnitDamageOwner_l40484c* owner) {
+static inline base::math::CVector3D Pos(const UnkCentralUnitDamageOwner_l40484c* owner) {
     return {owner->x, owner->y, owner->z};
 }
 
@@ -75,7 +70,7 @@ struct UnkCentralUnitDamageAI_l40484c {
     u8 pad_0x146d0[0x28];
     bool exploded;  // 0x146f8
     u8 pad_0x146f9[0x27];
-    UnkCentralVec_l40484c push;  // 0x14720: where the hit pushes towards
+    base::math::CVector3D push;  // 0x14720: where the hit pushes towards
     f32 damage;  // 0x1472c
 };
 static_assert(__builtin_offsetof(UnkCentralUnitDamageAI_l40484c, damage) == 0x1472c, "layout");

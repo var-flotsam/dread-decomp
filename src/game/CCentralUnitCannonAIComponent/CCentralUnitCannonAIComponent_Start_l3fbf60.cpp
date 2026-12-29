@@ -2,42 +2,34 @@
 // from its transform and moves the component's state machine to state 1.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
+#include "base/StateMachine.h"
 #include "base/UnkCountedArray.h"
 #include "base/math/Matrix44.h"
 #include "types.h"
-
-struct UnkCannonState_l3fbf60 {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10(s32 previous);  // entered
-    virtual void vf_0x18(s32 next);      // left
-    u64 field_0x8;
-    s32 id;
-};
 
 struct UnkCannonMachine_l3fbf60 {
     virtual void vf_0x0();
     virtual void vf_0x8();
     virtual void vf_0x10();
     virtual void vf_0x18();
-    virtual void vf_0x20(UnkCannonState_l3fbf60* previous, UnkCannonState_l3fbf60* next);  // after entering
-    virtual void vf_0x28(UnkCannonState_l3fbf60* current, UnkCannonState_l3fbf60* next);   // after leaving
+    virtual void vf_0x20(base::State* previous, base::State* next);  // after entering
+    virtual void vf_0x28(base::State* current, base::State* next);   // after leaving
 
     u64 field_0x8;
-    UnkCannonState_l3fbf60* current;
-    UnkCannonState_l3fbf60* previous;
-    base::UnkCountedArray<UnkCannonState_l3fbf60*, 16> states;
+    base::State* current;
+    base::State* previous;
+    base::UnkCountedArray<base::State*, 16> states;
     s32 pending;
     bool busy;
 
     static const s32 kNoState = 0x7fffffff;
 
     // The state with the id, or null.
-    UnkCannonState_l3fbf60* FindState(s32 id) {
+    base::State* FindState(s32 id) {
         u8* storage = states.storage;
         // Keeps the states' address from being derived from the machine's: the original adds it to the component.
         asm("" : "+r"(storage));
-        UnkCannonState_l3fbf60** slot;
+        base::State** slot;
         return base::FindStateSlot(storage, states.count, id, slot) ? *slot : nullptr;
     }
 
@@ -45,16 +37,16 @@ struct UnkCannonMachine_l3fbf60 {
         pending = id;
         if (busy)
             return;
-        UnkCannonState_l3fbf60* cur = current;
+        base::State* cur = current;
         if (!cur || cur->id != id) {
-            if (UnkCannonState_l3fbf60* next = FindState(id)) {
+            if (base::State* next = FindState(id)) {
                 if (cur) {
-                    cur->vf_0x18(id);
+                    cur->OnLeave(id);
                     vf_0x28(current, next);
                 }
                 previous = current;
                 current = next;
-                next->vf_0x10(previous ? previous->id : kNoState);
+                next->OnEnter(previous ? previous->id : kNoState);
                 vf_0x20(previous, next);
             }
         }

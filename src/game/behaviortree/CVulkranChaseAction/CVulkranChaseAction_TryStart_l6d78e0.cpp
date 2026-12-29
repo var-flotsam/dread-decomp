@@ -12,6 +12,7 @@
 #include "game/UnkManager_71726af468.h"
 #include "game/behaviortree/CSwitchBetweenAIModesAction.h"
 #include "game/behaviortree/CVulkranChaseAction.h"
+#include "game/behaviortree/UnkOpt_l5a5b98.h"
 #include "game_s2/UnkParams.h"
 #include "base/global/timeline/TLayers.h"
 #include "game/UnkTU1730.h"
@@ -89,19 +90,13 @@ struct UnkVulkranTurnQuery_l6d78e0 {
     }
 };
 
-template <class T>
-struct UnkVulkranOpt_l6d78e0 {
-    T value;
-    bool has;
-};
-
 // The block sent to the effect sink (vtable g_unk_7101a24b80, kind 0).
 struct UnkVulkranSinkParams_l6d78e0 {
     void** vtable;
-    UnkVulkranOpt_l6d78e0<u32> field_0x8;
-    UnkVulkranOpt_l6d78e0<f32> field_0x10;
-    UnkVulkranOpt_l6d78e0<CVector3D> field_0x18;
-    UnkVulkranOpt_l6d78e0<CVector3D> field_0x28;
+    UnkOpt_l5a5b98<u32> field_0x8;
+    UnkOpt_l5a5b98<f32> field_0x10;
+    UnkOpt_l5a5b98<CVector3D> field_0x18;
+    UnkOpt_l5a5b98<CVector3D> field_0x28;
     u32 kind;  // 0x38
 };
 

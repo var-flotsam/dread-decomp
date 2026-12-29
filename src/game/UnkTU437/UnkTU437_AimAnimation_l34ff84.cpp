@@ -3,6 +3,7 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "base/global/timeline/TLayers.h"
+#include "base/math/CVector.h"
 #include "base/math/Vector3.h"
 #include "game/ActionInsertRequest.h"
 #include "game/CAbilityGhostAura.h"
@@ -122,22 +123,17 @@ static inline const base::global::CStrId& CrouchStateId() { return IdTable().fie
 static inline const base::global::CStrId& StandId() { return IdTable().field_0x1d98; }
 static inline const base::global::CStrId& StandStateId() { return IdTable().field_0x1da8; }
 
-struct UnkReqSpeed_l34ff84 {
-    f32 x;
-    f32 y;
-};
-
 // The parameters of a movement state (the vtable names the state).
 struct UnkRequest_l34ff84 : UnkGroundRequestBase_l99db00 {
     ActionInsertRequest params;
     u32 mode;
-    UnkReqSpeed_l34ff84 speed;
+    base::math::CVector2D speed;
     u32 field_0x44;
 
     UnkRequest_l34ff84(const ActionBlendTime& time, const AnimTimeRef& start, void* state_vtable)
         : params(time, start, AllLayers().bits) {
         mode = 3;
-        speed = UnkReqSpeed_l34ff84();
+        speed = base::math::CVector2D();
         field_0x44 = 0;
         vtable = state_vtable;
     }

@@ -4,6 +4,7 @@
 #include "base/BlockFreeList.h"
 #include "base/global/CRntVector.h"
 #include "game/UnkTU604.h"
+#include "game/UnkWordNode.h"
 #include "types.h"
 
 struct UnkValuePool_l3f9d0c {
@@ -12,23 +13,18 @@ struct UnkValuePool_l3f9d0c {
     BlockFreeList blocks;
 };
 
-struct UnkValueNode_l3f9d0c {
-    u64 value;
-    UnkValueNode_l3f9d0c* next;
-};
-
 struct UnkValueList_l3f9d0c {
     void** vtable;
     u32 count;
-    UnkValueNode_l3f9d0c* head;     // 0x10
-    UnkValueNode_l3f9d0c* tail;     // 0x18
-    base::IAllocator* allocator;    // 0x20: the pool once it has one
-    u32 flags;                      // 0x28
-    UnkValuePool_l3f9d0c pool;      // 0x30
+    UnkWordNode* head;            // 0x10
+    UnkWordNode* tail;            // 0x18
+    base::IAllocator* allocator;  // 0x20: the pool once it has one
+    u32 flags;                    // 0x28
+    UnkValuePool_l3f9d0c pool;    // 0x30
     u32 field_0x68;
     bool field_0x6c;
 
-    void PushBack(UnkValueNode_l3f9d0c* node) {
+    void PushBack(UnkWordNode* node) {
         if (count == 0) {
             head = node;
             tail = node;
@@ -43,7 +39,7 @@ struct UnkValueList_l3f9d0c {
 static_assert(sizeof(UnkValueList_l3f9d0c) == 0x70, "layout");
 
 void fn_71003f9d0c(UnkValueList_l3f9d0c* self, const UnkValueList_l3f9d0c* other) {
-    using Node = UnkValueNode_l3f9d0c;
+    using Node = UnkWordNode;
     self->vtable = g_unk_7101a32680 + 2;
     self->count = 0;
     self->head = nullptr;

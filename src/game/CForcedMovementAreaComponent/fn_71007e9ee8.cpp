@@ -12,6 +12,7 @@
 #include "game/CAttackComponent.h"
 #include "game/CAutsharpAIComponent.h"
 #include "game/CForcedMovementAreaComponent.h"
+#include "game/UnkActor.h"
 #include "game/UnkSubAreaListenerSets.h"
 #include "game/UnkTU0.h"
 #include "game/UnkTU2547.h"
@@ -25,19 +26,9 @@ using base::reflection::ReflectedObject;
 
 struct UnkCentralUnitDoor_b46a2;
 
-// An actor's position (its transform's translation).
-struct UnkTouchPos_l7e9ee8 {
-    u8 pad_0x0[0x44];
-    f32 x;  // 0x44
-    u8 pad_0x48[0xc];
-    f32 y;  // 0x54
-    u8 pad_0x58[0xc];
-    f32 z;  // 0x64
-};
-
 struct UnkTouchCollision_l7e9ee8 {
     u8 pad_0x0[0x30];
-    UnkTouchPos_l7e9ee8* owner;  // 0x30
+    UnkActor* owner;  // 0x30
 };
 
 struct UnkTouchHit_l7e9ee8 {
@@ -63,7 +54,7 @@ struct UnkTouchReg_l7e9ee8 {
 
 struct UnkForcedAreaTouch_l7e9ee8 {
     u8 pad_0x0[0x18];
-    UnkTouchPos_l7e9ee8* owner;  // 0x18
+    UnkActor* owner;  // 0x18
     u8 pad_0x20[0x79];
     bool pushed;  // 0x99
     u8 pad_0x9a[0xe];
@@ -93,6 +84,7 @@ struct UnkTouchEmmy_l7e9ee8 {
     bool stunned;  // 0x2a6c0
 };
 
+struct UnkTouchPos_l7e9ee8;
 void fn_71007ea564(UnkForcedAreaTouch_l7e9ee8* self, UnkTouchHit_l7e9ee8* hit, UnkTouchPos_l7e9ee8* toucher);
 
 static inline void* Manager_l7e9ee8() {
@@ -158,15 +150,15 @@ bool fn_71007e9ee8(UnkForcedAreaTouch_l7e9ee8* self, UnkTouchArg_l7e9ee8* arg) {
     ReflectedObject* component = arg->ref->hit->component;
     auto* collision = reinterpret_cast<UnkTouchCollision_l7e9ee8*>(
         fn_710009d50c(component->refl_GetDynamicClass(), fn_710085fc44()) ? component : nullptr);
-    UnkTouchPos_l7e9ee8* toucher = collision->owner;
+    UnkActor* toucher = collision->owner;
 
     if (fn_71004056fc(self->owner)) {
         Register_l7e9ee8(&self->emmy_door, &UnkSubAreaListenerSets::field_0x88);
         if (IsNearVec_l7e9ee8(self->push, g_unk_710164779c, 0.001f)) {
-            UnkTouchPos_l7e9ee8* owner = self->owner;
-            f32 dx = owner->x - toucher->x;
-            f32 dy = owner->y - toucher->y;
-            f32 dz = owner->z - toucher->z;
+            UnkActor* owner = self->owner;
+            f32 dx = owner->field_0x44 - toucher->field_0x44;
+            f32 dy = owner->field_0x54 - toucher->field_0x54;
+            f32 dz = owner->field_0x64 - toucher->field_0x64;
             self->push.x = dx;
             self->push.y = dy;
             self->push.z = dz;
@@ -196,7 +188,7 @@ bool fn_71007e9ee8(UnkForcedAreaTouch_l7e9ee8* self, UnkTouchArg_l7e9ee8* arg) {
         }
     }
     if (collision) {
-        fn_71007ea564(self, arg->ref ? arg->ref->hit : nullptr, toucher);
+        fn_71007ea564(self, arg->ref ? arg->ref->hit : nullptr, reinterpret_cast<UnkTouchPos_l7e9ee8*>(toucher));
         self->pushed = true;
     }
     return false;

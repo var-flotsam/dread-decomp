@@ -3,6 +3,7 @@
 // the owner's missile guns.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
+#include "base/global/StringPool.h"
 #include "base/reflection/CClass.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "base/reflection/UnkClassGetters.h"
@@ -23,14 +24,8 @@ struct UnkHud_3060;
 void fn_71011e3060(UnkHud_3060* self, f32 duration);
 void fn_71011e3204(UnkHud_3060* self, f32 duration);
 
-struct UnkItemKey_l14477c {
-    u8 pad_0x0[0x30];
-    u32 hash_a;
-    u32 hash_b;
-};
-
 struct UnkItemNode_l14477c {
-    UnkItemKey_l14477c* key;
+    base::global::StringPoolEntry* key;
     f32** value;
     u8 pad_0x10[0x10];
     UnkItemNode_l14477c* next;
@@ -89,10 +84,10 @@ static inline CGameBBPropID& ItemId_l14477c(UnkPropertyEx<>& item) {
 
 // The amount stored under an item's id, or null when the inventory holds none.
 static inline const f32* FindAmount_l14477c(UnkSuppliesInventory_l14477c* items, const CGameBBPropID& id) {
-    auto* key = reinterpret_cast<UnkItemKey_l14477c*>(id.id.data);
+    base::global::StringPoolEntry* key = id.id.data;
     if (items->count == 0)
         return nullptr;
-    u32 hash = key->hash_a ^ key->hash_b;
+    u32 hash = key->Hash();
     u32 index = hash % items->bucket_count;
     UnkItemNode_l14477c** slot = &items->buckets[index];
     if (slot == nullptr || *slot == nullptr)

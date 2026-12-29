@@ -11,6 +11,7 @@
 #include "base/file/UnkFileDevice.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CStrId.h"
+#include "base/global/StringPool.h"
 #include "base/math/CVector.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "base/reflection/UnkReflValue.h"
@@ -504,17 +505,6 @@ UnkHashNode_b189* fn_7100eecb08(UnkHashMap_b189* m, const base::UnkStrIdMember* 
 }
 
 // ---- fn_7100eead58 ----
-// The string data's text (0x10) and a use counter (0x44).
-struct UnkStrDataView_b189 {
-    u8 pad_0x0[0x10];
-    const char* text;
-    u8 pad_0x18[0x2c];
-    u32 uses;
-};
-struct UnkStrIdView_b189 {
-    UnkStrDataView_b189* data;
-};
-
 // The ids are destroyed by fn_7100eeac18, so they are union members (no destructor of their own).
 struct UnkChangeEvent_b189 {
     union {
@@ -538,9 +528,8 @@ struct UnkChangeEvent_b189 {
 struct UnkSubAreaChange_b190;
 
 static inline const char* TextOf(const CStrId& id) {
-    const UnkStrIdView_b189& v = reinterpret_cast<const UnkStrIdView_b189&>(id);
-    ++v.data->uses;
-    return v.data->text ? v.data->text : g_empty_text;
+    ++id.data->reads;
+    return id.data->string.data ? id.data->string.data : g_empty_text;
 }
 
 void fn_7100eead58(CSubAreaManager* self, const CStrId& prev_a, const CStrId& prev_b, const CStrId& cur_a,

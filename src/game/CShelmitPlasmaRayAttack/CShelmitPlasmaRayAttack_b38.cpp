@@ -1,18 +1,12 @@
 // CShelmitPlasmaRayAttack: moves the attack's state on (3-6 to 6; 7-9 to 10, which also notifies the
 // owner's CShelmitAIComponent through fn_71006baf90).
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "base/reflection/CClass.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/CShelmitAIComponent.h"
 #include "game/UnkActor.h"
 #include "types.h"
-
-struct UnkShelmitAI_b38 {
-    void** vtable;
-    const base::reflection::CClass* vf_0x0() {
-        return reinterpret_cast<const base::reflection::CClass* (*)(UnkShelmitAI_b38*)>(vtable[0])(this);
-    }
-};
 
 struct UnkPlasmaRayAttack {
     u8 pad_0x0[0x8];
@@ -36,9 +30,9 @@ void fn_71006b638c(UnkPlasmaRayAttack* self) {
         UnkActor* owner = self->owner;
         if (!owner)
             return;
-        UnkShelmitAI_b38* ai = static_cast<UnkShelmitAI_b38*>(owner->field_0x240);
-        if (ai && fn_710009d50c(ai->vf_0x0(), fn_71006b98c0()))
-            fn_71006baf90(ai);
+        base::reflection::ReflectedObject* ai = static_cast<base::reflection::ReflectedObject*>(owner->field_0x240);
+        if (ai && fn_710009d50c(ai->refl_GetDynamicClass(), fn_71006b98c0()))
+            fn_71006baf90(reinterpret_cast<UnkShelmitAI_b38*>(ai));
         break;
     }
     }

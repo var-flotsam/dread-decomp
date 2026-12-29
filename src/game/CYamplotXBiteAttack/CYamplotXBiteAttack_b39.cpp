@@ -2,19 +2,13 @@
 // when the owner's AI component is a CYamplotXAIComponent, fn_71006f29c4 must not hold for it on a
 // second look either.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "base/reflection/CClass.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/CYamplotXAIComponent.h"
 #include "game/UnkActor.h"
 #include "types.h"
 #include "game/CAttack.h"
-
-struct UnkYamplotXAI_ybt {
-    void** vtable;
-    const base::reflection::CClass* vf_0x0() {
-        return reinterpret_cast<const base::reflection::CClass* (*)(UnkYamplotXAI_ybt*)>(vtable[0])(this);
-    }
-};
 
 struct UnkBiteAttack_ybt {
     u8 pad_0x0[0x8];
@@ -29,9 +23,9 @@ struct UnkYamplotXAI;
 
 bool fn_71006eca84(UnkBiteAttack_ybt* self, void* arg1, u32 arg2) {
     bool ok = fn_7100360b84(reinterpret_cast<CAttack*>(self), arg1, arg2);
-    UnkYamplotXAI_ybt* ai = static_cast<UnkYamplotXAI_ybt*>(self->owner->field_0x240);
+    base::reflection::ReflectedObject* ai = static_cast<base::reflection::ReflectedObject*>(self->owner->field_0x240);
     if (ai) {
-        bool is_yamplot = fn_710009d50c(ai->vf_0x0(), fn_71006ef064());
+        bool is_yamplot = fn_710009d50c(ai->refl_GetDynamicClass(), fn_71006ef064());
         UnkYamplotXAI* yamplot = reinterpret_cast<UnkYamplotXAI*>(is_yamplot ? ai : nullptr);
         if (ok && is_yamplot)
             ok = !(fn_71006f29c4(yamplot) && fn_71006f29c4(yamplot));

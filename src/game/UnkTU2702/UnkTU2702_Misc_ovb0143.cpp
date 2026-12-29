@@ -10,6 +10,7 @@
 #include "base/global/CStrId.h"
 #include "base/math/CVector.h"
 #include "base/math/UnkSegment2D.h"
+#include "base/reflection/CClass.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/CAttack.h"
@@ -218,16 +219,9 @@ UnkCloneNode_b0143* fn_71011161c8(UnkCloneNode_b0143* src) {
 
 bool fn_71009745f0(void*);
 
-struct UnkMoveObject_b0143 {
-    void** vtable;
-    const base::reflection::CClass* vf_0x0() {
-        return reinterpret_cast<const base::reflection::CClass* (*)(UnkMoveObject_b0143*)>(vtable[0])(this);
-    }
-};
-
 struct UnkMoveOwner_b0143 {
     u8 pad_0x0[0x1f0];
-    UnkMoveObject_b0143* field_0x1f0;
+    base::reflection::ReflectedObject* field_0x1f0;
     u8 pad_0x1f8[0x20];
     void* field_0x218;
 };
@@ -243,10 +237,10 @@ bool fn_7101110cb0(UnkMoveSelf_b0143* self) {
         if (fn_71010cc3a4(animation) == 4)
             return true;
     }
-    UnkMoveObject_b0143* object = self->owner->field_0x1f0;
+    base::reflection::ReflectedObject* object = self->owner->field_0x1f0;
     if (!object)
         return false;
-    if (fn_710009d50c(object->vf_0x0(), fn_71009b57c4()))
+    if (fn_710009d50c(object->refl_GetDynamicClass(), fn_71009b57c4()))
         return fn_71010cab0c(animation);
     return false;
 }

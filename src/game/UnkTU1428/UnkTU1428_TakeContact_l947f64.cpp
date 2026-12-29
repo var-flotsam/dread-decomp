@@ -68,12 +68,6 @@ struct UnkContactOwner_l947f64 {
     f32 y;  // 0x54
 };
 
-struct UnkContactVec3_l947f64 {
-    f32 x;
-    f32 y;
-    f32 z;
-};
-
 struct UnkContactMovement_l947f64 {
     void** vtable;
     u8 pad_0x8[0x28];
@@ -81,7 +75,7 @@ struct UnkContactMovement_l947f64 {
     u8 pad_0x38[0x248c - 0x38];
     CVector2D nearest;  // 0x248c
     u8 pad_0x2494[0x24c4 - 0x2494];
-    UnkContactVec3_l947f64 field_0x24c4;
+    base::math::CVector3D field_0x24c4;
 
     void vf_0x218(UnkContactHit_l947f64* hit) {
         reinterpret_cast<void (*)(UnkContactMovement_l947f64*, UnkContactHit_l947f64*)>(vtable[0x218 / 8])(this, hit);

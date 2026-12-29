@@ -8,13 +8,8 @@
 #include "game/CAutsharpAIComponent.h"
 #include "game/CEnemyMovement.h"
 #include "game/UnkActor.h"
+#include "game/behaviortree/UnkOpt_l5a5b98.h"
 #include "types.h"
-
-template <class T>
-struct UnkOpt_l59bb18 {
-    T value;
-    bool has;
-};
 
 struct UnkVec3_l59bb18 {
     f32 x, y, z;
@@ -23,10 +18,10 @@ struct UnkVec3_l59bb18 {
 // The block sent to the movement (vtable g_unk_7101a2e1c0).
 struct UnkMoveParams_l59bb18 {
     void** vtable;
-    UnkOpt_l59bb18<u32> field_0x8;
-    UnkOpt_l59bb18<f32> field_0x10;
-    UnkOpt_l59bb18<UnkVec3_l59bb18> field_0x18;
-    UnkOpt_l59bb18<UnkVec3_l59bb18> field_0x28;
+    UnkOpt_l5a5b98<u32> field_0x8;
+    UnkOpt_l5a5b98<f32> field_0x10;
+    UnkOpt_l5a5b98<UnkVec3_l59bb18> field_0x18;
+    UnkOpt_l5a5b98<UnkVec3_l59bb18> field_0x28;
     u32 kind;  // 0x38
 };
 

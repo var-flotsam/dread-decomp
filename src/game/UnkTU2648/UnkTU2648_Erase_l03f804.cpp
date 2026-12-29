@@ -10,12 +10,6 @@
 using base::global::CStrId;
 using base::global::StringPoolEntry;
 
-struct UnkHashedStr_l03f804 {
-    u8 pad_0x0[0x30];
-    u32 hash_lo;
-    u32 hash_hi;
-};
-
 struct UnkIdNode_l03f804 {
     CStrId key;
     u8 value[0x5d0];         // 0x8
@@ -43,8 +37,7 @@ struct UnkIdMap_l03f804 {
 
 UnkIdNode_l03f804* fn_710103f804(UnkIdMap_l03f804* self, const CStrId* key) {
     StringPoolEntry* k = key->data;
-    const UnkHashedStr_l03f804* h = reinterpret_cast<const UnkHashedStr_l03f804*>(k);
-    u32 b = (h->hash_lo ^ h->hash_hi) % self->bucket_count;
+    u32 b = k->Hash() % self->bucket_count;
     UnkIdNode_l03f804** slot = self->buckets + b;
     UnkIdNode_l03f804* n = *slot;
     if (!n)

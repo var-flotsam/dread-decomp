@@ -9,6 +9,7 @@
 #include "base/global/CStrId.h"
 #include "game/CCameraComponent.h"
 #include "game/CCameraCtrl.h"
+#include "game/UnkActor.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTU2553.h"
 #include "game/UnkXformNode.h"
@@ -24,15 +25,6 @@ static inline bool NameIs(const CStrId& id, const CRntString& s) {
     ++id.data->reads;
     return id.data->Key() == s.key;
 }
-
-struct UnkDeathCamPlayer_l7af5cc {
-    u8 pad_0x0[0x44];
-    f32 x;  // 0x44
-    u8 pad_0x48[0xc];
-    f32 y;  // 0x54
-    u8 pad_0x58[0xc];
-    f32 z;  // 0x64
-};
 
 struct UnkDeathCamTarget_l7af5cc {
     u8 pad_0x0[0x20];
@@ -68,14 +60,14 @@ struct UnkDeathCamera_l7af5cc {
 
 void fn_71007af5cc(UnkDeathCamera_l7af5cc* self, UnkDeathCamArg_l7af5cc* arg) {
     UnkGameManager* manager = g_unk_7101d47310;
-    auto* player = reinterpret_cast<UnkDeathCamPlayer_l7af5cc*>(fn_7100dec788(manager));
+    auto* player = reinterpret_cast<UnkActor*>(fn_7100dec788(manager));
     self->dir.x = 0.0f;
     self->dir.y = 0.0f;
     self->dir.z = -1.0f;
     if (arg && player) {
-        f32 px = player->x;
-        f32 py = player->y;
-        f32 pz = player->z;
+        f32 px = player->field_0x44;
+        f32 py = player->field_0x54;
+        f32 pz = player->field_0x64;
         base::math::Vector3 node = fn_7100206154(&arg->node);
         f32 dx = px - node.x;
         f32 dy = py - node.y;

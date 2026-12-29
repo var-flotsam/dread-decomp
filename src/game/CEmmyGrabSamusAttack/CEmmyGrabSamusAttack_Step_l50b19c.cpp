@@ -2,6 +2,7 @@
 // the tutorial's camera is still to come it looks at the current state and, from the timer against the
 // E.M.M.I.'s tunables, starts an effect and requests the next state.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "base/StateMachine.h"
 #include "base/UnkCountedArray.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkClassGetters.h"
@@ -21,49 +22,40 @@ using base::global::CStrId;
 extern UnkGrabArg_b61 g_unk_71726de598 __attribute__((visibility("hidden")));
 __attribute__((visibility("hidden"), aligned(8))) extern u8 g_unk_71726de5d8[];  // a CStrId
 
-struct UnkSmState_l50b19c {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10(s32 previous);  // entered
-    virtual void vf_0x18(s32 next);      // left
-    u64 field_0x8;
-    s32 id;
-};
-
 // A small state machine: 14 meaning no state.
 struct UnkSmMachine_l50b19c {
     virtual void vf_0x0();
     virtual void vf_0x8();
     virtual void vf_0x10();
     virtual void vf_0x18();
-    virtual void vf_0x20(UnkSmState_l50b19c* previous, UnkSmState_l50b19c* next);  // after entering
-    virtual void vf_0x28(UnkSmState_l50b19c* current, UnkSmState_l50b19c* next);   // after leaving
+    virtual void vf_0x20(base::State* previous, base::State* next);  // after entering
+    virtual void vf_0x28(base::State* current, base::State* next);   // after leaving
 
     u64 field_0x8;
-    UnkSmState_l50b19c* current;
-    UnkSmState_l50b19c* previous;
-    base::UnkCountedArray<UnkSmState_l50b19c*, 16> states;
+    base::State* current;
+    base::State* previous;
+    base::UnkCountedArray<base::State*, 16> states;
     s32 pending;
     bool busy;
 
     static const s32 kNoState = 14;
 
-    UnkSmState_l50b19c* FindState(s32 id) { return base::FindState(states, id); }
+    base::State* FindState(s32 id) { return base::FindState(states, id); }
 
     void RequestState(s32 id) {
         pending = id;
         if (busy)
             return;
-        UnkSmState_l50b19c* cur = current;
+        base::State* cur = current;
         if (!cur || cur->id != id) {
-            if (UnkSmState_l50b19c* next = FindState(id)) {
+            if (base::State* next = FindState(id)) {
                 if (cur) {
-                    cur->vf_0x18(id);
+                    cur->OnLeave(id);
                     vf_0x28(current, next);
                 }
                 previous = current;
                 current = next;
-                next->vf_0x10(previous ? previous->id : kNoState);
+                next->OnEnter(previous ? previous->id : kNoState);
                 vf_0x20(previous, next);
             }
         }
@@ -160,7 +152,7 @@ void fn_710050b19c(UnkGrabStep_l50b19c* self) {
     UnkGrabCharClass_l50b19c* char_class = EmmyCharClass(self->owner);
     if (camera_busy)
         return;
-    UnkSmState_l50b19c* state = self->machine.current;
+    base::State* state = self->machine.current;
     if (!state)
         return;
     switch (state->id) {

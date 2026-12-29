@@ -16,6 +16,7 @@
 #include "game/ActionInsertRequest.h"
 #include "game/CCharacterMovement.h"
 #include "game/CMovementComponent.h"
+#include "game/UnkActor.h"
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkAssignedSlot.h"
 #include "game/UnkCollisionRecord.h"
@@ -444,19 +445,10 @@ struct UnkProbeLink_ovb0021 {
     void* target;  // 0x10
 };
 
-struct UnkProbeOwner_ovb0021 {
-    u8 unk_0x0[0x44];
-    f32 x;  // 0x44
-    u8 unk_0x48[0xc];
-    f32 y;  // 0x54
-    u8 unk_0x58[0xc];
-    f32 z;  // 0x64
-};
-
 struct UnkProbeMovement_ovb0021 {
     void** vtable;
     u8 unk_0x8[0x28];
-    UnkProbeOwner_ovb0021* owner;  // 0x30
+    UnkActor* owner;  // 0x30
     u8 unk_0x38[0x140];
     UnkProbeLink_ovb0021* link;  // 0x178
     u8 unk_0x180[0x250];
@@ -471,8 +463,8 @@ struct UnkProbeMovement_ovb0021 {
     }
 };
 
-static inline base::math::Vector3 OwnerPosition(UnkProbeOwner_ovb0021* a) {
-    return base::math::Vector3(a->x, a->y, a->z);
+static inline base::math::Vector3 OwnerPosition(UnkActor* a) {
+    return base::math::Vector3(a->field_0x44, a->field_0x54, a->field_0x64);
 }
 
 void fn_7100977cec(UnkProbeMovement_ovb0021* self, UnkHeightOut_c4* out) {

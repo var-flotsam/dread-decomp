@@ -9,6 +9,7 @@
 #include "base/reflection/CClass.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
+#include "game/AnimTime.h"
 #include "game/CAbilityGhostAura.h"
 #include "game/CAnimationComponent.h"
 #include "game/CChozoCommanderGroundAttack.h"
@@ -20,13 +21,6 @@
 using base::global::CStrId;
 
 void fn_710043ce18();
-
-// The value descriptor of a send that carries a time.
-struct UnkSendTime_l43c21c {
-    u32 field_0x0;
-    u32 field_0x4;
-    f32 value;
-};
 
 struct UnkTriComboAI_l43c21c : base::reflection::ReflectedObject {
     u8 pad_0x8[0x15ef8];
@@ -73,7 +67,7 @@ void CChozoCommanderTriComboAttack_Start(UnkTriComboAttack_l43c21c* self) {
     // Declared past a goto (no lifetime markers), so each keeps its own slot.
     goto start;
     base::reflection::UnkReflTypeIdArg mode1;
-    UnkSendTime_l43c21c time;
+    AnimTimeRef time;
     base::reflection::UnkReflTypeIdArg mask1;
     base::reflection::UnkReflTypeIdArg mode2;
     base::reflection::UnkReflTypeIdArg mask2;
@@ -89,7 +83,7 @@ start:
         if (UnkActor* target = fn_7100d7c990(self->owner)) {
             u64 id = !(target->field_0x44 >= self->owner->field_0x44) ? 0xd386589a7392c424 : 0xb347df0dbeaadadd;
             mode1.id = 1;
-            time = {0, 0, fn_7101177ea0(animation, track)};
+            time = {kAnimTimeAbsolute, kAnimTimeFrames, fn_7101177ea0(animation, track)};
             mask1.id = base::global::timeline::AllLayers().bits;
             CAnimationComponent_SendActionToTrack(animation, id, track, &mode1, &g_action_blend_time_default, &time, &mask1);
         }

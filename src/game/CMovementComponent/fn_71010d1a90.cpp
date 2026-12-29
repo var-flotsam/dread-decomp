@@ -4,21 +4,13 @@
 #include <math.h>
 
 #include "game/CComponent.h"
+#include "game/UnkActor.h"
 #include "game/UnkMovementComponent.h"
 #include "types.h"
 
-struct UnkMoveActor_l0d1a90 {
-    u8 pad_0x0[0x44];
-    f32 x;  // 0x44
-    u8 pad_0x48[0xc];
-    f32 y;  // 0x54
-    u8 pad_0x58[0xc];
-    f32 z;  // 0x64
-};
-
 struct UnkMovementComponent {
     u8 pad_0x0[0x30];
-    UnkMoveActor_l0d1a90* owner;  // 0x30
+    UnkActor* owner;  // 0x30
     u8 pad_0x38[0x70];
     f32 last_x;  // 0xa8
     u8 pad_0xac[0xc];
@@ -39,11 +31,11 @@ void fn_71010d1a90(UnkMovementComponent* self, f32 dt) {
     self->prev_vel_z = self->vel_z;
     f32 speed;
     if (dt > 0.0f) {
-        UnkMoveActor_l0d1a90* o = self->owner;
-        f32 dx = o->x - self->last_x;
+        UnkActor* o = self->owner;
+        f32 dx = o->field_0x44 - self->last_x;
         f32 inv = 1.0f / dt;
-        f32 dy = o->y - self->last_y;
-        f32 dz = o->z - self->last_z;
+        f32 dy = o->field_0x54 - self->last_y;
+        f32 dz = o->field_0x64 - self->last_z;
         f32 vx = inv * dx;
         f32 vy = inv * dy;
         f32 vz = inv * dz;

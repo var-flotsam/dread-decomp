@@ -12,6 +12,7 @@
 #include "game/UnkActor.h"
 #include "game/UnkAnimationComponent.h"
 #include "game/behaviortree/CSwitchBetweenAIModesAction.h"
+#include "game/behaviortree/UnkOpt_l5a5b98.h"
 #include "game/nn/time.h"
 #include "game_s2/UnkParams.h"
 #include "types.h"
@@ -89,19 +90,13 @@ struct UnkTurnQuery_l36b830 {
     }
 };
 
-template <class T>
-struct UnkOpt_l36b830 {
-    T value;
-    bool has;
-};
-
 // The block the owner's movement takes (vtable g_unk_7101a24b80): the direction to look.
 struct UnkViewQuery_l36b830 {
     void** vtable;
-    UnkOpt_l36b830<u32> field_0x8;
-    UnkOpt_l36b830<f32> field_0x10;
-    UnkOpt_l36b830<CVector3D> dir;  // 0x18
-    UnkOpt_l36b830<CVector3D> field_0x28;
+    UnkOpt_l5a5b98<u32> field_0x8;
+    UnkOpt_l5a5b98<f32> field_0x10;
+    UnkOpt_l5a5b98<CVector3D> dir;  // 0x18
+    UnkOpt_l5a5b98<CVector3D> field_0x28;
     u32 kind;  // 0x38
 
     void Set(const CVector3D& way) {

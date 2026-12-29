@@ -2,6 +2,7 @@
 // fn_7100507a28 and hands the player's +0x1c0 part a string id; otherwise it counts the timers and, once
 // the countdown at +0x6bc runs out, moves the state machine at +0x28 to state 5 or 8.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "base/StateMachine.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
@@ -16,49 +17,40 @@
 
 using base::global::CStrId;
 
-struct UnkSmState_l50c698 {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10(s32 previous);  // entered
-    virtual void vf_0x18(s32 next);      // left
-    u64 field_0x8;
-    s32 id;
-};
-
 // A small state machine: 14 meaning no state.
 struct UnkSmMachine_l50c698 {
     virtual void vf_0x0();
     virtual void vf_0x8();
     virtual void vf_0x10();
     virtual void vf_0x18();
-    virtual void vf_0x20(UnkSmState_l50c698* previous, UnkSmState_l50c698* next);  // after entering
-    virtual void vf_0x28(UnkSmState_l50c698* current, UnkSmState_l50c698* next);   // after leaving
+    virtual void vf_0x20(base::State* previous, base::State* next);  // after entering
+    virtual void vf_0x28(base::State* current, base::State* next);   // after leaving
 
     u64 field_0x8;
-    UnkSmState_l50c698* current;
-    UnkSmState_l50c698* previous;
-    base::UnkCountedArray<UnkSmState_l50c698*, 16> states;
+    base::State* current;
+    base::State* previous;
+    base::UnkCountedArray<base::State*, 16> states;
     s32 pending;
     bool busy;
 
     static const s32 kNoState = 14;
 
-    UnkSmState_l50c698* FindState(s32 id) { return base::FindState(states, id); }
+    base::State* FindState(s32 id) { return base::FindState(states, id); }
 
     void RequestState(s32 id) {
         pending = id;
         if (busy)
             return;
-        UnkSmState_l50c698* cur = current;
+        base::State* cur = current;
         if (!cur || cur->id != id) {
-            if (UnkSmState_l50c698* next = FindState(id)) {
+            if (base::State* next = FindState(id)) {
                 if (cur) {
-                    cur->vf_0x18(id);
+                    cur->OnLeave(id);
                     vf_0x28(current, next);
                 }
                 previous = current;
                 current = next;
-                next->vf_0x10(previous ? previous->id : kNoState);
+                next->OnEnter(previous ? previous->id : kNoState);
                 vf_0x20(previous, next);
             }
         }

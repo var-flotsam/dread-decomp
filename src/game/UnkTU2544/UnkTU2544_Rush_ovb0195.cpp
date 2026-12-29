@@ -17,6 +17,8 @@
 #include "game/UnkItemProperties.h"
 #include "base/UnkCountedArray.h"
 #include "game/UnkRushLevelTime.h"
+#include "game/UnkSmMachine_b60.h"
+#include "game/UnkSmState_b60.h"
 #include "game/UnkTU0.h"
 #include "game/UnkTU23.h"
 #include "game/UnkTU2544.h"
@@ -83,43 +85,17 @@ struct UnkRushMessage_b0195 {
     base::global::StringPoolEntry* field_0x18;
 };
 
-// The small state machine at +0x8 (the template of src/game/UnkStateMachineSetA5_b61.cpp).
-struct UnkSmState_b0195 {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10(s32 previous);  // entered
-    virtual void vf_0x18(s32 next);      // left
-    u64 field_0x8;
-    u32 id;
-};
-
-struct UnkSmMachine_b0195 {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10();
-    virtual void vf_0x18();
-    virtual void vf_0x20(UnkSmState_b0195* previous, UnkSmState_b0195* next);
-    virtual void vf_0x28(UnkSmState_b0195* current, UnkSmState_b0195* next);
-
-    u64 field_0x8;
-    UnkSmState_b0195* current;
-    UnkSmState_b0195* previous;
-    base::UnkCountedArray<UnkSmState_b0195*, 16> states;
-    u32 pending;
-    bool busy;
-};
-
-static inline bool FindState_b0195(UnkSmMachine_b0195* self, u32 id, UnkSmState_b0195*& out) {
+static inline bool FindState_b0195(UnkSmMachine_b60* self, u32 id, UnkSmState_b60*& out) {
     out = base::FindState(self->states, id);
     return out != nullptr;
 }
 
 // Switches to state `id` (the b59 "apply pending" body) and clears the pending id.
 template <u32 None>
-static inline void SwitchState_b0195(UnkSmMachine_b0195* self, u32 id, UnkSmState_b0195* current) {
+static inline void SwitchState_b0195(UnkSmMachine_b60* self, u32 id, UnkSmState_b60* current) {
     if (!current || current->id != id) {
-        UnkSmState_b0195* found;
-        UnkSmState_b0195* next;
+        UnkSmState_b60* found;
+        UnkSmState_b60* next;
         u32 enter;
         if (FindState_b0195(self, id, found)) {
             next = found;
@@ -137,7 +113,7 @@ static inline void SwitchState_b0195(UnkSmMachine_b0195* self, u32 id, UnkSmStat
         self->previous = self->current;
         self->current = found;
         if (enter) {
-            typedef void (*EnteredFn)(UnkSmState_b0195*, s32);
+            typedef void (*EnteredFn)(UnkSmState_b60*, s32);
             s32 previous_id = self->previous ? self->previous->id : None;
             EnteredFn entered = (*reinterpret_cast<EnteredFn**>(found))[2];
             entered(next, previous_id);
@@ -149,7 +125,7 @@ done:
 }
 
 template <u32 Last, u32 None>
-static inline void RequestState_b0195(UnkSmMachine_b0195* self, u32 id) {
+static inline void RequestState_b0195(UnkSmMachine_b60* self, u32 id) {
     // Stored through a plain u32 pointer: the original rereads a state id the caller tested after this.
     u32* pending = &self->pending;
     *pending = id;
@@ -175,7 +151,8 @@ struct UnkRush_b0195 {
     };
     union {
         void** machine_vtable;
-        UnkSmMachine_b0195 machine;
+        // The small state machine at +0x8 (the template of src/game/UnkStateMachineSetA5_b61.cpp).
+        UnkSmMachine_b60 machine;
     };
     bool flag_0xb8;
     bool flag_0xb9;

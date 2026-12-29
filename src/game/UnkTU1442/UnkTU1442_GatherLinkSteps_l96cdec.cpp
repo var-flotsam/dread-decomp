@@ -20,6 +20,7 @@
 #include "game/UnkSmartLinkRef_ovb0128.h"
 #include "game/UnkTU1442.h"
 #include "game/UnkTU2702.h"
+#include "game/UnkTU356.h"
 #include "game/UnkTU367.h"
 #include "game/UnkTU376.h"
 #include "game/navmesh/CDynamicSmartLinkGroup.h"
@@ -111,12 +112,6 @@ struct UnkLinkSteps_l96cdec {
     }
 };
 static_assert(sizeof(UnkLinkSteps_l96cdec) == 0xa04, "layout");
-
-// A point of the path: the cell and the side of it the path crosses.
-struct UnkPathPoint_l96cdec {
-    u16 cell;
-    u8 side;
-};
 
 // The owner's AI component.
 struct UnkLinkAI_l96cdec : base::reflection::ReflectedObject {
@@ -233,12 +228,13 @@ static inline bool IsNear(f32 center, f32 value) {
     return value - 0.001f <= center && value + 0.001f >= center;
 }
 
-static inline const UnkPathPoint_l96cdec* PointAt(const UnkPath442* path, u32 i) {
-    return reinterpret_cast<const UnkPathPoint_l96cdec*>(GetPathSegmentEntryOrFallback(path, i));
+// A point of the path: the cell and the side of it the path crosses.
+static inline const UnkNavGoalSide* PointAt(const UnkPath442* path, u32 i) {
+    return reinterpret_cast<const UnkNavGoalSide*>(GetPathSegmentEntryOrFallback(path, i));
 }
 
 static inline bool Passes(const UnkPath442* path, u32 i, const UnkLinkStep_l96cdec& step) {
-    const UnkPathPoint_l96cdec* point = PointAt(path, i);
+    const UnkNavGoalSide* point = PointAt(path, i);
     return point->cell == step.cell && point->side == step.side;
 }
 
@@ -309,7 +305,7 @@ void fn_710096cdec(char* raw, bool backwards) {
         return;
 
     u32 start = self->index;
-    const UnkPathPoint_l96cdec* point = PointAt(path, start);
+    const UnkNavGoalSide* point = PointAt(path, start);
     CVector2D direction;
     if (backwards) {
         direction = Negated(self->direction);

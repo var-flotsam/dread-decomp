@@ -7,6 +7,7 @@
 #include "base/math/UnkZeroVector3.h"
 #include "base/reflection/UnkReflStatics.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkHashKeyObj.h"
 #include "game/UnkShapeHit_A5_b68.h"
 #include "game/UnkTU2509.h"
 #include "game/UnkTU2553.h"
@@ -92,14 +93,8 @@ struct UnkActorRefPtr_leed068 {
     UnkActorRef_leed068* operator->() const { return ptr; }
 };
 
-struct UnkTrackedKey_leed068 {
-    u8 pad_0x0[0x30];
-    u32 field_0x30;
-    u32 field_0x34;
-};
-
 struct UnkTrackedNode_leed068 {
-    UnkTrackedKey_leed068* key;
+    UnkHashKeyObj* key;
     UnkActorRef_leed068* value;
     u8 pad_0x10[0x10];
     UnkTrackedNode_leed068* next;
@@ -111,7 +106,7 @@ struct UnkTrackedMap_leed068 {
     u32 count;
     u32 bucket_count;
 
-    UnkTrackedNode_leed068* Find(UnkTrackedKey_leed068* key) const {
+    UnkTrackedNode_leed068* Find(UnkHashKeyObj* key) const {
         if (!count)
             return nullptr;
         u32 index = (key->field_0x30 ^ key->field_0x34) % bucket_count;
@@ -124,12 +119,12 @@ struct UnkTrackedMap_leed068 {
         }
         return nullptr;
     }
-    bool Contains(UnkTrackedKey_leed068* key) const { return Find(key) != nullptr; }
+    bool Contains(UnkHashKeyObj* key) const { return Find(key) != nullptr; }
 };
 
 struct UnkSubAreaRec_leed068 {
     u8 pad_0x0[0xb0];
-    UnkTrackedKey_leed068** keys;  // 0xb0
+    UnkHashKeyObj** keys;  // 0xb0
     u32 key_count;                 // 0xb8
     u8 pad_0xbc[0xc4];
     bool inside_emmy_zone;  // 0x180
@@ -165,7 +160,7 @@ static inline void* FindObject_leed068(UnkGameManager* gm, const char* name, u64
 // Whether any tracked actor of the record's keys is inside the zone's shape (the last one that touches decides).
 static inline bool AnyInside_leed068(UnkSubAreaMgr_leed068* self, UnkSubAreaRec_leed068* rec, void* zone_shape) {
     bool inside = false;
-    for (UnkTrackedKey_leed068 **it = rec->keys, **end = rec->keys + rec->key_count; it != end; ++it) {
+    for (UnkHashKeyObj **it = rec->keys, **end = rec->keys + rec->key_count; it != end; ++it) {
         if (!self->actors.Contains(*it))
             continue;
         UnkActorRefPtr_leed068 ref(self->actors.Find(*it)->value);

@@ -7,20 +7,10 @@
 #include "game/CMovementComponent.h"
 #include "game/UnkTU1440.h"
 #include "game/UnkXformNode.h"
+#include "game/behaviortree/UnkOpt_l5a5b98.h"
 #include "types.h"
 
 using base::math::CVector3D;
-
-template <class T>
-struct UnkOptional_l9706a8 {
-    T value;
-    bool has;
-
-    void Set(const T& v) {
-        value = v;
-        has = true;
-    }
-};
 
 struct UnkMover_l9706a8 {
     void** vtable;
@@ -35,29 +25,29 @@ struct UnkMover_l9706a8 {
 
 struct UnkMsg_l9706a8 {
     u8 pad_0x0[0x8];
-    UnkOptional_l9706a8<f32> scale;           // 0x8
-    UnkOptional_l9706a8<u32> field_0x10;      // 0x10
-    UnkOptional_l9706a8<CVector3D> field_0x18;  // 0x18
-    UnkOptional_l9706a8<CVector3D> field_0x28;  // 0x28
-    u32 kind;                                 // 0x38
-    UnkOptional_l9706a8<bool> flag;           // 0x3c
+    UnkOpt_l5a5b98<f32> scale;             // 0x8
+    UnkOpt_l5a5b98<u32> field_0x10;        // 0x10
+    UnkOpt_l5a5b98<CVector3D> field_0x18;  // 0x18
+    UnkOpt_l5a5b98<CVector3D> field_0x28;  // 0x28
+    u32 kind;                              // 0x38
+    UnkOpt_l5a5b98<bool> flag;             // 0x3c
 };
 
 struct UnkApply_l9706a8 {
     u8 pad_0x0[0x38];
     UnkMover_l9706a8* owner;  // 0x38
     u8 pad_0x40[0x58];
-    UnkOptional_l9706a8<f32> scale;             // 0x98
-    UnkOptional_l9706a8<u32> field_0xa0;        // 0xa0
-    UnkOptional_l9706a8<CVector3D> field_0xa8;  // 0xa8
-    UnkOptional_l9706a8<CVector3D> field_0xb8;  // 0xb8
-    u32 kind;                                   // 0xc8
-    UnkOptional_l9706a8<bool> flag;             // 0xcc
+    UnkOpt_l5a5b98<f32> scale;             // 0x98
+    UnkOpt_l5a5b98<u32> field_0xa0;        // 0xa0
+    UnkOpt_l5a5b98<CVector3D> field_0xa8;  // 0xa8
+    UnkOpt_l5a5b98<CVector3D> field_0xb8;  // 0xb8
+    u32 kind;                              // 0xc8
+    UnkOpt_l5a5b98<bool> flag;             // 0xcc
 };
 static_assert(__builtin_offsetof(UnkApply_l9706a8, kind) == 0xc8, "layout");
 
 // The stored vector if there is one, else the owner's own.
-static inline CVector3D ValueOr_l9706a8(const UnkOptional_l9706a8<CVector3D>* v, const UnkApply_l9706a8* self) {
+static inline CVector3D ValueOr_l9706a8(const UnkOpt_l5a5b98<CVector3D>* v, const UnkApply_l9706a8* self) {
     if (v->has)
         return v->value;
     base::math::Vector3 own = self->owner->GetVector();

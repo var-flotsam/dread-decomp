@@ -4,7 +4,7 @@
 #include "base/UnkDestructors.h"
 #include "base/math/CVector.h"
 #include "game/UnkGameManager.h"
-#include "game/UnkHitRef_l59aec4.h"
+#include "game/UnkSegmentHit_ld5b268.h"
 #include "game/UnkTU365.h"
 #include "game/logic/collision/CCircleShape2D.h"
 #include "game/logic/collision/UnkBvhTree.h"
@@ -17,56 +17,10 @@ using base::math::CVector3D;
 struct UnkJumpAttack_l594d5c;
 struct UnkJumpHit_l594d5c;
 
-// A vector copied component by component.
-struct UnkHitVec_l59562c {
-    f32 x, y, z;
-
-    UnkHitVec_l59562c(f32 x_, f32 y_, f32 z_) : x(x_), y(y_), z(z_) {}
-    UnkHitVec_l59562c& operator=(const UnkHitVec_l59562c& o) {
-        x = o.x;
-        y = o.y;
-        z = o.z;
-        return *this;
-    }
-};
-
-// A collision hit (0x48 bytes): the object hit and a second reference, an id, three vectors and
-// three words.
-struct UnkCollisionHit_l59562c {
-    UnkHitRef_l59aec4 object;
-    UnkHitRef_l59aec4 field_0x8;
-    s32 id;
-    UnkHitVec_l59562c point;
-    UnkHitVec_l59562c field_0x20;
-    UnkHitVec_l59562c normal;
-    u32 field_0x38;
-    u32 flags;
-    u32 field_0x40;
-
-    UnkCollisionHit_l59562c()
-        : id(-1), point(0.0f, 0.0f, 0.0f), field_0x20(0.0f, 0.0f, 0.0f), normal(0.0f, 0.0f, 0.0f), field_0x38(0),
-          flags(0), field_0x40(0) {}
-    UnkCollisionHit_l59562c& operator=(const UnkCollisionHit_l59562c& o) {
-        if (this == &o)
-            return *this;
-        object = o.object;
-        field_0x8 = o.field_0x8;
-        id = o.id;
-        point = o.point;
-        field_0x20 = o.field_0x20;
-        normal = o.normal;
-        field_0x38 = o.field_0x38;
-        flags = o.flags;
-        field_0x40 = o.field_0x40;
-        return *this;
-    }
-};
-static_assert(sizeof(UnkCollisionHit_l59562c) == 0x48, "UnkCollisionHit_l59562c layout");
-
 // The query's callback object: the closest hit so far and the sweep's origin.
 struct UnkHitQuery_l59562c {
     void** vtable;
-    UnkCollisionHit_l59562c hit;
+    UnkHit_ld5b268 hit;
     bool field_0x50;
     u32 field_0x54;
     CVector3D origin;
@@ -156,7 +110,7 @@ bool fn_710059562c(UnkJumpAttack_l594d5c* attack, UnkJumpHit_l594d5c* hit) {
             if (SweepShapeAgainstCollisionTree(tree, 0x80409, reinterpret_cast<UnkShape*>(&shape),
                                                reinterpret_cast<const UnkMtx44*>(&xf),
                                                reinterpret_cast<const Vec2*>(&delta), &query, false)) {
-                *reinterpret_cast<UnkCollisionHit_l59562c*>(hit) = query.hit;
+                *reinterpret_cast<UnkHit_ld5b268*>(hit) = query.hit;
                 clear = false;
             }
         }

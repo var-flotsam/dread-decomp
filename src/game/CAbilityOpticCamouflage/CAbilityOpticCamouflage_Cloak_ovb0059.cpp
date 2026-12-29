@@ -8,6 +8,7 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 
+#include "base/UnkCloneHelpers.h"
 #include "base/global/CRntVector.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/CAbility.h"
@@ -68,25 +69,16 @@ struct UnkOpticModelPart_ovb0059 {
     void* field_0x150;
 };
 
-struct UnkClearedPair_ovb0059 {
-    u64 a, b;
-
-    ~UnkClearedPair_ovb0059() {
-        a = 0;
-        b = 0;
-    }
-};
-
 struct UnkOpticValueHolder_ovb0059 {
     void** vtable;
     u64 field_0x8;
     u64 field_0x10;
     base::reflection::UnkReflValue value;
-    UnkClearedPair_ovb0059 pairs[4];
+    base::UnkClearedPair pairs[4];
 
     void Destroy() {
         for (int i = 3; i >= 0; --i)
-            pairs[i].~UnkClearedPair_ovb0059();
+            pairs[i].~UnkClearedPair();
         vtable = &g_unk_7101a225f8[2];
         fn_71000a1c60(&value);
     }

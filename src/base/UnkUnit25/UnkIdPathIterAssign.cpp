@@ -4,35 +4,15 @@
 // anonymous namespace the path id's loads come out in the other order.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkCollectionIter.h"
+#include "base/file/CThreadSafeDevice.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CStrId.h"
+#include "game/UnkPair_l01a39c.h"
 #include "types.h"
-
-// A file-path id copied in: `data` is read before `other.data`, and the released id is reloaded
-// for the release call (as CStrId's copy assignment, on the file-path pool).
-struct UnkUnit25PathId {
-    base::global::StringPoolEntry* data;
-
-    UnkUnit25PathId& operator=(const UnkUnit25PathId& other) {
-        if (data != other.data) {
-            base::global::StringPoolEntry* d = other.data;
-            base::global::StringPool* pool = g_file_path_pool;
-            if (d != &pool->empty)
-                ++d->ref_count;
-            if (data != &pool->empty) {
-                --data->ref_count;
-                if (data->ref_count == 0)
-                    StringPool_Release(pool, data);
-            }
-            data = d;
-        }
-        return *this;
-    }
-};
 
 struct UnkUnit25IdPath {
     base::global::CStrId id;
-    UnkUnit25PathId path;
+    UnkPairPath_l01a39c path;
 };
 
 void* fn_710001d498(void* dst, const void* src) {

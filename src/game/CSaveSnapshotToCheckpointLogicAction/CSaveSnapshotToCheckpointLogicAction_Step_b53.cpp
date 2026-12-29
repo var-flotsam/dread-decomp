@@ -6,37 +6,32 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/CountedRef.h"
 #include "base/global/CRntString.h"
+#include "base/global/StringPool.h"
 #include "game/CTriggerLogicAction.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTU2553.h"
 #include "game_s2/WeakHandle.h"
 #include "types.h"
 
+using base::global::StringPoolEntry;
+
 struct UnkTutoExitAction_b47;
 
-// A string-id entry as read here: the text pointer at +0x10, a use count at +0x44.
-struct UnkSnapshotStrEntry_b53 {
-    u8 pad_0x0[0x10];
-    const char* text;
-    u8 pad_0x18[0x2c];
-    u32 uses;
-};
-
-static inline const char* const& Text(UnkSnapshotStrEntry_b53* const& id) {
-    ++id->uses;
-    return id->text;
+static inline const char* const& Text(StringPoolEntry* const& id) {
+    ++id->reads;
+    return const_cast<const char* const&>(id->string.data);
 }
 
 struct UnkSnapshotActor_b53 {
     u8 pad_0x0[0x30];
-    UnkSnapshotStrEntry_b53* name;
+    StringPoolEntry* name;
 };
 
 struct UnkSaveSnapshotAction_b53 {
     void* vtable;
     u8 pad_0x8[0x8];
-    UnkSnapshotStrEntry_b53* first;   // 0x10
-    UnkSnapshotStrEntry_b53* second;  // 0x18
+    StringPoolEntry* first;          // 0x10
+    StringPoolEntry* second;         // 0x18
     void* list_vtable;                // 0x20
     u8 source[0x28];                  // 0x28
     u32 state;                        // 0x50

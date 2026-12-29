@@ -5,6 +5,7 @@
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/CFXPool/CDefinition.h"
+#include "game/UnkHashKeyObj.h"
 #include "game/UnkItemBase_71011a91c4.h"
 #include "game/UnkRenderManager.h"
 #include "game/UnkTU2739.h"
@@ -12,16 +13,10 @@
 
 using base::reflection::CClass;
 
-struct UnkKey_71011a91c4 {
-    u8 unk_0x0[0x30];
-    u32 hash_lo;
-    u32 hash_hi;
-};
-
 struct UnkRes_71011a91c4 {
     virtual const CClass* vf_0x0();
     u8 unk_0x8[0x8];
-    UnkKey_71011a91c4* key;
+    UnkHashKeyObj* key;
 };
 
 struct UnkHandler_71011a91c4 {
@@ -32,7 +27,7 @@ struct UnkHandler_71011a91c4 {
 };
 
 struct UnkMapNode_71011a91c4 {
-    UnkKey_71011a91c4* key;
+    UnkHashKeyObj* key;
     UnkHandler_71011a91c4* value;
     u8 unk_0x10[0x10];
     UnkMapNode_71011a91c4* next;
@@ -76,10 +71,10 @@ struct UnkStruct_71011a91c4 {
     UnkAllocator_71011a91c4* allocator;
     u32 alloc_flags;
 
-    UnkMapNode_71011a91c4** BucketFor(UnkKey_71011a91c4* const& key) {
+    UnkMapNode_71011a91c4** BucketFor(UnkHashKeyObj* const& key) {
         if (count == 0)
             return nullptr;
-        u32 idx = (key->hash_lo ^ key->hash_hi) % bucket_count;
+        u32 idx = (key->field_0x30 ^ key->field_0x34) % bucket_count;
         return buckets + idx;
     }
 };

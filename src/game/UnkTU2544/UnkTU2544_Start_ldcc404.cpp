@@ -13,6 +13,8 @@
 #include "game/UnkItemProperties.h"
 #include "base/UnkCountedArray.h"
 #include "game/UnkRushLevelTime.h"
+#include "game/UnkSmMachine_b60.h"
+#include "game/UnkSmState_b60.h"
 #include "game/UnkTU2544.h"
 #include "game/UnkTU2553.h"
 #include "game/UnkTU2566.h"
@@ -32,48 +34,22 @@ struct UnkRushTunables_dcc404 {
     s32 missiles;  // 0x30
 };
 
-// The run's state machine (the template of src/game/UnkStateMachineSetA5_b61.cpp).
-struct UnkSmState_dcc404 {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10(s32 previous);  // entered
-    virtual void vf_0x18(s32 next);      // left
-    u64 field_0x8;
-    u32 id;
-};
-
-struct UnkSmMachine_dcc404 {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10();
-    virtual void vf_0x18();
-    virtual void vf_0x20(UnkSmState_dcc404* previous, UnkSmState_dcc404* next);
-    virtual void vf_0x28(UnkSmState_dcc404* current, UnkSmState_dcc404* next);
-
-    u64 field_0x8;
-    UnkSmState_dcc404* current;
-    UnkSmState_dcc404* previous;
-    base::UnkCountedArray<UnkSmState_dcc404*, 16> states;
-    u32 pending;
-    bool busy;
-};
-
 static const u32 kNoState = 4;
 
 // The state with the given id, or false when the machine has none.
-static inline bool FindState(UnkSmMachine_dcc404* machine, u32 id, UnkSmState_dcc404*& out) {
+static inline bool FindState(UnkSmMachine_b60* machine, u32 id, UnkSmState_b60*& out) {
     out = base::FindState(machine->states, id);
     return out != nullptr;
 }
 
 // Switches to state `id` (0 leaves every state) unless the machine is busy (then it stays pending).
-static inline void RequestState(UnkSmMachine_dcc404* machine, u32 id) {
+static inline void RequestState(UnkSmMachine_b60* machine, u32 id) {
     machine->pending = id;
     if (machine->busy)
         return;
-    UnkSmState_dcc404* current = machine->current;
+    UnkSmState_b60* current = machine->current;
     if (!current || current->id != id) {
-        UnkSmState_dcc404* found;
+        UnkSmState_b60* found;
         bool enter = FindState(machine, id, found);
         if (enter || id == 0) {
             if (current) {
@@ -156,9 +132,10 @@ struct UnkRushRecord_dcc404 {
 
 struct UnkRushStart_dcc404 {
     void** vtable;
-    UnkSmMachine_dcc404 machine;  // 0x8
-    bool started;                 // 0xb8
-    bool dread_rush;              // 0xb9
+    // The run's state machine (the template of src/game/UnkStateMachineSetA5_b61.cpp).
+    UnkSmMachine_b60 machine;  // 0x8
+    bool started;              // 0xb8
+    bool dread_rush;           // 0xb9
     bool flag_0xba;
     bool survival;  // 0xbb
     s32 field_0xbc;

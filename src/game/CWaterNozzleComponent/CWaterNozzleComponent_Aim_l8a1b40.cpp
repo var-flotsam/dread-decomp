@@ -4,6 +4,7 @@
 // surface the owner gets a timeline key instead. A level of 1 asks the state machine at +0x40 for state 4.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/CountedRef.h"
+#include "base/StateMachine.h"
 #include "base/math/CVector.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
@@ -45,27 +46,18 @@ struct UnkNozzleClass_l8a1b40 {
 
 struct UnkNozzleBone_l8a1b40 : base::reflection::ReflectedObject {};
 
-struct UnkNozzleState_l8a1b40 {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10(s32 previous);  // entered
-    virtual void vf_0x18(s32 next);      // left
-    u64 field_0x8;
-    s32 id;
-};
-
 struct UnkNozzleMachine_l8a1b40 {
     virtual void vf_0x0();
     virtual void vf_0x8();
     virtual void vf_0x10();
     virtual void vf_0x18();
-    virtual void vf_0x20(UnkNozzleState_l8a1b40* previous, UnkNozzleState_l8a1b40* next);
-    virtual void vf_0x28(UnkNozzleState_l8a1b40* current, UnkNozzleState_l8a1b40* next);
+    virtual void vf_0x20(base::State* previous, base::State* next);
+    virtual void vf_0x28(base::State* current, base::State* next);
 
     u64 field_0x8;
-    UnkNozzleState_l8a1b40* current;
-    UnkNozzleState_l8a1b40* previous;
-    base::UnkCountedArray<UnkNozzleState_l8a1b40*, 16> states;
+    base::State* current;
+    base::State* previous;
+    base::UnkCountedArray<base::State*, 16> states;
     s32 pending;
     bool busy;
 
@@ -73,16 +65,16 @@ struct UnkNozzleMachine_l8a1b40 {
         pending = id;
         if (busy)
             return;
-        UnkNozzleState_l8a1b40* cur = current;
+        base::State* cur = current;
         if (!cur || cur->id != id) {
-            if (UnkNozzleState_l8a1b40* next = base::FindState(states, id)) {
+            if (base::State* next = base::FindState(states, id)) {
                 if (cur) {
-                    cur->vf_0x18(id);
+                    cur->OnLeave(id);
                     vf_0x28(current, next);
                 }
                 previous = current;
                 current = next;
-                next->vf_0x10(previous ? previous->id : 5);
+                next->OnEnter(previous ? previous->id : 5);
                 vf_0x20(previous, next);
             }
         }

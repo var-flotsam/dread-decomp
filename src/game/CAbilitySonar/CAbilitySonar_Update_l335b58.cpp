@@ -8,6 +8,7 @@
 #include "base/math/CVector.h"
 #include "game/CAbilitySonar.h"
 #include "game/CSpecialEnergyComponent.h"
+#include "game/UnkActor.h"
 #include "game/UnkSonarHits_l335b58.h"
 #include "game/UnkSwitchObject.h"
 #include "game/UnkTU101.h"
@@ -51,18 +52,9 @@ struct UnkSonarEnergyHolder_l335b58 {
     UnkTarget429* energy;  // 0x10
 };
 
-struct UnkSonarActor_l335b58 {
-    u8 pad_0x0[0x44];
-    f32 x;  // 0x44
-    u8 pad_0x48[0xc];
-    f32 y;  // 0x54
-    u8 pad_0x58[0xc];
-    f32 z;  // 0x64
-};
-
 struct UnkSonarOwner_l335b58 {
     u8 pad_0x0[0x30];
-    UnkSonarActor_l335b58* actor;  // 0x30
+    UnkActor* actor;  // 0x30
     u8 pad_0x38[0xb0];
     UnkSonarEnergyHolder_l335b58* energy_holder;  // 0xe8
 };
@@ -129,8 +121,8 @@ void fn_7100335b58(UnkAbilitySonar_l335b58* self, f32 dt) {
             fn_7100a1feac(energy, self->EnergyCost());
     }
     {
-        UnkSonarActor_l335b58* actor = self->owner->actor;
-        base::math::Vector3 actor_position(actor->x, actor->y, actor->z);
+        UnkActor* actor = self->owner->actor;
+        base::math::Vector3 actor_position(actor->field_0x44, actor->field_0x54, actor->field_0x64);
         fn_710007b444(&self->position, reinterpret_cast<const UnkVec3*>(&actor_position));
     }
 

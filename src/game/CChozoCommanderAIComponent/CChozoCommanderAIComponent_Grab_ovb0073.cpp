@@ -59,18 +59,9 @@ struct UnkAabb_ovb0073 {
     CVector3D max;
 };
 
-struct UnkCommanderTransform_ovb0073 {
-    u8 pad_0x0[0x44];
-    f32 x;  // 0x44
-    u8 pad_0x48[0xc];
-    f32 y;  // 0x54
-    u8 pad_0x58[0xc];
-    f32 z;  // 0x64
-};
-
 struct UnkCommanderEntryOwner_ovb0073 {
     u8 pad_0x0[0x18];
-    UnkCommanderTransform_ovb0073* transform;  // 0x18
+    UnkActor* transform;  // 0x18
 };
 
 struct UnkCommanderEntry_ovb0073 {
@@ -95,12 +86,12 @@ void fn_7100455554(UnkBoundsComponent* self, UnkAabb_ovb0073* out) {
         return;
     UnkCommanderList_ovb0073* list = fn_7100459f94();
     for (UnkCommanderEntry_ovb0073 **it = list->data, **end = it + list->count; it != end; ++it) {
-        UnkCommanderTransform_ovb0073* t = (*it)->owner->transform;
+        UnkActor* t = (*it)->owner->transform;
         if (!t)
             continue;
-        f32 x = t->x;
-        f32 y = t->y;
-        f32 z = t->z;
+        f32 x = t->field_0x44;
+        f32 y = t->field_0x54;
+        f32 z = t->field_0x64;
         CVector3D lo = {x - 300.0f, y - 300.0f, z};
         CVector3D hi = {x + 300.0f, y + 300.0f, z};
         Grow_ovb0073(out, lo);

@@ -8,6 +8,7 @@
 #include "base/reflection/CClass.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
+#include "game/UnkBox3.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkSegmentHit_ld5b268.h"
 #include "game/UnkTU0.h"
@@ -25,11 +26,6 @@ using base::reflection::ReflectedObject;
 
 struct UnkBossCameraCtrl_ovb0008;
 
-struct UnkBox3_l74f2f0 {
-    base::math::CVector3D min;
-    base::math::CVector3D max;
-};
-
 void fn_710074fa64(void* self, const CVector3D* pos, const f32* width, f32* out_left, f32* out_right);
 
 // A box as the boss AI gives it.
@@ -44,8 +40,8 @@ struct UnkBossAI_l74fd08 {
     void GetBounds(UnkBounds_l74fd08* out) {
         reinterpret_cast<void (*)(UnkBossAI_l74fd08*, UnkBounds_l74fd08*)>(vtable[0x268 / 8])(this, out);
     }
-    void AdjustBox(UnkBox3_l74f2f0* box) {
-        reinterpret_cast<void (*)(UnkBossAI_l74fd08*, UnkBox3_l74f2f0*)>(vtable[0x7d0 / 8])(this, box);
+    void AdjustBox(UnkBox3* box) {
+        reinterpret_cast<void (*)(UnkBossAI_l74fd08*, UnkBox3*)>(vtable[0x7d0 / 8])(this, box);
     }
     // The lowest and highest point the camera is to show; false when the AI sets none.
     bool GetLowest(f32* out) {
@@ -130,15 +126,15 @@ static inline CVector3D Max(const CVector3D& a, const CVector3D& b) {
     return {a.x > b.x ? a.x : b.x, a.y > b.y ? a.y : b.y, a.z > b.z ? a.z : b.z};
 }
 
-static inline void Extend(UnkBox3_l74f2f0* box, const CVector3D& point) {
+static inline void Extend(UnkBox3* box, const CVector3D& point) {
     box->min = Min(box->min, point);
     box->max = Max(box->max, point);
 }
 
-UnkBox3_l74f2f0 fn_710074fd08(UnkBossCameraCtrl_ovb0008* ctrl) {
+UnkBox3 fn_710074fd08(UnkBossCameraCtrl_ovb0008* ctrl) {
     const UnkBossCameraView_l74fd08* self = reinterpret_cast<const UnkBossCameraView_l74fd08*>(ctrl);
     if (fn_7100dec788(g_unk_7101d47310) && self->target_count) {
-        UnkBox3_l74f2f0 box;
+        UnkBox3 box;
         Vector3 position = PlayerPosition();
         Vector3 size = PlayerSize();
         f32 left;
@@ -181,7 +177,7 @@ UnkBox3_l74f2f0 fn_710074fd08(UnkBossCameraCtrl_ovb0008* ctrl) {
         }
         return box;
     }
-    return UnkBox3_l74f2f0{};
+    return UnkBox3{};
 }
 
 // The sub-area manager (g_unk_7101d47360) as this function reads it.

@@ -5,6 +5,7 @@
 // component.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkCloneHelpers.h"
+#include "base/global/StringPool.h"
 #include "game/CAbilityEnergyWave.h"
 #include "game/CFXComponent.h"
 #include "game/CPullableGrapplePointComponent.h"
@@ -21,16 +22,9 @@ struct UnkClone_fn_710082d0ac;
 using UnkPullListeners_b53 = base::DeferredSet<base::DeferredCallback<u64>>;
 extern template void base::refl_DeferredInvoke<UnkClone_fn_710082d0ac, u64>(UnkPullListeners_b53*, const u64*);
 
-struct UnkPullEntity_b53 {
-    u8 unk_0x0[0x10];
-    const char* name;  // 0x10
-    u8 unk_0x18[0x2c];
-    u32 uses;  // 0x44
-};
-
 struct UnkPullOwner_b53 {
     u8 unk_0x0[0x8];
-    UnkPullEntity_b53* entity;
+    base::global::StringPoolEntry* entity;
 };
 
 struct UnkPullActor_b53 {
@@ -50,8 +44,8 @@ void fn_710082ccec(UnkPullableGrapplePointComponent_b53* self, void*, bool flag)
     if (UnkScriptCaller* script = self->actor->script) {
         s32 f = flag;
         UnkPullOwner_b53* owner = self->vf_0x0();
-        owner->entity->uses++;
-        const char* name = owner->entity->name;
+        owner->entity->reads++;
+        const char* name = owner->entity->string.data;
         fn_7100305088(script, "OnGrapplePullFinished", "bs", f, name ? name : "");
     }
     if (UnkRinkaControl_ruc* control = self->actor->control)

@@ -4,15 +4,10 @@
 // run ends with a point on the limit line (and a last one level with the origin). The sign of the
 // direction's y picks the side. The unused first parameter is the owner.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "base/math/CVector.h"
 #include "game/UnkTU108.h"
 #include "game/UnkVec2.h"
 #include "types.h"
-
-struct UnkVec3_71003e6530 {
-    f32 x;
-    f32 y;
-    f32 z;
-};
 
 // One step: the point at (radius * a, radius * b) from the origin, mirrored by the direction's sign.
 #define STEP(A, B)                                                                       \
@@ -33,7 +28,7 @@ struct UnkVec3_71003e6530 {
         f32 ny = ay + oy;                                                                \
         point.x = nx;                                                                    \
         point.y = ny;                                                                    \
-        fn_7100118b94(sink, &point);                                                     \
+        fn_7100118b94(sink, reinterpret_cast<UnkVec3_71003e6530*>(&point));              \
     }
 
 // NON_MATCHING(minor): the first step adds and multiplies in the other order, and the shared tail
@@ -41,7 +36,7 @@ struct UnkVec3_71003e6530 {
 void* fn_71003e6530(void* owner, const UnkVec2* origin, const UnkVec2* dir, void* sink, f32 radius, f32 limit) {
     f32 tail_y;
     f32 tail_sign;
-    UnkVec3_71003e6530 point;
+    base::math::CVector3D point;
     do {
         {
             f32 ox = origin->x;
@@ -52,7 +47,7 @@ void* fn_71003e6530(void* owner, const UnkVec2* origin, const UnkVec2* dir, void
             f32 nx = zero_term + ox;
             point.x = nx;
             point.y = ny;
-            fn_7100118b94(sink, &point);
+            fn_7100118b94(sink, reinterpret_cast<UnkVec3_71003e6530*>(&point));
         }
         STEP(0x1.4060aap-3f, 0x1.f9b24ap-1f)
         STEP(0x1.3c6ef2p-2f, 0x1.e6f0e2p-1f)
@@ -79,7 +74,7 @@ void* fn_71003e6530(void* owner, const UnkVec2* origin, const UnkVec2* dir, void
             f32 ny = ay + oy;
             point.x = nx;
             point.y = ny;
-            fn_7100118b94(sink, &point);
+            fn_7100118b94(sink, reinterpret_cast<UnkVec3_71003e6530*>(&point));
             UnkVec2 o2 = *origin;
             f32 side = (f32)((dir->y > 0.0f) - (dir->y < 0.0f)) * radius;
             f32 zero_term = side * 0.0f;
@@ -97,7 +92,7 @@ void* fn_71003e6530(void* owner, const UnkVec2* origin, const UnkVec2* dir, void
         f32 nx = side + ox;
         point.x = nx;
         point.y = ny;
-        fn_7100118b94(sink, &point);
+        fn_7100118b94(sink, reinterpret_cast<UnkVec3_71003e6530*>(&point));
         f32 ox2 = origin->x;
         u32 oy_bits = *reinterpret_cast<const u32*>(&origin->y);
         point.x = side + ox2;
@@ -105,5 +100,5 @@ void* fn_71003e6530(void* owner, const UnkVec2* origin, const UnkVec2* dir, void
     }
 done:
     point.z = 0.0f;
-    return fn_7100118b94(sink, &point);
+    return fn_7100118b94(sink, reinterpret_cast<UnkVec3_71003e6530*>(&point));
 }

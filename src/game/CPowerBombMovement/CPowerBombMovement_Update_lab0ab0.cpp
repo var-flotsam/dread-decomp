@@ -15,6 +15,7 @@
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/CHydrogigaAIComponent.h"
+#include "game/UnkActor.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkPbCounted_ovb0015.h"
 #include "game/UnkPbNode_ovb0015.h"
@@ -89,19 +90,10 @@ struct UnkPbTunables_lab0ab0 {
 };
 extern UnkPbTunables_lab0ab0 g_tunable_power_bomb_movement;
 
-struct UnkPbPos_lab0ab0 {
-    u8 pad_0x0[0x44];
-    f32 x;  // 0x44
-    u8 pad_0x48[0xc];
-    f32 y;  // 0x54
-    u8 pad_0x58[0xc];
-    f32 z;  // 0x64
-};
-
 // The view of an X parasite's AI component this file needs.
 struct UnkPbParasite_lab0ab0 {
     u8 pad_0x0[0x18];
-    UnkPbPos_lab0ab0* actor;  // 0x18
+    UnkActor* actor;  // 0x18
     u8 pad_0x20[0x146d8 - 0x20];
     f32 spread_x;  // 0x146d8
     f32 spread_y;  // 0x146dc
@@ -110,7 +102,7 @@ struct UnkPbParasite_lab0ab0 {
 struct UnkPbMovement_lab0ab0 {
     void** vtable;
     u8 pad_0x8[0x28];
-    UnkPbPos_lab0ab0* owner;  // 0x30
+    UnkActor* owner;  // 0x30
     u8 pad_0x38[0x494 - 0x38];
     f32 field_0x494;
     u8 pad_0x498[0x4b8 - 0x498];
@@ -197,11 +189,11 @@ void fn_7100ab0ab0(UnkPbMovement_lab0ab0* self, f32 dt) {
         }
         self->field_0x4c4 = t * self->radius;
         fn_7100ab0fdc(self, self->field_0x4c4);
-        UnkPbPos_lab0ab0* owner = self->owner;
-        base::math::Vector3 pos(owner->x, owner->y, owner->z);
+        UnkActor* owner = self->owner;
+        base::math::Vector3 pos(owner->field_0x44, owner->field_0x54, owner->field_0x64);
         self->vf_0x2f8(0x1480, &pos, nullptr, 0x2c0, true, 0, 0, self->field_0x4c4);
         owner = self->owner;
-        pos = base::math::Vector3(owner->x, owner->y, owner->z);
+        pos = base::math::Vector3(owner->field_0x44, owner->field_0x54, owner->field_0x64);
         fn_7100ab13c8(reinterpret_cast<UnkPbMovement_lab13c8*>(self), pos, self->field_0x4c4);
         return;
     }
@@ -212,10 +204,10 @@ void fn_7100ab0ab0(UnkPbMovement_lab0ab0* self, f32 dt) {
         UnkPbParasite_lab0ab0* parasite = Parasite(*it);
         if (!fn_71006eb590(reinterpret_cast<UnkXParasiteAI*>(parasite)))
             continue;
-        UnkPbPos_lab0ab0* owner = self->owner;
-        f32 ox = owner->x, oy = owner->y, oz = owner->z;
-        UnkPbPos_lab0ab0* actor = parasite->actor;
-        f32 tx = actor->x, ty = actor->y, tz = actor->z;
+        UnkActor* owner = self->owner;
+        f32 ox = owner->field_0x44, oy = owner->field_0x54, oz = owner->field_0x64;
+        UnkActor* actor = parasite->actor;
+        f32 tx = actor->field_0x44, ty = actor->field_0x54, tz = actor->field_0x64;
         f32 dx = ox - tx;
         f32 dy = oy - ty;
         f32 dz = oz - tz;
@@ -228,7 +220,8 @@ void fn_7100ab0ab0(UnkPbMovement_lab0ab0* self, f32 dt) {
                                                                   reinterpret_cast<UnkVector3_b55*>(&target));
         }
     }
-    reinterpret_cast<HitInRadius>(&fn_7100e2eef8)(HitManager(), base::math::Vector3(self->owner->x, self->owner->y, 0.0f), fabsf(self->radius));
+    reinterpret_cast<HitInRadius>(&fn_7100e2eef8)(
+        HitManager(), base::math::Vector3(self->owner->field_0x44, self->owner->field_0x54, 0.0f), fabsf(self->radius));
     self->radius -= tunables.field_0x30 * dt;
     if (self->radius <= 0.0f)
         self->radius = 0.0f;

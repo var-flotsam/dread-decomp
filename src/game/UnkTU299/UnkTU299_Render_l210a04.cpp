@@ -5,6 +5,7 @@
 #include "base/global/CRntVector.h"
 #include "base/math/CVector.h"
 #include "base/math/UnkZeroVector3.h"
+#include "game/UnkMatrix44_197.h"
 #include "game/UnkTU179.h"
 #include "types.h"
 
@@ -17,16 +18,6 @@ struct UnkOwner_l1ea098;
 struct UnkBinder_l1ea1e8;
 struct UnkBoundObj_l1ea1e8;
 
-struct UnkMatrix_l210a04 {
-    f32 m[16];
-
-    UnkMatrix_l210a04& operator=(const UnkMatrix_l210a04& other) {
-        for (u32 i = 0; i < 16; ++i)
-            m[i] = other.m[i];
-        return *this;
-    }
-};
-
 struct UnkShadowInfo_l210a04 {
     u8 pad_0x0[0x110];
     f32 scale;  // 0x110
@@ -37,7 +28,7 @@ struct UnkShadowInfo_l210a04 {
     u32 field_0x124;
     u8 pad_0x128[0x8];
     void* texture;             // 0x130
-    UnkMatrix_l210a04 matrix;  // 0x138
+    UnkMatrix44_197 matrix;  // 0x138
     u8 pad_0x178[0x42];
     bool enabled;  // 0x1ba
     u8 pad_0x1bb[0x3];
@@ -138,7 +129,7 @@ struct UnkRenderer_l210a04 {
     UnkSpan_l210a04<UnkModelItem_l210a04*> models;      // 0x38
     UnkSpan_l210a04<UnkInstance_l210a04*> casters;      // 0x48
     u8 pad_0x58[0x14];
-    UnkMatrix_l210a04 matrix;  // 0x6c
+    UnkMatrix44_197 matrix;  // 0x6c
     u8 pad_0xac[0x4];
     UnkBoundTarget* target;  // 0xb0
     u32 field_0xb8;

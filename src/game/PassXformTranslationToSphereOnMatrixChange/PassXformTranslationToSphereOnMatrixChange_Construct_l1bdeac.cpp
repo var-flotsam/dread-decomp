@@ -10,6 +10,7 @@
 #include "game/UnkTU211.h"
 #include "game/UnkTU228.h"
 #include "game/UnkTU308.h"
+#include "game/UnkZeroVec_b0012.h"
 #include "types.h"
 
 using base::global::CFilePathStrId;
@@ -22,11 +23,6 @@ struct UnkOwnerListView_l1bdeac {
     u8 pad_0x0[0x28];
     void* owner;  // 0x28
     u8 pad_0x30[0x8];
-};
-
-struct UnkPoint_l1bdeac {
-    f32 x, y, z;
-    UnkPoint_l1bdeac() : x(0.0f), y(0.0f), z(0.0f) {}
 };
 
 struct UnkSlot_l1bdeac {
@@ -46,7 +42,7 @@ struct UnkVColor_l1bdeac {
     u32 field_0x1c;
     UnkSphere sphere;  // 0x20
     bool field_0x70;
-    UnkPoint_l1bdeac points[4];  // 0x74
+    UnkZeroVec_b0012 points[4];  // 0x74
     base::math::Matrix44 matrix;  // 0xa4
     UnkDecalResource* resource;  // 0xe8
     UnkOwnerListView_l1bdeac list;  // 0xf0
@@ -77,8 +73,8 @@ void fn_71001bdeac(void* object) {
     self->field_0x10 = nullptr;
     fn_710021685c(&self->sphere);
     self->field_0x70 = false;
-    for (UnkPoint_l1bdeac& point : self->points)
-        new (&point) UnkPoint_l1bdeac();
+    for (UnkZeroVec_b0012& point : self->points)
+        new (&point) UnkZeroVec_b0012();
     SetIdentity(self->matrix);
     self->resource = nullptr;
     fn_7100199fcc(reinterpret_cast<UnkOwnerList_b0242*>(&self->list), nullptr);

@@ -5,6 +5,7 @@
 #include "base/global/CStrId.h"
 #include "base/math/CVector.h"
 #include "base/math/CVectorOps.h"
+#include "base/reflection/CClass.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/CAIManager/CTunableAIManager.h"
@@ -73,13 +74,6 @@ struct UnkGrabLife_l50b928 {
     }
 };
 
-struct UnkGrabAI_l50b928 {
-    void** vtable;
-    const base::reflection::CClass* vf_0x0() {
-        return reinterpret_cast<const base::reflection::CClass* (*)(UnkGrabAI_l50b928*)>(vtable[0])(this);
-    }
-};
-
 struct UnkGrabAttack_l50b928 {
     u8 pad_0x0[0x8];
     UnkActor* owner;  // 0x8
@@ -117,8 +111,8 @@ void fn_710050b928(UnkGrabAttack_l50b928* self) {
     if (animation && fn_710117b348(animation, fn_7100c15fd8())) {
         request.field_0xc8 = 0;
         life->vf_0x188(&request);
-        auto* ai = static_cast<UnkGrabAI_l50b928*>(self->owner->field_0x240);
-        if (ai && fn_710009d50c(ai->vf_0x0(), fn_710053b934()))
+        auto* ai = static_cast<base::reflection::ReflectedObject*>(self->owner->field_0x240);
+        if (ai && fn_710009d50c(ai->refl_GetDynamicClass(), fn_710053b934()))
             fn_7100552f10(reinterpret_cast<UnkEmmyAIStagger_b57a3*>(ai));
     } else {
         request.field_0xc8 = 1;

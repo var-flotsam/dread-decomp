@@ -9,6 +9,7 @@
 #include "base/global/CStrId.h"
 #include "base/math/CVector.h"
 #include "game/CNavMeshItemComponent.h"
+#include "game/UnkBvhBox.h"
 #include "game/UnkCollisionRecord.h"
 #include "game/UnkNavMeshCell.h"
 #include "game/UnkNavMeshManager.h"
@@ -120,22 +121,15 @@ struct __attribute__((packed, aligned(4))) UnkDoorLinks_l8d8a8c {
     UnkDoorLink_l8d8a8c** end() { return begin() + count; }
 };
 
-struct UnkBox_l8d8a8c {
-    f32 min_x;
-    f32 min_y;
-    f32 max_x;
-    f32 max_y;
-};
-
 // A collider with its bounding box, brought up to date (vf_0x98) when it is stale.
 struct UnkCollider_l8d8a8c {
     void** vtable;
     u8 pad_0x8[0x38];
-    UnkBox_l8d8a8c box;  // 0x40
+    UnkBvhBox box;  // 0x40
     u8 pad_0x50[0x10];
     bool stale;  // 0x60
 
-    const UnkBox_l8d8a8c& Bounds() {
+    const UnkBvhBox& Bounds() {
         if (stale)
             reinterpret_cast<void (*)(UnkCollider_l8d8a8c*)>(vtable[0x98 / 8])(this);
         return box;
@@ -218,9 +212,9 @@ bool fn_71008d8a8c(UnkDoorLife_l8d8a8c* self, UnkNavItem_l8d8a8c* nav) {
     if (self->owner->colliders) {
         if (auto* collider = reinterpret_cast<UnkCollider_l8d8a8c*>(
                 fn_71008640a4(self->owner->colliders, &g_unk_7172731720))) {
-            const UnkBox_l8d8a8c& box = collider->Bounds();
-            self->width = box.max_x - box.min_x;
-            self->height = box.max_y - box.min_y;
+            const UnkBvhBox& box = collider->Bounds();
+            self->width = box.maxX - box.minX;
+            self->height = box.maxY - box.minY;
         }
     }
 

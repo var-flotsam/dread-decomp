@@ -3,6 +3,7 @@
 #include <math.h>
 
 #include "game/CEnemyMovement.h"
+#include "game/UnkActor.h"
 #include "types.h"
 
 bool fn_71007080dc(void* self);
@@ -28,15 +29,6 @@ struct UnkTargetSlot_b260 {
     u8 field_0x37fdc;
 };
 
-struct UnkTrackBody_b260 {
-    u8 unk_0x0[0x44];
-    f32 x;
-    u8 unk_0x48[0xc];
-    f32 y;
-    u8 unk_0x58[0xc];
-    f32 z;
-};
-
 struct UnkTrackOwner_b260 {
     u8 unk_0x0[0x218];
     void* controller;  // 0x218
@@ -44,7 +36,7 @@ struct UnkTrackOwner_b260 {
 
 struct UnkTrackSelf_b260 {
     u8 unk_0x0[0x10];
-    UnkTrackBody_b260* body;  // 0x10 (its +0x218 is the controller)
+    UnkActor* body;  // 0x10 (its +0x218 is the controller)
     u8* world;  // 0x18
 };
 
@@ -67,8 +59,8 @@ bool fn_7100704a1c(UnkTrackSelf_b260* self, f32 range, f32 offset) {
     if (entry->field_0x1a != -1 && entry->field_0x36 != -1)
         return false;
     f32 px = slot->position[0], py = slot->position[1], pz = slot->position[2];
-    UnkTrackBody_b260* body = self->body;
-    f32 bx = body->x, by = body->y, bz = body->z;
+    UnkActor* body = self->body;
+    f32 bx = body->field_0x44, by = body->field_0x54, bz = body->field_0x64;
     f32 dx = px - bx;
     f32 dy = py - by;
     f32 dz = pz - bz;

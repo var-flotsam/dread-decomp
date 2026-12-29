@@ -16,6 +16,7 @@
 #include "game/CCharClassBreakableScenarioComponent.h"
 #include "game/CPickableItemComponent.h"
 #include "game/CPullableGrapplePointComponent.h"
+#include "game/UnkActor.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkPickLists.h"
 #include "game/UnkTU2553.h"
@@ -297,21 +298,12 @@ struct UnkPickTiles_ovb0094 {
     u32 group_count;  // 0xa0
 };
 
-struct UnkPickEntity_ovb0094 {
-    u8 unk_0x0[0x44];
-    f32 x;  // 0x44
-    u8 unk_0x48[0xc];
-    f32 y;  // 0x54
-    u8 unk_0x58[0xc];
-    f32 z;  // 0x64
-};
-
 using base::math::CVector3D;
 
 struct UnkPickPlaced_ovb0094 {
     void** vtable;
     u8 unk_0x8[0x28];
-    UnkPickEntity_ovb0094* entity;  // 0x30
+    UnkActor* entity;  // 0x30
     u8 unk_0x38[0x60];
     CStrId field_0x98;
     u8 unk_0xa0[0x88];
@@ -340,10 +332,10 @@ void fn_71009d0404(UnkPickPlaced_ovb0094* self) {
     if (!self->field_0x1b0 && self->field_0x128 && self->field_0x129 &&
         self->field_0x98.data != &g_string_pool->empty)
         return;
-    UnkPickEntity_ovb0094* entity = self->entity;
-    f32 x = entity->x;
-    f32 y = entity->y;
-    f32 z = entity->z;
+    UnkActor* entity = self->entity;
+    f32 x = entity->field_0x44;
+    f32 y = entity->field_0x54;
+    f32 z = entity->field_0x64;
     CVector3D point = {x, y, z};
     UnkGameManagerSub_0x1af8* tiles = g_unk_7101d47310->field_0x1af8;
     UnkPickTiles_ovb0094* list = reinterpret_cast<UnkPickTiles_ovb0094*>(tiles);

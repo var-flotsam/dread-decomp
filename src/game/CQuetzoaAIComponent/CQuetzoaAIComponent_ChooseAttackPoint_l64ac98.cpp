@@ -10,6 +10,7 @@
 #include "game/UnkEnergyWaveAttack_ovb0102.h"
 #include "game/UnkQuetzoaAI_l646760.h"
 #include "game/UnkQuetzoaVec_A3_b76.h"
+#include "game/UnkSluggerPos.h"
 #include "game_s2/UnkItem50.h"
 #include "types.h"
 
@@ -21,33 +22,18 @@ static inline R CallVirtual(T* self) {
     return reinterpret_cast<R (*)(T*)>((*reinterpret_cast<void***>(self))[Offset / 8])(self);
 }
 
-struct UnkVector3_l64ac98 {
-    f32 x;
-    f32 y;
-    f32 z;
-
-    UnkVector3_l64ac98(f32 x_, f32 y_, f32 z_) : x(x_), y(y_), z(z_) {}
-    UnkVector3_l64ac98(const UnkVector3_l64ac98& other) : x(other.x), y(other.y), z(other.z) {}
-    UnkVector3_l64ac98& operator=(const UnkVector3_l64ac98& other) {
-        x = other.x;
-        y = other.y;
-        z = other.z;
-        return *this;
-    }
-};
-
-inline UnkVector3_l64ac98 operator+(const UnkVector3_l64ac98& a, const UnkVector3_l64ac98& b) {
-    return UnkVector3_l64ac98(a.x + b.x, a.y + b.y, a.z + b.z);
+static inline UnkSluggerPos operator+(const UnkSluggerPos& a, const UnkSluggerPos& b) {
+    return UnkSluggerPos(a.x + b.x, a.y + b.y, a.z + b.z);
 }
 
 // Whether the vector is not zero, within a tolerance.
-inline bool IsSet_l64ac98(const UnkVector3_l64ac98& v) {
+inline bool IsSet_l64ac98(const UnkSluggerPos& v) {
     return v.x - 0.001f > 0.0f || v.x + 0.001f < 0.0f || v.y - 0.001f > 0.0f || v.y + 0.001f < 0.0f ||
            v.z - 0.001f > 0.0f || v.z + 0.001f < 0.0f;
 }
 
-inline UnkVector3_l64ac98 PositionOf_l64ac98(const UnkActor* actor) {
-    return UnkVector3_l64ac98(actor->field_0x44, actor->field_0x54, actor->field_0x64);
+inline UnkSluggerPos PositionOf_l64ac98(const UnkActor* actor) {
+    return UnkSluggerPos(actor->field_0x44, actor->field_0x54, actor->field_0x64);
 }
 
 // A point of a path (0x20 bytes, polymorphic).
@@ -112,7 +98,7 @@ struct UnkPathHandle_l64ac98 {
 struct UnkAttackPath_l64ac98 {
     UnkPathHandle_l64ac98* path;
     u8 pad_0x8[0x2c];
-    UnkVector3_l64ac98 point;  // 0x34: where to attack from
+    UnkSluggerPos point;  // 0x34: where to attack from
 };
 static_assert(__builtin_offsetof(UnkAttackPath_l64ac98, point) == 0x34, "layout");
 
@@ -123,20 +109,20 @@ struct UnkQuetzoaAI_l64ac98 {
     UnkAttackPath_l64ac98 attack;  // 0x14ac0
 
     f32 AttackRange() { return CallVirtual<f32, 0x838>(this); }
-    bool CanAttackFrom(const UnkVector3_l64ac98& from) {
+    bool CanAttackFrom(const UnkSluggerPos& from) {
         return fn_710064b228(reinterpret_cast<UnkQuetzoaAIComponent*>(this),
                              reinterpret_cast<const UnkVec3_ovb0102*>(&from));
     }
 };
 
-inline void Assign_l64ac98(UnkVector3_l64ac98& to, const UnkQuetzoaVec_A3_b76& from) {
+inline void Assign_l64ac98(UnkSluggerPos& to, const UnkQuetzoaVec_A3_b76& from) {
     to.x = from.x;
     to.y = from.y;
     to.z = from.z;
 }
 
 // The point of the path that is nearest to `point`.
-inline UnkQuetzoaVec_A3_b76 NearestOnPath_l64ac98(UnkQuetzoaAI_l64ac98* self, const UnkVector3_l64ac98& point) {
+inline UnkQuetzoaVec_A3_b76 NearestOnPath_l64ac98(UnkQuetzoaAI_l64ac98* self, const UnkSluggerPos& point) {
     return fn_710064b0b4(reinterpret_cast<UnkQuetzoaDodgeAI_A3_b76*>(self),
                          reinterpret_cast<const UnkQuetzoaPos_A3_b76&>(point));
 }
@@ -144,20 +130,20 @@ inline UnkQuetzoaVec_A3_b76 NearestOnPath_l64ac98(UnkQuetzoaAI_l64ac98* self, co
 bool fn_710064ac98(UnkQuetzoaAI_l646760* ai) {
     UnkQuetzoaAI_l64ac98* self = reinterpret_cast<UnkQuetzoaAI_l64ac98*>(ai);
     UnkAttackPath_l64ac98* attack = &self->attack;
-    UnkVector3_l64ac98 point(0.0f, 0.0f, 0.0f);
+    UnkSluggerPos point(0.0f, 0.0f, 0.0f);
     UnkActor* target = fn_7100d7c990(self->actor);
     UnkPathOwner_l64ac98* path = attack->path ? attack->path->Get() : nullptr;
     bool found = false;
     if (target && path) {
         const bool has_point = IsSet_l64ac98(attack->point);
-        const UnkVector3_l64ac98 target_position = PositionOf_l64ac98(target);
+        const UnkSluggerPos target_position = PositionOf_l64ac98(target);
         UnkPathCopy_l64ac98 copy(*path->item);
         copy.Nodes()[0].vf_0x18();
         copy.Nodes()[copy.Nodes().count - 1].vf_0x18();
 
         const f32 distance = self->actor->field_0x44 - target_position.x;
         const f32 side = static_cast<f32>((distance > 0.0f) - (distance < 0.0f));
-        point = target_position + UnkVector3_l64ac98(self->AttackRange() * side, 0.0f, 0.0f);
+        point = target_position + UnkSluggerPos(self->AttackRange() * side, 0.0f, 0.0f);
         Assign_l64ac98(point, NearestOnPath_l64ac98(self, point));
         found = self->CanAttackFrom(point);
         if (has_point && self->CanAttackFrom(attack->point)) {
@@ -165,7 +151,7 @@ bool fn_710064ac98(UnkQuetzoaAI_l646760* ai) {
                 point = attack->point;
             found = true;
         } else if (!found) {
-            point = target_position + UnkVector3_l64ac98(self->AttackRange() * -side, 0.0f, 0.0f);
+            point = target_position + UnkSluggerPos(self->AttackRange() * -side, 0.0f, 0.0f);
             Assign_l64ac98(point, NearestOnPath_l64ac98(self, point));
             found = self->CanAttackFrom(point);
             if (!has_point && !found) {
@@ -175,10 +161,10 @@ bool fn_710064ac98(UnkQuetzoaAI_l646760* ai) {
             }
         }
     }
-    UnkVector3_l64ac98& kept = attack->point;
+    UnkSluggerPos& kept = attack->point;
     if (found)
         kept = point;
     else
-        kept = UnkVector3_l64ac98(0.0f, 0.0f, 0.0f);
+        kept = UnkSluggerPos(0.0f, 0.0f, 0.0f);
     return found;
 }

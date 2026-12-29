@@ -25,14 +25,6 @@ struct UnkIdPathPair_b49a1 {
 
 typedef u32 UnkAliasU32_b49a1;
 
-// A pool entry as the file-path builder reads it: the text at +0x10 and a use count at +0x44.
-struct UnkPathEntry_b49a1 {
-    u8 unk_0x0[0x10];
-    const char* text;
-    u8 unk_0x18[0x2c];
-    u32 uses;
-};
-
 inline void InitEmpty(CStrId* id) {
     id->data = nullptr;
     if (!g_string_pool)
@@ -52,8 +44,8 @@ void fn_710008d2ec(UnkStrPair_0x10* s, const CFilePathStrId* path) {
     UnkIdPathPair_b49a1* pair = reinterpret_cast<UnkIdPathPair_b49a1*>(s);
     InitEmpty(&pair->id);
     InitEmpty(&pair->path);
-    ++*reinterpret_cast<UnkAliasU32_b49a1*>(&reinterpret_cast<UnkPathEntry_b49a1*>(path->data)->uses);
-    const char* text = reinterpret_cast<UnkPathEntry_b49a1*>(path->data)->text;
+    ++*reinterpret_cast<UnkAliasU32_b49a1*>(&path->data->reads);
+    const char* text = path->data->string.data;
     CFilePathStrId p(text ? text : g_empty_text, true);
     fn_710008d99c(&p, &pair->id, &pair->path);
 }

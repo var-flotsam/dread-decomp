@@ -1,18 +1,13 @@
 // Unit 1160: advances a per-frame animation track player by a time step and samples the current frame.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "base/math/CVector.h"
 #include "types.h"
-
-struct UnkTrackVec3 {
-    f32 x;
-    f32 y;
-    f32 z;
-};
 
 struct UnkTrackClip {
     u64 id;
     bool loop;
     u8 pad_0x9[7];
-    UnkTrackVec3* positions;
+    base::math::CVector3D* positions;
     u32 frameCount;
     u8 pad_0x1c[0x1c];
     f32* scales;
@@ -37,7 +32,7 @@ struct UnkTrackPlayer {
     u32 state;
     f32 time;
     f32 weight;
-    UnkTrackVec3 position;
+    base::math::CVector3D position;
     f32 scale;
     u8 flag;
     u8 pad_0x45[3];
@@ -47,8 +42,8 @@ struct UnkTrackPlayer {
     bool (*onEnd)(void* ctx, UnkTrackClip* clip);
 };
 
-inline UnkTrackVec3 Scaled_l745830(f32 weight, const UnkTrackVec3& v) {
-    return UnkTrackVec3{weight * v.x, weight * v.y, weight * v.z};
+inline base::math::CVector3D Scaled_l745830(f32 weight, const base::math::CVector3D& v) {
+    return base::math::CVector3D{weight * v.x, weight * v.y, weight * v.z};
 }
 
 // NON_MATCHING(minor): the same instructions in another order or with other registers; proved equivalent by tools/equiv_test.py.
@@ -94,7 +89,7 @@ void fn_7100745830(UnkBBMotion_1159_l7451d0* motion, UnkBBElementNamed_b218* syn
     if (frame >= count) {
         frame = count - 1;
     }
-    const UnkTrackVec3& p = clip->positions[frame];
+    const base::math::CVector3D& p = clip->positions[frame];
     self->position = Scaled_l745830(self->weight, p);
     if (clip->scaleCount != 0) {
         self->scale = clip->scales[frame];

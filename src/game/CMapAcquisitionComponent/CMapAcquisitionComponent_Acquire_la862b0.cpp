@@ -13,6 +13,7 @@
 #include "game/UnkMapMenuController.h"
 #include "game/UnkTUProperty.h"
 #include "game/UnkTypedValue.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 using base::global::CStrId;
@@ -39,27 +40,18 @@ struct UnkMapWorld_la862b0 {
     UnkMapMenuRef_la862b0* menu;  // 0xd63f40
 };
 
-// The counted link a listener holds; the object it is registered with is at +0x10.
-struct UnkMapLink_la862b0 {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void Release();  // 0x10
-    u32 ref_count;
-    void* owner;
-};
-
 struct UnkMapListener_la862b0 {
     void** vtable;
     u8 pad_0x8[0x10];
-    UnkMapLink_la862b0* link;
+    WeakHandle* link;
 
     // Unregisters from the timeline the listener is linked to and lets go of the link.
     void Disconnect() {
-        if (link && link->owner)
-            fn_7100a2d4d0(link->owner, this);
-        if (UnkMapLink_la862b0* released = link) {
+        if (link && link->target)
+            fn_7100a2d4d0(link->target, this);
+        if (WeakHandle* released = link) {
             if (--released->ref_count == 0)
-                released->Release();
+                released->vf_0x10();
             link = nullptr;
         }
     }

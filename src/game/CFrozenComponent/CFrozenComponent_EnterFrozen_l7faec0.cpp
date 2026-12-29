@@ -1,30 +1,23 @@
 // CFrozenComponent's unit: when the component counts as frozen (machine state 2 to 4, not 4 while the owner is in
 // an ignore-recovery track), asks its state machine for state 1.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "base/StateMachine.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "game/UnkAnimationComponent.h"
 #include "base/UnkCountedArray.h"
 #include "types.h"
 
-struct UnkFrozenState_l7faec0 {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10(s32 previous);  // entered
-    virtual void vf_0x18(s32 next);      // left
-    u64 field_0x8;
-    s32 id;
-};
 struct UnkFrozenMachine_l7faec0 {
     virtual void vf_0x0();
     virtual void vf_0x8();
     virtual void vf_0x10();
     virtual void vf_0x18();
-    virtual void vf_0x20(UnkFrozenState_l7faec0* previous, UnkFrozenState_l7faec0* next);
-    virtual void vf_0x28(UnkFrozenState_l7faec0* current, UnkFrozenState_l7faec0* next);
+    virtual void vf_0x20(base::State* previous, base::State* next);
+    virtual void vf_0x28(base::State* current, base::State* next);
     u64 field_0x8;
-    UnkFrozenState_l7faec0* current;
-    UnkFrozenState_l7faec0* previous;
-    base::UnkCountedArray<UnkFrozenState_l7faec0*, 16> states;
+    base::State* current;
+    base::State* previous;
+    base::UnkCountedArray<base::State*, 16> states;
     s32 pending;
     bool busy;
 };
@@ -44,16 +37,16 @@ static_assert(__builtin_offsetof(UnkFrozenComponent_l7faec0, machine) == 0x228, 
 static_assert(__builtin_offsetof(UnkFrozenMachine_l7faec0, pending) == 0xa4, "layout");
 
 // Switches from `current` to state `id` and clears the pending id.
-static inline void SwitchState_l7faec0(UnkFrozenMachine_l7faec0* self, s32 id, UnkFrozenState_l7faec0* current) {
+static inline void SwitchState_l7faec0(UnkFrozenMachine_l7faec0* self, s32 id, base::State* current) {
     if (!current || current->id != id) {
-        if (UnkFrozenState_l7faec0* next = base::FindState(self->states, id)) {
+        if (base::State* next = base::FindState(self->states, id)) {
             if (current) {
-                current->vf_0x18(id);
+                current->OnLeave(id);
                 self->vf_0x28(self->current, next);
             }
             self->previous = self->current;
             self->current = next;
-            next->vf_0x10(self->previous ? self->previous->id : 5);
+            next->OnEnter(self->previous ? self->previous->id : 5);
             self->vf_0x20(self->previous, next);
         }
     }

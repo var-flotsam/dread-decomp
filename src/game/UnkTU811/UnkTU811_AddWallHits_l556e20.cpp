@@ -11,6 +11,7 @@
 #include "game/CCharacterMovement.h"
 #include "game/UnkNavMeshCell.h"
 #include "game/UnkNavMeshManager.h"
+#include "game/UnkTU356.h"
 #include "game/UnkTU362.h"
 #include "game/UnkTU39.h"
 #include "game/UnkTU811.h"
@@ -39,14 +40,9 @@ struct UnkFlatPoint_l556e20 : CVector2D {
     explicit UnkFlatPoint_l556e20(const CVector3D& v) { fn_710007b430(this, &v); }
 };
 
-struct UnkCellSide_l556e20 {
-    u16 cell;
-    u8 side;
-};
-
 // A side of a cell and a point on it.
 struct UnkSideHit_l556e20 {
-    UnkCellSide_l556e20 at;
+    UnkNavGoalSide at;
     UnkPoint_l556e20 point;
 
     UnkSideHit_l556e20(const UnkSideHit_l556e20& other) : at(other.at), point(other.point) {}

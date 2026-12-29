@@ -1,5 +1,6 @@
 // nn::atk-ish unit 2772: voice pool release, loader helper, object creation, wave queue refill.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "game/UnkAtkListLink_b0148.h"
 #include "game/UnkTU2772.h"
 #include "game/UnkTU99.h"
 #include "types.h"
@@ -89,13 +90,9 @@ bool fn_71012117ac(UnkAtkLoaderVt_b0149* self, u32 id, void* heap, u32 flags, vo
 }
 
 
-struct UnkAtkLink_b0149 {
-    UnkAtkLink_b0149* prev;
-    UnkAtkLink_b0149* next;
-};
 struct UnkAtkChain_b0149 {
     u8 pad_0x0[0x18];
-    UnkAtkLink_b0149 link;  // 0x18
+    UnkAtkListLink_b0148 link;  // 0x18
     u8 pad_0x28[8];
     void* field_0x30;
     void* field_0x38;
@@ -106,7 +103,7 @@ struct UnkAtkObj_b0149 {
     u8 pad_0x0[0x130];
     void* field_0x130;
     u8 pad_0x138[0x2a0];
-    UnkAtkLink_b0149 link;  // 0x3d8
+    UnkAtkListLink_b0148 link;  // 0x3d8
 };
 void* fn_710122ade8(void* pool);
 void fn_710122b710(void* item);
@@ -137,9 +134,9 @@ UnkAtkObj_b0149* fn_710122ca14(UnkAtkChain_b0149* self) {
         fn_710120f188(a, b, self->field_0x40, self->field_0x48);
         obj->field_0x130 = a;
     }
-    UnkAtkLink_b0149* node = &self->link;
-    UnkAtkLink_b0149* head = &obj->link;
-    UnkAtkLink_b0149* old = head->prev;
+    UnkAtkListLink_b0148* node = &self->link;
+    UnkAtkListLink_b0148* head = &obj->link;
+    UnkAtkListLink_b0148* old = head->prev;
     head->prev = node->prev;
     old->next = node;
     node->prev->next = head;

@@ -2,39 +2,31 @@
 // at once, whether or not it is busy, and drops the reference held at +0xb18.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkCountedArray.h"
+#include "game/UnkSmState_b60.h"
 #include "types.h"
-
-struct UnkGrappleState_l99a51c {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10(s32 previous);  // entered
-    virtual void vf_0x18(s32 next);      // left
-    u64 field_0x8;
-    u32 id;
-};
 
 struct UnkGrappleMachine_l99a51c {
     virtual void vf_0x0();
     virtual void vf_0x8();
     virtual void vf_0x10();
     virtual void vf_0x18();
-    virtual void vf_0x20(UnkGrappleState_l99a51c* previous, UnkGrappleState_l99a51c* next);  // after entering
-    virtual void vf_0x28(UnkGrappleState_l99a51c* current, UnkGrappleState_l99a51c* next);   // after leaving
+    virtual void vf_0x20(UnkSmState_b60* previous, UnkSmState_b60* next);  // after entering
+    virtual void vf_0x28(UnkSmState_b60* current, UnkSmState_b60* next);   // after leaving
 
     u64 field_0x8;
-    UnkGrappleState_l99a51c* current;
-    UnkGrappleState_l99a51c* previous;
-    base::UnkCountedArray<UnkGrappleState_l99a51c*, 16> states;
+    UnkSmState_b60* current;
+    UnkSmState_b60* previous;
+    base::UnkCountedArray<UnkSmState_b60*, 16> states;
     u32 pending;
     bool busy;
 
     static const u32 kNoState = 5;
 
     void SwitchState(u32 id) {
-        UnkGrappleState_l99a51c* old = current;
+        UnkSmState_b60* old = current;
         if (old && old->id == id)
             return;
-        UnkGrappleState_l99a51c* next = base::FindState(states, id);
+        UnkSmState_b60* next = base::FindState(states, id);
         if (!next)
             return;
         if (old) {

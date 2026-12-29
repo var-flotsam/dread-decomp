@@ -12,6 +12,7 @@
 #include "game/UnkGameManager.h"
 #include "game/UnkTU2510.h"
 #include "game/UnkTU365.h"
+#include "game/UnkZeroVec_b0012.h"
 #include "types.h"
 
 extern u64 g_unk_710164a708;
@@ -23,18 +24,13 @@ struct UnkRayAttack_ovb0126;
 using base::math::CVector2D;
 using base::math::CVector3D;
 
-struct UnkRayVec_l6b6100 {
-    f32 x, y, z;
-    UnkRayVec_l6b6100() : x(0.0f), y(0.0f), z(0.0f) {}
-};
-
 struct UnkRayHit_l6b6100 {
     UnkBallHitRef_l5cf2e8 object;
     UnkBallHitRef_l5cf2e8 field_0x8;
     s32 id;
-    UnkRayVec_l6b6100 point;
-    UnkRayVec_l6b6100 field_0x20;
-    UnkRayVec_l6b6100 normal;
+    UnkZeroVec_b0012 point;
+    UnkZeroVec_b0012 field_0x20;
+    UnkZeroVec_b0012 normal;
     f32 fraction;
     u32 flags;
     u32 field_0x40;

@@ -9,6 +9,7 @@
 #include "game/CScourgeAIComponent.h"
 #include "game/UnkActor.h"
 #include "game/UnkAssignedSlot.h"
+#include "game/UnkSegmentHit_ld5b268.h"
 #include "game/UnkTU365.h"
 #include "types.h"
 
@@ -45,26 +46,14 @@ struct UnkScanRef_l69fbf4 {
     }
 };
 
-struct UnkScanVec_l69fbf4 {
-    f32 x, y, z;
-
-    UnkScanVec_l69fbf4(f32 x_, f32 y_, f32 z_) : x(x_), y(y_), z(z_) {}
-    UnkScanVec_l69fbf4& operator=(const UnkScanVec_l69fbf4& o) {
-        x = o.x;
-        y = o.y;
-        z = o.z;
-        return *this;
-    }
-};
-
 // A collision hit (0x48 bytes).
 struct UnkScanHit_l69fbf4 {
     UnkScanRef_l69fbf4 object;
     UnkScanRef_l69fbf4 field_0x8;
     s32 id;
-    UnkScanVec_l69fbf4 point;
-    UnkScanVec_l69fbf4 field_0x20;
-    UnkScanVec_l69fbf4 normal;
+    UnkHitVec_ld5b268 point;
+    UnkHitVec_ld5b268 field_0x20;
+    UnkHitVec_ld5b268 normal;
     f32 fraction;  // 0x38
     u32 flags;
     u32 field_0x40;

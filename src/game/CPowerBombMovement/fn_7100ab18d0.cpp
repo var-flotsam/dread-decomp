@@ -3,6 +3,7 @@
 // starts the explosion's damage area.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
+#include "base/math/CVector.h"
 #include "game/CAbilityEnergyWave.h"
 #include "game/CPullOffGrapplePointComponent.h"
 #include "game/CSceneComponent.h"
@@ -17,12 +18,6 @@
 
 __attribute__((visibility("hidden"))) extern u8 g_unk_71727541a0[];  // the explosion event's key
 extern u64 g_unk_710164b848;                                         // the timeline id
-
-struct UnkPbVec_lab18d0 {
-    f32 x;
-    f32 y;
-    f32 z;
-};
 
 struct UnkPbOwner_lab18d0 {
     u8 pad_0x0[0x44];
@@ -61,9 +56,9 @@ struct UnkPowerBomb_lab18d0 {
     UnkPbListener_lab18d0 listener;  // 0x4d0
 
     // vtable slot 0x2f8: starts a damage area at `position`.
-    void vf_0x2f8(u32 kind, const UnkPbVec_lab18d0* position, void* source, u32 a, bool b, u32 c, bool d,
+    void vf_0x2f8(u32 kind, const base::math::CVector3D* position, void* source, u32 a, bool b, u32 c, bool d,
                   f32 radius) {
-        typedef void (*Fn)(UnkPowerBomb_lab18d0*, u32, const UnkPbVec_lab18d0*, void*, u32, bool, u32, bool, f32);
+        typedef void (*Fn)(UnkPowerBomb_lab18d0*, u32, const base::math::CVector3D*, void*, u32, bool, u32, bool, f32);
         reinterpret_cast<Fn>(vtable[0x2f8 / 8])(this, kind, position, source, a, b, c, d, radius);
     }
 };
@@ -72,14 +67,14 @@ struct UnkPowerBomb_lab18d0 {
 void fn_7100ab18d0(UnkPowerBomb_lab18d0* self) {
     {
         void* effects = reinterpret_cast<UnkGameManagerMembers*>(g_unk_7101d47310)->field_0x1078;  // the screen flash player
-        UnkPbVec_lab18d0 color;
+        base::math::CVector3D color;
         color.x = 1.0f;
         color.y = 1.0f;
         color.z = 1.0f;
         fn_7101053850(effects, reinterpret_cast<UnkVec_710048a194*>(&color), 0, 1.0f, 0.6f);
     }
     {
-        UnkPbVec_lab18d0 zero;
+        base::math::CVector3D zero;
         zero.x = 0.0f;
         zero.y = 0.0f;
         zero.z = 0.0f;
@@ -102,7 +97,7 @@ void fn_7100ab18d0(UnkPowerBomb_lab18d0* self) {
         fn_7100a2d4c8(listener->link ? listener->link->target : nullptr, listener);
     }
     UnkPbOwner_lab18d0* owner = self->owner;
-    UnkPbVec_lab18d0 position = {owner->x, owner->y, owner->z};
+    base::math::CVector3D position = {owner->x, owner->y, owner->z};
     self->vf_0x2f8(0x20, &position, nullptr, 0x2b8, true, 0x2b0, true, self->field_0x4bc);
     if (void* shape = self->owner->shape)
         fn_71009f19b0(shape, false);

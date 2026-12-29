@@ -3,9 +3,9 @@
 // src/game/UnkStateMachineSet_b61.cpp).
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../game_s2/UnkSpitSend.h"
-#include "base/UnkUpdatedStateMachine.h"
 #include "game/UnkGameManager.h"
 #include "base/UnkCountedArray.h"
+#include "game/UnkSmMachine_b61.h"
 #include "game/UnkTU1730.h"
 #include "game/UnkTU2553.h"
 #include "game/UnkUltimateGrabOwner_ovb0130.h"
@@ -73,39 +73,23 @@ bool fn_710043ffa4(UnkUltimateGrab_ovb0130* self, s32 kind, f32 value) {
     return CAnimationComponent_SendActionToTrack(target, hash, 0xf4061ff25a2163d6, &mode, &g_action_blend_time_zero, &param, &mask);
 }
 
-struct UnkSmMachine_ovb0130 {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10();
-    virtual void vf_0x18();
-    virtual void vf_0x20(base::UnkUpdatedState* previous, base::UnkUpdatedState* next);
-    virtual void vf_0x28(base::UnkUpdatedState* current, base::UnkUpdatedState* next);
-
-    u64 field_0x8;
-    base::UnkUpdatedState* current;
-    base::UnkUpdatedState* previous;
-    base::UnkCountedArray<base::UnkUpdatedState*, 16> states;
-    u32 pending;
-    bool busy;
-};
-
 template <u32 Offset>
 struct UnkSmOwner_ovb0130 {
     u8 pad_0x0[Offset];
-    UnkSmMachine_ovb0130 machine;
+    UnkSmMachine_b61 machine;
 };
 
-static inline bool FindState_ovb0130(UnkSmMachine_ovb0130* self, u32 id, base::UnkUpdatedState*& out) {
+static inline bool FindState_ovb0130(UnkSmMachine_b61* self, u32 id, UnkSmState_b61*& out) {
     out = base::FindState(self->states, id);
     return out != nullptr;
 }
 
 // Switches to state `id` (the b59 "apply pending" body) and clears the pending id.
 template <u32 None>
-static inline void SwitchState_ovb0130(UnkSmMachine_ovb0130* self, u32 id, base::UnkUpdatedState* current) {
+static inline void SwitchState_ovb0130(UnkSmMachine_b61* self, u32 id, UnkSmState_b61* current) {
     if (!current || current->id != id) {
-        base::UnkUpdatedState* found;
-        base::UnkUpdatedState* next;
+        UnkSmState_b61* found;
+        UnkSmState_b61* next;
         u32 enter;
         if (FindState_ovb0130(self, id, found)) {
             next = found;
@@ -123,7 +107,7 @@ static inline void SwitchState_ovb0130(UnkSmMachine_ovb0130* self, u32 id, base:
         self->previous = self->current;
         self->current = found;
         if (enter) {
-            typedef void (*EnteredFn)(base::UnkUpdatedState*, s32);
+            typedef void (*EnteredFn)(UnkSmState_b61*, s32);
             s32 previous_id = self->previous ? self->previous->id : None;
             EnteredFn entered = (*reinterpret_cast<EnteredFn**>(found))[2];
             entered(next, previous_id);
@@ -135,7 +119,7 @@ done:
 }
 
 template <u32 Last, u32 None>
-static inline void RequestState_ovb0130(UnkSmMachine_ovb0130* self, u32 id) {
+static inline void RequestState_ovb0130(UnkSmMachine_b61* self, u32 id) {
     // Stored through a plain u32 pointer: the original rereads a state id the caller tested after this.
     u32* pending = &self->pending;
     *pending = id;
@@ -166,7 +150,7 @@ void fn_7100440f5c(UnkSmGrab_A1_b64<0x88>*);
 // its current state: states 6, 11 and 12 call fn_7100440f5c, state 7 requests state 8.
 bool fn_71004402c4(UnkSmOwner_ovb0130<0x88>* self, UnkGrabMessage_ovb0130* message) {
     if (message->desc->kind == 0xf4061ff25a2163d6 && message->type == 1) {
-        if (base::UnkUpdatedState* state = self->machine.current) {
+        if (UnkSmState_b61* state = self->machine.current) {
             switch (state->id) {
             case 6:
                 fn_7100440f5c(reinterpret_cast<UnkSmGrab_A1_b64<0x88>*>(self));

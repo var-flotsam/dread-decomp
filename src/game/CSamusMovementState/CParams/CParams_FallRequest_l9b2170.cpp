@@ -2,6 +2,7 @@
 // the track fills in, or else picks its id from the movement's speed and flags.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../../game_s2/UnkSpitSend.h"
+#include "base/math/CVector.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "game/ActionInsertRequest.h"
 #include "game/CAbilityGhostAura.h"
@@ -23,21 +24,16 @@
 
 struct UnkPlayer;
 
-struct UnkMoveSpeed_l9b2170 {
-    f32 x;
-    f32 y;
-};
-
 struct UnkMoveRequest_l9b2170 : UnkGroundRequestBase_l99db00 {
-    ActionInsertRequest params;  // 0x8
-    u32 mode;                    // 0x38
-    UnkMoveSpeed_l9b2170 speed;  // 0x3c
+    ActionInsertRequest params;   // 0x8
+    u32 mode;                     // 0x38
+    base::math::CVector2D speed;  // 0x3c
     u32 field_0x44;
 
     UnkMoveRequest_l9b2170(const ActionBlendTime& time, const AnimTimeRef& start)
         : params(time, start, base::global::timeline::AllLayers().bits) {
         mode = 3;
-        speed = UnkMoveSpeed_l9b2170();
+        speed = base::math::CVector2D();
         field_0x44 = 0;
         vtable = g_unk_7101a22d18 + 2;
     }

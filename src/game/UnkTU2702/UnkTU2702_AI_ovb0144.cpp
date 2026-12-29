@@ -29,6 +29,7 @@
 #include "game/UnkTU2702.h"
 #include "game/UnkTUProperty.h"
 #include "game/UnkXformNode.h"
+#include "game/UnkZeroVec_b0012.h"
 #include "game/behaviortree/CBehavior.h"
 #include "game_s2/WeakHandle.h"
 #include "types.h"
@@ -294,10 +295,7 @@ bool fn_71010ffa3c(UnkAIStates_b0144* self, s32 index, bool flag) {
 // ---- The offset from the owner's position to a navigation target, scaled by the lead's height
 
 struct UnkNavTarget_b65a4;
-struct UnkNavVec_b65a4 {
-    f32 x, y, z;
-    UnkNavVec_b65a4() : x(0.0f), y(0.0f), z(0.0f) {}
-};
+struct UnkNavVec_b65a4;
 struct UnkFlagged;
 bool CAINavigationComponent_TryGetCurrentRecordPosition(UnkNavTarget_b65a4* self, UnkNavVec_b65a4* out);
 
@@ -327,11 +325,12 @@ struct UnkAII_b0144 {
 bool fn_7101112070(UnkAII_b0144* self, base::math::Vector3* out) {
     if (!self->owner->field_0x298)
         return false;
-    UnkNavVec_b65a4 target;
+    UnkZeroVec_b0012 target;
     UnkAILead_b0144* lead = self->owner->field_0x218;
     if (!lead)
         return false;
-    if (!CAINavigationComponent_TryGetCurrentRecordPosition(self->owner->field_0x298, &target))
+    if (!CAINavigationComponent_TryGetCurrentRecordPosition(self->owner->field_0x298,
+                                                               reinterpret_cast<UnkNavVec_b65a4*>(&target)))
         return false;
     f32 px = self->owner->x, py = self->owner->y, pz = self->owner->z;
     f32 h = fn_7100977bec(reinterpret_cast<UnkFlagged*>(lead));

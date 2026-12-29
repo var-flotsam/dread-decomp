@@ -5,6 +5,7 @@
 #include "base/global/CRntVector.h"
 #include "base/math/CVector.h"
 #include "base/math/UnkZeroVector3.h"
+#include "game/UnkActor.h"
 #include "game/UnkTU2509.h"
 #include "game/UnkTU365.h"
 #include "game/UnkShapeHit_A5_b68.h"
@@ -12,20 +13,11 @@
 
 struct UnkShapeTester_A5_b68;
 
-struct UnkShapeObject_A5_b68 {
-    u8 pad_0x0[0x44];
-    f32 x;
-    u8 pad_0x48[0xc];
-    f32 y;
-    u8 pad_0x58[0xc];
-    f32 z;
-};
-
-static inline base::math::CVector3D Position_A5_b68(const UnkShapeObject_A5_b68* obj) {
+static inline base::math::CVector3D Position_A5_b68(const UnkActor* obj) {
     base::math::CVector3D r;
-    r.x = obj->x;
-    r.y = obj->y;
-    r.z = obj->z;
+    r.x = obj->field_0x44;
+    r.y = obj->field_0x54;
+    r.z = obj->field_0x64;
     return r;
 }
 
@@ -43,13 +35,15 @@ static inline UnkShapeTester_A5_b68* GetTester_A5_b68() {
     return g_unk_71726a47a0;
 }
 
+struct UnkShapeObject_A5_b68;
+
 bool CLogicShapeComponent_TestObjectPositionAgainstShape(UnkLogicShape_A5_b68* self, const UnkShapeObject_A5_b68* obj) {
     if (!obj || !self->shape)
         return false;
     UnkShapeTester_A5_b68* tester = GetTester_A5_b68();
     base::math::CVector2D pos;
     {
-        base::math::CVector3D v = Position_A5_b68(obj);
+        base::math::CVector3D v = Position_A5_b68(reinterpret_cast<const UnkActor*>(obj));
         fn_710007b430(&pos, &v);
     }
     return fn_7100d572f8(tester, self->shape, &pos, &g_unk_710164779c, 0).flags & 1;

@@ -18,12 +18,6 @@ extern "C" f32 tanf(f32 x);
 
 extern void* g_unk_7101a25b60[];
 
-struct UnkLaserPoint_l44450c {
-    f32 x;
-    f32 y;
-    f32 z;
-};
-
 // A direction in the plane with its depth.
 struct UnkLaserDir_l44450c {
     base::math::CVector2D plane;
@@ -120,7 +114,7 @@ struct UnkZeroLaserAttack_l44450c {
     u8 pad_0x58[0x4];
     f32 scale;  // 0x5c
     u8 pad_0x60[0x34];
-    UnkLaserPoint_l44450c target;  // 0x94
+    base::math::CVector3D target;  // 0x94
 };
 
 struct UnkZeroLaserAttack_l443eac;

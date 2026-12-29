@@ -1,6 +1,7 @@
 // Unit 811 (CEmmyAIComponent): whether the target counts as close to the EMMI, from a measured distance
 // or, without one, from the target's place relative to the actor's facing.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "base/math/CVector.h"
 #include "base/math/Matrix44.h"
 #include "game/UnkActor.h"
 #include "game/UnkActorPosition.h"
@@ -13,17 +14,11 @@ struct UnkEmmyTargetFlags {
     bool field_0xf9;
 };
 
-struct UnkEmmyPoint {
-    f32 x;
-    f32 y;
-    f32 z;
-};
-
 struct UnkEmmyAI_l5464d0 {
     u8 pad_0x0[0x30];
     UnkActor* actor;
     u8 pad_0x38[0x14ba8 - 0x38];
-    UnkEmmyPoint field_0x14ba8;
+    base::math::CVector3D field_0x14ba8;
 };
 
 // Whether two actors face opposite ways.
@@ -40,7 +35,7 @@ inline bool IsFacing(UnkActor* target, UnkActor* const& actor) {
 }
 
 static bool IsCloseByFacing(UnkEmmyAI_l5464d0* self) {
-    const UnkEmmyPoint& point = self->field_0x14ba8;
+    const base::math::CVector3D& point = self->field_0x14ba8;
     UnkActor* target = fn_7100d7c990(self->actor);
     UnkActorPosition pos = fn_7100d7b7a8(self->actor);
     f32 dx = point.x - pos.x;

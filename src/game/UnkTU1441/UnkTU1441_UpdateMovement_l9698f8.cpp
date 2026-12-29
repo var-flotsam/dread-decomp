@@ -6,12 +6,11 @@
 #include "game/CCharacterMovement.h"
 #include "game/CFrozenComponent.h"
 #include "game/CMovementComponent.h"
+#include "game/UnkSamusMovement_l9e13b4.h"
 #include "game/UnkSettings_1441.h"
 #include "game/UnkXformNode.h"
 #include "types.h"
 
-struct UnkBody_l9e13b4;
-struct UnkOwner_l9e13b4;
 struct UnkMovement3_ovb0048;
 struct UnkMoveBody_l9698f8;
 
@@ -22,12 +21,6 @@ struct UnkOwner_l9698f8 {
     UnkFrostbiteComponent* frozen;  // 0x2c8
 };
 static_assert(__builtin_offsetof(UnkOwner_l9698f8, frozen) == 0x2c8, "layout");
-
-// The moving body: a word, then its transform.
-struct UnkStepBody_l9698f8 {
-    u32 field_0x0;
-    Transform xform;  // 0x4
-};
 
 struct UnkMovement_l9698f8;
 struct UnkMovementVtable_l9698f8 {
@@ -42,7 +35,7 @@ struct UnkMovementVtable_l9698f8 {
     void* slots_0x1f8[(0x208 - 0x1f8) / 8];
     void (*vf_0x208)(UnkMovement_l9698f8* self, base::math::Vector3* v);
     void* slots_0x210[(0x2f8 - 0x210) / 8];
-    void (*vf_0x2f8)(UnkMovement_l9698f8* self, UnkStepBody_l9698f8* body, f32 dt);
+    void (*vf_0x2f8)(UnkMovement_l9698f8* self, UnkBody_l9e13b4* body, f32 dt);
     void* slots_0x300[(0x378 - 0x300) / 8];
     bool (*vf_0x378)(UnkMovement_l9698f8* self);
     void (*vf_0x380)(UnkMovement_l9698f8* self, base::math::Vector3* angles, f32 dt);
@@ -63,7 +56,7 @@ struct UnkMovement_l9698f8 {
     u8 pad_0x9c[0x1d8 - 0x9c];
     u8 field_0x1d8[0x30];
     u8 field_0x208[0x78];
-    UnkStepBody_l9698f8 body;  // 0x280
+    UnkBody_l9e13b4 body;  // 0x280
     base::math::Vector3 field_0x2e0;
     base::math::Vector3 field_0x2ec;
     base::math::Vector3 field_0x2f8;
@@ -129,8 +122,8 @@ void fn_71009698f8(UnkDriver_l9698f8* self, f32 dt) {
         return;
 
     UnkMovement_l9698f8* movement = self->movement;
-    UnkStepBody_l9698f8* body = &movement->body;
-    fn_7100978aa8(reinterpret_cast<UnkBody_l9e13b4*>(body), reinterpret_cast<UnkOwner_l9e13b4*>(self->owner), dt);
+    UnkBody_l9e13b4* body = &movement->body;
+    fn_7100978aa8(body, reinterpret_cast<UnkOwner_l9e13b4*>(self->owner), dt);
     self->movement->SetPosition(body->xform.GetTranslation());
     self->movement->SetAngle(body->xform.GetAngle());
 

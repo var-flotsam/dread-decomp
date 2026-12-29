@@ -2,6 +2,7 @@
 // from the owner's or the hit's position and the tunables, spawned, and the hit is recorded and handed on.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
+#include "base/math/CVector.h"
 #include "game/CAutsharpAIComponent.h"
 #include "game/CCollisionComponent.h"
 #include "game/CScorpiusPoisonousSpitMovementComponent.h"
@@ -30,12 +31,6 @@ struct UnkSpitTunable_l6993e0 {
     f32 hit_damage;  // 0x40
 };
 
-struct UnkPoint_l6993e0 {
-    f32 x;
-    f32 y;
-    f32 z;
-};
-
 // The id table seen only at the string id the burst uses.
 struct UnkIdTableView_l6993e0 {
     u8 pad_0x0[0x2090];
@@ -45,7 +40,7 @@ struct UnkIdTableView_l6993e0 {
 // What the hit test hands over; the first three values are the point of the hit.
 struct UnkHit_l6993e0 {
     u8 pad_0x0[0x14];
-    UnkPoint_l6993e0 point;  // 0x14
+    base::math::CVector3D point;  // 0x14
     u32 value_3;
     u32 value_4;
     u32 value_5;
@@ -58,7 +53,7 @@ struct UnkHit_l6993e0 {
 // The hit as the movement keeps it.
 struct UnkHitRecord_l6993e0 {
     s32 id;
-    UnkPoint_l6993e0 point;
+    base::math::CVector3D point;
     u32 value_3;
     u32 value_4;
     u32 value_5;

@@ -9,6 +9,7 @@
 #include "game/UnkTU2702.h"
 #include "game/UnkXformNode.h"
 #include "game/behaviortree/CSwitchBetweenAIModesAction.h"
+#include "game/behaviortree/UnkOpt_l5a5b98.h"
 #include "game_s2/UnkParams.h"
 #include "game/CCharClassGroundShockerAttack.h"
 #include "types.h"
@@ -22,12 +23,6 @@ struct UnkGroundShockerTunable_l5a5488 {
     f32 field_0x38;
 };
 
-template <class T>
-struct UnkOpt_l5a5488 {
-    T value;
-    bool has;
-};
-
 struct UnkDir_l5a5488 {
     f32 x, y, z;
 };
@@ -35,17 +30,17 @@ struct UnkDir_l5a5488 {
 // The block sent to the effect sink (vtable g_unk_7101a24b80, kind 0).
 struct UnkSinkParams_l5a5488 {
     void** vtable;
-    UnkOpt_l5a5488<u32> field_0x8;
-    UnkOpt_l5a5488<f32> field_0x10;
-    UnkOpt_l5a5488<UnkDir_l5a5488> field_0x18;
-    UnkOpt_l5a5488<UnkDir_l5a5488> field_0x28;
+    UnkOpt_l5a5b98<u32> field_0x8;
+    UnkOpt_l5a5b98<f32> field_0x10;
+    UnkOpt_l5a5b98<UnkDir_l5a5488> field_0x18;
+    UnkOpt_l5a5b98<UnkDir_l5a5488> field_0x28;
     u32 kind;  // 0x38
 };
 
 // The facing query handed to +0x298 (vtable g_unk_7101a24b58).
 struct UnkFaceQuery_l5a5488 {
     void** vtable;
-    UnkOpt_l5a5488<UnkDir_l5a5488> dir;  // 0x8
+    UnkOpt_l5a5b98<UnkDir_l5a5488> dir;  // 0x8
     u8 pad_0x18[4];
     bool field_0x1c;
     u8 pad_0x1d[3];

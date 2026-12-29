@@ -2,6 +2,7 @@
 // to a point beside it or sends an animation action, by how far it stands from the middle of the AI's range, and
 // listens to the owner's animation.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "base/math/CVector.h"
 #include "base/math/Matrix44.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
@@ -62,16 +63,10 @@ struct UnkGoliathXActor_l583e74 {
 };
 static_assert(__builtin_offsetof(UnkGoliathXActor_l583e74, timeline) == 0x2e8, "layout");
 
-struct UnkGoliathXVec_l583e74 {
-    f32 x;
-    f32 y;
-    f32 z;
-};
-
 // A point target (CAIGotoPointNavigationState::SPointTarget's layout).
 struct UnkGoliathXPoint_l583e74 {
     void** vtable;
-    UnkGoliathXVec_l583e74 point;
+    base::math::CVector3D point;
 };
 
 // The parameter block's options: a value and whether it was given.

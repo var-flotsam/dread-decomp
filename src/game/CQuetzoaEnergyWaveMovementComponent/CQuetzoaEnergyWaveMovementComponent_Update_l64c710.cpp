@@ -6,6 +6,7 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "base/math/CVector.h"
+#include "base/reflection/CClass.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/CProjectileMovement.h"
@@ -38,13 +39,6 @@ struct UnkEnergyWaveTunable_l64c710 {
 struct UnkEnergyWaveLife_l64c710 {
     u8 pad_0x0[0x70];
     s32 state;  // 0x70
-};
-
-struct UnkEnergyWaveAI_l64c710 {
-    void** vtable;
-    const base::reflection::CClass* vf_0x0() {
-        return reinterpret_cast<const base::reflection::CClass* (*)(UnkEnergyWaveAI_l64c710*)>(vtable[0])(this);
-    }
 };
 
 struct UnkEnergyWaveHolder_l64c710 {
@@ -128,8 +122,8 @@ static inline bool IsHeldByQuetzoaX_l64c710(UnkEnergyWaveMovement_l64c710* self)
     UnkEnergyWaveHolder_l64c710* holder = self->holder;
     if (!holder || !holder->actor)
         return false;
-    auto* ai = static_cast<UnkEnergyWaveAI_l64c710*>(holder->actor->field_0x240);
-    return ai && fn_710009d50c(ai->vf_0x0(), fn_710063efe4());
+    auto* ai = static_cast<base::reflection::ReflectedObject*>(holder->actor->field_0x240);
+    return ai && fn_710009d50c(ai->refl_GetDynamicClass(), fn_710063efe4());
 }
 
 void fn_710064c710(UnkEnergyWaveMovement_l64c710* self, f32 dt) {

@@ -15,6 +15,7 @@
 #include "game/CModelUpdaterComponent.h"
 #include "game/UnkAnimationComponent.h"
 #include "game/behaviortree/CSwitchBetweenAIModesAction.h"
+#include "game/behaviortree/UnkOpt_l5a5b98.h"
 #include "reflected/CCharClassIgnoreAINavigationTrack.h"
 #include "types.h"
 
@@ -84,16 +85,10 @@ struct UnkNavigator_l6f4668 {
     UnkNavTarget_l6f4668* target;  // 0x10
 };
 
-template <class T>
-struct UnkNavOptionalData_l6f4668 {
-    T value;
-    bool has;
-};
-
 // An optional value; clearing it zeroes the value and the flag.
 template <class T>
-struct UnkNavOptional_l6f4668 : UnkNavOptionalData_l6f4668<T> {
-    UnkNavOptional_l6f4668() : UnkNavOptionalData_l6f4668<T>() {}
+struct UnkNavOptional_l6f4668 : UnkOpt_l5a5b98<T> {
+    UnkNavOptional_l6f4668() : UnkOpt_l5a5b98<T>() {}
     void Clear() { new (this) UnkNavOptional_l6f4668(); }
 };
 

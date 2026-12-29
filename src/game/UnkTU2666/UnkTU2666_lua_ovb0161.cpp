@@ -42,6 +42,7 @@
 #include "game/UnkTU2677.h"
 #include "game/UnkTU2704.h"
 #include "game/UnkTU341.h"
+#include "game/UnkZeroVec_b0012.h"
 #include "game/lua_lib.h"
 #include "game/malloc.h"
 #include "game/sound/CMusicManager.h"
@@ -452,16 +453,11 @@ s32 SetActorFXFadeIntensity(lua_State* L) {
 struct UnkLuaNode_b0160;
 void fn_71008a3384(UnkLuaNode_b0160* node, const f32* position, const f32* rotation);
 
-struct UnkVec3_b0161 {
-    f32 x, y, z;
-    UnkVec3_b0161() : x(0.0f), y(0.0f), z(0.0f) {}
-};
-
 namespace lua_bind {
 s32 SetLandmarkTransform(lua_State* L) {
     const char* name;
-    UnkVec3_b0161 position;
-    UnkVec3_b0161 rotation;
+    UnkZeroVec_b0012 position;
+    UnkZeroVec_b0012 rotation;
     if (fn_71010c0270(L, "sffffff", &name, &position.x, &position.y, &position.z, &rotation.x, &rotation.y,
                       &rotation.z)) {
         if (g_unk_7101d47310->field_0x608) {
@@ -482,7 +478,7 @@ s32 SetLandmarkTransform(lua_State* L) {
 namespace lua_bind {
 s32 PlayPosSound(lua_State* L) {
     const char* path;
-    UnkVec3_b0161 position;
+    UnkZeroVec_b0012 position;
     f32 a;
     f32 b;
     f32 c;

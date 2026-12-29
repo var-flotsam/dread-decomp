@@ -9,6 +9,7 @@
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/CBombMovement.h"
+#include "game/UnkActor.h"
 #include "game/UnkFanBombList_ovb0122.h"
 #include "types.h"
 
@@ -36,18 +37,9 @@ struct UnkFanShape_ovb0122 {
     UnkFanArea_ovb0122* area;  // 0x158
 };
 
-struct UnkFanBombOwner_ovb0122 {
-    u8 pad_0x0[0x44];
-    f32 x;  // 0x44
-    u8 pad_0x48[0xc];
-    f32 y;  // 0x54
-    u8 pad_0x58[0xc];
-    f32 z;  // 0x64
-};
-
 struct UnkFanBomb_ovb0122 {
     u8 pad_0x0[0x30];
-    UnkFanBombOwner_ovb0122* owner;  // 0x30
+    UnkActor* owner;  // 0x30
     u8 pad_0x38[0x450];
     bool field_0x488;
 };
@@ -102,13 +94,13 @@ void fn_710087ea38(UnkFan_A4_b74* fan) {
         UnkFanBomb_ovb0122* bomb = reinterpret_cast<UnkFanBomb_ovb0122*>(movement);
         if (bomb->field_0x488 || Contains_ovb0122(self, bomb))
             continue;
-        UnkFanBombOwner_ovb0122* owner = bomb->owner;
+        UnkActor* owner = bomb->owner;
         if (!owner)
             continue;
         base::math::CVector2D point;
-        f32 x = owner->x;
-        f32 y = owner->y;
-        f32 z = owner->z;
+        f32 x = owner->field_0x44;
+        f32 y = owner->field_0x54;
+        f32 z = owner->field_0x64;
         base::math::CVector3D pos;
         pos.x = x;
         pos.y = y;

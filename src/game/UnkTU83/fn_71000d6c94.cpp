@@ -13,12 +13,6 @@ using base::global::CStrId;
 using base::reflection::CType;
 using base::reflection::UnkReflValue;
 
-struct UnkStringKey83 {
-    u8 pad_0x0[0x30];
-    u32 field_0x30;
-    u32 field_0x34;
-};
-
 struct UnkEntry83 {
     CStrId key;
     UnkReflValue value;  // 0x8
@@ -60,8 +54,7 @@ struct UnkTable83 {
 UnkEntry83* fn_71000d6c94(UnkTable83* self, const CStrId* id, const UnkReflValue* arg) {
     UnkEntry83** bucket = nullptr;
     if (self->bucket_count != 0) {
-        const UnkStringKey83* key = reinterpret_cast<const UnkStringKey83*>(id->data);
-        u32 index = (key->field_0x30 ^ key->field_0x34) % self->bucket_capacity;
+        u32 index = id->data->Hash() % self->bucket_capacity;
         bucket = &self->buckets[index];
     }
     UnkEntry83* old = *bucket;

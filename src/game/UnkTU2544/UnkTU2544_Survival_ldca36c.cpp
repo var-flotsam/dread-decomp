@@ -4,47 +4,23 @@
 #include "base/UnkCountedArray.h"
 #include "game/UnkRushLevelTime.h"
 #include "game/UnkRushTunable_ldca36c.h"
+#include "game/UnkSmMachine_b60.h"
+#include "game/UnkSmState_b60.h"
 #include "game/UnkTU2544.h"
 #include "types.h"
 
-// The small state machine at +0x8 (the template of src/game/UnkStateMachineSetA5_b61.cpp).
-struct UnkSmState_ldca36c {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10(s32 previous);  // entered
-    virtual void vf_0x18(s32 next);      // left
-    u64 field_0x8;
-    u32 id;
-};
-
-struct UnkSmMachine_ldca36c {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10();
-    virtual void vf_0x18();
-    virtual void vf_0x20(UnkSmState_ldca36c* previous, UnkSmState_ldca36c* next);
-    virtual void vf_0x28(UnkSmState_ldca36c* current, UnkSmState_ldca36c* next);
-
-    u64 field_0x8;
-    UnkSmState_ldca36c* current;
-    UnkSmState_ldca36c* previous;
-    base::UnkCountedArray<UnkSmState_ldca36c*, 16> states;
-    u32 pending;
-    bool busy;
-};
-
-static inline bool FindState_ldca36c(UnkSmMachine_ldca36c* self, u32 id, UnkSmState_ldca36c*& out) {
+static inline bool FindState_ldca36c(UnkSmMachine_b60* self, u32 id, UnkSmState_b60*& out) {
     out = base::FindState(self->states, id);
     return out != nullptr;
 }
 
 // Switches to state `id` and clears the pending id.
 template <u32 None>
-static inline void SwitchState_ldca36c(UnkSmMachine_ldca36c* self, u32 id,
-                                       UnkSmState_ldca36c* current) {
+static inline void SwitchState_ldca36c(UnkSmMachine_b60* self, u32 id,
+                                       UnkSmState_b60* current) {
     if (!current || current->id != id) {
-        UnkSmState_ldca36c* found;
-        UnkSmState_ldca36c* next;
+        UnkSmState_b60* found;
+        UnkSmState_b60* next;
         u32 enter;
         if (FindState_ldca36c(self, id, found)) {
             next = found;
@@ -64,7 +40,7 @@ static inline void SwitchState_ldca36c(UnkSmMachine_ldca36c* self, u32 id,
         self->previous = self->current;
         self->current = found;
         if (enter) {
-            typedef void (*EnteredFn)(UnkSmState_ldca36c*, s32);
+            typedef void (*EnteredFn)(UnkSmState_b60*, s32);
             s32 previous_id = self->previous ? self->previous->id : None;
             EnteredFn entered = (*reinterpret_cast<EnteredFn**>(found))[2];
             entered(next, previous_id);
@@ -75,7 +51,7 @@ static inline void SwitchState_ldca36c(UnkSmMachine_ldca36c* self, u32 id,
 }
 
 template <u32 Last, u32 None>
-static inline void RequestState_ldca36c(UnkSmMachine_ldca36c* self, u32 id) {
+static inline void RequestState_ldca36c(UnkSmMachine_b60* self, u32 id) {
     // Stored through a plain u32 pointer: the original rereads a state id the caller tested after this.
     u32* pending = &self->pending;
     *pending = id;
@@ -89,8 +65,9 @@ static inline void RequestState_ldca36c(UnkSmMachine_ldca36c* self, u32 id) {
 // The survival run, as far as this function touches it.
 struct UnkSurvivalRun_ldca36c {
     void** vtable;
-    UnkSmMachine_ldca36c machine;  // 0x8
-    u8 pad_after_machine[0xba - 0x8 - sizeof(UnkSmMachine_ldca36c)];
+    // The small state machine at +0x8 (the template of src/game/UnkStateMachineSetA5_b61.cpp).
+    UnkSmMachine_b60 machine;  // 0x8
+    u8 pad_after_machine[0xba - 0x8 - sizeof(UnkSmMachine_b60)];
     bool flag_0xba;
     bool flag_0xbb;
     u8 pad_0xbc[0xd0 - 0xbc];

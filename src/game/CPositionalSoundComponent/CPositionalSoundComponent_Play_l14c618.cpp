@@ -5,6 +5,7 @@
 #include "base/global/CStrId.h"
 #include "base/snd/CSoundSystem.h"
 #include "base/snd/SoundHandle.h"
+#include "game/UnkActor.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTU101.h"
 #include "game/UnkTU23.h"
@@ -13,19 +14,9 @@
 
 using base::global::CFilePathStrId;
 
-// The owner's transform: a 3x4 matrix whose last column is the position.
-struct UnkPositionalSoundOwner_l14c618 {
-    u8 pad_0x0[0x44];
-    f32 x;  // 0x44
-    u8 pad_0x48[0xc];
-    f32 y;  // 0x54
-    u8 pad_0x58[0xc];
-    f32 z;  // 0x64
-};
-
 struct UnkPositionalSoundComponent_l14c618 {
     u8 pad_0x0[0x30];
-    UnkPositionalSoundOwner_l14c618* owner;  // 0x30
+    UnkActor* owner;  // 0x30
     u8 pad_0x38[0x38];
     f32 min_distance;  // 0x70
     f32 max_distance;  // 0x74
@@ -47,10 +38,10 @@ base::snd::SoundHandle fn_710114c618(UnkPositionalSoundComponent_l14c618* self, 
     static UnkSoundDesc s_desc;
     s_desc.kind.field_0x0 = 5;
     s_desc.path = path;
-    const UnkPositionalSoundOwner_l14c618* owner = self->owner;
-    f32 x = owner->x;
-    f32 y = owner->y;
-    f32 z = owner->z;
+    const UnkActor* owner = self->owner;
+    f32 x = owner->field_0x44;
+    f32 y = owner->field_0x54;
+    f32 z = owner->field_0x64;
     s_desc.field_0x6d = true;
     s_desc.position[0] = x;
     s_desc.position[1] = y;

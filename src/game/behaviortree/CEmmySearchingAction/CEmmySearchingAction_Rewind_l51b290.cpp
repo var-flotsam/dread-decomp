@@ -2,6 +2,7 @@
 // after a given one and walks forward again from it, collecting each step's children for the next.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
+#include "base/reflection/CClass.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/UnkPtrListNode.h"
@@ -15,17 +16,9 @@ struct UnkRecord_b257g;
 struct UnkChild_b257g;
 void CollectRecordChildrenAcceptedByFilter(void* self, bool a, u32 b, base::global::CRntVector<void*>* out);
 
-struct UnkEmmyAI_l51b290 {
-    void** vtable;
-
-    const base::reflection::CClass* vf_0x0() {
-        return reinterpret_cast<const base::reflection::CClass* (*)(UnkEmmyAI_l51b290*)>(vtable[0])(this);
-    }
-};
-
 struct UnkEmmyActor_l51b290 {
     u8 pad_0x0[0x240];
-    UnkEmmyAI_l51b290* ai;  // 0x240
+    base::reflection::ReflectedObject* ai;  // 0x240
 };
 
 // One step of the path: the record it stands on and where.
@@ -150,8 +143,8 @@ bool fn_710051bb04(UnkSearchingAction_l51bb04* self, UnkSearcher_l51bb04* search
 
 void fn_710051b290(UnkEmmySearchingAction_l51b290* self, u32 index,
                    const base::global::CRntVector<UnkChild_b257g*>& children, void* target) {
-    UnkEmmyAI_l51b290* ai = self->actor->ai;
-    if (!ai || !fn_710009d50c(ai->vf_0x0(), fn_710053b934()))
+    base::reflection::ReflectedObject* ai = self->actor->ai;
+    if (!ai || !fn_710009d50c(ai->refl_GetDynamicClass(), fn_710053b934()))
         return;
 
     self->field_0x12af0 = false;

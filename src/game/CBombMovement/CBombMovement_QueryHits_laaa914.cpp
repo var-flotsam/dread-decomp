@@ -2,6 +2,7 @@
 // and `size`, collecting up to 32 hits (the query also keeps the position), and hands each hit to the bomb hit
 // handler (fn_7100aaaaf4).
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "base/math/CVector.h"
 #include "base/math/Matrix44.h"
 #include "game/CBombMovement.h"
 #include "game/CDroppableComponent.h"
@@ -20,12 +21,6 @@ static inline void ReleaseRef_laaa914(UnkRefObject* p) {
         p->vf_0x10();
 }
 
-struct UnkBombQueryPos_laaa914 {
-    f32 x;
-    f32 y;
-    f32 z;
-};
-
 #pragma pack(push, 4)
 struct UnkBombHitRecord_laaa914 {
     UnkRefObject* first;
@@ -38,7 +33,7 @@ struct UnkBombHitList_laaa914 {
     void** vtable;
     u32 count;
     u8 storage[32 * sizeof(UnkBombHitRecord_laaa914)];  // 0xc
-    UnkBombQueryPos_laaa914 pos;                         // 0x90c
+    base::math::CVector3D pos;                         // 0x90c
 
     UnkBombHitList_laaa914() : count(0) {}
 
@@ -59,7 +54,7 @@ static_assert(__builtin_offsetof(UnkBombHitList_laaa914, pos) == 0x90c, "list");
 
 // The query's visitor (vtable g_unk_7101a94fd8).
 struct UnkBombHitVisitor_laaa914 : UnkBombHitList_laaa914 {
-    UnkBombHitVisitor_laaa914(UnkBombQueryPos_laaa914 at) {
+    UnkBombHitVisitor_laaa914(base::math::CVector3D at) {
         vtable = g_unk_7101a94fd8 + 2;
         pos = at;
     }
@@ -71,7 +66,7 @@ void CBombMovement_QueryHits(UnkBombHitHandler_ovb0078* self, u32 mask, const vo
     if (!tree)
         return;
     UnkLavaDropsShape_A2_b71 shape(source, size);
-    UnkBombHitVisitor_laaa914 hits(*static_cast<const UnkBombQueryPos_laaa914*>(source));
+    UnkBombHitVisitor_laaa914 hits(*static_cast<const base::math::CVector3D*>(source));
     if (QueryCollisionTreeForTransformedShapeOverlaps(tree, mask, reinterpret_cast<UnkShape*>(&shape),
                       reinterpret_cast<const UnkMtx44*>(&g_unk_7101a1a680), &hits, 0)) {
         for (UnkBombHitRecord_laaa914* it = hits.items(); it != hits.items() + hits.count; ++it)

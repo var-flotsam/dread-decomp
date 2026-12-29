@@ -8,17 +8,12 @@
 #include "base/reflection/UnkReflTypedPtr.h"
 #include "base/reflection/UnkReflValue.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkHashKeyObj.h"
 #include "game/UnkTU2553.h"
 #include "game/UnkTU341.h"
 #include "types.h"
 
 using base::reflection::UnkReflValue;
-
-struct UnkHashedKey_b60 {
-    u8 pad_0x0[0x30];
-    u32 field_0x30;
-    u32 field_0x34;
-};
 
 struct UnkRemovedOwner_b60;
 
@@ -30,7 +25,7 @@ struct UnkRemovedValue_b60 {
 };
 
 struct UnkKeyNode_b60 {
-    UnkHashedKey_b60* key;
+    UnkHashKeyObj* key;
     UnkRemovedValue_b60* value;
     u8 pad_0x10[0x10];
     UnkKeyNode_b60* next;  // 0x20
@@ -57,11 +52,11 @@ static inline void* ArgPtr_b60(UnkReflValue* arg) {
 }
 
 static inline bool Remove_b60(UnkRemovedOwner_b60* self,
-                                                            UnkHashedKey_b60* const* key) {
+                                                            UnkHashKeyObj* const* key) {
     UnkKeyMap_b60* map = &self->map;
     if (map->count == 0)
         return false;
-    UnkHashedKey_b60* k = *key;
+    UnkHashKeyObj* k = *key;
     u32 h = (k->field_0x30 ^ k->field_0x34) % map->bucket_count;
     UnkKeyNode_b60** bucket = &map->buckets[h];
     if (!bucket)
@@ -84,7 +79,7 @@ static inline bool Remove_b60(UnkRemovedOwner_b60* self,
 UnkReflValue fn_7100264100(void*, char* obj, UnkReflValue* const* args) {
     UnkReflValue* a = args[0];
     auto* self = static_cast<UnkRemovedOwner_b60*>(reinterpret_cast<base::reflection::UnkReflTypedPtr*>(obj)->ptr);
-    auto* key = static_cast<UnkHashedKey_b60* const*>(ArgPtr_b60(a));
+    auto* key = static_cast<UnkHashKeyObj* const*>(ArgPtr_b60(a));
     bool removed = Remove_b60(self, key);
     const base::reflection::CType* type = base::reflection::ValueType<bool>();
     UnkReflValue r;

@@ -13,6 +13,7 @@
 #include "game/CLifeComponent.h"
 #include "game/CTeamManager/CTunableTeamManager.h"
 #include "game/UnkBufferStringPool.h"
+#include "game/UnkFxRenderObject_b49a3.h"
 #include "game/UnkGameManagerIdTable.h"
 #include "game/UnkManager_71726af468.h"
 #include "game/UnkRenderManager.h"
@@ -89,24 +90,19 @@ struct UnkRefCounted_ovb0043 {
     s32 ref_count;  // 0x8
 };
 
-struct UnkLifeRenderObject_ovb0043 {
-    void** vtable;
-    u8 item[0x8];  // 0x8, the render manager's item
-};
-
 struct UnkEnemyLifeDtor_ovb0043 {
     void** vtable;
     u8 pad_0x8[0x250];
     UnkRefCounted_ovb0043* shared;  // 0x258
     u8 pad_0x260[0x10];
-    UnkLifeRenderObject_ovb0043* render;  // 0x270
+    UnkFxRenderObject_b49a3* render;  // 0x270
 };
 
 // The destructor: the render object (+0x270) is taken off the render manager (layer 0) and cleared, the
 // shared object (+0x258) released, then the base destructor fn_7101158c4c.
 void fn_710115a848(UnkEnemyLifeDtor_ovb0043* self) {
     self->vtable = g_unk_7101cb3b80 + 2;
-    if (UnkLifeRenderObject_ovb0043* render = self->render) {
+    if (UnkFxRenderObject_b49a3* render = self->render) {
         fn_71002199d8(g_unk_7101d47300, reinterpret_cast<UnkItemBase_71011a91c4*>(render->item), 0);
         self->render = nullptr;
     }

@@ -10,33 +10,25 @@
 // does.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkCountedArray.h"
+#include "game/UnkSmState_b60.h"
 #include "types.h"
-
-struct UnkSmState_b59 {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10(s32 previous);  // entered
-    virtual void vf_0x18(s32 next);      // left
-    u64 field_0x8;
-    u32 id;
-};
 
 struct UnkSmMachine_b59 {
     virtual void vf_0x0();
     virtual void vf_0x8();
     virtual void vf_0x10();
     virtual void vf_0x18();
-    virtual void vf_0x20(UnkSmState_b59* previous, UnkSmState_b59* next);
-    virtual void vf_0x28(UnkSmState_b59* current, UnkSmState_b59* next);
+    virtual void vf_0x20(UnkSmState_b60* previous, UnkSmState_b60* next);
+    virtual void vf_0x28(UnkSmState_b60* current, UnkSmState_b60* next);
 
     u64 field_0x8;
-    UnkSmState_b59* current;
-    UnkSmState_b59* previous;
-    base::UnkCountedArray<UnkSmState_b59*, 16> states;
+    UnkSmState_b60* current;
+    UnkSmState_b60* previous;
+    base::UnkCountedArray<UnkSmState_b60*, 16> states;
     u32 pending;
 };
 
-static inline bool FindState_b59(UnkSmMachine_b59* self, u32 id, UnkSmState_b59*& out) {
+static inline bool FindState_b59(UnkSmMachine_b59* self, u32 id, UnkSmState_b60*& out) {
     out = base::FindState(self->states, id);
     return out != nullptr;
 }
@@ -46,10 +38,10 @@ static inline void ApplyPending_b59(UnkSmMachine_b59* self) {
     u32 id = self->pending;
     if (id > Last)
         return;
-    UnkSmState_b59* current = self->current;
+    UnkSmState_b60* current = self->current;
     if (!current || current->id != id) {
-        UnkSmState_b59* found;
-        UnkSmState_b59* next;
+        UnkSmState_b60* found;
+        UnkSmState_b60* next;
         u32 enter;
         if (FindState_b59(self, id, found)) {
             next = found;
@@ -69,7 +61,7 @@ static inline void ApplyPending_b59(UnkSmMachine_b59* self) {
         if (enter) {
             // The original reads the entered slot from the stored pointer and calls it on `next`
             // (the same object on this path).
-            typedef void (*EnteredFn)(UnkSmState_b59*, s32);
+            typedef void (*EnteredFn)(UnkSmState_b60*, s32);
             s32 previous_id = self->previous ? self->previous->id : None;
             EnteredFn entered = (*reinterpret_cast<EnteredFn**>(found))[2];
             entered(next, previous_id);

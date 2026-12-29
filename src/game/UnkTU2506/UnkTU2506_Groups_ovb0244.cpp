@@ -15,6 +15,7 @@
 #include "game/CAbilityShinespark.h"
 #include "game/UnkGroupArray_ovb0244.h"
 #include "game/UnkTU2506.h"
+#include "game/UnkTargetSrc_b0244.h"
 #include "game_s2/WeakHandle.h"
 #include "types.h"
 
@@ -144,20 +145,11 @@ UnkNamed_ovb0244* fn_7100d475ec(UnkNamedList_ovb0244* self, base::UnkStrIdMember
     return obj;
 }
 
-struct UnkRec48_ovb0244 {
-    u64 unk_0x0[9];
-};
-
-struct UnkPairRec_ovb0244 {
-    UnkRefObject* field_0x0;
-    UnkRefObject* field_0x8;
-    UnkRec48_ovb0244 record;  // 0x10
-    u32 field_0x58;
-    u32 field_0x5c;
-};
-
-void fn_7100d4a740(UnkPairRec_ovb0244* self, UnkWeakTarget* first, UnkWeakTarget* second,
+struct UnkPairRec_ovb0244;
+struct UnkRec48_ovb0244;
+void fn_7100d4a740(UnkPairRec_ovb0244* self_, UnkWeakTarget* first, UnkWeakTarget* second,
                    const UnkRec48_ovb0244* record, u32 a, u32 b) {
+    auto* self = reinterpret_cast<UnkTargetSrc_b0244*>(self_);
     WeakHandle* h1 = GetWeakHandle(first);
     self->field_0x0 = nullptr;
     AssignRef(&self->field_0x0, static_cast<UnkRefObject*>(h1));

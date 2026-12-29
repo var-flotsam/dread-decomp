@@ -6,20 +6,13 @@
 #include "base/global/CRntVector.h"
 #include "game/SCameraRailNode.h"
 #include "game/UnkCallbackBase.h"
+#include "game/UnkCopiedRailNode.h"
 #include "game/UnkTU341.h"
 #include "types.h"
 
 // The callback set a node holds (game/UnkCallbackSet_7101a20950.h's layout): a base with the path,
 // and the counted owner.
-struct UnkRailCallbackBase_lc03a2c {
-    void** vtable;
-    OwnedErasedValueVector path;
-    u32 field_0x30;
-
-    UnkRailCallbackBase_lc03a2c() : vtable(&g_unk_7101a20998[2]), field_0x30(0) {}
-};
-
-struct UnkRailCallbacks_lc03a2c : UnkRailCallbackBase_lc03a2c {
+struct UnkRailCallbacks_lc03a2c : UnkCopiedRailSetBase {
     UnkRefCounted* owner;
 
     UnkRailCallbacks_lc03a2c() {

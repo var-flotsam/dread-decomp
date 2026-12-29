@@ -7,12 +7,6 @@
 using base::global::CStrId;
 using base::global::StringPoolEntry;
 
-struct UnkTU2604HashedStr {
-    u8 pad_0x0[0x30];
-    u32 hash_lo;
-    u32 hash_hi;
-};
-
 struct UnkTU2604AssignData {
     u64 field_0x0;
     u64 field_0x8;
@@ -40,8 +34,7 @@ struct UnkTU2604AssignMap {
     UnkTU2604AssignNode** BucketFor(StringPoolEntry* key) {
         if (count == 0)
             return nullptr;
-        const UnkTU2604HashedStr* h = reinterpret_cast<const UnkTU2604HashedStr*>(key);
-        u32 index = (h->hash_lo ^ h->hash_hi) % bucket_count;
+        u32 index = key->Hash() % bucket_count;
         return buckets + index;
     }
     UnkTU2604AssignNode* Find(StringPoolEntry* key) {

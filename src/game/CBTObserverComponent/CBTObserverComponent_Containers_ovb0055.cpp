@@ -118,12 +118,6 @@ void fn_7100ca9158(base::UnkPairArrays* pairs, u32 capacity) {
 
 // ---- The map of observer groups ----
 
-struct UnkHashedStr_ovb0055 {
-    u8 unk_0x0[0x30];
-    u32 hash_lo;
-    u32 hash_hi;
-};
-
 // A group's vector of observers (copied element by element as raw words).
 struct UnkObserverIdList_ovb0055 {
     void** data;
@@ -222,8 +216,7 @@ UnkObserverIdNode_ovb0055* fn_7100caa690(UnkObserverIdMap_ovb0055* map, const CS
                                          const UnkObserverIdList_ovb0055* value) {
     UnkObserverIdNode_ovb0055** slot = nullptr;
     if (map->field_0x18) {
-        const auto* h = reinterpret_cast<const UnkHashedStr_ovb0055*>(key->data);
-        u32 index = (h->hash_lo ^ h->hash_hi) % map->bucket_count;
+        u32 index = key->data->Hash() % map->bucket_count;
         slot = map->buckets + index;
     }
     UnkObserverIdNode_ovb0055* first = *slot;
@@ -252,8 +245,7 @@ UnkObserverIdNode_ovb0055* fn_7100caa690(UnkObserverIdMap_ovb0055* map, const CS
 
 // Removes the group `key` names; returns the group after it in the list.
 UnkObserverIdNode_ovb0055* fn_7100caa83c(UnkObserverIdMap_ovb0055* map, const CStrId* key) {
-    const auto* h = reinterpret_cast<const UnkHashedStr_ovb0055*>(key->data);
-    u32 index = (h->hash_lo ^ h->hash_hi) % map->bucket_count;
+    u32 index = key->data->Hash() % map->bucket_count;
     UnkObserverIdNode_ovb0055** slot = map->buckets + index;
     UnkObserverIdNode_ovb0055* prev = nullptr;
     UnkObserverIdNode_ovb0055* node = *slot;
@@ -339,8 +331,7 @@ UnkObserverGroupItems_ovb0055* fn_7100ca7510(UnkObserverGroupOwner_ovb0055* self
     base::IAllocator* allocator = GetDefaultAllocator();
     UnkObserverGroupNode_ovb0055** slot = nullptr;
     if (map.field_0x18) {
-        const auto* h = reinterpret_cast<const UnkHashedStr_ovb0055*>(key->data);
-        u32 index = (h->hash_lo ^ h->hash_hi) % map.bucket_count;
+        u32 index = key->data->Hash() % map.bucket_count;
         slot = map.buckets + index;
     }
     UnkObserverGroupNode_ovb0055* first = *slot;

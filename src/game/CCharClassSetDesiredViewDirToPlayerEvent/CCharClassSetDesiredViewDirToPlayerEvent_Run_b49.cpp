@@ -8,23 +8,18 @@
 #include "game/CEnemyMovement.h"
 #include "game/UnkActor.h"
 #include "game/behaviortree/CSwitchBetweenAIModesAction.h"
+#include "game/behaviortree/UnkOpt_l5a5b98.h"
 #include "types.h"
 
 using base::math::CVector3D;
 
-template <class T>
-struct UnkOpt_b49 {
-    T value;
-    bool has;
-};
-
 // The block sent to the effect sink (vtable g_unk_7101a24b80, kind 0).
 struct UnkSinkParams_b49 {
     void** vtable;
-    UnkOpt_b49<u32> field_0x8;
-    UnkOpt_b49<f32> field_0x10;
-    UnkOpt_b49<CVector3D> field_0x18;
-    UnkOpt_b49<CVector3D> field_0x28;
+    UnkOpt_l5a5b98<u32> field_0x8;
+    UnkOpt_l5a5b98<f32> field_0x10;
+    UnkOpt_l5a5b98<CVector3D> field_0x18;
+    UnkOpt_l5a5b98<CVector3D> field_0x28;
     u32 kind;  // 0x38
 };
 

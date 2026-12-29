@@ -2,16 +2,11 @@
 // chained hash map at +0x140 and returns its value (inline in the node, after the key).
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
+#include "base/global/StringPool.h"
 #include "types.h"
 
 using base::global::CStrId;
 using base::global::StringPoolEntry;
-
-struct UnkHashedStr_71011b8724 {
-    u8 pad_0x0[0x30];
-    u32 hash_lo;
-    u32 hash_hi;
-};
 
 struct UnkNode_71011b8724 {
     StringPoolEntry* key;
@@ -28,8 +23,7 @@ struct UnkMap_71011b8724 {
     UnkNode_71011b8724* Find(const CStrId& key) const {
         if (!count)
             return nullptr;
-        const UnkHashedStr_71011b8724* h = reinterpret_cast<const UnkHashedStr_71011b8724*>(key.data);
-        u32 b = (h->hash_lo ^ h->hash_hi) % bucket_count;
+        u32 b = key.data->Hash() % bucket_count;
         UnkNode_71011b8724** slot = buckets + b;
         if (!slot)
             return nullptr;

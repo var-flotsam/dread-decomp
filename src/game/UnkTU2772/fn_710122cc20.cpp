@@ -1,6 +1,7 @@
 // nn::atk unit: constructor of a voice-like object: two sub-objects built with fn_7101230248, then
 // cleared fields, six (1, 1) pairs, an owner pointer and an empty self-linked list at +0x288.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "game/UnkAtkListNode.h"
 #include "types.h"
 
 char* fn_7101230248(char* p0);
@@ -8,11 +9,6 @@ char* fn_7101230248(char* p0);
 struct UnkAtkOne2 {
     f32 x;
     f32 y;
-};
-
-struct UnkAtkInitLink {
-    UnkAtkInitLink* prev;
-    UnkAtkInitLink* next;
 };
 
 struct UnkAtkInitObj {
@@ -38,7 +34,7 @@ struct UnkAtkInitObj {
     u32 field_0x278;
     u8 pad_0x27c[4];
     u64 field_0x280;
-    UnkAtkInitLink list;
+    UnkAtkListNode list;
 };
 
 // NON_MATCHING(minor): the same instructions in another order or with other registers; passes tools/equiv_test.py.

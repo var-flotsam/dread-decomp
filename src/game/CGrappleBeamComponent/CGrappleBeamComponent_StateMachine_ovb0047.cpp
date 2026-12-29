@@ -1,6 +1,7 @@
 // CGrappleBeamComponent unit (tools/tu_map.py, unit 1277): requests on the beam's state machine at +0x480
 // (the machine of src/game/UnkStateMachineSet_b60.cpp: states 0 to 4, 5 for none).
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "base/StateMachine.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "game/UnkAnimationComponent.h"
@@ -10,27 +11,18 @@
 
 using base::reflection::UnkTunable;
 
-struct UnkGrappleSmState_ovb0047 {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10(s32 previous);  // entered
-    virtual void vf_0x18(s32 next);      // left
-    u64 field_0x8;
-    u32 id;
-};
-
 struct UnkGrappleSm_ovb0047 {
     virtual void vf_0x0();
     virtual void vf_0x8();
     virtual void vf_0x10();
     virtual void vf_0x18();
-    virtual void vf_0x20(UnkGrappleSmState_ovb0047* previous, UnkGrappleSmState_ovb0047* next);
-    virtual void vf_0x28(UnkGrappleSmState_ovb0047* current, UnkGrappleSmState_ovb0047* next);
+    virtual void vf_0x20(base::State* previous, base::State* next);
+    virtual void vf_0x28(base::State* current, base::State* next);
 
     u64 field_0x8;
-    UnkGrappleSmState_ovb0047* current;
-    UnkGrappleSmState_ovb0047* previous;
-    base::UnkCountedArray<UnkGrappleSmState_ovb0047*, 16> states;
+    base::State* current;
+    base::State* previous;
+    base::UnkCountedArray<base::State*, 16> states;
     u32 pending;
     bool busy;
 };
@@ -60,16 +52,16 @@ struct UnkGrappleSmOwner_ovb0047 {
 };
 static_assert(__builtin_offsetof(UnkGrappleSmOwner_ovb0047, field_0x714) == 0x714, "layout");
 
-static inline bool FindState_ovb0047(UnkGrappleSm_ovb0047* self, u32 id, UnkGrappleSmState_ovb0047*& out) {
+static inline bool FindState_ovb0047(UnkGrappleSm_ovb0047* self, u32 id, base::State*& out) {
     out = base::FindState(self->states, id);
     return out != nullptr;
 }
 
 // Switches to state `id` and clears the pending id (5).
-static inline void SwitchState_ovb0047(UnkGrappleSm_ovb0047* self, u32 id, UnkGrappleSmState_ovb0047* current) {
+static inline void SwitchState_ovb0047(UnkGrappleSm_ovb0047* self, u32 id, base::State* current) {
     if (!current || current->id != id) {
-        UnkGrappleSmState_ovb0047* found;
-        UnkGrappleSmState_ovb0047* next;
+        base::State* found;
+        base::State* next;
         u32 enter;
         if (FindState_ovb0047(self, id, found)) {
             next = found;
@@ -81,13 +73,13 @@ static inline void SwitchState_ovb0047(UnkGrappleSm_ovb0047* self, u32 id, UnkGr
             next = nullptr;
         }
         if (current) {
-            current->vf_0x18(id);
+            current->OnLeave(id);
             self->vf_0x28(self->current, next);
         }
         self->previous = self->current;
         self->current = found;
         if (enter) {
-            typedef void (*EnteredFn)(UnkGrappleSmState_ovb0047*, s32);
+            typedef void (*EnteredFn)(base::State*, s32);
             s32 previous_id = self->previous ? self->previous->id : 5;
             EnteredFn entered = (*reinterpret_cast<EnteredFn**>(found))[2];
             entered(next, previous_id);
@@ -98,7 +90,7 @@ done:
     self->pending = 5;
 }
 
-static inline void RequestState_ovb0047(UnkGrappleSm_ovb0047* self, u32 id, UnkGrappleSmState_ovb0047* current) {
+static inline void RequestState_ovb0047(UnkGrappleSm_ovb0047* self, u32 id, base::State* current) {
     // Stored through a plain u32 pointer: the original rereads the state id after this.
     u32* pending = &self->pending;
     *pending = id;
@@ -119,21 +111,21 @@ static inline void Request_ovb0047(UnkGrappleSm_ovb0047* self, u32 id) {
     SwitchState_ovb0047(self, id, self->current);
 }
 
-static inline u32 StateId_ovb0047(UnkGrappleSmState_ovb0047* state) {
+static inline u32 StateId_ovb0047(base::State* state) {
     return state->id;
 }
 
 // Clears both flags and, from state 2 or 3 (id | 1 == 3), requests state 4.
 void fn_710081b808(UnkGrappleSmOwner_ovb0047* self) {
     *reinterpret_cast<u16*>(&self->field_0x714) = 0;
-    UnkGrappleSmState_ovb0047* current = self->machine.current;
+    base::State* current = self->machine.current;
     if (current && (StateId_ovb0047(current) | 1) == 3)
         RequestState_ovb0047(&self->machine, 4, current);
 }
 
 // In state 3 sets the flag at +0x715; in state 2 requests state 4.
 void fn_71008187e8(UnkGrappleSmOwner_ovb0047* self) {
-    UnkGrappleSmState_ovb0047* current = self->machine.current;
+    base::State* current = self->machine.current;
     if (!current)
         return;
     switch (StateId_ovb0047(current)) {

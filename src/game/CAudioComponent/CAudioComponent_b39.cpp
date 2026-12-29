@@ -5,6 +5,7 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/CVector.h"
 #include "base/snd/CSoundSystem.h"
+#include "game/UnkActor.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTU23.h"
 #include "game/UnkTU2553.h"
@@ -14,18 +15,9 @@ struct UnkPlayer;
 
 struct UnkSoundMgr;
 
-struct UnkAudioActor_acm {
-    u8 pad_0x0[0x44];
-    f32 x;  // 0x44
-    u8 pad_0x48[0xc];
-    f32 y;  // 0x54
-    u8 pad_0x58[0xc];
-    f32 z;  // 0x64
-};
-
 struct UnkAudioComponent_acm {
     u8 pad_0x0[0x30];
-    UnkAudioActor_acm* actor;  // 0x30
+    UnkActor* actor;  // 0x30
     u8 pad_0x38[0x8c];
     base::math::CVector3D field_0xc4;
     base::math::CVector3D field_0xd0;
@@ -34,10 +26,10 @@ struct UnkAudioComponent_acm {
 
 void fn_710071e4ac(UnkAudioComponent_acm* self) {
     if (reinterpret_cast<UnkPlayer*>(self->actor) == fn_7100dec788(g_unk_7101d47310)) {
-        UnkAudioActor_acm* actor = self->actor;
-        f32 x = actor->x;
-        f32 y = actor->y;
-        f32 z = actor->z;
+        UnkActor* actor = self->actor;
+        f32 x = actor->field_0x44;
+        f32 y = actor->field_0x54;
+        f32 z = actor->field_0x64;
         base::math::CVector3D pos;
         pos.z = z;
         pos.x = x;

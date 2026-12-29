@@ -3,18 +3,12 @@
 // incomplete); then, when the owner's AI component is a CSluggerAIComponent, the attack's own check
 // (fn_71006c1108) decides.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "base/reflection/CClass.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/UnkActor.h"
 #include "types.h"
 #include "game/CAttack.h"
-
-struct UnkSluggerAI {
-    void** vtable;
-    const base::reflection::CClass* vf_0x0() {
-        return reinterpret_cast<const base::reflection::CClass* (*)(UnkSluggerAI*)>(vtable[0])(this);
-    }
-};
 
 struct UnkSpitState {
     u8 pad_0x0[0x70];
@@ -54,8 +48,9 @@ bool CSluggerSpitAttack_CanStart(UnkSpitAttack_b38* self, void* arg1, u32 arg2) 
             ok = true;
     }
     UnkActor* owner = self->owner;
-    UnkSluggerAI* ai = owner ? static_cast<UnkSluggerAI*>(owner->field_0x240) : nullptr;
-    if (ai && fn_710009d50c(ai->vf_0x0(), fn_71006c577c()) && ok)
+    base::reflection::ReflectedObject* ai =
+        owner ? static_cast<base::reflection::ReflectedObject*>(owner->field_0x240) : nullptr;
+    if (ai && fn_710009d50c(ai->refl_GetDynamicClass(), fn_71006c577c()) && ok)
         return fn_71006c1108(self);
     return ok;
 }

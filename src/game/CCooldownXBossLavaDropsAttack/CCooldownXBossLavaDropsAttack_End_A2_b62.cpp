@@ -9,6 +9,7 @@
 #include "game/UnkActor.h"
 #include "game/UnkRenderManager.h"
 #include "base/UnkCountedArray.h"
+#include "game/UnkSmMachine_b60.h"
 #include "game/UnkSwitchObject.h"
 #include "game/UnkTimelineCalls.h"
 #include "game_s2/WeakHandle.h"
@@ -17,41 +18,16 @@
 struct UnkLavaDropsKey_b62a2;
 extern UnkLavaDropsKey_b62a2 g_unk_7101649b00;  // reached through the GOT
 
-struct UnkSmState_b62a2 {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10(s32 previous);  // entered
-    virtual void vf_0x18(s32 next);      // left
-    u64 field_0x8;
-    u32 id;
-};
-
-struct UnkSmMachine_b62a2 {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10();
-    virtual void vf_0x18();
-    virtual void vf_0x20(UnkSmState_b62a2* previous, UnkSmState_b62a2* next);
-    virtual void vf_0x28(UnkSmState_b62a2* current, UnkSmState_b62a2* next);
-
-    u64 field_0x8;
-    UnkSmState_b62a2* current;
-    UnkSmState_b62a2* previous;
-    base::UnkCountedArray<UnkSmState_b62a2*, 16> states;
-    u32 pending;
-    bool busy;
-};
-
-static inline bool FindState_b62a2(UnkSmMachine_b62a2* self, u32 id, UnkSmState_b62a2*& out) {
+static inline bool FindState_b62a2(UnkSmMachine_b60* self, u32 id, UnkSmState_b60*& out) {
     out = base::FindState(self->states, id);
     return out != nullptr;
 }
 
 template <u32 None>
-static inline void SwitchState_b62a2(UnkSmMachine_b62a2* self, u32 id, UnkSmState_b62a2* current) {
+static inline void SwitchState_b62a2(UnkSmMachine_b60* self, u32 id, UnkSmState_b60* current) {
     if (!current || current->id != id) {
-        UnkSmState_b62a2* found;
-        UnkSmState_b62a2* next;
+        UnkSmState_b60* found;
+        UnkSmState_b60* next;
         u32 enter;
         if (FindState_b62a2(self, id, found)) {
             next = found;
@@ -69,7 +45,7 @@ static inline void SwitchState_b62a2(UnkSmMachine_b62a2* self, u32 id, UnkSmStat
         self->previous = self->current;
         self->current = found;
         if (enter) {
-            typedef void (*EnteredFn)(UnkSmState_b62a2*, s32);
+            typedef void (*EnteredFn)(UnkSmState_b60*, s32);
             s32 previous_id = self->previous ? self->previous->id : None;
             EnteredFn entered = (*reinterpret_cast<EnteredFn**>(found))[2];
             entered(next, previous_id);
@@ -81,7 +57,7 @@ done:
 }
 
 template <u32 Last, u32 None>
-static inline void RequestState_b62a2(UnkSmMachine_b62a2* self, u32 id) {
+static inline void RequestState_b62a2(UnkSmMachine_b60* self, u32 id) {
     u32* pending = &self->pending;
     *pending = id;
     if (id > Last)
@@ -100,7 +76,7 @@ struct UnkLavaDrops_b62a2 {
     u8 pad_0x0[0x8];
     UnkActor* owner;
     u8 pad_0x10[0x68 - 0x10];
-    UnkSmMachine_b62a2 machine;
+    UnkSmMachine_b60 machine;
     u8 pad_0x118[0x320 - 0x118];
     UnkSwitchObject* field_0x320;
     u8 link[0x18];  // 0x328

@@ -5,6 +5,7 @@
 #include <math.h>
 
 #include "../../game_aca57c/UnkBufferString.h"
+#include "base/math/CVector.h"
 #include "base/math/Matrix44.h"
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"
@@ -52,13 +53,7 @@ struct UnkUsable_laa0810 {
     UnkUsableOwner_laa0810* owner;
 };
 
-struct UnkUsableVec_laa0810 {
-    f32 x;
-    f32 y;
-    f32 z;
-};
-
-static inline f32 Dot(const UnkUsableVec_laa0810& a, const UnkUsableVec_laa0810& b) {
+static inline f32 Dot(const base::math::CVector3D& a, const base::math::CVector3D& b) {
     return a.x * b.x + a.y * b.y + a.z * b.z;
 }
 
@@ -79,8 +74,8 @@ void fn_7100aa0810(UnkUsable_laa0810* self, const CStrId* prefix, CStrId* side, 
         f32 offset = x - player->field_0x44;
         const base::math::Matrix44& m = fn_710002614c(reinterpret_cast<const base::math::Matrix44*>(player->field_0x38));
         // The player's facing: the offset along x against the transform's third column.
-        UnkUsableVec_laa0810 forward = {m.m[2], m.m[6], m.m[10]};
-        UnkUsableVec_laa0810 to_owner = {offset, 0.0f, 0.0f};
+        base::math::CVector3D forward = {m.m[2], m.m[6], m.m[10]};
+        base::math::CVector3D to_owner = {offset, 0.0f, 0.0f};
         if (Dot(to_owner, forward) > 0.0f) {
             if (distance <= sides.near_distance)
                 *side = sides.front_near;

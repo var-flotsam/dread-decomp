@@ -9,6 +9,7 @@
 #include "game/CGooplotAIComponent.h"
 #include "game/CModelUpdaterComponent.h"
 #include "game/CMovementComponent.h"
+#include "game/behaviortree/UnkOpt_l5a5b98.h"
 #include "types.h"
 
 using base::math::CVector3D;
@@ -20,19 +21,13 @@ extern f32 g_unk_7101a4d0c0;  // the launch speed
 extern const u64 g_unk_710164a050;
 extern const u64 g_unk_710164a058;
 
-template <class T>
-struct UnkOpt_l59b0c0 {
-    T value;
-    bool has;
-};
-
 // The block sent to the movement (vtable g_unk_7101a2e1c0).
 struct UnkMoveParams_l59b0c0 {
     void** vtable;
-    UnkOpt_l59b0c0<u32> field_0x8;
-    UnkOpt_l59b0c0<f32> field_0x10;
-    UnkOpt_l59b0c0<CVector3D> field_0x18;
-    UnkOpt_l59b0c0<CVector3D> field_0x28;
+    UnkOpt_l5a5b98<u32> field_0x8;
+    UnkOpt_l5a5b98<f32> field_0x10;
+    UnkOpt_l5a5b98<CVector3D> field_0x18;
+    UnkOpt_l5a5b98<CVector3D> field_0x28;
     u32 kind;  // 0x38
 };
 

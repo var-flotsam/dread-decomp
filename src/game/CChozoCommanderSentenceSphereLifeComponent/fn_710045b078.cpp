@@ -2,6 +2,7 @@
 // (fn_71008a4090), when the hit's amount (+0xf8) is positive, shows the owner's sphere part scaled by the
 // ratio at +0x5dc / +0x5e0 and keeps the direction from the hit point to the owner at +0x27c.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "base/math/CVector.h"
 #include "game/CChozoCommanderSentenceSphereAttack.h"
 #include "game/CFXComponent.h"
 #include "game/UnkActor.h"
@@ -51,21 +52,15 @@ struct UnkSphereLife_l45b078 {
     f32 dir_z;  // 0x284
 };
 
-struct UnkDir_l45b078 {
-    f32 x;
-    f32 y;
-    f32 z;
-};
-
-static inline UnkDir_l45b078 operator-(const UnkDir_l45b078& a, const UnkDir_l45b078& b) {
+static inline base::math::CVector3D operator-(const base::math::CVector3D& a, const base::math::CVector3D& b) {
     return {a.x - b.x, a.y - b.y, a.z - b.z};
 }
 
-static inline UnkDir_l45b078 Pos(const UnkActor* actor) {
+static inline base::math::CVector3D Pos(const UnkActor* actor) {
     return {actor->field_0x44, actor->field_0x54, actor->field_0x64};
 }
 
-static inline UnkDir_l45b078 Pos(const UnkSphereHit_l45b078* hit) { return {hit->x, hit->y, hit->z}; }
+static inline base::math::CVector3D Pos(const UnkSphereHit_l45b078* hit) { return {hit->x, hit->y, hit->z}; }
 
 // The part with this hash, or null when the world does not show it.
 static inline UnkSpherePart_l45b078* LivePart(UnkWorld* world, u64 hash) {
@@ -88,7 +83,7 @@ u32 fn_710045b078(UnkSphereLife_l45b078* self, UnkSphereHit_l45b078* hit) {
         fn_7100146dac(reinterpret_cast<UnkSwitchObject*>(part), true);
         fn_7100208a40(node);
         fn_7100208d1c(reinterpret_cast<UnkRange275<0x118, 0x18>*>(node), 0.12f, 1.0f, 1.0f, true, true);
-        UnkDir_l45b078 d = Pos(self->owner) - Pos(hit);
+        base::math::CVector3D d = Pos(self->owner) - Pos(hit);
         f32 inv = 1.0f / (__builtin_sqrtf(d.x * d.x + d.y * d.y + d.z * d.z) + 0.0001f);
         self->dir_x = d.x * inv;
         self->dir_y = d.y * inv;

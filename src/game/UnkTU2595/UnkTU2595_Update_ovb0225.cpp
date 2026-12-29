@@ -12,6 +12,7 @@
 #include "game/UnkMusicMode.h"
 #include "game/UnkSingleton2595_b0225.h"
 #include "base/UnkCountedArray.h"
+#include "game/UnkSmMachine_b60.h"
 #include "game/UnkTU0.h"
 #include "game/UnkTU2595.h"
 #include "game/UnkTU2656.h"
@@ -37,49 +38,24 @@ static inline UnkSingleton2595_b0225* Singleton2595() {
     return slot;
 }
 
-struct UnkSmState_b0225 {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10(s32 previous);  // entered
-    virtual void vf_0x18(s32 next);      // left
-    u64 field_0x8;
-    u32 id;
-};
-
-struct UnkSmMachine_b0225 {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10();
-    virtual void vf_0x18();
-    virtual void vf_0x20(UnkSmState_b0225* previous, UnkSmState_b0225* next);
-    virtual void vf_0x28(UnkSmState_b0225* current, UnkSmState_b0225* next);
-
-    u64 field_0x8;
-    UnkSmState_b0225* current;
-    UnkSmState_b0225* previous;
-    base::UnkCountedArray<UnkSmState_b0225*, 16> states;
-    u32 pending;
-    bool busy;
-};
-
 struct UnkSmOwner_b0225 {
     u8 pad_0x0[0x58];
-    UnkSmMachine_b0225 machine;  // 0x58
+    UnkSmMachine_b60 machine;  // 0x58
     u8 pad_0x108[0x150];
     f32 timer;  // 0x258
 };
 static_assert(__builtin_offsetof(UnkSmOwner_b0225, timer) == 0x258, "owner layout");
 
-static inline bool FindState_b0225(UnkSmMachine_b0225* self, u32 id, UnkSmState_b0225*& out) {
+static inline bool FindState_b0225(UnkSmMachine_b60* self, u32 id, UnkSmState_b60*& out) {
     out = base::FindState(self->states, id);
     return out != nullptr;
 }
 
 // Switches to state `id` and clears the pending id.
-static inline void SwitchState_b0225(UnkSmMachine_b0225* self, u32 id, UnkSmState_b0225* current) {
+static inline void SwitchState_b0225(UnkSmMachine_b60* self, u32 id, UnkSmState_b60* current) {
     if (!current || current->id != id) {
-        UnkSmState_b0225* found;
-        UnkSmState_b0225* next;
+        UnkSmState_b60* found;
+        UnkSmState_b60* next;
         u32 enter;
         if (FindState_b0225(self, id, found)) {
             next = found;
@@ -97,7 +73,7 @@ static inline void SwitchState_b0225(UnkSmMachine_b0225* self, u32 id, UnkSmStat
         self->previous = self->current;
         self->current = found;
         if (enter) {
-            typedef void (*EnteredFn)(UnkSmState_b0225*, s32);
+            typedef void (*EnteredFn)(UnkSmState_b60*, s32);
             s32 previous_id = self->previous ? self->previous->id : 0x7fffffff;
             EnteredFn entered = (*reinterpret_cast<EnteredFn**>(found))[2];
             entered(next, previous_id);
@@ -108,7 +84,7 @@ done:
     self->pending = 0x7fffffff;
 }
 
-static inline void RequestState_b0225(UnkSmMachine_b0225* self, u32 id) {
+static inline void RequestState_b0225(UnkSmMachine_b60* self, u32 id) {
     u32* pending = &self->pending;
     *pending = id;
     if (self->busy)

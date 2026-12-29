@@ -14,6 +14,7 @@
 #include "game/UnkTimelineCalls.h"
 #include "game/UnkXformNode.h"
 #include "game/behaviortree/CSwitchBetweenAIModesAction.h"
+#include "game/behaviortree/UnkOpt_l5a5b98.h"
 #include "game_s2/UnkParams.h"
 #include "types.h"
 
@@ -26,22 +27,11 @@ bool fn_710057c778(UnkMineAI_A3_b70* self);
 
 extern const u64 g_unk_7101649f68;  // a timeline id, reached through the GOT
 
-template <class T>
-struct UnkMineOpt_l57c3d8 {
-    T value;
-    bool has;
-
-    void Set(const T& v) {
-        value = v;
-        has = true;
-    }
-};
-
 // The kind-5 block handed to the owner's navigation (vtable g_unk_7101a25b10).
 struct UnkMineQuery_l57c3d8 {
     void** vtable;
-    UnkMineOpt_l57c3d8<Vector3> direction;  // 0x8
-    UnkMineOpt_l57c3d8<f32> scale;            // 0x18
+    UnkOpt_l5a5b98<Vector3> direction;  // 0x8
+    UnkOpt_l5a5b98<f32> scale;          // 0x18
     u64 field_0x20;
     u64 field_0x28;
     bool field_0x30;
@@ -70,11 +60,11 @@ static_assert(__builtin_offsetof(UnkMineQuery_l57c3d8, kind) == 0x34, "layout");
 // The block sent to the owner's movement (vtable g_unk_7101a24b80, kind 0).
 struct UnkMineMoveParams_l57c3d8 {
     void** vtable;
-    UnkMineOpt_l57c3d8<u32> field_0x8;
-    UnkMineOpt_l57c3d8<f32> field_0x10;
-    UnkMineOpt_l57c3d8<Vector3> field_0x18;
-    UnkMineOpt_l57c3d8<Vector3> up;  // 0x28
-    u32 kind;                          // 0x38
+    UnkOpt_l5a5b98<u32> field_0x8;
+    UnkOpt_l5a5b98<f32> field_0x10;
+    UnkOpt_l5a5b98<Vector3> field_0x18;
+    UnkOpt_l5a5b98<Vector3> up;  // 0x28
+    u32 kind;                    // 0x38
 
     UnkMineMoveParams_l57c3d8() {
         vtable = g_unk_7101a24b80 + 2;

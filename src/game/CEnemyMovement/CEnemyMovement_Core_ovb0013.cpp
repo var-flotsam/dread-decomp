@@ -22,6 +22,7 @@
 #include "game/UnkVec2f_A5.h"
 #include "game/UnkXformNode.h"
 #include "game/behaviortree/CSwitchBetweenAIModesAction.h"
+#include "game/behaviortree/UnkOpt_l5a5b98.h"
 #include "game_s2/WeakHandle.h"
 #include "types.h"
 
@@ -301,18 +302,12 @@ void fn_71010c7b70(UnkEnemyMovement_s* self) {
 // fn_71010c7de4: after fn_7100979854, sends itself (fn_71010c7e6c) a parameter block with the direction
 // from virtual slot 0x370 set.
 
-template <class T>
-struct UnkOpt_7de4 {
-    T value;
-    bool has;
-};
-
 struct UnkSinkParams_7de4 {
     void** vtable;
-    UnkOpt_7de4<u32> field_0x8;
-    UnkOpt_7de4<f32> field_0x10;
-    UnkOpt_7de4<CVector3D> field_0x18;
-    UnkOpt_7de4<CVector3D> field_0x28;
+    UnkOpt_l5a5b98<u32> field_0x8;
+    UnkOpt_l5a5b98<f32> field_0x10;
+    UnkOpt_l5a5b98<CVector3D> field_0x18;
+    UnkOpt_l5a5b98<CVector3D> field_0x28;
     u32 kind;  // 0x38
 };
 

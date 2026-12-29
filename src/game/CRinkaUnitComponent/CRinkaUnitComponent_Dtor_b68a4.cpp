@@ -3,20 +3,13 @@
 // base/UnkCloneHelpers.h; the zeroed record at +0x1a8, vtable 0x7101a5be58, clears 0x10..0x24; the counted
 // reference at +0x260) are destroyed in reverse order before the component base (fn_71010c4194).
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "base/UnkCloneHelpers.h"
 #include "base/global/CRntVector.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/CRinkaUnitComponent.h"
 #include "game/UnkComponent.h"
 #include "game_s2/WeakHandle.h"
 #include "types.h"
-
-struct UnkRinkaPair_b68a4 {
-    u64 a, b;
-    ~UnkRinkaPair_b68a4() {
-        a = 0;
-        b = 0;
-    }
-};
 
 struct UnkRinkaHolderBase_b68a4 {
     void* vtable;
@@ -31,7 +24,7 @@ struct UnkRinkaHolderBase_b68a4 {
 
 // The derived part's pairs are cleared (their destructors) before the base part runs.
 struct UnkRinkaHolder_b68a4 : UnkRinkaHolderBase_b68a4 {
-    UnkRinkaPair_b68a4 pairs[4];
+    base::UnkClearedPair pairs[4];
 };
 
 struct UnkRinkaZeroed_b68a4 {

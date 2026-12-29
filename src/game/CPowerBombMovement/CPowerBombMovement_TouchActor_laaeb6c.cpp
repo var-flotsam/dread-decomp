@@ -5,6 +5,7 @@
 
 #include "base/global/CRntVector.h"
 #include "game/CWeaponMovement.h"
+#include "game/UnkBombRequest_ovb0078.h"
 #include "game/UnkTU1370.h"
 #include "game/UnkXformNode.h"
 #include "types.h"
@@ -22,18 +23,6 @@ struct UnkPbHitData_laaeb6c {
     base::math::Vector3 normal;  // 0x2c
     u8 pad_0x38[4];
     u8 flags;  // 0x3c
-};
-
-struct UnkPbRequest_laaeb6c {
-    u8 pad_0x0[0x60];
-    void* field_0x60;
-    s32 field_0x68;
-    base::math::Vector3 origin;  // 0x6c
-    base::math::Vector3 dir;     // 0x78
-    base::math::Vector3 back;    // 0x84
-    u32 field_0x90;
-    u32 field_0x94;
-    u8 pad_0x98[0x100 - 0x98];
 };
 
 struct UnkPbOwner_laaeb6c {
@@ -61,12 +50,12 @@ struct UnkPbReceiver_laaeb6c {
     f32 field_0x50;
     f32 field_0x54;
 
-    s32 vf_0x188(UnkPbRequest_laaeb6c* request) {
-        return reinterpret_cast<s32 (*)(UnkPbReceiver_laaeb6c*, UnkPbRequest_laaeb6c*)>(vtable[0x188 / 8])(
+    s32 vf_0x188(UnkBombRequest_ovb0078* request) {
+        return reinterpret_cast<s32 (*)(UnkPbReceiver_laaeb6c*, UnkBombRequest_ovb0078*)>(vtable[0x188 / 8])(
             this, request);
     }
-    s32 vf_0x190(UnkPbOwner_laaeb6c* owner, UnkPbRequest_laaeb6c* request, UnkPbHitData_laaeb6c* hit) {
-        return reinterpret_cast<s32 (*)(UnkPbReceiver_laaeb6c*, UnkPbOwner_laaeb6c*, UnkPbRequest_laaeb6c*,
+    s32 vf_0x190(UnkPbOwner_laaeb6c* owner, UnkBombRequest_ovb0078* request, UnkPbHitData_laaeb6c* hit) {
+        return reinterpret_cast<s32 (*)(UnkPbReceiver_laaeb6c*, UnkPbOwner_laaeb6c*, UnkBombRequest_ovb0078*,
                                         UnkPbHitData_laaeb6c*)>(vtable[0x190 / 8])(this, owner, request, hit);
     }
 };
@@ -93,7 +82,7 @@ struct UnkPbCollideMovement_laaeb6c {
     u8 pad_0x8[0x28];
     UnkPbOwner_laaeb6c* owner;  // 0x30
     u8 pad_0x38[0x348 - 0x38];
-    UnkPbRequest_laaeb6c request;  // 0x348
+    UnkBombRequest_ovb0078 request;  // 0x348
     u8 pad_0x448[0x4b8 - 0x448];
     base::global::CRntVector<base::math::Vector3> points;  // 0x4b8, where the bomb has already hit
 };
@@ -125,7 +114,7 @@ void fn_7100aaeb6c(UnkPbCollideMovement_laaeb6c* self, UnkPbTargetActor_laaeb6c*
     bool fresh = receiver && receiver->field_0x54 >= receiver->field_0x50 && !HasPoint(self->points, *pos);
     if (!fresh && handled)
         return;
-    UnkPbRequest_laaeb6c request;
+    UnkBombRequest_ovb0078 request;
     fn_71008c1090(reinterpret_cast<UnkGooplotRequest_b63a3*>(&request),
                   reinterpret_cast<const UnkGooplotRequest_b63a3*>(&self->request));
     f32 ax = actor->x, ay = actor->y;

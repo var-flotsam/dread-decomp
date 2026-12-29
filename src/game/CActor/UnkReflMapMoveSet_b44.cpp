@@ -3,6 +3,7 @@
 // pointers: the entry is found by key; when found, its array's objects are released (count dropped,
 // the object's slot 2 called at zero) and the given array is moved in.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "game/UnkHashKeyObj.h"
 #include "types.h"
 
 
@@ -13,11 +14,7 @@ struct UnkRefObj_b44a1 {
     s32 ref_count;
 };
 
-struct UnkHashKeyObj_b44a1 {
-    u8 pad_0x0[0x30];
-    u32 hash_lo;
-    u32 hash_hi;
-};
+struct UnkHashKeyObj_b44a1;
 
 struct UnkRefArray_b44a1 {
     UnkRefObj_b44a1** data;
@@ -30,7 +27,7 @@ struct UnkRefArray_b44a1 {
 };
 
 struct UnkMapNode_b44a1 {
-    UnkHashKeyObj_b44a1* key;
+    UnkHashKeyObj* key;
     UnkRefArray_b44a1 value;
     u8 pad_0x30[0x10];
     UnkMapNode_b44a1* next;
@@ -46,8 +43,8 @@ struct UnkMap_b44a1 {
 void fn_7100244f84(UnkMap_b44a1* self, UnkHashKeyObj_b44a1* const* key, UnkRefArray_b44a1* value) {
     if (self->count == 0)
         return;
-    UnkHashKeyObj_b44a1* k = *key;
-    u32 idx = (k->hash_lo ^ k->hash_hi) % self->bucket_count;
+    UnkHashKeyObj* k = reinterpret_cast<UnkHashKeyObj*>(*key);
+    u32 idx = (k->field_0x30 ^ k->field_0x34) % self->bucket_count;
     UnkMapNode_b44a1** bucket = &self->buckets[idx];
     if (!bucket)
         return;

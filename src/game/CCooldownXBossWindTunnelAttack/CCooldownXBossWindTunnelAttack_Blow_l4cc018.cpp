@@ -2,6 +2,7 @@
 // from the distance between the player and the boss along the tunnel, in bands that fade into each other over 100
 // units.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "base/math/CVector.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "game/UnkActor.h"
 #include "game/UnkAnimationComponent.h"
@@ -53,34 +54,28 @@ struct UnkWindTunnel_l4cc018 {
     f32 time;  // 0x88
 };
 
-struct UnkVec_l4cc018 {
-    f32 x;
-    f32 y;
-    f32 z;
-};
-
-static inline UnkVec_l4cc018 Add(const UnkVec_l4cc018& a, const UnkVec_l4cc018& b) {
-    UnkVec_l4cc018 r;
+static inline base::math::CVector3D Add(const base::math::CVector3D& a, const base::math::CVector3D& b) {
+    base::math::CVector3D r;
     r.x = a.x + b.x;
     r.y = a.y + b.y;
     r.z = a.z + b.z;
     return r;
 }
 
-static inline UnkVec_l4cc018 Sub(const UnkVec_l4cc018& a, const UnkVec_l4cc018& b) {
-    UnkVec_l4cc018 r;
+static inline base::math::CVector3D Sub(const base::math::CVector3D& a, const base::math::CVector3D& b) {
+    base::math::CVector3D r;
     r.x = a.x - b.x;
     r.y = a.y - b.y;
     r.z = a.z - b.z;
     return r;
 }
 
-static inline f32 Dot(const UnkVec_l4cc018& a, const UnkVec_l4cc018& b) {
+static inline f32 Dot(const base::math::CVector3D& a, const base::math::CVector3D& b) {
     return a.x * b.x + a.y * b.y + a.z * b.z;
 }
 
-static inline UnkVec_l4cc018 Scale(const UnkVec_l4cc018& a, f32 s) {
-    UnkVec_l4cc018 r;
+static inline base::math::CVector3D Scale(const base::math::CVector3D& a, f32 s) {
+    base::math::CVector3D r;
     r.x = a.x * s;
     r.y = a.y * s;
     r.z = a.z * s;
@@ -130,13 +125,13 @@ void fn_71004cc018(UnkWindTunnelAttack_l4cb680* attack, f32 dt) {
     bool held = target->animation && fn_710117ae38(target->animation, 0xc906c3bd30e0562f, false);
 
     UnkActor* owner = self->owner;
-    UnkVec_l4cc018 owner_pos = {owner->field_0x44, owner->field_0x54, owner->field_0x64};
-    UnkVec_l4cc018 offset = {g_unk_7101a3eac8 * 0.5f, 0.0f, 0.0f};
-    UnkVec_l4cc018 middle = Add(owner_pos, offset);
-    UnkVec_l4cc018 target_pos = {target->x, target->y, target->z};
-    UnkVec_l4cc018 delta = Sub(target_pos, middle);
-    UnkVec_l4cc018 axis = {-1.0f, 0.0f, 0.0f};
-    UnkVec_l4cc018 along = Scale(axis, Dot(delta, axis));
+    base::math::CVector3D owner_pos = {owner->field_0x44, owner->field_0x54, owner->field_0x64};
+    base::math::CVector3D offset = {g_unk_7101a3eac8 * 0.5f, 0.0f, 0.0f};
+    base::math::CVector3D middle = Add(owner_pos, offset);
+    base::math::CVector3D target_pos = {target->x, target->y, target->z};
+    base::math::CVector3D delta = Sub(target_pos, middle);
+    base::math::CVector3D axis = {-1.0f, 0.0f, 0.0f};
+    base::math::CVector3D along = Scale(axis, Dot(delta, axis));
     f32 distance = __builtin_sqrtf(Dot(along, along));
 
     f32 strength = middle_strength;

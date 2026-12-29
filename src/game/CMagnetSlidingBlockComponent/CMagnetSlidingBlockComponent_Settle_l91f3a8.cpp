@@ -3,6 +3,7 @@
 // adds its key and (from 4) darkens its rail, otherwise the machine goes to 5.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/CountedRef.h"
+#include "base/StateMachine.h"
 #include "base/global/CStrId.h"
 #include "game/CMagnetSlidingBlockComponent.h"
 #include "game/CMagnetSlidingBlockRailComponent.h"
@@ -19,27 +20,18 @@ struct UnkMagnetSlidingBlockRail_ovb0097;
 
 struct UnkMagnetSlidingBlock_b0086;
 
-struct UnkMagnetState_l91f3a8 {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10(s32 previous);  // entered
-    virtual void vf_0x18(s32 next);      // left
-    u64 field_0x8;
-    u32 id;
-};
-
 struct UnkMagnetMachine_l91f3a8 {
     virtual void vf_0x0();
     virtual void vf_0x8();
     virtual void vf_0x10();
     virtual void vf_0x18();
-    virtual void vf_0x20(UnkMagnetState_l91f3a8* previous, UnkMagnetState_l91f3a8* next);
-    virtual void vf_0x28(UnkMagnetState_l91f3a8* current, UnkMagnetState_l91f3a8* next);
+    virtual void vf_0x20(base::State* previous, base::State* next);
+    virtual void vf_0x28(base::State* current, base::State* next);
 
     u64 field_0x8;
-    UnkMagnetState_l91f3a8* current;
-    UnkMagnetState_l91f3a8* previous;
-    base::UnkCountedArray<UnkMagnetState_l91f3a8*, 16> states;
+    base::State* current;
+    base::State* previous;
+    base::UnkCountedArray<base::State*, 16> states;
     u32 pending;
     bool busy;
 
@@ -48,16 +40,16 @@ struct UnkMagnetMachine_l91f3a8 {
         pending = id;
         if (busy)
             return;
-        UnkMagnetState_l91f3a8* from = current;
+        base::State* from = current;
         if (!from || from->id != id) {
-            if (UnkMagnetState_l91f3a8* next = base::FindState(states, id)) {
+            if (base::State* next = base::FindState(states, id)) {
                 if (from) {
-                    from->vf_0x18(id);
+                    from->OnLeave(id);
                     vf_0x28(current, next);
                 }
                 previous = current;
                 current = next;
-                next->vf_0x10(previous ? previous->id : none);
+                next->OnEnter(previous ? previous->id : none);
                 vf_0x20(previous, next);
             }
         }
@@ -124,7 +116,7 @@ static inline void AddKey(UnkMagnetSlidingBlock_l91f3a8* self, CStrId* key) {
 }
 
 void fn_710091f3a8(UnkMagnetSlidingBlock_l91f3a8* self) {
-    if (UnkMagnetState_l91f3a8* state = self->machine.current) {
+    if (base::State* state = self->machine.current) {
         switch (state->id) {
         case 2:
             self->machine.Request(1, 6);

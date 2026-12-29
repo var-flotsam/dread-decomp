@@ -6,29 +6,18 @@
 #include "game/CAbilityShinespark.h"
 #include "game/CScourgeAIComponent.h"
 #include "game/UnkHitRef_l59aec4.h"
+#include "game/UnkSegmentHit_ld5b268.h"
 #include "game/UnkTU365.h"
 #include "types.h"
-
-struct UnkProbeVec_l6a01f8 {
-    f32 x, y, z;
-
-    UnkProbeVec_l6a01f8(f32 x_, f32 y_, f32 z_) : x(x_), y(y_), z(z_) {}
-    UnkProbeVec_l6a01f8& operator=(const UnkProbeVec_l6a01f8& o) {
-        x = o.x;
-        y = o.y;
-        z = o.z;
-        return *this;
-    }
-};
 
 // A collision hit (0x48 bytes).
 struct UnkProbeHit_l6a01f8 {
     UnkHitRef_l59aec4 object;
     UnkHitRef_l59aec4 field_0x8;
     s32 id;
-    UnkProbeVec_l6a01f8 point;
-    UnkProbeVec_l6a01f8 field_0x20;
-    UnkProbeVec_l6a01f8 normal;
+    UnkHitVec_ld5b268 point;
+    UnkHitVec_ld5b268 field_0x20;
+    UnkHitVec_ld5b268 normal;
     f32 fraction;  // 0x38
     u32 flags;
     u32 field_0x40;

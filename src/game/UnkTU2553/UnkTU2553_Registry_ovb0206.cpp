@@ -261,15 +261,11 @@ using UnkPoolList_deb914 = base::UnkPoolList<UnkPoolListTag_deb914, 0x8, 0x10>;
 struct UnkNameHolder_b0161 {
     CStrId id;
 };
-struct UnkObjectNode_deb914 {
-    void* object;
-    UnkObjectNode_deb914* next;
-};
 struct UnkEnvView_deb914 {
     u8 pad_0x0[0x2a8];
     u32 field_0x2a8;
     u8 pad_0x2ac[4];
-    UnkObjectNode_deb914* objects;  // 0x2b0
+    UnkGameManagerListNode* objects;  // 0x2b0
 };
 
 namespace base {
@@ -284,7 +280,7 @@ struct UnkSecond_deb914 {
 void* fn_7100deb914(UnkGameManager* self, const CStrId* id) {
     UnkEnvView_deb914* env = reinterpret_cast<UnkEnvView_deb914*>(self->field_0x608);
     UnkPoolList_deb914 list(env->field_0x2a8, 0, 5, nullptr);
-    for (UnkObjectNode_deb914* node = reinterpret_cast<UnkEnvView_deb914*>(self->field_0x608)->objects; node;
+    for (UnkGameManagerListNode* node = reinterpret_cast<UnkEnvView_deb914*>(self->field_0x608)->objects; node;
          node = node->next) {
         void* object = node->object;
         if (fn_7100232fcc(object)->id.data != id->data)
@@ -730,11 +726,6 @@ struct UnkBoundObj;
 void fn_7100d8ba60(void* holder, void* entity);
 bool fn_710119dd94(UnkActorTable_b43a3* self, UnkActorWithDef_b43a3* actor);
 
-struct UnkEntityNode_de6ee8 {
-    void* object;
-    UnkEntityNode_de6ee8* next;
-};
-
 struct UnkCharClass_de6ee8 {
     virtual const CClass* vf_0x0();
     u8 pad_0x8[0x128];
@@ -754,13 +745,13 @@ struct UnkManagerView_de6ee8 {
     u8 pad_0x0[0x25f8];
     u8 field_0x25f8[0x48];
     u8 field_0x2640[0xc0];
-    base::UnkLinkedList<UnkEntityNode_de6ee8> field_0x2700;
+    base::UnkLinkedList<UnkGameManagerListNode> field_0x2700;
 };
 static_assert(__builtin_offsetof(UnkManagerView_de6ee8, field_0x2700) == 0x2700, "layout");
 
 void fn_7100de6ee8(UnkGameManager* self) {
     UnkManagerView_de6ee8* view = reinterpret_cast<UnkManagerView_de6ee8*>(self);
-    for (UnkEntityNode_de6ee8* node = view->field_0x2700.head; node; node = node->next) {
+    for (UnkGameManagerListNode* node = view->field_0x2700.head; node; node = node->next) {
         UnkEntity_de6ee8* object = static_cast<UnkEntity_de6ee8*>(node->object);
         UnkKeyNode_b60* key = reinterpret_cast<UnkKeyNode_b60*>(object->field_0x30);
         fn_71002430e8(reinterpret_cast<UnkKeyMap_b60*>(view->field_0x2640), key);
@@ -782,7 +773,7 @@ void fn_7100de6ee8(UnkGameManager* self) {
         if (!fn_710119dd94(reinterpret_cast<UnkActorTable_b43a3*>(cache), reinterpret_cast<UnkActorWithDef_b43a3*>(object)))
             fn_7100232124(reinterpret_cast<UnkBoundObj*>(object));
     }
-    base::UnkLinkedList<UnkEntityNode_de6ee8>& list = view->field_0x2700;
+    base::UnkLinkedList<UnkGameManagerListNode>& list = view->field_0x2700;
     list.Clear();
 }
 

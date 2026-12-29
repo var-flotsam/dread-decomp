@@ -9,6 +9,7 @@
 #include "game/CPullOffGrapplePointComponent.h"
 #include "game/CTimelineComponent.h"
 #include "game/UnkTU341.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 void fn_710082ca68(char*);
@@ -21,31 +22,24 @@ struct base::UnkCallbackTraits<UnkPullOffCallbacks_ovb0138> {
 };
 using UnkPullOffCallbackList_ovb0138 = base::UnkCallbackListShort<UnkPullOffCallbacks_ovb0138>;
 
-struct UnkPullOffLink_ovb0138 {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void Release();  // 0x10
-    u32 ref_count;           // 0x8
-    void* owner;             // 0x10
-};
-
-// A listener on a counted link; it detaches itself from the link's owner on destruction.
+// A listener on a counted link; on destruction it detaches itself from the link's target, the timeline component it
+// listens to.
 struct UnkPullOffListener_ovb0138 {
     void** vtable;
     u8 pad_0x8[0x10];
-    UnkPullOffLink_ovb0138* link;  // 0x18
+    WeakHandle* link;  // 0x18
 
     ~UnkPullOffListener_ovb0138() {
         vtable = &g_unk_7101a77000[2];
-        if (UnkPullOffLink_ovb0138* l = link) {
+        if (WeakHandle* l = link) {
             bool held = true;
-            if (void* owner = l->owner) {
+            if (UnkWeakTarget* owner = l->target) {
                 fn_7100a2d4d0(owner, this);
                 l = link;
                 held = l != nullptr;
             }
             if (held && --l->ref_count == 0)
-                l->Release();
+                l->vf_0x10();
         }
     }
 };

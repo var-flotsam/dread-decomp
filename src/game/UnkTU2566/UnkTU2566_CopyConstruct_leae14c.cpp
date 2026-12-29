@@ -9,6 +9,7 @@
 #include "base/global/CStrId.h"
 #include "game/UnkBufferStringPool.h"
 #include "game/UnkTU2566.h"
+#include "game/UnkVec2.h"
 #include "types.h"
 
 using base::global::CRntString;
@@ -19,16 +20,9 @@ struct UnkKeyed118Array_b49;
 
 namespace {
 
-struct UnkPoint_leae14c {
-    f32 x;
-    f32 y;
-
-    UnkPoint_leae14c(const UnkPoint_leae14c& other) : x(other.x), y(other.y) {}
-};
-
 struct UnkBounds_leae14c {
-    UnkPoint_leae14c min;
-    UnkPoint_leae14c max;
+    UnkVec2 min;
+    UnkVec2 max;
 };
 
 // The values a curve runs between and how long it takes.
@@ -73,7 +67,7 @@ struct UnkRecord118_leae14c {
     CStrId field_0x10;
     CStrId field_0x18;
     u32 field_0x20;
-    UnkPoint_leae14c field_0x24;
+    UnkVec2 field_0x24;
     UnkBounds_leae14c bounds;   // 0x2c
     UnkModifier_leae14c field_0x40;
 };

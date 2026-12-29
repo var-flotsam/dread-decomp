@@ -11,6 +11,7 @@
 #include "base/reflection/CClass.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "base/reflection/UnkReadObjectFields.h"
+#include "base/reflection/UnkReadTypedValue.h"
 #include "base/reflection/UnkReflCast.h"
 #include "base/reflection/UnkReflTypedPtr.h"
 #include "base/reflection/UnkReflValue.h"
@@ -30,6 +31,7 @@ using base::reflection::CVariable;
 using base::reflection::ReflectedObjectDestructorFirst;
 using base::reflection::UnkReflTypedPtr;
 using base::reflection::UnkReflValue;
+using base::reflection::UnkScopedReflValue;
 using base::reflection::UnkTypedRef;
 
 struct UnkReflFunctionEx_7100095bdc;
@@ -52,17 +54,6 @@ static inline void* ValueAddress(UnkReflValue& value) {
     return &value;
 }
 
-// A reflected value that releases what it holds.
-struct UnkContextValue_l0f0ad8 : UnkReflValue {
-    UnkContextValue_l0f0ad8() {
-        data = nullptr;
-        type = nullptr;
-        alloc_flags = 2;
-        by_reference = 1;
-    }
-    ~UnkContextValue_l0f0ad8() { fn_71000a1c60(this); }
-};
-
 // Rebuilds a value from an object of type `type`, as a reference to it or as a copy.
 static inline void SetValue(UnkReflValue* value, const CType* type, const void* object, u32 by_ref) {
     fn_71000a1c60(value);
@@ -76,7 +67,7 @@ struct UnkFieldContext_l0f0ad8 {
     UnkFieldContext_l0f0ad8* parent;  // 0x20
     u8 pad_0x28[0x18];
     void* constructor;                                     // 0x40: called with the arguments once they are all read
-    CRntVector<UnkContextValue_l0f0ad8> arguments;         // 0x48
+    CRntVector<UnkScopedReflValue> arguments;               // 0x48
     u8 pad_0x70[0x8];
     ReflectedObjectDestructorFirst* element_reader;        // 0x78
     const CVariable* field;                                // 0x80
@@ -107,8 +98,8 @@ struct UnkFieldWriter_l0f0ad8 {
 };
 
 // Adds a default-constructed value of `type` to the arguments.
-static inline void AddArgument(CRntVector<UnkContextValue_l0f0ad8>* arguments, const CType* type) {
-    UnkContextValue_l0f0ad8 argument;
+static inline void AddArgument(CRntVector<UnkScopedReflValue>* arguments, const CType* type) {
+    UnkScopedReflValue argument;
     fn_71000a2014(&argument, type);
     fn_71000f3030(arguments, &argument);
 }
@@ -143,7 +134,7 @@ s32 fn_71000f0ad8(UnkReadTarget* self, const CClass* cls, const CVariable* field
             UnkTypedRef ref = {object.type, object.ptr};
             UnkReflValue target;
             fn_71000a1a24(&target, &ref, 1, 2);
-            CRntVector<UnkContextValue_l0f0ad8> arguments(0xf);
+            CRntVector<UnkScopedReflValue> arguments(0xf);
             void* call = operator new(0x128);
             reinterpret_cast<void (*)(void*, const CFunction*, const UnkReflValue*, void*, u32)>(&fn_7100095684)(
                 call, function, &target, &arguments, 1);

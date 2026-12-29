@@ -1,6 +1,7 @@
 // Unit 1277 (CGrappleBeamComponent): per-frame advance of the beam. While the owner cannot fire it asks for
 // state 1; otherwise it lengthens the beam and casts it along its direction.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "base/StateMachine.h"
 #include "base/UnkCountedArray.h"
 #include "base/math/Vector3.h"
 #include "base/reflection/ReflectedAttributes.h"
@@ -14,43 +15,34 @@
 
 using base::math::Vector3;
 
-struct UnkBeamState_l819b6c {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10(s32 previous);  // entered
-    virtual void vf_0x18(s32 next);      // left
-    u64 field_0x8;
-    s32 id;
-};
-
 
 struct UnkBeamMachine_l819b6c {
     virtual void vf_0x0();
     virtual void vf_0x8();
     virtual void vf_0x10();
     virtual void vf_0x18();
-    virtual void vf_0x20(UnkBeamState_l819b6c* previous, UnkBeamState_l819b6c* next);
-    virtual void vf_0x28(UnkBeamState_l819b6c* current, UnkBeamState_l819b6c* next);
+    virtual void vf_0x20(base::State* previous, base::State* next);
+    virtual void vf_0x28(base::State* current, base::State* next);
 
     u64 field_0x8;
-    UnkBeamState_l819b6c* current;
-    UnkBeamState_l819b6c* previous;
-    base::UnkCountedArray<UnkBeamState_l819b6c*, 16> states;
+    base::State* current;
+    base::State* previous;
+    base::UnkCountedArray<base::State*, 16> states;
     s32 pending;
     bool busy;
 };
 
 // Switches from `current` to state `id` and clears the pending id.
-static inline void SwitchState_l819b6c(UnkBeamMachine_l819b6c* self, s32 id, UnkBeamState_l819b6c* current) {
+static inline void SwitchState_l819b6c(UnkBeamMachine_l819b6c* self, s32 id, base::State* current) {
     if (!current || current->id != id) {
-        if (UnkBeamState_l819b6c* next = base::FindState(self->states, id)) {
+        if (base::State* next = base::FindState(self->states, id)) {
             if (current) {
-                current->vf_0x18(id);
+                current->OnLeave(id);
                 self->vf_0x28(self->current, next);
             }
             self->previous = self->current;
             self->current = next;
-            next->vf_0x10(self->previous ? self->previous->id : 5);
+            next->OnEnter(self->previous ? self->previous->id : 5);
             self->vf_0x20(self->previous, next);
         }
     }
