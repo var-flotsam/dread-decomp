@@ -8,27 +8,17 @@
 #include "base/UnkPathIdsFromText.h"
 #include "base/UnkStrIdPathPair.h"
 #include "base/global/CFilePathStrId.h"
-#include "base/global/CRntString.h"
 #include "base/global/CStrId.h"
 #include "game/UnkActor.h"
+#include "game/UnkStrIdText_b40a3.h"
 #include "game/UnkTU2523.h"
 #include "game/UnkTU57.h"
 #include "types.h"
 
-using base::global::CRntString;
-
-// The preset name: a pooled string whose text is at +0x10 and use count at +0x44.
-struct UnkPresetName_ovb0134 {
-    u8 pad_0x0[0x10];
-    CRntString text;  // 0x10
-    u8 pad_0x10[0x44 - 0x10 - sizeof(CRntString)];
-    s32 use_count;  // 0x44
-};
-
 struct UnkStopAudioPresetEvent_ovb0134 {
     u8 pad_0x0[0x10];
     base::UnkStrIdMemberOf<g_string_pool> name;  // 0x10
-    UnkPresetName_ovb0134* Name() const { return reinterpret_cast<UnkPresetName_ovb0134*>(name.data); }
+    UnkStrIdText_b40a3* Name() const { return reinterpret_cast<UnkStrIdText_b40a3*>(name.data); }
     base::core::CAssetLink preset;   // 0x18
     f32 fade_out;                  // 0x30
     f32 delay;                     // 0x34
@@ -44,24 +34,24 @@ static inline bool IsSet(const base::core::CAssetLink* preset) {
 
 // Resolves the preset ids from the name.
 __attribute__((always_inline)) static inline void Resolve(UnkStopAudioPresetEvent_ovb0134* self,
-                                                          base::core::CAssetLink* preset, UnkPresetName_ovb0134* name) {
-    ++name->use_count;
+                                                          base::core::CAssetLink* preset, UnkStrIdText_b40a3* name) {
+    ++name->field_0x44;
     fn_71000267f8(preset,
-                  UnkPathIdsFromText(CRntString_ConcatCStringFirst("audiopreset:system/snd/presets/", &self->Name()->text)).ids);
+                  UnkPathIdsFromText(CRntString_ConcatCStringFirst("audiopreset:system/snd/presets/", &self->Name()->str)).ids);
 }
 
 // Sets the preset name and resolves the ids from it.
 void fn_7100be45dc(UnkStopAudioPresetEvent_ovb0134* self, const base::UnkStrIdMemberOf<g_string_pool>* name) {
     base::core::CAssetLink* preset = &self->preset;
     self->name = *name;
-    if (self->Name() != reinterpret_cast<UnkPresetName_ovb0134*>(&g_string_pool->empty))
+    if (self->Name() != reinterpret_cast<UnkStrIdText_b40a3*>(&g_string_pool->empty))
         Resolve(self, preset, self->Name());
 }
 
 void fn_7100be4760(UnkStopAudioPresetEvent_ovb0134* self, UnkActorRef_ovb0134_be45dc* ref) {
     base::core::CAssetLink* preset = &self->preset;
     if (!IsSet(preset)) {
-        if (self->Name() != reinterpret_cast<UnkPresetName_ovb0134*>(&g_string_pool->empty))
+        if (self->Name() != reinterpret_cast<UnkStrIdText_b40a3*>(&g_string_pool->empty))
             Resolve(self, preset, self->Name());
     }
     if (IsSet(preset))

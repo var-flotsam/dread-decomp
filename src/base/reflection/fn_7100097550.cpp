@@ -11,6 +11,7 @@
 #include "base/animation/CBlendSpaceResource.h"
 #include "base/global/UnkTwoStepStrId.h"
 #include "base/reflection/CClass.h"
+#include "base/reflection/CTypedValue.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "base/reflection/UnkReflCast.h"
 #include "base/reflection/UnkReflFunctionVtable.h"
@@ -20,6 +21,7 @@
 using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CType;
+using base::reflection::CTypedValue;
 using base::reflection::AttributeKey;
 using base::reflection::Attributes;
 using base::reflection::CFunction;
@@ -108,29 +110,20 @@ static_assert(__builtin_offsetof(UnkReflFunctionData, returns_reference) == __bu
 static_assert(__builtin_offsetof(UnkReflFunctionData, returns_const) == __builtin_offsetof(CFunction, returns_const),
               "CFunction layout");
 
-// An attribute value: stored in place, or through `ptr` when flagged (field_0x14 == 1) or
-// larger than 8 bytes.
-struct UnkReflAttrValue {
-    void* ptr;
-    const CType* type;
-    u32 field_0x10;
-    u32 field_0x14;
-};
-
 // Attributes: values keyed by the attribute key's name.
 struct UnkReflAttrsData {
-    UnkKeyedArray<UnkReflAttrValue> values;
+    UnkKeyedArray<CTypedValue> values;
 
     // The value of `key` if there is one of type T (or derived), else `def`.
     template <class T>
     const T& Get(const AttributeKey& key, const T& def) {
-        UnkReflAttrValue* v = values.Find(key.name);
+        CTypedValue* v = values.Find(key.name);
         if (v == values.End())
             return def;
         if (!v->type || !fn_710009d50c(v->type, base::reflection::ValueType<T>()))
             return def;
-        if (v->field_0x14 == 1 || v->type->m_size >= 9)
-            return *static_cast<const T*>(v->ptr);
+        if (v->by_reference == 1 || v->type->m_size >= 9)
+            return *static_cast<const T*>(v->data);
         return *reinterpret_cast<const T*>(v);
     }
 };

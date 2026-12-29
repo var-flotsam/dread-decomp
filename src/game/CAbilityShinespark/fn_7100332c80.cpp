@@ -6,14 +6,11 @@
 #include "base/reflection.h"
 #include "base/reflection/CClass.h"
 #include "base/reflection/CType.h"
+#include "base/reflection/CTypedValue.h"
 #include "types.h"
 
-struct UnkReflValue_7100332c80 {
-    void* field_0x0;
-    const char* type;  // its size is at +0x18
-    u32 kind;
-    u32 field_0x14;  // 1: stored through field_0x0
-};
+using base::reflection::CType;
+using base::reflection::CTypedValue;
 
 struct UnkDirtyFlag_7100332c80 {
     u8 pad[0x60];
@@ -41,14 +38,14 @@ struct UnkKeyedValues_7100332c80 {
     UnkListener_7100332c80* listener;
     UnkDirtyFlag_7100332c80* field_0x10;
     UnkValueMap_7100332c80 map;  // +0x18
-    UnkReflValue_7100332c80* values;
+    CTypedValue* values;
     u64* keys;
     u32 count;
     u8 pad_0x34[0x50 - 0x34];
     u8 dirty;
 
-    UnkReflValue_7100332c80* End() { return &values[count]; }
-    UnkReflValue_7100332c80* Find(const u64* key) {
+    CTypedValue* End() { return &values[count]; }
+    CTypedValue* Find(const u64* key) {
         for (u64 i = 0; i < count; ++i)
             if (keys[i] == *key)
                 return &values[i];
@@ -61,16 +58,14 @@ void fn_7100332dc4(UnkValueMap_7100332c80* map, const u64* key, const base::refl
 void fn_7100332c80(UnkKeyedValues_7100332c80* self, const u64* key, const base::reflection::UnkTypedRef* value) {
     base::reflection::UnkTypedRef dst;
     base::reflection::UnkTypedRef copy;
-    UnkReflValue_7100332c80* v = self->Find(key);
+    CTypedValue* v = self->Find(key);
     if (v != self->End()) {
-        const char* type = v->type;
+        const CType* type = v->type;
         if (type) {
-            void* p = v->field_0x14 == 1 || reinterpret_cast<const base::reflection::CType*>(type)->m_size > 8
-                          ? v->field_0x0
-                          : v;
+            void* p = v->by_reference == 1 || type->m_size > 8 ? v->data : v;
             if (p) {
-                fn_71000a16e0(&dst, reinterpret_cast<const base::reflection::CType*>(type), p);
-                if (CType_AreValuesEqual(type, &dst, value))
+                fn_71000a16e0(&dst, type, p);
+                if (CType_AreValuesEqual(reinterpret_cast<const char*>(type), &dst, value))
                     return;
             }
         }

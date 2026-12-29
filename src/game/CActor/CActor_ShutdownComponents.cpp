@@ -5,18 +5,11 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CScenario.h"
 #include "game/UnkGameManager.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
-struct UnkCounted341 {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10();
-    s32 count;  // 0x8
-    UnkCounted341* owner;  // 0x10
-};
-
 struct UnkHolder341 {
-    UnkCounted341* object;
+    WeakHandle* object;
 };
 
 struct UnkComponent341 {
@@ -72,10 +65,10 @@ void fn_7100232a48(UnkActor341* self) {
     for (UnkComponent341** it = self->components, **end = it + self->component_count; it != end; ++it) {
         UnkHolder341* holder = (*it)->vf_0x28();
         if (holder && holder->object) {
-            typedef UnkCounted341* AliasPtr;
-            *reinterpret_cast<AliasPtr*>(&holder->object->owner) = nullptr;
-            if (UnkCounted341* object = holder->object) {
-                if (--object->count == 0)
+            typedef UnkWeakTarget* AliasPtr;
+            *reinterpret_cast<AliasPtr*>(&holder->object->target) = nullptr;
+            if (WeakHandle* object = holder->object) {
+                if (--object->ref_count == 0)
                     object->vf_0x10();
                 holder->object = nullptr;
             }
