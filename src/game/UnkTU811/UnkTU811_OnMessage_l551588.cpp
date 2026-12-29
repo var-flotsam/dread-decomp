@@ -61,7 +61,7 @@ struct UnkRangedSoundDesc_l551588 {
           field_0x44(1.0f), field_0x48(0.0f), field_0x4c(0.0f), field_0x50(0.0f), field_0x54(-1.0f),
           field_0x58(-1.0f), field_0x5c(-1.0f), field_0x60(0.5f), field_0x64(5.0f), field_0x68(10.0f),
           field_0x6c(false), field_0x6d(false), field_0x6e(false) {}
-    ~UnkRangedSoundDesc_l551588() asm("fn_710034e0b8");
+    ~UnkRangedSoundDesc_l551588();  // fn_710034e0b8
 };
 static_assert(sizeof(UnkRangedSoundDesc_l551588) == 0x70, "layout");
 

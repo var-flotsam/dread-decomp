@@ -197,7 +197,7 @@ address,size,name,name_source,subsystem,status
 0x710050c914,292,fn_710050c914,unknown,game/ai?,O
 0x710050ca38,656,fn_710050ca38,unknown,game/ai?,O
 0x710050ccc8,208,fn_710050ccc8,unknown,game/ai?,O
-0x710050cd98,200,fn_710050cd98,unknown,game/ai?,U
+0x710050cd98,200,fn_710050cd98,unknown,game/ai?,O
 0x710050ce60,540,fn_710050ce60,unknown,game/ai?,O
 0x710050d07c,212,fn_710050d07c,unknown,game/ai?,O
 0x710050d150,960,fn_710050d150,unknown,game/ai?,O
@@ -952,7 +952,7 @@ address,size,name,name_source,subsystem,status
 0x7100553154,3972,fn_7100553154,unknown,game/components?,O
 0x71005540d8,272,fn_71005540d8,unknown,ai/behaviortree?,O
 0x71005541e8,216,fn_71005541e8,unknown,unknown,O
-0x71005542c0,928,fn_71005542c0,unknown,game/components?,U
+0x71005542c0,928,fn_71005542c0,unknown,game/components?,O
 0x7100554660,220,fn_7100554660,unknown,game?,O
 0x710055473c,4,fn_710055473c,unknown,unknown,O
 0x7100554740,2004,fn_7100554740,unknown,unknown,O
@@ -992,8 +992,8 @@ address,size,name,name_source,subsystem,status
 0x71005592ac,324,fn_71005592ac,unknown,unknown,O
 0x71005593f0,296,fn_71005593f0,unknown,unknown,O
 0x7100559518,428,fn_7100559518,unknown,unknown,O
-0x71005596c4,1428,fn_71005596c4,unknown,unknown,U
-0x7100559c58,780,fn_7100559c58,unknown,unknown,U
+0x71005596c4,1428,fn_71005596c4,unknown,unknown,O
+0x7100559c58,780,fn_7100559c58,unknown,unknown,O
 0x7100559f64,2800,fn_7100559f64,unknown,unknown,U
 0x710055aa54,76,fn_710055aa54,unknown,unknown,O
 0x710055aaa0,976,fn_710055aaa0,unknown,unknown,O
@@ -3849,7 +3849,7 @@ address,size,name,name_source,subsystem,status
 0x71005cbc64,80,fn_71005cbc64,unknown,game/ai?,O
 0x71005cbcb4,332,fn_71005cbcb4,unknown,game/ai?,O
 0x71005cbe00,1868,fn_71005cbe00,unknown,game/ai?,O
-0x71005cc54c,1056,fn_71005cc54c,unknown,game/ai?,U
+0x71005cc54c,1056,fn_71005cc54c,unknown,game/ai?,O
 0x71005cc96c,496,fn_71005cc96c,unknown,game/ai?,O
 0x71005ccb5c,232,CInfesterAIComponent_OnMessageClearScared,inferred,game/ai?,O
 0x71005ccc44,28,CInfesterAIComponent::refl_GetDynamicClass,reflection,game/ai,O
@@ -5399,7 +5399,7 @@ address,size,name,name_source,subsystem,status
 0x71005fea08,64,fn_71005fea08,unknown,game/ai?,O
 0x71005fea48,604,fn_71005fea48,unknown,game/ai?,O
 0x71005feca4,412,fn_71005feca4,unknown,game/ai?,O
-0x71005fee40,2688,fn_71005fee40,unknown,game/ai?,U
+0x71005fee40,2688,fn_71005fee40,unknown,game/ai?,O
 0x71005ff8c0,48,fn_71005ff8c0,unknown,game/ai?,O
 0x71005ff8f0,28,fn_71005ff8f0,unknown,game/ai?,O
 0x71005ff90c,32,fn_71005ff90c,unknown,game/ai?,O

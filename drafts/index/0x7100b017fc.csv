@@ -1,2 +1,0 @@
-address,size,file,difference,similarity,differing_instructions,from,note
-0x7100b017fc,256,drafts/game/GUI/CDialogComposition/fn_7100b017fc.cpp,match,100.0,0,anyu1222j-held,byte match; held: its ceiling is not in an approved class

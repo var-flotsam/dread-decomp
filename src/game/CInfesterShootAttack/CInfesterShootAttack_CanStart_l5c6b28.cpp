@@ -8,6 +8,7 @@
 #include "game/CAttack.h"
 #include "game/CEnemyMovement.h"
 #include "game/UnkActor.h"
+#include "game/UnkInfesterAI.h"
 #include "game/UnkVec2f_A5.h"
 #include "types.h"
 
@@ -18,35 +19,9 @@ struct UnkInfesterAI_ovb0130;
 UnkVec2f_A5 fn_71005cc96c(UnkInfesterSelf_l5cc96c* self, u32* forward);
 bool fn_71005cbcb4(UnkInfesterAI_ovb0130* self);
 
-// The movement's two shot limits (+0x974, +0x978).
-struct UnkShotLimits_l5c6b28 {
-    s32 a;
-    s32 b;
-    UnkShotLimits_l5c6b28(const UnkShotLimits_l5c6b28& o) : a(o.a), b(o.b) {}
-};
-
 struct UnkInfesterMovement_l5c6b28 {
     u8 pad_0x0[0x974];
     UnkShotLimits_l5c6b28 limits;  // 0x974
-};
-
-struct UnkInfesterAIState_l5c6b28 {
-    u8 pad_0x0[0x518];
-    u32 mode;  // 0x518
-};
-
-// The AI's shooting state (+0x146c8).
-struct UnkInfesterShot_l5c6b28 {
-    UnkInfesterAIState_l5c6b28* state;
-    u8 pad_0x8[0xd];
-    bool ready;  // 0x15
-};
-
-struct UnkInfesterAI_l5c6b28 {
-    u8 pad_0x0[0x3f];
-    u8 field_0x3f;
-    u8 pad_0x40[0x146c8 - 0x40];
-    UnkInfesterShot_l5c6b28 shot;  // 0x146c8
 };
 
 struct UnkInfesterOwner_l5c6b28 {
@@ -62,7 +37,7 @@ struct UnkInfesterOwner_l5c6b28 {
     f32 radius;  // 0x37c
 };
 
-bool fn_71005cc54c(UnkInfesterAI_l5c6b28* ai, u32 side, UnkShotLimits_l5c6b28 limits, f32 reach);
+bool fn_71005cc54c(UnkInfesterAI_l5c6b28* ai, bool forward, UnkShotLimits_l5c6b28 limits, f32 reach);
 bool fn_71005cbc14(UnkInfesterAI_l5c6b28* ai);
 bool fn_71005cbc64(UnkInfesterAI_l5c6b28* ai);
 struct UnkInfesterShootAttack_l5c6da0;  // the same attack, as its muzzle probe lays it out
@@ -112,7 +87,7 @@ bool fn_71005c6b28(CAttack* self, void* arg, u32 mode) {
     f32 reach = Owner(self)->radius + 100.0f;
     u32 side;
     fn_71005cc96c(reinterpret_cast<UnkInfesterSelf_l5cc96c*>(ai), &side);
-    bool found = fn_71005cc54c(ai, static_cast<u8>(side), limits, reach);
+    bool found = fn_71005cc54c(ai, reinterpret_cast<const bool&>(side), limits, reach);
     bool canShoot = found && inReach;
     if (canShoot && shot.ready) {
         if (shot.state->mode == 0) {

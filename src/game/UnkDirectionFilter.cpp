@@ -6,16 +6,11 @@
 
 #include "base/math/CVectorOps.h"
 #include "base/math/UnkSegment2D.h"
+#include "game/UnkDirectionFilter.h"
 #include "types.h"
 
 using base::math::CVector2D;
 using base::math::CVector3D;
-
-struct UnkDirectionFilter {
-    s32 mode;       // 2: compare with `direction`; otherwise with the up axis
-    f32 threshold;  // -1 or below accepts every segment
-    CVector3D direction;
-};
 
 // Whether `seg`'s unit normal is within the filter: its dot product with the filter's direction
 // (projected to 2D and normalised) is at least the threshold in mode 2, else its y exceeds it.

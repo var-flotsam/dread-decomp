@@ -3,21 +3,13 @@
 // sound's level (+0x14c) at once (fn_7100105f94).
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #pragma once
+#include "base/snd/SoundHandle.h"
+#include "base/snd/SoundSlot.h"
 #include "game/CAbilityEnergyWave.h"
 #include "game/UnkTU101.h"
 #include "types.h"
 
-struct UnkInterp_7100105f94;
-
-struct UnkGunSoundRef_A5_b66 {
-    UnkInterp_7100105f94* sound;
-    s64 serial;
-};
-
-struct UnkGunSoundHandle_A5_b66 {
-    UnkGunSoundRef_A5_b66* ref;
-    s64 serial;
-};
+struct UnkTunableShotManager_led659c;
 
 struct UnkGunSoundModeSource_A5_b66 {
     virtual void vf_0x0();
@@ -75,15 +67,16 @@ static inline u32 GunSoundMode_A5_b66(UnkGunSoundParams_A5_b66* params, u32 none
     return 0;
 }
 
-UnkGunSoundHandle_A5_b66 fn_7100ed659c(void* player, void* sound, u32 id, u32 kind, u32 mode);
+base::snd::SoundHandle fn_7100ed659c(UnkTunableShotManager_led659c* self, void* source, u32 group, u32 index, u32 mode);
 
 static inline void PlayGunSoundId_A5_b66(void* player, void* sound, u32 id, u32 kind,
                                                 u32 mode, UnkGunSoundParams_A5_b66* params) {
-    UnkGunSoundHandle_A5_b66 h = fn_7100ed659c(player, sound, id, kind, mode);
-    UnkInterp_7100105f94* sound_obj =
-        h.ref && h.ref->serial == h.serial && h.serial != -1 ? h.ref->sound : nullptr;
+    base::snd::SoundHandle h =
+        fn_7100ed659c(static_cast<UnkTunableShotManager_led659c*>(player), sound, id, kind, mode);
+    UnkSound* sound_obj =
+        h.ref && h.ref->serial == h.serial && h.serial != -1 ? h.ref->object : nullptr;
     if (params && sound_obj && params->has_level)
-        fn_7100105f94(sound_obj, params->level, 0.0f);
+        fn_7100105f94(reinterpret_cast<UnkInterp_7100105f94*>(sound_obj), params->level, 0.0f);
 }
 
 static inline void PlayGunSound_A5_b66(void* player, UnkGunSoundOwner_A5_b66* self,

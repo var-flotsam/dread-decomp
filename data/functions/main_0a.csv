@@ -1060,7 +1060,7 @@ address,size,name,name_source,subsystem,status
 0x7100a2c114,36,fn_7100a2c114,unknown,game/components?,O
 0x7100a2c138,4,fn_7100a2c138,unknown,game/components?,O
 0x7100a2c13c,196,fn_7100a2c13c,unknown,game/components?,O
-0x7100a2c200,800,fn_7100a2c200,unknown,game/components?,U
+0x7100a2c200,800,fn_7100a2c200,unknown,game/components?,O
 0x7100a2c520,304,fn_7100a2c520,unknown,game/components?,O
 0x7100a2c650,8,fn_7100a2c650,unknown,game/components?,O
 0x7100a2c658,312,fn_7100a2c658,unknown,game/components?,O
@@ -4656,7 +4656,7 @@ address,size,name,name_source,subsystem,status
 0x7100ac4dc4,252,CProjectileMovement_AddTimelineEntriesAndSetHitPos,inferred,game?,O
 0x7100ac4ec0,268,fn_7100ac4ec0,unknown,game?,M
 0x7100ac4fcc,3008,fn_7100ac4fcc,unknown,game?,O
-0x7100ac5b8c,1852,fn_7100ac5b8c,unknown,game?,U
+0x7100ac5b8c,1852,fn_7100ac5b8c,unknown,game?,m
 0x7100ac62c8,216,fn_7100ac62c8,unknown,game?,O
 0x7100ac63a0,36,fn_7100ac63a0,unknown,game?,O
 0x7100ac63c4,264,fn_7100ac63c4,unknown,game?,O
