@@ -5,12 +5,14 @@
 #include "base/core/CAsset.h"
 #include "base/UnkStrIdPathPair.h"
 #include "base/global/CRntString.h"
+#include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "game/CAbilityEnergyWave.h"
 #include "game/CEmmyProtoAIComponent.h"
 #include "game/CInputComponent.h"
+#include "game/UnkPtrListNode.h"
+#include "game/UnkRefSlot.h"
 #include "game/UnkTU2689.h"
-#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 using base::global::StringPoolEntry;
@@ -39,18 +41,6 @@ struct UnkBallId_l93e57c {
 using UnkBallStrId_l93e57c = UnkBallId_l93e57c<&g_string_pool>;
 using UnkBallPathId_l93e57c = UnkBallId_l93e57c<&g_file_path_pool>;
 
-// A counted reference (count at +0x8, vf_0x10 deletes).
-struct UnkBallRefSlot_l93e57c {
-    UnkRefObject* ptr;
-
-    void Release() {
-        if (UnkRefObject* p = ptr) {
-            if (--p->ref_count == 0)
-                p->vf_0x10();
-        }
-    }
-};
-
 // Another counted object: its count is at +0x30 and vf_0x8 deletes it.
 struct UnkBallShared_l93e57c {
     virtual void vf_0x0();
@@ -59,36 +49,18 @@ struct UnkBallShared_l93e57c {
     s32 ref_count;
 };
 
-struct UnkBallNodeAllocator_l93e57c {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10();
-    virtual void vf_0x18();
-    virtual void vf_0x20();
-    virtual void vf_0x28();
-    virtual void vf_0x30();
-    virtual void vf_0x38();
-    virtual void* Alloc(u64 size, u64 align, u32 flags);
-    virtual void Free(void* p);
-};
-
-struct UnkBallNode_l93e57c {
-    void* value;
-    UnkBallNode_l93e57c* next;
-};
-
 // A list of nodes from an allocator.
 struct UnkBallNodeList_l93e57c {
     void* vtable;
     u32 count;
-    UnkBallNode_l93e57c* head;
-    UnkBallNode_l93e57c* tail;
-    UnkBallNodeAllocator_l93e57c* allocator;
+    UnkPtrListNode* head;
+    UnkPtrListNode* tail;
+    base::IAllocator* allocator;
 
     void Destroy() {
         vtable = g_unk_7101a46040 + 2;
-        for (UnkBallNode_l93e57c* n = head; n;) {
-            UnkBallNode_l93e57c* next = n->next;
+        for (UnkPtrListNode* n = head; n;) {
+            UnkPtrListNode* next = n->next;
             allocator->Free(n);
             n = next;
         }
@@ -153,8 +125,8 @@ struct UnkBallMovement_l93e57c {
     u8 pad_0x2388[0x58];
     UnkBallNodeList_l93e57c field_0x23e0;
     u8 pad_0x2408[0xc8];
-    UnkBallRefSlot_l93e57c field_0x24d0;
-    UnkBallRefSlot_l93e57c field_0x24d8;
+    UnkRefSlot field_0x24d0;
+    UnkRefSlot field_0x24d8;
     u8 pad_0x24e0[0x80];
     UnkBallStrId_l93e57c field_0x2560[6];
     UnkBallPathId_l93e57c field_0x2590;

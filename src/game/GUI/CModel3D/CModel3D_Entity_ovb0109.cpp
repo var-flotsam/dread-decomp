@@ -24,6 +24,7 @@
 #include "game/UnkGameManagerIdTable.h"
 #include "game/UnkGuiDisplayObject.h"
 #include "game/UnkSpawnDefRef_b52.h"
+#include "game/UnkSubAreaDropTargetView.h"
 #include "game/UnkTU0.h"
 #include "game/UnkTU2523.h"
 #include "game/UnkTU2553.h"
@@ -51,18 +52,6 @@ class CActorComponentDef;
 CActorComponentDef* fn_71011f3f88(base::core::CAsset* char_class);
 // The entity the game manager creates under `name` from a character class.
 // Steps of the entity's set-up and update.
-
-// The scene's model manager: vf_0x38 is told before a model creates its entity.
-struct UnkModelScene_ovb0109 {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10();
-    virtual void vf_0x18();
-    virtual void vf_0x20();
-    virtual void vf_0x28();
-    virtual void vf_0x30();
-    virtual void vf_0x38(u32 a, u32 b);
-};
 
 struct UnkReflObject_ovb0109 {
     virtual const base::reflection::CClass* GetClass();
@@ -211,7 +200,8 @@ void* CModel3D_CreateEntityByCharClassId(UnkGuiModel3D_ovb0109* self, const CStr
 void fn_71011f46a0(UnkGuiModel3D_ovb0109* self) {
     if (self->entity)
         fn_7100debc28(g_unk_7101d47310, reinterpret_cast<UnkRemovedValue_b60*>(self->entity));
-    reinterpret_cast<UnkModelScene_ovb0109*>(g_unk_7101d47318)->vf_0x38(0, 0);
+    // The scene's model manager is told before a model creates its entity.
+    reinterpret_cast<UnkSubAreaDropTargetView*>(g_unk_7101d47318)->vf_0x38(0, 0);
     UnkGuiObjectState* state = fn_71011cde14(Display(self));
     if (state->stage_key == 0x7fffffff)
         return;

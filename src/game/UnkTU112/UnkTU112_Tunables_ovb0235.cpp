@@ -32,6 +32,7 @@
 #include "game/UnkTunableFieldHandle.h"
 #include "game/UnkTunableObjects_b0235.h"
 #include "game/UnkTunableReflValue.h"
+#include "game/UnkTypedValue.h"
 #include "types.h"
 #include "base/UnkStrPair.h"
 #include "base/UnkFileReader.h"
@@ -146,16 +147,14 @@ UnkTunableLine fn_710013ab54(UnkTunableFieldHandle* field, const UnkReflTypedPtr
 struct UnkTunableRegistry;
 
 // The field calls' argument: a value's type and where it is.
-struct UnkTunableValue {
-    const base::reflection::CType* type;
-    void* value;
-};
+struct UnkTunableValue;
 struct UnkReflField;
 struct UnkReflFieldObject;
 struct UnkReflValueArg;
 
 // Sets a tunable's field to a value of the same kind.
-void fn_710013c4b4(UnkTunableRegistry* self, const char* name, const char* field_name, UnkTunableValue* value) {
+void fn_710013c4b4(UnkTunableRegistry* self, const char* name, const char* field_name, UnkTunableValue* argument) {
+    auto* value = reinterpret_cast<UnkTypedValue*>(argument);
     UnkTunableObject* object = FindTunableObjectByName(self, name, true);
     if (!object)
         return;

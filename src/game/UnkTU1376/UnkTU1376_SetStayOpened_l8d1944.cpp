@@ -14,6 +14,7 @@
 #include "game/UnkTU372.h"
 #include "game/UnkTUProperty.h"
 #include "game/UnkTypedValue.h"
+#include "game/UnkUsableValue_b48.h"
 #include "types.h"
 
 using base::global::CStrId;
@@ -52,20 +53,15 @@ struct UnkDoorLock_l8d1944 {
     bool field_0x128;
 };
 
-struct UnkDoorLifeValue_l8d1944 {
-    UnkPropertyName name;
-    u64 field_0x8;
-};
-
 struct UnkDoorLife_l8d1944 {
     u8 pad_0x0[0x30];
     UnkDoorOwner_l8d1944* owner;  // 0x30
     u8 pad_0x38[0x418 - 0x38];
     bool field_0x418;
     u8 pad_0x419[0x670 - 0x419];
-    UnkDoorLifeValue_l8d1944* values;  // 0x670
-    u64* keys;                         // 0x678
-    u32 count;                         // 0x680
+    UnkUsableValue_b48* values;  // 0x670
+    u64* keys;                   // 0x678
+    u32 count;                   // 0x680
     u8 pad_0x684[0x750 - 0x684];
     base::UnkCountedArray<UnkDoorPart_l8d1944*, 8> parts;  // 0x750
     u8 pad_0x794[0x9f8 - 0x794];
@@ -103,6 +99,6 @@ void fn_71008d1944(UnkDoor_b0251* door, bool stay_opened) {
                 break;
         }
     }
-    UnkDoorLifeValue_l8d1944* values = self->values;
+    UnkUsableValue_b48* values = self->values;
     SetSectionBool(blackboard, section_id, &values[index].name, &value);
 }

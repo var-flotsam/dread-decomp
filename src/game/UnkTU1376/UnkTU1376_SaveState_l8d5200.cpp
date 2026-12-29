@@ -12,6 +12,7 @@
 #include "game/UnkTU39.h"
 #include "game/UnkTUProperty.h"
 #include "game/UnkTypedValue.h"
+#include "game/UnkUsableValue_b48.h"
 #include "types.h"
 
 using base::global::CStrId;
@@ -19,11 +20,6 @@ using base::global::CStrId;
 struct UnkEnumType;
 namespace CDoorLifeComponent { enum class SState : u32; }
 template <> UnkEnumType base::reflection::TypeObject<CDoorLifeComponent::SState, UnkEnumType>::object asm("g_type_CDoorLifeComponent_SState");
-
-struct UnkDoorName_l8d5200 {
-    UnkPropertyName name;
-    u64 field_0x8;
-};
 
 struct UnkDoorOwner_l8d5200 {
     u8 pad_0x0[0x1a8];
@@ -43,9 +39,9 @@ struct UnkDoorLife_l8d5200 {
     u8 pad_0x419[7];
     UnkSmMachine_A5_b73 machine;  // 0x420
     u8 pad_0x4d0[0x670 - 0x4d0];
-    UnkDoorName_l8d5200* values;  // 0x670
-    u64* keys;                    // 0x678
-    u32 count;                    // 0x680
+    UnkUsableValue_b48* values;  // 0x670
+    u64* keys;                   // 0x678
+    u32 count;                   // 0x680
     u8 pad_0x684[0xaf8 - 0x684];
     u8 timer[8];  // 0xaf8
 };
@@ -85,7 +81,7 @@ bool fn_71008d5200(void* object) {
         UnkTypedValue typed;
         CStrId id = fn_71011a2fbc(manager->field_0x608);
         u64 index = IndexOf(self, g_unk_7172731160);
-        UnkDoorName_l8d5200* name = &self->values[index];
+        UnkUsableValue_b48* name = &self->values[index];
         if (CBlackboard::CSection* section = fn_71010472e0(blackboard, id)) {
             if (!blackboard->field_0xe8) {
                 typed.type = reinterpret_cast<const base::reflection::CType*>(

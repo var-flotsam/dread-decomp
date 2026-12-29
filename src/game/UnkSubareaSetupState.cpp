@@ -17,6 +17,7 @@
 #include "game/UnkGameBlackboard.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkGameManagerIdTable.h"
+#include "game/UnkGameManagerNamedDef.h"
 #include "game/UnkRenderManager.h"
 #include "game/UnkSubareaRenderOut.h"
 #include "game/UnkTU0.h"
@@ -279,13 +280,7 @@ struct UnkSetupIdText {
     ~UnkSetupIdText() { CRntString_Destroy(&str); }
 };
 
-// A definition whose qualified id is kept as a string, with named sub-ids looked up in a map
-// (fn_71003327a4, game/UnkSubId_7100fc4b34.h).
-struct UnkSetupNamedDef : GameBBPropDef {
-    u64 field_0x8;
-    UnkQualifiedName name;
-};
-static inline UnkSubId_7100fc4b34 SubId(UnkSetupNamedDef& def, const CStrId& name) {
+static inline UnkSubId_7100fc4b34 SubId(UnkGameManagerNamedDef& def, const CStrId& name) {
     if (!def.name.str || !def.name.str[0])
         fn_7100ae9d7c(&def.name, &def, g_empty_str_id);
     return fn_71003327a4(&def.name, &name);
@@ -354,7 +349,8 @@ void fn_7100faba64(UnkSubareaSetupState* self, CBlackboard* blackboard) {
         return;
     UnkSetupIdText chain(reinterpret_cast<char*>(&GameManagerIdTable()) + 0xd80);
     UnkSetupStr read;
-    bool ok = ReadString(blackboard, fn_71011a2fbc(points), SubId(g_unk_71729ee018, self->name), read.Str());
+    auto& def = reinterpret_cast<UnkGameManagerNamedDef&>(g_unk_71729ee018);
+    bool ok = ReadString(blackboard, fn_71011a2fbc(points), SubId(def, self->name), read.Str());
     if (ok)
         CRntString_Assign(&chain.str, read.Str());
     UnkSetupStrList parts;

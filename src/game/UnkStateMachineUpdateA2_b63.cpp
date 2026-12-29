@@ -4,6 +4,7 @@
 // template of src/game/UnkStateMachineSet_b60.cpp). A machine far into its owner (+0x14978) reads its states
 // array from the owner (UnkSmStatesAt_A2_b63), as the original does.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "base/UnkUpdatedStateMachine.h"
 #include "game/CAIManager/CTunableAIManager.h"
 #include "game/CAbility.h"
 #include "game/CAbilityEnergyWave.h"
@@ -23,28 +24,18 @@
 #include "game/UnkAnimationComponent.h"
 #include "base/reflection/UnkClassGetters.h"
 
-struct UnkSmState_A2_b63 {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10(s32 previous);  // entered
-    virtual void vf_0x18(s32 next);      // left
-    virtual void vf_0x20(f32 dt);        // updated
-    u64 field_0x8;
-    u32 id;
-};
-
 struct UnkSmMachine_A2_b63 {
     virtual void vf_0x0();
     virtual void vf_0x8();
     virtual void vf_0x10();
     virtual void vf_0x18();
-    virtual void vf_0x20(UnkSmState_A2_b63* previous, UnkSmState_A2_b63* next);
-    virtual void vf_0x28(UnkSmState_A2_b63* current, UnkSmState_A2_b63* next);
+    virtual void vf_0x20(base::UnkUpdatedState* previous, base::UnkUpdatedState* next);
+    virtual void vf_0x28(base::UnkUpdatedState* current, base::UnkUpdatedState* next);
 
     u64 field_0x8;
-    UnkSmState_A2_b63* current;
-    UnkSmState_A2_b63* previous;
-    base::UnkCountedArray<UnkSmState_A2_b63*, 16> states;
+    base::UnkUpdatedState* current;
+    base::UnkUpdatedState* previous;
+    base::UnkCountedArray<base::UnkUpdatedState*, 16> states;
     u32 pending;
     bool busy;
 };
@@ -62,9 +53,9 @@ struct UnkSmStatesAt_A2_b63 {
 };
 
 static inline bool FindState_A2_b63(UnkSmMachine_A2_b63* self, UnkSmStatesAt_A2_b63 states,
-                                    u32 id, UnkSmState_A2_b63*& out) {
+                                    u32 id, base::UnkUpdatedState*& out) {
     u8* storage = states.offset ? reinterpret_cast<u8*>(states.owner + states.offset) : self->states.storage;
-    UnkSmState_A2_b63** slot;
+    base::UnkUpdatedState** slot;
     out = base::FindStateSlot(storage, self->states.count, id, slot) ? *slot : nullptr;
     return out != nullptr;
 }
@@ -72,10 +63,10 @@ static inline bool FindState_A2_b63(UnkSmMachine_A2_b63* self, UnkSmStatesAt_A2_
 // Switches to state `id` (the b59 "apply pending" body) and clears the pending id.
 template <u32 None>
 static inline void SwitchState_A2_b63(UnkSmMachine_A2_b63* self, UnkSmStatesAt_A2_b63 states, u32 id,
-                                      UnkSmState_A2_b63* current) {
+                                      base::UnkUpdatedState* current) {
     if (!current || current->id != id) {
-        UnkSmState_A2_b63* found;
-        UnkSmState_A2_b63* next;
+        base::UnkUpdatedState* found;
+        base::UnkUpdatedState* next;
         u32 enter;
         if (FindState_A2_b63(self, states, id, found)) {
             next = found;
@@ -93,7 +84,7 @@ static inline void SwitchState_A2_b63(UnkSmMachine_A2_b63* self, UnkSmStatesAt_A
         self->previous = self->current;
         self->current = found;
         if (enter) {
-            typedef void (*EnteredFn)(UnkSmState_A2_b63*, s32);
+            typedef void (*EnteredFn)(base::UnkUpdatedState*, s32);
             s32 previous_id = self->previous ? self->previous->id : None;
             EnteredFn entered = (*reinterpret_cast<EnteredFn**>(found))[2];
             entered(next, previous_id);
@@ -119,7 +110,7 @@ __attribute__((always_inline)) static inline void Update_A2_b63(UnkSmMachine_A2_
     if (self->pending != None)
         Apply_A2_b63<Last, None>(self, states);
     u32 i = 0;
-    while (UnkSmState_A2_b63* current = self->current) {
+    while (base::UnkUpdatedState* current = self->current) {
         current->vf_0x20(dt);
         if (self->pending == None)
             break;
@@ -273,7 +264,7 @@ void CAbilityShinespark_RequestState2(UnkSmAbility3_A2_b63*);
 void CAbilityShinespark_UpdateModelUpdaterPulse(UnkSmAbility3_A2_b63*, f32);
 
 void fn_7100328784(UnkSmAbility3_A2_b63* self, f32 dt) {
-    UnkSmState_A2_b63* current = self->machine.current;
+    base::UnkUpdatedState* current = self->machine.current;
     if (current && (u32)(current->id - 1) <= 1) {
         UnkSmActor_A2_b63* actor = self->owner->actor;
         if (actor && fn_710117b348(actor->animation, fn_7100c0fe98()) && actor->field_0x208 &&
@@ -306,7 +297,7 @@ void fn_7100328784(UnkSmAbility3_A2_b63* self, f32 dt) {
             }
         }
         Update_A2_b63<5, 6>(&self->machine, dt);
-        UnkSmState_A2_b63* now = self->machine.current;
+        base::UnkUpdatedState* now = self->machine.current;
         if (!now || now->id != 1)
             CAbilityShinespark_UpdateModelUpdaterPulse(self, dt);
     }
@@ -347,7 +338,7 @@ static inline bool InTrack_A2_b63(const base::reflection::CClass* (*cls)()) {
 // TrackFirst: states 4 and 9 test the track before the blocked flag.
 template <u32 Offset, bool TrackFirst>
 static inline void Grab_A2_b63(UnkSmGrab_A2_b63<Offset>* self) {
-    UnkSmState_A2_b63* current = self->machine.current;
+    base::UnkUpdatedState* current = self->machine.current;
     if (!current)
         return;
     switch (current->id) {
@@ -480,7 +471,7 @@ void fn_710048758c(UnkSmLinked_A2_b63<0x80>* self) {
 
 // CCentralUnitCannonAIComponent's unit again (machine +0x14978): in states 3-5, request state 4.
 bool fn_71003fc314(UnkSmOwner_A2_b63<0x14978>* self) {
-    UnkSmState_A2_b63* current = self->machine.current;
+    base::UnkUpdatedState* current = self->machine.current;
     if (current && (u32)(current->id - 3) <= 2) {
         char* owner = reinterpret_cast<char*>(self);
         // the states' address comes from the owner's base, not from the machine's address (self + 0x14978)

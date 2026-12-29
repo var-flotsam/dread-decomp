@@ -6,8 +6,8 @@
 #include "base/math/CVector.h"
 #include "game/CAbilityShinespark.h"
 #include "game/CCharacterMovement.h"
-#include "game/UnkAssignedSlot.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkHitRef_l59aec4.h"
 #include "game/UnkMatrix44_7100078c9c.h"
 #include "game/UnkTU365.h"
 #include "game/UnkTU54.h"
@@ -18,23 +18,6 @@
 #include "types.h"
 
 using base::math::CVector2D;
-
-// A reference to a counted object, released when the count drops to zero; assigned out of line.
-struct UnkDropRef_l93ff08 {
-    base::RefCounted* ptr;
-
-    UnkDropRef_l93ff08() : ptr(nullptr) {}
-    ~UnkDropRef_l93ff08() {
-        if (base::RefCounted* p = ptr) {
-            if (--p->ref_count == 0)
-                p->Delete();
-        }
-    }
-    UnkDropRef_l93ff08& operator=(const UnkDropRef_l93ff08& other) {
-        fn_71002a5d1c(reinterpret_cast<UnkAssignedSlot*>(this), reinterpret_cast<const UnkAssignedSlot*>(&other));
-        return *this;
-    }
-};
 
 struct UnkDropVec_l93ff08 {
     f32 x, y, z;
@@ -50,8 +33,8 @@ struct UnkDropVec_l93ff08 {
 
 // A collision hit (0x48 bytes); `fraction` is how far along the sweep it lies.
 struct UnkDropHit_l93ff08 {
-    UnkDropRef_l93ff08 object;
-    UnkDropRef_l93ff08 field_0x8;
+    UnkHitRef_l59aec4 object;
+    UnkHitRef_l59aec4 field_0x8;
     s32 id;
     UnkDropVec_l93ff08 point;
     UnkDropVec_l93ff08 field_0x20;

@@ -11,6 +11,7 @@
 #include "base/UnkPathIdsFromText.h"
 #include "base/UnkStrIdPathPair.h"
 #include "base/global/CRntVector.h"
+#include "game/GUI/UnkPopUpService_b5fde0.h"
 #include "game/UnkIngameMenuMsg.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CRntString.h"
@@ -47,6 +48,7 @@
 #include "game/UnkTU46.h"
 #include "game/nn/time.h"
 #include "game/sound/SGUISoundEventsSelector.h"
+#include "game_s2/UnkRefObject.h"
 #include "types.h"
 
 using base::global::CFilePathStrId;
@@ -85,23 +87,6 @@ struct UnkComposition {
 struct UnkFlagRef {
     u8 unk_0x0[0x10];
     UnkComposition* holder;
-};
-struct UnkPlacedObj {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10();
-    virtual void vf_0x18();
-    virtual void vf_0x20();
-    virtual void vf_0x28();
-    virtual void vf_0x30();
-    virtual void vf_0x38();
-    virtual void vf_0x40();
-    virtual void vf_0x48();
-    virtual void vf_0x50();
-    virtual void vf_0x58();
-    virtual void vf_0x60();
-    virtual bool vf_0x68();
-    virtual void vf_0x70();
 };
 struct UnkObject_b2de48 {
     void** vtable;
@@ -198,7 +183,9 @@ static inline UnkComposition* GetHolder(void* p) {
 }
 
 // The game manager's object at 0x498.
-static inline UnkPlacedObj* Placed() { return static_cast<UnkPlacedObj*>(g_unk_7101d47310->field_0x498); }
+static inline UnkPopUpService_b5fde0* Placed() {
+    return static_cast<UnkPopUpService_b5fde0*>(g_unk_7101d47310->field_0x498);
+}
 
 static inline UnkMissionLog_b2de48* GetMissionLog(UnkObjRef* ref) {
     UnkObject_b2de48* obj = ref ? ref->obj : nullptr;
@@ -245,7 +232,7 @@ void CIngameMenu_EnterSamusMenuState(UnkStateOwner* self) {
         fn_7100b2cc40(self);
     self->current = self->field_0x2c0;
     ResetParams();
-    UnkPlacedObj* placed = Placed();
+    UnkPopUpService_b5fde0* placed = Placed();
     if (!placed->vf_0x68()) {
         placed->vf_0x70();
         RecordFlag<&UnkGameManager::field_0x2258>(&self->field_0x2dd);
@@ -269,7 +256,7 @@ void CIngameMenu_EnterConfigMenuState(UnkStateOwner* self) {
     }
     self->field_0x2e4 = 1;
     ResetParams();
-    UnkPlacedObj* placed = Placed();
+    UnkPopUpService_b5fde0* placed = Placed();
     if (!placed->vf_0x68()) {
         placed->vf_0x70();
         fn_7100fc9d78(g_unk_717275c380, &g_unk_71729f0178, self->current);
@@ -288,7 +275,7 @@ void CIngameMenu_EnterConfigMenuState(UnkStateOwner* self) {
 static inline void UndoFlags(UnkStateOwner* self) {
     if (!self->field_0x279)
         return;
-    UnkPlacedObj* placed = Placed();
+    UnkPopUpService_b5fde0* placed = Placed();
     if (placed->vf_0x68()) {
         placed->vf_0x70();
         if (self->field_0x2dd)
@@ -378,7 +365,7 @@ void fn_7100b2dad0(UnkStateOwner* self) {
         }
         self->field_0x2e4 = 1;
     }
-    UnkPlacedObj* placed = Placed();
+    UnkPopUpService_b5fde0* placed = Placed();
     if (!placed->vf_0x68()) {
         placed->vf_0x70();
         RecordFlag<&UnkGameManager::field_0x2258>(&self->field_0x2dd);
@@ -486,7 +473,7 @@ void CIngameMenu_ExitSamusMenuState(UnkStateOwner* self) {
     if (!self->field_0x279)
         return;
     fn_7100e9b4b0(g_unk_7101d47310->field_0x2228);
-    UnkPlacedObj* placed = Placed();
+    UnkPopUpService_b5fde0* placed = Placed();
     if (placed && placed->vf_0x68())
         placed->vf_0x70();
     fn_7100fc9d78(g_unk_717275c380, &g_unk_71729f0180, self);
@@ -586,7 +573,7 @@ void fn_7100b2e3b8(UnkStateOwner* self) {
     if (!self->field_0x279)
         return;
     fn_7100e9b4b0(g_unk_7101d47310->field_0x2228);
-    UnkPlacedObj* placed = Placed();
+    UnkPopUpService_b5fde0* placed = Placed();
     if (placed && placed->vf_0x68())
         placed->vf_0x70();
     fn_7100fc9d78(g_unk_717275c380, &g_unk_71729f0180, self);
@@ -686,18 +673,11 @@ struct UnkPtrArray_b2de48 : base::global::CRntVector<void*> {
     ~UnkPtrArray_b2de48() { Free(); }
 };
 
-// A reference-counted handle released through vf_0x10.
-struct UnkHandleObj_b2de48 {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10();
-    s32 ref_count;
-};
 struct UnkHandle_b2de48 {
-    UnkHandleObj_b2de48* ptr = nullptr;
+    UnkRefObject* ptr = nullptr;
 
     ~UnkHandle_b2de48() {
-        if (UnkHandleObj_b2de48* p = ptr) {
+        if (UnkRefObject* p = ptr) {
             if (--p->ref_count == 0)
                 p->vf_0x10();
         }
@@ -786,8 +766,8 @@ void fn_7100b2e978(UnkStateOwner* self, const UnkInputEvent* event) {
         return;
     switch (self->field_0x2e0) {
     case 1: {
-        UnkPlacedObj* placed = Placed();
-        if (!placed || !fn_710118a8d0(placed))
+        UnkPopUpService_b5fde0* placed = Placed();
+        if (!placed || !fn_710118a8d0(reinterpret_cast<UnkPlacedObj*>(placed)))
             return;
         if (g_unk_71726bc570->field_0xb8)
             fn_7100b2eaac(self, 8, false, true);
