@@ -2,7 +2,6 @@
 // (each a vtable'd object holding callback slot arrays and small reset-on-destroy records) and a
 // last record, then runs the base destructor.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
-#include "base/reflection/UnkReflCast.h"
 #include "game/CAbilityGhostAura.h"
 #include "game/CSamusMovementState/CParams.h"
 #include "game/UnkListener.h"
@@ -11,23 +10,13 @@
 #include "game/UnkTU1449.h"
 #include "game/UnkTU1452.h"
 #include "game/UnkTU1454.h"
+#include "game/UnkValueEventBase.h"
+#include "game/UnkVtableRecord_0x28.h"
 #include "game_s2/WeakHandle.h"
 #include "types.h"
 
-// The common base: a vtable and a member at +0x18 (0x30 bytes).
-struct UnkEventBase {
-    void* vtable;
-    u8 pad_0x8[0x10];
-    base::reflection::UnkReflValue field_0x18;
-
-    void DestroyBase(void** vt) {
-        vtable = vt + 2;
-        fn_71000a1c60(&field_0x18);
-    }
-};
-
 // Eight callback slots after the base (0x70 bytes).
-struct UnkSlots_99a084 : UnkEventBase {
+struct UnkSlots_99a084 : UnkValueEventBase {
     void* slots[8];
 
     void Destroy(void** vt) {
@@ -43,35 +32,19 @@ struct UnkSlots_99a084 : UnkEventBase {
     }
 };
 
-// A small record with its own vtable (0x28 bytes).
-struct UnkRecord_99a084 {
-    void* vtable;
-    u8 pad_0x8[0x8];
-    void* field_0x10;
-    void* field_0x18;
-    u32 field_0x20;
-
-    void Destroy(void** vt) {
-        vtable = vt + 2;
-        field_0x10 = nullptr;
-        field_0x18 = nullptr;
-        field_0x20 = 0;
-    }
-};
-
 extern void* g_unk_7101a86c60[];
 extern void* g_unk_7101a86e28[];
 
 struct UnkObj_710099a084 {
     void* vtable;
     u8 pad_0x8[0x180];
-    UnkRecord_99a084 field_0x188;
+    UnkVtableRecord_0x28 field_0x188;
     u8 pad_0x1b0[0x88];
-    UnkEventBase field_0x238;
-    UnkEventBase field_0x268;
-    UnkRecord_99a084 field_0x298;
+    UnkValueEventBase field_0x238;
+    UnkValueEventBase field_0x268;
+    UnkVtableRecord_0x28 field_0x298;
     u8 pad_0x2c0[0x88];
-    UnkRecord_99a084 field_0x348;
+    UnkVtableRecord_0x28 field_0x348;
     u8 pad_0x370[0x88];
     UnkSlots_99a084 field_0x3f8;
     UnkSlots_99a084 field_0x468;
@@ -79,8 +52,8 @@ struct UnkObj_710099a084 {
     UnkSlots_99a084 field_0x548;
     UnkSlots_99a084 field_0x5b8;
     u8 pad_0x628[0x38];
-    UnkEventBase field_0x660;
-    UnkRecord_99a084 field_0x690;
+    UnkValueEventBase field_0x660;
+    UnkVtableRecord_0x28 field_0x690;
     u8 pad_0x6b8[0x88];
     UnkSlots_99a084 field_0x740;
     UnkSlots_99a084 field_0x7b0;
@@ -88,8 +61,8 @@ struct UnkObj_710099a084 {
     u8 pad_0x890[0x28];
     UnkListener field_0x8b8;
     u8 pad_0x8d8[0x8];
-    UnkEventBase field_0x8e0;
-    UnkRecord_99a084 field_0x910;
+    UnkValueEventBase field_0x8e0;
+    UnkVtableRecord_0x28 field_0x910;
     u8 pad_0x938[0x90];
     UnkSlots_99a084 field_0x9c8;
     UnkSlots_99a084 field_0xa38;

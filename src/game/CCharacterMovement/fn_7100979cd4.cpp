@@ -5,42 +5,20 @@
 #include "base/math/Matrix44.h"
 #include "base/global/CRntVector.h"
 #include "base/math/CVector.h"
+#include "base/math/UnkPlainPoint2D.h"
 #include "game/CCharClassAIComponent.h"
 #include "game/UnkNavMeshHit.h"
 #include "game/UnkNavMeshManager.h"
+#include "game/UnkNavProbeResult.h"
 #include "game/UnkTU362.h"
 #include "game/UnkTU55.h"
+#include "game/navmesh/UnkNavProbeSegment.h"
 #include "types.h"
 
 using base::math::CVector2D;
 using base::math::CVector3D;
 
 struct UnkSource_7100286798;
-
-struct UnkProbePoint_l979cd4 {
-    f32 x;
-    f32 y;
-    UnkProbePoint_l979cd4(f32 x_, f32 y_) : x(x_), y(y_) {}
-};
-
-struct UnkProbeSegment_l979cd4 {
-    UnkProbePoint_l979cd4 start;
-    UnkProbePoint_l979cd4 end;
-    UnkProbePoint_l979cd4 delta;
-    UnkProbeSegment_l979cd4(const UnkProbePoint_l979cd4& s, const UnkProbePoint_l979cd4& e)
-        : start(s), end(e), delta(e.x - s.x, e.y - s.y) {}
-};
-
-// fn_7100ebfa7c's result: no cell (0xffff), no side (0xff), points cleared.
-struct UnkProbeResult_l979cd4 {
-    u16 cell;
-    u8 side;
-    UnkProbePoint_l979cd4 points[5];
-    f32 distance;
-    UnkProbeResult_l979cd4()
-        : cell(0xffff), side(0xff),
-          points{{0.0f, 0.0f}, {0.0f, 0.0f}, {0.0f, 0.0f}, {0.0f, 0.0f}, {0.0f, 0.0f}}, distance(0.0f) {}
-};
 
 struct UnkProbeNavSource_l979cd4 {
     u8 pad_0x0[0x1610];
@@ -120,10 +98,10 @@ UnkNavMeshHit fn_7100979cd4(UnkProbeMovement_l979cd4* self, const CVector3D* pos
         halfWidth = (collider->max - collider->min) * 0.5f;
     }
 
-    UnkProbePoint_l979cd4 start(from.x - dir.x, from.y - dir.y);
-    UnkProbePoint_l979cd4 end(from.x + dir.x * 4000.0f, from.y + dir.y * 4000.0f);
-    UnkProbeSegment_l979cd4 segment(start, end);
-    UnkProbeResult_l979cd4 result;
+    UnkPlainPoint2D start(from.x - dir.x, from.y - dir.y);
+    UnkPlainPoint2D end(from.x + dir.x * 4000.0f, from.y + dir.y * 4000.0f);
+    UnkNavProbeSegment segment(start, end);
+    UnkNavProbeResult result;
     if (fn_7100ebfa7c(NavMeshManager(), reinterpret_cast<const UnkSweep2D*>(&segment), reinterpret_cast<Result*>(&result),
                       halfWidth, flags, -1.0f)) {
         hit.cell = result.cell;

@@ -4,26 +4,14 @@
 #include "game/UnkContact2D.h"
 #include "game/UnkTU109.h"
 #include "game/logic/collision/UnkColliderResult.h"
+#include "game/logic/collision/UnkHitQueryOf.h"
+#include "game/logic/collision/UnkPolygonLeafHit.h"
+#include "game/logic/collision/UnkPolygonTreeNode.h"
 #include "game/malloc.h"
 #include "types.h"
 
 struct UnkPolygon2D;
 struct UnkBox2D;
-
-struct UnkLeafHit_ld6675c {
-    const UnkPolygon2D* polygon;
-    u32 handle;
-    UnkContact2D point;
-
-    // The contact is taken by value and stored word by word.
-    UnkLeafHit_ld6675c(const UnkPolygon2D* p, u32 h, UnkContact2D c)
-        : polygon(p), handle(h), point{{c.point.x, c.point.y, c.point.z},
-                                       {c.normal_a.x, c.normal_a.y, c.normal_a.z},
-                                       {c.normal_b.x, c.normal_b.y, c.normal_b.z},
-                                       c.param,
-                                       c.flags} {}
-};
-static_assert(sizeof(UnkLeafHit_ld6675c) == 0x38, "UnkLeafHit_ld6675c layout");
 
 // The contacts the edge test finds: the pair tests' UnkContactBuffer<2> (game/malloc.h declares it).
 struct UnkContactList_ld6675c {
@@ -36,46 +24,24 @@ struct UnkContactList_ld6675c {
 
 bool fn_710012b2c0(const void* b, const UnkBox2D* a, UnkContactBuffer<2>* out, bool flag);
 
-// The query as the walk sees it: the sink's third virtual takes the hit by reference.
-struct UnkHitQuery_ld6675c {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual UnkColliderResult vf_0x10(const UnkLeafHit_ld6675c& hit);
-    u8 pad_0x8[0x10];
-    const void* field_0x18;
-    void* field_0x20;
-};
-
-struct UnkTreeNode_d636d8 {
-    f32 min_x, min_y;
-    f32 max_x, max_y;
-    s32 next;
-};
+struct UnkTreeNode_d636d8;
 
 template <class G, class E>
 struct UnkLeafVisitor;  // src/game/logic/collision/CPolygonCollectionShape.cpp
 
-// The visitor as this walk uses it.
-template <class G, class E>
-struct UnkLeafView_ld6675c {
-    const G* shape;
-    E extra;
-    UnkHitQuery_ld6675c* query;
-    UnkColliderResult result;
-};
-
-static inline u32 LeafHandle(const UnkTreeNode_d636d8* node) {
+static inline u32 LeafHandle(const UnkPolygonTreeNode* node) {
     return node->next < 0 ? (u32)node->next & 0x7ffffff : 0xfffffff;
 }
 
 // The sink's answer to a hit.
-inline u32 Report(UnkHitQuery_ld6675c* query, const UnkLeafHit_ld6675c& hit) {
+static inline u32 Report(UnkHitQueryOf<UnkPolygonLeafHit>* query, const UnkPolygonLeafHit& hit) {
     return query->vf_0x10(hit).bits;
 }
 
 // False when the walk is to stop.
-bool fn_7100d6675c(UnkLeafVisitor<UnkBox2D, bool>* visitor, const UnkTreeNode_d636d8* node) {
-    auto* self = reinterpret_cast<UnkLeafView_ld6675c<UnkBox2D, bool>*>(visitor);
+bool fn_7100d6675c(UnkLeafVisitor<UnkBox2D, bool>* visitor, const UnkTreeNode_d636d8* leaf) {
+    const UnkPolygonTreeNode* node = reinterpret_cast<const UnkPolygonTreeNode*>(leaf);
+    auto* self = reinterpret_cast<UnkPolygonLeafView<UnkBox2D, bool>*>(visitor);
     UnkContactList_ld6675c found;
     found.count = 0;
     bool hit;
@@ -87,7 +53,7 @@ bool fn_7100d6675c(UnkLeafVisitor<UnkBox2D, bool>* visitor, const UnkTreeNode_d6
     if (hit) {
         for (const UnkContact2D* contact = found.begin();
              !(self->result.bits & 2) && contact != found.end(); ++contact) {
-            UnkHitQuery_ld6675c* query = self->query;
+            UnkHitQueryOf<UnkPolygonLeafHit>* query = self->query;
             u32 answer;
             if (!query->field_0x20) {
                 answer = 3;
@@ -95,7 +61,7 @@ bool fn_7100d6675c(UnkLeafVisitor<UnkBox2D, bool>* visitor, const UnkTreeNode_d6
                 auto* pool = reinterpret_cast<UnkPool_0x48*>(const_cast<void*>(query->field_0x18));
                 const auto* polygon =
                     reinterpret_cast<const UnkPolygon2D*>(ResolveHandleToPoolSlot(pool, LeafHandle(node)));
-                answer = Report(query, UnkLeafHit_ld6675c(polygon, LeafHandle(node), *contact));
+                answer = Report(query, UnkPolygonLeafHit(polygon, LeafHandle(node), *contact));
             }
             self->result.bits |= answer;
         }

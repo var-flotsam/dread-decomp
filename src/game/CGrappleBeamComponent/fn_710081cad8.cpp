@@ -5,7 +5,7 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CDroppableComponent.h"
 #include "game/CGrappleBeamComponent.h"
-#include "game/UnkRecord.h"
+#include "game/UnkHitRecordList.h"
 #include "game/UnkTU1119.h"
 #include "game/UnkTU1376.h"
 #include "game_s2/WeakHandle.h"
@@ -13,11 +13,7 @@
 extern void* g_unk_7101a86478[];
 extern void* g_unk_7101a85cd8[];
 
-struct __attribute__((packed)) UnkSelf_81cad8 {
-    void** vtable;
-    u32 field_0x8;
-    UnkRecord field_0xc[1];
-};
+struct UnkSelf_81cad8;  // a UnkHitRecordList
 
 static inline void Release(UnkRefObject* p) {
     if (p && --p->ref_count == 0)
@@ -25,55 +21,61 @@ static inline void Release(UnkRefObject* p) {
 }
 
 void fn_710081cad8(UnkSelf_81cad8* self) {
-    self->vtable = g_unk_7101a75548 + 2;
-    for (u64 i = 0; i < self->field_0x8; i++) {
-        Release(self->field_0xc[i].field_0x8);
-        Release(self->field_0xc[i].field_0x0);
+    auto* list = reinterpret_cast<UnkHitRecordList*>(self);
+    list->vtable = g_unk_7101a75548 + 2;
+    for (u64 i = 0; i < list->field_0x8; i++) {
+        Release(list->field_0xc[i].field_0x8);
+        Release(list->field_0xc[i].field_0x0);
     }
-    self->field_0x8 = 0;
+    list->field_0x8 = 0;
 }
 
 void fn_71008da4f0(UnkSelf_81cad8* self) {
-    self->vtable = g_unk_7101a7eae0 + 2;
-    for (u64 i = 0; i < self->field_0x8; i++) {
-        Release(self->field_0xc[i].field_0x8);
-        Release(self->field_0xc[i].field_0x0);
+    auto* list = reinterpret_cast<UnkHitRecordList*>(self);
+    list->vtable = g_unk_7101a7eae0 + 2;
+    for (u64 i = 0; i < list->field_0x8; i++) {
+        Release(list->field_0xc[i].field_0x8);
+        Release(list->field_0xc[i].field_0x0);
     }
-    self->field_0x8 = 0;
+    list->field_0x8 = 0;
 }
 
 void fn_710097e418(UnkSelf_81cad8* self) {
-    self->vtable = g_unk_7101a85cd8 + 2;
-    for (u64 i = 0; i < self->field_0x8; i++) {
-        Release(self->field_0xc[i].field_0x8);
-        Release(self->field_0xc[i].field_0x0);
+    auto* list = reinterpret_cast<UnkHitRecordList*>(self);
+    list->vtable = g_unk_7101a85cd8 + 2;
+    for (u64 i = 0; i < list->field_0x8; i++) {
+        Release(list->field_0xc[i].field_0x8);
+        Release(list->field_0xc[i].field_0x0);
     }
-    self->field_0x8 = 0;
+    list->field_0x8 = 0;
 }
 
 void fn_710098caac(UnkSelf_81cad8* self) {
-    self->vtable = g_unk_7101a86478 + 2;
-    for (u64 i = 0; i < self->field_0x8; i++) {
-        Release(self->field_0xc[i].field_0x8);
-        Release(self->field_0xc[i].field_0x0);
+    auto* list = reinterpret_cast<UnkHitRecordList*>(self);
+    list->vtable = g_unk_7101a86478 + 2;
+    for (u64 i = 0; i < list->field_0x8; i++) {
+        Release(list->field_0xc[i].field_0x8);
+        Release(list->field_0xc[i].field_0x0);
     }
-    self->field_0x8 = 0;
+    list->field_0x8 = 0;
 }
 
 void fn_7100700d58(UnkSelf_81cad8* self) {
-    self->vtable = g_unk_7101a6ba70 + 2;
-    for (u64 i = 0; i < self->field_0x8; i++) {
-        Release(self->field_0xc[i].field_0x8);
-        Release(self->field_0xc[i].field_0x0);
+    auto* list = reinterpret_cast<UnkHitRecordList*>(self);
+    list->vtable = g_unk_7101a6ba70 + 2;
+    for (u64 i = 0; i < list->field_0x8; i++) {
+        Release(list->field_0xc[i].field_0x8);
+        Release(list->field_0xc[i].field_0x0);
     }
-    self->field_0x8 = 0;
+    list->field_0x8 = 0;
 }
 
 void fn_71007bafa8(UnkSelf_81cad8* self) {
-    self->vtable = g_unk_7101a70eb0 + 2;
-    for (u64 i = 0; i < self->field_0x8; i++) {
-        Release(self->field_0xc[i].field_0x8);
-        Release(self->field_0xc[i].field_0x0);
+    auto* list = reinterpret_cast<UnkHitRecordList*>(self);
+    list->vtable = g_unk_7101a70eb0 + 2;
+    for (u64 i = 0; i < list->field_0x8; i++) {
+        Release(list->field_0xc[i].field_0x8);
+        Release(list->field_0xc[i].field_0x0);
     }
-    self->field_0x8 = 0;
+    list->field_0x8 = 0;
 }
