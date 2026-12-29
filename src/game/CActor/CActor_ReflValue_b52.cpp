@@ -5,6 +5,7 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/CountedRef.h"
 #include "base/reflection/UnkReflValue.h"
+#include "game/UnkResolvedLink.h"
 #include "game_s2/WeakHandle.h"
 #include "types.h"
 
@@ -25,15 +26,10 @@ struct UnkActorRef_b52 {
     }
 };
 
-struct UnkActorHolder_b52 {
-    u8 pad_0x0[0x8];
-    u8 source[0x28];
-    u32 state;
-    u32 pad_0x34;
-    base::CountedRef handle;
-};
+struct UnkActorHolder_b52;  // a UnkResolvedLink
 
-UnkReflValue fn_710023b068(UnkActorHolder_b52* holder) {
+UnkReflValue fn_710023b068(UnkActorHolder_b52* self) {
+    auto* holder = reinterpret_cast<UnkResolvedLink<void>*>(self);
     if (holder->state == 1) {
         {
             UnkRefPtr fresh = fn_710023b580(holder->source);

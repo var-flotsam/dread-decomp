@@ -3,17 +3,12 @@
 // (+0x454) are positive or the meter at +0x10 of +0xe8 of +0xc0 is full (+0x44 >= +0x40), else false.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CAbilityGhostAura.h"
+#include "reflected/CSpecialEnergyComponent.h"
 #include "types.h"
-
-struct UnkGhostAuraMeter_b66a2 {
-    u8 pad_0x0[0x40];
-    f32 max;
-    f32 value;
-};
 
 struct UnkGhostAuraMeterHolder_b66a2 {
     u8 pad_0x0[0x10];
-    UnkGhostAuraMeter_b66a2* meter;
+    CSpecialEnergyComponent* meter;
 };
 
 struct UnkGhostAuraOwner_b66a2 {
@@ -55,11 +50,11 @@ bool fn_71003091a0(UnkGhostAura_b66a2* self) {
         if (!meters) {
             return false;
         }
-        UnkGhostAuraMeter_b66a2* meter = meters->meter;
+        CSpecialEnergyComponent* meter = meters->meter;
         if (!meter) {
             return false;
         }
-        if (!(meter->value >= meter->max)) {
+        if (!(meter->fEnergy >= meter->fMaxEnergy)) {
             return false;
         }
     }

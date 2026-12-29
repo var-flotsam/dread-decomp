@@ -7,6 +7,7 @@
 #include "base/reflection/CClass.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "game/UnkTU85.h"
+#include "game/UnkTypedValue.h"
 #include "types.h"
 
 using base::global::CRntFile;
@@ -21,14 +22,8 @@ struct UnkFlagsetType_b0068 {
     u64 size;  // 0x18
 };
 
-// A value's type and where it is.
-struct UnkFlagsetValue_b0068 {
-    const CType* type;
-    void* value;
-};
-
 static inline bool Set(UnkReflField* field, const UnkReflFieldObject* obj, const CType* type, void* bits) {
-    UnkFlagsetValue_b0068 value = {type, bits};
+    UnkTypedValue value = {type, bits};
     return SetReflectedFieldValue(field, obj, reinterpret_cast<UnkReflValueArg*>(&value));
 }
 

@@ -4,31 +4,20 @@
 // state 2 a pair of pointers) and, when the value at +8 is set, takes state 2 with the holder and
 // that value. The reset is that of src/base/animation/CBlendSpaceResource/fn_710000c2c0.cpp.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
-#include "base/core/CAsset.h"
 #include "base/global/CStrId.h"
 #include "base/global/UnkTwoStepStrId.h"
+#include "game/UnkResourceRef_l1757f4.h"
 #include "game/navmesh/CDynamicSmartLinkGroup.h"
 #include "types.h"
 
 using base::global::StringPoolEntry;
 using base::global::StringPool;
 
-struct UnkCountedPtr_b42a1 {
-    base::core::CAsset* ptr;
-
-    ~UnkCountedPtr_b42a1() {
-        if (base::core::CAsset* p = ptr) {
-            if (--p->ref_count == 0)
-                fn_710001737c(p);
-        }
-    }
-};
-
 template <u32 Skip>
 struct UnkIdRef_b42a1 {
     u8 unk_0x0[Skip];
     UnkPathIdTwoStep id;
-    UnkCountedPtr_b42a1 ref;
+    UnkResourceRef_l1757f4 ref;
 };
 
 struct UnkPtrPair_b42a1 {
