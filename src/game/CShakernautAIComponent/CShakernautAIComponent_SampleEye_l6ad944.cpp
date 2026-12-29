@@ -13,6 +13,7 @@
 #include "game/CAnimationComponent.h"
 #include "game/UnkActor.h"
 #include "game/UnkAnimationComponent.h"
+#include "game/UnkShakernautAI_l6a6eac.h"
 #include "game/UnkTU1730.h"
 #include "game/UnkTU57.h"
 #include "types.h"
@@ -34,10 +35,7 @@ struct UnkShakernautTrack_l6ad944 {
     UnkShakernautAnimation_l6ad944* animation;  // 0x38
 };
 
-struct UnkShakernautAI_l6ad944 {
-    u8 pad_0x0[0x30];
-    UnkActor* owner;  // 0x30
-};
+struct UnkShakernautAI_l6ad944;
 
 static inline AnimTimeRef AbsoluteFrames(f32 value) {
     AnimTimeRef at = {kAnimTimeAbsolute, kAnimTimeFrames, value};
@@ -56,7 +54,8 @@ static inline void Send(void* target, UnkSendWord_l6ad944 mode, const ActionBlen
     CAnimationComponent_SendActionToTrack(target, hash, track, &mode, &blend, &at, &mask);
 }
 
-void fn_71006ad944(UnkShakernautAI_l6ad944* self) {
+void fn_71006ad944(UnkShakernautAI_l6ad944* component) {
+    auto* self = reinterpret_cast<UnkShakernautAI_l6a6eac*>(component);
     if (g_unk_7172706401)
         return;
     if (!self->owner->field_0x220)

@@ -13,6 +13,7 @@
 #include "game/UnkActor.h"
 #include "game/UnkAttack.h"
 #include "game/UnkCollisionRecord.h"
+#include "game/UnkShakernautAI_l6a6eac.h"
 #include "game_s2/WeakHandle.h"
 #include "types.h"
 
@@ -24,16 +25,6 @@ u32 fn_71006a9a5c();
 
 extern const u64 g_unk_710164a660;
 extern CStrId g_unk_7172705cf0 __attribute__((visibility("hidden")));
-
-struct UnkShakernautFacing_l6a71f0 {
-    f32 x;
-    f32 y;
-};
-
-struct UnkShakernautAI_l6a71f0 : ReflectedObject {
-    u8 pad_0x8[0x14810 - 0x8];
-    UnkShakernautFacing_l6a71f0 facing;  // 0x14810
-};
 
 struct UnkShakernautOwner_l6a71f0 {
     u8 pad_0x0[0x220];
@@ -88,10 +79,10 @@ void fn_71006a71f0(UnkShakernautLaserAttack_l6a71f0* self) {
     fn_71003608ac(reinterpret_cast<UnkAttackBase*>(self));
     self->step = 0;
     ReflectedObject* ai = self->owner->ai;
-    UnkShakernautAI_l6a71f0* shakernaut =
-        fn_710009d50c(ai->refl_GetDynamicClass(), fn_71006ad0a4()) ? static_cast<UnkShakernautAI_l6a71f0*>(ai)
+    UnkShakernautAI_l6a6eac* shakernaut =
+        fn_710009d50c(ai->refl_GetDynamicClass(), fn_71006ad0a4()) ? static_cast<UnkShakernautAI_l6a6eac*>(ai)
                                                                    : nullptr;
-    UnkShakernautFacing_l6a71f0* facing = &shakernaut->facing;
+    const base::math::CVector2D* facing = &shakernaut->facing;
     self->side = facing->x + facing->y * 0.0f > 0.0f ? 2 : 1;
     fn_710117364c(self->owner->model_updater, &g_unk_710164a660,
                   reinterpret_cast<UnkGrappleAnswer_b50*>(self->grapple_answer));

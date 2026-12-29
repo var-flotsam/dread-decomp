@@ -11,6 +11,7 @@
 #include "game/UnkGameManager.h"
 #include "game/UnkGameManagerIdTable.h"
 #include "game/UnkLavaDropsShape_A2_b71.h"
+#include "game/UnkShakernautAI_l6a6eac.h"
 #include "game/UnkTU1501.h"
 #include "game/UnkXformNode.h"
 #include "game/logic/collision/CCircleShape2D.h"
@@ -19,12 +20,6 @@
 
 using base::global::CStrId;
 using base::math::Vector3;
-
-struct UnkShakernautAI_l6a6eac;
-struct UnkShakernautAI_l6af438 {
-    u8 pad_0x0[0x30];
-    UnkActor* owner;  // 0x30
-};
 
 __attribute__((visibility("hidden"))) extern const u8 g_unk_710164a68c[];
 
@@ -71,8 +66,7 @@ static inline bool IsAheadBelow(UnkActor* actor, const Vector3& position, const 
 }
 
 bool fn_71006af438(UnkShakernautAI_l6a6eac* ai, const Vector3* from, bool* out) {
-    UnkShakernautAI_l6af438* self = reinterpret_cast<UnkShakernautAI_l6af438*>(ai);
-    UnkActor* target = fn_7100d7c990(self->owner);
+    UnkActor* target = fn_7100d7c990(ai->owner);
     if (UnkGameManagerSub_0x608* sub = g_unk_7101d47310->field_0x608) {
         void* tree = sub->field_0x820;
         if (!target || !tree)
@@ -83,8 +77,8 @@ bool fn_71006af438(UnkShakernautAI_l6a6eac* ai, const Vector3* from, bool* out) 
         Vector3 position = Position(target);
         void* movement = target->field_0x208;
         UnkActor* other;
-        if (movement && fn_71009e12d0(movement) && (other = fn_7100d7c990(self->owner)) &&
-            IsAheadBelow(other, position, Position(self->owner)))
+        if (movement && fn_71009e12d0(movement) && (other = fn_7100d7c990(ai->owner)) &&
+            IsAheadBelow(other, position, Position(ai->owner)))
             at_position = false;
         else
             at_position = true;

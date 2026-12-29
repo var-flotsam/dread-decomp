@@ -11,6 +11,7 @@
 #include "game/CEnemyMovement.h"
 #include "game/CShakernautDoubleGroundShockAttack.h"
 #include "game/UnkActor.h"
+#include "game/UnkShakernautAI_l6a6eac.h"
 #include "game/UnkShakernautShockAttack_l6a5258.h"
 #include "game/UnkVec3fOps.h"
 #include "game_s2/UnkParams.h"
@@ -49,11 +50,6 @@ struct UnkMovement_l6a45e8 : ReflectedObject {
     u8 inverted;  // 0xa0c
 };
 static_assert(__builtin_offsetof(UnkMovement_l6a45e8, inverted) == 0xa0c, "layout");
-
-struct UnkShakernautAI_l6a45e8 : ReflectedObject {
-    u8 pad_0x8[0x14810 - 0x8];
-    CVector2D facing;  // 0x14810
-};
 
 // The kind-5 parameter block with its direction set.
 struct UnkTurnParams_l6a45e8 {
@@ -172,7 +168,7 @@ void fn_71006a45e8(UnkShakernautShockAttack_l6a5258* self, u32 state) {
             UnkTurnParams_l6a45e8 params(direction);
             fn_71006f4b0c(navigation, &params, 1);
         }
-        auto* ai = CastTo<UnkShakernautAI_l6a45e8, fn_71006ad0a4>(Owner(self)->field_0x240);
+        auto* ai = CastTo<UnkShakernautAI_l6a6eac, fn_71006ad0a4>(Owner(self)->field_0x240);
         ai->facing.x = -ai->facing.x;
         ai->facing.y = -ai->facing.y;
         break;

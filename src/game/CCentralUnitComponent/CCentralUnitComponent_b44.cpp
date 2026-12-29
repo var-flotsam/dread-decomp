@@ -44,7 +44,8 @@ struct UnkCentralUnitComponent_b44a2 {
     u8 pad_0x0[0x18];
     UnkCentralUnitOwner_b44a2* owner;
     u8 pad_0x20[0x770];
-    UnkCentralUnitMember_b44a2* member() { return reinterpret_cast<UnkCentralUnitMember_b44a2*>(pad_0x20 + 0x770); }
+    u8 field_0x790[0x38];
+    UnkCentralUnitMember_b44a2* member() { return reinterpret_cast<UnkCentralUnitMember_b44a2*>(field_0x790); }
 };
 
 void fn_71007700fc(UnkCentralUnitComponent_b44a2* self, UnkCentralUnitOwner_b44a2* owner) {

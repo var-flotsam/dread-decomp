@@ -6,6 +6,7 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/CVector.h"
 #include "game/UnkActor.h"
+#include "game/UnkReachPath_l106af8.h"
 #include "game/UnkTU108.h"
 #include "types.h"
 
@@ -15,6 +16,11 @@ struct UnkShakernautArea_b65a4;
 struct UnkObsydomithonAI_b66a4 {
     u8 pad_0x0[0x30];
     UnkActor* owner;  // 0x30
+};
+
+struct UnkObsydomithonReach_b66a4 {
+    u8 pad_0x0[0x68];
+    UnkReachPath_l106af8 field_0x68;
 };
 
 static inline base::math::CVector3D Position_b66a4(const UnkActor* a) {
@@ -42,7 +48,7 @@ bool fn_710062ea78(UnkObsydomithonAI_b66a4* self) {
     UnkActor* owner = self->owner;
     u32 found;
     UnkShakernautArea_b65a4* area =
-        reinterpret_cast<UnkShakernautArea_b65a4*>(static_cast<char*>(owner->field_0x240) + 0x68);
+        reinterpret_cast<UnkShakernautArea_b65a4*>(&static_cast<UnkObsydomithonReach_b66a4*>(owner->field_0x240)->field_0x68);
     f32 limit = static_cast<UnkObsydomithonActor_b66a4*>(owner)->field_0x380;
     bool hit = fn_71001176e8(area, &pos2, reinterpret_cast<u32*>(&pos), &found, 1, 0.0f);
     return hit & (pos.x <= limit);

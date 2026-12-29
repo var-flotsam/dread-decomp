@@ -14,6 +14,7 @@
 #include "game/CAnimationComponent.h"
 #include "game/UnkActor.h"
 #include "game/UnkAttack.h"
+#include "game/UnkShakernautAI_l6a6eac.h"
 #include "game_s2/WeakHandle.h"
 #include "types.h"
 
@@ -48,9 +49,9 @@ void fn_71006a441c(UnkShakernautAttack_A3_b73* self) {
     self->field_0x30 = 0;
     self->field_0x34 = 0;
     ReflectedObject* ai = static_cast<ReflectedObject*>(self->owner->field_0x240);
-    ReflectedObject* shakernaut = fn_710009d50c(ai->refl_GetDynamicClass(), fn_71006ad0a4()) ? ai : nullptr;
-    f32* pair = reinterpret_cast<f32*>(reinterpret_cast<char*>(shakernaut) + 0x14810);
-    self->field_0x34 = pair[0] + pair[1] * 0.0f > 0.0f ? 2 : 1;
+    auto* shakernaut = fn_710009d50c(ai->refl_GetDynamicClass(), fn_71006ad0a4()) ? static_cast<UnkShakernautAI_l6a6eac*>(ai) : nullptr;
+    const base::math::CVector2D* pair = &shakernaut->facing;
+    self->field_0x34 = pair->x + pair->y * 0.0f > 0.0f ? 2 : 1;
     self->anim = static_cast<UnkWeakTarget*>(self->owner->field_0x220);
     CStrId id(*fn_7101177ae8(reinterpret_cast<UnkAnimationComponent*>(self->anim), 0xf4061ff25a2163d6));
     const CStrId* ids = g_unk_71727057c0;

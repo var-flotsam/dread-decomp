@@ -7,18 +7,13 @@
 
 #include "game/CBehaviorTreeAIComponent.h"
 #include "game/UnkActor.h"
+#include "game/UnkShakernautAI_l6a6eac.h"
 #include "types.h"
 
 // Declared as src/game/CChozoWarriorAIComponent/CChozoWarriorAIComponent_Send_b58.cpp does.
 struct UnkWarriorSend_b58;
 
-struct UnkShakernautAI_A3_b72 {
-    u8 pad_0x0[0x30];
-    UnkActor* owner;  // 0x30
-    u8 pad_0x38[0x14810 - 0x38];
-    f32 dir_x;  // 0x14810
-    f32 dir_y;
-};
+struct UnkShakernautAI_A3_b72 : UnkShakernautAI_l6a6eac {};
 
 void CShakernautAIComponent_TurnDirectionTowardTarget(UnkShakernautAI_A3_b72* self, void* arg) {
     fn_7100369d80(reinterpret_cast<UnkWarriorSend_b58*>(self), arg);
@@ -35,8 +30,8 @@ void CShakernautAIComponent_TurnDirectionTowardTarget(UnkShakernautAI_A3_b72* se
     f32 nx = dx * inv;
     f32 ny = dy * inv;
     f32 nz = dz * inv;
-    if (self->dir_x * nx + self->dir_y * ny + nz * 0.0f < 0.0f) {
-        self->dir_x = -self->dir_x;
-        self->dir_y = -self->dir_y;
+    if (self->facing.x * nx + self->facing.y * ny + nz * 0.0f < 0.0f) {
+        self->facing.x = -self->facing.x;
+        self->facing.y = -self->facing.y;
     }
 }
