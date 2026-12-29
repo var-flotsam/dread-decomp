@@ -34,31 +34,31 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CText() override;
-    SceneText* scene_text = nullptr;  // 0x190
-    base::math::CVector2D text_size = {0.0f, 0.0f};  // 0x198
-    base::math::CVector2D text_offset = {0.0f, 0.0f};  // 0x1a0
+    SceneText* field_0x190 = nullptr;  // 0x190
+    base::math::CVector2D field_0x198 = {0.0f, 0.0f};  // 0x198
+    base::math::CVector2D field_0x1a0 = {0.0f, 0.0f};  // 0x1a0
     base::global::CStrId Font;  // 0x1a8
-    GUI::Font* font = nullptr;  // 0x1b0
-    GUI::TextAlignment text_alignment = GUI::TextAlignment::Left;  // 0x1b8
+    GUI::Font* field_0x1b0 = nullptr;  // 0x1b0
+    GUI::TextAlignment field_0x1b8 = GUI::TextAlignment::Left;  // 0x1b8
     base::global::CRntString TextAlignment;  // 0x1c0
-    GUI::SpriteBlendMode blend_mode = GUI::SpriteBlendMode::AlphaBlend;  // 0x1f0
-    base::WideString source_text;  // 0x1f8
+    GUI::SpriteBlendMode field_0x1f0 = GUI::SpriteBlendMode::AlphaBlend;  // 0x1f0
+    base::WideString field_0x1f8;  // 0x1f8
     base::WideString text;  // 0x218
-    bool text_stale = true;  // 0x238
+    bool field_0x238 = true;  // 0x238
 };
 }  // namespace GUI
 static_assert(sizeof(GUI::CText) == 0x240, "GUI::CText size");
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
-static_assert(offsetof(GUI::CText, scene_text) == 0x190, "GUI::CText::scene_text");
-static_assert(offsetof(GUI::CText, text_size) == 0x198, "GUI::CText::text_size");
-static_assert(offsetof(GUI::CText, text_offset) == 0x1a0, "GUI::CText::text_offset");
+static_assert(offsetof(GUI::CText, field_0x190) == 0x190, "GUI::CText::field_0x190");
+static_assert(offsetof(GUI::CText, field_0x198) == 0x198, "GUI::CText::field_0x198");
+static_assert(offsetof(GUI::CText, field_0x1a0) == 0x1a0, "GUI::CText::field_0x1a0");
 static_assert(offsetof(GUI::CText, Font) == 0x1a8, "GUI::CText::Font");
-static_assert(offsetof(GUI::CText, font) == 0x1b0, "GUI::CText::font");
-static_assert(offsetof(GUI::CText, text_alignment) == 0x1b8, "GUI::CText::text_alignment");
+static_assert(offsetof(GUI::CText, field_0x1b0) == 0x1b0, "GUI::CText::field_0x1b0");
+static_assert(offsetof(GUI::CText, field_0x1b8) == 0x1b8, "GUI::CText::field_0x1b8");
 static_assert(offsetof(GUI::CText, TextAlignment) == 0x1c0, "GUI::CText::TextAlignment");
-static_assert(offsetof(GUI::CText, blend_mode) == 0x1f0, "GUI::CText::blend_mode");
-static_assert(offsetof(GUI::CText, source_text) == 0x1f8, "GUI::CText::source_text");
+static_assert(offsetof(GUI::CText, field_0x1f0) == 0x1f0, "GUI::CText::field_0x1f0");
+static_assert(offsetof(GUI::CText, field_0x1f8) == 0x1f8, "GUI::CText::field_0x1f8");
 static_assert(offsetof(GUI::CText, text) == 0x218, "GUI::CText::text");
-static_assert(offsetof(GUI::CText, text_stale) == 0x238, "GUI::CText::text_stale");
+static_assert(offsetof(GUI::CText, field_0x238) == 0x238, "GUI::CText::field_0x238");
 #pragma GCC diagnostic pop

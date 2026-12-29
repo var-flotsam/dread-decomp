@@ -31,12 +31,12 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CActionSwitcherComponent() override;
-    CCharClassActionSwitcherComponent* action_switcher_def;  // 0x80
+    CCharClassActionSwitcherComponent* field_0x80;  // 0x80
     bool switched_on = false;  // 0x88
 };
 static_assert(sizeof(CActionSwitcherComponent) == 0x90, "CActionSwitcherComponent size");
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
-static_assert(offsetof(CActionSwitcherComponent, action_switcher_def) == 0x80, "CActionSwitcherComponent::action_switcher_def");
+static_assert(offsetof(CActionSwitcherComponent, field_0x80) == 0x80, "CActionSwitcherComponent::field_0x80");
 static_assert(offsetof(CActionSwitcherComponent, switched_on) == 0x88, "CActionSwitcherComponent::switched_on");
 #pragma GCC diagnostic pop

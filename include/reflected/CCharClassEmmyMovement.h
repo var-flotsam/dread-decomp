@@ -29,24 +29,24 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CCharClassEmmyMovement() override;
-    CEnemyMovementWalkingAnims oWalkingWallUpAnims;  // 0x1d0: the name is inferred
-    CEnemyMovementWalkingAnims oWalkingWallDownAnims;  // 0x210: the name is inferred
-    CEnemyMovementWalkingAnims oWalkingCeilAnims;  // 0x250: the name is inferred
-    CEnemyMovementWalkingAnims oWalkingPatrolAnims;  // 0x290: the name is inferred
-    CEnemyMovementWalkingAnims oWalkingWallUpPatrolAnims;  // 0x2d0: the name is inferred
-    CEnemyMovementWalkingAnims oWalkingWallDownPatrolAnims;  // 0x310: the name is inferred
-    CEnemyMovementWalkingAnims oWalkingCeilPatrolAnims;  // 0x350: the name is inferred
-    CEnemyMovementWalkingAnims oWalkingTunnelAnims;  // 0x390: the name is inferred
+    CEnemyMovementWalkingAnims field_0x1d0;  // 0x1d0
+    CEnemyMovementWalkingAnims field_0x210;  // 0x210
+    CEnemyMovementWalkingAnims field_0x250;  // 0x250
+    CEnemyMovementWalkingAnims field_0x290;  // 0x290
+    CEnemyMovementWalkingAnims field_0x2d0;  // 0x2d0
+    CEnemyMovementWalkingAnims field_0x310;  // 0x310
+    CEnemyMovementWalkingAnims field_0x350;  // 0x350
+    CEnemyMovementWalkingAnims field_0x390;  // 0x390
 };
 static_assert(sizeof(CCharClassEmmyMovement) == 0x3d0, "CCharClassEmmyMovement size");
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
-static_assert(offsetof(CCharClassEmmyMovement, oWalkingWallUpAnims) == 0x1d0, "CCharClassEmmyMovement::oWalkingWallUpAnims");
-static_assert(offsetof(CCharClassEmmyMovement, oWalkingWallDownAnims) == 0x210, "CCharClassEmmyMovement::oWalkingWallDownAnims");
-static_assert(offsetof(CCharClassEmmyMovement, oWalkingCeilAnims) == 0x250, "CCharClassEmmyMovement::oWalkingCeilAnims");
-static_assert(offsetof(CCharClassEmmyMovement, oWalkingPatrolAnims) == 0x290, "CCharClassEmmyMovement::oWalkingPatrolAnims");
-static_assert(offsetof(CCharClassEmmyMovement, oWalkingWallUpPatrolAnims) == 0x2d0, "CCharClassEmmyMovement::oWalkingWallUpPatrolAnims");
-static_assert(offsetof(CCharClassEmmyMovement, oWalkingWallDownPatrolAnims) == 0x310, "CCharClassEmmyMovement::oWalkingWallDownPatrolAnims");
-static_assert(offsetof(CCharClassEmmyMovement, oWalkingCeilPatrolAnims) == 0x350, "CCharClassEmmyMovement::oWalkingCeilPatrolAnims");
-static_assert(offsetof(CCharClassEmmyMovement, oWalkingTunnelAnims) == 0x390, "CCharClassEmmyMovement::oWalkingTunnelAnims");
+static_assert(offsetof(CCharClassEmmyMovement, field_0x1d0) == 0x1d0, "CCharClassEmmyMovement::field_0x1d0");
+static_assert(offsetof(CCharClassEmmyMovement, field_0x210) == 0x210, "CCharClassEmmyMovement::field_0x210");
+static_assert(offsetof(CCharClassEmmyMovement, field_0x250) == 0x250, "CCharClassEmmyMovement::field_0x250");
+static_assert(offsetof(CCharClassEmmyMovement, field_0x290) == 0x290, "CCharClassEmmyMovement::field_0x290");
+static_assert(offsetof(CCharClassEmmyMovement, field_0x2d0) == 0x2d0, "CCharClassEmmyMovement::field_0x2d0");
+static_assert(offsetof(CCharClassEmmyMovement, field_0x310) == 0x310, "CCharClassEmmyMovement::field_0x310");
+static_assert(offsetof(CCharClassEmmyMovement, field_0x350) == 0x350, "CCharClassEmmyMovement::field_0x350");
+static_assert(offsetof(CCharClassEmmyMovement, field_0x390) == 0x390, "CCharClassEmmyMovement::field_0x390");
 #pragma GCC diagnostic pop

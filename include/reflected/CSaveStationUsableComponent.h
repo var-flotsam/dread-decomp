@@ -32,24 +32,24 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CSaveStationUsableComponent() override;
-    base::snd::SoundHandle save_sound;  // 0x540
-    bool game_saved = false;  // 0x550
-    f32 level_music_wait_time = 0.0f;  // 0x554
-    f32 save_time = 0.0f;  // 0x558
+    base::snd::SoundHandle field_0x540;  // 0x540
+    bool field_0x550 = false;  // 0x550
+    f32 field_0x554 = 0.0f;  // 0x554
+    f32 field_0x558 = 0.0f;  // 0x558
     // Documented unknown (data/documented_unknowns.csv)
     f32 field_0x55c = 0.5f;  // 0x55c
-    bool can_use = true;  // 0x560
+    bool field_0x560 = true;  // 0x560
     f32 cube_map_intensity = 1.0f;  // 0x564
-    bool use_started = false;  // 0x568
+    bool field_0x568 = false;  // 0x568
 };
 static_assert(sizeof(CSaveStationUsableComponent) == 0x570, "CSaveStationUsableComponent size");
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
-static_assert(offsetof(CSaveStationUsableComponent, save_sound) == 0x540, "CSaveStationUsableComponent::save_sound");
-static_assert(offsetof(CSaveStationUsableComponent, game_saved) == 0x550, "CSaveStationUsableComponent::game_saved");
-static_assert(offsetof(CSaveStationUsableComponent, level_music_wait_time) == 0x554, "CSaveStationUsableComponent::level_music_wait_time");
-static_assert(offsetof(CSaveStationUsableComponent, save_time) == 0x558, "CSaveStationUsableComponent::save_time");
-static_assert(offsetof(CSaveStationUsableComponent, can_use) == 0x560, "CSaveStationUsableComponent::can_use");
+static_assert(offsetof(CSaveStationUsableComponent, field_0x540) == 0x540, "CSaveStationUsableComponent::field_0x540");
+static_assert(offsetof(CSaveStationUsableComponent, field_0x550) == 0x550, "CSaveStationUsableComponent::field_0x550");
+static_assert(offsetof(CSaveStationUsableComponent, field_0x554) == 0x554, "CSaveStationUsableComponent::field_0x554");
+static_assert(offsetof(CSaveStationUsableComponent, field_0x558) == 0x558, "CSaveStationUsableComponent::field_0x558");
+static_assert(offsetof(CSaveStationUsableComponent, field_0x560) == 0x560, "CSaveStationUsableComponent::field_0x560");
 static_assert(offsetof(CSaveStationUsableComponent, cube_map_intensity) == 0x564, "CSaveStationUsableComponent::cube_map_intensity");
-static_assert(offsetof(CSaveStationUsableComponent, use_started) == 0x568, "CSaveStationUsableComponent::use_started");
+static_assert(offsetof(CSaveStationUsableComponent, field_0x568) == 0x568, "CSaveStationUsableComponent::field_0x568");
 #pragma GCC diagnostic pop

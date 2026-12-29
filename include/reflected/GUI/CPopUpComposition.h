@@ -33,53 +33,53 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CPopUpComposition() override;
-    base::DeferredCallback<bool> close_finished;  // 0x230
-    base::DeferredCallback<bool> open_finished;  // 0x248
-    base::DeferredSet<base::DeferredCallback<GUI::Event*>> on_closed;  // 0x260
-    bool paused_game = false;  // 0x2e0
-    bool input_blocked = true;  // 0x2e1
-    bool showing_queued;  // 0x2e2
-    bool use_full_enter_state;  // 0x2e3
-    bool keep_fade_screen_hidden = false;  // 0x2e4
+    base::DeferredCallback<bool> field_0x230;  // 0x230
+    base::DeferredCallback<bool> field_0x248;  // 0x248
+    base::DeferredSet<base::DeferredCallback<GUI::Event*>> field_0x260;  // 0x260
+    bool field_0x2e0 = false;  // 0x2e0
+    bool field_0x2e1 = true;  // 0x2e1
+    bool field_0x2e2;  // 0x2e2
+    bool field_0x2e3;  // 0x2e3
+    bool field_0x2e4 = false;  // 0x2e4
     s32 kind;  // 0x2e8
-    base::global::CRntVector<GUI::QueuedPopUp> queue;  // 0x2f0
-    WeakHandle* panel = nullptr;  // 0x318
-    WeakHandle* fade_screen = nullptr;  // 0x320
-    base::global::CStrId close_script;  // 0x328
-    GUI::ObjectCallback on_message_accept = {};  // 0x330
+    base::global::CRntVector<GUI::QueuedPopUp> field_0x2f0;  // 0x2f0
+    WeakHandle* field_0x318 = nullptr;  // 0x318
+    WeakHandle* field_0x320 = nullptr;  // 0x320
+    base::global::CStrId field_0x328;  // 0x328
+    GUI::ObjectCallback field_0x330 = {};  // 0x330
     GUI::ObjectCallback on_prompt_accept = {};  // 0x340
     GUI::ObjectCallback on_back = {};  // 0x350
-    GUI::ObjectCallback close_callback = {};  // 0x360
+    GUI::ObjectCallback field_0x360 = {};  // 0x360
     // Documented unknown (data/documented_unknowns.csv)
     base::core::CAssetLink field_0x370;  // 0x370
     // Documented unknown (data/documented_unknowns.csv)
     base::core::CAssetLink field_0x388;  // 0x388
     // Documented unknown (data/documented_unknowns.csv)
     bool field_0x3a0 = false;  // 0x3a0
-    bool another_follows = false;  // 0x3a1
-    f32 panel_alpha = -1.0f;  // 0x3a4
+    bool field_0x3a1 = false;  // 0x3a1
+    f32 field_0x3a4 = -1.0f;  // 0x3a4
 };
 }  // namespace GUI
 static_assert(sizeof(GUI::CPopUpComposition) == 0x3a8, "GUI::CPopUpComposition size");
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
-static_assert(offsetof(GUI::CPopUpComposition, close_finished) == 0x230, "GUI::CPopUpComposition::close_finished");
-static_assert(offsetof(GUI::CPopUpComposition, open_finished) == 0x248, "GUI::CPopUpComposition::open_finished");
-static_assert(offsetof(GUI::CPopUpComposition, on_closed) == 0x260, "GUI::CPopUpComposition::on_closed");
-static_assert(offsetof(GUI::CPopUpComposition, paused_game) == 0x2e0, "GUI::CPopUpComposition::paused_game");
-static_assert(offsetof(GUI::CPopUpComposition, input_blocked) == 0x2e1, "GUI::CPopUpComposition::input_blocked");
-static_assert(offsetof(GUI::CPopUpComposition, showing_queued) == 0x2e2, "GUI::CPopUpComposition::showing_queued");
-static_assert(offsetof(GUI::CPopUpComposition, use_full_enter_state) == 0x2e3, "GUI::CPopUpComposition::use_full_enter_state");
-static_assert(offsetof(GUI::CPopUpComposition, keep_fade_screen_hidden) == 0x2e4, "GUI::CPopUpComposition::keep_fade_screen_hidden");
+static_assert(offsetof(GUI::CPopUpComposition, field_0x230) == 0x230, "GUI::CPopUpComposition::field_0x230");
+static_assert(offsetof(GUI::CPopUpComposition, field_0x248) == 0x248, "GUI::CPopUpComposition::field_0x248");
+static_assert(offsetof(GUI::CPopUpComposition, field_0x260) == 0x260, "GUI::CPopUpComposition::field_0x260");
+static_assert(offsetof(GUI::CPopUpComposition, field_0x2e0) == 0x2e0, "GUI::CPopUpComposition::field_0x2e0");
+static_assert(offsetof(GUI::CPopUpComposition, field_0x2e1) == 0x2e1, "GUI::CPopUpComposition::field_0x2e1");
+static_assert(offsetof(GUI::CPopUpComposition, field_0x2e2) == 0x2e2, "GUI::CPopUpComposition::field_0x2e2");
+static_assert(offsetof(GUI::CPopUpComposition, field_0x2e3) == 0x2e3, "GUI::CPopUpComposition::field_0x2e3");
+static_assert(offsetof(GUI::CPopUpComposition, field_0x2e4) == 0x2e4, "GUI::CPopUpComposition::field_0x2e4");
 static_assert(offsetof(GUI::CPopUpComposition, kind) == 0x2e8, "GUI::CPopUpComposition::kind");
-static_assert(offsetof(GUI::CPopUpComposition, queue) == 0x2f0, "GUI::CPopUpComposition::queue");
-static_assert(offsetof(GUI::CPopUpComposition, panel) == 0x318, "GUI::CPopUpComposition::panel");
-static_assert(offsetof(GUI::CPopUpComposition, fade_screen) == 0x320, "GUI::CPopUpComposition::fade_screen");
-static_assert(offsetof(GUI::CPopUpComposition, close_script) == 0x328, "GUI::CPopUpComposition::close_script");
-static_assert(offsetof(GUI::CPopUpComposition, on_message_accept) == 0x330, "GUI::CPopUpComposition::on_message_accept");
+static_assert(offsetof(GUI::CPopUpComposition, field_0x2f0) == 0x2f0, "GUI::CPopUpComposition::field_0x2f0");
+static_assert(offsetof(GUI::CPopUpComposition, field_0x318) == 0x318, "GUI::CPopUpComposition::field_0x318");
+static_assert(offsetof(GUI::CPopUpComposition, field_0x320) == 0x320, "GUI::CPopUpComposition::field_0x320");
+static_assert(offsetof(GUI::CPopUpComposition, field_0x328) == 0x328, "GUI::CPopUpComposition::field_0x328");
+static_assert(offsetof(GUI::CPopUpComposition, field_0x330) == 0x330, "GUI::CPopUpComposition::field_0x330");
 static_assert(offsetof(GUI::CPopUpComposition, on_prompt_accept) == 0x340, "GUI::CPopUpComposition::on_prompt_accept");
 static_assert(offsetof(GUI::CPopUpComposition, on_back) == 0x350, "GUI::CPopUpComposition::on_back");
-static_assert(offsetof(GUI::CPopUpComposition, close_callback) == 0x360, "GUI::CPopUpComposition::close_callback");
-static_assert(offsetof(GUI::CPopUpComposition, another_follows) == 0x3a1, "GUI::CPopUpComposition::another_follows");
-static_assert(offsetof(GUI::CPopUpComposition, panel_alpha) == 0x3a4, "GUI::CPopUpComposition::panel_alpha");
+static_assert(offsetof(GUI::CPopUpComposition, field_0x360) == 0x360, "GUI::CPopUpComposition::field_0x360");
+static_assert(offsetof(GUI::CPopUpComposition, field_0x3a1) == 0x3a1, "GUI::CPopUpComposition::field_0x3a1");
+static_assert(offsetof(GUI::CPopUpComposition, field_0x3a4) == 0x3a4, "GUI::CPopUpComposition::field_0x3a4");
 #pragma GCC diagnostic pop

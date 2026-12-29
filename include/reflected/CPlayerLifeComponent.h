@@ -53,11 +53,11 @@ public:
     s32 grace_kind = 1;  // 0x340: what grace_time is for: 0 nothing, 1 an impact, 2 a hit without one
     s32 grace_look = 0;  // 0x344: which look of grace_time is shown
     bool showing_continuous_damage = false;  // 0x348: the look of being hurt all the time is on
-    bool pending_hit_valid = false;  // 0x349
+    bool field_0x349 = false;  // 0x349
     DamageRequest pending_hit;  // 0x350: its damage is already settled; only the push still waits
     bool invulnerable_to_environment = false;  // 0x450
     CCharClassPlayerLifeComponent* player_life_def;  // 0x458: the component's definition, or null when it is of another class
-    f32 time_since_answer = -1.0f;  // 0x460
+    f32 field_0x460 = -1.0f;  // 0x460
     base::NamedHolds invulnerable_holds;  // 0x468: who keeps the player from being hurt
     bool refresh_low_life_pending = false;  // 0x518: the warning of low life is still to be refreshed
     bool killed_by_commander_x = false;  // 0x519: it is the Chozo commander X that kills the player
@@ -84,11 +84,11 @@ static_assert(offsetof(CPlayerLifeComponent, grace_time_elapsed) == 0x33c, "CPla
 static_assert(offsetof(CPlayerLifeComponent, grace_kind) == 0x340, "CPlayerLifeComponent::grace_kind");
 static_assert(offsetof(CPlayerLifeComponent, grace_look) == 0x344, "CPlayerLifeComponent::grace_look");
 static_assert(offsetof(CPlayerLifeComponent, showing_continuous_damage) == 0x348, "CPlayerLifeComponent::showing_continuous_damage");
-static_assert(offsetof(CPlayerLifeComponent, pending_hit_valid) == 0x349, "CPlayerLifeComponent::pending_hit_valid");
+static_assert(offsetof(CPlayerLifeComponent, field_0x349) == 0x349, "CPlayerLifeComponent::field_0x349");
 static_assert(offsetof(CPlayerLifeComponent, pending_hit) == 0x350, "CPlayerLifeComponent::pending_hit");
 static_assert(offsetof(CPlayerLifeComponent, invulnerable_to_environment) == 0x450, "CPlayerLifeComponent::invulnerable_to_environment");
 static_assert(offsetof(CPlayerLifeComponent, player_life_def) == 0x458, "CPlayerLifeComponent::player_life_def");
-static_assert(offsetof(CPlayerLifeComponent, time_since_answer) == 0x460, "CPlayerLifeComponent::time_since_answer");
+static_assert(offsetof(CPlayerLifeComponent, field_0x460) == 0x460, "CPlayerLifeComponent::field_0x460");
 static_assert(offsetof(CPlayerLifeComponent, invulnerable_holds) == 0x468, "CPlayerLifeComponent::invulnerable_holds");
 static_assert(offsetof(CPlayerLifeComponent, refresh_low_life_pending) == 0x518, "CPlayerLifeComponent::refresh_low_life_pending");
 static_assert(offsetof(CPlayerLifeComponent, killed_by_commander_x) == 0x519, "CPlayerLifeComponent::killed_by_commander_x");

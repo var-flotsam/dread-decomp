@@ -12,7 +12,7 @@ void fn_7100a4386c(char* member, base::UnkStrIdMember* id);
 
 void CTunnelTrapMorphballComponent_BuildPropertyMap(char* self) {
     CTunnelTrapMorphballComponent* component = reinterpret_cast<CTunnelTrapMorphballComponent*>(self);
-    char* m = reinterpret_cast<char*>(&component->blackboard_ids);
+    char* m = reinterpret_cast<char*>(&component->field_0x70);
     base::global::StringPoolEntry* d =
         *reinterpret_cast<base::global::StringPoolEntry* const*>(
             reinterpret_cast<UnkActor*>(component->owner)->field_0x30);

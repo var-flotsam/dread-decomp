@@ -32,28 +32,28 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CFootstepPlatformComponent() override;
-    CollisionListener collision_listener;  // 0x40
+    CollisionListener field_0x40;  // 0x40
     CGameLink<CEntity> wpActivableEntity;  // 0x48
     CGameLink<CEntity> wpPartnerFootStepPlatformEntity;  // 0x88
-    bool reset_pending = false;  // 0xc8
+    bool field_0xc8 = false;  // 0xc8
     f32 reset_time = 0.0f;  // 0xcc
-    bool pressed = false;  // 0xd0
-    f32 press_time = 0.0f;  // 0xd4
-    f32 press_delay = 1.5f;  // 0xd8
+    bool field_0xd0 = false;  // 0xd0
+    f32 field_0xd4 = 0.0f;  // 0xd4
+    f32 field_0xd8 = 1.5f;  // 0xd8
     base::global::CStrId sCallbackOnOpened;  // 0xe0
     base::global::CStrId sCallbackOnClosed;  // 0xe8
 };
 static_assert(sizeof(CFootstepPlatformComponent) == 0xf0, "CFootstepPlatformComponent size");
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
-static_assert(offsetof(CFootstepPlatformComponent, collision_listener) == 0x40, "CFootstepPlatformComponent::collision_listener");
+static_assert(offsetof(CFootstepPlatformComponent, field_0x40) == 0x40, "CFootstepPlatformComponent::field_0x40");
 static_assert(offsetof(CFootstepPlatformComponent, wpActivableEntity) == 0x48, "CFootstepPlatformComponent::wpActivableEntity");
 static_assert(offsetof(CFootstepPlatformComponent, wpPartnerFootStepPlatformEntity) == 0x88, "CFootstepPlatformComponent::wpPartnerFootStepPlatformEntity");
-static_assert(offsetof(CFootstepPlatformComponent, reset_pending) == 0xc8, "CFootstepPlatformComponent::reset_pending");
+static_assert(offsetof(CFootstepPlatformComponent, field_0xc8) == 0xc8, "CFootstepPlatformComponent::field_0xc8");
 static_assert(offsetof(CFootstepPlatformComponent, reset_time) == 0xcc, "CFootstepPlatformComponent::reset_time");
-static_assert(offsetof(CFootstepPlatformComponent, pressed) == 0xd0, "CFootstepPlatformComponent::pressed");
-static_assert(offsetof(CFootstepPlatformComponent, press_time) == 0xd4, "CFootstepPlatformComponent::press_time");
-static_assert(offsetof(CFootstepPlatformComponent, press_delay) == 0xd8, "CFootstepPlatformComponent::press_delay");
+static_assert(offsetof(CFootstepPlatformComponent, field_0xd0) == 0xd0, "CFootstepPlatformComponent::field_0xd0");
+static_assert(offsetof(CFootstepPlatformComponent, field_0xd4) == 0xd4, "CFootstepPlatformComponent::field_0xd4");
+static_assert(offsetof(CFootstepPlatformComponent, field_0xd8) == 0xd8, "CFootstepPlatformComponent::field_0xd8");
 static_assert(offsetof(CFootstepPlatformComponent, sCallbackOnOpened) == 0xe0, "CFootstepPlatformComponent::sCallbackOnOpened");
 static_assert(offsetof(CFootstepPlatformComponent, sCallbackOnClosed) == 0xe8, "CFootstepPlatformComponent::sCallbackOnClosed");
 #pragma GCC diagnostic pop

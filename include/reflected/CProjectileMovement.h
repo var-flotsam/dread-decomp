@@ -59,7 +59,7 @@ public:
     base::math::CVector3D cast_back_limit_pos = {};  // 0x510: a point of the line behind which the hit check is not started; nothing was found that sets it
     f32 cast_back_dist = 0.0f;  // 0x51c: how far back the hit check is started; nothing was found that sets it
     f32 life_time_left = -1.0f;  // 0x520: the time left of fMaxLifeTime
-    bool impact_timeline_started = false;  // 0x524
+    bool field_0x524 = false;  // 0x524
     bool hit_blocked = false;  // 0x525: whether a hit has been answered as a blocked one, which shows sNoDamageFX
     CollisionHit last_collision;  // 0x528: the last one the hit check looked at, even if it then passed it over
     bool follow_shooter = true;  // 0x570: whether the drift is raised to the velocity of a shooter that is the player, when that is faster and the flight is level or upright
@@ -70,7 +70,7 @@ public:
     bool in_liquid = false;  // 0x579
     CLiquidPoolBaseComponent::ELiquidType liquid_type = {};  // 0x57c
     base::core::CAssetLink liquid_splash_sound;  // 0x580: the sound of the projectile entering or leaving a liquid (the name is its preset's, liquidsplash)
-    base::global::CStrId timeline_suffix;  // 0x598
+    base::global::CStrId field_0x598;  // 0x598
     SubAreaCallback sub_area_callback;  // 0x5a0: its registration for changes of the sub-area
     f32 launch_dir_y;  // 0x5b8: the size of the y of the direction the parabola starts in
     f32 launch_dir_x;  // 0x5bc: the size of the x of the direction the parabola starts in
@@ -101,7 +101,7 @@ static_assert(offsetof(CProjectileMovement, side_friction) == 0x50c, "CProjectil
 static_assert(offsetof(CProjectileMovement, cast_back_limit_pos) == 0x510, "CProjectileMovement::cast_back_limit_pos");
 static_assert(offsetof(CProjectileMovement, cast_back_dist) == 0x51c, "CProjectileMovement::cast_back_dist");
 static_assert(offsetof(CProjectileMovement, life_time_left) == 0x520, "CProjectileMovement::life_time_left");
-static_assert(offsetof(CProjectileMovement, impact_timeline_started) == 0x524, "CProjectileMovement::impact_timeline_started");
+static_assert(offsetof(CProjectileMovement, field_0x524) == 0x524, "CProjectileMovement::field_0x524");
 static_assert(offsetof(CProjectileMovement, hit_blocked) == 0x525, "CProjectileMovement::hit_blocked");
 static_assert(offsetof(CProjectileMovement, last_collision) == 0x528, "CProjectileMovement::last_collision");
 static_assert(offsetof(CProjectileMovement, follow_shooter) == 0x570, "CProjectileMovement::follow_shooter");
@@ -112,7 +112,7 @@ static_assert(offsetof(CProjectileMovement, stopped) == 0x578, "CProjectileMovem
 static_assert(offsetof(CProjectileMovement, in_liquid) == 0x579, "CProjectileMovement::in_liquid");
 static_assert(offsetof(CProjectileMovement, liquid_type) == 0x57c, "CProjectileMovement::liquid_type");
 static_assert(offsetof(CProjectileMovement, liquid_splash_sound) == 0x580, "CProjectileMovement::liquid_splash_sound");
-static_assert(offsetof(CProjectileMovement, timeline_suffix) == 0x598, "CProjectileMovement::timeline_suffix");
+static_assert(offsetof(CProjectileMovement, field_0x598) == 0x598, "CProjectileMovement::field_0x598");
 static_assert(offsetof(CProjectileMovement, sub_area_callback) == 0x5a0, "CProjectileMovement::sub_area_callback");
 static_assert(offsetof(CProjectileMovement, launch_dir_y) == 0x5b8, "CProjectileMovement::launch_dir_y");
 static_assert(offsetof(CProjectileMovement, launch_dir_x) == 0x5bc, "CProjectileMovement::launch_dir_x");

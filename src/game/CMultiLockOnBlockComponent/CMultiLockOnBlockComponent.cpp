@@ -12,7 +12,7 @@ void fn_7100882970(char* member, base::UnkStrIdMember* id);
 
 void fn_71008828dc(char* self) {
     CMultiLockOnBlockComponent* component = reinterpret_cast<CMultiLockOnBlockComponent*>(self);
-    char* m = reinterpret_cast<char*>(&component->blackboard_ids);
+    char* m = reinterpret_cast<char*>(&component->field_0x70);
     base::global::StringPoolEntry* d =
         *reinterpret_cast<base::global::StringPoolEntry* const*>(
             reinterpret_cast<UnkActor*>(component->owner)->field_0x30);

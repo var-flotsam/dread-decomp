@@ -46,18 +46,18 @@ public:
     base::global::CStrId sTimelineStart;  // 0x58
     base::global::CStrId sTimelineEnd;  // 0x60
     bool anim_started = false;  // 0x68
-    bool anim_ended = false;  // 0x69
-    bool anim_interrupted = false;  // 0x6a
+    bool field_0x69 = false;  // 0x69
+    bool field_0x6a = false;  // 0x6a
     bool bWaitUntilActionEnds;  // 0x6b
     bool bCheckIfSmartLink;  // 0x6c
-    base::global::CStrId change_anim;  // 0x70
+    base::global::CStrId field_0x70;  // 0x70
     bool bSetAction;  // 0x78
     bool bMaintainFrame;  // 0x79
-    bool prefixes_applied;  // 0x7a
+    bool field_0x7a;  // 0x7a
     CAIComponent* ai = nullptr;  // 0x80
     CAnimationComponent* animation = nullptr;  // 0x88
     bool in_smart_link;  // 0x90
-    AnimationListener animation_listener;  // 0x98
+    AnimationListener field_0x98;  // 0x98
 };
 }  // namespace behaviortree
 static_assert(sizeof(behaviortree::CSwitchBetweenAIModesAction) == 0xb8, "behaviortree::CSwitchBetweenAIModesAction size");
@@ -72,16 +72,16 @@ static_assert(offsetof(behaviortree::CSwitchBetweenAIModesAction, eStatusIfCantS
 static_assert(offsetof(behaviortree::CSwitchBetweenAIModesAction, sTimelineStart) == 0x58, "behaviortree::CSwitchBetweenAIModesAction::sTimelineStart");
 static_assert(offsetof(behaviortree::CSwitchBetweenAIModesAction, sTimelineEnd) == 0x60, "behaviortree::CSwitchBetweenAIModesAction::sTimelineEnd");
 static_assert(offsetof(behaviortree::CSwitchBetweenAIModesAction, anim_started) == 0x68, "behaviortree::CSwitchBetweenAIModesAction::anim_started");
-static_assert(offsetof(behaviortree::CSwitchBetweenAIModesAction, anim_ended) == 0x69, "behaviortree::CSwitchBetweenAIModesAction::anim_ended");
-static_assert(offsetof(behaviortree::CSwitchBetweenAIModesAction, anim_interrupted) == 0x6a, "behaviortree::CSwitchBetweenAIModesAction::anim_interrupted");
+static_assert(offsetof(behaviortree::CSwitchBetweenAIModesAction, field_0x69) == 0x69, "behaviortree::CSwitchBetweenAIModesAction::field_0x69");
+static_assert(offsetof(behaviortree::CSwitchBetweenAIModesAction, field_0x6a) == 0x6a, "behaviortree::CSwitchBetweenAIModesAction::field_0x6a");
 static_assert(offsetof(behaviortree::CSwitchBetweenAIModesAction, bWaitUntilActionEnds) == 0x6b, "behaviortree::CSwitchBetweenAIModesAction::bWaitUntilActionEnds");
 static_assert(offsetof(behaviortree::CSwitchBetweenAIModesAction, bCheckIfSmartLink) == 0x6c, "behaviortree::CSwitchBetweenAIModesAction::bCheckIfSmartLink");
-static_assert(offsetof(behaviortree::CSwitchBetweenAIModesAction, change_anim) == 0x70, "behaviortree::CSwitchBetweenAIModesAction::change_anim");
+static_assert(offsetof(behaviortree::CSwitchBetweenAIModesAction, field_0x70) == 0x70, "behaviortree::CSwitchBetweenAIModesAction::field_0x70");
 static_assert(offsetof(behaviortree::CSwitchBetweenAIModesAction, bSetAction) == 0x78, "behaviortree::CSwitchBetweenAIModesAction::bSetAction");
 static_assert(offsetof(behaviortree::CSwitchBetweenAIModesAction, bMaintainFrame) == 0x79, "behaviortree::CSwitchBetweenAIModesAction::bMaintainFrame");
-static_assert(offsetof(behaviortree::CSwitchBetweenAIModesAction, prefixes_applied) == 0x7a, "behaviortree::CSwitchBetweenAIModesAction::prefixes_applied");
+static_assert(offsetof(behaviortree::CSwitchBetweenAIModesAction, field_0x7a) == 0x7a, "behaviortree::CSwitchBetweenAIModesAction::field_0x7a");
 static_assert(offsetof(behaviortree::CSwitchBetweenAIModesAction, ai) == 0x80, "behaviortree::CSwitchBetweenAIModesAction::ai");
 static_assert(offsetof(behaviortree::CSwitchBetweenAIModesAction, animation) == 0x88, "behaviortree::CSwitchBetweenAIModesAction::animation");
 static_assert(offsetof(behaviortree::CSwitchBetweenAIModesAction, in_smart_link) == 0x90, "behaviortree::CSwitchBetweenAIModesAction::in_smart_link");
-static_assert(offsetof(behaviortree::CSwitchBetweenAIModesAction, animation_listener) == 0x98, "behaviortree::CSwitchBetweenAIModesAction::animation_listener");
+static_assert(offsetof(behaviortree::CSwitchBetweenAIModesAction, field_0x98) == 0x98, "behaviortree::CSwitchBetweenAIModesAction::field_0x98");
 #pragma GCC diagnostic pop

@@ -47,38 +47,38 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CInterpolationComponent() override;
-    base::math::CVector3D pos = {};  // 0x40
-    base::math::CVector3D ang = {};  // 0x4c
-    f32 pos_type_time = 0.0f;  // 0x58
+    base::math::CVector3D field_0x40 = {};  // 0x40
+    base::math::CVector3D field_0x4c = {};  // 0x4c
+    f32 field_0x58 = 0.0f;  // 0x58
     f32 second_pos_type_time = 0.0f;  // 0x5c
-    EInterpolationType pos_type = CInterpolationComponent::EInterpolationType::LINEAR;  // 0x60
-    EInterpolationType default_type = CInterpolationComponent::EInterpolationType::LINEAR;  // 0x64
-    f32 pos_speed = 1.0f;  // 0x68
-    EInterpolationType ang_type = CInterpolationComponent::EInterpolationType::LINEAR;  // 0x6c
+    EInterpolationType field_0x60 = CInterpolationComponent::EInterpolationType::LINEAR;  // 0x60
+    EInterpolationType field_0x64 = CInterpolationComponent::EInterpolationType::LINEAR;  // 0x64
+    f32 field_0x68 = 1.0f;  // 0x68
+    EInterpolationType field_0x6c = CInterpolationComponent::EInterpolationType::LINEAR;  // 0x6c
     // Documented unknown (data/documented_unknowns.csv)
     u32 field_0x70 = 1;  // 0x70
-    f32 ang_speed = 1.0f;  // 0x74
-    f32 turn_start_frame = -1.0f;  // 0x78
-    base::math::CVector3D turn_start_ang = {};  // 0x7c
-    f32 fixed_z_time = 0.0f;  // 0x88
-    f32 fixed_z = 0.0f;  // 0x8c
-    bool updated = false;  // 0x90
+    f32 field_0x74 = 1.0f;  // 0x74
+    f32 field_0x78 = -1.0f;  // 0x78
+    base::math::CVector3D field_0x7c = {};  // 0x7c
+    f32 field_0x88 = 0.0f;  // 0x88
+    f32 field_0x8c = 0.0f;  // 0x8c
+    bool field_0x90 = false;  // 0x90
 };
 static_assert(sizeof(CInterpolationComponent) == 0x98, "CInterpolationComponent size");
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
-static_assert(offsetof(CInterpolationComponent, pos) == 0x40, "CInterpolationComponent::pos");
-static_assert(offsetof(CInterpolationComponent, ang) == 0x4c, "CInterpolationComponent::ang");
-static_assert(offsetof(CInterpolationComponent, pos_type_time) == 0x58, "CInterpolationComponent::pos_type_time");
+static_assert(offsetof(CInterpolationComponent, field_0x40) == 0x40, "CInterpolationComponent::field_0x40");
+static_assert(offsetof(CInterpolationComponent, field_0x4c) == 0x4c, "CInterpolationComponent::field_0x4c");
+static_assert(offsetof(CInterpolationComponent, field_0x58) == 0x58, "CInterpolationComponent::field_0x58");
 static_assert(offsetof(CInterpolationComponent, second_pos_type_time) == 0x5c, "CInterpolationComponent::second_pos_type_time");
-static_assert(offsetof(CInterpolationComponent, pos_type) == 0x60, "CInterpolationComponent::pos_type");
-static_assert(offsetof(CInterpolationComponent, default_type) == 0x64, "CInterpolationComponent::default_type");
-static_assert(offsetof(CInterpolationComponent, pos_speed) == 0x68, "CInterpolationComponent::pos_speed");
-static_assert(offsetof(CInterpolationComponent, ang_type) == 0x6c, "CInterpolationComponent::ang_type");
-static_assert(offsetof(CInterpolationComponent, ang_speed) == 0x74, "CInterpolationComponent::ang_speed");
-static_assert(offsetof(CInterpolationComponent, turn_start_frame) == 0x78, "CInterpolationComponent::turn_start_frame");
-static_assert(offsetof(CInterpolationComponent, turn_start_ang) == 0x7c, "CInterpolationComponent::turn_start_ang");
-static_assert(offsetof(CInterpolationComponent, fixed_z_time) == 0x88, "CInterpolationComponent::fixed_z_time");
-static_assert(offsetof(CInterpolationComponent, fixed_z) == 0x8c, "CInterpolationComponent::fixed_z");
-static_assert(offsetof(CInterpolationComponent, updated) == 0x90, "CInterpolationComponent::updated");
+static_assert(offsetof(CInterpolationComponent, field_0x60) == 0x60, "CInterpolationComponent::field_0x60");
+static_assert(offsetof(CInterpolationComponent, field_0x64) == 0x64, "CInterpolationComponent::field_0x64");
+static_assert(offsetof(CInterpolationComponent, field_0x68) == 0x68, "CInterpolationComponent::field_0x68");
+static_assert(offsetof(CInterpolationComponent, field_0x6c) == 0x6c, "CInterpolationComponent::field_0x6c");
+static_assert(offsetof(CInterpolationComponent, field_0x74) == 0x74, "CInterpolationComponent::field_0x74");
+static_assert(offsetof(CInterpolationComponent, field_0x78) == 0x78, "CInterpolationComponent::field_0x78");
+static_assert(offsetof(CInterpolationComponent, field_0x7c) == 0x7c, "CInterpolationComponent::field_0x7c");
+static_assert(offsetof(CInterpolationComponent, field_0x88) == 0x88, "CInterpolationComponent::field_0x88");
+static_assert(offsetof(CInterpolationComponent, field_0x8c) == 0x8c, "CInterpolationComponent::field_0x8c");
+static_assert(offsetof(CInterpolationComponent, field_0x90) == 0x90, "CInterpolationComponent::field_0x90");
 #pragma GCC diagnostic pop

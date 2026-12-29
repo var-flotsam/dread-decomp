@@ -55,7 +55,7 @@ static inline UnkWeakTarget* Target_l87afcc(const WeakHandle* handle) {
 }
 
 static inline UnkDoorLife_l87afcc* Door_l87afcc(const CThermalRoomConnectionFX* self) {
-    return reinterpret_cast<UnkDoorLife_l87afcc*>(Target_l87afcc(self->target_door));
+    return reinterpret_cast<UnkDoorLife_l87afcc*>(Target_l87afcc(self->field_0x100));
 }
 
 static inline CLifeComponent* Block_l87afcc(const WeakHandle* handle) {
@@ -81,48 +81,48 @@ static inline void SetEffectEnabled_l87afcc(CThermalRoomConnectionFX* self, bool
 void fn_710087afcc(CThermalRoomConnectionFX* self) {
     if (self->activation <= 1e-5f)
         return;
-    if (Target_l87afcc(self->timeline)) {
+    if (Target_l87afcc(self->field_0x118)) {
         if (!self->target_fx_initialized && Door_l87afcc(self)) {
             self->target_fx_initialized = true;
             if (const UnkDoorState_l87afcc* door = Door_l87afcc(self)->state.load(std::memory_order_relaxed)) {
                 if (door->state.load(std::memory_order_relaxed) == 1) {
-                    Play_l87afcc(Target_l87afcc(self->timeline), &g_unk_710164ae10);
-                    self->target_fx_on = true;
+                    Play_l87afcc(Target_l87afcc(self->field_0x118), &g_unk_710164ae10);
+                    self->field_0x120 = true;
                 } else if (door->state.load(std::memory_order_relaxed) == 2) {
-                    Play_l87afcc(Target_l87afcc(self->timeline), &g_unk_710164ae18);
-                    self->target_fx_on = false;
+                    Play_l87afcc(Target_l87afcc(self->field_0x118), &g_unk_710164ae18);
+                    self->field_0x120 = false;
                 }
             }
         }
-        if (!Door_l87afcc(self) && !self->target_fx_on) {
-            Play_l87afcc(Target_l87afcc(self->timeline), &g_unk_710164ae10);
+        if (!Door_l87afcc(self) && !self->field_0x120) {
+            Play_l87afcc(Target_l87afcc(self->field_0x118), &g_unk_710164ae10);
         } else if (const UnkDoorLife_l87afcc* door = Door_l87afcc(self)) {
-            if (door->IsInState(1) && !self->target_fx_on) {
-                Play_l87afcc(Target_l87afcc(self->timeline), &g_unk_710164ae10);
-                self->target_fx_on = true;
-            } else if (door->IsInState(2) && self->target_fx_on) {
-                Play_l87afcc(Target_l87afcc(self->timeline), &g_unk_710164ae18);
-                self->target_fx_on = false;
+            if (door->IsInState(1) && !self->field_0x120) {
+                Play_l87afcc(Target_l87afcc(self->field_0x118), &g_unk_710164ae10);
+                self->field_0x120 = true;
+            } else if (door->IsInState(2) && self->field_0x120) {
+                Play_l87afcc(Target_l87afcc(self->field_0x118), &g_unk_710164ae18);
+                self->field_0x120 = false;
             }
         }
-        if (!self->target_block_fx_initialized && Block_l87afcc(self->target_block)) {
+        if (!self->target_block_fx_initialized && Block_l87afcc(self->field_0x108)) {
             self->target_block_fx_initialized = true;
-            const u32 state = Block_l87afcc(self->target_block)->state;
-            UnkWeakTarget* timeline = Target_l87afcc(self->timeline);
+            const u32 state = Block_l87afcc(self->field_0x108)->state;
+            UnkWeakTarget* timeline = Target_l87afcc(self->field_0x118);
             if (state == 2) {
                 Play_l87afcc(timeline, &g_unk_710164ae20);
-                self->target_block_fx_on = true;
+                self->field_0x122 = true;
             } else {
                 Play_l87afcc(timeline, &g_unk_710164ae28);
-                self->target_block_fx_on = false;
+                self->field_0x122 = false;
             }
         }
     }
-    if (const CLifeComponent* hidder = Block_l87afcc(self->hidder_block)) {
+    if (const CLifeComponent* hidder = Block_l87afcc(self->field_0x110)) {
         if (hidder->state == 2 || !Entity_l87afcc(hidder)->IsOn()) {
             SetEffectEnabled_l87afcc(self, true);
             if (!Door_l87afcc(self) && !self->target_block_fx_initialized) {
-                self->target_block_fx_on = true;
+                self->field_0x122 = true;
                 self->target_block_fx_initialized = true;
                 fn_7100d7c828(reinterpret_cast<UnkActor*>(self->entity), &g_unk_710164ae20, false);
             }
