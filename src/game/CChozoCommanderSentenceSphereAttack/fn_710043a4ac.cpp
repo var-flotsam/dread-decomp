@@ -4,6 +4,7 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 #include <stdlib.h>
+#include "base/global/StringPool.h"
 #include "base/math/Matrix44.h"
 #include "base/global/CStrId.h"
 #include "base/math/CVector.h"
@@ -13,8 +14,10 @@
 #include "game/CChozoCommanderSentenceSphereMovementComponent.h"
 #include "game/CModelUpdaterComponent.h"
 #include "game/UnkActor.h"
+#include "game/UnkBallHitRef_l5cf2e8.h"
 #include "game/UnkCollisionRecord.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkNearestHitQuery.h"
 #include "game/UnkTU2510.h"
 #include "game/UnkTU2689.h"
 #include "game/UnkTU2729.h"
@@ -37,36 +40,18 @@ extern CStrId g_unk_71726c83b8 __attribute__((visibility("hidden")));
 // The hand's point on the owner's model.
 extern const u64 g_unk_7101649550;
 
-struct UnkSphereName_l43a4ac {
-    u8 unk_0x0[0x10];
-    char text[0x34];
-    u32 use_count;  // 0x44
-};
-
 struct alignas(8) UnkSphereDefType_l43a4ac {
     u32 id;
-};
-
-// A collision hit (0x48 bytes): two counted references, an id, the point, two vectors and flags.
-struct UnkHitRef_l43a4ac {
-    UnkRefObject* ptr;
-
-    UnkHitRef_l43a4ac() : ptr(nullptr) {}
-    ~UnkHitRef_l43a4ac() {
-        if (UnkRefObject* p = ptr) {
-            if (--p->ref_count == 0)
-                p->vf_0x10();
-        }
-    }
 };
 
 struct UnkHitVec_l43a4ac {
     f32 x, y, z;
 };
 
+// A collision hit (0x48 bytes): two counted references, an id, the point, two vectors and flags.
 struct UnkCollisionHit_l43a4ac {
-    UnkHitRef_l43a4ac object;
-    UnkHitRef_l43a4ac field_0x8;
+    UnkBallHitRef_l5cf2e8 object;
+    UnkBallHitRef_l5cf2e8 field_0x8;
     s32 id;
     UnkHitVec_l43a4ac point;
     UnkHitVec_l43a4ac field_0x20;
@@ -80,26 +65,6 @@ struct UnkCollisionHit_l43a4ac {
           flags(0), field_0x40(0) {}
 };
 static_assert(sizeof(UnkCollisionHit_l43a4ac) == 0x48, "UnkCollisionHit_l43a4ac layout");
-
-// The query's callback object: the closest hit so far and the query's origin.
-struct UnkSegmentHitQuery_l43a4ac {
-    void** vtable;
-    UnkCollisionHit_l43a4ac hit;
-    bool field_0x50;
-    u32 field_0x54;
-    CVector3D origin;
-    u64 field_0x68;
-
-    explicit UnkSegmentHitQuery_l43a4ac(const CVector3D& o) {
-        vtable = g_unk_7101a20fa8 + 2;
-        field_0x50 = false;
-        origin.x = o.x;
-        origin.y = o.y;
-        origin.z = o.z;
-        field_0x68 = 0;
-    }
-    ~UnkSegmentHitQuery_l43a4ac() { vtable = g_unk_7101a20ed8 + 2; }
-};
 
 // The segment fn_7100d5c518 tests: its two ends and the vector between them.
 struct UnkHitSegment_l43a4ac {
@@ -203,9 +168,9 @@ void fn_710043a4ac(UnkSentenceSphereAttack_l43a4ac* self) {
         return;
 
     UnkActorDefFactory* factory = g_unk_71726a0220;
-    UnkSphereName_l43a4ac* name = reinterpret_cast<UnkSphereName_l43a4ac*>(g_unk_71726c83b0.data);
-    ++name->use_count;
-    const char* path = name->text;
+    base::global::StringPoolEntry* name = g_unk_71726c83b0.data;
+    ++name->reads;
+    const char* path = reinterpret_cast<const char*>(&name->string);
     UnkSphereDefType_l43a4ac type;
     type.id = g_unk_7172a0ba48;
     auto* entry = reinterpret_cast<UnkWeakTarget*>(fn_710119438c(
@@ -261,7 +226,7 @@ void fn_710043a4ac(UnkSentenceSphereAttack_l43a4ac* self) {
     f32 sz = sphere->field_0x64;
     CVector2D sphere_xy = {sphere->field_0x44, sphere->field_0x54};
     UnkActor* target = fn_7100d7c990(self->owner);
-    UnkSegmentHitQuery_l43a4ac query(CVector3D{target->field_0x44, target->field_0x54, target->field_0x64});
+    UnkNearestHitQuery<UnkCollisionHit_l43a4ac> query(CVector3D{target->field_0x44, target->field_0x54, target->field_0x64});
     fn_7100d57ca0(static_cast<UnkLavaDropsShape_A2_b71*>(collider->field_0x158), collider->vf_0x70(), body, &query, 0);
     if (query.field_0x50) {
         UnkActor* to = fn_7100d7c990(self->owner);
@@ -272,7 +237,7 @@ void fn_710043a4ac(UnkSentenceSphereAttack_l43a4ac* self) {
         void* tracker = g_unk_7101d47310->field_0x608->field_0x820;
         UnkActor* from = self->owner;
         UnkHitSegment_l43a4ac segment(CVector2D{from->field_0x44, from->field_0x54}, sphere_xy);
-        UnkSegmentHitQuery_l43a4ac wall(CVector3D{from->field_0x44, from->field_0x54, from->field_0x64});
+        UnkNearestHitQuery<UnkCollisionHit_l43a4ac> wall(CVector3D{from->field_0x44, from->field_0x54, from->field_0x64});
         fn_7100d5c518(static_cast<UnkTree*>(tracker), reinterpret_cast<UnkCommander_l43a4ac*>(from)->collision_mask,
                       reinterpret_cast<const UnkBox*>(&segment), &wall, 2);
         if (wall.field_0x50) {

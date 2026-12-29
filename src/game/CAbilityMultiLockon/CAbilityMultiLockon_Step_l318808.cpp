@@ -20,10 +20,11 @@
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkGameManagerIdTable.h"
+#include "game/UnkHitSegment2D.h"
 #include "game/UnkLockOnTarget_84d67c.h"
 #include "game/UnkMat4f.h"
+#include "game/UnkNearestHitQuery.h"
 #include "game/UnkTU2510.h"
-#include "game/UnkTU365.h"
 #include "game/UnkTU432.h"
 #include "game/UnkTU437.h"
 #include "game/UnkTU54.h"
@@ -275,42 +276,6 @@ struct UnkCollisionHit_l318808 {
 };
 static_assert(sizeof(UnkCollisionHit_l318808) == 0x48, "layout");
 
-// The segment query's callback object: the closest hit so far and the segment's origin.
-struct UnkSegmentHitQuery_l318808 {
-    void** vtable;
-    UnkCollisionHit_l318808 hit;
-    bool field_0x50;
-    u32 field_0x54;
-    CVector3D origin;
-    u64 field_0x68;
-
-    explicit UnkSegmentHitQuery_l318808(const CVector3D& o) {
-        vtable = g_unk_7101a20fa8 + 2;
-        field_0x50 = false;
-        origin.x = o.x;
-        origin.y = o.y;
-        origin.z = o.z;
-        field_0x68 = 0;
-    }
-    ~UnkSegmentHitQuery_l318808() { vtable = g_unk_7101a20ed8 + 2; }
-};
-
-// The segment fn_7100d5c518 tests: its two ends and the vector between them.
-struct UnkHitSegment_l318808 {
-    CVector2D start;
-    CVector2D end;
-    CVector2D delta;
-
-    UnkHitSegment_l318808(const CVector2D& s, const CVector2D& e) {
-        start.x = s.x;
-        start.y = s.y;
-        end.x = e.x;
-        end.y = e.y;
-        delta.x = e.x - s.x;
-        delta.y = e.y - s.y;
-    }
-};
-
 // The owner's animation component: the bone the shot leaves from.
 struct UnkSamusAnimation_l318808 : base::reflection::ReflectedObject {
     u8 pad_0x8[0x530 - 0x8];
@@ -423,8 +388,8 @@ void fn_7100318808(UnkMultiLockon_l318808* self, f32 dt) {
             }
             if (targets.count == 0) {
                 const Vector3 end = dir * 3000.0f + origin;
-                const UnkHitSegment_l318808 segment(CVector2D{origin.x, origin.y}, CVector2D{end.x, end.y});
-                UnkSegmentHitQuery_l318808 query(CVector3D{origin.x, origin.y, 0.0f});
+                const UnkHitSegment2D segment(CVector2D{origin.x, origin.y}, CVector2D{end.x, end.y});
+                UnkNearestHitQuery<UnkCollisionHit_l318808> query(CVector3D{origin.x, origin.y, 0.0f});
                 UnkGameManagerSub_0x608* world = g_unk_7101d47310->field_0x608;
                 if (world && world->field_0x820) {
                     UnkTree* tree = static_cast<UnkTree*>(world->field_0x820);

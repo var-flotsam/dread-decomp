@@ -14,9 +14,9 @@
 #include "game/UnkCollisionHit_l64b884.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkLavaDropsShape_A2_b71.h"
+#include "game/UnkNearestHitQuery.h"
 #include "game/UnkTU1370.h"
 #include "game/UnkTU2523.h"
-#include "game/UnkTU365.h"
 #include "game/logic/collision/UnkBvhTreeSweep.h"
 #include "game_s2/WeakHandle.h"
 #include "types.h"
@@ -35,25 +35,6 @@ struct UnkAbilitySet;
 struct UnkRequest;
 struct UnkStruct_71008c0c74;
 struct UnkBase_71003cc474;
-
-struct UnkSweepQuery_l6a89b4 {
-    void** vtable;
-    UnkCollisionHit_l64b884 hit;
-    bool field_0x50;
-    u32 field_0x54;
-    CVector3D origin;
-    u64 field_0x68;
-
-    explicit UnkSweepQuery_l6a89b4(const CVector3D& o) {
-        vtable = g_unk_7101a20fa8 + 2;
-        field_0x50 = false;
-        origin.x = o.x;
-        origin.y = o.y;
-        origin.z = o.z;
-        field_0x68 = 0;
-    }
-    ~UnkSweepQuery_l6a89b4() { vtable = g_unk_7101a20ed8 + 2; }
-};
 
 struct UnkLaserDamage_l6a89b4 {
     void* vtable;
@@ -164,7 +145,7 @@ void fn_71006a89b4(UnkPiercingLaserAttack_l6a89b4* self) {
     xf.m[7] = origin.y;
     xf.m[11] = origin.z;
 
-    UnkSweepQuery_l6a89b4 query(origin);
+    UnkNearestHitQuery<UnkCollisionHit_l64b884> query(origin);
 
     if (SweepShapeAgainstCollisionTree(tree, 0x20, reinterpret_cast<UnkShape*>(&shape),
                                        reinterpret_cast<const UnkMtx44*>(&xf), reinterpret_cast<const Vec2*>(&delta),

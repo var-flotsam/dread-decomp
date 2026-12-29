@@ -16,10 +16,10 @@
 #include "game/UnkGameManager.h"
 #include "game/UnkHitVec_l64b884.h"
 #include "game/UnkItemProperties.h"
+#include "game/UnkNearestHitQuery.h"
 #include "game/UnkShape.h"
 #include "game/UnkTU1501.h"
 #include "game/UnkTU2689.h"
-#include "game/UnkTU365.h"
 #include "game/UnkTU437.h"
 #include "game/logic/collision/UnkBvhTreeSweep.h"
 #include "types.h"
@@ -40,25 +40,6 @@ struct UnkHit_l9e9bb8 {
     UnkHit_l9e9bb8()
         : id(-1), point(0.0f, 0.0f, 0.0f), field_0x20(0.0f, 0.0f, 0.0f), normal(0.0f, 0.0f, 0.0f), fraction(0),
           flags(0), field_0x40(0) {}
-};
-
-struct UnkHitQuery_l9e9bb8 {
-    void** vtable;
-    UnkHit_l9e9bb8 hit;
-    bool field_0x50;
-    u32 field_0x54;
-    CVector3D origin;
-    u64 field_0x68;
-
-    explicit UnkHitQuery_l9e9bb8(const CVector3D& o) {
-        vtable = g_unk_7101a20fa8 + 2;
-        field_0x50 = false;
-        origin.x = o.x;
-        origin.y = o.y;
-        origin.z = o.z;
-        field_0x68 = 0;
-    }
-    ~UnkHitQuery_l9e9bb8() { vtable = g_unk_7101a20ed8 + 2; }
 };
 
 struct UnkRow_l9e9bb8 {
@@ -208,7 +189,7 @@ extern __attribute__((visibility("hidden"))) const u8 g_unk_710164b47c[];
 // Whether nothing the movement collides with is five units below it.
 static inline bool IsClearBelow(UnkMovement_l9e9bb8* self) {
     UnkShape* shape = fn_7100976588(reinterpret_cast<UnkFlagged*>(self));
-    UnkHitQuery_l9e9bb8 query(self->owner->Position());
+    UnkNearestHitQuery<UnkHit_l9e9bb8> query(self->owner->Position());
     UnkGameManagerSub_0x608* sub = g_unk_7101d47310->field_0x608;
     UnkTree* tree = sub ? static_cast<UnkTree*>(sub->field_0x820) : nullptr;
     typedef const UnkMatrix_l9e9bb8* (*MatrixFn)(UnkShape*);

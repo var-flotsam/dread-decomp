@@ -9,54 +9,19 @@
 #include "game/UnkBallHitVec_l5cf2e8.h"
 #include "game/UnkBallHit_l5cf2e8.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkHitSegment2D.h"
+#include "game/UnkNearestHitQuery.h"
 #include "game/UnkTU2510.h"
-#include "game/UnkTU365.h"
 #include "types.h"
 
 using base::math::CVector2D;
 using base::math::CVector3D;
 
-// The segment query's callback object: the closest hit and the segment's origin.
-struct UnkSegmentQuery_l3caa58 {
-    void** vtable;
-    UnkBallHit_l5cf2e8 hit;
-    bool field_0x50;
-    u32 field_0x54;
-    CVector3D origin;
-    u64 field_0x68;
-
-    explicit UnkSegmentQuery_l3caa58(const CVector3D& o) {
-        vtable = g_unk_7101a20fa8 + 2;
-        field_0x50 = false;
-        origin.x = o.x;
-        origin.y = o.y;
-        origin.z = o.z;
-        field_0x68 = 0;
-    }
-    ~UnkSegmentQuery_l3caa58() { vtable = g_unk_7101a20ed8 + 2; }
-};
-
-// The segment fn_7100d5c518 tests: its two ends and the vector between them.
-struct UnkSegment_l3caa58 {
-    CVector2D start;
-    CVector2D end;
-    CVector2D delta;
-
-    UnkSegment_l3caa58(const CVector2D& s, const CVector2D& e) {
-        start.x = s.x;
-        start.y = s.y;
-        end.x = e.x;
-        end.y = e.y;
-        delta.x = e.x - s.x;
-        delta.y = e.y - s.y;
-    }
-};
-
 static inline CVector3D Position(UnkAutsharpOwner_b0117* owner) {
     return CVector3D{owner->xform.m[0][3], owner->xform.m[1][3], owner->xform.m[2][3]};
 }
 
-static inline bool Hits(UnkTree* tree, const UnkSegment_l3caa58& segment, UnkSegmentQuery_l3caa58& query) {
+static inline bool Hits(UnkTree* tree, const UnkHitSegment2D& segment, UnkNearestHitQuery<UnkBallHit_l5cf2e8>& query) {
     return fn_7100d5c518(tree, 0x80409, reinterpret_cast<const UnkBox*>(&segment), &query, 2);
 }
 
@@ -70,8 +35,8 @@ bool fn_71003caa58(UnkAutsharpAI_b0117* self) {
     base::math::Vector3 pos = self->owner->xform.GetTranslation();
     const base::math::Matrix44& m = self->owner->xform.GetMatrix();
     const CVector2D at{pos.x, pos.y};
-    UnkSegment_l3caa58 down(at, at - CVector2D{m.m[1], m.m[5]} * (radius * 1.1f));
-    UnkSegmentQuery_l3caa58 below(Position(self->owner));
+    UnkHitSegment2D down(at, at - CVector2D{m.m[1], m.m[5]} * (radius * 1.1f));
+    UnkNearestHitQuery<UnkBallHit_l5cf2e8> below(Position(self->owner));
     UnkTree* tree = static_cast<UnkTree*>(g_unk_7101d47310->field_0x608->field_0x820);
     bool floor = Hits(tree, down, below);
     if (floor) {
@@ -79,18 +44,18 @@ bool fn_71003caa58(UnkAutsharpAI_b0117* self) {
         pos = base::math::Vector3(step.x, step.y, step.z);
         const base::math::Matrix44& m = self->owner->xform.GetMatrix();
         const CVector2D at{pos.x, pos.y};
-        UnkSegment_l3caa58 step_down(at, at - CVector2D{m.m[1], m.m[5]} * (radius * 1.1f));
-        UnkSegmentQuery_l3caa58 step_below(CVector3D{pos.x, pos.y, pos.z});
+        UnkHitSegment2D step_down(at, at - CVector2D{m.m[1], m.m[5]} * (radius * 1.1f));
+        UnkNearestHitQuery<UnkBallHit_l5cf2e8> step_below(CVector3D{pos.x, pos.y, pos.z});
         floor = Hits(tree, step_down, step_below);
     }
     if (!floor) {
         const base::math::Matrix44& m = self->owner->xform.GetMatrix();
         const CVector2D foot = CVector2D{pos.x, pos.y} - CVector2D{m.m[1], m.m[5]} * (radius * 1.1f);
         const CVector2D side{facing.x * 200.0f, facing.y * 200.0f};
-        UnkSegment_l3caa58 ahead(foot, foot + side);
-        UnkSegment_l3caa58 behind(foot, foot - side);
-        UnkSegmentQuery_l3caa58 ahead_query(Position(self->owner));
-        UnkSegmentQuery_l3caa58 behind_query(Position(self->owner));
+        UnkHitSegment2D ahead(foot, foot + side);
+        UnkHitSegment2D behind(foot, foot - side);
+        UnkNearestHitQuery<UnkBallHit_l5cf2e8> ahead_query(Position(self->owner));
+        UnkNearestHitQuery<UnkBallHit_l5cf2e8> behind_query(Position(self->owner));
         const bool found_ahead = Hits(tree, ahead, ahead_query);
         const bool found_behind = Hits(tree, behind, behind_query);
         if (found_ahead && found_behind) {

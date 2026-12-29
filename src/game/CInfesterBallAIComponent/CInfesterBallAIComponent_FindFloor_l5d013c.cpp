@@ -5,14 +5,16 @@
 #include "base/math/CVector.h"
 #include "base/math/CVectorOps.h"
 #include "base/math/Matrix44.h"
+#include "base/math/UnkProjected2D.h"
 #include "base/math/UnkSegment2D.h"
 #include "game/UnkBallHitRef_l5cf2e8.h"
 #include "game/UnkBallHitVec_l5cf2e8.h"
 #include "game/UnkBallHit_l5cf2e8.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkHitSegment2D.h"
+#include "game/UnkNearestHitQuery.h"
 #include "game/UnkTU109.h"
 #include "game/UnkTU2510.h"
-#include "game/UnkTU365.h"
 #include "game/malloc.h"
 #include "types.h"
 
@@ -24,47 +26,6 @@ void fn_71005cfdc0(UnkInfesterBallAI_l5cfdc0* self, bool turn);
 struct UnkInfesterBallAI_ovb0128;
 struct UnkInfesterPoint_ovb0128;
 void CInfesterBallAIComponent_StartMovingToPoint(UnkInfesterBallAI_ovb0128* self, UnkInfesterPoint_ovb0128* point);
-
-// The segment query's callback object: the closest hit and the segment's origin.
-struct UnkBallSegmentQuery_l5cf2e8 {
-    void** vtable;
-    UnkBallHit_l5cf2e8 hit;
-    bool field_0x50;
-    u32 field_0x54;
-    CVector3D origin;
-    u64 field_0x68;
-
-    explicit UnkBallSegmentQuery_l5cf2e8(const CVector3D& o) {
-        vtable = g_unk_7101a20fa8 + 2;
-        field_0x50 = false;
-        origin.x = o.x;
-        origin.y = o.y;
-        origin.z = o.z;
-        field_0x68 = 0;
-    }
-    ~UnkBallSegmentQuery_l5cf2e8() { vtable = g_unk_7101a20ed8 + 2; }
-};
-
-// The segment fn_7100d5c518 tests: its two ends and the vector between them.
-struct UnkBallSegment_l5cf2e8 {
-    CVector2D start;
-    CVector2D end;
-    CVector2D delta;
-
-    UnkBallSegment_l5cf2e8(const CVector2D& s, const CVector2D& e) {
-        start.x = s.x;
-        start.y = s.y;
-        end.x = e.x;
-        end.y = e.y;
-        delta.x = e.x - s.x;
-        delta.y = e.y - s.y;
-    }
-};
-
-// A point projected onto the plane.
-struct UnkBallPoint2D_l5cf2e8 : CVector2D {
-    explicit UnkBallPoint2D_l5cf2e8(const CVector3D& v) { fn_710007b430(this, &v); }
-};
 
 // The shape that was hit: vf_0x18 gives its kind; kind 0x10 holds polygons at +0xa8.
 struct UnkBallShape_l5d013c {
@@ -142,7 +103,7 @@ static inline CVector3D Turned(const UnkBallHitVec_l5cf2e8& v) {
 // Whether the hit lies on the floor edge the ball already has.
 static inline bool SameFloor(UnkBallAI_l5d013c* self, const CVector2D& point, const UnkBallHit_l5cf2e8& hit) {
     UnkVec2Result current = fn_7100125e78(&self->edge);
-    UnkBallPoint2D_l5cf2e8 normal(reinterpret_cast<const CVector3D&>(hit.normal));
+    UnkProjected2D normal(reinterpret_cast<const CVector3D&>(hit.normal));
     return Near(current.x, normal.x, 5.0f) && Near(current.y, normal.y, 5.0f) &&
            Near(self->edge.start.y, point.y, 5.0f);
 }
@@ -152,8 +113,8 @@ void fn_71005d013c(UnkBallAI_l5d013c* self) {
     const base::math::Matrix44& m =
         fn_710002614c(reinterpret_cast<const base::math::Matrix44*>(self->owner->transform));
     CVector2D up = {m.m[1], m.m[5]};
-    UnkBallSegment_l5cf2e8 segment(from, from - up * (self->owner->field_0x37c + self->owner->field_0x37c));
-    UnkBallSegmentQuery_l5cf2e8 query(self->owner->Pos());
+    UnkHitSegment2D segment(from, from - up * (self->owner->field_0x37c + self->owner->field_0x37c));
+    UnkNearestHitQuery<UnkBallHit_l5cf2e8> query(self->owner->Pos());
     UnkTree* tree = static_cast<UnkTree*>(g_unk_7101d47310->field_0x608->field_0x820);
     if (fn_7100d5c518(tree, 0x80409, reinterpret_cast<const UnkBox*>(&segment), &query, 2)) {
         UnkBallHit_l5cf2e8& hit = query.hit;
@@ -171,12 +132,12 @@ void fn_71005d013c(UnkBallAI_l5d013c* self) {
             else
                 RollTo(self, edge, hit);
         } else {
-            UnkBallPoint2D_l5cf2e8 point(reinterpret_cast<const CVector3D&>(hit.point));
+            UnkProjected2D point(reinterpret_cast<const CVector3D&>(hit.point));
             if (SameFloor(self, point, hit)) {
                 TurnBack(self);
             } else {
                 CVector3D along = Turned(hit.normal);
-                UnkSegment2D edge(point, point + UnkBallPoint2D_l5cf2e8(along));
+                UnkSegment2D edge(point, point + UnkProjected2D(along));
                 RollTo(self, edge, hit);
             }
         }

@@ -3,18 +3,17 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 
-#include "base/UnkDestructors.h"
 #include "base/math/CVector.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/CCharacterMovement.h"
-#include "game/UnkAssignedSlot.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkHitSegment2D.h"
 #include "game/UnkHitVec_l64b884.h"
 #include "game/UnkMatrix44_7100078c9c.h"
+#include "game/UnkNearestHitQuery.h"
 #include "game/UnkTU2510.h"
 #include "game/UnkTU2553.h"
-#include "game/UnkTU365.h"
 #include "game/UnkTU54.h"
 #include "game/logic/collision/UnkBvhTreeSweep.h"
 #include "types.h"
@@ -67,42 +66,6 @@ struct UnkCollisionHit_l63a7ec {
           flags(0), field_0x40(0) {}
 };
 static_assert(sizeof(UnkCollisionHit_l63a7ec) == 0x48, "UnkCollisionHit_l63a7ec layout");
-
-// The segment query's callback object: the closest hit so far and the segment's origin.
-struct UnkSegmentHitQuery_l63a7ec {
-    void** vtable;
-    UnkCollisionHit_l63a7ec hit;
-    bool field_0x50;
-    u32 field_0x54;
-    CVector3D origin;
-    u64 field_0x68;
-
-    explicit UnkSegmentHitQuery_l63a7ec(const CVector3D& o) {
-        vtable = g_unk_7101a20fa8 + 2;
-        field_0x50 = false;
-        origin.x = o.x;
-        origin.y = o.y;
-        origin.z = o.z;
-        field_0x68 = 0;
-    }
-    ~UnkSegmentHitQuery_l63a7ec() { vtable = g_unk_7101a20ed8 + 2; }
-};
-
-// The segment fn_7100d5c518 tests: its two ends and the vector between them.
-struct UnkHitSegment_l63a7ec {
-    CVector2D start;
-    CVector2D end;
-    CVector2D delta;
-
-    UnkHitSegment_l63a7ec(const CVector2D& s, const CVector2D& e) {
-        start.x = s.x;
-        start.y = s.y;
-        end.x = e.x;
-        end.y = e.y;
-        delta.x = e.x - s.x;
-        delta.y = e.y - s.y;
-    }
-};
 
 // A point on the plane as a 3D point.
 static inline CVector3D OnPlane_l63a7ec(const CVector2D& p) {
@@ -204,7 +167,7 @@ bool fn_710063a7ec(UnkSelf_l63a7ec* self, UnkNearEntity_l63ab04* ignore, const b
     UnkShapeHolder_l63a7ec* holder = reinterpret_cast<UnkShapeHolder_l63a7ec*>(
         fn_7100976588(reinterpret_cast<UnkFlagged*>(self->owner->params->movement)));
     {
-        const UnkHitSegment_l63a7ec segment(to, start);
+        const UnkHitSegment2D segment(to, start);
         if (fn_7100d5c518(tree, mask, reinterpret_cast<const UnkBox*>(&segment), nullptr, 2))
             return false;
     }
@@ -214,7 +177,7 @@ bool fn_710063a7ec(UnkSelf_l63a7ec* self, UnkNearEntity_l63ab04* ignore, const b
 
     u32 clear = 0;
     {
-        UnkSegmentHitQuery_l63a7ec query(OnPlane_l63a7ec(from));
+        UnkNearestHitQuery<UnkCollisionHit_l63a7ec> query(OnPlane_l63a7ec(from));
         UnkShape* shape = holder->shape;
         const CVector2D sweep = Scale_l63a7ec(dir, dist + margin);
         if (SweepShapeAgainstCollisionTree(tree, mask, shape, reinterpret_cast<const UnkMtx44*>(&xf),

@@ -4,8 +4,8 @@
 #include "base/UnkDestructors.h"
 #include "base/math/CVector.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkNearestHitQuery.h"
 #include "game/UnkSegmentHit_ld5b268.h"
-#include "game/UnkTU365.h"
 #include "game/logic/collision/CCircleShape2D.h"
 #include "game/logic/collision/UnkBvhTree.h"
 #include "game/logic/collision/UnkBvhTreeSweep.h"
@@ -16,26 +16,6 @@ using base::math::CVector3D;
 
 struct UnkJumpAttack_l594d5c;
 struct UnkJumpHit_l594d5c;
-
-// The query's callback object: the closest hit so far and the sweep's origin.
-struct UnkHitQuery_l59562c {
-    void** vtable;
-    UnkHit_ld5b268 hit;
-    bool field_0x50;
-    u32 field_0x54;
-    CVector3D origin;
-    u64 field_0x68;
-
-    explicit UnkHitQuery_l59562c(const CVector3D& o) {
-        vtable = g_unk_7101a20fa8 + 2;
-        field_0x50 = false;
-        origin.x = o.x;
-        origin.y = o.y;
-        origin.z = o.z;
-        field_0x68 = 0;
-    }
-    ~UnkHitQuery_l59562c() { vtable = g_unk_7101a20ed8 + 2; }
-};
 
 // A transform that only translates.
 struct UnkTranslation_l59562c {
@@ -106,7 +86,7 @@ bool fn_710059562c(UnkJumpAttack_l594d5c* attack, UnkJumpHit_l594d5c* hit) {
             delta.x = to.x - from.x;
             delta.y = to.y - from.y;
 
-            UnkHitQuery_l59562c query(CVector3D{self->position.x, self->position.y, self->position.z});
+            UnkNearestHitQuery<UnkHit_ld5b268> query(CVector3D{self->position.x, self->position.y, self->position.z});
             if (SweepShapeAgainstCollisionTree(tree, 0x80409, reinterpret_cast<UnkShape*>(&shape),
                                                reinterpret_cast<const UnkMtx44*>(&xf),
                                                reinterpret_cast<const Vec2*>(&delta), &query, false)) {
