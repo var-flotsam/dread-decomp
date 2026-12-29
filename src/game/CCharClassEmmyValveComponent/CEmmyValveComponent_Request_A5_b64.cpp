@@ -13,6 +13,7 @@
 #include "game/CBlackboard.h"
 #include "game/UnkBroadphaseObject.h"
 #include "game/UnkCollisionRecord.h"
+#include "game/UnkEmmyRegistry_b55.h"
 #include "game/UnkGameManager.h"
 #include "base/UnkCountedArray.h"
 #include "game/UnkTU1730.h"
@@ -153,7 +154,7 @@ static inline void Request_A5_b64(UnkEmmyValve_A5_b64* self, u32 id) {
 void fn_71007b3740(UnkEmmyValve_A5_b64* self) {
     if (self->field_0x290)
         return;
-    if (reinterpret_cast<u32*>(g_unk_71726af0a8)[2] == 0) {
+    if (g_unk_71726af0a8->field_0x8.count == 0) {
         Request_A5_b64(self, 3);
         return;
     }
@@ -175,7 +176,7 @@ void fn_71007b3db8(UnkEmmyValve_A5_b64* self, bool open, bool set) {
 // Opens the valve: with E.M.M.I. entries registered, enables the owner's valve collision object, stores
 // "Disabled" = false in the current scenario's blackboard section and requests state 2.
 void fn_71007b3b84(UnkEmmyValve_A5_b64* self) {
-    if (reinterpret_cast<u32*>(g_unk_71726af0a8)[2] == 0)
+    if (g_unk_71726af0a8->field_0x8.count == 0)
         return;
     if (UnkCollisionContainer* collision = self->owner->collision) {
         if (UnkCollisionObject* object = fn_71008640a4(collision, &g_unk_717271a2c0))

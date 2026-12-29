@@ -15,11 +15,6 @@ namespace nn::os {
 void ClearSystemEvent(SystemEventType* event);
 }
 
-
-static inline nn::os::SystemEventType* SlotEvent(char* base, s32 slot) {
-    return reinterpret_cast<nn::os::SystemEventType*>(base + (s64)slot * 0x30);
-}
-
 void fn_710002bb70() {
     UnkUnit36Request& request = g_unk_7101d4f508;
     if (!nn::os::TryWaitEvent(UnkUnit36RequestEvent(request)))
@@ -33,16 +28,15 @@ void fn_710002bb70() {
         machine.field_0x8 = result;
         return;
     }
-    char* raw = reinterpret_cast<char*>(&request);
     request.field_0x28 = machine.state;
     request.field_0x2c = 0xb;
     request.field_0x30 = 0;
     request.field_0x38 = 0;
-    nn::os::ClearSystemEvent(SlotEvent(*reinterpret_cast<char**>(raw + 0xb8), *reinterpret_cast<s32*>(raw + 0xb4)));
-    nn::os::ClearSystemEvent(SlotEvent(*reinterpret_cast<char**>(raw + 0xc0), *reinterpret_cast<s32*>(raw + 0xb4)));
+    nn::os::ClearSystemEvent(&request.field_0xb8[request.field_0xb4]);
+    nn::os::ClearSystemEvent(&request.field_0xc0[request.field_0xb4]);
     nn::os::ClearSystemEvent(reinterpret_cast<nn::os::SystemEventType*>(request.buffer));
     UnkUnit36Static* worker = fn_710002cc34();
-    fn_710002ccfc(worker, raw + 0x44 + (s64)*reinterpret_cast<s32*>(raw + 0xb4) * 8);
+    fn_710002ccfc(worker, request.field_0x44[request.field_0xb4]);
     fn_710002d3e0(reinterpret_cast<UnkUnit36Object*>(worker), UnkUnit36RequestEvent(request));
     machine.state = 6;
     machine.field_0x218 = 0;

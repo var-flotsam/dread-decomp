@@ -41,13 +41,22 @@ struct UnkUnit36Request {
     s32 field_0x2c;
     u64 field_0x30;
     u32 field_0x38;
-    u8 unk_0x3c[0x8c];
+    u8 unk_0x3c[0x8];
+    u32 field_0x44[9][2];
+    u8 unk_0x8c[0x28];
+    s32 field_0xb4;
+    nn::os::SystemEventType* field_0xb8;
+    nn::os::SystemEventType* field_0xc0;
     UnkUnit36Buffer* buffer;  // 0xc8
     u8 unk_0xd0[0xa];
     u8 field_0xda;
     u8 unk_0xdb[0x209];
     u32 field_0x2e4;
 };
+static_assert(__builtin_offsetof(UnkUnit36Request, field_0x44) == 0x44, "UnkUnit36Request placeholder layout");
+static_assert(__builtin_offsetof(UnkUnit36Request, field_0xb4) == 0xb4, "UnkUnit36Request placeholder layout");
+static_assert(__builtin_offsetof(UnkUnit36Request, field_0xb8) == 0xb8, "UnkUnit36Request placeholder layout");
+static_assert(__builtin_offsetof(UnkUnit36Request, field_0xc0) == 0xc0, "UnkUnit36Request placeholder layout");
 static_assert(__builtin_offsetof(UnkUnit36Request, field_0xda) == 0xda, "UnkUnit36Request placeholder layout");
 
 struct UnkUnit36Object;  // UnkUnit36.cpp's view of the worker object

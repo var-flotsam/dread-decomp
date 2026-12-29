@@ -280,7 +280,7 @@ static inline char* Bosses() {
         fn_7100da7e2c(manager);
         g_unk_71726af468 = manager;
     }
-    return reinterpret_cast<char*>(manager->pad_0x138 + (0x228 - 0x138));
+    return reinterpret_cast<char*>(manager->field_0x228);
 }
 
 static inline UnkLoadCheckPointSingleton_ovb0118* CheckPoints() {

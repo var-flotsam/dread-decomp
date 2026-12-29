@@ -58,8 +58,13 @@ struct UnkNavMeshPathPoints {
     }
 };
 
+struct UnkNavMeshPathNodes {
+    void* vtable;
+    UnkNavMeshPathPoints points;  // 0x8
+};
+
 static inline UnkNavMeshPathPoints* Points(UnkNavMeshPath* path) {
-    return reinterpret_cast<UnkNavMeshPathPoints*>(reinterpret_cast<u8*>(path) + 8);
+    return &reinterpret_cast<UnkNavMeshPathNodes*>(path)->points;
 }
 
 // Appends a point and marks the path changed.

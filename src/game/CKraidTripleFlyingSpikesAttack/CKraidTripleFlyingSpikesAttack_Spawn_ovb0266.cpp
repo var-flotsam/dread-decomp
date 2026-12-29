@@ -9,6 +9,7 @@
 #include "base/reflection/UnkReflCast.h"
 #include "game/CScenario.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkKraidAI_l5f7058.h"
 #include "game/UnkTU2729.h"
 #include "game/UnkTU344.h"
 #include "game/UnkXformNode.h"
@@ -88,7 +89,7 @@ UnkSpikeActor_b0266* fn_71005f8148(UnkKraidTripleAttack_b0266* self, const base:
     ReflectedObject* kraid = ai && fn_710009d50c(ai->refl_GetDynamicClass(), fn_71005fac74()) ? ai : nullptr;
     UnkSpikeComponent_b0266* component = fn_71005f55a4(actor);
     if (kraid && component)
-        component->field_0x25c = *reinterpret_cast<f32*>(reinterpret_cast<char*>(kraid) + 0x14d30) + -30.0f;
+        component->field_0x25c = static_cast<UnkKraidAI_l5f7058*>(kraid)->field_0x14d30 + -30.0f;
     ReflectedObject* platform_object = component->platform;
     ReflectedObject* platform =
         fn_710009d50c(platform_object->refl_GetDynamicClass(), fn_71006039e4()) ? platform_object : nullptr;

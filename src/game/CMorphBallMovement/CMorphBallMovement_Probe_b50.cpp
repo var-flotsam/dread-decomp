@@ -7,6 +7,7 @@
 #include "game/CCharacterMovement.h"
 #include "game/CMovementComponent.h"
 #include "game/UnkActor.h"
+#include "game/UnkModelUpdater_l171a08.h"
 #include "game/UnkProbeResult.h"
 #include "reflected/CMorphBallMovement.h"
 #include "types.h"
@@ -23,7 +24,7 @@ void fn_710094014c(char* self, const void* arg) {
     UnkActor* actor = reinterpret_cast<UnkActor*>(movement->entity);
     f32 x = actor->field_0x44, y = actor->field_0x54, z = actor->field_0x64;
     CVector3D pos = {x, y, z};
-    f32 radius = *reinterpret_cast<f32*>(static_cast<char*>(actor->field_0x228) + 0x60);
+    f32 radius = static_cast<UnkModelUpdater_l171a08*>(actor->field_0x228)->height;
     if (fn_71010d15d0(self, &pos, &result, radius)) {
         using Fn = void (*)(char*);
         if (movement->in_air)

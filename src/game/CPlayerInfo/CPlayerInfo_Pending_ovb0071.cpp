@@ -17,6 +17,7 @@
 #include "game/CInventoryComponent.h"
 #include "game/CPlayerInfo.h"
 #include "game/UnkActor.h"
+#include "game/UnkGameManagerMembers.h"
 #include "game/UnkTU0.h"
 #include "game/UnkTU2553.h"
 #include "game/UnkTU2577.h"
@@ -244,7 +245,7 @@ void fn_7100f0bc50(UnkPlayerInfo_ovb0071* self) {
         fn_7100840f50(self->field_0x1e8, &self->field_0x1e8);
         self->field_0x1e8 = nullptr;
     }
-    self->field_0x1e8 = reinterpret_cast<char*>(g_unk_7101d47310) + 0x1ba8;
+    self->field_0x1e8 = reinterpret_cast<UnkGameManagerMembers*>(g_unk_7101d47310)->dispatcher;
     fn_7100841270(self->field_0x1e8, &self->field_0x1e8);
     self->field_0x3f8 = false;
 }

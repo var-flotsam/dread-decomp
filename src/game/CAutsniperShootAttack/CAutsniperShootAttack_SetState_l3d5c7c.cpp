@@ -6,6 +6,7 @@
 #include "base/snd/SoundHandle.h"
 #include "base/snd/SoundSlot.h"
 #include "game/CAutsniperShootAttack.h"
+#include "game/UnkAutsniperAI_l3d5c7c.h"
 #include "game/UnkTU2523.h"
 #include "game/UnkTimelineComponent.h"
 #include "types.h"
@@ -34,15 +35,6 @@ void fn_71003d7348(UnkSelf_3d69b0* self);
 struct UnkAutsniperTimeline_b60a2;
 void fn_71003d7a38(UnkAutsniperTimeline_b60a2* self);
 void fn_71003d7b78(UnkAutsniperTimeline_b60a2* self);
-
-struct UnkAutsniperAI_l3d5c7c : ReflectedObject {
-    u8 pad_0x8[0x1795];
-    bool field_0x179d;
-    u8 pad_0x179e[0x27248 - 0x179e];
-    bool field_0x27248;
-};
-static_assert(__builtin_offsetof(UnkAutsniperAI_l3d5c7c, field_0x179d) == 0x179d, "layout");
-static_assert(__builtin_offsetof(UnkAutsniperAI_l3d5c7c, field_0x27248) == 0x27248, "layout");
 
 struct UnkAutsniperOwner_l3d5c7c {
     u8 pad_0x0[0x240];

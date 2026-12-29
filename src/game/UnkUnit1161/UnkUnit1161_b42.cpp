@@ -4,21 +4,12 @@
 #include "base/global/CRntVector.h"
 #include "base/math/CVector.h"
 #include "game/UnkEntry_bbd.h"
+#include "game/UnkHolder_1161_b43a2.h"
 #include "game/UnkTU1160.h"
 #include "game/UnkTU1161.h"
 #include "game/UnkVec3_1161_b42.h"
 #include "types.h"
 
-
-struct UnkMember_e8_b42;
-
-struct UnkHolder_1161_b42 {
-    void** vtable;
-    u8 pad_0x8[0xb0];
-    base::global::CRntVector<void*> items;  // 0xb8
-    u8 pad_0xe0[0x8];
-    UnkMember_e8_b42* member() { return reinterpret_cast<UnkMember_e8_b42*>(reinterpret_cast<char*>(this) + 0xe8); }
-};
 
 // Clang 9 ignores the asm label on a destructor and emits its mangled symbols, so this alias gives
 // the definition the address's name (as src/base/res/CRes.cpp does).
@@ -27,7 +18,7 @@ void fn_7100745b24(UnkEntry_bbd*) __attribute__((alias("_ZN12UnkEntry_bbdD2Ev"))
 #endif
 
 UnkEntry_bbd::~UnkEntry_bbd() {
-    UnkHolder_1161_b42* self = reinterpret_cast<UnkHolder_1161_b42*>(this);
+    UnkHolder_1161_b43a2* self = reinterpret_cast<UnkHolder_1161_b43a2*>(this);
     self->vtable = &g_unk_7101a6da30[2];
     fn_7100745804(self->member());
     self->items.Free();

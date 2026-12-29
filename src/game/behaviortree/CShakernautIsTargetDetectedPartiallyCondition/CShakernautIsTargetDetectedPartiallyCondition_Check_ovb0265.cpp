@@ -7,6 +7,7 @@
 #include "base/reflection/UnkReflCast.h"
 #include "game/CEnemyMovement.h"
 #include "game/UnkRenderManager.h"
+#include "game/UnkShakernautAI_l6a6eac.h"
 #include "game/UnkTU2702.h"
 #include "game/UnkTU315.h"
 #include "types.h"
@@ -23,13 +24,6 @@ struct UnkDetectLimit {
 struct UnkDetectKind {
     u32 value;
     u32 unk_0x4;
-};
-
-struct UnkShakernautAI_ovb0265 {
-    u8 pad_0x0[0x14810];
-    f32 field_0x14810;
-    u8 pad_0x14814[0x148a0 - 0x14814];
-    bool field_0x148a0;
 };
 
 struct UnkDetectOwner {
@@ -81,10 +75,10 @@ bool fn_71006abe10(UnkDetectCondition* self) {
     if (!self->owner)
         return false;
     ReflectedObject* raw = self->owner->ai;
-    UnkShakernautAI_ovb0265* ai = fn_710009d50c(raw->refl_GetDynamicClass(), fn_71006ad0a4()) ? reinterpret_cast<UnkShakernautAI_ovb0265*>(raw) : nullptr;
-    if (!ai->field_0x148a0)
+    UnkShakernautAI_l6a6eac* ai = fn_710009d50c(raw->refl_GetDynamicClass(), fn_71006ad0a4()) ? reinterpret_cast<UnkShakernautAI_l6a6eac*>(raw) : nullptr;
+    if (!ai->turn_pending)
         return false;
-    f32* tunable = &ai->field_0x14810;
+    f32* tunable = &ai->facing.x;
     ReflectedObject* movement_raw = self->owner->movement;
     UnkDetectMovement* movement = nullptr;
     if (movement_raw)

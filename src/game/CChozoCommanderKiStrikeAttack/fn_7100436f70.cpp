@@ -5,11 +5,14 @@
 #include "game/CChozoCommanderGroundAttack.h"
 #include "game/CChozoCommanderKiStrikeAttack.h"
 #include "game/CChozoCommanderKiStrikeAttackLayout.h"
+#include "game/UnkRecord_437038.h"
 #include "types.h"
 
 void fn_7100436f70(char* self, const char* other) {
     auto* attack = reinterpret_cast<CChozoCommanderKiStrikeAttack*>(self);
     auto* source = reinterpret_cast<const CChozoCommanderKiStrikeAttack*>(other);
+    auto* record = reinterpret_cast<UnkRecord_437038*>(self);
+    auto* source_record = reinterpret_cast<const UnkRecord_437038*>(other);
     *reinterpret_cast<void***>(self) = &g_unk_7101a24060[2];
     static_cast<CAttack&>(*attack) = *source;
     *reinterpret_cast<void***>(self) = &g_unk_7101a35248[2];
@@ -18,11 +21,11 @@ void fn_7100436f70(char* self, const char* other) {
     attack->chozo_commander_ground_char_class = source->chozo_commander_ground_char_class;
     *reinterpret_cast<void***>(self) = &g_unk_7101a35d30[2];
     __builtin_memcpy(&attack->strike_char_class, &source->strike_char_class, 28);
-    __builtin_memcpy(self + 0x6c, other + 0x6c, 4);
-    __builtin_memcpy(self + 0x70, other + 0x70, 4);
-    __builtin_memcpy(self + 0x74, other + 0x74, 4);
-    __builtin_memcpy(self + 0x78, other + 0x78, 4);
-    __builtin_memcpy(self + 0x7c, other + 0x7c, 4);
-    __builtin_memcpy(self + 0x80, other + 0x80, 4);
+    record->field_0x6c = source_record->field_0x6c;
+    record->field_0x70 = source_record->field_0x70;
+    record->field_0x74 = source_record->field_0x74;
+    record->field_0x78 = source_record->field_0x78;
+    record->field_0x7c = source_record->field_0x7c;
+    record->field_0x80 = source_record->field_0x80;
     attack->active = source->active;
 }

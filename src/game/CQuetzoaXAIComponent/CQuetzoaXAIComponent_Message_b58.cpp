@@ -13,6 +13,7 @@
 #include "game/CEnemyMovement.h"
 #include "game/UnkActor.h"
 #include "game/behaviortree/CSwitchBetweenAIModesAction.h"
+#include "reflected/CQuetzoaXAIComponent.h"
 #include "types.h"
 
 using base::math::CVector3D;
@@ -44,23 +45,17 @@ struct UnkQuetzoaXOwner_b58 {
     UnkQuetzoaXOwnerVtbl_b58* vtable;
 };
 
-struct UnkQuetzoaXAI_b58 {
-    u8 pad_0x0[0x30];
-    UnkActor* owner;
-    u8 pad_0x38[0x14bc8 - 0x38];
-    bool field_0x14bc8;
-};
-
 struct UnkQuetzoaXMessage_b58 {
     u8 pad_0x0[0xb4];
     u32 flags;
 };
 
-u32 fn_710063f944(UnkQuetzoaXAI_b58* self, UnkQuetzoaXMessage_b58* msg) {
-    u32 result = fn_71003adaf8(self, msg);
+u32 fn_710063f944(UnkQuetzoaXAI_b58* component, UnkQuetzoaXMessage_b58* msg) {
+    u32 result = fn_71003adaf8(component, msg);
+    auto* self = reinterpret_cast<CQuetzoaXAIComponent*>(component);
     u32 flags = msg->flags;
     if (flags & 0x8000) {
-        UnkActor* owner = self->owner;
+        UnkActor* owner = reinterpret_cast<UnkActor*>(self->entity);
         void* anim = owner->field_0x220;
         UnkEffectSink* sink = static_cast<UnkEffectSink*>(owner->field_0x218);
         UnkActor* other = fn_7100d7c990(owner);
@@ -83,7 +78,7 @@ u32 fn_710063f944(UnkQuetzoaXAI_b58* self, UnkQuetzoaXMessage_b58* msg) {
             mask.id = base::global::timeline::AllLayers().bits;
             CAnimationComponent_SendActionToTrack(anim, 0x9b214780df6c8f00, 0xf4061ff25a2163d6, &mode, &g_action_blend_time_default, &g_anim_time_ref_start,
                           &mask);
-            UnkQuetzoaXOwner_b58* turner = reinterpret_cast<UnkQuetzoaXOwner_b58*>(self->owner);
+            UnkQuetzoaXOwner_b58* turner = reinterpret_cast<UnkQuetzoaXOwner_b58*>(self->entity);
             const base::math::Matrix44& m = fn_710002614c(reinterpret_cast<const base::math::Matrix44*>(other->field_0x38));
             f32 yaw = m.m[2] >= 0.0f ? -1.5707964f : 1.5707964f;
             CVector3D angles;

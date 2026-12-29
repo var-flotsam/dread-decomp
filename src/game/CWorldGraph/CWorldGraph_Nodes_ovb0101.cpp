@@ -5,6 +5,7 @@
 // erasing nodes while telling the listeners (the 0xd0-byte values of the keyed map at +0x16a8), the
 // lookup by id that adds a node when there is none, and the destructor.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "base/UnkCountedArray.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "base/math/CVector.h"
@@ -141,17 +142,16 @@ __attribute__((disable_tail_calls)) void* CWorldGraph_FindOrAddNodeById(UnkWorld
 
 extern void* g_unk_7101a974b8[];  // the class vtable
 
-// An element with a virtual destructor (its slot 0).
+// A 0x20-byte element with a virtual destructor (its slot 0).
 struct UnkWorldGraphPoly_b0101 {
     virtual ~UnkWorldGraphPoly_b0101();
+    u8 pad_0x8[0x18];
 };
 
-// A fixed array of 100 0x20-byte polymorphic elements, its count first (4-byte aligned).
-static inline void DestroyFixed(u8* base) {
-    u32* count = reinterpret_cast<u32*>(base);
-    for (u64 i = 0; i < *count; ++i)
-        reinterpret_cast<UnkWorldGraphPoly_b0101*>(base + 4 + i * 0x20)->~UnkWorldGraphPoly_b0101();
-    *count = 0;
+static inline void DestroyFixed(base::UnkCountedArray<UnkWorldGraphPoly_b0101, 100>* array) {
+    for (u64 i = 0; i < array->count; ++i)
+        array->begin()[i].~UnkWorldGraphPoly_b0101();
+    array->count = 0;
 }
 
 struct UnkWorldGraphValue_b0101 {
@@ -176,7 +176,7 @@ struct UnkWorldGraphDtor_b0101 {
     u8 pad_0x5c[0x320];
     u32 field_0x37c;
     u8 pad_0x380[0x320];
-    u8 fixed_0x6a0[0xc84];
+    base::UnkCountedArray<UnkWorldGraphPoly_b0101, 100> fixed_0x6a0;
     u32 field_0x1324;
     u8 pad_0x1328[0x380];
     UnkWorldGraphMap_b0101 map;  // 0x16a8
@@ -184,7 +184,7 @@ struct UnkWorldGraphDtor_b0101 {
     u8 pad_0x16d4[0x320];
     u32 field_0x19f4;
     u8 pad_0x19f8[0x320];
-    u8 fixed_0x1d18[0xc84];
+    base::UnkCountedArray<UnkWorldGraphPoly_b0101, 100> fixed_0x1d18;
     u32 field_0x299c;
 };
 static_assert(__builtin_offsetof(UnkWorldGraphDtor_b0101, map) == 0x16a8, "UnkWorldGraphDtor_b0101 layout");
@@ -195,7 +195,7 @@ static_assert(__builtin_offsetof(UnkWorldGraphDtor_b0101, field_0x299c) == 0x299
 void fn_7100acc01c(UnkWorldGraphDtor_b0101* self) {
     self->vtable = g_unk_7101a974b8 + 2;
     self->field_0x299c = 0;
-    DestroyFixed(self->fixed_0x1d18);
+    DestroyFixed(&self->fixed_0x1d18);
     self->field_0x19f4 = 0;
     self->field_0x16d0 = 0;
     UnkWorldGraphMap_b0101* map = &self->map;
@@ -213,7 +213,7 @@ void fn_7100acc01c(UnkWorldGraphDtor_b0101* self) {
     if (map->values)
         map->allocator->Free(map->values);
     self->field_0x1324 = 0;
-    DestroyFixed(self->fixed_0x6a0);
+    DestroyFixed(&self->fixed_0x6a0);
     self->field_0x37c = 0;
     self->field_0x58 = 0;
     self->nodes.Free();

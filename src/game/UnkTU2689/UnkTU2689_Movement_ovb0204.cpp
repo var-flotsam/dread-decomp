@@ -19,6 +19,7 @@
 #include "game/UnkBombLaying.h"
 #include "game/UnkBufferStringPool.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkMovementTarget.h"
 #include "game/UnkTU2523.h"
 #include "game/UnkTU2553.h"
 #include "game/UnkTU2689.h"
@@ -377,18 +378,13 @@ void fn_71010da468(UnkMoveCopy_b0204* self, UnkMoveSource_b0204* other) {
 
 void fn_710006c76c(void* member, const CStrId* id);
 
-struct UnkMovementTarget_b0204 {
-    u8 pad_0x0[0x708];
-    u8 member[1];  // 0x708
-};
-
 struct UnkMovementMethod_b0204 {
     u8 pad_0x0[8];
-    UnkMovementTarget_b0204* target;
+    UnkMovementTarget* target;
 };
 
 UnkReflValue fn_71010dd0d4(UnkMovementMethod_b0204* self, UnkReflValue* const* args) {
-    UnkMovementTarget_b0204* target = self->target;
+    UnkMovementTarget* target = self->target;
     UnkReflValue* arg = args[0];
     const char* text = arg->type ? base::reflection::refl_ArgValue<char>(arg) : nullptr;
     {

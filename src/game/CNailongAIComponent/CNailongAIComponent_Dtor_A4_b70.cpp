@@ -49,10 +49,17 @@ struct UnkNailongList_A4_b70 {
     }
 };
 
+struct UnkNailongAttacks_A4_b70 {
+    char pad_0x0[0x146c8];
+    char field_0x146c8[0x98];
+    char field_0x14760[0x88];
+};
+
 struct UnkNailongMembers_A4_b70 {
     static void Release(char* self) {
-        fn_7100624974(self + 0x14760);
-        fn_710060b114(reinterpret_cast<UnkAttack_710060b114*>(self + 0x146c8));
+        auto* attacks = reinterpret_cast<UnkNailongAttacks_A4_b70*>(self);
+        fn_7100624974(attacks->field_0x14760);
+        fn_710060b114(reinterpret_cast<UnkAttack_710060b114*>(attacks->field_0x146c8));
     }
 };
 

@@ -12,7 +12,7 @@
 
 using base::global::CStrId;
 
-__attribute__((visibility("hidden"))) extern char g_unk_71726e88d0[];
+__attribute__((visibility("hidden"))) extern CStrId g_unk_71726e88d0[];
 extern u8 g_unk_710164a090;  // reached through the GOT
 
 struct UnkShockerOwner_l5a4610 {
@@ -83,18 +83,18 @@ using UnkShockerCreate_l5a4610 = UnkCollisionObject* (*)(UnkCollisionContainer*,
                                                         const CStrId*, const CStrId*, u32, u32, u32, u64, s32, u64,
                                                         s32, u64, s32, bool, bool, bool);
 
-// CLEANUP(steering): offset-form: the container's virtual call and the ids read from their table by offset
+// CLEANUP(steering): offset-form: the container's virtual call
 void fn_71005a4610(UnkShockerSelf_l5a4610* self) {
     UnkCollisionContainer* container = self->owner->container;
     if (!container)
         return;
-    const CStrId* name = reinterpret_cast<const CStrId*>(g_unk_71726e88d0);
+    const CStrId* name = g_unk_71726e88d0;
     UnkCollisionObject* object = fn_71008640a4(container, name);
     if (!object) {
         container = self->owner->container;
         const CStrId* type = &GameManagerIdTable().field_0x628;
         object = reinterpret_cast<UnkShockerCreate_l5a4610>((*reinterpret_cast<void***>(container))[0x168 / 8])(
-            container, name, reinterpret_cast<const CStrId*>(g_unk_71726e88d0 + 8), &CStrId::Empty(), type, 0x1100,
+            container, name, &g_unk_71726e88d0[1], &CStrId::Empty(), type, 0x1100,
             0, 0, 0, -1, 0, -1, 0, -1, false, false, true);
         if (!object)
             return;

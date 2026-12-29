@@ -6,30 +6,10 @@
 #include "base/global/CRntVector.h"
 #include "game/UnkTU852.h"
 #include "game/UnkTU958.h"
+#include "game/UnkUnit958.h"
 #include "types.h"
 
-struct UnkUnit958Entry;
-
-struct UnkUnit958Array {
-    UnkUnit958Entry* data;
-    u32 count;
-    u32 capacity;
-    u32 step;
-    bool field_0x14;
-    u32 flags;
-    base::IAllocator* allocator;
-};
-
 void fn_710063cb28(UnkUnit958Array* array, u32 n);
-
-struct UnkUnit958 {
-    void** vtable;
-    UnkUnit958Array entries;
-    u8 field_0x30[0x70];
-    u64 field_0xa0;
-    u64 field_0xa8;
-    bool field_0xb0;
-};
 
 void fn_7100639cf8(UnkUnit958* self) {
     self->entries.count = 0;

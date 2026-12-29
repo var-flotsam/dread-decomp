@@ -13,6 +13,7 @@
 #include "game/CLifeComponent.h"
 #include "game/UnkAIReach.h"
 #include "game/UnkAnimationComponent.h"
+#include "game/UnkEnemyMovement_9a50.h"
 #include "game/UnkNavMeshManager.h"
 #include "game/UnkTU108.h"
 #include "game/UnkTileOutline.h"
@@ -301,7 +302,7 @@ static inline bool PathBlocked(UnkPathAI_l0fab58* self) {
     }
     UnkPathAnimation_l0fab58* animation = self->owner->animation;
     if (fn_71010cc3a4(animation) == 4)
-        return fn_71009745f0(reinterpret_cast<u8*>(animation) + 0x17a0);
+        return fn_71009745f0(reinterpret_cast<UnkEnemyMovement_9a50*>(animation)->event);
     return false;
 }
 

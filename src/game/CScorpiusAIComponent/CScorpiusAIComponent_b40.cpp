@@ -21,15 +21,24 @@ void fn_7100689ac8(void* entry, u64 source);
 void fn_71006883c0(void* entry, u64 source);
 void fn_7100687d60(void* entry, u64 source);
 
+struct UnkScorpiusAI_b40 {
+    u8 pad_0x0[0x1618];
+    base::reflection::UnkCastRegisterList field_0x1618;
+    u8 pad_0x1624[0x149a0 - 0x1624];
+    base::reflection::ReflectedObject* field_0x149a0;
+};
+static_assert(__builtin_offsetof(UnkScorpiusAI_b40, field_0x149a0) == 0x149a0, "layout");
+
 static inline void Register_sc(char* self, u32 offset, void (*init)(void*, u64),
                                u32 from) {
     char* entry = self + offset;
-    auto* list = reinterpret_cast<base::reflection::UnkCastRegisterList*>(self + 0x1618);
+    auto* ai = reinterpret_cast<UnkScorpiusAI_b40*>(self);
+    base::reflection::UnkCastRegisterList* list = &ai->field_0x1618;
     base::reflection::UnkCastRegisterList::Entry* items = list->items;
     u32 index = list->count;
     items[index].p = entry;
     list->count = index + 1;
-    init(entry, reinterpret_cast<u64>(*reinterpret_cast<base::reflection::ReflectedObject**>(self + 0x149a0)) + from);
+    init(entry, reinterpret_cast<u64>(ai->field_0x149a0) + from);
 }
 
 // `arg` (x1) reaches the base step untouched in the original (tools/forwarded_args.py).
@@ -40,7 +49,7 @@ u32 CScorpiusAIComponent_RegisterAttacksFromCharClass(char* self, void* arg) {
     base::reflection::ReflectedObject* component = nullptr;
     if (object && fn_710009d50c(object->refl_GetDynamicClass(), fn_710068f63c()))
         component = object;
-    *reinterpret_cast<base::reflection::ReflectedObject**>(self + 0x149a0) = component;
+    reinterpret_cast<UnkScorpiusAI_b40*>(self)->field_0x149a0 = component;
     Register_sc(self, 0x149a8, fn_710068c850, 0x628);
     Register_sc(self, 0x149e0, fn_710068b828, 0x720);
     Register_sc(self, 0x14a28, fn_710068ada0, 0x820);

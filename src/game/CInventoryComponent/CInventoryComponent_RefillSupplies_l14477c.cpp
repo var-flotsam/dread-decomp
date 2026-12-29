@@ -123,7 +123,7 @@ void fn_710114477c(UnkSuppliesOwner_l14477c* self, f32 amount) {
             fn_71011e3060(hud, amount);
             fn_71011e3204(hud, amount);
         }
-        auto* info = reinterpret_cast<UnkReserveTankInfo_b49a6*>(reinterpret_cast<char*>(mgr) + 0x1f0);
+        auto* info = reinterpret_cast<UnkReserveTankInfo_b49a6*>(mgr->field_0x1f0);
         if (fn_7100f10960(info))
             fn_7100f10bf4(info);
     }

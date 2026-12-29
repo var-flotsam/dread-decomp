@@ -7,6 +7,7 @@
 #include "base/global/CRntVector.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
+#include "game/UnkKraidAI_l5f7058.h"
 #include "types.h"
 
 using base::reflection::CClass;
@@ -16,17 +17,9 @@ struct UnkClone_fn_71005edc34;
 using UnkKraidNailElem_A4_b71 = UnkCloneOwner<UnkClone_fn_71005edc34>;
 extern template UnkKraidNailElem_A4_b71& base::global::CRntVector<UnkKraidNailElem_A4_b71>::GrowAt(u32);
 
-struct UnkKraidComp_A4_b71 {
-    void** vtable;
-    u8 pad_0x8[0x1140 - 0x8];
-    u32 phase;  // 0x1140
-    u8 pad_0x1144[0x1170 - 0x1144];
-    u32 field_0x1170;
-};
-
 struct UnkKraidOwner_A4_b71 {
     u8 pad_0x0[0x240];
-    UnkKraidComp_A4_b71* ai;  // 0x240
+    UnkKraidAI_l5f7058* ai;  // 0x240
 };
 
 struct UnkKraidNailDef_A4_b71 {
@@ -47,9 +40,9 @@ struct UnkKraidNailsAttack_A4_b71 {
 };
 
 void CKraidSpinningNailsAttack_TakeNextPatternNailsDef(UnkKraidNailsAttack_A4_b71* self) {
-    UnkKraidComp_A4_b71* obj = self->owner->ai;
-    UnkKraidComp_A4_b71* kraid =
-        fn_710009d50c(reinterpret_cast<base::reflection::ReflectedObject*>(obj)->refl_GetDynamicClass(), fn_71005fac74()) ? obj : nullptr;
+    UnkKraidAI_l5f7058* obj = self->owner->ai;
+    UnkKraidAI_l5f7058* kraid =
+        fn_710009d50c(obj->refl_GetDynamicClass(), fn_71005fac74()) ? obj : nullptr;
     UnkKraidNailDef_A4_b71* def = self->def;
     base::global::CRntVector<UnkKraidNailElem_A4_b71>& g = (kraid->phase != 0 ? def->groups1 : def->groups0)[self->group];
     u32 n = g.count;

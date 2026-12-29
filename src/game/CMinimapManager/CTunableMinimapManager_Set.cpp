@@ -30,13 +30,18 @@ struct UnkMinimapTunableFlags_mmt {
     u8 field_0x2;
 };
 
+struct UnkMinimapManager_mmt {
+    u8 pad_0x0[0xd641c4];
+    UnkMinimapTunableFlags_mmt field_0xd641c4;
+};
+
 struct UnkMinimapTunableOwner_mmt {
     u8 unk_0x0[8];
-    u8* target;
+    UnkMinimapManager_mmt* target;
 };
 
 UnkResult_0x18_mmt fn_7100eaa590(void* unused, UnkMinimapTunableOwner_mmt* owner, UnkValueSource_mmt** source) {
-    UnkMinimapTunableFlags_mmt* flags = reinterpret_cast<UnkMinimapTunableFlags_mmt*>(owner->target + 0xd641c4);
+    UnkMinimapTunableFlags_mmt* flags = &owner->target->field_0xd641c4;
     UnkValueSource_mmt* src = *source;
     u8* slot;
     if (src->kind == 1 || src->set->count >= 9)

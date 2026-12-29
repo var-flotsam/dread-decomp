@@ -20,6 +20,7 @@
 #include "game/UnkGuiDisplayObject.h"
 #include "game/UnkGuiEvent.h"
 #include "game/UnkGuiRoot.h"
+#include "game/UnkGuiRootDrag.h"
 #include "game/UnkRefSource_71011b69d8.h"
 #include "game/UnkTU2744.h"
 #include "game/UnkTU2747.h"
@@ -219,7 +220,7 @@ assign:
 // Points the weak reference at +0x260 at `object`. When `notify` is set the old object is told it
 // lost it (event 0x1a) and the new one that it got it (event 0x19, unless the flag at +0x258 is set).
 void fn_71011b732c(UnkGuiRoot* root, UnkGuiDisplayObject* object, bool notify) {
-    WeakHandle*& ref = *reinterpret_cast<WeakHandle**>(reinterpret_cast<char*>(root) + 0x260);
+    WeakHandle*& ref = reinterpret_cast<UnkGuiRootDrag*>(root)->dragged;
     WeakHandle* cur = ref;
     if ((cur ? TargetOf(cur) : nullptr) == object)
         return;
@@ -423,9 +424,14 @@ struct UnkOwnedSkins {
     }
 };
 
+struct UnkGuiRootSkins {
+    u8 pad_0x0[0x1b0];
+    UnkSkinMap* field_0x1b0;
+};
+
 // The root's skins (a std::unique_ptr at +0x1b0).
 static inline UnkSkinMap*& Skins(UnkGuiRoot* root) {
-    return *reinterpret_cast<UnkSkinMap**>(reinterpret_cast<char*>(root) + 0x1b0);
+    return reinterpret_cast<UnkGuiRootSkins*>(root)->field_0x1b0;
 }
 
 // Reads the skin file `path` names: the first one read becomes the root's container, later ones

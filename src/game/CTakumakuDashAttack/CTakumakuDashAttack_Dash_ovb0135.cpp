@@ -202,10 +202,15 @@ void fn_71006d0244(UnkTakumakuDash_ovb0135* self, const UnkTakumakuId_ovb0135* i
     fn_71006f4b0c(target, &query, 0);
 }
 
+struct UnkTakumakuSourceItem_ovb0135 {
+    u8 pad_0x0[0x38];
+    CStrId id;  // 0x38
+};
+
 // The message the attack is told (kind at +0x0, the source at +0x8: its +0x10's id at +0x38).
 struct UnkTakumakuMessageSource_ovb0135 {
     u8 pad_0x0[0x10];
-    u8* field_0x10;
+    UnkTakumakuSourceItem_ovb0135* field_0x10;
 };
 struct UnkTakumakuMessage_ovb0135 {
     s32 kind;
@@ -227,8 +232,8 @@ static inline bool Same(const CStrId& a, const CStrId& b) {
 bool fn_71006d0494(UnkTakumakuDash_ovb0135* self, const UnkTakumakuMessage_ovb0135* message) {
     const CStrId* id = &g_empty_str_id;
     if (message->source) {
-        u8* p = message->source->field_0x10;
-        id = p ? reinterpret_cast<const CStrId*>(p + 0x38) : &g_empty_str_id;
+        UnkTakumakuSourceItem_ovb0135* p = message->source->field_0x10;
+        id = p ? &p->id : &g_empty_str_id;
     }
     if (!self->ai || id->data == &g_string_pool->empty)
         return true;

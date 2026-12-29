@@ -6,6 +6,7 @@
 #include "game/UnkAtkItemRefs.h"
 
 #include "game/UnkAtkLoader.h"
+#include "game/UnkAtkSlot_b0148.h"
 #include "game/UnkAtkWave_b0150.h"
 #include "game/UnkTU2772.h"
 #include "game/UnkTU99.h"
@@ -144,6 +145,7 @@ struct UnkAtkWaveHeader_b0150 {
     u32 file_id;   // 0x4
     u32 index;     // 0x8
     u8 body[0x34]; // 0xc
+    u8 field_0x40[1];
 };
 
 u32 fn_7101213218(UnkAtkWave_b0150* w, u32 index);
@@ -170,7 +172,7 @@ bool fn_7101211e48(UnkAtkLoader* self, u32 id, u32 index, UnkAtkHeap_b0150* heap
         return false;
     UnkAtkWaveBody_b0150 tmp;
     UnkAtkWaveHeader_b0150* hdr = (UnkAtkWaveHeader_b0150*)(((u64)raw + 0x3f) & ~0x3full);
-    u8* body = (u8*)hdr + 0x40;
+    u8* body = hdr->field_0x40;
     hdr->magic = 0x56574946;
     hdr->file_id = file_id;
     hdr->index = index;
@@ -274,11 +276,6 @@ void fn_71012124d8(UnkAtkLoader* self, u32 id, void* arg) {
     }
 }
 
-struct UnkAtkListLink_b0150 {
-    UnkAtkListLink_b0150* prev;
-    UnkAtkListLink_b0150* next;
-};
-
 struct UnkAtkRegistry_b0147;
 struct UnkAtkFlaggedList_b47a3;
 
@@ -298,7 +295,7 @@ struct UnkAtkMixer_b0150 {
     u8 pad_0x10c[0x5a8 - 0x10c];
     u8 bank_a[0xf8];            // 0x5a8
     u8 bank_b[0x1f0];  // 0x6a0
-    UnkAtkListLink_b0150 items;  // 0x890
+    UnkAtkListLink_b0148 items;  // 0x890
     u8 pad_0x8a0[0x950 - 0x8a0];
     bool on_950;   // 0x950
     bool on_951;
@@ -333,8 +330,8 @@ void fn_7101214eec(UnkAtkMixer_b0150* self, s32 amount) {
         }
     }
     nn::os::LockMutex(AtkLock_b0150());
-    for (UnkAtkListLink_b0150* it = self->items.next; it != &self->items; it = it->next)
-        fn_7101237944((u8*)it - 0x40, amount);
+    for (UnkAtkListLink_b0148* it = self->items.next; it != &self->items; it = it->next)
+        fn_7101237944(AtkSlotOf(it), amount);
     nn::os::UnlockMutex(AtkLock_b0150());
     if (self->cur_a < self->limit_a) {
         s32 v = self->cur_a + amount;

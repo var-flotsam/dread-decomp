@@ -3,6 +3,7 @@
 #include "types.h"
 #include "game/CModelUpdaterComponent.h"
 #include "game/CSpawnerActorBlueprint.h"
+#include "game/UnkGameManagerMembers.h"
 
 struct UnkEntity_b0165;
 
@@ -34,17 +35,6 @@ struct UnkArms_7100ba455c {
     u32 field_0x15668; // 0x15668
 };
 
-struct Unk4_7100ba455c {
-    u8 pad_0x0[8];
-    UnkEntity_b0165* field_0x8; // 0x8
-    Unk4_7100ba455c* field_0x10; // 0x10
-};
-
-struct UnkMgr_7100ba455c {
-    u8 pad_0x0[0x2638];
-    Unk4_7100ba455c* field_0x2638; // 0x2638
-};
-
 struct UnkOwner_7100ba455c {
     u8 pad_0x0[0x228];
     UnkFlagTarget* field_0x228; // 0x228
@@ -61,9 +51,9 @@ static inline void sendPartId(UnkFlagTarget* target, const UnkPart_7100ba455c* p
 
 void fn_7100ba455c(void* self, UnkArgs_7100ba455c* args) {
     UnkFlagTarget* target = args->field_0x0->field_0x228;
-    for (Unk4_7100ba455c* node = reinterpret_cast<UnkMgr_7100ba455c*>(g_unk_7101d47310)->field_0x2638; node;
-         node = node->field_0x10) {
-        UnkArms_7100ba455c* arms = static_cast<UnkArms_7100ba455c*>(fn_7100ba4680(node->field_0x8));
+    for (UnkGameManagerEntityNode* node = reinterpret_cast<UnkGameManagerMembers*>(g_unk_7101d47310)->entities; node;
+         node = node->next) {
+        UnkArms_7100ba455c* arms = static_cast<UnkArms_7100ba455c*>(fn_7100ba4680(static_cast<UnkEntity_b0165*>(node->entity)));
         if (!arms)
             continue;
         Unk2_7100ba455c* it = arms->field_0x15658;

@@ -23,6 +23,7 @@
 #include "game/UnkActionSend.h"
 #include "game/UnkActor.h"
 #include "game/UnkCollisionRecord.h"
+#include "game/UnkCommanderAI_l42c1f0.h"
 #include "game/UnkTU2702.h"
 #include "game/behaviortree/CSwitchBetweenAIModesAction.h"
 #include "game_s2/UnkParams.h"
@@ -43,12 +44,6 @@ extern base::global::CStrId g_unk_71726c7f78 __attribute__((visibility("hidden")
 // The directions to the right and to the left.
 extern const CVector3D g_unk_71016494f8 __attribute__((visibility("hidden")));
 extern const CVector3D g_unk_7101649504 __attribute__((visibility("hidden")));
-
-// The commander's AI component: the arena's left edge, its floor and its right edge.
-struct UnkKiStrikeCommander_l43559c {
-    u8 pad_0x0[0x15d1c];
-    f32 area[3];  // 0x15d1c
-};
 
 // A point's projection on the plane.
 struct UnkPlanePoint_l43559c : CVector2D {
@@ -186,9 +181,9 @@ static inline CVector3D Direction(const Vector3& to, const CVector3D& from) {
 }
 
 // The owner's AI component, when it is the commander's.
-static inline UnkKiStrikeCommander_l43559c* Commander(UnkActor* owner) {
+static inline UnkCommanderAI_l42c1f0* Commander(UnkActor* owner) {
     auto* component = static_cast<ReflectedObject*>(owner->field_0x240);
-    return reinterpret_cast<UnkKiStrikeCommander_l43559c*>(
+    return reinterpret_cast<UnkCommanderAI_l42c1f0*>(
         component && fn_710009d50c(component->refl_GetDynamicClass(), fn_710044e708()) ? component : nullptr);
 }
 
@@ -198,7 +193,7 @@ void fn_710043559c(CChozoCommanderKiStrikeAttack* self, f32 dt) {
     switch (self->phase) {
     case 0: {
         self->time += dt;
-        UnkKiStrikeCommander_l43559c* commander = Commander(OwnerActor(self));
+        UnkCommanderAI_l42c1f0* commander = Commander(OwnerActor(self));
         bool strike = self->started;
         bool ready = strike || self->time > self->strike_char_class->fMaxTimeCharging;
         fn_71010fc68c(reinterpret_cast<UnkGoliathAI_b58a3*>(commander), &distance);

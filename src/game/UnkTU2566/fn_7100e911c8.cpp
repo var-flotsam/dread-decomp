@@ -12,6 +12,7 @@
 #include "game/UnkTU2553.h"
 #include "game/UnkTU2565.h"
 #include "game/UnkTU2566.h"
+#include "reflected/CCameraCtrl.h"
 
 #include "types.h"
 
@@ -20,7 +21,7 @@ void fn_7100e911c8(UnkMmOwner_b0199* self) {
     if (!target || !target->field_0x248)
         return;
     UnkCameraCtrl* cam = fn_71010e2080(target->field_0x248);
-    if (!cam || !*((u8*)cam + 0x34))
+    if (!cam || !reinterpret_cast<CCameraCtrl*>(cam)->possessed)
         return;
     if (!reinterpret_cast<bool (*)(UnkCameraCtrl*)>(cam->vtable[0x110 / 8])(cam))
         return;

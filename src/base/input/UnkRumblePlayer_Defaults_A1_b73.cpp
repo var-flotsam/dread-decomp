@@ -2,23 +2,16 @@
 // modulations back to their defaults without touching the SDK player (the tail of fn_7100070dd4,
 // src/base/input/UnkRumblePlayer_Reset_b67a1.cpp). Called by fn_710006fbb0. Layout placeholders.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "base/input/UnkRumbleModulations.h"
 #include "base/math/CVector.h"
 #include "base/math/UnkZeroVector3.h"
 #include "types.h"
 
-
 using base::math::CVector3D;
-
-struct UnkRumbleModulation_A1_b73 {
-    f32 amplitude_low;
-    f32 frequency_low;
-    f32 amplitude_high;
-    f32 frequency_high;
-};
 
 struct UnkRumbleDefaults_A1_b73 {
     u8 pad_0x0[0xd0];
-    UnkRumbleModulation_A1_b73 modulation[2];  // 0xd0
+    UnkRumbleModulation modulation[2];  // 0xd0
     u8 pad_0xf0[0x70];
     f32 strength;  // 0x160
     f32 from;
@@ -75,7 +68,7 @@ void fn_71000709bc(UnkRumbleDefaults_A1_b73* self) {
     self->field_0x1a6 = false;
     self->field_0x1a7 = false;
     self->field_0x1a8 = false;
-    UnkRumbleModulation_A1_b73* m = self->modulation;
+    UnkRumbleModulation* m = self->modulation;
     m[0].amplitude_high = 1.0f;
     m[0].amplitude_low = 1.0f;
     m[0].frequency_low = 1.0f;

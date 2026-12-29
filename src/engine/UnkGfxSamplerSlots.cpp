@@ -5,6 +5,7 @@
 // fn_710015f100 and fn_7100161520 run during the device set-up (fn_71001587f0).
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "engine/UnkGfxTexture.h"
+#include "engine/UnkNvnMemoryPool.h"
 #include "game/UnkGfxHeap.h"
 #include "game/UnkGraphicsState.h"
 #include "base/global/CRntVector.h"
@@ -156,7 +157,7 @@ void fn_710015f100() {
     g_unk_716e2a7570 = max_samplers - 1;
     u32 size = sampler_size * samplers + texture_size * textures;
     fn_710015385c(&g_unk_716e2a7580, size, 0x22, fn_7100153cd0());
-    void* memory = reinterpret_cast<u8*>(&g_unk_716e2a7580) + 8;
+    void* memory = reinterpret_cast<UnkNvnMemoryPool*>(&g_unk_716e2a7580)->pool;
     u64 offset = PoolReserve(&g_unk_716e2a7580, (s64)sampler_size * samplers, 8);
     CallNvn(g_unk_716e29aff0, g_unk_716e2a76b8, memory, offset, samplers);
     offset = PoolReserve(&g_unk_716e2a7580, (s64)texture_size * textures, 8);

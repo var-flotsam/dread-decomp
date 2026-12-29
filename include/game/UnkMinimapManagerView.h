@@ -97,7 +97,9 @@ struct __attribute__((packed, aligned(4))) UnkMinimapNodeItem {
     UnkMinimapVec2 center;  // 0x8
     UnkMinimapRect box;     // 0x10
     UnkMinimapVec3 color;   // 0x20
-    u8 pad_0x2c[0x54c];
+    u8 pad_0x2c[0xc];
+    UnkMinimapNodeIcon* field_0x38;
+    u8 pad_0x40[0x538];
 
     // Moves the icon and its box to `to` when it is off by more than `margin`.
     void MoveTo(const UnkMinimapVec2& to, const f32 margin) {
@@ -118,6 +120,7 @@ struct __attribute__((packed, aligned(4))) UnkMinimapNodeItem {
         box = UnkMinimapRect(center.x + -100.0f, center.y, center.x + 100.0f, center.y + 200.0f);
     }
 };
+static_assert(__builtin_offsetof(UnkMinimapNodeItem, field_0x38) == 0x38, "layout");
 static_assert(sizeof(UnkMinimapNodeItem) == 0x578, "layout");
 
 // The icons kept for an id, built up to an index when it is first asked for.

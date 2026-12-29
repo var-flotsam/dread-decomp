@@ -6,6 +6,7 @@
 #include "base/reflection/UnkReflTypedPtr.h"
 #include "base/reflection/UnkReflValue.h"
 #include "game/CEmmyForestAIComponent.h"
+#include "game/UnkEmmyForestAI_ovb0120.h"
 #include "game/UnkTU1176.h"
 #include "game/UnkTU1176NamedList.h"
 #include "game/UnkTU2702.h"
@@ -16,19 +17,9 @@ using base::global::CStrId;
 using base::reflection::UnkReflTypedPtr;
 using base::reflection::UnkReflValue;
 
-struct UnkEmmyForestHolder_A2_b72 {
-    u8 pad_0x0[0x10];
-    UnkNamedList_7100772cb0* list;
-};
-
-struct UnkEmmyForestLink_A2_b72 {
-    UnkEmmyForestHolder_A2_b72* holder;
-    UnkNamedList_7100772cb0* List() const { return holder ? holder->list : nullptr; }
-};
-
 UnkReflValue CEmmyForestAIComponent_InvokeStopWeightedEdges(void*, char* obj) {
     char* self = static_cast<char*>(reinterpret_cast<UnkReflTypedPtr*>(obj)->ptr);
-    UnkEmmyForestLink_A2_b72& link = *reinterpret_cast<UnkEmmyForestLink_A2_b72*>(self + 0x29558);
+    UnkEmmyForestLink_ovb0120& link = reinterpret_cast<UnkEmmyForestAI_ovb0120*>(self)->link;
     reinterpret_cast<CEmmyForestAIComponent*>(self)->field_0x2a700 = false;
     if (link.List()) {
         UnkNamedEntry_7100772cb0* a = fn_7100772cb0(link.List(), &g_unk_71726dbe18);

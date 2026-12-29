@@ -6,6 +6,7 @@
 
 #include "base/UnkChainedMap.h"
 #include "base/UnkDestructors.h"
+#include "base/UnkNodeOwner.h"
 #include "base/UnkRecordFfca00.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
@@ -154,10 +155,10 @@ struct UnkIdMap_b0212 {
 void fn_7100fed6cc(char* self) {
     UnkIdMap_b0212* m = reinterpret_cast<UnkIdMap_b0212*>(self);
     if (m->map_0x8.count) {
-        char* n = reinterpret_cast<char*>(m->map_0x8.tail);
+        auto* n = reinterpret_cast<UnkListNode<0x38>*>(m->map_0x8.tail);
         while (n) {
-            char* next = *reinterpret_cast<char**>(n + 0x38);
-            fn_7101005d8c(n);
+            UnkListNode<0x38>* next = n->next;
+            fn_7101005d8c(reinterpret_cast<char*>(n));
             m->map_0x8.allocator->Free(n);
             n = next;
         }

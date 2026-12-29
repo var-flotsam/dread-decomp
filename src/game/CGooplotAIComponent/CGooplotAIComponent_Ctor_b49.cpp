@@ -6,6 +6,7 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CBehaviorTreeAIComponent.h"
 #include "game/CGooplotAIComponent.h"
+#include "game/UnkGooplotAICtor_b49.h"
 #include "types.h"
 
 struct UnkComponent_71004076e4;
@@ -33,17 +34,6 @@ struct UnkGooplotCtorState_b49 {
     u32 field_0x1dc;
     u8 pad_0x1e0[4];
     u32 field_0x1e4;
-};
-
-// The members, addressed from the component.
-struct UnkGooplotAICtor_b49 {
-    void** vtable;
-    u8 pad_0x8[0x146e0 - 0x8];
-    u8 field_0x146e0[0x88];
-    u8 field_0x14768[0x98];
-    u8 field_0x14800[0x72];
-    u8 field_0x14872[0x20];
-    u16 field_0x14892;
 };
 
 void fn_71005998fc(UnkGooplotAICtor_b49* self) {

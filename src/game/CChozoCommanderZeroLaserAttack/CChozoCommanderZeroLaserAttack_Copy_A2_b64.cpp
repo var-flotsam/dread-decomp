@@ -12,9 +12,20 @@
 #include "reflected/CChozoCommanderZeroLaserAttack.h"
 #include "types.h"
 
+struct UnkZeroLaser_A2_b64 : CChozoCommanderAirAttack {
+    void* field_0x50;
+    f32 field_0x58;
+    f32 field_0x5c;
+    f32 field_0x60;
+    base::global::CRntVector<u64> field_0x68;
+    u32 field_0x90;
+};
+
 static inline void CopyZeroLaser(char* self, const char* other) {
     auto* attack = reinterpret_cast<CChozoCommanderZeroLaserAttack*>(self);
     auto* source = reinterpret_cast<const CChozoCommanderZeroLaserAttack*>(other);
+    auto* copy = reinterpret_cast<UnkZeroLaser_A2_b64*>(self);
+    auto* original = reinterpret_cast<const UnkZeroLaser_A2_b64*>(other);
     *reinterpret_cast<void***>(self) = &g_unk_7101a24060[2];
     static_cast<CAttack&>(*attack) = *source;
     *reinterpret_cast<void***>(self) = &g_unk_7101a35248[2];
@@ -24,10 +35,9 @@ static inline void CopyZeroLaser(char* self, const char* other) {
     *reinterpret_cast<void***>(self) = &g_unk_7101a364e8[2];
     __builtin_memcpy(self + 0x50, other + 0x50, 20);
 
-    new (self + 0x68) base::global::CRntVector<u64>(
-        *reinterpret_cast<const base::global::CRntVector<u64>*>(other + 0x68));
+    new (&copy->field_0x68) base::global::CRntVector<u64>(original->field_0x68);
 
-    *reinterpret_cast<u32*>(self + 0x90) = *reinterpret_cast<const u32*>(other + 0x90);
+    copy->field_0x90 = original->field_0x90;
     attack->field_0x94 = source->field_0x94;
 }
 

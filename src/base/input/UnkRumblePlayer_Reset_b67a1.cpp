@@ -3,19 +3,12 @@
 // Layout placeholders (src/base/input/UnkRumblePlayer.cpp names the fields).
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/input/UnkHidVibration.h"
+#include "base/input/UnkRumbleModulations.h"
 #include "base/math/CVector.h"
 #include "base/math/UnkZeroVector3.h"
 #include "types.h"
 
-
 using base::math::CVector3D;
-
-struct UnkRumbleModulation_b67a1 {
-    f32 amplitude_low;
-    f32 frequency_low;
-    f32 amplitude_high;
-    f32 frequency_high;
-};
 
 struct UnkRumbleReset_b67a1 : nn::hid::VibrationPlayer {
     u8 pad_0xf0[0x70];
@@ -45,8 +38,8 @@ struct UnkRumbleReset_b67a1 : nn::hid::VibrationPlayer {
 };
 static_assert(__builtin_offsetof(UnkRumbleReset_b67a1, field_0x1a5) == 0x1a5, "layout");
 
-static inline UnkRumbleModulation_b67a1* Modulations(UnkRumbleReset_b67a1* self) {
-    return reinterpret_cast<UnkRumbleModulation_b67a1*>(reinterpret_cast<u8*>(self) + 0xd0);
+static inline UnkRumbleModulation* Modulations(UnkRumbleReset_b67a1* self) {
+    return reinterpret_cast<UnkRumbleModulations*>(self)->modulation;
 }
 
 void fn_7100070dd4(UnkRumbleReset_b67a1* self) {
@@ -80,7 +73,7 @@ void fn_7100070dd4(UnkRumbleReset_b67a1* self) {
     self->field_0x1a6 = false;
     self->field_0x1a7 = false;
     self->field_0x1a8 = false;
-    UnkRumbleModulation_b67a1* m = Modulations(self);
+    UnkRumbleModulation* m = Modulations(self);
     m[0].amplitude_high = 1.0f;
     m[0].amplitude_low = 1.0f;
     m[0].frequency_low = 1.0f;

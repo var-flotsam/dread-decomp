@@ -1,11 +1,11 @@
 // Copy constructor of a layered class with a refcounted pointer at +0x90.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
-#include "game/AnimationListener.h"
 #include "game/CAbilityGhostAura.h"
 #include "game/CAttack.h"
 #include "game/CChozoCommanderAttack.h"
 #include "game/CChozoCommanderGroundAttack.h"
 #include "game/CChozoCommanderHypersparkAttack.h"
+#include "game/UnkRecord_42e158.h"
 #include "game_s2/WeakHandle.h"
 #include "reflected/CChozoCommanderHypersparkAttack.h"
 #include "types.h"
@@ -13,8 +13,10 @@
 void fn_710042deec(char* self, const char* other) {
     auto* attack = reinterpret_cast<CChozoCommanderHypersparkAttack*>(self);
     auto* source = reinterpret_cast<const CChozoCommanderHypersparkAttack*>(other);
-    auto* listener = reinterpret_cast<AnimationListener*>(self + 0x78);
-    auto* source_listener = reinterpret_cast<const AnimationListener*>(other + 0x78);
+    auto* copy = reinterpret_cast<UnkRecord_42e158*>(self);
+    auto* original = reinterpret_cast<const UnkRecord_42e158*>(other);
+    auto* listener = &copy->field_0x78;
+    auto* source_listener = &original->field_0x78;
     *reinterpret_cast<void***>(self) = &g_unk_7101a24060[2];
     static_cast<CAttack&>(*attack) = *source;
     *reinterpret_cast<void***>(self) = &g_unk_7101a35248[2];
