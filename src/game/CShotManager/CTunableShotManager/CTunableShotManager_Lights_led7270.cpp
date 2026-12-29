@@ -1,3 +1,4 @@
+// build-flags: debug-info
 // CShotManager::CTunableShotManager's unit: sets the shot lights for the frame. Each live shot of the first four
 // types gets the light of its number, at the shot's place with the type's settings; the lights left over go off.
 // While the player's gun charges, one more light glows at the gun's muzzle in the gun's colour, the brighter the
@@ -132,7 +133,6 @@ static inline f32 Max_led7270(f32 a, f32 b) {
 // The looks of the first four shot types: the addresses of g_unk_71729da44c's `shots`.
 extern const UnkLightLook_led7270* const g_unk_7101caa128[4] __attribute__((visibility("hidden")));
 
-// NON_MATCHING(minor): one product (the charge times the light's first value) sits in s1 instead of s0.
 void fn_7100ed7270(UnkShotManager* self, f32 dt) {
     CRntVector<UnkListedObj*>& lights = self->field_0x1238;
     u32 light_count = lights.capacity;

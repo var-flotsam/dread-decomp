@@ -1,3 +1,4 @@
+// build-flags: debug-info
 // SCameraRailNode's unit (tools/tu_map.py): moves an element (0x50 bytes: vtable, an array, a flag, six
 // words) into an array of them at an index, shifting the later elements up one place (growing the array
 // first when it is full): CRntVector::Insert written out.
@@ -22,7 +23,7 @@ struct UnkElemTail_lc0a480 {
 };
 
 // As src/game/SCameraRailNode/fn_7100c073f0.cpp defines it.
-struct UnkElem50 {
+struct UnkElem50 {  // vtable g_unk_7101aa28d8
     virtual void vf_0x0();
     virtual ~UnkElem50();
 

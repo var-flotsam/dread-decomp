@@ -85,8 +85,12 @@ struct UnkRedenkiController_l6589cc;
 struct UnkRedenkiMember_l6589cc;
 void fn_71006589cc(UnkRedenkiController_l6589cc* self, f32 dt, UnkRedenkiMember_l6589cc* member);
 void fn_7100659014(UnkSwarmController_l659014* self, UnkSwarmMember_l659014* member);
-void fn_710065922c(UnkSwarmController_l64fb5c* self, UnkSwarmMember_l64fb5c* member, f32 dt);
-void fn_7100659a30(UnkSwarmController_l64fb5c* self, UnkSwarmMember_l64fb5c* member, f32 dt);
+struct UnkRedenkiSteerCtrl_l65922c;
+struct UnkRedenkiMember_l65922c;
+struct UnkController_l659a30;
+struct UnkMember_l659a30;
+void fn_710065922c(UnkRedenkiSteerCtrl_l65922c* self, f32 dt, UnkRedenkiMember_l65922c* member);
+void fn_7100659a30(UnkController_l659a30* self, f32 dt, UnkMember_l659a30* member);
 void fn_710065a37c(UnkRedenkiFxCtrl_ovb0084* self, UnkRedenkiDart_ovb0084* member);
 void fn_710065a514(UnkSwarmController_l65a514* self, UnkSwarmMember_l65a514* member, f32 dt);
 
@@ -106,9 +110,11 @@ void fn_710064fb5c(UnkSwarmController_l64fb5c* self, f32 dt, s32 index) {
             fn_7100659014(reinterpret_cast<UnkSwarmController_l659014*>(self),
                           reinterpret_cast<UnkSwarmMember_l659014*>(member));
         } else if (self->mode == 2 && self->attack_state == 1) {
-            fn_710065922c(self, member, dt);
+            fn_710065922c(reinterpret_cast<UnkRedenkiSteerCtrl_l65922c*>(self), dt,
+                          reinterpret_cast<UnkRedenkiMember_l65922c*>(member));
         } else if (self->mode == 2 && self->attack_state == 4) {
-            fn_7100659a30(self, member, dt);
+            fn_7100659a30(reinterpret_cast<UnkController_l659a30*>(self), dt,
+                          reinterpret_cast<UnkMember_l659a30*>(member));
         } else {
             if (member->field_0x28 != 0)
                 continue;

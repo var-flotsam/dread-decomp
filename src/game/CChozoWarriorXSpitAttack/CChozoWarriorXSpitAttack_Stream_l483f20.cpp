@@ -1,3 +1,4 @@
+// build-flags: debug-info
 // CChozoWarriorXSpitAttack's unit: the spit's stream. Lengthens or shortens it, stretches its collider and its effect
 // along it and, once it reaches the surface it is aimed at, starts the splash there (a sound, a round collider and
 // two effects).
@@ -273,7 +274,6 @@ static inline UnkFxPart_l483f20* FindParticles_l483f20(UnkWorld* effects, u64 na
 
 struct UnkSpitAttack;
 
-// NON_MATCHING(minor): two float products of the half-stream vector and the guards' cold blocks come in another order.
 void fn_7100483f20(UnkSpitAttack* attack, f32 dt) {
     auto* self = reinterpret_cast<UnkSpit_l483f20*>(attack);
     UnkColliders_l483f20* colliders = self->owner->colliders;

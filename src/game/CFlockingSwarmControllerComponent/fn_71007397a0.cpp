@@ -1,3 +1,4 @@
+// build-flags: debug-info
 // CFlockingSwarmControllerComponent unit: spreads a group's members around a circle: each takes one
 // sector from a random starting angle, a random angle within it, a random distance (as a fraction of
 // the group's radius) and phase, and a random height in [-25, 25].
@@ -45,7 +46,6 @@ struct UnkFlockingSwarm_l7397a0 {
 static inline f32 Random01_l7397a0() { return (f32)((rand() & 0x7fff) * (1.0 / 32767.0)); }
 static inline f32 RandomRange_l7397a0(f32 min, f32 max) { return (max - min) * Random01_l7397a0() + min; }
 
-// NON_MATCHING(minor): the same instructions in another order or with other registers; proved equivalent by tools/equiv_test.py.
 void fn_71007397a0(UnkFlockingSwarm_l7397a0* self, UnkSwarmGroup_l7397a0* group) {
     const f32 kTwoPi = 6.2831855f;
     u32 n = group->count;

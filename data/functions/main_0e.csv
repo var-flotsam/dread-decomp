@@ -3441,7 +3441,7 @@ address,size,name,name_source,subsystem,status
 0x7100ed6c08,1340,fn_7100ed6c08,unknown,unknown,m
 0x7100ed7144,292,CShotManager_StopLiveEffects,inferred,unknown,O
 0x7100ed7268,8,fn_7100ed7268,unknown,game/ai?,O
-0x7100ed7270,964,fn_7100ed7270,unknown,game/components?,m
+0x7100ed7270,964,fn_7100ed7270,unknown,game/components?,O
 0x7100ed7634,360,fn_7100ed7634,unknown,unknown,O
 0x7100ed779c,4,fn_7100ed779c,unknown,unknown,O
 0x7100ed77a0,24,fn_7100ed77a0,unknown,game?,O
@@ -3727,7 +3727,7 @@ address,size,name,name_source,subsystem,status
 0x7100edc690,12,fn_7100edc690,unknown,game?,O
 0x7100edc69c,8,fn_7100edc69c,unknown,game?,O
 0x7100edc6a4,8,fn_7100edc6a4,unknown,game?,O
-0x7100edc6ac,76,fn_7100edc6ac,unknown,game?,U
+0x7100edc6ac,76,fn_7100edc6ac,unknown,game?,O
 0x7100edc6f8,60,fn_7100edc6f8,unknown,game?,O
 0x7100edc734,152,fn_7100edc734,unknown,game?,O
 0x7100edc7cc,184,fn_7100edc7cc,unknown,game?,O

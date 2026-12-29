@@ -1,3 +1,4 @@
+// build-flags: debug-info
 // Unit 437 (CAimComponent): builds the aim frame for an angle: the aim direction (the facing side turned by
 // the angle), the origin (the aim node's position from the animation, the owner's position without one), and
 // the corners and ends of the aim box from the side vector, width and lengths.
@@ -83,7 +84,6 @@ static inline f32 Reach(const UnkAimFrameSelf_l347bd8* self) {
     return self->tunable->length - self->length;
 }
 
-// NON_MATCHING(minor): the same instructions in another order or with other registers; proved equivalent by tools/equiv_test.py.
 void fn_7100347bd8(UnkAimTurn_ovb0198g* turn, f32 angle, f32* frame_out) {
     auto* self = reinterpret_cast<UnkAimFrameSelf_l347bd8*>(turn);
     auto* out = reinterpret_cast<UnkAimFrame_l347bd8*>(frame_out);
