@@ -49,19 +49,19 @@ struct UnkCollisionHit_l30b8b4 {
           flags(0), field_0x40(0) {}
 };
 
-struct UnkMove_b152 {
+struct UnkMovement_l30b8b4 {
     void** vtable;
     u8 pad_0x8[0x3c8];
     u32 collision_mask;  // 0x3d0
 
     UnkCharacterMovement* vf_0x2a8() {
-        return reinterpret_cast<UnkCharacterMovement* (*)(UnkMove_b152*)>(vtable[0x2a8 / 8])(this);
+        return reinterpret_cast<UnkCharacterMovement* (*)(UnkMovement_l30b8b4*)>(vtable[0x2a8 / 8])(this);
     }
 };
 
 struct UnkGhostAuraActor_l30b8b4 {
     u8 pad_0x0[0x200];
-    UnkMove_b152* movement;
+    UnkMovement_l30b8b4* movement;
 };
 
 struct UnkGhostAuraOwner_l30b8b4 {
@@ -82,7 +82,7 @@ static inline bool Probe(UnkCharacterMovement* character, u32 mask, const CVecto
 }
 
 // The movement of the owner's actor, or null when there is none.
-static inline UnkMove_b152* Movement(const UnkGhostAura_l30b8b4* self) {
+static inline UnkMovement_l30b8b4* Movement(const UnkGhostAura_l30b8b4* self) {
     UnkGhostAuraOwner_l30b8b4* owner = self->owner;
     if (!owner || !owner->actor)
         return nullptr;
@@ -91,7 +91,7 @@ static inline UnkMove_b152* Movement(const UnkGhostAura_l30b8b4* self) {
 
 // NON_MATCHING(minor): the same instructions in another order or with other registers; proved equivalent by tools/equiv_test.py.
 bool fn_710030b8b4(UnkSelf_710030c0c0* self, void* a2, void* zero) {
-    UnkMove_b152* movement = Movement(reinterpret_cast<const UnkGhostAura_l30b8b4*>(self));
+    UnkMovement_l30b8b4* movement = Movement(reinterpret_cast<const UnkGhostAura_l30b8b4*>(self));
     UnkCharacterMovement* character = movement ? movement->vf_0x2a8() : nullptr;
     UnkCollisionHit_l30b8b4 hit;
     bool blocked = false;

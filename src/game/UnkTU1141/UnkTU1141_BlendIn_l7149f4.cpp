@@ -51,7 +51,7 @@ static inline CVector3D TranslationOf(const f32* m) {
 }
 
 // A transform with a channel mask, a translation and a weight.
-struct UnkWeighted_7100714808 {
+struct UnkWeighted_l7149f4 {
     f32 matrix[16];
     f32 field_0x40[6];
     u32 flags;  // 0x58
@@ -79,14 +79,14 @@ struct UnkWeighted_7100714808 {
         mask = new_mask;
     }
 };
-static_assert(sizeof(UnkWeighted_7100714808) == 0x70, "UnkWeighted_7100714808 layout");
+static_assert(sizeof(UnkWeighted_l7149f4) == 0x70, "UnkWeighted_l7149f4 layout");
 
 static inline const CVector4D& AsVector(const UnkQuatRet_b0172& q) {
     return reinterpret_cast<const CVector4D&>(q);
 }
 
 // The transform's translation and rotation, `t` of each.
-static inline Matrix44 PartOf(const UnkWeighted_7100714808* transform, f32 t) {
+static inline Matrix44 PartOf(const UnkWeighted_l7149f4* transform, f32 t) {
     CVector3D translation = Scaled(TranslationOf(transform->matrix), t);
     UnkVector4D scaled(
         static_cast<const CVector4D&>(AsVector(MatrixToQuaternion(&transform->GetMatrix())) * t));
@@ -97,11 +97,13 @@ static inline Matrix44 PartOf(const UnkWeighted_7100714808* transform, f32 t) {
 }
 
 // NON_MATCHING(minor): the same instructions in another order or with other registers; proved equivalent by tools/equiv_test.py.
-void fn_71007149f4(UnkWeighted_7100714808* self, const UnkWeighted_7100714808* other, f32 t, s32 mode) {
+void fn_71007149f4(UnkWeighted_7100714808* target, const UnkWeighted_7100714808* source, f32 t, s32 mode) {
+    auto* self = reinterpret_cast<UnkWeighted_l7149f4*>(target);
+    auto* other = reinterpret_cast<const UnkWeighted_l7149f4*>(source);
     if (!other->IsActive() || !(t > 0.0f))
         return;
     if (t == 1.0f) {
-        fn_7100714604(self, other);
+        fn_7100714604(target, source);
         return;
     }
     if (self->IsActive()) {
