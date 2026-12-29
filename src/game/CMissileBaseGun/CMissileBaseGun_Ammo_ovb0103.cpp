@@ -102,5 +102,5 @@ bool CMissileBaseGun_CanFire(UnkLockOnMissileGun_b49a4* gun) {
     if (self->name.data == &g_string_pool->empty)
         return false;
     UnkSubAreaGuiCache* cache = GuiCache_ovb0103();
-    return fn_710119db04(cache, &reinterpret_cast<CMissileBaseGun*>(gun)->projectile_def) > 0;
+    return fn_710119db04(cache, &reinterpret_cast<CMissileBaseGun*>(gun)->field_0x10) > 0;
 }

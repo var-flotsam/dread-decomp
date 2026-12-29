@@ -32,7 +32,7 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CInIdleNavigationAction() override;
-    CAINavigationComponent* navigation = nullptr;  // 0x30
+    CAINavigationComponent* field_0x30 = nullptr;  // 0x30
     bool in_smart_link = false;  // 0x38
     bool turning = false;  // 0x39
 };
@@ -40,7 +40,7 @@ public:
 static_assert(sizeof(behaviortree::CInIdleNavigationAction) == 0x40, "behaviortree::CInIdleNavigationAction size");
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
-static_assert(offsetof(behaviortree::CInIdleNavigationAction, navigation) == 0x30, "behaviortree::CInIdleNavigationAction::navigation");
+static_assert(offsetof(behaviortree::CInIdleNavigationAction, field_0x30) == 0x30, "behaviortree::CInIdleNavigationAction::field_0x30");
 static_assert(offsetof(behaviortree::CInIdleNavigationAction, in_smart_link) == 0x38, "behaviortree::CInIdleNavigationAction::in_smart_link");
 static_assert(offsetof(behaviortree::CInIdleNavigationAction, turning) == 0x39, "behaviortree::CInIdleNavigationAction::turning");
 #pragma GCC diagnostic pop

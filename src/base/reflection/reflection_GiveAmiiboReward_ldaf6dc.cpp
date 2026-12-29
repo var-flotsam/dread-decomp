@@ -251,7 +251,7 @@ u32 fn_7100daf6dc(UnkAmiiboRewards_laf1044*, u32 reward) {
     u32 taken = 0;
     GUI::CIngameMenu* menu =
         CastTo<GUI::CIngameMenu>(reinterpret_cast<ReflectedObject*>(fn_7100deac84(g_unk_7101d47310)));
-    ReflectedObject* object = reinterpret_cast<ReflectedObject*>(menu->amiibo_menu);
+    ReflectedObject* object = reinterpret_cast<ReflectedObject*>(menu->field_0x2a8);
     GUI::CAmiiboComposition* composition = object ? CastTo<GUI::CAmiiboComposition>(object) : nullptr;
     if (composition) {
         UnkGameManager* manager = g_unk_7101d47310;

@@ -26,9 +26,9 @@ extern template bool base::reflection::refl_InitPropertyBlackboardIds<UnkRefl_fn
 void fn_71009d0184(char* self) {
     CPickableItemComponent* component = reinterpret_cast<CPickableItemComponent*>(self);
     fn_71009cd5c4(self);
-    component->elapsed_time = 0.0f;
+    component->field_0x1b4 = 0.0f;
     fn_7100de9540(g_unk_7101d47310, g_unk_717273ffc0, reinterpret_cast<UnkWeakTarget*>(self));
-    base::reflection::PropertyBlackboardIds* m = &component->blackboard_ids;
+    base::reflection::PropertyBlackboardIds* m = &component->field_0x168;
     const auto* name = reinterpret_cast<const base::global::CStrId*>(
         reinterpret_cast<UnkActor*>(component->owner)->field_0x30);
     base::reflection::refl_InitPropertyBlackboardIds<UnkRefl_fn_71009d023c>(m, base::global::CStrId(*name));

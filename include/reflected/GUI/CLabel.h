@@ -35,82 +35,82 @@ public:
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CLabel() override;
     s32 max_top_line = 0;  // 0x18c
-    s32 top_line = 0;  // 0x190
-    base::DeferredSet<base::DeferredCallback<bool>> on_typing_finished;  // 0x198
+    s32 field_0x190 = 0;  // 0x190
+    base::DeferredSet<base::DeferredCallback<bool>> field_0x198;  // 0x198
     base::WideString localized_text;  // 0x218
-    base::WideString source_text;  // 0x238
-    bool text_stale = true;  // 0x258
+    base::WideString field_0x238;  // 0x238
+    bool field_0x258 = true;  // 0x258
     base::global::CStrId Font;  // 0x260
     base::global::CRntString EmbeddedSpritesSuffix;  // 0x268
     GUI::Font* font = nullptr;  // 0x298
     bool IgnoreTextWidthAutosize;  // 0x2a0
-    s32 scroll_step = 2;  // 0x2a4
+    s32 field_0x2a4 = 2;  // 0x2a4
     f32 MaxTextWidth;  // 0x2a8
     s32 MaxLinesPerPage;  // 0x2ac
     s32 LineHeightOverride;  // 0x2b0
-    GUI::TextAlignment text_alignment = GUI::TextAlignment::Centered;  // 0x2b4
-    GUI::SpriteBlendMode blend_mode = GUI::SpriteBlendMode::AlphaBlend;  // 0x2b8
+    GUI::TextAlignment field_0x2b4 = GUI::TextAlignment::Centered;  // 0x2b4
+    GUI::SpriteBlendMode field_0x2b8 = GUI::SpriteBlendMode::AlphaBlend;  // 0x2b8
     base::LinkedList<GUI::LabelPage*> pages;  // 0x2c0
     s32 CurrentPage;  // 0x2f0
     bool Outline;  // 0x2f4
-    GUI::TextBorder text_border = GUI::TextBorder::None;  // 0x2f8
-    bool parse_tags;  // 0x2fc
-    s32 shown_top_line = 0;  // 0x300
+    GUI::TextBorder field_0x2f8 = GUI::TextBorder::None;  // 0x2f8
+    bool field_0x2fc;  // 0x2fc
+    s32 field_0x300 = 0;  // 0x300
     s32 MaxVisibleLines;  // 0x304
     s32 MinCharWidth;  // 0x308
-    s32 char_count;  // 0x30c
-    s32 visible_char_count;  // 0x310
-    s32 total_char_count = 0;  // 0x314
-    f32 typed_char_count = -1.0f;  // 0x318
-    f32 visible_fraction = 1.0f;  // 0x31c
-    bool keep_top_line = false;  // 0x320
-    bool wrap_scroll = false;  // 0x321
-    f32 text_margin = 0.0f;  // 0x324
-    GUI::TextVerticalAlignment text_vertical_alignment = GUI::TextVerticalAlignment::Centered;  // 0x328
-    s32 language;  // 0x32c
-    bool glow_enabled = false;  // 0x330
-    f32 glow_opacity = 0.0f;  // 0x334
-    f32 glow_size = 0.0f;  // 0x338
+    s32 field_0x30c;  // 0x30c
+    s32 field_0x310;  // 0x310
+    s32 field_0x314 = 0;  // 0x314
+    f32 field_0x318 = -1.0f;  // 0x318
+    f32 field_0x31c = 1.0f;  // 0x31c
+    bool field_0x320 = false;  // 0x320
+    bool field_0x321 = false;  // 0x321
+    f32 field_0x324 = 0.0f;  // 0x324
+    GUI::TextVerticalAlignment field_0x328 = GUI::TextVerticalAlignment::Centered;  // 0x328
+    s32 field_0x32c;  // 0x32c
+    bool field_0x330 = false;  // 0x330
+    f32 field_0x334 = 0.0f;  // 0x334
+    f32 field_0x338 = 0.0f;  // 0x338
 };
 }  // namespace GUI
 static_assert(sizeof(GUI::CLabel) == 0x340, "GUI::CLabel size");
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
 static_assert(offsetof(GUI::CLabel, max_top_line) == 0x18c, "GUI::CLabel::max_top_line");
-static_assert(offsetof(GUI::CLabel, top_line) == 0x190, "GUI::CLabel::top_line");
-static_assert(offsetof(GUI::CLabel, on_typing_finished) == 0x198, "GUI::CLabel::on_typing_finished");
+static_assert(offsetof(GUI::CLabel, field_0x190) == 0x190, "GUI::CLabel::field_0x190");
+static_assert(offsetof(GUI::CLabel, field_0x198) == 0x198, "GUI::CLabel::field_0x198");
 static_assert(offsetof(GUI::CLabel, localized_text) == 0x218, "GUI::CLabel::localized_text");
-static_assert(offsetof(GUI::CLabel, source_text) == 0x238, "GUI::CLabel::source_text");
-static_assert(offsetof(GUI::CLabel, text_stale) == 0x258, "GUI::CLabel::text_stale");
+static_assert(offsetof(GUI::CLabel, field_0x238) == 0x238, "GUI::CLabel::field_0x238");
+static_assert(offsetof(GUI::CLabel, field_0x258) == 0x258, "GUI::CLabel::field_0x258");
 static_assert(offsetof(GUI::CLabel, Font) == 0x260, "GUI::CLabel::Font");
 static_assert(offsetof(GUI::CLabel, EmbeddedSpritesSuffix) == 0x268, "GUI::CLabel::EmbeddedSpritesSuffix");
 static_assert(offsetof(GUI::CLabel, font) == 0x298, "GUI::CLabel::font");
 static_assert(offsetof(GUI::CLabel, IgnoreTextWidthAutosize) == 0x2a0, "GUI::CLabel::IgnoreTextWidthAutosize");
-static_assert(offsetof(GUI::CLabel, scroll_step) == 0x2a4, "GUI::CLabel::scroll_step");
+static_assert(offsetof(GUI::CLabel, field_0x2a4) == 0x2a4, "GUI::CLabel::field_0x2a4");
 static_assert(offsetof(GUI::CLabel, MaxTextWidth) == 0x2a8, "GUI::CLabel::MaxTextWidth");
 static_assert(offsetof(GUI::CLabel, MaxLinesPerPage) == 0x2ac, "GUI::CLabel::MaxLinesPerPage");
 static_assert(offsetof(GUI::CLabel, LineHeightOverride) == 0x2b0, "GUI::CLabel::LineHeightOverride");
-static_assert(offsetof(GUI::CLabel, text_alignment) == 0x2b4, "GUI::CLabel::text_alignment");
-static_assert(offsetof(GUI::CLabel, blend_mode) == 0x2b8, "GUI::CLabel::blend_mode");
+static_assert(offsetof(GUI::CLabel, field_0x2b4) == 0x2b4, "GUI::CLabel::field_0x2b4");
+static_assert(offsetof(GUI::CLabel, field_0x2b8) == 0x2b8, "GUI::CLabel::field_0x2b8");
 static_assert(offsetof(GUI::CLabel, pages) == 0x2c0, "GUI::CLabel::pages");
 static_assert(offsetof(GUI::CLabel, CurrentPage) == 0x2f0, "GUI::CLabel::CurrentPage");
 static_assert(offsetof(GUI::CLabel, Outline) == 0x2f4, "GUI::CLabel::Outline");
-static_assert(offsetof(GUI::CLabel, text_border) == 0x2f8, "GUI::CLabel::text_border");
-static_assert(offsetof(GUI::CLabel, parse_tags) == 0x2fc, "GUI::CLabel::parse_tags");
-static_assert(offsetof(GUI::CLabel, shown_top_line) == 0x300, "GUI::CLabel::shown_top_line");
+static_assert(offsetof(GUI::CLabel, field_0x2f8) == 0x2f8, "GUI::CLabel::field_0x2f8");
+static_assert(offsetof(GUI::CLabel, field_0x2fc) == 0x2fc, "GUI::CLabel::field_0x2fc");
+static_assert(offsetof(GUI::CLabel, field_0x300) == 0x300, "GUI::CLabel::field_0x300");
 static_assert(offsetof(GUI::CLabel, MaxVisibleLines) == 0x304, "GUI::CLabel::MaxVisibleLines");
 static_assert(offsetof(GUI::CLabel, MinCharWidth) == 0x308, "GUI::CLabel::MinCharWidth");
-static_assert(offsetof(GUI::CLabel, char_count) == 0x30c, "GUI::CLabel::char_count");
-static_assert(offsetof(GUI::CLabel, visible_char_count) == 0x310, "GUI::CLabel::visible_char_count");
-static_assert(offsetof(GUI::CLabel, total_char_count) == 0x314, "GUI::CLabel::total_char_count");
-static_assert(offsetof(GUI::CLabel, typed_char_count) == 0x318, "GUI::CLabel::typed_char_count");
-static_assert(offsetof(GUI::CLabel, visible_fraction) == 0x31c, "GUI::CLabel::visible_fraction");
-static_assert(offsetof(GUI::CLabel, keep_top_line) == 0x320, "GUI::CLabel::keep_top_line");
-static_assert(offsetof(GUI::CLabel, wrap_scroll) == 0x321, "GUI::CLabel::wrap_scroll");
-static_assert(offsetof(GUI::CLabel, text_margin) == 0x324, "GUI::CLabel::text_margin");
-static_assert(offsetof(GUI::CLabel, text_vertical_alignment) == 0x328, "GUI::CLabel::text_vertical_alignment");
-static_assert(offsetof(GUI::CLabel, language) == 0x32c, "GUI::CLabel::language");
-static_assert(offsetof(GUI::CLabel, glow_enabled) == 0x330, "GUI::CLabel::glow_enabled");
-static_assert(offsetof(GUI::CLabel, glow_opacity) == 0x334, "GUI::CLabel::glow_opacity");
-static_assert(offsetof(GUI::CLabel, glow_size) == 0x338, "GUI::CLabel::glow_size");
+static_assert(offsetof(GUI::CLabel, field_0x30c) == 0x30c, "GUI::CLabel::field_0x30c");
+static_assert(offsetof(GUI::CLabel, field_0x310) == 0x310, "GUI::CLabel::field_0x310");
+static_assert(offsetof(GUI::CLabel, field_0x314) == 0x314, "GUI::CLabel::field_0x314");
+static_assert(offsetof(GUI::CLabel, field_0x318) == 0x318, "GUI::CLabel::field_0x318");
+static_assert(offsetof(GUI::CLabel, field_0x31c) == 0x31c, "GUI::CLabel::field_0x31c");
+static_assert(offsetof(GUI::CLabel, field_0x320) == 0x320, "GUI::CLabel::field_0x320");
+static_assert(offsetof(GUI::CLabel, field_0x321) == 0x321, "GUI::CLabel::field_0x321");
+static_assert(offsetof(GUI::CLabel, field_0x324) == 0x324, "GUI::CLabel::field_0x324");
+static_assert(offsetof(GUI::CLabel, field_0x328) == 0x328, "GUI::CLabel::field_0x328");
+static_assert(offsetof(GUI::CLabel, field_0x32c) == 0x32c, "GUI::CLabel::field_0x32c");
+static_assert(offsetof(GUI::CLabel, field_0x330) == 0x330, "GUI::CLabel::field_0x330");
+static_assert(offsetof(GUI::CLabel, field_0x334) == 0x334, "GUI::CLabel::field_0x334");
+static_assert(offsetof(GUI::CLabel, field_0x338) == 0x338, "GUI::CLabel::field_0x338");
 #pragma GCC diagnostic pop

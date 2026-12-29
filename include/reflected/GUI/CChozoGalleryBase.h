@@ -31,29 +31,29 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CChozoGalleryBase() override;
-    base::DeferredCallback<bool> reveal_finished;  // 0x230
+    base::DeferredCallback<bool> field_0x230;  // 0x230
     s32 non_secret_item_count;  // 0x248
-    s32 items_per_row;  // 0x24c
-    s32 selected_item;  // 0x250
-    bool has_secret_item = false;  // 0x254
-    bool has_several_revealed = false;  // 0x255
-    base::global::CRntVector<GUI::GalleryItem> items;  // 0x258
-    base::global::CRntVector<s32> memories_to_reveal;  // 0x280
+    s32 field_0x24c;  // 0x24c
+    s32 field_0x250;  // 0x250
+    bool field_0x254 = false;  // 0x254
+    bool field_0x255 = false;  // 0x255
+    base::global::CRntVector<GUI::GalleryItem> field_0x258;  // 0x258
+    base::global::CRntVector<s32> field_0x280;  // 0x280
     f32 input_block_time_left = -1.0f;  // 0x2a8
-    GUI::CArchivesInspectorComposition* inspector = nullptr;  // 0x2b0
+    GUI::CArchivesInspectorComposition* field_0x2b0 = nullptr;  // 0x2b0
 };
 }  // namespace GUI
 static_assert(sizeof(GUI::CChozoGalleryBase) == 0x2b8, "GUI::CChozoGalleryBase size");
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
-static_assert(offsetof(GUI::CChozoGalleryBase, reveal_finished) == 0x230, "GUI::CChozoGalleryBase::reveal_finished");
+static_assert(offsetof(GUI::CChozoGalleryBase, field_0x230) == 0x230, "GUI::CChozoGalleryBase::field_0x230");
 static_assert(offsetof(GUI::CChozoGalleryBase, non_secret_item_count) == 0x248, "GUI::CChozoGalleryBase::non_secret_item_count");
-static_assert(offsetof(GUI::CChozoGalleryBase, items_per_row) == 0x24c, "GUI::CChozoGalleryBase::items_per_row");
-static_assert(offsetof(GUI::CChozoGalleryBase, selected_item) == 0x250, "GUI::CChozoGalleryBase::selected_item");
-static_assert(offsetof(GUI::CChozoGalleryBase, has_secret_item) == 0x254, "GUI::CChozoGalleryBase::has_secret_item");
-static_assert(offsetof(GUI::CChozoGalleryBase, has_several_revealed) == 0x255, "GUI::CChozoGalleryBase::has_several_revealed");
-static_assert(offsetof(GUI::CChozoGalleryBase, items) == 0x258, "GUI::CChozoGalleryBase::items");
-static_assert(offsetof(GUI::CChozoGalleryBase, memories_to_reveal) == 0x280, "GUI::CChozoGalleryBase::memories_to_reveal");
+static_assert(offsetof(GUI::CChozoGalleryBase, field_0x24c) == 0x24c, "GUI::CChozoGalleryBase::field_0x24c");
+static_assert(offsetof(GUI::CChozoGalleryBase, field_0x250) == 0x250, "GUI::CChozoGalleryBase::field_0x250");
+static_assert(offsetof(GUI::CChozoGalleryBase, field_0x254) == 0x254, "GUI::CChozoGalleryBase::field_0x254");
+static_assert(offsetof(GUI::CChozoGalleryBase, field_0x255) == 0x255, "GUI::CChozoGalleryBase::field_0x255");
+static_assert(offsetof(GUI::CChozoGalleryBase, field_0x258) == 0x258, "GUI::CChozoGalleryBase::field_0x258");
+static_assert(offsetof(GUI::CChozoGalleryBase, field_0x280) == 0x280, "GUI::CChozoGalleryBase::field_0x280");
 static_assert(offsetof(GUI::CChozoGalleryBase, input_block_time_left) == 0x2a8, "GUI::CChozoGalleryBase::input_block_time_left");
-static_assert(offsetof(GUI::CChozoGalleryBase, inspector) == 0x2b0, "GUI::CChozoGalleryBase::inspector");
+static_assert(offsetof(GUI::CChozoGalleryBase, field_0x2b0) == 0x2b0, "GUI::CChozoGalleryBase::field_0x2b0");
 #pragma GCC diagnostic pop

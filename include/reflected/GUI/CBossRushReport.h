@@ -35,31 +35,31 @@ public:
     ~CBossRushReport() override;
     // Documented unknown (data/documented_unknowns.csv)
     bool field_0x230 = false;  // 0x230
-    void* button_callback_context = nullptr;  // 0x238: Untyped by design
-    GUI::ButtonActivatedCallback button_callback = nullptr;  // 0x240
+    void* field_0x238 = nullptr;  // 0x238: Untyped by design
+    GUI::ButtonActivatedCallback field_0x240 = nullptr;  // 0x240
     bool scroll_update_pending = false;  // 0x248
-    f32 scroll_step;  // 0x24c
-    GUI::CList* list = nullptr;  // 0x250
-    GUI::CButton* button_template = nullptr;  // 0x258
-    GUI::CDisplayObjectContainer* scroll_bar = nullptr;  // 0x260
-    GUI::CDisplayObject* scroll_bar_track = nullptr;  // 0x268
-    GUI::CDisplayObjectContainer* scroll_bar_handle = nullptr;  // 0x270
-    GUI::CLabel* continue_down_label = nullptr;  // 0x278
-    GUI::CLabel* continue_up_label = nullptr;  // 0x280
+    f32 field_0x24c;  // 0x24c
+    GUI::CList* field_0x250 = nullptr;  // 0x250
+    GUI::CButton* field_0x258 = nullptr;  // 0x258
+    GUI::CDisplayObjectContainer* field_0x260 = nullptr;  // 0x260
+    GUI::CDisplayObject* field_0x268 = nullptr;  // 0x268
+    GUI::CDisplayObjectContainer* field_0x270 = nullptr;  // 0x270
+    GUI::CLabel* field_0x278 = nullptr;  // 0x278
+    GUI::CLabel* field_0x280 = nullptr;  // 0x280
 };
 }  // namespace GUI
 static_assert(sizeof(GUI::CBossRushReport) == 0x288, "GUI::CBossRushReport size");
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
-static_assert(offsetof(GUI::CBossRushReport, button_callback_context) == 0x238, "GUI::CBossRushReport::button_callback_context");
-static_assert(offsetof(GUI::CBossRushReport, button_callback) == 0x240, "GUI::CBossRushReport::button_callback");
+static_assert(offsetof(GUI::CBossRushReport, field_0x238) == 0x238, "GUI::CBossRushReport::field_0x238");
+static_assert(offsetof(GUI::CBossRushReport, field_0x240) == 0x240, "GUI::CBossRushReport::field_0x240");
 static_assert(offsetof(GUI::CBossRushReport, scroll_update_pending) == 0x248, "GUI::CBossRushReport::scroll_update_pending");
-static_assert(offsetof(GUI::CBossRushReport, scroll_step) == 0x24c, "GUI::CBossRushReport::scroll_step");
-static_assert(offsetof(GUI::CBossRushReport, list) == 0x250, "GUI::CBossRushReport::list");
-static_assert(offsetof(GUI::CBossRushReport, button_template) == 0x258, "GUI::CBossRushReport::button_template");
-static_assert(offsetof(GUI::CBossRushReport, scroll_bar) == 0x260, "GUI::CBossRushReport::scroll_bar");
-static_assert(offsetof(GUI::CBossRushReport, scroll_bar_track) == 0x268, "GUI::CBossRushReport::scroll_bar_track");
-static_assert(offsetof(GUI::CBossRushReport, scroll_bar_handle) == 0x270, "GUI::CBossRushReport::scroll_bar_handle");
-static_assert(offsetof(GUI::CBossRushReport, continue_down_label) == 0x278, "GUI::CBossRushReport::continue_down_label");
-static_assert(offsetof(GUI::CBossRushReport, continue_up_label) == 0x280, "GUI::CBossRushReport::continue_up_label");
+static_assert(offsetof(GUI::CBossRushReport, field_0x24c) == 0x24c, "GUI::CBossRushReport::field_0x24c");
+static_assert(offsetof(GUI::CBossRushReport, field_0x250) == 0x250, "GUI::CBossRushReport::field_0x250");
+static_assert(offsetof(GUI::CBossRushReport, field_0x258) == 0x258, "GUI::CBossRushReport::field_0x258");
+static_assert(offsetof(GUI::CBossRushReport, field_0x260) == 0x260, "GUI::CBossRushReport::field_0x260");
+static_assert(offsetof(GUI::CBossRushReport, field_0x268) == 0x268, "GUI::CBossRushReport::field_0x268");
+static_assert(offsetof(GUI::CBossRushReport, field_0x270) == 0x270, "GUI::CBossRushReport::field_0x270");
+static_assert(offsetof(GUI::CBossRushReport, field_0x278) == 0x278, "GUI::CBossRushReport::field_0x278");
+static_assert(offsetof(GUI::CBossRushReport, field_0x280) == 0x280, "GUI::CBossRushReport::field_0x280");
 #pragma GCC diagnostic pop

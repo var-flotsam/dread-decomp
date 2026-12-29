@@ -39,13 +39,13 @@ public:
     u64 field_0x30 = 0;  // 0x30
     // Documented unknown (data/documented_unknowns.csv)
     u64 field_0x38 = 0;  // 0x38
-    CAIComponent* ai = nullptr;  // 0x40
-    CAINavigationComponent* navigation = nullptr;  // 0x48
-    base::math::CVector3D flee_point = {};  // 0x50
+    CAIComponent* field_0x40 = nullptr;  // 0x40
+    CAINavigationComponent* field_0x48 = nullptr;  // 0x48
+    base::math::CVector3D field_0x50 = {};  // 0x50
     f32 fReachedDistance;  // 0x5c
     // Documented unknown (data/documented_unknowns.csv)
     u8 field_0x60;  // 0x60
-    bool reached = false;  // 0x61
+    bool field_0x61 = false;  // 0x61
     bool at_flee_point;  // 0x62
     bool in_smart_link;  // 0x63
     bool bSuccessOnFinish;  // 0x64
@@ -56,11 +56,11 @@ public:
 static_assert(sizeof(behaviortree::CFleeInPathAction) == 0x70, "behaviortree::CFleeInPathAction size");
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
-static_assert(offsetof(behaviortree::CFleeInPathAction, ai) == 0x40, "behaviortree::CFleeInPathAction::ai");
-static_assert(offsetof(behaviortree::CFleeInPathAction, navigation) == 0x48, "behaviortree::CFleeInPathAction::navigation");
-static_assert(offsetof(behaviortree::CFleeInPathAction, flee_point) == 0x50, "behaviortree::CFleeInPathAction::flee_point");
+static_assert(offsetof(behaviortree::CFleeInPathAction, field_0x40) == 0x40, "behaviortree::CFleeInPathAction::field_0x40");
+static_assert(offsetof(behaviortree::CFleeInPathAction, field_0x48) == 0x48, "behaviortree::CFleeInPathAction::field_0x48");
+static_assert(offsetof(behaviortree::CFleeInPathAction, field_0x50) == 0x50, "behaviortree::CFleeInPathAction::field_0x50");
 static_assert(offsetof(behaviortree::CFleeInPathAction, fReachedDistance) == 0x5c, "behaviortree::CFleeInPathAction::fReachedDistance");
-static_assert(offsetof(behaviortree::CFleeInPathAction, reached) == 0x61, "behaviortree::CFleeInPathAction::reached");
+static_assert(offsetof(behaviortree::CFleeInPathAction, field_0x61) == 0x61, "behaviortree::CFleeInPathAction::field_0x61");
 static_assert(offsetof(behaviortree::CFleeInPathAction, at_flee_point) == 0x62, "behaviortree::CFleeInPathAction::at_flee_point");
 static_assert(offsetof(behaviortree::CFleeInPathAction, in_smart_link) == 0x63, "behaviortree::CFleeInPathAction::in_smart_link");
 static_assert(offsetof(behaviortree::CFleeInPathAction, bSuccessOnFinish) == 0x64, "behaviortree::CFleeInPathAction::bSuccessOnFinish");

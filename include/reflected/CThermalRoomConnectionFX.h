@@ -34,13 +34,13 @@ public:
     ~CThermalRoomConnectionFX() override;
     CGameLink<CActor> vTargetToLink;  // 0x80
     CGameLink<CActor> vHidderLink;  // 0xc0
-    WeakHandle* target_door = nullptr;  // 0x100
-    WeakHandle* target_block = nullptr;  // 0x108
-    WeakHandle* hidder_block = nullptr;  // 0x110
-    WeakHandle* timeline = nullptr;  // 0x118
-    bool target_fx_on = false;  // 0x120
+    WeakHandle* field_0x100 = nullptr;  // 0x100
+    WeakHandle* field_0x108 = nullptr;  // 0x108
+    WeakHandle* field_0x110 = nullptr;  // 0x110
+    WeakHandle* field_0x118 = nullptr;  // 0x118
+    bool field_0x120 = false;  // 0x120
     bool target_fx_initialized = false;  // 0x121
-    bool target_block_fx_on = false;  // 0x122
+    bool field_0x122 = false;  // 0x122
     bool target_block_fx_initialized = false;  // 0x123
 };
 static_assert(sizeof(CThermalRoomConnectionFX) == 0x128, "CThermalRoomConnectionFX size");
@@ -48,12 +48,12 @@ static_assert(sizeof(CThermalRoomConnectionFX) == 0x128, "CThermalRoomConnection
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
 static_assert(offsetof(CThermalRoomConnectionFX, vTargetToLink) == 0x80, "CThermalRoomConnectionFX::vTargetToLink");
 static_assert(offsetof(CThermalRoomConnectionFX, vHidderLink) == 0xc0, "CThermalRoomConnectionFX::vHidderLink");
-static_assert(offsetof(CThermalRoomConnectionFX, target_door) == 0x100, "CThermalRoomConnectionFX::target_door");
-static_assert(offsetof(CThermalRoomConnectionFX, target_block) == 0x108, "CThermalRoomConnectionFX::target_block");
-static_assert(offsetof(CThermalRoomConnectionFX, hidder_block) == 0x110, "CThermalRoomConnectionFX::hidder_block");
-static_assert(offsetof(CThermalRoomConnectionFX, timeline) == 0x118, "CThermalRoomConnectionFX::timeline");
-static_assert(offsetof(CThermalRoomConnectionFX, target_fx_on) == 0x120, "CThermalRoomConnectionFX::target_fx_on");
+static_assert(offsetof(CThermalRoomConnectionFX, field_0x100) == 0x100, "CThermalRoomConnectionFX::field_0x100");
+static_assert(offsetof(CThermalRoomConnectionFX, field_0x108) == 0x108, "CThermalRoomConnectionFX::field_0x108");
+static_assert(offsetof(CThermalRoomConnectionFX, field_0x110) == 0x110, "CThermalRoomConnectionFX::field_0x110");
+static_assert(offsetof(CThermalRoomConnectionFX, field_0x118) == 0x118, "CThermalRoomConnectionFX::field_0x118");
+static_assert(offsetof(CThermalRoomConnectionFX, field_0x120) == 0x120, "CThermalRoomConnectionFX::field_0x120");
 static_assert(offsetof(CThermalRoomConnectionFX, target_fx_initialized) == 0x121, "CThermalRoomConnectionFX::target_fx_initialized");
-static_assert(offsetof(CThermalRoomConnectionFX, target_block_fx_on) == 0x122, "CThermalRoomConnectionFX::target_block_fx_on");
+static_assert(offsetof(CThermalRoomConnectionFX, field_0x122) == 0x122, "CThermalRoomConnectionFX::field_0x122");
 static_assert(offsetof(CThermalRoomConnectionFX, target_block_fx_initialized) == 0x123, "CThermalRoomConnectionFX::target_block_fx_initialized");
 #pragma GCC diagnostic pop

@@ -44,20 +44,20 @@ public:
     // functions call them.
     virtual const base::reflection::CClass* refl_GetDynamicClass() const;
     virtual ~CNavMeshItemStage();
-    CNavMeshItemComponent* component = nullptr;  // 0x8
-    base::global::CRntVector<NavMeshRegion*> regions;  // 0x10
-    u32 index = 0xffffffff;  // 0x38
+    CNavMeshItemComponent* field_0x8 = nullptr;  // 0x8
+    base::global::CRntVector<NavMeshRegion*> field_0x10;  // 0x10
+    u32 field_0x38 = 0xffffffff;  // 0x38
     base::global::CStrId name;  // 0x40
-    ESide side;  // 0x48
-    base::FixedVector<NavMeshStageCollider, 12> colliders;  // 0x4c
+    ESide field_0x48;  // 0x48
+    base::FixedVector<NavMeshStageCollider, 12> field_0x4c;  // 0x4c
 };
 static_assert(sizeof(CNavMeshItemStage) == 0x110, "CNavMeshItemStage size");
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
-static_assert(offsetof(CNavMeshItemStage, component) == 0x8, "CNavMeshItemStage::component");
-static_assert(offsetof(CNavMeshItemStage, regions) == 0x10, "CNavMeshItemStage::regions");
-static_assert(offsetof(CNavMeshItemStage, index) == 0x38, "CNavMeshItemStage::index");
+static_assert(offsetof(CNavMeshItemStage, field_0x8) == 0x8, "CNavMeshItemStage::field_0x8");
+static_assert(offsetof(CNavMeshItemStage, field_0x10) == 0x10, "CNavMeshItemStage::field_0x10");
+static_assert(offsetof(CNavMeshItemStage, field_0x38) == 0x38, "CNavMeshItemStage::field_0x38");
 static_assert(offsetof(CNavMeshItemStage, name) == 0x40, "CNavMeshItemStage::name");
-static_assert(offsetof(CNavMeshItemStage, side) == 0x48, "CNavMeshItemStage::side");
-static_assert(offsetof(CNavMeshItemStage, colliders) == 0x4c, "CNavMeshItemStage::colliders");
+static_assert(offsetof(CNavMeshItemStage, field_0x48) == 0x48, "CNavMeshItemStage::field_0x48");
+static_assert(offsetof(CNavMeshItemStage, field_0x4c) == 0x4c, "CNavMeshItemStage::field_0x4c");
 #pragma GCC diagnostic pop

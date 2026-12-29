@@ -109,7 +109,7 @@ struct UnkCubeMap_71001109c4 {
     bool field_0x10f;
 };
 UnkReflValue CCubeMapComponent_InvokeGetter_bEnableCulling(void*, char* obj) {
-    auto* cube_map = reinterpret_cast<UnkCubeMap_71001109c4*>(reinterpret_cast<CCubeMapComponent*>(Target(obj))->diffuse);
+    auto* cube_map = reinterpret_cast<UnkCubeMap_71001109c4*>(reinterpret_cast<CCubeMapComponent*>(Target(obj))->field_0x50);
     return MakeValue<base::reflection::ValueType<bool>, bool>(cube_map->field_0x10f);
 }
 

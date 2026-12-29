@@ -15,6 +15,6 @@ void fn_710085477c(UnkPowerBeamVirtual_A5_b65* self, void* a, void* b, u32 unuse
 }
 
 void fn_710085478c(UnkPowerBeamVirtual_A5_b65* self, void* a, void* b, u32 unused, void* d) {
-    reinterpret_cast<CPowerBeamGun*>(self)->blast_damages_hit_actor = true;
+    reinterpret_cast<CPowerBeamGun*>(self)->field_0x1880 = true;
     (*reinterpret_cast<UnkPowerBeamFn_A5_b65**>(self))[0x158 / 8](self, a, b, 3, d);
 }
