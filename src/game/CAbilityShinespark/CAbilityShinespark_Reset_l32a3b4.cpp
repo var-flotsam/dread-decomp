@@ -5,6 +5,7 @@
 #include "base/global/CStrId.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "game/CAbilityShinespark.h"
+#include "game/UnkCoolShinesparkMask_ovb0137.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTU2553.h"
 #include "types.h"
@@ -35,12 +36,6 @@ static_assert(__builtin_offsetof(UnkShinespark_l32a3b4, state) == 0x6b0, "");
 namespace base::reflection {
 struct ReflectedObject;
 }
-
-// A flag set as the ability takes it: the bits, 8-byte aligned.
-struct alignas(8) UnkCoolShinesparkMask_ovb0137 {
-    u32 bits;
-    u8 pad_0x4[0x4];
-};
 
 void fn_710032a3b4(base::reflection::ReflectedObject* ability, const UnkCoolShinesparkMask_ovb0137* allowed_a,
                    const UnkCoolShinesparkMask_ovb0137* allowed_b, bool force) {

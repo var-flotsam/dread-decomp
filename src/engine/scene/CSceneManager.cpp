@@ -9,6 +9,7 @@
 #include "base/tunable/CTunable.h"
 #include "engine/UnkSceneItem.h"
 #include "game/UnkGlobal_710b372a98.h"
+#include "game/UnkSceneLayerDesc.h"
 #include "game/UnkTU259.h"
 #include "game/UnkTU280.h"
 #include "types.h"
@@ -145,21 +146,6 @@ void fn_71001fc940(UnkSceneManager* self) {
     }
 }
 
-// The kinds of layer the manager knows (the arguments are placeholders).
-struct UnkSceneLayerDesc {
-    u32 field_0x0;
-    u32 field_0x4;
-    u32 index;
-    u32 mask;
-    bool field_0x10;
-    bool field_0x11;
-    bool field_0x12;
-    bool field_0x13;
-    bool field_0x14;
-    bool field_0x15;
-    bool field_0x16;
-    bool field_0x17;
-};
 bool fn_71001fc1c4(UnkSceneManager* self, const UnkSceneLayerDesc* desc);  // registers a layer kind
 // Creates the drawer (src/base/UnkStruct3088Factory.cpp).
 void* fn_7100150ff0(u32 id, bool small, bool large, bool none);

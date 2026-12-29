@@ -1,42 +1,12 @@
 // nn::atk unit: claims one or two voice handles at a priority, rolling back on failure, and on success
 // resets the owner's playback parameters and marks it active.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "game/UnkAtkHandle_l230264.h"
+#include "game/UnkAtkParams_l230264.h"
+#include "game/UnkAtkSlotOwner_l230264.h"
 #include "types.h"
 
 struct UnkAtkSlotPool;
-struct UnkAtkHandle_l230264;
-
-// The slot as this function sees it: its back link to the handle that owns it.
-struct UnkAtkSlotOwner_l230264 {
-    u8 pad_0x00[0xe0];
-    UnkAtkHandle_l230264* owner;
-};
-
-struct UnkAtkParams_l230264 {
-    f32 values[24];
-};
-
-struct UnkAtkHandle_l230264 {
-    s32 priority;
-    u32 field_0x4;
-    f32 field_0x8;
-    f32 field_0xc;
-    UnkAtkParams_l230264 params;
-    u64 field_0x70;
-    u32 field_0x78;
-    u16 field_0x7c;
-    u8 field_0x7e;
-    u8 pad_0x7f;
-    u32 field_0x80;
-    u32 field_0x84;
-    u8 pad_0x88[0x20];
-    u64 field_0xa8;
-    u8 pad_0xb0[8];
-    u64 field_0xb8;
-    u8 pad_0xc0[0x18];
-    UnkAtkSlotOwner_l230264* slot;
-};
-static_assert(__builtin_offsetof(UnkAtkHandle_l230264, slot) == 0xd8, "slot offset");
 
 bool fn_7101230264(UnkAtkHandle_l230264* self, s32 priority);
 void fn_7101230314(void* p0);

@@ -3,6 +3,8 @@
 // either tests the entry's +0x10 object (fn_7100360120) or resets it.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/CVector.h"
+#include "game/UnkPointEntryB56.h"
+#include "game/UnkTimerB56.h"
 #include "types.h"
 
 using base::math::CVector3D;
@@ -18,19 +20,7 @@ static inline bool operator==(const CVector3D& a, const CVector3D& b) {
     return Near(a.x, b.x) && Near(a.y, b.y) && Near(a.z, b.z);
 }
 
-struct UnkTimerB56 {
-    u8 pad_0x0[0x48];
-    u32 start;  // 0x48
-    u8 pad_0x4c[0x4];
-    u32 value;  // 0x50
-};
-
 bool fn_7100360120(UnkTimerB56* self);
-
-struct UnkPointEntryB56 {
-    u8 pad_0x0[0x10];
-    UnkTimerB56* timer;  // 0x10
-};
 
 struct UnkPointMapB56 {
     UnkPointEntryB56** values;

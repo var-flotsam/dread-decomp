@@ -6,6 +6,7 @@
 #include "base/global/CStrId.h"
 #include "game/CInventoryComponent.h"
 #include "game/GUI/CHUD.h"
+#include "game/GUI/UnkAeionIdList_ovb0017.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkGuiDisplayObject.h"
 #include "game/UnkTU2553.h"
@@ -24,10 +25,6 @@ extern template void base::DeferredSet<UnkClone_fn_71011e8720>::Add(UnkClone_fn_
 struct UnkAeionIdEntry_ovb0017 {
     StringPoolEntry* id;
     u64 field_0x8;
-};
-struct UnkAeionIdList_ovb0017 {
-    UnkAeionIdEntry_ovb0017* data;
-    u32 count;
 };
 
 void fn_71011cfd34(char* p0, f32 f0);

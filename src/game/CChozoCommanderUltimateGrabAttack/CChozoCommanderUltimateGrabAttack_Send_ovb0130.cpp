@@ -7,28 +7,12 @@
 #include "base/UnkCountedArray.h"
 #include "game/UnkTU1730.h"
 #include "game/UnkTU2553.h"
+#include "game/UnkUltimateGrabOwner_ovb0130.h"
+#include "game/UnkUltimateGrabValue_ovb0130.h"
+#include "game/UnkUltimateGrab_ovb0130.h"
 #include "types.h"
 
 extern const u64 g_unk_7101649600[] __attribute__((visibility("hidden")));  // a hash per kind
-
-// Twelve bytes (copied as a whole: an 8-byte and a 4-byte move).
-struct UnkUltimateGrabValue_ovb0130 {
-    u32 field_0x0;
-    u32 field_0x4;
-    f32 value;
-};
-
-struct UnkUltimateGrabOwner_ovb0130 {
-    u8 pad_0x0[0x220];
-    void* field_0x220;
-};
-
-struct UnkUltimateGrab_ovb0130 {
-    u8 pad_0x0[0x8];
-    UnkUltimateGrabOwner_ovb0130* owner;
-    u8 pad_0x10[0x6d0 - 0x10];
-    f32 field_0x6d0;
-};
 
 // fn_7100440140: sends the owner's character class (+0x220) the hash for a kind (kind 12 has its own
 // while +0x6d0 is positive; kinds 0, 1, 2, 5 and 10 send nothing) with the value, or the default block

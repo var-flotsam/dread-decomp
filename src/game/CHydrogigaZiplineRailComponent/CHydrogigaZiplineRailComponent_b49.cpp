@@ -13,6 +13,7 @@
 #include "game/UnkGameManager.h"
 #include "game/UnkStrIdHandle.h"
 #include "game/UnkTU883.h"
+#include "game/UnkZiplineLinkTarget_b49.h"
 #include "game/UnkZiplineLink_b49.h"
 #include "types.h"
 
@@ -29,10 +30,6 @@ struct UnkZiplineKey_b49 {
     ~UnkZiplineKey_b49() { handle.~UnkStrIdHandle(); }
 };
 
-struct UnkZiplineLinkTarget_b49 {
-    u8 pad_0x0[0x10];
-    void* object;
-};
 struct UnkZiplineRailPart_b49;
 
 struct UnkZiplineRail_b49 {

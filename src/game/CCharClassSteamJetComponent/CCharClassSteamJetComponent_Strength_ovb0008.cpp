@@ -11,6 +11,7 @@
 #include "game/CCharClassBaseDamageTriggerComponent.h"
 #include "game/CCharClassSteamJetComponent.h"
 #include "game/CInventoryComponent.h"
+#include "game/UnkChannelMask_ovb0008.h"
 #include "game/UnkGameBlackboard.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkItemProperties.h"
@@ -162,12 +163,6 @@ bool CCharClassSteamJetComponent_IsActiveUnlessPlayerHasVariaOrGravitySuit(UnkSt
     }
     return result;
 }
-
-// A channel mask with no channels set (its constructor is not a constant expression).
-struct UnkChannelMask_ovb0008 {
-    u32 bits;
-    UnkChannelMask_ovb0008() { bits = 0; }
-};
 
 inline const UnkChannelMask_ovb0008& NoChannels_ovb0008() {
     static UnkChannelMask_ovb0008 s_none;

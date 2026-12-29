@@ -9,6 +9,7 @@
 #include "base/reflection/UnkReflTypedPtr.h"
 #include "base/reflection/UnkReflValue.h"
 #include "game/CBatalloonAIComponent.h"
+#include "game/HeldHandle.h"
 #include "game_s2/WeakHandle.h"
 #include "types.h"
 
@@ -33,22 +34,6 @@ struct UnkRef_c3 {
             ptr->vf_0x10();
     }
 };
-
-
-namespace {
-
-// A reference to a handle that is known to exist, released at the end of its scope.
-struct HeldHandle {
-    WeakHandle* ptr;
-
-    explicit HeldHandle(WeakHandle* handle) : ptr(handle) { ++ptr->ref_count; }
-    ~HeldHandle() {
-        if (--ptr->ref_count == 0)
-            ptr->vf_0x10();
-    }
-};
-
-}  // namespace
 
 // The address of the value: inline when it fits in 8 bytes, else through data.
 static inline void* DataOf(UnkReflValue& value) {

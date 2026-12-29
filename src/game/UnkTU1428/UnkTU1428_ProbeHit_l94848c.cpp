@@ -5,6 +5,8 @@
 #include "base/UnkDestructors.h"
 #include "base/math/Matrix44.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkProbeVec_l9488d8.h"
+#include "game/UnkProbeXY_l9488d8.h"
 #include "game/UnkTU2510.h"
 #include "game/UnkTU365.h"
 #include "types.h"
@@ -31,14 +33,6 @@ struct UnkProbeRef_l9488d8 {
     }
 };
 
-// A vector copied component by component.
-struct UnkProbeVec_l9488d8 {
-    f32 x, y, z;
-
-    UnkProbeVec_l9488d8(f32 x_, f32 y_, f32 z_) : x(x_), y(y_), z(z_) {}
-    UnkProbeVec_l9488d8(const UnkProbeVec_l9488d8& o) : x(o.x), y(o.y), z(o.z) {}
-};
-
 // A collision hit (0x48 bytes): the object hit and a second reference, an id, the point, two vectors and
 // flags.
 struct UnkProbeHit_l9488d8 {
@@ -60,10 +54,6 @@ struct UnkProbeHit_l9488d8 {
           normal(o.normal), field_0x38(o.field_0x38), flags(o.flags), field_0x40(o.field_0x40) {}
 };
 static_assert(sizeof(UnkProbeHit_l9488d8) == 0x48, "layout");
-
-struct UnkProbeXY_l9488d8 {
-    f32 x, y;
-};
 
 // The query's callback object: the closest hit so far and the query's origin. The vtables (reached through
 // the GOT) are the callback's and its base's.

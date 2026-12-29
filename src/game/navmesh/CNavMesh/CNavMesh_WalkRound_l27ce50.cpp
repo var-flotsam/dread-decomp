@@ -5,16 +5,10 @@
 #include "base/math/IsNear.h"
 #include "game/UnkNavMeshCell.h"
 #include "game/navmesh/CNavMesh.h"
+#include "game/navmesh/UnkNavWidthsCd40.h"
 #include "types.h"
 
 using base::math::CVector2D;
-
-// The two widths the walks take (passed by value: its copy is out of line in the callee's view).
-struct UnkNavWidthsCd40 {
-    f32 x;
-    f32 y;
-    UnkNavWidthsCd40(const UnkNavWidthsCd40& o) : x(o.x), y(o.y) {}
-};
 
 struct UnkNavMeshCellSlot_l27ce50 {
     UnkNavMeshCell cell;

@@ -20,6 +20,7 @@
 #include "game/UnkLuaReadScratch_b49a6.h"
 #include "game/UnkTU2620.h"
 #include "game/UnkTU85.h"
+#include "game/UnkTypedPair_ovb0016.h"
 #include "types.h"
 
 extern template const base::reflection::CType& base::reflection::PrimitiveType<u64>::Get();
@@ -35,11 +36,6 @@ using base::reflection::UnkReflTypedPtr;
 using base::reflection::UnkReflValue;
 using base::reflection::UnkTypedRef;
 using base::reflection::ValueType;
-
-struct UnkTypedPair_ovb0016 {
-    char* type;
-    void* obj;
-};
 
 UnkReflValue fn_710009da40(const CType* type, const UnkTypedRef* src, const CType* to);
 

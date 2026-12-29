@@ -2,6 +2,7 @@
 // state's table, then the mesh's own) to the open list when the link's test passes.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/InitNavQueryFromActor.h"
+#include "game/UnkSize2f.h"
 #include "game/UnkTU356.h"
 #include "types.h"
 
@@ -9,12 +10,6 @@ struct UnkNavMeshQueryState;
 struct UnkNavPathNode;
 struct UnkObject_0x100;
 struct UnkUnit357Object;
-
-struct UnkSize2f {
-    f32 x, y;
-    UnkSize2f(f32 x, f32 y) : x(x), y(y) {}
-    UnkSize2f(const UnkSize2f& o) : x(o.x), y(o.y) {}
-};
 
 // A link of a cell (0x100 bytes, the payload a search node carries).
 struct UnkNavLink {

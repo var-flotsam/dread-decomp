@@ -4,12 +4,9 @@
 #include "base/global/CRntSmallDictionary.h"
 #include "base/global/CRntVector.h"
 #include "game/UnkGroupArray_ovb0244.h"
+#include "game/UnkHandleRef_ld4ae50.h"
 #include "game/UnkTU2506.h"
 #include "types.h"
-
-struct UnkHandleRef_ld4ae50 {
-    UnkRefCountedU_ovb0244* object;
-};
 
 #pragma pack(push, 4)
 struct UnkHandleGroup_ld4ae50 {

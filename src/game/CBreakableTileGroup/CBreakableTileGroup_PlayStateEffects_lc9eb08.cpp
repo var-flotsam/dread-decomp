@@ -29,6 +29,7 @@
 #include "game/CTeamManager/CTunableTeamManager.h"
 #include "game/GetScaledBoneChainMatrixById.h"
 #include "game/UnkBufferStringPool.h"
+#include "game/UnkEntryListA1_134.h"
 #include "game/UnkFxObjectVtable_ovb0041.h"
 #include "game/UnkFxObject_ovb0041.h"
 #include "game/UnkHandle.h"
@@ -60,10 +61,6 @@ struct UnkQueryObj;
 struct UnkTileGroup;
 struct UnkPickPicked_ovb0094;
 struct UnkTunableRumble_l074c60;
-struct UnkEntryListA1_134 {
-    u8 pad_0x0[0x24];
-    u32 count;  // 0x24
-};
 
 SoundHandle fn_710102510c(UnkDropTarget* self, const UnkStrIdPathPair* ids, const f32* position, void* scales, u32 b);
 UnkHandle fn_7100074c60(UnkRumbleManager* self, const UnkTunableRumble_l074c60* rumble);

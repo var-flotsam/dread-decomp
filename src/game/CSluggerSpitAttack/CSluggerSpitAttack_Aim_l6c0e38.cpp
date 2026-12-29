@@ -2,18 +2,12 @@
 // yet, keeps its answer (the track, three points and three angles).
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CSluggerSpitAttack.h"
+#include "game/UnkSluggerRefCounted_l6c0e38.h"
 #include "game/UnkTU365.h"
 #include "game/UnkXformNode.h"
 #include "types.h"
 
 struct UnkSluggerSpitAttack_b46a2;
-
-struct UnkSluggerRefCounted_l6c0e38 {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void Delete();
-    s32 ref_count;
-};
 
 // A counted reference; assigned by fn_71002a5d1c.
 struct UnkSluggerHandle_l6c0e38 {

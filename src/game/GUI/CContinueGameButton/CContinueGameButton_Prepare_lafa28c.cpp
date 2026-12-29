@@ -9,6 +9,7 @@
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/GUI/CIngameMenu.h"
+#include "game/GUI/UnkLoadCheckPointMenu_ovb0118.h"
 #include "game/UnkActor.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkGuiEvent.h"
@@ -55,17 +56,6 @@ struct UnkGameManagerProfile_lafa28c {
 struct UnkPlayerLife_lafa28c {
     u8 pad_0x0[0x54];
     f32 life;  // 0x54
-};
-
-// The in-game menu, as this unit sees it.
-struct UnkLoadCheckPointMenu_ovb0118 {
-    void** vtable;
-    u8 pad_0x8[0x2d4];
-    bool busy;  // 0x2dc
-
-    void vf_0xb8(UnkGuiEvent* event) {
-        reinterpret_cast<void (*)(UnkLoadCheckPointMenu_ovb0118*, UnkGuiEvent*)>(vtable[0xb8 / 8])(this, event);
-    }
 };
 
 bool fn_7100b30d70(UnkLoadCheckPointMenu_ovb0118* menu, bool flag);

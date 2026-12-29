@@ -10,6 +10,7 @@
 #include "base/global/CStrId.h"
 #include "game/PropertyBag.h"
 #include "game/UnkGameManagerIdTable.h"
+#include "game/UnkRegistryLookup_l0774b0.h"
 #include "game/UnkTU2677.h"
 #include "types.h"
 
@@ -32,14 +33,6 @@ inline u32 RegistryLookupFlags_l0774b0() {
     static u32 s_flags = ~UnkRegistryDefaultWord().value & 0x1f;
     return s_flags;
 }
-
-// What the registry's lookup (vf_0x20) fills in.
-struct UnkRegistryLookup_l0774b0 {
-    bool found;
-    u32 field_0x4;
-    u64 size;  // 0x8
-    u8 unk_0x10[0x20];
-};
 
 struct UnkRegistryVtable_l0774b0 {
     void* slots[4];

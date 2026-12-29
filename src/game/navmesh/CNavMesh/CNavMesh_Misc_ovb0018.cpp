@@ -13,9 +13,12 @@
 #include "game/CNavMeshItemComponent.h"
 #include "game/UnkNavMeshCell.h"
 #include "game/UnkNavMeshManager.h"
+#include "game/UnkNavRefreshEntry.h"
+#include "game/UnkNavRefreshList.h"
 #include "game/UnkTU367.h"
 #include "game/UnkTU372.h"
 #include "game/navmesh/CNavMesh.h"
+#include "game/navmesh/UnkNavWidthsCd40.h"
 #include "types.h"
 
 struct UnkLinkGroups;  // the member at +0x10 (src/game/navmesh/CNavMesh/fn_710027514c.cpp)
@@ -88,17 +91,6 @@ struct UnkOwner_71002b3828;
 void fn_71002af96c(UnkNavMeshCell* cell);
 void fn_71002b3828(UnkOwner_71002b3828* self);
 
-// The registry fn_71009c0ba4 returns: an array of entries, each holding the object to refresh at +0x10.
-struct UnkNavRefreshEntry {
-    u8 pad_0x0[0x10];
-    void* object;
-};
-struct UnkNavRefreshList {
-    UnkNavRefreshEntry** data;
-    u32 count;
-    UnkNavRefreshEntry** begin() const { return data; }
-    UnkNavRefreshEntry** end() const { return data + count; }
-};
 void fn_71009c1180(void* object);
 
 struct UnkNavMeshCellSlotA24c {
@@ -202,13 +194,6 @@ bool fn_710027cc98(UnkNavMesh* self, u16 cell, u8 side, bool forward, const CVec
     *out_side = found_side;
     return true;
 }
-
-// The two widths the walks take (passed by value: its copy is out of line in the callee's view).
-struct UnkNavWidthsCd40 {
-    f32 x;
-    f32 y;
-    UnkNavWidthsCd40(const UnkNavWidthsCd40& o) : x(o.x), y(o.y) {}
-};
 
 struct UnkNavMeshEdgeCd40 {
     u8 index;

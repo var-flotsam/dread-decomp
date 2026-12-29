@@ -18,6 +18,7 @@
 #include "game/UnkCallback_kr.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkManager_71726af468.h"
+#include "game/UnkMusicKind_l08cdc0.h"
 #include "game/UnkTU0.h"
 #include "game/UnkTU2730.h"
 #include "game/UnkTU437.h"
@@ -103,13 +104,6 @@ struct UnkMusicRequest_l45270c {
     CStrId name{g_empty_text, true};  // 0x58
 };
 static_assert(sizeof(UnkMusicRequest_l45270c) == 0x60, "UnkMusicRequest_l45270c layout");
-
-// A word taken by value; its copy constructor makes a caller pass a copy's address.
-struct UnkMusicKind_l08cdc0 {
-    u32 value;
-    UnkMusicKind_l08cdc0(u32 v) : value(v) {}
-    UnkMusicKind_l08cdc0(const UnkMusicKind_l08cdc0& other) : value(other.value) {}
-};
 
 struct UnkChozoCounted_l45270c : base::RefCounted {
     UnkWeakTarget* target;  // 0x10

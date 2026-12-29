@@ -10,6 +10,7 @@
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/UnkAnimationComponent.h"
+#include "game/UnkQuat_7100079e70.h"
 #include "game/UnkTU23.h"
 #include "game/UnkTU39.h"
 #include "game/UnkTU54.h"
@@ -22,9 +23,6 @@ using base::math::CVector3D;
 using base::math::Matrix44;
 using base::math::Vector3;
 
-struct UnkQuat_7100079e70 {
-    f32 x, y, z, w;
-};
 struct UnkQuatToMat;
 struct UnkBoneSet_b0261;
 

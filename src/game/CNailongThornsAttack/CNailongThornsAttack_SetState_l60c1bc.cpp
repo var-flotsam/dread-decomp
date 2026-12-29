@@ -10,6 +10,7 @@
 #include "game/CNailongAIComponent.h"
 #include "game/CNailongThornsAttack.h"
 #include "game/UnkActor.h"
+#include "game/UnkShootAttack_b56a3.h"
 #include "types.h"
 
 using base::global::CStrId;
@@ -27,11 +28,6 @@ __attribute__((visibility("hidden"))) extern CStrId g_unk_71726f4d38;
 __attribute__((visibility("hidden"))) extern CStrId g_unk_71726f4d40;
 __attribute__((visibility("hidden"))) extern CStrId g_unk_71726f4d48;
 __attribute__((visibility("hidden"))) extern CStrId g_unk_71726f4d50;
-
-struct UnkShootAttack_b56a3 {
-    u8 pad_0x0[0x58];
-    void* target;
-};
 
 static inline void Send_b56a3(UnkShootAttack_b56a3* self, const CStrId* id) {
     u64 hash = id->data->Key();

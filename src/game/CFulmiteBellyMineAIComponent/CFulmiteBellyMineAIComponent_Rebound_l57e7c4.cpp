@@ -9,7 +9,7 @@
 #include "base/math/CVectorOps.h"
 #include "game/CFulmiteBellyMineAIComponent.h"
 #include "game/UnkActor.h"
-#include "game/UnkAssignedSlot.h"
+#include "game/UnkCollisionHit_ovb0198u.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTU2510.h"
 #include "game/UnkTU365.h"
@@ -19,119 +19,6 @@
 
 using base::math::CVector2D;
 using base::math::CVector3D;
-
-
-// A reference to a counted object (base::RefCounted), released when the count drops to zero.
-struct UnkHitRefA_ovb0198u {
-    base::RefCounted* ptr;
-
-    UnkHitRefA_ovb0198u() : ptr(nullptr) {}
-    UnkHitRefA_ovb0198u(const UnkHitRefA_ovb0198u& other) : ptr(nullptr) { Set(other.ptr); }
-    ~UnkHitRefA_ovb0198u() {
-        if (base::RefCounted* p = ptr) {
-            if (--p->ref_count == 0)
-                p->Delete();
-        }
-    }
-    UnkHitRefA_ovb0198u& operator=(const UnkHitRefA_ovb0198u& other) {
-        fn_71002a5d1c(reinterpret_cast<UnkAssignedSlot*>(this), reinterpret_cast<const UnkAssignedSlot*>(&other));
-        return *this;
-    }
-    void Set(base::RefCounted* p) {
-        if (ptr != p) {
-            if (p)
-                ++p->ref_count;
-            if (base::RefCounted* old = ptr) {
-                if (--old->ref_count == 0)
-                    old->Delete();
-            }
-            ptr = p;
-        }
-    }
-};
-struct UnkHitRefB_ovb0198u {
-    base::RefCounted* ptr;
-
-    UnkHitRefB_ovb0198u() : ptr(nullptr) {}
-    UnkHitRefB_ovb0198u(const UnkHitRefB_ovb0198u& other) : ptr(nullptr) { Set(other.ptr); }
-    ~UnkHitRefB_ovb0198u() {
-        if (base::RefCounted* p = ptr) {
-            if (--p->ref_count == 0)
-                p->Delete();
-        }
-    }
-    UnkHitRefB_ovb0198u& operator=(const UnkHitRefB_ovb0198u& other) {
-        fn_71002a5d1c(reinterpret_cast<UnkAssignedSlot*>(this), reinterpret_cast<const UnkAssignedSlot*>(&other));
-        return *this;
-    }
-    void Set(base::RefCounted* p) {
-        if (ptr != p) {
-            if (p)
-                ++p->ref_count;
-            if (base::RefCounted* old = ptr) {
-                if (--old->ref_count == 0)
-                    old->Delete();
-            }
-            ptr = p;
-        }
-    }
-};
-
-// A vector copied component by component.
-struct UnkHitVec_ovb0198u {
-    f32 x, y, z;
-
-    UnkHitVec_ovb0198u() {}
-    UnkHitVec_ovb0198u(f32 x_, f32 y_, f32 z_) : x(x_), y(y_), z(z_) {}
-    UnkHitVec_ovb0198u(const UnkHitVec_ovb0198u& o) : x(o.x), y(o.y), z(o.z) {}
-    UnkHitVec_ovb0198u& operator=(const UnkHitVec_ovb0198u& o) {
-        x = o.x;
-        y = o.y;
-        z = o.z;
-        return *this;
-    }
-};
-
-// A collision hit (0x48 bytes): the object hit and a second reference, an id, the point, the
-// reversed normal and the normal, and flags.
-struct UnkCollisionHit_ovb0198u {
-    UnkHitRefA_ovb0198u object;
-    UnkHitRefB_ovb0198u field_0x8;
-    s32 id;
-    UnkHitVec_ovb0198u point;
-    UnkHitVec_ovb0198u field_0x20;
-    UnkHitVec_ovb0198u normal;
-    u32 field_0x38;
-    u32 flags;
-    u32 field_0x40;
-
-    UnkCollisionHit_ovb0198u()
-        : id(-1), point(0.0f, 0.0f, 0.0f), field_0x20(0.0f, 0.0f, 0.0f), normal(0.0f, 0.0f, 0.0f), field_0x38(0),
-          flags(0), field_0x40(0) {}
-    // The hit as seen from the other side: the id kept only when flag 0 says it is set, the
-    // second vector the reversed normal, flags 0x21 added.
-    struct Reversed {};
-    UnkCollisionHit_ovb0198u(const UnkCollisionHit_ovb0198u& o, Reversed)
-        : object(o.object), field_0x8(o.field_0x8), id(o.flags & 1 ? o.id : -1), point(o.point), normal(o.normal),
-          field_0x38(o.field_0x38), flags(o.flags | 0x21), field_0x40(o.field_0x40) {
-        field_0x20 = UnkHitVec_ovb0198u(-normal.x, -normal.y, -normal.z);
-    }
-    UnkCollisionHit_ovb0198u& operator=(const UnkCollisionHit_ovb0198u& o) {
-        if (this == &o)
-            return *this;
-        object = o.object;
-        field_0x8 = o.field_0x8;
-        id = o.id;
-        point = o.point;
-        field_0x20 = o.field_0x20;
-        normal = o.normal;
-        field_0x38 = o.field_0x38;
-        flags = o.flags;
-        field_0x40 = o.field_0x40;
-        return *this;
-    }
-};
-static_assert(sizeof(UnkCollisionHit_ovb0198u) == 0x48, "UnkCollisionHit_ovb0198u layout");
 
 // The segment query's callback object: the closest hit so far and the segment's origin. The
 // vtables (reached through the GOT) are the callback's and its base's.

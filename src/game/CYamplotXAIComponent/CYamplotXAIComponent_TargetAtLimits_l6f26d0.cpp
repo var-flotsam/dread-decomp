@@ -4,6 +4,12 @@
 #include "base/math/CVector.h"
 #include "base/math/Matrix44.h"
 #include "game/UnkActor.h"
+#include "game/UnkBigFistKind_ovb0050.h"
+#include "game/UnkBigFistLimit_ovb0050.h"
+#include "game/UnkCollisionHit_l64b884.h"
+#include "game/UnkHitObj_l64b884.h"
+#include "game/UnkHitRef_l64b884.h"
+#include "game/UnkHitVec_l64b884.h"
 #include "game/UnkTU2510.h"
 #include "game/UnkTU2689.h"
 #include "game/UnkTU2702.h"
@@ -13,58 +19,6 @@
 
 using base::math::CVector2D;
 using base::math::CVector3D;
-
-// A point of the limits fn_71010fc864 reports (zero unless set).
-struct UnkBigFistLimit_ovb0050 {
-    f32 x, y, z;
-    UnkBigFistLimit_ovb0050() : x(0.0f), y(0.0f), z(0.0f) {}
-};
-
-// The kind of limits asked for (an 8-byte slot).
-struct UnkBigFistKind_ovb0050 {
-    u32 value;
-    u32 unk_0x4;
-};
-
-struct UnkHitObj_l64b884 {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10();
-    s32 ref_count;
-};
-
-struct UnkHitRef_l64b884 {
-    UnkHitObj_l64b884* ptr;
-
-    UnkHitRef_l64b884() : ptr(nullptr) {}
-    ~UnkHitRef_l64b884() {
-        if (UnkHitObj_l64b884* p = ptr) {
-            if (--p->ref_count == 0)
-                p->vf_0x10();
-        }
-    }
-};
-
-struct UnkHitVec_l64b884 {
-    f32 x, y, z;
-    UnkHitVec_l64b884(f32 x_, f32 y_, f32 z_) : x(x_), y(y_), z(z_) {}
-};
-
-struct UnkCollisionHit_l64b884 {
-    UnkHitRef_l64b884 object;
-    UnkHitRef_l64b884 field_0x8;
-    s32 id;
-    UnkHitVec_l64b884 point;
-    UnkHitVec_l64b884 field_0x20;
-    UnkHitVec_l64b884 normal;
-    u32 field_0x38;
-    u32 flags;
-    u32 field_0x40;
-
-    UnkCollisionHit_l64b884()
-        : id(-1), point(0.0f, 0.0f, 0.0f), field_0x20(0.0f, 0.0f, 0.0f), normal(0.0f, 0.0f, 0.0f), field_0x38(0),
-          flags(0), field_0x40(0) {}
-};
 
 // The hit query the overlap test fills.
 struct UnkHitQuery_l6f26d0 {

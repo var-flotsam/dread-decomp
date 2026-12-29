@@ -4,6 +4,7 @@
 #include "../../game_s2/UnkSpitSend.h"
 #include "game/UnkActor.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkRushTunable_ldca36c.h"
 #include "game/UnkTU2544.h"
 #include "game/UnkTU2553.h"
 #include "game/UnkTimelineCalls.h"
@@ -38,12 +39,6 @@ struct UnkSurvivalRun_ldcbd88 {
 };
 static_assert(__builtin_offsetof(UnkSurvivalRun_ldcbd88, level) == 0x100, "layout");
 static_assert(__builtin_offsetof(UnkSurvivalRun_ldcbd88, flag_0xa44) == 0xa44, "layout");
-
-// The unit's tunable (g_unk_71727bd078), as read here.
-struct UnkRushTunable_ldca36c {
-    u8 pad_0x0[0x34];
-    s32 field_0x34;
-};
 
 struct UnkBossRush_dccd90;
 

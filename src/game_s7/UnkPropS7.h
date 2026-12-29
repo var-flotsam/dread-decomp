@@ -15,20 +15,16 @@ namespace unk_prop {
 
 using base::global::CStrId;
 
-// The string data behind a key, seen as a shared name. The use count is a union member, so the
-// key's pointer is reloaded after the increment.
+// The string data behind a key, seen as a shared name.
 struct UnkKeyName {
     u8 unk_0x0[0x30];
     u64 hash;
     u8 unk_0x38[0xc];
-    union {
-        u32 use_count;
-    };
+    u32 use_count;
 };
 
-// The same data behind the property's name. Here the count is a plain member and the property's
-// pointer a union member: the key's pointer is read before the name's count is stored, and the
-// property's pointer after.
+// The same data behind the property's name. The key's pointer is read before the name's count is
+// stored, and the property's pointer after.
 struct UnkPropName {
     u8 unk_0x0[0x30];
     u64 hash;
@@ -38,9 +34,7 @@ struct UnkPropName {
 
 struct UnkProp {
     u8 unk_0x0[0x8];
-    union {
-        UnkPropName* name;
-    };
+    UnkPropName* name;
     u8 unk_0x10[0x28];
     u8 stream[0x40];
     bool set;  // true: store the stream's value in the object; false: write the value out

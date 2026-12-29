@@ -8,6 +8,10 @@
 #include "game/CAbilityShinespark.h"
 #include "game/CBlackboard.h"
 #include "game/GUI/CPopUpComposition.h"
+#include "game/GUI/UnkAmiiboChild_laf0d38.h"
+#include "game/GUI/UnkAmiiboComposition_laf0d38.h"
+#include "game/GUI/UnkAmiiboGuiRef_laf0d38.h"
+#include "game/GUI/UnkAmiiboMessages_laf0d38.h"
 #include "game/UnkAmiiboCallback_laf0d38.h"
 #include "game/UnkGameBlackboard.h"
 #include "game/UnkGameManager.h"
@@ -27,37 +31,7 @@ extern UnkAmiiboSingleton_laf0d38* g_unk_717275c378;
 void fn_710002a028(UnkAmiiboSingleton_laf0d38* self);  // constructor
 void fn_710002a560(UnkAmiiboSingleton_laf0d38* self);
 
-struct UnkAmiiboComposition_laf0d38;
 void fn_7100af1d78(UnkAmiiboComposition_laf0d38* self);
-
-struct UnkAmiiboMessages_laf0d38;
-
-struct UnkAmiiboMessages_laf0d38 {
-    u8 pad_0x0[0x2e3];
-    bool field_0x2e3;
-    u8 pad_0x2e4[0x14];
-    u32 field_0x2f8;
-};
-
-struct UnkAmiiboGuiRef_laf0d38 {
-    u8 pad_0x0[0x10];
-    UnkAmiiboMessages_laf0d38* messages;  // 0x10
-};
-
-struct UnkAmiiboChild_laf0d38 {
-    void** vtable;
-
-    void PlayAnimation(const char* name, bool flag) {
-        reinterpret_cast<void (*)(UnkAmiiboChild_laf0d38*, const char*, bool)>(vtable[0x1e8 / 8])(this, name, flag);
-    }
-};
-
-struct UnkAmiiboComposition_laf0d38 {
-    u8 pad_0x0[0x230];
-    bool field_0x230;
-    u8 pad_0x231[7];
-    UnkAmiiboChild_laf0d38* child;  // 0x238
-};
 
 static inline UnkAmiiboMessages_laf0d38* Messages() {
     return static_cast<UnkAmiiboGuiRef_laf0d38*>(g_unk_7101d47310->field_0x2258)->messages;

@@ -8,6 +8,7 @@
 #include "base/math/Matrix44.h"
 #include "base/math/Vector3.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkGfxFrameSource.h"
 #include "game/UnkInputHolder.h"
 #include "game/UnkMat4f.h"
 #include "game/UnkTU0.h"
@@ -23,12 +24,6 @@ using base::math::Vector3;
 
 struct UnkPhotoModeCameraCtrl_l9cb740;
 struct UnkPureFollowCameraCtrl;
-
-struct UnkGfxFrameSource {
-    u8 unk_0x0[0x2c];
-    f32 field_0x2c;
-    f32 field_0x30;
-};
 
 // The object at the input holder's +0x8.
 struct UnkHolderInput_l0efa58 {

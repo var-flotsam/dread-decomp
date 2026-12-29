@@ -6,6 +6,7 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CBTObserverComponent.h"
 #include "game/CBreakableTileGroup.h"
+#include "game/UnkEntryInfo.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTU2553.h"
 #include "game/UnkTU372.h"
@@ -28,11 +29,6 @@ struct UnkLinkList;
 struct UnkRecord_2b3828 {
     u8 pad_0x0[0x124];
     u32 field_0x124;
-};
-
-struct UnkEntryInfo {
-    u8 pad_0x0[0x38];
-    s32 field_0x38;
 };
 
 struct UnkOwner_71002b3828 {

@@ -7,6 +7,7 @@
 #include "base/input/CRumbleManager/CTunableRumbleManager.h"
 #include "base/input/UnkRumbleManager.h"
 #include "game/CBlackboard.h"
+#include "game/UnkRumbleManagerFlags_l06cea8.h"
 #include "game/UnkTU0.h"
 #include "game/UnkTU2768.h"
 #include "game/nn/time.h"
@@ -19,13 +20,6 @@ using base::input::UnkRumbleManager;
 struct UnkInputHolderRumble_l06cea8 {
     u8 pad_0x0[0x40];
     bool rumble;  // 0x40
-};
-
-// The manager's flags at +0x2208 (the header has them as one u16 for now): the second says whether
-// rumble is enabled.
-struct UnkRumbleManagerFlags_l06cea8 {
-    u8 pad_0x0[0x2209];
-    bool enabled;  // 0x2209
 };
 
 static inline UnkRumbleManager* RumbleManager() {

@@ -4,6 +4,7 @@
 #include "base/math/Vector3.h"
 #include "game/CAbilitySpeedBooster.h"
 #include "game/CMovementComponent.h"
+#include "game/UnkBallTunable_l9459b8.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkSlomoFlags.h"
 #include "game/UnkTU2553.h"
@@ -21,11 +22,6 @@ struct base::reflection::UnkTunable {
     f32 field_0x34;
 };
 
-// The speed from which the loop's pitch drops, in the morph ball tunables (g_tunable_morph_ball_movement).
-struct UnkBallTunable_l9459b8 {
-    u8 pad_0x0[0x58];
-    f32 pitch_speed;  // +0x58
-};
 extern UnkBallTunable_l9459b8 g_tunable_morph_ball_movement;
 
 struct UnkMorphBallTunable_l9439dc {

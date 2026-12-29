@@ -17,6 +17,8 @@
 #include "base/reflection/UnkReflCast.h"
 #include "base/reflection/UnkReflTypedPtr.h"
 #include "base/reflection/UnkReflValue.h"
+#include "game/UnkGameObjectTyped_ovb0115.h"
+#include "game/UnkLuaVisitor_ovb0016.h"
 #include "game/lua_lib.h"
 #include "types.h"
 
@@ -144,11 +146,6 @@ UnkValueList_lfbe7b0 fn_7100fbe580(lua_State* L, const UnkTypeSpan_lfbe7b0* type
     return args;
 }
 
-struct UnkGameObjectTyped_ovb0115 {
-    char* type;
-    void* obj;
-};
-
 // The reflected function (base::reflection::CFunction), with the flags its Invoke takes here.
 struct UnkFunction_lfbe7b0 {
     virtual void vf_0x0();
@@ -196,17 +193,6 @@ struct UnkPackedArgs_lfbe7b0 : base::global::CRntFile {
 
 UnkEnumType* fn_710009d884();   // base::reflection::refl_GetType<base::reflection::CTypedValue>
 extern u8 g_unk_7101d58bd0[];  // the packed parameters' type descriptor
-
-// The unit's small stack visitor (vtable 0x7101cab628, address point 0x7101cab638), as in
-// src/script/lua_lib_PushTyped_A6_b72.cpp.
-struct UnkLuaVisitor_ovb0016 {
-    void** vtable;
-    u32 kind;
-    void* state;
-    s32 arg0;
-    s32 arg1;
-    s32 result;
-};
 
 static inline s32 PushTyped(void* state, UnkReflTypedPtr* value, s32 arg0, s32 arg1) {
     UnkLuaVisitor_ovb0016 v;

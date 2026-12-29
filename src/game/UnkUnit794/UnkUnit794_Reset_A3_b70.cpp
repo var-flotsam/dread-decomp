@@ -4,17 +4,13 @@
 // handle (+0x38, checked against the id at +0x40) still points at.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/snd/UnkSound.h"
+#include "game/UnkSoundHandle_A3_b70.h"
 #include "game_s2/UnkChargeComponent.h"
 #include "types.h"
 
 struct UnkOwner_A3_b70 {
     void** vtable;
     bool vf_0x2f8() { return reinterpret_cast<bool (*)(UnkOwner_A3_b70*)>(vtable[0x2f8 / 8])(this); }
-};
-
-struct UnkSoundHandle_A3_b70 {
-    UnkSound* sound;
-    u64 id;
 };
 
 struct UnkUnit794_A3_b70 {

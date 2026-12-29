@@ -4,23 +4,13 @@
 // limit (a y angle of +/- pi/2); then the flag at +0x3c0 is set.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CBossAIComponent.h"
+#include "game/UnkBigFistKind_ovb0050.h"
+#include "game/UnkBigFistLimit_ovb0050.h"
 #include "game/UnkTU2702.h"
 #include "game/UnkXformNode.h"
 #include "types.h"
 
 struct UnkCoreXAI_A2_b73;
-
-// A point of the limits fn_71010fc864 reports (zero unless set).
-struct UnkBigFistLimit_ovb0050 {
-    f32 x, y, z;
-    UnkBigFistLimit_ovb0050() : x(0.0f), y(0.0f), z(0.0f) {}
-};
-
-// The kind of limits asked for (an 8-byte slot).
-struct UnkBigFistKind_ovb0050 {
-    u32 value;
-    u32 unk_0x4;
-};
 
 struct UnkBigFistActor_ovb0050 {
     u8 pad_0x0[0x38];

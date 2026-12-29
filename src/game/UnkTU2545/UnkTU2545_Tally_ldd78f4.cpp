@@ -6,6 +6,7 @@
 
 #include "base/UnkCountedArray.h"
 #include "base/global/timeline/CEvent.h"
+#include "game/UnkFlowState_ldd82a8.h"
 #include "game/UnkGuiDisplayObject.h"
 #include "game/UnkGuiLabel.h"
 #include "game/UnkHms.h"
@@ -24,15 +25,6 @@ struct UnkWideStr_0x20;
 using UnkGuiObj = UnkGuiDisplayObject;
 
 extern UnkStrIdPathRecord_b48 g_unk_71727bdfa8 __attribute__((visibility("hidden")));
-
-struct UnkFlowState_ldd82a8 {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10(s32 previous);  // entered
-    virtual void vf_0x18(s32 next);      // left
-    u64 field_0x8;
-    s32 id;
-};
 
 struct UnkFlowMachine_ldd82a8 {
     virtual void vf_0x0();

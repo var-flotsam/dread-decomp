@@ -5,6 +5,7 @@
 #include "game/CAbilityShinespark.h"
 #include "game/CQuetzoaEnergyWaveAttack.h"
 #include "game/UnkEnergyWaveAttack_ovb0102.h"
+#include "game/UnkEnergyWaveTunable_l6457c4.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkMatrix44_7100078c9c.h"
 #include "game/UnkTU2702.h"
@@ -98,11 +99,6 @@ struct UnkWaveCircle_l6457c4 {
     ~UnkWaveCircle_l6457c4() { fn_7100d61750(reinterpret_cast<UnkLavaDropsShape_A2_b71*>(this)); }
 };
 
-// The attack's tunable: the sweep length at +0x24.
-struct UnkEnergyWaveTunable_l6457c4 {
-    u8 pad_0x0[0x24];
-    f32 sweep_length;  // 0x24
-};
 extern UnkEnergyWaveTunable_l6457c4 g_tunable_char_class_quetzoa_energy_wave_attack;
 
 struct UnkWaveMask_l6457c4 {

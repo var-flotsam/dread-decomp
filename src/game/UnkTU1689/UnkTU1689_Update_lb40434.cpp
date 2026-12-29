@@ -1,17 +1,13 @@
 // Unit 1689 (GUI::CMapMenuController area): steps a show/hide transition and, when shown, fades in
 // a caption object and a text label, then drives the transition toward the new state.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "game/UnkGuiObjectRef.h"
 #include "types.h"
 #include "base/global/CRntString.h"
 #include "game/GUI/CLabel.h"
 #include "game/UnkGuiDisplayObject.h"
 #include "game/UnkTU2567.h"
 #include "game/UnkTU2747.h"
-
-struct UnkGuiObjectRef {
-    u8 pad_0x0[0x10];
-    UnkGuiDisplayObject* object;
-};
 
 struct UnkMapMenuMode {
     u8 pad_0x0[0x10];

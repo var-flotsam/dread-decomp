@@ -4,17 +4,12 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
+#include "game/UnkChannelSet_ovb0262p.h"
 #include "game/UnkTU54.h"
 #include "game/UnkXformNode.h"
 #include "types.h"
 
 extern f32 (*g_unk_7101a19088[2])(void* channels, u32 index, f32 t);
-
-struct UnkChannelSet_ovb0262p {
-    u8 pad_0x0[8];
-    u32 flags;  // 0x8
-    u8 channels[1];  // 0xc
-};
 
 static inline f32 Channel(UnkChannelSet_ovb0262p* self, u32 index, f32 t) {
     return g_unk_7101a19088[(self->flags >> index) & 1](self->channels, index, t);

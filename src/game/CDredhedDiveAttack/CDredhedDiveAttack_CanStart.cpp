@@ -6,17 +6,11 @@
 #include "game/CLifeComponent.h"
 #include "game/UnkActor.h"
 #include "game/CAttack.h"
+#include "game/UnkDredhedDiveAttack.h"
 
 struct UnkDredhedDiveTargetObject {
     u8 pad_0x0[0x68];
     f32 field_0x68;
-};
-
-struct UnkDredhedDiveAttack {
-    void** vtable;
-    UnkActor* actor;
-    u8 pad_0x10[0x3c];
-    f32 field_0x4c;
 };
 
 bool CDredhedDiveAttack_CanStart(UnkDredhedDiveAttack* self, void* a, u32 b) {

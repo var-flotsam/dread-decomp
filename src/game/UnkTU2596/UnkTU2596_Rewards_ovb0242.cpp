@@ -17,6 +17,7 @@
 #include "game/UnkGameManager.h"
 #include "game/UnkGuiDisplayObject.h"
 #include "game/UnkMusicMode.h"
+#include "game/UnkRewardEntry_b0242.h"
 #include "game/UnkTU0.h"
 #include "game/UnkTU2553.h"
 #include "game/UnkTU2571.h"
@@ -82,13 +83,6 @@ u32 fn_7100ec78a0(u8* self);
 struct UnkRewardText_b0242 {
     u8 raw[0x20];
     explicit UnkRewardText_b0242(const char* str) { fn_7100066b38(reinterpret_cast<UnkWideStr_0x20*>(this), str); }
-};
-
-// A reward entry of the rewards screen (0x14 bytes); kind 1 is the one the reveal waits for.
-struct UnkRewardEntry_b0242 {
-    s32 field_0x0;
-    s32 kind;  // 0x4
-    u8 pad_0x8[0xc];
 };
 
 struct UnkRewardsMode_b0242 {

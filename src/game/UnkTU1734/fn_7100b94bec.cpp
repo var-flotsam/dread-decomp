@@ -9,19 +9,13 @@
 #include "game/UnkGuiDisplayObject.h"
 #include "game/UnkTU2567.h"
 #include "game/UnkTU2747.h"
+#include "game/UnkTextParams_lb94bec.h"
 #include "game/sound/SGUISoundEventsSelector.h"
 #include "types.h"
 
 using base::global::CRntString;
 
 using unk_static_init::UnkEnumType;
-
-// A text style's three numbers, copied as one.
-struct UnkTextParams_lb94bec {
-    f32 field_0x0;
-    f32 field_0x4;
-    f32 field_0x8;
-};
 
 struct UnkTextStyle_lb94bec {
     UnkTextParams_lb94bec params;

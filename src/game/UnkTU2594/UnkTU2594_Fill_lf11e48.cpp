@@ -6,6 +6,7 @@
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "game/CAIGotoPointNavigationState/STarget.h"
+#include "game/UnkPoolHead_lf11e48.h"
 #include "game/UnkStateMachinePool.h"
 #include "game/UnkTU1117.h"
 #include "game/UnkTU1118.h"
@@ -30,30 +31,6 @@ struct UnkUnit1120Object_b69a4;
 struct UnkUnit1125Object_b0187f;
 
 void fn_71007032cc(UnkHandler<UnkBytes3>* self, u32 id);
-
-// The 0xb0-byte object each entry starts with.
-struct UnkPoolHead_lf11e48 {
-    void* vtable;      // 0x0
-    void* field_0x8;   // 0x8
-    void* field_0x10;  // 0x10
-    void* field_0x18;  // 0x18
-    u32 field_0x20;    // 0x20
-    u8 pad_0x24[0x80];
-    u32 field_0xa4;    // 0xa4
-    u16 field_0xa8;    // 0xa8
-    u8 pad_0xaa[6];
-
-    UnkPoolHead_lf11e48() {
-        vtable = g_unk_7101caa698 + 0x10;
-        field_0x8 = nullptr;
-        field_0x10 = nullptr;
-        field_0x18 = nullptr;
-        field_0x20 = 0;
-        field_0xa4 = 9;
-        field_0xa8 = 0;
-    }
-};
-static_assert(sizeof(UnkPoolHead_lf11e48) == 0xb0, "size");
 
 struct UnkPoolEntry_lf11e48 {
     UnkPoolHead_lf11e48* head;            // 0x0

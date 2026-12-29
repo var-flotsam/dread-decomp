@@ -5,6 +5,7 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "base/reflection/CEnumType.h"
+#include "base/reflection/UnkEnumValueRef.h"
 #include "types.h"
 
 using base::global::CStrId;
@@ -35,12 +36,6 @@ bool CEnumType_TryGetValueByNameId(const CEnumType* self, const CStrId* name, s3
 }
 
 s32 CEnumType_GetValueByNameIdOrMinusOne(const CEnumType* self, const CStrId* name) { return ValueOf(self, name); }
-
-// A reflected value: the value's storage at +0x8.
-struct UnkEnumValueRef {
-    void* field_0x0;
-    s32* value;
-};
 
 void fn_710009996c(const CEnumType* self, const UnkEnumValueRef* out, const CStrId* name) {
     *out->value = ValueOf(self, name);

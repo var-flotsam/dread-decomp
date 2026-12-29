@@ -9,6 +9,9 @@
 #include "base/math/CVector.h"
 #include "base/math/UnkZeroVector3.h"
 #include "game/CFXComponent.h"
+#include "game/UnkCreateComponent_l15439c.h"
+#include "game/UnkCreateOwner_l15439c.h"
+#include "game/UnkCreateScene_l15439c.h"
 #include "game/UnkModelManager.h"
 #include "game/UnkTU132.h"
 #include "game/UnkTU2739.h"
@@ -129,30 +132,6 @@ struct UnkCreateEffect_l15439c {
     u32 Kind() const { return flags >> 24; }
 };
 static_assert(__builtin_offsetof(UnkCreateEffect_l15439c, field_0x1ac) == 0x1ac, "UnkCreateEffect_l15439c layout");
-
-struct UnkCreateScene_l15439c {
-    u8 pad_0x0[0x50];
-    void* scene;  // 0x50
-};
-
-struct UnkCreateOwner_l15439c {
-    u8 pad_0x0[0x1b5];
-    bool blocked;  // 0x1b5
-    u8 pad_0x1b6[0x72];
-    UnkCreateScene_l15439c* scene_holder;  // 0x228
-};
-
-struct UnkCreateComponent_l15439c {
-    u8 pad_0x0[0x30];
-    UnkCreateOwner_l15439c* owner;  // 0x30
-    u8 pad_0x38[0x8];
-    u32 field_0x40;
-    u8 pad_0x44[0x8];
-    f32 scale;  // 0x4c
-    u8 pad_0x50[0x50];
-    UnkCreateEffect_l15439c* current;  // 0xa0
-};
-static_assert(__builtin_offsetof(UnkCreateComponent_l15439c, current) == 0xa0, "UnkCreateComponent_l15439c layout");
 
 struct UnkCreateDesc_l15439c {
     u8 pad_0x0[0x10];

@@ -8,15 +8,9 @@
 #include "../../../game_s7/UnkIter.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CRntString.h"
+#include "game/UnkTimelineEntry_ovb0044.h"
 #include "game/UnkTimelineRun.h"
 #include "types.h"
-
-struct UnkTimelineEntry_ovb0044 {
-    void* vtable;
-    u64 id;     // 0x8
-    f32 start;  // 0x10
-    f32 end;    // 0x14
-};
 
 struct UnkTimelineEntries_ovb0044 : base::global::CRntVector<UnkTimelineEntry_ovb0044*> {
     UnkIter<UnkTimelineEntry_ovb0044*> begin() { return {data}; }

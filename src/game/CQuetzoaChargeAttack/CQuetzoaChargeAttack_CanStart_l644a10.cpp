@@ -9,12 +9,9 @@
 #include "base/reflection/UnkReflCast.h"
 #include "game/CAttack.h"
 #include "game/UnkActor.h"
+#include "game/UnkChargeVec_l644148.h"
 #include "game_s2/WeakHandle.h"
 #include "types.h"
-
-struct UnkChargeVec_l644148 {
-    f32 x, y, z;
-};
 
 struct UnkQuetzoaChargeAttack_l644148;
 

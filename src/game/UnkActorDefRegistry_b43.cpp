@@ -6,6 +6,10 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
+#include "game/UnkActorDefKey_b43a3.h"
+#include "game/UnkActorDef_b43a3.h"
+#include "game/UnkActorEntry_b43a3.h"
+#include "game/UnkActorWithDef_b43a3.h"
 #include "types.h"
 
 struct UnkActor341;
@@ -14,29 +18,6 @@ void fn_7100232a48(UnkActor341* self);
 void fn_7100232654(UnkActor341* actor, void* payload);
 
 typedef u32 AliasU32_b43a3;
-
-struct UnkActorDefKey_b43a3 {
-    u8 pad_0x0[0x30];
-    u32 hash_lo;
-    u32 hash_hi;
-};
-
-struct UnkActorDef_b43a3 : base::reflection::ReflectedObject {
-    u8 pad_0x8[0x90];
-    UnkActorDefKey_b43a3* key;  // 0x98
-};
-
-struct UnkActorWithDef_b43a3 {
-    u8 pad_0x0[0x28];
-    UnkActorDef_b43a3* def;  // 0x28
-};
-
-struct UnkActorEntry_b43a3 {
-    UnkActor341* actor;
-    u32 field_0x8;
-    u8 active;
-    u64 payload;  // 0x10
-};
 
 struct UnkActorNode_b43a3 {
     UnkActorDefKey_b43a3* key;

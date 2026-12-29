@@ -8,6 +8,7 @@
 #include "base/global/CStrId.h"
 #include "game/CAnimationComponent.h"
 #include "game/CBossAIComponent.h"
+#include "game/UnkChannelMask_ovb0008.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkModeFlags.h"
 #include "game/UnkTU0.h"
@@ -79,11 +80,6 @@ struct UnkSetDoorStateEvent_lbd41bc {
     void AddEntity(CEntity* entity) { entities.PushBack(reinterpret_cast<const UnkEntitySlot_lbd41bc&>(entity)); }
 };
 static_assert(__builtin_offsetof(UnkSetDoorStateEvent_lbd41bc, entity_name) == 0x38, "layout");
-
-struct UnkChannelMask_ovb0008 {
-    u32 bits;
-    UnkChannelMask_ovb0008() { bits = 0; }
-};
 
 inline const UnkChannelMask_ovb0008& NoChannels_ovb0008() {
     static UnkChannelMask_ovb0008 s_none;

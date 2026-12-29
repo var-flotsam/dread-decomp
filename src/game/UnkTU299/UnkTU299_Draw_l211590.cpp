@@ -2,52 +2,19 @@
 // the shadows of the frame's lights rendered first and the graphics system's shadow scale set afterwards.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
+#include "game/UnkBoxPool_l20e56c.h"
 #include "game/UnkDrawItem_b260.h"
 #include "game/UnkDrawParent_b260.h"
+#include "game/UnkEntryPool_l20e56c.h"
 #include "game/UnkGlobal_710b372a98.h"
 #include "game/UnkItemList_b260.h"
+#include "game/UnkRenderer_l20e56c.h"
+#include "game/UnkSetup_l20e56c.h"
 #include "game/UnkTU167.h"
 #include "game/UnkXformNode.h"
 #include "types.h"
 
 using base::global::CRntVector;
-
-struct UnkSetup_l20e56c {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10();
-    virtual void vf_0x18();
-    virtual void Prepare(UnkDrawParent_b260* parent);                      // vf_0x20
-    virtual void Collect(UnkItemList_b260* list, void*** out, bool flag);  // vf_0x28
-};
-
-struct UnkRenderer_l20e56c {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10();
-    virtual void vf_0x18();
-    virtual void Draw(void* view, u64 a, void* b, f32 t, bool c, bool d, base::math::Vector3 v);  // vf_0x20
-    virtual void vf_0x28();
-    virtual void vf_0x30();
-    virtual void SetHandles(void** handles, u32 count);  // vf_0x38
-    virtual void SetEntries(void* entries, u32 count);   // vf_0x40
-    virtual void SetBoxes(void* boxes, u32 count);       // vf_0x48
-    virtual void Finish();                               // vf_0x50
-};
-
-// The pool of placed entries (src/game/UnkTU270/UnkTU270_Cull_l1ec218.cpp) as far as read here.
-struct UnkEntryPool_l20e56c {
-    u8 pad_0x0[0x5e9ac8];
-    void* seen;  // 0x5e9ac8: the entries seen from the view
-    u8 pad_0x5e9ad0[0xa8];
-    u32 seenCount;  // 0x5e9b78
-};
-
-struct UnkBoxPool_l20e56c {
-    u8 pad_0x0[0xa810];
-    u8 seen[0x1004];  // 0xa810
-    u32 seenCount;    // 0xb814
-};
 
 struct UnkBoundObj_l1ea1e8;
 

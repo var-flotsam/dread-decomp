@@ -19,6 +19,7 @@
 #include "game/UnkTU2577.h"
 #include "game/UnkTU2702.h"
 #include "game/UnkTU367.h"
+#include "game/UnkZiplineLinkTarget_b49.h"
 #include "game/behaviortree/CSetAnimDependsOnDirAction.h"
 #include "types.h"
 
@@ -36,11 +37,6 @@ bool fn_7100ee2bd8(UnkObjMgrB_b189* self, base::global::CRntVector<UnkRecB_b189*
 
 extern char g_unk_710164a4e8[];
 extern char g_unk_710164a4f0[];
-
-struct UnkZiplineLinkTarget_b49 {
-    u8 pad_0x0[0x10];
-    void* object;
-};
 
 // A sub-area record: its id comes first.
 struct UnkSabSubArea_l679410 {

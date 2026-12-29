@@ -2,6 +2,7 @@
 // queued meanwhile are applied and both queues are emptied.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
+#include "game/UnkHeldHandle.h"
 #include "game_s2/WeakHandle.h"
 #include "types.h"
 
@@ -9,22 +10,6 @@ struct UnkShapeGroup_ld47a40;
 
 void fn_7100c77fec(void* self, WeakHandle** ref);
 void fn_7100c783f8(void* self, WeakHandle** ref);
-
-struct UnkHeldHandle {
-    WeakHandle* ptr;
-
-    explicit UnkHeldHandle(WeakHandle* p) : ptr(p) {
-        if (p)
-            ++p->ref_count;
-    }
-    ~UnkHeldHandle() {
-        if (WeakHandle* p = ptr) {
-            if (--p->ref_count == 0)
-                p->vf_0x10();
-        }
-    }
-    UnkWeakTarget* Get() const { return ptr ? ptr->target : nullptr; }
-};
 
 using UnkHandleVector_lc78914 = base::global::CRntVector<WeakHandle*>;
 

@@ -9,6 +9,7 @@
 #include "base/math/UnkSegment2D.h"
 #include "base/math/Vector3.h"
 #include "game/UnkContact2D.h"
+#include "game/UnkUnit443Vec3.h"
 #include "game/malloc.h"
 #include "game_s2/UnkItem50.h"
 #include "types.h"
@@ -17,16 +18,6 @@ using base::math::CVector2D;
 using base::math::CVector3D;
 using base::math::Matrix44;
 using base::math::Vector3;
-
-struct UnkUnit443Vec3 {
-    f32 x;
-    f32 y;
-    f32 z;
-    UnkUnit443Vec3(f32 x_, f32 y_, f32 z_) : x(x_), y(y_), z(z_) {}
-    UnkUnit443Vec3(const UnkUnit443Vec3& o) : x(o.x), y(o.y), z(o.z) {}
-    UnkUnit443Vec3 operator*(f32 s) const { return UnkUnit443Vec3(x * s, y * s, z * s); }
-    UnkUnit443Vec3 operator+(const UnkUnit443Vec3& o) const { return UnkUnit443Vec3(x + o.x, y + o.y, z + o.z); }
-};
 
 struct UnkUnit443Self;
 struct UnkContact_710012be70;

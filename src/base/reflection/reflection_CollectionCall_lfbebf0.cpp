@@ -12,6 +12,8 @@
 #include "base/reflection/UnkReflCast.h"
 #include "base/reflection/UnkReflTypedPtr.h"
 #include "base/reflection/UnkReflValue.h"
+#include "game/UnkGameObjectTyped_ovb0115.h"
+#include "game/UnkLuaVisitor_ovb0016.h"
 #include "game/UnkReflValueArg.h"
 #include "game/lua_lib.h"
 #include "types.h"
@@ -36,11 +38,6 @@ extern CStrId g_unk_71729eff08 __attribute__((visibility("hidden")));  // remove
 extern CStrId g_unk_71729eff10 __attribute__((visibility("hidden")));  // clear
 extern CStrId g_unk_71729eff18 __attribute__((visibility("hidden")));  // the first iterator
 extern CStrId g_unk_71729eff20 __attribute__((visibility("hidden")));  // the last iterator
-
-struct UnkGameObjectTyped_ovb0115 {
-    char* type;
-    void* obj;
-};
 
 // A reflected value that is destroyed with its scope.
 struct UnkValue_lfbebf0 : UnkReflValue {
@@ -164,17 +161,6 @@ inline UnkValue_lfbebf0 ConstEnd_lfbebf0(const CCollectionType* collection, cons
     }
     return result;
 }
-
-// The unit's small stack visitor (vtable 0x7101cab628, address point 0x7101cab638), as in
-// src/script/lua_lib_PushTyped_A6_b72.cpp.
-struct UnkLuaVisitor_ovb0016 {
-    void** vtable;
-    u32 kind;
-    void* state;
-    s32 arg0;
-    s32 arg1;
-    s32 result;
-};
 
 static inline s32 PushTyped(void* state, UnkReflTypedPtr* value, s32 arg0, s32 arg1) {
     UnkLuaVisitor_ovb0016 v;

@@ -10,6 +10,7 @@
 #include "base/reflection/CClass.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
+#include "game/UnkResPathMapView.h"
 #include "game/UnkTU88.h"
 #include "types.h"
 
@@ -20,12 +21,6 @@ struct UnkResPathNode {
     StringPoolEntry* path;
     base::core::CAsset* resource;
     UnkResPathNode* next;
-};
-
-struct UnkResPathMapView {
-    void* field_0x0;
-    u32 count;
-    u32 modulus;
 };
 
 struct UnkResLoadPathMap {

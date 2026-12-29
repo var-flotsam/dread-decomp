@@ -11,6 +11,8 @@
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/CAbilityShinespark.h"
+#include "game/UnkBounds_ld47a40.h"
+#include "game/UnkPairTest_ld497b0.h"
 #include "game/UnkTU2506.h"
 #include "game/UnkTU2510.h"
 #include "game/UnkTU55.h"
@@ -45,15 +47,6 @@ void fn_7100d4a740(UnkPairRec_ovb0244* self, UnkWeakTarget* first, UnkWeakTarget
 UnkTargetArray_l9f0c34* fn_7100d4a544(UnkTargetArray_l9f0c34* self, const UnkTargetArray_l9f0c34* other);
 s32 fn_7100d35cfc(UnkDispatcher* self, UnkEvent_d35cfc* event);
 s32 fn_7100d35d98(UnkDispatcher* self, UnkEvent_d35cfc* event);
-
-struct UnkBounds_ld47a40 {
-    f32 min_x;
-    f32 min_y;
-    f32 max_x;
-    f32 max_y;
-
-    UnkBounds_ld47a40(const UnkBounds_ld47a40& o) : min_x(o.min_x), min_y(o.min_y), max_x(o.max_x), max_y(o.max_y) {}
-};
 
 // The empty result (game/logic/collision/UnkColliderResult.h).
 inline const UnkColliderResult& NoColliderResult() {
@@ -194,17 +187,6 @@ struct UnkPair_ld498fc {
     ~UnkPair_ld498fc() { reinterpret_cast<UnkContact_ld498fc*>(storage)->~UnkContact_ld498fc(); }
 };
 static_assert(sizeof(UnkPair_ld498fc) == 0x60, "UnkPair_ld498fc layout");
-
-// The pair test's settings, held by reference as a capturing lambda would.
-struct UnkPairTest_ld497b0 {
-    UnkShape_ld47a40*& shape;
-    u32& value;
-    u32& layers;
-    u16& flags;
-    f32& time;
-    const UnkBounds_ld47a40& bounds;
-    UnkWorld_ld47a40* world;
-};
 
 static inline UnkCollider_ld498fc* AsCollider(UnkShape_ld47a40* shape) {
     return reinterpret_cast<UnkCollider_ld498fc*>(shape);

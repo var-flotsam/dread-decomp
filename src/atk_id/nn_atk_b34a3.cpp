@@ -3,6 +3,7 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkAtkItemRefs.h"
 #include "game/UnkAtkLoader.h"
+#include "game/UnkAtkVoiceMix.h"
 #include "game/UnkTU2772.h"
 #include "game/UnkTU99.h"
 #include "types.h"
@@ -281,14 +282,6 @@ void fn_7101213f20(UnkAtkTaskManager* self, UnkAtkTask* task, void* a, void* b, 
 // fn_710123a690 says no): the value at +0x2c clamped to [-128, 128], the one at +0x30 to
 // [1/16, 16], the mix at +0x95, then fn_710122f9e0 and fn_710122faa0. Names are placeholders.
 struct UnkAtkVoiceOut;
-struct UnkAtkVoiceMix {
-    u8 field_0x0;
-    u16 field_0x2;
-    u16 field_0x4;
-    u16 field_0x6;
-    u16 field_0x8;
-    u16 field_0xa;
-};
 struct UnkAtkVoiceParams;
 struct UnkAtkVoice {
     u8 pad_0x0[0x20];

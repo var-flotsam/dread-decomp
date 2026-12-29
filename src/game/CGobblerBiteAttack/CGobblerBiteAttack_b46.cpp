@@ -3,15 +3,11 @@
 // own check (fn_710058033c) holds.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkActor.h"
+#include "game/UnkGobblerBiteAttack_b46a1.h"
 #include "types.h"
 #include "game/CAttack.h"
 
 struct UnkGobblerArg_b46a1;
-
-struct UnkGobblerBiteAttack_b46a1 {
-    void* vtable;
-    UnkActor* owner;
-};
 
 struct UnkSelf;
 bool fn_710058033c(UnkGobblerBiteAttack_b46a1* self);

@@ -6,12 +6,12 @@
 #include "base/global/timeline/TLayers.h"
 #include "base/math/Vector3.h"
 #include "game/UnkTimelineCalls.h"
+#include "game/UnkUnused_b59a4.h"
 #include "types.h"
 
 using base::math::Vector3;
 
 struct UnkBouncing_b59a4;
-struct UnkUnused_b59a4 : UnkLeftoverReg {};
 
 extern const u64 g_unk_710164a2a0;  // reached through the GOT
 extern const u64 g_unk_710164a298;  // reached through the GOT

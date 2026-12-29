@@ -6,6 +6,7 @@
 // original.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkResKey.h"
+#include "game/UnkResPathMapView.h"
 #include "game/UnkTU88.h"
 #include "types.h"
 
@@ -27,12 +28,6 @@ struct UnkResPathNode {
     StringPoolEntry* path;
     base::core::CAsset* resource;
     UnkResPathNode* next;
-};
-
-struct UnkResPathMapView {
-    void* field_0x0;
-    u32 count;
-    u32 modulus;
 };
 
 struct UnkResTypeNode {

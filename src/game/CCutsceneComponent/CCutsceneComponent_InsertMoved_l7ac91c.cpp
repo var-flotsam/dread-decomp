@@ -4,13 +4,8 @@
 #include "base/global/CRntVector.h"
 #include "base/global/CRntVectorInsertElement.h"
 #include "game/CCutsceneComponent.h"
+#include "game/UnkCutsceneEntry_A5_b68.h"
 #include "types.h"
-
-struct UnkCutsceneEntry_A5_b68 {
-    virtual void vf_0x0();
-    virtual ~UnkCutsceneEntry_A5_b68();
-    u8 pad_0x8[0x80];
-};
 
 // The entry's move constructor is known as a function only.
 static inline void ConstructElement(UnkCutsceneEntry_A5_b68* dst, UnkCutsceneEntry_A5_b68&& source) {

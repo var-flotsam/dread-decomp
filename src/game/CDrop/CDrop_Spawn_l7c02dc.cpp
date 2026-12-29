@@ -4,17 +4,11 @@
 #include "base/math/Vector3.h"
 #include "game/CCoreXAIComponent.h"
 #include "game/UnkDropSpawn_l7c02dc.h"
+#include "game/UnkDropVec3_b44a2.h"
 #include "game/UnkTU54.h"
 #include "types.h"
 
 using base::math::Vector3;
-
-// Copied member by member (the original loads and stores each component).
-struct UnkDropVec3_b44a2 {
-    f32 x, y, z;
-    UnkDropVec3_b44a2(f32 x_, f32 y_, f32 z_) : x(x_), y(y_), z(z_) {}
-    UnkDropVec3_b44a2(const UnkDropVec3_b44a2& o) : x(o.x), y(o.y), z(o.z) {}
-};
 
 __attribute__((visibility("hidden"))) extern const char g_unk_710164aaec[];
 

@@ -7,6 +7,8 @@
 #include "base/math/Matrix44.h"
 #include "base/color/CColor4F.h"
 #include "base/math/CVector4D.h"
+#include "game/UnkBoneArrayHolder.h"
+#include "game/UnkBone_0x98.h"
 #include "game/UnkSlots.h"
 #include "game/UnkSphere.h"
 #include "game/UnkTU218.h"
@@ -18,14 +20,6 @@
 using base::color::CColor4F;
 using base::math::CVector4D;
 
-struct UnkBone_0x98 {
-    UnkBone_0x98* parent;
-    u8 pad_0x8[0x8];
-    const base::math::Matrix44* matrix_0x10;
-    base::math::Matrix44 matrix;
-    u8 pad_0x58[0x40];
-};
-
 struct UnkBoneArrayTag;
 
 struct UnkBoneArray {
@@ -36,12 +30,6 @@ struct UnkBoneArray {
     };
     u8 pad_0x20[0x10];
     bool field_0x30;
-};
-
-struct UnkBoneArrayHolder {
-    u8 pad_0x0[0x80];
-    UnkBoneArray* bones;
-    base::math::Matrix44 matrix;
 };
 
 struct UnkBoneOwner {

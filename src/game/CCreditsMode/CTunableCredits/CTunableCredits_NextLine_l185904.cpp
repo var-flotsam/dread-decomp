@@ -5,7 +5,10 @@
 #include "../../../game_s7/UnkGuiS7.h"
 #include "base/math/IsNear.h"
 #include "game/CBossAIComponent.h"
+#include "game/CCreditsMode/UnkCreditsColor_ovb0070.h"
+#include "game/CCreditsMode/UnkCreditsRgb_ovb0070.h"
 #include "game/UnkGuiDisplayObject.h"
+#include "game/UnkGuiFrame.h"
 #include "game/UnkGuiFrames.h"
 #include "game/UnkGuiRoot.h"
 #include "game/UnkLanguageText.h"
@@ -19,22 +22,6 @@ struct UnkLayoutText;
 struct UnkCreditsLine;
 struct UnkCreditsStyle;
 struct UnkWideStr_7100067460;
-
-struct UnkGuiFrame {
-    u8 pad_0x0[0x8];
-    s32 key;
-    u8 pad_0xc[0x18];
-    f32 field_0x24;
-    f32 field_0x28;
-    f32 field_0x2c;
-    f32 field_0x30;
-    f32 field_0x34;
-    f32 field_0x38;
-    f32 field_0x3c;
-    f32 field_0x40;
-    u8 pad_0x44[0x4];
-};
-static_assert(sizeof(UnkGuiFrame) == 0x48, "UnkGuiFrame layout");
 
 // A credits text of the language singleton: the text and three flags.
 struct UnkCreditsText_l185904 {
@@ -86,23 +73,6 @@ struct UnkCreditsMode_l185904 {
     UnkCreditsLine_l185904* last;  // 0xc8
 };
 static_assert(__builtin_offsetof(UnkCreditsMode_l185904, last) == 0xc8, "placeholder layout");
-
-struct UnkCreditsRgb_ovb0070 {
-    f32 r, g, b;
-    // Copied component by component.
-    void Set(const UnkCreditsRgb_ovb0070& o) {
-        r = o.r;
-        g = o.g;
-        b = o.b;
-    }
-};
-
-struct UnkCreditsColor_ovb0070 {
-    UnkCreditsRgb_ovb0070 rgb;
-    f32 a;
-    UnkCreditsColor_ovb0070(UnkCreditsRgb_ovb0070 rgb_, f32 a_) : rgb(rgb_), a(a_) {}
-    UnkCreditsColor_ovb0070(f32 r, f32 g, f32 b, f32 a_) : rgb{r, g, b}, a(a_) {}
-};
 
 #define HIDDEN __attribute__((visibility("hidden")))
 extern const s32 g_unk_7101647918[] HIDDEN;  // the screen's height in pixels, by resolution

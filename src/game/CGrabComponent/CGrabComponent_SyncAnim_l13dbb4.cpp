@@ -10,6 +10,8 @@
 #include "game/CAnimationComponent.h"
 #include "game/CGrabComponent.h"
 #include "game/UnkAnimationComponent.h"
+#include "game/UnkGrabActor_l13dbb4.h"
+#include "game/UnkGrabLink_l13dbb4.h"
 #include "types.h"
 
 using base::global::CStrId;
@@ -18,16 +20,6 @@ using unk_static_init::HeaderIds;
 
 void fn_71011781f4(UnkAnimationComponent* self, u64 key, bool flag);
 void fn_7101178274(UnkAnimationComponent* self, u64 key);
-
-struct UnkGrabActor_l13dbb4 {
-    u8 pad_0x0[0x220];
-    UnkAnimationComponent* animation;  // 0x220
-};
-
-struct UnkGrabLink_l13dbb4 {
-    u8 pad_0x0[0x10];
-    UnkGrabActor_l13dbb4* target;  // 0x10
-};
 
 struct UnkGrabComponent_l13dbb4 {
     u8 pad_0x0[0x30];

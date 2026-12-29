@@ -6,10 +6,10 @@
 #include "base/global/CStrId.h"
 #include "base/spatial/COBox2D.h"
 #include "game/UnkSetStatus.h"
+#include "game/UnkUpdateFn.h"
 #include "game/UnkValueHolder.h"
 #include "game/UnkValueType.h"
 #include "types.h"
-#include "UnkLeftoverReg.h"
 
 using base::global::CStrId;
 
@@ -27,8 +27,6 @@ struct UnkValueArg_c1334c {
         return *reinterpret_cast<const T*>(this);
     }
 };
-
-struct UnkUpdateFn : UnkLeftoverReg {};
 
 // FromValue: the update function gets the new value instead of the field.
 template <u32 Offset, void (*Update)(UnkUpdateFn, const CStrId*, void*), bool FromValue = false>

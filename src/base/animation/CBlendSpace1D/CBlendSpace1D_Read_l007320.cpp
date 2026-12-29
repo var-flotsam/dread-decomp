@@ -6,6 +6,7 @@
 #include <memory>
 
 #include "../../../game_s7/UnkIter.h"
+#include "base/animation/UnkBlendStaticZero13.h"
 #include "base/global/CRntFile.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkClassGetters.h"
@@ -16,11 +17,6 @@
 __attribute__((visibility("hidden"))) extern base::reflection::CClass g_unk_7101d4bc00;
 
 // A zero whose constructor isn't constexpr, so the static is guarded.
-struct UnkBlendStaticZero13 {
-    u32 value;
-    UnkBlendStaticZero13() : value(0) {}
-};
-
 inline const UnkBlendStaticZero13& UnkBlendStaticZero() {
     static UnkBlendStaticZero13 s_value asm("g_unk_7101d4bbd8");
     return s_value;

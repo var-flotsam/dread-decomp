@@ -10,6 +10,7 @@
 #include "base/reflection/UnkReflValue.h"
 #include "game/CLogicCamera.h"
 #include "game/UnkCameraCallbackBase_ovb0070.h"
+#include "game/UnkCountedCamera_ovb0070.h"
 #include "game/UnkTU341.h"
 #include "types.h"
 
@@ -18,10 +19,6 @@ using base::reflection::UnkReflValue;
 struct UnkEnumType;
 UnkEnumType* fn_71010510b4();
 base::CountedRef* fn_7101052314(base::CountedRef* self, const base::CountedRef* other);
-
-struct UnkCountedCamera_ovb0070 : base::RefCounted {
-    void* field_0x10;
-};
 
 struct UnkCameraRef_ovb0070 {
     UnkCountedCamera_ovb0070* ptr;

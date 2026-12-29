@@ -13,7 +13,12 @@
 #include "game/CUsableComponent.h"
 #include "game/UnkBreakableTarget.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkPartList_la7d13c.h"
+#include "game/UnkPart_la7d13c.h"
+#include "game/UnkRecordArray_la7d13c.h"
 #include "game/UnkRenderManager.h"
+#include "game/UnkSubAreaManager_la7d13c.h"
+#include "game/UnkSwitchable_la7d13c.h"
 #include "game/UnkTU0.h"
 #include "game/UnkTU2577.h"
 #include "game/UnkTU2611.h"
@@ -29,35 +34,9 @@ struct UnkScenarioKey_ovb0032;
 struct UnkScenarioLayer_ovb0032;
 struct UnkSubArea;
 
-struct UnkSwitchable_la7d13c {
-    void** vtable;
-    void vf_0x168(bool on) {
-        reinterpret_cast<void (*)(UnkSwitchable_la7d13c*, bool)>(vtable[0x168 / 8])(this, on);
-    }
-};
-
 // A record as this function reads it: its sub-area id first.
 struct UnkGeneratorRecordView_la7d13c {
     CStrId id;
-};
-
-struct UnkRecordArray_la7d13c {
-    UnkGeneratorRecord_ovb0120* data;
-    u32 count;
-};
-
-struct UnkSubAreaManager_la7d13c {
-    u8 pad_0x0[0x860];
-    UnkRecordArray_la7d13c records;  // 0x860
-};
-
-// What a scenario layer holds under a key: 0x40-byte parts.
-struct UnkPart_la7d13c {
-    u8 bytes[0x40];
-};
-struct UnkPartList_la7d13c {
-    UnkPart_la7d13c* data;
-    u32 count;
 };
 
 // A generator property: its name id first.

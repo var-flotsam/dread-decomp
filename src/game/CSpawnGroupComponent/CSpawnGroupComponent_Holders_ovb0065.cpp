@@ -24,6 +24,8 @@
 #include "game/CPickableComponent.h"
 #include "game/CScenario.h"
 #include "game/CSpawnGroupComponent.h"
+#include "game/UnkCollectList_ovb0065.h"
+#include "game/UnkCollectList_ovb0065Node.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkRefObj_c3.h"
 #include "game/UnkRef_c3.h"
@@ -214,36 +216,6 @@ void fn_710111952c(const u64* id, base::global::CRntVector<UnkSpawnGroupHolders_
 // object (+0x8) that fills a temporary list (vtable g_unk_7101a32680, nodes from the default
 // allocator with flags 0x13) through fn_710111b230, frees it again and returns an empty value, as
 // fn_71011199cc (CSpawnGroupComponent_Collect_b51.cpp) does. Names and layouts are placeholders.
-
-struct UnkCollectList_ovb0065Node {
-    u64 value;
-    UnkCollectList_ovb0065Node* next;
-};
-
-struct UnkCollectList_ovb0065 : base::UnkVtableList<UnkCollectList_ovb0065Node> {
-    using Node = UnkCollectList_ovb0065Node;
-
-    UnkCollectList_ovb0065() {
-        vtable = reinterpret_cast<char*>(g_unk_7101a32680) + 0x10;
-        count = 0;
-        head = nullptr;
-        tail = nullptr;
-        allocator = GetDefaultAllocator();
-        flags = 0x13;
-    }
-    ~UnkCollectList_ovb0065() {
-        vtable = reinterpret_cast<char*>(g_unk_7101a32680) + 0x10;
-        Node* n = head;
-        if (!n)
-            return;
-        base::IAllocator* a = allocator;
-        while (n) {
-            Node* next = n->next;
-            a->Free(n);
-            n = next;
-        }
-    }
-};
 
 struct UnkComponent_71011199cc;
 struct UnkList_71011199cc;

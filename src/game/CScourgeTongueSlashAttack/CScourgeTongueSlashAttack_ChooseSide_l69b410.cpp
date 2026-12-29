@@ -10,6 +10,7 @@
 #include "game/CScourgeTongueSlashAttack.h"
 #include "game/UnkActionSend.h"
 #include "game/UnkActor.h"
+#include "game/UnkScourgeEventId_l69bc90.h"
 #include "game/UnkTileOutline.h"
 #include "game/UnkXformNode.h"
 #include "types.h"
@@ -35,11 +36,6 @@ struct UnkScourgeTongueSlash_l69b410 {
     UnkActor* owner;  // 0x8
     u8 pad_0x10[0x28];
     s32 side;  // 0x38
-};
-
-struct UnkScourgeEventId_l69bc90 {
-    u8 pad_0x0[0x30];
-    u64 id;  // 0x30
 };
 
 // The actions of the three sides (0, 2 and 1).

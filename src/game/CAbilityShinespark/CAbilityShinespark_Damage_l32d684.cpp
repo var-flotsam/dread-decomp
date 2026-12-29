@@ -17,6 +17,7 @@
 #include "game/CLifeComponent.h"
 #include "game/CMovementComponent.h"
 #include "game/UnkActor.h"
+#include "game/UnkBounce_l33c500.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkGameManagerIdTable.h"
 #include "game/UnkMovementVec_71010d08d4.h"
@@ -40,7 +41,6 @@ struct UnkWeaponHolder_l9315b4;
 UnkWeaponHolder_l9315b4* fn_710032df00(UnkActor* actor);
 struct UnkSwarmTunables_l748424;
 f32 fn_71007376d8(UnkSwarmTunables_l748424* swarm);
-struct UnkBounce_l33c500;
 void fn_710094b028(UnkBounce_l33c500* bounce, f32 value);
 void fn_710094ac50(UnkBounce_l33c500* bounce, f32 value);
 struct UnkHitAbility_l136bb4;
@@ -148,12 +148,6 @@ struct UnkActorEventsVtable_l32d684 {
 };
 struct UnkActorEvents_l32d684 {
     UnkActorEventsVtable_l32d684* vtable;
-};
-
-// The movement an actor has at +0x210.
-struct UnkBounce_l33c500 {
-    u8 pad_0x0[0x7c];
-    f32 field_0x7c;
 };
 
 struct UnkMovementState_l32d684 {

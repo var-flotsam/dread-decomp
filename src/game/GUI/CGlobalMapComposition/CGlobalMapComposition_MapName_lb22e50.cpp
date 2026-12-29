@@ -20,6 +20,7 @@
 #include "base/UnkCountedArray.h"
 #include "game/GUI/CAmiiboComposition.h"
 #include "game/GUI/CGlobalMapComposition.h"
+#include "game/GUI/UnkTravelPair_lb2788c.h"
 #include "game/sound/SGUISoundEventsSelector.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkGuiDisplayObject.h"
@@ -395,11 +396,6 @@ void fn_7100b27e10(UnkGlobalMapView_b27e10* self, f32 dt) {
     }
 }
 
-// What the attached object is told: a value and a zero word (as CGlobalMapComposition_TravelLine_lb2788c.cpp has it).
-struct UnkTravelPair_lb2788c {
-    u32 first;
-    u32 second;
-};
 void fn_71011f9254(UnkGuiDisplayObject* self, const UnkTravelPair_lb2788c& value);
 
 struct UnkMapArea_lb29530 {

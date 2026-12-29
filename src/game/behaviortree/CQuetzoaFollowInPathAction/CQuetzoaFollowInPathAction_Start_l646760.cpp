@@ -5,8 +5,12 @@
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/CQuetzoaAIComponent.h"
+#include "game/UnkQuetzoaAI_l646760.h"
+#include "game/UnkQuetzoaPos_A3_b76.h"
+#include "game/UnkQuetzoaVec_A3_b76.h"
 #include "game/UnkXformNode.h"
 #include "game/behaviortree/CBehavior.h"
+#include "game/behaviortree/UnkQuetzoaFollowInPath_l646760.h"
 #include "game_s2/UnkParams.h"
 #include "reflected/CAIGotoPointNavigationState/SPointTarget.h"
 #include "types.h"
@@ -15,43 +19,12 @@ using base::reflection::CType;
 using base::reflection::ReflectedObject;
 using base::reflection::UnkReflValue;
 
-// As src/game/CQuetzoaAIComponent/CQuetzoaAIComponent_Dodge_A3_b76.cpp declares them.
-struct UnkQuetzoaPos_A3_b76 {
-    alignas(8) u32 v[4];  // 16 bytes: shares the name's slot and keeps its own place
-    UnkQuetzoaPos_A3_b76(u32 x, u32 y, u32 z) {
-        v[0] = x;
-        v[1] = y;
-        v[2] = z;
-    }
-};
-
-// Returned in memory: the type is not trivially copyable.
-// 16 bytes: the original keeps its slot above the position's.
-struct UnkQuetzoaVec_A3_b76 {
-    f32 x, y, z;
-    u32 unk_0xc;
-    UnkQuetzoaVec_A3_b76() = default;
-    UnkQuetzoaVec_A3_b76(const UnkQuetzoaVec_A3_b76& o) : x(o.x), y(o.y), z(o.z) {}
-    UnkQuetzoaVec_A3_b76& operator=(const UnkQuetzoaVec_A3_b76& o) {
-        x = o.x;
-        y = o.y;
-        z = o.z;
-        return *this;
-    }
-};
-
 struct UnkQuetzoaDodgeAI_A3_b76;
 
 extern void* g_unk_7101a25b60[];
 
-struct UnkQuetzoaFollowInPath_l646760;
 void fn_71006469ac(UnkQuetzoaFollowInPath_l646760* self);
 void fn_7100647090(UnkQuetzoaFollowInPath_l646760* self);
-
-struct UnkQuetzoaAI_l646760 {
-    u8 pad_0x0[0x14ae8];
-    bool following;  // 0x14ae8
-};
 
 bool fn_710064ac98(UnkQuetzoaAI_l646760* ai);
 
@@ -62,15 +35,6 @@ struct UnkQuetzoaOwner_l646760 {
     ReflectedObject* ai;  // 0x240
     u8 pad_0x248[0x298 - 0x248];
     void* navigation;  // 0x298
-};
-
-struct UnkQuetzoaFollowInPath_l646760 {
-    u8 pad_0x0[0x18];
-    UnkQuetzoaOwner_l646760* owner;  // 0x18
-    u8 pad_0x20[0xc];
-    f32 distance;  // 0x2c
-    f32 facing;    // 0x30
-    bool arrived;  // 0x34
 };
 
 struct UnkGotoPoint_l646760 {

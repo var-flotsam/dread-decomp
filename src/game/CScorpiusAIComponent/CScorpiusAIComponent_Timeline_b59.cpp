@@ -7,6 +7,8 @@
 #include "../../game_s2/UnkSpitSend.h"
 #include "game/CScorpiusAIComponent.h"
 #include "game/UnkActor.h"
+#include "game/UnkScorpiusAIVtbl_b59a4.h"
+#include "game/UnkScorpiusAI_b59a4.h"
 #include "game/UnkTimelineCalls.h"
 #include "types.h"
 
@@ -14,22 +16,6 @@ struct UnkScorpiusKey_b59a4;
 extern UnkScorpiusKey_b59a4 g_unk_710164a560;  // reached through the GOT
 extern UnkScorpiusKey_b59a4 g_unk_710164a568;  // reached through the GOT
 extern UnkScorpiusKey_b59a4 g_unk_71727041f8 __attribute__((visibility("hidden")));
-
-struct UnkScorpiusAI_b59a4;
-struct UnkScorpiusAIVtbl_b59a4 {
-    void* slots[0x518 / 8];
-    void (*vf_0x518)(UnkScorpiusAI_b59a4* self);
-};
-
-struct UnkScorpiusAI_b59a4 {
-    UnkScorpiusAIVtbl_b59a4* vtable;
-    u8 pad_0x8[0x28];
-    UnkActor* owner;
-    u8 pad_0x38[0x14cc0 - 0x38];
-    bool field_0x14cc0;
-    u8 pad_0x14cc1[0x14cd4 - 0x14cc1];
-    u32 field_0x14cd4;
-};
 
 void fn_7100696b48(UnkScorpiusAI_b59a4* self) {
     self->field_0x14cc0 = true;

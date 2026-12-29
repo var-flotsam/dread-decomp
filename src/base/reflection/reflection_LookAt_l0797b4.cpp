@@ -2,22 +2,9 @@
 // rotation onto the side, up and backward axes times the translation by minus the eye).
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/Matrix44.h"
+#include "game/UnkMatrix44_197.h"
+#include "game/UnkVec3_197.h"
 #include "types.h"
-
-struct UnkVec3_197 {
-    f32 x, y, z;
-};
-
-// The matrix as the callers have it (src/base/UnkUnit197/UnkUnit197.cpp).
-struct UnkMatrix44_197 {
-    f32 m[16];
-
-    UnkMatrix44_197& operator=(const UnkMatrix44_197& other) {
-        for (u32 i = 0; i < 16; ++i)
-            m[i] = other.m[i];
-        return *this;
-    }
-};
 
 // The product (fn_71000127c8), returned as the callers' matrix type.
 using UnkMatrixProductFn_l0797b4 = UnkMatrix44_197 (*)(const base::math::Matrix44&, const base::math::Matrix44&);

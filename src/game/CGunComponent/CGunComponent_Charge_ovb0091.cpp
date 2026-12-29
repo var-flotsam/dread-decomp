@@ -19,9 +19,11 @@
 #include "game/CInventoryComponent.h"
 #include "game/CSamusModelUpdaterComponent.h"
 #include "game/UnkAnimationComponent.h"
+#include "game/UnkChargeTimes_ovb0091.h"
 #include "game/UnkGameBlackboard.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkGameManagerIdTable.h"
+#include "game/UnkGunReleaseArgs_ovb0091.h"
 #include "game/UnkItemProperties.h"
 #include "game/UnkTU1501.h"
 #include "game/UnkTU2553.h"
@@ -158,11 +160,6 @@ static inline R VCall(T* object, u32 offset, A... args) {
     return (*reinterpret_cast<Fn**>(object))[offset / 8](object, args...);
 }
 
-struct UnkChargeTimes_ovb0091 {
-    u32 unk_0x0;
-    f32 start;  // 0x4
-    f32 full;   // 0x8
-};
 const UnkChargeTimes_ovb0091* GetGunModeParamsFromTunable(s32 mode);
 bool fn_710113db74(void* object);
 void fn_710083a034(UnkGun_ovb0091* self, bool flag, bool now);
@@ -172,11 +169,6 @@ void fn_710083c17c(UnkGun_ovb0091* self);
 // base::global::CRntVector<void*>::GrowAt, out of line.
 void** fn_7100841e10(base::global::CRntVector<void*>* self, u32 index);
 
-struct UnkGunReleaseArgs_ovb0091 {
-    s32 mode;
-    bool full;
-    bool field_0x5;
-};
 struct UnkSecondaryGun_l83b83c;  // the gun it adds (CGunComponent_AddSecondary_l83b83c.cpp)
 UnkSecondaryGun_l83b83c* CGunComponent_CreateGunByTypeNameAndAddToSlot(char* self, const char* a, const char* b, const char* c, f32 value, const char* d,
                    const char* e, const char* f, const char* g, const char* h, s32 i, s32 j);

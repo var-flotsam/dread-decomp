@@ -7,18 +7,11 @@
 #include "base/UnkPlayingRef_ovb0074.h"
 #include "base/global/CRntVector.h"
 #include "base/snd/CSoundSystem.h"
+#include "game/UnkPlayingSound_ovb0074.h"
 #include "game/UnkTU101.h"
 #include "game/UnkTU23.h"
 #include "base/snd/SoundHandle.h"
 #include "types.h"
-
-// As src/base/snd/CSoundSystem/CSoundSystem_Groups_ovb0074.cpp defines them.
-struct UnkPlayingSound_ovb0074 {
-    u8 pad_0x0[0xd8];
-    u32 variant;  // 0xd8
-    u8 pad_0xdc[0x11b - 0xdc];
-    bool field_0x11b;
-};
 
 struct UnkPlayingHandle_ovb0074 {
     UnkPlayingRef_ovb0074* ref;

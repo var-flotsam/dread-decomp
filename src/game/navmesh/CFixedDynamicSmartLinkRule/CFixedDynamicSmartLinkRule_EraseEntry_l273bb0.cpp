@@ -6,6 +6,7 @@
 
 #include "UnkNavRuleValues_A1_b75.h"
 #include "game/navmesh/CFixedDynamicSmartLinkRule.h"
+#include "game/navmesh/UnkSmartLinkEntryArray.h"
 #include "types.h"
 
 struct UnkSmartLinkEntry {
@@ -21,13 +22,6 @@ struct UnkSmartLinkEntry {
           field_0xc(o.field_0xc),
           field_0x10(static_cast<base::global::CRntVector<navmesh::UnkNavRuleValue_A1_b75>&&>(o.field_0x10)),
           field_0x38(o.field_0x38) {}
-};
-
-struct UnkSmartLinkEntryArray {
-    UnkSmartLinkEntry* data;
-    u32 count;
-    u32 capacity;
-    u32 step;
 };
 
 // Destroys the entry at `index` and moves the later ones down.

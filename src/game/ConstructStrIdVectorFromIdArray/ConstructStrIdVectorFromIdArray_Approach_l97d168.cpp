@@ -11,9 +11,13 @@
 #include "game/CInventoryComponent.h"
 #include "game/CSamusGrappleMovementState.h"
 #include "game/CSamusMagnetGloveMovementState/CParams.h"
+#include "game/UnkAirMoveState_B71a6.h"
 #include "game/UnkAirRequest_B71a6.h"
 #include "game/UnkGameBlackboard.h"
+#include "game/UnkGunSlot_l97e088.h"
+#include "game/UnkGun_l97e088.h"
 #include "game/UnkItemProperties.h"
+#include "game/UnkOwner_l97e088.h"
 #include "game/UnkTU1450.h"
 #include "game/UnkTU1461.h"
 #include "types.h"
@@ -45,12 +49,6 @@ struct UnkGrappleSetup_l97d168 {
     f32 field_0x10;
 };
 
-struct UnkAirMoveState_B71a6 {
-    void* vtable;
-    u8 pad_0x8[0x8];
-    s32 id;
-};
-
 struct UnkMovement_l97d168 {
     u8 pad_0x0[0x2d18];
     base::UnkCountedArray<UnkAirMoveState_B71a6*, 15> states;  // 0x2d18
@@ -69,21 +67,6 @@ struct UnkGrappleHolder_l97d168 {
 struct UnkMoveData_l97d168 {
     u8 pad_0x0[0x4];
     f32 matrix[3][4];
-};
-
-struct UnkGunSlot_l97e088 {
-    u8 pad_0x0[0x10];
-    UnkTarget1449* target;
-};
-
-struct UnkGun_l97e088 {
-    u8 pad_0x0[0x1888];
-    UnkGunSlot_l97e088* slot;
-};
-
-struct UnkOwner_l97e088 {
-    u8 pad_0x0[0x270];
-    UnkInventory* inventory;
 };
 
 struct UnkHandler_l97e088;

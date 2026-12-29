@@ -9,44 +9,13 @@
 #include "game/CAnimationComponent.h"
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkGameManagerIdTable.h"
+#include "game/UnkGroundRequestBase_l99db00.h"
+#include "game/UnkGroundRequest_l99db00.h"
+#include "game/UnkGroundSpeed_l99db00.h"
+#include "game/UnkGroundTrack_l99db00.h"
 #include "game/UnkTU1455.h"
 #include "game/UnkTU1730.h"
 #include "types.h"
-
-struct UnkGroundRequestBase_l99db00 {
-    void* vtable;
-    UnkGroundRequestBase_l99db00() { vtable = g_unk_7101a22cb8 + 2; }
-};
-
-// The request's speed: x the facing speed.
-struct UnkGroundSpeed_l99db00 {
-    f32 x;
-    f32 y;
-};
-
-struct UnkGroundRequest_l99db00 : UnkGroundRequestBase_l99db00 {
-    ActionInsertRequest params;    // 0x8
-    u32 mode;                      // 0x38
-    UnkGroundSpeed_l99db00 speed;  // 0x3c
-    u32 field_0x44;
-
-    UnkGroundRequest_l99db00(const ActionBlendTime& time, const AnimTimeRef& start)
-        : params(time, start, base::global::timeline::AllLayers().bits) {
-        mode = 3;
-        speed = UnkGroundSpeed_l99db00();
-        field_0x44 = 0;
-        vtable = g_unk_7101a22ce8 + 0x10;
-    }
-};
-static_assert(__builtin_offsetof(UnkGroundRequest_l99db00, mode) == 0x38, "layout");
-
-// The track that fills the request in.
-struct UnkGroundTrack_l99db00 {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10();
-    virtual void vf_0x18(ActionInsertRequest* params);
-};
 
 struct UnkAimMode_l98f63c {
     u8 pad_0x0[0x10];

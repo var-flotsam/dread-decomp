@@ -7,6 +7,7 @@
 #include "base/global/CRntSmallDictionary.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
+#include "game/UnkCollector_l2a18ac.h"
 #include "game/UnkNavMeshCell.h"
 #include "game/UnkTU108.h"
 #include "game/navmesh/CNavMesh.h"
@@ -57,11 +58,6 @@ struct UnkGenerator_l2a1bbc {
 static_assert(__builtin_offsetof(UnkGenerator_l2a1bbc, key_lists) == 0x310, "UnkGenerator_l2a1bbc layout");
 
 struct UnkGenerator_l2a18ac;
-
-// What the trackers are handed to: the generator.
-struct UnkCollector_l2a18ac {
-    UnkGenerator_l2a18ac* generator;
-};
 
 inline UnkKeyLists_l2a1bbc& KeyLists_l2a1bbc(UnkGenerator_l2a18ac* g) {
     return reinterpret_cast<UnkGenerator_l2a1bbc*>(g)->key_lists;

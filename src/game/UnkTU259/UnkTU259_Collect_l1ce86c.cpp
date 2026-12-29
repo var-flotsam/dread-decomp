@@ -3,19 +3,11 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/CVector.h"
 #include "game/UnkDrawGather259.h"
+#include "game/UnkPackKind_ovb0262k.h"
+#include "game/UnkPackSource_ovb0262k.h"
 #include "types.h"
 
 using base::math::CVector3D;
-
-struct UnkPackKind_ovb0262k {
-    u8 pad_0x0[8];
-    u32 kind;  // 0x8
-};
-
-struct UnkPackSource_ovb0262k {
-    u8 pad_0x0[0x40];
-    u32 bits;  // 0x40
-};
 
 struct UnkPackContext_ovb0262k {
     u8 pad_0x0[0x1c];

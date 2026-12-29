@@ -18,6 +18,7 @@
 #include "game/UnkContactSink.h"
 #include "game/UnkLocalQuery.h"
 #include "game/UnkNoContext.h"
+#include "game/UnkPlacement2D.h"
 #include "game/UnkTU2509.h"
 #include "game/UnkTU54.h"
 #include "game/UnkXformNode.h"
@@ -119,16 +120,6 @@ UnkColliderResult fn_7100d53b2c(UnkShapeTester_A5_b68* self, const UnkContactSpa
                          UnkContactSink* sink, const CVector3D* offset, u16 flags);
 UnkColliderResult fn_7100d54020(UnkNoContext, UnkContactPoint point, UnkShape* a, void* ta, UnkShape* b, void* tb,
                          UnkContactSink* sink, const CVector3D* offset, void* extra, u16 flags);
-
-// The 2D placement of an oriented shape (at +0xa8): its oriented box, base::spatial::COBox2D (the
-// position, the rotation (cos, sin, -sin, cos) for the angle plus a stored offset, the size, that
-// offset and the angle). src/engine/SystemStartup.cpp calls it UnkOrientedBox2D. The original copies
-// it member by member (a plain copy of the box compiles to other code).
-struct UnkPlacement2D : base::spatial::COBox2D {
-    UnkPlacement2D(const UnkPlacement2D& o)
-        : COBox2D{{o.center.x, o.center.y}, {o.axis_x.x, o.axis_x.y}, {o.axis_y.x, o.axis_y.y},
-                  {o.size.x, o.size.y}, o.offset, o.angle} {}
-};
 
 // CVector3D is an aggregate; the original builds these through a constructor (the components are
 // all computed before any is stored).

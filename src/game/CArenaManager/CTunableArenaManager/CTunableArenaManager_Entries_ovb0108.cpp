@@ -14,6 +14,11 @@
 #include "base/reflection/ReflectedAttributes.h"
 #include "game/CAbilityShinespark.h"
 #include "game/CArenaManager/CTunableArenaManager.h"
+#include "game/CArenaManager/UnkArenaEntry_ovb0108.h"
+#include "game/CArenaManager/UnkArenaItemDef_ovb0108.h"
+#include "game/CArenaManager/UnkArenaRefArray_ovb0108.h"
+#include "game/CArenaManager/UnkArenaRefObj_ovb0108.h"
+#include "game/CArenaManager/UnkArenaRefPtr_ovb0108.h"
 #include "game/CBlackboard.h"
 #include "game/CScenario.h"
 #include "game/CSpawnGroupComponent.h"
@@ -25,67 +30,6 @@
 
 #include "../../../game_s7/UnkIter.h"
 #include "game/UnkTypedValue.h"
-
-// An intrusively refcounted object.
-struct UnkArenaItemDef_ovb0108;
-struct UnkArenaRefObj_ovb0108 {
-    virtual void vf_0x0();
-    virtual ~UnkArenaRefObj_ovb0108();
-    s32 ref_count;
-    UnkArenaItemDef_ovb0108* def;  // 0x10
-};
-
-struct UnkArenaRefPtr_ovb0108 {
-    UnkArenaRefObj_ovb0108* ptr;
-
-    UnkArenaRefPtr_ovb0108(const UnkArenaRefPtr_ovb0108& other) : ptr(other.ptr) {
-        if (ptr)
-            ++ptr->ref_count;
-    }
-    ~UnkArenaRefPtr_ovb0108() {
-        if (UnkArenaRefObj_ovb0108* p = ptr) {
-            if (--p->ref_count == 0)
-                delete p;
-        }
-    }
-};
-
-struct UnkArenaRefArray_ovb0108 {
-    UnkArenaRefPtr_ovb0108* data;
-    u32 count;
-    u32 capacity;
-    u8 unk_0x10[0x10];
-    base::IAllocator* allocator;  // 0x20
-
-    UnkArenaRefPtr_ovb0108* begin() { return data; }
-    UnkArenaRefPtr_ovb0108* end() { return data + count; }
-
-    ~UnkArenaRefArray_ovb0108() {
-        if (data) {
-            if (count) {
-                u64 i = 0;
-                do {
-                    data[i].~UnkArenaRefPtr_ovb0108();
-                } while (++i < count);
-            }
-            count = 0;
-            allocator->Free(data);
-            capacity = 0;
-        }
-    }
-};
-
-struct UnkArenaEntry_ovb0108 {
-    base::UnkStrIdMember field_0x0;
-    UnkArenaRefArray_ovb0108 field_0x8;
-    base::UnkStrIdMember field_0x30;
-    base::UnkRefPtrMember field_0x38;
-    bool all_dead;  // 0x40
-    u8 unk_0x41[0xf];
-    base::UnkStrIdMember field_0x50;
-    UnkOwnedStrIdTable field_0x58;
-};
-static_assert(sizeof(UnkArenaEntry_ovb0108) == 0x80, "UnkArenaEntry_ovb0108 layout");
 
 __attribute__((flatten)) void CArenaManager_DestroyArenaEntry(char* self) {
     reinterpret_cast<UnkArenaEntry_ovb0108*>(self)->~UnkArenaEntry_ovb0108();
@@ -170,11 +114,6 @@ void fn_7100e14ec0(UnkArenaEntries_ovb0108* self, const CStrId& key) {
 struct UnkArenaItemName_ovb0108 {
     u8 unk_0x0[0x30];
     CStrId name;  // 0x30
-};
-
-struct UnkArenaItemDef_ovb0108 {
-    u8 unk_0x0[0x30];
-    UnkArenaItemName_ovb0108* name;  // 0x30
 };
 
 UnkArenaItemDef_ovb0108* fn_7100e15bb0(UnkArenaEntry_ovb0108* self, const CStrId& name);

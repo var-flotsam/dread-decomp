@@ -7,6 +7,7 @@
 #include "base/global/timeline/TLayers.h"
 #include "game/ActionInsertRequest.h"
 #include "game/UnkGameManagerIdTable.h"
+#include "game/UnkStandState_ovb0103.h"
 #include "types.h"
 
 using base::global::CStrId;
@@ -15,17 +16,7 @@ struct UnkMove_b152;
 struct UnkRequest_7101176ea8;
 bool fn_71009e8218(UnkMove_b152* self, const UnkRequest_7101176ea8* request, bool flag);
 
-struct UnkStandOwner_ovb0103;
 struct UnkStandMovement_ovb0103;
-struct UnkStandState_ovb0103 {
-    u8 pad_0x0[0x30];
-    UnkStandOwner_ovb0103* owner;  // 0x30
-    UnkStandMovement_ovb0103* movement;  // 0x38
-    u8 pad_0x40[0x194 - 0x40];
-    f32 field_0x194;
-    u8 pad_0x198[0x1a0 - 0x198];
-    f32 field_0x1a0;
-};
 
 // The id table's two slots this unit reads, which the shared layout does not name.
 struct UnkStandIds_l9b4688 {

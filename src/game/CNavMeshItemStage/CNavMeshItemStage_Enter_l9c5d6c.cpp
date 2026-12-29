@@ -6,6 +6,10 @@
 #include "base/global/CStrId.h"
 #include "game/CBossAIComponent.h"
 #include "game/CNavMeshItemStage.h"
+#include "game/CNavMeshItemStage/Array.h"
+#include "game/CNavMeshItemStage/Item.h"
+#include "game/CNavMeshItemStage/Link.h"
+#include "game/CNavMeshItemStage/PathRecord.h"
 #include "game/UnkNavMeshCell.h"
 #include "game/UnkNavMeshManager.h"
 #include "game/UnkTU364.h"
@@ -23,22 +27,6 @@ struct UnkOwner_71002b3828;
 namespace navmesh_item_stage {
 
 using base::global::CStrId;
-
-// A growable array as it is walked here.
-template <class T>
-struct Array {
-    T* data;
-    u32 count;
-    u32 capacity;
-    u32 step;
-    bool grow_on_access;
-    u32 flags;
-    base::IAllocator* allocator;
-
-    T* begin() const { return data; }
-    T* end() const { return data + count; }
-    T& At(u32 index) const { return data[index]; }
-};
 
 template <class V>
 struct NamedEntry;
@@ -75,13 +63,6 @@ struct NamedArrays {
         return found != EndValue() ? found : nullptr;
     }
 };
-
-// One path record; the groups track the part after its first word.
-struct PathRecord {
-    u64 field_0x0;
-    u8 data[0x100];
-};
-static_assert(sizeof(PathRecord) == 0x108, "PathRecord layout");
 
 // Path records by name; it owns its arrays.
 struct RecordMap : NamedArrays<Array<PathRecord>> {
@@ -154,10 +135,6 @@ struct LinkTarget {
     Named* object;
 };
 
-struct Link {
-    u8 pad_0x0[0x40];
-};
-
 struct Owner {
     u8 pad_0x0[0x18];
     Named* named;
@@ -169,11 +146,6 @@ struct Owner {
     Array<Link> links;  // 0x188
 };
 static_assert(__builtin_offsetof(Owner, links) == 0x188, "Owner layout");
-
-struct Item {
-    u8 pad_0x0[0xc8];
-    Array<u16> cells;  // the mesh cells it covers
-};
 
 struct Stage {
     u8 pad_0x0[0x8];

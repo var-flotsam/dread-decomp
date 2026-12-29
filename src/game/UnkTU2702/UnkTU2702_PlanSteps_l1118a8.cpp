@@ -9,6 +9,7 @@
 #include "base/math/CVector.h"
 #include "base/math/Matrix44.h"
 #include "game/CEnemyMovement.h"
+#include "game/UnkAIPathFollower.h"
 #include "game/UnkAIPathSearch.h"
 #include "game/UnkObject_0x100.h"
 #include "game/UnkTU2523.h"
@@ -16,15 +17,6 @@
 
 using base::math::CVector2D;
 using base::math::CVector3D;
-
-struct UnkAIPathFollower {
-    u8 pad_0x0[0x8];
-    u32 count;
-    u8 pad_0xc[0x20];
-    u8 flag;
-
-    bool IsReady() const { return count != (u32)((count != 0) & !flag); }
-};
 
 struct UnkNavRecord_l1118a8 {
     u8 pad_0x0[0x10];

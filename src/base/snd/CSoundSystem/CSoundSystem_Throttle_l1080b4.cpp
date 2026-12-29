@@ -7,16 +7,12 @@
 #include "base/snd/SoundHandle.h"
 #include "base/snd/SoundSlot.h"
 #include "base/snd/UnkSoundVoiceDesc.h"
+#include "game/UnkFrameTimer_l1080b4.h"
 #include "game/UnkTU0.h"
 #include "game/UnkTU101.h"
 #include "types.h"
 
 using base::snd::SoundHandle;
-
-struct UnkFrameTimer_l1080b4 {
-    u8 pad_0x0[0x2c];
-    f32 time;  // 0x2c
-};
 
 struct UnkSoundSystemThrottle_l1080b4 {
     void** vtable;

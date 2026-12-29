@@ -5,6 +5,7 @@
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/CCharClassPoisonFlyAIComponent.h"
+#include "game/UnkMarkArray_b256.h"
 #include "game/UnkTU958.h"
 #include "game/UnkTUProperty.h"
 #include "game_s2/WeakHandle.h"
@@ -26,16 +27,6 @@ struct UnkMark_b256 {
         if (handle && --handle->ref_count == 0)
             handle->vf_0x10();
     }
-};
-
-struct UnkMarkArray_b256 {
-    UnkMark_b256* data;
-    u32 count;
-    u32 capacity;
-    u32 step;
-    bool field_0x14;
-    u32 flags;
-    base::IAllocator* allocator;
 };
 
 void fn_710063cb28(UnkMarkArray_b256* self, u32 n) {

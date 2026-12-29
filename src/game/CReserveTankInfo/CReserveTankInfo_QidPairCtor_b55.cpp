@@ -14,7 +14,7 @@
 extern char g_unk_7101caa520[];
 extern char g_unk_7101caa5c0[];
 
-struct UnkDef_7100fc4b34;  // src/game_s7/fn_7100fc4b34.cpp
+struct UnkDef_7100fc4b34;
 
 // The view of a definition this file uses.
 struct UnkDefView_b55 : GameBBPropDef {

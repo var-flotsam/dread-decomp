@@ -3,6 +3,7 @@
 // enabled logic shape.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CLogicShapeComponent.h"
+#include "game/UnkCollector_l2a18ac.h"
 #include "game/navmesh/CNavMesh.h"
 #include "types.h"
 #include "base/reflection/CClass.h"
@@ -15,11 +16,6 @@
 #include "game/UnkTU365.h"
 
 struct UnkGenerator_l2a18ac;
-
-// What the trackers are handed to: the generator.
-struct UnkCollector_l2a18ac {
-    UnkGenerator_l2a18ac* generator;
-};
 
 struct UnkNavTablesE5a0;
 void fn_71002a1bbc(UnkCollector_l2a18ac* self, void* item);

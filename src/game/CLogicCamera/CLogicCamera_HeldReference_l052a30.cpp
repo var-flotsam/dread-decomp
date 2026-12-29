@@ -9,16 +9,13 @@
 #include "base/reflection/UnkReflCast.h"
 #include "base/reflection/UnkReflTypedPtr.h"
 #include "base/reflection/UnkReflValue.h"
+#include "game/UnkCountedCamera_ovb0070.h"
 #include "game_s2/WeakHandle.h"
 
 using namespace base::reflection;
 
 // CLogicCamera's class (initialised by CLogicCamera::refl_GetClass).
 extern char g_unk_71729fe020[] __attribute__((visibility("hidden")));
-
-struct UnkCountedCamera_ovb0070 : base::RefCounted {
-    void* field_0x10;
-};
 
 struct UnkCameraRef_ovb0070 {
     UnkCountedCamera_ovb0070* ptr;

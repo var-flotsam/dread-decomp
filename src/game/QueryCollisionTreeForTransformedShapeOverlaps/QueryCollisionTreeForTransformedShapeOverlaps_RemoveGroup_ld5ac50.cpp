@@ -5,11 +5,10 @@
 #include "base/UnkCountedArray.h"
 #include "game/UnkTU2178.h"
 #include "game/UnkTU2510.h"
+#include "game/UnkTrackedEntry.h"
 #include "game_s2/WeakHandle.h"
 #include "types.h"
 
-// A tracked object's record: the object it stands for is `key`.
-struct UnkTrackedEntry { void* vt; u32 refCount; u32 pad; void* key; };
 struct UnkSet {
     void* vt;
     UnkTrackedEntry** slots;

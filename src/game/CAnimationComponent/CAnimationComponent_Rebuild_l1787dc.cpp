@@ -7,36 +7,13 @@
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/CAnimationComponent.h"
+#include "game/UnkAnimResRef_b52.h"
 #include "game/UnkAssetRef_117d4d0.h"
 #include "game/UnkCountedRef_l2a6d38.h"
 #include "game/UnkTU365.h"
 #include "types.h"
 
 const base::reflection::CClass* fn_71011abbd4();  // CCharClass::refl_GetClass
-
-// A counted reference whose move constructor starts empty and takes a new reference to the other's
-// resource (the other keeps its own until it is destroyed).
-struct UnkAnimResRef_b52 {
-    base::core::CAsset* ptr;
-
-    UnkAnimResRef_b52(UnkAnimResRef_b52&& other) {
-        ptr = nullptr;
-        if (ptr != other.ptr) {
-            base::core::CAsset* p = other.ptr;
-            if (p)
-                ++p->ref_count;
-            base::core::CAsset* old = ptr;
-            if (old && --old->ref_count == 0)
-                fn_710001737c(old);
-            ptr = p;
-        }
-    }
-    ~UnkAnimResRef_b52() {
-        base::core::CAsset* p = ptr;
-        if (p && --p->ref_count == 0)
-            fn_710001737c(p);
-    }
-};
 
 void fn_710117c430(UnkAssetRef_117d4d0* first, UnkAssetRef_117d4d0* last, UnkSortCmp compare);
 void fn_7101178b00(UnkAnimationComponent* self, bool sync, f32 time);

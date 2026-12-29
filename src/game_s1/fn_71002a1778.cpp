@@ -7,12 +7,8 @@
 
 #include "base/global/CRntVector.h"
 #include "game/UnkObject_0x100.h"
+#include "game/UnkWordObject.h"
 #include "types.h"
-
-struct UnkWordObject {
-    u32 field_0x0;
-    UnkObject_0x100 object;
-};
 
 __attribute__((flatten)) void fn_71002a1778(base::global::CRntVector<UnkWordObject>* self, const UnkWordObject* value) {
     self->PushBackCopy(*value);

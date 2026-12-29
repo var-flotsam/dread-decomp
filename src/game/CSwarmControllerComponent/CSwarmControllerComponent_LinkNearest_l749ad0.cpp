@@ -3,15 +3,10 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntSmallDictionary.h"
 #include "base/math/CVector.h"
+#include "game/UnkSwarmPair_ovb6.h"
 #include "types.h"
 
 using base::math::CVector3D;
-
-// A path point: its path's index and its own index in the path.
-struct UnkSwarmPair_ovb6 {
-    u32 a;
-    u32 b;
-};
 
 using UnkSwarmWordsAndPairs_ovb6 = base::global::CRntSmallDictionary<UnkSwarmPair_ovb6, u32>;
 using UnkSwarmPairs2_ovb6 = base::global::CRntSmallDictionary<UnkSwarmPair_ovb6, UnkSwarmPair_ovb6>;

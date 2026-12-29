@@ -10,6 +10,7 @@
 #include "game/ActionInsertRequest.h"
 #include "game/UnkActor.h"
 #include "game/UnkMatrix44_7100078c9c.h"
+#include "game/UnkMovementParams_l978740.h"
 #include "game/UnkTU54.h"
 #include "game/UnkXformNode.h"
 #include "types.h"
@@ -17,10 +18,6 @@
 using base::math::CVector2D;
 using base::math::CVector3D;
 using base::math::Vector3;
-
-struct UnkMovementParams_l978740 {
-    u32 values[23];
-};
 
 struct UnkMovementState_l978740 {
     f32 scale;                          // 0x0

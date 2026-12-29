@@ -20,6 +20,7 @@
 #include "game/UnkCollisionShape.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkManager_71726af468.h"
+#include "game/UnkSonarBounds_la0fbd8.h"
 #include "game/UnkTU108.h"
 #include "game/UnkTU2509.h"
 #include "game/UnkTU2510.h"
@@ -194,15 +195,6 @@ struct UnkMtx44;
 struct UnkCollisionContainer_l864e34;
 bool fn_7100864e34(UnkCollisionContainer_l864e34* self, u32 mask, UnkShape* shape, const UnkMtx44* xf, void* filter,
                    u32 flags);
-
-// The bounds of the actor's collision, returned in memory.
-struct UnkSonarBounds_la0fbd8 {
-    f32 min_x, min_y;
-    f32 max_x, max_y;
-
-    UnkSonarBounds_la0fbd8(const UnkSonarBounds_la0fbd8& o)
-        : min_x(o.min_x), min_y(o.min_y), max_x(o.max_x), max_y(o.max_y) {}
-};
 
 struct UnkCastHitRef_l30d92c {
     WeakHandle* ptr;

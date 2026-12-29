@@ -10,6 +10,7 @@
 #include "game/UnkNavMeshManager.h"
 #include "game/UnkNavPathPoint.h"
 #include "game/UnkObject_0x100.h"
+#include "game/UnkSize2f.h"
 #include "game/UnkTU356.h"
 #include "game/UnkTU358.h"
 #include "game/navmesh/CNavMesh.h"
@@ -20,20 +21,11 @@ using base::math::CVector2D;
 
 struct UnkNavNodeHead;
 struct UnkNavSearchState;
-struct UnkSize2f;
 struct UnkTU356Node;
 struct UnkTU356Search;
 struct UnkUnit357Object;
 
 void fn_7100286298(UnkNavMeshQueryState* self, UnkNavPathNode* node, const CVector2D* from, const CVector2D* to);
-
-// The point a path crosses a cell side at.
-
-struct UnkSize2f {
-    f32 x, y;
-    UnkSize2f(f32 x, f32 y) : x(x), y(y) {}
-    UnkSize2f(const UnkSize2f& o) : x(o.x), y(o.y) {}
-};
 
 // A node's payload: copied with fn_71002b58c0, destroyed by the node's destructor.
 struct UnkNavNodeData_l283970 {

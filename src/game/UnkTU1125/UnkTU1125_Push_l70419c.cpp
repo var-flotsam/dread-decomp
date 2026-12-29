@@ -18,6 +18,7 @@
 #include "game/UnkTU2509.h"
 #include "game/UnkTU2510.h"
 #include "game/UnkTU365.h"
+#include "game/UnkUnit110Vec2.h"
 #include "game/logic/collision/CCollider.h"
 #include "game/logic/collision/UnkShapeQuery_d56604.h"
 #include "game/malloc.h"
@@ -38,14 +39,6 @@ struct UnkFlatVec_l70419c {
         y = o.y;
         return *this;
     }
-};
-
-struct UnkUnit110Vec2 {
-    f32 x;
-    f32 y;
-    UnkUnit110Vec2() {}
-    UnkUnit110Vec2(f32 x_, f32 y_) : x(x_), y(y_) {}
-    UnkUnit110Vec2(const UnkUnit110Vec2& o) : x(o.x), y(o.y) {}
 };
 
 struct UnkUnit110Segment;

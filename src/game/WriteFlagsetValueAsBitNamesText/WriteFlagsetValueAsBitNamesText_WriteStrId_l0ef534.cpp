@@ -8,17 +8,13 @@
 #include "base/reflection/ReflectedAttributes.h"
 #include "base/reflection/UnkReflCast.h"
 #include "base/reflection/UnkReflValue.h"
+#include "game/UnkTextWriter_b0166.h"
 #include "types.h"
 
 using base::global::CStrId;
 using base::reflection::CType;
 using base::reflection::UnkReflValue;
 using base::reflection::UnkTypedRef;
-
-struct UnkTextWriter_b0166 {
-    u8 unk_0x0[0xc];
-    char text[0x200];
-};
 
 UnkReflValue fn_710009da40(const CType* type, const UnkTypedRef* src, const CType* to);
 

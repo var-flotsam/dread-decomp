@@ -2,11 +2,8 @@
 // initialises it, move-assigns it into the slot and destroys it.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CShotManager/CTunableShotManager.h"
+#include "game/CShotManager/UnkSlot_0x40.h"
 #include "types.h"
-
-struct UnkSlot_0x40 {
-    u64 words[8];
-};
 
 void fn_7100eda600(UnkSlot_0x40* self);                             // constructor
 

@@ -10,6 +10,8 @@
 #include "game/CRinkaUnitComponent.h"
 #include "game/UnkFxObject_ovb0041.h"
 #include "game/UnkModelManager.h"
+#include "game/UnkRinkaEntry_ruc.h"
+#include "game/UnkRinkaUnitKind_ovb0090.h"
 #include "game/UnkSwitchObject.h"
 #include "game/UnkTU134.h"
 #include "game/UnkTU2704.h"
@@ -20,17 +22,7 @@
 
 using base::global::CFilePathStrId;
 
-struct UnkRinkaUnitKind_ovb0090 {
-    u8 pad_0x0[0x48];
-    s32 kind;  // 0x48: 0, 1 or 2 picks the a, b or c effect
-};
-
 const CFilePathStrId* CRinkaUnitComponent_GetSpawningLoopFxPath(UnkRinkaUnitKind_ovb0090* self);
-
-struct UnkRinkaEntry_ruc {
-    u8 pad_0x0[0x30];
-    u64 field_0x30;  // an effect name's hash
-};
 
 struct UnkRinkaControl_ovb0090;
 struct UnkRinkaControl_ruc;

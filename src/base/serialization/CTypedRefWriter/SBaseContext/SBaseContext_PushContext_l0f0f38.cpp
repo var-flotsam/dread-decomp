@@ -5,6 +5,7 @@
 #include <memory>
 #include <new>
 
+#include "base/UnkUnit94Holder.h"
 #include "base/global/CRntVector.h"
 #include "base/reflection/CClass.h"
 #include "base/reflection/CCollectionType.h"
@@ -25,17 +26,10 @@ using base::reflection::UnkReflValue;
 extern UnkReflType g_unk_7101d67ec0;  // SObjectContext's class descriptor
 extern UnkReflType g_unk_7101d68000;  // SCollectionContext's class descriptor
 
-// The caller's view of the stack and of a context (src/base/UnkUnit94/UnkUnit94_SetValue.cpp).
+// The caller's view of a context (src/base/UnkUnit94/UnkUnit94_SetValue.cpp).
 struct UnkUnit94Entry {
     u8 pad_0x0[0x8];
     UnkReflValue value;
-};
-
-struct UnkUnit94Holder {
-    u32 id;
-    u32 field_0x4;
-    u8 pad_0x8[0x5468 - 0x8];
-    bool field_0x5468;
 };
 
 // An empty reflected value of a given kind, destroyed with what it holds.

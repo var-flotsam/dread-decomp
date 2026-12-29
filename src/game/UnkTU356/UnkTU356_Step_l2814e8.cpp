@@ -7,6 +7,7 @@
 #include "game/InitNavQueryFromActor.h"
 #include "game/UnkNavMeshCell.h"
 #include "game/UnkNavPathNode.h"
+#include "game/UnkSize2f.h"
 #include "game/UnkTU356.h"
 #include "game/UnkTU367.h"
 #include "game/navmesh/CNavMesh.h"
@@ -22,12 +23,6 @@ struct UnkNavNodeHead;
 struct UnkTU356Search;
 struct UnkTU356Node;
 struct UnkNavOpenNode_l281838;
-
-struct UnkSize2f {
-    f32 x, y;
-    UnkSize2f(f32 x, f32 y) : x(x), y(y) {}
-    UnkSize2f(const UnkSize2f& o) : x(o.x), y(o.y) {}
-};
 
 typedef base::UnkCountedArray<UnkNavOpenNode_l281838*, 1200> UnkNavOpenList_l281838;
 

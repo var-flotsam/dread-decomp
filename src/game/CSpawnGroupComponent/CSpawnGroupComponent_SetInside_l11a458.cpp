@@ -7,40 +7,12 @@
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "game/CPickableComponent.h"
+#include "game/UnkCollectList_ovb0065.h"
+#include "game/UnkCollectList_ovb0065Node.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTU341.h"
 #include "game/UnkTU604.h"
 #include "types.h"
-
-struct UnkCollectList_ovb0065Node {
-    u64 value;
-    UnkCollectList_ovb0065Node* next;
-};
-
-struct UnkCollectList_ovb0065 : base::UnkVtableList<UnkCollectList_ovb0065Node> {
-    using Node = UnkCollectList_ovb0065Node;
-
-    UnkCollectList_ovb0065() {
-        vtable = reinterpret_cast<char*>(g_unk_7101a32680) + 0x10;
-        count = 0;
-        head = nullptr;
-        tail = nullptr;
-        allocator = GetDefaultAllocator();
-        flags = 0x13;
-    }
-    ~UnkCollectList_ovb0065() {
-        vtable = reinterpret_cast<char*>(g_unk_7101a32680) + 0x10;
-        Node* n = head;
-        if (!n)
-            return;
-        base::IAllocator* a = allocator;
-        while (n) {
-            Node* next = n->next;
-            a->Free(n);
-            n = next;
-        }
-    }
-};
 
 
 struct UnkSpawnGroupTrigger_ovb0065;

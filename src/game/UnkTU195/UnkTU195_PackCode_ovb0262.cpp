@@ -4,20 +4,12 @@
 // from a table indexed by half the (even) argument minus one.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/CVector.h"
+#include "game/UnkPackKind_ovb0262k.h"
+#include "game/UnkPackSource_ovb0262k.h"
 #include "types.h"
 
 extern "C" float sqrtf(float);
 extern const u32 g_unk_7101648094[] __attribute__((visibility("hidden")));
-
-struct UnkPackKind_ovb0262k {
-    u8 pad_0x0[8];
-    u32 kind;  // 0x8
-};
-
-struct UnkPackSource_ovb0262k {
-    u8 pad_0x0[0x40];
-    u32 bits;  // 0x40
-};
 
 struct UnkPackContext_ovb0262k {
     u8 pad_0x0[0x1c];

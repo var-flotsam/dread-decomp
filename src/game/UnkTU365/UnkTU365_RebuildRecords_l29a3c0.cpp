@@ -13,6 +13,8 @@
 #include "base/math/CVector.h"
 #include "game/CBreakableTileGroup.h"
 #include "game/CNavMeshItemComponent.h"
+#include "game/UnkNavRefreshEntry.h"
+#include "game/UnkNavRefreshList.h"
 #include "game/UnkObject_0x100.h"
 #include "game/UnkActor_l28a764.h"
 #include "game/UnkRenderManager.h"
@@ -22,6 +24,7 @@
 #include "game/UnkTU344.h"
 #include "game/UnkTU365.h"
 #include "game/UnkTU372.h"
+#include "game/UnkWordObject.h"
 #include "game/navmesh/CNavMesh.h"
 #include "game/navmesh/UnkNavMeshIdList.h"
 #include "game/navmesh/UnkNavResRef_b64a2.h"
@@ -58,11 +61,6 @@ void fn_710027fc88(UnkNavLoadRecordMaps* self, u32 capacity);
 void fn_710027fe8c(UnkIdMap<UnkOwnedList>* self, u32 capacity);
 void fn_71002aa0a4(UnkOuterTable_b0228* self, const UnkOuterTable_b0228* other);
 
-// A record with the id of what it belongs to.
-struct UnkWordObject {
-    u32 field_0x0;
-    UnkObject_0x100 object;
-};
 struct UnkLinkRecord_2a6f34;
 bool fn_71002a6f34(const UnkLinkRecord_2a6f34* a, const UnkLinkRecord_2a6f34* b);
 
@@ -296,17 +294,6 @@ struct UnkMesh_l29a3c0 {
 };
 static_assert(__builtin_offsetof(UnkMesh_l29a3c0, regions) == 0x3d8, "UnkMesh_l29a3c0 layout");
 
-// The registry fn_71009c0ba4 returns: an array of entries, each holding the object to refresh at +0x10.
-struct UnkNavRefreshEntry {
-    u8 pad_0x0[0x10];
-    void* object;
-};
-struct UnkNavRefreshList {
-    UnkNavRefreshEntry** data;
-    u32 count;
-    UnkNavRefreshEntry** begin() const { return data; }
-    UnkNavRefreshEntry** end() const { return data + count; }
-};
 void fn_71009c0eb0(UnkOwner* self, u32 stage);  // switches the item to a stage
 
 // The entity a navmesh item belongs to.

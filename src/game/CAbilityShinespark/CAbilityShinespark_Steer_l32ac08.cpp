@@ -3,24 +3,10 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/Vector3.h"
 #include "game/CAbilityShinespark.h"
+#include "game/UnkShinesparkInput.h"
+#include "game/UnkShinesparkMotion.h"
 #include "game/UnkTU2508.h"
 #include "types.h"
-
-struct UnkShinesparkMotion {
-    u8 pad_0x0[0x14];
-    base::math::Vector3 velocity;
-    u8 pad_0x20[0x30];
-    f32 field_0x50;
-};
-
-struct UnkShinesparkInput {
-    u8 pad_0x0[0x20];
-    f32 field_0x20;
-    f32 field_0x24;
-    u8 pad_0x28[0x4];
-    f32 field_0x2c;
-    f32 field_0x30;
-};
 
 __attribute__((visibility("hidden"))) extern const u8 g_unk_7101648eb8[];
 

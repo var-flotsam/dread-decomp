@@ -5,55 +5,14 @@
 #include "base/math/Matrix44.h"
 #include "game/CAbilityGhostAura.h"
 #include "game/UnkLavaDropsShape_A2_b71.h"
+#include "game/UnkScenarioBox_l7e3db8.h"
+#include "game/UnkScenarioContact_l7e3db8.h"
+#include "game/UnkScenarioShape_l7e3db8.h"
 #include "game/UnkTU2509.h"
 #include "game/UnkTU365.h"
 #include "game/logic/collision/CCollider.h"
 #include "game/logic/collision/UnkColliderResult.h"
 #include "types.h"
-
-// The contact a shape test reports (vtable g_unk_7101a22c60).
-struct UnkScenarioContact_l7e3db8 {
-    void** vtable;
-    s32 field_0x8;
-    f32 point[3];  // 0xc
-    u32 field_0x18;
-    u32 field_0x1c;
-    u32 field_0x20;
-    u32 field_0x24;
-    u32 field_0x28;
-    u32 field_0x2c;
-    u32 field_0x30;
-    u32 field_0x34;
-
-    UnkScenarioContact_l7e3db8()
-        : vtable(g_unk_7101a22c60 + 2), field_0x8(-1), point{}, field_0x18(0), field_0x1c(0), field_0x20(0),
-          field_0x24(0), field_0x28(0), field_0x2c(0), field_0x30(0), field_0x34(0) {}
-};
-
-struct UnkScenarioBox_l7e3db8 {
-    f32 min_x;
-    f32 min_y;
-    f32 max_x;
-    f32 max_y;
-};
-
-// A shape with its bounding box, brought up to date (vf_0x98) when it is stale.
-struct UnkScenarioShape_l7e3db8 {
-    void** vtable;
-    u8 pad_0x8[0x38];
-    UnkScenarioBox_l7e3db8 box;  // 0x40
-    u8 pad_0x50[0x10];
-    bool stale;  // 0x60
-    u8 pad_0x61[0xf7];
-    void* owner;  // 0x158
-
-    const UnkScenarioBox_l7e3db8& Bounds() {
-        if (stale)
-            reinterpret_cast<void (*)(UnkScenarioShape_l7e3db8*)>(vtable[0x98 / 8])(this);
-        return box;
-    }
-};
-static_assert(__builtin_offsetof(UnkScenarioShape_l7e3db8, owner) == 0x158, "layout");
 
 struct UnkScenarioComponent_l7e4c98 {
     u8 pad_0x0[0xf8];

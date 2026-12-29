@@ -15,6 +15,7 @@
 #include "game/UnkActor.h"
 #include "game/UnkAttack.h"
 #include "game/UnkManager_71726af468.h"
+#include "game/UnkPlasmaRayKey_ovb0126.h"
 #include "game/UnkTU1055.h"
 #include "game/behaviortree/CGoToSideAction.h"
 #include "game_s2/UnkParams.h"
@@ -155,9 +156,6 @@ void fn_71006b46c8(UnkPlasmaRayStop_ovb0126* self) {
 // src/game/behaviortree/CGoToSideAction/CGoToSideAction_Side_ovb0043.cpp builds one) toward the target's
 // side (the key g_unk_710164a6d0 when the target is to the left, g_unk_710164a6dc otherwise), called back
 // through fn_71006b6dc8 (src/game/CShelmitPlasmaRayAttack_b34/CShelmitPlasmaRayAttack_Nav_b65a4.cpp).
-struct UnkPlasmaRayKey_ovb0126 {
-    u8 bytes[12];
-};
 extern const UnkPlasmaRayKey_ovb0126 g_unk_710164a6d0 __attribute__((visibility("hidden")));
 extern const UnkPlasmaRayKey_ovb0126 g_unk_710164a6dc __attribute__((visibility("hidden")));
 struct UnkPlasmaRayAttack_b65a4;

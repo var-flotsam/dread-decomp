@@ -4,26 +4,13 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/Matrix44.h"
 #include "game/CChozoRobotSoldierCannonShotAttack.h"
+#include "game/UnkAimSample_b8fb48.h"
 #include "game/UnkTU54.h"
 #include "types.h"
 
 #include <new>
 
 struct UnkAimSamples_b8fb48;
-
-// One sample: the time and the bone's matrix.
-struct UnkAimSample_b8fb48 {
-    f32 time;
-    base::math::Matrix44 matrix;
-
-    explicit UnkAimSample_b8fb48(f32 t) : matrix() {
-        matrix.m[15] = 1.0f;
-        matrix.m[10] = 1.0f;
-        matrix.m[5] = 1.0f;
-        matrix.m[0] = 1.0f;
-        time = t;
-    }
-};
 
 struct UnkCannonSamples_l4674d8 {
     UnkAimSample_b8fb48* data;  // 0x0

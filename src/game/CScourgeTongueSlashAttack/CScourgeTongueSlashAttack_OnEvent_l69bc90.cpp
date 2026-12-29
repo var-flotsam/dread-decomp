@@ -4,12 +4,8 @@
 #include "../../game_s2/UnkSpitSend.h"
 #include "game/ActionInsertRequest.h"
 #include "game/CAnimationComponent.h"
+#include "game/UnkScourgeEventId_l69bc90.h"
 #include "types.h"
-
-struct UnkScourgeEventId_l69bc90 {
-    u8 pad_0x0[0x30];
-    u64 id;  // 0x30
-};
 
 struct UnkScourgeEventDef_l69bc90 {
     u8 pad_0x0[0x38];

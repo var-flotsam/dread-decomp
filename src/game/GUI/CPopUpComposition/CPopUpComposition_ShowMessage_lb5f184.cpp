@@ -9,6 +9,7 @@
 #include "game/GUI/CDisplayObjectContainer.h"
 #include "game/GUI/CLabel.h"
 #include "game/GUI/CPopUpComposition.h"
+#include "game/GUI/UnkPopUpService_b5fde0.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkGameManagerIdTable.h"
 #include "game/UnkGuiDisplayObject.h"
@@ -43,25 +44,6 @@ static inline const CRntString& IdString(const CStrId& id) {
     ++id.data->reads;
     return id.data->String();
 }
-
-// The game mode at the game manager's +0x498 (src/game/GUI/CPopUpComposition/fn_7100b5fde0.cpp).
-struct UnkPopUpService_b5fde0 {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10();
-    virtual void vf_0x18();
-    virtual void vf_0x20();
-    virtual void vf_0x28();
-    virtual void vf_0x30();
-    virtual void vf_0x38();
-    virtual void vf_0x40();
-    virtual void vf_0x48();
-    virtual void vf_0x50();
-    virtual void vf_0x58();
-    virtual void vf_0x60();
-    virtual bool vf_0x68();
-    virtual void vf_0x70();
-};
 
 // A string id that moves by taking the other's string, leaving it empty.
 struct UnkPopUpId_lb5f184 : StrIdBase {

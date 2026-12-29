@@ -15,6 +15,7 @@
 #include "game/ActionInsertRequest.h"
 #include "game/CAlternativeActionPlayerComponent.h"
 #include "game/CAnimationComponent.h"
+#include "game/UnkAltFlags_ovb0115.h"
 #include "game/UnkAnimationComponent.h"
 #include "types.h"
 
@@ -160,12 +161,6 @@ void fn_7100711c88(UnkAltActionAbort_ovb0115* self) {
     CAnimationComponent_SendActionRequestRecordToTrack(reinterpret_cast<UnkStruct_7101176ea8*>(self->owner->animation),
                   reinterpret_cast<const UnkRequest_7101176ea8*>(&request), 0xf4061ff25a2163d6);
 }
-
-// A request's flags (an 8-byte slot when built as a temporary).
-struct alignas(8) UnkAltFlags_ovb0115 {
-    u32 value;
-    UnkAltFlags_ovb0115() { value = 0; }
-};
 
 // An animation request with a name: an ActionInsertRequest's fields (spelled out, as fn_71007121e0 fills
 // them in) followed by the name.

@@ -13,6 +13,7 @@
 #include "base/reflection/UnkReflCast.h"
 #include "game/CChozoWarriorAttack.h"
 #include "game/UnkActor.h"
+#include "game/UnkWarriorAI.h"
 #include "types.h"
 #include "game/CChozoWarriorAIComponent.h"
 
@@ -22,10 +23,6 @@ using base::reflection::ReflectedObject;
 struct UnkGlaiveSpinAttack {
     u8 pad_0x0[0x8];
     UnkActor* owner;  // 0x8
-};
-
-struct UnkWarriorAI {
-    u8 pad_0x0[8];
 };
 
 

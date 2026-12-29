@@ -1,14 +1,11 @@
 // Unit 2565: builds the character table, a byte vector with the given growth step, allocator (the default one
 // when null) and allocation flags, filled from `chars`.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "game/UnkCharMap.h"
 #include "game/UnkTU2565.h"
 
 #include "base/global/CRntVector.h"
 #include "types.h"
-
-struct UnkCharMap : base::global::CRntVector<u8> {
-    UnkCharMap() = delete;
-};
 
 // CLEANUP(steering): barrier: keeps the step of the character pointer apart from the next load (no pre-indexed load)
 void fn_7100e768b0(UnkCharMap* self, const char* chars, u64 count, u32 step, base::IAllocator* allocator,

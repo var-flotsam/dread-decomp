@@ -5,6 +5,7 @@
 #include "base/global/CRntVector.h"
 #include "base/reflection.h"
 #include "base/reflection/CType.h"
+#include "base/reflection/UnkReflArgs_l095774.h"
 #include "base/reflection/UnkReflCast.h"
 #include "base/reflection/UnkReflValue.h"
 #include "types.h"
@@ -24,12 +25,6 @@ void fn_7100095ff4(Unk1_7100095ff4* self, u32 count);  // resizes the array
 struct UnkTypedRef_l095774 {
     const base::reflection::CType* type;
     const void* object;
-};
-
-// The call's arguments: an array of values and its length.
-struct UnkReflArgs_l095774 {
-    UnkReflValueElem_7100095acc* data;
-    u64 count;
 };
 
 // The values the call is made with; freed when done.

@@ -8,6 +8,7 @@
 #include "game/CGrabComponent.h"
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkMatrix4_b0233.h"
+#include "game/UnkTimelineEntry_ovb0044.h"
 #include "game/UnkTimelineRun.h"
 #include "game/UnkVec3fOps.h"
 #include "game/UnkXformNode.h"
@@ -18,13 +19,6 @@ struct CGrabComponent;
 struct UnkGrabTarget_l13cf3c;
 struct UnkMoveState_l9788f4;
 struct UnkMoveSource_l9788f4;
-
-struct UnkTimelineEntry_ovb0044 {
-    void* vtable;
-    u64 id;     // 0x8
-    f32 start;  // 0x10
-    f32 end;    // 0x14
-};
 
 // The animation, as far as its timeline entries.
 struct UnkAnimEntries_l13e31c {

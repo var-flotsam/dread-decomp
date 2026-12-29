@@ -11,6 +11,7 @@
 #include "game/CAnimationComponent.h"
 #include "game/CBossAIComponent.h"
 #include "game/UnkActor.h"
+#include "game/UnkCoreXLink_A2_b73.h"
 #include "game/UnkTU2702.h"
 #include "game_s2/WeakHandle.h"
 #include "types.h"
@@ -45,12 +46,6 @@ struct UnkCoreXFlags_A2_b73 {
 struct UnkCoreXShape_A2_b73 {
     u8 pad_0x0[0x50];
     UnkCoreXFlags_A2_b73* field_0x50;
-};
-
-struct UnkCoreXLink_A2_b73 {
-    u8 pad_0x0[0x8];
-    void* context;
-    void (*callback)();
 };
 
 using base::math::CVector3D;

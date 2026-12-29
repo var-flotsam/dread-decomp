@@ -1,6 +1,7 @@
 // nn::atk unit 2772: takes in a loaded group file: registers the files it embeds, then links the items it
 // lists; a group whose first file is not embedded has its items loaded one by one instead.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "game/UnkAtkIdRange.h"
 #include "game/UnkAtkLoader.h"
 #include "game/UnkTU2772.h"
 #include "types.h"
@@ -28,14 +29,6 @@ void fn_710120eee4(UnkAtkGroupReader_l21224c* reader, void* data);
 bool fn_710120efbc(UnkAtkGroupReader_l21224c* reader, UnkAtkGroupFile_l21224c* out, u32 index);
 u32 fn_710120f00c(UnkAtkGroupReader_l21224c* reader);
 bool fn_710120f024(UnkAtkGroupReader_l21224c* reader, UnkAtkGroupItem_l21224c* out, u32 index);
-
-struct UnkAtkIdRange {
-    u32 first;
-    u32 last;
-    u64 field_0x8;
-
-    UnkAtkIdRange() : first(0xffffffff), last(0xffffffff), field_0x8(0) {}
-};
 
 bool fn_7101206f40(UnkAtkArchive* archive, u32 id, UnkAtkIdRange* out);
 

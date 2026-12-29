@@ -3,19 +3,13 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "game/CBossAIComponent.h"
+#include "game/UnkMusicKind_l08cdc0.h"
 #include "game/sound/CMusicManager.h"
 #include "game/sound/CMusicManager/CTunableMusicManager.h"
 #include "game/UnkTU2636.h"
 #include "types.h"
 
 using base::global::CStrId;
-
-// A word taken by value; its copy constructor makes a caller pass a copy's address.
-struct UnkMusicKind_l08cdc0 {
-    u32 value;
-    UnkMusicKind_l08cdc0(u32 v) : value(v) {}
-    UnkMusicKind_l08cdc0(const UnkMusicKind_l08cdc0& other) : value(other.value) {}
-};
 
 __attribute__((visibility("hidden"))) extern const char* g_unk_7101cac1a0[8];
 void fn_7100fdbd98(void* manager, s32 slot, s32 kind, void* a, void* b, void* c, void* d);

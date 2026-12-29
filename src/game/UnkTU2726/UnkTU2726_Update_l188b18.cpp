@@ -2,6 +2,7 @@
 // game ticking while the menu opens and sets the player's highlight parameter for the renderer.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CAbilityEnergyWave.h"
+#include "game/UnkDropCameraVec3.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkGuiRoot.h"
 #include "game/UnkRenderManager.h"
@@ -16,12 +17,6 @@ struct UnkIngameMenu_l188b18;
 
 void fn_7100dad940(char* self, float delta);
 void fn_7101188c2c(UnkIngameMenu_l188b18* self, f32 dt);
-
-struct UnkDropCameraVec3 {
-    u32 x;
-    u32 y;
-    u32 z;
-};
 
 struct UnkIngameMenu_l188b18 {
     u8 pad_0x0[0x50];

@@ -2,6 +2,7 @@
 // transform. A hit is offered to the shape's filter, then reported to the sink at the shape's depth.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/spatial/COBox2D.h"
+#include "game/UnkPlacement2D.h"
 #include "game/UnkTU54.h"
 #include "game/UnkXformNode.h"
 #include "game/logic/collision/UnkShapeQuery_d56604.h"
@@ -66,13 +67,6 @@ inline UnkFlags_d56604 Report_d570cc(void* sink, const Vec3_d56604& point, const
     UnkFlags_d56604 reply = static_cast<UnkSweepSink_d570cc*>(sink)->vf_0x10(UnkSweepHit_d570cc(-1, point, contact, contact.flags | 8));
     return reply;
 }
-
-// The shape's oriented box, copied member by member.
-struct UnkPlacement2D : base::spatial::COBox2D {
-    UnkPlacement2D(const UnkPlacement2D& o)
-        : COBox2D{{o.center.x, o.center.y}, {o.axis_x.x, o.axis_x.y}, {o.axis_y.x, o.axis_y.y},
-                  {o.size.x, o.size.y}, o.offset, o.angle} {}
-};
 
 typedef UnkFlags_d56604 (*UnkShapeFilter_d570cc)(void* ctx, const UnkQueryBox* box, UnkShape40* shape, const UnkMtx34* xf,
                                                  UnkSweepContact_d570cc* contact);

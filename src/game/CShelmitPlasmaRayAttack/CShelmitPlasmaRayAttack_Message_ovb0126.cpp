@@ -8,6 +8,8 @@
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
+#include "game/UnkPlasmaRayAttack_ovb0126.h"
+#include "game/UnkPlasmaRayTarget_ovb0126.h"
 #include "types.h"
 
 using base::global::CStrId;
@@ -32,21 +34,6 @@ struct UnkPlasmaRayMessage_ovb0126 {
 struct UnkPlasmaRayOwner_ovb0126 {
     u8 pad_0x0[0x240];
     ReflectedObject* ai;
-};
-
-struct UnkPlasmaRayTarget_ovb0126 {
-    u8 pad_0x0[0x100];
-    u32 field_0x100;
-};
-
-struct UnkPlasmaRayAttack_ovb0126 {
-    u8 pad_0x0[0x8];
-    UnkPlasmaRayOwner_ovb0126* owner;
-    u8 pad_0x10[0x18];
-    UnkPlasmaRayTarget_ovb0126* target;  // 0x28
-    u32 state;  // 0x30
-    u8 pad_0x34[0xa8 - 0x34];
-    u32 field_0xa8;
 };
 
 bool fn_71006b5c00(UnkPlasmaRayAttack_ovb0126* self);

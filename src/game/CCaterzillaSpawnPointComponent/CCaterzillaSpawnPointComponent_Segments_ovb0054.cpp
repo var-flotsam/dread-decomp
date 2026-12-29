@@ -19,6 +19,9 @@
 #include "base/global/CRntVector.h"
 #include "base/math/CVector.h"
 #include "game/UnkActor.h"
+#include "game/UnkCaterzillaActor_ovb0054.h"
+#include "game/UnkCaterzillaLink_ovb0054.h"
+#include "game/UnkCaterzillaTargetRef_ovb0054.h"
 #include "game/UnkTU2523.h"
 #include "game/UnkTU2704.h"
 #include "game/UnkTU341.h"
@@ -166,40 +169,6 @@ void fn_7100a16170(UnkCaterzillaSpawnPoint_ovb0054* self) {
 
 using base::math::CVector2D;
 using base::math::CVector3D;
-
-struct UnkCaterzillaActor_ovb0054 {
-    u8 pad_0x0[0x44];
-    f32 x;  // 0x44
-    u8 pad_0x48[0xc];
-    f32 y;  // 0x54
-    u8 pad_0x58[0xc];
-    f32 z;  // 0x64
-};
-
-struct UnkCaterzillaTargetRef_ovb0054 {
-    u8 pad_0x0[0x10];
-    UnkCaterzillaActor_ovb0054* actor;  // 0x10
-};
-
-struct UnkCaterzillaLink_ovb0054 {
-    u8 pad_0x0[0x8];
-    u8 property[0x28];  // 0x8, a reflected property naming the actor
-    u32 state;          // 0x30
-    u8 pad_0x34[0x4];
-    UnkCaterzillaTargetRef_ovb0054* target;  // 0x38, a base::CountedRef
-
-    UnkCaterzillaTargetRef_ovb0054* Target() {
-        if (state == 1) {
-            {
-                UnkRefPtr ref = fn_710023b580(property);
-                fn_7100234f78(reinterpret_cast<base::CountedRef*>(&target),
-                              reinterpret_cast<const base::CountedRef*>(&ref));
-            }
-            state = 2;
-        }
-        return target;
-    }
-};
 
 struct UnkCaterzillaMode_ovb0054 {
     u8 pad_0x0[0x40];

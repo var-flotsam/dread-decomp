@@ -1,6 +1,8 @@
 // CCharClassBaseTriggerComponent's unit: replaces the trigger's collider with a new one shaped as an
 // axis-aligned box.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "game/Unk1_7100a48de8.h"
+#include "game/Unk2_7100a48de8.h"
 #include "game/logic/collision/CCollider.h"
 #include "types.h"
 #include "base/global/CStrId.h"
@@ -18,23 +20,6 @@ struct UnkLiquidPoolSet_ovb0075;
 namespace base::math { struct Vector3; }
 struct UnkTriggerCollider_b0058;
 
-// The trigger's collider: configured through its vtable.
-struct Unk2_7100a48de8 {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10();
-    virtual void vf_0x18();
-    virtual void vf_0x20();
-    virtual void vf_0x28();
-    virtual void vf_0x30(bool on);
-    virtual void vf_0x38();
-    virtual void vf_0x40();
-    virtual void vf_0x48();
-    virtual void vf_0x50();
-    virtual void vf_0x58();
-    virtual void vf_0x60(u32 value);
-};
-
 struct Unk0_7100a48de8 {
     u8 pad_0x0[0x30];
     base::global::CStrId field_0x30;  // 0x30
@@ -46,11 +31,6 @@ struct UnkTrigger_7100a48de8 {
     u8 pad_0x38[0x50];
     Unk2_7100a48de8* field_0x88;  // 0x88
     UnkCollisionShape* field_0x90;  // 0x90
-};
-
-struct Unk1_7100a48de8 {
-    base::math::CVector3D field_0x0;  // 0x0
-    base::math::CVector3D field_0xc;  // 0xc
 };
 
 static inline UnkManager_7100863a8c* Manager_7100a48de8() {

@@ -6,12 +6,10 @@
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/CChozoRobotSoldierCannonShotAttack.h"
+#include "game/UnkAimBlendSpace_b8fb48.h"
+#include "game/UnkAimSample_b8fb48.h"
 #include "game/UnkTU23.h"
 #include "types.h"
-
-struct UnkAimBlendSpace_b8fb48 {
-    virtual const base::reflection::CType* GetClass();
-};
 
 struct UnkAimAction_b8fb48 {
     u8 pad_0x0[0xc0];
@@ -24,20 +22,6 @@ struct UnkAimPose_b8fb48 {
 
     UnkAimPose_b8fb48() { fn_7100014d94(this, 0); }
     ~UnkAimPose_b8fb48() { fn_7100014e88(this); }
-};
-
-// One sample: the time and the bone's matrix.
-struct UnkAimSample_b8fb48 {
-    f32 time;
-    base::math::Matrix44 matrix;
-
-    explicit UnkAimSample_b8fb48(f32 t) : matrix() {
-        matrix.m[15] = 1.0f;
-        matrix.m[10] = 1.0f;
-        matrix.m[5] = 1.0f;
-        matrix.m[0] = 1.0f;
-        time = t;
-    }
 };
 
 struct UnkAimSamples_b8fb48 {

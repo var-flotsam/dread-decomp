@@ -12,6 +12,7 @@
 #include "game/CSpecialEnergyComponent.h"
 #include "game/GUI/CHUD.h"
 #include "game/GUI/CPopUpComposition.h"
+#include "game/GUI/UnkAeionIdList_ovb0017.h"
 #include "game/UnkGameBlackboard.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkGuiDisplayObject.h"
@@ -129,10 +130,6 @@ void CHUD_SendAeionRechargeIfNotFull(UnkHud_ovb0017* self) {
 struct UnkAeionIdEntry_ovb0017 {
     StringPoolEntry* id;
     u64 field_0x8;
-};
-struct UnkAeionIdList_ovb0017 {
-    UnkAeionIdEntry_ovb0017* data;
-    u32 count;
 };
 
 // A change to one of the Aeion ids resets the gauge; a change to ITEM_OPTIC_CAMOUFLAGE also stops
