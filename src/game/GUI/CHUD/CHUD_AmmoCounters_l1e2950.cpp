@@ -15,6 +15,7 @@
 #include "game/CInventoryComponent.h"
 #include "game/GUI/CHUD.h"
 #include "game/GUI/CLabel.h"
+#include "game/GUI/UnkListLink_l200790.h"
 #include "game/UnkGameBlackboard.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkGuiDisplayObject.h"
@@ -240,11 +241,6 @@ struct UnkNamedObject_l1e3ff0 {
     base::global::StringPoolEntry* name;  // 0x130
 };
 
-struct UnkChildLink_l1e3ff0 {
-    UnkGuiDisplayObject* child;
-    UnkChildLink_l1e3ff0* next;
-};
-
 // The player's life component.
 struct UnkLife_l1e3ff0 {
     u8 pad_0x0[0x54];
@@ -306,7 +302,7 @@ struct UnkHudVtable_l1e3ff0 {
 struct UnkHud_l1e3ff0 {
     UnkHudVtable_l1e3ff0* vtable;
     u8 pad_0x8[0x1c8];
-    UnkChildLink_l1e3ff0* children;  // 0x1d0
+    UnkListLink_l200790* children;  // 0x1d0
     u8 pad_0x1d8[0x59];
     bool energy_fill_pending;
     bool shown;
@@ -339,13 +335,13 @@ static inline UnkGameManagerMembers* Game() {
 bool fn_71011e3ff0(UnkHud_l1e3ff0* self) {
     UnkHud_2950* hud = reinterpret_cast<UnkHud_2950*>(self);
     fn_71011cdc30(reinterpret_cast<UnkGuiDisplayObject*>(self), true);
-    for (UnkChildLink_l1e3ff0* link = self->children; link; link = link->next) {
-        UnkGuiDisplayObject* child = link->child;
+    for (UnkListLink_l200790* link = self->children; link; link = link->next) {
+        UnkGuiDisplayObject* child = link->item;
         if (reinterpret_cast<UnkNamedObject_l1e3ff0*>(child)->name->Key() == 0x6b2c8fa02cae947e)
             SetColor(child, UnkColor_l1e3ff0(1.0f, 1.0f, 1.0f, 1.0f));
         else
             SetColor(child, UnkColor_l1e3ff0(1.0f, 1.0f, 1.0f, 1.0f));
-        fn_71011ce208(link->child, 0.25f);
+        fn_71011ce208(link->item, 0.25f);
     }
     self->shown = true;
     self->setting_up = true;

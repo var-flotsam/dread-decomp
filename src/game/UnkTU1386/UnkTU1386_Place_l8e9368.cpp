@@ -4,6 +4,7 @@
 #include "base/math/Matrix44.h"
 #include "base/global/CStrId.h"
 #include "game/CModelUpdaterComponent.h"
+#include "game/UnkActor.h"
 #include "game/UnkTU1382.h"
 #include "game/UnkTU251.h"
 #include "game/UnkSceneLight_0x140.h"
@@ -28,22 +29,14 @@ struct UnkPlaceInfo_l8e9368 {
     StringPoolEntry* frame;  // 0x10: a string id
 };
 
-struct UnkPlaceActor_l8e9368 {
-    u8 pad_0x0[0x38];
-    Transform xform;  // 0x38
-    u8 pad_0x94[0x228 - 0x94];
-    UnkEntity* model;  // 0x228
-};
-static_assert(__builtin_offsetof(UnkPlaceActor_l8e9368, model) == 0x228, "layout");
-
 struct UnkPlaceOffset_l8e9368 {
     f32 x, y, z;
 };
 
 struct UnkPlace_l8e9368 {
     u8 pad_0x0[0x8];
-    UnkPlaceInfo_l8e9368* info;    // 0x8
-    UnkPlaceActor_l8e9368* actor;  // 0x10
+    UnkPlaceInfo_l8e9368* info;  // 0x8
+    UnkActor* actor;             // 0x10
     u8 pad_0x18[0x48 - 0x18];
     UnkPlaceOffset_l8e9368 offset;  // 0x48
     u8 pad_0x54[0xb4 - 0x54];
@@ -92,15 +85,15 @@ static inline bool FrameOf(UnkEntity* model, u64 key, base::math::Matrix44* out)
 void fn_71008e9368(UnkPlace_l8e9368* self) {
     if (!self->info)
         return;
-    UnkPlaceActor_l8e9368* actor = self->actor;
+    UnkActor* actor = self->actor;
     if (!actor)
         return;
     UnkPlaceOffset_l8e9368 offset = self->offset;
     s32 kind = self->info->kind;
-    UnkVec3_b42 angle =AngleOf(Unscaled(actor->xform), kind);
+    UnkVec3_b42 angle = AngleOf(Unscaled(*reinterpret_cast<Transform*>(actor->field_0x38)), kind);
     StringPoolEntry* frame = self->info->frame;
     if (frame != &g_string_pool->empty) {
-        if (UnkEntity* model = self->actor->model) {
+        if (UnkEntity* model = static_cast<UnkEntity*>(self->actor->field_0x228)) {
             base::math::Matrix44 m;
             if (FrameOf(model, frame->Key(), &m)) {
                 Transform* xform = reinterpret_cast<Transform*>(&m);

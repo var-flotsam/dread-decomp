@@ -11,6 +11,7 @@
 #include "base/snd/SoundHandle.h"
 #include "game/CAbilityEnergyWave.h"
 #include "game/CAbilityLayout.h"
+#include "game/CharacterSweep.h"
 #include "game/UnkInputValueList_l872690.h"
 #include "types.h"
 
@@ -44,11 +45,6 @@ struct UnkBallSegment_l93db00 {
     f32 length;
 
     UnkBallSegment_l93db00() : from(), to(), length(-1.0f) {}
-};
-
-struct UnkBallCallback_l93db00 {
-    void* owner;
-    void (*fn)();
 };
 
 struct UnkBallMovement_l93db00 {
@@ -153,7 +149,7 @@ struct UnkBallMovement_l93db00 {
     bool field_0x25c0;
     CStrId spider_impulse_end_shake;  // 0x25c8
 
-    UnkBallCallback_l93db00 callback;  // 0x25d0
+    SweepCallback callback;  // 0x25d0
     void* field_0x25e0;
     f32 field_0x25e8;
     bool field_0x25ec;

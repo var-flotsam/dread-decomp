@@ -15,6 +15,7 @@
 #include "game/UnkTU2523.h"
 #include "game/UnkTU2553.h"
 #include "game/UnkTU2702.h"
+#include "reflected/CInputComponent.h"
 #include "types.h"
 #include "game_s2/UnkSpitAttack.h"
 #include "game_s2/UnkChozoCommanderAttack.h"
@@ -214,18 +215,13 @@ void fn_710033b99c(UnkSmAbility2_A2_b63* self, f32 dt) {
 struct UnkAbility;
 struct UnkAbilitySet;
 
-struct UnkSmFacing_A2_b63 {
-    u8 pad_0x0[0x9ec];
-    f32 x;
-    f32 y;
-};
 struct UnkSmFlagged_A2_b63 {
     u8 pad_0x0[0x3a8];
     bool flag;
 };
 struct UnkSmActor_A2_b63 {
     u8 pad_0x0[0x1d8];
-    UnkSmFacing_A2_b63* facing;
+    CInputComponent* facing;
     u8 pad_0x1e0[0x208 - 0x1e0];
     UnkSmFlagged_A2_b63* field_0x208;
     u8 pad_0x210[0x220 - 0x210];
@@ -254,9 +250,9 @@ void fn_7100328784(UnkSmAbility3_A2_b63* self, f32 dt) {
         UnkSmActor_A2_b63* actor = self->owner->actor;
         if (actor && fn_710117b348(actor->animation, fn_7100c0fe98()) && actor->field_0x208 &&
             actor->field_0x208->flag) {
-            UnkSmFacing_A2_b63* facing = actor->facing;
-            f32 x = facing->x;
-            f32 y = facing->y;
+            CInputComponent* facing = actor->facing;
+            f32 x = facing->move.direction.x;
+            f32 y = facing->move.direction.y;
             if (x * 0.0f + y * -1.0f >= 0.70710677f) {
                 UnkAbility* other =
                     fn_71003012f8(reinterpret_cast<UnkAbilitySet*>(self->owner), fn_710033b6a4());

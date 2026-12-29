@@ -12,6 +12,7 @@
 #include "game/UnkTU1450.h"
 #include "game/UnkTU1461.h"
 #include "game/UnkTurnTarget_l983970.h"
+#include "reflected/CInputComponent.h"
 #include "types.h"
 
 struct UnkGrappleTunable_l983e00 {
@@ -35,15 +36,9 @@ static inline const UnkGrappleTunable_l983e00& GrappleTunable() {
     return reinterpret_cast<const UnkGrappleTunable_l983e00&>(g_tunable_samus_grapple_movement_state);
 }
 
-struct UnkStick_l983e00 {
-    u8 pad_0x0[0x9ec];
-    f32 x;
-    f32 y;
-};
-
 struct UnkInputOwner_l983e00 {
     u8 pad_0x0[0x1d8];
-    UnkStick_l983e00* stick;
+    CInputComponent* stick;
 };
 
 struct UnkLink_l983e00 {
@@ -161,13 +156,13 @@ UnkAim_l983e00 fn_71009842e4(UnkGrapple_l983e00* self, const base::math::Vector3
 struct UnkTurnSelf_l98475c;
 void fn_710098475c(UnkTurnSelf_l98475c* self, void*, void*, UnkTurnTarget_l983970* target);
 
-static inline UnkStickState_l983e00 ReadStick(const UnkStick_l983e00* stick) {
+static inline UnkStickState_l983e00 ReadStick(const CInputComponent* stick) {
     UnkStickState_l983e00 state = {0, 0.0f, 0};
     if (stick) {
-        state.x = stick->x;
-        if (stick->y < -0.5f)
+        state.x = stick->move.direction.x;
+        if (stick->move.direction.y < -0.5f)
             state.direction = 2;
-        else if (stick->y > 0.5f)
+        else if (stick->move.direction.y > 0.5f)
             state.direction = 1;
     }
     return state;
@@ -209,7 +204,7 @@ static inline UnkAim_l983e00 AimFrom(UnkGrapple_l983e00* self, f32 stickX) {
 }
 
 void fn_7100983e00(UnkGrapple_l983e00* self, UnkTurnTarget_l983970* target) {
-    UnkStick_l983e00* stick = reinterpret_cast<UnkLink_l983e00*>(
+    CInputComponent* stick = reinterpret_cast<UnkLink_l983e00*>(
                                   fn_710097f198(reinterpret_cast<UnkSmBase_b60*>(self)))->owner->stick;
     const UnkGrappleTunable_l983e00& tunable = GrappleTunable();
 

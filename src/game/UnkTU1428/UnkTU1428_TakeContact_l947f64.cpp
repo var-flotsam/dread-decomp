@@ -2,10 +2,10 @@
 // fn_71010d9638 is replaced by an empty hit first; then, for a hit on a polygon collection (kind 0x10)
 // whose edge index is in range, keeps the edge end nearest the owner.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
-#include "base/UnkDestructors.h"
 #include "base/math/CVector.h"
 #include "base/math/CVectorOps.h"
 #include "base/math/UnkSegment2D.h"
+#include "game/UnkActor.h"
 #include "game/UnkBallHitRef_l5cf2e8.h"
 #include "game/UnkTU109.h"
 #include "game/UnkTU2689.h"
@@ -61,17 +61,10 @@ struct UnkContactHit_l947f64 {
 };
 static_assert(sizeof(UnkContactHit_l947f64) == 0x48, "UnkContactHit_l947f64 layout");
 
-struct UnkContactOwner_l947f64 {
-    u8 pad_0x0[0x44];
-    f32 x;  // 0x44
-    u8 pad_0x48[0xc];
-    f32 y;  // 0x54
-};
-
 struct UnkContactMovement_l947f64 {
     void** vtable;
     u8 pad_0x8[0x28];
-    UnkContactOwner_l947f64* owner;  // 0x30
+    UnkActor* owner;  // 0x30
     u8 pad_0x38[0x248c - 0x38];
     CVector2D nearest;  // 0x248c
     u8 pad_0x2494[0x24c4 - 0x2494];
@@ -112,9 +105,9 @@ void fn_7100947f64(UnkContactMovement_l947f64* self, UnkContactHit_l947f64* hit)
         auto* polygon = reinterpret_cast<UnkContactPolygon_l947f64*>(ResolveHandleToPoolSlot(pool, hit->handle));
         if ((hit->handle & 0xffff) < polygon->EdgeCount()) {
             UnkSegment2D edge = fn_710012436c(reinterpret_cast<UnkPolygonCollection2D*>(pool), hit->handle);
-            UnkContactOwner_l947f64* owner = self->owner;
-            CVector2D toStart = edge.start - CVector2D{owner->x, owner->y};
-            CVector2D toEnd = edge.end - CVector2D{owner->x, owner->y};
+            UnkActor* owner = self->owner;
+            CVector2D toStart = edge.start - CVector2D{owner->field_0x44, owner->field_0x54};
+            CVector2D toEnd = edge.end - CVector2D{owner->field_0x44, owner->field_0x54};
             const CVector2D& best = LengthSq(toStart) < LengthSq(toEnd) ? toStart : toEnd;
             self->nearest.x = best.x;
             self->nearest.y = best.y;

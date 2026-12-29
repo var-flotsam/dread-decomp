@@ -9,13 +9,13 @@
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/CCharacterMovement.h"
+#include "game/UnkBallHitRef_l5cf2e8.h"
 #include "game/UnkPolygon108.h"
 #include "game/UnkTU108.h"
 #include "game/UnkTU2523.h"
 #include "game/UnkTU2702.h"
 #include "game/UnkTU55.h"
 #include "game/UnkXformNode.h"
-#include "game_s2/UnkRefObject.h"
 #include "game_s2/WeakHandle.h"
 #include "types.h"
 
@@ -30,27 +30,14 @@ struct UnkUnit1442Step;
 
 void fn_710096eee8(UnkUnit1442Step* self);
 
-// A counted reference released through the object's virtual 0x10.
-struct UnkRef_l96b098 {
-    UnkRefObject* ptr;
-
-    UnkRef_l96b098() : ptr(nullptr) {}
-    ~UnkRef_l96b098() {
-        if (UnkRefObject* p = ptr) {
-            if (--p->ref_count == 0)
-                p->vf_0x10();
-        }
-    }
-};
-
 struct UnkHitVec_l96b098 : CVector3D {
     UnkHitVec_l96b098() : CVector3D{0.0f, 0.0f, 0.0f} {}
 };
 
 // The collision hit fn_7100977e50 fills in (0x48 bytes).
 struct UnkHit_l96b098 {
-    UnkRef_l96b098 object;
-    UnkRef_l96b098 field_0x8;
+    UnkBallHitRef_l5cf2e8 object;
+    UnkBallHitRef_l5cf2e8 field_0x8;
     s32 id;
     UnkHitVec_l96b098 point;  // 0x14
     UnkHitVec_l96b098 field_0x20;

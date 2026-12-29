@@ -12,21 +12,6 @@
 
 #include <atomic>
 
-struct UnkUnitMachine_l774318 {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10();
-    virtual void vf_0x18();
-    virtual void vf_0x20(base::State* previous, base::State* next);
-    virtual void vf_0x28(base::State* current, base::State* next);
-    u64 field_0x8;
-    base::State* current;
-    base::State* previous;
-    base::UnkCountedArray<base::State*, 16> states;
-    s32 pending;
-    bool busy;
-};
-
 // The slot's weak handle (base::RefCounted's layout); its entity is at +0x10, cleared from elsewhere
 // when the entity goes away, so each read loads it again.
 struct UnkUnitTarget_l774318 : base::RefCounted {
@@ -49,7 +34,7 @@ struct UnkUnitLock_l774318 {
 
 struct UnkUnit_l774318 {
     u8 pad_0x0[0x30];
-    UnkUnitMachine_l774318 machine;
+    base::StateMachine machine;
     u8 pad_0xe0[0x500 - 0xe0];
     u8 field_0x500[0x28];
     u32 state;
@@ -59,26 +44,26 @@ struct UnkUnit_l774318 {
     UnkLinkList* listening;
 };
 static_assert(__builtin_offsetof(UnkUnit_l774318, machine) == 0x30, "layout");
-static_assert(__builtin_offsetof(UnkUnitMachine_l774318, pending) == 0xa4, "layout");
 static_assert(__builtin_offsetof(UnkUnit_l774318, state) == 0x528, "layout");
 static_assert(__builtin_offsetof(UnkUnit_l774318, listening) == 0x720, "layout");
 static_assert(__builtin_offsetof(UnkUnitLock_l774318, listeners) == 0x7c8, "layout");
 
-static inline void RequestState_l774318(UnkUnitMachine_l774318* self, s32 id) {
+static inline void RequestState_l774318(base::StateMachine* self, s32 id) {
     self->pending = id;
-    if (self->busy)
+    if (self->updating)
         return;
     base::State* current = self->current;
     if (!current || current->id != id) {
-        if (base::State* next = base::FindState(self->states, id)) {
+        base::State** slot;
+        if (base::State* next = base::FindStateSlot(self->states, self->count, id, slot) ? *slot : nullptr) {
             if (current) {
                 current->OnLeave(id);
-                self->vf_0x28(self->current, next);
+                self->OnLeft(self->current, next);
             }
             self->previous = self->current;
             self->current = next;
             next->OnEnter(self->previous ? self->previous->id : 8);
-            self->vf_0x20(self->previous, next);
+            self->OnEntered(self->previous, next);
         }
     }
     self->pending = 8;

@@ -4,13 +4,12 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 
-#include "base/UnkAtExit.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "base/snd/SoundHandle.h"
+#include "base/snd/SoundSlot.h"
 #include "game/CAutclastChargeAttack.h"
-#include "game/UnkFxObjectVtable_ovb0041.h"
 #include "game/UnkFxObject_ovb0041.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkModelManager.h"
@@ -71,14 +70,9 @@ struct UnkMorphBall_l94de1c {
 };
 static_assert(__builtin_offsetof(UnkMorphBall_l94de1c, event_key) == 0x25c8, "layout");
 
-struct UnkSoundRefView_l94de1c {
-    void* sound;
-    s64 serial;
-};
-
 static inline bool Playing(const base::snd::SoundHandle& handle) {
-    const UnkSoundRefView_l94de1c* ref = reinterpret_cast<const UnkSoundRefView_l94de1c*>(handle.ref);
-    return ref && ref->serial == handle.serial && handle.serial != -1 && ref->sound;
+    const base::snd::SoundSlot* ref = handle.ref;
+    return ref && ref->serial == handle.serial && handle.serial != -1 && ref->object;
 }
 
 static inline UnkModelManager* ModelManager() {

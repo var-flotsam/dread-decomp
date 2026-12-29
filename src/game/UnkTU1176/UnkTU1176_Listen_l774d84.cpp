@@ -17,21 +17,6 @@
 
 #include <atomic>
 
-struct UnkUnitMachine_l774d84 {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10();
-    virtual void vf_0x18();
-    virtual void vf_0x20(base::State* previous, base::State* next);
-    virtual void vf_0x28(base::State* current, base::State* next);
-    u64 field_0x8;
-    base::State* current;
-    base::State* previous;
-    base::UnkCountedArray<base::State*, 16> states;
-    s32 pending;
-    bool busy;
-};
-
 struct UnkUnitTarget_l774d84 : base::RefCounted {
     std::atomic<UnkWeakTarget*> entity;
     UnkWeakTarget* Get() const { return entity.load(std::memory_order_relaxed); }
@@ -55,7 +40,7 @@ struct UnkPlayerView_l774d84 {
 
 struct UnkUnit_l774d84 {
     u8 pad_0x0[0x30];
-    UnkUnitMachine_l774d84 machine;
+    base::StateMachine machine;
     u8 pad_0xe0[0x3f0 - 0xe0];
     s32 mode;
     u8 pad_0x3f4[0x500 - 0x3f4];
@@ -73,21 +58,22 @@ static_assert(__builtin_offsetof(UnkUnit_l774d84, state) == 0x528, "layout");
 static_assert(__builtin_offsetof(UnkUnit_l774d84, listening) == 0x720, "layout");
 static_assert(__builtin_offsetof(UnkUnit_l774d84, doorListening) == 0x738, "layout");
 
-static inline void RequestState_l774d84(UnkUnitMachine_l774d84* self, s32 id) {
+static inline void RequestState_l774d84(base::StateMachine* self, s32 id) {
     self->pending = id;
-    if (self->busy)
+    if (self->updating)
         return;
     base::State* current = self->current;
     if (!current || current->id != id) {
-        if (base::State* next = base::FindState(self->states, id)) {
+        base::State** slot;
+        if (base::State* next = base::FindStateSlot(self->states, self->count, id, slot) ? *slot : nullptr) {
             if (current) {
                 current->OnLeave(id);
-                self->vf_0x28(self->current, next);
+                self->OnLeft(self->current, next);
             }
             self->previous = self->current;
             self->current = next;
             next->OnEnter(self->previous ? self->previous->id : 8);
-            self->vf_0x20(self->previous, next);
+            self->OnEntered(self->previous, next);
         }
     }
     self->pending = 8;

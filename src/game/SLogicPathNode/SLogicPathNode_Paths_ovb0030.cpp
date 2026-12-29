@@ -23,6 +23,7 @@
 #include "game/UnkTU2563.h"
 #include "game_s2/UnkItem50.h"
 #include "reflected/SLogicPath.h"
+#include "reflected/SLogicPathNode.h"
 #include "types.h"
 
 using base::reflection::CType;
@@ -447,15 +448,9 @@ base::UnkIterValue<UnkPathItemA>* fn_710105e7b0(base::UnkIterValue<UnkPathItemA>
     return self;
 }
 
-struct UnkPathSubElem {
-    virtual void vf_0x0();
-    virtual ~UnkPathSubElem();
-    u8 pad_0x8[0x18];
-};
-
 struct UnkPathItemD {
     void** vtable;
-    base::global::CRntVector<UnkPathSubElem> field_0x8;
+    base::global::CRntVector<SLogicPathNode> field_0x8;
     u8 field_0x30;
     u8 pad_0x31[3];
     u64_a4 field_0x34;
@@ -463,7 +458,7 @@ struct UnkPathItemD {
     u64_a4 field_0x44;
 
     UnkPathItemD& operator=(UnkPathItemD&& other) {
-        field_0x8 = static_cast<base::global::CRntVector<UnkPathSubElem>&&>(other.field_0x8);
+        field_0x8 = static_cast<base::global::CRntVector<SLogicPathNode>&&>(other.field_0x8);
         field_0x30 = other.field_0x30;
         return *this;
     }
