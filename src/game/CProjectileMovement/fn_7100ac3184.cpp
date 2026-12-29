@@ -5,6 +5,7 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "base/UnkStrIdPathPair.h"
+#include "base/math/Vector3.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "game/CTimelineComponent.h"
 #include "game/UnkCollisionRecord.h"
@@ -85,7 +86,13 @@ struct UnkComponent_0x5d0 {
     u8 unk_0x4b8[0xc];
     UnkVec3_7100ac3184 field_0x4c4;
     u8 unk_0x4d0[0x1c];
-    u32 field_0x4ec[13];
+    base::math::Vector3 cast_back_dir;        // 0x4ec
+    base::math::Vector3 side_dir;             // 0x4f8
+    f32 field_0x504;
+    f32 side_speed;                           // 0x508
+    f32 side_friction;                        // 0x50c
+    base::math::Vector3 cast_back_limit_pos;  // 0x510
+    f32 cast_back_dist;                       // 0x51c
     u32 field_0x520;
     u16 field_0x524;
     u8 unk_0x526[0x2];
@@ -142,7 +149,13 @@ void fn_7100ac3184(UnkComponent_0x5d0* self) {
     self->field_0x4c4 = v;
     ResolveTarget(self, self->field_0x5c8->field_0x108, &self->field_0x4a8);
     ResolveTarget(self, self->field_0x5c8->field_0x110, &self->field_0x4b0);
-    __builtin_memset(self->field_0x4ec, 0, sizeof(self->field_0x4ec));
+    self->cast_back_dir = {0.0f, 0.0f, 0.0f};
+    self->side_dir = {0.0f, 0.0f, 0.0f};
+    self->field_0x504 = 0.0f;
+    self->side_speed = 0.0f;
+    self->side_friction = 0.0f;
+    self->cast_back_limit_pos = {0.0f, 0.0f, 0.0f};
+    self->cast_back_dist = 0.0f;
     self->field_0x520 = self->field_0x484;
     self->field_0x7c = 1.0f;
     self->field_0x108 = -1.0f;

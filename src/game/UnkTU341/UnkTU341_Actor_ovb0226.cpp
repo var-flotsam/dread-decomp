@@ -1153,7 +1153,7 @@ bool fn_7100232160(UnkActor_7100232160* self, const UnkSource_7100232160* other)
             fn_7100248ce8(reinterpret_cast<UnkKeyedStrIdMapA_ovb0062*>(&self->values), self->step + self->count);
         CStrId* keys = self->keys;
         StringPoolEntry* data = def->name.data;
-        __builtin_memcpy(&keys[self->count], &data, sizeof(data));
+        keys[self->count].data = data;
         if (&g_string_pool->empty != data)
             ++data->ref_count;
         self->values[self->count] = component;

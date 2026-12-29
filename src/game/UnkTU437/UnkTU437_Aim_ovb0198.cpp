@@ -112,7 +112,7 @@ void fn_7100347a70(UnkAimTurn_ovb0198g* self, f32* out, f32 step, f32 b, bool fl
     fn_7100347fe0(self, out, flag, b);
     fn_71003493d8(self, out, b);
     if (step < 0.0f) {
-        __builtin_memcpy(out, out + 1, sizeof(f32));
+        out[0] = out[1];
         out[0] = fn_710007a1d0(out[1]);
         return;
     }
@@ -341,7 +341,8 @@ wrap:
             s = fn_710002614c(&self->actor->transform).m[2];
         CVector3D side;
         side.x = (f32)((s > 0.0f) - (s < 0.0f));
-        __builtin_memset(&side.y, 0, 8);
+        side.y = 0.0f;
+        side.z = 0.0f;
         (*reinterpret_cast<UnkAimSetSide_ovb0198p**>(object))[0x208 / 8](object, &side);
     }
 }
@@ -610,9 +611,7 @@ struct UnkRefCounted_ovb0198d {
     virtual void vf_0x0();
     virtual void vf_0x8();
     virtual void Delete();
-    union {
-        s32 ref_count;
-    };
+    s32 ref_count;
 };
 
 struct __attribute__((packed)) UnkWord_ovb0198d {

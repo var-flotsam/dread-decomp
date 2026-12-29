@@ -14,20 +14,18 @@
 #include "game/UnkTU2661.h"
 #include "game/UnkTU39.h"
 #include "game/UnkTU57.h"
+#include "game/UnkTunableHolderInsert_l06f88c.h"
 #include "types.h"
 
 using base::global::CRntString;
 using base::global::CStrId;
 
-// A shared string: the string at +0x10 and its reference count at +0x44 (the count is a union member
-// so its increment forces the reloads the original has).
+// A shared string: the string at +0x10 and its reference count at +0x44.
 struct UnkSharedRep_b0181 {
     u8 pad_0x0[0x10];
     CRntString str;  // 0x10
     u8 pad_0x40[4];
-    union {
-        u32 ref_count;  // 0x44
-    };
+    u32 ref_count;  // 0x44
 };
 struct UnkSharedStr_b0181 {
     UnkSharedRep_b0181* rep;
@@ -136,22 +134,8 @@ void fn_710106cdb0(UnkCutscene_b0181* self, UnkSharedStr_b0181* name, bool flag,
     }
 }
 
-// A 0x30-byte holder: a destructor slot, a word and a 27-byte payload.
-struct UnkHolder_b0181;
-struct UnkHolderVtable_b0181 {
-    void (*dtor)(UnkHolder_b0181* self);
-};
-struct UnkHolder_b0181 {
-    const UnkHolderVtable_b0181* vtable;
-    u64 field_0x8;
-    u8 payload[27];
-
-    UnkHolder_b0181(UnkHolder_b0181&& other)
-        : vtable(reinterpret_cast<const UnkHolderVtable_b0181*>(g_unk_7101cac988 + 2)), field_0x8(other.field_0x8) {
-        __builtin_memcpy(payload, other.payload, sizeof(payload));
-    }
-    ~UnkHolder_b0181() { vtable->dtor(this); }
-};
+// A 0x30-byte holder: a destructor slot and its data.
+struct UnkHolder_b0181 : UnkTunableHolder_l06f88c {};
 
 void fn_7101065c4c(UnkHolder_b0181* slot, void* a, void* b);
 
@@ -206,7 +190,7 @@ struct UnkNodeEntry_b0181 {
     u32 field_0xc;
     UnkSceneNode* node;  // 0x10
 
-    UnkNodeEntry_b0181(UnkNodeEntry_b0181&& other) { __builtin_memcpy(this, &other, sizeof(*this)); }
+    UnkNodeEntry_b0181(UnkNodeEntry_b0181&& other) = default;
     ~UnkNodeEntry_b0181() {
         fn_71002199d8(g_unk_7101d47300, reinterpret_cast<UnkItemBase_71011a91c4*>(node), 0);
         node = nullptr;
@@ -267,11 +251,7 @@ hang:
 }
 
 // ---- the tuple holder: a word and a holder, by value (tag 1) or by pointers (tag 2)
-struct UnkTupleHolder_b0181 {
-    char* vtable;
-    u64 field_0x8;
-    u8 payload[27];
-};
+struct UnkTupleHolder_b0181 : UnkTunableHolderBase_l06f88c, UnkTunableData_l06f88c {};
 struct UnkTupleVals_b0181 {
     u32 a;
     UnkTupleHolder_b0181 h;
@@ -293,7 +273,7 @@ static inline u32* RefA(UnkTuple_b0181* t) { return t->tag == 2 ? t->p.a : &t->v
 static inline UnkTupleHolder_b0181* RefH(UnkTuple_b0181* t) { return t->tag == 2 ? t->p.h : &t->v.h; }
 static inline const UnkTupleHolder_b0181* GetH(const UnkTuple_b0181* t) { return t->tag == 2 ? t->p.h : &t->v.h; }
 
-// Assignment: the word and the holder's word and payload.
+// Assignment: the word and the holder's data.
 void fn_710106eb44(UnkTuple_b0181* self, const UnkTuple_b0181* other) {
     if (self == other)
         return;
@@ -301,8 +281,7 @@ void fn_710106eb44(UnkTuple_b0181* self, const UnkTuple_b0181* other) {
     *RefA(self) = a;
     const UnkTupleHolder_b0181* src = GetH(other);
     UnkTupleHolder_b0181* dst = RefH(self);
-    dst->field_0x8 = src->field_0x8;
-    __builtin_memcpy(dst->payload, src->payload, sizeof(dst->payload));
+    static_cast<UnkTunableData_l06f88c&>(*dst) = *src;
 }
 
 // The same, for a set tuple only.
@@ -313,15 +292,13 @@ void fn_710106ebdc(UnkTuple_b0181* self, const UnkTuple_b0181* other) {
         u32 a = other->v.a;
         *RefA(self) = a;
         UnkTupleHolder_b0181* dst = RefH(self);
-        dst->field_0x8 = other->v.h.field_0x8;
-        __builtin_memcpy(dst->payload, other->v.h.payload, sizeof(dst->payload));
+        static_cast<UnkTunableData_l06f88c&>(*dst) = other->v.h;
     } else if (other->tag == 2) {
         u32 a = *other->p.a;
         *RefA(self) = a;
         const UnkTupleHolder_b0181* src = other->p.h;
         UnkTupleHolder_b0181* dst = RefH(self);
-        dst->field_0x8 = src->field_0x8;
-        __builtin_memcpy(dst->payload, src->payload, sizeof(dst->payload));
+        static_cast<UnkTunableData_l06f88c&>(*dst) = *src;
     }
 }
 
@@ -330,9 +307,7 @@ struct UnkRefObj_b0181 {
     virtual void vf_0x0();
     virtual void vf_0x8();
     virtual void vf_0x10();
-    union {
-        s32 ref_count;  // 0x8
-    };
+    s32 ref_count;  // 0x8
 };
 
 struct UnkInner_b0181 {

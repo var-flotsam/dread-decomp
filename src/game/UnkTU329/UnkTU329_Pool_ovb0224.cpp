@@ -35,7 +35,7 @@ struct UnkSlotPool_ovb0224 {
     u8 unk_0x8[0x60];
     u8 field_0x68[0x780];
     u8 field_0x7e8[0x1e4];
-    u8 field_0x9cc[0x14];                     // 0x9cc
+    u32 field_0x9cc[5];                       // 0x9cc
     u64 field_0x9e0[0x100];                   // 0x9e0: the queue's buffer
     u8 queue[0x48];                           // 0x11e0
     base::global::CRntVector<UnkPoolSlot_ovb0224> slots;  // 0x1228
@@ -119,7 +119,8 @@ void fn_71002236ac(UnkPlayer* player) {
     fn_710021c4cc(self);
     self->vtable = g_unk_7101a20630 + 0x10;
     fn_7100222970(self->field_0x68);
-    __builtin_memset(self->field_0x9cc, 0, 0x14);
+    for (int i = 0; i < 5; ++i)
+        self->field_0x9cc[i] = 0;
     void* thread = self->field_0x7e8;
     new (&self->slots) base::global::CRntVector<UnkPoolSlot_ovb0224>(0xf);
     if (!(g_unk_7172699f08.in_use & 1)) {

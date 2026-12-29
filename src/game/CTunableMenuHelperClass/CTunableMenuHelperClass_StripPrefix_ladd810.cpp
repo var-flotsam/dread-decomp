@@ -39,14 +39,6 @@ struct UnkInlineString_ladd810 {
     }
 };
 
-// Room for a string id that the out-of-line constructor (fn_7100000850) builds; it is left without a
-// destructor, since its string is always handed on.
-union UnkStrIdSlot_ladd810 {
-    CStrId id;
-    UnkStrIdSlot_ladd810() {}
-    ~UnkStrIdSlot_ladd810() {}
-};
-
 // `count` characters of `text` from `start` on (-1: to the end).
 inline UnkInlineString_ladd810 Mid_ladd810(const CRntString* text, u32 start, u32 count = 0xffffffff) {
     u32 length = count == 0xffffffff ? text->length - start : count;
@@ -83,8 +75,6 @@ bool fn_7100add810(const CStrId* id, void* unused, CStrId* out) {
     if (SameText_ladd810(*Mid_ladd810(text.Str(), 0, second.data->String().length).Str(), Read_ladd810(second)))
         text = Mid_ladd810(text.Str(), second.data->String().length);
 
-    UnkStrIdSlot_ladd810 slot;
-    CStrId_ConstructFromRntString(&slot.id, *text.Str(), true);
-    out->ReleaseAndTake(slot.id);
+    out->ReleaseAndTake(CStrId(*text.Str(), true));
     return true;
 }

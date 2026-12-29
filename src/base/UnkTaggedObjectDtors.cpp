@@ -7,6 +7,8 @@
 // two-base ones also through the second base (the pointer is that base's). The vtables are
 // g_unk_<addr> + 0x10 (the second base's further on).
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include <type_traits>
+
 #include "base/core/CAsset.h"
 #include "base/global/CRntVector.h"
 #include "game/UnkTU116.h"
@@ -39,11 +41,21 @@ static inline void ReleaseTagged(UnkTaggedHeader* self) {
     }
 }
 
-static inline char* At(void* self, u64 offset) { return static_cast<char*>(self) + offset; }
-template <class T>
-static inline T& Field(void* self, u64 offset) {
-    return *reinterpret_cast<T*>(At(self, offset));
-}
+struct UnkTaggedOneBase : UnkTaggedHeader {
+    u8 sub[0x108];      // 0x20
+    void* field_0x128;
+};
+struct UnkTaggedTwoBase : UnkTaggedHeader {
+    void* vtable2;      // 0x20
+    u8 sub[0x108];      // 0x28
+    void* field_0x130;
+};
+template <class Base, u32 MemberOffset>
+struct UnkTaggedWithMember : Base {
+    u8 pad[MemberOffset - sizeof(Base)];
+    u8 member[0xd0];
+};
+
 static inline UnkTaggedHeader* FromSecondBase(void** base2) {
     return reinterpret_cast<UnkTaggedHeader*>(reinterpret_cast<char*>(base2) - 0x20);
 }
@@ -56,8 +68,9 @@ void fn_710020c4dc(void* sub);     // its destructor
 template <char* Vtable>
 static inline void DestroyResetSub(UnkTaggedHeader* self) {
     self->vtable = Vtable + 0x10;
-    fn_710020c63c(At(self, 0x20));
-    fn_710020c4dc(At(self, 0x20));
+    u8* sub = static_cast<UnkTaggedOneBase*>(self)->sub;
+    fn_710020c63c(sub);
+    fn_710020c4dc(sub);
     ReleaseTagged(self);
 }
 
@@ -83,10 +96,11 @@ void fn_7100144c9c(UnkTaggedHeader* self) {
 void fn_71001bbc88(void* object);
 void fn_7100206a44(void* sub);
 
-static inline void DestroyUnit132(UnkTaggedHeader* self) {
-    char* sub = At(self, 0x20);
+static inline void DestroyUnit132(UnkTaggedHeader* header) {
+    auto* self = static_cast<UnkTaggedOneBase*>(header);
+    u8* sub = self->sub;
     self->vtable = g_unk_7101a1c630 + 0x10;
-    fn_71001bbc88(Field<void*>(self, 0x128));
+    fn_71001bbc88(self->field_0x128);
     fn_7100206a44(sub);
     ReleaseTagged(self);
 }
@@ -100,10 +114,11 @@ void fn_7100145780(UnkTaggedHeader* self) {
 // Unit 140: the member at +0x138.
 void fn_71001faf68(void* sub);
 
-static inline void DestroyUnit140(UnkTaggedHeader* self) {
-    char* sub = At(self, 0x20);
+static inline void DestroyUnit140(UnkTaggedHeader* header) {
+    auto* self = static_cast<UnkTaggedWithMember<UnkTaggedOneBase, 0x138>*>(header);
+    u8* sub = self->sub;
     self->vtable = g_unk_7101a1cbe8 + 0x10;
-    DetachTreeNodeFromParentAndChildren(At(self, 0x138));
+    DetachTreeNodeFromParentAndChildren(self->member);
     fn_71001faf68(sub);
     ReleaseTagged(self);
 }
@@ -119,11 +134,12 @@ void fn_71001480ac(UnkTaggedHeader* self) {
 // Unit 116 (second vtable + 0x1d0): the member at +0x1c0, then the sub-object.
 void fn_71001f4efc(void* sub);
 
-static inline void DestroyUnit116(UnkTaggedHeader* self) {
+static inline void DestroyUnit116(UnkTaggedHeader* header) {
+    auto* self = static_cast<UnkTaggedWithMember<UnkTaggedTwoBase, 0x1c0>*>(header);
     self->vtable = g_unk_7101a1be28 + 0x10;
-    Field<void*>(self, 0x20) = g_unk_7101a1be28 + 0x1d0;
-    DetachTreeNodeFromParentAndChildren(At(self, 0x1c0));
-    fn_71001f4efc(At(self, 0x28));
+    self->vtable2 = g_unk_7101a1be28 + 0x1d0;
+    DetachTreeNodeFromParentAndChildren(self->member);
+    fn_71001f4efc(self->sub);
     ReleaseTagged(self);
 }
 
@@ -146,15 +162,16 @@ void fn_7100207258(void* sub);
 
 // The complete destructor computes the sub-object's address before the first call (Pin).
 template <bool Pin>
-static inline void DestroyUnit133(UnkTaggedHeader* self) {
+static inline void DestroyUnit133(UnkTaggedHeader* header) {
+    auto* self = static_cast<UnkTaggedWithMember<UnkTaggedTwoBase, 0x168>*>(header);
     self->vtable = g_unk_7101a1c7d8 + 0x10;
-    Field<void*>(self, 0x20) = g_unk_7101a1c7d8 + 0x1d0;
-    char* sub = At(self, 0x28);
+    self->vtable2 = g_unk_7101a1c7d8 + 0x1d0;
+    u8* sub = Pin ? self->sub : nullptr;
     if (Pin)
         asm("" : "+r"(sub));
-    fn_71001c08dc(Field<void*>(self, 0x130));
-    DetachTreeNodeFromParentAndChildren(At(self, 0x168));
-    fn_7100207258(Pin ? sub : At(self, 0x28));
+    fn_71001c08dc(self->field_0x130);
+    DetachTreeNodeFromParentAndChildren(self->member);
+    fn_7100207258(Pin ? sub : self->sub);
     ReleaseTagged(self);
 }
 
@@ -175,15 +192,16 @@ void fn_7100145e08(void** base2) {
 
 template <char* Vtable, u32 SecondVtable, void (*Pre)(void*), u32 MemberOffset, void (*Post)(void*)>
 struct UnkTaggedClass {
-    static constexpr u64 kSub = SecondVtable ? 0x28 : 0x20;
+    using Base = std::conditional_t<SecondVtable != 0, UnkTaggedTwoBase, UnkTaggedOneBase>;
 
-    static inline void Destroy(UnkTaggedHeader* self) {
+    static inline void Destroy(UnkTaggedHeader* header) {
+        auto* self = static_cast<UnkTaggedWithMember<Base, MemberOffset>*>(header);
         self->vtable = Vtable + 0x10;
-        if (SecondVtable)
-            Field<void*>(self, 0x20) = Vtable + SecondVtable;
-        Pre(At(self, kSub));
-        DetachTreeNodeFromParentAndChildren(At(self, MemberOffset));
-        Post(At(self, kSub));
+        if constexpr (SecondVtable != 0)
+            self->vtable2 = Vtable + SecondVtable;
+        Pre(self->sub);
+        DetachTreeNodeFromParentAndChildren(self->member);
+        Post(self->sub);
         ReleaseTagged(self);
     }
     static inline void Delete(UnkTaggedHeader* self) {

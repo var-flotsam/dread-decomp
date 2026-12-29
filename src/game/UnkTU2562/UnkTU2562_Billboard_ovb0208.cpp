@@ -439,7 +439,10 @@ struct UnkDropRequest_ovb0208 {
     u8 pad_0x24[4];
 
     UnkDropRequest_ovb0208() : id(g_empty_text, true) {
-        __builtin_memset(&field_0x8, 0, 0xd);
+        field_0x8 = 0;
+        field_0xc = 0;
+        field_0x10 = 0;
+        field_0x14 = false;
         field_0x20 = 1.0f;
     }
 };

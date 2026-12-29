@@ -294,10 +294,7 @@ void fn_71008a1598(UnkHidrogigaPart_b44a2* p, bool on) {
 // Resolves the lazily resolved handle at +0x5f8 (the shape of
 // CCharClassShootActivatorHidrogigaComponent_b47.cpp), then asks the named object's part for state 1.
 struct UnkCountedA5_b61 : base::RefCounted {
-    union {
-        void* field_0x10;
-        u64 raw_0x10;
-    };
+    void* field_0x10;
 };
 
 using UnkRef = base::UnkRefPtrMember;
@@ -423,7 +420,7 @@ bool fn_710077418c(UnkCentralUnitA5_b61* self, void* entity) {
         self->state = 2;
     }
     auto* c = static_cast<UnkCountedA5_b61*>(self->handle.ptr);
-    if (!c || !c->raw_0x10)
+    if (!c || !c->field_0x10)
         return true;
     // the original reloads the object for the test and again for the call
     void* volatile* object = &c->field_0x10;

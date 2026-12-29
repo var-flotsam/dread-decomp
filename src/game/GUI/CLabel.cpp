@@ -194,7 +194,6 @@ void fn_71011ee5a8(UnkLabel_CLabel* self) {
 using base::global::CRntString;
 using base::global::CStrId;
 using base::global::StringPoolEntry;
-using base::global::StringPool;
 
 // A text of 32-bit characters (game/UnkGuiLabel.h's UnkGuiText): the characters at +0x8, null when
 // empty, and their count at +0x10.
@@ -234,35 +233,12 @@ struct UnkLabelStrId {
     ~UnkLabelStrId() { id.~CStrId(); }
 };
 
-// A glyph id: built out of line from a string (fn_71000003d4), copied and assigned as CStrId is,
-// released in two steps (the original reloads the id and its count after the decrement).
-struct UnkGlyphId {
-    union {
-        CStrId id;
-    };
-
-    UnkGlyphId(const char* str, bool flag) { new (&id) CStrId(str, flag); }
-    UnkGlyphId(const UnkGlyphId& other) { new (&id) CStrId(other.id); }
-    ~UnkGlyphId() {
-        if (StringPool* pool = g_string_pool) {
-            if (id.data && id.data != &pool->empty) {
-                --id.data->ref_count;
-                if (id.data->ref_count == 0) {
-                    StringPool_Release(pool, id.data);
-                    pool = g_string_pool;
-                }
-            }
-            id.data = &pool->empty;
-        }
-    }
-};
-
 // A glyph a line shows (0x30 bytes; CLabel.cpp's UnkLabelEntry): a font glyph (kind 1, by font and
 // code) or a sprite (kind 0, by id), 0x7fffffff while it is none, with where it is drawn and the
 // object made for it in a frame.
 struct UnkLabelGlyph {
     u32 kind;
-    UnkGlyphId id;
+    CStrId id;
     u8 font;
     u16 code;
     f32 x;
@@ -712,9 +688,7 @@ void fn_71011ed1e8(UnkLabelLayout* self, bool only_if_enabled) {
                         g.kind = 0;
                         {
                             CRntString str = fn_710006c080(tag_name.chars);
-                            UnkLabelStrId id;
-                            id.Build(str);
-                            g.id.id = static_cast<CStrId&&>(id.id);
+                            g.id = CStrId(str, true);
                         }
                         g.scale = -1.0f;
                         if (tag_value.chars && tag_value.chars[0] != 0)
@@ -729,10 +703,10 @@ void fn_71011ed1e8(UnkLabelLayout* self, bool only_if_enabled) {
                             }
                             sprite = CGUIManager_FindInEntryListByKey(*root, &full.id);
                             if (sprite)
-                                g.id.id = full.id;
+                                g.id = full.id;
                         }
                         if (!sprite)
-                            sprite = CGUIManager_FindInEntryListByKey(*root, &g.id.id);
+                            sprite = CGUIManager_FindInEntryListByKey(*root, &g.id);
                         if (sprite) {
                             UnkLabelVec2 sprite_size = fn_7100b82b18(sprite, state->stage_key);
                             UnkLabelVec2 scaled = fn_71011b800c(*root, state->stage_key, &sprite_size);

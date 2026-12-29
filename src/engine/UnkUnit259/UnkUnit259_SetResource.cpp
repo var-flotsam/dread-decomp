@@ -12,9 +12,7 @@ using base::reflection::ReflectedObject;
 
 struct UnkCountedObject259 : ReflectedObject {
     u8 pad_0x8[0x4c];
-    union {
-        s32 ref_count;  // 0x54, as base::core::CAsset's
-    };
+    s32 ref_count;  // 0x54, as base::core::CAsset's
 };
 
 struct UnkResourceSlot259 {

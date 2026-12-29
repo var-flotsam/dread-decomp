@@ -115,9 +115,7 @@ void fn_71003c4fb0(UnkAutoolAI_ovb0137* self, u32 which, u32 mode) {
 
 // A refcounted pointer slot: assigning raises the new object's count and releases the previous one.
 struct UnkAutoolRefSlot_ovb0137 {
-    union {
-        base::RefCounted* ptr;
-    };
+    base::RefCounted* ptr;
 
     void Assign(base::RefCounted* p) {
         if (p) {

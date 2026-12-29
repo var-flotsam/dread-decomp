@@ -30,10 +30,18 @@ struct UnkRumbleReset_b67a1 : nn::hid::VibrationPlayer {
     f32 current;   // 0x188
     f32 frequency;
     f32 field_0x190;
-    u8 field_0x194[0xf];
+    u32 field_0x194;
+    u32 field_0x198;
+    s32 position;  // 0x19c
+    bool field_0x1a0;
+    bool field_0x1a1;
+    bool field_0x1a2;
     bool field_0x1a3;
     bool field_0x1a4;
-    u8 field_0x1a5[4];
+    u8 field_0x1a5;
+    bool field_0x1a6;
+    bool field_0x1a7;
+    bool field_0x1a8;
 };
 static_assert(__builtin_offsetof(UnkRumbleReset_b67a1, field_0x1a5) == 0x1a5, "layout");
 
@@ -60,10 +68,18 @@ void fn_7100070dd4(UnkRumbleReset_b67a1* self) {
     self->current = 1.0f;
     self->frequency = 1.0f;
     self->field_0x190 = 1.0f;
-    __builtin_memset(self->field_0x194, 0, sizeof(self->field_0x194));
+    self->field_0x194 = 0;
+    self->field_0x198 = 0;
+    self->position = 0;
+    self->field_0x1a0 = false;
+    self->field_0x1a1 = false;
+    self->field_0x1a2 = false;
     self->field_0x1a3 = true;
     self->field_0x1a4 = true;
-    __builtin_memset(self->field_0x1a5, 0, sizeof(self->field_0x1a5));
+    self->field_0x1a5 = 0;
+    self->field_0x1a6 = false;
+    self->field_0x1a7 = false;
+    self->field_0x1a8 = false;
     UnkRumbleModulation_b67a1* m = Modulations(self);
     m[0].amplitude_high = 1.0f;
     m[0].amplitude_low = 1.0f;

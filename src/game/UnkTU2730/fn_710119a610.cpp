@@ -48,15 +48,12 @@ struct UnkNameId_l19a610 {
     ~UnkNameId_l19a610() { reinterpret_cast<CStrId*>(this)->~CStrId(); }
 };
 
-// The pooled data behind a string id: its text at +0x10 and a count of the reads at +0x44 (a union
-// member: the original reloads the id after the increment).
+// The pooled data behind a string id: its text at +0x10 and a count of the reads at +0x44.
 struct UnkIdText_l19a610 {
     u8 pad_0x0[0x10];
     CRntString text;
     u8 pad_0x40[4];
-    union {
-        u32 reads;
-    };
+    u32 reads;
 };
 
 static inline const CRntString* UseText(StringPoolEntry* data) {

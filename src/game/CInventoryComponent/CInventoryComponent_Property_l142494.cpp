@@ -61,7 +61,6 @@ static inline f32 AmountOfNamedItem_l142494(const UnkInventoryProps_l142494* sel
     return AmountOf_l142494(self, UnkStrIdHandle(id));
 }
 
-// CLEANUP(steering): union: the key's name (UnkPropS7.h) counts its uses in a union, so its pointer is reloaded after the increment
 u32 fn_7101142494(UnkInventoryProps_l142494* self, UnkProp* p) {
     if (Is(p, HasItemKey_l142494()) && !p->set) {
         bool present = HasNamedItem_l142494(self, p);

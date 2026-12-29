@@ -12,11 +12,7 @@ struct UnkInlineFunctor {
     void** vtable;
     void* field_0x8;
     void* field_0x10;
-    // A union member (no type-based alias info): it is reloaded after the object's field is
-    // cleared.
-    union {
-        UnkBoundObj* obj;
-    };
+    UnkBoundObj* obj;
     u8 unk_0x20[0x10];
 
     ~UnkInlineFunctor() {

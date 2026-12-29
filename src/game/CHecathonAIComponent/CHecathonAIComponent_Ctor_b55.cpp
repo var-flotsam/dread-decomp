@@ -5,12 +5,14 @@
 // cleared runs, then the virtual at slot 3.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
+#include "base/math/CVector.h"
 #include "game/CBehaviorTreeAIComponent.h"
 #include "game/CHecathonAIComponent.h"
 #include "game/UnkTU341.h"
 #include "types.h"
 
 struct UnkComponent_71004076e4;
+struct WeakHandle;
 
 struct UnkHecathonList_b55 {
     void** vtable;
@@ -44,15 +46,18 @@ struct UnkHecathonState_b55 {
     u8 pad_0x8[8];
     UnkHecathonList_b55 list0;  // 0x10
     UnkHecathonList_b55 list1;  // 0x58
-    u8 pad_0xa0[0x20];
-    u8 field_0xc0[13];
-    u8 pad_0xcd[0x43];
-    u64 field_0x110[2];
 };
 
 struct UnkHecathonAI_b55 {
     void** vtable;
+    u8 pad_0x8[0x14788 - 0x8];
+    base::math::CVector3D field_0x14788;
+    bool field_0x14794;
+    u8 pad_0x14795[0x147d8 - 0x14795];
+    WeakHandle* field_0x147d8;
+    WeakHandle* field_0x147e0;
 };
+static_assert(__builtin_offsetof(UnkHecathonAI_b55, field_0x147d8) == 0x147d8, "layout");
 
 void fn_71005abd7c(UnkHecathonAI_b55* self) {
     UnkHecathonState_b55* state =
@@ -63,10 +68,9 @@ void fn_71005abd7c(UnkHecathonAI_b55* self) {
     state->scale[1] = 1.0f;
     state->list0.Construct();
     state->list1.Construct();
-    u8* bytes = state->field_0xc0;
-    u64* words = state->field_0x110;
-    __builtin_memset(bytes, 0, 13);
-    words[0] = 0;
-    words[1] = 0;
+    self->field_0x14788 = {0.0f, 0.0f, 0.0f};
+    self->field_0x14794 = false;
+    self->field_0x147d8 = nullptr;
+    self->field_0x147e0 = nullptr;
     reinterpret_cast<void (*)(UnkHecathonAI_b55*)>(self->vtable[3])(self);
 }

@@ -41,16 +41,6 @@ struct UnkInlineString_ovb0130 {
     }
 };
 
-// An id built from a string out of line, released like CStrId.
-struct UnkXParasiteBuiltId_ovb0130 {
-    union {
-        CStrId id;
-    };
-
-    explicit UnkXParasiteBuiltId_ovb0130(const CRntString& str) { CStrId_ConstructFromRntString(&id, str, true); }
-    ~UnkXParasiteBuiltId_ovb0130() { id.~CStrId(); }
-};
-
 // Declared with a void result in
 // src/game/behaviortree/CStringEqualsCondition/CStringEqualsCondition_Check_A2_b72.cpp; here its result
 // (whether the id resolved) is read.
@@ -88,9 +78,9 @@ void fn_71006e3fd8(UnkXParasiteTransform_ovb0130* self) {
             reinterpret_cast<UnkStringEqualsCondition_A2_b72*>(self), &self->target,
             reinterpret_cast<UnkInlineString_A2_b72*>(&str))) {
         UnkGameManager* manager = g_unk_7101d47310;
-        UnkXParasiteBuiltId_ovb0130 built(*str.Str());
+        CStrId built(*str.Str(), true);
         u32 flags_value = g_unk_71727bebb8;
-        key = reinterpret_cast<UnkStrData_ovb0130*>(built.id.data)->hash;
+        key = reinterpret_cast<UnkStrData_ovb0130*>(built.data)->hash;
         flags = flags_value;
         fn_7100debbc8(manager, &key, &flags);
     }

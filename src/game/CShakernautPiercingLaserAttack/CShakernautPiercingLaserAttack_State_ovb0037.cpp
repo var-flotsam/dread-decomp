@@ -44,8 +44,10 @@ static inline void Construct_ovb0037(UnkShakernautPiercingLaserAttack_ovb0037* s
     self->vtable = g_unk_7101a62b48 + 2;
     self->field_0x28 = 0;
     self->field_0x30 = 0;
+    self->field_0x40 = 0;
+    self->field_0x48 = 0;
     self->listener_vtable = g_unk_7101a22d48 + 2;
-    __builtin_memset(&self->field_0x40, 0, 24);
+    self->field_0x50 = 0;
     self->field_0x74 = {0.0f, 0.0f, 0.0f};
     self->field_0x80 = {0.0f, 0.0f, 0.0f};
     self->field_0x8c = {0.0f, 0.0f, 0.0f};
@@ -107,7 +109,10 @@ struct UnkShakernautListener_ovb0037 {
     WeakHandle* owner;
 
     inline UnkShakernautListener_ovb0037& operator=(const UnkShakernautListener_ovb0037& other) {
-        __builtin_memcpy(&field_0x8, &other.field_0x8, 0x10);
+        u64 a = other.field_0x8;
+        u64 b = other.field_0x10;
+        field_0x8 = a;
+        field_0x10 = b;
         if (this != &other)
             CopyWeakRef(&owner, other.owner);
         return *this;
@@ -138,7 +143,7 @@ struct UnkShakernautPiercingLaserAttackAssign_ovb0037 : CAttack {
     u64 field_0xa8;
     u64 field_0xb0;
     u64 field_0xb8;
-    __attribute__((always_inline)) UnkShakernautPiercingLaserAttackAssign_ovb0037& operator=(
+    UnkShakernautPiercingLaserAttackAssign_ovb0037& operator=(
         const UnkShakernautPiercingLaserAttackAssign_ovb0037&) = default;
 };
 static_assert(__builtin_offsetof(UnkShakernautPiercingLaserAttackAssign_ovb0037, field_0xb8) == 0xb8, "layout");
