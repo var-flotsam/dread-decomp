@@ -20,9 +20,11 @@ ROOT = Path(__file__).resolve().parent.parent
 COMPILER = "9.0.1"
 
 # -fno-strict-aliasing: the game was built without type-based alias analysis (docs/compiler.md).
+# -large-interval-freq-threshold: turns off a limit of Clang 9.0.1's register coalescer. Inferred: only 0x71000407f0
+# shows that the game was built without the limit, and no other function changes (docs/compiler.md).
 CODEGEN = ["--target=aarch64-none-elf", "-mcpu=cortex-a57", "-O3", "-fPIC",
            "-fasynchronous-unwind-tables", "-mno-implicit-float", "-ffunction-sections",
-           "-fno-strict-aliasing"]
+           "-fno-strict-aliasing", "-mllvm", "-large-interval-freq-threshold=100000"]
 CXX = ["-std=c++1z", "-fno-rtti", "-fno-exceptions"]
 
 

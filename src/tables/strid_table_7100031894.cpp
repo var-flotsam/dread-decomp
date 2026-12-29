@@ -1239,8 +1239,7 @@ struct UnkStrIdTable {
     UnkStrIdH id_0x2568 = UNK_STRID("zeta");
     UnkStrIdH id_0x2570 = UNK_STRID("zetaevolved");
     UnkStrIdTable();
-    // fn_71000407f0, the implicit destructor, isn't generated: with every id's destructor
-    // inlined it differs only in register allocation (the pool alternates between x8 and x0).
+    // fn_71000407f0, the destructor, is written by hand in src/game/UnkTU39/.
 };
 
 template <class Tag>

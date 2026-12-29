@@ -7,9 +7,9 @@ offsets) can be read back from the code:
 
   strid_table   A struct of 1,198 string ids, built from literals with precomputed CRC64 hashes
                 (constructor fn_7100031894, id constructor fn_71000406dc; destructor
-                fn_71000407f0 not generated), and a function that passes each literal with an empty
-                temporary to fn_7100065b14 (fn_7100057eb8). One original translation unit,
-                in that order.
+                fn_71000407f0 written by hand, src/game/UnkTU39/), and a function that passes
+                each literal with an empty temporary to fn_7100065b14 (fn_7100057eb8). One
+                original translation unit, in that order.
   video_map     The loading screen's setup (fn_7100ef378c): two widgets, then 79 inserts of
                 (key, video path, label, five flags) into a chained hash map, each inlined.
                 Two entries copy a global path instead of building one from a literal. The
@@ -246,8 +246,7 @@ struct UnkStrIdTable {{
 
 FOOTER = """\
     UnkStrIdTable();
-    // fn_{table_dtor:x}, the implicit destructor, isn't generated: with every id's destructor
-    // inlined it differs only in register allocation (the pool alternates between x8 and x0).
+    // fn_{table_dtor:x}, the destructor, is written by hand in src/game/UnkTU39/.
 }};
 
 template <class Tag>
