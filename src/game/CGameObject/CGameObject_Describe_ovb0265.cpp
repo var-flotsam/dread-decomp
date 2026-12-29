@@ -9,6 +9,7 @@
 #include "base/reflection/ReflectedAttributes.h"
 #include "base/reflection/UnkReflTypedPtr.h"
 #include "game/UnkTU85.h"
+#include "game/UnkTypedValue.h"
 #include "types.h"
 
 using base::global::CRntString;
@@ -39,11 +40,6 @@ struct UnkObj_ovb0265 {
     virtual UnkObjClass* GetClass();
 };
 
-struct UnkObjValue {
-    const CType* type;
-    void* value;
-};
-
 void fn_7101043f74(UnkObj_ovb0265* self, PropertyBag* bag) {
     UnkReflTypedPtr typed;
     typed.type = reinterpret_cast<char*>(self->GetClass());
@@ -56,7 +52,7 @@ void fn_7101043f74(UnkObj_ovb0265* self, PropertyBag* bag) {
         switch (fn_7100024140(it->type)) {
         case 'b': {
             bool v = false;
-            UnkObjValue value = {base::reflection::ValueType<bool>(), &v};
+            UnkTypedValue value = {base::reflection::ValueType<bool>(), &v};
             ReadReflectedFieldIntoTypedRef(reinterpret_cast<UnkReflField*>(it), reinterpret_cast<const UnkReflFieldObject*>(&typed),
                           reinterpret_cast<UnkReflValueArg*>(&value));
             fn_710050f4ac(bag, name, v);
@@ -64,7 +60,7 @@ void fn_7101043f74(UnkObj_ovb0265* self, PropertyBag* bag) {
         }
         case 'f': {
             f32 v = 0.0f;
-            UnkObjValue value = {base::reflection::ValueType<f32>(), &v};
+            UnkTypedValue value = {base::reflection::ValueType<f32>(), &v};
             ReadReflectedFieldIntoTypedRef(reinterpret_cast<UnkReflField*>(it), reinterpret_cast<const UnkReflFieldObject*>(&typed),
                           reinterpret_cast<UnkReflValueArg*>(&value));
             fn_710033187c(bag, name, v);
@@ -72,7 +68,7 @@ void fn_7101043f74(UnkObj_ovb0265* self, PropertyBag* bag) {
         }
         case 'i': {
             u32 v = 0;
-            UnkObjValue value = {base::reflection::ValueType<s32>(), &v};
+            UnkTypedValue value = {base::reflection::ValueType<s32>(), &v};
             ReadReflectedFieldIntoTypedRef(reinterpret_cast<UnkReflField*>(it), reinterpret_cast<const UnkReflFieldObject*>(&typed),
                           reinterpret_cast<UnkReflValueArg*>(&value));
             fn_7100aa3b9c(bag, name, v);
@@ -80,7 +76,7 @@ void fn_7101043f74(UnkObj_ovb0265* self, PropertyBag* bag) {
         }
         case 's': {
             CRntString v(g_empty_text);
-            UnkObjValue value = {base::reflection::ValueType<CRntString>(), &v};
+            UnkTypedValue value = {base::reflection::ValueType<CRntString>(), &v};
             ReadReflectedFieldIntoTypedRef(reinterpret_cast<UnkReflField*>(it), reinterpret_cast<const UnkReflFieldObject*>(&typed),
                           reinterpret_cast<UnkReflValueArg*>(&value));
             fn_710050e4dc(bag, name, v.data ? v.data : g_empty_text);

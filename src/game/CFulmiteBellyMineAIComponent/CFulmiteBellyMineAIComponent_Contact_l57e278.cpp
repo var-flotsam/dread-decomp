@@ -7,6 +7,7 @@
 #include "base/math/CVector.h"
 #include "base/math/UnkSegment2D.h"
 #include "game/UnkTU2702.h"
+#include "game/logic/collision/UnkPolygonShape_ee29a0.h"
 #include "types.h"
 
 using base::math::CVector2D;
@@ -25,26 +26,19 @@ void fn_710057e7c4(UnkBellyMineAI_l57e7c4*, const UnkBellyMineHit_l57e7c4*);
 void fn_710057e5cc(UnkBellyMineAI_l57e5cc*, const UnkBellyMineHit_l57e5cc*);
 void fn_710057eb64(UnkMineAI_l57e278* self);
 
-struct UnkMineShape_l57e278 {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10();
-    virtual s32 GetKind();  // 0x18
-};
-
 // The shape of kind 0x10: a polygon collection.
-struct UnkMinePolygonShape_l57e278 : UnkMineShape_l57e278 {
+struct UnkMinePolygonShape_l57e278 : UnkShape_ee29a0 {
     u8 pad_0x8[0xa0];
     u8 polygons[1];  // 0xa8: an UnkPolygonCollection2D
 };
 
-static inline UnkMinePolygonShape_l57e278* AsPolygons(UnkMineShape_l57e278* shape) {
-    return shape->GetKind() == 0x10 ? static_cast<UnkMinePolygonShape_l57e278*>(shape) : nullptr;
+static inline UnkMinePolygonShape_l57e278* AsPolygons(UnkShape_ee29a0* shape) {
+    return shape->Kind() == 0x10 ? static_cast<UnkMinePolygonShape_l57e278*>(shape) : nullptr;
 }
 
 struct UnkMineCollider_l57e278 {
     u8 pad_0x0[0x158];
-    UnkMineShape_l57e278* shape;  // 0x158
+    UnkShape_ee29a0* shape;  // 0x158
 };
 
 struct UnkMineCollision_l57e278 {

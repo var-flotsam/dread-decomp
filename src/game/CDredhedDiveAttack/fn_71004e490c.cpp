@@ -45,16 +45,9 @@ struct UnkDredhedDiveTarget {
     void* field_0x210;
 };
 
-struct UnkDredhedDiveOwner {
-    u8 pad_0x0[0x220];
-    UnkAnimationComponent* animation;
-    u8 pad_0x228[0x78];
-    UnkCollisionContainer* collision;
-};
-
 struct UnkDredhedDiveAttackStart {
     void** vtable;
-    UnkDredhedDiveOwner* owner;
+    UnkActor* owner;
     u8 pad_0x10[0x24];
     bool field_0x34;
     u8 pad_0x35[3];
@@ -82,16 +75,15 @@ void fn_71004e490c(UnkDredhedDiveAttackStart* self) {
     self->field_0x40 = 0;
     self->field_0x50 = 0;
     self->field_0x58 = 0;
-    UnkDredhedDiveTarget* target = reinterpret_cast<UnkDredhedDiveTarget*>(
-        fn_7100d7c990(reinterpret_cast<UnkActor*>(self->owner)));
+    UnkDredhedDiveTarget* target = reinterpret_cast<UnkDredhedDiveTarget*>(fn_7100d7c990(self->owner));
     u8 blocked = target->field_0x1f0->field_0xf9;
     void* object = target->field_0x210;
     self->field_0x54 = 0;
     bool enabled = blocked == 0 && object != nullptr;
     self->field_0x34 = enabled;
     self->field_0x44 = enabled ? 0.0f : 1.0f;
-    UnkShakernautCtrl_b53* animation = reinterpret_cast<UnkShakernautCtrl_b53*>(self->owner->animation);
-    UnkCollisionContainer* collision = self->owner->collision;
+    UnkShakernautCtrl_b53* animation = static_cast<UnkShakernautCtrl_b53*>(self->owner->field_0x220);
+    UnkCollisionContainer* collision = self->owner->field_0x2a0;
     if (object != nullptr && blocked == 0) {
         UnkShakernautId_b53 id;
         id.value = 0x200;
@@ -103,7 +95,8 @@ void fn_71004e490c(UnkDredhedDiveAttackStart* self) {
         fn_71011785a8(animation, &id, true, false);
         reinterpret_cast<UnkDredhedDiveCollider*>(fn_7100864194(collision, &g_unk_71726da328))->vf_0x60(0x100000);
     }
-    fn_710033187c(reinterpret_cast<PropertyBag*>(self->owner->animation->field_0x80),
-                                g_unk_71726da330, self->field_0x44);
+    fn_710033187c(
+        reinterpret_cast<PropertyBag*>(static_cast<UnkAnimationComponent*>(self->owner->field_0x220)->field_0x80),
+        g_unk_71726da330, self->field_0x44);
     fn_71004e4a38(self, 0);
 }

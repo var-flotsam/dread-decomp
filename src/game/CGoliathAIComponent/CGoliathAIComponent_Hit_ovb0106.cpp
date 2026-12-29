@@ -14,11 +14,11 @@
 #include "game/UnkTU0.h"
 #include "game/UnkTU2577.h"
 #include "game/UnkTU85.h"
+#include "game/UnkTypedValue.h"
 #include "types.h"
 
 using base::global::CStrId;
 using base::global::StringPoolEntry;
-using base::reflection::CType;
 using base::reflection::UnkReflTypedPtr;
 
 struct UnkCollisionContainer;
@@ -136,17 +136,12 @@ struct UnkGoliathStrData_ovb0106 {
     u64 key;
 };
 
-struct UnkGoliathValue_ovb0106 {
-    const CType* type;
-    void* value;
-};
-
 static inline bool Get(UnkGoliathObject_ovb0106* obj, u64 key, f32* out) {
     UnkGoliathClass_ovb0106* cls = obj->GetClass();
     UnkReflTypedPtr typed;
     typed.type = reinterpret_cast<char*>(obj->GetClass());
     typed.ptr = obj;
-    UnkGoliathValue_ovb0106 value = {base::reflection::ValueType<f32>(), out};
+    UnkTypedValue value = {base::reflection::ValueType<f32>(), out};
     if (UnkGoliathField_ovb0106* field = cls->FindField(key)) {
         ReadReflectedFieldIntoTypedRef(reinterpret_cast<UnkReflField*>(field), reinterpret_cast<const UnkReflFieldObject*>(&typed),
                       reinterpret_cast<UnkReflValueArg*>(&value));
@@ -160,7 +155,7 @@ static inline void Set(UnkGoliathObject_ovb0106* obj, u64 key, f32* in) {
     UnkReflTypedPtr typed;
     typed.type = reinterpret_cast<char*>(obj->GetClass());
     typed.ptr = obj;
-    UnkGoliathValue_ovb0106 value = {base::reflection::ValueType<f32>(), in};
+    UnkTypedValue value = {base::reflection::ValueType<f32>(), in};
     if (UnkGoliathField_ovb0106* field = cls->FindField(key))
         SetReflectedFieldValue(reinterpret_cast<UnkReflField*>(field), reinterpret_cast<const UnkReflFieldObject*>(&typed),
                       reinterpret_cast<UnkReflValueArg*>(&value));

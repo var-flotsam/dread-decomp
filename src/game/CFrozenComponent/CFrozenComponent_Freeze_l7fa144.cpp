@@ -9,19 +9,12 @@
 #include "game/CAnimationComponent.h"
 #include "game/CFrozenComponent.h"
 #include "game/UnkAnimationComponent.h"
+#include "game/UnkTrackRecord_ovb0082.h"
 #include "types.h"
 
 using base::global::CStrId;
 
 extern char g_unk_7172721128[] __attribute__((visibility("hidden")));
-
-// The track that fills the request in.
-struct UnkFreezeTrack_l7fa144 {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10();
-    virtual void vf_0x18(ActionInsertRequest* request);
-};
 
 struct UnkFreezeCharClass_l7fa144 {
     u8 pad_0x0[0x78];
@@ -87,7 +80,7 @@ void CFrozenComponent_PlayFreezeInitAction(UnkFrozenComponent* component, f32 ti
     UnkTrackQuery query = {fn_7100c58af8(), nullptr, -1.0f};
     fn_710117b08c(self->owner->animation, &query);
     if (query.result) {
-        reinterpret_cast<UnkFreezeTrack_l7fa144*>(query.result)->vf_0x18(&request);
+        reinterpret_cast<UnkTrackRecord_ovb0082*>(query.result)->vf_0x18(&request);
     } else if (!self->filter || !self->filter(self->filter_object, &request)) {
         request.action = self->char_class->freeze_id.data->Key();
         if (request.action == -1) {

@@ -8,15 +8,8 @@
 #include "game/ActionInsertRequest.h"
 #include "game/CAnimationComponent.h"
 #include "game/UnkAnimationComponent.h"
+#include "game/UnkTrackRecord_ovb0082.h"
 #include "types.h"
-
-// The track that fills the request in.
-struct UnkFallTrack_l0cc3d8 {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10();
-    virtual void vf_0x18(ActionInsertRequest* request);
-};
 
 struct UnkFallAI_l0cc3d8 {
     void** vtable;
@@ -104,7 +97,7 @@ void fn_71010cc3d8(UnkEnemyMovement_l0cc3d8* self) {
     if (self->actor->animation) {
         fn_710117b08c(self->actor->animation, &query);
         if (query.result)
-            reinterpret_cast<UnkFallTrack_l0cc3d8*>(query.result)->vf_0x18(&request);
+            reinterpret_cast<UnkTrackRecord_ovb0082*>(query.result)->vf_0x18(&request);
     }
     if (request.action == -1)
         return;

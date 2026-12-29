@@ -7,20 +7,16 @@
 #include "game/CBlackboard.h"
 #include "game/CDemolitionBlockLifeComponent.h"
 #include "game/CScenario.h"
+#include "game/UnkGameBlackboard.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTUProperty.h"
 #include "types.h"
 
 using base::global::CStrId;
 
-struct UnkDemolitionBlockValue_b48 {
-    CStrId id;
-    u64 field_0x8;
-};
-
 struct UnkDemolitionBlockLife_b48 {
     u8 pad_0x0[0x268];
-    UnkDemolitionBlockValue_b48* values;
+    CGameBBPropID* values;
     u64* keys;
     u32 count;
 };
@@ -41,7 +37,7 @@ bool CDemolitionBlockLifeComponent_GetBlackboardDeadFlag(UnkDemolitionBlockLife_
                     break;
             }
         }
-        UnkDemolitionBlockValue_b48* values = self->values;
+        CGameBBPropID* values = self->values;
         if (CBlackboard::CSection* section = fn_7101047270(blackboard, section_id))
             fn_710006d11c(section, &values[index].id, &value);
     }
