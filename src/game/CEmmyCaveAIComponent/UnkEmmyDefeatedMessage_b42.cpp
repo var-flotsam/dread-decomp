@@ -16,7 +16,7 @@ using base::global::CStrId;
 
 __attribute__((always_inline)) static inline void SendDefeated(const char* text, const char* script) {
     UnkMlogMessage_b42a1 message(CStrId(text, true));
-    fn_7100456b7c(reinterpret_cast<u8*>(g_unk_7101d47310) + 0x2128, &message);
+    fn_7100456b7c(g_unk_7101d47310->field_0x2128, &message);
     fn_7100000790(script, "");
 }
 

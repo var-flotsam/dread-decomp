@@ -5,6 +5,7 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntString.h"
 #include "base/global/CFilePathStrId.h"
+#include "base/reflection/UnkReflTypedPtr.h"
 #include "base/reflection/UnkReflValue.h"
 #include "types.h"
 
@@ -67,7 +68,7 @@ static inline void* ArgPtr_A5_b67(UnkReflValue* arg) {
 }
 
 UnkReflValue fn_710090396c(void*, char* obj, UnkReflValue* const* args) {
-    UnkLiquidPool_A5_b67* self = *reinterpret_cast<UnkLiquidPool_A5_b67**>(obj + 8);
+    auto* self = static_cast<UnkLiquidPool_A5_b67*>(reinterpret_cast<base::reflection::UnkReflTypedPtr*>(obj)->ptr);
     const UnkPathId_A5_b67* value = static_cast<const UnkPathId_A5_b67*>(ArgPtr_A5_b67(args[0]));
     self->path = *value;
     if (self->owner) {

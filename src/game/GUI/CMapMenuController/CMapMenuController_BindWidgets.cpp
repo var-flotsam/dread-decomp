@@ -56,7 +56,7 @@ struct UnkIdData {
 static_assert(__builtin_offsetof(UnkIdData, use_count) == 0x44, "UnkIdData placeholder layout");
 
 u64 Hash(const CStrId& id) {
-    return *reinterpret_cast<const u64*>(reinterpret_cast<const char*>(id.data) + 0x30);
+    return id.data->Key();
 }
 
 // A display object as this function sees it: the slot of the weak handle (vf_0x28), a setting by

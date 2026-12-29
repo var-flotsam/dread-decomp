@@ -5,6 +5,7 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "game/UnkCollisionRecord.h"
+#include "game/logic/collision/UnkBvhTree.h"
 #include "types.h"
 
 struct UnkHydrogigaEntry_b63a3 {
@@ -45,7 +46,7 @@ void fn_71005c437c(UnkHydrogigaAIReset_b63a3* self) {
     UnkHydrogigaEntry_b63a3* entry = self->entries;
     for (UnkHydrogigaEntry_b63a3* end = entry + count; entry != end; ++entry) {
         UnkCollisionObject* object = fn_71008640a4(collision, &entry->id);
-        if (object && reinterpret_cast<u8*>(object)[0x6a])
+        if (object && reinterpret_cast<UnkBvhCollider*>(object)->enabled)
             fn_71005c11fc(self, entry, false);
     }
 }

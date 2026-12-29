@@ -4,9 +4,10 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/CountedRef.h"
 #include "base/global/CStrId.h"
+#include "game/UnkTU437.h"
+#include "reflected/CDemolitionBlockActivatableActorLifeComponent.h"
 #include "types.h"
 #include <new>
-#include "game/UnkTU437.h"
 
 using base::global::CStrId;
 
@@ -39,11 +40,11 @@ void CDemolitionBlockActivatableActorLifeComponent_PassActivatableObjAnimsToCont
         handle->~UnkRefPtrMember();
         self->state = 2;
     }
-    base::RefCounted* target = self->target.ptr;
-    if (target && *reinterpret_cast<void**>(reinterpret_cast<char*>(target) + 0x10)) {
+    auto* target = static_cast<CGameLinkHandle<CEntity>*>(self->target.ptr);
+    if (target && target->target) {
         // reads the target's object pointer again, as the original does
         asm("" : "+r"(target));
-        void* object = fn_71008c3f34(*reinterpret_cast<void**>(reinterpret_cast<char*>(target) + 0x10));
+        void* object = fn_71008c3f34(target->target);
         if (object) {
             CStrId* a = new (sa) CStrId(self->info->first);
             CStrId* b = new (sb) CStrId(self->info->second);

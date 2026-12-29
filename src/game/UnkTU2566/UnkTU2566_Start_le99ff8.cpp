@@ -25,8 +25,10 @@
 #include "game/UnkGameBlackboard.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkItemProperties.h"
+#include "game/UnkLinkGroups.h"
 #include "game/UnkMapNamedDef_b49.h"
 #include "game/UnkMinimapRect.h"
+#include "game/UnkStruct_7172731438.h"
 #include "game/UnkSubId_7100fc4b34.h"
 #include "game/UnkTU0.h"
 #include "game/UnkTU106.h"
@@ -423,15 +425,15 @@ void fn_7100e99ff8(UnkMinimapManager_le99ff8* self) {
         self->used.Reset();
     }
 
-    u8* usables = reinterpret_cast<u8*>(&g_unk_7172753260);
-    self->callbacks[2].Register<UnkHintSet_le99ff8>(usables);
-    self->callbacks[3].Register<UnkHintSet_le99ff8>(usables + 0x80);
-    self->callbacks[0].Register<UnkHintSet_le99ff8>(usables + 0x100);
-    self->callbacks[1].Register<UnkHintSet_le99ff8>(usables + 0x200);
+    UnkLinkGroup* usables = g_unk_7172753260.groups;
+    self->callbacks[2].Register<UnkHintSet_le99ff8>(&usables[0]);
+    self->callbacks[3].Register<UnkHintSet_le99ff8>(&usables[1]);
+    self->callbacks[0].Register<UnkHintSet_le99ff8>(&usables[2]);
+    self->callbacks[1].Register<UnkHintSet_le99ff8>(&usables[4]);
     u8* doors = reinterpret_cast<u8*>(&g_unk_7172731438);
     self->callbacks[4].Register<UnkHintSet_le99ff8>(doors + 0x180);
     self->callbacks[5].Register<UnkHintSet_le99ff8>(doors + 0x200);
-    self->callbacks[7].Register<UnkHintSet_le99ff8>(doors + 0x100);
+    self->callbacks[7].Register<UnkHintSet_le99ff8>(&g_unk_7172731438.field_0x100);
     self->callbacks[6].Register<UnkHintSet_le99ff8>(doors);
     self->callbacks[8].Register<UnkHintSet_le99ff8>(&g_unk_7172732378);
     self->callbacks[9].Register<UnkHintSet_le99ff8>(g_unk_7172a09b98);

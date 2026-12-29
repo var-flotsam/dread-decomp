@@ -2,6 +2,7 @@
 // (when asked and nothing was found) in the table of its parent.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/reflection.h"
+#include "base/reflection/CClass.h"
 #include "base/reflection/CType.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "base/reflection/UnkReflCast.h"
@@ -48,7 +49,7 @@ static inline void ReadEntry(UnkReflValue* out, UnkValueEntry* e) {
     const void* value;
     if (!type) {
         value = nullptr;
-    } else if (e->by_pointer == 1 || *(const u64*)(type + 0x18) > 8) {
+    } else if (e->by_pointer == 1 || reinterpret_cast<const base::reflection::CType*>(type)->m_size > 8) {
         value = e->stored;
     } else {
         value = e;

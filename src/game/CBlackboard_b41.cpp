@@ -6,6 +6,7 @@
 #include <new>
 
 #include "base/reflection/ReflectedAttributes.h"
+#include "base/reflection/UnkReflTypedPtr.h"
 #include "base/reflection/UnkReflValue.h"
 #include "game/CBlackboard.h"
 #include "types.h"
@@ -15,7 +16,7 @@ using base::reflection::UnkReflValue;
 
 UnkReflValue fn_7101049fe0(void* data, void* object, base::reflection::FunctionArguments* args) {
     UnkReflValue* a = args->values;
-    CBlackboard* self = *reinterpret_cast<CBlackboard**>(static_cast<char*>(object) + 8);
+    auto* self = static_cast<CBlackboard*>(static_cast<base::reflection::UnkReflTypedPtr*>(object)->ptr);
     const CStrId* key;
     if (!a->type)
         key = nullptr;

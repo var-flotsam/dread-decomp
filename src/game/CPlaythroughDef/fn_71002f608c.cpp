@@ -6,6 +6,7 @@
 #include "base/global/CRntVector.h"
 #include "base/global/CRntString.h"
 #include "types.h"
+#include "base/UnkNodeOwner.h"
 #include "base/UnkVtableList.h"
 
 extern char unk_7101a222c8[];
@@ -15,8 +16,8 @@ using UnkNodeList_71002f608c = base::UnkVtableList<char>;
 template <char* Vtable, u32 Next>
 inline void DestroyStrList(UnkNodeList_71002f608c* self) {
     self->vtable = Vtable + 0x10;
-    for (char* n = self->head; n;) {
-        char* next = *reinterpret_cast<char**>(n + Next);
+    for (auto* n = reinterpret_cast<UnkListNode<Next>*>(self->head); n;) {
+        UnkListNode<Next>* next = n->next;
         auto* str = reinterpret_cast<base::global::CRntString*>(n);
         CRntString_Clear(str);
         CRntString_Destroy(str);

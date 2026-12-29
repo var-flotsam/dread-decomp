@@ -5,7 +5,9 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/reflection/UnkReflCast.h"
 #include "game/CPlayerInfo.h"
+#include "game/UnkActor.h"
 #include "game/UnkGameManager.h"
+#include "reflected/CCharClass.h"
 #include "types.h"
 
 #include "base/reflection/UnkClassGetters.h"
@@ -22,12 +24,12 @@ struct UnkRoomComponent_A5_b74 {
 };
 
 static inline void RoomApply_A5_b74(UnkRoomComponent_A5_b74* self, char* arg) {
-    char* manager = reinterpret_cast<char*>(g_unk_7101d47310) + 0x38;
+    u8* manager = g_unk_7101d47310->field_0x38;
     base::reflection::ReflectedObject* obj = self->owner->object;
     if (obj && !fn_710009d50c(obj->refl_GetDynamicClass(), fn_71011abbd4()))
         obj = nullptr;
-    fn_7100f0e4e4(manager, reinterpret_cast<char*>(obj) + 0x98,
-                  self->owner->field_0x30, arg + 0x30);
+    fn_7100f0e4e4(manager, &reinterpret_cast<CCharClass*>(obj)->name,
+                  self->owner->field_0x30, reinterpret_cast<UnkActor*>(arg)->field_0x30);
 }
 
 void fn_7100a23ae8(UnkRoomComponent_A5_b74* self, char* arg) {

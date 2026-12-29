@@ -14,6 +14,7 @@
 #include "game/CProjectileMovement.h"
 #include "game/CShockWaveComponent.h"
 #include "game/GetScaledBoneChainMatrixById.h"
+#include "game/UnkAcidBlobPart_ovb0135.h"
 #include "game/UnkSwitchObject.h"
 #include "game/UnkTU133.h"
 #include "game/UnkTU1370.h"
@@ -170,8 +171,8 @@ static inline UnkShockerActor_l6077d4* ActorOf(WeakHandle* handle) {
 
 // The world's part with this name hash, or null when there is none or it is not shown.
 static inline UnkSwitchObject* BeamOf(UnkWorld* world, u64 hash) {
-    UnkPart* part = fn_7101152b90(world, hash);
-    if (part && !fn_710114e680(reinterpret_cast<UnkObject*>(world), reinterpret_cast<u8*>(part)[0xb]))
+    auto* part = reinterpret_cast<UnkAcidBlobPart_ovb0135*>(fn_7101152b90(world, hash));
+    if (part && !fn_710114e680(reinterpret_cast<UnkObject*>(world), part->kind))
         part = nullptr;
     return reinterpret_cast<UnkSwitchObject*>(part);
 }

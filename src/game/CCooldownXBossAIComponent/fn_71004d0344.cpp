@@ -5,6 +5,7 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
+#include "reflected/CCharClassCooldownXBossAIComponent.h"
 #include "types.h"
 #include "game/UnkBossAIComponent.h"
 
@@ -25,7 +26,7 @@ struct UnkSelf_4d0344 {
     // Pointers stored from 4-byte alignment.
     u64_a4 field_0x161c[1];
     u8 pad_0x1624[0x1337c];
-    u64 field_0x149a0;
+    CCharClassCooldownXBossAIComponent* field_0x149a0;
     u8 field_0x149a8[1];
     u8 pad_0x149a9[0x787];
     u8 field_0x15130[1];
@@ -58,16 +59,16 @@ u32 CCooldownXBossAIComponent_InitAttacksFromCharClass(UnkSelf_4d0344* self, voi
     UnkComponent_4d0344* component = nullptr;
     if (object && fn_710009d50c(object->vf_0x0(), fn_71004cde00()))
         component = object;
-    self->field_0x149a0 = reinterpret_cast<u64>(component);
+    self->field_0x149a0 = reinterpret_cast<CCharClassCooldownXBossAIComponent*>(component);
     Register(self, self->field_0x149a8);
-    fn_71004c3604(self->field_0x149a8, reinterpret_cast<u8*>(self->field_0x149a0 + 0x528));
+    fn_71004c3604(self->field_0x149a8, reinterpret_cast<u8*>(&self->field_0x149a0->oCooldownXBossLavaCarpetAttackDef));
     Register(self, self->field_0x15130);
-    fn_71004c6564(self->field_0x15130, reinterpret_cast<u8*>(self->field_0x149a0 + 0x658));
+    fn_71004c6564(self->field_0x15130, reinterpret_cast<u8*>(&self->field_0x149a0->oCooldownXBossLavaDropsAttackDef));
     Register(self, self->field_0x15480);
-    fn_71004c987c(self->field_0x15480, reinterpret_cast<u8*>(self->field_0x149a0 + 0x7e8));
+    fn_71004c987c(self->field_0x15480, reinterpret_cast<u8*>(&self->field_0x149a0->oCooldownXBossReaperAttackDef));
     Register(self, self->field_0x15510);
-    fn_71004cb4f4(self->field_0x15510, reinterpret_cast<u8*>(self->field_0x149a0 + 0x9f0));
+    fn_71004cb4f4(self->field_0x15510, reinterpret_cast<u8*>(&self->field_0x149a0->oCooldownXBossWindTunnelAttackDef));
     Register(self, self->field_0x155a8);
-    fn_71004c26ec(self->field_0x155a8, reinterpret_cast<u8*>(self->field_0x149a0 + 0xb38));
+    fn_71004c26ec(self->field_0x155a8, reinterpret_cast<u8*>(&self->field_0x149a0->oCooldownXBossLaserBiteAttackDef));
     return result & 1;
 }

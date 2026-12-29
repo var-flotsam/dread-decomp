@@ -31,6 +31,8 @@
 #include "game/CCharClassLiquidPoolComponent.h"
 #include "game/CLiquidSimulationComponent.h"
 #include "game/CPlayerInfo.h"
+#include "game/UnkActor.h"
+#include "game/UnkCooldownManager_ldf2b68.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTU2553.h"
 #include "game/UnkTU2702.h"
@@ -86,15 +88,15 @@ void fn_7100a46f74(UnkLiquidPoolSelf_ovb0075* self);
 
 void fn_7100900b40(UnkLiquidPoolSelf_ovb0075* self) {
     fn_7100a46f74(self);
-    bool active = reinterpret_cast<char*>(g_unk_7101d47310)[0x2441] ? true : self->field_0xc11;
+    bool active = g_unk_7101d47310->field_0x2441 ? true : self->field_0xc11;
     reinterpret_cast<void (*)(UnkLiquidPoolSelf_ovb0075*, bool)>(self->vtable[0x208 / 8])(self, active);
     base::DeferredSet<void>** slot = &self->field_0xbe8;
-    char* manager = reinterpret_cast<char*>(g_unk_7101d47310);
+    auto* manager = reinterpret_cast<UnkCooldownManager_ldf2b68*>(g_unk_7101d47310);
     if (*slot) {
         fn_71004f3ea4(*slot, slot);
         *slot = nullptr;
     }
-    *slot = reinterpret_cast<base::DeferredSet<void>*>(manager + 0x1e28);
+    *slot = reinterpret_cast<base::DeferredSet<void>*>(&manager->cooldown_watchers);
     fn_71004f3cf0(*slot, slot);
     UnkLiquidPoolOwner_ovb0075* owner = self->owner;
     owner->field_0x388 = reinterpret_cast<base::math::Vector3 (*)(UnkLiquidPoolSelf_ovb0075*)>(self->vtable[0x178 / 8])(self);
@@ -515,10 +517,10 @@ struct UnkLiquidPoolMover_ovb0075 {
 void fn_7100901dd4(UnkLiquidPoolEnter_ovb0075* self, UnkLiquidPoolActor_ovb0075* actor, const base::math::Vector3* pos) {
     fn_7100a45f08(self, actor, pos);
     if (self->field_0x9b8 == 0 && !actor->field_0x1b5 && fn_7100df5c38(g_unk_7101d47310, actor)) {
-        char* player = reinterpret_cast<char*>(fn_7100dec788(g_unk_7101d47310));
-        if (fn_7100f0d7b0(reinterpret_cast<UnkPlayerInfo_ovb0071*>(reinterpret_cast<char*>(g_unk_7101d47310) + 0x38), self,
+        UnkActor* player = reinterpret_cast<UnkActor*>(fn_7100dec788(g_unk_7101d47310));
+        if (fn_7100f0d7b0(reinterpret_cast<UnkPlayerInfo_ovb0071*>(g_unk_7101d47310->field_0x38), self,
                           reinterpret_cast<const base::math::CVector3D*>(pos)) == 0)
-            self->SetRatio(reinterpret_cast<const f32*>(player + 0x44), 4, true);
+            self->SetRatio(&player->field_0x44, 4, true);
         return;
     }
     if (UnkLiquidPoolMover_ovb0075* mover = fn_71009019bc(actor)) {

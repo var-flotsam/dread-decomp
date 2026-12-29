@@ -4,7 +4,9 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/CVector4D.h"
 #include "base/math/CVectorOps.h"
+#include "base/reflection/UnkReflTypedPtr.h"
 #include "base/reflection/UnkReflValue.h"
+#include "reflected/CCharClassDoorLifeComponent.h"
 #include "types.h"
 
 using base::math::CVector4D;
@@ -12,19 +14,20 @@ using base::math::UnkVector4D;
 using base::reflection::UnkReflValue;
 
 namespace {
-template <u32 Offset>
+template <CVector4D CCharClassDoorLifeComponent::*Member>
 inline UnkReflValue SetVector(char* obj, UnkReflValue* const* args) {
     UnkReflValue* arg = args[0];
-    char* target = *reinterpret_cast<char**>(obj + 8);
+    auto* target =
+        static_cast<CCharClassDoorLifeComponent*>(reinterpret_cast<base::reflection::UnkReflTypedPtr*>(obj)->ptr);
     UnkVector4D v(*base::reflection::refl_ArgValue<UnkVector4D>(arg));
-    Assign(*reinterpret_cast<CVector4D*>(target + Offset), v);
+    Assign(target->*Member, v);
     return base::reflection::refl_EmptyValue();
 }
 }  // namespace
 
 UnkReflValue fn_71008b309c(void*, char* obj, UnkReflValue* const* args) {
-    return SetVector<0x130>(obj, args);
+    return SetVector<&CCharClassDoorLifeComponent::vDefaultLightColor>(obj, args);
 }
 UnkReflValue fn_71008b3184(void*, char* obj, UnkReflValue* const* args) {
-    return SetVector<0x140>(obj, args);
+    return SetVector<&CCharClassDoorLifeComponent::vBlockLightColor>(obj, args);
 }

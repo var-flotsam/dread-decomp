@@ -7,6 +7,7 @@
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/CProjectileMovement.h"
+#include "reflected/CCharClassVulkranMagmaBallMovementComponent.h"
 #include "types.h"
 
 using base::global::CRntString;
@@ -43,7 +44,7 @@ bool fn_71006df684(UnkVulkranMagmaBallMovement* self, UnkKraidCreatureArg* arg) 
         return result;
     }
     self->field_0x5d0 = obj;
-    UnkVulkranBuiltId built(*reinterpret_cast<const CRntString*>(reinterpret_cast<const char*>(obj) + 0x68));
+    UnkVulkranBuiltId built(reinterpret_cast<const CCharClassVulkranMagmaBallMovementComponent*>(obj)->sDamageID);
     self->field_0x300.ReleaseAndTake(built.id);
     return result;
 }

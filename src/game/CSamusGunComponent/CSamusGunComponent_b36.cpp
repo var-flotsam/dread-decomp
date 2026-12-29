@@ -1,6 +1,7 @@
 // Functions in the CSamusGunComponent unit (tools/tu_map.py).
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CBreakableTileGroup.h"
+#include "game/CollisionHit.h"
 #include "types.h"
 
 struct UnkQueryObj;
@@ -18,7 +19,7 @@ struct UnkSamusGunComponent {
 // Looks up the object at `key` (+0x14 of `info`) and, when this component accepts its kind,
 // switches it (fn_7100c9fe00). Returns whether it did.
 bool fn_710085aab0(UnkSamusGunComponent* self, void* where, char* info) {
-    UnkQueryObj* obj = fn_7100ca2048(where, info + 0x14, 1);
+    UnkQueryObj* obj = fn_7100ca2048(where, &reinterpret_cast<CollisionHit*>(info)->point, 1);
     if (obj && self->vf_0x1c8(fn_7100c9e960(obj))) {
         fn_7100c9fe00(reinterpret_cast<UnkBreakableTile*>(obj), 0, 0, true, false);
         return true;

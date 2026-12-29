@@ -72,7 +72,7 @@ struct UnkShockWaveComponent_ovb0123 {
 };
 
 static inline UnkOwner* SecondPlayer(UnkGameManager* gm) {
-    auto* ref = *reinterpret_cast<UnkShockWavePlayerRef_ovb0123**>(reinterpret_cast<char*>(gm) + 0x29a0);
+    auto* ref = reinterpret_cast<UnkShockWavePlayerRef_ovb0123*>(gm->field_0x29a0);
     return ref ? ref->actor : nullptr;
 }
 

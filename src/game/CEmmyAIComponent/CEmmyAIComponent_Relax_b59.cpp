@@ -18,6 +18,7 @@
 #include "game/UnkTUProperty.h"
 #include "game/behaviortree/CBehavior.h"
 #include "game/behaviortree/CEmmyChaseAction.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 #include "game/UnkTypedValue.h"
 
@@ -92,7 +93,7 @@ void fn_710055b1e8(UnkEmmyRelaxAI_b59* self) {
         if (!fn_710054782c(self)) {
             UnkEmmyRelaxRecord_b59* r = &self->field_0x14b40;
             fn_7100546a30(self, 2, other, nullptr);
-            if (r->field_0x0 && *reinterpret_cast<void**>(r->field_0x0 + 0x10)) {
+            if (r->field_0x0 && reinterpret_cast<WeakHandle*>(r->field_0x0)->target) {
                 u32 a = r->field_0xc;
                 r->field_0x44 = r->field_0x10;
                 r->field_0x48 = r->field_0x14;

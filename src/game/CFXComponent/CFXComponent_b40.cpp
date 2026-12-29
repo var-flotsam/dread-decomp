@@ -6,6 +6,7 @@
 #include "../../game_s7/UnkPropS7.h"
 #include "base/global/timeline/CEvent.h"
 #include "base/reflection/ReflectedAttributes.h"
+#include "base/reflection/UnkReflTypedPtr.h"
 #include "base/reflection/UnkReflValue.h"
 #include "game/CFXComponent.h"
 #include "types.h"
@@ -16,7 +17,7 @@ struct UnkWorld;
 
 UnkReflValue fn_710115790c(void*, char* obj, UnkReflValue* const* args) {
     UnkReflValue* arg = args[0];
-    UnkWorld* target = *reinterpret_cast<UnkWorld**>(obj + 8);
+    UnkWorld* target = static_cast<UnkWorld*>(reinterpret_cast<base::reflection::UnkReflTypedPtr*>(obj)->ptr);
     void* stream;
     if (!arg->type)
         stream = nullptr;

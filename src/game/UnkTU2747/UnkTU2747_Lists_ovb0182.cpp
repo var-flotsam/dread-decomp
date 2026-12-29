@@ -21,6 +21,7 @@
 #include "game/UnkTU1674.h"
 #include "game/UnkTU2747.h"
 #include "game/UnkTU57.h"
+#include "reflected/GUI/CDisplayObject.h"
 #include "types.h"
 
 struct UnkClone_fn_71011d3180;
@@ -281,18 +282,13 @@ struct UnkNamedChild_ovb0182 {
     virtual UnkCompared_0x30* vf_0x10();
 };
 
-struct UnkNamedChildren_ovb0182 {
-    u8 pad_0x0[0x100];
-    u32 count;  // 0x100
-};
-
 template <u64 Off>
-static inline UnkNamedChild_ovb0182* FindChild(UnkNamedChildren_ovb0182* self) {
+static inline UnkNamedChild_ovb0182* FindChild(GUI::CDisplayObject* self) {
     UnkIdEntry_ovb0182*& slot = *reinterpret_cast<UnkIdEntry_ovb0182**>(reinterpret_cast<char*>(&GameManagerIdTable()) + Off);
     ++slot->refs;
     const UnkCompared_0x30* key = reinterpret_cast<const UnkCompared_0x30*>(slot->key);
-    UnkNamedChild_ovb0182** first = reinterpret_cast<UnkNamedChild_ovb0182**>(reinterpret_cast<char*>(self) + 0x104);
-    for (UnkNamedChild_ovb0182** it = first; it != first + self->count;) {
+    UnkNamedChild_ovb0182** first = reinterpret_cast<UnkNamedChild_ovb0182**>(self->effects.storage);
+    for (UnkNamedChild_ovb0182** it = first; it != first + self->effects.count;) {
         UnkNamedChild_ovb0182* r = fn_710007f120((*it)->vf_0x10(), key) ? *it : nullptr;
         ++it;
         if (r)
@@ -302,13 +298,13 @@ static inline UnkNamedChild_ovb0182* FindChild(UnkNamedChildren_ovb0182* self) {
 }
 
 template <u64 Off, void (*Ctor)(void*, void*)>
-static inline void* GetOrCreate(UnkNamedChildren_ovb0182* self) {
+static inline void* GetOrCreate(GUI::CDisplayObject* self) {
     UnkNamedChild_ovb0182* child = FindChild<Off>(self);
     if (!child) {
         child = static_cast<UnkNamedChild_ovb0182*>(AllocateObject(0x40, 0xc));
         Ctor(child, self);
-        reinterpret_cast<UnkNamedChild_ovb0182**>(reinterpret_cast<char*>(self) + 0x104)[self->count] = child;
-        self->count = self->count + 1;
+        reinterpret_cast<UnkNamedChild_ovb0182**>(self->effects.storage)[self->effects.count] = child;
+        self->effects.count = self->effects.count + 1;
     }
     return child;
 }
@@ -317,18 +313,18 @@ static inline void* GetOrCreate(UnkNamedChildren_ovb0182* self) {
 // +0x104 (count at +0x100) or created (0x40 bytes) and appended.
 UnkGuiParams_gdo* fn_71011ce0d8(UnkGuiDisplayObject* self) {
     return reinterpret_cast<UnkGuiParams_gdo*>(
-        GetOrCreate<0x940, fn_710120280c>(reinterpret_cast<UnkNamedChildren_ovb0182*>(self)));
+        GetOrCreate<0x940, fn_710120280c>(reinterpret_cast<GUI::CDisplayObject*>(self)));
 }
 void* fn_71011ce24c(UnkGuiDisplayObject* self) {
-    return GetOrCreate<0xfc0, fn_7101202d1c>(reinterpret_cast<UnkNamedChildren_ovb0182*>(self));
+    return GetOrCreate<0xfc0, fn_7101202d1c>(reinterpret_cast<GUI::CDisplayObject*>(self));
 }
 
 // The same lookup alone, for the two ids.
 char* fn_71011ce37c(char* self) {
-    return reinterpret_cast<char*>(FindChild<0xfc0>(reinterpret_cast<UnkNamedChildren_ovb0182*>(self)));
+    return reinterpret_cast<char*>(FindChild<0xfc0>(reinterpret_cast<GUI::CDisplayObject*>(self)));
 }
 char* fn_71011ce9b4(char* self) {
-    return reinterpret_cast<char*>(FindChild<0x940>(reinterpret_cast<UnkNamedChildren_ovb0182*>(self)));
+    return reinterpret_cast<char*>(FindChild<0x940>(reinterpret_cast<GUI::CDisplayObject*>(self)));
 }
 
 // --- the colour block ---
@@ -575,11 +571,12 @@ namespace {
 // The state object at +0x30: destroyed by fn_7100b03a74, freed, and cleared.
 struct UnkStateAt0x30 {
     static void Release(char* self) {
-        void* state = *reinterpret_cast<void**>(self + 0x30);
+        auto* object = reinterpret_cast<GUI::CDisplayObject*>(self);
+        void* state = object->state_player;
         if (state) {
             fn_7100b03a74(state);
             ::operator delete(state);
-            *reinterpret_cast<void**>(self + 0x30) = nullptr;
+            object->state_player = nullptr;
         }
     }
 };
@@ -587,7 +584,8 @@ struct UnkStateAt0x30 {
 // The owned object at +0x128.
 struct UnkOwnedAt0x128 {
     static void Release(char* self) {
-        UnkDeleted_ovb0182*& owned = *reinterpret_cast<UnkDeleted_ovb0182**>(self + 0x128);
+        auto* object = reinterpret_cast<GUI::CDisplayObject*>(self);
+        UnkDeleted_ovb0182*& owned = reinterpret_cast<UnkDeleted_ovb0182*&>(object->state_object);
         if (owned) {
             delete owned;
             owned = nullptr;
@@ -595,11 +593,12 @@ struct UnkOwnedAt0x128 {
     }
 };
 
-// The render slots at +0xb8, whose count is at +0x100.
+// The event handlers at +0xb8, and the count of the effects at +0x100.
 struct UnkSlotsAt0xb8 {
     static void Release(char* self) {
-        *reinterpret_cast<u32*>(self + 0x100) = 0;
-        fn_7100b1e048(self + 0xb8);
+        auto* object = reinterpret_cast<GUI::CDisplayObject*>(self);
+        object->effects.count = 0;
+        fn_7100b1e048(&object->event_handlers);
     }
 };
 

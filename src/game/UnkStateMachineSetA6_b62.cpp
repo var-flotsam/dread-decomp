@@ -17,6 +17,8 @@
 #include "game/UnkTU0.h"
 #include "game/UnkTU2553.h"
 #include "game/UnkTimelineComponent.h"
+#include "reflected/CCharClassAccessPointComponent.h"
+#include "reflected/CCharClassMapAcquisitionComponent.h"
 #include "types.h"
 
 struct UnkSmState_A6_b62 {
@@ -477,7 +479,7 @@ struct UnkSaveAccessPoint2_A6_b62 : UnkSaveUsable_A6_b62 {
     u8 pad_0xf0[0x5e8 - 0xf0];
     UnkSmMachine_A6_b62 machine;
     u8 pad_0x698[0x698 - 0x698];
-    u8* data;
+    const CCharClassAccessPointComponent* data;
     u8 pad_0x6a0[0x908 - 0x6a0];
     u32 field_0x908;
     u8 pad_0x90c[0x918 - 0x90c];
@@ -492,7 +494,7 @@ void fn_7100a70380(UnkSaveAccessPoint2_A6_b62* self) {
         self->field_0x908 = 0;
         u64 a = reinterpret_cast<UnkUsableVirt_A6_b62*>(self)->Get<0x1a0>();
         fn_7100aa0b04(reinterpret_cast<UnkUsableVirt_A6_b62*>(self), a,
-                      reinterpret_cast<u64>(self->data + 0x1e0), g_unk_710164b540);
+                      reinterpret_cast<u64>(&self->data->sSaveRingsOpenAction), g_unk_710164b540);
     });
 }
 
@@ -501,7 +503,7 @@ struct UnkSaveUsable3_A6_b62 : UnkSaveUsable_A6_b62 {
     u8 pad_0xf0[0x548 - 0xf0];
     UnkSmMachine_A6_b62 machine;
     u8 pad_0x5f8[0x7f8 - 0x5f8];
-    u8* data;
+    const CCharClassMapAcquisitionComponent* data;
     u32 field_0x800;
     u8 pad_0x804[0x814 - 0x804];
     u32 field_0x814;
@@ -512,10 +514,11 @@ void fn_7100a86490(UnkSaveUsable3_A6_b62* self) {
         self->field_0x814 = 0;
         SetKey_A6_b62(self->link, &g_unk_710164b5a8);
         RequestState_A6_b62<5, 6>(&self->machine, 3);
-        u8* data = self->data;
+        const CCharClassMapAcquisitionComponent* data = self->data;
         self->field_0x800 = 0;
-        fn_7100aa0b04(reinterpret_cast<UnkUsableVirt_A6_b62*>(self), reinterpret_cast<u64>(data + 0x1d8),
-                      reinterpret_cast<u64>(data + 0x1f0), g_unk_710164b590);
+        fn_7100aa0b04(reinterpret_cast<UnkUsableVirt_A6_b62*>(self),
+                      reinterpret_cast<u64>(&data->sUseAfterDownLoadMapAction),
+                      reinterpret_cast<u64>(&data->sSaveRingsOpenAction), g_unk_710164b590);
     });
 }
 
@@ -538,7 +541,8 @@ void fn_7100a71040(UnkUseStation_A6_b62<0x5e8, 0x698>* self, bool show) {
         RequestState_A6_b62<4, 5>(&self->station, 1);
         RequestState_A6_b62<7, 8>(&self->machine, 7);
         u64 a = self->Get<0x1b0>();
-        fn_7100aa0b04(self, a, reinterpret_cast<u64>(self->data + 0x1e8), g_unk_710164b540);
+        auto* data = reinterpret_cast<const CCharClassAccessPointComponent*>(self->data);
+        fn_7100aa0b04(self, a, reinterpret_cast<u64>(&data->sSaveRingsCloseAction), g_unk_710164b540);
         return;
     }
     fn_7100aa2570(self, show);
@@ -551,7 +555,8 @@ void fn_7100a869d4(UnkUseStation_A6_b62<0x548, 0x7f8>* self, bool show) {
         RequestState_A6_b62<5, 6>(&self->station, 1);
         RequestState_A6_b62<7, 8>(&self->machine, 7);
         u64 a = self->Get<0x1b0>();
-        fn_7100aa0b04(self, a, reinterpret_cast<u64>(self->data + 0x1f8), g_unk_710164b590);
+        auto* data = reinterpret_cast<const CCharClassMapAcquisitionComponent*>(self->data);
+        fn_7100aa0b04(self, a, reinterpret_cast<u64>(&data->sSaveRingsCloseAction), g_unk_710164b590);
         return;
     }
     fn_7100aa2570(self, show);

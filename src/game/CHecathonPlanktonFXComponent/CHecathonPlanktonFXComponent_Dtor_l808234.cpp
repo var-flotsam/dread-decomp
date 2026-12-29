@@ -9,6 +9,7 @@
 #include "base/global/CRntVector.h"
 #include "game/CHecathonPlanktonFXComponent.h"
 #include "game/UnkComponent.h"
+#include "game/UnkModel.h"
 #include "game/UnkPlanktonEmitter_l808234.h"
 #include "game/UnkPlanktonFX_l808234.h"
 #include "game/UnkPlanktonPoint_l808234.h"
@@ -18,15 +19,13 @@
 
 using base::global::CFilePathStrId;
 
-struct UnkModel;
-
 static_assert(sizeof(UnkPlanktonEmitter_l808234) == 0x1d0, "emitter size");
 
 static_assert(__builtin_offsetof(UnkPlanktonFX_l808234, intensity) == 0x1294, "layout");
 static_assert(__builtin_offsetof(UnkPlanktonFX_l808234, model) == 0x12c0, "layout");
 
 static inline UnkItemBase_71011a91c4* Item_l808234(UnkModel* model) {
-    return model ? reinterpret_cast<UnkItemBase_71011a91c4*>(reinterpret_cast<char*>(model) + 8) : nullptr;
+    return model ? reinterpret_cast<UnkItemBase_71011a91c4*>(&model->field_0x8) : nullptr;
 }
 
 void fn_7100808234(UnkPlanktonFX_l808234* self) {

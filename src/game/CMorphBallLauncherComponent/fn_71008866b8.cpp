@@ -5,6 +5,7 @@
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/UnkComponent.h"
+#include "reflected/CMorphBallLauncherComponent.h"
 #include "types.h"
 
 // The handler is defined in src/game/UnkStateMachineSet_b60.cpp.
@@ -61,15 +62,16 @@ struct __attribute__((packed)) UnkMbl_Slot {
 };
 
 static inline void Add(char* self, UnkMbl_Entry* e) {
-    UnkMbl_Slot* slots = reinterpret_cast<UnkMbl_Slot*>(self + 0x22c);
-    u32 n = *reinterpret_cast<u32*>(self + 0x228);
+    base::StateMachine* machine = &reinterpret_cast<CMorphBallLauncherComponent*>(self)->state_machine;
+    UnkMbl_Slot* slots = reinterpret_cast<UnkMbl_Slot*>(&machine->states);
+    u32 n = machine->count;
     UnkMbl_Slot* end = slots + n;
     for (UnkMbl_Slot* p = slots; p != end; ++p)
         if (p->entry->id == e->id)
             return;
-    e->registry = reinterpret_cast<UnkMbl_Registry*>(self + 0x208);
+    e->registry = reinterpret_cast<UnkMbl_Registry*>(machine);
     end->entry = e;
-    *reinterpret_cast<u32*>(self + 0x228) = n + 1;
+    machine->count = n + 1;
 }
 
 bool fn_71008866b8(char* self, void* arg) {

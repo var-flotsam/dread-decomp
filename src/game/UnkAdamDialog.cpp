@@ -82,7 +82,7 @@ struct UnkDialogHolder_fb89b4 {
 // (2 unless set) is 2; closing it calls fn_7100fb9564 with `owner`.
 void fn_7100fb89b4(UnkAdamDialog* owner, const CStrId& key, void* arg2, const CStrId& arg3) {
     s32 mode = 2;
-    CBlackboard* blackboard = reinterpret_cast<CBlackboard*>(reinterpret_cast<char*>(g_unk_7101d47310) + 0x820);
+    CBlackboard* blackboard = &g_unk_7101d47310->field_0x820;
     const CStrId& section = *reinterpret_cast<CStrId*>(GameManagerIdTable().pad_0x0 + 0x2050);
     const CGameBBPropID& name = Qid(reinterpret_cast<UnkDialogDef&>(g_unk_7172759b50));
     if (CBlackboard::CSection* s = fn_7101047270(blackboard, section))

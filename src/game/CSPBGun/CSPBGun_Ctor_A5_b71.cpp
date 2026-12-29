@@ -48,7 +48,7 @@ static_assert(__builtin_offsetof(UnkSPBGunCtor_A5_b71, field_0x18e8) == 0x18e8, 
 
 void fn_710085ece0_A5_b71(UnkSPBGunCtor_A5_b71* self) asm("_Z13fn_710085ece0v");
 void fn_710085ece0_A5_b71(UnkSPBGunCtor_A5_b71* self) {
-    char* block = reinterpret_cast<char*>(self) + 0x1880;
+    char* block = reinterpret_cast<char*>(&self->field_0x1880);
 #if defined(__aarch64__)
 #endif
     fn_710082fa78(reinterpret_cast<UnkBeamGun_A5_b71*>(self));

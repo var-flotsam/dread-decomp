@@ -3,6 +3,7 @@
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "base/math/UnkOneVector3.h"
+#include "game/UnkSwitchObject.h"
 #include "game/UnkTU284.h"
 #include "game/UnkXformNode.h"
 #include "types.h"
@@ -78,6 +79,6 @@ void fn_7100572a68(UnkEmmyBehavior_b0258p* self) {
     v.x = tx * 0.02f;
     v.y = ty * 0.02f;
     v.z = tz * 0.02f;
-    fn_7100207be8(reinterpret_cast<UnkXformNode*>(reinterpret_cast<char*>(found) + 0x28), &v);
+    fn_7100207be8(reinterpret_cast<UnkXformNode*>(reinterpret_cast<UnkSwitchObject*>(found)->field_0x28), &v);
     self->vf_0x38();
 }

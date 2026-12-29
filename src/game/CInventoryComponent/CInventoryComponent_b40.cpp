@@ -4,6 +4,7 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "base/reflection/ReflectedAttributes.h"
+#include "base/reflection/UnkReflTypedPtr.h"
 #include "base/reflection/UnkReflValue.h"
 #include "game/UnkStrIdHandle.h"
 #include "types.h"
@@ -34,7 +35,7 @@ struct UnkInventory_b40a3 {
 };
 
 UnkReflValue fn_7101149564(void*, char* obj, UnkReflValue* const* args) {
-    auto* self = *reinterpret_cast<UnkInventory_b40a3**>(obj + 8);
+    auto* self = static_cast<UnkInventory_b40a3*>(reinterpret_cast<base::reflection::UnkReflTypedPtr*>(obj)->ptr);
     UnkReflValue* arg = args[0];
     const CStrId* id;
     if (!arg->type)

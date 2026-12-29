@@ -3,6 +3,7 @@
 // id at +0xb8 and hands it to that component (virtual 0x188); always returns true.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
+#include "game/DamageRequest.h"
 #include "game/UnkTU1370.h"
 #include "types.h"
 
@@ -19,7 +20,7 @@ struct UnkCooldownRequest_A2_b71 {
 
     UnkCooldownRequest_A2_b71() { fn_71008c0c74(reinterpret_cast<UnkStruct_71008c0c74*>(this)); }
     ~UnkCooldownRequest_A2_b71() { fn_71008c1558(reinterpret_cast<UnkBase_71003cc474*>(this)); }
-    CStrId& Id() { return *reinterpret_cast<CStrId*>(raw + 0xb8); }
+    CStrId& Id() { return reinterpret_cast<DamageRequest*>(raw)->damage_id; }
 };
 
 struct UnkCooldownTarget_A2_b71 {

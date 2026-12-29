@@ -247,7 +247,7 @@ static inline UnkSmartObjectActor* LinkedObject_A5_b76(UnkPlatformSmartLink_A5_b
 }
 
 void fn_7100a09948(UnkPlatformSelf_A5_b76* self) {
-    self->vf_0x140(reinterpret_cast<char*>(g_unk_7101d47310) + 0x968);
+    self->vf_0x140(&g_unk_7101d47310->field_0x968);
     if (!self->on) {
         fn_7100d7c828(reinterpret_cast<UnkActor*>(self->entity), &g_unk_710164b4c0, false);
         self->on = true;

@@ -54,9 +54,10 @@ void fn_71008b4544(UnkEnemyLifeComponent_ovb0090* self) {
 using base::UnkStrIdMember;
 
 void fn_71008b46cc(char* self) {
+    auto* component = reinterpret_cast<UnkEnemyLifeComponent_ovb0090*>(self);
     *reinterpret_cast<char**>(self) = reinterpret_cast<char*>(g_unk_7101a7de00) + 0x10;
-    reinterpret_cast<UnkStrIdMember*>(self + 0x128)->~UnkStrIdMember();
-    reinterpret_cast<UnkStrIdMember*>(self + 0x120)->~UnkStrIdMember();
-    fn_71008c2de0(self + 0xa8);
+    reinterpret_cast<UnkStrIdMember*>(&component->field_0x128)->~UnkStrIdMember();
+    reinterpret_cast<UnkStrIdMember*>(&component->field_0x120)->~UnkStrIdMember();
+    fn_71008c2de0(component->oDamageSourceFactor);
     fn_71008bcb3c(self);
 }

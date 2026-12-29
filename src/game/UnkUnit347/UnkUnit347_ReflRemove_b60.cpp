@@ -5,6 +5,7 @@
 // is then erased (fn_71002430e8). Returns whether there was an entry.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/reflection/ReflectedAttributes.h"
+#include "base/reflection/UnkReflTypedPtr.h"
 #include "base/reflection/UnkReflValue.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTU2553.h"
@@ -82,7 +83,7 @@ static inline bool Remove_b60(UnkRemovedOwner_b60* self,
 
 UnkReflValue fn_7100264100(void*, char* obj, UnkReflValue* const* args) {
     UnkReflValue* a = args[0];
-    auto* self = *reinterpret_cast<UnkRemovedOwner_b60**>(obj + 8);
+    auto* self = static_cast<UnkRemovedOwner_b60*>(reinterpret_cast<base::reflection::UnkReflTypedPtr*>(obj)->ptr);
     auto* key = static_cast<UnkHashedKey_b60* const*>(ArgPtr_b60(a));
     bool removed = Remove_b60(self, key);
     const base::reflection::CType* type = base::reflection::ValueType<bool>();

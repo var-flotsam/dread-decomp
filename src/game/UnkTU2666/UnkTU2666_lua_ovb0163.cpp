@@ -7,6 +7,7 @@
 
 #include "base/UnkRegistry.h"
 #include "base/UnkStrIdPathPair.h"
+#include "base/global/UnkTwoStepStrId.h"
 #include "base/global/CRntVector.h"
 #include "base/animation/CAnimationResource.h"
 #include "base/file/CPackManagerDevice.h"
@@ -146,13 +147,10 @@ s32 ImpactPlayerLeftIce(lua_State* L) {
 using base::global::CFilePathStrId;
 
 struct UnkMaskedId {
-    union {
-        CStrId id;
-    };
+    UnkStrIdTwoStep id;
     u8 pad_0x8[0x18];
     UnkMaskedId();
     explicit UnkMaskedId(u32 v);
-    ~UnkMaskedId() { id.~CStrId(); }
 };
 void fn_7100c93aec(UnkMaskedId* self, u32 v);
 inline UnkMaskedId::UnkMaskedId() { fn_7100c939dc(this); }
@@ -764,7 +762,7 @@ s32 FormatSavedGames(lua_State*) {
         reinterpret_cast<UnkRegistryNotify_b0163*>(Registry_b0163())->Notify(node, true);
     fn_7100df9728(g_unk_7101d47310);
     fn_7100000790("slots.SetAllDirty", g_empty_text);
-    reinterpret_cast<u8*>(g_unk_7101d47310)[0x1aa8] = 1;
+    g_unk_7101d47310->field_0x1aa8 = true;
     fn_7100133020();
     return 0;
 }

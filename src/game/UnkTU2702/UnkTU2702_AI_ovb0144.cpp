@@ -10,6 +10,7 @@
 #include "game/UnkAIJ_b0144.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CStrId.h"
+#include "base/global/StringPool.h"
 #include "base/math/UnkZeroVector3.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/ReflectedAttributes.h"
@@ -153,7 +154,9 @@ struct UnkAIC_b0144 {
     bool field_0x179c;
 };
 
-static inline u64 EffectKey() { return *reinterpret_cast<u64*>(g_unk_7172a062e0 + 0x30); }
+static inline u64 EffectKey() {
+    return reinterpret_cast<const base::global::StringPoolEntry*>(g_unk_7172a062e0)->string.key;
+}
 
 void fn_710110cacc(UnkAIC_b0144* self);
 

@@ -25,10 +25,9 @@ extern u64 g_unk_7101d58740;
 
 void fn_71000733e4(UnkRumbleManager* self) {
     typedef u64 word;
-    char* base = reinterpret_cast<char*>(self);
     self->vtable = g_unk_7101a1a330 + 0x10;
-    *reinterpret_cast<word*>(base + 0x1ec) = 0;
-    *reinterpret_cast<word*>(base + 0x1f4) = 0;
+    *reinterpret_cast<word*>(self->field_0x1ec) = 0;
+    *reinterpret_cast<word*>(self->field_0x1f4) = 0;
     self->field_0x1fc = 0;
     new (&self->mixers[0]) nn::hid::VibrationMixer();
     new (&self->mixers[1]) nn::hid::VibrationMixer();
@@ -40,7 +39,7 @@ void fn_71000733e4(UnkRumbleManager* self) {
     self->field_0x20b0 = 0;
     self->field_0x20a8 = 0;
     self->field_0x20a0 = 0;
-    *reinterpret_cast<word*>(base + 0x20b8) = 0xe0000000a;
+    *reinterpret_cast<word*>(&self->field_0x20b8) = 0xe0000000a;
     self->alloc_0x20c0 = GetDefaultAllocator();
     self->vtable = g_unk_7101a1a3d0 + 0x10;
     UnkPooledChainedMap* m = &self->map;
@@ -183,7 +182,7 @@ using UnkRumbleFileNode = UnkRumbleFileMap::TNode;
 UnkRumbleFile* fn_710007454c(UnkRumbleManager* self, const void* name) {
     UnkRumblePath path;
     fn_7100072c00(name, path.Id());
-    UnkRumbleFileMap* map = reinterpret_cast<UnkRumbleFileMap*>(reinterpret_cast<char*>(self) + 0x20d0);
+    UnkRumbleFileMap* map = reinterpret_cast<UnkRumbleFileMap*>(&self->map);
     if (map->buckets.count) {
         if (UnkRumbleFileNode* const* bucket = map->BucketFor(*path.Id())) {
             for (UnkRumbleFileNode* n = *bucket; n; n = n->bucket_next) {

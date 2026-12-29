@@ -10,6 +10,7 @@
 #include "base/UnkCollectionIter.h"
 #include "base/global/CRntVector.h"
 #include "base/math/UnkOneVector3.h"
+#include "base/reflection/UnkReflTypedPtr.h"
 #include "base/reflection/UnkReflValue.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/math/Matrix44.h"
@@ -186,7 +187,8 @@ UnkFxIterValue_ovb0103* fn_710081446c(UnkFxIterValue_ovb0103* self, UnkFxIterVal
 
 base::reflection::UnkReflValue fn_7100815534(void*, char* obj, base::reflection::UnkReflValue* const* args) {
     base::reflection::UnkReflValue* arg = args[0];
-    UnkFxInstance_ovb0103* self = *reinterpret_cast<UnkFxInstance_ovb0103**>(obj + 8);
+    auto* self =
+        static_cast<UnkFxInstance_ovb0103*>(reinterpret_cast<const base::reflection::UnkReflTypedPtr*>(obj)->ptr);
     const f32* v = base::reflection::refl_ArgValue<f32>(arg);
     for (s32 i = 0; i < 3; ++i) {
         if (!(*reinterpret_cast<f32*>(reinterpret_cast<u8*>(self) + 0x28 + i * 4) - 0.001f <= v[i]) || !(*reinterpret_cast<f32*>(reinterpret_cast<u8*>(self) + 0x28 + i * 4) + 0.001f >= v[i])) {

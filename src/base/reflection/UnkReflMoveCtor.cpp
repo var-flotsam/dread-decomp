@@ -1,79 +1,58 @@
-// base::reflection unit (79): move constructor of a 0xb8-byte reflected value holding two string
-// ids (+0x8/+0x88 cleared in the source) and a CStrId at +0x30 that is reset to the pool's empty
-// string. The vtable at 0x7101a1b460 is a placeholder. Layout is offset-based.
+// base::reflection unit (79): move constructor of a reflected function (CFunction): the parameter types, the name,
+// the attributes and the parameters' attributes are taken over and left empty in the source, its name reset to the
+// pool's empty string.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
+#include "base/reflection/ReflectedAttributes.h"
 #include "base/reflection/UnkReflFunctionVtable.h"
 #include "types.h"
 
+using base::reflection::CFunction;
+
 char* fn_710009bb18(char* p0, char* p1) {
-    char* r0_8 = (char*)g_unk_7101a1b460;
-    char* r1_8 = (r0_8) + 16;
-    *(u64*)((char*)(p0) + 0) = (u64)(u64)(r1_8);
-    u64 r3_8 = (u64)*(u64*)((char*)(p1) + 8);
-    *(u64*)((char*)(p0) + 8) = (u64)(u64)(r3_8);
-    u32 r5_8 = (u32)*(u32*)((char*)(p1) + 16);
-    *(u32*)((char*)(p0) + 16) = (u32)(u64)(r5_8);
-    u32 r7_8 = (u32)*(u32*)((char*)(p1) + 20);
-    *(u32*)((char*)(p0) + 20) = (u32)(u64)(r7_8);
-    u32 r9_8 = (u32)*(u32*)((char*)(p1) + 24);
-    *(u32*)((char*)(p0) + 24) = (u32)(u64)(r9_8);
-    u8 r11_8 = (u8)*(u8*)((char*)(p1) + 28);
-    *(u8*)((char*)(p0) + 28) = (u8)(u64)((u32)(u64)(r11_8));
-    u32 r13_8 = (u32)*(u32*)((char*)(p1) + 32);
-    *(u32*)((char*)(p0) + 32) = (u32)(u64)(r13_8);
-    u64 r15_8 = (u64)*(u64*)((char*)(p1) + 40);
-    *(u64*)((char*)(p0) + 40) = (u64)(u64)(r15_8);
-    u64 r17_8 = (u64)*(u64*)((char*)(p1) + 48);
-    *(u64*)(((char*)(p1) + 8) + 0) = (u64)(u64)(0);
-    *(u64*)(((char*)(p1) + 8) + 8) = (u64)(u64)(0);
-    *(u64*)((char*)(p0) + 48) = (u64)(u64)(r17_8);
-    u64 r23_8 = (u64)&g_string_pool->empty;  // the moved-from CStrId becomes the empty string
-    *(u64*)((char*)(p1) + 48) = (u64)(u64)(r23_8);
-    u64 r25_8 = (u64)*(u64*)((char*)(p1) + 56);
-    *(u64*)((char*)(p0) + 56) = (u64)(u64)(r25_8);
-    u64 r27_8 = (u64)*(u64*)((char*)(p1) + 64);
-    *(u64*)((char*)(p0) + 64) = (u64)(u64)(r27_8);
-    u64 r29_8 = (u64)*(u64*)((char*)(p1) + 72);
-    *(u64*)((char*)(p0) + 72) = (u64)(u64)(r29_8);
-    u64 r31_8 = (u64)*(u64*)((char*)(p1) + 80);
-    *(u64*)((char*)(p0) + 80) = (u64)(u64)(r31_8);
-    u64 r33_8 = (u64)*(u64*)((char*)(p1) + 88);
-    *(u64*)((char*)(p0) + 88) = (u64)(u64)(r33_8);
-    u32 r35_8 = (u32)*(u32*)((char*)(p1) + 96);
-    *(u32*)((char*)(p0) + 96) = (u32)(u64)(r35_8);
-    u32 r37_8 = (u32)*(u32*)((char*)(p1) + 100);
-    *(u32*)((char*)(p0) + 100) = (u32)(u64)(r37_8);
-    u32 r39_8 = (u32)*(u32*)((char*)(p1) + 104);
-    *(u32*)((char*)(p0) + 104) = (u32)(u64)(r39_8);
-    u32 r41_8 = (u32)*(u32*)((char*)(p1) + 108);
-    *(u32*)((char*)(p0) + 108) = (u32)(u64)(r41_8);
-    u64 r43_8 = (u64)*(u64*)((char*)(p1) + 112);
-    *(u64*)((char*)(p0) + 112) = (u64)(u64)(r43_8);
-    *(u64*)(((char*)(p1) + 80) + 0) = (u64)(u64)(0);
-    *(u64*)(((char*)(p1) + 80) + 8) = (u64)(u64)(0);
-    *(u32*)((char*)(p1) + 96) = (u32)(u64)(0);
-    u64 r45_8 = (u64)*(u64*)((char*)(p1) + 120);
-    u32 r46_9 = (u32)*(u32*)((char*)(p1) + 128);
-    *(u32*)((char*)(p0) + 128) = (u32)(u64)(r46_9);
-    *(u64*)((char*)(p0) + 120) = (u64)(u64)(r45_8);
-    u64 r52_8 = (u64)*(u64*)((char*)(p1) + 136);
-    *(u64*)((char*)(p0) + 136) = (u64)(u64)(r52_8);
-    u32 r54_8 = (u32)*(u32*)((char*)(p1) + 144);
-    *(u32*)((char*)(p0) + 144) = (u32)(u64)(r54_8);
-    u32 r56_8 = (u32)*(u32*)((char*)(p1) + 148);
-    *(u32*)((char*)(p0) + 148) = (u32)(u64)(r56_8);
-    u32 r58_8 = (u32)*(u32*)((char*)(p1) + 152);
-    *(u32*)((char*)(p0) + 152) = (u32)(u64)(r58_8);
-    u8 r60_8 = (u8)*(u8*)((char*)(p1) + 156);
-    *(u8*)((char*)(p0) + 156) = (u8)(u64)((u32)(u64)(r60_8));
-    u32 r62_8 = (u32)*(u32*)((char*)(p1) + 160);
-    *(u32*)((char*)(p0) + 160) = (u32)(u64)(r62_8);
-    u64 r64_8 = (u64)*(u64*)((char*)(p1) + 168);
-    *(u64*)((char*)(p0) + 168) = (u64)(u64)(r64_8);
-    u32 r66_8 = (u32)*(u32*)((char*)(p1) + 176);
-    *(u64*)(((char*)(p1) + 136) + 0) = (u64)(u64)(0);
-    *(u64*)(((char*)(p1) + 136) + 8) = (u64)(u64)(0);
-    *(u32*)((char*)(p0) + 176) = (u32)(u64)(r66_8);
+    CFunction* dst = reinterpret_cast<CFunction*>(p0);
+    CFunction* src = reinterpret_cast<CFunction*>(p1);
+    *reinterpret_cast<char**>(p0) = g_unk_7101a1b460 + 0x10;
+    dst->params.data = src->params.data;
+    dst->params.count = src->params.count;
+    dst->params.capacity = src->params.capacity;
+    dst->params.step = src->params.step;
+    dst->params.grow_on_access = src->params.grow_on_access;
+    dst->params.flags = src->params.flags;
+    dst->params.allocator = src->params.allocator;
+    auto* name = src->name.data;
+    src->params.data = nullptr;
+    src->params.count = 0;
+    src->params.capacity = 0;
+    dst->name.data = name;
+    src->name.data = &g_string_pool->empty;  // the moved-from CStrId becomes the empty string
+    dst->return_type = src->return_type;
+    dst->invoker_data = src->invoker_data;
+    dst->invoker = src->invoker;
+    dst->attrs.values.values = src->attrs.values.values;
+    dst->attrs.values.keys = src->attrs.values.keys;
+    dst->attrs.values.count = src->attrs.values.count;
+    dst->attrs.values.capacity = src->attrs.values.capacity;
+    dst->attrs.values.step = src->attrs.values.step;
+    dst->attrs.values.flags = src->attrs.values.flags;
+    dst->attrs.values.allocator = src->attrs.values.allocator;
+    src->attrs.values.values = nullptr;
+    src->attrs.values.keys = nullptr;
+    src->attrs.values.count = 0;
+    auto* default_type = src->attrs.default_type;
+    dst->attrs.target = src->attrs.target;
+    dst->attrs.default_type = default_type;
+    dst->param_attrs.data = src->param_attrs.data;
+    dst->param_attrs.count = src->param_attrs.count;
+    dst->param_attrs.capacity = src->param_attrs.capacity;
+    dst->param_attrs.step = src->param_attrs.step;
+    dst->param_attrs.grow_on_access = src->param_attrs.grow_on_access;
+    dst->param_attrs.flags = src->param_attrs.flags;
+    dst->param_attrs.allocator = src->param_attrs.allocator;
+    u32 flags = *reinterpret_cast<u32*>(&src->inherited);
+    src->param_attrs.data = nullptr;
+    src->param_attrs.count = 0;
+    src->param_attrs.capacity = 0;
+    *reinterpret_cast<u32*>(&dst->inherited) = flags;
     return p0;
 }

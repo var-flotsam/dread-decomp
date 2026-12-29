@@ -12,10 +12,10 @@ using base::math::CVector3D;
 
 f32 fn_7100110c54(UnkPlane* self, const CVector3D* normal, const CVector3D* point) {
     *reinterpret_cast<UnkPlaneDword*>(self) = 0;
-    reinterpret_cast<UnkPlaneWord*>(self)[2] = 0;
-    reinterpret_cast<UnkPlaneWord*>(self)[0] = reinterpret_cast<const UnkPlaneWord*>(normal)[0];
-    reinterpret_cast<UnkPlaneWord*>(self)[1] = reinterpret_cast<const UnkPlaneWord*>(normal)[1];
-    reinterpret_cast<UnkPlaneWord*>(self)[2] = reinterpret_cast<const UnkPlaneWord*>(normal)[2];
+    *reinterpret_cast<UnkPlaneWord*>(&self->z) = 0;
+    *reinterpret_cast<UnkPlaneWord*>(&self->x) = *reinterpret_cast<const UnkPlaneWord*>(&normal->x);
+    *reinterpret_cast<UnkPlaneWord*>(&self->y) = *reinterpret_cast<const UnkPlaneWord*>(&normal->y);
+    *reinterpret_cast<UnkPlaneWord*>(&self->z) = *reinterpret_cast<const UnkPlaneWord*>(&normal->z);
     f32 d = -(point->x * self->x + point->y * self->y + point->z * self->z);
     self->d = d;
     return d;

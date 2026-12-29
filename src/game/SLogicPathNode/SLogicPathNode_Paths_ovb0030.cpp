@@ -22,6 +22,7 @@
 #include "game/UnkTU108.h"
 #include "game/UnkTU2563.h"
 #include "game_s2/UnkItem50.h"
+#include "reflected/SLogicPath.h"
 #include "types.h"
 
 using base::reflection::CType;
@@ -277,7 +278,10 @@ struct base::UnkDtorTraits<UnkPathDtor> {
 };
 
 struct UnkPathDtorVector {
-    static void Release(char* self) { reinterpret_cast<base::global::CRntVector<UnkPathElem50>*>(self + 0x10)->Free(); }
+    static void Release(char* self) {
+        reinterpret_cast<base::global::CRntVector<UnkPathElem50>*>(&reinterpret_cast<SLogicPath*>(self)->tSubPaths)
+            ->Free();
+    }
 };
 
 __attribute__((flatten)) void fn_7101059d40(char* self) {

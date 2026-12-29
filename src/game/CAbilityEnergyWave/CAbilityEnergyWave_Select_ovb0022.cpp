@@ -12,6 +12,7 @@
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "base/reflection/UnkReflCast.h"
+#include "base/reflection/UnkReflTypedPtr.h"
 #include "base/reflection/UnkReflValue.h"
 #include "game/CAbility.h"
 #include "game/CAbilityComponent.h"
@@ -160,7 +161,8 @@ static inline UnkReflValue BoolValue(bool value) {
 
 void fn_710030275c(char* obj, UnkReflValue* const* args) {
     UnkReflValue* a = args[0];
-    CAbilityComponent* self = *reinterpret_cast<CAbilityComponent**>(obj + 8);
+    CAbilityComponent* self =
+        static_cast<CAbilityComponent*>(reinterpret_cast<base::reflection::UnkReflTypedPtr*>(obj)->ptr);
     const CStrId* id = ArgPtr<CStrId>(&a[0]);
     bool on = *base::reflection::refl_ArgValue<u8>(&a[1]) != 0;
     CAbility** it = FindSlot(self, id);
@@ -170,7 +172,8 @@ void fn_710030275c(char* obj, UnkReflValue* const* args) {
 
 // Whether the ability named by the argument is active (state 6).
 UnkReflValue fn_7100302928(void*, char* obj, UnkReflValue* const* args) {
-    CAbilityComponent* self = *reinterpret_cast<CAbilityComponent**>(obj + 8);
+    CAbilityComponent* self =
+        static_cast<CAbilityComponent*>(reinterpret_cast<base::reflection::UnkReflTypedPtr*>(obj)->ptr);
     const CStrId* id = base::reflection::refl_ArgValue<CStrId>(args[0]);
     CAbility* ability = Find(self, id);
     return BoolValue(ability && IsActive(ability));

@@ -5,12 +5,15 @@
 #include "base/color/CColor4F.h"
 #include "base/math/CVector4D.h"
 #include "base/math/CVectorOps.h"
+#include "base/reflection/UnkReflTypedPtr.h"
 #include "base/reflection/UnkReflValue.h"
 #include "game/UnkTU290.h"
+#include "reflected/CSegmentLightComponent.h"
 #include "types.h"
 
 using base::color::CColor4F;
 using base::math::CVector4D;
+using base::reflection::UnkReflTypedPtr;
 using base::reflection::UnkReflValue;
 using base::reflection::refl_ArgValue;
 using base::reflection::refl_EmptyValue;
@@ -22,7 +25,7 @@ static inline f32 NonNegative_ovb0036(f32 v) {
 // Each component of `color` clamped to be non-negative, assigned to the colour at `offset` of the light.
 static inline void SetLightColor_ovb0036(char* self, const CColor4F* color,
                                          u32 offset) {
-    char* a = *reinterpret_cast<char**>(self + 0x58);
+    char* a = reinterpret_cast<char*>(reinterpret_cast<CSegmentLightComponent*>(self)->light);
     char* b = *reinterpret_cast<char**>(a + 0x138);
     char* light = *reinterpret_cast<char**>(b + 0x78);
     CColor4F c(NonNegative_ovb0036(color->r), NonNegative_ovb0036(color->g), NonNegative_ovb0036(color->b),
@@ -47,8 +50,8 @@ void fn_71008f4660(char* self, const CColor4F* color) {
 }
 
 UnkReflValue fn_71008f4ed0(void*, char* obj, UnkReflValue* const* args) {
-    char* target = *reinterpret_cast<char**>(obj + 8);
+    auto* target = static_cast<CSegmentLightComponent*>(reinterpret_cast<const UnkReflTypedPtr*>(obj)->ptr);
     f32 value = *refl_ArgValue<f32>(args[0]);
-    fn_710020c9ac(*reinterpret_cast<char**>(target + 0x58) + 0x20, value);
+    fn_710020c9ac(reinterpret_cast<char*>(target->light) + 0x20, value);
     return refl_EmptyValue();
 }

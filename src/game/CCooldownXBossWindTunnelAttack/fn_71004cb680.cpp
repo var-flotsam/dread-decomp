@@ -141,7 +141,7 @@ static inline void StartWind(UnkWindTunnelAttack_l4cb680* self) {
             return;
     }
     fn_71004cbaa8(reinterpret_cast<UnkWindTunnelEnd_ovb0265*>(self));
-    fn_7100f0e238(reinterpret_cast<char*>(g_unk_7101d47310) + 0x38, false);
+    fn_7100f0e238(reinterpret_cast<char*>(g_unk_7101d47310->field_0x38), false);
     fn_71004cbc28(reinterpret_cast<UnkWindTunnelEnd_ovb0265*>(self));
 }
 

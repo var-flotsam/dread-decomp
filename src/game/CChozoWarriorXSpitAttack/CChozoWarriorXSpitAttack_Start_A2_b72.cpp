@@ -6,6 +6,7 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CAbilityGhostAura.h"
 #include "game/CAnimationComponent.h"
+#include "game/UnkActor.h"
 #include "game/UnkAttack.h"
 #include "game/UnkTU101.h"
 #include "game/UnkTU2772.h"
@@ -26,7 +27,7 @@ struct UnkSpitTrackLink_A2_b72 {
 
 struct UnkSpitAttack_A2_b72 {
     u8 pad_0x0[0x8];
-    char* owner;
+    UnkActor* owner;
     u8 pad_0x10[0x38];
     bool field_0x48;
     u8 pad_0x49[0x3];
@@ -58,7 +59,7 @@ void fn_7100483be8(UnkSpitAttack_A2_b72* self) {
     UnkSpitTrackLink_A2_b72* link = &self->link;
     link->context = self;
     link->callback = fn_7100485918;
-    UnkWeakTarget* track = *reinterpret_cast<UnkWeakTarget**>(self->owner + 0x220);
+    UnkWeakTarget* track = static_cast<UnkWeakTarget*>(self->owner->field_0x220);
     if (WeakHandle* handle = self->handle.handle) {
         if (UnkWeakTarget* target = handle->target)
             fn_710117b3f0(target, link);

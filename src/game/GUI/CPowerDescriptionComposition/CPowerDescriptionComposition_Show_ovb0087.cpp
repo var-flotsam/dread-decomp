@@ -274,7 +274,7 @@ bool fn_7100b64290(UnkPowerDescCompositionClose* self) {
                 reinterpret_cast<UnkPowerDescMenuState*>(fn_7100deac84(g_unk_7101d47310))->samus_menu;
             bool is_samus_menu = IsA<fn_7100b65dc0>(samus);
             UnkSamusMenuFlag* flag = reinterpret_cast<UnkSamusMenuFlag*>(is_samus_menu ? samus : nullptr);
-            reinterpret_cast<u8*>(flag)[0x2f9] = 0;
+            flag->field_0x2f9 = false;
             fn_71011cf2a4(self->FocusTarget(), true);
             fn_71011b6bbc(g_unk_717271e8f8, self->FocusTarget(), false);
         }

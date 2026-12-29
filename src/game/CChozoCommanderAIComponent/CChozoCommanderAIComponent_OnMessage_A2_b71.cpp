@@ -7,6 +7,7 @@
 #include "base/global/CStrId.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "game/CCharClassAttackComponent.h"
+#include "game/DamageRequest.h"
 #include "game/UnkActor.h"
 #include "game/UnkChozoCommanderAI.h"
 #include "game/UnkTU1370.h"
@@ -25,7 +26,7 @@ struct UnkCommanderRequest_A2_b71 {
 
     UnkCommanderRequest_A2_b71() { fn_71008c0c74(reinterpret_cast<UnkStruct_71008c0c74*>(this)); }
     ~UnkCommanderRequest_A2_b71() { fn_71008c1558(reinterpret_cast<UnkBase_71003cc474*>(this)); }
-    CStrId& Id() { return *reinterpret_cast<CStrId*>(raw + 0xb8); }
+    DamageRequest& Damage() { return *reinterpret_cast<DamageRequest*>(raw); }
 };
 
 struct UnkCommanderTarget_A2_b71 {
@@ -56,10 +57,10 @@ bool fn_71004550f0(UnkCommanderAI_A2_b71* self, UnkCommanderMessage_A2_b71* mess
         UnkActor* actor = fn_7100d7c990(self->owner);
         if (actor && actor->field_0x1b8) {
             UnkCommanderRequest_A2_b71 request;
-            request.raw[0x21] = 1;
+            request.Damage().field_0x21 = true;
             fn_71008c1538(reinterpret_cast<UnkRequest*>(&request),
                           reinterpret_cast<const UnkTunables_71004550f0&>(g_tunable_char_class_attack_component).field_0xac);
-            request.Id() = g_unk_71726c9500;
+            request.Damage().damage_id = g_unk_71726c9500;
             static_cast<UnkCommanderTarget_A2_b71*>(actor->field_0x1b8)->vf_0x188(&request);
         }
         break;

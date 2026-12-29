@@ -138,7 +138,7 @@ void CAbilityEnergyWave_EndAndNotifyScript(CAbilityEnergyWave* self, s32 reason)
         Stop(self);
     }
     if (UnkEnergyWaveWorldLink_ovb22* link =
-            *reinterpret_cast<UnkEnergyWaveWorldLink_ovb22**>(reinterpret_cast<u8*>(g_unk_7101d47310) + 0x29a0)) {
+            reinterpret_cast<UnkEnergyWaveWorldLink_ovb22*>(g_unk_7101d47310->field_0x29a0)) {
         if (UnkEnergyWaveWorldHolder_ovb22* holder = link->holder) {
             UnkObject* world = holder->world;
             fn_7100301600(self->component, self->fx_a->hash, true, world);

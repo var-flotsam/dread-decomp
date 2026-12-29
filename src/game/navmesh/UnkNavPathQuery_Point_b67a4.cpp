@@ -36,11 +36,11 @@ bool fn_7100707df4(char* self, UnkPathPoint_b67a4* out) {
             UnkPathNode_b67a4* nodes = (UnkPathNode_b67a4*)(self + 0x12ad4);
             if (nodes[i].field_0x1a != -1 && nodes[i].field_0x36 != -1) {
                 // Copied as a word pair (the original stores the low 8 bytes first).
-                const char* p = reinterpret_cast<const char*>(&nodes[i].point);
+                const UnkPathPoint_b67a4* p = &nodes[i].point;
                 u64 xy;
                 u32 z;
                 __builtin_memcpy(&xy, p, 8);
-                __builtin_memcpy(&z, p + 8, 4);
+                __builtin_memcpy(&z, &p->z, 4);
                 __builtin_memcpy(out, &xy, 8);
                 __builtin_memcpy(&out->z, &z, 4);
                 return true;

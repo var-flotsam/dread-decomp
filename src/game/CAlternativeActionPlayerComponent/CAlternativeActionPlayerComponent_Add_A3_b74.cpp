@@ -12,6 +12,7 @@
 #include "game/CAbilityGhostAura.h"
 #include "game/CAnimationComponent.h"
 #include "game_s2/WeakHandle.h"
+#include "reflected/CLifeComponent.h"
 #include "types.h"
 
 struct UnkClone_fn_7100712798;
@@ -20,7 +21,7 @@ extern template void UnkAltActionSet_A3_b74::Add(UnkClone_fn_7100712798*);
 
 struct UnkAltActionOwner_A3_b74 {
     u8 pad_0x0[0x1b8];
-    char* field_0x1b8;
+    CLifeComponent* field_0x1b8;
     u8 pad_0x1c0[0x60];
     UnkWeakTarget* field_0x220;
 };
@@ -93,8 +94,8 @@ void fn_7100711e20(UnkAltAction_A3_b74* self, const base::global::CStrId* id, f3
         fn_710117b3e8(self->handle.handle ? self->handle.handle->target : nullptr, link);
     }
     if (!self->set) {
-        if (char* p = self->owner->field_0x1b8) {
-            self->set = reinterpret_cast<UnkAltActionSet_A3_b74*>(p + 0x118);
+        if (CLifeComponent* p = self->owner->field_0x1b8) {
+            self->set = reinterpret_cast<UnkAltActionSet_A3_b74*>(&p->on_life_set);
             self->set->Add(reinterpret_cast<UnkClone_fn_7100712798*>(&self->set));
         }
     }

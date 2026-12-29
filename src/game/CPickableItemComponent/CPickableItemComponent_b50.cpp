@@ -8,11 +8,13 @@
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkReflStatics.h"
 #include "game/CInventoryComponent.h"
+#include "game/UnkActor.h"
 #include "game/UnkGameBlackboard.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkStrIdHandle.h"
 #include "game/UnkTU2553.h"
 #include "game/UnkTU56.h"
+#include "reflected/CPickableItemComponent.h"
 #include "types.h"
 
 extern base::global::CStrId g_unk_717273ffc0 __attribute__((visibility("hidden")));
@@ -22,12 +24,14 @@ extern template bool base::reflection::refl_InitPropertyBlackboardIds<UnkRefl_fn
     base::reflection::PropertyBlackboardIds*, const base::global::CStrId&);
 
 void fn_71009d0184(char* self) {
+    CPickableItemComponent* component = reinterpret_cast<CPickableItemComponent*>(self);
     fn_71009cd5c4(self);
-    *reinterpret_cast<u32*>(self + 0x1b4) = 0;
+    component->elapsed_time = 0.0f;
     fn_7100de9540(g_unk_7101d47310, g_unk_717273ffc0, reinterpret_cast<UnkWeakTarget*>(self));
-    char* m = self + 0x168;
+    base::reflection::PropertyBlackboardIds* m = &component->blackboard_ids;
     base::global::StringPoolEntry* d =
-        *reinterpret_cast<base::global::StringPoolEntry* const*>(*reinterpret_cast<char**>(self + 0x18) + 0x30);
+        *reinterpret_cast<base::global::StringPoolEntry* const*>(
+            reinterpret_cast<UnkActor*>(component->owner)->field_0x30);
     {
         union Id {
             base::global::CStrId id;
@@ -38,7 +42,7 @@ void fn_71009d0184(char* self) {
         if (&g_string_pool->empty != d)
             ++d->ref_count;
         base::reflection::refl_InitPropertyBlackboardIds<UnkRefl_fn_71009d023c>(
-            reinterpret_cast<base::reflection::PropertyBlackboardIds*>(m), u.id);
+            m, u.id);
     }
 }
 

@@ -2,25 +2,31 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CAttack.h"
 #include "game/CDropterDiveAttack.h"
+#include "game/UnkDropterDive_ovb0132.h"
 #include "game/UnkRefObj.h"
+#include "reflected/CAttack.h"
 #include "types.h"
 
 void fn_71004ead00(char* self, const char* other) {
+    auto* attack = reinterpret_cast<CAttack*>(self);
+    auto* source = reinterpret_cast<const CAttack*>(other);
+    auto* dive = reinterpret_cast<UnkDropterDive_ovb0132*>(self);
+    auto* source_dive = reinterpret_cast<const UnkDropterDive_ovb0132*>(other);
     *reinterpret_cast<void***>(self) = &g_unk_7101a24060[2];
-    __builtin_memcpy(self + 0x8, other + 0x8, 32);
+    __builtin_memcpy(&attack->owner, &source->owner, 32);
     *reinterpret_cast<void***>(self) = &g_unk_7101a42548[2];
     __builtin_memcpy(self + 0x28, other + 0x28, 12);
-    *reinterpret_cast<u32*>(self + 0x34) = *reinterpret_cast<const u32*>(other + 0x34);
-    *reinterpret_cast<u32*>(self + 0x38) = *reinterpret_cast<const u32*>(other + 0x38);
-    *reinterpret_cast<u32*>(self + 0x3c) = *reinterpret_cast<const u32*>(other + 0x3c);
-    *reinterpret_cast<u32*>(self + 0x40) = *reinterpret_cast<const u32*>(other + 0x40);
-    *reinterpret_cast<u32*>(self + 0x44) = *reinterpret_cast<const u32*>(other + 0x44);
-    *reinterpret_cast<u32*>(self + 0x48) = *reinterpret_cast<const u32*>(other + 0x48);
-    *reinterpret_cast<u32*>(self + 0x4c) = *reinterpret_cast<const u32*>(other + 0x4c);
-    *reinterpret_cast<u32*>(self + 0x50) = *reinterpret_cast<const u32*>(other + 0x50);
-    *reinterpret_cast<u32*>(self + 0x54) = *reinterpret_cast<const u32*>(other + 0x54);
-    *reinterpret_cast<u32*>(self + 0x58) = *reinterpret_cast<const u32*>(other + 0x58);
-    *reinterpret_cast<u32*>(self + 0x5c) = *reinterpret_cast<const u32*>(other + 0x5c);
-    *reinterpret_cast<u32*>(self + 0x60) = *reinterpret_cast<const u32*>(other + 0x60);
-    __builtin_memcpy(self + 0x64, other + 0x64, 5);
+    dive->point[0] = source_dive->point[0];
+    dive->point[1] = source_dive->point[1];
+    dive->point[2] = source_dive->point[2];
+    dive->start.x = source_dive->start.x;
+    dive->start.y = source_dive->start.y;
+    dive->start.z = source_dive->start.z;
+    dive->dive_dir[0] = source_dive->dive_dir[0];
+    dive->dive_dir[1] = source_dive->dive_dir[1];
+    dive->dive_dir[2] = source_dive->dive_dir[2];
+    dive->dir.x = source_dive->dir.x;
+    dive->dir.y = source_dive->dir.y;
+    dive->dir.z = source_dive->dir.z;
+    __builtin_memcpy(&dive->state, &source_dive->state, 5);
 }

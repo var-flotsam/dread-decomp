@@ -5,16 +5,18 @@
 #include <wchar.h>
 
 #include "base/global/timeline/CEvent.h"
+#include "base/reflection/UnkReflTypedPtr.h"
 #include "base/reflection/UnkReflValue.h"
 #include "game/GUI/CText.h"
 #include "game/UnkNumberText_b41a3.h"
 #include "types.h"
 
+using base::reflection::UnkReflTypedPtr;
 using base::reflection::UnkReflValue;
 
 UnkReflValue fn_7100b874cc(void*, char* obj, UnkReflValue* const* args) {
     UnkReflValue* a = args[0];
-    char* target = *reinterpret_cast<char**>(obj + 8);
+    char* target = static_cast<char*>(reinterpret_cast<const UnkReflTypedPtr*>(obj)->ptr);
     s32 value = *base::reflection::refl_ArgValue<s32>(a);
     {
         wchar_t buf[16];

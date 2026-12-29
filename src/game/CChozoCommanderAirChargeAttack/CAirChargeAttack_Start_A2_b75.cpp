@@ -11,10 +11,12 @@
 #include "base/reflection/UnkReflCast.h"
 #include "game/CAbilityGhostAura.h"
 #include "game/CAnimationComponent.h"
+#include "game/UnkActor.h"
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkTUProperty.h"
 #include "game_s2/UnkChozoCommanderAttack.h"
 #include "game_s2/WeakHandle.h"
+#include "reflected/CCharClassChozoCommanderAirChargeAttack/CTunableCharClassChozoCommanderAirAttack.h"
 #include "types.h"
 
 using base::reflection::ReflectedObject;
@@ -35,7 +37,7 @@ struct UnkAirChargeLink_A2_b75 {
 
 struct UnkAirChargeAttack_A2_b75 {
     u8 pad_0x0[0x8];
-    char* owner;
+    UnkActor* owner;
     u8 pad_0x10[0x48];
     s32 mode;  // 0x58
     u8 pad_0x5c[0xc];
@@ -55,19 +57,22 @@ void fn_7100425b98(UnkAirChargeAttack_A2_b75* self, f32 dt) {
     default:
         return;
     }
-    void* anim = *reinterpret_cast<void**>(self->owner + 0x220);
+    void* anim = self->owner->field_0x220;
     if (!anim)
         return;
     if (!fn_710117b348(static_cast<UnkAnimationComponent*>(anim), fn_7100c0ccc8()))
         return;
-    ReflectedObject* ai = *reinterpret_cast<ReflectedObject**>(self->owner + 0x240);
+    ReflectedObject* ai = static_cast<ReflectedObject*>(self->owner->field_0x240);
     ReflectedObject* commander = nullptr;
     if (ai)
         commander = fn_710009d50c(ai->refl_GetDynamicClass(), fn_710044e708()) ? ai : nullptr;
     const f32* range = reinterpret_cast<const f32*>(reinterpret_cast<char*>(commander) + 0x15d1c);
-    f32 margin = *reinterpret_cast<const f32*>(reinterpret_cast<char*>(&g_tunable_char_class_chozo_commander_air_attack) + 0x2c);
+    f32 margin =
+        reinterpret_cast<const CCharClassChozoCommanderAirChargeAttack::CTunableCharClassChozoCommanderAirAttack&>(
+            g_tunable_char_class_chozo_commander_air_attack)
+            .fDistanceToEndCharge;
     bool high = fn_7101178e6c(static_cast<UnkTakumakuComponent*>(anim), 4);
-    f32 x = *reinterpret_cast<const f32*>(self->owner + 0x44);
+    f32 x = self->owner->field_0x44;
     if (high) {
         if (!(x <= margin + range[0]))
             return;
@@ -79,7 +84,7 @@ void fn_7100425b98(UnkAirChargeAttack_A2_b75* self, f32 dt) {
     UnkAirChargeLink_A2_b75* link = &self->link;
     link->context = self;
     link->callback = fn_71004263c4;
-    UnkWeakTarget* track = *reinterpret_cast<UnkWeakTarget**>(self->owner + 0x220);
+    UnkWeakTarget* track = static_cast<UnkWeakTarget*>(self->owner->field_0x220);
     if (WeakHandle* handle = self->handle.handle) {
         if (UnkWeakTarget* target = handle->target)
             fn_710117b3f0(target, link);

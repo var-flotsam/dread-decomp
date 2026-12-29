@@ -1,47 +1,56 @@
 // Copy assignment of a record: copies its plain fields from `other`, then (unless it is assigned to
 // itself) makes the weak reference at +0x88 refer to what the other one refers to.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "base/spatial/COBox2D.h"
 #include "game_s2/WeakHandle.h"
+#include "reflected/CAttack.h"
 
-struct UnkRecord_4ca1a0 {
-    u8 pad_0x0[0x8];
-    u8 field_0x8[32];
-    u64 field_0x28;
-    u32 field_0x30;
-    u32 field_0x34;
-    u32 field_0x38;
-    u32 field_0x3c;
-    u32 field_0x40;
-    u32 field_0x44;
-    u32 field_0x48;
-    u32 field_0x4c;
-    u32 field_0x50;
-    u32 field_0x54;
-    u8 field_0x58[9];
-    u8 pad_0x61[0x7];
-    u64 field_0x68;
-    u8 pad_0x70[0x8];
-    u8 field_0x78[16];
-    WeakHandle* field_0x88;
+struct UnkWeakRef_4ca1a0 {
+    WeakHandle* handle;
+
+    inline UnkWeakRef_4ca1a0& operator=(const UnkWeakRef_4ca1a0& other) {
+        if (this != &other)
+            CopyWeakRef(&handle, other.handle);
+        return *this;
+    }
 };
 
-UnkRecord_4ca1a0* fn_71004ca1a0(UnkRecord_4ca1a0* self, const UnkRecord_4ca1a0* other) {
-    __builtin_memcpy(self->field_0x8, other->field_0x8, 32);
-    self->field_0x28 = other->field_0x28;
-    self->field_0x30 = other->field_0x30;
-    self->field_0x34 = other->field_0x34;
-    self->field_0x38 = other->field_0x38;
-    self->field_0x3c = other->field_0x3c;
-    self->field_0x40 = other->field_0x40;
-    self->field_0x44 = other->field_0x44;
-    self->field_0x48 = other->field_0x48;
-    self->field_0x4c = other->field_0x4c;
-    self->field_0x54 = other->field_0x54;
-    self->field_0x50 = other->field_0x50;
-    __builtin_memcpy(self->field_0x58, other->field_0x58, 9);
-    self->field_0x68 = other->field_0x68;
-    __builtin_memcpy(self->field_0x78, other->field_0x78, 16);
-    if (self != other)
-        CopyWeakRef(&self->field_0x88, other->field_0x88);
-    return self;
-}
+struct UnkListener_4ca1a0 {
+    virtual ~UnkListener_4ca1a0();
+    u64 field_0x8;
+    u64 field_0x10;
+    UnkWeakRef_4ca1a0 field_0x18;
+};
+
+struct UnkBox_4ca1a0 : base::spatial::COBox2D {
+    UnkBox_4ca1a0& operator=(const UnkBox_4ca1a0& other) {
+        center.x = other.center.x;
+        center.y = other.center.y;
+        axis_x.x = other.axis_x.x;
+        axis_x.y = other.axis_x.y;
+        axis_y.x = other.axis_y.x;
+        axis_y.y = other.axis_y.y;
+        size.x = other.size.x;
+        size.y = other.size.y;
+        angle = other.angle;
+        offset = other.offset;
+        return *this;
+    }
+};
+
+struct UnkAttack_4ca1a0 : CAttack {
+    ~UnkAttack_4ca1a0() override;
+    u64 field_0x28;
+    UnkBox_4ca1a0 field_0x30;
+    void* field_0x58;
+    bool field_0x60;
+};
+
+struct UnkRecord_4ca1a0 : UnkAttack_4ca1a0 {
+    ~UnkRecord_4ca1a0() override;
+    UnkRecord_4ca1a0& operator=(const UnkRecord_4ca1a0& other) asm("_Z13fn_71004ca1a0P16UnkRecord_4ca1a0PKS_");
+    u64 field_0x68;
+    UnkListener_4ca1a0 field_0x70;
+};
+
+UnkRecord_4ca1a0& UnkRecord_4ca1a0::operator=(const UnkRecord_4ca1a0& other) = default;

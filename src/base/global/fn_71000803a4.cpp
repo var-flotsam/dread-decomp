@@ -11,19 +11,22 @@
 using base::global::UnkPoolIter;
 using base::global::StringPoolEntry;
 using base::global::StringPool;
+using base::global::StringPoolNode;
+using base::global::StringPoolSet;
 
 namespace base::global {
 
 // Inlined: the node with this key and the node before it in its bucket. Building the iterator
 // in place keeps the original's loop registers.
-inline void UnkPoolFind(UnkPoolIter* it, char* set, u64 key) {
-    u32 n = *reinterpret_cast<u32*>(set + 8);
+inline void UnkPoolFind(UnkPoolIter* it, StringPoolSet* self, u64 key) {
+    char* set = reinterpret_cast<char*>(self);
+    u32 n = self->buckets.count;
     if (n) {
-        u32 bucket = (u32)key % *reinterpret_cast<u32*>(set + 0xc);
+        u32 bucket = (u32)key % self->buckets.capacity;
         if (bucket < n) {
             char* prev = nullptr;
             char* node = *fn_7100080824(set, bucket);
-            while (node && *reinterpret_cast<u64*>(node) != key) {
+            while (node && reinterpret_cast<StringPoolNode*>(node)->key != key) {
                 prev = node;
                 node = *reinterpret_cast<char**>(node + 0x50);
             }
@@ -36,24 +39,22 @@ inline void UnkPoolFind(UnkPoolIter* it, char* set, u64 key) {
 
 }  // namespace base::global
 
-void StringPool_Release(StringPool* pool_, StringPoolEntry* data_) {
-    char* pool = reinterpret_cast<char*>(pool_);
-    char* data = reinterpret_cast<char*>(data_);
+void StringPool_Release(StringPool* pool, StringPoolEntry* data) {
     // Loaded before the empty-string test, as in the original.
-    void* owner = **reinterpret_cast<void***>(pool);
-    if (pool + 0x10 == data || !owner)
+    void* owner = *pool->published_in;
+    if (&pool->empty == data || !owner)
         return;
-    if (char* str = *reinterpret_cast<char**>(data)) {
-        if (StringBuffer_Differs(data + 0x10, "")) {
+    if (char* str = reinterpret_cast<char*>(data->heap_block)) {
+        if (StringBuffer_Differs(reinterpret_cast<char*>(&data->string), "")) {
             StringHeap_Free(g_unk_7101d58d40, str);
-            *reinterpret_cast<char**>(data) = nullptr;
+            data->heap_block = nullptr;
         }
     }
-    char* set = pool + 0x58;
-    char* buffer = data + 0x10;
+    StringPoolSet* set = &pool->set;
+    char* buffer = reinterpret_cast<char*>(&data->string);
     alignas(UnkPoolIter) char raw[sizeof(UnkPoolIter)];
     UnkPoolIter* it = reinterpret_cast<UnkPoolIter*>(raw);
-    base::global::UnkPoolFind(it, set, *reinterpret_cast<u64*>(data + 0x30));
-    fn_7100080a00(set, it);
+    base::global::UnkPoolFind(it, set, data->Key());
+    fn_7100080a00(reinterpret_cast<char*>(set), it);
     StringBuffer_Assign(buffer, "", 0, -1);
 }

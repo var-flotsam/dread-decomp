@@ -10,9 +10,11 @@
 #include "base/animation/CBlendSpaceResource.h"
 #include "base/global/CStrId.h"
 #include "base/global/timeline/CEvent.h"
+#include "base/reflection/CClass.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "base/reflection/UnkReflCast.h"
+#include "base/reflection/UnkReflTypedPtr.h"
 #include "base/reflection/UnkReflValue.h"
 #include "game/CActionInstance.h"
 #include "game/CActorComponent.h"
@@ -392,7 +394,8 @@ struct UnkAnimComponent_bef8 {
 // args[1] is set), as a bool value.
 UnkReflValue fn_710117bef8(char* obj, UnkReflValue* const* args) {
     UnkReflValue* a = args[0];
-    UnkAnimComponent_bef8* target = *reinterpret_cast<UnkAnimComponent_bef8**>(obj + 8);
+    UnkAnimComponent_bef8* target =
+        static_cast<UnkAnimComponent_bef8*>(reinterpret_cast<base::reflection::UnkReflTypedPtr*>(obj)->ptr);
     u64 id = *refl_ArgValue<u64>(&a[0]);
     const bool* skipBusy = refl_ArgValue<bool>(&a[1]);
     bool v = target->IsPlaying(id, *skipBusy);
@@ -429,7 +432,7 @@ struct UnkAnimComponent_b1c8 {
 static inline void SetValue(UnkReflValue* v, const CType* t, const void* obj) {
     const CType* cur = v->type;
     if (cur && v->by_reference == 0 &&
-        (cur == t ? *reinterpret_cast<void* const*>(reinterpret_cast<const char*>(t) + 0x48) != nullptr
+        (cur == t ? t->m_copyAssign != nullptr
                   : fn_710009d52c(t, cur))) {
         fn_71000a1cc8(v, t, obj);
     } else {

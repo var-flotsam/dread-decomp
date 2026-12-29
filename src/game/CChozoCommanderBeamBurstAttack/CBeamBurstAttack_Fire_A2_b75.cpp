@@ -20,6 +20,7 @@
 #include "game/behaviortree/CSwitchBetweenAIModesAction.h"
 #include "game_s2/UnkParams.h"
 #include "game_s2/WeakHandle.h"
+#include "reflected/CCharClassCommanderWingsTrack.h"
 #include "types.h"
 
 struct UnkTakumakuComponent;
@@ -119,7 +120,7 @@ void fn_7100429d10(UnkBeamBurstFire_A2_b75* self) {
         f32 d = PosX_A2_b75(fn_7100d7c990(self->owner)) - PosX_A2_b75(self->owner);
         bool r = fn_7101178e6c(static_cast<UnkTakumakuComponent*>(anim), 5);
         bool flip = (r && d < 0.0f) || ((d > 0.0f) & !r);
-        u32 kind = *reinterpret_cast<u32*>(reinterpret_cast<char*>(query.result) + 0x18);
+        u32 kind = static_cast<u32>(static_cast<CCharClassCommanderWingsTrack*>(query.result)->eWings);
         const u64* left = nullptr;
         const u64* right = nullptr;
         if (kind == 1) {

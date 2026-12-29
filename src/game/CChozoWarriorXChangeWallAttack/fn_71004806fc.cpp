@@ -8,6 +8,7 @@
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/UnkActionSend.h"
+#include "game/UnkActor.h"
 #include "game/UnkAttack.h"
 #include "game_s2/WeakHandle.h"
 #include "game/CChozoWarriorAIComponent.h"
@@ -28,23 +29,22 @@ struct UnkChangeWallLink_b0266 {
 
 struct UnkChangeWallStart_b0266 {
     u8 pad_0x0[0x8];
-    char* owner;
+    UnkActor* owner;
     u8 pad_0x10[0x38];
     UnkChangeWallLink_b0266 link;  // 0x48
     UnkWeakRef handle;         // 0x60
 };
 
-static inline ReflectedObject* Ai_b0266(char* owner) { return *reinterpret_cast<ReflectedObject**>(owner + 0x240); }
+static inline ReflectedObject* Ai_b0266(UnkActor* owner) { return static_cast<ReflectedObject*>(owner->field_0x240); }
 
-// CLEANUP(steering): barrier: keeps self, not the link's address, live across the calls; the owner's members are
-// read at their offsets
+// CLEANUP(steering): barrier: keeps self, not the link's address, live across the calls
 void fn_71004806fc(UnkChangeWallStart_b0266* self) {
     fn_71003608ac(reinterpret_cast<UnkAttackBase*>(self));
     ReflectedObject* ai = Ai_b0266(self->owner);
     bool is_wx = ai && fn_710009d50c(ai->refl_GetDynamicClass(), fn_710048db44());
-    char* owner = self->owner;
+    UnkActor* owner = self->owner;
     if (is_wx) {
-        if (void* target = *reinterpret_cast<void**>(owner + 0x220)) {
+        if (void* target = owner->field_0x220) {
             u64 hash = fn_710049c59c(reinterpret_cast<UnkWarriorAI_l49c59c*>(ai)).data->Key();
             UnkSendAction(target, hash, 0xf4061ff25a2163d6ull, 2, base::global::timeline::AllLayers().bits);
             owner = self->owner;
@@ -53,7 +53,7 @@ void fn_71004806fc(UnkChangeWallStart_b0266* self) {
     UnkChangeWallLink_b0266* link = &self->link;
     link->context = self;
     link->callback = fn_7100481424;
-    UnkWeakTarget* track = *reinterpret_cast<UnkWeakTarget**>(owner + 0x220);
+    UnkWeakTarget* track = static_cast<UnkWeakTarget*>(owner->field_0x220);
     if (WeakHandle* handle = self->handle.handle) {
         if (UnkWeakTarget* target = handle->target)
             fn_710117b3f0(target, link);

@@ -9,6 +9,7 @@
 #include "base/reflection/UnkReflCast.h"
 #include "game/CBreakableTileGroup.h"
 #include "game/CGrabComponent.h"
+#include "game/UnkEmmyAI_b0193.h"
 #include "game/UnkEmmyAttackComponent_A3_b64.h"
 #include "game/UnkTU39.h"
 #include "game/UnkTileQuery_A3_b64.h"
@@ -27,8 +28,8 @@ bool fn_710056ab74(UnkEmmyAttackComponent_A3_b64* self, UnkTileHit_A3_b64* hit) 
     if (ai)
         ai = fn_710009d50c(ai->refl_GetDynamicClass(), fn_710053b934()) ? ai : nullptr;
     if (part && !fn_710113d83c(part) && ai) {
-        char* emmy = reinterpret_cast<char*>(ai);
-        if (!fn_710002fb70(emmy + 0x29418) && !*reinterpret_cast<bool*>(emmy + 0x29f26)) {
+        auto* emmy = reinterpret_cast<UnkEmmyAI_b0193*>(ai);
+        if (!fn_710002fb70(emmy->field_0x29418) && !emmy->field_0x29f26) {
             if (UnkTileQuery_A3_b64* tile = fn_7100ca1ecc(group, hit->at, nullptr, true)) {
                 u32 kind = tile->kind;
                 UnkQueryObj* obj = reinterpret_cast<UnkQueryObj*>(tile);

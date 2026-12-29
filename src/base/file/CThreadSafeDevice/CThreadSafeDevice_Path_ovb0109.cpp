@@ -23,14 +23,10 @@ struct UnkDevicePath_ovb0109 {
 };
 
 // The text of an id's pooled data (a CRntString at +0x10), the way the string data is shared: its use
-// count (+0x44) is raised. The count is written untyped: the original reads the id again afterwards.
+// count (+0x44) is raised. The original reads the id again afterwards.
 template <class Id>
 static inline const char* IdChars(const Id& id) {
-    u8* data = reinterpret_cast<u8*>(id.data);
-    u32 uses;
-    __builtin_memcpy(&uses, data + 0x44, sizeof(uses));
-    ++uses;
-    __builtin_memcpy(data + 0x44, &uses, sizeof(uses));
+    ++id.data->reads;
     const char* s = id.data->string.data;
     return s ? s : g_empty_text;
 }

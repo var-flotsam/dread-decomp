@@ -22,6 +22,7 @@
 #include "game/UnkGameBlackboard.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkItemProperties.h"
+#include "game/UnkRecord_7101147868.h"
 #include "game/UnkRenderManager.h"
 #include "game/UnkTU0.h"
 #include "game/UnkTU23.h"
@@ -418,12 +419,8 @@ s32 ImportLibrary(lua_State* L) {
 }  // namespace lua_bind
 
 struct UnkSettings_b0158 {
-    void* field_0x0 = nullptr;
-    void* field_0x8 = nullptr;
-    u64 field_0x10 = 0;
-    u64 field_0x18 = 0xf;
-    base::IAllocator* field_0x20;
-    u64 field_0x28;
+    base::global::CRntVector<UnkRecord_7101147868> field_0x0{0xf};
+    bool field_0x28 = true;
 };
 
 namespace lua_bind {
@@ -433,16 +430,10 @@ s32 SetSendReports(lua_State* L) {
         UnkSettings_b0158* settings = g_unk_71726bc568;
         if (!settings) {
             settings = static_cast<UnkSettings_b0158*>(AllocateObject(0x30, 0x3f));
-            new (settings) UnkSettings_b0158;
-            *reinterpret_cast<u32*>(&settings->field_0x10) = 10;
-            reinterpret_cast<u8*>(settings)[0x14] = 1;
-            settings->field_0x20 = nullptr;
-            settings->field_0x28 = 0;
-            settings->field_0x20 = GetDefaultAllocator();
-            reinterpret_cast<u8*>(settings)[0x28] = 1;
+            new (settings) UnkSettings_b0158();
             g_unk_71726bc568 = settings;
         }
-        reinterpret_cast<u8*>(settings)[0x28] = flag;
+        settings->field_0x28 = flag;
     }
     return 0;
 }

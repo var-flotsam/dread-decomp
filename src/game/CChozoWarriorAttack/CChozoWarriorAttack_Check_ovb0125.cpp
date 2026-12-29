@@ -39,7 +39,7 @@ static inline const u64* PowerBombId() {
 bool fn_7100493b00(CAttack* self, void* arg, u32 mode) {
     if (!fn_7100360b84(self, arg, mode))
         return false;
-    auto* link = *reinterpret_cast<UnkChozoWarriorPlayerLink_ovb0125**>(reinterpret_cast<u8*>(g_unk_7101d47310) + 0x29a0);
+    auto* link = reinterpret_cast<UnkChozoWarriorPlayerLink_ovb0125*>(g_unk_7101d47310->field_0x29a0);
     if (!link || !link->player || !link->player->guns)
         return true;
     auto* gun = reinterpret_cast<UnkChozoWarriorGun_ovb0125*>(fn_710083e9d4(link->player->guns, PowerBombId(), false));

@@ -5,12 +5,14 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"
+#include "base/reflection/UnkReflTypedPtr.h"
 #include "base/reflection/UnkReflValue.h"
 #include "game/UnkStrIdText_b40a3.h"
 #include "types.h"
 
 using base::global::CRntString;
 using base::global::CStrId;
+using base::reflection::UnkReflTypedPtr;
 using base::reflection::UnkReflValue;
 
 s32 fn_7100b879a0(const CRntString* name);
@@ -48,7 +50,7 @@ static inline const T* ArgValueOrNull_b40a3(UnkReflValue* arg) {
 
 UnkReflValue fn_7100b873b0(void*, char* obj, UnkReflValue* const* args) {
     UnkReflValue* a = args[0];
-    auto* target = *reinterpret_cast<UnkText_b40a3**>(obj + 8);
+    auto* target = static_cast<UnkText_b40a3*>(reinterpret_cast<const UnkReflTypedPtr*>(obj)->ptr);
     const CStrId* id = ArgValueOrNull_b40a3<CStrId>(a);
     s32 font = fn_7100b879a0(&Text_b40a3(id)->str);
     if (font != 0x7fffffff) {

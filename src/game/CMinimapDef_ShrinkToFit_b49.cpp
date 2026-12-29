@@ -31,9 +31,12 @@ struct UnkWord_b49 {
 
 // Copied as a 0x14-byte block.
 struct UnkWords5_b49 {
-    u64 field_0x0;
-    u64 field_0x8;
+    u32 field_0x0;
+    u32 field_0x4;
+    u32 field_0x8;
+    u32 field_0xc;
     u32 field_0x10;
+    u8 pad_0x14[0x4];
 
     UnkWords5_b49(const UnkWords5_b49& other) { __builtin_memcpy(this, &other, 0x14); }
 };
@@ -118,11 +121,10 @@ void fn_7100e6dfbc(UnkIdsString40_b49* self) {
     self->field_0x20.Init();
     self->field_0xa8.value = 0;
     self->field_0xac.value = 0;
-    u32* words = reinterpret_cast<u32*>(&self->field_0xb0) + 1;
-    words[0] = 0;
-    words[1] = 0;
-    words[2] = 0;
-    words[3] = 0;
+    self->field_0xb0.field_0x4 = 0;
+    self->field_0xb0.field_0x8 = 0;
+    self->field_0xb0.field_0xc = 0;
+    self->field_0xb0.field_0x10 = 0;
 }
 
 // A key as the Reserve moves it (as src/base/UnkResFactoryRegistry_Reserve_b49.cpp's

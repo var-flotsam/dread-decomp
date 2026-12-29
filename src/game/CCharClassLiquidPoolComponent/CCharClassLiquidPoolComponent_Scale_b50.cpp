@@ -5,6 +5,7 @@
 #include "game/CCharClassLiquidPoolComponent.h"
 #include "game/UnkTU341.h"
 #include "game/UnkXformNode.h"
+#include "reflected/CComponent.h"
 #include "types.h"
 
 struct UnkStruct_7100233684;
@@ -24,7 +25,7 @@ struct UnkLiquidModelUpdater {
 
 f32 fn_7100902abc(char* self) {
     auto* updater = reinterpret_cast<UnkLiquidModelUpdater*>(
-        fn_7100233684(*reinterpret_cast<UnkStruct_7100233684**>(self + 0x30)));
+        fn_7100233684(reinterpret_cast<UnkStruct_7100233684*>(reinterpret_cast<CComponent*>(self)->entity)));
     f32 y = 1.0f;
     if (updater != nullptr) {
         y = updater->model->xform.GetScale().y;

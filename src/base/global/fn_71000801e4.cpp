@@ -11,57 +11,58 @@
 
 using base::global::StringPoolEntry;
 using base::global::StringPool;
+using base::global::StringPoolNode;
+using base::global::StringPoolSet;
 
 // NON_MATCHING(minor): register allocation. We keep the heap's GOT address in x28 across the
 // buffer compare (the original reloads it in each branch), which renames x22/x23 and moves the
 // `set` address computation ahead of the bucket count test.
-StringPoolEntry* StringPool_Insert(StringPool* pool_, u64 hash, const char* str, u32 length, bool copy) {
-    char* pool = reinterpret_cast<char*>(pool_);
-    if (!**reinterpret_cast<void***>(pool))
+StringPoolEntry* StringPool_Insert(StringPool* pool, u64 hash, const char* str, u32 length, bool copy) {
+    if (!*pool->published_in)
         return nullptr;
-    char* set = pool + 0x58;
-    ++*reinterpret_cast<u32*>(set + 0x48);
-    char* node = static_cast<char*>((*reinterpret_cast<base::IAllocator**>(set + 0x38))
-                                        ->Allocate(0x58, 8, *reinterpret_cast<u32*>(set + 0x40)));
+    StringPoolSet* set = &pool->set;
+    ++set->version;
+    StringPoolNode* node =
+        static_cast<StringPoolNode*>(set->node_allocator->Allocate(sizeof(StringPoolNode), 8, set->node_flags));
     if (node) {
-        *reinterpret_cast<u64*>(node) = hash;
-        *reinterpret_cast<u32*>(node + 0x10) = 0;
-        fn_710007ecb4(node + 0x18, "", 0, -1);
-        *reinterpret_cast<u8*>(node + 0x48) = 1;
-        *reinterpret_cast<u32*>(node + 0x4c) = 0;
-        *reinterpret_cast<char**>(node + 0x8) = nullptr;
-        *reinterpret_cast<char**>(node + 0x50) = nullptr;
+        node->key = hash;
+        node->entry.ref_count = 0;
+        fn_710007ecb4(reinterpret_cast<char*>(&node->entry.string), "", 0, -1);
+        node->entry.copy_text = true;
+        node->entry.reads = 0;
+        node->entry.heap_block = nullptr;
+        node->next = nullptr;
     }
-    u32 bucket = *reinterpret_cast<u32*>(set + 8) ? (u32)hash % *reinterpret_cast<u32*>(set + 0xc) : -1;
-    u32& first = *reinterpret_cast<u32*>(set + 0x28);
+    u32 bucket = set->buckets.count ? (u32)hash % set->buckets.capacity : -1;
+    u32& first = set->first_bucket;
     first = bucket < first ? bucket : first;
     if (first == bucket)
-        *reinterpret_cast<char**>(set + 0x30) = node;
-    char** slot = fn_7100080824(set, bucket);
-    *reinterpret_cast<char**>(node + 0x50) = *slot;
+        set->first_node = node;
+    StringPoolNode** slot = reinterpret_cast<StringPoolNode**>(fn_7100080824(reinterpret_cast<char*>(set), bucket));
+    node->next = *slot;
     *slot = node;
-    ++*reinterpret_cast<u32*>(set + 0x44);
+    ++set->node_count;
 
     if (!node)
-        return reinterpret_cast<StringPoolEntry*>(pool + 0x10);
-    char* data = node + 8;
-    char* buffer = data + 0x10;
-    char* old = *reinterpret_cast<char**>(data);
+        return &pool->empty;
+    StringPoolEntry* data = &node->entry;
+    char* buffer = reinterpret_cast<char*>(&data->string);
+    char* old = reinterpret_cast<char*>(data->heap_block);
     if (StringBuffer_Differs(buffer, "")) {
         StringHeap_Free(g_unk_7101d58d40, old);
-        *reinterpret_cast<char**>(data) = nullptr;
+        data->heap_block = nullptr;
     }
     const char* s = "";
     if (str && copy) {
         char* block = StringHeap_Alloc(g_unk_7101d58d40, length);
-        *reinterpret_cast<char**>(data) = block;
+        data->heap_block = reinterpret_cast<base::global::UnkStringBlock*>(block);
         char* mem = *reinterpret_cast<char**>(block);
         strcpy(mem, str);
         s = mem;
     }
-    *reinterpret_cast<u32*>(data + 8) = 1;
-    *reinterpret_cast<u32*>(data + 0x44) = 0;
-    *reinterpret_cast<u8*>(data + 0x40) = copy;
+    data->ref_count = 1;
+    data->reads = 0;
+    data->copy_text = copy;
     StringBuffer_Assign(buffer, s, length, hash);
-    return reinterpret_cast<StringPoolEntry*>(data);
+    return data;
 }

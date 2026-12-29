@@ -590,8 +590,8 @@ s32 GetEntities(lua_State* L) {
     UnkRegisteredNode_b0161* node = *reinterpret_cast<UnkRegisteredNode_b0161**>(
         reinterpret_cast<char*>(g_unk_7101d47310) + 0x2638);
     for (; node; node = node->next) {
-        char* object = node->object;
-        fn_710050e4dc(&bag, *reinterpret_cast<const CStrId*>(object + 0x30),
+        UnkActor* object = reinterpret_cast<UnkActor*>(node->object);
+        fn_710050e4dc(&bag, *reinterpret_cast<const CStrId*>(object->field_0x30),
                       UseBagName(fn_7100232fcc(object)->name));
     }
     return fn_71010c0b40(L, "t", &bag);
@@ -646,9 +646,9 @@ s32 KillAllEnemies(lua_State*) {
 
 // ---- entities found by a string id ----
 // The entity registered under a string id, looked up by the id's hash.
-static inline UnkWeakTarget* FindById_b0161(UnkGameManager* manager, const CStrId& id, u64& key, u32& flags) {
-    u32 flags_value = g_unk_71727bebb8;
-    key = *reinterpret_cast<const u64*>(reinterpret_cast<const char*>(id.data) + 0x30);
+static inline UnkWeakTarget* FindById_b0161(UnkGameManager* manager, const CStrId& id, u64& key, u32& flags,
+                                            u32 flags_value) {
+    key = id.data->Key();
     flags = flags_value;
     return fn_7100debbc8(manager, &key, &flags);
 }
@@ -682,7 +682,7 @@ s32 RecoverEntityLife(lua_State* L) {
     UnkWeakTarget* entity;
     {
         CStrId id(name, true);
-        entity = FindById_b0161(manager, id, key, flags);
+        entity = FindById_b0161(manager, id, key, flags, g_unk_71727bebb8);
     }
     if (entity) {
         if (UnkSlotTarget_b0161* target = reinterpret_cast<UnkSlotTarget_b0161*>(reinterpret_cast<UnkEntity_b0161*>(entity)->field_0x1b8))
@@ -702,7 +702,7 @@ s32 SetEntityLife(lua_State* L) {
     UnkWeakTarget* entity;
     {
         CStrId id(name, true);
-        entity = FindById_b0161(manager, id, key, flags);
+        entity = FindById_b0161(manager, id, key, flags, g_unk_71727bebb8);
     }
     if (entity) {
         if (UnkSlotTarget_b0161* target = reinterpret_cast<UnkSlotTarget_b0161*>(reinterpret_cast<UnkEntity_b0161*>(entity)->field_0x1b8))
@@ -722,7 +722,7 @@ s32 SetEntityLifePct(lua_State* L) {
     UnkWeakTarget* entity;
     {
         CStrId id(name, true);
-        entity = FindById_b0161(manager, id, key, flags);
+        entity = FindById_b0161(manager, id, key, flags, g_unk_71727bebb8);
     }
     if (entity) {
         if (UnkSlotTarget_b0161* target = reinterpret_cast<UnkSlotTarget_b0161*>(reinterpret_cast<UnkEntity_b0161*>(entity)->field_0x1b8))
@@ -742,7 +742,7 @@ s32 StopEntityFor(lua_State* L) {
     UnkWeakTarget* entity;
     {
         CStrId id(name, true);
-        entity = FindById_b0161(manager, id, key, flags);
+        entity = FindById_b0161(manager, id, key, flags, g_unk_71727bebb8);
     }
     if (!entity)
         return 1;
@@ -767,7 +767,7 @@ s32 GetTarget(lua_State* L) {
     UnkWeakTarget* entity;
     {
         CStrId id(name, true);
-        entity = FindById_b0161(manager, id, key, flags);
+        entity = FindById_b0161(manager, id, key, flags, g_unk_71727bebb8);
     }
     if (!entity)
         return 0;
@@ -778,9 +778,9 @@ s32 GetTarget(lua_State* L) {
 }
 }  // namespace lua_bind
 
-static inline void* FindByIdOld_b0161(UnkGameManager* manager, const CStrId& id, u64& key, u32& flags) {
-    u32 flags_value = g_unk_71727bebb8;
-    key = *reinterpret_cast<const u64*>(reinterpret_cast<const char*>(id.data) + 0x30);
+static inline void* FindByIdOld_b0161(UnkGameManager* manager, const CStrId& id, u64& key, u32& flags,
+                                      u32 flags_value) {
+    key = id.data->Key();
     flags = flags_value;
     return fn_7100deba8c(manager, &key, &flags);
 }
@@ -796,7 +796,7 @@ s32 GetActor(lua_State* L) {
     void* object;
     {
         CStrId id(name, true);
-        object = FindByIdOld_b0161(manager, id, key, flags);
+        object = FindByIdOld_b0161(manager, id, key, flags, g_unk_71727bebb8);
     }
     if (!object)
         return 0;

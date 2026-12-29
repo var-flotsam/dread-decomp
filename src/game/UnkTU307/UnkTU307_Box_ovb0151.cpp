@@ -27,13 +27,12 @@ struct UnkBox_b0151 {
 
 // The range of an axis (the axis number counts modulo 3).
 UnkVec2Result fn_7100216020(UnkBox_b0151* self, u32 axis) {
-    const u8* base = reinterpret_cast<const u8*>(self);
     u32 k = axis % 3;
     if (__builtin_expect(k == 2, 0))
-        return *reinterpret_cast<const UnkVec2Result*>(base + 0x18);
+        return reinterpret_cast<const UnkVec2Result&>(self->axes[2]);
     if (__builtin_expect(k == 1, 0))
-        return *reinterpret_cast<const UnkVec2Result*>(base + 0x10);
-    return *reinterpret_cast<const UnkVec2Result*>(base + 0x8);
+        return reinterpret_cast<const UnkVec2Result&>(self->axes[1]);
+    return reinterpret_cast<const UnkVec2Result&>(self->axes[0]);
 }
 
 // Whether the point lies inside the box.

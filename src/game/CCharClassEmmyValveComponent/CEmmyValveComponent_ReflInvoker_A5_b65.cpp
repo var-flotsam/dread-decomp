@@ -2,6 +2,7 @@
 // its two bool arguments to fn_71007b3db8 (CEmmyValveComponent_Request_A5_b64.cpp) and answers the empty
 // status {0, 0, 2, 1}, as fn_71002609ac (src/base/reflection/UnkUnit346/UnkUnit346_ReflSetFlag_b60.cpp).
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "base/reflection/UnkReflTypedPtr.h"
 #include "base/reflection/UnkReflValue.h"
 #include "types.h"
 
@@ -17,7 +18,7 @@ static inline void* ArgPtr_A5_b65(UnkReflValue* arg) {
 }
 
 UnkReflValue CEmmyValveComponent_InvokeSetState(void*, char* obj, UnkReflValue* const* args) {
-    UnkEmmyValve_A5_b64* target = *reinterpret_cast<UnkEmmyValve_A5_b64**>(obj + 8);
+    auto* target = static_cast<UnkEmmyValve_A5_b64*>(reinterpret_cast<base::reflection::UnkReflTypedPtr*>(obj)->ptr);
     UnkReflValue* values = args[0];
     bool open = *static_cast<bool*>(ArgPtr_A5_b65(&values[0]));
     bool set = *static_cast<bool*>(ArgPtr_A5_b65(&values[1]));

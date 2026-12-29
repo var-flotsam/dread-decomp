@@ -77,7 +77,7 @@ struct UnkKeyed_ac04 {
 struct UnkTargetState_ac04 {
     u8 pad_0x0[0xa9];
     u8 field_0xa9;
-    u8 pad_0xaa[3];
+    u8 pad_0xaa[2];
     s32 field_0xac;
 };
 
@@ -102,10 +102,10 @@ void ResetRefsMatchingIdAndAppendTargetEntry(UnkController_u207* self, UnkTarget
             UnkTargetRef_ac04* ref = &target->refs[i];
             if (ref->keyed->key == *reinterpret_cast<const u64*>(id)) {
                 // Char stores: the original reloads the reference array and the id after them.
-                char* state = reinterpret_cast<char*>(ref->state);
-                if (state[0xa9])
-                    state[0xa9] = 0;
-                *reinterpret_cast<s32*>(state + 0xac) = 2;
+                UnkTargetState_ac04* state = ref->state;
+                if (state->field_0xa9)
+                    state->field_0xa9 = 0;
+                state->field_0xac = 2;
             }
         }
     }
@@ -135,6 +135,8 @@ void ResetRefsMatchingIdAndAppendTargetEntry(UnkController_u207* self, UnkTarget
 struct UnkTargetState_aa9c {
     u8 pad_0x0[0xa9];
     u8 field_0xa9;
+    u8 pad_0xaa[2];
+    s32 field_0xac;
 };
 
 struct UnkTarget_aa9c {
@@ -158,10 +160,10 @@ void fn_710016aa9c(UnkController_u207* self, UnkTarget_aa9c* target) {
     if (self->model->field_0xa9 && self->model->field_0xb0) {
         u32 count = target->count;
         for (u32 i = 0; i < count; ++i) {
-            char* state = reinterpret_cast<char*>(target->states[i]);
-            if (state[0xa9])
-                state[0xa9] = 0;
-            *reinterpret_cast<s32*>(state + 0xac) = 2;
+            UnkTargetState_aa9c* state = target->states[i];
+            if (state->field_0xa9)
+                state->field_0xa9 = 0;
+            state->field_0xac = 2;
         }
     }
     UnkLocalEntry_aa9c entry(target, g_empty_text);

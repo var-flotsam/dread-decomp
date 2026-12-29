@@ -4,6 +4,7 @@
 #include "game/UnkTU23.h"
 #include "game/UnkTU811.h"
 #include "game/UnkTU99.h"
+#include "reflected/base/snd/CSoundSystemATK/CTunableSoundSystemATK.h"
 #include "types.h"
 
 struct UnkEmmyAI_l552a34 {
@@ -24,7 +25,9 @@ void fn_7100552a34(UnkEmmyAI_l552a34* self, bool value, bool force) {
     fn_7100544fb8(reinterpret_cast<UnkEmmyAI_l544fb8*>(self), force);
     PassEmmyBarrierStrIdToManager(reinterpret_cast<UnkEmmyAI2_b57a3*>(self));
     UnkSoundMgr* sound = g_unk_7101d4d820;
-    f32 level = *reinterpret_cast<const f32*>(reinterpret_cast<const u8*>(&g_tunable_sound_system_atk) + 0x28);
+    const auto& tunable =
+        reinterpret_cast<const base::snd::CSoundSystemATK::CTunableSoundSystemATK&>(g_tunable_sound_system_atk);
+    f32 level = tunable.fSfxVolume;
     fn_71000fbe1c(reinterpret_cast<UnkRampTable*>(reinterpret_cast<u8*>(sound) + 8), 6,
                   self->field_0x14c35 ? level : 0.0f, 0.5f);
     if (!self->field_0x14c35 && self->field_0x27720) {

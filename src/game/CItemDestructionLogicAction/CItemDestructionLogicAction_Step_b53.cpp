@@ -11,6 +11,7 @@
 #include "game/UnkTU437.h"
 #include "game/navmesh/SNavMeshPath.h"
 #include "game_s2/WeakHandle.h"
+#include "reflected/CItemLifeComponent.h"
 #include "types.h"
 
 struct UnkTutoExitAction_b47;
@@ -32,7 +33,7 @@ void fn_7100c95134();  // the list callback
 void fn_7100cab228(void* component, void* action);
 
 static inline void* Actor(base::RefCounted* target) {
-    return *reinterpret_cast<void**>(reinterpret_cast<char*>(target) + 0x10);
+    return reinterpret_cast<WeakHandle*>(target)->target;
 }
 
 struct UnkItemDestructionListReg_b53 {
@@ -41,12 +42,12 @@ struct UnkItemDestructionListReg_b53 {
     void (*fn)();
 
     // Registers in the list at +0x198 of `owner`.
-    void Attach(char* owner) {
+    void Attach(CItemLifeComponent* owner) {
         if (list) {
             fn_71002aeb9c(list, &list);
             list = nullptr;
         }
-        list = reinterpret_cast<UnkLinkList*>(owner + 0x198);
+        list = reinterpret_cast<UnkLinkList*>(&owner->on_dead);
         fn_71002af070(list, &list);
     }
 };
@@ -79,7 +80,8 @@ void CItemDestructionLogicAction_RegisterWithItemAndObserver(UnkItemDestructionA
         if (Actor(target)) {
             // the actor pointer is loaded again after its null test, not reused from it
             asm("" : "+r"(target));
-            char* comp = reinterpret_cast<char*>(base::reflection::refl_FindTyped<UnkRefl_fn_7100a683a4>(Actor(target)));
+            auto* comp = reinterpret_cast<CItemLifeComponent*>(
+                base::reflection::refl_FindTyped<UnkRefl_fn_7100a683a4>(Actor(target)));
             if (comp) {
                 self->reg.obj = self;
                 self->reg.fn = &fn_7100c95134;

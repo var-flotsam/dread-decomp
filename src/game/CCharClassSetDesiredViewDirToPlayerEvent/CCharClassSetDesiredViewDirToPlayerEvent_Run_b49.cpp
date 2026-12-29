@@ -40,7 +40,7 @@ struct UnkViewDirContext {
 };
 
 static inline UnkViewDirComponent* ViewDir(UnkActor* actor) {
-    return *reinterpret_cast<UnkViewDirComponent**>(reinterpret_cast<char*>(actor) + 0x1f0);
+    return static_cast<UnkViewDirComponent*>(actor->field_0x1f0);
 }
 
 void fn_7100bd305c(void* self, UnkViewDirContext* context) {

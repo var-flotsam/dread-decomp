@@ -39,7 +39,7 @@ bool fn_7100dfbe78(UnkGameManager* self, void* text) {
     u8* raw = reinterpret_cast<u8*>(self);
     CRntString_Assign(reinterpret_cast<base::global::CRntString*>(raw + 0xe88),
                   static_cast<const base::global::CRntString*>(text));
-    UnkTunable_ovb0207* tunable = reinterpret_cast<UnkTunable_ovb0207*>(raw + 0xd40);
+    UnkTunable_ovb0207* tunable = reinterpret_cast<UnkTunable_ovb0207*>(&self->field_0xd40);
     UnkTunableVtbl_ovb0207* vtbl = tunable->vtbl;
     CBlackboard* blackboard = &self->field_0x968;
     vtbl->vf_0x18(tunable);

@@ -55,7 +55,7 @@ struct UnkFreezeRoom_b50a5 {
 
 static inline void PickParams_b50a5(CFreezeRoomComponent* self) {
     UnkFreezeRoom_b50a5* room = reinterpret_cast<UnkFreezeRoom_b50a5*>(self);
-    u8 flag = reinterpret_cast<const u8*>(g_unk_7101d47310)[0x2441];
+    u8 flag = g_unk_7101d47310->field_0x2441;
     room->use_alt = flag;
     if (!flag)
         room->current.Set(room->normal);

@@ -8,6 +8,7 @@
 
 #include "../../game_aca57c/UnkBufferString.h"
 #include "../../game_s7/UnkIter.h"
+#include "base/WideString.h"
 #include "base/global/CRntFile.h"
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"
@@ -35,7 +36,9 @@ using base::global::CStrId;
 // The text the language gives (as src/game/CScenario.cpp declares it).
 struct UnkDialogText : UnkGuiText {
     ~UnkDialogText() { fn_7100066e44(this); }
-    const u32* Chars() const { return *reinterpret_cast<const u32* const*>(unk_0x0 + 8); }
+    const u32* Chars() const {
+        return reinterpret_cast<const u32*>(reinterpret_cast<const base::WideString*>(this)->characters);
+    }
 };
 
 struct UnkIdHash_ldfb330 {

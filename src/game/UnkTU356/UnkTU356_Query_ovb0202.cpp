@@ -6,6 +6,7 @@
 #include "base/global/CRntVector.h"
 #include "game/UnkNavMeshCell.h"
 #include "game/UnkNavMeshManager.h"
+#include "game/UnkNavPathNode.h"
 #include "game/UnkTU356.h"
 #include "game/UnkTU357.h"
 #include "game/UnkTU358.h"
@@ -86,11 +87,11 @@ void* fn_7100282b3c(UnkNavQueryState_b0202* self, void* settings, UnkNavCellCall
     while (fn_71002814e8(self)) {
         if (!self->open_count)
             break;
-        u8* node = *reinterpret_cast<u8**>(&self->open_storage[0]);
+        UnkNavPathNode* node = *reinterpret_cast<UnkNavPathNode**>(&self->open_storage[0]);
         if (!node)
             break;
         UnkNavMeshManager* registry = GetRegistry();
-        u16 cell = *reinterpret_cast<u16*>(node + 0x100);
+        u16 cell = node->cell;
         if (cell == 0xffff)
             continue;
         UnkNavMeshCell* mesh_cell = fn_710027a328(registry->navmesh, cell);

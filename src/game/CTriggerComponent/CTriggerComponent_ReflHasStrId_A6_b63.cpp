@@ -5,10 +5,12 @@
 #include "base/global/CStrId.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "base/reflection/UnkReflCast.h"
+#include "base/reflection/UnkReflTypedPtr.h"
 #include "base/reflection/UnkReflValue.h"
 #include "types.h"
 
 using base::reflection::CType;
+using base::reflection::UnkReflTypedPtr;
 using base::reflection::UnkReflValue;
 
 static inline void* ArgPtr_A6t_b63(UnkReflValue* arg) {
@@ -22,7 +24,7 @@ static inline void* ArgPtr_A6t_b63(UnkReflValue* arg) {
 template <u32 Offset>
 static inline UnkReflValue HasStrId_A6t_b63(char* obj, UnkReflValue* const* args) {
     UnkReflValue* a = args[0];
-    char* self = *reinterpret_cast<char**>(obj + 8);
+    char* self = static_cast<char*>(reinterpret_cast<const UnkReflTypedPtr*>(obj)->ptr);
     UnkReflValue* out = static_cast<UnkReflValue*>(ArgPtr_A6t_b63(&a[1]));
     bool value = *reinterpret_cast<base::global::StringPoolEntry**>(self + Offset) != &g_string_pool->empty;
     const CType* t = base::reflection::ValueType<bool>();

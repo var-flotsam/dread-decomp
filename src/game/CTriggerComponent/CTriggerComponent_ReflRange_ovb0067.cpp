@@ -1,12 +1,14 @@
 // CTriggerComponent unit (tools/tu_map.py): a reflected setter of a string id.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
+#include "base/reflection/UnkReflTypedPtr.h"
 #include "base/reflection/UnkReflValue.h"
 #include "game/CTriggerComponent.h"
 #include "game/UnkTUProperty.h"
 #include "types.h"
 
 using base::global::CStrId;
+using base::reflection::UnkReflTypedPtr;
 using base::reflection::UnkReflValue;
 
 struct UnkTriggerRange_ovb0067 {
@@ -52,7 +54,7 @@ static inline void SetRange(UnkTriggerRangeTarget_ovb0067* target, const UnkTrig
 // empty reflected value.
 UnkReflValue fn_7100a647d4(void*, char* obj, UnkReflValue* const* args) {
     UnkReflValue* arg = args[0];
-    UnkTriggerRangeTarget_ovb0067* target = *reinterpret_cast<UnkTriggerRangeTarget_ovb0067**>(obj + 8);
+    auto* target = static_cast<UnkTriggerRangeTarget_ovb0067*>(reinterpret_cast<const UnkReflTypedPtr*>(obj)->ptr);
     const void* in = arg;
     if (arg->by_reference == 1 || arg->type->m_size > 8)
         in = arg->data;

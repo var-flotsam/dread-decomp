@@ -29,6 +29,7 @@
 #include "game/UnkTU2553.h"
 #include "game/UnkTU365.h"
 #include "game/UnkXformNode.h"
+#include "reflected/CCharClass.h"
 #include "types.h"
 
 using base::global::CStrId;
@@ -214,10 +215,10 @@ void CHeatRoomComponent_RestorePreviousVisualPreset(UnkHeatRoom_ovb0083* self, U
     }
     if (!fn_7100df5c38(g_unk_7101d47310, actor))
         return;
-    u8* manager_0x38 = reinterpret_cast<u8*>(g_unk_7101d47310) + 0x38;
+    u8* manager_0x38 = g_unk_7101d47310->field_0x38;
     base::reflection::ReflectedObject* c = self->owner->char_class;
     c = c && fn_710009d50c(c->refl_GetDynamicClass(), fn_71011abbd4()) ? c : nullptr;
-    fn_7100f0e98c(manager_0x38, reinterpret_cast<u8*>(c) + 0x98, self->owner->field_0x30, actor->field_0x30);
+    fn_7100f0e98c(manager_0x38, &reinterpret_cast<CCharClass*>(c)->name, self->owner->field_0x30, actor->field_0x30);
 }
 
 // The part list (+0xc28) and the three ids (+0xc50 on the file-path pool, +0xc58, +0xc60) as the

@@ -8,6 +8,7 @@
 #include "base/UnkDestructors.h"
 #include "game/UnkGuiDisplayObject.h"
 #include "game/UnkTU2747.h"
+#include "reflected/GUI/CDisplayObject.h"
 #include "types.h"
 
 struct UnkGuiCondition_b44a3 {
@@ -56,6 +57,6 @@ void fn_71011cdfa8(UnkGuiDisplayObject* self, f32 dt) {
     }
     if (self->field_0x184)
         self->vf_0x60();
-    if (reinterpret_cast<bool*>(self)[0x186])
+    if (reinterpret_cast<GUI::CDisplayObject*>(self)->sort_key_changed)
         self->vf_0x68();
 }

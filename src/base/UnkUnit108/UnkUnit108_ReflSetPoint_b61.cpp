@@ -5,6 +5,7 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/CVector.h"
 #include "base/reflection/ReflectedAttributes.h"
+#include "base/reflection/UnkReflTypedPtr.h"
 #include "base/reflection/UnkReflValue.h"
 #include "game/UnkTU108.h"
 #include "types.h"
@@ -41,7 +42,7 @@ static inline void* OptArgPtr_b61(UnkReflValue* arg) {
 
 UnkReflValue fn_710011df5c(void* data, void* object, base::reflection::FunctionArguments* args) {
     UnkReflValue* a = args->values;
-    auto* self = *reinterpret_cast<UnkPointSet_b61**>(static_cast<char*>(object) + 8);
+    auto* self = static_cast<UnkPointSet_b61*>(static_cast<base::reflection::UnkReflTypedPtr*>(object)->ptr);
     u32 index = *static_cast<const u32*>(ArgPtr_b61(&a[0]));
     const auto* v = static_cast<const CVector3D*>(OptArgPtr_b61(&a[1]));
     UnkProjected_b61 p(v);

@@ -104,8 +104,7 @@ void CInFuryPatrolAction_ClearFlagsAndReleaseListener(UnkPatrolAction_ovb0124* s
         params.field_0x30 = 1;
         fn_71006f4b0c(self->field_0x38, &params, 1);
     }
-    // A plain byte store: the owner is reloaded after it.
-    reinterpret_cast<u8*>(self->owner)[0x13d2] = 0;
+    self->owner->field_0x13d2 = false;
     bool value = false;
     if (UnkPatrolOwner_ovb0124* owner = self->owner) {
         CBlackboard* blackboard = &owner->blackboard;

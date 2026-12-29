@@ -14,6 +14,7 @@
 #include "game/CLifeComponent.h"
 #include "game/CLogicDroppedItemManager/CTunableDroppableBillboard.h"
 #include "game/CPlayerLifeComponent.h"
+#include "game/CSpawnPointComponent.h"
 #include "game/UnkDroppableTunable.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkPlayerLifeTunable.h"
@@ -159,7 +160,8 @@ void* fn_71007c01a0(UnkNoArg, UnkDropEntity_b0105* entity) {
     if (!object)
         return nullptr;
     auto* target = reinterpret_cast<UnkDropTargetData_b0105*>(
-        *fn_71002a76a4(reinterpret_cast<UnkBreakablePart*>(object + 0x60)));
+        *fn_71002a76a4(reinterpret_cast<UnkBreakablePart*>(
+            &reinterpret_cast<CSpawnPointComponent*>(object)->field_0x60)));
     if (!target)
         return nullptr;
     if (!target->field_0x10)

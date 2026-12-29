@@ -4,6 +4,7 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "base/reflection/ReflectedAttributes.h"
+#include "base/reflection/UnkReflTypedPtr.h"
 #include "base/reflection/UnkReflValue.h"
 #include "game/UnkActor.h"
 #include "game/UnkCutsceneComponent_cs.h"
@@ -14,6 +15,7 @@
 #include "game/UnkVec3_cs.h"
 #include "types.h"
 
+using base::reflection::UnkReflTypedPtr;
 using base::reflection::UnkReflValue;
 
 static inline UnkVec3_cs Add_A5_b70(const UnkVec3_cs& a, const UnkVec3_cs& b) {
@@ -23,7 +25,7 @@ static inline UnkVec3_cs Add_A5_b70(const UnkVec3_cs& a, const UnkVec3_cs& b) {
 // A base::reflection::FunctionInvoker with no arguments.
 UnkReflValue CCutsceneComponent_InvokeSetupCurrentTakePositions(void* data, void* owner,
                                                                 base::reflection::FunctionArguments* args) {
-    UnkCutsceneComponent_cs* self = *reinterpret_cast<UnkCutsceneComponent_cs**>(static_cast<char*>(owner) + 8);
+    UnkCutsceneComponent_cs* self = static_cast<UnkCutsceneComponent_cs*>(static_cast<UnkReflTypedPtr*>(owner)->ptr);
     UnkCutsceneObject_cs* object = self->object;
     const base::global::CStrId* name = object->take ? object->take->name : &base::global::CStrId::Empty();
     if (object) {

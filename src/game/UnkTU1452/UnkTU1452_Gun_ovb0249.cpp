@@ -5,6 +5,7 @@
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkReflStatics.h"
 #include "game/CAbilityGhostAura.h"
+#include "game/UnkActor.h"
 #include "game/UnkGameManagerIdTable.h"
 #include "game/UnkTU1450.h"
 #include "types.h"
@@ -57,7 +58,8 @@ static inline const CStrId& Name_b0249() {
 
 void fn_7100981514(UnkStep_b0249* self, void* arg) {
     self->field_0xe0 = true;
-    UnkAuraGunOwner* owner = *reinterpret_cast<UnkAuraGunOwner**>(reinterpret_cast<char*>(fn_710097f1b8(reinterpret_cast<UnkUnit1452_b56*>(self))) + 0x2a8);
+    auto* actor = reinterpret_cast<UnkActor*>(fn_710097f1b8(reinterpret_cast<UnkUnit1452_b56*>(self)));
+    UnkAuraGunOwner* owner = static_cast<UnkAuraGunOwner*>(actor->field_0x2a8);
     if (UnkGun_b0249* gun = reinterpret_cast<UnkGun_b0249*>(fn_710030c5fc(owner, Name_b0249()))) {
         UnkGunSlot_b0249* slot = gun->slot;
         char* t = reinterpret_cast<char*>(slot);

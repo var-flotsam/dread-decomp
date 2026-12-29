@@ -12,6 +12,7 @@
 #include "game/UnkTU1370.h"
 #include "game/UnkTU2523.h"
 #include "game_s2/WeakHandle.h"
+#include "reflected/CCharClassAttackComponent/CTunableCharClassAttackComponent.h"
 #include "types.h"
 
 using base::global::CStrId;
@@ -66,12 +67,14 @@ void CAutsniperShootAttack_SendLaserDamageRequest(UnkSniperShoot_A2_b71* self) {
     request.Id() = g_unk_71726bf858;
     AssignRef(&request.source, fn_7100d78378(reinterpret_cast<UnkWeakTarget*>(self->owner)));
     fn_71008c1538(reinterpret_cast<UnkRequest*>(&request),
-                  *reinterpret_cast<const f32*>(reinterpret_cast<const char*>(&g_tunable_char_class_attack_component) + 0x54));
+                  reinterpret_cast<const CCharClassAttackComponent::CTunableCharClassAttackComponent&>(
+                      g_tunable_char_class_attack_component)
+                      .fDamageAutsniperLaserDefault);
     request.flags = 0x400000;
     request.field_0x21 = false;
     request.field_0x2a = false;
     request.point = self->point;
     request.field_0x94 |= 8;
     UnkActor* actor = fn_7100d7c990(self->owner);
-    (*reinterpret_cast<UnkSniperTarget_A2_b71**>(reinterpret_cast<char*>(actor) + 0x1c0))->vf_0x188(&request);
+    reinterpret_cast<UnkSniperTarget_A2_b71*>(actor->field_0x1c0)->vf_0x188(&request);
 }

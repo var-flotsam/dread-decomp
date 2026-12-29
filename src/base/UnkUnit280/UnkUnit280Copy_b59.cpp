@@ -11,8 +11,6 @@
 struct UnkSceneEntry;
 
 // An entry (0x28 bytes), moved field by field when the array grows.
-typedef u64 UnkAliasU64_b59;
-typedef u32 UnkAliasU32_b59;
 struct UnkUnit280Entry_b59 {
     u64 field_0x0;
     u32 field_0x8;
@@ -25,17 +23,16 @@ struct UnkUnit280Entry_b59 {
     bool field_0x24;
 
     UnkUnit280Entry_b59(UnkUnit280Entry_b59&& o) {
-        char* d = reinterpret_cast<char*>(this);
         u64 v0 = o.field_0x0;
-        *reinterpret_cast<UnkAliasU32_b59*>(d + 0x8) = o.field_0x8;
-        *reinterpret_cast<UnkAliasU64_b59*>(d + 0x0) = v0;
-        *reinterpret_cast<UnkAliasU32_b59*>(d + 0xc) = o.field_0xc;
-        *reinterpret_cast<UnkAliasU32_b59*>(d + 0x10) = o.field_0x10;
-        *reinterpret_cast<UnkAliasU32_b59*>(d + 0x14) = o.field_0x14;
-        *reinterpret_cast<UnkAliasU32_b59*>(d + 0x18) = o.field_0x18;
-        *reinterpret_cast<UnkAliasU32_b59*>(d + 0x1c) = o.field_0x1c;
-        *reinterpret_cast<UnkAliasU32_b59*>(d + 0x20) = o.field_0x20;
-        *reinterpret_cast<u8*>(d + 0x24) = o.field_0x24;
+        field_0x8 = o.field_0x8;
+        field_0x0 = v0;
+        field_0xc = o.field_0xc;
+        field_0x10 = o.field_0x10;
+        field_0x14 = o.field_0x14;
+        field_0x18 = o.field_0x18;
+        field_0x1c = o.field_0x1c;
+        field_0x20 = o.field_0x20;
+        field_0x24 = o.field_0x24;
     }
 };
 static_assert(sizeof(UnkUnit280Entry_b59) == 0x28, "UnkUnit280Entry_b59 layout");

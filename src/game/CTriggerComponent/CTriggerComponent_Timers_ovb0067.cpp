@@ -75,7 +75,7 @@ __attribute__((always_inline)) static inline void UpdateTimers(UnkTriggerUpdate_
         if (!(t->field_0x1c >= 0.0f))
             continue;
         f32 end = t->field_0x1c + t->field_0x24 + t->field_0x28;
-        f32 now = *reinterpret_cast<f32*>(reinterpret_cast<u8*>(g_unk_7101d47310) + 0x2444);
+        f32 now = g_unk_7101d47310->field_0x2444;
         if (!(end < now))
             continue;
         t->field_0x24 = now;

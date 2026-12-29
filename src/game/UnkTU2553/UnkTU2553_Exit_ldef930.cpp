@@ -106,8 +106,8 @@ static inline T* Instance(T*& slot, u64 size, void (*construct)(T*)) {
 }
 
 static inline bool IsEditor(UnkGameManager* self) {
-    char* object = static_cast<char*>(self->field_0x498);
-    return object && CRntString_EqualsCString(reinterpret_cast<const CRntString*>(object + 8), "EDITOR");
+    auto* object = static_cast<UnkNamedMode*>(self->field_0x498);
+    return object && CRntString_EqualsCString(&object->name, "EDITOR");
 }
 
 static inline UnkExitActor* Target(UnkExitHandle* handle) {

@@ -358,8 +358,7 @@ struct UnkVecIdLookup_b0212 {
 static inline UnkVecIdMapNode_b0212* Find_b0212(UnkVecIdLookup_b0212* self, const CStrId* key) {
     UnkVecIdMapNode_b0212** slot = nullptr;
     if (self->count) {
-        const char* raw = reinterpret_cast<const char*>(key->data);
-        u32 h = *reinterpret_cast<const u32*>(raw + 0x30) ^ *reinterpret_cast<const u32*>(raw + 0x34);
+        u32 h = key->Hash();
         u32 i = h % self->bucket_count;
         slot = self->buckets + i;
     }

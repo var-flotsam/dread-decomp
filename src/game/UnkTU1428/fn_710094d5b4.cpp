@@ -6,6 +6,7 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkAssignedSlot.h"
 #include "game/UnkTU109.h"
+#include "game/UnkTU365_EdgePairs.h"
 #include "types.h"
 
 struct UnkMorphBallCollider_d5b4 {
@@ -66,8 +67,9 @@ bool fn_710094d5b4(UnkMorphBall_d5b4* self, UnkMorphBallHit_d5b4* hit) {
         s32 kind = collider->vf_0x18();
         bool copy = true;
         if ((collider != nullptr) & (kind == 0x10)) {
+            UnkShape_l2a3088* polygons = reinterpret_cast<UnkShape_l2a3088*>(collider);
             UnkStruct_0x48* entry =
-                ResolveHandleToPoolSlot(reinterpret_cast<UnkPool_0x48*>(reinterpret_cast<u8*>(collider) + 0xa8), hit->words[0]);
+                ResolveHandleToPoolSlot(reinterpret_cast<UnkPool_0x48*>(&polygons->outlines), hit->words[0]);
             copy = entry == self->field_0x2430 && (hit->words[0] & 0xffff) == (u32)self->field_0x2438;
         }
         if (copy)

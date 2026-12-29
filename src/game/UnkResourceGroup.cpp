@@ -13,6 +13,7 @@
 #include "base/global/CRntString.h"
 #include "base/global/ChainedHashSet.h"
 #include "base/global/UnkTwoStepStrId.h"
+#include "game/UnkModel.h"
 #include "game/UnkRenderManager.h"
 #include "game/UnkTU23.h"
 #include "game/UnkTU63.h"
@@ -65,16 +66,11 @@ static inline const char* IdText(base::UnkStrIdMemberOf<g_file_path_pool>& id) {
     return str.data ? str.data : g_empty_text;
 }
 
-// A scene object of the set: the render manager's node is its base at +8.
 struct UnkItemBase_71011a91c4;
-
-struct UnkResourceObject {
-    void* vtable;
-};
 
 struct UnkResourceSetNode {
     u64 field_0x0;
-    UnkResourceObject* value;
+    UnkModel* value;
     UnkResourceSetNode* next;
 };
 
@@ -126,9 +122,9 @@ void fn_7100ecb4ac(void* self);
 // preheader; the same loads, calls and exits.
 void fn_7100ecb00c(UnkResourceGroup* self) {
     for (UnkResourceSetIter it(&self->objects); it.node; it.Next()) {
-        UnkResourceObject* obj = it.node->value;
+        UnkModel* obj = it.node->value;
         fn_71002199d8(g_unk_7101d47300,
-                      obj ? reinterpret_cast<UnkItemBase_71011a91c4*>(reinterpret_cast<char*>(obj) + 8) : nullptr, 0);
+                      obj ? reinterpret_cast<UnkItemBase_71011a91c4*>(&obj->field_0x8) : nullptr, 0);
         if (it.Changed())
             break;
     }

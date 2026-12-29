@@ -24,7 +24,9 @@
 #include "game/UnkBufferStringPool.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkMinimapDrawList.h"
+#include "game/UnkMinimapManagerView.h"
 #include "game/UnkMinimapStatics.h"
+#include "game/UnkModel.h"
 #include "game/UnkRenderManager.h"
 #include "game/UnkSceneObject.h"
 #include "game/UnkTU127.h"
@@ -337,11 +339,12 @@ static_assert(__builtin_offsetof(UnkMinimapOwner_p, entries) == 0xd643f0, "UnkMi
 static inline void EraseNode(UnkMinimapOwner_p* self,
                                                            UnkKeyObject_p* const* key_slot, void* slot) {
     char* set = reinterpret_cast<char*>(self->set);
-    u32 buckets = *reinterpret_cast<u32*>(set + 8);
+    UnkKeyBuckets_b0200* records = &reinterpret_cast<UnkMinimapManager_e9336c*>(self)->records;
+    u32 buckets = records->count;
     if (buckets == 0)
         return;
     u32 hash = (*key_slot)->hash_a ^ (*key_slot)->hash_b;
-    u32 bucket = hash % *reinterpret_cast<u32*>(set + 0xc);
+    u32 bucket = hash % records->capacity;
     if (bucket >= buckets)
         return;
     UnkNode_p* node = *reinterpret_cast<UnkNode_p**>(fn_7100eb3814(reinterpret_cast<UnkRecordBuckets*>(set), bucket));
@@ -481,18 +484,11 @@ void fn_7100e931b0(UnkMinimapOwner_u* self) {
 
 // ---- the room's model ----
 
-struct UnkModel;
-
 struct UnkModel_ovb0032;
 
 struct UnkModelData_v {
     u8 unk_0x0[0x18];
     u32 field_0x18;
-};
-
-struct UnkModel {
-    u8 unk_0x0[0x138];
-    UnkModelData_v* field_0x138;
 };
 
 // The pooled data behind a file-path id as its text accessor sees it.
@@ -517,7 +513,7 @@ struct UnkMinimapOwner_v {
 
 void fn_7100e99e18(UnkMinimapOwner_v* self, const CFilePathStrId* room) {
     if (self->model) {
-        fn_71002199d8(g_unk_7101d47300, reinterpret_cast<UnkItemBase_71011a91c4*>(reinterpret_cast<char*>(self->model) + 8), 6);
+        fn_71002199d8(g_unk_7101d47300, reinterpret_cast<UnkItemBase_71011a91c4*>(&self->model->field_0x8), 6);
         self->model = nullptr;
     }
     char name[0x100];
@@ -541,12 +537,13 @@ void fn_7100e99e18(UnkMinimapOwner_v* self, const CFilePathStrId* room) {
         {
             UnkModel* model = nullptr;
             fn_71006cae2c(manager->field_0x218, path, &model, &base::global::CStrId::Empty());
-            fn_7100219ae0(manager, model ? reinterpret_cast<UnkSceneNode*>(reinterpret_cast<char*>(model) + 8) : nullptr, 6);
+            fn_7100219ae0(manager, model ? &model->field_0x8 : nullptr, 6);
             self->model = model;
         }
         if (self->model) {
             fn_710014364c(self->model, 1);
-            *reinterpret_cast<UnkAliasU32_v*>(&self->model->field_0x138->field_0x18) = 3;
+            *reinterpret_cast<UnkAliasU32_v*>(
+                &reinterpret_cast<UnkModelData_v*>(self->model->field_0x138)->field_0x18) = 3;
             fn_71001436a0(self->model, 1);
             UnkModel* shown = self->model;
             base::math::Vector3 v(0.0f, 0.0f, 200.0f);

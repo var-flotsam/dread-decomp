@@ -248,7 +248,8 @@ void fn_7100dcc404(UnkRush_b0195* rush, bool dread_rush, bool survival, u32 leve
     }
     self->level = level;
     UnkGameManager* manager = g_unk_7101d47310;
-    if (!manager->field_0x498 || StringBuffer_Differs(static_cast<char*>(manager->field_0x498) + 8, "INGAME"))
+    auto* mode = static_cast<UnkNamedMode*>(manager->field_0x498);
+    if (!mode || StringBuffer_Differs(reinterpret_cast<char*>(&mode->name), "INGAME"))
         fn_7100deac9c(g_unk_7101d47310, CRntString("INGAME"));
     RequestState(&self->machine, 3);
 }

@@ -3,6 +3,7 @@
 // kind 1) to fn_710110a82c on the object at 8 and returns the int 0 as a reflected value.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/reflection/ReflectedAttributes.h"
+#include "base/reflection/UnkReflTypedPtr.h"
 #include "base/reflection/UnkReflValue.h"
 #include "game/UnkTU2702.h"
 #include "types.h"
@@ -20,7 +21,7 @@ static inline void* ArgPtr_b40a3(UnkReflValue* arg) {
 
 UnkReflValue fn_7101115b5c(void* data, void* object, base::reflection::FunctionArguments* args) {
     UnkReflValue* a = args->values;
-    char* target = *reinterpret_cast<char**>(static_cast<char*>(object) + 8);
+    char* target = static_cast<char*>(static_cast<base::reflection::UnkReflTypedPtr*>(object)->ptr);
     void* p0 = ArgPtr_b40a3(&a[0]);
     void* p1 = ArgPtr_b40a3(&a[1]);
     fn_710110a82c(target, p0, p1);

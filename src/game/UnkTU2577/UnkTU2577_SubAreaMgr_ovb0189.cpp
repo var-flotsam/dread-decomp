@@ -480,8 +480,7 @@ struct UnkHashMap_b189 {
 
 UnkHashNode_b189* fn_7100eecb08(UnkHashMap_b189* m, const base::UnkStrIdMember* key) {
     base::global::StringPoolEntry* k = key->data;
-    const char* raw = reinterpret_cast<const char*>(k);
-    u32 h = *reinterpret_cast<const u32*>(raw + 0x30) ^ *reinterpret_cast<const u32*>(raw + 0x34);
+    u32 h = k->Hash();
     u32 i = h % m->bucket_count;
     UnkHashNode_b189** slot = m->buckets + i;
     UnkHashNode_b189* n = *slot;

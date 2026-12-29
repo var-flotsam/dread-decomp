@@ -163,7 +163,9 @@ void fn_7100a6d418(UnkAccessPointSm_b61* self) {
 struct UnkUsableSm_b61 {
     u8 pad_0x0[0x4f8];
     bool field_0x4f8;
-    u8 pad_0x4f9[0x548 - 0x4f9];
+    u8 pad_0x4f9[0x539 - 0x4f9];
+    bool field_0x539;
+    u8 pad_0x53a[0x548 - 0x53a];
     UnkSmMachine_b61 machine;
     u8 pad_0x5f8[0x7b8 - 0x5f8];
     bool field_0x7b8;
@@ -286,7 +288,7 @@ void fn_7100ab6a60(UnkLockOnSm_b61* self) {
 
 // CUsableComponent's unit: a flag picks the state to request.
 void fn_7100a86810(UnkUsableSm_b61* self) {
-    bool flag = reinterpret_cast<bool*>(self)[0x539];
+    bool flag = self->field_0x539;
     self->field_0x7b8 = false;
     if (flag)
         RequestState_b61<5, 6>(&self->machine, 4);

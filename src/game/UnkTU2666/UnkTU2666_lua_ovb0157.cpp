@@ -32,6 +32,7 @@
 #include "game/lua_lib.h"
 #include "game/sound/CMusicManager.h"
 #include "game/sound/CMusicManager/CTunableMusicManager.h"
+#include "reflected/base/snd/CSoundSystemATK/CTunableSoundSystemATK.h"
 #include "types.h"
 
 using base::global::CRntString;
@@ -104,7 +105,8 @@ s32 fn_7101092690(lua_State* L) {
     if (fn_71010c0270(L, "f", &scale)) {
         UnkSoundMgr* sound = g_unk_7101d4d820;
         f32 factor = scale;
-        f32 volume = *reinterpret_cast<const f32*>(reinterpret_cast<const u8*>(&g_tunable_sound_system_atk) + 0x3c);
+        using Tunable = base::snd::CSoundSystemATK::CTunableSoundSystemATK;
+        f32 volume = reinterpret_cast<const Tunable*>(&g_tunable_sound_system_atk)->fEnvironmentStreamsVolume;
         fn_71000fbe1c(reinterpret_cast<UnkRampTable*>(reinterpret_cast<u8*>(sound) + 8), 5, factor * volume, 0.0f);
     }
     return 0;

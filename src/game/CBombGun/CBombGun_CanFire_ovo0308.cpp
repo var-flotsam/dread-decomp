@@ -13,6 +13,7 @@
 #include "game/CPrimaryGun.h"
 #include "game/CTeamManager/CTunableTeamManager.h"
 #include "game/UnkAnimationComponent.h"
+#include "game/UnkBombLaying.h"
 #include "game/UnkBufferStringPool.h"
 #include "game/UnkGameBlackboard.h"
 #include "game/UnkGameManager.h"
@@ -56,16 +57,6 @@ struct UnkBombGun_b0266 {
     UnkBombGunOwner_b0266* owner;  // 0x18
 };
 
-struct UnkKraidActor_b0266 {
-    u8 pad_0x0[0x240];
-    base::reflection::ReflectedObject* ai;  // 0x240
-};
-
-struct UnkKraidHolder_b0266 {
-    u8 pad_0x0[0x10];
-    UnkKraidActor_b0266* actor;  // 0x10
-};
-
 struct UnkKraidAI_b0266 {
     u8 pad_0x0[0x149f0];
     s32 field_0x149f0;  // 0x149f0
@@ -98,9 +89,9 @@ bool fn_7100830d38(UnkBombGun_b0266* self) {
         fn_71011a664c(manager);
         g_unk_71726b2398 = manager;
     }
-    if (UnkKraidHolder_b0266* holder = *reinterpret_cast<UnkKraidHolder_b0266**>(manager + 0x100)) {
-        if (UnkKraidActor_b0266* actor = holder->actor) {
-            if (base::reflection::ReflectedObject* ai = actor->ai) {
+    if (UnkBombBossHolder* holder = reinterpret_cast<UnkBombBossManager*>(manager)->boss) {
+        if (UnkBombBossActor* actor = holder->actor) {
+            if (UnkBombBossAI* ai = actor->ai) {
                 if (fn_710009d50c(ai->refl_GetDynamicClass(), fn_71005fac74()))
                     count = count - reinterpret_cast<UnkKraidAI_b0266*>(ai)->field_0x149f0;
             }

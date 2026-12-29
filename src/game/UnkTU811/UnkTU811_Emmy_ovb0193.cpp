@@ -365,7 +365,13 @@ struct UnkRangeAI_b0193 {
     UnkActor* field_0x30;
     u8 unk_0x38[0x149b0 - 0x38];
     f32 field_0x149b0;
-    u8 unk_0x149b4[0x29ee0 - 0x149b4];
+    u8 unk_0x149b4[0x14a20 - 0x149b4];
+    f32 field_0x14a20;
+    u8 unk_0x14a24[0x14a90 - 0x14a24];
+    f32 field_0x14a90;
+    u8 unk_0x14a94[0x14b00 - 0x14a94];
+    f32 field_0x14b00;
+    u8 unk_0x14b04[0x29ee0 - 0x14b04];
     UnkRangeObj_b0193* field_0x29ee0;
 };
 
@@ -385,16 +391,15 @@ f32 fn_71005592ac(UnkRangeAI_b0193* self) {
         f32 dz = pz - oz;
         self->field_0x29ee0->vtbl->vf_0xd8(self->field_0x29ee0);
         self->field_0x29ee0->vtbl->vf_0xd8(self->field_0x29ee0);
-        u8* base = (u8*)&self->field_0x149b0;
         f32 radius;
         if (fn_710054ad2c(reinterpret_cast<UnkEmmyAIView*>(self)))
-            radius = *(f32*)base;
+            radius = self->field_0x149b0;
         else if (fn_71005436e8(reinterpret_cast<UnkEmmyAIComponent_b46a1*>(self)))
-            radius = *(f32*)(base + 0x150);
+            radius = self->field_0x14b00;
         else if (fn_710054aecc(reinterpret_cast<UnkEmmyAI2_b62a3*>(self)))
-            radius = *(f32*)(base + 0x70);
+            radius = self->field_0x14a20;
         else if (fn_7100543b30(reinterpret_cast<UnkEmmyAIView*>(self)))
-            radius = *(f32*)(base + 0xe0);
+            radius = self->field_0x14a90;
         else
             radius = 0.0f;
         f32 distance_squared = dx * dx + dy * dy + dz * dz;

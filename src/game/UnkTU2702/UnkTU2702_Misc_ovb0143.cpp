@@ -83,7 +83,9 @@ struct UnkAIList_b0143 {
     void** vtable;
     u8 pad_0x8[0x28];
     void* owner;  // 0x30
-    u8 pad_0x38[0x11a8];
+    u8 pad_0x38[0x10e4];
+    u8 field_0x111c[8];
+    u8 pad_0x1124[0xbc];
     u8 field_0x11e0;
     u8 pad_0x11e1[0x42f];
     void* field_0x1610;
@@ -95,7 +97,7 @@ struct UnkAIList_b0143 {
 bool fn_71010f9dac(UnkAIList_b0143* self) {
     // The slots past the named members are addressed from the raw bytes.
     u8* raw = reinterpret_cast<u8*>(self);
-    __builtin_memset(raw + 0x111c, 0, 8);
+    __builtin_memset(self->field_0x111c, 0, 8);
     u64 size = (u64)self->count << 3;
     // Keeps the byte size as the emptiness test (the loop itself compares against a reloaded count).
     asm("" : "+r"(size));
@@ -109,7 +111,7 @@ bool fn_71010f9dac(UnkAIList_b0143* self) {
     }
     if (self->field_0x1610) {
         // Keeps the flag's address separate from the one of the first store.
-        u8* flag = raw + 0x11e0;
+        u8* flag = &self->field_0x11e0;
         asm("" : "+r"(flag));
         *flag = self->vf_0x198();
     }
@@ -332,7 +334,7 @@ struct UnkKeyedAttack_b0143 {
 static inline u64 NameKey(const u64* name) {
     auto* info = reinterpret_cast<base::UnkTypeNameEntry*>(*name);
     ++info->reads;
-    return *reinterpret_cast<u64*>(reinterpret_cast<u8*>(*name) + 0x30);
+    return reinterpret_cast<const base::global::StringPoolEntry*>(*name)->Key();
 }
 
 CAttack* fn_7101109df4(UnkAttackListSelf_b0143* self, UnkKeyedAttack_b0143* key) {

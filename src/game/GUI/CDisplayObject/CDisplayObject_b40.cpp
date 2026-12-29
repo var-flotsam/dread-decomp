@@ -2,13 +2,15 @@
 // passes its float and bool arguments to the virtual at 0x70 of the object at 8 and returns the empty
 // value.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "base/reflection/UnkReflTypedPtr.h"
 #include "base/reflection/UnkReflValue.h"
 #include "types.h"
 
+using base::reflection::UnkReflTypedPtr;
 using base::reflection::UnkReflValue;
 
 UnkReflValue CDisplayObject_InvokeSetSortKeyOverride(void*, char* obj, UnkReflValue* const* args) {
-    char* target = *reinterpret_cast<char**>(obj + 8);
+    char* target = static_cast<char*>(reinterpret_cast<const UnkReflTypedPtr*>(obj)->ptr);
     void** vtable = *reinterpret_cast<void***>(target);
     auto fn = reinterpret_cast<void (*)(char*, f32, bool)>(vtable[0x70 / 8]);
     UnkReflValue* a = args[0];

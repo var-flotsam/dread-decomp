@@ -58,7 +58,7 @@ static inline const u64* PowerBombId() {
 }
 
 static inline bool PowerBombAllows() {
-    auto* link = *reinterpret_cast<UnkCommanderPlayerLink_ovb0136**>(reinterpret_cast<u8*>(g_unk_7101d47310) + 0x29a0);
+    auto* link = reinterpret_cast<UnkCommanderPlayerLink_ovb0136*>(g_unk_7101d47310->field_0x29a0);
     if (!link || !link->player || !link->player->guns)
         return true;
     auto* gun = reinterpret_cast<UnkCommanderGun_ovb0136*>(fn_710083e9d4(link->player->guns, PowerBombId(), false));

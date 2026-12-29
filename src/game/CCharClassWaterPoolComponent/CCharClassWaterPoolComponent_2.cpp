@@ -4,7 +4,9 @@
 // game manager under the id g_unk_7172735088 (fn_7100de9540) and clears the flag at +0xd48.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkCloneHelpers.h"
+#include "game/UnkActor.h"
 #include "game/UnkGameManager.h"
+#include "reflected/CActorComponent.h"
 #include "types.h"
 
 using base::UnkStrIdMember;
@@ -17,7 +19,8 @@ void fn_71009085dc(char* self) {
     fn_7100878310(self);
     char* m = self + 0xcc0;
     base::global::StringPoolEntry* d =
-        *reinterpret_cast<base::global::StringPoolEntry* const*>(*reinterpret_cast<char**>(self + 0x18) + 0x30);
+        *reinterpret_cast<base::global::StringPoolEntry* const*>(
+            reinterpret_cast<UnkActor*>(reinterpret_cast<CActorComponent*>(self)->owner)->field_0x30);
     {
         union Id {
             UnkStrIdMember id;

@@ -7,7 +7,7 @@
 #include "game/UnkTU2702OptValue.h"
 #include "types.h"
 
-struct UnkTU2702NavRequest : UnkTU2702NavOptions {
+struct UnkTU2702NavRequest : UnkTU2702NavOptions {  // vtable g_unk_7101a264d0
     virtual void vf_0x0();
     UnkTU2702OptValue field_0x3c[8];
     base::math::Vector3 field_0x7c{0.0f, 0.0f, 0.0f};

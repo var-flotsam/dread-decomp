@@ -26,7 +26,7 @@ void CKraidAIComponent_CloseMouth(UnkKraidAI_b56a3* self) {
     self->field_0x149a0 = 0;
     self->field_0x149a8 = 0;
     void* target = self->owner->field_0x220;
-    u64 hash = *reinterpret_cast<u64*>(reinterpret_cast<char*>(g_unk_71726f3788.data) + 0x30);
+    u64 hash = g_unk_71726f3788.data->Key();
     base::reflection::UnkReflTypeIdArg mode;
     mode.id = 1;
     base::reflection::UnkReflTypeIdArg mask;
@@ -57,7 +57,7 @@ struct UnkKraidAITimer_b56a3 {
 void fn_71005fe88c(UnkKraidAITimer_b56a3* self) {
     if (self->field_0x149a4 <= 0.0f) {
         void* target = self->owner->field_0x220;
-        u64 hash = *reinterpret_cast<u64*>(reinterpret_cast<char*>(g_unk_71726f3778.data) + 0x30);
+        u64 hash = g_unk_71726f3778.data->Key();
         base::reflection::UnkReflTypeIdArg mode;
         mode.id = 1;
         base::reflection::UnkReflTypeIdArg mask;

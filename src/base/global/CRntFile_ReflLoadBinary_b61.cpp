@@ -9,6 +9,7 @@
 #include "base/animation/CBlendSpaceResource.h"
 #include "base/global/CRntFile.h"
 #include "base/reflection/ReflectedAttributes.h"
+#include "base/reflection/UnkReflTypedPtr.h"
 #include "base/reflection/UnkReflValue.h"
 #include "types.h"
 
@@ -24,7 +25,7 @@ static inline void* ArgPtr_b61(UnkReflValue* arg) {
 
 UnkReflValue fn_710007e4e8(void* data, void* object, base::reflection::FunctionArguments* args) {
     UnkReflValue* a = args->values;
-    CRntFile* file = *reinterpret_cast<CRntFile**>(static_cast<char*>(object) + 8);
+    CRntFile* file = static_cast<CRntFile*>(static_cast<base::reflection::UnkReflTypedPtr*>(object)->ptr);
     const s32* blob = *static_cast<const s32* const*>(ArgPtr_b61(&a[0]));
     u64 size = *static_cast<const u64*>(ArgPtr_b61(&a[1]));
     u64 read;

@@ -6,7 +6,9 @@
 #include "base/UnkTimedCurve.h"
 #include "game/CComponent.h"
 #include "game/CFloatingPropActingComponent.h"
+#include "game/UnkAnimationComponent.h"
 #include "game_s2/WeakHandle.h"
+#include "reflected/CFloatingPropActingComponent.h"
 #include "types.h"
 #include "../../game_s7/PropertyBagS7.h"
 
@@ -20,12 +22,11 @@ struct UnkFloatingProp_b50 {
 
 void fn_71007e664c(UnkFloatingProp_b50* self, f32 dt) {
     fn_71010c424c(reinterpret_cast<UnkParent*>(self));
-    char* raw = reinterpret_cast<char*>(self);
-    if (*reinterpret_cast<f32*>(raw + 0x54) != 0.0f) {
+    if (self->curve.delta != 0.0f) {
         f32 value = fn_71000763c0(dt, &self->curve);
-        *reinterpret_cast<f32*>(raw + 0x98) = value;
-        char* target = reinterpret_cast<char*>(self->handle ? self->handle->target : nullptr);
-        fn_710033187c(reinterpret_cast<PropertyBag*>(target + 0x80),
+        reinterpret_cast<CFloatingPropActingComponent*>(self)->water_movement = value;
+        auto* target = reinterpret_cast<UnkAnimationComponent*>(self->handle ? self->handle->target : nullptr);
+        fn_710033187c(reinterpret_cast<PropertyBag*>(target->field_0x80),
                       *reinterpret_cast<const base::global::CStrId*>(g_unk_717271f800), value);
     }
 }

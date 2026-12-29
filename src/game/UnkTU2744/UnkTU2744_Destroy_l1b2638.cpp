@@ -4,6 +4,7 @@
 #include "base/global/CRntDictionary.h"  // first: its __assert_fail is [[noreturn]]
 
 #include "base/UnkCloneHelpers.h"
+#include "base/UnkNodeOwner.h"
 #include "base/UnkVtableList.h"
 #include "base/file/nx/CDeviceNX.h"
 #include "base/global/CFilePathStrId.h"
@@ -55,8 +56,8 @@ void fn_71011bbe4c(UnkGuiTextNode_b0209* self);
 struct UnkWidePoolListBase_b44a3g {
     char* vtable;
     u32 count;
-    char* head;
-    char* tail;
+    UnkListNode<0x8>* head;
+    UnkListNode<0x8>* tail;
     u64 field_0x20;
     base::IAllocator* allocator;
     u32 flags;
@@ -69,8 +70,8 @@ struct UnkWidePoolListBase_b44a3g {
         tail = nullptr;
     }
     void FreeNodes() {
-        for (char* n = head; n;) {
-            char* next = *reinterpret_cast<char**>(n + 0x8);
+        for (UnkListNode<0x8>* n = head; n;) {
+            UnkListNode<0x8>* next = n->next;
             allocator->Free(n);
             n = next;
         }

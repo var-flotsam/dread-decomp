@@ -60,8 +60,28 @@ void fn_71000e9a7c(UnkResDesc*, const UnkResType*, UnkResFactory*)
     __attribute__((alias("_ZN10UnkResDescC1EPK10UnkResTypeP13UnkResFactory")));
 #endif
 
+// The registry's records and their type names: two parallel arrays sharing a count, a capacity
+// and a growth step (embedded at +0xf0).
+using UnkResDescArrays = base::global::CRntSmallDictionary<CStrId, UnkResDesc>;
+
+// The registry's hash set of entries (base/global/ChainedHashSet.h) with its node pool; fn_71000ec184
+// sets it up.
+struct UnkResSetNode;
+using UnkResSet = base::global::PooledChainedHashSet<UnkResSetNode>;
+
+struct UnkResRegistry {
+    char* vtable;
+    char* vtable_0x8;                // a second base's: records keep a pointer to it
+    u8 field_0x10[0x50];             // built by fn_71000e9d60
+    UnkResSet set;                   // 0x60
+    UnkResDescArrays descs;          // 0xf0
+    base::core::AssetPathTable paths;  // 0x118: the search rules of each registered type
+    u8 field_0x148[0x70];            // a pooled list (fn_71000e9f00)
+};
+static_assert(sizeof(UnkResRegistry) == 0x1b8, "");
+
 UnkResDesc::UnkResDesc(const UnkResType* type, UnkResFactory* factory)
-    : UnkResDescHead(type, g_unk_7101d472f8 ? reinterpret_cast<char*>(g_unk_7101d472f8) + 8 : nullptr),
+    : UnkResDescHead(type, g_unk_7101d472f8 ? &g_unk_7101d472f8->vtable_0x8 : nullptr),
       name(base::global::CStrId::Empty()),
       field_0x18(g_empty_file_path_id),
       field_0x20(),
@@ -77,10 +97,6 @@ UnkResDesc::UnkResDesc(const UnkResType* type, UnkResFactory* factory)
 __attribute__((noinline, flatten)) void fn_71000ec89c(UnkResDesc* self, const UnkResDesc* other) {
     new (self) UnkResDesc(*other);
 }
-
-// The registry's records and their type names: two parallel arrays sharing a count, a capacity
-// and a growth step (embedded at +0xf0).
-using UnkResDescArrays = base::global::CRntSmallDictionary<CStrId, UnkResDesc>;
 
 // Grows both arrays to `new_capacity`: the records are copied and destroyed, the names moved.
 void fn_71000ec708(UnkResDescArrays* self, u32 new_capacity) {
@@ -115,27 +131,11 @@ void fn_71000ec708(UnkResDescArrays* self, u32 new_capacity) {
     }
 }
 
-// The registry's hash set of entries (base/global/ChainedHashSet.h) with its node pool; fn_71000ec184
-// sets it up.
-struct UnkResSetNode;
-using UnkResSet = base::global::PooledChainedHashSet<UnkResSetNode>;
-
 // Sets the set up with `nodes` pooled nodes of 0x60 bytes and `buckets` buckets (the file cache set's
 // set-up, base/file/UnkFileCacheSet.h, with the same layout).
 void fn_71000ec184(UnkResSet* set, u32 buckets, u32 nodes) {
     UnkFileCacheSetSetUp<0x60>(reinterpret_cast<UnkFileCacheSet*>(set), buckets, nodes);
 }
-
-struct UnkResRegistry {
-    char* vtable;
-    char* vtable_0x8;                // a second base's: records keep a pointer to it
-    u8 field_0x10[0x50];             // built by fn_71000e9d60
-    UnkResSet set;                   // 0x60
-    UnkResDescArrays descs;          // 0xf0
-    base::core::AssetPathTable paths;  // 0x118: the search rules of each registered type
-    u8 field_0x148[0x70];            // a pooled list (fn_71000e9f00)
-};
-static_assert(sizeof(UnkResRegistry) == 0x1b8, "");
 
 void fn_71000e9d60(void* self, u32 a, u32 flags);
 void fn_71000e9f00(void* list, u32 n, u32, u32 flags, IAllocator* allocator);

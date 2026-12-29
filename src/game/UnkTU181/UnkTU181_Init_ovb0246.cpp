@@ -5,6 +5,7 @@
 #include "base/UnkPairArrays.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
+#include "engine/UnkGfxStageProgram.h"
 #include "game/UnkGraphicsState.h"
 #include "game/UnkTU170.h"
 #include "game/UnkTU172.h"
@@ -148,8 +149,8 @@ struct UnkFlushStage_b0246 {
     u8 pad_0x0[0x4c];
     u32 block_count;  // 0x4c
     u8 pad_0x50[0x60];
-    u8* blocks;  // 0xb0
-    bool dirty;  // 0xb8
+    UnkGfxUniformBlock* blocks;  // 0xb0
+    bool dirty;                  // 0xb8
 };
 
 struct UnkFlushState_b0246 {
@@ -161,17 +162,17 @@ extern void (*g_unk_716e29ba58)(void* context, void* handle, u64 size, u64 offse
 
 static inline void FlushStage_b0246(UnkFlushStage_b0246* stage) {
     for (u64 i = 0; i < stage->block_count; ++i) {
-        u8* blocks = stage->blocks;
-        u8* block = blocks + i * 0xd8;
-        if (block[0xd0] && *reinterpret_cast<s32*>(block + 0x30) >= 0) {
+        UnkGfxUniformBlock* blocks = stage->blocks;
+        UnkGfxUniformBlock* block = &blocks[i];
+        if (block->dirty && *reinterpret_cast<s32*>(reinterpret_cast<u8*>(block) + 0x30) >= 0) {
             u32 frame = fn_7100153da0();
             void* context = fn_7100153d50();
-            u8* slot = blocks + (u64)frame * 8 + i * 0xd8;
+            u8* slot = reinterpret_cast<u8*>(blocks) + (u64)frame * 8 + i * 0xd8;
             void* handle = *reinterpret_cast<void**>(slot + 0xb0);
-            void* data = *reinterpret_cast<void**>(slot + 0x40);
-            u64 size = *reinterpret_cast<u64*>(block + 0x38);
+            void* data = block->buffers[frame];
+            u64 size = reinterpret_cast<u64>(block->field_0x38);
             g_unk_716e29ba58(context, handle, size, 0, size, data);
-            block[0xd0] = 0;
+            block->dirty = false;
         }
     }
     stage->dirty = false;

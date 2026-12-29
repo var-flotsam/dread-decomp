@@ -4,6 +4,7 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/timeline/CEvent.h"
 #include "game/GUI/CText.h"
+#include "reflected/GUI/CText.h"
 #include "types.h"
 #include "base/global/CRntString.h"
 
@@ -59,7 +60,7 @@ struct UnkInlineText_lb86a68 : UnkTextBase_lb86a68 {
 void fn_7100b86a68(char* self, UnkTextEntry_lb86a68** entry) {
     (*entry)->AddRef();
     UnkInlineText_lb86a68 text((*entry)->text);
-    if (!fn_7100067130(reinterpret_cast<const UnkWideTextCmp*>(self + 0x1f8),
+    if (!fn_7100067130(reinterpret_cast<const UnkWideTextCmp*>(&reinterpret_cast<GUI::CText*>(self)->source_text),
                        reinterpret_cast<const UnkWideTextCmp*>(&text)))
         fn_7100b868b0(self, reinterpret_cast<UnkNumberText_b41a3*>(&text));
 }

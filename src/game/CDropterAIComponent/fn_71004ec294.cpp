@@ -1,6 +1,6 @@
 // Sets up a Dropter AI component's sub-components: runs the base initialiser (fn_7100369490), casts
-// the owner's object to the component's actor class, registers the state block at +0x146c8 (added to
-// the component's list and initialised from the actor's data), then creates the two effect objects
+// the owner's object to the component's definition class, registers the state block at +0x146c8 (added to
+// the component's list and initialised from the definition's data), then creates the two effect objects
 // at +0x14890 and +0x14898 when they are missing (looked up through the manager's pool at +0x218)
 // and configures them.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
@@ -13,6 +13,7 @@
 #include "game/UnkSceneObject.h"
 #include "game/UnkTU140.h"
 #include "game/UnkTU252.h"
+#include "reflected/CCharClassDropterAIComponent.h"
 #include "types.h"
 #include "game/UnkBehaviorTree.h"
 
@@ -25,10 +26,10 @@ struct UnkActor_4ec294 {
     const CClass* vf_0x0() { return reinterpret_cast<const CClass* (*)(UnkActor_4ec294*)>(vtable[0])(this); }
 };
 
-// The actor pointer and the two effect slots, at +0x14738, +0x14890 and +0x14898 of the component.
+// The definition and the two effect slots, at +0x14738, +0x14890 and +0x14898 of the component.
 // The effects are scene objects (game/UnkSceneObject.h).
 struct UnkActorBlock {
-    u64 actor;
+    CCharClassDropterAIComponent* actor;
     u8 pad_0x8[0x150];
     UnkSceneObject* effect_a;
     UnkSceneObject* effect_b;
@@ -65,16 +66,16 @@ bool CDropterAIComponent_InitDiveAttackAndCreateEffects(UnkComponent_4ec294* sel
     // Read as a flag here, as a word by the other callers.
     bool result = reinterpret_cast<bool (*)(char*, void*)>(fn_7100369490)(reinterpret_cast<char*>(self), arg);
     UnkActor_4ec294* obj = self->field_0x10;
-    char* actor = nullptr;
+    CCharClassDropterAIComponent* actor = nullptr;
     if (obj && fn_710009d50c(obj->vf_0x0(), fn_71004eb2d0()))
-        actor = reinterpret_cast<char*>(obj);
-    ref->actor = (u64)actor;
+        actor = reinterpret_cast<CCharClassDropterAIComponent*>(obj);
+    ref->actor = actor;
     void* member = self->field_0x146c8;
     char* list = reinterpret_cast<char*>(&self->field_0x1618) + 4;
     u32 n = self->field_0x1618;
     *reinterpret_cast<u64_a4*>(list + ((u64)n << 3)) = (u64)member;
     self->field_0x1618 = n + 1;
-    fn_71004e8ea0(member, reinterpret_cast<char*>(ref->actor) + 0x528);
+    fn_71004e8ea0(member, reinterpret_cast<char*>(&ref->actor->oDropterDiveAttackDef));
     if (!ref->effect_a)
         CreateEffect(ref->effect_a, g_unk_71726db100);
     if (!ref->effect_b)
