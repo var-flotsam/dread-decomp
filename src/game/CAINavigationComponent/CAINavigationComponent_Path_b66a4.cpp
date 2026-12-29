@@ -3,16 +3,9 @@
 // (CAINavigationComponent_Target_b65a4.cpp): kind 1 and kind 7 keep it inside their object
 // (+0x12bf8, +0x12c08), kind 2 answers it with fn_71006fce10.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "game/UnkNavStates.h"
 #include "game/UnkTU1118.h"
 #include "types.h"
-
-struct UnkNavPath_b66a4 {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10();
-    virtual void vf_0x18();
-    virtual bool vf_0x20();
-};
 
 struct UnkNavRecord_b66a4 {
     u8 pad_0x0[0x10];
@@ -25,16 +18,6 @@ struct UnkNavHead_b66a4 {
 };
 
 struct UnkNavKind2_b66a4;
-
-struct UnkNavKind1_b66a4 {
-    u8 pad_0x0[0x12bf8];
-    UnkNavPath_b66a4 field_0x12bf8;
-};
-
-struct UnkNavKind7_b66a4 {
-    u8 pad_0x0[0x12c08];
-    UnkNavPath_b66a4 field_0x12c08;
-};
 
 struct UnkNavTable_b66a4 {
     UnkNavHead_b66a4* head;    // 0x0

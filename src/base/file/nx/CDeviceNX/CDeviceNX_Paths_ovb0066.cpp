@@ -5,6 +5,7 @@
 // the save data (fn_710002f210). nn::fs results are taken as s32 (0 on success).
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/HeapBuffer.h"
+#include "base/file/nx/UnkNamedId.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CRntString.h"
 #include "game/UnkTU57.h"
@@ -57,7 +58,7 @@ static inline const CRntString& Use_ovb0066(const base::global::CFilePathStrId* 
 }
 
 s32 CDeviceNX_DeleteFileAndCommit(u8* self, UnkDeviceFileRef_ovb0066* handle, bool commit) {
-    void* table = self + 0x10;
+    void* table = &reinterpret_cast<UnkNamedId_710002ddc0*>(self)->name;
     CRntString full = fn_710002df80(table, Use_ovb0066(reinterpret_cast<const base::global::CFilePathStrId*>(handle)));
     s32 result = nn::fs::DeleteFile(full.data ? full.data : g_empty_text);
     if (result == 0 && commit)

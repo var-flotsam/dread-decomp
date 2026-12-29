@@ -25,6 +25,7 @@
 #include "game/UnkGameBlackboard.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkMinimapManagerView.h"
+#include "game/UnkMinimapNodeItems.h"
 #include "game/UnkMinimapRecord.h"
 #include "game/UnkMinimapRect.h"
 #include "game/UnkMmOwner_b0199.h"
@@ -399,17 +400,18 @@ struct UnkMmSrc_b0199 {
 };
 
 void fn_7100e94608(UnkMmLookup_b0199* self, UnkNoArg, UnkMmSrc_b0199* src, u8* dst) {
-    u32 state = *(u32*)dst;
+    auto* icons = reinterpret_cast<UnkMinimapNodeItems*>(dst);
+    u32 state = icons->count;
     if (state == 0) {
-        fn_7100eb7680(dst + 4);
+        fn_7100eb7680(&icons->items()[0]);
         state = 1;
-        *(u32*)dst = state;
+        icons->count = state;
     }
     u64 v = fn_7100ea1b94(self, src->field_0x28);
     __builtin_memcpy(dst + 0x3c, &v, 8);
     if (state <= 1) {
-        fn_7100eb7680(dst + 0x57c);
-        *(u32*)dst = 2;
+        fn_7100eb7680(&icons->items()[1]);
+        icons->count = 2;
     }
     u8* result;
     if (src->id.data == &g_string_pool->empty || src->id.data == g_unk_71727c81a0.data) {

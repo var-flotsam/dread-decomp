@@ -6,6 +6,7 @@
 #include "base/global/CRntVector.h"
 #include "game/CLightManager.h"
 #include "game/CShotManager.h"
+#include "game/CShotManager/UnkShotManager.h"
 #include "game/UnkRenderManager.h"
 #include "game/UnkTU437.h"
 #include "types.h"
@@ -21,19 +22,8 @@ struct UnkShot_led55d4 {
     u8 pad_0x8[0x288];
 };
 
-struct UnkShotEffect_led55d4 {
-    u8 pad_0x0[0xfc];
-};
-
-struct UnkShotWeakRef_led55d4 {
-    void* target;
-    s64 generation;
-};
-
 // A model of a shot type and variant.
-struct UnkShotModel_led55d4 {
-    u64 field_0x0;
-};
+struct UnkShotModel_led55d4;
 void fn_7100ecf944(UnkShotModel_led55d4* self);  // Destructor.
 
 // A render item the render manager holds; the part it knows starts at +0x8.
@@ -43,49 +33,12 @@ struct UnkShotItem_led55d4 {
 };
 
 // The preset names (string ids) and the resolved presets, by kind and preset.
-struct UnkShotPresetNames_led55d4 {
-    u8 data[0x3c0];
-};
-struct UnkShotPresets_led55d4 {
-    base::core::CAssetLink presets[15][8];
-};
+struct UnkShotPresetNames_led55d4;
+struct UnkShotPresets_led55d4;
 void fn_7100edaa68(UnkShotPresetNames_led55d4* self);  // Destructor.
 void fn_7100ed5950(UnkShotPresets_led55d4* self);      // Destructor.
 
-// A reference-counted object, deleted through vf_0x10 when the last reference goes.
-struct UnkShotShared_led55d4 {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10();
-    u32 refs;
-};
-
-struct UnkShotManager_led55d4 {
-    void** vtable;
-    CRntVector<UnkShot_led55d4> field_0x8;
-    CRntVector<UnkShotEffect_led55d4> field_0x30;
-    CRntVector<UnkShot_led55d4*> field_0x58;
-    u32 field_0x80;
-    u8 pad_0x84[0x4];
-    UnkShotModel_led55d4 field_0x88[5][2];
-    u32 field_0xd8[5][2];
-    UnkShotItem_led55d4* field_0x100[5][2];
-    UnkShotItem_led55d4* field_0x150[5][2];
-    u64* field_0x1a0[5][2][2];
-    void* field_0x240[5][5];
-    UnkShotPresetNames_led55d4 field_0x308;
-    UnkShotPresets_led55d4 field_0x6c8;
-    f32 field_0x1208;
-    u8 pad_0x120c[0x4];
-    CRntVector<UnkShotWeakRef_led55d4> field_0x1210;
-    CRntVector<UnkListedObj*> field_0x1238;  // the shot lights
-    u32 field_0x1260;
-    u8 pad_0x1264[0x4];
-    UnkShotShared_led55d4* field_0x1268;
-};
-static_assert(__builtin_offsetof(UnkShotManager_led55d4, field_0x308) == 0x308, "placeholder layout");
-static_assert(__builtin_offsetof(UnkShotManager_led55d4, field_0x1210) == 0x1210, "placeholder layout");
-static_assert(__builtin_offsetof(UnkShotManager_led55d4, field_0x1268) == 0x1268, "placeholder layout");
+struct UnkShotManager_led55d4;
 
 static inline char* LightManager() {
     if (!g_unk_71726b1688) {
@@ -96,12 +49,14 @@ static inline char* LightManager() {
     return static_cast<char*>(g_unk_71726b1688);
 }
 
-static inline void RemoveItem(UnkShotItem_led55d4* item) {
+static inline void RemoveItem(u64 instance) {
+    auto* item = reinterpret_cast<UnkShotItem_led55d4*>(instance);
     if (item)
         fn_71002199d8(g_unk_7101d47300, reinterpret_cast<UnkItemBase_71011a91c4*>(&item->item), 0);
 }
 
-void fn_7100ed55d4(UnkShotManager_led55d4* self) {
+void fn_7100ed55d4(UnkShotManager_led55d4* manager) {
+    auto* self = reinterpret_cast<UnkShotManager*>(manager);
     self->vtable = g_unk_7101caa0d8 + 2;
 
     u32 n = self->field_0x1238.capacity;
@@ -123,21 +78,21 @@ void fn_7100ed55d4(UnkShotManager_led55d4* self) {
 
     for (u32 k = 0; k < 15; ++k)
         for (u32 j = 0; j < 8; ++j)
-            fn_7100027044(&self->field_0x6c8.presets[g_unk_710164bec0[k]][j]);
+            fn_7100027044(&self->field_0x6c8[g_unk_710164bec0[k]][j]);
 
-    if (UnkShotShared_led55d4* shared = self->field_0x1268) {
-        if (--shared->refs == 0)
+    if (WeakHandle* shared = self->field_0x1268) {
+        if (--shared->ref_count == 0)
             shared->vf_0x10();
     }
     self->field_0x1238.Free();
     self->field_0x1210.Free();
-    fn_7100ed5950(&self->field_0x6c8);
-    fn_7100edaa68(&self->field_0x308);
+    fn_7100ed5950(reinterpret_cast<UnkShotPresets_led55d4*>(&self->field_0x6c8));
+    fn_7100edaa68(reinterpret_cast<UnkShotPresetNames_led55d4*>(&self->field_0x308));
     // The models, last first, as an array is destroyed.
-    UnkShotModel_led55d4* models = &self->field_0x88[0][0];
-    for (UnkShotModel_led55d4* p = models + 10; p != models;)
-        fn_7100ecf944(--p);
+    UnkShotModel* models = &self->field_0x88[0][0];
+    for (UnkShotModel* p = models + 10; p != models;)
+        fn_7100ecf944(reinterpret_cast<UnkShotModel_led55d4*>(--p));
     self->field_0x58.Free();
     self->field_0x30.Free();
-    self->field_0x8.Free();
+    reinterpret_cast<CRntVector<UnkShot_led55d4>*>(&self->field_0x8)->Free();
 }

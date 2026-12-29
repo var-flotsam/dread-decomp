@@ -1,11 +1,12 @@
 // Unit 2553 (CGameManager::CTunableGameManager): after fn_7100dfee18, checks every listed component's actor
 // (fn_7100232c68 for those fn_7100833f4c has nothing for), preloads the missile explosion effects into the
-// model manager and sets a flag of the sound player.
+// model manager and sets a flag of the shot manager.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CFilePathStrId.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/CAbilityEnergyWave.h"
+#include "game/CShotManager/UnkShotManager.h"
 #include "game/CWeaponMovement.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkModelManager.h"
@@ -29,11 +30,6 @@ struct UnkComponent_ldfef0c {
     UnkActor_ldfef0c* owner;  // 0x30
 };
 static_assert(__builtin_offsetof(UnkComponent_ldfef0c, owner) == 0x30, "UnkComponent_ldfef0c layout");
-
-struct UnkSoundPlayer_ldfef0c {
-    u8 pad_0x0[0x1270];
-    bool field_0x1270;
-};
 
 void* fn_7100833f4c(UnkActor_ldfef0c* actor);
 
@@ -73,5 +69,5 @@ void fn_7100dfef0c(UnkGameManager* self) {
     fn_71011aa898(ModelManager(), &superMissile);
     fn_71011aa898(ModelManager(), &iceMissile);
     fn_71011aa898(ModelManager(), &lockOn);
-    static_cast<UnkSoundPlayer_ldfef0c*>(g_unk_71726af0b0)->field_0x1270 = true;
+    static_cast<UnkShotManager*>(g_unk_71726af0b0)->field_0x1270 = true;
 }

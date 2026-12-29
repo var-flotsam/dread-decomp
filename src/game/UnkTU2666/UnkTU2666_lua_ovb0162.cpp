@@ -14,6 +14,7 @@
 #include "base/reflection/UnkReflCast.h"
 #include "base/reflection/UnkReflStatics.h"
 #include "base/snd/CSoundSystem.h"
+#include "base/snd/UnkSoundMgr.h"
 #include "game/CAbilityShinespark.h"
 #include "game/CActorComponent.h"
 #include "game/CAttack.h"
@@ -51,6 +52,7 @@
 #include "game/UnkTU99.h"
 #include "game/sound/CMusicManager.h"
 #include "game/sound/CMusicManager/CTunableMusicManager.h"
+#include "reflected/CAttackPreset.h"
 #include "reflected/base/snd/CSoundSystemATK/CTunableSoundSystemATK.h"
 #include "types.h"
 #include "game/UnkTypedValue.h"
@@ -250,7 +252,7 @@ s32 fn_7101092ca0(lua_State* L) {
         f32 level = volume;
         using Tunable = base::snd::CSoundSystemATK::CTunableSoundSystemATK;
         const Tunable* tunable = reinterpret_cast<const Tunable*>(&g_tunable_sound_system_atk);
-        fn_71000fbe1c(reinterpret_cast<UnkRampTable*>(reinterpret_cast<u8*>(sound) + 8), 5,
+        fn_71000fbe1c(reinterpret_cast<UnkRampTable*>(&sound->field_0x8), 5,
                       level * tunable->fEnvironmentStreamsVolume, 0.0f);
     }
     return 0;
@@ -733,12 +735,8 @@ s32 SetActorVolumeOverride(lua_State* L) {
 struct UnkAttackTarget_A2_b68;
 struct UnkAttackListSelf_b0143;
 
-struct UnkAttackEntry_b0162 {
-    u8 pad_0x0[0x10];
-    bool field_0x10;
-};
-static inline UnkAttackEntry_b0162* GetEntry_b0162(CAttack* attack, u32 value) {
-    return static_cast<UnkAttackEntry_b0162*>(
+static inline CAttackPreset* GetEntry_b0162(CAttack* attack, u32 value) {
+    return static_cast<CAttackPreset*>(
         fn_71003646b0(reinterpret_cast<UnkAttackTarget_A2_b68*>(attack->char_class), value));
 }
 
@@ -775,8 +773,8 @@ s32 RefreshSelectedAIAttackPreset(lua_State*) {
                                                     text ? text : g_empty_text);
                     if (attack) {
                         for (s32 i = 0; i < fn_71003623a4(attack); ++i) {
-                            UnkAttackEntry_b0162* entry = GetEntry_b0162(attack, i);
-                            if (entry && entry->field_0x10) {
+                            CAttackPreset* entry = GetEntry_b0162(attack, i);
+                            if (entry && entry->bEnabled) {
                                 index = i;
                                 break;
                             }

@@ -25,6 +25,7 @@
 #include "game/UnkCollisionRecord.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkMatrix44_7100078c9c.h"
+#include "game/UnkSubAreaListenerSets.h"
 #include "game/UnkTU0.h"
 #include "game/UnkTU1176.h"
 #include "game/UnkTU2509.h"
@@ -373,11 +374,6 @@ struct UnkEmmyAIComponent_b46a1;
 struct UnkManager;
 struct UnkForcedMovementArea_A5_b68e;
 
-struct UnkAreaUnitLink_ovb0124 {
-    u8 pad_0x0[0x10];
-    void* actor;  // 0x10
-};
-
 struct UnkAreaReg_ovb0124 {
     base::DeferredSet<void>* set;
     u64 field_0x8;
@@ -413,10 +409,10 @@ void fn_71007ec21c(UnkForcedAreaEmmy_ovb0124* self) {
     auto* unit = reinterpret_cast<UnkAreaUnit_ovb0124*>(fn_7100ddb768(reinterpret_cast<UnkUnit2547*>(reg)));
     if (!unit)
         return;
-    auto* link = reinterpret_cast<UnkAreaUnitLink_ovb0124*>(unit->link);
-    if (!link || !link->actor)
+    auto* link = reinterpret_cast<WeakHandle*>(unit->link);
+    if (!link || !link->target)
         return;
-    void* emmy = fn_71007ea32c(link->actor);
+    void* emmy = fn_71007ea32c(link->target);
     if (!emmy)
         return;
     if (fn_710024fbc8(emmy) && fn_71005436e8(static_cast<UnkEmmyAIComponent_b46a1*>(emmy)))
@@ -427,7 +423,7 @@ void fn_71007ec21c(UnkForcedAreaEmmy_ovb0124* self) {
         fn_71004f3ea4(r->set, r);
         r->set = nullptr;
     }
-    r->set = reinterpret_cast<base::DeferredSet<void>*>(static_cast<char*>(manager) + 8);
+    r->set = &static_cast<UnkSubAreaListenerSets*>(manager)->field_0x8;
     fn_71004f3cf0(r->set, r);
     if (fn_7100eea7b0(Manager_ovb0124()))
         return;

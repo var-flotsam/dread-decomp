@@ -5,33 +5,11 @@
 #include <new>
 
 #include "base/tunable/CTunable.h"
+#include "game/UnkObject196.h"
 #include "game/UnkTU226.h"
 #include "types.h"
 
 extern void* g_unk_7101a1d848[];
-
-struct UnkIdentity44_196_b68a1 {
-    f32 m[16];
-
-    UnkIdentity44_196_b68a1() : m{} {
-        m[15] = 1.0f;
-        m[10] = 1.0f;
-        m[5] = 1.0f;
-        m[0] = 1.0f;
-    }
-};
-
-struct UnkObject196_b68a1 {
-    void* vtable;
-    u8 base_0x8[0x18];
-    UnkIdentity44_196_b68a1 m0;  // 0x20
-    UnkIdentity44_196_b68a1 m1;  // 0x60
-    u64 field_0xa0;
-    u32 field_0xa8;
-    f32 scale;          // 0xac
-    bool field_0xb0;
-};
-static_assert(__builtin_offsetof(UnkObject196_b68a1, field_0xb0) == 0xb0, "layout");
 
 void fn_71001691ac(UnkObject196_b68a1* self) {
     fn_710019e76c(self);

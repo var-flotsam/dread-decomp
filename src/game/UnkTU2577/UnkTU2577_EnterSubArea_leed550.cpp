@@ -12,6 +12,7 @@
 #include "game/UnkTU2577.h"
 #include "game/UnkTU2611.h"
 #include "game/logic/collision/CPolygonCollectionShape.h"
+#include "game/logic/collision/UnkPolygonShape_ee29a0.h"
 #include "reflected/CCameraComponent.h"
 #include "types.h"
 
@@ -30,19 +31,6 @@ struct UnkRecB_b189;
 base::reflection::ReflectedObject* fn_7100d786c0(void* entity);  // its "CAMERA" component
 void CSubAreaManager_SetCurrentSubArea(CSubAreaManager* self, UnkSubArea* area, bool force, bool flag);
 
-// A shape whose kind 0x10 is the polygon one.
-struct UnkShape_leed550 {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10();
-    virtual s32 vf_0x18();  // the shape's kind
-};
-
-struct UnkPolygonShape_leed550 : UnkShape_leed550 {
-    u8 pad_0x8[0xa0];
-    u8 field_0xa8[1];  // the polygon area
-};
-
 struct UnkActor_leed550 {
     virtual void vf_0x0();
     virtual void vf_0x8();
@@ -59,7 +47,7 @@ struct UnkActor_leed550 {
     u8 pad_0x8[0x18];
     CStrId field_0x20;  // its name
     u8 pad_0x28[0x130];
-    UnkShape_leed550* field_0x158;
+    UnkShape_ee29a0* field_0x158;
 };
 static_assert(__builtin_offsetof(UnkActor_leed550, field_0x158) == 0x158, "UnkActor_leed550 layout");
 
@@ -146,10 +134,10 @@ void fn_7100eed550(void* manager, UnkSubArea* area, UnkMask mask, bool a, bool b
         u32 flags = actor->vf_0x58();
         if (actor == boundary || !(flags & 4))
             continue;
-        UnkShape_leed550* shape = actor->field_0x158;
-        UnkPolygonShape_leed550* polygon =
-            shape->vf_0x18() == 0x10 ? static_cast<UnkPolygonShape_leed550*>(shape) : nullptr;
-        if (!fn_7100d65fb0(polygon->field_0xa8, &pos))
+        UnkShape_ee29a0* shape = actor->field_0x158;
+        UnkPolygonShape_ee29a0* polygon =
+            shape->Kind() == 0x10 ? static_cast<UnkPolygonShape_ee29a0*>(shape) : nullptr;
+        if (!fn_7100d65fb0(&polygon->field_0xa8, &pos))
             continue;
         UnkSubAreaEntry_lee2aa0* entry =
             fn_7100ee2aa0(reinterpret_cast<UnkSubAreaMgr_lee2aa0*>(self), &actor->field_0x20);

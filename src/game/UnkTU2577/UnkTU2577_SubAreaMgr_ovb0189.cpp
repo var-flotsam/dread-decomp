@@ -15,6 +15,7 @@
 #include "base/reflection/ReflectedAttributes.h"
 #include "base/reflection/UnkReflValue.h"
 #include "game/CChangeStageNavMeshItemComponent.h"
+#include "game/UnkArgument.h"
 #include "game/UnkCameraEvent_b0058.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkIdSet.h"
@@ -25,6 +26,7 @@
 #include "game/UnkTU2577.h"
 #include "game/UnkTU2611.h"
 #include "game/logic/collision/CPolygonCollectionShape.h"
+#include "game/logic/collision/UnkPolygonShape_ee29a0.h"
 #include "types.h"
 
 using base::global::CFilePathStrId;
@@ -208,7 +210,7 @@ static inline void EraseAtA(base::global::CRntVector<UnkOwnedObjectPtr_b189>* se
 
 UnkReflValue fn_7100ef0cdc(void*, char* obj, UnkReflValue* const* args) {
     UnkReflValue* a = args[0];
-    UnkOwnerA_b189* owner = *reinterpret_cast<UnkOwnerA_b189**>(obj + 8);
+    UnkOwnerA_b189* owner = reinterpret_cast<UnkArgument<UnkOwnerA_b189>*>(obj)->field_0x8;
     u32 index = *static_cast<const u32*>(ArgPtr_b189(a));
     bool found;
     if (owner->field_0x830.count > index) {
@@ -265,7 +267,7 @@ static inline void EraseAtB(base::global::CRntVector<UnkNamedIdsPtr_b189>* self,
 
 UnkReflValue fn_7100ef11f4(void*, char* obj, UnkReflValue* const* args) {
     UnkReflValue* a = args[0];
-    UnkOwnerB_b189* owner = *reinterpret_cast<UnkOwnerB_b189**>(obj + 8);
+    UnkOwnerB_b189* owner = reinterpret_cast<UnkArgument<UnkOwnerB_b189>*>(obj)->field_0x8;
     u32 index = *static_cast<const u32*>(ArgPtr_b189(a));
     bool found;
     if (owner->field_0x888.count > index) {
@@ -344,15 +346,9 @@ struct UnkAreaKey_b189 {
     u32 lo;
     u32 hi;
 };
-struct UnkAreaClass_b189 {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10();
-    virtual s32 vf_0x18();
-};
 struct UnkAreaObject_b189 {
     u8 pad_0x0[0x158];
-    UnkAreaClass_b189* field_0x158;
+    UnkShape_ee29a0* field_0x158;
 };
 struct UnkAreaValue_b189 {
     u8 pad_0x0[0x10];
@@ -441,9 +437,9 @@ UnkAreaObject_b189* fn_7100eeb730(UnkAreaMgr_b189* self, const base::math::CVect
         UnkAreaObject_b189* object = LookupObject(self, *it);
         if (!object)
             continue;
-        UnkAreaClass_b189* cls = object->field_0x158;
-        char* c = cls->vf_0x18() == 0x10 ? reinterpret_cast<char*>(cls) : nullptr;
-        if (fn_7100d65fb0(c + 0xa8, pos))
+        UnkShape_ee29a0* cls = object->field_0x158;
+        auto* c = cls->Kind() == 0x10 ? static_cast<UnkPolygonShape_ee29a0*>(cls) : nullptr;
+        if (fn_7100d65fb0(&c->field_0xa8, pos))
             return object;
     }
     return nullptr;
@@ -673,13 +669,6 @@ struct UnkRecB_b189 {
     u8 field_0x105;
 };
 
-struct UnkObjClassB_b189 {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10();
-    virtual s32 vf_0x18();
-};
-
 struct UnkObjB_b189 {
     virtual void vf_0x0();
     virtual void vf_0x8();
@@ -696,7 +685,7 @@ struct UnkObjB_b189 {
     u8 pad_0x8[0x18];
     CStrId field_0x20;
     u8 pad_0x28[0x130];
-    UnkObjClassB_b189* field_0x158;
+    UnkShape_ee29a0* field_0x158;
 };
 
 struct UnkObjEntryB_b189 {
@@ -725,9 +714,9 @@ bool fn_7100ee2bd8(UnkObjMgrB_b189* self, base::global::CRntVector<UnkRecB_b189*
         u32 flags = o->vf_0x58() & mask;
         if (o == skip || flags == 0)
             continue;
-        UnkObjClassB_b189* cls = o->field_0x158;
-        char* c = cls->vf_0x18() == 0x10 ? reinterpret_cast<char*>(cls) : nullptr;
-        if (!fn_7100d65fb0(c + 0xa8, pos))
+        UnkShape_ee29a0* cls = o->field_0x158;
+        auto* c = cls->Kind() == 0x10 ? static_cast<UnkPolygonShape_ee29a0*>(cls) : nullptr;
+        if (!fn_7100d65fb0(&c->field_0xa8, pos))
             continue;
         UnkRecB_b189* r = fn_7100ee2d84(self, &o->field_0x20);
         if (r && r->field_0x105 == 0) {

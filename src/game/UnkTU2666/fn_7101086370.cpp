@@ -9,15 +9,11 @@
 #include "game/UnkManager_71726af468.h"
 #include "game/UnkTU2677.h"
 #include "game/UnkTU2702.h"
+#include "reflected/CAttackPreset.h"
 #include "types.h"
 
 struct UnkAttackTarget_A2_b68;
 struct UnkAttackListSelf_b0143;
-
-struct UnkAttackEntry_l086370 {
-    u8 pad_0x0[0x10];
-    bool enabled;
-};
 
 struct UnkAttackAI_l086370 {
     u8 pad_0x0[0x1780];
@@ -33,8 +29,8 @@ struct UnkAttackHolder_l086370 {
     UnkAttackActor_l086370* actor;
 };
 
-static inline UnkAttackEntry_l086370* GetEntry_l086370(CAttack* attack, u32 i) {
-    return static_cast<UnkAttackEntry_l086370*>(
+static inline CAttackPreset* GetEntry_l086370(CAttack* attack, u32 i) {
+    return static_cast<CAttackPreset*>(
         fn_71003646b0(reinterpret_cast<UnkAttackTarget_A2_b68*>(attack->char_class), i));
 }
 
@@ -55,16 +51,16 @@ s32 SwitchSelectedAIAttackPreset(lua_State*) {
                     if (attack) {
                         s32 i = ai->index + 1;
                         for (; i < fn_71003623a4(attack); ++i) {
-                            UnkAttackEntry_l086370* entry = GetEntry_l086370(attack, i);
-                            if (entry && entry->enabled)
+                            CAttackPreset* entry = GetEntry_l086370(attack, i);
+                            if (entry && entry->bEnabled)
                                 break;
                         }
                         if (i < fn_71003623a4(attack)) {
                             index = i;
                         } else {
                             for (i = 0; i < fn_71003623a4(attack); ++i) {
-                                UnkAttackEntry_l086370* entry = GetEntry_l086370(attack, i);
-                                if (entry && entry->enabled) {
+                                CAttackPreset* entry = GetEntry_l086370(attack, i);
+                                if (entry && entry->bEnabled) {
                                     index = i;
                                     break;
                                 }

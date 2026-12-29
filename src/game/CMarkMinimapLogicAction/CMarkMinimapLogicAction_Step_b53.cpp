@@ -7,6 +7,8 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/CountedRef.h"
 #include "base/reflection/UnkReflStatics.h"
+#include "game/CGameLink.h"
+#include "game/CSpawnPointComponent.h"
 #include "game/CTriggerLogicAction.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTU2566.h"
@@ -21,49 +23,35 @@ template <>
 base::reflection::ReflectedObject*
 base::reflection::refl_FindTyped<UnkRefl_fn_710028aca8>(void*);
 
-struct UnkMarkMinimapRef_b53 {
-    void* vtable;
-    u8 source[0x28];
-    u32 state;
-    u8 pad_0x34[4];
-    base::CountedRef handle;
-
-    // The referenced actor's tracked component's +0x30 object, or null.
-    void* Resolve() {
-        if (state == 1) {
-            {
-                UnkRefPtr fresh = fn_710023b580(source);
-                fn_7100234f78(&handle, reinterpret_cast<const base::CountedRef*>(&fresh));
-            }
-            state = 2;
+// The linked actor's tracked component's +0x30 object, or null.
+static inline void* Resolve(CGameLink<CActor>& link) {
+    CSpawnPointComponent::ResolveLink(link);
+    if (base::RefCounted* target = link.handle.ptr) {
+        void* actor = reinterpret_cast<WeakHandle*>(target)->target;
+        if (actor) {
+            // the actor pointer is loaded again after its null test, not reused from it
+            asm("" : "+r"(target));
+            auto* comp =
+                reinterpret_cast<CLogicShapeComponent*>(base::reflection::refl_FindTyped<UnkRefl_fn_710028aca8>(
+                    reinterpret_cast<WeakHandle*>(target)->target));
+            if (comp)
+                return comp->pLogicShape.get();
         }
-        if (base::RefCounted* target = handle.ptr) {
-            void* actor = reinterpret_cast<WeakHandle*>(target)->target;
-            if (actor) {
-                // the actor pointer is loaded again after its null test, not reused from it
-                asm("" : "+r"(target));
-                auto* comp =
-                    reinterpret_cast<CLogicShapeComponent*>(base::reflection::refl_FindTyped<UnkRefl_fn_710028aca8>(
-                        reinterpret_cast<WeakHandle*>(target)->target));
-                if (comp)
-                    return comp->pLogicShape.get();
-            }
-        }
-        return nullptr;
     }
-};
+    return nullptr;
+}
 
 struct UnkMarkMinimapAction_b53 {
     void* vtable;
     u8 pad_0x8[0x8];
-    UnkMarkMinimapRef_b53 first;   // 0x10
-    UnkMarkMinimapRef_b53 second;  // 0x50
+    CGameLink<CActor> wpVisibleLogicShape;  // 0x10
+    CGameLink<CActor> wpVisitedLogicShape;  // 0x50
 };
 
 void fn_7100a3ef6c(UnkMarkMinimapAction_b53* self) {
     fn_7100a55ac8(reinterpret_cast<UnkTutoExitAction_b47*>(self));
-    if (void* object = self->first.Resolve())
+    if (void* object = Resolve(self->wpVisibleLogicShape))
         fn_7100e950b4(g_unk_7101d47310->field_0x2228, object);
-    if (void* object = self->second.Resolve())
+    if (void* object = Resolve(self->wpVisitedLogicShape))
         fn_7100e95038(g_unk_7101d47310->field_0x2228, object);
 }

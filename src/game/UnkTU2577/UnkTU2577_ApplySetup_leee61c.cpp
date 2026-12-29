@@ -12,6 +12,7 @@
 #include "game/UnkTU2577.h"
 #include "game/UnkTU2611.h"
 #include "game/logic/collision/CPolygonCollectionShape.h"
+#include "game/logic/collision/UnkPolygonShape_ee29a0.h"
 #include "game_s2/WeakHandle.h"
 #include "reflected/CCameraComponent.h"
 #include "types.h"
@@ -39,19 +40,6 @@ struct UnkSubAreaEntry_leee61c {
 static_assert(sizeof(UnkSubAreaEntry_leee61c) == 0x188, "layout");
 static_assert(__builtin_offsetof(UnkSubAreaEntry_leee61c, loaded) == 0x105, "layout");
 
-struct UnkShape_leee61c {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10();
-    virtual s32 Kind();
-};
-
-struct UnkPolygonShape_leee61c : UnkShape_leee61c {
-    u8 pad_0x8[0xa0];
-    u8 area[1];  // 0xa8
-};
-static_assert(__builtin_offsetof(UnkPolygonShape_leee61c, area) == 0xa8, "layout");
-
 // What a node of the collision object list refers to: a named object.
 struct UnkNamedObject_leee61c {
     virtual void vf_0x0();
@@ -73,12 +61,12 @@ struct UnkNamedObject_leee61c {
 // The collision object itself, with its shape.
 struct UnkAreaObject_leee61c : UnkNamedObject_leee61c {
     u8 pad_0x28[0x130];
-    UnkShape_leee61c* shape;  // 0x158
+    UnkShape_ee29a0* shape;  // 0x158
 
     bool Contains(const base::math::CVector2D* point) const {
-        UnkShape_leee61c* own = shape;
-        auto* polygons = own->Kind() == 0x10 ? static_cast<UnkPolygonShape_leee61c*>(own) : nullptr;
-        return fn_7100d65fb0(polygons->area, point);
+        UnkShape_ee29a0* own = shape;
+        auto* polygons = own->Kind() == 0x10 ? static_cast<UnkPolygonShape_ee29a0*>(own) : nullptr;
+        return fn_7100d65fb0(&polygons->field_0xa8, point);
     }
 };
 static_assert(__builtin_offsetof(UnkAreaObject_leee61c, shape) == 0x158, "layout");

@@ -3,6 +3,7 @@
 // the caller's flag and 1.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/file/nx/CDeviceNX.h"
+#include "base/file/nx/UnkNamedId.h"
 #include "base/global/CRntString.h"
 #include "base/global/StringPool.h"
 #include "types.h"
@@ -17,5 +18,5 @@ static inline base::global::CRntString* Use38(UnkDeviceEntryRef38* ref) {
 }
 
 s32 fn_710002e1fc(u8* self, UnkDeviceEntryRef38* ref, bool flag) {
-    return fn_710002e224(self + 0x10, Use38(ref), flag, true);
+    return fn_710002e224(&reinterpret_cast<UnkNamedId_710002ddc0*>(self)->name, Use38(ref), flag, true);
 }

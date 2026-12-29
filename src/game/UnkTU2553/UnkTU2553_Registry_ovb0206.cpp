@@ -41,6 +41,7 @@
 #include "game/GUI/CTutorialComposition.h"
 #include "game/UnkActor.h"
 #include "game/UnkGameBlackboard.h"
+#include "game/CGameManager/UnkGraphicSettingsTunable.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkGameManagerIdTable.h"
 #include "game/UnkGuiLabel.h"
@@ -558,7 +559,7 @@ void fn_7100e04b00(UnkGameManager* self) {
             fn_7100395b34(s, &name, &gamma);
     }
     fn_7100219294(g_unk_7101d47300, 0xffa4d6b88c29ee76, &gamma, 0);
-    *reinterpret_cast<f32*>(g_unk_71727be8a8 + 0x24) = gamma;
+    reinterpret_cast<UnkGraphicSettingsTunable*>(g_unk_71727be8a8)->gamma = gamma;
 }
 
 // ---- fn_7100e02498 ----

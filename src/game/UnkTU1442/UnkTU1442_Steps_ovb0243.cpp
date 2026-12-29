@@ -7,6 +7,7 @@
 #include "game/CAbilityShinespark.h"
 #include "game/CCharacterMovement.h"
 #include "game/CEnemyMovement.h"
+#include "game/UnkNavStates.h"
 #include "game/UnkObject_0x100.h"
 #include "game/UnkTU1130.h"
 #include "game/UnkTU1440.h"
@@ -86,7 +87,7 @@ struct UnkRecordHead_1442 {
 
 struct UnkRecordTable_1442 {
     UnkRecordHead_1442* head;  // 0x0
-    char* kind1;  // 0x8
+    UnkNavKind1_b66a4* kind1;  // 0x8
 };
 
 struct UnkNav_1442 {
@@ -140,12 +141,12 @@ bool fn_710096ccb4(char* raw) {
     UnkRecordTable_1442* table = nav->table;
     if (!table->head || !table->head->record || table->head->record->kind != 1 || !table->kind1)
         return true;
-    const f32* p = reinterpret_cast<const f32*>(table->kind1 + 0x3810c);
+    const base::math::CVector3D& p = table->kind1->field_0x3810c;
     base::math::CVector2D out;
     base::math::CVector3D v;
-    v.x = p[0];
-    v.y = p[1];
-    v.z = p[2];
+    v.x = p.x;
+    v.y = p.y;
+    v.z = p.z;
     fn_710007b430(&out, &v);
     f32 dx = out.x - self->x;
     f32 dy = out.y - self->y;
