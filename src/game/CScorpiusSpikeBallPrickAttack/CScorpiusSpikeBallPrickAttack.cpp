@@ -13,7 +13,7 @@ static inline void CopyLayers_sbp(char* self, const char* other) {
     auto* to = reinterpret_cast<CScorpiusSpikeBallPrickAttack*>(self);
     auto* from = reinterpret_cast<const CScorpiusSpikeBallPrickAttack*>(other);
     *reinterpret_cast<void***>(self) = &g_unk_7101a24060[2];
-    __builtin_memcpy(&to->owner, &from->owner, 32);
+    static_cast<CAttack&>(*to) = *from;
     *reinterpret_cast<void***>(self) = &g_unk_7101a60490[2];
     to->scorpius_char_class = from->scorpius_char_class;
     *reinterpret_cast<void***>(self) = &g_unk_7101a60a90[2];

@@ -25,9 +25,7 @@ struct UnkPowerUpLifeType_b52;
 struct UnkKraidName_b0266 {
     u8 unk_0x0[0x10];
     char text[0x34];
-    union {
-        u32 use_count;  // 0x44
-    };
+    u32 use_count;  // 0x44
 };
 
 struct alignas(8) UnkKraidDefType_b0266 {
@@ -105,8 +103,7 @@ UnkSpikeActor_b0266* fn_71005f8148(UnkKraidTripleAttack_b0266* self, const base:
         s32 mode = 1;
         actor->vf_0x118(&actor->xform, &mode);
     }
-    // untyped: the actor's flags are reloaded afterwards
-    *reinterpret_cast<u8*>(&actor->field_0x3b0) = 1;
+    actor->field_0x3b0 = 1;
     actor->xform.SetAngle(base::math::Vector3(0.0f, -1.57079637f, 0.0f));
     {
         s32 mode = 2;

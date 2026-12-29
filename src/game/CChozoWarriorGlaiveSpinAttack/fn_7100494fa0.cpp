@@ -12,7 +12,7 @@ void fn_7100494fa0(char* self, const char* other) {
     auto* attack = reinterpret_cast<CAttack*>(self);
     auto* source = reinterpret_cast<const CAttack*>(other);
     *reinterpret_cast<void***>(self) = &g_unk_7101a24060[2];
-    __builtin_memcpy(&attack->owner, &source->owner, 32);
+    *attack = *source;
     *reinterpret_cast<void***>(self) = &g_unk_7101a3c6c8[2];
     __builtin_memcpy(self + 0x28, other + 0x28, 8);
     __builtin_memcpy(self + 0x30, other + 0x30, 4);
