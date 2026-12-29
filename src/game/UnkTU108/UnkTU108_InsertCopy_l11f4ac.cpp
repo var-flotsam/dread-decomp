@@ -3,41 +3,14 @@
 #include <new>
 
 #include "base/global/CRntVector.h"
+#include "game/UnkPolygonVertexArray.h"
 #include "game/UnkTU108.h"
 #include "game/UnkXformNode.h"
 #include "types.h"
 
-// base::global::CRntVector<base::math::Vector3>'s layout with plain members, so the polygon's copy constructor
-// leaves it to fn_710011d8b4.
-struct UnkVertexArray_l11f4ac {
-    base::math::Vector3* data;
-    u32 count;
-    u32 capacity;
-    u32 step;
-    bool field_0x14;
-    u32 flags;
-    base::IAllocator* allocator;
-
-    UnkVertexArray_l11f4ac() {}
-    UnkVertexArray_l11f4ac(UnkVertexArray_l11f4ac&& other)
-        : data(other.data), count(other.count), capacity(other.capacity), step(other.step),
-          field_0x14(other.field_0x14), flags(other.flags), allocator(other.allocator) {
-        other.data = nullptr;
-        other.count = 0;
-        other.capacity = 0;
-    }
-    void Free() {
-        if (data) {
-            count = 0;
-            allocator->Free(data);
-            capacity = 0;
-        }
-    }
-};
-
 // A polygon: its vertex array, then the cached length, flags, bounds and winding state.
 struct UnkPolygon_l11f4ac {
-    UnkVertexArray_l11f4ac vertices;
+    UnkPolygonVertexArray vertices;
     f32 field_0x28;
     bool closed;  // 0x2c
     bool dirty;   // 0x2d
@@ -63,7 +36,7 @@ struct UnkPolygon_l11f4ac {
     }
     // Takes over other's vertices; the bounds are recomputed on next use.
     UnkPolygon_l11f4ac(UnkPolygon_l11f4ac&& other)
-        : vertices(static_cast<UnkVertexArray_l11f4ac&&>(other.vertices)),
+        : vertices(static_cast<UnkPolygonVertexArray&&>(other.vertices)),
           field_0x28(other.field_0x28), closed(other.closed), dirty(true), min_x(3.402823466e+38f),
           min_y(3.402823466e+38f), max_x(-3.402823466e+38f), max_y(-3.402823466e+38f), state(other.state) {}
     ~UnkPolygon_l11f4ac() { vertices.Free(); }

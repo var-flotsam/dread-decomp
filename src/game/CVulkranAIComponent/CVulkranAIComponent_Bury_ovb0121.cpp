@@ -15,19 +15,11 @@
 #include "game/UnkManager_71726af468.h"
 #include "game/UnkTU2702.h"
 #include "game/UnkTU341.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
-// An intrusively counted object: count at +8, the entity it refers to at +0x10; vf_0x10 deletes it.
-struct UnkVulkranRef_ovb0121 {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10();
-    s32 ref_count;  // 0x8
-    void* entity;   // 0x10
-};
-
 struct UnkVulkranRefPtr_ovb0121 {
-    UnkVulkranRef_ovb0121* p;
+    WeakHandle* p;
 
     ~UnkVulkranRefPtr_ovb0121() {
         if (auto* held = p; held && --held->ref_count == 0)
@@ -39,12 +31,12 @@ struct UnkVulkranRefPtr_ovb0121 {
 struct UnkVulkranRefList_ovb0121 : base::global::CRntVectorReloading<UnkVulkranRefPtr_ovb0121> {
     void RemoveEntities() {
         for (UnkVulkranRefPtr_ovb0121* it = data, *end = data + count; it != end; ++it) {
-            UnkVulkranRef_ovb0121* ref = it->p;
+            WeakHandle* ref = it->p;
             if (!ref)
                 continue;
             ++ref->ref_count;
-            if (ref->entity)
-                fn_7100232c68(ref->entity);
+            if (ref->target)
+                fn_7100232c68(ref->target);
             if (--ref->ref_count == 0)
                 ref->vf_0x10();
         }

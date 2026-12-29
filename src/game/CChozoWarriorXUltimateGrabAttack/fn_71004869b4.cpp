@@ -5,25 +5,19 @@
 #include "base/reflection/UnkReflValue.h"
 #include "game/CAbilityGhostAura.h"
 #include "game/CChozoWarriorXUltimateGrabAttack.h"
+#include "game/UnkListener_7101a22d48.h"
 #include "types.h"
 
 void* fn_7100493608(void* attack);  // CAttack's constructor
 
 extern void* g_unk_7101a3b560[];  // the entries' vtable
 
-struct UnkUltimateGrabListener_4869b4 {
-    void** vtable;
-    u64 field_0x8;
-    u64 field_0x10;
-    u64 field_0x18;
-
-    void Init() {
-        vtable = g_unk_7101a22d48 + 2;
-        field_0x8 = 0;
-        field_0x10 = 0;
-        field_0x18 = 0;
-    }
-};
+static inline void Init(UnkListener_7101a22d48& listener) {
+    listener.vtable = g_unk_7101a22d48 + 2;
+    listener.field_0x8 = 0;
+    listener.field_0x10 = 0;
+    listener.field_0x18 = 0;
+}
 
 struct UnkUltimateGrabEntry_4869b4 {
     void** vtable;
@@ -70,9 +64,9 @@ static_assert(sizeof(UnkUltimateGrabList_4869b4) == 0xa8, "layout");
 struct UnkUltimateGrab_4869b4 {
     void** vtable;
     u8 pad_0x8[0x38];
-    UnkUltimateGrabListener_4869b4 listener_a;  // 0x40
-    UnkUltimateGrabListener_4869b4 listener_b;  // 0x60
-    UnkUltimateGrabList_4869b4 list;            // 0x80
+    UnkListener_7101a22d48 listener_a;  // 0x40
+    UnkListener_7101a22d48 listener_b;  // 0x60
+    UnkUltimateGrabList_4869b4 list;    // 0x80
     u16 field_0x128;
     u8 pad_0x12a[0xe];
     f32 field_0x138[4];
@@ -91,8 +85,8 @@ static_assert(sizeof(UnkUltimateGrab_4869b4) == 0x710, "layout");
 void fn_71004869b4(UnkUltimateGrab_4869b4* self) {
     fn_7100493608(self);
     self->vtable = g_unk_7101a3b438 + 2;
-    self->listener_a.Init();
-    self->listener_b.Init();
+    Init(self->listener_a);
+    Init(self->listener_b);
     self->list.Init();
     self->field_0x128 = 0;
     self->field_0x138[0] = 0.0f;

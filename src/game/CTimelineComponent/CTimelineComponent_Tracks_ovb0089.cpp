@@ -7,6 +7,7 @@
 #include <new>
 #include <utility>
 
+#include "base/global/CRntSmallDictionary.h"
 #include "base/global/CRntVector.h"
 #include "game/CComponent.h"
 #include "game/CTimelineComponent.h"
@@ -19,31 +20,14 @@ struct UnkTimelineTrack_ovb0089;
 using UnkTimelineTrackPtr_ovb0089 =
     std::unique_ptr<UnkTimelineTrack_ovb0089, std::function<void(UnkTimelineTrack_ovb0089*)>>;
 
-struct UnkTimelineTrackTable_ovb0089 {
-    UnkTimelineTrackPtr_ovb0089* values;
-    u64* keys;
-    u32 count;
-    u32 capacity;
-    u32 field_0x18;
-    u32 flags;
-    base::IAllocator* allocator;
-
-    void DestroyAll() {
-        if (values && count) {
-            u64 i = 0;
-            do {
-                values[i].~UnkTimelineTrackPtr_ovb0089();
-            } while (++i < count);
-        }
-    }
-};
+struct UnkTimelineTrackTable_ovb0089;
 
 struct UnkTimelineComponentFull_ovb0089 {
     char* vtable;  // 0x0
     u8 pad_0x8[0x38];
     char* vtable_0x40;  // 0x40
     u8 pad_0x48[0x20];
-    UnkTimelineTrackTable_ovb0089 tracks;  // 0x68
+    base::global::CRntSmallDictionary<u64, UnkTimelineTrackPtr_ovb0089> tracks;  // 0x68
     u8 pad_0x90[0x8];
     base::global::CRntVector<UnkPendingAdd> pending_add;  // 0x98
     base::global::CRntVector<u64> pending_remove;         // 0xc0
@@ -75,8 +59,7 @@ struct UnkParent;
 
 // Drops every track, then calls the base method.
 void fn_7100a2bb4c(UnkTimelineComponentFull_ovb0089* self) {
-    self->tracks.DestroyAll();
-    self->tracks.count = 0;
+    self->tracks.Clear();
     fn_71010c4228(reinterpret_cast<UnkParent*>(self));
 }
 
@@ -84,21 +67,21 @@ void fn_7100a2bb4c(UnkTimelineComponentFull_ovb0089* self) {
 void fn_7100a2bc3c(UnkTimelineComponentFull_ovb0089* self) {
     for (UnkTimelineTrackPtr_ovb0089 *p = self->tracks.values, *end = p + self->tracks.count; p != end; ++p)
         fn_710070d5dc(reinterpret_cast<u64>(p->get()));
-    self->tracks.DestroyAll();
-    self->tracks.count = 0;
+    self->tracks.Clear();
     self->FreeTimed();
 }
 
 // Grows the table to room for `n` tracks, moving the tracks and keys over.
-void fn_7100a2d678(UnkTimelineTrackTable_ovb0089* self, u32 n) {
+void fn_7100a2d678(UnkTimelineTrackTable_ovb0089* table, u32 n) {
+    auto* self = reinterpret_cast<base::global::CRntSmallDictionary<u64, UnkTimelineTrackPtr_ovb0089>*>(table);
     if (self->capacity >= n)
         return;
     auto* values = static_cast<UnkTimelineTrackPtr_ovb0089*>(
         self->allocator->Allocate((u64)n * sizeof(UnkTimelineTrackPtr_ovb0089), 8, self->flags));
     u64* keys = static_cast<u64*>(self->allocator->Allocate((u64)n * sizeof(u64), 8, self->flags));
     if (UnkTimelineTrackPtr_ovb0089* old = self->values) {
-        UnkTimelineTrackPtr_ovb0089* dst = values;
         UnkTimelineTrackPtr_ovb0089* src = old;
+        UnkTimelineTrackPtr_ovb0089* dst = values;
         for (u32 i = 0; i < self->count; ++i, ++dst, ++src) {
             new (dst) UnkTimelineTrackPtr_ovb0089(std::move(*src));
             src->~UnkTimelineTrackPtr_ovb0089();
@@ -130,8 +113,7 @@ void fn_7100a2ade0(UnkTimelineComponentFull_ovb0089* self) {
     self->listeners[0].Free();
     self->pending_remove.Free();
     self->pending_add.Free();
-    self->tracks.DestroyAll();
-    self->tracks.count = 0;
+    self->tracks.Clear();
     if (self->tracks.keys)
         self->tracks.allocator->Free(self->tracks.keys);
     if (self->tracks.values)

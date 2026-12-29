@@ -41,15 +41,6 @@ struct UnkWalkMovement_l96e480 {
     base::math::Vector3 vf_0x370() { return reinterpret_cast<base::math::Vector3 (*)(UnkWalkMovement_l96e480*)>(vtable[0x370 / 8])(this); }
 };
 
-// The first 0x14 bytes of an UnkSegment2D (its points and cached length), as the walker keeps them.
-struct UnkWalkSegment_l96e480 {
-    CVector2D start;
-    CVector2D end;
-    f32 length;
-
-    UnkSegment2D* AsSegment() { return reinterpret_cast<UnkSegment2D*>(this); }
-};
-
 struct UnkWalker_l96e480 {
     u8 pad_0x0[0x30];
     UnkWalkActor_l96e480* owner;  // 0x30
@@ -63,9 +54,9 @@ struct UnkWalker_l96e480 {
     f32 angle;  // 0xac
     f32 angle_from;  // 0xb0
     f32 angle_to;  // 0xb4
-    UnkWalkSegment_l96e480 segment;  // 0xb8
-    UnkWalkSegment_l96e480 next;  // 0xcc
-    UnkWalkSegment_l96e480 previous;  // 0xe0
+    UnkSegment2D segment;  // 0xb8
+    UnkSegment2D next;  // 0xcc
+    UnkSegment2D previous;  // 0xe0
     CVector2D field_0xf4;
     CVector2D facing;  // 0xfc
     CVector2D field_0x104;
@@ -92,8 +83,8 @@ static_assert(__builtin_offsetof(UnkWalker_l96e480, end_value) == 0x12c, "UnkWal
 
 static inline bool IsNearZero(f32 v) { return v < 0.001f && v > -0.001f; }
 
-static inline void CopySegment(UnkWalkSegment_l96e480& from, UnkWalkSegment_l96e480& to) {
-    fn_7100125b44(to.AsSegment(), from.AsSegment());
+static inline void CopySegment(UnkSegment2D& from, UnkSegment2D& to) {
+    fn_7100125b44(&to, &from);
 }
 
 // Sets the vector at +0xf4: the facing turned a quarter turn, on the side of the vector slot 0x370 gives.
@@ -148,5 +139,5 @@ void fn_710096e480(UnkEdgeSelf_l96db24* edge_self, f32 angle) {
 
     self->movement->field_0x40 = base::math::Vector3(0.0f, 0.0f, 0.0f);
     UnkSegment2D segment(self->position, self->position);
-    fn_7100125b44(self->segment.AsSegment(), &segment);
+    fn_7100125b44(&self->segment, &segment);
 }

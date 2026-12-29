@@ -8,6 +8,7 @@
 #include "base/math/CVector.h"
 #include "base/math/UnkSegment2D.h"
 #include "base/spatial/CPolygonCollection2D.h"
+#include "game/UnkPolygonVertices.h"
 #include "game/UnkTU108.h"
 #include "types.h"
 
@@ -17,34 +18,9 @@ using base::math::CVector3D;
 struct UnkNavGenerator_ovb0229;
 struct UnkPolygonArray_l124f84;
 
-// The vertex array of a polygon, in base::global::CRntVector's layout.
-struct UnkVertices_l28f12c {
-    CVector3D* data;
-    u32 count;
-    u32 capacity;
-    u32 step;
-    bool field_0x14;
-    u32 flags;
-    base::IAllocator* allocator;
-
-    explicit UnkVertices_l28f12c(u32 flags)
-        : data(nullptr), count(0), capacity(0), step(10), field_0x14(true), flags(flags),
-          allocator(GetDefaultAllocator()) {}
-    UnkVertices_l28f12c(const UnkVertices_l28f12c& other) {
-        fn_710011d8b4(reinterpret_cast<UnkPart0*>(this), reinterpret_cast<const UnkPart0*>(&other));
-    }
-    void Free() {
-        if (data) {
-            count = 0;
-            allocator->Free(data);
-            capacity = 0;
-        }
-    }
-};
-
 // A polygon: its vertex array, then the cached length, flags, bounds and winding state.
 struct UnkPolygon_l28f12c {
-    UnkVertices_l28f12c vertices;
+    UnkPolygonVertices vertices;
     f32 field_0x28;
     bool closed;  // 0x2c
     bool dirty;   // 0x2d

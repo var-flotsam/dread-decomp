@@ -6,58 +6,27 @@
 #include "game/UnkActorDefKey_b43a3.h"
 #include "game/UnkActorDef_b43a3.h"
 #include "game/UnkActorEntry_b43a3.h"
+#include "game/UnkActorTable_b43a3.h"
 #include "game/UnkActorWithDef_b43a3.h"
 #include "types.h"
 
-struct UnkActorNode_l19dc88 {
-    UnkActorDefKey_b43a3* key;
-    u8 pad_0x8[0x8];
-    UnkActorEntry_b43a3* entries;  // 0x10
-    u32 entry_count;  // 0x18
-    u8 pad_0x1c[0x1c];
-    u32 active_count;  // 0x38
-    u8 pad_0x3c[0x14];
-    UnkActorNode_l19dc88* next;  // 0x50
-
-    UnkActorEntry_b43a3* Find(const void* actor) {
-        if (entry_count == 0)
-            return nullptr;
-        UnkActorEntry_b43a3* it = entries;
-        UnkActorEntry_b43a3* end = it + entry_count;
-        do {
-            UnkActorEntry_b43a3* entry = it++;
-            if (entry->actor == actor)
-                return entry;
-        } while (it != end);
+static inline UnkActorEntry_b43a3* FindEntry(UnkActorNode_b43a3* node, const void* actor) {
+    if (node->entry_count == 0)
         return nullptr;
-    }
-};
-
-struct UnkActorTable_l19dc88 {
-    u8 pad_0x0[0x10];
-    UnkActorNode_l19dc88** buckets;  // 0x10
-    u32 count;  // 0x18
-    u32 bucket_count;  // 0x1c
-
-    UnkActorNode_l19dc88* FindNode(const UnkActorDefKey_b43a3* key) {
-        if (count == 0)
-            return nullptr;
-        u32 hash = key->hash_lo ^ key->hash_hi;
-        UnkActorNode_l19dc88** bucket = buckets + hash % bucket_count;
-        if (!bucket)
-            return nullptr;
-        for (UnkActorNode_l19dc88* node = *bucket; node; node = node->next) {
-            if (node->key == key)
-                return node;
-        }
-        return nullptr;
-    }
-};
+    UnkActorEntry_b43a3* it = node->entries;
+    UnkActorEntry_b43a3* end = it + node->entry_count;
+    do {
+        UnkActorEntry_b43a3* entry = it++;
+        if (entry->actor == actor)
+            return entry;
+    } while (it != end);
+    return nullptr;
+}
 
 struct UnkSubAreaGuiCache;
 
 bool fn_710119dc88(UnkSubAreaGuiCache* cache, void* subject, bool active_only) {
-    UnkActorTable_l19dc88* self = reinterpret_cast<UnkActorTable_l19dc88*>(cache);
+    UnkActorTable_b43a3* self = reinterpret_cast<UnkActorTable_b43a3*>(cache);
     UnkActorWithDef_b43a3* actor = static_cast<UnkActorWithDef_b43a3*>(subject);
     UnkActorDef_b43a3* def = actor->def;
     if (!def)
@@ -69,17 +38,17 @@ bool fn_710119dc88(UnkSubAreaGuiCache* cache, void* subject, bool active_only) {
     UnkActorDefKey_b43a3* key = def->key;
     u32 hash = key->hash_lo ^ key->hash_hi;
     u32 index = hash % self->bucket_count;
-    UnkActorNode_l19dc88** bucket = self->buckets + index;
+    UnkActorNode_b43a3** bucket = self->buckets + index;
     if (!bucket)
         return false;
-    UnkActorNode_l19dc88* node = *bucket;
+    UnkActorNode_b43a3* node = *bucket;
     for (;; node = node->next) {
         if (!node)
             return false;
         if (node->key == key)
             break;
     }
-    UnkActorEntry_b43a3* entry = node->Find(actor);
+    UnkActorEntry_b43a3* entry = FindEntry(node, actor);
     bool found = entry != nullptr;
     if (found && active_only)
         found = entry->active != 0;

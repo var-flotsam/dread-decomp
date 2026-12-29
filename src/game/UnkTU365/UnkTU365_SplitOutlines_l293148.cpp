@@ -15,6 +15,7 @@
 #include "game/UnkContact2D.h"
 #include "game/UnkPolygonEdgeQuery.h"
 #include "game/UnkPolygonEdges.h"
+#include "game/UnkProjection_l2a5e50.h"
 #include "game/UnkTU108.h"
 #include "game/UnkTU109.h"
 #include "game/UnkTU365.h"
@@ -29,7 +30,6 @@ struct UnkFunction_b0228;
 struct UnkPoint_ovb0229;
 struct UnkPolygonArray_l295550;
 struct UnkPolygon_l295550;
-struct UnkProjection_l2a5e50;
 struct UnkSegmentList_l293e30;
 struct UnkUnit108List_A1_b73;
 struct UnkUnit108Point_A1_b73;
@@ -177,18 +177,9 @@ struct UnkPointCopy_l293148 {
     explicit UnkPointCopy_l293148(const CVector2D& p) : x(p.x), y(p.y) {}
 };
 
-// Points in order along a direction, each once (UnkProjection_l2a5e50).
-struct UnkProjection_l293148 {
-    UnkPoints_l293148* points;
-    UnkKeys_l293148* keys;
-    CVector2D* direction;
-    UnkPointCopy_l293148* origin;
-
-    void Add(const CVector2D& point) {
-        fn_71002a5e50(reinterpret_cast<UnkProjection_l2a5e50*>(this),
-                      reinterpret_cast<const UnkPoint_ovb0229*>(&point));
-    }
-};
+static inline void Add_l293148(UnkProjection_l2a5e50* self, const CVector2D& point) {
+    fn_71002a5e50(self, reinterpret_cast<const UnkPoint_ovb0229*>(&point));
+}
 
 // `v` rounded to the nearest multiple of the grid.
 static inline f32 Snap_l293148(f32 v) {
@@ -249,7 +240,9 @@ static void CutInside_l293148(const UnkSegment2D& edge, UnkPolygonCollection2D* 
         UnkKeys_l293148 keys;
         CVector2D direction = Direction_l293148(edge);
         UnkPointCopy_l293148 origin(edge.start);
-        UnkProjection_l293148 crossings = {&points, &keys, &direction, &origin};
+        UnkProjection_l2a5e50 crossings = {
+            reinterpret_cast<UnkPoints_ovb0229*>(&points), reinterpret_cast<UnkKeys_ovb0229*>(&keys),
+            reinterpret_cast<UnkVec2_ovb0229*>(&direction), reinterpret_cast<UnkVec2_ovb0229*>(&origin)};
         const UnkPolygon2D* polygon = reinterpret_cast<const UnkPolygon2D*>(
             fn_7100295550(reinterpret_cast<UnkPolygonArray_l295550*>(closed), k));
         for (u32 m = 0; m < polygon_edges::EdgeCount(polygon); ++m) {
@@ -263,14 +256,14 @@ static void CutInside_l293148(const UnkSegment2D& edge, UnkPolygonCollection2D* 
             CVector2D point;
             fn_710007b430(&point, &contact.point);
             snapped = SnapPoint_l293148(point);
-            crossings.Add(snapped);
+            Add_l293148(&crossings, snapped);
         }
 
         if (points.count != 0 ||
             (IsInside_l293148(polygon, edge.start) && IsInside_l293148(polygon, edge.end) &&
              !IsOnBorder_l293148(polygon, edge.start) && !IsOnBorder_l293148(polygon, edge.end))) {
-            crossings.Add(edge.start);
-            crossings.Add(edge.end);
+            Add_l293148(&crossings, edge.start);
+            Add_l293148(&crossings, edge.end);
             for (auto* node = points.head; node->next;) {
                 const CVector2D& from = node->value;
                 node = node->next;

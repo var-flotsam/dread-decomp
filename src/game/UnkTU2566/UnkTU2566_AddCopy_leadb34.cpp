@@ -4,12 +4,14 @@
 #include <new>
 
 #include "../../game_aca57c/UnkBufferString.h"
+#include "base/global/CRntSmallDictionary.h"
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"
 #include "game/UnkBufferStringPool.h"
 #include "game/UnkTU2566.h"
 #include "types.h"
 
+using base::global::CRntSmallDictionary;
 using base::global::CRntString;
 using base::global::CStrId;
 
@@ -70,26 +72,20 @@ struct UnkRecord118_leadb34 {
 };
 static_assert(sizeof(UnkRecord118_leadb34) == 0x118, "UnkRecord118_leadb34 layout");
 
-struct UnkRecordArray_leadb34 {
-    UnkRecord118_leadb34* values;
-    u32* keys;
-    u32 count;
-    u32 capacity;
-    u32 step;
-
-    // Appends a copy of `record` under `key`.
-    void Add(const u32* key, const UnkRecord118_leadb34* record) {
-        if (count == capacity)
-            fn_7100eae334(reinterpret_cast<UnkKeyed118Array_b49*>(this), step + count);
-        u32* slot = &keys[count];
-        *slot = *key;
-        new (&values[count]) UnkRecord118_leadb34(*record);
-        ++count;
-    }
-};
+// Appends a copy of `record` under `key`.
+inline void Add(CRntSmallDictionary<u32, UnkRecord118_leadb34>* records, const u32* key,
+                const UnkRecord118_leadb34* record) {
+    if (records->count == records->capacity)
+        fn_7100eae334(reinterpret_cast<UnkKeyed118Array_b49*>(records), records->step + records->count);
+    u32* slot = &records->keys[records->count];
+    *slot = *key;
+    new (&records->values[records->count]) UnkRecord118_leadb34(*record);
+    ++records->count;
+}
 
 }  // namespace
 
 void fn_7100eadb34(void* self, const u32* key, const void* record) {
-    static_cast<UnkRecordArray_leadb34*>(self)->Add(key, static_cast<const UnkRecord118_leadb34*>(record));
+    Add(static_cast<CRntSmallDictionary<u32, UnkRecord118_leadb34>*>(self), key,
+        static_cast<const UnkRecord118_leadb34*>(record));
 }

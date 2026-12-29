@@ -11,6 +11,7 @@
 #include "base/reflection.h"
 #include "base/reflection/UnkReflCast.h"
 #include "base/reflection/UnkReflValue.h"
+#include "game/UnkOwnedObject_l243c24.h"
 #include "types.h"
 
 using base::global::CRntString;
@@ -49,41 +50,19 @@ void fn_71000dff68(base::global::CRntVector<CRntString>* self, const u32* it) {
 }
 
 // Unit 341's copy (8-byte elements, the index used as is): owning pointers to objects released through their vf_0x90 and then vf_0x10.
-struct UnkOwnedObj_A1_b73 {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10();
-    virtual void vf_0x18();
-    virtual void vf_0x20();
-    virtual void vf_0x28();
-    virtual void vf_0x30();
-    virtual void vf_0x38();
-    virtual void vf_0x40();
-    virtual void vf_0x48();
-    virtual void vf_0x50();
-    virtual void vf_0x58();
-    virtual void vf_0x60();
-    virtual void vf_0x68();
-    virtual void vf_0x70();
-    virtual void vf_0x78();
-    virtual void vf_0x80();
-    virtual void vf_0x88();
-    virtual void vf_0x90();
-};
-
 struct UnkOwnedPtr_A1_b73 {
-    UnkOwnedObj_A1_b73* p;
+    UnkOwnedObject_l243c24* p;
 };
 
 static inline void MoveOwned_A1_b73(UnkOwnedPtr_A1_b73* dst, UnkOwnedPtr_A1_b73* src) {
-    UnkOwnedObj_A1_b73* p = src->p;
+    UnkOwnedObject_l243c24* p = src->p;
     src->p = nullptr;
     dst->p = p;
 }
 
 static inline void DestroyOwned_A1_b73(UnkOwnedPtr_A1_b73* o) {
-    UnkOwnedObj_A1_b73* p = o->p;
-    UnkOwnedObj_A1_b73* null = nullptr;
+    UnkOwnedObject_l243c24* p = o->p;
+    UnkOwnedObject_l243c24* null = nullptr;
     o->p = null;
     if (p) {
         p->vf_0x90();

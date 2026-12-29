@@ -5,8 +5,10 @@
 
 #include "base/global/CRntVector.h"
 #include "game/CWeaponMovement.h"
+#include "game/UnkActor.h"
 #include "game/UnkBombHitData_ovb0078.h"
 #include "game/UnkBombHitSource_ovb0078.h"
+#include "game/UnkBombReceiver.h"
 #include "game/UnkBombRequest_ovb0078.h"
 #include "game/UnkTU1370.h"
 #include "game/UnkXformNode.h"
@@ -33,29 +35,13 @@ struct UnkPbOwner_laaeb6c {
     }
 };
 
-struct UnkPbReceiver_laaeb6c {
-    void** vtable;
-    u8 pad_0x8[0x48];
-    f32 field_0x50;
-    f32 field_0x54;
-
-    s32 vf_0x188(UnkBombRequest_ovb0078* request) {
-        return reinterpret_cast<s32 (*)(UnkPbReceiver_laaeb6c*, UnkBombRequest_ovb0078*)>(vtable[0x188 / 8])(
-            this, request);
-    }
-    s32 vf_0x190(UnkPbOwner_laaeb6c* owner, UnkBombRequest_ovb0078* request, UnkBombHitData_ovb0078* hit) {
-        return reinterpret_cast<s32 (*)(UnkPbReceiver_laaeb6c*, UnkPbOwner_laaeb6c*, UnkBombRequest_ovb0078*,
-                                        UnkBombHitData_ovb0078*)>(vtable[0x190 / 8])(this, owner, request, hit);
-    }
-};
-
 struct UnkPbTargetActor_laaeb6c {
     u8 pad_0x0[0x44];
     f32 x;  // 0x44
     u8 pad_0x48[0xc];
     f32 y;  // 0x54
     u8 pad_0x58[0x1b8 - 0x58];
-    UnkPbReceiver_laaeb6c* field_0x1b8;
+    UnkBombReceiver* field_0x1b8;
 };
 
 struct UnkPbCollideMovement_laaeb6c;
@@ -100,7 +86,7 @@ void fn_7100aaeb6c(UnkPbCollideMovement_laaeb6c* self, UnkPbTargetActor_laaeb6c*
                    void*, UnkPbHitData_laaeb6c* hit_data) {
     UnkBombHitData_ovb0078* hit = reinterpret_cast<UnkBombHitData_ovb0078*>(hit_data);
     bool handled = fn_7100ac79d8(self, actor, hit);
-    UnkPbReceiver_laaeb6c* receiver = actor->field_0x1b8;
+    UnkBombReceiver* receiver = actor->field_0x1b8;
     bool fresh = receiver && receiver->field_0x54 >= receiver->field_0x50 && !HasPoint(self->points, *pos);
     if (!fresh && handled)
         return;
@@ -124,7 +110,7 @@ void fn_7100aaeb6c(UnkPbCollideMovement_laaeb6c* self, UnkPbTargetActor_laaeb6c*
     request.field_0x90 = 0;
     request.field_0x94 = 0x38;
     request.field_0x60 = hit->source ? hit->source->field_0x10 : nullptr;
-    if (receiver && receiver->vf_0x190(self->owner, &request, hit) != 2) {
+    if (receiver && receiver->vf_0x190(reinterpret_cast<UnkActor*>(self->owner), &request, hit) != 2) {
         // The receiver sees the owner at the hit point.
         UnkPbOwner_laaeb6c* owner = self->owner;
         const base::math::Vector3 at = *pos;

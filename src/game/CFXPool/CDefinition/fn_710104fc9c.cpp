@@ -3,35 +3,22 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
-#include "base/UnkDestructors.h"
 #include "base/global/CRntVector.h"
+#include "game/UnkFXPathRecordArray_l04fae4.h"
 #include "game/UnkTU2200.h"
 #include "types.h"
 
-// A file-path entry as moved: a move takes the other's id.
-struct UnkFXPathRecord_l04fc9c {
-    base::UnkStrIdMemberOf<g_file_path_pool> id;  // CFilePathStrId's pool
-    u64 field_0x8;
-
-    UnkFXPathRecord_l04fc9c(UnkFXPathRecord_l04fc9c&& other)
-        : id(static_cast<base::UnkStrIdMemberOf<g_file_path_pool>&&>(other.id)), field_0x8(other.field_0x8) {}
-};
-static_assert(sizeof(UnkFXPathRecord_l04fc9c) == 0x10);
-
-struct UnkFXPathRecordArray_l04fc9c {
-    UnkFXPathRecord_l04fc9c* data;
-    u32 count;
-    u32 capacity;
-    u32 step;
-    bool autoGrow;
-};
-
 // The array's reserve, out of line.
-static inline void Reserve_l04fc9c(UnkFXPathRecordArray_l04fc9c* self, u32 n) {
+static inline void Reserve_l04fc9c(UnkFXPathRecordArray_l04fae4* self, u32 n) {
     fn_7100c8c210(reinterpret_cast<base::global::CRntVector<UnkFXPathEntry_b0068>*>(self), n);
 }
 
-void fn_710104fc9c(UnkFXPathRecordArray_l04fc9c* self, UnkFXPathRecord_l04fc9c* value, u32 index) {
+struct UnkFXPathRecordArray_l04fc9c;
+struct UnkFXPathRecord_l04fc9c;
+
+void fn_710104fc9c(UnkFXPathRecordArray_l04fc9c* array, UnkFXPathRecord_l04fc9c* record, u32 index) {
+    UnkFXPathRecordArray_l04fae4* self = reinterpret_cast<UnkFXPathRecordArray_l04fae4*>(array);
+    UnkFXPathRecord_l04fae4* value = reinterpret_cast<UnkFXPathRecord_l04fae4*>(record);
     u32 n = self->count;
     u32 capacity = self->capacity;
     if (n == index) {
@@ -42,20 +29,20 @@ void fn_710104fc9c(UnkFXPathRecordArray_l04fc9c* self, UnkFXPathRecord_l04fc9c* 
             for (;;) {
             }
         Reserve_l04fc9c(self, capacity);
-        UnkFXPathRecord_l04fc9c* end = self->data + self->count;
-        new (end) UnkFXPathRecord_l04fc9c(static_cast<UnkFXPathRecord_l04fc9c&&>(*value));
+        UnkFXPathRecord_l04fae4* end = self->data + self->count;
+        new (end) UnkFXPathRecord_l04fae4(static_cast<UnkFXPathRecord_l04fae4&&>(*value));
     } else {
         if (capacity <= n && self->step != 0)
             capacity = (n / self->step + 1) * self->step;
         Reserve_l04fc9c(self, capacity);
         for (u32 i = self->count - 1; i >= index; --i) {
-            UnkFXPathRecord_l04fc9c* q = &self->data[i];
-            new (q + 1) UnkFXPathRecord_l04fc9c(static_cast<UnkFXPathRecord_l04fc9c&&>(*q));
-            self->data[i].~UnkFXPathRecord_l04fc9c();
+            UnkFXPathRecord_l04fae4* q = &self->data[i];
+            new (q + 1) UnkFXPathRecord_l04fae4(static_cast<UnkFXPathRecord_l04fae4&&>(*q));
+            self->data[i].~UnkFXPathRecord_l04fae4();
             if (i == 0)
                 break;
         }
-        new (&self->data[index]) UnkFXPathRecord_l04fc9c(static_cast<UnkFXPathRecord_l04fc9c&&>(*value));
+        new (&self->data[index]) UnkFXPathRecord_l04fae4(static_cast<UnkFXPathRecord_l04fae4&&>(*value));
     }
     ++self->count;
 }

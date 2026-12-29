@@ -10,9 +10,8 @@
 #include "game/UnkTU811.h"
 #include "game/behaviortree/CEmmySearchingAction.h"
 #include "game/behaviortree/UnkPathStepNode.h"
+#include "game/behaviortree/UnkRecordList_7101a47fd0.h"
 #include "types.h"
-
-extern char g_unk_7101a47fd0[];
 
 struct UnkRecord_b257g;
 struct UnkChild_b257g;
@@ -126,58 +125,9 @@ struct UnkPath_l51ade4 {
     }
 };
 
-struct UnkRecordListNode_l51ade4 {
-    UnkRecord_b257g* value;
-    UnkRecordListNode_l51ade4* next;  // 0x8
-};
-
-// The records a search must not pick again.
-struct UnkRecordList_l51ade4 {
-    void* vtable;
-    u32 count;
-    UnkRecordListNode_l51ade4* head;
-    UnkRecordListNode_l51ade4* tail;
-    base::IAllocator* allocator;
-    u32 tag;
-
-    UnkRecordList_l51ade4()
-        : vtable(g_unk_7101a47fd0 + 0x10), count(0), head(nullptr), tail(nullptr),
-          allocator(GetDefaultAllocator()), tag(0x13) {}
-    ~UnkRecordList_l51ade4() {
-        vtable = g_unk_7101a47fd0 + 0x10;
-        if (UnkRecordListNode_l51ade4* node = head) {
-            base::IAllocator* freer = allocator;
-            do {
-                UnkRecordListNode_l51ade4* next = node->next;
-                freer->Free(node);
-                node = next;
-            } while (node);
-        }
-    }
-
-    void PushBack(UnkRecord_b257g* value) {
-        auto* node = static_cast<UnkRecordListNode_l51ade4*>(
-            allocator->Allocate(sizeof(UnkRecordListNode_l51ade4), 8, tag));
-        if (!node)
-            return;
-        node->value = value;
-        node->next = nullptr;
-        if (count == 0) {
-            tail = node;
-            head = node;
-            count = 1;
-        } else {
-            tail->next = node;
-            node->next = nullptr;
-            tail = node;
-            ++count;
-        }
-    }
-};
-
 // A list of the records that are set of the two given.
-inline UnkRecordList_l51ade4 ListRecords(UnkRecord_b257g* first, UnkRecord_b257g* second) {
-    UnkRecordList_l51ade4 records;
+static inline UnkRecordList_7101a47fd0 ListRecords(UnkRecord_b257g* first, UnkRecord_b257g* second) {
+    UnkRecordList_7101a47fd0 records;
     if (first)
         records.PushBack(first);
     if (second)
@@ -212,7 +162,8 @@ void fn_710051ade4(UnkEmmySearchingAction_l51ade4* self, u32 index,
 
     self->field_0x12af0 = false;
     UnkPathStep_l51ade4 step = *self->path.At(index);
-    UnkRecordList_l51ade4 visited = ListRecords(step.parent ? step.parent->record : nullptr, step.record);
+    // The records a search must not pick again.
+    UnkRecordList_7101a47fd0 visited = ListRecords(step.parent ? step.parent->record : nullptr, step.record);
 
     u32 picks = self->path.count;
     if (restart) {

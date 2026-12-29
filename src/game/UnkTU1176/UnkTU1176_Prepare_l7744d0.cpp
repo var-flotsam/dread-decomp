@@ -13,6 +13,7 @@
 #include "game/UnkGameManager.h"
 #include "game/UnkModeFlags.h"
 #include "game/UnkPropertyValue.h"
+#include "game/UnkResolvedLink.h"
 #include "game/UnkTU1176.h"
 #include "game/UnkTU1376.h"
 #include "game/UnkTU2523.h"
@@ -21,7 +22,6 @@
 #include "game/UnkTU2704.h"
 #include "game/UnkTU341.h"
 #include "game/UnkTU367.h"
-#include "game/UnkTU437.h"
 #include "game/UnkTUProperty.h"
 #include "game/UnkXformNode.h"
 #include "game/lua_lib.h"
@@ -33,36 +33,6 @@ using base::global::CStrId;
 struct UnkProtoCentralUnitBase_ovb0265;
 void fn_710077b8f8();
 void fn_710077bcd8();
-
-struct UnkLinkHandle_l7744d0 {
-    u8 pad_0x0[0x10];
-    UnkWeakTarget* target;  // 0x10
-};
-
-// A lazily resolved link to another entity: the key is resolved to a handle on first use.
-struct UnkEntityLink_l7744d0 {
-    u8 pad_0x0[0x8];
-    u8 key[0x28];  // 0x8
-    u32 state;     // 0x30
-    u32 pad_0x34;
-    base::CountedRef handle;  // 0x38
-
-    void Resolve() {
-        if (state == 1) {
-            {
-                base::UnkRefPtrMember ref = fn_7100353be8(key);
-                fn_710031d208(&handle, reinterpret_cast<const base::CountedRef*>(&ref));
-            }
-            state = 2;
-        }
-    }
-    UnkWeakTarget* Get() {
-        Resolve();
-        UnkLinkHandle_l7744d0* h = reinterpret_cast<UnkLinkHandle_l7744d0*>(handle.ptr);
-        return h ? h->target : nullptr;
-    }
-};
-static_assert(sizeof(UnkEntityLink_l7744d0) == 0x40, "layout");
 
 struct UnkEntryOwner_l7744d0 {
     u8 pad_0x0[0x198];
@@ -126,10 +96,10 @@ struct UnkCentralUnit_l7744d0 {
     u8 pad_0x20[0x3d0];
     u32 mode;  // 0x3f0
     u8 pad_0x3f4[0x540 - 0x3f4];
-    UnkEntityLink_l7744d0 spawn;  // 0x540
+    UnkResolvedLink<UnkWeakTarget> spawn;  // 0x540
     u8 pad_0x580[0x640 - 0x580];
-    UnkEntityLink_l7744d0* locks;  // 0x640
-    u32 lock_count;                // 0x648
+    UnkResolvedLink<UnkWeakTarget>* locks;  // 0x640
+    u32 lock_count;                         // 0x648
     u8 pad_0x64c[0x6d8 - 0x64c];
     base::CountedRef emmy;  // 0x6d8
     UnkListMembership_l7744d0 membership;  // 0x6e0
@@ -178,9 +148,9 @@ void fn_71007744d0(UnkProtoCentralUnitBase_ovb0265* unit, s32 mode) {
     UnkCentralUnit_l7744d0* self = reinterpret_cast<UnkCentralUnit_l7744d0*>(unit);
     if (g_unk_71726bc570->field_0xb8)
         self->callback_0x770.Bind(self, fn_710077bcd8);
-    if (!self->spawn.Get())
+    if (!self->spawn.Target())
         return;
-    UnkSpawnRegistered_ovb0065* registered = Registered_l7744d0(self->spawn.Get());
+    UnkSpawnRegistered_ovb0065* registered = Registered_l7744d0(self->spawn.Target());
     if (!registered)
         return;
     fn_71011269c0(reinterpret_cast<CSpawnPointComponent*>(registered));
@@ -225,9 +195,9 @@ void fn_71007744d0(UnkProtoCentralUnitBase_ovb0265* unit, s32 mode) {
         fn_71010c0d80(g_unk_7172a01d18, 2, buffer, 0x100, nullptr, nullptr);
     }
     if (self->mode == 1) {
-        UnkEntityLink_l7744d0* end = self->locks + self->lock_count;
-        for (UnkEntityLink_l7744d0* link = self->locks; link != end; ++link) {
-            if (UnkWeakTarget* target = link->Get()) {
+        UnkResolvedLink<UnkWeakTarget>* end = self->locks + self->lock_count;
+        for (UnkResolvedLink<UnkWeakTarget>* link = self->locks; link != end; ++link) {
+            if (UnkWeakTarget* target = link->Target()) {
                 if (UnkDoorLock* lock = fn_71002af860(target))
                     Unlock_l7744d0(lock, CStrId::Empty());
             }

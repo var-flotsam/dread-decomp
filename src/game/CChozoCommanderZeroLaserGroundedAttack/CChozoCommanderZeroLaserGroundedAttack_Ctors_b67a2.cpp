@@ -8,14 +8,8 @@
 #include "game/CAbilityGhostAura.h"
 #include "game/CChozoCommanderGroundAttack.h"
 #include "game/CChozoCommanderZeroLaserGroundedAttack.h"
+#include "game/UnkListener_7101a22d48.h"
 #include "types.h"
-
-struct UnkZeroLaserListener_b67a2 {
-    void** vtable;
-    u64 field_0x8;
-    u64 field_0x10;
-    u64 field_0x18;
-};
 
 struct UnkZeroLaserGroundedAttack_b67a2 {
     void** vtable;
@@ -25,7 +19,7 @@ struct UnkZeroLaserGroundedAttack_b67a2 {
     base::math::CVector3D field_0x64;
     u8 pad_0x70[8];
     base::global::CRntVector<u64> field_0x78;
-    UnkZeroLaserListener_b67a2 listener;
+    UnkListener_7101a22d48 listener;
 };
 
 // Typed as CChozoCommanderHypersparkAttack_Ctors_b46.cpp declares it (one signature per symbol).

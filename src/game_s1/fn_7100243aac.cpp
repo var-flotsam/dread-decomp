@@ -4,35 +4,14 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 
 #include "base/global/CRntVector.h"
+#include "game/UnkOwnedObject_l243c24.h"
 #include "types.h"
 
-struct UnkOwned_7100243aac {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10();
-    virtual void vf_0x18();
-    virtual void vf_0x20();
-    virtual void vf_0x28();
-    virtual void vf_0x30();
-    virtual void vf_0x38();
-    virtual void vf_0x40();
-    virtual void vf_0x48();
-    virtual void vf_0x50();
-    virtual void vf_0x58();
-    virtual void vf_0x60();
-    virtual void vf_0x68();
-    virtual void vf_0x70();
-    virtual void vf_0x78();
-    virtual void vf_0x80();
-    virtual void vf_0x88();
-    virtual void vf_0x90();
-};
-
 struct UnkOwnedPtr_7100243aac {
-    UnkOwned_7100243aac* ptr;
+    UnkOwnedObject_l243c24* ptr;
 
     ~UnkOwnedPtr_7100243aac() {
-        UnkOwned_7100243aac* old = ptr;
+        UnkOwnedObject_l243c24* old = ptr;
         ptr = nullptr;
         if (old) {
             old->vf_0x90();
