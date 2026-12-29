@@ -19,6 +19,7 @@
 #include "base/reflection/UnkReflValue.h"
 #include "game/UnkAudioPresetBank_b0192.h"
 #include "game/UnkEntry_0x30.h"
+#include "game/UnkIdNodeOf.h"
 #include "game/UnkPathPairTemp_b45a1.h"
 #include "game/UnkTU25.h"
 #include "game/UnkTU2647.h"
@@ -42,28 +43,23 @@ struct UnkEntry_l03f49c {
     u8 unk_0x58[0x588];
 };
 
-struct UnkIdNode_l03f49c {
-    StringPoolEntry* key;
-    UnkEntry_l03f49c value;    // 0x8
-    UnkIdNode_l03f49c* chain;  // 0x5e8
-};
-static_assert(__builtin_offsetof(UnkIdNode_l03f49c, chain) == 0x5e8, "chain");
-static_assert(__builtin_offsetof(UnkIdNode_l03f49c, value.count) == 0x5c, "count");
+static_assert(__builtin_offsetof(UnkIdNodeOf<UnkEntry_l03f49c>, chain) == 0x5e8, "chain");
+static_assert(__builtin_offsetof(UnkIdNodeOf<UnkEntry_l03f49c>, value.count) == 0x5c, "count");
 
 struct UnkIdMap_l03f49c {
     u8 unk_0x0[0x10];
-    UnkIdNode_l03f49c** buckets;  // 0x10
-    u32 count;                    // 0x18
-    u32 capacity;                 // 0x1c: the hash modulus
+    UnkIdNodeOf<UnkEntry_l03f49c>** buckets;  // 0x10
+    u32 count;                                // 0x18
+    u32 capacity;                             // 0x1c: the hash modulus
 
-    UnkIdNode_l03f49c* Find(StringPoolEntry* const& key) const {
+    UnkIdNodeOf<UnkEntry_l03f49c>* Find(StringPoolEntry* const& key) const {
         if (!count)
             return nullptr;
         u32 i = key->Hash() % capacity;
-        UnkIdNode_l03f49c** slot = buckets + i;
+        UnkIdNodeOf<UnkEntry_l03f49c>** slot = buckets + i;
         if (!slot)
             return nullptr;
-        UnkIdNode_l03f49c* n = *slot;
+        UnkIdNodeOf<UnkEntry_l03f49c>* n = *slot;
         while (n && n->key != key)
             n = n->chain;
         return n;
@@ -83,7 +79,7 @@ UnkEntry_l03f49c* fn_710103f49c(UnkIdMap_l03f49c* self, const UnkResKey& key) {
     CStrId id = fn_710103edc0(key);
     u32 oldCount = 0;
     if (self->Find(id.data)) {
-        UnkIdNode_l03f49c* old = self->Find(id.data);
+        UnkIdNodeOf<UnkEntry_l03f49c>* old = self->Find(id.data);
         oldCount = old->value.count;
         fn_7101037740(reinterpret_cast<UnkAudioPreset_l037740*>(&old->value));
         fn_710103f804(reinterpret_cast<UnkIdMap_l03f804*>(self), &id);
@@ -117,7 +113,7 @@ UnkEntry_l03f49c* fn_710103f49c(UnkIdMap_l03f49c* self, const UnkResKey& key) {
     if (reader.file.position < reader.file.size && reader.field_0x38 == 0) {
         if (ParseResult(&reader, &target)) {
             if (self->Find(id.data)) {
-                UnkIdNode_l03f49c* node = self->Find(id.data);
+                UnkIdNodeOf<UnkEntry_l03f49c>* node = self->Find(id.data);
                 result = &node->value;
                 if (oldCount)
                 {

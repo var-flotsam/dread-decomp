@@ -1,15 +1,11 @@
 // Unit 2645: removes the entry whose weak handle points at an object from a list of weak handles
 // with a parallel key array (swap with the last entry).
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "game/UnkSerialSlot.h"
 #include "types.h"
 
-struct UnkRefObject_l01f770 {
-    void* object;
-    s64 serial;
-};
-
 struct UnkWeakEntry_l01f770 {
-    UnkRefObject_l01f770* ref;
+    UnkSerialSlot* ref;
     s64 serial;
 
     void* Get() const {

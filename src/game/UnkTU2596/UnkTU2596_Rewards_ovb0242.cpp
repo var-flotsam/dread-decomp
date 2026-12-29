@@ -15,9 +15,8 @@
 #include "game/CInputComponent.h"
 #include "game/CPhotoModeCameraCtrl.h"
 #include "game/UnkGameManager.h"
-#include "game/UnkGuiDisplayObject.h"
 #include "game/UnkMusicMode.h"
-#include "game/UnkRewardEntry_b0242.h"
+#include "game/UnkRewardsMode_b0242.h"
 #include "game/UnkTU0.h"
 #include "game/UnkTU2553.h"
 #include "game/UnkTU2571.h"
@@ -85,28 +84,6 @@ struct UnkRewardText_b0242 {
     u8 raw[0x20];
     explicit UnkRewardText_b0242(const char* str) { fn_7100066b38(reinterpret_cast<UnkWideStr_0x20*>(this), str); }
 };
-
-struct UnkRewardsMode_b0242 {
-    u8 pad_0x0[0x50];
-    s32 field_0x50;
-    s32 field_0x54;
-    s32 field_0x58;
-    u32 state;  // 0x5c
-    u32 field_0x60;
-    u8 pad_0x64[4];
-    const char* field_0x68[3];
-    UnkGuiDisplayObject* field_0x80[4];
-    u8 pad_0xa0[0x38];
-    UnkRewardEntry_b0242 entries[120];  // 0xd8
-    u32 count;  // 0xa38
-    u8 pad_0xa3c[4];
-    u32 field_0xa40;
-    f32 timer;
-    s32 field_0xa48;
-    s32 field_0xa4c;
-};
-static_assert(__builtin_offsetof(UnkRewardsMode_b0242, count) == 0xa38, "layout");
-static_assert(__builtin_offsetof(UnkRewardsMode_b0242, field_0xa4c) == 0xa4c, "layout");
 
 void fn_7100f167c0(UnkRewardsMode_b0242* self, f32 dt);
 void fn_7100f16a30(UnkRewardsMode_b0242* self, f32 dt);

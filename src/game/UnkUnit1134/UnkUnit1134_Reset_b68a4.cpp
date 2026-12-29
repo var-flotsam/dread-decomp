@@ -5,27 +5,15 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "game/UnkTU39.h"
+#include "game/UnkUnit1134Listener.h"
 #include "game_s2/WeakHandle.h"
 #include "types.h"
 
 using base::global::CStrId;
 
-struct UnkUnit1134Listener_b68a4 {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10();
-    virtual void vf_0x18();
-    virtual void vf_0x20();
-    virtual void vf_0x28();
-    virtual void vf_0x30();
-    virtual void vf_0x38();
-    virtual void vf_0x40();
-    virtual void vf_0x48();
-};
-
 struct UnkUnit1134_b68a4 {
     u8 pad_0x0[0x18];
-    UnkUnit1134Listener_b68a4* listener;  // 0x18
+    UnkUnit1134Listener* listener;  // 0x18
     u8 pad_0x20[0x8];
     UnkRefObject* ref;  // 0x28
     CStrId id;          // 0x30
