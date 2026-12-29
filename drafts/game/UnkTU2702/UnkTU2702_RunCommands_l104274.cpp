@@ -4,6 +4,7 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"
+#include "base/math/CVector.h"
 #include "base/math/Vector3.h"
 #include "base/reflection/CClass.h"
 #include "base/reflection/UnkClassGetters.h"
@@ -135,19 +136,19 @@ struct UnkGotoParams_l104274 {
         context = nullptr;
         callback = nullptr;
         vtable = g_unk_7101a25b38 + 2;
+        field_0x3c = false;
         field_0x3e = false;
         field_0x40 = false;
+        value = base::reflection::refl_EmptyValue();
+        field_0x58 = false;
         field_0x68 = false;
         field_0x6a = false;
-        value = base::reflection::refl_EmptyValue();
-        field_0x3c = false;
-        field_0x58 = false;
-        has_value = false;
-        speed = at_speed;
-        field_0x34 = 1;
-        has_speed = true;
         field_0x48 = 0;
         field_0x50 = 0;
+        field_0x34 = 1;
+        has_value = false;
+        speed = at_speed;
+        has_speed = true;
     }
     ~UnkGotoParams_l104274() {
         vtable = g_unk_7101a25b38 + 2;
@@ -214,25 +215,29 @@ static inline CAttack* FindAttack(UnkAttackList_l104274& list, const char* text)
 
 // The id of the attack after the one named `current`, the first when there is no current one or it is the
 // last; false when the list is empty or does not hold it.
-static inline bool NextAttack(UnkAttackList_l104274& list, const CStrId& current, const CStrId** next) {
+static inline void SelectAttack(UnkCommandAI_l104274* self, CAttack* attack) {
+    CStrId id(AttackId(attack));
+    self->attack_id = id;
+}
+
+static inline void CycleAttack(UnkCommandAI_l104274* self, UnkAttackList_l104274& list) {
     if (list.count == 0)
-        return false;
-    if (current.data != &g_string_pool->empty) {
+        return;
+    if (self->attack_id.data != &g_string_pool->empty) {
         CAttack** it = list.begin();
         for (;;) {
             if (it == list.end())
-                return false;
+                return;
             const CStrId& id = AttackId(*it++);
-            if (SameKey_l104274(CountedString(current), CountedString(id)))
+            if (SameKey_l104274(CountedString(self->attack_id), CountedString(id)))
                 break;
         }
         if (it != list.end()) {
-            *next = &AttackId(*it);
-            return true;
+            SelectAttack(self, *it);
+            return;
         }
     }
-    *next = &AttackId(list.First());
-    return true;
+    SelectAttack(self, list.First());
 }
 
 static inline void Notify(UnkCommandAI_l104274* self) {
@@ -247,15 +252,15 @@ void fn_7101104274(UnkCommandAI_l104274* self) {
     if (!self->owner->field_0x1d8)
         return;
 
-    f32 x = 0.0f;
-    f32 y = 0.0f;
+    base::math::CVector2D stick = {0.0f, 0.0f};
     bool start_attack = false;
     bool notify = false;
     bool wake_manager = false;
     bool cycle_attack = false;
     u32 command_count = self->command_count;
-    for (u32 i = 0; i != command_count; ++i) {
-        const UnkCommand_l104274& command = self->commands[i];
+    u32 i = 0;
+    while (i != command_count) {
+        const UnkCommand_l104274& command = self->commands[i++];
         if (command.type == 1) {
             switch (command.id) {
             case 4:
@@ -273,9 +278,9 @@ void fn_7101104274(UnkCommandAI_l104274* self) {
             }
         } else if (command.type == 2) {
             if (command.id == 1)
-                x = command.value;
+                stick.x = command.value;
             else if (command.id == 2)
-                y = command.value;
+                stick.y = command.value;
         }
     }
     self->command_count = 0;
@@ -292,11 +297,8 @@ void fn_7101104274(UnkCommandAI_l104274* self) {
         return;
 
     UnkAttackList_l104274& list = self->attacks;
-    const CStrId* next;
-    if (cycle_attack && NextAttack(list, self->attack_id, &next)) {
-        CStrId id(*next);
-        self->attack_id = id;
-    }
+    if (cycle_attack)
+        CycleAttack(self, list);
 
     void* attacks = self->owner->attacks;
     if (attacks && start_attack && !fn_7101136308(attacks) && self->attack_id.data != &g_string_pool->empty) {
@@ -314,10 +316,10 @@ void fn_7101104274(UnkCommandAI_l104274* self) {
     f32 pos_x = owner->pos_x;
     f32 pos_y = owner->pos_y;
     f32 pos_z = owner->pos_z;
-    Vector3 point(x * 500.0f + pos_x, y * 500.0f + pos_y, 0.0f + pos_z);
-    UnkGotoParams_l104274 params(IsZero(x, y) ? 0.0f : 1.0f);
-    if (!IsZero(x, y))
-        params.SetDirection(x, 0.0f, 0.0f);
+    Vector3 point(stick.x * 500.0f + pos_x, stick.y * 500.0f + pos_y, 0.0f + pos_z);
+    UnkGotoParams_l104274 params(IsZero(stick.x, stick.y) ? 0.0f : 1.0f);
+    if (!IsZero(stick.x, stick.y))
+        params.SetDirection(stick.x, 0.0f, 0.0f);
     UnkPointTarget_l104274 target(point);
     params.has_value = true;
     params.SetValue(fn_7100701c54(), &target);

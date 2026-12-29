@@ -1,3 +1,4 @@
+// build-flags: debug-info
 // CFlockingSwarmControllerComponent unit (tools/tu_map.py unit 1158): the flock's steering, one vector
 // per member: its heading at cruise speed, away from close flock-mates or else towards their centre,
 // away from obstacles and turned off a wall it is about to cross.
@@ -125,16 +126,16 @@ void fn_710074124c(UnkFlockingSwarmController* controller, base::global::CRntVec
             continue;
         member->field_0x6b = false;
         member->field_0x6c = false;
+        const Vector3& pos = AsVector3(positions->data[i]);
         f32 radius = member->size * 0.7f;
         f32 radius_sq = radius * radius;
-        const Vector3& pos = AsVector3(positions->data[i]);
 
         // The places of all the flock-mates, and the offsets of those close by.
         Vector3 sum(0.0f, 0.0f, 0.0f);
         Vector3 offset(0.0f, 0.0f, 0.0f);
         u32 close = 0;
         u32 mates = 0;
-        for (u64 j = 0; j < positions->count; ++j) {
+        for (u32 j = 0; j < positions->count; ++j) {
             if (i == j)
                 continue;
             UnkFlockMember_l74124c* other = &self->holder->flock->members[static_cast<s32>(j)];
@@ -164,10 +165,11 @@ void fn_710074124c(UnkFlockingSwarmController* controller, base::global::CRntVec
                 AddTo(steer, away * self->SeparateWeight());
         } else if (mates != 0 && gather) {
             f32 n = mates;
-            f32 center_x = sum.x / n;
             f32 center_y = sum.y / n;
+            f32 center_x = sum.x / n;
             Vector3 inward = Normalized(Vector3(center_x - pos.x, center_y - pos.y, 0.0f));
-            f32 spread = radius * n * 0.5f;
+            f32 extent = radius * n;
+            f32 spread = extent * 0.5f;
             UnkVec3Result at = fn_7100745e24(reinterpret_cast<UnkParent_71007455dc*>(member));
             Vector3 center(center_x, center_y, 0.0f);
             f32 ratio = Length(center - reinterpret_cast<const Vector3&>(at)) / spread;

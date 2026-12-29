@@ -55,8 +55,8 @@ struct UnkQuetzoaArea_A3_b75;
 struct UnkObjMgrB_b189;
 struct UnkRecB_b189;
 struct UnkObjB_b189;
-bool fn_7100ee2bd8(UnkObjMgrB_b189* self, base::global::CRntVector<UnkRecB_b189*>* out, const base::math::CVector2D* pos,
-                   u32 mask, UnkObjB_b189* skip);
+bool fn_7100ee2bd8(UnkObjMgrB_b189* self, base::global::CRntVector<UnkRecB_b189*>* out,
+                   const base::math::CVector2D* pos, u32 mask, UnkObjB_b189* skip);
 UnkQuetzoaArea_A3_b75* fn_7101127964(void* spawn_point);
 UnkArea_l101dec* fn_7101119c90(UnkAIGroup_g* group);
 UnkArea_l101dec* fn_7101102fd8(UnkAI_l101c44* self);
@@ -176,8 +176,8 @@ struct UnkAI_l101c44 {
         reinterpret_cast<void (*)(UnkAI_l101c44*, UnkStepParams_l101dec*)>(vtable[0x728 / 8])(this, params);
     }
     // Whether it sees its target (fn_710110ab64 is one of these).
-    bool vf_0x448(u32 mode, const CVector2D* offset, const CVector2D* target_offset, u32 steps, u32 parts, Vector3* seen,
-                  const Vector3* origin) {
+    bool vf_0x448(u32 mode, const CVector2D* offset, const CVector2D* target_offset, u32 steps, u32 parts,
+                  Vector3* seen, const Vector3* origin) {
         return reinterpret_cast<bool (*)(UnkAI_l101c44*, u32, const CVector2D*, const CVector2D*, u32, u32, Vector3*,
                                          const Vector3*)>(vtable[0x448 / 8])(this, mode, offset, target_offset, steps,
                                                                              parts, seen, origin);
@@ -239,8 +239,9 @@ static inline Vector3 Position(const UnkActor* actor) {
     return Vector3(actor->field_0x44, actor->field_0x54, actor->field_0x64);
 }
 
-static inline CVector3D Away(const Vector3& from, const UnkActor* actor) {
-    return CVector3D{from.x - actor->field_0x44, from.y - actor->field_0x54, from.z - actor->field_0x64};
+inline CVector3D Away_l101dec(const Vector3& from, const UnkActor* actor) {
+    const Vector3 to = Position(actor);
+    return CVector3D{from.x - to.x, from.y - to.y, from.z - to.z};
 }
 
 static inline Vector3 Forward(const Matrix44& m) { return Vector3(m.m[2], m.m[6], m.m[10]); }
@@ -283,8 +284,8 @@ static inline UnkArea_l101dec* SpawnArea(const UnkStepActor_l101dec* owner) {
     return nullptr;
 }
 
-static inline bool ReadBool(CBlackboard* blackboard, const base::global::CStrId& section, const base::global::CStrId& name,
-                            bool* out) {
+static inline bool ReadBool(CBlackboard* blackboard, const base::global::CStrId& section,
+                            const base::global::CStrId& name, bool* out) {
     CBlackboard::CSection* found = fn_7101047270(blackboard, section);
     return found && fn_710006d11c(found, &name, out);
 }
@@ -312,6 +313,9 @@ static inline bool Checked(bool passes, UnkStepState_l101dec* state, u32 reason)
     return false;
 }
 
+// Whether a check is passed over: the outcome is settled, or its parameter is off.
+static inline bool Skips(bool certain, bool gone, bool ok, bool wanted) { return (certain | (gone | !ok)) || !wanted; }
+
 void fn_7101101dec(UnkAI_l101c44* self, const UnkAIStateParams_l101c44* params_, bool flag, s32* state_, f32 dt) {
     UnkStepState_l101dec* state = reinterpret_cast<UnkStepState_l101dec*>(state_);
     state->reason = 15;
@@ -319,8 +323,8 @@ void fn_7101101dec(UnkAI_l101c44* self, const UnkAIStateParams_l101c44* params_,
     state->field_0x8 = false;
     state->field_0x9 = false;
 
-    bool forced_out = flag;
     bool gone = false;
+    bool forced_out = flag;
     bool certain = false;
     UnkActor* target = fn_7100d7c990(self->owner);
     if (!target) {
@@ -364,10 +368,10 @@ void fn_7101101dec(UnkAI_l101c44* self, const UnkAIStateParams_l101c44* params_,
     UnkStepAnimation_l101dec* animation = static_cast<UnkStepAnimation_l101dec*>(self->owner->field_0x218);
     Vector3 facing = animation ? animation->vtable->facing(animation)
                                : Forward(fn_710002614c(reinterpret_cast<const Matrix44*>(self->owner->field_0x38)));
-    const CVector3D away = Away(target_pos, self->owner);
+    const CVector3D away = Away_l101dec(target_pos, self->owner);
     const f32 along = Dot(away, Plain(facing));
     const bool in_front = !(along < -0.001f);
-    if (!gone && ok && !certain && params.field_0x18) {
+    if (!Skips(certain, gone, ok, params.field_0x18)) {
         ok = Checked(in_front, state, 4);
     }
     if (params.field_0x50 > 0.0f && params.field_0x54 > 0.0f) {
@@ -384,10 +388,10 @@ void fn_7101101dec(UnkAI_l101c44* self, const UnkAIStateParams_l101c44* params_,
             }
         }
     }
-    if (!gone && ok && !certain && params.field_0x37) {
+    if (!Skips(certain, gone, ok, params.field_0x37)) {
         ok = Checked(self->field_0x3f, state, 7);
     }
-    if (!gone && ok && !certain && params.keeps_to_area) {
+    if (!Skips(certain, gone, ok, params.keeps_to_area)) {
         UnkArea_l101dec* area;
         if (self->idle || self->field_0x3d || (self->alerted && self->settings->field_0x395))
             area = fn_7101102fd8(self);
@@ -397,7 +401,8 @@ void fn_7101101dec(UnkAI_l101c44* self, const UnkAIStateParams_l101c44* params_,
         if (self->field_0x112c > 0.0f && params.field_0x3a)
             own = self->field_0x112c < params.field_0x3c;
         UnkStepSpawn_l101dec* spawn = Spawn(self->owner);
-        if (!own && spawn && spawn->field_0x278 >= 0.0f)
+        const bool passes = own || !spawn;
+        if (!passes && spawn->field_0x278 >= 0.0f)
             own = state->time_inside > spawn->field_0x278;
         if (own)
             area = fn_7101102fd8(self);
@@ -406,7 +411,7 @@ void fn_7101101dec(UnkAI_l101c44* self, const UnkAIStateParams_l101c44* params_,
             ok = Checked(area->Contains(place), state, 8);
         }
     }
-    if (!gone && ok && !certain && params.field_0x2c) {
+    if (!Skips(certain, gone, ok, params.field_0x2c)) {
         u32 kind = params.field_0x30;
         if (kind == 0x7fffffff)
             kind = self->settings->field_0xc8;
@@ -427,9 +432,9 @@ void fn_7101101dec(UnkAI_l101c44* self, const UnkAIStateParams_l101c44* params_,
         ok = Checked(found, state, 5);
     }
     if (!gone && ok && !certain) {
-        ok = Checked(LengthSq(Away(target_pos, self->owner)) < params.range * params.range, state, 6);
+        ok = Checked(LengthSq(Away_l101dec(target_pos, self->owner)) < params.range * params.range, state, 6);
     }
-    if (!gone && ok && !certain && params.needs_sight) {
+    if (!Skips(certain, gone, ok, params.needs_sight)) {
         if (self->vf_0x448(params.sight_mode, &g_unk_7101647780, &g_unk_7101647780, 3, params.sight_parts, &target_pos,
                            nullptr)) {
             ok = true;
@@ -438,17 +443,17 @@ void fn_7101101dec(UnkAI_l101c44* self, const UnkAIStateParams_l101c44* params_,
             ok = false;
         }
     }
-    if (!gone && ok && !certain && params.field_0x1a) {
+    if (!Skips(certain, gone, ok, params.field_0x1a)) {
         ok = Checked(IsPartial(self->field_0x112c), state, 1);
     }
     ok = ok && Checked(!fn_7101053a7c(g_unk_7101d47310->field_0x1040), state, 0);
-    if (!gone && ok && !certain && params.field_0x1b) {
+    if (!Skips(certain, gone, ok, params.field_0x1b)) {
         ok = Checked(self->field_0x3e, state, 2);
     }
-    if (!gone && ok && !certain && params.field_0x1c) {
+    if (!Skips(certain, gone, ok, params.field_0x1c)) {
         ok = Checked(IsPartial(self->field_0x112c) || IsPartial(self->field_0x13d8), state, 3);
     }
-    if (!gone && ok && !certain && params.field_0x41) {
+    if (!Skips(certain, gone, ok, params.field_0x41)) {
         // The same, going through all of them.
         bool found = false;
         if (SubAreaManager()->current) {
@@ -465,11 +470,12 @@ void fn_7101101dec(UnkAI_l101c44* self, const UnkAIStateParams_l101c44* params_,
             ok = true;
         } else {
             state->reason = 13;
-            forced_out = forced_out || params.field_0x42;
+            if (params.field_0x42)
+                forced_out = true;
             ok = false;
         }
     }
-    if (!gone && ok && !certain && params.needs_path) {
+    if (!Skips(certain, gone, ok, params.needs_path)) {
         UnkOffsetScratch_b65a4 path;
         if (self->field_0x19c0 ||
             fn_7101103080(reinterpret_cast<UnkAIComponent_CAIComponent*>(self), &path, nullptr, nullptr)) {
@@ -490,8 +496,7 @@ void fn_7101101dec(UnkAI_l101c44* self, const UnkAIStateParams_l101c44* params_,
                 if (group && group->count) {
                     for (UnkStepMember_l101dec **it = group->members, **end = it + group->count; it != end; ++it) {
                         UnkStepMember_l101dec* member = *it;
-                        if (!member || !member->actor ||
-                            self->owner == reinterpret_cast<UnkActor*>(member->actor))
+                        if (!member || !member->actor || self->owner == reinterpret_cast<UnkActor*>(member->actor))
                             continue;
                         UnkAI_l101c44* ai = member->actor->ai;
                         if (!ai || reinterpret_cast<ReflectedObject*>(ai)->refl_GetDynamicClass() !=
@@ -526,8 +531,8 @@ void fn_7101101dec(UnkAI_l101c44* self, const UnkAIStateParams_l101c44* params_,
         if (!forced_out && !(self->field_0x112c >= 0.001f && self->field_0x112c <= 0.1f)) {
             bool held = false;
             if (!(ReadBool(&self->blackboard, g_unk_71726b7cb8, GameManagerIdTable().field_0x8e8, &held) && held)) {
-                if (!IsWithin(along < -0.001f ? params.reach_back : params.reach_front, away, self->owner) &&
-                    !self->idle) {
+                if (!(IsWithin(along < -0.001f ? params.reach_back : params.reach_front, away, self->owner) |
+                      self->idle)) {
                     const f32 time = fn_71011037bc(self, &params);
                     near = time > 0.0f && state->time_near < time;
                 }
