@@ -9,6 +9,7 @@
 #include "game/UnkActorDefKey_b43a3.h"
 #include "game/UnkActorDef_b43a3.h"
 #include "game/UnkActorEntry_b43a3.h"
+#include "game/UnkActorTable_b43a3.h"
 #include "game/UnkActorWithDef_b43a3.h"
 #include "types.h"
 
@@ -18,32 +19,6 @@ void fn_7100232a48(UnkActor341* self);
 void fn_7100232654(UnkActor341* actor, void* payload);
 
 typedef u32 AliasU32_b43a3;
-
-struct UnkActorNode_b43a3 {
-    UnkActorDefKey_b43a3* key;
-    u8 pad_0x8[0x8];
-    UnkActorEntry_b43a3* entries;  // 0x10
-    u32 entry_count;  // 0x18
-    u8 pad_0x1c[0x1c];
-    u32 active_count;  // 0x38
-    u8 pad_0x3c[0x14];
-    UnkActorNode_b43a3* next;  // 0x50
-
-    UnkActorEntry_b43a3* Find(const void* actor) {
-        for (UnkActorEntry_b43a3 *it = entries, *end = entries + entry_count; it != end; ++it) {
-            if (it->actor == actor)
-                return it;
-        }
-        return nullptr;
-    }
-};
-
-struct UnkActorTable_b43a3 {
-    u8 pad_0x0[0x10];
-    UnkActorNode_b43a3** buckets;  // 0x10
-    u32 count;  // 0x18
-    u32 bucket_count;  // 0x1c
-};
 
 bool fn_710119dd94(UnkActorTable_b43a3* self, UnkActorWithDef_b43a3* actor) {
     UnkActorDef_b43a3* def = actor->def;
