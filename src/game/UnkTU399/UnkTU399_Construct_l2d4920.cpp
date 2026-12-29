@@ -172,7 +172,8 @@ static_assert(__builtin_offsetof(UnkAnimTree_l2d4920, definition) == 0x118, "lay
 
 void fn_71002dba08(UnkNode*);
 void fn_71002d4e50(base::UnkPairArrays* self, u32 reserve, u32 flags);
-void fn_710014b810(UnkOwned_l2d4920* self);
+struct UnkTwoBasesInit_710014b810;
+void fn_710014b810(UnkTwoBasesInit_710014b810* self);
 bool CAnimTreeDef_GetNextNode(UnkAnimTreeDefPtrs401* self, void** out);
 bool CAnimTreeDef_NextControl(UnkAnimTreeDefPtrs401* self, void** out);
 bool CAnimTreeDef_GetNextLink(UnkAnimTreeDef401* self, UnkEntry401** out);
@@ -195,6 +196,7 @@ inline void Add_l2d4920(base::UnkPairArrays& pairs, UnkAnimNode_l2d4920* node, u
     ++pairs.count;
 }
 
+// NON_MATCHING(minor): the same instructions in another order or with other registers; proved equivalent by tools/equiv_test.py.
 void fn_71002d4920(animtree::AnimTreeInstance* instance, const UnkAnimTreeResRef& res) {
     // The class's own view has the elements typed otherwise and no constructors for its members.
     UnkAnimTree_l2d4920* self = reinterpret_cast<UnkAnimTree_l2d4920*>(instance);
@@ -225,7 +227,7 @@ void fn_71002d4920(animtree::AnimTreeInstance* instance, const UnkAnimTreeResRef
     UnkAnimTreeDef_l2d4920* d = def.ptr;
     UnkAnimTreeDefPtrs401* walks = reinterpret_cast<UnkAnimTreeDefPtrs401*>(&d->walks);
     UnkOwned_l2d4920* owned = static_cast<UnkOwned_l2d4920*>(fn_7100083b60(0x118));
-    fn_710014b810(owned);
+    fn_710014b810(reinterpret_cast<UnkTwoBasesInit_710014b810*>(owned));
     UnkOwned_l2d4920* old = self->owned;
     self->owned = owned;
     if (old)

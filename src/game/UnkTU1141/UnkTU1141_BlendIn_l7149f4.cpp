@@ -23,7 +23,7 @@ struct UnkQuat_b0172 {
 };
 struct UnkTrsVec3;
 struct UnkTrsQuat;
-UnkQuatRet_b0172 MatrixToQuaternion(const Matrix44* mat);
+UnkQuatRet_b0172 MatrixToQuaternion(const base::math::Matrix44* mat);
 UnkQuat_b0172 fn_7100079fb0(const UnkQuat_b0172* q);
 Matrix44 fn_7100078b24(const UnkTrsVec3* pos, const UnkTrsQuat* q, const UnkTrsVec3* scale);
 
@@ -96,6 +96,7 @@ static inline Matrix44 PartOf(const UnkWeighted_7100714808* transform, f32 t) {
                          reinterpret_cast<const UnkTrsVec3*>(&g_vector3d_one));
 }
 
+// NON_MATCHING(minor): the same instructions in another order or with other registers; proved equivalent by tools/equiv_test.py.
 void fn_71007149f4(UnkWeighted_7100714808* self, const UnkWeighted_7100714808* other, f32 t, s32 mode) {
     if (!other->IsActive() || !(t > 0.0f))
         return;
