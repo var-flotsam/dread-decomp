@@ -6,34 +6,19 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkCloneRecords.h"
 #include "base/global/CRntVector.h"
-#include "base/reflection/UnkReflCast.h"
 #include "game/CAbilityGhostAura.h"
+#include "game/UnkAnimationListenerView.h"
 #include "game/UnkTU1449.h"
+#include "game/UnkValueEventBase.h"
+#include "game/UnkVtableRecord_0x28.h"
 #include "game_s2/WeakHandle.h"
 
 #include "base/global/CStrId.h"
 #include "types.h"
 
-struct UnkListener_b0197 {
-    void** vtable;
-    u8 pad_0x8[0x10];
-    WeakHandle* link;  // 0x18
-};
-
 namespace {
 
-struct UnkEventBase_b0197 {
-    void* vtable;
-    u8 pad_0x8[0x10];
-    base::reflection::UnkReflValue field_0x18;
-
-    void DestroyBase(void** vt) {
-        vtable = vt + 2;
-        fn_71000a1c60(&field_0x18);
-    }
-};
-
-struct UnkSlots_b0197 : UnkEventBase_b0197 {
+struct UnkSlots_b0197 : UnkValueEventBase {
     void* slots[8];
 
     void Destroy(void** vt) {
@@ -49,37 +34,22 @@ struct UnkSlots_b0197 : UnkEventBase_b0197 {
     }
 };
 
-struct UnkRecord_b0197 {
-    void* vtable;
-    u8 pad_0x8[0x8];
-    void* field_0x10;
-    void* field_0x18;
-    u32 field_0x20;
-
-    void Destroy(void** vt) {
-        vtable = vt + 2;
-        field_0x10 = nullptr;
-        field_0x18 = nullptr;
-        field_0x20 = 0;
-    }
-};
-
 }  // namespace
 
-struct UnkEventHolder_b0197 : UnkEventBase_b0197 {
-    UnkRecord_b0197 field_0x30;
+struct UnkEventHolder_b0197 : UnkValueEventBase {
+    UnkVtableRecord_0x28 field_0x30;
     u8 pad_0x58[0x88];
     UnkSlots_b0197 field_0xe0;
     UnkSlots_b0197 field_0x150;
     UnkSlots_b0197 field_0x1c0;
     u8 pad_0x230[0x28];
-    UnkListener_b0197 listener_0x258;
+    UnkAnimationListenerView listener_0x258;
 };
 static_assert(__builtin_offsetof(UnkEventHolder_b0197, listener_0x258) == 0x258, "layout");
 
 static inline void Destroy_b0197(UnkEventHolder_b0197* self) {
     self->vtable = g_unk_7101a85bd8 + 2;
-    UnkListener_b0197* listener = &self->listener_0x258;
+    UnkAnimationListenerView* listener = &self->listener_0x258;
     listener->vtable = g_unk_7101a22d48 + 2;
     WeakHandle* link = listener->link;
     if (link) {

@@ -3,47 +3,32 @@
 // template of src/game/UnkStateMachineSetA6_b62.cpp, copied here; last state 2, "none" 3), then runs the unit's
 // own update (fn_7100aca57c).
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
-#include "base/UnkUpdatedStateMachine.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "base/UnkCountedArray.h"
 #include "game/UnkComponent.h"
+#include "game/UnkSmMachine_b61.h"
+#include "game/UnkSmState_b61.h"
 #include "types.h"
-
-struct UnkSmMachine_P5_b72 {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10();
-    virtual void vf_0x18();
-    virtual void vf_0x20(base::UnkUpdatedState* previous, base::UnkUpdatedState* next);
-    virtual void vf_0x28(base::UnkUpdatedState* current, base::UnkUpdatedState* next);
-
-    u64 field_0x8;
-    base::UnkUpdatedState* current;
-    base::UnkUpdatedState* previous;
-    base::UnkCountedArray<base::UnkUpdatedState*, 16> states;
-    u32 pending;
-    bool busy;
-};
 
 template <u32 Offset>
 struct UnkSmOwner_P5_b72 {
     u8 pad_0x0[Offset];
-    UnkSmMachine_P5_b72 machine;
+    UnkSmMachine_b61 machine;
 };
 
-static inline bool FindState_P5_b72(UnkSmMachine_P5_b72* self, u32 id, base::UnkUpdatedState*& out) {
+static inline bool FindState_P5_b72(UnkSmMachine_b61* self, u32 id, UnkSmState_b61*& out) {
     out = base::FindState(self->states, id);
     return out != nullptr;
 }
 
 // Switches to state `id` (the b59 "apply pending" body) and clears the pending id.
 template <u32 None>
-static inline void SwitchState_P5_b72(UnkSmMachine_P5_b72* self, u32 id,
-                                                                 base::UnkUpdatedState* current) {
+static inline void SwitchState_P5_b72(UnkSmMachine_b61* self, u32 id,
+                                                                 UnkSmState_b61* current) {
     if (!current || current->id != id) {
-        base::UnkUpdatedState* found;
-        base::UnkUpdatedState* next;
+        UnkSmState_b61* found;
+        UnkSmState_b61* next;
         u32 enter;
         if (FindState_P5_b72(self, id, found)) {
             next = found;
@@ -61,7 +46,7 @@ static inline void SwitchState_P5_b72(UnkSmMachine_P5_b72* self, u32 id,
         self->previous = self->current;
         self->current = found;
         if (enter) {
-            typedef void (*EnteredFn)(base::UnkUpdatedState*, s32);
+            typedef void (*EnteredFn)(UnkSmState_b61*, s32);
             s32 previous_id = self->previous ? self->previous->id : None;
             EnteredFn entered = (*reinterpret_cast<EnteredFn**>(found))[2];
             entered(next, previous_id);
@@ -73,7 +58,7 @@ done:
 }
 
 template <u32 Last, u32 None>
-static inline void RequestState_P5_b72(UnkSmMachine_P5_b72* self, u32 id) {
+static inline void RequestState_P5_b72(UnkSmMachine_b61* self, u32 id) {
     // Stored through a plain u32 pointer, as in the template's original.
     u32* pending = &self->pending;
     *pending = id;
@@ -107,7 +92,7 @@ struct UnkPropArg_P5_b72 {
 
 struct UnkWeightProp_P5_b72 {
     u8 pad_0x0[0x130];
-    UnkSmMachine_P5_b72 machine;
+    UnkSmMachine_b61 machine;
 };
 
 void fn_7100aca6e0(UnkWeightProp_P5_b72* self, UnkPropArg_P5_b72* arg) {

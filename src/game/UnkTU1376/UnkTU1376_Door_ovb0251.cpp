@@ -9,6 +9,7 @@
 #include <math.h>
 #include <new>
 
+#include "base/StateMachine.h"
 #include "base/UnkCloneHelpers.h"
 #include "base/UnkDestructors.h"
 #include "base/CountedRef.h"
@@ -33,6 +34,7 @@
 #include "game/UnkDoorHolder_b0251.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkGuiRoot.h"
+#include "game/UnkPropertyValue.h"
 #include "game/UnkSlots.h"
 #include "game/UnkStruct_71727313a4.h"
 #include "game/UnkTU1376.h"
@@ -84,14 +86,6 @@ static inline void ResolveHandle_b0251(UnkDoorSlot_b0251* slot) {
     }
 }
 
-struct UnkDoorNameValue_b0251 {
-    union {
-        CStrId id;
-        UnkPropertyName name;
-    };
-    u64 field_0x8;
-};
-
 static inline void SetSectionBool_b0251(CBlackboard* blackboard, const CStrId& section, UnkPropertyName* name,
                                         bool* value) {
     if (CBlackboard::CSection* s = fn_71010472e0(blackboard, section)) {
@@ -109,29 +103,20 @@ struct UnkDoorOwner_b0251 : UnkWeakTarget {
     u8 field_0x1b4;
 };
 
-struct UnkDoorState_b0251 {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10(s32 previous);
-    virtual void vf_0x18(s32 next);
-    u64 field_0x8;
-    s32 id;
-};
-
 // The state machine at +0x420 of a door (as in src/game/CDoorLifeComponent.cpp).
-typedef UnkDoorState_b0251* __attribute__((aligned(4))) UnkDoorStatePtr_b0251;
+typedef base::State* __attribute__((aligned(4))) UnkDoorStatePtr_b0251;
 
 struct UnkDoorMachine_b0251 {
     virtual void vf_0x0();
     virtual void vf_0x8();
     virtual void vf_0x10();
     virtual void vf_0x18();
-    virtual void vf_0x20(UnkDoorState_b0251* previous, UnkDoorState_b0251* next);
-    virtual void vf_0x28(UnkDoorState_b0251* current, UnkDoorState_b0251* next);
+    virtual void vf_0x20(base::State* previous, base::State* next);
+    virtual void vf_0x28(base::State* current, base::State* next);
 
     u64 field_0x8;
-    UnkDoorState_b0251* current;
-    UnkDoorState_b0251* previous;
+    base::State* current;
+    base::State* previous;
     u32 count;
     UnkDoorStatePtr_b0251 states[16];
     s32 pending;
@@ -216,14 +201,14 @@ struct UnkDoorOpen_b0251 {
     u32 field_0x64c;
     u32 field_0x650;
     u8 pad_0x654[0x670 - 0x654];
-    UnkDoorNameValue_b0251* values;
+    UnkPropertyValue* values;
     u64* keys;
     u32 count;
     u8 pad_0x684[0xbd8 - 0x684];
     UnkBreakablePart* parts;
     u32 part_count;
 
-    UnkDoorNameValue_b0251* Find(const UnkProperty& property) {
+    UnkPropertyValue* Find(const UnkProperty& property) {
         u64 index = 0;
         u32 n = count;
         if (n) {
@@ -260,7 +245,7 @@ void DisableDoorVignettesAndNotifyDoorOpened(UnkDoorLock* door) {
     CBlackboard* blackboard = &manager->field_0x968;
     {
         CStrId section_id = fn_71011a2fbc(manager->field_0x608);
-        UnkDoorNameValue_b0251* name = self->Find(g_unk_71727310c0);
+        UnkPropertyValue* name = self->Find(g_unk_71727310c0);
         bool value = true;
         SetSectionBool_b0251(blackboard, section_id, &name->name, &value);
     }
@@ -347,7 +332,7 @@ struct UnkDoorHandles_b0251 {
     u8 pad_0x3c8[8];
     UnkDoorSlot_b0251 b;
     u8 pad_0x408[0x430 - 0x408];
-    UnkDoorState_b0251* current;
+    base::State* current;
     u8 pad_0x438[0xa14 - 0x438];
     u32 field_0xa14;
 };
@@ -379,7 +364,7 @@ bool fn_71008d1c50(UnkDoorHandles_b0251* self, void* target) {
     } else if (!a) {
         return false;
     }
-    UnkDoorState_b0251* current = self->current;
+    base::State* current = self->current;
     fn_71008d1944(reinterpret_cast<UnkDoor_b0251*>(self), current && current->id == 1);
     self->field_0xa14 = 0;
     return false;
@@ -444,7 +429,7 @@ struct UnkDoorNotify_b0251 {
     u8 pad_0x4d0[0x624 - 0x4d0];
     f32 field_0x624;
     u8 pad_0x628[0x670 - 0x628];
-    UnkDoorNameValue_b0251* values;
+    UnkPropertyValue* values;
     u64* keys;
     u32 count;
     u8 pad_0x684[0x6ac - 0x684];
@@ -497,7 +482,7 @@ bool fn_71008d564c(UnkDoorLock* door, u32 value, const CStrId* id) {
                     break;
             }
         }
-        UnkDoorNameValue_b0251* name = &self->values[i];
+        UnkPropertyValue* name = &self->values[i];
         if (CBlackboard::CSection* s = fn_71010472e0(blackboard, section_id)) {
             if (!blackboard->field_0xe8) {
                 UnkTypedValue tv;

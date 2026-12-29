@@ -3,6 +3,7 @@
 // owner's facing; it is marked (+0xc8) and, for a charged shot, gets the charged (or elite) damage name and
 // tunable value.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "base/math/CVector.h"
 #include "base/math/Matrix44.h"
 #include "base/global/CStrId.h"
 #include "game/CCharClassAttackComponent.h"
@@ -55,12 +56,6 @@ struct UnkRobotSoldierDamageTunable_l4712bc {
     f32 damage_charged_elite;  // 0xec
 };
 
-struct UnkRobotSoldierDir_l4712bc {
-    f32 x;
-    f32 y;
-    f32 z;
-};
-
 void CChozoRobotSoldierAIComponent_ApplyChargedCannonShotDamageToRequest(UnkRobotSoldierAI_l4712bc* self, void* arg, UnkRobotSoldierRequest_l4712bc* request) {
     fn_7101105c90(reinterpret_cast<UnkKraidAI2*>(self), arg, reinterpret_cast<UnkKraidRequest*>(request));
     if (UnkRobotSoldierTarget_l4712bc* targeting = self->owner->targeting) {
@@ -71,7 +66,7 @@ void CChozoRobotSoldierAIComponent_ApplyChargedCannonShotDamageToRequest(UnkRobo
             f32 x = m.m[2];
             f32 y = m.m[6];
             f32 z = m.m[10];
-            UnkRobotSoldierDir_l4712bc dir = {x, y, z};
+            base::math::CVector3D dir = {x, y, z};
             fn_710007b444(&request->dir_x, reinterpret_cast<const UnkVec3*>(&dir));
             request->dir_y = 1.0f;
         }

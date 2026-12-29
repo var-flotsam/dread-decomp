@@ -3,6 +3,7 @@
 // reference and destroys its values, then the base destructor (fn_71007d70d8).
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/ErasedValueVector.h"
+#include "base/RefCounted.h"
 #include "base/global/CRntVector.h"
 #include "game/CAbilityGhostAura.h"
 #include "game/CEmmyWakeUpComponent.h"
@@ -14,42 +15,26 @@ template <u32 IdOffset>
 struct UnkActivatable_b44a2;
 void fn_71007d70d8(UnkActivatable_b44a2<0x48>* self);  // the activatable component's destructor
 
-// A counted link to the object a listener is registered with.
-struct UnkWakeUpLink_b0129 {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void Release();  // 0x10
-    u32 ref_count;
-    UnkWeakTarget* owner;  // 0x10
-};
-
 // The listener: it unregisters from the link's owner and drops the link.
 struct UnkWakeUpListener_b0129 {
     void** vtable;
     u8 pad_0x8[0x10];
-    UnkWakeUpLink_b0129* link;  // 0x18
+    WeakHandle* link;           // 0x18: link to the object the listener is registered with
 
     ~UnkWakeUpListener_b0129() {
         vtable = g_unk_7101a22d48 + 2;
-        UnkWakeUpLink_b0129* l = link;
+        WeakHandle* l = link;
         if (!l)
             return;
-        if (UnkWeakTarget* owner = l->owner) {
+        if (UnkWeakTarget* owner = l->target) {
             fn_710117b3f0(owner, this);
             l = link;
             if (!l)
                 return;
         }
         if (--l->ref_count == 0)
-            l->Release();
+            l->vf_0x10();
     }
-};
-
-struct UnkWakeUpRef_b0129 {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void Release();  // 0x10
-    s32 ref_count;
 };
 
 // A callback set (the array of type-erased values) with a counted reference.
@@ -57,13 +42,13 @@ struct UnkWakeUpCallbacks_b0129 {
     void** vtable;
     OwnedErasedValueVector values;  // 0x8
     u32 field_0x30;
-    UnkWakeUpRef_b0129* ref;  // 0x38
+    base::RefCounted* ref;    // 0x38
 
     ~UnkWakeUpCallbacks_b0129() {
         vtable = g_unk_7101a20950 + 2;
-        if (UnkWakeUpRef_b0129* r = ref) {
+        if (base::RefCounted* r = ref) {
             if (--r->ref_count == 0)
-                r->Release();
+                r->Delete();
         }
         vtable = g_unk_7101a20998 + 2;
     }

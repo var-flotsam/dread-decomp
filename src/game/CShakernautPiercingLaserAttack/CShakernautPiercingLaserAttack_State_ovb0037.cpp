@@ -16,6 +16,7 @@
 #include "game/CShakernautAIComponent.h"
 #include "game/CShakernautPiercingLaserAttack.h"
 #include "game/UnkActor.h"
+#include "game/UnkAttackComponent.h"
 #include "game/UnkShakernautAI_l6a6eac.h"
 #include "types.h"
 
@@ -68,17 +69,11 @@ using base::math::CVector2D;
 
 struct UnkCommanderPlayer_b67a2;
 
-struct UnkShakernautPlayer_ovb0037 {
-    void** vtable;
-
-    void vf_0x178() { reinterpret_cast<void (*)(UnkShakernautPlayer_ovb0037*)>(vtable[0x178 / 8])(this); }
-};
-
 struct UnkShakernautOwner_ovb0037 {
     u8 pad_0x0[0x240];
     base::reflection::ReflectedObject* ai;  // 0x240
     u8 pad_0x248[0x30];
-    UnkShakernautPlayer_ovb0037* player;  // 0x278
+    UnkAttackComponent* player;           // 0x278
 };
 
 struct UnkShakernautLaserAttack_ovb0037 {

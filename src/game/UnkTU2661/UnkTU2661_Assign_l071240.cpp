@@ -8,6 +8,7 @@
 #include "base/global/CRntVector.h"
 #include "game/UnkBufferStringPool.h"
 #include "base/snd/SoundHandle.h"
+#include "game/UnkSpitVec3_3f3e04.h"
 #include "game_s2/WeakHandle.h"
 #include "types.h"
 
@@ -93,20 +94,6 @@ struct UnkCutsceneName_l071240 : UnkBufferString<0x80, g_unk_7101a1b750> {
     }
 };
 
-// A vector copied a component at a time.
-struct UnkVec3_l071240 {
-    f32 x;
-    f32 y;
-    f32 z;
-
-    UnkVec3_l071240& operator=(const UnkVec3_l071240& other) {
-        x = other.x;
-        y = other.y;
-        z = other.z;
-        return *this;
-    }
-};
-
 // A weak reference: assigning takes the weak handle of what the other one refers to.
 struct UnkWeakRef_l071240 {
     WeakHandle* handle;
@@ -142,7 +129,7 @@ struct UnkCutsceneStream_l071240 : UnkCountedMedia_l071240 {
     f32 field_0x4c8;
     bool field_0x4cc;
     bool field_0x4cd;
-    UnkVec3_l071240 field_0x4d0;
+    UnkSpitVec3_3f3e04 field_0x4d0;
     bool field_0x4dc;
     f32 field_0x4e0;
     f32 field_0x4e4;
@@ -156,8 +143,8 @@ struct UnkCutsceneStream_l071240 : UnkCountedMedia_l071240 {
     bool field_0x503;
     bool field_0x504;
     bool field_0x505;
-    UnkVec3_l071240 field_0x508;
-    UnkVec3_l071240 field_0x514;
+    UnkSpitVec3_3f3e04 field_0x508;
+    UnkSpitVec3_3f3e04 field_0x514;
     bool field_0x520;
     bool field_0x521;
     bool field_0x522;

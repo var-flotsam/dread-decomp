@@ -10,7 +10,10 @@
 #include "base/reflection/UnkReflCast.h"
 #include "game/CAbilityGhostAura.h"
 #include "game/CCollisionComponent.h"
+#include "game/UnkBvhBox.h"
+#include "game/UnkCollisionRecordView.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkShapeTestResult.h"
 #include "game/UnkSonarBounds_la0fbd8.h"
 #include "game/UnkTU2509.h"
 #include "game/UnkTU2553.h"
@@ -19,13 +22,6 @@
 #include "game/logic/collision/UnkColliderResult.h"
 #include "types.h"
 
-struct UnkCollisionShape_l864374;
-struct UnkCollisionRecord_l864374 {
-    u8 unk_0x0[0x18];
-    bool dirty;  // 0x18
-    u8 unk_0x19[0xf];
-    UnkCollisionShape_l864374* object;  // 0x28
-};
 struct UnkCollisionContainer_l864374;
 
 // The records fn_7100864374 fills (a shared scratch vector).
@@ -54,37 +50,24 @@ struct UnkTriggerContact_la47f08 {
           field_0x24(0), field_0x28(0), field_0x2c(0), field_0x30(0), field_0x34(0) {}
 };
 
-struct UnkTriggerBox_la47f08 {
-    f32 min_x;
-    f32 min_y;
-    f32 max_x;
-    f32 max_y;
-};
-
-static inline bool Overlaps(const UnkTriggerBox_la47f08& a, const UnkTriggerBox_la47f08& b) {
-    if (!(b.max_x >= a.min_x))
+static inline bool Overlaps(const UnkBvhBox& a, const UnkBvhBox& b) {
+    if (!(b.maxX >= a.minX))
         return false;
-    f32 top = b.max_y;
-    f32 left = b.min_x;
-    f32 bottom = b.min_y;
-    return (bottom <= a.max_y) & ((top >= a.min_y) & (left <= a.max_x));
+    f32 top = b.maxY;
+    f32 left = b.minX;
+    f32 bottom = b.minY;
+    return (bottom <= a.maxY) & ((top >= a.minY) & (left <= a.maxX));
 }
 
-// The two answers of a shape test, as the bits of its result.
-struct UnkTriggerHit_la47f08 {
-    bool hit : 1;
-    bool stop : 1;
-};
-
 static inline bool IsHit(const UnkColliderResult& result) {
-    return reinterpret_cast<const UnkTriggerHit_la47f08&>(result).hit;
+    return reinterpret_cast<const UnkShapeTestResult&>(result).hit;
 }
 
 // A shape with its bounding box, brought up to date (vf_0x98) when it is stale.
 struct UnkTriggerShape_la47f08 {
     void** vtable;
     u8 pad_0x8[0x38];
-    UnkTriggerBox_la47f08 box;  // 0x40
+    UnkBvhBox box;  // 0x40
     u8 pad_0x50[0x10];
     bool stale;  // 0x60
     u8 pad_0x61[0xf7];
@@ -92,7 +75,7 @@ struct UnkTriggerShape_la47f08 {
 
     u32 Mask() { return reinterpret_cast<u32 (*)(UnkTriggerShape_la47f08*)>(vtable[0x58 / 8])(this); }
 
-    const UnkTriggerBox_la47f08& Bounds() {
+    const UnkBvhBox& Bounds() {
         if (stale)
             reinterpret_cast<void (*)(UnkTriggerShape_la47f08*)>(vtable[0x98 / 8])(this);
         return box;
@@ -217,7 +200,7 @@ static inline void CollectPlayer(UnkTrigger_la47f08* self, UnkTriggerEntity_la47
         CollectShapes(player->collision, mask);
         for (UnkCollisionRecord_l864374** it = g_unk_717274ac30.begin(); it != g_unk_717274ac30.end(); ++it) {
             UnkTriggerShape_la47f08* other = reinterpret_cast<UnkTriggerShape_la47f08*>((*it)->object);
-            UnkTriggerBox_la47f08 a = self->collider->Bounds();
+            UnkBvhBox a = self->collider->Bounds();
             if (!Overlaps(a, other->Bounds()))
                 continue;
             UnkTriggerContact_la47f08 contact;
@@ -246,7 +229,7 @@ static inline void CollectPlayerInScene(UnkTrigger_la47f08* self, UnkTriggerEnti
         CollectShapes(player->collision, mask);
         for (UnkCollisionRecord_l864374** it = g_unk_717274ac30.begin(); it != g_unk_717274ac30.end(); ++it) {
             UnkTriggerShape_la47f08* other = reinterpret_cast<UnkTriggerShape_la47f08*>((*it)->object);
-            UnkTriggerBox_la47f08 a = self->collider->Bounds();
+            UnkBvhBox a = self->collider->Bounds();
             if (!Overlaps(a, other->Bounds()))
                 continue;
             UnkTriggerContact_la47f08 contact;
@@ -274,7 +257,7 @@ static inline void CollectEntity(UnkTrigger_la47f08* self, UnkTriggerEntity_la47
     CollectShapes(collision, mask);
     for (UnkCollisionRecord_l864374** it = g_unk_717274ac30.begin(); it != g_unk_717274ac30.end(); ++it) {
         UnkTriggerShape_la47f08* other = reinterpret_cast<UnkTriggerShape_la47f08*>((*it)->object);
-        UnkTriggerBox_la47f08 a = self->collider->Bounds();
+        UnkBvhBox a = self->collider->Bounds();
         if (!Overlaps(a, other->Bounds()))
             continue;
         UnkTriggerContact_la47f08 contact;
@@ -290,8 +273,8 @@ static inline void CollectEntity(UnkTrigger_la47f08* self, UnkTriggerEntity_la47
 
 // The box of the entity's shapes on the trigger's layer, which `mask` becomes, or of those in `mask` when the layer
 // has none.
-static inline UnkTriggerBox_la47f08 EntityBounds(UnkTrigger_la47f08* self, UnkCollisionContainer_l864374* collision,
-                                                 u32& mask) {
+static inline UnkBvhBox EntityBounds(UnkTrigger_la47f08* self, UnkCollisionContainer_l864374* collision,
+                                     u32& mask) {
     if (self->layer != 0) {
         UnkSonarBounds_la0fbd8 box = fn_71008653c0(collision, self->layer, 0);
         if (box.max_x >= box.min_x && box.max_y >= box.min_y) {
@@ -336,9 +319,9 @@ void fn_7100a47f08(UnkTrigger_la47f08* self, UnkTriggerOverlapList_la47f08* out)
         if (!collision || !self->Accepts(entity))
             continue;
         u32 mask = self->collider->Mask() ? self->collider->Mask() : 0x7fffffff;
-        UnkTriggerBox_la47f08 box = EntityBounds(self, collision, mask);
-        const UnkTriggerBox_la47f08& own = self->collider->Bounds();
-        if (box.max_x >= own.min_x && box.min_y <= own.max_y && box.max_y >= own.min_y && box.min_x <= own.max_x)
+        UnkBvhBox box = EntityBounds(self, collision, mask);
+        const UnkBvhBox& own = self->collider->Bounds();
+        if (box.maxX >= own.minX && box.minY <= own.maxY && box.maxY >= own.minY && box.minX <= own.maxX)
             CollectEntity(self, entity, collision, mask, out);
     }
 }

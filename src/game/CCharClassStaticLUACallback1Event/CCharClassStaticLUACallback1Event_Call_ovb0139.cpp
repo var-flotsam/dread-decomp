@@ -7,30 +7,19 @@
 
 #include "base/UnkAtExit.h"
 #include "base/UnkDestructors.h"
-#include "base/global/CFilePathStrId.h"
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"
+#include "base/global/StringPool.h"
 #include "game/UnkTU0.h"
 #include "types.h"
 
-using base::global::CRntString;
 using base::global::StrIdBase;
 
 extern "C" int __cxa_guard_acquire(u64* guard);
 extern "C" void __cxa_guard_release(u64* guard);
 
-// A string id's pooled data: its text at +0x10 and a count of reads at +0x44.
-struct UnkLuaIdData_ovb0139 {
-    u8 pad_0x0[0x10];
-    CRntString text;
-    u8 pad_0x40[0x4];
-    s32 reads;
-};
-
 struct UnkLuaId_ovb0139 {
     base::global::StringPoolEntry* data;
-
-    UnkLuaIdData_ovb0139* Data() const { return reinterpret_cast<UnkLuaIdData_ovb0139*>(data); }
 };
 
 // The function-local id "true" and its guard.
@@ -53,21 +42,21 @@ static inline UnkLuaId_ovb0139& TrueId() {
 }
 
 static inline const char* Text(UnkLuaId_ovb0139& id) {
-    ++id.Data()->reads;
-    return id.Data()->text.data ? id.Data()->text.data : g_empty_text;
+    ++id.data->reads;
+    return id.data->string.data ? id.data->string.data : g_empty_text;
 }
 
 // Whether the id's text contains the key's (false for the empty id).
 static inline bool Contains(UnkLuaId_ovb0139& id, UnkLuaId_ovb0139& key) {
-    ++key.Data()->reads;
-    const char* k = key.Data()->text.data;
-    ++id.Data()->reads;
-    return id.data != &g_string_pool->empty && CRntString_Contains(&id.Data()->text, k);
+    ++key.data->reads;
+    const char* k = key.data->string.data;
+    ++id.data->reads;
+    return id.data != &g_string_pool->empty && CRntString_Contains(&id.data->string, k);
 }
 // Whether the id's text contains a literal (false for the empty id).
 static inline bool ContainsText(UnkLuaId_ovb0139& id, const char* key) {
-    ++id.Data()->reads;
-    return id.data != &g_string_pool->empty && CRntString_Contains(&id.Data()->text, key);
+    ++id.data->reads;
+    return id.data != &g_string_pool->empty && CRntString_Contains(&id.data->string, key);
 }
 
 struct UnkLuaCallback1Event_ovb0139 {

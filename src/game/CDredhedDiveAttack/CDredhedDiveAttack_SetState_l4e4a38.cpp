@@ -14,6 +14,7 @@
 #include "game/UnkCollisionRecord.h"
 #include "game/UnkShakernautId.h"
 #include "game/UnkTU2702.h"
+#include "game/behaviortree/UnkOptVec3_l5a5b98.h"
 #include "game_s2/UnkParams.h"
 #include "types.h"
 
@@ -100,16 +101,10 @@ struct UnkDiveMode_l4e4a38 {
     UnkDiveMode_l4e4a38(const UnkDiveMode_l4e4a38& o) : value(o.value) {}
 };
 
-// A direction that may be unset: three floats and a flag, cleared as 13 bytes.
-struct UnkDiveOptDir_l4e4a38 {
-    Vector3 value;
-    bool set;
-};
-
 // The kind-5 parameter block (game_s2/UnkParams.h) with its direction.
 struct UnkDiveParams_l4e4a38 {
     void** vtable;
-    UnkDiveOptDir_l4e4a38 dir;  // 0x8
+    UnkOptVec3_l5a5b98 dir;  // 0x8
     u32 field_0x18;
     bool field_0x1c;
     u64 field_0x20;
@@ -138,7 +133,7 @@ struct UnkDiveParams_l4e4a38 {
 
     void SetDirection(const Vector3& direction) {
         dir.value = direction;
-        dir.set = true;
+        dir.has = true;
     }
 };
 static_assert(__builtin_offsetof(UnkDiveParams_l4e4a38, field_0x3d) == 0x3d, "layout");

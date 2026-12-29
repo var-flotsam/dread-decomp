@@ -1,13 +1,12 @@
 // behaviortree::CCanAttackCondition's unit (tools/tu_map.py): whether the actor can attack its target with
 // the named attack (or the AI's current one, or one the AI picks).
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
-#include "base/UnkVtableList.h"
 #include "base/math/CVector.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "game/CAttack.h"
 #include "game/UnkActor.h"
 #include "game/UnkAnimationComponent.h"
-#include "game/UnkQueryNode_l696088.h"
+#include "game/UnkQueryNodeList.h"
 #include "game/UnkQueryRef_l696088.h"
 #include "game/UnkTU2702.h"
 #include "game/UnkTU394.h"
@@ -19,22 +18,6 @@ struct UnkScorpiusAI_b69a4;
 struct UnkAIAttackComponent4_ovb0050;
 struct UnkGoliathXSlamAttack_b58a3;
 
-// A list of nodes freed through the allocator.
-struct UnkQueryNodeList_l397cd8 : base::UnkVtableList<void> {
-    ~UnkQueryNodeList_l397cd8() {
-        vtable = g_unk_7101a21540 + 0x10;
-        UnkQueryNode_l696088* n = static_cast<UnkQueryNode_l696088*>(head);
-        while (n) {
-            UnkQueryNode_l696088* next = n->next;
-            allocator->Free(n);
-            n = next;
-        }
-        count = 0;
-        head = nullptr;
-        tail = nullptr;
-    }
-};
-
 // The query an attack check takes: built by fn_71002c6f80 from the actor and the parameters.
 struct UnkAttackQuery_l397cd8 {
     UnkQueryRef_l696088 ref;
@@ -43,7 +26,7 @@ struct UnkAttackQuery_l397cd8 {
     u8 pad_0x10[0x9];
     bool field_0x19;
     u8 pad_0x1a[0xe];
-    UnkQueryNodeList_l397cd8 nodes;  // 0x28
+    UnkQueryNodeList nodes;  // 0x28
 
     UnkAttackQuery_l397cd8(UnkActor* actor, void* params) {
         fn_71002c6f80(reinterpret_cast<UnkAttackQuery_ovb0115*>(this), actor, params);

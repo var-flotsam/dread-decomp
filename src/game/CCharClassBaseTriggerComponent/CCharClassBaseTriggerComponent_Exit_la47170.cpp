@@ -3,6 +3,7 @@
 // last entry of the list (+0xa8) is moved into the entry's place.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
+#include "game/UnkBaseTriggerWeakRecord.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTU2553.h"
 #include "game_s2/WeakHandle.h"
@@ -11,19 +12,6 @@
 #include <new>
 
 using base::global::CStrId;
-
-// A weak reference and three words after it (the same record as CTriggerComponent's, in
-// src/game/CTriggerComponent/CTriggerComponent_WeakRecord_ovb0067.cpp).
-struct UnkBaseTriggerWeakRecord {
-    WeakHandle* handle;
-    u32 field_0x8;
-    u32 field_0xc;
-    u32 field_0x10;
-
-    // The copy-assignment, out of line (fn_7100a495e4): the handle of the other's target is taken
-    // (created on first use) unless both are the same record.
-    UnkBaseTriggerWeakRecord& operator=(const UnkBaseTriggerWeakRecord& other) asm("fn_7100a495e4");
-};
 
 struct UnkTriggerInfo_la47170 {
     u32 field_0x0;

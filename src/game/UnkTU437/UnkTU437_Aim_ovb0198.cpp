@@ -696,12 +696,6 @@ static_assert(__builtin_offsetof(UnkAimTargets_ovb0198s, filter) == 0x1210, "lay
 
 void fn_7100354e10(UnkAimTarget* begin, UnkAimTarget* position, const UnkAimFilterWords_ovb0198s* key);
 
-struct UnkAimAddResult_ovb0198s {
-    s32 code;
-    UnkAimAddResult_ovb0198s(s32 c) : code(c) {}
-    UnkAimAddResult_ovb0198s(const UnkAimAddResult_ovb0198s& other) : code(other.code) {}
-};
-
 // Sorts the list after the result has been built.
 struct UnkAimSortOnExit_ovb0198s {
     UnkAimTargets_ovb0198s* targets;
@@ -762,14 +756,8 @@ struct UnkRecordList_ovb0198 {
 };
 #pragma pack(pop)
 
-struct UnkAddResult_ovb0198 {
-    s32 code;
-    UnkAddResult_ovb0198(s32 c) : code(c) {}
-    UnkAddResult_ovb0198(const UnkAddResult_ovb0198& other) : code(other.code) {}
-};
-
 template <int N>
-static inline UnkAddResult_ovb0198 AddDefault(UnkRecordList_ovb0198<N>* self) {
+static inline UnkVisitResult_b0040 AddDefault(UnkRecordList_ovb0198<N>* self) {
     u32 n = self->array.count;
     s32 free = N - (s32)n;
     // Keeps the free-slot count as a separate subtraction.
@@ -782,10 +770,10 @@ static inline UnkAddResult_ovb0198 AddDefault(UnkRecordList_ovb0198<N>* self) {
         asm("" : "+r"(free));
         bool last = free == 1;
         self->array.count = grown;
-        return UnkAddResult_ovb0198(last ? 3 : 1);
+        return UnkVisitResult_b0040(last ? 3 : 1);
     }
-    return UnkAddResult_ovb0198(2);
+    return UnkVisitResult_b0040(2);
 }
 
-UnkAddResult_ovb0198 fn_7100353a40(UnkRecordList_ovb0198<0x40>* self) { return AddDefault(self); }
-UnkAddResult_ovb0198 fn_7100353b74(UnkRecordList_ovb0198<0x80>* self) { return AddDefault(self); }
+UnkVisitResult_b0040 fn_7100353a40(UnkRecordList_ovb0198<0x40>* self) { return AddDefault(self); }
+UnkVisitResult_b0040 fn_7100353b74(UnkRecordList_ovb0198<0x80>* self) { return AddDefault(self); }

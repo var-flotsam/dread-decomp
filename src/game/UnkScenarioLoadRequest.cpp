@@ -4,23 +4,15 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "base/global/CRntString.h"
-#include "game/CGameManager/CTunableGameManager.h"
+#include "game/UnkClearedPtrList.h"
 #include "game/UnkPtrListNode.h"
 #include "game/UnkTU2622.h"
 #include "types.h"
-#include "base/UnkVtableList.h"
 
 using base::global::CRntString;
 
-// A list of pointers in allocated nodes (src/game/CGameManager.cpp's UnkPtrList, as this unit
-// reads it).
+// A list of pointers in allocated nodes (game/UnkPtrList.h), which this unit reads as an UnkClearedPtrList.
 struct UnkPtrList;
-struct UnkRequestList : base::UnkVtableList<UnkPtrListNode> {
-    ~UnkRequestList() {
-        vtable = reinterpret_cast<void**>(g_unk_7101aa9ac0 + 0x10);
-        Clear();
-    }
-};
 
 // One request (0x208 bytes): the scenario's strings and the blackboards it is given.
 struct UnkScenarioLoadEntry {
@@ -29,7 +21,7 @@ struct UnkScenarioLoadEntry {
     CRntString project;   // 0x60
     CRntString s2;        // 0x90
     CRntString s3;        // 0xc0
-    UnkRequestList blackboards;  // 0xf0
+    UnkClearedPtrList blackboards;  // 0xf0
     CRntString c;         // 0x120
     u8 unk_0x150[0x88];
     CRntString field_0x1d8;
@@ -53,7 +45,7 @@ UnkScenarioLoadEntry* fn_7100fc77b0(base::global::CRntVector<UnkScenarioLoadEntr
 // Copies the blackboard list into the entry's own list, which is cleared first.
 static inline void CopyBlackboards(UnkScenarioLoadEntry* e, UnkPtrList* blackboards) {
     e->blackboards.Clear();
-    for (const UnkPtrListNode* n = reinterpret_cast<const UnkRequestList*>(blackboards)->head; n; n = n->next) {
+    for (const UnkPtrListNode* n = reinterpret_cast<const UnkClearedPtrList*>(blackboards)->head; n; n = n->next) {
         auto* node = static_cast<UnkPtrListNode*>(
             e->blackboards.allocator->Allocate(sizeof(UnkPtrListNode), 8, e->blackboards.flags));
         if (!node)

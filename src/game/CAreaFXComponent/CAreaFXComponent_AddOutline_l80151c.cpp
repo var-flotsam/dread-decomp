@@ -11,6 +11,7 @@
 #include "game/UnkTU108.h"
 #include "game/UnkTileOutline.h"
 #include "game/logic/collision/CPolygonCollectionShape.h"
+#include "game/logic/collision/UnkPolygonShape_ee29a0.h"
 #include "types.h"
 
 using base::global::CStrId;
@@ -18,17 +19,9 @@ using base::global::CStrId;
 struct UnkTileOutlines;
 struct UnkVec3_71003e6530;
 
-// The shape a layer entry draws; kind 16 is an outline list.
-struct UnkShape_l80151c {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10();
-    virtual s32 vf_0x18();
-};
-
 struct UnkEntry_l80151c {
     u8 pad_0x0[0x158];
-    UnkShape_l80151c* field_0x158;
+    UnkShape_ee29a0* field_0x158;  // the shape the entry draws; kind 16 is an outline list
 };
 
 struct UnkLayer_l80151c;
@@ -76,19 +69,19 @@ static inline void AddCorner_l80151c(UnkTileOutline* outline, const UnkCorner_l8
 }
 
 // Adds an entry named after the given id and returns its outline list, if it has one.
-static inline UnkShape_l80151c* AddShape_l80151c(UnkLayer_l80151c* layer, const u64* name, u32 mask) {
+static inline UnkShape_ee29a0* AddShape_l80151c(UnkLayer_l80151c* layer, const u64* name, u32 mask) {
     UnkGameManagerIdTable& table = GameManagerIdTable();
     UnkEntry_l80151c* entry =
         layer->vtbl->vf_0x168(layer, reinterpret_cast<const CStrId*>(name), &g_unk_7172721530, &g_empty_str_id,
                               &table.field_0x1f98, mask, false, true,
                               nullptr, -1, nullptr, -1, nullptr, -1, false, false, true);
-    UnkShape_l80151c* shape = entry->field_0x158;
-    if (shape != nullptr && shape->vf_0x18() != 16)
+    UnkShape_ee29a0* shape = entry->field_0x158;
+    if (shape != nullptr && shape->Kind() != 16)
         shape = nullptr;
     return shape;
 }
 
-static inline void Submit_l80151c(UnkShape_l80151c* shape, UnkTileOutline* outline) {
+static inline void Submit_l80151c(UnkShape_ee29a0* shape, UnkTileOutline* outline) {
     fn_7100119f98(outline, true);
     fn_7100d62e04(reinterpret_cast<UnkTileOutlines*>(shape), outline);
 }
@@ -109,7 +102,7 @@ void fn_710080151c(UnkAreaFX_l80151c* self, const UnkRect_l80151c* rect, bool fl
         s32 index = self->field_0x3c4;
         if (index < 20) {
             self->field_0x3c4 = index + 1;
-            UnkShape_l80151c* shape = AddShape_l80151c(layer, &g_unk_7172721508.names[index], mask);
+            UnkShape_ee29a0* shape = AddShape_l80151c(layer, &g_unk_7172721508.names[index], mask);
             UnkTileOutline outline;
             AddCorner_l80151c(&outline, UnkCorner_l80151c(x0, y0));
             AddCorner_l80151c(&outline, UnkCorner_l80151c(x1, y1));
@@ -118,7 +111,7 @@ void fn_710080151c(UnkAreaFX_l80151c* self, const UnkRect_l80151c* rect, bool fl
         index = self->field_0x3c4;
         if (index < 20) {
             self->field_0x3c4 = index + 1;
-            UnkShape_l80151c* shape = AddShape_l80151c(layer, &g_unk_7172721508.names[index], mask);
+            UnkShape_ee29a0* shape = AddShape_l80151c(layer, &g_unk_7172721508.names[index], mask);
             UnkTileOutline outline;
             AddCorner_l80151c(&outline, UnkCorner_l80151c(x1, y1));
             AddCorner_l80151c(&outline, UnkCorner_l80151c(x0, y0));
@@ -128,7 +121,7 @@ void fn_710080151c(UnkAreaFX_l80151c* self, const UnkRect_l80151c* rect, bool fl
         s32 index = self->field_0x3c4;
         if (index < 20) {
             self->field_0x3c4 = index + 1;
-            UnkShape_l80151c* shape = AddShape_l80151c(layer, &g_unk_7172721508.names[index], mask);
+            UnkShape_ee29a0* shape = AddShape_l80151c(layer, &g_unk_7172721508.names[index], mask);
             UnkTileOutline outline;
             AddCorner_l80151c(&outline, UnkCorner_l80151c(x0, y0));
             AddCorner_l80151c(&outline, UnkCorner_l80151c(x1, y0));

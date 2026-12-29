@@ -7,6 +7,7 @@
 #include "base/reflection/CClass.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReadFrame.h"
+#include "base/reflection/UnkReadTypedValue.h"
 #include "base/reflection/UnkReflCast.h"
 #include "base/reflection/UnkReflObjectRead.h"
 #include "game/UnkTU80.h"
@@ -45,26 +46,9 @@ char* fn_71000ee4d0(char* p0);
 s32 fn_710104b640(UnkBlackboardReader_b0026* self, base::reflection::ReflectedObject* obj,
                   const base::reflection::CType* type);
 
-// A reflected value that releases what it holds.
-struct UnkScopedKey_l04bad0 : UnkReflValue {
-    UnkScopedKey_l04bad0() {
-        data = nullptr;
-        type = nullptr;
-        alloc_flags = 2;
-        by_reference = 1;
-    }
-    ~UnkScopedKey_l04bad0() { fn_71000a1c60(this); }
-};
-
 static inline void AssignValue(UnkReflValue* self, const UnkReflValue* other) {
     fn_71000a1ba4(reinterpret_cast<UnkAssignedRecord_a1ba4*>(self),
                   reinterpret_cast<const UnkAssignedRecord_a1ba4*>(other));
-}
-
-static inline void* ValuePointer(UnkReflValue* value) {
-    if (!value->type)
-        return nullptr;
-    return const_cast<void*>(base::reflection::refl_ArgValue<void>(value));
 }
 
 // Reads the reader's next value into the `type` object at `ptr`.
@@ -80,7 +64,7 @@ static inline bool ReadInto(void* reader, UnkReflValue* value) {
 
 // Reads a map's key of `type`; an empty value when the reader has none.
 static inline void ReadKey(UnkReflValue* result, void* reader, const CType* type) {
-    UnkScopedKey_l04bad0 value;
+    base::reflection::UnkScopedReflValue value;
     fn_71000a2014(&value, type);
     if (ReadInto(reader, &value))
         fn_71000a179c(result, &value);
@@ -127,7 +111,7 @@ s32 fn_710104bad0(UnkCollectionReader_l04bad0* self, UnkReadFrame_0108f0* frame)
     for (u32 i = 0; i < count; ++i) {
         s32 failed = 0;
         {
-            UnkScopedKey_l04bad0 key;
+            base::reflection::UnkScopedReflValue key;
             if (frame->kind == 2) {
                 UnkReflValue read;
                 ReadKey(&read, self->reader, frame->key_type);

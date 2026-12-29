@@ -16,6 +16,7 @@
 #include "base/reflection/ReflectedAttributes.h"
 #include "base/reflection/UnkReflValue.h"
 #include "game/SCameraRailNode.h"
+#include "game/UnkPolyRecord_0x58.h"
 #include "game/UnkTU108.h"
 #include "game/UnkTU341.h"
 #include "types.h"
@@ -236,20 +237,14 @@ void fn_7100c0ab28(const UnkElem50DArray_b29* v, UnkElem50Iter_b29* out) { *out 
 
 void fn_7100c0ac28(const UnkElem50DArray_b29* v, UnkElem50Iter_b29* out) { *out = {v->count, v->data + v->count}; }
 
-struct UnkRailRecord_b29 {
-    virtual void vf_0x0();
-    virtual ~UnkRailRecord_b29();
-    u8 unk_0x8[0x50];
-};
-
 struct UnkRailElem_b29 {
     void* vtable;
-    base::global::CRntVector<UnkRailRecord_b29> records;
+    base::global::CRntVector<UnkPolyRecord_0x58> records;
     bool field_0x30;
     u32 field_0x34[6];
 
     UnkRailElem_b29& operator=(UnkRailElem_b29&& other) {
-        records = static_cast<base::global::CRntVector<UnkRailRecord_b29>&&>(other.records);
+        records = static_cast<base::global::CRntVector<UnkPolyRecord_0x58>&&>(other.records);
         field_0x30 = other.field_0x30;
         return *this;
     }

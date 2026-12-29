@@ -2,6 +2,7 @@
 // a wall it faces unless the surface is a 45-degree slope, records the surface angle in degrees, then moves
 // the ability's state machine (+0x6a0) to state 5.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "base/StateMachine.h"
 #include "base/UnkCountedArray.h"
 #include "base/global/CStrId.h"
 #include "base/math/CVectorOps.h"
@@ -66,48 +67,39 @@ struct UnkShinesparkOwner_l32d2bc {
     UnkShinesparkActor_l32d2bc* actor;  // 0x30
 };
 
-struct UnkShinesparkState_l32d2bc {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10(s32 previous);  // entered
-    virtual void vf_0x18(s32 next);      // left
-    u64 field_0x8;
-    s32 id;
-};
-
 struct UnkShinesparkMachine_l32d2bc {
     virtual void vf_0x0();
     virtual void vf_0x8();
     virtual void vf_0x10();
     virtual void vf_0x18();
-    virtual void vf_0x20(UnkShinesparkState_l32d2bc* previous, UnkShinesparkState_l32d2bc* next);
-    virtual void vf_0x28(UnkShinesparkState_l32d2bc* current, UnkShinesparkState_l32d2bc* next);
+    virtual void vf_0x20(base::State* previous, base::State* next);
+    virtual void vf_0x28(base::State* current, base::State* next);
 
     u64 field_0x8;
-    UnkShinesparkState_l32d2bc* current;
-    UnkShinesparkState_l32d2bc* previous;
-    base::UnkCountedArray<UnkShinesparkState_l32d2bc*, 16> states;
+    base::State* current;
+    base::State* previous;
+    base::UnkCountedArray<base::State*, 16> states;
     s32 pending;
     bool busy;
 
     static const s32 kNoState = 6;
 
-    UnkShinesparkState_l32d2bc* FindState(s32 id) { return base::FindState(states, id); }
+    base::State* FindState(s32 id) { return base::FindState(states, id); }
 
     void RequestState(s32 id) {
         pending = id;
         if (busy)
             return;
-        UnkShinesparkState_l32d2bc* cur = current;
+        base::State* cur = current;
         if (!cur || cur->id != id) {
-            if (UnkShinesparkState_l32d2bc* next = FindState(id)) {
+            if (base::State* next = FindState(id)) {
                 if (cur) {
-                    cur->vf_0x18(id);
+                    cur->OnLeave(id);
                     vf_0x28(current, next);
                 }
                 previous = current;
                 current = next;
-                next->vf_0x10(previous ? previous->id : kNoState);
+                next->OnEnter(previous ? previous->id : kNoState);
                 vf_0x20(previous, next);
             }
         }

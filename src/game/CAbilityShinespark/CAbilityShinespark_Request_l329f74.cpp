@@ -4,6 +4,7 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../game_s2/UnkSpitSend.h"
 #include "base/global/CStrId.h"
+#include "base/math/CVector.h"
 #include "game/ActionInsertRequest.h"
 #include "game/CAbilityGhostAura.h"
 #include "game/CAnimationComponent.h"
@@ -16,21 +17,16 @@
 
 __attribute__((visibility("hidden"))) extern base::global::CStrId g_unk_71726b09a8;
 
-struct UnkReqSpeed_l329f74 {
-    f32 x;
-    f32 y;
-};
-
 struct UnkRequest_l329f74 : UnkGroundRequestBase_l99db00 {
     ActionInsertRequest params;
     u32 mode;
-    UnkReqSpeed_l329f74 speed;
+    base::math::CVector2D speed;
     u32 field_0x44;
 
     UnkRequest_l329f74(const ActionBlendTime& time, const AnimTimeRef& start, void* state_vtable)
         : params(time, start, base::global::timeline::AllLayers().bits) {
         mode = 3;
-        speed = UnkReqSpeed_l329f74();
+        speed = base::math::CVector2D();
         field_0x44 = 0;
         vtable = state_vtable;
     }

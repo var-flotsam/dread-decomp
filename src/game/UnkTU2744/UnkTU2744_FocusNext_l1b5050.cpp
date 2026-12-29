@@ -5,23 +5,18 @@
 #include "base/reflection/UnkReflCast.h"
 #include "game/UnkGuiDisplayObject.h"
 #include "game/UnkGuiRoot.h"
+#include "game/UnkWeakHandleNode.h"
 #include "game_s2/WeakHandle.h"
 #include "types.h"
 
 struct UnkGuiManager_71011b3840;
 bool fn_71011cffe4(UnkGuiDisplayObject* object, UnkGuiDisplayObject* container);
 
-// A node of the focus ring: the weak handle of an object and the next node.
-struct UnkGuiFocusNode_l1b5050 {
-    WeakHandle* handle;
-    UnkGuiFocusNode_l1b5050* next;
-};
-
 // The root as this function reads it: the focus ring, the focused object and the scope it stays in.
 struct UnkGuiRootFocus_l1b5050 {
     u8 pad_0x0[0x1c0];
     u32 count;                      // 0x1c0
-    UnkGuiFocusNode_l1b5050* head;  // 0x1c8
+    UnkWeakHandleNode* head;        // 0x1c8
     u8 pad_0x1d0[0x60];
     WeakHandle* focus;  // 0x230
     WeakHandle* scope;  // 0x238
@@ -38,7 +33,7 @@ static inline UnkGuiDisplayObject* TargetOf(WeakHandle* handle) {
     return handle ? reinterpret_cast<UnkGuiDisplayObject*>(handle->target) : nullptr;
 }
 
-static inline bool CanFocus(UnkGuiRootFocus_l1b5050* root, UnkGuiFocusNode_l1b5050* node) {
+static inline bool CanFocus(UnkGuiRootFocus_l1b5050* root, UnkWeakHandleNode* node) {
     UnkGuiDisplayObject* object = TargetOf(node->handle);
     if (!object)
         return false;
@@ -58,8 +53,8 @@ void fn_71011b5050(UnkGuiManager_71011b3840* self) {
     if (!root->count)
         return;
     UnkGuiDisplayObject* target = nullptr;
-    UnkGuiFocusNode_l1b5050* it;
-    UnkGuiFocusNode_l1b5050* found = nullptr;
+    UnkWeakHandleNode* it;
+    UnkWeakHandleNode* found = nullptr;
     if (root->focus && root->focus->target) {
         UnkGuiDisplayObject* focused = reinterpret_cast<UnkGuiDisplayObject*>(root->focus->target);
         found = root->head;

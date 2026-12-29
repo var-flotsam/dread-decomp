@@ -1,17 +1,9 @@
 // CEmmyGrabSamusAttack's unit: the attack's message handler. On message 0xf4061ff25a2163d6 of kind 1 it
 // moves the grab's state machine on from the state it is in.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "base/StateMachine.h"
 #include "base/UnkCountedArray.h"
 #include "types.h"
-
-struct UnkGrabState_l50aae4 {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10(s32 previous);  // entered
-    virtual void vf_0x18(s32 next);      // left
-    u64 field_0x8;
-    s32 id;
-};
 
 // The grab's state machine.
 struct UnkGrabStateMachine_l50aae4 {
@@ -21,17 +13,17 @@ struct UnkGrabStateMachine_l50aae4 {
     virtual void vf_0x8();
     virtual void vf_0x10();
     virtual void vf_0x18();
-    virtual void vf_0x20(UnkGrabState_l50aae4* previous, UnkGrabState_l50aae4* next);  // after entering
-    virtual void vf_0x28(UnkGrabState_l50aae4* current, UnkGrabState_l50aae4* next);   // after leaving
+    virtual void vf_0x20(base::State* previous, base::State* next);  // after entering
+    virtual void vf_0x28(base::State* current, base::State* next);   // after leaving
 
     u64 field_0x8;
-    UnkGrabState_l50aae4* current;
-    UnkGrabState_l50aae4* previous;
-    base::UnkCountedArray<UnkGrabState_l50aae4*, 16> states;
+    base::State* current;
+    base::State* previous;
+    base::UnkCountedArray<base::State*, 16> states;
     s32 pending;
     bool field_0xa8;
 
-    UnkGrabState_l50aae4* Find(s32 id) {
+    base::State* Find(s32 id) {
         return base::FindState(states, id);
     }
 
@@ -39,16 +31,16 @@ struct UnkGrabStateMachine_l50aae4 {
         SetPending(id);
         if (field_0xa8)
             return;
-        UnkGrabState_l50aae4* cur = current;
+        base::State* cur = current;
         if (!cur || cur->id != id) {
-            if (UnkGrabState_l50aae4* next = Find(id)) {
+            if (base::State* next = Find(id)) {
                 if (cur) {
-                    cur->vf_0x18(id);
+                    cur->OnLeave(id);
                     vf_0x28(current, next);
                 }
                 previous = current;
                 current = next;
-                next->vf_0x10(previous ? previous->id : kNone);
+                next->OnEnter(previous ? previous->id : kNone);
                 vf_0x20(previous, next);
             }
         }

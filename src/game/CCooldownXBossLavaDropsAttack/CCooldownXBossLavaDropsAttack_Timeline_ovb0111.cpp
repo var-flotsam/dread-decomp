@@ -8,6 +8,7 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../game_5821e4/CAttackDtor.h"
 #include "../../game_s2/UnkSpitSend.h"
+#include "base/UnkCloneHelpers.h"
 #include "base/global/CRntVector.h"
 #include "base/reflection/UnkReflCast.h"
 #include "base/reflection/UnkReflStatics.h"
@@ -101,14 +102,6 @@ extern void* g_unk_7101a3e6c0[];  // the attack's vtable
 extern void* g_unk_7101a3e820[];  // the value holders' vtable
 extern void* g_unk_7101a3e878[];  // the member's vtable
 
-struct UnkLavaDropsPair_ovb0111 {
-    u64 a, b;
-    ~UnkLavaDropsPair_ovb0111() {
-        a = 0;
-        b = 0;
-    }
-};
-
 struct UnkLavaDropsValueHolderBase_ovb0111 {
     char* vtable;
     u64 field_0x8;
@@ -121,7 +114,7 @@ struct UnkLavaDropsValueHolderBase_ovb0111 {
 };
 
 struct UnkLavaDropsValueHolder_ovb0111 : UnkLavaDropsValueHolderBase_ovb0111 {
-    UnkLavaDropsPair_ovb0111 pairs[4];
+    base::UnkClearedPair pairs[4];
 };
 static_assert(sizeof(UnkLavaDropsValueHolder_ovb0111) == 0x70, "value holder layout");
 

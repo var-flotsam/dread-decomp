@@ -14,6 +14,7 @@
 #include "game/CComponent.h"
 #include "game/CShotManager/CTunableShotManager.h"
 #include "game/UnkActor.h"
+#include "game/UnkBox3.h"
 #include "game/UnkCommanderList_ovb0073.h"
 #include "game/UnkManager_71726af468.h"
 #include "game/UnkTU2702.h"
@@ -54,23 +55,11 @@ void fn_71004530fc(UnkCommander_ovb0073* self, const UnkCommanderHit_ovb0073* hi
 
 using base::math::CVector3D;
 
-struct UnkAabb_ovb0073 {
-    CVector3D min;
-    CVector3D max;
-};
-
-struct UnkCommanderTransform_ovb0073 {
-    u8 pad_0x0[0x44];
-    f32 x;  // 0x44
-    u8 pad_0x48[0xc];
-    f32 y;  // 0x54
-    u8 pad_0x58[0xc];
-    f32 z;  // 0x64
-};
+struct UnkAabb_ovb0073;
 
 struct UnkCommanderEntryOwner_ovb0073 {
     u8 pad_0x0[0x18];
-    UnkCommanderTransform_ovb0073* transform;  // 0x18
+    UnkActor* transform;  // 0x18
 };
 
 struct UnkCommanderEntry_ovb0073 {
@@ -83,24 +72,25 @@ UnkCommanderList_ovb0073* fn_7100459f94();
 static inline f32 Min_ovb0073(f32 a, f32 b) { return a < b ? a : b; }
 static inline f32 Max_ovb0073(f32 a, f32 b) { return a > b ? a : b; }
 
-static inline void Grow_ovb0073(UnkAabb_ovb0073* box, const CVector3D& p) {
+static inline void Grow_ovb0073(UnkBox3* box, const CVector3D& p) {
     box->min = CVector3D{Min_ovb0073(box->min.x, p.x), Min_ovb0073(box->min.y, p.y), Min_ovb0073(box->min.z, p.z)};
     box->max = CVector3D{Max_ovb0073(box->max.x, p.x), Max_ovb0073(box->max.y, p.y), Max_ovb0073(box->max.z, p.z)};
 }
 
 // The base bounds, grown to take in a 600-unit square around each listed entry.
-void fn_7100455554(UnkBoundsComponent* self, UnkAabb_ovb0073* out) {
-    fn_71011061d0(self, reinterpret_cast<UnkAabb*>(out));
+void fn_7100455554(UnkBoundsComponent* self, UnkAabb_ovb0073* bounds) {
+    fn_71011061d0(self, reinterpret_cast<UnkAabb*>(bounds));
+    UnkBox3* out = reinterpret_cast<UnkBox3*>(bounds);
     if (fn_7100459f94()->count == 0)
         return;
     UnkCommanderList_ovb0073* list = fn_7100459f94();
     for (UnkCommanderEntry_ovb0073 **it = list->data, **end = it + list->count; it != end; ++it) {
-        UnkCommanderTransform_ovb0073* t = (*it)->owner->transform;
+        UnkActor* t = (*it)->owner->transform;
         if (!t)
             continue;
-        f32 x = t->x;
-        f32 y = t->y;
-        f32 z = t->z;
+        f32 x = t->field_0x44;
+        f32 y = t->field_0x54;
+        f32 z = t->field_0x64;
         CVector3D lo = {x - 300.0f, y - 300.0f, z};
         CVector3D hi = {x + 300.0f, y + 300.0f, z};
         Grow_ovb0073(out, lo);

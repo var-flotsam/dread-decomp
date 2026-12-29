@@ -22,6 +22,7 @@
 #include "game/UnkTU57.h"
 #include "game/UnkTU85.h"
 #include "game/UnkTU99.h"
+#include "game/UnkTypedValue.h"
 #include "types.h"
 
 using base::IAllocator;
@@ -147,11 +148,6 @@ struct UnkTunableRegistry;
 
 static_assert(sizeof(UnkTunableField) == 0xb0, "");
 
-// The field calls' argument: a value's type and where it is.
-struct UnkTunableValue_UnkTunableRegistry {
-    const void* type;
-    void* value;
-};
 struct UnkReflField;
 struct UnkReflFieldObject;
 struct UnkReflValueArg;
@@ -161,11 +157,11 @@ bool fn_71000e74bc(UnkReflField* field);  // whether a field without an accessor
 // The member object a field of `obj` holds.
 UnkEnumType* fn_710009ffd4();  // base::global::TRntString256's type
 
-static inline void SetField(UnkTunableField* field, UnkReflTypedPtr* obj, UnkTunableValue_UnkTunableRegistry* value) {
+static inline void SetField(UnkTunableField* field, UnkReflTypedPtr* obj, UnkTypedValue* value) {
     SetReflectedFieldValue(reinterpret_cast<UnkReflField*>(field), reinterpret_cast<const UnkReflFieldObject*>(obj),
                   reinterpret_cast<UnkReflValueArg*>(value));
 }
-static inline void GetField(UnkTunableField* field, UnkReflTypedPtr* obj, UnkTunableValue_UnkTunableRegistry* value) {
+static inline void GetField(UnkTunableField* field, UnkReflTypedPtr* obj, UnkTypedValue* value) {
     fn_71000e79a8(reinterpret_cast<UnkReflField*>(field), reinterpret_cast<const UnkReflFieldObject*>(obj),
                   reinterpret_cast<UnkReflValueArg*>(value));
 }
@@ -332,7 +328,7 @@ bool fn_710013b0e0(UnkTunableRegistry* self, bool generate) {
                 case 'b': {
                     u8 v = 0;  // a bool, tested as a byte
                     UnkReflTypedPtr obj = Typed(type, object);
-                    UnkTunableValue_UnkTunableRegistry arg = {base::reflection::ValueType<bool>(), &v};
+                    UnkTypedValue arg = {base::reflection::ValueType<bool>(), &v};
                     GetField(field, &obj, &arg);
                     CRntString_AssignCString(value.Str(), v != 0 ? "true" : "false");
                     break;
@@ -340,7 +336,7 @@ bool fn_710013b0e0(UnkTunableRegistry* self, bool generate) {
                 case 'f': {
                     f32 v = 0.0f;
                     UnkReflTypedPtr obj = Typed(type, object);
-                    UnkTunableValue_UnkTunableRegistry arg = {base::reflection::ValueType<f32>(), &v};
+                    UnkTypedValue arg = {base::reflection::ValueType<f32>(), &v};
                     GetField(field, &obj, &arg);
                     sprintf(text, "%f", (f64)v);
                     CRntString_AssignCString(value.Str(), text);
@@ -349,7 +345,7 @@ bool fn_710013b0e0(UnkTunableRegistry* self, bool generate) {
                 case 'i': {
                     s32 v = 0;
                     UnkReflTypedPtr obj = Typed(type, object);
-                    UnkTunableValue_UnkTunableRegistry arg = {base::reflection::ValueType<s32>(), &v};
+                    UnkTypedValue arg = {base::reflection::ValueType<s32>(), &v};
                     GetField(field, &obj, &arg);
                     sprintf(text, "%i", v);
                     CRntString_AssignCString(value.Str(), text);
@@ -358,7 +354,7 @@ bool fn_710013b0e0(UnkTunableRegistry* self, bool generate) {
                 case 's': {
                     UnkTunableLine v;
                     UnkReflTypedPtr obj = Typed(type, object);
-                    UnkTunableValue_UnkTunableRegistry arg = {fn_710009ffd4(), &v};
+                    UnkTypedValue arg = {reinterpret_cast<const base::reflection::CType*>(fn_710009ffd4()), &v};
                     GetField(field, &obj, &arg);
                     value = v;
                     break;
@@ -366,7 +362,7 @@ bool fn_710013b0e0(UnkTunableRegistry* self, bool generate) {
                 case 'v': {
                     base::math::CVector3D v = {0.0f, 0.0f, 0.0f};
                     UnkReflTypedPtr obj = Typed(type, object);
-                    UnkTunableValue_UnkTunableRegistry arg = {base::reflection::ValueType<base::math::CVector3D>(), &v};
+                    UnkTypedValue arg = {base::reflection::ValueType<base::math::CVector3D>(), &v};
                     GetField(field, &obj, &arg);
                     sprintf(text, "V3D(%f,%f,%f)", (f64)v.x, (f64)v.y, (f64)v.z);
                     CRntString_AssignCString(value.Str(), text);
@@ -390,27 +386,27 @@ bool fn_710013b0e0(UnkTunableRegistry* self, bool generate) {
             case 'b': {
                 UnkReflTypedPtr obj = Typed(type, object);
                 bool v = (value.Data()[0] | 0x20) == 't';
-                UnkTunableValue_UnkTunableRegistry arg = {base::reflection::ValueType<bool>(), &v};
+                UnkTypedValue arg = {base::reflection::ValueType<bool>(), &v};
                 SetField(field, &obj, &arg);
                 break;
             }
             case 'f': {
                 UnkReflTypedPtr obj = Typed(type, object);
                 f32 v = (f32)atof(value.Data());
-                UnkTunableValue_UnkTunableRegistry arg = {base::reflection::ValueType<f32>(), &v};
+                UnkTypedValue arg = {base::reflection::ValueType<f32>(), &v};
                 SetField(field, &obj, &arg);
                 break;
             }
             case 'i': {
                 UnkReflTypedPtr obj = Typed(type, object);
                 s32 v = atoi(value.Data());
-                UnkTunableValue_UnkTunableRegistry arg = {base::reflection::ValueType<s32>(), &v};
+                UnkTypedValue arg = {base::reflection::ValueType<s32>(), &v};
                 SetField(field, &obj, &arg);
                 break;
             }
             case 's': {
                 UnkReflTypedPtr obj = Typed(type, object);
-                UnkTunableValue_UnkTunableRegistry arg = {fn_710009ffd4(), &value};
+                UnkTypedValue arg = {reinterpret_cast<const base::reflection::CType*>(fn_710009ffd4()), &value};
                 SetField(field, &obj, &arg);
                 break;
             }
@@ -448,7 +444,7 @@ bool fn_710013b0e0(UnkTunableRegistry* self, bool generate) {
                             v.z = (f32)atof(t->next->text.Data());
                     }
                 }
-                UnkTunableValue_UnkTunableRegistry arg = {base::reflection::ValueType<base::math::CVector3D>(), &v};
+                UnkTypedValue arg = {base::reflection::ValueType<base::math::CVector3D>(), &v};
                 SetField(field, &obj, &arg);
                 fn_71000fc7cc(&tokens);
                 break;

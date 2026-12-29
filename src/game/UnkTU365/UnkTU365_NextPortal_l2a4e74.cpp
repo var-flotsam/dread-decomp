@@ -6,18 +6,14 @@
 #include "base/UnkNoArg.h"
 #include "base/math/CVector.h"
 #include "base/math/UnkSegment2D.h"
+#include "base/spatial/UnkPolygon2D.h"
 #include "game/UnkTU365.h"
 #include "types.h"
 
 using base::math::CVector2D;
 
-struct UnkNavVertex_l2a554c {
-    CVector2D pos;
-    f32 field_0x8;
-};
-
 struct UnkNavPolygon_l2a554c {
-    UnkNavVertex_l2a554c* vertices;
+    UnkPolygonVertex* vertices;
     u32 count;
 
     UnkSegment2D Edge(u32 i) const {

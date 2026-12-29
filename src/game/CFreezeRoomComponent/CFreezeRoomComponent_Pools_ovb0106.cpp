@@ -12,6 +12,7 @@
 #include "game/CCharClassWaterPoolComponent.h"
 #include "game/CFreezeRoomComponent.h"
 #include "game/CPlayerInfo.h"
+#include "game/UnkActor.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTU0.h"
 #include "game/UnkXformNode.h"
@@ -25,19 +26,10 @@ using base::reflection::ReflectedObject;
 
 struct UnkMagmaArea_b50;
 
-struct UnkFreezeOwner_ovb0106 {
-    u8 pad_0x0[0x44];
-    f32 x;
-    u8 pad_0x48[0xc];
-    f32 y;
-    u8 pad_0x58[0xc];
-    f32 z;
-};
-
 // A water pool as the freeze room sees it: its owner and the freeze setter (slot 0x218).
 struct UnkFreezePool_ovb0106 : ReflectedObject {
     u8 pad_0x8[0x28];
-    UnkFreezeOwner_ovb0106* owner;  // 0x30
+    UnkActor* owner;  // 0x30
 
     void SetFrozen(bool frozen) {
         using Fn = void (*)(UnkFreezePool_ovb0106*, bool);
@@ -71,10 +63,10 @@ void fn_7100a238f4(UnkFreezeRoom_ovb0106* self) {
         if (!target || !fn_710009d50c(target->refl_GetDynamicClass(), fn_7100906bcc()))
             continue;
         UnkFreezePool_ovb0106* pool = static_cast<UnkFreezePool_ovb0106*>(target);
-        UnkFreezeOwner_ovb0106* owner = pool->owner;
-        f32 x = owner->x;
-        f32 y = owner->y;
-        f32 z = owner->z;
+        UnkActor* owner = pool->owner;
+        f32 x = owner->field_0x44;
+        f32 y = owner->field_0x54;
+        f32 z = owner->field_0x64;
         CVector3D pos;
         pos.x = x;
         pos.y = y;

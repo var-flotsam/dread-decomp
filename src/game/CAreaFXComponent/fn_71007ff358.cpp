@@ -6,6 +6,7 @@
 #include "base/math/CVector.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
+#include "game/UnkBox2D.h"
 #include "game/UnkPowerUpLifeType_b52.h"
 #include "game/UnkTU127.h"
 #include "game/UnkTU2523.h"
@@ -33,10 +34,7 @@ struct UnkAreaFXName_l7ff358 {
     u32 field_0x44;
 };
 
-struct UnkAreaFXRect_l7ff358 {
-    f32 min_x, min_y;
-    f32 max_x, max_y;
-};
+struct UnkAreaFXRect_l7ff358;  // a UnkBox2D
 
 // The model's size before scaling.
 struct UnkAreaFXModelSize_l7ff358 {
@@ -100,7 +98,8 @@ static inline UnkAreaFXActor_l7ff358* ActorOf(WeakHandle* handle) {
 }
 
 // NON_MATCHING(functional): Operations differ from the original; behaves the same on every input tools/equiv_test.py --any-kind tried, with full coverage. Owes a match.
-void fn_71007ff358(UnkAreaFXSelf_l7ff358* self, const UnkAreaFXRect_l7ff358* rect) {
+void fn_71007ff358(UnkAreaFXSelf_l7ff358* self, const UnkAreaFXRect_l7ff358* area) {
+    auto* rect = reinterpret_cast<const UnkBox2D*>(area);
     UnkAreaFXDef_l7ff358* def = self->def;
     UnkActorDefFactory* factory = g_unk_71726a0220;
     u32 type = g_unk_7172a0ba48;
@@ -121,12 +120,12 @@ void fn_71007ff358(UnkAreaFXSelf_l7ff358* self, const UnkAreaFXRect_l7ff358* rec
     {
         UnkAreaFXModel_l7ff358* model = ActorOf(handle)->model;
         UnkAreaFXModelSize_l7ff358* size = model->size;
-        CVector3D scale = MakeVec_l7ff358((rect->max_x - rect->min_x) / size->x, (rect->max_y - rect->min_y) / size->y,
+        CVector3D scale = MakeVec_l7ff358((rect->x1 - rect->x0) / size->x, (rect->y1 - rect->y0) / size->y,
                                           self->def->depth / size->z);
         fn_71001435f0(model->scale_target, reinterpret_cast<const base::math::Vector3*>(&scale));
     }
 
-    self->center = CVector3D{(rect->min_x + rect->max_x) * 0.5f, (rect->min_y + rect->max_y) * 0.5f, 0.0f};
+    self->center = CVector3D{(rect->x0 + rect->x1) * 0.5f, (rect->y0 + rect->y1) * 0.5f, 0.0f};
     UnkAreaFXActor_l7ff358* actor = ActorOf(self->effect);
     actor->transform[0][3] = self->center.x;
     actor->transform[1][3] = self->center.y;

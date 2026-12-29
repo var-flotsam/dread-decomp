@@ -6,6 +6,7 @@
 #include "game/CSamusGrappleMovementState.h"
 #include "game/UnkGrappleParams_b65a6.h"
 #include "base/UnkCountedArray.h"
+#include "game/UnkSmMachine_b60.h"
 #include "game/UnkTU1450.h"
 #include "game/UnkXformNode.h"
 #include "types.h"
@@ -34,41 +35,16 @@ struct UnkGrappleSetup_l97c268 {
     f32 field_0x10;
 };
 
-struct UnkSmState_l97c268 {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10(s32 previous);  // entered
-    virtual void vf_0x18(s32 next);      // left
-    u64 field_0x8;
-    u32 id;
-};
-
-struct UnkSmMachine_l97c268 {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10();
-    virtual void vf_0x18();
-    virtual void vf_0x20(UnkSmState_l97c268* previous, UnkSmState_l97c268* next);
-    virtual void vf_0x28(UnkSmState_l97c268* current, UnkSmState_l97c268* next);
-
-    u64 field_0x8;
-    UnkSmState_l97c268* current;
-    UnkSmState_l97c268* previous;
-    base::UnkCountedArray<UnkSmState_l97c268*, 16> states;
-    u32 pending;
-    bool busy;
-};
-
-static inline bool FindState_l97c268(UnkSmMachine_l97c268* self, u32 id, UnkSmState_l97c268*& out) {
+static inline bool FindState_l97c268(UnkSmMachine_b60* self, u32 id, UnkSmState_b60*& out) {
     out = base::FindState(self->states, id);
     return out != nullptr;
 }
 
 template <u32 None>
-static inline void SwitchState_l97c268(UnkSmMachine_l97c268* self, u32 id, UnkSmState_l97c268* current) {
+static inline void SwitchState_l97c268(UnkSmMachine_b60* self, u32 id, UnkSmState_b60* current) {
     if (!current || current->id != id) {
-        UnkSmState_l97c268* found;
-        UnkSmState_l97c268* next;
+        UnkSmState_b60* found;
+        UnkSmState_b60* next;
         u32 enter;
         if (FindState_l97c268(self, id, found)) {
             next = found;
@@ -86,7 +62,7 @@ static inline void SwitchState_l97c268(UnkSmMachine_l97c268* self, u32 id, UnkSm
         self->previous = self->current;
         self->current = found;
         if (enter) {
-            typedef void (*EnteredFn)(UnkSmState_l97c268*, s32);
+            typedef void (*EnteredFn)(UnkSmState_b60*, s32);
             s32 previous_id = self->previous ? self->previous->id : None;
             EnteredFn entered = (*reinterpret_cast<EnteredFn**>(found))[2];
             entered(next, previous_id);
@@ -98,7 +74,7 @@ done:
 }
 
 template <u32 Last, u32 None>
-static inline void RequestState_l97c268(UnkSmMachine_l97c268* self, u32 id) {
+static inline void RequestState_l97c268(UnkSmMachine_b60* self, u32 id) {
     u32* pending = &self->pending;
     *pending = id;
     if (id > Last)
@@ -109,7 +85,7 @@ static inline void RequestState_l97c268(UnkSmMachine_l97c268* self, u32 id) {
 }
 
 template <u32 Last, u32 None>
-static inline void ApplyPending_l97c268(UnkSmMachine_l97c268* self) {
+static inline void ApplyPending_l97c268(UnkSmMachine_b60* self) {
     u32 id = self->pending;
     if (id > Last)
         return;
@@ -139,14 +115,14 @@ struct UnkGrappleStart_l97c268 {
     u64 field_0x0;
     UnkGrappleHolder_l97c268* field_0x8;
     u8 pad_0x10[0x30 - 0x10];
-    UnkSmMachine_l97c268 machine;
+    UnkSmMachine_b60 machine;
     u8 pad_0xe0[0x230 - 0xe0];
     base::math::Vector3 field_0x230;
     base::math::Vector3 field_0x23c;
     u8 pad_0x248[0x278 - 0x248];
     bool field_0x278;
 };
-static_assert(__builtin_offsetof(UnkGrappleStart_l97c268, machine) + __builtin_offsetof(UnkSmMachine_l97c268, pending) == 0xd4, "pending");
+static_assert(__builtin_offsetof(UnkGrappleStart_l97c268, machine) + __builtin_offsetof(UnkSmMachine_b60, pending) == 0xd4, "pending");
 
 base::math::Vector3 fn_710097c53c(UnkPositionSource_b0249* source, UnkUnit1452Owner_b56* owner);
 bool fn_710097c738(UnkGrappleStart_l97c268* self, base::math::Vector3* point);

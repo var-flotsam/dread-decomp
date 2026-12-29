@@ -14,40 +14,23 @@
 #include "game/UnkActionSend.h"
 #include "game/UnkActor.h"
 #include "game/UnkAnimationComponent.h"
-#include "game/UnkBallHitRef_l5cf2e8.h"
+#include "game/UnkBallHit_l5cf2e8.h"
 #include "game/UnkGameManager.h"
-#include "game/UnkHitVec_l64b884.h"
+#include "game/UnkHitSegment2D.h"
 #include "game/UnkTU1730.h"
 #include "game/UnkTU2510.h"
 #include "game/UnkTU2689.h"
 #include "game/UnkTU365.h"
+#include "game/UnkTrackRecord_ovb0082.h"
 #include "types.h"
 
 using base::math::CVector2D;
 using base::math::CVector3D;
 
-// A collision hit (0x48 bytes).
-struct UnkSlopeHit_l9933dc {
-    UnkBallHitRef_l5cf2e8 object;
-    UnkBallHitRef_l5cf2e8 field_0x8;
-    s32 id;
-    UnkHitVec_l64b884 point;
-    UnkHitVec_l64b884 field_0x20;
-    UnkHitVec_l64b884 normal;
-    u32 field_0x38;
-    u32 flags;
-    u32 field_0x40;
-
-    UnkSlopeHit_l9933dc()
-        : id(-1), point(0.0f, 0.0f, 0.0f), field_0x20(0.0f, 0.0f, 0.0f), normal(0.0f, 0.0f, 0.0f), field_0x38(0),
-          flags(0), field_0x40(0) {}
-};
-static_assert(sizeof(UnkSlopeHit_l9933dc) == 0x48, "UnkSlopeHit_l9933dc layout");
-
 // The segment query's callback object: the closest hit and the segment's origin.
 struct UnkSlopeQuery_l9933dc {
     void** vtable;
-    UnkSlopeHit_l9933dc hit;
+    UnkBallHit_l5cf2e8 hit;
     bool field_0x50;
     u32 field_0x54;
     CVector3D origin;
@@ -62,30 +45,6 @@ struct UnkSlopeQuery_l9933dc {
         field_0x68 = 0;
     }
     ~UnkSlopeQuery_l9933dc() { vtable = g_unk_7101a20ed8 + 2; }
-};
-
-// The segment fn_7100d5c518 tests: its two ends and the vector between them.
-struct UnkSlopeSegment_l9933dc {
-    CVector2D start;
-    CVector2D end;
-    CVector2D delta;
-
-    UnkSlopeSegment_l9933dc(const CVector2D& s, const CVector2D& e) {
-        start.x = s.x;
-        start.y = s.y;
-        end.x = e.x;
-        end.y = e.y;
-        delta.x = e.x - s.x;
-        delta.y = e.y - s.y;
-    }
-};
-
-// The init track of the 45-degree slide: fills the start request in.
-struct UnkSlideInitTrack_l9933dc {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10();
-    virtual void vf_0x18(ActionInsertRequest* request);
 };
 
 // What fn_71010d7aac returns: the movement's box, refreshed when its flag is set.
@@ -178,7 +137,7 @@ static inline bool IsNear(f32 v, f32 target, f32 tolerance) {
 }
 
 // Whether the movement refuses the hit.
-static inline bool IsRefused(UnkMove_b152* movement, UnkSlopeHit_l9933dc* hit) {
+static inline bool IsRefused(UnkMove_b152* movement, UnkBallHit_l5cf2e8* hit) {
     u64 blocker = 0;
     return fn_71010d9638(movement, reinterpret_cast<UnkHitInfo_b152*>(hit), &blocker);
 }
@@ -205,7 +164,7 @@ void fn_71009933dc(UnkFloorSlide_l9931f4* slide) {
     s32 facing = Sign(fn_710002614c(&self->Placement()).m[2]);
     f32 y = self->Placement().m[7];
     CVector2D ahead{self->Placement().m[3] + (facing < 0 ? -130.0f : 130.0f), y};
-    UnkSlopeSegment_l9933dc down(ahead, CVector2D{ahead.x, ahead.y - 300.0f});
+    UnkHitSegment2D down(ahead, CVector2D{ahead.x, ahead.y - 300.0f});
     UnkGameManagerSub_0x608* collision = g_unk_7101d47310->field_0x608;
     UnkTree* tree = collision ? static_cast<UnkTree*>(collision->field_0x820) : nullptr;
     const CVector3D right{1.0f, 0.0f, 0.0f};
@@ -245,8 +204,9 @@ void fn_71009933dc(UnkFloorSlide_l9931f4* slide) {
                                                 g_anim_time_ref_from_playing_seconds, 1,
                                                 base::global::timeline::AllLayers().bits);
                     UnkTrackQuery track = {fn_7100c57edc(), nullptr, -1.0f};
+                    // The init track of the 45-degree slide fills the start request in.
                     if (fn_710117b08c(animation, &track))
-                        reinterpret_cast<UnkSlideInitTrack_l9933dc*>(track.result)->vf_0x18(&request);
+                        reinterpret_cast<UnkTrackRecord_ovb0082*>(track.result)->vf_0x18(&request);
                     CAnimationComponent_SendActionRequestRecordToTrack(
                         reinterpret_cast<UnkStruct_7101176ea8*>(animation),
                         reinterpret_cast<const UnkRequest_7101176ea8*>(&request), kMainTrack);
@@ -290,7 +250,7 @@ void fn_71009933dc(UnkFloorSlide_l9931f4* slide) {
     const f32 top = box->max.y;
     const CVector2D edge{facing > 0 ? box->min.x : box->max.x, top};
     const CVector2D reach{facing > 0 ? 300.0f : -300.0f, 0.0f};
-    UnkSlopeSegment_l9933dc beyond(edge, edge + reach);
+    UnkHitSegment2D beyond(edge, edge + reach);
     if (fn_7100d5c518(tree, 0x409, reinterpret_cast<const UnkBox*>(&beyond), &query, 2) &&
         !(query.hit.normal.y < 0.001f))
         return;

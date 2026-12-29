@@ -3,20 +3,16 @@
 // is unlinked from its bucket chain (+0x40) and from the list of all nodes (prev +0x30, next +0x38; the
 // map's ends at +0x40 and +0x38), then released through fn_71002486a8, and the count drops.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "game/UnkHashKeyObj.h"
 #include "game/UnkTU341.h"
 #include "types.h"
 
 struct UnkNodeMap_710025ad0c;
 struct UnkNode_710025ad0c;
-
-struct UnkHashedObject_b61 {
-    u8 pad_0x0[0x30];
-    u32 field_0x30;
-    u32 field_0x34;
-};
+struct UnkHashedObject_b61;
 
 struct UnkPtrNode_b61 {
-    UnkHashedObject_b61* key;
+    UnkHashKeyObj* key;
     u8 pad_0x8[0x28];
     UnkPtrNode_b61* prev;   // 0x30
     UnkPtrNode_b61* next;   // 0x38
@@ -39,7 +35,7 @@ struct UnkPtrMap_b61 {
 };
 
 void fn_7100248338(UnkPtrMap_b61* self, UnkHashedObject_b61* const* key) {
-    UnkHashedObject_b61* k = *key;
+    UnkHashKeyObj* k = reinterpret_cast<UnkHashKeyObj*>(*key);
     u32 b = (k->field_0x30 ^ k->field_0x34) % self->bucket_count;
     UnkPtrNode_b61** slot = self->buckets + b;
     UnkPtrNode_b61* n = *slot;

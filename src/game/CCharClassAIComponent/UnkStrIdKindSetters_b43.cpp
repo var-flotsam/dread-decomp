@@ -7,6 +7,7 @@
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"
 #include "base/UnkNodeOwner.h"
+#include "base/global/StringPool.h"
 #include "game/CCharClassAIComponent.h"
 #include "game/navmesh/CDynamicSmartLinkRules.h"
 #include "types.h"
@@ -14,23 +15,11 @@
 using base::global::CRntString;
 using base::global::CStrId;
 
-// A string id's data as the text reads see it: the text at +0x10 and a use count at +0x44.
-struct UnkStrIdText_b43a1 {
-    u8 pad_0x0[0x10];
-    CRntString str;
-    u8 pad_0x40[4];
-    s32 field_0x44;
-};
-
 s32 fn_7100415050(const char* text);
 s32 fn_710041518c(const CStrId* id);
 s32 fn_710041527c(const CStrId* id);
 s32 fn_710041536c(const char* text);
 s32 fn_710041545c(const CStrId* id);
-
-static inline UnkStrIdText_b43a1* Text(const CStrId& id) {
-    return reinterpret_cast<UnkStrIdText_b43a1*>(id.data);
-}
 
 template <u32 Offset, auto Parse, auto ByName>
 static inline void SetKindFromId(char* self, const CStrId& id) {
@@ -39,10 +28,10 @@ static inline void SetKindFromId(char* self, const CStrId& id) {
     if (id.data == &g_string_pool->empty) {
         kind = 0;
     } else {
-        ++Text(id)->field_0x44;
-        if (id.data != &g_string_pool->empty && CRntString_Contains(&Text(id)->str, "|")) {
-            ++Text(id)->field_0x44;
-            const char* s = Text(id)->str.data;
+        ++id.data->reads;
+        if (id.data != &g_string_pool->empty && CRntString_Contains(&id.data->string, "|")) {
+            ++id.data->reads;
+            const char* s = id.data->string.data;
             kind = Parse(s ? s : "");
         } else {
             kind = ByName(&id);
@@ -61,8 +50,8 @@ void fn_71004148cc(char* self, const CStrId& id) { SetKindFromId<0x220, fn_71004
 // else 0.
 static inline bool NameIs(const CStrId* id, const char* name) {
     CRntString s(name);
-    ++Text(*id)->field_0x44;
-    return Text(*id)->str.key == s.key;
+    ++id->data->reads;
+    return id->data->string.key == s.key;
 }
 
 s32 fn_710041518c(const CStrId* id) {

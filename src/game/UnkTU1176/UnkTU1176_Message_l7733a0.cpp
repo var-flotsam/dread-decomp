@@ -3,6 +3,7 @@
 // Returns whether the message was ignored.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/CountedRef.h"
+#include "base/StateMachine.h"
 #include "base/UnkCountedArray.h"
 #include "base/global/CStrId.h"
 #include "game/CActorComponent.h"
@@ -38,30 +39,6 @@ struct UnkMsg_l7733a0 {
     UnkMsgSource_l7733a0* source;
 };
 
-struct UnkUnitState_l7733a0 {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10(s32 previous);  // entered
-    virtual void vf_0x18(s32 next);      // left
-    u64 field_0x8;
-    s32 id;
-};
-
-struct UnkUnitMachine_l7733a0 {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10();
-    virtual void vf_0x18();
-    virtual void vf_0x20(UnkUnitState_l7733a0* previous, UnkUnitState_l7733a0* next);
-    virtual void vf_0x28(UnkUnitState_l7733a0* current, UnkUnitState_l7733a0* next);
-    u64 field_0x8;
-    UnkUnitState_l7733a0* current;
-    UnkUnitState_l7733a0* previous;
-    base::UnkCountedArray<UnkUnitState_l7733a0*, 16> states;
-    s32 pending;
-    bool busy;
-};
-
 struct UnkUnitTarget_l7733a0 : base::RefCounted {
     std::atomic<UnkEntity_l7733a0*> entity;
     UnkEntity_l7733a0* Get() const { return entity.load(std::memory_order_relaxed); }
@@ -69,7 +46,7 @@ struct UnkUnitTarget_l7733a0 : base::RefCounted {
 
 struct UnkUnit_l7733a0 {
     u8 pad_0x0[0x30];
-    UnkUnitMachine_l7733a0 machine;
+    base::StateMachine machine;
     u8 pad_0xe0[0x440 - 0xe0];
     u8 field_0x440[0x28];
     u32 state;
@@ -85,21 +62,22 @@ static_assert(__builtin_offsetof(UnkUnit_l7733a0, target) == 0x470, "layout");
 static_assert(__builtin_offsetof(UnkUnit_l7733a0, link) == 0x768, "layout");
 static_assert(__builtin_offsetof(UnkUnit_l7733a0, weak) == 0x780, "layout");
 
-static inline void RequestState_l7733a0(UnkUnitMachine_l7733a0* self, s32 id) {
+static inline void RequestState_l7733a0(base::StateMachine* self, s32 id) {
     self->pending = id;
-    if (self->busy)
+    if (self->updating)
         return;
-    UnkUnitState_l7733a0* current = self->current;
+    base::State* current = self->current;
     if (!current || current->id != id) {
-        if (UnkUnitState_l7733a0* next = base::FindState(self->states, id)) {
+        base::State** slot;
+        if (base::State* next = base::FindStateSlot(self->states, self->count, id, slot) ? *slot : nullptr) {
             if (current) {
-                current->vf_0x18(id);
-                self->vf_0x28(self->current, next);
+                current->OnLeave(id);
+                self->OnLeft(self->current, next);
             }
             self->previous = self->current;
             self->current = next;
-            next->vf_0x10(self->previous ? self->previous->id : 8);
-            self->vf_0x20(self->previous, next);
+            next->OnEnter(self->previous ? self->previous->id : 8);
+            self->OnEntered(self->previous, next);
         }
     }
     self->pending = 8;

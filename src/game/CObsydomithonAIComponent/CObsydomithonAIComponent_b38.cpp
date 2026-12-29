@@ -4,6 +4,7 @@
 // angle at g_unk_71726f9404 to [0, 90]. Returns bit 0 of the base step's result.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkCloneHelpers.h"
+#include "base/reflection/CClass.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/CObsydomithonAIComponent.h"
@@ -11,13 +12,6 @@
 #include "reflected/CCharClassObsydomithonAIComponent.h"
 #include "types.h"
 #include "game/UnkBehaviorTree.h"
-
-using base::reflection::CClass;
-
-struct UnkObsydomithonObject {
-    void** vtable;
-    const CClass* vf_0x0() { return reinterpret_cast<const CClass* (*)(UnkObsydomithonObject*)>(vtable[0])(this); }
-};
 
 struct UnkObsydomithonAI_b38 {
     u8 pad_0x0[0x1618];
@@ -34,9 +28,10 @@ void fn_71006286c0(void* entry, u64 source);
 // `arg` (x1) reaches the base step untouched in the original (tools/forwarded_args.py).
 u32 CObsydomithonAIComponent_InitAttackFromCharClassDef(char* self, void* arg) {
     u32 result = fn_7100369490(reinterpret_cast<char*>(self), arg);
-    auto* object = reinterpret_cast<UnkObsydomithonObject*>(reinterpret_cast<CActorComponent*>(self)->definition);
-    UnkObsydomithonObject* component = nullptr;
-    if (object && fn_710009d50c(object->vf_0x0(), fn_710062bcd4()))
+    auto* object =
+        reinterpret_cast<base::reflection::ReflectedObject*>(reinterpret_cast<CActorComponent*>(self)->definition);
+    base::reflection::ReflectedObject* component = nullptr;
+    if (object && fn_710009d50c(object->refl_GetDynamicClass(), fn_710062bcd4()))
         component = object;
     auto* ai = reinterpret_cast<UnkObsydomithonAI_b38*>(self);
     ai->field_0x14730 = reinterpret_cast<CCharClassObsydomithonAIComponent*>(component);

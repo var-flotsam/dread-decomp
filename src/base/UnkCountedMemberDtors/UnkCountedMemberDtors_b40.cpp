@@ -3,9 +3,9 @@
 // 247, 250 and 256 of tools/tu_map.py; the same shape as fn_71001bd92c (src/game_s1/fn_71001bd92c.cpp).
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkCloneHelpers.h"
+#include "base/UnkOwnedVector.h"
 #include "base/core/CAsset.h"
 #include "base/UnkDestructors.h"
-#include "base/global/CRntVector.h"
 #include "game/UnkTU216.h"
 #include "game/UnkTU221.h"
 #include "types.h"
@@ -23,12 +23,6 @@ struct UnkCountedRef_b40 {
         if (base::core::CAsset* held = counted; held && --held->ref_count == 0)
             fn_710001737c(held);
     }
-};
-
-// An owned array: its elements destroyed, then the storage handed back to its allocator.
-template <class T>
-struct UnkOwnedVector_b40 : base::global::CRntVector<T> {
-    ~UnkOwnedVector_b40() { this->Free(); }
 };
 
 template <int Offset>
@@ -51,7 +45,7 @@ struct UnkObject241_b40 {
     u8 pad_0x0[0x20];
     UnkMember_b40 member;
     UnkCountedRef_b40 counted;  // 0x78
-    UnkOwnedVector_b40<u64> items;  // 0x80
+    UnkOwnedVector<u64> items;  // 0x80
 };
 
 // Unit 250: four arrays from 0xa8.
@@ -60,7 +54,7 @@ struct UnkObject250_b40 {
     UnkMember_b40 member;
     UnkCountedRef_b40 counted;  // 0x78
     u8 pad_0x80[0x28];
-    UnkOwnedVector_b40<u64> items[4];  // 0xa8
+    UnkOwnedVector<u64> items[4];  // 0xa8
 };
 
 void fn_71001b3f44(UnkObject241_b40* self) { self->~UnkObject241_b40(); }
@@ -108,7 +102,7 @@ struct UnkObject247_b40 {
     UnkMember_b40 member;
     u8 pad_0x78[0x8];
     UnkSubC_b40 sub;  // 0x80
-    UnkOwnedVector_b40<base::UnkStrIdMember> ids;  // 0xd8
+    UnkOwnedVector<base::UnkStrIdMember> ids;  // 0xd8
 };
 
 void fn_71001bbbb8(UnkObject247_b40* self) { self->~UnkObject247_b40(); }

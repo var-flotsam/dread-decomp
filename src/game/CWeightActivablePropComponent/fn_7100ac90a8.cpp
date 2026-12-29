@@ -16,18 +16,10 @@ using base::global::StringPool;
 
 extern void* g_unk_7101a97420[];
 
-struct UnkWeightLink_lac90a8 {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void Release();  // 0x10
-    u32 ref_count;           // 0x8
-    UnkWeakTarget* owner;    // 0x10
-};
-
 struct UnkWeightListener_lac90a8 {
     void** vtable;
     u8 pad_0x8[0x10];
-    UnkWeightLink_lac90a8* link;  // 0x18
+    WeakHandle* link;  // 0x18
 };
 
 // Two words cleared together.
@@ -83,13 +75,13 @@ void fn_7100ac90a8(UnkWeightDtor_lac90a8* self) {
         *id = &pool->empty;
     }
     self->listener.vtable = g_unk_7101a22d48 + 2;
-    if (UnkWeightLink_lac90a8* link = self->listener.link) {
-        if (UnkWeakTarget* owner = link->owner)
+    if (WeakHandle* link = self->listener.link) {
+        if (UnkWeakTarget* owner = link->target)
             fn_710117b3f0(owner, &self->listener);
         // Unregistering may have dropped the link.
-        if (UnkWeightLink_lac90a8* held = self->listener.link) {
+        if (WeakHandle* held = self->listener.link) {
             if (--held->ref_count == 0)
-                held->Release();
+                held->vf_0x10();
         }
     }
     self->field_0x130 = g_unk_7101a97478 + 2;

@@ -3,9 +3,7 @@
 // steps and keeps those whose cell and side the path passes.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/core/CAsset.h"
-#include "base/global/CFilePathStrId.h"
 #include "base/global/CRntVector.h"
-#include "base/global/CStrId.h"
 #include "base/math/CVector.h"
 #include "base/math/UnkSegment2D.h"
 #include "base/reflection/CClass.h"
@@ -13,6 +11,7 @@
 #include "base/reflection/UnkReflCast.h"
 #include "game/CCharClassAIComponent.h"
 #include "game/GetPathSegmentEntryOrFallback.h"
+#include "game/UnkLinkPath.h"
 #include "game/UnkNavMeshCell.h"
 #include "game/UnkNavMeshManager.h"
 #include "game/UnkObject_0x100.h"
@@ -20,6 +19,7 @@
 #include "game/UnkSmartLinkRef_ovb0128.h"
 #include "game/UnkTU1442.h"
 #include "game/UnkTU2702.h"
+#include "game/UnkTU356.h"
 #include "game/UnkTU367.h"
 #include "game/UnkTU376.h"
 #include "game/navmesh/CDynamicSmartLinkGroup.h"
@@ -31,38 +31,8 @@
 using namespace base::global;
 using base::math::CVector2D;
 
-// A file-path id (on CFilePathStrId's pool) that moves, and whose release reloads the id and its
-// count after the decrement.
-struct UnkLinkPath_ovb0128 : FilePathStrIdBase {
-    UnkLinkPath_ovb0128() {
-        data = nullptr;
-        if (!g_file_path_pool)
-            EnsureFilePathPool();
-        data = &g_file_path_pool->empty;
-    }
-    UnkLinkPath_ovb0128(const UnkLinkPath_ovb0128& other) : FilePathStrIdBase(other) {
-        if (&g_file_path_pool->empty != data)
-            ++data->ref_count;
-    }
-    UnkLinkPath_ovb0128(UnkLinkPath_ovb0128&& other) : FilePathStrIdBase(other) {
-        other.data = &g_file_path_pool->empty;
-    }
-    ~UnkLinkPath_ovb0128() {
-        if (StringPool* pool = g_file_path_pool) {
-            if (data && data != &pool->empty) {
-                --data->ref_count;
-                if (data->ref_count == 0) {
-                    StringPool_Release(pool, data);
-                    pool = g_file_path_pool;
-                }
-            }
-            data = &pool->empty;
-        }
-    }
-};
-
 struct UnkSmartLinkEntry_ovb0128 {
-    UnkLinkPath_ovb0128 path;
+    UnkLinkPath path;
     UnkSmartLinkRef_ovb0128 object;
 };
 
@@ -111,12 +81,6 @@ struct UnkLinkSteps_l96cdec {
     }
 };
 static_assert(sizeof(UnkLinkSteps_l96cdec) == 0xa04, "layout");
-
-// A point of the path: the cell and the side of it the path crosses.
-struct UnkPathPoint_l96cdec {
-    u16 cell;
-    u8 side;
-};
 
 // The owner's AI component.
 struct UnkLinkAI_l96cdec : base::reflection::ReflectedObject {
@@ -233,12 +197,13 @@ static inline bool IsNear(f32 center, f32 value) {
     return value - 0.001f <= center && value + 0.001f >= center;
 }
 
-static inline const UnkPathPoint_l96cdec* PointAt(const UnkPath442* path, u32 i) {
-    return reinterpret_cast<const UnkPathPoint_l96cdec*>(GetPathSegmentEntryOrFallback(path, i));
+// A point of the path: the cell and the side of it the path crosses.
+static inline const UnkNavGoalSide* PointAt(const UnkPath442* path, u32 i) {
+    return reinterpret_cast<const UnkNavGoalSide*>(GetPathSegmentEntryOrFallback(path, i));
 }
 
 static inline bool Passes(const UnkPath442* path, u32 i, const UnkLinkStep_l96cdec& step) {
-    const UnkPathPoint_l96cdec* point = PointAt(path, i);
+    const UnkNavGoalSide* point = PointAt(path, i);
     return point->cell == step.cell && point->side == step.side;
 }
 
@@ -309,7 +274,7 @@ void fn_710096cdec(char* raw, bool backwards) {
         return;
 
     u32 start = self->index;
-    const UnkPathPoint_l96cdec* point = PointAt(path, start);
+    const UnkNavGoalSide* point = PointAt(path, start);
     CVector2D direction;
     if (backwards) {
         direction = Negated(self->direction);

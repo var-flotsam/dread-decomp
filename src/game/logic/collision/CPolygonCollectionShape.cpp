@@ -14,6 +14,8 @@
 #include "base/math/UnkSegment2D.h"
 #include "base/spatial/CPolygonCollection2D.h"
 #include "base/spatial/UnkPolygon2D.h"
+#include "game/UnkBox2D.h"
+#include "game/UnkBox3.h"
 #include "game/UnkCircle2D.h"
 #include "game/UnkLocalQuery.h"
 #include "game/UnkQueryBox.h"
@@ -21,6 +23,7 @@
 #include "game/UnkTileOutlineList.h"
 #include "game/logic/collision/CPolygonCollectionShape.h"
 #include "game/logic/collision/CShape.h"
+#include "game/logic/collision/UnkPolygonTreeNode.h"
 #include "game/malloc.h"
 #include "game/logic/collision/UnkColliderResult.h"
 #include "game/logic/collision/UnkPolygonHit.h"
@@ -54,15 +57,6 @@ static inline UnkSegment2D EdgeAt(const UnkPolygon2D& p, u32 i) {
     return UnkSegment2D(start.pos, i == p.count - 1 ? p.vertices->pos : p.vertices[i + 1].pos);
 }
 
-// A tree node: its box and, at 0x10, where the walk goes on when the box misses (< 0 for a leaf,
-// which is followed by the next node).
-struct UnkTreeNode_d636d8 {
-    f32 min_x, min_y;
-    f32 max_x, max_y;
-    s32 next;
-};
-static_assert(sizeof(UnkTreeNode_d636d8) == 0x14, "UnkTreeNode_d636d8 layout");
-
 // The base shape (0xa8 bytes); the shape data follows it.
 struct UnkShape {
     u8 unk_0x0[0xa8];
@@ -72,18 +66,14 @@ struct UnkShape {
 struct UnkShape10 : UnkShape {
     UnkPolygonCollection2D polygons;  // 0xa8
     bool has_tree;                    // 0xe8
-    UnkTreeNode_d636d8* nodes;
+    UnkPolygonTreeNode* nodes;
     u32 node_count;
 };
 static_assert(__builtin_offsetof(UnkShape10, has_tree) == 0xe8, "UnkShape10 layout");
 static_assert(__builtin_offsetof(UnkShape10, nodes) == 0xf0, "UnkShape10 layout");
 
-// The query shapes, in the collection's frame (as in src/game/UnkCollisionContacts.cpp).
-// An axis-aligned box (type 4).
-struct UnkBox2D {
-    f32 min_x, min_y;
-    f32 max_x, max_y;
-};
+// The query shapes, in the collection's frame (as in src/game/UnkCollisionContacts.cpp): a box (type 4) is
+// UnkBox2D.
 
 // A type-8 shape: a position, a half length along y and a radius.
 struct UnkShape8Geometry {
@@ -102,13 +92,8 @@ static inline CVector3D MakeVec3(f32 x, f32 y, f32 z) {
     return v;
 }
 
-struct UnkBox3D {
-    CVector3D min;
-    CVector3D max;
-};
-
-static inline UnkBox3D MakeBox3D(const CVector3D& min, const CVector3D& max) {
-    UnkBox3D b;
+static inline UnkBox3 MakeBox3D(const CVector3D& min, const CVector3D& max) {
+    UnkBox3 b;
     b.min = min;
     b.max = max;
     return b;
@@ -119,14 +104,14 @@ struct UnkTreeBox {
     CVector2D min;
     CVector2D max;
 
-    explicit UnkTreeBox(const UnkBox3D& b) {
+    explicit UnkTreeBox(const UnkBox3& b) {
         fn_710007b430(&min, &b.min);
         fn_710007b430(&max, &b.max);
     }
 };
 
 // A segment's bounding box.
-UnkBox3D fn_7100126ba0(const UnkSegment2D* seg);
+UnkBox3 fn_7100126ba0(const UnkSegment2D* seg);
 
 // A 3D vector's x and y (fn_710007b430), as a temporary.
 struct UnkProjected_d636d8 : CVector2D {
@@ -156,6 +141,8 @@ struct UnkLeafVisitor {
         : shape(s), extra(CopyOf(e)), query(q), result(NoContact()) {}
 };
 
+struct UnkTreeNode_d636d8;
+
 // Walks the tree: a node whose box meets `box` is entered (a leaf goes to `leaf`, which returns
 // false to stop), a node that misses is skipped.
 template <class V>
@@ -163,9 +150,9 @@ static inline void WalkTree(const UnkShape10* self, const UnkTreeBox& box, V* v,
     u32 count = self->node_count;
     u32 i = 0;
     while (i < count) {
-        const UnkTreeNode_d636d8& n = self->nodes[i];
+        const UnkPolygonTreeNode& n = self->nodes[i];
         if (box.max.x >= n.min_x && box.min.x <= n.max_x && box.max.y >= n.min_y && box.min.y <= n.max_y) {
-            if (n.next < 0 && !leaf(v, &n))
+            if (n.next < 0 && !leaf(v, reinterpret_cast<const UnkTreeNode_d636d8*>(&n)))
                 break;
             ++i;
         } else {
@@ -211,17 +198,17 @@ UnkColliderResult fn_7100d644d0(UnkPolygonCollection2D* self, const UnkSegment2D
 static const f32 kFloatMax = 3.4028235e38f;
 
 // A shape's box, unbounded in z.
-static inline UnkBox3D Unbounded(f32 min_x, f32 min_y, f32 max_x, f32 max_y) {
+static inline UnkBox3 Unbounded(f32 min_x, f32 min_y, f32 max_x, f32 max_y) {
     return MakeBox3D(MakeVec3(min_x, min_y, -kFloatMax), MakeVec3(max_x, max_y, kFloatMax));
 }
 
 // The box covering two others.
 static inline UnkBox2D Union(const UnkBox2D& a, const UnkBox2D& b) {
     UnkBox2D r;
-    r.min_x = a.min_x < b.min_x ? a.min_x : b.min_x;
-    r.min_y = a.min_y < b.min_y ? a.min_y : b.min_y;
-    r.max_x = a.max_x > b.max_x ? a.max_x : b.max_x;
-    r.max_y = a.max_y > b.max_y ? a.max_y : b.max_y;
+    r.x0 = a.x0 < b.x0 ? a.x0 : b.x0;
+    r.y0 = a.y0 < b.y0 ? a.y0 : b.y0;
+    r.x1 = a.x1 > b.x1 ? a.x1 : b.x1;
+    r.y1 = a.y1 > b.y1 ? a.y1 : b.y1;
     return r;
 }
 
@@ -233,7 +220,7 @@ UnkColliderResult fn_7100d63870(UnkShape10* self, const UnkBox2D* box, UnkLocalQ
     if (!self->has_tree)
         return fn_7100d63a40(&self->polygons, box, !(query->field_0x14 & 1), query);
     UnkLeafVisitor<UnkBox2D, bool> v(box, flag, query);
-    UnkTreeBox tree_box(Unbounded(box->min_x, box->min_y, box->max_x, box->max_y));
+    UnkTreeBox tree_box(Unbounded(box->x0, box->y0, box->x1, box->y1));
     WalkTree(self, tree_box, &v, fn_7100d6675c);
     return v.result;
 }
@@ -255,7 +242,7 @@ UnkColliderResult fn_7100d63c74(UnkShape10* self, const UnkShape8Geometry* shape
 }
 
 // A tree leaf's edge handle: its polygon and edge, or none (0xfffffff) for an inner node.
-static inline u32 LeafHandle(const UnkTreeNode_d636d8* node) {
+static inline u32 LeafHandle(const UnkPolygonTreeNode* node) {
     return node->next < 0 ? (u32)node->next & 0x7ffffff : 0xfffffff;
 }
 
@@ -268,7 +255,8 @@ struct UnkStruct_0x48;
 
 // The type-8 shape against a leaf's edge: every point found is reported to the query's sink (with
 // no sink, the first stops the walk). False when the walk is to stop.
-bool fn_7100d668d4(UnkLeafVisitor<UnkShape8Geometry, bool>* self, const UnkTreeNode_d636d8* node) {
+bool fn_7100d668d4(UnkLeafVisitor<UnkShape8Geometry, bool>* self, const UnkTreeNode_d636d8* leaf) {
+    const UnkPolygonTreeNode* node = reinterpret_cast<const UnkPolygonTreeNode*>(leaf);
     // Against one segment the test finds at most two points: the buffer has room for two only
     // (fn_7100129910's declaration in src/game/UnkCollisionContacts.cpp names a four-point one).
     UnkContactStorage<2> found;
@@ -331,7 +319,7 @@ UnkColliderResult fn_7100d64d3c(UnkShape* self, const UnkCircle2D* circle, const
     f32 r = circle->radius;
     UnkBox2D swept = Union(CircleBox(circle->x, circle->y, r), CircleBox(circle->x + dir->x, circle->y + dir->y, r));
     UnkLeafVisitor<UnkCircle2D, CVector2D> v(circle, UnkProjected_d636d8(dir), query);
-    UnkTreeBox tree_box(Unbounded(swept.min_x, swept.min_y, swept.max_x, swept.max_y));
+    UnkTreeBox tree_box(Unbounded(swept.x0, swept.y0, swept.x1, swept.y1));
     WalkTree(shape, tree_box, &v, fn_7100d66d84);
     return v.result;
 }
@@ -345,10 +333,10 @@ UnkColliderResult fn_7100d65200(UnkShape* self, const UnkBox2D* box, const CVect
     UnkShape10* shape = static_cast<UnkShape10*>(self);
     if (!shape->has_tree)
         return fn_7100d65410(&shape->polygons, box, dir, query);
-    UnkBox2D moved = {dir->x + box->min_x, dir->y + box->min_y, dir->x + box->max_x, dir->y + box->max_y};
+    UnkBox2D moved = {dir->x + box->x0, dir->y + box->y0, dir->x + box->x1, dir->y + box->y1};
     UnkBox2D swept = Union(moved, *box);
     UnkLeafVisitor<UnkBox2D, CVector2D> v(box, UnkProjected_d636d8(dir), query);
-    UnkTreeBox tree_box(Unbounded(swept.min_x, swept.min_y, swept.max_x, swept.max_y));
+    UnkTreeBox tree_box(Unbounded(swept.x0, swept.y0, swept.x1, swept.y1));
     WalkTree(shape, tree_box, &v, fn_7100d66ed8);
     return v.result;
 }
@@ -376,7 +364,7 @@ UnkColliderResult fn_7100d656a0(UnkShape* self, const UnkShape8Geometry* geom, c
     UnkBox2D swept =
         Union(CenteredBox(geom->x, geom->y, hx, hy), CenteredBox(geom->x + dir->x, geom->y + dir->y, hx, hy));
     UnkLeafVisitor<UnkShape8Geometry, CVector2D> v(geom, UnkProjected_d636d8(dir), query);
-    UnkTreeBox tree_box(Unbounded(swept.min_x, swept.min_y, swept.max_x, swept.max_y));
+    UnkTreeBox tree_box(Unbounded(swept.x0, swept.y0, swept.x1, swept.y1));
     WalkTree(shape, tree_box, &v, fn_7100d6702c);
     return v.result;
 }

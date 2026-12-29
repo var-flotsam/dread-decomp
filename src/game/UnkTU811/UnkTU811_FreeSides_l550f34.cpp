@@ -11,6 +11,7 @@
 #include "base/reflection/UnkReflCast.h"
 #include "game/CAbilityShinespark.h"
 #include "game/UnkActor.h"
+#include "game/UnkBox3.h"
 #include "game/UnkCollisionRecord.h"
 #include "game/UnkTU2510.h"
 #include "game/UnkTU341.h"
@@ -39,15 +40,10 @@ inline const UnkSides_l54efb0& AllSides_l550f34() {
     return s_value;
 }
 
-struct UnkAABB_l550f34 {
-    CVector3D min;
-    CVector3D max;
-};
-
 struct UnkBox2D_l550f34 {
     CVector2D min;
     CVector2D max;
-    explicit UnkBox2D_l550f34(const UnkAABB_l550f34& box) {
+    explicit UnkBox2D_l550f34(const UnkBox3& box) {
         fn_710007b430(&min, &box.min);
         fn_710007b430(&max, &box.max);
     }
@@ -68,7 +64,7 @@ struct UnkBoundsShape_l550f34 {
     virtual void vf_0x10();
     virtual void vf_0x18();
     virtual void vf_0x20();
-    virtual UnkAABB_l550f34 vf_0x28(void* transform);
+    virtual UnkBox3 vf_0x28(void* transform);
     u8 transform[0x8];  // 0x8
 };
 

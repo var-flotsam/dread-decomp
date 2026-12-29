@@ -5,6 +5,7 @@
 // initialiser. Names and layouts are placeholders (see src/game/msapi/material/SAlpha.cpp).
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkNoArg.h"
+#include "game/UnkTypedValue.h"
 #include <new>
 
 #include "base/core/CAsset.h"
@@ -480,12 +481,6 @@ struct UnkReadObject_ovb0098 {
     virtual UnkReadClass_ovb0098* GetClass();
 };
 
-// A value's type and where it is.
-struct UnkReadValue_ovb0098 {
-    const CType* type;
-    void* value;
-};
-
 // Whether the field is read: when it has no such attribute, or the attribute is 1.
 static inline bool Readable(UnkReadField_ovb0098* f) {
     UnkReflValue v = fn_710000cf10(f, base::reflection::attr::PersistenceKey(), true);
@@ -514,7 +509,7 @@ void fn_71001a69a0(UnkNoArg, CRntFile* file, void* dst) {
             typed.type = reinterpret_cast<char*>(obj->GetClass());
             typed.ptr = obj;
             char* text = buf;
-            UnkReadValue_ovb0098 value = {base::reflection::ValueType<const char*>(), &text};
+            UnkTypedValue value = {base::reflection::ValueType<const char*>(), &text};
             SetReflectedFieldValue(reinterpret_cast<UnkReflField*>(f), reinterpret_cast<const UnkReflFieldObject*>(&typed),
                           reinterpret_cast<UnkReflValueArg*>(&value));
         } else {

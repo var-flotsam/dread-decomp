@@ -9,8 +9,8 @@
 #include "game/UnkAutsharpAI_b0117.h"
 #include "game/UnkBallHit_l5cf2e8.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkNearestHitQuery.h"
 #include "game/UnkTU2510.h"
-#include "game/UnkTU365.h"
 #include "game/UnkXformNode.h"
 #include "types.h"
 
@@ -27,25 +27,6 @@ struct UnkMovement_l3cb4f8 {
 };
 
 // ---- the collision-tree segment query ----
-
-struct UnkSegmentHitQuery_l3cb4f8 {
-    void** vtable;
-    UnkBallHit_l5cf2e8 hit;
-    bool field_0x50;
-    u32 field_0x54;
-    CVector3D origin;
-    u64 field_0x68;
-
-    explicit UnkSegmentHitQuery_l3cb4f8(const CVector3D& o) {
-        vtable = g_unk_7101a20fa8 + 2;
-        field_0x50 = false;
-        origin.x = o.x;
-        origin.y = o.y;
-        origin.z = o.z;
-        field_0x68 = 0;
-    }
-    ~UnkSegmentHitQuery_l3cb4f8() { vtable = g_unk_7101a20ed8 + 2; }
-};
 
 // The segment fn_7100d5c518 tests: its two ends and the vector between them.
 struct UnkHitSegment_l3cb4f8 {
@@ -94,7 +75,7 @@ bool fn_71003cb4f8(UnkAutsharpAI_b0117* self) {
     }
 
     base::math::Vector3 origin = self->owner->xform.GetTranslation();
-    UnkSegmentHitQuery_l3cb4f8 query(CVector3D{origin.x, origin.y, origin.z});
+    UnkNearestHitQuery<UnkBallHit_l5cf2e8> query(CVector3D{origin.x, origin.y, origin.z});
     UnkTree* tree = static_cast<UnkTree*>(g_unk_7101d47310->field_0x608->field_0x820);
     if (fn_7100d5c518(tree, 0x80409, reinterpret_cast<const UnkBox*>(&segment), &query, 2))
         return true;

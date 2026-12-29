@@ -4,18 +4,13 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/Matrix44.h"
 #include "base/global/CStrId.h"
+#include "game/UnkFacingSource.h"
 #include "game/UnkXformNode.h"
 #include "types.h"
 
 using base::global::CStrId;
 
 struct UnkYamplotPick_b67a4;
-
-struct UnkPickFacing_l414170 {
-    void** vtable;
-
-    base::math::Vector3 vf_0x370() { return reinterpret_cast<base::math::Vector3 (*)(UnkPickFacing_l414170*)>(vtable[0x370 / 8])(this); }
-};
 
 struct UnkPickVec_l414170 {
     f32 x, y, z;
@@ -29,7 +24,7 @@ struct UnkPickActor_l414170 {
     u8 pad_0x0[0x38];
     base::math::Matrix44 transform;  // 0x38
     u8 pad_0x78[0x218 - 0x78];
-    UnkPickFacing_l414170* facing;  // 0x218
+    UnkFacingSource* facing;  // 0x218
 
     UnkPickVec_l414170 Position() const { return {transform.m[3], transform.m[7], transform.m[11]}; }
 };

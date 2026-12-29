@@ -1,3 +1,4 @@
+// build-flags: debug-info
 // Unit 684 (tools/tu_map.py; hint CChozoRobotSoldierDisruptionFieldAttack): the attack's start test. It fails
 // when fn_7100df5740 of the game manager says no, or when the owner's target (fn_7100d7c990) is farther away
 // than the tunable radius at g_tunable_char_class_chozo_robot_soldier_disruption_field_attack + 0x2c; otherwise the base attack's test (fn_7100360b84) decides.
@@ -18,7 +19,6 @@ static inline CVector3D Pos(const UnkActor* a) {
     return {a->field_0x44, a->field_0x54, a->field_0x64};
 }
 
-// NON_MATCHING(minor): the same instructions in another order or with other registers; not proved under rules 13 of tools/equiv_test.py: at the call to 0x7100360b84 the two builds may differ in v2, which that callee's bound may read and its estimate does not, so the test is inconclusive.
 bool fn_710046971c(CAttack* self, void* arg, u32 mode) {
     if (!fn_7100df5740(g_unk_7101d47310))
         return false;

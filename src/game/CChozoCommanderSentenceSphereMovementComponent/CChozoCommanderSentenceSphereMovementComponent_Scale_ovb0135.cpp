@@ -10,6 +10,7 @@
 #include "game/UnkActor.h"
 #include "game/UnkCollisionRecord.h"
 #include "game/UnkNavMeshHit.h"
+#include "game/UnkNavMovementView.h"
 #include "game/UnkTU362.h"
 #include "game/UnkXformNode.h"
 #include "game/logic/collision/CCircleShape2D.h"
@@ -44,13 +45,6 @@ struct UnkSpherePart_ovb0135 {
     }
 };
 
-struct UnkSphereMovementNav_ovb0135 {
-    void** vtable;
-    UnkNavMeshHit vf_0x2d8() {
-        return reinterpret_cast<UnkNavMeshHit (*)(UnkSphereMovementNav_ovb0135*)>(vtable[0x2d8 / 8])(this);
-    }
-};
-
 struct UnkSphereOwner_ovb0135 {
     void** vtable;
     u8 pad_0x8[0x3c];
@@ -72,7 +66,7 @@ static_assert(__builtin_offsetof(UnkSphereOwner_ovb0135, collision) == 0x2a0, "l
 
 struct UnkSphereTargetActor_ovb0135 {
     u8 pad_0x0[0x1f8];
-    UnkSphereMovementNav_ovb0135* movement;  // 0x1f8
+    UnkNavMovementView* movement;            // 0x1f8
 };
 struct UnkSphereTarget_ovb0135 {
     u8 pad_0x0[0x10];

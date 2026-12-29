@@ -3,6 +3,7 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "base/reflection/UnkReflCast.h"
+#include "game/UnkModelQueueNode.h"
 #include "game/UnkTU2739.h"
 #include "reflected/base/res/CRes.h"
 #include "types.h"
@@ -13,24 +14,19 @@ struct UnkItem_l1aa898 {
     base::core::CAsset* asset;  // 0x10
 };
 
-struct UnkNode_l1aa898 {
-    UnkItem_l1aa898* item;
-    UnkNode_l1aa898* next;
-};
-
 // A singly linked list that counts its nodes.
 struct UnkList_l1aa898 {
     u32 count;
-    UnkNode_l1aa898* head;
-    UnkNode_l1aa898* tail;
+    UnkModelQueueNode* head;
+    UnkModelQueueNode* tail;
     base::IAllocator* allocator;  // 0x18
 
     // Takes the node off the list and frees it. Returns the node after it, or null when the list doesn't have it.
-    UnkNode_l1aa898* Remove(UnkNode_l1aa898* node) {
-        UnkNode_l1aa898* prev = nullptr;
-        UnkNode_l1aa898* cur = head;
-        UnkNode_l1aa898* next;
-        UnkNode_l1aa898* last = nullptr;
+    UnkModelQueueNode* Remove(UnkModelQueueNode* node) {
+        UnkModelQueueNode* prev = nullptr;
+        UnkModelQueueNode* cur = head;
+        UnkModelQueueNode* next;
+        UnkModelQueueNode* last = nullptr;
         for (;;) {
             if (!cur)
                 return nullptr;
@@ -71,10 +67,10 @@ static inline base::res::CRes* AsRes_l1aa898(base::core::CAsset* asset) {
 
 void fn_71011aa898(UnkModelManager* manager, const base::global::CFilePathStrId* path) {
     UnkList_l1aa898& items = reinterpret_cast<UnkManager_l1aa898*>(manager)->items;
-    UnkNode_l1aa898* node = items.head;
+    UnkModelQueueNode* node = items.head;
     while (node) {
-        if (AsRes_l1aa898(node->item->asset)->asset_id.path == *path) {
-            UnkItem_l1aa898* item = node->item;
+        if (AsRes_l1aa898(reinterpret_cast<UnkItem_l1aa898*>(node->item)->asset)->asset_id.path == *path) {
+            UnkItem_71011a91c4* item = node->item;
             node = items.Remove(node);
             fn_71011a91c4(manager, item, 0);
         } else {

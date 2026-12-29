@@ -6,9 +6,9 @@
 #include "base/global/CStrId.h"
 #include "game/CCharClassAttackComponent.h"
 #include "game/UnkTU85.h"
+#include "game/UnkTypedValue.h"
 #include "types.h"
 
-using base::reflection::CType;
 using base::reflection::UnkReflTypedPtr;
 
 struct UnkReflField;
@@ -49,17 +49,12 @@ struct UnkAttackStrData_l789f5c {
     u64 key;
 };
 
-struct UnkAttackValue_l789f5c {
-    const CType* type;
-    void* value;
-};
-
 static inline bool Get(UnkAttackObject_l789f5c* obj, u64 key, f32* out) {
     UnkAttackClass_l789f5c* cls = obj->GetClass();
     UnkReflTypedPtr typed;
     typed.type = reinterpret_cast<char*>(obj->GetClass());
     typed.ptr = obj;
-    UnkAttackValue_l789f5c value = {base::reflection::ValueType<f32>(), out};
+    UnkTypedValue value = {base::reflection::ValueType<f32>(), out};
     if (UnkAttackField_l789f5c* field = cls->FindField(key)) {
         ReadReflectedFieldIntoTypedRef(reinterpret_cast<UnkReflField*>(field), reinterpret_cast<const UnkReflFieldObject*>(&typed),
                       reinterpret_cast<UnkReflValueArg*>(&value));

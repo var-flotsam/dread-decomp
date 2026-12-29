@@ -5,6 +5,7 @@
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "base/math/CVector.h"
+#include "base/reflection/CTypedValue.h"
 #include "game/UnkTU2563.h"
 #include "game/UnkTU83.h"
 #include "game_s2/UnkItem50.h"
@@ -387,16 +388,8 @@ struct UnkMinimapShapeTask {
     UnkMinimapShape_CMinimapData_3* shape;  // +0x8
 };
 
-// The step's result: two empty words and two codes.
-struct UnkMinimapStepResult {
-    u64 field_0x0;
-    u64 field_0x8;
-    u32 field_0x10;
-    u32 field_0x14;
-};
-
 // Recomputes the shape's 2D bounds from its points.
-UnkMinimapStepResult fn_7100e4f5f4(void* self, UnkMinimapShapeTask* task) {
+base::reflection::CTypedValue fn_7100e4f5f4(void* self, UnkMinimapShapeTask* task) {
     UnkMinimapShape_CMinimapData_3* shape = task->shape;
     shape->min = {__FLT_MAX__, __FLT_MAX__};
     shape->max = {-__FLT_MAX__, -__FLT_MAX__};
@@ -413,5 +406,5 @@ UnkMinimapStepResult fn_7100e4f5f4(void* self, UnkMinimapShapeTask* task) {
             shape->max = {hi.x > x ? hi.x : x, hi.y > y ? hi.y : y};
         }
     }
-    return {0, 0, 2, 1};
+    return {nullptr, nullptr, 2, 1};
 }

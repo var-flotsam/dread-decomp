@@ -3,6 +3,7 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
+#include "base/StateMachine.h"
 #include "base/UnkCountedArray.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
@@ -23,27 +24,18 @@ void fn_7100352a2c(UnkAimState_ovb0198d* self, bool on);
 void fn_710031d904(base::global::CRntVector<UnkOpticHandlePtr_ovb0059>* self,
                    const base::global::CRntVector<UnkOpticHandlePtr_ovb0059>* other);
 
-struct UnkLockonState_l31a958 {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10(s32 previous);  // entered
-    virtual void vf_0x18(s32 next);      // left
-    u64 field_0x8;
-    s32 id;
-};
-
 struct UnkLockonMachine_l31a958 {
     virtual void vf_0x0();
     virtual void vf_0x8();
     virtual void vf_0x10();
     virtual void vf_0x18();
-    virtual void vf_0x20(UnkLockonState_l31a958* previous, UnkLockonState_l31a958* next);
-    virtual void vf_0x28(UnkLockonState_l31a958* current, UnkLockonState_l31a958* next);
+    virtual void vf_0x20(base::State* previous, base::State* next);
+    virtual void vf_0x28(base::State* current, base::State* next);
 
     u64 field_0x8;
-    UnkLockonState_l31a958* current;
-    UnkLockonState_l31a958* previous;
-    base::UnkCountedArray<UnkLockonState_l31a958*, 16> states;
+    base::State* current;
+    base::State* previous;
+    base::UnkCountedArray<base::State*, 16> states;
     s32 pending;
     bool busy;
 
@@ -53,16 +45,16 @@ struct UnkLockonMachine_l31a958 {
         pending = id;
         if (busy)
             return;
-        UnkLockonState_l31a958* cur = current;
+        base::State* cur = current;
         if (!cur || cur->id != id) {
-            if (UnkLockonState_l31a958* next = base::FindState(states, id)) {
+            if (base::State* next = base::FindState(states, id)) {
                 if (cur) {
-                    cur->vf_0x18(id);
+                    cur->OnLeave(id);
                     vf_0x28(current, next);
                 }
                 previous = current;
                 current = next;
-                next->vf_0x10(previous ? previous->id : kNoState);
+                next->OnEnter(previous ? previous->id : kNoState);
                 vf_0x20(previous, next);
             }
         }

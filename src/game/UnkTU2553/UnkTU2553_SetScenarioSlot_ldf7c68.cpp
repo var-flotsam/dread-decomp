@@ -7,6 +7,7 @@
 #include "game/CBlackboard.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkGameManagerIdTable.h"
+#include "game/UnkNamedObjectNode.h"
 #include "game/UnkTU2727.h"
 #include "game/UnkTU57.h"
 #include "types.h"
@@ -29,11 +30,6 @@ struct UnkNamedObject_ldf7c68 {
 };
 static_assert(__builtin_offsetof(UnkNamedObject_ldf7c68, slots) == 0x160, "layout");
 
-struct UnkNamedNode_ldf7c68 {
-    UnkNamedObject_ldf7c68* value;
-    UnkNamedNode_ldf7c68* next;
-};
-
 // The request's two strings (the second at +0x208).
 struct UnkRequestStrings_ldf7c68 {
     CRntString first;
@@ -51,7 +47,7 @@ struct UnkRequest_ldf7c68 {
 
 struct UnkGameManagerSlots_ldf7c68 {
     u8 pad_0x0[0x478];
-    UnkNamedNode_ldf7c68* field_0x478;  // the objects registered by name
+    UnkNamedObjectNode* field_0x478;  // the objects registered by name
     u8 pad_0x480[0x370];
     CRntString field_0x7f0;  // the current scenario
     u8 field_0x820[0x968 - 0x820];
@@ -89,10 +85,10 @@ void fn_7100df7c68(UnkGameManager* manager, UnkRequest_ldf7c68* request) {
     }
     const CRntString& key = IdString_ldf7c68(GameManagerIdTable().field_0x16a8);
     UnkNamedObject_ldf7c68* found = nullptr;
-    for (UnkNamedNode_ldf7c68* n = self->field_0x478; n; n = n->next) {
+    for (UnkNamedObjectNode* n = self->field_0x478; n; n = n->next) {
         if (fn_710007f120(reinterpret_cast<const UnkCompared_0x30*>(&n->value->name),
                           reinterpret_cast<const UnkCompared_0x30*>(&key))) {
-            found = n->value;
+            found = reinterpret_cast<UnkNamedObject_ldf7c68*>(n->value);
             break;
         }
     }

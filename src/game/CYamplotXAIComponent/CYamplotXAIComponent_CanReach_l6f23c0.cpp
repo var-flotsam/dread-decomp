@@ -12,6 +12,7 @@
 #include "game/UnkAIPathSearch.h"
 #include "game/UnkActor.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkHitSegmentDelta2D.h"
 #include "game/UnkTU2510.h"
 #include "game/UnkTU365.h"
 #include "game/behaviortree/UnkSabotoruSearchOut_l675d54.h"
@@ -75,18 +76,6 @@ struct UnkProbeQuery_l6f23c0 {
         field_0x68 = 0;
     }
     ~UnkProbeQuery_l6f23c0() { vtable = g_unk_7101a20ed8 + 2; }
-};
-
-static inline CVector2D operator*(const CVector2D& v, f32 s) { return CVector2D{v.x * s, v.y * s}; }
-static inline CVector2D operator-(const CVector2D& a, const CVector2D& b) { return CVector2D{a.x - b.x, a.y - b.y}; }
-
-// The segment fn_7100d5c518 tests: its two ends and the vector between them.
-struct UnkProbeSegment_l6f23c0 {
-    CVector2D start;
-    CVector2D end;
-    CVector2D delta;
-
-    UnkProbeSegment_l6f23c0(const CVector2D& s, const CVector2D& e) : start(s), end(e), delta(e - s) {}
 };
 
 // The movement's path state (at +0x8e8 of the movement, kind 1).
@@ -154,7 +143,7 @@ bool fn_71006f23c0(UnkYamplotXAI_l6f23c0* self) {
         UnkActor* target = fn_7100d7c990(reinterpret_cast<UnkActor*>(self->actor));
         const CVector2D up{0.0f, 1.0f};
         const CVector2D start{target->field_0x44, target->field_0x54};
-        UnkProbeSegment_l6f23c0 segment(start, start - up * 800.0f);
+        UnkHitSegmentDelta2D segment(start, start - up * 800.0f);
         UnkProbeQuery_l6f23c0 query(Translation(self->actor->transform));
         UnkTree* tree = static_cast<UnkTree*>(g_unk_7101d47310->field_0x608->field_0x820);
         if (fn_7100d5c518(tree, 0x80401, reinterpret_cast<const UnkBox*>(&segment), &query, 2)) {

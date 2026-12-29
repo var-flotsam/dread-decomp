@@ -8,6 +8,7 @@
 #include "game/GUI/CDisplayObjectContainer.h"
 #include "game/GUI/CMainMenu.h"
 #include "game/UnkGuiDisplayObject.h"
+#include "reflected/GUI/CList.h"
 #include "types.h"
 
 using base::global::CRntString;
@@ -22,12 +23,6 @@ struct UnkListTarget_lb51178 {
     UnkGuiDisplayObject* root;  // 0x270
     u8 pad_0x278[0x8];
     s32 mode;  // 0x280
-};
-
-struct UnkGuiList_lb51178 {
-    u8 pad_0x0[0x262];
-    bool field_0x262;
-    bool field_0x263;
 };
 
 static inline UnkGuiDisplayObject* FindList(UnkGuiDisplayObject* root, const char* name) {
@@ -46,7 +41,7 @@ void AttachCompositionRootAndSetListCompositionFlags(UnkListComposition_lb51178*
     if (target->mode == 5 || target->mode == 8)
         return;
     target->root = self->root;
-    auto* list = reinterpret_cast<UnkGuiList_lb51178*>(FindList(self->root, "Content.ListComposition"));
+    auto* list = reinterpret_cast<GUI::CList*>(FindList(self->root, "Content.ListComposition"));
     if (list) {
         bool selected = target->mode == 4;
         list->field_0x263 = false;

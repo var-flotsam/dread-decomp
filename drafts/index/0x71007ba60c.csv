@@ -1,2 +1,0 @@
-address,size,file,difference,similarity,differing_instructions,from,note
-0x71007ba60c,1832,drafts/game/CDroppableComponent/CDroppableComponent_Update_l7ba60c.cpp,registers or order,99.1,4,lanea6,4 instructions: two z products use s3 where the original keeps s0/s2 (the compiler's FP load balancing)

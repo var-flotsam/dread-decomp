@@ -18,6 +18,7 @@
 #include "game/CProgressStatsManager/CTunableProgressStatManager.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkRecord_7101147868.h"
+#include "game/UnkReportBoard.h"
 #include "game/UnkTU2553.h"
 #include "game/UnkTU2569.h"
 #include "game/UnkTU2571.h"
@@ -124,11 +125,6 @@ struct UnkCentralPlayer_l404c24 {
     UnkInventory_7101147868* inventory;  // 0x270
 };
 
-// The report board (0x30 bytes): the records and a flag.
-struct UnkReportBoard_l404c24 {
-    CRntVector<UnkRecord_7101147868> records{0xf};
-    bool flag_0x28 = true;
-};
 // fn_7100ec4454 (game/UnkTU2569.h) takes the definition's own types; the board and the records are passed
 // as those.
 
@@ -147,7 +143,7 @@ static inline UnkCounters_b0166* Counters() {
 static inline UnkSettings_b0158* Board() {
     UnkSettings_b0158* board = g_unk_71726bc568;
     if (!board) {
-        board = reinterpret_cast<UnkSettings_b0158*>(new (AllocateObject(0x30, 0x3f)) UnkReportBoard_l404c24());
+        board = reinterpret_cast<UnkSettings_b0158*>(new (AllocateObject(0x30, 0x3f)) UnkReportBoard());
         g_unk_71726bc568 = board;
     }
     return board;

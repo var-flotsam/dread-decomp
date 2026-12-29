@@ -1,30 +1,12 @@
 // Unit 2702 (hint CAIComponent): runs every attack check of the AI's list on a query built from the
 // AI's attack parameters and reports whether any of them held.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
-#include "base/UnkVtableList.h"
-#include "game/CAttack.h"
 #include "game/UnkActor.h"
-#include "game/UnkQueryNode_l696088.h"
+#include "game/UnkQueryNodeList.h"
 #include "game/UnkQueryRef_l696088.h"
 #include "game/UnkTU394.h"
 #include "game_s2/UnkRefObject.h"
 #include "types.h"
-
-// A list of nodes freed through the allocator.
-struct UnkQueryNodeList_l696088 : base::UnkVtableList<void> {
-    ~UnkQueryNodeList_l696088() {
-        vtable = g_unk_7101a21540 + 0x10;
-        UnkQueryNode_l696088* n = static_cast<UnkQueryNode_l696088*>(head);
-        while (n) {
-            UnkQueryNode_l696088* next = n->next;
-            allocator->Free(n);
-            n = next;
-        }
-        count = 0;
-        head = nullptr;
-        tail = nullptr;
-    }
-};
 
 // The query an attack check takes: built by fn_71002c6f80 from the actor and the parameters.
 struct UnkAttackQuery_l696088 {
@@ -34,7 +16,7 @@ struct UnkAttackQuery_l696088 {
     u8 pad_0x10[9];
     bool field_0x19;
     u8 pad_0x1a[0xe];
-    UnkQueryNodeList_l696088 nodes;  // 0x28
+    UnkQueryNodeList nodes;          // 0x28
 
     UnkAttackQuery_l696088(UnkActor* actor, void* params) {
         fn_71002c6f80(reinterpret_cast<UnkAttackQuery_ovb0115*>(this), actor, params);

@@ -7,29 +7,21 @@
 #include <new>
 
 #include "game/SCameraRailNode.h"
+#include "game/UnkRailNodeRaw.h"
 #include "types.h"
 #include "game/UnkTU341.h"
 
 // The move constructor, typed as CCentralUnitComponent's 0x40-byte half (one declaration per symbol).
 
-struct UnkRailNodeRaw_b46a3 {
-    void* vtable;
-    u32 field_0x8;
-    u32 field_0xc;
-    u32 field_0x10;
-    u32 pad_0x14;
-    UnkHalf_cu set;  // 0x18
-};
-
 struct UnkRailValue_b46a3 {
     u32 word;
     u32 pad_0x4;
-    UnkRailNodeRaw_b46a3 node;  // 0x8
+    UnkRailNodeRaw node;  // 0x8
 };
 
 struct UnkRailRefs_b46a3 {
     u32* word;
-    UnkRailNodeRaw_b46a3* node;
+    UnkRailNodeRaw* node;
 };
 
 struct UnkRailTrackValue_b46a3 {
@@ -40,7 +32,7 @@ struct UnkRailTrackValue_b46a3 {
     u32 kind;  // 0x60
 };
 
-static inline void MoveNode(UnkRailNodeRaw_b46a3* d, UnkRailNodeRaw_b46a3* s) {
+static inline void MoveNode(UnkRailNodeRaw* d, UnkRailNodeRaw* s) {
     d->vtable = g_unk_7101aa2888 + 0x10;
     d->field_0x8 = s->field_0x8;
     d->field_0xc = s->field_0xc;

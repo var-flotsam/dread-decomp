@@ -4,6 +4,7 @@
 // stores it in the block and tells the object of the change (vf_0xa0, the first time, or with the block's
 // own dirty flag at +8). Each returns an empty result of kind 2.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "base/math/CVector.h"
 #include "game/UnkGuiDisplayObject.h"
 #include "game/UnkGuiOwner_gdo.h"
 #include "game/UnkResult_0x18_gdo.h"
@@ -113,28 +114,23 @@ UnkResult_0x18_gdo fn_71011d61b4(void*, UnkGuiOwner_gdo* owner, UnkValueSource_g
     return Done_gdo();
 }
 
-// The object's two 2D vectors at +0x8c and +0x94, each set one component at a time.
-struct UnkGuiVec2_gdo {
-    f32 x;
-    f32 y;
-};
-
 // The comparison tests the component that was not set first.
 template <int Component>
-static inline bool Differs_gdo(const UnkGuiVec2_gdo& a, const UnkGuiVec2_gdo& b) {
+static inline bool Differs_gdo(const base::math::CVector2D& a, const base::math::CVector2D& b) {
     if (Component == 0)
         return a.y - b.y != 0.0f || a.x - b.x != 0.0f;
     return a.x - b.x != 0.0f || a.y - b.y != 0.0f;
 }
 
+// Sets one component of one of the object's two 2D vectors (at +0x8c and +0x94).
 template <u32 Offset, int Component, u32 Bits>
 static inline UnkResult_0x18_gdo SetComponent_gdo(UnkGuiOwner_gdo* owner,
                                                                                   UnkValueSource_gdo** source) {
     UnkValueSource_gdo* src = *source;
     UnkGuiDisplayObject* target = owner->target;
     f32 value = PickArg_gdo<f32>(src);
-    UnkGuiVec2_gdo* vec = reinterpret_cast<UnkGuiVec2_gdo*>(reinterpret_cast<char*>(target) + Offset);
-    UnkGuiVec2_gdo next = *vec;
+    base::math::CVector2D* vec = reinterpret_cast<base::math::CVector2D*>(reinterpret_cast<char*>(target) + Offset);
+    base::math::CVector2D next = *vec;
     if (Component == 0)
         next.x = value;
     else

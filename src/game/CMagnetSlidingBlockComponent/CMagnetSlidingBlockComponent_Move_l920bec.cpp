@@ -3,36 +3,13 @@
 // state machine at +0x280 for state 1 and plays the block's timeline key.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/CountedRef.h"
+#include "base/StateMachine.h"
 #include "game/CMagnetSlidingBlockComponent.h"
 #include "game/CMagnetSlidingBlockRailComponent.h"
 #include "base/UnkCountedArray.h"
 #include "game/UnkTU2523.h"
 #include "game/UnkTU437.h"
 #include "types.h"
-
-struct UnkSlideState_l920bec {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10(s32 previous);  // entered
-    virtual void vf_0x18(s32 next);      // left
-    u64 field_0x8;
-    s32 id;
-};
-
-struct UnkSlideMachine_l920bec {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10();
-    virtual void vf_0x18();
-    virtual void vf_0x20(UnkSlideState_l920bec* previous, UnkSlideState_l920bec* next);
-    virtual void vf_0x28(UnkSlideState_l920bec* current, UnkSlideState_l920bec* next);
-    u64 field_0x8;
-    UnkSlideState_l920bec* current;
-    UnkSlideState_l920bec* previous;
-    base::UnkCountedArray<UnkSlideState_l920bec*, 16> states;
-    s32 pending;
-    bool busy;
-};
 
 // What the rail handle refers to: a counted reference to the rail's object.
 struct UnkSlideRailRef_l920bec : base::RefCounted {
@@ -44,7 +21,7 @@ struct UnkSlidingBlock_l920bec {
     u8 pad_0x8[0x28];
     void* owner;  // 0x30
     u8 pad_0x38[0x280 - 0x38];
-    UnkSlideMachine_l920bec machine;  // 0x280
+    base::StateMachine machine;  // 0x280
     u8 pad_0x330[0x334 - 0x330];
     f32 fTimeToCompleteMovementTowardsEnd;    // 0x334
     f32 fTimeToCompleteMovementTowardsStart;  // 0x338
@@ -78,7 +55,6 @@ struct UnkSlidingBlock_l920bec {
     }
 };
 static_assert(__builtin_offsetof(UnkSlidingBlock_l920bec, machine) == 0x280, "layout");
-static_assert(__builtin_offsetof(UnkSlideMachine_l920bec, pending) == 0xa4, "layout");
 static_assert(__builtin_offsetof(UnkSlidingBlock_l920bec, delay) == 0x344, "layout");
 static_assert(__builtin_offsetof(UnkSlidingBlock_l920bec, rail) == 0x460, "layout");
 
@@ -96,21 +72,22 @@ static inline void* RailObject(UnkSlidingBlock_l920bec* self) {
     return nullptr;
 }
 
-static inline void RequestState(UnkSlideMachine_l920bec* self, s32 id) {
+static inline void RequestState(base::StateMachine* self, s32 id) {
     self->pending = id;
-    if (self->busy)
+    if (self->updating)
         return;
-    UnkSlideState_l920bec* current = self->current;
+    base::State* current = self->current;
     if (!current || current->id != id) {
-        if (UnkSlideState_l920bec* next = base::FindState(self->states, id)) {
+        base::State** slot;
+        if (base::State* next = base::FindStateSlot(self->states, self->count, id, slot) ? *slot : nullptr) {
             if (current) {
-                current->vf_0x18(id);
-                self->vf_0x28(self->current, next);
+                current->OnLeave(id);
+                self->OnLeft(self->current, next);
             }
             self->previous = self->current;
             self->current = next;
-            next->vf_0x10(self->previous ? self->previous->id : 6);
-            self->vf_0x20(self->previous, next);
+            next->OnEnter(self->previous ? self->previous->id : 6);
+            self->OnEntered(self->previous, next);
         }
     }
     self->pending = 6;
@@ -144,7 +121,7 @@ void fn_7100920bec(UnkSlidingBlock_l920bec* self, f32 dt) {
                 self->remaining = 0.0f;
                 self->from = self->to;
             }
-            UnkSlideState_l920bec* state = self->machine.current;
+            base::State* state = self->machine.current;
             switch (state ? state->id : 0) {
             case 5: {
                 f32 lerp = self->Lerp(left);

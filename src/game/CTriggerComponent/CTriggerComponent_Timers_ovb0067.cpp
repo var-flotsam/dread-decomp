@@ -8,21 +8,13 @@
 
 #include "game/CActorComponent.h"
 #include "game/CTriggerComponent.h"
+#include "game/UnkActor.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTU2553.h"
 #include "game/UnkXformNode.h"
 #include "types.h"
 
 struct UnkPlayer;
-
-struct UnkTriggerPlayerPos_ovb0067 {
-    u8 pad_0x0[0x44];
-    f32 x;  // 0x44
-    u8 pad_0x48[0xc];
-    f32 y;  // 0x54
-    u8 pad_0x58[0xc];
-    f32 z;  // 0x64
-};
 
 struct UnkTriggerTimer_ovb0067 {
     u8 pad_0x0[8];
@@ -60,11 +52,11 @@ __attribute__((always_inline)) static inline void UpdateTimers(UnkTriggerUpdate_
     if (!fn_710024fbc8(self))
         return;
     fn_7100a5e8a4(self);
-    UnkTriggerPlayerPos_ovb0067* player =
-        reinterpret_cast<UnkTriggerPlayerPos_ovb0067*>(fn_7100dec788(g_unk_7101d47310));
+    UnkActor* player =
+        reinterpret_cast<UnkActor*>(fn_7100dec788(g_unk_7101d47310));
     if (player) {
         self->has_player = true;
-        self->player_pos = base::math::Vector3(player->x, player->y, player->z);
+        self->player_pos = base::math::Vector3(player->field_0x44, player->field_0x54, player->field_0x64);
     } else {
         self->has_player = false;
     }

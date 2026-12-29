@@ -13,6 +13,7 @@
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/GUI/CDisplayObjectContainer.h"
+#include "game/GUI/UnkListLink_l200790.h"
 #include "game/UnkGuiDisplayObject.h"
 #include "game/UnkGuiHandle.h"
 #include "game/UnkGuiRoot.h"
@@ -150,14 +151,9 @@ struct UnkMapRegions_lb24b24 : CRntSmallDictionary<CStrId, UnkMapRegion_lb24b24>
     }
 };
 
-struct UnkMapChildLink_lb24b24 {
-    UnkGuiDisplayObject* child;
-    UnkMapChildLink_lb24b24* next;
-};
-
 struct UnkMapContainer_lb24b24 : UnkGuiDisplayObjectContainer {
     u8 pad_0x198[0x1d0 - 0x198];
-    UnkMapChildLink_lb24b24* children;  // 0x1d0
+    UnkListLink_l200790* children;  // 0x1d0
 };
 static_assert(__builtin_offsetof(UnkMapContainer_lb24b24, children) == 0x1d0, "UnkMapContainer_lb24b24 layout");
 
@@ -232,15 +228,15 @@ void fn_7100b24b24(UnkMapComposition_lb24b24* self) {
         fn_7100b259c8(reinterpret_cast<UnkGlobalMapLayout_lb259c8*>(self));
     }
 
-    for (UnkMapChildLink_lb24b24* link = self->areas->children; link; link = link->next) {
-        CStrId map = link->child->field_0x130;
-        if (auto* area = static_cast<UnkMapContainer_lb24b24*>(CastTo<fn_7100b21170>(link->child))) {
+    for (UnkListLink_l200790* link = self->areas->children; link; link = link->next) {
+        CStrId map = link->item->field_0x130;
+        if (auto* area = static_cast<UnkMapContainer_lb24b24*>(CastTo<fn_7100b21170>(link->item))) {
             UnkScenarioId scenario = fn_7100b22910(map);
             UnkMapRegion_lb24b24 region(area);
-            for (UnkMapChildLink_lb24b24* mark = area->children; mark; mark = mark->next) {
-                UnkMovableStrId_lb24b24 name = mark->child->field_0x130;
+            for (UnkListLink_l200790* mark = area->children; mark; mark = mark->next) {
+                UnkMovableStrId_lb24b24 name = mark->item->field_0x130;
                 if (NameHas(name, "TELEPORT_")) {
-                    UnkGuiDisplayObject* sprite = CastTo<fn_71011f6890>(mark->child);
+                    UnkGuiDisplayObject* sprite = CastTo<fn_71011f6890>(mark->item);
                     if (!sprite)
                         continue;
                     fn_71011cdc30(sprite, false);
@@ -253,7 +249,7 @@ void fn_7100b24b24(UnkMapComposition_lb24b24* self) {
                     }
                 }
                 if (NameHas(name, "ItemOrb_")) {
-                    UnkGuiDisplayObject* sprite = CastTo<fn_71011f6890>(mark->child);
+                    UnkGuiDisplayObject* sprite = CastTo<fn_71011f6890>(mark->item);
                     if (!sprite)
                         continue;
                     fn_71011cdc30(sprite, false);
@@ -265,7 +261,7 @@ void fn_7100b24b24(UnkMapComposition_lb24b24* self) {
                     }
                 }
                 if (NameHas(name, "ItemCube_")) {
-                    if (UnkGuiDisplayObject* sprite = CastTo<fn_71011f6890>(mark->child)) {
+                    if (UnkGuiDisplayObject* sprite = CastTo<fn_71011f6890>(mark->item)) {
                         fn_71011cdc30(sprite, false);
                         if (NameHas(name, "_glow"))
                             self->item_cube_glow = sprite;

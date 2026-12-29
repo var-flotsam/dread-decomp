@@ -9,6 +9,7 @@
 #include "game/CGameManager/CTunableGameManager.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkGameManagerIdTable.h"
+#include "game/UnkNamedObjectNode.h"
 #include "game/UnkPtrList.h"
 #include "game/UnkPtrListNode.h"
 #include "game/UnkTU0.h"
@@ -33,18 +34,9 @@ static inline T* Singleton_ldfde4c(T*& instance) {
     return instance;
 }
 
-struct UnkNamedObject;
 struct UnkNamedUser;
 
-// An object registered by name, and what fn_7101190890 gives for it and a scenario.
-struct UnkNamedObject_ldfde4c {
-    u8 pad_0x0[0x8];
-    CRntString name;
-};
-struct UnkNamedNode_ldfde4c {
-    UnkNamedObject_ldfde4c* value;
-    UnkNamedNode_ldfde4c* next;
-};
+// What fn_7101190890 gives for an object registered by name and a scenario.
 struct UnkNamedUser_ldfde4c {
     u8 pad_0x0[0x88];
     bool field_0x88;
@@ -59,7 +51,7 @@ static inline const CRntString& IdString_ldfde4c(const CStrId& id) {
 // The game manager's members this uses (game/UnkGameManager.h leaves them as padding).
 struct UnkGameManagerSlots_ldfde4c {
     u8 pad_0x0[0x478];
-    UnkNamedNode_ldfde4c* field_0x478;  // the objects registered by name
+    UnkNamedObjectNode* field_0x478;  // the objects registered by name
     u8 pad_0x480[0x370];
     CRntString field_0x7f0;  // the current scenario
     u8 field_0x820[1];       // a blackboard
@@ -78,8 +70,8 @@ s32 fn_7100dfde4c(UnkGameManager* manager) {
     blackboards.PushBack(self->field_0x820);
     const CRntString& scenario = self->field_0x7f0;
     const CRntString& key = IdString_ldfde4c(GameManagerIdTable().field_0x16a8);
-    UnkNamedObject_ldfde4c* found = nullptr;
-    for (UnkNamedNode_ldfde4c* n = self->field_0x478; n; n = n->next) {
+    UnkNamedObject* found = nullptr;
+    for (UnkNamedObjectNode* n = self->field_0x478; n; n = n->next) {
         if (fn_710007f120(reinterpret_cast<const UnkCompared_0x30*>(&n->value->name),
                           reinterpret_cast<const UnkCompared_0x30*>(&key))) {
             found = n->value;
@@ -88,7 +80,7 @@ s32 fn_7100dfde4c(UnkGameManager* manager) {
     }
     if (found) {
         auto* user = reinterpret_cast<UnkNamedUser_ldfde4c*>(
-            fn_7101190890(reinterpret_cast<UnkNamedObject*>(found), CRntString(scenario)));
+            fn_7101190890(found, CRntString(scenario)));
         user->field_0x88 = true;
     }
     CRntString name(scenario);

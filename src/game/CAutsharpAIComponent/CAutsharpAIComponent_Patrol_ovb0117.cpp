@@ -20,10 +20,12 @@
 #include "game/UnkBallHit_l5cf2e8.h"
 #include "game/UnkBehaviorTree.h"
 #include "game/UnkEffectParams_b0117.h"
+#include "game/UnkFlaggedMovement.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkHitSegment2D.h"
+#include "game/UnkNearestHitQuery.h"
 #include "game/UnkTU1501.h"
 #include "game/UnkTU2510.h"
-#include "game/UnkTU365.h"
 #include "game/UnkXformNode.h"
 #include "game/behaviortree/CGoToSideAction.h"
 #include "game/behaviortree/CSetAnimDependsOnDirAction.h"
@@ -33,42 +35,6 @@
 
 using base::math::CVector2D;
 using base::math::CVector3D;
-
-// ---- the collision-tree segment query (as src/game/CCharacterMovement.cpp spells it) ----
-
-struct UnkSegmentHitQuery_b0117 {
-    void** vtable;
-    UnkBallHit_l5cf2e8 hit;
-    bool field_0x50;
-    u32 field_0x54;
-    CVector3D origin;
-    u64 field_0x68;
-
-    explicit UnkSegmentHitQuery_b0117(const CVector3D& o) {
-        vtable = g_unk_7101a20fa8 + 2;
-        field_0x50 = false;
-        origin.x = o.x;
-        origin.y = o.y;
-        origin.z = o.z;
-        field_0x68 = 0;
-    }
-    ~UnkSegmentHitQuery_b0117() { vtable = g_unk_7101a20ed8 + 2; }
-};
-
-struct UnkHitSegment_b0117 {
-    CVector2D start;
-    CVector2D end;
-    CVector2D delta;
-
-    UnkHitSegment_b0117(const CVector2D& s, const CVector2D& e) {
-        start.x = s.x;
-        start.y = s.y;
-        end.x = e.x;
-        end.y = e.y;
-        delta.x = e.x - s.x;
-        delta.y = e.y - s.y;
-    }
-};
 
 struct UnkTree;
 struct UnkBox;
@@ -114,15 +80,6 @@ struct UnkParams6_b0117 {
     u32 field_0x34;
     u8 field_0x38;
     u8 field_0x39;
-};
-
-// The movement at the owner's +0x1f0: a flag at +0xf9 with its change handler (vf_0x260).
-struct UnkAutsharpMovement_b0117 {
-    void** vtable;
-    u8 pad_0x8[0xf1];
-    bool field_0xf9;
-
-    void vf_0x260() { reinterpret_cast<void (*)(UnkAutsharpMovement_b0117*)>(vtable[0x260 / 8])(this); }
 };
 
 // The kind-5 block: all clear.
@@ -242,7 +199,7 @@ void fn_71003c9eac(UnkAutsharpAI_b0117* self, bool flag) {
     effect.field_0x51 = flag;
     effect.field_0x52 = 1;
     fn_71010c7e6c(sink, &effect, 1);
-    auto* movement = static_cast<UnkAutsharpMovement_b0117*>(self->owner->field_0x1f0);
+    auto* movement = static_cast<UnkFlaggedMovement*>(self->owner->field_0x1f0);
     if (movement->field_0xf9) {
         movement->field_0xf9 = false;
         movement->vf_0x260();
@@ -407,7 +364,7 @@ bool fn_71003cbb18(UnkAutsharpAI_b0117* self) {
         return true;
     }
     fn_71003cbd2c(reinterpret_cast<UnkAutsharpAI_b61a2*>(self), true);
-    auto* sink = static_cast<UnkAutsharpMovement_b0117*>(self->owner->field_0x218);
+    auto* sink = static_cast<UnkFlaggedMovement*>(self->owner->field_0x218);
     if (sink) {
         self->field_0x14748 = false;
         u32 count = self->point_count;
@@ -456,8 +413,9 @@ bool fn_71003cc304(UnkAutsharpAI_b0117* self) {
         UnkTree* tree = static_cast<UnkTree*>(g_unk_7101d47310->field_0x608->field_0x820);
         CVector2D start = {owner->xform.m[0][3], owner->xform.m[1][3]};
         CVector2D end = {start.x + dx * 160.0f, start.y + dy * 160.0f};
-        UnkHitSegment_b0117 segment(start, end);
-        UnkSegmentHitQuery_b0117 query(CVector3D{owner->xform.m[0][3], owner->xform.m[1][3], owner->xform.m[2][3]});
+        UnkHitSegment2D segment(start, end);
+        UnkNearestHitQuery<UnkBallHit_l5cf2e8> query(
+            CVector3D{owner->xform.m[0][3], owner->xform.m[1][3], owner->xform.m[2][3]});
         if (fn_7100d5c518(tree, 0x80409, reinterpret_cast<const UnkBox*>(&segment), &query, 2))
             return true;
     }
@@ -551,7 +509,7 @@ s32 fn_71003cca50(UnkAutsharpAI_b0117* self, UnkAutsharpEvent_b0117* event) {
     if (!self->field_0x1470c) {
         self->field_0x1470c = true;
         self->field_0x1473c = true;
-        auto* sink = static_cast<UnkAutsharpMovement_b0117*>(self->owner->field_0x218);
+        auto* sink = static_cast<UnkFlaggedMovement*>(self->owner->field_0x218);
         if (sink) {
             UnkEffectParams3_b0117 params;
             params.field_0xc = 0;

@@ -836,7 +836,7 @@ address,size,name,name_source,subsystem,status
 0x7100426c7c,360,CChozoCommanderAttack_GetDCShotAimAngle,inferred,game/ai?,O
 0x7100426de4,464,fn_7100426de4,unknown,game/ai?,O
 0x7100426fb4,148,CChozoCommanderAttack_SwitchOnPart,inferred,game/ai?,O
-0x7100427048,1336,fn_7100427048,unknown,game/ai?,U
+0x7100427048,1336,fn_7100427048,unknown,game/ai?,m
 0x7100427580,80,fn_7100427580,unknown,game/ai?,O
 0x71004275d0,28,CChozoCommanderAttack::refl_GetDynamicClass,reflection,game/ai,O
 0x71004275ec,36,fn_71004275ec,unknown,game/ai?,O
@@ -888,7 +888,7 @@ address,size,name,name_source,subsystem,status
 0x7100428cb0,160,fn_7100428cb0,unknown,game/ai?,O
 0x7100428d50,1588,fn_7100428d50,unknown,game/ai?,O
 0x7100429384,340,CChozoCommanderBeamBurstAttack_SignalBeamBurstStart,inferred,game/ai?,O
-0x71004294d8,1156,fn_71004294d8,unknown,game/ai?,U
+0x71004294d8,1156,fn_71004294d8,unknown,game/ai?,O
 0x710042995c,508,fn_710042995c,unknown,game/ai?,O
 0x7100429b58,440,fn_7100429b58,unknown,game/ai?,O
 0x7100429d10,820,fn_7100429d10,unknown,game/ai?,O
@@ -1417,7 +1417,7 @@ address,size,name,name_source,subsystem,status
 0x7100444378,404,fn_7100444378,unknown,game/ai?,O
 0x710044450c,456,fn_710044450c,unknown,game/ai?,O
 0x71004446d4,100,fn_71004446d4,unknown,game/ai?,O
-0x7100444738,4076,fn_7100444738,unknown,game/ai?,U
+0x7100444738,4076,fn_7100444738,unknown,game/ai?,O
 0x7100445724,60,fn_7100445724,unknown,game/ai?,O
 0x7100445760,28,CChozoCommanderZeroLaserAttack::refl_GetDynamicClass,reflection,game/ai,O
 0x710044577c,80,fn_710044577c,unknown,game/ai?,O
@@ -1463,7 +1463,7 @@ address,size,name,name_source,subsystem,status
 0x71004468a8,268,fn_71004468a8,unknown,game/ai?,O
 0x71004469b4,2348,fn_71004469b4,unknown,game/ai?,O
 0x71004472e0,4,fn_71004472e0,unknown,game/ai?,O
-0x71004472e4,4076,fn_71004472e4,unknown,game/ai?,U
+0x71004472e4,4076,fn_71004472e4,unknown,game/ai?,O
 0x71004482d0,352,fn_71004482d0,unknown,game/ai?,O
 0x7100448430,1132,fn_7100448430,unknown,game/ai?,O
 0x710044889c,28,CChozoCommanderZeroLaserGroundedAttack::refl_GetDynamicClass,reflection,game/ai,O
@@ -1753,7 +1753,7 @@ address,size,name,name_source,subsystem,status
 0x7100459f94,24,fn_7100459f94,unknown,game/components?,O
 0x7100459fac,8,fn_7100459fac,unknown,game/components?,O
 0x7100459fb4,840,fn_7100459fb4,unknown,game/components?,O
-0x710045a2fc,1112,fn_710045a2fc,unknown,game/components?,U
+0x710045a2fc,1112,fn_710045a2fc,unknown,game/components?,m
 0x710045a754,296,fn_710045a754,unknown,game/components?,O
 0x710045a87c,56,fn_710045a87c,unknown,game/components?,O
 0x710045a8b4,168,fn_710045a8b4,unknown,game/components?,O
@@ -2172,7 +2172,7 @@ address,size,name,name_source,subsystem,status
 0x7100469508,388,CChozoRobotSoldierDisruptionFieldAttack::refl_InitClass,reflection,game/ai,O
 0x710046968c,48,fn_710046968c,unknown,game/ai?,O
 0x71004696bc,96,fn_71004696bc,unknown,game/ai?,O
-0x710046971c,192,fn_710046971c,unknown,game/ai?,m
+0x710046971c,192,fn_710046971c,unknown,game/ai?,O
 0x71004697dc,4,fn_71004697dc,unknown,game/ai?,O
 0x71004697e0,4,fn_71004697e0,unknown,game/ai?,O
 0x71004697e4,4,fn_71004697e4,unknown,game/ai?,O
@@ -2366,7 +2366,7 @@ address,size,name,name_source,subsystem,status
 0x710046f6a0,1256,fn_710046f6a0,unknown,game/ai?,m
 0x710046fb88,496,fn_710046fb88,unknown,game/ai?,O
 0x710046fd78,164,fn_710046fd78,unknown,game/ai?,O
-0x710046fe1c,2232,fn_710046fe1c,unknown,game/ai?,U
+0x710046fe1c,2232,fn_710046fe1c,unknown,game/ai?,m
 0x71004706d4,532,fn_71004706d4,unknown,game/ai?,O
 0x71004708e8,964,fn_71004708e8,unknown,game/ai?,m
 0x7100470cac,656,fn_7100470cac,unknown,game/ai?,O
@@ -2929,7 +2929,7 @@ address,size,name,name_source,subsystem,status
 0x7100483b88,96,fn_7100483b88,unknown,game/ai?,O
 0x7100483be8,252,fn_7100483be8,unknown,game/ai?,O
 0x7100483ce4,572,CChozoWarriorXSpitAttack_UpdateAngle,inferred,game/ai?,O
-0x7100483f20,2436,fn_7100483f20,unknown,game/ai?,U
+0x7100483f20,2436,fn_7100483f20,unknown,game/ai?,O
 0x71004848a4,108,fn_71004848a4,unknown,game/ai?,O
 0x7100484910,344,fn_7100484910,unknown,game/ai?,O
 0x7100484a68,164,fn_7100484a68,unknown,game/ai?,O

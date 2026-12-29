@@ -1,19 +1,14 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "base/math/CVector.h"
 #include "types.h"
 
 extern "C" float sqrtf(float);
-
-struct Unk4_710074bc40 {
-    f32 x;  // 0x0
-    f32 y;  // 0x4
-    f32 z;  // 0x8
-};
 
 struct Unk1_710074bc40 {
     virtual void vf_0x0();
     virtual void vf_0x8();
     virtual void vf_0x10();
-    virtual const Unk4_710074bc40& vf_0x18();
+    virtual const base::math::CVector3D& vf_0x18();
 };
 
 struct UnkSwarmPath_710074bc40 {
@@ -88,7 +83,7 @@ struct UnkSwarmController_710074bc40 {
     virtual UnkSwarmPath_710074bc40* vf_0x1a8(u32 id);
 };
 
-inline f32 Distance_710074bc40(const Unk4_710074bc40& to, const Unk4_710074bc40& from) {
+inline f32 Distance_710074bc40(const base::math::CVector3D& to, const base::math::CVector3D& from) {
     f32 dx = to.x - from.x;
     f32 dy = to.y - from.y;
     f32 dz = to.z - from.z;
@@ -117,8 +112,8 @@ f32 fn_710074bc40(UnkSwarmController_710074bc40* self, const UnkSwarmPathPos_710
         UnkSwarmPath_710074bc40* path = self->vf_0x1a8(id);
         const u32 path_count = path->vf_0x28();
         u32 next = i + 1 < path_count ? i + 1 : 0;
-        const Unk4_710074bc40& to = path->vf_0x30(next)->vf_0x18();
-        const Unk4_710074bc40& from = path->vf_0x30(i)->vf_0x18();
+        const base::math::CVector3D& to = path->vf_0x30(next)->vf_0x18();
+        const base::math::CVector3D& from = path->vf_0x30(i)->vf_0x18();
         dist += Distance_710074bc40(to, from);
         if (i == end)
             break;

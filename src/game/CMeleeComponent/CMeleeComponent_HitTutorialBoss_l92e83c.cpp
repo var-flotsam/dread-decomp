@@ -4,6 +4,7 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 
+#include "base/RefCounted.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CName.h"
 #include "base/global/CStrId.h"
@@ -18,6 +19,7 @@
 #include "game/CChozoCommanderAIComponent.h"
 #include "game/CFXComponent.h"
 #include "game/CMeleeComponent.h"
+#include "game/UnkBox2D.h"
 #include "game/UnkCameraCtrl.h"
 #include "game/UnkCollisionRecord.h"
 #include "game/UnkFxObject_ovb0041.h"
@@ -49,21 +51,15 @@ struct UnkBigFistAI_l3e84bc;
 bool fn_710083e250(UnkGun_ovb0091* self, f32 value, bool flag);
 void fn_71003e84bc(UnkBigFistAI_l3e84bc* self);
 
-// The least and the greatest corner of a collision shape.
-struct UnkBounds_l92e83c {
-    f32 min_x, min_y;
-    f32 max_x, max_y;
-};
-
 // A collision shape as this function reads it: its bounds, brought up to date when they are old.
 struct UnkCollider_l92e83c {
     void** vtable;
     u8 pad_0x8[0x38];
-    UnkBounds_l92e83c bounds;  // 0x40
+    UnkBox2D bounds;  // 0x40
     u8 pad_0x50[0x10];
     bool outdated;  // 0x60
 
-    const UnkBounds_l92e83c& Bounds() {
+    const UnkBox2D& Bounds() {
         if (outdated)
             reinterpret_cast<void (*)(UnkCollider_l92e83c*)>(vtable[0x98 / 8])(this);
         return bounds;
@@ -124,21 +120,13 @@ struct UnkMelee_l92e83c {
 };
 static_assert(__builtin_offsetof(UnkMelee_l92e83c, target) == 0xe0, "layout");
 
-// A reference-counted object a hit holds.
-struct UnkHitRef_l92e83c {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void Release();
-    u32 ref_count;
-};
-
 struct UnkHitSlot_l92e83c {
-    UnkHitRef_l92e83c* ptr;
+    base::RefCounted* ptr;
     UnkHitSlot_l92e83c() : ptr(nullptr) {}
     ~UnkHitSlot_l92e83c() {
-        UnkHitRef_l92e83c* held = ptr;
+        base::RefCounted* held = ptr;
         if (held && --held->ref_count == 0)
-            held->Release();
+            held->Delete();
     }
 };
 
@@ -273,7 +261,7 @@ void fn_710092e83c(void* component) {
     hit.field_0x3c = 120;
     hit.field_0x40 = 0;
 
-    const UnkBounds_l92e83c& bounds =
+    const UnkBox2D& bounds =
         reinterpret_cast<UnkCollider_l92e83c*>(fn_71008640a4(self->owner->collision, fn_710092dfd4(self->second)))
             ->Bounds();
     SendEvent_710092e83c(self->owner, CName("onmeleeattackcrazymetal"));
@@ -281,8 +269,8 @@ void fn_710092e83c(void* component) {
     // The effect plays at the edge of the melee's collider, on the side of the boss.
     Vector3 to_boss = boss->Position() - self->owner->Position();
     Vector3 direction = to_boss * (1.0f / (Length(to_boss) + 0.0001f));
-    f32 width = bounds.max_x - bounds.min_x;
-    f32 height = bounds.max_y - bounds.min_y;
+    f32 width = bounds.x1 - bounds.x0;
+    f32 height = bounds.y1 - bounds.y0;
     f32 radius = (width > height ? width : height) * 0.5f;
     Vector3 place = self->owner->Position() + direction * radius;
     f32 angle = atan2f(direction.y, direction.x);

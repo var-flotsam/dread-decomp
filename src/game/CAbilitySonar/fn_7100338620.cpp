@@ -1,3 +1,4 @@
+// build-flags: debug-info
 // libc++ std::sort helpers instantiated for a list of object pointers, sorted by squared 2D
 // distance from a target point (nearest first). The positions come from each object's first
 // virtual function. The comparator has internal linkage (an anonymous namespace), so every
@@ -47,9 +48,6 @@ void fn_7100339160()
     __attribute__((alias("_ZNSt3__17__sort4IRN12_GLOBAL__N_120UnkNearer_7100338620EPP17UnkObj_7100338620EEjT0_S7_S7_S7_T_")));
 void fn_7100339370()
     __attribute__((alias("_ZNSt3__17__sort5IRN12_GLOBAL__N_120UnkNearer_7100338620EPP17UnkObj_7100338620EEjT0_S7_S7_S7_S7_T_")));
-// NON_MATCHING(minor): the store of the moved value at the end of the shift folds its address
-// into a pre-indexed str where the original keeps a separate add (blocks are laid out
-// differently). Same behaviour.
 void fn_7100339610()
     __attribute__((alias("_ZNSt3__127__insertion_sort_incompleteIRN12_GLOBAL__N_120UnkNearer_7100338620EPP17UnkObj_7100338620EEbT0_S7_T_")));
 }

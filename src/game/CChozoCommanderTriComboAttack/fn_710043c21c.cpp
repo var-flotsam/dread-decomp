@@ -9,24 +9,19 @@
 #include "base/reflection/CClass.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
+#include "game/AnimTime.h"
 #include "game/CAbilityGhostAura.h"
 #include "game/CAnimationComponent.h"
 #include "game/CChozoCommanderGroundAttack.h"
 #include "game/UnkActor.h"
 #include "game/UnkAnimationComponent.h"
+#include "game/UnkAnimationLink.h"
 #include "game_s2/WeakHandle.h"
 #include "types.h"
 
 using base::global::CStrId;
 
 void fn_710043ce18();
-
-// The value descriptor of a send that carries a time.
-struct UnkSendTime_l43c21c {
-    u32 field_0x0;
-    u32 field_0x4;
-    f32 value;
-};
 
 struct UnkTriComboAI_l43c21c : base::reflection::ReflectedObject {
     u8 pad_0x8[0x15ef8];
@@ -35,45 +30,20 @@ struct UnkTriComboAI_l43c21c : base::reflection::ReflectedObject {
 static_assert(__builtin_offsetof(UnkTriComboAI_l43c21c, field_0x15f00) == 0x15f00, "layout");
 
 
-// A listener on an animation: the callback with its context, and the weak handle of what it listens to.
-struct UnkTriComboLink_l43c21c {
-    u8 pad_0x0[0x8];
-    void* context;
-    void (*callback)();
-    UnkWeakRef ref;  // 0x18
-
-    // Stops listening to the animation the handle points at, and drops the handle.
-    void Detach() {
-        if (WeakHandle* h = ref.handle) {
-            if (UnkWeakTarget* target = h->target)
-                fn_710117b3f0(target, this);
-            ResetRef(&ref.handle);
-        }
-    }
-    // Listens to `animation` instead.
-    void Attach(UnkWeakTarget* animation) {
-        Detach();
-        if (animation) {
-            fn_7100316018(animation, &ref);
-            fn_710117b3e8(ref.handle ? ref.handle->target : nullptr, this);
-        }
-    }
-};
-
 struct UnkTriComboAttack_l43c21c {
     u8 pad_0x0[0x8];
     UnkActor* owner;
     u8 pad_0x10[0x48];
     f32 field_0x58;
     f32 field_0x5c;
-    UnkTriComboLink_l43c21c link;  // 0x60
+    UnkAnimationLink link;  // 0x60
 };
 
 void CChozoCommanderTriComboAttack_Start(UnkTriComboAttack_l43c21c* self) {
     // Declared past a goto (no lifetime markers), so each keeps its own slot.
     goto start;
     base::reflection::UnkReflTypeIdArg mode1;
-    UnkSendTime_l43c21c time;
+    AnimTimeRef time;
     base::reflection::UnkReflTypeIdArg mask1;
     base::reflection::UnkReflTypeIdArg mode2;
     base::reflection::UnkReflTypeIdArg mask2;
@@ -89,7 +59,7 @@ start:
         if (UnkActor* target = fn_7100d7c990(self->owner)) {
             u64 id = !(target->field_0x44 >= self->owner->field_0x44) ? 0xd386589a7392c424 : 0xb347df0dbeaadadd;
             mode1.id = 1;
-            time = {0, 0, fn_7101177ea0(animation, track)};
+            time = {kAnimTimeAbsolute, kAnimTimeFrames, fn_7101177ea0(animation, track)};
             mask1.id = base::global::timeline::AllLayers().bits;
             CAnimationComponent_SendActionToTrack(animation, id, track, &mode1, &g_action_blend_time_default, &time, &mask1);
         }

@@ -5,6 +5,7 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/DeferredSet.h"
 #include "base/CountedRef.h"
+#include "base/StateMachine.h"
 #include "base/global/CRntVector.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/ReflectedAttributes.h"
@@ -17,7 +18,8 @@
 #include "game/CLifeComponent.h"
 #include "game/GetHighestCentralUnitValueAndId.h"
 #include "game/UnkActor.h"
-#include "game/UnkContactPointA5_b61.h"
+#include "game/UnkBreakableTileHits.h"
+#include "game/UnkCollider.h"
 #include "game/UnkGameManager.h"
 #include "base/UnkCountedArray.h"
 #include "game/UnkTU1376.h"
@@ -32,27 +34,18 @@
 #include "base/UnkDestructors.h"
 #include "types.h"
 
-struct UnkSmStateA5_b61 {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10(s32 previous);  // entered
-    virtual void vf_0x18(s32 next);      // left
-    u64 field_0x8;
-    u32 id;
-};
-
 struct UnkSmMachineA5_b61 {
     virtual void vf_0x0();
     virtual void vf_0x8();
     virtual void vf_0x10();
     virtual void vf_0x18();
-    virtual void vf_0x20(UnkSmStateA5_b61* previous, UnkSmStateA5_b61* next);
-    virtual void vf_0x28(UnkSmStateA5_b61* current, UnkSmStateA5_b61* next);
+    virtual void vf_0x20(base::State* previous, base::State* next);
+    virtual void vf_0x28(base::State* current, base::State* next);
 
     u64 field_0x8;
-    UnkSmStateA5_b61* current;
-    UnkSmStateA5_b61* previous;
-    base::UnkCountedArray<UnkSmStateA5_b61*, 16> states;
+    base::State* current;
+    base::State* previous;
+    base::UnkCountedArray<base::State*, 16> states;
     u32 pending;
     bool busy;
 };
@@ -63,17 +56,17 @@ struct UnkSmOwnerA5_b61 {
     UnkSmMachineA5_b61 machine;
 };
 
-static inline bool FindStateA5_b61(UnkSmMachineA5_b61* self, u32 id, UnkSmStateA5_b61*& out) {
+static inline bool FindStateA5_b61(UnkSmMachineA5_b61* self, u32 id, base::State*& out) {
     out = base::FindState(self->states, id);
     return out != nullptr;
 }
 
 // Switches to state `id` (the b59 "apply pending" body) and clears the pending id.
 template <u32 None>
-static inline void SwitchStateA5_b61(UnkSmMachineA5_b61* self, u32 id, UnkSmStateA5_b61* current) {
+static inline void SwitchStateA5_b61(UnkSmMachineA5_b61* self, u32 id, base::State* current) {
     if (!current || current->id != id) {
-        UnkSmStateA5_b61* found;
-        UnkSmStateA5_b61* next;
+        base::State* found;
+        base::State* next;
         u32 enter;
         if (FindStateA5_b61(self, id, found)) {
             next = found;
@@ -85,13 +78,13 @@ static inline void SwitchStateA5_b61(UnkSmMachineA5_b61* self, u32 id, UnkSmStat
             next = nullptr;
         }
         if (current) {
-            current->vf_0x18(id);
+            current->OnLeave(id);
             self->vf_0x28(self->current, next);
         }
         self->previous = self->current;
         self->current = found;
         if (enter) {
-            typedef void (*EnteredFn)(UnkSmStateA5_b61*, s32);
+            typedef void (*EnteredFn)(base::State*, s32);
             s32 previous_id = self->previous ? self->previous->id : None;
             EnteredFn entered = (*reinterpret_cast<EnteredFn**>(found))[2];
             entered(next, previous_id);
@@ -147,12 +140,12 @@ void fn_71007fa610(UnkSmOwnerA5_b61<0x228>* self, f32 dt) {
     RequestStateA5_b61<4, 5>(&self->machine, 4);
 }
 
-static inline u32 StateIdA5_b61(UnkSmStateA5_b61* state) {
+static inline u32 StateIdA5_b61(base::State* state) {
     return state->id;
 }
 
 bool fn_71007fb020(UnkFrozenSmA5_b61* self, const s32* message) {
-    UnkSmStateA5_b61* current = self->machine.current;
+    base::State* current = self->machine.current;
     if (current && StateIdA5_b61(current) == 4) {
         switch (*message) {
         case 1:
@@ -204,7 +197,7 @@ bool fn_7100888aa8(UnkLauncherSmA5_b61* self, const UnkMsgA5_b61* message) {
     void* owner = reinterpret_cast<UnkMsgObjectA5_b61*>(obj)->field_0x30;
     if (owner != (self->field_0x310 ? self->field_0x310->field_0x10 : nullptr))
         return false;
-    UnkSmStateA5_b61* current = self->machine.current;
+    base::State* current = self->machine.current;
     if (current && (StateIdA5_b61(current) == 3 || StateIdA5_b61(current) == 4))
         return false;
     RequestStateA5_b61<4, 5>(&self->machine, 1);
@@ -352,7 +345,7 @@ s32 fn_71008d6bc4(UnkDoorLifeA5_b61* self) {
     s32 r = fn_71008e22c8(self);
     if (r != 6)
         return r;
-    UnkSmStateA5_b61* current = self->machine.current;
+    base::State* current = self->machine.current;
     if (!current || StateIdA5_b61(current) != 1) {
         RequestStateA5_b61<4, 0x7fffffff>(&self->machine, 1);
         UnkDoorRegistry_b61* reg = g_unk_71726bee10;
@@ -415,7 +408,7 @@ struct UnkDoorLock;
 
 struct UnkCentralUnitDoorA5_b61 {
     u8 pad_0x0[0x430];
-    UnkSmStateA5_b61* state;
+    base::State* state;
 };
 
 bool fn_710077418c(UnkCentralUnitA5_b61* self, void* entity) {
@@ -446,22 +439,6 @@ struct UnkPlayer;
 struct UnkFlagged;
 struct UnkShape;
 struct UnkBox2D;
-template <u32 N>
-struct UnkContactBuffer {
-    u32 count;
-    UnkContactPointA5_b61 points[N];
-};
-
-struct UnkSensorShape_b61 {
-    virtual void vf_0x0();
-    u8 pad_0x8[0x40 - 0x8];
-    u8 geometry[0x20];
-    bool dirty;
-    void Update() {
-        typedef void (*Fn)(UnkSensorShape_b61*);
-        (*reinterpret_cast<Fn**>(this))[0x98 / 8](this);
-    }
-};
 
 struct UnkSensorPlayer_b61 {
     u8 pad_0x0[0x200];
@@ -489,15 +466,15 @@ static inline bool PlayerInside_A5_b61(UnkSensorDoorA5_b61* self, bool& inside) 
     auto* player = reinterpret_cast<UnkSensorPlayer_b61*>(fn_7100dec788(g_unk_7101d47310));
     if (!player || !player->field_0x200)
         return false;
-    auto* shape = reinterpret_cast<UnkSensorShape_b61*>(fn_7100976588(player->field_0x200));
+    auto* shape = reinterpret_cast<UnkCollider*>(fn_7100976588(player->field_0x200));
     if (!shape)
         return false;
     UnkContactBuffer<4> contacts;
     contacts.count = 0;
     const UnkBox2D* box = reinterpret_cast<const UnkBox2D*>(self->box);
     if (shape->dirty)
-        shape->Update();
-    inside = fn_710012b330(box, shape->geometry, &contacts, true);
+        shape->UpdateBounds();
+    inside = fn_710012b330(box, &shape->minX, &contacts, true);
     return true;
 }
 

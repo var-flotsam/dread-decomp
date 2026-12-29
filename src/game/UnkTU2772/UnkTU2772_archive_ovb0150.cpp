@@ -2,6 +2,7 @@
 // size, a flag-copy helper and the mixer's per-frame lock/update.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <nn/os.h>
+#include "game/UnkAtkGroupEntry.h"
 #include "game/UnkAtkInfo_b0150.h"
 #include "game/UnkAtkItemRefs.h"
 
@@ -190,14 +191,9 @@ struct UnkAtkRefs_b0150 {
     u32 ids[1];  // 0x4
 };
 
-struct UnkAtkGroupEntry_b0150 {
-    u32 id;     // 0x0
-    u32 index;  // 0x4
-};
-
 struct UnkAtkGroup_b0150 {
     u32 count;  // 0x0
-    UnkAtkGroupEntry_b0150 entries[1];  // 0x4
+    UnkAtkGroupEntry entries[1];  // 0x4
 };
 
 struct UnkAtkCursor_b0150 {

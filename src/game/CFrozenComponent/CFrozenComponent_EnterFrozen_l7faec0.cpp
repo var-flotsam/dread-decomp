@@ -1,33 +1,11 @@
 // CFrozenComponent's unit: when the component counts as frozen (machine state 2 to 4, not 4 while the owner is in
 // an ignore-recovery track), asks its state machine for state 1.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "base/StateMachine.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "game/UnkAnimationComponent.h"
 #include "base/UnkCountedArray.h"
 #include "types.h"
-
-struct UnkFrozenState_l7faec0 {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10(s32 previous);  // entered
-    virtual void vf_0x18(s32 next);      // left
-    u64 field_0x8;
-    s32 id;
-};
-struct UnkFrozenMachine_l7faec0 {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10();
-    virtual void vf_0x18();
-    virtual void vf_0x20(UnkFrozenState_l7faec0* previous, UnkFrozenState_l7faec0* next);
-    virtual void vf_0x28(UnkFrozenState_l7faec0* current, UnkFrozenState_l7faec0* next);
-    u64 field_0x8;
-    UnkFrozenState_l7faec0* current;
-    UnkFrozenState_l7faec0* previous;
-    base::UnkCountedArray<UnkFrozenState_l7faec0*, 16> states;
-    s32 pending;
-    bool busy;
-};
 
 struct UnkFrozenOwner_l7faec0 {
     u8 pad_0x0[0x220];
@@ -38,38 +16,39 @@ struct UnkFrozenComponent_l7faec0 {
     u8 pad_0x0[0x30];
     UnkFrozenOwner_l7faec0* owner;
     u8 pad_0x38[0x1f0];
-    UnkFrozenMachine_l7faec0 machine;
+    base::StateMachine machine;
 };
 static_assert(__builtin_offsetof(UnkFrozenComponent_l7faec0, machine) == 0x228, "layout");
-static_assert(__builtin_offsetof(UnkFrozenMachine_l7faec0, pending) == 0xa4, "layout");
 
 // Switches from `current` to state `id` and clears the pending id.
-static inline void SwitchState_l7faec0(UnkFrozenMachine_l7faec0* self, s32 id, UnkFrozenState_l7faec0* current) {
+static inline void SwitchState_l7faec0(base::StateMachine* self, s32 id, base::State* current) {
     if (!current || current->id != id) {
-        if (UnkFrozenState_l7faec0* next = base::FindState(self->states, id)) {
+        base::State** slot;
+        base::State* next = base::FindStateSlot(self->states, self->count, id, slot) ? *slot : nullptr;
+        if (next) {
             if (current) {
-                current->vf_0x18(id);
-                self->vf_0x28(self->current, next);
+                current->OnLeave(id);
+                self->OnLeft(self->current, next);
             }
             self->previous = self->current;
             self->current = next;
-            next->vf_0x10(self->previous ? self->previous->id : 5);
-            self->vf_0x20(self->previous, next);
+            next->OnEnter(self->previous ? self->previous->id : 5);
+            self->OnEntered(self->previous, next);
         }
     }
     self->pending = 5;
 }
 
 // Asks for state `id` ; switches now unless the machine is busy.
-static inline void RequestState_l7faec0(UnkFrozenMachine_l7faec0* self, s32 id) {
+static inline void RequestState_l7faec0(base::StateMachine* self, s32 id) {
     self->pending = id;
-    if (self->busy)
+    if (self->updating)
         return;
     SwitchState_l7faec0(self, id, self->current);
 }
 
 // The current state's id, or 5 when there is none.
-static inline s32 CurrentStateId_l7faec0(const UnkFrozenMachine_l7faec0* self) {
+static inline s32 CurrentStateId_l7faec0(const base::StateMachine* self) {
     return self->current ? self->current->id : 5;
 }
 

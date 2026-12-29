@@ -4,6 +4,7 @@
 // floor too steep (or a refused start) it hides the model instead.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
+#include "base/RefCounted.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CStrId.h"
 #include "base/math/CVector.h"
@@ -44,21 +45,13 @@ struct UnkShockWavePoolParams_l9f6110 {
 };
 static_assert(sizeof(UnkShockWavePoolParams_l9f6110) == 0x228, "params layout");
 
-// A reference-counted object a hit holds.
-struct UnkShockWavePoolRef_l9f6110 {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void Release();
-    u32 ref_count;
-};
-
 struct UnkShockWavePoolRefSlot_l9f6110 {
-    UnkShockWavePoolRef_l9f6110* ptr;
+    base::RefCounted* ptr;
     UnkShockWavePoolRefSlot_l9f6110() : ptr(nullptr) {}
     ~UnkShockWavePoolRefSlot_l9f6110() {
-        UnkShockWavePoolRef_l9f6110* held = ptr;
+        base::RefCounted* held = ptr;
         if (held && --held->ref_count == 0)
-            held->Release();
+            held->Delete();
     }
 };
 

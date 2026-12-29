@@ -8,6 +8,7 @@
 #include "game/CPowerBombMovement.h"
 #include "game/CWeaponMovement.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkGameModeFlags.h"
 #include "game/UnkTU2553.h"
 #include "game/UnkTU54.h"
 #include "game/UnkXformNode.h"
@@ -27,17 +28,6 @@ __attribute__((visibility("hidden"))) extern const CVector2D g_unk_710164b788[12
 __attribute__((visibility("hidden"))) extern const CVector2D g_unk_710164b7e8[12];
 
 extern CLineBombMovement::CTunableLineBombMovement g_tunable_line_bomb_movement;
-
-struct UnkPowerBombGame_laae780 {
-    u8 pad_0x0[0xc4];
-    bool field_0xc4;
-    u8 pad_0xc5;
-    bool field_0xc6;
-    u8 pad_0xc7;
-    s32 field_0xc8;
-    u8 pad_0xcc[0x40];
-    bool field_0x10c;
-};
 
 struct UnkPowerBombOwner_laae780 {
     u8 pad_0x0[0x38];
@@ -93,7 +83,7 @@ void fn_7100aae780(UnkPowerBombMovement_laae780* self, UnkPowerBombActor_laae780
     if (!movement || !fn_710009d50c(movement->refl_GetDynamicClass(), fn_710093b204()))
         return;
 
-    auto* game = reinterpret_cast<UnkPowerBombGame_laae780*>(g_unk_7101d47310);
+    auto* game = reinterpret_cast<UnkGameModeFlags*>(g_unk_7101d47310);
     bool alt = (game->field_0xc8 != 0 || game->field_0x10c) && game->field_0xc4 && !game->field_0xc6;
     bool handled = fn_7100ac79d8(self, actor, info);
     if (!handled)

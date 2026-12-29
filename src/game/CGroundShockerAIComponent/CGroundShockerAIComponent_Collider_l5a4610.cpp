@@ -8,6 +8,7 @@
 #include "game/UnkCollisionRecord.h"
 #include "game/UnkGameManagerIdTable.h"
 #include "game/UnkXformNode.h"
+#include "game/UnkZeroVec_b0012.h"
 #include "types.h"
 
 using base::global::CStrId;
@@ -73,12 +74,6 @@ struct UnkShockerCollider_l5a4610 {
     UnkShockerShape_l5a4610* shape;  // 0x158
 };
 
-struct UnkShockerPoint_l5a4610 {
-    f32 x, y, z;
-
-    UnkShockerPoint_l5a4610() : x(0.0f), y(0.0f), z(0.0f) {}
-};
-
 using UnkShockerCreate_l5a4610 = UnkCollisionObject* (*)(UnkCollisionContainer*, const CStrId*, const CStrId*,
                                                         const CStrId*, const CStrId*, u32, u32, u32, u64, s32, u64,
                                                         s32, u64, s32, bool, bool, bool);
@@ -101,7 +96,7 @@ void fn_71005a4610(UnkShockerSelf_l5a4610* self) {
     }
     bool placed = false;
     if (self->state >= 1 && self->state <= 7) {
-        UnkShockerPoint_l5a4610 ground;
+        UnkZeroVec_b0012 ground;
         UnkShockerOwner_l5a4610* owner = self->owner;
         if (owner->model) {
             f32 owner_x = owner->xform.m[0][3];

@@ -9,6 +9,7 @@
 #include "game/CActorComponent.h"
 #include "game/UnkTU56.h"
 #include "game/UnkTU85.h"
+#include "game/UnkTypedValue.h"
 #include "types.h"
 
 using base::global::CRntFile;
@@ -45,11 +46,6 @@ struct UnkDoorObject_l8cf9f4 {
     virtual UnkDoorClass_l8cf9f4* GetClass();
 };
 
-struct UnkDoorValue_l8cf9f4 {
-    const CType* type;
-    void* value;
-};
-
 // Sets the field named by `key` from the value `in` points at, of the type `Type` gives.
 template <const CType* (*Type)()>
 static inline void Set(UnkDoorObject_l8cf9f4* obj, u64 key, void* in) {
@@ -57,7 +53,7 @@ static inline void Set(UnkDoorObject_l8cf9f4* obj, u64 key, void* in) {
     UnkReflTypedPtr typed;
     typed.type = reinterpret_cast<char*>(obj->GetClass());
     typed.ptr = obj;
-    UnkDoorValue_l8cf9f4 value = {Type(), in};
+    UnkTypedValue value = {Type(), in};
     if (UnkDoorField_l8cf9f4* field = cls->FindField(key))
         SetReflectedFieldValue(reinterpret_cast<UnkReflField*>(field), reinterpret_cast<const UnkReflFieldObject*>(&typed),
                       reinterpret_cast<UnkReflValueArg*>(&value));

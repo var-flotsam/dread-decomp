@@ -27,6 +27,7 @@
 #include "game/UnkMask.h"
 #include "game/UnkProfileSaveArg.h"
 #include "game/UnkRecord_7101147868.h"
+#include "game/UnkReportBoard.h"
 #include "game/UnkTU0.h"
 #include "game/UnkTU1645.h"
 #include "game/UnkTU23.h"
@@ -108,11 +109,6 @@ struct UnkRewardList_l18d748 : CRntVector<UnkRewardId_l18d748> {
 struct UnkRecordList_l18d748 : CRntVector<UnkRecord_7101147868> {
     UnkRecordList_l18d748() : CRntVector<UnkRecord_7101147868>(0xf) {}
     ~UnkRecordList_l18d748() { Free(); }
-};
-
-struct UnkReportBoard_l18d748 {
-    CRntVector<UnkRecord_7101147868> records{0xf};
-    bool flag_0x28 = true;
 };
 
 // The name the rewards start with, built empty out of line.
@@ -206,7 +202,7 @@ static inline s64 EndingRank(s32 difficulty, f32 time) {
 static inline UnkReporter_lec4454* Board() {
     UnkSettings_b0158* board = g_unk_71726bc568;
     if (!board) {
-        board = reinterpret_cast<UnkSettings_b0158*>(new (AllocateObject(0x30, 0x3f)) UnkReportBoard_l18d748());
+        board = reinterpret_cast<UnkSettings_b0158*>(new (AllocateObject(0x30, 0x3f)) UnkReportBoard());
         g_unk_71726bc568 = board;
     }
     return reinterpret_cast<UnkReporter_lec4454*>(board);

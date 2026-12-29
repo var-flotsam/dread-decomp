@@ -8,6 +8,9 @@
 #include "base/reflection/UnkReflStatics.h"
 #include "game/CEnemyMovement.h"
 #include "game/UnkActor.h"
+#include "game/UnkPlanarPoint.h"
+#include "game/UnkPointTarget.h"
+#include "game/UnkStoredReflValue.h"
 #include "game/UnkTU365.h"
 #include "game/UnkVec3fOps.h"
 #include "game_s2/UnkParams.h"
@@ -16,11 +19,7 @@
 using base::math::CVector2D;
 using base::math::CVector3D;
 using base::math::Vector3;
-using base::reflection::CType;
 using base::reflection::ReflectedObject;
-using base::reflection::UnkReflValue;
-
-extern void* g_unk_7101a25b60[];
 
 struct UnkRefl_fn_7100385cd8;  // The actor's LOGICPATH component.
 template <>
@@ -85,14 +84,6 @@ struct UnkFleeAction_l385db4;        // the action, as the side search sees it
 struct UnkFleeInPathAction_l385fc8;  // the action, as its update sees it
 void fn_7100385db4(UnkFleeAction_l385db4* self, CVector2D* point, const CVector3D* target);
 
-// A point target (CAIGotoPointNavigationState::SPointTarget's layout).
-struct UnkFleePointTarget_l385798 {
-    void** vtable;
-    Vector3 point;
-
-    explicit UnkFleePointTarget_l385798(const Vector3& p) : vtable(g_unk_7101a25b60 + 2), point(p) {}
-};
-
 // A request's option: a value and whether it was given.
 template <class T>
 struct UnkFleeOption_l385798 {
@@ -119,27 +110,6 @@ struct UnkFleeCallback_l385798 {
     void* function;
 
     UnkFleeCallback_l385798() : context(nullptr), function(nullptr) {}
-};
-
-struct UnkFleeTargetValue_l385798 : UnkReflValue {
-    UnkFleeTargetValue_l385798() {
-        data = nullptr;
-        type = nullptr;
-        alloc_flags = 2;
-        by_reference = 1;
-    }
-
-    // Stores the object as the value: in place when the value already holds a compatible type.
-    void Store(const CType* new_type, const void* object) {
-        const CType* current = type;
-        if (current && by_reference == 0 &&
-            (current == new_type ? new_type->m_copyAssign != nullptr : fn_710009d52c(new_type, current))) {
-            fn_71000a1cc8(this, new_type, object);
-        } else {
-            fn_71000a1c60(this);
-            fn_71000a18d4(this, new_type, object, false);
-        }
-    }
 };
 
 struct UnkFleeRequestBase_l385798 {
@@ -174,7 +144,7 @@ struct UnkFleeGotoRequest_l385798 : UnkFleeRequestBase_l385798 {
     bool has_field_0x60;  // 0x68
     bool field_0x69;
     bool has_field_0x69;
-    UnkFleeOption_l385798<UnkFleeTargetValue_l385798> target;  // 0x70
+    UnkFleeOption_l385798<UnkStoredReflValue> target;  // 0x70
 
     UnkFleeGotoRequest_l385798()
         : UnkFleeRequestBase_l385798(g_unk_7101a25b38 + 2), has_radius(false), has_field_0x3d(false),
@@ -188,11 +158,6 @@ struct UnkFleeGotoRequest_l385798 : UnkFleeRequestBase_l385798 {
     }
 };
 static_assert(sizeof(UnkFleeGotoRequest_l385798) == 0x90, "UnkFleeGotoRequest_l385798 layout");
-
-// The point seen from above.
-struct UnkFlat_l385798 : CVector2D {
-    explicit UnkFlat_l385798(const Vector3& v) { fn_710007b430(this, reinterpret_cast<const CVector3D*>(&v)); }
-};
 
 static inline bool InRange_l385798(f32 value, f32 center, f32 radius) {
     return center - radius <= value && center + radius >= value;
@@ -240,11 +205,11 @@ bool fn_7100385798(UnkFleeInPathAction_l385fc8* action) {
     Vector3 target = Position_l385798(fn_7100d7c990(self->owner));
     fn_7100385db4(reinterpret_cast<UnkFleeAction_l385db4*>(self), &side, reinterpret_cast<const CVector3D*>(&target));
 
-    if (IsNear_l385798(UnkFlat_l385798(last), side, 1.0f) &&
-        IsNear_l385798(UnkFlat_l385798(last), state->position, 1.0f)) {
+    if (IsNear_l385798(UnkPlanarPoint(last), side, 1.0f) &&
+        IsNear_l385798(UnkPlanarPoint(last), state->position, 1.0f)) {
         self->point = first;
-    } else if (IsNear_l385798(UnkFlat_l385798(first), side, 1.0f) &&
-               IsNear_l385798(UnkFlat_l385798(first), state->position, 1.0f)) {
+    } else if (IsNear_l385798(UnkPlanarPoint(first), side, 1.0f) &&
+               IsNear_l385798(UnkPlanarPoint(first), state->position, 1.0f)) {
         self->point = last;
     } else {
         f32 first_distance = LengthSq(first - Position_l385798(fn_7100d7c990(self->owner)));
@@ -255,14 +220,14 @@ bool fn_7100385798(UnkFleeInPathAction_l385fc8* action) {
             self->point = first;
     }
 
-    if (IsNear_l385798(state->position, UnkFlat_l385798(self->point), self->radius)) {
+    if (IsNear_l385798(state->position, UnkPlanarPoint(self->point), self->radius)) {
         self->forced = true;
         return true;
     }
     self->forced = false;
     if (!self->reached) {
         UnkFleeGotoRequest_l385798 request;
-        UnkFleePointTarget_l385798 point(self->point);
+        UnkPointTarget point(self->point);
         request.target.set = true;
         request.target.value.Store(fn_7100701c54(), &point);
         request.field_0x3f = true;

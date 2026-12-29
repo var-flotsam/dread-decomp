@@ -8,16 +8,15 @@
 #include "base/UnkDestructors.h"
 #include "base/global/CRntSmallDictionary.h"
 #include "base/global/CStrId.h"
-#include "game/CAbilityGhostAura.h"
-#include "game/CAttack.h"
 #include "game/CBossAIComponent.h"
 #include "game/CCentralUnitAIComponent.h"
 #include "game/CCooldownXBossAIComponent.h"
+#include "game/UnkAttackDtorBase.h"
 #include "game/UnkTU1370.h"
 #include "game/UnkTU341.h"
+#include "game/UnkWeakListener.h"
 #include "game/logic/collision/CPolygonCollectionShape.h"
-#include "game/navmesh/SNavMeshPath.h"
-#include "game_s2/WeakHandle.h"
+#include "game/navmesh/UnkNavListLink.h"
 #include "types.h"
 
 using base::global::CStrId;
@@ -35,37 +34,10 @@ struct base::UnkCallbackTraits<UnkCooldownXCallbacks_l4cfc28> {
 };
 using UnkCooldownXCallbackList_l4cfc28 = base::UnkCallbackListShort<UnkCooldownXCallbacks_l4cfc28>;
 
-// A listener that unregisters from its link's owner (fn_710117b3f0) on destruction.
-struct UnkCooldownXListener_l4cfc28 {
-    void** vtable;
-    u8 pad_0x8[0x10];
-    WeakHandle* link;
-
-    ~UnkCooldownXListener_l4cfc28() {
-        vtable = &g_unk_7101a22d48[2];
-        if (WeakHandle* l = link) {
-            bool held = true;
-            if (UnkWeakTarget* owner = l->target) {
-                fn_710117b3f0(owner, this);
-                l = link;
-                held = l != nullptr;
-            }
-            if (held && --l->ref_count == 0)
-                l->vf_0x10();
-        }
-    }
-};
-
-// The base of the three parts: destroyed by fn_71003606c0.
-struct UnkCooldownXPartBase_l4cfc28 {
-    void** vtable;
-    ~UnkCooldownXPartBase_l4cfc28() { fn_71003606c0(this); }
-};
-
 // The part at +0x149a8.
-struct UnkCooldownXPartA_l4cfc28 : UnkCooldownXPartBase_l4cfc28 {
+struct UnkCooldownXPartA_l4cfc28 : UnkAttackDtorBase {
     u8 pad_0x8[0x68];
-    UnkCooldownXListener_l4cfc28 listener;  // 0x70
+    UnkWeakListener listener;  // 0x70
     u8 pad_0x90[0x10];
     u8 shape[0x138];  // 0xa0: destroyed by fn_7100d62bd8
     u32 field_0x1d8;
@@ -79,17 +51,17 @@ struct UnkCooldownXPartA_l4cfc28 : UnkCooldownXPartBase_l4cfc28 {
 static_assert(__builtin_offsetof(UnkCooldownXPartA_l4cfc28, field_0x1d8) == 0x1d8, "layout");
 
 // The part at +0x15480.
-struct UnkCooldownXPartB_l4cfc28 : UnkCooldownXPartBase_l4cfc28 {
+struct UnkCooldownXPartB_l4cfc28 : UnkAttackDtorBase {
     u8 pad_0x8[0x68];
-    UnkCooldownXListener_l4cfc28 listener;  // 0x70
+    UnkWeakListener listener;  // 0x70
 
     ~UnkCooldownXPartB_l4cfc28() { vtable = g_unk_7101a3e8b8 + 2; }
 };
 
 // The part at +0x155a8.
-struct UnkCooldownXPartC_l4cfc28 : UnkCooldownXPartBase_l4cfc28 {
+struct UnkCooldownXPartC_l4cfc28 : UnkAttackDtorBase {
     u8 pad_0x8[0x70];
-    UnkCooldownXListener_l4cfc28 listener;  // 0x78
+    UnkWeakListener listener;  // 0x78
 
     ~UnkCooldownXPartC_l4cfc28() { vtable = g_unk_7101a3e4b0 + 2; }
 };
@@ -111,22 +83,6 @@ struct UnkCooldownXRecords_l4cfc28 : base::global::CRntSmallDictionary<CStrId, U
     }
 };
 
-// The boss's place in the navigation list, and the two pointers that go with it.
-struct UnkCooldownXNavLink_l4cfc28 {
-    UnkLinkList* list;
-    void* field_0x8;
-    void* field_0x10;
-
-    ~UnkCooldownXNavLink_l4cfc28() {
-        if (list) {
-            fn_71002aeb9c(list, &list);
-            list = nullptr;
-        }
-        field_0x10 = nullptr;
-        field_0x8 = nullptr;
-    }
-};
-
 struct UnkCooldownXBossAIComponentD_l4cfc28 {
     void** vtable;
     u8 pad_0x8[0x149a0];
@@ -143,8 +99,9 @@ struct UnkCooldownXBossAIComponentD_l4cfc28 {
     UnkCooldownXCallbackList_l4cfc28 callbacks_d;  // 0x156d0
     UnkCooldownXCallbackList_l4cfc28 callbacks_c;  // 0x15710
     u8 pad_0x15750[0x8];
-    UnkCooldownXNavLink_l4cfc28 nav;               // 0x15758
-    UnkCooldownXListener_l4cfc28 listener;         // 0x15770
+    // The boss's place in the navigation list, and the two pointers that go with it.
+    UnkNavListLink nav;                            // 0x15758
+    UnkWeakListener listener;                      // 0x15770
     UnkCooldownXCallbackList_l4cfc28 callbacks_b;  // 0x15790
     UnkCooldownXCallbackList_l4cfc28 callbacks_a;  // 0x157d0
     u8 pad_0x15810[0x28];
@@ -164,8 +121,8 @@ void fn_71004cfc28(UnkCooldownXBossAIComponentD_l4cfc28* self) {
     fn_71008c1558(reinterpret_cast<UnkBase_71003cc474*>(self->damage));
     self->callbacks_a.~UnkCooldownXCallbackList_l4cfc28();
     self->callbacks_b.~UnkCooldownXCallbackList_l4cfc28();
-    self->listener.~UnkCooldownXListener_l4cfc28();
-    self->nav.~UnkCooldownXNavLink_l4cfc28();
+    self->listener.~UnkWeakListener();
+    self->nav.~UnkNavListLink();
     self->callbacks_c.~UnkCooldownXCallbackList_l4cfc28();
     self->callbacks_d.~UnkCooldownXCallbackList_l4cfc28();
     self->callbacks_e.~UnkCooldownXCallbackList_l4cfc28();

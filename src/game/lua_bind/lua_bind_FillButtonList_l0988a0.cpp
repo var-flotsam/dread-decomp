@@ -5,6 +5,7 @@
 #include "../../../lib/lua/lua.h"
 #include "base/UnkVtableList.h"
 #include "base/file/nx/CDeviceNX.h"
+#include "base/file/nx/UnkStrList_l02e468.h"
 #include "base/global/CRntString.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
@@ -51,14 +52,8 @@ struct UnkListButton_l0988a0 {
 };
 static_assert(__builtin_offsetof(UnkListButton_l0988a0, field_0x250) == 0x250, "UnkListButton layout");
 
-// A node of the argument reader's string list: a string and the next node.
-struct UnkLuaNameNode_l0988a0 {
-    CRntString text;
-    UnkLuaNameNode_l0988a0* next;  // 0x30
-};
-
 // A list of strings filled by the argument reader's "S".
-struct UnkLuaNameList_l0988a0 : base::UnkVtableList<UnkLuaNameNode_l0988a0> {
+struct UnkLuaNameList_l0988a0 : base::UnkVtableList<UnkStrNode_l02e468> {
     UnkLuaNameList_l0988a0() {
         vtable = g_unk_7101a1a070 + 2;
         count = 0;
@@ -75,10 +70,10 @@ struct UnkLuaNameList_l0988a0 : base::UnkVtableList<UnkLuaNameNode_l0988a0> {
     // The string at `index`, or null past the end.
     const CRntString* At(u32 index) const {
         if (index < count) {
-            const UnkLuaNameNode_l0988a0* node = head;
+            const UnkStrNode_l02e468* node = head;
             for (u32 i = 0; i < count; ++i) {
                 if (i == index)
-                    return &node->text;
+                    return &node->str;
                 node = node->next;
             }
         }

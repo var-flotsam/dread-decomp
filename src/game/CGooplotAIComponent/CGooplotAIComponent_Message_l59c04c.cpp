@@ -8,6 +8,7 @@
 #include "game/CAttackComponent.h"
 #include "game/CEnemyMovement.h"
 #include "game/CGooplotAIComponent.h"
+#include "game/UnkAttackComponent.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTU2553.h"
 #include "game/UnkTU2702.h"
@@ -25,17 +26,12 @@ struct UnkGooplotPos_l59c04c {
     f32 z;  // 0x64
 };
 
-struct UnkGooplotAttack_l59c04c {
-    void** vtable;
-    void vf_0x178() { reinterpret_cast<void (*)(UnkGooplotAttack_l59c04c*)>(vtable[0x178 / 8])(this); }
-};
-
 struct UnkGooplotOwner_l59c04c : UnkGooplotPos_l59c04c {
     u8 pad_0x68[0x218 - 0x68];
     void* movement;  // 0x218
     void* field_0x220;
     u8 pad_0x228[0x278 - 0x228];
-    UnkGooplotAttack_l59c04c* attack;  // 0x278
+    UnkAttackComponent* attack;        // 0x278
 };
 
 struct UnkGooplotTunable_l59c04c {

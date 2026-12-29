@@ -9,10 +9,11 @@
 #include "game/CAutsharpAIComponent.h"
 #include "game/UnkBallHit_l5cf2e8.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkHitSegment2D.h"
+#include "game/UnkNearestHitQuery.h"
 #include "game/UnkTU109.h"
 #include "game/UnkTU2510.h"
 #include "game/UnkTU2702.h"
-#include "game/UnkTU365.h"
 #include "game/UnkXformNode.h"
 #include "game_s2/UnkParams.h"
 #include "types.h"
@@ -85,42 +86,6 @@ struct UnkContact_l3cbed0 {
     u8 pad_0x8[8];
     u32 edge;          // 0x10
     CVector3D point;   // 0x14
-};
-
-// ---- the collision-tree segment query ----
-
-struct UnkSegmentHitQuery_l3cbed0 {
-    void** vtable;
-    UnkBallHit_l5cf2e8 hit;
-    bool field_0x50;
-    u32 field_0x54;
-    CVector3D origin;
-    u64 field_0x68;
-
-    explicit UnkSegmentHitQuery_l3cbed0(const CVector3D& o) {
-        vtable = g_unk_7101a20fa8 + 2;
-        field_0x50 = false;
-        origin.x = o.x;
-        origin.y = o.y;
-        origin.z = o.z;
-        field_0x68 = 0;
-    }
-    ~UnkSegmentHitQuery_l3cbed0() { vtable = g_unk_7101a20ed8 + 2; }
-};
-
-struct UnkHitSegment_l3cbed0 {
-    CVector2D start;
-    CVector2D end;
-    CVector2D delta;
-
-    UnkHitSegment_l3cbed0(const CVector2D& s, const CVector2D& e) {
-        start.x = s.x;
-        start.y = s.y;
-        end.x = e.x;
-        end.y = e.y;
-        delta.x = e.x - s.x;
-        delta.y = e.y - s.y;
-    }
 };
 
 struct UnkTree;
@@ -202,9 +167,9 @@ void fn_71003cbed0(UnkAutsharpAI_l3cbed0* self, UnkContact_l3cbed0* contact) {
                 CVector2D end = start;
                 end.x -= offset.x;
                 end.y -= offset.y;
-                UnkHitSegment_l3cbed0 segment(start, end);
+                UnkHitSegment2D segment(start, end);
                 owner = self->owner;
-                UnkSegmentHitQuery_l3cbed0 query(
+                UnkNearestHitQuery<UnkBallHit_l5cf2e8> query(
                     CVector3D{owner->xform.m[0][3], owner->xform.m[1][3], owner->xform.m[2][3]});
                 UnkTree* tree = static_cast<UnkTree*>(g_unk_7101d47310->field_0x608->field_0x820);
                 if (fn_7100d5c518(tree, 0x80409, reinterpret_cast<const UnkBox*>(&segment), &query, 2) &&

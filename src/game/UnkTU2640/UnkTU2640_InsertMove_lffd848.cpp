@@ -4,6 +4,7 @@
 #include <new>
 
 #include "../UnkUnit2601/UnkUnit2601_VecCopy_b56.h"
+#include "game/UnkRecord50Array.h"
 #include "types.h"
 
 // The file-path records; a move takes the other's array.
@@ -37,20 +38,15 @@ struct UnkRecord50_lffd848 {
 };
 static_assert(sizeof(UnkRecord50_lffd848) == 0x50);
 
-struct UnkRecord50Array_lffd848 {
-    UnkRecord50_lffd848* data;
-    u32 count;
-    u32 capacity;
-    u32 step;
-    bool autoGrow;
-};
+struct UnkRecord50Array_lffd848;  // a UnkRecord50Array
 
 // The array's reserve, out of line (the same code as unit 2601's).
-static inline void Reserve_lffd848(UnkRecord50Array_lffd848* self, u32 n) {
+static inline void Reserve_lffd848(UnkRecord50Array<UnkRecord50_lffd848>* self, u32 n) {
     fn_7100f85d24(reinterpret_cast<UnkRecord50Vec_b56*>(self), n);
 }
 
-void fn_7100ffd848(UnkRecord50Array_lffd848* self, UnkRecord50_lffd848* value, u32 index) {
+void fn_7100ffd848(UnkRecord50Array_lffd848* array, UnkRecord50_lffd848* value, u32 index) {
+    auto* self = reinterpret_cast<UnkRecord50Array<UnkRecord50_lffd848>*>(array);
     u32 n = self->count;
     u32 capacity = self->capacity;
     if (n == index) {

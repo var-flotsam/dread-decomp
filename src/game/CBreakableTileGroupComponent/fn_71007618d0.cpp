@@ -7,15 +7,11 @@
 #include "base/reflection/UnkReflTypeDtors.h"
 #include "game/CBreakableTileGroupComponent.h"
 #include "game/CEmmyProtoAIComponent.h"
+#include "game/UnkHeaderStatics.h"
 
 using namespace unk_static_init;
 
-struct UnkStatics_71007618d0 {
-    HeaderIds ids;
-    u8 pad_0x18[0x8];
-    u8 field_0x20[8];
-};
-extern UnkStatics_71007618d0 g_unk_7172713268 __attribute__((visibility("hidden")));
+extern UnkHeaderStatics g_unk_7172713268 __attribute__((visibility("hidden")));
 extern StrIdBase g_unk_7172711530;
 extern void* g_unk_7101a6e558[];
 void fn_710075d124(UnkProperty* p);

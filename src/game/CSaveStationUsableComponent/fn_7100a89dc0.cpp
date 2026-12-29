@@ -7,6 +7,7 @@
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "base/reflection/UnkReflCast.h"
+#include "base/snd/SoundSlot.h"
 #include "game/CSaveStationUsableComponent.h"
 #include "game/UnkTU2523.h"
 #include "game/UnkTimelineComponent.h"
@@ -18,16 +19,10 @@
 using base::global::CFilePathStrId;
 using base::global::CStrId;
 
-// The handle's view of the reference block.
-struct UnkSoundRefView_la89dc0 {
-    void* sound;
-    s64 serial;
-};
-
 static inline void* Playing(const base::snd::SoundHandle& handle) {
-    const UnkSoundRefView_la89dc0* ref = reinterpret_cast<const UnkSoundRefView_la89dc0*>(handle.ref);
+    const base::snd::SoundSlot* ref = handle.ref;
     if (ref && ref->serial == handle.serial && handle.serial != -1)
-        return ref->sound;
+        return ref->object;
     return nullptr;
 }
 

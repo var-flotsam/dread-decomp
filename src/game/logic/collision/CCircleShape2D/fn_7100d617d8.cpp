@@ -1,15 +1,8 @@
 // game::logic::collision::CCircleShape2D unit (tools/tu_map.py): the circle's box in the world, its centre (the
 // origin) moved by a transform's translation and grown by the radius (+0xa8), at the translation's z.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
-#include "base/math/CVector.h"
+#include "game/UnkBox3.h"
 #include "types.h"
-
-using base::math::CVector3D;
-
-struct UnkCircleBox3_ld617d8 {
-    CVector3D min;
-    CVector3D max;
-};
 
 struct UnkCircleTransform_ld617d8 {
     f32 m[3][4];
@@ -36,9 +29,9 @@ struct UnkCircleBox2_ld617d8 {
 };
 
 // NON_MATCHING(minor): the same instructions in another order or with other registers; passes tools/equiv_test.py.
-UnkCircleBox3_ld617d8 fn_7100d617d8(const UnkCircleShape2D_ld617d8* self, const UnkCircleTransform_ld617d8* transform) {
+UnkBox3 fn_7100d617d8(const UnkCircleShape2D_ld617d8* self, const UnkCircleTransform_ld617d8* transform) {
     f32 size = self->radius + self->radius;
     UnkCircleBox2_ld617d8 box(transform->m[0][3] + 0.0f, transform->m[1][3] + 0.0f, size, size);
     f32 z = transform->m[2][3];
-    return UnkCircleBox3_ld617d8{{box.min_x, box.min_y, z}, {box.max_x, box.max_y, z}};
+    return UnkBox3{{box.min_x, box.min_y, z}, {box.max_x, box.max_y, z}};
 }

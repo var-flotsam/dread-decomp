@@ -5,7 +5,8 @@
 #include "base/math/CVector.h"
 #include "base/math/Matrix44.h"
 #include "game/CAbilityMultiLockon.h"
-#include "game/UnkHitVec_l64b884.h"
+#include "game/UnkHitSegment2D.h"
+#include "game/UnkHitWithoutRefs.h"
 #include "game/UnkQueryBox.h"
 #include "game/UnkTU2509.h"
 #include "game/UnkTU365.h"
@@ -20,22 +21,9 @@ __attribute__((visibility("hidden"))) extern const CVector2D g_unk_710164a968[16
 
 namespace {
 
-struct UnkCollisionHit_l7399c4 {
-    s32 id;
-    UnkHitVec_l64b884 point;
-    UnkHitVec_l64b884 field_0x10;
-    UnkHitVec_l64b884 normal;
-    u32 field_0x28;
-    u32 flags;
-
-    UnkCollisionHit_l7399c4()
-        : id(-1), point(0.0f, 0.0f, 0.0f), field_0x10(0.0f, 0.0f, 0.0f), normal(0.0f, 0.0f, 0.0f), field_0x28(0),
-          flags(0) {}
-};
-
 struct UnkSegmentHitQuery_l7399c4 {
     void** vtable;
-    UnkCollisionHit_l7399c4 hit;
+    UnkHitWithoutRefs hit;
     bool found;
     u32 field_0x3c;
     CVector3D origin;
@@ -48,21 +36,6 @@ struct UnkSegmentHitQuery_l7399c4 {
         origin.y = from.y;
         origin.z = 0.0f;
         field_0x50 = 0;
-    }
-};
-
-struct UnkHitSegment_l7399c4 {
-    CVector2D start;
-    CVector2D end;
-    CVector2D delta;
-
-    UnkHitSegment_l7399c4(const CVector2D& s, const CVector2D& e) {
-        start.x = s.x;
-        start.y = s.y;
-        end.x = e.x;
-        end.y = e.y;
-        delta.x = e.x - s.x;
-        delta.y = e.y - s.y;
     }
 };
 
@@ -200,7 +173,7 @@ f32 fn_71007399c4(UnkFlockingSwarm_fsc* self, const CVector2D* pos) {
         CVector2D end;
         end.x = length * dir.x + pos->x;
         end.y = length * dir.y + pos->y;
-        UnkHitSegment_l7399c4 ray(*pos, end);
+        UnkHitSegment2D ray(*pos, end);
         UnkSegmentHitQuery_l7399c4 query(*pos);
         UnkFlags_d56604 result =
             fn_7100d56604(reinterpret_cast<UnkWorld*>(Tester_l7399c4()), reinterpret_cast<const UnkQueryBox*>(&ray),

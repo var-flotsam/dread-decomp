@@ -14,6 +14,7 @@
 #include "game/UnkContact2D.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkMatrix44_7100078c9c.h"
+#include "game/UnkPlanarPoint.h"
 #include "game/UnkTU2510.h"
 #include "game/UnkTU54.h"
 #include "game/UnkTU55.h"
@@ -23,7 +24,6 @@
 #include "types.h"
 
 using base::math::CVector2D;
-using base::math::CVector3D;
 using base::math::Matrix44;
 using base::math::Vector3;
 
@@ -193,11 +193,6 @@ struct UnkCastSegment_lac4fcc {
     }
 };
 
-// A vector's x and y.
-struct UnkPlanar_lac4fcc : CVector2D {
-    explicit UnkPlanar_lac4fcc(const Vector3& v) { fn_710007b430(this, reinterpret_cast<const CVector3D*>(&v)); }
-};
-
 static inline UnkCollider_lac4fcc* TargetOf(const WeakHandle* handle) {
     return handle ? static_cast<UnkCollider_lac4fcc*>(handle->target) : nullptr;
 }
@@ -224,19 +219,19 @@ bool fn_7100ac4fcc(UnkCastMovement_lac4fcc* self, const Vector3* from, const Vec
     if (!tree)
         return false;
 
-    UnkPlanar_lac4fcc start(*from);
-    UnkPlanar_lac4fcc end(*to);
+    UnkPlanarPoint start(*from);
+    UnkPlanarPoint end(*to);
     CVector2D dir = end - start;
     Normalize(dir);
 
     f32 back = self->cast_back_dist;
     if (back > 0.0f) {
         {
-            UnkPlanar_lac4fcc back_dir(Vector3(self->cast_back_dir));
+            UnkPlanarPoint back_dir(Vector3(self->cast_back_dir));
             static_cast<CVector2D&>(start) = start - back * back_dir;
         }
-        UnkPlanar_lac4fcc side(Vector3(self->side_dir));
-        UnkPlanar_lac4fcc limit(Vector3(self->cast_back_limit_pos));
+        UnkPlanarPoint side(Vector3(self->side_dir));
+        UnkPlanarPoint limit(Vector3(self->cast_back_limit_pos));
         CVector2D reach = side * 200.0f;
         UnkSegment2D line(reach + limit, limit - reach);
         UnkSegment2D path(start, end);

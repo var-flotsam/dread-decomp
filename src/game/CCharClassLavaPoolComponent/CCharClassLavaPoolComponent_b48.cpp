@@ -15,20 +15,13 @@
 #include "game/CCharClassLiquidPoolComponent.h"
 #include "game/CScenario.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkPropertyValue.h"
 #include "game/UnkTimelineComponent.h"
 #include "game/UnkTUProperty.h"
 #include "types.h"
 #include "game/UnkTypedValue.h"
 
 using base::global::CStrId;
-
-struct UnkLavaPoolValue_b48 {
-    union {
-        CStrId id;
-        UnkPropertyName name;
-    };
-    u64 field_0x8;
-};
 
 extern u64 g_unk_710164b1d8;
 extern u64 g_unk_710164b1e0;
@@ -64,7 +57,7 @@ struct UnkLavaPool_b48 {
     u8 pad_0xcb3[0x11];
     f32 level;
     u8 pad_0xcc8[0x10];
-    UnkLavaPoolValue_b48* values;
+    UnkPropertyValue* values;
     u64* keys;
     u32 count;
 };
@@ -86,7 +79,7 @@ void CLavaPoolComponent_LoadFromBlackboard(UnkLavaPool_b48* self, CBlackboard* b
                 break;
         }
     }
-    UnkLavaPoolValue_b48* values = self->values;
+    UnkPropertyValue* values = self->values;
     bool* filled = &self->filled;
     if (fn_710006d11c(section, &values[index].id, filled) && *filled) {
         f32 level = self->level;
@@ -121,7 +114,7 @@ void CLavaPoolComponent_SetUsed(UnkLavaPool_b48* self) {
                 break;
         }
     }
-    UnkLavaPoolValue_b48* values = self->values;
+    UnkPropertyValue* values = self->values;
     SetSectionBool(blackboard, section_id, &values[index].name, &self->filled);
     fn_7100901260(self);
 }

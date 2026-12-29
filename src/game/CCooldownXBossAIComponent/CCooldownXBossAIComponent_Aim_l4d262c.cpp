@@ -7,6 +7,7 @@
 #include "base/reflection/UnkReflCast.h"
 #include "game/PropertyBag.h"
 #include "game/UnkActor.h"
+#include "game/UnkBox2D.h"
 #include "game/UnkTU55.h"
 #include "game/UnkVec3.h"
 #include "types.h"
@@ -29,18 +30,13 @@ struct UnkCooldownXAnimation_l4d262c {
     u8 properties[8];  // 0x80
 };
 
-struct UnkCooldownXArea_l4d262c {
-    f32 min_x, min_y;
-    f32 max_x, max_y;
-};
-
 struct UnkCooldownXBoss_l4d262c {
     u8 pad_0x0[0x30];
     UnkActor* owner;  // 0x30
     u8 pad_0x38[0x15118];
     ReflectedObject* attack;  // 0x15150
     u8 pad_0x15158[0x4e8];
-    UnkCooldownXArea_l4d262c area;  // 0x15640
+    UnkBox2D area;  // 0x15640
     u8 pad_0x15650[0x1dc];
     UnkVec3 aim;  // 0x1582c
 };
@@ -96,12 +92,12 @@ void fn_71004d262c(UnkCooldownXBoss_l4d262c* self, f32 dt, CVector3D* position) 
     if (!boss || !animation || !target)
         return;
 
-    const UnkCooldownXArea_l4d262c& area = boss->area;
-    f32 left = area.min_x;
-    f32 bottom = area.min_y;
+    const UnkBox2D& area = boss->area;
+    f32 left = area.x0;
+    f32 bottom = area.y0;
     UnkVec3 wanted;
-    wanted.x = ToAim((position->x - left) / (area.max_x - left));
-    wanted.y = ToAim((position->y - bottom) / (area.max_y - bottom));
+    wanted.x = ToAim((position->x - left) / (area.x1 - left));
+    wanted.y = ToAim((position->y - bottom) / (area.y1 - bottom));
     wanted.z = 0.0f;
 
     UnkLavaDropsAttack_l4d262c* attack = AsLavaDrops(self->attack);

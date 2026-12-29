@@ -4,7 +4,6 @@
 // blackboard value the id at +0x50 names. Otherwise it runs while the idle animation is not yet playing, or
 // for the time at +0x3c when no animation was asked for. Returns 2 while running, 5 when done.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
-#include "../../../game_aca57c/UnkBufferString.h"
 #include "../../../game_s2/UnkSpitSend.h"
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"
@@ -14,17 +13,12 @@
 #include "game/CEnemyMovement.h"
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkTU1730.h"
-#include "game/UnkTU57.h"
 #include "game/behaviortree/CBehavior.h"
+#include "game/behaviortree/UnkAnimNameText.h"
 #include "game_s2/UnkParams.h"
 #include "types.h"
 
 using base::global::CStrId;
-
-// An animation name built from a string id (fn_710007eb6c).
-struct UnkIdleAnimName_l38dffc : UnkBufferString<0x100, g_inline_string_256_allocator_vtable> {
-    explicit UnkIdleAnimName_l38dffc(const CStrId* id) { CRntString_AssignStrId(Str(), id); }
-};
 
 // The kind-5 navigation parameter block (vtable g_unk_7101a25b10), with the flags at +0x38 to +0x3d named.
 struct UnkIdleParams_l38dffc {
@@ -102,7 +96,7 @@ u32 fn_710038dffc(UnkStopInIdleAction_l38dffc* self, f32 dt) {
             params.kind = 5;
             fn_71006f4b0c(self->navigation, &params, 1);
 
-            UnkIdleAnimName_l38dffc name(&self->anim);
+            UnkAnimNameText name(&self->anim);
             if (self->anim_property.data != &g_string_pool->empty)
                 CBehavior_ReadStringProperty(reinterpret_cast<UnkStringEqualsCondition_A2_b72*>(self), &self->anim_property,
                               reinterpret_cast<UnkInlineString_A2_b72*>(&name));
@@ -130,7 +124,7 @@ u32 fn_710038dffc(UnkStopInIdleAction_l38dffc* self, f32 dt) {
     }
 
     if (self->play_anim) {
-        UnkIdleAnimName_l38dffc name(&self->anim);
+        UnkAnimNameText name(&self->anim);
         if (self->anim_property.data != &g_string_pool->empty)
             CBehavior_ReadStringProperty(reinterpret_cast<UnkStringEqualsCondition_A2_b72*>(self), &self->anim_property,
                           reinterpret_cast<UnkInlineString_A2_b72*>(&name));

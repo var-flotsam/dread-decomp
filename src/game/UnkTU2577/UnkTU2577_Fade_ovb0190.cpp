@@ -1,5 +1,6 @@
 // CSubAreaManager::CTunableSubAreaManager unit (tools/tu_map.py unit 2577): fn_7100ee4d34: steps the sub-area change by its state: state 1 fades the two render item lists by the elapsed time, state 2 waits for the effect player.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "base/UnkPtrArrayHead.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkPlayerSub.h"
 #include "game/UnkRenderManager.h"
@@ -23,11 +24,6 @@ struct UnkTunable {
 void fn_7100ee5bc4(CSubAreaManager* self);
 void fn_7100219560(UnkRenderManager* self, void* item, f32 value, bool flag);
 
-struct UnkRenderItems_b190 {
-    void** data;
-    u32 count;
-};
-
 struct UnkSubAreaMgr_b190_ee4d34 {
     u8 pad_0x0[0x108];
     u32 field_0x108;
@@ -38,9 +34,9 @@ struct UnkSubAreaMgr_b190_ee4d34 {
     u8 pad_0x144[0x2ac];
     UnkSubArea* field_0x3f0;
     u8 pad_0x3f8[0x540];
-    UnkRenderItems_b190 field_0x938;
+    UnkPtrArrayHead field_0x938;
     u8 pad_0x948[0x18];
-    UnkRenderItems_b190 field_0x960;
+    UnkPtrArrayHead field_0x960;
     u8 pad_0x970[0x18];
     f32 field_0x988;
 };
@@ -62,7 +58,7 @@ static inline f32 LerpClamped(f32 a, f32 b, f32 t) {
     return Lerp(a, b, t);
 }
 
-static inline void ApplyAll(UnkRenderItems_b190* items, f32 value) {
+static inline void ApplyAll(UnkPtrArrayHead* items, f32 value) {
     for (void** it = items->data; it != items->data + items->count; ++it)
         fn_7100219560(g_unk_7101d47300, *it, value, false);
 }

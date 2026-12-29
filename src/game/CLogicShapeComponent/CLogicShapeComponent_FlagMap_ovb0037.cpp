@@ -19,10 +19,12 @@
 #include "base/reflection/UnkReflValue.h"
 #include "game/CActorComponent.h"
 #include "game/CBreakableHintComponent.h"
+#include "game/UnkActor.h"
 #include "game/UnkTU2505.h"
 #include "game/UnkTU2509.h"
 #include "game/UnkTU365.h"
 #include "game/UnkShapeHit_A5_b68.h"
+#include "game/logic/collision/UnkPolygonShape_ee29a0.h"
 #include "types.h"
 
 #include <new>
@@ -113,14 +115,7 @@ struct UnkPickableItem_A4_b76;
 
 struct UnkCollisionFileReader;
 
-struct UnkLogicShape_ovb0037 {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10();  // destroys and frees it
-    virtual s32 vf_0x18();   // its kind
-};
-
-struct UnkLogicShapeKind10_ovb0037 : UnkLogicShape_ovb0037 {
+struct UnkLogicShapeKind10_ovb0037 : UnkShape_ee29a0 {
     u8 pad_0x8[0x90];
     bool field_0x98;
 };
@@ -128,10 +123,10 @@ static_assert(__builtin_offsetof(UnkLogicShapeKind10_ovb0037, field_0x98) == 0x9
 
 // An owning pointer to a shape (freed through its vf_0x10).
 struct UnkLogicShapePtr_ovb0037 {
-    UnkLogicShape_ovb0037* ptr;
+    UnkShape_ee29a0* ptr;
 
     ~UnkLogicShapePtr_ovb0037() {
-        UnkLogicShape_ovb0037* p = ptr;
+        UnkShape_ee29a0* p = ptr;
         ptr = nullptr;
         if (p)
             p->vf_0x10();
@@ -142,7 +137,7 @@ UnkLogicShapePtr_ovb0037 fn_7100d46440(UnkCollisionFileReader* self, CRntFile* f
 
 struct UnkLogicShapeComponent_ovb0037 {
     u8 pad_0x0[0x30];
-    UnkLogicShape_ovb0037* shape;  // 0x30
+    UnkShape_ee29a0* shape;  // 0x30
 };
 
 void CLogicShapeComponent_ReadLogicShapeFromFile(UnkLogicShapeComponent_ovb0037* self, CRntFile* file) {
@@ -153,16 +148,16 @@ void CLogicShapeComponent_ReadLogicShapeFromFile(UnkLogicShapeComponent_ovb0037*
         fn_7100d45fc4(reader, self);
         {
             UnkLogicShapePtr_ovb0037 shape = fn_7100d46440(reader, file);
-            UnkLogicShape_ovb0037* p = shape.ptr;
+            UnkShape_ee29a0* p = shape.ptr;
             shape.ptr = nullptr;
-            UnkLogicShape_ovb0037* old = self->shape;
+            UnkShape_ee29a0* old = self->shape;
             self->shape = p;
             if (old)
                 old->vf_0x10();
         }
-        if (self->shape->vf_0x18() == 0x10) {
-            UnkLogicShape_ovb0037* s = self->shape;
-            auto* k = s->vf_0x18() == 0x10 ? static_cast<UnkLogicShapeKind10_ovb0037*>(s) : nullptr;
+        if (self->shape->Kind() == 0x10) {
+            UnkShape_ee29a0* s = self->shape;
+            auto* k = s->Kind() == 0x10 ? static_cast<UnkLogicShapeKind10_ovb0037*>(s) : nullptr;
             k->field_0x98 = true;
         }
         fn_7100d45fd4(reader);
@@ -173,20 +168,11 @@ using base::reflection::UnkReflValue;
 
 struct UnkShapeTester_A5_b68;
 
-struct UnkShapeObject_ovb0037 {
-    u8 pad_0x0[0x44];
-    f32 x;
-    u8 pad_0x48[0xc];
-    f32 y;
-    u8 pad_0x58[0xc];
-    f32 z;
-};
-
-static inline base::math::CVector3D Position_ovb0037(const UnkShapeObject_ovb0037* obj) {
+static inline base::math::CVector3D Position_ovb0037(const UnkActor* obj) {
     base::math::CVector3D r;
-    r.x = obj->x;
-    r.y = obj->y;
-    r.z = obj->z;
+    r.x = obj->field_0x44;
+    r.y = obj->field_0x54;
+    r.z = obj->field_0x64;
     return r;
 }
 
@@ -194,7 +180,7 @@ struct UnkLogicShapeTest_ovb0037 {
     u8 pad_0x0[0x30];
     void* shape;  // 0x30
 
-    bool Contains(const UnkShapeObject_ovb0037* obj) {
+    bool Contains(const UnkActor* obj) {
         if (!obj || !shape)
             return false;
         UnkShapeTester_A5_b68* tester = g_unk_71726a47a0;
@@ -215,7 +201,7 @@ struct UnkLogicShapeTest_ovb0037 {
 UnkReflValue fn_7100915970(void*, char* obj, UnkReflValue* const* args) {
     UnkLogicShapeTest_ovb0037* self =
         static_cast<UnkLogicShapeTest_ovb0037*>(reinterpret_cast<base::reflection::UnkReflTypedPtr*>(obj)->ptr);
-    const UnkShapeObject_ovb0037* target = *base::reflection::refl_ArgValue<const UnkShapeObject_ovb0037*>(args[0]);
+    const UnkActor* target = *base::reflection::refl_ArgValue<const UnkActor*>(args[0]);
     bool value = self->Contains(target);
     const base::reflection::CType* type = base::reflection::ValueType<bool>();
     UnkReflValue r;

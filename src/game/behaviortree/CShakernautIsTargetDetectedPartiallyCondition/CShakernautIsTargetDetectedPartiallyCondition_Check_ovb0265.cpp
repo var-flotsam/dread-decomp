@@ -11,16 +11,12 @@
 #include "game/UnkShakernautAI_l6a6eac.h"
 #include "game/UnkTU2702.h"
 #include "game/UnkTU315.h"
+#include "game/UnkZeroVec_b0012.h"
 #include "types.h"
 
 using base::math::CVector2D;
 using base::math::CVector3D;
 using base::reflection::ReflectedObject;
-
-struct UnkDetectLimit {
-    f32 x, y, z;
-    UnkDetectLimit() : x(0.0f), y(0.0f), z(0.0f) {}
-};
 
 struct UnkDetectOwner {
     u8 pad_0x0[0x1f0];
@@ -80,8 +76,8 @@ bool fn_71006abe10(UnkDetectCondition* self) {
         movement = fn_710009d50c(movement_raw->refl_GetDynamicClass(), fn_71010c74e0()) ? reinterpret_cast<UnkDetectMovement*>(movement_raw) : nullptr;
     u32 kind_of = fn_71010cc3a4(movement);
     f32 gate = *tunable;
-    UnkDetectLimit min;
-    UnkDetectLimit max;
+    UnkZeroVec_b0012 min;
+    UnkZeroVec_b0012 max;
     bool found;
     {
         UnkBigFistKind_ovb0050 kind;

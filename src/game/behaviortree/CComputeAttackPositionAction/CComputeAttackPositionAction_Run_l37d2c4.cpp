@@ -12,6 +12,7 @@
 #include "game/UnkAIPathSearch.h"
 #include "game/UnkActor.h"
 #include "game/behaviortree/CBehavior.h"
+#include "game/behaviortree/UnkSabotoruSearchOut_l675d54.h"
 #include "types.h"
 
 using base::global::StringPoolEntry;
@@ -61,15 +62,6 @@ static inline CVector3D UnkAxisZ(const base::math::Matrix44& m) {
     return v;
 }
 
-// The side search's result as this function holds it: 0x14 bytes.
-struct UnkAttackSearchOut_l37d2c4 {
-    CVector2D a;
-    CVector2D b;
-    f32 distance;
-
-    UnkAttackSearchOut_l37d2c4() : a{0.0f, 0.0f}, b{0.0f, 0.0f}, distance(-1.0f) {}
-};
-
 struct UnkComputeAttackPosition_l37d2c4 {
     u8 pad_0x0[0x18];
     UnkAttackOwner_l37d2c4* owner;  // 0x18
@@ -103,7 +95,7 @@ u32 fn_710037d2c4(UnkComputeAttackPosition_l37d2c4* self) {
             s32 edge_from = -1;
             s32 edge_to = -1;
             f32 distance = -1.0f;
-            UnkAttackSearchOut_l37d2c4 out;
+            UnkSabotoruSearchOut_l675d54 out;
 
             CVector2D from;
             CVector3D from_pos = UnkTranslation(reinterpret_cast<UnkActor*>(owner));

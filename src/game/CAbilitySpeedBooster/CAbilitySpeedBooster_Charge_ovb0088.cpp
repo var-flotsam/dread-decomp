@@ -16,6 +16,7 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 
+#include "base/UnkCloneHelpers.h"
 #include "base/global/CRntVector.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/ReflectedAttributes.h"
@@ -40,25 +41,17 @@ struct UnkCameraCtrl_ovb0049;
 struct UnkMoveSlot_0xb0;
 struct UnkOpticAbility_ovb0059;
 
-struct UnkClearedPair_ovb0088 {
-    u64 a, b;
-    ~UnkClearedPair_ovb0088() {
-        a = 0;
-        b = 0;
-    }
-};
-
 struct UnkSpeedBoosterHolder_ovb0088 {
     char* vtable;
     u64 field_0x8;
     u64 field_0x10;
     base::reflection::UnkReflValue value;
-    UnkClearedPair_ovb0088 pairs[3];
+    base::UnkClearedPair pairs[3];
     u8 pad_0x60[0x10];
 
     void Destroy() {
         for (int i = 2; i >= 0; --i)
-            pairs[i].~UnkClearedPair_ovb0088();
+            pairs[i].~UnkClearedPair();
         vtable = g_unk_7101a239c8 + 0x10;
         fn_71000a1c60(&value);
     }
@@ -71,11 +64,11 @@ struct UnkAbilityHolder_ovb0088 {
     u64 field_0x8;
     u64 field_0x10;
     base::reflection::UnkReflValue value;
-    UnkClearedPair_ovb0088 pairs[4];
+    base::UnkClearedPair pairs[4];
 
     void Destroy() {
         for (int i = 3; i >= 0; --i)
-            pairs[i].~UnkClearedPair_ovb0088();
+            pairs[i].~UnkClearedPair();
         vtable = reinterpret_cast<char*>(&g_unk_7101a225f8[2]);
         fn_71000a1c60(&value);
     }

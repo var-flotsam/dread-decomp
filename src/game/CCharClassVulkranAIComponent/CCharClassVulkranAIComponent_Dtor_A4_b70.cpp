@@ -7,17 +7,14 @@
 #include "base/global/CRntVector.h"
 #include "game/CCharClassBehaviorTreeAIComponent.h"
 #include "game/CCharClassVulkranAIComponent.h"
+#include "game/UnkPlainVector.h"
 #include "reflected/CCharClassVulkranAIComponent.h"
 #include "types.h"
 
 struct UnkStruct_7100416e80;
 
-struct UnkVulkranValues_A4_b70 : base::global::CRntVector<u32> {
-    ~UnkVulkranValues_A4_b70() { Free(); }
-};
-
 struct UnkVulkranRecord_A4_b70 {
-    UnkVulkranValues_A4_b70 values;
+    UnkPlainVector values;
     base::UnkStrIdMember id;
     u8 field_0x30[0x18];
 };

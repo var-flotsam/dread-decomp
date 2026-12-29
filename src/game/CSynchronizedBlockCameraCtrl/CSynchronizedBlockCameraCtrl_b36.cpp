@@ -1,24 +1,18 @@
 // Functions in the CSynchronizedBlockCameraCtrl unit (tools/tu_map.py).
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CCameraCtrl.h"
+#include "game/UnkDropCameraVec3.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTU2523.h"
 #include "game/UnkTU2553.h"
 
 struct UnkPlayer;
-struct UnkDropCameraVec3;
 struct UnkChozoCommanderDropCameraCtrl;
-
-struct UnkBlockCameraVec3 {
-    u32 x;
-    u32 y;
-    u32 z;
-};
 
 struct UnkSynchronizedBlockCameraCtrl {
     u8 pad_0x0[0x238];
-    UnkBlockCameraVec3 field_0x238;
-    UnkBlockCameraVec3 field_0x244;
+    UnkDropCameraVec3 field_0x238;
+    UnkDropCameraVec3 field_0x244;
     u8 pad_0x250[0x4];
     u32 field_0x254;
     u8 pad_0x258[0x37];
@@ -27,7 +21,7 @@ struct UnkSynchronizedBlockCameraCtrl {
     u32 field_0x308;
     u32 field_0x30c;
     u8 pad_0x310[0x14];
-    UnkBlockCameraVec3 field_0x324;
+    UnkDropCameraVec3 field_0x324;
 };
 
 // As fn_7100797df0 (CChozoCommanderDropCameraCtrl): after the base step, clears the vector at
@@ -35,9 +29,9 @@ struct UnkSynchronizedBlockCameraCtrl {
 // +0x308 to +0x254 and clears +0x30c and the flag at +0x28f.
 void fn_7100a210c8(UnkSynchronizedBlockCameraCtrl* self) {
     fn_71010ee17c(reinterpret_cast<UnkChozoCommanderDropCameraCtrl*>(self));
-    self->field_0x324 = UnkBlockCameraVec3{0, 0, 0};
+    self->field_0x324 = UnkDropCameraVec3{0, 0, 0};
     if (UnkPlayer* player = fn_7100dec788(g_unk_7101d47310)) {
-        const UnkBlockCameraVec3* pos = reinterpret_cast<const UnkBlockCameraVec3*>(fn_7100d7c9f4(player));
+        const UnkDropCameraVec3* pos = reinterpret_cast<const UnkDropCameraVec3*>(fn_7100d7c9f4(player));
         u32 x = self->field_0x244.x = pos->x;
         u32 y = self->field_0x244.y = pos->y;
         u32 z = self->field_0x244.z = pos->z;

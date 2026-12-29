@@ -1,12 +1,15 @@
 // CColliderTriggerComponent's unit (tools/tu_map.py unit 1564): whether the trigger's shape (+0x58) touches the
 // player's shape named `name` (the player's own shape for the empty id); the contact point goes to `point`.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "base/math/CVector.h"
 #include "base/math/Matrix44.h"
 #include "base/global/CStrId.h"
 #include "game/CAbilityGhostAura.h"
 #include "game/CCharacterMovement.h"
+#include "game/UnkBvhBox.h"
 #include "game/UnkCollisionRecord.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkShapeTestResult.h"
 #include "game/UnkTU2509.h"
 #include "game/UnkTU2553.h"
 #include "game/UnkTU365.h"
@@ -14,17 +17,11 @@
 #include "game/logic/collision/UnkColliderResult.h"
 #include "types.h"
 
-struct UnkTriggerPoint_la4c170 {
-    f32 x;
-    f32 y;
-    f32 z;
-};
-
 // The contact a shape test reports (vtable g_unk_7101a22c60).
 struct UnkTriggerContact_la4c170 {
     void** vtable;
     s32 field_0x8;
-    UnkTriggerPoint_la4c170 point;  // 0xc
+    base::math::CVector3D point;  // 0xc
     u32 field_0x18;
     u32 field_0x1c;
     u32 field_0x20;
@@ -39,43 +36,30 @@ struct UnkTriggerContact_la4c170 {
           field_0x24(0), field_0x28(0), field_0x2c(0), field_0x30(0), field_0x34(0) {}
 };
 
-struct UnkTriggerBox_la4c170 {
-    f32 min_x;
-    f32 min_y;
-    f32 max_x;
-    f32 max_y;
-};
-
-static inline bool Overlaps(const UnkTriggerBox_la4c170& a, const UnkTriggerBox_la4c170& b) {
-    if (!(b.max_x >= a.min_x))
+static inline bool Overlaps(const UnkBvhBox& a, const UnkBvhBox& b) {
+    if (!(b.maxX >= a.minX))
         return false;
-    f32 top = b.max_y;
-    f32 left = b.min_x;
-    f32 bottom = b.min_y;
-    return (bottom <= a.max_y) & ((top >= a.min_y) & (left <= a.max_x));
+    f32 top = b.maxY;
+    f32 left = b.minX;
+    f32 bottom = b.minY;
+    return (bottom <= a.maxY) & ((top >= a.minY) & (left <= a.maxX));
 }
 
-// The two answers of a shape test, as the bits of its result.
-struct UnkTriggerHit_la4c170 {
-    bool hit : 1;
-    bool stop : 1;
-};
-
 static inline bool IsHit(const UnkColliderResult& result) {
-    return reinterpret_cast<const UnkTriggerHit_la4c170&>(result).hit;
+    return reinterpret_cast<const UnkShapeTestResult&>(result).hit;
 }
 
 // A shape with its bounding box, brought up to date (vf_0x98) when it is stale.
 struct UnkTriggerShape_la4c170 {
     void** vtable;
     u8 pad_0x8[0x38];
-    UnkTriggerBox_la4c170 box;  // 0x40
+    UnkBvhBox box;  // 0x40
     u8 pad_0x50[0x10];
     bool stale;  // 0x60
     u8 pad_0x61[0xf7];
     void* owner;  // 0x158
 
-    const UnkTriggerBox_la4c170& Bounds() {
+    const UnkBvhBox& Bounds() {
         if (stale)
             reinterpret_cast<void (*)(UnkTriggerShape_la4c170*)>(vtable[0x98 / 8])(this);
         return box;
@@ -144,7 +128,7 @@ bool fn_7100a4c170(UnkColliderTrigger_la4c170* self, const base::global::CStrId*
             other = reinterpret_cast<UnkTriggerShape_la4c170*>(fn_7100976588(reinterpret_cast<UnkFlagged*>(body)));
     }
     if (other) {
-        UnkTriggerBox_la4c170 a = self->collider->Bounds();
+        UnkBvhBox a = self->collider->Bounds();
         if (Overlaps(a, other->Bounds())) {
             UnkTriggerContact_la4c170 contact;
             UnkShapeTester_A5_b68* tester = Tester();

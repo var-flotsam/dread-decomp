@@ -2,17 +2,14 @@
 // for the floor below it, probing again from the hit when it is one of two kinds of object, and gives
 // the hit and its height relative to the point.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
-#include "base/UnkDestructors.h"
 #include "base/math/CVector.h"
-#include "game/UnkAssignedSlot.h"
 #include "game/UnkGameManager.h"
-#include "game/UnkHitKind_l9ee384.h"
-#include "game/UnkHitObject_l9ee384.h"
 #include "game/UnkHitOwner_l9ee384.h"
 #include "game/UnkHitRef_l9ee384.h"
+#include "game/UnkHitSegment2D.h"
 #include "game/UnkHitVec_l9ee384.h"
+#include "game/UnkNearestHitQuery.h"
 #include "game/UnkTU2510.h"
-#include "game/UnkTU365.h"
 #include "types.h"
 
 using base::math::CVector2D;
@@ -59,43 +56,6 @@ struct UnkHit_l9ee384 {
 };
 static_assert(sizeof(UnkHit_l9ee384) == 0x48, "UnkHit_l9ee384 layout");
 
-// The segment query's callback object: the closest hit so far and the segment's origin. The
-// vtables (reached through the GOT) are the callback's and its base's.
-struct UnkSegmentQuery_l9ee384 {
-    void** vtable;
-    UnkHit_l9ee384 hit;
-    bool field_0x50;
-    u32 field_0x54;
-    CVector3D origin;
-    u64 field_0x68;
-
-    explicit UnkSegmentQuery_l9ee384(const CVector3D& o) {
-        vtable = g_unk_7101a20fa8 + 2;
-        field_0x50 = false;
-        origin.x = o.x;
-        origin.y = o.y;
-        origin.z = o.z;
-        field_0x68 = 0;
-    }
-    ~UnkSegmentQuery_l9ee384() { vtable = g_unk_7101a20ed8 + 2; }
-};
-
-// The segment fn_7100d5c518 tests: its two ends and the vector between them.
-struct UnkSegment_l9ee384 {
-    CVector2D start;
-    CVector2D end;
-    CVector2D delta;
-
-    UnkSegment_l9ee384(const CVector2D& s, const CVector2D& e) {
-        start.x = s.x;
-        start.y = s.y;
-        end.x = e.x;
-        end.y = e.y;
-        delta.x = e.x - s.x;
-        delta.y = e.y - s.y;
-    }
-};
-
 struct UnkTree;
 struct UnkBox;
 
@@ -118,16 +78,16 @@ void fn_71009ee384(UnkProbeOwner_l9ee384* self, const CVector3D* pos, UnkHit_l9e
         return;
 
     CVector3D start = {pos->x + 0.0f, pos->y + 80.0f, pos->z + 0.0f};
-    UnkSegmentQuery_l9ee384 query(start);
-    UnkSegment_l9ee384 segment(CVector2D{start.x, start.y}, CVector2D{pos->x + 0.0f, pos->y + -80.0f});
+    UnkNearestHitQuery<UnkHit_l9ee384> query(start);
+    UnkHitSegment2D segment(CVector2D{start.x, start.y}, CVector2D{pos->x + 0.0f, pos->y + -80.0f});
     if (!fn_7100d5c518(tree, self->config->mask, reinterpret_cast<const UnkBox*>(&segment), &query, 2))
         return;
     *out_hit = query.hit;
 
     if (out_hit->IsPassThrough()) {
         query.field_0x50 = false;
-        UnkSegment_l9ee384 again(CVector2D{out_hit->point.x + 0.0f, out_hit->point.y + 80.0f},
-                                 CVector2D{pos->x + 0.0f, pos->y + -80.0f});
+        UnkHitSegment2D again(CVector2D{out_hit->point.x + 0.0f, out_hit->point.y + 80.0f},
+                              CVector2D{pos->x + 0.0f, pos->y + -80.0f});
         if (fn_7100d5c518(tree, self->config->mask, reinterpret_cast<const UnkBox*>(&again), &query, 2))
             *out_hit = query.hit;
     }

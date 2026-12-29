@@ -9,6 +9,7 @@
 #include "base/reflection/UnkReflCast.h"
 #include "game/CHecathonAIComponent.h"
 #include "game/UnkActor.h"
+#include "game/UnkActorNode.h"
 #include "types.h"
 
 using base::reflection::ReflectedObject;
@@ -25,18 +26,13 @@ static inline bool InRange(UnkHecathonComponent_b0247& component, f32 distance, 
     return (distance < radius) | (component.field_0x1479c == -1.0f);
 }
 
-struct UnkActorNode_b0247 {
-    UnkActor* actor;
-    UnkActorNode_b0247* next;  // 0x8
-};
-
 struct UnkActorList_b0247 {
     u8 pad_0x0[0x18];
-    UnkActorNode_b0247* head;  // 0x18
+    UnkActorNode* head;  // 0x18
 };
 
 void fn_71005aca7c(UnkActorList_b0247* self, UnkActor* origin, f32 radius) {
-    for (UnkActorNode_b0247* node = self->head; node; node = node->next) {
+    for (UnkActorNode* node = self->head; node; node = node->next) {
         UnkActor* actor = node->actor;
         if (actor != origin) {
             auto* component = static_cast<UnkHecathonComponent_b0247*>(actor->field_0x240);

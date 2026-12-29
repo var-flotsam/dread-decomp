@@ -7,6 +7,7 @@
 #include "base/math/UnkSegment2D.h"
 #include "game/UnkActor.h"
 #include "game/UnkManager_71726af468.h"
+#include "game/UnkVec3Result.h"
 #include "game/malloc.h"
 #include "types.h"
 
@@ -56,20 +57,13 @@ struct UnkGooplotList_l592444 {
     }
 };
 
-struct UnkVec3_l592444 {
-    f32 x;
-    f32 y;
-    f32 z;
-    UnkVec3_l592444(f32 x_, f32 y_, f32 z_) : x(x_), y(y_), z(z_) {}
-    UnkVec3_l592444(const UnkVec3_l592444& o) : x(o.x), y(o.y), z(o.z) {}
-};
-static inline UnkVec3_l592444 Pos_l592444(const UnkActor* a) {
-    return UnkVec3_l592444(a->field_0x44, a->field_0x54, a->field_0x64);
+static inline UnkVec3Result Pos_l592444(const UnkActor* a) {
+    return UnkVec3Result(a->field_0x44, a->field_0x54, a->field_0x64);
 }
-static inline UnkVec3_l592444 operator-(const UnkVec3_l592444& a, const UnkVec3_l592444& b) {
-    return UnkVec3_l592444(a.x - b.x, a.y - b.y, a.z - b.z);
+static inline UnkVec3Result operator-(const UnkVec3Result& a, const UnkVec3Result& b) {
+    return UnkVec3Result(a.x - b.x, a.y - b.y, a.z - b.z);
 }
-static inline f32 Dot_l592444(const UnkVec3_l592444& a, const UnkVec3_l592444& b) {
+static inline f32 Dot_l592444(const UnkVec3Result& a, const UnkVec3Result& b) {
     return a.x * b.x + a.y * b.y + a.z * b.z;
 }
 
@@ -115,7 +109,7 @@ inline bool Ahead_l592444(CIsGooplotOnThePath_l592444* self, UnkActor* other, f3
         side_x = -dir_x;
         side_y = -dir_y;
     }
-    return Dot_l592444(UnkVec3_l592444(side_x, side_y, 0.0f), Pos_l592444(other) - Pos_l592444(self->owner)) > 0.0f;
+    return Dot_l592444(UnkVec3Result(side_x, side_y, 0.0f), Pos_l592444(other) - Pos_l592444(self->owner)) > 0.0f;
 }
 
 bool fn_7100592444(CIsGooplotOnThePath_l592444* self) {

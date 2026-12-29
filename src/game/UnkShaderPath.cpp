@@ -5,6 +5,7 @@
 
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CStrId.h"
+#include "base/global/StringPool.h"
 #include "game/UnkTU204.h"
 #include "types.h"
 
@@ -13,18 +14,9 @@ using base::global::CStrId;
 
 namespace {
 
-// A string id's data as the name read sees it: the text at +0x10 and a use count at +0x44 that
-// every read bumps.
-struct UnkStrIdText {
-    u8 pad_0x0[0x10];
-    const char* str;
-    u8 pad_0x18[0x2c];
-    s32 field_0x44;
-};
-
 const char* CStr(const CStrId& id) {
-    ++reinterpret_cast<UnkStrIdText*>(id.data)->field_0x44;
-    const char* str = reinterpret_cast<UnkStrIdText*>(id.data)->str;
+    ++id.data->reads;
+    const char* str = id.data->string.data;
     return str ? str : "";
 }
 

@@ -51,18 +51,9 @@ struct UnkAutclastTunable_ovb0088 {
 struct UnkSelf;
 struct UnkStruct_0x68;
 
-struct UnkAutclastBody_ovb0088 {
-    u8 pad_0x0[0x44];
-    f32 x;  // 0x44
-    u8 pad_0x48[0xc];
-    f32 y;  // 0x54
-    u8 pad_0x58[0xc];
-    f32 z;  // 0x64
-};
-
 struct UnkAutclastAction_ovb0088 {
     u8 pad_0x0[0x18];
-    UnkAutclastBody_ovb0088* actor;  // 0x18
+    UnkActor* actor;  // 0x18
     u8 pad_0x20[0x18];
     bool done;          // 0x38
     u8 pad_0x39[7];
@@ -72,18 +63,17 @@ struct UnkAutclastAction_ovb0088 {
 
 bool fn_71003b3288(UnkAutclastAction_ovb0088* self);
 
-static inline f32 DistSq(const UnkAutclastBody_ovb0088* a, const UnkAutclastBody_ovb0088* b) {
-    f32 dx = a->x - b->x;
-    f32 dy = a->y - b->y;
+static inline f32 DistSq(const UnkActor* a, const UnkActor* b) {
+    f32 dx = a->field_0x44 - b->field_0x44;
+    f32 dy = a->field_0x54 - b->field_0x54;
     f32 xy = dx * dx + dy * dy;
-    f32 dz = a->z - b->z;
+    f32 dz = a->field_0x64 - b->field_0x64;
     return xy + dz * dz;
 }
 
 void fn_71003b3188(UnkAutclastAction_ovb0088* self) {
     fn_7100394bd0(reinterpret_cast<UnkStruct_0x68*>(self));
-    auto* target = reinterpret_cast<UnkAutclastBody_ovb0088*>(
-        fn_7100d7c990(reinterpret_cast<UnkActor*>(self->actor)));
+    auto* target = fn_7100d7c990(self->actor);
     CVector3D attack_pos;
     attack_pos.x = 0;
     attack_pos.y = 0;
@@ -94,7 +84,7 @@ void fn_71003b3188(UnkAutclastAction_ovb0088* self) {
     attack_up.z = 0;
     CBehavior_LoadVector3DValue(reinterpret_cast<UnkSelf*>(self), self->sAttackPos, &attack_pos);
     CBehavior_LoadVector3DValue(reinterpret_cast<UnkSelf*>(self), self->sAttackUp, &attack_up);
-    UnkAutclastBody_ovb0088* actor = self->actor;
+    UnkActor* actor = self->actor;
     f32 range = reinterpret_cast<UnkAutclastTunable_ovb0088*>(&g_tunable_char_class_autclast_ai_component)->attack_range;
     f32 range2 = range * range;
     if (DistSq(actor, target) < range2) {
@@ -102,7 +92,7 @@ void fn_71003b3188(UnkAutclastAction_ovb0088* self) {
         fn_710007b430(&attack_pos2, &attack_pos);
         CVector2D attack_up2;
         fn_710007b430(&attack_up2, &attack_up);
-        if (fn_71003b514c(actor, &attack_pos2, &attack_up2)) {
+        if (fn_71003b514c(reinterpret_cast<UnkAutclastBody_ovb0088*>(actor), &attack_pos2, &attack_up2)) {
             self->done = true;
             return;
         }

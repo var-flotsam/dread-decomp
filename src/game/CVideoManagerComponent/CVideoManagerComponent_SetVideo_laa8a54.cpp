@@ -2,6 +2,7 @@
 // string id (+0x48) and path (+0x58); otherwise the path, prefixed with "rom:" unless it has it,
 // becomes the id, and the id's text becomes the path.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "base/file/UnkPathId_ovb0109.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"
@@ -16,16 +17,6 @@ struct UnkVideoManager_laa8a54 {
     CStrId video;  // 0x48
     u8 pad_0x50[0x8];
     CFilePathStrId path;  // 0x58
-};
-
-// A file-path id built from a string out of line (fn_710001a270), released like CFilePathStrId.
-struct UnkBuiltPathId_laa8a54 {
-    union {
-        CFilePathStrId id;
-    };
-
-    explicit UnkBuiltPathId_laa8a54(const CRntString& str) { fn_710001a270(&id, str, true); }
-    ~UnkBuiltPathId_laa8a54() { id.~CFilePathStrId(); }
 };
 
 // An id's string, counting the read.
@@ -44,12 +35,12 @@ void fn_7100aa8a54(UnkVideoManager_laa8a54* self, const CFilePathStrId& path) {
     ++path.data->reads;
     if (path.data != &g_file_path_pool->empty && CRntString_Contains(&path.data->String(), "rom:")) {
         self->video = CStrId(IdString(path), true);
-        self->path = static_cast<CFilePathStrId&&>(UnkBuiltPathId_laa8a54(IdString(self->video)).id);
+        self->path = static_cast<CFilePathStrId&&>(UnkPathId_ovb0109(IdString(self->video)).id);
     } else {
         CRntString name("rom:");
         const CRntString& text = IdString(path);
         CRntString_AppendText(&name, text.data ? text.data : g_empty_text, text.length);
         self->video = CStrId(name, true);
-        self->path = static_cast<CFilePathStrId&&>(UnkBuiltPathId_laa8a54(IdString(self->video)).id);
+        self->path = static_cast<CFilePathStrId&&>(UnkPathId_ovb0109(IdString(self->video)).id);
     }
 }

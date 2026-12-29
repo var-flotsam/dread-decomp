@@ -28,6 +28,7 @@
 #include "game/UnkShared54Ptr.h"
 #include "game/UnkTU32.h"
 #include "game/UnkTU341.h"
+#include "game/UnkWordNode.h"
 #include "game/UnkXformStaticZero32.h"
 #include "game/lua_lib.h"
 #include "game_s2/WeakHandle.h"
@@ -1179,12 +1180,6 @@ struct base::UnkPoolListTraits<UnkTag_7100240594> {
 
 using UnkPoolList_7100240594 = base::UnkPoolList<UnkTag_7100240594, 8, 0x10>;
 
-// A list node: a value and the next node.
-struct UnkNode_7100240594 {
-    u64 value;
-    UnkNode_7100240594* next;
-};
-
 // The copy constructor of a list over its own block pool: a pool of the other's size, then a node
 // for each of the other's values. A list with no pool of its own shares the other's allocator.
 void fn_7100240594(UnkPoolList_7100240594* self, const UnkPoolList_7100240594* other) {
@@ -1213,7 +1208,7 @@ void fn_7100240594(UnkPoolList_7100240594* self, const UnkPoolList_7100240594* o
     self->head = nullptr;
     self->tail = nullptr;
     base::UnkSList<UnkTag_7100240594>* list = reinterpret_cast<base::UnkSList<UnkTag_7100240594>*>(self);
-    for (const UnkNode_7100240594* n = reinterpret_cast<const UnkNode_7100240594*>(other->head); n; n = n->next)
+    for (const UnkWordNode* n = reinterpret_cast<const UnkWordNode*>(other->head); n; n = n->next)
         list->PushBack(n->value);
 }
 

@@ -10,6 +10,7 @@
 #include "game/CAnimationComponent.h"
 #include "game/CFrozenComponent.h"
 #include "game/UnkAnimationComponent.h"
+#include "game/UnkAnimationListenerView.h"
 #include "game/UnkComponent.h"
 #include "game/animtree/CLayerNode.h"
 #include "game/navmesh/SNavMeshPath.h"
@@ -168,13 +169,7 @@ static inline void DestroyHolder_ov110(UnkFrozenHolder_ov110* self) {
     fn_71000a1c60(&self->value);
 }
 
-struct UnkFrozenListener_ov110 {
-    void** vtable;
-    u8 pad_0x8[0x10];
-    WeakHandle* link;  // 0x18
-};
-
-static inline void DestroyListener_ov110(UnkFrozenListener_ov110* self) {
+static inline void DestroyListener_ov110(UnkAnimationListenerView* self) {
     self->vtable = &g_unk_7101a22d48[2];
     WeakHandle* link = self->link;
     if (!link)
@@ -209,7 +204,7 @@ static inline void Free_ov110(base::global::CRntVector<T>* v) {
 struct UnkFrozenComponentDtor_ov110 {
     void** vtable;
     u8 pad_0x8[0x40];
-    UnkFrozenListener_ov110 listener;  // 0x48
+    UnkAnimationListenerView listener;  // 0x48
     UnkFrozenHolder_ov110 holder_0x68;
     UnkFrozenHolder_ov110 holder_0xd8;
     UnkFrozenHolder_ov110 holder_0x148;

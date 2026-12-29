@@ -21,7 +21,7 @@
 #include "game/CCollisionComponent.h"
 #include "game/CGunComponent.h"
 #include "game/UnkActor.h"
-#include "game/UnkHitVec_l64b884.h"
+#include "game/UnkHitWithoutRefs.h"
 #include "game/UnkQueryBox.h"
 #include "game/UnkTU2509.h"
 #include "game/UnkTU2523.h"
@@ -262,23 +262,10 @@ struct UnkTempList_l31acdc : base::global::CRntVector<T*> {
     ~UnkTempList_l31acdc() { this->Free(); }
 };
 
-struct UnkCollisionHit_l31acdc {
-    s32 id;
-    UnkHitVec_l64b884 point;
-    UnkHitVec_l64b884 field_0x10;
-    UnkHitVec_l64b884 normal;
-    u32 field_0x28;
-    u32 flags;
-
-    UnkCollisionHit_l31acdc()
-        : id(-1), point(0.0f, 0.0f, 0.0f), field_0x10(0.0f, 0.0f, 0.0f), normal(0.0f, 0.0f, 0.0f), field_0x28(0),
-          flags(0) {}
-};
-
 // The query's result: the nearest hit from the origin, when one is found.
 struct UnkSegmentHitQuery_l31acdc {
     void** vtable;
-    UnkCollisionHit_l31acdc hit;
+    UnkHitWithoutRefs hit;
     bool found;  // 0x38
     u32 field_0x3c;
     Vector3 origin;  // 0x40

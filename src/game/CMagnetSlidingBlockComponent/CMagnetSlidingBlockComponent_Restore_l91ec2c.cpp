@@ -3,6 +3,7 @@
 // the rail's glow goes to full, the machine moves to state 4 and a key joins the key list.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/CountedRef.h"
+#include "base/StateMachine.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkReflStatics.h"
 #include "game/CBlackboard.h"
@@ -28,27 +29,18 @@ struct UnkMagnetSlidingBlockRail_ovb0097;
 
 struct UnkMagnetSlidingBlock_b0086;
 
-struct UnkMagnetState_l91ec2c {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10(s32 previous);  // entered
-    virtual void vf_0x18(s32 next);      // left
-    u64 field_0x8;
-    u32 id;
-};
-
 struct UnkMagnetMachine_l91ec2c {
     virtual void vf_0x0();
     virtual void vf_0x8();
     virtual void vf_0x10();
     virtual void vf_0x18();
-    virtual void vf_0x20(UnkMagnetState_l91ec2c* previous, UnkMagnetState_l91ec2c* next);
-    virtual void vf_0x28(UnkMagnetState_l91ec2c* current, UnkMagnetState_l91ec2c* next);
+    virtual void vf_0x20(base::State* previous, base::State* next);
+    virtual void vf_0x28(base::State* current, base::State* next);
 
     u64 field_0x8;
-    UnkMagnetState_l91ec2c* current;
-    UnkMagnetState_l91ec2c* previous;
-    base::UnkCountedArray<UnkMagnetState_l91ec2c*, 16> states;
+    base::State* current;
+    base::State* previous;
+    base::UnkCountedArray<base::State*, 16> states;
     u32 pending;
     bool busy;
 
@@ -57,16 +49,16 @@ struct UnkMagnetMachine_l91ec2c {
         pending = id;
         if (busy)
             return;
-        UnkMagnetState_l91ec2c* from = current;
+        base::State* from = current;
         if (!from || from->id != id) {
-            if (UnkMagnetState_l91ec2c* next = base::FindState(states, id)) {
+            if (base::State* next = base::FindState(states, id)) {
                 if (from) {
-                    from->vf_0x18(id);
+                    from->OnLeave(id);
                     vf_0x28(current, next);
                 }
                 previous = current;
                 current = next;
-                next->vf_0x10(previous ? previous->id : none);
+                next->OnEnter(previous ? previous->id : none);
                 vf_0x20(previous, next);
             }
         }

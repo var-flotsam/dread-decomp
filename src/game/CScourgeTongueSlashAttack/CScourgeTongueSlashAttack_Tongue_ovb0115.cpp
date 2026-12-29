@@ -30,6 +30,7 @@
 #include "game/UnkTU394.h"
 #include "game/UnkXformNode.h"
 #include "game/logic/collision/CPolygonCollectionShape.h"
+#include "game/logic/collision/UnkPolygonShape_ee29a0.h"
 #include "game_s2/WeakHandle.h"
 #include "types.h"
 #include "base/UnkVtableList.h"
@@ -190,17 +191,10 @@ using base::global::CStrId;
 struct UnkTileOutlines;
 struct UnkTileOutline;
 
-struct UnkScourgeShape_ovb0115 {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10();
-    virtual s32 vf_0x18();
-};
-
 struct UnkScourgeCollider_ovb0115 {
     void** vtable;
     u8 pad_0x8[0x150];
-    UnkScourgeShape_ovb0115* shape;  // 0x158
+    UnkShape_ee29a0* shape;  // 0x158
 
     void SetTransform(const base::math::Matrix44* m) {
         reinterpret_cast<void (*)(UnkScourgeCollider_ovb0115*, const base::math::Matrix44*)>(vtable[0x78 / 8])(this, m);
@@ -238,8 +232,8 @@ void CScourgeTongueSlashAttack_SetTongueBreakableTileBlockerOutline(UnkScourgeSl
         if (!collider)
             return;
     }
-    UnkScourgeShape_ovb0115* shape = collider->shape;
-    s32 kind = shape->vf_0x18();
+    UnkShape_ee29a0* shape = collider->shape;
+    s32 kind = shape->Kind();
     if (shape && kind == 16) {
         fn_7100d62d40(reinterpret_cast<UnkTileOutlines*>(shape), outline);
         collider->SetTransform(&g_unk_7101a1a680);

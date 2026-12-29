@@ -9,24 +9,19 @@
 #include "game/CEnemyMovement.h"
 #include "game/UnkActor.h"
 #include "game/UnkTU1124.h"
+#include "game/behaviortree/UnkOpt_l5a5b98.h"
 #include "types.h"
 
 using base::math::CVector2D;
 using base::math::CVector3D;
 
-template <class T>
-struct UnkOpt_l6fbcb0 {
-    T value;
-    bool has;
-};
-
 // The block sent to the effect sink (vtable g_unk_7101a2e208, kind 3).
 struct UnkSinkParams_l6fbcb0 {
     void** vtable;
-    UnkOpt_l6fbcb0<u32> field_0x8;
-    UnkOpt_l6fbcb0<u32> field_0x10;
-    UnkOpt_l6fbcb0<CVector3D> field_0x18;
-    UnkOpt_l6fbcb0<CVector3D> dir;  // 0x28
+    UnkOpt_l5a5b98<u32> field_0x8;
+    UnkOpt_l5a5b98<u32> field_0x10;
+    UnkOpt_l5a5b98<CVector3D> field_0x18;
+    UnkOpt_l5a5b98<CVector3D> dir;  // 0x28
     u32 kind;                       // 0x38
     u8 field_0x3c;
     bool field_0x3d;

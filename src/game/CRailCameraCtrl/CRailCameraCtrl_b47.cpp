@@ -3,18 +3,13 @@
 // to +0x258; when there is a player (fn_7100dec788 of the game manager), both take its x and y instead.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CCameraBoundaryCtrl.h"
+#include "game/UnkDropCameraVec3.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTU2553.h"
 #include "types.h"
 
 struct UnkPlayer;
 struct UnkPureFollowCameraCtrl;
-
-struct UnkRailPoint {
-    u32 x;
-    u32 y;
-    u32 z;
-};
 
 struct UnkRailPlayerView {
     u8 pad_0x0[0x44];
@@ -29,8 +24,8 @@ struct UnkRailCameraCtrl {
     u32 field_0x6c;
     u32 field_0x70;
     u8 pad_0x74[0x238 - 0x74];
-    UnkRailPoint field_0x238;
-    UnkRailPoint field_0x244;
+    UnkDropCameraVec3 field_0x238;
+    UnkDropCameraVec3 field_0x244;
     u8 pad_0x250[0x258 - 0x250];
     u32 field_0x258;
 };

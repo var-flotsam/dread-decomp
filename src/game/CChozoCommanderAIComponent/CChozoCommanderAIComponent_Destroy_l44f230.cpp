@@ -17,8 +17,11 @@
 #include "game/CChozoCommanderLandingSlamAttack.h"
 #include "game/CChozoCommanderTriComboAttack.h"
 #include "game/CChozoCommanderZeroLaserGroundedAttack.h"
+#include "game/UnkAttackDtorBase.h"
 #include "game/UnkTU341.h"
+#include "game/UnkWeakListener.h"
 #include "game/navmesh/SNavMeshPath.h"
+#include "game/navmesh/UnkNavListLink.h"
 #include "game_s2/WeakHandle.h"
 #include "types.h"
 
@@ -46,40 +49,13 @@ struct base::UnkCallbackTraits<UnkChozoCallbacksB_l44f230> {
 };
 using UnkChozoCallbackListB_l44f230 = base::UnkCallbackListShort<UnkChozoCallbacksB_l44f230>;
 
-// A listener that unregisters from its link's target (fn_710117b3f0) on destruction.
-struct UnkChozoListener_l44f230 {
-    void** vtable;
-    u8 pad_0x8[0x10];
-    WeakHandle* link;
-
-    ~UnkChozoListener_l44f230() {
-        vtable = &g_unk_7101a22d48[2];
-        if (WeakHandle* l = link) {
-            bool held = true;
-            if (UnkWeakTarget* target = l->target) {
-                fn_710117b3f0(target, this);
-                l = link;
-                held = l != nullptr;
-            }
-            if (held && --l->ref_count == 0)
-                l->vf_0x10();
-        }
-    }
-};
-
-// The attacks and parts share a base destroyed by fn_71003606c0.
-struct UnkChozoPartBase_l44f230 {
-    void** vtable;
-    ~UnkChozoPartBase_l44f230() { fn_71003606c0(this); }
-};
-
-struct UnkChozoTriCombo_l44f230 : UnkChozoPartBase_l44f230 {
+struct UnkChozoTriCombo_l44f230 : UnkAttackDtorBase {
     u8 pad_0x8[0x58];
-    UnkChozoListener_l44f230 listener;  // 0x60
+    UnkWeakListener listener;  // 0x60
     ~UnkChozoTriCombo_l44f230() { vtable = g_unk_7101a36190 + 2; }
 };
 
-struct UnkChozoRefPartA_l44f230 : UnkChozoPartBase_l44f230 {
+struct UnkChozoRefPartA_l44f230 : UnkAttackDtorBase {
     u8 pad_0x8[0x50];
     WeakHandle* ref;  // 0x58
     u8 pad_0x60[8];
@@ -91,7 +67,7 @@ struct UnkChozoRefPartA_l44f230 : UnkChozoPartBase_l44f230 {
     }
 };
 
-struct UnkChozoRefPartF_l44f230 : UnkChozoPartBase_l44f230 {
+struct UnkChozoRefPartF_l44f230 : UnkAttackDtorBase {
     u8 pad_0x8[0x50];
     WeakHandle* ref;  // 0x58
     ~UnkChozoRefPartF_l44f230() {
@@ -99,22 +75,6 @@ struct UnkChozoRefPartF_l44f230 : UnkChozoPartBase_l44f230 {
         WeakHandle* held = ref;
         if (held && --held->ref_count == 0)
             held->vf_0x10();
-    }
-};
-
-// A link in the navigation list and the two pointers that go with it.
-struct UnkChozoNav_l44f230 {
-    UnkLinkList* list;
-    void* field_0x8;
-    void* field_0x10;
-
-    ~UnkChozoNav_l44f230() {
-        if (list) {
-            fn_71002aeb9c(list, &list);
-            list = nullptr;
-        }
-        field_0x10 = nullptr;
-        field_0x8 = nullptr;
     }
 };
 
@@ -134,25 +94,25 @@ struct UnkChozoNavB_l44f230 {
     }
 };
 
-struct UnkChozoNavPart_l44f230 : UnkChozoPartBase_l44f230 {
+struct UnkChozoNavPart_l44f230 : UnkAttackDtorBase {
     u8 pad_0x8[0x58];
-    UnkChozoNav_l44f230 nav;  // 0x60
+    UnkNavListLink nav;  // 0x60
     ~UnkChozoNavPart_l44f230() { vtable = g_unk_7101a35a10 + 2; }
 };
 
-struct UnkChozoLanding_l44f230 : UnkChozoPartBase_l44f230 {
+struct UnkChozoLanding_l44f230 : UnkAttackDtorBase {
     u8 pad_0x8[0x58];
-    UnkChozoListener_l44f230 listener;  // 0x60
+    UnkWeakListener listener;  // 0x60
     ~UnkChozoLanding_l44f230() { vtable = g_unk_7101a35e48 + 2; }
 };
 
-struct UnkChozoAir_l44f230 : UnkChozoPartBase_l44f230 {
+struct UnkChozoAir_l44f230 : UnkAttackDtorBase {
     u8 pad_0x8[0x60];
-    UnkChozoListener_l44f230 listener;  // 0x68
+    UnkWeakListener listener;  // 0x68
     ~UnkChozoAir_l44f230() { vtable = g_unk_7101a35130 + 2; }
 };
 
-struct UnkChozoVecPart_l44f230 : UnkChozoPartBase_l44f230 {
+struct UnkChozoVecPart_l44f230 : UnkAttackDtorBase {
     u8 pad_0x8[0x60];
     base::global::CRntVector<u32> items;  // 0x68
     u8 pad_0x90[0x10];
@@ -162,16 +122,16 @@ struct UnkChozoVecPart_l44f230 : UnkChozoPartBase_l44f230 {
     }
 };
 
-struct UnkChozoBeam_l44f230 : UnkChozoPartBase_l44f230 {
+struct UnkChozoBeam_l44f230 : UnkAttackDtorBase {
     u8 pad_0x8[0x80];
-    UnkChozoListener_l44f230 listener;  // 0x88
+    UnkWeakListener listener;  // 0x88
     u8 pad_0xa8[8];
     ~UnkChozoBeam_l44f230() { vtable = g_unk_7101a35498 + 2; }
 };
 
-struct UnkChozoHyper_l44f230 : UnkChozoPartBase_l44f230 {
+struct UnkChozoHyper_l44f230 : UnkAttackDtorBase {
     u8 pad_0x8[0x70];
-    UnkChozoListener_l44f230 listener;  // 0x78
+    UnkWeakListener listener;  // 0x78
     ~UnkChozoHyper_l44f230() { vtable = g_unk_7101a358f8 + 2; }
 };
 
@@ -181,19 +141,19 @@ struct UnkChozoItems_l44f230 {
     ~UnkChozoItems_l44f230() { items.Free(); }
 };
 
-struct UnkChozoZero_l44f230 : UnkChozoPartBase_l44f230 {
+struct UnkChozoZero_l44f230 : UnkAttackDtorBase {
     u8 pad_0x8[0x70];
     UnkChozoItems_l44f230 items;        // 0x78
-    UnkChozoListener_l44f230 listener;  // 0xa0
+    UnkWeakListener listener;           // 0xa0
     ~UnkChozoZero_l44f230() { vtable = g_unk_7101a36718 + 2; }
 };
 
 // Two listeners and the first navigation link, which the original reaches from one base.
 struct UnkChozoTail_l44f230 {
-    UnkChozoListener_l44f230 listener_a;  // 0x0
-    UnkChozoListener_l44f230 listener_b;  // 0x20
+    UnkWeakListener listener_a;  // 0x0
+    UnkWeakListener listener_b;  // 0x20
     u8 pad_0x40[0x10];
-    UnkChozoNav_l44f230 nav_a;  // 0x50
+    UnkNavListLink nav_a;  // 0x50
 };
 
 struct UnkChozoCommander_l44f230 {
@@ -226,7 +186,7 @@ struct UnkChozoCommander_l44f230 {
     UnkChozoCallbackListA_l44f230 list_a;  // 0x15e78
     u8 pad_0x15eb8[0x50];
     UnkChozoTail_l44f230 tail;  // 0x15f08
-    UnkChozoNav_l44f230 nav_c;  // 0x15f70
+    UnkNavListLink nav_c;       // 0x15f70
 };
 static_assert(__builtin_offsetof(UnkChozoCommander_l44f230, tri_combo) == 0x149a8, "layout");
 static_assert(__builtin_offsetof(UnkChozoCommander_l44f230, part_a) == 0x14ab0, "layout");
@@ -236,10 +196,10 @@ static_assert(__builtin_offsetof(UnkChozoCommander_l44f230, nav_c) == 0x15f70, "
 
 void fn_710044f230(UnkChozoCommander_l44f230* self) {
     self->vtable = g_unk_7101a36ac0 + 2;
-    self->nav_c.~UnkChozoNav_l44f230();
-    self->tail.nav_a.~UnkChozoNav_l44f230();
-    self->tail.listener_b.~UnkChozoListener_l44f230();
-    self->tail.listener_a.~UnkChozoListener_l44f230();
+    self->nav_c.~UnkNavListLink();
+    self->tail.nav_a.~UnkNavListLink();
+    self->tail.listener_b.~UnkWeakListener();
+    self->tail.listener_a.~UnkWeakListener();
     self->list_a.~UnkChozoCallbackListA_l44f230();
     self->list_b.~UnkChozoCallbackListA_l44f230();
     self->list_c.~UnkChozoCallbackListA_l44f230();

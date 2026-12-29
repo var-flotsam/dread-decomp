@@ -5,6 +5,7 @@
 // the value (0 for -1) with first descriptor g_action_blend_time_zero. Returns whether it applied.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
+#include "game/AnimTime.h"
 #include "game/CInventoryComponent.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkItemProperties.h"
@@ -18,11 +19,6 @@ using base::global::CStrId;
 struct UnkOwner;
 struct UnkInventory;
 extern const u64 g_unk_7101649920[] __attribute__((visibility("hidden")));
-
-struct UnkUltGrabValue_b59 {
-    u64 field_0x0;
-    f32 value;
-};
 
 struct UnkUltGrabManagerOwner_b59 {
     u8 pad_0x0[0x270];
@@ -59,8 +55,9 @@ bool fn_7100488f50(UnkUltGrab_b59* self, s32 kind, f32 value) {
 send:
     void* target = self->owner->field_0x220;
     base::reflection::UnkReflTypeIdArg mode;
-    UnkUltGrabValue_b59 param;
-    param.field_0x0 = 0;
+    AnimTimeRef param;
+    param.origin = kAnimTimeAbsolute;
+    param.unit = kAnimTimeFrames;
     mode.id = 0;
     param.value = value != -1.0f ? value : 0.0f;
     base::reflection::UnkReflTypeIdArg mask;

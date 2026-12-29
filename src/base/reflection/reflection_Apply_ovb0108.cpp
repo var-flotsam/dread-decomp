@@ -4,12 +4,10 @@
 // releases the members at +0x18 (fn_71001ea5a8) and +0x10 (fn_71001ebe58). The vector is passed by
 // value (its copy is written out).
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "game/UnkKraidCreatureVec.h"
 #include "types.h"
 
-struct UnkApplyVec_ovb0108 {
-    f32 x, y, z;
-    UnkApplyVec_ovb0108(const UnkApplyVec_ovb0108& o) : x(o.x), y(o.y), z(o.z) {}
-};
+struct UnkApplyVec_ovb0108;
 
 struct UnkApplyRecord_ovb0108 {
     u8 pad_0x0[0x8];
@@ -29,7 +27,7 @@ struct UnkApplyObject_ovb0108 {
     virtual void vf_0x18();
     virtual void vf_0x20(void* target);
     virtual void vf_0x28(void* a, void* b, void* c, void* d, void* e, bool f, bool g, bool h, bool i,
-                         UnkApplyVec_ovb0108 v, f32 t);
+                         UnkKraidCreatureVec v, f32 t);
     virtual void vf_0x30();
     virtual void vf_0x38();
     virtual void vf_0x40();
@@ -47,7 +45,7 @@ void fn_71001ef898(UnkApplyRecord_ovb0108* self, UnkApplyObject_ovb0108* obj, vo
         return;
     obj->vf_0x20(self->target);
     obj->vf_0x28(self->field_0x8, self->field_0x10, self->field_0x18, a, b, self->field_0x158, self->field_0x159, c, d,
-                 *v, t);
+                 *reinterpret_cast<const UnkKraidCreatureVec*>(v), t);
     if (self->field_0x18)
         fn_71001ea5a8(self->field_0x18);
     if (self->field_0x10)

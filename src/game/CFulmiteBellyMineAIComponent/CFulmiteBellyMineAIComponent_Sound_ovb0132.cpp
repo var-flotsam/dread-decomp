@@ -1,10 +1,9 @@
 // CFulmiteBellyMineAIComponent's unit (tools/tu_map.py unit 826): the mine's sound (fn_710057dadc).
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
-#include "base/core/CAsset.h"
-#include "base/UnkStrIdPathPair.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CStrId.h"
 #include "base/global/UnkTwoStepStrId.h"
+#include "game/UnkResourceRef_l1757f4.h"
 #include "game/UnkSoundRef_ovb0126.h"
 #include "game/UnkTU101.h"
 #include "game/UnkTU2523.h"
@@ -38,22 +37,11 @@ struct UnkMineSoundId_ovb0132 {
     }
 };
 
-struct UnkMineSoundResource_ovb0132 {
-    base::core::CAsset* ptr;
-
-    ~UnkMineSoundResource_ovb0132() {
-        if (base::core::CAsset* p = ptr) {
-            if (--p->ref_count == 0)
-                fn_710001737c(p);
-        }
-    }
-};
-
 // A sound's name and path with the resource the path resolves to.
 struct UnkMineSoundRecord_ovb0132 {
     UnkMineSoundId_ovb0132 id;
     UnkPathIdTwoStep path;
-    UnkMineSoundResource_ovb0132 resource;
+    UnkResourceRef_l1757f4 resource;
 
     explicit UnkMineSoundRecord_ovb0132(const UnkStrIdPathRecord_b48* other) {
         fn_7100027464(reinterpret_cast<UnkStrIdPathRecord_b48*>(this), other);

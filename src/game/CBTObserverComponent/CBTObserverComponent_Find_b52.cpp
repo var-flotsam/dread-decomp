@@ -9,12 +9,6 @@
 using base::global::CStrId;
 using base::global::StringPoolEntry;
 
-struct UnkHashedStr_7100ca7634 {
-    u8 pad_0x0[0x30];
-    u32 hash_lo;
-    u32 hash_hi;
-};
-
 struct UnkNode_7100ca7634 {
     StringPoolEntry* key;
     u8 value[0x38];            // +0x8
@@ -30,8 +24,7 @@ struct UnkMap_7100ca7634 {
     UnkNode_7100ca7634* Find(const CStrId& key) const {
         if (!count)
             return nullptr;
-        const UnkHashedStr_7100ca7634* h = reinterpret_cast<const UnkHashedStr_7100ca7634*>(key.data);
-        u32 b = (h->hash_lo ^ h->hash_hi) % bucket_count;
+        u32 b = key.data->Hash() % bucket_count;
         UnkNode_7100ca7634** slot = buckets + b;
         if (!slot)
             return nullptr;

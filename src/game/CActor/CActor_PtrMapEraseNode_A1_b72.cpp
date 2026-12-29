@@ -5,16 +5,13 @@
 // the list.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
+#include "game/UnkHashKeyObj.h"
 #include "types.h"
 
-struct UnkHashedObject_A1b72 {
-    u8 pad_0x0[0x30];
-    u32 field_0x30;
-    u32 field_0x34;
-};
+struct UnkHashedObject_A1b72;
 
 struct UnkPtrNode_A1b72 {
-    UnkHashedObject_A1b72* key;
+    UnkHashKeyObj* key;
     u8 pad_0x8[0x28];
     UnkPtrNode_A1b72* prev;   // 0x30
     UnkPtrNode_A1b72* next;   // 0x38
@@ -40,7 +37,7 @@ struct UnkPtrMap_A1b72 {
 void fn_710024515c(UnkPtrNode_A1b72* node);  // the node's destructor
 
 UnkPtrNode_A1b72* fn_710024536c(UnkPtrMap_A1b72* self, UnkHashedObject_A1b72* const* key) {
-    UnkHashedObject_A1b72* k = *key;
+    UnkHashKeyObj* k = reinterpret_cast<UnkHashKeyObj*>(*key);
     u32 b = (k->field_0x30 ^ k->field_0x34) % self->bucket_count;
     UnkPtrNode_A1b72** bucket = self->buckets + b;
     UnkPtrNode_A1b72* n = *bucket;

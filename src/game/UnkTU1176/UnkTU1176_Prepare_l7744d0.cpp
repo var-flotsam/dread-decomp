@@ -12,6 +12,7 @@
 #include "game/CScenario.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkModeFlags.h"
+#include "game/UnkPropertyValue.h"
 #include "game/UnkTU1176.h"
 #include "game/UnkTU1376.h"
 #include "game/UnkTU2523.h"
@@ -95,14 +96,6 @@ struct UnkTracked_l7744d0 {
     UnkTrackedObject_l7744d0* object;  // 0x10
 };
 
-struct UnkValue_l7744d0 {
-    union {
-        CStrId id;
-        UnkPropertyName name;
-    };
-    u64 field_0x8;
-};
-
 struct UnkCallback_l7744d0 {
     void* object;
     void (*function)();
@@ -145,11 +138,11 @@ struct UnkCentralUnit_l7744d0 {
     u8 pad_0x700[0x770 - 0x700];
     UnkCallback_l7744d0 callback_0x770;
     u8 pad_0x780[0x7a0 - 0x780];
-    UnkValue_l7744d0* values;  // 0x7a0
+    UnkPropertyValue* values;  // 0x7a0
     u64* keys;                 // 0x7a8
     u32 count;                 // 0x7b0
 
-    UnkValue_l7744d0* Find(const UnkProperty& property) {
+    UnkPropertyValue* Find(const UnkProperty& property) {
         u64 index = 0;
         u32 n = count;
         if (n) {
@@ -220,7 +213,7 @@ void fn_71007744d0(UnkProtoCentralUnitBase_ovb0265* unit, s32 mode) {
     CBlackboard* blackboard = &manager->field_0x968;
     CStrId section_id = fn_71011a2fbc(manager->field_0x608);
     bool hidden = self->mode != 1;
-    UnkValue_l7744d0* name = self->Find(g_unk_7172714220);
+    UnkPropertyValue* name = self->Find(g_unk_7172714220);
     if (CBlackboard::CSection* section = fn_7101047270(blackboard, section_id))
         fn_710006d11c(section, &name->id, &hidden);
     fn_7100232864(entity, !hidden);

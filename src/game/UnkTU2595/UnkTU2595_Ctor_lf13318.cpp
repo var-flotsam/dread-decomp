@@ -1,29 +1,13 @@
 // UnkTU2595: constructor of a music trigger: the base constructor, a sub-object at +0x58, three value
 // holders numbered 1 to 3, then the name "PROLOGUE".
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
-#include "base/StateMachine.h"
+#include "base/UnkCallbackStateFields.h"
 #include "base/global/CRntString.h"
 #include "game/UnkTU2595.h"
 #include "game/UnkTU2725.h"
 #include "types.h"
 
 extern void* g_unk_7101caa790[];
-
-struct UnkPrologueHolder_lf13318 {
-    void** vtable;
-    void* owner;
-    u32 id;
-    u64 field_0x18;
-    u64 field_0x20;
-    u32 field_0x28;
-    u32 field_0x2c;
-    base::StateCallback field_0x30;
-    base::StateCallback field_0x40;
-    base::StateCallback field_0x50;
-    u64 field_0x60;
-    u64 field_0x68;
-};
-static_assert(sizeof(UnkPrologueHolder_lf13318) == 0x70, "holder size");
 
 struct UnkPrologueTrigger_lf13318 {
     void** vtable;
@@ -39,14 +23,14 @@ struct UnkPrologueTrigger_lf13318 {
     u32 field_0xfc;
     u16 field_0x100;
     u8 pad_0x102[6];
-    UnkPrologueHolder_lf13318 holders[3];  // 0x108
+    UnkCallbackStateFields holders[3];     // 0x108
     u32 field_0x258;
 };
 static_assert(__builtin_offsetof(UnkPrologueTrigger_lf13318, field_0xfc) == 0xfc, "layout");
 static_assert(__builtin_offsetof(UnkPrologueTrigger_lf13318, holders) == 0x108, "layout");
 static_assert(__builtin_offsetof(UnkPrologueTrigger_lf13318, field_0x258) == 0x258, "layout");
 
-static inline void InitHolder(UnkPrologueHolder_lf13318* holder, u32 id) {
+static inline void InitHolder(UnkCallbackStateFields* holder, u32 id) {
     holder->owner = nullptr;
     holder->id = id;
     holder->field_0x18 = 0;

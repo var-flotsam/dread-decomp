@@ -4,6 +4,7 @@
 #include "base/UnkLinkedList.h"
 #include "base/reflection/UnkReflStatics.h"
 #include "game/UnkHeldRef_ld59994.h"
+#include "game/UnkWeakRefNode.h"
 #include "game_s2/WeakHandle.h"
 #include "types.h"
 
@@ -13,12 +14,7 @@ base::reflection::ReflectedObject* base::reflection::refl_FindTyped<UnkRefl_fn_7
 
 struct UnkMemberA_b0025;
 
-struct UnkWeakRefNode_639f7c {
-    WeakHandle* ref;
-    UnkWeakRefNode_639f7c* next;
-};
-
-using UnkWeakRefList_639f7c = base::UnkLinkedList<UnkWeakRefNode_639f7c>;
+using UnkWeakRefList_639f7c = base::UnkLinkedList<UnkWeakRefNode>;
 
 struct UnkAIList_639f7c {
     u8 pad_0x0[0x38];
@@ -35,7 +31,7 @@ static inline UnkWeakTarget* TargetOf(WeakHandle* handle) {
 static inline s32 IndexOf(UnkWeakRefList_639f7c* list, UnkWeakTarget* actor) {
     UnkHeldRef_ld59994 ref(GetWeakHandle(actor));
     s32 index = 0;
-    for (UnkWeakRefNode_639f7c* node = list->head; node; node = node->next, ++index) {
+    for (UnkWeakRefNode* node = list->head; node; node = node->next, ++index) {
         if (TargetOf(node->ref) == TargetOf(ref.handle))
             return index;
     }
@@ -44,8 +40,8 @@ static inline s32 IndexOf(UnkWeakRefList_639f7c* list, UnkWeakTarget* actor) {
 
 static inline void Append(UnkWeakRefList_639f7c* list, UnkWeakTarget* actor) {
     UnkHeldRef_ld59994 ref(GetWeakHandle(actor));
-    auto* node = static_cast<UnkWeakRefNode_639f7c*>(
-        list->allocator->Allocate(sizeof(UnkWeakRefNode_639f7c), 8, list->flags));
+    auto* node = static_cast<UnkWeakRefNode*>(
+        list->allocator->Allocate(sizeof(UnkWeakRefNode), 8, list->flags));
     if (node) {
         node->ref = nullptr;
         AssignRef(&node->ref, ref.handle);

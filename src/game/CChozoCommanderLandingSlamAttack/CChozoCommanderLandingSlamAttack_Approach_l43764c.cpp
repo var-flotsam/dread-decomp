@@ -2,12 +2,14 @@
 // target actor, its x kept inside the commander's arena and its y at least 100 over the floor, with
 // fn_71004385c4 as the callback.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "base/math/CVector.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/CAnimationComponent.h"
 #include "game/CCharacterMovement.h"
 #include "game/UnkAIReach.h"
 #include "game/UnkActor.h"
+#include "game/UnkRawPointTarget.h"
 #include "game_s2/UnkParams.h"
 #include "types.h"
 
@@ -21,25 +23,13 @@ void fn_71004385c4(UnkSlamAttack_A2_b72* self);
 
 extern void* g_unk_7101a25b60[];
 
-struct UnkSlamPoint_l43764c {
-    f32 x;
-    f32 y;
-    f32 z;
-};
-
 // The two directions the request starts with, picked by the animation's state.
-__attribute__((visibility("hidden"))) extern const UnkSlamPoint_l43764c g_unk_7101649510;
-__attribute__((visibility("hidden"))) extern const UnkSlamPoint_l43764c g_unk_710164951c;
-
-// A point target (CAIGotoPointNavigationState::SPointTarget's layout).
-struct UnkSlamPointTarget_l43764c {
-    void** vtable;
-    UnkSlamPoint_l43764c point;
-};
+__attribute__((visibility("hidden"))) extern const base::math::CVector3D g_unk_7101649510;
+__attribute__((visibility("hidden"))) extern const base::math::CVector3D g_unk_710164951c;
 
 struct UnkSlamGotoParams_l43764c {
     void** vtable;
-    UnkSlamPoint_l43764c dir;  // 0x8
+    base::math::CVector3D dir;  // 0x8
     bool field_0x14;
     u8 pad_0x15[0x7];
     bool field_0x1c;
@@ -162,7 +152,7 @@ void fn_710043764c(UnkSlamUpdate_A2_b75* update) {
         left = half + arena->left;
         right = arena->right - half;
     }
-    UnkSlamPointTarget_l43764c point;
+    UnkRawPointTarget point;
     point.vtable = g_unk_7101a25b60 + 2;
     point.point.z = z;
     params.field_0x88 = true;

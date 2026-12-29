@@ -7,6 +7,7 @@
 #include "base/CountedRef.h"
 #include "base/global/CStrId.h"
 #include "base/math/CVector.h"
+#include "game/UnkActor.h"
 #include "game/UnkGuiRoot.h"
 #include "game/UnkTU108.h"
 #include "game/UnkTU1176.h"
@@ -51,15 +52,6 @@ struct UnkSancZoneHolder_l4ff6c8 : base::RefCounted {
     void* target;
 };
 
-struct UnkSancOwner_l4ff6c8 {
-    u8 pad_0x0[0x44];
-    f32 x;
-    u8 pad_0x48[0xc];
-    f32 y;
-    u8 pad_0x58[0xc];
-    f32 z;
-};
-
 struct UnkSancListHolder_l4ff6c8 {
     u8 pad_0x0[0x10];
     UnkNamedList_7100772cb0* list;
@@ -79,7 +71,7 @@ struct UnkSancChaseZone_l4ff6c8 {
 
 struct UnkSancAI_l4ff6c8 {
     u8 pad_0x0[0x30];
-    UnkSancOwner_l4ff6c8* owner;  // 0x30
+    UnkActor* owner;  // 0x30
     u8 pad_0x38[0x29558 - 0x38];
     UnkSancListHolder_l4ff6c8* list_holder;  // 0x29558
     u8 pad_0x29560[0x2a4f8 - 0x29560];
@@ -111,9 +103,9 @@ static bool InChaseZone(UnkSancAI_l4ff6c8* self) {
         return false;
     for (UnkSancZoneEntry_l4ff6c8* entry = shape->entries; entry != shape->entries + shape->entry_count;
          ++entry) {
-        f32 x = self->owner->x;
-        f32 y = self->owner->y;
-        f32 z = self->owner->z;
+        f32 x = self->owner->field_0x44;
+        f32 y = self->owner->field_0x54;
+        f32 z = self->owner->field_0x64;
         CVector3D position;
         position.x = x;
         position.y = y;

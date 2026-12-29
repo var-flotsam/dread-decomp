@@ -12,6 +12,7 @@
 #include "base/reflection/CClass.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
+#include "base/spatial/UnkPolygon2D.h"
 #include "game/CEnemyMovement.h"
 #include "game/UnkPolygonEdgeQuery.h"
 #include "game/UnkTU54.h"
@@ -37,14 +38,9 @@ static inline void CopyWords(UnkVec2Result& to, const UnkVec2Result& from) {
     reinterpret_cast<a_u32&>(to.y) = reinterpret_cast<const a_u32&>(from.y);
 }
 
-struct UnkPathVertex_l1074c0 {
-    CVector2D pos;
-    f32 field_0x8;
-};
-
 // The path the AI follows (+0x68): a 2D polygon (src/base/spatial/UnkPolygon2D.cpp).
 struct UnkAIPath_l1074c0 {
-    UnkPathVertex_l1074c0* vertices;
+    UnkPolygonVertex* vertices;
     u32 count;
     u8 pad_0xc[0x20];
     u8 closed;  // 0x2c

@@ -8,6 +8,7 @@
 #include "game/CCharacterMovement.h"
 #include "game/CFXComponent.h"
 #include "game/UnkActor.h"
+#include "game/UnkBvhBox.h"
 #include "game/UnkSwitchObject.h"
 #include "game/UnkTU1102.h"
 #include "game/UnkTU1730.h"
@@ -39,17 +40,10 @@ struct UnkXParasiteView_l6e8bd4 {
     f32 progress;  // 0x146fc
 };
 
-struct UnkXParasiteBox_l6e8bd4 {
-    f32 min_x;
-    f32 min_y;
-    f32 max_x;
-    f32 max_y;
-};
-
 struct UnkXParasiteTargetShape_l6e8bd4 {
     void** vtable;
     u8 pad_0x8[0x38];
-    UnkXParasiteBox_l6e8bd4 bounds;  // 0x40
+    UnkBvhBox bounds;  // 0x40
     u8 pad_0x50[0x10];
     bool dirty;  // 0x60
     void Refresh() { reinterpret_cast<void (*)(UnkXParasiteTargetShape_l6e8bd4*)>(vtable[0x98 / 8])(this); }
@@ -79,11 +73,11 @@ void fn_71006e8bd4(UnkXParasiteAI* self) {
         fn_7100976588(reinterpret_cast<UnkFlagged*>(target->field_0x1f8)));
     if (shape->dirty)
         shape->Refresh();
-    UnkXParasiteBox_l6e8bd4 box;
-    box.min_x = shape->bounds.min_x;
-    box.min_y = shape->bounds.min_y;
-    box.max_x = shape->bounds.max_x;
-    box.max_y = shape->bounds.max_y;
+    UnkBvhBox box;
+    box.minX = shape->bounds.minX;
+    box.minY = shape->bounds.minY;
+    box.maxX = shape->bounds.maxX;
+    box.maxY = shape->bounds.maxY;
     base::math::CVector2D point;
     {
         f32 px = self->owner->field_0x44;

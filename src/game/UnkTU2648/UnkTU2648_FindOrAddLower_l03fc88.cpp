@@ -4,13 +4,12 @@
 #include <new>
 
 #include "base/UnkNoArg.h"
+#include "base/UnkTunableLine.h"
 #include "base/global/CRntDictionary.h"
-#include "base/global/CRntString.h"
 #include "base/global/CStrId.h"
 #include "game/UnkTU2647.h"
 #include "types.h"
 
-using base::global::CRntString;
 using base::global::CStrId;
 
 void fn_710103693c(void* value, UnkNoArg);
@@ -31,30 +30,8 @@ static_assert(sizeof(UnkValue_l03fc88) == 0x5d0);
 
 using UnkMap_l03fc88 = base::global::CRntDictionary<CStrId, UnkValue_l03fc88>;
 
-// A string with 0x100 bytes of inline storage (0x148 bytes).
-struct UnkInlineString_l03fc88 {
-    u8 str[0x30];
-    char* storage_vtable;  // +0x30
-    u8 buffer[0x100];
-    u64 field_0x138;
-    u32 field_0x140;
-
-    CRntString* Str() { return reinterpret_cast<CRntString*>(str); }
-    explicit UnkInlineString_l03fc88(const char* text) {
-        CRntString_InitWithAllocator(Str(), reinterpret_cast<base::IAllocator*>(&storage_vtable));
-        storage_vtable = reinterpret_cast<char*>(g_inline_string_256_allocator_vtable + 2);
-        field_0x138 = 0;
-        field_0x140 = 0;
-        CRntString_AssignCString(Str(), text);
-    }
-    ~UnkInlineString_l03fc88() {
-        CRntString_Clear(Str());
-        CRntString_Destroy(Str());
-    }
-};
-
 // `text` with A-Z turned into a-z.
-inline UnkInlineString_l03fc88 LowerCase_l03fc88(const char* text) {
+inline UnkTunableLine LowerCase_l03fc88(const char* text) {
     char lower[0x100];
     lower[0] = 0;
     u32 length = __builtin_strlen(text);
@@ -65,7 +42,7 @@ inline UnkInlineString_l03fc88 LowerCase_l03fc88(const char* text) {
         }
         lower[length] = 0;
     }
-    return UnkInlineString_l03fc88(lower);
+    return UnkTunableLine(lower);
 }
 
 UnkValue_l03fc88& fn_710103fc88(UnkMap_l03fc88* map, const CStrId& key) {

@@ -6,6 +6,7 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../CSensorDoorComponent/UnkDoorStateMachine_b58.h"
 #include "base/global/CStrId.h"
+#include "base/reflection/CClass.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/CCharClassAttackComponent.h"
@@ -27,12 +28,7 @@ extern CStrId g_unk_71726c7df0 __attribute__((visibility("hidden")));
 struct UnkGrabLife_A2_b71;
 struct UnkGrabRequest_A2_b71;
 
-struct UnkKiGrabAI_l430aa0 {
-    void** vtable;
-    const base::reflection::CClass* vf_0x0() {
-        return reinterpret_cast<const base::reflection::CClass* (*)(UnkKiGrabAI_l430aa0*)>(vtable[0])(this);
-    }
-};
+struct UnkKiGrabAI_l430aa0;
 void fn_71004546b4(UnkKiGrabAI_l430aa0* ai);
 
 // The camera controller once it tests as a CBossCameraCtrl (fn_710074eca8).
@@ -96,9 +92,9 @@ static_assert(__builtin_offsetof(UnkKiGrabAttack_l430aa0, grabbed) == 0x138, "la
 void fn_7100430aa0(UnkKiGrabAttack_l430aa0* self) {
     fn_71004269a4(reinterpret_cast<UnkChozoCommanderAttack*>(self));
     if (self->grabbed) {
-        auto* ai = static_cast<UnkKiGrabAI_l430aa0*>(self->owner->field_0x240);
-        if (ai && fn_710009d50c(ai->vf_0x0(), fn_710044e708()))
-            fn_71004546b4(ai);
+        auto* ai = static_cast<base::reflection::ReflectedObject*>(self->owner->field_0x240);
+        if (ai && fn_710009d50c(ai->refl_GetDynamicClass(), fn_710044e708()))
+            fn_71004546b4(reinterpret_cast<UnkKiGrabAI_l430aa0*>(ai));
     } else {
         auto* target = reinterpret_cast<UnkKiGrabBody_l430aa0*>(fn_7100d7c990(self->owner));
         if (UnkKiGrabLife_l430aa0* life = target->life) {

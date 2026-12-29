@@ -1,32 +1,13 @@
 // behaviortree::CCanDoAttackCondition's unit (tools/tu_map.py): the condition's check (the attack query as src/game/behaviortree/CCheckCancelAttackOrderAction/CCheckCancelAttackOrderAction_Run_ovb0128.cpp builds it).
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
-#include "base/UnkNodeOwner.h"
-#include "base/global/CRntVector.h"
 #include "base/reflection/UnkClassGetters.h"
-#include "game/CAttack.h"
 #include "game/UnkActor.h"
 #include "game/UnkAnimationComponent.h"
+#include "game/UnkFreedNodeList.h"
 #include "game/UnkQueryRef_l696088.h"
 #include "game/UnkTU2702.h"
 #include "game/UnkTU394.h"
 #include "types.h"
-#include "base/UnkVtableList.h"
-
-// A list of nodes (link at +8) freed through the allocator.
-struct UnkCanAttackNodeList_ovb0137 : base::UnkVtableList<void> {
-    ~UnkCanAttackNodeList_ovb0137() {
-        vtable = g_unk_7101a21540 + 0x10;
-        auto* n = static_cast<UnkListNode<8>*>(head);
-        while (n) {
-            UnkListNode<8>* next = n->next;
-            allocator->Free(n);
-            n = next;
-        }
-        count = 0;
-        head = nullptr;
-        tail = nullptr;
-    }
-};
 
 struct UnkAttackQuery_ovb0115;
 struct UnkScorpiusAI_b69a4;
@@ -35,7 +16,7 @@ struct UnkScorpiusAI_b69a4;
 struct UnkCanAttackQuery_ovb0137 {
     UnkQueryRef_l696088 ref;
     u8 pad_0x8[0x20];
-    UnkCanAttackNodeList_ovb0137 nodes;  // 0x28
+    UnkFreedNodeList nodes;              // 0x28
 
     UnkCanAttackQuery_ovb0137(UnkActor* actor, void* params) {
         fn_71002c6f80(reinterpret_cast<UnkAttackQuery_ovb0115*>(this), actor, params);

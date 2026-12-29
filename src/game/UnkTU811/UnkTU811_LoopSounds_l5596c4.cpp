@@ -6,6 +6,7 @@
 
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CStrId.h"
+#include "base/snd/SoundSlot.h"
 #include "base/snd/UnkSound.h"
 #include "game/UnkEmmyStateAI_b0193.h"
 #include "game/UnkTU811.h"
@@ -20,16 +21,10 @@ using base::global::CFilePathStrId;
 
 struct UnkEntityWithSound;
 
-// The handle's view of the reference block.
-struct UnkSoundRefView_l5596c4 {
-    UnkSound* sound;
-    s64 serial;
-};
-
 static inline UnkSound* Playing(const base::snd::SoundHandle& handle) {
-    const UnkSoundRefView_l5596c4* ref = reinterpret_cast<const UnkSoundRefView_l5596c4*>(handle.ref);
+    const base::snd::SoundSlot* ref = handle.ref;
     if (ref && ref->serial == handle.serial && handle.serial != -1)
-        return ref->sound;
+        return ref->object;
     return nullptr;
 }
 

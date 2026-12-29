@@ -2,6 +2,7 @@
 // preset (fn_7100cae608).
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
+#include "game/UnkEntityPositionWords.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTU2553.h"
 #include "game/UnkVec.h"
@@ -21,15 +22,7 @@ struct UnkCameraFXPlayer_ovb0094 {
     UnkCameraFXState_ovb0094* state;  // 0x1b8
 };
 
-// An entity's position, read as raw words (+0x44, +0x54, +0x64).
-struct UnkCameraFXEntity_ovb0094 {
-    u8 unk_0x0[0x44];
-    u32 x;
-    u8 unk_0x48[0xc];
-    u32 y;
-    u8 unk_0x58[0xc];
-    u32 z;
-};
+struct UnkCameraFXEntity_ovb0094;
 
 struct UnkCameraFXPresetEvent_ovb0094 {
     u8 unk_0x0[0x10];
@@ -51,7 +44,7 @@ void CCharClassCameraFXPresetEvent_SendPresetWithDirection(UnkCameraFXPresetEven
     auto* player = reinterpret_cast<UnkCameraFXPlayer_ovb0094*>(fn_7100dec788(g_unk_7101d47310));
     if (!player || !player->state)
         return;
-    UnkCameraFXEntity_ovb0094* entity = target;
+    auto* entity = reinterpret_cast<UnkEntityPositionWords*>(target);
     if (reinterpret_cast<void*>(entity) != player && player->state->mode == 2)
         return;
     if (entity) {

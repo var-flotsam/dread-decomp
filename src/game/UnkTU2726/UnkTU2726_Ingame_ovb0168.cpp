@@ -31,6 +31,7 @@
 #include "game/GUI/CPopUpComposition.h"
 #include "game/UnkCallback_kr.h"
 #include "game/UnkCameraCtrl.h"
+#include "game/UnkFadeColor.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkGuiDisplayObject.h"
 #include "game/UnkGuiLabel.h"
@@ -87,10 +88,6 @@ struct UnkUserDataOwner;
 
 struct UnkColorStore_l1898b4 {
     f32 r, g, b, a;
-};
-struct UnkColor4_l1898b4 {
-    f32 r, g, b, a;
-    UnkColor4_l1898b4(f32 r_, f32 g_, f32 b_, f32 a_) : r(r_), g(g_), b(b_), a(a_) {}
 };
 extern UnkColorStore_l1898b4 g_unk_710164d1cc;
 
@@ -622,7 +619,7 @@ static void DarkenFadeScreen(UnkGuiDisplayObjectContainer* prompt) {
         }
         if (fade && fn_710009d50c(fade->GetClass(), fn_71011f6890())) {
             color = *reinterpret_cast<UnkColorStore_l1898b4*>(fade->field_0xa0);
-            UnkColor4_l1898b4 black(0.0f, 0.0f, 0.0f, 1.0f);
+            UnkFadeColor black(0.0f, 0.0f, 0.0f, 1.0f);
             unk_gui::fn_71011cfc24(fade, reinterpret_cast<const unk_gui::UnkColor&>(black), true);
         }
     }

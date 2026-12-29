@@ -12,6 +12,7 @@
 #include "game/CCharClassTunnelTrapMorphballComponent.h"
 #include "game/CScenario.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkPropertyValue.h"
 #include "game/UnkTUProperty.h"
 #include "types.h"
 #include "game/UnkTypedValue.h"
@@ -31,17 +32,9 @@ static inline void SetSectionBool(CBlackboard* blackboard, const CStrId& section
     }
 }
 
-struct UnkTunnelTrapValue_b48 {
-    union {
-        CStrId id;
-        UnkPropertyName name;
-    };
-    u64 field_0x8;
-};
-
 struct UnkTunnelTrap_b48 {
     u8 pad_0x0[0x80];
-    UnkTunnelTrapValue_b48* values;
+    UnkPropertyValue* values;
     u64* keys;
     u32 count;
 
@@ -87,7 +80,7 @@ void CTunnelTrapMorphballComponent_SetActivated(UnkTunnelTrap_b48* self, CBlackb
                 break;
         }
     }
-    UnkTunnelTrapValue_b48* values = self->values;
+    UnkPropertyValue* values = self->values;
     bool flag = value != 0;
     SetSectionBool(blackboard, section_id, &values[index].name, &flag);
 }

@@ -31,6 +31,7 @@
 #include "game/UnkTU54.h"
 #include "game/UnkTimelineCalls.h"
 #include "game/UnkXformNode.h"
+#include "game/behaviortree/UnkOpt_l5a5b98.h"
 #include "game_s2/UnkParams.h"
 #include "game_s2/WeakHandle.h"
 #include "types.h"
@@ -69,16 +70,10 @@ static_assert(__builtin_offsetof(UnkRobotSoldierAI_l465d98, field_0x27790) == 0x
 struct UnkSoldierAI_l474760;
 bool fn_7100474760(UnkSoldierAI_l474760* self, Vector3* out);
 
-template <class T>
-struct UnkOpt_l465d98 {
-    T value;
-    bool has;
-};
-
 // The block handed to the navigation object (kind 5, as game_s2/UnkParams.h), with its direction typed.
 struct UnkCannonShotParams_l465d98 {
     void** vtable;
-    UnkOpt_l465d98<Vector3> direction;  // 0x8
+    UnkOpt_l5a5b98<Vector3> direction;  // 0x8
     u32 field_0x18;
     u8 field_0x1c;
     u8 pad_0x1d[3];

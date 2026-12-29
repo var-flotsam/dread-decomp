@@ -25,6 +25,8 @@
 #include "game/CSpittailMagmaBallMovementComponent.h"
 #include "game/UnkBufferStringPool.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkIdHashData_b0209.h"
+#include "game/UnkIdTextData.h"
 #include "game/UnkMinimapDrawList.h"
 #include "game/UnkMinimapManagerView.h"
 #include "game/UnkMinimapStatics.h"
@@ -287,22 +289,16 @@ void fn_7100e95480(UnkMinimapOwner_e* self) {
 
 // ---- removing records from the owner ----
 
-struct UnkKeyObject_p {
-    u8 unk_0x0[0x30];
-    u32 hash_a;
-    u32 hash_b;
-};
-
 struct UnkNode_p {
-    UnkKeyObject_p* key;
+    UnkIdHashData_b0209* key;
     u8 unk_0x8[0x15f0];
     UnkNode_p* next;
 };
 
 struct UnkEntry_p {
     u8 unk_0x0[8];
-    UnkKeyObject_p* key_a;
-    UnkKeyObject_p* key_b;
+    UnkIdHashData_b0209* key_a;
+    UnkIdHashData_b0209* key_b;
     u8 unk_0x18[0x118 - 0x18];
 };
 
@@ -333,7 +329,7 @@ static_assert(__builtin_offsetof(UnkMinimapOwner_p, entries) == 0xd643f0, "UnkMi
 // through its slot each time (the original reloads it after the bucket call) and the iterator lives in
 // storage of the caller (each caller keeps one per key).
 static inline void EraseNode(UnkMinimapOwner_p* self,
-                                                           UnkKeyObject_p* const* key_slot, void* slot) {
+                                                           UnkIdHashData_b0209* const* key_slot, void* slot) {
     char* set = reinterpret_cast<char*>(&self->set);
     UnkKeyBuckets_b0200* records = &reinterpret_cast<UnkMinimapManager_e9336c*>(self)->records;
     u32 buckets = records->count;
@@ -346,7 +342,7 @@ static inline void EraseNode(UnkMinimapOwner_p* self,
     UnkNode_p* node = *reinterpret_cast<UnkNode_p**>(fn_7100eb3814(reinterpret_cast<UnkRecordBuckets*>(set), bucket));
     if (!node)
         return;
-    UnkKeyObject_p* want = *key_slot;
+    UnkIdHashData_b0209* want = *key_slot;
     UnkNode_p* prev;
     if (node->key == want) {
         prev = nullptr;
@@ -487,18 +483,11 @@ struct UnkModelData_v {
     u32 field_0x18;
 };
 
-// The pooled data behind a file-path id as its text accessor sees it.
-struct UnkIdTextData_v {
-    u8 pad_0x0[0x10];
-    CRntString str;
-    u8 pad_0x40[0x4];
-    s32 reads;
-};
 typedef u32 UnkAliasU32_v;
 
 static inline const char* PathText(const CFilePathStrId& id) {
-    ++*reinterpret_cast<UnkAliasU32_v*>(&reinterpret_cast<UnkIdTextData_v*>(id.data)->reads);
-    const char* s = reinterpret_cast<UnkIdTextData_v*>(id.data)->str.data;
+    ++*reinterpret_cast<UnkAliasU32_v*>(&reinterpret_cast<UnkIdTextData*>(id.data)->reads);
+    const char* s = reinterpret_cast<UnkIdTextData*>(id.data)->str.data;
     return s ? s : g_empty_text;
 }
 

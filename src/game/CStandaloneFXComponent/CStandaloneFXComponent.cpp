@@ -5,7 +5,7 @@
 
 #include "base/global/CRntVector.h"
 #include "game/CStandaloneFXComponent.h"
-#include "game/UnkComponent.h"
+#include "game/UnkDestroyedComponentBase.h"
 #include "game/UnkModelManager.h"
 #include "game/UnkTU2739.h"
 #include "types.h"
@@ -39,11 +39,7 @@ struct UnkFxRecordArray {
     }
 };
 
-struct UnkFxComponentBase : UnkBaseComponent {
-    ~UnkFxComponentBase() { fn_71010c4194(this); }
-};
-
-struct UnkFxComponent : UnkFxComponentBase {
+struct UnkFxComponent : UnkDestroyedComponentBase {
     u8 unk_0x40[0x10];
     UnkFxRecordArray records;
 

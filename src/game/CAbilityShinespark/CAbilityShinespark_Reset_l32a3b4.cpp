@@ -3,18 +3,13 @@
 // not in the given mask.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
+#include "base/math/CVector.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "game/CAbilityShinespark.h"
 #include "game/UnkCoolShinesparkMask_ovb0137.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTU2553.h"
 #include "types.h"
-
-struct UnkShinesparkDir_l32a3b4 {
-    f32 x;
-    f32 y;
-    f32 z;
-};
 
 struct UnkShinesparkState_l32a3b4 {
     u8 pad_0x0[0x10];
@@ -23,7 +18,7 @@ struct UnkShinesparkState_l32a3b4 {
 
 struct UnkShinespark_l32a3b4 {
     u8 pad_0x0[0x3ac];
-    UnkShinesparkDir_l32a3b4 dir;           // 0x3ac
+    base::math::CVector3D dir;              // 0x3ac
     u8 pad_0x3b8[0x448 - 0x3b8];
     base::global::CStrId name;              // 0x448
     u32 travelling;                         // 0x450

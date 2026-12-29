@@ -5,15 +5,11 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 
 #include "base/UnkCollectionIter.h"
+#include "game/UnkWordNode.h"
 #include "types.h"
 
-struct UnkListNode_710023644c {
-    u64 value;
-    UnkListNode_710023644c* next;
-};
-
 struct UnkListIter_710023644c {
-    UnkListNode_710023644c* node;
+    UnkWordNode* node;
     u32 index;
     base::UnkIterValue<u64> current;
 };

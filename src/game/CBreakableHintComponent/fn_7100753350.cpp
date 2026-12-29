@@ -6,15 +6,11 @@
 #include "game/CBreakableHintComponent.h"
 #include "game/CEmmyProtoAIComponent.h"
 #include "game/CLogicShapeComponent.h"
+#include "game/UnkHeaderStatics.h"
 
 using namespace unk_static_init;
 
-struct UnkStatics_7100753350 {
-    HeaderIds ids;
-    u8 pad_0x18[0x8];
-    u8 field_0x20[8];
-};
-extern UnkStatics_7100753350 g_unk_71727113d8 __attribute__((visibility("hidden")));
+extern UnkHeaderStatics g_unk_71727113d8 __attribute__((visibility("hidden")));
 extern char g_unk_71727113d0[];
 
 void CBreakableHintComponent_InitStatics() {

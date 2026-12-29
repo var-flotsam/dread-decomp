@@ -1,8 +1,8 @@
 // UnkTU1376 (CDoorLifeComponent's unit): the door's per-frame update. It resets the shield colours once, runs
 // the flash countdown and, once the player leaves the door, hands control back.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "base/UnkStrIdTable.h"
 #include "base/color/CColor4F.h"
-#include "base/global/CStrId.h"
 #include "game/CBlackboard.h"
 #include "game/CCharClassLightingComponent.h"
 #include "game/CInputComponent.h"
@@ -21,7 +21,6 @@
 #include "types.h"
 
 using base::color::CColor4F;
-using base::global::CStrId;
 
 struct UnkDoorGfx_l8d7cd4 {
     u8 pad_0x0[0x138];
@@ -44,11 +43,6 @@ struct UnkDoorDef_l8d7cd4 {
     base::math::UnkVector4D light;
 };
 
-struct UnkDoorValue_l8d7cd4 {
-    CStrId name;
-    u64 field_0x8;
-};
-
 struct UnkDoorPlayer_l8d7cd4 {
     u8 pad_0x0[0x1d8];
     UnkInputComponent* input;
@@ -67,7 +61,7 @@ struct UnkDoorLife_l8d7cd4 {
     f32 timer;  // 0x624
     bool field_0x628;
     u8 pad_0x629[0x670 - 0x629];
-    UnkDoorValue_l8d7cd4* values;  // 0x670
+    UnkStrIdTableValue* values;  // 0x670
     u64* keys;
     u32 count;
     u8 pad_0x684[0x6ad - 0x684];
@@ -82,7 +76,7 @@ struct UnkDoorLife_l8d7cd4 {
     u8 pad_0xa14[0xaf8 - 0xa14];
     u8 timer_0xaf8[8];
 
-    UnkDoorValue_l8d7cd4* Find(const UnkProperty& property) {
+    UnkStrIdTableValue* Find(const UnkProperty& property) {
         u64 index = 0;
         u32 n = count;
         if (n) {
@@ -151,7 +145,7 @@ void fn_71008d7cd4(UnkDoorLife_l8d7cd4* self, f32 dt) {
             CBlackboard* blackboard = &manager->field_0x968;
             CBlackboard::CSection* section = fn_71010472e0(blackboard, fn_71011a2fbc(manager->field_0x608));
             if (section)
-                fn_710006d11c(section, &self->Find(g_unk_71727310c0)->name, &enabled);
+                fn_710006d11c(section, &self->Find(g_unk_71727310c0)->id, &enabled);
             if (enabled && (self->field_0x418 || fn_710002fb70(self->timer_0xaf8)))
                 RequestState(&self->machine, 1);
             else

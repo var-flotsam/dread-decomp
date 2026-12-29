@@ -2,6 +2,7 @@
 // (std::function-like, its target at +0x20) and returns the result with z = 0.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/CVector.h"
+#include "base/math/UnkProjected2D.h"
 #include "base/math/UnkSegment2D.h"
 #include "game/UnkVec3Result.h"
 
@@ -31,10 +32,6 @@ struct UnkVec2MapperLambda {
     UnkVec2MapperOwner* owner;
 };
 
-struct UnkProjectedXY : CVector2D {
-    explicit UnkProjectedXY(const CVector3D& v) { fn_710007b430(this, &v); }
-};
-
 inline UnkVec2Result Invoke(UnkVec2MapperOwner* f, const CVector2D& p) {
     if (f->target == nullptr)
         fn_71001228e0();
@@ -43,6 +40,6 @@ inline UnkVec2Result Invoke(UnkVec2MapperOwner* f, const CVector2D& p) {
 
 UnkVec3Result fn_7100122dc8(UnkVec2MapperLambda* self, const CVector3D& p) {
     UnkVec2MapperOwner* f = self->owner;
-    UnkVec2Result r = Invoke(f, UnkProjectedXY(p));
+    UnkVec2Result r = Invoke(f, UnkProjected2D(p));
     return UnkVec3Result(r.x, r.y, 0.0f);
 }

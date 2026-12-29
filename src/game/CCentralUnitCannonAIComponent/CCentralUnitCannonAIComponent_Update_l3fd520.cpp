@@ -1,6 +1,7 @@
 // CCentralUnitCannonAIComponent's unit: turns the cannon's aim towards the target, then counts its timer up
 // to the tunable at 0x2c; once there and aimed within the tunable at 0x28, asks the state machine for state 5.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "base/StateMachine.h"
 #include "base/UnkAim.h"
 #include "base/UnkCountedArray.h"
 #include "base/reflection/UnkClassGetters.h"
@@ -27,27 +28,18 @@ struct UnkCannonTunables_l3fd520 {
     f32 wait_time;      // 0x2c
 };
 
-struct UnkCannonState_l3fd520 {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10(s32 previous);  // entered
-    virtual void vf_0x18(s32 next);      // left
-    u64 field_0x8;
-    s32 id;
-};
-
 struct UnkCannonMachine_l3fd520 {
     virtual void vf_0x0();
     virtual void vf_0x8();
     virtual void vf_0x10();
     virtual void vf_0x18();
-    virtual void vf_0x20(UnkCannonState_l3fd520* previous, UnkCannonState_l3fd520* next);  // after entering
-    virtual void vf_0x28(UnkCannonState_l3fd520* current, UnkCannonState_l3fd520* next);   // after leaving
+    virtual void vf_0x20(base::State* previous, base::State* next);  // after entering
+    virtual void vf_0x28(base::State* current, base::State* next);   // after leaving
 
     u64 field_0x8;
-    UnkCannonState_l3fd520* current;
-    UnkCannonState_l3fd520* previous;
-    base::UnkCountedArray<UnkCannonState_l3fd520*, 16> states;
+    base::State* current;
+    base::State* previous;
+    base::UnkCountedArray<base::State*, 16> states;
     s32 pending;
     bool busy;
 
@@ -58,19 +50,19 @@ struct UnkCannonMachine_l3fd520 {
         pending = id;
         if (busy)
             return;
-        UnkCannonState_l3fd520* cur = current;
+        base::State* cur = current;
         if (!cur || cur->id != id) {
-            UnkCannonState_l3fd520** slot;
-            UnkCannonState_l3fd520* next =
+            base::State** slot;
+            base::State* next =
                 base::FindStateSlot(storage, states.count, id, slot) ? *slot : nullptr;
             if (next) {
                 if (cur) {
-                    cur->vf_0x18(id);
+                    cur->OnLeave(id);
                     vf_0x28(current, next);
                 }
                 previous = current;
                 current = next;
-                next->vf_0x10(previous ? previous->id : kNoState);
+                next->OnEnter(previous ? previous->id : kNoState);
                 vf_0x20(previous, next);
             }
         }

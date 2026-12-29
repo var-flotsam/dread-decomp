@@ -4,58 +4,21 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 
-#include "base/UnkDestructors.h"
 #include "base/math/CVector.h"
 #include "base/math/CVectorOps.h"
 #include "game/CFulmiteBellyMineAIComponent.h"
 #include "game/UnkActor.h"
-#include "game/UnkCollisionHit_ovb0198u.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkHitSegment2D.h"
+#include "game/UnkSegmentHitQuery_ovb0198u.h"
 #include "game/UnkTU2510.h"
-#include "game/UnkTU365.h"
 #include "game/behaviortree/CSwitchBetweenAIModesAction.h"
+#include "game/behaviortree/UnkOpt_l5a5b98.h"
 #include "game_s2/UnkParams.h"
 #include "types.h"
 
 using base::math::CVector2D;
 using base::math::CVector3D;
-
-// The segment query's callback object: the closest hit so far and the segment's origin. The
-// vtables (reached through the GOT) are the callback's and its base's.
-struct UnkSegmentHitQuery_ovb0198u {
-    void** vtable;
-    UnkCollisionHit_ovb0198u hit;
-    bool field_0x50;
-    u32 field_0x54;
-    CVector3D origin;
-    u64 field_0x68;
-
-    explicit UnkSegmentHitQuery_ovb0198u(const CVector3D& o) {
-        vtable = g_unk_7101a20fa8 + 2;
-        field_0x50 = false;
-        origin.x = o.x;
-        origin.y = o.y;
-        origin.z = o.z;
-        field_0x68 = 0;
-    }
-    ~UnkSegmentHitQuery_ovb0198u() { vtable = g_unk_7101a20ed8 + 2; }
-};
-
-// The segment fn_7100d5c518 tests: its two ends and the vector between them.
-struct UnkHitSegment_ovb0198u {
-    CVector2D start;
-    CVector2D end;
-    CVector2D delta;
-
-    UnkHitSegment_ovb0198u(const CVector2D& s, const CVector2D& e) {
-        start.x = s.x;
-        start.y = s.y;
-        end.x = e.x;
-        end.y = e.y;
-        delta.x = e.x - s.x;
-        delta.y = e.y - s.y;
-    }
-};
 
 struct UnkBellyMineHit_l57e7c4;
 
@@ -109,16 +72,10 @@ struct UnkBellyMineHit_l57e7c4 {
     f32 side;          // 0x2c
 };
 
-template <class T>
-struct UnkOpt_l57e7c4 {
-    T value;
-    bool has;
-};
-
 // The facing query handed to the actor's +0x298 (vtable g_unk_7101a24b58).
 struct UnkFaceQuery_l57e7c4 {
     void** vtable;
-    UnkOpt_l57e7c4<CVector3D> dir;  // 0x8
+    UnkOpt_l5a5b98<CVector3D> dir;  // 0x8
     u8 pad_0x18[4];
     bool field_0x1c;
     u8 pad_0x1d[3];
@@ -135,7 +92,7 @@ void fn_710057e7c4(UnkBellyMineAI_l57e7c4* self, const UnkBellyMineHit_l57e7c4* 
     UnkActor* actor = self->actor;
     f32 reach = actor->field_0x37c + 10.0f;
     CVector2D start = {actor->field_0x44, actor->field_0x54};
-    UnkHitSegment_ovb0198u segment(start, CVector2D{reach * -0.0f + start.x, start.y - reach});
+    UnkHitSegment2D segment(start, CVector2D{reach * -0.0f + start.x, start.y - reach});
     UnkSegmentHitQuery_ovb0198u query(CVector3D{start.x, start.y, actor->field_0x64});
     UnkTree* tree = static_cast<UnkTree*>(g_unk_7101d47310->field_0x608->field_0x820);
     if (fn_7100d5c518(tree, 1, reinterpret_cast<const UnkBox*>(&segment), &query, 2)) {

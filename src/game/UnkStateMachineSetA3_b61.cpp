@@ -5,6 +5,7 @@
 // CHydrogigaAIComponent.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
+#include "base/reflection/CClass.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/CBossAIComponent.h"
@@ -136,16 +137,6 @@ void fn_710050add4(UnkGrabSm_b61* self) {
         RequestState_b61<13, 14>(&self->machine, 12);
 }
 
-// Release: once the timer passes 0.18 s, or the owner's E.M.M.I. AI (+0x240, a CEmmyAIComponent) has its
-// flag at +0x2a6c0 set, clears that flag, fades in (fn_7100df6c78), and unless the lazily created manager
-// (g_unk_7101d47360) is in state 2, re-enables the player's input (+0x1d8) and asks for state 4.
-struct UnkGrabAI_b61 {
-    void** vtable;
-
-    const base::reflection::CType* vf_0x0() {
-        return reinterpret_cast<const base::reflection::CType* (*)(UnkGrabAI_b61*)>(vtable[0])(this);
-    }
-};
 struct UnkGrabManager_b61 {
     u8 pad_0x0[0x110];
     s32 state;
@@ -153,10 +144,13 @@ struct UnkGrabManager_b61 {
 struct UnkManager;
 struct UnkInputComponent;
 
+// Release: once the timer passes 0.18 s, or the owner's E.M.M.I. AI (+0x240, a CEmmyAIComponent) has its
+// flag at +0x2a6c0 set, clears that flag, fades in (fn_7100df6c78), and unless the lazily created manager
+// (g_unk_7101d47360) is in state 2, re-enables the player's input (+0x1d8) and asks for state 4.
 void fn_710050be58(UnkGrabSm_b61* self, f32 dt) {
     self->timer += dt;
-    auto* ai = static_cast<UnkGrabAI_b61*>(self->owner->field_0x240);
-    auto* emmy = ai && fn_710009d50c(ai->vf_0x0(), fn_710053b934()) ? reinterpret_cast<CEmmyAIComponent*>(ai) : nullptr;
+    auto* ai = static_cast<base::reflection::ReflectedObject*>(self->owner->field_0x240);
+    auto* emmy = ai && fn_710009d50c(ai->refl_GetDynamicClass(), fn_710053b934()) ? reinterpret_cast<CEmmyAIComponent*>(ai) : nullptr;
     bool* flag;
     if (self->timer > 0.18f) {
         flag = &emmy->field_0x2a6c0;
@@ -196,8 +190,8 @@ void fn_710050c258(UnkGrabSm_b61* self, f32 dt) {
     self->field_0x6bc -= dt;
     if (!(self->field_0x6bc <= 0.0f))
         return;
-    auto* ai = static_cast<UnkGrabAI_b61*>(self->owner->field_0x240);
-    auto* emmy = ai && fn_710009d50c(ai->vf_0x0(), fn_710053b934()) ? reinterpret_cast<UnkEmmyAI_b61*>(ai) : nullptr;
+    auto* ai = static_cast<base::reflection::ReflectedObject*>(self->owner->field_0x240);
+    auto* emmy = ai && fn_710009d50c(ai->refl_GetDynamicClass(), fn_710053b934()) ? reinterpret_cast<UnkEmmyAI_b61*>(ai) : nullptr;
     if (fn_7100552ee4(emmy) > 0.0f)
         RequestState_b61<13, 14>(&self->machine, 9);
     else

@@ -3,17 +3,11 @@
 #include "../../game_5821e4/UnkStaticInit.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/TypeObject.h"
+#include "game/UnkIdStatics20.h"
 
 using namespace unk_static_init;
 
-struct UnkStatics_71006eee50 {
-    HeaderIds ids;
-    u8 pad_0x18[0x8];
-    StrIdBase field_0x20;
-    StrIdBase field_0x28;
-    u8 field_0x30[8];
-};
-extern UnkStatics_71006eee50 g_unk_717270c300 __attribute__((visibility("hidden")));
+extern UnkIdStatics20 g_unk_717270c300 __attribute__((visibility("hidden")));
 namespace CCharClassYamplotXAIComponent { enum class ESubspecies : s32; }
 template <> UnkEnumType base::reflection::TypeObject<CCharClassYamplotXAIComponent::ESubspecies, UnkEnumType>::object asm("g_type_CCharClassYamplotXAIComponent_ESubspecies");
 void fn_71006ee52c(UnkEnumType* type, const CStrId& name, void (*factory)(), void* arg);

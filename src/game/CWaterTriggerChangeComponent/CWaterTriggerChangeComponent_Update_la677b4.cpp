@@ -1,3 +1,4 @@
+// build-flags: debug-info
 // CWaterTriggerChangeComponent's unit (unit 1579): steps a running water change. While its time lasts, both pools'
 // surfaces, colliders and models follow the eased level, and the first pool's waves swell and settle; once it is
 // over, empty pools are switched off and the levels become the next start.
@@ -167,7 +168,6 @@ static inline void SetAmplitude(WeakHandle* simulation, f32 amplitude) {
         reinterpret_cast<UnkWaterSimulation_la677b4*>(simulation->target)->amplitude = amplitude;
 }
 
-// NON_MATCHING(minor): the swell is stored after the time is copied to the argument register, not before.
 void fn_7100a677b4(UnkWaterTriggerChange_la677b4* self, f32 dt) {
     if (!self->active)
         return;

@@ -3,6 +3,7 @@
 // opens the lock when the player is outside its bounds, or listens to the other list and asks for state 4.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/CountedRef.h"
+#include "base/StateMachine.h"
 #include "game/CBossAIComponent.h"
 #include "game/UnkGameManager.h"
 #include "base/UnkCountedArray.h"
@@ -17,30 +18,6 @@
 #include "types.h"
 
 #include <atomic>
-
-struct UnkUnitState_l774b24 {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10(s32 previous);  // entered
-    virtual void vf_0x18(s32 next);      // left
-    u64 field_0x8;
-    s32 id;
-};
-
-struct UnkUnitMachine_l774b24 {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10();
-    virtual void vf_0x18();
-    virtual void vf_0x20(UnkUnitState_l774b24* previous, UnkUnitState_l774b24* next);
-    virtual void vf_0x28(UnkUnitState_l774b24* current, UnkUnitState_l774b24* next);
-    u64 field_0x8;
-    UnkUnitState_l774b24* current;
-    UnkUnitState_l774b24* previous;
-    base::UnkCountedArray<UnkUnitState_l774b24*, 16> states;
-    s32 pending;
-    bool busy;
-};
 
 struct UnkUnitTarget_l774b24 : base::RefCounted {
     std::atomic<UnkWeakTarget*> entity;
@@ -70,7 +47,7 @@ struct UnkModeFlagsView_l774b24 {
 
 struct UnkUnit_l774b24 {
     u8 pad_0x0[0x30];
-    UnkUnitMachine_l774b24 machine;
+    base::StateMachine machine;
     u8 pad_0xe0[0x3f0 - 0xe0];
     s32 mode;
     u8 pad_0x3f4[0x500 - 0x3f4];
@@ -88,21 +65,22 @@ static_assert(__builtin_offsetof(UnkUnit_l774b24, state) == 0x528, "layout");
 static_assert(__builtin_offsetof(UnkUnit_l774b24, listening) == 0x720, "layout");
 static_assert(__builtin_offsetof(UnkUnit_l774b24, doorListening) == 0x738, "layout");
 
-static inline void RequestState_l774b24(UnkUnitMachine_l774b24* self, s32 id) {
+static inline void RequestState_l774b24(base::StateMachine* self, s32 id) {
     self->pending = id;
-    if (self->busy)
+    if (self->updating)
         return;
-    UnkUnitState_l774b24* current = self->current;
+    base::State* current = self->current;
     if (!current || current->id != id) {
-        if (UnkUnitState_l774b24* next = base::FindState(self->states, id)) {
+        base::State** slot;
+        if (base::State* next = base::FindStateSlot(self->states, self->count, id, slot) ? *slot : nullptr) {
             if (current) {
-                current->vf_0x18(id);
-                self->vf_0x28(self->current, next);
+                current->OnLeave(id);
+                self->OnLeft(self->current, next);
             }
             self->previous = self->current;
             self->current = next;
-            next->vf_0x10(self->previous ? self->previous->id : 8);
-            self->vf_0x20(self->previous, next);
+            next->OnEnter(self->previous ? self->previous->id : 8);
+            self->OnEntered(self->previous, next);
         }
     }
     self->pending = 8;

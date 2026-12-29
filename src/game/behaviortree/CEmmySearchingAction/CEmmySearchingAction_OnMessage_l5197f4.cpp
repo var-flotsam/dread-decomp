@@ -2,6 +2,7 @@
 // which reacts to a sender's id (its listener ids, the AI's search requests) and hands the search result
 // to the AI.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "base/reflection/CClass.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/UnkEmmySearchCallback_b0068.h"
@@ -10,17 +11,9 @@
 #include "game_s2/WeakHandle.h"
 #include "types.h"
 
-struct UnkEmmyAI_l5197f4 {
-    void** vtable;
-
-    const base::reflection::CClass* vf_0x0() {
-        return reinterpret_cast<const base::reflection::CClass* (*)(UnkEmmyAI_l5197f4*)>(vtable[0])(this);
-    }
-};
-
 struct UnkEmmyActor_l5197f4 {
     u8 pad_0x0[0x240];
-    UnkEmmyAI_l5197f4* ai;  // 0x240
+    base::reflection::ReflectedObject* ai;  // 0x240
 };
 
 struct UnkEmmySearchingAction_l5197f4 {
@@ -74,9 +67,9 @@ static inline s64 SenderId(const UnkMsg_l5197f4* msg) {
     return msg->sender->info->name->id;
 }
 
-static inline UnkEmmyAI_l5197f4* EmmyAI(UnkEmmySearchingAction_l5197f4* self) {
-    UnkEmmyAI_l5197f4* ai = self->actor->ai;
-    if (ai && fn_710009d50c(ai->vf_0x0(), fn_710053b934()))
+static inline base::reflection::ReflectedObject* EmmyAI(UnkEmmySearchingAction_l5197f4* self) {
+    base::reflection::ReflectedObject* ai = self->actor->ai;
+    if (ai && fn_710009d50c(ai->refl_GetDynamicClass(), fn_710053b934()))
         return ai;
     return nullptr;
 }
@@ -115,7 +108,7 @@ bool fn_71005197f4(UnkEmmySearchingAction_l5197f4* self, const UnkMsg_l5197f4* m
         case 0x496b3418fde39a0dll:
             if (self->result == 3) {
                 self->result = 0;
-                if (UnkEmmyAI_l5197f4* ai = EmmyAI(self)) {
+                if (base::reflection::ReflectedObject* ai = EmmyAI(self)) {
                     if (self->field_0x12b08) {
                         auto* owner = reinterpret_cast<UnkEmmySearchingAction_b0068*>(self);
                         UnkEmmySearchCallback_b0068 a = {owner, fn_710051d694};

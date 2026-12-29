@@ -11,6 +11,7 @@
 #include "game/CKraidAttack.h"
 #include "game/UnkActor.h"
 #include "game/UnkAnimationComponent.h"
+#include "game/UnkSentFloat.h"
 #include "types.h"
 
 struct UnkKraidSwipeOwner_b57a4 {
@@ -28,20 +29,15 @@ struct UnkKraidSwipeState_b57a4 {
     bool field_0x3a8;
 };
 
-struct UnkKraidSwipeValue_b57a4 {
-    f32 value;
-    u32 kind;
-};
-
 struct UnkKraidSwipeArg_b57a4 {
     s64 field_0x0;
-    UnkKraidSwipeValue_b57a4 value;
+    UnkSentFloat value;
 
-    UnkKraidSwipeArg_b57a4(UnkKraidSwipeValue_b57a4 v) : field_0x0(-1), value(v) {}
+    UnkKraidSwipeArg_b57a4(UnkSentFloat v) : field_0x0(-1), value(v) {}
 };
 
-static inline UnkKraidSwipeValue_b57a4 MakeFloat_b57a4(f32 value) {
-    UnkKraidSwipeValue_b57a4 v;
+static inline UnkSentFloat MakeFloat_b57a4(f32 value) {
+    UnkSentFloat v;
     v.value = value;
     v.kind = 1;
     return v;

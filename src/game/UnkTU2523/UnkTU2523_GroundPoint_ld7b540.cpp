@@ -5,6 +5,7 @@
 #include "base/math/Matrix44.h"
 #include "base/math/UnkSegment2D.h"
 #include "game/CCharacterMovement.h"
+#include "game/UnkBox3.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkModelUpdater_l171a08.h"
 #include "game/UnkSegmentHit_ld5b268.h"
@@ -68,17 +69,13 @@ static inline bool QueryTree(UnkTree* tree, u32 mask, UnkSegmentShape* shape, co
                                                          reinterpret_cast<const UnkMtx44*>(&transform), query, 0);
 }
 
-struct UnkGroundBounds {
-    CVector3D min;
-    CVector3D max;
-};
 struct UnkGroundMoverShape {
     virtual void vf_0x0();
     virtual void vf_0x8();
     virtual void vf_0x10();
     virtual void vf_0x18();
     virtual void vf_0x20();
-    virtual UnkGroundBounds vf_0x28(const void* data);
+    virtual UnkBox3 vf_0x28(const void* data);
     u8 field_0x8[1];
 };
 struct UnkGroundMover {
@@ -109,7 +106,7 @@ static inline void LiftToStandingHeight(UnkGroundEntity* self, CVector3D* p) {
             return;
         }
         if (UnkGroundMover* mover = GetMover(self->movement)) {
-            UnkGroundBounds bounds = mover->shape->vf_0x28(mover->shape->field_0x8);
+            UnkBox3 bounds = mover->shape->vf_0x28(mover->shape->field_0x8);
             const f32 height = -bounds.min.y;
             p->y = height + p->y;
             return;

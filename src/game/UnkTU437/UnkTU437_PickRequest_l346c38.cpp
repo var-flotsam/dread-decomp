@@ -10,6 +10,7 @@
 #include "game/UnkTU1501.h"
 #include "game/UnkTU363.h"
 #include "game/UnkTU437.h"
+#include "game/UnkTrackRecord_ovb0082.h"
 #include "reflected/CCharClassAnalogAimActionTrack.h"
 #include "reflected/CCharClassAnalogAimTrack.h"
 #include "reflected/CCharClassIgnoreAnalogWideInitTrack.h"
@@ -164,12 +165,6 @@ struct UnkAimActionEntry_l346c38 {
     u8 pad_0x0[0x38];
     base::global::CStrId action;  // 0x38
 };
-struct UnkAimRequestTrack_l346c38 {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10();
-    virtual void vf_0x18(ActionInsertRequest* request);
-};
 
 static inline const UnkAimIds_l346c38& AimIds_l346c38() {
     return reinterpret_cast<const UnkAimIds_l346c38&>(GameManagerIdTable());
@@ -236,7 +231,7 @@ ActionInsertRequest fn_7100346c38(UnkAimUpdate_l351830* self_, u32* kind, u32 ke
             if (animation)
                 fn_710117b08c(animation, &action_query);
             if (action_query.result)
-                reinterpret_cast<UnkAimRequestTrack_l346c38*>(action_query.result)->vf_0x18(&request);
+                reinterpret_cast<UnkTrackRecord_ovb0082*>(action_query.result)->vf_0x18(&request);
         }
     }
 

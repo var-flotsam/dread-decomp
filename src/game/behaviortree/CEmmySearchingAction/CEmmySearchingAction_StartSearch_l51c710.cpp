@@ -4,31 +4,19 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <algorithm>
 #include <cfloat>
-#include <math.h>
 #include <new>
 
 #include "base/UnkCountedArray.h"
+#include "game/UnkPathPos.h"
 #include "game/behaviortree/CEmmySearchingAction.h"
 #include "types.h"
 
-struct UnkPathPos_l51c710 {
-    f32 x;
-    f32 y;
-    UnkPathPos_l51c710(f32 x, f32 y) : x(x), y(y) {}
-    UnkPathPos_l51c710(const UnkPathPos_l51c710& other) : x(other.x), y(other.y) {}
-    f32 Length() const { return sqrtf(x * x + y * y); }
-};
-
-static inline UnkPathPos_l51c710 operator-(const UnkPathPos_l51c710& a, const UnkPathPos_l51c710& b) {
-    return UnkPathPos_l51c710(a.x - b.x, a.y - b.y);
-}
-
 // What a path runs between: a position and who owns it.
 struct UnkPathItem_l51c710 {
-    UnkPathPos_l51c710 pos;  // 0x0
-    void* owner;             // 0x8
+    UnkPathPos pos;  // 0x0
+    void* owner;     // 0x8
 
-    const UnkPathPos_l51c710& GetPos() const { return pos; }
+    const UnkPathPos& GetPos() const { return pos; }
 };
 
 struct UnkPathNode_l51c710;
@@ -51,7 +39,7 @@ struct UnkPathNode_l51c710 {
           cost(FLT_MAX),
           estimate(FLT_MAX) {}
     void Destroy() { vtable->Destroy(this); }
-    const UnkPathPos_l51c710& GetPos() const { return item->pos; }
+    const UnkPathPos& GetPos() const { return item->pos; }
 };
 static_assert(sizeof(UnkPathNode_l51c710) == 0x20, "UnkPathNode_l51c710 layout");
 
@@ -134,7 +122,7 @@ void fn_710051c710(UnkPathSearch_l51c710* self, const UnkPathRequest_l51c710* re
             self->state = 4;
     }
 
-    UnkPathPos_l51c710 dir = self->request.target->GetPos() - self->request.origin->GetPos();
+    UnkPathPos dir = self->request.target->GetPos() - self->request.origin->GetPos();
     self->dirX = dir.x;
     self->dirY = dir.y;
     self->distance = dir.Length();

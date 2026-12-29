@@ -2,14 +2,12 @@
 // scene, puts the changed volumes back, gives its listed item back and destroys the members.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/RefCounted.h"
+#include "base/UnkOwnedVector.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CRntString.h"
-#include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "game/CInputComponent.h"
-#include "game/UnkRefList.h"
 #include "game/UnkRefListOwner.h"
-#include "game/UnkRefObj_011a78a8.h"
 #include "game/UnkRef_011a78a8.h"
 #include "game/UnkTU0.h"
 #include "game/UnkTU2661.h"
@@ -19,7 +17,6 @@
 
 using base::global::CFilePathStrId;
 using base::global::CRntString;
-using base::global::CRntVector;
 using base::global::CStrId;
 
 extern char g_unk_7101cb5300[];
@@ -70,12 +67,6 @@ struct UnkListener_l1966cc {
     void (*function)();
 };
 
-// An array that frees its storage when destroyed.
-template <class T>
-struct UnkOwnedArray_l1966cc : CRntVector<T> {
-    ~UnkOwnedArray_l1966cc() { this->Free(); }
-};
-
 // The full-screen quad the manager owns.
 struct UnkOwnedQuad_l1966cc {
     void* quad;
@@ -96,22 +87,22 @@ struct UnkManagerItem_l1966cc {
 
 struct UnkCutsceneManager_l1966cc {
     void** vtable;
-    UnkOwnedArray_l1966cc<CFilePathStrId> paths;           // 0x8
-    UnkOwnedArray_l1966cc<UnkListener_l1966cc> listeners;  // 0x30
+    UnkOwnedVector<CFilePathStrId> paths;           // 0x8
+    UnkOwnedVector<UnkListener_l1966cc> listeners;  // 0x30
     UnkSceneRef_l1966cc current;                           // 0x58
     UnkOwnerD list_a;                                      // 0x60
     u64 pad_0x88;
     UnkOwnerD list_b;  // 0x90
     u8 pad_0xb8[0xe0 - 0xb8];
-    UnkOwnedArray_l1966cc<UnkSceneRef_l1966cc> scenes;  // 0xe0
+    UnkOwnedVector<UnkSceneRef_l1966cc> scenes;         // 0xe0
     UnkOwnedQuad_l1966cc white;                         // 0x108
     u32 item_listed;                                    // 0x110
     CRntString name;                                    // 0x118
     UnkManagerItem_l1966cc item;                        // 0x148
-    UnkOwnedArray_l1966cc<CStrId> unplayed;             // 0xae8
+    UnkOwnedVector<CStrId> unplayed;                    // 0xae8
     u8 pad_0xb10[0xb18 - 0xb10];
     CStrId section;                                        // 0xb18
-    UnkOwnedArray_l1966cc<UnkSavedVolume_l1966cc> volumes;  // 0xb20
+    UnkOwnedVector<UnkSavedVolume_l1966cc> volumes;        // 0xb20
 
     ~UnkCutsceneManager_l1966cc() asm("fn_71011966cc");
 

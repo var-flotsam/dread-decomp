@@ -2,6 +2,7 @@
 // owner leaves and on those of the material it enters.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CCollisionMaterialCacheComponent.h"
+#include "game/UnkFXKindEffect.h"
 #include "game/UnkSwitchObject.h"
 #include "game/UnkTU1428.h"
 #include "types.h"
@@ -14,14 +15,8 @@ struct UnkFXMaterialName {
     u64 hash;  // 0x30
 };
 
-struct UnkFXMaterialEffect {
-    void** vtable;
-    u8 pad_0x8[3];
-    u8 kind;  // 0xb
-};
-
 struct UnkFXMaterialEntry {
-    UnkFXMaterialEffect* effect;
+    UnkFXKindEffect* effect;
     u8 pad_0x8[0x18];
 };
 
@@ -66,11 +61,11 @@ struct UnkFXMaterialComponent {
     u32 group_count;  // 0x88
 };
 
-static inline void SetOn(UnkFXMaterialEffect* effect, bool on) {
-    reinterpret_cast<void (*)(UnkFXMaterialEffect*, bool)>(effect->vtable[0x40 / 8])(effect, on);
+static inline void SetOn(UnkFXKindEffect* effect, bool on) {
+    reinterpret_cast<void (*)(UnkFXKindEffect*, bool)>(effect->vtable[0x40 / 8])(effect, on);
 }
 
-static inline UnkFXMaterialEffect* EffectNamed(UnkFXMaterialComponent* self, UnkFXMaterialName* name) {
+static inline UnkFXKindEffect* EffectNamed(UnkFXMaterialComponent* self, UnkFXMaterialName* name) {
     UnkFXMaterialEntry* entry = self->effects.Get(name->hash);
     return entry ? entry->effect : nullptr;
 }
@@ -85,7 +80,7 @@ void CFXComponent_SwitchMaterialEffectsOnMaterialChange(UnkStruct_710024fa0c* co
         UnkFXMaterialBinding* end = &group->bindings[group->count];
         for (UnkFXMaterialBinding* binding = group->bindings; binding != end; ++binding) {
             if (binding->material == left) {
-                UnkFXMaterialEffect* effect = EffectNamed(self, binding->name);
+                UnkFXKindEffect* effect = EffectNamed(self, binding->name);
                 if (effect) {
                     if (effect->kind == 6)
                         fn_7100146e60(reinterpret_cast<UnkSwitchObject*>(effect), false);
@@ -93,7 +88,7 @@ void CFXComponent_SwitchMaterialEffectsOnMaterialChange(UnkStruct_710024fa0c* co
                         SetOn(effect, false);
                 }
             } else if (binding->material == entered) {
-                UnkFXMaterialEffect* effect = EffectNamed(self, binding->name);
+                UnkFXKindEffect* effect = EffectNamed(self, binding->name);
                 if (effect)
                     SetOn(effect, true);
             }

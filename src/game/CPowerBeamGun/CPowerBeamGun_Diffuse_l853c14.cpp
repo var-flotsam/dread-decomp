@@ -15,6 +15,7 @@
 #include "game/UnkLavaDropsShape_A2_b71.h"
 #include "game/UnkRefCounted_aaac80.h"
 #include "game/UnkRef_aaac80.h"
+#include "game/UnkSpitVec3_3f3e04.h"
 #include "game/UnkTU1370.h"
 #include "game/UnkTU2510.h"
 #include "game/UnkTU2523.h"
@@ -41,20 +42,6 @@ bool fn_7100ecf1ec(UnkTU2573Owner* self, UnkTU2573Actor* actor, UnkTU2573Source*
 struct UnkQueryObj;
 
 bool fn_7100ca257c(void* where, void* filter, bool each_contact, u32 max, UnkHit* hits, u32* count, f32 f);
-
-// A vector copied a component at a time.
-struct UnkVec3_l853c14 {
-    f32 x;
-    f32 y;
-    f32 z;
-
-    UnkVec3_l853c14& operator=(const UnkVec3_l853c14& other) {
-        x = other.x;
-        y = other.y;
-        z = other.z;
-        return *this;
-    }
-};
 
 struct UnkHitTarget_l853c14 {
     u8 pad_0x0[0x10];
@@ -83,9 +70,9 @@ struct UnkOverlap_l853c14 {
     UnkHitRef_l853c14<UnkHitHandle_l853c14> object;
     UnkHitRef_l853c14<UnkRefObject> field_0x8;
     s32 id;                      // 0x10
-    UnkVec3_l853c14 point;       // 0x14
-    UnkVec3_l853c14 field_0x20;
-    UnkVec3_l853c14 normal;      // 0x2c
+    UnkSpitVec3_3f3e04 point;    // 0x14
+    UnkSpitVec3_3f3e04 field_0x20;
+    UnkSpitVec3_3f3e04 normal;  // 0x2c
     f32 field_0x38;
     u32 flags;  // 0x3c
     u32 field_0x40;
@@ -122,9 +109,9 @@ struct UnkDamageRequest_l853c14 {
     u8 pad_0x10[0x50];
     UnkHitTarget_l853c14* field_0x60;
     s32 field_0x68;
-    UnkVec3_l853c14 position;    // 0x6c
-    UnkVec3_l853c14 field_0x78;
-    UnkVec3_l853c14 direction;   // 0x84
+    UnkSpitVec3_3f3e04 position;  // 0x6c
+    UnkSpitVec3_3f3e04 field_0x78;
+    UnkSpitVec3_3f3e04 direction;  // 0x84
     f32 field_0x90;
     u32 field_0x94;
     UnkHitTarget_l853c14* field_0x98;

@@ -10,25 +10,15 @@
 #include "game/UnkBox2D.h"
 #include "game/UnkCollisionHit_l64b884.h"
 #include "game/UnkCollisionShape.h"
+#include "game/UnkHitQuery.h"
 #include "game/UnkTU2510.h"
 #include "game/UnkTU2689.h"
-#include "game/UnkTU365.h"
 #include "game/logic/collision/CAABoxShape2D.h"
 #include "types.h"
 
 using base::math::CVector2D;
 using base::math::CVector3D;
 using base::math::Matrix44;
-
-// The hit a collision test reports.
-struct UnkHitQuery_l4e59e0 {
-    void** vtable;
-    UnkCollisionHit_l64b884 hit;
-
-    UnkHitQuery_l4e59e0() : vtable(g_unk_7101a20ed8 + 2) {}
-    ~UnkHitQuery_l4e59e0() { vtable = g_unk_7101a20ed8 + 2; }
-};
-static_assert(sizeof(UnkHitQuery_l4e59e0) == 0x50, "UnkHitQuery_l4e59e0 layout");
 
 void fn_7100d5e260(UnkCollisionShape* shape, const base::math::Matrix44* xf, const UnkBox2D* box);
 
@@ -76,7 +66,7 @@ bool fn_71004e59e0(UnkDredhedDiveAttack_l4e59e0* self) {
     UnkBox2D box = {center.x - 150.0f, center.y - 25.0f, center.x + 150.0f, center.y + 25.0f};
     UnkBoxShape_l4e59e0 shape(&transform, &box);
     if (void* body = fn_71010d7a6c(static_cast<UnkPlayerMovementCache*>(target->field_0x200))) {
-        UnkHitQuery_l4e59e0 query;
+        UnkHitQuery<UnkCollisionHit_l64b884> query;
         if (fn_7100d57ca0(reinterpret_cast<UnkLavaDropsShape_A2_b71*>(&shape), &transform, body, &query, 0)) {
             auto* animation = static_cast<UnkAnimationComponent*>(target->field_0x220);
             if (self->field_0x34 || (animation && !fn_710117b348(animation, fn_7100cf919c())))

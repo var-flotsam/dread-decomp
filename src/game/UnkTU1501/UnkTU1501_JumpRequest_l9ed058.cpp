@@ -13,6 +13,7 @@
 #include "game/UnkTU1501.h"
 #include "game/UnkTU2553.h"
 #include "game/UnkTU437.h"
+#include "game/UnkTrackRecord_ovb0082.h"
 #include "types.h"
 
 using base::global::StringPoolEntry;
@@ -27,14 +28,6 @@ struct UnkJumpParams_l9ed058 {
     UnkWordFloat field_0x44;
 };
 static_assert(sizeof(UnkJumpParams_l9ed058) == 0x48, "layout");
-
-// A track a query resolves, as it fills in a request.
-struct UnkJumpTrack_l9ed058 {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10();
-    virtual void vf_0x18(ActionInsertRequest* request);
-};
 
 // The jump impulse track's tunables.
 struct UnkImpulseTrack_l9ed058 {
@@ -173,7 +166,7 @@ bool fn_71009ed058(UnkGroundMovement_ovb0138* movement, UnkGroundRequest_ovb0138
         bool facing = fn_7100df5874(reinterpret_cast<UnkPlayer*>(g_unk_7101d47310));
         UnkTrackQuery jump = {fn_7100d31368(), nullptr, -1.0f};
         if (base::global::timeline::CTrack* track = FindTrack_l9ed058(self->owner->animation, jump)) {
-            reinterpret_cast<UnkJumpTrack_l9ed058*>(track)->vf_0x18(&params->request);
+            reinterpret_cast<UnkTrackRecord_ovb0082*>(track)->vf_0x18(&params->request);
         } else {
             self->state->vf_0xe8(params);
             if (params->request.action == -1) {

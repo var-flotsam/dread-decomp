@@ -6,20 +6,16 @@
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "base/global/UnkTwoStepStrId.h"
+#include "game/UnkPlainVector.h"
 #include "types.h"
 
 using namespace base::global;
 
-// The arrays' elements are plain values; only their storage is freed.
-struct UnkArray_e4ed10 : base::global::CRntVector<u32> {
-    ~UnkArray_e4ed10() { Free(); }
-};
-
 struct UnkRecordA8_e4ed10 {
-    UnkArray_e4ed10 field_0x0;
+    UnkPlainVector field_0x0;
     u8 unk_0x28[0x20];
-    UnkArray_e4ed10 field_0x48;
-    UnkArray_e4ed10 field_0x70;
+    UnkPlainVector field_0x48;
+    UnkPlainVector field_0x70;
     u8 unk_0x98[0x10];
 };
 static_assert(sizeof(UnkRecordA8_e4ed10) == 0xa8, "UnkRecordA8_e4ed10 layout");
@@ -27,8 +23,8 @@ static_assert(sizeof(UnkRecordA8_e4ed10) == 0xa8, "UnkRecordA8_e4ed10 layout");
 struct UnkRecord80_7100e4ed10 {
     u8 unk_0x0[0x10];
     UnkStrIdTwoStep field_0x10;
-    UnkArray_e4ed10 field_0x18;
-    UnkArray_e4ed10 field_0x40;
+    UnkPlainVector field_0x18;
+    UnkPlainVector field_0x40;
     u8 unk_0x68[0x18];
 };
 static_assert(sizeof(UnkRecord80_7100e4ed10) == 0x80, "UnkRecord80_7100e4ed10 layout");
@@ -66,8 +62,8 @@ struct UnkIdsArraysRecord {
     UnkStrIdTwoStep field_0x0;
     u8 unk_0x8[0x10];
     UnkStrIdTwoStep field_0x18;
-    UnkArray_e4ed10 field_0x20;
-    UnkArray_e4ed10 field_0x48;
+    UnkPlainVector field_0x20;
+    UnkPlainVector field_0x48;
 
     __attribute__((always_inline)) ~UnkIdsArraysRecord() {}
 };

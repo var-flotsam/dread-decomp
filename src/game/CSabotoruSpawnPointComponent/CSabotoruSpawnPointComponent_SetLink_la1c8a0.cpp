@@ -6,6 +6,7 @@
 #include "base/CountedRef.h"
 #include "base/global/CRntVector.h"
 #include "base/reflection/UnkReflValue.h"
+#include "game/UnkLinkBase.h"
 #include "game/UnkTU341.h"
 #include "types.h"
 
@@ -25,16 +26,7 @@ struct UnkLinkHandle_la1c8a0 {
     }
 };
 
-struct UnkLinkBase_la1c8a0 {
-    void** vtable;
-    OwnedErasedValueVector path;  // 0x8
-    u32 state;                       // 0x30: 1 not resolved yet, 2 resolved
-
-    UnkLinkBase_la1c8a0() {}
-    ~UnkLinkBase_la1c8a0() { vtable = &g_unk_7101a20998[2]; }
-};
-
-struct UnkLink_la1c8a0 : UnkLinkBase_la1c8a0 {
+struct UnkLink_la1c8a0 : UnkLinkBase {
     UnkLinkHandle_la1c8a0 owner;  // 0x38
 
     UnkLink_la1c8a0(const UnkLink_la1c8a0& other) {

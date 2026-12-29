@@ -10,6 +10,7 @@
 #include "game/UnkActor.h"
 #include "game/UnkDropterDive_ovb0132.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkHitSegment2D.h"
 #include "game/UnkTU2510.h"
 #include "game_s2/UnkParams.h"
 #include "game_s2/UnkSpitAttack.h"
@@ -37,22 +38,6 @@ struct UnkDiveParams_l4ea104 {
     bool field_0x3b;
     u8 pad_0x3c;
     bool field_0x3d;
-};
-
-// The segment fn_7100d5c518 tests: its two ends and the vector between them.
-struct UnkDiveSegment_l4ea104 {
-    CVector2D start;
-    CVector2D end;
-    CVector2D delta;
-
-    UnkDiveSegment_l4ea104(const CVector2D& s, const CVector2D& e) {
-        start.x = s.x;
-        start.y = s.y;
-        end.x = e.x;
-        end.y = e.y;
-        delta.x = e.x - s.x;
-        delta.y = e.y - s.y;
-    }
 };
 
 bool fn_71004ea344(UnkDropterDive_ovb0132* self, bool aim, f32* dir, f32* reach);
@@ -106,7 +91,7 @@ void fn_71004ea104(UnkDropterDive_ovb0132* self, f32 dt) {
             UnkTree* tree = static_cast<UnkTree*>(g_unk_7101d47310->field_0x608->field_0x820);
             CVector2D start = {ox, oy};
             CVector2D end = {ox + self->dive_dir[0] * 140.0f, oy + self->dive_dir[1] * 140.0f};
-            UnkDiveSegment_l4ea104 segment(start, end);
+            UnkHitSegment2D segment(start, end);
             self->blocked = fn_7100d5c518(tree, 0x80409, reinterpret_cast<const UnkBox*>(&segment), nullptr, 2);
             fn_71004e9b20(self, 2, false);
         } else if (fn_71004ea588(self) || fn_71004ea7b0(self) || fn_71004ea914(self)) {

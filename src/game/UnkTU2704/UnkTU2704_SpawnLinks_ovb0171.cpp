@@ -128,14 +128,6 @@ struct UnkCountedCamera_ovb0171 : base::RefCounted {
     void* field_0x10;
 };
 
-struct UnkCameraHolder_ovb0171 {
-    u8 pad_0x0[0x8];
-    u8 source[0x28];
-    u32 state;
-    u32 pad_0x34;
-    base::CountedRef handle;
-};
-
 struct UnkCameraCallbackSet_ovb0171 : UnkCameraCallbackBase_ovb0070 {
     base::CountedRef handle;
 

@@ -9,6 +9,7 @@
 #include "game/CAbilityShinespark.h"
 #include "game/CBlackboard.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkPropertyValue.h"
 #include "game/UnkTU1376.h"
 #include "game/UnkTUProperty.h"
 #include "types.h"
@@ -27,23 +28,15 @@ static inline void SetSectionBool(CBlackboard* blackboard, const CStrId& section
     }
 }
 
-struct UnkDoorCentralValue_A4_b76 {
-    union {
-        CStrId id;
-        UnkPropertyName name;
-    };
-    u64 field_0x8;
-};
-
 struct UnkDoorCentral_A4_b76 {
     u8 pad_0x0[0x418];
     bool field_0x418;
     u8 pad_0x419[0x670 - 0x419];
-    UnkDoorCentralValue_A4_b76* values;
+    UnkPropertyValue* values;
     u64* keys;
     u32 count;
 
-    UnkDoorCentralValue_A4_b76* Find(const UnkProperty& property) {
+    UnkPropertyValue* Find(const UnkProperty& property) {
         u64 index = 0;
         u32 n = count;
         if (n) {
@@ -67,7 +60,7 @@ void CDoorCentralUnitLifeComponent_SetStayOpened(UnkDoorCentral_A4_b76* self) {
         UnkGameManager* manager = g_unk_7101d47310;
         CBlackboard* blackboard = &manager->field_0x968;
         CStrId section_id = fn_71008d2670(self);
-        UnkDoorCentralValue_A4_b76* name = self->Find(g_unk_7172731110);
+        UnkPropertyValue* name = self->Find(g_unk_7172731110);
         UnkTypedValue v;
         bool value = true;
         if (CBlackboard::CSection* s = fn_71010472e0(blackboard, section_id)) {
@@ -93,7 +86,7 @@ void fn_71008c99c8(UnkDoorCentral_A4_b76* self) {
     if (!known)
         return;
     CStrId section_id = fn_71008d2670(self);
-    UnkDoorCentralValue_A4_b76* name = self->Find(g_unk_7172731110);
+    UnkPropertyValue* name = self->Find(g_unk_7172731110);
     bool value = true;
     SetSectionBool(blackboard, section_id, &name->name, &value);
 }

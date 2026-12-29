@@ -5,6 +5,7 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 
+#include "base/reflection/CTypedValue.h"
 #include "base/spatial/COBox2D.h"
 #include "game/UnkTU54.h"
 #include "types.h"
@@ -31,27 +32,20 @@ struct UnkOwner107 {
     COBox2D* box;  // 0x8
 };
 
-struct UnkStatus107 {
-    u64 field_0x0;
-    u64 field_0x8;
-    u32 field_0x10;
-    u32 field_0x14;
-};
-
 static inline const u8* ValueData(const UnkValue107* v) {
     return (v->mode == 1 || v->type->size >= 9) ? v->data : v->inline_data;
 }
 
-static inline UnkStatus107 Done() {
-    UnkStatus107 status;
-    status.field_0x0 = 0;
-    status.field_0x8 = 0;
-    status.field_0x10 = 2;
-    status.field_0x14 = 1;
+static inline base::reflection::CTypedValue Done() {
+    base::reflection::CTypedValue status;
+    status.data = nullptr;
+    status.type = nullptr;
+    status.alloc_flags = 2;
+    status.by_reference = 1;
     return status;
 }
 
-UnkStatus107 fn_7100110a54(void* context, UnkOwner107* owner, UnkValue107* const* value) {
+base::reflection::CTypedValue fn_7100110a54(void* context, UnkOwner107* owner, UnkValue107* const* value) {
     UnkValue107* v = *value;
     COBox2D* self = owner->box;
     const base::math::CVector2D* size = reinterpret_cast<const base::math::CVector2D*>(ValueData(v));
@@ -62,7 +56,7 @@ UnkStatus107 fn_7100110a54(void* context, UnkOwner107* owner, UnkValue107* const
     return Done();
 }
 
-UnkStatus107 fn_7100110ae8(void* context, UnkOwner107* owner, UnkValue107* const* value) {
+base::reflection::CTypedValue fn_7100110ae8(void* context, UnkOwner107* owner, UnkValue107* const* value) {
     UnkValue107* v = *value;
     COBox2D* self = owner->box;
     self->angle = fn_710007a1d0(*reinterpret_cast<const f32*>(ValueData(v)));

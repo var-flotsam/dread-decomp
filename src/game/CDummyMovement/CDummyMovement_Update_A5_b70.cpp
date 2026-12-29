@@ -3,13 +3,8 @@
 // position (+0x84) goes to +0x10c and its length to +0x118. Returns the position.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
+#include "game/UnkVec3Result.h"
 #include "types.h"
-
-struct UnkDummyVec_A5_b70 {
-    f32 x, y, z;
-    UnkDummyVec_A5_b70(f32 x, f32 y, f32 z) : x(x), y(y), z(z) {}
-    UnkDummyVec_A5_b70(const UnkDummyVec_A5_b70& o) : x(o.x), y(o.y), z(o.z) {}
-};
 
 struct UnkDummyActor_A5_b70 {
     u8 pad_0x0[0x44];
@@ -36,9 +31,9 @@ struct UnkDummyMovement_A5_b70 {
     f32 off_x, off_y, off_z;      // 0x238
 };
 
-UnkDummyVec_A5_b70 fn_71007cf3d8(UnkDummyMovement_A5_b70* self, f32 dt) {
+UnkVec3Result fn_71007cf3d8(UnkDummyMovement_A5_b70* self, f32 dt) {
     UnkDummyActor_A5_b70* actor = self->owner->actor;
-    UnkDummyVec_A5_b70 pos(actor->x + self->off_x, actor->y + self->off_y, actor->z + self->off_z);
+    UnkVec3Result pos(actor->x + self->off_x, actor->y + self->off_y, actor->z + self->off_z);
     if (dt > 1.1920929e-7f) {
         f32 dx = pos.x - self->last_x;
         f32 dy = pos.y - self->last_y;

@@ -19,7 +19,9 @@
 #include "game/CMovementComponent.h"
 #include "game/UnkBounce_l33c500.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkInsertFlags.h"
 #include "game/UnkMovementVec_71010d08d4.h"
+#include "game/UnkSplitInsertRequest.h"
 #include "game/UnkTU1370.h"
 #include "game/UnkTU1730.h"
 #include "game/UnkTU2523.h"
@@ -164,43 +166,17 @@ struct UnkHitListener_l33c500 {
     UnkHitListenerVtbl_l33c500* vtbl;
 };
 
-// TActionInsertFlagset with an assignment of its own, so that a request's assignment copies its two flag
-// sets one by one after the block of plain members.
-struct UnkInsertFlags_l33c500 {
-    u32 bits;
-
-    explicit UnkInsertFlags_l33c500(u32 bits_) : bits(bits_) {}
-    UnkInsertFlags_l33c500(const UnkInsertFlags_l33c500& other) = default;
-    UnkInsertFlags_l33c500& operator=(const UnkInsertFlags_l33c500& other) {
-        bits = other.bits;
-        return *this;
-    }
-};
-
-// ActionInsertRequest with those flag sets.
-struct UnkInsertRequest_l33c500 {
-    s64 action;                          // 0x0
-    ActionBlendTime time;                // 0x8
-    AnimTimeRef start;                   // 0x18
-    UnkInsertFlags_l33c500 insertFlags;  // 0x24
-    UnkInsertFlags_l33c500 layers;       // 0x28
-
-    UnkInsertRequest_l33c500(ActionBlendTime time_, AnimTimeRef start_, u32 layers_)
-        : action(-1), time(time_), start(start_), insertFlags(0), layers(layers_) {}
-};
-static_assert(sizeof(UnkInsertRequest_l33c500) == sizeof(ActionInsertRequest), "layout");
-
 // The default request: no action, the default time and start, no insert flags and the mask of all timeline
 // layers.
-static inline UnkInsertRequest_l33c500 DefaultRequest_l33c500() {
-    return UnkInsertRequest_l33c500(ActionInsertRequest::DefaultTime(), ActionInsertRequest::DefaultStart(),
-                                    base::global::timeline::AllLayers().bits);
+static inline UnkSplitInsertRequest DefaultRequest_l33c500() {
+    return UnkSplitInsertRequest(ActionInsertRequest::DefaultTime(), ActionInsertRequest::DefaultStart(),
+                                 base::global::timeline::AllLayers().bits);
 }
 
 // CSamusMovementState::CParams (vtable g_unk_7101a22cb8), then the vtable of the class built on it.
 struct UnkParams_l33c500 {
     void* vtable;
-    UnkInsertRequest_l33c500 request;  // 0x8
+    UnkSplitInsertRequest request;  // 0x8
     u32 field_0x38;
     Vector3 field_0x3c;
 
@@ -215,7 +191,7 @@ struct UnkParams_l33c500 {
 static_assert(sizeof(UnkParams_l33c500) == 0x48, "layout");
 
 // The air state's params that ask for `request`.
-static inline UnkParams_l33c500 AirParams_l33c500(const UnkInsertRequest_l33c500& request) {
+static inline UnkParams_l33c500 AirParams_l33c500(const UnkSplitInsertRequest& request) {
     UnkParams_l33c500 params(g_unk_7101a22ce8 + 0x10);
     params.request = request;
     return params;
@@ -416,7 +392,7 @@ s32 fn_710033c500(UnkHitAbility_l136bb4* ability, UnkHitInfo_l136bb4* hit_info) 
         if (UnkMovement_71010d08d4* movement = actor->movement) {
             UnkMoveMachine_l33c500* machine = &reinterpret_cast<UnkOwnMovement_l33c500*>(movement)->machine;
             UnkStruct_7101176ea8* animation = actor->animation;
-            UnkInsertRequest_l33c500 action = DefaultRequest_l33c500();
+            UnkSplitInsertRequest action = DefaultRequest_l33c500();
             action.insertFlags.bits |= 1;
             action.action = 0xf50dc228bd6e1fbf;
             if (machine->IsIn(1)) {

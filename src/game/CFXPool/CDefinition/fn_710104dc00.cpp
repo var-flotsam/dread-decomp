@@ -2,19 +2,13 @@
 // in the mask at +0x38), resets it (vf_0x118) and marks it used; null when all are in use. The
 // objects are in a growable array at +0x10 read through its out-of-line accessor fn_7100852548.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
-#include "base/global/CRntVector.h"
 #include "game/CPlasmaBeamGun.h"
+#include "game/UnkFxObjectPool.h"
 
 struct UnkFxPooledObject {
     void** vtable;
 
     void vf_0x118() { reinterpret_cast<void (*)(UnkFxPooledObject*)>(vtable[0x118 / 8])(this); }
-};
-
-struct UnkFxObjectPool {
-    u8 pad_0x0[0x10];
-    base::global::CRntVector<UnkFxPooledObject*> objects;  // 0x10
-    u32 used;                                     // 0x38
 };
 
 UnkFxPooledObject* CFXPool_AcquireFreeObject(UnkFxObjectPool* self) {

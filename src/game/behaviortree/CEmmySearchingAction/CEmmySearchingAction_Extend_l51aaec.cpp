@@ -3,6 +3,7 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "base/math/CVector.h"
+#include "base/reflection/CClass.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/UnkTU811.h"
@@ -13,19 +14,11 @@ struct UnkRecord_b257g;
 struct UnkChild_b257g;
 void CollectRecordChildrenAcceptedByFilter(void* self, bool a, u32 b, base::global::CRntVector<void*>* out);
 
-struct UnkEmmyAI_l51aaec {
-    void** vtable;
-
-    const base::reflection::CClass* vf_0x0() {
-        return reinterpret_cast<const base::reflection::CClass* (*)(UnkEmmyAI_l51aaec*)>(vtable[0])(this);
-    }
-};
-
 struct UnkEmmyActor_l51aaec {
     u8 pad_0x0[0x38];
     f32 transform[3][4];  // 0x38
     u8 pad_0x68[0x1d8];
-    UnkEmmyAI_l51aaec* ai;  // 0x240
+    base::reflection::ReflectedObject* ai;  // 0x240
 };
 static_assert(__builtin_offsetof(UnkEmmyActor_l51aaec, ai) == 0x240, "layout");
 
@@ -110,8 +103,8 @@ static inline const base::math::CVector2D* Position(const void* record) {
 
 // NON_MATCHING(minor): the same instructions in another order or with other registers; proved equivalent by tools/equiv_test.py.
 void fn_710051aaec(UnkEmmySearch_l51aaec* self) {
-    UnkEmmyAI_l51aaec* ai = self->actor->ai;
-    if (!ai || !fn_710009d50c(ai->vf_0x0(), fn_710053b934()))
+    base::reflection::ReflectedObject* ai = self->actor->ai;
+    if (!ai || !fn_710009d50c(ai->refl_GetDynamicClass(), fn_710053b934()))
         return;
     if (self->path.list.count == 0)
         return;
@@ -142,14 +135,16 @@ void fn_710051aaec(UnkEmmySearch_l51aaec* self) {
         fn_710007b430(&from, &position);
     }
 
-    UnkHeading2D heading = fn_710055657c(ai, &from, Position(record), true);
+    UnkHeading2D heading =
+        fn_710055657c(reinterpret_cast<UnkEmmyAI_l51aaec*>(ai), &from, Position(record), true);
     void* best = nullptr;
     f32 bestScore = -1.0f;
     for (u32 i = 0; i < children.count; ++i) {
         void* child = children[i];
         if (child == previous)
             continue;
-        UnkHeading2D direction = fn_710055657c(ai, Position(record), Position(child), false);
+        UnkHeading2D direction =
+            fn_710055657c(reinterpret_cast<UnkEmmyAI_l51aaec*>(ai), Position(record), Position(child), false);
         f32 score = heading.x * direction.x + heading.y * direction.y;
         if (score > bestScore) {
             bestScore = score;

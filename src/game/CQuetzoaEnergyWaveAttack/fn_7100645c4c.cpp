@@ -4,6 +4,7 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 
+#include "base/global/StringPool.h"
 #include "base/math/Matrix44.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkClassGetters.h"
@@ -32,12 +33,6 @@ base::reflection::ReflectedObject*
 base::reflection::refl_FindTyped<UnkRefl_fn_7100646190>(void*);
 
 // Whether the wave can travel from `pos` along `dir`.
-
-struct UnkWaveName_l645c4c {
-    u8 unk_0x0[0x10];
-    char text[0x34];
-    u32 use_count;  // 0x44
-};
 
 struct alignas(8) UnkWaveDefType_l645c4c {
     u32 id;
@@ -143,9 +138,9 @@ void fn_7100645c4c(UnkEnergyWaveAttack_ovb0102* self) {
     CStrId name = ai->WaveName();
 
     UnkActorDefFactory* factory = g_unk_71726a0220;
-    auto* text = reinterpret_cast<UnkWaveName_l645c4c*>(name.data);
-    ++text->use_count;
-    const char* path = text->text;
+    base::global::StringPoolEntry* text = name.data;
+    ++text->reads;
+    const char* path = reinterpret_cast<const char*>(&text->string);
     UnkWaveDefType_l645c4c type;
     type.id = g_unk_7172a0ba48;
     auto* wave = reinterpret_cast<UnkWave_l645c4c*>(

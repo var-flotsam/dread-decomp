@@ -8,6 +8,7 @@
 #include "base/math/CVector.h"
 #include "base/math/CVectorOps.h"
 #include "base/math/Matrix44.h"
+#include "base/math/UnkProjected2D.h"
 #include "base/math/UnkSegment2D.h"
 #include "game/CAnimationComponent.h"
 #include "game/CCollisionComponent.h"
@@ -16,6 +17,7 @@
 #include "game/UnkActor.h"
 #include "game/UnkAutsharpAI_b0117.h"
 #include "game/UnkTU1501.h"
+#include "game/behaviortree/UnkSabotoruSearchOut_l675d54.h"
 #include "types.h"
 
 using base::global::CStrId;
@@ -33,20 +35,6 @@ struct UnkAutsharpMovement_l3c97ec {
     u8 field_0xa0c;
 };
 static_assert(__builtin_offsetof(UnkAutsharpMovement_l3c97ec, field_0xa0c) == 0xa0c, "layout");
-
-// The path search's result as this function holds it: 0x14 bytes.
-struct UnkSearchOut_l3c97ec {
-    CVector2D a;
-    CVector2D b;
-    f32 distance;
-
-    UnkSearchOut_l3c97ec() : a{0.0f, 0.0f}, b{0.0f, 0.0f}, distance(-1.0f) {}
-};
-
-// A 3D point or direction projected to 2D.
-struct UnkPlanePoint_l3c97ec : CVector2D {
-    explicit UnkPlanePoint_l3c97ec(const CVector3D& v) { fn_710007b430(this, &v); }
-};
 
 // The address of a temporary, for the search below, which takes its points by pointer.
 static inline const CVector2D* AddressOf(const CVector2D& v) {
@@ -121,11 +109,11 @@ void fn_71003c97ec(UnkAutsharpAI_b0117* self) {
     s32 edge_from = -1;
     s32 edge_to = -1;
     f32 distance = -1.0f;
-    UnkSearchOut_l3c97ec out;
+    UnkSabotoruSearchOut_l675d54 out;
     fn_710035e8d8(reinterpret_cast<UnkAIPathFollower*>(&self->points),
-                 AddressOf(UnkPlanePoint_l3c97ec(Point(owner->field_0x44, height, owner->field_0x64))),
-                  AddressOf(UnkPlanePoint_l3c97ec(Translation(target))), AddressOf(UnkPlanePoint_l3c97ec(movement->dir)),
-                  AddressOf(UnkPlanePoint_l3c97ec(FacingAxis(OwnerActor(self)))), flag, &point,
+                  AddressOf(UnkProjected2D(Point(owner->field_0x44, height, owner->field_0x64))),
+                  AddressOf(UnkProjected2D(Translation(target))), AddressOf(UnkProjected2D(movement->dir)),
+                  AddressOf(UnkProjected2D(FacingAxis(OwnerActor(self)))), flag, &point,
                   reinterpret_cast<u32*>(&forward), 0.0f, &blocked, reinterpret_cast<f32*>(&edge_from),
                   reinterpret_cast<f32*>(&edge_to),
                   reinterpret_cast<u32*>(&distance), reinterpret_cast<UnkAIPathSearchOut*>(&out),
@@ -147,7 +135,7 @@ void fn_71003c97ec(UnkAutsharpAI_b0117* self) {
         last.y = edge.start.y;
         last.z = 0.0f;
     }
-    if (IsAround(UnkPlanePoint_l3c97ec(last), point, 5.0f)) {
+    if (IsAround(UnkProjected2D(last), point, 5.0f)) {
         if (UnkCollisionContainer* collision = OwnerActor(self)->field_0x2a0) {
             self->field_0x147a9 = true;
             const u32 flags = 0x100;

@@ -3,10 +3,9 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../game_s2/UnkSpitSend.h"
 #include "base/global/CStrId.h"
-#include "base/math/CVector.h"
 #include "base/math/Vector3.h"
 #include "game/CAutclastChargeAttack.h"
-#include "game/UnkFxObjectVtable_ovb0041.h"
+#include "game/UnkBox3.h"
 #include "game/UnkFxObject_ovb0041.h"
 #include "game/UnkModelManager.h"
 #include "game/UnkSwitchObject.h"
@@ -17,7 +16,6 @@
 #include "game/UnkXformNode.h"
 #include "types.h"
 
-using base::math::CVector3D;
 using base::math::Vector3;
 
 extern const u64 g_unk_710164a6f8;  // the ray's timeline, reached through the GOT
@@ -34,18 +32,13 @@ struct UnkRayAttack_ovb0126;
 void* fn_71006b5fec(UnkOwner_b50_1049* self);
 UnkRayCollider_ovb0126* fn_71006b6100(UnkRayAttack_ovb0126* attack);
 
-struct UnkRayBox_l6b56a0 {
-    CVector3D min;
-    CVector3D max;
-};
-
 struct UnkRayShape_l6b56a0 {
     virtual void vf_0x0();
     virtual void vf_0x8();
     virtual void vf_0x10();
     virtual void vf_0x18();
     virtual void vf_0x20();
-    virtual UnkRayBox_l6b56a0 GetBox(void* data);
+    virtual UnkBox3 GetBox(void* data);
     u8 field_0x8[8];
 };
 
@@ -120,7 +113,7 @@ void fn_71006b56a0(UnkRayStart_l6b56a0* self) {
     if (!collider || !effects || !collider->shape || !collider->enabled)
         return;
 
-    UnkRayBox_l6b56a0 box = collider->shape->GetBox(collider->shape->field_0x8);
+    UnkBox3 box = collider->shape->GetBox(collider->shape->field_0x8);
     Vector3 position((box.min.x + box.max.x) * 0.5f, box.min.y, 0.0f);
     self->fx_a = SpawnFx(ModelManager(), &g_unk_7172706948, position, self->owner->xform.GetAngle(),
                          Vector3(1.0f, 1.0f, 1.0f));

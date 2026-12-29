@@ -18,7 +18,6 @@
 #include "base/UnkSList.h"
 #include "base/UnkTunableLine.h"
 #include "base/UnkVtableList.h"
-#include "base/WideString.h"
 #include "base/file/CPackManagerDevice.h"
 #include "base/file/UnkFileDevice.h"
 #include "base/global/CFilePathStrId.h"
@@ -27,7 +26,6 @@
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "base/global/StringPoolInternals.h"
-#include "base/global/timeline/CEvent.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "base/reflection/UnkReflCast.h"
@@ -41,15 +39,17 @@
 #include "game/GUI/CPopUpComposition.h"
 #include "game/GUI/CTutorialComposition.h"
 #include "game/UnkActor.h"
+#include "game/UnkBlackboardCall.h"
+#include "game/UnkDialogText.h"
 #include "game/UnkGameBlackboard.h"
 #include "game/CGameManager/UnkGraphicSettingsTunable.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkGameManagerIdTable.h"
-#include "game/UnkGuiLabel.h"
 #include "game/UnkIdTextData.h"
 #include "game/UnkItemProperties.h"
 #include "game/UnkLuaVec3_b0164.h"
 #include "game/UnkNamedObject.h"
+#include "game/UnkNamedObjectNode.h"
 #include "game/UnkNamedUser.h"
 #include "game/UnkPtrList.h"
 #include "game/UnkPtrListNode.h"
@@ -115,19 +115,10 @@ using base::global::CFilePathStrId;
 using base::global::CRntString;
 using base::global::CStrId;
 
-// The pooled data behind an id as its text accessor sees it: the text at +0x10 and a count of the
-// reads at +0x44.
-struct UnkIdTextData_e01d98 {
-    u8 pad_0x0[0x10];
-    CRntString str;
-    u8 pad_0x40[0x4];
-    s32 reads;
-};
-
 static inline const CRntString* Text_e01d98(const CStrId& id) {
-    UnkIdTextData_e01d98* data = reinterpret_cast<UnkIdTextData_e01d98*>(id.data);
+    UnkIdTextData* data = reinterpret_cast<UnkIdTextData*>(id.data);
     ++data->reads;
-    return &reinterpret_cast<UnkIdTextData_e01d98*>(id.data)->str;
+    return &reinterpret_cast<UnkIdTextData*>(id.data)->str;
 }
 
 static inline CRntString Cat_e01d98(const CRntString& a, const CRntString& b) { return CRntString_Concat(&a, &b); }
@@ -261,15 +252,11 @@ using UnkPoolList_deb914 = base::UnkPoolList<UnkPoolListTag_deb914, 0x8, 0x10>;
 struct UnkNameHolder_b0161 {
     CStrId id;
 };
-struct UnkObjectNode_deb914 {
-    void* object;
-    UnkObjectNode_deb914* next;
-};
 struct UnkEnvView_deb914 {
     u8 pad_0x0[0x2a8];
     u32 field_0x2a8;
     u8 pad_0x2ac[4];
-    UnkObjectNode_deb914* objects;  // 0x2b0
+    UnkGameManagerListNode* objects;  // 0x2b0
 };
 
 namespace base {
@@ -284,7 +271,7 @@ struct UnkSecond_deb914 {
 void* fn_7100deb914(UnkGameManager* self, const CStrId* id) {
     UnkEnvView_deb914* env = reinterpret_cast<UnkEnvView_deb914*>(self->field_0x608);
     UnkPoolList_deb914 list(env->field_0x2a8, 0, 5, nullptr);
-    for (UnkObjectNode_deb914* node = reinterpret_cast<UnkEnvView_deb914*>(self->field_0x608)->objects; node;
+    for (UnkGameManagerListNode* node = reinterpret_cast<UnkEnvView_deb914*>(self->field_0x608)->objects; node;
          node = node->next) {
         void* object = node->object;
         if (fn_7100232fcc(object)->id.data != id->data)
@@ -334,13 +321,6 @@ using base::global::CRntString;
 using base::global::CStrId;
 
 struct UnkLanguage;
-// The text the language gives (as src/game/CScenario.cpp declares it).
-struct UnkDialogText : UnkGuiText {
-    ~UnkDialogText() { fn_7100066e44(this); }
-    const u32* Chars() const {
-        return reinterpret_cast<const u32*>(reinterpret_cast<const base::WideString*>(this)->characters);
-    }
-};
 
 CRntString fn_7100dfb1b0(UnkGameManager* manager, const base::UnkNamedEntry* key) {
     const CRntString* name = reinterpret_cast<const CRntString*>(key);
@@ -377,20 +357,11 @@ CRntString fn_7100dfb1b0(UnkGameManager* manager, const base::UnkNamedEntry* key
 using base::global::CRntString;
 using base::global::CStrId;
 
-// The pooled data behind an id as its text accessor sees it: the text at +0x10 and a count of the
-// reads at +0x44.
-struct UnkIdTextData_df703c {
-    u8 pad_0x0[0x10];
-    CRntString str;
-    u8 pad_0x40[0x4];
-    s32 reads;
-};
-
 inline CRntString TableText_df703c(CStrId UnkGameManagerIdTable::*slot) {
     const CStrId& id = GameManagerIdTable().*slot;
-    UnkIdTextData_df703c* data = reinterpret_cast<UnkIdTextData_df703c*>(id.data);
+    UnkIdTextData* data = reinterpret_cast<UnkIdTextData*>(id.data);
     ++data->reads;
-    return CRntString(reinterpret_cast<UnkIdTextData_df703c*>(id.data)->str);
+    return CRntString(reinterpret_cast<UnkIdTextData*>(id.data)->str);
 }
 
 CRntString fn_7100df703c(u32 kind) {
@@ -730,11 +701,6 @@ struct UnkBoundObj;
 void fn_7100d8ba60(void* holder, void* entity);
 bool fn_710119dd94(UnkActorTable_b43a3* self, UnkActorWithDef_b43a3* actor);
 
-struct UnkEntityNode_de6ee8 {
-    void* object;
-    UnkEntityNode_de6ee8* next;
-};
-
 struct UnkCharClass_de6ee8 {
     virtual const CClass* vf_0x0();
     u8 pad_0x8[0x128];
@@ -754,13 +720,13 @@ struct UnkManagerView_de6ee8 {
     u8 pad_0x0[0x25f8];
     u8 field_0x25f8[0x48];
     u8 field_0x2640[0xc0];
-    base::UnkLinkedList<UnkEntityNode_de6ee8> field_0x2700;
+    base::UnkLinkedList<UnkGameManagerListNode> field_0x2700;
 };
 static_assert(__builtin_offsetof(UnkManagerView_de6ee8, field_0x2700) == 0x2700, "layout");
 
 void fn_7100de6ee8(UnkGameManager* self) {
     UnkManagerView_de6ee8* view = reinterpret_cast<UnkManagerView_de6ee8*>(self);
-    for (UnkEntityNode_de6ee8* node = view->field_0x2700.head; node; node = node->next) {
+    for (UnkGameManagerListNode* node = view->field_0x2700.head; node; node = node->next) {
         UnkEntity_de6ee8* object = static_cast<UnkEntity_de6ee8*>(node->object);
         UnkKeyNode_b60* key = reinterpret_cast<UnkKeyNode_b60*>(object->field_0x30);
         fn_71002430e8(reinterpret_cast<UnkKeyMap_b60*>(view->field_0x2640), key);
@@ -782,7 +748,7 @@ void fn_7100de6ee8(UnkGameManager* self) {
         if (!fn_710119dd94(reinterpret_cast<UnkActorTable_b43a3*>(cache), reinterpret_cast<UnkActorWithDef_b43a3*>(object)))
             fn_7100232124(reinterpret_cast<UnkBoundObj*>(object));
     }
-    base::UnkLinkedList<UnkEntityNode_de6ee8>& list = view->field_0x2700;
+    base::UnkLinkedList<UnkGameManagerListNode>& list = view->field_0x2700;
     list.Clear();
 }
 
@@ -881,22 +847,11 @@ struct UnkPopUpEvent_ovb0085;
 struct UnkTutorialComposition;
 struct UnkTutorialRequest;
 
-// A blackboard seen through its vtable (called through a pointer, so the call stays virtual).
-struct UnkBoardCall_dfa010 {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10();
-    virtual void vf_0x18();
-};
-static inline void Reset_dfa010(CBlackboard& board) { reinterpret_cast<UnkBoardCall_dfa010*>(&board)->vf_0x18(); }
+static inline void Reset_dfa010(CBlackboard& board) { reinterpret_cast<UnkBlackboardCall*>(&board)->vf_0x18(); }
 
 struct UnkLoadRequest_dfa010;
 void fn_7100dfa1e4(UnkGameManager* self, UnkLoadRequest_dfa010* request);
 
-struct UnkNamedNode_ovb0206 {
-    UnkNamedObject* value;
-    UnkNamedNode_ovb0206* next;
-};
 // String equality (the declaration is src/game_s1/fn_71000d4d50.cpp's, over a record of CRntString's size).
 struct UnkCompared_0x30;
 static inline bool Equal(const CRntString* a, const CRntString* b) {
@@ -924,7 +879,7 @@ struct UnkLoadRequest_dfa010 {
 
 struct UnkGameManagerRequest_dfa010 {
     u8 pad_0x0[0x478];
-    UnkNamedNode_ovb0206* field_0x478;
+    UnkNamedObjectNode* field_0x478;
     u8 pad_0x480[0x370];
     CRntString field_0x7f0;
     CBlackboard field_0x820;
@@ -970,7 +925,7 @@ void fn_7100dfa010(UnkGameManager* manager, UnkLoadRequest_dfa010* request) {
     }
     const CRntString& text = IdText(GameManagerIdTable().field_0x16a8);
     UnkNamedObject* found = nullptr;
-    for (UnkNamedNode_ovb0206* n = self->field_0x478; n; n = n->next) {
+    for (UnkNamedObjectNode* n = self->field_0x478; n; n = n->next) {
         if (Equal(&n->value->name, &text)) {
             found = n->value;
             break;

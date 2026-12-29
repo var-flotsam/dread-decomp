@@ -9,6 +9,7 @@
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/CEnemyMovement.h"
+#include "game/UnkStoredReflValue.h"
 #include "game/UnkTU2702.h"
 #include "game/behaviortree/CBehavior.h"
 #include "game_s2/UnkParams.h"
@@ -18,7 +19,6 @@
 using base::math::Vector3;
 using base::reflection::CType;
 using base::reflection::ReflectedObject;
-using base::reflection::UnkReflValue;
 
 extern void* g_unk_7101a25b60[];  // CAIGotoPointNavigationState::SPointTarget's vtable
 
@@ -77,27 +77,6 @@ struct UnkOptionCallback_l3d9e00 {
     UnkOptionCallback_l3d9e00() : context(nullptr), fn(nullptr) {}
 };
 
-struct UnkOptionValue_l3d9e00 : UnkReflValue {
-    UnkOptionValue_l3d9e00() {
-        data = nullptr;
-        type = nullptr;
-        alloc_flags = 2;
-        by_reference = 1;
-    }
-
-    // Stores the object as the value: in place when the value already holds a compatible type.
-    void Store(const CType* new_type, const void* object) {
-        const CType* current = type;
-        if (current && by_reference == 0 &&
-            (current == new_type ? new_type->m_copyAssign != nullptr : fn_710009d52c(new_type, current))) {
-            fn_71000a1cc8(this, new_type, object);
-        } else {
-            fn_71000a1c60(this);
-            fn_71000a18d4(this, new_type, object, false);
-        }
-    }
-};
-
 // What every kind of block has.
 struct UnkParamsBase_l3d9e00 {
     void** vtable;
@@ -130,7 +109,7 @@ struct UnkGotoParams_l3d9e00 : UnkParamsBase_l3d9e00 {
     bool has_field_0x60;  // 0x68
     bool field_0x69;
     bool has_field_0x69;
-    UnkOption_l3d9e00<UnkOptionValue_l3d9e00> target;  // 0x70
+    UnkOption_l3d9e00<UnkStoredReflValue> target;  // 0x70
 
     UnkGotoParams_l3d9e00()
         : has_field_0x38(false), has_field_0x3d(false),

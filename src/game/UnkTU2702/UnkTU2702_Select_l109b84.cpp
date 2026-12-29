@@ -2,12 +2,11 @@
 // first attack when it has none), checks it on a query built from the AI's attack parameters and resets
 // (slot 0x720) when there is none or it fails.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
-#include "base/UnkNodeOwner.h"
-#include "base/UnkVtableList.h"
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"
 #include "game/CAttack.h"
 #include "game/UnkActor.h"
+#include "game/UnkFreedNodeList.h"
 #include "game/UnkGuiRoot.h"
 #include "game/UnkQueryRef_l696088.h"
 #include "game/UnkTU394.h"
@@ -18,27 +17,11 @@ using base::global::CStrId;
 
 extern CStrId g_unk_7172a06360 __attribute__((visibility("hidden")));
 
-// A list of nodes (link at +8) freed through the allocator.
-struct UnkQueryNodeList_l109b84 : base::UnkVtableList<void> {
-    ~UnkQueryNodeList_l109b84() {
-        vtable = g_unk_7101a21540 + 0x10;
-        auto* n = static_cast<UnkListNode<8>*>(head);
-        while (n) {
-            UnkListNode<8>* next = n->next;
-            allocator->Free(n);
-            n = next;
-        }
-        count = 0;
-        head = nullptr;
-        tail = nullptr;
-    }
-};
-
 // The query an attack check takes: built by fn_71002c6f80 from the actor and the parameters.
 struct UnkAttackQuery_l109b84 {
     UnkQueryRef_l696088 ref;
     u8 pad_0x8[0x20];
-    UnkQueryNodeList_l109b84 nodes;  // 0x28
+    UnkFreedNodeList nodes;          // 0x28
 
     UnkAttackQuery_l109b84(UnkActor* actor, void* params) {
         fn_71002c6f80(reinterpret_cast<UnkAttackQuery_ovb0115*>(this), actor, params);

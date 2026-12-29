@@ -4,31 +4,23 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CSamusMovementState/CParams.h"
 #include "base/UnkCountedArray.h"
+#include "game/UnkSmState_b60.h"
 #include "game/UnkTU2523.h"
 #include "types.h"
 
 extern const u64 g_unk_710164b368;
-
-struct UnkGrappleState_l99b000 {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10(s32 previous);  // entered
-    virtual void vf_0x18(s32 next);      // left
-    u64 field_0x8;
-    u32 id;
-};
 
 struct UnkGrappleMachine_l99b000 {
     virtual void vf_0x0();
     virtual void vf_0x8();
     virtual void vf_0x10();
     virtual void vf_0x18();
-    virtual void vf_0x20(UnkGrappleState_l99b000* previous, UnkGrappleState_l99b000* next);
-    virtual void vf_0x28(UnkGrappleState_l99b000* current, UnkGrappleState_l99b000* next);
+    virtual void vf_0x20(UnkSmState_b60* previous, UnkSmState_b60* next);
+    virtual void vf_0x28(UnkSmState_b60* current, UnkSmState_b60* next);
     u64 field_0x8;
-    UnkGrappleState_l99b000* current;
-    UnkGrappleState_l99b000* previous;
-    base::UnkCountedArray<UnkGrappleState_l99b000*, 16> states;
+    UnkSmState_b60* current;
+    UnkSmState_b60* previous;
+    base::UnkCountedArray<UnkSmState_b60*, 16> states;
     u32 pending;
     bool busy;
 };
@@ -57,9 +49,9 @@ static_assert(__builtin_offsetof(UnkGrappleMovement_l99b000, field_0xb88) == 0xb
 
 // Switches to state `id` and clears the pending id.
 template <u32 None>
-static inline void SwitchState_l99b000(UnkGrappleMachine_l99b000* self, u32 id, UnkGrappleState_l99b000* current) {
+static inline void SwitchState_l99b000(UnkGrappleMachine_l99b000* self, u32 id, UnkSmState_b60* current) {
     if (!current || current->id != id) {
-        UnkGrappleState_l99b000* found = base::FindState(self->states, id);
+        UnkSmState_b60* found = base::FindState(self->states, id);
         if (found) {
             if (current) {
                 current->vf_0x18(id);
@@ -77,7 +69,7 @@ static inline void SwitchState_l99b000(UnkGrappleMachine_l99b000* self, u32 id, 
 // Asks for state `id` unless the machine is in it already; switches now unless the machine is busy.
 template <u32 None>
 static inline void RequestState_l99b000(UnkGrappleMachine_l99b000* self, u32 id) {
-    UnkGrappleState_l99b000* current = self->current;
+    UnkSmState_b60* current = self->current;
     if (current && current->id == id)
         return;
     self->pending = id;

@@ -7,6 +7,7 @@
 #include "base/reflection/CClass.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReadFrame.h"
+#include "base/reflection/UnkReadTypedValue.h"
 #include "base/reflection/UnkReflCast.h"
 #include "base/reflection/UnkReflObjectRead.h"
 #include "base/serialization/CTypedRefWriter/SBaseContext.h"
@@ -37,26 +38,9 @@ struct UnkCollectionReader_lb09d80 : UnkDisplayReader_ovb0108 {
 struct UnkTypedRefWriter_l0f21bc;
 char* fn_7100b0a0f0(char* self);
 
-// A reflected value that releases what it holds.
-struct UnkScopedKey_lb09d80 : UnkReflValue {
-    UnkScopedKey_lb09d80() {
-        data = nullptr;
-        type = nullptr;
-        alloc_flags = 2;
-        by_reference = 1;
-    }
-    ~UnkScopedKey_lb09d80() { fn_71000a1c60(this); }
-};
-
 static inline void AssignValue(UnkReflValue* self, const UnkReflValue* other) {
     fn_71000a1ba4(reinterpret_cast<UnkAssignedRecord_a1ba4*>(self),
                   reinterpret_cast<const UnkAssignedRecord_a1ba4*>(other));
-}
-
-static inline void* ValuePointer(UnkReflValue* value) {
-    if (!value->type)
-        return nullptr;
-    return const_cast<void*>(base::reflection::refl_ArgValue<void>(value));
 }
 
 // Reads the reader's next value into the `type` object at `ptr`.
@@ -72,7 +56,7 @@ static inline bool ReadInto(void* reader, UnkReflValue* value) {
 
 // Reads a map's key of `type`; an empty value when the reader has none.
 static inline void ReadKey(UnkReflValue* result, void* reader, const CType* type) {
-    UnkScopedKey_lb09d80 value;
+    base::reflection::UnkScopedReflValue value;
     fn_71000a2014(&value, type);
     if (ReadInto(reader, &value))
         fn_71000a179c(result, &value);
@@ -118,7 +102,7 @@ s32 fn_7100b09d80(UnkCollectionReader_lb09d80* self, UnkReadFrame_0108f0* frame)
     for (u32 i = 0; i < count; ++i) {
         s32 failed = 0;
         {
-            UnkScopedKey_lb09d80 key;
+            base::reflection::UnkScopedReflValue key;
             if (frame->kind == 2) {
                 UnkReflValue read;
                 ReadKey(&read, self->reader, frame->key_type);

@@ -482,7 +482,7 @@ address,size,name,name_source,subsystem,status
 0x7100819b6c,512,fn_7100819b6c,unknown,game/components?,O
 0x7100819d6c,292,fn_7100819d6c,unknown,game/components?,O
 0x7100819e90,2156,fn_7100819e90,unknown,game/components?,U
-0x710081a6fc,988,fn_710081a6fc,unknown,game/components?,U
+0x710081a6fc,988,fn_710081a6fc,unknown,game/components?,O
 0x710081aad8,784,fn_710081aad8,unknown,game/components?,m
 0x710081ade8,744,fn_710081ade8,unknown,game/components?,O
 0x710081b0d0,868,fn_710081b0d0,unknown,game/components?,O
@@ -2708,7 +2708,7 @@ address,size,name,name_source,subsystem,status
 0x710087e378,720,fn_710087e378,unknown,game/components?,O
 0x710087e648,1008,fn_710087e648,unknown,game/components?,U
 0x710087ea38,364,fn_710087ea38,unknown,game/components?,O
-0x710087eba4,428,fn_710087eba4,unknown,game/components?,U
+0x710087eba4,428,fn_710087eba4,unknown,game/components?,O
 0x710087ed50,4,fn_710087ed50,unknown,game/components?,O
 0x710087ed54,76,fn_710087ed54,unknown,game/components?,O
 0x710087eda0,100,fn_710087eda0,unknown,game/components?,O
@@ -3028,7 +3028,7 @@ address,size,name,name_source,subsystem,status
 0x7100889bc0,4,fn_7100889bc0,unknown,game/components?,O
 0x7100889bc4,36,fn_7100889bc4,unknown,game/components?,O
 0x7100889be8,108,fn_7100889be8,unknown,game/components?,O
-0x7100889c54,608,fn_7100889c54,unknown,game/components?,U
+0x7100889c54,608,fn_7100889c54,unknown,game/components?,O
 0x7100889eb4,28,CMorphBallLauncherExitComponent::refl_GetDynamicClass,reflection,game/components,O
 0x7100889ed0,132,fn_7100889ed0,unknown,game/components?,O
 0x7100889f54,8,CMorphBallLauncherExitComponent::refl_Equals,reflection,game/components,O
@@ -5172,7 +5172,7 @@ address,size,name,name_source,subsystem,status
 0x71008f9790,20,fn_71008f9790,unknown,game/components?,O
 0x71008f97a4,16,fn_71008f97a4,unknown,game/components?,O
 0x71008f97b4,12,fn_71008f97b4,unknown,game/components?,O
-0x71008f97c0,740,fn_71008f97c0,unknown,game/components?,U
+0x71008f97c0,740,fn_71008f97c0,unknown,game/components?,O
 0x71008f9aa4,4,fn_71008f9aa4,unknown,game/components?,O
 0x71008f9aa8,28,CSpotLightComponent::refl_GetDynamicClass,reflection,game/components,O
 0x71008f9ac4,132,fn_71008f9ac4,unknown,game/components?,O

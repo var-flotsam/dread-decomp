@@ -10,6 +10,7 @@
 #include "game/CVulkranAttackManager/CTunableVulkranAttackManager.h"
 #include "game/UnkActor.h"
 #include "game/UnkManager_71726af468.h"
+#include "game/UnkParams_7101a24b80.h"
 #include "game/behaviortree/CSwitchBetweenAIModesAction.h"
 #include "game/behaviortree/CVulkranChaseAction.h"
 #include "game_s2/UnkParams.h"
@@ -87,22 +88,6 @@ struct UnkVulkranTurnQuery_l6d78e0 {
         direction = dir;
         has_direction = 1;
     }
-};
-
-template <class T>
-struct UnkVulkranOpt_l6d78e0 {
-    T value;
-    bool has;
-};
-
-// The block sent to the effect sink (vtable g_unk_7101a24b80, kind 0).
-struct UnkVulkranSinkParams_l6d78e0 {
-    void** vtable;
-    UnkVulkranOpt_l6d78e0<u32> field_0x8;
-    UnkVulkranOpt_l6d78e0<f32> field_0x10;
-    UnkVulkranOpt_l6d78e0<CVector3D> field_0x18;
-    UnkVulkranOpt_l6d78e0<CVector3D> field_0x28;
-    u32 kind;  // 0x38
 };
 
 static inline UnkManager_71726af468* Manager() {
@@ -192,7 +177,7 @@ bool fn_71006d78e0(UnkVulkranChaseAction* self) {
         query.Set(back);
         fn_71006f4b0c(navigation, &query, 1);
         if (UnkEffectSink* sink = static_cast<UnkEffectSink*>(self->owner->field_0x218)) {
-            UnkVulkranSinkParams_l6d78e0 params;
+            UnkParams_7101a24b80 params;
             params.vtable = g_unk_7101a24b80 + 2;
             params.field_0x8.has = false;
             params.field_0x10.has = false;

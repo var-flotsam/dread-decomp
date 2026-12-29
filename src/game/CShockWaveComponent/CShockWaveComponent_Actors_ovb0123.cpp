@@ -12,6 +12,7 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 #include "base/UnkVtableList.h"
+#include "game/UnkActor.h"
 
 #include "base/UnkDestructors.h"
 #include "base/global/CRntVector.h"
@@ -208,18 +209,9 @@ void fn_71009f3f1c(UnkShockWave_ovb0123* self, UnkShockWaveDef_ovb0123* def) {
 struct UnkEntityBounds;
 bool fn_7100126af0(const base::math::Vector3* center, const UnkEntityBox* box, f32 radius);
 
-struct UnkShockWaveActor_ovb0123 {
-    u8 pad_0x0[0x44];
-    f32 x;  // 0x44
-    u8 pad_0x48[0xc];
-    f32 y;  // 0x54
-    u8 pad_0x58[0xc];
-    f32 z;  // 0x64
-};
-
 struct UnkShockWaveHitTest_ovb0123 {
     u8 pad_0x0[0x30];
-    UnkShockWaveActor_ovb0123* owner;  // 0x30
+    UnkActor* owner;  // 0x30
     u8 pad_0x38[0x130];
     f32 arc;  // 0x168
     u8 pad_0x16c[0xd8];
@@ -244,11 +236,11 @@ bool CShockWaveComponent_CanHitActor(UnkShockWaveHitTest_ovb0123* self, UnkOwner
         listed = self->list.IndexOf(actor) >= 0;
     if (listed && !(self->active && (self->timer == 0.0f || force)))
         return false;
-    const UnkShockWaveActor_ovb0123* a = reinterpret_cast<const UnkShockWaveActor_ovb0123*>(actor);
+    const UnkActor* a = reinterpret_cast<const UnkActor*>(actor);
     if (self->arc < 6.2831855f) {
-        base::math::Vector3 p(a->x, a->y, a->z);
-        const UnkShockWaveActor_ovb0123* o = self->owner;
-        base::math::Vector3 q(o->x, o->y, o->z);
+        base::math::Vector3 p(a->field_0x44, a->field_0x54, a->field_0x64);
+        const UnkActor* o = self->owner;
+        base::math::Vector3 q(o->field_0x44, o->field_0x54, o->field_0x64);
         f32 dx = p.x - q.x;
         f32 dy = p.y - q.y;
         f32 dz = p.z - q.z;
@@ -261,7 +253,7 @@ bool CShockWaveComponent_CanHitActor(UnkShockWaveHitTest_ovb0123* self, UnkOwner
             return false;
     }
     UnkEntityBox box = fn_7100d7bc70(reinterpret_cast<const UnkEntityBounds*>(actor));
-    const UnkShockWaveActor_ovb0123* o = self->owner;
-    base::math::Vector3 center(o->x, o->y, o->z);
+    const UnkActor* o = self->owner;
+    base::math::Vector3 center(o->field_0x44, o->field_0x54, o->field_0x64);
     return fn_7100126af0(&center, &box, self->radius);
 }

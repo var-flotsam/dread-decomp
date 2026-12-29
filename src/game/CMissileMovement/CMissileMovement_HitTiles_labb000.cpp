@@ -2,6 +2,7 @@
 // queries the collision tree around the hit point (pulled back along the normal when bit 5 of the flags is set)
 // and hands every breakable tile group found to the tile hit handler (fn_7100ac7db8).
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "base/math/CVector.h"
 #include "base/math/Matrix44.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
@@ -21,12 +22,6 @@ struct UnkLavaDropsShape_A2_b71;
 struct UnkGrappleBeamHit_ovb0047;
 struct UnkGrappleHitData_ovb0047;
 
-struct UnkMissileVec_labb000 {
-    f32 x;
-    f32 y;
-    f32 z;
-};
-
 struct UnkMissileHitLink_labb000 {
     u8 pad_0x0[0x10];
     ReflectedObject* object;  // 0x10
@@ -41,8 +36,8 @@ struct UnkMissileHit_labb000 {
     UnkMissileHitRef_labb000* ref;
     UnkRefObject* second;
     u8 pad_0x10[4];
-    UnkMissileVec_labb000 position;  // 0x14
-    UnkMissileVec_labb000 normal;    // 0x20
+    base::math::CVector3D position;  // 0x14
+    base::math::CVector3D normal;    // 0x20
     u8 pad_0x2c[0x10];
     u8 flags;  // 0x3c
     u8 pad_0x3d[0xb];
@@ -73,7 +68,7 @@ struct UnkMissileHitList_labb000 {
     void** vtable;
     u32 count;
     u8 storage[32 * sizeof(UnkMissileHit_labb000)];  // 0xc
-    UnkMissileVec_labb000 pos;                        // 0x90c
+    base::math::CVector3D pos;                       // 0x90c
 
     UnkMissileHitList_labb000() : count(0) {}
 
@@ -93,7 +88,7 @@ static_assert(__builtin_offsetof(UnkMissileHitList_labb000, pos) == 0x90c, "list
 
 // The query's visitor (vtable g_unk_7101a94fd8).
 struct UnkMissileHitVisitor_labb000 : UnkMissileHitList_labb000 {
-    UnkMissileHitVisitor_labb000(UnkMissileVec_labb000 at) {
+    UnkMissileHitVisitor_labb000(base::math::CVector3D at) {
         vtable = g_unk_7101a94fd8 + 2;
         pos = at;
     }
@@ -103,7 +98,7 @@ void fn_7100abb000(void* self, void* a, void* b, UnkMissileHit_labb000* hit) {
     ReflectedObject* object = hit->Object();
     if (object && IsTileGroup_labb000(object))
         return;
-    UnkMissileVec_labb000 at = {hit->position.x, hit->position.y, hit->position.z};
+    base::math::CVector3D at = {hit->position.x, hit->position.y, hit->position.z};
     if (hit->flags & 0x20) {
         f32 nx = hit->normal.x;
         f32 ny = hit->normal.y;

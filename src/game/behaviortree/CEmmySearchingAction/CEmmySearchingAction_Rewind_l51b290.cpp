@@ -2,11 +2,13 @@
 // after a given one and walks forward again from it, collecting each step's children for the next.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
+#include "base/reflection/CClass.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/UnkPtrListNode.h"
 #include "game/UnkTU811.h"
 #include "game/behaviortree/CEmmySearchingAction.h"
+#include "game/behaviortree/UnkPathStepNode.h"
 #include "types.h"
 
 extern char g_unk_7101a47fd0[];
@@ -15,17 +17,9 @@ struct UnkRecord_b257g;
 struct UnkChild_b257g;
 void CollectRecordChildrenAcceptedByFilter(void* self, bool a, u32 b, base::global::CRntVector<void*>* out);
 
-struct UnkEmmyAI_l51b290 {
-    void** vtable;
-
-    const base::reflection::CClass* vf_0x0() {
-        return reinterpret_cast<const base::reflection::CClass* (*)(UnkEmmyAI_l51b290*)>(vtable[0])(this);
-    }
-};
-
 struct UnkEmmyActor_l51b290 {
     u8 pad_0x0[0x240];
-    UnkEmmyAI_l51b290* ai;  // 0x240
+    base::reflection::ReflectedObject* ai;  // 0x240
 };
 
 // One step of the path: the record it stands on and where.
@@ -48,25 +42,20 @@ struct UnkPathStep_l51b290 {
     }
 };
 
-struct UnkPathNode_l51b290 {
-    UnkPathStep_l51b290 step;
-    UnkPathNode_l51b290* next;  // 0x20
-};
-
 struct UnkPath_l51b290 {
     void* vtable;
     u32 count;  // 0x8
-    UnkPathNode_l51b290* head;  // 0x10
-    UnkPathNode_l51b290* tail;  // 0x18
+    UnkPathStepNode<UnkPathStep_l51b290>* head;  // 0x10
+    UnkPathStepNode<UnkPathStep_l51b290>* tail;  // 0x18
     base::IAllocator* allocator;  // 0x20
 
     // The step at `index`, or null.
     UnkPathStep_l51b290* At(u32 index) {
         if (index >= count)
             return nullptr;
-        UnkPathNode_l51b290** link = &head;
+        UnkPathStepNode<UnkPathStep_l51b290>** link = &head;
         for (u32 i = 0; i < count; ++i) {
-            UnkPathNode_l51b290* node = *link;
+            UnkPathStepNode<UnkPathStep_l51b290>* node = *link;
             if (i == index)
                 return &node->step;
             link = &node->next;
@@ -78,11 +67,11 @@ struct UnkPath_l51b290 {
     void RemoveAt(u32 index) {
         if (index >= count)
             return;
-        UnkPathNode_l51b290* prev = nullptr;
-        UnkPathNode_l51b290* node = head;
+        UnkPathStepNode<UnkPathStep_l51b290>* prev = nullptr;
+        UnkPathStepNode<UnkPathStep_l51b290>* node = head;
         if (!node)
             return;
-        UnkPathNode_l51b290* next = node->next;
+        UnkPathStepNode<UnkPathStep_l51b290>* next = node->next;
         for (u32 i = 0; i < index; ++i) {
             if (!next)
                 return;
@@ -150,8 +139,8 @@ bool fn_710051bb04(UnkSearchingAction_l51bb04* self, UnkSearcher_l51bb04* search
 
 void fn_710051b290(UnkEmmySearchingAction_l51b290* self, u32 index,
                    const base::global::CRntVector<UnkChild_b257g*>& children, void* target) {
-    UnkEmmyAI_l51b290* ai = self->actor->ai;
-    if (!ai || !fn_710009d50c(ai->vf_0x0(), fn_710053b934()))
+    base::reflection::ReflectedObject* ai = self->actor->ai;
+    if (!ai || !fn_710009d50c(ai->refl_GetDynamicClass(), fn_710053b934()))
         return;
 
     self->field_0x12af0 = false;

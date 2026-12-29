@@ -2,6 +2,7 @@
 // step, but the rail glows by what is left, it asks for state 4 at the end and may run the zoom-out script.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/CountedRef.h"
+#include "base/StateMachine.h"
 #include "base/global/CStrId.h"
 #include "game/CMagnetSlidingBlockComponent.h"
 #include "game/CMagnetSlidingBlockRailComponent.h"
@@ -10,30 +11,6 @@
 #include "game/UnkTU2523.h"
 #include "game/UnkTU437.h"
 #include "types.h"
-
-struct UnkReturnState_l9203c8 {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10(s32 previous);  // entered
-    virtual void vf_0x18(s32 next);      // left
-    u64 field_0x8;
-    s32 id;
-};
-
-struct UnkReturnMachine_l9203c8 {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10();
-    virtual void vf_0x18();
-    virtual void vf_0x20(UnkReturnState_l9203c8* previous, UnkReturnState_l9203c8* next);
-    virtual void vf_0x28(UnkReturnState_l9203c8* current, UnkReturnState_l9203c8* next);
-    u64 field_0x8;
-    UnkReturnState_l9203c8* current;
-    UnkReturnState_l9203c8* previous;
-    base::UnkCountedArray<UnkReturnState_l9203c8*, 16> states;
-    s32 pending;
-    bool busy;
-};
 
 // What the rail handle refers to: a counted reference to the rail's object.
 struct UnkReturnRailRef_l9203c8 : base::RefCounted {
@@ -52,7 +29,7 @@ struct UnkReturnBlock_l9203c8 {
     u8 pad_0x38[8];
     UnkReturnScenario_l9203c8* scenario;  // 0x40
     u8 pad_0x48[0x280 - 0x48];
-    UnkReturnMachine_l9203c8 machine;  // 0x280
+    base::StateMachine machine;  // 0x280
     u8 pad_0x330[0x334 - 0x330];
     f32 fTimeToCompleteMovementTowardsEnd;    // 0x334
     f32 fTimeToCompleteMovementTowardsStart;  // 0x338
@@ -86,7 +63,6 @@ struct UnkReturnBlock_l9203c8 {
     }
 };
 static_assert(__builtin_offsetof(UnkReturnBlock_l9203c8, machine) == 0x280, "layout");
-static_assert(__builtin_offsetof(UnkReturnMachine_l9203c8, pending) == 0xa4, "layout");
 static_assert(__builtin_offsetof(UnkReturnBlock_l9203c8, delay) == 0x344, "layout");
 static_assert(__builtin_offsetof(UnkReturnBlock_l9203c8, rail) == 0x460, "layout");
 
@@ -104,21 +80,22 @@ static inline void* RailObject(UnkReturnBlock_l9203c8* self) {
     return nullptr;
 }
 
-static inline void RequestState(UnkReturnMachine_l9203c8* self, s32 id) {
+static inline void RequestState(base::StateMachine* self, s32 id) {
     self->pending = id;
-    if (self->busy)
+    if (self->updating)
         return;
-    UnkReturnState_l9203c8* current = self->current;
+    base::State* current = self->current;
     if (!current || current->id != id) {
-        if (UnkReturnState_l9203c8* next = base::FindState(self->states, id)) {
+        base::State** slot;
+        if (base::State* next = base::FindStateSlot(self->states, self->count, id, slot) ? *slot : nullptr) {
             if (current) {
-                current->vf_0x18(id);
-                self->vf_0x28(self->current, next);
+                current->OnLeave(id);
+                self->OnLeft(self->current, next);
             }
             self->previous = self->current;
             self->current = next;
-            next->vf_0x10(self->previous ? self->previous->id : 6);
-            self->vf_0x20(self->previous, next);
+            next->OnEnter(self->previous ? self->previous->id : 6);
+            self->OnEntered(self->previous, next);
         }
     }
     self->pending = 6;
@@ -152,7 +129,7 @@ void fn_71009203c8(UnkReturnBlock_l9203c8* self, f32 dt) {
                 self->remaining = 0.0f;
                 self->from = self->to;
             }
-            UnkReturnState_l9203c8* state = self->machine.current;
+            base::State* state = self->machine.current;
             switch (state ? state->id : 0) {
             case 5: {
                 f32 lerp = self->Lerp(left);

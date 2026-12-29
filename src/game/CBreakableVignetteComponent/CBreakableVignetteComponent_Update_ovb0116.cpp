@@ -7,6 +7,7 @@
 #include "base/math/CVector.h"
 #include "game/CActorComponent.h"
 #include "game/CBreakableVignetteComponent.h"
+#include "game/UnkActor.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkRenderManager.h"
 #include "game/UnkTU2553.h"
@@ -17,15 +18,6 @@ using base::math::CVector2D;
 using base::math::CVector3D;
 
 struct UnkPlayer;
-
-struct UnkPlayerTransform_bvc {
-    u8 pad_0x0[0x44];
-    f32 x;
-    u8 pad_0x48[0xc];
-    f32 y;
-    u8 pad_0x58[0xc];
-    f32 z;
-};
 
 struct UnkVignetteShape_bvc {
     virtual void vf_0x0();
@@ -78,14 +70,14 @@ void CBreakableVignetteComponent_UpdateCheckPlayerInsideShape(UnkBreakableVignet
     fn_710024fb24(self);
     if (self->vignette_disabled || !self->armed)
         return;
-    UnkPlayerTransform_bvc* player = reinterpret_cast<UnkPlayerTransform_bvc*>(fn_7100dec788(g_unk_7101d47310));
+    UnkActor* player = reinterpret_cast<UnkActor*>(fn_7100dec788(g_unk_7101d47310));
     CVector2D point;
     UnkVignetteShape_bvc* shape = self->shape;
     {
         // The translation column, projected to 2D.
-        f32 x = player->x;
-        f32 y = player->y;
-        f32 z = player->z;
+        f32 x = player->field_0x44;
+        f32 y = player->field_0x54;
+        f32 z = player->field_0x64;
         CVector3D position;
         position.x = x;
         position.y = y;

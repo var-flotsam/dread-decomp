@@ -1,6 +1,7 @@
 // Unit 1277 (CGrappleBeamComponent): per-frame advance of the beam. While the owner cannot fire it asks for
 // state 1; otherwise it lengthens the beam and casts it along its direction.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "base/StateMachine.h"
 #include "base/UnkCountedArray.h"
 #include "base/math/Vector3.h"
 #include "base/reflection/ReflectedAttributes.h"
@@ -14,53 +15,28 @@
 
 using base::math::Vector3;
 
-struct UnkBeamState_l819b6c {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10(s32 previous);  // entered
-    virtual void vf_0x18(s32 next);      // left
-    u64 field_0x8;
-    s32 id;
-};
-
-
-struct UnkBeamMachine_l819b6c {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10();
-    virtual void vf_0x18();
-    virtual void vf_0x20(UnkBeamState_l819b6c* previous, UnkBeamState_l819b6c* next);
-    virtual void vf_0x28(UnkBeamState_l819b6c* current, UnkBeamState_l819b6c* next);
-
-    u64 field_0x8;
-    UnkBeamState_l819b6c* current;
-    UnkBeamState_l819b6c* previous;
-    base::UnkCountedArray<UnkBeamState_l819b6c*, 16> states;
-    s32 pending;
-    bool busy;
-};
-
 // Switches from `current` to state `id` and clears the pending id.
-static inline void SwitchState_l819b6c(UnkBeamMachine_l819b6c* self, s32 id, UnkBeamState_l819b6c* current) {
+static inline void SwitchState_l819b6c(base::StateMachine* self, s32 id, base::State* current) {
     if (!current || current->id != id) {
-        if (UnkBeamState_l819b6c* next = base::FindState(self->states, id)) {
+        base::State** slot;
+        if (base::State* next = base::FindStateSlot(self->states, self->count, id, slot) ? *slot : nullptr) {
             if (current) {
-                current->vf_0x18(id);
-                self->vf_0x28(self->current, next);
+                current->OnLeave(id);
+                self->OnLeft(self->current, next);
             }
             self->previous = self->current;
             self->current = next;
-            next->vf_0x10(self->previous ? self->previous->id : 5);
-            self->vf_0x20(self->previous, next);
+            next->OnEnter(self->previous ? self->previous->id : 5);
+            self->OnEntered(self->previous, next);
         }
     }
     self->pending = 5;
 }
 
 // Asks for state `id`; switches now unless the machine is busy.
-static inline void RequestState_l819b6c(UnkBeamMachine_l819b6c* self, s32 id) {
+static inline void RequestState_l819b6c(base::StateMachine* self, s32 id) {
     self->pending = id;
-    if (self->busy)
+    if (self->updating)
         return;
     SwitchState_l819b6c(self, id, self->current);
 }
@@ -83,7 +59,7 @@ struct UnkBeam_l819b6c {
     u8 pad_0x4c[0x230 - 0x4c];
     UnkBeamLink_l819b6c* link;  // 0x230
     u8 pad_0x238[0x480 - 0x238];
-    UnkBeamMachine_l819b6c machine;  // 0x480
+    base::StateMachine machine;  // 0x480
     u8 pad_0x530[0x538 - 0x530];
     f32 length;           // 0x538
     f32 previous_length;  // 0x53c
@@ -108,7 +84,8 @@ struct UnkGrappleBeam_l8199a0;
 bool fn_7100819d6c(UnkGrappleSm_b60* self);
 void fn_71008199a0(UnkGrappleBeam_l8199a0* self);
 // The original's unit defines it, so the compiler knows it doesn't keep the points' addresses; noescape says so here.
-void fn_710081a6fc(UnkBeam_l819b6c* self);
+struct UnkGrappleBeam_l81a6fc;
+void fn_710081a6fc(UnkGrappleBeam_l81a6fc* self);
 
 inline Vector3 operator*(f32 s, const Vector3& v) {
     return Vector3(s * v.x, s * v.y, s * v.z);
@@ -145,5 +122,5 @@ void fn_7100819b6c(UnkBeam_l819b6c* self, f32 dt) {
         const Vector3 origin(x + reach.x, y + reach.y, z + reach.z);
         fn_7100819e90(beam, &end, &origin, true, self->length, max_length, 1300.0f);
     }
-    fn_710081a6fc(self);
+    fn_710081a6fc(reinterpret_cast<UnkGrappleBeam_l81a6fc*>(self));
 }

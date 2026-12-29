@@ -1,3 +1,4 @@
+// build-flags: debug-info
 // CChozoCommanderDropCameraCtrl (unit 1203): the camera's step. While the controller's progress (+0x2c) is below 0.85
 // it frames the box around the active dropped items (fn_7100e2d4ec), whose corners move by at most 50 a step; after,
 // it blends from the view it had to that of the last camera in the chain.
@@ -174,7 +175,6 @@ static inline f32 Clamp01(f32 t) {
     return !(t >= 1.0f) ? t : 1.0f;
 }
 
-// NON_MATCHING(minor): the same instructions in another order or with other registers; proved equivalent by tools/equiv_test.py.
 void fn_7100797e5c(UnkDropCameraCtrl_l797e5c* self) {
     fn_7100764388(reinterpret_cast<UnkPureFollowCameraCtrl*>(self));
     if (!self->source || !self->source->target)

@@ -13,6 +13,7 @@
 #include "base/global/CStrId.h"
 #include "game/CCharClassShootActivatorComponent.h"
 #include "game/CItemLifeComponent.h"
+#include "game/UnkBlackboardIdList.h"
 #include "types.h"
 
 using base::global::CRntVector;
@@ -49,13 +50,6 @@ struct UnkShootSet_l890010 : UnkShootSetBase_l890010 {  // vtable g_unk_7101a33f
     }
 };
 
-// The string-id list fn_7100893a1c builds.
-struct UnkShootIdList_l890010 {
-    u8 field_0x0;
-    base::UnkStrIdMember id;
-    UnkOwnedStrIdTable table;
-};
-
 struct UnkShootActivator_l890010 {
     char* vtable;
     u8 pad_0x8[0x380];
@@ -71,7 +65,7 @@ struct UnkShootActivator_l890010 {
     base::core::CAssetLink field_0x450;
     u64 field_0x468;
     s64 field_0x470;
-    UnkShootIdList_l890010 list;  // 0x478
+    UnkBlackboardIdList list;  // 0x478 (fn_7100893a1c builds it)
     f32 field_0x4b0;
     f32 field_0x4b4;
     u32 field_0x4b8;

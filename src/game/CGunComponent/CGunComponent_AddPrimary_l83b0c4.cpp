@@ -39,14 +39,6 @@ inline void SetHandle_l83b0c4(UnkStrIdHandle& dst, const CStrId& id) {
     dst.field_0x8 = handle.get()->field_0x8;
 }
 
-// A reflected type as the factory reads it: the object's size and its in-place constructor.
-struct UnkGunType_l83b0c4 : base::reflection::ReflectedObject {
-    u8 pad_0x8[0x10];
-    u64 size;  // 0x18
-    u8 pad_0x20[0x8];
-    void (*construct)(void* object);  // 0x28
-};
-
 // A primary gun (CPrimaryGun or a class derived from it).
 struct UnkPrimaryGun_l83b0c4 {
     virtual void vf_0x0();
@@ -206,28 +198,29 @@ struct UnkGunComponent_l83b0c4 {
 static_assert(__builtin_offsetof(UnkGunComponent_l83b0c4, primary) == 0xc8, "layout");
 
 // Looks up a reflected type by its name's 64-bit id.
-inline const UnkGunType_l83b0c4* FindType_l83b0c4(const char* name) {
+inline const base::reflection::CType* FindType_l83b0c4(const char* name) {
     UnkVersionRegistry* registry = g_unk_7101d4c8d0;
     u64 id = StringCrc64(name, __builtin_strlen(name));
-    return reinterpret_cast<const UnkGunType_l83b0c4*>(fn_71000a5118(registry, &id));
+    return reinterpret_cast<const base::reflection::CType*>(fn_71000a5118(registry, &id));
 }
 
 UnkPrimaryGun_l83b0c4* fn_710083b0c4(UnkGunComponent_l83b0c4* self, const char* name, const char* type_name,
                                      const char* c, f32 value, const char* handle_name, const char* e,
                                      const char* f, const char* g, const char* h, UnkNoArg, s32 i, s32 j) {
-    const UnkGunType_l83b0c4* type = FindType_l83b0c4(type_name);
+    const base::reflection::CType* type = FindType_l83b0c4(type_name);
     if (!type)
         return nullptr;
-    if (!fn_710009d50c(type->refl_GetDynamicClass(), fn_7100096100()))
+    if (!fn_710009d50c(reinterpret_cast<const base::reflection::ReflectedObject*>(type)->refl_GetDynamicClass(),
+                       fn_7100096100()))
         return nullptr;
-    if (!fn_710009d50c(reinterpret_cast<const base::reflection::CType*>(type), fn_71008570a4()))
+    if (!fn_710009d50c(type, fn_71008570a4()))
         return nullptr;
-    if (!type->construct)
+    if (!type->m_construct)
         return nullptr;
-    void* object = GetDefaultAllocator()->Allocate(type->size, 8, 5);
+    void* object = GetDefaultAllocator()->Allocate(type->m_size, 8, 5);
     if (!object)
         return nullptr;
-    type->construct(object);
+    reinterpret_cast<void (*)(void*)>(type->m_construct)(object);
     UnkPrimaryGun_l83b0c4* gun = static_cast<UnkPrimaryGun_l83b0c4*>(object);
 
     {

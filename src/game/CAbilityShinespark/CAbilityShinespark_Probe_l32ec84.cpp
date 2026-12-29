@@ -3,26 +3,12 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/CVector.h"
 #include "game/CAbilityShinespark.h"
-#include "game/UnkCollisionHit_l64b884.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkSweepHitQuery.h"
 #include "game/UnkTU2510.h"
-#include "game/UnkTU365.h"
 #include "types.h"
 
 using base::math::CVector2D;
-
-// The hit query the segment test fills.
-struct UnkSegmentQuery_l32ec84 {
-    void** vtable;
-    UnkCollisionHit_l64b884 hit;
-    bool field_0x50;
-
-    UnkSegmentQuery_l32ec84() {
-        vtable = g_unk_7101a23590 + 2;
-        field_0x50 = false;
-    }
-    ~UnkSegmentQuery_l32ec84() { vtable = g_unk_7101a20ed8 + 2; }
-};
 
 // The segment fn_7100d5c518 tests: its two ends and the vector between them.
 struct UnkSegment_l32ec84 {
@@ -85,6 +71,6 @@ bool fn_710032ec84(UnkShinespark_l32ec84* self) {
     CVector2D pos{actor->x, actor->y};
     UnkTree* tree = static_cast<UnkTree*>(g_unk_7101d47310->field_0x608->field_0x820);
     UnkSegment_l32ec84 segment(pos, CVector2D{length * move->dir.x + pos.x, length * move->dir.y + pos.y});
-    UnkSegmentQuery_l32ec84 query;
+    UnkSweepHitQuery query;
     return fn_7100d5c518(tree, move->collision_mask, reinterpret_cast<const UnkBox*>(&segment), &query, 1);
 }

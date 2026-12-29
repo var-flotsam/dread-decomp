@@ -7,6 +7,7 @@
 #include "base/global/CRntVector.h"
 #include "game/UnkTU208.h"
 #include "game/UnkTU54.h"
+#include "game/UnkVec2f_A5.h"
 #include "game/UnkXformNode.h"
 #include "types.h"
 
@@ -227,17 +228,14 @@ void fn_710016d154(UnkCurveEmitter_ovb0167* self, UnkOwner4_ovb0167* owner, void
 }
 
 
-struct UnkVec2f_ovb0167 {
-    f32 x, y;
-    UnkVec2f_ovb0167(f32 x_, f32 y_) : x(x_), y(y_) {}
-    UnkVec2f_ovb0167(const UnkVec2f_ovb0167& o) : x(o.x), y(o.y) {}
-};
-
 static inline f32 RandUnit() {
     return (f32)((rand() & 0x7fff) * (1.0 / 32767.0));
 }
 
-UnkVec2f_ovb0167 fn_710016bb40(const UnkVec2f_ovb0167* a, const UnkVec2f_ovb0167* b, bool same_fraction) {
+struct UnkVec2f_ovb0167;
+UnkVec2f_A5 fn_710016bb40(const UnkVec2f_ovb0167* a_, const UnkVec2f_ovb0167* b_, bool same_fraction) {
+    const auto* a = reinterpret_cast<const UnkVec2f_A5*>(a_);
+    const auto* b = reinterpret_cast<const UnkVec2f_A5*>(b_);
     if (same_fraction) {
         f32 t = RandUnit();
         if (t >= 1.0f)
@@ -249,7 +247,7 @@ UnkVec2f_ovb0167 fn_710016bb40(const UnkVec2f_ovb0167* a, const UnkVec2f_ovb0167
         f32 py = s * a->y;
         f32 qx = b->x * t;
         f32 qy = b->y * t;
-        return UnkVec2f_ovb0167(px + qx, py + qy);
+        return UnkVec2f_A5(px + qx, py + qy);
     }
     f32 ax = a->x;
     f32 bx = b->x;
@@ -259,7 +257,7 @@ UnkVec2f_ovb0167 fn_710016bb40(const UnkVec2f_ovb0167* a, const UnkVec2f_ovb0167
     f32 by = b->y;
     f32 ty = RandUnit();
     f32 y = ay + (by - ay) * ty;
-    return UnkVec2f_ovb0167(x, y);
+    return UnkVec2f_A5(x, y);
 }
 
 base::math::Vector3 fn_710016bc80(const base::math::Vector3* a, const base::math::Vector3* b, bool same_fraction) {

@@ -10,6 +10,7 @@
 #include "game/CAbilityEnergyWave.h"
 #include "game/CAbilityGhostAura.h"
 #include "game/CAbilityLayout.h"
+#include "game/CharacterSweep.h"
 #include "game/UnkInputValueList_l872690.h"
 #include "game/UnkTU39.h"
 #include "types.h"
@@ -81,11 +82,6 @@ struct UnkStateMachine_l9df4ac {
     UnkStateMachine_l9df4ac()
         : vtable(g_unk_7101a8a498 + 2), field_0x8(nullptr), current(nullptr), next(nullptr), count(0), field_0xa4(0xf),
           field_0xa8(false), field_0xa9(false) {}
-};
-
-struct UnkCallback_l9df4ac {
-    void* owner;
-    void (*fn)();
 };
 
 struct UnkMelee2_l9df4ac {
@@ -180,11 +176,11 @@ struct UnkSamusMovement_l9df4ac {
     bool field_0x51d4;
     UnkHit_l9df4ac slide_hit;  // 0x51d8
     bool field_0x5220;
-    UnkCallback_l9df4ac field_0x5228;
+    SweepCallback field_0x5228;
     u32 field_0x5238;
     u32 field_0x523c;
     void* field_0x5240;
-    UnkCallback_l9df4ac field_0x5248;
+    SweepCallback field_0x5248;
     f32 field_0x5258;
     u8 pad_0x525c[4];
     u8 timer[0x5310 - 0x5260];  // 0x5260

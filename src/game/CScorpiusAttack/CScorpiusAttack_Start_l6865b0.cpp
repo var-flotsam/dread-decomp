@@ -8,6 +8,7 @@
 #include "base/global/timeline/CEvent.h"
 #include "game/CAnimationComponent.h"
 #include "game/UnkAttack.h"
+#include "game/UnkSentFloat.h"
 #include "game/UnkTU57.h"
 #include "types.h"
 
@@ -32,21 +33,15 @@ struct UnkScorpiusAttack_l6865b0 : UnkAttackBase {
     }
 };
 
-// A typed value: a 4-byte payload and its kind (1: float).
-struct UnkScorpiusValue_l6865b0 {
-    f32 value;
-    u32 kind;
-};
-
 struct UnkScorpiusArg_l6865b0 {
     s64 field_0x0;
-    UnkScorpiusValue_l6865b0 value;
+    UnkSentFloat value;
 
-    UnkScorpiusArg_l6865b0(UnkScorpiusValue_l6865b0 v) : field_0x0(-1), value(v) {}
+    UnkScorpiusArg_l6865b0(UnkSentFloat v) : field_0x0(-1), value(v) {}
 };
 
-static inline UnkScorpiusValue_l6865b0 MakeFloat_l6865b0(f32 value) {
-    UnkScorpiusValue_l6865b0 v;
+static inline UnkSentFloat MakeFloat_l6865b0(f32 value) {
+    UnkSentFloat v;
     v.value = value;
     v.kind = 1;
     return v;

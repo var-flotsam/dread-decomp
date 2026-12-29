@@ -5,7 +5,6 @@
 // passes.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkNodeOwner.h"
-#include "base/UnkVtableList.h"
 #include "base/global/CRntString.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
@@ -15,6 +14,7 @@
 #include "game/CAttack.h"
 #include "game/CGrabComponent.h"
 #include "game/UnkActor.h"
+#include "game/UnkFreedNodeList.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkQueryRef_l696088.h"
 #include "game/UnkTU0.h"
@@ -41,27 +41,11 @@ s32 fn_7101134f04(UnkEmmyAttack_l56a8d0* self, UnkActor* actor, UnkHitInfo_l56a8
 bool fn_7101167340(void* life);
 // Its second parameter is a state (2 here); CEmmySearchingAction_Resume_b63a3.cpp declares it bool.
 
-// A list of nodes (link at +8) freed through the allocator.
-struct UnkQueryNodeList_l56a8d0 : base::UnkVtableList<void> {
-    ~UnkQueryNodeList_l56a8d0() {
-        vtable = g_unk_7101a21540 + 0x10;
-        auto* n = static_cast<UnkListNode<8>*>(head);
-        while (n) {
-            UnkListNode<8>* next = n->next;
-            allocator->Free(n);
-            n = next;
-        }
-        count = 0;
-        head = nullptr;
-        tail = nullptr;
-    }
-};
-
 // The query an attack check takes: built by fn_71002c6f80 from the actor and the parameters.
 struct UnkAttackQuery_l56a8d0 {
     UnkQueryRef_l696088 ref;
     u8 pad_0x8[0x20];
-    UnkQueryNodeList_l56a8d0 nodes;  // 0x28
+    UnkFreedNodeList nodes;  // 0x28
 
     UnkAttackQuery_l56a8d0(UnkActor* actor, void* params) {
         fn_71002c6f80(reinterpret_cast<UnkAttackQuery_ovb0115*>(this), actor, params);

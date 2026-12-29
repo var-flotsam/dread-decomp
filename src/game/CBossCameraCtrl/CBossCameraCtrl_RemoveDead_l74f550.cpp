@@ -2,18 +2,14 @@
 // every handle that is empty or whose object is gone, closing the gap each time.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CBossCameraCtrl.h"
+#include "game/UnkWeakHandleArray.h"
 #include "game_s2/WeakHandle.h"
 #include "types.h"
-
-struct UnkBossCameraTargets_l74f550 {
-    WeakHandle** data;
-    u32 count;
-};
 
 // The boss camera as far as this function reads it.
 struct UnkBossCameraView_l74f550 {
     u8 pad_0x0[0x2a0];
-    UnkBossCameraTargets_l74f550 targets;  // 0x2a0
+    UnkWeakHandleArray targets;  // 0x2a0
 };
 
 static inline void Release(WeakHandle* handle) {
@@ -22,7 +18,7 @@ static inline void Release(WeakHandle* handle) {
 }
 
 // Removes the handle at `index`, moving the later ones down.
-static inline void RemoveAt(UnkBossCameraTargets_l74f550& targets, u32 index) {
+static inline void RemoveAt(UnkWeakHandleArray& targets, u32 index) {
     if (index < targets.count) {
         Release(targets.data[index]);
         for (u64 i = index; i < targets.count - 1; ++i) {
@@ -37,7 +33,7 @@ static inline void RemoveAt(UnkBossCameraTargets_l74f550& targets, u32 index) {
 }
 
 // Drops every handle that is empty or whose object is gone.
-static inline void RemoveDead(UnkBossCameraTargets_l74f550& targets) {
+static inline void RemoveDead(UnkWeakHandleArray& targets) {
     WeakHandle** it = targets.data;
     while (targets.data + targets.count != it) {
         if (*it && (*it)->target) {

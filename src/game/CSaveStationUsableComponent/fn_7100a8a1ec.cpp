@@ -3,6 +3,7 @@
 // the char class's music again, unmutes the sound system, clears the time and plays the user's timeline id.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntString.h"
+#include "base/global/StringPool.h"
 #include "base/math/CVector.h"
 #include "base/reflection.h"
 #include "base/reflection/UnkClassGetters.h"
@@ -31,16 +32,9 @@ struct UnkSaveStationManager_la8a1ec {
     CRntString mode;  // 0x438
 };
 
-struct UnkSaveStationMusic_la8a1ec {
-    u8 pad_0x0[0x10];
-    CRntString name;  // 0x10
-    u8 pad_0x40[4];
-    u32 use_count;    // 0x44
-};
-
 struct UnkSaveStationClass_la8a1ec {
     u8 pad_0x0[0x190];
-    UnkSaveStationMusic_la8a1ec* music;  // 0x190
+    base::global::StringPoolEntry* music;  // 0x190
     u8 pad_0x198[0x14];
     f32 fade_delay;     // 0x1ac
     f32 fade_duration;  // 0x1b0
@@ -94,8 +88,8 @@ void fn_7100a8a1ec(UnkSaveStation_la8a1ec* self) {
     base::reflection::ReflectedObject* object = self->char_class;
     UnkSaveStationClass_la8a1ec* char_class = object ? CharClass(object) : nullptr;
     void* music = MusicManager();
-    ++char_class->music->use_count;
-    const CRntString* name = &char_class->music->name;
+    ++char_class->music->reads;
+    const CRntString* name = &char_class->music->string;
     UnkMusicMode mode;
     mode.kind = base::reflection::refl_GetZeroValue<0x717274f508>();
     fn_7100fd90d8(-1.0f, -1.0f, music, name, 4, &mode, 0, 0, nullptr);

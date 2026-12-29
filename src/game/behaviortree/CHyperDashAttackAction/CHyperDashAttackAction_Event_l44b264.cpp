@@ -6,7 +6,7 @@
 #include "base/math/CVector.h"
 #include "base/math/Matrix44.h"
 #include "game/UnkActor.h"
-#include "game/behaviortree/CSwitchBetweenAIModesAction.h"
+#include "game/UnkTurnQuery.h"
 #include "game_s2/UnkParams.h"
 #include "types.h"
 
@@ -30,32 +30,6 @@ struct UnkDashEventSource_l44b264 {
 struct UnkDashEvent_l44b264 {
     s32 kind;
     UnkDashEventSource_l44b264* source;  // 0x8
-};
-
-// The block sent to the owner's +0x298 to turn it (vtable g_unk_7101a24b58).
-struct UnkDashTurnQuery_l44b264 {
-    void** vtable;
-    CVector3D field_0x8;
-    u8 field_0x14;
-    u8 pad_0x15[7];
-    u8 field_0x1c;
-    u8 pad_0x1d[3];
-    u64 field_0x20;
-    u64 field_0x28;
-    u8 field_0x30;
-    u8 pad_0x31[3];
-    u32 field_0x34;
-
-    void Set(const CVector3D& dir) {
-        vtable = g_unk_7101a24b58 + 2;
-        field_0x1c = 0;
-        field_0x34 = 0;
-        field_0x20 = 0;
-        field_0x28 = 0;
-        field_0x30 = 0;
-        field_0x8 = dir;
-        field_0x14 = 1;
-    }
 };
 
 struct UnkHyperDashAction_l44b264 {
@@ -89,7 +63,8 @@ bool fn_710044b264(UnkHyperDashAction_l44b264* self, const UnkDashEvent_l44b264*
             dir.y = 0.0f;
             dir.z = 0.0f;
             if (Dot_l44b264(dir, Facing_l44b264(self->actor)) <= 0.9f) {
-                UnkDashTurnQuery_l44b264 query;
+                // The block sent to the owner's +0x298 to turn it.
+                UnkTurnQuery query;
                 query.Set(dir);
                 fn_71006f4b0c(self->actor->field_0x298, &query, 0);
                 void* track = self->actor->field_0x220;

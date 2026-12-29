@@ -10,6 +10,7 @@
 #include "base/global/CStrId.h"
 #include "base/math/CVector.h"
 #include "base/math/UnkSegment2D.h"
+#include "base/reflection/CClass.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/CAttack.h"
@@ -23,6 +24,7 @@
 #include "game/UnkActor.h"
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkEnemyMovement_9a50.h"
+#include "game/UnkFacingSource.h"
 #include "game/UnkGuiRoot.h"
 #include "game/UnkSwitchObject.h"
 #include "game/UnkTU108.h"
@@ -59,15 +61,10 @@ struct UnkVecSelf_b0143 {
     UnkVecOwner_b0143* owner;
 };
 
-struct UnkVecSource_b0143 {
-    void** vtable;
-    base::math::Vector3 vf_0x370() { return reinterpret_cast<base::math::Vector3 (*)(UnkVecSource_b0143*)>(vtable[0x370 / 8])(this); }
-};
-
 base::math::Vector3 fn_710110f1c8(UnkVecSelf_b0143* self) {
     UnkVecOwner_b0143* owner = self->owner;
     if (owner->field_0x218)
-        return static_cast<UnkVecSource_b0143*>(owner->field_0x218)->vf_0x370();
+        return static_cast<UnkFacingSource*>(owner->field_0x218)->vf_0x370();
     const base::math::Matrix44& m = fn_710002614c(&owner->xform);
     return base::math::Vector3(m.m[2], m.m[6], m.m[10]);
 }
@@ -218,16 +215,9 @@ UnkCloneNode_b0143* fn_71011161c8(UnkCloneNode_b0143* src) {
 
 bool fn_71009745f0(void*);
 
-struct UnkMoveObject_b0143 {
-    void** vtable;
-    const base::reflection::CClass* vf_0x0() {
-        return reinterpret_cast<const base::reflection::CClass* (*)(UnkMoveObject_b0143*)>(vtable[0])(this);
-    }
-};
-
 struct UnkMoveOwner_b0143 {
     u8 pad_0x0[0x1f0];
-    UnkMoveObject_b0143* field_0x1f0;
+    base::reflection::ReflectedObject* field_0x1f0;
     u8 pad_0x1f8[0x20];
     void* field_0x218;
 };
@@ -243,10 +233,10 @@ bool fn_7101110cb0(UnkMoveSelf_b0143* self) {
         if (fn_71010cc3a4(animation) == 4)
             return true;
     }
-    UnkMoveObject_b0143* object = self->owner->field_0x1f0;
+    base::reflection::ReflectedObject* object = self->owner->field_0x1f0;
     if (!object)
         return false;
-    if (fn_710009d50c(object->vf_0x0(), fn_71009b57c4()))
+    if (fn_710009d50c(object->refl_GetDynamicClass(), fn_71009b57c4()))
         return fn_71010cab0c(animation);
     return false;
 }

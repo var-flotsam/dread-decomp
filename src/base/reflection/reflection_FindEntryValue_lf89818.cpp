@@ -2,18 +2,13 @@
 // is created on first use); gives the entry's value or null.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
+#include "base/global/StringPool.h"
 #include "game/CBossAIComponent.h"
 #include "game/sound/CMusicManager.h"
 #include "types.h"
 
 using base::global::CStrId;
 using base::global::StringPoolEntry;
-
-struct UnkHashedStr_lf89818 {
-    u8 pad_0x0[0x30];
-    u32 hash_lo;
-    u32 hash_hi;
-};
 
 struct UnkEntryValue_lf89818 {
     u8 pad_0x0[0x78];
@@ -34,8 +29,7 @@ struct UnkTable_lf89818 {
     UnkEntry_lf89818** BucketFor(const CStrId& key) {
         if (count == 0)
             return nullptr;
-        const UnkHashedStr_lf89818* h = reinterpret_cast<const UnkHashedStr_lf89818*>(key.data);
-        u32 index = (h->hash_lo ^ h->hash_hi) % bucket_count;
+        u32 index = key.data->Hash() % bucket_count;
         return buckets + index;
     }
     UnkEntry_lf89818* Find(const CStrId& key) {

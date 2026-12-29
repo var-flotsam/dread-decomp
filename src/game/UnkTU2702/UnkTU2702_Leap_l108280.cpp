@@ -14,10 +14,10 @@
 #include "game/UnkCollisionHit_l64b884.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkGameManagerIdTable.h"
+#include "game/UnkNearestHitQuery.h"
 #include "game/UnkSegmentShape.h"
 #include "game/UnkTU2510.h"
 #include "game/UnkTU2517.h"
-#include "game/UnkTU365.h"
 #include "types.h"
 
 #include "../../../src/game_aca57c/UnkBufferString.h"
@@ -87,27 +87,6 @@ struct UnkLeapAI_l108280 {
     UnkLeapActor_l108280* owner;  // 0x30
 };
 
-// ---- the collision-tree segment query (as src/game/UnkTU1501/UnkTU1501_FloorProbe_l9ee384.cpp spells it) ----
-
-struct UnkSegmentQuery_l108280 {
-    void** vtable;
-    UnkCollisionHit_l64b884 hit;
-    bool field_0x50;
-    u32 field_0x54;
-    CVector3D origin;
-    u64 field_0x68;
-
-    explicit UnkSegmentQuery_l108280(const CVector3D& o) {
-        vtable = g_unk_7101a20fa8 + 2;
-        field_0x50 = false;
-        origin.x = o.x;
-        origin.y = o.y;
-        origin.z = o.z;
-        field_0x68 = 0;
-    }
-    ~UnkSegmentQuery_l108280() { vtable = g_unk_7101a20ed8 + 2; }
-};
-
 struct UnkTree;
 struct UnkShape;
 struct UnkMtx44;
@@ -166,7 +145,7 @@ void fn_7101108280(UnkLeapAI_l108280* self, UnkLeapActor_l108280* target) {
         fn_7100d693ac(&shape, &seg);
     }
     {
-        UnkSegmentQuery_l108280 query(Position(self->owner));
+        UnkNearestHitQuery<UnkCollisionHit_l64b884> query(Position(self->owner));
         bool hit;
         {
             base::math::Matrix44 identity;

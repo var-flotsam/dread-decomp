@@ -8,6 +8,7 @@
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/UnkActor.h"
+#include "game/UnkBox3.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTU1091.h"
 #include "game/UnkTU1094.h"
@@ -44,18 +45,13 @@ struct UnkWanderAI_l6e1500 : ReflectedObject {
 };
 static_assert(__builtin_offsetof(UnkWanderAI_l6e1500, counter) == 0x14710, "layout");
 
-struct UnkWanderBox_l6e1500 {
-    CVector3D min;
-    CVector3D max;
-};
-
 struct UnkWanderBounds_l6e1500 {
     virtual void vf_0x0();
     virtual void vf_0x8();
     virtual void vf_0x10();
     virtual void vf_0x18();
     virtual void vf_0x20();
-    virtual UnkWanderBox_l6e1500 Box(const void* arg);
+    virtual UnkBox3 Box(const void* arg);
     u8 field_0x8[8];
 };
 
@@ -116,7 +112,7 @@ void fn_71006e1500(UnkWander_l6e1500* self) {
             if (node)
                 area = node->area;
             UnkWanderBounds_l6e1500* bounds = area->bounds;
-            UnkWanderBox_l6e1500 box = bounds->Box(&bounds->field_0x8);
+            UnkBox3 box = bounds->Box(&bounds->field_0x8);
             f32 margin = charclass->margin + 100.0f;
             if (box.max.x - pos.x < margin)
                 pos.x = box.max.x - margin;

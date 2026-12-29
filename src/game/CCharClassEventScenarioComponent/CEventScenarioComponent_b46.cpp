@@ -7,20 +7,16 @@
 #include "game/CBlackboard.h"
 #include "game/CCharClassEventScenarioComponent.h"
 #include "game/CScenario.h"
+#include "game/UnkGameBlackboard.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTUProperty.h"
 #include "types.h"
 
 using base::global::CStrId;
 
-struct UnkEventScenarioValue_b46a2 {
-    CStrId id;
-    u64 field_0x8;
-};
-
 struct UnkEventScenario_b46a2 {
     u8 pad_0x0[0xb0];
-    UnkEventScenarioValue_b46a2* values;
+    CGameBBPropID* values;
     u64* keys;
     u32 count;
     u8 pad_0xc4[0x1ed - 0xc4];
@@ -41,7 +37,7 @@ void CCharClassEventScenarioComponent_ReadEventFinishedFromBlackboard(UnkEventSc
                 break;
         }
     }
-    UnkEventScenarioValue_b46a2* values = self->values;
+    CGameBBPropID* values = self->values;
     if (CBlackboard::CSection* section = fn_7101047270(blackboard, section_id))
         fn_710006d11c(section, &values[index].id, &self->finished);
 }

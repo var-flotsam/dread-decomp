@@ -1,13 +1,12 @@
 // Unit 2728: starts a voice for a caption id and, for the languages whose setting asks for it, shows its
 // text on the dialog target (fn_7101192664: a localized text or a clear, by the blackboard dialog mode).
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
-#include "base/WideString.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
-#include "base/global/timeline/CEvent.h"
 #include "game/CBlackboard.h"
 #include "game/GUI/CSubtitleComposition.h"
 #include "game/UnkDialogDef.h"
+#include "game/UnkDialogText.h"
 #include "game/UnkGameBlackboard.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkGameManagerIdTable.h"
@@ -33,12 +32,6 @@ static inline const CGameBBPropID& Qid(UnkDialogDef& def) {
 }
 
 struct UnkLanguage;
-struct UnkDialogText : UnkGuiText {
-    ~UnkDialogText() { fn_7100066e44(this); }
-    const u32* Chars() const {
-        return reinterpret_cast<const u32*>(reinterpret_cast<const base::WideString*>(this)->characters);
-    }
-};
 
 static inline UnkLanguage* Language() {
     UnkLanguage* language = g_unk_7101d47358;

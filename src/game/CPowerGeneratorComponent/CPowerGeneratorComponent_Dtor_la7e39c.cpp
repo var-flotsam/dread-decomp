@@ -7,11 +7,10 @@
 #include "base/UnkDestructors.h"
 #include "game/CDemolitionBlockComponent.h"
 #include "base/UnkStrIdTable.h"
-#include "game/CAbilityGhostAura.h"
 #include "game/CCentralUnitAIComponent.h"
 #include "game/CPowerGeneratorComponent.h"
 #include "game/UnkTU341.h"
-#include "game_s2/WeakHandle.h"
+#include "game/UnkWeakListener.h"
 #include "types.h"
 
 
@@ -23,27 +22,6 @@ struct base::UnkCallbackTraits<UnkPowerGeneratorCallbacks_la7e39c> {
 };
 using UnkPowerGeneratorCallbackList_la7e39c = base::UnkCallbackListShort<UnkPowerGeneratorCallbacks_la7e39c>;
 
-// A listener that unregisters from its link's target (fn_710117b3f0) on destruction.
-struct UnkPowerGeneratorListener_la7e39c {
-    void** vtable;
-    u8 pad_0x8[0x10];
-    WeakHandle* link;
-
-    ~UnkPowerGeneratorListener_la7e39c() {
-        vtable = &g_unk_7101a22d48[2];
-        if (WeakHandle* l = link) {
-            bool held = true;
-            if (UnkWeakTarget* target = l->target) {
-                fn_710117b3f0(target, this);
-                l = link;
-                held = l != nullptr;
-            }
-            if (held && --l->ref_count == 0)
-                l->vf_0x10();
-        }
-    }
-};
-
 struct UnkPowerGenerator_la7e39c {
     void** vtable;
     u8 pad_0x8[0x80];
@@ -52,7 +30,7 @@ struct UnkPowerGenerator_la7e39c {
     UnkPowerGeneratorCallbackList_la7e39c callbacks_a;   // 0xb8
     UnkPowerGeneratorCallbackList_la7e39c callbacks_b;   // 0xf8
     u8 pad_0x138[0x8];
-    UnkPowerGeneratorListener_la7e39c listener;          // 0x140
+    UnkWeakListener listener;          // 0x140
 };
 static_assert(__builtin_offsetof(UnkPowerGenerator_la7e39c, table) == 0x90, "layout");
 static_assert(__builtin_offsetof(UnkPowerGenerator_la7e39c, callbacks_b) == 0xf8, "layout");
@@ -60,7 +38,7 @@ static_assert(__builtin_offsetof(UnkPowerGenerator_la7e39c, listener) == 0x140, 
 
 void fn_7100a7e39c(UnkPowerGenerator_la7e39c* self) {
     self->vtable = g_unk_7101a90f90 + 2;
-    self->listener.~UnkPowerGeneratorListener_la7e39c();
+    self->listener.~UnkWeakListener();
     self->callbacks_b.~UnkPowerGeneratorCallbackList_la7e39c();
     self->callbacks_a.~UnkPowerGeneratorCallbackList_la7e39c();
     self->table.~UnkOwnedStrIdTable();

@@ -7,6 +7,7 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../game_s2/UnkSpitSend.h"
 #include "base/global/CStrId.h"
+#include "base/reflection/CClass.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "base/reflection/UnkReflCast.h"
@@ -26,19 +27,14 @@ struct UnkUnlockAreaTunable_b57 {
 extern base::reflection::UnkTunable g_tunable_unlock_area_smart_object_component;
 extern __attribute__((visibility("hidden"))) char g_unk_71727430f0[];
 
-struct UnkUnlockAreaComp_b57 {
-    void** vtable;
-    const base::reflection::CClass* vf_0x0() {
-        return reinterpret_cast<const base::reflection::CClass* (*)(UnkUnlockAreaComp_b57*)>(vtable[0])(this);
-    }
-};
+struct UnkUnlockAreaComp_b57;
 void fn_710093fa80(UnkUnlockAreaComp_b57* self, s32 mode, bool a, bool b);
 
 struct UnkUnlockAreaPlayer_b57 {
     u8 pad_0x0[0x1d8];
     UnkInputComponent* input;
     u8 pad_0x1e0[0x10];
-    UnkUnlockAreaComp_b57* field_0x1f0;
+    base::reflection::ReflectedObject* field_0x1f0;
 };
 
 struct UnkUnlockAreaId_b57 {
@@ -78,9 +74,9 @@ void fn_7100a0782c(UnkUnlockAreaSmartObject_b57* self) {
             fn_71008724b4(time, player->input, g_unk_71727430f0, false);
             self->field_0x150 = false;
         }
-        if (UnkUnlockAreaComp_b57* comp = player->field_0x1f0) {
-            if (fn_710009d50c(comp->vf_0x0(), fn_710093b204()))
-                fn_710093fa80(comp, 1, true, true);
+        if (base::reflection::ReflectedObject* comp = player->field_0x1f0) {
+            if (fn_710009d50c(comp->refl_GetDynamicClass(), fn_710093b204()))
+                fn_710093fa80(reinterpret_cast<UnkUnlockAreaComp_b57*>(comp), 1, true, true);
         }
     }
     self->field_0x148 = base::global::CStrId::Empty();

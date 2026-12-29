@@ -3,8 +3,9 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/CVector.h"
 #include "base/math/CVectorOps.h"
-#include "game/UnkBallHitRef_l5cf2e8.h"
+#include "game/UnkCollisionHit48.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkHitSegment2D.h"
 #include "game/UnkTU2510.h"
 #include "game/UnkTU365.h"
 #include "types.h"
@@ -12,28 +13,10 @@
 using base::math::CVector2D;
 using base::math::CVector3D;
 
-// A collision hit (0x48 bytes).
-struct UnkProbeHit_l5a4e9c {
-    UnkBallHitRef_l5cf2e8 object;
-    UnkBallHitRef_l5cf2e8 field_0x8;
-    s32 id;
-    CVector3D point;
-    CVector3D field_0x20;
-    CVector3D normal;
-    u32 field_0x38;
-    u32 flags;
-    u32 field_0x40;
-
-    UnkProbeHit_l5a4e9c()
-        : id(-1), point{0.0f, 0.0f, 0.0f}, field_0x20{0.0f, 0.0f, 0.0f}, normal{0.0f, 0.0f, 0.0f}, field_0x38(0),
-          flags(0), field_0x40(0) {}
-};
-static_assert(sizeof(UnkProbeHit_l5a4e9c) == 0x48, "UnkProbeHit_l5a4e9c layout");
-
 // The segment query's callback object: the closest hit so far and the segment's origin.
 struct UnkProbeQuery_l5a4e9c {
     void** vtable;
-    UnkProbeHit_l5a4e9c hit;
+    UnkCollisionHit48 hit;
     bool field_0x50;
     u32 field_0x54;
     CVector3D origin;
@@ -48,22 +31,6 @@ struct UnkProbeQuery_l5a4e9c {
         field_0x68 = 0;
     }
     ~UnkProbeQuery_l5a4e9c() { vtable = g_unk_7101a20ed8 + 2; }
-};
-
-// The segment fn_7100d5c518 tests: its two ends and the vector between them.
-struct UnkProbeSegment_l5a4e9c {
-    CVector2D start;
-    CVector2D end;
-    CVector2D delta;
-
-    UnkProbeSegment_l5a4e9c(const CVector2D& s, const CVector2D& e) {
-        start.x = s.x;
-        start.y = s.y;
-        end.x = e.x;
-        end.y = e.y;
-        delta.x = e.x - s.x;
-        delta.y = e.y - s.y;
-    }
 };
 
 struct UnkProbeLayer_l5a4e9c {
@@ -98,7 +65,7 @@ bool fn_71005a4e9c(UnkProbeSelf_l5a4e9c* self, const CVector3D* offset, f32* dis
         const CVector3D start = CVector3D{owner->x, owner->y, owner->z} + *offset;
         const u32 mask = owner->layer->mask;
         const CVector2D top{start.x, start.y};
-        UnkProbeSegment_l5a4e9c segment(top, top + CVector2D{0.0f, -384.168f});
+        UnkHitSegment2D segment(top, top + CVector2D{0.0f, -384.168f});
         UnkProbeQuery_l5a4e9c query(start);
         if (fn_7100d5c518(tree, mask, reinterpret_cast<const UnkBox*>(&segment), &query, 2)) {
             point->x = query.hit.point.x;

@@ -7,18 +7,16 @@
 #include "base/reflection/UnkReflCast.h"
 #include "game/CSabotoruAIComponent.h"
 #include "game/UnkAttack.h"
+#include "game/UnkLinkedAttack.h"
 #include "game_s2/WeakHandle.h"
 #include "types.h"
 
 using base::reflection::ReflectedObject;
 
-struct UnkSabotoruTurnInDoor : UnkAttackBase {
-    u8 pad_0x20[0x18];
-    u8 field_0x38[0x18];
-    WeakHandle* field_0x50;
-};
+struct UnkSabotoruTurnInDoor;  // a UnkLinkedAttack
 
-void CSabotoruTurnInDoorAttack_UnhookLinkAndNotifyAI(UnkSabotoruTurnInDoor* self) {
+void CSabotoruTurnInDoorAttack_UnhookLinkAndNotifyAI(UnkSabotoruTurnInDoor* attack) {
+    auto* self = reinterpret_cast<UnkLinkedAttack*>(attack);
     fn_71003609b8(self);
     if (WeakHandle* handle = self->field_0x50) {
         if (UnkWeakTarget* target = handle->target)

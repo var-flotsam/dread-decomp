@@ -5,17 +5,13 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "game/behaviortree/CBehaviorTree.h"
+#include "game/behaviortree/UnkParallelEntry.h"
 #include "types.h"
 
 struct UnkSelectorNode_A2_b68;
 struct UnkStruct_71003aad48;
 struct UnkNode_7100394bd8;
 void fn_7100394bd8(UnkNode_7100394bd8* self, UnkSelectorNode_A2_b68* child, s32 status);
-
-struct UnkParallelEntry_l3a8274 {
-    UnkSelectorNode_A2_b68* node;
-    UnkParallelEntry_l3a8274* next;
-};
 
 struct UnkParallel_l3a8274 {
     u8 pad_0x0[0x10];
@@ -27,18 +23,18 @@ struct UnkParallel_l3a8274 {
     s32 failure_policy;  // 0x5c
     s32 state;           // 0x60
     u8 pad_0x64[0xc];
-    u32 running_count;               // 0x70
-    UnkParallelEntry_l3a8274* head;  // 0x78
-    UnkParallelEntry_l3a8274* tail;  // 0x80
-    base::IAllocator* allocator;   // 0x88
-    u32 flags;                       // 0x90
+    u32 running_count;            // 0x70
+    UnkParallelEntry* head;       // 0x78
+    UnkParallelEntry* tail;       // 0x80
+    base::IAllocator* allocator;  // 0x88
+    u32 flags;                    // 0x90
     u8 pad_0x94[0x44];
     s32 succeeded;  // 0xd8
     s32 failed;     // 0xdc
     u32 pending;    // 0xe0
 
-    UnkParallelEntry_l3a8274* Find(UnkSelectorNode_A2_b68* node) {
-        for (UnkParallelEntry_l3a8274* e = head; e; e = e->next) {
+    UnkParallelEntry* Find(UnkSelectorNode_A2_b68* node) {
+        for (UnkParallelEntry* e = head; e; e = e->next) {
             if (e->node == node)
                 return e;
         }
@@ -46,12 +42,12 @@ struct UnkParallel_l3a8274 {
     }
 
     // Returns the entry after the one taken out.
-    UnkParallelEntry_l3a8274* Erase(UnkParallelEntry_l3a8274* entry) {
-        UnkParallelEntry_l3a8274* prev = nullptr;
-        UnkParallelEntry_l3a8274* it = head;
+    UnkParallelEntry* Erase(UnkParallelEntry* entry) {
+        UnkParallelEntry* prev = nullptr;
+        UnkParallelEntry* it = head;
         while (it) {
-            UnkParallelEntry_l3a8274* cur = it;
-            UnkParallelEntry_l3a8274* next = it->next;
+            UnkParallelEntry* cur = it;
+            UnkParallelEntry* next = it->next;
             it = next;
             if (cur != entry) {
                 prev = cur;
@@ -85,7 +81,7 @@ static_assert(__builtin_offsetof(UnkParallel_l3a8274, pending) == 0xe0, "UnkPara
 // running the tree gets `Status` now, otherwise it becomes the node's state.
 template <s32 Status>
 static void Finish(UnkParallel_l3a8274* self) {
-    if (UnkParallelEntry_l3a8274* e = self->head) {
+    if (UnkParallelEntry* e = self->head) {
         do {
             if (fn_71003aad48(static_cast<UnkStruct_71003aad48*>(self->tree), e->node)) {
                 e = self->Erase(e);
@@ -104,7 +100,7 @@ static void Finish(UnkParallel_l3a8274* self) {
 
 void CParallel_RemoveChildAndApplyResultPolicy(UnkParallel_l3a8274* self, UnkSelectorNode_A2_b68* child, s32 status) {
     fn_7100394bd8(reinterpret_cast<UnkNode_7100394bd8*>(self), child, status);
-    UnkParallelEntry_l3a8274* entry = self->Find(child);
+    UnkParallelEntry* entry = self->Find(child);
     if (!entry)
         return;
     self->Erase(entry);

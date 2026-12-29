@@ -3,6 +3,7 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "../../game_s7/UnkIter.h"
+#include "base/math/CVector.h"
 #include "game/CBillboardComponent.h"
 #include "types.h"
 
@@ -19,12 +20,6 @@ struct UnkBillboardComponent_l7294d4 {
     s32 item_count;  // 0x110
 };
 
-struct UnkPoint_l7294d4 {
-    f32 x;
-    f32 y;
-    f32 z;
-};
-
 void fn_710072a110(UnkIter<UnkObj_710072a110*>, UnkIter<UnkObj_710072a110*>, UnkNearer_710072a110&);
 
 // The sort takes the comparison by reference; the iterators are read before the comparison is built.
@@ -33,8 +28,11 @@ static inline void Sort(UnkIter<UnkObj_710072a110*> first, UnkIter<UnkObj_710072
     fn_710072a110(first, last, nearer);
 }
 
-void fn_71007294d4(UnkBillboardComponent_l7294d4* self, const UnkPoint_l7294d4* point,
+struct UnkPoint_l7294d4;
+
+void fn_71007294d4(UnkBillboardComponent_l7294d4* self, const UnkPoint_l7294d4* from,
                    base::global::CRntVector<UnkObj_710072a110*>* out) {
+    const base::math::CVector3D* point = reinterpret_cast<const base::math::CVector3D*>(from);
     out->count = 0;
     for (s32 i = 0; i < self->item_count; i++) {
         UnkBillboardItem_l7294d4* item = &self->items[i];

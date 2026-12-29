@@ -7,8 +7,8 @@
 #include "base/UnkStrIdTable.h"
 #include "game/CCentralUnitAIComponent.h"
 #include "game/CPullOffGrapplePointComponent.h"
-#include "game/CTimelineComponent.h"
 #include "game/UnkTU341.h"
+#include "game/UnkTimelineListener.h"
 #include "types.h"
 
 void fn_710082ca68(char*);
@@ -21,35 +21,6 @@ struct base::UnkCallbackTraits<UnkPullOffCallbacks_ovb0138> {
 };
 using UnkPullOffCallbackList_ovb0138 = base::UnkCallbackListShort<UnkPullOffCallbacks_ovb0138>;
 
-struct UnkPullOffLink_ovb0138 {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void Release();  // 0x10
-    u32 ref_count;           // 0x8
-    void* owner;             // 0x10
-};
-
-// A listener on a counted link; it detaches itself from the link's owner on destruction.
-struct UnkPullOffListener_ovb0138 {
-    void** vtable;
-    u8 pad_0x8[0x10];
-    UnkPullOffLink_ovb0138* link;  // 0x18
-
-    ~UnkPullOffListener_ovb0138() {
-        vtable = &g_unk_7101a77000[2];
-        if (UnkPullOffLink_ovb0138* l = link) {
-            bool held = true;
-            if (void* owner = l->owner) {
-                fn_7100a2d4d0(owner, this);
-                l = link;
-                held = l != nullptr;
-            }
-            if (held && --l->ref_count == 0)
-                l->Release();
-        }
-    }
-};
-
 struct UnkPullOffComponent_ovb0138 {
     char* vtable;
     u8 pad_0x8[0x90];
@@ -57,13 +28,13 @@ struct UnkPullOffComponent_ovb0138 {
     UnkOwnedStrIdTable table;                  // 0xa0
     UnkPullOffCallbackList_ovb0138 callbacks;  // 0xc8
     u8 pad_0x108[0x8];
-    UnkPullOffListener_ovb0138 listener;       // 0x110
+    UnkTimelineListener listener;  // 0x110
 };
 static_assert(__builtin_offsetof(UnkPullOffComponent_ovb0138, listener) == 0x110, "layout");
 
 void fn_710082d908(UnkPullOffComponent_ovb0138* self) {
     self->vtable = reinterpret_cast<char*>(g_unk_7101a76dc0) + 0x10;
-    self->listener.~UnkPullOffListener_ovb0138();
+    self->listener.~UnkTimelineListener();
     self->callbacks.~UnkPullOffCallbackList_ovb0138();
     self->table.~UnkOwnedStrIdTable();
     using base::UnkStrIdMember;

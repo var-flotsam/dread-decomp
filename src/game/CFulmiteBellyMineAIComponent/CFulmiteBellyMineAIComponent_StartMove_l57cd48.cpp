@@ -7,31 +7,21 @@
 #include "game/CEnemyMovement.h"
 #include "game/UnkXformNode.h"
 #include "game/behaviortree/CSwitchBetweenAIModesAction.h"
+#include "game/behaviortree/UnkOpt_l5a5b98.h"
 #include "types.h"
 
 using base::math::Vector3;
 
 struct UnkMineOwner_l57cd48;
 
-template <class T>
-struct UnkMineOpt_l57cd48 {
-    T value;
-    bool has;
-
-    void Set(const T& v) {
-        value = v;
-        has = true;
-    }
-};
-
 // The block sent to the owner's movement (vtable g_unk_7101a24b80, kind 0).
 struct UnkMineMoveParams_l57cd48 {
     void** vtable;
-    UnkMineOpt_l57cd48<u32> field_0x8;
-    UnkMineOpt_l57cd48<f32> field_0x10;
-    UnkMineOpt_l57cd48<Vector3> field_0x18;
-    UnkMineOpt_l57cd48<Vector3> up;  // 0x28
-    u32 kind;                        // 0x38
+    UnkOpt_l5a5b98<u32> field_0x8;
+    UnkOpt_l5a5b98<f32> field_0x10;
+    UnkOpt_l5a5b98<Vector3> field_0x18;
+    UnkOpt_l5a5b98<Vector3> up;  // 0x28
+    u32 kind;                    // 0x38
 
     UnkMineMoveParams_l57cd48() {
         vtable = g_unk_7101a24b80 + 2;

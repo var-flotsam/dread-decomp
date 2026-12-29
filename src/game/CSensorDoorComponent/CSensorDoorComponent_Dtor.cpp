@@ -3,23 +3,16 @@
 // their vtable and the reflected value, fn_71000a1c60) and the zeroed member at +0x58 (vtable
 // unk_7101a70cb0), then the component base destructor (fn_71010c4194).
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "base/UnkCloneHelpers.h"
 #include "base/global/CRntVector.h"
 #include "base/reflection/UnkReflCast.h"
 #include "base/reflection/UnkReflValue.h"
 #include "game/CSensorDoorComponent.h"
-#include "game/UnkComponent.h"
+#include "game/UnkDestroyedComponentBase.h"
 #include "types.h"
 
 
 extern char g_unk_7101a70c58[];  // the value holders' vtable
-
-struct UnkSensorPair {
-    u64 a, b;
-    ~UnkSensorPair() {
-        a = 0;
-        b = 0;
-    }
-};
 
 struct UnkSensorValueHolderBase {
     char* vtable;
@@ -33,7 +26,7 @@ struct UnkSensorValueHolderBase {
 };
 
 struct UnkSensorValueHolder : UnkSensorValueHolderBase {
-    UnkSensorPair pairs[4];
+    base::UnkClearedPair pairs[4];
 };
 static_assert(sizeof(UnkSensorValueHolder) == 0x70, "value holder layout");
 
@@ -51,12 +44,8 @@ struct UnkSensorMember {
     }
 };
 
-struct UnkSensorDoorBase : UnkBaseComponent {
-    ~UnkSensorDoorBase() { fn_71010c4194(this); }
-};
 
-
-struct UnkSensorDoorComponent : UnkSensorDoorBase {
+struct UnkSensorDoorComponent : UnkDestroyedComponentBase {
     u8 pad_0x40[0x18];
     UnkSensorMember field_0x58;
     u8 pad_0x80[0x108 - 0x80];

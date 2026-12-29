@@ -11,6 +11,7 @@
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "../UnkUnit2601/UnkUnit2601_VecCopy_b56.h"
+#include "base/global/StringPool.h"
 #include "game/GUI/UnkMissionLogRecords.h"
 #include "game/UnkElem78.h"
 #include "game/UnkRec78Init_b0212.h"
@@ -371,12 +372,6 @@ struct UnkVecIdValue_b0212 {
     CStrId id_0x28;
 };
 
-struct UnkHashedData_b0212 {
-    char unk_0x0[0x30];
-    u32 hash_lo;
-    u32 hash_hi;
-};
-
 struct UnkVecIdNode_b0212 {
     StringPoolEntry* key;
     alignas(8) u8 value[0x30];
@@ -437,9 +432,7 @@ struct UnkVecIdMap_b0212 {
     inline UnkVecIdNode_b0212* Insert(StringPoolEntry* const* key, V&& value) {
         UnkVecIdNode_b0212** b = nullptr;
         if (bucket_used) {
-            const auto* d = reinterpret_cast<const UnkHashedData_b0212*>(*key);
-            u32 h = d->hash_lo ^ d->hash_hi;
-            u32 i = h % bucket_count;
+            u32 i = (*key)->Hash() % bucket_count;
             b = buckets + i;
         }
         UnkVecIdNode_b0212* old = *b;

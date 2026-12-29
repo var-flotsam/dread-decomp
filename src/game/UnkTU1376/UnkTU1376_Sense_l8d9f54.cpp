@@ -3,8 +3,8 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "game/CCharacterMovement.h"
+#include "game/UnkBreakableTileHits.h"
 #include "game/UnkCollisionRecord.h"
-#include "game/UnkContactPointA5_b61.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTU1376.h"
 #include "game/UnkTU2553.h"
@@ -16,11 +16,6 @@ struct UnkPlayer;
 struct UnkFlagged;
 struct UnkShape;
 struct UnkBox2D;
-template <u32 N>
-struct UnkContactBuffer {
-    u32 count;
-    UnkContactPointA5_b61 points[N];
-};
 
 extern const u64 g_unk_710164b0d8;
 

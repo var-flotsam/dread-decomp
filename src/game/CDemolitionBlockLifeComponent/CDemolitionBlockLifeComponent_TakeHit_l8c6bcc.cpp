@@ -61,6 +61,7 @@
 #include "game/UnkXformNode.h"
 #include "game/logic/collision/CCollider.h"
 #include "game/logic/collision/UnkColliderResult.h"
+#include "game/logic/collision/UnkPolygonShape_ee29a0.h"
 #include "game_s2/UnkRefPtr.h"
 #include "game_s2/WeakHandle.h"
 #include "types.h"
@@ -114,18 +115,11 @@ enum : u32 {
     kHitIsStrong_l8c6bcc = 0x8000000,
 };
 
-struct UnkDemolitionShape_l8c6bcc {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10();
-    virtual s32 GetKind();  // 0x18: 0x10 is a list of polygons
-};
-
 struct UnkDemolitionPolygon_l8c6bcc {
     u8 data[0x48];
 };
 
-struct UnkDemolitionPolygons_l8c6bcc : UnkDemolitionShape_l8c6bcc {
+struct UnkDemolitionPolygons_l8c6bcc : UnkShape_ee29a0 {
     u8 pad_0x8[0xa8 - 0x8];
     UnkDemolitionPolygon_l8c6bcc* polygons;  // 0xa8
     u32 count;                               // 0xb0
@@ -139,7 +133,7 @@ struct UnkDemolitionCollider_l8c6bcc {
     u8 pad_0x28[0x6a - 0x28];
     bool disabled;  // 0x6a
     u8 pad_0x6b[0x158 - 0x6b];
-    UnkDemolitionShape_l8c6bcc* shape;  // 0x158
+    UnkShape_ee29a0* shape;  // 0x158
 };
 static_assert(__builtin_offsetof(UnkDemolitionCollider_l8c6bcc, shape) == 0x158, "layout");
 
@@ -491,9 +485,9 @@ u32 fn_71008c6bcc(UnkDemolitionLife_l8c6bcc* self, DamageRequest* hit) {
             TestShapes_l8c6bcc(tester, area->shape, TransformOf_l8c6bcc(area),
                        static_cast<UnkDemolitionCollider_l8c6bcc*>(hit->field_0x60)->shape,
                        TransformOf_l8c6bcc(static_cast<UnkDemolitionCollider_l8c6bcc*>(hit->field_0x60)));
-        UnkDemolitionShape_l8c6bcc* shape = area->shape;
+        UnkShape_ee29a0* shape = area->shape;
         UnkDemolitionPolygons_l8c6bcc* polygons =
-            shape->GetKind() == 0x10 ? static_cast<UnkDemolitionPolygons_l8c6bcc*>(shape) : nullptr;
+            shape->Kind() == 0x10 ? static_cast<UnkDemolitionPolygons_l8c6bcc*>(shape) : nullptr;
         if (!IsInArea_l8c6bcc(polygons && (PolygonsHold_l8c6bcc(polygons, hit) & 1), result.bits & 1))
             return 0;
     }

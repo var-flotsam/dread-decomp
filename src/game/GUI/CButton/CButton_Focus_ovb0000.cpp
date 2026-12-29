@@ -14,6 +14,7 @@
 #include "game/GUI/CButton.h"
 #include "game/GUI/CDisplayObjectContainer.h"
 #include "game/GUI/CSprite.h"
+#include "game/UnkFadeColor.h"
 #include "game/UnkGuiDisplayObject.h"
 #include "../../../game_s7/UnkGuiS7.h"
 #include "game/UnkTU2747.h"
@@ -25,11 +26,6 @@ struct UnkStateSink;
 struct UnkStateKey;
 
 struct UnkGuiButtonFocus_ovb0000;
-
-struct UnkButtonColor_ovb0000 {
-    f32 r, g, b, a;
-    UnkButtonColor_ovb0000(f32 r_, f32 g_, f32 b_, f32 a_) : r(r_), g(g_), b(b_), a(a_) {}
-};
 
 struct UnkGuiButtonFocus_ovb0000 {
     void** vtable;
@@ -47,7 +43,7 @@ struct UnkGuiButtonFocus_ovb0000 {
         reinterpret_cast<void (*)(UnkGuiButtonFocus_ovb0000*, const char*, bool)>(vtable[0x1e8 / 8])(this, event,
                                                                                                    flag);
     }
-    void SetColor(const UnkButtonColor_ovb0000& color) {
+    void SetColor(const UnkFadeColor& color) {
         unk_gui::fn_71011cfc24(sprite, reinterpret_cast<const unk_gui::UnkColor&>(color), true);
         fn_71011f9878(sprite);
     }
@@ -62,7 +58,7 @@ void fn_71011bf558(UnkGuiButtonFocus_ovb0000* self) {
     fn_71011d9ab4(self);
     if (self->bDebugBehaviour) {
         self->alpha = self->sprite->field_0xa0[3];
-        UnkButtonColor_ovb0000 color(0.6f, 0.6f, 0.6f, 1.0f);
+        UnkFadeColor color(0.6f, 0.6f, 0.6f, 1.0f);
         self->SetColor(color);
     } else if (self->show_background_on_focus) {
         self->SetAlpha(1.0f);
@@ -78,7 +74,7 @@ void fn_71011bf660(UnkGuiButtonFocus_ovb0000* self) {
     fn_71011cf630(self);
     if (self->bDebugBehaviour) {
         UnkGuiDisplayObject* sprite = self->sprite;
-        UnkButtonColor_ovb0000 color(0.4f, 0.4f, 0.4f, self->alpha);
+        UnkFadeColor color(0.4f, 0.4f, 0.4f, self->alpha);
         unk_gui::fn_71011cfc24(sprite, reinterpret_cast<const unk_gui::UnkColor&>(color), true);
         fn_71011f9878(self->sprite);
     } else if (self->show_background_on_focus) {

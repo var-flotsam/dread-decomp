@@ -4,6 +4,7 @@
 // machine for state 5 when the mode is 1.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/CountedRef.h"
+#include "base/StateMachine.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
@@ -24,30 +25,6 @@
 
 struct UnkMinimapOwner;
 void fn_7100e9d4d0(UnkMinimapOwner* self);
-
-struct UnkUnitState_l774fc8 {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10(s32 previous);  // entered
-    virtual void vf_0x18(s32 next);      // left
-    u64 field_0x8;
-    s32 id;
-};
-
-struct UnkUnitMachine_l774fc8 {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10();
-    virtual void vf_0x18();
-    virtual void vf_0x20(UnkUnitState_l774fc8* previous, UnkUnitState_l774fc8* next);
-    virtual void vf_0x28(UnkUnitState_l774fc8* current, UnkUnitState_l774fc8* next);
-    u64 field_0x8;
-    UnkUnitState_l774fc8* current;
-    UnkUnitState_l774fc8* previous;
-    base::UnkCountedArray<UnkUnitState_l774fc8*, 16> states;
-    s32 pending;
-    bool busy;
-};
 
 // The part is cleared from elsewhere, so each read loads it again.
 struct UnkEntity_l774fc8 {
@@ -81,7 +58,7 @@ struct UnkUnit_l774fc8 {
     u8 pad_0x0[0x18];
     UnkNamed_l774fc8* named;
     u8 pad_0x20[0x30 - 0x20];
-    UnkUnitMachine_l774fc8 machine;
+    base::StateMachine machine;
     u8 pad_0xe0[0x3f0 - 0xe0];
     s32 mode;
     u8 pad_0x3f4[0x400 - 0x3f4];
@@ -117,21 +94,22 @@ static_assert(__builtin_offsetof(UnkUnit_l774fc8, owner) == 0x6d8, "layout");
 static_assert(__builtin_offsetof(UnkUnit_l774fc8, handle) == 0x700, "layout");
 static_assert(__builtin_offsetof(UnkUnit_l774fc8, counter) == 0x788, "layout");
 
-static inline void RequestState_l774fc8(UnkUnitMachine_l774fc8* self, s32 id) {
+static inline void RequestState_l774fc8(base::StateMachine* self, s32 id) {
     self->pending = id;
-    if (self->busy)
+    if (self->updating)
         return;
-    UnkUnitState_l774fc8* current = self->current;
+    base::State* current = self->current;
     if (!current || current->id != id) {
-        if (UnkUnitState_l774fc8* next = base::FindState(self->states, id)) {
+        base::State** slot;
+        if (base::State* next = base::FindStateSlot(self->states, self->count, id, slot) ? *slot : nullptr) {
             if (current) {
-                current->vf_0x18(id);
-                self->vf_0x28(self->current, next);
+                current->OnLeave(id);
+                self->OnLeft(self->current, next);
             }
             self->previous = self->current;
             self->current = next;
-            next->vf_0x10(self->previous ? self->previous->id : 8);
-            self->vf_0x20(self->previous, next);
+            next->OnEnter(self->previous ? self->previous->id : 8);
+            self->OnEntered(self->previous, next);
         }
     }
     self->pending = 8;

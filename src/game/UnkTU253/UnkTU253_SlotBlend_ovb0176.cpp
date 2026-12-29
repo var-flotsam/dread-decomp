@@ -8,6 +8,7 @@
 #include "base/math/CVector4D.h"
 #include "game/UnkGlobal_710b372a98.h"
 #include "game/UnkRenderManager.h"
+#include "game/UnkSlotBlend.h"
 #include "game/UnkSlots.h"
 #include "game/UnkSlotsInfo_ovb0176.h"
 #include "game/UnkTU218.h"
@@ -19,19 +20,8 @@
 using base::color::CColor4F;
 using base::math::CVector4D;
 
-struct UnkSlotBlend_ovb0176 {
-    CColor4F from;
-    CColor4F to;
-    f32 time;  // left, counting down to 0
-    f32 duration;
-    u32 id;
-    u32 kind;
-    u32 mode;
-};
-static_assert(__builtin_offsetof(UnkSlotBlend_ovb0176, id) == 0x28, "layout");
-
-static inline UnkSlotBlend_ovb0176* BlendAt(UnkSlots* self, u64 i) {
-    return reinterpret_cast<UnkSlotBlend_ovb0176*>(self->entries[i]);
+static inline UnkSlotBlend* BlendAt(UnkSlots* self, u64 i) {
+    return reinterpret_cast<UnkSlotBlend*>(self->entries[i]);
 }
 
 static inline bool StartBlend(UnkSlots* self, u32 id, u32 kind, const CColor4F* from, const CColor4F* to, u32 mode,
@@ -41,7 +31,7 @@ static inline bool StartBlend(UnkSlots* self, u32 id, u32 kind, const CColor4F* 
     bool running = false;
     s32 index = count;
     for (; i < count; ++i) {
-        UnkSlotBlend_ovb0176* blend = BlendAt(self, i);
+        UnkSlotBlend* blend = BlendAt(self, i);
         if (blend->id == id && blend->kind == kind) {
             bool same = blend->mode == mode;
             if (same)
@@ -55,7 +45,7 @@ static inline bool StartBlend(UnkSlots* self, u32 id, u32 kind, const CColor4F* 
     if (ok) {
         if (!running)
             self->count = count + 1;
-        UnkSlotBlend_ovb0176* blend = BlendAt(self, index);
+        UnkSlotBlend* blend = BlendAt(self, index);
         blend->from = *from;
         blend->to = *to;
         blend->time = duration;

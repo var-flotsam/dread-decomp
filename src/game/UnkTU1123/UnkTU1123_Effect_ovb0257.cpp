@@ -10,27 +10,12 @@
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/CEnemyMovement.h"
+#include "game/UnkParams_7101a24b80.h"
 #include "game/UnkTU1124.h"
 #include "game/behaviortree/CSwitchBetweenAIModesAction.h"
 #include "types.h"
 
 using base::math::CVector3D;
-
-template <class T>
-struct UnkOpt_b257c {
-    T value;
-    bool has;
-};
-
-// The block sent to the effect sink (vtable g_unk_7101a24b80, kind 0).
-struct UnkSinkParams_b257c {
-    void** vtable;
-    UnkOpt_b257c<u32> field_0x8;
-    UnkOpt_b257c<f32> field_0x10;
-    UnkOpt_b257c<CVector3D> field_0x18;
-    UnkOpt_b257c<CVector3D> field_0x28;
-    u32 kind;  // 0x38
-};
 
 struct UnkEffectSink;
 
@@ -60,7 +45,7 @@ void fn_71007033c8(UnkTU1123_b257c* self) {
     fn_71007038c0(self);
     if (!self->owner->sink)
         return;
-    UnkSinkParams_b257c params;
+    UnkParams_7101a24b80 params;
     params.vtable = g_unk_7101a24b80 + 2;
     params.field_0x8.has = false;
     params.field_0x10.has = false;

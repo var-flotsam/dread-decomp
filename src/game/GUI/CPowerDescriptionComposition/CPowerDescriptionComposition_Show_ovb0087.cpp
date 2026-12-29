@@ -21,6 +21,7 @@
 #include "game/UnkGameManager.h"
 #include "game/UnkGuiDisplayObject.h"
 #include "game/UnkGuiEvent.h"
+#include "game/UnkGuiInputEvent.h"
 #include "game/UnkGuiRoot.h"
 #include "game/UnkTU0.h"
 #include "game/UnkTU2578.h"
@@ -64,12 +65,7 @@ struct UnkGuiEvent_b48a3;
 struct UnkStateSink;
 struct UnkStateKey;
 
-struct UnkPowerDescScrollEvent {
-    u8 pad_0x0[0x8];
-    s32 kind;  // 0x8
-    u8 pad_0xc[0xe];
-    bool handled;  // 0x1a
-};
+struct UnkPowerDescScrollEvent;
 
 struct UnkPowerDescText {
     virtual void vf_0x0();
@@ -77,12 +73,12 @@ struct UnkPowerDescText {
     s32 last_line;  // 0x18c
     s32 line;       // 0x190
 
-    void ScrollDown(UnkPowerDescScrollEvent* event) {
-        reinterpret_cast<void (*)(UnkPowerDescText*, UnkPowerDescScrollEvent*)>(
+    void ScrollDown(UnkGuiInputEvent* event) {
+        reinterpret_cast<void (*)(UnkPowerDescText*, UnkGuiInputEvent*)>(
             (*reinterpret_cast<void***>(this))[0x150 / 8])(this, event);
     }
-    void ScrollUp(UnkPowerDescScrollEvent* event) {
-        reinterpret_cast<void (*)(UnkPowerDescText*, UnkPowerDescScrollEvent*)>(
+    void ScrollUp(UnkGuiInputEvent* event) {
+        reinterpret_cast<void (*)(UnkPowerDescText*, UnkGuiInputEvent*)>(
             (*reinterpret_cast<void***>(this))[0x158 / 8])(this, event);
     }
 };
@@ -109,7 +105,9 @@ static inline void PlayAnimation(UnkGuiDisplayObject* object, const char* name, 
     (*reinterpret_cast<Fn*>(*reinterpret_cast<char**>(object) + 0x1e8))(object, name, flags);
 }
 
-void CPowerDescriptionComposition_ScrollDescriptionOnInputEvent(UnkPowerDescCompositionScroll* self, UnkPowerDescScrollEvent* event) {
+void CPowerDescriptionComposition_ScrollDescriptionOnInputEvent(UnkPowerDescCompositionScroll* self,
+                                                                UnkPowerDescScrollEvent* input) {
+    auto* event = reinterpret_cast<UnkGuiInputEvent*>(input);
     fn_71011cf39c(reinterpret_cast<UnkChangeMenuStateButton_b48a3*>(self),
                   reinterpret_cast<UnkGuiEvent_b48a3*>(event));
     if (self->scroll_bar->visible) {

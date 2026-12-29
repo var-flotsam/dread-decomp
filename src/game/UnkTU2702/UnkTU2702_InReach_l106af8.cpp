@@ -11,6 +11,7 @@
 #include "base/math/CVector.h"
 #include "base/math/CVectorOps.h"
 #include "base/math/Matrix44.h"
+#include "base/math/UnkProjected2D.h"
 #include "base/math/UnkSegment2D.h"
 #include "base/math/UnkZeroVector3.h"
 #include "base/math/Vector3.h"
@@ -20,6 +21,7 @@
 #include "game/CCharacterMovement.h"
 #include "game/UnkActor.h"
 #include "game/UnkBoundFunction.h"
+#include "game/UnkBox3.h"
 #include "game/UnkNavMeshHit.h"
 #include "game/UnkPolygonEdgeQuery.h"
 #include "game/UnkReachPath_l106af8.h"
@@ -90,16 +92,11 @@ static inline void SetVisitor(UnkEdgeVisitor& function, const UnkReachVisitor_l1
     UnkReachFunction_l106af8(visitor).Swap(function);
 }
 
-struct UnkReachBox_l106af8 {
-    CVector3D min;
-    CVector3D max;
-};
-
 // A movement's collision shape and where it is placed.
 struct UnkReachShape_l106af8 {
     struct VTable {
         void* unk_0x0[5];
-        UnkReachBox_l106af8 (*bounds)(UnkReachShape_l106af8* self, const void* xform);  // 0x28
+        UnkBox3 (*bounds)(UnkReachShape_l106af8* self, const void* xform);  // 0x28
     };
     VTable* vtable;
     u8 xform[0x40];  // 0x8
@@ -111,7 +108,7 @@ struct UnkPlacedShape_l106af8 {
     const void* xform;
 
     explicit UnkPlacedShape_l106af8(UnkReachShape_l106af8* s) : shape(s), xform(s->xform) {}
-    UnkReachBox_l106af8 Bounds() const { return shape->vtable->bounds(shape, xform); }
+    UnkBox3 Bounds() const { return shape->vtable->bounds(shape, xform); }
 };
 
 struct UnkReachBody_l106af8 {
@@ -199,11 +196,6 @@ struct UnkReachOBox_l106af8 {
         fn_7100d68324(reinterpret_cast<UnkRotatedShape_a48fe0*>(this), &desc);
     }
     ~UnkReachOBox_l106af8() { fn_7100d6845c(reinterpret_cast<UnkRotatedShape_a48fe0*>(this)); }
-};
-
-// A 3D vector's x and y, as a temporary.
-struct UnkReachPoint_l106af8 : CVector2D {
-    explicit UnkReachPoint_l106af8(const CVector3D& v) { fn_710007b430(this, &v); }
 };
 
 static inline const CVector2D& AsVector(const UnkVec2Result& v) { return reinterpret_cast<const CVector2D&>(v); }
@@ -295,10 +287,10 @@ void fn_7101106af8(UnkReachAI_l106af8* self, bool* out_near, bool* out_reached, 
                 reinterpret_cast<UnkReachMovement_l106af8*>(target->field_0x200);
             UnkPlacedShape_l106af8 other(target_movement ? target_movement->Shape() : nullptr);
             if (own.shape && other.shape) {
-                UnkReachBox_l106af8 own_box = own.Bounds();
+                UnkBox3 own_box = own.Bounds();
                 CVector3D own_size = own_box.max - own_box.min;
                 own_size.x = self->vtable->half_width(self) * 2.0f;
-                UnkReachBox_l106af8 target_box = other.Bounds();
+                UnkBox3 target_box = other.Bounds();
                 CVector3D target_size = target_box.max - target_box.min;
                 self->vtable->adjust_own_size(self, &own_size);
                 self->vtable->adjust_target_size(self, &target_size);
@@ -311,7 +303,7 @@ void fn_7101106af8(UnkReachAI_l106af8* self, bool* out_near, bool* out_reached, 
 
             if (self->char_class->eNavigablePathType == ENavigablePathType::GROUND) {
                 f32 distance = FLT_MAX;
-                if (FindOnPath(self, AddressOf(UnkReachPoint_l106af8(target_pos)), distance, edge, reach)) {
+                if (FindOnPath(self, AddressOf(UnkProjected2D(target_pos)), distance, edge, reach)) {
                     if (distance > height) {
                         if (UnkReachTracked_l106af8* tracked =
                                 static_cast<UnkReachTracked_l106af8*>(target->field_0x1f8)) {
@@ -336,10 +328,10 @@ void fn_7101106af8(UnkReachAI_l106af8* self, bool* out_near, bool* out_reached, 
                                                                   self->path));
                     }
                     f32 t = 0.0f;
-                    Copy(pos, UnkReachPoint_l106af8(Position(self->owner)));
+                    Copy(pos, UnkProjected2D(Position(self->owner)));
                     f32 distance = FLT_MAX;
                     fn_7100117f98(reinterpret_cast<const UnkPolygon2D*>(&self->path),
-                                  AddressOf(UnkReachPoint_l106af8(target_pos)), &edge, &t, &pos, &distance, false,
+                                  AddressOf(UnkProjected2D(target_pos)), &edge, &t, &pos, &distance, false,
                                   UnkPointFilter(), visit);
                     bool touching = false;
                     UnkCollisionContainer* own_container = self->owner->field_0x2a0;
@@ -352,7 +344,7 @@ void fn_7101106af8(UnkReachAI_l106af8* self, bool* out_near, bool* out_reached, 
                             f32 radius = half_size;
                             if (self->char_class->fTargetReachableRadius >= 0.0f)
                                 radius = self->char_class->fTargetReachableRadius;
-                            UnkReachPoint_l106af8 at(target_pos);
+                            UnkProjected2D at(target_pos);
                             if (target->field_0x200) {
                                 if (UnkReachBounds_l106af8* bounds =
                                         static_cast<UnkReachBounds_l106af8*>(fn_71010d7aac(target->field_0x200)))

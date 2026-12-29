@@ -1,6 +1,7 @@
 // Unit 2545 (tools/tu_map.py): adds the elapsed time to the flow's timer, polls for a skip, fades the rows
 // in one after another (0.8 s each) and, once all have faded in (or it was skipped), moves to state 8.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "base/StateMachine.h"
 #include "game/UnkGuiDisplayObject.h"
 #include "base/UnkCountedArray.h"
 #include "game/UnkTU2545.h"
@@ -16,48 +17,39 @@ struct UnkFlowRow_ldd7598 {
     u8 pad_0x10[0x18];
 };
 
-struct UnkFlowState_ldd7598 {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10(s32 previous);  // entered
-    virtual void vf_0x18(s32 next);      // left
-    u64 field_0x8;
-    s32 id;
-};
-
 struct UnkFlowMachine_ldd7598 {
     virtual void vf_0x0();
     virtual void vf_0x8();
     virtual void vf_0x10();
     virtual void vf_0x18();
-    virtual void vf_0x20(UnkFlowState_ldd7598* previous, UnkFlowState_ldd7598* next);  // after entering
-    virtual void vf_0x28(UnkFlowState_ldd7598* current, UnkFlowState_ldd7598* next);   // after leaving
+    virtual void vf_0x20(base::State* previous, base::State* next);  // after entering
+    virtual void vf_0x28(base::State* current, base::State* next);   // after leaving
 
     u64 field_0x8;
-    UnkFlowState_ldd7598* current;
-    UnkFlowState_ldd7598* previous;
-    base::UnkCountedArray<UnkFlowState_ldd7598*, 16> states;
+    base::State* current;
+    base::State* previous;
+    base::UnkCountedArray<base::State*, 16> states;
     s32 pending;
     bool busy;
 
     static const s32 kNoState = 9;
 
-    UnkFlowState_ldd7598* FindState(s32 id) { return base::FindState(states, id); }
+    base::State* FindState(s32 id) { return base::FindState(states, id); }
 
     void RequestState(s32 id) {
         pending = id;
         if (busy)
             return;
-        UnkFlowState_ldd7598* cur = current;
+        base::State* cur = current;
         if (!cur || cur->id != id) {
-            if (UnkFlowState_ldd7598* next = FindState(id)) {
+            if (base::State* next = FindState(id)) {
                 if (cur) {
-                    cur->vf_0x18(id);
+                    cur->OnLeave(id);
                     vf_0x28(current, next);
                 }
                 previous = current;
                 current = next;
-                next->vf_0x10(previous ? previous->id : kNoState);
+                next->OnEnter(previous ? previous->id : kNoState);
                 vf_0x20(previous, next);
             }
         }

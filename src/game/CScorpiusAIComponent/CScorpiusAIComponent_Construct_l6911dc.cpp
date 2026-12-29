@@ -4,12 +4,12 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
-#include "base/ErasedValueVector.h"
 #include "game/CBossAIComponent.h"
 #include "game/CCentralUnitAIComponent.h"
 #include "game/CScorpiusPoisonousGasAttack.h"
+#include "game/UnkCallbackLink.h"
+#include "game/UnkCallbackSetGrow.h"
 #include "game/UnkCallback_kr.h"
-#include "game/UnkTU341.h"
 #include "types.h"
 
 extern void* g_unk_7101a60f58[];
@@ -33,15 +33,7 @@ u32 fn_7100698694(char* p0, char* p1);
 u32 fn_71006986dc(char* p0);
 char* fn_71006986f4(char* p0, char* p1, char* p2);
 
-struct UnkScorpiusCallbackSetBase_l6911dc {
-    void** vtable;
-    OwnedErasedValueVector callables;
-    u32 field_0x30;
-
-    UnkScorpiusCallbackSetBase_l6911dc() : vtable(g_unk_7101a20998 + 2), field_0x30(0) {}
-};
-
-struct UnkScorpiusCallbackSet_l6911dc : UnkScorpiusCallbackSetBase_l6911dc {
+struct UnkScorpiusCallbackSet_l6911dc : UnkGrownSetBase {
     void* owner;
 
     explicit UnkScorpiusCallbackSet_l6911dc(void** derived_vtable) {
@@ -55,14 +47,6 @@ template <class Fn>
 static inline UnkCallback_kr MakeCallback_l6911dc(void* object, Fn fn) {
     return UnkCallback_kr{object, reinterpret_cast<void (*)()>(fn)};
 }
-
-// A link in a navigation list, with the object it is for and the function it calls.
-struct UnkScorpiusNavLink_l6911dc {
-    void* list;
-    UnkCallback_kr callback;
-
-    explicit UnkScorpiusNavLink_l6911dc(const UnkCallback_kr& callback) : list(nullptr), callback(callback) {}
-};
 
 struct UnkScorpiusAIComponent_l6911dc {
     void** vtable;
@@ -92,7 +76,7 @@ struct UnkScorpiusAIComponent_l6911dc {
     u32 field_0x14ccc;
     bool field_0x14cd0;
     u32 field_0x14cd4;
-    UnkScorpiusNavLink_l6911dc range_link;          // 0x14cd8
+    UnkCallbackLink range_link;  // 0x14cd8
     u32 field_0x14cf0;
     u32 field_0x14cf4;
     u16 field_0x14cf8;
@@ -107,14 +91,14 @@ struct UnkScorpiusAIComponent_l6911dc {
     u32 field_0x14d84;
     u32 field_0x14d88;
     u8 pad_0x14d8c[4];
-    UnkScorpiusCallbackSet_l6911dc callbacks_a;     // 0x14d90
-    UnkScorpiusCallbackSet_l6911dc callbacks_b;     // 0x14dd0
-    UnkScorpiusCallbackSet_l6911dc callbacks_c;     // 0x14e10
-    UnkScorpiusNavLink_l6911dc nav_a;               // 0x14e50
-    UnkScorpiusNavLink_l6911dc nav_b;               // 0x14e68
-    UnkScorpiusNavLink_l6911dc nav_c;               // 0x14e80
-    UnkScorpiusNavLink_l6911dc nav_d;               // 0x14e98
-    UnkCallback_kr callback;                        // 0x14eb0
+    UnkScorpiusCallbackSet_l6911dc callbacks_a;  // 0x14d90
+    UnkScorpiusCallbackSet_l6911dc callbacks_b;  // 0x14dd0
+    UnkScorpiusCallbackSet_l6911dc callbacks_c;  // 0x14e10
+    UnkCallbackLink nav_a;                       // 0x14e50
+    UnkCallbackLink nav_b;                       // 0x14e68
+    UnkCallbackLink nav_c;                       // 0x14e80
+    UnkCallbackLink nav_d;                       // 0x14e98
+    UnkCallback_kr callback;                     // 0x14eb0
 };
 static_assert(__builtin_offsetof(UnkScorpiusAIComponent_l6911dc, field_0x14c3c) == 0x14c3c, "layout");
 static_assert(__builtin_offsetof(UnkScorpiusAIComponent_l6911dc, pool_a) == 0x14c48, "layout");
@@ -150,7 +134,7 @@ void fn_71006911dc(UnkScorpiusAIComponent_l6911dc* self) {
     self->field_0x14ccc = 0;
     self->field_0x14cd0 = false;
     self->field_0x14cd4 = 0;
-    new (&self->range_link) UnkScorpiusNavLink_l6911dc(
+    new (&self->range_link) UnkCallbackLink(
         MakeCallback_l6911dc(self, CScorpiusAIComponent_SetXRangeFromFirstAndLastPoints));
     self->field_0x14cf0 = 0;
     self->field_0x14cf4 = 0;
@@ -167,9 +151,9 @@ void fn_71006911dc(UnkScorpiusAIComponent_l6911dc* self) {
     new (&self->callbacks_a) UnkScorpiusCallbackSet_l6911dc(g_unk_7101a33fa0);
     new (&self->callbacks_b) UnkScorpiusCallbackSet_l6911dc(g_unk_7101a33fa0);
     new (&self->callbacks_c) UnkScorpiusCallbackSet_l6911dc(g_unk_7101a33fa0);
-    new (&self->nav_a) UnkScorpiusNavLink_l6911dc(MakeCallback_l6911dc(self, fn_710069859c));
-    new (&self->nav_b) UnkScorpiusNavLink_l6911dc(MakeCallback_l6911dc(self, fn_7100698608));
-    new (&self->nav_c) UnkScorpiusNavLink_l6911dc(MakeCallback_l6911dc(self, fn_7100698694));
-    new (&self->nav_d) UnkScorpiusNavLink_l6911dc(MakeCallback_l6911dc(self, fn_71006986dc));
+    new (&self->nav_a) UnkCallbackLink(MakeCallback_l6911dc(self, fn_710069859c));
+    new (&self->nav_b) UnkCallbackLink(MakeCallback_l6911dc(self, fn_7100698608));
+    new (&self->nav_c) UnkCallbackLink(MakeCallback_l6911dc(self, fn_7100698694));
+    new (&self->nav_d) UnkCallbackLink(MakeCallback_l6911dc(self, fn_71006986dc));
     self->callback = MakeCallback_l6911dc(self, fn_71006986f4);
 }

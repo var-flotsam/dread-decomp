@@ -1,33 +1,10 @@
 // CCharClassMushroomPlatformComponent's unit: a hit while the platform is in state 1 or 2 requests state 4,
 // passes the hit to the owner's target and links to that target.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "base/StateMachine.h"
 #include "base/UnkCountedArray.h"
 #include "game/CCharClassMushroomPlatformComponent.h"
 #include "types.h"
-
-struct UnkMushState_l88adf0 {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10(s32 previous);  // entered
-    virtual void vf_0x18(s32 next);      // left
-    u64 field_0x8;
-    s32 id;
-};
-
-struct UnkMushMachine_l88adf0 {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10();
-    virtual void vf_0x18();
-    virtual void vf_0x20(UnkMushState_l88adf0* previous, UnkMushState_l88adf0* next);
-    virtual void vf_0x28(UnkMushState_l88adf0* current, UnkMushState_l88adf0* next);
-    u64 field_0x8;
-    UnkMushState_l88adf0* current;
-    UnkMushState_l88adf0* previous;
-    base::UnkCountedArray<UnkMushState_l88adf0*, 16> states;
-    s32 pending;
-    bool busy;
-};
 
 struct UnkMushHitter_l88adf0 {
     u8 pad_0x0[0xb4];
@@ -94,38 +71,38 @@ struct UnkMushPlatform_l88adf0 {
     u8 pad_0x0[0x30];
     UnkMushOwner_l88adf0* owner;  // 0x30
     u8 pad_0x38[0x228];
-    UnkMushMachine_l88adf0 machine;  // 0x260
+    base::StateMachine machine;  // 0x260
     u8 pad_0x310[0x508 - 0x310];
     UnkMushroomLinkTarget_ov110* link;  // 0x508
 };
 static_assert(__builtin_offsetof(UnkMushPlatform_l88adf0, machine) == 0x260, "layout");
-static_assert(__builtin_offsetof(UnkMushMachine_l88adf0, pending) == 0xa4, "layout");
 static_assert(__builtin_offsetof(UnkMushPlatform_l88adf0, link) == 0x508, "layout");
 
 // Switches from `current` to state `id` and clears the pending id.
-static inline void SwitchState_l88adf0(UnkMushMachine_l88adf0* self, s32 id, UnkMushState_l88adf0* current) {
+static inline void SwitchState_l88adf0(base::StateMachine* self, s32 id, base::State* current) {
     if (!current || current->id != id) {
-        if (UnkMushState_l88adf0* next = base::FindState(self->states, id)) {
+        base::State** slot;
+        if (base::State* next = base::FindStateSlot(self->states, self->count, id, slot) ? *slot : nullptr) {
             if (current) {
-                current->vf_0x18(id);
-                self->vf_0x28(self->current, next);
+                current->OnLeave(id);
+                self->OnLeft(self->current, next);
             }
             self->previous = self->current;
             self->current = next;
-            next->vf_0x10(self->previous ? self->previous->id : 0x7fffffff);
-            self->vf_0x20(self->previous, next);
+            next->OnEnter(self->previous ? self->previous->id : 0x7fffffff);
+            self->OnEntered(self->previous, next);
         }
     }
     self->pending = 0x7fffffff;
 }
 
 // Asks for state `id` unless the machine is in it already; switches now unless the machine is busy.
-static inline void RequestState_l88adf0(UnkMushMachine_l88adf0* self, s32 id) {
-    UnkMushState_l88adf0* current = self->current;
+static inline void RequestState_l88adf0(base::StateMachine* self, s32 id) {
+    base::State* current = self->current;
     if (current && current->id == id)
         return;
     self->pending = id;
-    if (self->busy)
+    if (self->updating)
         return;
     SwitchState_l88adf0(self, id, current);
 }
@@ -140,7 +117,7 @@ static inline void SetLink_l88adf0(UnkMushroomLinkTarget_ov110** slot, UnkMushTa
 }
 
 s32 fn_710088adf0(UnkMushPlatform_l88adf0* self, UnkMushHitter_l88adf0* hitter) {
-    UnkMushState_l88adf0* current = self->machine.current;
+    base::State* current = self->machine.current;
     if (current && (current->id == 1 || current->id == 2) && (hitter->flags & 2)) {
         RequestState_l88adf0(&self->machine, 4);
         if (self->owner && self->owner->target) {

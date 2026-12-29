@@ -20,6 +20,7 @@
 #include "base/global/CRntVector.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CStrId.h"
+#include "base/global/StringPool.h"
 #include "base/global/UnkTwoStepStrId.h"
 #include "base/reflection.h"
 #include "game/UnkTU0.h"
@@ -282,12 +283,6 @@ UnkMapRecord_ovb0036* fn_710025bb90(UnkRecordMapOwner_ovb0036* self, const UnkMa
 struct UnkNodeMap_710025ad0c;
 struct UnkNode_710025ad0c;
 
-struct UnkHashedKeyData_ovb0036 {
-    u8 pad_0x0[0x30];
-    u32 field_0x30;
-    u32 field_0x34;
-};
-
 // The node's value: a vector, moved in.
 struct UnkKeyNode_ovb0036 {
     StringPoolEntry* key;
@@ -313,8 +308,7 @@ struct UnkKeyNodeMap_ovb0036 {
     bool field_0x48;
 
     static u32 Hash(StringPoolEntry* k) {
-        UnkHashedKeyData_ovb0036* d = reinterpret_cast<UnkHashedKeyData_ovb0036*>(k);
-        return d->field_0x30 ^ d->field_0x34;
+        return k->Hash();
     }
 
     void Erase(StringPoolEntry* k) {

@@ -9,7 +9,6 @@
 #include "base/UnkNodeOwner.h"
 #include "base/UnkPooledChainedMap.h"
 #include "base/global/CRntDictionary.h"
-#include "base/BlockFreeList.h"
 #include "base/UnkChainedMap.h"
 #include "base/UnkDestructors.h"
 #include "base/UnkCloneHelpers.h"
@@ -21,6 +20,7 @@
 #include "game/CFXPool/CDefinition.h"
 #include "game/CHyperBeamGun.h"
 #include "game/CPlasmaBeamGun.h"
+#include "game/UnkFxObjectPool.h"
 #include "game/UnkModelManager.h"
 #include "game/UnkRenderManager.h"
 #include "game/UnkTU116.h"
@@ -64,11 +64,7 @@ void fn_71011a96d4(char* self) {
     fn_71011ab1d0(self);
 }
 
-struct UnkFxObjectPool_ovb0192 {
-    u8 pad_0x0[0x10];
-    base::global::CRntVector<UnkFxPooledObject*> objects;  // 0x10
-    u32 used;                                     // 0x38
-};
+struct UnkFxObjectPool_ovb0192;
 
 template <class F>
 struct SwitchArg;
@@ -84,7 +80,8 @@ struct UnkSwitchModel_ovb0192 {
 };
 
 template <class T, auto Create, auto Switch>
-static inline void Fill(UnkFxObjectPool_ovb0192* self, CFilePathStrId* path, u32 wanted) {
+static inline void Fill(UnkFxObjectPool_ovb0192* pool, CFilePathStrId* path, u32 wanted) {
+    auto* self = reinterpret_cast<UnkFxObjectPool*>(pool);
     u32 i = self->objects.count;
     u32 n = wanted > 31 ? 31 : (wanted == 0 ? 1 : wanted);
     if (n <= i)
@@ -172,7 +169,7 @@ static inline void Preload(UnkFxCache* cache, const CFilePathStrId* path, u32 co
     }
     reinterpret_cast<UnkFxPoolVirtual_ovb0192*>(pool)->vf_0x10();
     if (add) {
-        u32 n = pool->objects.count + count;
+        u32 n = reinterpret_cast<UnkFxObjectPool*>(pool)->objects.count + count;
         count = n < 0x20 ? n : 0x20;
     }
     FillPool(pool, const_cast<CFilePathStrId*>(path), count);

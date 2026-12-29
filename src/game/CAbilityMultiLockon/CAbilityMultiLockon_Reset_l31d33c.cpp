@@ -1,6 +1,7 @@
 // CAbilityMultiLockon's unit (tools/tu_map.py, unit 431): releases the target of each of the five
 // aim slots, takes every lock-on mark off the render manager and empties the mark list.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "game/UnkHandleRef_ea584.h"
 #include "game/UnkLockonMark.h"
 #include "game/UnkRenderManager.h"
 #include "game_s2/WeakHandle.h"
@@ -21,23 +22,10 @@ struct UnkMultiLockon_l31d33c {
 };
 static_assert(__builtin_offsetof(UnkMultiLockon_l31d33c, field_0x728) == 0x728, "UnkMultiLockon_l31d33c layout");
 
-// Holds a counted reference to a slot's handle for the length of the release.
-struct UnkSlotRef_l31d33c {
-    WeakHandle* p;
-    UnkSlotRef_l31d33c(WeakHandle* h) : p(h) {
-        if (p)
-            ++p->ref_count;
-    }
-    ~UnkSlotRef_l31d33c() {
-        if (p && --p->ref_count == 0)
-            p->vf_0x10();
-    }
-};
-
 void CAbilityMultiLockon_ReleaseTargetsAndClearFadingObjects(UnkMultiLockon_l31d33c* self) {
     for (u32 i = 0; i < 5; ++i) {
-        UnkSlotRef_l31d33c ref(self->slots[i]);
-        UnkWeakTarget* target = ref.p ? ref.p->target : nullptr;
+        UnkHandleRef_ea584 ref(self->slots[i]);
+        UnkWeakTarget* target = ref.handle ? ref.handle->target : nullptr;
         fn_710031965c(reinterpret_cast<UnkMultiLockon_ovb0092*>(self),
                       reinterpret_cast<UnkStruct_71002334fc*>(target));
     }

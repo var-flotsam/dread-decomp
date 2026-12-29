@@ -11,6 +11,7 @@
 #include "game/CLifeComponent.h"
 #include "game/CTakumakuAIComponent.h"
 #include "game/UnkActor.h"
+#include "game/UnkAttackOwnerView.h"
 #include "types.h"
 
 using base::global::CStrId;
@@ -50,11 +51,6 @@ const CStrId* fn_71006d3e3c(UnkTakumakuAI_l6ce824* ai);
 struct UnkTakumakuAI_ovb0135;
 const CStrId* fn_71006d40d8(UnkTakumakuAI_l6ce824* ai);
 
-struct UnkTakumakuDashPick_l6ce824 {
-    void** vtable;
-    UnkActor* owner;  // 0x8
-};
-
 template <const base::reflection::CClass* (*Getter)()>
 static inline bool IsA(ReflectedObject* obj) {
     return fn_710009d50c(obj->refl_GetDynamicClass(), Getter());
@@ -64,7 +60,10 @@ inline base::math::CVector3D Position(const UnkActor* actor) {
     return base::math::CVector3D{actor->field_0x44, actor->field_0x54, actor->field_0x64};
 }
 
-const CStrId* fn_71006ce824(UnkTakumakuDashPick_l6ce824* self) {
+struct UnkTakumakuDashPick_l6ce824;
+
+const CStrId* fn_71006ce824(UnkTakumakuDashPick_l6ce824* attack) {
+    UnkAttackOwnerView* self = reinterpret_cast<UnkAttackOwnerView*>(attack);
     if (!self->owner)
         return &g_empty_str_id;
     UnkActor* target = fn_7100d7c990(self->owner);

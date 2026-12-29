@@ -3,6 +3,7 @@
 // aim, plays the shooting layers on the owner's character class and sends it a zero, tells an autsniper AI
 // it shoots, then enters state 1 (fn_71003d3cf8) and records whether the owner's movement sits on a wall.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "base/math/CVector.h"
 #include "base/math/Matrix44.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
@@ -53,12 +54,6 @@ struct UnkAutsniperTunable_l3d3a74 {
     f32 field_0x114;
 };
 
-struct UnkAutsniperVec3_l3d3a74 {
-    f32 x;
-    f32 y;
-    f32 z;
-};
-
 struct UnkAutsniperPair_l3d3a74 {
     u64 first;
     u64 second;
@@ -73,15 +68,15 @@ struct UnkAutsniperShoot_l3d3a74 {
     s32 state;        // 0x50
     u32 field_0x54;   // 0x54
     u8 answer[0xc];   // 0x58
-    UnkAutsniperVec3_l3d3a74 facing;  // 0x64
-    UnkAutsniperVec3_l3d3a74 target;  // 0x70
+    base::math::CVector3D facing;  // 0x64
+    base::math::CVector3D target;  // 0x70
     u8 pad_0x7c[0xc];
     f32 field_0x88;
     f32 field_0x8c;
     u64 field_0x90;
     UnkAutsniperPair_l3d3a74 field_0x98;
     f32 field_0xa8;
-    UnkAutsniperVec3_l3d3a74 angles;  // 0xac
+    base::math::CVector3D angles;  // 0xac
     u8 pad_0xb8[0x10];
     f32 field_0xc8;
     bool field_0xcc;

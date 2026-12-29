@@ -7,6 +7,7 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkSList.h"
 #include "game_s2/WeakHandle.h"
+#include "reflected/CInputComponent.h"
 #include "types.h"
 
 struct UnkHangListenersTag_ovb0041;
@@ -95,15 +96,9 @@ struct UnkHangGrabState_ovb0041 {
     u8 grabbing;  // 0x360
 };
 
-struct UnkHangInput_ovb0041 {
-    u8 pad_0x0[0x9ec];
-    f32 x;  // 0x9ec
-    f32 y;  // 0x9f0
-};
-
 struct UnkHangOwner_ovb0041 {
     u8 pad_0x0[0x1d8];
-    UnkHangInput_ovb0041* input;  // 0x1d8
+    CInputComponent* input;  // 0x1d8
     u8 pad_0x1e0[0x40];
     void* anim;  // 0x220
     u8 pad_0x228[0x88];
@@ -144,9 +139,9 @@ void fn_71009a0104(UnkSamusHangState3_ovb0041* self) {
     if (grab && anim) {
         f32 y = 0.0f;
         f32 x = 0.0f;
-        if (UnkHangInput_ovb0041* input = owner->input) {
-            x = input->x;
-            y = input->y;
+        if (CInputComponent* input = owner->input) {
+            x = input->move.direction.x;
+            y = input->move.direction.y;
         }
         u8 grabbing = grab->grabbing;
         if ((grabbing == 0) & (self->was_grabbing != 0)) {

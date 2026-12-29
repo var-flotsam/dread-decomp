@@ -3,11 +3,9 @@
 // (+0x208) a transition of the vtable-0x7101a874c0 kind, then runs fn_7100aa01a4 and its own virtual at
 // 0x2b0.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
-#include "../../game_s2/UnkSpitSend.h"
-#include "game/ActionInsertRequest.h"
 #include "game/CAbilityGhostAura.h"
-#include "game/CSamusInteractMovementState/CParams.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkInteractRequest.h"
 #include "game/UnkTU1730.h"
 #include "game/UnkTU2523.h"
 #include "game/UnkTU2553.h"
@@ -18,34 +16,6 @@ struct UnkUsable_b0101;
 void fn_7100aa01a4(UnkUsable_b0101* self);
 
 struct UnkAccessTarget_la70e48;
-
-// The default request: no action, the default time and start, no insert flags and the mask of all timeline
-// layers.
-static inline ActionInsertRequest DefaultRequest_la70e48() {
-    return ActionInsertRequest(ActionInsertRequest::DefaultTime(), ActionInsertRequest::DefaultStart(),
-                               base::global::timeline::AllLayers().bits);
-}
-
-// A 64-bit word at a 4-byte aligned offset.
-typedef u64 UnkU64Align4_la70e48 __attribute__((aligned(4)));
-
-// CSamusMovementState::CParams (vtable g_unk_7101a22cb8) with the access point's vtable.
-struct UnkAccessParams_la70e48 {
-    void* vtable;
-    ActionInsertRequest request;  // 0x8
-    u32 field_0x38;
-    UnkU64Align4_la70e48 field_0x3c;
-    u32 field_0x44;
-
-    UnkAccessParams_la70e48()
-        : vtable(reinterpret_cast<char*>(g_unk_7101a22cb8) + 0x10), request(DefaultRequest_la70e48()) {
-        field_0x38 = 3;
-        field_0x3c = 0;
-        field_0x44 = 0;
-        vtable = reinterpret_cast<char*>(g_unk_7101a874c0) + 0x10;
-    }
-};
-static_assert(sizeof(UnkAccessParams_la70e48) == 0x48, "layout");
 
 struct UnkAccessPlayer_la70e48 {
     u8 pad_0x0[0x208];
@@ -77,7 +47,8 @@ void fn_7100a70e48(UnkAccessPoint_la70e48* self) {
     UnkPlayer* player = fn_7100dec788(g_unk_7101d47310);
     AssignRef(&self->player_handle, fn_7100d78378(reinterpret_cast<UnkWeakTarget*>(player)));
     if (UnkAccessTarget_la70e48* movement = reinterpret_cast<UnkAccessPlayer_la70e48*>(player)->movement) {
-        UnkAccessParams_la70e48 params;
+        // CSamusMovementState::CParams (vtable g_unk_7101a22cb8) with the access point's vtable.
+        UnkInteractParams params;
         fn_710031433c(movement, &params);
     }
     fn_7100aa01a4(reinterpret_cast<UnkUsable_b0101*>(self));

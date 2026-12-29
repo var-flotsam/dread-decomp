@@ -1,16 +1,16 @@
 // CSamusHangMovementState::CParams' unit (tools/tu_map.py unit 1463): the hang state's jump. Without a wall to hold
 // on to Samus drops; pushing towards it they climb or jump over the ledge when there is room, else they jump off it.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
-#include "base/global/timeline/TLayers.h"
 #include "base/math/CVector.h"
 #include "base/math/CVectorOps.h"
 #include "base/math/Vector3.h"
-#include "game/ActionInsertRequest.h"
 #include "game/CAbilityGhostAura.h"
 #include "game/CCharacterMovement.h"
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkGameManagerIdTable.h"
+#include "game/UnkHitSegment2D.h"
+#include "game/UnkMoveSpeedParams.h"
 #include "game/UnkSamusInputMovement.h"
 #include "game/UnkTU1455.h"
 #include "game/UnkTU1501.h"
@@ -40,24 +40,6 @@ void fn_71009a0984(UnkHangState_l9a0984* self);
 bool fn_710099f3e0(UnkTree* tree, const u32* mask, const CVector2D* pos, const CVector3D* normal);
 bool fn_71009a0f30(UnkHangState_l9a02f4* self, UnkHangUpdate_l9a02f4* climb);
 void fn_71009ebdfc(UnkMagnetMovement_l9a8ba4* movement, f32 delay);
-
-// CSamusMovementState::CParams (vtable g_unk_7101a22cb8), then the vtable of the class built on it.
-struct UnkHangJumpParams_l9a2060 {
-    void* vtable;
-    ActionInsertRequest request;  // 0x8
-    u32 mode;                     // 0x38
-    Vector3 speed;                // 0x3c
-
-    explicit UnkHangJumpParams_l9a2060(void* derived_vtable)
-        : vtable(&g_unk_7101a22cb8[2]),
-          request(ActionInsertRequest::DefaultTime(), ActionInsertRequest::DefaultStart(),
-                  base::global::timeline::AllLayers().bits),
-          mode(3),
-          speed(0.0f, 0.0f, 0.0f) {
-        vtable = derived_vtable;
-    }
-};
-static_assert(sizeof(UnkHangJumpParams_l9a2060) == 0x48, "layout");
 
 struct UnkHangInput_l9a2060 {
     u8 pad_0x0[0x9ec];
@@ -144,22 +126,6 @@ struct UnkHangState_l9a2060 {
 };
 static_assert(__builtin_offsetof(UnkHangState_l9a2060, link) == 0x1b8, "layout");
 
-// A segment query: start, end and the vector between them.
-struct UnkHangSegment_l9a2060 {
-    CVector2D start;
-    CVector2D end;
-    CVector2D delta;
-
-    UnkHangSegment_l9a2060(const CVector2D& s, const CVector2D& e) {
-        start.x = s.x;
-        start.y = s.y;
-        end.x = e.x;
-        end.y = e.y;
-        delta.x = e.x - s.x;
-        delta.y = e.y - s.y;
-    }
-};
-
 // The pose fn_71009788f4 sets up (an UnkMoveState_l9788f4).
 struct UnkHangPose_l9a2060 {
     u32 words[0x118 / 4];
@@ -225,7 +191,7 @@ static inline bool CanJumpAway(f32 hold, bool can_jump) {
 }
 
 // Picks the jump away from the wall.
-static inline void ChooseJumpAway(UnkHangState_l9a2060* self, UnkHangJumpParams_l9a2060& params, bool turning) {
+static inline void ChooseJumpAway(UnkHangState_l9a2060* self, UnkMoveSpeedParams& params, bool turning) {
     if (self->movement->stealth) {
         params.request.action = StealthJumpId().data->Key();
     } else if (turning) {
@@ -266,7 +232,7 @@ void fn_71009a2060(UnkHangState_l9a2060* self) {
     if (holding) {
         f32 hold = self->movement->hold;
         if (!(stick.z > 0.2f && fn_7100342ee4(6, stick.x, stick.y))) {
-            UnkHangJumpParams_l9a2060 params(g_unk_7101a22ce8 + 0x10);
+            UnkMoveSpeedParams params(g_unk_7101a22ce8 + 0x10);
             const bool goes_over = push != facing;
             if (!goes_over && !CanJumpAway(hold, can_jump))
                 return;
@@ -304,7 +270,7 @@ void fn_71009a2060(UnkHangState_l9a2060* self) {
                     return;
                 }
                 CVector2D start = self->anchor + CVector2D{0.0f, 50.0f};
-                UnkHangSegment_l9a2060 segment(start, start + CVector2D{0.0f, 50.1f});
+                UnkHitSegment2D segment(start, start + CVector2D{0.0f, 50.1f});
                 if (fn_7100d5c518(tree, mask, reinterpret_cast<const UnkBox*>(&segment), nullptr, 2))
                     return;
                 params.request.action = 0x6c06b5983f224406;

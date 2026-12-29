@@ -5,14 +5,14 @@
 #include "base/UnkCloneHelpers.h"
 #include "base/UnkDestructors.h"
 #include "base/global/CRntVector.h"
-#include "game/CAbilityGhostAura.h"
 #include "game/CAttack.h"
 #include "game/CBossAIComponent.h"
 #include "game/CCentralUnitAIComponent.h"
 #include "game/CKraidAIComponent.h"
+#include "game/UnkAttackDtorBase.h"
 #include "game/UnkTU341.h"
-#include "game/navmesh/SNavMeshPath.h"
-#include "game_s2/WeakHandle.h"
+#include "game/UnkWeakListener.h"
+#include "game/navmesh/UnkNavListLink.h"
 #include "types.h"
 
 extern void* g_unk_7101a53d18[];
@@ -35,77 +35,34 @@ struct base::UnkCallbackTraits<UnkKraidCallbacksY_l5fb718> {
 };
 using UnkKraidCallbackListY_l5fb718 = base::UnkCallbackListShort<UnkKraidCallbacksY_l5fb718>;
 
-// A listener that unregisters from its link's owner (fn_710117b3f0) on destruction.
-struct UnkKraidListener_l5fb718 {
-    void** vtable;
-    u8 pad_0x8[0x10];
-    WeakHandle* link;
-
-    ~UnkKraidListener_l5fb718() {
-        vtable = &g_unk_7101a22d48[2];
-        if (WeakHandle* l = link) {
-            bool held = true;
-            if (UnkWeakTarget* target = l->target) {
-                fn_710117b3f0(target, this);
-                l = link;
-                held = l != nullptr;
-            }
-            if (held && --l->ref_count == 0)
-                l->vf_0x10();
-        }
-    }
-};
-
 // A plain object destroyed by fn_71003606c0.
 struct UnkKraidPlain_l5fb718 {
     u8 data[8];
     ~UnkKraidPlain_l5fb718() { fn_71003606c0(this); }
 };
 
-// The base of the three parts: destroyed by fn_71003606c0.
-struct UnkKraidPartBase_l5fb718 {
-    void** vtable;
-    ~UnkKraidPartBase_l5fb718() { fn_71003606c0(this); }
-};
-
 // The part at +0x14a38.
-struct UnkKraidPartC_l5fb718 : UnkKraidPartBase_l5fb718 {
+struct UnkKraidPartC_l5fb718 : UnkAttackDtorBase {
     u8 pad_0x8[0x28];
-    UnkKraidListener_l5fb718 listener;  // 0x30
+    UnkWeakListener listener;           // 0x30
 
     ~UnkKraidPartC_l5fb718() { vtable = g_unk_7101a54100 + 2; }
 };
 
 // The part at +0x14ad8.
-struct UnkKraidPartB_l5fb718 : UnkKraidPartBase_l5fb718 {
+struct UnkKraidPartB_l5fb718 : UnkAttackDtorBase {
     u8 pad_0x8[0x30];
-    UnkKraidListener_l5fb718 listener;  // 0x38
+    UnkWeakListener listener;           // 0x38
 
     ~UnkKraidPartB_l5fb718() { vtable = g_unk_7101a53e10 + 2; }
 };
 
 // The part at +0x14c00.
-struct UnkKraidPartA_l5fb718 : UnkKraidPartBase_l5fb718 {
+struct UnkKraidPartA_l5fb718 : UnkAttackDtorBase {
     u8 pad_0x8[0x40];
-    UnkKraidListener_l5fb718 listener;  // 0x48
+    UnkWeakListener listener;           // 0x48
 
     ~UnkKraidPartA_l5fb718() { vtable = g_unk_7101a53d18 + 2; }
-};
-
-// The boss's place in the navigation list, and the two pointers that go with it.
-struct UnkKraidNavLink_l5fb718 {
-    UnkLinkList* list;
-    void* field_0x8;
-    void* field_0x10;
-
-    ~UnkKraidNavLink_l5fb718() {
-        if (list) {
-            fn_71002aeb9c(list, &list);
-            list = nullptr;
-        }
-        field_0x10 = nullptr;
-        field_0x8 = nullptr;
-    }
 };
 
 struct UnkKraidItem_l5fb718 {
@@ -117,7 +74,7 @@ struct UnkKraidAIComponentD_l5fb718 {
     u8 pad_0x8[0x149e0];
     base::global::CRntVector<UnkKraidItem_l5fb718> items;  // 0x149e8
     u8 pad_0x14a10[0x8];
-    UnkKraidNavLink_l5fb718 nav_c;                         // 0x14a18
+    UnkNavListLink nav_c;                                  // 0x14a18: the boss's place in the navigation list (nav_b, nav_a too)
     u8 pad_0x14a30[0x8];
     UnkKraidPartC_l5fb718 part_c;                          // 0x14a38
     u8 pad_0x14a88[0x18];
@@ -143,10 +100,10 @@ struct UnkKraidAIComponentD_l5fb718 {
     UnkKraidCallbackListX_l5fb718 callbacks_b;             // 0x14d80
     UnkKraidCallbackListX_l5fb718 callbacks_a;             // 0x14dc0
     u8 pad_0x14e00[0x8];
-    UnkKraidListener_l5fb718 listener;                     // 0x14e08
+    UnkWeakListener listener;                              // 0x14e08
     u8 pad_0x14e28[0x10];
-    UnkKraidNavLink_l5fb718 nav_b;                         // 0x14e38
-    UnkKraidNavLink_l5fb718 nav_a;                         // 0x14e50
+    UnkNavListLink nav_b;                                  // 0x14e38
+    UnkNavListLink nav_a;                                  // 0x14e50
 };
 static_assert(__builtin_offsetof(UnkKraidAIComponentD_l5fb718, items) == 0x149e8, "layout");
 static_assert(__builtin_offsetof(UnkKraidAIComponentD_l5fb718, part_c) == 0x14a38, "layout");
@@ -162,9 +119,9 @@ static_assert(__builtin_offsetof(UnkKraidAIComponentD_l5fb718, nav_a) == 0x14e50
 // NON_MATCHING(minor): the same instructions in another order or with other registers; proved equivalent by tools/equiv_test.py.
 void fn_71005fb718(UnkKraidAIComponentD_l5fb718* self) {
     self->vtable = g_unk_7101a54408 + 2;
-    self->nav_a.~UnkKraidNavLink_l5fb718();
-    self->nav_b.~UnkKraidNavLink_l5fb718();
-    self->listener.~UnkKraidListener_l5fb718();
+    self->nav_a.~UnkNavListLink();
+    self->nav_b.~UnkNavListLink();
+    self->listener.~UnkWeakListener();
     self->callbacks_a.~UnkKraidCallbackListX_l5fb718();
     self->callbacks_b.~UnkKraidCallbackListX_l5fb718();
     self->callbacks_c.~UnkKraidCallbackListX_l5fb718();
@@ -178,7 +135,7 @@ void fn_71005fb718(UnkKraidAIComponentD_l5fb718* self) {
     self->part_b.~UnkKraidPartB_l5fb718();
     self->plain_e.~UnkKraidPlain_l5fb718();
     self->part_c.~UnkKraidPartC_l5fb718();
-    self->nav_c.~UnkKraidNavLink_l5fb718();
+    self->nav_c.~UnkNavListLink();
     self->items.Free();
     fn_71003ac388(reinterpret_cast<UnkBossAI_l3ac388*>(self));
 }

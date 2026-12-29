@@ -5,17 +5,17 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntFile.h"
 #include "base/global/CStrId.h"
+#include "base/global/UnkOneStepStrId.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "base/reflection/UnkReflTypedPtr.h"
 #include "game/CActorComponent.h"
 #include "game/UnkTU56.h"
 #include "game/UnkTU85.h"
+#include "game/UnkTypedValue.h"
 #include "types.h"
 
 using base::global::CRntFile;
 using base::global::StringPoolEntry;
-using base::global::StringPool;
-using base::global::StrIdBase;
 using base::reflection::CType;
 using base::reflection::UnkReflTypedPtr;
 
@@ -48,11 +48,6 @@ struct UnkSmartObjectObject_la03a14 {
     virtual UnkSmartObjectClass_la03a14* GetClass();
 };
 
-struct UnkSmartObjectValue_la03a14 {
-    const CType* type;
-    void* value;
-};
-
 // Sets the field named by `key` from the value `in` points at, of the type `Type` gives.
 template <const CType* (*Type)()>
 static inline void Set(UnkSmartObjectObject_la03a14* obj, u64 key, void* in) {
@@ -60,28 +55,11 @@ static inline void Set(UnkSmartObjectObject_la03a14* obj, u64 key, void* in) {
     UnkReflTypedPtr typed;
     typed.type = reinterpret_cast<char*>(obj->GetClass());
     typed.ptr = obj;
-    UnkSmartObjectValue_la03a14 value = {Type(), in};
+    UnkTypedValue value = {Type(), in};
     if (UnkSmartObjectField_la03a14* field = cls->FindField(key))
         SetReflectedFieldValue(reinterpret_cast<UnkReflField*>(field), reinterpret_cast<const UnkReflFieldObject*>(&typed),
                       reinterpret_cast<UnkReflValueArg*>(&value));
 }
-
-// A string id as this loader builds it for a field: its destructor releases the string as CStrId's
-// does, but decrements and tests the count in one step.
-struct UnkFieldId_la03a14 : StrIdBase {
-    using StrIdBase::StrIdBase;
-    ~UnkFieldId_la03a14() {
-        if (StringPool* pool = g_string_pool) {
-            if (data && data != &pool->empty) {
-                if (--data->ref_count == 0) {
-                    StringPool_Release(pool, data);
-                    pool = g_string_pool;
-                }
-            }
-            data = &pool->empty;
-        }
-    }
-};
 
 void CSmartObjectComponent_LoadFromFile(UnkSmartObjectObject_la03a14* self, CRntFile* file) {
     fn_710024fc0c(reinterpret_cast<UnkPickableItem_A4_b76*>(self), file);
@@ -103,32 +81,32 @@ void CSmartObjectComponent_LoadFromFile(UnkSmartObjectObject_la03a14* self, CRnt
 
     {
         u64 key = StringCrc64("sOnUseStart", 11);
-        UnkFieldId_la03a14 id(onUseStart, true);
+        UnkOneStepStrId id(onUseStart, true);
         Set<base::reflection::ValueType<base::global::CStrId>>(self, key, &id);
     }
     {
         u64 key = StringCrc64("sOnUseFailure", 13);
-        UnkFieldId_la03a14 id(onUseFailure, true);
+        UnkOneStepStrId id(onUseFailure, true);
         Set<base::reflection::ValueType<base::global::CStrId>>(self, key, &id);
     }
     {
         u64 key = StringCrc64("sOnUseSuccess", 13);
-        UnkFieldId_la03a14 id(onUseSuccess, true);
+        UnkOneStepStrId id(onUseSuccess, true);
         Set<base::reflection::ValueType<base::global::CStrId>>(self, key, &id);
     }
     {
         u64 key = StringCrc64("sUsableEntity", 13);
-        UnkFieldId_la03a14 id(usableEntity, true);
+        UnkOneStepStrId id(usableEntity, true);
         Set<base::reflection::ValueType<base::global::CStrId>>(self, key, &id);
     }
     {
         u64 key = StringCrc64("sDefaultUseAction", 17);
-        UnkFieldId_la03a14 id(defaultUseAction, true);
+        UnkOneStepStrId id(defaultUseAction, true);
         Set<base::reflection::ValueType<base::global::CStrId>>(self, key, &id);
     }
     {
         u64 key = StringCrc64("sDefaultAbortAction", 19);
-        UnkFieldId_la03a14 id(defaultAbortAction, true);
+        UnkOneStepStrId id(defaultAbortAction, true);
         Set<base::reflection::ValueType<base::global::CStrId>>(self, key, &id);
     }
     Set<base::reflection::ValueType<bool>>(self, StringCrc64("bStartEnabled", 13), &startEnabled);

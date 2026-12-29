@@ -11,6 +11,7 @@
 #include "game/CGrapplePointComponent.h"
 #include "game/CPullOffGrapplePointComponent.h"
 #include "game/CPullableGrapplePointComponent.h"
+#include "game/UnkGameBlackboard.h"
 #include "game/UnkTU437.h"
 #include "game/UnkTUProperty.h"
 #include "types.h"
@@ -36,19 +37,14 @@ struct UnkPullOffHandle_l82de94 {
     UnkPullOffObject_l82de94* object;  // 0x10
 };
 
-struct UnkPullOffValue_l82de94 {
-    CStrId id;
-    u64 field_0x8;
-};
-
 // A table of values keyed by property name.
 struct UnkPullOffTable_l82de94 {
-    UnkPullOffValue_l82de94* values;
+    CGameBBPropID* values;
     u64* keys;
     u32 count;
 
     // The value stored under `property`'s name (one past the end when there is none).
-    UnkPullOffValue_l82de94* Find(const UnkProperty& property) {
+    CGameBBPropID* Find(const UnkProperty& property) {
         u64 index = 0;
         u32 n = count;
         if (n) {

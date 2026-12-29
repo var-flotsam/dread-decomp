@@ -3,6 +3,7 @@
 // its blackboard gets as a CVector3D.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
+#include "base/global/StringPool.h"
 #include "base/math/CVector.h"
 #include "base/math/Vector3.h"
 #include "base/reflection/ReflectedAttributes.h"
@@ -35,13 +36,6 @@ extern UnkPropertyName g_unk_71726d90c8 __attribute__((visibility("hidden")));
 // As src/game/CDaivoSpitAttack/fn_71004dc590.cpp defines it: points the parasite at its spawner.
 struct UnkSelf_71006eb484;
 void fn_71006eb484(UnkSelf_71006eb484* self, UnkWeakTarget* other);
-
-// The string an id stands for.
-struct UnkIdString_l4dadec {
-    u8 pad_0x0[0x10];
-    char text[0x34];
-    u32 use_count;  // 0x44
-};
 
 struct alignas(8) UnkSpawnType_l4dadec {
     u32 id;
@@ -79,9 +73,9 @@ void fn_71004dadec(UnkCoreXAI_l4dadec* self, void* arg) {
         fn_710024fa0c(static_cast<UnkStruct_710024fa0c*>(component), false);
 
     UnkActorDefFactory* factory = g_unk_71726a0220;
-    UnkIdString_l4dadec* name = reinterpret_cast<UnkIdString_l4dadec*>(g_unk_71726d90c0.data);
-    ++name->use_count;
-    const char* path = name->text;
+    base::global::StringPoolEntry* name = g_unk_71726d90c0.data;
+    ++name->reads;
+    const char* path = reinterpret_cast<const char*>(&name->string);
     const UnkSpawnType_l4dadec type = {g_unk_7172a0ba48};
     UnkActor* parasite = Spawn(factory, path, g_unk_71726d90c0, type);
     if (!parasite)

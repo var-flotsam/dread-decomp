@@ -6,6 +6,8 @@
 #include "game/CRedenkiSwarmControllerComponent.h"
 #include "game/SLogicPathNode.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkRedenkiArea.h"
+#include "game/UnkRedenkiGameFlags.h"
 #include "game/UnkSwarmPoint_b65a4.h"
 #include "game/UnkSwarmRecord_b65a4.h"
 #include "game/UnkTU1161.h"
@@ -28,15 +30,6 @@ struct UnkRedenkiTarget_l65adec {
     UnkRedenkiPathPos_l65adec pathPos;  // 0x50
     u8 pad_0x58[0xc];
     f32 pathOffset;  // 0x64
-};
-
-struct UnkRedenkiArea_l65adec {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10();
-    virtual void vf_0x18();
-    virtual void vf_0x20();
-    virtual s32 vf_0x28();
 };
 
 struct UnkRedenkiTuning_l65adec {
@@ -71,16 +64,10 @@ struct UnkRedenkiPlayer_l65adec {
     bool InState6() const { return logic && logic->state && logic->state->state == 6; }
 };
 
-struct UnkGameFlags_l65adec {
-    u8 pad_0x0[0xc4];
-    bool field_0xc4;
-    bool field_0xc5;
-};
-
 struct UnkRedenkiController_l65adec {
     void** vtable;
     u8 pad_0x8[0x80 - 0x8];
-    UnkRedenkiArea_l65adec* area;  // 0x80
+    UnkRedenkiArea* area;  // 0x80
     u8 pad_0x88[0x2c8 - 0x88];
     UnkRedenkiPath_l65adec path;  // 0x2c8
     u8 pad_0x2dc[0x31c - 0x2dc];
@@ -130,7 +117,7 @@ void fn_710065adec(UnkRedenkiController_l65adec* self, f32 dt) {
         bool lowered = false;
         if (!self->tuning->field_0x58) {
             auto* player = reinterpret_cast<UnkRedenkiPlayer_l65adec*>(fn_7100dec788(g_unk_7101d47310));
-            auto* flags = reinterpret_cast<UnkGameFlags_l65adec*>(g_unk_7101d47310);
+            auto* flags = reinterpret_cast<UnkRedenkiGameFlags*>(g_unk_7101d47310);
             lowered = player && player->InState6() && !flags->field_0xc5 && flags->field_0xc4;
         }
         self->vf_0x2c0(&goal, &self->path, lowered);

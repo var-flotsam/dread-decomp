@@ -3,6 +3,7 @@
 // the object behind the weak handle at +0x50 and drops the handle; finally, when the actor's AI
 // component (+0x240) is a CBigkranXAIComponent (fn_71003f4454), clears its state (fn_71003f4f0c with 0).
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "base/reflection/CClass.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/CBigkranXAIComponent.h"
@@ -12,14 +13,9 @@
 
 using base::reflection::CClass;
 
-struct UnkMagmaRainAI_b49 {
-    void** vtable;
-    const CClass* vf_0x0() { return reinterpret_cast<const CClass* (*)(UnkMagmaRainAI_b49*)>(vtable[0])(this); }
-};
-
 struct UnkMagmaRainActor_b49 {
     u8 pad_0x0[0x240];
-    UnkMagmaRainAI_b49* ai;
+    base::reflection::ReflectedObject* ai;
 };
 
 struct UnkMagmaRainAttack_b49 {
@@ -44,9 +40,9 @@ void CBigkranXMagmaRainAttack_Reset(UnkMagmaRainAttack_b49* self) {
     }
 done:
     if (self->actor) {
-        if (UnkMagmaRainAI_b49* ai = self->actor->ai) {
-            if (fn_710009d50c(ai->vf_0x0(), fn_71003f4454()))
-                fn_71003f4f0c(ai, 0);
+        if (base::reflection::ReflectedObject* ai = self->actor->ai) {
+            if (fn_710009d50c(ai->refl_GetDynamicClass(), fn_71003f4454()))
+                fn_71003f4f0c(reinterpret_cast<UnkMagmaRainAI_b49*>(ai), 0);
         }
     }
 }

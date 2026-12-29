@@ -13,6 +13,7 @@
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/CBombGun.h"
+#include "game/UnkActorNode.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkSubAreaGuiCache.h"
 #include "game/UnkTU341.h"
@@ -81,11 +82,7 @@ struct UnkActorMap_lde70a8 {
 };
 static_assert(sizeof(UnkActorMap_lde70a8) == 0x48, "UnkActorMap_lde70a8 layout");
 
-struct UnkActorListNode_lde70a8 {
-    UnkActor_lde70a8* actor;
-    UnkActorListNode_lde70a8* next;
-};
-typedef base::UnkLinkedList<UnkActorListNode_lde70a8> UnkActorList_lde70a8;
+typedef base::UnkLinkedList<UnkActorNode> UnkActorList_lde70a8;
 
 struct UnkGameManagerActors_lde70a8 {
     u8 pad_0x0[0x7e8];

@@ -14,6 +14,7 @@
 #include "game/CBlackboard.h"
 #include "game/GUI/CDisplayObjectContainer.h"
 #include "game/GUI/UnkListLink_l200790.h"
+#include "game/UnkFreedIdList.h"
 #include "game/UnkGameBlackboard.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkGameManagerIdTable.h"
@@ -88,12 +89,6 @@ static_assert(__builtin_offsetof(UnkChozoArchives_laf6b44, hidden) == 0x2b8, "Un
 // The base's set-up, which the ending's rewards screen shares.
 struct UnkEndingRewards_lb1ca40;
 void fn_7100af83e0(UnkEndingRewards_lb1ca40* self);
-
-// The list of scenarios read from the profile; freed on destruction.
-struct UnkScenarioList_laf6b44 : CRntVector<CStrId> {
-    UnkScenarioList_laf6b44() : CRntVector<CStrId>(0xf) {}
-    ~UnkScenarioList_laf6b44() { Free(); }
-};
 
 // The property's qualified id, built on first use.
 static inline const CGameBBPropID& Qid(UnkPropertyEx<>& item) {
@@ -198,7 +193,7 @@ void fn_7100af6b44(UnkChozoArchives_laf6b44* self) {
 
     // The scenarios finished since the last visit reveal their memories.
     self->revealed.Clear();
-    UnkScenarioList_laf6b44 scenarios;
+    UnkFreedIdList scenarios;  // read from the profile
     {
         const CStrId& section_id = ArchivesSectionId();
         const CGameBBPropID& name = Qid(g_unk_717275adb0);

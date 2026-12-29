@@ -14,6 +14,7 @@
 #include "game/UnkSweep2D.h"
 #include "game/UnkTU1130.h"
 #include "game/UnkTU2568.h"
+#include "game/UnkTU356.h"
 #include "game/UnkTU357.h"
 #include "game/UnkTU55.h"
 #include "game/behaviortree/CGoToPointAction.h"
@@ -97,12 +98,6 @@ struct UnkPlanProbeResult {
     UnkPlanProbeResult()
         : cell(0xffff), side(0xff), points{{0.0f, 0.0f}, {0.0f, 0.0f}, {0.0f, 0.0f}, {0.0f, 0.0f}, {0.0f, 0.0f}},
           field_0x2c(0.0f) {}
-};
-
-// The entry a path segment names: a cell and a side.
-struct UnkPlanSegmentEntry {
-    u16 cell;
-    u8 side;
 };
 
 struct UnkPlanMover;
@@ -241,7 +236,7 @@ void fn_7100706b10(UnkPathPlanner* self, bool snap) {
     const bool in_place = mover && fn_71010cc3a4(mover) == 3;
     if (on_segment) {
         UnkPlanComponent* ai = static_cast<UnkPlanComponent*>(self->owner->field_0x240);
-        const UnkPlanSegmentEntry* entry = reinterpret_cast<const UnkPlanSegmentEntry*>(
+        const UnkNavGoalSide* entry = reinterpret_cast<const UnkNavGoalSide*>(
             GetPathSegmentEntryOrFallback(reinterpret_cast<const UnkPath442*>(ai->field_0x68), mover->field_0x984));
         const u16 cell = entry->cell;
         const u8 side = entry->side;

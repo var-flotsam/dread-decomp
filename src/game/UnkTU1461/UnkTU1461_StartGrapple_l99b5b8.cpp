@@ -6,6 +6,7 @@
 
 #include "base/math/CVector.h"
 #include "base/math/CVectorOps.h"
+#include "base/math/UnkProjected2D.h"
 #include "base/math/Vector3.h"
 #include "game/ActionInsertRequest.h"
 #include "game/UnkActor.h"
@@ -133,17 +134,12 @@ static inline CVector3D OffsetFrom(const UnkActor* actor, const Vector3& point) 
     return CVector3D{point.x - origin.x, point.y - origin.y, point.z - origin.z};
 }
 
-// The x and y of a vector.
-struct UnkFlat_l99b5b8 : CVector2D {
-    explicit UnkFlat_l99b5b8(const CVector3D& v) { fn_710007b430(this, &v); }
-};
-
 bool fn_710099b5b8(UnkActor1449* self, bool face_target) {
     UnkGrappleActor_l99b5b8* actor = self->machine->component->actor;
     UnkGrappleTarget_l99b5b8* target = self->hold ? self->hold->target : nullptr;
 
     Vector3 point = target->vf_0x188();
-    UnkFlat_l99b5b8 flat(OffsetFrom(reinterpret_cast<const UnkActor*>(actor), point));
+    UnkProjected2D flat(OffsetFrom(reinterpret_cast<const UnkActor*>(actor), point));
     f32 length_sq = LengthSq(flat);
     if (!(length_sq > 1e-5f))
         return false;

@@ -8,6 +8,7 @@
 #include "game/CChozoRobotSoldierAIComponent.h"
 #include "game/UnkActor.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkSoldierList.h"
 #include "types.h"
 
 using base::reflection::ReflectedObject;
@@ -15,19 +16,6 @@ using base::reflection::ReflectedObject;
 struct UnkSoldierAI_l4745a8 {
     u8 pad_0x0[0x30];
     UnkActor* owner;
-};
-
-struct UnkSoldierEntry_l4745a8 {
-    u8 pad_0x0[0x10];
-    UnkSoldierAI_l4745a8* ai;
-};
-
-struct UnkSoldierList_l4745a8 {
-    UnkSoldierEntry_l4745a8** data;
-    u32 count;
-
-    UnkSoldierEntry_l4745a8** begin() { return data; }
-    UnkSoldierEntry_l4745a8** end() { return data + count; }
 };
 
 // What a check did to a move, as bits.
@@ -94,10 +82,10 @@ bool fn_71004745a8(ReflectedObject* component, void* arg) {
     UnkMoveChange_l4745a8 change = kMoveUnchanged_l4745a8;
     UnkSoldierAI_l4745a8* ai = AsSoldierAI_l4745a8(static_cast<ReflectedObject*>(self->owner->field_0x240));
     if (ai) {
-        UnkSoldierList_l4745a8* soldiers = reinterpret_cast<UnkSoldierList_l4745a8*>(
+        UnkSoldierList* soldiers = reinterpret_cast<UnkSoldierList*>(
             fn_7100de94cc(g_unk_7101d47310, reinterpret_cast<const u64*>(g_unk_71726cca00)));
-        for (UnkSoldierEntry_l4745a8* entry : *soldiers) {
-            UnkSoldierAI_l4745a8* other = entry ? entry->ai : nullptr;
+        for (UnkSoldierEntry* entry : *soldiers) {
+            UnkSoldierAI_l4745a8* other = entry ? static_cast<UnkSoldierAI_l4745a8*>(entry->ai) : nullptr;
             if (other == ai)
                 continue;
             UnkActor* me = self->owner;

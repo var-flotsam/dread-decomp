@@ -24,6 +24,7 @@
 #include "game/UnkGameManager.h"
 #include "game/UnkModelManager.h"
 #include "game/UnkRenderManager.h"
+#include "game/UnkResourceRef_l1757f4.h"
 #include "game/UnkTU23.h"
 #include "game/UnkTU2527.h"
 #include "game/UnkTU2661.h"
@@ -125,15 +126,6 @@ struct UnkResourceIds_l067698 {
     CFilePathStrId path;
 
     UnkResourceIds_l067698(CStrId type, const CFilePathStrId& path) : type(type), path(path) {}
-};
-
-// A counted reference to an actor definition (returned in memory: it has a destructor).
-struct UnkRef_caed8 {
-    base::core::CAsset* ptr;
-    ~UnkRef_caed8() {
-        if (ptr && --ptr->ref_count == 0)
-            fn_710001737c(ptr);
-    }
 };
 
 UnkNodeEntry_b0181* fn_7101068980(CRntVector<UnkNodeEntry_b0181>* models, UnkSceneObject_b0181* owner,
@@ -249,7 +241,7 @@ bool fn_7101067698(UnkPack_l199f08* pack, const CFilePathStrId& path) {
             self->holders.Reserve(self->actors.count);
             for (UnkCutsceneActor_l067698 *actor = self->actors.data, *last = actor + self->actors.count;
                  actor != last; ++actor) {
-                UnkRef_caed8 def = fn_71011934b0(
+                UnkResourceRef_l1757f4 def = fn_71011934b0(
                     g_unk_71726a0220,
                     reinterpret_cast<UnkKey_caed8* const*>(&static_cast<const CFilePathStrId&>(CFilePathStrId(actor->path))));
                 if (def.ptr)

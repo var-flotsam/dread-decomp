@@ -6,6 +6,7 @@
 #include "base/math/CVector.h"
 #include "game/CCharClassEventScenarioComponent.h"
 #include "game/UnkBox2D.h"
+#include "game/UnkBox3.h"
 #include "game/UnkColliderTriggerRef_b0058.h"
 #include "game/UnkColliderTrigger_b0058.h"
 #include "game/UnkCollisionShape.h"
@@ -45,12 +46,6 @@ static inline UnkTriggerCollider_b0058* CreateCollider(UnkManager_7100863a8c* ma
         fn_71007e44b8(reinterpret_cast<UnkStruct_71007e44b8*>(manager), owner, &name, 0));
 }
 
-// The box in space, before it is flattened to the 2D plane.
-struct UnkBox3D_la4c804 {
-    base::math::CVector3D min;
-    base::math::CVector3D max;
-};
-
 void fn_7100a4c804(UnkColliderTrigger_b0058* self, const base::math::CVector3D* size) {
     if (self->collider) {
         fn_7100d46c60(Manager(), reinterpret_cast<UnkCollisionObject*>(self->collider));
@@ -68,7 +63,8 @@ void fn_7100a4c804(UnkColliderTrigger_b0058* self, const base::math::CVector3D* 
     f32 half_x = size->x * 0.5f;
     f32 half_y = size->y * 0.5f;
     f32 half_z = size->z * 0.5f;
-    UnkBox3D_la4c804 box;
+    // The box in space, before it is flattened to the 2D plane.
+    UnkBox3 box;
     box.min = {x - half_x, y - half_y, z - half_z};
     box.max = {x + half_x, y + half_y, z + half_z};
     UnkCollisionShape* shape = static_cast<UnkCollisionShape*>(AllocateObject(0xc0, 5));

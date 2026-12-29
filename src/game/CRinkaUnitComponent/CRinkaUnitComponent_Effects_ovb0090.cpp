@@ -10,6 +10,7 @@
 #include <new>
 
 #include "base/UnkAtExit.h"
+#include "base/UnkCloneHelpers.h"
 #include "base/UnkDestructors.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CFilePathStrId.h"
@@ -19,7 +20,7 @@
 #include "game/CAutclastChargeAttack.h"
 #include "game/CFXComponent.h"
 #include "game/CRinkaUnitComponent.h"
-#include "game/UnkComponent.h"
+#include "game/UnkDestroyedComponentBase.h"
 #include "game/UnkFxObject_ovb0041.h"
 #include "game/UnkModelManager.h"
 #include "game/UnkRinkaUnitKind_ovb0090.h"
@@ -30,14 +31,6 @@
 #include "types.h"
 
 using base::global::CFilePathStrId;
-
-struct UnkRinkaPair_ovb0090 {
-    u64 a, b;
-    ~UnkRinkaPair_ovb0090() {
-        a = 0;
-        b = 0;
-    }
-};
 
 struct UnkRinkaValueHolderBase_ovb0090 {
     char* vtable;
@@ -51,7 +44,7 @@ struct UnkRinkaValueHolderBase_ovb0090 {
 };
 
 struct UnkRinkaValueHolder_ovb0090 : UnkRinkaValueHolderBase_ovb0090 {
-    UnkRinkaPair_ovb0090 pairs[4];
+    base::UnkClearedPair pairs[4];
 };
 static_assert(sizeof(UnkRinkaValueHolder_ovb0090) == 0x70, "value holder layout");
 
@@ -69,11 +62,7 @@ struct UnkRinkaMember_ovb0090 {
     }
 };
 
-struct UnkRinkaUnitBase_ovb0090 : UnkBaseComponent {
-    ~UnkRinkaUnitBase_ovb0090() { fn_71010c4194(this); }
-};
-
-struct UnkRinkaUnitComponent_ovb0090 : UnkRinkaUnitBase_ovb0090 {
+struct UnkRinkaUnitComponent_ovb0090 : UnkDestroyedComponentBase {
     u8 pad_0x40[0x18];
     UnkRinkaValueHolder_ovb0090 field_0x58;
     UnkRinkaValueHolder_ovb0090 field_0xc8;

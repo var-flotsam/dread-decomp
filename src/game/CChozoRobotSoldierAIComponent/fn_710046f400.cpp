@@ -4,24 +4,18 @@
 // 0x276f8 from that object and registers four embedded entries in the list at 0x161c, each initialised
 // from its own fixed offset into that object. Returns bit 0 of the first step's result.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "base/reflection/CClass.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "reflected/CCharClassChozoRobotSoldierAIComponent.h"
 #include "types.h"
 #include "game/UnkBossAIComponent.h"
 
-using base::reflection::CClass;
-
 typedef u64 u64_a4 __attribute__((aligned(4)));
-
-struct UnkComponent_46f400 {
-    void** vtable;
-    const CClass* vf_0x0() { return reinterpret_cast<const CClass* (*)(UnkComponent_46f400*)>(vtable[0])(this); }
-};
 
 struct UnkSelf_46f400 {
     u8 pad_0x0[0x10];
-    UnkComponent_46f400* field_0x10;
+    base::reflection::ReflectedObject* field_0x10;
     u8 pad_0x18[0x1588];
     UnkSelf_46f400* field_0x15a0;
     void* field_0x15a8;
@@ -62,9 +56,9 @@ static inline void Register(UnkSelf_46f400* self, u8* entry) {
 // `arg` (x1) reaches the base step untouched in the original (tools/forwarded_args.py).
 u32 CChozoRobotSoldierAIComponent_InitAttacksAndQueriesFromCharClass(UnkSelf_46f400* self, void* arg) {
     u32 result = fn_71003ac8f4(reinterpret_cast<UnkBossAIComponent*>(self), arg);
-    UnkComponent_46f400* object = self->field_0x10;
-    UnkComponent_46f400* component = nullptr;
-    if (object && fn_710009d50c(object->vf_0x0(), fn_710046d9e0()))
+    base::reflection::ReflectedObject* object = self->field_0x10;
+    base::reflection::ReflectedObject* component = nullptr;
+    if (object && fn_710009d50c(object->refl_GetDynamicClass(), fn_710046d9e0()))
         component = object;
     self->field_0x149a0 = reinterpret_cast<CCharClassChozoRobotSoldierAIComponent*>(component);
     self->field_0x15a0 = self;

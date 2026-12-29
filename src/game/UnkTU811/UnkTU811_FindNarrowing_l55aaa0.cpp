@@ -11,6 +11,7 @@
 #include "game/UnkNavMeshCell.h"
 #include "game/UnkNavMeshManager.h"
 #include "game/UnkPath442.h"
+#include "game/UnkTU356.h"
 #include "types.h"
 
 using base::math::CVector2D;
@@ -48,12 +49,6 @@ struct UnkMovement_l55aaa0 {
 struct UnkEntity_l55aaa0 {
     u8 pad_0x0[0x1f0];
     ReflectedObject* movement;  // 0x1f0
-};
-
-// A side of a path's segment.
-struct UnkPathSide_l55aaa0 {
-    u16 cell;
-    u8 side;
 };
 
 struct UnkSettings_l55aaa0 {
@@ -142,8 +137,8 @@ void fn_710055aaa0(UnkEmmyAI_l55aaa0* self, bool skip_first, u32* out_grade) {
         return;
 
     UnkNavMesh* mesh = manager->navmesh;
-    const UnkPathSide_l55aaa0* start =
-        reinterpret_cast<const UnkPathSide_l55aaa0*>(GetPathSegmentEntryOrFallback(&self->path, walk->segment));
+    const UnkNavGoalSide* start =
+        reinterpret_cast<const UnkNavGoalSide*>(GetPathSegmentEntryOrFallback(&self->path, walk->segment));
     const UnkNavMeshEdge* edge = fn_71002afbe4(fn_710027a328(mesh, start->cell), &start->side);
     const f32 along = walk->direction.x * edge->field_0xc + walk->direction.y * edge->field_0x10;
 

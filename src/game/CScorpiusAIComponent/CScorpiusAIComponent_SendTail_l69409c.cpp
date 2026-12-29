@@ -6,10 +6,12 @@
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"
 #include "base/global/timeline/CEvent.h"
+#include "game/AnimTime.h"
 #include "game/CAnimationComponent.h"
 #include "game/UnkActor.h"
 #include "game/UnkScorpiusAIVtbl_b59a4.h"
 #include "game/UnkScorpiusAI_b59a4.h"
+#include "game/UnkSentFloat.h"
 #include "game/UnkTU1730.h"
 #include "game/UnkTU57.h"
 #include "types.h"
@@ -27,21 +29,8 @@ struct UnkScorpiusKey_b59a4 {
     }
 };
 
-// The value descriptor of a send (the default one is g_anim_time_ref_start).
-struct UnkSendValue_l69409c {
-    u32 field_0x0;
-    u32 field_0x4;
-    f32 value;
-};
-
-// A typed value: a 4-byte payload and its kind (1: float).
-struct UnkSendFloat_l69409c {
-    f32 value;
-    u32 kind;
-};
-
-static inline UnkSendFloat_l69409c MakeSendFloat_l69409c(f32 value) {
-    UnkSendFloat_l69409c v;
+static inline UnkSentFloat MakeSendFloat_l69409c(f32 value) {
+    UnkSentFloat v;
     v.value = value;
     v.kind = 1;
     return v;
@@ -50,15 +39,15 @@ static inline UnkSendFloat_l69409c MakeSendFloat_l69409c(f32 value) {
 // The range a send applies over.
 struct UnkSendRange_l69409c {
     s64 field_0x0;
-    UnkSendFloat_l69409c value;
+    UnkSentFloat value;
 
-    explicit UnkSendRange_l69409c(UnkSendFloat_l69409c v) : field_0x0(-1), value(v) {}
+    explicit UnkSendRange_l69409c(UnkSentFloat v) : field_0x0(-1), value(v) {}
 };
 
 // Sends `hash` under `kind` with the mode, the range of `a` and the value descriptor given; the mode and the mask
 // are filled in the caller's.
 static inline bool Send(void* target, u64 hash, u64 kind, base::reflection::UnkReflTypeIdArg* mode,
-                        u32 modeId, f32 a, const UnkSendValue_l69409c* desc,
+                        u32 modeId, f32 a, const AnimTimeRef* desc,
                         base::reflection::UnkReflTypeIdArg* mask) {
     mode->id = modeId;
     UnkSendRange_l69409c range(MakeSendFloat_l69409c(a));
@@ -74,12 +63,12 @@ bool fn_710069409c(UnkScorpiusAI_b59a4* self, const UnkScorpiusKey_b59a4* id, bo
     // Every send's mode and mask at function scope: none of their stack slots is shared, as in the
     // original.
     base::reflection::UnkReflTypeIdArg mode;
-    UnkSendValue_l69409c desc;
+    AnimTimeRef desc;
     if (b == -1.0f) {
-        desc = reinterpret_cast<const UnkSendValue_l69409c&>(g_anim_time_ref_start);
+        desc = g_anim_time_ref_start;
     } else {
-        desc.field_0x0 = 0;
-        desc.field_0x4 = 0;
+        desc.origin = kAnimTimeAbsolute;
+        desc.unit = kAnimTimeFrames;
         desc.value = b;
     }
     base::reflection::UnkReflTypeIdArg mask;

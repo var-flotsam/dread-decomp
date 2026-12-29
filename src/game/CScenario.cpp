@@ -19,6 +19,7 @@
 #include "game/GUI/CLabel.h"
 #include "game/GUI/CSprite.h"
 #include "game/UnkCollisionFileReader.h"
+#include "game/UnkDialogText.h"
 #include "game/UnkGameBlackboard.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkGameManagerDef.h"
@@ -148,13 +149,6 @@ static_assert(__builtin_offsetof(UnkScenarioView, level_sprite) == 0x920, "UnkSc
 // The language singleton (as src/game/UnkAdamDialog.cpp declares it): created on first use, it
 // gives localized texts.
 struct UnkLanguage;
-// The text the label is given (game/UnkGuiLabel.h), with its destructor.
-struct UnkDialogText : UnkGuiText {
-    ~UnkDialogText() { fn_7100066e44(this); }
-    const u32* Chars() const {
-        return reinterpret_cast<const u32*>(reinterpret_cast<const base::WideString*>(this)->characters);
-    }
-};
 static inline UnkLanguage* Language() {
     UnkLanguage* language = g_unk_7101d47358;
     if (!language) {

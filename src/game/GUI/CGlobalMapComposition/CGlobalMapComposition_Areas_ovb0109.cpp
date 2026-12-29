@@ -22,6 +22,7 @@
 #include "base/math/UnkSegment2D.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
+#include "base/snd/SoundSlot.h"
 #include "base/snd/UnkSound.h"
 #include "game/GUI/CAmiiboComposition.h"
 #include "game/GUI/CGlobalMapComposition.h"
@@ -154,17 +155,13 @@ void fn_7100b2b660(UnkMapRegions_ovb0109* self, u32 n) {
 // ---- The composition ----
 
 // A handle on a sound: the reference and the serial it was taken with.
-struct UnkMapSoundRef_ovb0109 {
-    UnkSound* sound;
-    s64 serial;
-};
 struct UnkMapSoundHandle_ovb0109 {
-    UnkMapSoundRef_ovb0109* ref;
+    base::snd::SoundSlot* ref;
     s64 serial;
 
     UnkSound* Get() const {
         if (ref && ref->serial == serial && serial != -1)
-            return ref->sound;
+            return ref->object;
         return nullptr;
     }
     void FadeOut() const {

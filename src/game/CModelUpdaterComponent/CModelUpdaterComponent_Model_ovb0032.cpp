@@ -6,6 +6,7 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 #include "base/UnkVtableList.h"
+#include "game/UnkZeroVec_b0012.h"
 
 #include "base/global/CRntVector.h"
 #include "base/global/CFilePathStrId.h"
@@ -294,11 +295,7 @@ namespace base::reflection {
 class ReflectedObject;
 }
 
-struct UnkTriple_ovb0032 {
-    f32 x, y, z;
-    UnkTriple_ovb0032() : x(0.0f), y(0.0f), z(0.0f) {}
-};
-
+struct UnkTriple_ovb0032;
 void fn_7101173ef4(UnkModelUpdater_ovb0032* self, UnkModelUpdater_ovb0032* target, const u64* part, bool flag,
                    const UnkTriple_ovb0032* a, const UnkTriple_ovb0032* b);
 
@@ -313,8 +310,8 @@ s32 fn_7101173ddc(void* object, const void* stream) {
     char entity_name[0x80];
     char part_name[0x80];
     bool flag;
-    UnkTriple_ovb0032 a;
-    UnkTriple_ovb0032 b;
+    UnkZeroVec_b0012 a;
+    UnkZeroVec_b0012 b;
     CRntFile_ReadFormat(const_cast<void*>(stream), "ssbffffff", entity_name, part_name, &flag, &a.x, &a.y, &a.z, &b.x,
                   &b.y, &b.z);
     UnkGameManager* manager = g_unk_7101d47310;
@@ -329,6 +326,7 @@ s32 fn_7101173ddc(void* object, const void* stream) {
     if (!target || !target->model)
         return 0;
     fn_710006663c(&id, part_name);
-    fn_7101173ef4(self, target, &id, flag, &a, &b);
+    fn_7101173ef4(self, target, &id, flag, reinterpret_cast<const UnkTriple_ovb0032*>(&a),
+                  reinterpret_cast<const UnkTriple_ovb0032*>(&b));
     return 1;
 }

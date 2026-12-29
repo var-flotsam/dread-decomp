@@ -8,46 +8,29 @@
 #include "game/CSmartObjectComponent.h"
 #include "game/CWeightActivatedPlatformSmartObjectComponent.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkSmMachine_b61.h"
 #include "game/UnkTU2553.h"
 #include "game/UnkTU341.h"
 #include "base/UnkCountedArray.h"
-#include "base/UnkUpdatedStateMachine.h"
 #include "types.h"
-
-struct UnkSmMachine_A5_b72 {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10();
-    virtual void vf_0x18();
-    virtual void vf_0x20(base::UnkUpdatedState* previous, base::UnkUpdatedState* next);
-    virtual void vf_0x28(base::UnkUpdatedState* current, base::UnkUpdatedState* next);
-
-    u64 field_0x8;
-    base::UnkUpdatedState* current;
-    base::UnkUpdatedState* previous;
-    base::UnkCountedArray<base::UnkUpdatedState*, 16> states;
-    u32 pending;
-    bool busy;
-};
 
 template <u32 Offset>
 struct UnkSmOwner_A5_b72 {
     u8 pad_0x0[Offset];
-    UnkSmMachine_A5_b72 machine;
+    UnkSmMachine_b61 machine;
 };
 
-static inline bool FindState_A5_b72(UnkSmMachine_A5_b72* self, u32 id, base::UnkUpdatedState*& out) {
+static inline bool FindState_A5_b72(UnkSmMachine_b61* self, u32 id, UnkSmState_b61*& out) {
     out = base::FindState(self->states, id);
     return out != nullptr;
 }
 
 // Switches to state `id` (the b59 "apply pending" body) and clears the pending id.
 template <u32 None>
-static inline void SwitchState_A5_b72(UnkSmMachine_A5_b72* self, u32 id,
-                                                                 base::UnkUpdatedState* current) {
+static inline void SwitchState_A5_b72(UnkSmMachine_b61* self, u32 id, UnkSmState_b61* current) {
     if (!current || current->id != id) {
-        base::UnkUpdatedState* found;
-        base::UnkUpdatedState* next;
+        UnkSmState_b61* found;
+        UnkSmState_b61* next;
         u32 enter;
         if (FindState_A5_b72(self, id, found)) {
             next = found;
@@ -65,7 +48,7 @@ static inline void SwitchState_A5_b72(UnkSmMachine_A5_b72* self, u32 id,
         self->previous = self->current;
         self->current = found;
         if (enter) {
-            typedef void (*EnteredFn)(base::UnkUpdatedState*, s32);
+            typedef void (*EnteredFn)(UnkSmState_b61*, s32);
             s32 previous_id = self->previous ? self->previous->id : None;
             EnteredFn entered = (*reinterpret_cast<EnteredFn**>(found))[2];
             entered(next, previous_id);
@@ -77,7 +60,7 @@ done:
 }
 
 template <u32 Last, u32 None>
-static inline void RequestState_A5_b72(UnkSmMachine_A5_b72* self, u32 id) {
+static inline void RequestState_A5_b72(UnkSmMachine_b61* self, u32 id) {
     // Stored through a plain u32 pointer, as in the template's original.
     u32* pending = &self->pending;
     *pending = id;
@@ -113,7 +96,7 @@ struct UnkPlatformSm_A5_b72 {
     UnkPlatformLink_A5_b72* link;
     UnkPlatformLink_A5_b72* link_b8;
     u8 pad_0xc0[0x180 - 0xc0];
-    UnkSmMachine_A5_b72 machine;
+    UnkSmMachine_b61 machine;
     u8 pad_0x230[0x559 - 0x230];
     bool field_0x559;
 };
@@ -177,7 +160,7 @@ struct UnkPlatformTimed_A5_b72 {
     f32 limit;
     f32 timer;
     u8 pad_0x150[0x180 - 0x150];
-    UnkSmMachine_A5_b72 machine;
+    UnkSmMachine_b61 machine;
 };
 
 static inline bool PlayerHolds_A5_b72() {

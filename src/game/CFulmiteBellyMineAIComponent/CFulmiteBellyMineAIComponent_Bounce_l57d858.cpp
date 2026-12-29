@@ -9,6 +9,7 @@
 #include "game/CFulmiteBellyMineAIComponent.h"
 #include "game/UnkActor.h"
 #include "game/behaviortree/CSwitchBetweenAIModesAction.h"
+#include "game/behaviortree/UnkOpt_l5a5b98.h"
 #include "game_s2/UnkParams.h"
 #include "types.h"
 
@@ -50,16 +51,10 @@ struct UnkBellyMineAI_l57d858 {
     UnkBellyMineBounce_l57d858 bounce;  // 0x146c8
 };
 
-template <class T>
-struct UnkOpt_l57d858 {
-    T value;
-    bool has;
-};
-
 // The facing query handed to the actor's +0x298 (vtable g_unk_7101a24b58).
 struct UnkFaceQuery_l57d858 {
     void** vtable;
-    UnkOpt_l57d858<CVector3D> dir;  // 0x8
+    UnkOpt_l5a5b98<CVector3D> dir;  // 0x8
     u8 pad_0x18[4];
     bool field_0x1c;
     u8 pad_0x1d[3];

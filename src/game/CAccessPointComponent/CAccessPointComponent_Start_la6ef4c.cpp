@@ -33,6 +33,7 @@
 #include "game/UnkTypedValue.h"
 #include "game/UnkUsableValue_b48.h"
 #include "game/sound/UnkSoundDesc.h"
+#include "game_s2/UnkKeyBody.h"
 #include "types.h"
 
 using base::global::CFilePathStrId;
@@ -84,14 +85,8 @@ struct UnkApTunable_la6ef4c {
     f32 field_0x44;
 };
 
-struct UnkApKey_la6ef4c {
-    u8 pad_0x0[0x30];
-    u32 id_lo;  // 0x30
-    u32 id_hi;  // 0x34
-};
-
 struct UnkApMapNode_la6ef4c {
-    const UnkApKey_la6ef4c* key;
+    const UnkKeyBody* key;
     CRntVector<CStrId> names;  // 0x8
     u8 pad_0x30[0x10];
     UnkApMapNode_la6ef4c* next;  // 0x40
@@ -106,10 +101,10 @@ struct UnkApMap_la6ef4c {
     UnkApMapNode_la6ef4c* head;
     UnkApMapNode_la6ef4c* tail;
 
-    UnkApMapNode_la6ef4c* Find(const UnkApKey_la6ef4c* key) {
+    UnkApMapNode_la6ef4c* Find(const UnkKeyBody* key) {
         if (!buckets.count)
             return nullptr;
-        UnkApMapNode_la6ef4c** bucket = (key->id_lo ^ key->id_hi) % buckets.capacity + buckets.data;
+        UnkApMapNode_la6ef4c** bucket = (key->field_0x30 ^ key->field_0x34) % buckets.capacity + buckets.data;
         if (!bucket)
             return nullptr;
         for (UnkApMapNode_la6ef4c* node = *bucket; node; node = node->next)
@@ -117,8 +112,8 @@ struct UnkApMap_la6ef4c {
                 return node;
         return nullptr;
     }
-    bool Contains(const UnkApKey_la6ef4c* key) { return Find(key) != nullptr; }
-    CRntVector<CStrId>& At(const UnkApKey_la6ef4c* key) { return Find(key)->names; }
+    bool Contains(const UnkKeyBody* key) { return Find(key) != nullptr; }
+    CRntVector<CStrId>& At(const UnkKeyBody* key) { return Find(key)->names; }
 };
 static_assert(sizeof(UnkApMap_la6ef4c) == 0x48, "layout");
 
@@ -173,7 +168,7 @@ struct UnkAccessPoint_la6ef4c {
     u8 pad_0x580[0x10];
     bool used;  // 0x590
     u8 pad_0x591[7];
-    const UnkApKey_la6ef4c* key;  // 0x598
+    const UnkKeyBody* key;        // 0x598
     UnkApMap_la6ef4c names;       // 0x5a0
     u8 pad_0x5e8[0x898 - 0x5e8];
     UnkLinkList_71007b0e04 doors;  // 0x898

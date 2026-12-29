@@ -1,11 +1,9 @@
+// build-flags: debug-info
 // libc++ std::sort helpers instantiated for a list of 8-byte entries (through its own iterator
 // class), ordered by a float key and then by id. The comparator has internal linkage, so
 // std::__sort inlines __insertion_sort_3 as the game's copy does.
 //
 // The swap assigns the two members in turn.
-//
-// std::__sort is one instruction off: in its partition loop the original advances the pointer and
-// then loads the key, where ours loads with a pre-indexed address. Same behaviour.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <algorithm>
 #include "../../game_s7/UnkIter.h"
@@ -57,7 +55,6 @@ template bool std::__insertion_sort_incomplete<C&, I>(I, I, C&);
 
 // extern "C", so the names stay plain.
 extern "C" {
-// NON_MATCHING(minor): one load in the partition loop, see the note at the top of the file.
 void fn_7100744000()
     __attribute__((alias("_ZNSt3__16__sortIRN12_GLOBAL__N_117UnkCmp_7100744000E7UnkIterI19UnkEntry_7100744000EEEvT0_S7_T_")));
 void fn_71007445c0()

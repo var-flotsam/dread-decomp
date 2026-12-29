@@ -5,24 +5,18 @@
 #include "base/math/Matrix44.h"
 #include "game/CAnimationComponent.h"
 #include "game/CChozoWarriorAIComponent.h"
+#include "game/UnkActor.h"
 #include "game/UnkSelf.h"
 #include "types.h"
 
 struct UnkAttack;
 
-struct UnkOwner {
-    u8 pad_0x0[0x38];
-    u8 field_0x38[1];
-    u8 pad_0x39[0x1e7];
-    UnkAttack* field_0x220;
-};
-
 struct UnkActorTarget;
 struct UnkActorTarget;
 
 void fn_7100498db8(UnkSelf* self) {
-    UnkOwner* owner = self->field_0x30;
-    UnkAttack* attack = owner->field_0x220;
+    UnkActor* owner = reinterpret_cast<UnkActor*>(self->field_0x30);
+    UnkAttack* attack = static_cast<UnkAttack*>(owner->field_0x220);
     if (attack) {
         bool negative = !(fn_710002614c(reinterpret_cast<const base::math::Matrix44*>(owner->field_0x38)).m[2] >= 0.0f);
         u32 first = negative ? 5 : 4;

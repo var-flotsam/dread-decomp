@@ -16,6 +16,7 @@
 #include "base/reflection/UnkReflCast.h"
 #include "game/CMeleeComponent.h"
 #include "game/QueryCollisionTreeForTransformedShapeOverlaps.h"
+#include "game/UnkBallHitRef_l5cf2e8.h"
 #include "game/UnkCollider.h"
 #include "game/UnkShapeFilter_590ac.h"
 #include "game/UnkTU2509.h"
@@ -471,20 +472,9 @@ template <u32 Offset>
 struct UnkWeakRefAt;
 struct UnkWeakTargetSlot_A5_b63;  // src/game/CMeleeComponent/CMeleeComponent_WeakSet_A5_b63.cpp
 
-struct UnkHitRef_597b4 {
-    UnkRefObject* ptr;
-    UnkHitRef_597b4() : ptr(nullptr) {}
-    ~UnkHitRef_597b4() {
-        if (UnkRefObject* p = ptr) {
-            if (--p->ref_count == 0)
-                p->vf_0x10();
-        }
-    }
-};
-
 struct UnkHit_597b4 {
-    UnkHitRef_597b4 object;
-    UnkHitRef_597b4 other;
+    UnkBallHitRef_l5cf2e8 object;
+    UnkBallHitRef_l5cf2e8 other;
     s32 id;
     u32 values[12];
     UnkHit_597b4() : id(-1), values() {}

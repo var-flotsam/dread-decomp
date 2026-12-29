@@ -7,25 +7,15 @@
 
 #include "../../game_aca57c/UnkBufferString.h"
 #include "base/UnkCollectionIter.h"
-#include "base/global/CRntString.h"
 #include "base/global/CStrId.h"
+#include "base/global/UnkMoveBuiltString.h"
 #include "base/global/UnkTwoStepStrId.h"
 #include "game/UnkBufferStringPool.h"
 #include "types.h"
 
-using base::global::CRntString;
 using base::global::StringPoolEntry;
 
 namespace {
-
-// A string moved by its move constructor (fn_710007eab4).
-struct UnkMovedString_lead260 {
-    u8 data[0x30];
-
-    UnkMovedString_lead260(UnkMovedString_lead260&& other) {
-        CRntString_MoveConstruct(reinterpret_cast<CRntString*>(this), reinterpret_cast<CRntString*>(&other));
-    }
-};
 
 struct UnkWords5_lead260 {
     u32 field_0x0[5];
@@ -41,7 +31,7 @@ struct UnkHalves3_lead260 {
 struct UnkRecordTail_lead260 {
     UnkWords5_lead260 field_0x0;
     u32 unk_0x14;
-    UnkMovedString_lead260 field_0x18;
+    UnkMoveBuiltString field_0x18;
     u32 field_0x48;
     u32 unk_0x4c;
     UnkWords3_lead260 field_0x50;
@@ -51,7 +41,7 @@ struct UnkRecordTail_lead260 {
     UnkHalves3_lead260 field_0xd0;
 
     UnkRecordTail_lead260(UnkRecordTail_lead260&& other)
-        : field_0x0(other.field_0x0), field_0x18(static_cast<UnkMovedString_lead260&&>(other.field_0x18)),
+        : field_0x0(other.field_0x0), field_0x18(static_cast<UnkMoveBuiltString&&>(other.field_0x18)),
           field_0x48(other.field_0x48), field_0x50(other.field_0x50), field_0x60(other.field_0x60),
           field_0xc8(other.field_0xc8), field_0xd0(other.field_0xd0) {}
 };

@@ -13,6 +13,7 @@
 #include "game/CUsableComponent.h"
 #include "game/CWaterPlatformUsableComponent.h"
 #include "game/UnkCollisionRecord.h"
+#include "game/UnkDropterMatrix_ovb0132.h"
 #include "game/UnkRenderManager.h"
 #include "game/UnkTU2702.h"
 #include "game/UnkTU315.h"
@@ -25,15 +26,6 @@ using base::global::CStrId;
 struct UnkSmBase_b60;
 
 // The platform's two collision object names (the second right after the first).
-
-struct UnkWaterPlatformXform_b0105 {
-    u8 pad_0x0[0xc];
-    f32 x;  // 0xc
-    u8 pad_0x10[0xc];
-    f32 y;  // 0x1c
-    u8 pad_0x20[0xc];
-    f32 z;  // 0x2c
-};
 
 struct UnkWaterPlatformShape_b0105 {
     void** vtable;
@@ -76,7 +68,7 @@ void fn_7100aa54c0(UnkWaterPlatformUsable_b0105* self) {
     auto* body = reinterpret_cast<UnkWaterPlatformCollider_b0105*>(
         fn_71008640a4(self->owner->collision, &g_unk_71727537e8[0]));
     auto* xform =
-        reinterpret_cast<UnkWaterPlatformXform_b0105* (*)(UnkWaterPlatformCollider_b0105*)>(body->vtable[0x70 / 8])(body);
+        reinterpret_cast<UnkDropterMatrix_ovb0132* (*)(UnkWaterPlatformCollider_b0105*)>(body->vtable[0x70 / 8])(body);
     self->position = base::math::Vector3(xform->x, xform->y, xform->z);
     UnkWaterPlatformShape_b0105* shape = body->shape;
     base::math::Vector3 size = reinterpret_cast<base::math::Vector3 (*)(UnkWaterPlatformShape_b0105*)>(shape->vtable[0x68 / 8])(shape);

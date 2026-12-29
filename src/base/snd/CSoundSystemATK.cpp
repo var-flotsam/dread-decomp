@@ -33,6 +33,7 @@
 #include "game/UnkPlayingHandle_ovb0074.h"
 #include "game/UnkSndChannelFade_l0ff4e4.h"
 #include "game/UnkSoundHandle_b46a1.h"
+#include "game/UnkStaticZero_71726b5354.h"
 #include "game/UnkTU101.h"
 #include "game/UnkTU104.h"
 #include "game/UnkTU27.h"
@@ -1039,17 +1040,13 @@ static_assert(sizeof(UnkSoundRegistryEntry) == 0x48, "UnkSoundRegistryEntry layo
 struct UnkRegistry_7100d92158;
 struct UnkEntry_7100d92158;
 
-// A word set to zero on first use (two of them, header statics).
-struct UnkZeroWord {
-    u32 value;
-    UnkZeroWord() { value = 0; }
-};
-inline UnkZeroWord& SoundZeroWordA() {
-    static UnkZeroWord s_word;
+// Two words set to zero on first use (header statics).
+inline UnkStaticZero_71726b5354& SoundZeroWordA() {
+    static UnkStaticZero_71726b5354 s_word;
     return s_word;
 }
-inline UnkZeroWord& SoundZeroWordB() {
-    static UnkZeroWord s_word;
+inline UnkStaticZero_71726b5354& SoundZeroWordB() {
+    static UnkStaticZero_71726b5354 s_word;
     return s_word;
 }
 

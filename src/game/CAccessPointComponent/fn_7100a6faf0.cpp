@@ -13,6 +13,7 @@
 #include "game/UnkGameManager.h"
 #include "game/UnkTU0.h"
 #include "game/UnkTU83.h"
+#include "game_s2/UnkKeyBody.h"
 #include "game_s2/WeakHandle.h"
 #include "types.h"
 #include "game/CAccessPointCommanderComponent.h"
@@ -68,14 +69,8 @@ struct UnkApTunable_la6faf0 {
 };
 struct UnkTunable;
 
-struct UnkApKey_la6faf0 {
-    u8 pad_0x0[0x30];
-    u32 id_lo;  // 0x30
-    u32 id_hi;  // 0x34
-};
-
 struct UnkApMapNode_la6faf0 {
-    const UnkApKey_la6faf0* key;
+    const UnkKeyBody* key;
     CRntVector<CStrId> names;  // 0x8
     u8 pad_0x30[0x10];
     UnkApMapNode_la6faf0* next;  // 0x40
@@ -90,10 +85,10 @@ struct UnkApMap_la6faf0 {
     UnkApMapNode_la6faf0* head;
     UnkApMapNode_la6faf0* tail;
 
-    UnkApMapNode_la6faf0* Find(const UnkApKey_la6faf0* key) {
+    UnkApMapNode_la6faf0* Find(const UnkKeyBody* key) {
         if (!buckets.count)
             return nullptr;
-        UnkApMapNode_la6faf0** bucket = (key->id_lo ^ key->id_hi) % buckets.capacity + buckets.data;
+        UnkApMapNode_la6faf0** bucket = (key->field_0x30 ^ key->field_0x34) % buckets.capacity + buckets.data;
         if (!bucket)
             return nullptr;
         for (UnkApMapNode_la6faf0* node = *bucket; node; node = node->next)
@@ -101,8 +96,8 @@ struct UnkApMap_la6faf0 {
                 return node;
         return nullptr;
     }
-    bool Contains(const UnkApKey_la6faf0* key) { return Find(key) != nullptr; }
-    CRntVector<CStrId>& At(const UnkApKey_la6faf0* key) { return Find(key)->names; }
+    bool Contains(const UnkKeyBody* key) { return Find(key) != nullptr; }
+    CRntVector<CStrId>& At(const UnkKeyBody* key) { return Find(key)->names; }
 };
 static_assert(sizeof(UnkApMap_la6faf0) == 0x48, "layout");
 
@@ -130,7 +125,7 @@ struct UnkAp_la6faf0 {
     u8 pad_0x0[0xe8];
     UnkApUserHandle_la6faf0* user;  // 0xe8
     u8 pad_0xf0[0x598 - 0xf0];
-    const UnkApKey_la6faf0* key;  // 0x598
+    const UnkKeyBody* key;        // 0x598
     UnkApMap_la6faf0 names;       // 0x5a0
     u8 pad_0x5e8[0x698 - 0x5e8];
     UnkApCharClass_la6faf0* char_class;  // 0x698

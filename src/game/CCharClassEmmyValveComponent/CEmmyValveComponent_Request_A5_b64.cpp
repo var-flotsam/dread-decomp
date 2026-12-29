@@ -16,6 +16,7 @@
 #include "game/UnkEmmyRegistry_b55.h"
 #include "game/UnkGameManager.h"
 #include "base/UnkCountedArray.h"
+#include "game/UnkSmMachine_b60.h"
 #include "game/UnkTU1730.h"
 #include "game/UnkTUProperty.h"
 #include "game/UnkUsableValue_b48.h"
@@ -24,48 +25,23 @@
 
 using base::global::CStrId;
 
-struct UnkSmState_A5v_b64 {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10(s32 previous);  // entered
-    virtual void vf_0x18(s32 next);      // left
-    u64 field_0x8;
-    u32 id;
-};
-
-struct UnkSmMachine_A5v_b64 {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10();
-    virtual void vf_0x18();
-    virtual void vf_0x20(UnkSmState_A5v_b64* previous, UnkSmState_A5v_b64* next);
-    virtual void vf_0x28(UnkSmState_A5v_b64* current, UnkSmState_A5v_b64* next);
-
-    u64 field_0x8;
-    UnkSmState_A5v_b64* current;
-    UnkSmState_A5v_b64* previous;
-    base::UnkCountedArray<UnkSmState_A5v_b64*, 16> states;
-    u32 pending;
-    bool busy;
-};
-
 template <u32 Offset>
 struct UnkSmOwner_A5v_b64 {
     u8 pad_0x0[Offset];
-    UnkSmMachine_A5v_b64 machine;
+    UnkSmMachine_b60 machine;
 };
 
-static inline bool FindState_A5v_b64(UnkSmMachine_A5v_b64* self, u32 id, UnkSmState_A5v_b64*& out) {
+static inline bool FindState_A5v_b64(UnkSmMachine_b60* self, u32 id, UnkSmState_b60*& out) {
     out = base::FindState(self->states, id);
     return out != nullptr;
 }
 
 // Switches to state `id` (the b59 "apply pending" body) and clears the pending id.
 template <u32 None>
-static inline void SwitchState_A5v_b64(UnkSmMachine_A5v_b64* self, u32 id, UnkSmState_A5v_b64* current) {
+static inline void SwitchState_A5v_b64(UnkSmMachine_b60* self, u32 id, UnkSmState_b60* current) {
     if (!current || current->id != id) {
-        UnkSmState_A5v_b64* found;
-        UnkSmState_A5v_b64* next;
+        UnkSmState_b60* found;
+        UnkSmState_b60* next;
         u32 enter;
         if (FindState_A5v_b64(self, id, found)) {
             next = found;
@@ -83,7 +59,7 @@ static inline void SwitchState_A5v_b64(UnkSmMachine_A5v_b64* self, u32 id, UnkSm
         self->previous = self->current;
         self->current = found;
         if (enter) {
-            typedef void (*EnteredFn)(UnkSmState_A5v_b64*, s32);
+            typedef void (*EnteredFn)(UnkSmState_b60*, s32);
             s32 previous_id = self->previous ? self->previous->id : None;
             EnteredFn entered = (*reinterpret_cast<EnteredFn**>(found))[2];
             entered(next, previous_id);
@@ -95,7 +71,7 @@ done:
 }
 
 template <u32 Last, u32 None>
-static inline void RequestState_A5v_b64(UnkSmMachine_A5v_b64* self, u32 id) {
+static inline void RequestState_A5v_b64(UnkSmMachine_b60* self, u32 id) {
     // Stored through a plain u32 pointer: the original rereads a state id the caller tested after this.
     u32* pending = &self->pending;
     *pending = id;
@@ -132,7 +108,7 @@ struct UnkEmmyValve_A5_b64 {
     u8 pad_0x0[0x30];
     UnkValveOwner_A5_b64* owner;
     u8 pad_0x38[0x40 - 0x38];
-    UnkSmMachine_A5v_b64 machine;
+    UnkSmMachine_b60 machine;
     u8 pad_0xf0[0x240 - 0xf0];
     UnkAnimationComponent* field_0x240;
     u8 pad_0x248[0x268 - 0x248];

@@ -11,6 +11,7 @@
 #include "base/snd/CSoundSystem.h"
 #include "base/snd/UnkSound.h"
 #include "game/CModelUpdaterComponent.h"
+#include "game/UnkActor.h"
 #include "game/UnkGameManagerIdTable.h"
 #include "base/snd/SoundSlot.h"
 #include "game/UnkTU101.h"
@@ -32,15 +33,6 @@ struct UnkPositionalUpdate_l14c068;
 struct UnkPositionalSoundComponent_l14c618;
 base::snd::SoundHandle fn_710114c618(UnkPositionalSoundComponent_l14c618* self, const CFilePathStrId& path, bool first);
 
-struct UnkSoundOwner_l14c068 {
-    u8 pad_0x0[0x44];
-    f32 x;  // 0x44
-    u8 pad_0x48[0xc];
-    f32 y;  // 0x54
-    u8 pad_0x58[0xc];
-    f32 z;  // 0x64
-};
-
 struct UnkSoundModelHost_l14c068 {
     u8 pad_0x0[0x228];
     void* model;  // 0x228
@@ -53,7 +45,7 @@ struct UnkSoundHolder_l14c068 {
 
 struct UnkPositionalUpdate_l14c068 {
     u8 pad_0x0[0x30];
-    UnkSoundOwner_l14c068* owner;  // 0x30
+    UnkActor* owner;  // 0x30
     u8 pad_0x38[0x8];
     u8 field_0x40[0x30];
     f32 near;      // 0x70
@@ -122,7 +114,9 @@ static inline const CRntString* PickPath(UnkPositionalUpdate_l14c068* self) {
 struct UnkVec_l14c068 {
     f32 x, y, z;
 };
-static inline UnkVec_l14c068 Position(const UnkSoundOwner_l14c068* owner) { return {owner->x, owner->y, owner->z}; }
+static inline UnkVec_l14c068 Position(const UnkActor* owner) {
+    return {owner->field_0x44, owner->field_0x54, owner->field_0x64};
+}
 inline f32 DistanceSq_l14c068(const UnkVec_l14c068& a, const base::math::Vector3& b) {
     f32 x = a.x - b.x;
     f32 y = a.y - b.y;
@@ -132,13 +126,13 @@ inline f32 DistanceSq_l14c068(const UnkVec_l14c068& a, const base::math::Vector3
 
 // Whether the listener is within the component's range of the owner, and the square of how far away it is.
 inline bool InRange_l14c068(UnkPositionalUpdate_l14c068* self, const base::math::Vector3& listener, f32* square) {
-    UnkSoundOwner_l14c068* owner = self->owner;
+    UnkActor* owner = self->owner;
     if (!owner)
         return false;
-    f32 x = owner->x;
+    f32 x = owner->field_0x44;
     if (fabsf(listener.x - x) > self->range * self->scaleX)
         return false;
-    f32 y = owner->y;
+    f32 y = owner->field_0x54;
     if (fabsf(listener.y - y) > self->range * self->scaleY)
         return false;
     *square = DistanceSq_l14c068(Position(owner), listener);
@@ -168,7 +162,8 @@ void fn_710114c068(UnkPositionalUpdate_l14c068* self, f32 dt) {
         if (loop) {
             if (sound) {
                 if (self->joint.data == &g_string_pool->empty) {
-                    base::math::Vector3 position(self->owner->x, self->owner->y, self->owner->z);
+                    base::math::Vector3 position(self->owner->field_0x44, self->owner->field_0x54,
+                                                   self->owner->field_0x64);
                     SetPosition_l14c068(self, position);
                 } else if (self->holder && self->holder->host && self->holder->host->model) {
                     base::math::Vector3 position(0.0f, 0.0f, 0.0f);
