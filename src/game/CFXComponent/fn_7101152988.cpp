@@ -1,4 +1,4 @@
-// CFXComponent's unit (tools/tu_map.py): creates the effect a description names, adds it to the component under
+// CFXComponent's unit (tools/tu_map.py): gets the FX object a description names, adds it to the component under
 // the description's name and sets it up (attachment, size, colour).
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
@@ -10,9 +10,9 @@
 #include "base/math/UnkZeroVector3.h"
 #include "game/CFXComponent.h"
 #include "game/UnkCreateComponent_l15439c.h"
-#include "game/UnkCreateEffect_l15439c.h"
 #include "game/UnkCreateOwner_l15439c.h"
 #include "game/UnkCreateScene_l15439c.h"
+#include "game/UnkFXObject_71011a9c2c.h"
 #include "game/UnkModelManager.h"
 #include "game/UnkTU132.h"
 #include "game/UnkTU2739.h"
@@ -32,7 +32,7 @@ struct UnkFXEffect_l152988 {
     UnkFXEffectVtable_l152988* vtable;
 };
 
-// What an entry keeps about its effect besides the effect itself.
+// What an entry keeps about its FX object besides the object itself.
 struct UnkFXEffectInfo_l152988 {
     bool visible;       // 0x0
     bool on;            // 0x1
@@ -129,15 +129,15 @@ static inline UnkModelManager* ModelManager() {
     return g_unk_71726b0cd8;
 }
 
-// Whether the description names an effect file.
+// Whether the path is not the empty one.
 static inline bool HasPath(CFilePathStrId path) {
     return path.data != &g_file_path_pool->empty;
 }
 
-// Has the model manager load the effect at `id` and gives it the component's size.
-static inline UnkCreateEffect_l15439c* NewEffect(UnkCreateComponent_l15439c* self, CFilePathStrId path) {
-    UnkCreateEffect_l15439c* effect =
-        reinterpret_cast<UnkCreateEffect_l15439c*>(fn_71011a9c2c(ModelManager(), 8, &path, self->field_0x40, 1));
+// Has the model manager load the FX object at `path` and gives it the component's size.
+static inline UnkFXObject_71011a9c2c* NewEffect(UnkCreateComponent_l15439c* self, CFilePathStrId path) {
+    UnkFXObject_71011a9c2c* effect =
+        reinterpret_cast<UnkFXObject_71011a9c2c*>(fn_71011a9c2c(ModelManager(), 8, &path, self->field_0x40, 1));
     if (effect) {
         effect->vtable->vf_0x90(effect, 0);
         effect->vtable->vf_0x98(effect, 1.0f);
@@ -171,7 +171,7 @@ void fn_710115439c(UnkCreateComponent_l15439c* self, UnkCreateDesc_l15439c* desc
         return;
     if (!HasPath(desc->path))
         return;
-    UnkCreateEffect_l15439c* effect = NewEffect(self, desc->path);
+    UnkFXObject_71011a9c2c* effect = NewEffect(self, desc->path);
     if (!effect)
         return;
 

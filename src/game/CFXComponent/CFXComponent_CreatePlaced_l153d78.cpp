@@ -1,4 +1,4 @@
-// CFXComponent's unit (tools/tu_map.py unit 2712): creates the effect a description names at its place on the
+// CFXComponent's unit (tools/tu_map.py unit 2712): gets the FX object a description names, places it on the
 // owner, adds it to the component under the description's name, sizes it and starts it.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CFilePathStrId.h"
@@ -7,9 +7,9 @@
 #include "base/math/Vector3.h"
 #include "game/CFXComponent.h"
 #include "game/UnkCreateComponent_l15439c.h"
-#include "game/UnkCreateEffect_l15439c.h"
 #include "game/UnkCreateOwner_l15439c.h"
 #include "game/UnkCreateScene_l15439c.h"
+#include "game/UnkFXObject_71011a9c2c.h"
 #include "game/UnkModelManager.h"
 #include "game/UnkTU132.h"
 #include "game/UnkTU2739.h"
@@ -20,7 +20,7 @@ using base::global::CStrId;
 using base::math::CVector3D;
 using base::math::Vector3;
 
-// The effect to create.
+// The FX object to get.
 struct UnkPlacedEffectDesc_l153d78 {
     u8 pad_0x0[0x10];
     CStrId name;          // 0x10
@@ -47,10 +47,10 @@ static inline UnkModelManager* ModelManager() {
     return g_unk_71726b0cd8;
 }
 
-// Has the model manager load the effect at `path` and gives it the component's size.
-static inline UnkCreateEffect_l15439c* NewEffect(UnkCreateComponent_l15439c* self, u32 id, const CFilePathStrId& path) {
-    UnkCreateEffect_l15439c* effect =
-        reinterpret_cast<UnkCreateEffect_l15439c*>(fn_71011a9c2c(ModelManager(), id, &path, self->field_0x40, 1));
+// Has the model manager load the FX object at `path` and gives it the component's size.
+static inline UnkFXObject_71011a9c2c* NewEffect(UnkCreateComponent_l15439c* self, u32 id, const CFilePathStrId& path) {
+    UnkFXObject_71011a9c2c* effect =
+        reinterpret_cast<UnkFXObject_71011a9c2c*>(fn_71011a9c2c(ModelManager(), id, &path, self->field_0x40, 1));
     if (effect) {
         effect->vtable->vf_0x90(effect, 0);
         effect->vtable->vf_0x98(effect, 1.0f);
@@ -70,13 +70,13 @@ static inline CVector3D Copy(const CVector3D& v) {
     return v;
 }
 
-static inline void Place(UnkCreateComponent_l15439c* self, UnkCreateEffect_l15439c* effect, u32 part, Vector3 offset,
+static inline void Place(UnkCreateComponent_l15439c* self, UnkFXObject_71011a9c2c* effect, u32 part, Vector3 offset,
                          Vector3 rotation, const char* anchor) {
     fn_7101154024(self, effect, part, reinterpret_cast<const CVector3D&>(offset),
                   reinterpret_cast<const CVector3D&>(rotation), anchor);
 }
 
-static inline void PlaceAt(UnkCreateComponent_l15439c* self, UnkCreateEffect_l15439c* effect, u32 part,
+static inline void PlaceAt(UnkCreateComponent_l15439c* self, UnkFXObject_71011a9c2c* effect, u32 part,
                            const CStrId& place, Vector3 offset, Vector3 rotation, const char* anchor) {
     fn_710115217c(self, effect, 0, part, &place, reinterpret_cast<const CVector3D&>(offset),
                   reinterpret_cast<const CVector3D&>(rotation), const_cast<char*>(anchor));
@@ -89,7 +89,7 @@ void fn_7101153d78(UnkCreateComponent_l15439c* self, UnkPlacedEffectDesc_l153d78
     if (path.data == &g_file_path_pool->empty)
         return;
 
-    UnkCreateEffect_l15439c* effect = NewEffect(self, desc->id, path);
+    UnkFXObject_71011a9c2c* effect = NewEffect(self, desc->id, path);
     if (effect) {
         const Vector3 offset = desc->offset;
         const Vector3 rotation = desc->rotation;

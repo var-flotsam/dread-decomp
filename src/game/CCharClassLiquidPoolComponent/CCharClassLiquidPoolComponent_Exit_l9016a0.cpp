@@ -17,7 +17,7 @@ struct UnkDamageTrigger_b0119;
 void fn_7100a45cf0(UnkDamageTrigger_b0119* self, void* arg);
 
 // As src/game/CCharClassLiquidPoolComponent/CCharClassLiquidPoolComponent_Pool_ovb0075.cpp declares them.
-struct UnkLiquidPoolEnter_ovb0075;
+struct UnkLiquidPoolComponent_ovb0075;
 struct UnkLiquidPoolActor_ovb0075;
 struct UnkLiquidPoolMover_ovb0075;
 struct UnkLiquidPoolActorPart_ovb0075;
@@ -100,7 +100,7 @@ void fn_71009016a0(UnkLiquidPoolExit_l9016a0* self, UnkLiquidPoolActor_l9016a0* 
     if (mover) {
         mover->vf_0x2e8(pos, self->vf_0x258(), self->field_0xc08);
         self->SetRatio(&pos->x, 1, true);
-        fn_71009014a8(reinterpret_cast<UnkLiquidPoolEnter_ovb0075*>(self), *pos);
+        fn_71009014a8(reinterpret_cast<UnkLiquidPoolComponent_ovb0075*>(self), *pos);
     } else if (UnkLiquidPoolAI_l9016a0* ai = actor->ai) {
         if (ai->vf_0x638())
             fn_71010ff50c(reinterpret_cast<UnkLiquidPoolActorPart_ovb0075*>(ai), true, self->vf_0x258());
