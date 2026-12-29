@@ -2,8 +2,7 @@
 // functions are src/game_lo/fn_7100286624.cpp, the destructor, and fn_7100286798.cpp, which binds
 // the actor): a navigation query of an actor, from a start point to a goal on the navigation mesh.
 // fn_7100286c8c resolves both points' cells and collects the goal cell's sides that can be reached
-// (asking the actor's component first, then the mesh near the goal). The navmesh types repeat the
-// ones of src/game/navmesh/CNavMesh.cpp (the same definitions).
+// (asking the actor's component first, then the mesh near the goal).
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
@@ -11,14 +10,13 @@
 #include "base/global/CStrId.h"
 #include "base/math/CVector.h"
 #include "game/UnkNavActor.h"
-#include "game/UnkNavCallback.h"
 #include "game/UnkNavCallbackCopy.h"
 #include "game/UnkNavComponent.h"
 #include "game/UnkNavComponentVtbl.h"
-#include "game/UnkNavMeshCallback.h"
 #include "game/UnkNavMeshHit.h"
 #include "game/UnkNavMeshHits.h"
 #include "game/UnkNavMeshManager.h"
+#include "game/UnkNavQuery.h"
 #include "game/UnkTU2702.h"
 #include "game/UnkTU362.h"
 #include "game/navmesh/CNavMesh.h"
@@ -28,10 +26,6 @@ using base::global::CStrId;
 using base::math::CVector2D;
 
 struct UnkDirectionFilter;     // src/game/UnkDirectionFilter.cpp
-struct UnkNavMeshSideSegment;  // src/game/navmesh/CNavMesh.cpp
-
-using UnkNavSideFilter = UnkNavMeshCallback<bool, u16, u8, void*, void*, u64, u32, u32>;
-using UnkNavSideVerdict = UnkNavMeshCallback<s32, UnkNavMeshSideSegment*>;
 
 bool fn_710027dab8(UnkNavMesh* mesh, const CVector2D* point, u16 cell, u32 flags, u64 filter_arg, u32 filter_arg2,
                    u32 filter_arg3, const UnkNavSideFilter& filter, UnkNavMeshHits* out);
@@ -41,7 +35,6 @@ bool fn_710027bbf0(UnkNavMesh* mesh, const CVector2D* point, u32 flags, u64 filt
 
 // The navigation component of the actor (+0x240): its sides for a goal cell (vf_0x548), and the
 // result handed back (vf_0x550).
-struct UnkNavQuery;
 struct UnkNavComponent;
 
 // What fn_710110c3d8 returns for the component: its smart-link group name at +0x30.
@@ -49,42 +42,6 @@ struct UnkNavGroupInfo {
     u8 pad_0x0[0x30];
     CStrId name;
 };
-
-struct UnkNavQuery {
-    UnkNavCallback field_0x0;
-    UnkNavSideFilter filter;
-    UnkNavCallback field_0x20;
-    UnkNavCallback field_0x30;
-    UnkNavSideVerdict verdict;
-    UnkNavActor* actor;
-    u8 pad_0x58[0x8];
-    u32 flags;
-    u8 pad_0x64[0x4];
-    u32 field_0x68;
-    u32 field_0x6c;
-    CVector2D start;
-    s16 start_cell;
-    u8 pad_0x7a[0x6];
-    bool enabled;
-    u8 pad_0x81[0x3];
-    CVector2D goal;
-    u16 goal_cell;
-    u8 pad_0x8e[0x2];
-    UnkNavMeshHits hits;  // up to 16
-    u8 items[0xc0];
-    u8 pad_0x154[0x4];
-    u8 field_0x158;
-    u8 pad_0x159[0x7];
-    u8 direction[0x28];  // UnkDirectionFilter
-    void* group;  // +0x188
-    u64 field_0x190;
-    void* field_0x198;
-    u8 pad_0x1a0[0x18];
-};
-static_assert(__builtin_offsetof(UnkNavQuery, actor) == 0x50, "UnkNavQuery placeholder layout");
-static_assert(__builtin_offsetof(UnkNavQuery, hits) == 0x90, "UnkNavQuery placeholder layout");
-static_assert(__builtin_offsetof(UnkNavQuery, field_0x158) == 0x158, "UnkNavQuery placeholder layout");
-static_assert(__builtin_offsetof(UnkNavQuery, group) == 0x188, "UnkNavQuery placeholder layout");
 
 static inline UnkNavMeshManager* UnkNavManager() {
     if (!g_unk_71726a4510) {
@@ -96,11 +53,11 @@ static inline UnkNavMeshManager* UnkNavManager() {
 }
 
 // Updates the query on `mesh`: the cells of the start and goal points (when not known yet), the
-// actor's smart-link group (its component's, else "SP_Emmy"), and, when the query is enabled and
-// has no sides yet, the goal cell's sides: from the component (vf_0x548), else from the goal cell,
+// actor's smart-link group (its component's, else "SP_Emmy"), and, when +0x80 is set and there
+// are no sides yet, the goal cell's sides: from the component (vf_0x548), else from the goal cell,
 // else from the side nearest the goal (flooding the cells around it, then through the tree) and
 // the sides of the cells found. The component is told the result (vf_0x550). The actor is read
-// without a check once the query is enabled, as in the game.
+// without a check once +0x80 is found set, as in the game.
 // NON_MATCHING(minor): register allocation and stack slots (the original keeps the "SP_Emmy" id
 // and the first callback copy in separate slots and allocates the loop's registers differently);
 // the same calls with the same arguments in the same order.
@@ -118,7 +75,7 @@ void fn_7100286c8c(UnkNavQuery* self, UnkNavMesh* mesh) {
         CStrId name("SP_Emmy", true);
         self->group = fn_7100ec13cc(manager, &name);
     }
-    if (!self->enabled)
+    if (!self->field_0x80)
         return;
     u16 cell = self->goal_cell;
     if (cell == 0xffff) {
@@ -138,16 +95,16 @@ void fn_7100286c8c(UnkNavQuery* self, UnkNavMesh* mesh) {
                 UnkNavMesh* nav = UnkNavManager()->navmesh;
                 UnkNavCallbackCopy a(self->field_0x0);
                 UnkNavCallbackCopy b(self->filter);
-                UnkNavCallbackCopy c(self->verdict);
+                UnkNavCallbackCopy c(self->field_0x40);
                 fn_710027bbf0(nav, &self->goal, self->flags, self->field_0x190, self->field_0x6c, self->field_0x68,
                               direction, &self->hits, &a, &b, &c, 1000.0f, 400.0f, 700.0f, 700.0f);
                 if (self->hits.count == 0) {
                     UnkNavMesh* nav2 = UnkNavManager()->navmesh;
                     UnkNavCallbackCopy filter(self->filter);
-                    UnkNavCallbackCopy verdict(self->verdict);
+                    UnkNavCallbackCopy verdict(self->field_0x40);
                     fn_710027b780(nav2, &self->goal, self->flags, self->field_0x190, self->field_0x6c, self->field_0x68,
                                   direction, &self->hits, filter.As<UnkNavSideFilter>(),
-                                  verdict.As<UnkNavSideVerdict>());
+                                  verdict.As<UnkNavSegmentCallback>());
                     if (self->hits.count == 0)
                         goto done;
                 }

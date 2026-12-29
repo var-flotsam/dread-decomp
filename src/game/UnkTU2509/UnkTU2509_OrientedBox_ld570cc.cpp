@@ -2,6 +2,7 @@
 // transform. A hit is offered to the shape's filter, then reported to the sink at the shape's depth.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/spatial/COBox2D.h"
+#include "game/UnkIdSweepContact.h"
 #include "game/UnkPlacement2D.h"
 #include "game/UnkSweepContact.h"
 #include "game/UnkSweepSinkOf.h"
@@ -29,25 +30,10 @@ inline Vec3_d56604 Add(const Vec3_d56604& a, const Vec3_d56604& b) {
     return Vec3_d56604(a.x + b.x, a.y + b.y, a.z + b.z);
 }
 
-// What the sink receives: which part of the shape (-1: all of it), the contact and its flags.
-struct UnkSweepHit_d570cc {
-    s32 id;
-    Vec3_d56604 point;
-    Vec3_d56604 normal_a;
-    Vec3_d56604 normal_b;
-    f32 param;
-    u32 flags;
-
-    UnkSweepHit_d570cc(s32 id_, const Vec3_d56604& point_, const UnkSweepContact& c, u32 flags_)
-        : id(id_), point(point_), normal_a(c.normal_a), normal_b(c.normal_b), param(c.param), flags(flags_) {}
-    UnkSweepHit_d570cc(const UnkSweepHit_d570cc& o)
-        : id(o.id), point(o.point), normal_a(o.normal_a), normal_b(o.normal_b), param(o.param), flags(o.flags) {}
-};
-
 // The contact reported to the sink at `point`, for the whole shape.
 static inline UnkFlags_d56604 Report_d570cc(void* sink, const Vec3_d56604& point, const UnkSweepContact& contact) {
-    UnkFlags_d56604 reply = static_cast<UnkSweepSinkOf<UnkSweepHit_d570cc>*>(sink)->vf_0x10(
-        UnkSweepHit_d570cc(-1, point, contact, contact.flags | 8));
+    UnkFlags_d56604 reply = static_cast<UnkSweepSinkOf<UnkIdSweepContact>*>(sink)->vf_0x10(
+        UnkIdSweepContact(-1, point, contact, contact.flags | 8));
     return reply;
 }
 

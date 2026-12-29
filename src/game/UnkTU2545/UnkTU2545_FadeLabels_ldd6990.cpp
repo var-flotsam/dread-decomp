@@ -1,9 +1,8 @@
 // Unit 2545 (tools/tu_map.py): polls for a skip and, unless the step is to be passed over (field_0xbc),
 // fades the panel's labels in over half a second, then (or when skipped) moves to state 8.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
-#include "base/StateMachine.h"
 #include "game/UnkGuiDisplayObject.h"
-#include "base/UnkCountedArray.h"
+#include "game/UnkStateMachine_7100dd6990.h"
 #include "game/UnkTU2545.h"
 #include "game/UnkTU2747.h"
 #include "types.h"
@@ -11,47 +10,7 @@
 struct UnkPanel_b0277;
 using UnkGuiObj = UnkGuiDisplayObject;
 
-struct UnkFlowMachine_ldd6990 {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10();
-    virtual void vf_0x18();
-    virtual void vf_0x20(base::State* previous, base::State* next);  // after entering
-    virtual void vf_0x28(base::State* current, base::State* next);   // after leaving
-
-    u64 field_0x8;
-    base::State* current;
-    base::State* previous;
-    base::UnkCountedArray<base::State*, 16> states;
-    s32 pending;
-    bool busy;
-
-    static const s32 kNoState = 9;
-
-    base::State* FindState(s32 id) { return base::FindState(states, id); }
-
-    void RequestState(s32 id) {
-        pending = id;
-        if (busy)
-            return;
-        base::State* cur = current;
-        if (!cur || cur->id != id) {
-            if (base::State* next = FindState(id)) {
-                if (cur) {
-                    cur->OnLeave(id);
-                    vf_0x28(current, next);
-                }
-                previous = current;
-                current = next;
-                next->OnEnter(previous ? previous->id : kNoState);
-                vf_0x20(previous, next);
-            }
-        }
-        pending = kNoState;
-    }
-};
-
-struct UnkFlow_ldd6990 : UnkFlowMachine_ldd6990 {
+struct UnkFlow_ldd6990 : UnkStateMachine_7100dd6990 {
     u32 field_0xac;
     f32 time;
     u8 pad_0xb4[0xbc - 0xb4];
@@ -68,7 +27,6 @@ struct UnkFlow_ldd6990 : UnkFlowMachine_ldd6990 {
 };
 static_assert(__builtin_offsetof(UnkFlow_ldd6990, time) == 0xb0, "layout");
 static_assert(__builtin_offsetof(UnkFlow_ldd6990, skip) == 0x269, "layout");
-static_assert(__builtin_offsetof(UnkFlowMachine_ldd6990, pending) == 0xa4, "layout");
 
 static inline f32 Clamp01(f32 v) {
     return v <= 0.0f ? 0.0f : (!(v >= 1.0f) ? v : 1.0f);

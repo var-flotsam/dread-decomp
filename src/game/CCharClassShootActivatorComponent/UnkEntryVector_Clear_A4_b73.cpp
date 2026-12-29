@@ -10,32 +10,12 @@
 #include "game/CBeamBoxComponent.h"
 #include "game/CCentralUnitAIComponent.h"
 #include "game/CCharClassShootActivatorComponent.h"
+#include "game/UnkElement_7101a33fa0.h"
 #include "game/UnkTU341.h"
 #include "types.h"
 
-
-struct UnkClearEntry_A4_b73 {
-    void* vtable;
-    ErasedValueVector list;  // 0x8
-    u32 field_0x30;
-    base::CountedRef owner;  // 0x38
-    base::global::CStrId id;   // 0x40
-
-    inline void Destroy() {
-        id.Reset();
-        vtable = reinterpret_cast<char*>(g_unk_7101a33fa0) + 0x10;
-        if (base::RefCounted* p = owner.ptr) {
-            if (--p->ref_count == 0)
-                p->Delete();
-        }
-        vtable = reinterpret_cast<char*>(g_unk_7101a20998) + 0x10;
-        reinterpret_cast<OwnedErasedValueVector*>(&list)->~OwnedErasedValueVector();
-    }
-};
-static_assert(sizeof(UnkClearEntry_A4_b73) == 0x48, "layout");
-
 struct UnkClearVector_A4_b73 {
-    UnkClearEntry_A4_b73* data;
+    UnkElement_7101a33fa0* data;
     u32 count;
     u32 capacity;
     u32 step;

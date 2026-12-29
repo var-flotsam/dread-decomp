@@ -6,18 +6,16 @@
 #include "base/UnkTunableLine.h"
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"
-#include "base/global/StringPool.h"
 #include "base/reflection/CClass.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/CPlayerInfo.h"
+#include "game/UnkBuiltId.h"
 #include "game/UnkGameManager.h"
 #include "types.h"
 
 using base::global::CRntString;
 using base::global::CStrId;
-using base::global::StringPoolEntry;
-using base::global::StringPool;
 using base::reflection::ReflectedObject;
 
 namespace base::math { struct Vector3; }
@@ -50,27 +48,6 @@ struct UnkLavaPoolEnter_l8fc90c {
     UnkLavaPoolActor_l8fc90c* owner;  // 0x30
 };
 
-// A string id built from a string's text, out of line (fn_7100000850).
-struct UnkTextStrId_l8fc90c {
-    StringPoolEntry* data;
-
-    explicit UnkTextStrId_l8fc90c(const CRntString& text) {
-        CStrId_ConstructFromRntString(reinterpret_cast<base::global::StrIdBase*>(this), text, true);
-    }
-    ~UnkTextStrId_l8fc90c() {
-        if (StringPool* pool = g_string_pool) {
-            if (data && data != &pool->empty) {
-                --data->ref_count;
-                if (data->ref_count == 0) {
-                    StringPool_Release(pool, data);
-                    pool = g_string_pool;
-                }
-            }
-            data = &pool->empty;
-        }
-    }
-};
-
 static inline UnkLavaPoolCharClass_l8fc90c* CharClass(ReflectedObject* obj) {
     if (!obj)
         return nullptr;
@@ -87,7 +64,7 @@ void fn_71008fc90c(UnkLavaPoolEnter_l8fc90c* self, UnkLavaPoolActor_l8fc90c* act
     UnkTunableLine key(self->owner->ResourceName());
     CRntString_Append(key.Str(), &actor->ResourceName());
     {
-        UnkTextStrId_l8fc90c id(*key.Str());
+        UnkBuiltId id(*key.Str());
         fn_7100f0ecf4(info, reinterpret_cast<const CStrId*>(&id));
     }
     fn_7100f0e98c(info, CharClass(self->owner->char_class)->field_0x98, &self->owner->resource, &actor->resource);

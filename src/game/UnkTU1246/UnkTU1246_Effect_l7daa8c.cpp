@@ -8,34 +8,12 @@
 #include "game/UnkTU1246.h"
 #include "game/UnkTU2523.h"
 #include "game/UnkTU53.h"
+#include "reflected/CEvacuationCountDown/CTunableEvacuationCountDown.h"
 #include "types.h"
 
 using base::global::CFilePathStrId;
 using base::global::StringPool;
 using base::global::StringPoolEntry;
-
-struct UnkCountDownTunables_ovb0259 {
-    u8 pad_0x0[0x24];
-    f32 field_0x24;
-    f32 field_0x28;
-    u8 pad_0x2c[0x4];
-    base::global::CStrId curve_0x30;
-    f32 total;  // 0x38
-    f32 field_0x3c;
-    f32 field_0x40;
-    u8 pad_0x44[0x4];
-    base::global::CStrId curve_0x48;
-    f32 stage_0x50;
-    f32 stage_0x54;
-    f32 stage_0x58;
-    s32 first;   // 0x5c
-    s32 second;  // 0x60
-    s32 third;   // 0x64
-    u8 pad_0x68[0x30];
-    f32 field_0x98;
-    f32 field_0x9c;
-    base::global::CStrId curve_0xa0;
-};
 
 // The effect's file.
 extern CFilePathStrId g_unk_717271e938 __attribute__((visibility("hidden")));
@@ -120,11 +98,11 @@ struct UnkCountDown_ovb0259;
 
 void fn_71007daa8c(UnkCountDown_ovb0259* countdown) {
     auto* self = reinterpret_cast<UnkCountDown_l7daa8c*>(countdown);
-    UnkCountDownTunables_ovb0259* t = &g_tunable_evacuation_count_down;
-    f32 share = self->elapsed / t->total;
+    auto* t = reinterpret_cast<CEvacuationCountDown::CTunableEvacuationCountDown*>(&g_tunable_evacuation_count_down);
+    f32 share = self->elapsed / t->fEscapeSequenceMaxTime;
     share = !(share <= 0.0f) ? (!(share >= 1.0f) ? share : 1.0f) : 0.0f;
-    f32 shaped = fn_7100076020(share, t->curve_0x30.Text());
-    f32 value = Lerp(t->field_0x24, t->field_0x28, shaped);
+    f32 shaped = fn_7100076020(share, t->sRumbleEasingFunction.Text());
+    f32 value = Lerp(t->fRumbleMinGain, t->fRumbleMaxGain, shaped);
     if (UnkUnit50Value_b65a1* object = self->effect.Get()) {
         fn_7100072428(object, false, value, 0.2f);
         return;
