@@ -3,13 +3,13 @@
 // tile's state, then stores the "FakeHusks" flag there unless the blackboard is locked.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntString.h"
-#include "base/global/CStrId.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "game/CAbilityShinespark.h"
 #include "game/CBlackboard.h"
 #include "game/CBreakableTileGroup.h"
 #include "game/CBreakableTileGroupComponent.h"
 #include "game/CScenario.h"
+#include "game/UnkGameBlackboard.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTUProperty.h"
 #include "game/UnkTypedValue.h"
@@ -18,14 +18,8 @@
 #include "../../game_aca57c/UnkBufferString.h"
 
 using base::global::CRntString;
-using base::global::CStrId;
 
 struct UnkEntryInfo;
-
-struct UnkTileGroupValue_l759b34 {
-    CStrId id;
-    u64 field_0x8;
-};
 
 struct UnkTileGroupComponent_l759b34 {
     u8 pad_0x0[0x4c];
@@ -33,12 +27,12 @@ struct UnkTileGroupComponent_l759b34 {
     u8 pad_0x4d[0xa0 - 0x4d];
     void* group;  // 0xa0
     u8 pad_0xa8[0xd0 - 0xa8];
-    UnkTileGroupValue_l759b34* values;  // 0xd0
+    CGameBBPropID* values;              // 0xd0
     u64* keys;                          // 0xd8
     u32 count;                          // 0xe0
 
     // The value stored under `property`'s name (one past the end when there is none).
-    UnkTileGroupValue_l759b34* Find(const UnkProperty& property) {
+    CGameBBPropID* Find(const UnkProperty& property) {
         u64 index = 0;
         u32 n = count;
         if (n) {
@@ -91,6 +85,6 @@ void CBreakableTileGroupComponent_ReadTileStatesAndWriteFakeHusks(UnkTileGroupCo
             }
         }
     }
-    UnkTileGroupValue_l759b34* husks = self->Find(g_unk_7172711560);
+    CGameBBPropID* husks = self->Find(g_unk_7172711560);
     SetSectionBool(blackboard, section, reinterpret_cast<UnkPropertyName*>(&husks->id), &self->fake_husks);
 }

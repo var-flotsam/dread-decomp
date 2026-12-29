@@ -17,6 +17,7 @@
 #include "game/CScenario.h"
 #include "game/UnkBreakablePart.h"
 #include "game/UnkBreakableTarget.h"
+#include "game/UnkGameBlackboard.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTU365.h"
 #include "game/UnkTUProperty.h"
@@ -70,11 +71,6 @@ struct UnkTileEvent_l759db8 {
     s32 kind;  // 0xc
 };
 
-struct UnkTileGroupValue_l759db8 {
-    CStrId id;
-    u64 field_0x8;
-};
-
 struct UnkTileGroupComponent_l759db8 {
     u8 pad_0x0[0x50];
     UnkTileArea_l759db8* areas;  // 0x50
@@ -82,11 +78,11 @@ struct UnkTileGroupComponent_l759db8 {
     u8 pad_0x5c[0xa0 - 0x5c];
     UnkTileGroup_l759db8* group;  // 0xa0
     u8 pad_0xa8[0xd0 - 0xa8];
-    UnkTileGroupValue_l759db8* values;  // 0xd0
+    CGameBBPropID* values;              // 0xd0
     u64* keys;                          // 0xd8
     u32 count;                          // 0xe0
 
-    UnkTileGroupValue_l759db8* Find(const UnkProperty& property) {
+    CGameBBPropID* Find(const UnkProperty& property) {
         u64 index = 0;
         u32 n = count;
         if (n) {
@@ -110,7 +106,7 @@ static void StoreTileStates(UnkTileGroupComponent_l759db8* self, void* states) {
     UnkGameManager* manager = g_unk_7101d47310;
     CBlackboard* blackboard = &manager->field_0x968;
     CStrId section_id = fn_71011a2fbc(manager->field_0x608);
-    UnkTileGroupValue_l759db8* value = self->Find(g_unk_7172711538);
+    CGameBBPropID* value = self->Find(g_unk_7172711538);
     if (CBlackboard::CSection* section = fn_71010472e0(blackboard, section_id)) {
         if (!blackboard->field_0xe8) {
             UnkTypedValue typed;

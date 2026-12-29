@@ -4,6 +4,7 @@
 // stores fn_710112bf20's string id in the manager's name member at +0x2230.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
+#include "base/reflection/CClass.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/CLifeComponent.h"
@@ -14,12 +15,6 @@
 #include "types.h"
 
 using base::global::CStrId;
-using base::reflection::CClass;
-
-struct UnkActor_3ad8e4 {
-    void** vtable;
-    const CClass* vf_0x0() { return reinterpret_cast<const CClass* (*)(UnkActor_3ad8e4*)>(vtable[0])(this); }
-};
 
 struct UnkFlagObject {
     u8 pad_0x0[0x50c];
@@ -39,7 +34,7 @@ struct UnkLifeHolderView_3ad8e4 {
 
 struct UnkOwner_71003ad8e4 {
     u8 pad_0x0[0x28];
-    UnkActor_3ad8e4* field_0x28;
+    base::reflection::ReflectedObject* field_0x28;
     u8 pad_0x30[0x188];
     UnkLifeHolderView_3ad8e4* field_0x1b8;
 };
@@ -54,12 +49,12 @@ struct UnkSelf_71003ad8e4 {
 void fn_71003ad8e4(UnkSelf_71003ad8e4* self) {
     if (self->field_0x14908->field_0x50c)
         return;
-    UnkActor_3ad8e4* actor = self->field_0x30->field_0x28;
-    if (actor && fn_710009d50c(actor->vf_0x0(), fn_71011abbd4())) {
+    base::reflection::ReflectedObject* actor = self->field_0x30->field_0x28;
+    if (actor && fn_710009d50c(actor->refl_GetDynamicClass(), fn_71011abbd4())) {
         UnkGameManager* manager = g_unk_7101d47310;
-        UnkActor_3ad8e4* object = self->field_0x30->field_0x28;
+        base::reflection::ReflectedObject* object = self->field_0x30->field_0x28;
         CCharClass* cast = nullptr;
-        if (object && fn_710009d50c(object->vf_0x0(), fn_71011abbd4()))
+        if (object && fn_710009d50c(object->refl_GetDynamicClass(), fn_71011abbd4()))
             cast = reinterpret_cast<CCharClass*>(object);
         fn_7100df5cec(manager, &cast->name);
     }

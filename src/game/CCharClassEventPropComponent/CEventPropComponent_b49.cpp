@@ -8,21 +8,17 @@
 #include "game/CBlackboard.h"
 #include "game/CCharClassEventPropComponent.h"
 #include "game/CScenario.h"
+#include "game/UnkGameBlackboard.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTUProperty.h"
 #include "types.h"
 
 using base::global::CStrId;
 
-struct UnkEventPropValue_b49 {
-    CStrId id;
-    u64 field_0x8;
-};
-
 struct UnkEventProp_b49 {
     void** vtable;
     u8 pad_0x8[0x48];
-    UnkEventPropValue_b49* values;
+    CGameBBPropID* values;
     u64* keys;
     u32 count;
     u8 pad_0x64[0x14];
@@ -42,7 +38,7 @@ struct UnkEventProp_b49 {
                     break;
             }
         }
-        UnkEventPropValue_b49* v = values;
+        CGameBBPropID* v = values;
         if (CBlackboard::CSection* section = fn_7101047270(blackboard, section_id))
             fn_710006d11c(section, &v[index].id, out);
     }

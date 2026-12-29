@@ -8,6 +8,7 @@
 #include "base/UnkHashStream.h"
 #include "base/animation/CBlendSpaceResource.h"
 #include "base/global/CRntFile.h"
+#include "base/reflection/CClass.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "base/reflection/UnkReflCast.h"
@@ -81,24 +82,15 @@ static inline const base::reflection::CType* ComponentDefType() {
     return reinterpret_cast<const base::reflection::CType*>(g_unk_71726a00e8);
 }
 
-// A registered class as a factory: the instance size at +0x18 and its constructor at +0x28.
-struct UnkDefFactory_b0129 {
-    u8 pad_0x0[0x18];
-    u64 size;
-    u8 pad_0x20[0x8];
-    void (*construct)(void* object);
-};
-
 // Creates the definition registered for a component class (fn_7100253834), named `name`.
 UnkComponentDef_b0129* CActorComponentDef_CreateByTypeId(const base::UnkStrIdMember& name, const UnkKeyId_b0129& type) {
-    auto* cls = reinterpret_cast<UnkDefFactory_b0129*>(fn_7100253834(&type));
-    if (!cls || !fn_710009d50c(reinterpret_cast<const base::reflection::CType*>(cls), ComponentDefType()) ||
-        !cls->construct)
+    auto* cls = reinterpret_cast<base::reflection::CType*>(fn_7100253834(&type));
+    if (!cls || !fn_710009d50c(cls, ComponentDefType()) || !cls->m_construct)
         return nullptr;
-    auto* def = static_cast<UnkComponentDef_b0129*>(GetDefaultAllocator()->Allocate(cls->size, 8, 5));
+    auto* def = static_cast<UnkComponentDef_b0129*>(GetDefaultAllocator()->Allocate(cls->m_size, 8, 5));
     if (!def)
         return nullptr;
-    cls->construct(def);
+    reinterpret_cast<void (*)(void*)>(cls->m_construct)(def);
     def->name = name;
     def->type = reinterpret_cast<const base::UnkStrIdMember&>(type);
     return def;

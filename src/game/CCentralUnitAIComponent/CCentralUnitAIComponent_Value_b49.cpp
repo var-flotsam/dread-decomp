@@ -5,8 +5,8 @@
 #include "base/CountedRef.h"
 #include "base/reflection/UnkReflValue.h"
 #include "base/UnkDestructors.h"
+#include "game/UnkResolvedLink.h"
 #include "game/UnkTU437.h"
-#include "types.h"
 
 using base::reflection::UnkReflValue;
 
@@ -19,15 +19,10 @@ struct UnkCountedCentral_b49 : base::RefCounted {
 
 using UnkRef = base::UnkRefPtrMember;
 
-struct UnkCentralHolder_b49 {
-    u8 pad_0x0[0x8];
-    u8 source[0x28];
-    u32 state;
-    u32 pad_0x34;
-    base::CountedRef handle;
-};
+struct UnkCentralHolder_b49;
 
-UnkReflValue fn_7100407018(UnkCentralHolder_b49* holder) {
+UnkReflValue fn_7100407018(UnkCentralHolder_b49* self) {
+    auto* holder = reinterpret_cast<UnkResolvedLink<void>*>(self);
     if (holder->state == 1) {
         {
             UnkRef fresh = fn_7100353be8(holder->source);

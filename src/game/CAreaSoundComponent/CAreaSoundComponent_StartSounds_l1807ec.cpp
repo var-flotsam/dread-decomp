@@ -14,6 +14,7 @@
 #include "base/snd/UnkSound.h"
 #include "game/CAreaSoundComponent.h"
 #include "game/UnkPlayingHandle_ovb0074.h"
+#include "game/UnkRumbleStrId_ovb0083.h"
 #include "game/UnkTU101.h"
 #include "game/UnkTU23.h"
 #include "game/sound/UnkSoundDesc.h"
@@ -40,24 +41,11 @@ struct UnkStreamPath_l1807ec {
     void operator=(const base::global::CFilePathStrId& other) { *reinterpret_cast<UnkPathMember_l1807ec*>(this) = *reinterpret_cast<const UnkPathMember_l1807ec*>(&other); }
 };
 
-struct UnkStreamName_l1807ec {
-    base::global::StringPoolEntry* data;
-
-    explicit UnkStreamName_l1807ec(const CStrId& id) : data(id.data) {
-        if (&g_string_pool->empty != data)
-            ++data->ref_count;
-    }
-    ~UnkStreamName_l1807ec() {
-        using base::UnkStrIdMember;
-        reinterpret_cast<UnkStrIdMember*>(this)->~UnkStrIdMember();
-    }
-};
-
 struct UnkStreamDesc_l1807ec {
     s32 group;
-    UnkStreamPath_l1807ec path;  // 0x8
-    UnkStreamName_l1807ec name;  // 0x10
-    s32 direction;               // 0x18
+    UnkStreamPath_l1807ec path;                  // 0x8
+    UnkRumbleStrId_ovb0083<g_string_pool> name;  // 0x10
+    s32 direction;                               // 0x18
     u32 field_0x1c;
     u32 field_0x20;
     u32 variant;                 // 0x24
@@ -68,7 +56,7 @@ struct UnkStreamDesc_l1807ec {
     f32 field_0x38;
 
     UnkStreamDesc_l1807ec()
-        : group(0), path(base::global::CStrId::Empty()), name(base::global::CStrId::Empty()),
+        : group(0), path(base::global::CStrId::Empty()), name(base::global::CStrId::Empty().data),
           direction(1), field_0x1c(0), field_0x20(0xffffffff), variant(0), volume(1.0f), field_0x30(0.0f),
           field_0x34(0.0f), field_0x38(-1.0f) {}
     ~UnkStreamDesc_l1807ec();  // fn_7100d8ef0c

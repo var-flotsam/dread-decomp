@@ -5,6 +5,7 @@
 #include "base/animation/CBlendSpaceResource.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
+#include "base/reflection/CClass.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/UnkTU83.h"
@@ -27,13 +28,6 @@ struct UnkNamed_l24f71c {
 
 struct UnkNamedOwner {
     UnkNamed_l24f71c* named;
-};
-
-struct UnkCompTypeView {
-    u8 pad_0x0[0x18];
-    u64 size;
-    u8 pad_0x20[0x8];
-    void (*construct)(void* object);
 };
 
 struct UnkNewComponent {
@@ -64,12 +58,11 @@ UnkEntryComponent_7100232160* fn_710024f71c(UnkEntry_7100232160** entry_owner) {
     if (entry && fn_710009d50c(entry->refl_GetDynamicClass(), fn_7100096100())) {
         auto* type = reinterpret_cast<const base::reflection::CType*>(entry);
         fn_710024e3c8();
-        auto* view = reinterpret_cast<const UnkCompTypeView*>(entry);
         if (fn_710009d50c(type, reinterpret_cast<const base::reflection::CType*>(g_unk_717269fef8)) &&
-            view->construct) {
-            void* p = GetDefaultAllocator()->Allocate(view->size, 8, 5);
+            type->m_construct) {
+            void* p = GetDefaultAllocator()->Allocate(type->m_size, 8, 5);
             if (p) {
-                view->construct(p);
+                reinterpret_cast<void (*)(void*)>(type->m_construct)(p);
                 result = static_cast<UnkNewComponent*>(p);
                 result->vf_0x38(self);
             }
