@@ -2,6 +2,7 @@
 // path of its path string, creates that directory and commits the save data.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/file/nx/CDeviceNX.h"
+#include "base/file/nx/UnkNamedId.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CRntString.h"
 #include "types.h"
@@ -27,9 +28,8 @@ struct UnkDeviceFile_710002dedc {
     s32 use_count;  // 0x44
 };
 
-// CLEANUP(steering): offset-form: the path table at +0x10 of the device
 s32 fn_710002dedc(u8* self,UnkDeviceFile_710002dedc** handle) {
-    void* table = self + 0x10;
+    void* table = &reinterpret_cast<UnkNamedId_710002ddc0*>(self)->name;
     (*handle)->use_count++;
     CRntString full = fn_710002df80(table, (*handle)->path);
     nn::Result created = nn::fs::CreateDirectory(full.data ? full.data : g_empty_text);

@@ -2,16 +2,18 @@
 // CRodomithonXSuckAttack unit: the copy constructor of a layered class whose derived part has 20
 // bytes (fn_7100664ce8 and an identical fn_7100664d2c), with this unit's vtable for that part.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
-#include "game/CAttack.h"
+#include "game/UnkRodomithonXSuckAttack.h"
 #include "types.h"
 
 extern void* g_unk_7101a5cfc0[];  // the derived part's vtable
 
 static inline void CopyConstruct(char* self, const char* other) {
+    auto* dst = reinterpret_cast<UnkRodomithonXSuckAttack*>(self);
+    auto* src = reinterpret_cast<const UnkRodomithonXSuckAttack*>(other);
     *reinterpret_cast<void***>(self) = &g_unk_7101a24060[2];
-    *reinterpret_cast<CAttack*>(self) = *reinterpret_cast<const CAttack*>(other);
+    static_cast<CAttack&>(*dst) = *src;
     *reinterpret_cast<void***>(self) = &g_unk_7101a5cfc0[2];
-    __builtin_memcpy(self + 0x28, other + 0x28, 20);
+    dst->field_0x28 = src->field_0x28;
 }
 
 void fn_7100664ce8(char* self, const char* other) { CopyConstruct(self, other); }

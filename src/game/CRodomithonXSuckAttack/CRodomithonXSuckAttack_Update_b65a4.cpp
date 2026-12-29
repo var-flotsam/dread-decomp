@@ -4,6 +4,7 @@
 // (+0x240 of the owner at +0x8) is set, it moves to state 2; then the base update (fn_71003609a8) runs
 // with the step.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "game/UnkRodomithonXSuckAttack.h"
 #include "game_s2/UnkSpitAttack.h"
 #include "types.h"
 
@@ -12,36 +13,24 @@ struct UnkSuckAI_b65a4 {
     bool field_0x121e;
 };
 
-struct UnkSuckOwner_b65a4 {
-    u8 pad_0x0[0x240];
-    UnkSuckAI_b65a4* ai;  // 0x240
-};
-
-struct UnkSuckAttack_b65a4 {
-    u8 pad_0x0[0x8];
-    UnkSuckOwner_b65a4* owner;  // 0x8
-    u8 pad_0x10[0x20];
-    s32 state;  // 0x30
-    f32 timer1;  // 0x34
-    f32 timer0;  // 0x38
-};
-
+struct UnkSuckAttack_b65a4;
 void fn_7100664724(UnkSuckAttack_b65a4* self, s32 state);
 
-void fn_7100664bcc(UnkSuckAttack_b65a4* self, f32 dt) {
-    switch (self->state) {
+void fn_7100664bcc(UnkSuckAttack_b65a4* attack, f32 dt) {
+    auto* self = reinterpret_cast<UnkRodomithonXSuckAttack*>(attack);
+    switch (self->field_0x28.field_0x8) {
     case 0:
-        self->timer0 -= dt;
-        if (self->timer0 < 0.0f)
-            fn_7100664724(self, 1);
+        self->field_0x28.field_0x10 -= dt;
+        if (self->field_0x28.field_0x10 < 0.0f)
+            fn_7100664724(attack, 1);
         break;
     case 1:
-        self->timer1 -= dt;
-        if (self->timer1 < 0.0f)
-            fn_7100664724(self, 0);
+        self->field_0x28.field_0xc -= dt;
+        if (self->field_0x28.field_0xc < 0.0f)
+            fn_7100664724(attack, 0);
         break;
     }
-    if (!self->owner->ai->field_0x121e)
-        fn_7100664724(self, 2);
+    if (!static_cast<UnkSuckAI_b65a4*>(OwnerActor(self)->field_0x240)->field_0x121e)
+        fn_7100664724(attack, 2);
     fn_71003609a8(reinterpret_cast<UnkSpitAttack*>(self), dt);
 }

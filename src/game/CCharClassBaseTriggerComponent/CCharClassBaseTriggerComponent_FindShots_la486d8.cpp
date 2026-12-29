@@ -8,6 +8,7 @@
 #include "base/math/UnkZeroVector3.h"
 #include "game/CAbilityEnergyWave.h"
 #include "game/CAbilityGhostAura.h"
+#include "game/CShotManager/UnkShotManager.h"
 #include "game/UnkLavaDropsShape_A2_b71.h"
 #include "game/UnkShapeHit_A5_b68.h"
 #include "game/UnkTU2509.h"
@@ -54,26 +55,9 @@ struct UnkTriggerMove_la486d8 : CVector2D {
     }
 };
 
-struct UnkTriggerShot_la486d8 {
-    u8 pad_0x0[0xd0];
-    CVector3D pos;   // 0xd0
-    CVector3D prev;  // 0xdc: the position last frame
-    u8 pad_0xe8[0x62];
-    bool alive;  // 0x14a
-};
-
-struct UnkTriggerShots_la486d8 {
-    u8 pad_0x0[0x58];
-    UnkTriggerShot_la486d8** items;  // 0x58
-    u32 count;                       // 0x60
-
-    UnkTriggerShot_la486d8** begin() { return items; }
-    UnkTriggerShot_la486d8** end() { return items + count; }
-};
-
 // A shot inside the trigger and where it touches.
 struct UnkTriggerFound_la486d8 {
-    UnkTriggerShot_la486d8* shot;
+    UnkShot* shot;
     UnkTriggerPoint_la486d8 point;  // 0x8
 };
 
@@ -83,10 +67,10 @@ struct UnkTriggerFoundList_la486d8 {
     u8 storage[64 * sizeof(UnkTriggerFound_la486d8)];  // 0x4
 
     UnkTriggerFound_la486d8* items() { return reinterpret_cast<UnkTriggerFound_la486d8*>(storage); }
-    static UnkTriggerFound_la486d8 Make(UnkTriggerShot_la486d8* shot, UnkTriggerPoint_la486d8 point) {
+    static UnkTriggerFound_la486d8 Make(UnkShot* shot, UnkTriggerPoint_la486d8 point) {
         return {shot, point};
     }
-    void Add(UnkTriggerShot_la486d8* shot, const UnkTriggerPoint_la486d8& point) {
+    void Add(UnkShot* shot, const UnkTriggerPoint_la486d8& point) {
         if (count < 64) {
             items()[count] = Make(shot, point);
             ++count;
@@ -124,12 +108,12 @@ static inline void Flatten_la486d8(CVector2D* out, const CVector3D& v) {
 }
 
 // Tests where `shot` is against the trigger's shape; bit 0 is the hit.
-static inline UnkColliderResult TestPoint_la486d8(UnkTriggerComponent_la486d8* self, UnkTriggerShot_la486d8* const& shot,
+static inline UnkColliderResult TestPoint_la486d8(UnkTriggerComponent_la486d8* self, UnkShot* const& shot,
                             UnkTriggerContact_la486d8* contact) {
     CVector2D at;
     UnkShapeTester_A5_b68* tester = Tester_la486d8();
     void* owner = self->shape->owner;
-    Flatten_la486d8(&at, shot->pos);
+    Flatten_la486d8(&at, reinterpret_cast<const CVector3D&>(shot->field_0xd0));
     return fn_7100d572f8(tester, owner, &at, &g_unk_710164779c, reinterpret_cast<u64>(contact)).flags;
 }
 
@@ -144,16 +128,16 @@ static inline UnkColliderResult TestSwept_la486d8(UnkShapeTester_A5_b68* tester,
 void fn_7100a486d8(UnkTriggerComponent_la486d8* self, UnkTriggerFoundList_la486d8* out) {
     if (!self->active)
         return;
-    UnkTriggerShots_la486d8* shots = static_cast<UnkTriggerShots_la486d8*>(g_unk_71726af0b0);
-    UnkTriggerShot_la486d8** end = shots->end();
-    for (UnkTriggerShot_la486d8** it = shots->begin(); it != end; ++it) {
-        if (!*it || !(*it)->alive)
+    UnkShotManager* shots = static_cast<UnkShotManager*>(g_unk_71726af0b0);
+    UnkShot** end = shots->field_0x58.data + shots->field_0x58.count;
+    for (UnkShot** it = shots->field_0x58.data; it != end; ++it) {
+        if (!*it || !(*it)->field_0x14a)
             continue;
         UnkTriggerMove_la486d8 move;
         {
             // How far the shot moved since the last frame.
-            const CVector3D& pos = (*it)->pos;
-            const CVector3D& prev = (*it)->prev;
+            const base::math::Vector3& pos = (*it)->field_0xd0;
+            const base::math::Vector3& prev = (*it)->field_0xdc;
             f32 x = pos.x - prev.x, y = pos.y - prev.y, z = pos.z - prev.z;
             Flatten_la486d8(&move, CVector3D{x, y, z});
         }
@@ -164,7 +148,7 @@ void fn_7100a486d8(UnkTriggerComponent_la486d8* self, UnkTriggerFoundList_la486d
         } else {
             hit = TestPoint_la486d8(self, *it, &contact);
             if (!(hit.bits & 1)) {
-                UnkLavaDropsShape_A2_b71 circle(&(*it)->prev, 10.0f);
+                UnkLavaDropsShape_A2_b71 circle(&(*it)->field_0xdc, 10.0f);
                 UnkShapeTester_A5_b68* tester = Tester_la486d8();
                 hit = TestSwept_la486d8(tester, self->shape->owner, Transform_la486d8(self->shape), &circle, move, &contact);
             }

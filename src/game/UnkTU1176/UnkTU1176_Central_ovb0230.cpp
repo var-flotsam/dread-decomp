@@ -23,9 +23,11 @@
 #include "game/CCharClassStartPointComponent.h"
 #include "game/CInventoryComponent.h"
 #include "game/CModelUpdaterComponent.h"
+#include "game/CShotManager/UnkShotManager.h"
 #include "game/UnkCallbackSet_7101a20950.h"
 #include "game/UnkEntry_cu.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkSubAreaListenerSets.h"
 #include "game/UnkTU0.h"
 #include "game/UnkTU1176.h"
 #include "game/UnkTU1376.h"
@@ -446,7 +448,7 @@ void fn_71007749d4(UnkCentralUnit_b49* unit) {
         fn_71004f3ea4(*slot, slot);
         *slot = nullptr;
     }
-    base::DeferredSet<void>* set = reinterpret_cast<base::DeferredSet<void>*>(static_cast<u8*>(manager) + 8);
+    base::DeferredSet<void>* set = &static_cast<UnkSubAreaListenerSets*>(manager)->field_0x8;
     self->registered = set;
     fn_71004f3cf0(set, slot);
     u32 mode = self->mode;
@@ -522,7 +524,7 @@ void fn_7100775358(UnkCentralUnit_b49* unit) {
         in_caves = actor->holder->name.key == caves.key;
     }
     if (in_caves) {
-        static_cast<u8*>(g_unk_71726af0b0)[0x1270] = 1;
+        static_cast<UnkShotManager*>(g_unk_71726af0b0)->field_0x1270 = true;
         UnkGameManager* manager = g_unk_7101d47310;
         alignas(8) u32 flags;
         u64 key;

@@ -3,6 +3,7 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
+#include "base/file/nx/UnkNamedId.h"
 #include "base/UnkVtableList.h"
 #include "base/file/nx/CDeviceNX.h"
 #include "base/file/nx/UnkStrList_l02e468.h"
@@ -41,16 +42,13 @@ struct UnkBuiltPathId_l02e468 {
     ~UnkBuiltPathId_l02e468() { id.~CFilePathStrId(); }
 };
 
-struct UnkDeviceNX_l02e468 {
-    u8 pad_0x0[0x10];
-    u8 table[0x10];  // 0x10
-};
+struct UnkDeviceNX_l02e468;
 
 u32 fn_710002e468(UnkDeviceNX_l02e468* self, const CFilePathStrId& path, u32 mode, bool a, bool b,
                   UnkPathList_l02e468* out) {
     UnkStrList_l02e468 names;
     ++path.data->reads;
-    u32 result = fn_710002e6e0(self->table, &path.data->String(), mode, a, b, &names);
+    u32 result = fn_710002e6e0(&reinterpret_cast<UnkNamedId_710002ddc0*>(self)->name, &path.data->String(), mode, a, b, &names);
     out->ClearDestroying();
     UnkStrNode_l02e468* first = names.head;
     for (UnkStrNode_l02e468* n = first; n; n = n->next) {

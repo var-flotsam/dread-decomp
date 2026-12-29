@@ -7,6 +7,7 @@
 #include "base/reflection/UnkReflCast.h"
 #include "game/GUI/CAmiiboComposition.h"
 #include "game/GUI/CDisplayObjectContainer.h"
+#include "game/CGameManager/UnkGraphicSettingsTunable.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkGuiDisplayObject.h"
 #include "game/UnkGuiEvent_b49.h"
@@ -19,11 +20,6 @@ using base::global::CStrId;
 
 // As src/game/GUI/CDisplayObject.cpp defines it.
 void fn_71011cc65c(f32 x, UnkGuiDisplayObject* self);
-
-struct UnkGraphicSettings_lb203ec {
-    u8 pad_0x0[0x24];
-    f32 gamma;  // 0x24
-};
 
 struct UnkGuiPlacement_lb203ec {
     u8 pad_0x0[0x8c];
@@ -88,7 +84,7 @@ void fn_7100b203ec(UnkGammaAdjustComposition_lb203ec* self, UnkGuiEvent_b49* eve
 
     const f32 kMinGamma = 1.2f;
     const f32 kMaxGamma = 3.2f;
-    f32 gamma = Clamp(reinterpret_cast<UnkGraphicSettings_lb203ec*>(g_unk_71727be8a8)->gamma, kMinGamma, kMaxGamma);
+    f32 gamma = Clamp(reinterpret_cast<UnkGraphicSettingsTunable*>(g_unk_71727be8a8)->gamma, kMinGamma, kMaxGamma);
     self->field_0x230 = self->field_0x234 = gamma;
     self->step = (s32)((gamma - kMinGamma) / (kMaxGamma - kMinGamma) * self->step_count + 0.5f);
     f32 width = PlacementValue(self->slider_bar) - PlacementValue(self->slider_handle);
