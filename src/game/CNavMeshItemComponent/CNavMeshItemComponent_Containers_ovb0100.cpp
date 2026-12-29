@@ -331,19 +331,10 @@ static inline void MoveVector(UnkNavElemVector_ovb0100* dst, UnkNavElemVector_ov
 }
 
 static inline void CopyConstructVector(UnkNavElemVector_ovb0100* dst, const UnkNavElemVector_ovb0100* src) {
-    dst->data = nullptr;
-    dst->count = 0;
-    dst->capacity = 0;
-    dst->step = src->step;
-    dst->grow_on_access = src->grow_on_access;
-    dst->flags = src->flags;
-    dst->allocator = src->allocator;
-    dst->Reserve(src->capacity);
-    __builtin_memcpy(dst->data, src->data, (u64)src->count * sizeof(u64));
-    dst->count = src->count;
+    new (dst) UnkNavElemVector_ovb0100(*src);
 }
 
-// A new reference to a key, stored bytewise (no alias info: the original reloads the count after it).
+// A new reference to a key (the original reloads the count after it).
 static inline void CopyKey(CStrId* dst, const CStrId* src) {
     StringPoolEntry* d = src->data;
     dst->data = d;
@@ -360,7 +351,7 @@ UnkNavElemVector_ovb0100* fn_71009c09a8(UnkNavElemMap_ovb0100* self, UnkNavElemV
     if (last != index) {
         MoveVector(&self->values[index], &self->values[last]);
         self->values[self->count - 1].Free();
-        // The key moves bytewise (no alias info): the original reloads the pool, the count and the keys.
+        // The key moves: the original reloads the pool, the count and the keys.
         CStrId* keys = self->keys;
         u32 last_key = self->count - 1;
         keys[index].data = keys[last_key].data;
@@ -454,54 +445,7 @@ bool fn_71009c3d44(const UnkNavElemMap_ovb0100* self, const UnkNavElemMap_ovb010
 
 // ---- The variant ----
 
-struct UnkNavPtrList_ovb0100 {
-    void** data;
-    u32 count;
-    u32 capacity;
-    u32 step;
-    bool field_0x14;
-    u32 flags;
-    base::IAllocator* allocator;
-
-    UnkNavPtrList_ovb0100(const UnkNavPtrList_ovb0100& other)
-        : data(nullptr), count(0), capacity(0), step(other.step), field_0x14(other.field_0x14), flags(other.flags),
-          allocator(other.allocator) {
-        void** p = nullptr;
-        if (u32 n = other.capacity) {
-            p = static_cast<void**>(allocator->Allocate((u64)n * sizeof(void*), 8, flags));
-            if (data) {
-                __builtin_memcpy(p, data, (u64)count * sizeof(void*));
-                allocator->Free(data);
-            }
-            data = p;
-            capacity = n;
-        }
-        __builtin_memcpy(p, other.data, (u64)other.count * sizeof(void*));
-        count = other.count;
-    }
-
-    UnkNavPtrList_ovb0100& operator=(const UnkNavPtrList_ovb0100& other) {
-        if (this != &other) {
-            count = 0;
-            u32 n = other.capacity;
-            void** p;
-            if (capacity < n) {
-                p = static_cast<void**>(allocator->Allocate((u64)n * sizeof(void*), 8, flags));
-                if (data) {
-                    __builtin_memcpy(p, data, (u64)count * sizeof(void*));
-                    allocator->Free(data);
-                }
-                data = p;
-                capacity = n;
-            } else {
-                p = data;
-            }
-            __builtin_memcpy(p, other.data, (u64)other.count * sizeof(void*));
-            count = other.count;
-        }
-        return *this;
-    }
-};
+using UnkNavPtrList_ovb0100 = base::global::CRntVector<void*>;
 
 struct UnkNavIdListVariant_ovb0100 {
     struct Named {
@@ -551,7 +495,7 @@ void fn_71009c3748(UnkNavIdListVariant_ovb0100* self, UnkNavIdListVariant_ovb010
     }
 }
 
-// The same variant over the engine's vector, for move-assignment.
+// The same variant, for move-assignment.
 struct UnkNavIdVecVariant_ovb0100 {
     union {
         struct {
@@ -572,8 +516,8 @@ struct UnkNavIdVecVariant_ovb0100 {
     base::global::CRntVector<void*>& Vec() { return state == 2 ? *refs.vec : named.vec; }
 };
 
-// Releases `to`, then takes `from`'s id, leaving the empty string (stored untyped: the original
-// reloads the variant's state afterwards).
+// Releases `to`, then takes `from`'s id, leaving the empty string (the original reloads the
+// variant's state afterwards).
 static inline void MoveId(UnkStrIdMember& to, UnkStrIdMember& from) {
     to.~UnkStrIdMemberOf();
     to.data = from.data;

@@ -93,7 +93,7 @@ struct UnkCubeMapUpdate_ovb0033 {
     u8 pad_0x0[0x30];
     UnkCubeMapOwner_ovb0033* owner;  // 0x30
     u8 pad_0x38[0x8];
-    f32 pos[3];  // 0x40
+    base::math::Vector3 pos;  // 0x40
     u8 pad_0x4c[0x4];
     UnkCubeMapRender2_ovb0033* render_a;  // 0x50
     u8 pad_0x58[0x8];
@@ -106,32 +106,15 @@ struct UnkCubeMapUpdate_ovb0033 {
     f32 time;      // 0x80
 };
 
-static inline f32 AsF32(u32 bits) {
-    f32 f;
-    __builtin_memcpy(&f, &bits, 4);
-    return f;
-}
-
 #define UNK_CHANGED(a, b, eps) ((a) - (eps) > (b) || (a) + (eps) < (b))
 
 void CCubeMapComponent_SyncPositionAndAdvanceIntensityFade(UnkCubeMapUpdate_ovb0033* self, f32 dt) {
-    UnkCubeMapOwner_ovb0033* owner = self->owner;
-    const u32* m = reinterpret_cast<const u32*>(owner->xform.m);
-    u32 x = m[3];
-    u32 y = m[7];
-    u32 z = m[11];
-    alignas(8) u32 p[3];
-    p[0] = x;
-    p[1] = y;
-    p[2] = z;
-    if (UNK_CHANGED(AsF32(p[0]), self->pos[0], 0.001f) || UNK_CHANGED(AsF32(p[1]), self->pos[1], 0.001f) ||
-        UNK_CHANGED(AsF32(p[2]), self->pos[2], 0.001f)) {
-        fn_71001f3964(self->render_a->field_0x18, reinterpret_cast<const UnkCubeMapArg*>(p));
-        fn_71001f3964(self->render_b->field_0x18, reinterpret_cast<const UnkCubeMapArg*>(p));
-        u32* dst = reinterpret_cast<u32*>(self->pos);
-        dst[0] = p[0];
-        dst[1] = p[1];
-        dst[2] = p[2];
+    base::math::Vector3 p = self->owner->xform.GetTranslation();
+    if (UNK_CHANGED(p.x, self->pos.x, 0.001f) || UNK_CHANGED(p.y, self->pos.y, 0.001f) ||
+        UNK_CHANGED(p.z, self->pos.z, 0.001f)) {
+        fn_71001f3964(self->render_a->field_0x18, reinterpret_cast<const UnkCubeMapArg*>(&p));
+        fn_71001f3964(self->render_b->field_0x18, reinterpret_cast<const UnkCubeMapArg*>(&p));
+        self->pos = p;
     }
     self->owner->xform.GetAngle();
 

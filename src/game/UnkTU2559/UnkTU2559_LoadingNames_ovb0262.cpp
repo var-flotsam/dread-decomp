@@ -45,11 +45,7 @@ void fn_7100e13784(UnkLoadingScreen* self, const base::global::CRntString* name,
 
 // The text of the name's pooled data, its use count raised first (a CRntString at +0x10).
 static inline const base::global::CRntString* NameText(UnkLoadName_ovb0262m* name) {
-    // The count is written untyped: the original reads the name again afterwards.
-    u32 uses;
-    __builtin_memcpy(&uses, &name->id->reads, sizeof(uses));
-    ++uses;
-    __builtin_memcpy(&name->id->reads, &uses, sizeof(uses));
+    ++name->id->reads;
     return &name->id->string;
 }
 

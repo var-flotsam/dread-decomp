@@ -22,7 +22,8 @@ struct UnkPoisonFlyDiveAttack {
     Vector3 field_0x48;
     u32 field_0x54;
     u8 pad_0x58[0x4];
-    u32 field_0x5c[4];
+    u32 field_0x5c;
+    Vector3 field_0x60;
     u8 pad_0x6c[0x4];
     void** field_0x70;
     u64 field_0x78;
@@ -40,7 +41,8 @@ static inline void Construct(UnkPoisonFlyDiveAttack* self) {
     self->field_0x3c = zero;
     self->field_0x48 = zero;
     self->field_0x54 = 0;
-    __builtin_memset(self->field_0x5c, 0, sizeof(self->field_0x5c));
+    self->field_0x5c = 0;
+    self->field_0x60 = Vector3(0.0f, 0.0f, 0.0f);
     self->field_0x70 = g_unk_7101a2aef8 + 2;
     self->field_0x78 = 0;
     self->field_0x80 = 0;

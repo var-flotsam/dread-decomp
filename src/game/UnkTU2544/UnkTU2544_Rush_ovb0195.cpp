@@ -553,7 +553,7 @@ void fn_7100db8154(UnkRush_b0195* self) {
     if (self->items_0xd8.data) {
         self->items_0xd8.count = 0;
         self->sink_0xf8->vf_0x48(self->items_0xd8.data);
-        __builtin_memset(&self->items_0xd8.field_0xc, 0, sizeof(u32));
+        self->items_0xd8.field_0xc = 0;
     }
     self->machine_vtable = &g_unk_7101aa9660[2];
     self->machine.current = nullptr;

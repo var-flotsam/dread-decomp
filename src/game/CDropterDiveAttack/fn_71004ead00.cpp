@@ -13,7 +13,7 @@ void fn_71004ead00(char* self, const char* other) {
     auto* dive = reinterpret_cast<UnkDropterDive_ovb0132*>(self);
     auto* source_dive = reinterpret_cast<const UnkDropterDive_ovb0132*>(other);
     *reinterpret_cast<void***>(self) = &g_unk_7101a24060[2];
-    __builtin_memcpy(&attack->owner, &source->owner, 32);
+    *attack = *source;
     *reinterpret_cast<void***>(self) = &g_unk_7101a42548[2];
     __builtin_memcpy(self + 0x28, other + 0x28, 12);
     dive->point[0] = source_dive->point[0];

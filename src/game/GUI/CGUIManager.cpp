@@ -113,14 +113,6 @@ static inline u64 IndexOf(base::global::CRntVector<UnkGuiDisplayObject*>* v, Unk
     return v->count;
 }
 
-static inline void EraseAt(base::global::CRntVector<UnkGuiDisplayObject*>* v, u32 i) {
-    if (i < v->count) {
-        UnkGuiDisplayObject** p = &v->data[i];
-        __builtin_memcpy(p, p + 1, (u64)(v->count - i - 1) * 8);
-        --v->count;
-    }
-}
-
 static inline bool Contains(base::global::CRntVector<UnkGuiDisplayObject*>* v, UnkGuiDisplayObject* p) {
     for (u32 i = 0; i < v->count; ++i)
         if (v->data[i] == p)
@@ -164,9 +156,9 @@ void fn_71011b51c4(UnkGuiRoot* root, f32 dt) {
             if (self->added.data[i] == obj)
                 break;
         if (i < self->added.count)
-            EraseAt(&self->added, i);
+            self->added.EraseAt(i);
         else
-            EraseAt(&self->objects, IndexOf(&self->objects, obj));
+            self->objects.EraseAt(IndexOf(&self->objects, obj));
         reinterpret_cast<GUI::CDisplayObject*>(obj)->queued_for_update = false;
     }
     done.count = 0;

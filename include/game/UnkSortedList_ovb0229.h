@@ -17,9 +17,7 @@ struct UnkSortedList_ovb0229 {
         Node* next;
     };
     u64 field_0x0;
-    union {
-        u32 count;
-    };
+    u32 count;
     Node* head;
     Node* tail;
     base::IAllocator* allocator;

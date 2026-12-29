@@ -55,14 +55,12 @@ int ExistsProps(lua_State* L) {
 }  // namespace lua_bind
 
 // A string id handle (fn_7100ae986c) on the stack, its id released when it goes.
-struct UnkLuaIdHandle_ovb0073 {
-    union {
-        CStrId id;
-    };
+struct UnkLuaIdHandle_ovb0073 : CStrId {
     void* field_0x8;
 
-    explicit UnkLuaIdHandle_ovb0073(const CStrId& from) { fn_7100ae986c(reinterpret_cast<UnkStrIdHandle*>(this), from); }
-    ~UnkLuaIdHandle_ovb0073() { id.~CStrId(); }
+    explicit UnkLuaIdHandle_ovb0073(const CStrId& from) : CStrId(BuiltOutOfLine()) {
+        fn_7100ae986c(reinterpret_cast<UnkStrIdHandle*>(this), from);
+    }
 };
 
 // Whether the game blackboard's section (first argument) has the name (second argument).
@@ -74,7 +72,7 @@ int ExistsProp(lua_State* L) {
     bool has = false;
     if (fn_71010c0270(L, "ss", &section, &name))
         has = fn_71010474f4(&manager->field_0x968, CStrId(section, true),
-                            UnkLuaIdHandle_ovb0073(CStrId(name, true)).id);
+                            UnkLuaIdHandle_ovb0073(CStrId(name, true)));
     return fn_71010c0b40(L, "b", has);
 }
 

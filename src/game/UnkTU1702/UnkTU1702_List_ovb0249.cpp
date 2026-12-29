@@ -59,7 +59,7 @@ void SetUpFileMenuListComposition(UnkListOwner_b0249* owner, UnkListScreen_b0249
     copy.str.~CRntString();
     if (screen->mode == 8)
         return;
-    // a char store: the parent is read again afterwards
+    // the parent is read again afterwards
     screen->parent = owner->field_0x8;
     UnkGuiObj* root = owner->field_0x8;
     UnkGuiObj* list;

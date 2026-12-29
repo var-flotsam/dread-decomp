@@ -13,9 +13,9 @@ static inline void CopyLayers_kab(char* self, const char* other) {
     auto* attack = reinterpret_cast<CKraidAcidBlobsAttack*>(self);
     auto* source = reinterpret_cast<const CKraidAcidBlobsAttack*>(other);
     *reinterpret_cast<void***>(self) = &g_unk_7101a24060[2];
-    __builtin_memcpy(&attack->owner, &source->owner, 32);
+    static_cast<CAttack&>(*attack) = *source;
     *reinterpret_cast<void***>(self) = &g_unk_7101a53b28[2];
-    __builtin_memcpy(&attack->kraid_char_class, &source->kraid_char_class, 8);
+    attack->kraid_char_class = source->kraid_char_class;
     *reinterpret_cast<void***>(self) = &g_unk_7101a53a30[2];
     __builtin_memcpy(&attack->kraid_acid_blobs_char_class, &source->kraid_acid_blobs_char_class, 28);
 }

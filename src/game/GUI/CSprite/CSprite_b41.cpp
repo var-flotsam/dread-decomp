@@ -17,15 +17,12 @@ using base::global::CStrId;
 using base::reflection::UnkReflTypedPtr;
 using base::reflection::UnkReflValue;
 
-// A string id's data as the name read sees it: the text at +0x10 and a use count at +0x44 (a union
-// member: the original reloads the id after the increment).
+// A string id's data as the name read sees it: the text at +0x10 and a use count at +0x44.
 struct UnkStrIdText_b41a3 {
     u8 pad_0x0[0x10];
     CRntString str;
     u8 pad_0x10[0x34 - sizeof(CRntString)];
-    union {
-        s32 field_0x44;
-    };
+    s32 field_0x44;
 };
 
 extern const char* const g_unk_7101cb6868[4];

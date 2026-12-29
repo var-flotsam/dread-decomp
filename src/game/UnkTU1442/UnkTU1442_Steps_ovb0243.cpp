@@ -164,9 +164,11 @@ struct UnkEvent_1442 {
     u8 pad_0xd[7];
     bool field_0x14;
     u8 pad_0x15[3];
-    u8 field_0x18[13];
+    base::math::CVector3D field_0x18;
+    u8 field_0x24;
     u8 pad_0x25[3];
-    u8 field_0x28[13];
+    base::math::CVector3D field_0x28;
+    u8 field_0x34;
     u8 pad_0x35[3];
     u32 mode;  // 0x38
     u8 pad_0x3c[4];
@@ -181,8 +183,10 @@ struct UnkEvent_1442 {
         field_0xc = false;
         field_0x14 = false;
         mode = 0;
-        __builtin_memset(field_0x18, 0, 13);
-        __builtin_memset(field_0x28, 0, 13);
+        field_0x18 = {};
+        field_0x24 = 0;
+        field_0x28 = {};
+        field_0x34 = 0;
         vtable = g_unk_7101a6bff8 + 2;
         fn_71002b57bc(Object());
     }

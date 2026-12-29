@@ -14,6 +14,7 @@
 #include "game/UnkTU140.h"
 #include "game/UnkTU252.h"
 #include "game/UnkTrailColor_ovb0137.h"
+#include "game/behaviortree/UnkOptVec3_l5a5b98.h"
 #include "types.h"
 
 using base::reflection::ReflectedObject;
@@ -28,10 +29,8 @@ struct UnkWallClimbParams_ovb0137 {
     u8 pad_0xd[7];
     u8 field_0x14;
     u8 pad_0x15[3];
-    u8 field_0x18[13];
-    u8 pad_0x25[3];
-    u8 field_0x28[13];
-    u8 pad_0x35[3];
+    UnkOptVec3_l5a5b98 field_0x18;
+    UnkOptVec3_l5a5b98 field_0x28;
     u32 field_0x38;
     u8 pad_0x3c;
     u8 field_0x3d;
@@ -55,8 +54,8 @@ void fn_710048cbe8(UnkWallClimbAttack_ovb0137* self) {
             UnkWallClimbParams_ovb0137 params;
             params.field_0xc = 0;
             params.field_0x14 = 0;
-            __builtin_memset(params.field_0x18, 0, 13);
-            __builtin_memset(params.field_0x28, 0, 13);
+            params.field_0x18.Clear();
+            params.field_0x28.Clear();
             params.vtable = g_unk_7101a2e208 + 2;
             params.field_0x3d = 0;
             params.field_0x38 = 3;

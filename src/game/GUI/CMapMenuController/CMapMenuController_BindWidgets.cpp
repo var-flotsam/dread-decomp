@@ -49,9 +49,7 @@ struct UnkIdData {
     u8 unk_0x0[0x10];
     CRntString text;
     u8 unk_0x40[0x4];
-    union {
-        u32 use_count;
-    };
+    u32 use_count;
 };
 static_assert(__builtin_offsetof(UnkIdData, use_count) == 0x44, "UnkIdData placeholder layout");
 

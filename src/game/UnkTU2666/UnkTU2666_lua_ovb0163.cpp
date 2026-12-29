@@ -167,15 +167,7 @@ s32 LaunchCutscene(lua_State* L) {
     if (fn_71010c0270(L, "s", &name)) {
         {
             UnkPackManager_b0163* manager = static_cast<UnkPackManager_b0163*>(g_unk_7101d47330);
-            union Slot {
-                Slot() {}
-                ~Slot() {}
-                UnkPackRef_b0163 ref;
-            } slot;
-            CFilePathStrId path(name, true);
-            UnkMaskedId id;
-            new (&slot.ref) UnkPackRef_b0163(fn_7101197008(manager, path, id, false));
-            slot.ref.~UnkPackRef_b0163();
+            fn_7101197008(manager, CFilePathStrId(name, true), UnkMaskedId(), false);
         }
         UnkPackLoader_b0163* loader = static_cast<UnkPackLoader_b0163*>(g_unk_7172758b20);
         if (!loader) {
@@ -193,15 +185,7 @@ s32 LaunchCutsceneSyncLoad(lua_State* L) {
     if (fn_71010c0270(L, "s", &name)) {
         {
             UnkPackManager_b0163* manager = static_cast<UnkPackManager_b0163*>(g_unk_7101d47330);
-            union Slot {
-                Slot() {}
-                ~Slot() {}
-                UnkPackRef_b0163 ref;
-            } slot;
-            CFilePathStrId path(name, true);
-            UnkMaskedId id;
-            new (&slot.ref) UnkPackRef_b0163(fn_7101197008(manager, path, id, false));
-            slot.ref.~UnkPackRef_b0163();
+            fn_7101197008(manager, CFilePathStrId(name, true), UnkMaskedId(), false);
         }
         UnkPackLoader_b0163* loader = static_cast<UnkPackLoader_b0163*>(g_unk_7172758b20);
         if (!loader) {
@@ -644,16 +628,7 @@ s32 LaunchCutsceneAtFrame(lua_State* L) {
     if (fn_71010c0270(L, "si", &name, &frames)) {
         {
             UnkPackManager_b0163* manager = static_cast<UnkPackManager_b0163*>(g_unk_7101d47330);
-            union Slot {
-                Slot() {}
-                ~Slot() {}
-                UnkPackRef_b0163 ref;
-            } slot;
-            CFilePathStrId path(name, true);
-            UnkMaskedId id(0u);
-            bool flag = (f32)frames / 30.0f != 0.0f;
-            new (&slot.ref) UnkPackRef_b0163(fn_7101197008(manager, path, id, flag));
-            slot.ref.~UnkPackRef_b0163();
+            fn_7101197008(manager, CFilePathStrId(name, true), UnkMaskedId(0u), (f32)frames / 30.0f != 0.0f);
         }
         UnkPackLoader_b0163* loader = static_cast<UnkPackLoader_b0163*>(g_unk_7172758b20);
         if (!loader) {

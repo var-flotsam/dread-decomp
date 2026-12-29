@@ -22,21 +22,10 @@ void CTriggerComponent_RegisterAndBuildPropertyMap(char* self) {
     fn_71010c4228(reinterpret_cast<UnkParent*>(self));
     fn_7100de9540(g_unk_7101d47310, g_unk_717274e4d0, reinterpret_cast<UnkWeakTarget*>(self));
     char* m = self + 0x280;
-    base::global::StringPoolEntry* d =
-        *reinterpret_cast<base::global::StringPoolEntry* const*>(
-            static_cast<UnkActor*>(reinterpret_cast<UnkBaseComponent*>(self)->field_0x18)->field_0x30);
-    {
-        union Id {
-            base::global::CStrId id;
-            Id() {}
-            ~Id() { id.~CStrId(); }
-        } u;
-        u.id.data = d;
-        if (&g_string_pool->empty != d)
-            ++d->ref_count;
-        base::reflection::refl_InitPropertyBlackboardIds<UnkRefl_fn_7100a5e2f4>(
-            reinterpret_cast<base::reflection::PropertyBlackboardIds*>(m), u.id);
-    }
+    base::global::CStrId id(*reinterpret_cast<const base::global::CStrId*>(
+        static_cast<UnkActor*>(reinterpret_cast<UnkBaseComponent*>(self)->field_0x18)->field_0x30));
+    base::reflection::refl_InitPropertyBlackboardIds<UnkRefl_fn_7100a5e2f4>(
+        reinterpret_cast<base::reflection::PropertyBlackboardIds*>(m), id);
 }
 
 // fn_7100a5eb64: removes the entries of the inline array at +0x64 (0x18 bytes each, count at +0x60)

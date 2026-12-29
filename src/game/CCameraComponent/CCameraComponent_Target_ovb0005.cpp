@@ -150,17 +150,8 @@ void fn_71010e51e4(CCameraComponent* self) {
         fn_71010ea4fc(ctrl);
 }
 
-struct UnkCamBuiltId_ovb5 {
-    union {
-        CStrId id;
-    };
-
-    explicit UnkCamBuiltId_ovb5(const CRntString& str) { CStrId_ConstructFromRntString(&id, str, true); }
-    ~UnkCamBuiltId_ovb5() { id.~CStrId(); }
-};
-
 void fn_71010e64a4(CCameraComponent* self, const CRntString& name, bool flag) {
-    UnkCamCtrl_ovb5* ctrl = fn_7100df2404(g_unk_7101d47310, UnkCamBuiltId_ovb5(name).id);
+    UnkCamCtrl_ovb5* ctrl = fn_7100df2404(g_unk_7101d47310, CStrId(name, true));
     if (ctrl)
         fn_71010e5da4(self, ctrl, flag, true, true);
 }

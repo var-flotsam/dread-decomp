@@ -301,10 +301,9 @@ void fn_7100772cf8(UnkCentral_b0230* self, const CStrId* name) {
     const base::CountedRef* from_handle = &tmp.handle_slot;
     base::CountedRef* to_handle = reinterpret_cast<base::CountedRef*>(reinterpret_cast<u8*>(self) + 0x578);
     fn_710031d208(to_handle, from_handle);
-    u32 tmp_state = tmp.state;
     ErasedValueVector* to = reinterpret_cast<ErasedValueVector*>(&src->items);
     const ErasedValueVector* from = reinterpret_cast<const ErasedValueVector*>(&tmp.items);
-    __builtin_memcpy(&src->state, &tmp_state, 4);
+    src->state = tmp.state;
     fn_710023b29c(to, from);
     tmp.state = 0;
     fn_7100ad3588(reinterpret_cast<ErasedValueVector*>(&tmp.items));
@@ -496,9 +495,7 @@ struct UnkCavesHolder_b0230 {
     u8 pad_0x0[0x10];
     base::global::CRntString name;  // 0x10
     u8 pad_0x40[4];
-    union {
-        s32 ref_count;  // 0x44
-    };
+    s32 ref_count;  // 0x44
 };
 
 struct UnkCavesActor_b0230 {

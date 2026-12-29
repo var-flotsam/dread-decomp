@@ -271,9 +271,7 @@ void fn_7101202d1c(void* param, void* owner);
 struct UnkIdEntry_ovb0182 {
     u8 pad_0x0[0x10];
     u8 key[0x34];  // 0x10
-    union {
-        s32 refs;  // 0x44
-    };
+    s32 refs;  // 0x44
 };
 
 struct UnkNamedChild_ovb0182 {
