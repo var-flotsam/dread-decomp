@@ -98,7 +98,7 @@ bool fn_7100fd95c4(f32 a, f32 b, void* music, UnkMusicDef_fd95c4* def, u32 chann
         }
         fn_7100fd5d7c(reinterpret_cast<UnkMusicSlots_b0019*>(self), part.slot,
                       reinterpret_cast<const u64*>(&request.name));
-        fn_7100fd54c4(self, part.slot, reinterpret_cast<const UnkMusicRequest_l08cdc0*>(&request), mode->kind);
+        fn_7100fd54c4(self, part.slot, reinterpret_cast<UnkMusicRequest_lfd54c4&>(request), mode->kind);
         played = true;
     }
     return played;

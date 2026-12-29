@@ -1,3 +1,4 @@
+// build-flags: debug-info
 // Unit 2661 (CCutscene::CTunableCutscene): while the cutscene plays, seeks to the start of the take with the
 // given id (rounded up to a whole frame it is close to), and starts the cutscene when that is past its end.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
@@ -60,7 +61,8 @@ static inline f32 SnapTo_l068f7c(f32 value, f32 target, f32 margin) {
 }
 
 static inline f32 RoundToHundredths_l068f7c(f32 value) {
-    return roundf(value * 100.0f) / 100.0f;
+    const f32 scaled = value * 100.0f;
+    return roundf(scaled) / 100.0f;
 }
 
 // Rounds a time up to the next whole frame when it is within a hundredth of a frame of it.
@@ -98,7 +100,6 @@ static inline void Seek_l068f7c(UnkCutscene_l068f7c* self, f32 time) {
     }
 }
 
-// NON_MATCHING(minor): the same instructions in another order or with other registers; proved equivalent by tools/equiv_test.py.
 void fn_7101068f7c(void* object, void* arg) {
     UnkCutscene_l068f7c* self = static_cast<UnkCutscene_l068f7c*>(object);
     if (!self->IsPlaying())

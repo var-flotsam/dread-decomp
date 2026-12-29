@@ -88,7 +88,7 @@ s32 fn_7101091040(lua_State* L) {
         request.field_0x4 = value;
         request.field_0x8 = fn_7100fdc468(static_cast<UnkTuneMgrView_b0019*>(MusicManager_l091040()),
                                           reinterpret_cast<const u64*>(&entry.path));
-        fn_7100fd54c4(MusicManager_l091040(), slot, reinterpret_cast<const UnkMusicRequest_l08cdc0*>(&request),
+        fn_7100fd54c4(MusicManager_l091040(), slot, reinterpret_cast<UnkMusicRequest_lfd54c4&>(request),
                       NoMusicMode_l091040());
     }
     return 0;

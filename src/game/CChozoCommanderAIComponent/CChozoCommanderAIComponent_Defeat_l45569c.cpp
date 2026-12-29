@@ -84,7 +84,7 @@ void fn_710045569c(UnkChozoCommanderAI_l45569c* self, void* defeat) {
             request.field_0x14 = 1.0f;
             request.field_0x0 = 6;
             request.field_0x8 = 1.0f;
-            fn_7100fd54c4(MusicManager(), 1, &request, 0x10);
+            fn_7100fd54c4(MusicManager(), 1, reinterpret_cast<UnkMusicRequest_lfd54c4&>(request), 0x10);
         }
     }
 }

@@ -1,6 +1,5 @@
 // Unit 2568: gives the navigation-mesh manager a mesh: clears the table of the old one's trackers, then adds
 // one entry per name of the mesh's path records, whose tracker holds every record in its cell's list.
-// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/UnkDestructors.h"
@@ -85,16 +84,9 @@ struct UnkNavMesh_lebf67c {
     u32 map_count;             // 0x370
 };
 
-// The manager as this function sees it.
-struct UnkNavMeshManager_lebf67c {
-    UnkNavMesh* navmesh;
-    UnkNavMesh* state_navmesh;  // the query state's first word
-    u8 pad_0x10[0x62e30 - 0x10];
-    UnkNavPairArray_a3068 table;  // 0x62e30
-
-    UnkNavMesh_lebf67c* Mesh() const { return reinterpret_cast<UnkNavMesh_lebf67c*>(navmesh); }
-};
-static_assert(__builtin_offsetof(UnkNavMeshManager_lebf67c, table) == 0x62e30, "layout");
+static inline UnkNavMesh_lebf67c* MeshOf(const UnkNavMeshManager* manager) {
+    return reinterpret_cast<UnkNavMesh_lebf67c*>(manager->navmesh);
+}
 
 // A position in the mesh's maps, as base::UnkIterValue (base/UnkCollectionIter.h) keeps one: a name and its
 // map, owned (state 1) or referred to (state 2).
@@ -146,24 +138,47 @@ static inline void Add(UnkNavPairArray_a3068* table, const CStrId& name, const U
     ++table->count;
 }
 
-void fn_7100ebf67c(UnkNavMeshManager_lebf67c* self, UnkNavMesh* mesh) {
+// A name and the pair added under it, zeros at first.
+struct UnkNavItem_lebf67c {
+    CStrId name;
+    UnkNavPair_a3068 pair;
+
+    explicit UnkNavItem_lebf67c(const CStrId& name_) : name(name_), pair() {}
+};
+
+// A position in the table: its index and its pair.
+struct UnkNavPosition_lebf67c {
+    u64 index;
+    UnkNavPair_a3068* pair;
+};
+
+// Where the name is in the table, or the end.
+static inline UnkNavPosition_lebf67c Find(UnkNavPairArray_a3068* table, const CStrId& name) {
+    const u64 count = table->count;
+    UnkNavPair_a3068* pair = table->values;
+    const base::UnkStrIdMember* keys = table->keys;
+    for (u64 i = 0; i < count; ++i, ++pair)
+        if (keys[i].data == name.data)
+            return {i, pair};
+    return {count, table->End()};
+}
+
+// NON_MATCHING(minor): the same instructions in another order: in the lookup loop the steps of the pair's and the
+// key's pointers are swapped; proved equivalent by tools/equiv_test.py.
+void fn_7100ebf67c(UnkNavMeshManager* self, UnkNavMesh* mesh) {
     self->navmesh = mesh;
-    self->state_navmesh = mesh;
+    self->state.mesh = mesh;
     fn_7100ebf55c(reinterpret_cast<UnkTU2568_lebf55c*>(self));
 
-    for (UnkPathMapIter_lebf67c entry(self->Mesh()->map_keys, self->Mesh()->maps);
-         entry.ref.name != self->Mesh()->map_keys + self->Mesh()->map_count; ++entry) {
-        CStrId name = entry.Name();
-        Add(&self->table, name, UnkNavPair_a3068());
-        const base::UnkStrIdMember* key = self->table.keys;
-        UnkNavPair_a3068* pair = self->table.values;
-        u64 left = self->table.count;
-        for (; left != 0; --left, ++key, ++pair) {
-            if (key->data == name.data)
-                break;
-        }
-        if (left == 0)
+    auto* table = reinterpret_cast<UnkNavPairArray_a3068*>(&self->field_0x62e30);
+    for (UnkPathMapIter_lebf67c entry(MeshOf(self)->map_keys, MeshOf(self)->maps);
+         entry.ref.name != MeshOf(self)->map_keys + MeshOf(self)->map_count; ++entry) {
+        UnkNavItem_lebf67c item(entry.Name());
+        Add(table, item.name, item.pair);
+        const UnkNavPosition_lebf67c at = Find(table, item.name);
+        if (at.index == table->count)
             continue;
+        UnkNavPair_a3068* pair = at.pair;
         void* tracker = AllocateObject(0x128, 0x57);
         fn_71002b13dc(static_cast<UnkCellTable_l2b13dc*>(tracker), self->navmesh);
         pair->second = reinterpret_cast<u64>(tracker);
@@ -172,10 +187,13 @@ void fn_7100ebf67c(UnkNavMeshManager_lebf67c* self, UnkNavMesh* mesh) {
                 if (!records || records->count == 0)
                     continue;
                 fn_71002b199c(reinterpret_cast<UnkPool*>(pair->second), records->data[0].object.cell, records->count);
-                for (UnkPathRecord_lebf67c& record : *records)
+                UnkPathRecord_lebf67c* record = records->begin();
+                UnkPathRecord_lebf67c* end = records->end();
+                while (record != end)
                     fn_71002b1c7c(reinterpret_cast<UnkObjectTracker*>(pair->second),
-                                  reinterpret_cast<u64>(&record.object));
+                                  reinterpret_cast<u64>(&(record++)->object));
             }
         }
     }
 }
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.

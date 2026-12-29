@@ -6,6 +6,7 @@
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "game/UnkMask.h"
+#include "game/UnkMusicKind_l08cdc0.h"
 #include "game/UnkMusicRequest_b0019.h"
 #include "game/sound/CMusicManager.h"
 #include "game/sound/CMusicManager/CTunableMusicManager.h"
@@ -29,13 +30,6 @@ void fn_7100fd5ecc(UnkMusicMgr_lfd5ecc* self, u32 index, bool hold, f32 time);
 UnkPathVec_b0019* fn_7100fdd4fc(UnkPathVec_b0019* self, const UnkPathVec_b0019* other);
 
 static inline const UnkMask* AddressOf(const UnkMask& kind) { return &kind; }
-
-// A word taken by value; its copy constructor makes a caller pass a copy's address.
-struct UnkMusicKind_l08cdc0 {
-    u32 value;
-    UnkMusicKind_l08cdc0(u32 v) : value(v) {}
-    UnkMusicKind_l08cdc0(const UnkMusicKind_l08cdc0& other) : value(other.value) {}
-};
 
 // A request's list of file paths, assigned out of line.
 struct UnkMusicPaths_lfd54c4 : UnkPathVec_b0019 {
@@ -125,50 +119,49 @@ struct UnkMusicMgr_lfd54c4 {
 };
 static_assert(__builtin_offsetof(UnkMusicMgr_lfd54c4, field_0xf08) == 0xf08, "UnkMusicMgr_lfd54c4 layout");
 
-void fn_7100fd54c4(void* manager, s32 slot, const UnkMusicRequest_l08cdc0* new_request, UnkMusicKind_l08cdc0 kind) {
+void fn_7100fd54c4(void* manager, s32 slot, UnkMusicRequest_lfd54c4& request, UnkMusicKind_l08cdc0 kind) {
     auto* self = static_cast<UnkMusicMgr_lfd54c4*>(manager);
     auto* lists = static_cast<UnkMusicSlots_b0019*>(manager);
-    auto* request = reinterpret_cast<UnkMusicRequest_lfd54c4*>(const_cast<UnkMusicRequest_l08cdc0*>(new_request));
-    if (request->paths.count == 0)
+    if (request.paths.count == 0)
         return;
 
     UnkMusicRequest_lfd54c4& current = self->requests[slot];
     bool named = current.name.data != &g_string_pool->empty;
     if (named && current.paths.count != 0 &&
-        (SamePath_lfd54c4(FirstPath_lfd54c4(current.paths), FirstPath_lfd54c4(request->paths)) ||
-         current.name == request->name)) {
-        if (current.channel > request->channel) {
-            fn_7100fd5c10(lists, slot, reinterpret_cast<UnkMusicRequest_b0019*>(request), 0, true);
+        (SamePath_lfd54c4(FirstPath_lfd54c4(current.paths), FirstPath_lfd54c4(request.paths)) ||
+         current.name == request.name)) {
+        if (current.channel > request.channel) {
+            fn_7100fd5c10(lists, slot, reinterpret_cast<UnkMusicRequest_b0019*>(&request), 0, true);
             return;
         }
-        self->requests[slot] = *request;
-        if (current.channel < request->channel)
-            fn_7100fd5a90(lists, slot, AddressOf(UnkMask(1u << request->channel)));
-        fn_7100fd4544(static_cast<UnkMgr_0xf18*>(manager), slot, reinterpret_cast<UnkRequest_7100fd16ec*>(request),
+        self->requests[slot] = request;
+        if (current.channel < request.channel)
+            fn_7100fd5a90(lists, slot, AddressOf(UnkMask(1u << request.channel)));
+        fn_7100fd4544(static_cast<UnkMgr_0xf18*>(manager), slot, reinterpret_cast<UnkRequest_7100fd16ec*>(&request),
                       reinterpret_cast<const UnkMask*>(&kind));
         return;
     }
-    if (self->field_0xf08 && !(kind.value & 2) && request->channel != 8) {
-        fn_7100fd5c10(lists, slot, reinterpret_cast<UnkMusicRequest_b0019*>(request), 0, true);
+    if (self->field_0xf08 && !(kind.value & 2) && request.channel != 8) {
+        fn_7100fd5c10(lists, slot, reinterpret_cast<UnkMusicRequest_b0019*>(&request), 0, true);
         return;
     }
     if (named) {
-        if (!(kind.value & 2) && request->channel < current.channel) {
-            fn_7100fd5c10(lists, slot, reinterpret_cast<UnkMusicRequest_b0019*>(request), 0, true);
+        if (!(kind.value & 2) && request.channel < current.channel) {
+            fn_7100fd5c10(lists, slot, reinterpret_cast<UnkMusicRequest_b0019*>(&request), 0, true);
             return;
         }
-        if ((!(kind.value & 0x20) && request->channel < current.channel) || (kind.value & 0x14))
+        if ((!(kind.value & 0x20) && request.channel < current.channel) || (kind.value & 0x14))
             fn_7100fd5d7c(lists, slot, reinterpret_cast<const u64*>(&current.name));
         else
             fn_7100fd5c10(lists, slot, reinterpret_cast<UnkMusicRequest_b0019*>(&current), 0, false);
-        f32 time = request->field_0x10;
+        f32 time = request.field_0x10;
         fn_7100fd5ecc(static_cast<UnkMusicMgr_lfd5ecc*>(manager), slot, (kind.value & 0x34) == 0x20, time);
     }
     if (self->slots[slot].count != 0 &&
-        static_cast<UnkMusicRequest_lfd54c4*>(self->slots[slot].tail)->name.data == request->name.data) {
+        static_cast<UnkMusicRequest_lfd54c4*>(self->slots[slot].tail)->name.data == request.name.data) {
         fn_7100fd613c(lists, slot, true);
         return;
     }
-    fn_7100fd4544(static_cast<UnkMgr_0xf18*>(manager), slot, reinterpret_cast<UnkRequest_7100fd16ec*>(request),
+    fn_7100fd4544(static_cast<UnkMgr_0xf18*>(manager), slot, reinterpret_cast<UnkRequest_7100fd16ec*>(&request),
                   reinterpret_cast<const UnkMask*>(&kind));
 }

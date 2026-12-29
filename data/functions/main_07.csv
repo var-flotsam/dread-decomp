@@ -670,13 +670,13 @@ address,size,name,name_source,subsystem,status
 0x7100719808,28,fn_7100719808,unknown,game/components?,O
 0x7100719824,56,fn_7100719824,unknown,game/components?,O
 0x710071985c,56,fn_710071985c,unknown,game/components?,O
-0x7100719894,604,fn_7100719894,unknown,game/components?,U
+0x7100719894,604,fn_7100719894,unknown,game/components?,O
 0x7100719af0,528,fn_7100719af0,unknown,game/components?,O
 0x7100719d00,320,CAudioComponent_FindLinkBySoundHandle,inferred,game/components?,O
 0x7100719e40,1272,fn_7100719e40,unknown,game/components?,O
 0x710071a338,96,CAudioComponent_FindSoundHandleByPath,inferred,game/components?,O
 0x710071a398,396,fn_710071a398,unknown,game/components?,O
-0x710071a524,696,fn_710071a524,unknown,game/components?,U
+0x710071a524,696,fn_710071a524,unknown,game/components?,O
 0x710071a7dc,244,CAudioComponent_PlaySoundWithLimitCheck,inferred,game/components?,O
 0x710071a8d0,2764,fn_710071a8d0,unknown,game/components?,U
 0x710071b39c,436,fn_710071b39c,unknown,game/components?,O
@@ -687,8 +687,8 @@ address,size,name,name_source,subsystem,status
 0x710071ce1c,3132,fn_710071ce1c,unknown,game/components?,O
 0x710071da58,852,fn_710071da58,unknown,game/components?,O
 0x710071ddac,536,fn_710071ddac,unknown,game/components?,U
-0x710071dfc4,696,fn_710071dfc4,unknown,game/components?,U
-0x710071e27c,560,fn_710071e27c,unknown,game/components?,U
+0x710071dfc4,696,fn_710071dfc4,unknown,game/components?,O
+0x710071e27c,560,fn_710071e27c,unknown,game/components?,O
 0x710071e4ac,136,fn_710071e4ac,unknown,game/components?,O
 0x710071e534,308,CAudioComponent_ClearSoundSlots,inferred,game/components?,O
 0x710071e668,2976,fn_710071e668,unknown,game/components?,m

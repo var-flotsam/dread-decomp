@@ -1,14 +1,11 @@
 // CAudioComponent (tools/tu_map.py unit 1148): the component's update. Moves the listener, updates every sound slot
 // and link, then runs the audio presets' level fades; a fade that is back at 1 is dropped once no link uses its
 // preset.
-// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "base/math/CVector.h"
+#include "base/snd/CSoundSystem.h"
 #include "game/UnkTU23.h"
 #include "types.h"
-
-void fn_7100108084(UnkSoundMgr* mgr, const base::math::CVector3D* pos, const base::math::CVector3D* a,
-                   const base::math::CVector3D* b);
 
 struct UnkAudioComponent_l71f208;
 struct UnkAudioEntry_l71f208;
@@ -36,28 +33,37 @@ static inline bool IsNear(f32 a, f32 b) {
     return (low <= b) & (high >= b);
 }
 
-// The level fade of a preset (0x18 bytes).
-struct UnkAudioFade_l71e27c {
-    f32 age;       // 0x0
-    f32 value;     // 0x4
-    f32 from;      // 0x8
-    f32 to;        // 0xc
-    f32 duration;  // 0x10
-    f32 time;      // 0x14
+static inline f32 AtMostOne(f32 v) {
+    return v >= 1.0f ? 1.0f : v;
+}
 
-    void Update(f32 dt) {
-        age += dt;
-        if (IsNear(value, to))
-            return;
-        time += dt;
-        if (time < duration) {
-            f32 t = time / duration;
-            t = !(t >= 1.0f) ? t : 1.0f;
+// A value on its way from one level to another (the sound voices of UnkTU101 have the same).
+struct UnkLevelFade_l71e27c {
+    f32 value;
+    f32 from;      // 0x4
+    f32 to;        // 0x8
+    f32 duration;  // 0xc
+    f32 elapsed;   // 0x10
+
+    bool IsDone() const { return IsNear(value, to); }
+
+    // Moves on by `dt` and gives the new value.
+    f32 Update(f32 dt) {
+        elapsed += dt;
+        if (elapsed < duration) {
+            f32 t = AtMostOne(elapsed / duration);
             value = from + t * (to - from);
         } else {
             value = to;
         }
+        return value;
     }
+};
+
+// The fade of a preset's level (0x18 bytes).
+struct UnkAudioFade_l71e27c {
+    f32 field_0x0;  // counts up by the frame's time
+    UnkLevelFade_l71e27c level;
 };
 static_assert(sizeof(UnkAudioFade_l71e27c) == 0x18, "UnkAudioFade_l71e27c layout");
 
@@ -113,12 +119,15 @@ void fn_710071e27c(UnkAudioComponent_l71e27c* self, f32 dt) {
                       reinterpret_cast<UnkAudioEntry_l71f208*>(&link));
     UnkAudioFade_l71e27c* fade = self->fades.values;
     while (self->fades.values + self->fades.count != fade) {
-        fade->Update(dt);
+        fade->field_0x0 += dt;
+        if (!fade->level.IsDone())
+            fade->level.Update(dt);
         u32 index = fade - self->fades.values;
-        if (self->CountUsers(self->fades.keys[index]) == 0 && fade->value == 1.0f && IsNear(1.0f, fade->to)) {
+        if (self->CountUsers(self->fades.keys[index]) == 0 && fade->level.value == 1.0f && fade->level.IsDone()) {
             fade = self->fades.EraseAt(index);
         } else {
             ++fade;
         }
     }
 }
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.

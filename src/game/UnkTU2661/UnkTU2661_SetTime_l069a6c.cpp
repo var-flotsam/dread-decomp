@@ -1,3 +1,4 @@
+// build-flags: debug-info
 // Unit 2661 (CCutscene::CTunableCutscene): moves a cutscene to a time, snapped to a whole frame: either straight
 // there, or from take to take, looping or holding the takes that ask for it; then tells the camera how far into
 // the take it is.
@@ -11,7 +12,7 @@
 #include "game/UnkTU0.h"
 #include "game/UnkTU1134.h"
 #include "game/UnkTU2661.h"
-#include "../../../src/game_s7/UnkIter.h"
+#include "../../game_s7/UnkIter.h"
 #include "types.h"
 
 struct UnkCutscene_l0694f4;
@@ -53,11 +54,17 @@ static inline bool IsNearFrame(f32 value, f32 target) {
     return value - 0.01f <= target && value + 0.01f >= target;
 }
 
+static inline f32 RoundToHundredths(f32 value) {
+    const f32 scaled = value * 100.0f;
+    return roundf(scaled) / 100.0f;
+}
+
 // Rounds a time up to the next whole frame when it is within a hundredth of a frame of it.
 static inline f32 SnapToFrame(f32 seconds) {
-    const f32 frames = roundf(seconds * 30.0f * 100.0f) / 100.0f;
+    const f32 frames = RoundToHundredths(seconds * 30.0f);
     const f32 whole = ceilf(frames);
-    return (IsNearFrame(frames, whole) ? whole : frames) * (1.0f / 30.0f);
+    const f32 snapped = (IsNearFrame(frames, whole) ? whole : frames) * (1.0f / 30.0f);
+    return snapped;
 }
 
 static inline f32 FrameTime(s32 frame) {
@@ -86,7 +93,7 @@ struct UnkTake_l069a6c {
     void* shot;
 
     f32 Start() const { return FrameTime(frame); }
-    f32 End() const { return FrameTime(def->length + frame); }
+    f32 End() const { return FrameTime(frame + def->length); }
     bool Contains(f32 time) const { return Start() <= time && End() > time; }
 };
 static_assert(sizeof(UnkTake_l069a6c) == 0x18, "UnkTake_l069a6c layout");
@@ -95,21 +102,20 @@ struct UnkTakeList_l069a6c {
     UnkTake_l069a6c* data;
     u32 count;
 
+    using Iter = UnkIter<const UnkTake_l069a6c>;
+    Iter begin() const { return {data}; }
+    Iter end() const { return {data + count}; }
+    Iter Find(f32 time) const {
+        return std::find_if(begin(), end(), [time](const UnkTake_l069a6c& take) { return take.Contains(time); });
+    }
+    const UnkTake_l069a6c& operator[](u32 i) const { return data[i]; }
     const UnkTake_l069a6c* Last() const {
         const UnkTake_l069a6c* end = &data[count];
         return count ? &end[-1] : end;
     }
-    const UnkTake_l069a6c* begin() const { return data; }
-    const UnkTake_l069a6c* end() const { return data + count; }
-    // The take that holds a time, or the end.
-    const UnkTake_l069a6c* Find(f32 time) const {
-        return std::find_if(UnkIter<const UnkTake_l069a6c>{begin()}, UnkIter<const UnkTake_l069a6c>{end()}, [time](const UnkTake_l069a6c& take) { return take.Contains(time); }).p;
-    }
-    bool IsLast(const UnkTake_l069a6c* take) const { return count != 0 && take == &data[count - 1]; }
-    // The take playing at a time; the last one past the end.
     const UnkTake_l069a6c* At(f32 time) const {
-        const UnkTake_l069a6c* take = Find(time);
-        return take == end() ? Last() : take;
+        const Iter take = Find(time);
+        return take == end() ? Last() : take.p;
     }
 };
 
@@ -153,7 +159,12 @@ struct UnkCutscene_l069a6c {
     u8 pad_0x4c0[0x38];
     UnkCameraRef_l069a6c* camera;  // 0x4f8
 
-    f32 Length() const { return frame_time * static_cast<f32>(frame_count); }
+    f32 Length() const {
+        const f32 frames = static_cast<f32>(frame_count);
+        return frame_time * frames;
+    }
+    // Whether the take that is playing is the last one.
+    bool AtLast() const { return takes.count != 0 && current == &takes[takes.count - 1]; }
     UnkTrack* Track() { return reinterpret_cast<UnkTrack*>(track); }
 };
 static_assert(__builtin_offsetof(UnkCutscene_l069a6c, current) == 0x178, "UnkCutscene_l069a6c layout");
@@ -204,7 +215,8 @@ void fn_7101069a6c(UnkCutscene_l0694f4* cutscene, f32 time, bool seek, bool adva
     if (!advance) {
         const UnkTake_l069a6c* take = self->takes.At(time);
         SetFrame(self, static_cast<f32>(take->frame));
-        time = time <= 0.0f ? 0.0f : Min(self->Length(), time);
+        const f32 length = self->Length();
+        time = time <= 0.0f ? 0.0f : Min(length, time);
         self->time = SnapTo(time, self->Length());
         ApplyTime(self, time);
         SetTake(self, take, false);
@@ -241,7 +253,7 @@ void fn_7101069a6c(UnkCutscene_l0694f4* cutscene, f32 time, bool seek, bool adva
                 const bool holds = self->mode == 3 || take->kind == 2;
                 const bool loops = take->kind == 1;
                 if (!holds && !loops) {
-                    if (!self->takes.IsLast(take) || self->mode == 1)
+                    if (!self->AtLast() || self->mode == 1)
                         fn_710119a4fc(g_unk_7101d47330);
                 }
                 left = SnapTo(left - (end - self->time), 0.0f);
@@ -251,7 +263,7 @@ void fn_7101069a6c(UnkCutscene_l0694f4* cutscene, f32 time, bool seek, bool adva
                 if (loops) {
                     self->time = self->current->Start();
                     SetFrame(self, self->time);
-                } else if (self->current && self->takes.IsLast(self->current)) {
+                } else if (self->current && self->AtLast()) {
                     if (self->mode != 1)
                         break;
                     self->time = 0.0f;

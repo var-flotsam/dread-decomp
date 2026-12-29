@@ -1,7 +1,6 @@
 // CAudioComponent's unit: stopping every sound slot whose file-path id is `*path`. Each one fades its
 // sound out (fn_7100105a80) and its fader too (fn_7100072328, or fn_7100d7c604 on the owner when it has
 // none), then leaves the slot array, and the live sound count drops.
-// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/snd/SoundHandle.h"
@@ -30,6 +29,11 @@ struct UnkAudioFadeHandle_l71a524 {
     }
 };
 
+// Whether a time is within a thousandth of `other`.
+static inline bool IsNearly(f32 time, f32 other) {
+    return time - 0.001f <= other && time + 0.001f >= other;
+}
+
 // A sound slot of the component (0xd0 bytes): copied with fn_710071faf4, released with fn_710071f878.
 struct UnkAudioStopSound_l71a524 {
     u8 pad_0x0[0x28];
@@ -50,6 +54,11 @@ struct UnkAudioStopSound_l71a524 {
                       reinterpret_cast<const UnkStruct_710071faf4*>(&other));
     }
     ~UnkAudioStopSound_l71a524() { fn_710071f878(reinterpret_cast<UnkAudioSound_ovb0015*>(this)); }
+
+    // Whether the slot's sound already fades out over (about) this time, a time that is not zero.
+    bool IsFadingOver(f32 fade) const {
+        return stopping && handle.Get() && !IsNearly(fade, 0.0f) && IsNearly(fade, handle.Get()->field_0x100);
+    }
 };
 static_assert(sizeof(UnkAudioStopSound_l71a524) == 0xd0, "UnkAudioStopSound_l71a524 layout");
 
@@ -80,11 +89,6 @@ struct UnkAudioStopComponent_l71a524 {
     UnkAudioStopSounds_l71a524 sounds;  // 0x48
 };
 
-// Whether a time is within a thousandth of `other`.
-static inline bool IsNearly(f32 time, f32 other) {
-    return time - 0.001f <= other && time + 0.001f >= other;
-}
-
 // Fades the slot's rumble out, or stops the owner's when the slot has none.
 static inline void FadeRumble(UnkAudioStopComponent_l71a524* self, UnkAudioStopSound_l71a524* slot, f32 fade) {
     if (void* rumble = slot->fader.Get())
@@ -104,16 +108,14 @@ void fn_710071a524(UnkEntitySoundComponent* component, void* path, f32 time, f32
             ++it;
             continue;
         }
-        UnkSound* sound = it->handle.Get();
-        if (!sound) {
+        if (!it->handle.Get()) {
             it->stopping = true;
             ++it;
             continue;
         }
         // A negative time asks for the slot's own.
         f32 fade = time < 0.0f ? it->fade_time : time;
-        // Already fading out over (about) this time: leave it.
-        if (it->stopping && !IsNearly(fade, 0.0f) && IsNearly(fade, sound->field_0x100)) {
+        if (it->IsFadingOver(fade)) {
             ++it;
             continue;
         }
@@ -132,3 +134,4 @@ void fn_710071a524(UnkEntitySoundComponent* component, void* path, f32 time, f32
         --g_unk_717270f61c;
     } while (self->sounds.data + self->sounds.count != it);
 }
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.

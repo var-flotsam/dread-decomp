@@ -34,6 +34,7 @@ struct UnkGfxBuffer252 {
 extern UnkGfxBufferAttrib* g_unk_716e2cae08[];  // the pool's records
 extern u32 g_unk_716e34ae08;                    // how many are in use
 
+// CLEANUP(steering): barrier: keeps the load of buffer->base after its store on both paths
 void fn_7100161e60(UnkGfxBuffer252* buffer, u32 kind, u32 a, u32 offset, u32 format, const void* data, u32 size,
                    u32 b) {
     if (!buffer)
@@ -62,6 +63,8 @@ void fn_7100161e60(UnkGfxBuffer252* buffer, u32 kind, u32 a, u32 offset, u32 for
         if (buffer->flags & 4) {
             if (data)
                 buffer->base = static_cast<const u8*>(data);
+            // The original reads the base again on both paths.
+            asm volatile("" ::: "memory");
             attrib->data = buffer->base + (offset & ~3u);
         } else {
             attrib->data = data;

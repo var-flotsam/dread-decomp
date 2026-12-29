@@ -1,7 +1,6 @@
 // CAudioComponent (tools/tu_map.py unit 1148): stops the sound a handle names: the slot playing it fades its sound
 // and its rumble out and leaves the slot array, and the live sound count drops. A slot that already fades out over
 // (about) this time is left.
-// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/snd/SoundHandle.h"
@@ -99,24 +98,29 @@ void fn_7100719894(void* player, base::snd::SoundHandle handle, f32 time, f32 va
     UnkSound* target = handle.Get();
     if (!target)
         return;
+    if (self->sounds.count == 0)
+        return;
     bool stopped = false;
+    u64 i = 0;
     UnkAudioSlot_l719894* it = self->sounds.data;
-    UnkAudioSlot_l719894* data = it;
-    for (u64 i = 0, count = self->sounds.count; i != count && !stopped; ++i, ++it) {
-        UnkAudioSlot_l719894* slot = data + i;
-        if (slot->handle.Get() == target) {
+    UnkAudioSlot_l719894* pos = self->sounds.data;  // the slot to erase
+    for (; !stopped && i != self->sounds.count; ++i) {
+        UnkAudioSlot_l719894* slot = &self->sounds.data[i];
+        if (it->handle.Get() == target) {
             // A negative time asks for the slot's own.
-            f32 fade = time < 0.0f ? slot->fade_time : time;
+            f32 fade = time < 0.0f ? it->fade_time : time;
             // Already fading out over (about) this time: leave it.
-            if (!(slot->stopping && !IsNearly(fade, 0.0f) && IsNearly(fade, slot->handle.Get()->field_0x100))) {
-                it->stopping = true;
-                fn_7100105a80(it->handle.Get(), fade, value);
-                FadeRumble(self, it, fade, value);
-                u32 index = it - self->sounds.data;
-                self->sounds.EraseAt(index);
+            if (!(it->stopping && !IsNearly(fade, 0.0f) && IsNearly(fade, it->handle.Get()->field_0x100))) {
+                slot->stopping = true;
+                fn_7100105a80(slot->handle.Get(), fade, value);
+                FadeRumble(self, slot, fade, value);
+                self->sounds.EraseAt(pos - self->sounds.data);
                 --g_unk_717270f61c;
                 stopped = true;
             }
         }
+        pos = slot + 1;
+        ++it;
     }
 }
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
