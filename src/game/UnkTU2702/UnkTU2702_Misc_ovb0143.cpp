@@ -375,7 +375,8 @@ void fn_710110bb4c(UnkCancelSelf_b0143* self, void* arg, u32 id, bool) {
     }
     f32 v = (f32)total * 1.5f;
     f32 rounded = v > 0.0f ? __builtin_ceilf(v) : __builtin_floorf(v);
-    fn_710110bc0c(self, arg, id, 2, (s32)rounded);
+    fn_710110bc0c(reinterpret_cast<UnkAIComponent_l10bc0c*>(self),
+                  *reinterpret_cast<UnkAttackList_l10bc0c*>(arg), id, 2, (s32)rounded);
 }
 
 

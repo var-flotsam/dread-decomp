@@ -668,9 +668,7 @@ static inline f32 Mix_j(f32 a, f32 b, f32 t) {
         return b;
     if (t < 0.0f)
         return a;
-    f32 p = a * (1.0f - t);
-    f32 q = b * t;
-    return q + p;
+    return a * (1.0f - t) + b * t;
 }
 
 void fn_710110030c(UnkRampSelf_j* self, f32 dt) {

@@ -4,6 +4,7 @@
 #include "base/UnkIdKindKey.h"
 #include "base/UnkLinkedList.h"
 #include "base/global/CRntVector.h"
+#include "game/UnkPathList_ovb0146.h"
 #include "game/UnkTU2702.h"
 #include "types.h"
 
@@ -47,17 +48,18 @@ struct UnkPathBody_l110330 : base::UnkLinkedList<UnkPathNode_l110330> {
 
     // Unlinks `node`, destroys and frees it; nothing happens if it is not in the list.
     void Erase(UnkPathNode_l110330* node) {
-        UnkPathNode_l110330* cur = head;
         UnkPathNode_l110330* prev = nullptr;
-        while (cur) {
-            UnkPathNode_l110330* next = cur->next;
+        UnkPathNode_l110330* it = head;
+        while (it) {
+            UnkPathNode_l110330* cur = it;
+            it = it->next;
             if (cur == node) {
                 if (prev) {
-                    prev->next = next;
+                    prev->next = it;
                     if (tail == node)
                         tail = prev;
                 } else {
-                    head = next;
+                    head = it;
                 }
                 if (--count == 0) {
                     head = nullptr;
@@ -68,17 +70,17 @@ struct UnkPathBody_l110330 : base::UnkLinkedList<UnkPathNode_l110330> {
                 return;
             }
             prev = cur;
-            cur = next;
         }
     }
 };
 
-struct UnkPathList_ovb0146 {
+struct UnkPathList_l110330 {
     u8 pad_0x0[8];
     UnkPathBody_l110330 body;  // 0x8
 };
 
-void fn_7101110330(UnkPathList_ovb0146* self, f32 limit) {
+void fn_7101110330(UnkPathList_ovb0146* self_, f32 limit) {
+    UnkPathList_l110330* self = reinterpret_cast<UnkPathList_l110330*>(self_);
     f32 length = self->body.Length();
     bool done = false;
     while (!done && self->body.tail) {

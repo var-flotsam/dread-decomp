@@ -98,6 +98,11 @@ static inline f32 DistanceSq_710073fea8(const CVector3D* a, const UnkVec3Result*
     return DistanceSq(*reinterpret_cast<const Vector3*>(a), *reinterpret_cast<const Vector3*>(b));
 }
 
+inline void Sort_710073fea8(UnkSwarmDist_l73fea8* first, UnkSwarmDist_l73fea8* last) {
+    UnkSwarmDistLess_l73fea8 less;
+    fn_7100744000(UnkIter<UnkSwarmDist_l73fea8>{first}, UnkIter<UnkSwarmDist_l73fea8>{last}, less);
+}
+
 bool fn_710073fea8(UnkSwarmUpdate_b65a4* update, const UnkVec3Result* pos, UnkSwarmPoint_b65a4* out, f32 range) {
     UnkFlockingSwarm_l73fea8* self = reinterpret_cast<UnkFlockingSwarm_l73fea8*>(update);
     u32 n = self->groups->Count();
@@ -109,9 +114,7 @@ bool fn_710073fea8(UnkSwarmUpdate_b65a4* update, const UnkVec3Result* pos, UnkSw
         f32 dz = Outside_710073fea8(pos->z, bounds->min.z, bounds->max.z);
         order.PushBackCopy(MakeDist_710073fea8(dx * dx + dy * dy + dz * dz, i));
     }
-    UnkSwarmDistLess_l73fea8 less;
-    UnkIter<UnkSwarmDist_l73fea8> first = {order.data};
-    fn_7100744000(first, first + order.count, less);
+    Sort_710073fea8(order.begin(), order.end());
 
     f32 min_sq = range < 0.0f ? -1.0f : range * range;
     bool found = false;
@@ -138,6 +141,10 @@ bool fn_710073fea8(UnkSwarmUpdate_b65a4* update, const UnkVec3Result* pos, UnkSw
             break;
         }
     }
-    order.Free();
+    void* data = order.data;
+    if (data) {
+        order.Clear();
+        order.allocator->Free(order.data);
+    }
     return found;
 }

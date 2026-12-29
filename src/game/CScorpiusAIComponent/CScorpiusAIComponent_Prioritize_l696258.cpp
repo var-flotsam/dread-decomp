@@ -83,7 +83,8 @@ static inline void* Current(UnkScorpiusAI_l696258* self) {
 }
 
 void CScorpiusAIComponent_MovePoisonousGasAttackToListFront(UnkScorpiusAI_l696258* self, UnkScorpiusOther_l696258* other, u32 id) {
-    fn_710110bc0c(self, other, id, 2, 6);
+    fn_710110bc0c(reinterpret_cast<UnkAIComponent_l10bc0c*>(self),
+                  *reinterpret_cast<UnkAttackList_l10bc0c*>(other), id, 2, 6);
     if (self->phase != 2)
         return;
 
