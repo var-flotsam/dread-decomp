@@ -66,7 +66,7 @@ struct UnkSamusMovement_sm42 {
 };
 
 static inline UnkTracked_sm42* Tracked(UnkGameManager* gm) {
-    return *reinterpret_cast<UnkTracked_sm42**>(reinterpret_cast<char*>(gm) + 0x29a0);
+    return reinterpret_cast<UnkTracked_sm42*>(gm->field_0x29a0);
 }
 
 UnkVec3_sm42 fn_71009e83fc(UnkSamusMovement_sm42* self) {

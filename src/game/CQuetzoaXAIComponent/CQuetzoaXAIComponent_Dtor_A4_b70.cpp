@@ -10,6 +10,7 @@
 #include "game/CQuetzoaXAIComponent.h"
 #include "game/UnkTU341.h"
 #include "game_s2/WeakHandle.h"
+#include "reflected/CQuetzoaXAIComponent.h"
 #include "types.h"
 
 extern void* g_unk_7101a58d90[];
@@ -49,7 +50,9 @@ struct UnkQuetzoaXLink_A4_b70 {
 
 struct UnkQuetzoaXList_A4_b70 {
     static void Release(char* self) {
-        reinterpret_cast<base::UnkCallbackListShort<UnkQuetzoaXDtor_A4_b70>*>(self + 0x14b88)->~UnkCallbackListShort();
+        reinterpret_cast<base::UnkCallbackListShort<UnkQuetzoaXDtor_A4_b70>*>(
+            &reinterpret_cast<CQuetzoaXAIComponent*>(self)->wpCoreXSpawnPoint)
+            ->~UnkCallbackListShort();
     }
 };
 

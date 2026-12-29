@@ -3,6 +3,7 @@
 #include "base/global/CRntVector.h"
 #include "base/math/CVector.h"
 #include "game/CLifeComponent.h"
+#include "game/CSpawnPointComponent.h"
 #include "game/UnkNavMeshManager.h"
 #include "game/UnkTU108.h"
 #include "game/UnkTU365.h"
@@ -68,7 +69,7 @@ struct UnkAreaTarget_ov110 {
 
 struct UnkAreaPart_ov110 {
     u8 pad_0x0[0x10];
-    u8* part;  // 0x10, the breakable part at its +0x1b8
+    CSpawnPointComponent* part;  // 0x10
 };
 
 struct UnkAreaHolder_ov110 {
@@ -124,7 +125,7 @@ void* CElectrifyingAreaComponent_LookUpOwnerObjectEntry(UnkElectrifyingAreaA5_b6
             return nullptr;
     }
     UnkAreaTarget_ov110* target = reinterpret_cast<UnkAreaTarget_ov110*>(
-        *fn_71002a76a4(reinterpret_cast<UnkBreakablePart*>(holder->child->part + 0x1b8)));
+        *fn_71002a76a4(reinterpret_cast<UnkBreakablePart*>(&holder->child->part->wpNavigableShape)));
     if (!target)
         return nullptr;
     UnkAreaObject_ov110* object = target->object;

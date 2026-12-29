@@ -6,6 +6,7 @@
 #include "base/reflection/UnkReflStatics.h"
 #include "game/CMultiModelUpdaterComponent.h"
 #include "game/CSamusModelUpdaterComponent.h"
+#include "game/UnkComponent.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTU2553.h"
 #include "types.h"
@@ -27,7 +28,7 @@ struct UnkGameManagerHandles_710093aca8 {
 };
 
 void fn_710093aca8(char* self, const u64* id) {
-    void* actor = *reinterpret_cast<void**>(self + 0x30);
+    void* actor = reinterpret_cast<UnkBaseComponent*>(self)->field_0x30;
     void* player = fn_7100defcd4(g_unk_7101d47310);
     UnkGameManager* manager = g_unk_7101d47310;
     void* owner;

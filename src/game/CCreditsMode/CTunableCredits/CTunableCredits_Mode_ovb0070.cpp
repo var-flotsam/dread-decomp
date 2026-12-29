@@ -20,6 +20,7 @@
 #include "game/sound/CMusicManager.h"
 #include "game/sound/CMusicManager/CTunableMusicManager.h"
 #include "game_s2/WeakHandle.h"
+#include "reflected/base/snd/CSoundSystemATK/CTunableSoundSystemATK.h"
 #include "types.h"
 #include "game/UnkMask.h"
 #include "base/UnkVtableList.h"
@@ -136,7 +137,9 @@ void fn_71011841b4(UnkCreditsMode_ovb0070* self, f32 dt) {
             mode.kind = 0x4e;
             fn_7100fd90d8(0.0f, 0.0f, music, &name, 7, &mode, 0, 0, nullptr);
         }
-        f32 volume = *reinterpret_cast<const f32*>(reinterpret_cast<const u8*>(&g_tunable_sound_system_atk) + 0x2c);
+        f32 volume =
+            reinterpret_cast<const base::snd::CSoundSystemATK::CTunableSoundSystemATK*>(&g_tunable_sound_system_atk)
+                ->fMusicVolume;
         fn_71000fbe1c(reinterpret_cast<UnkRampTable*>(reinterpret_cast<u8*>(sound) + 8), 1, volume, 0.3f);
     }
 }

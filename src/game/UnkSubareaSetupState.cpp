@@ -50,7 +50,7 @@ static_assert(__builtin_offsetof(UnkSubareaSetupState, field_0x17c) == 0x17c, "U
 
 // The id's hash (the CRC-64 its pool entry keeps at +0x30).
 static inline u64 IdHash(const CStrId& id) {
-    return *reinterpret_cast<const u64*>(reinterpret_cast<const char*>(id.data) + 0x30);
+    return id.data->Key();
 }
 
 // The pool's empty entry formed from the pool's address as bytes (fn_7100fac2d4 compares an id

@@ -174,6 +174,30 @@ struct UnkAreaOwner_ovb0124 {
     u32 z;
 };
 
+struct UnkEntityState;
+
+struct UnkAreaPosition_ovb0124 {
+    u8 pad_0x0[0x44];
+    f32 x;
+    u8 pad_0x48[0xc];
+    f32 y;
+    u8 pad_0x58[0xc];
+    f32 z;
+};
+
+struct UnkAreaUnitLink2_ovb0124 {
+    u8 pad_0x0[0x10];
+    UnkEntityState* state;  // 0x10
+};
+
+struct UnkAreaUnit_ovb0124 {
+    u8 pad_0x0[0x18];
+    UnkAreaPosition_ovb0124* owner;  // 0x18
+    u8 pad_0x20[0x588];
+    u8 field_0x5a8[0x130];
+    UnkAreaUnitLink2_ovb0124* link;  // 0x6d8
+};
+
 struct UnkForcedArea_ovb0124 {
     u8 pad_0x0[0x18];
     UnkAreaOwner_ovb0124* owner;  // 0x18
@@ -195,9 +219,9 @@ void CForcedMovementAreaComponent_SetOffsetSideFromShapeTest(UnkForcedArea_ovb01
         fn_7100ddb6dc(reg);
         g_unk_71726bee10 = reg;
     }
-    if (char* unit = reinterpret_cast<char*>(fn_7100ddb768(reinterpret_cast<UnkUnit2547*>(reg)))) {
+    if (auto* unit = reinterpret_cast<UnkAreaUnit_ovb0124*>(fn_7100ddb768(reinterpret_cast<UnkUnit2547*>(reg)))) {
         auto* target = reinterpret_cast<UnkAreaTarget_ovb0124*>(
-            *fn_71002a76a4(reinterpret_cast<UnkBreakablePart*>(unit + 0x5a8)));
+            *fn_71002a76a4(reinterpret_cast<UnkBreakablePart*>(unit->field_0x5a8)));
         if (target && target->actor) {
             void* shape = reinterpret_cast<UnkAreaTracker_ovb0124*>(fn_710028aca8(target->actor))->shape;
             if (shape) {
@@ -386,10 +410,10 @@ void fn_71007ec21c(UnkForcedAreaEmmy_ovb0124* self) {
         fn_7100ddb6dc(reg);
         g_unk_71726bee10 = reg;
     }
-    char* unit = reinterpret_cast<char*>(fn_7100ddb768(reinterpret_cast<UnkUnit2547*>(reg)));
+    auto* unit = reinterpret_cast<UnkAreaUnit_ovb0124*>(fn_7100ddb768(reinterpret_cast<UnkUnit2547*>(reg)));
     if (!unit)
         return;
-    auto* link = *reinterpret_cast<UnkAreaUnitLink_ovb0124**>(unit + 0x6d8);
+    auto* link = reinterpret_cast<UnkAreaUnitLink_ovb0124*>(unit->link);
     if (!link || !link->actor)
         return;
     void* emmy = fn_71007ea32c(link->actor);
@@ -575,28 +599,6 @@ struct UnkDoorRegistry_b61;
 struct UnkUnit2547;
 struct UnkCentralUnit;
 struct UnkPlayer;
-struct UnkEntityState;
-
-struct UnkAreaPosition_ovb0124 {
-    u8 pad_0x0[0x44];
-    f32 x;
-    u8 pad_0x48[0xc];
-    f32 y;
-    u8 pad_0x58[0xc];
-    f32 z;
-};
-
-struct UnkAreaUnitLink2_ovb0124 {
-    u8 pad_0x0[0x10];
-    UnkEntityState* state;  // 0x10
-};
-
-struct UnkAreaUnit_ovb0124 {
-    u8 pad_0x0[0x18];
-    UnkAreaPosition_ovb0124* owner;  // 0x18
-    u8 pad_0x20[0x6b8];
-    UnkAreaUnitLink2_ovb0124* link;  // 0x6d8
-};
 
 struct UnkForcedAreaDoor_ovb0124 {
     u8 pad_0x0[0x18];

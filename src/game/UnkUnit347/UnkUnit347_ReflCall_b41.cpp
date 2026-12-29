@@ -3,6 +3,7 @@
 // fn_71002634f8 on the object at 8 and returns its pointer result as a reflected value described by fn_71002295ac.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/reflection/ReflectedAttributes.h"
+#include "base/reflection/UnkReflTypedPtr.h"
 #include "base/reflection/UnkReflValue.h"
 #include "types.h"
 
@@ -22,7 +23,7 @@ static inline void* ArgPtr_b41a1(UnkReflValue* arg) {
 
 UnkReflValue fn_7100264040(void*, char* obj, UnkReflValue* const* args) {
     UnkReflValue* a = args[0];
-    char* target = *reinterpret_cast<char**>(obj + 8);
+    char* target = static_cast<char*>(reinterpret_cast<base::reflection::UnkReflTypedPtr*>(obj)->ptr);
     void* p0 = ArgPtr_b41a1(&a[0]);
     void* p1 = ArgPtr_b41a1(&a[1]);
     void* v = fn_71002634f8(target, p0, p1);

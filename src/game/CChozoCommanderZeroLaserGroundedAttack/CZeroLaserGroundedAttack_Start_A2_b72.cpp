@@ -7,6 +7,7 @@
 #include "game/CAbilityGhostAura.h"
 #include "game/CAnimationComponent.h"
 #include "game/CChozoCommanderGroundAttack.h"
+#include "game/UnkActor.h"
 #include "game/UnkTU2772.h"
 #include "game_s2/UnkChozoCommanderAttack.h"
 #include "game_s2/WeakHandle.h"
@@ -23,7 +24,7 @@ struct UnkZeroLaserTrackLink_A2_b72 {
 
 struct UnkZeroLaserAttack_A2_b72 {
     u8 pad_0x0[0x8];
-    char* owner;
+    UnkActor* owner;
     u8 pad_0x10[0x18];
     u32 field_0x28;
     u8 pad_0x2c[0x2c];
@@ -66,7 +67,7 @@ void fn_71004467a4(UnkZeroLaserAttack_A2_b72* self) {
     UnkZeroLaserTrackLink_A2_b72* link = &self->link;
     link->context = self;
     link->callback = fn_7100448f28;
-    UnkWeakTarget* track = *reinterpret_cast<UnkWeakTarget**>(self->owner + 0x220);
+    UnkWeakTarget* track = static_cast<UnkWeakTarget*>(self->owner->field_0x220);
     if (track) {
         RemoveTrackLink_A2_b72(self, link);
         fn_7100316018(track, &self->handle);

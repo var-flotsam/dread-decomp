@@ -20,10 +20,23 @@ struct UnkMenuAnimChange {
     UnkMenuAnimOwner* owner;
     u8 pad_0x38[0x8];
     UnkMenuAnimLink link;    // 0x40
-    WeakHandle* handle;   // 0x58
+    UnkWeakRef handle;   // 0x58
 };
 
 void fn_7100932ed0();
+
+static inline void Unhook(UnkMenuAnimChange* self, UnkMenuAnimLink* link) {
+    WeakHandle* handle = self->handle.handle;
+    if (!handle)
+        return;
+    if (UnkWeakTarget* target = handle->target)
+        fn_710117b3f0(target, link);
+    if (WeakHandle* p = self->handle.handle) {
+        if (--p->ref_count == 0)
+            p->vf_0x10();
+        self->handle.handle = nullptr;
+    }
+}
 
 // Registers the change callback with the object the owner tracks (nothing when there is none).
 void fn_7100932b48(UnkMenuAnimChange* self) {
@@ -33,16 +46,7 @@ void fn_7100932b48(UnkMenuAnimChange* self) {
     UnkMenuAnimLink* link = &self->link;
     link->context = self;
     link->callback = fn_7100932ed0;
-    if (WeakHandle* handle = self->handle) {
-        if (UnkWeakTarget* target = handle->target)
-            fn_710117b3f0(target, link);
-        if (WeakHandle* p = self->handle) {
-            if (--p->ref_count == 0)
-                p->vf_0x10();
-            self->handle = nullptr;
-        }
-    }
-    // The slot is addressed by its offset.
-    fn_7100316018(track, reinterpret_cast<UnkWeakRef*>(reinterpret_cast<char*>(self) + 0x58));
-    fn_710117b3e8(self->handle ? self->handle->target : nullptr, link);
+    Unhook(self, link);
+    fn_7100316018(track, &self->handle);
+    fn_710117b3e8(self->handle.handle ? self->handle.handle->target : nullptr, link);
 }

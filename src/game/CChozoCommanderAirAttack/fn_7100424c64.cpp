@@ -3,13 +3,16 @@
 #include "game/CAttack.h"
 #include "game/CChozoCommanderAirAttack.h"
 #include "game/CChozoCommanderAttack.h"
+#include "reflected/CChozoCommanderAirAttack.h"
 #include "types.h"
 
 void fn_7100424c64(char* self, const char* other) {
+    auto* attack = reinterpret_cast<CChozoCommanderAirAttack*>(self);
+    auto* source = reinterpret_cast<const CChozoCommanderAirAttack*>(other);
     *reinterpret_cast<void***>(self) = &g_unk_7101a24060[2];
-    __builtin_memcpy(self + 0x8, other + 0x8, 32);
+    __builtin_memcpy(&attack->owner, &source->owner, 32);
     *reinterpret_cast<void***>(self) = &g_unk_7101a35248[2];
-    __builtin_memcpy(self + 0x28, other + 0x28, 32);
+    __builtin_memcpy(&attack->aim_angle, &source->aim_angle, 32);
     *reinterpret_cast<void***>(self) = &g_unk_7101a35018[2];
-    *reinterpret_cast<u64*>(self + 0x48) = *reinterpret_cast<const u64*>(other + 0x48);
+    attack->chozo_commander_air_char_class = source->chozo_commander_air_char_class;
 }

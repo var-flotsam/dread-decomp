@@ -268,7 +268,7 @@ bool fn_7100c9e2a8(UnkQueryObj* self) {
 }
 
 static inline u64 LayerKey(const base::global::CStrId& id) {
-    return *reinterpret_cast<const u64*>(reinterpret_cast<const char*>(id.data) + 0x30);
+    return id.data->Key();
 }
 
 static inline bool HasLayer(const UnkQueryObj* self) {

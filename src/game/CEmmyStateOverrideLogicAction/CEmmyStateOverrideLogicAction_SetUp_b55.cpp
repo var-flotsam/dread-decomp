@@ -10,6 +10,7 @@
 #include "base/CountedRef.h"
 #include "game/CAbilityEnergyWave.h"
 #include "game/CTriggerLogicAction.h"
+#include "game/UnkActor.h"
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkTU811.h"
 #include "game/behaviortree/CEmmyPatrolAction.h"
@@ -73,8 +74,7 @@ struct UnkEmmyStateOverrideAction_b55 {
 };
 
 static inline UnkAnimationComponent* Anim(UnkEmmyActor_b55* a) {
-    char* c = a->field_0x30;
-    return *reinterpret_cast<UnkAnimationComponent**>(c + 0x220);
+    return static_cast<UnkAnimationComponent*>(reinterpret_cast<UnkActor*>(a->field_0x30)->field_0x220);
 }
 
 void CEmmyStateOverrideLogicAction_ApplyModeToGlobalActorList(UnkEmmyStateOverrideAction_b55* self) {

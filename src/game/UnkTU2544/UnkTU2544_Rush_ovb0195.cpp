@@ -193,7 +193,7 @@ struct UnkRush_b0195 {
     u32 level;
     u8 pad_0x104[4];
     UnkRefObject* ref_0x108;
-    u8 pad_0x110[0x998 - 0x110];
+    u8 field_0x110[13][0xa8];
     u8 pad_0x998[0xa38 - 0x998];
     f64 field_0xa38;
     s32 field_0xa40;
@@ -211,7 +211,10 @@ struct UnkRush_b0195 {
     f32 field_0xa54;
     f32 field_0xa58;
     f32 field_0xa5c;
-    u8 pad_0xa60[0xc60 - 0xa60];
+    u8 pad_0xa60[0xa68 - 0xa60];
+    u8 field_0xa68[0xa8];
+    u8 field_0xb10[0xa8];
+    u8 field_0xbb8[0xa8];
     s32 survival_record_0xc60;
     f32 survival_time_0xc64;
     bool new_record_0xc68;
@@ -222,7 +225,9 @@ struct UnkRush_b0195 {
     u8 pad_0xc78[0xc80 - 0xc78];
     u8 link_0xc80[0x18];
     WeakHandle* handle_0xc98;
-    u8 pad_0xca0[0xdf0 - 0xca0];
+    u8 field_0xca0[0x70];
+    u8 field_0xd10[0x70];
+    u8 field_0xd80[0x70];
     f32 timer_0xdf0;
     bool flag_0xdf4;
     u8 pad_0xdf5[3];
@@ -521,12 +526,11 @@ static inline void DestroyParam_b0195(UnkRushParam_b0195* p) {
 struct UnkRushRecord_b0195;
 
 void fn_7100db8154(UnkRush_b0195* self) {
-    char* raw = reinterpret_cast<char*>(self);
     self->vtable = &g_unk_7101aa94b8[2];
     fn_7100dd27ec(reinterpret_cast<UnkRushSub_b0195*>(self->sub_0xdf8));
-    DestroyParam_b0195(reinterpret_cast<UnkRushParam_b0195*>(raw + 0xd80));
-    DestroyParam_b0195(reinterpret_cast<UnkRushParam_b0195*>(raw + 0xd10));
-    DestroyParam_b0195(reinterpret_cast<UnkRushParam_b0195*>(raw + 0xca0));
+    DestroyParam_b0195(reinterpret_cast<UnkRushParam_b0195*>(self->field_0xd80));
+    DestroyParam_b0195(reinterpret_cast<UnkRushParam_b0195*>(self->field_0xd10));
+    DestroyParam_b0195(reinterpret_cast<UnkRushParam_b0195*>(self->field_0xca0));
     *reinterpret_cast<void***>(self->link_0xc80) = &g_unk_7101a22d48[2];
     if (self->handle_0xc98) {
         if (self->handle_0xc98->target)
@@ -536,12 +540,12 @@ void fn_7100db8154(UnkRush_b0195* self) {
                 handle->vf_0x10();
         }
     }
-    fn_7100db8374(reinterpret_cast<UnkRushRecord_b0195*>(raw + 0xbb8));
-    fn_7100db8374(reinterpret_cast<UnkRushRecord_b0195*>(raw + 0xb10));
-    fn_7100db8374(reinterpret_cast<UnkRushRecord_b0195*>(raw + 0xa68));
+    fn_7100db8374(reinterpret_cast<UnkRushRecord_b0195*>(self->field_0xbb8));
+    fn_7100db8374(reinterpret_cast<UnkRushRecord_b0195*>(self->field_0xb10));
+    fn_7100db8374(reinterpret_cast<UnkRushRecord_b0195*>(self->field_0xa68));
 #pragma clang loop unroll(full)
     for (int i = 12; i >= 0; --i)
-        fn_7100db8468(reinterpret_cast<UnkRushIds_b0195*>(raw + 0x110 + 0xa8 * i));
+        fn_7100db8468(reinterpret_cast<UnkRushIds_b0195*>(self->field_0x110[i]));
     if (UnkRefObject* ref = self->ref_0x108) {
         if (--ref->ref_count == 0)
             ref->vf_0x10();

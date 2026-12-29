@@ -85,7 +85,8 @@ struct UnkAimComponent_l3516b8 {
 // The part found in `world` by name, null when there is none or it is not usable.
 inline UnkSwitchObject* FindPart(UnkWorld* world, u64 hash) {
     UnkPart* part = fn_7101152b90(world, hash);
-    if (part && !fn_710114e680(reinterpret_cast<UnkObject*>(world), reinterpret_cast<const u8*>(part)[0xb]))
+    if (part && !fn_710114e680(reinterpret_cast<UnkObject*>(world),
+                               reinterpret_cast<UnkSwitchObject*>(part)->field_0x8.type_at_3()))
         part = nullptr;
     return reinterpret_cast<UnkSwitchObject*>(part);
 }

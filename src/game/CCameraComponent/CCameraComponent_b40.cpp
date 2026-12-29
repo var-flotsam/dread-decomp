@@ -6,6 +6,7 @@
 // fn_71010df6c0.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/reflection/ReflectedAttributes.h"
+#include "base/reflection/UnkReflTypedPtr.h"
 #include "base/reflection/UnkReflValue.h"
 #include "game/CCameraComponent.h"
 #include "reflected/CCameraComponent.h"
@@ -51,7 +52,7 @@ static inline CCameraCtrl** Find_b40a3(CCameraComponent* self, const u64* id) {
 
 UnkReflValue fn_71010e791c(void*, char* obj, UnkReflValue* const* args) {
     UnkReflValue* a = args[0];
-    auto* target = *reinterpret_cast<CCameraComponent**>(obj + 8);
+    auto* target = static_cast<CCameraComponent*>(reinterpret_cast<base::reflection::UnkReflTypedPtr*>(obj)->ptr);
     const u64* id = static_cast<const u64*>(ArgPtr_b40a3(a));
     CCameraCtrl** it = Find_b40a3(target, id);
     CCameraCtrl* v = it == target->ctrls.End() ? nullptr : *it;

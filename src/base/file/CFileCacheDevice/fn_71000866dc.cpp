@@ -2,6 +2,7 @@
 // (src/base/global/fn_7100080a00.cpp) does: here the node's link is at 0x10 and the node has
 // nothing to destroy before it is freed (buckets through fn_7100086810): fn_71000866dc.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "base/file/UnkFileCacheSet.h"
 #include "base/global/CRntVector.h"
 #include "base/file/CFileCacheDevice.h"
 #include "base/global/StringPoolInternals.h"
@@ -9,8 +10,9 @@
 using base::global::UnkPoolIter;
 
 void fn_71000866dc(char* set, UnkPoolIter* it) {
+    UnkFileCacheSet* self = reinterpret_cast<UnkFileCacheSet*>(set);
     u32 bucket;
-    if (it->ref.set && *reinterpret_cast<u32*>(it->ref.set + 0x48) == it->ref.version) {
+    if (it->ref.set && reinterpret_cast<UnkFileCacheSet*>(it->ref.set)->version == it->ref.version) {
         bucket = it->ref.bucket;
     } else {
         bucket = -1;
@@ -24,9 +26,9 @@ void fn_71000866dc(char* set, UnkPoolIter* it) {
     if (!node)
         return;
     char* prev = it->prev;
-    u32& first = *reinterpret_cast<u32*>(set + 0x28);
-    u32& count = *reinterpret_cast<u32*>(set + 8);
-    char*& first_node = *reinterpret_cast<char**>(set + 0x30);
+    u32& first = self->first_bucket;
+    u32& count = self->buckets.count;
+    char*& first_node = reinterpret_cast<char*&>(self->first_node);
     if (*slot == node) {
         *slot = *reinterpret_cast<char**>(node + 0x10);
         if (bucket == first) {
@@ -38,7 +40,7 @@ void fn_71000866dc(char* set, UnkPoolIter* it) {
     }
     if (prev)
         *reinterpret_cast<char**>(prev + 0x10) = *reinterpret_cast<char**>(node + 0x10);
-    --*reinterpret_cast<u32*>(set + 0x44);
-    (*reinterpret_cast<base::IAllocator**>(set + 0x38))->Free(node);
-    ++*reinterpret_cast<u32*>(set + 0x48);
+    --self->node_count;
+    self->node_allocator->Free(node);
+    ++self->version;
 }

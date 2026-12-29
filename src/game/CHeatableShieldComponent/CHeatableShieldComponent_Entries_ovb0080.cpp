@@ -13,6 +13,7 @@
 #include "base/UnkParallelFind.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
+#include "base/reflection/UnkReflTypedPtr.h"
 #include "base/reflection/UnkReflValue.h"
 #include "game/CHeatableShieldComponent.h"
 #include "game/UnkComponent.h"
@@ -127,7 +128,7 @@ static inline void* OptArgPtr_b0080(UnkReflValue* arg) {
 
 void fn_710086cc04(char* obj, UnkReflValue* const* args) {
     UnkReflValue* a = args[0];
-    auto* self = *reinterpret_cast<UnkHeatableShield_b0080**>(obj + 8);
+    auto* self = static_cast<UnkHeatableShield_b0080*>(reinterpret_cast<base::reflection::UnkReflTypedPtr*>(obj)->ptr);
     fn_710086c218(self, OptArgPtr_b0080(&a[0]), *static_cast<const bool*>(ArgPtr_b0080(&a[1])),
                   OptArgPtr_b0080(&a[2]), OptArgPtr_b0080(&a[3]), OptArgPtr_b0080(&a[4]), OptArgPtr_b0080(&a[5]),
                   OptArgPtr_b0080(&a[6]), OptArgPtr_b0080(&a[7]), OptArgPtr_b0080(&a[8]));
@@ -151,7 +152,7 @@ struct UnkHeatableEntries_b0080 {
 
 void fn_710086d380(char* obj, UnkReflValue* const* args) {
     UnkReflValue* a = args[0];
-    auto* self = *reinterpret_cast<UnkHeatableEntries_b0080**>(obj + 8);
+    auto* self = static_cast<UnkHeatableEntries_b0080*>(reinterpret_cast<base::reflection::UnkReflTypedPtr*>(obj)->ptr);
     const CStrId* key = static_cast<const CStrId*>(OptArgPtr_b0080(&a[0]));
     const CStrId* name = static_cast<const CStrId*>(OptArgPtr_b0080(&a[1]));
     UnkHeatableEntryR_b0080* entry = UnkParallelFindSlot(self, *key);
@@ -161,7 +162,7 @@ void fn_710086d380(char* obj, UnkReflValue* const* args) {
 
 UnkReflValue CHeatableShieldComponent_InvokeSetTimeToStartHeatRecover(void*, char* obj, UnkReflValue* const* args) {
     UnkReflValue* a = args[0];
-    auto* self = *reinterpret_cast<UnkHeatableEntries_b0080**>(obj + 8);
+    auto* self = static_cast<UnkHeatableEntries_b0080*>(reinterpret_cast<base::reflection::UnkReflTypedPtr*>(obj)->ptr);
     const CStrId* key = static_cast<const CStrId*>(OptArgPtr_b0080(&a[0]));
     const auto* id = static_cast<const base::UnkStrIdMember*>(OptArgPtr_b0080(&a[1]));
     UnkHeatableEntryR_b0080* entry = UnkParallelFindSlot(self, *key);

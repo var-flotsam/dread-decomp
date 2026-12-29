@@ -9,6 +9,7 @@
 #include "game/CActorComponent.h"
 #include "game/CBlackboard.h"
 #include "game/CTeamManager/CTunableTeamManager.h"
+#include "game/UnkBombLaying.h"
 #include "game/UnkBufferStringPool.h"
 #include "game/UnkCentralUnitEntry.h"
 #include "game/UnkGameBlackboard.h"
@@ -47,16 +48,6 @@ struct UnkCentralUnitState_le19f84 {
 struct UnkCentralUnit_le19f84 {
     u8 pad_0x0[0x40];
     UnkCentralUnitState_le19f84* field_0x40;
-};
-
-struct UnkBossActor_le19f84 {
-    u8 pad_0x0[0x240];
-    ReflectedObject* ai;  // 0x240
-};
-
-struct UnkBossHolder_le19f84 {
-    u8 pad_0x0[0x10];
-    UnkBossActor_le19f84* actor;  // 0x10
 };
 
 struct UnkGameManagerView_le19f84 {
@@ -113,8 +104,8 @@ s32 fn_7100e19f84() {
         fn_71011a664c(manager);
         g_unk_71726b2398 = manager;
     }
-    if (UnkBossHolder_le19f84* holder = *reinterpret_cast<UnkBossHolder_le19f84**>(manager + 0x100)) {
-        if (UnkBossActor_le19f84* actor = holder->actor) {
+    if (UnkBombBossHolder* holder = reinterpret_cast<UnkBombBossManager*>(manager)->boss) {
+        if (UnkBombBossActor* actor = holder->actor) {
             if (ReflectedObject* ai = actor->ai) {
                 if (IsA_le19f84<fn_71003ab524>(ai))
                     return 3;

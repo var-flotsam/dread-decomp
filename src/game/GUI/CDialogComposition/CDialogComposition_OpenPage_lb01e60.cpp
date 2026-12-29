@@ -20,6 +20,7 @@
 #include "game/UnkTU2553.h"
 #include "game/UnkTU2747.h"
 #include "game/sound/SGUISoundEventsSelector.h"
+#include "reflected/GUI/CLabel.h"
 #include "types.h"
 
 using base::global::CRntString;
@@ -71,7 +72,7 @@ bool fn_7100b01e60(void* target, const UnkDialogText* text, const CStrId& page, 
         fn_71004f3ea4(*slot, slot);
         *slot = nullptr;
     }
-    *slot = reinterpret_cast<base::DeferredSet<void>*>(reinterpret_cast<char*>(label) + 0x198);
+    *slot = reinterpret_cast<base::DeferredSet<void>*>(&reinterpret_cast<GUI::CLabel*>(label)->on_typing_finished);
     fn_71004f3cf0(*slot, slot);
     fn_71011cdce8(reinterpret_cast<UnkGuiObj*>(self), true);
     fn_71011cdc30(reinterpret_cast<UnkGuiObj*>(self), true);

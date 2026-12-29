@@ -16,6 +16,7 @@
 #include "game/CScenario.h"
 #include "game/CTriggerComponent.h"
 #include "game/CWaterTriggerChangeComponent.h"
+#include "game/UnkActor.h"
 #include "game/UnkBufferStringPool.h"
 #include "game/UnkFileRequestArgs.h"
 #include "game/UnkGameManager.h"
@@ -38,6 +39,7 @@
 #include "game/UnkTU2564.h"
 #include "game/UnkTU2668.h"
 #include "game/UnkTU2677.h"
+#include "game/UnkTU2726.h"
 #include "game/UnkTU2727.h"
 #include "game/UnkTU2730.h"
 #include "game/UnkTU2768.h"
@@ -49,6 +51,7 @@
 #include "game/UnkTU99.h"
 #include "game/nn/time.h"
 #include "game/sound/CMusicManager/CTunableMusicManager.h"
+#include "reflected/base/snd/CSoundSystemATK/CTunableSoundSystemATK.h"
 #include "base/UnkVtableList.h"
 
 using base::global::CStrId;
@@ -72,27 +75,25 @@ CStrId fn_7100de9c30(UnkGameManager* self) {
 
 // The object behind +0x498 starts with a pointer-sized field, then a string.
 bool fn_7100deabe4(UnkGameManager* self) {
-    char* object = static_cast<char*>(self->field_0x498);
-    if (object)
-        return CRntString_EqualsCString(reinterpret_cast<const base::global::CRntString*>(object + 8), "EDITOR");
+    auto* mode = static_cast<UnkNamedMode*>(self->field_0x498);
+    if (mode)
+        return CRntString_EqualsCString(&mode->name, "EDITOR");
     return false;
 }
 
 // Whether the object behind +0x498 is named "INGAME" and its word at +0x260 is set; false when
 // there is none.
 bool fn_7100df5c94(UnkGameManager* self) {
-    if (self->field_0x498 &&
-        CRntString_EqualsCString(reinterpret_cast<const base::global::CRntString*>(static_cast<char*>(self->field_0x498) + 8),
-                      "INGAME"))
-        return *reinterpret_cast<s32*>(static_cast<char*>(self->field_0x498) + 0x260) != 0;
+    if (self->field_0x498 && CRntString_EqualsCString(&static_cast<UnkNamedMode*>(self->field_0x498)->name, "INGAME"))
+        return static_cast<UnkMenu_l18a284*>(self->field_0x498)->field_0x260 != 0;
     return false;
 }
 
 // Whether the object behind +0x498 is named "VIEWER"; false when there is none.
 bool fn_7100deac04(UnkGameManager* self) {
-    char* object = static_cast<char*>(self->field_0x498);
-    if (object)
-        return CRntString_EqualsCString(reinterpret_cast<const base::global::CRntString*>(object + 8), "VIEWER");
+    auto* mode = static_cast<UnkNamedMode*>(self->field_0x498);
+    if (mode)
+        return CRntString_EqualsCString(&mode->name, "VIEWER");
     return false;
 }
 
@@ -155,8 +156,8 @@ void* fn_7100deba8c(UnkGameManager* self, const u64* id, const u32* flags) {
         if (*flags & 4) {
             for (UnkGameManagerListNode* n = self->field_0x2698; n; n = n->next) {
                 if (n->object) {
-                    char* entry = static_cast<char*>(n->object);
-                    if (*reinterpret_cast<u64*>(*reinterpret_cast<char**>(entry + 0x30) + 0x30) == *id)
+                    auto* entry = static_cast<UnkActor*>(n->object);
+                    if (reinterpret_cast<CStrId*>(entry->field_0x30)->data->Key() == *id)
                         return entry;
                 }
             }
@@ -540,9 +541,9 @@ static inline T* Singleton(T*& instance) {
 }
 
 static inline bool IsMode(UnkGameManager* self, const char* name) {
-    char* object = static_cast<char*>(self->field_0x498);
-    if (object)
-        return CRntString_EqualsCString(reinterpret_cast<const CRntString*>(object + 8), name);
+    auto* mode = static_cast<UnkNamedMode*>(self->field_0x498);
+    if (mode)
+        return CRntString_EqualsCString(&mode->name, name);
     return false;
 }
 
@@ -625,7 +626,9 @@ void fn_7100df19c0(UnkGameManager* self) {
     }
     fn_710006cea8(Singleton<UnkInputHolder, 0x48, fn_710006cd9c>(g_unk_7101d47340), true);
     UnkSoundMgr* sound = g_unk_7101d4d820;
-    f32 volume = *reinterpret_cast<f32*>(reinterpret_cast<char*>(&g_tunable_sound_system_atk) + 0x28);
+    const auto& tunable =
+        reinterpret_cast<const base::snd::CSoundSystemATK::CTunableSoundSystemATK&>(g_tunable_sound_system_atk);
+    f32 volume = tunable.fSfxVolume;
     fn_71000fbe1c(reinterpret_cast<UnkRampTable*>(reinterpret_cast<char*>(sound) + 8), 0, volume, 0.0f);
     if (!steps->field_0x578) {
         CBlackboard* blackboard = &self->field_0x968;
@@ -829,7 +832,7 @@ s32 fn_7100df99f8(UnkGameManager* self, u32 mode, const UnkProfileOpCallback* ca
                 UnkGameManagerIdTable& table = GameManagerIdTable();
                 const CGameBBPropID& name = Qid(reinterpret_cast<UnkGameManagerDef&>(g_unk_7172758c30));
                 s32 value = 0;
-                if (CBlackboard::CSection* section = fn_71010472e0(blackboard, *reinterpret_cast<CStrId*>(table.pad_0x0 + 0x1148))) {
+                if (CBlackboard::CSection* section = fn_71010472e0(blackboard, table.field_0x1148)) {
                     if (!blackboard->field_0xe8) {
                         UnkTypedValue v;
                         v.type = base::reflection::ValueType<s32>();

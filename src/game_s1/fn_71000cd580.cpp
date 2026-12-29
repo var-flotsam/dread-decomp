@@ -78,7 +78,7 @@ struct UnkCopiedIdPair {
 // bytes, unless it is stored through field_0x0).
 struct UnkCopiedReflValue {
     void* field_0x0;
-    const char* type;
+    const base::reflection::CType* type;
     u32 kind;
     u32 field_0x14;
 
@@ -88,10 +88,8 @@ struct UnkCopiedReflValue {
         kind = other.kind;
         const void* value = nullptr;
         if (other.type)
-            value = other.field_0x14 == 1 || *reinterpret_cast<const u64*>(other.type + 0x18) >= 9 ? other.field_0x0
-                                                                                                  : &other;
-        fn_71000a18d4(reinterpret_cast<base::reflection::UnkReflValue*>(this),
-                      reinterpret_cast<const base::reflection::CType*>(other.type), value, false);
+            value = other.field_0x14 == 1 || other.type->m_size >= 9 ? other.field_0x0 : &other;
+        fn_71000a18d4(reinterpret_cast<base::reflection::UnkReflValue*>(this), other.type, value, false);
     }
 };
 

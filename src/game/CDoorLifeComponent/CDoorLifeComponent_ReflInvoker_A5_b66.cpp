@@ -2,10 +2,12 @@
 // CDoorLifeComponent_Set_A5_b65.cpp): two bool arguments, the empty status {0, 0, 2, 1} as in
 // CEmmyValveComponent_ReflInvoker_A5_b65.cpp.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "base/reflection/UnkReflTypedPtr.h"
 #include "base/reflection/UnkReflValue.h"
 #include "game/UnkTU1376.h"
 #include "types.h"
 
+using base::reflection::UnkReflTypedPtr;
 using base::reflection::UnkReflValue;
 
 struct UnkDoorLife_b44a2;
@@ -17,7 +19,7 @@ static inline void* ArgPtr_A5_b66(UnkReflValue* arg) {
 }
 
 UnkReflValue fn_71008dc890(void*, char* obj, UnkReflValue* const* args) {
-    UnkDoorLife_b44a2* target = *reinterpret_cast<UnkDoorLife_b44a2**>(obj + 8);
+    UnkDoorLife_b44a2* target = static_cast<UnkDoorLife_b44a2*>(reinterpret_cast<UnkReflTypedPtr*>(obj)->ptr);
     UnkReflValue* values = args[0];
     bool open = *static_cast<bool*>(ArgPtr_A5_b66(&values[0]));
     u8 quiet = *static_cast<u8*>(ArgPtr_A5_b66(&values[1]));  // read as a byte, not a bool

@@ -8,6 +8,7 @@
 
 #include "base/UnkCloneHelpers.h"
 #include "base/UnkNodeOwner.h"
+#include "base/WideString.h"
 #include "base/global/CRntString.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
@@ -298,7 +299,7 @@ struct UnkLogText_lb56980 : UnkGuiText {
     ~UnkLogText_lb56980() { fn_7100066e44(this); }
 
     bool IsEmpty() const {
-        const char32_t* text = *reinterpret_cast<const char32_t* const*>(unk_0x0 + 8);
+        const char32_t* text = reinterpret_cast<const base::WideString*>(this)->characters;
         return !text || !*text;
     }
     void Append(const UnkLogText_lb56980& other) {

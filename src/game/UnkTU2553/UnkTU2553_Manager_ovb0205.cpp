@@ -36,6 +36,7 @@
 #include "game/UnkGameManagerIdTable.h"
 #include "game/UnkIdTextData.h"
 #include "game/UnkItemProperties.h"
+#include "game/UnkModel.h"
 #include "game/UnkRenderManager.h"
 #include "game/UnkSubAreaGuiCache.h"
 #include "game/UnkTU0.h"
@@ -317,7 +318,7 @@ s32 fn_7100deb830(UnkGameManager* manager, const CStrId& id) {
 // ---- fn_7100defd08
 struct UnkTgmIdNode_b205 {
     base::global::CFilePathStrId id;
-    u8* object;
+    UnkModel* object;
     UnkTgmIdNode_b205* next;
 };
 struct UnkTgmIdSet_b205 {
@@ -354,9 +355,9 @@ static inline void ResetPath(base::global::CFilePathStrId& id) {
 void fn_7100defd08(UnkGameManager* manager) {
     UnkTgmIdSetOwner_b205* self = reinterpret_cast<UnkTgmIdSetOwner_b205*>(manager);
     for (UnkTgmIdNode_b205* n = self->set.head; n; n = n->next) {
-        u8* object = n->object;
+        UnkModel* object = n->object;
         fn_71002199d8(g_unk_7101d47300,
-                      object ? reinterpret_cast<UnkItemBase_71011a91c4*>(object + 8) : nullptr, 0);
+                      object ? reinterpret_cast<UnkItemBase_71011a91c4*>(&object->field_0x8) : nullptr, 0);
     }
     if (self->set.count) {
         for (UnkTgmIdNode_b205* n = self->set.head; n;) {

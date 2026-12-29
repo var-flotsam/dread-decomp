@@ -66,14 +66,14 @@ struct UnkShapeOwner_l7053a0 {
 };
 
 struct UnkPosed_l7053a0 {
-    u8 pad_0x0[0x44];
+    u8 pad_0x0[0x30];
+    base::global::CStrId field_0x30;
+    u8 pad_0x38[0xc];
     f32 x;  // 0x44
 };
 
 struct UnkDoorOwner_l7053a0 : UnkPosed_l7053a0 {
-    base::global::CStrId* Key() {
-        return reinterpret_cast<base::global::CStrId*>(reinterpret_cast<u8*>(this) + 0x30);
-    }
+    base::global::CStrId* Key() { return &field_0x30; }
     u8 pad_0x48[0x1f8 - 0x48];
     UnkShapeOwner_l7053a0* body;  // 0x1f8
     u8 pad_0x200[0x40];

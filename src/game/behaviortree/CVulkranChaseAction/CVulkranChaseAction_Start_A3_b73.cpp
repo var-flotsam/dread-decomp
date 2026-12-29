@@ -9,6 +9,7 @@
 #include "base/reflection/UnkReflCast.h"
 #include "game/CAbilityGhostAura.h"
 #include "game/CAnimationComponent.h"
+#include "game/UnkActor.h"
 #include "game/behaviortree/CBehavior.h"
 #include "game_s2/WeakHandle.h"
 #include "types.h"
@@ -28,7 +29,7 @@ struct UnkVulkranTrackLink_A3_b73 {
 
 struct UnkVulkranChase_A3_b73 {
     u8 pad_0x0[0x18];
-    char* owner;
+    UnkActor* owner;
     u8 pad_0x20[0x10];
     ReflectedObject* ai;     // 0x30
     ReflectedObject* cls;    // 0x38
@@ -64,16 +65,16 @@ void fn_71006d73f0(UnkVulkranChase_A3_b73* self) {
     self->field_0x5c = -1.0f;
     self->field_0x60 = -1.0f;
     self->id = base::global::CStrId::Empty();
-    ReflectedObject* ai = *reinterpret_cast<ReflectedObject**>(self->owner + 0x240);
+    ReflectedObject* ai = static_cast<ReflectedObject*>(self->owner->field_0x240);
     ReflectedObject* vulkran = ai && fn_710009d50c(ai->refl_GetDynamicClass(), fn_71006db2b8()) ? ai : nullptr;
     self->ai = vulkran;
     ReflectedObject* cls = vulkran ? *reinterpret_cast<ReflectedObject**>(reinterpret_cast<char*>(vulkran) + 0x10) : nullptr;
     self->cls = cls && fn_710009d50c(cls->refl_GetDynamicClass(), fn_71006d85b4()) ? cls : nullptr;
-    if (*reinterpret_cast<UnkWeakTarget**>(self->owner + 0x220)) {
+    if (self->owner->field_0x220) {
         UnkVulkranTrackLink_A3_b73* link = &self->link;
         link->context = self;
         link->callback = fn_71006d847c;
-        UnkWeakTarget* track = *reinterpret_cast<UnkWeakTarget**>(self->owner + 0x220);
+        UnkWeakTarget* track = static_cast<UnkWeakTarget*>(self->owner->field_0x220);
         if (WeakHandle* handle = self->handle.handle) {
             if (UnkWeakTarget* target = handle->target)
                 fn_710117b3f0(target, link);

@@ -34,7 +34,7 @@ static inline const u64* ItemId() {
 u32 XParasiteAI_PickWeightedChoice(UnkXParasiteAI* self) {
     UnkXParasiteWeights* w = &self->weights;
     UnkItem_710083e9d4* item = nullptr;
-    auto* link = *reinterpret_cast<UnkXParasitePlayerLink_ovo0307**>(reinterpret_cast<u8*>(g_unk_7101d47310) + 0x29a0);
+    auto* link = reinterpret_cast<UnkXParasitePlayerLink_ovo0307*>(g_unk_7101d47310->field_0x29a0);
     if (link && link->player) {
         if (link->player->guns)
             item = fn_710083e9d4(link->player->guns, ItemId(), false);

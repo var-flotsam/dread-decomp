@@ -13,6 +13,7 @@
 #include "UnkClone.h"
 #include "base/UnkCloneCalls.h"
 #include "base/global/CRntVector.h"
+#include "base/reflection/CEnumType.h"
 #include "base/reflection/CType.h"
 #include "base/reflection/UnkReflTypeDtors.h"
 #include "game/UnkTU83.h"
@@ -25,7 +26,8 @@ using UnkIdRecord = UnkCloneStrIdElem<UnkIdRecordOwner_0xf0, 0, 0x10, UnkCloneSt
 
 static inline void Destroy(char* self) {
     *reinterpret_cast<char**>(self) = unk_7101a1b3a0 + 0x10;
-    reinterpret_cast<base::global::CRntVector<UnkIdRecord>*>(self + 0xf0)->Free();
+    auto* type = reinterpret_cast<base::reflection::CEnumType*>(self);
+    reinterpret_cast<base::global::CRntVector<UnkIdRecord>*>(&type->m_values)->Free();
     fn_710009cc04(self);
 }
 

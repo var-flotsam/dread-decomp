@@ -5,6 +5,7 @@
 #include "game/UnkNavMeshCell.h"
 #include "game/UnkNavMeshManager.h"
 #include "game/UnkPath442.h"
+#include "game/UnkTU1122.h"
 #include "types.h"
 
 struct UnkCharacterMovementCell_ovb0021;
@@ -26,7 +27,7 @@ struct UnkOwner_l0cd610 {
     u8 pad_0x0[0x218];
     UnkOwnerActor_l0cd610* actor;  // 0x218
     u8 pad_0x220[0x20];
-    u8* path;  // 0x240
+    UnkPathFollower_l702ec4* follower;  // 0x240
 };
 
 struct UnkEnemyMovement_l0cd610 {
@@ -47,11 +48,11 @@ static inline UnkNavMeshManager* NavManager() {
 void fn_71010cd610(UnkEnemyMovement_l0cd610* self) {
     UnkNavMesh* mesh = NavManager()->navmesh;
     UnkOwner_l0cd610* owner = self->owner;
-    u8* path = owner->path;
-    if (mesh && path) {
+    UnkPathFollower_l702ec4* follower = owner->follower;
+    if (mesh && follower) {
         UnkOwnerActor_l0cd610* actor = owner->actor;
         if (actor && actor->field_0x848 && actor->field_0x848->kind == 1) {
-            UnkPath442* line = reinterpret_cast<UnkPath442*>(path + 0x68);
+            UnkPath442* line = reinterpret_cast<UnkPath442*>(&follower->path);
             u32 index = actor->segment;
             if (index < line->SegmentCount()) {
                 u16 cell = *reinterpret_cast<const u16*>(GetPathSegmentEntryOrFallback(line, index));

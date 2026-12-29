@@ -4,6 +4,7 @@
 // target), the E.M.M.I. is set to chase it and the attack the global name picks is started when its check
 // passes.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "base/UnkNodeOwner.h"
 #include "base/UnkVtableList.h"
 #include "base/global/CRntString.h"
 #include "base/global/CRntVector.h"
@@ -44,9 +45,9 @@ bool fn_7101167340(void* life);
 struct UnkQueryNodeList_l56a8d0 : base::UnkVtableList<void> {
     ~UnkQueryNodeList_l56a8d0() {
         vtable = g_unk_7101a21540 + 0x10;
-        void* n = head;
+        auto* n = static_cast<UnkListNode<8>*>(head);
         while (n) {
-            void* next = *reinterpret_cast<void**>(static_cast<char*>(n) + 8);
+            UnkListNode<8>* next = n->next;
             allocator->Free(n);
             n = next;
         }

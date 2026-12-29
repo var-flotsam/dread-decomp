@@ -10,6 +10,7 @@
 #include "game/CAnimationComponent.h"
 #include "game/UnkActor.h"
 #include "game/UnkAnimationComponent.h"
+#include "game/UnkEmmyAI_b0193.h"
 #include "game/UnkTU39.h"
 #include "types.h"
 
@@ -48,9 +49,9 @@ bool fn_71005061d4(UnkGrabCanAttack_A3_b64* self) {
     base::reflection::ReflectedObject* ai = static_cast<base::reflection::ReflectedObject*>(self->actor->field_0x240);
     if (!ai || !fn_710009d50c(ai->refl_GetDynamicClass(), fn_710053b934()))
         return true;
-    char* emmy = reinterpret_cast<char*>(ai);
+    auto* emmy = reinterpret_cast<UnkEmmyAI_b0193*>(ai);
     bool track;
-    if (fn_710002fb70(emmy + 0x29418) || *reinterpret_cast<bool*>(emmy + 0x29f26)) {
+    if (fn_710002fb70(emmy->field_0x29418) || emmy->field_0x29f26) {
         UnkAnimationComponent* animation = static_cast<UnkAnimationComponent*>(self->actor->field_0x220);
         track = animation ? fn_7101179c3c(animation, 0xf4061ff25a2163d6) : false;
     } else {

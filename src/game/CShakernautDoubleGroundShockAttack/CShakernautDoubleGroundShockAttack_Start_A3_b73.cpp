@@ -1,9 +1,9 @@
 // CShakernautDoubleGroundShockAttack's unit (tools/tu_map.py): the attack's start: after the base
 // (fn_71003608ac) clears +0x30 and +0x34, sets +0x34 to 2 when the first value of the pair at +0x14810 of the
 // owner's (+0x8) AI component (+0x240, a CShakernautAIComponent) is positive (else 1); keeps the owner's
-// character class (+0x220) at +0x58, and sets +0x30 to 2 when the id it holds under the usual track kind
+// animation component (+0x220) at +0x58, and sets +0x30 to 2 when the id it holds under the usual track kind
 // (fn_7101177ae8) is one of four ids (g_unk_71727057c0..d8), else 1; then hooks the callback fn_71006a5d94
-// (link at +0x38, handle at +0x50) up to the class, as
+// (link at +0x38, handle at +0x50) up to that component, as
 // src/game/CChozoWarriorXGlaiveSpinAttack/UnkAttackTrackLink_b54.cpp, and clears +0x60.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
@@ -12,6 +12,7 @@
 #include "base/reflection/UnkReflCast.h"
 #include "game/CAbilityGhostAura.h"
 #include "game/CAnimationComponent.h"
+#include "game/UnkActor.h"
 #include "game/UnkAttack.h"
 #include "game_s2/WeakHandle.h"
 #include "types.h"
@@ -32,7 +33,7 @@ struct UnkShakernautTrackLink_A3_b73 {
 
 struct UnkShakernautAttack_A3_b73 {
     u8 pad_0x0[0x8];
-    char* owner;
+    UnkActor* owner;
     u8 pad_0x10[0x20];
     u32 field_0x30;
     u32 field_0x34;
@@ -46,11 +47,11 @@ void fn_71006a441c(UnkShakernautAttack_A3_b73* self) {
     fn_71003608ac(reinterpret_cast<UnkAttackBase*>(self));
     self->field_0x30 = 0;
     self->field_0x34 = 0;
-    ReflectedObject* ai = *reinterpret_cast<ReflectedObject**>(self->owner + 0x240);
+    ReflectedObject* ai = static_cast<ReflectedObject*>(self->owner->field_0x240);
     ReflectedObject* shakernaut = fn_710009d50c(ai->refl_GetDynamicClass(), fn_71006ad0a4()) ? ai : nullptr;
     f32* pair = reinterpret_cast<f32*>(reinterpret_cast<char*>(shakernaut) + 0x14810);
     self->field_0x34 = pair[0] + pair[1] * 0.0f > 0.0f ? 2 : 1;
-    self->anim = *reinterpret_cast<UnkWeakTarget**>(self->owner + 0x220);
+    self->anim = static_cast<UnkWeakTarget*>(self->owner->field_0x220);
     CStrId id(*fn_7101177ae8(reinterpret_cast<UnkAnimationComponent*>(self->anim), 0xf4061ff25a2163d6));
     const CStrId* ids = g_unk_71727057c0;
     self->field_0x30 = ((id.data == ids[1].data) | (id.data == ids[0].data) | (id.data == ids[2].data) |

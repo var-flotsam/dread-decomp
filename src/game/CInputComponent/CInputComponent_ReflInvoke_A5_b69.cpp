@@ -2,6 +2,7 @@
 // request of src/game/CInputComponent/CInputComponent.cpp (fn_7100872460, inlined): arguments `enable`, `reset`
 // and a pointer, with the object at +8; answers the empty status {0, 0, 2, 1}.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "base/reflection/UnkReflTypedPtr.h"
 #include "base/reflection/UnkReflValue.h"
 #include "game/CInputComponent.h"
 #include "game/UnkInputComponent.h"
@@ -34,7 +35,8 @@ static inline void Request_A5_b69(UnkInputComponent* self, bool enable, bool res
 
 UnkReflValue CInputComponent_InvokeIgnoreInput(void*, char* obj, UnkReflValue* const* args) {
     UnkReflValue* a = args[0];
-    UnkInputComponent* self = *reinterpret_cast<UnkInputComponent**>(obj + 8);
+    UnkInputComponent* self =
+        static_cast<UnkInputComponent*>(reinterpret_cast<base::reflection::UnkReflTypedPtr*>(obj)->ptr);
     bool enable = *static_cast<const bool*>(ArgPtr_A5_b69(&a[0]));
     bool reset = *static_cast<const bool*>(ArgPtr_A5_b69(&a[1]));
     Request_A5_b69(self, enable, reset, ArgPtrOrNull_A5_b69(&a[2]));

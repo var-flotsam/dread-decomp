@@ -130,7 +130,6 @@ inline void Refresh(UnkMapMenu_lb45e5c* menu, const CStrId& id) {
 
 }  // namespace
 
-// CLEANUP(steering): offset-form: the game manager's message queue at +0x2128, a member not yet typed
 void fn_7100b45e5c(UnkMapPage_lb45e5c* self) {
     self->page = static_cast<UnkWorld_lb45e5c*>(g_unk_7101d47310->field_0x2228)->page;
     if (self->closePending) {
@@ -153,6 +152,6 @@ void fn_7100b45e5c(UnkMapPage_lb45e5c* self) {
     fn_7100b45cf8(reinterpret_cast<UnkMapMenuController_ovb0203*>(self), 1.0f, MapData()->zoom, 1.0f);
     self->state = 1;
     UnkMlogMessage_lb45e5c message(2, CStrId(g_unk_7172763df0));
-    fn_7100456b7c(reinterpret_cast<u8*>(g_unk_7101d47310) + 0x2128,
+    fn_7100456b7c(g_unk_7101d47310->field_0x2128,
                   reinterpret_cast<const UnkMlogMessage_b42a1*>(&message));
 }

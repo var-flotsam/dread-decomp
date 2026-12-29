@@ -4,6 +4,8 @@
 // src/game/CSamusMovementState/CSamusMovementState_b34.cpp), and runs virtual slot 0x318.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CAnimationComponent.h"
+#include "game/UnkActor.h"
+#include "reflected/CCharacterMovement.h"
 #include "types.h"
 
 struct UnkStruct_7101176ea8;
@@ -22,8 +24,8 @@ void fn_7100978438(char* self) {
     UnkAnimRequest8438 req = (*reinterpret_cast<GetFn**>(self))[0x308 / 8](self);
     if (req.id != -1) {
         req.flags |= 1;
-        UnkStruct_7101176ea8* anim =
-            *reinterpret_cast<UnkStruct_7101176ea8**>(*reinterpret_cast<char**>(self + 0x30) + 0x220);
+        auto* owner = reinterpret_cast<UnkActor*>(reinterpret_cast<CCharacterMovement*>(self)->entity);
+        UnkStruct_7101176ea8* anim = static_cast<UnkStruct_7101176ea8*>(owner->field_0x220);
         CAnimationComponent_SendActionRequestRecordToTrack(anim, reinterpret_cast<const UnkRequest_7101176ea8*>(&req), 0xf4061ff25a2163d6);
         (*reinterpret_cast<RunFn**>(self))[0x318 / 8](self);
     }

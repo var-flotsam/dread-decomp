@@ -1,5 +1,6 @@
 // Engine unit 258 (graphics, next to the graphics system behind g_unk_710b372a98).
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "game/UnkGfx258_b0247.h"
 #include "game/UnkGlobal_710b372a98.h"
 #include "game/UnkTU259.h"
 #include "types.h"
@@ -29,8 +30,8 @@ void fn_71001c4720(UnkGfxSubmit* self) {
     UnkGlobal_710b372a98* gfx = g_unk_710b372a98;
     UnkGfxItemList* list = self->list;
     void* single = self->single;
-    typedef u64 AliasU64;
-    *reinterpret_cast<AliasU64*>(gfx->pad_0x0 + 0x317ab28) = self->field_0x30;
+    reinterpret_cast<UnkGfx258_b0247*>(gfx)->field_0x317ab28 =
+        reinterpret_cast<const base::math::Matrix44*>(self->field_0x30);
     if (single) {
         fn_71001d0638(gfx, self->single, nullptr, 0);
         return;

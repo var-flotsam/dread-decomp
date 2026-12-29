@@ -1,10 +1,11 @@
 // CQuetzoaXMultiTargetAttack's unit (tools/tu_map.py unit 960): its start. After the base (fn_71003608ac) it
 // clears the flag at +0x30 and the counter at +0x34, copies the value at +0xec of +0x28, picks a random
-// side (+-1.0) and, when the owner tracks an object (+0x220), hooks the callback fn_710063e878 up to it
+// side (+-1.0) and, when the owner has an animation component (+0x220), hooks the callback fn_710063e878 up to it
 // (link at +0x40, as src/game/CChozoWarriorXGlaiveSpinAttack/UnkAttackTrackLink_b54.cpp).
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CAbilityGhostAura.h"
 #include "game/CAnimationComponent.h"
+#include "game/UnkActor.h"
 #include "game/UnkAttack.h"
 #include "game_s2/WeakHandle.h"
 #include "types.h"
@@ -27,7 +28,7 @@ struct UnkQuetzoaMTSource_A4_b71 {
 
 struct UnkQuetzoaMTAttack_A4_b71 {
     u8 pad_0x0[0x8];
-    char* owner;
+    UnkActor* owner;
     u8 pad_0x10[0x18];
     UnkQuetzoaMTSource_A4_b71* source;  // +0x28
     bool field_0x30;
@@ -45,7 +46,7 @@ void fn_710063d6d4(UnkQuetzoaMTAttack_A4_b71* self) {
     self->field_0x34 = 0;
     self->field_0x38 = source->field_0xec;
     self->side = ((f32)(rand() & 1) - 0.5f) * 2.0f;
-    UnkWeakTarget* track = *reinterpret_cast<UnkWeakTarget**>(self->owner + 0x220);
+    UnkWeakTarget* track = static_cast<UnkWeakTarget*>(self->owner->field_0x220);
     if (!track)
         return;
     UnkQuetzoaMTLink_A4_b71* link = &self->link;

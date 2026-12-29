@@ -128,13 +128,9 @@ void fn_7100335458(UnkAbilitySonar_ovb0085* self, bool flag) {
 using base::global::CStrId;
 
 // The id's text, the way the string data is shared: its use count (+0x44) is raised.
-// The count is written untyped: the original reads the id again afterwards.
+// The original reads the id again afterwards.
 static inline void* IdText(const CStrId& id) {
-    u8* data = reinterpret_cast<u8*>(id.data);
-    u32 uses;
-    __builtin_memcpy(&uses, data + 0x44, sizeof(uses));
-    ++uses;
-    __builtin_memcpy(data + 0x44, &uses, sizeof(uses));
+    ++id.data->reads;
     return id.data->string.data;
 }
 

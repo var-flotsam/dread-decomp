@@ -79,8 +79,7 @@ void CKraidAIComponent_UpdateBellyUncoverAndRelaxAction(UnkKraidUpdateAI_b62a4* 
             } else {
                 if (!b->field_0x54)
                     goto clear;
-                bool v = (*reinterpret_cast<UnkKraidUpdateTarget_b62a4**>(reinterpret_cast<char*>(target) + 0x1f0))
-                             ->field_0xf9;
+                bool v = static_cast<UnkKraidUpdateTarget_b62a4*>(target->field_0x1f0)->field_0xf9;
                 b->field_0x54 = v;
                 if (!v)
                     goto done;

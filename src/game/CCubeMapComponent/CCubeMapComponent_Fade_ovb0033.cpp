@@ -9,6 +9,7 @@
 // intensity (fn_71007a0b7c), and the paths of the resources behind the two render objects (the path
 // at +0x10 of a base::res::CRes) or a shared empty path (fn_710079ff50, fn_71007a0310).
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "base/reflection/UnkReflTypedPtr.h"
 #include "base/UnkAtExit.h"
 #include "base/core/CAsset.h"
 #include "base/global/CFilePathStrId.h"
@@ -27,6 +28,7 @@ using base::global::StringPoolEntry;
 using base::global::StringPool;
 using base::reflection::CType;
 using base::reflection::ReflectedObject;
+using base::reflection::UnkReflTypedPtr;
 using base::reflection::UnkReflValue;
 
 struct UnkCubeMapArg;
@@ -182,7 +184,7 @@ static inline void SetNow(UnkCubeMap_ovb0033* self, f32 v) {
 
 UnkReflValue fn_71007a0b7c(void*, char* obj, UnkReflValue* const* args) {
     UnkReflValue* arg = args[0];
-    UnkCubeMap_ovb0033* self = *reinterpret_cast<UnkCubeMap_ovb0033**>(obj + 8);
+    UnkCubeMap_ovb0033* self = static_cast<UnkCubeMap_ovb0033*>(reinterpret_cast<UnkReflTypedPtr*>(obj)->ptr);
     SetNow(self, *base::reflection::refl_ArgValue<f32>(arg));
     return base::reflection::refl_EmptyValue();
 }

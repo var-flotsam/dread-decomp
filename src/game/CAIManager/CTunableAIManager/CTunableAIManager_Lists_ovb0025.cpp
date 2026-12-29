@@ -7,6 +7,7 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkVtableList.h"
 #include "game/CCutsceneComponent.h"
+#include "game/UnkEmmyAI2_b57a3.h"
 #include "game/UnkTU1501.h"
 #include "game/UnkTU2704.h"
 #include <new>
@@ -399,7 +400,7 @@ bool fn_7100daa560(void* self, UnkEmmyCheckActor_b0025* actor) {
         ReflectedObject* component = entry->component;
         if (!component || !fn_710009d50c(component->refl_GetDynamicClass(), fn_710053b934()))
             continue;
-        bool flag = reinterpret_cast<u8*>(component)[0x27720];
+        bool flag = reinterpret_cast<UnkEmmyAI2_b57a3*>(component)->field_0x27720;
         if (flag && !fn_71005436e8(reinterpret_cast<UnkEmmyAIComponent_b46a1*>(component)))
             continue;
         if (fn_710024fbc8(component))

@@ -3,6 +3,8 @@
 // (base/UnkCloneHelpers.h) without the base call.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkCloneHelpers.h"
+#include "game/UnkActor.h"
+#include "reflected/CLogicActionTriggerComponent.h"
 #include "types.h"
 
 using base::UnkStrIdMember;
@@ -10,9 +12,11 @@ using base::UnkStrIdMember;
 void fn_710090f53c(char* member, base::UnkStrIdMember* id);
 
 void fn_710090f4a8(char* self) {
-    char* m = self + 0x68;
+    CLogicActionTriggerComponent* component = reinterpret_cast<CLogicActionTriggerComponent*>(self);
+    char* m = reinterpret_cast<char*>(&component->blackboard_ids);
     base::global::StringPoolEntry* d =
-        *reinterpret_cast<base::global::StringPoolEntry* const*>(*reinterpret_cast<char**>(self + 0x18) + 0x30);
+        *reinterpret_cast<base::global::StringPoolEntry* const*>(
+            reinterpret_cast<UnkActor*>(component->owner)->field_0x30);
     union Id {
         base::UnkStrIdMember id;
         Id() {}

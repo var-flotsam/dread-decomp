@@ -6,6 +6,7 @@
 #include "base/global/CStrId.h"
 #include "base/math/CVector.h"
 #include "base/reflection/ReflectedAttributes.h"
+#include "base/reflection/UnkReflTypedPtr.h"
 #include "base/reflection/UnkReflValue.h"
 #include "game/UnkGuiDisplayObject.h"
 #include "game/UnkGuiFrames.h"
@@ -16,6 +17,7 @@
 
 using base::global::CRntString;
 using base::global::CStrId;
+using base::reflection::UnkReflTypedPtr;
 using base::reflection::UnkReflValue;
 using base::global::CFilePathStrId;
 using base::global::StringPoolEntry;
@@ -48,7 +50,7 @@ struct UnkFrameId_ovb0043 {
 
 // A reflected getter: the grid's frame (+0x1dc) as a string id.
 UnkReflValue CSpriteGrid_InvokeGetter_BlendMode(void*, char* obj) {
-    auto* grid = *reinterpret_cast<UnkSpriteGridFrame_ovb0043**>(obj + 8);
+    auto* grid = static_cast<UnkSpriteGridFrame_ovb0043*>(reinterpret_cast<const UnkReflTypedPtr*>(obj)->ptr);
     UnkFrameId_ovb0043 value = [&] {
         UnkFrameString_ovb0043 text(grid->frame);
         return UnkFrameId_ovb0043(text.str);

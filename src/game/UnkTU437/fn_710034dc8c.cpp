@@ -37,7 +37,8 @@ void fn_710034dc8c(UnkLaserAim* self) {
     if (world != nullptr && laser == nullptr) {
         UnkPart* part = fn_7101152b90(world, self->field_0x4e0->field_0x30);
         laser = nullptr;
-        if (part && fn_710114e680(reinterpret_cast<UnkObject*>(world), reinterpret_cast<u8*>(part)[0xb]))
+        if (part && fn_710114e680(reinterpret_cast<UnkObject*>(world),
+                                  reinterpret_cast<UnkSwitchObject*>(part)->field_0x8.type_at_3()))
             laser = reinterpret_cast<UnkSwitchObject*>(part);
         self->field_0x4f0 = laser;
     }

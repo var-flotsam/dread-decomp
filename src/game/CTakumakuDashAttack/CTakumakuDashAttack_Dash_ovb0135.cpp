@@ -14,6 +14,7 @@
 #include "game/UnkActor.h"
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkTakumakuDir_b58.h"
+#include "game/UnkTimeline.h"
 #include "game/UnkXformNode.h"
 #include "game/behaviortree/CSwitchBetweenAIModesAction.h"
 #include "game/nn/time.h"
@@ -76,7 +77,9 @@ struct __attribute__((packed)) UnkTakumakuTarget_ovb0135 {
 struct UnkTakumakuAI_ovb0135 {
     u8 pad_0x0[0x10];
     ReflectedObject* char_class;  // 0x10
-    u8 pad_0x18[0x13d4 - 0x18];
+    u8 pad_0x18[0x121e - 0x18];
+    bool field_0x121e;
+    u8 pad_0x121f[0x13d4 - 0x121f];
     f32 field_0x13d4;
     u8 pad_0x13d8[0x1610 - 0x13d8];
     ReflectedObject* field_0x1610;
@@ -142,8 +145,8 @@ void CTakumakuDashAttack_UpdateTargetSideAndState(UnkTakumakuDash_ovb0135* self,
     if (UnkActor* target = fn_7100d7c990(self->actor)) {
         base::math::Vector3 target_pos(target->field_0x44, target->field_0x54, target->field_0x64);
         UnkActor* actor = self->actor;
-        u8* actor_ai = static_cast<u8*>(actor->field_0x240);
-        if (actor_ai && actor_ai[0x121e]) {
+        UnkTakumakuAI_ovb0135* actor_ai = static_cast<UnkTakumakuAI_ovb0135*>(actor->field_0x240);
+        if (actor_ai && actor_ai->field_0x121e) {
             f32 x = actor->field_0x44;
             base::math::Vector3 pos = TargetPos(self, target_pos);
             f32 d = x - pos.x;
@@ -201,7 +204,7 @@ void fn_71006d0244(UnkTakumakuDash_ovb0135* self, const UnkTakumakuId_ovb0135* i
         hash = turn ? *fn_71006d3ee4(self->ai) : (*fn_71006d3ebc(self->ai))->hash;
     else
         hash = turn ? *fn_71006d3ec8(self->ai) : (*fn_71006d3eb0(self->ai))->hash;
-    u8* entry = static_cast<u8*>(
+    UnkTimeline* entry = static_cast<UnkTimeline*>(
         fn_7101176d34(static_cast<UnkStruct_7101176ea8*>(animation), reinterpret_cast<void*>(hash)));
     if (!entry)
         return;
@@ -212,7 +215,7 @@ void fn_71006d0244(UnkTakumakuDash_ovb0135* self, const UnkTakumakuId_ovb0135* i
     if (!CAnimationComponent_SendActionToTrack(animation, hash, 0xf4061ff25a2163d6, &mode, &g_action_blend_time_default, &g_anim_time_ref_start, &mask))
         return;
     const base::reflection::CClass* turn_track = fn_7100d2b3a8();
-    if (!fn_710006ba58(entry + 0x170, turn_track))
+    if (!fn_710006ba58(&entry->events, turn_track))
         return;
     void* target = self->actor->field_0x298;
     if (!target)

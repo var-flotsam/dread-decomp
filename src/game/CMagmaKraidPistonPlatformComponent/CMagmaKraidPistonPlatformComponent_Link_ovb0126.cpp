@@ -25,8 +25,21 @@ struct UnkKraidLinked_ovb0126 {
     UnkKraidOwner_ovb0126* owner;
     u8 pad_0x38[0x2b8 - 0x38];
     UnkKraidLink_ovb0126 link;
-    WeakHandle* handle;  // 0x2d0
+    UnkWeakRef handle;  // 0x2d0
 };
+
+static inline void Unhook(UnkKraidLinked_ovb0126* self, UnkKraidLink_ovb0126* link) {
+    WeakHandle* handle = self->handle.handle;
+    if (!handle)
+        return;
+    if (UnkWeakTarget* target = handle->target)
+        fn_710117b3f0(target, link);
+    if (WeakHandle* p = self->handle.handle) {
+        if (--p->ref_count == 0)
+            p->vf_0x10();
+        self->handle.handle = nullptr;
+    }
+}
 
 static inline __attribute__((always_inline)) void SendAndLink(UnkKraidLinked_ovb0126* self, u64 hash,
                                                                 void (*callback)()) {
@@ -45,17 +58,9 @@ static inline __attribute__((always_inline)) void SendAndLink(UnkKraidLinked_ovb
     UnkKraidLink_ovb0126* link = &self->link;
     link->context = self;
     link->callback = callback;
-    if (WeakHandle* handle = self->handle) {
-        if (UnkWeakTarget* target = handle->target)
-            fn_710117b3f0(target, link);
-        if (WeakHandle* p = self->handle) {
-            if (--p->ref_count == 0)
-                p->vf_0x10();
-            self->handle = nullptr;
-        }
-    }
-    fn_7100316018(track, reinterpret_cast<UnkWeakRef*>(reinterpret_cast<u8*>(self) + 0x2d0));
-    fn_710117b3e8(self->handle ? self->handle->target : nullptr, link);
+    Unhook(self, link);
+    fn_7100316018(track, &self->handle);
+    fn_710117b3e8(self->handle.handle ? self->handle.handle->target : nullptr, link);
 }
 
 void fn_7100918f1c(UnkKraidLinked_ovb0126* self) {

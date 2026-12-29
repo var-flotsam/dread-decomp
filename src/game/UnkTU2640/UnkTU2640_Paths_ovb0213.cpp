@@ -6,6 +6,7 @@
 
 #include "base/UnkCollectionIter.h"
 #include "base/UnkDestructors.h"
+#include "base/UnkNodeOwner.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CStrId.h"
@@ -344,13 +345,13 @@ struct UnkNodeMap_b0213 {
     union {
         base::global::CRntVector<void*> buckets;  // 0x10
     };
-    char* tail;  // 0x38
-    char* head;  // 0x40
+    UnkListNode<0x38>* tail;  // 0x38
+    UnkListNode<0x38>* head;  // 0x40
 
     ~UnkNodeMap_b0213() {
         if (count) {
-            for (char* n = head; n;) {
-                char* next = *reinterpret_cast<char**>(n + 0x38);
+            for (UnkListNode<0x38>* n = head; n;) {
+                UnkListNode<0x38>* next = n->next;
                 fn_7101005d8c(n);
                 allocator->Free(n);
                 n = next;

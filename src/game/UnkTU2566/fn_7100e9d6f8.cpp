@@ -13,8 +13,10 @@
 #include "game/UnkCameraCtrl.h"
 #include "game/UnkGameBlackboard.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkMinimapManagerView.h"
 #include "game/UnkMinimapRect.h"
 #include "game/UnkMmOwner_b0199.h"
+#include "game/UnkShape.h"
 #include "game/UnkTU2553.h"
 #include "game/UnkTU2565.h"
 #include "game/UnkTU2566.h"
@@ -36,7 +38,6 @@ struct UnkMapData;
 struct UnkBox_e9bf60;
 struct UnkPlayer;
 struct UnkFlagged;
-struct UnkShape;
 
 struct UnkMmMap_b0199 {
     u8 unk_0x0[0x68];
@@ -49,7 +50,7 @@ struct UnkMmCamOwner2_b0199 {
 
 // NON_MATCHING(minor): the same instructions in another order or with other registers; passes tools/equiv_test.py.
 void fn_7100e906bc(UnkMmOwner_b0199* self) {
-    f32* p = (f32*)((u8*)self + 0xd63d6c);
+    f32* p = self->cam;
     UnkPlayer* player = fn_7100dec788(g_unk_7101d47310);
     bool follow = false;
     if (player) {
@@ -58,9 +59,9 @@ void fn_7100e906bc(UnkMmOwner_b0199* self) {
     }
     if (follow) {
         UnkShape* shape = fn_7100976588(*(UnkFlagged**)((u8*)player + 0x1f8));
-        if (*((u8*)shape + 0x60))
-            reinterpret_cast<void (*)(UnkShape*)>((*(void***)shape)[0x98 / 8])(shape);
-        const f32* b = (const f32*)((u8*)shape + 0x40);
+        if (shape->field_0x60)
+            shape->vf_0x98();
+        const f32* b = &shape->field_0x40;
         f32 x0 = b[0], y0 = b[1], x1 = b[2], y1 = b[3];
         p[5] = 600.0f;
         p[3] = (x0 + x1) * 0.5f;
@@ -94,7 +95,7 @@ bool fn_7100e9d6f8(UnkMmOwner_b0199* self, UnkMmArg2_b0199* arg) {
     if (fn_7100deac04(g_unk_7101d47310))
         return false;
     if (arg->field_0x20) {
-        const f32* p = (const f32*)((u8*)self + 0xd63d6c);
+        const f32* p = self->cam;
         fn_7100e906bc(self);
         f32 d0 = p[6] - p[0];
         f32 d1 = p[7] - p[1];
@@ -113,7 +114,8 @@ bool fn_7100e9d6f8(UnkMmOwner_b0199* self, UnkMmArg2_b0199* arg) {
             f32 hi2_y = p[1] + m;
             UnkMinimapRect box(lo_x < lo2_x ? lo_x : lo2_x, lo_y < lo2_y ? lo_y : lo2_y,
                                hi_x > hi2_x ? hi_x : hi2_x, hi_y > hi2_y ? hi_y : hi2_y);
-            fn_7100e796c4((u8*)self + 0x118, (const UnkBox_e9bf60*)&box, (const UnkBox_e9bf60*)&box);
+            fn_7100e796c4(((UnkMinimapManager_e9336c*)self)->field_0x118, (const UnkBox_e9bf60*)&box,
+                          (const UnkBox_e9bf60*)&box);
         }
     }
     fn_7100e9d7fc((UnkMapData*)self);

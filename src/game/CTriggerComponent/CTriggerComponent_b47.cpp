@@ -4,11 +4,14 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
+#include "base/reflection/UnkReflTypedPtr.h"
 #include "base/reflection/UnkReflValue.h"
 #include "game/CCutsceneComponent.h"
+#include "reflected/CComponent.h"
 #include "types.h"
 
 using base::global::CStrId;
+using base::reflection::UnkReflTypedPtr;
 using base::reflection::UnkReflValue;
 
 struct UnkTriggerRecord {
@@ -72,7 +75,7 @@ struct UnkTriggerList {
 
 UnkReflValue fn_7100a6491c(void*, char* obj, UnkReflValue* const* args) {
     UnkReflValue* arg = args[0];
-    char* target = *reinterpret_cast<char**>(obj + 8);
+    auto* target = static_cast<CComponent*>(reinterpret_cast<const UnkReflTypedPtr*>(obj)->ptr);
     UnkTriggerList* const* in;
     if (arg->by_reference == 1 || arg->type->m_size > 8)
         in = reinterpret_cast<UnkTriggerList* const*>(arg->data);
@@ -80,7 +83,7 @@ UnkReflValue fn_7100a6491c(void*, char* obj, UnkReflValue* const* args) {
         in = reinterpret_cast<UnkTriggerList* const*>(arg);
     UnkTriggerList* list = *in;
     for (u32 i = 0; i < list->count; ++i)
-        (*fn_71007a804c(list->list, i))->vf_0x18(*reinterpret_cast<void**>(target + 0x30));
+        (*fn_71007a804c(list->list, i))->vf_0x18(target->entity);
     UnkReflValue r;
     r.data = nullptr;
     r.type = nullptr;

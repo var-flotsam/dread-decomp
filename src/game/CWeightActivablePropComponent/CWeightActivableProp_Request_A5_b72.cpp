@@ -6,6 +6,7 @@
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "base/UnkCountedArray.h"
+#include "game/UnkComponent.h"
 #include "types.h"
 struct UnkSmState_P5_b72 {
     virtual void vf_0x0();
@@ -120,7 +121,7 @@ struct UnkWeightProp_P5_b72 {
 void fn_7100aca6e0(UnkWeightProp_P5_b72* self, UnkPropArg_P5_b72* arg) {
     auto* component = reinterpret_cast<base::reflection::ReflectedObject*>(arg->link->next->next);
     if (component && fn_710009d50c(component->refl_GetDynamicClass(), fn_710085fc44())) {
-        auto* owner = *reinterpret_cast<UnkPropOwner_P5_b72**>(reinterpret_cast<char*>(component) + 0x30);
+        auto* owner = static_cast<UnkPropOwner_P5_b72*>(reinterpret_cast<UnkBaseComponent*>(component)->field_0x30);
         if (owner && owner->flags && owner->flags->active) {
             RequestState_P5_b72<2, 3>(&self->machine, 2);
             fn_7100aca57c(reinterpret_cast<UnkSmOwner_b61<0x130>*>(self));

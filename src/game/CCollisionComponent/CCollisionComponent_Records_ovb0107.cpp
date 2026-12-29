@@ -806,7 +806,7 @@ static_assert(__builtin_offsetof(UnkCollisionComponent_Load_ovb0107, active) == 
 // Counts a use of the id's string (the word at +0x44 of its pool entry), written untyped: the original
 // reloads the id afterwards.
 static inline void CountUse(const CStrId& id) {
-    char* uses = reinterpret_cast<char*>(id.data) + 0x44;
+    char* uses = reinterpret_cast<char*>(&id.data->reads);
     u32 n;
     __builtin_memcpy(&n, uses, sizeof(n));
     ++n;

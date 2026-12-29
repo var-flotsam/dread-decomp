@@ -4,9 +4,11 @@
 // a handle), frees it and clears the entry. Returns an empty value.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
+#include "base/reflection/UnkReflTypedPtr.h"
 #include "base/reflection/UnkReflValue.h"
 #include "types.h"
 
+using base::reflection::UnkReflTypedPtr;
 using base::reflection::UnkReflValue;
 
 namespace {
@@ -40,7 +42,7 @@ struct UnkNode_b41a3 {
 }  // namespace
 
 UnkReflValue fn_71011bb728(void*, char* obj, UnkReflValue* const* args) {
-    char* target = *reinterpret_cast<char**>(obj + 8);
+    char* target = static_cast<char*>(reinterpret_cast<const UnkReflTypedPtr*>(obj)->ptr);
     UnkReflValue* a = args[0];
     const u64* id;
     if (!a->type)

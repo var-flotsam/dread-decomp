@@ -1,5 +1,5 @@
 // Constructor of a record that starts with a 4x4 identity matrix (floats 0, 5, 10 and 15 are one)
-// followed by a string id left as the empty string. The zero floats are written as 8-byte words.
+// followed by a string id left as the empty string.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
@@ -8,23 +8,30 @@
 
 using base::global::StringPoolEntry;
 
-typedef u64 u64_a4 __attribute__((aligned(4)));
-
 struct UnkMatrixRecord {
     f32 m00;
-    u8 pad_0x4[0x3c];
+    f32 m01, m02, m03;
+    f32 m10, m11, m12, m13;
+    f32 m20, m21, m22, m23;
+    f32 m30, m31, m32, m33;
     StringPoolEntry* field_0x40;
 
     UnkMatrixRecord() {
-        char* p = reinterpret_cast<char*>(this);
-        *reinterpret_cast<u64_a4*>(p + 0x24) = 0x3f80000000000000ull;
-        *reinterpret_cast<u64_a4*>(p + 0x4) = 0;
-        *reinterpret_cast<u64_a4*>(p + 0xc) = 0;
-        *reinterpret_cast<u64_a4*>(p + 0x1c) = 0;
-        *reinterpret_cast<u64_a4*>(p + 0x2c) = 0;
-        *reinterpret_cast<u64_a4*>(p + 0x34) = 0;
-        *reinterpret_cast<u64_a4*>(p + 0x14) = 0x3f800000ull;
-        *reinterpret_cast<f32*>(p + 0x3c) = 1.0f;
+        m21 = 0.0f;
+        m22 = 1.0f;
+        m01 = 0.0f;
+        m02 = 0.0f;
+        m03 = 0.0f;
+        m10 = 0.0f;
+        m13 = 0.0f;
+        m20 = 0.0f;
+        m23 = 0.0f;
+        m30 = 0.0f;
+        m31 = 0.0f;
+        m32 = 0.0f;
+        m11 = 1.0f;
+        m12 = 0.0f;
+        m33 = 1.0f;
         m00 = 1.0f;
         field_0x40 = nullptr;
         if (!g_string_pool)

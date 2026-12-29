@@ -16,6 +16,7 @@
 #include "game/UnkTU1376.h"
 #include "game/UnkTU367.h"
 #include "game/UnkTU437.h"
+#include "reflected/CAccessPointComponent.h"
 #include "types.h"
 
 struct UnkTutoExitAction_b47;
@@ -89,7 +90,8 @@ void CLockRoomLogicAction_LockAccessPointRoom(UnkLockRoomAction_b54* self) {
             alignas(8) char buf[sizeof(UnkLockRoomRefArray_b54)];
             auto& refs = *reinterpret_cast<UnkLockRoomRefArray_b54*>(buf);
             fn_7100d88548(reinterpret_cast<base::global::CRntVector<UnkEntry_b43a3>*>(&refs),
-                          reinterpret_cast<base::global::CRntVector<UnkEntry_b43a3>*>(comp + 0x898));
+                          reinterpret_cast<base::global::CRntVector<UnkEntry_b43a3>*>(
+                              &reinterpret_cast<CAccessPointComponent*>(comp)->vDoorsToChange));
             for (UnkLockRoomLazyRef_b54 *it = refs.data, *end = refs.data + refs.count; it != end; ++it) {
                 if (void* actor = it->Get())
                     if (UnkDoorLock* lock = fn_71002af860(reinterpret_cast<UnkWeakTarget*>(actor)))

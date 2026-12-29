@@ -26,6 +26,7 @@
 #include "game/UnkTU56.h"
 #include "game/UnkTag_71011b69d8.h"
 #include "game_s2/WeakHandle.h"
+#include "reflected/GUI/CDisplayObject.h"
 #include "types.h"
 #include "UnkClone.h"
 
@@ -53,8 +54,15 @@ struct UnkWeakRef_71011b51c4 {
     }
 };
 
+struct UnkSpriteSheetTag;
+using UnkSpriteSheetMap = base::UnkStrIdHashMap<UnkSpriteSheetTag>;
+
 struct UnkGuiRootObjects {
-    u8 unk_0x0[0x70];
+    u8 unk_0x0[0x8];
+    UnkSpriteSheetMap* field_0x8;
+    u8 unk_0x10[0x28];
+    base::global::CRntVector<u64>* field_0x38;
+    u8 unk_0x40[0x30];
     bool updating;
     base::global::CRntVector<UnkGuiDisplayObject*> objects;
     base::global::CRntVector<UnkGuiDisplayObject*> added;
@@ -141,8 +149,8 @@ void fn_71011b51c4(UnkGuiRoot* root, f32 dt) {
     for (s32 i = 0; i < n; ++i) {
         UnkGuiDisplayObject* obj = ObjectAt(&self->objects, i);
         reinterpret_cast<UnkGuiUpdatable*>(obj)->vf_0x58(dt);
-        const char* raw = reinterpret_cast<const char*>(obj);
-        if (!raw[0x188] && !raw[0x184] &&
+        const auto* view = reinterpret_cast<const GUI::CDisplayObject*>(obj);
+        if (!view->keep_updating && !view->dirty &&
             (!fn_71011cde14(obj)->field_0x3c || (!fn_71011ceac0(obj) && !fn_71011ceb34(obj)))) {
             if (Contains(&self->objects, obj))
                 done.PushBack(obj);
@@ -159,7 +167,7 @@ void fn_71011b51c4(UnkGuiRoot* root, f32 dt) {
             EraseAt(&self->added, i);
         else
             EraseAt(&self->objects, IndexOf(&self->objects, obj));
-        reinterpret_cast<char*>(obj)[0x187] = 0;
+        reinterpret_cast<GUI::CDisplayObject*>(obj)->queued_for_update = false;
     }
     done.count = 0;
     for (UnkWeakRef_71011b51c4* it = self->reported.data; it != self->reported.data + self->reported.count; ++it) {
@@ -172,10 +180,10 @@ void fn_71011b51c4(UnkGuiRoot* root, f32 dt) {
 // The two weak references the root keeps: the focused object (+0x230) and the container the
 // focus is kept inside (+0x238).
 static inline WeakHandle*& FocusRef(UnkGuiRoot* root) {
-    return *reinterpret_cast<WeakHandle**>(reinterpret_cast<char*>(root) + 0x230);
+    return root->field_0x230;
 }
 static inline WeakHandle* ScopeRef(UnkGuiRoot* root) {
-    return *reinterpret_cast<WeakHandle**>(reinterpret_cast<char*>(root) + 0x238);
+    return root->field_0x238;
 }
 static inline UnkGuiDisplayObject* TargetOf(WeakHandle* h) {
     return reinterpret_cast<UnkGuiDisplayObject*>(h->target);
@@ -318,8 +326,6 @@ UnkRefSource_71011b69d8* fn_71011b6208(UnkTag_71011b69d8, const UnkStrPair_0x10*
 
 // GUI::CGUIManager::SpriteSheetContainer (its std::unique_ptr's type is fn_71011b1d2c): sprite
 // sheets by name, a string-id hash map (base/UnkCloneHelpers.h). fn_7100b80fe8 destroys it.
-struct UnkSpriteSheetTag;
-using UnkSpriteSheetMap = base::UnkStrIdHashMap<UnkSpriteSheetTag>;
 using UnkSpriteSheetNode = base::UnkStrIdHashNode<UnkSpriteSheetTag>;
 
 void fn_7100b80fe8(UnkSpriteSheetMap* self);
@@ -340,7 +346,7 @@ struct UnkOwnedSpriteSheets {
 
 // The root's sprite sheets (a std::unique_ptr at +8).
 static inline UnkSpriteSheetMap*& SpriteSheets(UnkGuiRoot* root) {
-    return *reinterpret_cast<UnkSpriteSheetMap**>(reinterpret_cast<char*>(root) + 8);
+    return reinterpret_cast<UnkGuiRootObjects*>(root)->field_0x8;
 }
 
 // Reads the sprite sheet file `path` names: the first one read becomes the root's container,
@@ -500,7 +506,7 @@ struct UnkOwnedWords {
 };
 
 static inline UnkWordArray*& Words(UnkGuiRoot* root) {
-    return *reinterpret_cast<UnkWordArray**>(reinterpret_cast<char*>(root) + 0x38);
+    return reinterpret_cast<UnkGuiRootObjects*>(root)->field_0x38;
 }
 
 // Reads the file `path` names into the third container: the first one read becomes the root's,

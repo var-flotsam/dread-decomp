@@ -4,6 +4,7 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkCollisionRecord.h"
 #include "game/UnkGameManagerIdTable.h"
+#include "game/logic/collision/UnkBvhTree.h"
 #include "types.h"
 
 struct UnkOwner_ea {
@@ -25,5 +26,5 @@ bool fn_71007d2b3c(UnkElectrifyingArea_ea* self) {
     if (!c || !fn_71008640a4(c, &Name_ea()))
         return false;
     UnkCollisionObject* o = fn_71008640a4(self->owner->collision, &Name_ea());
-    return reinterpret_cast<const u8*>(o)[0x6a] != 0;
+    return reinterpret_cast<const UnkBvhCollider*>(o)->enabled;
 }

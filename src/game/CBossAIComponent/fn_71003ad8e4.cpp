@@ -10,6 +10,7 @@
 #include "game/UnkGameManager.h"
 #include "game/UnkTU2553.h"
 #include "game/UnkTU2704.h"
+#include "reflected/CCharClass.h"
 #include "types.h"
 
 using base::global::CStrId;
@@ -57,10 +58,10 @@ void fn_71003ad8e4(UnkSelf_71003ad8e4* self) {
     if (actor && fn_710009d50c(actor->vf_0x0(), fn_71011abbd4())) {
         UnkGameManager* manager = g_unk_7101d47310;
         UnkActor_3ad8e4* object = self->field_0x30->field_0x28;
-        char* cast = nullptr;
+        CCharClass* cast = nullptr;
         if (object && fn_710009d50c(object->vf_0x0(), fn_71011abbd4()))
-            cast = reinterpret_cast<char*>(object);
-        fn_7100df5cec(manager, cast + 0x98);
+            cast = reinterpret_cast<CCharClass*>(object);
+        fn_7100df5cec(manager, &cast->name);
     }
     UnkLifeHolderView_3ad8e4* holder =self->field_0x30->field_0x1b8;
     if (!holder)

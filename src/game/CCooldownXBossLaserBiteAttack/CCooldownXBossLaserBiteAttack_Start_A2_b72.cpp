@@ -6,6 +6,7 @@
 #include "game/CAbilityGhostAura.h"
 #include "game/CAnimationComponent.h"
 #include "game/CCooldownXBossAttack.h"
+#include "game/UnkActor.h"
 #include "game_s2/WeakHandle.h"
 #include "types.h"
 
@@ -20,7 +21,7 @@ struct UnkLaserBiteTrackLink_A2_b72 {
 
 struct UnkLaserBiteStart_A2_b72 {
     u8 pad_0x0[0x8];
-    char* owner;
+    UnkActor* owner;
     u8 pad_0x10[0x60];
     f32 field_0x70;
     bool field_0x74;
@@ -36,7 +37,7 @@ void CCooldownXBossLaserBiteAttack_Start(UnkLaserBiteStart_A2_b72* self) {
     UnkLaserBiteTrackLink_A2_b72* link = &self->link;
     link->context = self;
     link->callback = reinterpret_cast<void (*)()>(&fn_71004c31f8);
-    UnkWeakTarget* track = *reinterpret_cast<UnkWeakTarget**>(self->owner + 0x220);
+    UnkWeakTarget* track = static_cast<UnkWeakTarget*>(self->owner->field_0x220);
     if (WeakHandle* handle = self->handle.handle) {
         if (UnkWeakTarget* target = handle->target)
             fn_710117b3f0(target, link);

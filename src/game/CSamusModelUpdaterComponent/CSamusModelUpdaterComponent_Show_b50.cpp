@@ -1,12 +1,13 @@
 // CSamusModelUpdaterComponent unit (tools/tu_map.py, the name from reflection): resolves a part name
 // for the entry (fn_710093a130, into a string with 0x40 bytes of inline storage) and, when the model
-// updater has its component at +0x50, passes the name's hash to fn_7100199420 on the component's owner,
-// with the flag clear (fn_710093a6d4) or set (fn_710093a780).
+// updater has its model at +0x50, passes the name's hash to fn_7100199420 on the object at +0x78 of the
+// model's data (+0x138), with the flag clear (fn_710093a6d4) or set (fn_710093a780).
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../game_aca57c/UnkBufferString.h"
 #include "base/global/CRntString.h"
 #include "base/global/timeline/CEvent.h"
 #include "game/UnkBufferStringPool.h"
+#include "game/UnkModel.h"
 #include "game/UnkTU218.h"
 #include "types.h"
 
@@ -17,11 +18,11 @@ void CSamusModelUpdaterComponent_RemapMeshNameToCurrentSuit(char* self, char* en
 static inline __attribute__((always_inline)) void ShowPart(char* self, char* entry, bool value) {
     UnkBufferString<0x40, g_inline_string_64_allocator_vtable> name;
     CSamusModelUpdaterComponent_RemapMeshNameToCurrentSuit(self, entry + 0x10, name.Str());
-    if (char* c = *reinterpret_cast<char**>(self + 0x50)) {
+    if (UnkModel* model = *reinterpret_cast<UnkModel**>(self + 0x50)) {
         u64 hash;
         CRntString copy(*name.Str());
         fn_7100066630(&hash, &copy);
-        fn_7100199420(*reinterpret_cast<void**>(*reinterpret_cast<char**>(c + 0x138) + 0x78), &hash, value);
+        fn_7100199420(*reinterpret_cast<void**>(reinterpret_cast<char*>(model->field_0x138) + 0x78), &hash, value);
     }
 }
 

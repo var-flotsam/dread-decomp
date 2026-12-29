@@ -9,6 +9,7 @@
 #include "game/UnkTU341.h"
 #include "game/UnkTU811.h"
 #include "game/UnkEmmyAIComponent.h"
+#include "reflected/CEmmySancAIComponent.h"
 #include "types.h"
 
 // As src/game/CEmmyCaveAIComponent/fn_71004f0428.cpp declares it.
@@ -42,7 +43,9 @@ struct UnkSancList_A3_b69 {
 
 struct UnkSancElems_A3_b69 {
     static void Release(char* self) {
-        reinterpret_cast<base::global::CRntVector<UnkSancElem_A3_b69>*>(self + 0x2a700)->Free();
+        reinterpret_cast<base::global::CRntVector<UnkSancElem_A3_b69>*>(
+            &reinterpret_cast<CEmmySancAIComponent*>(self)->tFast4LegTransformationMagnet)
+            ->Free();
     }
 };
 

@@ -6,11 +6,14 @@
 #include "base/global/CRntVector.h"
 #include "base/global/StringPoolInternals.h"
 
+using base::global::StringPoolNode;
+using base::global::StringPoolSet;
 using base::global::UnkPoolIter;
 
 void fn_7100080a00(char* set, UnkPoolIter* it) {
+    StringPoolSet* self = reinterpret_cast<StringPoolSet*>(set);
     u32 bucket;
-    if (it->ref.set && *reinterpret_cast<u32*>(it->ref.set + 0x48) == it->ref.version) {
+    if (it->ref.set && reinterpret_cast<StringPoolSet*>(it->ref.set)->version == it->ref.version) {
         bucket = it->ref.bucket;
     } else {
         bucket = -1;
@@ -24,11 +27,11 @@ void fn_7100080a00(char* set, UnkPoolIter* it) {
     if (!node)
         return;
     char* prev = it->prev;
-    u32& first = *reinterpret_cast<u32*>(set + 0x28);
-    u32& count = *reinterpret_cast<u32*>(set + 8);
-    char*& first_node = *reinterpret_cast<char**>(set + 0x30);
+    u32& first = self->first_bucket;
+    u32& count = self->buckets.count;
+    char*& first_node = reinterpret_cast<char*&>(self->first_node);
     if (*slot == node) {
-        *slot = *reinterpret_cast<char**>(node + 0x50);
+        *slot = reinterpret_cast<char*>(reinterpret_cast<StringPoolNode*>(node)->next);
         if (bucket == first) {
             for (u32 b = bucket; b < count && !*fn_7100080824(set, b); b = ++first) {
             }
@@ -37,9 +40,9 @@ void fn_7100080a00(char* set, UnkPoolIter* it) {
         }
     }
     if (prev)
-        *reinterpret_cast<char**>(prev + 0x50) = *reinterpret_cast<char**>(node + 0x50);
-    --*reinterpret_cast<u32*>(set + 0x44);
-    CRntString_Destroy(reinterpret_cast<base::global::CRntString*>(node + 0x18));
-    (*reinterpret_cast<base::IAllocator**>(set + 0x38))->Free(node);
-    ++*reinterpret_cast<u32*>(set + 0x48);
+        reinterpret_cast<StringPoolNode*>(prev)->next = reinterpret_cast<StringPoolNode*>(node)->next;
+    --self->node_count;
+    CRntString_Destroy(&reinterpret_cast<StringPoolNode*>(node)->entry.string);
+    self->node_allocator->Free(node);
+    ++self->version;
 }

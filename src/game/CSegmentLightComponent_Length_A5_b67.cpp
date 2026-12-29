@@ -5,10 +5,13 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 
+#include "base/reflection/UnkReflTypedPtr.h"
 #include "base/reflection/UnkReflValue.h"
 #include "game/UnkTU251.h"
+#include "reflected/CSegmentLightComponent.h"
 #include "types.h"
 
+using base::reflection::UnkReflTypedPtr;
 using base::reflection::UnkReflValue;
 
 static inline void* ArgPtr_A5_b67(UnkReflValue* arg) {
@@ -18,9 +21,9 @@ static inline void* ArgPtr_A5_b67(UnkReflValue* arg) {
 }
 
 UnkReflValue fn_71008f4cb8(void*, char* obj, UnkReflValue* const* args) {
-    char* target = *reinterpret_cast<char**>(obj + 8);
+    auto* target = static_cast<CSegmentLightComponent*>(reinterpret_cast<const UnkReflTypedPtr*>(obj)->ptr);
     f32 length = *static_cast<const f32*>(ArgPtr_A5_b67(&args[0][0]));
-    char* a = *reinterpret_cast<char**>(target + 0x58);
+    char* a = reinterpret_cast<char*>(target->light);
     const f32* v = reinterpret_cast<const f32*>(*reinterpret_cast<char**>(*reinterpret_cast<char**>(a + 0x138) + 0x78) + 0x30);
     f32 inv = 1.0f / (sqrtf(v[0] * v[0] + v[1] * v[1] + v[2] * v[2]) + 0.0001f);
     f32 x = v[0] * inv;

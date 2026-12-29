@@ -3,10 +3,12 @@
 // and runs the virtual at 0x88. Returns the empty value.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
+#include "base/reflection/UnkReflTypedPtr.h"
 #include "base/reflection/UnkReflValue.h"
 #include "types.h"
 
 using base::global::CStrId;
+using base::reflection::UnkReflTypedPtr;
 using base::reflection::UnkReflValue;
 
 struct UnkModel3D_b40a3 {
@@ -30,7 +32,7 @@ static inline void* ArgPtr_b40a3(UnkReflValue* arg) {
 
 UnkReflValue fn_71011f51d4(void*, char* obj, UnkReflValue* const* args) {
     UnkReflValue* arg = args[0];
-    auto* target = *reinterpret_cast<UnkModel3D_b40a3**>(obj + 8);
+    auto* target = static_cast<UnkModel3D_b40a3*>(reinterpret_cast<const UnkReflTypedPtr*>(obj)->ptr);
     const CStrId* value = static_cast<const CStrId*>(ArgPtr_b40a3(arg));
     if (value->data != &g_string_pool->empty && target->model.data != value->data) {
         target->field_0x198 = 0;

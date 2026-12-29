@@ -6,6 +6,7 @@
 #include "game/CCharClassChozoRobotSoldierDashSlashAttack.h"
 #include "game/CChozoRobotSoldierCannonShotAttack.h"
 #include "game/UnkTU2702.h"
+#include "reflected/CCharClassChozoRobotSoldierDashSlashAttack/CTunableCharClassChozoRobotSoldierDashSlashAttack.h"
 #include "types.h"
 
 struct UnkGoliathAI_b58a3;
@@ -36,7 +37,10 @@ void fn_7100468f70(UnkDashSlashSend_l468f70* self) {
     void* target = self->owner->field_0x220;
     if (!target)
         return;
-    f32 limit = *reinterpret_cast<f32*>(g_tunable_char_class_chozo_robot_soldier_dash_slash_attack + 0x2c);
+    const auto& tunable = reinterpret_cast<
+        const CCharClassChozoRobotSoldierDashSlashAttack::CTunableCharClassChozoRobotSoldierDashSlashAttack&>(
+        g_tunable_char_class_chozo_robot_soldier_dash_slash_attack);
+    f32 limit = tunable.fMaxTraveledDistance;
     if (UnkGoliathAI_b58a3* ai = self->owner->field_0x240) {
         f32 value = 0.0f;
         fn_71010fc68c(ai, &value);

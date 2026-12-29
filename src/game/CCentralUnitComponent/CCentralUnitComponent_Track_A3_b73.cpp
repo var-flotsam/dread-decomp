@@ -7,6 +7,7 @@
 #include "base/CountedRef.h"
 #include "game/CAbilityGhostAura.h"
 #include "game/CAnimationComponent.h"
+#include "game/UnkActor.h"
 #include "game/UnkTU437.h"
 #include "game_s2/WeakHandle.h"
 #include "types.h"
@@ -44,8 +45,8 @@ u32 fn_7100773b74(UnkCentralUnitTrack_A3_b73* self, void* other) {
             if (target->field_0x10 == other) {
                 // and loaded again after it, not replaced by `other`
                 asm("" : "+r"(target));
-                char* obj = static_cast<char*>(target->field_0x10);
-                if (UnkWeakTarget* track = *reinterpret_cast<UnkWeakTarget**>(obj + 0x220)) {
+                UnkActor* obj = static_cast<UnkActor*>(target->field_0x10);
+                if (UnkWeakTarget* track = static_cast<UnkWeakTarget*>(obj->field_0x220)) {
                     void* link = self->link;
                     if (WeakHandle* handle = self->handle.handle) {
                         if (UnkWeakTarget* t = handle->target)

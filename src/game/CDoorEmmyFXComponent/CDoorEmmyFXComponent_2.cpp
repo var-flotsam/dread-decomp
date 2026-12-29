@@ -19,7 +19,7 @@ struct UnkDoorEmmyFX {
 u32 fn_71007b6b38(UnkDoorEmmyFX* self, bool on) {
     u64 a = 0x9eae371e1be1ed9dull;
     u64 b = 0x8f9678a4d47dbbbbull;
-    bool flag = reinterpret_cast<const u8*>(g_unk_7101d47310)[0x2441];
+    bool flag = g_unk_7101d47310->field_0x2441;
     fn_7100d7c828(self->actor, flag ? &a : &b, false);
     if (on)
         fn_710002fd10(&self->field_0x70, &g_unk_717271a590);

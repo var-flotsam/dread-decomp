@@ -13,8 +13,10 @@
 #include "game/CAnimationComponent.h"
 #include "game/CBouncingCreaturesLaunchPattern.h"
 #include "game/CKraidAttack.h"
+#include "game/UnkActor.h"
 #include "game/UnkTU2772.h"
 #include "game_s2/WeakHandle.h"
+#include "reflected/CCharClassKraidBouncingCreaturesAttack/CTunableCharClassKraidBouncingCreaturesAttack.h"
 #include "types.h"
 
 using base::reflection::ReflectedObject;
@@ -49,7 +51,7 @@ struct UnkKraidBouncingLink_b62a4 {
 
 struct UnkKraidBouncingAttack_b62a4 {
     u8 pad_0x0[0x8];
-    char* owner;
+    UnkActor* owner;
     u8 pad_0x10[0x20];
     UnkKraidBouncingSet_b62a4* set;
     u32 index;
@@ -73,7 +75,7 @@ void CKraidBouncingCreaturesAttack_StartAndPickPattern(UnkKraidBouncingAttack_b6
     UnkKraidBouncingLink_b62a4* link = &self->link;
     link->context = self;
     link->callback = fn_71005f3e4c;
-    UnkWeakTarget* track = *reinterpret_cast<UnkWeakTarget**>(self->owner + 0x220);
+    UnkWeakTarget* track = static_cast<UnkWeakTarget*>(self->owner->field_0x220);
     if (WeakHandle* handle = self->handle.handle) {
         if (UnkWeakTarget* target = handle->target)
             fn_710117b3f0(target, link);
@@ -89,17 +91,20 @@ void CKraidBouncingCreaturesAttack_StartAndPickPattern(UnkKraidBouncingAttack_b6
         fn_7100316018(track, &self->handle);
         fn_710117b3e8(self->handle.handle ? self->handle.handle->target : nullptr, link);
     }
-    ReflectedObject* ai = *reinterpret_cast<ReflectedObject**>(self->owner + 0x240);
+    ReflectedObject* ai = static_cast<ReflectedObject*>(self->owner->field_0x240);
     ReflectedObject* kraid = ai && fn_710009d50c(ai->refl_GetDynamicClass(), fn_71005fac74()) ? ai : nullptr;
     self->field_0x44 = fn_7100600c90(kraid);
-    s32 index = *reinterpret_cast<s32*>(reinterpret_cast<char*>(&g_tunable_char_class_kraid_bouncing_creatures_attack) + 0x24);
+    s32 index =
+        reinterpret_cast<CCharClassKraidBouncingCreaturesAttack::CTunableCharClassKraidBouncingCreaturesAttack&>(
+            g_tunable_char_class_kraid_bouncing_creatures_attack)
+            .iPattern;
     if (index == -1) {
         u32 count = self->set->count;
         index = count != 0 ? (fn_71012395a0() & 0x7fff) % count : 0;
     }
     self->index = index;
     self->slot = 0;
-    void* target = *reinterpret_cast<void**>(self->owner + 0x220);
+    void* target = self->owner->field_0x220;
     UnkKraidBouncingEntry_b62a4* entry = *reinterpret_cast<UnkKraidBouncingEntry_b62a4**>(fn_71005e2c08(reinterpret_cast<UnkKraidBouncingList_b57a4*>(&self->set->lists[(u32)index]), 0));
     if (!entry)
         return;

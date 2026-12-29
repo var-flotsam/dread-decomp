@@ -21,7 +21,15 @@ struct UnkEmmyAI2_b62a3 {
     u8 pad_0x0[0x30];
     UnkEmmyOwner2_b62a3* owner;
     u8 pad_0x38[0x149b0 - 0x38];
-    char field_0x149b0[0x14c14 - 0x149b0];  // the tunable values
+    // The tunable values.
+    f32 field_0x149b0;
+    u8 pad_0x149b4[0x14a20 - 0x149b4];
+    f32 field_0x14a20;
+    u8 pad_0x14a24[0x14a90 - 0x14a24];
+    f32 field_0x14a90;
+    u8 pad_0x14a94[0x14b00 - 0x14a94];
+    f32 field_0x14b00;
+    u8 pad_0x14b04[0x14c14 - 0x14b04];
     bool field_0x14c14;
     u8 pad_0x14c15[0x29350 - 0x14c15];
     u8 field_0x29350[1];
@@ -39,15 +47,13 @@ bool fn_710054aa5c(UnkEmmyAI2_b62a3* self) {
 }
 
 f32 fn_710054bc28(UnkEmmyAI2_b62a3* self) {
-    char* tunables = self->field_0x149b0;
-    asm("" : "+r"(tunables));
     if (fn_710054ad2c(reinterpret_cast<UnkEmmyAIView*>(self)))
-        return *reinterpret_cast<f32*>(tunables);
+        return self->field_0x149b0;
     if (fn_71005436e8(reinterpret_cast<UnkEmmyAIComponent_b46a1*>(self)))
-        return *reinterpret_cast<f32*>(tunables + 0x150);
+        return self->field_0x14b00;
     if (fn_710054aecc(self))
-        return *reinterpret_cast<f32*>(tunables + 0x70);
+        return self->field_0x14a20;
     if (fn_7100543b30(reinterpret_cast<UnkEmmyAIView*>(self)))
-        return *reinterpret_cast<f32*>(tunables + 0xe0);
+        return self->field_0x14a90;
     return 0.0f;
 }

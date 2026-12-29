@@ -1,8 +1,8 @@
 // Unit 604 of tools/tu_map.py (no name hint): destructors of pooled node lists (the node's destructor body
 // inlined into its owners) and a lookup that clears a slot's reference.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
-#include "base/BlockFreeList.h"
-#include "base/UnkDestructors.h"
+#include "base/UnkNodeOwner.h"
+#include "base/UnkVtableList.h"
 #include "base/global/CRntVector.h"
 #include "game/UnkListEntry_b256.h"
 #include "game/UnkListGroup_b256.h"
@@ -10,56 +10,31 @@
 #include "game/UnkTU604.h"
 #include "types.h"
 
-using base::IAllocator;
-
 extern char g_unk_7101a326a0[];
 
-struct UnkPoolNodeList_b256;
-
-template <>
-struct base::UnkPoolListDtorTraits<UnkPoolNodeList_b256> {
-    static char* vtable() { return reinterpret_cast<char*>(g_unk_7101a32660); }
-    static char* base_vtable() { return reinterpret_cast<char*>(g_unk_7101a32680); }
-    static char* member_vtable() { return g_block_pool_vtable; }
-};
+static inline void UnkKeepNode_b256(UnkListNode<8>*) {}
 
 // The destructor of one pooled list (the deleting form's body without the free).
-static inline void DestroyNodeList(char* self) {
-    using Traits = base::UnkPoolListDtorTraits<UnkPoolNodeList_b256>;
-    *reinterpret_cast<char**>(self) = Traits::vtable() + 0x10;
-    *reinterpret_cast<bool*>(self + 0x6c) = true;
-    base::refl_FreeListNodes<UnkPoolNodeList_b256, 8>(self);
-    *reinterpret_cast<u32*>(self + 8) = 0;
-    *reinterpret_cast<char**>(self + 0x10) = nullptr;
-    *reinterpret_cast<char**>(self + 0x18) = nullptr;
-    *reinterpret_cast<char**>(self + 0x20) = nullptr;
-    *reinterpret_cast<char**>(self + 0x30) = Traits::member_vtable() + 0x10;
-    if (char* p = *reinterpret_cast<char**>(self + 0x60)) {
-        BlockFreeList_Reset(reinterpret_cast<BlockFreeList*>(self + 0x40));
-        (*reinterpret_cast<IAllocator**>(self + 0x38))->Free(p);
-        *reinterpret_cast<char**>(self + 0x38) = nullptr;
-    }
-    *reinterpret_cast<char**>(self) = Traits::base_vtable() + 0x10;
-    base::refl_FreeListNodes<UnkPoolNodeList_b256, 8>(self);
-    *reinterpret_cast<u32*>(self + 8) = 0;
-    *reinterpret_cast<char**>(self + 0x10) = nullptr;
-    *reinterpret_cast<char**>(self + 0x18) = nullptr;
+static inline void DestroyNodeList(void* self) {
+    reinterpret_cast<UnkNodeOwner<UnkListNode<8>, UnkKeepNode_b256>*>(self)->Destroy(g_unk_7101a32660,
+                                                                                     g_unk_7101a32680);
 }
 
 void fn_71003fadf4(char* owner, char* list) {
     if (!list)
         return;
     DestroyNodeList(list);
-    (*reinterpret_cast<IAllocator**>(owner + 0x20))->Free(list);
+    reinterpret_cast<base::UnkVtableList<UnkListGroup_b256>*>(owner)->allocator->Free(list);
 }
 
 void fn_71003facac(char* self) {
-    *reinterpret_cast<char**>(self) = g_unk_7101a326a0 + 0x10;
-    char* n = *reinterpret_cast<char**>(self + 0x10);
+    auto* list = reinterpret_cast<base::UnkVtableList<UnkListGroup_b256>*>(self);
+    list->vtable = g_unk_7101a326a0 + 0x10;
+    UnkListGroup_b256* n = list->head;
     while (n) {
-        char* next = *reinterpret_cast<char**>(n + 0x78);
+        UnkListGroup_b256* next = n->next;
         DestroyNodeList(n);
-        (*reinterpret_cast<IAllocator**>(self + 0x20))->Free(n);
+        list->allocator->Free(n);
         n = next;
     }
     __builtin_operator_delete(self);
@@ -69,17 +44,18 @@ extern char g_unk_7101a32640[];
 
 void fn_71003f8b80(char* self) {
     *reinterpret_cast<char**>(self) = g_unk_7101a32640 + 0x10;
-    *reinterpret_cast<char**>(self + 8) = g_unk_7101a326a0 + 0x10;
-    char* n = *reinterpret_cast<char**>(self + 0x18);
+    auto* list = reinterpret_cast<base::UnkVtableList<UnkListGroup_b256>*>(self + 8);
+    list->vtable = g_unk_7101a326a0 + 0x10;
+    UnkListGroup_b256* n = list->head;
     while (n) {
-        char* next = *reinterpret_cast<char**>(n + 0x78);
+        UnkListGroup_b256* next = n->next;
         DestroyNodeList(n);
-        (*reinterpret_cast<IAllocator**>(self + 0x28))->Free(n);
+        list->allocator->Free(n);
         n = next;
     }
-    *reinterpret_cast<u32*>(self + 0x10) = 0;
-    *reinterpret_cast<char**>(self + 0x18) = nullptr;
-    *reinterpret_cast<char**>(self + 0x20) = nullptr;
+    list->count = 0;
+    list->head = nullptr;
+    list->tail = nullptr;
 }
 
 struct UnkListRef_b256 {

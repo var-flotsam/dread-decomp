@@ -9,6 +9,7 @@
 #include "game/UnkTU1370.h"
 #include "game/UnkTU2523.h"
 #include "game_s2/WeakHandle.h"
+#include "reflected/CCharClass.h"
 #include "types.h"
 
 struct UnkRefEntry_b0258b {
@@ -114,12 +115,12 @@ void fn_7100ecdcb0(UnkAttackData_b0258e* a, UnkDamageReq_b0258e* req, UnkDamageA
     u32 flags = a->flags;
     if (actor && (flags & 0x80)) {
         UnkCharClassObj_b0258e* owner = actor->owner;
-        char* cls = nullptr;
+        CCharClass* cls = nullptr;
         if (owner) {
             if (fn_710009d50c(owner->vf_0x0(), fn_71011abbd4()))
-                cls = reinterpret_cast<char*>(owner);
+                cls = reinterpret_cast<CCharClass*>(owner);
         }
-        scale *= CAbilityEnergyWave_GetWeaponBoostDamageMult(cls + 0x98);
+        scale *= CAbilityEnergyWave_GetWeaponBoostDamageMult(&cls->name);
     } else if (flags & 0x8000400) {
         scale *= a->field_0x10;
     }

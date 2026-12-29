@@ -13,6 +13,7 @@
 #include "game/UnkActor.h"
 #include "game/UnkManager_71726af468.h"
 #include "game/UnkTU109.h"
+#include "game/UnkTU1122.h"
 #include "game/UnkTU55.h"
 #include "game/logic/collision/CPolygonCollectionShape.h"
 #include "types.h"
@@ -154,7 +155,8 @@ bool fn_71006a0d7c(void*, UnkActor* actor, Vector3* out) {
 
     CVector2D a = {0.0f, 0.0f};
     CVector2D b = {0.0f, 0.0f};
-    UnkPath_b0151* path = reinterpret_cast<UnkPath_b0151*>(static_cast<u8*>(actor->field_0x240) + 0x68);
+    auto* follower = static_cast<UnkPathFollower_l702ec4*>(actor->field_0x240);
+    UnkPath_b0151* path = reinterpret_cast<UnkPath_b0151*>(&follower->path);
     UnkClosestFn_l6a0d7c find_closest = reinterpret_cast<UnkClosestFn_l6a0d7c>(fn_710035f500);
     bool found_a = false;
     if (right.count != 0) {

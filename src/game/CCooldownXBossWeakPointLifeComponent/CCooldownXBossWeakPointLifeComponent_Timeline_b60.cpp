@@ -7,6 +7,7 @@
 #include "../../game_s2/UnkSpitSend.h"
 #include "game/CTeamManager/CTunableTeamManager.h"
 #include "game/UnkActor.h"
+#include "game/UnkBombLaying.h"
 #include "game/UnkBufferStringPool.h"
 #include "game/UnkTimelineCalls.h"
 #include "types.h"
@@ -33,7 +34,8 @@ u32 fn_71004d685c(UnkWeakPointLife_b60a2* self, void* arg) {
             fn_71011a664c(instance);
             g_unk_71726b2398 = instance;
         }
-        if (auto* link = *reinterpret_cast<UnkWeakPointLink_b60a2**>(instance + 0x100)) {
+        auto* manager = reinterpret_cast<UnkBombBossManager*>(instance);
+        if (auto* link = reinterpret_cast<UnkWeakPointLink_b60a2*>(manager->boss)) {
             if (UnkActor* actor = link->field_0x10) {
                 if (auto* timeline = static_cast<UnkTimelineComponent*>(actor->field_0x2e8)) {
                     base::reflection::UnkReflTypeIdArg mask;

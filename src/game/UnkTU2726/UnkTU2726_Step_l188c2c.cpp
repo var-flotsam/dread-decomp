@@ -461,7 +461,7 @@ void fn_7101188c2c(UnkIngameMenu_l188b18* menu, f32 dt) {
         if (g_unk_7172a0b7f8.a == g_unk_710164d1cc.a) {
             UnkGuiDisplayObject* fade = fn_71011d98ec(prompt, CStrId("FadeScreen", true).data->Key());
             if (fade && fn_710009d50c(fade->GetClass(), fn_71011f6890())) {
-                g_unk_7172a0b7f8 = *reinterpret_cast<const UnkColorStore_l1898b4*>(reinterpret_cast<u8*>(fade) + 0xa0);
+                g_unk_7172a0b7f8 = *reinterpret_cast<const UnkColorStore_l1898b4*>(fade->field_0xa0);
                 UnkColorValue_l188c2c clear(0.0f, 0.0f, 0.0f, 1.0f);
                 unk_gui::fn_71011cfc24(fade, reinterpret_cast<const unk_gui::UnkColor&>(clear), 1);
             }

@@ -4,12 +4,12 @@
 // object. Returns bit 0 of the base step's result. The same shape as fn_71005fbdb0 in
 // src/game/CKraidAIComponent/CKraidAIComponent_b40.cpp.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "base/UnkCloneHelpers.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "types.h"
 #include "game/UnkBossAIComponent.h"
-
-typedef u64 u64_a4_sc __attribute__((aligned(4)));
+#include "game/UnkComponent.h"
 
 struct UnkSelf;
 void fn_710068c850(void* entry, u64 source);
@@ -24,17 +24,19 @@ void fn_7100687d60(void* entry, u64 source);
 static inline void Register_sc(char* self, u32 offset, void (*init)(void*, u64),
                                u32 from) {
     char* entry = self + offset;
-    char* list = self + 0x161c;
-    u32 index = *reinterpret_cast<u32*>(self + 0x1618);
-    *reinterpret_cast<u64_a4_sc*>(list + ((u64)index << 3)) = reinterpret_cast<u64>(entry);
-    *reinterpret_cast<u32*>(self + 0x1618) = index + 1;
-    init(entry, *reinterpret_cast<u64*>(self + 0x149a0) + from);
+    auto* list = reinterpret_cast<base::reflection::UnkCastRegisterList*>(self + 0x1618);
+    base::reflection::UnkCastRegisterList::Entry* items = list->items;
+    u32 index = list->count;
+    items[index].p = entry;
+    list->count = index + 1;
+    init(entry, reinterpret_cast<u64>(*reinterpret_cast<base::reflection::ReflectedObject**>(self + 0x149a0)) + from);
 }
 
 // `arg` (x1) reaches the base step untouched in the original (tools/forwarded_args.py).
 u32 CScorpiusAIComponent_RegisterAttacksFromCharClass(char* self, void* arg) {
     u32 result = fn_71003ac8f4(reinterpret_cast<UnkBossAIComponent*>(self), arg);
-    base::reflection::ReflectedObject* object = *reinterpret_cast<base::reflection::ReflectedObject**>(self + 0x10);
+    base::reflection::ReflectedObject* object = static_cast<base::reflection::ReflectedObject*>(
+        reinterpret_cast<UnkBaseComponent*>(self)->field_0x10);
     base::reflection::ReflectedObject* component = nullptr;
     if (object && fn_710009d50c(object->refl_GetDynamicClass(), fn_710068f63c()))
         component = object;

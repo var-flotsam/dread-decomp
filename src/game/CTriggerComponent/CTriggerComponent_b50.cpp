@@ -6,6 +6,8 @@
 #include "base/reflection/UnkReflStatics.h"
 #include "game/CComponent.h"
 #include "game/CTriggerComponent.h"
+#include "game/UnkActor.h"
+#include "game/UnkComponent.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTU2553.h"
 #include "types.h"
@@ -21,7 +23,8 @@ void CTriggerComponent_RegisterAndBuildPropertyMap(char* self) {
     fn_7100de9540(g_unk_7101d47310, g_unk_717274e4d0, reinterpret_cast<UnkWeakTarget*>(self));
     char* m = self + 0x280;
     base::global::StringPoolEntry* d =
-        *reinterpret_cast<base::global::StringPoolEntry* const*>(*reinterpret_cast<char**>(self + 0x18) + 0x30);
+        *reinterpret_cast<base::global::StringPoolEntry* const*>(
+            static_cast<UnkActor*>(reinterpret_cast<UnkBaseComponent*>(self)->field_0x18)->field_0x30);
     {
         union Id {
             base::global::CStrId id;

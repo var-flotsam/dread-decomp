@@ -5,6 +5,7 @@
 // "checkpoint" or "current" (fn_71010750e0).
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../../lib/lua/lua.h"
+#include "base/UnkNodeOwner.h"
 #include "base/global/CRntVector.h"
 #include "base/file/nx/CDeviceNX.h"
 #include "base/global/CRntString.h"
@@ -85,7 +86,7 @@ int DeleteSection(lua_State* L) {
     if (fn_71010c0270(L, "ss", &which, &name)) {
         UnkKeyedSlots_b48a3* slots;
         if (__builtin_strcmp(which, "savedata") == 0)
-            slots = reinterpret_cast<UnkKeyedSlots_b48a3*>(reinterpret_cast<u8*>(g_unk_7101d47310) + 0xbf8);
+            slots = reinterpret_cast<UnkKeyedSlots_b48a3*>(g_unk_7101d47310->field_0xbf8);
         else if (__builtin_strcmp(which, "checkpoint") == 0)
             slots = reinterpret_cast<UnkKeyedSlots_b48a3*>(reinterpret_cast<u8*>(g_unk_7101d47310) + 0xab0);
         else if (__builtin_strcmp(which, "current") == 0)
@@ -111,8 +112,8 @@ struct UnkLuaNameList_ovb0073 : base::UnkVtableList<u8> {
     }
     ~UnkLuaNameList_ovb0073() {
         vtable = g_unk_7101a1a070 + 2;
-        for (u8* node = head; node;) {
-            u8* next = *reinterpret_cast<u8**>(node + 0x30);
+        for (auto* node = reinterpret_cast<UnkListNode<0x30>*>(head); node;) {
+            UnkListNode<0x30>* next = node->next;
             CRntString_Destroy(reinterpret_cast<base::global::CRntString*>(node));
             allocator->Free(node);
             node = next;

@@ -419,12 +419,19 @@ struct UnkMapMenuStage_ovb0203 {
     s32 state;                // 0x104
 };
 
+// Two ids of the map menu's target (its +0x548 and +0x550).
+struct UnkMapTarget_ovb0203 {
+    u8 pad_0x0[0x548];
+    CStrId first;   // 0x548
+    CStrId second;  // 0x550
+};
+
 void fn_7100b46e10(UnkMapMenuStage_ovb0203* self, bool enter) {
     if (!enter)
         return;
     UnkMapData* map = fn_7100e8d8b0();
-    UnkGuiDisplayObject* target = self->handle ? self->handle->target : nullptr;
-    fn_7100e9cbac(map, reinterpret_cast<const CStrId*>(reinterpret_cast<char*>(target) + 0x548), &self->id, true);
+    auto* target = reinterpret_cast<UnkMapTarget_ovb0203*>(self->handle ? self->handle->target : nullptr);
+    fn_7100e9cbac(map, &target->first, &self->id, true);
     fn_7100e9336c(reinterpret_cast<UnkMinimapManager_e9336c*>(fn_7100e8d8b0()));
     UnkMapIdSlot_ovb0203* slot = &reinterpret_cast<UnkMapData2_ovb0203*>(fn_7100e8d8b0())->field_0xd641d0;
     slot->id = self->id;
@@ -500,13 +507,6 @@ void fn_7100b42148(UnkMapMenuController_ovb0203* self, void* arg) {
 }
 
 // ---- fn_7100b46fec
-// Two ids of the map menu's target (its +0x548 and +0x550).
-struct UnkMapTarget_ovb0203 {
-    u8 pad_0x0[0x548];
-    CStrId first;   // 0x548
-    CStrId second;  // 0x550
-};
-
 void fn_7100b46fec(UnkMapMenuStage_ovb0203* self) {
     UnkIdPair_b49 ids;
     UnkMapTarget_ovb0203* target = reinterpret_cast<UnkMapTarget_ovb0203*>(self->handle->target);

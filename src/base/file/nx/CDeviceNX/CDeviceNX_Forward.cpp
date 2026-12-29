@@ -4,21 +4,23 @@
 // after the count's store as in the original.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/file/nx/CDeviceNX.h"
+#include "base/global/CRntString.h"
 #include "types.h"
 
 struct UnkDeviceEntry38 {
-    u8 pad_0x0[0x44];
+    u8 pad_0x0[0x10];
+    base::global::CRntString path;  // 0x10
+    u8 pad_0x40[0x4];
     s32 use_count;  // 0x44
 };
 
 union UnkDeviceEntryRef38 {
     UnkDeviceEntry38* entry;
-    u8* bytes;
 };
 
-static inline u8* Use38(UnkDeviceEntryRef38* ref) {
+static inline base::global::CRntString* Use38(UnkDeviceEntryRef38* ref) {
     ref->entry->use_count++;
-    return ref->bytes + 0x10;
+    return &ref->entry->path;
 }
 
 s32 fn_710002e1fc(u8* self, UnkDeviceEntryRef38* ref, bool flag) {

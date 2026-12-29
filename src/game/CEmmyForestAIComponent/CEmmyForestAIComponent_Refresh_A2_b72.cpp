@@ -3,6 +3,7 @@
 // owner reached through +0x29558 (+0x10 of it; fn_7100772cb0) and passes each one found (+0x58 of it) to
 // fn_710110f8ac. Returns the empty value.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "base/reflection/UnkReflTypedPtr.h"
 #include "base/reflection/UnkReflValue.h"
 #include "game/CEmmyForestAIComponent.h"
 #include "game/UnkTU1176.h"
@@ -10,6 +11,7 @@
 #include "types.h"
 
 using base::global::CStrId;
+using base::reflection::UnkReflTypedPtr;
 using base::reflection::UnkReflValue;
 
 struct UnkNamedEntry_7100772cb0;
@@ -26,7 +28,7 @@ struct UnkEmmyForestLink_A2_b72 {
 };
 
 UnkReflValue CEmmyForestAIComponent_InvokeStopWeightedEdges(void*, char* obj) {
-    char* self = *reinterpret_cast<char**>(obj + 8);
+    char* self = static_cast<char*>(reinterpret_cast<UnkReflTypedPtr*>(obj)->ptr);
     UnkEmmyForestLink_A2_b72& link = *reinterpret_cast<UnkEmmyForestLink_A2_b72*>(self + 0x29558);
     *reinterpret_cast<bool*>(self + 0x2a700) = false;
     if (link.List()) {

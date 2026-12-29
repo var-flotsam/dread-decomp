@@ -6,6 +6,7 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
+#include "reflected/CActorComponent.h"
 #include "types.h"
 
 using base::reflection::CType;
@@ -31,9 +32,10 @@ static inline UnkLavaPoolCharClass* AsLavaPool(ReflectedObject* obj) {
 // `arg` (x1) reaches the base step untouched in the original (tools/forwarded_args.py).
 bool CLavaPoolComponent_InitFromCharClass(char* self, void* arg) {
     bool ok = fn_7100900610(self, arg);
-    UnkLavaPoolCharClass* cls = AsLavaPool(*reinterpret_cast<ReflectedObject**>(self + 0x10));
+    auto* component = reinterpret_cast<CActorComponent*>(self);
+    UnkLavaPoolCharClass* cls = AsLavaPool(reinterpret_cast<ReflectedObject*>(component->definition));
     *reinterpret_cast<UnkLavaPoolCharClass**>(self + 0xca8) = cls;
-    if (*reinterpret_cast<bool*>(self + 0x21)) {
+    if (component->bUseDefaultValues) {
         u32* out = reinterpret_cast<u32*>(self + 0xc90);
         out[0] = cls->values[0];
         out[1] = cls->values[1];

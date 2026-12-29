@@ -16,6 +16,7 @@
 #include "game/UnkTU1645.h"
 #include "game/UnkTU1702.h"
 #include "game/UnkTU2553.h"
+#include "reflected/GUI/CList.h"
 #include "types.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/ReflectedAttributes.h"
@@ -70,9 +71,9 @@ void SetUpFileMenuListComposition(UnkListOwner_b0249* owner, UnkListScreen_b0249
             list = nullptr;
     }
     if (list) {
-        u8* p = reinterpret_cast<u8*>(list);
-        p[0x262] = screen->mode != 3;
-        p[0x263] = 1;
+        GUI::CList* p = reinterpret_cast<GUI::CList*>(list);
+        p->keep_selection = screen->mode != 3;
+        p->finish_item_states = true;
     }
     fn_7100b364dc(reinterpret_cast<UnkMenuTarget*>(screen));
 }

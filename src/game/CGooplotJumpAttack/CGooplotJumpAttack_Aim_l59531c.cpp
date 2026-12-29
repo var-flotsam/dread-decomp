@@ -6,7 +6,6 @@
 #include "base/math/CVectorOps.h"
 #include "base/math/Matrix44.h"
 #include "base/math/UnkZeroVector3.h"
-#include "base/math/Vector3.h"
 #include "game/CGooplotJumpAttack.h"
 #include "game/PropertyBag.h"
 #include "game/UnkActor.h"
@@ -29,14 +28,11 @@ struct UnkGooplotAim_l59531c {
 };
 static_assert(__builtin_offsetof(UnkGooplotAim_l59531c, dir) == 0x64, "UnkGooplotAim_l59531c layout");
 
-// One column of a matrix, copied word by word as base::math::Vector3 is.
+// One column of a matrix.
 struct UnkAxis_l59531c {
     f32 x, y, z;
-    UnkAxis_l59531c(const base::math::Matrix44& m, u32 column) {
-        ((a_u32*)this)[0] = ((const a_u32*)m.m)[column];
-        ((a_u32*)this)[1] = ((const a_u32*)m.m)[column + 4];
-        ((a_u32*)this)[2] = ((const a_u32*)m.m)[column + 8];
-    }
+    UnkAxis_l59531c(const base::math::Matrix44& m, u32 column)
+        : x(m.m[column]), y(m.m[column + 4]), z(m.m[column + 8]) {}
 };
 
 inline bool IsNear_l59531c(const f32& value, const f32& other) {
@@ -44,7 +40,6 @@ inline bool IsNear_l59531c(const f32& value, const f32& other) {
     return value + eps >= other && value - eps <= other;
 }
 
-// CLEANUP(steering): offset-form: the matrix column is copied word by word, as base::math::Vector3 is
 // NON_MATCHING(minor): the same instructions in another order or with other registers; proved equivalent by tools/equiv_test.py.
 void fn_710059531c(UnkGooplotJump_ovb0123* attack, u32 arg) {
     UnkGooplotAim_l59531c* self = reinterpret_cast<UnkGooplotAim_l59531c*>(attack);

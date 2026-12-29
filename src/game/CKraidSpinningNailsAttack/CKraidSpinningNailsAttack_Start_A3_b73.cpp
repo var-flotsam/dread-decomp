@@ -11,8 +11,10 @@
 #include "game/CAnimationComponent.h"
 #include "game/CKraidAttack.h"
 #include "game/CKraidSpinningNailsDef.h"
+#include "game/UnkActor.h"
 #include "game/UnkTU2772.h"
 #include "game_s2/WeakHandle.h"
+#include "reflected/CCharClassKraidSpinningNailsAttack/CTunableCharClassKraidSpinningNailsAttack.h"
 #include "types.h"
 
 using base::reflection::ReflectedObject;
@@ -29,7 +31,7 @@ struct UnkKraidNailsLink_A3_b73 {
 
 struct UnkKraidNailsAttack_A3_b73 {
     u8 pad_0x0[0x8];
-    char* owner;
+    UnkActor* owner;
     u8 pad_0x10[0x20];
     UnkKraidNailsLink_A3_b73 link;  // 0x30
     UnkWeakRef handle;          // 0x48
@@ -44,7 +46,7 @@ void CKraidSpinningNailsAttack_StartAndSelectPattern(UnkKraidNailsAttack_A3_b73*
     UnkKraidNailsLink_A3_b73* link = &self->link;
     link->context = self;
     link->callback = fn_71005f7968;
-    UnkWeakTarget* track = *reinterpret_cast<UnkWeakTarget**>(self->owner + 0x220);
+    UnkWeakTarget* track = static_cast<UnkWeakTarget*>(self->owner->field_0x220);
     if (WeakHandle* handle = self->handle.handle) {
         if (UnkWeakTarget* target = handle->target)
             fn_710117b3f0(target, link);
@@ -60,9 +62,12 @@ void CKraidSpinningNailsAttack_StartAndSelectPattern(UnkKraidNailsAttack_A3_b73*
         fn_7100316018(track, &self->handle);
         fn_710117b3e8(self->handle.handle ? self->handle.handle->target : nullptr, link);
     }
-    ReflectedObject* ai = *reinterpret_cast<ReflectedObject**>(self->owner + 0x240);
+    ReflectedObject* ai = static_cast<ReflectedObject*>(self->owner->field_0x240);
     ReflectedObject* kraid = ai && fn_710009d50c(ai->refl_GetDynamicClass(), fn_71005fac74()) ? ai : nullptr;
-    s32 index = *reinterpret_cast<s32*>(reinterpret_cast<char*>(&g_tunable_char_class_kraid_spinning_nails_attack) + 0x24);
+    s32 index =
+        reinterpret_cast<CCharClassKraidSpinningNailsAttack::CTunableCharClassKraidSpinningNailsAttack&>(
+            g_tunable_char_class_kraid_spinning_nails_attack)
+            .iPattern;
     if (index == -1) {
         bool alt = *reinterpret_cast<u32*>(reinterpret_cast<char*>(kraid) + 0x1140) != 0;
         u32 count = *reinterpret_cast<u32*>(self->set + (alt ? 0x120 : 0xf8));

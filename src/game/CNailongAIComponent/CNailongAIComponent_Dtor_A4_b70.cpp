@@ -9,6 +9,7 @@
 #include "base/global/CRntVector.h"
 #include "game/CBehaviorTreeAIComponent.h"
 #include "game/UnkTU341.h"
+#include "reflected/CNailongAIComponent.h"
 #include "types.h"
 
 extern void* g_unk_7101a562b0[];
@@ -43,7 +44,8 @@ struct UnkNailongIds_A4_b70 {
 
 struct UnkNailongList_A4_b70 {
     static void Release(char* self) {
-        reinterpret_cast<base::UnkCallbackListShort<UnkNailongDtor_A4_b70>*>(self + 0x147e8)->~UnkCallbackListShort();
+        auto* path = &reinterpret_cast<CNailongAIComponent*>(self)->wpPatrolPath;
+        reinterpret_cast<base::UnkCallbackListShort<UnkNailongDtor_A4_b70>*>(path)->~UnkCallbackListShort();
     }
 };
 

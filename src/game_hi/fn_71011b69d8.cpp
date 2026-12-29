@@ -86,10 +86,10 @@ UnkGuiHandle fn_71011b69d8(UnkGuiRoot* registry, const base::global::CRntString&
             if (UnkRefHandle_71011b69d8* slot = src->vf_0x28()) {
                 h = slot->ptr;
                 if (!h) {
-                    char* n = static_cast<char*>(AllocateObject(0x18, 0x3e));
-                    *reinterpret_cast<s32*>(n + 8) = 0;
+                    WeakHandle* n = static_cast<WeakHandle*>(AllocateObject(0x18, 0x3e));
+                    n->ref_count = 0;
                     *reinterpret_cast<void***>(n) = &g_unk_7101a209e0[2];
-                    *reinterpret_cast<UnkRefSource_71011b69d8**>(n + 0x10) = src;
+                    n->target = reinterpret_cast<UnkWeakTarget*>(src);
                     h = reinterpret_cast<UnkRefCounted_71011b69d8*>(n);
                     slot->Set(h);
                 }

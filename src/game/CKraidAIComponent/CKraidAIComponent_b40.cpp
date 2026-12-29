@@ -25,6 +25,7 @@
 #include "game/UnkTU437.h"
 #include "game/UnkTimelineComponent.h"
 #include "base/UnkDestructors.h"
+#include "reflected/CActorComponent.h"
 #include "types.h"
 #include "game/UnkBossAIComponent.h"
 
@@ -185,7 +186,8 @@ static inline void Register_kr(char* self, u32 offset, void (*init)(void*, u64),
 // `arg` (x1) reaches the base step untouched in the original (tools/forwarded_args.py).
 u32 CKraidAIComponent_InitAndRegisterAttacks(char* self, void* arg) {
     u32 result = fn_71003ac8f4(reinterpret_cast<UnkBossAIComponent*>(self), arg);
-    base::reflection::ReflectedObject* object = *reinterpret_cast<base::reflection::ReflectedObject**>(self + 0x10);
+    auto* object =
+        reinterpret_cast<base::reflection::ReflectedObject*>(reinterpret_cast<CActorComponent*>(self)->definition);
     base::reflection::ReflectedObject* component = nullptr;
     if (object && fn_710009d50c(object->refl_GetDynamicClass(), fn_71005f9734()))
         component = object;

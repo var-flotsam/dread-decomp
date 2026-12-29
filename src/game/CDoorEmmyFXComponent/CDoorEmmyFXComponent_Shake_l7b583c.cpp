@@ -79,7 +79,7 @@ struct UnkDoorEmmyFX_b583c {
 bool fn_7100df5388(UnkGameManager* self, UnkPlayerPos_b583c* pos);
 
 static inline bool IsPaused(UnkGameManager* manager) {
-    return reinterpret_cast<const u8*>(manager)[0x2441];
+    return manager->field_0x2441;
 }
 
 static inline bool IsNotNearlyZero(f32 v) {

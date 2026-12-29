@@ -6,6 +6,7 @@
 // the array at +0xa0. Both answer the empty status {0, 0, 2, 1}.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/reflection/ReflectedAttributes.h"
+#include "base/reflection/UnkReflTypedPtr.h"
 #include "base/reflection/UnkReflValue.h"
 #include "types.h"
 
@@ -50,7 +51,7 @@ static inline UnkReflValue EmptyStatus_b60() {
 
 UnkReflValue fn_710023e8f0(void* data, void* object, base::reflection::FunctionArguments* args) {
     UnkReflValue* a = args->values;
-    auto* self = *reinterpret_cast<UnkActorFlags_b60**>(static_cast<char*>(object) + 8);
+    auto* self = static_cast<UnkActorFlags_b60*>(static_cast<base::reflection::UnkReflTypedPtr*>(object)->ptr);
     bool value = *BoolArg_b60(a);
     if (self->field_0x1b4 != value) {
         self->field_0x1b4 = value;
@@ -67,7 +68,7 @@ UnkReflValue fn_710023e8f0(void* data, void* object, base::reflection::FunctionA
 
 UnkReflValue fn_710023e9e4(void* data, void* object, base::reflection::FunctionArguments* args) {
     UnkReflValue* a = args->values;
-    auto* self = *reinterpret_cast<UnkActorFlags_b60**>(static_cast<char*>(object) + 8);
+    auto* self = static_cast<UnkActorFlags_b60*>(static_cast<base::reflection::UnkReflTypedPtr*>(object)->ptr);
     bool value = *BoolArg_b60(a);
     if (self->field_0x1b3 != value) {
         self->field_0x1b3 = value;

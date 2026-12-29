@@ -6,6 +6,7 @@
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/CObsydomithonAIComponent.h"
+#include "reflected/CActorComponent.h"
 #include "types.h"
 #include "game/UnkBehaviorTree.h"
 
@@ -24,7 +25,7 @@ void fn_71006286c0(void* entry, u64 source);
 // `arg` (x1) reaches the base step untouched in the original (tools/forwarded_args.py).
 u32 CObsydomithonAIComponent_InitAttackFromCharClassDef(char* self, void* arg) {
     u32 result = fn_7100369490(reinterpret_cast<char*>(self), arg);
-    UnkObsydomithonObject* object = *reinterpret_cast<UnkObsydomithonObject**>(self + 0x10);
+    auto* object = reinterpret_cast<UnkObsydomithonObject*>(reinterpret_cast<CActorComponent*>(self)->definition);
     UnkObsydomithonObject* component = nullptr;
     if (object && fn_710009d50c(object->vf_0x0(), fn_710062bcd4()))
         component = object;

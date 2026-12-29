@@ -3,6 +3,7 @@
 // object at +8 and answers the empty status {0, 0, 2, 1}.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/reflection/ReflectedAttributes.h"
+#include "base/reflection/UnkReflTypedPtr.h"
 #include "base/reflection/UnkReflValue.h"
 #include "types.h"
 
@@ -14,7 +15,7 @@ struct UnkFlagged_b60 {
 };
 
 UnkReflValue fn_71002609ac(void*, char* obj) {
-    (*reinterpret_cast<UnkFlagged_b60**>(obj + 8))->field_0x78 = true;
+    static_cast<UnkFlagged_b60*>(reinterpret_cast<base::reflection::UnkReflTypedPtr*>(obj)->ptr)->field_0x78 = true;
     UnkReflValue r;
     r.data = nullptr;
     r.type = nullptr;
@@ -65,7 +66,7 @@ static inline void* ArgPtr_b60(UnkReflValue* arg) {
 
 UnkReflValue fn_7100260a40(void* data, void* object, base::reflection::FunctionArguments* args) {
     UnkReflValue* a = args->values;
-    char* target = *reinterpret_cast<char**>(static_cast<char*>(object) + 8);
+    char* target = static_cast<char*>(static_cast<base::reflection::UnkReflTypedPtr*>(object)->ptr);
     const u64* id = static_cast<const u64*>(ArgPtr_b60(a));
     auto* records = reinterpret_cast<UnkKeyedRecords_b60*>(target + 8);
     UnkRecord60_b60* it = records->Find(*id);

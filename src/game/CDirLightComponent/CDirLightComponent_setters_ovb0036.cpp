@@ -9,15 +9,19 @@
 #include "base/color/CColor4F.h"
 #include "base/math/CVector4D.h"
 #include "base/math/CVectorOps.h"
+#include "base/reflection/UnkReflTypedPtr.h"
 #include "base/reflection/UnkReflValue.h"
+#include "game/UnkDirLightObject.h"
 #include "game/UnkTU251.h"
 #include "game/UnkTU290.h"
 #include "game/UnkTU54.h"
 #include "game/UnkXformNode.h"
+#include "reflected/CDirLightComponent.h"
 #include "types.h"
 
 using base::color::CColor4F;
 using base::math::CVector4D;
+using base::reflection::UnkReflTypedPtr;
 using base::reflection::UnkReflValue;
 using base::reflection::refl_ArgValue;
 using base::reflection::refl_EmptyValue;
@@ -29,7 +33,7 @@ static inline f32 NonNegative_ovb0036(f32 v) {
 // Each component of `color` clamped to be non-negative, assigned to the colour at `offset` of the light.
 static inline void SetLightColor_ovb0036(char* self, const CColor4F* color,
                                          u32 offset) {
-    char* a = *reinterpret_cast<char**>(self + 0x58);
+    char* a = reinterpret_cast<char*>(reinterpret_cast<CDirLightComponent*>(self)->light);
     char* b = *reinterpret_cast<char**>(a + 0x138);
     char* light = *reinterpret_cast<char**>(b + 0x78);
     CColor4F c(NonNegative_ovb0036(color->r), NonNegative_ovb0036(color->g), NonNegative_ovb0036(color->b),
@@ -54,16 +58,16 @@ void fn_71008eb6dc(char* self, const CColor4F* color) {
 }
 
 UnkReflValue fn_71008ebb88(void*, char* obj, UnkReflValue* const* args) {
-    char* target = *reinterpret_cast<char**>(obj + 8);
+    auto* target = static_cast<CDirLightComponent*>(reinterpret_cast<UnkReflTypedPtr*>(obj)->ptr);
     f32 value = *refl_ArgValue<f32>(args[0]);
-    fn_710020c740(*reinterpret_cast<char**>(target + 0x58) + 0x20, value);
+    fn_710020c740(&reinterpret_cast<UnkDirLightObject*>(target->light)->node, value);
     return refl_EmptyValue();
 }
 
 UnkReflValue fn_71008ebc44(void*, char* obj, UnkReflValue* const* args) {
-    char* target = *reinterpret_cast<char**>(obj + 8);
+    auto* target = static_cast<CDirLightComponent*>(reinterpret_cast<UnkReflTypedPtr*>(obj)->ptr);
     bool value = *refl_ArgValue<bool>(args[0]);
-    fn_710020c494(*reinterpret_cast<char**>(target + 0x58) + 0x20, value);
+    fn_710020c494(&reinterpret_cast<UnkDirLightObject*>(target->light)->node, value);
     return refl_EmptyValue();
 }
 
@@ -88,13 +92,13 @@ struct UnkDirLightComponent_ovb0036 {
     u8 pad_0x0[0x30];
     UnkDirLightOwner_ovb0036* owner;  // 0x30
     u8 pad_0x38[0x14];
-    f32 angle[3];  // 0x4c
-    char* light;   // 0x58
+    f32 angle[3];              // 0x4c
+    UnkDirLightObject* light;  // 0x58
 };
 static_assert(__builtin_offsetof(UnkDirLightComponent_ovb0036, light) == 0x58, "layout");
 
 void CDirLightComponent_SyncDirectionFromOwnerAngles(UnkDirLightComponent_ovb0036* self) {
-    fn_710020c8ac(self->light + 0x20, true);
+    fn_710020c8ac(&self->light->node, true);
     base::math::Vector3 angle = self->owner->xform.GetAngle();
     if (!Near_ovb0036(angle.x, self->angle[0]) || !Near_ovb0036(angle.y, self->angle[1]) ||
         !Near_ovb0036(angle.z, self->angle[2])) {
@@ -103,7 +107,7 @@ void CDirLightComponent_SyncDirectionFromOwnerAngles(UnkDirLightComponent_ovb003
         self->angle[2] = angle.z;
         base::math::Vector3 direction =
             Rotate_ovb0036(fn_7100078fc8(angle), base::math::Vector3(1.0f, 0.0f, 0.0f));
-        char* b = *reinterpret_cast<char**>(self->light + 0x138);
+        char* b = *reinterpret_cast<char**>(reinterpret_cast<char*>(self->light) + 0x138);
         char* light = *reinterpret_cast<char**>(b + 0x78);
         *reinterpret_cast<base::math::Vector3*>(light + 0x30) = direction;
         *reinterpret_cast<u8*>(light + 0x1b8) = 1;

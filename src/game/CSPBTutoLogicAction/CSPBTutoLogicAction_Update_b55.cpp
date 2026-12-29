@@ -137,7 +137,7 @@ void CSPBTutoLogicAction_UpdateCentralUnitTutoPrompts(char* self_, void* arg) {
                 static CStrId s_heating("#CAVE_CENTRALUNIT_TUTO_HEATING", true);
                 fn_7100b88f10(tuto, &s_heating);
                 UnkMlogMessage_b55 message(2, CStrId("#MLOG_TUTO_OMEGA_STREAM", true));
-                fn_7100456b7c(reinterpret_cast<u8*>(g_unk_7101d47310) + 0x2128,
+                fn_7100456b7c(g_unk_7101d47310->field_0x2128,
                               reinterpret_cast<const UnkMlogMessage_b42a1*>(&message));
                 self->shown = false;
                 self->step = 0;

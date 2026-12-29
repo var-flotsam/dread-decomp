@@ -150,7 +150,7 @@ void fn_7100a5ebf8(UnkTrigger_la5ebf8* self) {
         if (!(t->start >= 0.0f))
             continue;
         f32 end = t->start + t->period + t->extra;
-        f32 now = *reinterpret_cast<f32*>(reinterpret_cast<u8*>(g_unk_7101d47310) + 0x2444);
+        f32 now = g_unk_7101d47310->field_0x2444;
         if (!(end < now))
             continue;
         t->period = now;

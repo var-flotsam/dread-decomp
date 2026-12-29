@@ -6,20 +6,13 @@
 #include <new>
 
 #include "base/global/CStrId.h"
+#include "base/math/CVector4D.h"
 #include "types.h"
 
 using base::global::CStrId;
 
-typedef u32 UnkAliasU32_b52;
-
 struct UnkMaterialFXVec4_b52 {
-    f32 v[4];
-    UnkMaterialFXVec4_b52(const UnkMaterialFXVec4_b52& o) {
-        ((UnkAliasU32_b52*)this)[0] = ((const UnkAliasU32_b52*)&o)[0];
-        ((UnkAliasU32_b52*)this)[1] = ((const UnkAliasU32_b52*)&o)[1];
-        ((UnkAliasU32_b52*)this)[2] = ((const UnkAliasU32_b52*)&o)[2];
-        ((UnkAliasU32_b52*)this)[3] = ((const UnkAliasU32_b52*)&o)[3];
-    }
+    base::math::UnkVector4D v;
 };
 
 struct UnkMaterialFXName_b52 {

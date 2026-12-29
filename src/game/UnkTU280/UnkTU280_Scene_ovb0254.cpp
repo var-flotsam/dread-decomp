@@ -157,8 +157,6 @@ void fn_71001fd1b4(UnkItemSet_ovb0254* self, void* arg1, void* arg2) {
 struct UnkSceneEntry;
 
 // An entry (0x28 bytes) copied field by field.
-typedef u64 UnkAliasU64_ovb0254;
-typedef u32 UnkAliasU32_ovb0254;
 struct UnkEntry_ovb0254 {
     u64 field_0x0;
     u32 field_0x8;
@@ -173,17 +171,16 @@ struct UnkEntry_ovb0254 {
     UnkEntry_ovb0254() : field_0x0(0), field_0x8(-1), field_0xc(0), field_0x10(0), field_0x14(0), field_0x18(0), field_0x1c(0), field_0x20(0x3f800000), field_0x24(false) {}
 
     void Copy(const UnkEntry_ovb0254& o) {
-        char* d = reinterpret_cast<char*>(this);
         u64 v0 = o.field_0x0;
-        *reinterpret_cast<UnkAliasU32_ovb0254*>(d + 0x8) = o.field_0x8;
-        *reinterpret_cast<UnkAliasU64_ovb0254*>(d + 0x0) = v0;
-        *reinterpret_cast<UnkAliasU32_ovb0254*>(d + 0xc) = o.field_0xc;
-        *reinterpret_cast<UnkAliasU32_ovb0254*>(d + 0x10) = o.field_0x10;
-        *reinterpret_cast<UnkAliasU32_ovb0254*>(d + 0x14) = o.field_0x14;
-        *reinterpret_cast<UnkAliasU32_ovb0254*>(d + 0x18) = o.field_0x18;
-        *reinterpret_cast<UnkAliasU32_ovb0254*>(d + 0x1c) = o.field_0x1c;
-        *reinterpret_cast<UnkAliasU32_ovb0254*>(d + 0x20) = o.field_0x20;
-        *reinterpret_cast<u8*>(d + 0x24) = o.field_0x24;
+        field_0x8 = o.field_0x8;
+        field_0x0 = v0;
+        field_0xc = o.field_0xc;
+        field_0x10 = o.field_0x10;
+        field_0x14 = o.field_0x14;
+        field_0x18 = o.field_0x18;
+        field_0x1c = o.field_0x1c;
+        field_0x20 = o.field_0x20;
+        field_0x24 = o.field_0x24;
     }
     UnkEntry_ovb0254(const UnkEntry_ovb0254& o) { Copy(o); }
     UnkEntry_ovb0254(UnkEntry_ovb0254&& o) { Copy(o); }

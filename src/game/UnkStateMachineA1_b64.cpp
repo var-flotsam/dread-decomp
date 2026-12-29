@@ -22,6 +22,8 @@
 #include "game/UnkTU1501.h"
 #include "game/UnkTU2553.h"
 #include "game/UnkTU437.h"
+#include "reflected/CCharClassCentralUnitCannonAIComponent/CTunableCharClassCentralUnitCannonAIComponent.h"
+#include "reflected/CCharClassChozoWarriorXUltimateGrabAttack/CTunableCharClassChozoWarriorXUltimateGrabAttack.h"
 #include "types.h"
 #include <math.h>
 #include "base/global/CRntVector.h"
@@ -426,7 +428,9 @@ void fn_71003fd76c(UnkSmCannon2_A1_b64* self, f32 dt) {
     f32 timer = self->timer;
     if (self->object)
         fn_710009d50c(self->object->vf_0x0(), fn_71003feb44());
-    if (timer < *reinterpret_cast<const f32*>(reinterpret_cast<const u8*>(&g_tunable_char_class_central_unit_cannon_ai_component) + 0x30)) {
+    using Tunable = CCharClassCentralUnitCannonAIComponent::CTunableCharClassCentralUnitCannonAIComponent;
+    auto* tunable = reinterpret_cast<const Tunable*>(&g_tunable_char_class_central_unit_cannon_ai_component);
+    if (timer < tunable->fAttackCooldownTime) {
         self->timer += dt;
         return;
     }
@@ -777,8 +781,9 @@ static inline void WarriorStep_A1_b64(UnkSmGrab_A1_b64<0x80>* self) {
             fn_710048fc80(nullptr);
         }
     } else if ((*owner)->field_0x1d0) {
-        fn_7101160348((*owner)->field_0x1d0,
-                      *reinterpret_cast<const f32*>(reinterpret_cast<const u8*>(&g_tunable_char_class_chozo_warrior_x_ultimate_grab_attack) + 0x2c));
+        using Tunable = CCharClassChozoWarriorXUltimateGrabAttack::CTunableCharClassChozoWarriorXUltimateGrabAttack;
+        auto* tunable = reinterpret_cast<const Tunable*>(&g_tunable_char_class_chozo_warrior_x_ultimate_grab_attack);
+        fn_7101160348((*owner)->field_0x1d0, tunable->fLifeRecoveredOnGrab);
     }
 }
 

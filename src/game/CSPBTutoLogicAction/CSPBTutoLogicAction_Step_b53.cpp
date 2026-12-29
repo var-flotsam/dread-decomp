@@ -12,6 +12,7 @@
 #include "game/CEmmyWakeUpComponent.h"
 #include "game/UnkTU811.h"
 #include "game_s2/WeakHandle.h"
+#include "reflected/CHeatableShieldComponent.h"
 #include "types.h"
 
 void fn_7100a55ac0(void* self, void* arg);
@@ -95,12 +96,12 @@ struct UnkSPBTutoAction_b53 {
     void* field_0x1b0;
 
     // Moves the handle slot to the component's +0x68 list.
-    void Attach(char* comp) {
+    void Attach(CHeatableShieldComponent* comp) {
         if (slot) {
             fn_7100565ef0(slot, &slot);
             slot = nullptr;
         }
-        slot = reinterpret_cast<UnkTutoHandle*>(comp + 0x68);
+        slot = reinterpret_cast<UnkTutoHandle*>(&comp->on_shield_broken);
         fn_7100565d38(slot, &slot);
     }
 };
@@ -129,7 +130,8 @@ static inline void* ResolveActor(UnkSPBTutoRef_b53& ref) {
 void CSPBTutoLogicAction_ResolveCentralUnitLinksAndRunSPRTuto(UnkSPBTutoAction_b53* self, void* arg) {
     fn_7100a55ac0(self, arg);
     if (ResolveActor(self->first) != nullptr) {
-        if (char* comp = reinterpret_cast<char*>(base::reflection::refl_FindTyped<UnkRefl_fn_71005012bc>(ResolveActor(self->first))))
+        if (auto* comp = reinterpret_cast<CHeatableShieldComponent*>(
+                base::reflection::refl_FindTyped<UnkRefl_fn_71005012bc>(ResolveActor(self->first))))
             self->Attach(comp);
     } else if (ResolveActor(self->second) != nullptr) {
         UnkSPBTutoUnit_b53* unit = reinterpret_cast<UnkSPBTutoUnit_b53*>(fn_71007d74b0(ResolveActor(self->second)));
@@ -138,7 +140,8 @@ void CSPBTutoLogicAction_ResolveCentralUnitLinksAndRunSPRTuto(UnkSPBTutoAction_b
             UnkSPBTutoEntity_b53* entity = link->field_0x10;
             if (entity) {
                 self->field_0x1b0 = entity->field_0x278;
-                if (char* comp = reinterpret_cast<char*>(base::reflection::refl_FindTyped<UnkRefl_fn_71005012bc>(entity)))
+                if (auto* comp = reinterpret_cast<CHeatableShieldComponent*>(
+                        base::reflection::refl_FindTyped<UnkRefl_fn_71005012bc>(entity)))
                     self->Attach(comp);
             }
         }

@@ -57,10 +57,11 @@ void fn_71008af84c(UnkDemolitionBlockLifeComponent_ovb0120* self) {
 using base::UnkStrIdMember;
 
 void fn_71008afa5c(char* self) {
+    auto* component = reinterpret_cast<UnkDemolitionBlockLifeComponent_ovb0120*>(self);
     *reinterpret_cast<char**>(self) = reinterpret_cast<char*>(g_unk_7101a7dca0) + 0x10;
-    reinterpret_cast<UnkStrIdMember*>(self + 0x148)->~UnkStrIdMember();
-    reinterpret_cast<UnkStrIdMember*>(self + 0x140)->~UnkStrIdMember();
-    reinterpret_cast<UnkStrIdMember*>(self + 0x138)->~UnkStrIdMember();
-    fn_71008c2de0(self + 0xa8);
+    reinterpret_cast<UnkStrIdMember*>(&component->field_0x148)->~UnkStrIdMember();
+    reinterpret_cast<UnkStrIdMember*>(&component->field_0x140)->~UnkStrIdMember();
+    reinterpret_cast<UnkStrIdMember*>(&component->field_0x138)->~UnkStrIdMember();
+    fn_71008c2de0(component->oDamageSourceFactor);
     fn_71008bcb3c(self);
 }

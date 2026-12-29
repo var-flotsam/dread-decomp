@@ -17,10 +17,10 @@ struct UnkMinimapMarkerArg;
 struct UnkMarkerColor_eb8a20 {
     f32 r, g, b, a;
     UnkMarkerColor_eb8a20(const UnkMarkerColor_eb8a20& o) {
-        ((a_u32*)this)[0] = ((const a_u32*)&o)[0];
-        ((a_u32*)this)[1] = ((const a_u32*)&o)[1];
-        ((a_u32*)this)[2] = ((const a_u32*)&o)[2];
-        ((a_u32*)this)[3] = ((const a_u32*)&o)[3];
+        *(a_u32*)&r = *(const a_u32*)&o.r;
+        *(a_u32*)&g = *(const a_u32*)&o.g;
+        *(a_u32*)&b = *(const a_u32*)&o.b;
+        *(a_u32*)&a = *(const a_u32*)&o.a;
     }
 };
 

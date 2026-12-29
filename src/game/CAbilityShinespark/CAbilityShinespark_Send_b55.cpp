@@ -111,7 +111,7 @@ void fn_710032dfdc(UnkShinespark2_b55* self) {
     self->field_0x390 = reinterpret_cast<UnkShinesparkTunable_b55*>(&g_tunable_ability_shinespark)->field_0x24;
     self->field_0x750 = 0;
     Fade_b55sh(reinterpret_cast<UnkShinesparkFxHolder_b55*>(fn_7100defcd4(g_unk_7101d47310))->comp);
-    Fade_b55sh((*reinterpret_cast<UnkShinesparkFxLink_b55**>(reinterpret_cast<u8*>(g_unk_7101d47310) + 0x29a0))
+    Fade_b55sh(reinterpret_cast<UnkShinesparkFxLink_b55*>(g_unk_7101d47310->field_0x29a0)
                    ->holder->comp);
     fn_7100d7c828(reinterpret_cast<UnkActor*>(self->link->actor), &g_unk_7101648ec0, false);
 }

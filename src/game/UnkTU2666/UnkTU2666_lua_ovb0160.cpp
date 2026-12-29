@@ -9,6 +9,7 @@
 #include "base/UnkNamedRegistry.h"
 #include "base/global/CRntVector.h"
 #include "base/file/nx/CDeviceNX.h"
+#include "base/file/nx/UnkStrList_l02e468.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"
@@ -667,7 +668,7 @@ s32 SwitchSpaceJump(lua_State*) {
 }  // namespace lua_bind
 
 // A list of strings (nodes linked through +0x30), emptied when it goes.
-struct UnkLuaNameList_b0160 : base::UnkVtableList<u8> {
+struct UnkLuaNameList_b0160 : base::UnkVtableList<UnkStrNode_l02e468> {
     UnkLuaNameList_b0160() {
         vtable = g_unk_7101a1a070 + 2;
         count = 0;
@@ -678,9 +679,9 @@ struct UnkLuaNameList_b0160 : base::UnkVtableList<u8> {
     }
     ~UnkLuaNameList_b0160() {
         vtable = g_unk_7101a1a070 + 2;
-        for (u8* node = head; node;) {
-            u8* next = *reinterpret_cast<u8**>(node + 0x30);
-            CRntString_Destroy(reinterpret_cast<base::global::CRntString*>(node));
+        for (UnkStrNode_l02e468* node = head; node;) {
+            UnkStrNode_l02e468* next = node->next;
+            CRntString_Destroy(&node->str);
             allocator->Free(node);
             node = next;
         }

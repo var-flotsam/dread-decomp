@@ -215,7 +215,7 @@ bool fn_71008bec5c(UnkCommanderXLife_l8bec5c* self, UnkActionEvent_l8bec5c* even
         }
 
         UnkMlogMessage_b42a1 message = MlogMessage(CStrId("#MLOG_DEFEAT_BOSS_COMMANDER_X", true));
-        fn_7100456b7c(&g_unk_7101d47310->pad_0x20a9[0x2128 - 0x20a9], &message);
+        fn_7100456b7c(g_unk_7101d47310->field_0x2128, &message);
 
         if (self->cutscene.Get()) {
             if (void* cutscene = fn_71004067a4(self->cutscene.Get()))

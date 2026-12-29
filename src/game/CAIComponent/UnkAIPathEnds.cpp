@@ -49,6 +49,6 @@ bool fn_71010fc284(UnkAIPath_010fc31c* self, u32* out) {
     const UnkAIPathPoint* points = self->points;
     const UnkAIPathPoint* end = open ? &points[legs] : points;
     UnkSegment2D seg(points[legs - 1].pos, end->pos);
-    *out = *reinterpret_cast<const u32*>(reinterpret_cast<const u8*>(&seg) + 8);
+    *out = *reinterpret_cast<const u32*>(&seg.end);
     return true;
 }
