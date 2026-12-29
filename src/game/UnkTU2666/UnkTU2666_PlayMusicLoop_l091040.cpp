@@ -3,59 +3,18 @@
 // file.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../../lib/lua/lua.h"
-#include "base/UnkCopyVec_b56.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CStrId.h"
 #include "game/CBossAIComponent.h"
-#include "game/CChozoCommanderAIComponent.h"
 #include "game/UnkMusicKind_l08cdc0.h"
+#include "game/UnkMusicRequest_l08cdc0.h"
 #include "game/UnkTU2677.h"
 #include "game/sound/CMusicManager.h"
 #include "game/sound/CMusicManager/CTunableMusicManager.h"
-#include "game/sound/UnkMusicPathVec.h"
 #include "types.h"
 
 using base::global::CFilePathStrId;
 using base::global::CStrId;
-
-// A file path and three words (built by fn_7100456ac0).
-struct UnkMusicPath_l08cdc0 {
-    CFilePathStrId path;
-    u32 field_0x8;
-    s32 field_0xc;
-    s32 field_0x10;
-};
-static_assert(sizeof(UnkMusicPath_l08cdc0) == 0x18, "UnkMusicPath_l08cdc0 layout");
-
-template <>
-inline void UnkCopyVec_b56<UnkMusicPath_l08cdc0>::Reserve(u32 n) {
-    fn_7100456980(reinterpret_cast<UnkPathVec_b0019*>(this), n);
-}
-
-// The request's paths.
-struct UnkMusicPathList_l08cdc0 : UnkCopyVec_b56<UnkMusicPath_l08cdc0> {
-    UnkMusicPathList_l08cdc0() {
-        data = nullptr;
-        count = 0;
-        capacity = 0;
-        step = 10;
-        field_0x14 = true;
-        flags = 0xf;
-        allocator = GetDefaultAllocator();
-    }
-    ~UnkMusicPathList_l08cdc0() { Free(); }
-
-    // Appends a fresh path and returns it.
-    UnkMusicPath_l08cdc0& Add() {
-        u32 n = count + 1;
-        Reserve(n);
-        for (u32 i = count; i < n; ++i)
-            fn_7100456ac0(reinterpret_cast<UnkPathRecord*>(&data[i]));
-        count = n;
-        UnkMusicPath_l08cdc0* end = &data[n];
-        return n ? end[-1] : *end;
-    }
-};
 
 struct UnkMusicRequest_l091040 {
     u32 field_0x0 = 0;

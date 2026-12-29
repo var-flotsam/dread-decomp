@@ -4,33 +4,11 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
-#include "base/global/CStrId.h"
+#include "game/UnkStrIdField.h"
 #include "types.h"
 
-using base::global::StringPoolEntry;
-using base::global::StringPool;
-
-// A string id whose release decrements and tests the count in two steps.
-struct UnkRingId {
-    StringPoolEntry* data;
-
-    // The destructor's body; the ring destroys only the live entries.
-    void Release() {
-        if (StringPool* pool = g_string_pool) {
-            if (data && data != &pool->empty) {
-                --data->ref_count;
-                if (data->ref_count == 0) {
-                    StringPool_Release(pool, data);
-                    pool = g_string_pool;
-                }
-            }
-            data = &pool->empty;
-        }
-    }
-};
-
 struct UnkRingEntry_0x10 {
-    UnkRingId id;
+    UnkStrIdField id;
     u64 field_0x8;
 };
 
@@ -45,6 +23,7 @@ struct UnkIdRing_7100ef1320 {
 
     ~UnkIdRing_7100ef1320() {
         vtable = &g_unk_7101caa1d8[2];
+        // Only the live entries are destroyed.
         for (UnkRingEntry_0x10* p = head; p != tail;) {
             p->id.Release();
             ++p;

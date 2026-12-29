@@ -13,6 +13,7 @@
 #include "base/snd/CSoundSystem.h"
 #include "base/snd/UnkSoundMgr.h"
 #include "game/UnkMask.h"
+#include "game/UnkMusicRequest_l08cdc0.h"
 #include "game/UnkPlayingHandle_ovb0074.h"
 #include "game/UnkTU23.h"
 #include "game/UnkTU57.h"
@@ -31,15 +32,6 @@ using base::global::StringPool;
 using base::global::StringPoolEntry;
 
 UnkPathVec_b0019* fn_7100fdd4fc(UnkPathVec_b0019* self, const UnkPathVec_b0019* other);
-
-// A file path and three words (built by fn_7100456ac0).
-struct UnkMusicPath_l08cdc0 {
-    CFilePathStrId path;
-    u32 field_0x8;
-    s32 field_0xc;
-    s32 field_0x10;
-};
-static_assert(sizeof(UnkMusicPath_l08cdc0) == 0x18, "UnkMusicPath_l08cdc0 layout");
 
 // The string of a pooled id, counting the read.
 static inline const CRntString& StringOf(const FilePathStrIdBase& id) {
