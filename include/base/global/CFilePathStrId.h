@@ -48,6 +48,8 @@ public:
     // The same constructor defined inline, on this pool (as StrIdBase's), in
     // base/global/StrIdInline.h.
     CFilePathStrId(StrIdInline, const char* str, bool flag);
+    // From a string, out of line (fn_710001a270, below), as CStrId's.
+    CFilePathStrId(const CRntString& str, bool flag);
     CFilePathStrId(const CFilePathStrId& other) : FilePathStrIdBase(other) {
         if (&g_file_path_pool->empty != data)
             ++data->ref_count;
@@ -131,6 +133,9 @@ public:
 // CRC-64 (`key`) is the pool hash. The counterpart of fn_7100000850 on the file-path pool
 // (src/base/global/CFilePathStrId.cpp).
 void fn_710001a270(base::global::FilePathStrIdBase* self, const base::global::CRntString& str, bool flag);
+inline base::global::CFilePathStrId::CFilePathStrId(const CRntString& str, bool flag) {
+    fn_710001a270(this, str, flag);
+}
 
 // The global empty file-path id that default values copy (built by unit 1's static initialiser,
 // fn_7100001480, src/base/global/UnkEmptyFilePathStrId.cpp).
