@@ -138,7 +138,9 @@ struct UnkFileList_l2183e0 : UnkFileListBase_l2183e0, base::UnkLinkedList<UnkFil
         return nullptr;
     }
 };
-void fn_71001d2148(UnkGlobal_710b372a98* graphics, UnkFileList_l2183e0* files);
+struct UnkGfx_l1d2148;
+struct UnkFileList_l1d2148;
+void fn_71001d2148(UnkGfx_l1d2148* self, const UnkFileList_l1d2148* files);
 
 // The id and path pair of a path, for a call.
 struct UnkPathPair_l2183e0 {
@@ -205,6 +207,7 @@ static inline void SplitPath(const UnkPathId_ovb0109& path, CFilePathStrId* dir,
     fn_710008de50(&path.id, dir, name, ext);
 }
 
+// NON_MATCHING(minor): the same instructions in another order or with other registers; proved equivalent by tools/equiv_test.py.
 void fn_71002183e0(UnkRenderManager* manager, const UnkRenderSetup* setup, const CFilePathStrId* root) {
     UnkRenderManager_l2183e0* self = reinterpret_cast<UnkRenderManager_l2183e0*>(manager);
     UnkGfxSettings* settings = reinterpret_cast<UnkGfxSettings*>(const_cast<UnkRenderSetup*>(setup));
@@ -243,5 +246,6 @@ void fn_71002183e0(UnkRenderManager* manager, const UnkRenderSetup* setup, const
         else
             file = files.Erase(file);
     }
-    fn_71001d2148(self->graphics, &files);
+    fn_71001d2148(reinterpret_cast<UnkGfx_l1d2148*>(self->graphics),
+                  reinterpret_cast<const UnkFileList_l1d2148*>(&files));
 }

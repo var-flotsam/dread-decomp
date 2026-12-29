@@ -784,8 +784,8 @@ class DocumentedUnknown(unittest.TestCase):
             (root / "src" / "reflection").mkdir(parents=True)
             (root / "include" / "C.h").write_text(
                 "struct CFunc {\n    virtual bool vf_0x20() const;\n    bool inherited;\n"
-                "    // Documented unknown: set nowhere.\n    bool field_0xb1;\n};\n"
-                "struct COther { bool field_0xb1; };\n"
+                "    // Documented unknown: set nowhere.\n    bool unk_0xb1;\n};\n"
+                "struct COther { bool unk_0xb1; };\n"
                 "struct CHolder { CFunc f; static void refl_A(); };\n"
                 "struct CMixed { CFunc f; COther o; static void refl_A(); };\n", encoding="utf-8")
             src = root / "src" / "reflection" / "C.cpp"
@@ -793,7 +793,7 @@ class DocumentedUnknown(unittest.TestCase):
                     "DREAD_REFLECTED_DECLARED_CLASS(CMixed, X)\n"
                     "void CHolder::refl_A() { CHolder h; }\nvoid CMixed::refl_A() { CMixed m; }\n")
             src.write_text(text, encoding="utf-8")
-            table = {"CFunc": frozenset({"field_0xb1", "vf_0x20"})}
+            table = {"CFunc": frozenset({"unk_0xb1", "vf_0x20"})}
             # at the full reach (a member's type, a step beyond the rule's DEPTH 1), as --why and --census follow it
             with mock.patch.object(rf.du, "_DEFAULT", table):
                 docs = {"CHolder": [], "CMixed": []}
@@ -801,10 +801,27 @@ class DocumentedUnknown(unittest.TestCase):
                        for n in docs}
             without = {n: rf.classify(text, f"void {n}::refl_A()", src, rf.Headers(root), None)[0] for n in docs}
         self.assertEqual(fam["CHolder"], ("reflection-declared", []))
-        self.assertEqual(sorted({t for _, t, _ in docs["CHolder"]}), ["CFunc::field_0xb1", "CFunc::vf_0x20"])
+        self.assertEqual(sorted({t for _, t, _ in docs["CHolder"]}), ["CFunc::unk_0xb1", "CFunc::vf_0x20"])
         self.assertEqual(fam["CMixed"][0], "reflection-open")
-        self.assertEqual([t for _, t, _ in fam["CMixed"][1]], ["field_0xb1"])   # COther's, not CFunc's
+        self.assertEqual([t for _, t, _ in fam["CMixed"][1]], ["unk_0xb1"])   # COther's, not CFunc's
         self.assertEqual(without, {"CHolder": "reflection-open", "CMixed": "reflection-open"})   # no row, no tier
+
+    def test_a_member_named_by_its_offset_does_not_block(self):
+        """`field_0x<offset>` alone leaves the function in reflection-declared (KNOWN_MEMBER); a second kind doesn't."""
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            (root / "include").mkdir()
+            (root / "src" / "reflection").mkdir(parents=True)
+            (root / "include" / "C.h").write_text(
+                "struct CA { bool field_0x10; static void refl_A(); };\n"
+                "struct CB { bool field_0x10; u8 pad_0x11[7]; static void refl_A(); };\n", encoding="utf-8")
+            src = root / "src" / "reflection" / "C.cpp"
+            text = '#include "C.h"\n' + "".join(f"DREAD_REFLECTED_DECLARED_CLASS({c}, X)\nvoid {c}::refl_A() {{}}\n"
+                                                for c in ("CA", "CB"))
+            src.write_text(text, encoding="utf-8")
+            fam = {c: rf.classify(text, f"void {c}::refl_A()", src, rf.Headers(root), first=True) for c in ("CA", "CB")}
+        self.assertEqual(fam["CA"], ("reflection-declared", []))
+        self.assertEqual((fam["CB"][0], [t for _, t, _ in fam["CB"][1]]), ("reflection-open", ["pad_0x11"]))
 
     def test_the_block_is_judged_in_its_file(self):
         """The rule runs on the whole header, so a block of the listed name in another namespace ties nothing,
@@ -815,18 +832,18 @@ class DocumentedUnknown(unittest.TestCase):
             (root / "include").mkdir()
             (root / "src" / "reflection").mkdir(parents=True)
             (root / "include" / "C.h").write_text(
-                "namespace game {\nstruct CFunc {\n    bool field_0xb1;\n};\n}\n"
+                "namespace game {\nstruct CFunc {\n    bool unk_0xb1;\n};\n}\n"
                 "struct CHolder { game::CFunc f; static void refl_A(); };\n", encoding="utf-8")
             src = root / "src" / "reflection" / "C.cpp"
             text = ('#include "C.h"\nDREAD_REFLECTED_DECLARED_CLASS(CHolder, X)\n'
                     "void CHolder::refl_A() { CHolder h; }\n")
             src.write_text(text, encoding="utf-8")
-            with mock.patch.object(rf.du, "_DEFAULT", {"base::CFunc": frozenset({"field_0xb1"})}):   # full reach
+            with mock.patch.object(rf.du, "_DEFAULT", {"base::CFunc": frozenset({"unk_0xb1"})}):   # full reach
                 fam = rf.classify(text, "void CHolder::refl_A()", src, rf.Headers(root), None)
-            with mock.patch.object(rf.du, "_DEFAULT", {"game::CFunc": frozenset({"field_0xb1"})}):
+            with mock.patch.object(rf.du, "_DEFAULT", {"game::CFunc": frozenset({"unk_0xb1"})}):
                 ok = rf.classify(text, "void CHolder::refl_A()", src, rf.Headers(root), None)
         self.assertEqual(fam[0], "reflection-open")
-        self.assertEqual([t for _, t, _ in fam[1]], ["field_0xb1"])
+        self.assertEqual([t for _, t, _ in fam[1]], ["unk_0xb1"])
         self.assertEqual(ok, ("reflection-declared", []))
 
     def test_a_piece_in_two_files_is_judged_the_same_whichever_comes_first(self):   # round 3, item D
@@ -931,9 +948,16 @@ class Deterministic(unittest.TestCase):
 
 class Counted(unittest.TestCase):
     """names_report over the made-up tree: a directory read as sub-families counts by their reads alone, each read
-    while its key is the sub-family's key (owner, 2026-12-15)."""
+    while its key is the sub-family's key (owner, 2026-12-15). reflection-declared, which the reads here are of, counts
+    by the script checks instead (COUNTED_BY_CHECKS; owner, 2026-12-28): only the test of that leaves it so."""
 
-    def report(self, rows: list[tuple], edit=None) -> dict:
+    def setUp(self):
+        from unittest import mock
+        p = mock.patch.object(progress, "COUNTED_BY_CHECKS", frozenset())
+        p.start()
+        self.addCleanup(p.stop)
+
+    def report(self, rows: list[tuple], edit=None, steered: str | None = None) -> dict:
         """`rows`: (family, date, verdict, failed, key), key "now" for the family's key in the tree, "" for none, or
         any other text; `edit`, a change made to the source after the keys of the rows are taken."""
         import family_read
@@ -945,6 +969,8 @@ class Counted(unittest.TestCase):
             table = [{"address": f"{0x100 + i:x}", "size": "8", "name": n} for i, n in enumerate(names)]
             qa = {0x100 + i: ("match_generated", False) for i in range(len(names))}
             qa[0x100 + names.index("CGood::refl_Copy")] = ("unproven", False)   # not matching: in no figure
+            if steered:
+                qa[0x100 + names.index(steered)] = ("match_generated", True)
             progress._CACHE_OBJECTS["made"] = [(Path("reflection/Made.o.diff.json"),
                                                 [{"address": 0x100 + i, "name": n} for i, n in enumerate(names)])]
             old = progress.ROOT
@@ -976,6 +1002,19 @@ class Counted(unittest.TestCase):
         self.assertEqual({v["state"] for v in subs.values()}, {"not read"})
         self.assertEqual(n["read_passed"]["functions"], 0)
         self.assertEqual(n["generated"]["reflection"]["clean"]["functions"], 0)
+
+    def test_class_descriptions_count_by_the_checks(self):
+        """With no read, and with a failed one: a matching function of theirs counts unless it has a steering form."""
+        from unittest import mock
+        with mock.patch.object(progress, "COUNTED_BY_CHECKS", frozenset({"reflection-declared"})):
+            for reads in ([], [("reflection-declared", "2026-12-16", "fail", 1, "now")]):
+                n = self.report(reads, steered="CGood::refl_Hash")
+                self.assertEqual(n["by_checks"], {"functions": 9, "bytes": 72})
+                self.assertEqual(n["by_checks_steered"]["functions"], 1)
+                self.assertEqual(n["read_passed"]["functions"], 0)
+                self.assertEqual(n["subfamilies"]["reflection"]["reflection-declared"]["state"], "checks")
+                self.assertEqual(progress.headline({"complete": {"functions": 1, "bytes": 8}}, n),
+                                 {"functions": 10, "bytes": 80})
 
     def test_a_sub_family_s_passing_read_counts_its_functions_only(self):
         # one clean read of 20 is enough (owner, 2026-12-15)
@@ -1046,7 +1085,7 @@ class Counted(unittest.TestCase):
             progress.print_names(n, q, {"bytes": 800, "functions": 100})
         text = out.getvalue()
         self.assertIn("sub-family `reflection-declared` (class declared to its source, no function registration, no "
-                      "placeholder in reach; matching): read and passed (2026-12-16: 0 of 20 failed), counted | 10 | "
+                      "placeholder in reach but field_0x<offset> members; matching): read and passed (2026-12-16: 0 of 20 failed), counted | 10 | "
                       "0.00 MB | 10.00% |", text)
         self.assertIn("sub-family `reflection-open`", text)
         self.assertIn("read and failed (2026-12-16: 2 of 20 failed), not counted until its text or membership changes "

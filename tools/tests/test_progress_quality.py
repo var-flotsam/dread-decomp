@@ -53,7 +53,7 @@ class Quality(unittest.TestCase):
         q = {k: {"functions": 10, "bytes": 100} for k in progress.QUALITIES}
         line = progress.quality_line(q, {"bytes": 600})
         self.assertIn("matched, clean code **16.67%** (10 functions; byte-matching, hand-written, no steering "
-                      "form 16.67%, plus generated, read and passed 0.00%)", line)
+                      "form 16.67%, plus generated, by the same checks or read and passed 0.00%)", line)
         self.assertIn("byte-matching but not clean in form yet 33.33%", line)
         self.assertIn("identical behaviour with other bytes 16.67%", line)
         self.assertNotIn("readable", line)
@@ -66,8 +66,8 @@ class Quality(unittest.TestCase):
         self.assertEqual(progress.headline(q, None), {"functions": 10, "bytes": 100})
         line = progress.quality_line(q, {"bytes": 600}, n)
         self.assertIn("matched, clean code **25.00%** (15 functions; byte-matching, hand-written, no steering "
-                      "form 16.67%, plus generated, read and passed 8.33%)", line)
-        self.assertIn("byte-matching but not clean in form yet 25.00% (generated source not yet read 8.33%", line)
+                      "form 16.67%, plus generated, by the same checks or read and passed 8.33%)", line)
+        self.assertIn("byte-matching but not clean in form yet 25.00% (generated source not counted 8.33%", line)
 
     def test_the_card_and_the_daily_record_read_the_new_line_and_the_old(self):
         import daily

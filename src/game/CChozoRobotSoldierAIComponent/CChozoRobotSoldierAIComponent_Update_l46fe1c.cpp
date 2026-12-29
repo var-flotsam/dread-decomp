@@ -36,23 +36,6 @@ using base::math::CVector3D;
 using base::math::Matrix44;
 using base::math::Vector3;
 
-extern "C" int __cxa_guard_acquire(u64* guard);
-extern "C" void __cxa_guard_release(u64* guard);
-
-extern UnkFlags_71007142e8 g_unk_71726a4330;  // every motion part, built on first use
-extern u64 g_unk_71726a4338;                  // its guard
-
-// UnkFlagsAll_71007142e8() with its guard named, so that it can be told from the empty set's.
-inline const UnkFlags_71007142e8& AllParts_l46fe1c() {
-    if (__builtin_expect(!(__atomic_load_n(reinterpret_cast<u8*>(&g_unk_71726a4338), __ATOMIC_ACQUIRE) & 1), 0)) {
-        if (__cxa_guard_acquire(&g_unk_71726a4338)) {
-            g_unk_71726a4330.bits = ~UnkFlagsNone_71007142e8().bits & 7;
-            __cxa_guard_release(&g_unk_71726a4338);
-        }
-    }
-    return g_unk_71726a4330;
-}
-
 struct UnkRobotSoldierOnce_b60a2;
 void fn_71004738e4(UnkRobotSoldierOnce_b60a2* self);
 struct UnkRobotSoldierKey2_b60a2;
@@ -266,7 +249,7 @@ void fn_710046fe1c(UnkRobotSoldierAI_l46fe1c* self, f32 dt) {
             fn_71007142e8(&motion);
             {
                 UnkMotionTracks* tracks = timeline->tracks;
-                UnkFlags_71007142e8 flags = AllParts_l46fe1c();
+                UnkFlags_71007142e8 flags = UnkFlagsAll_71007142e8();
                 fn_7100b8b0dc(timeline, &motion, tracks, &flags.bits, from, length);
             }
             const Matrix44& base = ActorMatrix_l46fe1c(self->owner);

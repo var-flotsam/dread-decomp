@@ -38,16 +38,17 @@ done: it is tier 3, a figure of its own printed beside done and in --quality, li
 
 `--origin` splits the matched (`O`, `m`) functions and bytes by where their source lives: hand-typed
 (`src/` outside the generated directories) or generated (reflection, clones, tables, byte-identical
-lifts). Hand-typed, readable code is the project's completion metric (CLAUDE.md, "Purpose and completion"); the
-generated share verifies correctness but does not count toward it. It reads check.py's diff cache
-(build/check/<version>/**/*.o.diff.json, the object that defines each function), so run check.py first.
+lifts). Of the generated share only what the headline (below) names counts toward completion. It reads check.py's
+diff cache (build/check/<version>/**/*.o.diff.json, the object that defines each function), so run check.py first.
 
 `--quality` reports the qualities each function needs, apart (owner, 2026-11-13): the bytes match, and the
 source is clean in form. Its headline (owner, 2026-11-23) is *matched, clean code* (so called since 2026-12-24;
 "matching and clean in form" before, and `finished` in some code and data columns): a function that
 byte-matches, has no steering form and is hand-written (the row "byte-matching, hand-written, no steering form":
-none of tools/fakematch.py's steering forms in the function), or comes from a generated family whose sampled read
-in data/family_reads.csv passed ("generated, read and passed"). "Complete" keeps its strict meaning (matching,
+none of tools/fakematch.py's steering forms in the function), or is of a generated class description that passes the
+same checks (owner, 2026-12-28: COUNTED_BY_CHECKS, the sub-family reflection-declared), or comes from another generated
+family whose sampled read in data/family_reads.csv passed ("generated, read and passed"). "Complete" keeps its strict
+meaning (matching,
 readable, real names); the headline does not claim it: a hand-written function's names and comments are not looked at.
 *Read and right* (owner, 2026-12-24) is a figure of its own beside it (READ_RIGHT, with why it has no number yet).
 Identical behaviour with other bytes (verified equivalent) has a row of its own: acceptable now, a match later. The same figures go under the handoff's table with --handoff
@@ -378,15 +379,17 @@ def quality_by_address(version: str, rows: list[dict], verified: frozenset[int] 
     by_addr = {int(r["address"], 16): r for r in rows}
     hand: set[int] = set()
     steered: set[int] = set()
+    generated: set[int] = set()   # steered in a generated source: for a function no hand-written source has
     seen: set[int] = set()
     for rel, entries in cache_objects(version):
         if not isinstance(entries, list):
             continue
         mine = [e for e in entries if e.get("address") in by_addr]
         seen.update(e["address"] for e in mine)
-        if rel.parts[0] in GENERATED_DIRS or not mine:
+        if (rel.parts[0] in GENERATED_DIRS and rel.parts[0] not in SPLIT) or not mine:
             continue
-        hand.update(e["address"] for e in mine)
+        if rel.parts[0] not in SPLIT:
+            hand.update(e["address"] for e in mine)
         src = source_of(rel)
         if not src.is_file():
             continue
@@ -399,9 +402,11 @@ def quality_by_address(version: str, rows: list[dict], verified: frozenset[int] 
         if not flagged:
             continue
         target = alias_names(text)   # a function the cache knows by an alias (fn_<addr>) the source sets
-        steered.update(e["address"] for e in mine
-                       if (e.get("name", "") if e.get("name", "") not in target else target[e["name"]]).split("::")[-1]
-                       in flagged)
+        (generated if rel.parts[0] in SPLIT else steered).update(
+            e["address"] for e in mine
+            if (e.get("name", "") if e.get("name", "") not in target else target[e["name"]]).split("::")[-1]
+            in flagged)
+    steered |= generated - hand
     out: dict[int, tuple[str, bool]] = {}
     for a, r in by_addr.items():
         k = quality(r["status"], a in hand, a in steered, a in verified, a in FUNCTIONAL, a in TESTED)
@@ -423,7 +428,8 @@ def quality_report(version: str, rows: list[dict], verified: frozenset[int] | No
     to the function they sit in, or for a union in a type of the file, the functions that reach it, and for a form
     in an inline function of the file or of a header beside it under src/, the functions of the file that call
     it), and a function whose definition carries the cleanup mark (`// CLEANUP(steering): ...`; fakematch.py,
-    "The cleanup mark") wherever its form sits; generated code is clean in form once its family's sampled read
+    "The cleanup mark") wherever its form sits; a generated class description is held to the same
+    (COUNTED_BY_CHECKS), other generated code is clean in form once its family's sampled read
     passed (names_report). It cannot see a wrong comment, a meaningless name, a struct private to one file or an
     unmarked form inside a shared inline helper or a layout under include/: reading does (tools/sample_review.py).
     Needs check.py's diff cache for where each function is defined."""
@@ -445,10 +451,17 @@ READ_RIGHT = ("read and right (names and comments read against the original by s
 
 
 def headline(q: dict, n: dict | None) -> dict:
-    """The headline (owner, 2026-11-23): byte-matching, hand-written, no steering form, plus generated, read and
-    passed (names_report's `read_passed`; none when names were not computed)."""
-    rp = (n or {}).get("read_passed", {"functions": 0, "bytes": 0})
-    return {"functions": q["complete"]["functions"] + rp["functions"], "bytes": q["complete"]["bytes"] + rp["bytes"]}
+    """The headline (owner, 2026-11-23, 2026-12-28): byte-matching, hand-written, no steering form, plus
+    counted_generated."""
+    g = counted_generated(n)
+    return {"functions": q["complete"]["functions"] + g["functions"], "bytes": q["complete"]["bytes"] + g["bytes"]}
+
+
+def counted_generated(n: dict | None) -> dict:
+    """The generated code the headline counts: by the same checks (names_report's `by_checks`, COUNTED_BY_CHECKS), or
+    read and passed (`read_passed`); none when names were not computed."""
+    parts = [(n or {}).get(k, {"functions": 0, "bytes": 0}) for k in ("by_checks", "read_passed")]
+    return {k: sum(p[k] for p in parts) for k in ("functions", "bytes")}
 
 
 def print_quality(q: dict, overall: dict, n: dict | None = None) -> None:
@@ -461,10 +474,11 @@ def print_quality(q: dict, overall: dict, n: dict | None = None) -> None:
     e = q["equivalent_readable"]
     print(f"(of the verified-equivalent ones, {e['functions']:,} have no steering form: they need only a match, later.)")
     h = headline(q, n)
-    rp = (n or {}).get("read_passed", {"functions": 0, "bytes": 0})
+    rp = counted_generated(n)
     print(f"**{HEADLINE}** (the headline): **{100 * h['bytes'] / total:.2f}%** ({h['functions']:,} functions): "
           f"byte-matching, hand-written, no steering form {100 * q['complete']['bytes'] / total:.2f}% plus generated, "
-          f"read and passed (`data/family_reads.csv`) {100 * rp['bytes'] / total:.2f}%. Names are a second figure, "
+          f"by the same checks (class descriptions) or read and passed (`data/family_reads.csv`) "
+          f"{100 * rp['bytes'] / total:.2f}%. Names are a second figure, "
           "below, not a cut to it.")
 
 
@@ -478,8 +492,9 @@ def quality_line(q: dict, overall: dict, n: dict | None = None) -> str:
     not_yet = q["match_steered"]["bytes"] + q["match_generated"]["bytes"] - rp
     return (f"Completeness, whole binary (`tools/progress.py --quality`): {HEADLINE.lower()} "
             f"**{100 * h['bytes'] / total:.2f}%** ({h['functions']:,} functions; byte-matching, hand-written, no "
-            f"steering form {pct('complete')}, plus generated, read and passed {100 * rp / total:.2f}%); byte-matching "
-            f"but not clean in form yet {100 * not_yet / total:.2f}% (generated source not yet read "
+            f"steering form {pct('complete')}, plus generated, by the same checks or read and passed "
+            f"{100 * rp / total:.2f}%); byte-matching "
+            f"but not clean in form yet {100 * not_yet / total:.2f}% (generated source not counted "
             f"{100 * (q['match_generated']['bytes'] - rp) / total:.2f}%, hand-written with a steering form "
             f"{pct('match_steered')}); identical behaviour with other bytes {pct('equivalent')} "
             f"({q['equivalent']['functions']:,} functions, proved, a match for later); tested (same instructions, the emulator "
@@ -732,6 +747,12 @@ UNCOUNTED_SUBFAMILIES = {
     "reflection-untyped-pointee": "pointees' classes neither named nor recorded as documented unknowns; "
                                   "counts only once typed or recorded, when its functions move to reflection-declared",
 }
+
+
+# Sub-families that count by the script checks hand-written code must pass (a byte match, no steering form in the
+# function), with no read of names (owner, 2026-12-28: nothing in it is false, and a name nobody has proved is shown as
+# unknown). Every other generated function counts only by a read, or not at all.
+COUNTED_BY_CHECKS = frozenset({"reflection-declared"})
 
 
 def split_module(d: str):
@@ -1002,13 +1023,14 @@ def names_report(version: str, rows: list[dict], qa: dict[int, tuple[str, bool]]
            "documented": zero(),
            **{k: zero() for k in NAME_TIERS},
            "generated": {d: {"matching": zero(), "clean": zero()} for d in sorted(GENERATED_DIRS)},
+           "by_checks": zero(), "by_checks_steered": zero(), "by_checks_strict": zero(),
            "read_passed": zero(), "read_failed": {}, "read_stale": {}, "subfamilies": {}, "read_history": []}
     classes = split_classes(version) if classes is None else classes
     keys = split_keys(classes)
     family_of = {(c[0], c[1]): c[3] for c in classes}
     states, out["read_history"] = split_states(family_states(read_family_reads(reads_path), keys,
                                                              split_sizes(classes)))
-    states = {f: v for f, v in states.items() if f not in UNCOUNTED_SUBFAMILIES}
+    states = {f: v for f, v in states.items() if f not in UNCOUNTED_SUBFAMILIES and f not in COUNTED_BY_CHECKS}
     sorters: dict[str, tuple] = {}
     for d in sorted(SPLIT):
         mod = split_module(d)
@@ -1016,7 +1038,8 @@ def names_report(version: str, rows: list[dict], qa: dict[int, tuple[str, bool]]
         out["subfamilies"][d] = {}
         for s, what in mod.SUBFAMILIES.items():
             v = states.get(s)
-            out["subfamilies"][d][s] = {**zero(), "what": what, "state": v["state"] if v else "not read",
+            out["subfamilies"][d][s] = {**zero(), "what": what, "state": v["state"] if v else
+                                        "checks" if s in COUNTED_BY_CHECKS else "not read",
                                         "date": v["date"] if v else "",
                                         "sample_size": str(v["sampled"]) if v else "",
                                         "detail": v["detail"] if v else UNCOUNTED_SUBFAMILIES.get(s, ""),
@@ -1072,6 +1095,11 @@ def names_report(version: str, rows: list[dict], qa: dict[int, tuple[str, bool]]
                             raws[src] = src.read_text(encoding="utf-8", errors="replace")
                         sub = mod.classify(raws[src], e.get("name", ""), src, headers)[0]
                     add(out["subfamilies"][gen][sub], a)
+                    if sub in COUNTED_BY_CHECKS:
+                        add(out["by_checks_steered" if qa[a][1] else "by_checks"], a)
+                        if not qa[a][1] and names_of(s, e.get("name", ""), src.relative_to(ROOT).as_posix())[1]:
+                            add(out["by_checks_strict"], a)
+                        continue
                     st = out["subfamilies"][gen][sub]["state"]
                     if st == "passed":
                         add(out["read_passed"], a)
@@ -1127,6 +1155,8 @@ def quality_names(version: str, rows: list[dict], memo: bool = True) -> tuple[di
 def read_state(v: dict) -> str:
     """A sub-family's read, in words (names_report's `subfamilies`)."""
     st = v["state"]
+    if st == "checks":
+        return "counted by the checks hand-written code must pass"
     if st == "not read":
         return f"not counted ({v['detail']})" if v.get("detail") else "not read, not counted"
     if st == "passed":
@@ -1156,6 +1186,8 @@ def print_names(n: dict, q: dict, overall: dict) -> None:
             continue
         row(f"Generated `src/{d}/`, clean, not yet read (matching, file free of placeholders; "
             f"{g['matching']['functions']:,} match)", g["clean"])
+    row("Generated, counted by the checks hand-written code must pass (no steering form)", n["by_checks"])
+    row("Generated, the same but for a steering form, not counted", n["by_checks_steered"])
     row("Generated, read and passed (`data/family_reads.csv`)", n["read_passed"])
     if n.get("read_history"):
         print("(only a sub-family's read counts: the rows of `data/family_reads.csv` about anything else are history "
@@ -1214,6 +1246,7 @@ def names_line(n: dict, q: dict, overall: dict) -> str:
             f"not yet read {pct(clean)} ({clean['functions']:,}); "
             + "".join(f"generated, read and failed ({f}, {read_text(v)}) {pct(v)} ({v['functions']:,}); "
                       for f, v in n.get("read_failed", {}).items())
+            + f"generated, counted by the same checks {pct(n['by_checks'])} ({n['by_checks']['functions']:,}); "
             + f"generated, read and passed {pct(n['read_passed'])} ({n['read_passed']['functions']:,}"
             + "".join(f"; {f}, {read_text(v)}" for f, v in n.get("read_passed_families", {}).items()) + ")"
             + "".join(f"; read, not counted ({f}: {v['detail']}) {pct(v)} ({v['functions']:,})"
@@ -1324,18 +1357,22 @@ def update_handoff(path: Path, overall: dict, boot: dict | None, quality_text: s
     path.write_text(head + BEGIN + "\n" + "\n".join(lines) + "\n" + END + tail, encoding="utf-8", newline="\n")
 
 
-def summary_lines(overall: dict, h: dict | None, why_not: str = "") -> list[str]:
-    """The default output's three figures (module docstring): done, the headline (`h`, headline(); None with
-    `why_not` when it was not computed) and `U` left."""
+def summary_lines(overall: dict, h: dict | None, why_not: str = "", n: dict | None = None) -> list[str]:
+    """The default output's figures (module docstring): done, the headline (`h`, headline(); None with `why_not` when
+    it was not computed), of the headline's functions those with no placeholder (`n`, names_report) and `U` left."""
     total = overall["bytes"] or 1
     o, u, v = overall["by_status"]["O"], overall["by_status"]["U"], overall["verified"]
     out = [f"done (O, or m proved equivalent): {overall['done_bytes_pct']:.4f}% of code "
            f"({o['functions'] + v['functions']:,} functions)"]
     if h is not None:
-        out.append(f"headline ({HEADLINE.lower()}: hand-written with no steering form, or generated and read): "
+        out.append(f"headline ({HEADLINE.lower()}: no steering form; hand-written, or a generated class description): "
                    f"{100 * h['bytes'] / total:.4f}% of code ({h['functions']:,} functions)")
     else:
         out.append(f"headline: not computed ({why_not})")
+    if n is not None:
+        strict = n["strict"]["bytes"] + n["by_checks_strict"]["bytes"]
+        out.append(f"of it, no placeholder in the function's own text (a guessed name is not told apart): "
+                   f"{100 * strict / total:.4f}% of code")
     out.append(READ_RIGHT)
     out.append(f"U left (not decompiled): {u['functions']:,} functions, {u['bytes']:,} bytes, "
                f"{100 * u['bytes'] / total:.4f}% of code")
@@ -1405,7 +1442,7 @@ def main() -> int:
           f"{overall['functions']} counted, {overall['bytes']:,} bytes")
     why_not = ("--no-headline" if args.no_headline else
                f"no check.py cache for {args.version}: run tools/check.py --version {args.version}")
-    print("\n".join(summary_lines(overall, report.get("headline"), why_not)))
+    print("\n".join(summary_lines(overall, report.get("headline"), why_not, report.get("names"))))
     if args.status:
         print()
         print_status(overall)

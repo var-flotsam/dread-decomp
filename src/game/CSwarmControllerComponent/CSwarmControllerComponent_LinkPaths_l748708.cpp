@@ -5,7 +5,6 @@
 #include <new>
 #include <stdio.h>
 
-#include "base/UnkAtExit.h"
 #include "base/global/CRntSmallDictionary.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
@@ -15,6 +14,7 @@
 #include "base/reflection/UnkReflCast.h"
 #include "game/CFlockingSwarmControllerComponent.h"
 #include "game/CRedenkiSwarmControllerComponent.h"
+#include "game/CSwarmControllerComponent.h"
 #include "game/UnkBroadphaseObject.h"
 #include "game/UnkGameManagerIdTable.h"
 #include "game/UnkNavMeshCell.h"
@@ -28,28 +28,9 @@ using base::global::CStrId;
 using base::math::CVector2D;
 using base::math::CVector3D;
 
-extern "C" int __cxa_guard_acquire(u64* guard);
-extern "C" void __cxa_guard_release(u64* guard);
-extern UnkGameManagerIdTable g_unk_7101d552d0;
-extern u64 g_unk_7101d57848;  // the table's guard
-void DestroyIdTable_l748708(void* table) asm("_ZN21UnkGameManagerIdTableD1Ev");  // its destructor, as a function
-
-// GameManagerIdTable() with its guard named, so that it can be told from the string pool's.
-inline UnkGameManagerIdTable& IdTable_l748708() {
-    if (__builtin_expect(!(__atomic_load_n(reinterpret_cast<u8*>(&g_unk_7101d57848), __ATOMIC_ACQUIRE) & 1), 0)) {
-        if (__cxa_guard_acquire(&g_unk_7101d57848)) {
-            new (&g_unk_7101d552d0) UnkGameManagerIdTable();
-            __cxa_atexit(DestroyIdTable_l748708, &g_unk_7101d552d0, g_unk_7101a19000);
-            __cxa_guard_release(&g_unk_7101d57848);
-        }
-    }
-    return g_unk_7101d552d0;
-}
-
 struct UnkCloneSubVecTag;
 struct UnkRedenkiNamedList_ovb0084;
 struct UnkSwarmController_l748424;
-struct UnkSwarmController_l74e028;
 
 template <class T>
 static inline void ReserveFor(CRntVector<T>& vector, u32 n) {
@@ -104,17 +85,17 @@ struct UnkSwarmPair_l748708 {
 };
 
 // A point of a path: the path's index and the point's.
-struct UnkSwarmSlot_l74e028 {
+struct UnkSwarmSlot_l748708 {
     u32 path;
     u32 index;
-    ~UnkSwarmSlot_l74e028() {}
-    bool operator==(const UnkSwarmSlot_l74e028& other) const { return index == other.index && path == other.path; }
+    ~UnkSwarmSlot_l748708() {}
+    bool operator==(const UnkSwarmSlot_l748708& other) const { return index == other.index && path == other.path; }
 };
 
 // The controller's dictionaries: they erase by moving the last entry down and grow by their step.
 template <class V>
-struct UnkSlotDictionary_l748708 : CRntSmallDictionary<UnkSwarmSlot_l74e028, V> {
-    UnkSlotDictionary_l748708() : CRntSmallDictionary<UnkSwarmSlot_l74e028, V>(0xe) {}
+struct UnkSlotDictionary_l748708 : CRntSmallDictionary<UnkSwarmSlot_l748708, V> {
+    UnkSlotDictionary_l748708() : CRntSmallDictionary<UnkSwarmSlot_l748708, V>(0xe) {}
 
     void Erase(V* entry) {
         u32 index = entry - this->values;
@@ -126,7 +107,7 @@ struct UnkSlotDictionary_l748708 : CRntSmallDictionary<UnkSwarmSlot_l74e028, V> 
         --this->count;
     }
     void GrowBy(u32 n);
-    void Insert(const UnkSwarmSlot_l74e028& key, const V& value) {
+    void Insert(const UnkSwarmSlot_l748708& key, const V& value) {
         if (this->count == this->capacity)
             GrowBy(this->step);
         this->keys[this->count] = key;
@@ -143,7 +124,7 @@ void fn_710074e82c(UnkSwarmPairs2_ovb6* self, u32 n);
 void fn_710074e938(UnkSwarmWordsAndPairs_ovb6* self, u32 n);
 
 template <>
-inline void UnkSlotDictionary_l748708<UnkSwarmSlot_l74e028>::GrowBy(u32 n) {
+inline void UnkSlotDictionary_l748708<UnkSwarmSlot_l748708>::GrowBy(u32 n) {
     fn_710074e82c(reinterpret_cast<UnkSwarmPairs2_ovb6*>(this), n + count);
 }
 template <>
@@ -234,7 +215,7 @@ struct UnkSwarmTunables_l748708 {
 };
 
 using UnkColliders_l748708 = UnkOwned_l748708<UnkCollider_l748708*>;
-using UnkSlots_l748708 = UnkOwned_l748708<UnkSwarmSlot_l74e028>;
+using UnkSlots_l748708 = UnkOwned_l748708<UnkSwarmSlot_l748708>;
 
 struct UnkSwarm_l748708;
 struct UnkSwarmVt_l748708 {
@@ -264,7 +245,7 @@ struct UnkSwarm_l748708 {
     u8 pad_0x38[0x48];
     UnkPaths_l748708* paths;  // 0x80
     u8 pad_0x88[0x68];
-    UnkSlotDictionary_l748708<UnkSwarmSlot_l74e028> nearest;  // 0xf0: the slot each slot leads to
+    UnkSlotDictionary_l748708<UnkSwarmSlot_l748708> nearest;  // 0xf0: the slot each slot leads to
     CRntVector<UnkSlots_l748708> links;         // 0x118
     CRntVector<UnkColliders_l748708> segments;  // 0x140
     CRntVector<u32> field_0x168;
@@ -313,8 +294,8 @@ inline f32 PointDistanceSquared_l748708(const CVector3D& a, const CVector3D& b) 
 
 // Records that `from` leads to `to`, in place of a slot further away it led to before.
 // NON_MATCHING(minor): x11 and x12 are swapped, and x9 and x10 where the last key moves down.
-void fn_7100749ad0(UnkSwarm_l748708* self, UnkLinkSet_l748708* distances, const UnkSwarmSlot_l74e028* from,
-                   const UnkSwarmSlot_l74e028* to) {
+void fn_7100749ad0(UnkSwarm_l748708* self, UnkLinkSet_l748708* distances, const UnkSwarmSlot_l748708* from,
+                   const UnkSwarmSlot_l748708* to) {
     f32* known = distances->Find(*from);
     const CVector3D* target = self->paths->At(to->path)->At(to->index)->GetPosition();
     const CVector3D* source = self->paths->At(from->path)->At(from->index)->GetPosition();
@@ -322,7 +303,7 @@ void fn_7100749ad0(UnkSwarm_l748708* self, UnkLinkSet_l748708* distances, const 
     if (known != distances->End()) {
         if (distance > *known)
             return;
-        UnkSwarmSlot_l74e028* old_target = self->nearest.Find(*from);
+        UnkSwarmSlot_l748708* old_target = self->nearest.Find(*from);
         if (old_target != self->nearest.End())
             self->nearest.Erase(old_target);
         f32* old_distance = distances->Find(*from);
@@ -334,7 +315,7 @@ void fn_7100749ad0(UnkSwarm_l748708* self, UnkLinkSet_l748708* distances, const 
 }
 
 // The point a slot names, or null.
-inline UnkPathPoint_l748708* PointAt_l748708(UnkSwarm_l748708* self, const UnkSwarmSlot_l74e028& slot) {
+inline UnkPathPoint_l748708* PointAt_l748708(UnkSwarm_l748708* self, const UnkSwarmSlot_l748708& slot) {
     UnkPath_l748708* path = self->vt->GetPath(self, slot.path);
     if (path && slot.index < path->GetCount())
         return path->At(slot.index);
@@ -342,7 +323,7 @@ inline UnkPathPoint_l748708* PointAt_l748708(UnkSwarm_l748708* self, const UnkSw
 }
 
 // The slot after one on its path, the first again after the last.
-inline UnkSwarmSlot_l74e028 NextSlot_l748708(UnkSwarm_l748708* self, const UnkSwarmSlot_l74e028& slot) {
+inline UnkSwarmSlot_l748708 NextSlot_l748708(UnkSwarm_l748708* self, const UnkSwarmSlot_l748708& slot) {
     if (UnkPath_l748708* path = self->vt->GetPath(self, slot.path)) {
         u32 count = path->GetCount();
         u32 index = slot.index;
@@ -367,9 +348,10 @@ static inline bool IsHeld(UnkNavMeshCell* cell) {
 }
 
 // Whether the way from a slot to the next one on its path is open: both are on the mesh, in cells nothing holds.
-bool fn_7100749ebc(UnkSwarmController_l74e028* controller, UnkSwarmSlot_l74e028* slot) {
+bool fn_7100749ebc(UnkSwarmController_l74e028* controller, UnkSwarmSlot_l74e028* place) {
     UnkSwarm_l748708* self = reinterpret_cast<UnkSwarm_l748708*>(controller);
-    UnkSwarmSlot_l74e028 next = NextSlot_l748708(self, *slot);
+    UnkSwarmSlot_l748708* slot = reinterpret_cast<UnkSwarmSlot_l748708*>(place);
+    UnkSwarmSlot_l748708 next = NextSlot_l748708(self, *slot);
     UnkPathPoint_l748708* point = PointAt_l748708(self, *slot);
     UnkPathPoint_l748708* next_point = PointAt_l748708(self, next);
     CVector2D from;
@@ -394,8 +376,9 @@ bool fn_7100749ebc(UnkSwarmController_l74e028* controller, UnkSwarmSlot_l74e028*
 }
 
 // Where the way on from `to` is not open, both paths' lists take the other's slot.
-static inline void Connect(UnkSwarm_l748708* self, UnkSwarmSlot_l74e028& from, UnkSwarmSlot_l74e028& to) {
-    if (PointAt_l748708(self, to)->chance > 0.0f && !fn_7100749ebc(reinterpret_cast<UnkSwarmController_l74e028*>(self), &to)) {
+static inline void Connect(UnkSwarm_l748708* self, UnkSwarmSlot_l748708& from, UnkSwarmSlot_l748708& to) {
+    if (PointAt_l748708(self, to)->chance > 0.0f &&
+        !fn_7100749ebc(reinterpret_cast<UnkSwarmController_l74e028*>(self), reinterpret_cast<UnkSwarmSlot_l74e028*>(&to))) {
         ListAt_l748708(self->links, from.path).PushBackCopy(to);
         ListAt_l748708(self->links, to.path).PushBackCopy(from);
     }
@@ -432,7 +415,7 @@ void fn_7100748708(UnkSwarmController_l748424* controller) {
             char text[16];
             sprintf(text, "path%dseg%d", i, j);
             CStrId name(text, true);
-            const CStrId* kind = &IdTable_l748708().field_0x1e70;
+            const CStrId* kind = &GameManagerIdTable().field_0x1e70;
             UnkCollider_l748708* collider = collisions->vt->Create(collisions, &name, &name, &CStrId::Empty(), kind, 0x2000, 0, 1,
                                                                    0, -1, 0, -1, 0, -1, false, false, true);
             if (!collider)
@@ -479,8 +462,8 @@ void fn_7100748708(UnkSwarmController_l748424* controller) {
                 }
             }
 
-            UnkSwarmSlot_l74e028 here = {i, 0};
-            UnkSwarmSlot_l74e028 there = {k, 0};
+            UnkSwarmSlot_l748708 here = {i, 0};
+            UnkSwarmSlot_l748708 there = {k, 0};
             bool start_apart = true;
             if (start_distance < max_distance) {
                 start_apart = false;
