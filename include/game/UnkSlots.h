@@ -38,10 +38,7 @@ struct UnkSlots {
     UnkSlotTable* info;
     u8 unk_0x80[0x308 - 0x80];
     UnkSlotEntry* entries[9];
-    // A union member: the original reloads the count after each pointer store.
-    union {
-        u32 count;
-    };
+    u32 count;
 };
 static_assert(__builtin_offsetof(UnkSlots, info) == 0x78, "UnkSlots placeholder layout");
 static_assert(__builtin_offsetof(UnkSlots, entries) == 0x308, "UnkSlots placeholder layout");

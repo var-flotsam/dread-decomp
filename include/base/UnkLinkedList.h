@@ -6,8 +6,7 @@
 // base/UnkSList.h) have the same body at +8. `Node` is any type with a `next` pointer to its own
 // type. Names are placeholders.
 //
-// The count is a union member: Clang gives union accesses no type-based alias info, so it is
-// reloaded after the node links are stored, as in the original (the behaviour tree's pending
+// The original reloads the count after the node links are stored (the behaviour tree's pending
 // list, fn_71003aa8e0 and its neighbours). An empty list's first push sets the count to 1.
 //
 // Names, layouts and comments in this file: (checked #1412)
@@ -19,9 +18,7 @@ namespace base {
 
 template <class Node>
 struct UnkLinkedList {
-    union {
-        u32 count;  // 0x0
-    };
+    u32 count;  // 0x0
     Node* head;            // 0x8
     Node* tail;            // 0x10
     IAllocator* allocator;  // 0x18

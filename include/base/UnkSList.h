@@ -3,8 +3,8 @@
 // A singly linked list of 8-byte values (count at +8, head and tail at +0x10/+0x18, nodes of
 // {value, next} from an allocator at +0x20 with flags at +0x28): inserting before a node
 // (fn_7100240a00 and its identical copies) inlines insert-after, push-front and push-back.
-// The body from +8 is base::UnkLinkedList (base/UnkLinkedList.h), whose count is a union member:
-// the original reloads it after storing node links.
+// The body from +8 is base::UnkLinkedList (base/UnkLinkedList.h):
+// the original reloads the count after storing node links.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 
 #include "base/UnkLinkedList.h"

@@ -48,8 +48,8 @@ struct UnkDeviceNode {
 
 // A singly linked list of devices, its nodes from `allocator` with `flags` (vtable via GOT
 // 0x7101cbc378; its destructor out of line is fn_7100084838). Its body from +8 is
-// base::UnkLinkedList, whose count is a union member: appending reloads the count after storing
-// the new node's link, as the original does.
+// base::UnkLinkedList: appending reloads the count after storing the new node's link, as the
+// original does.
 struct UnkDeviceList : UnkLinkedList<UnkDeviceNode> {
     virtual ~UnkDeviceList() { Clear(); }
     virtual void vf_0x8();

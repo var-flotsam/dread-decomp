@@ -42,13 +42,8 @@
 
 // Callbacks run before the blackboard pass.
 struct UnkStepCallback {
-    // Union members: no type-based alias info, so the array's count is reloaded after each copy.
-    union {
-        void* context;
-    };
-    union {
-        void (*fn)(void* context);
-    };
+    void* context;
+    void (*fn)(void* context);
     UnkStepCallback() = default;
     UnkStepCallback(const UnkStepCallback& other) : context(other.context), fn(other.fn) {}
 };

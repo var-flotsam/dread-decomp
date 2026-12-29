@@ -14,8 +14,5 @@ struct UnkIdTextData {
     u8 pad_0x0[0x10];
     base::global::CRntString str;
     u8 pad_0x40[0x4];
-    // A union member: the original reloads the id's data pointer after the increment.
-    union {
-        s32 reads;
-    };
+    s32 reads;
 };

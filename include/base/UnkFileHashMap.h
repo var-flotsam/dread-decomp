@@ -7,13 +7,8 @@
 struct UnkFileHashNode {
     base::UnkStrIdMemberOf<g_file_path_pool> key;
     u8 unk_0x8[0x8];
-    // Union members: the original reloads them after each link store.
-    union {
-        UnkFileHashNode* next;  // list order
-    };
-    union {
-        UnkFileHashNode* prev;
-    };
+    UnkFileHashNode* next;  // list order
+    UnkFileHashNode* prev;
     UnkFileHashNode* chain;  // bucket chain
 };
 

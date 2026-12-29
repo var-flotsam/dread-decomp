@@ -21,10 +21,7 @@ struct UnkTypeNameEntry {
     u8 unk_0x0[0x10];
     const char* text;
     u8 unk_0x18[0x2c];
-    // A union member: the original reloads the name's pointer after the increment.
-    union {
-        s32 reads;
-    };
+    s32 reads;
 };
 
 struct UnkNamedTypeRef {
@@ -48,10 +45,7 @@ struct UnkNamedEntry {
 struct UnkNamedRegistry {
     UnkNamedObject** objects;
     UnkNamedEntry* keys;
-    // A union member: the original reloads the count after storing the object pointer.
-    union {
-        u32 count;
-    };
+    u32 count;
     u32 capacity;
     u32 step;
 };
