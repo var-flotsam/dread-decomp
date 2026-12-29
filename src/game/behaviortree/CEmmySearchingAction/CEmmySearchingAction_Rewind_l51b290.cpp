@@ -8,7 +8,7 @@
 #include "game/UnkTU811.h"
 #include "game/behaviortree/CEmmySearchingAction.h"
 #include "game/behaviortree/UnkPathStepNode.h"
-#include "game/behaviortree/UnkRecordList_7101a47fd0.h"
+#include "game/behaviortree/UnkPtrList_7101a47fd0.h"
 #include "types.h"
 
 struct UnkRecord_b257g;
@@ -119,7 +119,7 @@ void fn_710051b290(UnkEmmySearchingAction_l51b290* self, u32 index,
 
     self->field_0x12af0 = false;
     UnkPathStep_l51b290 step = *self->path.At(index);
-    UnkRecordList_7101a47fd0 list;
+    UnkPtrList_7101a47fd0 list;
     u32 dropped = self->path.count - index - 1;
     for (u32 i = 0; i < dropped; ++i)
         self->path.RemoveAt(self->path.count - 1);
