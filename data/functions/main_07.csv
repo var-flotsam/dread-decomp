@@ -1213,7 +1213,7 @@ address,size,name,name_source,subsystem,status
 0x7100748234,316,fn_7100748234,unknown,game/components?,O
 0x7100748370,180,fn_7100748370,unknown,game/components?,O
 0x7100748424,740,fn_7100748424,unknown,game/components?,O
-0x7100748708,5064,fn_7100748708,unknown,game/components?,U
+0x7100748708,5064,fn_7100748708,unknown,game/components?,m
 0x7100749ad0,884,fn_7100749ad0,unknown,game/components?,m
 0x7100749e44,120,fn_7100749e44,unknown,game/components?,O
 0x7100749ebc,536,fn_7100749ebc,unknown,game/components?,O
