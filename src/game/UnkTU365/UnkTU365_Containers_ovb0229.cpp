@@ -13,6 +13,7 @@
 #include "base/UnkNoArg.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
+#include "game/UnkNavRegion.h"
 #include "game/UnkObject_0x100.h"
 #include "game/UnkPoint_ovb0229.h"
 #include "game/UnkSortedList_ovb0229.h"
@@ -205,7 +206,7 @@ u32 fn_7100297250(UnkNavGenerator_ovb0229* self, void* arg, UnkNavRegions_ovb022
         fn_71002970ec(regions, i);
         u8* b = fn_71002970ec(regions, i);
         u8* c = fn_71002970ec(regions, i);
-        fn_7100297468(c, UnkNoArg(), b, c + 0x48);
+        fn_7100297468(c, UnkNoArg(), b, reinterpret_cast<u8*>(&reinterpret_cast<UnkRegion_l29668c*>(c)->corners));
     }
     for (u32 i = 0; i < regions->count; ++i) {
         fn_71002978c8(self, *reinterpret_cast<u8**>(fn_71002970ec(regions, i) + 0x40),

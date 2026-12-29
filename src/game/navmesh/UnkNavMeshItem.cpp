@@ -17,13 +17,12 @@ using base::global::CStrId;
 
 // The list as the constructor gets it: the count, with the entries right after it (in the item the
 // count is at +0x124 and the entries at +0x128).
+#pragma pack(push, 4)
 struct UnkNavMeshItemEntries {
     u32 count;
-
-    const UnkNavMeshItemEntry& At(u64 i) const {
-        return reinterpret_cast<const UnkNavMeshItemEntry*>(reinterpret_cast<const char*>(this) + 4)[i];
-    }
+    UnkNavMeshItemEntry items[8];
 };
+#pragma pack(pop)
 
 struct UnkNavMeshItemPair {
     u32 field_0x0;
@@ -47,7 +46,7 @@ void fn_71002b2f68(UnkNavMeshItem* self, u64 field_0x0, const CStrId& id, s32 fi
     self->field_0x11c = pair->field_0x4;
     self->field_0x120 = flag;
     for (u64 i = 0; i < entries->count; ++i)
-        new (&self->entries[i]) UnkNavMeshItemEntry(entries->At(i));
+        new (&self->entries[i]) UnkNavMeshItemEntry(entries->items[i]);
     self->count = entries->count;
     self->field_0x1e8 = 0;
     self->field_0x1ea = 0;

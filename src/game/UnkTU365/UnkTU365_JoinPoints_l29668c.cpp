@@ -12,6 +12,7 @@
 #include "base/math/CVectorOps.h"
 #include "base/math/UnkSegment2D.h"
 #include "base/spatial/UnkPolygon2D.h"
+#include "game/UnkNavRegion.h"
 #include "game/UnkPolygonEdges.h"
 #include "game/UnkTU108.h"
 #include "game/UnkTU109.h"
@@ -153,71 +154,9 @@ struct UnkOutlineSet_l29668c {
 };
 static_assert(sizeof(UnkOutlineSet_l29668c) == 0x40, "layout");
 
-// An outline set as a member of a region.
-struct UnkRegionOutlines_l29668c {
-    UnkTileOutlineList list;
-
-    ~UnkRegionOutlines_l29668c() { fn_7100123fb0(&list); }
-
-    UnkOutlineSet_l29668c& Set() { return reinterpret_cast<UnkOutlineSet_l29668c&>(list); }
-};
-
-struct UnkCornerNode_l29668c {
-    u8 pad_0x0[0x18];
-    UnkCornerNode_l29668c* next;  // 0x18
-};
-
-struct UnkPolygonNode_l29668c {
-    UnkPolygon2D* value;
-    UnkPolygonNode_l29668c* next;  // 0x8
-};
-
-// The lists of a region: each destructor stores its list's vtable and frees the nodes. The list of corners
-// has its flags before its allocator.
-struct UnkCornerList_l29668c {
-    void* vtable;
-    u32 count;
-    UnkCornerNode_l29668c* head;  // 0x10
-    UnkCornerNode_l29668c* tail;
-    u32 flags;                      // 0x20
-    base::IAllocator* allocator;  // 0x28
-
-    ~UnkCornerList_l29668c() {
-        vtable = g_unk_7101a20f48 + 0x10;
-        for (UnkCornerNode_l29668c* node = head; node;) {
-            UnkCornerNode_l29668c* next = node->next;
-            allocator->Free(node);
-            node = next;
-        }
-        count = 0;
-        head = nullptr;
-        tail = nullptr;
-    }
-};
-struct UnkDiagonalList_l29668c : base::UnkVtableList<UnkNode30_l291390> {
-    ~UnkDiagonalList_l29668c() {
-        vtable = g_unk_7101a20f68 + 0x10;
-        Clear();
-    }
-};
-struct UnkRegionPolygons_l29668c : base::UnkVtableList<UnkPolygonNode_l29668c> {
-    ~UnkRegionPolygons_l29668c() {
-        vtable = g_unk_7101a20f88 + 0x10;
-        Clear();
-    }
-};
-
-// A region of the scenario: its outlines and what the passes make of them.
-struct UnkRegion_l29668c {
-    UnkRegionOutlines_l29668c outline;
-    UnkCollisionObject* collider;        // 0x40
-    UnkCornerList_l29668c corners;       // 0x48
-    UnkDiagonalList_l29668c diagonals;   // 0x78
-    UnkRegionOutlines_l29668c holes;     // 0xa8
-    UnkRegionPolygons_l29668c polygons;  // 0xe8
-    UnkRegionOutlines_l29668c merged;    // 0x118
-};
-static_assert(sizeof(UnkRegion_l29668c) == 0x158, "layout");
+static inline UnkOutlineSet_l29668c& Set_l29668c(UnkRegionOutlines_l29668c& outlines) {
+    return reinterpret_cast<UnkOutlineSet_l29668c&>(outlines.list);
+}
 
 struct UnkRegions_l29668c : base::global::CRntVector<UnkRegion_l29668c> {
     UnkRegions_l29668c() : base::global::CRntVector<UnkRegion_l29668c>(0xf) {}
@@ -323,13 +262,13 @@ u32 fn_710029668c(UnkNavGenerator_ovb0229* self, UnkPart_l291390* part, UnkPart_
             UnkCollisionObject* collider;
             fn_71002916e8(self, reinterpret_cast<u8*>(&RegionAt_l29668c(regions, i)), reinterpret_cast<u8*>(&collider),
                           CStrId("TempCollider", true), -1.0f);
-            RegionAt_l29668c(regions, i).outline.Set().Clear();
+            Set_l29668c(RegionAt_l29668c(regions, i).outline).Clear();
             UnkCollisionObject* object = collider;
             joined += fn_710028f954(UnkNoArg(), object,
                                     reinterpret_cast<base::UnkVtableList<UnkNode30_l291390>*>(&lines), &outlined,
                                     &points);
             fn_7100d46c60(Manager_l29668c(), object);
-            RegionAt_l29668c(regions, i).outline.Set().Clear();
+            Set_l29668c(RegionAt_l29668c(regions, i).outline).Clear();
 
             // Each outline again, on the grid and without the points that fall together.
             for (const UnkNavPolygon_l29668c& polygon : reinterpret_cast<UnkOutlineSet_l29668c*>(&outlined)->polygons) {
@@ -347,7 +286,7 @@ u32 fn_710029668c(UnkNavGenerator_ovb0229* self, UnkPart_l291390* part, UnkPart_
                     }
                 }
                 fn_7100119f98(reinterpret_cast<UnkTileOutline*>(&outline), true);
-                RegionAt_l29668c(regions, i).outline.Set().Add(outline);
+                Set_l29668c(RegionAt_l29668c(regions, i).outline).Add(outline);
             }
         }
         for (CVector2D& point : points)
@@ -359,9 +298,9 @@ u32 fn_710029668c(UnkNavGenerator_ovb0229* self, UnkPart_l291390* part, UnkPart_
         fn_7100291390(self, reinterpret_cast<u8*>(&RegionAt_l29668c(regions, i)),
                       reinterpret_cast<u8*>(&RegionAt_l29668c(regions, i).merged));
     for (u32 i = 0; i < regions.count; ++i) {
-        for (u32 j = 0; j < RegionAt_l29668c(regions, i).merged.Set().polygons.count; ++j)
+        for (u32 j = 0; j < Set_l29668c(RegionAt_l29668c(regions, i).merged).polygons.count; ++j)
             reinterpret_cast<UnkOutlineSet_l29668c*>(out)->Add(*reinterpret_cast<UnkNavPolygon_l29668c*>(fn_7100295550(
-                reinterpret_cast<UnkPolygonArray_l295550*>(&RegionAt_l29668c(regions, i).merged.Set().polygons), j)));
+                reinterpret_cast<UnkPolygonArray_l295550*>(&Set_l29668c(RegionAt_l29668c(regions, i).merged).polygons), j)));
     }
     points.Free();
     return 0;

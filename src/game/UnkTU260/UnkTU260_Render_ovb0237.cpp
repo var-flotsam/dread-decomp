@@ -250,7 +250,7 @@ void fn_71001dbe3c(UnkRenderOwner_b0237* self, u64 id) {
     rect.b = g_unk_716e596050[1];
     rect.c = 1.0f / static_cast<f32>(fn_7100132fc0());
     rect.d = 1.0f / static_cast<f32>(fn_7100132fd0());
-    fn_710014cff0(sub, reinterpret_cast<u8*>(g_unk_716e596050) + 0x20, &rect, 1);
+    fn_710014cff0(sub, &g_unk_716e596050[8], &rect, 1);
     fn_710014cb98(sub, 0, &id, 0, 0);
     RunPass_b0237(sub);
     fn_71001cdd70(self->target);

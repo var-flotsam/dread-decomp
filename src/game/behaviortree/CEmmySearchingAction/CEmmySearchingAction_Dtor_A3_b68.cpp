@@ -16,7 +16,8 @@
 struct UnkObject_71002ad0dc;
 
 struct UnkEmmySearchingDtor_A3_b68 {
-    u8 pad_0x0[0x12af8];
+    u8 pad_0x0[0x68];
+    u8 field_0x68[0x12af8 - 0x68];
     struct {
         char* vtable;
         char list[0x30];  // 0x8
@@ -51,7 +52,10 @@ struct UnkEmmySearchingListOwner_A3_b68 {
 };
 
 struct UnkEmmySearchingPath_A3_b68 {
-    static void Release(char* self) { fn_71002ad0dc(reinterpret_cast<UnkObject_71002ad0dc*>(self + 0x68)); }
+    static void Release(char* self) {
+        fn_71002ad0dc(reinterpret_cast<UnkObject_71002ad0dc*>(
+            reinterpret_cast<UnkEmmySearchingDtor_A3_b68*>(self)->field_0x68));
+    }
 };
 
 struct UnkEmmySearchingLink_A3_b68 {
