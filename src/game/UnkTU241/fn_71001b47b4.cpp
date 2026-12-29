@@ -2,34 +2,13 @@
 // case-insensitively (the name is lower-cased into a string with inline storage), bumping the
 // entry's use count while it looks; -1 when none.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "base/UnkTunableLine.h"
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"
 #include "game/UnkTU57.h"
 #include "types.h"
 
 #include <string.h>
-
-using base::global::CRntString;
-
-struct UnkInlineString_71001b47b4 {
-    u8 str[0x30];
-    char* storage_vtable;  // +0x30
-    u8 buffer[0x100];
-    u64 field_0x138;
-    u32 field_0x140;
-
-    CRntString* Str() { return reinterpret_cast<CRntString*>(str); }
-    UnkInlineString_71001b47b4() {
-        CRntString_InitWithAllocator(Str(), reinterpret_cast<base::IAllocator*>(&storage_vtable));
-        storage_vtable = reinterpret_cast<char*>(g_inline_string_256_allocator_vtable + 2);
-        field_0x138 = 0;
-        field_0x140 = 0;
-    }
-    ~UnkInlineString_71001b47b4() {
-        CRntString_Clear(Str());
-        CRntString_Destroy(Str());
-    }
-};
 
 struct UnkNamedEntry_71001b47b4 {
     u8 pad_0x0[8];
@@ -59,7 +38,7 @@ u32 fn_71001b47b4(UnkNameList_71001b47b4* self, const char* name) {
         lower[len] = 0;
     }
 
-    UnkInlineString_71001b47b4 key;
+    UnkTunableLine key;
     CRntString_AssignCString(key.Str(), lower);
 
     u32 found = 0xffffffff;

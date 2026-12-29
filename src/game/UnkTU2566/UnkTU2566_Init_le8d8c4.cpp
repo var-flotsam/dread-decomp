@@ -17,7 +17,6 @@
 #include "base/tunable/CTunableManager.h"
 #include "game/UnkBufferStringPool.h"
 #include "game/UnkMinimapView_le96824.h"
-#include "game/UnkRect_le96824.h"
 #include "game/UnkTU2563.h"
 #include "game/UnkTU2564.h"
 #include "game/UnkTU2566.h"
@@ -177,12 +176,6 @@ static_assert(__builtin_offsetof(UnkMinimapManager_le8d8c4, saved_view) == 0xd0,
 static_assert(__builtin_offsetof(UnkMinimapManager_le8d8c4, callbacks) == 0xd63fd8, "layout");
 static_assert(__builtin_offsetof(UnkMinimapManager_le8d8c4, fade) == 0xd64620, "layout");
 
-// The ids a resource is looked up by: its category and its path (counted copies).
-struct UnkResourceIds_le8d8c4 {
-    CStrId category;
-    CFilePathStrId path;
-};
-
 void fn_7100e8d8c4(UnkMinimapManager_le8d8c4* self, const UnkMinimapSettings_ldeacd0* settings) {
     self->view = *reinterpret_cast<const UnkMinimapView_le96824*>(settings);
     self->saved_view = self->view;
@@ -220,9 +213,9 @@ void fn_7100e8d8c4(UnkMinimapManager_le8d8c4* self, const UnkMinimapSettings_lde
     other->field_0x30 = tunable.field_0x2b4;
     fn_7100e8fb5c(reinterpret_cast<UnkMinimapSetter_le8fb5c*>(self), true, true);
 
-    UnkResourceIds_le8d8c4 ids{*reinterpret_cast<const CStrId*>(g_unk_71727c83d8), g_unk_71729cdac8};
+    base::core::AssetID ids{*reinterpret_cast<const CStrId*>(g_unk_71727c83d8), g_unk_71729cdac8};
     self->definition =
-        UnkMinimapDefRef_le8d8c4(self->vf_0x8(reinterpret_cast<const base::core::AssetID&>(ids), 0xc, nullptr));
+        UnkMinimapDefRef_le8d8c4(self->vf_0x8(ids, 0xc, nullptr));
     fn_7100e8eaac(reinterpret_cast<UnkMinimapSelf_le8eaac*>(self));
     self->loaded = true;
 }

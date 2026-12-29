@@ -11,6 +11,7 @@
 #include "game/UnkTU2677.h"
 #include "game/UnkTU57.h"
 #include "game/UnkTU85.h"
+#include "game/UnkTypedValue.h"
 #include "types.h"
 
 using base::global::CRntString;
@@ -54,11 +55,6 @@ struct UnkCameraObject_l086f00 {
     virtual UnkCameraClass_l086f00* GetClass();
 };
 
-struct UnkCameraValue_l086f00 {
-    const CType* type;
-    void* value;
-};
-
 // An empty string (fn_710007e6c4).
 struct UnkEmptyString_l086f00 {
     u8 str[0x30];
@@ -75,7 +71,7 @@ inline bool ReadField(UnkCameraObject_l086f00* obj, u64 key, T* out) {
     UnkReflTypedPtr typed;
     typed.type = reinterpret_cast<char*>(obj->GetClass());
     typed.ptr = obj;
-    UnkCameraValue_l086f00 value = {ValueType<T>(), out};
+    UnkTypedValue value = {ValueType<T>(), out};
     UnkCameraField_l086f00* field = cls->FindField(key);
     return field && ReadReflectedFieldIntoTypedRef(reinterpret_cast<UnkReflField*>(field),
                                   reinterpret_cast<const UnkReflFieldObject*>(&typed),

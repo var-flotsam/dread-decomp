@@ -1,8 +1,8 @@
 // Unit 2553 (CGameManager::CTunableGameManager): creates the game manager's two helper entities from their
 // character classes when the weak references to them are empty, and returns the first.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "base/UnkIdPathPair.h"
 #include "base/core/CAsset.h"
-#include "base/global/CFilePathStrId.h"
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkClassGetters.h"
@@ -15,18 +15,12 @@
 #include "game_s2/WeakHandle.h"
 #include "types.h"
 
-using base::global::CFilePathStrId;
 using base::global::CRntString;
 using base::global::CStrId;
 
-// A character class id and the path it is loaded from.
-struct UnkCharClassPath_le00640 {
-    CStrId id;
-    CFilePathStrId path;
-};
-
 extern const CStrId g_unk_71727bedd8 __attribute__((visibility("hidden")));
-extern const UnkCharClassPath_le00640 g_unk_71727bede0 __attribute__((visibility("hidden")));
+// A character class id and the path it is loaded from.
+extern const UnkIdPathPair g_unk_71727bede0 __attribute__((visibility("hidden")));
 extern const CRntString g_unk_71727bef38 __attribute__((visibility("hidden")));
 extern const CRntString g_unk_71727bef68 __attribute__((visibility("hidden")));
 

@@ -11,6 +11,7 @@
 #include "game/PropertyBag.h"
 #include "game/UnkGameManagerIdTable.h"
 #include "game/UnkRegistryLookup_l0774b0.h"
+#include "game/UnkStaticZero_71726b5354.h"
 #include "game/UnkTU2677.h"
 #include "types.h"
 
@@ -19,12 +20,8 @@ using base::global::CStrId;
 struct lua_State;
 
 // A word set to zero on first use.
-struct UnkRegistryZeroWord {
-    u32 value;
-    UnkRegistryZeroWord() { value = 0; }
-};
-inline UnkRegistryZeroWord& UnkRegistryDefaultWord() {
-    static UnkRegistryZeroWord s_word;
+inline UnkStaticZero_71726b5354& UnkRegistryDefaultWord() {
+    static UnkStaticZero_71726b5354 s_word;
     return s_word;
 }
 

@@ -5,6 +5,7 @@
 
 #include "base/UnkAssetResRef.h"
 #include "base/animation/CBlendSpace1D.h"
+#include "base/core/AssetID.h"
 #include "base/core/CAsset.h"
 #include "base/curves/CCurveResource.h"
 #include "base/global/CFilePathStrId.h"
@@ -34,12 +35,6 @@ struct UnkId_lc7ab58 {
     ~UnkId_lc7ab58() {}
 };
 
-// The ids a resource is looked up by: its category and its path (counted copies).
-struct UnkResourceIds_lc7ab58 {
-    CStrId category;
-    CFilePathStrId path;
-};
-
 struct UnkRecord_lc7ab58 {
     u32 field_0x0;
     u32 field_0x4;
@@ -60,8 +55,8 @@ static inline UnkId_lc7ab58& AddId(CRntVector<UnkId_lc7ab58>* ids) {
     return n ? end[-1] : *end;
 }
 
-static inline UnkAssetResRef FindResource(UnkRegistry_7100d92158* registry, const UnkResourceIds_lc7ab58& ids) {
-    return MakeResourceFromRegistryFactory(registry, reinterpret_cast<const base::core::AssetID*>(&ids), true, nullptr);
+static inline UnkAssetResRef FindResource(UnkRegistry_7100d92158* registry, const base::core::AssetID& ids) {
+    return MakeResourceFromRegistryFactory(registry, &ids, true, nullptr);
 }
 
 // The resource if it is a curve (base::curves::CCurveResource), else none.
@@ -100,5 +95,5 @@ void fn_7100c7ab58(UnkRecord_lc7ab58* self, CRntFile* file) {
 
     self->curve = AsCurve(
         FindResource(g_unk_7101d4bbc0,
-                     UnkResourceIds_lc7ab58{*reinterpret_cast<const CStrId*>(g_unk_7101d4f338), path}));
+                     base::core::AssetID(*reinterpret_cast<const CStrId*>(g_unk_7101d4f338), path)));
 }
