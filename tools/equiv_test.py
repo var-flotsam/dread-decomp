@@ -2930,9 +2930,10 @@ def pair_statics(ours: list[tuple[str, int, bool]], theirs: list[tuple[int, bool
 
         def crosswise(paired: dict[str, int]) -> bool:
             for (g, _, ggot), inside in mine.items():
-                if g not in paired:
+                at = paired.get(g, address(g))
+                if at is None:
                     continue
-                there = theirs_r.get((paired[g], ggot), set())
+                there = theirs_r.get((at, ggot), set())
                 for s, a, got in inside:
                     if s in paired and not is_guard(s) and (paired[s] + a, got) not in there:
                         return True
@@ -2941,13 +2942,14 @@ def pair_statics(ours: list[tuple[str, int, bool]], theirs: list[tuple[int, bool
             # (Before 2026-12-02 nothing was paired here.) The first-formed order of the objects differs between the versions (any kind of difference: a
             # draft whose blocks are laid out in another order forms them in another order), so pair each object
             # with the one the original initialises under the guard its own guard is paired with instead.
-            out = by_region(out, want, rest, regions, writable)
+            out = by_region(out, want, rest, regions, writable, address)
             if not out or crosswise(out):
                 return {}
     return out
 
 
-def by_region(out: dict[str, int], want: list, rest: list, regions: tuple, writable) -> dict[str, int]:
+def by_region(out: dict[str, int], want: list, rest: list, regions: tuple, writable,
+              address=lambda s: None) -> dict[str, int]:
     """pair_statics()'s objects paired through the guards instead of in order: each of our unnamed objects is the
     one unnamed, unacquired writable place the original forms under the guard our object's guard is paired with
     (guard_regions), at the same addends and through the GOT alike. Every object must be initialised under a
@@ -2959,7 +2961,8 @@ def by_region(out: dict[str, int], want: list, rest: list, regions: tuple, writa
     objects = {s for s, _, _, k in want if k == "object"}
     paired = {s: t for s, t in out.items() if s not in objects}
     for (g, _, ggot), inside in mine.items():
-        if g not in paired:
+        at = paired.get(g, address(g))
+        if at is None:
             continue
         ours = collections.defaultdict(set)
         for s, a, got in inside:
@@ -2967,7 +2970,7 @@ def by_region(out: dict[str, int], want: list, rest: list, regions: tuple, writa
                 ours[s].add((a, got))
         if not ours:
             continue
-        there = {k for k in theirs_r.get((paired[g], ggot), set()) if k in candidates}
+        there = {k for k in theirs_r.get((at, ggot), set()) if k in candidates}
         if len(ours) != 1:
             return {}
         (s, forms), = ours.items()
@@ -2982,9 +2985,27 @@ def by_region(out: dict[str, int], want: list, rest: list, regions: tuple, writa
     return paired
 
 
+_recorded: dict[str, int] | None = None
+
+
+def recorded_statics(relocs: dict) -> dict[str, int]:
+    """{symbol: original address} of the guards and statics of inline functions that `relocs` names and
+    data/inline_statics.csv records (tools/dread/inline_statics.py: the address every matching function that names
+    one encodes, which check.py compares on every run). A static our object alone has (asmdiff.local_static) is
+    never one, whatever its name."""
+    import asmdiff
+    from dread import inline_statics
+    global _recorded
+    if _recorded is None:
+        _recorded = inline_statics.read()
+    return {r.symbol: _recorded[r.symbol] for r in relocs.values()
+            if asmdiff.inline_static(r) and r.symbol in _recorded}
+
+
 def local_statics(ctx: Context, obj: Path, addr: int, demangled: dict[str, str], resolve) -> dict[str, int]:
-    """pair_statics() for the function at `addr` of `obj`: {mangled symbol: original address}. `resolve` takes
-    a demangled name to the original address of an import or a named symbol (load())."""
+    """{mangled symbol: original address} of the statics of the function at `addr` of `obj`: the recorded ones at
+    their recorded addresses (recorded_statics), the rest by pair_statics(). `resolve` takes a demangled name to the
+    original address of an import or a named symbol (load())."""
     import asmdiff
     import pcode_emu
     funcs = asmdiff.read_object(obj)
@@ -3001,8 +3022,11 @@ def local_statics(ctx: Context, obj: Path, addr: int, demangled: dict[str, str],
     def got_target(slot: int) -> int | None:
         return ctx.orig.got_slot(slot)[0]
 
+    recorded = recorded_statics(mine.relocs)
+
     def address(sym: str) -> int | None:
-        return resolve(demangled.get(sym, sym))
+        hit = resolve(demangled.get(sym, sym))
+        return hit if hit is not None else recorded.get(sym)
     lo, hi = pcode_emu.BASE + img.rwdata[0], pcode_emu.BASE + img.rwdata[1]
     events: list = []
     theirs = original_targets(ctx.orig.function(addr), addr, got_target, events)
@@ -3011,8 +3035,8 @@ def local_statics(ctx: Context, obj: Path, addr: int, demangled: dict[str, str],
                              lambda k: is_guard(k[0])),
                guard_regions(events, ctx.import_by_name.get("__cxa_guard_acquire"),
                              ctx.import_by_name.get("__cxa_guard_release"), lambda k: k in acquired))
-    return pair_statics(object_targets(mine.relocs), theirs, address, lambda t: lo <= t < hi,
-                        lambda t: t in ctx.orig.sizes, regions)
+    return {**pair_statics(object_targets(mine.relocs), theirs, address, lambda t: lo <= t < hi,
+                           lambda t: t in ctx.orig.sizes, regions), **recorded}
 
 
 STATIC_UNCOMPARED = ("a field at", "whose address nothing gives", "outside the image")   # compare_static's
@@ -6377,14 +6401,17 @@ def fill_field(w: int, rtype: int, value: int, pc: int) -> int | None:
     return None
 
 
-def forced_statics(ctx: Context, obj: Path, addr: int) -> dict[str, int]:
+def forced_statics(ctx: Context, obj: Path, addr: int, relocs: dict | None = None) -> dict[str, int]:
     """The function-local statics of the function at `addr` of `obj` paired with the original's (local_statics),
     only when the pairing is forced: at most one guard, one other static and one function through the GOT, each
     with a single counterpart of its class in the original. Two or more of a class are paired in the order the
-    function first forms them, which an order pair need not keep: none is used then."""
+    function first forms them, which an order pair need not keep: none is used then. A recorded one
+    (recorded_statics) is not paired, so it always counts and is never one of the two."""
     statics = object_names(ctx, obj, addr)[3]
-    kinds = collections.Counter("guard" if is_guard(s) else "object" if is_static(s) else "function" for s in statics)
-    return statics if all(n <= 1 for n in kinds.values()) else {}
+    recorded = recorded_statics(relocs or {})
+    kinds = collections.Counter("guard" if is_guard(s) else "object" if is_static(s) else "function"
+                                for s in statics if s not in recorded)
+    return statics if all(n <= 1 for n in kinds.values()) else {s: t for s, t in statics.items() if s in recorded}
 
 
 def prove_order(ctx: Context, res, code: bytes, targets, sig, obj: Path | None = None) -> tuple[bool, str]:
@@ -6394,7 +6421,7 @@ def prove_order(ctx: Context, res, code: bytes, targets, sig, obj: Path | None =
     from dread import symbolic
     if sig is None or sig[0] == UNKNOWN:
         return False, "the result's shape is not known from the IR"
-    linked, why = linked_code(ctx, res, code, targets, forced_statics(ctx, obj, res.address) if obj else None)
+    linked, why = linked_code(ctx, res, code, targets, forced_statics(ctx, obj, res.address, res.relocs) if obj else None)
     if linked is None:
         return False, why
     orig = ctx.orig.function(res.address)

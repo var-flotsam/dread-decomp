@@ -95,8 +95,9 @@ struct UnkEmmyComponent_l546074 {
     u64 action;  // 0x146c8
 };
 
-bool fn_71005464d0(UnkEmmyComponent_l546074* self);
-void fn_710054667c(UnkEmmyComponent_l546074* self, u32 state);
+struct UnkEmmyAI_l5464d0;
+bool fn_71005464d0(UnkEmmyAI_l5464d0* self);
+void fn_710054667c(char* self, u32 on);
 
 inline UnkEmmyMovement_l546074* AsMovement_l546074(void* component) {
     base::reflection::ReflectedObject* object = static_cast<base::reflection::ReflectedObject*>(component);
@@ -122,6 +123,7 @@ inline bool Spells_l546074(const CRntString& string, const CStrId& id) {
     return string.key == id.data->string.key;
 }
 
+// NON_MATCHING(minor): the same instructions in another order or with other registers; proved equivalent by tools/equiv_test.py.
 bool fn_7100546074(UnkEmmyComponent_l545c8c* component, UnkInlineString_l545c8c* name, bool* chase) {
     UnkEmmyComponent_l546074* self = reinterpret_cast<UnkEmmyComponent_l546074*>(component);
     UnkSearchFlags_l546074& search = reinterpret_cast<UnkSearchFlags_l546074&>(component->ignoring);
@@ -144,7 +146,7 @@ bool fn_7100546074(UnkEmmyComponent_l545c8c* component, UnkInlineString_l545c8c*
         if (kind == 1 && !*chase)
             found = fn_71005717d4(movement->Movement(), direction->field_0xfc);
         s64 index = found;
-        bool turned = fn_71005464d0(self);
+        bool turned = fn_71005464d0(reinterpret_cast<UnkEmmyAI_l5464d0*>(self));
 
         const CStrId& searching = *reinterpret_cast<const CStrId*>(g_unk_71726df1a0);
         if (Spells_l546074(*reinterpret_cast<CRntString*>(name), searching)) {
@@ -195,7 +197,7 @@ bool fn_7100546074(UnkEmmyComponent_l545c8c* component, UnkInlineString_l545c8c*
             action = -1;
         }
     }
-    fn_710054667c(self, 2);
+    fn_710054667c(reinterpret_cast<char*>(self), 2);
     *chase = ok;
     return ok;
 }
