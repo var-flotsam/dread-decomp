@@ -6,9 +6,8 @@
 #include "base/math/CVector.h"
 #include "base/math/Matrix44.h"
 #include "base/reflection/UnkReflStatics.h"
-#include "game/CAbilityGhostAura.h"
-#include "game/CAnimationComponent.h"
 #include "game/CEnemyMovement.h"
+#include "game/UnkAnimationLink.h"
 #include "game/UnkTU1730.h"
 #include "game/behaviortree/CHyperDashAttackAction.h"
 #include "game/behaviortree/CSetAnimDependsOnDirAction.h"
@@ -57,29 +56,6 @@ struct UnkDashActor_l44ae1c {
     UnkWeakTarget* animation;  // 0x220
 };
 
-// A listener on an animation: the callback with its context, and the weak handle of what it listens to.
-struct UnkDashLink_l44ae1c {
-    u8 pad_0x0[0x8];
-    void* context;
-    void (*callback)();
-    UnkWeakRef ref;  // 0x18
-
-    void Detach() {
-        if (WeakHandle* h = ref.handle) {
-            if (UnkWeakTarget* target = h->target)
-                fn_710117b3f0(target, this);
-            ResetRef(&ref.handle);
-        }
-    }
-    void Attach(UnkWeakTarget* animation) {
-        Detach();
-        if (animation) {
-            fn_7100316018(animation, &ref);
-            fn_710117b3e8(ref.handle ? ref.handle->target : nullptr, this);
-        }
-    }
-};
-
 struct UnkHyperDashAction_l44ae1c {
     u8 pad_0x0[0x18];
     UnkDashActor_l44ae1c* actor;  // 0x18
@@ -88,7 +64,7 @@ struct UnkHyperDashAction_l44ae1c {
     u8 pad_0x70[0x80 - 0x70];
     s32 side;  // 0x80
     u8 pad_0x84[4];
-    UnkDashLink_l44ae1c link;  // 0x88
+    UnkAnimationLink link;  // 0x88
 };
 
 static inline f32 Sign_l44ae1c(f32 x) {

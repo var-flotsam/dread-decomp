@@ -7,12 +7,11 @@
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "base/reflection/UnkReflCast.h"
-#include "game/CAbilityGhostAura.h"
 #include "game/CAbilityShinespark.h"
-#include "game/CAnimationComponent.h"
 #include "game/CBlackboard.h"
 #include "game/CEmmyMovement.h"
 #include "game/CEnemyMovement.h"
+#include "game/UnkAnimationLink.h"
 #include "game/UnkNavMeshCell.h"
 #include "game/UnkTUProperty.h"
 #include "game/UnkTypedValue.h"
@@ -26,7 +25,6 @@ using base::global::CStrId;
 extern UnkPropertyName g_unk_71726df1c0;
 // The animation ids by the movement's direction.
 extern const u64 g_unk_7101649da0[] __attribute__((visibility("hidden")));
-
 
 // An empty string id, built in place (CStrId has no default constructor; the original's is inline).
 struct UnkEmptyStrId_l518abc {
@@ -56,38 +54,12 @@ struct UnkEmmyActor_l518abc {
     UnkEmmyAI_l518abc* ai;  // 0x240
 };
 
-
-// A listener on an animation: the callback with its context, and the weak handle of what it listens to.
-struct UnkEmmyAnimLink_l518abc {
-    u8 pad_0x0[0x8];
-    void* context;
-    void (*callback)();
-    UnkWeakRef ref;  // 0x18
-
-    // Stops listening to the animation the handle points at, and drops the handle.
-    void Detach() {
-        if (WeakHandle* h = ref.handle) {
-            if (UnkWeakTarget* target = h->target)
-                fn_710117b3f0(target, this);
-            ResetRef(&ref.handle);
-        }
-    }
-    // Listens to `animation` instead.
-    void Attach(UnkWeakTarget* animation) {
-        Detach();
-        if (animation) {
-            fn_7100316018(animation, &ref);
-            fn_710117b3e8(ref.handle ? ref.handle->target : nullptr, this);
-        }
-    }
-};
-
 struct UnkEmmySearchingAction_l518abc {
     u8 pad_0x0[0x18];
     UnkEmmyActor_l518abc* actor;  // 0x18
     u8 pad_0x20[0x18];
     u64 animation;  // 0x38
-    UnkEmmyAnimLink_l518abc link;  // 0x40
+    UnkAnimationLink link;  // 0x40
 };
 static_assert(__builtin_offsetof(UnkEmmySearchingAction_l518abc, link.ref) == 0x58, "layout");
 

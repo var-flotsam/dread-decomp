@@ -4,42 +4,22 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkDestructors.h"
 #include "base/global/CStrId.h"
-#include "game/CAbilityGhostAura.h"
 #include "game/CBossAIComponent.h"
 #include "game/CCollisionComponent.h"
 #include "game/CLifeComponent.h"
+#include "game/UnkHandleListener.h"
 #include "game/UnkTU2702.h"
-#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 extern void* g_unk_7101a3fc88[];  // the component's vtable
 
 struct UnkCoreXAI_ovb0095;
 
-// A listener holding a weak handle to what it listens to; it unregisters on destruction.
-struct UnkCoreXListener_ovb0095 {
-    void** vtable;
-    u8 pad_0x8[0x10];
-    WeakHandle* link;  // 0x18
-
-    ~UnkCoreXListener_ovb0095() {
-        vtable = &g_unk_7101a22d48[2];
-        if (WeakHandle* l = link) {
-            if (UnkWeakTarget* target = l->target) {
-                fn_710117b3f0(target, this);
-                l = link;
-            }
-            if (l && --l->ref_count == 0)
-                l->vf_0x10();
-        }
-    }
-};
-
 struct UnkCoreXAI_ovb0095 {
     void** vtable;
     u8 pad_0x8[0x149c8];
     base::UnkRefPtrMember field_0x149d0;
-    UnkCoreXListener_ovb0095 listener;  // 0x149d8
+    UnkHandleListener listener;  // 0x149d8
 };
 static_assert(__builtin_offsetof(UnkCoreXAI_ovb0095, listener) == 0x149d8, "layout");
 
@@ -47,7 +27,7 @@ static_assert(__builtin_offsetof(UnkCoreXAI_ovb0095, listener) == 0x149d8, "layo
 // destructor fn_71003ac388.
 void CCoreXAIComponent_Destroy(UnkCoreXAI_ovb0095* self) {
     self->vtable = &g_unk_7101a3fc88[2];
-    self->listener.~UnkCoreXListener_ovb0095();
+    self->listener.~UnkHandleListener();
     self->field_0x149d0.~UnkRefPtrMember();
     fn_71003ac388(reinterpret_cast<UnkBossAI_l3ac388*>(self));
 }
@@ -55,7 +35,7 @@ void CCoreXAIComponent_Destroy(UnkCoreXAI_ovb0095* self) {
 // The deleting form.
 void CCoreXAIComponent_DestroyAndDelete(UnkCoreXAI_ovb0095* self) {
     self->vtable = &g_unk_7101a3fc88[2];
-    self->listener.~UnkCoreXListener_ovb0095();
+    self->listener.~UnkHandleListener();
     self->field_0x149d0.~UnkRefPtrMember();
     fn_71003ac388(reinterpret_cast<UnkBossAI_l3ac388*>(self));
     operator delete(self);

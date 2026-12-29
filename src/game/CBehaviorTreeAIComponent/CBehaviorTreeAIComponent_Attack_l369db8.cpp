@@ -3,11 +3,10 @@
 // for it; without the settings' flag it falls back to fn_7101105950.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkNodeOwner.h"
-#include "base/UnkVtableList.h"
 #include "base/math/CVector.h"
-#include "game/CAttack.h"
 #include "game/UnkActor.h"
 #include "game/UnkBTAIComponent_l369db8.h"
+#include "game/UnkFreedNodeList.h"
 #include "game/UnkQueryRef_l696088.h"
 #include "game/UnkTU2702.h"
 #include "game/UnkTU394.h"
@@ -15,28 +14,12 @@
 
 #include <math.h>
 
-// A list of nodes (link at +8) freed through the allocator.
-struct UnkAttackNodeList_l369db8 : base::UnkVtableList<void> {
-    ~UnkAttackNodeList_l369db8() {
-        vtable = g_unk_7101a21540 + 0x10;
-        auto* n = static_cast<UnkListNode<8>*>(head);
-        while (n) {
-            UnkListNode<8>* next = n->next;
-            allocator->Free(n);
-            n = next;
-        }
-        count = 0;
-        head = nullptr;
-        tail = nullptr;
-    }
-};
-
 struct UnkAttackQuery_l369db8 {
     UnkQueryRef_l696088 ref;
     f32 distance;    // 0x8
     f32 distance2;   // 0xc
     u8 pad_0x10[0x18];
-    UnkAttackNodeList_l369db8 nodes;  // 0x28
+    UnkFreedNodeList nodes;  // 0x28
 
     UnkAttackQuery_l369db8(UnkActor* actor, void* params) {
         fn_71002c6f80(reinterpret_cast<UnkAttackQuery_ovb0115*>(this), actor, params);
