@@ -1,6 +1,8 @@
 // Unit 2509 (collision contacts): a swept query box against a box shape placed by a transform. A hit is
 // offered to the shape's filter, then reported to the sink at the shape's depth.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "game/UnkSweepContact.h"
+#include "game/UnkSweepSinkOf.h"
 #include "game/logic/collision/UnkShapeQuery_d56604.h"
 #include "game/malloc.h"
 #include "types.h"
@@ -18,20 +20,6 @@ static inline Vec3_d56604 Add(const Vec3_d56604& a, const Vec3_d56604& b) {
     return Vec3_d56604(a.x + b.x, a.y + b.y, a.z + b.z);
 }
 
-// What the sweep test fills on a hit: the point, two normals, where along the sweep, and which are set.
-struct UnkSweepContact_d56b08 {
-    Vec3_d56604 point;
-    Vec3_d56604 normal_a;
-    Vec3_d56604 normal_b;
-    f32 param;
-    u32 flags;
-
-    UnkSweepContact_d56b08()
-        : point(0.0f, 0.0f, 0.0f), normal_a(0.0f, 0.0f, 0.0f), normal_b(0.0f, 0.0f, 0.0f), param(0.0f), flags(0) {}
-    UnkSweepContact_d56b08(const UnkSweepContact_d56b08& o)
-        : point(o.point), normal_a(o.normal_a), normal_b(o.normal_b), param(o.param), flags(o.flags) {}
-};
-
 // What the sink receives: which part of the shape (-1: all of it), the contact and its flags.
 struct UnkSweepHit_d56b08 {
     s32 id;
@@ -41,21 +29,16 @@ struct UnkSweepHit_d56b08 {
     f32 param;
     u32 flags;
 
-    UnkSweepHit_d56b08(s32 id_, const Vec3_d56604& point_, const UnkSweepContact_d56b08& c)
+    UnkSweepHit_d56b08(s32 id_, const Vec3_d56604& point_, const UnkSweepContact& c)
         : id(id_), point(point_), normal_a(c.normal_a), normal_b(c.normal_b), param(c.param), flags(c.flags | 8) {}
     UnkSweepHit_d56b08(const UnkSweepHit_d56b08& o)
         : id(o.id), point(o.point), normal_a(o.normal_a), normal_b(o.normal_b), param(o.param), flags(o.flags) {}
 };
 
-struct UnkSweepSink_d56b08 {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual UnkFlags_d56604 vf_0x10(UnkSweepHit_d56b08 hit);
-};
-
 // The contact reported to the sink at `point`, for the whole shape.
-inline UnkFlags_d56604 Report_d56b08(void* sink, const Vec3_d56604& point, const UnkSweepContact_d56b08& contact) {
-    UnkFlags_d56604 reply = static_cast<UnkSweepSink_d56b08*>(sink)->vf_0x10(UnkSweepHit_d56b08(-1, point, contact));
+static inline UnkFlags_d56604 Report_d56b08(void* sink, const Vec3_d56604& point, const UnkSweepContact& contact) {
+    UnkFlags_d56604 reply = static_cast<UnkSweepSinkOf<UnkSweepHit_d56b08>*>(sink)->vf_0x10(
+        UnkSweepHit_d56b08(-1, point, contact));
     return reply;
 }
 
@@ -67,7 +50,7 @@ struct UnkBox_d56b08 {
 
 struct UnkShape4;
 typedef UnkFlags_d56604 (*UnkShapeFilter_d56b08)(void* ctx, const UnkQueryBox* box, UnkShape4* shape, const UnkMtx34* xf,
-                                          UnkSweepContact_d56b08* contact);
+                                                 UnkSweepContact* contact);
 
 // The box shape (type 4): a filter for its hits, then its two corners.
 struct UnkBoxShape_d56b08 {
@@ -86,10 +69,10 @@ UnkFlags_d56604 fn_7100d56b08(UnkWorld* self, const UnkQueryBox* box, UnkShape4*
     UnkFlags_d56604 result = NoFlags_d56604();
     const Vec3_d56604 t = xf->GetTranslation();
     UnkBox_d56b08 placed(t.x + s->min_x, t.y + s->min_y, t.x + s->max_x, t.y + s->max_y);
-    UnkSweepContact_d56b08 contact;
+    UnkSweepContact contact;
     if (fn_710012b7f0(reinterpret_cast<const UnkSweep2D*>(box), reinterpret_cast<const UnkBox2D*>(&placed),
                       reinterpret_cast<UnkContact2D*>(&contact), arg2)) {
-        UnkSweepContact_d56b08 hit = contact;
+        UnkSweepContact hit = contact;
         if (!arg) {
             result = MakeFlags(3);
         } else {
