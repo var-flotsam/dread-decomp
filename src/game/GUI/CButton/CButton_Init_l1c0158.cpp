@@ -6,6 +6,7 @@
 #include "game/GUI/CButton.h"
 #include "game/GUI/CLabel.h"
 #include "game/GUI/CSprite.h"
+#include "game/UnkFadeColor.h"
 #include "game/UnkGuiDisplayObject.h"
 #include "game/UnkGuiLabel.h"
 #include "game/UnkGuiRoot.h"
@@ -20,11 +21,6 @@
 using base::global::CStrId;
 
 struct UnkStruct_71011ebdb4;
-
-struct UnkButtonColor_l1c0158 {
-    f32 r, g, b, a;
-    UnkButtonColor_l1c0158(f32 r_, f32 g_, f32 b_, f32 a_) : r(r_), g(g_), b(b_), a(a_) {}
-};
 
 struct UnkGuiButton_l1c0158 : UnkGuiDisplayObject {
     u8 pad_0x198[0x270 - 0x198];
@@ -63,7 +59,7 @@ void fn_71011c0158(UnkGuiDisplayObject* button) {
         fn_71011d0088(self->sprite, false);
         fn_71011f8bdc(static_cast<UnkGuiSprite*>(self->sprite), CStrId("global/WhiteSquare", true));
         UnkGuiDisplayObject* background = self->sprite;
-        UnkButtonColor_l1c0158 color(0.4f, 0.4f, 0.4f, 1.0f);
+        UnkFadeColor color(0.4f, 0.4f, 0.4f, 1.0f);
         unk_gui::fn_71011cfc24(background, reinterpret_cast<const unk_gui::UnkColor&>(color), true);
         fn_71011f9878(self->sprite);
         self->alpha = 1.0f;

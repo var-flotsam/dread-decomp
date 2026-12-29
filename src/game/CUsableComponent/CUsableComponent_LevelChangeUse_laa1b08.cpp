@@ -3,16 +3,14 @@
 // movement (+0x208) an access transition, then either finishes the linked cutscene's use or starts the use
 // through fn_7100aa0b04 (a fade on failure), requests state 6 and tells the unit's listeners.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "game/UnkInteractRequest.h"
 #include "game/UnkUsableKeys.h"
 #include "../UnkSmRequest_A5_b73.h"
-#include "../../game_s2/UnkSpitSend.h"
 #include "base/UnkCloneHelpers.h"
 #include "base/global/CStrId.h"
-#include "game/ActionInsertRequest.h"
 #include "game/CAbilityGhostAura.h"
 #include "game/CCentralUnitAIComponent.h"
 #include "game/CCutsceneComponent.h"
-#include "game/CSamusInteractMovementState/CParams.h"
 #include "game/CUsableComponent.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTU0.h"
@@ -32,33 +30,6 @@ struct UnkClone_fn_710082d0ac;
 using UnkUsableListeners_laa1b08 = base::DeferredSet<base::DeferredCallback<u64>>;
 extern template void base::refl_DeferredInvoke<UnkClone_fn_710082d0ac, u64>(UnkUsableListeners_laa1b08*,
                                                                            const u64*);
-
-// The default request: no action, the default time and start, no insert flags and the mask of all timeline
-// layers.
-static inline ActionInsertRequest DefaultRequest_laa1b08() {
-    return ActionInsertRequest(ActionInsertRequest::DefaultTime(), ActionInsertRequest::DefaultStart(),
-                               base::global::timeline::AllLayers().bits);
-}
-
-typedef u64 UnkU64Align4_laa1b08 __attribute__((aligned(4)));
-
-// CSamusMovementState::CParams (vtable g_unk_7101a22cb8) with the access vtable g_unk_7101a874c0.
-struct UnkUseParams_laa1b08 {
-    void* vtable;
-    ActionInsertRequest request;  // 0x8
-    u32 field_0x38;
-    UnkU64Align4_laa1b08 field_0x3c;
-    u32 field_0x44;
-
-    UnkUseParams_laa1b08()
-        : vtable(reinterpret_cast<char*>(g_unk_7101a22cb8) + 0x10), request(DefaultRequest_laa1b08()) {
-        field_0x38 = 3;
-        field_0x3c = 0;
-        field_0x44 = 0;
-        vtable = reinterpret_cast<char*>(g_unk_7101a874c0) + 0x10;
-    }
-};
-static_assert(sizeof(UnkUseParams_laa1b08) == 0x48, "layout");
 
 struct UnkUser_laa1b08 {
     u8 pad_0x0[0x208];
@@ -107,7 +78,8 @@ bool fn_7100aa1b08(UnkUsable_laa1b08* self, UnkUser_laa1b08* user, const char* c
     void* cutscene = fn_71004067a4(self->field_0x18);
     bool loaded = cutscene ? fn_71007a6d6c(static_cast<UnkCutsceneComponent_b53*>(cutscene)) : true;
     if (UnkAccessTarget_la70e48* movement = user->movement) {
-        UnkUseParams_laa1b08 params;
+        // CSamusMovementState::CParams (vtable g_unk_7101a22cb8) with the access vtable g_unk_7101a874c0.
+        UnkInteractParams params;
         fn_710031433c(movement, &params);
     }
     if (!loaded) {

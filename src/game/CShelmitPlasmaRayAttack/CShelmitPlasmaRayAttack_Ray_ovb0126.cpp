@@ -6,6 +6,7 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/CVector.h"
 #include "game/CFXComponent.h"
+#include "game/UnkBox3.h"
 #include "types.h"
 
 struct UnkWorld;
@@ -13,18 +14,13 @@ struct UnkPart;
 
 using base::math::CVector3D;
 
-struct UnkRayBox_ovb0126 {
-    CVector3D min;
-    CVector3D max;
-};
-
 struct UnkRayShape_ovb0126 {
     virtual void vf_0x0();
     virtual void vf_0x8();
     virtual void vf_0x10();
     virtual void vf_0x18();
     virtual void vf_0x20();
-    virtual UnkRayBox_ovb0126 vf_0x28(void* data);
+    virtual UnkBox3 vf_0x28(void* data);
     u8 field_0x8[8];
 };
 
@@ -68,7 +64,7 @@ void fn_71006b4594(UnkRayAttack_ovb0126* self) {
     UnkRayShape_ovb0126* shape = collider->shape;
     if (!shape || !collider->field_0x6a)
         return;
-    UnkRayBox_ovb0126 box = shape->vf_0x28(shape->field_0x8);
+    UnkBox3 box = shape->vf_0x28(shape->field_0x8);
     f32 top = box.max.y;
     CVector3D position;
     position.x = (box.min.x + box.max.x) * 0.5f;

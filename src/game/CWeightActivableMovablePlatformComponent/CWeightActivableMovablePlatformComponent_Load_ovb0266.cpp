@@ -11,6 +11,7 @@
 #include "game/CNavMeshItemComponent.h"
 #include "game/CScenario.h"
 #include "game/CWeightActivableMovablePlatformComponent.h"
+#include "game/UnkGameBlackboard.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTU1730.h"
 #include "game/UnkTU372.h"
@@ -20,11 +21,6 @@
 using base::global::CStrId;
 
 struct UnkWeakTarget;
-
-struct UnkWeightValue_b0266 {
-    CStrId id;
-    u64 field_0x8;
-};
 
 struct UnkWeightIdHolder_b0266 {
     u8 pad_0x0[0x30];
@@ -56,7 +52,7 @@ struct UnkWeightPlatform_b0266 {
     u8 pad_0x258[0x20];
     bool on;                            // 0x278
     u8 pad_0x279[0x17];
-    UnkWeightValue_b0266* values;       // 0x290
+    CGameBBPropID* values;              // 0x290
     u64* keys;                          // 0x298
     u32 count;                          // 0x2a0
 };
@@ -77,7 +73,7 @@ void fn_71009533fc(UnkWeightPlatform_b0266* self) {
                 break;
         }
     }
-    UnkWeightValue_b0266* values = self->values;
+    CGameBBPropID* values = self->values;
     if (CBlackboard::CSection* section = fn_7101047270(blackboard, section_id)) {
         bool* on = &self->on;
         if (fn_710006d11c(section, &values[index].id, on) && *on) {

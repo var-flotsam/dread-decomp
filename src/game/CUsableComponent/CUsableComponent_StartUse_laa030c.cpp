@@ -4,17 +4,15 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
-#include "../../game_s2/UnkSpitSend.h"
 #include "base/global/CStrId.h"
-#include "game/ActionInsertRequest.h"
 #include "game/CAbilityEnergyWave.h"
 #include "game/CAbilityGhostAura.h"
 #include "game/CMovementComponent.h"
-#include "game/CSamusInteractMovementState/CParams.h"
 #include "game/CPullOffGrapplePointComponent.h"
 #include "game/CTimelineComponent.h"
 #include "game/CUsableComponent.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkInteractRequest.h"
 #include "game/UnkTU1501.h"
 #include "game/UnkTU1730.h"
 #include "game/UnkTU2553.h"
@@ -39,33 +37,6 @@ struct UnkMovement2_ovb0048;
 
 
 struct UnkUsable_laa0810;
-
-// The default request: no action, the default time and start, no insert flags and the mask of all timeline
-// layers.
-static inline ActionInsertRequest DefaultRequest_laa030c() {
-    return ActionInsertRequest(ActionInsertRequest::DefaultTime(), ActionInsertRequest::DefaultStart(),
-                               base::global::timeline::AllLayers().bits);
-}
-
-typedef u64 UnkU64Align4_laa030c __attribute__((aligned(4)));
-
-// CSamusMovementState::CParams (vtable g_unk_7101a22cb8) with the access vtable g_unk_7101a874c0.
-struct UnkUseParams_laa030c {
-    void* vtable;
-    ActionInsertRequest request;  // 0x8
-    u32 field_0x38;
-    UnkU64Align4_laa030c field_0x3c;
-    u32 field_0x44;
-
-    UnkUseParams_laa030c()
-        : vtable(reinterpret_cast<char*>(g_unk_7101a22cb8) + 0x10), request(DefaultRequest_laa030c()) {
-        field_0x38 = 3;
-        field_0x3c = 0;
-        field_0x44 = 0;
-        vtable = reinterpret_cast<char*>(g_unk_7101a874c0) + 0x10;
-    }
-};
-static_assert(sizeof(UnkUseParams_laa030c) == 0x48, "layout");
 
 struct UnkPlayerMode_laa030c {
     u8 pad_0x0[0x10];
@@ -187,7 +158,8 @@ void fn_7100aa030c(UnkUsable_laa030c* self) {
     UnkPlayer_laa030c* player = reinterpret_cast<UnkPlayer_laa030c*>(fn_7100dec788(g_unk_7101d47310));
     if (UnkAccessTarget_la70e48* movement = player->movement) {
         fn_71009e8664(movement);
-        UnkUseParams_laa030c params;
+        // CSamusMovementState::CParams (vtable g_unk_7101a22cb8) with the access vtable g_unk_7101a874c0.
+        UnkInteractParams params;
         fn_710031433c(movement, &params);
     }
     self->in_use = true;

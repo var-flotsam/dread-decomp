@@ -6,6 +6,7 @@
 #include "base/math/Matrix44.h"
 #include "game/CYamplotXAIComponent.h"
 #include "game/UnkBox2D.h"
+#include "game/UnkBox3.h"
 #include "game/UnkCollisionRecord.h"
 #include "game/UnkCollisionShape.h"
 #include "game/UnkGameManager.h"
@@ -15,12 +16,6 @@
 #include "types.h"
 
 using base::math::CVector2D;
-using base::math::CVector3D;
-
-struct UnkBox3_l6efe18 {
-    CVector3D min;
-    CVector3D max;
-};
 
 struct UnkBounds_l6efe18 {
     virtual void vf_0x0();
@@ -28,7 +23,7 @@ struct UnkBounds_l6efe18 {
     virtual void vf_0x10();
     virtual void vf_0x18();
     virtual void vf_0x20();
-    virtual UnkBox3_l6efe18 vf_0x28(const void* arg);
+    virtual UnkBox3 vf_0x28(const void* arg);
     u64 field_0x8;
 };
 
@@ -36,7 +31,7 @@ struct UnkBoundsObject_l6efe18 {
     u8 pad_0x0[0x158];
     UnkBounds_l6efe18* field_0x158;
 
-    UnkBox3_l6efe18 Bounds() { return field_0x158->vf_0x28(&field_0x158->field_0x8); }
+    UnkBox3 Bounds() { return field_0x158->vf_0x28(&field_0x158->field_0x8); }
 };
 
 void fn_7100d5e260(UnkCollisionShape* shape, const base::math::Matrix44* xf, const UnkBox2D* box);
@@ -87,9 +82,9 @@ bool fn_71006efe18(UnkYamplotX_l6f0cc4* yamplot) {
     {
         CVector2D lo;
         CVector2D hi;
-        const UnkBox3_l6efe18 first = bounded->Bounds();
+        const UnkBox3 first = bounded->Bounds();
         fn_710007b430(&lo, &first.min);
-        const UnkBox3_l6efe18 second = bounded->Bounds();
+        const UnkBox3 second = bounded->Bounds();
         fn_710007b430(&hi, &second.max);
         box.x0 = lo.x;
         box.y0 = lo.y;

@@ -8,6 +8,7 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"
+#include "base/global/StringPool.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "base/reflection/UnkReflValue.h"
 #include "game/UnkGuiRoot.h"
@@ -19,13 +20,6 @@ using base::reflection::UnkReflValue;
 
 struct UnkGuiMapOwner;
 void* fn_71011ba9dc(UnkGuiMapOwner* self, u64 id);  // src/game/GUI/CGUIManager/CGUIManager_FindById.cpp
-
-struct UnkGuiShapeIdData_b44a3 {
-    u8 pad_0x0[0x10];
-    CRntString text;  // its key (+0x20) is the id's key
-    u8 pad_0x40[0x4];
-    s32 reads;  // 0x44
-};
 
 struct UnkGuiShapeView_b44a3 {
     u8 pad_0x0[0x148];
@@ -48,10 +42,10 @@ UnkReflValue fn_71011d403c(UnkGuiShapeOwner_b44a3* owner, UnkReflValue** source)
     if (id.data == g_empty_str_id.data) {
         has = true;
     } else {
-        auto* d = reinterpret_cast<UnkGuiShapeIdData_b44a3*>(id.data);
-        target->shape = fn_71011ba9dc(reinterpret_cast<UnkGuiMapOwner*>(g_unk_717271e8f8), d->text.key);
+        base::global::StringPoolEntry* d = id.data;  // its string's key is the id's key
+        target->shape = fn_71011ba9dc(reinterpret_cast<UnkGuiMapOwner*>(g_unk_717271e8f8), d->string.key);
         ++d->reads;
-        CRntString_Assign(&target->name, &d->text);
+        CRntString_Assign(&target->name, &d->string);
         has = target->shape != nullptr;
     }
     const base::reflection::CType* type = base::reflection::ValueType<bool>();

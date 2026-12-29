@@ -2,20 +2,14 @@
 // Static initialiser of the unit of CTrainUsableComponent and ETrainDirection.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../game_s7/UnkStaticInitS7.h"
+#include "../../game_s7/UnkStatics_71004d7d80.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/TypeObject.h"
 
 using namespace unk_static_init;
 
 // The original's statics with the class type 0x10 bytes nearer.
-struct UnkStatics_7100a9a600 {
-    HeaderIds ids;
-    StrIdBase field_0x18;
-    StrIdBase field_0x20;
-    u8 pad_0x28[0x8];
-    u8 field_0x30[8];
-};
-extern UnkStatics_7100a9a600 g_unk_7172752d18 __attribute__((visibility("hidden")));
+extern UnkStatics_71004d7d80 g_unk_7172752d18 __attribute__((visibility("hidden")));
 enum class ETrainDirection : s32;
 template <> UnkEnumType base::reflection::TypeObject<ETrainDirection, UnkEnumType>::object asm("g_type_ETrainDirection");
 void fn_710042fd24(UnkEnumType* type, const CStrId& name, void (*factory)(), void* arg);
