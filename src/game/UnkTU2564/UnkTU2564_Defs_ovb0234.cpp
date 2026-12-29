@@ -119,14 +119,14 @@ void fn_7100e72518(UnkIdRegistry_b0234* self, u32 capacity);
 // Copies a name into the string id and adds it to the registry.
 void fn_7100e68cac(CStrId* kind, const CStrId& name) {
     new (kind) CStrId(name);
-    UnkIdRegistry_b0234& registry = KindRegistry_b0234();
+    UnkIdRegistry_b0234& registry = IdRegistry_b0234();
     if (registry.count == registry.capacity)
         fn_7100e72518(&registry, registry.count + registry.step);
     CStrId* slot = &registry.ids[registry.count];
     slot->data = kind->data;
     if (&g_string_pool->empty != slot->data)
         ++slot->data->ref_count;
-    registry.kinds[registry.count] = kind;
+    registry.pointers[registry.count] = kind;
     ++registry.count;
 }
 
