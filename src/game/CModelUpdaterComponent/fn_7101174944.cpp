@@ -8,6 +8,7 @@
 #include "base/reflection/UnkReflValue.h"
 #include "game/CModelUpdaterComponent.h"
 #include "game/UnkModel.h"
+#include "game/UnkModelUpdater_l171a08.h"
 #include "game/UnkTU253.h"
 #include "types.h"
 
@@ -26,7 +27,7 @@ UnkReflValue fn_7101174944(void*, char* obj, UnkReflValue* const* args) {
         name = arg;
     f32 m[16] = {};
     m[0] = m[5] = m[10] = m[15] = 1;
-    UnkModel* c = *reinterpret_cast<UnkModel**>(target + 0x50);
+    UnkModel* c = reinterpret_cast<UnkModelUpdater_l171a08*>(target)->model;
     // The CVector3D is copied bitwise, through integer registers.
     base::math::Vector3 translation;
     if (c && fn_71001c1694(reinterpret_cast<char*>(c->field_0x138), name, m))
@@ -49,7 +50,7 @@ template <class Owner, class Key, class Matrix, bool (*Lookup)(Owner*, const Key
 static inline bool Translation(char* self, const Key* name, u32* out) {
     f32 m[16] = {};
     m[0] = m[5] = m[10] = m[15] = 1;
-    UnkModel* c = *reinterpret_cast<UnkModel**>(self + 0x50);
+    UnkModel* c = reinterpret_cast<UnkModelUpdater_l171a08*>(self)->model;
     if (c && Lookup(reinterpret_cast<Owner*>(c->field_0x138), name, reinterpret_cast<Matrix*>(m))) {
         *reinterpret_cast<base::math::Vector3*>(out) = base::math::Vector3(m[3], m[7], m[11]);
         return true;

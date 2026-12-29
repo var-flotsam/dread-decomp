@@ -13,6 +13,7 @@
 #include "base/reflection.h"
 #include "game/CGameObject.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkScenario_l19fe50.h"
 #include "game/UnkTU0.h"
 #include "game/UnkTU63.h"
 #include "types.h"
@@ -46,45 +47,6 @@ void fn_71000d97fc(UnkKeyedArray_b62a1<UnkMovedStrId_b62a1>* self, u32 capacity)
 // The TERM_AREANAME_ and the AreaNames_ ids by scenario (string ids by string id).
 extern UnkGameManagerIdMap g_unk_7172a0bf10;
 extern UnkGameManagerIdMap g_unk_7172a0bee8;
-
-// A container with a vtable of its own (+0x888).
-struct UnkScenarioTable_l19fe50 {
-    void** vtable;
-    u32 field_0x8;
-    u64 field_0x10;
-    u64 field_0x18;
-    base::IAllocator* allocator;
-    u32 flags;
-};
-
-struct UnkScenario_l19fe50 {
-    void** vtable;
-    u8 pad_0x8[0x8];
-    CStrId sLevelID;
-    CStrId sScenarioID;
-    char field_0x20[0xc8];
-    char field_0xe8[0xc8];
-    char field_0x1b0[0xc8];
-    CRntVector<CStrId> field_0x278;
-    char field_0x2a0[0x70];
-    char field_0x310[0x70];
-    char field_0x380[0x70];
-    bool field_0x3f0;
-    u8 pad_0x3f1[0x7];
-    char navmesh[0x428];  // +0x3f8
-    void* field_0x820;
-    CRntVector<void*> field_0x828;
-    void* field_0x850;
-    char field_0x858[0x30];
-    UnkScenarioTable_l19fe50 field_0x888;
-    char field_0x8b8[0x60];
-    u64 field_0x918;
-    u64 field_0x920;
-    bool field_0x928;
-};
-static_assert(__builtin_offsetof(UnkScenario_l19fe50, field_0x278) == 0x278, "UnkScenario_l19fe50 layout");
-static_assert(__builtin_offsetof(UnkScenario_l19fe50, field_0x820) == 0x820, "UnkScenario_l19fe50 layout");
-static_assert(__builtin_offsetof(UnkScenario_l19fe50, field_0x928) == 0x928, "UnkScenario_l19fe50 layout");
 
 // The two tables' storage: values and keys at the same positions, grown by `step`.
 struct UnkAreaNameTable_l19fe50 {

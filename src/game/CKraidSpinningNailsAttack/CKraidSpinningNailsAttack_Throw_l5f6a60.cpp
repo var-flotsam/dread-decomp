@@ -14,6 +14,7 @@
 #include "game/UnkActionSend.h"
 #include "game/UnkActor.h"
 #include "game/UnkActorPosition.h"
+#include "game/UnkKraidAI_l5f7058.h"
 #include "game/UnkTU2523.h"
 #include "game/UnkTU2729.h"
 #include "game/UnkTU344.h"
@@ -47,11 +48,6 @@ struct UnkKraidName_l5f6a60 {
 
 struct alignas(8) UnkKraidDefType_l5f6a60 {
     u32 id;
-};
-
-struct UnkKraidAI_l5f6a60 : ReflectedObject {
-    u8 pad_0x8[0x1140 - 0x8];
-    s32 phase;  // 0x1140
 };
 
 // One throw: the hand (1 to 4) and the angle.
@@ -92,7 +88,6 @@ struct UnkProjectileMovement;
 void fn_7100ac397c(UnkProjectileMovement3_b46a3* self, UnkWeakTarget* target);
 void fn_7100ac64cc(UnkProjectileMovement* self);
 
-struct UnkKraidAI_l5f7058;
 
 struct UnkKraidNailsAttack_l5f6a60 {
     u8 pad_0x0[0x8];
@@ -137,8 +132,8 @@ static inline bool ThrowIds(s32 kind, u64& track, u64& point, u64& action) {
 void fn_71005f6a60(UnkKraidNailsAttack_l5f6a60* self) {
     u64 launch_point = ~0ull;
     ReflectedObject* ai = static_cast<ReflectedObject*>(self->owner->field_0x240);
-    UnkKraidAI_l5f6a60* kraid = ai && fn_710009d50c(ai->refl_GetDynamicClass(), fn_71005fac74())
-                                    ? static_cast<UnkKraidAI_l5f6a60*>(ai)
+    UnkKraidAI_l5f7058* kraid = ai && fn_710009d50c(ai->refl_GetDynamicClass(), fn_71005fac74())
+                                    ? static_cast<UnkKraidAI_l5f7058*>(ai)
                                     : nullptr;
 
     u64 action;
@@ -195,7 +190,7 @@ void fn_71005f6a60(UnkKraidNailsAttack_l5f6a60* self) {
     UnkActorPosition target = fn_7100d7b7a8(fn_7100d7c990(self->owner));
     if (kraid && kraid->phase == 1) {
         // In the second phase, a point just ahead of Kraid's own.
-        base::math::Vector3 point = fn_71005fd8c0(reinterpret_cast<UnkKraidAI_l5f7058*>(kraid));
+        base::math::Vector3 point = fn_71005fd8c0(kraid);
         target.y = point.y;
         target.z = point.z;
         target.x = point.x + 100.0f;

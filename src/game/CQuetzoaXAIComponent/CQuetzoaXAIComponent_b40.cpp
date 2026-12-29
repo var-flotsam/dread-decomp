@@ -9,29 +9,13 @@
 #include "game/CQuetzoaAIComponent.h"
 #include "game/CQuetzoaXAIComponent.h"
 #include "game/UnkQuetzoaAI.h"
+#include "game/UnkQuetzoaXAI_ovb0134.h"
 #include "game/UnkTU341.h"
 #include "types.h"
 
 void fn_710063d620(void* member);
 
-struct UnkQuetzoaXAIComponent : UnkQuetzoaAI_l649b44 {
-    u8 pad_0x14b20[8];
-    u8 field_0x14b28[0x60];
-    void** field_0x14b88;
-    u64 field_0x14b90;
-    u64 field_0x14b98;
-    u32 field_0x14ba0;
-    bool field_0x14ba4;
-    u32 field_0x14ba8;
-    base::IAllocator* field_0x14bb0;
-    u32 field_0x14bb8;
-    u64 field_0x14bc0;
-    u8 pad_0x14bc8[8];
-    u64 field_0x14bd0[6];
-    u8 pad_0x14c00[8];
-    void** field_0x14c08;
-    u64 field_0x14c10[3];
-};
+struct UnkQuetzoaXAIComponent : UnkQuetzoaXAI_ovb0134 {};
 
 void fn_7100640918(UnkQuetzoaXAIComponent* self) {
     fn_7100649b44(self);

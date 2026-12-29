@@ -12,6 +12,7 @@
 #include "game/UnkGameManager.h"
 #include "game/UnkItemProperties.h"
 #include "base/UnkCountedArray.h"
+#include "game/UnkRushLevelTime.h"
 #include "game/UnkTU2544.h"
 #include "game/UnkTU2553.h"
 #include "game/UnkTU2566.h"
@@ -153,12 +154,6 @@ struct UnkRushRecord_dcc404 {
     s32 field_0xa4;
 };
 
-struct UnkRushLevelTime_dcc404 {
-    f32 time;
-    f32 field_0x4;
-    f32 field_0x8;
-};
-
 struct UnkRushStart_dcc404 {
     void** vtable;
     UnkSmMachine_dcc404 machine;  // 0x8
@@ -176,7 +171,7 @@ struct UnkRushStart_dcc404 {
     CRntVector<UnkRushItem_dcc404> items;  // 0xd8
     u32 level;                             // 0x100
     u8 pad_0x104[0x998 - 0x104];
-    UnkRushLevelTime_dcc404 levels[13];  // 0x998
+    UnkRushLevelTime levels[13];  // 0x998
     u8 pad_0xa34[4];
     f64 time;  // 0xa38
     u8 pad_0xa40[0xa68 - 0xa40];

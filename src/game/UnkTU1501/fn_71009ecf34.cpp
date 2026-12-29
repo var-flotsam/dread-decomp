@@ -6,6 +6,7 @@
 #include "game/CAbilitySpeedBooster.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkSamusInputMovement.h"
+#include "game/UnkSlomoFlags.h"
 #include "game/UnkTU2553.h"
 #include "game/UnkTU2689.h"
 #include "game/UnkTU437.h"
@@ -30,8 +31,8 @@ void fn_71009ecf34(UnkSamusInputMovement* self, UnkSamusInputSample* out, bool s
             out->x = TunableAt(g_tunable_ability_speed_booster, 0x30) * out->x;
     }
     UnkGameManager* manager = g_unk_7101d47310;
-    const u8* bytes = reinterpret_cast<const u8*>(manager);
-    if ((manager->field_0xc8 != 0 || manager->field_0x10c) && bytes[0xc4] && !bytes[0xc6]) {
+    const UnkSlomoFlags* slomo = reinterpret_cast<const UnkSlomoFlags*>(&manager->field_0xc4);
+    if ((manager->field_0xc8 != 0 || manager->field_0x10c) && slomo->enabled && !slomo->paused) {
         out->y.value = TunableAt(g_tunable_player_movement, 0x2c) * out->y.value;
         out->x = fn_71010d6858() * out->x;
     }

@@ -3,6 +3,7 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkCloneHelpers.h"
 #include "game/UnkActor.h"
+#include "game/UnkSteamJetComponent_l898fbc.h"
 #include "reflected/CActorComponent.h"
 #include "types.h"
 
@@ -11,7 +12,7 @@ using base::UnkStrIdMember;
 void fn_7100890754(char* member, base::UnkStrIdMember* id);
 
 void fn_71008996ec(char* self) {
-    char* m = self + 0x1b8;
+    char* m = reinterpret_cast<char*>(reinterpret_cast<UnkSteamJetComponent_l898fbc*>(self)->ids);
     base::global::StringPoolEntry* d =
         *reinterpret_cast<base::global::StringPoolEntry* const*>(
             reinterpret_cast<UnkActor*>(reinterpret_cast<CActorComponent*>(self)->owner)->field_0x30);

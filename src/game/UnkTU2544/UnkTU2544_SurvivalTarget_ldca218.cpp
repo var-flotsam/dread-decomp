@@ -7,6 +7,7 @@
 #include "game/CAutsharpAIComponent.h"
 #include "game/CBossAIComponent.h"
 #include "game/CTeamManager/CTunableTeamManager.h"
+#include "game/GameLinkVector.h"
 #include "game/UnkBufferStringPool.h"
 #include "game/UnkManager_71726af468.h"
 #include "game/UnkTU2547.h"
@@ -23,6 +24,11 @@ struct UnkSurvivalState_ca218 {
 struct UnkSurvivalObject_ca218 {
     u8 pad_0x0[0x1b8];
     UnkSurvivalState_ca218* field_0x1b8;
+};
+
+struct UnkCentralUnit_ca218 {
+    u8 pad_0x0[0x438];
+    CGameLink<CEntity> wpCentralUnitAI;
 };
 
 struct UnkTeamTargets_ca218 {
@@ -93,7 +99,8 @@ UnkSurvivalObject_ca218* fn_7100dca218(UnkSurvivalConfig_ca218* self) {
             if (!unit)
                 return nullptr;
             UnkTeamTargets_ca218** link = reinterpret_cast<UnkTeamTargets_ca218**>(
-                fn_71003b0c4c(reinterpret_cast<UnkZiplineLink_b49*>(reinterpret_cast<char*>(unit) + 0x438)));
+                fn_71003b0c4c(reinterpret_cast<UnkZiplineLink_b49*>(
+                    &reinterpret_cast<UnkCentralUnit_ca218*>(unit)->wpCentralUnitAI)));
             if (!*link)
                 return nullptr;
             object = (*link)->field_0x10;

@@ -14,6 +14,7 @@
 #include "game/CCameraComponent.h"
 #include "game/CLiquidSimulationComponent.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkGameManagerMembers.h"
 #include "game/UnkRenderManager.h"
 #include "game/UnkTU0.h"
 #include "game/UnkTU23.h"
@@ -111,11 +112,8 @@ struct UnkGameManagerRestartView {
     CFilePathStrId field_0x610;
     u8 pad_0x618[0x8];
     const char* field_0x620;
-    u8 pad_0x628[0xa50];
-    u8 field_0x1078[1];
 };
 static_assert(__builtin_offsetof(UnkGameManagerRestartView, field_0x610) == 0x610, "layout");
-static_assert(__builtin_offsetof(UnkGameManagerRestartView, field_0x1078) == 0x1078, "layout");
 
 template <class T>
 static inline T* Instance(T*& slot, u64 size, void (*construct)(T*)) {
@@ -160,8 +158,8 @@ void fn_7100defe10(UnkGameManager* self) {
     fn_7100108030(reinterpret_cast<UnkSoundSystem_b65a1*>(g_unk_7101d4d820), true, false);
     fn_7100073f48(Instance(g_unk_7101d47348, 0x2210, fn_71000733e4), 0, 0);
     fn_7101196bf4(static_cast<UnkOwner_b0188*>(g_unk_7101d47330), true);
-    fn_710105383c(view->field_0x1078);
-    fn_7101053968(view->field_0x1078, &g_unk_710164bdb4, &g_unk_710164bdb4, 0.0f, 0.0f, 0.0f);
+    fn_710105383c(reinterpret_cast<UnkGameManagerMembers*>(self)->field_0x1078);
+    fn_7101053968(reinterpret_cast<UnkGameManagerMembers*>(self)->field_0x1078, &g_unk_710164bdb4, &g_unk_710164bdb4, 0.0f, 0.0f, 0.0f);
     CSubAreaManager_Reset(static_cast<CSubAreaManager*>(Instance(reinterpret_cast<void*&>(g_unk_7101d47360), 0xae8,
                                                          fn_7100ee1f34)));
     if (UnkGameManagerCameraEntity* target = fn_7100decab0(self))

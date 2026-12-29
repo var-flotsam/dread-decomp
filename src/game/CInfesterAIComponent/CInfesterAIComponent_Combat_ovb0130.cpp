@@ -12,6 +12,7 @@
 #include "game/CFrozenComponent.h"
 #include "game/CInfesterAIComponent.h"
 #include "game/UnkActor.h"
+#include "game/UnkInfesterAI2_ovb0130.h"
 #include "game/UnkTUProperty.h"
 #include "game/behaviortree/CBehavior.h"
 #include "types.h"
@@ -73,23 +74,6 @@ bool fn_71005cbcb4(UnkInfesterAI_ovb0130* self) {
 }
 
 using base::global::CStrId;
-
-struct UnkInfesterOwner2_ovb0130 {
-    u8 pad_0x0[0x2c8];
-    void* field_0x2c8;
-};
-
-struct UnkInfesterAI2_ovb0130 {
-    u8 pad_0x0[0x30];
-    UnkInfesterOwner2_ovb0130* owner;  // 0x30
-    u8 pad_0x38[0x1260 - 0x38];
-    CBlackboard blackboard;  // 0x1260
-    u8 pad_0x1260[0x146d4 - 0x1260 - sizeof(CBlackboard)];
-    f32 combat_time;  // 0x146d4
-    f32 timer;        // 0x146d8
-    bool field_0x146dc;
-};
-static_assert(__builtin_offsetof(UnkInfesterAI2_ovb0130, combat_time) == 0x146d4, "layout");
 
 // Stores `value` under `name` in the blackboard section g_unk_71726b7cb8 names (unless the blackboard
 // is locked).

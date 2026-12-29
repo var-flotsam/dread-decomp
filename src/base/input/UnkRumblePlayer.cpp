@@ -4,6 +4,7 @@
 // connections. Holds fn_7100070a28 (the per-frame update).
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/input/UnkHidVibration.h"
+#include "base/input/UnkRumbleModulations.h"
 #include "types.h"
 
 #ifdef NNSDK
@@ -24,14 +25,6 @@ struct VibrationFileInfo {
 #else
 #include <nn/hid.h>
 #endif
-
-// A modulation as the connections take it: the low and high bands' amplitude and frequency.
-struct UnkVibrationModulation {
-    f32 amplitude_low;
-    f32 frequency_low;
-    f32 amplitude_high;
-    f32 frequency_high;
-};
 
 struct UnkRumblePlayer : nn::hid::VibrationPlayer {
     nn::hid::VibrationNodeConnection connection_0xf0;
@@ -61,8 +54,8 @@ struct UnkRumblePlayer : nn::hid::VibrationPlayer {
 static_assert(__builtin_offsetof(UnkRumblePlayer, field_0x1a8) == 0x1a8, "UnkRumblePlayer placeholder layout");
 
 // The two modulations, kept at +0xd0 and +0xe0 inside the SDK player's storage.
-static inline UnkVibrationModulation* Modulations(UnkRumblePlayer* self) {
-    return reinterpret_cast<UnkVibrationModulation*>(reinterpret_cast<u8*>(self) + 0xd0);
+static inline UnkRumbleModulation* Modulations(UnkRumblePlayer* self) {
+    return reinterpret_cast<UnkRumbleModulations*>(self)->modulation;
 }
 
 // The sampling step before the modulations are handed on (its second argument passed through).
@@ -71,7 +64,7 @@ void fn_7100070c40(UnkRumblePlayer* self, void* arg, f32 scale);
 // Whether two strengths are within 1e-5 of each other.
 static inline bool Near(f32 a, f32 b) { return a + 1e-5f >= b && a - 1e-5f <= b; }
 
-static inline const nn::hid::VibrationModulation& AsModulation(const UnkVibrationModulation& m) {
+static inline const nn::hid::VibrationModulation& AsModulation(const UnkRumbleModulation& m) {
     return reinterpret_cast<const nn::hid::VibrationModulation&>(m);
 }
 
@@ -108,7 +101,7 @@ void fn_7100070a28(UnkRumblePlayer* self, void* arg, f32 dt, f32 scale) {
     }
     {
         if (self->dirty) {
-            UnkVibrationModulation* m = Modulations(self);
+            UnkRumbleModulation* m = Modulations(self);
             f32 g = self->gain * scale * self->current;
             f32 f = self->frequency;
             m[0].frequency_high = f;

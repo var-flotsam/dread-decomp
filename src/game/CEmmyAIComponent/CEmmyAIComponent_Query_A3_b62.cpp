@@ -5,35 +5,13 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/reflection/UnkClassGetters.h"
 #include "game/UnkAnimationComponent.h"
+#include "game/UnkEmmyAI_l554f18.h"
 #include "game/UnkTU39.h"
 #include "game/UnkTU811.h"
 #include "types.h"
 
 struct UnkEmmyAIView;
 struct UnkEmmyAIComponent_b46a1;
-
-struct UnkEmmyOwner2_b62a3 {
-    u8 pad_0x0[0x220];
-    UnkAnimationComponent* animation;
-};
-
-struct UnkEmmyAI2_b62a3 {
-    u8 pad_0x0[0x30];
-    UnkEmmyOwner2_b62a3* owner;
-    u8 pad_0x38[0x149b0 - 0x38];
-    // The tunable values.
-    f32 field_0x149b0;
-    u8 pad_0x149b4[0x14a20 - 0x149b4];
-    f32 field_0x14a20;
-    u8 pad_0x14a24[0x14a90 - 0x14a24];
-    f32 field_0x14a90;
-    u8 pad_0x14a94[0x14b00 - 0x14a94];
-    f32 field_0x14b00;
-    u8 pad_0x14b04[0x14c14 - 0x14b04];
-    bool field_0x14c14;
-    u8 pad_0x14c15[0x29350 - 0x14c15];
-    u8 field_0x29350[1];
-};
 
 bool fn_710054aa5c(UnkEmmyAI2_b62a3* self) {
     if (!self->field_0x14c14)

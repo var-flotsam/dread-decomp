@@ -4,6 +4,7 @@
 // (0x120 for fn_71001fb1b8, 0x35a for fn_710020dd40).
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "engine/scene/UnkToggle.h"
+#include "engine/scene/UnkToggleTarget_710020db44.h"
 #include "types.h"
 
 template <u32 Offset>
@@ -15,7 +16,7 @@ static inline void SetShown(UnkToggle* self, bool on) {
         fn_71001eef58(owner, self, on && self->flag_0xf9);
     char* target = reinterpret_cast<char*>(self->src_0x108);
     target[Offset] = on;
-    target[0x70] = on;
+    reinterpret_cast<UnkToggleTarget_710020db44*>(target)->field_0x70 = on;
 }
 
 void fn_71001fb1b8(UnkToggle* self, bool on) {

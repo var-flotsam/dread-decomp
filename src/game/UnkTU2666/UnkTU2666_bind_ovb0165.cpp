@@ -11,6 +11,7 @@
 #include "game/CDroppableLifeComponent.h"
 #include "game/CLifeComponent.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkGameManagerMembers.h"
 #include "game/UnkManager_71726af468.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkReflCast.h"
@@ -70,12 +71,6 @@ static inline UnkAiMgr_b0165* AiMgr_b0165() {
     return reinterpret_cast<UnkAiMgr_b0165*>(m);
 }
 
-struct UnkEntityNode_b0165 {
-    void* field_0x0;
-    UnkEntity_b0165* entity;
-    UnkEntityNode_b0165* next;
-};
-
 // The boss AI component's owner of a sub-object (+0x10) with a phase counter (+0x1140).
 struct UnkBossAi_b0165 {
     void** vtable;
@@ -122,10 +117,9 @@ s32 KillCurrentBoss(lua_State* L) {
         return 0;
     if (fn_7100da9254(reinterpret_cast<UnkManager_71726af468*>(AiMgr_b0165())))
         return 0;
-    for (UnkEntityNode_b0165* node = *reinterpret_cast<UnkEntityNode_b0165**>(
-             reinterpret_cast<char*>(g_unk_7101d47310) + 0x2638);
+    for (UnkGameManagerEntityNode* node = reinterpret_cast<UnkGameManagerMembers*>(g_unk_7101d47310)->entities;
          node; node = node->next) {
-        UnkEntity_b0165* entity = node->entity;
+        UnkEntity_b0165* entity = static_cast<UnkEntity_b0165*>(node->entity);
         if (UnkBossAi_b0165* boss = static_cast<UnkBossAi_b0165*>(fn_7100362248(entity))) {
             base::reflection::ReflectedObject* part = boss->field_0x10;
             if (part && fn_710009d50c(part->refl_GetDynamicClass(), fn_71004186ec())) {

@@ -5,6 +5,7 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/reflection/ReflectedAttributes.h"
 #include "game/CCooldownXBossAttack.h"
+#include "game/UnkCooldownXBossAttackData.h"
 #include "game/UnkTimelineCalls.h"
 #include "types.h"
 
@@ -24,14 +25,9 @@ struct UnkCooldownOwner_ovb0118 {
     UnkTimelineComponent* timeline;  // 0x2e8
 };
 
-struct UnkCooldownAttack_ovb0118 {
-    u8 pad_0x0[0x8];
-    UnkCooldownOwner_ovb0118* owner;  // 0x8
-    u8 pad_0x10[0x18];
-    UnkCooldownAttackDef_ovb0118* def;  // 0x28
-    u8 pad_0x30[0x30];
-    bool active;  // 0x60
-};
+static inline UnkTimelineComponent* Timeline(UnkCooldownXBossAttackData* attack) {
+    return reinterpret_cast<UnkCooldownOwner_ovb0118*>(attack->owner)->timeline;
+}
 
 // Sets the track's timeline id to the mask of all timeline layers.
 static inline void SetTrack(UnkTimelineComponent* timeline, u64 track) {
@@ -45,17 +41,17 @@ static inline void SetTrack(UnkTimelineComponent* timeline, u64 track) {
 struct UnkLaserBite_b59;
 
 void fn_71004c1e08(UnkLaserBite_b59* attack) {
-    UnkCooldownAttack_ovb0118* self = reinterpret_cast<UnkCooldownAttack_ovb0118*>(attack);
+    UnkCooldownXBossAttackData* self = reinterpret_cast<UnkCooldownXBossAttackData*>(attack);
     if (!self->active)
         return;
     self->active = false;
-    SetTrack(self->owner->timeline, self->def->end_track->id);
+    SetTrack(Timeline(self), self->def->end_track->id);
 }
 
 void CCooldownXBossAttack_ActivateStartLavaTL(UnkLaserBite_b59* attack) {
-    UnkCooldownAttack_ovb0118* self = reinterpret_cast<UnkCooldownAttack_ovb0118*>(attack);
+    UnkCooldownXBossAttackData* self = reinterpret_cast<UnkCooldownXBossAttackData*>(attack);
     if (self->active)
         return;
     self->active = true;
-    SetTrack(self->owner->timeline, self->def->start_track->id);
+    SetTrack(Timeline(self), self->def->start_track->id);
 }

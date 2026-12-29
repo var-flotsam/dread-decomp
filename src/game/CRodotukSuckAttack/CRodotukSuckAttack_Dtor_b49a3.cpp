@@ -6,23 +6,11 @@
 #include "base/global/CRntVector.h"
 #include "../../game_5821e4/CAttackDtor.h"
 #include "game/CRodotukSuckAttack.h"
+#include "game/UnkRodotukSuckAttack.h"
 #include "game/logic/collision/CPolygonCollectionShape.h"
 #include "game_s2/WeakHandle.h"
 #include "types.h"
 #include "base/UnkVtableList.h"
-
-struct UnkRefNode_b49a3 {
-    UnkRefObject* ref;
-    UnkRefNode_b49a3* next;
-};
-
-struct UnkRodotukSuckAttack_b49a3 {
-    void** vtable;
-    u8 pad_0x8[0x20];
-    base::UnkVtableList<UnkRefNode_b49a3> list;  // 0x28
-    u8 pad_0x58[0x18];
-    u8 field_0x70[0x8];
-};
 
 static inline void Destroy_b49a3(UnkRodotukSuckAttack_b49a3* self) {
     self->vtable = g_unk_7101a5da10 + 2;

@@ -408,7 +408,7 @@ void fn_7100e94608(UnkMmLookup_b0199* self, UnkNoArg, UnkMmSrc_b0199* src, u8* d
         icons->count = state;
     }
     u64 v = fn_7100ea1b94(self, src->field_0x28);
-    __builtin_memcpy(dst + 0x3c, &v, 8);
+    icons->items()[0].field_0x38 = reinterpret_cast<UnkMinimapNodeIcon*>(v);
     if (state <= 1) {
         fn_7100eb7680(&icons->items()[1]);
         icons->count = 2;
@@ -421,7 +421,7 @@ void fn_7100e94608(UnkMmLookup_b0199* self, UnkNoArg, UnkMmSrc_b0199* src, u8* d
         UnkMmRecord2_b0199* it = t->Find(g_unk_71727c8110);
         result = it == t->records + t->count ? nullptr : (u8*)it;
     }
-    __builtin_memcpy(dst + 0x5b4, &result, 8);
+    icons->items()[1].field_0x38 = reinterpret_cast<UnkMinimapNodeIcon*>(result);
 }
 
 // ---- fn_7100e98228 ----

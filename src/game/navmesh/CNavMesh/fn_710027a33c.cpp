@@ -24,13 +24,18 @@ struct UnkNavMeshCellArray {
     bool grow;
 };
 
+struct UnkNavMesh_710027a33c {
+    u8 pad_0x0[0x290];
+    UnkNavMeshCellArray field_0x290;
+};
+
 // The reserve, declared as src/game/navmesh/CNavMesh.cpp does (its cells by their load layout).
 struct UnkNavLoadCell;
 
 // NON_MATCHING(minor): same behaviour; the original counts the new cells down from (key - count) + 1,
 // ours counts a negated counter up to zero (92%).
 UnkNavMeshCell* fn_710027a33c(UnkNavMesh* mesh, u16 key) {
-    auto* cells = reinterpret_cast<UnkNavMeshCellArray*>(reinterpret_cast<char*>(mesh) + 0x290);
+    auto* cells = &reinterpret_cast<UnkNavMesh_710027a33c*>(mesh)->field_0x290;
     if (cells->grow) {
         u32 index = key;
         if (cells->count <= index) {

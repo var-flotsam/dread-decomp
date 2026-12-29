@@ -9,15 +9,11 @@
 #include "base/reflection/UnkReflCast.h"
 #include "game/UnkBossCameraCtrl.h"
 #include "game/UnkCameraCtrl.h"
+#include "game/UnkCommanderAI_l42c1f0.h"
 #include "game/UnkGameManager.h"
 #include "types.h"
 
 using base::reflection::CClass;
-
-struct UnkObject_7100430830 {
-    void** vtable;
-    const CClass* vf_0x0() { return reinterpret_cast<const CClass* (*)(UnkObject_7100430830*)>(vtable[0])(this); }
-};
 
 static_assert(sizeof(UnkCameraCtrl) == 0x28, "UnkCameraCtrl placeholder layout");
 
@@ -25,7 +21,7 @@ struct UnkOwner_430830 {
     u8 pad_0x0[0x38];
     u8 field_0x38[1];
     u8 pad_0x39[0x207];
-    UnkObject_7100430830* field_0x240;
+    UnkCommanderAI_l42c1f0* field_0x240;
 };
 
 struct UnkSelf_7100430830 {
@@ -53,12 +49,12 @@ void fn_7100430830(UnkSelf_7100430830* self, UnkBox_430830* box) {
         return;
     if (!fn_710009d50c(camera->vf_0x0(), fn_710074eca8()))
         return;
-    UnkObject_7100430830* component = self->field_0x8->field_0x240;
+    UnkCommanderAI_l42c1f0* component = self->field_0x8->field_0x240;
     if (!component)
         return;
     if (!fn_710009d50c(component->vf_0x0(), fn_710044e708()))
         return;
-    f32* region = reinterpret_cast<f32*>(reinterpret_cast<u64>(component) + 0x15d1c);
+    f32* region = component->area;
     static_cast<UnkBossCameraCtrl*>(camera)->field_0x344 = 3.0f;
     f32 low = region[0];
     f32 high = region[1];

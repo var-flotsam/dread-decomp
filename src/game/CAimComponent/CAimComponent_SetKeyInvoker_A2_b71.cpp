@@ -5,6 +5,7 @@
 #include "base/reflection/ReflectedAttributes.h"
 #include "base/reflection/UnkReflTypedPtr.h"
 #include "base/reflection/UnkReflValue.h"
+#include "game/UnkAimKeyListOwner.h"
 #include "game/UnkGuiRoot.h"
 #include "types.h"
 
@@ -14,11 +15,11 @@ using base::reflection::refl_ArgValue;
 using base::reflection::refl_EmptyValue;
 
 UnkReflValue CAimComponent_InvokeForceAimPressed(void* data, void* object, base::reflection::FunctionArguments* args) {
-    char* target = static_cast<char*>(static_cast<base::reflection::UnkReflTypedPtr*>(object)->ptr);
+    auto* target = static_cast<UnkAimKeyListOwner*>(static_cast<base::reflection::UnkReflTypedPtr*>(object)->ptr);
     UnkReflValue* arg = args->values;
     bool on = *refl_ArgValue<bool>(&arg[0]);
     CStrId* key = arg[1].type ? const_cast<CStrId*>(refl_ArgValue<CStrId>(&arg[1])) : nullptr;
-    UnkGuiKeyList* list = reinterpret_cast<UnkGuiKeyList*>(target + 0x6e8);
+    UnkGuiKeyList* list = &target->list_0x6e8;
     if (on)
         fn_710002fd10(list, key);
     else

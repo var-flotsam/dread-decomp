@@ -8,6 +8,7 @@
 #include "game/CCameraCtrl.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkGameManagerIdTable.h"
+#include "game/UnkGameManagerMembers.h"
 #include "game/UnkTU131.h"
 #include "game/UnkTU244.h"
 #include "game/UnkTU39.h"
@@ -98,11 +99,6 @@ struct UnkSceneCam_l0e3af0 {
 };
 static_assert(__builtin_offsetof(UnkSceneCam_l0e3af0, params) == 0x130, "layout");
 
-// The game manager's time scale, which its header does not have.
-struct UnkTimeScaled_l0e3af0 {
-    u8 pad_0x0[0x6a4];
-    f32 time_scale;  // 0x6a4
-};
 
 using CtrlList = base::LinkedList<CCameraCtrl*>;
 using FXList = base::LinkedList<CCameraFX*>;
@@ -172,7 +168,7 @@ void fn_71010e3af0(CCameraComponent* self, f32 dt) {
         }
     }
     if (self->bIgnoreSlomo)
-        dt /= reinterpret_cast<const UnkTimeScaled_l0e3af0*>(g_unk_7101d47310)->time_scale;
+        dt /= reinterpret_cast<const UnkGameManagerMembers*>(g_unk_7101d47310)->time_scale;
     if (!self->camera)
         return;
 

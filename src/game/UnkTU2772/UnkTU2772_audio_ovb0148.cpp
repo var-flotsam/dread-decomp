@@ -4,6 +4,7 @@
 #include "base/global/CFilePathStrId.h"
 #include "game/UnkAtkEntryIndex_b0148.h"
 #include "game/UnkAtkListLink_b0148.h"
+#include "game/UnkAtkSlot_b0148.h"
 #include "game/UnkTU2772.h"
 #include "game/UnkTU99.h"
 #include "types.h"
@@ -141,7 +142,7 @@ void fn_7101215088(UnkAtkMgr_b0148* self) {
         return;
     fn_71012392d0(AtkLock());
     for (UnkAtkListLink_b0148* node = self->list.next; node != &self->list; node = node->next)
-        fn_7101236af4(reinterpret_cast<u8*>(node) - 0x40);
+        fn_7101236af4(AtkSlotOf(node));
     fn_71012392e0(AtkLock());
     fn_7101236af4(self->field_0x558);
 }
@@ -163,7 +164,7 @@ static inline u8* SlotOrNode(UnkAtkSlotMgr_b0148* self, s32 idx) {
             while (true) {
                 if (--n == 0) {
                     useSlot = false;
-                    result = reinterpret_cast<u8*>(node) - 0x40;
+                    result = reinterpret_cast<u8*>(AtkSlotOf(node));
                     break;
                 }
                 node = node->next;
@@ -434,7 +435,8 @@ void fn_710122b9c0(UnkAtkPoolItem_b0148* item, u32 mode, s32 arg);
 void* fn_710120f310(void* object);
 
 static inline UnkAtkPoolItem_b0148* PoolItemOf(UnkAtkListLink_b0148* link) {
-    return reinterpret_cast<UnkAtkPoolItem_b0148*>(reinterpret_cast<u8*>(link) - 0x3d8);
+    return reinterpret_cast<UnkAtkPoolItem_b0148*>(reinterpret_cast<u8*>(link) -
+                                                   __builtin_offsetof(UnkAtkPoolItem_b0148, node));
 }
 
 void fn_710122caec(UnkAtkPoolOwner_b0148* self, s32 arg) {
@@ -525,7 +527,8 @@ void fn_710122ce20(UnkAtkChannel_b0148* channel);
 void fn_710122cca8(UnkAtkChannel_b0148* channel);
 
 static inline UnkAtkChannel_b0148* ChannelOf(UnkAtkListLink_b0148* link) {
-    return reinterpret_cast<UnkAtkChannel_b0148*>(reinterpret_cast<u8*>(link) - 0x288);
+    return reinterpret_cast<UnkAtkChannel_b0148*>(reinterpret_cast<u8*>(link) -
+                                                  __builtin_offsetof(UnkAtkChannel_b0148, link));
 }
 
 void fn_710122ef60(UnkAtkChannelSet_b0148* self) {

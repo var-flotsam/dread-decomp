@@ -10,7 +10,7 @@
 #include "game/UnkActor.h"
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkMotionRule.h"
-#include "game/UnkShakernautFacing_l6a6eac.h"
+#include "game/UnkShakernautAI_l6a6eac.h"
 #include "game/UnkStruct_71007142e8.h"
 #include "game/UnkTU1141.h"
 #include "game/UnkTU1728.h"
@@ -22,11 +22,6 @@
 using base::global::CStrId;
 using base::math::Vector3;
 using base::reflection::ReflectedObject;
-
-struct UnkShakernautAI_l6a6eac : ReflectedObject {
-    u8 pad_0x8[0x14810 - 0x8];
-    UnkShakernautFacing_l6a6eac facing;  // 0x14810
-};
 
 struct UnkShakernautAttack_l6a6eac {
     u8 pad_0x0[0x8];
@@ -55,7 +50,7 @@ const CStrId* fn_71006a6eac(UnkShakernautAttack_l6a6eac* self) {
     CStrId id(*fn_7101177ae8(static_cast<UnkAnimationComponent*>(self->owner->field_0x220),
                              0xf4061ff25a2163d6));
     UnkShakernautAI_l6a6eac* ai = ShakernautAI(static_cast<ReflectedObject*>(self->owner->field_0x240));
-    const UnkShakernautFacing_l6a6eac& facing = ai->facing;
+    const base::math::CVector2D& facing = ai->facing;
     if (id == g_unk_7172705ce8)
         return facing.x + facing.y * 0.0f > 0.0f ? &g_unk_7172705c70[0] : &g_unk_7172705c70[1];
 

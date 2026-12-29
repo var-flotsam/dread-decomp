@@ -4,6 +4,7 @@
 // resolves.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkDestructors.h"
+#include "game/UnkGfxFrameSource.h"
 #include "game/UnkSubAreaGuiCache.h"
 #include "base/reflection/UnkReflValue.h"
 #include "game/UnkTU0.h"
@@ -84,14 +85,13 @@ bool fn_710119d9b8(UnkSubAreaGuiCache* cache, const base::UnkStrIdMember* id, bo
     return true;
 }
 
-struct UnkGfxFrameSource;
 struct UnkStruct_71002334fc;
 struct UnkStruct_7100233684;
 
 // An actor slot of a cached entry (0x18 bytes): the actor, the frame it was handed out in, in use.
 struct UnkGuiActorSlot_b52 {
     void* actor;
-    s32 frame;
+    f32 frame;
     bool in_use;
     u8 pad_0xd[0xb];
 };
@@ -141,7 +141,7 @@ void* fn_710119db5c(UnkSubAreaGuiCache* cache, const base::UnkStrIdMember* id) {
         return nullptr;
     node->in_use_count = count - 1;
     void* actor = slot->actor;
-    slot->frame = *reinterpret_cast<const s32*>(reinterpret_cast<const u8*>(g_unk_7101d47328) + 0x2c);
+    slot->frame = g_unk_7101d47328->field_0x2c;
     slot->in_use = false;
     fn_710023272c(actor);
     fn_71002334fc(static_cast<UnkStruct_71002334fc*>(actor), true);

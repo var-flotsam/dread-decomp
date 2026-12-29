@@ -36,6 +36,7 @@
 #include "game/UnkItemProperties.h"
 #include "game/UnkMatrix44_7100078c9c.h"
 #include "game/UnkMode_b152.h"
+#include "game/UnkModelUpdater_l171a08.h"
 #include "game/UnkMove_b152.h"
 #include "game/UnkProbeResult.h"
 #include "game/UnkSamusSettings.h"
@@ -256,7 +257,7 @@ void fn_71009e11c0(UnkMove_b152* self, const void* arg) {
     UnkActor* actor = self->actor;
     f32 x = actor->field_0x44, y = actor->field_0x54, z = actor->field_0x64;
     CVector3D pos = {x, y, z};
-    f32 radius = *reinterpret_cast<f32*>(static_cast<char*>(actor->field_0x228) + 0x60);
+    f32 radius = static_cast<UnkModelUpdater_l171a08*>(actor->field_0x228)->height;
     if (!fn_71010d15d0(reinterpret_cast<char*>(self), &pos, &result, radius))
         return;
     if (self->field_0xf9)
@@ -316,7 +317,7 @@ void fn_71009e51dc(UnkMove_b152* self, void* a1, void* a2, UnkInput_b152* input)
     if (void* obj = self->actor->field_0x2e0)
         fn_71002fdf5c(obj, input);
     CallVf<void>(self->mode, 0x90, a1, a2, input);
-    UnkEntry48_b152* entries = reinterpret_cast<UnkEntry48_b152*>(reinterpret_cast<u8*>(self) + 0x23dc);
+    UnkEntry48_b152* entries = reinterpret_cast<UnkEntry48_b152*>(self->field_0x23dc);
     for (u64 i = 0; i < self->field_0x23d8; ++i) {
         ReleaseRef_b152(entries[i].field_0x8);
         ReleaseRef_b152(entries[i].field_0x0);

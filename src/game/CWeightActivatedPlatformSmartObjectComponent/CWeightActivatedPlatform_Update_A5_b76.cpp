@@ -288,11 +288,11 @@ void fn_7100a09948(UnkPlatformSelf_A5_b76* self) {
     if (void* part = self->entity->part)
         fn_7100861fc8(part, false);
     base::DeferredSet<void>** slot = &self->watch;
-    char* manager = reinterpret_cast<char*>(g_unk_7101d47310);
+    UnkGameManager* manager = g_unk_7101d47310;
     if (*slot) {
         fn_71004f3ea4(*slot, slot);
         *slot = nullptr;
     }
-    *slot = reinterpret_cast<base::DeferredSet<void>*>(manager + 0x1da8);
+    *slot = reinterpret_cast<base::DeferredSet<void>*>(manager->field_0x1da8);
     fn_71004f3cf0(*slot, slot);
 }

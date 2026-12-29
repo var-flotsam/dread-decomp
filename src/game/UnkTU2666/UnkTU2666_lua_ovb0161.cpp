@@ -28,7 +28,9 @@
 #include "game/CLandmarkComponent.h"
 #include "game/UnkActor.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkGameManagerMembers.h"
 #include "game/UnkItemProperties.h"
+#include "game/UnkScenario_l19fe50.h"
 #include "game/UnkTU0.h"
 #include "game/UnkTU1370.h"
 #include "game/UnkTU23.h"
@@ -253,7 +255,7 @@ s32 fn_7101084070(lua_State* L) {
     if (fn_71010c0270(L, "ss", &first, &second)) {
         if (void* arena = g_unk_7101d47310->field_0x608) {
             UnkArenaEntries_ovb0108* entries =
-                reinterpret_cast<UnkArenaEntries_ovb0108*>(reinterpret_cast<char*>(arena) + 0x858);
+                reinterpret_cast<UnkArenaEntries_ovb0108*>(static_cast<UnkScenario_l19fe50*>(arena)->field_0x858);
             CStrId a(first, true);
             CStrId b(second, true);
             fn_7100e1593c(entries, a, b);
@@ -268,7 +270,7 @@ s32 fn_7101084170(lua_State* L) {
     if (fn_71010c0270(L, "ss", &first, &second)) {
         if (void* arena = g_unk_7101d47310->field_0x608) {
             UnkArenaEntries_ovb0108* entries =
-                reinterpret_cast<UnkArenaEntries_ovb0108*>(reinterpret_cast<char*>(arena) + 0x858);
+                reinterpret_cast<UnkArenaEntries_ovb0108*>(static_cast<UnkScenario_l19fe50*>(arena)->field_0x858);
             CStrId a(first, true);
             CStrId b(second, true);
             fn_7100e15a84(entries, a, b);
@@ -573,11 +575,6 @@ s32 ImpactPlayerRight(lua_State* L) {
 }  // namespace lua_bind
 
 // ---- a table of every registered object's name ----
-struct UnkRegisteredNode_b0161 {
-    u8 pad_0x0[8];
-    char* object;  // 0x8
-    UnkRegisteredNode_b0161* next;  // 0x10
-};
 struct UnkNameHolder_b0161 {
     UnkBagName* name;
 };
@@ -585,10 +582,10 @@ struct UnkNameHolder_b0161 {
 namespace lua_bind {
 s32 GetEntities(lua_State* L) {
     PropertyBag bag;
-    UnkRegisteredNode_b0161* node = *reinterpret_cast<UnkRegisteredNode_b0161**>(
-        reinterpret_cast<char*>(g_unk_7101d47310) + 0x2638);
+    UnkGameManagerEntityNode* node =
+        reinterpret_cast<UnkGameManagerMembers*>(g_unk_7101d47310)->entities;
     for (; node; node = node->next) {
-        UnkActor* object = reinterpret_cast<UnkActor*>(node->object);
+        UnkActor* object = static_cast<UnkActor*>(node->entity);
         fn_710050e4dc(&bag, *reinterpret_cast<const CStrId*>(object->field_0x30),
                       UseBagName(fn_7100232fcc(object)->name));
     }
@@ -616,10 +613,10 @@ struct UnkListedEntity_b0161 {
 
 namespace lua_bind {
 s32 KillAllEnemies(lua_State*) {
-    UnkRegisteredNode_b0161* node = *reinterpret_cast<UnkRegisteredNode_b0161**>(
-        reinterpret_cast<char*>(g_unk_7101d47310) + 0x2638);
+    UnkGameManagerEntityNode* node =
+        reinterpret_cast<UnkGameManagerMembers*>(g_unk_7101d47310)->entities;
     for (; node; node = node->next) {
-        base::reflection::ReflectedObject* object = reinterpret_cast<base::reflection::ReflectedObject*>(node->object);
+        base::reflection::ReflectedObject* object = static_cast<base::reflection::ReflectedObject*>(node->entity);
         if (!object)
             continue;
         if (!fn_710009d50c(object->refl_GetDynamicClass(), fn_7100d70c20()))

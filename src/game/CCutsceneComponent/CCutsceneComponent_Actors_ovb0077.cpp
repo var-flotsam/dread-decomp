@@ -19,6 +19,7 @@
 #include "base/reflection/UnkReflTypedPtr.h"
 #include "base/reflection/UnkReflValue.h"
 #include "game/CCutsceneComponent.h"
+#include "game/UnkCutsceneComponent_b49a3.h"
 #include "game/UnkTU0.h"
 #include "game/UnkTU2730.h"
 #include "game/UnkTU341.h"
@@ -34,8 +35,8 @@ using base::reflection::UnkReflValue;
 // of the object at 8, as a reflected value.
 UnkReflValue CCutsceneComponent_InvokeCutsceneNameGetter(void* data, void* object,
                                                          base::reflection::FunctionArguments* args) {
-    char* target = static_cast<char*>(static_cast<base::reflection::UnkReflTypedPtr*>(object)->ptr);
-    base::global::CStrId value = *reinterpret_cast<base::global::CStrId*>(target + 0x148);
+    auto* target = static_cast<UnkCutsceneComponent_b49a3*>(static_cast<base::reflection::UnkReflTypedPtr*>(object)->ptr);
+    base::global::CStrId value = target->id;
     const base::reflection::CType* type = base::reflection::ValueType<CStrId>();
     UnkReflValue r;
     r.alloc_flags = 2;

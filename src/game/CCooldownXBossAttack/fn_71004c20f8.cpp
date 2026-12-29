@@ -2,26 +2,26 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CAttack.h"
 #include "game/CCooldownXBossAttack.h"
+#include "game/UnkCooldownXBossAttackData.h"
 #include "game/UnkRefObj.h"
-#include "reflected/CAttack.h"
 #include "types.h"
 
 void fn_71004c20f8(char* self, const char* other) {
-    auto* attack = reinterpret_cast<CAttack*>(self);
-    auto* source = reinterpret_cast<const CAttack*>(other);
+    auto* attack = reinterpret_cast<UnkCooldownXBossAttackData*>(self);
+    auto* source = reinterpret_cast<const UnkCooldownXBossAttackData*>(other);
     *reinterpret_cast<void***>(self) = &g_unk_7101a24060[2];
-    *attack = *source;
+    static_cast<CAttack&>(*attack) = *source;
     *reinterpret_cast<void***>(self) = &g_unk_7101a3e3a8[2];
-    *reinterpret_cast<u64*>(self + 0x28) = *reinterpret_cast<const u64*>(other + 0x28);
-    *reinterpret_cast<u32*>(self + 0x30) = *reinterpret_cast<const u32*>(other + 0x30);
-    *reinterpret_cast<u32*>(self + 0x34) = *reinterpret_cast<const u32*>(other + 0x34);
-    *reinterpret_cast<u32*>(self + 0x38) = *reinterpret_cast<const u32*>(other + 0x38);
-    *reinterpret_cast<u32*>(self + 0x3c) = *reinterpret_cast<const u32*>(other + 0x3c);
-    *reinterpret_cast<u32*>(self + 0x40) = *reinterpret_cast<const u32*>(other + 0x40);
-    *reinterpret_cast<u32*>(self + 0x44) = *reinterpret_cast<const u32*>(other + 0x44);
-    *reinterpret_cast<u32*>(self + 0x48) = *reinterpret_cast<const u32*>(other + 0x48);
-    *reinterpret_cast<u32*>(self + 0x4c) = *reinterpret_cast<const u32*>(other + 0x4c);
-    *reinterpret_cast<u32*>(self + 0x50) = *reinterpret_cast<const u32*>(other + 0x50);
-    *reinterpret_cast<u32*>(self + 0x54) = *reinterpret_cast<const u32*>(other + 0x54);
+    attack->def = source->def;
+    attack->field_0x30.center.x = source->field_0x30.center.x;
+    attack->field_0x30.center.y = source->field_0x30.center.y;
+    attack->field_0x30.axis_x.x = source->field_0x30.axis_x.x;
+    attack->field_0x30.axis_x.y = source->field_0x30.axis_x.y;
+    attack->field_0x30.axis_y.x = source->field_0x30.axis_y.x;
+    attack->field_0x30.axis_y.y = source->field_0x30.axis_y.y;
+    attack->field_0x30.size.x = source->field_0x30.size.x;
+    attack->field_0x30.size.y = source->field_0x30.size.y;
+    attack->field_0x30.offset = source->field_0x30.offset;
+    attack->field_0x30.angle = source->field_0x30.angle;
     __builtin_memcpy(self + 0x58, other + 0x58, 9);
 }

@@ -12,6 +12,7 @@
 #include "game/UnkActor.h"
 #include "game/behaviortree/CBehavior.h"
 #include "game_s2/WeakHandle.h"
+#include "reflected/CActorComponent.h"
 #include "types.h"
 
 using base::global::CStrId;
@@ -68,7 +69,8 @@ void fn_71006d73f0(UnkVulkranChase_A3_b73* self) {
     ReflectedObject* ai = static_cast<ReflectedObject*>(self->owner->field_0x240);
     ReflectedObject* vulkran = ai && fn_710009d50c(ai->refl_GetDynamicClass(), fn_71006db2b8()) ? ai : nullptr;
     self->ai = vulkran;
-    ReflectedObject* cls = vulkran ? *reinterpret_cast<ReflectedObject**>(reinterpret_cast<char*>(vulkran) + 0x10) : nullptr;
+    ReflectedObject* cls =
+        vulkran ? reinterpret_cast<ReflectedObject*>(reinterpret_cast<CActorComponent*>(vulkran)->definition) : nullptr;
     self->cls = cls && fn_710009d50c(cls->refl_GetDynamicClass(), fn_71006d85b4()) ? cls : nullptr;
     if (self->owner->field_0x220) {
         UnkVulkranTrackLink_A3_b73* link = &self->link;

@@ -4,6 +4,7 @@
 // (fn_710110f8ac).
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
+#include "game/UnkEmmyAI_l554f18.h"
 #include "game/UnkTU2702.h"
 #include "types.h"
 
@@ -27,13 +28,12 @@ static inline void ResetId_A3_b67(StringPoolEntry*& data) {
 }
 
 void fn_71005553a8(char* self, bool refresh) {
-    u32& count = *reinterpret_cast<u32*>(self + 0x2a5a8);
-    StringPoolEntry** ids = reinterpret_cast<StringPoolEntry**>(self + 0x2a5ac);
-    for (u64 i = 0; i < count; ++i)
-        ResetId_A3_b67(ids[i]);
-    count = 0;
+    UnkEmmyAI_l554f18* ai = reinterpret_cast<UnkEmmyAI_l554f18*>(self);
+    for (u64 i = 0; i < ai->names.count; ++i)
+        ResetId_A3_b67(ai->names.begin()[i].data);
+    ai->names.count = 0;
     if (refresh) {
-        void* object = self + 0x2a300;
+        void* object = ai->cellKeys;
         fn_71002b2638(object);
         fn_710110f8ac(self, object);
     }

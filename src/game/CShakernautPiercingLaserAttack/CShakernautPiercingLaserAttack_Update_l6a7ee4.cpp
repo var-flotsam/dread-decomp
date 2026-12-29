@@ -14,6 +14,7 @@
 #include "game/UnkActor.h"
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkLavaDropsShape_A2_b71.h"
+#include "game/UnkShakernautAI_l6a6eac.h"
 #include "game/UnkVec3fOps.h"
 #include "game/UnkXformNode.h"
 #include "game_s2/UnkSpitAttack.h"
@@ -29,14 +30,6 @@ __attribute__((visibility("hidden"))) extern const u8 g_unk_710164a674[];
 extern CStrId g_unk_7172705c88 __attribute__((visibility("hidden")));
 // The four properties the turn angle is written to.
 extern CStrId g_unk_7172705cb0[4] __attribute__((visibility("hidden")));
-
-struct UnkShakernautAI_l6a7ee4 : ReflectedObject {
-    u8 pad_0x8[0x1220 - 0x8];
-    bool field_0x1220;
-    u8 pad_0x1221[0x14810 - 0x1221];
-    base::math::CVector2D facing;  // 0x14810
-};
-static_assert(__builtin_offsetof(UnkShakernautAI_l6a7ee4, facing) == 0x14810, "layout");
 
 struct UnkLaserTiming_l6a7ee4 {
     u8 pad_0x0[0xec];
@@ -95,7 +88,6 @@ struct UnkShakernautLaserAttack_ovb0037;
 struct UnkPiercingLaserAttack_l6a89b4;
 struct UnkPiercingAttack;
 struct UnkLaserAttack;
-struct UnkShakernautAI_l6a6eac;
 struct UnkShakernaut_l6af8ec;
 struct UnkShape;
 void fn_71006a7448(UnkShakernautLaserState_ovb0037* self, s32 state);
@@ -154,9 +146,9 @@ void fn_71006a7ee4(UnkLaserAttack_l6a7ee4* self, f32 dt) {
     fn_71003609a8(reinterpret_cast<UnkSpitAttack*>(self), dt);
     fn_710117364c(self->owner->field_0x228, &g_unk_710164a660,
                   reinterpret_cast<UnkGrappleAnswer_b50*>(&self->origin));
-    UnkShakernautAI_l6a7ee4* ai = nullptr;
+    UnkShakernautAI_l6a6eac* ai = nullptr;
     if (self->owner->field_0x240)
-        ai = CastTo<UnkShakernautAI_l6a7ee4, fn_71006ad0a4>(self->owner->field_0x240);
+        ai = CastTo<UnkShakernautAI_l6a6eac, fn_71006ad0a4>(self->owner->field_0x240);
     switch (self->state) {
     case 3: {
         self->aim_timer += dt;
@@ -169,11 +161,11 @@ void fn_71006a7ee4(UnkLaserAttack_l6a7ee4* self, f32 dt) {
             break;
         Vector3 spot(0.0f, 0.0f, 0.0f);
         Vector3 from = self->origin;
-        bool found = fn_71006b03f4(reinterpret_cast<UnkShakernautAI_l6a6eac*>(ai), &from, self->angle, &spot);
+        bool found = fn_71006b03f4(ai, &from, self->angle, &spot);
         // The laser follows the target while it is out of the owner's radius and on the side the laser is on.
         bool clear = false;
         if (!IsTargetHeld(self) &&
-            static_cast<UnkShakernautAI_l6a7ee4*>(self->owner->field_0x240)->field_0x1220) {
+            static_cast<UnkShakernautAI_l6a6eac*>(self->owner->field_0x240)->field_0x1220) {
             clear = true;
             if (UnkActor* target = fn_7100d7c990(self->owner)) {
                 Vector3 owner_position = Position(self->owner);

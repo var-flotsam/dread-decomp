@@ -67,13 +67,19 @@ struct UnkTaggedPart133_ovb0168 {
     u8 field_0x362;
 };
 
-struct UnkTaggedObject133_ovb0168 {
+struct UnkTaggedHead133_ovb0168 {
     void* vtable;
     u32 flags;
     u32 tag;
     void* resource;
     void* self;       // 0x18
+};
+
+struct UnkTaggedSecond133_ovb0168 {
     void* vtable2;    // 0x20
+};
+
+struct UnkTaggedObject133_ovb0168 : UnkTaggedHead133_ovb0168, UnkTaggedSecond133_ovb0168 {
     u8 sub[0x108];    // 0x28
     UnkTaggedPart133_ovb0168* part;  // 0x130
     u8 pad_0x138[0x28];
@@ -114,13 +120,14 @@ struct UnkBlock133_ovb0168 {
     u32 words[23];
 };
 
-struct UnkBlockOwner133_ovb0168 {
-    u8 pad_0x0[0x40];
+struct UnkBlockOwner133_ovb0168 : UnkTaggedHead133_ovb0168, UnkTaggedSecond133_ovb0168 {
+    u8 pad_0x28[0x18];
     UnkBlock133_ovb0168 block;
 };
 
 bool fn_71001462b0(void** base2, UnkBlock133_ovb0168* out) {
-    UnkBlockOwner133_ovb0168* self = reinterpret_cast<UnkBlockOwner133_ovb0168*>(reinterpret_cast<char*>(base2) - 0x20);
+    UnkBlockOwner133_ovb0168* self =
+        &static_cast<UnkBlockOwner133_ovb0168&>(*reinterpret_cast<UnkTaggedSecond133_ovb0168*>(base2));
     if (&self->block != out) {
         // Keeps the object's address as computed (not folded into the compare's operand).
         asm("" : "+r"(self));

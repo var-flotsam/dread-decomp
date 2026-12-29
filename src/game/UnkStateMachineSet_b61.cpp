@@ -149,11 +149,15 @@ void fn_7100a9f1f8(UnkSmOwner_b61<0x100>* self) {
 struct UnkAccessPointSm_b61 {
     u8 pad_0x0[0x4f8];
     bool field_0x4f8;
-    u8 pad_0x4f9[0x591 - 0x4f9];
+    u8 pad_0x4f9[0x590 - 0x4f9];
+    bool field_0x590;
     bool field_0x591;
     u8 pad_0x592[0x5e8 - 0x592];
     UnkSmMachine_b61 machine;
+    u8 pad_0x698[0x91d - 0x698];
+    bool field_0x91d;
 };
+static_assert(__builtin_offsetof(UnkAccessPointSm_b61, field_0x91d) == 0x91d, "layout");
 
 void fn_7100a6d418(UnkAccessPointSm_b61* self) {
     fn_7100a9f1f8(reinterpret_cast<UnkSmOwner_b61<0x100>*>(self));
@@ -299,11 +303,10 @@ void fn_7100a86810(UnkUsableSm_b61* self) {
 
 // CAccessPointComponent's unit: two flags pick the state to request.
 void fn_7100a701c8(UnkAccessPointSm_b61* self) {
-    u8* raw = reinterpret_cast<u8*>(self);
     auto* component = reinterpret_cast<CAccessPointComponent*>(self);
     self->field_0x591 = false;
     component->field_0x998 = false;
-    if (raw[0x590] || !raw[0x91d])
+    if (self->field_0x590 || !self->field_0x91d)
         RequestState_b61<4, 5>(&self->machine, 3);
     else
         RequestState_b61<4, 5>(&self->machine, 4);

@@ -3,6 +3,7 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "base/reflection.h"
+#include "game/UnkEntry_l1fc1c4.h"
 #include "game/UnkSceneLayerDesc.h"
 #include "types.h"
 
@@ -13,13 +14,6 @@ struct UnkContent_l1fc1c4 {
     virtual void vf_0x0();
     virtual void vf_0x8();
     virtual void Activate();
-};
-
-struct UnkEntry_l1fc1c4 {
-    u32 key;
-    u8 pad_0x4[0x13f];
-    u8 field_0x143;
-    u8 field_0x144;
 };
 
 // The manager starts with its vector of entries (src/engine/scene/CSceneManager.cpp).

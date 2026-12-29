@@ -7,6 +7,7 @@
 #include "../../game_s2/UnkSpitSend.h"
 #include "game/CAnimationComponent.h"
 #include "game/CBossAIComponent.h"
+#include "game/UnkGoliathXAI_l588474.h"
 #include "game/UnkMotionRule.h"
 #include "game/UnkTU1141.h"
 #include "game/UnkTU1728.h"
@@ -33,19 +34,6 @@ struct UnkMotionParts_l588474 {
 struct UnkGoliathModeFlags_l588474 {
     u8 pad_0x0[0xb8];
     bool calm;
-};
-
-struct UnkGoliathXOwner_l588474 {
-    u8 pad_0x0[0x220];
-    void* field_0x220;  // the animations
-};
-
-struct UnkGoliathXAI_l588474 {
-    u8 pad_0x0[0x30];
-    UnkGoliathXOwner_l588474* owner;  // +0x30
-    u8 pad_0x38[0x14b60 - 0x38];
-    u8 bombs[0x14cc0 - 0x14b60];  // +0x14b60, the bombs attack
-    f32 motion_height;            // +0x14cc0
 };
 
 void fn_7100588474(UnkGoliathXAI_l588474* self) {

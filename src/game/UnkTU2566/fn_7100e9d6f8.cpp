@@ -10,6 +10,7 @@
 #include "base/reflection/ReflectedAttributes.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/CBlackboard.h"
+#include "game/UnkActor.h"
 #include "game/UnkCameraCtrl.h"
 #include "game/UnkGameBlackboard.h"
 #include "game/UnkGameManager.h"
@@ -58,7 +59,7 @@ void fn_7100e906bc(UnkMmOwner_b0199* self) {
         follow = self->field_0x110.data == current->data;
     }
     if (follow) {
-        UnkShape* shape = fn_7100976588(*(UnkFlagged**)((u8*)player + 0x1f8));
+        UnkShape* shape = fn_7100976588(static_cast<UnkFlagged*>(reinterpret_cast<UnkActor*>(player)->field_0x1f8));
         if (shape->field_0x60)
             shape->vf_0x98();
         const f32* b = &shape->field_0x40;

@@ -6,6 +6,7 @@
 #include "base/reflection/UnkReflCast.h"
 #include "game/CScenario.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkKraidAI_l5f7058.h"
 #include "game/UnkXformNode.h"
 #include "types.h"
 
@@ -57,16 +58,11 @@ struct UnkSpikeActor_l5f535c : ReflectedObject {
 static_assert(__builtin_offsetof(UnkSpikeActor_l5f535c, field_0x3b0) == 0x3b0, "");
 static_assert(__builtin_offsetof(UnkSpikeActor_l5f535c, field_0x3c0) == 0x3c0, "");
 
-struct UnkKraidAI_l5f535c : ReflectedObject {
-    u8 pad_0x8[0x14d28];
-    f32 field_0x14d30;
-};
-
 struct UnkKraidOwner_l5f535c {
     u8 pad_0x0[0x38];
     Transform transform;  // 0x38
     u8 pad_0x94[0x1ac];
-    UnkKraidAI_l5f535c* ai;  // 0x240
+    UnkKraidAI_l5f7058* ai;  // 0x240
 };
 static_assert(__builtin_offsetof(UnkKraidOwner_l5f535c, ai) == 0x240, "");
 
@@ -109,7 +105,7 @@ void fn_71005f535c(UnkKraidSpikesAttack_ovb0118* attack, ReflectedObject* spike)
     if (UnkGameManagerSub_0x608* points = g_unk_7101d47310->field_0x608)
         fn_71011a2770(points, actor);
 
-    UnkKraidAI_l5f535c* ai = self->owner->ai;
+    UnkKraidAI_l5f7058* ai = self->owner->ai;
     if (ai && !fn_710009d50c(ai->refl_GetDynamicClass(), fn_71005fac74()))
         ai = nullptr;
     UnkSpikeComponent_b0266* platform = fn_71005f55a4(reinterpret_cast<UnkSpikeActor_b0266*>(actor));

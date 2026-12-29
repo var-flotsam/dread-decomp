@@ -6,6 +6,7 @@
 #include "base/math/UnkSegment2D.h"
 #include "game/CCharacterMovement.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkModelUpdater_l171a08.h"
 #include "game/UnkSegmentHit_ld5b268.h"
 #include "game/UnkSegmentShape.h"
 #include "game/UnkTU2510.h"
@@ -89,19 +90,13 @@ static inline UnkGroundMover* GetMover(UnkFlagged* flagged) {
     return reinterpret_cast<UnkGroundMover* (*)(UnkFlagged*)>(vtable[0x2a8 / 8])(flagged);
 }
 
-// The entity's +0x228: a height at +0x60.
-struct UnkGroundHeight {
-    u8 pad_0x0[0x60];
-    f32 field_0x60;
-};
-
 struct UnkGroundEntity {
     u8 pad_0x0[0x38];
     f32 transform[12];  // 0x38, 3x4 row-major: the position is the last column
     u8 pad_0x68[0x1f8 - 0x68];
     UnkFlagged* movement;  // 0x1f8
     u8 pad_0x200[0x228 - 0x200];
-    UnkGroundHeight* field_0x228;
+    UnkModelUpdater_l171a08* field_0x228;
     u8 pad_0x230[0x378 - 0x230];
     u32 collision_mask;  // 0x378
 };
@@ -121,7 +116,7 @@ static inline void LiftToStandingHeight(UnkGroundEntity* self, CVector3D* p) {
         }
     }
     if (self->field_0x228)
-        p->y = self->field_0x228->field_0x60 + p->y;
+        p->y = self->field_0x228->height + p->y;
 }
 
 UnkGroundPoint fn_7100d7b540(UnkGroundEntity* self, const UnkGroundPoint* pos) {

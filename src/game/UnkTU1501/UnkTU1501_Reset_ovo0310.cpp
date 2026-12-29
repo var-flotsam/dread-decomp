@@ -125,7 +125,7 @@ void fn_71009e9268(UnkMove_b152* self, bool flag) {
     self->field_0x51b0 = 0;
     self->field_0x51a8 = 0.0f;
     self->field_0x51ac = 0;
-    UnkMode_b152** modes = reinterpret_cast<UnkMode_b152**>(reinterpret_cast<u8*>(self) + 0x2d1c);
+    UnkMode_b152** modes = reinterpret_cast<UnkMode_b152**>(self->field_0x2d1c);
     for (UnkMode_b152** it = modes; it != modes + self->mode_count; ++it)
         CallVf<void>(*it, 0xa8, flag);
     block->field_0x34 = 0;

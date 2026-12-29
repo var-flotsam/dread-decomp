@@ -6,6 +6,7 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CAttack.h"
 #include "game/CRodotukSuckAttack.h"
+#include "game/UnkRodotukSuckAttack.h"
 #include "game/logic/collision/CPolygonCollectionShape.h"
 #include "types.h"
 
@@ -16,9 +17,12 @@ inline void CopyConstruct(char* self, const char* other) {
     *reinterpret_cast<void***>(self) = &g_unk_7101a24060[2];
     *reinterpret_cast<CAttack*>(self) = *reinterpret_cast<const CAttack*>(other);
     *reinterpret_cast<void***>(self) = &g_unk_7101a5da10[2];
-    fn_710066c9d8(self + 0x28, other + 0x28);
+    auto* attack = reinterpret_cast<UnkRodotukSuckAttack_b49a3*>(self);
+    auto* source = reinterpret_cast<const UnkRodotukSuckAttack_b49a3*>(other);
+    fn_710066c9d8(reinterpret_cast<char*>(&attack->list), reinterpret_cast<const char*>(&source->list));
     __builtin_memcpy(self + 0x58, other + 0x58, 18);
-    CPolygonCollectionShape_CopyConstruct(self + 0x70, other + 0x70);
+    CPolygonCollectionShape_CopyConstruct(reinterpret_cast<char*>(attack->field_0x70),
+                                          reinterpret_cast<const char*>(source->field_0x70));
 }
 }  // namespace
 

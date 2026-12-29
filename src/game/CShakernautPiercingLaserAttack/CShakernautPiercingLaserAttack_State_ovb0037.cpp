@@ -16,6 +16,7 @@
 #include "game/CShakernautAIComponent.h"
 #include "game/CShakernautPiercingLaserAttack.h"
 #include "game/UnkActor.h"
+#include "game/UnkShakernautAI_l6a6eac.h"
 #include "types.h"
 
 using base::math::CVector3D;
@@ -87,9 +88,11 @@ struct UnkShakernautLaserAttack_ovb0037 {
 
 void CShakernautPiercingLaserAttack_PlayLaserToGroundShockInitByFacing(UnkShakernautLaserAttack_ovb0037* self) {
     base::reflection::ReflectedObject* ai = self->owner->ai;
-    char* cast = ai && fn_710009d50c(ai->refl_GetDynamicClass(), fn_71006ad0a4()) ? reinterpret_cast<char*>(ai) : nullptr;
+    auto* cast = ai && fn_710009d50c(ai->refl_GetDynamicClass(), fn_71006ad0a4())
+                     ? static_cast<UnkShakernautAI_l6a6eac*>(ai)
+                     : nullptr;
     self->owner->player->vf_0x178();
-    const CVector2D* facing = reinterpret_cast<const CVector2D*>(cast + 0x14810);
+    const CVector2D* facing = &cast->facing;
     const CStrId* id;
     if (facing->x + facing->y * 0.0f > 0.0f) {
         static CStrId s_right("right_lasertogroundshock_init", true);
@@ -98,7 +101,7 @@ void CShakernautPiercingLaserAttack_PlayLaserToGroundShockInitByFacing(UnkShaker
         static CStrId s_left("left_lasertogroundshock_init", true);
         id = &s_left;
     }
-    fn_7101134420(reinterpret_cast<UnkCommanderPlayer_b67a2*>(self->owner->player), cast + 0x146d0, 0, 0,
+    fn_7101134420(reinterpret_cast<UnkCommanderPlayer_b67a2*>(self->owner->player), cast->field_0x146d0, 0, 0,
                   const_cast<CStrId*>(id), -1.0f);
 }
 

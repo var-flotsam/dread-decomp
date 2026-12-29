@@ -7,6 +7,7 @@
 #include "game/UnkGlobal_710b372a98.h"
 #include "game/UnkTU0.h"
 #include "game/UnkTU302.h"
+#include "game/UnkTimeScale_l1ec218.h"
 #include "types.h"
 
 struct UnkPool_ovb0254;
@@ -52,10 +53,6 @@ void fn_71001ebe80(UnkPool_ovb0254* self, UnkFrustum_ovb0254* view, UnkPoolEntry
 struct UnkFrameTimer_l1ec218 {
     u8 pad_0x0[0x30];
     f32 frameTime;  // 0x30
-};
-struct UnkTimeScale_l1ec218 {
-    u8 pad_0x0[0x38];
-    f32 scale;  // 0x38
 };
 
 void fn_71001ec218(UnkPoolView_l1ec218* self, UnkFrustum_ovb0254* view) {

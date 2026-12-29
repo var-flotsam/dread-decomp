@@ -9,15 +9,19 @@
 #include "types.h"
 
 struct UnkNavPathEntry_A2_b69 {
-    u8 pad_0x0[0x16];
-    s16 cell;  // +0x16
-    u8 pad_0x18[0x1a];
-    s16 next_cell;  // +0x32
-    u8 pad_0x34[0x2c];
-    u8 valid;  // +0x60
-    u8 pad_0x61[0x120 - 0x61];
+    u8 pad_0x0[0x14];
+    struct {
+        u8 pad_0x0[0x2];
+        s16 cell;  // +0x16
+        u8 pad_0x4[0x1a];
+        s16 next_cell;  // +0x32
+        u8 pad_0x20[0x2c];
+        u8 valid;  // +0x60
+        u8 pad_0x4d[0x100 - 0x4d];
+    } field_0x14;
+    u8 pad_0x114[0x120 - 0x114];
 
-    UnkObject_0x100* Payload() { return reinterpret_cast<UnkObject_0x100*>(reinterpret_cast<char*>(this) + 0x14); }
+    UnkObject_0x100* Payload() { return reinterpret_cast<UnkObject_0x100*>(&field_0x14); }
 };
 static_assert(sizeof(UnkNavPathEntry_A2_b69) == 0x120, "UnkNavPathEntry_A2_b69 layout");
 
@@ -31,7 +35,7 @@ struct UnkNavPathEntries_A2_b69 {
 static inline UnkNavPathEntry_A2_b69* FindLastValid(UnkNavPathEntries_A2_b69* self) {
     for (u32 i = self->count; i != 0; --i) {
         UnkNavPathEntry_A2_b69* e = &self->entries[i - 1];
-        if (e->cell != -1 && e->next_cell != -1 && e->valid)
+        if (e->field_0x14.cell != -1 && e->field_0x14.next_cell != -1 && e->field_0x14.valid)
             return e;
     }
     return nullptr;
@@ -40,7 +44,7 @@ static inline UnkNavPathEntry_A2_b69* FindLastValid(UnkNavPathEntries_A2_b69* se
 bool fn_71002acce0(UnkNavPathEntries_A2_b69* self, UnkObject_0x100* out) {
     for (u32 i = self->count; i != 0; --i) {
         UnkNavPathEntry_A2_b69* e = &self->entries[i - 1];
-        if (e->cell != -1 && e->next_cell != -1 && e->valid) {
+        if (e->field_0x14.cell != -1 && e->field_0x14.next_cell != -1 && e->field_0x14.valid) {
             if (out)
                 fn_71002b5c90(out, e->Payload());
             return true;

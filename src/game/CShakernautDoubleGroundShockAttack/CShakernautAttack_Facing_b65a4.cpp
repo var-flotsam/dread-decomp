@@ -10,6 +10,7 @@
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/UnkActor.h"
+#include "game/UnkShakernautAI_l6a6eac.h"
 #include "types.h"
 
 using base::math::CVector2D;
@@ -44,8 +45,8 @@ __attribute__((always_inline)) static inline bool FacesTarget_b65a4(UnkShakernau
         dy /= len;
     }
     base::reflection::ReflectedObject* ai = static_cast<base::reflection::ReflectedObject*>(self->owner->field_0x240);
-    char* cast = fn_710009d50c(ai->refl_GetDynamicClass(), fn_71006ad0a4()) ? reinterpret_cast<char*>(ai) : nullptr;
-    const CVector2D* facing = reinterpret_cast<const CVector2D*>(cast + 0x14810);
+    auto* cast = fn_710009d50c(ai->refl_GetDynamicClass(), fn_71006ad0a4()) ? static_cast<UnkShakernautAI_l6a6eac*>(ai) : nullptr;
+    const CVector2D* facing = &cast->facing;
     return dx * facing->x + dy * facing->y > 0.0f;
 }
 

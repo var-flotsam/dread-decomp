@@ -2,6 +2,7 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
+#include "base/UnkCountedArray.h"
 #include "base/UnkEmptyDtorElem.h"
 #include "base/math/Matrix44.h"
 #include "base/UnkNamedRegistry.h"
@@ -21,6 +22,7 @@
 #include "game/CInputComponent.h"
 #include "game/UnkActor.h"
 #include "game/UnkAnimationComponent.h"
+#include "game/UnkEnemyMovement_9a50.h"
 #include "game/UnkGuiRoot.h"
 #include "game/UnkSwitchObject.h"
 #include "game/UnkTU108.h"
@@ -78,7 +80,6 @@ struct UnkAIEntry_b0143 {
 };
 
 typedef u64 u64_a4 __attribute__((aligned(4)));
-typedef UnkAIEntry_b0143* UnkAIEntryPtr_b0143 __attribute__((aligned(4)));
 
 struct UnkAIList_b0143 {
     void** vtable;
@@ -90,25 +91,23 @@ struct UnkAIList_b0143 {
     u8 field_0x11e0;
     u8 pad_0x11e1[0x42f];
     void* field_0x1610;
-    u32 count;  // 0x1618
+    base::UnkCountedArray<UnkAIEntry_b0143*, 25> entries;  // 0x1618
 
     bool vf_0x198() { return reinterpret_cast<bool (*)(UnkAIList_b0143*)>(vtable[0x198 / 8])(this); }
 };
 
 bool fn_71010f9dac(UnkAIList_b0143* self) {
-    // The slots past the named members are addressed from the raw bytes.
-    u8* raw = reinterpret_cast<u8*>(self);
     self->field_0x111c = {};
-    u64 size = (u64)self->count << 3;
+    u64 size = (u64)self->entries.count << 3;
     // Keeps the byte size as the emptiness test (the loop itself compares against a reloaded count).
     asm("" : "+r"(size));
     if (size != 0) {
-        UnkAIEntryPtr_b0143* list = reinterpret_cast<UnkAIEntryPtr_b0143*>(raw + 0x161c);
-        UnkAIEntryPtr_b0143* it = list;
+        UnkAIEntry_b0143** list = self->entries.begin();
+        UnkAIEntry_b0143** it = list;
         do {
             UnkAIEntry_b0143* entry = *it++;
             entry->field_0x8 = self->owner;
-        } while (it != list + self->count);
+        } while (it != list + self->entries.count);
     }
     if (self->field_0x1610) {
         // Keeps the flag's address separate from the one of the first store.
@@ -272,9 +271,9 @@ bool fn_71010faac0(UnkTrackSelf_b0143* self) {
         if (fn_710117b348(cls, fn_7100d0b278()))
             return true;
     }
-    u8* animation = static_cast<u8*>(self->owner->field_0x218);
+    auto* animation = static_cast<UnkEnemyMovement_9a50*>(self->owner->field_0x218);
     if (fn_71010cc3a4(animation) == 4)
-        return fn_71009745f0(animation + 0x17a0);
+        return fn_71009745f0(animation->event);
     return false;
 }
 
@@ -316,16 +315,10 @@ bool fn_7101110268(UnkTrackSelf2_b0143* self) {
 
 
 
-typedef CAttack* UnkAttackPtr_b0143 __attribute__((aligned(4)));
-
 struct UnkAttackListSelf_b0143 {
     u8 pad_0x0[0x1618];
-    u32 count;  // 0x1618
+    base::UnkCountedArray<CAttack*, 25> attacks;  // 0x1618
 };
-
-static inline UnkAttackPtr_b0143* AttackList(UnkAttackListSelf_b0143* self) {
-    return reinterpret_cast<UnkAttackPtr_b0143*>(reinterpret_cast<u8*>(self) + 0x161c);
-}
 
 struct UnkKeyedAttack_b0143 {
     u8 pad_0x0[0x20];
@@ -339,9 +332,9 @@ static inline u64 NameKey(const u64* name) {
 }
 
 CAttack* fn_7101109df4(UnkAttackListSelf_b0143* self, UnkKeyedAttack_b0143* key) {
-    UnkAttackPtr_b0143* list = AttackList(self);
+    CAttack** list = self->attacks.begin();
     // The end is taken again on every pass: the count is reloaded after the name's use count is bumped.
-    for (UnkAttackPtr_b0143* it = list; it != list + self->count; ++it) {
+    for (CAttack** it = list; it != list + self->attacks.count; ++it) {
         if (NameKey(fn_7100360890(*it)) == key->field_0x20)
             return *it;
     }
@@ -349,9 +342,9 @@ CAttack* fn_7101109df4(UnkAttackListSelf_b0143* self, UnkKeyedAttack_b0143* key)
 }
 
 CAttack* fn_7101105148(UnkAttackListSelf_b0143* self, const char* name) {
-    UnkAttackPtr_b0143* list = AttackList(self);
+    CAttack** list = self->attacks.begin();
     // The end is taken again on every pass: the count is reloaded after the name's use count is bumped.
-    for (UnkAttackPtr_b0143* it = list; it != list + self->count; ++it) {
+    for (CAttack** it = list; it != list + self->attacks.count; ++it) {
         const u64* attackName = fn_7100360890(*it);
         u64 id, keyId;
         {
@@ -369,28 +362,26 @@ CAttack* fn_7101105148(UnkAttackListSelf_b0143* self, const char* name) {
 struct UnkCancelAttack_ovb0128;
 void* CAttack_GetPreset(UnkCancelAttack_ovb0128*, u32);
 
-typedef UnkCancelAttack_ovb0128* UnkCancelPtr_b0143 __attribute__((aligned(4)));
-
 struct UnkCancelSelf_b0143 {
     u8 pad_0x0[0x1618];
-    u32 count;  // 0x1618
+    base::UnkCountedArray<UnkCancelAttack_ovb0128*, 25> attacks;  // 0x1618
 };
 
 // Both callers also set a flag as a fourth argument; nothing here reads it (the call this ends with
 // gets its own fourth argument).
 void fn_710110bb4c(UnkCancelSelf_b0143* self, void* arg, u32 id, bool) {
     u32 total = 0;
-    u64 size = (u64)self->count << 3;
+    u64 size = (u64)self->attacks.count << 3;
     // Keeps the byte size as the emptiness test.
     asm("" : "+r"(size));
     if (size != 0) {
-        UnkCancelPtr_b0143* list = reinterpret_cast<UnkCancelPtr_b0143*>(reinterpret_cast<u8*>(self) + 0x161c);
-        UnkCancelPtr_b0143* it = list;
+        UnkCancelAttack_ovb0128** list = self->attacks.begin();
+        UnkCancelAttack_ovb0128** it = list;
         do {
             if (auto* found = static_cast<CAttackPreset*>(CAttack_GetPreset(*it, id)))
                 total += found->bEnabled;
             ++it;
-        } while (it != list + self->count);
+        } while (it != list + self->attacks.count);
     }
     f32 v = (f32)total * 1.5f;
     f32 rounded = v > 0.0f ? __builtin_ceilf(v) : __builtin_floorf(v);

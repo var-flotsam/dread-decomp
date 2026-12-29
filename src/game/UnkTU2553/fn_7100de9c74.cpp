@@ -5,6 +5,7 @@
 #include <string.h>
 
 #include "base/UnkNamedRegistry.h"
+#include "base/UnkTunableLine.h"
 #include "base/global/CRntString.h"
 #include "base/global/CRntStringAssign.h"
 #include "base/global/CStrId.h"
@@ -15,27 +16,6 @@
 
 using base::global::CRntString;
 using base::global::CStrId;
-
-// A string with 0x100 bytes of inline storage (0x148 bytes), as in src/base/UnkLuaDoString_b50.cpp.
-struct UnkInlineString_lde9c74 {
-    u8 str[0x30];
-    char* storage_vtable;  // +0x30
-    u8 buffer[0x100];
-    u64 field_0x138;
-    u32 field_0x140;
-
-    CRntString* Str() { return reinterpret_cast<CRntString*>(str); }
-    UnkInlineString_lde9c74() {
-        CRntString_InitWithAllocator(Str(), reinterpret_cast<base::IAllocator*>(&storage_vtable));
-        field_0x138 = 0;
-        storage_vtable = reinterpret_cast<char*>(g_inline_string_256_allocator_vtable + 2);
-        field_0x140 = 0;
-    }
-    ~UnkInlineString_lde9c74() {
-        CRntString_Clear(Str());
-        CRntString_Destroy(Str());
-    }
-};
 
 struct UnkNamedObject_lde9c74 {
     u8 pad_0x0[0x30];
@@ -77,13 +57,13 @@ void fn_7100de9c74(UnkGameManager* self, const char* name, CRntString* out) {
     CStrId id(buffer, true);
     s32 suffix = 0;
     while (IsNameTaken(self, id, buffer)) {
-        UnkInlineString_lde9c74 stem;
+        UnkTunableLine stem;
         CRntString_AssignCString(stem.Str(), buffer);
         s32 underscore = CRntString_FindLastChar(stem.Str(), '_', -1);
         u32 length = underscore == -1 ? stem.Str()->length : underscore;
         const char* text = stem.Str()->data;
         {
-            UnkInlineString_lde9c74 prefix;
+            UnkTunableLine prefix;
             CRntString_AssignPrefix(prefix.Str(), text, length);
             CRntString_Assign(stem.Str(), prefix.Str());
         }
