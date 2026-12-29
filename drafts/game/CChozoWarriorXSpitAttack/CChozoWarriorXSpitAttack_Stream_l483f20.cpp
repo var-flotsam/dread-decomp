@@ -4,9 +4,6 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 
-#include <new>
-
-#include "base/UnkAtExit.h"
 #include "base/core/CAsset.h"
 #include "base/UnkStrIdPathRecord_b48.h"
 #include "base/global/CStrId.h"
