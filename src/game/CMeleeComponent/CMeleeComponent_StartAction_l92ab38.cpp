@@ -13,6 +13,7 @@
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkGameManagerIdTable.h"
+#include "game/UnkGameModeFlags.h"
 #include "game/UnkTU1501.h"
 #include "game/UnkTU2553.h"
 #include "game/UnkTU437.h"
@@ -38,18 +39,6 @@ struct UnkMeleeTU {
     CStrId melee_trail_end_dash;   // 0x58
     u8 field_0x60[0x290 - 0x60];
     UnkReflType type;              // 0x290
-};
-
-// The game manager's state flags as read here.
-struct UnkMeleeGameState_l92ab38 {
-    u8 pad_0x0[0xc4];
-    bool field_0xc4;
-    u8 pad_0xc5;
-    bool field_0xc6;
-    u8 pad_0xc7;
-    s32 field_0xc8;
-    u8 pad_0xcc[0x40];
-    bool field_0x10c;
 };
 
 struct UnkMeleeFacing_l92ab38 {
@@ -116,12 +105,12 @@ static inline bool NearZero(f32 v, f32 eps) {
     return v - eps <= 0.0f && v + eps >= 0.0f;
 }
 
-static inline bool IsBusy(const UnkMeleeGameState_l92ab38* state) {
+static inline bool IsBusy(const UnkGameModeFlags* state) {
     return (state->field_0xc8 != 0 || state->field_0x10c) && state->field_0xc4 && !state->field_0xc6;
 }
 
-static inline const UnkMeleeGameState_l92ab38* GameState() {
-    return reinterpret_cast<const UnkMeleeGameState_l92ab38*>(g_unk_7101d47310);
+static inline const UnkGameModeFlags* GameState() {
+    return reinterpret_cast<const UnkGameModeFlags*>(g_unk_7101d47310);
 }
 
 // The table's ids at +0x17a0 this function picks from; its header names only the first.

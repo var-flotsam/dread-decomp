@@ -7,25 +7,19 @@
 #include "base/reflection/UnkReflValue.h"
 #include "game/CAbilityGhostAura.h"
 #include "game/CChozoCommanderKiGrabAttack.h"
+#include "game/UnkListener_7101a22d48.h"
 #include "types.h"
 
 extern void* g_unk_7101a35c40[];  // the entries' vtable
 
 void fn_7100426700(void* self);  // the base attack's constructor
 
-struct UnkKiGrabListener_l43399c {
-    void** vtable;
-    u64 field_0x8;
-    u64 field_0x10;
-    u64 owner;
-
-    void Init() {
-        vtable = g_unk_7101a22d48 + 2;
-        field_0x8 = 0;
-        field_0x10 = 0;
-        owner = 0;
-    }
-};
+static inline void Init(UnkListener_7101a22d48& listener) {
+    listener.vtable = g_unk_7101a22d48 + 2;
+    listener.field_0x8 = 0;
+    listener.field_0x10 = 0;
+    listener.field_0x18 = 0;
+}
 
 // A property entry: its number, its value (empty at first) and a block its destructor clears.
 struct UnkKiGrabEntry_l43399c {
@@ -81,9 +75,9 @@ struct UnkKiGrabList_l43399c {
 struct UnkKiGrab_l43399c {
     void** vtable;
     u8 pad_0x8[0x40];
-    UnkKiGrabListener_l43399c listener_a;  // 0x48
-    UnkKiGrabListener_l43399c listener_b;  // 0x68
-    UnkKiGrabList_l43399c list;            // 0x88
+    UnkListener_7101a22d48 listener_a;  // 0x48
+    UnkListener_7101a22d48 listener_b;  // 0x68
+    UnkKiGrabList_l43399c list;         // 0x88
     u8 pad_0xb0[0x7c];
     u32 limit;  // 0x12c
     bool field_0x130;
@@ -109,8 +103,8 @@ static_assert(__builtin_offsetof(UnkKiGrab_l43399c, scale) == 0x4c8, "layout");
 void fn_710043399c(UnkKiGrab_l43399c* self) {
     fn_7100426700(self);
     self->vtable = g_unk_7101a35b28 + 2;
-    self->listener_a.Init();
-    self->listener_b.Init();
+    Init(self->listener_a);
+    Init(self->listener_b);
     self->list.Init();
     self->limit = 0x7fffffff;
     self->field_0x130 = false;

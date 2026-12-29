@@ -5,12 +5,13 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
-#include "base/ErasedValueVector.h"
 #include "base/global/CRntVector.h"
 #include "game/CAbilityGhostAura.h"
 #include "game/CBossAIComponent.h"
 #include "game/CCentralUnitAIComponent.h"
 #include "game/CKraidAIComponent.h"
+#include "game/UnkCallbackLink.h"
+#include "game/UnkCallbackSetGrow.h"
 #include "game/UnkCallback_kr.h"
 #include "game/UnkTU341.h"
 #include "types.h"
@@ -27,15 +28,7 @@ char* fn_71005f7cc8(char* p0);
 void fn_71005f2c40(char* p0);
 void fn_71005f5bf8(char* p0);
 
-struct UnkKraidCallbackSetBase_l5fb3d4 {
-    void** vtable;
-    OwnedErasedValueVector callables;
-    u32 field_0x30;
-
-    UnkKraidCallbackSetBase_l5fb3d4() : vtable(g_unk_7101a20998 + 2), field_0x30(0) {}
-};
-
-struct UnkKraidCallbackSet_l5fb3d4 : UnkKraidCallbackSetBase_l5fb3d4 {
+struct UnkKraidCallbackSet_l5fb3d4 : UnkGrownSetBase {
     void* owner;
 
     explicit UnkKraidCallbackSet_l5fb3d4(void** derived_vtable) {
@@ -56,14 +49,6 @@ struct UnkKraidBoxedCallbackSet_l5fb3d4 {
     UnkKraidBoxedCallbackSet_l5fb3d4()
         : set(g_unk_7101a20950), min_x(3.4028235e38f), min_y(3.4028235e38f), max_x(-3.4028235e38f),
           max_y(-3.4028235e38f) {}
-};
-
-// A link in a navigation list, with the object it is for and the function it calls.
-struct UnkKraidNavLink_l5fb3d4 {
-    void* list;
-    UnkCallback_kr callback;
-
-    explicit UnkKraidNavLink_l5fb3d4(const UnkCallback_kr& callback) : list(nullptr), callback(callback) {}
 };
 
 static inline UnkCallback_kr NavCallback_l5fb3d4(void* object, u32 (*fn)(char*)) {
@@ -105,7 +90,7 @@ struct UnkKraidAIComponent_l5fb3d4 {
     base::global::CRntVector<void*> items;          // 0x149e8
     u32 field_0x14a10;
     bool field_0x14a14;
-    UnkKraidNavLink_l5fb3d4 nav_c;                  // 0x14a18
+    UnkCallbackLink nav_c;                          // 0x14a18
     void* field_0x14a30;
     u8 part_c[0x14aa0 - 0x14a38];                   // 0x14a38
     u8 part_e[0x14ad8 - 0x14aa0];
@@ -123,8 +108,8 @@ struct UnkKraidAIComponent_l5fb3d4 {
     bool field_0x14e00;
     bool field_0x14e01;
     UnkKraidListener_l5fb3d4 listener;              // 0x14e08
-    UnkKraidNavLink_l5fb3d4 nav_b;                  // 0x14e38
-    UnkKraidNavLink_l5fb3d4 nav_a;                  // 0x14e50
+    UnkCallbackLink nav_b;                          // 0x14e38
+    UnkCallbackLink nav_a;                          // 0x14e50
 };
 static_assert(__builtin_offsetof(UnkKraidAIComponent_l5fb3d4, field_0x149c0) == 0x149c0, "layout");
 static_assert(__builtin_offsetof(UnkKraidAIComponent_l5fb3d4, field_0x149e0) == 0x149e0, "layout");
@@ -155,7 +140,7 @@ void fn_71005fb3d4(UnkKraidAIComponent_l5fb3d4* self) {
     new (&self->items) base::global::CRntVector<void*>(0xf);
     self->field_0x14a10 = 0;
     self->field_0x14a14 = false;
-    new (&self->nav_c) UnkKraidNavLink_l5fb3d4(NavCallback_l5fb3d4(self, fn_7100602110));
+    new (&self->nav_c) UnkCallbackLink(NavCallback_l5fb3d4(self, fn_7100602110));
     fn_71005f65e0(reinterpret_cast<char*>(self->part_c));
     fn_71005f25e0(reinterpret_cast<char*>(self->part_e));
     fn_71005f41c0(reinterpret_cast<char*>(self->part_b));
@@ -172,6 +157,6 @@ void fn_71005fb3d4(UnkKraidAIComponent_l5fb3d4* self) {
     self->field_0x14e00 = false;
     self->field_0x14e01 = false;
     new (&self->listener) UnkKraidListener_l5fb3d4;
-    new (&self->nav_b) UnkKraidNavLink_l5fb3d4(NavCallback_l5fb3d4(self, fn_7100602128));
-    new (&self->nav_a) UnkKraidNavLink_l5fb3d4(NavCallback_l5fb3d4(self, fn_7100602140));
+    new (&self->nav_b) UnkCallbackLink(NavCallback_l5fb3d4(self, fn_7100602128));
+    new (&self->nav_a) UnkCallbackLink(NavCallback_l5fb3d4(self, fn_7100602140));
 }

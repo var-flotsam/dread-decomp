@@ -7,21 +7,14 @@
 #include "base/math/CVectorOps.h"
 #include "game/CAbilityShinespark.h"
 #include "game/UnkObj_710081ccd0.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 using base::math::CVector3D;
 
-struct UnkRefCounted_l81c834 {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void Delete();
-    s32 ref_count;
-    UnkObj_710081ccd0* field_0x10;
-};
-
 // A counted reference, assigned out of line.
 struct UnkHandleA_l81c834 {
-    UnkRefCounted_l81c834* ptr;
+    WeakHandle* ptr;
 
     UnkHandleA_l81c834& operator=(const UnkHandleA_l81c834& o) asm("fn_71002a5d1c");
 };
@@ -101,7 +94,7 @@ struct UnkCmp_l81c834 {
     UnkCmp_l81c834(const UnkCmp_l81c834& o) : pos{o.pos.x, o.pos.y, o.pos.z}, mask(o.mask) {}
 
     bool Has(const UnkEntry_l81c834& e) const {
-        return (e.a.ptr->field_0x10->vf_0x58() & mask.words[0]) != 0;
+        return (reinterpret_cast<UnkObj_710081ccd0*>(e.a.ptr->target)->vf_0x58() & mask.words[0]) != 0;
     }
     bool operator()(const UnkEntry_l81c834& a, const UnkEntry_l81c834& b) const {
         CVector3D pb = {b.pos.x, b.pos.y, 0.0f};

@@ -1,6 +1,7 @@
 // Unit 2509 (collision contacts): a polygon collection shape against a 2D segment shape. The tree is
 // tried first, then the segment's centre and each polygon's first vertex.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "game/UnkCollisionPolygonList.h"
 #include "game/UnkPoint2D_d52bd0.h"
 #include "game/UnkTU2509.h"
 #include "game/UnkTU2517.h"
@@ -9,6 +10,7 @@
 #include "game/UnkXformNode.h"
 #include "game/logic/collision/CShape.h"
 #include "game/logic/collision/UnkColliderResult.h"
+#include "game/logic/collision/UnkPolygonCollectionOf.h"
 #include "types.h"
 
 struct UnkShapeTester_A5_b68;
@@ -43,15 +45,6 @@ static inline UnkColliderResult MakeContact(u32 value) {
 static inline base::math::Vector3 ToVec3(const UnkPoint2D_d52bd0& p) {
     return base::math::Vector3(p.x, p.y, 0.0f);
 }
-
-// One polygon of the collection (0x48 bytes).
-struct UnkPolygon_d52fcc {
-    const UnkPoint2D_d52bd0* points;
-    u8 pad_0x8[0x20];
-    f32 height;  // 0x28
-    u8 pad_0x2c[0x1c];
-};
-static_assert(sizeof(UnkPolygon_d52fcc) == 0x48, "UnkPolygon layout");
 
 // What the sink receives: which polygon (index in the high half, -1 for none), where, and flags.
 struct UnkContactHit_d52fcc {
@@ -93,7 +86,7 @@ struct UnkLocalQuery_d52fcc {
 
     // One polygon reported at `at` (moved by the query's offset and lifted to the middle of the
     // polygon's height); 1 without a sink.
-    UnkColliderResult Report(s32 id, const base::math::Vector3& at, const UnkPolygon_d52fcc& poly) {
+    UnkColliderResult Report(s32 id, const base::math::Vector3& at, const UnkCollisionPolygon& poly) {
         if (sink) {
             return sink->vf_0x10(
                 UnkContactHit_d52fcc(id, at + offset + base::math::Vector3(0.0f, 0.0f, poly.height * 0.5f), 0x39));
@@ -140,22 +133,8 @@ struct UnkSegmentShape_d52fcc : UnkShapeBase_d52fcc {
     }
 };
 
-struct UnkPolygonList_d52fcc {
-    UnkPolygon_d52fcc* data;
-    u32 count;
-
-    UnkPolygon_d52fcc* begin() const { return data; }
-    UnkPolygon_d52fcc* end() const { return data + count; }
-};
-
+struct UnkPolygonList_d52fcc;  // the list of the collection's polygons
 bool fn_71001247c8(const UnkPolygonList_d52fcc* polygons, const UnkPoint2D_d52bd0* point);
-
-struct UnkCollectionShape_d52fcc {
-    u8 pad_0x0[0x98];
-    u8 field_0x98;
-    u8 pad_0x99[0xf];
-    UnkPolygonList_d52fcc polygons;  // 0xa8
-};
 
 UnkColliderResult fn_7100d636d8(UnkShape10* self, const UnkSegment2D* seg, UnkLocalQuery* query);
 
@@ -165,7 +144,7 @@ static inline void ReportAt(UnkContactSink_d52fcc* sink, const base::math::Vecto
 }
 
 UnkColliderResult fn_7100d52fcc(UnkShapeTester_A5_b68* self, UnkShape* a, void* ta, UnkShape* b, void* tb, void* sink, u16 options) {
-    UnkCollectionShape_d52fcc* collection = reinterpret_cast<UnkCollectionShape_d52fcc*>(a);
+    auto* collection = reinterpret_cast<UnkPolygonCollectionOf<UnkCollisionPolygon>*>(a);
     UnkContactSink_d52fcc* contacts = static_cast<UnkContactSink_d52fcc*>(sink);
     const Transform* xa = static_cast<const Transform*>(ta);
     const Transform* xb = static_cast<const Transform*>(tb);
@@ -189,7 +168,7 @@ UnkColliderResult fn_7100d52fcc(UnkShapeTester_A5_b68* self, UnkShape* a, void* 
         if (collection->field_0x98) {
             const UnkPoint2D_d52bd0 centre = local.Centre();
             result = NoContact();
-            if (fn_71001247c8(&collection->polygons, &centre)) {
+            if (fn_71001247c8(reinterpret_cast<const UnkPolygonList_d52fcc*>(&collection->polygons), &centre)) {
                 if (!contacts)
                     result.bits |= 3;
                 else
@@ -198,7 +177,7 @@ UnkColliderResult fn_7100d52fcc(UnkShapeTester_A5_b68* self, UnkShape* a, void* 
         }
         if (!(result.bits & 3)) {
             u32 index = 0;
-            for (UnkPolygon_d52fcc* poly = collection->polygons.begin(); poly != collection->polygons.end();
+            for (UnkCollisionPolygon* poly = collection->polygons.begin(); poly != collection->polygons.end();
                  ++poly, ++index) {
                 if (local.Contains(UnkPoint2D_d52bd0(*poly->points))) {
                     if (!contacts)

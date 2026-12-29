@@ -6,15 +6,12 @@
 
 #include "base/ErasedValueVector.h"
 #include "base/CountedRef.h"
-#include "base/global/CStrId.h"
+#include "base/UnkMovableStrId.h"
 #include "game/CBeamBoxComponent.h"
 #include "game/CCentralUnitAIComponent.h"
 #include "game/CDemolitionBlockComponent.h"
 #include "game/UnkTU341.h"
 #include "types.h"
-
-using base::global::StringPoolEntry;
-using base::global::StringPool;
 
 struct UnkBeamSetBase_l8aba1c {
     char* vtable;
@@ -46,31 +43,9 @@ struct UnkBeamSet_l8aba1c : UnkBeamSetBase_l8aba1c {
     }
 };
 
-struct UnkBeamId_l8aba1c {
-    StringPoolEntry* data;
-
-    UnkBeamId_l8aba1c(const UnkBeamId_l8aba1c& other) : data(other.data) {
-        if (&g_string_pool->empty != data)
-            ++data->ref_count;
-    }
-    UnkBeamId_l8aba1c(UnkBeamId_l8aba1c&& other) : data(other.data) { other.data = &g_string_pool->empty; }
-    ~UnkBeamId_l8aba1c() {
-        if (StringPool* pool = g_string_pool) {
-            if (data && data != &pool->empty) {
-                --data->ref_count;
-                if (data->ref_count == 0) {
-                    StringPool_Release(pool, data);
-                    pool = g_string_pool;
-                }
-            }
-            data = &pool->empty;
-        }
-    }
-};
-
 struct UnkBeamEntry_l8aba1c {
     UnkBeamSet_l8aba1c set;
-    UnkBeamId_l8aba1c id;
+    UnkMovableStrId id;
 };
 static_assert(sizeof(UnkBeamEntry_l8aba1c) == 0x48, "entry size");
 
@@ -97,7 +72,7 @@ void fn_71008aba1c(UnkBeamVector_l8aba1c* self, const UnkBeamEntry_l8aba1c* valu
     for (u32 i = self->count - 1; i >= index; --i) {
         UnkBeamEntry_l8aba1c* e = &self->data[i];
         fn_71007b1928(&e[1].set, &e->set);
-        new (&e[1].id) UnkBeamId_l8aba1c(static_cast<UnkBeamId_l8aba1c&&>(e->id));
+        new (&e[1].id) UnkMovableStrId(static_cast<UnkMovableStrId&&>(e->id));
         self->data[i].~UnkBeamEntry_l8aba1c();
         if (i == 0)
             break;

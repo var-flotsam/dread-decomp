@@ -5,12 +5,11 @@
 #include "base/reflection/CClass.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
-#include "game/UnkPtrListNode.h"
 #include "game/UnkTU811.h"
 #include "game/behaviortree/CEmmySearchingAction.h"
+#include "game/behaviortree/UnkPathStepNode.h"
+#include "game/behaviortree/UnkRecordList_7101a47fd0.h"
 #include "types.h"
-
-extern char g_unk_7101a47fd0[];
 
 struct UnkRecord_b257g;
 struct UnkChild_b257g;
@@ -41,25 +40,20 @@ struct UnkPathStep_l51b290 {
     }
 };
 
-struct UnkPathNode_l51b290 {
-    UnkPathStep_l51b290 step;
-    UnkPathNode_l51b290* next;  // 0x20
-};
-
 struct UnkPath_l51b290 {
     void* vtable;
     u32 count;  // 0x8
-    UnkPathNode_l51b290* head;  // 0x10
-    UnkPathNode_l51b290* tail;  // 0x18
+    UnkPathStepNode<UnkPathStep_l51b290>* head;  // 0x10
+    UnkPathStepNode<UnkPathStep_l51b290>* tail;  // 0x18
     base::IAllocator* allocator;  // 0x20
 
     // The step at `index`, or null.
     UnkPathStep_l51b290* At(u32 index) {
         if (index >= count)
             return nullptr;
-        UnkPathNode_l51b290** link = &head;
+        UnkPathStepNode<UnkPathStep_l51b290>** link = &head;
         for (u32 i = 0; i < count; ++i) {
-            UnkPathNode_l51b290* node = *link;
+            UnkPathStepNode<UnkPathStep_l51b290>* node = *link;
             if (i == index)
                 return &node->step;
             link = &node->next;
@@ -71,11 +65,11 @@ struct UnkPath_l51b290 {
     void RemoveAt(u32 index) {
         if (index >= count)
             return;
-        UnkPathNode_l51b290* prev = nullptr;
-        UnkPathNode_l51b290* node = head;
+        UnkPathStepNode<UnkPathStep_l51b290>* prev = nullptr;
+        UnkPathStepNode<UnkPathStep_l51b290>* node = head;
         if (!node)
             return;
-        UnkPathNode_l51b290* next = node->next;
+        UnkPathStepNode<UnkPathStep_l51b290>* next = node->next;
         for (u32 i = 0; i < index; ++i) {
             if (!next)
                 return;
@@ -95,30 +89,6 @@ struct UnkPath_l51b290 {
             tail = nullptr;
         }
         allocator->Free(node);
-    }
-};
-
-struct UnkTempList_l51b290 {
-    void* vtable;
-    u32 count;
-    UnkPtrListNode* head;
-    UnkPtrListNode* tail;
-    base::IAllocator* allocator;
-    u32 tag;
-
-    UnkTempList_l51b290()
-        : vtable(g_unk_7101a47fd0 + 0x10), count(0), head(nullptr), tail(nullptr),
-          allocator(GetDefaultAllocator()), tag(0x13) {}
-    ~UnkTempList_l51b290() {
-        vtable = g_unk_7101a47fd0 + 0x10;
-        if (UnkPtrListNode* node = head) {
-            base::IAllocator* freer = allocator;
-            do {
-                UnkPtrListNode* next = node->next;
-                freer->Free(node);
-                node = next;
-            } while (node);
-        }
     }
 };
 
@@ -149,7 +119,7 @@ void fn_710051b290(UnkEmmySearchingAction_l51b290* self, u32 index,
 
     self->field_0x12af0 = false;
     UnkPathStep_l51b290 step = *self->path.At(index);
-    UnkTempList_l51b290 list;
+    UnkRecordList_7101a47fd0 list;
     u32 dropped = self->path.count - index - 1;
     for (u32 i = 0; i < dropped; ++i)
         self->path.RemoveAt(self->path.count - 1);

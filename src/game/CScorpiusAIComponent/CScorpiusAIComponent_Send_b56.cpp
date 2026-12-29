@@ -3,6 +3,7 @@
 // and 1) in place of the global one (otherwise as UnkSpitSend, src/game_s2/UnkSpitSend.h).
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../game_s2/UnkSpitSend.h"
+#include "game/UnkSentFloat.h"
 #include "types.h"
 
 struct UnkScorpiusOwner_b56a3 {
@@ -15,21 +16,15 @@ struct UnkScorpiusAI_b56a3 {
     UnkScorpiusOwner_b56a3* owner;
 };
 
-// A typed value: a 4-byte payload and its kind (1: float).
-struct UnkScorpiusValue_b56a3 {
-    f32 value;
-    u32 kind;
-};
-
 struct UnkScorpiusArg_b56a3 {
     s64 field_0x0;
-    UnkScorpiusValue_b56a3 value;
+    UnkSentFloat value;
 
-    UnkScorpiusArg_b56a3(UnkScorpiusValue_b56a3 v) : field_0x0(-1), value(v) {}
+    UnkScorpiusArg_b56a3(UnkSentFloat v) : field_0x0(-1), value(v) {}
 };
 
-static inline UnkScorpiusValue_b56a3 MakeFloat_b56a3(f32 value) {
-    UnkScorpiusValue_b56a3 v;
+static inline UnkSentFloat MakeFloat_b56a3(f32 value) {
+    UnkSentFloat v;
     v.value = value;
     v.kind = 1;
     return v;

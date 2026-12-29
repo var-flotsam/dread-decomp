@@ -42,6 +42,7 @@
 #include "game/UnkGameManagerIdTable.h"
 #include "game/UnkIdList.h"
 #include "game/UnkIdSet.h"
+#include "game/UnkIdTextData.h"
 #include "game/UnkMask.h"
 #include "game/UnkModelManager.h"
 #include "game/UnkPlayerSub.h"
@@ -52,6 +53,7 @@
 #include "game/UnkSubAreaDropTargetView.h"
 #include "game/UnkSubAreaEntity.h"
 #include "game/UnkSubAreaEntityList.h"
+#include "game/UnkSubAreaRequestFlags.h"
 #include "game/UnkTU0.h"
 #include "game/UnkTU23.h"
 #include "game/UnkTU2505.h"
@@ -141,11 +143,6 @@ using UnkPathIdMember = base::UnkStrIdMemberOf<g_file_path_pool>;  // a file-pat
 
 // A queued sub-area request (0x10 bytes): an id and three flags (+0x8 picks the handler, +0x9 is
 // passed on).
-struct UnkSubAreaRequestFlags {
-    u8 field_0x0;
-    u8 field_0x1;
-    u8 field_0x2;
-};
 struct UnkSubAreaRequest {
     base::UnkStrIdMember id;
     UnkSubAreaRequestFlags flags;
@@ -266,17 +263,9 @@ CFilePathStrId fn_7100e01d98(UnkGameManager* self, const CStrId& scenario, const
 // The extension of the file read last.
 extern CStrId g_unk_71729daef0 __attribute__((visibility("hidden")));
 
-// The pooled data behind a file-path id as its text accessor sees it: the text at +0x10 and a
-// count of the reads at +0x44.
-struct UnkIdTextData_CSubAreaManager {
-    u8 pad_0x0[0x10];
-    CRntString str;
-    u8 pad_0x40[0x4];
-    s32 reads;
-};
 static inline const char* PathText(const CFilePathStrId& id) {
-    ++reinterpret_cast<UnkIdTextData_CSubAreaManager*>(id.data)->reads;
-    const char* s = reinterpret_cast<UnkIdTextData_CSubAreaManager*>(id.data)->str.data;
+    ++reinterpret_cast<UnkIdTextData*>(id.data)->reads;
+    const char* s = reinterpret_cast<UnkIdTextData*>(id.data)->str.data;
     return s ? s : g_empty_text;
 }
 

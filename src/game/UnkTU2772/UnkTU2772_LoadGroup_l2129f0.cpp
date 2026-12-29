@@ -1,18 +1,14 @@
 // nn::atk-ish unit 2772: loads every item of a group listed in a bank's data (as wave indices or whole files).
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "game/UnkAtkGroupEntry.h"
 #include "game/UnkAtkInfo_b0150.h"
 #include "game/UnkAtkLoader.h"
 #include "game/UnkTU2772.h"
 #include "types.h"
 
-struct UnkAtkGroupEntry_b0150 {
-    u32 id;     // 0x0
-    u32 index;  // 0x4
-};
-
 struct UnkAtkGroup_b0150 {
     u32 count;  // 0x0
-    UnkAtkGroupEntry_b0150 entries[1];  // 0x4
+    UnkAtkGroupEntry entries[1];  // 0x4
 };
 
 struct UnkAtkCursor_b0150 {

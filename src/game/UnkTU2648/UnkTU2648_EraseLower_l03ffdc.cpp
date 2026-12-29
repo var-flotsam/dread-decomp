@@ -1,6 +1,8 @@
 // Unit 2648: erases the entry of a string-id map whose key is the given id's text in lower case; returns
 // whether there was one (fn_710103ffdc).
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "base/UnkTunableLine.h"
+#include "base/global/CRntDictionary.h"
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"
 #include "base/global/StringPool.h"
@@ -14,64 +16,17 @@ using base::global::StringPoolEntry;
 struct UnkIdMap_l03f804;
 struct UnkIdNode_l03f804;
 
-// A node of the map: its key first, the bucket chain at +0x5e8.
-struct UnkIdNode_l03ffdc {
-    StringPoolEntry* key;
-    u8 unk_0x8[0x5e0];
-    UnkIdNode_l03ffdc* chain;  // 0x5e8
+// The value a node holds (0x5d0 bytes).
+struct UnkEntry_l03ffdc {
+    u8 unk_0x0[0x5d0];
 };
-static_assert(__builtin_offsetof(UnkIdNode_l03ffdc, chain) == 0x5e8, "chain");
+using UnkMap_l03ffdc = base::global::CRntDictionary<CStrId, UnkEntry_l03ffdc>;
+static_assert(__builtin_offsetof(UnkMap_l03ffdc::TNode, bucket_next) == 0x5e8, "chain");
 
-struct UnkIdMap_l03ffdc {
-    u8 unk_0x0[0x10];
-    UnkIdNode_l03ffdc** buckets;  // 0x10
-    u32 count;                    // 0x18
-    u32 capacity;                 // 0x1c: the hash modulus
-};
-
-// The bucket a key hashes to; null while there are none.
-inline UnkIdNode_l03ffdc** Bucket_l03ffdc(UnkIdMap_l03ffdc* map, StringPoolEntry* const& key) {
-    if (!map->count)
-        return nullptr;
-    const StringPoolEntry* hashed = static_cast<const StringPoolEntry*>(key);
-    u32 h = hashed->Hash();
-    u32 i = h % map->capacity;
-    return map->buckets + i;
-}
-
-// The node of a key, or null.
-inline UnkIdNode_l03ffdc* Find_l03ffdc(UnkIdMap_l03ffdc* map, StringPoolEntry* const& key) {
-    if (UnkIdNode_l03ffdc** b = Bucket_l03ffdc(map, key))
-        for (UnkIdNode_l03ffdc* n = *b; n; n = n->chain)
-            if (n->key == key)
-                return n;
-    return nullptr;
-}
-
-// A string with 0x100 bytes of inline storage (0x148 bytes).
-struct UnkInlineString_l03ffdc {
-    u8 str[0x30];
-    char* storage_vtable;  // +0x30
-    u8 buffer[0x100];
-    u64 field_0x138;
-    u32 field_0x140;
-
-    CRntString* Str() { return reinterpret_cast<CRntString*>(str); }
-    explicit UnkInlineString_l03ffdc(const char* text) {
-        CRntString_InitWithAllocator(Str(), reinterpret_cast<base::IAllocator*>(&storage_vtable));
-        storage_vtable = reinterpret_cast<char*>(g_inline_string_256_allocator_vtable + 2);
-        field_0x138 = 0;
-        field_0x140 = 0;
-        CRntString_AssignCString(Str(), text);
-    }
-    ~UnkInlineString_l03ffdc() {
-        CRntString_Clear(Str());
-        CRntString_Destroy(Str());
-    }
-};
+struct UnkIdMap_l03ffdc;
 
 // `text` with A-Z turned into a-z.
-inline UnkInlineString_l03ffdc LowerCase_l03ffdc(const char* text) {
+inline UnkTunableLine LowerCase_l03ffdc(const char* text) {
     char lower[0x100];
     lower[0] = 0;
     u32 length = __builtin_strlen(text);
@@ -82,7 +37,7 @@ inline UnkInlineString_l03ffdc LowerCase_l03ffdc(const char* text) {
         }
         lower[length] = 0;
     }
-    return UnkInlineString_l03ffdc(lower);
+    return UnkTunableLine(lower);
 }
 
 // A string id built from a string (fn_7100000850), released as CStrId is.
@@ -109,7 +64,7 @@ struct UnkKeyId_l03ffdc {
 bool fn_710103ffdc(UnkIdMap_l03ffdc* self, const CStrId& key) {
     UnkKeyId_l03ffdc id(*LowerCase_l03ffdc(key.Text()).Str());
     bool erased = false;
-    if (Find_l03ffdc(self, id.data)) {
+    if (reinterpret_cast<const UnkMap_l03ffdc*>(self)->FindNode(reinterpret_cast<const CStrId&>(id))) {
         fn_710103f804(reinterpret_cast<UnkIdMap_l03f804*>(self), reinterpret_cast<const CStrId*>(&id));
         erased = true;
     }

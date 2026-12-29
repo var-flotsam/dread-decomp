@@ -6,17 +6,10 @@
 #include "game/CKraidAIComponent.h"
 #include "game/CKraidAttack.h"
 #include "game/UnkActor.h"
+#include "game/UnkKraidAttackNode.h"
 #include "types.h"
 
 using base::reflection::ReflectedObject;
-
-// Entries of the Kraid AI component's attacker list.
-struct UnkKraidAttackNode_l5f44f0 {
-    u8 unk_0x0[0x8];
-    void* attack;  // 0x8
-    u8 unk_0x10[0x8];
-    UnkKraidAttackNode_l5f44f0* next;  // 0x18
-};
 
 struct UnkKraidAI_l5f44f0 : ReflectedObject {
     u8 unk_0x8[0x14b78];
@@ -28,7 +21,7 @@ static_assert(__builtin_offsetof(UnkKraidAI_l5f44f0, other_attack) == 0x14bc0, "
 
 struct UnkAttackList_l5f44f0 {
     u8 unk_0x0[0x10];
-    UnkKraidAttackNode_l5f44f0* head;  // 0x10
+    UnkKraidAttackNode* head;  // 0x10
 };
 
 struct UnkAttackContext_l5f44f0 {
@@ -59,7 +52,7 @@ bool fn_71005f44f0(UnkKraidFierceSwipeAttack_l5f44f0* self, UnkAttackContext_l5f
     bool other_seen = false;
     const void* other = ai->other_attack;
     const void* slap = ai->slap_attack;
-    for (UnkKraidAttackNode_l5f44f0* node = context->list->head; node; node = node->next) {
+    for (UnkKraidAttackNode* node = context->list->head; node; node = node->next) {
         if (node->attack == slap) {
             if (others == 0)
                 return false;

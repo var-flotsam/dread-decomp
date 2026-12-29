@@ -6,9 +6,9 @@
 #include "base/UnkDestructors.h"
 #include "base/UnkTunableLine.h"
 #include "base/global/CStrId.h"
-#include "game/CAbilityGhostAura.h"
 #include "game/CAnimationComponent.h"
 #include "game/CEnemyMovement.h"
+#include "game/UnkAnimationLink.h"
 #include "game/UnkMotionRule.h"
 #include "game/UnkStruct_71007142e8.h"
 #include "game/UnkTU1141.h"
@@ -67,31 +67,6 @@ struct UnkPatrolAction_l388fac;
 void fn_710038a24c(UnkPatrolAction_l388fac* self);
 void fn_710038a260(UnkPatrolAction_l388fac* self);
 
-// A listener on the animation: the callback with its context, and the weak handle of what it listens to.
-struct UnkPatrolLink_l388fac {
-    u8 pad_0x0[0x8];
-    UnkPatrolAction_l388fac* context;  // 0x8
-    void (*callback)(UnkPatrolAction_l388fac*);  // 0x10
-    UnkWeakRef ref;  // 0x18
-
-    // Stops listening to the animation the handle points at, and drops the handle.
-    void Detach() {
-        if (WeakHandle* h = ref.handle) {
-            if (UnkWeakTarget* target = h->target)
-                fn_710117b3f0(target, this);
-            ResetRef(&ref.handle);
-        }
-    }
-    // Listens to `animation` instead.
-    void Attach(UnkWeakTarget* animation) {
-        Detach();
-        if (animation) {
-            fn_7100316018(animation, &ref);
-            fn_710117b3e8(ref.handle ? ref.handle->target : nullptr, this);
-        }
-    }
-};
-
 struct UnkPatrolAction_l388fac {
     u8 pad_0x0[0x18];
     UnkPatrolActor_l388fac* actor;  // 0x18
@@ -104,7 +79,7 @@ struct UnkPatrolAction_l388fac {
     u8 pad_0x51[3];
     s32 state;  // 0x54
     u8 pad_0x58[0x18];
-    UnkPatrolLink_l388fac link;  // 0x70
+    UnkAnimationLink link;  // 0x70
     base::UnkStrIdMember animation;  // 0x90
     base::UnkStrIdMember push;  // 0x98
     bool field_0xa0;
@@ -179,7 +154,7 @@ void fn_7100388fac(UnkPatrolAction_l388fac* self) {
     }
 
     self->link.context = self;
-    self->link.callback = fn_710038a260;
+    self->link.callback = reinterpret_cast<void (*)()>(fn_710038a260);
     self->link.Attach(reinterpret_cast<UnkWeakTarget*>(animations));
     self->moving = false;
     if (fn_71010cc3a4(movement) == 4)

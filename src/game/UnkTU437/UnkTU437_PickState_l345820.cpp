@@ -20,6 +20,7 @@
 #include "game/UnkTU39.h"
 #include "game/UnkTU437.h"
 #include "game/UnkTU54.h"
+#include "game/UnkTrackRecord_ovb0082.h"
 #include "reflected/CCharClassAnalogAimActionTrack.h"
 #include "reflected/CCharClassAnalogAimTrack.h"
 #include "reflected/CCharClassAttackFailTrack.h"
@@ -155,14 +156,6 @@ struct UnkAimRecord_l345820 {
 static_assert(__builtin_offsetof(UnkAimRecord_l345820, name) == 0x40, "layout");
 static_assert(__builtin_offsetof(UnkAimRecord_l345820, field_0xa0) == 0xa0, "layout");
 
-// A track that fills a request in.
-struct UnkAimRequestTrack_l345820 {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10();
-    virtual void vf_0x18(ActionInsertRequest* request);
-};
-
 static const u64 kActionTrack_l345820 = 0xf4061ff25a2163d6;
 
 static inline bool HasTrack_l345820(UnkAnimationComponent* animation, const base::reflection::CClass* cls) {
@@ -271,7 +264,7 @@ u32 fn_7100345820(UnkAim_l347540* self_, u32 current, bool forced) {
         if (action_query.result) {
             ActionInsertRequest action_request(ActionInsertRequest::DefaultTime(), ActionInsertRequest::DefaultStart(),
                                                base::global::timeline::AllLayers().bits);
-            reinterpret_cast<UnkAimRequestTrack_l345820*>(action_query.result)->vf_0x18(&action_request);
+            reinterpret_cast<UnkTrackRecord_ovb0082*>(action_query.result)->vf_0x18(&action_request);
             if (action_request.action != -1 && !IsPlaying_l345820(animation, action_request))
                 CAnimationComponent_SendActionRequestRecordToTrack(
                     reinterpret_cast<UnkStruct_7101176ea8*>(animation),

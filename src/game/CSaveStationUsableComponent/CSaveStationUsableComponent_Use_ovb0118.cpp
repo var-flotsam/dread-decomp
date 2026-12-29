@@ -9,6 +9,7 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
+#include "base/global/StringPool.h"
 #include "base/reflection.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "base/reflection/UnkClassGetters.h"
@@ -119,15 +120,9 @@ bool CSaveStationUsableComponent_AskSaveQuestion(UnkSaveStation_ovb0118* self, U
 
 struct UnkMgr_0xf18;
 
-struct UnkSaveStationName_ovb0118 {
-    u8 pad_0x0[0x10];
-    char text[0x34];
-    u32 use_count;  // 0x44
-};
-
 struct UnkSaveStationClass2_ovb0118 {
     u8 pad_0x0[0x190];
-    UnkSaveStationName_ovb0118* music;  // 0x190
+    base::global::StringPoolEntry* music;  // 0x190
 };
 
 struct UnkSaveStation2_ovb0118 {
@@ -169,8 +164,8 @@ void CSaveStationUsableComponent_TickStartLevelMusicWait(UnkSaveStation2_ovb0118
                                                                   : nullptr;
     void* music = MusicManager();
     // Counted through an aliasing type: the original reloads the name after it.
-    ++*reinterpret_cast<UnkAliasU32_ovb0118*>(&char_class->music->use_count);
-    const char* name = char_class->music->text;
+    ++*reinterpret_cast<UnkAliasU32_ovb0118*>(&char_class->music->reads);
+    const char* name = reinterpret_cast<const char*>(&char_class->music->string);
     alignas(8) u32 mask = AllMusicLayers_ovb0118();
     if (fn_7100fd6f74(music, name, &mask)) {
         f32 wait = g_tunable_usable_component.music_wait;

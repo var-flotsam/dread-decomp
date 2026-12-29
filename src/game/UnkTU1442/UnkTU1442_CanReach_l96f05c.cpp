@@ -9,6 +9,7 @@
 #include "base/reflection/UnkClassGetters.h"
 #include "game/UnkAIPathSearch.h"
 #include "game/UnkAnimationComponent.h"
+#include "game/behaviortree/UnkSabotoruSearchOut_l675d54.h"
 #include "types.h"
 
 using base::math::CVector2D;
@@ -52,15 +53,6 @@ struct UnkSelf_l96f05c {
     bool has_limit;  // 0xc84
 };
 
-// The side search's result as this function holds it: 0x14 bytes.
-struct UnkSearchOut_l96f05c {
-    CVector2D a;
-    CVector2D b;
-    f32 distance;
-
-    UnkSearchOut_l96f05c() : a{0.0f, 0.0f}, b{0.0f, 0.0f}, distance(-1.0f) {}
-};
-
 // The third column of a transform: the direction it faces.
 static inline CVector3D UnkAxisZ(const base::math::Matrix44& m) {
     CVector3D v;
@@ -93,7 +85,7 @@ bool fn_710096f05c(UnkSelf_l96f05c* self, UnkTarget_l96f05c* target, const CVect
     s32 edge_from = -1;
     s32 edge_to = -1;
     f32 step = ai->vf_0x6f0();
-    UnkSearchOut_l96f05c out;
+    UnkSabotoruSearchOut_l675d54 out;
     const CVector2D* to = &target->pos;
 
     CVector2D dir;

@@ -5,21 +5,15 @@
 
 #include "base/math/CVector.h"
 #include "base/math/UnkSegment2D.h"
+#include "game/logic/collision/UnkPolygonShape_ee29a0.h"
 #include "types.h"
 
 using base::math::CVector2D;
 using base::math::CVector3D;
 
-struct UnkWorld_lc71894 {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10();
-    virtual s32 vf_0x18();  // its kind
-};
-
 struct UnkWorldOwner_lc71894 {
     u8 pad_0x0[0x158];
-    UnkWorld_lc71894* world;  // 0x158
+    UnkShape_ee29a0* world;  // 0x158
 };
 
 struct UnkWorldHolder_lc71894 {
@@ -73,8 +67,8 @@ bool fn_7100c71894(void* self, const UnkSegment2D* edge, void* unused, u32 start
     u32 count = list->count;
     for (u32 i = start + 1; i < count; ++i) {
         if (!list->At(i).used) {
-            UnkWorld_lc71894* world = list->At(i).holder->owner->world;
-            if ((world != nullptr) & (world->vf_0x18() == 4)) {
+            UnkShape_ee29a0* world = list->At(i).holder->owner->world;
+            if ((world != nullptr) & (world->Kind() == 4)) {
                 CVector2D point;
                 fn_710007b430(&point, &list->At(i).place.pos);
                 if (fn_7100125c64(edge, &point, true, 0.01f)) {

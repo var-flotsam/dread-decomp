@@ -132,11 +132,6 @@ struct UnkPickOwner_l9d2558 {
     CVector3D Position() const { return {x, y, z}; }
 };
 
-struct UnkPickValue_l9d2558 {
-    CStrId id;
-    u64 field_0x8;
-};
-
 struct UnkPickable_l9d2558 {
     u8 pad_0x0[0x18];
     UnkPickOwner_l9d2558* owner;  // 0x18
@@ -148,7 +143,7 @@ struct UnkPickable_l9d2558 {
     void* tile;                // 0x130
     UnkPickPool_l9d2558 pool;  // 0x138
     u8 pad_0x160[0x18];
-    UnkPickValue_l9d2558* values;  // 0x178
+    CGameBBPropID* values;         // 0x178
     u64* keys;                     // 0x180
     u32 count;                     // 0x188
     u8 pad_0x18c[0x14];
@@ -195,7 +190,7 @@ static inline const CGameBBPropID& Qid_71009d2558(UnkPropertyEx<>& item) {
 static inline void ReadFlag_71009d2558(UnkPickable_l9d2558* self, CBlackboard* blackboard, const CStrId& section_id,
                             const UnkProperty& property, bool* out) {
     u64 index = self->IndexOf(property);
-    UnkPickValue_l9d2558* values = self->values;
+    CGameBBPropID* values = self->values;
     if (CBlackboard::CSection* section = fn_7101047270(blackboard, section_id))
         fn_710006d11c(section, &values[index].id, out);
 }

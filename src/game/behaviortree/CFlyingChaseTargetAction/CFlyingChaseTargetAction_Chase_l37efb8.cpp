@@ -12,6 +12,7 @@
 #include "game/UnkAIComponent.h"
 #include "game/UnkActor.h"
 #include "game/UnkAnimationComponent.h"
+#include "game/UnkPointTarget.h"
 #include "game/UnkXformNode.h"
 #include "game_s2/UnkParams.h"
 #include "types.h"
@@ -20,16 +21,6 @@ using base::math::Vector3;
 using base::reflection::CType;
 using base::reflection::ReflectedObject;
 using base::reflection::UnkReflValue;
-
-extern void* g_unk_7101a25b60[];
-
-// The target of a goto-point request: a point (CAIGotoPointNavigationState::SPointTarget's layout).
-struct UnkPointTarget_l37efb8 {
-    void** vtable;
-    Vector3 point;  // 0x8
-
-    explicit UnkPointTarget_l37efb8(const Vector3& p) : vtable(g_unk_7101a25b60 + 2), point(p) {}
-};
 
 // The goto-point request block handed to fn_71006f4b0c (the vtable-0x7101a25b38 kind).
 struct UnkGotoParams_l37efb8 {
@@ -185,7 +176,7 @@ s32 fn_710037efb8(UnkFlyingChaseTargetAction_l37efb8* self) {
 
         if (self->state != 2) {
             UnkGotoParams_l37efb8 params(speed);
-            UnkPointTarget_l37efb8 request(point);
+            UnkPointTarget request(point);
             params.has_value = true;
             params.SetValue(fn_7100701c54(), &request);
             fn_71006f4b0c(navigation, &params, 0);

@@ -6,6 +6,7 @@
 // ids, the last in the base with vtable g_unk_7101a21718).
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkDestructors.h"
+#include "base/UnkStrIdPair.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "game/animtree/CAnimTreeDef.h"
@@ -13,7 +14,6 @@
 #include "game_s2/UnkOwnedList.h"
 #include "types.h"
 
-using base::global::CStrId;
 using base::global::StringPoolEntry;
 
 struct UnkIdPair10Array;
@@ -85,11 +85,6 @@ UnkIdPairArray_ovb0120* fn_71002da7a4(UnkIdPairArray_ovb0120* self, const UnkIdP
     return self;
 }
 
-struct UnkIdPair_ovb0120 {
-    CStrId first;
-    CStrId second;
-};
-
 // Mode 2 keeps the value and the pair out of line, reached through the pointers in their slots.
 struct UnkAnimTreeVariant_ovb0120 {
     union {
@@ -97,15 +92,15 @@ struct UnkAnimTreeVariant_ovb0120 {
         u32* value_ptr;
     };
     union {
-        UnkIdPair_ovb0120 pair;
-        UnkIdPair_ovb0120* pair_ptr;
+        UnkStrIdPair pair;
+        UnkStrIdPair* pair_ptr;
     };
     u32 mode;  // 0x18
 
     u32& Value() { return mode == 2 ? *value_ptr : value; }
     const u32& Value() const { return mode == 2 ? *value_ptr : value; }
-    UnkIdPair_ovb0120& Pair() { return mode == 2 ? *pair_ptr : pair; }
-    const UnkIdPair_ovb0120& Pair() const { return mode == 2 ? *pair_ptr : pair; }
+    UnkStrIdPair& Pair() { return mode == 2 ? *pair_ptr : pair; }
+    const UnkStrIdPair& Pair() const { return mode == 2 ? *pair_ptr : pair; }
 };
 static_assert(__builtin_offsetof(UnkAnimTreeVariant_ovb0120, mode) == 0x18, "UnkAnimTreeVariant_ovb0120 layout");
 
@@ -114,8 +109,8 @@ void* fn_71002d9808(void* dst, const void* src) {
     const UnkAnimTreeVariant_ovb0120* other = static_cast<const UnkAnimTreeVariant_ovb0120*>(src);
     if (self != other) {
         self->Value() = other->Value();
-        const UnkIdPair_ovb0120& from = other->Pair();
-        UnkIdPair_ovb0120& to = self->Pair();
+        const UnkStrIdPair& from = other->Pair();
+        UnkStrIdPair& to = self->Pair();
         to.first = from.first;
         to.second = from.second;
     }
@@ -125,8 +120,8 @@ void* fn_71002d9808(void* dst, const void* src) {
 template <bool Indirect>
 static inline void MoveFrom(UnkAnimTreeVariant_ovb0120* self, UnkAnimTreeVariant_ovb0120* other) {
     self->Value() = Indirect ? *other->value_ptr : other->value;
-    UnkIdPair_ovb0120& from = Indirect ? *other->pair_ptr : other->pair;
-    UnkIdPair_ovb0120& to = self->Pair();
+    UnkStrIdPair& from = Indirect ? *other->pair_ptr : other->pair;
+    UnkStrIdPair& to = self->Pair();
     to.first.ReleaseAndTake(from.first);
     to.second.ReleaseAndTake(from.second);
 }

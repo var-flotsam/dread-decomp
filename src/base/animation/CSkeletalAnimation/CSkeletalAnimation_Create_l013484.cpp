@@ -20,6 +20,7 @@ inline namespace __1 {
 #include "base/animation/CAnimationResource.h"
 #include "base/animation/CBlendSpace1D.h"
 #include "base/animation/UnkAnimInstanceMaker.h"
+#include "base/core/AssetID.h"
 #include "base/core/CAsset.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CStrId.h"
@@ -49,21 +50,16 @@ static inline const UnkAssetResRef& AsRef(const UnkAnimResourceHolder& holder) {
     return reinterpret_cast<const UnkAssetResRef&>(holder);
 }
 
-// The animation category's id and a file path, as the registry looks a resource up.
-struct UnkAnimFileIds {
-    CStrId category;
-    CFilePathStrId path;
-
-    const base::core::AssetID* AsAssetID() const { return reinterpret_cast<const base::core::AssetID*>(this); }
-};
+static inline const base::core::AssetID* AsPointer(const base::core::AssetID& ids) { return &ids; }
 
 UnkAnimInstancePtr fn_7100013484(const CFilePathStrId& path) {
     UnkAnimInstancePtr result;
     if (path.data == &g_file_path_pool->empty)
         return result;
+    // The animation category's id and a file path, as the registry looks a resource up.
     UnkAssetResRef resource = MakeResourceFromRegistryFactory(
-        g_unk_7101d4bbc0, UnkAnimFileIds{*reinterpret_cast<const CStrId*>(g_unk_7101d4b418), path}.AsAssetID(),
-        true, nullptr);
+        g_unk_7101d4bbc0,
+        AsPointer(base::core::AssetID(*reinterpret_cast<const CStrId*>(g_unk_7101d4b418), path)), true, nullptr);
     if (resource.ptr) {
         const UnkAnimAssetRef asset(resource.ptr);
         result = fn_7100013734(AsRef(UnkAnimResourceHolder{asset.ptr}));

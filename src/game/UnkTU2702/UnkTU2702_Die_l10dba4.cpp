@@ -28,6 +28,7 @@
 #include "game/UnkTimelineComponent.h"
 #include "game/UnkXParasiteAI.h"
 #include "game/UnkXformNode.h"
+#include "game/behaviortree/UnkOptVec3_l5a5b98.h"
 #include "game_s2/WeakHandle.h"
 #include "types.h"
 
@@ -104,12 +105,8 @@ static_assert(__builtin_offsetof(UnkDeathAI_l10dba4, tuning) == 0x1610, "layout"
 static_assert(__builtin_offsetof(UnkDeathAI_l10dba4, direction) == 0x1464c, "layout");
 
 // A direction that may be unset: its value and flag.
-struct UnkOptVec3Data_l10dba4 {
-    Vector3 value;
-    bool set;
-};
-struct UnkOptVec3_l10dba4 : UnkOptVec3Data_l10dba4 {
-    UnkOptVec3_l10dba4() : UnkOptVec3Data_l10dba4() {}
+struct UnkOptVec3_l10dba4 : UnkOptVec3_l5a5b98 {
+    UnkOptVec3_l10dba4() : UnkOptVec3_l5a5b98() {}
 };
 
 // The block handed to the movement (fn_71010c7e6c); the vtable tells the kinds apart.

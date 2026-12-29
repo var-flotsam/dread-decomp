@@ -4,6 +4,7 @@
 // 0x178) the event's name and requests state 3 from the state machine at +0x180 (the template of
 // src/game/UnkStateMachineSetA6_b62.cpp, copied here; last state 7, "none" 6).
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "base/UnkStrIdTable.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "base/global/CStrId.h"
 #include "game/CBlackboard.h"
@@ -110,11 +111,6 @@ struct UnkPlatformEntity_ovb0103 {
     UnkPlatformSlotsComp_ovb0103* slots;
 };
 
-struct UnkPlatformValue_ovb0103 {
-    CStrId name;
-    u64 field_0x8;
-};
-
 struct UnkPlatform_ovb0103 {
     u8 pad_0x0[0x30];
     UnkPlatformEntity_ovb0103* entity;
@@ -127,7 +123,7 @@ struct UnkPlatform_ovb0103 {
     u8 pad_0x178[0x180 - 0x178];
     UnkSmMachine_b61 machine;  // 0x180
     u8 pad_0x230[0x570 - 0x230];
-    UnkPlatformValue_ovb0103* values;  // 0x570
+    UnkStrIdTableValue* values;  // 0x570
     u64* keys;
     u32 count;
     u8 pad_0x584[0x5a0 - 0x584];
@@ -152,9 +148,9 @@ void CWeightActivatedPlatformSmartObjectComponent_LoadFromBlackboard(UnkPlatform
                     break;
             }
         }
-        UnkPlatformValue_ovb0103* values = self->values;
+        UnkStrIdTableValue* values = self->values;
         CBlackboard::CSection* s = fn_7101047270(blackboard, section);
-        bool ok = s && fn_710006d11c(s, &values[index].name, &value);
+        bool ok = s && fn_710006d11c(s, &values[index].id, &value);
         finished = ok && value;
     }
     if (finished)

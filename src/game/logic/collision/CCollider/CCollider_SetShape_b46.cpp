@@ -3,13 +3,8 @@
 // with the change notice (vtable slot 0x38) sent, then the new one and whether it is owned are
 // stored and the notice is sent again.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "game/logic/collision/UnkColliderShape_b46a3.h"
 #include "types.h"
-
-struct UnkColliderShape_b46a3 {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10();  // deletes
-};
 
 struct UnkColliderShapeHolder_b46a3 {
     void** vtable;

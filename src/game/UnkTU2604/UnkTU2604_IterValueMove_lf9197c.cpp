@@ -3,23 +3,15 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkCollectionIter.h"
 #include "base/global/CStrId.h"
+#include "game/UnkWords5.h"
 #include "types.h"
 
 using base::global::CStrId;
 
-// Five words copied as one.
-struct UnkIdData_lf9197c {
-    u32 field_0x0;
-    u32 field_0x4;
-    u32 field_0x8;
-    u32 field_0xc;
-    u32 field_0x10;
-};
-
 // A string id and its data.
 struct UnkIdRecord_lf9197c {
     CStrId id;
-    UnkIdData_lf9197c data;  // 0x8
+    UnkWordBlock5 data;  // 0x8
 };
 static_assert(sizeof(UnkIdRecord_lf9197c) == 0x20, "UnkIdRecord_lf9197c layout");
 

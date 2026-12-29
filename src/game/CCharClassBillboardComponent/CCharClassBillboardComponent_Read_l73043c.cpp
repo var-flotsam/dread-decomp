@@ -8,6 +8,7 @@
 #include "base/global/CStrId.h"
 #include "game/CCharClassComponent.h"
 #include "game/CDizzeanSwarmControllerComponent.h"
+#include "game/UnkBillboardRecord.h"
 #include "game/UnkTU0.h"
 #include "game/UnkTU2560.h"
 #include "game/UnkTU56.h"
@@ -15,7 +16,6 @@
 #include "types.h"
 
 using base::global::CRntFile;
-using base::global::CRntVector;
 using base::global::CStrId;
 using base::global::StrIdBase;
 
@@ -39,26 +39,6 @@ struct UnkBillboardRequest_l73043c {
           field_0x1c(0), field_0x20(1.0f) {}
 };
 static_assert(__builtin_offsetof(UnkBillboardRequest_l73043c, field_0x20) == 0x20, "request layout");
-
-// A record: an id, a flag and one value per key in four arrays (only the offsets are read here).
-struct UnkBillboardRecord_l73043c {
-    CStrId id;
-    bool field_0x8;
-    CRntVector<base::math::Vector3> offsets;  // 0x10
-    CRntVector<f32> scales;        // 0x38
-    CRntVector<u8> flags;          // 0x60
-    CRntVector<f32> alphas;        // 0x88
-
-    UnkBillboardRecord_l73043c()
-        : id(g_empty_text, true), field_0x8(false), offsets(0xf), scales(0xf), flags(0xf), alphas(0xf) {}
-    ~UnkBillboardRecord_l73043c() {
-        alphas.Free();
-        flags.Free();
-        scales.Free();
-        offsets.Free();
-    }
-};
-static_assert(sizeof(UnkBillboardRecord_l73043c) == 0xb0, "record layout");
 
 struct UnkBillboardClass_l73043c {
     u8 pad_0x0[0xd0];
@@ -117,7 +97,7 @@ bool CCharClassBillboardComponent_ReadFromFile(UnkBillboardClass_l73043c* self, 
         s32 record_count = 0;
         CRntFile_Read(file, &record_count, 4, 1);
         for (s32 i = 0; i < record_count; ++i) {
-            UnkBillboardRecord_l73043c record;
+            UnkBillboardArraysRecord record;  // one value per key in its arrays; only the offsets are read here
             const char* id;
             CRntFile_ReadCString(file, &id);
             CStrId record_id(id, true);

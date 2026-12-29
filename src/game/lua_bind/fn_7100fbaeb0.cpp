@@ -4,6 +4,7 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../../lib/lua/lua.h"
 #include "base/file/nx/CDeviceNX.h"
+#include "base/file/nx/UnkStrList_l02e468.h"
 #include "base/global/CRntString.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
@@ -39,14 +40,8 @@ static inline void* FindObject(UnkGameManager* manager, const CStrId& id, u32 fl
     return fn_7100deba8c(manager, &hash, &flags);
 }
 
-// A node of the argument reader's string list: a string and the next node.
-struct UnkLuaNameNode_lfbaeb0 {
-    CRntString text;
-    UnkLuaNameNode_lfbaeb0* next;  // 0x30
-};
-
 // A list of strings filled by the argument reader's "S".
-struct UnkLuaNameList_lfbaeb0 : base::UnkVtableList<UnkLuaNameNode_lfbaeb0> {
+struct UnkLuaNameList_lfbaeb0 : base::UnkVtableList<UnkStrNode_l02e468> {
     UnkLuaNameList_lfbaeb0() {
         vtable = g_unk_7101a1a070 + 2;
         count = 0;
@@ -141,10 +136,10 @@ int fn_7100fbaeb0(lua_State* L) {
     if (!target)
         return 0;
     CRntVector<UnkIdPair_lfbaeb0> pairs(0xf);
-    for (UnkLuaNameNode_lfbaeb0* node = names.head; node;) {
-        UnkNameId_lfbaeb0 first(node->text);
+    for (UnkStrNode_l02e468* node = names.head; node;) {
+        UnkNameId_lfbaeb0 first(node->str);
         node = node->next;
-        UnkNameId_lfbaeb0 second(node->text);
+        UnkNameId_lfbaeb0 second(node->str);
         node = node->next;
         pairs.PushBackCopy(UnkIdPair_lfbaeb0(first, second));
     }

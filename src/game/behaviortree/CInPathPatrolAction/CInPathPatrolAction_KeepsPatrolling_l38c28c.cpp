@@ -5,6 +5,7 @@
 #include <math.h>
 
 #include "base/math/CVector.h"
+#include "base/math/UnkProjected2D.h"
 #include "base/math/Vector3.h"
 #include "base/spatial/COBox2D.h"
 #include "game/UnkActor.h"
@@ -14,7 +15,6 @@
 #include "game/logic/collision/COBoxShape2D.h"
 #include "types.h"
 
-using base::math::CVector2D;
 using base::math::CVector3D;
 using base::math::Vector3;
 using base::spatial::COBox2D;
@@ -36,11 +36,6 @@ struct UnkPatrolBoxShape_l38c28c {
     bool Touches(void* other) {
         return fn_7100d57ca0(reinterpret_cast<UnkLavaDropsShape_A2_b71*>(this), body, other, nullptr, 0);
     }
-};
-
-// A point projected onto the plane.
-struct UnkPatrolPoint2D_l38c28c : CVector2D {
-    explicit UnkPatrolPoint2D_l38c28c(const CVector3D& v) { fn_710007b430(this, &v); }
 };
 
 // The owner's facing source at +0x218: vtable slot 0x370 gives its facing direction.
@@ -88,7 +83,7 @@ bool fn_710038c28c(UnkInPathPatrolAction_l38c28c* self) {
         if (body && self->owner->field_0x2a0) {
             COBox2D box;
             {
-                UnkPatrolPoint2D_l38c28c center(Position(self->owner));
+                UnkProjected2D center(Position(self->owner));
                 f32 size = self->owner->field_0x37c + self->owner->field_0x37c;
                 box.center.x = center.x;
                 box.center.y = center.y;

@@ -3,6 +3,7 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkSList.h"
 #include "game/CCharacterMovement.h"
+#include "game/UnkBoundFunction.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTU2506.h"
 #include "types.h"
@@ -30,15 +31,6 @@ struct UnkTU2506World_ld4787c {
 static_assert(__builtin_offsetof(UnkTU2506World_ld4787c, pendingObjects) == 0x148, "layout");
 static_assert(__builtin_offsetof(UnkTU2506World_ld4787c, pendingColliders) == 0x178, "layout");
 
-struct UnkCallableBase_ld4787c {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10();
-    virtual void vf_0x18();
-    virtual void Destroy();
-    virtual void DestroyDeallocate();
-};
-
 // A std::function-like holder of a virtual member function pointer, kept in its small buffer.
 struct UnkMemberFunction_ld4787c {
     struct Callable {
@@ -48,14 +40,14 @@ struct UnkMemberFunction_ld4787c {
         u64 pad;
     };
     Callable buf;
-    UnkCallableBase_ld4787c* target;
+    UnkBoundCallableBase* target;
     u64 field_0x28;
 
     explicit UnkMemberFunction_ld4787c(u64 vtableOffset) {
         buf.vtable = g_unk_7101aa87e8 + 0x10;
         buf.offset = vtableOffset;
         buf.adjust = 1;
-        target = reinterpret_cast<UnkCallableBase_ld4787c*>(this);
+        target = reinterpret_cast<UnkBoundCallableBase*>(this);
     }
     ~UnkMemberFunction_ld4787c() {
         if (reinterpret_cast<void*>(this) == reinterpret_cast<void*>(target))

@@ -12,6 +12,7 @@
 #include "game/CBossAIComponent.h"
 #include "game/UnkActor.h"
 #include "game/UnkCoreXLink_A2_b73.h"
+#include "game/UnkCoreXQuery.h"
 #include "game/UnkTU2702.h"
 #include "game_s2/WeakHandle.h"
 #include "types.h"
@@ -28,12 +29,6 @@ struct UnkCoreXSource_A2_b73 {
     f32 field_0x4c;
     u8 pad_0x50[0x10];
     bool field_0x60;
-};
-
-struct UnkCoreXQuery_A2_b73 {
-    u8 pad_0x0[0x8];
-    WeakHandle** field_0x8;
-    u32 field_0x10;
 };
 
 struct UnkCoreXFlags_A2_b73 {

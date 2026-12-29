@@ -6,31 +6,12 @@
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "game/CCameraCtrl.h"
+#include "game/UnkCam_l450950.h"
 #include "game/UnkGameManagerIdTable.h"
 #include "reflected/CCameraComponent.h"
 #include "types.h"
 
 using base::global::CStrId;
-
-struct UnkCam_l5c0a3c {
-    virtual const base::reflection::CClass* vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10();
-    virtual void vf_0x18();
-    virtual void vf_0x20();
-    virtual void vf_0x28();
-    virtual void vf_0x30();
-    virtual void vf_0x38();  // stops the camera
-    virtual void vf_0x40();
-    virtual void vf_0x48();
-    virtual void vf_0x50();
-    virtual void vf_0x58();
-    virtual bool vf_0x60();  // whether it has finished
-
-    u8 pad_0x8[0x10];
-    void* field_0x18;
-    CStrId id;  // 0x20
-};
 
 // The id table's slot at +0x1d30 (UnkGameManagerIdTable does not name it yet).
 struct UnkIdTableSlot1d30_l5c0a3c {
@@ -38,18 +19,15 @@ struct UnkIdTableSlot1d30_l5c0a3c {
     CStrId field_0x1d30;
 };
 
-// Declared with this type in game/CCameraCtrl.h.
-struct UnkCam_l450950;
-
 // Whether the camera is a CHydrogigaGrabCameraCtrl.
-static inline bool IsGrabCamera(UnkCam_l5c0a3c* camera) {
+static inline bool IsGrabCamera(UnkCam_l450950* camera) {
     return camera->vf_0x0() == fn_710086e570();
 }
 
 using CtrlList = base::LinkedList<CCameraCtrl*>;
 
-static inline UnkCam_l5c0a3c* Camera(const CtrlList::Node* node) {
-    return reinterpret_cast<UnkCam_l5c0a3c*>(node->value);
+static inline UnkCam_l450950* Camera(const CtrlList::Node* node) {
+    return reinterpret_cast<UnkCam_l450950*>(node->value);
 }
 
 // Unlinks `node` and frees it; the node after it, or null when it is not in the list.
@@ -87,7 +65,7 @@ void fn_71005c0a3c(CCameraComponent* self) {
     CtrlList& list = self->ctrls_by_priority;
     CtrlList::Node* node = list.first;
     while (node) {
-        UnkCam_l5c0a3c* camera = Camera(node);
+        UnkCam_l450950* camera = Camera(node);
         if (!camera || !IsGrabCamera(camera)) {
             node = node->next;
             continue;
@@ -97,7 +75,7 @@ void fn_71005c0a3c(CCameraComponent* self) {
             continue;
         }
         Camera(node)->vf_0x38();
-        UnkCam_l5c0a3c* stopped = Camera(node);
+        UnkCam_l450950* stopped = Camera(node);
         const UnkIdTableSlot1d30_l5c0a3c& table =
             reinterpret_cast<const UnkIdTableSlot1d30_l5c0a3c&>(GameManagerIdTable());
         bool was_default = stopped->id.data == table.field_0x1d30.data;
@@ -105,9 +83,9 @@ void fn_71005c0a3c(CCameraComponent* self) {
         while (node && Camera(node)->vf_0x60())
             node = Erase(&list, node);
         if (node && !Camera(node)->vf_0x60()) {
-            UnkCam_l5c0a3c* next = Camera(node);
+            UnkCam_l450950* next = Camera(node);
             if (!was_default || !next->field_0x18)
-                fn_71010ed948(reinterpret_cast<UnkCam_l450950*>(next), self->camera, true);
+                fn_71010ed948(next, self->camera, true);
         }
     }
 }

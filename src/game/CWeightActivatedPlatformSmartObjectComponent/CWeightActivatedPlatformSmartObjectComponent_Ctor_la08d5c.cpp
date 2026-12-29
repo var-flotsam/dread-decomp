@@ -2,7 +2,7 @@
 // Sets the timer and colours, the empty track name, the state machine and its seven states, the delegate,
 // the registry and the key.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
-#include "base/StateMachine.h"
+#include "base/UnkCallbackStateFields.h"
 #include "base/color/CColor4F.h"
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"
@@ -19,31 +19,13 @@ extern void* g_unk_7101a8b5d8[];  // the states' vtable
 void fn_7100a0cfe8(char* self);  // base::refl_StrIdListCtor<..>, instantiated in src/clones
 bool CWeightActivatedPlatformSmartObjectComponent_SetDisabledByEmmyNearby(UnkWeightPlatform_b49a4* self, bool on);
 
-struct UnkWapMachine_la08d5c;
-
-struct UnkWapState_la08d5c {
-    void** vtable;
-    UnkWapMachine_la08d5c* machine;
-    u32 id;
-    u64 field_0x18;
-    u64 field_0x20;
-    u32 field_0x28;
-    u32 field_0x2c;
-    base::StateCallback field_0x30;
-    base::StateCallback field_0x40;
-    base::StateCallback field_0x50;
-    u64 field_0x60;
-    u64 field_0x68;
-};
-static_assert(sizeof(UnkWapState_la08d5c) == 0x70, "layout");
-
 struct UnkWapMachine_la08d5c {
     void** vtable;
     void* owner;
-    UnkWapState_la08d5c* current;
-    UnkWapState_la08d5c* previous;
+    UnkCallbackStateFields* current;
+    UnkCallbackStateFields* previous;
     u32 count;
-    u32 states[0x20];  // UnkWapState_la08d5c* entries, 4-byte aligned
+    u32 states[0x20];  // UnkCallbackStateFields* entries, 4-byte aligned
     u32 pending;
     bool busy;
     bool field_0xa9;
@@ -66,7 +48,7 @@ struct UnkWeightPlatform_la08d5c {
     u32 linkedSlot;                   // 0x174
     CStrId track;                     // 0x178
     UnkWapMachine_la08d5c machine;    // 0x180
-    UnkWapState_la08d5c states[7];    // 0x230
+    UnkCallbackStateFields states[7];  // 0x230
     u64 watch;                        // 0x540
     UnkWapDelegate_la08d5c delegate;  // 0x548
     bool bDisableWhenEmmyNearby;      // 0x558
@@ -79,8 +61,8 @@ static_assert(__builtin_offsetof(UnkWeightPlatform_la08d5c, states) == 0x230, "l
 static_assert(__builtin_offsetof(UnkWeightPlatform_la08d5c, registry) == 0x560, "layout");
 static_assert(__builtin_offsetof(UnkWeightPlatform_la08d5c, key) == 0x5a0, "layout");
 
-static inline void InitState(UnkWapState_la08d5c* state, u32 id) {
-    state->machine = nullptr;
+static inline void InitState(UnkCallbackStateFields* state, u32 id) {
+    state->owner = nullptr;
     state->id = id;
     state->field_0x18 = 0;
     state->field_0x20 = 0;

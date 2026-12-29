@@ -11,31 +11,23 @@
 #include "game_s2/WeakHandle.h"
 #include "types.h"
 
-struct UnkItemLifeLink_l8e05e8 {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void Release();  // 0x10
-    u32 ref_count;           // 0x8
-    UnkWeakTarget* owner;    // 0x10
-};
-
 // A listener on a counted link; it detaches itself from the link's owner on destruction.
 struct UnkItemLifeListener_l8e05e8 {
     void** vtable;
     u8 pad_0x8[0x10];
-    UnkItemLifeLink_l8e05e8* link;  // 0x18
+    WeakHandle* link;  // 0x18
 
     ~UnkItemLifeListener_l8e05e8() {
         vtable = &g_unk_7101a22d48[2];
-        if (UnkItemLifeLink_l8e05e8* l = link) {
-            if (UnkWeakTarget* owner = l->owner) {
+        if (WeakHandle* l = link) {
+            if (UnkWeakTarget* owner = l->target) {
                 fn_710117b3f0(owner, this);
                 l = link;
                 if (!l)
                     return;
             }
             if (--l->ref_count == 0)
-                l->Release();
+                l->vf_0x10();
         }
     }
 };

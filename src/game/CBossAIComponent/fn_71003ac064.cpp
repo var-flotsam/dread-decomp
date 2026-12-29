@@ -4,13 +4,13 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
-#include "base/ErasedValueVector.h"
 #include "base/global/CRntVector.h"
 #include "base/math/CVector.h"
 #include "base/global/CStrId.h"
 #include "base/global/UnkTwoStepStrId.h"
 #include "game/CBehaviorTreeAIComponent.h"
 #include "game/CBossAIComponent.h"
+#include "game/UnkCallbackSetGrow.h"
 #include "game/UnkTU341.h"
 #include "game/UnkTU441.h"
 #include "types.h"
@@ -18,15 +18,7 @@
 using base::global::CStrId;
 using base::global::StringPoolEntry;
 
-struct UnkBossGameLinkBase_l3ac064 {
-    void** vtable;
-    OwnedErasedValueVector callables;
-    u32 field_0x30;
-
-    UnkBossGameLinkBase_l3ac064() : vtable(g_unk_7101a20998 + 2), field_0x30(0) {}
-};
-
-struct UnkBossGameLink_l3ac064 : UnkBossGameLinkBase_l3ac064 {
+struct UnkBossGameLink_l3ac064 : UnkGrownSetBase {
     void* owner;
 
     UnkBossGameLink_l3ac064() {

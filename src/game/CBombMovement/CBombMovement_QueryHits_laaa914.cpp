@@ -8,6 +8,7 @@
 #include "game/CDroppableComponent.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkLavaDropsShape_A2_b71.h"
+#include "game/UnkRecord.h"
 #include "game/UnkTU2510.h"
 #include "game/UnkTU437.h"
 #include "game/logic/collision/CCircleShape2D.h"
@@ -22,34 +23,28 @@ static inline void ReleaseRef_laaa914(UnkRefObject* p) {
 }
 
 #pragma pack(push, 4)
-struct UnkBombHitRecord_laaa914 {
-    UnkRefObject* first;
-    UnkRefObject* second;
-    u8 pad_0x10[0x38];
-};
-
 // The hits of one query (vtable g_unk_7101a70eb0) and the position it was made at.
 struct UnkBombHitList_laaa914 {
     void** vtable;
     u32 count;
-    u8 storage[32 * sizeof(UnkBombHitRecord_laaa914)];  // 0xc
-    base::math::CVector3D pos;                         // 0x90c
+    u8 storage[32 * sizeof(UnkRecord)];  // 0xc
+    base::math::CVector3D pos;           // 0x90c
 
     UnkBombHitList_laaa914() : count(0) {}
 
-    UnkBombHitRecord_laaa914* items() { return reinterpret_cast<UnkBombHitRecord_laaa914*>(storage); }
+    UnkRecord* items() { return reinterpret_cast<UnkRecord*>(storage); }
 
     ~UnkBombHitList_laaa914() {
         vtable = g_unk_7101a70eb0 + 2;
         for (u64 i = 0; i < count; i++) {
-            ReleaseRef_laaa914(items()[i].second);
-            ReleaseRef_laaa914(items()[i].first);
+            ReleaseRef_laaa914(items()[i].field_0x8);
+            ReleaseRef_laaa914(items()[i].field_0x0);
         }
         count = 0;
     }
 };
 #pragma pack(pop)
-static_assert(sizeof(UnkBombHitRecord_laaa914) == 0x48, "record");
+static_assert(sizeof(UnkRecord) == 0x48, "record");
 static_assert(__builtin_offsetof(UnkBombHitList_laaa914, pos) == 0x90c, "list");
 
 // The query's visitor (vtable g_unk_7101a94fd8).
@@ -69,7 +64,7 @@ void CBombMovement_QueryHits(UnkBombHitHandler_ovb0078* self, u32 mask, const vo
     UnkBombHitVisitor_laaa914 hits(*static_cast<const base::math::CVector3D*>(source));
     if (QueryCollisionTreeForTransformedShapeOverlaps(tree, mask, reinterpret_cast<UnkShape*>(&shape),
                       reinterpret_cast<const UnkMtx44*>(&g_unk_7101a1a680), &hits, 0)) {
-        for (UnkBombHitRecord_laaa914* it = hits.items(); it != hits.items() + hits.count; ++it)
+        for (UnkRecord* it = hits.items(); it != hits.items() + hits.count; ++it)
             CBombMovement_DispatchHitByClass(self, kinds, const_cast<void*>(source), reinterpret_cast<UnkBombHitInfo_ovb0078*>(it),
                           size, on_actor, on_tiles);
     }

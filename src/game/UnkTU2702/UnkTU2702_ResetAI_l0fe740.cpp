@@ -6,14 +6,14 @@
 #include <new>
 
 #include "base/FixedVector.h"
-#include "base/UnkEmptyDtorElem.h"
+#include "base/UnkIdKindKey.h"
 #include "base/global/CStrId.h"
-#include "game/CAbilityGhostAura.h"
 #include "game/CAnimationComponent.h"
 #include "game/CBlackboard.h"
 #include "game/CCharClassEventScenarioComponent.h"
 #include "game/CComponent.h"
 #include "game/UnkActor.h"
+#include "game/UnkAnimationLink.h"
 #include "game/UnkGameManagerIdTable.h"
 #include "game/UnkMap_b218.h"
 #include "game/UnkMotionRule.h"
@@ -40,12 +40,6 @@ inline T* End(FixedVector<T, N>& vector) {
     return vector.items() + vector.count;
 }
 
-// A 4-byte element whose out-of-line destructor is empty.
-struct UnkStateKey_l0fe740 {
-    u32 value;
-    ~UnkStateKey_l0fe740() { fn_71002874dc(this); }
-};
-
 // The target state at +0x68 (the object fn_7100119f98 enables, game/UnkTU108.h).
 struct UnkTargetState_l0fe740 {
     u8 pad_0x0[0x8];
@@ -57,7 +51,7 @@ struct UnkTargetState_l0fe740 {
     u8 pad_0x2e[0x22];
     u32 field_0x50;
     u8 pad_0x54[0x1c];
-    UnkStateKey_l0fe740* keys;  // 0x70
+    UnkIdKindKey* keys;         // 0x70
     u32 key_count;              // 0x78
     u8 pad_0x7c[0x1c];
     u32 field_0x98;
@@ -69,7 +63,7 @@ struct UnkTargetState_l0fe740 {
         field_0x2d = true;
         field_0x50 = 0;
         for (u64 i = 0; i < key_count; ++i)
-            keys[i].~UnkStateKey_l0fe740();
+            keys[i].~UnkIdKindKey();
         key_count = 0;
         field_0x98 = 0;
         fn_7100119f98(reinterpret_cast<UnkTileOutline*>(this), false);
@@ -111,33 +105,6 @@ struct UnkNodeAllocatorVtable_l0fe740 {
 };
 struct UnkNodeAllocator_l0fe740 {
     UnkNodeAllocatorVtable_l0fe740* vtable;
-};
-
-// The registration with the owner's animation component: the callback and its context, and the component's weak
-// handle.
-struct UnkAnimationLink_l0fe740 {
-    u8 pad_0x0[0x8];
-    void* context;         // 0x8
-    void (*callback)();    // 0x10
-    UnkWeakRef component;  // 0x18
-
-    void SetCallback(void* object, void (*function)()) {
-        context = object;
-        callback = function;
-    }
-
-    void Disconnect() {
-        if (WeakHandle* handle = component.handle) {
-            if (UnkWeakTarget* target = handle->target)
-                fn_710117b3f0(target, this);
-            ResetRef(&component.handle);
-        }
-    }
-
-    void Connect(UnkWeakTarget* target) {
-        fn_7100316018(target, &component);
-        fn_710117b3e8(component.handle ? component.handle->target : nullptr, this);
-    }
 };
 
 // A run of N values that start at zero.
@@ -277,7 +244,7 @@ struct UnkResetAI_l0fe740 {
     u8 pad_0x179e[0x2];
     bool field_0x17a0;
     u8 pad_0x17a1[0x12cf7];
-    UnkAnimationLink_l0fe740 animation_link;  // 0x14498
+    UnkAnimationLink animation_link;          // 0x14498: the registration with the owner's animation component
     UnkLengthMap_l0fe740 walk_lengths;        // 0x144b8
     f32 field_0x14500[2];
     u8 pad_0x14508[0x14];
@@ -392,11 +359,9 @@ void fn_71010fe740(UnkResetAI_l0fe740* self) {
         fn_71010fee24(self, walk, 12);
     }
     if (measures_walk || def->listens_to_animation) {
-        self->animation_link.SetCallback(self, fn_71004db7f8);
-        auto* component = static_cast<UnkWeakTarget*>(self->owner->field_0x220);
-        self->animation_link.Disconnect();
-        if (component)
-            self->animation_link.Connect(component);
+        self->animation_link.context = self;
+        self->animation_link.callback = fn_71004db7f8;
+        self->animation_link.Attach(static_cast<UnkWeakTarget*>(self->owner->field_0x220));
     }
 
     for (UnkResettablePart_l0fe740** part = self->parts.begin(); part != self->parts.end(); ++part)

@@ -1,6 +1,7 @@
 // Unit 47 (tools/tu_map.py): the rumble manager's table of players. Sets the strength at +0x184 of
 // the player registered under `key` and marks it dirty (+0x1a3).
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "game/UnkRumbleTable.h"
 #include "types.h"
 
 struct UnkRumblePlayer_l0700b4 {
@@ -10,29 +11,10 @@ struct UnkRumblePlayer_l0700b4 {
     u8 dirty;  // 0x1a3
 };
 
-struct UnkRumbleTable_l0700b4 {
-    u8 pad_0x0[0x20a0];
-    UnkRumblePlayer_l0700b4** values;  // 0x20a0
-    u64* keys;                         // 0x20a8
-    u32 count;                         // 0x20b0
+struct UnkRumbleTable_l0700b4;
 
-    UnkRumblePlayer_l0700b4** End() { return &values[count]; }
-    UnkRumblePlayer_l0700b4** Find(u64 key) {
-        for (u32 i = 0; i < count; ++i)
-            if (keys[i] == key)
-                return &values[i];
-        return End();
-    }
-    bool Has(u64 key) { return Find(key) != End(); }
-    UnkRumblePlayer_l0700b4*& At(u64 key) {
-        u64 i = 0;
-        while (i < count && keys[i] != key)
-            ++i;
-        return values[i];
-    }
-};
-
-void fn_71000700b4(UnkRumbleTable_l0700b4* self, u64 key, f32 strength) {
+void fn_71000700b4(UnkRumbleTable_l0700b4* manager, u64 key, f32 strength) {
+    auto* self = reinterpret_cast<UnkRumbleTable<UnkRumblePlayer_l0700b4>*>(manager);
     if (!self->Has(key))
         return;
     if (UnkRumblePlayer_l0700b4* player = self->At(key)) {

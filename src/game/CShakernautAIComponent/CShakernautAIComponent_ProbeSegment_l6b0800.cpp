@@ -3,11 +3,12 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/CVector.h"
 #include "base/math/CVectorOps.h"
+#include "base/math/UnkProjected2D.h"
 #include "base/math/Vector3.h"
 #include "base/reflection/UnkReflCast.h"
-#include "game/UnkBallHitRef_l5cf2e8.h"
+#include "game/UnkBallHit_l5cf2e8.h"
 #include "game/UnkGameManager.h"
-#include "game/UnkHitVec_l64b884.h"
+#include "game/UnkHitSegment2D.h"
 #include "game/UnkShakernautAI_l6a6eac.h"
 #include "game/UnkTU2510.h"
 #include "game/UnkTU365.h"
@@ -17,28 +18,10 @@ using base::math::CVector2D;
 using base::math::CVector3D;
 using base::math::Vector3;
 
-// A collision hit (0x48 bytes).
-struct UnkProbeHit_l6b0800 {
-    UnkBallHitRef_l5cf2e8 object;
-    UnkBallHitRef_l5cf2e8 field_0x8;
-    s32 id;
-    UnkHitVec_l64b884 point;
-    UnkHitVec_l64b884 field_0x20;
-    UnkHitVec_l64b884 normal;
-    u32 field_0x38;
-    u32 flags;
-    u32 field_0x40;
-
-    UnkProbeHit_l6b0800()
-        : id(-1), point(0.0f, 0.0f, 0.0f), field_0x20(0.0f, 0.0f, 0.0f), normal(0.0f, 0.0f, 0.0f), field_0x38(0),
-          flags(0), field_0x40(0) {}
-};
-static_assert(sizeof(UnkProbeHit_l6b0800) == 0x48, "hit layout");
-
 // The segment query's callback object: the closest hit and the segment's origin.
 struct UnkProbeQuery_l6b0800 {
     void** vtable;
-    UnkProbeHit_l6b0800 hit;
+    UnkBallHit_l5cf2e8 hit;
     bool field_0x50;
     u32 field_0x54;
     CVector3D origin;
@@ -53,27 +36,6 @@ struct UnkProbeQuery_l6b0800 {
     ~UnkProbeQuery_l6b0800() { vtable = g_unk_7101a20ed8 + 2; }
 };
 
-// The segment fn_7100d5c518 tests: its two ends and the vector between them.
-struct UnkProbeSegment_l6b0800 {
-    CVector2D start;
-    CVector2D end;
-    CVector2D delta;
-
-    UnkProbeSegment_l6b0800(const CVector2D& s, const CVector2D& e) {
-        start.x = s.x;
-        start.y = s.y;
-        end.x = e.x;
-        end.y = e.y;
-        delta.x = e.x - s.x;
-        delta.y = e.y - s.y;
-    }
-};
-
-// A 3D point projected onto the plane.
-struct UnkProbePoint2D_l6b0800 : CVector2D {
-    explicit UnkProbePoint2D_l6b0800(const CVector3D& v) { fn_710007b430(this, &v); }
-};
-
 // The point a distance away from another along a direction.
 inline CVector2D PointAlong_l6b0800(const CVector2D& from, CVector2D direction, f32 distance) {
     return direction * distance + from;
@@ -86,7 +48,7 @@ bool fn_71006b0800(UnkShakernautAI_l6a6eac* ai, Vector3 point) {
     CVector2D from;
     UnkProbeQuery_l6b0800 query(*pos);
     fn_710007b430(&from, pos);
-    UnkProbeSegment_l6b0800 segment(
-        from, PointAlong_l6b0800(UnkProbePoint2D_l6b0800(*pos), ai->facing, 4000.0f));
+    UnkHitSegment2D segment(
+        from, PointAlong_l6b0800(UnkProjected2D(*pos), ai->facing, 4000.0f));
     return fn_7100d5c518(tree, 0x20, reinterpret_cast<const UnkBox*>(&segment), &query, 2);
 }

@@ -4,34 +4,20 @@
 #include <new>
 
 #include "../UnkUnit2601/UnkUnit2601_VecCopy_b56.h"
-#include "base/UnkDestructors.h"
-#include "game/UnkTU2640PathData.h"
+#include "game/UnkPathRecordArray_lffbc64.h"
 #include "types.h"
 
-// A file-path id and its data; a move takes the other's id.
-struct UnkPathRecord_lffbe40 {
-    base::UnkStrIdMemberOf<g_file_path_pool> id;  // CFilePathStrId's pool
-    UnkTU2640PathData data;                       // 0x8
-
-    UnkPathRecord_lffbe40(UnkPathRecord_lffbe40&& other)
-        : id(static_cast<base::UnkStrIdMemberOf<g_file_path_pool>&&>(other.id)), data(other.data) {}
-};
-static_assert(sizeof(UnkPathRecord_lffbe40) == 0x18);
-
-struct UnkPathRecordArray_lffbe40 {
-    UnkPathRecord_lffbe40* data;
-    u32 count;
-    u32 capacity;
-    u32 step;
-    bool autoGrow;
-};
+struct UnkPathRecord_lffbe40;
+struct UnkPathRecordArray_lffbe40;
 
 // The array's reserve, out of line (the same code as unit 2601's).
-static inline void Reserve_lffbe40(UnkPathRecordArray_lffbe40* self, u32 n) {
+static inline void Reserve_lffbe40(UnkPathRecordArray_lffbc64* self, u32 n) {
     fn_7100f86020(reinterpret_cast<UnkPathRecordVec_b56*>(self), n);
 }
 
-void fn_7100ffbe40(UnkPathRecordArray_lffbe40* self, UnkPathRecord_lffbe40* value, u32 index) {
+void fn_7100ffbe40(UnkPathRecordArray_lffbe40* array, UnkPathRecord_lffbe40* record, u32 index) {
+    auto* self = reinterpret_cast<UnkPathRecordArray_lffbc64*>(array);
+    auto* value = reinterpret_cast<UnkPathRecord_lffbc64*>(record);
     u32 n = self->count;
     u32 capacity = self->capacity;
     if (n == index) {
@@ -42,19 +28,19 @@ void fn_7100ffbe40(UnkPathRecordArray_lffbe40* self, UnkPathRecord_lffbe40* valu
             for (;;) {
             }
         Reserve_lffbe40(self, capacity);
-        new (&self->data[self->count]) UnkPathRecord_lffbe40(static_cast<UnkPathRecord_lffbe40&&>(*value));
+        new (&self->data[self->count]) UnkPathRecord_lffbc64(static_cast<UnkPathRecord_lffbc64&&>(*value));
     } else {
         if (capacity <= n && self->step != 0)
             capacity = (n / self->step + 1) * self->step;
         Reserve_lffbe40(self, capacity);
         for (u32 i = self->count - 1; i >= index; --i) {
-            UnkPathRecord_lffbe40* q = &self->data[i];
-            new (q + 1) UnkPathRecord_lffbe40(static_cast<UnkPathRecord_lffbe40&&>(*q));
-            self->data[i].~UnkPathRecord_lffbe40();
+            UnkPathRecord_lffbc64* q = &self->data[i];
+            new (q + 1) UnkPathRecord_lffbc64(static_cast<UnkPathRecord_lffbc64&&>(*q));
+            self->data[i].~UnkPathRecord_lffbc64();
             if (i == 0)
                 break;
         }
-        new (&self->data[index]) UnkPathRecord_lffbe40(static_cast<UnkPathRecord_lffbe40&&>(*value));
+        new (&self->data[index]) UnkPathRecord_lffbc64(static_cast<UnkPathRecord_lffbc64&&>(*value));
     }
     ++self->count;
 }

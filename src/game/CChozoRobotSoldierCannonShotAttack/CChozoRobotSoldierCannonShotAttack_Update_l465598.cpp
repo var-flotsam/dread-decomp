@@ -3,7 +3,6 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 
-#include "base/UnkVtableList.h"
 #include "base/global/CStrId.h"
 #include "base/global/timeline/TLayers.h"
 #include "base/math/Vector3.h"
@@ -17,7 +16,8 @@
 #include "game/UnkAIComponent.h"
 #include "game/UnkActor.h"
 #include "game/UnkAnimationComponent.h"
-#include "game/UnkQueryNode_l696088.h"
+#include "game/UnkAttackComponent.h"
+#include "game/UnkQueryNodeList.h"
 #include "game/UnkQueryRef_l696088.h"
 #include "game/UnkTU1730.h"
 #include "game/UnkTU394.h"
@@ -32,29 +32,13 @@ using base::reflection::ReflectedObject;
 struct UnkSoldierAI_l474760;
 bool fn_7100474760(UnkSoldierAI_l474760* self, Vector3* out);
 
-// A list of nodes freed through the allocator.
-struct UnkCannonShotNodeList_l465598 : base::UnkVtableList<void> {
-    ~UnkCannonShotNodeList_l465598() {
-        vtable = g_unk_7101a21540 + 0x10;
-        UnkQueryNode_l696088* n = static_cast<UnkQueryNode_l696088*>(head);
-        while (n) {
-            UnkQueryNode_l696088* next = n->next;
-            allocator->Free(n);
-            n = next;
-        }
-        count = 0;
-        head = nullptr;
-        tail = nullptr;
-    }
-};
-
 // The query an attack check takes: built by fn_71002c6f80 from the actor and the attacks started last.
 struct UnkCannonShotQuery_l465598 {
     UnkQueryRef_l696088 ref;
     f32 field_0x8;
     f32 distance;  // 0xc
     u8 pad_0x10[0x18];
-    UnkCannonShotNodeList_l465598 nodes;  // 0x28
+    UnkQueryNodeList nodes;  // 0x28
 
     UnkCannonShotQuery_l465598(UnkActor* actor, void* history) {
         fn_71002c6f80(reinterpret_cast<UnkAttackQuery_ovb0115*>(this), actor, history);
@@ -79,12 +63,6 @@ struct UnkCannonShotAI_l465598 {
     UnkDashSlash_l465598 dash_slash;  // 0x14a18
 };
 static_assert(__builtin_offsetof(UnkCannonShotAI_l465598, dash_slash) == 0x14a18, "layout");
-
-struct UnkCannonShotAttackComponent_l465598 {
-    void** vtable;
-
-    void vf_0x178() { reinterpret_cast<void (*)(UnkCannonShotAttackComponent_l465598*)>(vtable[0x178 / 8])(this); }
-};
 
 struct UnkCannonShotStateInner_l465598 {
     u8 pad_0x0[0x10];
@@ -186,7 +164,7 @@ void fn_7100465598(UnkCannonShotAttack_l465598* self, f32 dt) {
             fabsf(self->owner->field_0x44 - fn_7100d7c990(self->owner)->field_0x44);
         UnkDashSlash_l465598* dash_slash = &ai->dash_slash;
         if (dash_slash->CanStart(&query, ai->mode)) {
-            reinterpret_cast<UnkCannonShotAttackComponent_l465598*>(self->owner->field_0x278)->vf_0x178();
+            reinterpret_cast<UnkAttackComponent*>(self->owner->field_0x278)->vf_0x178();
             static base::global::CStrId s_name("attackdashslashfromcannonshot", true);
             fn_7101134420(reinterpret_cast<UnkCommanderPlayer_b67a2*>(self->owner->field_0x278), dash_slash, false, 0,
                           &s_name, -1.0f);

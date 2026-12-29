@@ -15,6 +15,7 @@
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkCameraCtrl.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkIdTextData.h"
 #include "game/UnkModeFlags.h"
 #include "game/UnkSlots.h"
 #include "game/UnkTU0.h"
@@ -397,18 +398,9 @@ void CBossAIComponent_UpdateDamageFX(UnkBossBlinkAI_ovb0102* self, f32 dt) {
     ApplyAll(self, self->link->field_0x228, &g_unk_71016491b0);
 }
 
-// The pooled data behind an id as its text accessor sees it: the text at +0x10 and a count of the
-// reads at +0x44.
-struct UnkBossDeathIdText_ovb0102 {
-    u8 pad_0x0[0x10];
-    CRntString str;
-    u8 pad_0x40[0x4];
-    s32 reads;
-};
-
 static inline const CRntString& IdText(const CStrId& id) {
-    ++reinterpret_cast<UnkBossDeathIdText_ovb0102*>(id.data)->reads;
-    return reinterpret_cast<UnkBossDeathIdText_ovb0102*>(id.data)->str;
+    ++reinterpret_cast<UnkIdTextData*>(id.data)->reads;
+    return reinterpret_cast<UnkIdTextData*>(id.data)->str;
 }
 
 struct UnkBossDeathEntity_ovb0102 {

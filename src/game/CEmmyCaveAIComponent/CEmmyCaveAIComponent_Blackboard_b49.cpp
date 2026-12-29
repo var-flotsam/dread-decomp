@@ -11,29 +11,22 @@
 #include "game/CEmmyCaveAIComponent.h"
 #include "game/CScenario.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkPropertyValue.h"
 #include "game/UnkTUProperty.h"
 #include "types.h"
 #include "game/UnkTypedValue.h"
 
 using base::global::CStrId;
 
-struct UnkEmmyCaveValue_b49 {
-    union {
-        CStrId id;
-        UnkPropertyName name;
-    };
-    u64 field_0x8;
-};
-
 struct UnkEmmyCaveAI_b49 {
     u8 pad_0x0[0x29eb8];
     bool field_0x29eb8;
     u8 pad_0x29eb9[0x2a710 - 0x29eb9];
-    UnkEmmyCaveValue_b49* values;
+    UnkPropertyValue* values;
     u64* keys;
     u32 count;
 
-    UnkEmmyCaveValue_b49* Find(const UnkProperty& property) {
+    UnkPropertyValue* Find(const UnkProperty& property) {
         u64 index = 0;
         u32 n = count;
         if (n) {
@@ -76,7 +69,7 @@ void CEmmyCaveAIComponent_ClearForceGrab2BlackboardFlag(UnkEmmyCaveAI_b49* self)
     CBlackboard* blackboard = &manager->field_0x968;
     CStrId section_id = fn_71011a2fbc(manager->field_0x608);
     if (CBlackboard::CSection* section = fn_71010472e0(blackboard, section_id)) {
-        UnkEmmyCaveValue_b49* name = self->Find(g_unk_71726db748);
+        UnkPropertyValue* name = self->Find(g_unk_71726db748);
         UnkTypedValue v;
         bool value = false;
         if (!blackboard->field_0xe8) {

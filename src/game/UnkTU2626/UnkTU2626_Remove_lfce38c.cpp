@@ -3,60 +3,33 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/snd/SoundHandle.h"
 #include "base/snd/SoundSlot.h"
+#include "game/UnkSoundHandleTable.h"
 #include "types.h"
 
-// Sound handles kept in one array and their keys in a parallel one.
-struct UnkKeyedSounds_lfce38c {
-    u8 pad_0x0[0x10];
-    base::snd::SoundHandle* handles;  // 0x10
-    u64* keys;                        // 0x18
-    u32 count;                        // 0x20
+struct UnkKeyedSounds_lfce38c;
 
-    // A position among the handles.
-    struct Iterator {
-        base::snd::SoundHandle* handle;
-
-        bool operator!=(const Iterator& other) const { return handle != other.handle; }
-        void operator++() { ++handle; }
-        base::snd::SoundHandle& operator*() const { return *handle; }
-    };
-
-    Iterator begin() { return {handles}; }
-    Iterator end() { return {handles + count}; }
-
-    // Moves the last entry into the place of the erased one.
-    void EraseAt(u32 index) {
-        if (index != count - 1) {
-            handles[index] = handles[count - 1];
-            u32 last = count - 1;
-            keys[index] = keys[last];
-        }
-        --count;
+// The place of `key` among the keys, or their end on a miss.
+static inline u64* FindKey(UnkSoundHandleTable* table, u64 key) {
+    for (u32 i = 0; i < table->count; ++i) {
+        if (table->keys[i] == key)
+            return &table->keys[i];
     }
+    return table->keys + table->count;
+}
 
-    // The place of `key` among the keys, or their end on a miss.
-    u64* FindKey(u64 key) {
-        for (u32 i = 0; i < count; ++i) {
-            if (keys[i] == key)
-                return &keys[i];
-        }
-        return keys + count;
-    }
+static inline void Remove(UnkSoundHandleTable* table, u64 key) {
+    u64* found = FindKey(table, key);
+    if (found != table->keys + table->count)
+        table->EraseAt(static_cast<u32>(found - table->keys));
+}
 
-    void Remove(u64 key) {
-        u64* found = FindKey(key);
-        if (found != keys + count)
-            EraseAt(static_cast<u32>(found - keys));
-    }
-};
-static_assert(__builtin_offsetof(UnkKeyedSounds_lfce38c, count) == 0x20, "layout");
-
-void fn_7100fce38c(UnkKeyedSounds_lfce38c* self, UnkSound* sound) {
+void fn_7100fce38c(UnkKeyedSounds_lfce38c* sounds, UnkSound* sound) {
+    auto* self = reinterpret_cast<UnkSoundHandleTable*>(sounds);
     if (!sound)
         return;
-    for (auto it = self->begin(); it != self->end(); ++it) {
+    for (auto it = self->begin(); it.handle != self->end().handle; ++it.handle) {
         if ((*it).Get() == sound) {
-            self->Remove(self->keys[static_cast<u32>(it.handle - self->handles)]);
+            Remove(self, self->keys[static_cast<u32>(it.handle - self->handles)]);
             return;
         }
     }

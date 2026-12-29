@@ -4,44 +4,33 @@
 #include <new>
 #include "base/CountedRef.h"
 #include "base/global/CRntVector.h"
+#include "game/CGameLink.h"
 #include "game/UnkTU341.h"
 #include "game_s2/WeakHandle.h"
 #include "types.h"
 
-struct UnkLinkHandle_ovb0130 {
-    u8 pad_0x0[0x10];
-    void* target;
-};
-
+struct CActor;
 // A link resolved on first use, as src/game/CActor/UnkLinkVectorEqual_b54.cpp has it.
-struct UnkLink_ovb0130 {
-    u8 pad_0x0[0x8];
-    u8 key[0x28];
-    u32 state;
-    u32 pad_0x34;
-    base::CountedRef handle;
+struct UnkLink_ovb0130;
 
-    void* Get() {
-        if (state == 1) {
-            {
-                UnkRefPtr ref = fn_710023b580(key);
-                fn_7100234f78(&handle,
-                              reinterpret_cast<const base::CountedRef*>(&ref));
-            }
-            state = 2;
+static inline CActor* Target(CGameLink<CActor>& link) {
+    if (link.state == 1) {
+        {
+            UnkRefPtr fresh = fn_710023b580(&link.path);
+            fn_7100234f78(&link.handle, reinterpret_cast<const base::CountedRef*>(&fresh));
         }
-        auto* h = reinterpret_cast<UnkLinkHandle_ovb0130*>(handle.ptr);
-        return h ? h->target : nullptr;
+        link.state = 2;
     }
-};
-static_assert(sizeof(UnkLink_ovb0130) == 0x40, "UnkLink_ovb0130 layout");
+    return link.Target();
+}
 
 // fn_7100a30948: whether the list holds a link to the target of `link`.
 bool fn_7100a30948(base::global::CRntVector<UnkLink_ovb0130>* self, UnkLink_ovb0130* link) {
-    for (u64 i = 0; i < self->count; ++i) {
-        UnkLink_ovb0130& entry = self->data[i];
-        void* target = link->Get();
-        if (entry.Get() == target)
+    auto* links = reinterpret_cast<base::global::CRntVector<CGameLink<CActor>>*>(self);
+    for (u64 i = 0; i < links->count; ++i) {
+        CGameLink<CActor>& entry = links->data[i];
+        CActor* target = Target(*reinterpret_cast<CGameLink<CActor>*>(link));
+        if (Target(entry) == target)
             return true;
     }
     return false;

@@ -12,23 +12,19 @@
 #include "game/CCollisionComponent.h"
 #include "game/CDroppableComponent.h"
 #include "game/UnkBvhBox.h"
+#include "game/UnkCollisionRecordView.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkShapeTestResult.h"
 #include "game/UnkTU2509.h"
 #include "game/UnkTU2510.h"
 #include "game/UnkTU2553.h"
 #include "game/UnkTU365.h"
+#include "game/UnkTriggerPointOverlap.h"
 #include "game/logic/collision/CCollider.h"
 #include "game/logic/collision/UnkColliderResult.h"
 #include "game_s2/WeakHandle.h"
 #include "types.h"
 
-struct UnkCollisionShape_l864374;
-struct UnkCollisionRecord_l864374 {
-    u8 unk_0x0[0x18];
-    bool dirty;  // 0x18
-    u8 unk_0x19[0xf];
-    UnkCollisionShape_l864374* object;  // 0x28
-};
 struct UnkCollisionContainer_l864374;
 
 // The records fn_7100864374 fills (a shared scratch vector).
@@ -64,14 +60,8 @@ static inline bool Overlaps(const UnkBvhBox& a, const UnkBvhBox& b) {
     return (bottom <= a.maxY) & ((top >= a.minY) & (left <= a.maxX));
 }
 
-// The two answers of a shape test, as the bits of its result.
-struct UnkTriggerHit_la4bd54 {
-    bool hit : 1;
-    bool stop : 1;
-};
-
 static inline bool IsHit(const UnkColliderResult& result) {
-    return reinterpret_cast<const UnkTriggerHit_la4bd54&>(result).hit;
+    return reinterpret_cast<const UnkShapeTestResult&>(result).hit;
 }
 
 // A shape with its bounding box, brought up to date (vf_0x98) when it is stale.
@@ -109,13 +99,6 @@ struct UnkTriggerOverlap_la4bd54 {
     f32 depth;
 };
 
-struct UnkTriggerPointOverlap_la4bd54 {
-    void* entity;
-    base::math::Vector3 point;
-
-    UnkTriggerPointOverlap_la4bd54() : point(0.0f, 0.0f, 0.0f) {}
-};
-
 struct __attribute__((packed, aligned(4))) UnkTriggerOverlapList_la4bd54 {
     u32 count;
     u8 storage[32 * sizeof(UnkTriggerOverlap_la4bd54)];
@@ -128,7 +111,7 @@ struct __attribute__((packed, aligned(4))) UnkTriggerOverlapList_la4bd54 {
         ++count;
     }
 
-    void Push(const UnkTriggerPointOverlap_la4bd54& overlap) {
+    void Push(const UnkTriggerPointOverlap& overlap) {
         items()[count].entity = overlap.entity;
         items()[count].point.x = overlap.point.x;
         items()[count].point.y = overlap.point.y;
@@ -272,7 +255,7 @@ void fn_7100a4bd54(UnkColliderTrigger_la4bd54* self, UnkTriggerOverlapList_la4bd
                 }
             }
         } else {
-            UnkTriggerPointOverlap_la4bd54 overlap;
+            UnkTriggerPointOverlap overlap;
             if (!self->GetPoint(g_empty_str_id, &overlap.point))
                 return;
             overlap.entity = player;

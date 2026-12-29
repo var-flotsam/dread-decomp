@@ -12,7 +12,7 @@
 #include "game/UnkCollisionRecord.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkGameManagerIdTable.h"
-#include "game/UnkHitVec_l64b884.h"
+#include "game/UnkHitWithoutRefs.h"
 #include "game/UnkQueryBox.h"
 #include "game/UnkTU109.h"
 #include "game/UnkTU1119.h"
@@ -21,6 +21,7 @@
 #include "game/UnkTU365.h"
 #include "game/UnkUnit110Vec2.h"
 #include "game/logic/collision/CCollider.h"
+#include "game/logic/collision/UnkColliderRefOf.h"
 #include "game/logic/collision/UnkShapeQuery_d56604.h"
 #include "game/malloc.h"
 #include "types.h"
@@ -94,17 +95,8 @@ struct UnkCollider_l70419c {
     UnkShape_l70419c* shape;  // 0x158
 };
 
-// A reference-counted handle on a collider.
-struct UnkColliderRef_l70419c {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void Destroy();
-    s32 ref_count;
-    UnkCollider_l70419c* collider;  // 0x10
-};
-
 // The collider a reference names, as fn_7100d36a2c takes it.
-static inline UnkShape* Target_l70419c(UnkColliderRef_l70419c* ref) {
+static inline UnkShape* Target_l70419c(UnkColliderRefOf<UnkCollider_l70419c>* ref) {
     return reinterpret_cast<UnkShape*>(ref ? ref->collider : nullptr);
 }
 
@@ -112,7 +104,7 @@ static inline UnkShape_l70419c* ShapeOf_l70419c(UnkShape* collider) {
     return reinterpret_cast<UnkCollider_l70419c*>(collider)->shape;
 }
 
-static inline void Release_l70419c(UnkColliderRef_l70419c* ref) {
+static inline void Release_l70419c(UnkColliderRefOf<UnkCollider_l70419c>* ref) {
     if (ref && --ref->ref_count == 0)
         ref->Destroy();
 }
@@ -120,8 +112,8 @@ static inline void Release_l70419c(UnkColliderRef_l70419c* ref) {
 #pragma pack(push, 4)
 // One contact the tree query reports.
 struct UnkContact_l70419c {
-    UnkColliderRef_l70419c* ref;
-    UnkColliderRef_l70419c* other;
+    UnkColliderRefOf<UnkCollider_l70419c>* ref;
+    UnkColliderRefOf<UnkCollider_l70419c>* other;
     u32 handle;       // 0x10
     CVector3D point;  // 0x14
     u8 pad_0x20[0xc];
@@ -151,23 +143,10 @@ struct UnkContactList_l70419c {
 };
 #pragma pack(pop)
 
-struct UnkRayHit_l70419c {
-    s32 id;
-    UnkHitVec_l64b884 point;
-    UnkHitVec_l64b884 field_0x10;
-    UnkHitVec_l64b884 normal;
-    u32 field_0x28;
-    u32 flags;
-
-    UnkRayHit_l70419c()
-        : id(-1), point(0.0f, 0.0f, 0.0f), field_0x10(0.0f, 0.0f, 0.0f), normal(0.0f, 0.0f, 0.0f), field_0x28(0),
-          flags(0) {}
-};
-
 // A ray query: the nearest hit along a segment.
 struct UnkRayQuery_l70419c {
     void** vtable;
-    UnkRayHit_l70419c hit;  // 0x8
+    UnkHitWithoutRefs hit;  // 0x8
     bool found;             // 0x38
     u32 field_0x3c;
     CVector3D origin;  // 0x40

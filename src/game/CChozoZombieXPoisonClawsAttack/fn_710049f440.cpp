@@ -3,17 +3,11 @@
 #include "../../game_s7/UnkStaticInitS7.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/TypeObject.h"
+#include "game/UnkIdStatics20.h"
 
 using namespace unk_static_init;
 
-struct UnkStatics_710049f440 {
-    HeaderIds ids;
-    u8 pad_0x18[0x8];
-    StrIdBase field_0x20;
-    StrIdBase field_0x28;
-    u8 field_0x30[8];
-};
-extern UnkStatics_710049f440 g_unk_71726d16e8 __attribute__((visibility("hidden")));
+extern UnkIdStatics20 g_unk_71726d16e8 __attribute__((visibility("hidden")));
 extern char g_unk_71726d1580[];
 namespace CChozoZombieXPoisonClawsAttack { enum class EState : s32; }
 template <> UnkEnumType base::reflection::TypeObject<CChozoZombieXPoisonClawsAttack::EState, UnkEnumType>::object asm("g_unk_71726d1588");

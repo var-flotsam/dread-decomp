@@ -30,7 +30,9 @@
 #include "game/UnkTU374.h"
 #include "game/UnkTU376.h"
 #include "game/UnkTU55.h"
+#include "game/navmesh/UnkNavCellSlot_l27b144.h"
 #include "game/navmesh/UnkNavMeshIdList.h"
+#include "game/navmesh/UnkNavTreeNode_l27b144.h"
 #include "game/UnkTU56.h"
 #include "game/malloc.h"
 #include "game/navmesh/CDynamicSmartLinkRules.h"
@@ -61,22 +63,13 @@ static_assert(sizeof(UnkNavMeshQueryResult) == 0x30, "UnkNavMeshQueryResult layo
 using Cell = UnkNavMeshCell;
 using Edge = UnkNavMeshEdge;
 
-// A cell record of the mesh's array (the header spells out only the members the lookups use).
-struct UnkNavMeshCellSlot {
-    Cell cell;
-    u8 pad[0x70 - sizeof(Cell)];
-};
-static_assert(sizeof(UnkNavMeshCellSlot) == 0x70, "UnkNavMeshCellSlot layout");
-
-struct UnkNavMeshTreeNode;
-
 // The mesh, as far as this file reads it.
 struct UnkNavMeshLayout {
     u8 pad_0x0[0x290];
-    UnkNavMeshCellSlot* cells;  // +0x290
+    UnkNavCellSlot_l27b144* cells;  // +0x290
     u32 cell_count;             // +0x298
     u8 pad_0x29c[0x400 - 0x29c];
-    UnkNavMeshTreeNode* nodes;  // +0x400, the bounding-box tree (src/game/navmesh/CNavMesh/fn_710027a41c.cpp)
+    UnkNavTreeNode_l27b144* nodes;  // +0x400, the bounding-box tree
     u32 node_count;             // +0x408
 };
 
@@ -355,21 +348,14 @@ struct UnkNavMeshSideQuery {
 static_assert(__builtin_offsetof(UnkNavMeshSideQuery, best) == 0x50, "UnkNavMeshSideQuery layout");
 static_assert(sizeof(UnkNavMeshSideQuery) == 0x60, "UnkNavMeshSideQuery layout");
 
-// A node of the bounding-box tree (as in src/game/navmesh/CNavMesh/fn_710027a41c.cpp): leaves have a negative
-// link whose low 16 bits are the cell.
-struct UnkNavMeshTreeNode {
-    f32 min_x;
-    f32 min_y;
-    f32 max_x;
-    f32 max_y;
-    s32 link;
-};
+struct UnkNavMeshTreeNode;
 
 // The leaf visitor of the search: for an enabled cell, every side that passes the filter and is a
 // boundary (fn_71002afc84 false) is measured, and the closest accepted one is kept. Always goes on.
 // Inline (the original is an inline member, which keeps fn_710027b780's test of its result).
 inline bool fn_71002807a0(UnkNavMeshSideQuery* self, const UnkNavMeshTreeNode* node) {
-    s32 link = node->link;
+    s32 link = reinterpret_cast<const UnkNavTreeNode_l27b144*>(node)->index;
+    // Leaves have a negative link whose low 16 bits are the cell.
     if (link < 0) {
         u16 cell = link;
         if (fn_71002af6fc(reinterpret_cast<UnkRegion_710027a41c*>(&L(self->mesh)->cells[cell]), self->flags)) {
@@ -407,12 +393,6 @@ inline bool fn_71002807a0(UnkNavMeshSideQuery* self, const UnkNavMeshTreeNode* n
     }
     return true;
 }
-
-// The 2D box of a 3D one (fn_710007b430 projects each corner).
-struct UnkNavMeshBox2D {
-    CVector2D min;
-    CVector2D max;
-};
 
 // The sides nearest to `point` (within 1000 units through the tree, or over every cell when the
 // mesh has none) that pass the filters: the closest one, if any, is added to `out` (cleared
@@ -464,7 +444,8 @@ bool fn_710027b780(UnkNavMesh* mesh, const CVector2D* point, u32 flags, u64 filt
     }
 
     UnkNavMeshSideQuery query(*point, flags, filter_arg, filter_arg2, filter_arg3, direction, filter, verdict, mesh);
-    UnkNavMeshBox2D box;
+    // The 2D box of a 3D one (fn_710007b430 projects each corner).
+    UnkNavMeshBox box;
     f32 x = point->x;
     f32 y = point->y;
     CVector3D corners[2] = {{x - 1000.0f, y - 1000.0f, -3.4028235e38f}, {x + 1000.0f, y + 1000.0f, 3.4028235e38f}};
@@ -472,13 +453,13 @@ bool fn_710027b780(UnkNavMesh* mesh, const CVector2D* point, u32 flags, u64 filt
     fn_710007b430(&box.max, &corners[1]);
     u32 count = L(mesh)->node_count;
     for (u32 i = 0; i < count;) {
-        UnkNavMeshTreeNode* node = &L(mesh)->nodes[i];
+        UnkNavTreeNode_l27b144* node = &L(mesh)->nodes[i];
         if (!(box.max.x >= node->min_x && box.min.x <= node->max_x && box.max.y >= node->min_y &&
               box.min.y <= node->max_y)) {
-            i = node->link >= 0 ? node->link : i + 1;
+            i = node->index >= 0 ? node->index : i + 1;
             continue;
         }
-        if (node->link < 0 && !fn_71002807a0(&query, node))
+        if (node->index < 0 && !fn_71002807a0(&query, reinterpret_cast<const UnkNavMeshTreeNode*>(node)))
             break;
         i++;
     }

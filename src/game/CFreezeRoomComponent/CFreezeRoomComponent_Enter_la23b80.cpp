@@ -6,6 +6,7 @@
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CStrId.h"
 #include "base/reflection.h"
+#include "base/snd/SoundSlot.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTU0.h"
 #include "game/sound/UnkSoundDesc.h"
@@ -32,15 +33,9 @@ struct UnkDamageTrigger_b0119;
 void fn_7100a45cf0(UnkDamageTrigger_b0119* self, void* arg);
 void* fn_7100d8efc0(void* manager, const CStrId* name);
 
-// The handle's view of the reference block.
-struct UnkSoundRefView_la23b80 {
-    void* sound;
-    s64 serial;
-};
-
 static inline bool Playing_la23b80(const base::snd::SoundHandle& handle) {
-    const UnkSoundRefView_la23b80* ref = reinterpret_cast<const UnkSoundRefView_la23b80*>(handle.ref);
-    return ref && ref->serial == handle.serial && handle.serial != -1 && ref->sound;
+    const base::snd::SoundSlot* ref = handle.ref;
+    return ref && ref->serial == handle.serial && handle.serial != -1 && ref->object;
 }
 
 // The environment manager, created on first use.

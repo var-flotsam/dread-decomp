@@ -9,6 +9,7 @@
 
 #include "base/global/CRntVector.h"
 #include "game/SCameraRailNode.h"
+#include "game/UnkRailNodeRaw.h"
 #include "game/UnkRailNode_b43a3.h"
 #include "types.h"
 #include "game/UnkTU341.h"
@@ -16,15 +17,6 @@
 // The move constructor, typed as CCentralUnitComponent's 0x40-byte half (one declaration per symbol).
 
 static_assert(sizeof(UnkRailNode_b43a3) == 0x58, "UnkRailNode_b43a3 layout");
-
-struct UnkRailNodeRaw_b49 {
-    void* vtable;
-    u32 field_0x8;
-    u32 field_0xc;
-    u32 field_0x10;
-    u32 pad_0x14;
-    UnkHalf_cu set;
-};
 
 base::global::CRntVector<UnkRailNode_b43a3>* fn_7100c092ec(base::global::CRntVector<UnkRailNode_b43a3>* self,
                                                   const base::global::CRntVector<UnkRailNode_b43a3>* other) {
@@ -39,7 +31,7 @@ base::global::CRntVector<UnkRailNode_b43a3>* fn_7100c092ec(base::global::CRntVec
             if (UnkRailNode_b43a3* src = self->data) {
                 UnkRailNode_b43a3* dst = p;
                 for (u32 i = 0; i < self->count; ++i) {
-                    UnkRailNodeRaw_b49* d = reinterpret_cast<UnkRailNodeRaw_b49*>(dst);
+                    UnkRailNodeRaw* d = reinterpret_cast<UnkRailNodeRaw*>(dst);
                     d->vtable = g_unk_7101aa2888 + 0x10;
                     d->field_0x8 = src->field_0x8;
                     d->field_0xc = src->field_0xc;

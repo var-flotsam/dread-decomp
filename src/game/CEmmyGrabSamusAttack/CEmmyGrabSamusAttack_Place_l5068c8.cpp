@@ -27,6 +27,7 @@
 #include "game/UnkActionSend.h"
 #include "game/UnkActor.h"
 #include "game/UnkEffectParams_b0117.h"
+#include "game/UnkEntryMovement.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkStrId_71005077f8.h"
 #include "game/UnkTU2553.h"
@@ -115,23 +116,13 @@ struct UnkGrabComponent_l5068c8 {
     ReflectedObject* char_class;  // 0x10
 };
 
-// What the actor's +0x1f8 component is asked for and given back.
-struct UnkGrabTracker_l5068c8 {
-    void** vtable;
-
-    void* vf_0x2a8() { return reinterpret_cast<void* (*)(UnkGrabTracker_l5068c8*)>(vtable[0x2a8 / 8])(this); }
-    void vf_0x2b0(void* entry) {
-        reinterpret_cast<void (*)(UnkGrabTracker_l5068c8*, void*)>(vtable[0x2b0 / 8])(this, entry);
-    }
-};
-
 struct UnkGrabOwner_l5068c8 {
     void** vtable;
     u8 pad_0x8[0x30];
     Transform xform;  // 0x38
     u8 pad_0x94[0x1f0 - 0x94];
     ReflectedObject* movement;        // 0x1f0
-    UnkGrabTracker_l5068c8* tracker;  // 0x1f8
+    UnkEntryMovement* tracker;        // 0x1f8
     u8 pad_0x200[0x218 - 0x200];
     UnkEffectSink* effects;     // 0x218
     UnkActorTarget* animation;  // 0x220
@@ -270,7 +261,7 @@ void fn_71005068c8(UnkEmmyGrabAttack_A3_b67* attack, f32 a, f32 b, f32 c, bool d
         if (self->place.camera) {
             if (CCameraComponent* camera = fn_7100defcec(g_unk_7101d47310))
                 fn_71010e4a78(camera, &g_unk_71726de5c0, 50.0f);
-        } else if (UnkGrabTracker_l5068c8* tracker = self->owner->tracker) {
+        } else if (UnkEntryMovement* tracker = self->owner->tracker) {
             if (void* entry = tracker->vf_0x2a8())
                 self->owner->tracker->vf_0x2b0(entry);
         }

@@ -8,36 +8,30 @@
 
 #include "base/UnkDefaultAllocator.h"
 #include "base/ErasedValueVector.h"
+#include "game/UnkRefObj.h"
 #include "game/UnkTU324.h"
 #include "game/media/UnkMedia324.h"
 #include "types.h"
 
-struct UnkMovieRef_b0217 {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10();
-    u32 refs;
-};
-
 struct UnkMovieSmartPtr_b0217 {
-    UnkMovieRef_b0217* ptr;
+    UnkRefObj* ptr;
 
-    void Assign(UnkMovieRef_b0217* p) {
+    void Assign(UnkRefObj* p) {
         if (p)
-            __atomic_fetch_add(&p->refs, 1, __ATOMIC_ACQ_REL);
-        UnkMovieRef_b0217* old = ptr;
+            __atomic_fetch_add(&p->ref_count, 1, __ATOMIC_ACQ_REL);
+        UnkRefObj* old = ptr;
         if (old) {
-            __atomic_fetch_sub(&old->refs, 1, __ATOMIC_ACQ_REL);
-            if (__atomic_load_n(&old->refs, __ATOMIC_ACQUIRE) == 0)
+            __atomic_fetch_sub(&old->ref_count, 1, __ATOMIC_ACQ_REL);
+            if (__atomic_load_n(&old->ref_count, __ATOMIC_ACQUIRE) == 0)
                 old->vf_0x10();
         }
         ptr = p;
     }
     void Release() {
-        UnkMovieRef_b0217* old = ptr;
+        UnkRefObj* old = ptr;
         if (old) {
-            __atomic_fetch_sub(&old->refs, 1, __ATOMIC_ACQ_REL);
-            if (__atomic_load_n(&old->refs, __ATOMIC_ACQUIRE) == 0)
+            __atomic_fetch_sub(&old->ref_count, 1, __ATOMIC_ACQ_REL);
+            if (__atomic_load_n(&old->ref_count, __ATOMIC_ACQUIRE) == 0)
                 old->vf_0x10();
         }
     }
@@ -61,7 +55,7 @@ void fn_710022037c(UnkMovieSmartPtrVector_b0217* self, u32 n) {
             UnkMovieSmartPtr_b0217* dst = p;
             for (u32 i = 0; i < self->count; ++i, ++dst, ++src) {
                 dst->ptr = nullptr;
-                if (UnkMovieRef_b0217* held = src->ptr) {
+                if (UnkRefObj* held = src->ptr) {
                     dst->Assign(held);
                     src->Release();
                 }
@@ -85,13 +79,6 @@ struct UnkMediaTrackV_b0217_ovb0217 {
     virtual void vf_0x28();
 };
 
-struct UnkMediaRef_b0217 {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10();
-    u32 refs;
-};
-
 struct UnkMediaOwned_b0217 {
     virtual void vf_0x0();
     virtual void vf_0x8();
@@ -108,7 +95,7 @@ struct UnkMedia324_b0217 {
     bool owns;                   // 0x40
     u8 pad_0x41[0xf];
     u64 field_0x50, field_0x58;
-    UnkMediaRef_b0217** tracks;  // 0x60
+    UnkRefObj** tracks;          // 0x60
     u32 track_count;             // 0x68
     u8 pad_0x6c[0x1c];
     u8 table[0x698];  // 0x88
@@ -137,12 +124,12 @@ void fn_710021ea60(UnkRefObj_7100f00f4c* obj) {
     if (self->state == 13 || self->state == 10) {
         SetState(self, 11);
         fn_7100224da0(self);
-        for (UnkMediaRef_b0217** it = self->tracks, **end = it + self->track_count; it != end; ++it)
+        for (UnkRefObj** it = self->tracks, **end = it + self->track_count; it != end; ++it)
             reinterpret_cast<UnkMediaTrackV_b0217_ovb0217*>(*it)->vf_0x28();
         for (u64 i = 0; i < self->track_count; i++) {
-            if (UnkMediaRef_b0217* track = self->tracks[i]) {
-                __atomic_fetch_sub(&track->refs, 1, __ATOMIC_ACQ_REL);
-                if (__atomic_load_n(&track->refs, __ATOMIC_ACQUIRE) == 0)
+            if (UnkRefObj* track = self->tracks[i]) {
+                __atomic_fetch_sub(&track->ref_count, 1, __ATOMIC_ACQ_REL);
+                if (__atomic_load_n(&track->ref_count, __ATOMIC_ACQUIRE) == 0)
                     track->vf_0x10();
             }
         }

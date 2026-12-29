@@ -10,14 +10,14 @@
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "base/UnkNoArg.h"
-#include "game/CAbilityGhostAura.h"
 #include "game/CActorComponent.h"
-#include "game/CAnimationComponent.h"
 #include "game/CChozoCommanderKiGrabAttack.h"
 #include "game/CEnemyMovement.h"
 #include "game/CGrabComponent.h"
 #include "game/UnkActionSend.h"
+#include "game/UnkAnimationLink.h"
 #include "game/UnkEffectParams_b0117.h"
+#include "game/UnkEntryMovement.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkKiGrabAttack.h"
 #include "game/UnkTU2553.h"
@@ -112,44 +112,13 @@ struct UnkGrabComponent_l431294 {
     ReflectedObject* char_class;  // 0x10
 };
 
-// A callback registered with an animation, which it refers to weakly.
-struct UnkGrabAnimationLink_l431294 {
-    u8 pad_0x0[0x8];
-    void* object;                   // 0x8
-    u32 (*function)(char*, char*);  // 0x10
-    UnkWeakRef ref;                 // 0x18
-
-    void Disconnect() {
-        if (WeakHandle* handle = ref.handle) {
-            if (UnkWeakTarget* target = handle->target)
-                fn_710117b3f0(target, this);
-            ResetRef(&ref.handle);
-        }
-    }
-
-    void Connect(UnkWeakTarget* target) {
-        fn_7100316018(target, &ref);
-        fn_710117b3e8(ref.handle ? ref.handle->target : nullptr, this);
-    }
-};
-
-// What the actor's +0x1f8 component is asked for and given back.
-struct UnkGrabTracker_l431294 {
-    void** vtable;
-
-    void* vf_0x2a8() { return reinterpret_cast<void* (*)(UnkGrabTracker_l431294*)>(vtable[0x2a8 / 8])(this); }
-    void vf_0x2b0(void* entry) {
-        reinterpret_cast<void (*)(UnkGrabTracker_l431294*, void*)>(vtable[0x2b0 / 8])(this, entry);
-    }
-};
-
 struct UnkGrabActor_l431294 {
     void** vtable;
     u8 pad_0x8[0x30];
     Transform xform;  // 0x38
     u8 pad_0x94[0x1f0 - 0x94];
     ReflectedObject* movement;        // 0x1f0
-    UnkGrabTracker_l431294* tracker;  // 0x1f8
+    UnkEntryMovement* tracker;        // 0x1f8
     u8 pad_0x200[0x218 - 0x200];
     UnkEffectSink* effects;    // 0x218
     UnkWeakTarget* animation;  // 0x220
@@ -188,8 +157,8 @@ struct UnkKiGrab_l431294 {
     u8 pad_0x0[0x8];
     UnkGrabActor_l431294* owner;  // 0x8
     u8 pad_0x10[0x48 - 0x10];
-    UnkGrabAnimationLink_l431294 owner_link;   // 0x48
-    UnkGrabAnimationLink_l431294 player_link;  // 0x68
+    UnkAnimationLink owner_link;   // 0x48
+    UnkAnimationLink player_link;  // 0x68
     u8 pad_0x88[0x98 - 0x88];
     UnkKiGrabLimit* stage;  // 0x98
     u8 pad_0xa0[0x460 - 0xa0];
@@ -259,7 +228,7 @@ void fn_7100431294(UnkKiGrab_l431294* self, UnkNoArg, f32 distance, bool snap) {
         return;
 
     fn_7100df31b8(g_unk_7101d47310, true, true, 1, CStrId::Empty(), true);
-    if (UnkGrabTracker_l431294* tracker = self->owner->tracker) {
+    if (UnkEntryMovement* tracker = self->owner->tracker) {
         if (void* entry = tracker->vf_0x2a8())
             self->owner->tracker->vf_0x2b0(entry);
     }
@@ -297,11 +266,9 @@ void fn_7100431294(UnkKiGrab_l431294* self, UnkNoArg, f32 distance, bool snap) {
     UnkWeakTarget* animation = self->owner->animation;
     if (UnkSendAction(animation, self->StageAnimation(g_unk_71016494b8), kBodyTrack_l431294, 10,
                       base::global::timeline::AllLayers().bits)) {
-        self->owner_link.object = self;
-        self->owner_link.function = fn_7100434b04;
-        self->owner_link.Disconnect();
-        if (animation)
-            self->owner_link.Connect(animation);
+        self->owner_link.context = self;
+        self->owner_link.callback = reinterpret_cast<void (*)()>(fn_7100434b04);
+        self->owner_link.Attach(animation);
     }
 
     ReflectedObject* movement = self->owner->movement;
@@ -314,10 +281,9 @@ void fn_7100431294(UnkKiGrab_l431294* self, UnkNoArg, f32 distance, bool snap) {
     u64 action = self->StageAnimation(g_unk_7101649478);
     if (UnkWeakTarget* player_animation = player->animation) {
         if (UnkSendAction(player_animation, action, kBodyTrack_l431294, 10, base::global::timeline::AllLayers().bits)) {
-            self->player_link.object = self;
-            self->player_link.function = fn_7100434b1c;
-            self->player_link.Disconnect();
-            self->player_link.Connect(player_animation);
+            self->player_link.context = self;
+            self->player_link.callback = reinterpret_cast<void (*)()>(fn_7100434b1c);
+            self->player_link.Attach(player_animation);
         }
     }
     if (player->field_0x280)

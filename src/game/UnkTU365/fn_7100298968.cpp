@@ -6,30 +6,24 @@
 #include "base/UnkNoArg.h"
 #include "base/math/CVector.h"
 #include "base/math/UnkSegment2D.h"
+#include "base/spatial/UnkPolygon2D.h"
+#include "game/UnkMinMaxBox2D.h"
 #include "game/UnkTU108.h"
 #include "types.h"
 
 using base::math::CVector2D;
 
-struct UnkNavVertex_l298968 {
-    CVector2D pos;
-    f32 field_0x8;
-};
+static inline void Extend(UnkMinMaxBox2D& box, const CVector2D& p) {
+    box.min.x = box.min.x < p.x ? box.min.x : p.x;
+    box.min.y = box.min.y < p.y ? box.min.y : p.y;
+    box.max.x = box.max.x > p.x ? box.max.x : p.x;
+    box.max.y = box.max.y > p.y ? box.max.y : p.y;
+}
 
-struct UnkBox2D_l298968 {
-    CVector2D min;
-    CVector2D max;
-
-    void Extend(const CVector2D& p) {
-        min.x = min.x < p.x ? min.x : p.x;
-        min.y = min.y < p.y ? min.y : p.y;
-        max.x = max.x > p.x ? max.x : p.x;
-        max.y = max.y > p.y ? max.y : p.y;
-    }
-    bool Overlaps(const UnkBox2D_l298968& other) const {
-        return other.max.x >= min.x && other.min.x <= max.x && other.max.y >= min.y && other.min.y <= max.y;
-    }
-};
+static inline bool Overlaps(const UnkMinMaxBox2D& box, const UnkMinMaxBox2D& other) {
+    return other.max.x >= box.min.x && other.min.x <= box.max.x && other.max.y >= box.min.y &&
+           other.min.y <= box.max.y;
+}
 
 struct UnkNavPolygon_l298968;
 
@@ -61,20 +55,20 @@ struct UnkEdgeLinks_l298968 {
 };
 
 struct UnkNavPolygon_l298968 {
-    UnkNavVertex_l298968* vertices;
+    UnkPolygonVertex* vertices;
     u32 count;
     u8 pad_0xc[0x20];
     u8 closed;        // 0x2c
     u8 bounds_dirty;  // 0x2d
     u8 pad_0x2e[2];
-    UnkBox2D_l298968 bounds;  // 0x30
+    UnkMinMaxBox2D bounds;  // 0x30
     u8 pad_0x40[0x10];
     UnkEdgeLinks_l298968 links;  // 0x50
 
     UnkSegment2D Edge(u64 i) const {
         return UnkSegment2D(vertices[i].pos, count - 1 == i ? vertices[0].pos : vertices[i + 1].pos);
     }
-    const UnkBox2D_l298968& Bounds() {
+    const UnkMinMaxBox2D& Bounds() {
         if (bounds_dirty)
             fn_7100119b88(reinterpret_cast<UnkPolygon2D*>(this));
         return bounds;
@@ -106,12 +100,12 @@ void fn_7100298968(UnkNoArg, UnkNavPolygonList_l298968* polygons, bool) {
     }
     for (UnkNavPolygonList_l298968::Node* node_a = polygons->head; node_a; node_a = node_a->next) {
         UnkNavPolygon_l298968* a = node_a->value;
-        UnkBox2D_l298968 box = a->Bounds();
-        box.Extend(CVector2D{box.max.x + 50.0f, box.max.y + 50.0f});
-        box.Extend(CVector2D{box.min.x - 50.0f, box.min.y - 50.0f});
+        UnkMinMaxBox2D box = a->Bounds();
+        Extend(box, CVector2D{box.max.x + 50.0f, box.max.y + 50.0f});
+        Extend(box, CVector2D{box.min.x - 50.0f, box.min.y - 50.0f});
         for (UnkNavPolygonList_l298968::Node* node_b = node_a->next; node_b; node_b = node_b->next) {
             UnkNavPolygon_l298968* b = node_b->value;
-            if (!box.Overlaps(b->Bounds()))
+            if (!Overlaps(box, b->Bounds()))
                 continue;
             for (u64 i = 0; i < a->count; ++i) {
                 UnkSegment2D edge_a = a->Edge(i);

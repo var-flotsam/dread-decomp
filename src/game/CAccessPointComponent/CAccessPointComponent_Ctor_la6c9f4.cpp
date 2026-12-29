@@ -4,7 +4,7 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
-#include "base/StateMachine.h"
+#include "base/UnkCallbackStateFields.h"
 #include "base/UnkChainedMap.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
@@ -38,31 +38,13 @@ struct UnkApCallbacks_la6c9f4 {
 };
 static_assert(sizeof(UnkApCallbacks_la6c9f4) == 0x60, "layout");
 
-struct UnkApMachine_la6c9f4;
-
-struct UnkApState_la6c9f4 {
-    void** vtable;
-    UnkApMachine_la6c9f4* machine;
-    u32 id;
-    u64 field_0x18;
-    u64 field_0x20;
-    u32 field_0x28;
-    u32 field_0x2c;
-    base::StateCallback field_0x30;
-    base::StateCallback field_0x40;
-    base::StateCallback field_0x50;
-    u64 field_0x60;
-    u64 field_0x68;
-};
-static_assert(sizeof(UnkApState_la6c9f4) == 0x70, "layout");
-
 struct UnkApMachine_la6c9f4 {
     void** vtable;
     void* owner;
-    UnkApState_la6c9f4* current;
-    UnkApState_la6c9f4* previous;
+    UnkCallbackStateFields* current;
+    UnkCallbackStateFields* previous;
     u32 count;
-    u32 states[0x20];  // UnkApState_la6c9f4* entries, 4-byte aligned
+    u32 states[0x20];  // UnkCallbackStateFields* entries, 4-byte aligned
     u32 pending;
     bool busy;
     bool field_0xa9;
@@ -76,7 +58,7 @@ struct UnkAp_la6c9f4 {
     UnkApCallbacks_la6c9f4 callbacks;  // 0x540
     UnkChainedMap map;  // 0x5a0
     UnkApMachine_la6c9f4 machine;  // 0x5e8
-    UnkApState_la6c9f4 states[4];  // 0x6a0
+    UnkCallbackStateFields states[4];  // 0x6a0
     u64 field_0x860;
     UnkCallback_kr field_0x868;
     void** listener_vtable;  // 0x878
@@ -112,8 +94,8 @@ static_assert(__builtin_offsetof(UnkAp_la6c9f4, field_0x918) == 0x918, "layout")
 static_assert(__builtin_offsetof(UnkAp_la6c9f4, registry) == 0x928, "layout");
 static_assert(__builtin_offsetof(UnkAp_la6c9f4, field_0x998) == 0x998, "layout");
 
-static inline void InitState(UnkApState_la6c9f4* state, u32 id) {
-    state->machine = nullptr;
+static inline void InitState(UnkCallbackStateFields* state, u32 id) {
+    state->owner = nullptr;
     state->id = id;
     state->field_0x18 = 0;
     state->field_0x20 = 0;

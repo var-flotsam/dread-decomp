@@ -10,6 +10,7 @@
 #include <new>
 
 #include "../../game_aca57c/UnkBufferString.h"
+#include "base/UnkDestructors.h"
 #include "base/core/CAsset.h"
 #include "base/UnkHashStream.h"
 #include "base/UnkStrIdPathPair.h"
@@ -27,19 +28,21 @@
 #include "base/reflection/UnkReflObjectRead.h"
 #include "base/reflection/UnkReflValue.h"
 #include "game/UnkBufferStringPool.h"
+#include "game/UnkKindRegistry_b0234.h"
 #include "game/UnkPathPairTemp_b45a1.h"
 #include "game/UnkTU25.h"
 #include "game/UnkTU2564.h"
 #include "game/UnkTU32.h"
 #include "game/UnkTU56.h"
+#include "game/UnkWords5.h"
 #include "types.h"
 #include "base/UnkStrPair.h"
 #include "base/UnkFileReader.h"
 
+using base::UnkStrIdMember;
 using base::global::CFilePathStrId;
 using base::global::CStrId;
 using base::global::StringPoolEntry;
-using base::global::StringPool;
 using base::reflection::ReflectedObject;
 
 // ---- Reading a reflected resource from the file its path names ----
@@ -111,26 +114,7 @@ bool fn_7100e6bd40(UnkMinimapResource_b0234* self, const UnkLoadRequest_b0234* r
 
 // ---- The registry of icon kinds ----
 
-// Every kind made, with its name (two parallel arrays), destroyed at exit (fn_7100e7241c).
-struct UnkKindRegistry_b0234 {
-    CStrId** kinds;
-    CStrId* ids;
-    u32 count;
-    u32 capacity;
-    u32 step;
-    u32 flags;
-    base::IAllocator* allocator;
-
-    UnkKindRegistry_b0234()
-        : kinds(nullptr), ids(nullptr), count(0), capacity(0), step(10), flags(0xe), allocator(GetDefaultAllocator()) {}
-    ~UnkKindRegistry_b0234() asm("fn_7100e7241c");
-};
 void fn_7100e72518(UnkKindRegistry_b0234* self, u32 capacity);
-
-inline UnkKindRegistry_b0234& KindRegistry_b0234() {
-    static UnkKindRegistry_b0234 s_registry;
-    return s_registry;
-}
 
 // Copies a kind's name into it and adds it to the registry.
 void fn_7100e68cac(CStrId* kind, const CStrId& name) {
@@ -200,17 +184,8 @@ struct UnkWord_b0234 {
     UnkWord_b0234(const UnkWord_b0234& other) : value(other.value) {}
 };
 
-// Copied as a 0x14-byte block.
-struct UnkWords5_b0234 {
-    u32 field_0x0;
-    u32 field_0x4;
-    u32 field_0x8;
-    u32 field_0xc;
-    u32 field_0x10;
-};
-
-// The same block copied through loads (the original loads in a path of its own and merges only the
-// stores).
+// UnkWordBlock5's 0x14 bytes (game/UnkWords5.h) copied through loads (the original loads in a path of its
+// own and merges only the stores).
 struct UnkWords5Typed_b0234 {
     u64 field_0x0;
     u64 field_0x8;
@@ -235,7 +210,7 @@ struct UnkIdsString40Copy_b0234 {
     UnkString40_b0234 field_0x20;
     UnkWord_b0234 field_0xa8;
     UnkWord_b0234 field_0xac;
-    UnkWords5_b0234 field_0xb0;
+    UnkWordBlock5 field_0xb0;
 };
 static_assert(sizeof(UnkIdsString40Copy_b0234) == 0xc8, "layout");
 
@@ -248,7 +223,7 @@ struct UnkIdsString40_b0234 {
     UnkString40_b0234 field_0x20;
     UnkWord_b0234 field_0xa8;
     UnkWord_b0234 field_0xac;
-    UnkWords5_b0234 field_0xb0;
+    UnkWordBlock5 field_0xb0;
 };
 static_assert(sizeof(UnkIdsString40_b0234) == 0xc8, "layout");
 
@@ -297,33 +272,11 @@ static_assert(sizeof(UnkIdWords4_b0234) == 0x18, "layout");
 template <class T>
 using UnkKeyedArray_b0234 = base::global::CRntSmallDictionary<CStrId, T>;
 
-// A key as the growth moves it (as src/game/CMinimapDef_ShrinkToFit_b49.cpp's UnkKeyId_b49): the
-// moved-from id is cleared, then released in two steps.
-struct UnkKeyId_b0234 {
-    StringPoolEntry* data;
-
-    UnkKeyId_b0234(UnkKeyId_b0234&& other) : data(other.data) {
-        other.data = &g_string_pool->empty;
-    }
-    ~UnkKeyId_b0234() {
-        if (StringPool* pool = g_string_pool) {
-            if (data && data != &pool->empty) {
-                --data->ref_count;
-                if (data->ref_count == 0) {
-                    StringPool_Release(pool, data);
-                    pool = g_string_pool;
-                }
-            }
-            data = &pool->empty;
-        }
-    }
-};
-
-static inline UnkKeyId_b0234* Keys(UnkKeyedArray_b0234<UnkIdsString40_b0234>* self) {
-    return reinterpret_cast<UnkKeyId_b0234*>(self->keys);
+static inline UnkStrIdMember* Keys(UnkKeyedArray_b0234<UnkIdsString40_b0234>* self) {
+    return reinterpret_cast<UnkStrIdMember*>(self->keys);
 }
-static inline UnkKeyId_b0234* Keys(UnkKeyedArray_b0234<UnkIdWords4_b0234>* self) {
-    return reinterpret_cast<UnkKeyId_b0234*>(self->keys);
+static inline UnkStrIdMember* Keys(UnkKeyedArray_b0234<UnkIdWords4_b0234>* self) {
+    return reinterpret_cast<UnkStrIdMember*>(self->keys);
 }
 
 // Grows the array of 0xc8-byte records: the records are moved over and destroyed, the keys taken
@@ -346,8 +299,8 @@ void fn_7100e6f940(void* array, u32 capacity) {
     if (CStrId* old = self->keys) {
         u64 j = 0;
         for (u32 i = 0; i < self->count; ++i, ++j, ++old) {
-            new (&keys[j]) UnkKeyId_b0234(static_cast<UnkKeyId_b0234&&>(*reinterpret_cast<UnkKeyId_b0234*>(old)));
-            reinterpret_cast<UnkKeyId_b0234*>(old)->~UnkKeyId_b0234();
+            new (&keys[j]) UnkStrIdMember(static_cast<UnkStrIdMember&&>(*reinterpret_cast<UnkStrIdMember*>(old)));
+            reinterpret_cast<UnkStrIdMember*>(old)->~UnkStrIdMember();
         }
         self->allocator->Free(self->keys);
     }
@@ -385,8 +338,8 @@ UnkIdsString40_b0234* fn_7100e70438(UnkKeyedArray_b0234<UnkIdsString40_b0234>* s
     if (i != self->count - 1) {
         new (&self->values[i]) UnkIdsString40_b0234(static_cast<UnkIdsString40_b0234&&>(self->values[self->count - 1]));
         fn_7100e6c960(reinterpret_cast<char*>(&self->values[self->count - 1]));
-        new (&Keys(self)[i]) UnkKeyId_b0234(static_cast<UnkKeyId_b0234&&>(Keys(self)[self->count - 1]));
-        Keys(self)[self->count - 1].~UnkKeyId_b0234();
+        new (&Keys(self)[i]) UnkStrIdMember(static_cast<UnkStrIdMember&&>(Keys(self)[self->count - 1]));
+        Keys(self)[self->count - 1].~UnkStrIdMember();
     }
     --self->count;
     return &self->values[i];
@@ -396,12 +349,12 @@ UnkIdsString40_b0234* fn_7100e70438(UnkKeyedArray_b0234<UnkIdsString40_b0234>* s
 UnkIdWords4_b0234* fn_7100e72018(UnkKeyedArray_b0234<UnkIdWords4_b0234>* self, UnkIdWords4_b0234* pos) {
     u32 i = pos - self->values;
     self->values[i].~UnkIdWords4_b0234();
-    Keys(self)[i].~UnkKeyId_b0234();
+    Keys(self)[i].~UnkStrIdMember();
     if (i != self->count - 1) {
         new (&self->values[i]) UnkIdWords4_b0234(static_cast<UnkIdWords4_b0234&&>(self->values[self->count - 1]));
         self->values[self->count - 1].~UnkIdWords4_b0234();
-        new (&Keys(self)[i]) UnkKeyId_b0234(static_cast<UnkKeyId_b0234&&>(Keys(self)[self->count - 1]));
-        Keys(self)[self->count - 1].~UnkKeyId_b0234();
+        new (&Keys(self)[i]) UnkStrIdMember(static_cast<UnkStrIdMember&&>(Keys(self)[self->count - 1]));
+        Keys(self)[self->count - 1].~UnkStrIdMember();
     }
     --self->count;
     return &self->values[i];

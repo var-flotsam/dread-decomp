@@ -4,38 +4,10 @@
 #include <new>
 #include "base/UnkFreedVectorPair.h"
 #include "game/UnkTU83.h"
+#include "game/UnkU16Array_b0228.h"
 #include "types.h"
 
 namespace {
-
-// base::global::CRntVector<u16>'s layout.
-struct UnkU16Array_le52f60 {
-    u16* data;
-    u32 count;
-    u32 capacity;
-    u32 step;
-    bool field_0x14;
-    u32 flags;
-    base::IAllocator* allocator;
-
-    // Takes the settings, reserves the source's capacity and copies the elements.
-    UnkU16Array_le52f60(const UnkU16Array_le52f60& other)
-        : data(nullptr), count(0), capacity(0), step(other.step), field_0x14(other.field_0x14),
-          flags(other.flags), allocator(other.allocator) {
-        u32 n = other.capacity;
-        if (capacity < n) {
-            u16* p = static_cast<u16*>(allocator->Allocate((u64)n * sizeof(u16), 8, flags));
-            if (data) {
-                __builtin_memcpy(p, data, (u64)count * sizeof(u16));
-                allocator->Free(data);
-            }
-            data = p;
-            capacity = n;
-        }
-        __builtin_memcpy(data, other.data, (u64)other.count * sizeof(u16));
-        count = other.count;
-    }
-};
 
 // A base::global::CRntVector of 3D vectors, copied out of line.
 struct UnkPoints {
@@ -49,7 +21,7 @@ struct UnkPoints {
 // The record as its copy constructor sees it.
 struct UnkRecord_le52f60 {
     UnkPoints points;
-    UnkU16Array_le52f60 indices;
+    UnkU16Array_b0228 indices;  // base::global::CRntVector<u16>'s layout
     u32 field_0x50;
     u32 field_0x54;
     u32 field_0x58;

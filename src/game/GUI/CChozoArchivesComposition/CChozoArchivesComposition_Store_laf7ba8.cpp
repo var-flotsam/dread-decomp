@@ -9,6 +9,7 @@
 #include "base/reflection/CCollectionType.h"
 #include "game/CAbilityShinespark.h"
 #include "game/CBlackboard.h"
+#include "game/UnkFreedIdList.h"
 #include "game/UnkGameBlackboard.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkGameManagerIdTable.h"
@@ -28,12 +29,6 @@ using unk_static_init::UnkEnumType;
 struct UnkChozoArchives_laf7ba8 {
     u8 pad_0x0[0x2b8];
     CRntVector<bool> hidden;  // 0x2b8: one flag per archive
-};
-
-// A list of archive ids; freed on destruction.
-struct UnkArchiveList_laf7ba8 : CRntVector<CStrId> {
-    UnkArchiveList_laf7ba8() : CRntVector<CStrId>(0xf) {}
-    ~UnkArchiveList_laf7ba8() { Free(); }
 };
 
 // The property's qualified id, built on first use.
@@ -67,7 +62,7 @@ void fn_7100af7ba8(UnkChozoArchives_laf7ba8* self) {
     {
         const CStrId& section = ArchivesSectionId();
         const CGameBBPropID& name = Qid(g_unk_717275adb0);
-        UnkArchiveList_laf7ba8 none;
+        UnkFreedIdList none;  // of archive ids
         SetValue(profile, section, name, &g_type_CRntVector_CStrId, &none);
     }
     SetValue(profile, ArchivesSectionId(), Qid(g_unk_717275adf0),

@@ -7,12 +7,14 @@
 #include "base/math/Matrix44.h"
 #include "game/CAbilityShinespark.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkHitSegment2D.h"
 #include "game/UnkOBoxPlacement.h"
 #include "game/UnkOBoxShape2D.h"
 #include "game/UnkTU2510.h"
 #include "game/UnkTU437.h"
 #include "game/UnkXformNode.h"
 #include "game/logic/collision/CCollider.h"
+#include "game/logic/collision/UnkPolygonShape_ee29a0.h"
 #include "types.h"
 
 #include <new>
@@ -26,14 +28,6 @@ struct UnkObsyVec3_l62ece4 {
     UnkObsyVec3_l62ece4(const UnkObsyVec3_l62ece4& o) : x(o.x), y(o.y), z(o.z) {}
 };
 
-// A collision shape: its kind (0x40 is the oriented 2D box).
-struct UnkObsyShape_l62ece4 {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10();
-    virtual s32 GetKind();  // 0x18
-};
-
 // The oriented box shape's box, placed by a transform.
 UnkOBoxPlacement fn_7100d685c0(const UnkOBoxShape2D* self, const Transform* xf);
 
@@ -41,7 +35,7 @@ struct UnkObsyCollider_l62ece4 {
     u8 pad_0x0[0x6a];
     bool enabled;  // 0x6a
     u8 pad_0x6b[0x158 - 0x6b];
-    UnkObsyShape_l62ece4* shape;  // 0x158
+    UnkShape_ee29a0* shape;  // 0x158
 };
 
 struct UnkObsyConfig_l62ece4 {
@@ -126,30 +120,14 @@ struct UnkObsyHitCollector_l62ece4 {
     UnkObsyHits_l62ece4 GetHits() const { return hits; }
 };
 
-// The segment fn_7100d5c518 casts: its two ends and the vector between them.
-struct UnkObsySegment_l62ece4 {
-    CVector2D start;
-    CVector2D end;
-    CVector2D delta;
-
-    UnkObsySegment_l62ece4(const CVector2D& s, const CVector2D& e) {
-        start.x = s.x;
-        start.y = s.y;
-        end.x = e.x;
-        end.y = e.y;
-        delta.x = e.x - s.x;
-        delta.y = e.y - s.y;
-    }
-};
-
-static inline bool Cast(UnkTree* tree, u32 mask, const UnkObsySegment_l62ece4& segment,
+static inline bool Cast(UnkTree* tree, u32 mask, const UnkHitSegment2D& segment,
                         UnkObsyHitCollector_l62ece4* collector) {
     return fn_7100d5c518(tree, mask, reinterpret_cast<const UnkBox*>(&segment), collector, 2);
 }
 
 // The shape when it is an oriented 2D box.
-static inline UnkObsyShape_l62ece4* AsOBox(UnkObsyShape_l62ece4* shape) {
-    return shape && shape->GetKind() == 0x40 ? shape : nullptr;
+static inline UnkShape_ee29a0* AsOBox(UnkShape_ee29a0* shape) {
+    return shape && shape->Kind() == 0x40 ? shape : nullptr;
 }
 
 static inline UnkTree* CollisionTree() {
@@ -163,7 +141,7 @@ struct UnkFxPoints_l62eb20;
 bool fn_710062ece4(UnkObsydomithonAI_l62eb20* ai, UnkFxPoints_l62eb20* points) {
     auto* self = reinterpret_cast<UnkObsydomithonAI_l62ece4*>(ai);
     auto* out = reinterpret_cast<UnkObsyContacts_l62ece4*>(points);
-    UnkObsyShape_l62ece4* shape = self->collider ? AsOBox(self->collider->shape) : nullptr;
+    UnkShape_ee29a0* shape = self->collider ? AsOBox(self->collider->shape) : nullptr;
     UnkTree* tree = CollisionTree();
     if (!shape || !tree)
         return false;
@@ -182,12 +160,12 @@ bool fn_710062ece4(UnkObsydomithonAI_l62eb20* ai, UnkFxPoints_l62eb20* points) {
     UnkObsyHitCollector_l62ece4 forward;
     UnkObsyHitCollector_l62ece4 backward;
     bool found = false;
-    if (Cast(tree, mask, UnkObsySegment_l62ece4(min, max), &forward)) {
+    if (Cast(tree, mask, UnkHitSegment2D(min, max), &forward)) {
         for (const UnkObsyHit_l62ece4& hit : forward.GetHits())
             out->Add(UnkObsyContact_l62ece4{hit.point, hit.normal});
         found = true;
     }
-    if (Cast(tree, mask, UnkObsySegment_l62ece4(max, min), &backward)) {
+    if (Cast(tree, mask, UnkHitSegment2D(max, min), &backward)) {
         for (const UnkObsyHit_l62ece4& hit : backward.GetHits())
             out->Add(UnkObsyContact_l62ece4{hit.point, hit.normal});
         found = true;

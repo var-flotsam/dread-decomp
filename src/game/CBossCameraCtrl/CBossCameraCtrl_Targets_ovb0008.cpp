@@ -18,6 +18,7 @@
 #include "game/CLifeComponent.h"
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkHandleRef_ea584.h"
 #include "game/UnkManager_71726af468.h"
 #include "game/UnkTU2523.h"
 #include "game/UnkTU2553.h"
@@ -99,23 +100,10 @@ bool CBossCameraCtrl_HasTarget(UnkBossCameraCtrl_ovb0008* self, UnkWeakTarget* t
     return self->Contains(target);
 }
 
-// A reference held for the duration of the add.
-struct UnkHandleRef_ovb0008 {
-    WeakHandle* p;
-    UnkHandleRef_ovb0008(WeakHandle* h) : p(h) {
-        if (p)
-            ++p->ref_count;
-    }
-    ~UnkHandleRef_ovb0008() {
-        if (p && --p->ref_count == 0)
-            p->vf_0x10();
-    }
-};
-
 void CBossCameraCtrl_AddTarget(UnkBossCameraCtrl_ovb0008* self, UnkWeakTarget* target) {
     if (!target || self->Contains(target))
         return;
-    UnkHandleRef_ovb0008 ref(fn_7100d78378(target));
+    UnkHandleRef_ea584 ref(fn_7100d78378(target));
     base::global::CRntVector<UnkHandlePtr_ovb0008>& v = self->targets;
     u32 n = v.count;
     u32 capacity = v.capacity;
@@ -127,7 +115,7 @@ void CBossCameraCtrl_AddTarget(UnkBossCameraCtrl_ovb0008* self, UnkWeakTarget* t
     fn_710031da18(reinterpret_cast<UnkSlotArray<UnkTag_710031da18>*>(&v), capacity);
     WeakHandle** slot = &v.data[v.count].p;
     *slot = nullptr;
-    AssignRef(slot, ref.p);
+    AssignRef(slot, ref.handle);
     ++v.count;
 }
 

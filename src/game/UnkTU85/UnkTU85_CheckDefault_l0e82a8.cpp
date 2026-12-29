@@ -14,6 +14,7 @@
 #include "base/reflection/UnkReflValue.h"
 #include "game/UnkGameManagerIdTable.h"
 #include "game/UnkTU85.h"
+#include "game/UnkTypedValue.h"
 #include "types.h"
 
 using base::global::CRntString;
@@ -35,12 +36,6 @@ struct UnkFieldRecord_l0e82a8 {
 };
 static_assert(__builtin_offsetof(UnkFieldRecord_l0e82a8, attributes) == 0x38, "layout");
 static_assert(sizeof(UnkFieldRecord_l0e82a8) == 0xb0, "layout");
-
-// What the field getter takes: the value's type and where to put it.
-struct UnkFieldValueArg_l0e82a8 {
-    const CType* type;
-    void* value;
-};
 
 // Where the value is held: inline when it fits in 8 bytes, else through field_0x0.
 inline const void* ValueData(const UnkReflValue& value) {
@@ -70,7 +65,7 @@ inline const T* ValueAs(const UnkReflValue& value) {
     return static_cast<const T*>(ValueData(value));
 }
 
-inline void GetField(UnkFieldRecord_l0e82a8* field, void* obj, UnkFieldValueArg_l0e82a8* arg) {
+static inline void GetField(UnkFieldRecord_l0e82a8* field, void* obj, UnkTypedValue* arg) {
     ReadReflectedFieldIntoTypedRef(reinterpret_cast<UnkReflField*>(field), static_cast<const UnkReflFieldObject*>(obj),
                   reinterpret_cast<UnkReflValueArg*>(arg));
 }
@@ -85,7 +80,7 @@ void fn_71000e82a8(UnkElem_0xb0* entry, void* obj) {
     case 'b': {
         bool value = false;
         if (obj) {
-            UnkFieldValueArg_l0e82a8 arg = {ValueType<bool>(), &value};
+            UnkTypedValue arg = {ValueType<bool>(), &value};
             GetField(self, obj, &arg);
         }
         bool default_value = false;
@@ -96,7 +91,7 @@ void fn_71000e82a8(UnkElem_0xb0* entry, void* obj) {
     case 'f': {
         f32 value = 0.0f;
         if (obj) {
-            UnkFieldValueArg_l0e82a8 arg = {ValueType<f32>(), &value};
+            UnkTypedValue arg = {ValueType<f32>(), &value};
             GetField(self, obj, &arg);
         }
         f32 default_value = 0.0f;
@@ -107,7 +102,7 @@ void fn_71000e82a8(UnkElem_0xb0* entry, void* obj) {
     case 'i': {
         s32 value = 0;
         if (obj) {
-            UnkFieldValueArg_l0e82a8 arg = {ValueType<s32>(), &value};
+            UnkTypedValue arg = {ValueType<s32>(), &value};
             GetField(self, obj, &arg);
         }
         s32 default_value = 0;
@@ -118,7 +113,7 @@ void fn_71000e82a8(UnkElem_0xb0* entry, void* obj) {
     case 's': {
         CRntString value(g_empty_text);
         if (obj) {
-            UnkFieldValueArg_l0e82a8 arg = {ValueType<CRntString>(), &value};
+            UnkTypedValue arg = {ValueType<CRntString>(), &value};
             GetField(self, obj, &arg);
         }
         CRntString default_value(g_empty_text);
@@ -132,7 +127,7 @@ void fn_71000e82a8(UnkElem_0xb0* entry, void* obj) {
         value.y = 0.0f;
         value.z = 0.0f;
         if (obj) {
-            UnkFieldValueArg_l0e82a8 arg = {ValueType<CVector3D>(), &value};
+            UnkTypedValue arg = {ValueType<CVector3D>(), &value};
             GetField(self, obj, &arg);
         }
         CVector3D default_value = {0.0f, 0.0f, 0.0f};
@@ -144,7 +139,7 @@ void fn_71000e82a8(UnkElem_0xb0* entry, void* obj) {
         // CVector4D has a user-written constructor and assignment (fn_710007b518).
         UnkVector4D value;
         if (obj) {
-            UnkFieldValueArg_l0e82a8 arg = {ValueType<CVector4D>(), &value};
+            UnkTypedValue arg = {ValueType<CVector4D>(), &value};
             GetField(self, obj, &arg);
         }
         UnkVector4D default_value;
@@ -155,7 +150,7 @@ void fn_71000e82a8(UnkElem_0xb0* entry, void* obj) {
     case 'y': {
         CVector2D value = {0.0f, 0.0f};
         if (obj) {
-            UnkFieldValueArg_l0e82a8 arg = {ValueType<CVector2D>(), &value};
+            UnkTypedValue arg = {ValueType<CVector2D>(), &value};
             GetField(self, obj, &arg);
         }
         CVector2D default_value = {0.0f, 0.0f};

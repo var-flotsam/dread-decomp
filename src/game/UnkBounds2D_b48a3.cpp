@@ -3,21 +3,16 @@
 // +0x8.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/CVector.h"
+#include "game/UnkBox3.h"
 #include "types.h"
 
 using base::math::CVector2D;
-using base::math::CVector3D;
-
-struct UnkBounds3D_b48a3 {
-    CVector3D min;
-    CVector3D max;
-};
 
 // Returned through x8, so the original's result type is not trivially copyable.
 struct UnkBounds2D_b48a3 {
     CVector2D min;
     CVector2D max;
-    UnkBounds2D_b48a3(const UnkBounds3D_b48a3& b) {
+    UnkBounds2D_b48a3(const UnkBox3& b) {
         fn_710007b430(&min, &b.min);
         fn_710007b430(&max, &b.max);
     }
@@ -31,7 +26,7 @@ public:
     virtual void vf_0x10();
     virtual void vf_0x18();
     virtual void vf_0x20();
-    virtual UnkBounds3D_b48a3 vf_0x28(void* member);
+    virtual UnkBox3 vf_0x28(void* member);
 
     u8 field_0x8[1];
 };

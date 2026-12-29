@@ -18,11 +18,13 @@
 #include "base/reflection/ReflectedAttributes.h"
 #include "base/reflection/UnkReflValue.h"
 #include "game/SLogicPathNode.h"
+#include "game/UnkPathBox.h"
 #include "game/UnkPathLink.h"
 #include "game/UnkTU108.h"
 #include "game/UnkTU2563.h"
 #include "game_s2/UnkItem50.h"
 #include "reflected/SLogicPath.h"
+#include "reflected/SLogicPathNode.h"
 #include "types.h"
 
 using base::reflection::CType;
@@ -36,30 +38,6 @@ extern void* g_unk_7101cac898[];
 // ---- Positions and bounds ----
 
 using base::math::CVector3D;
-
-struct UnkPathBox {
-    CVector3D min;
-    CVector3D max;
-
-    void Reset() {
-        min.x = 3.4028235e38f;
-        min.y = 3.4028235e38f;
-        min.z = 3.4028235e38f;
-        max.x = -3.4028235e38f;
-        max.y = -3.4028235e38f;
-        max.z = -3.4028235e38f;
-    }
-    static CVector3D Min(const CVector3D& a, const CVector3D& b) {
-        return {a.x < b.x ? a.x : b.x, a.y < b.y ? a.y : b.y, a.z < b.z ? a.z : b.z};
-    }
-    static CVector3D Max(const CVector3D& a, const CVector3D& b) {
-        return {a.x > b.x ? a.x : b.x, a.y > b.y ? a.y : b.y, a.z > b.z ? a.z : b.z};
-    }
-    void Add(const CVector3D& lo, const CVector3D& hi) {
-        min = Min(min, lo);
-        max = Max(max, hi);
-    }
-};
 
 // A point of a list: polymorphic, 0x20 bytes.
 struct UnkPathNodePoint {
@@ -447,15 +425,9 @@ base::UnkIterValue<UnkPathItemA>* fn_710105e7b0(base::UnkIterValue<UnkPathItemA>
     return self;
 }
 
-struct UnkPathSubElem {
-    virtual void vf_0x0();
-    virtual ~UnkPathSubElem();
-    u8 pad_0x8[0x18];
-};
-
 struct UnkPathItemD {
     void** vtable;
-    base::global::CRntVector<UnkPathSubElem> field_0x8;
+    base::global::CRntVector<SLogicPathNode> field_0x8;
     u8 field_0x30;
     u8 pad_0x31[3];
     u64_a4 field_0x34;
@@ -463,7 +435,7 @@ struct UnkPathItemD {
     u64_a4 field_0x44;
 
     UnkPathItemD& operator=(UnkPathItemD&& other) {
-        field_0x8 = static_cast<base::global::CRntVector<UnkPathSubElem>&&>(other.field_0x8);
+        field_0x8 = static_cast<base::global::CRntVector<SLogicPathNode>&&>(other.field_0x8);
         field_0x30 = other.field_0x30;
         return *this;
     }

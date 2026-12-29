@@ -13,9 +13,10 @@
 #include "game/UnkActor.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkMatrix44_7100078c9c.h"
+#include "game/UnkNearestHitQuery.h"
+#include "game/UnkPlasmaRef_l6b5c00.h"
 #include "game/UnkTU108.h"
 #include "game/UnkTU2510.h"
-#include "game/UnkTU365.h"
 #include "game/UnkTileOutline.h"
 #include "game/UnkXformNode.h"
 #include "game/logic/collision/CPolygonCollectionShape.h"
@@ -94,21 +95,9 @@ struct UnkHitObject_l3e60e4 : base::RefCounted {
 };
 static_assert(sizeof(UnkHitObject_l3e60e4) == 0x18, "layout");
 
-struct UnkHitRef_l3e60e4 {
-    UnkHitObject_l3e60e4* ptr;
-
-    UnkHitRef_l3e60e4() : ptr(nullptr) {}
-    ~UnkHitRef_l3e60e4() {
-        if (UnkHitObject_l3e60e4* p = ptr) {
-            if (--p->ref_count == 0)
-                p->Delete();
-        }
-    }
-};
-
 struct UnkHit_l3e60e4 {
-    UnkHitRef_l3e60e4 object;
-    UnkHitRef_l3e60e4 field_0x8;
+    UnkPlasmaRef_l6b5c00<UnkHitObject_l3e60e4> object;
+    UnkPlasmaRef_l6b5c00<UnkHitObject_l3e60e4> field_0x8;
     s32 id;
     Vector3 point;
     Vector3 field_0x20;
@@ -120,26 +109,6 @@ struct UnkHit_l3e60e4 {
     UnkHit_l3e60e4()
         : id(-1), point(0.0f, 0.0f, 0.0f), field_0x20(0.0f, 0.0f, 0.0f), normal(0.0f, 0.0f, 0.0f), field_0x38(0),
           flags(0), field_0x40(0) {}
-};
-
-// Keeps the hit nearest to an origin.
-struct UnkNearestQuery_l3e60e4 {
-    void** vtable;
-    UnkHit_l3e60e4 hit;
-    bool field_0x50;
-    u32 field_0x54;
-    CVector3D origin;
-    u64 field_0x68;
-
-    explicit UnkNearestQuery_l3e60e4(const CVector3D& o) {
-        vtable = g_unk_7101a20fa8 + 2;
-        field_0x50 = false;
-        origin.x = o.x;
-        origin.y = o.y;
-        origin.z = o.z;
-        field_0x68 = 0;
-    }
-    ~UnkNearestQuery_l3e60e4() { vtable = g_unk_7101a20ed8 + 2; }
 };
 
 // ---- helpers ----
@@ -202,7 +171,7 @@ bool fn_71003e60e4(UnkBigFistAI_l3e60e4* self, f32 a, f32 b, f32 c) {
                 corner.x = Max(polygon).x;
             corner.y = Max(polygon).y;
 
-            UnkNearestQuery_l3e60e4 query(CVector3D{corner.x, corner.y, 0.0f});
+            UnkNearestHitQuery<UnkHit_l3e60e4> query(CVector3D{corner.x, corner.y, 0.0f});
             UnkMatrix44_7100078c9c identity = {};
             identity.m[15] = 1.0f;
             identity.m[10] = 1.0f;

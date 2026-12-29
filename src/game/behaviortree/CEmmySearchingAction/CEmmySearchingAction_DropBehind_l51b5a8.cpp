@@ -3,6 +3,7 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "base/math/CVectorOps.h"
+#include "game/behaviortree/UnkPathStepNode.h"
 #include "types.h"
 
 using base::global::CRntVector;
@@ -30,23 +31,18 @@ struct UnkPathStep_l51b5a8 {
     f32 estimate;                 // 0x1c
 };
 
-struct UnkPathNode_l51b5a8 {
-    UnkPathStep_l51b5a8 step;
-    UnkPathNode_l51b5a8* next;  // 0x20
-};
-
 // The path's steps, a singly linked list.
 struct UnkPathList_l51b5a8 {
-    u32 count;                  // 0x0
-    UnkPathNode_l51b5a8* head;  // 0x8
+    u32 count;                                   // 0x0
+    UnkPathStepNode<UnkPathStep_l51b5a8>* head;  // 0x8
 
     // The step at `index`, or null.
     UnkPathStep_l51b5a8* At(u32 index) {
         if (index >= count)
             return nullptr;
-        UnkPathNode_l51b5a8** link = &head;
+        UnkPathStepNode<UnkPathStep_l51b5a8>** link = &head;
         for (u32 i = 0; i < count; ++i) {
-            UnkPathNode_l51b5a8* node = *link;
+            UnkPathStepNode<UnkPathStep_l51b5a8>* node = *link;
             if (i == index)
                 return &node->step;
             link = &node->next;

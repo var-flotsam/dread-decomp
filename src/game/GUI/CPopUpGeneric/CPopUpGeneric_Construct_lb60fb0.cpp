@@ -6,36 +6,20 @@
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
+#include "base/global/UnkPoolCopiedId.h"
 #include "game/GUI/CPopUpGeneric.h"
 #include "game/UnkGuiDisplayObject.h"
 #include "types.h"
 
 using base::global::CRntVector;
-using base::global::StringPoolEntry;
-using base::global::StringPool;
 
 void fn_7100b61e50();
 void fn_7100b61e34();
 
-// A string id copied from a global id, its count incremented unless it is the pool's empty string.
-struct UnkPopUpId_lb60fb0 {
-    StringPoolEntry* data;
-
-    UnkPopUpId_lb60fb0(const base::global::StrIdBase& other, StringPool* const& pool) : data(other.data) {
-        if (&pool->empty != data)
-            ++data->ref_count;
-    }
-    UnkPopUpId_lb60fb0(const base::global::FilePathStrIdBase& other, StringPool* const& pool)
-        : data(other.data) {
-        if (&pool->empty != data)
-            ++data->ref_count;
-    }
-};
-
 // A name and a file path, both empty, and a cleared word.
 struct UnkPopUpRecord_lb60fb0 {
-    UnkPopUpId_lb60fb0 name;
-    UnkPopUpId_lb60fb0 path;
+    UnkPoolCopiedId name;
+    UnkPoolCopiedId path;
     u64 field_0x10;
 
     UnkPopUpRecord_lb60fb0()

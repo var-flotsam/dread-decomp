@@ -4,10 +4,10 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 
-#include "base/UnkAtExit.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "base/math/Matrix44.h"
+#include "base/math/UnkPlainPoint2D.h"
 #include "base/math/Vector3.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
@@ -15,6 +15,7 @@
 #include "game/UnkCollisionRecord.h"
 #include "game/UnkNavMeshManager.h"
 #include "game/UnkVec3fOps.h"
+#include "game/navmesh/UnkNavProbeSegment.h"
 #include "types.h"
 
 using base::global::CStrId;
@@ -97,20 +98,6 @@ struct UnkGrabAttack_l431de4 {
     UnkGrabActor_l431de4* owner;  // 0x8
 };
 
-struct UnkGrabPoint2_l431de4 {
-    f32 x;
-    f32 y;
-    UnkGrabPoint2_l431de4(f32 x_, f32 y_) : x(x_), y(y_) {}
-};
-
-struct UnkGrabSegment_l431de4 {
-    UnkGrabPoint2_l431de4 start;
-    UnkGrabPoint2_l431de4 end;
-    UnkGrabPoint2_l431de4 delta;
-    UnkGrabSegment_l431de4(const UnkGrabPoint2_l431de4& s, const UnkGrabPoint2_l431de4& e)
-        : start(s), end(e), delta(e.x - s.x, e.y - s.y) {}
-};
-
 // fn_7100ebfa7c's result: no cell (0xffff), no side (0xff), the hit point and the rest cleared.
 struct UnkGrabHit_l431de4 {
     u16 cell;
@@ -174,8 +161,8 @@ void fn_7100431de4(UnkGrabAttack_l431de4* self, UnkGrabPoints_l431de4* out) {
         out->valid = true;
     }
 
-    UnkGrabPoint2_l431de4 from(out->start.x, out->start.y);
-    UnkGrabSegment_l431de4 segment(from, UnkGrabPoint2_l431de4(from.x, from.y - 10000.0f));
+    UnkPlainPoint2D from(out->start.x, out->start.y);
+    UnkNavProbeSegment segment(from, UnkPlainPoint2D(from.x, from.y - 10000.0f));
     UnkGrabHit_l431de4 hit;
     if (fn_7100ebfa7c(NavMeshManager(), reinterpret_cast<const UnkSweep2D*>(&segment),
                       reinterpret_cast<Result*>(&hit), 60.0f, 0, -1.0f)) {

@@ -8,6 +8,7 @@
 #include "game/CAbilityGhostAura.h"
 #include "game/UnkDoorLifeOwner_b56.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkHandleRef_lc77fec.h"
 #include "game/UnkHitVec_l64b884.h"
 #include "game/UnkTU2510.h"
 #include "game/UnkTU365.h"
@@ -68,21 +69,9 @@ struct UnkShinesparkHolder_l329458 {
     base::reflection::ReflectedObject* component;
 };
 
-struct UnkHitRef_l329458 {
-    WeakHandle* ptr;
-
-    UnkHitRef_l329458() : ptr(nullptr) {}
-    ~UnkHitRef_l329458() {
-        if (WeakHandle* p = ptr) {
-            if (--p->ref_count == 0)
-                p->vf_0x10();
-        }
-    }
-};
-
 struct UnkCollisionHit_l329458 {
-    UnkHitRef_l329458 object;
-    UnkHitRef_l329458 field_0x8;
+    UnkHandleRef_lc77fec object;
+    UnkHandleRef_lc77fec field_0x8;
     s32 id;
     UnkHitVec_l64b884 point;
     UnkHitVec_l64b884 field_0x20;
@@ -139,7 +128,7 @@ void fn_7100329458(UnkAbilityShinespark_l328f58* ability) {
 
     WeakHandle* held = self->field_0x468;
     if (held && held->target) {
-        WeakHandle* found = query.hit.object.ptr;
+        WeakHandle* found = query.hit.object.handle;
         if (!hit || (found ? found->target : nullptr) != held->target) {
             fn_71007ebd0c(fn_710030a820(AsCollision_l329458(held->target)->owner));
             ResetRef(&self->field_0x468);
@@ -148,7 +137,7 @@ void fn_7100329458(UnkAbilityShinespark_l328f58* ability) {
 
     if (!hit)
         return;
-    WeakHandle* found = query.hit.object.ptr;
+    WeakHandle* found = query.hit.object.handle;
     if (!found)
         return;
     UnkWeakTarget* target = found->target;

@@ -3,6 +3,7 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
+#include "base/global/CRntSmallDictionary.h"
 #include "base/global/CRntVector.h"
 #include "game/FindFirstDescendantWithPayload.h"
 #include "game/UnkRecord98_b54a1.h"
@@ -10,18 +11,9 @@
 #include "game/UnkTU221.h"
 #include "types.h"
 
-typedef u64 UnkAliasWord_b54a1;
+using base::global::CRntSmallDictionary;
 
-struct UnkKeyedArray98_b54a1 {
-    UnkRecord98_b54a1* values;
-    UnkAliasWord_b54a1* keys;
-    u32 count;
-    u32 capacity;
-    u32 field_0x18;
-    u32 flags;
-    base::IAllocator* allocator;
-};
-
+struct UnkKeyedArray98_b54a1;
 struct UnkNode_b0253;
 
 u64 StringCrc64(const char* str, u64 length);
@@ -66,7 +58,7 @@ struct UnkChildOwner_b0261 {
 struct UnkBoneLookup_b0261 {
     UnkChildOwner_b0261* owner;  // 0x0
     UnkRecord98_b54a1* values;   // 0x8
-    UnkAliasWord_b54a1* keys;    // 0x10
+    u64* keys;                   // 0x10
     u32 count;                   // 0x18
 
     UnkRecord98_b54a1* End() const { return &values[count]; }
@@ -82,7 +74,7 @@ struct UnkBoneLookup_b0261 {
 
 struct UnkBoneSkeleton_b0261 {
     UnkChildOwner_b0261* owner;   // 0x0
-    UnkKeyedArray98_b54a1 bones;  // 0x8: the bones by name hash
+    CRntSmallDictionary<u64, UnkRecord98_b54a1> bones;  // 0x8: the bones by name hash
     bool done;                    // 0x30
 
     const UnkBoneLookup_b0261* Lookup() const { return reinterpret_cast<const UnkBoneLookup_b0261*>(this); }
@@ -98,9 +90,10 @@ inline u64 HashName_b0261(const char* name) {
 }
 
 // Appends the value under key and returns the new entry.
-inline UnkRecord98_b54a1* Add_b0261(UnkKeyedArray98_b54a1& bones, u64 key, UnkBoneTemp_b0261&& value) {
+inline UnkRecord98_b54a1* Add_b0261(CRntSmallDictionary<u64, UnkRecord98_b54a1>& bones, u64 key,
+                                    UnkBoneTemp_b0261&& value) {
     if (bones.count == bones.capacity)
-        fn_710019b7e8(&bones, bones.field_0x18 + bones.count);
+        fn_710019b7e8(reinterpret_cast<UnkKeyedArray98_b54a1*>(&bones), bones.step + bones.count);
     bones.keys[bones.count] = key;
     fn_7100194ba4(&bones.values[(u64)bones.count], &value.record);
     u32 count = bones.count + 1;
@@ -117,11 +110,11 @@ void fn_710019b5ec(UnkBoneSkeleton_b0261* self, UnkBoneDefList_b0261* list, UnkC
     self->bones.keys = nullptr;
     self->bones.count = 0;
     self->bones.capacity = 0;
-    self->bones.field_0x18 = 10;
+    self->bones.step = 10;
     self->bones.flags = 0x36;
     self->bones.allocator = GetDefaultAllocator();
     self->done = true;
-    fn_710019b7e8(&self->bones, list->count);
+    fn_710019b7e8(reinterpret_cast<UnkKeyedArray98_b54a1*>(&self->bones), list->count);
     UnkBoneDefNode_b0261* node = list->first;
     for (u32 i = 0; i < list->count; i++) {
         if (!node)

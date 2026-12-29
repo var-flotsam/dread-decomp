@@ -7,6 +7,8 @@
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkReflFunctionVtable.h"
+#include "base/reflection/UnkReflKeyedArray.h"
+#include "base/reflection/UnkVectorView.h"
 #include "types.h"
 
 using base::global::CStrId;
@@ -21,41 +23,8 @@ struct UnkFunctionVtbl {
     void (*destroy)(UnkReflFunctionData* self);  // the complete destructor
 };
 
-// base::global::CRntVector's layout, with the move constructor the function's uses.
 template <class T>
-struct UnkVectorView {
-    T* data;
-    u32 count;
-    u32 capacity;
-    u32 step;
-    bool field_0x14;
-    u32 flags;
-    base::IAllocator* allocator;
-
-    UnkVectorView(UnkVectorView&& other)
-        : data(other.data), count(other.count), capacity(other.capacity), step(other.step),
-          field_0x14(other.field_0x14), flags(other.flags), allocator(other.allocator) {
-        other.data = nullptr;
-        other.count = 0;
-        other.capacity = 0;
-    }
-};
-
-// A keyed array (CClass::m_functions, a CRntSmallDictionary): values and their names, side by side.
-template <class T>
-struct UnkKeyedArray {
-    T* data;
-    CStrId* keys;
-    u32 count;
-    u32 capacity;
-    u32 step;
-    u32 field_0x1c;
-    base::IAllocator* allocator;
-
-    UnkKeyedArray(const UnkKeyedArray& other)
-        : data(other.data), keys(other.keys), count(other.count), capacity(other.capacity), step(other.step),
-          field_0x1c(other.field_0x1c), allocator(other.allocator) {}
-};
+struct UnkKeyedArray;
 
 // A reflected function (CFunction) with its whole layout.
 struct UnkReflFunctionData {
@@ -69,7 +38,7 @@ struct UnkReflFunctionData {
     struct Pair {
         void* field_0x0;
         u32 field_0x8;
-        Pair(const Pair& other, UnkKeyedArray<void>& moved_array) {
+        Pair(const Pair& other, UnkReflKeyedArray<void>& moved_array) {
             moved_array.count = 0;
             void* a = other.field_0x0;
             u32 b = other.field_0x8;
@@ -86,7 +55,7 @@ struct UnkReflFunctionData {
     const void* return_type;
     void* field_0x40;
     void* invoker;
-    UnkKeyedArray<void> field_0x50;
+    UnkReflKeyedArray<void> field_0x50;
     Pair field_0x78;
     UnkVectorView<void*> param_attrs;
     u32 field_0xb0;
@@ -107,12 +76,13 @@ static_assert(sizeof(UnkReflFunctionData) == 0xb8, "CFunction layout");
 
 using namespace refl_reserve_functions_l097f80;
 
-void fn_7100097f80(UnkKeyedArray<UnkReflFunctionData>* self, u32 capacity) {
+void fn_7100097f80(UnkKeyedArray<UnkReflFunctionData>* array, u32 capacity) {
+    auto* self = reinterpret_cast<UnkReflKeyedArray<UnkReflFunctionData>*>(array);
     if (self->capacity >= capacity)
         return;
     UnkReflFunctionData* values =
-        static_cast<UnkReflFunctionData*>(self->allocator->Allocate((u64)capacity * sizeof(UnkReflFunctionData), 8, self->field_0x1c));
-    CStrId* keys = static_cast<CStrId*>(self->allocator->Allocate((u64)capacity * sizeof(CStrId), 8, self->field_0x1c));
+        static_cast<UnkReflFunctionData*>(self->allocator->Allocate((u64)capacity * sizeof(UnkReflFunctionData), 8, self->flags));
+    CStrId* keys = static_cast<CStrId*>(self->allocator->Allocate((u64)capacity * sizeof(CStrId), 8, self->flags));
     if (UnkReflFunctionData* old = self->data) {
         UnkReflFunctionData* dst = values;
         for (u32 i = 0; i < self->count; ++i, ++dst, ++old) {

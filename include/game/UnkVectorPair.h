@@ -1,6 +1,6 @@
 #pragma once
 
-// UnkVectorPair: one definition for the 4 sources that each wrote it out.
+// UnkVectorPair: one definition for the sources that each wrote it out.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 #include "base/UnkAssignedString.h"

@@ -10,6 +10,7 @@
 #include "game/CDoorShieldLifeComponent.h"
 #include "game/CScenario.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkPropertyValue.h"
 #include "game/UnkTU1376.h"
 #include "game/UnkTUProperty.h"
 #include "types.h"
@@ -46,25 +47,17 @@ static inline void SetSectionBool(CBlackboard* blackboard, const CStrId& section
     }
 }
 
-struct UnkDoorShieldValue_A4_b76 {
-    union {
-        CStrId id;
-        UnkPropertyName name;
-    };
-    u64 field_0x8;
-};
-
 struct UnkDoorShieldStore_A4_b76 {
     u8 pad_0x0[0x408];
     bool field_0x408;
     u8 pad_0x409[3];
     s32 field_0x40c;
     u8 pad_0x410[0x670 - 0x410];
-    UnkDoorShieldValue_A4_b76* values;
+    UnkPropertyValue* values;
     u64* keys;
     u32 count;
 
-    UnkDoorShieldValue_A4_b76* Find(const UnkProperty& property) {
+    UnkPropertyValue* Find(const UnkProperty& property) {
         u64 index = 0;
         u32 n = count;
         if (n) {
@@ -85,12 +78,12 @@ void fn_71008db4e4(UnkDoorShieldStore_A4_b76* self) {
     {
         bool* value = &self->field_0x408;
         CStrId section_id = fn_71011a2fbc(manager->field_0x608);
-        UnkDoorShieldValue_A4_b76* name = self->Find(g_unk_7172731138);
+        UnkPropertyValue* name = self->Find(g_unk_7172731138);
         SetSectionBool(blackboard, section_id, &name->name, value);
     }
     s32* state = &self->field_0x40c;
     CStrId section_id = fn_71011a2fbc(g_unk_7101d47310->field_0x608);
-    UnkDoorShieldValue_A4_b76* name = self->Find(g_unk_7172731160);
+    UnkPropertyValue* name = self->Find(g_unk_7172731160);
     SetSectionValue(blackboard, section_id, &name->name,
                     reinterpret_cast<const base::reflection::CType*>(&base::reflection::TypeObject<CDoorLifeComponent::SState, UnkEnumType>::object), state);
 }

@@ -11,6 +11,7 @@
 #include "../../game_s2/UnkSpitSend.h"
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"
+#include "base/global/StringPool.h"
 #include "base/global/timeline/CEvent.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
@@ -121,22 +122,13 @@ UnkStrId_71005077f8 CEmmyGrabSamusAttack_BuildAnimationIdForKind(UnkStruct_71005
 struct UnkPlayer;
 extern CRntString g_unk_71726de700 __attribute__((visibility("hidden")));
 
-// The pooled data of an id: the string at +0x10 (its key at +0x30 is the hash) and a counter at +0x44
-// bumped whenever the string is read.
-struct UnkGrabIdData_b59a3 {
-    u8 pad_0x0[0x10];
-    CRntString str;
-    u8 pad_0x40[0x4];
-    s32 field_0x44;
-};
-
 struct UnkGrabId_b59a3 {
-    UnkGrabIdData_b59a3* data;
+    base::global::StringPoolEntry* data;
 
-    u64 Hash() const { return static_cast<u64>(data->str.key); }
+    u64 Hash() const { return data->Key(); }
     const CRntString& Str() const {
-        ++data->field_0x44;
-        return data->str;
+        ++data->reads;
+        return data->string;
     }
 };
 

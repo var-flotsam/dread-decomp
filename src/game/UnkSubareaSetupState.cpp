@@ -12,6 +12,7 @@
 #include "base/global/CRntVector.h"
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"
+#include "base/global/UnkInlineStorage256.h"
 #include "game/CBlackboard.h"
 #include "game/CScenario.h"
 #include "game/UnkGameBlackboard.h"
@@ -286,16 +287,9 @@ static inline UnkSubId_7100fc4b34 SubId(UnkGameManagerNamedDef& def, const CStrI
     return fn_71003327a4(&def.name, &name);
 }
 
-// A string (header of 0x30 bytes) with 0x100 bytes of inline storage (as src/game/CGameManager.cpp's).
-struct UnkSetupStrStorage {
-    void* vtable;
-    u8 pad_0x8[0x100];
-    void* field_0x108;
-    u32 field_0x110;
-};
 struct UnkSetupStr {
     u8 header[0x30];
-    UnkSetupStrStorage storage;
+    UnkInlineStorage256 storage;
 
     CRntString* Str() { return reinterpret_cast<CRntString*>(this); }
 

@@ -10,14 +10,10 @@
 #include "game/CFrozenComponent.h"
 #include "game/UnkTU57.h"
 #include "game/behaviortree/CBehavior.h"
+#include "game/behaviortree/UnkAnimNameText.h"
 #include "types.h"
 
 using base::global::CStrId;
-
-// A name built from a string id (fn_710007eb6c).
-struct UnkAnimName_l36d290 : UnkBufferString<0x100, g_inline_string_256_allocator_vtable> {
-    explicit UnkAnimName_l36d290(const CStrId* id) { CRntString_AssignStrId(Str(), id); }
-};
 
 struct UnkSetAnimOwner_l36d290 {
     u8 pad_0x0[0x220];
@@ -50,7 +46,7 @@ u32 CSetAnimAction_WaitForAnimEnd(UnkSetAnimAction_l36d290* self) {
         return 6;
     if (!self->bWaitAnimEnd)
         return 5;
-    UnkAnimName_l36d290 name(&self->name);
+    UnkAnimNameText name(&self->name);
     if (self->name_property.data != &g_string_pool->empty)
         CBehavior_ReadStringProperty(reinterpret_cast<UnkStringEqualsCondition_A2_b72*>(self), &self->name_property,
                       reinterpret_cast<UnkInlineString_A2_b72*>(&name));

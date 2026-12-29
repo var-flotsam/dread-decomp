@@ -3,17 +3,13 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/CVector.h"
 #include "base/math/UnkSegment2D.h"
+#include "base/spatial/UnkPolygon2D.h"
 #include "types.h"
 
 using base::math::CVector2D;
 
-struct UnkNavVertex_l2a554c {
-    CVector2D pos;
-    f32 field_0x8;
-};
-
 struct UnkNavPolygon_l2a554c {
-    UnkNavVertex_l2a554c* vertices;
+    UnkPolygonVertex* vertices;
     u32 count;
 
     UnkSegment2D Edge(u32 i) const {

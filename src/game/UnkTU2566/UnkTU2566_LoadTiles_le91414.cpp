@@ -5,6 +5,7 @@
 #include <new>
 
 #include "../../game_aca57c/UnkBufferString.h"
+#include "base/global/CRntSmallDictionary.h"
 #include "base/global/CRntString.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
@@ -15,9 +16,9 @@
 #include "game/UnkGameBlackboard.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkItemProperties.h"
+#include "game/UnkSectionValues.h"
 #include "game/UnkTU2566.h"
 #include "game/UnkTU57.h"
-#include "game/UnkValue_le98090.h"
 #include "types.h"
 
 namespace unk_static_init {
@@ -31,20 +32,6 @@ using unk_static_init::UnkEnumType;
 extern UnkPropertyEx<> g_unk_7172711588;  // MINIMAP_TILES
 extern UnkEnumType g_unk_71727122c0;      // its value type
 
-struct UnkEntryTable_le98090 {
-    UnkEntry_le98090* values;  // 0x0
-    u32* keys;                 // 0x8
-    u32 count;                 // 0x10
-    u32 capacity;              // 0x14
-    u32 step;                  // 0x18
-
-    UnkEntry_le98090* Find(u32 key) {
-        for (u64 i = 0; i < count; ++i)
-            if (keys[i] == key)
-                return &values[i];
-        return values + count;
-    }
-};
 // As src/game/UnkTU2566/UnkTU2566_Records_ovo0313.cpp defines them.
 struct UnkIdRecordTable_o0313;
 struct UnkIdRecord_o0313;
@@ -101,8 +88,8 @@ struct UnkShape_le91414 {
 };
 
 struct UnkRegion_le91414 {
-    UnkEntryTable_le98090 shapes;  // by kind
-    u8 unk_0x20[0x20];
+    base::global::CRntSmallDictionary<u32, UnkEntry_le98090> shapes;  // by kind
+    u8 unk_0x28[0x18];
     UnkTileMap_le91414 tiles;  // 0x40
     u8 unk_0x68[0x20];
     bool field_0x88;
@@ -185,19 +172,6 @@ struct UnkSavedRegionIter_le91414 {
     }
 };
 
-struct UnkSectionValues_le91414 {
-    base::reflection::UnkReflValue* values;
-    u64* ids;
-    u32 count;
-
-    base::reflection::UnkReflValue* Find(const u64& id) {
-        for (u64 i = 0; i < count; ++i)
-            if (ids[i] == id)
-                return &values[i];
-        return &values[count];
-    }
-};
-
 static inline const CGameBBPropID& TilesQualifiedId() {
     CGameBBPropID& qid = ItemQualifiedId(g_unk_7172711588);
     if (qid.id.data == &g_string_pool->empty)
@@ -219,7 +193,7 @@ void fn_7100e91414(UnkMinimapOwner_le91414* self) {
     CBlackboard::CSection* section = fn_7101047270(blackboard, section_id);
     if (!section)
         return;
-    UnkSectionValues_le91414* values = reinterpret_cast<UnkSectionValues_le91414*>(&section->data.properties);
+    UnkSectionValues* values = reinterpret_cast<UnkSectionValues*>(&section->data.properties);
     base::reflection::UnkReflValue* v = values->Find(*reinterpret_cast<const u64*>(&qid.id));
     if (v == &values->values[values->count] || !v->type)
         return;
@@ -233,12 +207,12 @@ void fn_7100e91414(UnkMinimapOwner_le91414* self) {
     for (UnkSavedRegionIter_le91414 it(saved->keys, saved->values); it.ref.index != saved->keys + saved->count; ++it) {
         u64 index = self->regions.IndexOf(it.Index());
         UnkRegion_le91414* regions = self->regions.values;
-        UnkEntryTable_le98090& shapes = regions[index].shapes;
+        auto* shapes = reinterpret_cast<UnkEntryTable_le98090*>(&regions[index].shapes);
         for (u64 i = 0; i < it.Element().count; ++i) {
             UnkRegion_le91414& region = regions[index];
             const CStrId& region_id = it.Index();
             const UnkSavedTile_le91414& tile = it.Element().data[i];
-            UnkShape_le91414* shape = fn_7100e98090(&shapes, tile.kind);
+            UnkShape_le91414* shape = fn_7100e98090(shapes, tile.kind);
             if (shape->name.data == &g_string_pool->empty) {
                 const CRntString& region_name = TextOf(region_id);
                 UnkBufferString<0x80, g_unk_7101a1b750> name;

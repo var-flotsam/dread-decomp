@@ -7,6 +7,7 @@
 #include "game/CGrappleBeamComponent.h"
 #include "game/CGunComponent.h"
 #include "game/UnkGameManagerIdTable.h"
+#include "game/UnkSmState_b60.h"
 #include "game/UnkTU1450.h"
 #include "game_s2/WeakHandle.h"
 #include "types.h"
@@ -37,38 +38,28 @@ struct UnkPoint_l97d81c {
     UnkPoint_l97d81c() : x(0), y(0), z(0) {}
 };
 
-struct UnkState_l97d81c {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void OnEnter(s32 previous);
-    virtual void OnExit(s32 next);
-
-    void* machine;
-    u32 id;
-};
-
 struct UnkMachine_l97d81c {
     virtual void vf_0x0();
     virtual void vf_0x8();
     virtual void vf_0x10();
     virtual void vf_0x18();
-    virtual void OnEntered(UnkState_l97d81c* previous, UnkState_l97d81c* next);
-    virtual void OnExited(UnkState_l97d81c* current, UnkState_l97d81c* next);
+    virtual void OnEntered(UnkSmState_b60* previous, UnkSmState_b60* next);
+    virtual void OnExited(UnkSmState_b60* current, UnkSmState_b60* next);
 
     void* owner;
-    UnkState_l97d81c* current;
-    UnkState_l97d81c* previous;
+    UnkSmState_b60* current;
+    UnkSmState_b60* previous;
     u32 count;
-    u32 states[0x20];  // UnkState_l97d81c* entries, 4-byte aligned
+    u32 states[0x20];  // UnkSmState_b60* entries, 4-byte aligned
     u32 pending;
     bool busy;
     u8 pad_0xa9[0xb0 - 0xa9];
 
-    UnkState_l97d81c** States() { return reinterpret_cast<UnkState_l97d81c**>(states); }
+    UnkSmState_b60** States() { return reinterpret_cast<UnkSmState_b60**>(states); }
 
-    bool Find(u32 id, UnkState_l97d81c*& out) {
-        UnkState_l97d81c** p = States();
-        UnkState_l97d81c** end = p + count;
+    bool Find(u32 id, UnkSmState_b60*& out) {
+        UnkSmState_b60** p = States();
+        UnkSmState_b60** end = p + count;
         while (p != end && (*p)->id != id)
             ++p;
         if (p == end)
@@ -80,16 +71,16 @@ struct UnkMachine_l97d81c {
     void SwitchTo(u32 id) {
         if (current && current->id == id)
             return;
-        UnkState_l97d81c* next;
+        UnkSmState_b60* next;
         if (!Find(id, next))
             return;
         if (current) {
-            current->OnExit(id);
+            current->vf_0x18(id);
             OnExited(current, next);
         }
         previous = current;
         current = next;
-        next->OnEnter(previous ? previous->id : 5);
+        next->vf_0x10(previous ? previous->id : 5);
         OnEntered(previous, next);
     }
 

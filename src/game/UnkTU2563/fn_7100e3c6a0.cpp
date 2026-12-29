@@ -2,6 +2,7 @@
 // missile or power bomb pickups by item, a generic item otherwise, or a life pickup by its kind.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
+#include "game/UnkActor.h"
 #include "game/UnkItemProperties.h"
 #include "game/UnkTU2564.h"
 #include "game/UnkTU55.h"
@@ -17,18 +18,9 @@ inline const CStrId& StaticName_71726a47a8() {
     return s;
 }
 
-struct UnkMinimapOwner_e3c6a0 {
-    u8 pad_0x0[0x44];
-    f32 field_0x44;
-    u8 pad_0x48[0xc];
-    f32 field_0x54;
-    u8 pad_0x58[0xc];
-    f32 field_0x64;
-};
-
 struct UnkMinimapSource_e3c6a0 {
     u8 pad_0x0[0x18];
-    UnkMinimapOwner_e3c6a0* owner;  // 0x18
+    UnkActor* owner;  // 0x18
     u8 pad_0x20[0x78];
     CStrId item;  // 0x98
     u8 pad_0xa0[0x8];
@@ -70,7 +62,7 @@ static inline const CStrId& ItemId(UnkPropertyEx<>& item) {
 
 // NON_MATCHING(minor): the same instructions in another order or with other registers; not proved under rules 13 of tools/equiv_test.py: at the call to 0x71000803a4 the two builds may differ in v2, which that callee's bound may read and its estimate does not, so the test is inconclusive.
 void fn_7100e3c6a0(UnkMinimapSource_e3c6a0* self, UnkMinimapMarker_e3c6a0* marker) {
-    UnkMinimapOwner_e3c6a0* owner = self->owner;
+    UnkActor* owner = self->owner;
     f32 a = owner->field_0x44;
     f32 b = owner->field_0x54;
     f32 c = owner->field_0x64;

@@ -11,6 +11,7 @@
 #include "game/UnkTU367.h"
 #include "game/navmesh/CNavMesh.h"
 #include "game/navmesh/UnkNavMeshIdList.h"
+#include "game/navmesh/UnkNavMesh_l27b144.h"
 #include "types.h"
 
 using base::math::CVector2D;
@@ -20,24 +21,6 @@ struct UnkNavTree;
 struct UnkNavQueryBox;
 struct UnkNavCellQuery;
 void fn_710027adc0(const UnkNavTree* tree, const UnkNavQueryBox* box, UnkNavCellQuery* query, bool sorted);
-
-struct UnkCellSlot_l27a92c {
-    UnkNavMeshCell cell;
-    u8 pad[0x70 - sizeof(UnkNavMeshCell)];
-};
-static_assert(sizeof(UnkCellSlot_l27a92c) == 0x70, "UnkCellSlot_l27a92c layout");
-
-struct UnkMesh_l27a92c {
-    u8 pad_0x0[0x290];
-    UnkCellSlot_l27a92c* cells;  // 0x290
-    u32 cell_count;              // 0x298
-    u8 pad_0x29c[0x1c];
-    CVector2D* vertices;  // 0x2b8
-    u8 pad_0x2c0[0x140];
-    void* tree_nodes;  // 0x400
-    u32 tree_count;    // 0x408
-};
-static_assert(__builtin_offsetof(UnkMesh_l27a92c, tree_count) == 0x408, "UnkMesh_l27a92c layout");
 
 // What the tree walk hands each cell it reaches (UnkNavCellQuery).
 struct UnkTreeQuery_l27a92c {
@@ -92,8 +75,8 @@ static inline bool IsNear_710027a92c(f32 a, f32 b) {
     return a - 0.001f <= b && a + 0.001f >= b;
 }
 
-static inline const CVector2D& VertexAt_710027a92c(const UnkMesh_l27a92c* mesh, u16 index) {
-    return mesh->vertices[index];
+static inline const CVector2D& VertexAt_710027a92c(const UnkNavMesh_l27b144* mesh, u16 index) {
+    return reinterpret_cast<const CVector2D&>(mesh->vertices[index]);
 }
 
 // Whether the point lies in the box, or on its border.
@@ -124,7 +107,7 @@ static inline bool Contains_710027a92c(UnkOpenIds_l27a92c* list, u16 id) {
 
 bool fn_710027a92c(UnkNavMesh* self, const UnkNavMeshBox* box, u32 flags, bool all, bool flood,
                    UnkNavMeshIdList<1024>* out) {
-    UnkMesh_l27a92c* mesh = reinterpret_cast<UnkMesh_l27a92c*>(self);
+    UnkNavMesh_l27b144* mesh = reinterpret_cast<UnkNavMesh_l27b144*>(self);
     UnkCellIds_l27a92c<1024>* found = reinterpret_cast<UnkCellIds_l27a92c<1024>*>(out);
     found->count = 0;
     if (flood) {
@@ -154,9 +137,9 @@ bool fn_710027a92c(UnkNavMesh* self, const UnkNavMeshBox* box, u32 flags, bool a
             }
         }
     } else {
-        if (mesh->tree_count != 0) {
+        if (mesh->node_count != 0) {
             UnkTreeQuery_l27a92c query(*box, all, flags, self, found);
-            fn_710027adc0(reinterpret_cast<const UnkNavTree*>(&mesh->tree_nodes),
+            fn_710027adc0(reinterpret_cast<const UnkNavTree*>(&mesh->nodes),
                           reinterpret_cast<const UnkNavQueryBox*>(box), reinterpret_cast<UnkNavCellQuery*>(&query),
                           false);
         } else {

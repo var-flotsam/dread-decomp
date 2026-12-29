@@ -9,6 +9,7 @@
 #include "game/UnkCentralUnitEntry.h"
 #include "game/UnkCentralUnitList.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkMinMaxBox2D.h"
 #include "game/UnkTU1176.h"
 #include "game/UnkTU2563.h"
 #include "game/UnkTU365.h"
@@ -61,26 +62,22 @@ inline void Splat_le4074c(CVector2D& out, const f32& value) {
     out.y = value;
 }
 
-struct UnkMinimapBounds_le4074c {
-    CVector2D min;
-    CVector2D max;
+static inline void Reset(UnkMinMaxBox2D& bounds) {
+    Splat_le4074c(bounds.min, __FLT_MAX__);
+    bounds.max = {-__FLT_MAX__, -__FLT_MAX__};
+}
 
-    void Reset() {
-        Splat_le4074c(min, __FLT_MAX__);
-        max = {-__FLT_MAX__, -__FLT_MAX__};
-    }
-    void Add(const CVector2D& v) {
-        min = Min_le4074c(min, v);
-        max = Max_le4074c(max, v);
-    }
-};
+static inline void Add(UnkMinMaxBox2D& bounds, const CVector2D& v) {
+    bounds.min = Min_le4074c(bounds.min, v);
+    bounds.max = Max_le4074c(bounds.max, v);
+}
 
 struct UnkMinimapRecord_le4074c {
     CVector3D* points;  // 0x0
     u32 count;          // 0x8
     u8 pad_0xc[0x1c];
     u8 field_0x28[0x28];
-    UnkMinimapBounds_le4074c bounds;  // 0x50
+    UnkMinMaxBox2D bounds;  // 0x50
 
     CVector3D* begin() const { return points; }
     CVector3D* end() const { return points + count; }
@@ -101,7 +98,7 @@ struct UnkMinimapData_le4074c {
     u8 pad_0x0[0x6028];
     UnkMinimapRecords_le4074c records;  // 0x6028
     u8 pad_0x6050[0x2f8];
-    UnkMinimapBounds_le4074c bounds;  // 0x6348
+    UnkMinMaxBox2D bounds;  // 0x6348
 };
 static_assert(__builtin_offsetof(UnkMinimapData_le4074c, bounds) == 0x6348, "layout");
 
@@ -126,11 +123,11 @@ inline void Rebuild(UnkMinimapRecord_le4074c* rec, UnkMinimapPlace_le4074c* plac
             v->z = 150.0f;
         }
     }
-    rec->bounds.Reset();
+    Reset(rec->bounds);
     for (CVector3D& q : *rec) {
         CVector2D p;
         fn_710007b430(&p, &q);
-        rec->bounds.Add(p);
+        Add(rec->bounds, p);
     }
 }
 
@@ -156,12 +153,12 @@ void fn_7100e4074c(UnkMinimapData_le4074c* self) {
         Rebuild(rec, place);
     }
 
-    self->bounds.Reset();
+    Reset(self->bounds);
     for (const UnkMinimapRecord_le4074c& rec : self->records) {
         for (CVector3D& q : rec) {
             CVector2D p;
             fn_710007b430(&p, &q);
-            self->bounds.Add(p);
+            Add(self->bounds, p);
         }
     }
 }

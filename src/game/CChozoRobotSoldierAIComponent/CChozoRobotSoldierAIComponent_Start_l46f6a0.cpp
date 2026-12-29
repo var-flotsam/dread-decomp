@@ -7,9 +7,11 @@
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "base/math/CVector4D.h"
+#include "base/math/UnkPlainPoint2D.h"
 #include "game/CBossAIComponent.h"
 #include "game/CCharClassLifeComponent.h"
 #include "game/CGameLink.h"
+#include "game/UnkActor.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkManager_71726af468.h"
 #include "game/UnkNavMeshHit.h"
@@ -20,6 +22,7 @@
 #include "game/UnkTU2564.h"
 #include "game/UnkTU341.h"
 #include "game/UnkTU55.h"
+#include "game/navmesh/UnkNavProbeSegment.h"
 #include "game_s2/WeakHandle.h"
 #include "types.h"
 
@@ -88,34 +91,11 @@ struct UnkRobotSoldierOwner_l46f6a0 {
     UnkRobotSoldierRender_l46f6a0* render;  // 0x228
 };
 
-// The target's position as the probe reads it.
-struct UnkRobotSoldierTarget_l46f6a0 {
-    u8 pad_0x0[0x44];
-    f32 x;
-    u8 pad_0x48[0xc];
-    f32 y;  // 0x54
-};
-
-struct UnkRobotSoldierPoint_l46f6a0 {
-    f32 x;
-    f32 y;
-    UnkRobotSoldierPoint_l46f6a0(f32 x_, f32 y_) : x(x_), y(y_) {}
-};
-
-// A segment with its direction (end - start).
-struct UnkRobotSoldierSegment_l46f6a0 {
-    UnkRobotSoldierPoint_l46f6a0 start;
-    UnkRobotSoldierPoint_l46f6a0 end;
-    UnkRobotSoldierPoint_l46f6a0 delta;
-    UnkRobotSoldierSegment_l46f6a0(const UnkRobotSoldierPoint_l46f6a0& s, const UnkRobotSoldierPoint_l46f6a0& e)
-        : start(s), end(e), delta(e.x - s.x, e.y - s.y) {}
-};
-
 // fn_7100ebfa7c's result: no cell (0xffff), no side (0xff), points cleared.
 struct UnkRobotSoldierNavResult_l46f6a0 {
     u16 cell;
     u8 side;
-    UnkRobotSoldierPoint_l46f6a0 points[5];
+    UnkPlainPoint2D points[5];
     f32 distance;
     UnkRobotSoldierNavResult_l46f6a0()
         : cell(0xffff), side(0xff),
@@ -208,9 +188,9 @@ void fn_710046f6a0(UnkChozoRobotSoldierAI_l46f6a0* self) {
         AddTarget(&self->holder_c, target);
 
         UnkNavMeshHit hit;
-        const UnkRobotSoldierTarget_l46f6a0* pos = reinterpret_cast<const UnkRobotSoldierTarget_l46f6a0*>(target);
-        UnkRobotSoldierSegment_l46f6a0 segment(UnkRobotSoldierPoint_l46f6a0(pos->x + 0.0f, pos->y + 5.0f),
-                                               UnkRobotSoldierPoint_l46f6a0(pos->x + 0.0f, pos->y + -5.0f));
+        const UnkActor* pos = reinterpret_cast<const UnkActor*>(target);
+        UnkNavProbeSegment segment(UnkPlainPoint2D(pos->field_0x44 + 0.0f, pos->field_0x54 + 5.0f),
+                                   UnkPlainPoint2D(pos->field_0x44 + 0.0f, pos->field_0x54 + -5.0f));
         UnkRobotSoldierNavResult_l46f6a0 result;
         if (fn_7100ebfa7c(NavMeshManager(), reinterpret_cast<const UnkSweep2D*>(&segment),
                           reinterpret_cast<Result*>(&result), 0.0f, 0, -1.0f)) {

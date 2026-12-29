@@ -14,6 +14,7 @@
 #include "game/CBlackboard.h"
 #include "game/GUI/CDisplayObjectContainer.h"
 #include "game/GUI/UnkListLink_l200790.h"
+#include "game/UnkFreedIdList.h"
 #include "game/UnkGameBlackboard.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkGameManagerIdTable.h"
@@ -87,12 +88,6 @@ struct UnkEndingRewards_lb1ca40 {
 static_assert(__builtin_offsetof(UnkEndingRewards_lb1ca40, hidden) == 0x2b8, "UnkEndingRewards_lb1ca40 layout");
 
 void fn_7100af83e0(UnkEndingRewards_lb1ca40* self);
-
-// The list of rewards read from the profile; freed on destruction.
-struct UnkRewardList_lb1ca40 : CRntVector<CStrId> {
-    UnkRewardList_lb1ca40() : CRntVector<CStrId>(0xf) {}
-    ~UnkRewardList_lb1ca40() { Free(); }
-};
 
 // The property's qualified id, built on first use.
 static inline const CGameBBPropID& Qid(UnkPropertyEx<>& item) {
@@ -195,7 +190,7 @@ void CEndingRewardsComposition_InitGalleryFromProfileRewards(UnkEndingRewards_lb
 
     // Each reward earned reveals its memory.
     self->revealed.Clear();
-    UnkRewardList_lb1ca40 rewards;
+    UnkFreedIdList rewards;
     {
         const CStrId& section_id = RewardsSectionId();
         const CGameBBPropID& name = Qid(g_unk_717275ae78);

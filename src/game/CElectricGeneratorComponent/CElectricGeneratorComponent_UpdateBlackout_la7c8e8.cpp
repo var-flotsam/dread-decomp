@@ -3,6 +3,7 @@
 // BLACKOUT_LEVEL render parameter.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkDestructors.h"
+#include "base/UnkStrIdTable.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "base/math/CVector4D.h"
@@ -39,15 +40,9 @@ struct UnkGeneratorRecordView_la7d13c {
     CStrId id;
 };
 
-// A generator property: its name id first.
-struct UnkGeneratorValue_la7c8e8 {
-    CStrId name;
-    u64 field_0x8;
-};
-
 struct UnkElectricGenerator_la7c8e8 {
     u8 pad_0x0[0x4d0];
-    UnkGeneratorValue_la7c8e8* values;  // 0x4d0
+    UnkStrIdTableValue* values;         // 0x4d0: the values of blackboard_ids
     u64* keys;                          // 0x4d8
     u32 count;                          // 0x4e0
     u8 pad_0x4e4[0x540 - 0x4e4];
@@ -116,7 +111,7 @@ static inline void ReadUsed_la7c8e8(UnkElectricGenerator_la7c8e8* self, bool* us
                 break;
         }
     }
-    fn_710006d11c(section, &self->values[index].name, used);
+    fn_710006d11c(section, &self->values[index].id, used);
 }
 
 void fn_7100a7c8e8(UnkElectricGenerator_la7c8e8* self) {

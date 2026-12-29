@@ -2,6 +2,7 @@
 // 2D value, an empty bounding box, a member object, four value holders and a listener bound to this object.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/StateMachine.h"
+#include "base/UnkCallbackStateFields.h"
 #include "base/core/CBaseObject.h"
 #include "base/math/CVector.h"
 #include "base/math/UnkZeroVector3.h"
@@ -19,23 +20,6 @@ struct UnkMushroomMember_l88ccd8 {
     u64 field_0x18;
     u32 field_0x20;
 };
-
-// A value holder: its number, a value with its type, and three delegates.
-struct UnkMushroomValueHolder_l88ccd8 {
-    void** vtable;
-    void* owner;
-    u32 id;
-    u64 field_0x18;
-    u64 field_0x20;
-    u32 field_0x28;
-    u32 field_0x2c;
-    base::StateCallback field_0x30;
-    base::StateCallback field_0x40;
-    base::StateCallback field_0x50;
-    u64 field_0x60;
-    u64 field_0x68;
-};
-static_assert(sizeof(UnkMushroomValueHolder_l88ccd8) == 0x70, "holder size");
 
 struct UnkMushroomListener_l88ccd8 {
     void** vtable;
@@ -58,11 +42,11 @@ struct UnkMushroomPlatform_l88ccd8 {
     u8 pad_0x288[0x7c];
     s32 field_0x304;
     u16 field_0x308;
-    UnkMushroomValueHolder_l88ccd8 holders_a[2];  // 0x310
+    UnkCallbackStateFields holders_a[2];  // 0x310
     u64 field_0x3f0;
-    UnkMushroomValueHolder_l88ccd8 holder_c;  // 0x3f8
+    UnkCallbackStateFields holder_c;  // 0x3f8
     u64 field_0x468;
-    UnkMushroomValueHolder_l88ccd8 holder_d;  // 0x470
+    UnkCallbackStateFields holder_d;  // 0x470
     u64 field_0x4e0;
     UnkMushroomListener_l88ccd8 listener;  // 0x4e8
     u64 field_0x520;
@@ -75,7 +59,7 @@ static_assert(__builtin_offsetof(UnkMushroomPlatform_l88ccd8, holder_d) == 0x470
 static_assert(__builtin_offsetof(UnkMushroomPlatform_l88ccd8, listener) == 0x4e8, "layout");
 static_assert(__builtin_offsetof(UnkMushroomPlatform_l88ccd8, field_0x528) == 0x528, "layout");
 
-static inline void InitHolder(UnkMushroomValueHolder_l88ccd8* holder, u32 id) {
+static inline void InitHolder(UnkCallbackStateFields* holder, u32 id) {
     holder->owner = nullptr;
     holder->id = id;
     holder->field_0x18 = 0;

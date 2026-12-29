@@ -5,6 +5,7 @@
 #include <math.h>
 
 #include "base/global/CStrId.h"
+#include "base/global/StringPool.h"
 #include "base/math/Matrix44.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
@@ -39,12 +40,6 @@ extern f32 g_unk_7101a540fc;
 struct UnkRefl_fn_71005f6f7c;
 template <>
 base::reflection::ReflectedObject* base::reflection::refl_FindTyped<UnkRefl_fn_71005f6f7c>(void*);
-
-struct UnkKraidName_l5f6a60 {
-    u8 unk_0x0[0x10];
-    char text[0x34];
-    u32 use_count;  // 0x44
-};
 
 struct alignas(8) UnkKraidDefType_l5f6a60 {
     u32 id;
@@ -145,9 +140,9 @@ void fn_71005f6a60(UnkKraidNailsAttack_l5f6a60* self) {
         action = track = ~0ull;
 
     UnkActorDefFactory* factory = g_unk_71726a0220;
-    UnkKraidName_l5f6a60* name = reinterpret_cast<UnkKraidName_l5f6a60*>(g_unk_71726f3180.data);
-    ++name->use_count;
-    const char* text = name->text;
+    base::global::StringPoolEntry* name = g_unk_71726f3180.data;
+    ++name->reads;
+    const char* text = reinterpret_cast<const char*>(&name->string);
     UnkKraidDefType_l5f6a60 type;
     type.id = g_unk_7172a0ba48;
     UnkActor* nail = reinterpret_cast<UnkActor*>(fn_710119438c(

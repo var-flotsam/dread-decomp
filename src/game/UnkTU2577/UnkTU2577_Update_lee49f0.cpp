@@ -5,6 +5,7 @@
 #include "base/global/CStrId.h"
 #include "game/CCameraComponent.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkSubAreaRequestFlags.h"
 #include "game/UnkTU2577.h"
 #include "game/UnkTU2656.h"
 #include "types.h"
@@ -26,16 +27,10 @@ struct UnkTunableView_lee49f0 {
 void CSubAreaManager_SetCurrentSubArea(CSubAreaManager* self, UnkSubArea* area, bool force, bool flag);
 void fn_7100ee5588(CSubAreaManager* self);
 
-struct UnkReqFlags_lee49f0 {
-    u8 field_0x0;
-    u8 field_0x1;
-    u8 field_0x2;
-};
-
 // A queued request: an id and three flags.
 struct UnkReq_lee49f0 {
     CStrId id;
-    UnkReqFlags_lee49f0 flags;
+    UnkSubAreaRequestFlags flags;
 };
 
 struct UnkMgr_lee49f0 {
@@ -68,7 +63,7 @@ struct UnkMovedId_lee49f0 : base::global::StrIdBase {
 // A request taken off the queue.
 struct UnkPopped_lee49f0 {
     UnkMovedId_lee49f0 id;
-    UnkReqFlags_lee49f0 flags;
+    UnkSubAreaRequestFlags flags;
 
     explicit UnkPopped_lee49f0(UnkReq_lee49f0& r) : id(r.id), flags(r.flags) {}
 };

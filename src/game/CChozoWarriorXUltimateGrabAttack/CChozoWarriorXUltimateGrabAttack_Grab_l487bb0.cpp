@@ -19,6 +19,7 @@
 #include "game/CGrabComponent.h"
 #include "game/CInventoryComponent.h"
 #include "game/UnkEffectParams_b0117.h"
+#include "game/UnkEntryMovement.h"
 #include "game/UnkGameBlackboard.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkGlaiveAI_A2_b70.h"
@@ -144,23 +145,13 @@ struct UnkUltimateGrabComponent_l487bb0 {
     ReflectedObject* char_class;  // 0x10
 };
 
-// What the actor's +0x1f8 component is asked for and given back.
-struct UnkUltimateGrabTracker_l487bb0 {
-    void** vtable;
-
-    void* vf_0x2a8() { return reinterpret_cast<void* (*)(UnkUltimateGrabTracker_l487bb0*)>(vtable[0x2a8 / 8])(this); }
-    void vf_0x2b0(void* entry) {
-        reinterpret_cast<void (*)(UnkUltimateGrabTracker_l487bb0*, void*)>(vtable[0x2b0 / 8])(this, entry);
-    }
-};
-
 struct UnkUltimateGrabActor_l487bb0 {
     void** vtable;
     u8 pad_0x8[0x30];
     Transform xform;  // 0x38
     u8 pad_0x94[0x1f0 - 0x94];
     ReflectedObject* movement;                // 0x1f0
-    UnkUltimateGrabTracker_l487bb0* tracker;  // 0x1f8
+    UnkEntryMovement* tracker;                // 0x1f8
     u8 pad_0x200[0x218 - 0x200];
     UnkEffectSink* effects;     // 0x218
     UnkActorTarget* animation;  // 0x220
@@ -245,7 +236,7 @@ void fn_7100487bb0(UnkUltimateGrabAttack_l487bb0* self, f32 reach, u32 kind, boo
         self->place.snap = true;
     if (self->place.active) {
         fn_7100df31b8(g_unk_7101d47310, true, true, 1, CStrId::Empty(), true);
-        if (UnkUltimateGrabTracker_l487bb0* tracker = self->owner->tracker) {
+        if (UnkEntryMovement* tracker = self->owner->tracker) {
             if (void* entry = tracker->vf_0x2a8())
                 self->owner->tracker->vf_0x2b0(entry);
         }

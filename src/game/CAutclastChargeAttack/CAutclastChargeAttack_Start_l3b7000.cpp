@@ -5,6 +5,7 @@
 
 #include "base/math/CVector.h"
 #include "base/math/Matrix44.h"
+#include "base/math/UnkPlainPoint2D.h"
 #include "base/math/Vector3.h"
 #include "game/CAutclastChargeAttack.h"
 #include "game/CCharClassAutclastAIComponent.h"
@@ -14,6 +15,7 @@
 #include "game/UnkTU134.h"
 #include "game/UnkTU2739.h"
 #include "game/UnkTU285.h"
+#include "game/navmesh/UnkNavProbeSegment.h"
 #include "game_s2/WeakHandle.h"
 #include "types.h"
 
@@ -58,25 +60,11 @@ struct UnkChargeAttack_l3b7000 {
     WeakHandle* owner;                // 0x20
 };
 
-struct UnkSweepPoint_l3b7000 {
-    f32 x;
-    f32 y;
-    UnkSweepPoint_l3b7000(f32 x_, f32 y_) : x(x_), y(y_) {}
-};
-
-struct UnkSweep_l3b7000 {
-    UnkSweepPoint_l3b7000 start;
-    UnkSweepPoint_l3b7000 end;
-    UnkSweepPoint_l3b7000 delta;
-    UnkSweep_l3b7000(const UnkSweepPoint_l3b7000& s, const UnkSweepPoint_l3b7000& e)
-        : start(s), end(e), delta(e.x - s.x, e.y - s.y) {}
-};
-
 // fn_7100ebfa7c's result: no cell (0xffff), no side (0xff), points cleared.
 struct UnkSweepResult_l3b7000 {
     u16 cell;
     u8 side;
-    UnkSweepPoint_l3b7000 points[5];
+    UnkPlainPoint2D points[5];
     f32 distance;
     UnkSweepResult_l3b7000()
         : cell(0xffff), side(0xff),
@@ -130,9 +118,9 @@ void fn_71003b7000(UnkChargeAttack_l3b7000* self, const base::math::CVector2D* d
 
     const f32 reach_x = reach * direction->x;
     const f32 reach_y = reach * direction->y;
-    UnkSweepPoint_l3b7000 start(origin->x, origin->y);
-    UnkSweepPoint_l3b7000 end(reach_x + start.x, reach_y + start.y);
-    UnkSweep_l3b7000 sweep(start, end);
+    UnkPlainPoint2D start(origin->x, origin->y);
+    UnkPlainPoint2D end(reach_x + start.x, reach_y + start.y);
+    UnkNavProbeSegment sweep(start, end);
     UnkSweepResult_l3b7000 result;
     if (fn_7100ebfa7c(NavMeshManager_l3b7000(), reinterpret_cast<const UnkSweep2D*>(&sweep),
                       reinterpret_cast<Result*>(&result), 50.0f, 0, -1.0f)) {

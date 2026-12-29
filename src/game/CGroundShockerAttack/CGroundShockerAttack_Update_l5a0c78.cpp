@@ -10,6 +10,7 @@
 #include "base/reflection/UnkReflCast.h"
 #include "game/CCharClassGroundShockerAttack.h"
 #include "game/CGroundShockerAIComponent.h"
+#include "game/UnkAnimKey_l38ce9c.h"
 #include "game/UnkGameManagerIdTable.h"
 #include "game/UnkTU2702.h"
 #include "game_s2/UnkSpitAttack.h"
@@ -27,12 +28,6 @@ struct UnkGroundShockerComponent;
 void fn_71005a5110(UnkGroundShockerComponent* self, f32 value);
 void fn_71005a4bd8(ReflectedObject* ai, f32 value);
 bool fn_71005a4c84(ReflectedObject* ai, const char* name, f32* distance, CVector3D* point);
-
-// An animation key: the hash of a name.
-struct UnkShockKey_l5a0c78 {
-    u64 hash;
-    explicit UnkShockKey_l5a0c78(const CStrId& name) : hash(name.data->Key()) {}
-};
 
 // Play flags.
 struct UnkShockFlags_l5a0c78 {
@@ -64,10 +59,9 @@ struct UnkGroundShockerUpdate_l5a0c78 {
 struct UnkGroundShockerAttack_l5a0f00;
 void fn_71005a0f00(UnkGroundShockerAttack_l5a0f00* self, bool from_end);
 
-static inline void SendShock(ReflectedObject* ai, const CStrId& anim, const UnkShockKey_l5a0c78& key,
+static inline void SendShock(ReflectedObject* ai, const CStrId& anim, const UnkAnimKey_l38ce9c& key,
                              UnkShockFlags_l5a0c78 flags) {
-    fn_7101110964(reinterpret_cast<UnkInPathPatrolAI_l38ce9c*>(ai), &anim,
-                  reinterpret_cast<const UnkAnimKey_l38ce9c*>(&key),
+    fn_7101110964(reinterpret_cast<UnkInPathPatrolAI_l38ce9c*>(ai), &anim, &key,
                   reinterpret_cast<const UnkAnimFlags_l38ce9c*>(&flags), -1.0f, 0.0f);
 }
 
@@ -102,7 +96,7 @@ void fn_71005a0c78(UnkGroundShockerUpdate_l5a0c78* self, f32 dt) {
         self->timer_3 = t;
         if (!(t <= 0.0f))
             return;
-        SendShock(ai, g_unk_71726e8048, UnkShockKey_l5a0c78(GameManagerIdTable().field_0x10c0),
+        SendShock(ai, g_unk_71726e8048, UnkAnimKey_l38ce9c(GameManagerIdTable().field_0x10c0),
                   UnkShockFlags_l5a0c78(0));
         self->next_phase = 4;
         break;
@@ -114,7 +108,7 @@ void fn_71005a0c78(UnkGroundShockerUpdate_l5a0c78* self, f32 dt) {
         self->timer_5 = t;
         if (!(t <= 0.0f))
             return;
-        SendShock(ai, g_unk_71726e8050, UnkShockKey_l5a0c78(GameManagerIdTable().field_0x10c0),
+        SendShock(ai, g_unk_71726e8050, UnkAnimKey_l38ce9c(GameManagerIdTable().field_0x10c0),
                   UnkShockFlags_l5a0c78(0));
         fn_71005a50ec(ai);
         fn_71005a4bd8(ai, reinterpret_cast<const UnkGroundShockerTunable_l5a0c78*>(&g_tunable_char_class_ground_shocker_attack)->field_0x34);

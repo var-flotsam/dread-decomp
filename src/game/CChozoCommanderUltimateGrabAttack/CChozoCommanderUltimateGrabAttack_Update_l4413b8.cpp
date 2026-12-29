@@ -10,6 +10,7 @@
 #include "game/CChozoCommanderUltimateGrabAttack.h"
 #include "game/CPlayerLifeComponent.h"
 #include "game/UnkAIHolder.h"
+#include "game/UnkActor.h"
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkGrabAI.h"
@@ -17,6 +18,7 @@
 #include "game/UnkGrabOwner.h"
 #include "game/UnkGrabRequest_l4411.h"
 #include "game/UnkGrabSelf.h"
+#include "game/UnkPlayer.h"
 #include "game/UnkPlayerObject.h"
 #include "game/UnkTU1370.h"
 #include "game/UnkTU2523.h"
@@ -33,24 +35,11 @@ using UnkAttack = UnkAnimationComponent;
 struct UnkRequest;
 extern const u64 g_unk_7101649668 __attribute__((visibility("hidden")));
 
-struct UnkPlayer {
-    u8 pad_0x0[0x1c0];
-    UnkPlayerObject* field_0x1c0;
-    u8 pad_0x1c8[0x58];
-    UnkAttack* field_0x220;
-};
-
-struct UnkOwner {
-    u8 pad_0x0[0x38];
-    u8 field_0x38[1];
-    u8 pad_0x39[0x1e7];
-    UnkAttack* field_0x220;
-};
-
 void fn_71004413b8(UnkGrabSelf* self, f32 delta) {
     self->field_0x140 = self->field_0x140 + delta;
     if (!self->used) {
-        if (!fn_710117b348(fn_7100defcd4(g_unk_7101d47310)->field_0x220, fn_7100d19258())) {
+        if (!fn_710117b348(static_cast<UnkAttack*>(
+                reinterpret_cast<UnkActor*>(fn_7100defcd4(g_unk_7101d47310))->field_0x220), fn_7100d19258())) {
             UnkPlayer* player = fn_7100dec788(g_unk_7101d47310);
             UnkAIHolder* holder = self->owner->holder;
             if (holder) {
@@ -82,9 +71,9 @@ void fn_71004413b8(UnkGrabSelf* self, f32 delta) {
     }
     UnkPlayer* player = fn_7100dec788(g_unk_7101d47310);
     if (player) {
-        UnkPlayerObject* object = player->field_0x1c0;
+        UnkPlayerObject* object = reinterpret_cast<UnkPlayerObject*>(player->field_0x1c0);
         if (object) {
-            UnkAttack* attack = player->field_0x220;
+            UnkAttack* attack = static_cast<UnkAttack*>(player->field_0x220);
             if (attack && fn_710117b348(attack, fn_7100c19578()) && object->field_0x54 <= 0.0f) {
                 f32 timer = self->field_0x144;
                 if (timer < 0.0f) {

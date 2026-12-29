@@ -2,21 +2,17 @@
 // copied), on its own and on the entry stored under an index (fn_7100c0a828 finds or makes it).
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
+#include "game/UnkPolyRecord_0x58.h"
+#include "reflected/SLogicPathNode.h"
 #include "types.h"
-
-struct UnkElem58 {
-    virtual void vf_0x0();
-    virtual ~UnkElem58();
-    u8 unk_0x8[0x50];
-};
 
 struct UnkIndexedEntry {
     u64 field_0x0;
-    base::global::CRntVector<UnkElem58> items;
+    base::global::CRntVector<UnkPolyRecord_0x58> items;
     bool field_0x30;
 
     UnkIndexedEntry& operator=(UnkIndexedEntry&& other) {
-        items = static_cast<base::global::CRntVector<UnkElem58>&&>(other.items);
+        items = static_cast<base::global::CRntVector<UnkPolyRecord_0x58>&&>(other.items);
         field_0x30 = other.field_0x30;
         return *this;
     }
@@ -38,19 +34,13 @@ UnkIndexedEntry* fn_7100c07b70(UnkIndexedEntry* self, UnkIndexedEntry&& other) {
 
 // The same for entries whose array holds 0x20-byte polymorphic elements: fn_710105ef34 (stored under
 // an index, fn_710105f810 finds or makes it) and fn_710105cfe8.
-struct UnkElem20 {
-    virtual void vf_0x0();
-    virtual ~UnkElem20();
-    u8 unk_0x8[0x18];
-};
-
 struct UnkIndexedEntry20 {
     u64 field_0x0;
-    base::global::CRntVector<UnkElem20> items;
+    base::global::CRntVector<SLogicPathNode> items;
     bool field_0x30;
 
     UnkIndexedEntry20& operator=(UnkIndexedEntry20&& other) {
-        items = static_cast<base::global::CRntVector<UnkElem20>&&>(other.items);
+        items = static_cast<base::global::CRntVector<SLogicPathNode>&&>(other.items);
         field_0x30 = other.field_0x30;
         return *this;
     }

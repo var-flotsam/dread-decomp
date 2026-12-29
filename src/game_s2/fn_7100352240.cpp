@@ -4,6 +4,7 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/Matrix44.h"
 #include "base/reflection/UnkClassGetters.h"
+#include "game/MovementStep.h"
 #include "game/UnkAnimationComponent.h"
 #include "types.h"
 
@@ -24,14 +25,10 @@ struct UnkAimComponent_352240 {
     f32 field_0x674;
 };
 
-struct UnkAimOutput {
-    u8 pad_0x0[0x60];
-    f32 field_0x60;
-    u8 pad_0x64[8];
-    f32 field_0x6c;
-};
+struct UnkAimOutput;
 
-void fn_7100352240(UnkAimComponent_352240* self, UnkAimOutput* out) {
+void fn_7100352240(UnkAimComponent_352240* self, UnkAimOutput* output) {
+    MovementStep* out = reinterpret_cast<MovementStep*>(output);
     if (!self->field_0x30->field_0x220)
         return;
     UnkTrackQuery query = {fn_7100c50338(), nullptr, -1.0f};
@@ -56,7 +53,7 @@ void fn_7100352240(UnkAimComponent_352240* self, UnkAimOutput* out) {
     }
     f32 direction = fn_710002614c(reinterpret_cast<const base::math::Matrix44*>(self->field_0x30->field_0x38)).m[2];
     f32 sign = (direction > 0.0f) - (direction < 0.0f);
-    out->field_0x60 = delta * sign;
-    out->field_0x6c = delta * sign;
+    out->full_displacement.x = delta * sign;
+    out->displacement.x = delta * sign;
     self->field_0x674 = delta + self->field_0x674;
 }

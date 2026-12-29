@@ -3,10 +3,12 @@
 // then the name, '.', the type, '.' and the extension, and returns the type and path pair.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../../../game_aca57c/UnkBufferString.h"
+#include "base/UnkIdPathPair.h"
 #include "base/UnkResKey.h"
 #include "base/UnkStrIdPathPair.h"
 #include "base/animation/CBlendSpace1D.h"
 #include "base/file/CThreadSafeDevice.h"
+#include "base/file/UnkPathId_ovb0109.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CRntString.h"
 #include "base/global/CRntStringAssign.h"
@@ -18,18 +20,12 @@
 
 using base::global::CFilePathStrId;
 using base::global::CRntString;
-using base::global::CStrId;
 
 // The type the paths this builds are paired with.
 __attribute__((visibility("hidden"))) extern const UnkResType g_unk_716e554390;
 
 // Whether the string starts with `str`.
 bool fn_710007fbf8(const base::global::CRntString* self, const char* str);
-
-struct UnkRenderResKey_l1b1680 {
-    CStrId id;
-    CFilePathStrId path;  // 0x8
-};
 
 struct UnkRenderResInfo_l1b1680 {
     u8 pad_0x0[0x18];
@@ -51,15 +47,6 @@ struct UnkRenderResString_l1b1680 : UnkBufferString<N, Vtable> {
 
 typedef UnkRenderResString_l1b1680<0x40, g_inline_string_64_allocator_vtable> UnkShortString_l1b1680;
 typedef UnkRenderResString_l1b1680<0x100, g_inline_string_256_allocator_vtable> UnkLongString_l1b1680;
-
-// A file-path id built from a string out of line (fn_710001a270).
-struct UnkRenderResPathId_l1b1680 {
-    union {
-        CFilePathStrId id;
-    };
-    explicit UnkRenderResPathId_l1b1680(const CRntString& str) { fn_710001a270(&id, str, true); }
-    ~UnkRenderResPathId_l1b1680() { id.~CFilePathStrId(); }
-};
 
 // The type and path pair, returned in memory.
 struct UnkRenderResPair_l1b1680 {
@@ -89,7 +76,10 @@ static inline void AppendPlatformDir(CRntString* dir, const CRntString* name) {
     CRntString_AppendChar(dir, '/');
 }
 
-UnkRenderResPair_l1b1680 fn_71001b1680(const UnkRenderResKey_l1b1680* key) {
+struct UnkRenderResKey_l1b1680;
+
+UnkRenderResPair_l1b1680 fn_71001b1680(const UnkRenderResKey_l1b1680* res) {
+    const UnkIdPathPair* key = reinterpret_cast<const UnkIdPathPair*>(res);
     UnkRenderResEntry_l1b1680* entry = reinterpret_cast<UnkRenderResEntry_l1b1680*>(
         fn_7100020320(g_unk_7101d4bbc0, reinterpret_cast<const UnkRegistryKey*>(key)));
     u32 start = entry->info->name_start;
@@ -118,6 +108,6 @@ UnkRenderResPair_l1b1680 fn_71001b1680(const UnkRenderResKey_l1b1680* key) {
     CRntString_Append(text.Str(), type.Str());
     CRntString_AppendChar(text.Str(), '.');
     CRntString_Append(text.Str(), &Text(g_unk_7101d4e590));
-    UnkRenderResPathId_l1b1680 file(*text.Str());
+    UnkPathId_ovb0109 file(*text.Str());
     return UnkRenderResPair_l1b1680(&g_unk_716e554390, file.id);
 }

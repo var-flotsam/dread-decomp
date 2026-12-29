@@ -4,19 +4,14 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../game_s2/UnkSpitSend.h"
 #include "game/CBehaviorTreeAIComponent.h"
+#include "game/UnkAttackComponent.h"
 #include "types.h"
-
-struct UnkAutsniperPart_l3daf00 {
-    void** vtable;
-
-    void vf_0x178() { reinterpret_cast<void (*)(UnkAutsniperPart_l3daf00*)>(vtable[0x178 / 8])(this); }
-};
 
 struct UnkAutsniperOwner_l3daf00 {
     u8 pad_0x0[0x220];
     void* field_0x220;
     u8 pad_0x228[0x278 - 0x228];
-    UnkAutsniperPart_l3daf00* field_0x278;
+    UnkAttackComponent* field_0x278;
 };
 
 struct UnkAutsniperAI_l3daf00 {

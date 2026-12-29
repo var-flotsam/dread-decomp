@@ -3,33 +3,22 @@
 // otherwise gives up the attack order.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
-#include "base/math/CVector.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "game/CAttackComponent.h"
 #include "game/CEnemyMovement.h"
 #include "game/CTeamManager/CTunableTeamManager.h"
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkBufferStringPool.h"
+#include "game/UnkParams_7101a24b80.h"
 #include "game/behaviortree/CAttackAction.h"
 #include "game/behaviortree/CBehavior.h"
 #include "game/behaviortree/CHyperDashAttackAction.h"
 #include "game/behaviortree/CSwitchBetweenAIModesAction.h"
-#include "game/behaviortree/UnkOpt_l5a5b98.h"
 #include "types.h"
 
 #include <math.h>
 
 struct UnkEffectSink;
-
-// The block sent to the effect sink (vtable g_unk_7101a24b80, kind 0).
-struct UnkSinkParams_l449e48 {
-    void** vtable;
-    UnkOpt_l5a5b98<u32> field_0x8;
-    UnkOpt_l5a5b98<f32> field_0x10;
-    UnkOpt_l5a5b98<base::math::CVector3D> field_0x18;
-    UnkOpt_l5a5b98<base::math::CVector3D> field_0x28;
-    u32 kind;  // 0x38
-};
 
 struct UnkDashActor_l449e48 {
     u8 pad_0x0[0x44];
@@ -76,7 +65,7 @@ u32 fn_7100449e48(UnkHyperDashAttackAction_l449e48* self) {
         if ((f32)side != (f32)self->direction)
             delta = 0.0f;
         if (UnkEffectSink* sink = actor->sink) {
-            UnkSinkParams_l449e48 params;
+            UnkParams_7101a24b80 params;
             params.vtable = g_unk_7101a24b80 + 2;
             params.field_0x8.has = false;
             params.kind = 0;

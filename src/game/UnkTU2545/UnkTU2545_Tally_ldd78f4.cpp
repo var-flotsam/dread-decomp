@@ -5,10 +5,10 @@
 #include "base/UnkStrIdPathRecord_b48.h"
 
 #include "base/UnkCountedArray.h"
-#include "base/global/timeline/CEvent.h"
 #include "game/UnkFlowState_ldd82a8.h"
 #include "game/UnkGuiDisplayObject.h"
 #include "game/UnkGuiLabel.h"
+#include "game/UnkGuiTextFromString.h"
 #include "game/UnkHms.h"
 #include "game/UnkTU0.h"
 #include "game/UnkTU2545.h"
@@ -21,7 +21,6 @@
 struct UnkPanel_b0277;
 struct UnkIdPair;
 struct UnkDropTarget;
-struct UnkWideStr_0x20;
 using UnkGuiObj = UnkGuiDisplayObject;
 
 extern UnkStrIdPathRecord_b48 g_unk_71727bdfa8 __attribute__((visibility("hidden")));
@@ -64,12 +63,6 @@ struct UnkFlowMachine_ldd82a8 {
         }
         pending = kNoState;
     }
-};
-
-struct UnkTallyText_ldd78f4 {
-    UnkGuiText text;
-    explicit UnkTallyText_ldd78f4(const char* str) { fn_7100066b38(reinterpret_cast<UnkWideStr_0x20*>(this), str); }
-    ~UnkTallyText_ldd78f4() { fn_7100066e44(this); }
 };
 
 struct UnkTallyIds_ldd78f4 {
@@ -148,7 +141,7 @@ void fn_7100dd78f4(UnkTally_ldd78f4* self, f32 dt) {
             fn_7100081040(now < kMaxSeconds ? now : kMaxSeconds, &hms);
             sprintf(buf, "%02u:%02u:%02u", hms.hours, hms.minutes, hms.seconds);
             {
-                UnkTallyText_ldd78f4 text(buf);
+                UnkGuiTextFromString text(buf);
                 fn_71011cdce8(self->totalLabel, false);
                 fn_71011cdc30(self->totalLabel, false);
                 fn_71011ec468(static_cast<UnkGuiLabel*>(self->totalLabel), text.text, false);
@@ -160,7 +153,7 @@ void fn_7100dd78f4(UnkTally_ldd78f4* self, f32 dt) {
             fn_7100081040(left < kMaxSeconds ? left : kMaxSeconds, &hms);
             sprintf(buf, "+%02u:%02u:%02u", hms.hours, hms.minutes, hms.seconds);
             {
-                UnkTallyText_ldd78f4 text(buf);
+                UnkGuiTextFromString text(buf);
                 SetLabelText(row.label, text.text);
             }
             fn_71011cfba8(row.label, fade);

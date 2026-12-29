@@ -2,6 +2,7 @@
 // the menu is busy, then hands that id to fn_7100b43b30.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
+#include "base/math/UnkPlainPoint2D.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkMapMenuController.h"
 #include "game/UnkTU1689.h"
@@ -31,12 +32,7 @@ struct UnkMapMenu_lb3d508 {
 };
 static_assert(__builtin_offsetof(UnkMapMenu_lb3d508, field_0x8c0) == 0x8c0, "");
 
-struct UnkMapPoint_lb3d508 {
-    f32 x;
-    f32 y;
-    UnkMapPoint_lb3d508(f32 x_, f32 y_) : x(x_), y(y_) {}
-};
-
+struct UnkMapPoint_lb3d508;  // a UnkPlainPoint2D
 void fn_7100b43414(UnkMapMenu_lb3d508* self, const UnkMapPoint_lb3d508* point, CStrId* id, u32* mode, f32 scale);
 
 inline bool IsHidden(const UnkMapMenu_lb3d508* self) {
@@ -55,8 +51,8 @@ void fn_7100b3d508(UnkMapMenu_lb3d508* self) {
     if (!IsBusy(self)) {
         const f32* b = world->bounds;
         f32 scale = world->field_0xbc * 100.0f;
-        UnkMapPoint_lb3d508 center((b[0] + b[2]) * 0.5f, (b[1] + b[3]) * 0.5f);
-        fn_7100b43414(self, &center, &id, &mode, scale);
+        UnkPlainPoint2D center((b[0] + b[2]) * 0.5f, (b[1] + b[3]) * 0.5f);
+        fn_7100b43414(self, reinterpret_cast<const UnkMapPoint_lb3d508*>(&center), &id, &mode, scale);
     }
     fn_7100b43b30(reinterpret_cast<UnkMapMenuController*>(self), &id, mode);
 }

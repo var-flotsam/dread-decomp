@@ -13,6 +13,7 @@
 #include "game/UnkActor.h"
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkRumbleTarget_ovb0083.h"
 #include "game/UnkSwitchObject.h"
 #include "game/UnkTU134.h"
 #include "game/UnkTU2553.h"
@@ -31,18 +32,13 @@ extern const u64 g_unk_710164ace0;
 extern const u64 g_unk_710164ace8;
 extern const u64 g_unk_710164acf0;
 
-struct UnkBeamRumbleRef_l8458f8 {
-    void* object;
-    s64 serial;
-};
-
 struct UnkBeamRumble_l8458f8 {
-    UnkBeamRumbleRef_l8458f8* ref;
+    UnkRumbleTarget_ovb0083* ref;
     s64 serial;
 
     void* Get() const {
-        if (ref && ref->serial == serial && serial != -1)
-            return ref->object;
+        if (ref && ref->id == serial && serial != -1)
+            return ref->rumble;
         return nullptr;
     }
 };

@@ -7,20 +7,16 @@
 #include "game/CBlackboard.h"
 #include "game/CMultiLockOnBlockComponent.h"
 #include "game/CScenario.h"
+#include "game/UnkGameBlackboard.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTUProperty.h"
 #include "types.h"
 
 using base::global::CStrId;
 
-struct UnkMultiLockOnValue_b48 {
-    CStrId id;
-    u64 field_0x8;
-};
-
 struct UnkMultiLockOnBlock_b48 {
     u8 pad_0x0[0x80];
-    UnkMultiLockOnValue_b48* values;
+    CGameBBPropID* values;
     u64* keys;
     u32 count;
 };

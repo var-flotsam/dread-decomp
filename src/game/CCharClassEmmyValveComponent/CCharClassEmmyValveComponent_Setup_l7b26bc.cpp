@@ -6,6 +6,7 @@
 #include "game/UnkActionSend.h"
 #include "game/CAnimationComponent.h"
 #include "game/CCharClassEmmyValveComponent.h"
+#include "game/UnkActor.h"
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkCollisionRecord.h"
 #include "game/UnkGameManager.h"
@@ -18,17 +19,10 @@ struct UnkValveAnimEntry_l7b26bc {
     u64 hash;  // 0x48
 };
 
-struct UnkValveOwner_l7b26bc {
-    u8 pad_0x0[0x220];
-    UnkAnimationComponent* animation;  // 0x220
-    u8 pad_0x228[0x2a0 - 0x228];
-    UnkCollisionContainer* collision;  // 0x2a0
-};
-
 struct UnkValve_l7b26bc {
     void** vtable;
     u8 pad_0x8[0x30 - 0x8];
-    UnkValveOwner_l7b26bc* owner;  // 0x30
+    UnkActor* owner;               // 0x30
     u8 pad_0x38[0x240 - 0x38];
     UnkAnimationComponent* animation;  // 0x240
     UnkCollisionObject* field_0x248;   // 0x248
@@ -42,12 +36,12 @@ struct UnkValve_l7b26bc {
 void fn_71007b26bc(UnkValve_l7b26bc* self) {
     if (!self->owner)
         return;
-    UnkCollisionContainer* collision = self->owner->collision;
+    UnkCollisionContainer* collision = self->owner->field_0x2a0;
     if (!collision)
         return;
     self->field_0x248 = fn_71008640a4(collision, &g_unk_717271a2b8 + 1);
     self->field_0x250 = fn_71008640a4(collision, &g_unk_717271a2b8);
-    self->animation = self->owner->animation;
+    self->animation = static_cast<UnkAnimationComponent*>(self->owner->field_0x220);
     if (!self->animation)
         return;
     if (fn_710117ae38(self->animation, 0x6a17390fc912b900, false)) {

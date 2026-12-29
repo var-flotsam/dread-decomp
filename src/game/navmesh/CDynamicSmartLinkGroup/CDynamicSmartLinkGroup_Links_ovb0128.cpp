@@ -6,45 +6,15 @@
 
 #include "base/global/CRntVector.h"
 #include "base/core/CAsset.h"
-#include "base/global/CFilePathStrId.h"
+#include "game/UnkLinkPath.h"
 #include "game/UnkSmartLinkRef_ovb0128.h"
 #include "game/navmesh/CDynamicSmartLinkGroup.h"
 #include "types.h"
 
 using namespace base::global;
 
-// A file-path id (on CFilePathStrId's pool) that moves, and whose release reloads the id and its
-// count after the decrement.
-struct UnkLinkPath_ovb0128 : FilePathStrIdBase {
-    UnkLinkPath_ovb0128() {
-        data = nullptr;
-        if (!g_file_path_pool)
-            EnsureFilePathPool();
-        data = &g_file_path_pool->empty;
-    }
-    UnkLinkPath_ovb0128(const UnkLinkPath_ovb0128& other) : FilePathStrIdBase(other) {
-        if (&g_file_path_pool->empty != data)
-            ++data->ref_count;
-    }
-    UnkLinkPath_ovb0128(UnkLinkPath_ovb0128&& other) : FilePathStrIdBase(other) {
-        other.data = &g_file_path_pool->empty;
-    }
-    ~UnkLinkPath_ovb0128() {
-        if (StringPool* pool = g_file_path_pool) {
-            if (data && data != &pool->empty) {
-                --data->ref_count;
-                if (data->ref_count == 0) {
-                    StringPool_Release(pool, data);
-                    pool = g_file_path_pool;
-                }
-            }
-            data = &pool->empty;
-        }
-    }
-};
-
 struct UnkSmartLinkEntry_ovb0128 {
-    UnkLinkPath_ovb0128 path;
+    UnkLinkPath path;
     UnkSmartLinkRef_ovb0128 object;
 };
 
@@ -174,7 +144,7 @@ UnkSmartLinkEntry_ovb0128* fn_7100268c64(UnkSmartLinkMap_b49a1* map, u32 index) 
 struct UnkSmartLinkGroup_ovb0128 {
     void** vtable;
     u8 base_0x8[0x50];
-    UnkLinkPath_ovb0128 path;                           // 0x58
+    UnkLinkPath path;                                            // 0x58
     base::global::CRntVector<UnkSmartLinkEntry_ovb0128> links;   // 0x60
 
     ~UnkSmartLinkGroup_ovb0128() {

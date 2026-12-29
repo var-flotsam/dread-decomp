@@ -12,6 +12,7 @@
 #include "game/CTimelineComponent.h"
 #include "game/UnkColor_ovb0092.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkHandleRef_ea584.h"
 #include "game/UnkLockonMark.h"
 #include "game/UnkRenderManager.h"
 #include "game/UnkTU252.h"
@@ -116,19 +117,6 @@ struct UnkHandlePtr_ovb0092 {
     WeakHandle* p = nullptr;
 };
 
-// A reference held for the duration of the lock.
-struct UnkHandleRef_ovb0092 {
-    WeakHandle* p;
-    UnkHandleRef_ovb0092(WeakHandle* h) : p(h) {
-        if (p)
-            ++p->ref_count;
-    }
-    ~UnkHandleRef_ovb0092() {
-        if (p && --p->ref_count == 0)
-            p->vf_0x10();
-    }
-};
-
 struct UnkMultiLockon_ovb0092 {
     u8 pad_0x0[0x3a0];
     UnkLockonSlot_ovb0092* slots[5];               // 0x3a0
@@ -226,7 +214,7 @@ void fn_710031a13c(UnkMultiLockon_ovb0092* self, UnkActor* actor, bool flag) {
     fn_7100d7c94c(actor, &g_unk_7101648df8);
     fn_7100d7c94c(actor, &g_unk_7101648e08);
     fn_7100d7c828(actor, flag ? &g_unk_7101648e20 : &g_unk_7101648dc0, false);
-    UnkHandleRef_ovb0092 ref(fn_7100d78378(reinterpret_cast<UnkWeakTarget*>(actor)));
+    UnkHandleRef_ea584 ref(fn_7100d78378(reinterpret_cast<UnkWeakTarget*>(actor)));
     base::global::CRntVector<UnkHandlePtr_ovb0092>& v = self->locked;
     u32 n = v.count;
     u32 capacity = v.capacity;
@@ -239,6 +227,6 @@ void fn_710031a13c(UnkMultiLockon_ovb0092* self, UnkActor* actor, bool flag) {
     WeakHandle** slot = &v.data[v.count].p;
     // The original reloads the count after it.
     *slot = {};
-    AssignRef(slot, ref.p);
+    AssignRef(slot, ref.handle);
     ++v.count;
 }

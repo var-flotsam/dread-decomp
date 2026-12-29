@@ -10,7 +10,7 @@
 #include "base/reflection/UnkReflCast.h"
 #include "game/UnkAIComponent.h"
 #include "game/UnkBox2D.h"
-#include "game/UnkContactPointA5_b61.h"
+#include "game/UnkBreakableTileHits.h"
 #include "game/UnkNavMeshCell.h"
 #include "game/UnkNavMeshManager.h"
 #include "game/UnkTU1376.h"
@@ -24,12 +24,6 @@ struct UnkNavPath_b66a4;
 UnkNavPath_b66a4* fn_71006f4e78(UnkNavComponent_b66a4* self);
 bool fn_71008d9638(char* p0);
 bool fn_71008d9b14(char* p0);
-
-template <u32 N>
-struct UnkContactBuffer {
-    u32 count;
-    UnkContactPointA5_b61 points[N];
-};
 
 struct UnkDoorActor_l705830;
 struct UnkDoorList_l705830 {

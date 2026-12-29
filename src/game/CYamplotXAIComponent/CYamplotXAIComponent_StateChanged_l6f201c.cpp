@@ -7,7 +7,9 @@
 #include "base/math/CVector.h"
 #include "game/UnkCollisionRecord.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkHitSegment2D.h"
 #include "game/UnkHit_l59aec4.h"
+#include "game/UnkNearestHitQuery.h"
 #include "game/UnkTU2510.h"
 #include "game/UnkTU2702.h"
 #include "game/UnkTU365.h"
@@ -19,43 +21,6 @@ using base::math::CVector3D;
 struct UnkGroundAI_ovb0146;
 
 __attribute__((visibility("hidden"))) extern const base::global::CStrId g_unk_717270c490;
-
-// The segment query's callback object: the closest hit so far and the segment's origin. The
-// vtables (reached through the GOT) are the callback's and its base's.
-struct UnkSegmentQuery_l6f201c {
-    void** vtable;
-    UnkHit_l59aec4 hit;
-    bool field_0x50;
-    u32 field_0x54;
-    CVector3D origin;
-    u64 field_0x68;
-
-    explicit UnkSegmentQuery_l6f201c(const CVector3D& o) {
-        vtable = g_unk_7101a20fa8 + 2;
-        field_0x50 = false;
-        origin.x = o.x;
-        origin.y = o.y;
-        origin.z = o.z;
-        field_0x68 = 0;
-    }
-    ~UnkSegmentQuery_l6f201c() { vtable = g_unk_7101a20ed8 + 2; }
-};
-
-// The segment fn_7100d5c518 tests: its two ends and the vector between them.
-struct UnkSegment_l6f201c {
-    CVector2D start;
-    CVector2D end;
-    CVector2D delta;
-
-    UnkSegment_l6f201c(const CVector2D& s, const CVector2D& e) {
-        start.x = s.x;
-        start.y = s.y;
-        end.x = e.x;
-        end.y = e.y;
-        delta.x = e.x - s.x;
-        delta.y = e.y - s.y;
-    }
-};
 
 // The object at the owner's +0x218: a flag at +0xf9 that vtable slot 0x260 acts on when set.
 struct UnkYamplotMovement_l6f201c {
@@ -128,9 +93,9 @@ void fn_71006f201c(UnkYamplot_l6f201c* self, u32 from, u32 to) {
         CVector3D pos{owner->x, owner->y, owner->z};
         const CVector2D up{0.0f, 1.0f};
         const CVector2D down{-up.x, -up.y};
-        UnkSegment_l6f201c segment(CVector2D{pos.x, pos.y},
-                                   Toward_l6f201c(CVector2D{pos.x, pos.y}, down, owner->radius + 100.0f));
-        UnkSegmentQuery_l6f201c query(pos);
+        UnkHitSegment2D segment(CVector2D{pos.x, pos.y},
+                                Toward_l6f201c(CVector2D{pos.x, pos.y}, down, owner->radius + 100.0f));
+        UnkNearestHitQuery<UnkHit_l59aec4> query(pos);
         UnkTree* tree = static_cast<UnkTree*>(g_unk_7101d47310->field_0x608->field_0x820);
         if (fn_7100d5c518(tree, 0x80409, reinterpret_cast<const UnkBox*>(&segment), &query, 2)) {
             UnkYamplotMovement_l6f201c* movement = self->owner->field_0x218;

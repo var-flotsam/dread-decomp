@@ -3,9 +3,11 @@
 // heading (fn_71004e2494), the members' colour fades (fn_71004e081c), the destructor (fn_71004e2630) and a
 // navigation-mesh probe (fn_71004e05d8).
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "base/UnkOwnedVector.h"
 #include "base/global/CRntVector.h"
 #include "base/color/CColor4F.h"
 #include "base/math/CVector4D.h"
+#include "base/math/UnkPlainPoint2D.h"
 #include "game/CFlockingSwarmControllerComponent.h"
 #include "game/CRedenkiSwarmControllerComponent.h"
 #include "game/CRinkaUnitComponent.h"
@@ -13,6 +15,7 @@
 #include "game/UnkTU1161.h"
 #include "game/UnkVec3Result.h"
 #include "game/UnkZeroVec_b0012.h"
+#include "game/navmesh/UnkNavProbeSegment.h"
 #include "types.h"
 
 using base::color::CColor4F;
@@ -226,18 +229,12 @@ void CDaivoSwarmControllerComponent_StartGroupColorFadesOverTimeAlive(UnkDaivoFa
 
 // ---- fn_71004e2630: the destructor ----
 
-// An array that frees itself when destroyed.
-template <class T>
-struct UnkOwnedVector_b0012 : base::global::CRntVector<T> {
-    ~UnkOwnedVector_b0012() { this->Free(); }
-};
-
 struct UnkDaivoLists_b0012 {
     u8 pad_0x0[0x488];
-    base::global::CRntVector<UnkOwnedVector_b0012<u32>> field_0x488;
+    base::global::CRntVector<UnkOwnedVector<u32>> field_0x488;
     u8 pad_0x4b0[0x28];
     base::global::CRntVector<u32> field_0x4d8;
-    base::global::CRntVector<UnkOwnedVector_b0012<u32>> field_0x500;
+    base::global::CRntVector<UnkOwnedVector<u32>> field_0x500;
 };
 static_assert(__builtin_offsetof(UnkDaivoLists_b0012, field_0x500) == 0x500, "UnkDaivoLists_b0012 layout");
 
@@ -258,26 +255,13 @@ void fn_71004e2630(UnkDaivoLists_b0012* self) {
 // As src/game_hi/fn_7100ebfa7c.cpp defines it (its point and result types are local there).
 struct Result;
 
-struct UnkNavPoint_b0012 {
-    f32 x;
-    f32 y;
-    UnkNavPoint_b0012(f32 x_, f32 y_) : x(x_), y(y_) {}
-};
-
-// A segment with its direction (end - start).
-struct UnkNavSegment_b0012 {
-    UnkNavPoint_b0012 start;
-    UnkNavPoint_b0012 end;
-    UnkNavPoint_b0012 delta;
-    UnkNavSegment_b0012(const UnkNavPoint_b0012& s, const UnkNavPoint_b0012& e)
-        : start(s), end(e), delta(e.x - s.x, e.y - s.y) {}
-};
+struct UnkNavPoint_b0012;
 
 // fn_7100ebfa7c's result: no cell (0xffff), no side (0xff), points cleared.
 struct UnkNavResult_b0012 {
     u16 cell;
     u8 side;
-    UnkNavPoint_b0012 points[5];
+    UnkPlainPoint2D points[5];
     f32 distance;
     UnkNavResult_b0012()
         : cell(0xffff), side(0xff),
@@ -298,11 +282,13 @@ static inline UnkNavMeshManager* NavMeshManager() {
 // in direction `dir`. Its callers also pass the owner's up vector (fn_71004df920 loads it at both calls),
 // which the probe does not read.
 bool fn_71004e05d8(const UnkNavPoint_b0012* pos, const UnkNavPoint_b0012* dir, const UnkNavPoint_b0012* up) {
-    f32 x = dir->x * 300.0f;
-    f32 y = dir->y * 300.0f;
-    UnkNavPoint_b0012 start(pos->x, pos->y);
-    UnkNavPoint_b0012 end(x + start.x, y + start.y);
-    UnkNavSegment_b0012 segment(start, end);
+    auto* from = reinterpret_cast<const UnkPlainPoint2D*>(pos);
+    auto* along = reinterpret_cast<const UnkPlainPoint2D*>(dir);
+    f32 x = along->x * 300.0f;
+    f32 y = along->y * 300.0f;
+    UnkPlainPoint2D start(from->x, from->y);
+    UnkPlainPoint2D end(x + start.x, y + start.y);
+    UnkNavProbeSegment segment(start, end);
     UnkNavResult_b0012 result;
     return !fn_7100ebfa7c(NavMeshManager(), reinterpret_cast<const UnkSweep2D*>(&segment), reinterpret_cast<Result*>(&result),
                           40.0f, 0, -1.0f);

@@ -8,6 +8,7 @@
 #include "base/reflection/UnkReflStatics.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CStrId.h"
+#include "base/snd/SoundSlot.h"
 #include "base/snd/UnkSound.h"
 #include "game/CAbilityEnergyWave.h"
 #include "game/CFXComponent.h"
@@ -30,17 +31,13 @@ using base::math::CVector3D;
 
 // A handle on a sound: the reference and the serial it was taken with; the sound is gone once the
 // reference's serial differs (or the handle's is -1).
-struct UnkHyperBeamSoundRef_CHyperBeamGun {
-    UnkSound* sound;
-    s64 serial;
-};
 struct UnkHyperBeamSoundHandle {
-    UnkHyperBeamSoundRef_CHyperBeamGun* ref;
+    base::snd::SoundSlot* ref;
     s64 serial;
 
     UnkSound* Get() const {
         if (ref && ref->serial == serial && serial != -1)
-            return ref->sound;
+            return ref->object;
         return nullptr;
     }
 };

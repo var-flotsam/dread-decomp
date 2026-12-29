@@ -8,8 +8,10 @@
 #include "base/math/CVectorOps.h"
 #include "base/math/IsNear.h"
 #include "base/math/Matrix44.h"
+#include "base/math/UnkProjected2D.h"
 #include "base/math/UnkSegment2D.h"
 #include "base/math/Vector3.h"
+#include "base/spatial/UnkPolygon2D.h"
 #include "game/CAbilityShinespark.h"
 #include "game/UnkMatrix44_7100078c9c.h"
 #include "game/UnkPool_0x48.h"
@@ -21,13 +23,8 @@
 using base::math::CVector2D;
 using base::math::CVector3D;
 
-struct UnkEdgePoint_l32e678 {
-    CVector2D pos;
-    f32 field_0x8;
-};
-
 struct UnkPolygon_l32e678 {
-    UnkEdgePoint_l32e678* points;
+    UnkPolygonVertex* points;
     u32 count;
 };
 
@@ -85,11 +82,6 @@ struct UnkShinesparkMove_l32e678 {
     CVector3D velocity;  // 0x14
 };
 
-// A 3D point's x and y, as a temporary.
-struct UnkPlanePoint_l32e678 : CVector2D {
-    explicit UnkPlanePoint_l32e678(const CVector3D& v) { fn_710007b430(this, &v); }
-};
-
 static inline base::math::Vector3 Translation(const base::math::Matrix44& m) {
     return base::math::Vector3(m.m[3], m.m[7], m.m[11]);
 }
@@ -121,16 +113,16 @@ void fn_710032e678(void* owner, UnkShinesparkMotion* motion, UnkShinesparkInput*
     UnkPolygon_l32e678* polygon =
         reinterpret_cast<UnkPolygon_l32e678*>(ResolveHandleToPoolSlot(&polygons->pool, contact->polygon));
     u16 edge = static_cast<u16>(contact->polygon);
-    UnkEdgePoint_l32e678* points = polygon->points;
+    UnkPolygonVertex* points = polygon->points;
     UnkSegment2D segment(points[edge].pos,
                          polygon->count - 1 == edge ? points[0].pos : points[static_cast<u32>(edge + 1)].pos);
-    if (IsNear_l32e678(UnkPlanePoint_l32e678(contact->pos), segment.start) ||
-        IsNear_l32e678(UnkPlanePoint_l32e678(contact->pos), segment.end))
+    if (IsNear_l32e678(UnkProjected2D(contact->pos), segment.start) ||
+        IsNear_l32e678(UnkProjected2D(contact->pos), segment.end))
         return;
 
     UnkProbePoint_l9e6684 hit = fn_71001182bc(
-        reinterpret_cast<UnkStruct_0x48*>(polygon), 0.001f, UnkPlanePoint_l32e678(contact->pos),
-        UnkPlanePoint_l32e678(self->direction),
+        reinterpret_cast<UnkStruct_0x48*>(polygon), 0.001f, UnkProjected2D(contact->pos),
+        UnkProjected2D(self->direction),
         BuildTranslationMatrixFromVec3(Translation(*contact->owner->shape->GetTransform())));
     if (fabsf(hit.x * dir->x + hit.y * dir->y - target) > max_distance) {
         move->velocity.x = 0.0f;

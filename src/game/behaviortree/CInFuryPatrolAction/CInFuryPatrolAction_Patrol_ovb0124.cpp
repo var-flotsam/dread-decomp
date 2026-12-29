@@ -7,12 +7,12 @@
 #include "base/UnkDestructors.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/ReflectedAttributes.h"
-#include "game/CAbilityGhostAura.h"
 #include "game/CAbilityShinespark.h"
 #include "game/CBlackboard.h"
 #include "game/CEnemyMovement.h"
 #include "game/UnkBehaviorTree.h"
 #include "game/UnkGameManagerIdTable.h"
+#include "game/UnkHandleListener.h"
 #include "game/UnkTUProperty.h"
 #include "game/behaviortree/CBaseAction.h"
 #include "game/behaviortree/CBehavior.h"
@@ -44,25 +44,6 @@ struct UnkPatrolActor_ovb0124 {
     void* field_0x218;
 };
 
-// A listener holding a weak handle to what it listens to; it unregisters on destruction.
-struct UnkPatrolListener_ovb0124 {
-    void** vtable;
-    u8 pad_0x8[0x10];
-    WeakHandle* link;  // 0x18
-
-    ~UnkPatrolListener_ovb0124() {
-        vtable = &g_unk_7101a22d48[2];
-        if (WeakHandle* l = link) {
-            if (UnkWeakTarget* target = l->target) {
-                fn_710117b3f0(target, this);
-                l = link;
-            }
-            if (l && --l->ref_count == 0)
-                l->vf_0x10();
-        }
-    }
-};
-
 struct UnkPatrolAction_ovb0124 {
     void** vtable;
     u8 pad_0x8[0x10];
@@ -78,7 +59,7 @@ struct UnkPatrolAction_ovb0124 {
     f32 radius;   // 0x64
     bool bStopInAbort;
     u8 pad_0x69[7];
-    UnkPatrolListener_ovb0124 listener;  // 0x70
+    UnkHandleListener listener;  // 0x70
     base::UnkStrIdMember field_0x90;
     base::UnkStrIdMember field_0x98;
     u8 pad_0xa0[9];
@@ -204,6 +185,6 @@ void fn_710038a088(UnkPatrolAction_ovb0124* self) {
     self->vtable = &g_unk_7101a265d0[2];
     self->field_0x98.~UnkStrIdMemberOf();
     self->field_0x90.~UnkStrIdMemberOf();
-    self->listener.~UnkPatrolListener_ovb0124();
+    self->listener.~UnkHandleListener();
     fn_7100393ea0(self);
 }

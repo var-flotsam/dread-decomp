@@ -1,7 +1,7 @@
 // Unit 2566 (CMinimapManager::CTunableMinimapManager): adds or removes a key in the minimap's key list; when that
 // changes the list's state, saves or restores the view and re-sets the map material on the three scene objects.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
-#include "base/global/CFilePathStrId.h"
+#include "base/core/AssetID.h"
 #include "base/global/CStrId.h"
 #include "base/math/CVector.h"
 #include "base/tunable/CTunable.h"
@@ -15,21 +15,16 @@
 #include "game/UnkTU39.h"
 #include "types.h"
 
-using base::global::CFilePathStrId;
+using base::core::AssetID;
 using base::global::CStrId;
 
 struct UnkMinimapOwner;
 
-struct UnkMinimapMaterial_le96824 {
-    CStrId name;
-    CFilePathStrId path;
-};
-
 struct UnkMinimapDef_le96824 {
     u8 pad_0x0[0x60];
-    UnkMinimapMaterial_le96824 material_a;  // 0x60
+    AssetID material_a;  // 0x60
     u8 pad_0x70[8];
-    UnkMinimapMaterial_le96824 material_b;  // 0x78
+    AssetID material_b;  // 0x78
 };
 
 struct UnkMinimapObject_le96824 {
@@ -82,17 +77,17 @@ void fn_7100e96824(UnkMinimapSelf_le96824* self, bool add, CStrId* key) {
     }
     {
         UnkMinimapObject_le96824* object = scenes.objects[0];
-        UnkMinimapMaterial_le96824 material = self->def->material_a;
+        AssetID material = self->def->material_a;
         fn_71001be020(object->sub, reinterpret_cast<const u64*>(&material.path));
     }
     {
         UnkMinimapObject_le96824* object = scenes.objects[2];
-        UnkMinimapMaterial_le96824 material = self->def->material_a;
+        AssetID material = self->def->material_a;
         fn_71001be020(object->sub, reinterpret_cast<const u64*>(&material.path));
     }
     {
         UnkMinimapObject_le96824* object = scenes.objects[1];
-        UnkMinimapMaterial_le96824 material = self->def->material_b;
+        AssetID material = self->def->material_b;
         fn_71001be020(object->sub, reinterpret_cast<const u64*>(&material.path));
     }
 }

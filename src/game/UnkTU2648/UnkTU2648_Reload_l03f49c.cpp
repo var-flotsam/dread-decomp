@@ -10,6 +10,7 @@
 #include "base/animation/CBlendSpaceResource.h"
 #include "base/file/CThreadSafeDevice.h"
 #include "base/global/CRntFile.h"
+#include "base/global/CRntDictionary.h"
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"
 #include "base/global/StringPool.h"
@@ -29,46 +30,23 @@
 #include "types.h"
 
 using base::global::CStrId;
-using base::global::StringPoolEntry;
 
 struct UnkAudioPreset_l037740;
 void fn_7101037740(UnkAudioPreset_l037740* self);
 
 // This unit's parser callbacks.
 
+struct UnkIdMap_l03f49c;
+
 struct UnkEntry_l03f49c {
     u8 unk_0x0[0x54];
     u32 count;  // 0x54
-    u8 unk_0x58[0x588];
+    u8 unk_0x58[0x578];
 };
 
-struct UnkIdNode_l03f49c {
-    StringPoolEntry* key;
-    UnkEntry_l03f49c value;    // 0x8
-    UnkIdNode_l03f49c* chain;  // 0x5e8
-};
-static_assert(__builtin_offsetof(UnkIdNode_l03f49c, chain) == 0x5e8, "chain");
-static_assert(__builtin_offsetof(UnkIdNode_l03f49c, value.count) == 0x5c, "count");
-
-struct UnkIdMap_l03f49c {
-    u8 unk_0x0[0x10];
-    UnkIdNode_l03f49c** buckets;  // 0x10
-    u32 count;                    // 0x18
-    u32 capacity;                 // 0x1c: the hash modulus
-
-    UnkIdNode_l03f49c* Find(StringPoolEntry* const& key) const {
-        if (!count)
-            return nullptr;
-        u32 i = key->Hash() % capacity;
-        UnkIdNode_l03f49c** slot = buckets + i;
-        if (!slot)
-            return nullptr;
-        UnkIdNode_l03f49c* n = *slot;
-        while (n && n->key != key)
-            n = n->chain;
-        return n;
-    }
-};
+using UnkMap_l03f49c = base::global::CRntDictionary<CStrId, UnkEntry_l03f49c>;
+static_assert(__builtin_offsetof(UnkMap_l03f49c::TNode, bucket_next) == 0x5e8, "chain");
+static_assert(__builtin_offsetof(UnkMap_l03f49c::TNode, value.count) == 0x5c, "count");
 
 static inline s32 ParseResult(UnkFileReader* reader, UnkReadTarget* target) {
     UnkParseContext ctx(g_unk_71729fc168, reader, target);
@@ -77,16 +55,17 @@ static inline s32 ParseResult(UnkFileReader* reader, UnkReadTarget* target) {
 }
 
 // NON_MATCHING(minor): the same instructions in another order or with other registers; proved equivalent by tools/equiv_test.py.
-UnkEntry_l03f49c* fn_710103f49c(UnkIdMap_l03f49c* self, const UnkResKey& key) {
+UnkEntry_l03f49c* fn_710103f49c(UnkIdMap_l03f49c* map, const UnkResKey& key) {
+    const auto* self = reinterpret_cast<const UnkMap_l03f49c*>(map);
     if (key.type.data == &g_string_pool->empty || key.path.data == &g_file_path_pool->empty)
         return nullptr;
     CStrId id = fn_710103edc0(key);
     u32 oldCount = 0;
-    if (self->Find(id.data)) {
-        UnkIdNode_l03f49c* old = self->Find(id.data);
+    if (self->FindNode(id)) {
+        UnkMap_l03f49c::TNode* old = self->FindNode(id);
         oldCount = old->value.count;
         fn_7101037740(reinterpret_cast<UnkAudioPreset_l037740*>(&old->value));
-        fn_710103f804(reinterpret_cast<UnkIdMap_l03f804*>(self), &id);
+        fn_710103f804(reinterpret_cast<UnkIdMap_l03f804*>(map), &id);
     }
 
     UnkEntry_l03f49c* result = nullptr;
@@ -116,8 +95,8 @@ UnkEntry_l03f49c* fn_710103f49c(UnkIdMap_l03f49c* self, const UnkResKey& key) {
     }
     if (reader.file.position < reader.file.size && reader.field_0x38 == 0) {
         if (ParseResult(&reader, &target)) {
-            if (self->Find(id.data)) {
-                UnkIdNode_l03f49c* node = self->Find(id.data);
+            if (self->FindNode(id)) {
+                UnkMap_l03f49c::TNode* node = self->FindNode(id);
                 result = &node->value;
                 if (oldCount)
                 {

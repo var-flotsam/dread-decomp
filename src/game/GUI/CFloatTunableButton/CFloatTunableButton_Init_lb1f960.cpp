@@ -5,6 +5,7 @@
 #include "base/global/CRntString.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
+#include "base/global/StringPool.h"
 #include "game/GUI/CButton.h"
 #include "game/GUI/CLabel.h"
 #include "game/UnkGuiDisplayObject.h"
@@ -14,6 +15,7 @@
 #include "game/UnkTU2744.h"
 #include "game/UnkTU2747.h"
 #include "game/UnkTU57.h"
+#include "game/UnkTunableLabelView_b0266.h"
 #include "types.h"
 
 using base::global::CRntString;
@@ -23,31 +25,12 @@ struct UnkStruct_71011ebdb4;
 struct UnkMissionLogButton_ovb0079;
 struct UnkRumbleTunableButton_ovb0085;
 
-struct UnkFloatTunableLabelView_lb1f960 {
-    u8 pad_0x0[0x130];
-    CStrId name;
-    u8 pad_0x138[0x4c];
-    bool field_0x184;
-    u8 pad_0x185[2];
-    bool field_0x187;
-    bool field_0x188;
-};
-static_assert(__builtin_offsetof(UnkFloatTunableLabelView_lb1f960, field_0x188) == 0x188, "layout");
-
-// The script name: a pooled string whose use count is at +0x44 and text at +0x10.
-struct UnkFloatScriptName_lb1f960 {
-    u8 pad_0x0[0x10];
-    const char* text;  // 0x10
-    u8 pad_0x18[0x2c];
-    s32 use_count;  // 0x44
-};
-
 struct UnkFloatTunableButton_lb1f960 {
     u8 pad_0x0[0x2a8];
     UnkGuiDisplayObject* label;  // 0x2a8
     f32 value;                   // 0x2b0
     u8 pad_0x2b4[0x2d0 - 0x2b4];
-    UnkFloatScriptName_lb1f960* script;  // 0x2d0
+    base::global::StringPoolEntry* script;  // 0x2d0: the script name
 };
 
 static inline UnkGuiDisplayObject* Sub(UnkFloatTunableButton_lb1f960* self) {
@@ -63,7 +46,7 @@ void CFloatTunableButton_CreateTunableLabel(UnkFloatTunableButton_lb1f960* self)
         fn_71011ebdb4(reinterpret_cast<UnkStruct_71011ebdb4*>(label));
         if (label) {
             label->vf_0x18();
-            auto* v = reinterpret_cast<UnkFloatTunableLabelView_lb1f960*>(label);
+            auto* v = reinterpret_cast<UnkTunableLabelView_b0266*>(label);
             v->name = id;
             if (!v->field_0x187 &&
                 (v->field_0x188 || v->field_0x184 ||
@@ -86,10 +69,10 @@ void CFloatTunableButton_CreateTunableLabel(UnkFloatTunableButton_lb1f960* self)
     fn_71011ec424(self->label, text);
     fn_71011cd5a0(self->label);
     fn_71011ed018(static_cast<UnkGuiLabel*>(Sub(self)), 0);
-    UnkFloatScriptName_lb1f960* script = self->script;
-    if (script != reinterpret_cast<UnkFloatScriptName_lb1f960*>(&g_string_pool->empty)) {
-        ++script->use_count;
-        const char* name = self->script->text;
+    base::global::StringPoolEntry* script = self->script;
+    if (script != &g_string_pool->empty) {
+        ++script->reads;
+        const char* name = self->script->string.data;
         fn_7100000790(name ? name : g_empty_text, "f", (f64)self->value);
     }
 }

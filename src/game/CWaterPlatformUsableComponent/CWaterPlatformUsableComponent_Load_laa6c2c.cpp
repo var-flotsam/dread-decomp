@@ -10,6 +10,7 @@
 #include "game/CUsableComponent.h"
 #include "game/CWaterPlatformUsableComponent.h"
 #include "game/UnkActionSend.h"
+#include "game/UnkGameBlackboard.h"
 #include "game/UnkRenderManager.h"
 #include "game/UnkTU1730.h"
 #include "game/UnkTU315.h"
@@ -31,19 +32,14 @@ struct UnkWaterPlatformOwner_laa6c2c {
     void* animation;  // 0x220
 };
 
-struct UnkWaterPlatformValue_laa6c2c {
-    CStrId id;
-    u64 field_0x8;
-};
-
 // A table of values keyed by property name.
 struct UnkWaterPlatformTable_laa6c2c {
-    UnkWaterPlatformValue_laa6c2c* values;
+    CGameBBPropID* values;
     u64* keys;
     u32 count;
 
     // The value stored under `property`'s name (one past the end when there is none).
-    UnkWaterPlatformValue_laa6c2c* Find(const UnkProperty& property) {
+    CGameBBPropID* Find(const UnkProperty& property) {
         u64 index = 0;
         u32 n = count;
         if (n) {

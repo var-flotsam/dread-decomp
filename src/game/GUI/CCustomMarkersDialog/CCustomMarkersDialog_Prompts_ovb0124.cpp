@@ -167,31 +167,6 @@ void fn_7100afd4c0(UnkMarkersDialog_ovb0124* self) {
 
 struct UnkIdPair;
 
-// An array of counted references.
-struct UnkMarkersRefs_ovb0124 {
-    UnkRefObject** data;
-    u32 count;
-    u32 capacity;
-    u32 step;
-    bool field_0x14;
-    u32 flags;
-    base::IAllocator* allocator;
-
-    ~UnkMarkersRefs_ovb0124() {
-        if (data) {
-            for (u64 i = 0; i < count; ++i) {
-                if (UnkRefObject* p = data[i]) {
-                    if (--p->ref_count == 0)
-                        p->vf_0x10();
-                }
-            }
-            count = 0;
-            allocator->Free(data);
-            capacity = 0;
-        }
-    }
-};
-
 // A registration in a deferred set, removed on destruction.
 struct UnkMarkersReg_ovb0124 {
     base::DeferredSet<void>* set;
@@ -218,7 +193,7 @@ struct UnkMarkersDialogFull_ovb0124 {
     void** vtable;
     u8 pad_0x8[0x228];
     UnkRefSlot_b49a3 refs_0x230[6];  // 0x230
-    UnkMarkersRefs_ovb0124 list;  // 0x260
+    base::global::CRntVector<UnkRefSlot_b49a3> list;  // 0x260: an array of counted references
     base::UnkStrIdMember name;    // 0x288
     u8 pad_0x290[0x10];
     UnkMarkersReg_ovb0124 registration;  // 0x2a0
@@ -235,7 +210,7 @@ void fn_7100afc540(UnkMarkersDialogFull_ovb0124* self) {
     self->field_0x2b8.~UnkMarkersIdPair_ovb0124();
     self->registration.~UnkMarkersReg_ovb0124();
     self->name.~UnkStrIdMemberOf();
-    self->list.~UnkMarkersRefs_ovb0124();
+    self->list.Free();
     for (s32 i = 5; i >= 0; --i)
         self->refs_0x230[i].~UnkRefSlot_b49a3();
     fn_71011d8e90(reinterpret_cast<UnkGuiContainer_l1d8e90*>(self));

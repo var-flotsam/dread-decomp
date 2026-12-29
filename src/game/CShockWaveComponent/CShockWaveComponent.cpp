@@ -6,7 +6,7 @@
 #include "base/global/CRntVector.h"
 #include "game/CAutsharpAIComponent.h"
 #include "game/CShockWaveComponent.h"
-#include "game/UnkComponent.h"
+#include "game/UnkDestroyedComponentBase.h"
 #include "game/UnkShockWaveMember.h"
 #include "game/UnkTU604.h"
 #include "types.h"
@@ -26,11 +26,7 @@ struct UnkShockWaveList : base::UnkVtableList<UnkShockWaveNode> {
     }
 };
 
-struct UnkShockWaveBase : UnkBaseComponent {
-    ~UnkShockWaveBase() { fn_71010c4194(this); }
-};
-
-struct CShockWaveComponent : UnkShockWaveBase {
+struct CShockWaveComponent : UnkDestroyedComponentBase {
     UnkShockWaveMember field_0x40;
     UnkShockWaveList field_0x250;
 

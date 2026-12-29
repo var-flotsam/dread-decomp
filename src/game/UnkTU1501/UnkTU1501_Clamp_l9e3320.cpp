@@ -2,6 +2,7 @@
 // velocity's x (+0x60) and +0x6c down so the motion stays within a height above 38.5.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CAnimationComponent.h"
+#include "game/MovementStep.h"
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkMotionRule.h"
 #include "game/UnkSamusSettings.h"
@@ -42,12 +43,7 @@ struct UnkMovement_l9e3320 {
     }
 };
 
-struct UnkVelocity_l9e3320 {
-    u8 pad_0x0[0x60];
-    f32 field_0x60;
-    u8 pad_0x64[0x8];
-    f32 field_0x6c;
-};
+struct UnkVelocity_l9e3320;
 
 static inline bool AnyPlaying(UnkMovement_l9e3320* self) {
     return fn_710117ae38(self->owner->animation, 0x58b21e9778e2956dull, false) ||
@@ -57,6 +53,7 @@ static inline bool AnyPlaying(UnkMovement_l9e3320* self) {
 }
 
 void fn_71009e3320(UnkMovement_l9e3320* self, UnkVelocity_l9e3320* velocity) {
+    auto* step = reinterpret_cast<MovementStep*>(velocity);
     if (!(g_tunable_samus_movement.field_0x74 > 38.5f))
         return;
     if (!self->owner->animation)
@@ -83,14 +80,14 @@ void fn_71009e3320(UnkMovement_l9e3320* self, UnkVelocity_l9e3320* velocity) {
     fn_7100b8b3bc(timeline, &motion, tracks, &flags.bits, from, to);
 
     f32 height = __builtin_fabsf(motion.xform.m[2][3]);
-    f32 x = velocity->field_0x60;
+    f32 x = step->full_displacement.x;
     f32 total = height + __builtin_fabsf(x);
     f32 excess = msg.field_0xc + -38.5f;
     if (excess <= 0.0f)
         excess = 0.0f;
     if (excess < total) {
         f32 scale = excess / total;
-        velocity->field_0x6c = scale * velocity->field_0x6c;
-        velocity->field_0x60 = x * scale;
+        step->displacement.x = scale * step->displacement.x;
+        step->full_displacement.x = x * scale;
     }
 }

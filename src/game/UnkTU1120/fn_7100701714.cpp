@@ -3,23 +3,16 @@
 // target or frame source, or a raised restart flag, restarts the path query, and the optional frame and
 // ranges are applied.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "game/UnkOptional.h"
 #include "game/UnkTU1124.h"
 #include "game/UnkTU1130.h"
 #include "types.h"
 
 struct UnkSelf_nq41;
 
-template <typename T>
-struct UnkOptional_l701714 {
-    T value;
-    bool has_value;
-
-    T ValueOr(T fallback) const { return has_value ? value : fallback; }
-};
-
 // A one-shot restart request: reading it lowers it. True while no restart was asked for.
 struct UnkRequest_l701714 {
-    UnkOptional_l701714<bool> flag;
+    UnkOptional<bool> flag;
 
     bool Settled() {
         bool settled = true;
@@ -60,17 +53,17 @@ struct UnkRange_l701714 {
 struct UnkParams_l701714 {
     void** vtable;
     u8 pad_0x8[0x2c];
-    u32 kind;                                                  // 0x34
-    UnkOptional_l701714<void*> target;                         // 0x38
-    UnkOptional_l701714<UnkFrameSource_l701714*> source;       // 0x48
+    u32 kind;                                     // 0x34
+    UnkOptional<void*> target;                    // 0x38
+    UnkOptional<UnkFrameSource_l701714*> source;  // 0x48
     u8 pad_0x58[0x3];
-    UnkRequest_l701714 restart_target;                         // 0x5b
-    UnkRequest_l701714 restart_source;                         // 0x5d
+    UnkRequest_l701714 restart_target;            // 0x5b
+    UnkRequest_l701714 restart_source;            // 0x5d
     u8 pad_0x5f[0x9];
-    UnkOptional_l701714<UnkRange_l701714> range_a;             // 0x68
+    UnkOptional<UnkRange_l701714> range_a;        // 0x68
     u8 pad_0x7c[0x4];
-    UnkOptional_l701714<UnkRange_l701714> range_b;             // 0x80
-    UnkOptional_l701714<u32> frame;                            // 0x94
+    UnkOptional<UnkRange_l701714> range_b;        // 0x80
+    UnkOptional<u32> frame;                       // 0x94
 };
 static_assert(__builtin_offsetof(UnkParams_l701714, restart_target) == 0x5b, "layout");
 static_assert(__builtin_offsetof(UnkParams_l701714, range_a) == 0x68, "layout");

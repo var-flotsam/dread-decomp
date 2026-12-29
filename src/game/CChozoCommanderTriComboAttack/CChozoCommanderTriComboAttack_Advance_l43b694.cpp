@@ -10,7 +10,7 @@
 #include "game/CLifeComponent.h"
 #include "game/UnkActor.h"
 #include "game/UnkAnimationComponent.h"
-#include "game/behaviortree/CSwitchBetweenAIModesAction.h"
+#include "game/UnkTurnQuery.h"
 #include "game_s2/UnkParams.h"
 #include "types.h"
 
@@ -31,32 +31,6 @@ struct UnkChozoCommanderAI_43b694 {
     }
 };
 static_assert(__builtin_offsetof(UnkChozoCommanderAI_43b694, field_0x15f00) == 0x15f00, "");
-
-struct UnkTurnQuery_43b694 {
-    void** vtable;
-    CVector3D field_0x8;
-    u8 field_0x14;
-    u8 pad_0x15[7];
-    u8 field_0x1c;
-    u8 pad_0x1d[3];
-    u64 field_0x20;
-    u64 field_0x28;
-    u8 field_0x30;
-    u8 pad_0x31[3];
-    u32 field_0x34;
-
-    // Fills the query to turn the actor the way `dir` points.
-    void Set(const CVector3D& dir) {
-        vtable = g_unk_7101a24b58 + 2;
-        field_0x1c = 0;
-        field_0x34 = 0;
-        field_0x20 = 0;
-        field_0x28 = 0;
-        field_0x30 = 0;
-        field_0x8 = dir;
-        field_0x14 = 1;
-    }
-};
 
 inline const base::math::Matrix44* Transform(UnkActor* actor) {
     return reinterpret_cast<const base::math::Matrix44*>(actor->field_0x38);
@@ -121,7 +95,7 @@ struct UnkTriComboAttack_43b694 {
     }
 
     // Turns the owner toward the target when it faces away from it; false when there is nothing to do.
-    bool TurnToward(UnkActor* target, void* life, UnkTurnQuery_43b694& query) {
+    bool TurnToward(UnkActor* target, void* life, UnkTurnQuery& query) {
         CVector3D targetPos = Position(target);
         CVector3D pos = Position(owner);
         if (fn_7101161088(life))
@@ -136,7 +110,7 @@ struct UnkTriComboAttack_43b694 {
 };
 
 void fn_710043b694(UnkTriComboAttack_43b694* self) {
-    UnkTurnQuery_43b694 query;
+    UnkTurnQuery query;
     base::reflection::UnkReflTypeIdArg mode;
     base::reflection::UnkReflTypeIdArg mask;
     UnkActor* target = fn_7100d7c990(self->owner);

@@ -7,6 +7,7 @@
 #include "game/CAIManager/CTunableAIManager.h"
 #include "game/CEmmySancAIComponent.h"
 #include "game/UnkActor.h"
+#include "game/UnkBox3.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkLuaStrData.h"
 #include "game/UnkManager_71726af468.h"
@@ -17,18 +18,13 @@
 using base::global::CStrId;
 using base::math::CVector3D;
 
-struct UnkBox_l4ffc38 {
-    CVector3D min;
-    CVector3D max;
-};
-
 struct UnkShape_l4ffc38 {
     virtual void vf_0x0();
     virtual void vf_0x8();
     virtual void vf_0x10();
     virtual void vf_0x18();
     virtual void vf_0x20();
-    virtual UnkBox_l4ffc38 vf_0x28(void* data);
+    virtual UnkBox3 vf_0x28(void* data);
 
     u8 field_0x8[8];
 };
@@ -84,7 +80,7 @@ void fn_71004ffc38(char* self, void* a, void* b) {
     UnkShape_l4ffc38* shape = tracker->shape;
     if (!shape)
         return;
-    UnkBox_l4ffc38 box = shape->vf_0x28(shape->field_0x8);
+    UnkBox3 box = shape->vf_0x28(shape->field_0x8);
     const UnkActor* pos = comp->owner;
     if (pos->field_0x44 >= box.min.x && pos->field_0x44 <= box.max.x &&
         pos->field_0x54 >= box.min.y && pos->field_0x54 <= box.max.y &&

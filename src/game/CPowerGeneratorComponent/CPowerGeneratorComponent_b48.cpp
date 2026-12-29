@@ -8,20 +8,16 @@
 #include "game/CBlackboard.h"
 #include "game/CPowerGeneratorComponent.h"
 #include "game/CScenario.h"
+#include "game/UnkGameBlackboard.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTUProperty.h"
 #include "types.h"
 
 using base::global::CStrId;
 
-struct UnkPowerGeneratorValue_b48 {
-    CStrId id;
-    u64 field_0x8;
-};
-
 struct UnkPowerGenerator_b48 {
     u8 pad_0x0[0x90];
-    UnkPowerGeneratorValue_b48* values;
+    CGameBBPropID* values;
     u64* keys;
     u32 count;
     u8 pad_0xa4[0x138 - 0xa4];
@@ -45,7 +41,7 @@ void CPowerGeneratorComponent_LoadUsedFromBlackboard(UnkPowerGenerator_b48* self
                 break;
         }
     }
-    UnkPowerGeneratorValue_b48* values = self->values;
+    CGameBBPropID* values = self->values;
     if (CBlackboard::CSection* section = fn_7101047270(blackboard, section_id))
         fn_710006d11c(section, &values[index].id, &self->used);
 }

@@ -7,6 +7,7 @@
 #include "game/UnkActor.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkManager_71726af468.h"
+#include "game/UnkSoldierList.h"
 #include "game/UnkTU2702.h"
 #include "types.h"
 
@@ -51,23 +52,10 @@ struct UnkRobotSoldierAI_l473450 {
 };
 static_assert(__builtin_offsetof(UnkRobotSoldierAI_l473450, field_0x27790) == 0x27790, "layout");
 
-struct UnkSoldierEntry_l473450 {
-    u8 pad_0x0[0x10];
-    UnkRobotSoldierAI_l473450* ai;
-};
-
-struct UnkSoldierList_l473450 {
-    UnkSoldierEntry_l473450** data;
-    u32 count;
-
-    UnkSoldierEntry_l473450** begin() { return data; }
-    UnkSoldierEntry_l473450** end() { return data + count; }
-};
-
 extern char g_unk_71726cca00[] __attribute__((visibility("hidden")));
 
-static inline UnkSoldierList_l473450* Soldiers_l473450() {
-    return reinterpret_cast<UnkSoldierList_l473450*>(
+static inline UnkSoldierList* Soldiers_l473450() {
+    return reinterpret_cast<UnkSoldierList*>(
         fn_7100de94cc(g_unk_7101d47310, reinterpret_cast<const u64*>(g_unk_71726cca00)));
 }
 
@@ -99,8 +87,8 @@ bool fn_7100473450(UnkRobotSoldierAI_l473450* self) {
     if (self->distance < 1.5f && self->history_count != 0 && self->last_attack->attack == self->cannon_shot)
         return false;
 
-    for (UnkSoldierEntry_l473450* entry : *Soldiers_l473450()) {
-        UnkRobotSoldierAI_l473450* other = entry ? entry->ai : nullptr;
+    for (UnkSoldierEntry* entry : *Soldiers_l473450()) {
+        UnkRobotSoldierAI_l473450* other = entry ? static_cast<UnkRobotSoldierAI_l473450*>(entry->ai) : nullptr;
         if (other == self)
             continue;
         if (other->TimerRunning() ||

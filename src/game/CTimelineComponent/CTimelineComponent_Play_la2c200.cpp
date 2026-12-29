@@ -7,7 +7,7 @@
 #include <utility>
 
 #include "base/UnkBlockArrayPool.h"
-#include "base/global/CRntVector.h"
+#include "base/global/CRntSmallDictionary.h"
 #include "base/global/timeline/TLayers.h"
 #include "game/CTimelineComponent.h"
 #include "game/UnkBoundFunction.h"
@@ -42,25 +42,7 @@ inline void __value_func<void(UnkTimelineTrack_ovb0089*)>::operator()(UnkTimelin
 using UnkTimelineTrackPtr_ovb0089 =
     std::unique_ptr<UnkTimelineTrack_ovb0089, std::function<void(UnkTimelineTrack_ovb0089*)>>;
 
-struct UnkTimelineTrackTable_ovb0089 {
-    UnkTimelineTrackPtr_ovb0089* values;
-    u64* keys;
-    u32 count;
-    u32 capacity;
-    u32 field_0x18;
-    u32 flags;
-    base::IAllocator* allocator;
-
-    void DestroyAll() {
-        if (values && count) {
-            u64 i = 0;
-            do {
-                values[i].~UnkTimelineTrackPtr_ovb0089();
-            } while (++i < count);
-        }
-    }
-};
-
+struct UnkTimelineTrackTable_ovb0089;
 void fn_7100a2d678(UnkTimelineTrackTable_ovb0089* self, u32 n);
 
 // What fn_710070dffc is given: the action, its mode, a blend time, a start, a variant index and a mask.
@@ -101,7 +83,7 @@ struct UnkTimelineComponent_la2c200 {
     void* skeleton;  // 0x30
     u8 pad_0x38[0x8];
     u8 field_0x40[0x28];
-    UnkTimelineTrackTable_ovb0089 tracks;  // 0x68
+    base::global::CRntSmallDictionary<u64, UnkTimelineTrackPtr_ovb0089> tracks;  // 0x68
 };
 static_assert(__builtin_offsetof(UnkTimelineComponent_la2c200, tracks) == 0x68, "layout");
 
@@ -110,7 +92,8 @@ static inline UnkBoneFilter_ovb0138* Filter_la2c200(UnkTimelineTrack_ovb0089* tr
 }
 
 // The track under `key`, or the end of the table.
-static inline UnkTimelineTrackPtr_ovb0089* FindTrack_la2c200(UnkTimelineTrackTable_ovb0089* table, const u64& key) {
+static inline UnkTimelineTrackPtr_ovb0089* FindTrack_la2c200(
+    base::global::CRntSmallDictionary<u64, UnkTimelineTrackPtr_ovb0089>* table, const u64& key) {
     const u64* slot = table->keys;
     for (u64 i = 0; i < table->count; ++i, ++slot) {
         if (key == *slot)
@@ -120,10 +103,11 @@ static inline UnkTimelineTrackPtr_ovb0089* FindTrack_la2c200(UnkTimelineTrackTab
 }
 
 // Adds `track` under `key` and returns where it went.
-static inline UnkTimelineTrackPtr_ovb0089* AddTrack_la2c200(UnkTimelineTrackTable_ovb0089* table, u64 key,
-                                                   UnkTimelineTrackPtr_ovb0089&& track) {
+static inline UnkTimelineTrackPtr_ovb0089* AddTrack_la2c200(
+    base::global::CRntSmallDictionary<u64, UnkTimelineTrackPtr_ovb0089>* table, u64 key,
+    UnkTimelineTrackPtr_ovb0089&& track) {
     if (table->count == table->capacity)
-        fn_7100a2d678(table, table->count + table->field_0x18);
+        fn_7100a2d678(reinterpret_cast<UnkTimelineTrackTable_ovb0089*>(table), table->count + table->step);
     table->keys[table->count] = key;
     new (&table->values[table->count]) UnkTimelineTrackPtr_ovb0089(std::move(track));
     u32 n = ++table->count;
@@ -158,7 +142,7 @@ void fn_7100a2c200(UnkTimelineComponent* component, void* entry, __attribute__((
     auto* action = static_cast<UnkAction_la2c200*>(entry);
     if (!action)
         return;
-    UnkTimelineTrackTable_ovb0089* table = &self->tracks;
+    auto* table = &self->tracks;
     UnkTimelineTrackPtr_ovb0089* it = FindTrack_la2c200(table, action->cls->hash);
     if (it == &table->values[table->count]) {
         UnkTimelineTrackPtr_ovb0089 track = MakeTrack_la2c200();

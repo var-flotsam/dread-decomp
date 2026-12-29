@@ -4,6 +4,7 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkUpdatedStateMachine.h"
 #include "base/global/CStrId.h"
+#include "base/global/StringPool.h"
 #include "base/math/CVector.h"
 #include "base/math/CVectorOps.h"
 #include "base/math/Matrix44.h"
@@ -129,12 +130,6 @@ struct alignas(8) UnkGrabEffectType_l509960 {
     u32 id;
 };
 
-struct UnkGrabEffectName_l509960 {
-    u8 unk_0x0[0x10];
-    char text[0x34];
-    u32 use_count;  // 0x44
-};
-
 static inline f32 Rate(UnkGrabActor_l509960* actor) {
     return fn_7100d7ce40(reinterpret_cast<UnkFactorEntity*>(actor));
 }
@@ -182,9 +177,9 @@ static inline void UpdateEffect(UnkGrabAttack_l509960* self) {
         if (!shown)
             return;
         UnkActorDefFactory* factory = g_unk_71726a0220;
-        UnkGrabEffectName_l509960* name = reinterpret_cast<UnkGrabEffectName_l509960*>(g_unk_71726de5b8.data);
-        ++name->use_count;
-        const char* path = name->text;
+        base::global::StringPoolEntry* name = g_unk_71726de5b8.data;
+        ++name->reads;
+        const char* path = reinterpret_cast<const char*>(&name->string);
         type.id = g_unk_7172a0ba48;
         self->effect = reinterpret_cast<UnkGrabEffect_l509960*>(fn_710119438c(
             factory, path, &g_unk_71726de5b8, reinterpret_cast<const UnkPowerUpLifeType_b52&>(type), nullptr));

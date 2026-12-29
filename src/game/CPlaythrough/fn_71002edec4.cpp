@@ -4,26 +4,17 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
+#include "game/UnkHolder_71002edacc.h"
 #include "game_s2/UnkOwnedList.h"
 #include "types.h"
 
-using base::global::CStrId;
 using base::global::StringPool;
 
-struct UnkNode_2edec4 {
-    u8 pad_0x0[0x8];
-    CStrId field_0x8;
-    u8 pad_0x10[0x20];
-    UnkOwned* field_0x30;
-};
+struct UnkHolder_2edec4;
 
-struct UnkHolder_2edec4 {
-    CStrId field_0x0;
-    UnkNode_2edec4* field_0x8;
-};
-
-void fn_71002edec4(UnkHolder_2edec4* self) {
-    UnkNode_2edec4* node = self->field_0x8;
+void fn_71002edec4(UnkHolder_2edec4* holder) {
+    auto* self = reinterpret_cast<UnkHolder_71002edacc*>(holder);
+    UnkNode_71002edacc* node = self->field_0x8;
     self->field_0x8 = nullptr;
     if (node) {
         UnkOwned* owned = node->field_0x30;

@@ -5,6 +5,7 @@
 
 #include "../UnkUnit2601/UnkUnit2601_VecCopy_b56.h"
 #include "base/global/CRntVector.h"
+#include "game/UnkRecord50Array.h"
 #include "types.h"
 
 struct UnkRecord50_lffd210 {
@@ -19,15 +20,9 @@ struct UnkRecord50_lffd210 {
 };
 static_assert(sizeof(UnkRecord50_lffd210) == 0x50);
 
-struct UnkRecord50Array_lffd210 {
-    UnkRecord50_lffd210* data;
-    u32 count;
-    u32 capacity;
-    u32 step;
-    bool autoGrow;
-};
+struct UnkRecord50Array_lffd210;  // a UnkRecord50Array
 
-static inline void Grow_lffd210(UnkRecord50Array_lffd210* self, u32 index) {
+static inline void Grow_lffd210(UnkRecord50Array<UnkRecord50_lffd210>* self, u32 index) {
     u32 capacity = self->capacity;
     if (capacity <= index && self->step != 0)
         capacity = (index / self->step + 1) * self->step;
@@ -39,7 +34,8 @@ static inline void Grow_lffd210(UnkRecord50Array_lffd210* self, u32 index) {
     self->count = n;
 }
 
-void fn_7100ffd210(UnkRecord50Array_lffd210* self, const u32* index, UnkRecord50_lffd210* value) {
+void fn_7100ffd210(UnkRecord50Array_lffd210* array, const u32* index, UnkRecord50_lffd210* value) {
+    auto* self = reinterpret_cast<UnkRecord50Array<UnkRecord50_lffd210>*>(array);
     u32 i = *index;
     if (self->autoGrow && self->count <= i)
         Grow_lffd210(self, i);

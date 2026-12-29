@@ -6,6 +6,7 @@
 #include "base/global/CRntSmallDictionary.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
+#include "base/snd/SoundSlot.h"
 #include "base/snd/UnkSound.h"
 #include "game/UnkGuiDisplayObject.h"
 #include "game/UnkGuiRoot.h"
@@ -86,17 +87,13 @@ struct UnkMapRegion_lb29784 {
 static_assert(sizeof(UnkMapRegion_lb29784) == 0x58, "UnkMapRegion_lb29784 size");
 
 // A handle on a sound: the reference and the serial it was taken with.
-struct UnkMapSoundRef_lb29784 {
-    UnkSound* sound;
-    s64 serial;
-};
 struct UnkMapSoundHandle_lb29784 {
-    UnkMapSoundRef_lb29784* ref;
+    base::snd::SoundSlot* ref;
     s64 serial;
 
     UnkSound* Get() const {
         if (ref && ref->serial == serial && serial != -1)
-            return ref->sound;
+            return ref->object;
         return nullptr;
     }
     void FadeOut() const {

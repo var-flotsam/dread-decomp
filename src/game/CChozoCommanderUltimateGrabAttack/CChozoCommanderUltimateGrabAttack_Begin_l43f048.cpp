@@ -9,12 +9,12 @@
 #include "base/reflection/CClass.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
-#include "game/CAbilityGhostAura.h"
 #include "game/CActorComponent.h"
-#include "game/CAnimationComponent.h"
 #include "game/CEnemyMovement.h"
 #include "game/CGrabComponent.h"
+#include "game/UnkAnimationLink.h"
 #include "game/UnkEffectParams_b0117.h"
+#include "game/UnkEntryMovement.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTU2553.h"
 #include "game/UnkTU54.h"
@@ -110,37 +110,6 @@ struct UnkGrabComponent_l43f048 {
     ReflectedObject* char_class;  // 0x10
 };
 
-// A callback registered with an animation, which it refers to weakly.
-struct UnkGrabAnimationLink_l43f048 {
-    u8 pad_0x0[0x8];
-    void* object;                   // 0x8
-    u32 (*function)(char*, char*);  // 0x10
-    UnkWeakRef ref;                 // 0x18
-
-    void Disconnect() {
-        if (WeakHandle* handle = ref.handle) {
-            if (UnkWeakTarget* target = handle->target)
-                fn_710117b3f0(target, this);
-            ResetRef(&ref.handle);
-        }
-    }
-
-    void Connect(UnkWeakTarget* target) {
-        fn_7100316018(target, &ref);
-        fn_710117b3e8(ref.handle ? ref.handle->target : nullptr, this);
-    }
-};
-
-// What the actor's +0x1f8 component is asked for and given back.
-struct UnkGrabTracker_l43f048 {
-    void** vtable;
-
-    void* vf_0x2a8() { return reinterpret_cast<void* (*)(UnkGrabTracker_l43f048*)>(vtable[0x2a8 / 8])(this); }
-    void vf_0x2b0(void* entry) {
-        reinterpret_cast<void (*)(UnkGrabTracker_l43f048*, void*)>(vtable[0x2b0 / 8])(this, entry);
-    }
-};
-
 struct UnkGrabPlayerPart_l43f048 {
     void** vtable;
 
@@ -160,8 +129,8 @@ struct UnkGrabActor_l43f048 {
     u8 pad_0x8[0x30];
     Transform xform;  // 0x38
     u8 pad_0x94[0x1f0 - 0x94];
-    ReflectedObject* movement;        // 0x1f0
-    UnkGrabTracker_l43f048* tracker;  // 0x1f8
+    ReflectedObject* movement;  // 0x1f0
+    UnkEntryMovement* tracker;  // 0x1f8
     u8 pad_0x200[0x210 - 0x200];
     void* field_0x210;
     UnkEffectSink* effects;    // 0x218
@@ -209,8 +178,8 @@ struct UnkUltimateGrab_l43f048 {
     u8 pad_0x0[0x8];
     UnkGrabActor_l43f048* owner;  // 0x8
     u8 pad_0x10[0x48 - 0x10];
-    UnkGrabAnimationLink_l43f048 owner_link;   // 0x48
-    UnkGrabAnimationLink_l43f048 player_link;  // 0x68
+    UnkAnimationLink owner_link;   // 0x48
+    UnkAnimationLink player_link;  // 0x68
     u8 pad_0x88[0x690 - 0x88];
     UnkGrabPoints_l43f048 points;  // 0x690
 
@@ -275,7 +244,7 @@ void fn_710043f048(UnkUltimateGrab_l43f048* self, u32, f32 distance, bool snap) 
     if (held && held->field_0x210 && held->field_0x2e0)
         held->field_0x2e0->vf_0x180();
     fn_7100df31b8(g_unk_7101d47310, true, true, 1, CStrId::Empty(), true);
-    if (UnkGrabTracker_l43f048* tracker = self->owner->tracker) {
+    if (UnkEntryMovement* tracker = self->owner->tracker) {
         if (void* entry = tracker->vf_0x2a8())
             self->owner->tracker->vf_0x2b0(entry);
     }
@@ -322,10 +291,9 @@ void fn_710043f048(UnkUltimateGrab_l43f048* self, u32, f32 distance, bool snap) 
     self->owner->SetAngle(fn_7100076acc(reinterpret_cast<const Transform*>(&frame)));
 
     if (UnkWeakTarget* animation = self->owner->animation) {
-        self->owner_link.object = self;
-        self->owner_link.function = fn_7100443144;
-        self->owner_link.Disconnect();
-        self->owner_link.Connect(animation);
+        self->owner_link.context = self;
+        self->owner_link.callback = reinterpret_cast<void (*)()>(fn_7100443144);
+        self->owner_link.Attach(animation);
     }
     fn_7100d7c828(reinterpret_cast<UnkActor*>(self->owner), &g_unk_7101a362a8, false);
 
@@ -338,10 +306,9 @@ void fn_710043f048(UnkUltimateGrab_l43f048* self, u32, f32 distance, bool snap) 
     player->vf_0xd0(self->points.target_hold, true);
     player->vf_0xd8(AngleOf_l43f048(self->points.back), true);
     if (UnkWeakTarget* animation = player->animation) {
-        self->player_link.object = self;
-        self->player_link.function = fn_710044315c;
-        self->player_link.Disconnect();
-        self->player_link.Connect(animation);
+        self->player_link.context = self;
+        self->player_link.callback = reinterpret_cast<void (*)()>(fn_710044315c);
+        self->player_link.Attach(animation);
     }
     if (player->field_0x280)
         fn_7101156fe8(player->field_0x280);

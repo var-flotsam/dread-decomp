@@ -16,6 +16,7 @@
 #include "game/UnkBaseTriggerActor.h"
 #include "game/UnkBaseTriggerCollider.h"
 #include "game/UnkBaseTriggerRef.h"
+#include "game/UnkBaseTriggerWeakRecord.h"
 #include "game/UnkBroadphaseObject.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTU2506.h"
@@ -199,19 +200,6 @@ bool fn_7100a47e00(UnkBaseTriggerBounds* self, const UnkTriggerPoint* point) {
         return false;
     return true;
 }
-
-// A weak reference and three words after it (the same record as CTriggerComponent's, in
-// src/game/CTriggerComponent/CTriggerComponent_WeakRecord_ovb0067.cpp).
-struct UnkBaseTriggerWeakRecord {
-    WeakHandle* handle;
-    u32 field_0x8;
-    u32 field_0xc;
-    u32 field_0x10;
-
-    // The copy-assignment, out of line (fn_7100a495e4): the handle of the other's target is taken
-    // (created on first use) unless both are the same record.
-    UnkBaseTriggerWeakRecord& operator=(const UnkBaseTriggerWeakRecord& other) asm("fn_7100a495e4");
-};
 
 UnkBaseTriggerWeakRecord& UnkBaseTriggerWeakRecord::operator=(const UnkBaseTriggerWeakRecord& other) {
     if (this != &other)

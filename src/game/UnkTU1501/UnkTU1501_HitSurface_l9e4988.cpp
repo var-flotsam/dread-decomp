@@ -10,6 +10,7 @@
 #include "game/CCharacterMovement.h"
 #include "game/CSamusGrappleMovementState.h"
 #include "game/UnkAnimationComponent.h"
+#include "game/UnkBox3.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTU2508.h"
 #include "game/UnkTU2553.h"
@@ -106,17 +107,13 @@ struct UnkSurface_l9e4988 {
     UnkSurface_l9e4988(const UnkSurface_l9e4988& other);
 };
 
-struct UnkBounds_l9e4988 {
-    CVector3D min;
-    CVector3D max;
-};
 struct UnkCollisionShape_l9e4988 {
     virtual void vf_0x0();
     virtual void vf_0x8();
     virtual void vf_0x10();
     virtual void vf_0x18();
     virtual void vf_0x20();
-    virtual UnkBounds_l9e4988 GetBounds(const void* transform);  // vf_0x28
+    virtual UnkBox3 GetBounds(const void* transform);  // vf_0x28
     u8 transform[0x40];  // 0x8
 };
 struct UnkCollider_l9e4988 {
@@ -218,7 +215,7 @@ static inline f32 Gravity(const UnkMovement_l9e4988* self) {
 }
 
 // The middle of a box placed at a position.
-static inline CVector2D Centre(const UnkBounds_l9e4988& box, const CVector3D& at) {
+static inline CVector2D Centre(const UnkBox3& box, const CVector3D& at) {
     CVector2D flat;
     fn_710007b430(&flat, &at);
     const CVector2D middle = {(box.min.x + box.max.x) * 0.5f, (box.min.y + box.max.y) * 0.5f};
@@ -268,7 +265,7 @@ bool fn_71009e4988(UnkMovement_l9e4988* self, UnkHit_l9e4988* hit, UnkHitGroup_l
     }
 
     f32 into = Max0(Dot(state->velocity, hit->normal));
-    UnkBounds_l9e4988 bounds = shape->GetBounds(shape->transform);
+    UnkBox3 bounds = shape->GetBounds(shape->transform);
     CVector2D centre = Centre(bounds, state->position);
     CVector2D half = {(bounds.max.x - bounds.min.x) * 0.5f, (bounds.max.y - bounds.min.y) * 0.5f};
 

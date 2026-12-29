@@ -6,7 +6,6 @@
 #include "base/UnkNamedRegistry.h"
 #include "base/UnkStrIdPathPair.h"
 #include "base/UnkStrPair.h"
-#include "base/UnkVtableList.h"
 #include "base/file/CThreadSafeDevice.h"
 #include "base/global/CRntString.h"
 #include "base/global/CRntVector.h"
@@ -14,7 +13,7 @@
 #include "base/global/StringPoolInternals.h"
 #include "game/CBlackboard.h"
 #include "game/CBossAIComponent.h"
-#include "game/CGameManager/CTunableGameManager.h"
+#include "game/UnkClearedPtrList.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkGameManagerIdTable.h"
 #include "game/UnkPtrList.h"
@@ -61,20 +60,14 @@ static_assert(__builtin_offsetof(UnkGameManagerSave_ldff1a8, field_0x7f0) == 0x7
 static_assert(__builtin_offsetof(UnkGameManagerSave_ldff1a8, field_0xd40) == 0xd40, "layout");
 
 // The load request (src/game/UnkScenarioLoadRequest.cpp) and its entries.
-struct UnkRequestList : base::UnkVtableList<UnkPtrListNode> {
-    ~UnkRequestList() {
-        vtable = reinterpret_cast<void**>(g_unk_7101aa9ac0 + 0x10);
-        Clear();
-    }
-};
 struct UnkScenarioLoadEntry {
-    CRntString scenario;         // 0x0
-    CRntString name;             // 0x30
-    CRntString project;          // 0x60
-    CRntString s2;               // 0x90
-    CRntString s3;               // 0xc0
-    UnkRequestList blackboards;  // 0xf0
-    CRntString c;                // 0x120
+    CRntString scenario;            // 0x0
+    CRntString name;                // 0x30
+    CRntString project;             // 0x60
+    CRntString s2;                  // 0x90
+    CRntString s3;                  // 0xc0
+    UnkClearedPtrList blackboards;  // 0xf0
+    CRntString c;                   // 0x120
     u8 unk_0x150[0x88];
     CRntString field_0x1d8;
 

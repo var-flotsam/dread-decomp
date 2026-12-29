@@ -8,12 +8,11 @@
 #include "base/math/Vector3.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
-#include "game/CAbilityGhostAura.h"
-#include "game/CAnimationComponent.h"
 #include "game/CAutsharpAIComponent.h"
 #include "game/CCharacterMovement.h"
 #include "game/CEnemyMovement.h"
 #include "game/UnkActor.h"
+#include "game/UnkAnimationLink.h"
 #include "game/UnkKraidCreatureVec.h"
 #include "game/UnkTU2523.h"
 #include "game/behaviortree/CHyperDashAttackAction.h"
@@ -53,29 +52,6 @@ struct UnkDashCommander_l44a790 {
     }
 };
 
-// A listener on an animation: the callback with its context, and the weak handle of what it listens to.
-struct UnkDashLink_l44a790 {
-    u8 pad_0x0[0x8];
-    void* context;
-    void (*callback)();
-    UnkWeakRef ref;  // 0x18
-
-    void Detach() {
-        if (WeakHandle* h = ref.handle) {
-            if (UnkWeakTarget* target = h->target)
-                fn_710117b3f0(target, this);
-            ResetRef(&ref.handle);
-        }
-    }
-    void Attach(UnkWeakTarget* animation) {
-        Detach();
-        if (animation) {
-            fn_7100316018(animation, &ref);
-            fn_710117b3e8(ref.handle ? ref.handle->target : nullptr, this);
-        }
-    }
-};
-
 struct UnkHyperDashAction_l44a790 {
     u8 pad_0x0[0x18];
     UnkActor* owner;  // 0x18
@@ -84,7 +60,7 @@ struct UnkHyperDashAction_l44a790 {
     u8 pad_0x70[0x80 - 0x70];
     s32 side;  // 0x80
     u8 pad_0x84[4];
-    UnkDashLink_l44a790 link;  // 0x88
+    UnkAnimationLink link;  // 0x88
     f32 low;   // 0xa8
     f32 high;  // 0xac
 };

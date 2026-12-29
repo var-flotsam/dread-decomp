@@ -14,7 +14,6 @@
 #include "game/UnkClearedArray.h"
 #include "game/UnkIdPairCopy.h"
 #include "game/UnkRecord118.h"
-#include "game/UnkRefSlot_b49a3.h"
 #include "game/UnkReleasedStrIdRecords.h"
 #include "game/UnkTU2563.h"
 #include "game/UnkTU2566.h"
@@ -23,51 +22,6 @@
 #include "types.h"
 
 using namespace base::global;
-
-struct UnkIdRef_241948 {
-    UnkReleasedStrId id;
-    UnkRefSlot_b49a3 ref;
-};
-
-struct UnkIdRefVariant_241948 {
-    UnkIdRef_241948 id_ref;
-    s32 state;
-
-    void Reset() {
-        switch (state) {
-        case 1:
-            id_ref.~UnkIdRef_241948();
-            state = 0;
-            break;
-        case 2:
-            state = 0;
-            break;
-        }
-    }
-};
-
-struct UnkVariantHolder_241948 {
-    u64 field_0x0;
-    UnkIdRefVariant_241948 variant;
-};
-
-// Copy-assignment of a polymorphic record: a value, a string id and 0x1c plain bytes (copied as
-// one block).
-struct UnkIdBlockRecord_241948 {
-    void* vtable;
-    u32 field_0x8;
-    CStrId id;
-    u8 data[0x1c];
-
-    UnkIdBlockRecord_241948& operator=(const UnkIdBlockRecord_241948& other) {
-        if (this != &other) {
-            field_0x8 = other.field_0x8;
-            id = other.id;
-            __builtin_memcpy(data, other.data, sizeof(data));
-        }
-        return *this;
-    }
-};
 
 // Releases the old id, then takes the other's (leaving it empty).
 static inline void MoveAssign(UnkReleasedStrId* self, UnkReleasedStrId* other) {

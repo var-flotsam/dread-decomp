@@ -14,6 +14,7 @@
 #include "game/UnkActor.h"
 #include "game/UnkCameraCtrl.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkGrabLife_l4411.h"
 #include "game/UnkTU1370.h"
 #include "game/UnkTU2523.h"
 #include "game/UnkTU2553.h"
@@ -55,24 +56,13 @@ struct UnkKiGrabRequest_l430aa0 {
 };
 static_assert(sizeof(UnkKiGrabRequest_l430aa0) == 0x100, "request layout");
 
-struct UnkKiGrabLife_l430aa0 {
-    void** vtable;
-    u8 pad_0x8[0x4c];
-    f32 life;  // 0x54
-    u8 pad_0x58[0x4];
-    bool guarded;  // 0x5c
-
-    void vf_0x168(f32 value, bool flag) {
-        reinterpret_cast<void (*)(UnkKiGrabLife_l430aa0*, f32, bool)>(vtable[0x168 / 8])(this, value, flag);
-    }
-    void vf_0x180(bool a, bool b) {
-        reinterpret_cast<void (*)(UnkKiGrabLife_l430aa0*, bool, bool)>(vtable[0x180 / 8])(this, a, b);
-    }
-};
+static inline void CallSlot0x180(UnkGrabLife_l4411* life, bool a, bool b) {
+    reinterpret_cast<void (*)(UnkGrabLife_l4411*, bool, bool)>(life->vtable[0x180 / 8])(life, a, b);
+}
 
 struct UnkKiGrabBody_l430aa0 {
     u8 pad_0x0[0x1c0];
-    UnkKiGrabLife_l430aa0* life;  // 0x1c0
+    UnkGrabLife_l4411* life;  // 0x1c0
 };
 
 struct UnkKiGrabAttack_l430aa0 {
@@ -97,7 +87,7 @@ void fn_7100430aa0(UnkKiGrabAttack_l430aa0* self) {
             fn_71004546b4(reinterpret_cast<UnkKiGrabAI_l430aa0*>(ai));
     } else {
         auto* target = reinterpret_cast<UnkKiGrabBody_l430aa0*>(fn_7100d7c990(self->owner));
-        if (UnkKiGrabLife_l430aa0* life = target->life) {
+        if (UnkGrabLife_l4411* life = target->life) {
             UnkKiGrabRequest_l430aa0 request;
             request.field_0x21 = true;
             request.Id() = g_unk_71726c7df0;
@@ -107,12 +97,12 @@ void fn_7100430aa0(UnkKiGrabAttack_l430aa0* self) {
             f32 left = request.left;
             auto* player = reinterpret_cast<UnkKiGrabBody_l430aa0*>(fn_7100dec788(g_unk_7101d47310));
             if (player && player->life && !player->life->guarded) {
-                UnkKiGrabLife_l430aa0* player_life = player->life;
+                UnkGrabLife_l4411* player_life = player->life;
                 if (!(player_life->life <= left)) {
                     player_life->vf_0x168(player_life->life - left, true);
                 } else {
                     self->ended = true;
-                    player_life->vf_0x180(true, false);
+                    CallSlot0x180(player_life, true, false);
                 }
             }
         }

@@ -14,6 +14,7 @@
 #include "game/UnkTU1141.h"
 #include "game/UnkTU1728.h"
 #include "game/UnkTU39.h"
+#include "game/UnkUnit1134Listener.h"
 #include "types.h"
 
 using base::global::CStrId;
@@ -22,19 +23,6 @@ struct UnkPlayer_b42;
 struct UnkAnimTiming;
 struct UnkTimeline;
 struct UnkMotionTracks;
-
-struct UnkOwner_b257a {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10();
-    virtual void vf_0x18();
-    virtual void vf_0x20();
-    virtual void vf_0x28();
-    virtual void vf_0x30();
-    virtual void vf_0x38();
-    virtual void vf_0x40();
-    virtual void vf_0x48();
-};
 
 struct UnkStruct_71007142e8_ovb0257 {
     f32 m[12];
@@ -84,7 +72,7 @@ struct UnkTU1134_b257a {
     void** vtable;
     u64 field_0x8;
     UnkTrackListener_b257a* field_0x10;
-    UnkOwner_b257a* field_0x18;
+    UnkUnit1134Listener* field_0x18;
     u64 field_0x20;
     UnkTrackPlayer_b257a* field_0x28;
     CStrId field_0x30;

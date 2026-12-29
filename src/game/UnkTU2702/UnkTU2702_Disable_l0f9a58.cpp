@@ -4,7 +4,7 @@
 // at +0x18a8.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../game_s2/UnkSpitSend.h"
-#include "base/UnkEmptyDtorElem.h"
+#include "base/UnkIdKindKey.h"
 #include "base/global/CName.h"
 #include "base/global/CRntVector.h"
 #include "game/CActorComponent.h"
@@ -42,12 +42,6 @@ static inline UnkManager_71726af468* AIManager() {
     return g_unk_71726af468;
 }
 
-// A 4-byte element whose out-of-line destructor is empty.
-struct UnkStateKey_l0f9a58 {
-    u32 value;
-    ~UnkStateKey_l0f9a58() { fn_71002874dc(this); }
-};
-
 // The target state at +0x68 (the object fn_7100119f98 enables, game/UnkTU108.h).
 struct UnkTargetState_l0f9a58 {
     u8 pad_0x0[0x8];
@@ -59,7 +53,7 @@ struct UnkTargetState_l0f9a58 {
     u8 pad_0x2e[0x22];
     u32 field_0x50;
     u8 pad_0x54[0x1c];
-    UnkStateKey_l0f9a58* keys;  // 0x70
+    UnkIdKindKey* keys;         // 0x70
     u32 key_count;              // 0x78
     u8 pad_0x7c[0x1c];
     u32 field_0x98;
@@ -71,7 +65,7 @@ struct UnkTargetState_l0f9a58 {
         field_0x28 = 0;
         field_0x50 = 0;
         for (u64 i = 0; i < key_count; ++i)
-            keys[i].~UnkStateKey_l0f9a58();
+            keys[i].~UnkIdKindKey();
         key_count = 0;
         field_0x98 = 0;
         fn_7100119f98(reinterpret_cast<UnkTileOutline*>(this), false);

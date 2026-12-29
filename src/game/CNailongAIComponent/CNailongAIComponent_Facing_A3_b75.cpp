@@ -2,22 +2,17 @@
 // (swapped by the sign of the movement object's (+0x1f0) vector, past +-0.001).
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CAnimationComponent.h"
+#include "game/UnkKraidCreatureVec.h"
 #include "types.h"
 #include "game/UnkShakernautId.h"
 
 // As src/game/CShakernautAIComponent/CShakernautAIComponent_Flip_b53.cpp declares them.
 struct UnkShakernautCtrl_b53;
 
-// Returned in memory: the type is not trivially copyable.
-struct UnkNailongVec_A3_b75 {
-    f32 x, y, z;
-    UnkNailongVec_A3_b75(const UnkNailongVec_A3_b75& o) : x(o.x), y(o.y), z(o.z) {}
-};
-
 struct UnkNailongMover_A3_b75 {
     void** vtable;
-    UnkNailongVec_A3_b75 Get() {
-        using Fn = UnkNailongVec_A3_b75 (*)(UnkNailongMover_A3_b75*);
+    UnkKraidCreatureVec Get() {
+        using Fn = UnkKraidCreatureVec (*)(UnkNailongMover_A3_b75*);
         return reinterpret_cast<Fn>(vtable[0x210 / 8])(this);
     }
 };
@@ -49,7 +44,7 @@ start:
         return;
     f32 x;
     {
-        UnkNailongVec_A3_b75 v = mover->Get();
+        UnkKraidCreatureVec v = mover->Get();
         x = v.x;
     }
     goto compare;

@@ -4,29 +4,20 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
-#include "base/ErasedValueVector.h"
 #include "base/CountedRef.h"
 #include "base/global/CStrId.h"
 #include "game/CBeamBoxComponent.h"
 #include "game/CCentralUnitAIComponent.h"
-#include "game/UnkTU341.h"
+#include "game/UnkCallbackSetGrow.h"
 #include "types.h"
 
 using base::global::StringPoolEntry;
 
-struct UnkBeamSetBase_l8a84e4 {
-    char* vtable;
-    OwnedErasedValueVector path;
-    u32 field_0x30;
-
-    UnkBeamSetBase_l8a84e4() : vtable(reinterpret_cast<char*>(g_unk_7101a20998) + 0x10), field_0x30(0) {}
-};
-
-struct UnkBeamSet_l8a84e4 : UnkBeamSetBase_l8a84e4 {
+struct UnkBeamSet_l8a84e4 : UnkGrownSetBase {
     base::CountedRef owner;
 
     UnkBeamSet_l8a84e4() {
-        vtable = reinterpret_cast<char*>(g_unk_7101a33fa0) + 0x10;
+        vtable = &g_unk_7101a33fa0[2];
         owner.ptr = nullptr;
     }
 };

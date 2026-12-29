@@ -9,6 +9,7 @@
 #include "game/GUI/CButton.h"
 #include "game/GUI/CDisplayObjectContainer.h"
 #include "game/GUI/CSprite.h"
+#include "game/UnkFadeColor.h"
 #include "game/UnkGameManagerIdTable.h"
 #include "game/UnkGuiDisplayObject.h"
 #include "game/UnkGuiEvent.h"
@@ -18,11 +19,6 @@
 #include "types.h"
 
 using base::global::CStrId;
-
-struct UnkButtonColor_l1bfd28 {
-    f32 r, g, b, a;
-    UnkButtonColor_l1bfd28(f32 r_, f32 g_, f32 b_, f32 a_) : r(r_), g(g_), b(b_), a(a_) {}
-};
 
 struct UnkButtonSprite_l1bfd28 {
     u8 pad_0x0[0xac];
@@ -51,7 +47,7 @@ struct UnkGuiButton_l1bfd28 : UnkGuiDisplayObjectContainer {
         if (bDebugBehaviour) {
             UnkGuiDisplayObject* s = sprite;
             alpha = reinterpret_cast<UnkButtonSprite_l1bfd28*>(s)->alpha;
-            UnkButtonColor_l1bfd28 color(0.4f, 0.4f, 0.4f, alpha);
+            UnkFadeColor color(0.4f, 0.4f, 0.4f, alpha);
             unk_gui::fn_71011cfc24(s, reinterpret_cast<const unk_gui::UnkColor&>(color), true);
             fn_71011f9878(sprite);
         } else if (show_background_on_focus) {

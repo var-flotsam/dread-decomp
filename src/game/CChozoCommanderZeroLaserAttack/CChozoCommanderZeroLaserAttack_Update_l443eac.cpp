@@ -13,6 +13,7 @@
 #include "game/UnkCollisionRecord.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkGameManagerIdTable.h"
+#include "game/UnkGunView.h"
 #include "game/UnkSwitchObject.h"
 #include "game/UnkTU1730.h"
 #include "game_s2/UnkChozoCommanderAttack.h"
@@ -48,12 +49,6 @@ struct UnkZeroLaserAttack_l443eac : UnkChozoCommanderAttack {
 };
 static_assert(__builtin_offsetof(UnkZeroLaserAttack_l443eac, state) == 0x90, "layout");
 
-struct UnkZeroLaserGun_l443eac : base::reflection::ReflectedObject {
-    bool vf_0x60() {
-        return reinterpret_cast<bool (*)(UnkZeroLaserGun_l443eac*)>((*reinterpret_cast<void***>(this))[0x60 / 8])(this);
-    }
-};
-
 struct UnkZeroLaserPlayer_l443eac {
     u8 pad_0x0[0x2a8];
     UnkStruct_710083e9d4* guns;  // 0x2a8
@@ -78,7 +73,7 @@ static inline bool PowerBombActive() {
     auto* link = reinterpret_cast<UnkZeroLaserPlayerLink_l443eac*>(g_unk_7101d47310->field_0x29a0);
     if (!link || !link->player || !link->player->guns)
         return false;
-    auto* gun = reinterpret_cast<UnkZeroLaserGun_l443eac*>(fn_710083e9d4(link->player->guns, PowerBombId(), false));
+    auto* gun = reinterpret_cast<UnkGunView*>(fn_710083e9d4(link->player->guns, PowerBombId(), false));
     if (!gun || !fn_710009d50c(gun->refl_GetDynamicClass(), fn_71008556fc()))
         return false;
     return gun->vf_0x60();

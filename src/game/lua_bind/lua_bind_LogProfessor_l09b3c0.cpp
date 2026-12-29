@@ -5,7 +5,7 @@
 #include "base/UnkDestructors.h"
 #include "base/UnkVtableList.h"
 #include "base/file/nx/CDeviceNX.h"
-#include "base/global/CRntString.h"
+#include "base/file/nx/UnkStrList_l02e468.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "game/CChozoCommanderAIComponent.h"
@@ -13,7 +13,6 @@
 #include "game/UnkTU2677.h"
 #include "types.h"
 
-using base::global::CRntString;
 using base::global::CStrId;
 
 // The game manager's view holding the message log's callbacks.
@@ -24,14 +23,8 @@ struct UnkGameManagerMlog_l09b3c0 {
 
 namespace {
 
-// A node of the argument reader's string list: a string and the next node.
-struct UnkLuaNameNode_l09b3c0 {
-    CRntString text;
-    UnkLuaNameNode_l09b3c0* next;  // 0x30
-};
-
 // A list of strings filled by the argument reader's "S".
-struct UnkLuaNameList_l09b3c0 : base::UnkVtableList<UnkLuaNameNode_l09b3c0> {
+struct UnkLuaNameList_l09b3c0 : base::UnkVtableList<UnkStrNode_l02e468> {
     UnkLuaNameList_l09b3c0() {
         vtable = g_unk_7101a1a070 + 2;
         count = 0;
@@ -64,8 +57,8 @@ int fn_710109b3c0(lua_State* L) {
     UnkLuaNameList_l09b3c0 names;
     if (fn_71010c0270(L, "S", &names)) {
         UnkMlogMessage_l09b3c0 message = MlogMessage(CStrId("#MLOG_PROFESSOR_ENCOUNTER", true));
-        for (UnkLuaNameNode_l09b3c0* node = names.head; node; node = node->next) {
-            const char* text = node->text.data;
+        for (UnkStrNode_l02e468* node = names.head; node; node = node->next) {
+            const char* text = node->str.data;
             CStrId id(text ? text : g_empty_text, true);
             message.args.EmplaceBack(reinterpret_cast<base::UnkStrIdMember&&>(id));
         }

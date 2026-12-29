@@ -2,12 +2,13 @@
 // and attacks, last first, then CBossAIComponent's destructor (fn_71003ac388).
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkCloneHelpers.h"
-#include "game/CAbilityGhostAura.h"
 #include "game/CAttack.h"
 #include "game/CBossAIComponent.h"
 #include "game/CCentralUnitAIComponent.h"
 #include "game/CScorpiusMovingPoisonousGasAttack.h"
+#include "game/UnkAttackDtorBase.h"
 #include "game/UnkTU341.h"
+#include "game/UnkWeakListener.h"
 #include "game/navmesh/SNavMeshPath.h"
 #include "game_s2/WeakHandle.h"
 #include "types.h"
@@ -34,27 +35,6 @@ struct base::UnkPoolListTraits<UnkScorpiusNodes_l691600> {
 };
 using UnkScorpiusNodeList_l691600 = base::UnkPoolList<UnkScorpiusNodes_l691600, 0x8, 0x10>;
 
-// A listener that unregisters from its link's owner (fn_710117b3f0) on destruction.
-struct UnkScorpiusListener_l691600 {
-    void** vtable;
-    u8 pad_0x8[0x10];
-    WeakHandle* link;
-
-    ~UnkScorpiusListener_l691600() {
-        vtable = &g_unk_7101a22d48[2];
-        if (WeakHandle* l = link) {
-            bool held = true;
-            if (UnkWeakTarget* target = l->target) {
-                fn_710117b3f0(target, this);
-                l = link;
-                held = l != nullptr;
-            }
-            if (held && --l->ref_count == 0)
-                l->vf_0x10();
-        }
-    }
-};
-
 // A link in the navigation list and the two pointers that go with it.
 struct UnkScorpiusNav_l691600 {
     void* list;
@@ -71,21 +51,15 @@ struct UnkScorpiusNav_l691600 {
     }
 };
 
-// CAttack's part, destroyed out of line.
-struct UnkScorpiusAttack_l691600 {
-    void** vtable;
-    ~UnkScorpiusAttack_l691600() { fn_71003606c0(this); }
-};
-
 // An attack with a listener.
-struct UnkScorpiusListeningAttack_l691600 : UnkScorpiusAttack_l691600 {
+struct UnkScorpiusListeningAttack_l691600 : UnkAttackDtorBase {
     u8 pad_0x8[0x30];
-    UnkScorpiusListener_l691600 listener;  // 0x38
+    UnkWeakListener listener;  // 0x38
 
     ~UnkScorpiusListeningAttack_l691600() { vtable = reinterpret_cast<void**>(g_unk_7101a60590 + 0x10); }
 };
 
-struct UnkScorpiusGasAttack_l691600 : UnkScorpiusAttack_l691600 {
+struct UnkScorpiusGasAttack_l691600 : UnkAttackDtorBase {
     u8 pad_0x8[0x30];
     WeakHandle* ref;  // 0x38
     u8 pad_0x40[0x28];
@@ -100,7 +74,7 @@ struct UnkScorpiusGasAttack_l691600 : UnkScorpiusAttack_l691600 {
 
 struct UnkScorpiusMovingGasAttack_l691600 : UnkScorpiusGasAttack_l691600 {
     u8 pad_0x68[0x10];
-    UnkScorpiusListener_l691600 listener;  // 0x78
+    UnkWeakListener listener;  // 0x78
 
     ~UnkScorpiusMovingGasAttack_l691600() { vtable = g_unk_7101a60790 + 2; }
 };

@@ -4,6 +4,7 @@
 // listens to the owner's animation component and its enemy movement, and refreshes the AI's ids.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../../game_s7/PropertyBagS7.h"
+#include "base/UnkTunableLine.h"
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/CClass.h"
@@ -22,7 +23,6 @@
 #include "game_s2/WeakHandle.h"
 #include "types.h"
 
-using base::global::CRntString;
 using base::global::CStrId;
 using base::reflection::ReflectedObject;
 
@@ -129,27 +129,6 @@ struct UnkEmmyChaseAction_l511be4 {
 static_assert(__builtin_offsetof(UnkEmmyChaseAction_l511be4, listener) == 0x60, "layout");
 static_assert(__builtin_offsetof(UnkEmmyChaseAction_l511be4, movement_callback) == 0x98, "layout");
 
-// A string with 0x100 bytes of inline storage.
-struct UnkInlineString_l511be4 {
-    u8 str[0x30];
-    char* storage_vtable;  // 0x30
-    u8 buffer[0x100];
-    u64 field_0x138;
-    u32 field_0x140;
-
-    CRntString* Str() { return reinterpret_cast<CRntString*>(str); }
-    UnkInlineString_l511be4() {
-        CRntString_InitWithAllocator(Str(), reinterpret_cast<base::IAllocator*>(&storage_vtable));
-        storage_vtable = reinterpret_cast<char*>(g_inline_string_256_allocator_vtable + 2);
-        field_0x138 = 0;
-        field_0x140 = 0;
-    }
-    ~UnkInlineString_l511be4() {
-        CRntString_Clear(Str());
-        CRntString_Destroy(Str());
-    }
-};
-
 // NON_MATCHING(functional): Operations differ from the original; behaves the same on every input tools/equiv_test.py --any-kind tried, with full coverage. Owes a match.
 void fn_7100511be4(UnkEmmyChaseAction_l511be4* self) {
     fn_710051dae0(reinterpret_cast<UnkPatrolBase_ovb0118*>(self));
@@ -180,7 +159,7 @@ void fn_7100511be4(UnkEmmyChaseAction_l511be4* self) {
     fn_710033187c(reinterpret_cast<PropertyBag*>(animation->field_0x80),
                                 g_unk_71726dec08, self->speed);
 
-    UnkInlineString_l511be4 chase_id;
+    UnkTunableLine chase_id;
     if (CBlackboard::CSection* section = fn_7101047270(&ai->blackboard, g_unk_71726b7cb8))
         fn_7100395c38(section, &g_unk_71726debd8, chase_id.Str());
     fn_710054b44c(ai);

@@ -1,6 +1,7 @@
 // GUI::CDisplayObject's unit (tools/tu_map.py, unit 2747): sets the reflected field a property bag's record is
 // named after (a bool, float, int or string id) from the record's value; true when the field took it.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "base/UnkCloneHelpers.h"
 #include "base/global/CRntFile.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/ReflectedAttributes.h"
@@ -48,12 +49,6 @@ struct UnkFieldTable_l1cd5dc {
     }
 };
 
-// A typed pointer: the object with its class, or a value with its type.
-struct UnkTyped_l1cd5dc {
-    const void* type;
-    void* ptr;
-};
-
 // A string id released with the count decremented and tested in one step (CStrId's releases take two).
 struct UnkTextId_l1cd5dc : StrIdBase {
     UnkTextId_l1cd5dc() : StrIdBase(BuiltOutOfLine()) {
@@ -99,8 +94,8 @@ static inline bool SeekTo_l1cd5dc(PropertyBag& bag, const u64& key, u32 kind) {
 template <class T>
 static inline bool SetField_l1cd5dc(UnkGuiDisplayObject* self, const u64& key, void* in) {
     auto* table = reinterpret_cast<UnkFieldTable_l1cd5dc*>(const_cast<base::reflection::CClass*>(self->GetClass()));
-    UnkTyped_l1cd5dc obj = {self->GetClass(), self};
-    UnkTyped_l1cd5dc value = {base::reflection::ValueType<T>(), in};
+    base::reflection::UnkTypedRef obj = {self->GetClass(), self};
+    base::reflection::UnkTypedRef value = {base::reflection::ValueType<T>(), in};
     if (UnkField_l1cd5dc* field = table->FindField(key))
         return SetReflectedFieldValue(reinterpret_cast<UnkReflField*>(field), reinterpret_cast<const UnkReflFieldObject*>(&obj),
                              reinterpret_cast<UnkReflValueArg*>(&value));

@@ -3,21 +3,12 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/CVector.h"
 #include "game/CComponent.h"
+#include "game/UnkEntityPositionWords.h"
 #include "types.h"
 
 struct UnkParent;
 
 using base::math::CVector3D;
-
-// The position words, as the original reads them (integer loads).
-struct UnkOmniOwner {
-    u8 pad_0x0[0x44];
-    u32 x;
-    u8 pad_0x48[0xc];
-    u32 y;
-    u8 pad_0x58[0xc];
-    u32 z;
-};
 
 static inline f32 AsF32(u32 bits) {
     f32 f;
@@ -28,7 +19,7 @@ static inline f32 AsF32(u32 bits) {
 struct UnkOmniLight {
     void** vtable;
     u8 pad_0x8[0x28];
-    UnkOmniOwner* owner;  // 0x30
+    UnkEntityPositionWords* owner;  // 0x30
     u8 pad_0x38[0x8];
     CVector3D pos;  // 0x40
 
@@ -41,7 +32,7 @@ struct UnkOmniLight {
 
 void COmniLightComponent_UpdatePositionFromOwner(UnkOmniLight* self) {
     fn_71010c424c(reinterpret_cast<UnkParent*>(self));
-    UnkOmniOwner* owner = self->owner;
+    UnkEntityPositionWords* owner = self->owner;
     // The position is copied as words.
     u32 x = owner->x;
     u32 y = owner->y;

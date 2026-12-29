@@ -4,6 +4,7 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/reflection/ReflectedAttributes.h"
 #include "game/UnkActor.h"
+#include "game/UnkSpitVec3_3f3e04.h"
 #include "game/UnkTU1370.h"
 #include "game/UnkTU2523.h"
 #include "game_s2/WeakHandle.h"
@@ -23,19 +24,6 @@ struct UnkBeamBurstTunables_l429b58 {
     f32 alt_damage;  // 0x54
 };
 
-struct UnkVec3_l429b58 {
-    f32 x;
-    f32 y;
-    f32 z;
-
-    UnkVec3_l429b58& operator=(const UnkVec3_l429b58& other) {
-        x = other.x;
-        y = other.y;
-        z = other.z;
-        return *this;
-    }
-};
-
 struct UnkCollider_l429b58;
 
 struct UnkColliderRef_l429b58 {
@@ -46,7 +34,7 @@ struct UnkColliderRef_l429b58 {
 struct UnkHit_l429b58 {
     UnkColliderRef_l429b58* collider;  // 0x0
     u8 pad_0x8[0x8];
-    UnkVec3_l429b58 points[4];  // 0x10
+    UnkSpitVec3_3f3e04 points[4];  // 0x10
 };
 
 struct UnkBeamDamageRequest_l429b58 {
@@ -59,7 +47,7 @@ struct UnkBeamDamageRequest_l429b58 {
     bool field_0x29;
     u8 pad_0x2a[0x36];
     UnkCollider_l429b58* collider;  // 0x60
-    UnkVec3_l429b58 points[4];      // 0x68
+    UnkSpitVec3_3f3e04 points[4];   // 0x68
     u8 pad_0x98[0x30];
     u32 kind;  // 0xc8
     u8 pad_0xcc[0x34];

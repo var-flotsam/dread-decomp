@@ -7,7 +7,6 @@
 #include "base/math/CVector.h"
 #include "base/math/CVectorOps.h"
 #include "base/math/Matrix44.h"
-#include "base/math/Vector3.h"
 #include "base/reflection/CClass.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
@@ -17,6 +16,7 @@
 #include "game/UnkActor.h"
 #include "game/UnkTU2702.h"
 #include "game/behaviortree/CSwitchBetweenAIModesAction.h"
+#include "game/behaviortree/UnkOptVec3_l5a5b98.h"
 #include "game_s2/UnkParams.h"
 #include "types.h"
 
@@ -97,14 +97,9 @@ struct UnkHypersparkTurn_l42d044 {
 };
 
 // A direction that may be unset: its value and flag.
-struct UnkOptVec3Data_l42d044 {
-    base::math::Vector3 value;
-    bool set;
-};
-
 // The optional wrapper: constructing it clears the value and the flag.
-struct UnkOptVec3_l42d044 : UnkOptVec3Data_l42d044 {
-    UnkOptVec3_l42d044() : UnkOptVec3Data_l42d044() {}
+struct UnkOptVec3_l42d044 : UnkOptVec3_l5a5b98 {
+    UnkOptVec3_l42d044() : UnkOptVec3_l5a5b98() {}
 };
 
 // The block handed to the effect sink (fn_71010c7e6c); the vtable tells the kinds apart.

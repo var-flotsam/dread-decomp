@@ -7,8 +7,10 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/reflection/UnkClassGetters.h"
 #include "game/CChozoWarriorXUltimateGrabAttack.h"
+#include "game/UnkActor.h"
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkPlayer.h"
 #include "game/UnkPlayerObject.h"
 #include "game/UnkSelf_710048a194.h"
 #include "game/UnkTU2553.h"
@@ -19,32 +21,18 @@
 
 using UnkAttack = UnkAnimationComponent;
 
-struct UnkPlayer {
-    u8 pad_0x0[0x1c0];
-    UnkPlayerObject* field_0x1c0;
-    u8 pad_0x1c8[0x58];
-    UnkAttack* field_0x220;
-};
-
-struct UnkOwner {
-    u8 pad_0x0[0x38];
-    u8 field_0x38[1];
-    u8 pad_0x39[0x1e7];
-    UnkAttack* field_0x220;
-};
-
-
 void fn_710048a304(UnkSelf_710048a194* self, f32 delta) {
     self->field_0x138 = self->field_0x138 + delta;
     if (!self->field_0x133) {
-        if (!fn_710117b348(fn_7100defcd4(g_unk_7101d47310)->field_0x220, fn_7100d19258()))
+        auto* owner = reinterpret_cast<UnkActor*>(fn_7100defcd4(g_unk_7101d47310));
+        if (!fn_710117b348(static_cast<UnkAttack*>(owner->field_0x220), fn_7100d19258()))
             fn_710048a070(self);
     }
     UnkPlayer* player = fn_7100dec788(g_unk_7101d47310);
     if (player) {
-        UnkPlayerObject* object = player->field_0x1c0;
+        UnkPlayerObject* object = reinterpret_cast<UnkPlayerObject*>(player->field_0x1c0);
         if (object) {
-            UnkAttack* attack = player->field_0x220;
+            UnkAttack* attack = static_cast<UnkAttack*>(player->field_0x220);
             if (attack && fn_710117b348(attack, fn_7100c19578()) && object->field_0x54 <= 0.0f) {
                 f32 timer = self->field_0x13c;
                 if (timer < 0.0f) {

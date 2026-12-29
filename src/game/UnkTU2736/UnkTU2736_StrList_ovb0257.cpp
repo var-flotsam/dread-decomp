@@ -2,31 +2,25 @@
 // string-id nodes (base part, allocator at +0x20) and an embedded list of strings (vtable at +0x30,
 // allocator at +0x50): the strings are destroyed and freed, then the ids released and freed.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "base/UnkStrIdNode.h"
 #include "base/global/CRntVector.h"
 #include "base/file/nx/CDeviceNX.h"
 #include "base/global/CRntString.h"
-#include "base/global/CStrId.h"
 #include "game/CGameManager/CTunableGameManager.h"
 #include "types.h"
 
 using base::global::CRntString;
-using base::global::CStrId;
 
 struct UnkStrNode_b257b {
     CRntString str;
     UnkStrNode_b257b* next;  // 0x30
 };
 
-struct UnkIdNode_b257b {
-    CStrId id;
-    UnkIdNode_b257b* next;  // 0x8
-};
-
 struct UnkStrList_b257b {
     void** vtable;
     u32 count;  // 0x8
-    UnkIdNode_b257b* head;  // 0x10
-    UnkIdNode_b257b* tail;  // 0x18
+    UnkStrIdNode* head;  // 0x10
+    UnkStrIdNode* tail;  // 0x18
     base::IAllocator* allocator;  // 0x20
     u8 pad_0x28[8];
     void** vtable_0x30;
@@ -49,9 +43,9 @@ void fn_71011a4f1c(UnkStrList_b257b* self) {
     self->head_0x40 = nullptr;
     self->tail_0x48 = nullptr;
     self->vtable = g_unk_7101aa9ae0 + 2;
-    UnkIdNode_b257b* id_node = self->head;
+    UnkStrIdNode* id_node = self->head;
     while (id_node) {
-        UnkIdNode_b257b* next = id_node->next;
+        UnkStrIdNode* next = id_node->next;
         id_node->id.Reset();
         self->allocator->Free(id_node);
         id_node = next;

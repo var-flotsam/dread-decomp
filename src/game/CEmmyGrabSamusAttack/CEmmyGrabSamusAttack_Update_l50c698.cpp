@@ -4,6 +4,7 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/StateMachine.h"
 #include "base/global/CStrId.h"
+#include "base/reflection/CClass.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/CEmmyGrabSamusAttack.h"
@@ -64,14 +65,6 @@ struct UnkGrabPlayer_l50c698 {
     UnkGrabPart_l50c698* field_0x1c0;
 };
 
-struct UnkGrabAI_l50c698 {
-    void** vtable;
-
-    const base::reflection::CType* vf_0x0() {
-        return reinterpret_cast<const base::reflection::CType* (*)(UnkGrabAI_l50c698*)>(vtable[0])(this);
-    }
-};
-
 struct UnkGrabHold_l50c698 {
     u8 pad_0x0[0x8];
     UnkActor* owner;
@@ -108,8 +101,10 @@ void fn_710050c698(UnkGrabHold_l50c698* self, f32 dt) {
     self->countdown -= dt;
     if (!(self->countdown <= 0.0f))
         return;
-    auto* ai = static_cast<UnkGrabAI_l50c698*>(self->owner->field_0x240);
-    auto* emmy = ai && fn_710009d50c(ai->vf_0x0(), fn_710053b934()) ? reinterpret_cast<UnkEmmyAI_b61*>(ai) : nullptr;
+    auto* ai = static_cast<base::reflection::ReflectedObject*>(self->owner->field_0x240);
+    auto* emmy = ai && fn_710009d50c(ai->refl_GetDynamicClass(), fn_710053b934())
+                     ? reinterpret_cast<UnkEmmyAI_b61*>(ai)
+                     : nullptr;
     if (fn_7100552ee4(emmy) > 0.0f)
         self->machine.RequestState(5);
     else

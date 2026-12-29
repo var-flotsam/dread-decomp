@@ -7,11 +7,13 @@
 #include "base/global/CRntString.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CStrId.h"
+#include "base/global/StringPool.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "game/GUI/CLabel.h"
 #include "game/UnkTU0.h"
 #include "game/UnkTU2747.h"
 #include "game/UnkTU85.h"
+#include "game/UnkTypedValue.h"
 #include "types.h"
 
 using base::global::CRntString;
@@ -26,27 +28,13 @@ struct UnkBoolTunableObject_b0119 {
     virtual const void* vf_0x0();
 };
 
-// The field call's arguments: a type and where its value is.
-struct UnkTypedPtr_b0119 {
-    const void* type;
-    void* value;
-};
-
-// The script name: a pooled string whose use count is at +0x44 and text at +0x10.
-struct UnkScriptName_b0119 {
-    u8 pad_0x0[0x10];
-    const char* text;  // 0x10
-    u8 pad_0x18[0x2c];
-    s32 use_count;  // 0x44
-};
-
 struct UnkBoolTunableButton_b0119 {
     u8 pad_0x0[0x2a8];
-    UnkGuiObj* label;                 // 0x2a8
-    bool value;                       // 0x2b0
-    UnkBoolTunableObject_b0119* object;  // 0x2b8
-    UnkReflField* field;              // 0x2c0
-    UnkScriptName_b0119* script;      // 0x2c8
+    UnkGuiObj* label;                       // 0x2a8
+    bool value;                             // 0x2b0
+    UnkBoolTunableObject_b0119* object;     // 0x2b8
+    UnkReflField* field;                    // 0x2c0
+    base::global::StringPoolEntry* script;  // 0x2c8: the script's name
 };
 
 void CBoolTunableButton_ToggleValue(UnkBoolTunableButton_b0119* self) {
@@ -59,17 +47,17 @@ void CBoolTunableButton_ToggleValue(UnkBoolTunableButton_b0119* self) {
     fn_71011cd5a0(self->label);
     if (UnkBoolTunableObject_b0119* object = self->object) {
         if (self->field) {
-            UnkTypedPtr_b0119 obj = {object->vf_0x0(), object};
+            UnkTypedValue obj = {static_cast<const base::reflection::CType*>(object->vf_0x0()), object};
             UnkReflField* field = self->field;
-            UnkTypedPtr_b0119 value = {base::reflection::ValueType<bool>(), &self->value};
+            UnkTypedValue value = {base::reflection::ValueType<bool>(), &self->value};
             SetReflectedFieldValue(field, reinterpret_cast<const UnkReflFieldObject*>(&obj),
                           reinterpret_cast<UnkReflValueArg*>(&value));
         }
     }
-    UnkScriptName_b0119* script = self->script;
-    if (script != reinterpret_cast<UnkScriptName_b0119*>(&g_string_pool->empty)) {
-        ++script->use_count;
-        const char* name = self->script->text;
+    base::global::StringPoolEntry* script = self->script;
+    if (script != &g_string_pool->empty) {
+        ++script->reads;
+        const char* name = self->script->string.data;
         fn_7100000790(name ? name : g_empty_text, "b", self->value);
     }
 }

@@ -7,6 +7,7 @@
 #include "base/UnkHashStream.h"
 #include "base/UnkStrIdPathPair.h"
 #include "base/UnkStrPair.h"
+#include "base/UnkVtableList.h"
 #include "base/file/CThreadSafeDevice.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CRntFile.h"
@@ -53,33 +54,17 @@ static_assert(__builtin_offsetof(UnkPathNode_ldb3b28, root) == 0x188, "UnkPathNo
 static_assert(sizeof(UnkPathNode_ldb3b28) == 0x1a8, "UnkPathNode_ldb3b28 layout");
 
 // The registry: a list of nodes, each from its allocator.
-struct UnkPathRegistry_ldb3b28 {
-    void* vtable;
-    u32 count;
-    UnkPathNode_ldb3b28* head;
-    UnkPathNode_ldb3b28* tail;
-    base::IAllocator* allocator;
-    u32 flags;
+struct UnkPathRegistry_ldb3b28;
 
-    // Appends a new node.
-    UnkPathNode_ldb3b28* Add() {
-        void* memory = allocator->Allocate(sizeof(UnkPathNode_ldb3b28), 8, flags);
-        UnkPathNode_ldb3b28* node = static_cast<UnkPathNode_ldb3b28*>(memory);
-        if (node)
-            new (node) UnkPathNode_ldb3b28;
-        if (count == 0) {
-            head = node;
-            tail = node;
-            count = 1;
-        } else {
-            tail->next = node;
-            node->next = nullptr;
-            tail = node;
-            ++count;
-        }
-        return node;
-    }
-};
+// Appends a new node.
+static inline UnkPathNode_ldb3b28* Add(base::UnkVtableList<UnkPathNode_ldb3b28>* list) {
+    void* memory = list->allocator->Allocate(sizeof(UnkPathNode_ldb3b28), 8, list->flags);
+    UnkPathNode_ldb3b28* node = nullptr;
+    if (memory)
+        node = new (memory) UnkPathNode_ldb3b28;
+    list->PushBack(node);
+    return node;
+}
 
 struct UnkTreeFile_ldb3b28 : CRntFile {
     UnkTreeFile_ldb3b28() { fn_710007be8c(this, 4, nullptr); }
@@ -119,7 +104,7 @@ static inline void StoreText_ldb3b28(CBlackboard::CSection* section, CStrId& nam
 }
 
 UnkPathNode_ldb3b28* fn_7100db3b28(UnkPathRegistry_ldb3b28* self, const CFilePathStrId* path) {
-    UnkPathNode_ldb3b28* node = self->Add();
+    UnkPathNode_ldb3b28* node = Add(reinterpret_cast<base::UnkVtableList<UnkPathNode_ldb3b28>*>(self));
     node->path = *path;
     node->refs = 0;
 

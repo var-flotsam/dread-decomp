@@ -2,25 +2,24 @@
 // to a point beside it or sends an animation action, by how far it stands from the middle of the AI's range, and
 // listens to the owner's animation.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
-#include "base/math/CVector.h"
 #include "base/math/Matrix44.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
-#include "game/CAbilityGhostAura.h"
 #include "game/CAnimationComponent.h"
 #include "game/CGoliathXBurstProjectionBombsAttack.h"
 #include "game/UnkActionSend.h"
+#include "game/UnkAnimationLink.h"
 #include "game/UnkAttack.h"
+#include "game/UnkRawPointTarget.h"
 #include "game/UnkShakernautId.h"
+#include "game/UnkStoredReflValue.h"
 #include "game/UnkTimelineCalls.h"
 #include "game_s2/UnkParams.h"
 #include "game_s2/WeakHandle.h"
 #include "types.h"
 
-using base::reflection::CType;
 using base::reflection::ReflectedObject;
 using base::reflection::UnkReflTypeIdArg;
-using base::reflection::UnkReflValue;
 
 extern u64 g_unk_7101649fc0;
 extern void* g_unk_7101a25b60[];
@@ -63,12 +62,6 @@ struct UnkGoliathXActor_l583e74 {
 };
 static_assert(__builtin_offsetof(UnkGoliathXActor_l583e74, timeline) == 0x2e8, "layout");
 
-// A point target (CAIGotoPointNavigationState::SPointTarget's layout).
-struct UnkGoliathXPoint_l583e74 {
-    void** vtable;
-    base::math::CVector3D point;
-};
-
 // The parameter block's options: a value and whether it was given.
 template <class T>
 struct UnkOption_l583e74 {
@@ -97,27 +90,6 @@ struct UnkOptionCallback_l583e74 {
 
     UnkOptionCallback_l583e74() : context(nullptr), fn(nullptr) {}
     UnkOptionCallback_l583e74(void* context_, void (*fn_)()) : context(context_), fn(fn_) {}
-};
-
-struct UnkOptionValue_l583e74 : UnkReflValue {
-    UnkOptionValue_l583e74() {
-        data = nullptr;
-        type = nullptr;
-        alloc_flags = 2;
-        by_reference = 1;
-    }
-
-    // Stores the object as the value: in place when the value already holds a compatible type.
-    void Store(const CType* new_type, const void* object) {
-        const CType* current = type;
-        if (current && by_reference == 0 &&
-            (current == new_type ? new_type->m_copyAssign != nullptr : fn_710009d52c(new_type, current))) {
-            fn_71000a1cc8(this, new_type, object);
-        } else {
-            fn_71000a1c60(this);
-            fn_71000a18d4(this, new_type, object, false);
-        }
-    }
 };
 
 // What every kind of block has.
@@ -150,7 +122,7 @@ struct UnkGotoParams_l583e74 : UnkParamsBase_l583e74 {
     bool has_field_0x60;  // 0x68
     bool field_0x69;
     bool has_field_0x69;
-    UnkOption_l583e74<UnkOptionValue_l583e74> target;  // 0x70
+    UnkOption_l583e74<UnkStoredReflValue> target;  // 0x70
 
     UnkGotoParams_l583e74()
         : UnkParamsBase_l583e74(g_unk_7101a25b38 + 2), has_field_0x38(false), has_field_0x3d(false),
@@ -163,29 +135,6 @@ struct UnkGotoParams_l583e74 : UnkParamsBase_l583e74 {
     }
 };
 static_assert(sizeof(UnkGotoParams_l583e74) == 0x90, "UnkGotoParams_l583e74 layout");
-
-// The listener on the owner's animation: the callback with its context, and the weak handle of what it listens to.
-struct UnkGoliathXAnimLink_l583e74 {
-    u8 pad_0x0[0x8];
-    void* context;
-    void (*callback)();
-    UnkWeakRef ref;  // 0x18
-
-    void Detach() {
-        if (WeakHandle* handle = ref.handle) {
-            if (UnkWeakTarget* target = handle->target)
-                fn_710117b3f0(target, this);
-            ResetRef(&ref.handle);
-        }
-    }
-    void Attach(UnkWeakTarget* animation) {
-        Detach();
-        if (animation) {
-            fn_7100316018(animation, &ref);
-            fn_710117b3e8(ref.handle ? ref.handle->target : nullptr, this);
-        }
-    }
-};
 
 struct UnkGoliathXBombsAttack_l583e74 {
     u8 pad_0x0[0x8];
@@ -200,7 +149,7 @@ struct UnkGoliathXBombsAttack_l583e74 {
     u8 pad_0x44[0x1c];
     u32 field_0x60;
     u8 pad_0x64[0xc];
-    UnkGoliathXAnimLink_l583e74 link;  // 0x70
+    UnkAnimationLink link;  // 0x70: the listener on the owner's animation
 };
 
 struct UnkGoliathXAnimName_l583e74 {
@@ -289,7 +238,7 @@ void fn_7100583e74(UnkGoliathXBombsAttack_l583e74* self) {
                 params.has_field_0x3f = true;
                 params.field_0x38 = 20.0f;
                 params.has_field_0x38 = true;
-                UnkGoliathXPoint_l583e74 point;
+                UnkRawPointTarget point;
                 point.vtable = g_unk_7101a25b60 + 2;
                 point.point.x = goal;
                 point.point.y = y;

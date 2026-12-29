@@ -3,6 +3,7 @@
 // arguments from the root object that come before and after a collection (fn_7100ad7db8 in
 // src/base/reflection/UnkReflResolve.cpp does the rest).
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "base/RefCounted.h"
 #include "base/UnkDestructors.h"
 #include "base/UnkResolvedPair.h"
 #include "base/UnkResolvedValue.h"
@@ -33,11 +34,7 @@ struct UnkReflResult_ovb0106 {
     UnkReflResult_ovb0106(const UnkReflResult_ovb0106& other) : type(other.type), ptr(other.ptr) {}
 };
 
-// The object an accessor is called on: its type and where it is.
-struct UnkReflTarget_ovb0106 {
-    const void* type;
-    void* ptr;
-};
+struct UnkReflTarget_ovb0106;
 
 // An accessor taking one argument: the argument's type, the result's type and the function.
 struct UnkReflAccessor_ovb0106 {
@@ -50,10 +47,11 @@ struct UnkReflAccessor_ovb0106 {
 
 // Calls the accessor on `obj` (which must be of the accessor's own type) with `arg`, converted to
 // the argument type when it differs and can be; the result typed, or null.
-UnkReflResult_ovb0106 fn_7100ada848(UnkReflAccessor_ovb0106* self, const UnkReflTarget_ovb0106* obj,
+UnkReflResult_ovb0106 fn_7100ada848(UnkReflAccessor_ovb0106* self, const UnkReflTarget_ovb0106* target,
                                     const TypedValueRef* arg) {
+    auto* obj = reinterpret_cast<const UnkTypedRef*>(target);
     UnkReflResult_ovb0106 r;
-    if (!self->fn || obj->type != self)
+    if (!self->fn || obj->type != reinterpret_cast<const CType*>(self))
         return r;
     void* result;
     if (self->arg_type == arg->type) {
@@ -80,19 +78,12 @@ UnkReflResult_ovb0106 fn_7100ada848(UnkReflAccessor_ovb0106* self, const UnkRefl
 
 // ---- fn_7100ad8864: a record's destructor ----
 
-// A refcounted object deleted through its vtable.
-struct UnkReflShared_ovb0106 {
-    virtual void vf_0x0();
-    virtual ~UnkReflShared_ovb0106();
-    s32 ref_count;
-};
-
 struct UnkReflSharedPtr_ovb0106 {
-    UnkReflShared_ovb0106* ptr;
+    base::RefCounted* ptr;
 
     ~UnkReflSharedPtr_ovb0106() {
         if (auto* held = ptr; held && --held->ref_count == 0)
-            delete held;
+            held->Delete();
     }
 };
 

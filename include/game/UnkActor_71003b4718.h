@@ -1,6 +1,6 @@
 #pragma once
 
-// UnkActor_71003b4718: one definition for the 2 sources that each wrote it out.
+// UnkActor_71003b4718: one definition for the sources that each wrote it out.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/reflection/UnkClassGetters.h"
 #include "types.h"

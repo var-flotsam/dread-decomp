@@ -6,6 +6,7 @@
 #include "base/UnkAssignedString.h"
 
 #include "base/ErasedValueVector.h"
+#include "base/UnkCopiedIdValues4.h"
 #include "base/UnkFreedString.h"
 #include "base/UnkFreedVectorPair.h"
 #include "base/UnkHandleCallbackSet.h"
@@ -25,6 +26,7 @@
 #include "game/UnkBoundValueArray.h"
 #include "game/UnkBoundValueString.h"
 #include "game/UnkIdPolyRecord.h"
+#include "game/UnkIdValues2.h"
 #include "game/UnkPartsRecord.h"
 #include "game/UnkTU108.h"
 #include "game/UnkTU1102.h"
@@ -70,21 +72,7 @@ using UnkU32FlagPair = UnkValuePairRef<u32, UnkValueFlag>;
 using UnkU32ValuesPair = UnkValuePairRef<u32, UnkValues2>;
 using UnkU32Values2Pair = UnkValuePairRef<u32, UnkValues2Memberwise>;
 
-// An id and two values.
-struct UnkIdValues2_245b60 {
-    CStrId id;
-    u32 a;
-    u32 b;
-
-    UnkIdValues2_245b60& operator=(const UnkIdValues2_245b60& other) {
-        id = other.id;
-        a = other.a;
-        b = other.b;
-        return *this;
-    }
-};
-
-using UnkU32IdValuesPair = UnkValuePairRef<u32, UnkIdValues2_245b60>;
+using UnkU32IdValuesPair = UnkValuePairRef<u32, UnkIdValues2>;
 
 using UnkIdValuesIdPair = UnkValuePairRef<CStrId, UnkValuesIdHalf>;
 
@@ -98,24 +86,7 @@ static inline UnkValuePairRef<X, Y>* AssignFrom(UnkValuePairRef<X, Y>* self, Unk
     return self;
 }
 
-// An id and four values; two ids and a value.
-struct UnkIdValues4_245b60 {
-    CStrId id;
-    u32 field_0x8;
-    u32 field_0xc;
-    u32 field_0x10;
-    u32 field_0x14;
-
-    UnkIdValues4_245b60& operator=(const UnkIdValues4_245b60& other) {
-        id = other.id;
-        field_0x8 = other.field_0x8;
-        field_0xc = other.field_0xc;
-        field_0x10 = other.field_0x10;
-        field_0x14 = other.field_0x14;
-        return *this;
-    }
-};
-
+// Two ids and a value.
 struct UnkIdsValue_245b60 {
     CStrId first;
     CStrId second;
@@ -129,7 +100,7 @@ struct UnkIdsValue_245b60 {
     }
 };
 
-using UnkIdIdValues4Pair = UnkValuePairRef<CStrId, UnkIdValues4_245b60>;
+using UnkIdIdValues4Pair = UnkValuePairRef<CStrId, UnkCopiedIdValues4>;
 using UnkIdIdsValuePair = UnkValuePairRef<CStrId, UnkIdsValue_245b60>;
 
 inline UnkAssignedString& UnkAssignedString::operator=(const UnkAssignedString& other) {

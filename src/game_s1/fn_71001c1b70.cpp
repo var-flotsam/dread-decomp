@@ -9,6 +9,7 @@
 #include "base/math/CVector4D.h"
 #include "game/UnkBoneArrayHolder.h"
 #include "game/UnkBone_0x98.h"
+#include "game/UnkSlotBlend.h"
 #include "game/UnkSlots.h"
 #include "game/UnkSphere.h"
 #include "game/UnkTU218.h"
@@ -42,7 +43,9 @@ struct UnkBoneOwner {
     struct UnkBoneDriver* driver;
     u8 matrices_by_id[0x28];  // fn_7100015508 looks a matrix up by id
     u8 pad_0x118[0x1f0];
-    struct UnkColorBlend* blends[9];
+    // Blends of a slot's colour (up to 9 at 0x308, count at 0x350; src/game/UnkSlotBlend.cpp) for a
+    // key of three words.
+    UnkSlotBlend* blends[9];
     u32 blend_count;
     u8 pad_0x354[0x5];
     bool field_0x359;
@@ -273,15 +276,3 @@ bool fn_71001c2bac(UnkBoneOwner* self, u64 id, u32 a, CColor4F* out, u32 mode) {
     *out = clamped;
     return r;
 }
-
-// A blend of a slot's colour (up to 9 at 0x308, count at 0x350; src/game/UnkSlotBlend.cpp) for a
-// key of three words.
-struct UnkColorBlend {
-    CColor4F from;
-    CColor4F to;
-    f32 time;
-    f32 duration;
-    u32 a;
-    u32 b;
-    u32 c;
-};

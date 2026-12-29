@@ -4,32 +4,15 @@
 #include <math.h>
 #include <stdlib.h>
 
-#include "base/UnkVtableList.h"
 #include "game/CAttack.h"
 #include "game/CCharClassChozoRobotSoldierAIComponent.h"
 #include "game/UnkActor.h"
 #include "game/UnkManager_71726af468.h"
-#include "game/UnkQueryNode_l696088.h"
+#include "game/UnkQueryNodeList.h"
 #include "game/UnkQueryRef_l696088.h"
 #include "game/UnkTU2702.h"
 #include "game/UnkTU394.h"
 #include "types.h"
-
-// A list of nodes freed through the allocator.
-struct UnkRobotSoldierNodeList_l470f3c : base::UnkVtableList<void> {
-    ~UnkRobotSoldierNodeList_l470f3c() {
-        vtable = g_unk_7101a21540 + 0x10;
-        UnkQueryNode_l696088* n = static_cast<UnkQueryNode_l696088*>(head);
-        while (n) {
-            UnkQueryNode_l696088* next = n->next;
-            allocator->Free(n);
-            n = next;
-        }
-        count = 0;
-        head = nullptr;
-        tail = nullptr;
-    }
-};
 
 // The query an attack check takes: built by fn_71002c6f80 from the actor and the attacks started last.
 struct UnkRobotSoldierQuery_l470f3c {
@@ -39,7 +22,7 @@ struct UnkRobotSoldierQuery_l470f3c {
     u8 pad_0x10[0x9];
     bool field_0x19;
     u8 pad_0x1a[0xe];
-    UnkRobotSoldierNodeList_l470f3c nodes;  // 0x28
+    UnkQueryNodeList nodes;  // 0x28
 
     UnkRobotSoldierQuery_l470f3c(UnkActor* actor, void* history) {
         fn_71002c6f80(reinterpret_cast<UnkAttackQuery_ovb0115*>(this), actor, history);

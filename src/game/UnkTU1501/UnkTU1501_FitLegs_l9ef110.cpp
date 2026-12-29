@@ -4,7 +4,6 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 
-#include "base/UnkDestructors.h"
 #include "base/math/CVector.h"
 #include "base/math/CVectorOps.h"
 #include "base/math/Matrix44.h"
@@ -16,10 +15,8 @@
 #include "game/CModelUpdaterComponent.h"
 #include "game/UnkActor.h"
 #include "game/UnkAnimationComponent.h"
-#include "game/UnkAssignedSlot.h"
 #include "game/UnkGameManager.h"
-#include "game/UnkHitKind_l9ee384.h"
-#include "game/UnkHitObject_l9ee384.h"
+#include "game/UnkGameModeFlags.h"
 #include "game/UnkHitOwner_l9ee384.h"
 #include "game/UnkHitRef_l9ee384.h"
 #include "game/UnkHitVec_l9ee384.h"
@@ -30,7 +27,7 @@
 #include "game/UnkTU365.h"
 #include "game/UnkTU54.h"
 #include "game/UnkVec3fOps.h"
-#include "game_s2/WeakHandle.h"
+#include "game/logic/collision/UnkPolygonShape_ee29a0.h"
 #include "reflected/CCharClassTweakSlopeModelOffsetTrack.h"
 #include "reflected/CCharClassUseDCFeetForSlopeModelOffsetTrack.h"
 #include "types.h"
@@ -80,16 +77,10 @@ struct UnkHit_l9ee384 {
 };
 static_assert(sizeof(UnkHit_l9ee384) == 0x48, "UnkHit_l9ee384 layout");
 
-// What the movement's target answers for its kind of surface.
-struct UnkTargetSurface_l9ef110 {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10();
-    virtual s32 GetKind();
-};
 struct UnkTarget_l9ef110 {
     u8 pad_0x0[0x158];
-    UnkTargetSurface_l9ef110* surface;
+    // What the movement's target answers for its kind of surface.
+    UnkShape_ee29a0* surface;
 };
 
 // A leg's node: the offset and the weight it is given and the floor hit under its foot.
@@ -101,18 +92,6 @@ struct UnkLeg_l9ef110 {
     UnkHit_l9ee384 hit;
 };
 static_assert(__builtin_offsetof(UnkLeg_l9ef110, hit) == 0x98, "layout");
-
-// The flags of the game manager that say the game is paused.
-struct UnkModes_l9ef110 {
-    u8 pad_0x0[0xc4];
-    bool field_0xc4;
-    u8 pad_0xc5;
-    bool field_0xc6;
-    u8 pad_0xc7;
-    s32 field_0xc8;
-    u8 pad_0xcc[0x40];
-    bool field_0x10c;
-};
 
 // A set of animation flags, handed over by value.
 struct UnkAnimFlag_l9ef110 {
@@ -217,7 +196,8 @@ static inline bool HasTarget(const UnkSamusMovement* self) {
 }
 
 static inline bool IsPaused() {
-    auto* modes = reinterpret_cast<UnkModes_l9ef110*>(g_unk_7101d47310);
+    // The flags of the game manager that say the game is paused.
+    auto* modes = reinterpret_cast<UnkGameModeFlags*>(g_unk_7101d47310);
     return (modes->field_0xc8 || modes->field_0x10c) && modes->field_0xc4 && !modes->field_0xc6;
 }
 
@@ -248,7 +228,7 @@ static inline void ProbeFloor(UnkSamusMovement* self, const Vector3& from, UnkHi
 static inline bool ProbeFeet(UnkSamusMovement* self, Vector3 left, Vector3 right, UnkHit_l9ee384* left_hit,
                              UnkHit_l9ee384* right_hit, f32* left_height, f32* right_height) {
     UnkTarget_l9ef110* target = GetTarget(self);
-    if (target && target->surface && target->surface->GetKind() == 2)
+    if (target && target->surface && target->surface->Kind() == 2)
         return false;
     Vector3 left_from = left;
     ProbeFloor(self, left_from, left_hit, left_height);

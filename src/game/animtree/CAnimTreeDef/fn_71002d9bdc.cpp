@@ -5,6 +5,7 @@
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflValue.h"
 #include "game/UnkArgument.h"
+#include "game/UnkDefIterValue.h"
 #include "types.h"
 
 using base::reflection::CType;
@@ -12,19 +13,10 @@ using base::reflection::UnkReflValue;
 
 extern const CType g_unk_71726a9e80 __attribute__((visibility("hidden")));
 
-struct UnkLinkDefIterValue {
-    u64 unk_0x0;
-    union {
-        u8 value[0x10];
-        void* ref;
-    };
-    s32 state;
-
-    void* Get() { return state == 2 ? ref : value; }
-};
+struct UnkLinkDefIterValue;
 
 static inline UnkReflValue GetLinkDef(UnkArgument<UnkLinkDefIterValue>* argument) {
-    void* def = argument->field_0x8->Get();
+    void* def = reinterpret_cast<UnkDefIterValue<0x10>*>(argument->field_0x8)->Get();
     fn_71002d7ab4();
     UnkReflValue result;
     result.data = nullptr;

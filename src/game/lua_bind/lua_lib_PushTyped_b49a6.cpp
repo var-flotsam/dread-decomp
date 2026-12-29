@@ -6,6 +6,7 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../../lib/lua/lua.h"
 #include "../../../lib/lua/lauxlib.h"
+#include "base/global/StringPool.h"
 #include "base/reflection/CClass.h"
 #include "base/reflection/CEnumType.h"
 #include "base/reflection/UnkClassGetters.h"
@@ -102,18 +103,11 @@ using base::global::CStrId;
 
 CStrId CEnumType_GetNameOfValue(const base::reflection::CEnumType* self, s32 value);
 
-struct UnkCountedStrData_b49a6 {
-    u8 pad_0x0[0x10];
-    const char* str;
-    u8 pad_0x18[0x2c];
-    s32 field_0x44;
-};
-
 // Reading the string bumps the data's use count (as in src/base/reflection/CType/fn_71000a0660.cpp).
 static inline const char* CStr(const CStrId& id) {
-    auto* data = reinterpret_cast<UnkCountedStrData_b49a6*>(id.data);
-    ++data->field_0x44;
-    return data->str ? data->str : "";
+    base::global::StringPoolEntry* data = id.data;
+    ++data->reads;
+    return data->string.data ? data->string.data : "";
 }
 
 bool fn_7100fbf690(UnkLuaPusher_b49a6* self, UnkTypedValue_b49a6* value) {

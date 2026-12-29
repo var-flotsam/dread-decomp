@@ -2,7 +2,8 @@
 // touches the door's box and otherwise run down by the frame time; at zero the door opens.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CCharacterMovement.h"
-#include "game/UnkContactPointA5_b61.h"
+#include "game/UnkBreakableTileHits.h"
+#include "game/UnkCollider.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTU1376.h"
 #include "game/UnkTU2553.h"
@@ -13,26 +14,10 @@ struct UnkPlayer;
 struct UnkFlagged;
 struct UnkShape;
 struct UnkBox2D;
-template <u32 N>
-struct UnkContactBuffer {
-    u32 count;
-    UnkContactPointA5_b61 points[N];
-};
 
 extern const u64 g_unk_710164b0d8;
 extern const u64 g_unk_710164b0e0;
 extern const u64 g_unk_710164b0e8;
-
-struct UnkDoorShape_l8da140 {
-    virtual void vf_0x0();
-    u8 pad_0x8[0x40 - 0x8];
-    u8 geometry[0x20];  // 0x40
-    bool dirty;         // 0x60
-    void Update() {
-        typedef void (*Fn)(UnkDoorShape_l8da140*);
-        (*reinterpret_cast<Fn**>(this))[0x98 / 8](this);
-    }
-};
 
 struct UnkDoorPlayer_l8da140 {
     u8 pad_0x0[0x200];
@@ -53,14 +38,14 @@ struct UnkDoorTimer_l8da140 {
     bool touched;   // 0x6
 };
 
-inline bool Touches_l8da140(const u8* box, UnkDoorShape_l8da140* shape, UnkContactBuffer<4>& contacts) {
+static inline bool Touches_l8da140(const u8* box, UnkCollider* shape, UnkContactBuffer<4>& contacts) {
     if (!shape) {
         contacts.count = 0;
         return false;
     }
     if (shape->dirty)
-        shape->Update();
-    return fn_710012b330(reinterpret_cast<const UnkBox2D*>(box), shape->geometry, &contacts, true);
+        shape->UpdateBounds();
+    return fn_710012b330(reinterpret_cast<const UnkBox2D*>(box), &shape->minX, &contacts, true);
 }
 
 struct UnkDoorCountdown_l8da140 {
@@ -80,8 +65,8 @@ struct UnkDoorCountdown_l8da140 {
             reinterpret_cast<UnkDoorPlayer_l8da140*>(fn_7100dec788(g_unk_7101d47310));
         if (!player)
             return false;
-        UnkDoorShape_l8da140* shape =
-            player->movement ? reinterpret_cast<UnkDoorShape_l8da140*>(fn_7100976588(player->movement)) : nullptr;
+        UnkCollider* shape =
+            player->movement ? reinterpret_cast<UnkCollider*>(fn_7100976588(player->movement)) : nullptr;
         UnkContactBuffer<4> contacts;
         contacts.count = 0;
         return Touches_l8da140(box, shape, contacts);

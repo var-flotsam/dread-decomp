@@ -3,24 +3,15 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkTU367.h"
 #include "game/navmesh/CNavMesh.h"
+#include "game/navmesh/UnkNavTreeNode_l27b144.h"
 #include "types.h"
 
 struct UnkNavMesh;
 struct UnkNavMeshCell;
 struct UnkNavBoxA710;
 
-// A node of the tree: its box, then either the index of the node after its subtree (>= 0) or,
-// for a leaf, a cell index with the top bit set.
-struct UnkNavTreeNode {
-    f32 min_x;
-    f32 min_y;
-    f32 max_x;
-    f32 max_y;
-    s32 next;
-};
-
 struct UnkNavTree {
-    UnkNavTreeNode* nodes;
+    UnkNavTreeNode_l27b144* nodes;  // a leaf's index is a cell index with the top bit set
     u32 count;
 };
 
@@ -71,16 +62,16 @@ static inline void Walk(const UnkNavTree* tree, const UnkNavQueryBox* box, UnkNa
     for (u32 i = 0; i < count;) {
         if (box->max_x >= tree->nodes[i].min_x && box->min_x <= tree->nodes[i].max_x &&
             box->max_y >= tree->nodes[i].min_y && box->min_y <= tree->nodes[i].max_y) {
-            if (tree->nodes[i].next < 0) {
+            if (tree->nodes[i].index < 0) {
                 // The two visits are the same: the flag has no effect here.
                 if (sorted)
-                    Visit<true>(query, tree->nodes[i].next);
+                    Visit<true>(query, tree->nodes[i].index);
                 else
-                    Visit<false>(query, tree->nodes[i].next);
+                    Visit<false>(query, tree->nodes[i].index);
             }
             ++i;
         } else {
-            i = tree->nodes[i].next >= 0 ? tree->nodes[i].next : i + 1;
+            i = tree->nodes[i].index >= 0 ? tree->nodes[i].index : i + 1;
         }
     }
 }

@@ -3,23 +3,19 @@
 // key and the id -1; null when none does. CAnimationComponent's unit; the action set's lookup is
 // src/game/CActionSet.cpp's.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "base/UnkU32Node.h"
 #include "game/CActionSet.h"
 #include "game/UnkTU365.h"
 #include "types.h"
 
 struct UnkActionSetMap;
 
-struct UnkAnimIdNode {
-    u32 value;
-    UnkAnimIdNode* next;
-};
-
 struct UnkAnimActionSetsOwner {
     u8 pad_0x0[0x48];
     UnkActionSetMap** sets;
     u32 count;
     u8 pad_0x54[0x47c];
-    UnkAnimIdNode* ids;
+    UnkU32Node* ids;
 
     // Each set in turn until one holds the pair; the last result.
     void* Lookup(u64 key1, u64 key2) {
@@ -38,7 +34,7 @@ struct UnkAnimActionSetsOwner {
 static_assert(__builtin_offsetof(UnkAnimActionSetsOwner, ids) == 0x4d0, "UnkAnimActionSetsOwner layout");
 
 void* fn_7101176d34(UnkAnimActionSetsOwner* self, u64 key) {
-    for (UnkAnimIdNode* n = self->ids; n; n = n->next)
+    for (UnkU32Node* n = self->ids; n; n = n->next)
         if (void* r = self->Lookup(key, fn_71002a6bdc(n->value)))
             return r;
     return self->Lookup(key, ~0ull);

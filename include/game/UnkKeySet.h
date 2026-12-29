@@ -1,6 +1,6 @@
 #pragma once
 
-// UnkKeySet: one definition for the 3 sources that each wrote it out.
+// UnkKeySet: one definition for the sources that each wrote it out.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "engine/UnkKeyNode.h"
 #include "game/UnkRntVector.h"

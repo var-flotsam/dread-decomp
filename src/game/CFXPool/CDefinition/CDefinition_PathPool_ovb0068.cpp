@@ -12,6 +12,8 @@
 #include "base/global/CFilePathStrId.h"
 #include "game/CFXPool/CDefinition.h"
 #include "game/CPlasmaBeamGun.h"
+#include "game/UnkFXPathEntry_b0068.h"
+#include "game/UnkFxObjectPool.h"
 #include "game/UnkTU2200.h"
 #include "types.h"
 
@@ -19,12 +21,6 @@ using base::global::CFilePathStrId;
 
 struct UnkBeginIdArrayOwner;
 struct UnkFxPooledObject;
-
-// A file-path id paired with a word.
-struct UnkFXPathEntry_b0068 {
-    CFilePathStrId path;
-    u64 field_0x8;
-};
 
 // Move-assignment of an entry.
 UnkFXPathEntry_b0068* fn_71010504d4(UnkFXPathEntry_b0068* self, UnkFXPathEntry_b0068* other) {
@@ -94,15 +90,12 @@ struct UnkFxReleasable_b0068 {
     void vf_0x110() { reinterpret_cast<void (*)(UnkFxReleasable_b0068*)>(vtable[0x110 / 8])(this); }
 };
 
-struct UnkFxObjectPool_b0068 {
-    u8 pad_0x0[0x10];
-    base::global::CRntVector<UnkFxPooledObject*> objects;  // 0x10
-    u32 used;                                     // 0x38
-};
+struct UnkFxObjectPool_b0068;
 
 // Gives `object` back to the pool: when it is one of the pool's objects, it is stopped (vf_0x40,
 // vf_0x110) and its bit cleared.
-bool CFXPool_ReleaseObject(UnkFxObjectPool_b0068* self, UnkFxReleasable_b0068* object) {
+bool CFXPool_ReleaseObject(UnkFxObjectPool_b0068* pool, UnkFxReleasable_b0068* object) {
+    auto* self = reinterpret_cast<UnkFxObjectPool*>(pool);
     if (self->objects.count == 0)
         return false;
     UnkFxPooledObject* target = reinterpret_cast<UnkFxPooledObject*>(object);

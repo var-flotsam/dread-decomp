@@ -10,6 +10,7 @@
 #include "base/reflection/UnkReflCast.h"
 #include "game/GUI/CHUD.h"
 #include "game/GUI/CLabel.h"
+#include "game/GUI/UnkListLink_l200790.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkGuiDisplayObject.h"
 #include "game/UnkTU2553.h"
@@ -24,23 +25,17 @@ struct UnkHud_5268;
 struct UnkPlayerLife_5268;
 void fn_71011e3464(UnkHud_5268* hud, UnkPlayerLife_5268* life);  // Shows the band the life is in.
 
-// A child of a composition.
-struct UnkHudChild_l1e3b24 {
-    UnkGuiDisplayObject* object;
-    UnkHudChild_l1e3b24* next;
-};
-
 // The composition of the energy tanks.
 struct UnkHudTanks_l1e3b24 {
     u8 pad_0x0[0x1c8];
     s32 count;                      // 0x1c8
-    UnkHudChild_l1e3b24* children;  // 0x1d0
+    UnkListLink_l200790* children;  // 0x1d0
 
     UnkGuiDisplayObject* Child(s32 index) const {
-        UnkHudChild_l1e3b24* child = children;
+        UnkListLink_l200790* child = children;
         for (s32 i = 0; i < index; ++i)
             child = child->next;
-        return child->object;
+        return child->item;
     }
 };
 static_assert(__builtin_offsetof(UnkHudTanks_l1e3b24, children) == 0x1d0, "UnkHudTanks_l1e3b24 layout");

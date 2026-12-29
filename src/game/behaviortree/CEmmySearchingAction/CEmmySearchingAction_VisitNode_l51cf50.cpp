@@ -3,28 +3,16 @@
 // list is full (state 4) or its owner is blocked. Returns whether the open heap changed.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <algorithm>
-#include <math.h>
 #include <new>
 
 #include "base/UnkCountedArray.h"
+#include "game/UnkPathPos.h"
 #include "game/behaviortree/CEmmySearchingAction.h"
 #include "types.h"
 
-struct UnkPathPos_l51cf50 {
-    f32 x;
-    f32 y;
-    UnkPathPos_l51cf50(f32 x, f32 y) : x(x), y(y) {}
-    UnkPathPos_l51cf50(const UnkPathPos_l51cf50& other) : x(other.x), y(other.y) {}
-    f32 Length() const { return sqrtf(x * x + y * y); }
-};
-
-static inline UnkPathPos_l51cf50 operator-(const UnkPathPos_l51cf50& a, const UnkPathPos_l51cf50& b) {
-    return UnkPathPos_l51cf50(a.x - b.x, a.y - b.y);
-}
-
 struct UnkPathItem_l51cf50 {
-    UnkPathPos_l51cf50 pos;  // 0x0
-    void* owner;             // 0x8
+    UnkPathPos pos;  // 0x0
+    void* owner;     // 0x8
 };
 
 f32 fn_7100ad0374(char* p0);  // The item's estimate scale.
@@ -34,7 +22,7 @@ struct UnkPathNode_l51cf50;
 struct UnkPathNodeVtbl_l51cf50 {
     void (*Destroy)(UnkPathNode_l51cf50* self);
     void (*Delete)(UnkPathNode_l51cf50* self);
-    UnkPathPos_l51cf50 (*GetPos)(const UnkPathNode_l51cf50* self);
+    UnkPathPos (*GetPos)(const UnkPathNode_l51cf50* self);
 };
 
 struct UnkPathNode_l51cf50 {
@@ -50,7 +38,7 @@ struct UnkPathNode_l51cf50 {
           parent(other.parent),
           cost(other.cost),
           estimate(other.estimate) {}
-    UnkPathPos_l51cf50 GetPos() const { return vtable->GetPos(this); }
+    UnkPathPos GetPos() const { return vtable->GetPos(this); }
 };
 static_assert(sizeof(UnkPathNode_l51cf50) == 0x20, "UnkPathNode_l51cf50 layout");
 

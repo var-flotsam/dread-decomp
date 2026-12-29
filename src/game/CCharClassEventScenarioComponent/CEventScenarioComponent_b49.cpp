@@ -11,6 +11,7 @@
 #include "game/CCharClassEventScenarioComponent.h"
 #include "game/CScenario.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkPropertyValue.h"
 #include "game/UnkTUProperty.h"
 #include "types.h"
 #include "game/UnkTypedValue.h"
@@ -28,17 +29,9 @@ static inline void SetSectionBool(CBlackboard* blackboard, const CStrId& section
     }
 }
 
-struct UnkEventScenarioValue_b49a2 {
-    union {
-        CStrId id;
-        UnkPropertyName name;
-    };
-    u64 field_0x8;
-};
-
 struct UnkEventScenario_b49a2 {
     u8 pad_0x0[0xb0];
-    UnkEventScenarioValue_b49a2* values;
+    UnkPropertyValue* values;
     u64* keys;
     u32 count;
     u8 pad_0xc4[0x1d8 - 0xc4];
@@ -70,7 +63,7 @@ void fn_71007e41b8(UnkEventScenario_b49a2* self) {
                     break;
             }
         }
-        UnkEventScenarioValue_b49a2* v = self->values;
+        UnkPropertyValue* v = self->values;
         SetSectionBool(blackboard, section_id, &v[index].name, &self->finished);
     }
 }

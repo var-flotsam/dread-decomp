@@ -5,6 +5,7 @@
 // initialiser. Names and layouts are placeholders (see src/game/msapi/material/SAlpha.cpp).
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkNoArg.h"
+#include "game/UnkTypedValue.h"
 #include <new>
 
 #include "base/core/CAsset.h"
@@ -28,6 +29,7 @@
 #include "game/UnkTU85.h"
 #include "game/UnkTUInit.h"
 #include "game/msapi/material/SAlpha.h"
+#include "game/msapi/material/UnkMaterialElem.h"
 #include "types.h"
 #include "base/reflection/TypeObject.h"
 #include "game/UnkMaterialValuesVector.h"
@@ -40,20 +42,15 @@ using base::reflection::UnkReflValue;
 
 // ---- The element types ----
 
-// An element destroyed through its vtable's slot 1 (the complete destructor).
-struct UnkMatPolyElem_ovb0098 {
-    virtual void vf_0x0();
-    virtual ~UnkMatPolyElem_ovb0098();
-};
 // A named value block (0x38 bytes) and a texture stage (0x88 bytes), as their owners destroy them.
-struct UnkMatPolyValue_ovb0098 : UnkMatPolyElem_ovb0098 {
+struct UnkMatPolyValue_ovb0098 : UnkMaterialElem {
     u8 pad_0x8[0x30];
 };
-struct UnkMatPolyStage_ovb0098 : UnkMatPolyElem_ovb0098 {
+struct UnkMatPolyStage_ovb0098 : UnkMaterialElem {
     u8 pad_0x8[0x80];
 };
 // A pass (0x60 bytes) as the material destroys it.
-struct UnkMatPolyPass_ovb0098 : UnkMatPolyElem_ovb0098 {
+struct UnkMatPolyPass_ovb0098 : UnkMaterialElem {
     u8 pad_0x8[0x58];
 };
 
@@ -480,12 +477,6 @@ struct UnkReadObject_ovb0098 {
     virtual UnkReadClass_ovb0098* GetClass();
 };
 
-// A value's type and where it is.
-struct UnkReadValue_ovb0098 {
-    const CType* type;
-    void* value;
-};
-
 // Whether the field is read: when it has no such attribute, or the attribute is 1.
 static inline bool Readable(UnkReadField_ovb0098* f) {
     UnkReflValue v = fn_710000cf10(f, base::reflection::attr::PersistenceKey(), true);
@@ -514,7 +505,7 @@ void fn_71001a69a0(UnkNoArg, CRntFile* file, void* dst) {
             typed.type = reinterpret_cast<char*>(obj->GetClass());
             typed.ptr = obj;
             char* text = buf;
-            UnkReadValue_ovb0098 value = {base::reflection::ValueType<const char*>(), &text};
+            UnkTypedValue value = {base::reflection::ValueType<const char*>(), &text};
             SetReflectedFieldValue(reinterpret_cast<UnkReflField*>(f), reinterpret_cast<const UnkReflFieldObject*>(&typed),
                           reinterpret_cast<UnkReflValueArg*>(&value));
         } else {

@@ -7,6 +7,7 @@
 #include "game/CSamusGrappleMovementState.h"
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkGameManagerIdTable.h"
+#include "game/UnkGrappleSwing_TU1454.h"
 #include "game/UnkTU1450.h"
 #include "../../game_s2/UnkSpitSend.h"
 #include "types.h"
@@ -26,75 +27,6 @@ struct UnkIdHolder_l985774 {
     u64 hash;
 };
 
-struct UnkMachine_l985774;
-
-struct UnkState_l985774 {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void OnEnter(s32 previous);
-    virtual void OnExit(s32 next);
-
-    UnkMachine_l985774* machine;
-    u32 id;
-};
-
-struct UnkMachine_l985774 {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10();
-    virtual void vf_0x18();
-    virtual void OnEntered(UnkState_l985774* previous, UnkState_l985774* next);
-    virtual void OnExited(UnkState_l985774* current, UnkState_l985774* next);
-
-    void* owner;
-    UnkState_l985774* current;
-    UnkState_l985774* previous;
-    u32 count;
-    u32 states[0x20];  // UnkState_l985774* entries, 4-byte aligned
-    u32 pending;
-    bool busy;
-    u8 pad_0xa9[0xb0 - 0xa9];
-
-    UnkState_l985774** States() { return reinterpret_cast<UnkState_l985774**>(states); }
-
-    // Looks up the registered state with `id`.
-    bool Find(u32 id, UnkState_l985774*& out) {
-        UnkState_l985774** p = States();
-        UnkState_l985774** end = p + count;
-        while (p != end && (*p)->id != id)
-            ++p;
-        if (p == end)
-            return false;
-        out = *p;
-        return out != nullptr;
-    }
-
-    void SwitchTo(u32 id) {
-        if (current && current->id == id)
-            return;
-        UnkState_l985774* next;
-        if (!Find(id, next))
-            return;
-        if (current) {
-            current->OnExit(id);
-            OnExited(current, next);
-        }
-        previous = current;
-        current = next;
-        next->OnEnter(previous ? previous->id : 3);
-        OnEntered(previous, next);
-    }
-
-    void Request(u32 id) {
-        pending = id;
-        if (busy)
-            return;
-        SwitchTo(id);
-        pending = 3;
-    }
-};
-static_assert(sizeof(UnkMachine_l985774) == 0xb0, "layout");
-
 struct UnkOwner_l985774 {
     u8 pad_0x0[0x220];
     UnkAnimationComponent* animation;
@@ -107,7 +39,7 @@ struct UnkLink_l985774 {
 
 struct Unk_l985774 {
     u8 pad_0x0[0xe0];
-    UnkMachine_l985774 machine;  // 0xe0
+    UnkSwingMachine_TU1454 machine;  // 0xe0
     u8 pad_0x190[0x3d8 - 0x190];
     u32 current_value;
     u8 pad_0x3dc[0x3e9 - 0x3dc];

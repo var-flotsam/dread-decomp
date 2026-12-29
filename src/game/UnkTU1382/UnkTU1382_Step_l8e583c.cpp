@@ -4,12 +4,12 @@
 // to 0xa8).
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/CVector.h"
-#include "base/math/CVector4D.h"
 #include "game/CDemolitionBlockLifeComponent.h"
+#include "game/ColorLerp.h"
+#include "game/UnkFade1D.h"
 #include "types.h"
 
 using base::math::CVector3D;
-using base::math::CVector4D;
 
 static inline bool Near(f32 a, f32 b) {
     return a - 1e-5f <= b && a + 1e-5f >= b;
@@ -73,37 +73,22 @@ struct UnkTween3_l8e583c {
     }
 };
 
-struct UnkTween4_l8e583c {
-    CVector4D current;
-    CVector4D start;
-    CVector4D target;
-    f32 duration;
-    f32 elapsed;
+static inline bool Done(const ColorLerp& lerp) {
+    return Near(lerp.current.x, lerp.target.x) && Near(lerp.current.y, lerp.target.y) &&
+           Near(lerp.current.z, lerp.target.z) && NearW(lerp.current.w, lerp.target.w);
+}
 
-    bool Done() const {
-        return Near(current.x, target.x) && Near(current.y, target.y) && Near(current.z, target.z) &&
-               NearW(current.w, target.w);
+static inline bool Done(const UnkFade1D& fade) { return NearW(fade.current, fade.target); }
+
+static inline f32 Step(UnkFade1D& fade, f32 dt) {
+    f32 t = fade.elapsed + dt;
+    fade.elapsed = t;
+    if (t < fade.duration) {
+        f32 k = Progress(t, fade.duration);
+        return fade.start + k * (fade.target - fade.start);
     }
-};
-
-struct UnkTween1_l8e583c {
-    f32 current;
-    f32 start;
-    f32 target;
-    f32 duration;
-    f32 elapsed;
-
-    bool Done() const { return NearW(current, target); }
-    f32 Step(f32 dt) {
-        f32 t = elapsed + dt;
-        elapsed = t;
-        if (t < duration) {
-            f32 k = Progress(t, duration);
-            return start + k * (target - start);
-        }
-        return target;
-    }
-};
+    return fade.target;
+}
 
 class UnkTweenSet_l8e583c {
 public:
@@ -133,11 +118,11 @@ public:
     u8 pad_0x8[0x14];
     UnkTween3_l8e583c field_0x1c;
     UnkTween3_l8e583c field_0x48;
-    UnkTween4_l8e583c field_0x74;
-    UnkTween4_l8e583c field_0xac;
-    UnkTween1_l8e583c field_0xe4;
-    UnkTween1_l8e583c field_0xf8;
-    UnkTween1_l8e583c field_0x10c;
+    ColorLerp field_0x74;
+    ColorLerp field_0xac;
+    UnkFade1D field_0xe4;
+    UnkFade1D field_0xf8;
+    UnkFade1D field_0x10c;
 };
 static_assert(__builtin_offsetof(UnkTweenSet_l8e583c, field_0x74) == 0x74, "layout");
 static_assert(__builtin_offsetof(UnkTweenSet_l8e583c, field_0x10c) == 0x10c, "layout");
@@ -149,24 +134,24 @@ void fn_71008e583c(UnkTweenSet_l8e583c* self, f32 dt) {
     if (!self->field_0x48.Done())
         self->field_0x48.Step(dt);
     self->vf_0x80();
-    if (!self->field_0x74.Done()) {
+    if (!Done(self->field_0x74)) {
         fn_71008c6b0c(reinterpret_cast<UnkColorLerp_A4_b75*>(&self->field_0x74), dt);
         self->vf_0x88();
     }
-    if (!self->field_0xac.Done()) {
+    if (!Done(self->field_0xac)) {
         fn_71008c6b0c(reinterpret_cast<UnkColorLerp_A4_b75*>(&self->field_0xac), dt);
         self->vf_0x90();
     }
-    if (!self->field_0xe4.Done()) {
-        self->field_0xe4.current = self->field_0xe4.Step(dt);
+    if (!Done(self->field_0xe4)) {
+        self->field_0xe4.current = Step(self->field_0xe4, dt);
         self->vf_0x98();
     }
-    if (!self->field_0xf8.Done()) {
-        self->field_0xf8.current = self->field_0xf8.Step(dt);
+    if (!Done(self->field_0xf8)) {
+        self->field_0xf8.current = Step(self->field_0xf8, dt);
         self->vf_0xa0();
     }
-    if (!self->field_0x10c.Done()) {
-        self->field_0x10c.current = self->field_0x10c.Step(dt);
+    if (!Done(self->field_0x10c)) {
+        self->field_0x10c.current = Step(self->field_0x10c, dt);
         self->vf_0xa8();
     }
 }

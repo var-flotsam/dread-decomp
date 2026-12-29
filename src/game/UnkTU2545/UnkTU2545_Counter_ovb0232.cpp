@@ -4,13 +4,12 @@
 #include <stdio.h>
 #include "base/UnkStrIdPathRecord_b48.h"
 
-#include "base/global/timeline/CEvent.h"
 #include "game/UnkGuiDisplayObject.h"
 #include "game/UnkGuiLabel.h"
+#include "game/UnkGuiTextFromString.h"
 #include "game/UnkTU0.h"
 #include "game/UnkTU32.h"
 #include "game/sound/CSoundManager.h"
-#include "base/snd/SoundHandle.h"
 #include "game/UnkTU2747.h"
 #include "types.h"
 
@@ -19,14 +18,7 @@ struct UnkDropTarget;
 namespace base::snd { struct SoundSlot; }
 
 extern UnkStrIdPathRecord_b48 g_unk_71727bdfb0 __attribute__((visibility("hidden")));
-struct UnkWideStr_0x20;
 using UnkGuiObj = UnkGuiDisplayObject;
-
-struct UnkCountText_b0232 {
-    UnkGuiText text;
-    explicit UnkCountText_b0232(const char* str) { fn_7100066b38(reinterpret_cast<UnkWideStr_0x20*>(this), str); }
-    ~UnkCountText_b0232() { fn_7100066e44(this); }
-};
 
 struct UnkCopiedIds_b0232 {
     UnkStrIdPathRecord_b48 record;
@@ -54,7 +46,7 @@ void fn_7100dd686c(UnkCounterPanel_b0232* self) {
         char buf[0x80];
         sprintf(buf, "%u", self->count);
         {
-            UnkCountText_b0232 text(buf);
+            UnkGuiTextFromString text(buf);
             fn_71011cdce8(self->field_0x140, false);
             fn_71011cdc30(self->field_0x140, false);
             fn_71011ec468(static_cast<UnkGuiLabel*>(self->field_0x140), text.text, false);

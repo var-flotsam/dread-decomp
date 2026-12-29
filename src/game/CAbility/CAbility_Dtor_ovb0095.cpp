@@ -8,6 +8,7 @@
 #include "game/CAbility.h"
 #include "game/CGameObject.h"
 #include "game/CSpecialEnergyComponent.h"
+#include "game/UnkAbilityMember.h"
 #include "types.h"
 
 struct UnkLifeComponent;
@@ -50,42 +51,24 @@ bool fn_71002f92d4(UnkAbilityAmount_ovb0095* self) {
 struct UnkCameraCtrl_ovb0049;
 struct UnkOpticAbility_ovb0059;
 
-// A value holder: a reflected value and four pairs cleared on destruction.
-struct UnkAbilityValueHolder_ovb0095 {
-    void** vtable;
-    u64 field_0x8;
-    u64 field_0x10;
-    base::reflection::UnkReflValue value;
-    base::UnkClearedPair pairs[4];
-
-    void Destroy() {
-        for (int i = 3; i >= 0; --i)
-            pairs[i].~UnkClearedPair();
-        vtable = &g_unk_7101a225f8[2];
-        fn_71000a1c60(&value);
-    }
-};
-static_assert(sizeof(UnkAbilityValueHolder_ovb0095) == 0x70, "holder size");
-
-struct UnkAbilityMember_ovb0095 {
-    void** vtable;
-    u64 field_0x8;
-    u64 field_0x10;
-    u64 field_0x18;
-    u32 field_0x20;
-};
+static inline void DestroyHolder(base::UnkValueHolder<CAbility>& holder) {
+    for (int i = 3; i >= 0; --i)
+        holder.pairs[i].~UnkClearedPair();
+    holder.vtable = &g_unk_7101a225f8[2];
+    fn_71000a1c60(&holder.value);
+}
 
 struct UnkAbility_ovb0095 {
     void** vtable;
     u64 field_0x8;
-    UnkAbilityMember_ovb0095 member;  // 0x10
+    UnkAbilityMember member;          // 0x10
     u8 pad_0x38[0xb0];
-    UnkAbilityValueHolder_ovb0095 holders[6];  // 0xe8
+    base::UnkValueHolder<CAbility> holders[6];  // 0xe8
 
     void DestroyMembers() {
         vtable = &g_unk_7101a223f8[2];
         for (int i = 5; i >= 0; --i)
-            holders[i].Destroy();
+            DestroyHolder(holders[i]);
         member.vtable = &g_unk_7101a22650[2];
         member.field_0x20 = 0;
         member.field_0x10 = 0;

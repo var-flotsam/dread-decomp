@@ -4,6 +4,7 @@
 // back at `self`.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
+#include "base/global/StringPool.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "base/reflection/UnkReflStatics.h"
@@ -20,13 +21,6 @@ using base::reflection::ReflectedObject;
 struct UnkActorDefFactory;
 struct UnkPowerUpLifeEntry_b52;
 struct UnkPowerUpLifeType_b52;
-
-
-struct UnkGrappleName_l833538 {
-    u8 unk_0x0[0x10];
-    char text[0x34];
-    u32 use_count;  // 0x44
-};
 
 struct alignas(8) UnkGrappleDefType_l833538 {
     u32 id;
@@ -73,9 +67,9 @@ void fn_7100833538(UnkGrappleBeamGun_l833538* self) {
         UnkActorDefFactory* factory = g_unk_71726a0220;
         CStrId* id = reinterpret_cast<CStrId*>(IdTable() + 0x1240);
         u32 type_id = g_unk_7172a0ba4c;
-        UnkGrappleName_l833538* name = reinterpret_cast<UnkGrappleName_l833538*>(id->data);
-        ++name->use_count;
-        const char* text = reinterpret_cast<UnkGrappleName_l833538*>(id->data)->text;
+        base::global::StringPoolEntry* name = id->data;
+        ++name->reads;
+        const char* text = reinterpret_cast<const char*>(&id->data->string);
         type.id = type_id;
         entry = reinterpret_cast<ReflectedObject*>(
             fn_710119438c(factory, text, id, reinterpret_cast<const UnkPowerUpLifeType_b52&>(type), nullptr));

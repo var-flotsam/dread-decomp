@@ -13,8 +13,10 @@
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkGameManagerIdTable.h"
+#include "game/UnkStaticZero_71726b5354.h"
 #include "game/UnkTU1730.h"
 #include "game/UnkTU2553.h"
+#include "game/UnkTrackRecord_ovb0082.h"
 #include "types.h"
 
 struct UnkGunComponent;
@@ -39,22 +41,8 @@ struct UnkMagnetParams_l9aadf4 {
     s32 pose_kind;  // 0x1c0
 };
 
-// The track that fills the request in.
-struct UnkMagnetTrack_l9aadf4 {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10();
-    virtual void vf_0x18(ActionInsertRequest* request);
-};
-
-// A small flag value whose constructors are not constexpr, so its static is guarded.
-struct UnkFlags_l9aadf4 {
-    u32 value;
-    UnkFlags_l9aadf4() { value = 0; }
-};
-
-inline const UnkFlags_l9aadf4& UnkNone_l9aadf4() {
-    static UnkFlags_l9aadf4 s_value;
+inline const UnkStaticZero_71726b5354& UnkNone_l9aadf4() {
+    static UnkStaticZero_71726b5354 s_value;
     return s_value;
 }
 
@@ -87,7 +75,7 @@ void fn_71009aadf4(UnkMagnetParams_l9aadf4* self) {
 
     UnkTrackQuery query = {fn_7100c5bb9c(), nullptr, -1.0f};
     if (fn_710117b08c(animation, &query)) {
-        reinterpret_cast<UnkMagnetTrack_l9aadf4*>(query.result)->vf_0x18(&request);
+        reinterpret_cast<UnkTrackRecord_ovb0082*>(query.result)->vf_0x18(&request);
     } else {
         switch (self->pose_kind) {
         case 0:

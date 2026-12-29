@@ -19,26 +19,10 @@
 using base::math::Vector3;
 using base::reflection::ReflectedObject;
 
-struct UnkOptVec3_l6469ac {
-    Vector3 value;
-    bool has;
-
-    void Clear() {
-        value.x = 0.0f;
-        value.y = 0.0f;
-        value.z = 0.0f;
-        has = false;
-    }
-    void Set(const Vector3& v) {
-        value = v;
-        has = true;
-    }
-};
-
 // A follow-in-path navigation request (vtable g_unk_7101a59f90).
 struct UnkFollowInPathRequest_l6469ac {
     void** vtable;
-    UnkOptVec3_l6469ac direction;  // 0x8
+    UnkRequestVector direction;    // 0x8
     UnkOpt_l5a5b98<f32> speed;     // 0x18
     u64 field_0x20;
     u64 field_0x28;
@@ -49,7 +33,7 @@ struct UnkFollowInPathRequest_l6469ac {
     u32 field_0x4c;
     bool has_0x4c;  // 0x50: whether field_0x4c is set
     UnkOpt_l5a5b98<bool> field_0x51;
-    UnkOptVec3_l6469ac start;  // 0x54
+    UnkRequestVector start;  // 0x54
 
     UnkFollowInPathRequest_l6469ac() {
         speed.has = false;

@@ -30,6 +30,7 @@
 #include "game/CCentralUnitCannonBeamMovementComponent.h"
 #include "game/CScenario.h"
 #include "game/CWaterTriggerChangeComponent.h"
+#include "game/UnkBoundFunction.h"
 #include "game/UnkFileRequestArgs.h"
 #include "game/UnkGameBlackboard.h"
 #include "game/UnkGameManager.h"
@@ -146,14 +147,6 @@ void fn_7100df2acc(UnkGameManager* manager) {
 }
 
 // ---- fn_7100dec69c
-struct UnkCallableBase_b205 {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10();
-    virtual void vf_0x18();
-    virtual void Destroy();
-    virtual void DestroyDeallocate();
-};
 struct UnkSmallFunction_b205 {
     struct Callable {
         char* vtable;
@@ -164,7 +157,7 @@ struct UnkSmallFunction_b205 {
         Callable buf;
         u8 raw[0x20];
     };
-    UnkCallableBase_b205* target;
+    UnkBoundCallableBase* target;
     u64 field_0x28;
     ~UnkSmallFunction_b205() {
         if (reinterpret_cast<void*>(this) == reinterpret_cast<void*>(target))
@@ -181,7 +174,7 @@ void fn_7100dec69c(UnkGameManager* self, f32 value, bool flag) {
         f.buf.vtable = g_unk_7101aa87e8 + 0x10;
         f.buf.a = 0xa0;
         f.buf.b = 1;
-        f.target = reinterpret_cast<UnkCallableBase_b205*>(&f);
+        f.target = reinterpret_cast<UnkBoundCallableBase*>(&f);
         fn_7100dec38c(self, &f, value, flag, true, true);
     }
     fn_7100d8be38(self->field_0x2848, value);

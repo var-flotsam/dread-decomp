@@ -8,24 +8,15 @@
 #include "game/UnkActor.h"
 #include "game/UnkResult_0x18_gdo.h"
 #include "game/UnkTU811.h"
+#include "game/UnkValueSource_gdo.h"
 #include "types.h"
 #include "base/reflection/TypeObject.h"
 
-struct UnkValueSet_A3_b65 {
-    u8 unk_0x0[0x18];
-    u64 count;
-};
+struct UnkValueSource_A3_b65;
 
-// An argument: the value is inline unless it is kind 1 or its type is 9 bytes or more.
-struct UnkValueSource_A3_b65 {
-    void* holder;
-    UnkValueSet_A3_b65* set;
-    u8 unk_0x10[4];
-    s32 kind;
-};
-
+// The value is inline unless it is kind 1 or its type is 9 bytes or more.
 template <class T>
-static inline T* PickArg_A3_b65(UnkValueSource_A3_b65* src) {
+static inline T* PickArg_A3_b65(UnkValueSource_gdo* src) {
     if (src->kind == 1 || src->set->count >= 9)
         return static_cast<T*>(src->holder);
     return reinterpret_cast<T*>(src);
@@ -88,7 +79,7 @@ struct UnkEmmyPropOwner_A3_b65 {
 
 UnkResult_0x18_gdo fn_710056524c(void* unused, UnkEmmyPropOwner_A3_b65* owner, UnkValueSource_A3_b65** source) {
     UnkEmmyPropComponent_A3_b65* target = owner->target;
-    bool v = *PickArg_A3_b65<bool>(*source);
+    bool v = *PickArg_A3_b65<bool>(reinterpret_cast<UnkValueSource_gdo*>(*source));
     target->field_0x29ee0->vf_0xd8()->field_0x38 = v;
     if (v != target->field_0x14778) {
         target->field_0x14778 = v;
@@ -101,7 +92,7 @@ UnkResult_0x18_gdo fn_710056524c(void* unused, UnkEmmyPropOwner_A3_b65* owner, U
 
 UnkResult_0x18_gdo fn_7100565538(void* unused, UnkEmmyPropOwner_A3_b65* owner, UnkValueSource_A3_b65** source) {
     UnkEmmyPropComponent_A3_b65* target = owner->target;
-    bool v = *PickArg_A3_b65<bool>(*source);
+    bool v = *PickArg_A3_b65<bool>(reinterpret_cast<UnkValueSource_gdo*>(*source));
     target->field_0x29ee0->vf_0xd8()->field_0x128 = v;
     target->field_0x14c20 = target->field_0x29ee0->vf_0xd8()->field_0x128;
     UnkResult_0x18_gdo result = {};
@@ -111,7 +102,7 @@ UnkResult_0x18_gdo fn_7100565538(void* unused, UnkEmmyPropOwner_A3_b65* owner, U
 
 UnkResult_0x18_gdo fn_7100565430(void* unused, UnkEmmyPropOwner_A3_b65* owner, UnkValueSource_A3_b65** source) {
     UnkEmmyPropComponent_A3_b65* target = owner->target;
-    f32 v = *PickArg_A3_b65<f32>(*source);
+    f32 v = *PickArg_A3_b65<f32>(reinterpret_cast<UnkValueSource_gdo*>(*source));
     target->field_0x29ee0->vf_0xd8()->field_0x124 = v < 0.0f ? 0.0f : v;
     target->field_0x14c1c = target->field_0x29ee0->vf_0xd8()->field_0x124;
     UnkResult_0x18_gdo result = {};
@@ -123,7 +114,7 @@ UnkResult_0x18_gdo fn_7100565430(void* unused, UnkEmmyPropOwner_A3_b65* owner, U
 // CEmmyAIComponent::ETargetPerceptionType, base::reflection::TypeObject<CEmmyAIComponent::ETargetPerceptionType, UnkEnumType>::object, and a pointer), each argument null when it
 // holds no value, passed to fn_7100546a30 with the owner actor (+0x30).
 template <class T>
-static inline T* PickArgOrNull_A3_b65(UnkValueSource_A3_b65* src) {
+static inline T* PickArgOrNull_A3_b65(UnkValueSource_gdo* src) {
     if (!src->set)
         return nullptr;
     return PickArg_A3_b65<T>(src);
@@ -147,7 +138,7 @@ struct UnkEmmyPerceptionOwner_A3_b65 {
 
 UnkResult_0x18_gdo CEmmyAIComponent_InvokeAddLastTargetPerception(void* unused, UnkEmmyPerceptionOwner_A3_b65* owner,
                                     UnkValueSource_A3_b65** source) {
-    UnkValueSource_A3_b65* args = *source;
+    auto* args = reinterpret_cast<UnkValueSource_gdo*>(*source);
     UnkEmmyPerceptionComponent_A3_b65* target = owner->target;
     base::global::CStrId* name = PickArgOrNull_A3_b65<base::global::CStrId>(&args[0]);
     void* arg = PickArgOrNull_A3_b65<void>(&args[1]);

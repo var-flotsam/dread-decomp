@@ -4,6 +4,7 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/Matrix44.h"
 #include "base/math/Vector3.h"
+#include "base/reflection/CClass.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/CEnemyMovement.h"
@@ -38,14 +39,6 @@ struct UnkSinkParams_l44aae8 {
         kind = 0;
         field_0x18 = {};
         field_0x28 = {};
-    }
-};
-
-struct UnkDashCommander_l44aae8 {
-    void** vtable;
-
-    const base::reflection::CType* vf_0x0() {
-        return reinterpret_cast<const base::reflection::CType* (*)(UnkDashCommander_l44aae8*)>(vtable[0])(this);
     }
 };
 
@@ -84,8 +77,8 @@ static inline base::math::Vector3 Facing_l44aae8(const base::math::Matrix44& m) 
 }
 
 bool fn_710044aae8(UnkHyperDashAim_l44aae8* self) {
-    auto* ai = static_cast<UnkDashCommander_l44aae8*>(self->owner->field_0x240);
-    if (!ai || !fn_710009d50c(ai->vf_0x0(), fn_710044e708()))
+    auto* ai = static_cast<base::reflection::ReflectedObject*>(self->owner->field_0x240);
+    if (!ai || !fn_710009d50c(ai->refl_GetDynamicClass(), fn_710044e708()))
         return false;
 
     self->field_0x6c = 0;

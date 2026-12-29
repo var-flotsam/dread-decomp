@@ -9,6 +9,8 @@
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/CEnemyMovement.h"
+#include "game/UnkPointTarget.h"
+#include "game/UnkStoredReflValue.h"
 #include "game/UnkTU2702.h"
 #include "game/behaviortree/CBehavior.h"
 #include "game_s2/UnkParams.h"
@@ -18,9 +20,6 @@
 using base::math::Vector3;
 using base::reflection::CType;
 using base::reflection::ReflectedObject;
-using base::reflection::UnkReflValue;
-
-extern void* g_unk_7101a25b60[];  // CAIGotoPointNavigationState::SPointTarget's vtable
 
 // The owner's CEnemyMovement as the turn reads it.
 struct UnkAutsniperMovement_l3d9e00 {
@@ -50,13 +49,6 @@ struct UnkChangeAutsniperDir_l3d9e00 {
     UnkAutsniperOwner_l3d9e00* owner;  // 0x18
 };
 
-// The navigation's point target (CAIGotoPointNavigationState::SPointTarget's layout).
-struct UnkPointTarget_l3d9e00 {
-    void** vtable;
-    Vector3 point;
-    explicit UnkPointTarget_l3d9e00(const Vector3& point_) : vtable(g_unk_7101a25b60 + 2), point(point_) {}
-};
-
 // The parameter block's options: a value and whether it was given.
 template <class T>
 struct UnkOption_l3d9e00 {
@@ -75,27 +67,6 @@ struct UnkOptionCallback_l3d9e00 {
     void (*fn)();
 
     UnkOptionCallback_l3d9e00() : context(nullptr), fn(nullptr) {}
-};
-
-struct UnkOptionValue_l3d9e00 : UnkReflValue {
-    UnkOptionValue_l3d9e00() {
-        data = nullptr;
-        type = nullptr;
-        alloc_flags = 2;
-        by_reference = 1;
-    }
-
-    // Stores the object as the value: in place when the value already holds a compatible type.
-    void Store(const CType* new_type, const void* object) {
-        const CType* current = type;
-        if (current && by_reference == 0 &&
-            (current == new_type ? new_type->m_copyAssign != nullptr : fn_710009d52c(new_type, current))) {
-            fn_71000a1cc8(this, new_type, object);
-        } else {
-            fn_71000a1c60(this);
-            fn_71000a18d4(this, new_type, object, false);
-        }
-    }
 };
 
 // What every kind of block has.
@@ -130,7 +101,7 @@ struct UnkGotoParams_l3d9e00 : UnkParamsBase_l3d9e00 {
     bool has_field_0x60;  // 0x68
     bool field_0x69;
     bool has_field_0x69;
-    UnkOption_l3d9e00<UnkOptionValue_l3d9e00> target;  // 0x70
+    UnkOption_l3d9e00<UnkStoredReflValue> target;  // 0x70
 
     UnkGotoParams_l3d9e00()
         : has_field_0x38(false), has_field_0x3d(false),
@@ -205,7 +176,7 @@ void fn_71003d9e00(UnkChangeAutsniperDir_l3d9e00* self) {
         to = far_limit;
 
     UnkGotoParams_l3d9e00 params;
-    UnkPointTarget_l3d9e00 target(to);
+    UnkPointTarget target(to);  // vtable g_unk_7101a25b60, CAIGotoPointNavigationState::SPointTarget's
     params.target.set = true;
     params.target.value.Store(CAIGotoPointNavigationState::SPointTarget::refl_GetClass(), &target);
     params.field_0x18.Set(1.0f);

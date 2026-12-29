@@ -10,6 +10,7 @@
 #include "game/CBossAIComponent.h"
 #include "game/CCharClassChozoCommanderAIComponent.h"
 #include "game/CModelUpdaterComponent.h"
+#include "game/UnkCoreXQuery.h"
 #include "game/UnkTU2702.h"
 #include "game_s2/WeakHandle.h"
 #include "types.h"
@@ -22,12 +23,6 @@ extern char g_unk_71016496e0[];
 extern char g_unk_71016496e8[];
 
 void fn_710045696c();
-
-struct UnkCoreXQuery_A2_b73 {
-    u8 pad_0x0[0x8];
-    WeakHandle** field_0x8;
-    u32 field_0x10;
-};
 
 struct UnkArenaSource_l450084 {
     void** vtable;

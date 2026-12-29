@@ -4,18 +4,12 @@
 #include "base/reflection/UnkClassGetters.h"
 #include "base/math/UnkZeroVector3.h"
 #include "base/reflection/TypeObject.h"
+#include "game/UnkIdStatics20.h"
 #include "game/UnkWord12.h"
 
 using namespace unk_static_init;
 
-struct UnkStatics_71003f4220 {
-    HeaderIds ids;
-    u8 pad_0x18[0x8];
-    StrIdBase field_0x20;
-    StrIdBase field_0x28;
-    u8 field_0x30[8];
-};
-extern UnkStatics_71003f4220 g_unk_71726c2868 __attribute__((visibility("hidden")));
+extern UnkIdStatics20 g_unk_71726c2868 __attribute__((visibility("hidden")));
 extern char g_unk_71726c26f0[];
 namespace CBigkranXSpitAttack { enum class EState : s32; }
 template <> UnkEnumType base::reflection::TypeObject<CBigkranXSpitAttack::EState, UnkEnumType>::object asm("g_unk_71726c26f8");

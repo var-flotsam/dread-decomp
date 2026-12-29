@@ -12,9 +12,9 @@
 #include "game/CCharacterMovement.h"
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkGameManagerIdTable.h"
+#include "game/UnkSplitInsertRequest.h"
 #include "game/UnkTU1455.h"
 #include "game/UnkTU1501.h"
-#include "game/UnkTU1730.h"
 #include "game/UnkXformNode.h"
 #include "reflected/CCharClassCheckFloorHitExtraDistanceTrack.h"
 #include "reflected/CCharClassForceDefaultActionTrack.h"
@@ -23,34 +23,8 @@
 using base::math::CVector3D;
 using base::math::Vector3;
 
-// TActionInsertFlagset with an assignment of its own, so that a request's assignment copies its two flag
-// sets one by one after the block of plain members.
-struct UnkInsertFlags_l9b25b0 {
-    u32 bits;
-
-    explicit UnkInsertFlags_l9b25b0(u32 bits_) : bits(bits_) {}
-    UnkInsertFlags_l9b25b0(const UnkInsertFlags_l9b25b0& other) = default;
-    UnkInsertFlags_l9b25b0& operator=(const UnkInsertFlags_l9b25b0& other) {
-        bits = other.bits;
-        return *this;
-    }
-};
-
-// ActionInsertRequest with those flag sets.
-struct UnkInsertRequest_l9b25b0 {
-    s64 action;                          // 0x0
-    ActionBlendTime time;                // 0x8
-    AnimTimeRef start;                   // 0x18
-    UnkInsertFlags_l9b25b0 insertFlags;  // 0x24
-    UnkInsertFlags_l9b25b0 layers;       // 0x28
-
-    UnkInsertRequest_l9b25b0(ActionBlendTime time_, AnimTimeRef start_, u32 layers_)
-        : action(-1), time(time_), start(start_), insertFlags(0), layers(layers_) {}
-};
-static_assert(sizeof(UnkInsertRequest_l9b25b0) == sizeof(ActionInsertRequest), "layout");
-
-static inline const UnkInsertRequest_l9b25b0& AsInsertRequest(const ActionInsertRequest& request) {
-    return reinterpret_cast<const UnkInsertRequest_l9b25b0&>(request);
+static inline const UnkSplitInsertRequest& AsInsertRequest(const ActionInsertRequest& request) {
+    return reinterpret_cast<const UnkSplitInsertRequest&>(request);
 }
 
 // A 64-bit word at a 4-byte aligned offset.
@@ -59,7 +33,7 @@ typedef u64 UnkU64Align4_l9b25b0 __attribute__((aligned(4)));
 // CSamusMovementState::CParams (vtable g_unk_7101a22cb8), finished as one of its derived classes.
 struct UnkStateParams_l9b25b0 {
     void* vtable;
-    UnkInsertRequest_l9b25b0 request;  // 0x8
+    UnkSplitInsertRequest request;  // 0x8
     u32 field_0x38;
     UnkU64Align4_l9b25b0 field_0x3c;
     u32 field_0x44;
@@ -81,7 +55,7 @@ struct UnkTweakFallTrack_l9b25b0 {
     virtual void vf_0x0();
     virtual void vf_0x8();
     virtual void vf_0x10();
-    virtual void vf_0x18(UnkInsertRequest_l9b25b0* request);
+    virtual void vf_0x18(UnkSplitInsertRequest* request);
 };
 
 struct UnkMoveStateCur_l9b25b0 {

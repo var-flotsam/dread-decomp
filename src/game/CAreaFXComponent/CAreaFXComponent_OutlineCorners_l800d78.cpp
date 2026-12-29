@@ -10,6 +10,7 @@
 #include "game/UnkBox2D.h"
 #include "game/UnkCollisionShape.h"
 #include "game/UnkHitVec_l64b884.h"
+#include "game/UnkRecord.h"
 #include "game/UnkTU2510.h"
 #include "game/UnkTU365.h"
 #include "game/UnkTU437.h"
@@ -28,21 +29,15 @@ static inline void ReleaseRef_l800d78(UnkRefObject* p) {
 }
 
 #pragma pack(push, 4)
-struct UnkAreaFXHit_l800d78 {
-    UnkRefObject* first;
-    UnkRefObject* second;
-    u8 pad_0x10[0x38];
-};
-
 // The hits of one query (vtable g_unk_7101a23c80).
 struct UnkAreaFXHitList_l800d78 {
     void** vtable;
     u32 count;
-    u8 storage[128 * sizeof(UnkAreaFXHit_l800d78)];  // 0xc
+    u8 storage[128 * sizeof(UnkRecord)];  // 0xc
     u32 pad_0x240c;
 
-    UnkAreaFXHit_l800d78* begin() { return reinterpret_cast<UnkAreaFXHit_l800d78*>(storage); }
-    UnkAreaFXHit_l800d78* end() { return begin() + count; }
+    UnkRecord* begin() { return reinterpret_cast<UnkRecord*>(storage); }
+    UnkRecord* end() { return begin() + count; }
 
     UnkAreaFXHitList_l800d78() {
         vtable = g_unk_7101a23c80 + 2;
@@ -51,8 +46,8 @@ struct UnkAreaFXHitList_l800d78 {
     ~UnkAreaFXHitList_l800d78() {
         vtable = g_unk_7101a23c80 + 2;
         for (u64 i = 0; i < count; i++) {
-            ReleaseRef_l800d78(begin()[i].second);
-            ReleaseRef_l800d78(begin()[i].first);
+            ReleaseRef_l800d78(begin()[i].field_0x8);
+            ReleaseRef_l800d78(begin()[i].field_0x0);
         }
         count = 0;
     }
@@ -225,8 +220,8 @@ void fn_7100800d78(UnkAreaFX_l80151c* self, const UnkAreaFXRecord_A5_b66* rect, 
         if (QueryCollisionTreeForTransformedShapeOverlaps(tree, 1, reinterpret_cast<UnkShape*>(&shape),
                                                           reinterpret_cast<const UnkMtx44*>(&g_unk_7101a1a680),
                                                           &hits, 0)) {
-            UnkAreaFXHit_l800d78* first = nullptr;
-            for (UnkAreaFXHit_l800d78 *hit = hits.begin(), *end = hits.end(); hit != end; ++hit) {
+            UnkRecord* first = nullptr;
+            for (UnkRecord *hit = hits.begin(), *end = hits.end(); hit != end; ++hit) {
                 if (!first) {
                     first = hit;
                 } else {

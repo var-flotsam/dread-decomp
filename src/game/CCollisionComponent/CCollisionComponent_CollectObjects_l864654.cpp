@@ -3,32 +3,10 @@
 // each flagged record through the container's vf_0x170 first.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
+#include "game/UnkCollisionRecordView.h"
 #include "types.h"
 
-struct UnkCollisionShape_l864654 {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10();
-    virtual void vf_0x18();
-    virtual void vf_0x20();
-    virtual void vf_0x28();
-    virtual void vf_0x30();
-    virtual void vf_0x38();
-    virtual void vf_0x40();
-    virtual void vf_0x48();
-    virtual void vf_0x50();
-    virtual u32 vf_0x58();
-    u8 unk_0x8[0x62];
-    bool enabled;  // 0x6a
-};
-
-struct UnkCollisionRecord_l864654 {
-    u8 unk_0x0[0x18];
-    bool dirty;  // 0x18
-    u8 unk_0x19[0xf];
-    UnkCollisionShape_l864654* object;  // 0x28
-};
-static_assert(sizeof(UnkCollisionRecord_l864654) == 0x30, "record size");
+struct UnkCollisionShape_l864654;
 
 struct UnkCollisionContainer_l864654 {
     virtual void vf_0x0();
@@ -77,9 +55,9 @@ struct UnkCollisionContainer_l864654 {
     virtual void vf_0x158();
     virtual void vf_0x160();
     virtual void vf_0x168();
-    virtual void vf_0x170(UnkCollisionRecord_l864654* record, s32 a);
+    virtual void vf_0x170(UnkCollisionRecord_l864374* record, s32 a);
     u8 unk_0x8[0x40];
-    UnkCollisionRecord_l864654* records;  // 0x48
+    UnkCollisionRecord_l864374* records;  // 0x48
     u32 recordCount;                      // 0x50
 };
 
@@ -87,14 +65,14 @@ void CCollisionComponent_CollectObjectsByMask(UnkCollisionContainer_l864654* sel
                    base::global::CRntVector<UnkCollisionShape_l864654*>* out, bool all) {
     out->Reserve(self->recordCount);
     for (u64 i = 0; i < self->recordCount; ++i) {
-        UnkCollisionRecord_l864654* record = &self->records[i];
+        UnkCollisionRecord_l864374* record = &self->records[i];
         if (!all && !record->object->enabled)
             continue;
         if (!(record->object->vf_0x58() & mask))
             continue;
         if (record->dirty)
             self->vf_0x170(record, 0);
-        UnkCollisionShape_l864654* object = record->object;
+        UnkCollisionShape_l864654* object = reinterpret_cast<UnkCollisionShape_l864654*>(record->object);
         out->PushBack(object);
     }
 }

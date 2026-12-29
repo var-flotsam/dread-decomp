@@ -47,6 +47,7 @@
 #include "game/UnkTU811.h"
 #include "game/behaviortree/CEmmySearchingAction.h"
 #include "game/navmesh/CNavMesh.h"
+#include "game/navmesh/UnkNavMeshIdList.h"
 #include "game_s2/UnkChargeComponent.h"
 #include "game_s2/WeakHandle.h"
 #include "types.h"
@@ -197,11 +198,6 @@ struct UnkNavEntryMap_l54d16c {
 struct UnkNavMeshView_l54d16c {
     u8 pad_0x0[0x310];
     UnkNavEntryMap_l54d16c edges;  // 0x310
-};
-
-struct UnkNavBox_l54d16c {
-    CVector2D min;
-    CVector2D max;
 };
 
 struct UnkLife_l54d16c {
@@ -645,7 +641,7 @@ static inline void CollectBlockedSides(UnkEmmyAI_l54d16c* self) {
     }
     centre.x -= normal.x * 50.0f;
     centre.y -= normal.y * 50.0f;
-    UnkNavBox_l54d16c box;
+    UnkNavMeshBox box;
     box.min = CVector2D{centre.x - 120.0f, centre.y - 120.0f};
     box.max = CVector2D{centre.x + 120.0f, centre.y + 120.0f};
     base::UnkCountedArray<u16, 1024> cells;

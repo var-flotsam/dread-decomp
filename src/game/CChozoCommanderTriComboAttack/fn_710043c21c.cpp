@@ -15,6 +15,7 @@
 #include "game/CChozoCommanderGroundAttack.h"
 #include "game/UnkActor.h"
 #include "game/UnkAnimationComponent.h"
+#include "game/UnkAnimationLink.h"
 #include "game_s2/WeakHandle.h"
 #include "types.h"
 
@@ -29,38 +30,13 @@ struct UnkTriComboAI_l43c21c : base::reflection::ReflectedObject {
 static_assert(__builtin_offsetof(UnkTriComboAI_l43c21c, field_0x15f00) == 0x15f00, "layout");
 
 
-// A listener on an animation: the callback with its context, and the weak handle of what it listens to.
-struct UnkTriComboLink_l43c21c {
-    u8 pad_0x0[0x8];
-    void* context;
-    void (*callback)();
-    UnkWeakRef ref;  // 0x18
-
-    // Stops listening to the animation the handle points at, and drops the handle.
-    void Detach() {
-        if (WeakHandle* h = ref.handle) {
-            if (UnkWeakTarget* target = h->target)
-                fn_710117b3f0(target, this);
-            ResetRef(&ref.handle);
-        }
-    }
-    // Listens to `animation` instead.
-    void Attach(UnkWeakTarget* animation) {
-        Detach();
-        if (animation) {
-            fn_7100316018(animation, &ref);
-            fn_710117b3e8(ref.handle ? ref.handle->target : nullptr, this);
-        }
-    }
-};
-
 struct UnkTriComboAttack_l43c21c {
     u8 pad_0x0[0x8];
     UnkActor* owner;
     u8 pad_0x10[0x48];
     f32 field_0x58;
     f32 field_0x5c;
-    UnkTriComboLink_l43c21c link;  // 0x60
+    UnkAnimationLink link;  // 0x60
 };
 
 void CChozoCommanderTriComboAttack_Start(UnkTriComboAttack_l43c21c* self) {

@@ -3,27 +3,17 @@
 #include "base/UnkPathIdsFromText.h"
 #include "base/UnkStrIdPathPair.h"
 #include "base/global/CFilePathStrId.h"
-#include "base/global/CRntString.h"
 #include "base/global/CStrId.h"
+#include "base/global/StringPool.h"
 #include "game/CCollisionMaterialCacheComponent.h"
 #include "game/UnkTU1428.h"
 #include "game/UnkTU2523.h"
 #include "game/UnkTU57.h"
 #include "types.h"
 
-using base::global::CRntString;
 using base::global::StringPoolEntry;
 
-namespace base::snd { struct SoundHandle; }
 struct UnkEntityWithSound;
-
-// A pooled string's record: the text at +0x10 and a use count at +0x44.
-struct UnkStringRecord_m_ovb0137 {
-    u8 pad_0x0[0x10];
-    CRntString text;
-    u8 pad_0x40[4];
-    u32 uses;  // 0x44
-};
 
 struct UnkAudioPresetParams_m_ovb0137 {
     u32 field_0x0;
@@ -36,11 +26,6 @@ struct UnkAudioPresetEvent_m_ovb0137 {
     StringPoolEntry* name;          // 0x10
     base::core::CAssetLink preset;  // 0x18
     UnkAudioPresetParams_m_ovb0137 params;  // 0x30
-};
-
-struct UnkSoundHandle_m_ovb0137 {
-    void* ref;
-    s64 serial;
 };
 
 struct UnkEventOwner_m_ovb0137 {
@@ -60,11 +45,10 @@ void CCharClassPlayAudioPresetWithMaterialEvent_ResolveAndPlayPreset(UnkAudioPre
     if (!ctx->owner || ctx->owner->field_0x1b5)
         return;
     if (!IsSet(self->preset) && self->name != &g_string_pool->empty) {
-        UnkStringRecord_m_ovb0137* record = reinterpret_cast<UnkStringRecord_m_ovb0137*>(self->name);
-        ++record->uses;
+        ++self->name->reads;
         fn_71000267f8(&self->preset,
                       UnkPathIdsFromText(CRntString_ConcatCStringFirst("audiopreset:system/snd/presets/",
-                                                       &reinterpret_cast<UnkStringRecord_m_ovb0137*>(self->name)->text))
+                                                       &self->name->string))
                           .ids);
     }
     if (IsSet(self->preset)) {
@@ -75,9 +59,7 @@ void CCharClassPlayAudioPresetWithMaterialEvent_ResolveAndPlayPreset(UnkAudioPre
         params.field_0x4 = b;
         params.field_0x8 = true;
         if (fn_710094c9ac(ctx->owner)) {
-            using Play = UnkSoundHandle_m_ovb0137 (*)(UnkEntityWithSound*, void*, void*, u32);
-            reinterpret_cast<Play>(&fn_7100d7c45c)(reinterpret_cast<UnkEntityWithSound*>(ctx->owner),
-                                                   &self->preset, &params, fn_7100798e88());
+            fn_7100d7c45c(reinterpret_cast<UnkEntityWithSound*>(ctx->owner), &self->preset, &params, fn_7100798e88());
         }
     }
 }

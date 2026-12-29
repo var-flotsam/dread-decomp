@@ -5,6 +5,7 @@
 #include "game/CAbility.h"
 #include "game/CAbilityOpticCamouflage.h"
 #include "game/CGunComponent.h"
+#include "game/GunListener.h"
 #include "game_s2/WeakHandle.h"
 #include "types.h"
 
@@ -44,13 +45,6 @@ struct UnkOpticOwner_l3239e0 {
     UnkOpticActor_l3239e0* actor;  // 0x30
 };
 
-// Watches a gun component through the weak handle at +0x18.
-struct UnkOpticListener_l3239e0 {
-    void** vtable;
-    u8 pad_0x8[0x10];
-    WeakHandle* link;  // 0x18
-};
-
 struct UnkOpticAbility_l3239e0 {
     u8 pad_0x0[0x20];
     UnkOpticState_l3239e0* sub_state;  // 0x20
@@ -61,7 +55,7 @@ struct UnkOpticAbility_l3239e0 {
     u8 pad_0xc8[0x2c8];
     s32 field_0x390;
     u8 pad_0x394[0xc];
-    UnkOpticListener_l3239e0 listener;  // 0x3a0
+    GunListener listener;  // 0x3a0
 };
 static_assert(__builtin_offsetof(UnkOpticAbility_l3239e0, field_0x390) == 0x390, "layout");
 static_assert(__builtin_offsetof(UnkOpticAbility_l3239e0, listener) == 0x3a0, "layout");
@@ -78,14 +72,14 @@ void fn_71003239e0(UnkOpticAbility_l3239e0* self, void* other) {
     }
     if (state != 6)
         return;
-    if (WeakHandle* handle = self->listener.link) {
+    if (WeakHandle* handle = self->listener.gun) {
         if (handle->target)
             fn_710083b0bc(handle->target, reinterpret_cast<UnkListener_b40*>(&self->listener));
-        ResetRef(&self->listener.link);
+        ResetRef(&self->listener.gun);
     }
     if (UnkWeakTarget* gun = self->owner->actor->gun) {
-        fn_7100325184(gun, &self->listener.link);
-        fn_710083b0b4(self->listener.link ? self->listener.link->target : nullptr, &self->listener);
+        fn_7100325184(gun, &self->listener.gun);
+        fn_710083b0b4(self->listener.gun ? self->listener.gun->target : nullptr, &self->listener);
     }
     if (UnkOpticPart_l3239e0* part = self->owner->actor->part) {
         if (UnkOpticPartInner_l3239e0* inner = part->inner)

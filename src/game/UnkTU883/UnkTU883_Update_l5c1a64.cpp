@@ -12,6 +12,7 @@
 #include "game/UnkActionSend.h"
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkHydrogigaAI_b0166.h"
+#include "game/UnkSmState_b60.h"
 #include "game/UnkTU883.h"
 #include "game/UnkTimelineCalls.h"
 #include "game/UnkWaterTriggerChange_la68480.h"
@@ -24,36 +25,26 @@ extern UnkHydrogigaKey_b62a3 g_unk_710164a0d0 __attribute__((visibility("hidden"
 UnkHydrogigaTarget_b62a3* CCharClassHydrogigaAIComponent_FindTentacleById(void* part, const u64* key);
 extern const u64 g_unk_710164a0d8;
 
-struct UnkUpdState_l5c1a64 {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void OnEnter(s32 previous);
-    virtual void OnExit(s32 next);
-
-    void* machine;
-    u32 id;
-};
-
 struct UnkUpdMachine_l5c1a64 {
     virtual void vf_0x0();
     virtual void vf_0x8();
     virtual void vf_0x10();
     virtual void vf_0x18();
-    virtual void OnEntered(UnkUpdState_l5c1a64* previous, UnkUpdState_l5c1a64* next);
-    virtual void OnExited(UnkUpdState_l5c1a64* current, UnkUpdState_l5c1a64* next);
+    virtual void OnEntered(UnkSmState_b60* previous, UnkSmState_b60* next);
+    virtual void OnExited(UnkSmState_b60* current, UnkSmState_b60* next);
 
     void* owner;
-    UnkUpdState_l5c1a64* current;
-    UnkUpdState_l5c1a64* previous;
-    base::UnkCountedArray<UnkUpdState_l5c1a64*, 16> states;
+    UnkSmState_b60* current;
+    UnkSmState_b60* previous;
+    base::UnkCountedArray<UnkSmState_b60*, 16> states;
     u32 pending;
     bool busy;
 
-    bool Find(u32 id, UnkUpdState_l5c1a64*& out) {
+    bool Find(u32 id, UnkSmState_b60*& out) {
         u8* storage = states.storage;
         // Keeps the states' address from being derived from the machine's.
         asm("" : "+r"(storage));
-        UnkUpdState_l5c1a64** slot;
+        UnkSmState_b60** slot;
         out = base::FindStateSlot(storage, states.count, id, slot) ? *slot : nullptr;
         return out != nullptr;
     }
@@ -61,16 +52,16 @@ struct UnkUpdMachine_l5c1a64 {
     void SwitchTo(u32 id) {
         if (current && current->id == id)
             return;
-        UnkUpdState_l5c1a64* next;
+        UnkSmState_b60* next;
         if (!Find(id, next))
             return;
         if (current) {
-            current->OnExit(id);
+            current->vf_0x18(id);
             OnExited(current, next);
         }
         previous = current;
         current = next;
-        next->OnEnter(previous ? previous->id : 7);
+        next->vf_0x10(previous ? previous->id : 7);
         OnEntered(previous, next);
     }
 

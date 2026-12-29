@@ -11,6 +11,7 @@
 #include "game/CLogicCamera.h"
 #include "game/UnkCameraCallbackBase_ovb0070.h"
 #include "game/UnkCountedCamera_ovb0070.h"
+#include "game/UnkResolvedLink.h"
 #include "game/UnkTU341.h"
 #include "types.h"
 
@@ -30,15 +31,10 @@ struct UnkCameraRef_ovb0070 {
 
 UnkCameraRef_ovb0070 fn_7101052a30(void* from);
 
-struct UnkCameraHolder_ovb0070 {
-    u8 pad_0x0[0x8];
-    u8 source[0x28];
-    u32 state;
-    u32 pad_0x34;
-    base::CountedRef handle;
-};
+struct UnkCameraHolder_ovb0070;
 
-UnkReflValue fn_7101052e7c(UnkCameraHolder_ovb0070* holder) {
+UnkReflValue fn_7101052e7c(UnkCameraHolder_ovb0070* self) {
+    auto* holder = reinterpret_cast<UnkResolvedLink<void>*>(self);
     if (holder->state == 1) {
         {
             UnkCameraRef_ovb0070 fresh = fn_7101052a30(holder->source);

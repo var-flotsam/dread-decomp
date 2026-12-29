@@ -6,16 +6,16 @@
 #include "base/UnkDestructors.h"
 #include "base/ErasedValueVector.h"
 #include "base/CountedRef.h"
-#include "base/UnkStrIdTable.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
-#include "game/CAbilityGhostAura.h"
 #include "game/CBeamBoxComponent.h"
 #include "game/CCentralUnitAIComponent.h"
 #include "game/CItemLifeComponent.h"
 #include "game/CPullOffGrapplePointComponent.h"
 #include "game/CTimelineComponent.h"
+#include "game/UnkBlackboardIdList.h"
 #include "game/UnkTU341.h"
+#include "game/UnkWeakListener.h"
 #include "game_s2/WeakHandle.h"
 #include "types.h"
 
@@ -46,34 +46,6 @@ struct UnkBeamEntry_l8a6128 {
 };
 static_assert(sizeof(UnkBeamEntry_l8a6128) == 0x48, "entry size");
 
-// The string-id list fn_71008a99e4 builds.
-struct UnkBeamIdList_l8a6128 {
-    u8 field_0x0;
-    base::UnkStrIdMember id;
-    UnkOwnedStrIdTable table;
-};
-
-// A listener that unregisters from its link's owner (fn_710117b3f0) on destruction.
-struct UnkBeamWeakListener_l8a6128 {
-    void** vtable;
-    u8 pad_0x8[0x10];
-    WeakHandle* link;
-
-    ~UnkBeamWeakListener_l8a6128() {
-        vtable = &g_unk_7101a22d48[2];
-        if (WeakHandle* l = link) {
-            bool held = true;
-            if (UnkWeakTarget* target = l->target) {
-                fn_710117b3f0(target, this);
-                l = link;
-                held = l != nullptr;
-            }
-            if (held && --l->ref_count == 0)
-                l->vf_0x10();
-        }
-    }
-};
-
 // A listener that unregisters from its link's owner (fn_7100a2d4d0) on destruction.
 struct UnkBeamListener_l8a6128 {
     void** vtable;
@@ -99,8 +71,8 @@ struct UnkBeamBox_l8a6128 {
     void** vtable;
     u8 pad_0x8[0x380];
     base::global::CRntVector<UnkBeamEntry_l8a6128> entries;  // 0x388
-    UnkBeamIdList_l8a6128 list;                                // 0x3b0
-    UnkBeamWeakListener_l8a6128 listener_0x3e8;
+    UnkBlackboardIdList list;                                // 0x3b0, built by fn_71008a99e4
+    UnkWeakListener listener_0x3e8;
     UnkBeamListener_l8a6128 listener_0x408;
     u8 pad_0x428[0x38];
     base::DeferredSet<void>* registered_in;  // 0x460
@@ -123,8 +95,8 @@ void fn_71008a6128(UnkBeamBox_l8a6128* self) {
     self->callback = nullptr;
     self->callback_object = nullptr;
     self->listener_0x408.~UnkBeamListener_l8a6128();
-    self->listener_0x3e8.~UnkBeamWeakListener_l8a6128();
-    self->list.~UnkBeamIdList_l8a6128();
+    self->listener_0x3e8.~UnkWeakListener();
+    self->list.~UnkBlackboardIdList();
     self->entries.Free();
     fn_71008e05e8(self);
 }

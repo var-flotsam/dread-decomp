@@ -2,30 +2,23 @@
 // for it are stopped (fn_7100f011c4) and its registration node is removed. Returns false if not found.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
+#include "game/UnkKeyRefNodeOf.h"
+#include "game/UnkSoundIdInstance.h"
 #include "game/UnkTU2578.h"
 #include "game/UnkTU324.h"
 #include "game/UnkTU58.h"
 #include "types.h"
 #include "base/UnkLinkedList.h"
 
-struct UnkRefObj_7100f00f4c {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10();
-    s32 ref_count;
-    u8 pad_0xc[0x20];
-    u32 field_0x2c;
-};
-
-static inline void RefAdd(UnkRefObj_7100f00f4c* o) { __atomic_fetch_add(&o->ref_count, 1, __ATOMIC_SEQ_CST); }
-static inline void RefRelease(UnkRefObj_7100f00f4c* o) {
+static inline void RefAdd(UnkSoundIdInstance* o) { __atomic_fetch_add(&o->ref_count, 1, __ATOMIC_SEQ_CST); }
+static inline void RefRelease(UnkSoundIdInstance* o) {
     __atomic_fetch_sub(&o->ref_count, 1, __ATOMIC_SEQ_CST);
     if (__atomic_load_n(&o->ref_count, __ATOMIC_SEQ_CST) == 0)
         o->vf_0x10();
 }
 
 struct UnkRef_7100f00f4c {
-    UnkRefObj_7100f00f4c* ptr;
+    UnkSoundIdInstance* ptr;
     UnkRef_7100f00f4c(const UnkRef_7100f00f4c& o) : ptr(o.ptr) {
         if (ptr)
             RefAdd(ptr);
@@ -36,15 +29,9 @@ struct UnkRef_7100f00f4c {
     }
 };
 
-struct UnkListNode_7100f00f4c {
-    u32 key;
-    UnkRef_7100f00f4c ref;
-    UnkListNode_7100f00f4c* next;
-};
-
-struct UnkList_7100f00f4c : base::UnkLinkedList<UnkListNode_7100f00f4c> {
-    UnkListNode_7100f00f4c* Find(u32 key) {
-        for (UnkListNode_7100f00f4c* n = head; n; n = n->next)
+struct UnkList_7100f00f4c : base::UnkLinkedList<UnkKeyRefNodeOf<UnkRef_7100f00f4c>> {
+    UnkKeyRefNodeOf<UnkRef_7100f00f4c>* Find(u32 key) {
+        for (UnkKeyRefNodeOf<UnkRef_7100f00f4c>* n = head; n; n = n->next)
             if (n->key == key)
                 return n;
         return nullptr;
@@ -85,11 +72,11 @@ struct UnkVideoManager_f00f4c {
     }
 
     bool IsActive(u32 id) {
-        UnkListNode_7100f00f4c* n = field_0x80.Find(id);
+        UnkKeyRefNodeOf<UnkRef_7100f00f4c>* n = field_0x80.Find(id);
         if (!n)
             return false;
         UnkRef_7100f00f4c ref = n->ref;
-        u32 state = ref.ptr->field_0x2c;
+        u32 state = ref.ptr->state;
         return state != 0xa && state != 0xc;
     }
 };
@@ -107,8 +94,8 @@ bool fn_7100f00f4c(UnkVideoManager* manager, u32 id, bool force) {
         return true;
     if (self->IsActive(id) || self->field_0xb0.Find(id))
         fn_7100f011c4(manager, id);
-    if (UnkListNode_7100f00f4c* n = self->field_0x50.Find(id)) {
-        fn_710021ea60(n->ref.ptr);
+    if (UnkKeyRefNodeOf<UnkRef_7100f00f4c>* n = self->field_0x50.Find(id)) {
+        fn_710021ea60(reinterpret_cast<UnkRefObj_7100f00f4c*>(n->ref.ptr));
         self->field_0x50.Remove(n);
         return true;
     }

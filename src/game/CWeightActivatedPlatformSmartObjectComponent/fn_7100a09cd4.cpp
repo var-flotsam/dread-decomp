@@ -2,6 +2,7 @@
 // from the platform's state machine (+0x180), clears the "Finished" flag in the current scenario's blackboard
 // section when it is stored there, and makes the linked usable component usable.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "base/UnkStrIdTable.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "game/CAbilityShinespark.h"
@@ -11,20 +12,12 @@
 #include "game/CWeightActivatedPlatformSmartObjectComponent.h"
 #include "game/UnkGameManager.h"
 #include "base/UnkCountedArray.h"
+#include "game/UnkSmState_b60.h"
 #include "game/UnkTUProperty.h"
 #include "game/UnkTypedValue.h"
 #include "types.h"
 
 using base::global::CStrId;
-
-struct UnkWapState_la09cd4 {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void Enter(s32 previous);
-    virtual void Leave(s32 next);
-    u64 field_0x8;
-    u32 id;
-};
 
 struct UnkWapMachine_la09cd4 {
     static const u32 kLast = 7;
@@ -34,17 +27,17 @@ struct UnkWapMachine_la09cd4 {
     virtual void vf_0x8();
     virtual void vf_0x10();
     virtual void vf_0x18();
-    virtual void OnEnter(UnkWapState_la09cd4* previous, UnkWapState_la09cd4* next);
-    virtual void OnLeave(UnkWapState_la09cd4* current, UnkWapState_la09cd4* next);
+    virtual void OnEnter(UnkSmState_b60* previous, UnkSmState_b60* next);
+    virtual void OnLeave(UnkSmState_b60* current, UnkSmState_b60* next);
 
     u64 field_0x8;
-    UnkWapState_la09cd4* current;
-    UnkWapState_la09cd4* previous;
-    base::UnkCountedArray<UnkWapState_la09cd4*, 16> states;
+    UnkSmState_b60* current;
+    UnkSmState_b60* previous;
+    base::UnkCountedArray<UnkSmState_b60*, 16> states;
     u32 pending;
     bool busy;
 
-    UnkWapState_la09cd4* Find(u32 id) {
+    UnkSmState_b60* Find(u32 id) {
         return base::FindState(states, id);
     }
 
@@ -52,21 +45,21 @@ struct UnkWapMachine_la09cd4 {
         pending = id;
         if (id > kLast || busy)
             return;
-        UnkWapState_la09cd4* cur = current;
+        UnkSmState_b60* cur = current;
         if (!cur || cur->id != id) {
-            UnkWapState_la09cd4* next = Find(id);
+            UnkSmState_b60* next = Find(id);
             if (!next && id != 0) {
                 pending = kNone;
                 return;
             }
             if (cur) {
-                cur->Leave(id);
+                cur->vf_0x18(id);
                 OnLeave(current, next);
             }
             previous = current;
             current = next;
             if (next) {
-                next->Enter(previous ? previous->id : kNone);
+                next->vf_0x10(previous ? previous->id : kNone);
                 OnEnter(previous, next);
             }
         }
@@ -79,18 +72,13 @@ struct UnkWapUsableLink_la09cd4 {
     UnkUsableComponent_b49a4* usable;
 };
 
-struct UnkWapValue_la09cd4 {
-    CStrId name;
-    u64 field_0x8;
-};
-
 struct UnkWap_la09cd4 {
     u8 pad_0x0[0xb8];
     UnkWapUsableLink_la09cd4* usable_link;  // 0xb8
     u8 pad_0xc0[0x180 - 0xc0];
     UnkWapMachine_la09cd4 machine;  // 0x180
     u8 pad_0x230[0x570 - 0x230];
-    UnkWapValue_la09cd4* values;  // 0x570
+    UnkStrIdTableValue* values;  // 0x570
     u64* keys;
     u32 count;
 };
@@ -137,15 +125,15 @@ void CWeightActivatedPlatformSmartObjectComponent_RequestState5AndClearFinished(
     {
         CStrId section = fn_71011a2fbc(manager->field_0x608);
         u64 index = FinishedIndex(self);
-        UnkWapValue_la09cd4* values = self->values;
-        stored = fn_71010474f4(blackboard, section, values[index].name);
+        UnkStrIdTableValue* values = self->values;
+        stored = fn_71010474f4(blackboard, section, values[index].id);
     }
     if (stored) {
         CStrId section = fn_71011a2fbc(g_unk_7101d47310->field_0x608);
         u64 index = FinishedIndex(self);
-        UnkWapValue_la09cd4* values = self->values;
+        UnkStrIdTableValue* values = self->values;
         bool finished = false;
-        SetSectionBool(blackboard, section, reinterpret_cast<UnkPropertyName*>(&values[index].name), &finished);
+        SetSectionBool(blackboard, section, reinterpret_cast<UnkPropertyName*>(&values[index].id), &finished);
     }
 
     if (UnkWapUsableLink_la09cd4* link = self->usable_link) {

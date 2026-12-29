@@ -11,7 +11,9 @@
 #include "game/CAbilityShinespark.h"
 #include "game/CBlackboard.h"
 #include "game/CScenario.h"
+#include "game/UnkActorActiveState.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkPropertyValue.h"
 #include "game/UnkTU1176.h"
 #include "game/UnkTUProperty.h"
 #include "types.h"
@@ -24,25 +26,9 @@ struct UnkCentralUnitState_b49 {
     u32 id;
 };
 
-struct UnkCentralUnitEntity_b49 {
-    u8 pad_0x0[0x1a8];
-    void* field_0x1a8;
-    bool field_0x1b0;
-    u8 pad_0x1b1[3];
-    bool field_0x1b4;
-};
-
 struct UnkCentralUnitLink_b49 {
     u8 pad_0x0[0x10];
-    UnkCentralUnitEntity_b49* entity;
-};
-
-struct UnkCentralUnitValue_b49 {
-    union {
-        CStrId id;
-        UnkPropertyName name;
-    };
-    u64 field_0x8;
+    UnkActorActiveState* entity;
 };
 
 struct UnkCentralUnit_b49 {
@@ -51,11 +37,11 @@ struct UnkCentralUnit_b49 {
     u8 pad_0x48[0x6d8 - 0x48];
     UnkCentralUnitLink_b49* link;
     u8 pad_0x6e0[0x7a0 - 0x6e0];
-    UnkCentralUnitValue_b49* values;
+    UnkPropertyValue* values;
     u64* keys;
     u32 count;
 
-    UnkCentralUnitValue_b49* Find(const UnkProperty& property) {
+    UnkPropertyValue* Find(const UnkProperty& property) {
         u64 index = 0;
         u32 n = count;
         if (n) {
@@ -73,7 +59,7 @@ struct UnkCentralUnit_b49 {
 static inline bool IsDone(UnkCentralUnitLink_b49* link) {
     if (!link || !link->entity)
         return false;
-    UnkCentralUnitEntity_b49* entity = link->entity;
+    UnkActorActiveState* entity = link->entity;
     if (!entity->field_0x1b4)
         return true;
     if (!entity->field_0x1b0)
@@ -91,7 +77,7 @@ void fn_71007717c0(UnkCentralUnit_b49* self) {
         UnkTypedValue v;
         {
             u32 state = self->state ? self->state->id : 8;
-            UnkCentralUnitValue_b49* name = self->Find(g_unk_71727141f8);
+            UnkPropertyValue* name = self->Find(g_unk_71727141f8);
             u32 value = state;
             if (!blackboard->field_0xe8) {
                 v.type = base::reflection::ValueType<s32>();
@@ -103,7 +89,7 @@ void fn_71007717c0(UnkCentralUnit_b49* self) {
         bool known = fn_71010474f4(blackboard, *reinterpret_cast<const CStrId*>(section),
                                    self->Find(g_unk_7172714220)->id);
         if (known || done) {
-            UnkCentralUnitValue_b49* name = self->Find(g_unk_7172714220);
+            UnkPropertyValue* name = self->Find(g_unk_7172714220);
             if (!blackboard->field_0xe8) {
                 v.type = base::reflection::ValueType<bool>();
                 v.value = &done;

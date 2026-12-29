@@ -10,23 +10,6 @@
 #include "game/UnkRenderManager.h"
 #include "types.h"
 
-// The string entry of a file path id: its 64-bit hash.
-struct UnkPathEntry_l0973c0 {
-    u8 pad_0x0[0x30];
-    u32 hash_lo;  // 0x30
-    u32 hash_hi;  // 0x34
-
-    u32 Hash() const { return hash_lo ^ hash_hi; }
-};
-
-// A cache entry: the pool of effects for one path.
-struct UnkFxNode_l0973c0 {
-    UnkPathEntry_l0973c0* key;  // 0x0
-    void* pool;                 // 0x8
-    u8 pad_0x10[0x10];
-    UnkFxNode_l0973c0* next;  // 0x20
-};
-
 struct UnkFxList_l0973c0 : base::UnkVtableList<UnkPtrListNode> {
     // Unlinks and frees `node`; nothing happens if it is not in the list.
     void Erase(UnkPtrListNode* node) {
@@ -59,20 +42,20 @@ struct UnkFxList_l0973c0 : base::UnkVtableList<UnkPtrListNode> {
 
 struct UnkFxCache_l0973c0 {
     u8 pad_0x0[0x48];
-    UnkFxNode_l0973c0** buckets;  // 0x48
+    UnkFxPoolNode** buckets;      // 0x48
     u32 count;                    // 0x50
     u32 bucket_count;             // 0x54
     u8 pad_0x58[0x68];
     UnkFxList_l0973c0 in_use;  // 0xc0
 
-    UnkFxNode_l0973c0* Find(UnkPathEntry_l0973c0* key) {
+    UnkFxPoolNode* Find(const base::global::StringPoolEntry* key) {
         if (!count)
             return nullptr;
         u32 index = key->Hash() % bucket_count;
-        UnkFxNode_l0973c0** bucket = &buckets[index];
+        UnkFxPoolNode** bucket = &buckets[index];
         if (!bucket)
             return nullptr;
-        for (UnkFxNode_l0973c0* node = *bucket; node; node = node->next) {
+        for (UnkFxPoolNode* node = *bucket; node; node = node->next) {
             if (node->key == key)
                 return node;
         }
@@ -85,7 +68,7 @@ void* fn_71010973c0(void* self, const void* path, u32 layer, u32 mode) {
     UnkFxCache_l0973c0* cache = static_cast<UnkFxCache_l0973c0*>(self);
     UnkPooledFx* fx = nullptr;
     if (layer == 0 && mode != 0) {
-        if (UnkFxNode_l0973c0* node = cache->Find(*static_cast<UnkPathEntry_l0973c0* const*>(path))) {
+        if (UnkFxPoolNode* node = cache->Find(*static_cast<const base::global::StringPoolEntry* const*>(path))) {
             if (mode == 1) {
                 fx = reinterpret_cast<UnkPooledFx*>(
                     CFXPool_AcquireFreeObject(static_cast<UnkFxObjectPool*>(node->pool)));

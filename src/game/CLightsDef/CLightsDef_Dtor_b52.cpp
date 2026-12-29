@@ -4,14 +4,10 @@
 // freed, the id released, then the base destructor; fn_7100d9ef14 also frees the object.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkDestructors.h"
-#include "base/global/CRntVector.h"
 #include "base/core/CAsset.h"
 #include "game/CLightsDef.h"
+#include "game/UnkClearedArray_untyped.h"
 #include "types.h"
-
-// Signatures as src/base/file/nx/CDeviceNX/fn_710002ddc0.cpp and
-// src/game/CLightManager/fn_7100e0ccf8.cpp declare them.
-struct UnkClearedArray;
 
 struct UnkLightsDefBase_b52 {
     void** vtable;
@@ -19,28 +15,9 @@ struct UnkLightsDefBase_b52 {
     ~UnkLightsDefBase_b52() { fn_7100016f88(this); }
 };
 
-// base::global::CRntVector's layout; cleared out of line before its storage is freed.
-struct UnkLightsDefArray_b52 {
-    void* data;
-    u32 count;
-    u32 capacity;
-    u32 step;
-    bool field_0x14;
-    u32 flags;
-    base::IAllocator* allocator;
-
-    ~UnkLightsDefArray_b52() {
-        if (data) {
-            fn_7100da0870(reinterpret_cast<UnkClearedArray*>(this), 0);
-            allocator->Free(data);
-            capacity = 0;
-        }
-    }
-};
-
 struct UnkLightsDefObj_b52 : UnkLightsDefBase_b52 {
     base::UnkStrIdMemberOf<g_file_path_pool> path;  // 0x58
-    UnkLightsDefArray_b52 array;                    // 0x60
+    UnkClearedArray array;                          // 0x60
 
     ~UnkLightsDefObj_b52() { vtable = &g_unk_7101aa9140[2]; }
 };

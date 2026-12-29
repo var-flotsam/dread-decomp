@@ -10,12 +10,13 @@
 #include "game/CVulkranAttackManager/CTunableVulkranAttackManager.h"
 #include "game/UnkActor.h"
 #include "game/UnkManager_71726af468.h"
+#include "game/UnkParams_7101a24b80.h"
 #include "game/behaviortree/CSwitchBetweenAIModesAction.h"
 #include "game/behaviortree/CVulkranChaseAction.h"
-#include "game/behaviortree/UnkOpt_l5a5b98.h"
 #include "game_s2/UnkParams.h"
 #include "base/global/timeline/TLayers.h"
 #include "game/UnkTU1730.h"
+#include "game/UnkTurnQuery.h"
 #include "types.h"
 
 using base::global::CStrId;
@@ -63,42 +64,6 @@ struct UnkVulkranChaseAction {
 };
 
 bool fn_71006d75dc(UnkVulkranChaseAction* self, void* out, bool* side);
-
-// The block that turns the navigation object towards a direction (vtable g_unk_7101a24b58).
-struct UnkVulkranTurnQuery_l6d78e0 {
-    void** vtable;
-    CVector3D direction;
-    u8 has_direction;
-    u8 pad_0x15[7];
-    u8 field_0x1c;
-    u8 pad_0x1d[3];
-    u64 field_0x20;
-    u64 field_0x28;
-    u8 field_0x30;
-    u8 pad_0x31[3];
-    u32 field_0x34;
-
-    void Set(const CVector3D& dir) {
-        vtable = g_unk_7101a24b58 + 2;
-        field_0x1c = 0;
-        field_0x34 = 0;
-        field_0x20 = 0;
-        field_0x28 = 0;
-        field_0x30 = 0;
-        direction = dir;
-        has_direction = 1;
-    }
-};
-
-// The block sent to the effect sink (vtable g_unk_7101a24b80, kind 0).
-struct UnkVulkranSinkParams_l6d78e0 {
-    void** vtable;
-    UnkOpt_l5a5b98<u32> field_0x8;
-    UnkOpt_l5a5b98<f32> field_0x10;
-    UnkOpt_l5a5b98<CVector3D> field_0x18;
-    UnkOpt_l5a5b98<CVector3D> field_0x28;
-    u32 kind;  // 0x38
-};
 
 static inline UnkManager_71726af468* Manager() {
     UnkManager_71726af468* manager = g_unk_71726af468;
@@ -183,11 +148,11 @@ bool fn_71006d78e0(UnkVulkranChaseAction* self) {
     if (side != current) {
         const CVector3D& direction = static_cast<UnkVulkranMovement_l6d78e0*>(movement)->direction;
         const CVector3D back = {-direction.x, -direction.y, -direction.z};
-        UnkVulkranTurnQuery_l6d78e0 query;
+        UnkTurnQuery query;
         query.Set(back);
         fn_71006f4b0c(navigation, &query, 1);
         if (UnkEffectSink* sink = static_cast<UnkEffectSink*>(self->owner->field_0x218)) {
-            UnkVulkranSinkParams_l6d78e0 params;
+            UnkParams_7101a24b80 params;
             params.vtable = g_unk_7101a24b80 + 2;
             params.field_0x8.has = false;
             params.field_0x10.has = false;

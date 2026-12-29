@@ -4,24 +4,16 @@
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
+#include "game/UnkWords5.h"
 #include "types.h"
 
 using base::global::CFilePathStrId;
 using base::global::CStrId;
 
-// Five words copied as one.
-struct UnkIdData_lf8e8f8 {
-    u32 field_0x0;
-    u32 field_0x4;
-    u32 field_0x8;
-    u32 field_0xc;
-    u32 field_0x10;
-};
-
 // A map value: a string id and its data.
 struct UnkIdValue_lf8e8f8 {
     CStrId id;
-    UnkIdData_lf8e8f8 data;  // 0x8
+    UnkWordBlock5 data;  // 0x8
 };
 
 struct UnkIdNode_lf8e8f8 {
@@ -87,8 +79,8 @@ struct UnkIdRecord_lf8e8f8 {
     CStrId field_0x0;
     CFilePathStrId path;  // 0x8
     CStrId field_0x10;
-    UnkIdData_lf8e8f8 data;  // 0x18
-    UnkIdMap_lf8e8f8 map;    // 0x30
+    UnkWordBlock5 data;    // 0x18
+    UnkIdMap_lf8e8f8 map;  // 0x30
 };
 static_assert(__builtin_offsetof(UnkIdRecord_lf8e8f8, map) == 0x30, "UnkIdRecord_lf8e8f8 layout");
 

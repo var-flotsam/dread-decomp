@@ -53,26 +53,17 @@ struct UnkEdgeConfig_l96db24 {
     bool field_0x1b2;
 };
 
-// A segment as the state keeps it, without UnkSegment2D's last word.
-struct UnkKeptSegment_l96db24 {
-    CVector2D start;
-    CVector2D end;
-    f32 length;
-
-    UnkSegment2D* Segment() { return reinterpret_cast<UnkSegment2D*>(this); }
-
-    // The unit direction along the segment, flat.
-    Vector3 Direction() const {
-        CVector2D direction = end - start;
-        const f32 size = Length(direction);
-        if (size != 0.0f) {
-            const f32 inverse = 1.0f / size;
-            direction.x *= inverse;
-            direction.y *= inverse;
-        }
-        return Vector3(direction.x, direction.y, 0.0f);
+// The unit direction along the segment, flat.
+static inline Vector3 Direction(const UnkSegment2D& segment) {
+    CVector2D direction = segment.end - segment.start;
+    const f32 size = Length(direction);
+    if (size != 0.0f) {
+        const f32 inverse = 1.0f / size;
+        direction.x *= inverse;
+        direction.y *= inverse;
     }
-};
+    return Vector3(direction.x, direction.y, 0.0f);
+}
 
 // The way along the polygon's edges: the owner's own, turned round when `reversed`.
 static inline bool WalksForward(bool reversed, bool forward) {
@@ -99,9 +90,9 @@ struct UnkEdgeSelf_l96db24 {
     u8 pad_0xa0[0x8];
     bool turns;  // 0xa8
     u8 pad_0xa9[0xf];
-    UnkKeptSegment_l96db24 segment;   // 0xb8
-    UnkKeptSegment_l96db24 next;      // 0xcc
-    UnkKeptSegment_l96db24 previous;  // 0xe0
+    UnkSegment2D segment;   // 0xb8
+    UnkSegment2D next;      // 0xcc
+    UnkSegment2D previous;  // 0xe0
     u8 pad_0xf4[0x8];
     CVector2D facing;  // 0xfc
     u8 pad_0x104[0x20];
@@ -110,8 +101,8 @@ struct UnkEdgeSelf_l96db24 {
     f32 end_value;    // 0x12c
 
     void TakeSegment() {
-        UnkKeptSegment_l96db24& taken = reversed ? previous : next;
-        fn_7100125b44(segment.Segment(), taken.Segment());
+        UnkSegment2D& taken = reversed ? previous : next;
+        fn_7100125b44(&segment, &taken);
     }
 
     // Steps the edge's index along the path.
@@ -152,12 +143,12 @@ void fn_710096db24(UnkEdgeSelf_l96db24* self) {
         {
             UnkEdgeMovement_l96db24* movement = self->movement;
             const Vector3 direction =
-                self->forward ? self->segment.Direction() : Opposite_l96db24(self->segment.Direction());
+                self->forward ? Direction(self->segment) : Opposite_l96db24(Direction(self->segment));
             movement->SetDirection(&direction);
         }
         self->movement->KeepVelocity();
 
-        const UnkVec2Result normal = fn_7100125e78(self->segment.Segment());
+        const UnkVec2Result normal = fn_7100125e78(&self->segment);
         const f32 roll = atan2f(normal.y, normal.x) - 1.5707964f;
         const Vector3 angles = WrappedAngles_l96db24(0.0f, self->forward ? 1.5707964f : -1.5707964f, roll);
         UnkEdgeOwner_l96db24* owner = self->owner;

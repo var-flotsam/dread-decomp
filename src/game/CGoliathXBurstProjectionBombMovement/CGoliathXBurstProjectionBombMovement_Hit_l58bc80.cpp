@@ -8,28 +8,13 @@
 #include "game/UnkActor.h"
 #include "game/UnkBombHitData_ovb0078.h"
 #include "game/UnkBombHitSource_ovb0078.h"
+#include "game/UnkBombReceiver.h"
 #include "game/UnkBombRequest_ovb0078.h"
 #include "game/UnkPushedVector.h"
 #include "game/UnkTU1370.h"
 #include "game/UnkValues3.h"
 #include "game/UnkXformNode.h"
 #include "types.h"
-
-struct UnkGoliathXBombReceiver_l58bc80 {
-    void** vtable;
-    u8 pad_0x8[0x48];
-    f32 field_0x50;
-    f32 field_0x54;
-
-    s32 vf_0x190(UnkActor* owner, UnkBombRequest_ovb0078* request, UnkBombHitData_ovb0078* hit) {
-        return reinterpret_cast<s32 (*)(UnkGoliathXBombReceiver_l58bc80*, UnkActor*, UnkBombRequest_ovb0078*,
-                                        UnkBombHitData_ovb0078*)>(vtable[0x190 / 8])(this, owner, request, hit);
-    }
-    s32 vf_0x188(UnkBombRequest_ovb0078* request) {
-        return reinterpret_cast<s32 (*)(UnkGoliathXBombReceiver_l58bc80*, UnkBombRequest_ovb0078*)>(
-            vtable[0x188 / 8])(this, request);
-    }
-};
 
 struct UnkGoliathXBombTarget_l58bc80 {
     u8 pad_0x0[0x44];
@@ -39,7 +24,7 @@ struct UnkGoliathXBombTarget_l58bc80 {
     u8 pad_0x58[0xc];
     f32 z;  // 0x64
     u8 pad_0x68[0x1b8 - 0x68];
-    UnkGoliathXBombReceiver_l58bc80* field_0x1b8;
+    UnkBombReceiver* field_0x1b8;
 };
 
 struct UnkGoliathXBombMovement_l58bc80;
@@ -75,7 +60,7 @@ static inline bool Contains(const UnkPushedVector& points, const base::math::Vec
 void fn_710058bc80(UnkGoliathXBombMovement_l58bc80* self, UnkGoliathXBombTarget_l58bc80* actor,
                    base::math::Vector3* pos, void*, UnkBombHitData_ovb0078* hit) {
     bool handled = fn_7100ac79d8(self, actor, hit);
-    UnkGoliathXBombReceiver_l58bc80* receiver = actor->field_0x1b8;
+    UnkBombReceiver* receiver = actor->field_0x1b8;
     bool new_hit = receiver && receiver->field_0x54 >= receiver->field_0x50 && !Contains(self->points, *pos);
     if (!new_hit && handled)
         return;

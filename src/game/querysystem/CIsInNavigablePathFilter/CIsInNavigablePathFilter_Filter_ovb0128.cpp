@@ -7,28 +7,18 @@
 
 #include "base/math/CVector.h"
 #include "base/math/UnkSegment2D.h"
+#include "base/spatial/UnkPolygon2D.h"
 #include "game/UnkPolygonEdgeQuery.h"
 #include "types.h"
 
 using base::math::CVector2D;
 using base::math::CVector3D;
 
-// The nearest edge of a polygon to a point (src/base/spatial/UnkPolygon2D.cpp, which defines the types).
-struct UnkPolygon2D;
-
-// The polygon's layout as src/base/spatial/UnkPolygon2D.cpp has it.
-struct UnkNavPath_ovb0128 {
-    void* vertices;
-    u32 count;
-    u8 unk_0xc[0x20];
-    u8 closed;  // 0x2c
-
-    u32 EdgeCount() const { return count - (!closed & (count != 0)); }
-};
+static inline u32 EdgeCount(const UnkPolygon2D& path) { return path.count - (!path.closed & (path.count != 0)); }
 
 struct UnkNavAI_ovb0128 {
     u8 pad_0x0[0x68];
-    UnkNavPath_ovb0128 path;  // 0x68
+    UnkPolygon2D path;  // 0x68
 };
 
 struct UnkNavActor_ovb0128 {
@@ -49,8 +39,8 @@ bool fn_71002c1e84(void* self, UnkNavActor_ovb0128* actor, UnkNavCandidate_ovb01
     UnkNavAI_ovb0128* ai = actor->ai;
     if (!ai)
         return true;
-    const UnkNavPath_ovb0128* path = &ai->path;
-    if (path->EdgeCount() == 0)
+    const UnkPolygon2D* path = &ai->path;
+    if (EdgeCount(*path) == 0)
         return true;
     s32 edge;
     f32 t;
@@ -61,7 +51,7 @@ bool fn_71002c1e84(void* self, UnkNavActor_ovb0128* actor, UnkNavCandidate_ovb01
     f32 z = candidate->z;
     CVector3D pos = {x, y, z};
     fn_710007b430(&point, &pos);
-    fn_7100117ba0(reinterpret_cast<const UnkPolygon2D*>(path), &point, &edge, &t, nullptr, &distance, false,
+    fn_7100117ba0(path, &point, &edge, &t, nullptr, &distance, false,
                   UnkPointFilter(), UnkEdgeVisitor());
     return !(distance - 0.1f <= 0.0f) | !(distance + 0.1f >= 0.0f);
 }

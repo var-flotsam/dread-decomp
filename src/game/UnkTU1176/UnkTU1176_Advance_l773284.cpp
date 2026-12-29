@@ -7,60 +7,45 @@
 
 struct UnkCentralUnit;
 
-struct UnkUnitMachine_l773284 {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10();
-    virtual void vf_0x18();
-    virtual void vf_0x20(base::State* previous, base::State* next);
-    virtual void vf_0x28(base::State* current, base::State* next);
-    u64 field_0x8;
-    base::State* current;
-    base::State* previous;
-    base::UnkCountedArray<base::State*, 16> states;
-    s32 pending;
-    bool busy;
-};
-
 struct UnkUnit_l773284 {
     u8 pad_0x0[0x30];
-    UnkUnitMachine_l773284 machine;
+    base::StateMachine machine;
     u8 pad_0xe0[0x538 - 0xe0];
     void* key;  // the object whose events this unit answers
 };
-static_assert(__builtin_offsetof(UnkUnitMachine_l773284, pending) == 0xa4, "layout");
 static_assert(__builtin_offsetof(UnkUnit_l773284, key) == 0x538, "layout");
 
 // Switches from `current` to state `id` and clears the pending id.
-static inline void SwitchState_l773284(UnkUnitMachine_l773284* self, s32 id, base::State* current) {
+static inline void SwitchState_l773284(base::StateMachine* self, s32 id, base::State* current) {
     if (!current || current->id != id) {
-        if (base::State* next = base::FindState(self->states, id)) {
+        base::State** slot;
+        if (base::State* next = base::FindStateSlot(self->states, self->count, id, slot) ? *slot : nullptr) {
             if (current) {
                 current->OnLeave(id);
-                self->vf_0x28(self->current, next);
+                self->OnLeft(self->current, next);
             }
             self->previous = self->current;
             self->current = next;
             next->OnEnter(self->previous ? self->previous->id : 8);
-            self->vf_0x20(self->previous, next);
+            self->OnEntered(self->previous, next);
         }
     }
     self->pending = 8;
 }
 
 // Asks for state `id` unless the machine is in it already; switches now unless the machine is busy.
-static inline void RequestState_l773284(UnkUnitMachine_l773284* self, s32 id) {
+static inline void RequestState_l773284(base::StateMachine* self, s32 id) {
     base::State* current = self->current;
     if (current && current->id == id)
         return;
     self->pending = id;
-    if (self->busy)
+    if (self->updating)
         return;
     SwitchState_l773284(self, id, current);
 }
 
 // The current state's id, or 8 when there is none.
-static inline s32 CurrentStateId_l773284(const UnkUnitMachine_l773284* self) {
+static inline s32 CurrentStateId_l773284(const base::StateMachine* self) {
     return self->current ? self->current->id : 8;
 }
 

@@ -4,6 +4,7 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 
+#include "base/global/StringPool.h"
 #include "base/math/Matrix44.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkClassGetters.h"
@@ -25,12 +26,6 @@ extern const u64 g_unk_71016493a8;  // the id of the owner's node the ball start
 
 struct UnkActorDefFactory;
 struct UnkPowerUpLifeType_b52;
-
-struct UnkDefName_l3f50d0 {
-    u8 unk_0x0[0x10];
-    char text[0x34];
-    u32 use_count;  // 0x44
-};
 
 struct alignas(8) UnkDefType_l3f50d0 {
     u32 id;
@@ -117,10 +112,6 @@ static inline CStrId* BallDef_l3f50d0(UnkBigkranXAI_l3f50d0* self) {
     return reinterpret_cast<CStrId*>(fn_71003f6358(reinterpret_cast<char*>(self->source)));
 }
 
-static inline UnkDefName_l3f50d0* Name_l3f50d0(const CStrId& id) {
-    return reinterpret_cast<UnkDefName_l3f50d0*>(id.data);
-}
-
 // NON_MATCHING(minor): the same instructions in another order or with other registers; proved equivalent by tools/equiv_test.py.
 bool fn_71003f50d0(UnkBigkranXAI_ovb0125* component, UnkMagmaBall_l3f50d0** out, f32 speed, f32 angle,
                    f32 field_0x108) {
@@ -129,8 +120,8 @@ bool fn_71003f50d0(UnkBigkranXAI_ovb0125* component, UnkMagmaBall_l3f50d0** out,
     UnkActorDefFactory* factory = g_unk_71726a0220;
     UnkDefType_l3f50d0 type;
     CStrId* def = BallDef_l3f50d0(self);
-    ++Name_l3f50d0(*def)->use_count;
-    const char* text = Name_l3f50d0(*def)->text;
+    ++def->data->reads;
+    const char* text = reinterpret_cast<const char*>(&def->data->string);
     CStrId* id = BallDef_l3f50d0(self);
     type.id = g_unk_7172a0ba48;
     auto* actor = reinterpret_cast<UnkMagmaBallActor_l3f50d0*>(

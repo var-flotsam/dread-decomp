@@ -15,6 +15,7 @@
 #include "game/UnkMask.h"
 #include "game/UnkPlayingHandle_ovb0074.h"
 #include "game/UnkRenderManager.h"
+#include "game/UnkRumbleStrId_ovb0083.h"
 #include "game/UnkTU2656.h"
 #include "game/UnkTU23.h"
 #include "game/UnkTU315.h"
@@ -73,24 +74,11 @@ struct UnkStreamPath_l18d308 {
     }
 };
 
-struct UnkStreamName_l18d308 {
-    base::global::StringPoolEntry* data;
-
-    explicit UnkStreamName_l18d308(const CStrId& id) : data(id.data) {
-        if (&g_string_pool->empty != data)
-            ++data->ref_count;
-    }
-    ~UnkStreamName_l18d308() {
-        using base::UnkStrIdMember;
-        reinterpret_cast<UnkStrIdMember*>(this)->~UnkStrIdMember();
-    }
-};
-
 struct UnkEscapeSoundDesc_l18d308 {
     s32 group;
-    UnkStreamPath_l18d308 path;  // 0x8
-    UnkStreamName_l18d308 name;  // 0x10
-    s32 direction;               // 0x18
+    UnkStreamPath_l18d308 path;                  // 0x8
+    UnkRumbleStrId_ovb0083<g_string_pool> name;  // 0x10
+    s32 direction;                               // 0x18
     s32 field_0x1c;
     s32 field_0x20;
     u32 variant;                 // 0x24
@@ -101,7 +89,7 @@ struct UnkEscapeSoundDesc_l18d308 {
     f32 field_0x38;
 
     UnkEscapeSoundDesc_l18d308()
-        : group(0), path(base::global::CStrId::Empty()), name(base::global::CStrId::Empty()),
+        : group(0), path(base::global::CStrId::Empty()), name(base::global::CStrId::Empty().data),
           direction(1), field_0x1c(0), field_0x20(-1), variant(0), volume(1.0f), field_0x30(0.0f),
           field_0x34(0.0f), field_0x38(-1.0f) {}
 };

@@ -8,15 +8,14 @@
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkReflCast.h"
-#include "game/CAbilityGhostAura.h"
 #include "game/CAttack.h"
 #include "game/CBossAIComponent.h"
 #include "game/CHydrogigaAttack.h"
 #include "game/CCentralUnitAIComponent.h"
 #include "game/UnkTU341.h"
 #include "game/UnkTU883.h"
-#include "game/navmesh/SNavMeshPath.h"
-#include "game_s2/WeakHandle.h"
+#include "game/UnkWeakListener.h"
+#include "game/navmesh/UnkNavListLink.h"
 #include "types.h"
 
 using base::global::CStrId;
@@ -31,27 +30,6 @@ struct base::UnkCallbackTraits<UnkHydrogigaCallbacks_l5baa34> {
     static char* base_vtable() { return reinterpret_cast<char*>(g_unk_7101a20998); }
 };
 using UnkHydrogigaCallbackList_l5baa34 = base::UnkCallbackListShort<UnkHydrogigaCallbacks_l5baa34>;
-
-// A listener that unregisters from its link's owner (fn_710117b3f0) on destruction.
-struct UnkHydrogigaListener_l5baa34 {
-    void** vtable;
-    u8 pad_0x8[0x10];
-    WeakHandle* link;
-
-    ~UnkHydrogigaListener_l5baa34() {
-        vtable = &g_unk_7101a22d48[2];
-        if (WeakHandle* l = link) {
-            bool held = true;
-            if (UnkWeakTarget* target = l->target) {
-                fn_710117b3f0(target, this);
-                l = link;
-                held = l != nullptr;
-            }
-            if (held && --l->ref_count == 0)
-                l->vf_0x10();
-        }
-    }
-};
 
 // A part holding an array of string ids; its base is destroyed by fn_71003606c0.
 struct UnkHydrogigaIdPart_l5baa34 {
@@ -69,7 +47,7 @@ struct UnkHydrogigaIdPart_l5baa34 {
 // The id part with a listener at +0x70.
 struct UnkHydrogigaListenedPart_l5baa34 : UnkHydrogigaIdPart_l5baa34 {
     u8 pad_0x50[0x20];
-    UnkHydrogigaListener_l5baa34 listener;  // 0x70
+    UnkWeakListener listener;               // 0x70
 
     ~UnkHydrogigaListenedPart_l5baa34() { vtable = g_unk_7101a505c8 + 2; }
 };
@@ -157,22 +135,6 @@ struct UnkHydrogigaEntries_l5baa34 : base::global::CRntSmallDictionary<CStrId, U
     }
 };
 
-// The boss's place in the navigation list, and the two pointers that go with it.
-struct UnkHydrogigaNavLink_l5baa34 {
-    UnkLinkList* list;
-    void* field_0x8;
-    void* field_0x10;
-
-    ~UnkHydrogigaNavLink_l5baa34() {
-        if (list) {
-            fn_71002aeb9c(list, &list);
-            list = nullptr;
-        }
-        field_0x10 = nullptr;
-        field_0x8 = nullptr;
-    }
-};
-
 struct UnkHydrogigaAIComponent_l5baa34 {
     void** vtable;
     u8 pad_0x8[0x149a0];
@@ -200,8 +162,8 @@ struct UnkHydrogigaAIComponent_l5baa34 {
     u8 pad_0x14fc0[0x18];
     UnkHydrogigaIdPart_l5baa34 part_e;                    // 0x14fd8
     u8 pad_0x15028[0x18];
-    UnkHydrogigaListener_l5baa34 listener;                // 0x15040
-    UnkHydrogigaNavLink_l5baa34 nav;                      // 0x15060
+    UnkWeakListener listener;                             // 0x15040
+    UnkNavListLink nav;                                   // 0x15060: the boss's place in the navigation list
 };
 static_assert(__builtin_offsetof(UnkHydrogigaAIComponent_l5baa34, entries) == 0x149e0, "layout");
 static_assert(__builtin_offsetof(UnkHydrogigaAIComponent_l5baa34, state) == 0x14ca8, "layout");
@@ -212,8 +174,8 @@ static_assert(__builtin_offsetof(UnkHydrogigaAIComponent_l5baa34, nav) == 0x1506
 
 void fn_71005baa34(UnkHydrogigaAIComponent_l5baa34* self) {
     self->vtable = g_unk_7101a50bc0 + 2;
-    self->nav.~UnkHydrogigaNavLink_l5baa34();
-    self->listener.~UnkHydrogigaListener_l5baa34();
+    self->nav.~UnkNavListLink();
+    self->listener.~UnkWeakListener();
     self->part_e.~UnkHydrogigaIdPart_l5baa34();
     self->part_d.~UnkHydrogigaIdPart_l5baa34();
     self->part_c.~UnkHydrogigaIdPart_l5baa34();

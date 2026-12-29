@@ -26,33 +26,25 @@ struct base::UnkCallbackTraits<UnkDemolitionCallbacks_l8c4dc4> {
 };
 using UnkDemolitionCallbackList_l8c4dc4 = base::UnkCallbackListShort<UnkDemolitionCallbacks_l8c4dc4>;
 
-struct UnkDemolitionLink_l8c4dc4 {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void Release();  // 0x10
-    u32 ref_count;           // 0x8
-    UnkWeakTarget* owner;    // 0x10
-};
-
 // A listener on a counted link; it detaches itself from the link's owner (Kind::Detach) on
 // destruction and drops the link.
 template <class Kind>
 struct UnkDemolitionListener_l8c4dc4 {
     void** vtable;
     u8 pad_0x8[0x10];
-    UnkDemolitionLink_l8c4dc4* link;  // 0x18
+    WeakHandle* link;  // 0x18
 
     ~UnkDemolitionListener_l8c4dc4() {
         vtable = &Kind::vtable()[2];
-        if (UnkDemolitionLink_l8c4dc4* l = link) {
-            if (UnkWeakTarget* owner = l->owner) {
+        if (WeakHandle* l = link) {
+            if (UnkWeakTarget* owner = l->target) {
                 Kind::Detach(owner, this);
                 l = link;
                 if (!l)
                     return;
             }
             if (--l->ref_count == 0)
-                l->Release();
+                l->vf_0x10();
         }
     }
 };

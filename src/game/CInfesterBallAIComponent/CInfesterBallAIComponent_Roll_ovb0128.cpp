@@ -8,29 +8,19 @@
 #include "../CFulmiteBellyMineAIComponent/UnkCentralShapeTest_A3_b70.h"
 #include "base/math/CVector.h"
 #include "base/math/UnkSegment2D.h"
+#include "base/spatial/UnkPolygon2D.h"
 #include "game/CInfesterBallAIComponent.h"
 #include "types.h"
 
 using base::math::CVector2D;
 
-struct UnkInfesterPathVertex_ovb0128 {
-    CVector2D pos;
-    f32 field_0x8;
-};
+static inline u32 EdgeCount(const UnkPolygon2D& path) { return path.count - (!path.closed & (path.count != 0)); }
 
-// The path, a 2D polygon with the layout of src/base/spatial/UnkPolygon2D.cpp.
-struct UnkInfesterPath_ovb0128 {
-    UnkInfesterPathVertex_ovb0128* vertices;
-    u32 count;
-    u8 unk_0xc[0x20];
-    u8 closed;  // 0x2c
-
-    u32 EdgeCount() const { return count - (!closed & (count != 0)); }
-    // Builds edge `i` (from its vertex to the next one, wrapping to the first) in `seg`.
-    void Edge(UnkSegment2D* seg, u32 i) const {
-        new (seg) UnkSegment2D(vertices[i].pos, (count - 1 == i ? vertices : &vertices[i + 1])->pos);
-    }
-};
+// Builds edge `i` of the path (from its vertex to the next one, wrapping to the first) in `seg`.
+static inline void Edge(const UnkPolygon2D& path, UnkSegment2D* seg, u32 i) {
+    new (seg) UnkSegment2D(path.vertices[i].pos,
+                           (path.count - 1 == i ? path.vertices : &path.vertices[i + 1])->pos);
+}
 
 struct UnkInfesterMover_ovb0128 {
     void** vtable;
@@ -78,8 +68,8 @@ struct UnkInfesterBallAI_ovb0128 {
     u8 pad_0x0[0x30];
     void* owner;  // 0x30
     u8 pad_0x38[0x30];
-    UnkInfesterPath_ovb0128 path;  // 0x68
-    u8 pad_0x98[0x146c8 - 0x98];
+    UnkPolygon2D path;  // 0x68
+    u8 pad_0xb0[0x146c8 - 0xb0];
     UnkInfesterRoll_ovb0128 roll;  // 0x146c8
 };
 static_assert(__builtin_offsetof(UnkInfesterBallAI_ovb0128, roll) == 0x146c8, "layout");
@@ -91,16 +81,16 @@ void fn_71005cffd0(UnkInfesterBallAI_ovb0128* self) {
     if (roll.state != 0)
         roll.state = 0;
     roll.has_path = false;
-    u32 edges = self->path.EdgeCount();
+    u32 edges = EdgeCount(self->path);
     if (edges != 0) {
         roll.has_path = true;
         UnkSegment2D seg;
         if (roll.backwards) {
-            self->path.Edge(&seg, edges - 1);
+            Edge(self->path, &seg, edges - 1);
             roll.target.x = seg.end.x;
             roll.target.y = seg.end.y;
         } else {
-            self->path.Edge(&seg, 0);
+            Edge(self->path, &seg, 0);
             roll.target.x = seg.start.x;
             roll.target.y = seg.start.y;
         }

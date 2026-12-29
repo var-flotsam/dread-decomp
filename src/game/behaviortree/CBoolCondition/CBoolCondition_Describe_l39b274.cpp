@@ -4,24 +4,17 @@
 #include "base/UnkNamedRegistry.h"
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"
+#include "base/global/StringPool.h"
 #include "game/UnkTU57.h"
 #include "types.h"
 
 using base::global::CRntString;
 
-// A blackboard property name: its text at +0x10 and a use count at +0x44.
-struct UnkBoolPropertyName_l39b274 {
-    u8 unk_0x0[0x10];
-    CRntString text;
-    u8 unk_0x40[0x4];
-    u32 uses;
-};
-
 struct UnkBoolCondition_l39b274 {
     u8 unk_0x0[0x38];
     bool value;  // 0x38
     u8 unk_0x39[0x7];
-    UnkBoolPropertyName_l39b274* property;  // 0x40
+    base::global::StringPoolEntry* property;  // 0x40
 };
 
 struct UnkText_l39b274 {
@@ -32,9 +25,9 @@ struct UnkText_l39b274 {
 UnkText_l39b274 CBoolCondition_DescribeValueAsText(UnkBoolCondition_l39b274* self) {
     UnkText_l39b274 text;
     CRntString_ConstructFromCString(reinterpret_cast<base::UnkNamedEntry*>(&text), g_empty_text);
-    if (self->property != reinterpret_cast<UnkBoolPropertyName_l39b274*>(&g_string_pool->empty)) {
-        ++self->property->uses;
-        CRntString_Append(reinterpret_cast<CRntString*>(&text), &self->property->text);
+    if (self->property != &g_string_pool->empty) {
+        ++self->property->reads;
+        CRntString_Append(reinterpret_cast<CRntString*>(&text), &self->property->string);
         CRntString_AppendCString(&text, "?");
     } else {
         const char* name = self->value ? "true" : "false";

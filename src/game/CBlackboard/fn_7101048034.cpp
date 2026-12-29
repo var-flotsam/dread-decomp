@@ -5,6 +5,7 @@
 
 #include "base/UnkLinkedList.h"
 #include "base/UnkSList.h"
+#include "base/UnkStrIdNode.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "game/CBlackboard.h"
@@ -12,18 +13,13 @@
 
 using base::global::CStrId;
 
-struct UnkStrIdNode_l048034 {
-    CStrId id;
-    UnkStrIdNode_l048034* next;
-};
-
 // A list of string ids after a word of its own.
 struct UnkStrIdList_l048034 {
     u64 field_0x0;
-    base::UnkLinkedList<UnkStrIdNode_l048034> list;
+    base::UnkLinkedList<UnkStrIdNode> list;
 
     bool Contains(const CStrId& id) const {
-        for (UnkStrIdNode_l048034* node = list.head; node; node = node->next)
+        for (UnkStrIdNode* node = list.head; node; node = node->next)
             if (node->id == id)
                 return true;
         return false;
@@ -33,7 +29,7 @@ struct UnkStrIdList_l048034 {
 // A local list of string ids, with the word the static lists have before the body (UnkSList)
 // (nodes from the default allocator, flags 0x13); destroying it
 // releases the ids and frees the nodes.
-struct UnkStrIdLocalList_l048034 : base::UnkSListWord, base::UnkLinkedList<UnkStrIdNode_l048034> {
+struct UnkStrIdLocalList_l048034 : base::UnkSListWord, base::UnkLinkedList<UnkStrIdNode> {
     UnkStrIdLocalList_l048034() {
         allocator = GetDefaultAllocator();
         flags = 0x13;
@@ -42,8 +38,8 @@ struct UnkStrIdLocalList_l048034 : base::UnkSListWord, base::UnkLinkedList<UnkSt
         count = 0;
     }
     ~UnkStrIdLocalList_l048034() {
-        for (UnkStrIdNode_l048034* node = head; node;) {
-            UnkStrIdNode_l048034* next = node->next;
+        for (UnkStrIdNode* node = head; node;) {
+            UnkStrIdNode* next = node->next;
             node->id.Reset();
             allocator->Free(node);
             node = next;
@@ -51,8 +47,8 @@ struct UnkStrIdLocalList_l048034 : base::UnkSListWord, base::UnkLinkedList<UnkSt
     }
 
     void PushBack(const CStrId& id) {
-        UnkStrIdNode_l048034* node =
-            static_cast<UnkStrIdNode_l048034*>(allocator->Allocate(sizeof(UnkStrIdNode_l048034), 8, flags));
+        UnkStrIdNode* node =
+            static_cast<UnkStrIdNode*>(allocator->Allocate(sizeof(UnkStrIdNode), 8, flags));
         if (!node)
             return;
         new (&node->id) CStrId(id);
@@ -74,6 +70,6 @@ void fn_7101048034(CBlackboard* self, const UnkStrIdList_l048034* keep) {
         if (!keep->Contains(id))
             removed.PushBack(id);
     }
-    for (UnkStrIdNode_l048034* node = removed.head; node; node = node->next)
+    for (UnkStrIdNode* node = removed.head; node; node = node->next)
         static_cast<UnkBlackboardRemove_l048034*>(self)->vf_0x30(UnkBlackboardFindSlot(self, node->id));
 }
