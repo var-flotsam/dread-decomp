@@ -14,8 +14,10 @@ u16 fn_710122af68(f32 frequency);
 void fn_710122d314(UnkAtkChannelArray_o0319* self);
 void fn_710122e0c4(UnkAtkEmitter_b0147* self, UnkAtkMixTable_l22d048* out, const UnkAtkMixParams_l22d048* params,
                    UnkAtkVoice_l22db9c* voice, s32 channel, u32 output);
-void fn_710122e6f0(UnkAtkEmitter_b0147* self, UnkAtkMixTable_l22d048* out, s32 bus,
-                   const UnkAtkMixParams_l22d048* params, UnkAtkVoice_l22db9c* voice,
+struct UnkAtkEmitter_l22e6f0;
+struct UnkAtkMixParams_l22e6f0;
+void fn_710122e6f0(UnkAtkEmitter_l22e6f0* self, UnkAtkMixTable_l22d048* out, s32 bus,
+                   const UnkAtkMixParams_l22e6f0* params, UnkAtkVoice_l22db9c* voice,
                    const UnkAtkMixTable_l22d048* sends);
 void fn_7101230480(UnkAtkEmitterChannel_l22d048* channel, bool enabled, u16 frequency);
 
@@ -41,7 +43,8 @@ void fn_710122d048(UnkAtkEmitter_b0147* self) {
             UnkAtkMixTable_l22d048 sends;
             fn_710122e0c4(self, &sends, &self->mix, self->voice, i, 0);
             UnkAtkMixTable_l22d048 output = {};
-            fn_710122e6f0(self, &output, 0, &self->mix, self->voice, &sends);
+            fn_710122e6f0(reinterpret_cast<UnkAtkEmitter_l22e6f0*>(self), &output, 0,
+                          reinterpret_cast<const UnkAtkMixParams_l22e6f0*>(&self->mix), self->voice, &sends);
             self->channels[i].output = output;
         }
         self->dirty &= ~UnkAtkEmitter_b0147::DirtyFlag_Mix;
