@@ -203,8 +203,8 @@ void fn_710106a9cc(UnkCutscene_l06a9cc* self, const UnkTake_l06a9cc* take, bool 
     fn_710050f4ac(&params, use_boundaries, false);
     fn_710050e4dc(&params, GameManagerIdTable().field_0xf70, "EaseInQuadratic");
 
-    fn_71010ea7cc(self->camera ? self->camera->camera : nullptr, &params, nullptr, &g_empty_file_path_id, take->shot,
-                  UnkCameraCallback(), UnkCameraCallback());
+    fn_71010ea7cc(reinterpret_cast<UnkAnimatedCamera_l0ea7cc*>(self->camera ? self->camera->camera : nullptr), &params,
+                  nullptr, &g_empty_file_path_id, take->shot, UnkCameraCallback(), UnkCameraCallback());
     fn_7101197d80(Director(), self);
     RunScript(self, self->current->def->enter_script);
 }
