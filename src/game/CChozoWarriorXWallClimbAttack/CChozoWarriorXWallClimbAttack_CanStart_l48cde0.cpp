@@ -11,6 +11,7 @@
 #include "game/CChozoWarriorAttack.h"
 #include "game/UnkActor.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkGlaiveAI_A2_b70.h"
 #include "game/UnkTU2553.h"
 #include "game/UnkTU2702.h"
 #include "types.h"
@@ -32,15 +33,6 @@ struct UnkWallClimbLife_l48cde0 {
     f32 life;  // 0x54
 };
 
-struct UnkWallClimbAI_l48cde0 {
-    virtual const CClass* vf_0x0();
-    u8 pad_0x8[0x28];
-    UnkActor* actor;  // 0x30
-    u8 pad_0x38[0x149a4 - 0x38];
-    f32 height;  // 0x149a4
-};
-static_assert(__builtin_offsetof(UnkWallClimbAI_l48cde0, height) == 0x149a4, "layout");
-
 struct UnkWallClimbOwner_l48cde0 {
     u8 pad_0x0[0x38];
     u8 transform[0xc];  // 0x38
@@ -52,7 +44,7 @@ struct UnkWallClimbOwner_l48cde0 {
     u8 pad_0x68[0x168];
     UnkWallClimbLife_l48cde0* life;  // 0x1d0
     u8 pad_0x1d8[0x68];
-    UnkWallClimbAI_l48cde0* ai;  // 0x240
+    UnkGlaiveAI_A2_b70* ai;  // 0x240
 };
 static_assert(__builtin_offsetof(UnkWallClimbOwner_l48cde0, ai) == 0x240, "layout");
 
@@ -93,7 +85,7 @@ bool fn_710048cde0(UnkWallClimbAttack_l48cde0* self, void* arg, u32 mode) {
     UnkWallClimbOwner_l48cde0* owner = self->owner;
     if (owner->life && !(owner->life->life > 0.0f))
         return false;
-    UnkWallClimbAI_l48cde0* ai = owner->ai;
+    UnkGlaiveAI_A2_b70* ai = owner->ai;
     if (!ai || !fn_710009d50c(ai->vf_0x0(), fn_710048db44()))
         return true;
 

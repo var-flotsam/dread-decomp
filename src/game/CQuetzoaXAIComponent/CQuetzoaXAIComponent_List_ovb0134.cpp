@@ -5,6 +5,7 @@
 // src/game/CGrabComponent/CGrabComponent_Grab_ovb0057.cpp).
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkSList.h"
+#include "game/UnkQuetzoaXAI_ovb0134.h"
 #include "game/UnkTU2702.h"
 #include "types.h"
 
@@ -15,15 +16,6 @@ struct UnkQuetzoaOther_ovb0134 {
     u8 pad_0x0[0x28];
     UnkQuetzoaList_ovb0134 list;  // 0x28
 };
-
-struct UnkQuetzoaXAI_ovb0134 {
-    u8 pad_0x0[0x149a0];
-    u8 entry[0x228];  // 0x149a0
-    bool blocked;     // 0x14bc8
-    u8 pad_0x14bc9[0x3];
-    f32 value;  // 0x14bcc
-};
-static_assert(__builtin_offsetof(UnkQuetzoaXAI_ovb0134, value) == 0x14bcc, "layout");
 
 static inline s32 IndexOf(UnkQuetzoaList_ovb0134* list, u64 v) {
     u32 i = 0;
@@ -68,7 +60,7 @@ void fn_7100640660(UnkQuetzoaXAI_ovb0134* self, UnkQuetzoaOther_ovb0134* other, 
     fn_710110bb4c(self, other, id, flag);
     if (self->blocked)
         return;
-    u64 v = reinterpret_cast<u64>(self->entry);
+    u64 v = reinterpret_cast<u64>(self->field_0x149a0);
     if (IndexOf(&other->list, v) < 0)
         return;
     if (!(self->value > 10.0f))

@@ -9,6 +9,7 @@
 #include "game/CCharClassChozoWarriorXUltimateGrabAttack.h"
 #include "game/UnkActor.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkGlaiveAI_A2_b70.h"
 #include "game/UnkNavMeshManager.h"
 #include "game/UnkTU2553.h"
 #include "game/UnkTU2702.h"
@@ -31,19 +32,6 @@ struct UnkGrabBody_l4885b0 {
 struct UnkGrabPlayer_l4885b0 {
     u8 pad_0x0[0x208];
     UnkGrabBody_l4885b0* body;  // 0x208
-};
-
-// The Chozo Warrior X's AI component.
-struct UnkGrabAI_l4885b0 {
-    void** vtable;
-    u8 pad_0x8[0x28];
-    UnkActor* actor;  // 0x30
-    u8 pad_0x38[0x149a4 - 0x38];
-    f32 floor;  // 0x149a4
-
-    const base::reflection::CType* vf_0x0() {
-        return reinterpret_cast<const base::reflection::CType* (*)(UnkGrabAI_l4885b0*)>(vtable[0])(this);
-    }
 };
 
 // The tunables of the attack, as read here.
@@ -122,7 +110,7 @@ void fn_71004885b0(UnkUltimateGrabAttack_l487bb0* attack, UnkUltimateGrabPlace_l
                    f32 reach) {
     UnkUltimateGrabAttack_l4885b0* self = reinterpret_cast<UnkUltimateGrabAttack_l4885b0*>(attack);
     UnkUltimateGrabPlace_l4885b0* out = reinterpret_cast<UnkUltimateGrabPlace_l4885b0*>(place);
-    UnkGrabAI_l4885b0* ai = static_cast<UnkGrabAI_l4885b0*>(self->owner->field_0x240);
+    UnkGlaiveAI_A2_b70* ai = static_cast<UnkGlaiveAI_A2_b70*>(self->owner->field_0x240);
     if (ai && !fn_710009d50c(ai->vf_0x0(), fn_710048db44()))
         ai = nullptr;
     UnkGrabBody_l4885b0* body = static_cast<UnkGrabBody_l4885b0*>(self->owner->field_0x1f8);
@@ -137,7 +125,7 @@ void fn_71004885b0(UnkUltimateGrabAttack_l487bb0* attack, UnkUltimateGrabPlace_l
     // Which side of the target the owner grabs from; up on a ledge, the side of the edge it is past.
     UnkWarriorAI* warrior = reinterpret_cast<UnkWarriorAI*>(ai);
     f32 side = self->owner->field_0x44 - target->field_0x44;
-    if (ai->actor->field_0x54 > ai->floor + 50.0f) {
+    if (ai->actor->field_0x54 > ai->height + 50.0f) {
         f32 edge;
         CAIComponent_GetPathFirstLegStartX(reinterpret_cast<UnkChozoWarriorAI_b66a2*>(ai), &edge);
         if (self->owner->field_0x44 < edge) {

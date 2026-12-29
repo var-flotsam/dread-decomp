@@ -21,6 +21,7 @@
 #include "game/UnkEffectParams_b0117.h"
 #include "game/UnkGameBlackboard.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkGlaiveAI_A2_b70.h"
 #include "game/UnkItemProperties.h"
 #include "game/UnkTU2553.h"
 #include "game/UnkTU54.h"
@@ -183,13 +184,6 @@ struct UnkUltimateGrabActor_l487bb0 {
 };
 static_assert(__builtin_offsetof(UnkUltimateGrabActor_l487bb0, field_0x280) == 0x280, "layout");
 
-struct UnkUltimateGrabAI_l487bb0 {
-    u8 pad_0x0[0x30];
-    UnkUltimateGrabActor_l487bb0* owner;  // 0x30
-    u8 pad_0x38[0x149a4 - 0x38];
-    f32 floor_y;  // 0x149a4
-};
-
 struct UnkUltimateGrabStage_l487bb0 {
     u8 pad_0x0[0x10];
     u32 id;  // 0x10
@@ -259,7 +253,7 @@ void fn_7100487bb0(UnkUltimateGrabAttack_l487bb0* self, f32 reach, u32 kind, boo
         ReflectedObject* ai_object = self->owner->ai;
         if (ai_object && !Is_l487bb0<fn_710048db44>(ai_object))
             ai_object = nullptr;
-        UnkUltimateGrabAI_l487bb0* ai = reinterpret_cast<UnkUltimateGrabAI_l487bb0*>(ai_object);
+        UnkGlaiveAI_A2_b70* ai = reinterpret_cast<UnkGlaiveAI_A2_b70*>(ai_object);
         UnkWarriorAI* warrior = reinterpret_cast<UnkWarriorAI*>(ai_object);
         const f32 kFar = 3.40282347e+38f;
         grab.start_limits.max = Vector3(CChozoWarriorAIComponent_GetOffsetPathEndX(warrior) - 100.0f, kFar, 0.0f);
@@ -267,7 +261,7 @@ void fn_7100487bb0(UnkUltimateGrabAttack_l487bb0* self, f32 reach, u32 kind, boo
         grab.limits.max = Vector3(CChozoWarriorAIComponent_GetOffsetPathEndX(warrior) - 100.0f, kFar, 0.0f);
         grab.limits.min = Vector3(CChozoWarriorAIComponent_GetOffsetPathStartX(warrior) + 100.0f, -kFar, 0.0f);
         grab.action = g_unk_71726cf4e8;
-        if (ai->owner->xform.m[1][3] > ai->floor_y + 50.0f)
+        if (ai->actor->field_0x54 > ai->height + 50.0f)
             grab.action = g_unk_71726cf4f0;
         grab.other_action = grab.action;
         grab.send_actions = true;
