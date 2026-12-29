@@ -8,6 +8,7 @@
 #include "base/DeferredSet.h"
 #include "game/GUI/CAmiiboComposition.h"
 #include "game/GUI/CDisplayObjectContainer.h"
+#include "game/GUI/UnkGuiObjectSub_0x118.h"
 #include "game/UnkGuiDisplayObject.h"
 #include "game/UnkTU2747.h"
 #include "game/sound/SGUISoundEventsSelector.h"
@@ -26,7 +27,7 @@ struct UnkPopUpHolder_ovb0133 {
 
 struct UnkPopUpWatched_ovb0133 {
     u8 pad_0x0[0x30];
-    char* owner;  // 0x30
+    UnkGuiObjectSub_0x118* owner;  // 0x30
 };
 
 struct UnkPopUpGeneric_ovb0133 {
@@ -78,13 +79,13 @@ void fn_7100b61b0c(UnkPopUpGeneric_ovb0133* self, bool immediate) {
         self->watch_0x3a8 = nullptr;
     }
     if (UnkPopUpWatched_ovb0133* watched = self->watched) {
-        if (char* owner = watched->owner) {
+        if (UnkGuiObjectSub_0x118* owner = watched->owner) {
             base::DeferredSet<void>** slot = &self->watch_0x3c0;
             if (*slot) {
                 fn_71004f3ea4(*slot, slot);
                 *slot = nullptr;
             }
-            *slot = reinterpret_cast<base::DeferredSet<void>*>(owner + 0x18);
+            *slot = &owner->field_0x18;
             fn_71004f3cf0(*slot, slot);
         }
     }

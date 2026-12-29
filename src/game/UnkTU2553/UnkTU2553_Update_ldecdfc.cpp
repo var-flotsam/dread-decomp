@@ -9,6 +9,7 @@
 #include "base/math/Vector3.h"
 #include "base/reflection/UnkReflCast.h"
 #include "base/snd/CSoundSystem.h"
+#include "base/snd/UnkSoundMgr.h"
 #include "game/CAccessPointCommanderComponent.h"
 #include "game/CAutsharpAIComponent.h"
 #include "game/CBossAIComponent.h"
@@ -220,13 +221,6 @@ struct UnkRenderManagerPause_ldecdfc {
     void SetPaused(bool value) { paused = value; }
 };
 
-struct UnkSoundVolume_ldecdfc {
-    u8 pad_0x0[0x8];
-    u8 ramps[0x194];
-    f32 volume;  // 0x19c
-};
-static_assert(__builtin_offsetof(UnkSoundVolume_ldecdfc, volume) == 0x19c, "layout");
-
 struct UnkSoundTunable_ldecdfc {
     u8 pad_0x0[0x28];
     f32 volume;
@@ -330,8 +324,8 @@ static inline void EnableSounds(UnkSoundMgr* sounds, UnkChannels_ldecdfc channel
     fn_7100108464(reinterpret_cast<UnkSoundSystemMasks_ovb0074*>(sounds), true, &channels.bits);
 }
 
-static inline void SetVolume(UnkSoundVolume_ldecdfc* sounds, s32 channel, f32 volume, f32 duration) {
-    fn_71000fbe1c(reinterpret_cast<UnkRampTable*>(sounds->ramps), channel, volume, duration);
+static inline void SetVolume(UnkSoundMgr* sounds, s32 channel, f32 volume, f32 duration) {
+    fn_71000fbe1c(reinterpret_cast<UnkRampTable*>(&sounds->field_0x8), channel, volume, duration);
 }
 
 static inline void EnableRumble(base::input::UnkRumbleManager* rumble, UnkChannels_ldecdfc channels) {
@@ -395,10 +389,10 @@ void fn_7100decdfc(UnkGameManager* manager, f32 dt) {
     auto* self = reinterpret_cast<UnkGameManagerUpdate_ldecdfc*>(manager);
 
     if (self->restore_volume && !self->volume_restored &&
-        IsNear(reinterpret_cast<UnkSoundVolume_ldecdfc*>(g_unk_7101d4d820)->volume, 0.0f)) {
+        IsNear(reinterpret_cast<UnkRampTable*>(&g_unk_7101d4d820->field_0x8)->start[0], 0.0f)) {
         self->volume_restored = true;
         EnableSounds(g_unk_7101d4d820, UnkChannels_ldecdfc(1));
-        SetVolume(reinterpret_cast<UnkSoundVolume_ldecdfc*>(g_unk_7101d4d820), 0,
+        SetVolume(g_unk_7101d4d820, 0,
                   reinterpret_cast<UnkSoundTunable_ldecdfc*>(&g_tunable_sound_system_atk)->volume, 0.0f);
         EnableRumble(RumbleManager(), UnkChannels_ldecdfc(9));
     }

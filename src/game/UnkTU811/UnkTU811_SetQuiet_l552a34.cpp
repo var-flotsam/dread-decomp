@@ -1,6 +1,7 @@
 // UnkTU811 (CEmmyAIComponent): stores a flag, refreshes the reach and barrier state, ramps sound channel 6
 // by it, and resets a timer when the flag is cleared.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "base/snd/UnkSoundMgr.h"
 #include "game/UnkTU23.h"
 #include "game/UnkTU811.h"
 #include "game/UnkTU99.h"
@@ -28,7 +29,7 @@ void fn_7100552a34(UnkEmmyAI_l552a34* self, bool value, bool force) {
     const auto& tunable =
         reinterpret_cast<const base::snd::CSoundSystemATK::CTunableSoundSystemATK&>(g_tunable_sound_system_atk);
     f32 level = tunable.fSfxVolume;
-    fn_71000fbe1c(reinterpret_cast<UnkRampTable*>(reinterpret_cast<u8*>(sound) + 8), 6,
+    fn_71000fbe1c(reinterpret_cast<UnkRampTable*>(&sound->field_0x8), 6,
                   self->field_0x14c35 ? level : 0.0f, 0.5f);
     if (!self->field_0x14c35 && self->field_0x27720) {
         self->field_0x29eec = 0.0f;

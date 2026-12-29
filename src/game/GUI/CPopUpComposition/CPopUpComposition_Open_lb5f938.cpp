@@ -4,6 +4,7 @@
 #include "base/DeferredSet.h"
 #include "base/global/CStrId.h"
 #include "game/GUI/CAmiiboComposition.h"
+#include "game/GUI/UnkGuiObjectSub_0x118.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkGameManagerIdTable.h"
 #include "game/UnkGuiDisplayObject.h"
@@ -16,15 +17,9 @@
 using base::DeferredSet;
 using base::global::CStrId;
 
-// What the panel's owner registers the pop-up in.
-struct UnkPopUpPanelOwner_b5f938 {
-    u8 pad_0x0[0x18];
-    DeferredSet<void> registrations;
-};
-
 struct UnkPopUpPanel_b5f938 : UnkWeakTarget {
     u8 pad_0x8[0x28];
-    UnkPopUpPanelOwner_b5f938* owner;  // 0x30
+    UnkGuiObjectSub_0x118* owner;  // 0x30
 };
 
 // The slot of the game manager's id table this function reads.
@@ -136,9 +131,9 @@ void fn_7100b5f938(UnkPopUpComposition_ovb0085* composition, u32 mode) {
     Unregister(self->registration);
     if (self->panel) {
         if (UnkPopUpPanel_b5f938* panel = static_cast<UnkPopUpPanel_b5f938*>(self->panel->target)) {
-            if (UnkPopUpPanelOwner_b5f938* owner = panel->owner) {
+            if (UnkGuiObjectSub_0x118* owner = panel->owner) {
                 Unregister(self->panel_registration);
-                self->panel_registration = &owner->registrations;
+                self->panel_registration = &owner->field_0x18;
                 fn_71004f3cf0(self->panel_registration, &self->panel_registration);
             }
         }

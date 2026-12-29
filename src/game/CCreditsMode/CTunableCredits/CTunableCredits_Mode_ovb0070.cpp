@@ -4,6 +4,7 @@
 
 #include "base/global/CRntVector.h"
 #include "base/global/CRntString.h"
+#include "base/snd/UnkSoundMgr.h"
 #include "game/CBossAIComponent.h"
 #include "game/UnkCreditsNode_ovb0070.h"
 #include "game/UnkGameManager.h"
@@ -89,7 +90,6 @@ void fn_7101184028(UnkCreditsMode_ovb0070* self) {
 
 void fn_71011843d0(UnkCreditsMode_ovb0070* self, f32 dt);
 
-struct UnkSoundMgr;
 struct UnkTunable;
 
 struct UnkCreditsMenu_ovb0070_ovb0070 {
@@ -140,6 +140,6 @@ void fn_71011841b4(UnkCreditsMode_ovb0070* self, f32 dt) {
         f32 volume =
             reinterpret_cast<const base::snd::CSoundSystemATK::CTunableSoundSystemATK*>(&g_tunable_sound_system_atk)
                 ->fMusicVolume;
-        fn_71000fbe1c(reinterpret_cast<UnkRampTable*>(reinterpret_cast<u8*>(sound) + 8), 1, volume, 0.3f);
+        fn_71000fbe1c(reinterpret_cast<UnkRampTable*>(&sound->field_0x8), 1, volume, 0.3f);
     }
 }

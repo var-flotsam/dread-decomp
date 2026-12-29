@@ -10,6 +10,7 @@
 #include "base/global/CStrId.h"
 #include "base/global/UnkPooledId.h"
 #include "base/snd/CSoundSystem.h"
+#include "base/snd/UnkSoundMgr.h"
 #include "game/CChozoCommanderAIComponent.h"
 #include "game/UnkEntryArray_b0019.h"
 #include "game/UnkMask.h"
@@ -26,7 +27,6 @@
 #include "reflected/base/snd/CSoundSystemATK/CTunableSoundSystemATK.h"
 #include "types.h"
 
-struct UnkSoundMgr;
 struct UnkMgr;
 struct UnkHandle_7100fdd2b4;
 struct UnkArray_fdd2b4;
@@ -386,7 +386,7 @@ void fn_7100fd613c(UnkMusicSlots_b0019* self, u32 index, bool immediate) {
         const auto& tunable =
             reinterpret_cast<const base::snd::CSoundSystemATK::CTunableSoundSystemATK&>(g_tunable_sound_system_atk);
         f32 volume = tunable.fEnvironmentStreamsVolume;
-        fn_71000fbe1c(reinterpret_cast<UnkRampTable*>(reinterpret_cast<char*>(sound) + 8), 5, volume, 0.5f);
+        fn_71000fbe1c(reinterpret_cast<UnkRampTable*>(&sound->field_0x8), 5, volume, 0.5f);
     }
 }
 

@@ -12,6 +12,7 @@
 #include "base/reflection/CClass.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
+#include "game/GUI/UnkGuiObjectSub_0x118.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkGuiDisplayObject.h"
 #include "game/UnkGuiLabel.h"
@@ -29,7 +30,7 @@ using base::reflection::ReflectedObject;
 
 struct UnkArchivesWatched {
     u8 pad_0x0[0x30];
-    char* field_0x30;  // its set at +0x18
+    UnkGuiObjectSub_0x118* field_0x30;
 };
 
 struct UnkArchivesInspector {
@@ -73,12 +74,12 @@ void fn_7100af2b94(UnkArchivesInspector* self, const UnkGuiText& text, const CSt
         self->watch_0x230 = nullptr;
     }
     base::DeferredSet<void>* current = self->watch_0x248;
-    char* owner = self->field_0x2f0->field_0x30;
+    UnkGuiObjectSub_0x118* owner = self->field_0x2f0->field_0x30;
     if (current) {
         fn_71004f3ea4(current, &self->watch_0x248);
         self->watch_0x248 = nullptr;
     }
-    self->watch_0x248 = reinterpret_cast<base::DeferredSet<void>*>(owner + 0x18);
+    self->watch_0x248 = &owner->field_0x18;
     fn_71004f3cf0(self->watch_0x248, &self->watch_0x248);
     fn_710002fd10(&g_unk_717271e8f8->field_0xca8, &g_unk_717275c5e0);
     self->field_0x30c = 0.12f;

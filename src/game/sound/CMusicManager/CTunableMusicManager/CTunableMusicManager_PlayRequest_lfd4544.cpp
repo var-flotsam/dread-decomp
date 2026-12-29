@@ -7,6 +7,7 @@
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "base/snd/CSoundSystem.h"
+#include "base/snd/UnkSoundMgr.h"
 #include "game/UnkMask.h"
 #include "game/UnkMusicMgr_b0019.h"
 #include "game/UnkPlayingHandle_ovb0074.h"
@@ -121,12 +122,6 @@ struct UnkSoundTunable_lfd4544 {
     f32 music_volume;  // 0x3c
 };
 
-// The sound manager and, behind its virtual table, its volume ramps.
-struct UnkSoundManager_lfd4544 {
-    void** vtable;
-    u64 ramps[1];
-};
-
 // What the sound system plays (the shape of UnkSoundDesc_ovb0074).
 struct UnkMusicDesc_lfd4544 {
     s32 group;
@@ -226,7 +221,7 @@ void fn_7100fd4544(UnkMgr_0xf18* manager, u32 slot, UnkRequest_7100fd16ec* new_r
             UnkSoundMgr* system = g_unk_7101d4d820;
             f32 level = request.field_0x14 *
                         reinterpret_cast<const UnkSoundTunable_lfd4544&>(g_tunable_sound_system_atk).music_volume;
-            fn_71000fbe1c(reinterpret_cast<UnkRampTable*>(reinterpret_cast<UnkSoundManager_lfd4544*>(system)->ramps), 5, level,
+            fn_71000fbe1c(reinterpret_cast<UnkRampTable*>(&system->field_0x8), 5, level,
                           desc.field_0x30 + desc.field_0x34);
             if ((state->hold_count > 0 || Has(*kind, 0x100)) && !Has(*kind, 0x40))
                 fn_7100105bac(sound.Get(), 0.2f);

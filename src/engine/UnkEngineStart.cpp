@@ -16,6 +16,7 @@
 #include "base/input/UnkRumbleManager.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
+#include "base/snd/UnkSoundMgr.h"
 #include "engine/UnkStartupCallback.h"
 #include "game/UnkTU0.h"
 #include "game/UnkTU23.h"
@@ -91,12 +92,7 @@ struct UnkInputHolder;
 void fn_710006cdb8(UnkInputHolder* holder);
 
 // base::snd::CSoundSystem (0x400940 bytes, allocated with flags 0xb).
-struct UnkSoundMgr {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10();
-    virtual void vf_0x18();
-};
+struct UnkSoundMgr;
 struct UnkSoundSystem_l10790c;  // the same object, as its constructor lays it out
 void fn_710010790c(UnkSoundSystem_l10790c* self);  // constructor
 

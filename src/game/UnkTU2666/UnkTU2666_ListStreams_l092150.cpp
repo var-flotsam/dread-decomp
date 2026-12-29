@@ -12,6 +12,7 @@
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"
+#include "base/snd/UnkSoundMgr.h"
 #include "base/snd/UnkSoundSystemATK.h"
 #include "game/UnkTU112.h"
 #include "game/UnkTU23.h"
@@ -87,13 +88,8 @@ static inline const CRntString* Text(const CFilePathStrId& path) {
     return &path.data->String();
 }
 
-// The sound manager and, behind its virtual table, its part that knows the loaded files.
-struct UnkSoundManager_l092150 {
-    void** vtable;
-    u64 system[1];
-};
 static inline UnkSoundSystemATK* SoundSystem() {
-    return reinterpret_cast<UnkSoundSystemATK*>(reinterpret_cast<UnkSoundManager_l092150*>(g_unk_7101d4d820)->system);
+    return &g_unk_7101d4d820->field_0x8;
 }
 
 s32 fn_7101092150(lua_State* L) {

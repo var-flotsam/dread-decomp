@@ -12,6 +12,7 @@
 #include "base/UnkSoundSettings_ovb0074.h"
 #include "base/global/CStrId.h"
 #include "base/snd/CSoundSystem.h"
+#include "base/snd/UnkSoundSystemPlayView_ovb0074.h"
 #include "game/UnkPlayingHandle_ovb0074.h"
 #include "game/UnkPlayingSound_ovb0074.h"
 #include "game/UnkTU101.h"
@@ -111,15 +112,6 @@ struct UnkSoundDesc_ovb0074 {
     f32 field_0x30;
 };
 
-struct UnkSoundSystemPlayView_ovb0074 {
-    void** vtable;
-    u8 member[0x4008f0 - 0x8];  // 0x8
-    u32 limits[8];              // 0x4008f0
-    bool enabled[8];            // 0x400910
-    u8 pad_0x400918[8];
-    nn::os::MutexType mutex;  // 0x400920
-};
-
 UnkPlayingHandle_ovb0074 fn_71000fe418(void* member, StringPoolEntry** path, u32 flags);
 void fn_71000fd9f8(void* member, UnkPlayingHandle_ovb0074 handle, UnkSoundDesc_ovb0074* desc);
 u32 fn_71000fef18(void* member, u32 mask);
@@ -149,19 +141,19 @@ UnkPlayingHandle_ovb0074 CSoundSystem_PlayOrRestartSound(UnkSoundSystemPlayView_
         return handle;
     }
     UnkSoundLock_ovb0074 lock(&self->mutex);
-    handle = fn_71000fe418(self->member, &desc->path, 0);
+    handle = fn_71000fe418(&self->member, &desc->path, 0);
     if (handle.IsValid() && handle.ref->sound) {
         if (handle.ref->sound->variant == desc->variant) {
-            fn_71000fd9f8(self->member, handle, desc);
+            fn_71000fd9f8(&self->member, handle, desc);
             return handle;
         }
         fn_7100105034(handle.ref->sound);
     }
-    if (fn_71000fef18(self->member, 1u << desc->group) < self->limits[desc->group])
-        handle = fn_71000fd43c(self->member, desc);
+    if (fn_71000fef18(&self->member, 1u << desc->group) < self->limits[desc->group])
+        handle = fn_71000fd43c(&self->member, desc);
     if (!(handle.IsValid() && handle.ref->sound)) {
         if (fn_71001087a8(self, desc->group))
-            handle = fn_71000fd43c(self->member, desc);
+            handle = fn_71000fd43c(&self->member, desc);
     }
     return handle;
 }
@@ -177,7 +169,7 @@ UnkPlayingHandle_ovb0074 fn_71001088d4(UnkSoundSystemPlayView_ovb0074* self, Unk
         return handle;
     }
     UnkSoundLock_ovb0074 lock(&self->mutex);
-    handle = fn_71000fe418(self->member, &desc->path, 0);
+    handle = fn_71000fe418(&self->member, &desc->path, 0);
     if (handle.IsValid() && handle.ref->sound) {
         fn_7100105d34(reinterpret_cast<UnkInterp_7100105d34*>(handle.ref->sound), desc->field_0x2c, false,
                       desc->field_0x30);
@@ -185,11 +177,11 @@ UnkPlayingHandle_ovb0074 fn_71001088d4(UnkSoundSystemPlayView_ovb0074* self, Unk
             fn_7100105c00(handle.Get(), desc->field_0x30);
         return handle;
     }
-    if (fn_71000fef18(self->member, 1u << desc->group) < self->limits[desc->group])
-        handle = fn_71000fdb1c(self->member, desc, arg);
+    if (fn_71000fef18(&self->member, 1u << desc->group) < self->limits[desc->group])
+        handle = fn_71000fdb1c(&self->member, desc, arg);
     if (!(handle.IsValid() && handle.ref->sound)) {
         if (fn_71001087a8(self, desc->group))
-            handle = fn_71000fdb1c(self->member, desc, arg);
+            handle = fn_71000fdb1c(&self->member, desc, arg);
     }
     return handle;
 }

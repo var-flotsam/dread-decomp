@@ -5,6 +5,7 @@
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CRntString.h"
 #include "base/snd/CSoundSystem.h"
+#include "base/snd/UnkSoundMgr.h"
 #include "game/IsPositionOnScreen.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkProfileSaveArg.h"
@@ -19,7 +20,6 @@
 using base::global::CRntString;
 
 struct lua_State;
-struct UnkSoundMgr;
 struct UnkVec_710048a194;
 struct UnkSoundSystemMasks_ovb0074;
 struct UnkObserverEntryMap_7100ca79f0;
@@ -63,8 +63,8 @@ s32 IsGameModeChangePending(lua_State* L) {
 }
 
 s32 IsSFXEnabled(lua_State* L) {
-    u8* block = reinterpret_cast<u8*>(g_unk_7101d4d820) + 0x400910;
-    return fn_71010c0b40(L, "b", block[0] ? block[6] : 0);
+    const bool* flags = g_unk_7101d4d820->field_0x400910;
+    return fn_71010c0b40(L, "b", flags[0] ? flags[6] : false);
 }
 
 s32 SetSlomo(lua_State* L) {

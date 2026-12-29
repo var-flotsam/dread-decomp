@@ -6,6 +6,7 @@
 #include "base/global/CFilePathStrId.h"
 #include "base/global/StrIdInline.h"
 #include "base/snd/UnkSoundSystemATK.h"
+#include "base/snd/UnkSoundSystemPlayView_ovb0074.h"
 #include "game/UnkTU99.h"
 
 using base::global::CFilePathStrId;
@@ -15,8 +16,9 @@ using base::snd::UnkSoundSystemATK;
 bool fn_71000f7800(UnkSoundSystemATK* self);
 
 void fn_7100107a04(u8* self) {
-    fn_71000668f8(reinterpret_cast<nn::os::MutexType*>(self + 0x400920));
-    UnkSoundSystemATK* atk = reinterpret_cast<UnkSoundSystemATK*>(self + 8);
+    UnkSoundSystemPlayView_ovb0074* system = reinterpret_cast<UnkSoundSystemPlayView_ovb0074*>(self);
+    fn_71000668f8(&system->mutex);
+    UnkSoundSystemATK* atk = &system->member;
     fn_71000f7800(atk);
     CFilePathStrId package(StrIdInline(), "packs/system/system.pkg", true);
     fn_7100100804(atk, package);

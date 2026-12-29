@@ -4,11 +4,11 @@
 #include "base/snd/SoundHandle.h"
 #include "base/snd/SoundSlot.h"
 #include "base/snd/UnkSound.h"
+#include "base/snd/UnkSoundSystemPlayView_ovb0074.h"
 #include "types.h"
 
 using base::snd::SoundHandle;
 
-struct UnkSoundSystemPlayView_ovb0074;
 struct UnkSoundSystemVoices;
 struct UnkSoundHandleList;
 
@@ -30,11 +30,10 @@ struct UnkFoundSounds_l1087a8 {
     SoundHandle* end() { return begin() + count; }
 };
 
-// CLEANUP(steering): offset-cast: the view's voices, passed at their offset
 bool fn_71001087a8(UnkSoundSystemPlayView_ovb0074* self, u32 group) {
     static UnkFoundSounds_l1087a8 s_found;
     s_found.count = 0;
-    fn_71000fee1c(reinterpret_cast<UnkSoundSystemVoices*>(reinterpret_cast<u8*>(self) + 8), group,
+    fn_71000fee1c(reinterpret_cast<UnkSoundSystemVoices*>(&self->member), group,
                   reinterpret_cast<UnkSoundHandleList*>(&s_found));
     if (s_found.count == 0)
         return false;

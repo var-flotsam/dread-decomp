@@ -5,6 +5,7 @@
 #include "base/input/CRumbleManager/CTunableRumbleManager.h"
 #include "base/input/UnkRumbleManager.h"
 #include "base/snd/CSoundSystem.h"
+#include "base/snd/UnkSoundMgr.h"
 #include "game/CBossAIComponent.h"
 #include "game/UnkTU23.h"
 #include "game/CGameManager/CTunableGameManager.h"
@@ -57,7 +58,7 @@ static inline UnkTunableRumbleManager_b0068* RumbleManager() {
 
 // Ramps one of the sound system's channels to `value` over `duration` seconds.
 inline void RampSoundChannel(s32 channel, f32 value, f32 duration) {
-    fn_71000fbe1c(reinterpret_cast<UnkRampTable*>(reinterpret_cast<u8*>(g_unk_7101d4d820) + 8), channel, value,
+    fn_71000fbe1c(reinterpret_cast<UnkRampTable*>(&g_unk_7101d4d820->field_0x8), channel, value,
                   duration);
 }
 

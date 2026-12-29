@@ -20,6 +20,7 @@
 #include "base/UnkCountedArray.h"
 #include "game/GUI/CAmiiboComposition.h"
 #include "game/GUI/CGlobalMapComposition.h"
+#include "game/GUI/UnkGuiObjectSub_0x118.h"
 #include "game/GUI/UnkTravelPair_lb2788c.h"
 #include "game/sound/SGUISoundEventsSelector.h"
 #include "game/UnkGameManager.h"
@@ -82,12 +83,6 @@ UnkMapNameId CGlobalMapComposition_GetMapNameIdForId(const CStrId& scenario) {
 static inline const UnkVec2Result& AsPoint(const UnkGuiPos& pos) {
     return reinterpret_cast<const UnkVec2Result&>(pos);
 }
-
-// What a widget's animation getter returns: the listeners of the animation at +0x98.
-struct UnkMapAnimation {
-    u8 pad_0x0[0x98];
-    base::DeferredSet<void> listeners;  // 0x98
-};
 
 // A display object as this file uses it: its animation calls and its name.
 struct UnkMapWidget_lb28144 {
@@ -154,7 +149,7 @@ struct UnkMapWidget_lb28144 {
     virtual void vf_0x1e0();
     virtual void PlayAnimation(const char* name, bool loop);  // vf_0x1e8
     virtual void vf_0x1f0();
-    virtual UnkMapAnimation* Animation();  // vf_0x1f8
+    virtual UnkGuiObjectSub_0x118* Animation();  // vf_0x1f8
 
     u8 pad_0x8[0x70];
     u8 anchor[0x8];  // 0x78: the anchor state fn_71011f6240 reads
@@ -177,12 +172,12 @@ struct UnkMapListener {
     u8 pad_0x8[0x10];
 
     // Moves the registration to the animation's listeners.
-    void Listen(UnkMapAnimation* animation) {
+    void Listen(UnkGuiObjectSub_0x118* animation) {
         if (set) {
             fn_71004f3ea4(set, this);
             set = nullptr;
         }
-        set = &animation->listeners;
+        set = &animation->field_0x98;
         fn_71004f3cf0(set, this);
     }
 };
@@ -486,18 +481,12 @@ enum UnkTransportColor_lb28b44 : u32 {
     kYellow,
 };
 
-// What a widget's animation getter returns: the listeners of the animation at +0x98.
-struct UnkMapAnimation_lb28b44 {
-    u8 pad_0x0[0x98];
-    base::DeferredSet<void> listeners;  // 0x98
-};
-
 // Calls of a display object that its placeholder class does not list, by vtable slot.
 static inline void PlayAnimation(UnkGuiDisplayObject* object, const char* name, bool loop) {
     (*reinterpret_cast<void (***)(UnkGuiDisplayObject*, const char*, bool)>(object))[0x1e8 / 8](object, name, loop);
 }
-static inline UnkMapAnimation_lb28b44* AnimationOf(UnkGuiDisplayObject* object) {
-    return (*reinterpret_cast<UnkMapAnimation_lb28b44* (***)(UnkGuiDisplayObject*)>(object))[0x1f8 / 8](object);
+static inline UnkGuiObjectSub_0x118* AnimationOf(UnkGuiDisplayObject* object) {
+    return (*reinterpret_cast<UnkGuiObjectSub_0x118* (***)(UnkGuiDisplayObject*)>(object))[0x1f8 / 8](object);
 }
 static inline void Restart(UnkGuiDisplayObject* object, f32 time, bool flag) {
     (*reinterpret_cast<void (***)(UnkGuiDisplayObject*, f32, bool)>(object))[0x70 / 8](object, time, flag);
@@ -557,12 +546,12 @@ struct UnkMapListener_lb28b44 {
     u8 pad_0x8[0x10];
 
     // Moves the registration to the animation's listeners.
-    void Listen(UnkMapAnimation_lb28b44* animation) {
+    void Listen(UnkGuiObjectSub_0x118* animation) {
         if (set) {
             fn_71004f3ea4(set, this);
             set = nullptr;
         }
-        set = &animation->listeners;
+        set = &animation->field_0x98;
         fn_71004f3cf0(set, this);
     }
 };
