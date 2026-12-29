@@ -89,7 +89,7 @@ struct SoundIterator {
     bool operator!=(const SoundIterator& other) const { return node != other.node; }
 };
 
-struct SoundList : base::UnkLinkedList<SoundNode> {
+struct SoundList_lf01838 : base::UnkLinkedList<SoundNode> {
     SoundIterator begin() { return SoundIterator{head}; }
     SoundIterator end() { return SoundIterator{nullptr}; }
     SoundNode* Find(u32 key) {
@@ -158,11 +158,11 @@ struct UnkSoundIds_lf01838 {
     u32 entry_count;      // 0x18
     u32 bucket_count;     // 0x1c
     u8 pad_0x20[0x30];
-    SoundList loaded;  // 0x50
+    SoundList_lf01838 loaded;  // 0x50
     u8 pad_0x78[8];
-    SoundList playing;  // 0x80
+    SoundList_lf01838 playing;  // 0x80
     u8 pad_0xa8[8];
-    SoundList pending;  // 0xb0
+    SoundList_lf01838 pending;  // 0xb0
     u8 pad_0xd8[0x30];
     VideoView* front;  // 0x108
     VideoView* back;   // 0x110

@@ -18,6 +18,8 @@ using base::math::Vector3;
 
 struct UnkAttackData_b0258e;
 struct UnkHitActor_b0258e;
+struct UnkHitActor_ecee50;
+struct UnkHitAttack_ecee50;
 struct UnkHitInfo_ecee50;
 struct UnkHitOwner_lece654;
 struct UnkHitActor_lece654;
@@ -49,7 +51,7 @@ struct UnkHitLife_lece124 {
     s32 state;  // 0x70
 };
 
-struct UnkHitActor_ecee50 {
+struct UnkHitActor_lece124 {
     u8 pad_0x0[0x1b8];
     UnkHitLife_lece124* life;  // 0x1b8
     u8 pad_0x1c0[0x80];
@@ -72,14 +74,14 @@ struct UnkTakenHit_lece124 {
 };
 static_assert(sizeof(UnkTakenHit_lece124) == 0x10, "taken hit layout");
 
-struct UnkHitAttack_ecee50;
+struct UnkHitAttack_lece124;
 
 // The attack's owner, told of each kind of hit through its own virtual.
 struct UnkHitOwner_lece124 {
-    void Notify(u32 slot, u32 flags, const Vector3* point, UnkHitActor_ecee50* actor,
-                UnkHitAttack_ecee50* attack) {
-        using NotifyFn = void (*)(UnkHitOwner_lece124*, u32, const Vector3*, UnkHitActor_ecee50*,
-                                  UnkHitAttack_ecee50*);
+    void Notify(u32 slot, u32 flags, const Vector3* point, UnkHitActor_lece124* actor,
+                UnkHitAttack_lece124* attack) {
+        using NotifyFn = void (*)(UnkHitOwner_lece124*, u32, const Vector3*, UnkHitActor_lece124*,
+                                  UnkHitAttack_lece124*);
         reinterpret_cast<NotifyFn>((*reinterpret_cast<void***>(this))[slot / 8])(this, flags, point, actor, attack);
     }
 };
@@ -89,7 +91,7 @@ struct UnkHitOwnerLink_lece124 {
     UnkHitOwner_lece124* owner;  // 0x10
 };
 
-struct UnkHitAttack_ecee50 {
+struct UnkHitAttack_lece124 {
     u8 pad_0x0[0x8];
     u32 effect_type;  // 0x8
     u32 field_0xc;
@@ -123,7 +125,7 @@ struct UnkHitAttack_ecee50 {
             manager, &position, &rotation, &scale, effect_type, field_0xc, variant);
     }
 
-    bool HasTakenHit(const UnkHitActor_ecee50* actor, s32 kind) const {
+    bool HasTakenHit(const UnkHitActor_lece124* actor, s32 kind) const {
         for (const UnkTakenHit_lece124* hit = taken_hits.begin(); hit != taken_hits.end(); ++hit) {
             if (hit->Actor() == reinterpret_cast<const UnkWeakTarget*>(actor) && hit->kind == kind)
                 return true;
@@ -145,7 +147,7 @@ struct UnkHitAttack_ecee50 {
         ++taken_hits.count;
     }
 };
-static_assert(__builtin_offsetof(UnkHitAttack_ecee50, taken_hits) == 0x120, "attack layout");
+static_assert(__builtin_offsetof(UnkHitAttack_lece124, taken_hits) == 0x120, "attack layout");
 
 // Takes a counted reference to a weak handle.
 static inline UnkRefPtr MakeRef(WeakHandle* handle) {
@@ -156,8 +158,10 @@ static inline UnkRefPtr MakeRef(WeakHandle* handle) {
     return ref;
 }
 
-void fn_7100ece124(UnkHitAttack_ecee50* self, UnkHitActor_ecee50* actor, const u32* pos, const u32* dir,
+void fn_7100ece124(UnkHitAttack_ecee50* attack, UnkHitActor_ecee50* target, const u32* pos, const u32* dir,
                    UnkHitInfo_ecee50* info, s32* result) {
+    auto* self = reinterpret_cast<UnkHitAttack_lece124*>(attack);
+    auto* actor = reinterpret_cast<UnkHitActor_lece124*>(target);
     bool is_new = !actor->IsInState2();
     const s32 kind = fn_7100ecdf00(reinterpret_cast<UnkAttackData_b0258e*>(self),
                                    reinterpret_cast<UnkHitActor_b0258e*>(actor), const_cast<u32*>(pos), pos, dir,

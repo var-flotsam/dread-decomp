@@ -42,8 +42,6 @@ void MakeZRotationMatrix(f32 angle, base::math::Matrix44* out);
 void fn_7100149474(UnkSceneObject* object, const base::math::Vector3* angle);
 struct UnkEmmyAI_b63a3;
 bool fn_7100551ce4(UnkEmmyAI_b63a3* self);
-// CVector4D's assignment on the element type of the colour list.
-UnkVector4D& Assign_l573f30(UnkVector4D* self, const UnkVector4D* other) asm("fn_710007b518");
 
 // The owner's AI; when it is an E.M.M.I.'s, the byte at +0x1fc of its vf_0xd8 says the view ignores walls.
 struct UnkConeViewState_l573f30 {
@@ -180,7 +178,7 @@ void fn_7100573f30(UnkVisionCone_l573f30* self) {
         color.w = 0.1f;
         if (self->field_0x60) {
             UnkVector4D highlight(0.8f, 0.8f, 1.0f, 0.5f);
-            Assign_l573f30(&color, &highlight);
+            fn_710007b518(&color, &highlight);
         }
         const f32 start =
             fn_7100030dec(reinterpret_cast<UnkFloatList_b46a1*>(reinterpret_cast<u8*>(self->owner) + 0x2a448)) +
@@ -218,7 +216,7 @@ void fn_7100573f30(UnkVisionCone_l573f30* self) {
         CRntVector<UnkVector4D> colors(0xf);
         colors.Reserve(42);
         for (u32 i = 0; i < 42; i++)
-            Assign_l573f30(fn_7100149230(&colors, i), &color);
+            fn_710007b518(fn_7100149230(&colors, i), &color);
         indices.Reserve(120);
         for (u32 i = 2; i <= 41; i++) {
             indices.PushBack(0);
