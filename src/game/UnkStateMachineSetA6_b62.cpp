@@ -3,6 +3,7 @@
 // embedded at some offset, followed by a "busy" flag at +0xa8). One template per (last state, "none"
 // value), instantiated per component and machine offset.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "base/UnkUpdatedStateMachine.h"
 #include "game/CAccessPointComponent.h"
 #include "game/UnkSaveGamePair_b54.h"
 #include "game/UnkUsableKeys.h"
@@ -21,29 +22,19 @@
 #include "reflected/CCharClassMapAcquisitionComponent.h"
 #include "types.h"
 
-struct UnkSmState_A6_b62 {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10(s32 previous);  // entered
-    virtual void vf_0x18(s32 next);      // left
-    virtual void vf_0x20(f32 dt);        // updated
-    u64 field_0x8;
-    u32 id;
-};
-
-typedef UnkSmState_A6_b62* __attribute__((aligned(4))) UnkSmStatePtr_A6_b62;
+typedef base::UnkUpdatedState* __attribute__((aligned(4))) UnkSmStatePtr_A6_b62;
 
 struct UnkSmMachine_A6_b62 {
     virtual void vf_0x0();
     virtual void vf_0x8();
     virtual void vf_0x10();
     virtual void vf_0x18();
-    virtual void vf_0x20(UnkSmState_A6_b62* previous, UnkSmState_A6_b62* next);
-    virtual void vf_0x28(UnkSmState_A6_b62* current, UnkSmState_A6_b62* next);
+    virtual void vf_0x20(base::UnkUpdatedState* previous, base::UnkUpdatedState* next);
+    virtual void vf_0x28(base::UnkUpdatedState* current, base::UnkUpdatedState* next);
 
     u64 field_0x8;
-    UnkSmState_A6_b62* current;
-    UnkSmState_A6_b62* previous;
+    base::UnkUpdatedState* current;
+    base::UnkUpdatedState* previous;
     u32 count;
     UnkSmStatePtr_A6_b62 states[16];
     u32 pending;
@@ -59,7 +50,7 @@ struct UnkSmOwner_A6_b62 {
 // Pin: the states array's address is not derived from another one the caller computed.
 template <bool Pin>
 static inline bool FindState_A6_b62(UnkSmMachine_A6_b62* self, u32 id,
-                                                               UnkSmState_A6_b62*& out) {
+                                                               base::UnkUpdatedState*& out) {
     u64 n = (u64)self->count * sizeof(UnkSmStatePtr_A6_b62);
     // the loop counts the byte size (count * 8) down to zero, not a negated index up
     asm("" : "+r"(n));
@@ -80,10 +71,10 @@ static inline bool FindState_A6_b62(UnkSmMachine_A6_b62* self, u32 id,
 // Switches to state `id` (the b59 "apply pending" body) and clears the pending id.
 template <u32 None, bool Pin = true>
 static inline void SwitchState_A6_b62(UnkSmMachine_A6_b62* self, u32 id,
-                                                                 UnkSmState_A6_b62* current) {
+                                                                 base::UnkUpdatedState* current) {
     if (!current || current->id != id) {
-        UnkSmState_A6_b62* found;
-        UnkSmState_A6_b62* next;
+        base::UnkUpdatedState* found;
+        base::UnkUpdatedState* next;
         u32 enter;
         if (FindState_A6_b62<Pin>(self, id, found)) {
             next = found;
@@ -101,7 +92,7 @@ static inline void SwitchState_A6_b62(UnkSmMachine_A6_b62* self, u32 id,
         self->previous = self->current;
         self->current = found;
         if (enter) {
-            typedef void (*EnteredFn)(UnkSmState_A6_b62*, s32);
+            typedef void (*EnteredFn)(base::UnkUpdatedState*, s32);
             s32 previous_id = self->previous ? self->previous->id : None;
             EnteredFn entered = (*reinterpret_cast<EnteredFn**>(found))[2];
             entered(next, previous_id);
@@ -292,7 +283,7 @@ void fn_7100aa210c(UnkUsableComponent_A6_b62* self) {
 }
 
 void fn_7100aa26fc(UnkUsableComponent_A6_b62* self) {
-    UnkSmState_A6_b62* current = self->machine.current;
+    base::UnkUpdatedState* current = self->machine.current;
     if (current && current->id == 1)
         return;
     Use_A6_b62<0x1b8, 0x218>(self);
@@ -308,7 +299,7 @@ void fn_7100aa30ec(UnkUsableComponent_A6_b62* self) {
 
 void fn_7100aa2268(UnkUsableComponent_A6_b62* self) {
     fn_7100000790("CurrentScenario.OnUsableCancelUse", "o", self->actor);
-    UnkSmState_A6_b62* current = self->machine.current;
+    base::UnkUpdatedState* current = self->machine.current;
     if (current && current->id == 1)
         return;
     Use_A6_b62<0x1b8, 0x218>(self);
@@ -535,7 +526,7 @@ struct UnkUseStation_A6_b62 : UnkUsableDialog_A6_b62 {
 };
 
 void fn_7100a71040(UnkUseStation_A6_b62<0x5e8, 0x698>* self, bool show) {
-    UnkSmState_A6_b62* current = self->station.current;
+    base::UnkUpdatedState* current = self->station.current;
     if ((current && (current->id == 2 || current->id == 3)) ||
         (self->machine.current && self->machine.current->id == 6)) {
         RequestState_A6_b62<4, 5>(&self->station, 1);
@@ -549,7 +540,7 @@ void fn_7100a71040(UnkUseStation_A6_b62<0x5e8, 0x698>* self, bool show) {
 }
 
 void fn_7100a869d4(UnkUseStation_A6_b62<0x548, 0x7f8>* self, bool show) {
-    UnkSmState_A6_b62* current = self->station.current;
+    base::UnkUpdatedState* current = self->station.current;
     if ((current && (current->id == 3 || current->id == 4)) ||
         (self->machine.current && self->machine.current->id == 6)) {
         RequestState_A6_b62<5, 6>(&self->station, 1);
@@ -606,7 +597,7 @@ static inline void Update_A6_b62(UnkSmMachine_A6_b62* self, f32 dt) {
     if (self->pending != None)
         Apply_A6_b62<Last, None>(self);
     u32 i = 0;
-    while (UnkSmState_A6_b62* current = self->current) {
+    while (base::UnkUpdatedState* current = self->current) {
         current->vf_0x20(dt);
         if (self->pending == None)
             break;

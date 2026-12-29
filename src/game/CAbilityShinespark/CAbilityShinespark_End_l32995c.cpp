@@ -15,6 +15,7 @@
 #include "game/UnkCollisionRecord.h"
 #include "game/UnkCoolShinesparkMask_ovb0137.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkGroundRequestBase_l99db00.h"
 #include "game/UnkTU1730.h"
 #include "game/UnkTU2553.h"
 #include "types.h"
@@ -29,18 +30,13 @@ __attribute__((visibility("hidden"))) extern base::global::CStrId g_unk_71726b09
 extern const u8 g_unk_7101648f08[] __attribute__((visibility("hidden")));
 extern const u8 g_unk_7101648f18[] __attribute__((visibility("hidden")));
 
-// The request handed to the movement: which state it asks for is in its vtable.
-struct UnkReqBase_l32995c {
-    void* vtable;
-    UnkReqBase_l32995c() { vtable = g_unk_7101a22cb8 + 2; }
-};
-
 struct UnkReqSpeed_l32995c {
     f32 x;
     f32 y;
 };
 
-struct UnkRequest_l32995c : UnkReqBase_l32995c {
+// The request handed to the movement: which state it asks for is in its vtable.
+struct UnkRequest_l32995c : UnkGroundRequestBase_l99db00 {
     ActionInsertRequest params;
     u32 mode;
     UnkReqSpeed_l32995c speed;

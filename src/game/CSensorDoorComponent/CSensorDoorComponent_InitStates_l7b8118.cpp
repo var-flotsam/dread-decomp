@@ -1,6 +1,7 @@
 // CSensorDoorComponent's unit: sets up the door's state machine at +0x58, registering its two states once by id
 // and binding their callbacks to the component, then asks for state 2 and enters it unless the machine is locked.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "base/StateMachine.h"
 #include "base/UnkCountedArray.h"
 #include "types.h"
 
@@ -13,19 +14,14 @@ void fn_71007b9538();
 
 struct UnkDoorMachine_l7b8118;
 
-struct UnkDoorDelegate_l7b8118 {
-    void* object;
-    void (*function)();
-};
-
 struct UnkDoorState_l7b8118 {
     void** vtable;
     UnkDoorMachine_l7b8118* machine;
     u32 id;
     u8 pad_0x14[0x30 - 0x14];
-    UnkDoorDelegate_l7b8118 field_0x30;
-    UnkDoorDelegate_l7b8118 field_0x40;
-    UnkDoorDelegate_l7b8118 field_0x50;
+    base::StateCallback field_0x30;
+    base::StateCallback field_0x40;
+    base::StateCallback field_0x50;
     u8 pad_0x60[0x70 - 0x60];
 
     void Enter(u32 previous_id) {

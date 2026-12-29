@@ -22,6 +22,7 @@
 #include "game/CComponent.h"
 #include "game/AnimTime.h"
 #include "game/UnkAnimationComponent.h"
+#include "game/UnkFlags_7101176ea8.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkGuiRoot.h"
 #include "game/UnkMtx44_b46a2.h"
@@ -62,17 +63,6 @@ struct UnkCutsceneTimeline;
 struct UnkObj_710117af10;
 struct UnkCls_710117af10;
 struct UnkTrackAction_1444;
-
-// A request's mode (passed by value, through memory).
-struct UnkFlags_7101176ea8 {
-    u32 value;
-    UnkFlags_7101176ea8(u32 v) : value(v) {}
-    UnkFlags_7101176ea8(const UnkFlags_7101176ea8& o) : value(o.value) {}
-    UnkFlags_7101176ea8& operator=(const UnkFlags_7101176ea8& o) {
-        value = o.value;
-        return *this;
-    }
-};
 
 // Built out of line in the original (returned in a register), so it is stored as one word.
 static inline AnimTime Seconds(f32 value) {

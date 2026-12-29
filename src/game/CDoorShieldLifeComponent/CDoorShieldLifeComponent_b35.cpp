@@ -2,6 +2,7 @@
 // argument's holder (inline, or behind a pointer for 9 or more entries or kind 1) is stored at 0x410
 // of the object at 8 when it is not negative. Returns an empty result of kind 2.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "game/UnkResult_0x18_gdo.h"
 #include "types.h"
 
 struct UnkFloatSet_b35a2 {
@@ -22,12 +23,8 @@ struct UnkDoorShieldLifeOwner {
     u8 unk_0x0[8];
     UnkDoorShieldLife* target;
 };
-struct UnkResult_0x18_b35a2d {
-    u64 empty[2];
-    u64 kind_and_flag;
-};
 
-UnkResult_0x18_b35a2d fn_71008dc05c(void* unused, UnkDoorShieldLifeOwner* owner, UnkFloatSource_b35a2** source) {
+UnkResult_0x18_gdo fn_71008dc05c(void* unused, UnkDoorShieldLifeOwner* owner, UnkFloatSource_b35a2** source) {
     UnkFloatSource_b35a2* src = *source;
     UnkDoorShieldLife* target = owner->target;
     f32* slot;
@@ -38,7 +35,7 @@ UnkResult_0x18_b35a2d fn_71008dc05c(void* unused, UnkDoorShieldLifeOwner* owner,
     f32 value = *slot;
     if (value >= 0.0f)
         target->field_0x410 = value;
-    UnkResult_0x18_b35a2d result = {};
+    UnkResult_0x18_gdo result = {};
     result.kind_and_flag = 0x100000002;
     return result;
 }

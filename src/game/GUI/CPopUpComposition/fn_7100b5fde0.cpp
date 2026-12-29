@@ -5,6 +5,7 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"
+#include "base/global/StringPool.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/GUI/CDisplayObjectContainer.h"
@@ -28,14 +29,6 @@ struct UnkPopUpComposition_ovb0085;
 void fn_7100b5f938(UnkPopUpComposition_ovb0085* self, u32 mode);
 void fn_7100b5effc(UnkPopUpComposition_ovb0085* self, f32 alpha);
 
-// A string id's pooled data as these reads see it.
-struct UnkPopUpIdData_b5fde0 {
-    u8 pad_0x0[0x10];
-    const char* text;  // 0x10
-    u8 pad_0x18[0x2c];
-    s32 reads;  // 0x44
-};
-
 // The label paths (string ids' data): the text, the hidden one, the accept and the back prompt.
 extern u8* g_unk_71727653a0 __attribute__((visibility("hidden")));
 extern u8* g_unk_71727653b0 __attribute__((visibility("hidden")));
@@ -43,9 +36,9 @@ extern u8* g_unk_71727653b8 __attribute__((visibility("hidden")));
 
 // The id's text, counting a read.
 static inline const char* IdText(u8* id) {
-    UnkPopUpIdData_b5fde0* data = reinterpret_cast<UnkPopUpIdData_b5fde0*>(id);
+    base::global::StringPoolEntry* data = reinterpret_cast<base::global::StringPoolEntry*>(id);
     ++data->reads;
-    return data->text ? data->text : g_empty_text;
+    return data->string.data ? data->string.data : g_empty_text;
 }
 
 // A callback: an object and a function to call on it.

@@ -15,6 +15,7 @@
 #include "base/reflection/UnkReflValue.h"
 #include "game/ActionInsertRequest.h"
 #include "game/CAbilityGhostAura.h"
+#include "game/UnkGroundRequestBase_l99db00.h"
 #include "game/UnkSmMachine_b60.h"
 #include "game/UnkSmOther_b60.h"
 #include "game/UnkSmOwner_b60.h"
@@ -33,12 +34,7 @@ static inline ActionInsertRequest DefaultRequest_ovb0280() {
                                base::global::timeline::AllLayers().bits);
 }
 
-struct UnkStandParamsVtable_ovb0280 {
-    void* vtable;
-    UnkStandParamsVtable_ovb0280() { vtable = g_unk_7101a22cb8 + 2; }
-};
-
-struct UnkStandRequest_ovb0280 : UnkStandParamsVtable_ovb0280 {
+struct UnkStandRequest_ovb0280 : UnkGroundRequestBase_l99db00 {
     ActionInsertRequest params = DefaultRequest_ovb0280();  // 0x8
     u32 field_0x38;
     u32 field_0x3c;

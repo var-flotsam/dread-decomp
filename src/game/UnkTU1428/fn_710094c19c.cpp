@@ -9,6 +9,7 @@
 #include "base/math/CVector4D.h"
 #include "game/CAbilityShinespark.h"
 #include "game/CCharacterMovement.h"
+#include "game/UnkCollisionHit_l64b884.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkMatrix44_7100078c9c.h"
 #include "game/UnkTU1428.h"
@@ -29,50 +30,10 @@ void fn_7100872690(UnkInputComponent_l872690* self, f32 dt, void* arg, const Unk
 
 __attribute__((visibility("hidden"))) extern char g_unk_71727394b8[];
 
-struct UnkHitObj_l94c19c {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10();
-    s32 ref_count;
-};
-
-struct UnkHitRef_l94c19c {
-    UnkHitObj_l94c19c* ptr;
-
-    UnkHitRef_l94c19c() : ptr(nullptr) {}
-    ~UnkHitRef_l94c19c() {
-        if (UnkHitObj_l94c19c* p = ptr) {
-            if (--p->ref_count == 0)
-                p->vf_0x10();
-        }
-    }
-};
-
-struct UnkHitVec_l94c19c {
-    f32 x, y, z;
-    UnkHitVec_l94c19c(f32 x_, f32 y_, f32 z_) : x(x_), y(y_), z(z_) {}
-};
-
-struct UnkCollisionHit_l94c19c {
-    UnkHitRef_l94c19c object;
-    UnkHitRef_l94c19c field_0x8;
-    s32 id;
-    UnkHitVec_l94c19c point;
-    UnkHitVec_l94c19c field_0x20;
-    UnkHitVec_l94c19c normal;
-    u32 field_0x38;
-    u32 flags;
-    u32 field_0x40;
-
-    UnkCollisionHit_l94c19c()
-        : id(-1), point(0.0f, 0.0f, 0.0f), field_0x20(0.0f, 0.0f, 0.0f), normal(0.0f, 0.0f, 0.0f), field_0x38(0),
-          flags(0), field_0x40(0) {}
-};
-
 // The hit query the sweep fills.
 struct UnkSweepQuery_l94c19c {
     void** vtable;
-    UnkCollisionHit_l94c19c hit;
+    UnkCollisionHit_l64b884 hit;
     bool field_0x50;
 
     UnkSweepQuery_l94c19c() {
@@ -142,6 +103,7 @@ static_assert(__builtin_offsetof(UnkMorphBall_l94c19c, landed) == 0x2538, "");
 static_assert(__builtin_offsetof(UnkMorphBall_l94c19c, field_0x2634) == 0x2634, "");
 
 // Moves the ball to the hit the sweep found.
+struct UnkCollisionHit_l94c19c;
 void fn_710094c51c(UnkMorphBall_l94c19c* self, UnkCollisionHit_l94c19c* hit, base::math::Vector3* position);
 // The movement's base step.
 void fn_71010d8798(UnkMorphBall_l94c19c* self, void* a, void* b);
@@ -182,7 +144,7 @@ static inline void Land(UnkMorphBall_l94c19c* self) {
     UnkShape* shape = collider ? collider->shape : nullptr;
     UnkSweepQuery_l94c19c query;
     if (tree && shape && Sweep(tree, self->mask, shape, BuildTranslationMatrixFromVec3(position), step, &query)) {
-        fn_710094c51c(self, &query.hit, &position);
+        fn_710094c51c(self, reinterpret_cast<UnkCollisionHit_l94c19c*>(&query.hit), &position);
         UnkBallOwner_l94c19c* owner = self->owner;
         owner->xform.SetTranslation(position);
         owner->moved = true;

@@ -24,6 +24,7 @@
 #include "game/UnkTU341.h"
 #include "game/UnkTU437.h"
 #include "game/UnkTU883.h"
+#include "game/UnkVec_710048a194.h"
 #include "types.h"
 
 using base::global::CRntString;
@@ -35,9 +36,6 @@ void fn_7100a6ce48(void* self);  // the base destructor
 struct UnkManager;
 
 using UnkRef = base::UnkRefPtrMember;
-
-// As src/game/CChozoWarriorXUltimateGrabAttack/fn_710048a194.cpp declares it.
-struct UnkVec_710048a194;
 
 static inline f32 FrameTime() {
     return g_unk_7101d47328->field_0x30;
@@ -106,11 +104,6 @@ struct UnkAccessPointComponent_ovb0085 {
 struct UnkAccessPointEvent_ovb0085 {
     u8 pad_0x0[0x10];
     void* kind;
-};
-
-struct UnkVec3_ovb0085 {
-    u64 xy;
-    u32 z;
 };
 
 struct UnkAccessPointCommander_ovb0085 {
@@ -204,10 +197,10 @@ bool fn_7100a6a64c(UnkAccessPointCommander_ovb0085* self) {
             self->field_0xa18 = duration;
             void* effects = g_unk_7101d47310->field_0x1040;
             f32 time = FrameTime() * -3.0f + duration;
-            UnkVec3_ovb0085 origin;
+            UnkVec_710048a194 origin;
             origin.xy = 0;
             origin.z = 0;
-            fn_7101053850(effects, reinterpret_cast<UnkVec_710048a194*>(&origin), 1, time, 1.0f);
+            fn_7101053850(effects, &origin, 1, time, 1.0f);
             self->started = true;
         }
     }

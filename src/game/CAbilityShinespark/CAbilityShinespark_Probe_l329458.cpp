@@ -8,6 +8,7 @@
 #include "game/CAbilityGhostAura.h"
 #include "game/UnkDoorLifeOwner_b56.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkHitVec_l64b884.h"
 #include "game/UnkTU2510.h"
 #include "game/UnkTU365.h"
 #include "game_s2/WeakHandle.h"
@@ -79,18 +80,13 @@ struct UnkHitRef_l329458 {
     }
 };
 
-struct UnkHitVec_l329458 {
-    f32 x, y, z;
-    UnkHitVec_l329458(f32 x_, f32 y_, f32 z_) : x(x_), y(y_), z(z_) {}
-};
-
 struct UnkCollisionHit_l329458 {
     UnkHitRef_l329458 object;
     UnkHitRef_l329458 field_0x8;
     s32 id;
-    UnkHitVec_l329458 point;
-    UnkHitVec_l329458 field_0x20;
-    UnkHitVec_l329458 normal;
+    UnkHitVec_l64b884 point;
+    UnkHitVec_l64b884 field_0x20;
+    UnkHitVec_l64b884 normal;
     u32 field_0x38;
     u32 flags;
     u32 field_0x40;

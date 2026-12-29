@@ -5,7 +5,6 @@
 #include <math.h>
 
 #include "base/FixedVector.h"
-#include "base/RefCounted.h"
 #include "base/global/CStrId.h"
 #include "base/global/timeline/TLayers.h"
 #include "base/math/CVector.h"
@@ -18,9 +17,11 @@
 #include "game/CBlackboard.h"
 #include "game/CCollisionComponent.h"
 #include "game/CNavMeshItemComponent.h"
+#include "game/UnkBallHitRef_l5cf2e8.h"
 #include "game/UnkBox2D.h"
 #include "game/UnkCollisionRecord.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkHitVec_l64b884.h"
 #include "game/UnkMatrix44_7100078c9c.h"
 #include "game/UnkTU2553.h"
 #include "game/UnkTU372.h"
@@ -113,31 +114,13 @@ struct UnkBeamShape_l8a77c4 {
     }
 };
 
-// A reference to a counted object, released when the count drops to zero.
-struct UnkHitRef_l8a77c4 {
-    base::RefCounted* ptr;
-
-    UnkHitRef_l8a77c4() : ptr(nullptr) {}
-    ~UnkHitRef_l8a77c4() {
-        if (base::RefCounted* p = ptr) {
-            if (--p->ref_count == 0)
-                p->Delete();
-        }
-    }
-};
-
-struct UnkHitVec_l8a77c4 {
-    f32 x, y, z;
-    UnkHitVec_l8a77c4(f32 x_, f32 y_, f32 z_) : x(x_), y(y_), z(z_) {}
-};
-
 struct UnkBeamHit_l8a77c4 {
-    UnkHitRef_l8a77c4 object;
-    UnkHitRef_l8a77c4 field_0x8;
+    UnkBallHitRef_l5cf2e8 object;
+    UnkBallHitRef_l5cf2e8 field_0x8;
     s32 id;
-    UnkHitVec_l8a77c4 point;  // 0x14
-    UnkHitVec_l8a77c4 field_0x20;
-    UnkHitVec_l8a77c4 normal;
+    UnkHitVec_l64b884 point;  // 0x14
+    UnkHitVec_l64b884 field_0x20;
+    UnkHitVec_l64b884 normal;
     u32 field_0x38;
     u32 field_0x3c;
     u32 field_0x40;

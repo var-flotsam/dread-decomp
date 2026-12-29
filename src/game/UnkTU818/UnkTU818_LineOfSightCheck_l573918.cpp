@@ -6,27 +6,22 @@
 #include "game/UnkTU2510.h"
 #include "types.h"
 
-struct UnkVec2_l573918 {
-    f32 x;
-    f32 y;
-};
-
 struct UnkCone_l573918 {
     u8 pad_0x0[0x3c];
     f32 range;  // 0x3c
     u8 pad_0x40[0x8];
-    UnkVec2_l573918 origin;  // 0x48
-    UnkVec2_l573918 facing;  // 0x50
+    base::math::CVector2D origin;  // 0x48
+    base::math::CVector2D facing;  // 0x50
     u8 pad_0x58[0x20];
     u8 active;  // 0x78
 };
 
 struct UnkSegment_l573918 {
-    UnkVec2_l573918 a;
-    UnkVec2_l573918 b;
-    UnkVec2_l573918 delta;
+    base::math::CVector2D a;
+    base::math::CVector2D b;
+    base::math::CVector2D delta;
 
-    UnkSegment_l573918(const UnkVec2_l573918& start, const UnkVec2_l573918& end) {
+    UnkSegment_l573918(const base::math::CVector2D& start, const base::math::CVector2D& end) {
         a = start;
         b = end;
         delta.x = end.x - start.x;
@@ -57,7 +52,7 @@ bool fn_7100573918(UnkEmmyNearPart_A3_b64* part, const base::math::CVector2D* ta
     }
     UnkGameManagerSub_0x608* sub = g_unk_7101d47310->field_0x608;
     UnkTree* tree = sub ? (UnkTree*)sub->field_0x820 : nullptr;
-    UnkSegment_l573918 seg(UnkVec2_l573918{self->origin.x - dx * 20.0f, self->origin.y - dy * 20.0f},
-                           UnkVec2_l573918{target->x - dx, target->y - dy});
+    UnkSegment_l573918 seg(base::math::CVector2D{self->origin.x - dx * 20.0f, self->origin.y - dy * 20.0f},
+                           base::math::CVector2D{target->x - dx, target->y - dy});
     return !fn_7100d5c518(tree, 3, (const UnkBox*)&seg, nullptr, 2);
 }

@@ -30,6 +30,7 @@
 #include "game/UnkBroadphaseObject.h"
 #include "game/UnkCollisionRecord.h"
 #include "game/UnkComponent.h"
+#include "game/UnkCoreXLink_A2_b73.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTU2553.h"
 #include "game/UnkTU2689.h"
@@ -48,12 +49,6 @@ void fn_7100a45150();
 
 // The two collider names (hidden statics of the unit).
 extern const u64 g_unk_710164b520;  // reached through the GOT
-
-struct UnkTunnelTrapLink_ovb0136 {
-    u8 pad_0x0[0x8];
-    void* context;
-    void (*callback)();
-};
 
 struct UnkTunnelTrapDef_ovb0136 {
     u8 pad_0x0[0x58];
@@ -74,7 +69,7 @@ struct UnkTunnelTrapComponent_ovb0136 {
     u8 pad_0x8[0x28];
     UnkTunnelTrapOwner_ovb0136* owner;  // 0x30
     u8 pad_0x38[0x18];
-    UnkTunnelTrapLink_ovb0136 link;  // 0x50
+    UnkCoreXLink_A2_b73 link;  // 0x50
     WeakHandle* handle;           // 0x68
     u8 pad_0x70[0x60];
     UnkTunnelTrapDef_ovb0136* def;  // 0xd0
@@ -90,7 +85,7 @@ void CTunnelTrapMorphballComponent_ActivateTrap(UnkTunnelTrapMorphball* trap) {
     if (void* anim = self->owner->field_0x220) {
         base::reflection::refl_SendActionToTrack(anim, 0x6a17390fc912b900, 0xf4061ff25a2163d6, 0, &g_action_blend_time_default,
                                        &g_anim_time_ref_start);
-        UnkTunnelTrapLink_ovb0136* link = &self->link;
+        UnkCoreXLink_A2_b73* link = &self->link;
         link->context = self;
         link->callback = fn_7100a45150;
         if (WeakHandle* handle = self->handle) {

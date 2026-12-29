@@ -9,6 +9,8 @@
 #include "game/CAIAttackComponent.h"
 #include "game/CAttack.h"
 #include "game/UnkActor.h"
+#include "game/UnkQueryNode_l696088.h"
+#include "game/UnkQueryRef_l696088.h"
 #include "game/UnkTU394.h"
 #include "game/behaviortree/CAttackAction.h"
 #include "game/behaviortree/CHyperDashAttackAction.h"
@@ -18,19 +20,13 @@
 
 #include <math.h>
 
-// A node of the list below: its link to the next node is at +8.
-struct UnkQueryNode_l449bdc {
-    u64 field_0x0;
-    UnkQueryNode_l449bdc* next;
-};
-
 // A list of nodes freed through the allocator.
 struct UnkQueryNodeList_l449bdc : base::UnkVtableList<void> {
     ~UnkQueryNodeList_l449bdc() {
         vtable = g_unk_7101a21540 + 0x10;
-        UnkQueryNode_l449bdc* n = static_cast<UnkQueryNode_l449bdc*>(head);
+        UnkQueryNode_l696088* n = static_cast<UnkQueryNode_l696088*>(head);
         while (n) {
-            UnkQueryNode_l449bdc* next = n->next;
+            UnkQueryNode_l696088* next = n->next;
             allocator->Free(n);
             n = next;
         }
@@ -40,20 +36,9 @@ struct UnkQueryNodeList_l449bdc : base::UnkVtableList<void> {
     }
 };
 
-// A counted reference released on destruction.
-struct UnkQueryRef_l449bdc {
-    UnkRefObject* p;
-    ~UnkQueryRef_l449bdc() {
-        if (p) {
-            if (--p->ref_count == 0)
-                p->vf_0x10();
-        }
-    }
-};
-
 // The query an attack check takes: built by fn_71002c6f80 from the actor and the parameters.
 struct UnkAttackQuery_l449bdc {
-    UnkQueryRef_l449bdc ref;
+    UnkQueryRef_l696088 ref;
     f32 field_0x8;
     f32 field_0xc;
     u8 pad_0x10[0x18];

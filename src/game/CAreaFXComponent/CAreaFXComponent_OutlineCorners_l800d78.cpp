@@ -9,6 +9,7 @@
 #include "game/UnkAreaFXPoint_ovb0081.h"
 #include "game/UnkBox2D.h"
 #include "game/UnkCollisionShape.h"
+#include "game/UnkHitVec_l64b884.h"
 #include "game/UnkTU2510.h"
 #include "game/UnkTU365.h"
 #include "game/UnkTU437.h"
@@ -114,20 +115,15 @@ struct UnkAreaFXHitRef_l800d78 {
     ~UnkAreaFXHitRef_l800d78() { ReleaseRef_l800d78(ptr); }
 };
 
-struct UnkAreaFXVec_l800d78 {
-    f32 x, y, z;
-    UnkAreaFXVec_l800d78(f32 x_, f32 y_, f32 z_) : x(x_), y(y_), z(z_) {}
-};
-
 // The hit of a segment query (vtable g_unk_7101a20ed8).
 struct UnkAreaFXSegmentHit_l800d78 {
     void** vtable;
     UnkAreaFXHitRef_l800d78 object;     // 0x8
     UnkAreaFXHitRef_l800d78 field_0x10;
-    s32 id;                             // 0x18
-    UnkAreaFXVec_l800d78 point;         // 0x1c
-    UnkAreaFXVec_l800d78 field_0x28;
-    UnkAreaFXVec_l800d78 normal;        // 0x34
+    s32 id;                   // 0x18
+    UnkHitVec_l64b884 point;  // 0x1c
+    UnkHitVec_l64b884 field_0x28;
+    UnkHitVec_l64b884 normal;        // 0x34
     u32 field_0x40;
     u32 flags;
     u32 field_0x48;

@@ -27,6 +27,7 @@
 #include "game/UnkTU2725.h"
 #include "game/UnkTU2732.h"
 #include "game/UnkTU57.h"
+#include "game/UnkVec_710048a194.h"
 #include "game/malloc.h"
 #include "game/sound/CMusicManager.h"
 #include "game/UnkXformNode.h"
@@ -227,12 +228,6 @@ static inline void* MusicManager() {
     return manager;
 }
 
-struct UnkVec_710048a194;
-struct UnkRewardsPosition_b0242 {
-    u64 xy;
-    u32 z;
-};
-
 void fn_7100f17064(UnkRewardsMode_b0242* self) {
     if (!(self->timer >= 3.0f)) {
         self->count = 0;
@@ -253,8 +248,8 @@ void fn_7100f17064(UnkRewardsMode_b0242* self) {
 found:
     UnkGameManager* const* slot = &g_unk_7101d47310;
     self->state = 0x20;
-    UnkRewardsPosition_b0242 position;
-    fn_7101053850(&(*slot)->field_0x1040, reinterpret_cast<UnkVec_710048a194*>(&(position = {0, 0})), 1, 1.0f, 1.0f);
+    UnkVec_710048a194 position;
+    fn_7101053850(&(*slot)->field_0x1040, &(position = {0, 0}), 1, 1.0f, 1.0f);
     self->timer = 0.0f;
     if (self->field_0x60 <= 2 && self->field_0x68[self->field_0x60])
         return;

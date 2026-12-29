@@ -3,7 +3,7 @@
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "game/CChangeStageNavMeshItemComponent.h"
-#include "game/UnkIdList.h"
+#include "game/UnkIdSet.h"
 #include "game/UnkNamedObjectPtr_b190.h"
 #include "game/UnkNamedObject_b190.h"
 #include "game/UnkTU2577.h"
@@ -18,20 +18,6 @@ struct UnkSubareaNamedList;
 struct UnkSubareaNamedEntry;
 struct UnkSubareaIdLists;
 struct UnkSubArea;
-
-struct UnkIdSet {
-    UnkIdList field_0x0;
-    UnkIdList field_0x28;
-    UnkIdList field_0x50;
-    UnkIdList field_0x78;
-    UnkIdList field_0xa0;
-    UnkIdList field_0xc8;
-
-    bool IsEmpty() const {
-        return field_0x28.count == 0 && field_0x0.count == 0 && field_0x50.count == 0 &&
-               field_0x78.count == 0 && field_0xc8.count == 0 && field_0xa0.count == 0;
-    }
-};
 
 struct UnkSubAreaRecord_0x188;
 struct UnkSubAreaRecord_0x188 {

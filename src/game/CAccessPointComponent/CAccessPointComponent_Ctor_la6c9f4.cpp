@@ -4,6 +4,7 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
+#include "base/StateMachine.h"
 #include "base/UnkChainedMap.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
@@ -12,6 +13,7 @@
 #include "game/CAccessPointComponent.h"
 #include "game/CCentralUnitAIComponent.h"
 #include "game/CUsableComponent.h"
+#include "game/UnkCallback_kr.h"
 #include "game/UnkTU341.h"
 #include "types.h"
 
@@ -36,11 +38,6 @@ struct UnkApCallbacks_la6c9f4 {
 };
 static_assert(sizeof(UnkApCallbacks_la6c9f4) == 0x60, "layout");
 
-struct UnkApDelegate_la6c9f4 {
-    void* object;
-    void (*function)();
-};
-
 struct UnkApMachine_la6c9f4;
 
 struct UnkApState_la6c9f4 {
@@ -51,9 +48,9 @@ struct UnkApState_la6c9f4 {
     u64 field_0x20;
     u32 field_0x28;
     u32 field_0x2c;
-    UnkApDelegate_la6c9f4 field_0x30;
-    UnkApDelegate_la6c9f4 field_0x40;
-    UnkApDelegate_la6c9f4 field_0x50;
+    base::StateCallback field_0x30;
+    base::StateCallback field_0x40;
+    base::StateCallback field_0x50;
     u64 field_0x60;
     u64 field_0x68;
 };
@@ -81,7 +78,7 @@ struct UnkAp_la6c9f4 {
     UnkApMachine_la6c9f4 machine;  // 0x5e8
     UnkApState_la6c9f4 states[4];  // 0x6a0
     u64 field_0x860;
-    UnkApDelegate_la6c9f4 field_0x868;
+    UnkCallback_kr field_0x868;
     void** listener_vtable;  // 0x878
     u64 field_0x880;
     u64 field_0x888;

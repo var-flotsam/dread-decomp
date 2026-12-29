@@ -5,6 +5,7 @@
 
 #include "base/global/CRntVector.h"
 #include "game/UnkGuiRoot.h"
+#include "game/UnkHeldRef_ld59994.h"
 #include "game_s2/WeakHandle.h"
 #include "types.h"
 
@@ -16,22 +17,6 @@ struct UnkGuiOrderedObject : UnkWeakTarget {
     s32 FocusIdx;
 };
 static_assert(__builtin_offsetof(UnkGuiOrderedObject, FocusIdx) == 0x138, "UnkGuiOrderedObject placeholder layout");
-
-// A counted reference held for the duration of the call.
-struct UnkHeldHandle_l1b7514 {
-    WeakHandle* handle;
-
-    explicit UnkHeldHandle_l1b7514(WeakHandle* h) : handle(h) {
-        if (handle)
-            ++handle->ref_count;
-    }
-    ~UnkHeldHandle_l1b7514() {
-        if (handle) {
-            if (--handle->ref_count == 0)
-                handle->vf_0x10();
-        }
-    }
-};
 
 struct UnkGuiOrderedNode {
     WeakHandle* handle = nullptr;
@@ -104,7 +89,7 @@ static_assert(__builtin_offsetof(UnkGuiRootOrderedView, list) == 0x1b8, "UnkGuiR
 void fn_71011b7514(UnkGuiRoot* root, UnkGuiDisplayObject* object) {
     UnkGuiRootOrderedView* self = reinterpret_cast<UnkGuiRootOrderedView*>(root);
     UnkGuiOrderedObject* target = reinterpret_cast<UnkGuiOrderedObject*>(object);
-    UnkHeldHandle_l1b7514 held(GetWeakHandle(target));
+    UnkHeldRef_ld59994 held(GetWeakHandle(target));  // for the duration of the call
 
     UnkGuiOrderedNode* found = self->list.head;
     while (found && found->Target() != (held.handle ? held.handle->target : nullptr))

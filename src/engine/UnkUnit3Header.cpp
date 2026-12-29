@@ -6,16 +6,12 @@
 
 #include "base/UnkAtExit.h"
 #include "base/global/CStrId.h"
+#include "game/UnkTUHeaderRev.h"
 #include "types.h"
 
 using base::global::CStrId;
 
-struct UnkUnit3Header {
-    u32 field_0x0;
-    CStrId sources;
-    CStrId binaries;
-};
-extern UnkUnit3Header g_unk_7101d474b8 __attribute__((visibility("hidden")));
+extern UnkTUHeaderRev g_unk_7101d474b8 __attribute__((visibility("hidden")));
 
 void fn_7100001860() {
     g_unk_7101d474b8.field_0x0 = 6;

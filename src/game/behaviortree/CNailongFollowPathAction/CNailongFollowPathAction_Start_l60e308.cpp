@@ -9,6 +9,7 @@
 #include "base/reflection/UnkReflCast.h"
 #include "game/CNailongAIComponent.h"
 #include "game/UnkBreakableTarget.h"
+#include "game/UnkFollowPathRequest.h"
 #include "game/UnkTU365.h"
 #include "game/behaviortree/CBehavior.h"
 #include "game/behaviortree/CFlyingFollowPathAction.h"
@@ -24,17 +25,6 @@
 
 using base::reflection::ReflectedObject;
 
-// An optional path, 4-byte aligned.
-struct __attribute__((packed, aligned(4))) UnkOptPath_l5a5b98 {
-    u64 value;
-    bool has;
-
-    void Set(u64 v) {
-        value = v;
-        has = true;
-    }
-};
-
 // A navigation request (CFlyingFollowPathAction's kind, vtable g_unk_7101a264d0).
 struct UnkFollowPathRequest_l60e308 {
     void* vtable;
@@ -44,7 +34,7 @@ struct UnkFollowPathRequest_l60e308 {
     u64 field_0x28;
     bool field_0x30;
     u32 kind;                                    // 0x34
-    UnkOptPath_l5a5b98 path;                     // 0x38
+    UnkRequestPath path;                         // 0x38
     UnkOpt_l5a5b98<u32> path_index;              // 0x44
     UnkOpt_l5a5b98<f32> field_0x4c;
     UnkOpt_l5a5b98<f32> hare_distance;            // 0x54

@@ -3,6 +3,7 @@
 // hands it to vf_0x218. The result holds two counted references, released in reverse order.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/CVector.h"
+#include "game_s2/UnkRefObject.h"
 #include "types.h"
 
 // Returned in memory: not trivially copyable.
@@ -40,16 +41,9 @@ struct UnkEmmyMoveSource_A3_b71 {
     virtual UnkEmmyMoveDir_A3_b71 vf_0xb0();
 };
 
-struct UnkEmmyMoveRefObj_A3_b71 {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10();
-    s32 ref_count;
-};
-
 // A counted reference whose count has type-based alias info (the pointer isn't reloaded).
 struct UnkEmmyMoveRef_A3_b71 {
-    UnkEmmyMoveRefObj_A3_b71* ptr = nullptr;
+    UnkRefObject* ptr = nullptr;
     ~UnkEmmyMoveRef_A3_b71() {
         if (auto* held = ptr; held && --held->ref_count == 0)
             held->vf_0x10();

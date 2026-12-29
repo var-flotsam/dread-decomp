@@ -11,6 +11,7 @@
 #include "game/UnkGameManager.h"
 #include "game/UnkTU1376.h"
 #include "game/UnkTUProperty.h"
+#include "game/UnkUsableValue_b48.h"
 #include "types.h"
 #include "game/UnkTypedValue.h"
 
@@ -29,14 +30,9 @@ static inline void SetSectionBool(CBlackboard* blackboard, const CStrId& section
     }
 }
 
-struct UnkDoorLifeValue_b48 {
-    UnkPropertyName name;
-    u64 field_0x8;
-};
-
 struct UnkDoorLife_b48 {
     u8 pad_0x0[0x670];
-    UnkDoorLifeValue_b48* values;
+    UnkUsableValue_b48* values;
     u64* keys;
     u32 count;
     u8 pad_0x684[0xaef - 0x684];
@@ -59,6 +55,6 @@ void CDoorLifeComponent_SetControlledByUsable(UnkDoorLife_b48* self, bool contro
                 break;
         }
     }
-    UnkDoorLifeValue_b48* values = self->values;
+    UnkUsableValue_b48* values = self->values;
     SetSectionBool(blackboard, section_id, &values[index].name, &value);
 }

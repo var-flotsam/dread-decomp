@@ -9,6 +9,7 @@
 #include "base/math/CVector.h"
 #include "engine/scene/UnkToggle.h"
 #include "game/UnkBillboardItem_l72fe60.h"
+#include "game/UnkResult_0x18_gdo.h"
 #include "game/UnkTU272.h"
 #include "types.h"
 
@@ -24,11 +25,6 @@ struct UnkValueSource_ovb0020 {
     UnkValueSet_ovb0020* set;
     u8 unk_0x10[4];
     s32 kind;
-};
-
-struct UnkResult_0x18_ovb0020 {
-    u64 empty[2];
-    u64 kind_and_flag;
 };
 
 using base::math::CVector3D;
@@ -51,23 +47,23 @@ struct UnkBillboardOwner_ovb0020 {
     UnkCharClassBillboard_ovb0020* target;
 };
 
-static inline UnkResult_0x18_ovb0020 SetVec3_ovb0020(CVector3D* dst,
-                                                     UnkValueSource_ovb0020** source) {
+static inline UnkResult_0x18_gdo SetVec3_ovb0020(CVector3D* dst,
+                                                 UnkValueSource_ovb0020** source) {
     CVector3D* v = PickVec3_ovb0020(*source);
     dst->x = v->x;
     dst->y = v->y;
     dst->z = v->z;
-    UnkResult_0x18_ovb0020 result = {};
+    UnkResult_0x18_gdo result = {};
     result.kind_and_flag = 0x100000002;
     return result;
 }
 
-UnkResult_0x18_ovb0020 fn_7100730f44(void* unused, UnkBillboardOwner_ovb0020* owner, UnkValueSource_ovb0020** source) {
+UnkResult_0x18_gdo fn_7100730f44(void* unused, UnkBillboardOwner_ovb0020* owner, UnkValueSource_ovb0020** source) {
     UnkCharClassBillboard_ovb0020* target = owner->target;
     return SetVec3_ovb0020(&target->field_0x80, source);
 }
 
-UnkResult_0x18_ovb0020 fn_710073106c(void* unused, UnkBillboardOwner_ovb0020* owner, UnkValueSource_ovb0020** source) {
+UnkResult_0x18_gdo fn_710073106c(void* unused, UnkBillboardOwner_ovb0020* owner, UnkValueSource_ovb0020** source) {
     UnkCharClassBillboard_ovb0020* target = owner->target;
     return SetVec3_ovb0020(&target->field_0x90, source);
 }

@@ -10,6 +10,7 @@
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/GUI/CButton.h"
+#include "game/GUI/UnkListLink_l200790.h"
 #include "game/UnkGameManagerIdTable.h"
 #include "game/UnkGuiDisplayObject.h"
 #include "game/UnkGuiEvent.h"
@@ -35,26 +36,21 @@ struct UnkListButton_l200c78 {
 };
 static_assert(__builtin_offsetof(UnkListButton_l200c78, labels) == 0x230, "labels");
 
-struct UnkListLink_l200c78 {
-    UnkGuiDisplayObject* item;
-    UnkListLink_l200c78* next;
-};
-
 struct UnkList_l200c78 {
     void** vtable;
     u8 pad_0x8[0xb0];
     u8 handlers[0x110];  // 0xb8
     u32 count;           // 0x1c8
     u8 pad_0x1cc[0x4];
-    UnkListLink_l200c78* head;  // 0x1d0
+    UnkListLink_l200790* head;  // 0x1d0
     u8 pad_0x1d8[0x6c];
     s32 selected;  // 0x244
     s32 previous;  // 0x248
     u8 pad_0x24c[0x14];
     bool bDebugBehaviour;  // 0x260
 
-    UnkListLink_l200c78* LinkAt(u32 index) {
-        UnkListLink_l200c78* link = head;
+    UnkListLink_l200790* LinkAt(u32 index) {
+        UnkListLink_l200790* link = head;
         for (u32 i = 0; i < index; ++i)
             link = link->next;
         return link;

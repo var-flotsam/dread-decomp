@@ -7,17 +7,12 @@
 #include "game/CAnimationComponent.h"
 #include "game/CCooldownXBossAttack.h"
 #include "game/UnkActor.h"
+#include "game/UnkCoreXLink_A2_b73.h"
 #include "game_s2/WeakHandle.h"
 #include "types.h"
 
 struct UnkSelf_71004cb554;
 bool CCooldownXBossStrongWhipAttack_OnMatchingEventSetTimer(void*, void*);
-
-struct UnkWhipTrackLink_A2_b72 {
-    u8 pad_0x0[0x8];
-    void* context;
-    void (*callback)();
-};
 
 struct UnkWhipStart_A2_b72 {
     u8 pad_0x0[0x8];
@@ -25,14 +20,14 @@ struct UnkWhipStart_A2_b72 {
     u8 pad_0x10[0x60];
     f32 field_0x70;
     u8 pad_0x74[0x4];
-    UnkWhipTrackLink_A2_b72 link;  // 0x78
+    UnkCoreXLink_A2_b73 link;  // 0x78
     UnkWeakRef handle;         // 0x90
 };
 
 void CCooldownXBossStrongWhipAttack_ResetTimerAndBindEventHandler(UnkWhipStart_A2_b72* self) {
     fn_71004c1944(reinterpret_cast<UnkSelf_71004cb554*>(self));
     self->field_0x70 = -1.0f;
-    UnkWhipTrackLink_A2_b72* link = &self->link;
+    UnkCoreXLink_A2_b73* link = &self->link;
     link->context = self;
     link->callback = reinterpret_cast<void (*)()>(&CCooldownXBossStrongWhipAttack_OnMatchingEventSetTimer);
     UnkWeakTarget* track = static_cast<UnkWeakTarget*>(self->owner->field_0x220);

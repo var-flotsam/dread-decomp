@@ -17,6 +17,7 @@
 #include "game/CCharacterMovement.h"
 #include "game/CChozoCommanderLandingSlamAttack.h"
 #include "game/UnkActor.h"
+#include "game/UnkCoreXLink_A2_b73.h"
 #include "game/behaviortree/CSwitchBetweenAIModesAction.h"
 #include "game_s2/UnkParams.h"
 #include "game_s2/WeakHandle.h"
@@ -63,12 +64,6 @@ struct UnkSlamDef_A2_b75 {
     f32 limit;
 };
 
-struct UnkSlamLink_A2_b75 {
-    u8 pad_0x0[0x8];
-    void* context;
-    void (*callback)();
-};
-
 struct UnkSlamUpdate_A2_b75 {
     u8 pad_0x0[0x8];
     UnkActor* owner;
@@ -76,7 +71,7 @@ struct UnkSlamUpdate_A2_b75 {
     UnkSlamDef_A2_b75* def;  // 0x50
     s32 mode;                // 0x58
     f32 timer;               // 0x5c
-    UnkSlamLink_A2_b75 link;  // 0x60
+    UnkCoreXLink_A2_b73 link;  // 0x60
     UnkWeakRef handle;    // 0x78
 };
 
@@ -138,7 +133,7 @@ void CChozoCommanderLandingSlamAttack_UpdateStage(UnkSlamUpdate_A2_b75* self, f3
         mode.id = 0;
         mask.id = base::global::timeline::AllLayers().bits;
         CAnimationComponent_SendActionToTrack(anim, 0xb4589aae3884b4be, 0xf4061ff25a2163d6, &mode, &g_action_blend_time_default, &g_anim_time_ref_start, &mask);
-        UnkSlamLink_A2_b75* link = &self->link;
+        UnkCoreXLink_A2_b73* link = &self->link;
         link->context = self;
         link->callback = fn_71004385ac;
         UnkWeakTarget* track = static_cast<UnkWeakTarget*>(self->owner->field_0x220);

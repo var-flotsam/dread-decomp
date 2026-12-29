@@ -13,6 +13,7 @@
 #include "game/UnkClearedArray.h"
 #include "game/UnkIdPairCopy.h"
 #include "game/UnkRecord118.h"
+#include "game/UnkRefSlot_b49a3.h"
 #include "game/UnkReleasedStrIdRecords.h"
 #include "game/UnkReleasedStrIdT.h"
 #include "game/UnkTU2563.h"
@@ -26,27 +27,9 @@ using namespace base::global;
 // The same id in CFilePathStrId's pool.
 using UnkFilePathReleasedStrId = UnkReleasedStrIdT<&g_file_path_pool>;
 
-struct UnkRefObject_710104ee34 {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10();
-    s32 ref_count;
-};
-
-struct UnkRefPtr_710104ee34 {
-    UnkRefObject_710104ee34* ptr;
-
-    ~UnkRefPtr_710104ee34() {
-        if (UnkRefObject_710104ee34* p = ptr) {
-            if (--p->ref_count == 0)
-                p->vf_0x10();
-        }
-    }
-};
-
 struct UnkIdRef_710104ee34 {
     UnkReleasedStrId id;
-    UnkRefPtr_710104ee34 ref;
+    UnkRefSlot_b49a3 ref;
 };
 
 struct UnkIdRefVariant_710104ee34 {

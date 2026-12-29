@@ -2,10 +2,10 @@
 // from 40 units above it; on a hit facing up, reports it to the component and returns the point at
 // the hit's height.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
-#include "base/RefCounted.h"
 #include "base/math/CVector.h"
 #include "base/math/CVectorOps.h"
 #include "game/CMovementComponent.h"
+#include "game/UnkBallHitRef_l5cf2e8.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkProbeResult.h"
 #include "game/UnkTU2510.h"
@@ -15,23 +15,10 @@
 using base::math::CVector2D;
 using base::math::CVector3D;
 
-// A counted reference, released when the count drops to zero.
-struct UnkGroundHitRef_l0d15d0 {
-    base::RefCounted* ptr;
-
-    UnkGroundHitRef_l0d15d0() : ptr(nullptr) {}
-    ~UnkGroundHitRef_l0d15d0() {
-        if (base::RefCounted* p = ptr) {
-            if (--p->ref_count == 0)
-                p->Delete();
-        }
-    }
-};
-
 // A collision hit (0x48 bytes).
 struct UnkGroundHit_l0d15d0 {
-    UnkGroundHitRef_l0d15d0 object;
-    UnkGroundHitRef_l0d15d0 field_0x8;
+    UnkBallHitRef_l5cf2e8 object;
+    UnkBallHitRef_l5cf2e8 field_0x8;
     s32 id;
     CVector3D point;
     CVector3D field_0x20;

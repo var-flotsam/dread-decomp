@@ -6,6 +6,7 @@
 // kind 2.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/CVector.h"
+#include "game/UnkResult_0x18_gdo.h"
 #include "game/UnkTU2747.h"
 #include "types.h"
 
@@ -19,11 +20,6 @@ struct UnkValueSource_spr {
     UnkValueSet_spr* set;
     u8 unk_0x10[4];
     s32 kind;
-};
-
-struct UnkResult_0x18_spr {
-    u64 empty[2];
-    u64 kind_and_flag;
 };
 
 struct UnkSpriteNode_spr {
@@ -106,13 +102,13 @@ static inline void SetCell_spr(UnkSprite_spr* self, f32 w, f32 h) {
     self->vf_0x88();
 }
 
-static inline UnkResult_0x18_spr Done_spr() {
-    UnkResult_0x18_spr result = {};
+static inline UnkResult_0x18_gdo Done_spr() {
+    UnkResult_0x18_gdo result = {};
     result.kind_and_flag = 0x100000002;
     return result;
 }
 
-UnkResult_0x18_spr fn_71011fe074(void*, UnkSpriteOwner_spr* owner, UnkValueSource_spr** source) {
+UnkResult_0x18_gdo fn_71011fe074(void*, UnkSpriteOwner_spr* owner, UnkValueSource_spr** source) {
     UnkValueSource_spr* src = *source;
     UnkSprite_spr* target = owner->target;
     u32 cols = PickArg_spr<u32>(src);
@@ -121,7 +117,7 @@ UnkResult_0x18_spr fn_71011fe074(void*, UnkSpriteOwner_spr* owner, UnkValueSourc
     return Done_spr();
 }
 
-UnkResult_0x18_spr fn_71011fe160(void*, UnkSpriteOwner_spr* owner, UnkValueSource_spr** source) {
+UnkResult_0x18_gdo fn_71011fe160(void*, UnkSpriteOwner_spr* owner, UnkValueSource_spr** source) {
     UnkValueSource_spr* src = *source;
     UnkSprite_spr* target = owner->target;
     u32 rows = PickArg_spr<u32>(src);
@@ -130,7 +126,7 @@ UnkResult_0x18_spr fn_71011fe160(void*, UnkSpriteOwner_spr* owner, UnkValueSourc
     return Done_spr();
 }
 
-UnkResult_0x18_spr fn_71011fe24c(void*, UnkSpriteOwner_spr* owner, UnkValueSource_spr** source) {
+UnkResult_0x18_gdo fn_71011fe24c(void*, UnkSpriteOwner_spr* owner, UnkValueSource_spr** source) {
     UnkValueSource_spr* src = *source;
     UnkSprite_spr* target = owner->target;
     f32 w = PickArg_spr<f32>(src);
@@ -138,7 +134,7 @@ UnkResult_0x18_spr fn_71011fe24c(void*, UnkSpriteOwner_spr* owner, UnkValueSourc
     return Done_spr();
 }
 
-UnkResult_0x18_spr fn_71011fe338(void*, UnkSpriteOwner_spr* owner, UnkValueSource_spr** source) {
+UnkResult_0x18_gdo fn_71011fe338(void*, UnkSpriteOwner_spr* owner, UnkValueSource_spr** source) {
     UnkValueSource_spr* src = *source;
     UnkSprite_spr* target = owner->target;
     f32 h = PickArg_spr<f32>(src);
@@ -146,7 +142,7 @@ UnkResult_0x18_spr fn_71011fe338(void*, UnkSpriteOwner_spr* owner, UnkValueSourc
     return Done_spr();
 }
 
-UnkResult_0x18_spr fn_71011fa63c(void*, UnkSpriteOwner_spr* owner, UnkValueSource_spr** source) {
+UnkResult_0x18_gdo fn_71011fa63c(void*, UnkSpriteOwner_spr* owner, UnkValueSource_spr** source) {
     UnkValueSource_spr* src = *source;
     UnkSprite_spr* target = owner->target;
     u32 value = PickArg_spr<u32>(src);

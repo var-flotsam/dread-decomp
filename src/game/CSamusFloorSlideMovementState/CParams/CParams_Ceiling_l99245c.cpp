@@ -93,10 +93,7 @@ struct UnkCeilingState_l99245c {
 };
 static_assert(__builtin_offsetof(UnkCeilingState_l99245c, blend) == 0x1f0, "layout");
 
-struct UnkCeilingAnchor_l99245c {
-    f32 x;
-    f32 y;
-};
+struct UnkCeilingAnchor_l99245c;
 
 void fn_71009b1e08(UnkCeilingState_l99245c* self, void* a1, void* a2, const UnkCeilingAnchor_l99245c* anchor, void* a4,
                    base::math::Matrix44* pose);
@@ -142,6 +139,7 @@ void fn_710099245c(UnkCeilingState_l99245c* self, void* a1, void* a2, const UnkC
     if (self->state == 6) {
         pose->m[5] = self->blend * pose->m[5];
         pose->m[8] = self->blend * pose->m[8];
-        pose->m[14] = anchor->y + (pose->m[14] - anchor->y) * self->blend;
+        const CVector2D* at = reinterpret_cast<const CVector2D*>(anchor);
+        pose->m[14] = at->y + (pose->m[14] - at->y) * self->blend;
     }
 }

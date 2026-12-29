@@ -1,7 +1,6 @@
 // UnkTU1501: whether Samus's movement may leave its current posture: rejects states, sweeps her shape
 // downwards against the collision tree and checks the aim and energy unit.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
-#include "base/RefCounted.h"
 #include "base/global/CStrId.h"
 #include "base/math/CVector.h"
 #include "base/reflection/UnkClassGetters.h"
@@ -13,7 +12,9 @@
 #include "game/CFrozenComponent.h"
 #include "game/CInventoryComponent.h"
 #include "game/UnkAnimationComponent.h"
+#include "game/UnkBallHitRef_l5cf2e8.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkHitVec_l64b884.h"
 #include "game/UnkItemProperties.h"
 #include "game/UnkShape.h"
 #include "game/UnkTU1501.h"
@@ -25,30 +26,13 @@
 
 using base::math::CVector3D;
 
-struct UnkHitRef_l9e9bb8 {
-    base::RefCounted* ptr;
-
-    UnkHitRef_l9e9bb8() : ptr(nullptr) {}
-    ~UnkHitRef_l9e9bb8() {
-        if (base::RefCounted* p = ptr) {
-            if (--p->ref_count == 0)
-                p->Delete();
-        }
-    }
-};
-
-struct UnkHitVec_l9e9bb8 {
-    f32 x, y, z;
-    UnkHitVec_l9e9bb8(f32 x_, f32 y_, f32 z_) : x(x_), y(y_), z(z_) {}
-};
-
 struct UnkHit_l9e9bb8 {
-    UnkHitRef_l9e9bb8 object;
-    UnkHitRef_l9e9bb8 field_0x8;
+    UnkBallHitRef_l5cf2e8 object;
+    UnkBallHitRef_l5cf2e8 field_0x8;
     s32 id;
-    UnkHitVec_l9e9bb8 point;
-    UnkHitVec_l9e9bb8 field_0x20;
-    UnkHitVec_l9e9bb8 normal;
+    UnkHitVec_l64b884 point;
+    UnkHitVec_l64b884 field_0x20;
+    UnkHitVec_l64b884 normal;
     f32 fraction;
     u32 flags;
     u32 field_0x40;

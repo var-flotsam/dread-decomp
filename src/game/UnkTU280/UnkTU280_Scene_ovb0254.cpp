@@ -7,22 +7,14 @@
 #include "base/global/CRntVector.h"
 #include "base/reflection.h"
 #include "engine/UnkSceneItem.h"
+#include "game/UnkPtrArray.h"
 #include "game/UnkTU280.h"
 #include "types.h"
 
 struct UnkSceneManager;
 
-struct UnkItem {
-    s32 id;
-};
-
-struct UnkPtrArray_ovb0254 {
-    UnkItem** data;
-    u32 count;
-};
-
 struct UnkSceneMgr_ovb0254 {
-    UnkPtrArray_ovb0254 items;
+    UnkPtrArray items;
     u8 unk_0x10[0x18];
     u8 unk_0x28[0x18];
     void (*field_0x40)();
@@ -57,7 +49,7 @@ bool fn_7100150e70();
 void fn_7100150c50(f32 a, f32 b, f32 c, f32 d, f32 e);
 void fn_71002003ec(UnkItem* item);
 
-static inline UnkItem* Find_ovb0254(const UnkPtrArray_ovb0254* items, s32 id) {
+static inline UnkItem* Find_ovb0254(const UnkPtrArray* items, s32 id) {
     for (UnkItem **it = items->data, **end = it + items->count; it != end; ++it) {
         if ((*it)->id == id)
             return *it;

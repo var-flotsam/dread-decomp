@@ -14,18 +14,10 @@ extern void* g_unk_7101a7e628[];
 struct UnkTutoHandle;
 void fn_71008ceda0(void* self);
 
-struct UnkDoorLink {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void Release();  // 0x10
-    u32 ref_count;           // 0x8
-    void* owner;             // 0x10
-};
-
 struct UnkDoorListener {
     void** vtable;
     u8 pad_0x8[0x10];
-    UnkDoorLink* link;  // 0x18
+    WeakHandle* link;  // 0x18
 };
 
 struct UnkDoorCentralUnitLife {
@@ -41,15 +33,15 @@ static inline void Destroy(UnkDoorCentralUnitLife* self) {
     self->vtable = &g_unk_7101a7e628[2];
     UnkDoorListener* l = &self->listener;
     l->vtable = &g_unk_7101a22d48[2];
-    if (UnkDoorLink* link = l->link) {
+    if (WeakHandle* link = l->link) {
         bool held = true;
-        if (void* owner = link->owner) {
-            fn_710117b3f0(static_cast<UnkWeakTarget*>(owner), l);
+        if (UnkWeakTarget* target = link->target) {
+            fn_710117b3f0(target, l);
             link = l->link;
             held = link != nullptr;
         }
         if (held && --link->ref_count == 0)
-            link->Release();
+            link->vf_0x10();
     }
     UnkTutoHandle** slot = &self->handle;
     if (UnkTutoHandle* handle = *slot) {

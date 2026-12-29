@@ -2,6 +2,7 @@
 // boost fields, builds the boost state machine (+0x3a8) with its three states (ids 1 to 3, callbacks bound to
 // the ability) and the slot at +0x5a8, then enters state 1 unless the machine is busy.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "base/StateMachine.h"
 #include "game/CAbility.h"
 #include "game/CAbilitySpeedBooster.h"
 #include "base/UnkCountedArray.h"
@@ -30,11 +31,6 @@ extern char g_unk_7101a23970[];  // the states' vtable
 struct UnkBoostMachine_l33b2e8;
 struct UnkBoostState_l33b2e8;
 
-struct UnkBoostDelegate_l33b2e8 {
-    void* object;
-    void (*function)();
-};
-
 struct UnkBoostStateVtable_l33b2e8 {
     void (*vf_0x0)();
     void (*vf_0x8)();
@@ -50,10 +46,10 @@ struct UnkBoostState_l33b2e8 {
     u64 field_0x20;
     u32 field_0x28;
     u32 field_0x2c;
-    UnkBoostDelegate_l33b2e8 field_0x30;
-    UnkBoostDelegate_l33b2e8 field_0x40;
-    UnkBoostDelegate_l33b2e8 field_0x50;
-    UnkBoostDelegate_l33b2e8 field_0x60;
+    base::StateCallback field_0x30;
+    base::StateCallback field_0x40;
+    base::StateCallback field_0x50;
+    base::StateCallback field_0x60;
 };
 static_assert(sizeof(UnkBoostState_l33b2e8) == 0x70, "layout");
 

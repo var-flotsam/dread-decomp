@@ -6,6 +6,7 @@
 
 #include "base/UnkCountedArray.h"
 #include "base/global/CRntVector.h"
+#include "base/math/CVector.h"
 #include "base/reflection/CClass.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
@@ -26,29 +27,24 @@ void fn_7100336b54(UnkSlotArray<UnkTag_7100336b54>* self, u32 capacity);
 
 UnkGameManagerIdList* fn_7100a107e4();  // The objects registered as sonar targets.
 
-struct UnkSonarPos_l335eb8 {
-    f32 x;
-    f32 y;
-};
-
 // A position with a depth.
 struct UnkSonarPoint_l335eb8 {
     f32 x;
     f32 y;
     f32 z;
 
-    UnkSonarPoint_l335eb8(const UnkSonarPos_l335eb8& pos, f32 z) : x(pos.x), y(pos.y), z(z) {}
+    UnkSonarPoint_l335eb8(const base::math::CVector2D& pos, f32 z) : x(pos.x), y(pos.y), z(z) {}
 };
 
 // A sonar target's component (CSonarTargetComponent).
 struct UnkSonarComponent_l335eb8 : base::reflection::ReflectedObject {
     // Whether the pulse, spreading from `center`, reaches it.
-    bool IsReached(const UnkSonarPos_l335eb8* center, f32 radius) {
-        return Slot<bool (*)(UnkSonarComponent_l335eb8*, const UnkSonarPos_l335eb8*, f32)>(0x168)(this, center, radius);
+    bool IsReached(const base::math::CVector2D* center, f32 radius) {
+        return Slot<bool (*)(UnkSonarComponent_l335eb8*, const base::math::CVector2D*, f32)>(0x168)(this, center, radius);
     }
-    void Collect(const UnkSonarPos_l335eb8* center, f32 radius, UnkSonarPulses_l335b58* pulses,
+    void Collect(const base::math::CVector2D* center, f32 radius, UnkSonarPulses_l335b58* pulses,
                  UnkSonarHits_l335b58* hits) {
-        Slot<void (*)(UnkSonarComponent_l335eb8*, const UnkSonarPos_l335eb8*, f32, UnkSonarPulses_l335b58*,
+        Slot<void (*)(UnkSonarComponent_l335eb8*, const base::math::CVector2D*, f32, UnkSonarPulses_l335b58*,
                       UnkSonarHits_l335b58*)>(0x170)(this, center, radius, pulses, hits);
     }
 
@@ -106,7 +102,7 @@ struct UnkAbilitySonar_l335eb8 {
     u8 pad_0xc8[0x3a0 - 0xc8];
     UnkSonarHandles_l335eb8 handles;  // 0x3a0
     u8 pad_0x3c8[0x6e0 - 0x3c8];
-    UnkSonarPos_l335eb8 position;  // 0x6e0
+    base::math::CVector2D position;  // 0x6e0
 };
 static_assert(__builtin_offsetof(UnkAbilitySonar_l335eb8, handles) == 0x3a0, "layout");
 static_assert(__builtin_offsetof(UnkAbilitySonar_l335eb8, position) == 0x6e0, "layout");

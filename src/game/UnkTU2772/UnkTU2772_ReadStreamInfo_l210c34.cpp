@@ -1,6 +1,7 @@
 // nn::atk unit 2772: fills a stream sound's information (tracks, pitch, sends) from the sound archive's info
 // block. Fields the file's version does not have yet get their defaults. Answers whether the id is a stream.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "game/UnkAtkRef.h"
 #include "types.h"
 
 struct UnkAtkNamedTable;
@@ -10,13 +11,6 @@ struct UnkAtkBlockRefOwner;
 enum : u32 {
     UnkAtkVersion_Sends_l210c34 = 0x20100,
     UnkAtkVersion_FileType_l210c34 = 0x20200,
-};
-
-// A reference to a block of the file, its offset counted from the start of the block that holds it.
-struct UnkAtkRef_l210c34 {
-    u16 type;
-    u16 pad_0x2;
-    s32 offset;
 };
 
 struct UnkAtkSend_l210c34 {
@@ -29,13 +23,14 @@ struct UnkAtkChannelTable_l210c34 {
     u8 items[1];
 };
 
+// The offsets of a block's references are counted from the start of the block that holds them.
 struct UnkAtkTrackBlock_l210c34 {
     u8 volume;
     u8 pan;
     u8 span;
     u8 flags;
-    UnkAtkRef_l210c34 channels;  // 0x4
-    UnkAtkRef_l210c34 send;      // 0xc
+    UnkAtkRef channels;          // 0x4
+    UnkAtkRef send;              // 0xc
     u8 low_pass;                 // 0x14
     u8 biquad_type;              // 0x15
     u8 biquad_value;             // 0x16
@@ -51,7 +46,7 @@ struct UnkAtkTrackBlock_l210c34 {
 
 struct UnkAtkTrackTable_l210c34 {
     u32 count;
-    UnkAtkRef_l210c34 items[1];
+    UnkAtkRef items[1];
 
     const UnkAtkTrackBlock_l210c34* Get(u32 index) const {
         if (index >= count)

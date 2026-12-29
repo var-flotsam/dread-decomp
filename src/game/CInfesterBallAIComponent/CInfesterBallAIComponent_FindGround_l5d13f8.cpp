@@ -1,11 +1,11 @@
 // Unit 898 (CInfesterBallAIComponent): looks ahead from the owner's projected position towards its facing side
 // (or along its roll direction on a slope) and hands what it meets to fn_71005d1ff0.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
-#include "base/RefCounted.h"
 #include "base/math/CVector.h"
 #include "base/math/CVectorOps.h"
 #include "base/math/Matrix44.h"
 #include "base/math/UnkSegment2D.h"
+#include "game/UnkBallHit_l5cf2e8.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTU2510.h"
 #include "game/UnkTU365.h"
@@ -20,47 +20,10 @@ struct UnkInfesterBallAI_71005d1ff0;
 struct UnkHit_71005d1ff0;
 bool fn_71005d1ff0(UnkInfesterBallAI_71005d1ff0* self, UnkHit_71005d1ff0* hit, bool flag);
 
-// A reference to a counted object, released when the count drops to zero.
-struct UnkBallHitRef_l5d13f8 {
-    base::RefCounted* ptr;
-
-    UnkBallHitRef_l5d13f8() : ptr(nullptr) {}
-    ~UnkBallHitRef_l5d13f8() {
-        if (base::RefCounted* p = ptr) {
-            if (--p->ref_count == 0)
-                p->Delete();
-        }
-    }
-};
-
-struct UnkBallHitVec_l5d13f8 {
-    f32 x, y, z;
-
-    UnkBallHitVec_l5d13f8(f32 x_, f32 y_, f32 z_) : x(x_), y(y_), z(z_) {}
-};
-
-// A collision hit (0x48 bytes).
-struct UnkBallHit_l5d13f8 {
-    UnkBallHitRef_l5d13f8 object;
-    UnkBallHitRef_l5d13f8 field_0x8;
-    s32 id;
-    UnkBallHitVec_l5d13f8 point;
-    UnkBallHitVec_l5d13f8 field_0x20;
-    UnkBallHitVec_l5d13f8 normal;
-    u32 field_0x38;
-    u32 flags;
-    u32 field_0x40;
-
-    UnkBallHit_l5d13f8()
-        : id(-1), point(0.0f, 0.0f, 0.0f), field_0x20(0.0f, 0.0f, 0.0f), normal(0.0f, 0.0f, 0.0f), field_0x38(0),
-          flags(0), field_0x40(0) {}
-};
-static_assert(sizeof(UnkBallHit_l5d13f8) == 0x48, "UnkBallHit_l5d13f8 layout");
-
 // The segment query's callback object: the closest hit, whether there is one, and the segment's origin.
 struct UnkBallSegmentQuery_l5d13f8 {
     void** vtable;
-    UnkBallHit_l5d13f8 hit;
+    UnkBallHit_l5cf2e8 hit;
     u8 hits;  // 0x50
     u32 field_0x54;
     CVector3D origin;

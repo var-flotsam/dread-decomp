@@ -5,22 +5,10 @@
 #include "base/global/CStrId.h"
 #include "game/CDemolitionBlockSonarTargetComponent.h"
 #include "game/UnkModelManager.h"
+#include "game/UnkPooledFxCache.h"
+#include "game/UnkPtrListNode.h"
 #include "game/UnkRenderManager.h"
 #include "types.h"
-
-struct UnkFxObjectPool;
-struct UnkFxPooledObject;
-UnkFxPooledObject* CFXPool_AcquireFreeObject(UnkFxObjectPool* self);
-struct UnkFxObjectPool_l04dc8c;
-struct UnkFxPoolEntry_l04dc8c;
-UnkFxPoolEntry_l04dc8c* fn_710104dc8c(UnkFxObjectPool_l04dc8c* self);
-
-// A pooled effect.
-struct UnkFxObject_l0973c0 {
-    void** vtable;
-
-    void Reset() { reinterpret_cast<void (*)(UnkFxObject_l0973c0*)>(vtable[0x118 / 8])(this); }
-};
 
 // The string entry of a file path id: its 64-bit hash.
 struct UnkPathEntry_l0973c0 {
@@ -39,19 +27,14 @@ struct UnkFxNode_l0973c0 {
     UnkFxNode_l0973c0* next;  // 0x20
 };
 
-struct UnkFxListNode_l0973c0 {
-    void* value;
-    UnkFxListNode_l0973c0* next;
-};
-
-struct UnkFxList_l0973c0 : base::UnkVtableList<UnkFxListNode_l0973c0> {
+struct UnkFxList_l0973c0 : base::UnkVtableList<UnkPtrListNode> {
     // Unlinks and frees `node`; nothing happens if it is not in the list.
-    void Erase(UnkFxListNode_l0973c0* node) {
-        UnkFxListNode_l0973c0* prev = nullptr;
-        UnkFxListNode_l0973c0* it = head;
+    void Erase(UnkPtrListNode* node) {
+        UnkPtrListNode* prev = nullptr;
+        UnkPtrListNode* it = head;
         while (it) {
-            UnkFxListNode_l0973c0* cur = it;
-            UnkFxListNode_l0973c0* next = it->next;
+            UnkPtrListNode* cur = it;
+            UnkPtrListNode* next = it->next;
             it = next;
             if (cur != node) {
                 prev = cur;
@@ -100,17 +83,17 @@ static_assert(__builtin_offsetof(UnkFxCache_l0973c0, in_use) == 0xc0, "in_use");
 
 void* fn_71010973c0(void* self, const void* path, u32 layer, u32 mode) {
     UnkFxCache_l0973c0* cache = static_cast<UnkFxCache_l0973c0*>(self);
-    UnkFxObject_l0973c0* fx = nullptr;
+    UnkPooledFx* fx = nullptr;
     if (layer == 0 && mode != 0) {
         if (UnkFxNode_l0973c0* node = cache->Find(*static_cast<UnkPathEntry_l0973c0* const*>(path))) {
             if (mode == 1) {
-                fx = reinterpret_cast<UnkFxObject_l0973c0*>(
+                fx = reinterpret_cast<UnkPooledFx*>(
                     CFXPool_AcquireFreeObject(static_cast<UnkFxObjectPool*>(node->pool)));
             } else {
-                fx = reinterpret_cast<UnkFxObject_l0973c0*>(
+                fx = reinterpret_cast<UnkPooledFx*>(
                     fn_710104dc8c(static_cast<UnkFxObjectPool_l04dc8c*>(node->pool)));
                 // Take it out of the in-use list.
-                UnkFxListNode_l0973c0* entry = cache->in_use.head;
+                UnkPtrListNode* entry = cache->in_use.head;
                 while (entry) {
                     if (entry->value == fx) {
                         cache->in_use.Erase(entry);

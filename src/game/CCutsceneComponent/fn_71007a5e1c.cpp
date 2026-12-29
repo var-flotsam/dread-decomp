@@ -7,6 +7,7 @@
 #include "base/global/CStrId.h"
 #include "game/CActorComponent.h"
 #include "game/CCutsceneComponent.h"
+#include "game/UnkCutsceneEntry_A5_b68.h"
 #include "types.h"
 
 using base::UnkRefPtrMember;
@@ -44,12 +45,6 @@ struct UnkCutsceneOffset_l7a5e1c {
     u32 values[3];
 };
 
-struct UnkCutsceneEntry_l7a5e1c {
-    virtual void vf_0x0();
-    virtual ~UnkCutsceneEntry_l7a5e1c();
-    u8 pad_0x8[0x80];
-};
-
 // Shared between threads: the count is changed atomically.
 struct UnkCutsceneSource_l7a5e1c {
     virtual void vf_0x0();
@@ -72,7 +67,7 @@ struct UnkCutsceneComponent_l7a5e1c {
     CRntVector<UnkCutsceneOffset_l7a5e1c> offsets;  // 0x58
     CRntVector<CStrId> names;  // 0x80
     CRntVector<u64> list_0xa8;
-    CRntVector<UnkCutsceneEntry_l7a5e1c> entries;  // 0xd0
+    CRntVector<UnkCutsceneEntry_A5_b68> entries;  // 0xd0
     CRntVector<UnkCutsceneOwned_l7a5e1c> owned_0xf8;
     CRntVector<UnkCutsceneOwned_l7a5e1c> owned_0x120;
     CStrId name;  // 0x148

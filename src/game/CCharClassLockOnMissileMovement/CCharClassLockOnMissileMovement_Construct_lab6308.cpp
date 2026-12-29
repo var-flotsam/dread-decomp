@@ -3,6 +3,7 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
+#include "base/StateMachine.h"
 #include "base/UnkCountedArray.h"
 #include "base/global/CRntVector.h"
 #include "game/CMissileMovement.h"
@@ -24,11 +25,6 @@ void fn_7100ab9348();
 
 struct UnkLockOnMachine_lab6308;
 struct UnkLockOnState_lab6308;
-
-struct UnkLockOnDelegate_lab6308 {
-    void* object;
-    void (*function)();
-};
 
 struct UnkLockOnStateCalls_lab6308 {
     virtual void vf_0x0();
@@ -54,9 +50,9 @@ struct UnkLockOnState_lab6308 {
     u64 field_0x20;
     u32 field_0x28;
     u32 field_0x2c;
-    UnkLockOnDelegate_lab6308 field_0x30;
-    UnkLockOnDelegate_lab6308 field_0x40;
-    UnkLockOnDelegate_lab6308 field_0x50;
+    base::StateCallback field_0x30;
+    base::StateCallback field_0x40;
+    base::StateCallback field_0x50;
     u64 field_0x60;
     u64 field_0x68;
 };

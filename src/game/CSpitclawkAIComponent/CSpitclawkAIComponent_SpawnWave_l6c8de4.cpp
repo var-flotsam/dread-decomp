@@ -19,6 +19,8 @@
 #include "game/CSpitclawkAIComponent.h"
 #include "game/UnkActor.h"
 #include "game/UnkGameManagerIdTable.h"
+#include "game/UnkHandleRef_ea584.h"
+#include "game/UnkHandleSlot_ea584.h"
 #include "game/UnkPolygonEdgeQuery.h"
 #include "game/UnkTU1370.h"
 #include "game/UnkTU2523.h"
@@ -117,37 +119,7 @@ struct UnkSpitclawkAI_l6c8de4 {
 };
 static_assert(__builtin_offsetof(UnkSpitclawkAI_l6c8de4, pools) == 0x146f8, "layout");
 
-// A counted reference to a weak handle, held while it is appended.
-struct UnkHandleRef_l6c8de4 {
-    WeakHandle* handle;
-
-    explicit UnkHandleRef_l6c8de4(WeakHandle* p) : handle(p) {
-        if (handle)
-            ++handle->ref_count;
-    }
-    ~UnkHandleRef_l6c8de4() {
-        if (handle && --handle->ref_count == 0)
-            handle->vf_0x10();
-    }
-};
-
-// A slot of the array: a counted reference to a weak handle.
-struct UnkHandleSlot_l6c8de4 {
-    WeakHandle* handle;
-
-    void Assign(WeakHandle* p) {
-        if (p) {
-            ++p->ref_count;
-            if (WeakHandle* old = handle) {
-                if (--old->ref_count == 0)
-                    old->vf_0x10();
-            }
-            handle = p;
-        }
-    }
-};
-
-static inline void Append(CRntVector<WeakHandle*>& list, const UnkHandleRef_l6c8de4& value) {
+static inline void Append(CRntVector<WeakHandle*>& list, const UnkHandleRef_ea584& value) {
     u32 n = list.count;
     u32 new_capacity = list.capacity;
     if (new_capacity <= n && list.step != 0)
@@ -157,7 +129,7 @@ static inline void Append(CRntVector<WeakHandle*>& list, const UnkHandleRef_l6c8
         for (;;) {
         }
     fn_710031da18(reinterpret_cast<UnkSlotArray<UnkTag_710031da18>*>(&list), new_capacity);
-    UnkHandleSlot_l6c8de4* slot = new (&list.data[list.count]) UnkHandleSlot_l6c8de4();
+    UnkHandleSlot_ea584* slot = new (&list.data[list.count]) UnkHandleSlot_ea584();
     slot->Assign(value.handle);
     ++list.count;
 }
@@ -239,5 +211,5 @@ void fn_71006c8de4(UnkSpitclawkAI_l6c8de4* self) {
     ReflectedObject* spawned = fn_71009f81d8(reinterpret_cast<UnkShockWavePool_l9f81d8*>(&desc),
                                              reinterpret_cast<UnkPoolActor_l9f81d8*>(self->owner));
     if (spawned)
-        Append(self->pools, UnkHandleRef_l6c8de4(fn_7100d78378(reinterpret_cast<UnkWeakTarget*>(spawned))));
+        Append(self->pools, UnkHandleRef_ea584(fn_7100d78378(reinterpret_cast<UnkWeakTarget*>(spawned))));
 }

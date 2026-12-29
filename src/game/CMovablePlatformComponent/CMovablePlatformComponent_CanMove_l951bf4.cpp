@@ -8,6 +8,8 @@
 #include "game/CCharacterMovement.h"
 #include "game/UnkCollisionRecord.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkHitRef_l64b884.h"
+#include "game/UnkHitVec_l64b884.h"
 #include "game/UnkMatrix44_7100078c9c.h"
 #include "game/UnkTU2553.h"
 #include "game/UnkTU365.h"
@@ -25,38 +27,14 @@ using base::math::Vector3;
 
 extern void* g_unk_7101a84990[];  // A vtable.
 
-struct UnkHitObj_l951bf4 {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10();
-    s32 ref_count;
-};
-
-struct UnkHitRef_l951bf4 {
-    UnkHitObj_l951bf4* ptr;
-
-    UnkHitRef_l951bf4() : ptr(nullptr) {}
-    ~UnkHitRef_l951bf4() {
-        if (UnkHitObj_l951bf4* p = ptr) {
-            if (--p->ref_count == 0)
-                p->vf_0x10();
-        }
-    }
-};
-
-struct UnkHitVec_l951bf4 {
-    f32 x, y, z;
-    UnkHitVec_l951bf4(f32 x_, f32 y_, f32 z_) : x(x_), y(y_), z(z_) {}
-};
-
 // A sweep's hit: the fraction of the move done before it at +0x38.
 struct UnkCollisionHit_l951bf4 {
-    UnkHitRef_l951bf4 object;
-    UnkHitRef_l951bf4 field_0x8;
+    UnkHitRef_l64b884 object;
+    UnkHitRef_l64b884 field_0x8;
     s32 id;
-    UnkHitVec_l951bf4 point;
-    UnkHitVec_l951bf4 field_0x20;
-    UnkHitVec_l951bf4 normal;
+    UnkHitVec_l64b884 point;
+    UnkHitVec_l64b884 field_0x20;
+    UnkHitVec_l64b884 normal;
     f32 fraction;
     u32 flags;
     u32 field_0x40;

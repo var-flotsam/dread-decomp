@@ -13,6 +13,7 @@
 #include "game/UnkAllocator.h"
 #include "game/UnkListener.h"
 #include "game/UnkListenerOwner.h"
+#include "game/UnkPtrListNode.h"
 #include "game/UnkRefSlot.h"
 #include "game/UnkTU2689.h"
 #include "game/UnkTU39.h"
@@ -133,22 +134,17 @@ struct UnkPairArray_9dfa80 {
     }
 };
 
-struct UnkNode_9dfa80 {
-    void* value;
-    UnkNode_9dfa80* next;
-};
-
 struct UnkNodeList {
     void* vtable;
     u32 count;
-    UnkNode_9dfa80* head;
-    UnkNode_9dfa80* tail;
+    UnkPtrListNode* head;
+    UnkPtrListNode* tail;
     UnkAllocator* allocator;
 
     void Destroy() {
         vtable = g_unk_7101a46040 + 2;
-        for (UnkNode_9dfa80* n = head; n;) {
-            UnkNode_9dfa80* next = n->next;
+        for (UnkPtrListNode* n = head; n;) {
+            UnkPtrListNode* next = n->next;
             allocator->Free(n);
             n = next;
         }

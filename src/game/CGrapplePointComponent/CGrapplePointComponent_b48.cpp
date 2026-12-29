@@ -13,6 +13,7 @@
 #include "game/CScenario.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTUProperty.h"
+#include "game/UnkUsableValue_b48.h"
 #include "types.h"
 #include "game/UnkTypedValue.h"
 
@@ -45,14 +46,9 @@ static inline void SetSectionBool(CBlackboard* blackboard, const CStrId& section
     }
 }
 
-struct UnkGrapplePointValue_b48 {
-    UnkPropertyName name;
-    u64 field_0x8;
-};
-
 struct UnkGrapplePoint_b48 {
     u8 pad_0x0[0x58];
-    UnkGrapplePointValue_b48* values;
+    UnkUsableValue_b48* values;
     u64* keys;
     u32 count;
 };
@@ -69,7 +65,7 @@ void CGrapplePointComponent_SavePositionToBlackboard(UnkGrapplePoint_b48* self, 
                 break;
         }
     }
-    UnkGrapplePointValue_b48* values = self->values;
+    UnkUsableValue_b48* values = self->values;
     SetSectionVector(blackboard, section_id, &values[index].name, position);
 }
 
@@ -85,7 +81,7 @@ void fn_7100822a30(UnkGrapplePoint_b48* self, CBlackboard* blackboard, u32 value
                 break;
         }
     }
-    UnkGrapplePointValue_b48* values = self->values;
+    UnkUsableValue_b48* values = self->values;
     bool flag = value != 0;
     SetSectionBool(blackboard, section_id, &values[index].name, &flag);
 }

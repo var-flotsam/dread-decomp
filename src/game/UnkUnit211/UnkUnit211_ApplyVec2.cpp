@@ -1,14 +1,10 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "base/math/CVector.h"
 #include "types.h"
-
-struct UnkUnit211Vec2 {
-    f32 x;
-    f32 y;
-};
 
 struct UnkUnit211Target {
     u8 unk_0x0[0x18];
-    UnkUnit211Vec2* values;
+    base::math::CVector2D* values;
 };
 
 struct UnkUnit211Source_UnkUnit211_ApplyVec2 {
@@ -29,10 +25,10 @@ void fn_7100193e50(UnkUnit211Op* self, const u32* indices, u32 count) {
         u32 index = *indices++;
         UnkUnit211Target* target = self->target;
         UnkUnit211Source_UnkUnit211_ApplyVec2* source = self->source;
-        UnkUnit211Vec2 saved = target->values[index];
+        base::math::CVector2D saved = target->values[index];
         source->vf_2(index);
-        UnkUnit211Vec2& out = self->target->values[index];
-        UnkUnit211Vec2 r = {saved.x + out.x, saved.y + out.y};
+        base::math::CVector2D& out = self->target->values[index];
+        base::math::CVector2D r = {saved.x + out.x, saved.y + out.y};
         out = r;
     }
 }
@@ -42,10 +38,10 @@ void fn_7100193fcc(UnkUnit211Op* self, const u32* indices, u32 count) {
         u32 index = *indices++;
         UnkUnit211Target* target = self->target;
         UnkUnit211Source_UnkUnit211_ApplyVec2* source = self->source;
-        UnkUnit211Vec2 saved = target->values[index];
+        base::math::CVector2D saved = target->values[index];
         source->vf_2(index);
-        UnkUnit211Vec2& out = self->target->values[index];
-        UnkUnit211Vec2 r = {saved.x * out.x, saved.y * out.y};
+        base::math::CVector2D& out = self->target->values[index];
+        base::math::CVector2D r = {saved.x * out.x, saved.y * out.y};
         out = r;
     }
 }

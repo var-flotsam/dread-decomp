@@ -12,6 +12,7 @@
 #include "game/UnkGameManager.h"
 #include "game/UnkTUProperty.h"
 #include "game/UnkTypedValue.h"
+#include "game/UnkUsableValue_b48.h"
 #include "types.h"
 
 using base::global::CStrId;
@@ -19,11 +20,6 @@ using base::global::CStrId;
 struct UnkPowerGeneratorOwner_la7ec7c {
     u8 pad_0x0[0x220];
     void* field_0x220;
-};
-
-struct UnkPowerGeneratorValue_la7ec7c {
-    UnkPropertyName name;
-    u64 field_0x8;
 };
 
 struct UnkPowerGenerator_la7ec7c {
@@ -51,9 +47,9 @@ struct UnkPowerGenerator_la7ec7c {
     bool field_0x78;
     f32 field_0x7c;
     u8 pad_0x80[0x10];
-    UnkPowerGeneratorValue_la7ec7c* values;  // 0x90
-    u64* keys;                               // 0x98
-    u32 count;                               // 0xa0
+    UnkUsableValue_b48* values;  // 0x90
+    u64* keys;                   // 0x98
+    u32 count;                   // 0xa0
     u8 pad_0xa4[0x138 - 0xa4];
     bool used;  // 0x138
 };
@@ -88,7 +84,7 @@ static inline void UseFirst(UnkPowerGenerator_la7ec7c* self, void* target) {
                 break;
         }
     }
-    UnkPowerGeneratorValue_la7ec7c* values = self->values;
+    UnkUsableValue_b48* values = self->values;
     SetSectionBool(blackboard, section_id, &values[index].name, true);
 }
 

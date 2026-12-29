@@ -7,6 +7,7 @@
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CStrId.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkHelper.h"
 #include "game/UnkTU2553.h"
 #include "game/UnkVec3fOps.h"
 #include "game/UnkXformNode.h"
@@ -21,13 +22,6 @@ struct UnkHitMovement {
     void vf_0x390(base::math::Vector3* push, UnkHit_l167aec* hit) {
         reinterpret_cast<void (*)(UnkHitMovement*, base::math::Vector3*, UnkHit_l167aec*)>(vtable[0x390 / 8])(this, push, hit);
     }
-};
-
-// Owner +0x208: says whether the owner's own angles give the hit direction.
-struct UnkHitFacing {
-    void** vtable;
-
-    bool vf_0x3b8() { return reinterpret_cast<bool (*)(UnkHitFacing*)>(vtable[0x3b8 / 8])(this); }
 };
 
 // The attacker's component that answers a hit.
@@ -45,7 +39,7 @@ struct UnkHitOwner {
     Transform xform;  // 0x38
     u8 pad_0x94[0x16c];
     UnkHitMovement* field_0x200;
-    UnkHitFacing* field_0x208;
+    UnkHelper* field_0x208;  // says whether the owner's own angles give the hit direction
 };
 static_assert(__builtin_offsetof(UnkHitOwner, field_0x200) == 0x200, "UnkHitOwner layout");
 
@@ -101,7 +95,7 @@ void fn_7101167aec(UnkPlayerLife_l167aec* self, UnkHit_l167aec* hit) {
         return;
 
     base::math::Vector3 direction = owner->xform.GetAngle();
-    UnkHitFacing* facing = self->field_0x30->field_0x208;
+    UnkHelper* facing = self->field_0x30->field_0x208;
     if (!facing || !facing->vf_0x3b8())
         direction = fn_7101158fa0(self, hit);
 

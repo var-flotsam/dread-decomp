@@ -4,6 +4,7 @@
 // the flags at +0xb4, mode 2, and a horizontal direction that is the sign of the owner's +0x40.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
+#include "base/math/CVector.h"
 #include "game/UnkTU1370.h"
 #include "game/UnkTU794.h"
 #include "types.h"
@@ -12,11 +13,6 @@ using base::global::CStrId;
 
 struct UnkRequest;
 extern CStrId g_unk_71726ddc60 __attribute__((visibility("hidden")));
-
-struct UnkVec2_A2_b72 {
-    f32 x;
-    f32 y;
-};
 
 struct UnkEmmyWaveMover_A2_b72 {
     u8 pad_0x0[0x18];
@@ -28,7 +24,7 @@ struct UnkEmmyWaveMover_A2_b72 {
     u8 pad_0x24[0x25];
     bool field_0x49;
     u8 pad_0x4a[0x2];
-    UnkVec2_A2_b72 field_0x4c;
+    base::math::CVector2D field_0x4c;
     u8 pad_0x54[0x4c];
     CStrId field_0xa0;
     u8 pad_0xa8[0xc];
@@ -51,5 +47,5 @@ void fn_710050315c(UnkEmmyWave_A2_b72* self, UnkEmmyWaveMover_A2_b72* mover) {
     mover->field_0x1c = 2;
     mover->field_0x49 = true;
     f32 x = self->field_0x40;
-    mover->field_0x4c = UnkVec2_A2_b72{static_cast<f32>((x > 0.0f) - (x < 0.0f)), 1.0f};
+    mover->field_0x4c = base::math::CVector2D{static_cast<f32>((x > 0.0f) - (x < 0.0f)), 1.0f};
 }

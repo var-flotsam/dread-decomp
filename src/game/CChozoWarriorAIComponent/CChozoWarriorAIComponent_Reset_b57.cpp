@@ -5,16 +5,10 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../game_s2/UnkSpitSend.h"
 #include "game/CChozoWarriorAIComponent.h"
+#include "game_s2/UnkRefObject.h"
 #include "types.h"
 
 struct UnkChozoWarriorAI733;
-
-struct UnkCwRefObj_b57 {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10();
-    s32 ref_count;
-};
 
 struct UnkCwOwner_b57 {
     u8 pad_0x0[0x220];
@@ -28,7 +22,7 @@ struct __attribute__((packed)) UnkCwState_b57 {
     bool field_0x7f;
     u8 pad_0x80[0x3];
     f32 field_0x83;
-    UnkCwRefObj_b57* field_0x87;
+    UnkRefObject* field_0x87;
 };
 
 struct UnkCwAI_b57 {
@@ -48,7 +42,7 @@ void fn_710049ad04(UnkCwAI_b57* self, void* context, bool reset) {
         state->field_0x0 = false;
         state->field_0x7f = false;
         state->field_0x83 = 0.0f;
-        if (UnkCwRefObj_b57* obj = state->field_0x87) {
+        if (UnkRefObject* obj = state->field_0x87) {
             if (--obj->ref_count == 0) {
                 obj->vf_0x10();
             }

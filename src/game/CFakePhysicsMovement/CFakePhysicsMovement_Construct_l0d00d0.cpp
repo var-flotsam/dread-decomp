@@ -5,6 +5,7 @@
 
 #include "base/UnkVtableList.h"
 #include "base/global/CRntVector.h"
+#include "base/math/CVector.h"
 #include "base/math/Vector3.h"
 #include "game/CGooplotAIComponent.h"
 #include "game/CMovementComponent.h"
@@ -18,11 +19,6 @@ struct UnkFakeNode_l0d00d0 {
     u64 field_0x0;
     u64 field_0x8;
     UnkFakeNode_l0d00d0* next;
-};
-
-struct UnkVec2_l0d00d0 {
-    f32 x;
-    f32 y;
 };
 
 struct UnkFlags_l0d00d0 {
@@ -46,23 +42,23 @@ struct UnkFakePhysicsMovement_l0d00d0 {
     u32 field_0x234;
     base::UnkVtableList<UnkFakeNode_l0d00d0> list;  // 0x238
     f32 field_0x268;
-    UnkVec2_l0d00d0 field_0x26c;
+    base::math::CVector2D field_0x26c;
     f32 field_0x274;
     bool field_0x278;
     u8 pad_0x279[0x3];
     f32 field_0x27c;
-    UnkVec2_l0d00d0 field_0x280;
-    UnkVec2_l0d00d0 field_0x288;
-    UnkVec2_l0d00d0 field_0x290;
+    base::math::CVector2D field_0x280;
+    base::math::CVector2D field_0x288;
+    base::math::CVector2D field_0x290;
     f32 field_0x298;
     UnkPair_l0d00d0 field_0x29c;
     f32 field_0x2a4;
     UnkFlags_l0d00d0 field_0x2a8;
     f32 field_0x2ac;
-    UnkVec2_l0d00d0 field_0x2b0;
+    base::math::CVector2D field_0x2b0;
     bool field_0x2b8;
     u8 pad_0x2b9[0x3];
-    UnkVec2_l0d00d0 field_0x2bc;
+    base::math::CVector2D field_0x2bc;
     f32 field_0x2c4;
     Vector3 field_0x2c8;
     Vector3 field_0x2d4;
@@ -80,10 +76,10 @@ static_assert(__builtin_offsetof(UnkFakePhysicsMovement_l0d00d0, field_0x2bc) ==
 static_assert(__builtin_offsetof(UnkFakePhysicsMovement_l0d00d0, field_0x2fc) == 0x2fc, "layout");
 
 // Values the constructor copies in.
-static const UnkVec2_l0d00d0 kZero = {0.0f, 0.0f};
-static const UnkVec2_l0d00d0 kVector = {0.0f, -1500.0f};
+static const base::math::CVector2D kZero = {0.0f, 0.0f};
+static const base::math::CVector2D kVector = {0.0f, -1500.0f};
 static const UnkFlags_l0d00d0 kFlags = {true, true, true, true};
-static const UnkVec2_l0d00d0 kVector_0x2b0 = {0.0f, -1.57f};
+static const base::math::CVector2D kVector_0x2b0 = {0.0f, -1.57f};
 static const UnkPair_l0d00d0 kPair = {0.5f, 5};
 
 // A random value in [lo, hi].

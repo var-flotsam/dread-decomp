@@ -3,37 +3,19 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkDestructors.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkHitRef_l59aec4.h"
 #include "game/UnkProbeMovement_ovb0048.h"
 #include "game/UnkProbeOwner_ovb0048.h"
 #include "game/UnkProbeShape_ovb0048.h"
 #include "game/UnkTU2510.h"
-#include "game/UnkAssignedSlot.h"
-#include "game/UnkTU365.h"
 #include "game/UnkVec3fOps.h"
 #include "game/UnkXformNode.h"
 #include "types.h"
 
-// A reference to a counted object, assigned out of line (fn_71002a5d1c).
-struct UnkProbeRef_l0d0fc8 {
-    base::RefCounted* ptr;
-
-    UnkProbeRef_l0d0fc8() : ptr(nullptr) {}
-    ~UnkProbeRef_l0d0fc8() {
-        if (base::RefCounted* p = ptr) {
-            if (--p->ref_count == 0)
-                p->Delete();
-        }
-    }
-    UnkProbeRef_l0d0fc8& operator=(const UnkProbeRef_l0d0fc8& other) {
-        fn_71002a5d1c(reinterpret_cast<UnkAssignedSlot*>(this), reinterpret_cast<const UnkAssignedSlot*>(&other));
-        return *this;
-    }
-};
-
 // The hit the probe fills (the layout of CollisionHit, game/CollisionHit.h).
 struct UnkProbeHit_l0d0fc8 {
-    UnkProbeRef_l0d0fc8 object;
-    UnkProbeRef_l0d0fc8 field_0x8;
+    UnkHitRef_l59aec4 object;
+    UnkHitRef_l59aec4 field_0x8;
     s32 id;
     base::math::Vector3 point;
     base::math::Vector3 field_0x20;

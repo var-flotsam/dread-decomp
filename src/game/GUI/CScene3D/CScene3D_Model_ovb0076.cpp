@@ -22,6 +22,7 @@
 #include "game/UnkGuiDisplayObject.h"
 #include "game/UnkGuiFrames.h"
 #include "game/UnkGuiRoot.h"
+#include "game/UnkPtrListNode.h"
 #include "game/UnkRenderManager.h"
 #include "game/UnkTU23.h"
 #include "game/UnkTU2553.h"
@@ -32,13 +33,8 @@
 
 using base::global::CRntString;
 
-struct UnkScene3DNode_ovb0076 {
-    void* value;
-    UnkScene3DNode_ovb0076* next;
-};
-
 // A linked list whose nodes come from its allocator.
-using UnkScene3DList_ovb0076 = base::UnkVtableList<UnkScene3DNode_ovb0076>;
+using UnkScene3DList_ovb0076 = base::UnkVtableList<UnkPtrListNode>;
 
 // One input of the frame: the key (bit), its kind (2: held) and its value.
 struct UnkScene3DInput_ovb0076 {
@@ -248,7 +244,7 @@ void fn_7100b72d44(UnkScene3D_ovb0076* self) {
         self->model = nullptr;
     }
     UnkScene3DList_ovb0076& objects = self->objects;
-    for (UnkScene3DNode_ovb0076* n = objects.head; n; n = n->next) {
+    for (UnkPtrListNode* n = objects.head; n; n = n->next) {
         UnkScene3DObject_ovb0076* object = static_cast<UnkScene3DObject_ovb0076*>(n->value);
         if (object) {
             if (object->value)

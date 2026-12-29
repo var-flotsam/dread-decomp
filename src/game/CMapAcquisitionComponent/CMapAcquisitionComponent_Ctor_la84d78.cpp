@@ -2,6 +2,7 @@
 // constructor it clears the acquired flag, sets an empty string id, builds the state machine with its four
 // states, the registry map, two tunables and the timeline listener.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "base/StateMachine.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkReflStatics.h"
 #include "game/CMapAcquisitionComponent.h"
@@ -14,11 +15,6 @@ using base::global::CStrId;
 extern void* g_unk_7101a921c0[];  // the states' vtable
 void fn_7100a87f5c(char* self);  // base::refl_StrIdListCtor<..>, instantiated in src/clones
 
-struct UnkMapDelegate_la84d78 {
-    void* object;
-    void (*function)();
-};
-
 struct UnkMapMachine_la84d78;
 
 struct UnkMapState_la84d78 {
@@ -29,9 +25,9 @@ struct UnkMapState_la84d78 {
     u64 field_0x20;
     u32 field_0x28;
     u32 field_0x2c;
-    UnkMapDelegate_la84d78 field_0x30;
-    UnkMapDelegate_la84d78 field_0x40;
-    UnkMapDelegate_la84d78 field_0x50;
+    base::StateCallback field_0x30;
+    base::StateCallback field_0x40;
+    base::StateCallback field_0x50;
     u64 field_0x60;
     u64 field_0x68;
 };

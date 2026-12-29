@@ -22,6 +22,7 @@
 #include "../../game_s7/PropertyBagS7.h"
 #include "game/UnkGameManagerIdTable.h"
 #include "game/UnkLuaVec3_b0164.h"
+#include "game/UnkPtrListNode.h"
 #include "game/UnkStrIdHash_b0164.h"
 #include "game/UnkTU0.h"
 #include "game/UnkTU2553.h"
@@ -61,13 +62,8 @@ struct UnkStrIdHandle_b0164 {
 
 // A temporary list of objects (vtable g_unk_7101a32680, nodes from the default allocator with flags 0x13).
 
-struct UnkList_b0164Node {
-    void* value;
-    UnkList_b0164Node* next;
-};
-
-struct UnkList_b0164 : base::UnkVtableList<UnkList_b0164Node> {
-    using Node = UnkList_b0164Node;
+struct UnkList_b0164 : base::UnkVtableList<UnkPtrListNode> {
+    using Node = UnkPtrListNode;
 
     UnkList_b0164() {
         vtable = reinterpret_cast<char*>(g_unk_7101a32680) + 0x10;

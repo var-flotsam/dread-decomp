@@ -1,6 +1,7 @@
 // CChozoCommanderUltimateGrabAttack's constructor: CAttack's part, the two listeners, the state
 // machine, the timing fields, the machine's twelve states and the trailing points.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "base/StateMachine.h"
 #include "game/CAbilityGhostAura.h"
 #include "types.h"
 
@@ -20,11 +21,6 @@ struct UnkUltimateGrabListener_43de14 {
         : vtable(g_unk_7101a22d48 + 2), field_0x8(nullptr), field_0x10(nullptr), owner(nullptr) {}
 };
 
-struct UnkUltimateGrabStateDelegate_43de14 {
-    void* object;
-    void (*function)();
-};
-
 struct UnkUltimateGrabMachine_43de14;
 
 struct UnkUltimateGrabState_43de14 {
@@ -35,9 +31,9 @@ struct UnkUltimateGrabState_43de14 {
     u64 field_0x20;
     u32 field_0x28;
     u32 field_0x2c;
-    UnkUltimateGrabStateDelegate_43de14 field_0x30;
-    UnkUltimateGrabStateDelegate_43de14 field_0x40;
-    UnkUltimateGrabStateDelegate_43de14 field_0x50;
+    base::StateCallback field_0x30;
+    base::StateCallback field_0x40;
+    base::StateCallback field_0x50;
     u64 field_0x60;
     u64 field_0x68;
 };

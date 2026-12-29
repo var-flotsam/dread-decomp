@@ -4,6 +4,7 @@
 #include "../../game_aca57c/UnkBufferString.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CStrId.h"
+#include "base/global/UnkTwoStepStrId.h"
 #include "game/CAnimatedCameraCtrl.h"
 #include "game/CCameraBoundaryCtrl.h"
 #include "game/UnkBufferStringPool.h"
@@ -14,17 +15,6 @@
 struct UnkStruct_7100763ed4;
 
 namespace {
-
-// An id made the pool's empty string (creating the pool first when there is none).
-struct UnkEmptyId_l0e81e8 {
-    base::global::StringPoolEntry* data;
-    UnkEmptyId_l0e81e8() {
-        data = nullptr;
-        if (!g_string_pool)
-            base::global::EnsureStringPool();
-        data = &g_string_pool->empty;
-    }
-};
 
 // The timer at +0x5a8, built by fn_710002f4e4.
 struct UnkTimer_l0e81e8 {
@@ -83,7 +73,7 @@ struct UnkAnimatedCameraCtrl_l0e81e8 : UnkAnimatedCameraBase_l0e81e8 {
     bool field_0x2a0 = false;
     void* field_0x2a8 = nullptr;
     base::global::CFilePathStrId field_0x2b0;
-    UnkEmptyId_l0e81e8 field_0x2b8;
+    UnkEmptyStrId field_0x2b8;
     bool field_0x2c0 = false;
     UnkBlend_l0e81e8 blend_0x2c4;
     bool field_0x2d0;
@@ -110,7 +100,7 @@ struct UnkAnimatedCameraCtrl_l0e81e8 : UnkAnimatedCameraBase_l0e81e8 {
     u64 field_0x4f8 = 0;
     u32 field_0x500 = 0;
     u8 pad_0x504[0xc];
-    UnkEmptyId_l0e81e8 field_0x510;
+    UnkEmptyStrId field_0x510;
     bool field_0x518 = false;
     f32 field_0x51c = 0.0f;
     f32 field_0x520 = 0.0f;
@@ -139,7 +129,7 @@ struct UnkAnimatedCameraCtrl_l0e81e8 : UnkAnimatedCameraBase_l0e81e8 {
     bool field_0x598 = false;
     bool field_0x599 = false;
     bool field_0x59a = false;
-    UnkEmptyId_l0e81e8 field_0x5a0;
+    UnkEmptyStrId field_0x5a0;
     UnkTimer_l0e81e8 field_0x5a8;
     bool field_0x658;
 

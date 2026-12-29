@@ -6,6 +6,7 @@
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/CEnemyMovement.h"
+#include "game/UnkBigFistKind_ovb0050.h"
 #include "game/UnkRenderManager.h"
 #include "game/UnkShakernautAI_l6a6eac.h"
 #include "game/UnkTU2702.h"
@@ -19,11 +20,6 @@ using base::reflection::ReflectedObject;
 struct UnkDetectLimit {
     f32 x, y, z;
     UnkDetectLimit() : x(0.0f), y(0.0f), z(0.0f) {}
-};
-
-struct UnkDetectKind {
-    u32 value;
-    u32 unk_0x4;
 };
 
 struct UnkDetectOwner {
@@ -52,7 +48,6 @@ struct UnkDetectMovement {
 };
 
 struct UnkBigFistAI3_ovb0050;
-struct UnkBigFistKind_ovb0050;
 struct UnkBigFistLimit_ovb0050;
 
 static inline f32 Bits(u32 v) {
@@ -89,9 +84,9 @@ bool fn_71006abe10(UnkDetectCondition* self) {
     UnkDetectLimit max;
     bool found;
     {
-        UnkDetectKind kind;
+        UnkBigFistKind_ovb0050 kind;
         kind.value = 2;
-        found = fn_71010fc864(reinterpret_cast<UnkBigFistAI3_ovb0050*>(ai), reinterpret_cast<UnkBigFistKind_ovb0050*>(&kind),
+        found = fn_71010fc864(reinterpret_cast<UnkBigFistAI3_ovb0050*>(ai), &kind,
                              reinterpret_cast<UnkBigFistLimit_ovb0050*>(&min), reinterpret_cast<UnkBigFistLimit_ovb0050*>(&max));
     }
     if (!found)

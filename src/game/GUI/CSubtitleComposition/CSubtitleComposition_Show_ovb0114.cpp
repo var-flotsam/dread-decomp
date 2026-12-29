@@ -5,6 +5,7 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CRntString.h"
+#include "base/global/StringPool.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/GUI/CDisplayObjectContainer.h"
@@ -17,20 +18,12 @@ using base::global::CRntString;
 
 using UnkGuiObj = UnkGuiDisplayObject;
 
-// A string id's pooled data as these reads see it.
-struct UnkSubtitleIdData_ovb0114 {
-    u8 pad_0x0[0x10];
-    const char* text;  // 0x10
-    u8 pad_0x18[0x2c];
-    s32 reads;  // 0x44
-};
-
 struct UnkSubtitleId_ovb0114 {
-    UnkSubtitleIdData_ovb0114* data;
+    base::global::StringPoolEntry* data;
 
     const char* Text() const {
         ++data->reads;
-        return data->text ? data->text : g_empty_text;
+        return data->string.data ? data->string.data : g_empty_text;
     }
 };
 

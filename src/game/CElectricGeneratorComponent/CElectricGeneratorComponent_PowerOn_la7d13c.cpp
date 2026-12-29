@@ -26,6 +26,7 @@
 #include "game/UnkTU365.h"
 #include "game/UnkTUProperty.h"
 #include "game/UnkTypedValue.h"
+#include "game/UnkUsableValue_b48.h"
 #include "types.h"
 
 using base::global::CStrId;
@@ -45,16 +46,11 @@ struct UnkPartTarget_la7d13c {
     void* object;
 };
 
-struct UnkGeneratorValue_la7d13c {
-    UnkPropertyName name;
-    u64 field_0x8;
-};
-
 struct UnkElectricGenerator_la7d13c {
     u8 pad_0x0[0x30];
     void* owner;  // 0x30
     u8 pad_0x38[0x4d0 - 0x38];
-    UnkGeneratorValue_la7d13c* values;  // 0x4d0
+    UnkUsableValue_b48* values;         // 0x4d0
     u64* keys;                          // 0x4d8
     u32 count;                          // 0x4e0
     u8 pad_0x4e4[0x540 - 0x4e4];
@@ -140,7 +136,7 @@ void CElectricGeneratorComponent_SwitchOnAffectedSubAreas(UnkElectricGenerator_l
                         break;
                 }
             }
-            UnkGeneratorValue_la7d13c* values = self->values;
+            UnkUsableValue_b48* values = self->values;
             bool on = true;
             SetBool_la7d13c(blackboard, section, &values[index].name, &on);
         }

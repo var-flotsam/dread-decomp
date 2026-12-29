@@ -6,6 +6,7 @@
 #include "base/UnkNamedRegistry.h"
 #include "base/global/CRntString.h"
 #include "game/CGameManager/CTunableGameManager.h"
+#include "game/UnkPtrListNode.h"
 #include "game/UnkTU2621.h"
 #include "game/UnkTU2622.h"
 #include "game/UnkTU57.h"
@@ -14,12 +15,7 @@
 
 using base::global::CRntString;
 
-struct UnkRequestListNode_b0246 {
-    void* value;
-    UnkRequestListNode_b0246* next;
-};
-
-struct UnkRequestList_b0246 : base::UnkVtableList<UnkRequestListNode_b0246> {
+struct UnkRequestList_b0246 : base::UnkVtableList<UnkPtrListNode> {
     ~UnkRequestList_b0246() {
         vtable = reinterpret_cast<void**>(g_unk_7101aa9ac0 + 0x10);
         Clear();

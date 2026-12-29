@@ -6,6 +6,7 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CAbilityGhostAura.h"
 #include "game/CAnimationComponent.h"
+#include "game/UnkCoreXLink_A2_b73.h"
 #include "game/behaviortree/CBehavior.h"
 #include "game_s2/UnkParams.h"
 #include "game_s2/WeakHandle.h"
@@ -22,17 +23,11 @@ struct UnkShelmitChargeOwner_A3_b73 {
     void* field_0x298;  // the navigation object
 };
 
-struct UnkShelmitChargeTrackLink_A3_b73 {
-    u8 pad_0x0[0x8];
-    void* context;
-    void (*callback)();
-};
-
 struct UnkShelmitCharge_A3_b73 {
     u8 pad_0x0[0x18];
     UnkShelmitChargeOwner_A3_b73* owner;
     u8 pad_0x20[0x10];
-    UnkShelmitChargeTrackLink_A3_b73 link;  // 0x30
+    UnkCoreXLink_A2_b73 link;  // 0x30
     UnkWeakRef handle;                  // 0x48
     u32 field_0x50;
     f32 field_0x54;
@@ -61,7 +56,7 @@ void fn_71006b7350(UnkShelmitCharge_A3_b73* self) {
     self->field_0x54 = -1.0f;
     UnkWeakTarget* track = self->owner ? self->owner->field_0x220 : nullptr;
     if (track) {
-        UnkShelmitChargeTrackLink_A3_b73* link = &self->link;
+        UnkCoreXLink_A2_b73* link = &self->link;
         link->context = self;
         link->callback = fn_71006b7db4;
         if (WeakHandle* handle = self->handle.handle) {

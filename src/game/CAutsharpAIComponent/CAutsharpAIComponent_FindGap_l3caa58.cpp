@@ -2,11 +2,12 @@
 // or a step ahead, but walls ahead of and behind the point below it, 100 or 200 units apart. Keeps the gap's width
 // and where to go.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
-#include "base/RefCounted.h"
 #include "base/math/CVector.h"
 #include "base/math/CVectorOps.h"
 #include "base/math/Matrix44.h"
 #include "game/UnkAutsharpAI_b0117.h"
+#include "game/UnkBallHitVec_l5cf2e8.h"
+#include "game/UnkBallHit_l5cf2e8.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTU2510.h"
 #include "game/UnkTU365.h"
@@ -15,47 +16,10 @@
 using base::math::CVector2D;
 using base::math::CVector3D;
 
-// A reference to a counted object, released when the count drops to zero.
-struct UnkHitRef_l3caa58 {
-    base::RefCounted* ptr;
-
-    UnkHitRef_l3caa58() : ptr(nullptr) {}
-    ~UnkHitRef_l3caa58() {
-        if (base::RefCounted* p = ptr) {
-            if (--p->ref_count == 0)
-                p->Delete();
-        }
-    }
-};
-
-struct UnkHitVec_l3caa58 {
-    f32 x, y, z;
-
-    UnkHitVec_l3caa58(f32 x_, f32 y_, f32 z_) : x(x_), y(y_), z(z_) {}
-};
-
-// A collision hit (0x48 bytes).
-struct UnkHit_l3caa58 {
-    UnkHitRef_l3caa58 object;
-    UnkHitRef_l3caa58 field_0x8;
-    s32 id;
-    UnkHitVec_l3caa58 point;
-    UnkHitVec_l3caa58 field_0x20;
-    UnkHitVec_l3caa58 normal;
-    u32 field_0x38;
-    u32 flags;
-    u32 field_0x40;
-
-    UnkHit_l3caa58()
-        : id(-1), point(0.0f, 0.0f, 0.0f), field_0x20(0.0f, 0.0f, 0.0f), normal(0.0f, 0.0f, 0.0f), field_0x38(0),
-          flags(0), field_0x40(0) {}
-};
-static_assert(sizeof(UnkHit_l3caa58) == 0x48, "UnkHit_l3caa58 layout");
-
 // The segment query's callback object: the closest hit and the segment's origin.
 struct UnkSegmentQuery_l3caa58 {
     void** vtable;
-    UnkHit_l3caa58 hit;
+    UnkBallHit_l5cf2e8 hit;
     bool field_0x50;
     u32 field_0x54;
     CVector3D origin;
@@ -146,7 +110,7 @@ bool fn_71003caa58(UnkAutsharpAI_b0117* self) {
                 kind = 1;
             if (kind != 0) {
                 self->field_0x1477c = kind;
-                const UnkHitVec_l3caa58& hit = ahead_query.hit.point;
+                const UnkBallHitVec_l5cf2e8& hit = ahead_query.hit.point;
                 const CVector3D target = CVector3D{hit.x, hit.y, hit.z} - facing * 50.0f;
                 CVector2D way;
                 {

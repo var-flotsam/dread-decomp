@@ -12,6 +12,7 @@
 #include "game/UnkActor.h"
 #include "game/UnkCollisionRecord.h"
 #include "game/UnkGameBlackboard.h"
+#include "game/UnkGameManagerDef.h"
 #include "game/UnkGuiRoot.h"
 #include "game/UnkTU39.h"
 #include "types.h"
@@ -24,12 +25,6 @@ __attribute__((visibility("hidden"))) extern CStrId g_unk_71726dd1f8;
 
 struct UnkSlideState_ovb0004;
 f32 fn_7100996dcc(UnkSlideState_ovb0004* self, bool alt);
-
-// The property as a blackboard definition (game/UnkGameBlackboard.h): its qualified id at +0x10.
-struct UnkGrabNamedId_l4fb1d0 : GameBBPropDef {
-    u64 field_0x8;
-    CGameBBPropID qid;
-};
 
 // A collision shape whose bounds are brought up to date on demand.
 struct UnkGrabShape_l4fb1d0 {
@@ -107,7 +102,7 @@ struct UnkEmmyProtoAI_l4fb1d0 {
 static_assert(__builtin_offsetof(UnkEmmyProtoAI_l4fb1d0, state) == 0x29f26, "layout");
 
 static inline CGameBBPropID& TutoLaunchedId() {
-    UnkGrabNamedId_l4fb1d0& def = reinterpret_cast<UnkGrabNamedId_l4fb1d0&>(g_unk_71726dd158);
+    UnkGameManagerDef& def = reinterpret_cast<UnkGameManagerDef&>(g_unk_71726dd158);
     if (def.qid.id.data == &g_string_pool->empty)
         fn_7100ae9a10(&def.qid, &def, g_empty_str_id);
     return def.qid;

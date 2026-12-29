@@ -27,6 +27,7 @@
 #include "game/UnkTU883.h"
 #include "game/UnkTUProperty.h"
 #include "game/UnkTypedValue.h"
+#include "game/UnkUsableValue_b48.h"
 #include "types.h"
 
 using base::global::CStrId;
@@ -84,19 +85,14 @@ struct UnkItemLifeOwner_l8e1ea4 {
     UnkCollisionContainer* colliders;  // 0x2a0
 };
 
-struct UnkItemLifeValue_l8e1ea4 {
-    UnkPropertyName name;
-    u64 field_0x8;
-};
-
 struct UnkItemLife_l8e1ea4 {
     void** vtable;
     u8 pad_0x8[0x28];
     UnkItemLifeOwner_l8e1ea4* owner;  // 0x30
     u8 pad_0x38[0x268 - 0x38];
-    UnkItemLifeValue_l8e1ea4* values;  // 0x268
-    u64* keys;                         // 0x270
-    u32 count;                         // 0x278
+    UnkUsableValue_b48* values;  // 0x268
+    u64* keys;                   // 0x270
+    u32 count;                   // 0x278
     u8 pad_0x27c[0x290 - 0x27c];
     u8 field_0x290[0xa8];
     UnkHitInfo_A5_b63* field_0x338;  // 0x338
@@ -188,7 +184,7 @@ void fn_71008e1ea4(UnkItemLife_l8e1ea4* self) {
                     break;
             }
         }
-        UnkItemLifeValue_l8e1ea4* v = self->values;
+        UnkUsableValue_b48* v = self->values;
         bool dead = true;
         SetSectionBool(blackboard, section_id, &v[index].name, &dead);
     }

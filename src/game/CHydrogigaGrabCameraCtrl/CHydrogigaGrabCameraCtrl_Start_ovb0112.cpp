@@ -9,6 +9,7 @@
 #include "base/global/CStrId.h"
 #include "game/CCameraCtrl.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkSlomoSettings.h"
 #include "game/UnkTU2553.h"
 #include "game/UnkXformNode.h"
 #include "types.h"
@@ -30,12 +31,6 @@ struct UnkGrabArg_ovb0112 {
     UnkGrabDef_ovb0112* def;  // 0x130
 };
 
-struct UnkGrabSettings_ovb0112 {
-    u8 pad_0x0[0x10];
-    u8 body[0x34];
-    s32 ref_count;  // 0x44
-};
-
 struct UnkGrabCamera_ovb0112 {
     u8 pad_0x0[0x38];
     base::math::Vector3 start_pos;  // 0x38
@@ -49,7 +44,7 @@ struct UnkGrabCamera_ovb0112 {
     f32 timer;  // 0x1ec
     f32 field_0x1f0;
     u8 pad_0x1f4[0x4];
-    UnkGrabSettings_ovb0112* settings;  // 0x1f8
+    UnkSlomoSettings* settings;  // 0x1f8
 };
 
 void fn_710086ea48(UnkGrabCamera_ovb0112* self, UnkGrabArg_ovb0112* arg) {

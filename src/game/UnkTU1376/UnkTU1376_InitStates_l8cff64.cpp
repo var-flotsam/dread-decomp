@@ -2,6 +2,7 @@
 // setup, shows the door's two side effects (flipping one of them by which side is set), resets its three
 // colours, and registers its three states on the machine (+0x420) with their callbacks bound to the door.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "base/StateMachine.h"
 #include "base/color/CColor4F.h"
 #include "base/global/CStrId.h"
 #include "game/CFXComponent.h"
@@ -41,19 +42,14 @@ struct UnkDoorFx_l8cff64 {
 
 struct UnkDoorMachine_l8cff64;
 
-struct UnkDoorDelegate_l8cff64 {
-    void* object;
-    void (*function)();
-};
-
 struct UnkDoorState_l8cff64 {
     void** vtable;
     UnkDoorMachine_l8cff64* machine;
     u32 id;
     u8 pad_0x14[0x30 - 0x14];
-    UnkDoorDelegate_l8cff64 field_0x30;
-    UnkDoorDelegate_l8cff64 field_0x40;
-    UnkDoorDelegate_l8cff64 field_0x50;
+    base::StateCallback field_0x30;
+    base::StateCallback field_0x40;
+    base::StateCallback field_0x50;
     u8 pad_0x60[0x70 - 0x60];
 };
 static_assert(sizeof(UnkDoorState_l8cff64) == 0x70, "layout");

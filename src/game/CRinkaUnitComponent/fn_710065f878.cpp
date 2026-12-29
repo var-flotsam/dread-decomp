@@ -2,6 +2,7 @@
 // base's (fn_71010c4228) it drops the counted reference at +0x260, binds the callbacks of its three
 // states, registers them on its state machine (+0x1a8) and asks the machine for state 1.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "base/StateMachine.h"
 #include "game/CComponent.h"
 #include "base/UnkCountedArray.h"
 #include "game_s2/WeakHandle.h"
@@ -16,11 +17,6 @@ void fn_7100661234();
 
 struct UnkRinkaMachine_l65f878;
 
-struct UnkRinkaDelegate_l65f878 {
-    void* object;
-    void (*function)();
-};
-
 struct UnkRinkaState_l65f878 {
     virtual void vf_0x0();
     virtual void vf_0x8();
@@ -29,9 +25,9 @@ struct UnkRinkaState_l65f878 {
     UnkRinkaMachine_l65f878* machine;
     u32 id;
     u8 pad_0x14[0x30 - 0x14];
-    UnkRinkaDelegate_l65f878 field_0x30;
+    base::StateCallback field_0x30;
     u8 pad_0x40[0x50 - 0x40];
-    UnkRinkaDelegate_l65f878 field_0x50;
+    base::StateCallback field_0x50;
     u8 pad_0x60[0x70 - 0x60];
 };
 static_assert(sizeof(UnkRinkaState_l65f878) == 0x70, "layout");

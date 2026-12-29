@@ -3,6 +3,7 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/CVector.h"
 #include "game/SLogicPathNode.h"
+#include "game/UnkVec3Result.h"
 #include "types.h"
 
 using base::math::CVector3D;
@@ -21,17 +22,10 @@ struct UnkLogicPathPoints_b52 {
     u32 count;
 };
 
-// Returned in memory (through x8): a vector with a user-written copy constructor.
-struct UnkLogicPathPos_b52 {
-    f32 x, y, z;
-    UnkLogicPathPos_b52(f32 x_, f32 y_, f32 z_) : x(x_), y(y_), z(z_) {}
-    UnkLogicPathPos_b52(const UnkLogicPathPos_b52& o) : x(o.x), y(o.y), z(o.z) {}
-};
-
 // The position of node `index` moved `t` of the way towards node `index + 1` (zero when `index` is
 // out of range, the node itself when it is the last).
-UnkLogicPathPos_b52 fn_71010596ac(UnkLogicPathPoints_b52* self, s32 index, f32 t) {
-    UnkLogicPathPos_b52 result(0, 0, 0);
+UnkVec3Result fn_71010596ac(UnkLogicPathPoints_b52* self, s32 index, f32 t) {
+    UnkVec3Result result(0, 0, 0);
     if (index >= 0 && (u32)index < self->count) {
         const CVector3D* a = self->data[(u32)index].vf_3();
         result.x = a->x;

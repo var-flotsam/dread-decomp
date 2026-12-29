@@ -41,6 +41,7 @@
 #include "game/UnkGameManager.h"
 #include "game/UnkGameManagerIdTable.h"
 #include "game/UnkIdList.h"
+#include "game/UnkIdSet.h"
 #include "game/UnkMask.h"
 #include "game/UnkModelManager.h"
 #include "game/UnkPlayerSub.h"
@@ -133,19 +134,6 @@ void fn_7100ee30dc(UnkFileReadTag, const CFilePathStrId* path) {
     fn_710007c0e4(&reader.file);
 }
 
-struct UnkIdSet {
-    UnkIdList field_0x0;
-    UnkIdList field_0x28;
-    UnkIdList field_0x50;
-    UnkIdList field_0x78;
-    UnkIdList field_0xa0;
-    UnkIdList field_0xc8;
-
-    bool IsEmpty() const {
-        return field_0x28.count == 0 && field_0x0.count == 0 && field_0x50.count == 0 &&
-               field_0x78.count == 0 && field_0xc8.count == 0 && field_0xa0.count == 0;
-    }
-};
 void fn_7100ee7134(UnkIdSet* self);
 
 // Members the reset (fn_7100ee34f0) empties.

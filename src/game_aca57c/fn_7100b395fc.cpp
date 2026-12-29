@@ -7,6 +7,7 @@
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"
 #include "base/global/UnkTwoStepStrId.h"
+#include "game/UnkRefSlot_b49a3.h"
 #include "game/UnkTU1689.h"
 #include "types.h"
 
@@ -15,24 +16,6 @@ using base::global::StringPoolEntry;
 using base::global::StringPool;
 
 extern void* g_unk_7101a9c938[];
-
-struct UnkRefObject_b395fc {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10();
-    s32 ref_count;
-};
-
-struct UnkRefPtr_b395fc {
-    UnkRefObject_b395fc* ptr;
-
-    ~UnkRefPtr_b395fc() {
-        if (UnkRefObject_b395fc* p = ptr) {
-            if (--p->ref_count == 0)
-                p->vf_0x10();
-        }
-    }
-};
 
 struct UnkNameHolder {
     CRntString name;
@@ -67,7 +50,7 @@ struct UnkNamedWithId : UnkNamedBase_b395fc {
 };
 
 struct UnkNamedWithRef : UnkNamedBase_b395fc {
-    UnkRefPtr_b395fc ref;
+    UnkRefSlot_b49a3 ref;
 
     ~UnkNamedWithRef() { SetVtable(this, g_unk_7101a9cb48); }
 };

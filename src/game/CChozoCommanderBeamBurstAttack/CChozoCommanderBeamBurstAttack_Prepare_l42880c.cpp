@@ -2,6 +2,7 @@
 // unless the previous burst asked for the short one), then sends the owner's navigation object (+0x298) a
 // go-to-point request between the owner and its target, inside the arena, with fn_710042a7dc as the callback.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "base/math/CVector.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "base/reflection/UnkReflCast.h"
@@ -27,14 +28,9 @@ void fn_710042a7dc();
 extern UnkTunable g_tunable_char_class_chozo_commander_beam_burst_attack;
 extern void* g_unk_7101a25b60[];
 
-struct UnkBurstVec2_l42880c {
-    f32 x;
-    f32 y;
-};
-
 // A direction in the plane with its depth.
 struct UnkBurstDir_l42880c {
-    UnkBurstVec2_l42880c plane;
+    base::math::CVector2D plane;
     f32 depth;
 
     void Set(const UnkBurstDir_l42880c& other) {

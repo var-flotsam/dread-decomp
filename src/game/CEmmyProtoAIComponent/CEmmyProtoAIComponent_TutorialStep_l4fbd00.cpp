@@ -20,6 +20,7 @@
 #include "game/UnkActor.h"
 #include "game/UnkGameBlackboard.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkGameManagerDef.h"
 #include "game/UnkGuiRoot.h"
 #include "game/UnkTU2523.h"
 #include "game/UnkTU2553.h"
@@ -43,12 +44,6 @@ using base::math::Vector3;
 
 struct UnkEntityWithSound;
 void* fn_7100df6d84(UnkGameManager* gm);
-
-// The property as a blackboard definition (game/UnkGameBlackboard.h): its qualified id at +0x10.
-struct UnkProtoNamedId_A3_b66 : GameBBPropDef {
-    u64 field_0x8;
-    CGameBBPropID qid;
-};
 
 struct UnkEmmyProtoAI_l4fb4ec;
 void fn_71004fb4ec(UnkEmmyProtoAI_l4fb4ec* self, bool on);
@@ -205,7 +200,7 @@ struct UnkEmmyProtoAI_l4fbd00 {
 static_assert(__builtin_offsetof(UnkEmmyProtoAI_l4fbd00, grab) == 0x2a710, "layout");
 
 static inline CGameBBPropID& TutoLaunchedId() {
-    UnkProtoNamedId_A3_b66& def = reinterpret_cast<UnkProtoNamedId_A3_b66&>(g_unk_71726dd158);
+    UnkGameManagerDef& def = reinterpret_cast<UnkGameManagerDef&>(g_unk_71726dd158);
     if (def.qid.id.data == &g_string_pool->empty)
         fn_7100ae9a10(&def.qid, &def, g_empty_str_id);
     return def.qid;

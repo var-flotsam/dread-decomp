@@ -7,6 +7,7 @@
 #include "game/ActionInsertRequest.h"
 #include "game/CAbilityGhostAura.h"
 #include "game/UnkAnimationComponent.h"
+#include "game/UnkGroundRequestBase_l99db00.h"
 #include "game/UnkTU1455.h"
 #include "game/UnkTU1730.h"
 #include "game/UnkTrackOwner_ovb0082.h"
@@ -23,20 +24,15 @@ static inline ActionInsertRequest DefaultRequest_ovb0082() {
                                base::global::timeline::AllLayers().bits);
 }
 
-// The request passed to the movement: the reflected params base (vtable g_unk_7101a22cb8) holding the action
-// insert request, then a derived part (vtable g_unk_7101a22ce8).
-struct UnkParamsVtable_ovb0082 {
-    void* vtable;
-    UnkParamsVtable_ovb0082() { vtable = g_unk_7101a22cb8 + 2; }
-};
-
 struct UnkTrackId_ovb0082 {
     u64 hash;
     UnkTrackId_ovb0082(u64 h) : hash(h) {}
     UnkTrackId_ovb0082(const UnkTrackId_ovb0082& other) : hash(other.hash) {}
 };
 
-struct UnkFallRequest_ovb0082 : UnkParamsVtable_ovb0082 {
+// The request passed to the movement: the reflected params base (vtable g_unk_7101a22cb8) holding the action
+// insert request, then a derived part (vtable g_unk_7101a22ce8).
+struct UnkFallRequest_ovb0082 : UnkGroundRequestBase_l99db00 {
     ActionInsertRequest params = DefaultRequest_ovb0082();  // 0x8
     u32 field_0x38;
     u32 field_0x3c;

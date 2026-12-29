@@ -18,6 +18,7 @@
 #include "base/UnkCountedArray.h"
 #include "game/UnkTU1730.h"
 #include "game/UnkTUProperty.h"
+#include "game/UnkUsableValue_b48.h"
 #include "types.h"
 #include "game/UnkTypedValue.h"
 
@@ -127,11 +128,6 @@ struct UnkValveOwner_A5_b64 {
     UnkCollisionContainer* collision;
 };
 
-struct UnkValveValue_A5_b64 {
-    UnkPropertyName name;
-    u64 field_0x8;
-};
-
 struct UnkEmmyValve_A5_b64 {
     u8 pad_0x0[0x30];
     UnkValveOwner_A5_b64* owner;
@@ -140,7 +136,7 @@ struct UnkEmmyValve_A5_b64 {
     u8 pad_0xf0[0x240 - 0xf0];
     UnkAnimationComponent* field_0x240;
     u8 pad_0x248[0x268 - 0x248];
-    UnkValveValue_A5_b64* values;
+    UnkUsableValue_b48* values;
     u64* keys;
     u32 count;
     u8 pad_0x27c[0x290 - 0x27c];
@@ -195,7 +191,7 @@ void fn_71007b3b84(UnkEmmyValve_A5_b64* self) {
                 break;
         }
     }
-    UnkValveValue_A5_b64* values = self->values;
+    UnkUsableValue_b48* values = self->values;
     bool value = false;
     SetSectionBool_A5_b64(blackboard, section_id, &values[index].name, &value);
     Request_A5_b64(self, 2);
@@ -262,7 +258,7 @@ start:
                 break;
         }
     }
-    UnkValveValue_A5_b64* values = self->values;
+    UnkUsableValue_b48* values = self->values;
     value = true;
     if (CBlackboard::CSection* s = fn_71010472e0(blackboard, section_id)) {
         if (!blackboard->field_0xe8) {

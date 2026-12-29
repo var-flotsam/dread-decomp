@@ -1,6 +1,7 @@
 // CGrappleBeamComponent unit (tools/tu_map.py, unit 1277): sets up the beam's state machine (registers its four
 // states once by id and binds their callbacks to the component), then enters state 1 unless entry is held off.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "base/StateMachine.h"
 #include "base/UnkCountedArray.h"
 #include "types.h"
 
@@ -17,11 +18,6 @@ void fn_7100821e08();
 
 struct UnkGrappleMachine_l818420;
 
-struct UnkGrappleDelegate_l818420 {
-    void* object;
-    void (*function)();
-};
-
 struct UnkGrappleState_l818420 {
     virtual void vf_0x0();
     virtual void vf_0x8();
@@ -31,9 +27,9 @@ struct UnkGrappleState_l818420 {
     UnkGrappleMachine_l818420* machine;
     u32 id;
     u8 pad_0x14[0x30 - 0x14];
-    UnkGrappleDelegate_l818420 field_0x30;
-    UnkGrappleDelegate_l818420 field_0x40;
-    UnkGrappleDelegate_l818420 field_0x50;
+    base::StateCallback field_0x30;
+    base::StateCallback field_0x40;
+    base::StateCallback field_0x50;
     u8 pad_0x60[0x70 - 0x60];
 };
 static_assert(sizeof(UnkGrappleState_l818420) == 0x70, "layout");

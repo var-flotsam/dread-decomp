@@ -5,6 +5,7 @@
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CStrId.h"
 #include "base/global/UnkTwoStepStrId.h"
+#include "game/UnkSoundRef_ovb0126.h"
 #include "game/UnkTU101.h"
 #include "game/UnkTU2523.h"
 #include "game/UnkTU32.h"
@@ -70,13 +71,8 @@ struct UnkMineSoundParams_ovb0132 {
     bool flag;
 };
 
-// A sound handle (as src/game/CCharClassShootActivatorComponent/CShootActivatorComponent_Sound_ovb0126.cpp).
-struct UnkMineSoundRef_ovb0132 {
-    UnkInterp_7100105d34* sound;
-    s64 serial;
-};
 struct UnkMineSoundHandle_ovb0132 {
-    UnkMineSoundRef_ovb0132* ref;
+    UnkSoundRef_ovb0126* ref;
     s64 serial;
 
     bool Playing() const { return ref && ref->serial == serial && serial != -1 && ref->sound; }

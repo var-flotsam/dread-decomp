@@ -5,6 +5,7 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkCountedArray.h"
 #include "base/global/CStrId.h"
+#include "base/math/CVector.h"
 #include "game/CAbilitySonar.h"
 #include "game/CSpecialEnergyComponent.h"
 #include "game/UnkSonarHits_l335b58.h"
@@ -19,15 +20,10 @@
 
 extern const char* g_unk_7101a235b8;
 
-struct UnkSonarPos_l335b58 {
-    f32 x;
-    f32 y;
-};
-
 struct UnkSonarPulse_l335b58 {
     virtual void vf_0x0();
     virtual void vf_0x8();
-    virtual void Update(const UnkSonarPos_l335b58* center, f32 radius, f32 fade);  // 0x10
+    virtual void Update(const base::math::CVector2D* center, f32 radius, f32 fade);  // 0x10
 };
 
 struct UnkSonarTarget_l335b58;
@@ -73,7 +69,7 @@ struct UnkSonarOwner_l335b58 {
 
 struct UnkAbilitySonar_l335b58;
 struct UnkSonarNearer_l335b58 {
-    const UnkSonarPos_l335b58* target;
+    const base::math::CVector2D* target;
 };
 void fn_7100335eb8(UnkAbilitySonar_l335b58* self, UnkSonarPulses_l335b58* pulses, UnkSonarHits_l335b58& hits);
 void fn_7100336128(UnkAbilitySonar_l335b58* self, UnkSonarPulses_l335b58* pulses, UnkSonarHits_l335b58* hits);
@@ -95,8 +91,8 @@ struct UnkAbilitySonar_l335b58 {
     UnkSonarPulses_l335b58 pulses;  // 0x3d4
     UnkSonarHits_l335b58 hits;      // 0x4d8
     u8 pad_0x6dc[4];
-    UnkSonarPos_l335b58 position;   // 0x6e0
-    UnkSonarPos_l335b58 last_position;  // 0x6e8
+    base::math::CVector2D position;   // 0x6e0
+    base::math::CVector2D last_position;  // 0x6e8
     f32 radius;  // 0x6f0
     f32 grow;    // 0x6f4
     u8 pad_0x6f8[0x790 - 0x6f8];
@@ -182,7 +178,7 @@ void fn_7100335b58(UnkAbilitySonar_l335b58* self, f32 dt) {
             f32 fade = fn_7100076020(1.0f - self->fade_left / tunable.fade_time, g_unk_7101a235b8);
             FadeTo(self->sound_0x790, fade);
             FadeTo(self->sound_0x7a0, fade);
-            const UnkSonarPos_l335b58* center =
+            const base::math::CVector2D* center =
                 IsEqual(self->radius, tunable.max_radius, 0.001f) ? &self->position : &self->last_position;
             for (UnkSonarPulse_l335b58* pulse : self->pulses)
                 pulse->Update(center, self->radius, fade);

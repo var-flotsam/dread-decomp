@@ -3,14 +3,8 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntString.h"
 #include "game/UnkTU1689.h"
+#include "game_s2/UnkRefObject.h"
 #include "types.h"
-
-struct UnkRefObject_b47f30 {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10();
-    s32 ref_count;
-};
 
 struct UnkString {
     u8 unk_0x0[0x48];
@@ -36,11 +30,11 @@ struct UnkStringBase {
 };
 
 struct UnkStringHolder : UnkStringBase {
-    UnkRefObject_b47f30* field_0xf0;
+    UnkRefObject* field_0xf0;
 
     ~UnkStringHolder() {
         vtable = g_unk_7101a9cb48 + 2;
-        if (UnkRefObject_b47f30* p = field_0xf0) {
+        if (UnkRefObject* p = field_0xf0) {
             if (--p->ref_count == 0)
                 p->vf_0x10();
         }

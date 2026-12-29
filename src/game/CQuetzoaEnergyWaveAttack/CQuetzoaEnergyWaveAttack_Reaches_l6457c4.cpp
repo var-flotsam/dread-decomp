@@ -7,6 +7,7 @@
 #include "game/UnkEnergyWaveAttack_ovb0102.h"
 #include "game/UnkEnergyWaveTunable_l6457c4.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkHitVec_l64b884.h"
 #include "game/UnkMatrix44_7100078c9c.h"
 #include "game/UnkTU2702.h"
 #include "game/UnkTU365.h"
@@ -54,18 +55,13 @@ struct UnkWaveHitRef_l6457c4 {
     }
 };
 
-struct UnkWaveHitVec_l6457c4 {
-    f32 x, y, z;
-    UnkWaveHitVec_l6457c4(f32 x_, f32 y_, f32 z_) : x(x_), y(y_), z(z_) {}
-};
-
 struct UnkWaveHit_l6457c4 {
     UnkWaveHitRef_l6457c4 object;
     UnkWaveHitRef_l6457c4 field_0x8;
     s32 id;
-    UnkWaveHitVec_l6457c4 point;
-    UnkWaveHitVec_l6457c4 field_0x20;
-    UnkWaveHitVec_l6457c4 normal;
+    UnkHitVec_l64b884 point;
+    UnkHitVec_l64b884 field_0x20;
+    UnkHitVec_l64b884 normal;
     u32 field_0x38;
     u32 flags;
     u32 field_0x40;

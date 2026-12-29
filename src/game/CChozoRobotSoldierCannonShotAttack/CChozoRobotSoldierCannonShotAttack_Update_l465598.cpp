@@ -17,11 +17,12 @@
 #include "game/UnkAIComponent.h"
 #include "game/UnkActor.h"
 #include "game/UnkAnimationComponent.h"
+#include "game/UnkQueryNode_l696088.h"
+#include "game/UnkQueryRef_l696088.h"
 #include "game/UnkTU1730.h"
 #include "game/UnkTU394.h"
 #include "game/UnkVec3fOps.h"
 #include "game_s2/UnkParams.h"
-#include "game_s2/UnkRefObject.h"
 #include "game_s2/UnkSpitAttack.h"
 #include "types.h"
 
@@ -31,19 +32,13 @@ using base::reflection::ReflectedObject;
 struct UnkSoldierAI_l474760;
 bool fn_7100474760(UnkSoldierAI_l474760* self, Vector3* out);
 
-// A node of the list below: its link to the next node is at +8.
-struct UnkCannonShotNode_l465598 {
-    u64 field_0x0;
-    UnkCannonShotNode_l465598* next;
-};
-
 // A list of nodes freed through the allocator.
 struct UnkCannonShotNodeList_l465598 : base::UnkVtableList<void> {
     ~UnkCannonShotNodeList_l465598() {
         vtable = g_unk_7101a21540 + 0x10;
-        UnkCannonShotNode_l465598* n = static_cast<UnkCannonShotNode_l465598*>(head);
+        UnkQueryNode_l696088* n = static_cast<UnkQueryNode_l696088*>(head);
         while (n) {
-            UnkCannonShotNode_l465598* next = n->next;
+            UnkQueryNode_l696088* next = n->next;
             allocator->Free(n);
             n = next;
         }
@@ -53,20 +48,9 @@ struct UnkCannonShotNodeList_l465598 : base::UnkVtableList<void> {
     }
 };
 
-// A counted reference released on destruction.
-struct UnkCannonShotRef_l465598 {
-    UnkRefObject* p;
-    ~UnkCannonShotRef_l465598() {
-        if (p) {
-            if (--p->ref_count == 0)
-                p->vf_0x10();
-        }
-    }
-};
-
 // The query an attack check takes: built by fn_71002c6f80 from the actor and the attacks started last.
 struct UnkCannonShotQuery_l465598 {
-    UnkCannonShotRef_l465598 ref;
+    UnkQueryRef_l696088 ref;
     f32 field_0x8;
     f32 distance;  // 0xc
     u8 pad_0x10[0x18];

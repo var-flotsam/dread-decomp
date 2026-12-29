@@ -55,33 +55,24 @@ struct UnkGhostAuraMember_l314668 {
     }
 };
 
-// The listener's counted link to its target.
-struct UnkGhostAuraLink_l314668 {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void Release();  // 0x10
-    u32 ref_count;  // 0x8
-    void* owner;  // 0x10
-};
-
 struct UnkGhostAuraListener_l314668 {
     void** vtable;
     u8 pad_0x8[0x10];
-    UnkGhostAuraLink_l314668* link;  // 0x18
+    WeakHandle* link;  // 0x18
 
     void Destroy() {
         vtable = &g_unk_7101a22d48[2];
-        UnkGhostAuraLink_l314668* l = link;
+        WeakHandle* l = link;
         if (!l)
             return;
-        if (void* owner = l->owner) {
-            fn_710117b3f0(static_cast<UnkWeakTarget*>(owner), this);
+        if (UnkWeakTarget* owner = l->target) {
+            fn_710117b3f0(owner, this);
             l = link;
             if (!l)
                 return;
         }
         if (--l->ref_count == 0)
-            l->Release();
+            l->vf_0x10();
     }
 };
 

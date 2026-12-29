@@ -4,6 +4,7 @@
 // an empty result of kind 2.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CUsableComponent.h"
+#include "game/UnkResult_0x18_gdo.h"
 #include "game/UnkTimelineComponent.h"
 #include "types.h"
 
@@ -31,12 +32,7 @@ struct UnkUsableOwner_b38a3 {
     UnkUsable_b38a3* target;
 };
 
-struct UnkResult_0x18_b38a3u {
-    u64 empty[2];
-    u64 kind_and_flag;
-};
-
-UnkResult_0x18_b38a3u fn_7100aa42a8(void* unused, UnkUsableOwner_b38a3* owner,
+UnkResult_0x18_gdo fn_7100aa42a8(void* unused, UnkUsableOwner_b38a3* owner,
                                     UnkValueSource_b38a3u** source) {
     UnkUsable_b38a3* target = owner->target;
     UnkValueSource_b38a3u* src = *source;
@@ -47,7 +43,7 @@ UnkResult_0x18_b38a3u fn_7100aa42a8(void* unused, UnkUsableOwner_b38a3* owner,
         slot = reinterpret_cast<bool*>(src);
     bool on = *slot;
     fn_7100d7c828(target->actor, on ? g_unk_710164b658 : g_unk_710164b648, false);
-    UnkResult_0x18_b38a3u result = {};
+    UnkResult_0x18_gdo result = {};
     result.kind_and_flag = 0x100000002;
     return result;
 }

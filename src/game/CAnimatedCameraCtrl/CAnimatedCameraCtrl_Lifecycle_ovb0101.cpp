@@ -26,6 +26,7 @@
 #include "game/UnkTU2577.h"
 #include "game/UnkTU39.h"
 #include "game/UnkXformNode.h"
+#include "game_s2/UnkRefObject.h"
 #include "types.h"
 
 using base::global::CStrId;
@@ -134,14 +135,6 @@ struct UnkGrabCameraCtrl;
 
 struct UnkBossCameraCtrl_b49a3;
 
-// A reference-counted object released through its vtable (slot 2).
-struct UnkCamRef_b0101 {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10();
-    s32 ref_count;
-};
-
 // A file-path id released in two steps (the count reloaded after the decrement, as CStrId::Reset).
 static inline void ResetFilePath(base::global::FilePathStrIdBase* id) {
     if (base::global::StringPool* pool = g_file_path_pool) {
@@ -177,7 +170,7 @@ struct UnkAnimatedCameraEnd_b0101 {
     u8 pad_0x3e8[0x98];
     UnkCamCallback_b0101 on_end;  // 0x480
     u8 pad_0x490[0x28];
-    UnkCamRef_b0101* field_0x4b8;
+    UnkRefObject* field_0x4b8;
     u8 pad_0x4c0[0x1c];
     s32 state;  // 0x4dc
     u8 pad_0x4e0[0x30];
@@ -242,7 +235,7 @@ void fn_71010e85bc(UnkAnimatedCameraEnd_b0101* self) {
     fn_710002f67c(self->field_0x5a8);
     self->field_0x5a0.Reset();
     self->field_0x510.Reset();
-    if (UnkCamRef_b0101* ref = self->field_0x4b8) {
+    if (UnkRefObject* ref = self->field_0x4b8) {
         if (--ref->ref_count == 0)
             ref->vf_0x10();
     }

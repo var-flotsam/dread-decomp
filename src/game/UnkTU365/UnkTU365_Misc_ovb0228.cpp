@@ -13,9 +13,9 @@
 #include "game/CGameObject.h"
 #include "game/UnkPoint_ovb0229.h"
 #include "game/UnkSortedList_ovb0229.h"
-#include "game/UnkTU109.h"
 #include "game/UnkTU361.h"
 #include "game/UnkTU365.h"
+#include "game/UnkTU365_Lists.h"
 #include "game/UnkU16Array_b0228.h"
 #include "game/navmesh/CNavMesh.h"
 #include "types.h"
@@ -555,15 +555,6 @@ void fn_71002a9df0(UnkPair16Storage_b0228* self, const UnkPair16Storage_b0228* o
 
 // ---- fn_71002a9558 ----
 
-// An object built and destroyed out of line (fn_7100123eb4, fn_7100123fb0).
-struct UnkTileOutlineList;
-
-struct UnkPart_b0228 {
-    u8 data[0x40];
-    UnkPart_b0228() { fn_7100123eb4(reinterpret_cast<UnkTileOutlineList*>(this)); }
-    ~UnkPart_b0228() { fn_7100123fb0(reinterpret_cast<UnkTileOutlineList*>(this)); }
-};
-
 struct UnkNodeP_b0228 {
     u8 pad_0x0[0x18];
     UnkNodeP_b0228* next;  // 0x18
@@ -631,13 +622,13 @@ struct UnkListR_b0228 : base::UnkVtableList<UnkNodeR_b0228> {
 // A record of the array: moved by the out-of-line constructor fn_71002a9710 (bound by name, as
 // base/math/UnkSegment2D.h binds its constructor), destroyed member by member.
 struct UnkBigSlot_b0228 {
-    UnkPart_b0228 part0;
+    UnkPart_l291390 part0;
     u64 field_0x40 = 0;
     UnkListP_b0228 list_p;  // 0x48
     UnkListQ_b0228 list_q;  // 0x78
-    UnkPart_b0228 part1;    // 0xa8
+    UnkPart_l291390 part1;  // 0xa8
     UnkListR_b0228 list_r;  // 0xe8
-    UnkPart_b0228 part2;    // 0x118
+    UnkPart_l291390 part2;  // 0x118
 
     UnkBigSlot_b0228() = default;
     UnkBigSlot_b0228(UnkBigSlot_b0228&&) asm("fn_71002a9710");

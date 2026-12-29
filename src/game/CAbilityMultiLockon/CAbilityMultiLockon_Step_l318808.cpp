@@ -8,6 +8,7 @@
 
 #include "base/UnkCountedArray.h"
 #include "base/UnkDestructors.h"
+#include "base/UnkUpdatedStateMachine.h"
 #include "base/global/CRntVector.h"
 #include "base/math/CVector.h"
 #include "base/math/Matrix44.h"
@@ -56,30 +57,19 @@ char* fn_7100ab98ec(char* p0, char* p1);
 void fn_710084d67c(UnkLockOnGun_84d67c* self, UnkLockOnTargets_84d67c* in);
 void CAbilityMultiLockon_UpdateFadingObjects(UnkMultiLockon_ovb0092* self, f32 dt);
 
-// A state of the ability's machine.
-struct UnkLockonState_l318808 {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10(s32 previous);  // entered
-    virtual void vf_0x18(s32 next);      // left
-    virtual void vf_0x20(f32 dt);        // updated
-    u64 field_0x8;
-    u32 id;  // 0x10
-};
-
 // The ability's state machine: states 0 to 3, kNoState for none.
 struct UnkLockonMachine_l318808 {
     virtual void vf_0x0();
     virtual void vf_0x8();
     virtual void vf_0x10();
     virtual void vf_0x18();
-    virtual void vf_0x20(UnkLockonState_l318808* previous, UnkLockonState_l318808* next);
-    virtual void vf_0x28(UnkLockonState_l318808* current, UnkLockonState_l318808* next);
+    virtual void vf_0x20(base::UnkUpdatedState* previous, base::UnkUpdatedState* next);
+    virtual void vf_0x28(base::UnkUpdatedState* current, base::UnkUpdatedState* next);
 
     u64 field_0x8;
-    UnkLockonState_l318808* current;   // 0x10
-    UnkLockonState_l318808* previous;  // 0x18
-    base::UnkCountedArray<UnkLockonState_l318808*, 16> states;  // 0x20
+    base::UnkUpdatedState* current;   // 0x10
+    base::UnkUpdatedState* previous;  // 0x18
+    base::UnkCountedArray<base::UnkUpdatedState*, 16> states;  // 0x20
     u32 pending;  // 0xa4
     bool busy;    // 0xa8
 
@@ -87,18 +77,18 @@ struct UnkLockonMachine_l318808 {
 };
 static_assert(__builtin_offsetof(UnkLockonMachine_l318808, pending) == 0xa4, "layout");
 
-static inline bool FindState_l318808(UnkLockonMachine_l318808* self, u32 id, UnkLockonState_l318808*& out) {
+static inline bool FindState_l318808(UnkLockonMachine_l318808* self, u32 id, base::UnkUpdatedState*& out) {
     out = base::FindState(self->states, id);
     return out != nullptr;
 }
 
 // Moves to state `id` (none for id 0); an id that no state has changes nothing.
 static inline void SwitchState_l318808(UnkLockonMachine_l318808* self, u32 id) {
-    UnkLockonState_l318808* current = self->current;
+    base::UnkUpdatedState* current = self->current;
     if (current && current->id == id)
         return;
-    UnkLockonState_l318808* found;
-    UnkLockonState_l318808* next;
+    base::UnkUpdatedState* found;
+    base::UnkUpdatedState* next;
     u32 enter;
     if (FindState_l318808(self, id, found)) {
         next = found;
@@ -117,7 +107,7 @@ static inline void SwitchState_l318808(UnkLockonMachine_l318808* self, u32 id) {
     self->current = found;
     if (enter) {
         // The entered slot is read from the stored pointer and called on `next` (the same object).
-        typedef void (*EnteredFn)(UnkLockonState_l318808*, s32);
+        typedef void (*EnteredFn)(base::UnkUpdatedState*, s32);
         s32 previous_id = self->previous ? self->previous->id : UnkLockonMachine_l318808::kNoState;
         EnteredFn entered = (*reinterpret_cast<EnteredFn**>(found))[2];
         entered(next, previous_id);
@@ -137,7 +127,7 @@ static inline void Update_l318808(UnkLockonMachine_l318808* self, f32 dt) {
     self->busy = true;
     ApplyPending_l318808(self);
     u32 i = 0;
-    while (UnkLockonState_l318808* state = self->current) {
+    while (base::UnkUpdatedState* state = self->current) {
         state->vf_0x20(dt);
         if (self->pending == UnkLockonMachine_l318808::kNoState)
             break;

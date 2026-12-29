@@ -14,18 +14,10 @@
 #include "base/global/CStrId.h"
 #include "types.h"
 
-struct UnkLink_b0197 {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void Release();  // 0x10
-    u32 ref_count;           // 0x8
-    void* owner;             // 0x10
-};
-
 struct UnkListener_b0197 {
     void** vtable;
     u8 pad_0x8[0x10];
-    UnkLink_b0197* link;  // 0x18
+    WeakHandle* link;  // 0x18
 };
 
 namespace {
@@ -89,14 +81,14 @@ static inline void Destroy_b0197(UnkEventHolder_b0197* self) {
     self->vtable = g_unk_7101a85bd8 + 2;
     UnkListener_b0197* listener = &self->listener_0x258;
     listener->vtable = g_unk_7101a22d48 + 2;
-    UnkLink_b0197* link = listener->link;
+    WeakHandle* link = listener->link;
     if (link) {
-        if (void* owner = link->owner) {
-            fn_710117b3f0((UnkWeakTarget*)owner, listener);
+        if (UnkWeakTarget* owner = link->target) {
+            fn_710117b3f0(owner, listener);
             link = listener->link;
         }
         if (link && --link->ref_count == 0)
-            link->Release();
+            link->vf_0x10();
     }
     self->field_0x1c0.Destroy(g_unk_7101a85d58);
     self->field_0x150.Destroy(g_unk_7101a85d58);

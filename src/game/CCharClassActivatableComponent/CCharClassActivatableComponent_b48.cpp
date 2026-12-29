@@ -15,6 +15,7 @@
 #include "game/UnkGameManager.h"
 #include "game/UnkTU341.h"
 #include "game/UnkTUProperty.h"
+#include "game/UnkUsableValue_b48.h"
 #include "types.h"
 #include "game/UnkTypedValue.h"
 
@@ -33,18 +34,13 @@ static inline void SetSectionBool(CBlackboard* blackboard, const CStrId& section
     }
 }
 
-struct UnkActivatableValue_b48 {
-    UnkPropertyName name;
-    u64 field_0x8;
-};
-
 struct UnkEntityState;
 
 struct UnkActivatable_b48 {
     u8 pad_0x0[0x18];
     UnkEntityState* entity;
     u8 pad_0x20[0x30];
-    UnkActivatableValue_b48* values;
+    UnkUsableValue_b48* values;
     u64* keys;
     u32 count;
     u8 pad_0x64[0x14];
@@ -70,7 +66,7 @@ void CActivatableComponent_StoreEnabledToBlackboard(UnkActivatable_b48* self, bo
                 break;
         }
     }
-    UnkActivatableValue_b48* values = self->values;
+    UnkUsableValue_b48* values = self->values;
     SetSectionBool(blackboard, section_id, &values[index].name, &value);
     self->enabled = value ? 1.0f : 0.0f;
 }
@@ -91,7 +87,7 @@ void CActivatableComponent_LoadEnabledFromBlackboard(UnkActivatable_b48* self) {
                 break;
         }
     }
-    UnkActivatableValue_b48* values = self->values;
+    UnkUsableValue_b48* values = self->values;
     if (CBlackboard::CSection* section = fn_7101047270(blackboard, section_id)) {
         if (fn_710006d11c(section, reinterpret_cast<const CStrId*>(&values[index].name), &enabled)) {
             fn_7100232864(self->entity, enabled);

@@ -31,6 +31,7 @@
 #include "game/UnkTU83.h"
 #include "game/UnkTUProperty.h"
 #include "game/UnkTypedValue.h"
+#include "game/UnkUsableValue_b48.h"
 #include "game/sound/UnkSoundDesc.h"
 #include "types.h"
 
@@ -121,19 +122,14 @@ struct UnkApMap_la6ef4c {
 };
 static_assert(sizeof(UnkApMap_la6ef4c) == 0x48, "layout");
 
-struct UnkApValue_la6ef4c {
-    UnkPropertyName name;
-    u64 field_0x8;
-};
-
 // A table of values keyed by property name.
 struct UnkApTable_la6ef4c {
-    UnkApValue_la6ef4c* values;
+    UnkUsableValue_b48* values;
     u64* keys;
     u32 count;
 
     // The value stored under `property`'s name (one past the end when there is none).
-    UnkApValue_la6ef4c* Find(const UnkProperty& property) {
+    UnkUsableValue_b48* Find(const UnkProperty& property) {
         u64 index = 0;
         u32 n = count;
         if (n) {
@@ -310,7 +306,7 @@ void fn_7100a6ef4c(UnkAccessPointPair_A6_b62* pair) {
             fn_71008db4e4(reinterpret_cast<UnkDoorShieldStore_A4_b76*>(door));
             if (scenario) {
                 CStrId section = self->Section();
-                UnkApValue_la6ef4c* flag = self->opened_flags.Find(g_unk_717274ec10);
+                UnkUsableValue_b48* flag = self->opened_flags.Find(g_unk_717274ec10);
                 bool opened = true;
                 SetSectionBool_la6ef4c(blackboard, section, &opened, &flag->name);
             }
@@ -326,7 +322,7 @@ void fn_7100a6ef4c(UnkAccessPointPair_A6_b62* pair) {
         return;
     {
         CStrId section = self->Section();
-        UnkApValue_la6ef4c* flag = self->used_flags.Find(*reinterpret_cast<UnkProperty*>(g_unk_7172753148));
+        UnkUsableValue_b48* flag = self->used_flags.Find(*reinterpret_cast<UnkProperty*>(g_unk_7172753148));
         SetSectionBool_la6ef4c(blackboard, section, &self->used, &flag->name);
     }
     if (NameIs_la6ef4c(self->owner->name, CRntString("PRP_CV_AccessPoint001")))

@@ -23,6 +23,7 @@
 #include "game/UnkTU56.h"
 #include "game/UnkTUProperty.h"
 #include "game/UnkTypedValue.h"
+#include "game/UnkUsableValue_b48.h"
 #include "game_s2/WeakHandle.h"
 #include "types.h"
 
@@ -33,11 +34,6 @@ u32 fn_7100a74590(char* p0, char* p1);
 struct UnkAccessPointOwner_la70b74 {
     u8 pad_0x0[0x30];
     CStrId name;  // 0x30
-};
-
-struct UnkAccessPointValue_la70b74 {
-    UnkPropertyName name;
-    u64 field_0x8;
 };
 
 struct UnkAccessPointEntry_la70b74 {
@@ -80,7 +76,7 @@ struct UnkAccessPoint_la70b74 {
     u8 pad_0x20[0x10];
     UnkAccessPointOwner_la70b74* user;  // 0x30
     u8 pad_0x38[0x498];
-    UnkAccessPointValue_la70b74* values;  // 0x4d0
+    UnkUsableValue_b48* values;  // 0x4d0
     u64* keys;  // 0x4d8
     u32 count;  // 0x4e0
     u8 pad_0x4e4[0xac];
@@ -200,7 +196,7 @@ bool fn_7100a70b74(char* object, const void* stream) {
                 break;
         }
     }
-    UnkAccessPointValue_la70b74* values = self->values;
+    UnkUsableValue_b48* values = self->values;
     SetSectionBool(blackboard, section_id, &self->used, &values[index].name);
     return true;
 }

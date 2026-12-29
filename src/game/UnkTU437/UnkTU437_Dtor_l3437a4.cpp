@@ -14,6 +14,7 @@
 #include "game/CInputComponent.h"
 #include "game/UnkComponent.h"
 #include "game/UnkTU39.h"
+#include "game_s2/UnkRefObject.h"
 #include "game_s2/WeakHandle.h"
 #include "types.h"
 
@@ -24,25 +25,17 @@ extern void* g_unk_7101a23ab0[];
 extern void* g_unk_7101a23d60[];
 extern void* g_unk_7101a23db8[];
 
-// Reference counted through a virtual release (count at +0x8, vf_0x10 deletes).
-struct UnkAimRef_l3437a4 {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10();
-    s32 ref_count;
-};
-
 // Lowers a reference count; true when it reaches zero.
 inline bool DropRef(s32& count) { return --count == 0; }
 
-static inline void Release(UnkAimRef_l3437a4* p) {
+static inline void Release(UnkRefObject* p) {
     if (p && DropRef(p->ref_count))
         p->vf_0x10();
 }
 
 // An owning reference: releases its object when destroyed.
 struct UnkAimRefPtr_l3437a4 {
-    UnkAimRef_l3437a4* ptr;
+    UnkRefObject* ptr;
 
     ~UnkAimRefPtr_l3437a4() { Release(ptr); }
 };
@@ -136,20 +129,20 @@ struct UnkAim_l3437a4 : UnkBaseComponent {
     UnkAimListener_l3437a4 listener_b;  // 0x550
     u8 pad_0x570[0x5c0 - 0x570];
     base::global::CStrId field_0x5c0;
-    UnkAimRef_l3437a4* field_0x5c8;
+    UnkRefObject* field_0x5c8;
     u8 pad_0x5d0[0x630 - 0x5d0];
-    UnkAimRef_l3437a4* field_0x630;
-    UnkAimRef_l3437a4* field_0x638;
+    UnkRefObject* field_0x630;
+    UnkRefObject* field_0x638;
     u8 pad_0x640[0x648 - 0x640];
     base::global::CRntVector<UnkAimRefPtr_l3437a4> refs;  // 0x648
     u8 pad_0x670[0x680 - 0x670];
-    UnkAimRef_l3437a4* field_0x680;
+    UnkRefObject* field_0x680;
     u8 pad_0x688[0x6e8 - 0x688];
     u8 field_0x6e8[0xb0];
     u8 field_0x798[0xb0];
     u32 field_0x848;
     u8 pad_0x84c[0x970 - 0x84c];
-    UnkAimRef_l3437a4* field_0x970;
+    UnkRefObject* field_0x970;
 };
 static_assert(__builtin_offsetof(UnkAim_l3437a4, input) == 0x2e0, "layout");
 static_assert(__builtin_offsetof(UnkAim_l3437a4, field_0x4e0) == 0x4e0, "layout");

@@ -1,6 +1,7 @@
 // Sets up an object's state machine: registers its seven states (each once, by id) and binds
 // each state's three callbacks to the object, then passes the owner's id to fn_7100a9ee2c.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "base/StateMachine.h"
 #include "base/global/CStrId.h"
 #include "types.h"
 
@@ -8,19 +9,14 @@ using base::global::CStrId;
 
 struct UnkStateMachine_a9ea64;
 
-struct UnkDelegate_a9ea64 {
-    void* object;
-    void (*function)();
-};
-
 struct UnkState_a9ea64 {
     void** vtable;
     UnkStateMachine_a9ea64* machine;
     u32 id;
     u8 unk_0x14[0x1c];
-    UnkDelegate_a9ea64 field_0x30;
-    UnkDelegate_a9ea64 field_0x40;
-    UnkDelegate_a9ea64 field_0x50;
+    base::StateCallback field_0x30;
+    base::StateCallback field_0x40;
+    base::StateCallback field_0x50;
     u8 unk_0x60[0x10];
 };
 static_assert(sizeof(UnkState_a9ea64) == 0x70, "UnkState_a9ea64 layout");

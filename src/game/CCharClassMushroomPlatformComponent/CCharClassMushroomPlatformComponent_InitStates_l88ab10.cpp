@@ -1,6 +1,7 @@
 // CCharClassMushroomPlatformComponent unit (tools/tu_map.py unit 1345): binds the four states' callbacks to
 // the object, registers each on the state machine (+0x260) once by id, then requests state 1.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "base/StateMachine.h"
 #include "base/UnkCountedArray.h"
 #include "types.h"
 
@@ -19,11 +20,6 @@ void fn_710088d000();
 
 struct UnkMushMachine_l88ab10;
 
-struct UnkMushDelegate_l88ab10 {
-    void* object;
-    void (*function)();
-};
-
 struct UnkMushState_l88ab10 {
     virtual void vf_0x0();
     virtual void vf_0x8();
@@ -32,9 +28,9 @@ struct UnkMushState_l88ab10 {
     UnkMushMachine_l88ab10* machine;
     u32 id;
     u8 pad_0x14[0x30 - 0x14];
-    UnkMushDelegate_l88ab10 field_0x30;
-    UnkMushDelegate_l88ab10 field_0x40;
-    UnkMushDelegate_l88ab10 field_0x50;
+    base::StateCallback field_0x30;
+    base::StateCallback field_0x40;
+    base::StateCallback field_0x50;
     u8 pad_0x60[0x70 - 0x60];
 };
 static_assert(sizeof(UnkMushState_l88ab10) == 0x70, "layout");

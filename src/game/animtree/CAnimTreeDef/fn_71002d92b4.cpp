@@ -4,6 +4,7 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
+#include "game/UnkResult_0x18_gdo.h"
 #include "types.h"
 
 using base::reflection::CClass;
@@ -32,12 +33,8 @@ struct UnkCounter {
     u8 unk_0x0[8];
     UnkCounted_2d92b4* counted;
 };
-struct UnkResult_0x18 {
-    u64 empty[2];
-    u64 kind_and_flag;
-};
 
-UnkResult_0x18 fn_71002d92b4(void* unused, UnkCounter* counter, UnkNodeSource** source) {
+UnkResult_0x18_gdo fn_71002d92b4(void* unused, UnkCounter* counter, UnkNodeSource** source) {
     UnkNodeSource* src = *source;
     UnkCounted_2d92b4* counted = counter->counted;
     UnkNode_2d92b4** slot;
@@ -48,7 +45,7 @@ UnkResult_0x18 fn_71002d92b4(void* unused, UnkCounter* counter, UnkNodeSource** 
     UnkNode_2d92b4* node = *slot;
     if (fn_710009d50c(node->vf_0x0(), fn_71002d2250()))
         counted->count++;
-    UnkResult_0x18 result = {};
+    UnkResult_0x18_gdo result = {};
     result.kind_and_flag = 0x100000002;
     return result;
 }

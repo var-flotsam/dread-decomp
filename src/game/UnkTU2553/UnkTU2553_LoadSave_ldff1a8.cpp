@@ -18,6 +18,7 @@
 #include "game/UnkGameManager.h"
 #include "game/UnkGameManagerIdTable.h"
 #include "game/UnkPtrList.h"
+#include "game/UnkPtrListNode.h"
 #include "game/UnkTU0.h"
 #include "game/UnkTU2553.h"
 #include "game/UnkTU2571.h"
@@ -60,11 +61,7 @@ static_assert(__builtin_offsetof(UnkGameManagerSave_ldff1a8, field_0x7f0) == 0x7
 static_assert(__builtin_offsetof(UnkGameManagerSave_ldff1a8, field_0xd40) == 0xd40, "layout");
 
 // The load request (src/game/UnkScenarioLoadRequest.cpp) and its entries.
-struct UnkRequestListNode {
-    void* value;
-    UnkRequestListNode* next;
-};
-struct UnkRequestList : base::UnkVtableList<UnkRequestListNode> {
+struct UnkRequestList : base::UnkVtableList<UnkPtrListNode> {
     ~UnkRequestList() {
         vtable = reinterpret_cast<void**>(g_unk_7101aa9ac0 + 0x10);
         Clear();

@@ -3,34 +3,25 @@
 // applies the pending state, then updates the current state and applies what it asked for, at most ten
 // times, while marked busy. Each one's own unit.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "base/UnkUpdatedStateMachine.h"
 #include "game/CActorComponent.h"
 #include "game/CComponent.h"
 #include "base/UnkCountedArray.h"
 #include "game/UnkTU1176.h"
 #include "types.h"
 
-struct UnkSmState_A5_b62 {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10(s32 previous);  // entered
-    virtual void vf_0x18(s32 next);      // left
-    virtual void vf_0x20(f32 dt);        // updated
-    u64 field_0x8;
-    u32 id;
-};
-
 struct UnkSmMachine_A5_b62 {
     virtual void vf_0x0();
     virtual void vf_0x8();
     virtual void vf_0x10();
     virtual void vf_0x18();
-    virtual void vf_0x20(UnkSmState_A5_b62* previous, UnkSmState_A5_b62* next);
-    virtual void vf_0x28(UnkSmState_A5_b62* current, UnkSmState_A5_b62* next);
+    virtual void vf_0x20(base::UnkUpdatedState* previous, base::UnkUpdatedState* next);
+    virtual void vf_0x28(base::UnkUpdatedState* current, base::UnkUpdatedState* next);
 
     u64 field_0x8;
-    UnkSmState_A5_b62* current;
-    UnkSmState_A5_b62* previous;
-    base::UnkCountedArray<UnkSmState_A5_b62*, 16> states;
+    base::UnkUpdatedState* current;
+    base::UnkUpdatedState* previous;
+    base::UnkCountedArray<base::UnkUpdatedState*, 16> states;
     u32 pending;
     bool busy;
 };
@@ -41,17 +32,17 @@ struct UnkSmOwner_A5_b62 {
     UnkSmMachine_A5_b62 machine;
 };
 
-static inline bool FindState_A5_b62(UnkSmMachine_A5_b62* self, u32 id, UnkSmState_A5_b62*& out) {
+static inline bool FindState_A5_b62(UnkSmMachine_A5_b62* self, u32 id, base::UnkUpdatedState*& out) {
     out = base::FindState(self->states, id);
     return out != nullptr;
 }
 
 // Switches to state `id` (the b59 "apply pending" body) and clears the pending id.
 template <u32 None>
-static inline void SwitchState_A5_b62(UnkSmMachine_A5_b62* self, u32 id, UnkSmState_A5_b62* current) {
+static inline void SwitchState_A5_b62(UnkSmMachine_A5_b62* self, u32 id, base::UnkUpdatedState* current) {
     if (!current || current->id != id) {
-        UnkSmState_A5_b62* found;
-        UnkSmState_A5_b62* next;
+        base::UnkUpdatedState* found;
+        base::UnkUpdatedState* next;
         u32 enter;
         if (FindState_A5_b62(self, id, found)) {
             next = found;
@@ -69,7 +60,7 @@ static inline void SwitchState_A5_b62(UnkSmMachine_A5_b62* self, u32 id, UnkSmSt
         self->previous = self->current;
         self->current = found;
         if (enter) {
-            typedef void (*EnteredFn)(UnkSmState_A5_b62*, s32);
+            typedef void (*EnteredFn)(base::UnkUpdatedState*, s32);
             s32 previous_id = self->previous ? self->previous->id : None;
             EnteredFn entered = (*reinterpret_cast<EnteredFn**>(found))[2];
             entered(next, previous_id);
@@ -94,7 +85,7 @@ __attribute__((always_inline)) static inline void Update_A5_b62(UnkSmMachine_A5_
     if (self->pending != None)
         Apply_A5_b62<Last, None>(self);
     u32 i = 0;
-    while (UnkSmState_A5_b62* current = self->current) {
+    while (base::UnkUpdatedState* current = self->current) {
         current->vf_0x20(dt);
         if (self->pending == None)
             break;
@@ -123,12 +114,12 @@ UNK_SM_UPDATE_AFTER_A5_B62(7100886c10, 0x208, 4, 5)
 // The same update with a pointer argument for the states (two more units).
 template <u32 Last, u32 None, class Arg>
 static inline void UpdateWith_A5_b62(UnkSmMachine_A5_b62* self, Arg arg) {
-    typedef void (*UpdatedFn)(UnkSmState_A5_b62*, Arg);
+    typedef void (*UpdatedFn)(base::UnkUpdatedState*, Arg);
     self->busy = true;
     if (self->pending != None)
         Apply_A5_b62<Last, None>(self);
     u32 i = 0;
-    while (UnkSmState_A5_b62* current = self->current) {
+    while (base::UnkUpdatedState* current = self->current) {
         (*reinterpret_cast<UpdatedFn**>(current))[4](current, arg);
         if (self->pending == None)
             break;

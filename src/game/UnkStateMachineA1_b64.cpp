@@ -4,6 +4,7 @@
 // template of src/game/UnkStateMachineSet_b60.cpp). A machine far into its owner (+0x14978) reads its states
 // array from the owner (UnkSmStatesAt_A1_b64), as the original does.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "base/UnkUpdatedStateMachine.h"
 #include "base/math/CVector.h"
 #include "game/CAbility.h"
 #include "game/CAbilityMultiLockon.h"
@@ -40,28 +41,18 @@
 #include "game/UnkTimelineComponent.h"
 #include "game/UnkAimTunable.h"
 
-struct UnkSmState_A1_b64 {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10(s32 previous);  // entered
-    virtual void vf_0x18(s32 next);      // left
-    virtual void vf_0x20(f32 dt);        // updated
-    u64 field_0x8;
-    u32 id;
-};
-
 struct UnkSmMachine_A1_b64 {
     virtual void vf_0x0();
     virtual void vf_0x8();
     virtual void vf_0x10();
     virtual void vf_0x18();
-    virtual void vf_0x20(UnkSmState_A1_b64* previous, UnkSmState_A1_b64* next);
-    virtual void vf_0x28(UnkSmState_A1_b64* current, UnkSmState_A1_b64* next);
+    virtual void vf_0x20(base::UnkUpdatedState* previous, base::UnkUpdatedState* next);
+    virtual void vf_0x28(base::UnkUpdatedState* current, base::UnkUpdatedState* next);
 
     u64 field_0x8;
-    UnkSmState_A1_b64* current;
-    UnkSmState_A1_b64* previous;
-    base::UnkCountedArray<UnkSmState_A1_b64*, 16> states;
+    base::UnkUpdatedState* current;
+    base::UnkUpdatedState* previous;
+    base::UnkCountedArray<base::UnkUpdatedState*, 16> states;
     u32 pending;
     bool busy;
 };
@@ -79,9 +70,9 @@ struct UnkSmStatesAt_A1_b64 {
 };
 
 static inline bool FindState_A1_b64(UnkSmMachine_A1_b64* self, UnkSmStatesAt_A1_b64 states,
-                                    u32 id, UnkSmState_A1_b64*& out) {
+                                    u32 id, base::UnkUpdatedState*& out) {
     u8* storage = states.offset ? reinterpret_cast<u8*>(states.owner + states.offset) : self->states.storage;
-    UnkSmState_A1_b64** slot;
+    base::UnkUpdatedState** slot;
     out = base::FindStateSlot(storage, self->states.count, id, slot) ? *slot : nullptr;
     return out != nullptr;
 }
@@ -89,10 +80,10 @@ static inline bool FindState_A1_b64(UnkSmMachine_A1_b64* self, UnkSmStatesAt_A1_
 // Switches to state `id` (the b59 "apply pending" body) and clears the pending id.
 template <u32 None>
 static inline void SwitchState_A1_b64(UnkSmMachine_A1_b64* self, UnkSmStatesAt_A1_b64 states, u32 id,
-                                      UnkSmState_A1_b64* current) {
+                                      base::UnkUpdatedState* current) {
     if (!current || current->id != id) {
-        UnkSmState_A1_b64* found;
-        UnkSmState_A1_b64* next;
+        base::UnkUpdatedState* found;
+        base::UnkUpdatedState* next;
         u32 enter;
         if (FindState_A1_b64(self, states, id, found)) {
             next = found;
@@ -110,7 +101,7 @@ static inline void SwitchState_A1_b64(UnkSmMachine_A1_b64* self, UnkSmStatesAt_A
         self->previous = self->current;
         self->current = found;
         if (enter) {
-            typedef void (*EnteredFn)(UnkSmState_A1_b64*, s32);
+            typedef void (*EnteredFn)(base::UnkUpdatedState*, s32);
             s32 previous_id = self->previous ? self->previous->id : None;
             EnteredFn entered = (*reinterpret_cast<EnteredFn**>(found))[2];
             entered(next, previous_id);
@@ -136,7 +127,7 @@ static inline void Update_A1_b64(UnkSmMachine_A1_b64* self, f32 dt,
     if (self->pending != None)
         Apply_A1_b64<Last, None>(self, states);
     u32 i = 0;
-    while (UnkSmState_A1_b64* current = self->current) {
+    while (base::UnkUpdatedState* current = self->current) {
         current->vf_0x20(dt);
         if (self->pending == None)
             break;
@@ -171,7 +162,7 @@ struct UnkSmCannon_A1_b64 {
 
 bool fn_71003fc0a8(UnkSmCannon_A1_b64* self, u32 value) {
     self->field_0x146cc = value;
-    UnkSmState_A1_b64* current = self->machine.current;
+    base::UnkUpdatedState* current = self->machine.current;
     if (!current)
         return false;
     u32 id = current->id;
@@ -395,7 +386,7 @@ void fn_710033dcdc(UnkSmBooster_A1_b64* self) {
         fn_7100d7c828(reinterpret_cast<UnkActor*>(actor),
                       actor->field_0x1f8->flag ? &g_unk_7101648ff8 : &g_unk_7101649000, false);
     UnkSmFlagged_A1_b64* mover = actor ? actor->mover : nullptr;
-    UnkSmState_A1_b64* current = self->machine.current;
+    base::UnkUpdatedState* current = self->machine.current;
     u32 id = current ? current->id : 4;
     if (!mover) {
         if (id == 3)
@@ -462,7 +453,7 @@ struct UnkSmMsg_A1_b64 {
 
 bool fn_71003fcdc0(UnkSmOwner_A1_b64<0x14978>* self, UnkSmMsg_A1_b64* msg) {
     if (msg->kind == 1) {
-        if (UnkSmState_A1_b64* current = self->machine.current) {
+        if (base::UnkUpdatedState* current = self->machine.current) {
             char* owner = reinterpret_cast<char*>(self);
             // the states' address comes from the owner's base, not from the machine's address (self + 0x14978)
             asm("" : "+r"(owner));
@@ -517,7 +508,7 @@ struct UnkSmGrabMsg_A1_b64 {
 bool fn_7100432918(UnkSmGrab_A1_b64<0x88>* self, UnkSmGrabMsg_A1_b64* msg) {
     if (msg->info->hash != 0xf4061ff25a2163d6 || msg->kind != 1)
         return true;
-    UnkSmState_A1_b64* current = self->machine.current;
+    base::UnkUpdatedState* current = self->machine.current;
     if (!current)
         return true;
     switch (current->id) {
@@ -536,7 +527,7 @@ bool fn_7100432918(UnkSmGrab_A1_b64<0x88>* self, UnkSmGrabMsg_A1_b64* msg) {
 bool fn_7100432a98(UnkSmGrab_A1_b64<0x88>* self, UnkSmGrabMsg_A1_b64* msg) {
     if (msg->info->hash != 0xf4061ff25a2163d6 || msg->kind != 1)
         return true;
-    UnkSmState_A1_b64* current = self->machine.current;
+    base::UnkUpdatedState* current = self->machine.current;
     if (!current)
         return true;
     switch (current->id) {
@@ -574,7 +565,7 @@ static inline bool InTrack_A1_b64(const base::reflection::CClass* (*cls)()) {
 }
 
 void fn_7100432e7c(UnkSmGrab_A1_b64<0x88>* self) {
-    UnkSmState_A1_b64* current = self->machine.current;
+    base::UnkUpdatedState* current = self->machine.current;
     if (!current)
         return;
     switch (current->id) {
@@ -715,7 +706,7 @@ void fn_7100440f5c(UnkSmGrab_A1_b64<0x88>*);
 bool fn_7100440418(UnkSmGrab_A1_b64<0x88>* self, UnkSmGrabMsg_A1_b64* msg) {
     if (msg->info->hash != 0xf4061ff25a2163d6 || msg->kind != 1)
         return true;
-    UnkSmState_A1_b64* current = self->machine.current;
+    base::UnkUpdatedState* current = self->machine.current;
     if (!current)
         return true;
     switch (current->id) {
@@ -805,7 +796,7 @@ static inline void WarriorStep_A1_b64(UnkSmGrab_A1_b64<0x80>* self) {
 bool fn_71004892f0(UnkSmGrab_A1_b64<0x80>* self, UnkSmGrabMsg_A1_b64* msg) {
     if (msg->info->hash != 0xf4061ff25a2163d6 || msg->kind != 1)
         return true;
-    UnkSmState_A1_b64* current = self->machine.current;
+    base::UnkUpdatedState* current = self->machine.current;
     if (!current)
         return true;
     switch (current->id) {
@@ -843,7 +834,7 @@ bool fn_71004892f0(UnkSmGrab_A1_b64<0x80>* self, UnkSmGrabMsg_A1_b64* msg) {
 bool fn_7100489130(UnkSmGrab_A1_b64<0x80>* self, UnkSmGrabMsg_A1_b64* msg) {
     if (msg->info->hash != 0xf4061ff25a2163d6 || msg->kind != 1)
         return true;
-    UnkSmState_A1_b64* current = self->machine.current;
+    base::UnkUpdatedState* current = self->machine.current;
     if (!current)
         return true;
     switch (current->id) {

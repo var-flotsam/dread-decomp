@@ -9,9 +9,9 @@
 #include "game/UnkSingleton2595_b0225.h"
 #include "game/UnkTU2595.h"
 #include "game/UnkTU2656.h"
+#include "game/UnkVec_710048a194.h"
 #include "game/sound/CMusicManager.h"
 #include "game/sound/CMusicManager/CTunableMusicManager.h"
-#include "types.h"
 #include "game/UnkMask.h"
 
 struct UnkSingleton2595_b49a6;
@@ -25,22 +25,15 @@ static inline UnkSingleton2595_b0225* Singleton2595() {
     return slot;
 }
 
-struct UnkVec_710048a194;
-
-struct UnkVec3_b0225 {
-    u64 xy;
-    u32 z;
-};
-
 // With the singleton's flag set, plays the effect at the origin and has the music manager change channel 4.
 void fn_7100f1435c() {
     if (!Singleton2595()->field_0x59)
         return;
     void* effects = g_unk_7101d47310->field_0x1040;
-    UnkVec3_b0225 origin;
+    UnkVec_710048a194 origin;
     origin.xy = 0;
     origin.z = 0;
-    fn_7101053850(effects, reinterpret_cast<UnkVec_710048a194*>(&origin), 1, 0.3f, 1.0f);
+    fn_7101053850(effects, &origin, 1, 0.3f, 1.0f);
     void* instance = g_unk_71726bc560;
     if (!instance) {
         instance = AllocateObject(0xf18, 0x3f);

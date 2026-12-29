@@ -7,19 +7,13 @@
 #include "game/CWeaponMovement.h"
 #include "game/UnkRenderManager.h"
 #include "game/UnkTU315.h"
+#include "game_s2/UnkRefObject.h"
 #include "types.h"
 
 using base::global::CStrId;
 
 extern void* g_unk_7101a755c8[];  // the states' base vtable
 struct UnkComponent_0x5b8_ac2e00;
-
-struct UnkGrappleRefObject_l81811c {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10();
-    s32 ref_count;
-};
 
 struct UnkGrappleSceneObject_l81811c {
     void** vtable;
@@ -64,8 +58,8 @@ struct UnkGrappleBeam_l81811c {
     u8 pad_0x8[0x480 - 0x8];
     UnkGrappleMachine_l81811c machine;  // 0x480
     u8 pad_0x4a8[0x548 - 0x4a8];
-    UnkGrappleRefObject_l81811c* shared;  // 0x548
-    UnkGrappleState_l81811c states[4];    // 0x550
+    UnkRefObject* shared;               // 0x548
+    UnkGrappleState_l81811c states[4];  // 0x550
     u8 pad_0x710[0x720 - 0x710];
     CStrId id_0x720;                              // 0x720
     CStrId id_0x728;                              // 0x728
@@ -103,7 +97,7 @@ void fn_710081811c(UnkGrappleBeam_l81811c* self) {
     self->id_0x720.Reset();
     for (int i = 3; i >= 0; --i)
         self->states[i].Destroy();
-    if (UnkGrappleRefObject_l81811c* shared = self->shared) {
+    if (UnkRefObject* shared = self->shared) {
         if (--shared->ref_count == 0)
             shared->vf_0x10();
     }

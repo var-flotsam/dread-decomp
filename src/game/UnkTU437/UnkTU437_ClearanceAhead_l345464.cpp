@@ -10,6 +10,7 @@
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/CCameraComponent.h"
+#include "game/UnkCollisionHit_l64b884.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTU2510.h"
 #include "game/UnkTU365.h"
@@ -25,47 +26,13 @@ using base::math::Vector3;
 extern void* g_unk_7101a23e70[];
 
 
-// A reference to a counted object, released when the count drops to zero.
-struct UnkHitRef_l345464 {
-    base::RefCounted* ptr;
-
-    UnkHitRef_l345464() : ptr(nullptr) {}
-    ~UnkHitRef_l345464() {
-        if (base::RefCounted* p = ptr) {
-            if (--p->ref_count == 0)
-                p->Delete();
-        }
-    }
-};
-
-struct UnkHitVec_l345464 {
-    f32 x, y, z;
-
-    UnkHitVec_l345464(f32 x_, f32 y_, f32 z_) : x(x_), y(y_), z(z_) {}
-};
-
-struct UnkCollisionHit_l345464 {
-    UnkHitRef_l345464 object;
-    UnkHitRef_l345464 field_0x8;
-    s32 id;
-    UnkHitVec_l345464 point;
-    UnkHitVec_l345464 field_0x20;
-    UnkHitVec_l345464 normal;
-    u32 field_0x38;
-    u32 flags;
-    u32 field_0x40;
-
-    UnkCollisionHit_l345464()
-        : id(-1), point(0.0f, 0.0f, 0.0f), field_0x20(0.0f, 0.0f, 0.0f), normal(0.0f, 0.0f, 0.0f), field_0x38(0),
-          flags(0), field_0x40(0) {}
-};
-static_assert(sizeof(UnkCollisionHit_l345464) == 0x48, "layout");
+static_assert(sizeof(UnkCollisionHit_l64b884) == 0x48, "layout");
 
 // The query's callback object. Its base: the closest hit so far and where the segment starts. The vtables (reached
 // through the GOT) are the callback's and its base's.
 struct UnkClearanceQueryBase_l345464 {
     void** vtable;
-    UnkCollisionHit_l345464 hit;
+    UnkCollisionHit_l64b884 hit;
     bool field_0x50;
     u32 field_0x54;
     CVector3D origin;

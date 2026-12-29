@@ -4,6 +4,7 @@
 // has no type) projected to 2D (fn_710007b430) at +0x0 of its object. Returns an empty result of kind 2.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/CVector.h"
+#include "game/UnkResult_0x18_gdo.h"
 #include "types.h"
 
 struct UnkValueSet_crn {
@@ -17,11 +18,6 @@ struct UnkValueSource_crn {
     UnkValueSet_crn* set;
     u8 unk_0x10[4];
     s32 kind;
-};
-
-struct UnkResult_0x18_crn {
-    u64 empty[2];
-    u64 kind_and_flag;
 };
 
 template <class T>
@@ -43,14 +39,14 @@ struct UnkCameraRailNodeOwner_crn {
     UnkCameraRailNode_crn* target;
 };
 
-UnkResult_0x18_crn fn_7100c07a1c(void* unused, UnkCameraRailNodeOwner_crn* owner, UnkValueSource_crn** source) {
+UnkResult_0x18_gdo fn_7100c07a1c(void* unused, UnkCameraRailNodeOwner_crn* owner, UnkValueSource_crn** source) {
     UnkCameraRailNode_crn* target = owner->target;
     UnkValueSource_crn* src = *source;
     CVector3D* v = PickArg_crn<CVector3D>(src);
     target->pos.x = v->x;
     target->pos.y = v->y;
     target->pos.z = v->z;
-    UnkResult_0x18_crn result = {};
+    UnkResult_0x18_gdo result = {};
     result.kind_and_flag = 0x100000002;
     return result;
 }
@@ -60,7 +56,7 @@ struct UnkCameraRailOwner2D_crn {
     base::math::CVector2D* target;
 };
 
-UnkResult_0x18_crn fn_7100c07668(void* unused, UnkCameraRailOwner2D_crn* owner, UnkValueSource_crn** source) {
+UnkResult_0x18_gdo fn_7100c07668(void* unused, UnkCameraRailOwner2D_crn* owner, UnkValueSource_crn** source) {
     base::math::CVector2D* target = owner->target;
     UnkValueSource_crn* src = *source;
     const base::math::CVector3D* v;
@@ -74,7 +70,7 @@ UnkResult_0x18_crn fn_7100c07668(void* unused, UnkCameraRailOwner2D_crn* owner, 
     f32 y = out.y;
     target->x = x;
     target->y = y;
-    UnkResult_0x18_crn result = {};
+    UnkResult_0x18_gdo result = {};
     result.kind_and_flag = 0x100000002;
     return result;
 }

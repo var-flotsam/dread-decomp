@@ -31,6 +31,7 @@
 #include "game/UnkTU2732.h"
 #include "game/UnkTU315.h"
 #include "game/UnkTUInit.h"
+#include "game_s2/UnkRefObject.h"
 #include "game_s2/WeakHandle.h"
 #include "game/UnkSubId_7100fc4b34.h"
 #include "game/UnkVolumeSetting_l199ac4.h"
@@ -320,22 +321,15 @@ void fn_7101198348(UnkEventSource_b0188* self) {
     reinterpret_cast<UnkEventSourceCount_b0188*>(self)->count = 0;
 }
 
-struct UnkCounted_b0188 {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10();
-    s32 ref_count;  // 0x8
-};
-
 struct UnkRefElem_b0188 {
-    UnkCounted_b0188* ref;
+    UnkRefObject* ref;
     UnkVolumeSetting_l199ac4 setting;
 
     UnkRefElem_b0188() : ref(nullptr) {}
     UnkRefElem_b0188(UnkRefElem_b0188&& o) : ref(nullptr) {
-        if (UnkCounted_b0188* p = o.ref) {
+        if (UnkRefObject* p = o.ref) {
             ++p->ref_count;
-            if (UnkCounted_b0188* old = ref)
+            if (UnkRefObject* old = ref)
                 if (--old->ref_count == 0)
                     old->vf_0x10();
             ref = p;
@@ -343,7 +337,7 @@ struct UnkRefElem_b0188 {
         setting = o.setting;
     }
     ~UnkRefElem_b0188() {
-        if (UnkCounted_b0188* p = ref)
+        if (UnkRefObject* p = ref)
             if (--p->ref_count == 0)
                 p->vf_0x10();
     }

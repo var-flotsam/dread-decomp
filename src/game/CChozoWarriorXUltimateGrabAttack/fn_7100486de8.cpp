@@ -2,6 +2,7 @@
 // (+0x80): registers its twelve states (each once, by id), binds each state's callbacks to the
 // attack, then switches to state 1 unless the machine is locked.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "base/StateMachine.h"
 #include "base/UnkCountedArray.h"
 #include "types.h"
 
@@ -44,11 +45,6 @@ void fn_710048c674();
 
 struct UnkUltGrabMachine_486de8;
 
-struct UnkUltGrabDelegate_486de8 {
-    void* object;
-    void (*function)();
-};
-
 struct UnkUltGrabState_486de8 {
     virtual void vf_0x0();
     virtual void vf_0x8();
@@ -58,9 +54,9 @@ struct UnkUltGrabState_486de8 {
     UnkUltGrabMachine_486de8* machine;
     u32 id;
     u8 pad_0x14[0x1c];
-    UnkUltGrabDelegate_486de8 on_enter;   // 0x30
-    UnkUltGrabDelegate_486de8 on_update;  // 0x40
-    UnkUltGrabDelegate_486de8 on_exit;    // 0x50
+    base::StateCallback on_enter;         // 0x30
+    base::StateCallback on_update;        // 0x40
+    base::StateCallback on_exit;          // 0x50
     u8 pad_0x60[0x10];
 };
 static_assert(sizeof(UnkUltGrabState_486de8) == 0x70, "layout");

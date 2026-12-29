@@ -2,6 +2,7 @@
 // constructor (fn_7100ac7224) it builds the state machine and its four states, three empty string ids, the
 // lightning slots sized from the beam's maximum length, and loads the lightning model (fn_7100817ffc).
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "base/StateMachine.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "game/CWeaponMovement.h"
@@ -21,11 +22,6 @@ struct UnkGrappleTunable_l817c94 {
     f32 max_length;  // 0x2c, fMaxLength
 };
 
-struct UnkGrappleDelegate_l817c94 {
-    void* object;
-    void (*function)();
-};
-
 struct UnkGrappleMachine_l817c94;
 
 struct UnkGrappleState_l817c94 {
@@ -36,9 +32,9 @@ struct UnkGrappleState_l817c94 {
     u64 field_0x20;
     u32 field_0x28;
     u32 field_0x2c;
-    UnkGrappleDelegate_l817c94 field_0x30;
-    UnkGrappleDelegate_l817c94 field_0x40;
-    UnkGrappleDelegate_l817c94 field_0x50;
+    base::StateCallback field_0x30;
+    base::StateCallback field_0x40;
+    base::StateCallback field_0x50;
     u64 field_0x60;
     u64 field_0x68;
 };

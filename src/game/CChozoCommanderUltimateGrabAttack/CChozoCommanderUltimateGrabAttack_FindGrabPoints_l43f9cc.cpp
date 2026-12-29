@@ -5,6 +5,7 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkNoArg.h"
 #include "base/global/CRntVector.h"
+#include "base/math/CVector.h"
 #include "base/math/Vector3.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
@@ -73,15 +74,10 @@ struct UnkGrabPoints_l43f9cc {
 static_assert(__builtin_offsetof(UnkGrabPoints_l43f9cc, forward) == 0x58, "layout");
 
 // A sweep over the navigation mesh's plane: its ends and the step from one to the other.
-struct UnkGrabSweepPoint_l43f9cc {
-    f32 x;
-    f32 y;
-};
-
 struct UnkGrabSweep_l43f9cc {
-    UnkGrabSweepPoint_l43f9cc from;
-    UnkGrabSweepPoint_l43f9cc to;
-    UnkGrabSweepPoint_l43f9cc step;
+    base::math::CVector2D from;
+    base::math::CVector2D to;
+    base::math::CVector2D step;
 
     // Straight down from `start`, `depth` long.
     UnkGrabSweep_l43f9cc(const Vector3& start, f32 depth)

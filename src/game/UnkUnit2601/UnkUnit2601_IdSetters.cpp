@@ -5,6 +5,7 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CStrId.h"
+#include "game/UnkResult_0x18_gdo.h"
 #include "types.h"
 
 using base::global::CFilePathStrId;
@@ -22,11 +23,6 @@ struct UnkValueSource_ids {
     UnkValueSet_ids* set;
     u8 unk_0x10[4];
     s32 kind;
-};
-
-struct UnkResult_0x18_ids {
-    u64 empty[2];
-    u64 kind_and_flag;
 };
 
 struct UnkIdOwner_ids {
@@ -57,8 +53,8 @@ static inline void AssignPath_ids(CFilePathStrId* self, const CFilePathStrId& ot
     }
 }
 
-static inline UnkResult_0x18_ids Done_ids() {
-    UnkResult_0x18_ids result = {};
+static inline UnkResult_0x18_gdo Done_ids() {
+    UnkResult_0x18_gdo result = {};
     result.kind_and_flag = 0x100000002;
     return result;
 }
@@ -76,7 +72,7 @@ static inline void SetPath_ids(char* target, CFilePathStrId path) {
     AssignPath_ids(&reinterpret_cast<UnkPathTarget_ids*>(target)->path, path);
 }
 
-static inline UnkResult_0x18_ids SetIdArg_ids(UnkIdOwner_ids* owner,
+static inline UnkResult_0x18_gdo SetIdArg_ids(UnkIdOwner_ids* owner,
                                               UnkValueSource_ids** source) {
     UnkValueSource_ids* src = *source;
     char* target = owner->target;
@@ -84,16 +80,16 @@ static inline UnkResult_0x18_ids SetIdArg_ids(UnkIdOwner_ids* owner,
     return Done_ids();
 }
 
-UnkResult_0x18_ids fn_7100f86550(void*, UnkIdOwner_ids* owner, UnkValueSource_ids** source) {
+UnkResult_0x18_gdo fn_7100f86550(void*, UnkIdOwner_ids* owner, UnkValueSource_ids** source) {
     return SetIdArg_ids(owner, source);
 }
-UnkResult_0x18_ids fn_7100f91054(void*, UnkIdOwner_ids* owner, UnkValueSource_ids** source) {
+UnkResult_0x18_gdo fn_7100f91054(void*, UnkIdOwner_ids* owner, UnkValueSource_ids** source) {
     return SetIdArg_ids(owner, source);
 }
-UnkResult_0x18_ids fn_7100fa00ac(void*, UnkIdOwner_ids* owner, UnkValueSource_ids** source) {
+UnkResult_0x18_gdo fn_7100fa00ac(void*, UnkIdOwner_ids* owner, UnkValueSource_ids** source) {
     return SetIdArg_ids(owner, source);
 }
-UnkResult_0x18_ids fn_7100f91198(void*, UnkIdOwner_ids* owner, UnkValueSource_ids** source) {
+UnkResult_0x18_gdo fn_7100f91198(void*, UnkIdOwner_ids* owner, UnkValueSource_ids** source) {
     UnkValueSource_ids* src = *source;
     char* target = owner->target;
     SetPath_ids(target, *PickArg_ids<CFilePathStrId>(src));

@@ -12,6 +12,7 @@
 #include "game/CEnemyMovement.h"
 #include "game/UnkActor.h"
 #include "game/UnkCollisionRecord.h"
+#include "game/UnkCoreXLink_A2_b73.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTU1501.h"
 #include "game/UnkTU2553.h"
@@ -41,12 +42,6 @@ struct UnkHypersparkParams_A2_b73 {
     u8 field_0x3d;
 };
 
-struct UnkHypersparkLink_A2_b73 {
-    u8 pad_0x0[0x8];
-    void* context;
-    void (*callback)();
-};
-
 struct UnkHypersparkStart_A2_b73 {
     u8 pad_0x0[0x8];
     UnkActor* owner;
@@ -56,7 +51,7 @@ struct UnkHypersparkStart_A2_b73 {
     u8 pad_0x69[3];
     f32 field_0x6c;
     u8 pad_0x70[0x8];
-    UnkHypersparkLink_A2_b73 link;  // 0x78
+    UnkCoreXLink_A2_b73 link;  // 0x78
     UnkWeakRef handle;          // 0x90
 };
 
@@ -88,7 +83,7 @@ void fn_710042ce00(UnkHypersparkStart_A2_b73* self) {
             (fn_71009e75e8(flagged) || fn_7100df5630(g_unk_7101d47310)))
             self->field_0x5c[12] = 1;
     }
-    UnkHypersparkLink_A2_b73* link = &self->link;
+    UnkCoreXLink_A2_b73* link = &self->link;
     link->context = self;
     link->callback = fn_710042e2dc;
     UnkWeakTarget* track = static_cast<UnkWeakTarget*>(self->owner->field_0x220);

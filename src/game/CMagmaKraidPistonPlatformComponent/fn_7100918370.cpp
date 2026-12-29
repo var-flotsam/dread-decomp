@@ -2,6 +2,7 @@
 // registering its four states once by id and binding their callbacks to the component, then asks for state 1
 // and enters it unless the machine is locked.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "base/StateMachine.h"
 #include "base/UnkCountedArray.h"
 #include "types.h"
 
@@ -13,19 +14,14 @@ void fn_71009198f8();
 
 struct UnkPistonMachine_l918370;
 
-struct UnkPistonDelegate_l918370 {
-    void* object;
-    void (*function)();
-};
-
 struct UnkPistonState_l918370 {
     void** vtable;
     UnkPistonMachine_l918370* machine;
     u32 id;
     u8 pad_0x14[0x30 - 0x14];
-    UnkPistonDelegate_l918370 field_0x30;
-    UnkPistonDelegate_l918370 field_0x40;
-    UnkPistonDelegate_l918370 field_0x50;
+    base::StateCallback field_0x30;
+    base::StateCallback field_0x40;
+    base::StateCallback field_0x50;
     u8 pad_0x60[0x70 - 0x60];
 
     void Enter(u32 previous_id) {

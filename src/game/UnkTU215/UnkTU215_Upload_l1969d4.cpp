@@ -1,6 +1,7 @@
 // Unit 215: refreshes the vertex data (corners, rectangles, colors) of the dirty quads and uploads
 // the three streams into the next of two buffers.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "base/math/CVector.h"
 #include "types.h"
 #include "base/math/Matrix44.h"
 #include "game/UnkMat4f.h"
@@ -13,11 +14,6 @@ extern base::math::Vector3 g_unk_7101a1e054;
 extern base::math::Vector3 g_unk_7101a1e060;
 extern base::math::Vector3 g_unk_7101a1e06c;
 
-struct UnkQuadPoint {
-    f32 x;
-    f32 y;
-};
-
 struct UnkQuadColor {
     f32 r;
     f32 g;
@@ -26,7 +22,7 @@ struct UnkQuadColor {
 };
 
 struct UnkQuadPoints_l1969d4 {
-    UnkQuadPoint points[4];
+    base::math::CVector2D points[4];
 };
 
 struct UnkQuadColors {

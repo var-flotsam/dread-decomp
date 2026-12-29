@@ -1,6 +1,7 @@
 // Unit 2595 (tools/tu_map.py): fn_7100f13cd4 sets up the object's state machine, registering each of its
 // three states once by id and binding their callbacks to the object.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "base/StateMachine.h"
 #include "types.h"
 
 struct UnkEffectUser2595_b49a6;
@@ -16,19 +17,14 @@ void fn_7100f14994();
 
 struct UnkMachine_lf13cd4;
 
-struct UnkDelegate_lf13cd4 {
-    void* object;
-    void (*function)();
-};
-
 struct UnkState_lf13cd4 {
     void** vtable;
     UnkMachine_lf13cd4* machine;
     u32 id;
     u8 pad_0x14[0x30 - 0x14];
-    UnkDelegate_lf13cd4 field_0x30;
-    UnkDelegate_lf13cd4 field_0x40;
-    UnkDelegate_lf13cd4 field_0x50;
+    base::StateCallback field_0x30;
+    base::StateCallback field_0x40;
+    base::StateCallback field_0x50;
     u8 pad_0x60[0x70 - 0x60];
 };
 static_assert(sizeof(UnkState_lf13cd4) == 0x70, "layout");

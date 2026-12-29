@@ -16,6 +16,7 @@
 #include "game/UnkGameManager.h"
 #include "game/UnkSubAreaGuiCache.h"
 #include "game/UnkTU341.h"
+#include "game_s2/UnkRefObject.h"
 #include "types.h"
 
 using base::global::CStrId;
@@ -42,14 +43,6 @@ struct UnkActorWithDef_b43a3;
 bool fn_710119dd94(UnkActorTable_b43a3* self, UnkActorWithDef_b43a3* actor);
 struct UnkResetHolder_b47a3;
 void fn_7100d8bb70(UnkResetHolder_b47a3* self);
-
-// An object released through its reference count (vtable +0x10 when it drops to zero).
-struct UnkRefCounted_lde70a8 {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10();
-    u32 ref_count;  // 0x8
-};
 
 struct UnkActorDef_lde70a8 : base::reflection::ReflectedObject {
     u8 pad_0x8[0x58];
@@ -96,7 +89,7 @@ typedef base::UnkLinkedList<UnkActorListNode_lde70a8> UnkActorList_lde70a8;
 
 struct UnkGameManagerActors_lde70a8 {
     u8 pad_0x0[0x7e8];
-    UnkRefCounted_lde70a8* field_0x7e8;
+    UnkRefObject* field_0x7e8;
     u8 pad_0x7f0[0x1e08];
     UnkActorMap_lde70a8 actors;        // 0x25f8
     UnkActorMap_lde70a8 field_0x2640;  // 0x2640
@@ -187,7 +180,7 @@ static inline void ClearMap(UnkActorMap_lde70a8& map) {
 // CLEANUP(steering): padding: the unit's unwritten 104 bytes of statics between the array's guard and the array
 void fn_7100de70a8(UnkGameManager* manager) {
     auto* self = reinterpret_cast<UnkGameManagerActors_lde70a8*>(manager);
-    if (UnkRefCounted_lde70a8* object = self->field_0x7e8) {
+    if (UnkRefObject* object = self->field_0x7e8) {
         if (--object->ref_count == 0)
             object->vf_0x10();
         self->field_0x7e8 = nullptr;
