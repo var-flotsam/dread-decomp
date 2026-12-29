@@ -9,7 +9,7 @@
 #include "base/global/timeline/CEvent.h"
 #include "base/snd/CSoundSystem.h"
 #include "game/UnkPlayingHandle_ovb0074.h"
-#include "game/UnkStreamRequestPath.h"
+#include "game/UnkStreamPath.h"
 #include "game/UnkTU101.h"
 #include "game/UnkTU23.h"
 #include "game/media/CMediaStream.h"
@@ -36,7 +36,7 @@ struct UnkStreamName_l21b09c {
 // What the sound system plays (the shape of UnkSoundDesc_ovb0074).
 struct UnkStreamDesc_l21b09c {
     s32 group;
-    UnkStreamRequestPath path;   // 0x8
+    UnkStreamPath path;          // 0x8
     UnkStreamName_l21b09c name;  // 0x10
     s32 direction;               // 0x18
     u32 field_0x1c;

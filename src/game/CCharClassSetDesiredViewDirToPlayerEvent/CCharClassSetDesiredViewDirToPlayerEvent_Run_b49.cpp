@@ -7,7 +7,7 @@
 #include "base/math/CVector.h"
 #include "game/CEnemyMovement.h"
 #include "game/UnkActor.h"
-#include "game/UnkSinkStateParams.h"
+#include "game/UnkParams_7101a24b80.h"
 #include "game/behaviortree/CSwitchBetweenAIModesAction.h"
 #include "types.h"
 
@@ -40,7 +40,7 @@ void fn_7100bd305c(void* self, UnkViewDirContext* context) {
     if (!(dir + 0.001f >= 0.0f && dir - 0.001f <= 0.0f))
         component->desired_dir = {dir, 0.0f, 0.0f};
     if (UnkEffectSink* sink = static_cast<UnkEffectSink*>(context->actor->field_0x218)) {
-        UnkSinkStateParams params;
+        UnkParams_7101a24b80 params;
         params.vtable = g_unk_7101a24b80 + 2;
         params.field_0x8.has = false;
         params.field_0x10.has = false;

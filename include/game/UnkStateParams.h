@@ -6,7 +6,7 @@
 #include "game/CAbilityGhostAura.h"
 #include "types.h"
 
-// CSamusMovementState::CParams (vtable g_unk_7101a22cb8), given the vtable of the state it asks for.
+// CSamusMovementState::CParams (vtable g_unk_7101a22cb8), then the vtable of the class built on it.
 struct UnkStateParams {
     // A 64-bit word at a 4-byte aligned offset.
     typedef u64 U64Align4 __attribute__((aligned(4)));

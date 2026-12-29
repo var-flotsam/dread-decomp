@@ -10,7 +10,7 @@
 #include "game/CVulkranAttackManager/CTunableVulkranAttackManager.h"
 #include "game/UnkActor.h"
 #include "game/UnkManager_71726af468.h"
-#include "game/UnkSinkStateParams.h"
+#include "game/UnkParams_7101a24b80.h"
 #include "game/behaviortree/CSwitchBetweenAIModesAction.h"
 #include "game/behaviortree/CVulkranChaseAction.h"
 #include "game_s2/UnkParams.h"
@@ -177,7 +177,7 @@ bool fn_71006d78e0(UnkVulkranChaseAction* self) {
         query.Set(back);
         fn_71006f4b0c(navigation, &query, 1);
         if (UnkEffectSink* sink = static_cast<UnkEffectSink*>(self->owner->field_0x218)) {
-            UnkSinkStateParams params;
+            UnkParams_7101a24b80 params;
             params.vtable = g_unk_7101a24b80 + 2;
             params.field_0x8.has = false;
             params.field_0x10.has = false;

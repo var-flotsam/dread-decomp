@@ -1,7 +1,7 @@
 #pragma once
 
-// base::CallbackState (base/StateMachine.h) as plain members: component constructors fill arrays of them field by
-// field, each storing its own table in `vtable`.
+// base::CallbackState (base/StateMachine.h) as plain members: constructors fill arrays of them field by field, each
+// storing its own table in `vtable`.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/StateMachine.h"
 #include "types.h"

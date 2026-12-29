@@ -5,8 +5,8 @@
 #include "game/UnkTUProperty.h"
 #include "types.h"
 
-// An entry of a component blackboard's value array, found by its property's name; the name reads as an id and as
-// the property's storage of one.
+// A value of a component's PropertyBlackboardIds (base/reflection/PropertyBlackboardIds.h), found by the
+// property's name. It reads as an id and as the property's storage of one.
 struct UnkPropertyValue {
     union {
         base::global::CStrId id;

@@ -4,7 +4,7 @@
 #include "base/global/CRntString.h"
 #include "types.h"
 
-// A string moved by its move constructor (fn_710007eab4). It has no destructor: its owner destroys it.
+// A string moved by its move constructor (fn_710007eab4). It has no destructor.
 struct UnkMoveBuiltString {
     u8 data[0x30];
 

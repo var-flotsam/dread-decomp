@@ -12,7 +12,7 @@
 #include "base/global/StringPool.h"
 #include "base/reflection.h"
 #include "base/snd/CSoundSystem.h"
-#include "game/UnkStreamRequestPath.h"
+#include "game/UnkStreamPath.h"
 #include "game/UnkTU23.h"
 #include "types.h"
 
@@ -23,7 +23,7 @@ using UnkPathMember_ovb0138 = base::UnkStrIdMemberOf<g_file_path_pool>;
 // What the sound system plays, kept in a static here; its destructor is out of line.
 struct UnkEnvStreamDesc_d8db30 {
     s32 group;
-    UnkStreamRequestPath path;                   // 0x8
+    UnkStreamPath path;                          // 0x8
     UnkRumbleStrId_ovb0083<g_string_pool> name;  // 0x10
     s32 direction;                               // 0x18
     u32 field_0x1c;

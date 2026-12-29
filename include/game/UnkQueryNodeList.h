@@ -5,7 +5,7 @@
 #include "game/CAttack.h"
 #include "game/UnkQueryNode_l696088.h"
 
-// The list an attack query fills: its nodes are freed through the allocator.
+// The list at +0x28 of the query fn_71002c6f80 builds: its nodes are freed through the allocator.
 struct UnkQueryNodeList : base::UnkVtableList<void> {  // vtable g_unk_7101a21540
     ~UnkQueryNodeList() {
         vtable = g_unk_7101a21540 + 0x10;

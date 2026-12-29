@@ -16,7 +16,7 @@
 #include "game/CEnemyMovement.h"
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkEnemyMovement_9a50.h"
-#include "game/UnkSinkStateParams.h"
+#include "game/UnkParams_7101a24b80.h"
 #include "game/UnkTU1442.h"
 #include "game/UnkTU1444.h"
 #include "game/UnkTU54.h"
@@ -314,7 +314,7 @@ void fn_7100979854(void* self, void* xform, const u32* changed);
 
 void fn_71010c7de4(UnkEnemyMovement_7de4* self, void* xform, const u32* changed) {
     fn_7100979854(self, xform, changed);
-    UnkSinkStateParams params;
+    UnkParams_7101a24b80 params;
     params.vtable = g_unk_7101a24b80 + 2;
     params.field_0x8.has = false;
     params.field_0x10.has = false;
