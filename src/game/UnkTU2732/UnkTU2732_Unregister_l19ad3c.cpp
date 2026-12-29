@@ -4,18 +4,14 @@
 #include "base/global/CRntString.h"
 #include "base/global/CRntVector.h"
 #include "game/CInputComponent.h"
+#include "game/UnkPtrListNode.h"
 #include "game/UnkTU2732.h"
 #include "types.h"
 #include "base/UnkVtableList.h"
 
-struct UnkItemNode_l19ad3c {
-    void* value;
-    UnkItemNode_l19ad3c* next;
-};
-
-struct UnkItemList_l19ad3c : base::UnkVtableList<UnkItemNode_l19ad3c> {
+struct UnkItemList_l19ad3c : base::UnkVtableList<UnkPtrListNode> {
     bool Contains(void* object) const {
-        for (UnkItemNode_l19ad3c* node = head; node; node = node->next) {
+        for (UnkPtrListNode* node = head; node; node = node->next) {
             if (node->value == object)
                 return true;
         }
@@ -25,17 +21,17 @@ struct UnkItemList_l19ad3c : base::UnkVtableList<UnkItemNode_l19ad3c> {
     void Remove(void* object) {
         if (!object)
             return;
-        UnkItemNode_l19ad3c* node = head;
+        UnkPtrListNode* node = head;
         for (; node; node = node->next) {
             if (node->value == object)
                 break;
         }
         if (!node)
             return;
-        UnkItemNode_l19ad3c* prev = nullptr;
-        UnkItemNode_l19ad3c* cur = head;
-        UnkItemNode_l19ad3c* next;
-        UnkItemNode_l19ad3c* last = nullptr;
+        UnkPtrListNode* prev = nullptr;
+        UnkPtrListNode* cur = head;
+        UnkPtrListNode* next;
+        UnkPtrListNode* last = nullptr;
         for (;;) {
             if (!cur)
                 return;

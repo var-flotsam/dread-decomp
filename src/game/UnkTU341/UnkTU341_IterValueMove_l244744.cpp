@@ -4,28 +4,21 @@
 #include "base/UnkCollectionIter.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
+#include "game_s2/UnkRefObject.h"
 #include "types.h"
 
 using base::global::CStrId;
 
-// A reference-counted object, destroyed through vf_0x10 when its last reference goes.
-struct UnkRefCounted_l244744 {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10();
-    u32 ref_count;
-};
-
 // Drops one reference, destroying the object when it was the last.
-inline void ReleaseRef_l244744(UnkRefCounted_l244744* object) {
-    u32& count = object->ref_count;
+inline void ReleaseRef_l244744(UnkRefObject* object) {
+    s32& count = object->ref_count;
     if (--count == 0)
         object->vf_0x10();
 }
 
 // A counted reference to one of those objects.
 struct UnkRef_l244744 {
-    UnkRefCounted_l244744* ptr;
+    UnkRefObject* ptr;
 
     ~UnkRef_l244744() {
         if (ptr)

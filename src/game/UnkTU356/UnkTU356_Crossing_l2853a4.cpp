@@ -13,45 +13,32 @@ struct UnkCrossing_l281a24;
 struct UnkNavMesh_l27d180;
 struct UnkUnit357Object;
 
-// A 2D point, copied component by component.
-struct UnkPoint_l2853a4 {
-    f32 x, y;
-
-    UnkPoint_l2853a4(f32 x_, f32 y_) : x(x_), y(y_) {}
-    UnkPoint_l2853a4(const UnkPoint_l2853a4& other) : x(other.x), y(other.y) {}
-    UnkPoint_l2853a4& operator=(const UnkPoint_l2853a4& other) {
-        x = other.x;
-        y = other.y;
-        return *this;
-    }
-};
-
-inline UnkPoint_l2853a4 operator+(const UnkPoint_l2853a4& a, const UnkPoint_l2853a4& b) {
-    return UnkPoint_l2853a4(a.x + b.x, a.y + b.y);
+static inline UnkPoint_l284cac operator+(const UnkPoint_l284cac& a, const UnkPoint_l284cac& b) {
+    return UnkPoint_l284cac(a.x + b.x, a.y + b.y);
 }
 
-inline UnkPoint_l2853a4 operator-(const UnkPoint_l2853a4& a, const UnkPoint_l2853a4& b) {
-    return UnkPoint_l2853a4(a.x - b.x, a.y - b.y);
+static inline UnkPoint_l284cac operator-(const UnkPoint_l284cac& a, const UnkPoint_l284cac& b) {
+    return UnkPoint_l284cac(a.x - b.x, a.y - b.y);
 }
 
-inline UnkPoint_l2853a4 operator*(f32 s, const UnkPoint_l2853a4& v) {
-    return UnkPoint_l2853a4(s * v.x, s * v.y);
+static inline UnkPoint_l284cac operator*(f32 s, const UnkPoint_l284cac& v) {
+    return UnkPoint_l284cac(s * v.x, s * v.y);
 }
 
-inline f32 Dot_l2853a4(const UnkPoint_l2853a4& a, const UnkPoint_l2853a4& b) {
+inline f32 Dot_l2853a4(const UnkPoint_l284cac& a, const UnkPoint_l284cac& b) {
     return a.x * b.x + a.y * b.y;
 }
 
 // A quarter turn to the left.
-inline UnkPoint_l2853a4 Perp_l2853a4(const UnkPoint_l2853a4& v) {
-    return UnkPoint_l2853a4(-v.y, v.x);
+inline UnkPoint_l284cac Perp_l2853a4(const UnkPoint_l284cac& v) {
+    return UnkPoint_l284cac(-v.y, v.x);
 }
 
 // The three spans of the side: before, at and after the crossing.
 struct UnkSpans_l2853a4 {
-    UnkPoint_l2853a4 before_left, before_right;
-    UnkPoint_l2853a4 at_left, at_right;        // 0x10
-    UnkPoint_l2853a4 after_left, after_right;  // 0x20
+    UnkPoint_l284cac before_left, before_right;
+    UnkPoint_l284cac at_left, at_right;        // 0x10
+    UnkPoint_l284cac after_left, after_right;  // 0x20
     bool left_blocked;                         // 0x30
     bool right_blocked;
 };
@@ -64,7 +51,7 @@ struct UnkEdge_l2853a4 {
     u8 side;  // 0x4
     u8 pad_0x5[0x3];
     f32 length;                  // 0x8
-    UnkPoint_l2853a4 direction;  // 0xc
+    UnkPoint_l284cac direction;  // 0xc
 };
 
 inline u16 CellOf_l2853a4(const UnkNavPathNode* node) {
@@ -88,8 +75,8 @@ inline u8 After_l2853a4(u8 side, u8 count) {
     return count - 1 == side ? 0 : side + 1;
 }
 
-inline const UnkPoint_l2853a4& Vertex_l2853a4(UnkNavMesh* mesh, u16 index) {
-    return reinterpret_cast<const UnkPoint_l2853a4&>(*CNavMesh_GetVertex(mesh, index));
+inline const UnkPoint_l284cac& Vertex_l2853a4(UnkNavMesh* mesh, u16 index) {
+    return reinterpret_cast<const UnkPoint_l284cac&>(*CNavMesh_GetVertex(mesh, index));
 }
 
 inline UnkNavMeshSidePair VerticesOf_l2853a4(UnkNavMeshCell* cell, u8&& side) {
@@ -106,9 +93,9 @@ inline f32 Clamp_l2853a4(f32 v, f32 low, f32 high) {
 
 // A side of a cell as a line: its two ends and its normal.
 struct UnkLine_l2853a4 {
-    UnkPoint_l2853a4 left;
-    UnkPoint_l2853a4 right;
-    UnkPoint_l2853a4 normal;
+    UnkPoint_l284cac left;
+    UnkPoint_l284cac right;
+    UnkPoint_l284cac normal;
 };
 
 void fn_71002853a4(UnkNavQueryState_b0202* self, UnkNavPathNode* node, UnkNavPathNode* next,
@@ -138,44 +125,44 @@ void fn_71002853a4(UnkNavQueryState_b0202* self, UnkNavPathNode* node, UnkNavPat
     const UnkEdge_l2853a4* other_before = EdgeOf_l2853a4(neighbour, Before_l2853a4(edge->side, neighbour->field_0x10));
     const UnkEdge_l2853a4* other_after = EdgeOf_l2853a4(neighbour, After_l2853a4(edge->side, neighbour->field_0x10));
 
-    UnkPoint_l2853a4 left_way(0.0f, 0.0f);
-    UnkPoint_l2853a4 right_way(0.0f, 0.0f);
+    UnkPoint_l284cac left_way(0.0f, 0.0f);
+    UnkPoint_l284cac right_way(0.0f, 0.0f);
     // Half of the agent's size along an edge: its width along a steep one, its height along a flat one.
     if (left_corner) {
-        const UnkPoint_l2853a4 dir_a = own_after->direction;
+        const UnkPoint_l284cac dir_a = own_after->direction;
         f32 half_a = size.y;
         if (dir_a.y < -0.70710677f || dir_a.y > 0.70710677f)
             half_a = size.x;
         half_a *= 0.5f;
-        const UnkPoint_l2853a4 dir_b = other_before->direction;
+        const UnkPoint_l284cac dir_b = other_before->direction;
         f32 half_b = size.y;
         if (dir_b.y < -0.70710677f || dir_b.y > 0.70710677f)
             half_b = size.x;
         half_b *= 0.5f;
-        const UnkPoint_l2853a4 way = half_b * Perp_l2853a4(dir_b) + half_a * Perp_l2853a4(dir_a);
-        left_way = UnkPoint_l2853a4(Clamp_l2853a4(way.x, size.x * -0.5f, size.x * 0.5f),
+        const UnkPoint_l284cac way = half_b * Perp_l2853a4(dir_b) + half_a * Perp_l2853a4(dir_a);
+        left_way = UnkPoint_l284cac(Clamp_l2853a4(way.x, size.x * -0.5f, size.x * 0.5f),
                                   Clamp_l2853a4(way.y, size.y * -0.5f, size.y * 0.5f));
     }
     if (right_corner) {
-        const UnkPoint_l2853a4 dir_a = own_before->direction;
+        const UnkPoint_l284cac dir_a = own_before->direction;
         f32 half_a = size.y;
         if (dir_a.y < -0.70710677f || dir_a.y > 0.70710677f)
             half_a = size.x;
         half_a *= 0.5f;
-        const UnkPoint_l2853a4 dir_b = other_after->direction;
+        const UnkPoint_l284cac dir_b = other_after->direction;
         f32 half_b = size.y;
         if (dir_b.y < -0.70710677f || dir_b.y > 0.70710677f)
             half_b = size.x;
         half_b *= 0.5f;
-        const UnkPoint_l2853a4 way = half_b * Perp_l2853a4(dir_b) + half_a * Perp_l2853a4(dir_a);
-        right_way = UnkPoint_l2853a4(Clamp_l2853a4(way.x, size.x * -0.5f, size.x * 0.5f),
+        const UnkPoint_l284cac way = half_b * Perp_l2853a4(dir_b) + half_a * Perp_l2853a4(dir_a);
+        right_way = UnkPoint_l284cac(Clamp_l2853a4(way.x, size.x * -0.5f, size.x * 0.5f),
                                   Clamp_l2853a4(way.y, size.y * -0.5f, size.y * 0.5f));
     }
 
     // Draw the side in at the corners.
-    const UnkPoint_l2853a4 moved_left = left_way + spans->before_left;
-    const UnkPoint_l2853a4 moved_right = right_way + spans->before_right;
-    const UnkPoint_l2853a4 dir_m = edge->direction;
+    const UnkPoint_l284cac moved_left = left_way + spans->before_left;
+    const UnkPoint_l284cac moved_right = right_way + spans->before_right;
+    const UnkPoint_l284cac dir_m = edge->direction;
     f32 half_m = size.y;
     if (dir_m.y < -0.70710677f || dir_m.y > 0.70710677f)
         half_m = size.x;

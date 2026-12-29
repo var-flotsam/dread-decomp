@@ -14,6 +14,7 @@
 #include "game/UnkGameManagerDef.h"
 #include "game/UnkGameManagerIdTable.h"
 #include "game/UnkNamedKey_b0163.h"
+#include "game/UnkSoundRef_ovb0126.h"
 #include "game/UnkTU101.h"
 #include "game/UnkTU1176.h"
 #include "game/UnkTU1645.h"
@@ -46,12 +47,7 @@ using base::reflection::ReflectedObject;
 struct UnkWeakTarget;
 namespace base::snd { struct SoundSlot; }
 struct UnkEntitySoundComponent;
-struct UnkInterp_7100105d34;
 
-struct UnkSoundRef_b0163 {
-    UnkInterp_7100105d34* sound;
-    s64 serial;
-};
 struct UnkSoundOwner_b0163 {
     u8 pad_0x0[0x2b8];
     UnkEntitySoundComponent* field_0x2b8;
@@ -90,7 +86,7 @@ static inline s32 SetEntitySound_b0163(lua_State* L) {
     new (&slot.path) CFilePathStrId(sound_name, true);
     handle = CAudioComponent_FindSoundHandleByPath(component, &slot.path);
     slot.path.~CFilePathStrId();
-    UnkSoundRef_b0163* ref = reinterpret_cast<UnkSoundRef_b0163*>(handle.ref);
+    UnkSoundRef_ovb0126* ref = reinterpret_cast<UnkSoundRef_ovb0126*>(handle.ref);
     if (ref && handle.serial != -1 && ref->serial == handle.serial && ref->sound) {
         if (kVolume)
             fn_7100105d34(ref->sound, value, false, 0.2f);

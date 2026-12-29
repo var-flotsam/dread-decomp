@@ -19,6 +19,7 @@
 #include "base/reflection/UnkReflCast.h"
 #include "game/CCharacterMovement.h"
 #include "game/UnkActor.h"
+#include "game/UnkBoundFunction.h"
 #include "game/UnkNavMeshHit.h"
 #include "game/UnkPolygonEdgeQuery.h"
 #include "game/UnkReachPath_l106af8.h"
@@ -65,22 +66,13 @@ struct UnkReachCallable_l106af8 {
 };
 static_assert(sizeof(UnkReachCallable_l106af8) == 0x58, "UnkReachCallable_l106af8 layout");
 
-struct UnkCallableBase_l106af8 {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10();
-    virtual void vf_0x18(UnkCallableBase_l106af8* dst);
-    virtual void Destroy();
-    virtual void DestroyDeallocate();
-};
-
 // A std::function made from the visitor, with its members spelled out.
 struct UnkReachFunction_l106af8 {
     alignas(16) u8 buffer[0x20];
-    UnkCallableBase_l106af8* callable;  // 0x20
+    UnkBoundCallableBase* callable;  // 0x20
 
     explicit UnkReachFunction_l106af8(UnkReachVisitor_l106af8 visitor) {
-        callable = reinterpret_cast<UnkCallableBase_l106af8*>(new UnkReachCallable_l106af8(visitor));
+        callable = reinterpret_cast<UnkBoundCallableBase*>(new UnkReachCallable_l106af8(visitor));
     }
     ~UnkReachFunction_l106af8() {
         if (reinterpret_cast<void*>(callable) == buffer)

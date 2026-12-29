@@ -4,6 +4,7 @@
 #include <nn/os.h>
 
 #include "game/UnkMutexLock.h"
+#include "game/media/UnkMedia324.h"
 #include "types.h"
 
 struct UnkMovieSmartPtrVector_b0217;
@@ -71,11 +72,6 @@ struct UnkMediaTrackVector_l21f2a8 {
     }
 };
 
-struct UnkMediaListener_l21f2a8 {
-    void* context;
-    void (*callback)(void* context, UnkMedia324_l21f2a8* media, u32 arg);
-};
-
 struct UnkMediaSource_l21f2a8 {
     u64 field_0x0;
     s32 kind;
@@ -93,8 +89,8 @@ struct UnkMedia324_l21f2a8 {
     char** sources;    // 0x6d0
     u32 source_count;  // 0x6d8
     u8 pad_0x6dc[0x44];
-    UnkMediaListener_l21f2a8* listeners;  // 0x720
-    u32 listener_count;                   // 0x728
+    UnkMediaListener324* listeners;  // 0x720
+    u32 listener_count;              // 0x728
     u8 pad_0x72c[0x214];
     nn::os::MutexType listener_lock;  // 0x940
     nn::os::MutexType lock;           // 0x960
@@ -109,8 +105,8 @@ static inline void SetState(UnkMedia324_l21f2a8* self, s32 state) {
     UnkMutexLock guard(&self->listener_lock);
     self->previous_state = self->state;
     self->state = state;
-    for (UnkMediaListener_l21f2a8* it = self->listeners, *end = it + self->listener_count; it != end; ++it)
-        it->callback(it->context, self, 0);
+    for (UnkMediaListener324* it = self->listeners, *end = it + self->listener_count; it != end; ++it)
+        it->callback(it->context, reinterpret_cast<UnkMedia324*>(self), 0);
 }
 
 static inline void AddTrack(UnkMedia324_l21f2a8* self, char* created) {

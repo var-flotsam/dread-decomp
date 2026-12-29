@@ -13,6 +13,7 @@
 #include "game/UnkTU259.h"
 #include "game/UnkTU324.h"
 #include "game/UnkTU330.h"
+#include "game/media/UnkMedia324.h"
 #include "game/msapi/res/CRenderRes.h"
 #include "types.h"
 
@@ -60,11 +61,6 @@ struct UnkMediaTrackList_l21eed0 {
     }
 };
 
-struct UnkMediaListener_l21eed0 {
-    void* context;
-    void (*callback)(void* context, UnkMedia324_l21eed0* media, u32 arg);
-};
-
 struct UnkMedia324_l21eed0 {
     u8 pad_0x0[0x20];
     base::global::CStrId texture_name;  // 0x20
@@ -75,7 +71,7 @@ struct UnkMedia324_l21eed0 {
     UnkMediaTrackTable_l21eed0 track_table;  // 0x88
     u8 pad_0x6cc[4];
     UnkMediaTrackList_l21eed0 by_kind[2];    // 0x6d0
-    UnkMediaListener_l21eed0* listeners;     // 0x720
+    UnkMediaListener324* listeners;          // 0x720
     u32 listener_count;                      // 0x728
     u8 pad_0x72c[0x1c];
     u8 thread[0x1f8];                        // 0x748
@@ -100,8 +96,8 @@ static inline void SetState(UnkMedia324_l21eed0* self, s32 state) {
     fn_710006691c(&self->listener_lock);
     self->previous_state = self->state;
     self->state = state;
-    for (UnkMediaListener_l21eed0* it = self->listeners, *end = it + self->listener_count; it != end; ++it)
-        it->callback(it->context, self, 0);
+    for (UnkMediaListener324* it = self->listeners, *end = it + self->listener_count; it != end; ++it)
+        it->callback(it->context, reinterpret_cast<UnkMedia324*>(self), 0);
     fn_7100066920(&self->listener_lock);
 }
 
