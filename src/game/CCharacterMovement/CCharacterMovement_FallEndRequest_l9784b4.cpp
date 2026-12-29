@@ -6,15 +6,8 @@
 #include "base/reflection/UnkClassGetters.h"
 #include "game/ActionInsertRequest.h"
 #include "game/UnkAnimationComponent.h"
+#include "game/UnkTrackRecord_ovb0082.h"
 #include "types.h"
-
-// The track that fills the request in.
-struct UnkFallEndTrack_l9784b4 {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10();
-    virtual void vf_0x18(ActionInsertRequest* request);
-};
 
 struct UnkFallEndActor_l9784b4;
 
@@ -59,7 +52,7 @@ ActionInsertRequest fn_71009784b4(UnkCharacterMovement_l9784b4* self) {
     if (animation)
         fn_710117b08c(animation, &query);
     if (query.result) {
-        reinterpret_cast<UnkFallEndTrack_l9784b4*>(query.result)->vf_0x18(&request);
+        reinterpret_cast<UnkTrackRecord_ovb0082*>(query.result)->vf_0x18(&request);
     } else {
         UnkFallEndActor_l9784b4* actor = self->actor;
         if (actor->ai && actor->ai->namer)

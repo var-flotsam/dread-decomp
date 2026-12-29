@@ -15,6 +15,7 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
+#include "base/RefCounted.h"
 #include "base/UnkCollectionIter.h"
 #include "base/DeferredSet.h"
 #include "base/UnkDestructors.h"
@@ -277,13 +278,6 @@ struct UnkLiquidOwned_ovb0075 {
     virtual void Release();  // 0x10
 };
 
-struct UnkLiquidShared_ovb0075 {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void Release();  // 0x10
-    s32 ref_count;           // 0x8
-};
-
 struct UnkLiquidPoolDtor_ovb0075 {
     void** vtable;
     u8 pad_0x8[0xbe0];
@@ -294,7 +288,7 @@ struct UnkLiquidPoolDtor_ovb0075 {
     u8 pad_0xc08[0x10];
     UnkLiquidPath_ovb0075 paths[5];  // 0xc18
     u8 pad_0xc40[0x48];
-    UnkLiquidShared_ovb0075* shared;  // 0xc88
+    base::RefCounted* shared;         // 0xc88
 };
 static_assert(__builtin_offsetof(UnkLiquidPoolDtor_ovb0075, shared) == 0xc88, "layout");
 
@@ -304,9 +298,9 @@ void CCharClassLiquidPoolComponent_Destroy(UnkLiquidPoolDtor_ovb0075* self) {
         self->owned->Release();
         self->owned = nullptr;
     }
-    if (UnkLiquidShared_ovb0075* shared = self->shared) {
+    if (base::RefCounted* shared = self->shared) {
         if (--shared->ref_count == 0)
-            shared->Release();
+            shared->Delete();
     }
     for (s32 i = 4; i >= 0; --i)
         self->paths[i].Reset();

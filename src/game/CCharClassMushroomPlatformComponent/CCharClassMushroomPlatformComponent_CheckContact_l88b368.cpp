@@ -9,6 +9,7 @@
 #include "game/ActionInsertRequest.h"
 #include "game/CCharacterMovement.h"
 #include "game/UnkActionSend.h"
+#include "game/UnkActor.h"
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkCollisionRecord.h"
 #include "game/UnkContactPoint_ov110.h"
@@ -69,16 +70,9 @@ struct UnkPlayer_l88b368 {
     UnkFlagged* movement;  // 0x200
 };
 
-struct UnkOwner_l88b368 {
-    u8 pad_0x0[0x220];
-    UnkAnimationComponent* animation;  // 0x220
-    u8 pad_0x228[0x2a0 - 0x228];
-    UnkCollisionContainer* collision;  // 0x2a0
-};
-
 struct UnkPlatform_l88b368 {
     u8 pad_0x0[0x30];
-    UnkOwner_l88b368* owner;  // 0x30
+    UnkActor* owner;  // 0x30
     u8 pad_0x38[0x208];
     u8 box[0x10];  // 0x240
     u8 pad_0x250[0x10];
@@ -110,8 +104,9 @@ void fn_710088b368(UnkPlatform_l88b368* self) {
     query.cls = fn_7100bf7308();
     query.result = nullptr;
     query.value = -1.0f;
-    fn_710117b08c(self->owner->animation, &query);
-    UnkAnimationComponent* animation = self->owner ? self->owner->animation : nullptr;
+    fn_710117b08c(static_cast<UnkAnimationComponent*>(self->owner->field_0x220), &query);
+    UnkAnimationComponent* animation =
+        self->owner ? static_cast<UnkAnimationComponent*>(self->owner->field_0x220) : nullptr;
 
     if (query.result) {
         if (!fn_710088b7dc(reinterpret_cast<UnkTimerSm_b60*>(self)))
@@ -128,7 +123,7 @@ void fn_710088b368(UnkPlatform_l88b368* self) {
         bool touching = PlayerTouches(self, contacts);
         UnkGameManagerSub_0x608* scenario = g_unk_7101d47310->field_0x608;
         if (void* tracker = scenario ? scenario->field_0x820 : nullptr) {
-            UnkCollisionContainer* collision = self->owner->collision;
+            UnkCollisionContainer* collision = self->owner->field_0x2a0;
             UnkCollisionObject* object = collision ? fn_71008640a4(collision, &g_unk_717272c198) : nullptr;
             if (object)
                 touching |= fn_7100d5bfbc(static_cast<UnkTree*>(tracker), 0x2000,

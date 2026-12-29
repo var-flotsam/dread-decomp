@@ -54,22 +54,14 @@ struct UnkPlayer;
 struct UnkDoorRegistry_b61;
 void fn_7100ddb9a4(UnkDoorRegistry_b61* self, UnkStartPointSelf* component);
 
-// A string id's entry as this reads it: the text at +0x10 and a use count at +0x44.
-struct UnkScenarioEntry {
-    u8 pad_0x0[0x10];
-    CRntString text;  // 0x10
-    u8 pad_0x40[0x4];
-    u32 uses;  // 0x44
-};
-
 struct UnkScenarioInfo {
     u8 pad_0x0[0x18];
-    UnkScenarioEntry* name;  // 0x18
+    base::global::StringPoolEntry* name;  // 0x18
 };
 
-static inline const CRntString* ScenarioName(UnkScenarioEntry* const& id) {
-    ++id->uses;
-    return &id->text;
+static inline const CRntString* ScenarioName(base::global::StringPoolEntry* const& id) {
+    ++id->reads;
+    return &id->string;
 }
 
 static inline CRntString Concat(const CRntString& a, const CRntString& b) {

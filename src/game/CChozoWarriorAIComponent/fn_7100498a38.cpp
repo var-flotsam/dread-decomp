@@ -3,6 +3,7 @@
 // one initialised from its own fixed offset into that component. Returns bit 0 of the first
 // step's result.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "base/reflection/CClass.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "reflected/CCharClassChozoWarriorAIComponent.h"
@@ -13,14 +14,9 @@ using base::reflection::CClass;
 
 typedef u64 u64_a4 __attribute__((aligned(4)));
 
-struct UnkComponent_498a38 {
-    void** vtable;
-    const CClass* vf_0x0() { return reinterpret_cast<const CClass* (*)(UnkComponent_498a38*)>(vtable[0])(this); }
-};
-
 struct UnkSelf_498a38 {
     u8 pad_0x0[0x10];
-    UnkComponent_498a38* field_0x10;
+    base::reflection::ReflectedObject* field_0x10;
     u8 pad_0x18[0x1600];
     u32 field_0x1618;
     u8 pad_0x161c[0x133b4];
@@ -48,9 +44,9 @@ static inline void Register(UnkSelf_498a38* self, u8* entry) {
 // `arg` (x1) reaches the base step untouched in the original (tools/forwarded_args.py).
 bool fn_7100498a38(UnkSelf_498a38* self, void* arg) {
     u32 result = fn_71003ac8f4(reinterpret_cast<UnkBossAIComponent*>(self), arg);
-    UnkComponent_498a38* object = self->field_0x10;
-    UnkComponent_498a38* component = nullptr;
-    if (object && fn_710009d50c(object->vf_0x0(), fn_7100496fbc()))
+    base::reflection::ReflectedObject* object = self->field_0x10;
+    base::reflection::ReflectedObject* component = nullptr;
+    if (object && fn_710009d50c(object->refl_GetDynamicClass(), fn_7100496fbc()))
         component = object;
     self->field_0x149d0 = reinterpret_cast<CCharClassChozoWarriorAIComponent*>(component);
     Register(self, self->field_0x14a30);

@@ -3,6 +3,7 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkReflStatics.h"
+#include "game/AnimTime.h"
 #include "game/CInventoryComponent.h"
 #include "game/UnkGameBlackboard.h"
 #include "game/UnkGameManager.h"
@@ -25,11 +26,6 @@ struct UnkUltGrabManagerOwner_l488990 {
 struct UnkUltGrabTarget_l488990 {
     u8 pad_0x0[0x220];
     void* character;  // 0x220
-};
-
-struct UnkUltGrabValue_l488990 {
-    u64 field_0x0;
-    f32 value;
 };
 
 struct UnkUltGrab_l488990 {
@@ -108,7 +104,7 @@ bool fn_7100488990(UnkEffect* effect, u32 id, f32 time) {
     void* owner_target = self->owner->character;
     void* player_target =
         reinterpret_cast<UnkUltGrabTarget_l488990*>(fn_7100dec788(g_unk_7101d47310))->character;
-    UnkUltGrabValue_l488990 param = {0, time != -1.0f ? time : 0.0f};
+    AnimTimeRef param = {kAnimTimeAbsolute, kAnimTimeFrames, time != -1.0f ? time : 0.0f};
 
     const u64 track = 0xf4061ff25a2163d6;
     base::reflection::UnkReflTypeIdArg mode;

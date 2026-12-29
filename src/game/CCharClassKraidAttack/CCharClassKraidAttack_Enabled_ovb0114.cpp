@@ -6,9 +6,9 @@
 #include "base/reflection/UnkReflTypedPtr.h"
 #include "game/CCharClassKraidAttack.h"
 #include "game/UnkTU85.h"
+#include "game/UnkTypedValue.h"
 #include "types.h"
 
-using base::reflection::CType;
 using base::reflection::UnkReflTypedPtr;
 
 struct UnkReflField;
@@ -47,17 +47,12 @@ struct UnkKraidAttackObject_ovb0114 {
     virtual UnkKraidAttackClass_ovb0114* GetClass();
 };
 
-struct UnkKraidAttackValue_ovb0114 {
-    const CType* type;
-    void* value;
-};
-
 static inline bool Get(UnkKraidAttackObject_ovb0114* obj, u64 key, bool* out) {
     UnkKraidAttackClass_ovb0114* cls = obj->GetClass();
     UnkReflTypedPtr typed;
     typed.type = reinterpret_cast<char*>(obj->GetClass());
     typed.ptr = obj;
-    UnkKraidAttackValue_ovb0114 value = {base::reflection::ValueType<bool>(), out};
+    UnkTypedValue value = {base::reflection::ValueType<bool>(), out};
     if (UnkKraidAttackField_ovb0114* field = cls->FindField(key)) {
         ReadReflectedFieldIntoTypedRef(reinterpret_cast<UnkReflField*>(field), reinterpret_cast<const UnkReflFieldObject*>(&typed),
                       reinterpret_cast<UnkReflValueArg*>(&value));

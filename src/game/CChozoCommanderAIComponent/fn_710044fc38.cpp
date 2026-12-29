@@ -2,27 +2,20 @@
 // component's actor class, then registers sixteen state blocks (each added to a list in the
 // component and initialised from the actor).
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "base/reflection/CClass.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "types.h"
 #include "game/UnkBossAIComponent.h"
 
-using base::reflection::CClass;
-
-struct UnkCmdActor {
-    void** vtable;
-    const CClass* vf_0x0() { return reinterpret_cast<const CClass* (*)(UnkCmdActor*)>(vtable[0])(this); }
-};
-
 struct __attribute__((packed)) UnkCmdComponent {
     u8 pad_0x0[0x10];
-    UnkCmdActor* field_0x10;
+    base::reflection::ReflectedObject* field_0x10;
     u8 pad_0x18[0x1600];
     u32 field_0x1618;
     void* field_0x161c[0x1000];
     u8 pad_after[0x1];
 };
-
 
 void fn_710043b630(void* state, char* actor);
 void fn_7100435160(void* state, char* actor);
@@ -63,9 +56,9 @@ static inline void RegisterState(UnkCmdComponent* self, u32 member_off,
 bool CChozoCommanderAIComponent_InitAttacksFromCharClass(UnkCmdComponent* self, void* arg) {
     // Read as a flag here, as a word by the other callers.
     bool result = reinterpret_cast<bool (*)(UnkBossAIComponent*, void*)>(fn_71003ac8f4)(reinterpret_cast<UnkBossAIComponent*>(self), arg);
-    UnkCmdActor* obj = self->field_0x10;
+    base::reflection::ReflectedObject* obj = self->field_0x10;
     char* actor = nullptr;
-    if (obj && fn_710009d50c(obj->vf_0x0(), fn_710044d0c0()))
+    if (obj && fn_710009d50c(obj->refl_GetDynamicClass(), fn_710044d0c0()))
         actor = reinterpret_cast<char*>(obj);
     reinterpret_cast<UnkCmdActorRef*>(self)->actor = actor;
     RegisterState(self, 0x149a8, fn_710043b630, 0x528);

@@ -5,6 +5,7 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../game_s2/UnkSpitSend.h"
 #include "base/global/CStrId.h"
+#include "game/AnimTime.h"
 #include "game/CAttackComponent.h"
 #include "types.h"
 
@@ -18,12 +19,6 @@ struct UnkActionActor_ovb0138 {
     void* animation;  // 0x220
     u8 pad_0x228[0x30];
     UnkActionTimeline* attack;  // 0x258
-};
-
-// The second descriptor of the request: a word and a value.
-struct UnkActionValue_ovb0138 {
-    u64 field_0x0;
-    f32 value;
 };
 
 struct UnkSetActionEvent_ovb0138 {
@@ -58,8 +53,9 @@ void CCharClassSetActionEvent_ApplyActionToActorByProbability(UnkSetActionEvent_
         base::reflection::UnkReflTypeIdArg mode;
         mode.id = flag;
         f32 v = (f32)self->value;
-        UnkActionValue_ovb0138 value;
-        value.field_0x0 = 0;
+        AnimTimeRef value;
+        value.origin = kAnimTimeAbsolute;
+        value.unit = kAnimTimeFrames;
         value.value = v;
         base::reflection::UnkReflTypeIdArg mask;
         mask.id = base::global::timeline::AllLayers().bits;

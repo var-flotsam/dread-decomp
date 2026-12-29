@@ -12,15 +12,6 @@
 using base::math::CVector3D;
 using base::reflection::CClass;
 
-struct UnkTargetPos {
-    u8 pad_0x0[0x44];
-    f32 field_0x44;
-    u8 pad_0x48[0xc];
-    f32 field_0x54;
-    u8 pad_0x58[0xc];
-    f32 field_0x64;
-};
-
 struct UnkArea {
     f32 min_x;
     f32 min_y;
@@ -55,7 +46,7 @@ struct UnkClamper {
 };
 
 UnkVec3Bits CChozoCommanderSentenceSphereMovementComponent_GetClampedTargetPosition(UnkClamper* self) {
-    UnkTargetPos* target = reinterpret_cast<UnkTargetPos*>(fn_7100d7c990(self->field_0x30));
+    UnkActor* target = fn_7100d7c990(self->field_0x30);
     UnkVec3Bits result = UnkVec3Bits::CopyBits(target->field_0x44, target->field_0x54, target->field_0x64);
     if (!self->field_0x230 || !self->field_0x230->field_0x10)
         return result;

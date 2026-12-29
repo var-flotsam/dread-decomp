@@ -10,19 +10,11 @@
 #include "game/CAnimationComponent.h"
 #include "game/CChozoCommanderAIComponent.h"
 #include "game/UnkAnimationComponent.h"
+#include "game/UnkIdTextData.h"
 #include "types.h"
 
 using base::global::CRntString;
 using base::global::CStrId;
-
-// The pooled data of a string id: the string at +0x10 (its key is the id's hash) and a counter at +0x44
-// bumped whenever the string is read.
-struct UnkStrIdData_l450c28 {
-    u8 pad_0x0[0x10];
-    CRntString str;
-    u8 pad_0x40[0x4];
-    s32 reads;
-};
 
 // A held reference to a pooled name: taken from a string id, released without the id's null test.
 struct UnkTrackName_l450c28 {
@@ -42,15 +34,15 @@ struct UnkTrackName_l450c28 {
     }
 
     const CRntString& Str() const {
-        UnkStrIdData_l450c28* string = reinterpret_cast<UnkStrIdData_l450c28*>(data);
+        UnkIdTextData* string = reinterpret_cast<UnkIdTextData*>(data);
         ++string->reads;
         return string->str;
     }
-    u64 Hash() const { return static_cast<u64>(reinterpret_cast<UnkStrIdData_l450c28*>(data)->str.key); }
+    u64 Hash() const { return static_cast<u64>(reinterpret_cast<UnkIdTextData*>(data)->str.key); }
 };
 
 static inline const CRntString& Str(const CStrId& id) {
-    UnkStrIdData_l450c28* string = reinterpret_cast<UnkStrIdData_l450c28*>(id.data);
+    UnkIdTextData* string = reinterpret_cast<UnkIdTextData*>(id.data);
     ++string->reads;
     return string->str;
 }
