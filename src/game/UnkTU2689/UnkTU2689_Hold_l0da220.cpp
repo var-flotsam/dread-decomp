@@ -96,7 +96,7 @@ struct UnkHoldState_l0da220 {
     bool field_0x20;
 };
 
-struct UnkPlayerMovementD_b0204 {
+struct UnkPlayerMovement_l0da220 {
     u8 pad_0x0[0x30];
     UnkMovementOwner_l0da220* owner;  // 0x30
     u8 pad_0x38[0x24c];
@@ -110,12 +110,13 @@ struct UnkPlayerMovementD_b0204 {
     u8 pad_0x18d4[0x4];
     u8 item[0x8];  // 0x18d8
 };
-static_assert(__builtin_offsetof(UnkPlayerMovementD_b0204, saved) == 0x338, "layout");
-static_assert(__builtin_offsetof(UnkPlayerMovementD_b0204, hold) == 0x18b0, "layout");
-static_assert(__builtin_offsetof(UnkPlayerMovementD_b0204, item) == 0x18d8, "layout");
+static_assert(__builtin_offsetof(UnkPlayerMovement_l0da220, saved) == 0x338, "layout");
+static_assert(__builtin_offsetof(UnkPlayerMovement_l0da220, hold) == 0x18b0, "layout");
+static_assert(__builtin_offsetof(UnkPlayerMovement_l0da220, item) == 0x18d8, "layout");
 
 // NON_MATCHING(minor): the same instructions in another order or with other registers; proved equivalent by tools/equiv_test.py.
-void fn_71010da220(UnkPlayerMovementD_b0204* self, f32 a, f32 b, f32 c) {
+void fn_71010da220(UnkPlayerMovementD_b0204* data, f32 a, f32 b, f32 c) {
+    UnkPlayerMovement_l0da220* self = reinterpret_cast<UnkPlayerMovement_l0da220*>(data);
     if (self->hold.held)
         return;
     self->hold.field_0x20 = false;
