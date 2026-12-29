@@ -5,6 +5,7 @@
 #include <math.h>
 
 #include "base/UnkDestructors.h"
+#include "base/math/CVector.h"
 #include "base/math/CVectorOps.h"
 #include "base/math/UnkSegment2D.h"
 #include "base/math/Vector3.h"
@@ -102,16 +103,11 @@ struct UnkProbe_l59a45c {
     UnkProbe_l59a45c(const CVector2D& s, const CVector2D& e) : start(s), end(e), delta{e.x - s.x, e.y - s.y} {}
 };
 
-struct UnkProbePoint_l59a45c {
-    f32 x;
-    f32 y;
-};
-
 // fn_7100ebfa7c's result: no cell (0xffff), no side (0xff), points cleared.
 struct UnkProbeResult_l59a45c {
     u16 cell;
     u8 side;
-    UnkProbePoint_l59a45c points[5];
+    base::math::CVector2D points[5];
     f32 distance;
 
     UnkProbeResult_l59a45c()

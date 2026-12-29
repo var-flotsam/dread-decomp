@@ -18,6 +18,7 @@
 #include "game/UnkEntityBox.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkHandle.h"
+#include "game/UnkPtrListNode.h"
 #include "game/UnkTU101.h"
 #include "game/UnkTU23.h"
 #include "game/UnkTU2523.h"
@@ -451,15 +452,11 @@ struct UnkCounted_CEntity_2 {
     u32 count;
     void Destroy() { (*reinterpret_cast<void (**)(UnkCounted_CEntity_2*)>(*reinterpret_cast<char**>(this) + 0x10))(this); }
 };
-struct UnkNode_2 {
-    void* value;
-    UnkNode_2* next;
-};
 struct UnkNodeList_CEntity_2 {
     void** vtable;
     u32 count;
-    UnkNode_2* head;
-    UnkNode_2* tail;
+    UnkPtrListNode* head;
+    UnkPtrListNode* tail;
     UnkPathAllocator* allocator;
 };
 struct UnkPathList {
@@ -509,8 +506,8 @@ void fn_7100d7cecc(UnkEntityDtor* self) {
     self->paths.head = nullptr;
     self->paths.tail = nullptr;
     self->nodes.vtable = g_unk_7101a32680 + 2;
-    for (UnkNode_2* n = self->nodes.head; n;) {
-        UnkNode_2* next = n->next;
+    for (UnkPtrListNode* n = self->nodes.head; n;) {
+        UnkPtrListNode* next = n->next;
         self->nodes.allocator->Free(n);
         n = next;
     }

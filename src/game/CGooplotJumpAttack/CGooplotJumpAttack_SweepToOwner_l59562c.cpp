@@ -3,8 +3,8 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkDestructors.h"
 #include "base/math/CVector.h"
-#include "game/UnkAssignedSlot.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkHitRef_l59aec4.h"
 #include "game/UnkTU365.h"
 #include "game/logic/collision/CCircleShape2D.h"
 #include "game/logic/collision/UnkBvhTree.h"
@@ -16,23 +16,6 @@ using base::math::CVector3D;
 
 struct UnkJumpAttack_l594d5c;
 struct UnkJumpHit_l594d5c;
-
-// A reference to a counted object, released when the count drops to zero.
-struct UnkHitRef_l59562c {
-    base::RefCounted* ptr;
-
-    UnkHitRef_l59562c() : ptr(nullptr) {}
-    ~UnkHitRef_l59562c() {
-        if (base::RefCounted* p = ptr) {
-            if (--p->ref_count == 0)
-                p->Delete();
-        }
-    }
-    UnkHitRef_l59562c& operator=(const UnkHitRef_l59562c& other) {
-        fn_71002a5d1c(reinterpret_cast<UnkAssignedSlot*>(this), reinterpret_cast<const UnkAssignedSlot*>(&other));
-        return *this;
-    }
-};
 
 // A vector copied component by component.
 struct UnkHitVec_l59562c {
@@ -50,8 +33,8 @@ struct UnkHitVec_l59562c {
 // A collision hit (0x48 bytes): the object hit and a second reference, an id, three vectors and
 // three words.
 struct UnkCollisionHit_l59562c {
-    UnkHitRef_l59562c object;
-    UnkHitRef_l59562c field_0x8;
+    UnkHitRef_l59aec4 object;
+    UnkHitRef_l59aec4 field_0x8;
     s32 id;
     UnkHitVec_l59562c point;
     UnkHitVec_l59562c field_0x20;

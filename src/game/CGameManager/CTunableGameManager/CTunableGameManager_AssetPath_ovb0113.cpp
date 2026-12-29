@@ -7,17 +7,14 @@
 #include "base/UnkTunableLine.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CRntString.h"
+#include "base/global/StringPool.h"
 #include "game/UnkTU112.h"
 #include "types.h"
 
 using base::global::CRntString;
+using base::global::StringPoolEntry;
 
-struct UnkAssetNameData_ovb0113 {
-    u8 pad_0x0[0x10];
-    const char* text;  // 0x10
-    u8 pad_0x18[0x2c];
-    s32 reads;  // 0x44
-};
+struct UnkAssetNameData_ovb0113;
 
 inline UnkTunableLine& RuntimeAssetPattern_ovb0113() {
     static UnkTunableLine s_pattern asm("g_unk_71727bec28")("_runtime_assets/%NAME%.runtime");
@@ -25,8 +22,9 @@ inline UnkTunableLine& RuntimeAssetPattern_ovb0113() {
 }
 
 UnkTunableLine CGameManager_BuildRuntimeAssetPath(UnkAssetNameData_ovb0113** id) {
+    StringPoolEntry** entry = reinterpret_cast<StringPoolEntry**>(id);
     UnkTunableLine& pattern = RuntimeAssetPattern_ovb0113();
-    ++(*id)->reads;
-    const char* text = (*id)->text;
+    ++(*entry)->reads;
+    const char* text = (*entry)->string.data;
     return ReplaceAllSubstrings(pattern.Str(), "%NAME%", text ? text : g_empty_text);
 }

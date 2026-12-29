@@ -4,6 +4,7 @@
 // to the component itself at SelfOffset. It returns an empty result of kind 2.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkEmmyStateAI_b0193.h"
+#include "game/UnkResult_0x18_gdo.h"
 #include "types.h"
 
 struct UnkValueSet_b55 {
@@ -29,13 +30,8 @@ struct UnkOwner_b55 {
 };
 
 
-struct UnkResult_0x18_b55 {
-    u64 empty[2];
-    u64 kind_and_flag;
-};
-
 template <u32 SelfOffset, u32 TunableOffset>
-static inline UnkResult_0x18_b55 SetByte_b55(UnkOwner_b55* owner,
+static inline UnkResult_0x18_gdo SetByte_b55(UnkOwner_b55* owner,
                                              UnkValueSource_b55** source) {
     char* self = owner->self;
     auto* ai = reinterpret_cast<UnkEmmyStateAI_b0193*>(self);
@@ -48,11 +44,11 @@ static inline UnkResult_0x18_b55 SetByte_b55(UnkOwner_b55* owner,
     char* tunables = reinterpret_cast<UnkProvider_b55*>(ai->settings)->vf_0xd8();
     *reinterpret_cast<u8*>(tunables + TunableOffset) = value;
     *own = value;
-    UnkResult_0x18_b55 result = {};
+    UnkResult_0x18_gdo result = {};
     result.kind_and_flag = 0x100000002;
     return result;
 }
 
-UnkResult_0x18_b55 fn_7100565168(void*, UnkOwner_b55* owner, UnkValueSource_b55** source) {
+UnkResult_0x18_gdo fn_7100565168(void*, UnkOwner_b55* owner, UnkValueSource_b55** source) {
     return SetByte_b55<0x14779, 0x8>(owner, source);
 }

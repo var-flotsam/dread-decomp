@@ -2,6 +2,7 @@
 // sets up the grab's state machine and its thirteen states, the listener and the defaults, then creates the two
 // effects, hidden and with their first two parts switched off.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "base/StateMachine.h"
 #include "base/global/CStrId.h"
 #include "base/math/CVector.h"
 #include "game/CAbilityGhostAura.h"
@@ -21,11 +22,6 @@ extern void* g_unk_7101a47918[];  // the states' vtable
 
 struct UnkGrabMachine_l505190;
 
-struct UnkGrabStateDelegate_l505190 {
-    void* object;
-    void (*function)();
-};
-
 struct UnkGrabState_l505190 {
     void** vtable;
     UnkGrabMachine_l505190* machine;
@@ -34,9 +30,9 @@ struct UnkGrabState_l505190 {
     u64 field_0x20;
     u32 field_0x28;
     u32 field_0x2c;
-    UnkGrabStateDelegate_l505190 field_0x30;
-    UnkGrabStateDelegate_l505190 field_0x40;
-    UnkGrabStateDelegate_l505190 field_0x50;
+    base::StateCallback field_0x30;
+    base::StateCallback field_0x40;
+    base::StateCallback field_0x50;
     u64 field_0x60;
     u64 field_0x68;
 };

@@ -13,6 +13,7 @@
 #include "game/CFXComponent.h"
 #include "game/CSceneComponent.h"
 #include "game/UnkFXTriggerModel.h"
+#include "game/UnkIdNode_0x18.h"
 #include "game/UnkModelManager.h"
 #include "game/UnkSwitchObject.h"
 #include "game/UnkTU132.h"
@@ -160,12 +161,6 @@ struct UnkFXOwner_ovb51 {
     UnkFXSceneHolder_ovb51* field_0x228;
 };
 
-struct UnkFXIdNode_ovb51 {
-    UnkStrIdTwoStep id;
-    u64 field_0x8;
-    UnkFXIdNode_ovb51* next;
-};
-
 // A list of string-id nodes freed through its allocator.
 
 struct UnkFXComponent_ovb51 {
@@ -193,7 +188,7 @@ struct UnkFXComponent_ovb51 {
     void* effect_b;  // 0x158
     UnkFXScene_ovb51* attached_scene;  // 0x160, the scene the fifth manager model is attached to
     u8 pad_0x168[0x18];
-    base::UnkLinkedList<UnkFXIdNode_ovb51> ids;  // 0x180
+    base::UnkLinkedList<UnkIdNode_0x18> ids;  // 0x180
 };
 static_assert(__builtin_offsetof(UnkFXComponent_ovb51, ids) == 0x180, "UnkFXComponent_ovb51 layout");
 

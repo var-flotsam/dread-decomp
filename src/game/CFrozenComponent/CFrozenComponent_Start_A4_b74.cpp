@@ -6,23 +6,18 @@
 #include "game/CAnimationComponent.h"
 #include "game/CComponent.h"
 #include "game/UnkActor.h"
+#include "game/UnkCoreXLink_A2_b73.h"
 #include "game_s2/WeakHandle.h"
 #include "types.h"
 
 struct UnkParent;
 void fn_71007fb694();
 
-struct UnkFrozenTrackLink_A4_b74 {
-    u8 pad_0x0[0x8];
-    void* context;
-    void (*callback)();
-};
-
 struct UnkFrozenStart_A4_b74 {
     u8 pad_0x0[0x30];
     UnkActor* owner;
     u8 pad_0x38[0x10];
-    UnkFrozenTrackLink_A4_b74 link;  // 0x48
+    UnkCoreXLink_A2_b73 link;  // 0x48
     UnkWeakRef handle;           // 0x60
 };
 
@@ -30,7 +25,7 @@ void fn_71007f9258(UnkFrozenStart_A4_b74* self) {
     fn_71010c4228(reinterpret_cast<UnkParent*>(self));
     if (!self->owner->field_0x220)
         return;
-    UnkFrozenTrackLink_A4_b74* link = &self->link;
+    UnkCoreXLink_A2_b73* link = &self->link;
     link->context = self;
     link->callback = fn_71007fb694;
     UnkWeakTarget* track = static_cast<UnkWeakTarget*>(self->owner->field_0x220);

@@ -7,6 +7,7 @@
 #include "base/math/Matrix44.h"
 #include "game/CEnemyMovement.h"
 #include "game/UnkActor.h"
+#include "game/UnkCollisionHit_l64b884.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkNavMeshCell.h"
 #include "game/UnkNavMeshHit.h"
@@ -22,43 +23,10 @@ using base::math::CVector3D;
 struct UnkTree;
 struct UnkBox;
 
-struct UnkHitRef_l59e6a0 {
-    base::RefCounted* ptr;
-
-    UnkHitRef_l59e6a0() : ptr(nullptr) {}
-    ~UnkHitRef_l59e6a0() {
-        if (base::RefCounted* p = ptr) {
-            if (--p->ref_count == 0)
-                p->Delete();
-        }
-    }
-};
-
-struct UnkHitVec_l59e6a0 {
-    f32 x, y, z;
-    UnkHitVec_l59e6a0(f32 x_, f32 y_, f32 z_) : x(x_), y(y_), z(z_) {}
-};
-
-struct UnkCollisionHit_l59e6a0 {
-    UnkHitRef_l59e6a0 object;
-    UnkHitRef_l59e6a0 field_0x8;
-    s32 id;
-    UnkHitVec_l59e6a0 point;
-    UnkHitVec_l59e6a0 field_0x20;
-    UnkHitVec_l59e6a0 normal;
-    u32 field_0x38;
-    u32 flags;
-    u32 field_0x40;
-
-    UnkCollisionHit_l59e6a0()
-        : id(-1), point(0.0f, 0.0f, 0.0f), field_0x20(0.0f, 0.0f, 0.0f), normal(0.0f, 0.0f, 0.0f), field_0x38(0),
-          flags(0), field_0x40(0) {}
-};
-
 // The segment query's callback object: the closest hit so far and the segment's origin.
 struct UnkSegmentHitQuery_l59e6a0 {
     void** vtable;
-    UnkCollisionHit_l59e6a0 hit;
+    UnkCollisionHit_l64b884 hit;
     bool field_0x50;
     u32 field_0x54;
     CVector3D origin;

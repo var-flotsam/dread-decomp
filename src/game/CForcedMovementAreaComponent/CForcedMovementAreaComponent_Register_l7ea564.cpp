@@ -8,6 +8,8 @@
 #include "base/global/timeline/TLayers.h"
 #include "game/CAutoolAIComponent.h"
 #include "game/CGrabComponent.h"
+#include "game/UnkHandleRef_ea584.h"
+#include "game/UnkHandleSlot_ea584.h"
 #include "game/UnkTimelineCalls.h"
 #include "game_s2/WeakHandle.h"
 #include "types.h"
@@ -122,37 +124,7 @@ struct UnkArea_l7ea564 {
 };
 static_assert(__builtin_offsetof(UnkArea_l7ea564, records) == 0x48, "layout");
 
-// A counted reference to a weak handle, held while it is appended.
-struct UnkHandleRef_l7ea564 {
-    WeakHandle* handle;
-
-    explicit UnkHandleRef_l7ea564(WeakHandle* p) : handle(p) {
-        if (handle)
-            ++handle->ref_count;
-    }
-    ~UnkHandleRef_l7ea564() {
-        if (handle && --handle->ref_count == 0)
-            handle->vf_0x10();
-    }
-};
-
-// A slot of a record: a counted reference to a weak handle.
-struct UnkHandleSlot_l7ea564 {
-    WeakHandle* handle;
-
-    void Assign(WeakHandle* p) {
-        if (p) {
-            ++p->ref_count;
-            if (WeakHandle* old = handle) {
-                if (--old->ref_count == 0)
-                    old->vf_0x10();
-            }
-            handle = p;
-        }
-    }
-};
-
-static inline void Append(UnkHandleVec_l7ea564& list, const UnkHandleRef_l7ea564& value) {
+static inline void Append(UnkHandleVec_l7ea564& list, const UnkHandleRef_ea584& value) {
     u32 n = list.count;
     u32 new_capacity = list.capacity;
     if (new_capacity <= n && list.step != 0)
@@ -162,7 +134,7 @@ static inline void Append(UnkHandleVec_l7ea564& list, const UnkHandleRef_l7ea564
         for (;;) {
         }
     fn_71007ed25c(reinterpret_cast<UnkSlotArray<UnkTag_71007ed25c>*>(&list), new_capacity);
-    UnkHandleSlot_l7ea564* slot = new (&list.data[list.count]) UnkHandleSlot_l7ea564();
+    UnkHandleSlot_ea584* slot = new (&list.data[list.count]) UnkHandleSlot_ea584();
     slot->Assign(value.handle);
     ++list.count;
 }
@@ -188,7 +160,7 @@ void fn_71007ea564(UnkForcedAreaTouch_l7e9ee8* self, UnkTouchHit_l7e9ee8* hit, U
     }
 
     {
-        UnkHandleRef_l7ea564 handle(GetWeakHandle(object));
+        UnkHandleRef_ea584 handle(GetWeakHandle(object));
         Append(*record, handle);
     }
 

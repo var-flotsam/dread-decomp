@@ -8,6 +8,7 @@
 #include "game/CEmmyProtoAIComponent.h"
 #include "game/UnkGameBlackboard.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkGameManagerDef.h"
 #include "game/UnkTUProperty.h"
 #include "types.h"
 
@@ -16,18 +17,12 @@ using base::global::CStrId;
 // The singleton's section id (refl_GetSingletonPart, src/reflection_statics/statics_01.cpp).
 void* fn_7100df6d84(UnkGameManager* gm);
 
-// The property as a blackboard definition (game/UnkGameBlackboard.h): its qualified id at +0x10.
-struct UnkProtoNamedId_A3_b66 : GameBBPropDef {
-    u64 field_0x8;
-    CGameBBPropID qid;
-};
-
 bool CEmmyProtoAIComponent_IsGrabTutoNotLaunched() {
     bool flag = false;
     UnkGameManager* gm = g_unk_7101d47310;
     CBlackboard* blackboard = &gm->field_0x968;
     const CStrId& id = *static_cast<const CStrId*>(fn_7100df6d84(gm));
-    UnkProtoNamedId_A3_b66& def = reinterpret_cast<UnkProtoNamedId_A3_b66&>(g_unk_71726dd158);
+    UnkGameManagerDef& def = reinterpret_cast<UnkGameManagerDef&>(g_unk_71726dd158);
     if (def.qid.id.data == &g_string_pool->empty)
         fn_7100ae9a10(&def.qid, &def, base::global::CStrId::Empty());
     if (CBlackboard::CSection* section = fn_7101047270(blackboard, id))

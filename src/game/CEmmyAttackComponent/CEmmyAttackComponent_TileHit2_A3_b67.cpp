@@ -8,6 +8,7 @@
 #include "base/reflection/UnkReflCast.h"
 #include "game/CBreakableTileGroup.h"
 #include "game/CGrabComponent.h"
+#include "game/UnkEmmyAttackComponent_A3_b64.h"
 #include "types.h"
 
 // As src/game/CEmmyAttackComponent/CEmmyAttackComponent_TileHit_A3_b64.cpp declares them.
@@ -19,21 +20,7 @@ struct UnkTileQuery_A3_b67 {
     u32 kind;
 };
 
-struct UnkTileHitLink1_A3_b67 {
-    u8 pad_0x0[0x10];
-    base::reflection::ReflectedObject* object;
-};
-struct UnkTileHitLink0_A3_b67 {
-    u8 pad_0x0[0x10];
-    UnkTileHitLink1_A3_b67* link;
-};
-
-struct UnkTileHit_A3_b67 {
-    u8 pad_0x0[0x10];
-    UnkTileHitLink0_A3_b67* link;
-    u8 pad_0x18[0xc];
-    u8 at[1];  // 0x24
-};
+struct UnkTileHit_A3_b67;
 
 struct UnkTileHitOwner_A3_b67 {
     u8 pad_0x0[0x260];
@@ -48,12 +35,13 @@ struct UnkEmmyAttackComponent_A3_b67 {
 bool fn_7101137df8(UnkEmmyAttackComponent_A3_b67* self, UnkTileHit_A3_b67* hit);
 
 bool fn_710056ace0(UnkEmmyAttackComponent_A3_b67* self, UnkTileHit_A3_b67* hit) {
-    base::reflection::ReflectedObject* group = hit->link->link->object;
+    UnkTileHit_A3_b64* tile_hit = reinterpret_cast<UnkTileHit_A3_b64*>(hit);
+    base::reflection::ReflectedObject* group = tile_hit->link->link->object;
     if (!group || !fn_710009d50c(group->refl_GetDynamicClass(), fn_7100ca0484()))
         return fn_7101137df8(self, hit);
     void* part = self->owner->field_0x260;
     if (part && !fn_710113d83c(part)) {
-        if (UnkQueryObj* obj = fn_7100ca2048(group, hit->at, 1)) {
+        if (UnkQueryObj* obj = fn_7100ca2048(group, tile_hit->at, 1)) {
             u32 kind = reinterpret_cast<UnkTileQuery_A3_b67*>(obj)->kind;
             u32 state = fn_7100c9e960(obj);
             if (kind != 2 && (state == 1 || state == 2 || state == 7)) {
