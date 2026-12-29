@@ -3,15 +3,11 @@
 #include "../../game_5821e4/UnkStaticInit.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/TypeObject.h"
+#include "game/UnkHeaderStatics.h"
 
 using namespace unk_static_init;
 
-struct UnkStatics_71006f7e70 {
-    HeaderIds ids;
-    u8 pad_0x18[0x8];
-    u8 field_0x20[8];
-};
-extern UnkStatics_71006f7e70 g_unk_717270cbc8 __attribute__((visibility("hidden")));
+extern UnkHeaderStatics g_unk_717270cbc8 __attribute__((visibility("hidden")));
 enum class EFollowPathRotationMode : s32;
 template <> UnkEnumType base::reflection::TypeObject<EFollowPathRotationMode, UnkEnumType>::object asm("g_type_EFollowPathRotationMode");
 void fn_71006f5aac(UnkEnumType* type, const CStrId& name, void (*factory)(), void* arg);

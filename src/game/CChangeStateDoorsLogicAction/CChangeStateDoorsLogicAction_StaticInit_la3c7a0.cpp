@@ -7,18 +7,14 @@
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflTypeDtors.h"
 #include "base/reflection/UnkReflTypeGlobals.h"
+#include "game/UnkHeaderStatics.h"
 #include "game/UnkTUInit.h"
 #include "base/reflection/TypeObject.h"
 
 using namespace unk_static_init;
 
-// The unit's statics (the compiler merges them into one block).
-struct UnkStatics_7100a3c7a0 {
-    HeaderIds ids;
-    u8 pad_0x18[0x8];
-    u8 field_0x20[8];  // CChangeStateDoorsLogicAction's class
-};
-extern UnkStatics_7100a3c7a0 g_unk_71727492d8 __attribute__((visibility("hidden")));
+// The unit's statics (the compiler merges them into one block); CChangeStateDoorsLogicAction's class is at +0x20.
+extern UnkHeaderStatics g_unk_71727492d8 __attribute__((visibility("hidden")));
 
 enum class eDoorStateLogicAction : s32;
 template <> UnkEnumType base::reflection::TypeObject<eDoorStateLogicAction, UnkEnumType>::object asm("g_type_eDoorStateLogicAction");

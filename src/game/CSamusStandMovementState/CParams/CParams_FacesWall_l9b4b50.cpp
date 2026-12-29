@@ -2,14 +2,12 @@
 // it is moving into, and whether the animation's root motion still pushes into it.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/CVector.h"
-#include "game/CAbilityShinespark.h"
 #include "game/CAnimationComponent.h"
 #include "game/CCharacterMovement.h"
-#include "game/UnkCollisionHit_l64b884.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkMatrix44_7100078c9c.h"
 #include "game/UnkShape.h"
-#include "game/UnkTU365.h"
+#include "game/UnkSweepHitQuery.h"
 #include "game/UnkTU54.h"
 #include "game/UnkVec3fOps.h"
 #include "game/UnkXformNode.h"
@@ -18,18 +16,6 @@
 
 struct UnkMovement2_ovb0048;
 void fn_71010d2c5c(UnkMovement2_ovb0048* self, base::math::Vector3* out);
-
-struct UnkSweepQuery_l9b4b50 {
-    void** vtable;
-    UnkCollisionHit_l64b884 hit;
-    bool field_0x50;
-
-    UnkSweepQuery_l9b4b50() {
-        vtable = g_unk_7101a23590 + 2;
-        field_0x50 = false;
-    }
-    ~UnkSweepQuery_l9b4b50() { vtable = g_unk_7101a20ed8 + 2; }
-};
 
 struct UnkOwner_l9b4b50 {
     u8 pad_0x0[0x38];
@@ -73,7 +59,7 @@ bool fn_71009b4b50(UnkStandState_ovb0103* state, bool* animation_blocked) {
         if (UnkShape* body = fn_7100976588(reinterpret_cast<UnkFlagged*>(self->movement))) {
             UnkGameManagerSub_0x608* collision = g_unk_7101d47310->field_0x608;
             UnkTree* tree = collision ? static_cast<UnkTree*>(collision->field_0x820) : nullptr;
-            UnkSweepQuery_l9b4b50 query;
+            UnkSweepHitQuery query;
             base::math::Vector3 position = self->owner->xform.GetTranslation();
             u32 mask = self->movement->mask;
             UnkShape* shape = reinterpret_cast<UnkShape*>(body->field_0x158);

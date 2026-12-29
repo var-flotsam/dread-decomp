@@ -3,15 +3,11 @@
 #include "../../game_5821e4/UnkStaticInit.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/TypeObject.h"
+#include "game/UnkHeaderStatics.h"
 
 using namespace unk_static_init;
 
-struct UnkStatics_7100732a50 {
-    HeaderIds ids;
-    u8 pad_0x18[0x8];
-    u8 field_0x20[8];
-};
-extern UnkStatics_7100732a50 g_unk_7172710500 __attribute__((visibility("hidden")));
+extern UnkHeaderStatics g_unk_7172710500 __attribute__((visibility("hidden")));
 namespace CCharClassFlockingSwarmControllerComponent { enum class SRotationMode : s32; }
 template <> UnkEnumType base::reflection::TypeObject<CCharClassFlockingSwarmControllerComponent::SRotationMode, UnkEnumType>::object asm("g_type_CCharClassFlockingSwarmControllerComponent_SRotationMode");
 void fn_71007314ec(UnkEnumType* type, const CStrId& name, void (*factory)(), void* arg);
