@@ -1,76 +1,19 @@
 // CWaterTriggerChangeComponent's unit (unit 1579): starts a water change. The pools behind two lazily resolved
 // links are filled or drained and take new levels; a third link adds what is left of another change.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
-#include "base/CountedRef.h"
 #include "game/CActorComponent.h"
 #include "game/CCharClassLiquidPoolComponent.h"
 #include "game/CCharClassSteamJetComponent.h"
 #include "game/CCharClassWaterPoolComponent.h"
 #include "game/CWaterNozzleComponent.h"
-#include "game/UnkCountedWater_b51.h"
-#include "game/UnkTU437.h"
 #include "game/UnkTU53.h"
 #include "game/UnkTU883.h"
+#include "game/UnkWaterTriggerChange_la68480.h"
 #include "types.h"
 
 struct UnkWaterPool1396;
 void fn_7100909530(UnkWaterPool1396* self);
 void fn_7100909c9c(UnkWaterPool1396* self);
-
-// A counted reference to the target's weak handle (a base::CountedRef).
-struct UnkWaterTargetHandle_la68480 {
-    UnkCountedWater_b51* ptr;
-};
-
-// A reference resolved from its source the first time it is needed.
-struct UnkWaterLink_la68480 {
-    u8 pad_0x0[0x8];
-    u8 source[0x28];  // 0x8
-    u32 state;        // 0x30
-    u32 pad_0x34;
-    UnkWaterTargetHandle_la68480 handle;  // 0x38
-
-    // The link's target, resolving the link first if it is still pending.
-    void* Target() {
-        if (state == 1) {
-            {
-                base::UnkRefPtrMember fresh = fn_7100353be8(source);
-                fn_710031d208(reinterpret_cast<base::CountedRef*>(&handle),
-                              reinterpret_cast<const base::CountedRef*>(&fresh));
-            }
-            state = 2;
-        }
-        return handle.ptr ? handle.ptr->field_0x10 : nullptr;
-    }
-};
-
-struct UnkWaterTriggerChange_la68480 {
-    u8 pad_0x0[0x40];
-    f32 elapsed;  // 0x40
-    bool active;  // 0x44
-    u8 pad_0x45[0x13];
-    UnkStruct_710024fa0c* firstComponent;   // 0x58
-    UnkStruct_710024fa0c* secondComponent;  // 0x60
-    u8 pad_0x68[0x40];
-    UnkWaterLink_la68480 first;    // 0xa8
-    UnkWaterLink_la68480 second;   // 0xe8
-    UnkWaterLink_la68480 chained;  // 0x128
-    f32 duration;                  // 0x168
-    u8 pad_0x16c[0x4];
-    f32 endLevel;     // 0x170
-    f32 secondLevel;  // 0x174
-    f32 startLevel;   // 0x178
-
-    // What is left of the change's time.
-    f32 TimeLeft() const {
-        f32 left = duration - elapsed;
-        if (left <= 0.0f)
-            return 0.0f;
-        return left >= duration ? duration : left;
-    }
-};
-static_assert(__builtin_offsetof(UnkWaterTriggerChange_la68480, duration) == 0x168, "layout");
-static_assert(__builtin_offsetof(UnkWaterTriggerChange_la68480, startLevel) == 0x178, "layout");
 
 // From `start` to `end` as `t` goes from 0 to 1.
 static inline f32 Lerp(f32 start, f32 end, f32 t) {

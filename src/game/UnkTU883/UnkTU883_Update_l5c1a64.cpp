@@ -11,8 +11,10 @@
 #include "game/CWaterTriggerChangeComponent.h"
 #include "game/UnkActionSend.h"
 #include "game/UnkAnimationComponent.h"
+#include "game/UnkHydrogigaAI_b0166.h"
 #include "game/UnkTU883.h"
 #include "game/UnkTimelineCalls.h"
+#include "game/UnkWaterTriggerChange_la68480.h"
 #include "types.h"
 
 struct UnkHydrogigaKey_b62a3;
@@ -81,14 +83,6 @@ struct UnkUpdMachine_l5c1a64 {
     }
 };
 
-struct UnkUpdLink_l5c1a64 {
-    u8 pad_0x0[0x10];
-    struct {
-        u8 pad_0x0[0x18];
-        u64 id;
-    }* ref;
-};
-
 struct UnkUpdOwner_l5c1a64 {
     u8 pad_0x0[0x220];
     UnkAnimationComponent* animation;  // 0x220
@@ -107,7 +101,7 @@ struct UnkUpdAI_l5c1a64 {
     UnkUpdOwner_l5c1a64* owner;  // 0x30
     u8 pad_0x38[0x149a0 - 0x38];
     void* field_0x149a0;
-    UnkUpdLink_l5c1a64* parts[2];  // 0x149a8
+    UnkHydrogigaPart_b0166* parts[2];  // 0x149a8
     u8 pad_0x149b8[4];
     f32 delay;  // 0x149bc
     bool pending;  // 0x149c0
@@ -137,15 +131,15 @@ struct UnkUpdName_l5c1a64 {
 };
 
 // CLEANUP(steering): barrier: the states' address comes from the component's base (self + 0x14ccc), not from the
-// machine's; it sits in UnkUpdMachine_l5c1a64::Find; offset-form: the parts' fields at +0x44 and +0x178
+// machine's; it sits in UnkUpdMachine_l5c1a64::Find
 void fn_71005c1a64(UnkUpdAI_l5c1a64* self) {
-    char* a = fn_71005c1008(self->parts[0]->ref->id);
-    char* b = fn_71005c1008(self->parts[1]->ref->id);
+    auto* a = reinterpret_cast<UnkWaterTriggerChange_la68480*>(fn_71005c1008(self->parts[0]->object->id));
+    auto* b = reinterpret_cast<UnkWaterTriggerChange_la68480*>(fn_71005c1008(self->parts[1]->object->id));
     f32 level;
-    if (a[0x44] | b[0x44])
-        level = fn_7100a68874(a[0x44] ? a : b);
+    if (a->active | b->active)
+        level = fn_7100a68874(reinterpret_cast<char*>(a->active ? a : b));
     else
-        level = *reinterpret_cast<f32*>(a + 0x178);
+        level = a->startLevel;
 
     if (level > 0.75f) {
         if (self->pending) {

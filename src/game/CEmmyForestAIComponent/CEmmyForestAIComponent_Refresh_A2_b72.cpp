@@ -7,15 +7,13 @@
 #include "base/reflection/UnkReflValue.h"
 #include "game/CEmmyForestAIComponent.h"
 #include "game/UnkTU1176.h"
+#include "game/UnkTU1176NamedList.h"
 #include "game/UnkTU2702.h"
 #include "types.h"
 
 using base::global::CStrId;
 using base::reflection::UnkReflTypedPtr;
 using base::reflection::UnkReflValue;
-
-struct UnkNamedEntry_7100772cb0;
-struct UnkNamedList_7100772cb0;
 
 struct UnkEmmyForestHolder_A2_b72 {
     u8 pad_0x0[0x10];
@@ -32,12 +30,12 @@ UnkReflValue CEmmyForestAIComponent_InvokeStopWeightedEdges(void*, char* obj) {
     UnkEmmyForestLink_A2_b72& link = *reinterpret_cast<UnkEmmyForestLink_A2_b72*>(self + 0x29558);
     *reinterpret_cast<bool*>(self + 0x2a700) = false;
     if (link.List()) {
-        char* a = reinterpret_cast<char*>(fn_7100772cb0(link.List(), &g_unk_71726dbe18));
-        char* b = reinterpret_cast<char*>(fn_7100772cb0(link.List(), &g_unk_71726dbe20));
+        UnkNamedEntry_7100772cb0* a = fn_7100772cb0(link.List(), &g_unk_71726dbe18);
+        UnkNamedEntry_7100772cb0* b = fn_7100772cb0(link.List(), &g_unk_71726dbe20);
         if (a)
-            fn_710110f8ac(self, a + 0x58);
+            fn_710110f8ac(self, a->field_0x58);
         if (b)
-            fn_710110f8ac(self, b + 0x58);
+            fn_710110f8ac(self, b->field_0x58);
     }
     return base::reflection::refl_EmptyValue();
 }

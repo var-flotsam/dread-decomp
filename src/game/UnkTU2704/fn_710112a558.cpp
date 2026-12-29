@@ -15,6 +15,7 @@
 #include "game/CDrop.h"
 #include "game/CSpawnPointComponent.h"
 #include "game/ComponentKinds.h"
+#include "game/UnkCharClassCollision_ovb0107.h"
 #include "game/UnkCollisionShape.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkMatrix44_7100078c9c.h"
@@ -77,13 +78,6 @@ struct UnkComponentView_l12a558 {
 struct UnkSpawnOwner_l12a558 {
     u8 pad_0x0[0x1b4];
     bool field_0x1b4;
-};
-
-// The character class's collision component: the box's centre offset.
-struct UnkCollisionDef_l12a558 : ReflectedObject {
-    u8 pad_0x8[0x84];
-    f32 field_0x8c;
-    f32 field_0x90;
 };
 
 struct UnkCharClassDef_l12a558 {
@@ -192,8 +186,8 @@ bool fn_710112a558(CSpawnPointComponent* self, f32 time) {
                 f32 y = 0.0f;
                 f32 x = 0.0f;
                 if (component && fn_710009d50c(component->refl_GetDynamicClass(), fn_710079a218())) {
-                    x = static_cast<UnkCollisionDef_l12a558*>(component)->field_0x8c;
-                    y = static_cast<UnkCollisionDef_l12a558*>(component)->field_0x90;
+                    x = static_cast<UnkCharClassCollision_ovb0107*>(component)->v3SpawnPointCollisionSizeInc.x;
+                    y = static_cast<UnkCharClassCollision_ovb0107*>(component)->v3SpawnPointCollisionSizeInc.y;
                 }
                 base::math::CVector2D half;
                 {

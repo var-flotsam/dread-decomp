@@ -12,6 +12,7 @@
 #include "game/CCharClassEventScenarioComponent.h"
 #include "game/CCollisionComponent.h"
 #include "game/UnkBroadphaseObject.h"
+#include "game/UnkCharClassCollision_ovb0107.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkGameManagerIdTable.h"
 #include "game/UnkStrIdTriple.h"
@@ -31,7 +32,6 @@
 using base::global::CStrId;
 using base::reflection::ReflectedObject;
 
-struct UnkCharClassCollision_ovb0107;
 void fn_7100726674(UnkStrIdTriple* self);
 void fn_7100866c68(void* collider);
 
@@ -162,14 +162,6 @@ struct UnkNewRecord_l862924 {
     }
 };
 
-// The component's CCharClassCollisionComponent, as src/game/CCollisionComponent/CCollisionComponent_Records_ovb0107.cpp
-// sees it.
-struct UnkColliderCharClass_l862924 : ReflectedObject {
-    u8 pad_0x8[0x81];
-    bool field_0x89;
-};
-static_assert(__builtin_offsetof(UnkColliderCharClass_l862924, field_0x89) == 0x89, "layout");
-
 struct UnkColliderOwner_l862924 {
     virtual void vf_0x0();
     virtual void vf_0x8();
@@ -225,16 +217,16 @@ struct UnkColliderOwner_l862924 {
     base::global::CRntVector<UnkColliderRecord_l862924> records;  // 0x48
     u8 pad_0x70[0x28];
     base::global::CRntVector<UnkNewCollider_l862924*> colliders;  // 0x98
-    UnkColliderCharClass_l862924* collision_class;                // 0xc0
+    UnkCharClassCollision_ovb0107* collision_class;               // 0xc0
     bool field_0xc8;
 };
 static_assert(__builtin_offsetof(UnkColliderOwner_l862924, collision_class) == 0xc0, "layout");
 
 namespace {
 
-UnkColliderCharClass_l862924* CollisionClassOf(const UnkColliderOwner_l862924* self) {
+UnkCharClassCollision_ovb0107* CollisionClassOf(const UnkColliderOwner_l862924* self) {
     ReflectedObject* object = self->char_class;
-    return static_cast<UnkColliderCharClass_l862924*>(
+    return static_cast<UnkCharClassCollision_ovb0107*>(
         object ? (fn_710009d50c(object->refl_GetDynamicClass(), fn_710079a218()) ? object : nullptr) : nullptr);
 }
 
@@ -320,14 +312,13 @@ UnkNewCollider_l862924* fn_7100862924(UnkColliderOwner_l862924* self, const CStr
     if (listed)
         self->colliders.PushBack(collider);
 
-    UnkColliderCharClass_l862924* char_class = CollisionClassOf(self);
+    UnkCharClassCollision_ovb0107* char_class = CollisionClassOf(self);
     if (!use_value)
         value = char_class->field_0x89;
     collider->vf_0x30(value);
     fn_7100d35a98(reinterpret_cast<UnkEntry*>(collider), true);
     collider->vf_0x60(flags);
-    collider->shape->vf_0x88(
-        fn_710079a8b8(reinterpret_cast<UnkCharClassCollision_ovb0107*>(self->collision_class), &collider->name));
+    collider->shape->vf_0x88(fn_710079a8b8(self->collision_class, &collider->name));
     if (fn_710024fbc8(self) && self->field_0xc8) {
         UnkGameManagerSub_0x608* sub = g_unk_7101d47310->field_0x608;
         fn_7100d59994(sub ? static_cast<UnkTracker_71008618cc*>(sub->field_0x820) : nullptr,

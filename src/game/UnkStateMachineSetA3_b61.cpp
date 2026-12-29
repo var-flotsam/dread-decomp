@@ -15,6 +15,7 @@
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkColorIn_710050f26c.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkHydrogigaAI_b0166.h"
 #include "game/UnkRGB_710050f26c.h"
 #include "game/UnkSmMachine_b61.h"
 #include "game/UnkSmOwner_b61.h"
@@ -25,6 +26,7 @@
 #include "game/UnkTU2577.h"
 #include "game/UnkTU811.h"
 #include "game/UnkTU883.h"
+#include "game/UnkWaterTriggerChange_la68480.h"
 #include "game/sound/CMusicManager.h"
 #include "game/sound/CMusicManager/CTunableMusicManager.h"
 #include "game_s2/UnkChargeComponent.h"
@@ -279,29 +281,21 @@ struct UnkHydrogigaSm_b61 {
 // fn_71005c1008) is at most 0.2: fn_7100a68874 of the first flagged one (+0x44), else the first part's
 // value at +0x178.
 
-struct UnkHydrogigaPartRef_b61 {
-    u8 pad_0x0[0x18];
-    u64 id;
-};
-struct UnkHydrogigaPartLink_b61 {
-    u8 pad_0x0[0x10];
-    UnkHydrogigaPartRef_b61* ref;
-};
 struct UnkHydrogigaParts_b61 {
     u8 pad_0x0[0x149a8];
-    UnkHydrogigaPartLink_b61* parts[2];
+    UnkHydrogigaPart_b0166* parts[2];
     u8 pad_0x149b8[0x14ca8 - 0x149b8];
     UnkSmMachine_b61 machine;
 };
 
 void fn_71005c2380(UnkHydrogigaParts_b61* self) {
-    char* a = fn_71005c1008(self->parts[0]->ref->id);
-    char* b = fn_71005c1008(self->parts[1]->ref->id);
+    auto* a = reinterpret_cast<UnkWaterTriggerChange_la68480*>(fn_71005c1008(self->parts[0]->object->id));
+    auto* b = reinterpret_cast<UnkWaterTriggerChange_la68480*>(fn_71005c1008(self->parts[1]->object->id));
     f32 level;
-    if (a[0x44] | b[0x44])
-        level = fn_7100a68874(a[0x44] ? a : b);
+    if (a->active | b->active)
+        level = fn_7100a68874(reinterpret_cast<char*>(a->active ? a : b));
     else
-        level = *reinterpret_cast<f32*>(a + 0x178);
+        level = a->startLevel;
     if (level <= 0.2f)
         RequestState_b61<6, 7, true>(&self->machine, 4);
 }

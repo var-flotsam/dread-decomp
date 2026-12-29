@@ -6,13 +6,11 @@
 #include "base/global/CStrId.h"
 #include "game/CEmmyForestAIComponent.h"
 #include "game/UnkTU1176.h"
+#include "game/UnkTU1176NamedList.h"
 #include "game/UnkTU2702.h"
 #include "types.h"
 
 using base::global::CStrId;
-
-struct UnkNamedEntry_7100772cb0;
-struct UnkNamedList_7100772cb0;
 
 struct UnkEmmyForestHolder_ovb0120 {
     u8 pad_0x0[0x10];
@@ -36,18 +34,19 @@ struct UnkEmmyForestAI_ovb0120 {
 };
 static_assert(__builtin_offsetof(UnkEmmyForestAI_ovb0120, active) == 0x2a700, "UnkEmmyForestAI_ovb0120 layout");
 
-static inline void Apply(UnkEmmyForestAI_ovb0120* self, char* a, char* b, bool altA, bool altB) {
+static inline void Apply(UnkEmmyForestAI_ovb0120* self, UnkNamedEntry_7100772cb0* a, UnkNamedEntry_7100772cb0* b,
+                         bool altA, bool altB) {
     if (a) {
         if (altA)
-            fn_710110f744(self, a + 0x58);
+            fn_710110f744(self, a->field_0x58);
         else
-            fn_710110f8ac(self, a + 0x58);
+            fn_710110f8ac(self, a->field_0x58);
     }
     if (b) {
         if (altB)
-            fn_710110f744(self, b + 0x58);
+            fn_710110f744(self, b->field_0x58);
         else
-            fn_710110f8ac(self, b + 0x58);
+            fn_710110f8ac(self, b->field_0x58);
     }
 }
 
@@ -55,8 +54,8 @@ void fn_71004f2fa8(UnkEmmyForestAI_ovb0120* self) {
     self->active = true;
     if (!self->link.List())
         return;
-    char* a = reinterpret_cast<char*>(fn_7100772cb0(self->link.List(), &g_unk_71726dbe18));
-    char* b = reinterpret_cast<char*>(fn_7100772cb0(self->link.List(), &g_unk_71726dbe20));
+    UnkNamedEntry_7100772cb0* a = fn_7100772cb0(self->link.List(), &g_unk_71726dbe18);
+    UnkNamedEntry_7100772cb0* b = fn_7100772cb0(self->link.List(), &g_unk_71726dbe20);
     if (self->flag) {
         Apply(self, a, b, false, false);
         return;

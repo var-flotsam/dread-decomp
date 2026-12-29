@@ -10,6 +10,7 @@
 #include "game/UnkGuiRoot.h"
 #include "game/UnkTU108.h"
 #include "game/UnkTU1176.h"
+#include "game/UnkTU1176NamedList.h"
 #include "game/UnkTU2702.h"
 #include "game/UnkTU365.h"
 #include "game/UnkTU811.h"
@@ -22,8 +23,6 @@ using base::math::CVector3D;
 
 struct UnkEntry;
 struct UnkTracker;
-struct UnkNamedEntry_7100772cb0;
-struct UnkNamedList_7100772cb0;
 struct UnkEmmyForestAI_A2_b70;
 
 extern CStrId g_unk_71726dd8f0 __attribute__((visibility("hidden")));
@@ -131,11 +130,11 @@ void CEmmySancAIComponent_UpdateZipLine004Behavior(UnkSancAI_l4ff6c8* self, f32 
     bool inside = InChaseZone(self);
     if (UnkSancListHolder_l4ff6c8* holder = self->list_holder) {
         if (UnkNamedList_7100772cb0* list = holder->list) {
-            if (char* entry = reinterpret_cast<char*>(fn_7100772cb0(list, &g_unk_71726dd8f0))) {
+            if (UnkNamedEntry_7100772cb0* entry = fn_7100772cb0(list, &g_unk_71726dd8f0)) {
                 if (self->zone.enabled)
-                    fn_710110f744(self, entry + 0x58);
+                    fn_710110f744(self, entry->field_0x58);
                 else
-                    fn_710110f8ac(self, entry + 0x58);
+                    fn_710110f8ac(self, entry->field_0x58);
             }
         }
     }

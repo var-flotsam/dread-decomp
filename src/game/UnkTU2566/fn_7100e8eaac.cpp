@@ -16,6 +16,7 @@
 #include "game/UnkTU2557.h"
 #include "game/UnkTU315.h"
 #include "game/UnkTU322.h"
+#include "game/UnkBlendLayer_710019c284.h"
 #include "types.h"
 
 using base::global::CFilePathStrId;
@@ -42,14 +43,9 @@ struct UnkMinimapScene_le8eaac : UnkMinimapSceneBase_le8eaac, UnkSceneNode {
 };
 static_assert(__builtin_offsetof(UnkMinimapScene_le8eaac, sub) == 0x130, "UnkMinimapScene_le8eaac layout");
 
-struct UnkMinimapLayer_le8eaac {
-    u8 pad_0x0[0x181];
-    bool field_0x181;
-};
-
 struct UnkMinimapRender_le8eaac {
     u8 pad_0x0[0x78];
-    UnkMinimapLayer_le8eaac* layer;  // 0x78
+    UnkBlendLayer_710019c284* layer;  // 0x78
 };
 
 // A model: its node first.
@@ -152,7 +148,7 @@ void fn_7100e8eaac(UnkMinimapSelf_le8eaac* self) {
     fn_71001c3504(reinterpret_cast<UnkObject_71001c3504*>(scenes.model->render),
                   reinterpret_cast<const base::UnkStrIdMember*>(&name));
     fn_710020ac34(reinterpret_cast<UnkToggle*>(scenes.model->field_0x18), false);
-    UnkMinimapLayer_le8eaac* layer = scenes.model->render->layer;
-    layer->field_0x181 = true;
-    fn_710019c284(reinterpret_cast<UnkBlendLayer_710019c284*>(layer));
+    UnkBlendLayer_710019c284* layer = scenes.model->render->layer;
+    layer->additive = true;
+    fn_710019c284(layer);
 }
