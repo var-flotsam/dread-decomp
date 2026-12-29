@@ -51,6 +51,10 @@ class Seed(unittest.TestCase):
 
 class DrawAndRecord(unittest.TestCase):
     def setUp(self):
+        # FAM counts by the script checks since 2026-12-28 and is not drawn; it stands here for a family that is.
+        uncounted = mock.patch.object(progress, "COUNTED_BY_CHECKS", frozenset())
+        uncounted.start()
+        self.addCleanup(uncounted.stop)
         self.tmp = tempfile.TemporaryDirectory()
         self.addCleanup(self.tmp.cleanup)
         self.path = Path(self.tmp.name) / "family_reads.csv"
