@@ -36,6 +36,7 @@
 #include "game/UnkItemProperties.h"
 #include "game/UnkMatrix44_7100078c9c.h"
 #include "game/UnkMode_b152.h"
+#include "game/UnkModelUpdater_l171a08.h"
 #include "game/UnkMove_b152.h"
 #include "game/UnkProbeResult.h"
 #include "game/UnkSamusSettings.h"
@@ -256,7 +257,7 @@ void fn_71009e11c0(UnkMove_b152* self, const void* arg) {
     UnkActor* actor = self->actor;
     f32 x = actor->field_0x44, y = actor->field_0x54, z = actor->field_0x64;
     CVector3D pos = {x, y, z};
-    f32 radius = *reinterpret_cast<f32*>(static_cast<char*>(actor->field_0x228) + 0x60);
+    f32 radius = static_cast<UnkModelUpdater_l171a08*>(actor->field_0x228)->height;
     if (!fn_71010d15d0(reinterpret_cast<char*>(self), &pos, &result, radius))
         return;
     if (self->field_0xf9)

@@ -3,6 +3,7 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "base/math/CVector.h"
+#include "game/UnkEmmyAI_l554f18.h"
 #include "game/UnkNavMeshCell.h"
 #include "game/UnkNavMeshManager.h"
 #include "game/UnkTU2702.h"
@@ -28,17 +29,6 @@ struct UnkCellIdList_l554f18 {
 
 void fn_71002b26fc(UnkHashTable* self, u16 id, u8 kind);
 UnkStrIdFixedList_l5551c0* fn_71005551c0(UnkStrIdFixedList_l5551c0* self, const UnkStrIdFixedList_l5551c0* other);
-
-struct UnkEmmyAI_l554f18 {
-    u8 pad_0x0[0x2a300];
-    u8 cellKeys[0x5c];  // 0x2a300, the table of cell sides
-    u32 keyCount;       // 0x2a35c, the table's node count
-    u8 pad_0x2a360[0x2a5a8 - 0x2a360];
-    u8 names[0x44];   // 0x2a5a8, a fixed list of string ids
-    CVector2D first;   // 0x2a5ec
-    CVector2D second;  // 0x2a5f4
-};
-static_assert(__builtin_offsetof(UnkEmmyAI_l554f18, first) == 0x2a5ec, "UnkEmmyAI_l554f18 layout");
 
 static inline UnkNavMesh* CurrentMesh() {
     UnkNavMeshManager* manager = g_unk_71726a4510;
@@ -68,7 +58,7 @@ static inline void AddCellsAround(UnkEmmyAI_l554f18* self, UnkNavMesh* mesh, con
 
 void fn_7100554f18(UnkEmmyAI_l554f18* self, const UnkStrIdFixedList_l5551c0* names, const CVector2D* first,
                    const CVector2D* second) {
-    fn_71005551c0(reinterpret_cast<UnkStrIdFixedList_l5551c0*>(self->names), names);
+    fn_71005551c0(reinterpret_cast<UnkStrIdFixedList_l5551c0*>(&self->names), names);
     self->first.x = first->x;
     self->first.y = first->y;
     self->second.x = second->x;

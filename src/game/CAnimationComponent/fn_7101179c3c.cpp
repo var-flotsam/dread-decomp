@@ -5,6 +5,7 @@
 #include "game/CAnimationComponent.h"
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkTU39.h"
+#include "game/UnkNodeTrack_l2d2cac.h"
 #include "types.h"
 
 bool fn_7101179c3c(UnkAnimationComponent* self, u64 key) {
@@ -14,6 +15,6 @@ bool fn_7101179c3c(UnkAnimationComponent* self, u64 key) {
         return false;
     UnkTrackEntry* entry = *it;
     if (entry && entry->field_0x70)
-        return fn_710002fb70(reinterpret_cast<char*>(entry->field_0x70) + 0xb0);
+        return fn_710002fb70(&reinterpret_cast<UnkNodeTrack_l2d2cac*>(entry->field_0x70)->timer);
     return false;
 }

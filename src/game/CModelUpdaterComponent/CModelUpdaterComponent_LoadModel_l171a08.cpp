@@ -17,6 +17,7 @@
 #include "game/GetScaledBoneChainMatrixById.h"
 #include "game/UnkGameManagerIdTable.h"
 #include "game/UnkModel.h"
+#include "game/UnkModelUpdater_l171a08.h"
 #include "game/UnkRenderManager.h"
 #include "game/UnkTU127.h"
 #include "game/UnkTU253.h"
@@ -46,26 +47,9 @@ struct UnkResRegistry_l171a08 {
     AssetPathTable paths;  // 0x118
 };
 
-struct UnkModelOwner_l171a08 {
-    u8 pad_0x0[0x94];
-    base::math::Vector3 scale;  // 0x94
-    u8 pad_0xa0[0x300];
-    u32 keeps_model;  // 0x3a0
-};
-
-struct UnkModelUpdater_l171a08 {
-    u8 pad_0x0[0x30];
-    UnkModelOwner_l171a08* owner;  // 0x30
-    u8 pad_0x38[0x8];
-    s32 layer;                     // 0x40
-    CFilePathStrId loaded_path;    // 0x48
-    UnkModel* model;               // 0x50
-    u8 pad_0x58[0x8];
-    f32 height;  // 0x60
-
-    const base::math::Vector3& Scale() const { return *(owner ? &owner->scale : &g_unk_710164d0a4); }
-};
-static_assert(__builtin_offsetof(UnkModelUpdater_l171a08, height) == 0x60, "UnkModelUpdater_l171a08 layout");
+static inline const base::math::Vector3& Scale(const UnkModelUpdater_l171a08* self) {
+    return *(self->owner ? &self->owner->scale : &g_unk_710164d0a4);
+}
 
 // The cache of loaded models, created on first use.
 static inline UnkResourceCache_ca4ec* ModelCache() {
@@ -189,7 +173,7 @@ bool fn_7101171a08(UnkModelUpdater_ovb0032* updater, const void* path, const CRn
         fn_71002199d8(g_unk_7101d47300, reinterpret_cast<UnkItemBase_71011a91c4*>(&cached->field_0x8), 0);
 
     if (self->model) {
-        const base::math::Vector3 scale = self->Scale();
+        const base::math::Vector3 scale = Scale(self);
         fn_71001435f0(self->model, &scale);
         const bool active = fn_710024fbc8(self);
         fn_710014364c(self->model, active);

@@ -7,6 +7,7 @@
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/UnkMotionRule.h"
+#include "game/UnkNodeTrack_l2d2cac.h"
 #include "game/UnkTU1134.h"
 #include "game/UnkTU1141.h"
 #include "types.h"
@@ -69,9 +70,10 @@ void fn_71002d596c(UnkTrackList_b0249* self) {
         UnkTrack* track = (*p)->track;
         if (!track || !fn_710070d500(track))
             continue;
-        void* part = reinterpret_cast<char*>(track) + 0x38;
+        auto* node_track = reinterpret_cast<UnkNodeTrack_l2d2cac*>(track);
+        void* part = node_track->weights;
         UnkFlags_71007142e8 flags = UnkFlagsAll_71007142e8();
         fn_7100714eb4(part, &flags.bits);
-        *reinterpret_cast<f32*>(reinterpret_cast<char*>(track) + 0xa8) = fn_710070d890(track);
+        node_track->time = fn_710070d890(track);
     }
 }
