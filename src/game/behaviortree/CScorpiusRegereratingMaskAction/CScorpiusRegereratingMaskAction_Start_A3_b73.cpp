@@ -10,6 +10,7 @@
 #include "game/CAnimationComponent.h"
 #include "game/CCharClassTweakPlayRateTrack.h"
 #include "game/UnkAnimationComponent.h"
+#include "game/UnkCoreXLink_A2_b73.h"
 #include "game/behaviortree/CBehavior.h"
 #include "game_s2/WeakHandle.h"
 #include "types.h"
@@ -41,24 +42,18 @@ struct UnkMaskOwner_A3_b73 {
     UnkAnimationComponent* field_0x220;
 };
 
-struct UnkMaskTrackLink_A3_b73 {
-    u8 pad_0x0[0x8];
-    void* context;
-    void (*callback)();
-};
-
 struct UnkMaskStart_A3_b73 {
     u8 pad_0x0[0x18];
     UnkMaskOwner_A3_b73* owner;
     u8 pad_0x20[0xc];
     u32 field_0x2c;
     u64 field_0x30;
-    UnkMaskTrackLink_A3_b73 link;  // 0x38
+    UnkCoreXLink_A2_b73 link;  // 0x38
     UnkWeakRef handle;         // 0x50
 };
 
 // Takes the callback link off the track it is hooked to and drops the handle to that track.
-static inline void UnhookTrackLink(UnkMaskStart_A3_b73* self, UnkMaskTrackLink_A3_b73* link) {
+static inline void UnhookTrackLink(UnkMaskStart_A3_b73* self, UnkCoreXLink_A2_b73* link) {
     if (WeakHandle* handle = self->handle.handle) {
         if (UnkWeakTarget* target = handle->target)
             fn_710117b3f0(target, link);
@@ -73,7 +68,7 @@ static inline void UnhookTrackLink(UnkMaskStart_A3_b73* self, UnkMaskTrackLink_A
 void fn_710068ce30(UnkMaskStart_A3_b73* self) {
     fn_7100394bd0(reinterpret_cast<UnkStruct_0x68*>(self));
     UnkWeakTarget* track = reinterpret_cast<UnkWeakTarget*>(self->owner->field_0x220);
-    UnkMaskTrackLink_A3_b73* link = &self->link;
+    UnkCoreXLink_A2_b73* link = &self->link;
     link->context = self;
     link->callback = fn_710068db84;
     UnhookTrackLink(self, link);

@@ -12,25 +12,13 @@
 #include "game/UnkFollowPathRequest.h"
 #include "game/UnkKraidCreatureVec.h"
 #include "game/UnkTU2523.h"
+#include "game/behaviortree/UnkHeldRef_l5a5b98.h"
 #include "game_s2/UnkParams.h"
 #include "game_s2/WeakHandle.h"
 #include "types.h"
 
 using base::math::Vector3;
 using base::reflection::ReflectedObject;
-
-// Keeps a counted reference for as long as it lives.
-struct UnkHeldRef_l64755c {
-    WeakHandle* handle;
-
-    explicit UnkHeldRef_l64755c(WeakHandle* h) : handle(h) {
-        if (handle)
-            ++handle->ref_count;
-    }
-    ~UnkHeldRef_l64755c() { ResetRef(&handle); }
-
-    UnkWeakTarget* Target() const { return handle ? handle->target : nullptr; }
-};
 
 struct UnkPathHolder_l64755c {
     u8 pad_0x0[0x30];
@@ -145,7 +133,7 @@ void fn_710064755c(UnkQuetzoaFollowPath_l64755c* self) {
 
     UnkFollowPathRequest request;
     request.kind = 2;
-    if (UnkWeakTarget* holder = UnkHeldRef_l64755c(state->target).Target()) {
+    if (UnkWeakTarget* holder = UnkHeldRef_l5a5b98(state->target).Target()) {
         request.path.Set(reinterpret_cast<u64>(reinterpret_cast<UnkPathHolder_l64755c*>(holder)->path));
         request.path_index.Set(state->path_index);
         const Vector3 direction = movement->direction;

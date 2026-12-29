@@ -14,6 +14,7 @@
 #include "game/CAnimationComponent.h"
 #include "game/CEnemyMovement.h"
 #include "game/UnkActor.h"
+#include "game/UnkCoreXLink_A2_b73.h"
 #include "game/UnkTimelineCalls.h"
 #include "game/UnkTimelineComponent.h"
 #include "game/behaviortree/CBehavior.h"
@@ -28,12 +29,6 @@ void fn_710036c338();
 
 struct UnkSwitchModesAI_A2_b75 {
     void** vtable;
-};
-
-struct UnkSwitchModesLink_A2_b75 {
-    u8 pad_0x0[0x8];
-    void* context;
-    void (*callback)();
 };
 
 struct UnkSwitchModesAction_A2_b75 {
@@ -60,12 +55,12 @@ struct UnkSwitchModesAction_A2_b75 {
     void* anim;                   // 0x88
     bool in_smart_link;           // 0x90
     u8 pad_0x91[0x7];
-    UnkSwitchModesLink_A2_b75 link;  // 0x98
+    UnkCoreXLink_A2_b73 link;  // 0x98
     UnkWeakRef handle;           // 0xb0
 };
 
 // Takes `link` off the animation the action listens to and drops the handle to it.
-static inline void StopListeningToTrack(UnkSwitchModesAction_A2_b75* self, UnkSwitchModesLink_A2_b75* link) {
+static inline void StopListeningToTrack(UnkSwitchModesAction_A2_b75* self, UnkCoreXLink_A2_b73* link) {
     if (WeakHandle* handle = self->handle.handle) {
         if (UnkWeakTarget* target = handle->target)
             fn_710117b3f0(target, link);
@@ -105,7 +100,7 @@ void CSwitchBetweenAIModesAction_Start(UnkSwitchModesAction_A2_b75* self) {
         id = self->sTimelineEnd.data->Key();
         fn_7100a2b7b8(timeline, &id);
     }
-    UnkSwitchModesLink_A2_b75* link = &self->link;
+    UnkCoreXLink_A2_b73* link = &self->link;
     link->context = self;
     link->callback = fn_710036c338;
     UnkWeakTarget* track = static_cast<UnkWeakTarget*>(self->owner->field_0x220);

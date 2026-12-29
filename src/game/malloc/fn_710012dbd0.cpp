@@ -6,22 +6,11 @@
 #include "game/UnkBox2D.h"
 #include "game/UnkContact2D.h"
 #include "game/UnkSweep2D.h"
+#include "game/logic/collision/UnkPolygonHit.h"
 #include "game/malloc.h"
 #include "types.h"
 
 using base::math::CVector2D;
-using base::math::CVector3D;
-
-// One contact point (0x2c bytes): the position, two vectors that belong to the first and the
-// second shape of the pair (swapped when the pair is reported the other way round), and flags.
-struct UnkContactPoint {
-    CVector3D point;
-    CVector3D normal_a;
-    CVector3D normal_b;
-    u32 field_0x24;
-    u32 flags;
-};
-static_assert(sizeof(UnkContactPoint) == 0x2c, "UnkContactPoint layout");
 
 static inline CVector2D Vec(f32 x, f32 y) {
     CVector2D v;
@@ -37,6 +26,8 @@ static inline const f32& Min(const f32& a, const f32& b) {
     return a < b ? a : b;
 }
 
+// The contact's two normals belong to the first and the second shape of the pair (swapped when the pair is
+// reported the other way round).
 bool fn_710012dbd0(const UnkBox2D* a, void* x5, const void* b, UnkContactPoint* out) {
     const CVector2D* move = static_cast<const CVector2D*>(x5);
     const UnkBox2D* target = static_cast<const UnkBox2D*>(b);

@@ -12,6 +12,7 @@
 #include "game/CWaterTriggerChangeComponent.h"
 #include "game/UnkDef_7100fc4b34.h"
 #include "game/UnkGameBlackboard.h"
+#include "game/UnkGameManagerNamedDef.h"
 #include "game/UnkItemProperties.h"
 #include "game/UnkTU1645.h"
 #include "game/UnkTU500.h"
@@ -34,14 +35,7 @@ static inline const CGameBBPropID& Qid(UnkPropertyEx<>& item) {
     return qid;
 }
 
-// A definition whose qualified id is kept as a string (built by fn_7100ae9d7c), with named
-// sub-ids looked up in a map (fn_71003327a4).
-struct UnkNamedDef_7100fc4b34 : GameBBPropDef {
-    u64 field_0x8;
-    UnkQualifiedName name;
-};
-
-static inline UnkSubId_7100fc4b34 SubId(UnkNamedDef_7100fc4b34& def, const CStrId& name) {
+static inline UnkSubId_7100fc4b34 SubId(UnkGameManagerNamedDef& def, const CStrId& name) {
     if (!def.name.str || !def.name.str[0])
         fn_7100ae9d7c(&def.name, &def, base::global::CStrId::Empty());
     return fn_71003327a4(&def.name, &name);
@@ -188,12 +182,12 @@ bool fn_7100fc4b34(UnkOwner_7100fc4b34* self, CBlackboard* a, CBlackboard* b, Un
     out->field_0x28 = flag;
     out->field_0x39 = 0;
     s32 mode = 0;
-    Get<fn_7100395a30>(a, GameManagerIdTable().field_0x2050, SubId(reinterpret_cast<UnkNamedDef_7100fc4b34&>(g_unk_7172759e10), GameManagerIdTable().field_0x1008),
+    Get<fn_7100395a30>(a, GameManagerIdTable().field_0x2050, SubId(reinterpret_cast<UnkGameManagerNamedDef&>(g_unk_7172759e10), GameManagerIdTable().field_0x1008),
                        &mode);
     out->field_0x44 = mode;
     out->field_0x3a = out->field_0x39 == 4 && out->field_0x44 == 4 ? 4 : 0;
     mode = 0;
-    Get<fn_7100395a30>(a, GameManagerIdTable().field_0x2050, SubId(reinterpret_cast<UnkNamedDef_7100fc4b34&>(g_unk_7172759e10), GameManagerIdTable().field_0x1360),
+    Get<fn_7100395a30>(a, GameManagerIdTable().field_0x2050, SubId(reinterpret_cast<UnkGameManagerNamedDef&>(g_unk_7172759e10), GameManagerIdTable().field_0x1360),
                        &mode);
     out->field_0x45 = mode;
     if (out->field_0x45 < 4 && out->field_0x44 == 4)

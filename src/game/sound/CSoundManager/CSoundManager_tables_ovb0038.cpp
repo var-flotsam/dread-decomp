@@ -26,6 +26,7 @@
 #include "base/reflection/UnkReflValue.h"
 #include "base/snd/CSoundSystem.h"
 #include "game/UnkBufferStringPool.h"
+#include "game/UnkInlineString.h"
 #include "game/UnkPathPairTemp_b45a1.h"
 #include "game/UnkTU101.h"
 #include "game/UnkTU23.h"
@@ -622,24 +623,15 @@ void fn_710102ab40(UnkStrIdMap_A6_b75<UnkSoundRecord18_b0038>* self,
     UnkStrIdMapEnd_A6_b75(self, out);
 }
 
-// A string with 0x80 bytes of inline storage (as in src/base/snd/CSoundSystemATK.cpp).
-struct UnkSoundInlineString_b0038 {
-    u8 str[0x30];
-    void** vtable;
-    u8 buffer[0x80];
-    u64 field_0xb8;
-    u32 field_0xc0;
-};
-
 struct UnkSoundNamed_b0038 {
     void** vtable;
-    UnkSoundInlineString_b0038 name;
+    UnkInlineString name;
 };
 
 void fn_7101028b08(UnkSoundNamed_b0038* self) {
     self->name = {};
     self->vtable = g_unk_7101cabad0 + 2;
-    UnkSoundInlineString_b0038* s = &self->name;
+    UnkInlineString* s = &self->name;
     CRntString_InitWithAllocator(reinterpret_cast<CRntString*>(s), reinterpret_cast<base::IAllocator*>(&s->vtable));
     s->vtable = g_unk_7101a1b750 + 2;
     s->field_0xb8 = 0;

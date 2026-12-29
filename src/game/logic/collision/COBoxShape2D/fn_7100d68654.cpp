@@ -4,6 +4,7 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/CVector.h"
 #include "base/spatial/COBox2D.h"
+#include "game/UnkBox3.h"
 #include "game/UnkOBoxPlacement.h"
 #include "game/UnkOBoxShape2D.h"
 #include "game/UnkTU54.h"
@@ -20,13 +21,8 @@ struct UnkAABox2D_ld68654 {
 // The axis-aligned bounds of an oriented box.
 UnkAABox2D_ld68654 fn_7100110550(const base::spatial::COBox2D* self);
 
-struct UnkWorldBounds_ld68654 {
-    base::math::CVector3D min;
-    base::math::CVector3D max;
-};
-
 // NON_MATCHING(minor): the same instructions in another order or with other registers; passes tools/equiv_test.py.
-UnkWorldBounds_ld68654 fn_7100d68654(const UnkOBoxShape2D* self, const Transform* xf) {
+UnkBox3 fn_7100d68654(const UnkOBoxShape2D* self, const Transform* xf) {
     UnkOBoxPlacement box = self->placement;
     base::math::CVector2D t = {xf->m[0][3], xf->m[1][3]};
     base::math::CVector2D center = {box.center.x + t.x, box.center.y + t.y};
@@ -34,7 +30,7 @@ UnkWorldBounds_ld68654 fn_7100d68654(const UnkOBoxShape2D* self, const Transform
     SetOBox2DAngleAndRebuildAxes(&box, fn_7100076acc(xf).z + box.angle);
     UnkAABox2D_ld68654 bounds = fn_7100110550(&box);
     f32 z = xf->m[2][3];
-    UnkWorldBounds_ld68654 result;
+    UnkBox3 result;
     result.min = {bounds.min.x, bounds.min.y, z};
     result.max = {bounds.max.x, bounds.max.y, z};
     return result;
