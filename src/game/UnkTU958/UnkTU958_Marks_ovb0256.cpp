@@ -8,6 +8,7 @@
 #include "game/UnkMarkArray_b256.h"
 #include "game/UnkTU958.h"
 #include "game/UnkTUProperty.h"
+#include "game/UnkWeakHandleNode.h"
 #include "game_s2/WeakHandle.h"
 #include "types.h"
 
@@ -88,14 +89,9 @@ struct UnkFlyOwner_b256 : UnkWeakTarget {
     UnkFlyComp_b256* comp;  // 0x240
 };
 
-struct UnkFlyHandleNode_b256 {
-    WeakHandle* handle;
-    UnkFlyHandleNode_b256* next;
-};
-
 struct UnkFlyMgr_b256 {
     u8 pad_0x0[0x40];
-    UnkFlyHandleNode_b256* head;  // 0x40
+    UnkWeakHandleNode* head;      // 0x40
     u8 pad_0x48[0x60];
     WeakHandle* handle;  // 0xa8
     u8 pad_0xb0[4];
@@ -120,7 +116,7 @@ void ZeroHeldOwnerCountIncrementOthersAndReleaseHandle(UnkFlyMgr_b256* self) {
     if (comp) {
         if (UnkFlyComp_b256* fly = AsPoisonFly(comp)) {
             fly->count = 0;
-            for (UnkFlyHandleNode_b256* n = self->head; n; n = n->next) {
+            for (UnkWeakHandleNode* n = self->head; n; n = n->next) {
                 UnkFlyOwner_b256* other = n->handle ? static_cast<UnkFlyOwner_b256*>(n->handle->target) : nullptr;
                 UnkWeakTarget* mine = self->handle ? self->handle->target : nullptr;
                 if (other == mine)

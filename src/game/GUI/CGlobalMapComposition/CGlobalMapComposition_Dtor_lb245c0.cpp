@@ -3,7 +3,7 @@
 // holders and the state machine, then the display object container's destructor.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkCloneHelpers.h"
-#include "base/DeferredSet.h"
+#include "base/UnkDeferredSetEntry.h"
 #include "base/UnkDestructors.h"
 #include "base/global/CRntSmallDictionary.h"
 #include "base/global/CRntString.h"
@@ -38,22 +38,6 @@ struct base::UnkValueHolderTraits<UnkMapHolderTag_lb245c0> {
 };
 using UnkMapHolder_lb245c0 = base::UnkValueHolder<UnkMapHolderTag_lb245c0>;
 static_assert(sizeof(UnkMapHolder_lb245c0) == 0x70, "UnkMapHolder_lb245c0 size");
-
-// A registration in a deferred set: it takes itself out of the set when destroyed.
-struct UnkMapRegistration_lb245c0 {
-    base::DeferredSet<void>* set;
-    void* field_0x8;
-    void* field_0x10;
-
-    ~UnkMapRegistration_lb245c0() {
-        if (set) {
-            fn_71004f3ea4(set, this);
-            set = nullptr;
-        }
-        field_0x10 = nullptr;
-        field_0x8 = nullptr;
-    }
-};
 
 // A string with inline storage: cleared, then destroyed.
 struct UnkMapInlineString_lb245c0 {
@@ -97,8 +81,8 @@ struct UnkGlobalMapComposition_lb245c0 {
     CStrId field_0x700;
     CStrId field_0x708;
     u8 pad_0x710[0x740 - 0x710];
-    UnkMapRegistration_lb245c0 field_0x740;
-    UnkMapRegistration_lb245c0 field_0x758;
+    UnkDeferredSetEntry field_0x740;
+    UnkDeferredSetEntry field_0x758;
     u8 pad_0x770[0x780 - 0x770];
     CStrId field_0x780;
     CStrId field_0x788;
@@ -115,8 +99,8 @@ void fn_7100b245c0(UnkGlobalMapComposition_lb245c0* self) {
     self->field_0x790.~CStrId();
     self->field_0x788.~CStrId();
     self->field_0x780.~CStrId();
-    self->field_0x758.~UnkMapRegistration_lb245c0();
-    self->field_0x740.~UnkMapRegistration_lb245c0();
+    self->field_0x758.~UnkDeferredSetEntry();
+    self->field_0x740.~UnkDeferredSetEntry();
     self->field_0x708.~CStrId();
     self->field_0x700.~CStrId();
     self->field_0x6f8.~CStrId();

@@ -11,6 +11,7 @@
 #include "game/CAbilityGhostAura.h"
 #include "game/CAnimationComponent.h"
 #include "game/UnkAnimationComponent.h"
+#include "game/UnkSplitInsertRequest.h"
 #include "game/UnkTU1455.h"
 #include "types.h"
 
@@ -20,43 +21,17 @@ using base::reflection::ReflectedObject;
 struct UnkAimHolder_l992c0c;
 void fn_71003529d4(UnkAimHolder_l992c0c* self, f32 value);
 
-// TActionInsertFlagset with an assignment of its own, so that a request's assignment copies its two flag
-// sets one by one after the block of plain members.
-struct UnkInsertFlags_l99ee20 {
-    u32 bits;
-
-    explicit UnkInsertFlags_l99ee20(u32 bits_) : bits(bits_) {}
-    UnkInsertFlags_l99ee20(const UnkInsertFlags_l99ee20& other) = default;
-    UnkInsertFlags_l99ee20& operator=(const UnkInsertFlags_l99ee20& other) {
-        bits = other.bits;
-        return *this;
-    }
-};
-
-// ActionInsertRequest with those flag sets.
-struct UnkInsertRequest_l99ee20 {
-    s64 action;                          // 0x0
-    ActionBlendTime time;                // 0x8
-    AnimTimeRef start;                   // 0x18
-    UnkInsertFlags_l99ee20 insertFlags;  // 0x24
-    UnkInsertFlags_l99ee20 layers;       // 0x28
-
-    UnkInsertRequest_l99ee20(ActionBlendTime time_, AnimTimeRef start_, u32 layers_)
-        : action(-1), time(time_), start(start_), insertFlags(0), layers(layers_) {}
-};
-static_assert(sizeof(UnkInsertRequest_l99ee20) == sizeof(ActionInsertRequest), "layout");
-
 // The default request: no action, the default time and start, no insert flags and the mask of all timeline
 // layers.
-static inline UnkInsertRequest_l99ee20 DefaultRequest_l99ee20() {
-    return UnkInsertRequest_l99ee20(ActionInsertRequest::DefaultTime(), ActionInsertRequest::DefaultStart(),
-                                    base::global::timeline::AllLayers().bits);
+static inline UnkSplitInsertRequest DefaultRequest_l99ee20() {
+    return UnkSplitInsertRequest(ActionInsertRequest::DefaultTime(), ActionInsertRequest::DefaultStart(),
+                                 base::global::timeline::AllLayers().bits);
 }
 
 // CSamusMovementState::CParams (vtable g_unk_7101a22cb8), then the vtable of the class built on it.
 struct UnkParams_l99ee20 {
     void* vtable;
-    UnkInsertRequest_l99ee20 request;  // 0x8
+    UnkSplitInsertRequest request;  // 0x8
     u32 field_0x38;
     Vector3 field_0x3c;
 
@@ -75,7 +50,7 @@ struct UnkTrackResult_l99ee20 {
     virtual void vf_0x0();
     virtual void vf_0x8();
     virtual void vf_0x10();
-    virtual void vf_0x18(UnkInsertRequest_l99ee20* request);
+    virtual void vf_0x18(UnkSplitInsertRequest* request);
 };
 
 struct UnkAimHolder_l99ee20 {
@@ -120,7 +95,7 @@ static inline void MoveAim(UnkAimHolder_l99ee20* holder) {
 }
 
 void fn_710099ee20(UnkGroundState_l99ee20* self) {
-    UnkInsertRequest_l99ee20 request = DefaultRequest_l99ee20();
+    UnkSplitInsertRequest request = DefaultRequest_l99ee20();
     UnkTrackQuery query = {fn_7100d32a38(), nullptr, -1.0f};
     fn_710117b08c(self->owner->animation, &query);
     if (!query.result)
