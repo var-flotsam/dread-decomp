@@ -4,9 +4,9 @@
 // fn_71001d7b64 (unit 259) over the string pool and fn_71002682e8 (unit 351,
 // navmesh::CDynamicSmartLinkGroup) over the file-path pool.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
-#include "base/core/CAsset.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
+#include "game/UnkCountedRef_b53.h"
 #include "types.h"
 
 namespace {
@@ -38,33 +38,10 @@ struct UnkMovedId_b58 {
     }
 };
 
-// As UnkCountedRef_b53.
-struct UnkCountedRef_b58 {
-    base::core::CAsset* ptr;
-
-    UnkCountedRef_b58(UnkCountedRef_b58&& other) {
-        ptr = nullptr;
-        if (ptr != other.ptr) {
-            base::core::CAsset* p = other.ptr;
-            if (p)
-                ++p->ref_count;
-            base::core::CAsset* old = ptr;
-            if (old && --old->ref_count == 0)
-                fn_710001737c(old);
-            ptr = p;
-        }
-    }
-    ~UnkCountedRef_b58() {
-        base::core::CAsset* p = ptr;
-        if (p && --p->ref_count == 0)
-            fn_710001737c(p);
-    }
-};
-
 template <StringPool** Pool>
 struct UnkNamedRef_b58 {
     UnkMovedId_b58<Pool> name;
-    UnkCountedRef_b58 ref;
+    UnkCountedRef_b53 ref;
 };
 
 template <StringPool** Pool>

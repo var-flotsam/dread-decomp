@@ -10,6 +10,7 @@
 #include "game/CCharacterMovement.h"
 #include "game/UnkAssignedSlot.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkHitVec_l64b884.h"
 #include "game/UnkMatrix44_7100078c9c.h"
 #include "game/UnkTU2510.h"
 #include "game/UnkTU2553.h"
@@ -49,21 +50,14 @@ struct UnkHitRefB_l63a7ec {
     }
 };
 
-// A vector copied component by component.
-struct UnkHitVec_l63a7ec {
-    f32 x, y, z;
-
-    UnkHitVec_l63a7ec(f32 x_, f32 y_, f32 z_) : x(x_), y(y_), z(z_) {}
-};
-
 // A collision hit (0x48 bytes).
 struct UnkCollisionHit_l63a7ec {
     UnkHitRefA_l63a7ec object;
     UnkHitRefB_l63a7ec field_0x8;
     s32 id;
-    UnkHitVec_l63a7ec point;
-    UnkHitVec_l63a7ec field_0x20;
-    UnkHitVec_l63a7ec normal;
+    UnkHitVec_l64b884 point;
+    UnkHitVec_l64b884 field_0x20;
+    UnkHitVec_l64b884 normal;
     u32 field_0x38;
     u32 flags;
     u32 field_0x40;

@@ -12,28 +12,20 @@
 #include "game_s2/WeakHandle.h"
 #include "types.h"
 
-struct UnkLink_b40 {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void Release();  // 0x10
-    u32 ref_count;  // 0x8
-    void* owner;  // 0x10
-};
-
 struct UnkListener_b40 {
     void** vtable;
     u8 pad_0x8[0x10];
-    UnkLink_b40* link;  // 0x18
+    WeakHandle* link;  // 0x18
 };
 
 static inline void Detach_b40(UnkListener_b40* self, void** vtable, int which) {
     self->vtable = vtable;
-    UnkLink_b40* link = self->link;
+    WeakHandle* link = self->link;
     if (!link)
         return;
-    if (void* owner = link->owner) {
+    if (UnkWeakTarget* owner = link->target) {
         if (which == 0)
-            fn_710117b3f0((UnkWeakTarget*)owner, self);
+            fn_710117b3f0(owner, self);
         else if (which == 1)
             fn_710083b0bc(owner, self);
         else
@@ -43,7 +35,7 @@ static inline void Detach_b40(UnkListener_b40* self, void** vtable, int which) {
             return;
     }
     if (--link->ref_count == 0)
-        link->Release();
+        link->vf_0x10();
 }
 
 void fn_71003149a8(UnkListener_b40* self) { Detach_b40(self, &g_unk_7101a22d48[2], 0); }

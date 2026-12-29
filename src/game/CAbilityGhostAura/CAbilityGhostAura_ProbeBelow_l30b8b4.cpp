@@ -6,6 +6,7 @@
 #include "base/math/CVector.h"
 #include "game/CAbilityGhostAura.h"
 #include "game/CCharacterMovement.h"
+#include "game/UnkHitVec_l64b884.h"
 #include "game/UnkTU2689.h"
 #include "game/UnkXformNode.h"
 #include "types.h"
@@ -28,18 +29,13 @@ struct UnkHitRef_l30b8b4 {
     }
 };
 
-struct UnkHitVec_l30b8b4 {
-    f32 x, y, z;
-    UnkHitVec_l30b8b4(f32 x_, f32 y_, f32 z_) : x(x_), y(y_), z(z_) {}
-};
-
 struct UnkCollisionHit_l30b8b4 {
     UnkHitRef_l30b8b4 object;
     UnkHitRef_l30b8b4 field_0x8;
     s32 id;
-    UnkHitVec_l30b8b4 point;
-    UnkHitVec_l30b8b4 field_0x20;
-    UnkHitVec_l30b8b4 normal;
+    UnkHitVec_l64b884 point;
+    UnkHitVec_l64b884 field_0x20;
+    UnkHitVec_l64b884 normal;
     u32 field_0x38;
     u32 flags;
     u32 field_0x40;

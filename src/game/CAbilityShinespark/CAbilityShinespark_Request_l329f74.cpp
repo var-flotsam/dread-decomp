@@ -10,22 +10,18 @@
 #include "game/UnkCollisionRecord.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkGameManagerIdTable.h"
+#include "game/UnkGroundRequestBase_l99db00.h"
 #include "game/UnkTU1730.h"
 #include "types.h"
 
 __attribute__((visibility("hidden"))) extern base::global::CStrId g_unk_71726b09a8;
-
-struct UnkReqBase_l329f74 {
-    void* vtable;
-    UnkReqBase_l329f74() { vtable = g_unk_7101a22cb8 + 2; }
-};
 
 struct UnkReqSpeed_l329f74 {
     f32 x;
     f32 y;
 };
 
-struct UnkRequest_l329f74 : UnkReqBase_l329f74 {
+struct UnkRequest_l329f74 : UnkGroundRequestBase_l99db00 {
     ActionInsertRequest params;
     u32 mode;
     UnkReqSpeed_l329f74 speed;

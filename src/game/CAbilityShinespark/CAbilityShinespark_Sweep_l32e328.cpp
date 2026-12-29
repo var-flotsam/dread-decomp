@@ -2,10 +2,11 @@
 // collision tree, then sweeps the shape along it, and moves `out` from `pos` by the free distance (less one
 // unit), flagging a hit.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
-#include "base/RefCounted.h"
 #include "base/math/CVector.h"
 #include "base/math/UnkSegment2D.h"
 #include "base/math/Vector3.h"
+#include "game/UnkBallHitRef_l5cf2e8.h"
+#include "game/UnkHitVec_l64b884.h"
 #include "game/UnkMatrix44_7100078c9c.h"
 #include "game/UnkSweep2D.h"
 #include "game/UnkTU2510.h"
@@ -22,30 +23,13 @@ using base::math::Vector3;
 struct UnkVectorHolder110;
 f32 fn_7100125a3c(const UnkVectorHolder110* self);
 
-struct UnkSweepRef_l32e328 {
-    base::RefCounted* ptr;
-
-    UnkSweepRef_l32e328() : ptr(nullptr) {}
-    ~UnkSweepRef_l32e328() {
-        if (base::RefCounted* p = ptr) {
-            if (--p->ref_count == 0)
-                p->Delete();
-        }
-    }
-};
-
-struct UnkSweepVec_l32e328 {
-    f32 x, y, z;
-    UnkSweepVec_l32e328(f32 x_, f32 y_, f32 z_) : x(x_), y(y_), z(z_) {}
-};
-
 struct UnkSweepHit_l32e328 {
-    UnkSweepRef_l32e328 object;
-    UnkSweepRef_l32e328 field_0x8;
+    UnkBallHitRef_l5cf2e8 object;
+    UnkBallHitRef_l5cf2e8 field_0x8;
     s32 id;
-    UnkSweepVec_l32e328 point;
-    UnkSweepVec_l32e328 field_0x20;
-    UnkSweepVec_l32e328 normal;
+    UnkHitVec_l64b884 point;
+    UnkHitVec_l64b884 field_0x20;
+    UnkHitVec_l64b884 normal;
     f32 fraction;  // 0x38: how far along the cast the hit is
     u32 flags;
     u32 field_0x40;

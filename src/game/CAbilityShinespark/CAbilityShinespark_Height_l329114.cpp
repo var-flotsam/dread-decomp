@@ -9,6 +9,7 @@
 #include "game/UnkActorPosition.h"
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkHitVec_l64b884.h"
 #include "game/UnkTU2510.h"
 #include "game/UnkTU2523.h"
 #include "game/UnkTU365.h"
@@ -75,18 +76,13 @@ struct UnkHitRef_l329114 {
     }
 };
 
-struct UnkHitVec_l329114 {
-    f32 x, y, z;
-    UnkHitVec_l329114(f32 x_, f32 y_, f32 z_) : x(x_), y(y_), z(z_) {}
-};
-
 struct UnkCollisionHit_l329114 {
     UnkHitRef_l329114 object;
     UnkHitRef_l329114 field_0x8;
     s32 id;
-    UnkHitVec_l329114 point;
-    UnkHitVec_l329114 field_0x20;
-    UnkHitVec_l329114 normal;
+    UnkHitVec_l64b884 point;
+    UnkHitVec_l64b884 field_0x20;
+    UnkHitVec_l64b884 normal;
     f32 fraction;
     u32 flags;
     u32 field_0x40;
@@ -151,7 +147,7 @@ void fn_7100329114(UnkShinespark_l329114* self) {
             PlayTimeline_l329114(actor, &g_unk_7101648f48);
         self->height = -1.0f;
     } else {
-        reinterpret_cast<UnkHitVec_l329114&>(point) = query.hit.point;
+        reinterpret_cast<UnkHitVec_l64b884&>(point) = query.hit.point;
         f32 fraction = query.hit.fraction;
         f32 height;
         if (fn_710117b348(animation, CCharClassApplyDC_ShinesparkLogicTrack::refl_GetClass())) {

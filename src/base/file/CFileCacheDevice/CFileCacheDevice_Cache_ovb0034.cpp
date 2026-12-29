@@ -7,6 +7,7 @@
 #include <new>
 
 #include "base/UnkRegistry.h"
+#include "base/file/UnkFileCacheNode.h"
 #include "base/global/CRntVector.h"
 #include "base/global/ChainedHashSet.h"
 #include "base/animation/CAnimationResource.h"
@@ -23,31 +24,25 @@ struct UnkCacheKey_ovb0034 {
     u32 hi;
 };
 
-struct UnkCacheNode_ovb0034 {
-    u64 key;
-    void* value;
-    UnkCacheNode_ovb0034* next;
-};
-
 // The set (base/global/ChainedHashSet.h; the layout of base/file/UnkFileCacheSet.h).
-using UnkCacheSet_ovb0034 = base::global::ChainedHashSet<UnkCacheNode_ovb0034>;
+using UnkCacheSet_ovb0034 = base::global::ChainedHashSet<UnkFileCacheNode>;
 
 void fn_71000866dc(char* set, UnkPoolIter* it);
 
-static inline UnkCacheNode_ovb0034** Bucket(UnkCacheSet_ovb0034* set, u32 bucket) {
-    return reinterpret_cast<UnkCacheNode_ovb0034**>(fn_7100086810(reinterpret_cast<char*>(set), bucket));
+static inline UnkFileCacheNode** Bucket(UnkCacheSet_ovb0034* set, u32 bucket) {
+    return reinterpret_cast<UnkFileCacheNode**>(fn_7100086810(reinterpret_cast<char*>(set), bucket));
 }
 
 // Where a lookup ended: the node (or null), the node before it, the set, the bucket and the set's
 // modification count (the layout of base::global::UnkPoolIter).
 struct UnkCacheFound_ovb0034 {
-    UnkCacheNode_ovb0034* node;
-    UnkCacheNode_ovb0034* prev;
+    UnkFileCacheNode* node;
+    UnkFileCacheNode* prev;
     UnkCacheSet_ovb0034* set;
     u32 bucket;
     u32 version;
 
-    UnkCacheFound_ovb0034(UnkCacheNode_ovb0034* n, UnkCacheNode_ovb0034* p, UnkCacheSet_ovb0034* s, u32 b)
+    UnkCacheFound_ovb0034(UnkFileCacheNode* n, UnkFileCacheNode* p, UnkCacheSet_ovb0034* s, u32 b)
         : node(n), prev(p), set(s), bucket(b), version(s ? s->version : 0) {}
 };
 
@@ -60,8 +55,8 @@ static inline void Find(UnkCacheFound_ovb0034* it, UnkCacheSet_ovb0034* set, con
         new (it) UnkCacheFound_ovb0034(nullptr, nullptr, set, -1);
         return;
     }
-    UnkCacheNode_ovb0034* prev = nullptr;
-    UnkCacheNode_ovb0034* node = *Bucket(set, bucket);
+    UnkFileCacheNode* prev = nullptr;
+    UnkFileCacheNode* node = *Bucket(set, bucket);
     while (node && node->key != *reinterpret_cast<const u64*>(key)) {
         prev = node;
         node = node->next;
@@ -69,10 +64,12 @@ static inline void Find(UnkCacheFound_ovb0034* it, UnkCacheSet_ovb0034* set, con
     new (it) UnkCacheFound_ovb0034(node, prev, set, bucket);
 }
 
-void fn_71000861bc(UnkCacheSet_ovb0034* set, const UnkCacheKey_ovb0034* key) {
+struct UnkCacheNode_ovb0034;
+
+void fn_71000861bc(base::global::ChainedHashSet<UnkCacheNode_ovb0034>* set, const UnkCacheKey_ovb0034* key) {
     alignas(UnkCacheFound_ovb0034) char raw[sizeof(UnkCacheFound_ovb0034)];
     UnkCacheFound_ovb0034* it = reinterpret_cast<UnkCacheFound_ovb0034*>(raw);
-    Find(it, set, key);
+    Find(it, reinterpret_cast<UnkCacheSet_ovb0034*>(set), key);
     fn_71000866dc(reinterpret_cast<char*>(set), reinterpret_cast<UnkPoolIter*>(it));
 }
 

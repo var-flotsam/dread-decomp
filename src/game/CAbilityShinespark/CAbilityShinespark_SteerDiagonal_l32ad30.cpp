@@ -2,11 +2,11 @@
 // steering helper; against a wall or a floor, segments from the body's centre and its two edges are cast towards
 // the surface, and the spark stops when one of them hits something solid.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
-#include "base/RefCounted.h"
 #include "base/math/CVector.h"
 #include "base/math/Vector3.h"
 #include "game/CAbilityLayout.h"
 #include "game/CAbilityShinespark.h"
+#include "game/UnkCollisionHit_l64b884.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTU2510.h"
 #include "game/UnkTU365.h"
@@ -21,43 +21,10 @@ bool fn_71010dca80(UnkMovementOwner_b45a3* self, const void* arg);
 
 __attribute__((visibility("hidden"))) extern const u8 g_unk_7101648eb0[];
 
-struct UnkHitRef_l32ad30 {
-    base::RefCounted* ptr;
-
-    UnkHitRef_l32ad30() : ptr(nullptr) {}
-    ~UnkHitRef_l32ad30() {
-        if (base::RefCounted* p = ptr) {
-            if (--p->ref_count == 0)
-                p->Delete();
-        }
-    }
-};
-
-struct UnkHitVec_l32ad30 {
-    f32 x, y, z;
-    UnkHitVec_l32ad30(f32 x_, f32 y_, f32 z_) : x(x_), y(y_), z(z_) {}
-};
-
-struct UnkCollisionHit_l32ad30 {
-    UnkHitRef_l32ad30 object;
-    UnkHitRef_l32ad30 field_0x8;
-    s32 id;
-    UnkHitVec_l32ad30 point;
-    UnkHitVec_l32ad30 field_0x20;
-    UnkHitVec_l32ad30 normal;
-    u32 field_0x38;
-    u32 flags;
-    u32 field_0x40;
-
-    UnkCollisionHit_l32ad30()
-        : id(-1), point(0.0f, 0.0f, 0.0f), field_0x20(0.0f, 0.0f, 0.0f), normal(0.0f, 0.0f, 0.0f), field_0x38(0),
-          flags(0), field_0x40(0) {}
-};
-
 // The hit query a segment test fills; it keeps the closest hit to its origin.
 struct UnkSegmentHitQuery_l32ad30 {
     void** vtable;
-    UnkCollisionHit_l32ad30 hit;
+    UnkCollisionHit_l64b884 hit;
     bool field_0x50;
     u32 field_0x54;
     CVector3D origin;

@@ -8,6 +8,7 @@
 #include "base/math/Vector3.h"
 #include "game/CAbilityMultiLockon.h"
 #include "game/UnkActor.h"
+#include "game/UnkHitVec_l64b884.h"
 #include "game/UnkQueryBox.h"
 #include "game/UnkTU2509.h"
 #include "game/UnkTU2704.h"
@@ -29,16 +30,11 @@ struct UnkLineActor_l63acc4 : UnkActor {
     UnkLineArea_l63acc4* area;  // 0x398
 };
 
-struct UnkHitVec_l63acc4 {
-    f32 x, y, z;
-    UnkHitVec_l63acc4(f32 x_, f32 y_, f32 z_) : x(x_), y(y_), z(z_) {}
-};
-
 struct UnkCollisionHit_l63acc4 {
     s32 id;
-    UnkHitVec_l63acc4 point;
-    UnkHitVec_l63acc4 field_0x10;
-    UnkHitVec_l63acc4 normal;
+    UnkHitVec_l64b884 point;
+    UnkHitVec_l64b884 field_0x10;
+    UnkHitVec_l64b884 normal;
     u32 field_0x28;
     u32 flags;
 
