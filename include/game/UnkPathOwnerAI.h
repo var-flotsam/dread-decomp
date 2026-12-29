@@ -14,7 +14,7 @@ struct UnkPathOwnerPoint {
     f32 x, y, z;
 };
 
-// An AI component as unit 2702 reads the path it follows.
+// An AI component as unit 2702 reads its path.
 struct UnkPathOwnerAI {
     u8 pad_0x0[0x30];
     UnkPathOwnerActor* owner;  // 0x30

@@ -12,7 +12,7 @@
 #include "game/CBossAIComponent.h"
 #include "game/CEnemyMovement.h"
 #include "game/UnkActor.h"
-#include "game/UnkSinkStateParams.h"
+#include "game/UnkParams_7101a24b80.h"
 #include "game/behaviortree/CSwitchBetweenAIModesAction.h"
 #include "reflected/CQuetzoaXAIComponent.h"
 #include "types.h"
@@ -45,7 +45,7 @@ u32 fn_710063f944(UnkQuetzoaXAI_b58* component, UnkQuetzoaXMessage_b58* msg) {
         UnkEffectSink* sink = static_cast<UnkEffectSink*>(owner->field_0x218);
         UnkActor* other = fn_7100d7c990(owner);
         if (anim && sink && other) {
-            UnkSinkStateParams params;
+            UnkParams_7101a24b80 params;
             params.vtable = g_unk_7101a24b80 + 2;
             params.field_0x8.has = false;
             params.field_0x10.has = false;

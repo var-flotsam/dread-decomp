@@ -3,7 +3,7 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 
-// A small record in the event-source objects of units 1449 to 1454; the vtable it is destroyed with is the
+// A small record in objects of units 1449, 1452, 1454 and 1461; the vtable it is destroyed with is the
 // caller's.
 struct UnkVtableRecord_0x28 {
     void* vtable;

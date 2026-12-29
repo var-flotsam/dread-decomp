@@ -4,8 +4,8 @@
 #include "base/reflection/ReflectedClass.h"
 #include "types.h"
 
-// The part of a behaviour tree (at +0x40) that finds its nodes by a 64-bit key.
-struct UnkBehaviorNodeMap {
+// The part of an animation tree (what its +0x40 points to) that finds its nodes by a 64-bit key.
+struct UnkAnimTreeNodeMap {
     u8 pad_0x0[0x78];
     base::reflection::ReflectedObject** values;  // 0x78
     u64* keys;                                   // 0x80
@@ -19,4 +19,4 @@ struct UnkBehaviorNodeMap {
         return values + count;
     }
 };
-static_assert(__builtin_offsetof(UnkBehaviorNodeMap, count) == 0x88, "UnkBehaviorNodeMap layout");
+static_assert(__builtin_offsetof(UnkAnimTreeNodeMap, count) == 0x88, "UnkAnimTreeNodeMap layout");

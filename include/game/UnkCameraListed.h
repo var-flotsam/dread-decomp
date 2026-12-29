@@ -2,8 +2,8 @@
 
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 
-// The object the camera component's list holds, called when it is added (slots 0x48 and 0x40) and removed (slot
-// 0x48).
+// What the camera component's list holds: told through slot 0x40 when it is added (slot 0x48 first when it was
+// listed already) and through slot 0x48 when it is removed.
 struct UnkCameraListed {
     virtual void vf_0x0();
     virtual void vf_0x8();

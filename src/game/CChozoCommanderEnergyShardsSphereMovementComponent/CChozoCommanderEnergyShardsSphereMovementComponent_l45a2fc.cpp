@@ -6,7 +6,7 @@
 #include <math.h>
 #include <stdlib.h>
 
-#include "../../../src/game_s2/UnkSpitSend.h"
+#include "../../game_s2/UnkSpitSend.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkReflStatics.h"
 #include "game/UnkActor.h"
@@ -19,23 +19,6 @@
 #include "types.h"
 
 using base::global::CStrId;
-
-extern "C" int __cxa_guard_acquire(u64* guard);
-extern "C" void __cxa_guard_release(u64* guard);
-
-extern base::global::timeline::TLayers g_unk_7101d57cb8;  // every timeline layer, built on first use
-extern u64 g_unk_7101d57cc0;                              // its guard
-
-// AllLayers() with its guard named, so that it can be told from NoLayers()'s.
-inline const base::global::timeline::TLayers& AllLayers_l45a2fc() {
-    if (__builtin_expect(!(__atomic_load_n(reinterpret_cast<u8*>(&g_unk_7101d57cc0), __ATOMIC_ACQUIRE) & 1), 0)) {
-        if (__cxa_guard_acquire(&g_unk_7101d57cc0)) {
-            g_unk_7101d57cb8.bits = u8(~base::global::timeline::NoLayers().bits);
-            __cxa_guard_release(&g_unk_7101d57cc0);
-        }
-    }
-    return g_unk_7101d57cb8;
-}
 
 struct UnkActorDefFactory;
 struct UnkPowerUpLifeEntry_b52;
@@ -122,11 +105,14 @@ inline WeakHandle* HandleOf(UnkWeakTarget* target) {
     return handle;
 }
 
+struct UnkShardsSphereMovement_l459fb4;
+
 // NON_MATCHING(minor): the position's z is loaded before the first add of the random offset.
-void fn_710045a2fc(UnkSphereMovement_l45a2fc* self) {
+void fn_710045a2fc(UnkShardsSphereMovement_l459fb4* data) {
+    UnkSphereMovement_l45a2fc* self = reinterpret_cast<UnkSphereMovement_l45a2fc*>(data);
     if (UnkTimelineComponent* timeline = static_cast<UnkTimelineComponent*>(self->owner->field_0x2e8)) {
         base::reflection::UnkReflTypeIdArg mask;
-        mask.id = AllLayers_l45a2fc().bits;
+        mask.id = base::global::timeline::AllLayers().bits;
         fn_7100a2cb7c(timeline, &g_unk_7101649728, &mask.id, false, -1.0f);
     }
 

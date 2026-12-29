@@ -18,7 +18,7 @@
 #include "game/CCharClassScorpiusAIComponent.h"
 #include "game/CScorpiusAIComponent.h"
 #include "game/CShotManager/CTunableShotManager.h"
-#include "game/UnkBehaviorNodeMap.h"
+#include "game/UnkAnimTreeNodeMap.h"
 #include "game/UnkCollisionRecord.h"
 #include "game/UnkXformNode.h"
 #include "game/animtree/CLayerNode.h"
@@ -81,7 +81,7 @@ extern __attribute__((visibility("hidden"))) u64 g_unk_7172704218;  // the layer
 
 struct UnkScorpiusTree_ovb0093 {
     u8 pad_0x0[0x40];
-    UnkBehaviorNodeMap* map;  // 0x40
+    UnkAnimTreeNodeMap* map;  // 0x40
 };
 
 struct UnkScorpiusState_ovb0093 {
@@ -110,7 +110,7 @@ struct UnkScorpiusAI3_ovb0093 {
 
 // The layer node under g_unk_7172704218 in the tree, when it is a CLayerNode.
 static inline UnkLayerNode* FindLayer(UnkScorpiusTree_ovb0093* tree) {
-    UnkBehaviorNodeMap* map = tree->map;
+    UnkAnimTreeNodeMap* map = tree->map;
     ReflectedObject** it = map->Find(g_unk_7172704218);
     ReflectedObject* layer = nullptr;
     if (it != map->values + map->count) {

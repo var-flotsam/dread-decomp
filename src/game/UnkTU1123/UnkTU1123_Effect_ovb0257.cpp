@@ -10,7 +10,7 @@
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/CEnemyMovement.h"
-#include "game/UnkSinkStateParams.h"
+#include "game/UnkParams_7101a24b80.h"
 #include "game/UnkTU1124.h"
 #include "game/behaviortree/CSwitchBetweenAIModesAction.h"
 #include "types.h"
@@ -45,7 +45,7 @@ void fn_71007033c8(UnkTU1123_b257c* self) {
     fn_71007038c0(self);
     if (!self->owner->sink)
         return;
-    UnkSinkStateParams params;
+    UnkParams_7101a24b80 params;
     params.vtable = g_unk_7101a24b80 + 2;
     params.field_0x8.has = false;
     params.field_0x10.has = false;

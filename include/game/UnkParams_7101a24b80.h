@@ -5,8 +5,8 @@
 #include "game/behaviortree/UnkOpt_l5a5b98.h"
 #include "types.h"
 
-// The block sent to the effect sink (vtable g_unk_7101a24b80, kind 0).
-struct UnkSinkStateParams {
+// A block given to fn_71010c7e6c (vtable g_unk_7101a24b80, kind 0).
+struct UnkParams_7101a24b80 {
     void** vtable;
     UnkOpt_l5a5b98<u32> field_0x8;
     UnkOpt_l5a5b98<f32> field_0x10;
@@ -14,4 +14,4 @@ struct UnkSinkStateParams {
     UnkOpt_l5a5b98<base::math::CVector3D> field_0x28;
     u32 kind;  // 0x38
 };
-static_assert(__builtin_offsetof(UnkSinkStateParams, kind) == 0x38, "UnkSinkStateParams layout");
+static_assert(__builtin_offsetof(UnkParams_7101a24b80, kind) == 0x38, "UnkParams_7101a24b80 layout");

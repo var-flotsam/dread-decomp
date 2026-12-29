@@ -3,7 +3,8 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 
-// An input event as the GUI's compositions take it: its kind, and whether it was handled.
+// An input event as GUI::CDialogComposition, GUI::CPowerDescriptionComposition and GUI::CMissionLog take it:
+// its kind, and whether it was handled.
 struct UnkGuiInputEvent {
     u8 pad_0x0[0x8];
     s32 kind;  // 0x8

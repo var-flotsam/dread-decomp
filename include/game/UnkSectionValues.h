@@ -4,7 +4,8 @@
 #include "base/reflection/UnkReflValue.h"
 #include "types.h"
 
-// A blackboard section's values and their ids' hashes (UnkPropertyArrays in game/CBlackboard.h), as they are searched.
+// A blackboard section's values and their ids (UnkPropertyArrays in game/CBlackboard.h), the ids compared as
+// 64-bit words.
 struct UnkSectionValues {
     base::reflection::UnkReflValue* values;
     u64* ids;

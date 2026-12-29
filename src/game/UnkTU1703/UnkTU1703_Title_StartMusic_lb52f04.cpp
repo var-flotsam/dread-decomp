@@ -15,7 +15,7 @@
 #include "game/UnkGameManager.h"
 #include "game/UnkPlayingHandle_ovb0074.h"
 #include "game/UnkRumbleStrId_ovb0083.h"
-#include "game/UnkStreamRequestPath.h"
+#include "game/UnkStreamPath.h"
 #include "game/UnkTU0.h"
 #include "game/UnkTU101.h"
 #include "game/UnkTU23.h"
@@ -53,7 +53,7 @@ static inline void FadeOut(base::snd::SoundHandle* handle) {
 
 struct UnkTitleSoundDesc_lb52f04 {
     s32 group;
-    UnkStreamRequestPath path;  // 0x8
+    UnkStreamPath path;  // 0x8
     UnkRumbleStrId_ovb0083<g_string_pool> name;  // 0x10
     s32 direction;               // 0x18
     u32 field_0x1c;

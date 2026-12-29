@@ -45,7 +45,8 @@ struct UnkListenerList_daec80;
 UnkListenerList_daec80* fn_7100502868();
 struct UnkWaveMovement_b62a3;
 bool fn_7100502998(UnkWaveMovement_b62a3* self);
-void SetPolygonWindingDirection(UnkPolygon_b61* self, bool flag);
+struct UnkElem_0x48;
+void SetPolygonWindingDirection(UnkElem_0x48* elem, bool flag);
 
 // The charge sound.
 __attribute__((visibility("hidden"))) extern CFilePathStrId g_unk_71726dda90;
@@ -252,6 +253,7 @@ static inline void PlayCharge(UnkWaveShooter* self, f32 pitch) {
 }
 
 // CLEANUP(steering): tag: the sound description's default path is copied by its pointer (as in fn_7100552af0)
+// NON_MATCHING(minor): the same instructions in another order or with other registers; proved equivalent by tools/equiv_test.py.
 void fn_7100500a50(UnkUnit794_A3_b70* unit, f32 dt) {
     auto* self = reinterpret_cast<UnkWaveShooter*>(unit);
     self->wait += dt;
@@ -329,7 +331,7 @@ void fn_7100500a50(UnkUnit794_A3_b70* unit, f32 dt) {
             for (u32 i = 0; i < shape->polygon_count; ++i) {
                 if (const UnkPolygon_l500a50* polygon = shape->Polygon(i)) {
                     UnkPolygon_l500a50 outline(*polygon);
-                    SetPolygonWindingDirection(reinterpret_cast<UnkPolygon_b61*>(&outline), true);
+                    SetPolygonWindingDirection(reinterpret_cast<UnkElem_0x48*>(&outline), true);
                     water.Add(&outline);
                 }
             }

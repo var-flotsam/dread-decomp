@@ -4,7 +4,7 @@
 #include "game/UnkHitVec_l64b884.h"
 #include "types.h"
 
-// A collision hit without the two references UnkCollisionHit_l64b884 starts with.
+// A collision hit without the two references UnkCollisionHit_l64b884 starts with and without its last word.
 struct UnkHitWithoutRefs {
     s32 id;
     UnkHitVec_l64b884 point;

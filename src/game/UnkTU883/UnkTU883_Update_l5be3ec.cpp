@@ -23,23 +23,6 @@ using base::global::CStrId;
 using base::global::timeline::AllLayers;
 using base::global::timeline::NoLayers;
 
-extern "C" int __cxa_guard_acquire(u64* guard);
-extern "C" void __cxa_guard_release(u64* guard);
-
-extern base::global::timeline::TLayers g_unk_7101d57cb8;  // every timeline layer, built on first use
-extern u64 g_unk_7101d57cc0;                              // its guard
-
-// AllLayers() with its guard named, so that it can be told from NoLayers()'s.
-inline const base::global::timeline::TLayers& AllLayers_l5be3ec() {
-    if (__builtin_expect(!(__atomic_load_n(reinterpret_cast<u8*>(&g_unk_7101d57cc0), __ATOMIC_ACQUIRE) & 1), 0)) {
-        if (__cxa_guard_acquire(&g_unk_7101d57cc0)) {
-            g_unk_7101d57cb8.bits = u8(~base::global::timeline::NoLayers().bits);
-            __cxa_guard_release(&g_unk_7101d57cc0);
-        }
-    }
-    return g_unk_7101d57cb8;
-}
-
 struct UnkAnimComp_l178aec;
 bool fn_7101178aec(UnkAnimComp_l178aec* self, const u32* mask);
 
@@ -327,7 +310,7 @@ void fn_71005be3ec(UnkHydrogigaAI_l5be3ec* self, f32 dt) {
             u64 idle = idle_action.hash;
             CStrId right_action(*fn_7101177ae8(animation, right_track));
             if (IsWaterIdle(action))
-                UnkSendAction(animation, idle, track, 2, AllLayers_l5be3ec().bits);
+                UnkSendAction(animation, idle, track, 2, base::global::timeline::AllLayers().bits);
             if (IsWaterIdle(left_action))
                 UnkSendAction(animation, idle, left_track, 2, NoLayers().bits);
             if (IsWaterIdle(right_action))

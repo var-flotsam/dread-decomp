@@ -42,7 +42,7 @@ struct UnkGeneratorRecordView_la7d13c {
 
 struct UnkElectricGenerator_la7c8e8 {
     u8 pad_0x0[0x4d0];
-    UnkStrIdTableValue* values;         // 0x4d0: the generator's properties, by name
+    UnkStrIdTableValue* values;         // 0x4d0: the values of blackboard_ids
     u64* keys;                          // 0x4d8
     u32 count;                          // 0x4e0
     u8 pad_0x4e4[0x540 - 0x4e4];
