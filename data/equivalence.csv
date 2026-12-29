@@ -346,7 +346,6 @@ address,digest,verdict,rules,detail,proof,crosscheck
 0x71005447a0,a3:8ba26ebb9d263b60986efecb72a376b2,behaves,13,8 of 8 mutants rejected; similarity 23.8%; operations; mutants 64 made; 8 tried; 8 rejected; 0 unjudged; 0 sam,,
 0x71005455e8,a3:7c93c7c1c55f705d3a76a827f2a33837,proved,14,symbolic: every effect in an equivalent order and every value the same (tools/dread/symbolic.py); emulator tes,symbolic,inconclusive
 0x7100546074,a3:b8d7a8f49fb98ab45c546b949abc678d,proved,14,symbolic: every effect in an equivalent order and every value the same (tools/dread/symbolic.py); emulator tes,symbolic,inconclusive
-0x71005479a0,a3:7808458c22f6684757d102a070518599,proved,14,symbolic: every effect in an equivalent order and every value the same (tools/dread/symbolic.py); emulator tes,symbolic,inconclusive
 0x7100550e18,a3:c6c7ae4cff0a0e823313c4c6617f4463,behaves,13,8 of 8 mutants rejected; similarity 96.4%; control; mutants 13 made; 8 tried; 8 rejected; 0 unjudged; 0 same c,,
 0x7100551470,a3:3a73c7e99b495c9f4eeadbf95f0f5c54,behaves,13,8 of 8 mutants rejected; similarity 28.3%; control; mutants 19 made; 8 tried; 8 rejected; 0 unjudged; 1 same c,,
 0x7100551e4c,a3:fffe50fe61a05937af1bfa5db7472e00,behaves,13,8 of 8 mutants rejected; similarity 56.2%; operations; mutants 17 made; 8 tried; 8 rejected; 0 unjudged; 0 sam,,
