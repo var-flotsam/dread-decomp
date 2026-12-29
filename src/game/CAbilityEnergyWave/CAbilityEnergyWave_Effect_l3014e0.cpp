@@ -3,6 +3,7 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CFXComponent.h"
 #include "game/CAbilityLayout.h"
+#include "game/UnkFXObject_7101152b90.h"
 #include "types.h"
 
 struct UnkVec4_l3014e0 {
@@ -14,17 +15,6 @@ struct UnkTarget_l3014e0 {
     void vf_0xc8(UnkVec4_l3014e0* tint) { reinterpret_cast<void (*)(UnkTarget_l3014e0*, UnkVec4_l3014e0*)>(vtable[25])(this, tint); }
 };
 
-struct UnkEffect_l3014e0 {
-    void** vtable;
-    u8 pad_0x8[3];
-    u8 field_0xb;
-    void vf_0x90(u32 a) { reinterpret_cast<void (*)(UnkEffect_l3014e0*, u32)>(vtable[18])(this, a); }
-    void vf_0xd0(u32 a, u32 b, UnkVec4_l3014e0* v, u32 c) {
-        reinterpret_cast<void (*)(UnkEffect_l3014e0*, u32, u32, UnkVec4_l3014e0*, u32)>(vtable[26])(this, a, b, v, c);
-    }
-    s32 vf_0xf0() { return reinterpret_cast<s32 (*)(UnkEffect_l3014e0*)>(vtable[30])(this); }
-};
-
 struct UnkWorld;
 
 struct UnkOwner_l3014e0 {
@@ -33,6 +23,7 @@ struct UnkOwner_l3014e0 {
 };
 
 struct UnkObject;
+struct UnkEffect_l3014e0;
 
 UnkEffect_l3014e0* fn_71003014e0(CAbilityComponent* self, UnkTarget_l3014e0* target) {
     UnkVec4_l3014e0 tint;
@@ -40,7 +31,8 @@ UnkEffect_l3014e0* fn_71003014e0(CAbilityComponent* self, UnkTarget_l3014e0* tar
     if (target)
         target->vf_0xc8(&tint);
     UnkWorld* world = self->Owner<UnkOwner_l3014e0>()->field_0x280;
-    UnkEffect_l3014e0* part = reinterpret_cast<UnkEffect_l3014e0*>(fn_7101152b90(world, 0x6923d83cbb01adc0ull));
+    UnkFXObject_7101152b90* part =
+        reinterpret_cast<UnkFXObject_7101152b90*>(fn_7101152b90(world, 0x6923d83cbb01adc0ull));
     if (part) {
         if (fn_710114e668(reinterpret_cast<UnkObject*>(world), part->field_0xb)) {
             fn_710114fe8c(world, 0x6923d83cbb01adc0ull, 1, 1);
@@ -52,5 +44,5 @@ UnkEffect_l3014e0* fn_71003014e0(CAbilityComponent* self, UnkTarget_l3014e0* tar
             part = nullptr;
         }
     }
-    return part;
+    return reinterpret_cast<UnkEffect_l3014e0*>(part);
 }
