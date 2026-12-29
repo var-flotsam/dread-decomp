@@ -1,9 +1,9 @@
+// build-flags: debug-info
 // Unit 53: unpacks four bytes (x lowest) into a float RGBA colour scaled by 1/255, returned in memory.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/color/CColor4F.h"
 #include "types.h"
 
-// NON_MATCHING(minor): the same instructions in another order or with other registers; passes tools/equiv_test.py.
 base::color::CColor4F fn_7100076920(u32 packed) {
     const f32 scale = 1.0f / 255.0f;
     f32 r = (f32)(packed & 0xff);

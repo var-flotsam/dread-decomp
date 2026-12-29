@@ -1,3 +1,4 @@
+// build-flags: debug-info
 // CQuetzoaXMultiTargetAttack's unit (tools/tu_map.py unit 960): launches one multi-target projectile,
 // aimed from the launch node towards the target with a spread angle that alternates sides.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.

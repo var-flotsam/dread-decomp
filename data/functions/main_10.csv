@@ -2258,7 +2258,7 @@ address,size,name,name_source,subsystem,status
 0x710105f138,48,fn_710105f138,unknown,engine/reflection?,O
 0x710105f168,172,fn_710105f168,unknown,engine/reflection?,O
 0x710105f214,596,fn_710105f214,unknown,engine/reflection?,m
-0x710105f468,936,fn_710105f468,unknown,engine/reflection?,U
+0x710105f468,936,fn_710105f468,unknown,engine/reflection?,O
 0x710105f810,732,fn_710105f810,unknown,engine/reflection?,O
 0x710105faec,12,fn_710105faec,unknown,engine/reflection?,O
 0x710105faf8,24,fn_710105faf8,unknown,engine/reflection?,O

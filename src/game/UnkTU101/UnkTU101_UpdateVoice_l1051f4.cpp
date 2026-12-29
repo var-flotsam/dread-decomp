@@ -1,3 +1,4 @@
+// build-flags: debug-info
 // Unit 101 (no reflected class): updates a playing sound for `dt` seconds: its delay and its stop, the fades of its
 // volume, pitch, pan and filter, how loud it is at the listener, and its end.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
@@ -7,6 +8,7 @@
 #include "base/snd/UnkSoundSystemATK.h"
 #include "base/snd/UnkSoundVoice2.h"
 #include "game/SoundListener.h"
+#include "game/UnkTU99.h"
 #include "types.h"
 
 using base::math::CVector3D;
@@ -16,11 +18,13 @@ struct UnkSoundVoice_b56;
 struct UnkSoundVoiceRef;
 struct UnkSoundVoiceRef_b56;
 void fn_71000ff768(UnkSoundSystemATK* self, UnkSoundVoice_b56* voice, f32 time);
-void fn_71000ff8c4(UnkSoundSystemATK* self, UnkSoundVoiceRef_b56* voice, f32 time);
-void fn_71000ffb3c(UnkSoundSystemATK* self, UnkSoundVoiceRef_b56* voice, f32 value);
+struct UnkSound;
+struct UnkListener_7100105d34;
+struct UnkInterp_7100105d34;
+void fn_71000ff8c4(void* self, UnkSound* voice, f32 time);
+void fn_71000ffb3c(UnkListener_7100105d34* self, UnkInterp_7100105d34* voice, f32 value);
 void fn_71000ffbb0(UnkSoundSystemATK* self, UnkSoundVoiceRef* voice, f32 value);
 void fn_71000ffc24(UnkSoundSystemATK* self, UnkSoundVoiceRef* voice, f32 value);
-void fn_71000ffd4c(UnkSoundSystemATK* self, UnkSoundVoiceRef_b56* voice, u32 value);
 f32 fn_7100105074(UnkSoundVoice_b56* voice, const f32* listener);
 
 // Two values this near count as equal: a fade between them is over.
@@ -149,7 +153,7 @@ struct UnkVoice_l1051f4 {
             time = stop_time;
         if (limit <= 0.0f) {
             stop_delay = 0.0f;
-            fn_71000ff8c4(owner, Ref2(), time);
+            fn_71000ff8c4(owner, reinterpret_cast<UnkSound*>(Ref2()), time);
         } else if (limit >= 10.0f) {
             stop_delay = 10.0f;
         } else {
@@ -201,7 +205,7 @@ void fn_71001051f4(UnkSoundVoice2_b56* voice, void* listener, f32 dt) {
         self->stop_delay -= dt;
         if (self->stop_delay <= 0.0f) {
             if (self->owner)
-                fn_71000ff8c4(self->owner, self->Ref2(), self->stop_time);
+                fn_71000ff8c4(self->owner, reinterpret_cast<UnkSound*>(self->Ref2()), self->stop_time);
             self->play_time = 0.0f;
             self->playing = false;
             return;
@@ -229,7 +233,8 @@ void fn_71001051f4(UnkSoundVoice2_b56* voice, void* listener, f32 dt) {
         s32 filter = self->filter.Update(dt);
         self->current_filter = filter;
         if (!self->finished && self->owner)
-            fn_71000ffd4c(self->owner, self->Ref2(), filter);
+            fn_71000ffd4c(reinterpret_cast<UnkListener_7100105f94*>(self->owner),
+                          reinterpret_cast<UnkInterp_7100105f94*>(self->Ref2()), filter);
     }
 
     bool level_changed = false;
@@ -255,7 +260,8 @@ void fn_71001051f4(UnkSoundVoice2_b56* voice, void* listener, f32 dt) {
         f32 level = self->level.Update(dt);
         self->current_level = level;
         if (!self->finished && self->owner)
-            fn_71000ffb3c(self->owner, self->Ref2(), level);
+            fn_71000ffb3c(reinterpret_cast<UnkListener_7100105d34*>(self->owner),
+                          reinterpret_cast<UnkInterp_7100105d34*>(self->Ref2()), level);
     }
 
     if (self->volume < 0.001f)
@@ -264,7 +270,7 @@ void fn_71001051f4(UnkSoundVoice2_b56* voice, void* listener, f32 dt) {
         self->Stop(0.2f, 0.0f);
     if (!self->playing && self->paused && !self->finished && self->owner && self->field_0x120 &&
         self->fade.IsDone()) {
-        fn_71000ff8c4(self->owner, self->Ref2(), self->stop_time);
+        fn_71000ff8c4(self->owner, reinterpret_cast<UnkSound*>(self->Ref2()), self->stop_time);
         self->finished = true;
         self->DropListener();
     }

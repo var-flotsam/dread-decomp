@@ -1,3 +1,4 @@
+// build-flags: debug-info
 // The GUI's frame scale helpers (game/UnkGuiFrames.h), in the GUI manager's unit.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkGuiFrame.h"
@@ -73,14 +74,12 @@ static inline UnkGuiFrame* FindFrameIn(UnkGuiFrameRoot* r, s32 key) {
     return frame;
 }
 
-// NON_MATCHING(minor): register allocation only (the products go to other registers).
 UnkLabelVec2 fn_71011b7e7c(UnkGuiRoot* root, s32 key, const base::math::CVector2D* v) {
     UnkGuiFrameRoot* r = Frames(root);
     UnkGuiFrame* f = FindFrameIn(r, key);
     return UnkLabelVec2(v->x * r->scale_0xd98[0] * f->field_0x28, v->y * r->scale_0xd98[1] * f->field_0x30);
 }
 
-// NON_MATCHING(minor): as fn_71011b7e7c.
 UnkLabelVec2 fn_71011b7fc8(UnkGuiRoot* root, s32 key, const base::math::CVector2D* v) {
     UnkGuiFrameRoot* r = Frames(root);
     UnkGuiFrame* f = FindFrameIn(r, key);

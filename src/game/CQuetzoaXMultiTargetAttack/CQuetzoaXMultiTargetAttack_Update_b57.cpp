@@ -29,7 +29,8 @@ struct UnkQuetzoaXMultiAttack_b57a4 {
     s32 field_0x38;
 };
 
-void fn_710063d920(UnkQuetzoaXMultiAttack_b57a4* self);
+struct UnkQuetzoaXMultiTargetAttack_l63d920;
+void fn_710063d920(UnkQuetzoaXMultiTargetAttack_l63d920* self);
 
 void CQuetzoaXMultiTargetAttack_UpdateShotCountdown(UnkQuetzoaXMultiAttack_b57a4* self, f32 dt) {
     fn_71003609a8(reinterpret_cast<UnkSpitAttack*>(self), dt);
@@ -38,7 +39,7 @@ void CQuetzoaXMultiTargetAttack_UpdateShotCountdown(UnkQuetzoaXMultiAttack_b57a4
     f32 t = self->field_0x34 + dt;
     self->field_0x34 = t;
     if (t >= self->field_0x28->field_0xf0) {
-        fn_710063d920(self);
+        fn_710063d920(reinterpret_cast<UnkQuetzoaXMultiTargetAttack_l63d920*>(self));
         self->field_0x34 = 0.0f;
         if (--self->field_0x38 == 0) {
             self->field_0x30 = false;

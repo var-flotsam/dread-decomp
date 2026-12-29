@@ -16,6 +16,7 @@
 #include "game/CActorDef.h"
 #include "game/UnkQueryZero_l01a39c.h"
 #include "game/UnkRegistryLookup_l0774b0.h"
+#include "game/UnkResourceRef_l1757f4.h"
 #include "game/UnkTU112.h"
 #include "game/UnkTU2661.h"
 #include "game/UnkTU2729.h"
@@ -64,15 +65,6 @@ struct UnkRegistryEntryVtable_l065c4c {
 };
 struct UnkRegistryEntry_l065c4c {
     const UnkRegistryEntryVtable_l065c4c* vtable;
-};
-
-// A counted reference to an actor definition (returned in memory: it has a destructor).
-struct UnkRef_caed8 {
-    base::core::CAsset* ptr;
-    ~UnkRef_caed8() {
-        if (ptr && --ptr->ref_count == 0)
-            fn_710001737c(ptr);
-    }
 };
 
 struct UnkActorDefEntry_A1b71;
@@ -168,7 +160,7 @@ void fn_7101065c4c(UnkHolder_b0181* slot, void* a, void* b) {
     for (u8& s : self->state)
         s = 0;
 
-    UnkRef_caed8 def = fn_71011934b0(g_unk_71726a0220,
+    UnkResourceRef_l1757f4 def = fn_71011934b0(g_unk_71726a0220,
         reinterpret_cast<UnkKey_caed8* const*>(&static_cast<const CFilePathStrId&>(CFilePathStrId(actor->char_class_path))));
 
     UnkLightingComponent_l065c4c* lighting = reinterpret_cast<UnkLightingComponent_l065c4c*>(

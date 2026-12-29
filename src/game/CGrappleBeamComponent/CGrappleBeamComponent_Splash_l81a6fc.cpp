@@ -1,3 +1,4 @@
+// build-flags: debug-info
 // CGrappleBeamComponent unit: for every water pool the beam's segment crosses the surface of, finds where
 // it enters the water and, when that is near the pool's top, raises a splash there.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.

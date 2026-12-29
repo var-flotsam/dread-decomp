@@ -12,6 +12,7 @@
 #include "base/global/CRntVector.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CStrId.h"
+#include "game/UnkResourceRef_l1757f4.h"
 #include "game/UnkTU2729.h"
 #include "game/UnkTU344.h"
 #include "types.h"
@@ -48,14 +49,7 @@ struct UnkOwner_caed8 {
     UnkMap_caed8 map;  // 0x58
 };
 
-// A counted reference (returned in memory: it has a destructor).
-struct UnkRef_caed8 {
-    base::core::CAsset* ptr;
-    ~UnkRef_caed8() {
-        if (ptr && --ptr->ref_count == 0)
-            fn_710001737c(ptr);
-    }
-};
+struct UnkRef_caed8;
 
 // The result of the insertion (returned in memory; its size is a guess).
 struct UnkInserted_caed8 {
@@ -81,8 +75,8 @@ void fn_7100ecaed8(UnkOwner_caed8* self, UnkEntry_caed8* entry) {
             }
         }
     }
-    UnkRef_caed8 ref = fn_71011934b0(g_unk_71726a0220, key);
-    fn_7100ecbc08(map, key, &ref);
+    UnkResourceRef_l1757f4 ref = fn_71011934b0(g_unk_71726a0220, key);
+    fn_7100ecbc08(map, key, reinterpret_cast<const UnkRef_caed8*>(&ref));
 }
 
 // ---- The constructor ----
