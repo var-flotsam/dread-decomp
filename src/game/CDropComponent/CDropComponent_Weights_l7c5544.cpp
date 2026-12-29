@@ -51,6 +51,7 @@ static inline f32 CriticalLife() {
     return g_tunable_drop_component.fCriticalHealthRuleMaxLife;
 }
 
+// NON_MATCHING(minor): the same instructions in another order or with other registers; proved equivalent by tools/equiv_test.py.
 void fn_71007c5544(UnkDropKinds_7c5544* drops, UnkActor* actor, const UnkDropRequest_7c5544* request,
                    const UnkPendingDrops_7c5544* pending) {
     if (request->field_0x14 <= 0.0f && request->field_0x18 <= 0.0f)

@@ -1,2 +1,0 @@
-address,size,file,difference,similarity,differing_instructions,from,note
-0x710030b8b4,352,drafts/game/CAbilityGhostAura/CAbilityGhostAura_ProbeBelow_l30b8b4.cpp,registers or order,85.2,13,cloud3,only x19 and x20 swapped (the movement pointer against the third argument and the result)

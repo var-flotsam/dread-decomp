@@ -226,6 +226,7 @@ static inline bool IsNearZero(f32 v, f32 epsilon) {
     return v - epsilon <= 0.0f && v + epsilon >= 0.0f;
 }
 
+// NON_MATCHING(minor): the same instructions in another order or with other registers; proved equivalent by tools/equiv_test.py.
 bool fn_7100ac5b8c(UnkCastMovement_lac4fcc* movement, UnkSortedHits_lac4fcc* hits, bool facing, const Vector3& dir,
                    const Vector3& from, const Vector3& delta) {
     auto* self = reinterpret_cast<UnkProjectileMovement_lac5b8c*>(movement);

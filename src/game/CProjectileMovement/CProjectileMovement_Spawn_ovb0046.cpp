@@ -166,7 +166,9 @@ struct UnkProjectileUpdate_ovb0046 {
 };
 static_assert(__builtin_offsetof(UnkProjectileUpdate_ovb0046, def) == 0x5c8, "layout");
 
-bool CProjectileMovement_CheckDestroyOnImpactSpeedBooster(UnkProjectileUpdate_ovb0046* self, void* target);
+struct UnkProjectileMovement5_b46a3;
+struct WeakHandle;
+bool CProjectileMovement_CheckDestroyOnImpactSpeedBooster(UnkProjectileMovement5_b46a3* self, WeakHandle** hit);
 
 static inline base::math::Vector3* Ptr(const base::math::Vector3& v) { return const_cast<base::math::Vector3*>(&v); }
 
@@ -179,7 +181,9 @@ bool fn_7100ac3efc(UnkProjectileUpdate_ovb0046* self, void* arg) {
     if (!moved)
         return false;
     if (!self->def->field_0x118) {
-        if (!CProjectileMovement_CheckDestroyOnImpactSpeedBooster(self, self->field_0x528))
+        if (!CProjectileMovement_CheckDestroyOnImpactSpeedBooster(
+                reinterpret_cast<UnkProjectileMovement5_b46a3*>(self),
+                static_cast<WeakHandle**>(static_cast<void*>(self->field_0x528))))
             return true;
         self->vf_0x348(self->field_0x53c, Ptr(fn_710007a7f0(self->field_0x548)),
                        g_unk_710164b89c, &g_empty_file_path_id);

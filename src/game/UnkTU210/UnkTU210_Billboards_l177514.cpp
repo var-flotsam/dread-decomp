@@ -1,6 +1,6 @@
 // A unit with no known name (unit 210): writes one camera-facing quad per live particle of an emitter
-// into the frame's vertex buffer. This variant has one size, rotation, alpha, texture pivot and scale
-// for all particles, and a per-particle colour and texture angle.
+// into the frame's vertex buffer. This variant has one size, rotation, colour and texture scale for all
+// particles, and a per-particle alpha, texture pivot and texture angle.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 
@@ -14,7 +14,8 @@
 using base::math::CVector2D;
 using base::math::CVector3D;
 
-void fn_7100186328(UnkParticleEmitter* self, const base::math::Vector3& direction) {
+// NON_MATCHING(minor): the same instructions in another order or with other registers; proved equivalent by tools/equiv_test.py.
+void fn_7100177514(UnkParticleEmitter* self, const base::math::Vector3& direction) {
     UnkParticleQuad* quads = static_cast<UnkParticleQuad*>(g_unk_716e34c3d0);
     CVector3D side;
     side.x = 1.0f;
@@ -32,20 +33,21 @@ void fn_7100186328(UnkParticleEmitter* self, const base::math::Vector3& directio
         dir.y = inv * dir.y;
         dir.z = inv * dir.z;
     }
-    CVector2D scale = self->scale;
+    f32 scaleX = self->scale.x;
+    f32 scaleY = self->scale.y;
     s32 flags = self->sizeFlags;
     fn_710016fa84((UnkOwner_710016fa84*)self, (const CVector3D*)&dir, &self->rotation.value, &side, &fwd);
 
     if (self->count == 0)
         return;
 
-    // The quad's size: the two sizes added, multiplied, or both, as the flags say, then scaled.
+    // The quad's size factors: the two sizes added, multiplied, or both, as the flags say, then scaled.
     f32 add = flags & 2;
+    f32 addX = scaleX * add;
+    f32 addY = scaleY * add;
     f32 mul = flags & 1;
-    f32 mulX = scale.x * mul;
-    f32 mulY = scale.y * mul;
-    f32 addX = scale.x * add;
-    f32 addY = scale.y * add;
+    f32 mulX = scaleX * mul;
+    f32 mulY = scaleY * mul;
     const CVector3D& a = self->sizeA.value;
     const CVector3D& b = self->sizeB.value;
     f32 sumPartX = addX * (a.x + b.x);
@@ -81,14 +83,15 @@ void fn_7100186328(UnkParticleEmitter* self, const base::math::Vector3& directio
         q.v[3].y = corner3.y + p.y;
         q.v[3].z = corner3.z + p.z;
 
-        const UnkParticleColor& color = self->color.Get(indices[i]);
-        const u32& alpha = self->alpha.value;
+        const UnkParticleColor& color = self->color.value;
+        const u32& alpha = self->alpha.Get(indices[i]);
         q.v[0].color[0] = q.v[1].color[0] = q.v[2].color[0] = q.v[3].color[0] = color.rgb[0];
         q.v[0].color[1] = q.v[1].color[1] = q.v[2].color[1] = q.v[3].color[1] = color.rgb[1];
         q.v[0].color[2] = q.v[1].color[2] = q.v[2].color[2] = q.v[3].color[2] = color.rgb[2];
         q.v[0].color[3] = q.v[1].color[3] = q.v[2].color[3] = q.v[3].color[3] = alpha;
 
-        // The texture's corners (+-0.5, +-0.5), turned by the particle's angle about the pivot.
+        // The texture's corners (+-0.5, +-0.5), turned by the particle's angle about its pivot.
+        const CVector2D& pivot = self->uvPivot.Get(indices[i]);
         f32 angle = self->angle.Get(indices[i]);
         f32 s = sinf(angle);
         f32 c = cosf(angle);
@@ -96,12 +99,11 @@ void fn_7100186328(UnkParticleEmitter* self, const base::math::Vector3& directio
         f32 sinNegHalf = s * -0.5f;
         f32 cosHalf = c * 0.5f;
         f32 cosNegHalf = c * -0.5f;
-        const CVector2D& pivot = self->uvPivot.value;
         const CVector2D& uvScale = self->uvScale.value;
         q.v[0].u = (cosHalf - sinHalf - pivot.x) * uvScale.x + 0.5f;
-        q.v[0].v = (sinNegHalf + cosNegHalf - pivot.y) * uvScale.y + 0.5f;
+        q.v[0].v = 0.5f + (sinNegHalf + cosNegHalf - pivot.y) * uvScale.y;
         q.v[1].u = (cosNegHalf - sinHalf - pivot.x) * uvScale.x + 0.5f;
-        q.v[1].v = (sinHalf + cosNegHalf - pivot.y) * uvScale.y + 0.5f;
+        q.v[1].v = 0.5f + (sinHalf + cosNegHalf - pivot.y) * uvScale.y;
         q.v[2].u = (cosHalf - sinNegHalf - pivot.x) * uvScale.x + 0.5f;
         q.v[2].v = (sinNegHalf + cosHalf - pivot.y) * uvScale.y + 0.5f;
         q.v[3].u = (cosNegHalf - sinNegHalf - pivot.x) * uvScale.x + 0.5f;

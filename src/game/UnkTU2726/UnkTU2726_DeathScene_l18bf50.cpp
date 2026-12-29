@@ -47,6 +47,7 @@ using base::math::CVector3D;
 using base::reflection::ReflectedObject;
 
 struct UnkCubeMapLoader_l7a0428;
+struct UnkIngameMenu_l188c2c;
 void fn_71007a0068(UnkCubeMapLoader_l7a0428* self, const FilePathStrIdBase* path);
 void fn_710079fca8(UnkCubeMapLoader_l7a0428* self, const FilePathStrIdBase* path);
 void fn_710079fbe8(UnkCubeMapLoader_l7a0428* self, bool on);
@@ -165,9 +166,9 @@ static inline UnkCameraCtrl* CurrentCamera() {
 }
 
 // A vector handed to the spawn helper by value.
-struct UnkPlacementVector : base::math::CVector3D {
-    UnkPlacementVector(const base::math::CVector3D& v) : base::math::CVector3D(v) {}
-    ~UnkPlacementVector() {}
+struct UnkPlacementVector_l18bf50 : base::math::CVector3D {
+    UnkPlacementVector_l18bf50(const base::math::CVector3D& v) : base::math::CVector3D(v) {}
+    ~UnkPlacementVector_l18bf50() {}
 };
 
 static inline const base::math::Vector3* AsVector3(const CVector3D& v) {
@@ -176,8 +177,8 @@ static inline const base::math::Vector3* AsVector3(const CVector3D& v) {
 
 // Spawns the effect of `path`, running once at full speed.
 static inline UnkDeathPlane_l18bf50* Spawn(UnkModelManager* manager, const CFilePathStrId& path,
-                                           UnkPlacementVector position, UnkPlacementVector rotation,
-                                           UnkPlacementVector scale) {
+                                           UnkPlacementVector_l18bf50 position, UnkPlacementVector_l18bf50 rotation,
+                                           UnkPlacementVector_l18bf50 scale) {
     auto* fx = static_cast<UnkDeathPlane_l18bf50*>(fn_7100846678(manager, &path, 0, 1));
     if (fx) {
         fx->vtable->set_position(fx, AsVector3(position));
@@ -273,7 +274,8 @@ void refl_UnkStaticsUse_710118bf50(void** out) {
 }
 
 // CLEANUP(steering): padding: the unit's unwritten statics between the duck mask and its guard
-void fn_710118bf50(UnkDeathMenu_l18bf50* self) {
+void fn_710118bf50(UnkIngameMenu_l188c2c* menu) {
+    auto* self = reinterpret_cast<UnkDeathMenu_l18bf50*>(menu);
     self->step = 2;
     self->time = 1.5f;
 
@@ -283,7 +285,7 @@ void fn_710118bf50(UnkDeathMenu_l18bf50* self) {
     UnkCameraCtrl* camera = CurrentCamera();
     reinterpret_cast<void (*)(UnkCameraCtrl*, const CVector3D*)>(camera->vtable[0xa0 / 8])(camera, &camera_position);
 
-    static const UnkMask s_ducked asm("g_unk_7172a0b80c")(0x61);
+    static const UnkMask s_ducked(0x61);
     DuckSounds(g_unk_7101d4d820, s_ducked, 0.0f);
     UnmuteSounds(g_unk_7101d4d820, UnkMutedAll_ldd6328(), 0.0f);
 
@@ -301,7 +303,7 @@ void fn_710118bf50(UnkDeathMenu_l18bf50* self) {
         fn_7100a2cb7c(timeline, &action, &layers, false, -1.0f);
     }
 
-    static CFilePathStrId s_plane_path asm("g_unk_7172a0b918")("actors/characters/samus/fx/death_plane.bcmdl", true);
+    static CFilePathStrId s_plane_path("actors/characters/samus/fx/death_plane.bcmdl", true);
     self->plane = Spawn(ModelManager(), s_plane_path, player->Position() + CVector3D{0.0f, 0.0f, -300.0f},
                         g_unk_710164779c, g_vector3d_one * 10.0f);
     if (self->plane) {
@@ -313,8 +315,8 @@ void fn_710118bf50(UnkDeathMenu_l18bf50* self) {
         fn_71001c2764(self->plane->slots, 0, 0, &black, 1, true);
     }
 
-    static CStrId s_cube_map_type asm("g_unk_7172a0b928")("cubemap", true);
-    static CFilePathStrId s_cube_map_path asm("g_unk_7172a0b938")("actors/lights/cubemap/charclasses/cubemap.bmsad",
+    static CStrId s_cube_map_type("cubemap", true);
+    static CFilePathStrId s_cube_map_path("actors/lights/cubemap/charclasses/cubemap.bmsad",
                                                                  true);
     UnkSpawnDefRef_b52 def = fn_71011938bc(g_unk_71726a0220, &s_cube_map_type, &s_cube_map_path);
     if (def.ptr) {
@@ -325,9 +327,9 @@ void fn_710118bf50(UnkDeathMenu_l18bf50* self) {
         if (object) {
             fn_7100232864(static_cast<UnkEntityState*>(object), false);
             if (auto* light = reinterpret_cast<UnkCubeMapLoader_l7a0428*>(fn_7100a7cfc4(object))) {
-                static CFilePathStrId s_diffuse asm("g_unk_7172a0b948")("maps/cubemaps/tomoco_mirrordiffusehdr.bctex",
+                static CFilePathStrId s_diffuse("maps/cubemaps/tomoco_mirrordiffusehdr.bctex",
                                                                         true);
-                static CFilePathStrId s_specular asm("g_unk_7172a0b958")(
+                static CFilePathStrId s_specular(
                     "maps/cubemaps/tomoco_mirrorspecularhdr.bctex", true);
                 fn_71007a0068(light, &s_diffuse);
                 fn_710079fca8(light, &s_specular);
@@ -345,8 +347,8 @@ void fn_710118bf50(UnkDeathMenu_l18bf50* self) {
     }
 
     fn_7100d8e32c(static_cast<UnkEnvironmentManager*>(EnvironmentManager()), &g_unk_7172a0b850, true, true);
-    fn_7100f98f28(0.0f, 0.0f,
-                  reinterpret_cast<UnkEnvironmentFade*>(&static_cast<UnkEnvManager_l18bf50*>(EnvironmentManager())->fade));
+    auto* environment = static_cast<UnkEnvManager_l18bf50*>(EnvironmentManager());
+    fn_7100f98f28(0.0f, 0.0f, reinterpret_cast<UnkEnvironmentFade*>(&environment->fade));
 
     void* screen = g_unk_7101d47310->field_0x1040;
     if (fn_7101053a0c(screen)) {

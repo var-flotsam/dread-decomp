@@ -1278,7 +1278,7 @@ address,size,name,name_source,subsystem,status
 0x710103ea38,464,"base::reflection::refl_InitType<base::global::CRntDictionary<base::global::CStrId, sound::CAudioPreset>>",reflection,engine/reflection,O
 0x710103ec08,220,"base::reflection::refl_GetType<base::global::CRntDictionary<base::global::CStrId, sound::CAudioPreset>*>",reflection,engine/reflection,O
 0x710103ece4,220,"base::reflection::refl_GetType<base::global::CRntDictionary<base::global::CStrId, sound::CAudioPreset> const*>",reflection,engine/reflection,O
-0x710103edc0,896,fn_710103edc0,unknown,unknown,U
+0x710103edc0,896,fn_710103edc0,unknown,unknown,O
 0x710103f140,860,fn_710103f140,unknown,unknown,O
 0x710103f49c,872,fn_710103f49c,unknown,unknown,m
 0x710103f804,376,fn_710103f804,unknown,audio?,O
@@ -3077,7 +3077,7 @@ address,size,name,name_source,subsystem,status
 0x710108c090,316,lua_bind::StopEntitySound,string,script/bindings,O
 0x710108c1d0,380,lua_bind::SetEntitySoundPitch,string,script/bindings,O
 0x710108c350,384,lua_bind::SetEntitySoundVol,string,script/bindings,O
-0x710108c4d0,692,lua_bind::PlayEntitySoundContinueOnDead,string,script/bindings,U
+0x710108c4d0,692,lua_bind::PlayEntitySoundContinueOnDead,string,script/bindings,O
 0x710108c790,244,lua_bind::PlayPosSound,string,script/bindings,O
 0x710108c890,200,lua_bind::PlaySound,string,script/bindings,O
 0x710108c960,68,lua_bind::StopAllSFXSounds,string,script/bindings,O

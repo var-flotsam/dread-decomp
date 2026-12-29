@@ -45,6 +45,7 @@ static inline UnkPositionalSound_l14ccd0* ComponentOf_l14ccd0(UnkSoundListener_l
                                                          __builtin_offsetof(UnkPositionalSound_l14ccd0, listener));
 }
 
+// NON_MATCHING(minor): the same instructions in another order or with other registers; proved equivalent by tools/equiv_test.py.
 void fn_710114ccd0(UnkSoundListener_l14ccd0* listener, UnkSound* sound) {
     Forget_l14ccd0(ComponentOf_l14ccd0(listener), sound);
 }
