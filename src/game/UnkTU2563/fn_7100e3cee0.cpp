@@ -9,18 +9,13 @@
 #include "base/global/CStrId.h"
 #include "game/UnkTU2564.h"
 #include "game/UnkTU55.h"
+#include "game/UnkVec3.h"
 #include "game_s2/UnkItem50.h"
 #include "types.h"
 
 using base::global::CStrId;
 using base::global::StringPoolEntry;
 using base::global::StringPool;
-
-struct UnkVec3 {
-    u32 a;
-    u32 b;
-    u32 c;
-};
 
 struct UnkMinimapIconOut {
     f32 x, y;
@@ -47,9 +42,9 @@ struct UnkMinimapIconSelf {
 
 // NON_MATCHING(minor): the same instructions in another order or with other registers; passes tools/equiv_test.py.
 void fn_7100e3cee0(UnkMinimapIconSelf* self, UnkMinimapIconOut* out) {
-    u32 vb = *(u32*)&self->obj->xform.m[7];
-    u32 va = *(u32*)&self->obj->xform.m[3];
-    u32 vc = *(u32*)&self->obj->xform.m[11];
+    f32 vb = self->obj->xform.m[7];
+    f32 va = self->obj->xform.m[3];
+    f32 vc = self->obj->xform.m[11];
     UnkVec3 v = {va, vb, vc};
     fn_710007b444(out, &v);
     f32 z = fn_710002614c(&self->obj->xform).m[2];

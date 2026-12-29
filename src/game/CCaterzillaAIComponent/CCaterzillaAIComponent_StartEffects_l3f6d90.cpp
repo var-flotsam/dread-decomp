@@ -10,6 +10,7 @@
 #include "game/UnkTU1122.h"
 #include "game/UnkTU55.h"
 #include "game/UnkTimelineCalls.h"
+#include "game/UnkVec3.h"
 #include "game/behaviortree/CGoToSideAction.h"
 #include "game/behaviortree/CSetAnimDependsOnDirAction.h"
 #include "game_s2/UnkParams.h"
@@ -58,12 +59,6 @@ struct UnkKind6_3f6d90 {
     u8 field_0x39;
 };
 
-struct UnkVec3 {
-    u32 x;
-    u32 y;
-    u32 z;
-};
-
 struct UnkCaterzilla_3f6d90 {
     u8 pad_0x0[0x30];
     UnkOwner_3f6d90* owner;
@@ -81,12 +76,6 @@ static inline bool Differs_3f6d90(void* sink) {
             ? reinterpret_cast<UnkSinkState_3f6d90*>(&static_cast<UnkMovement_l702ec4*>(sink)->state)
             : nullptr;
     return (state->field_0x124 != 0) ^ (state->field_0x89 != 0);
-}
-
-static inline u32 AsU32(const f32& value) {
-    u32 bits;
-    __builtin_memcpy(&bits, &value, 4);
-    return bits;
 }
 
 void fn_71003f6d90(UnkCaterzilla_3f6d90* self) {
@@ -123,9 +112,9 @@ void fn_71003f6d90(UnkCaterzilla_3f6d90* self) {
         params.field_0x1c = 1;
         fn_71006f4b0c(self->owner->field_0x298, &params, 1);
         const base::math::Matrix44& m = fn_710002614c(reinterpret_cast<const base::math::Matrix44*>(self->owner->field_0x38));
-        u32 x = AsU32(m.m[1]);
-        u32 y = AsU32(m.m[5]);
-        u32 z = AsU32(m.m[9]);
+        f32 x = m.m[1];
+        f32 y = m.m[5];
+        f32 z = m.m[9];
         UnkVec3 v = {x, y, z};
         fn_710007b444(self->field_0x146e0, &v);
         self->field_0x146e8 = Differs_3f6d90(sink);

@@ -28,6 +28,7 @@
 #include "game/UnkTU53.h"
 #include "game/UnkTU55.h"
 #include "game/UnkId64.h"
+#include "game/UnkVec3.h"
 #include "game/UnkXformNode.h"
 #include "game_s2/UnkParams.h"
 #include "game_s2/WeakHandle.h"
@@ -129,12 +130,6 @@ void fn_710110603c(UnkAIOwner_e* self) {
 
 // ---- g ----
 struct UnkActor_7101105e44;
-struct UnkVec3 {
-    u32 a;
-    u32 b;
-    u32 c;
-};
-
 struct UnkAIVtbl_g {
     u8 pad_0x0[0x438];
     void (*vf_0x438)(void* self);
@@ -223,9 +218,9 @@ void fn_7101102da8(UnkAIStruct_g* self) {
             !fn_7100979ef0(fn_7100d7c990(self->actor)->field_0x1f8)) {
             if (self->field_0x1220) {
                 UnkActor* a = fn_7100d7c990(self->actor);
-                u32 x = *(u32*)&a->field_0x44;
-                u32 y = *(u32*)&a->field_0x54;
-                u32 z = *(u32*)&a->field_0x64;
+                f32 x = a->field_0x44;
+                f32 y = a->field_0x54;
+                f32 z = a->field_0x64;
                 UnkVec3 v = {x, y, z};
                 fn_710007b444(self->field_0x1604, &v);
                 self->field_0x1602 = 0xff;
@@ -463,20 +458,20 @@ f32 fn_710110f4f4(UnkSelf_n* self, UnkOther_n* other, u32 a, u32 b, f32* pair, U
         base::math::CVector2D fwd;
         UnkVec3 v;
         const base::math::Matrix44& m = fn_710002614c(reinterpret_cast<const base::math::Matrix44*>(self->owner->xform));
-        u32 mx = reinterpret_cast<const u32*>(&m)[2];
-        u32 my = reinterpret_cast<const u32*>(&m)[6];
-        u32 mz = reinterpret_cast<const u32*>(&m)[10];
-        v.a = mx;
-        v.b = my;
-        v.c = mz;
+        f32 mx = m.m[2];
+        f32 my = m.m[6];
+        f32 mz = m.m[10];
+        v.x = mx;
+        v.y = my;
+        v.z = mz;
         fn_710007b430(&fwd, reinterpret_cast<const base::math::CVector3D*>(&v));
         if (self->owner->field_0x218 && fn_71010cab0c(self->owner->field_0x218)) {
             f32 nx = -*reinterpret_cast<f32*>(raw + 0x14520 + 0x108);
             f32 ny = -*reinterpret_cast<f32*>(raw + 0x14520 + 0x10c);
             f32 nz = -*reinterpret_cast<f32*>(raw + 0x14520 + 0x110);
-            reinterpret_cast<f32&>(v.a) = nx;
-            reinterpret_cast<f32&>(v.b) = ny;
-            reinterpret_cast<f32&>(v.c) = nz;
+            v.x = nx;
+            v.y = ny;
+            v.z = nz;
             fn_710007b444(&fwd, &v);
         }
         f32 dx = reinterpret_cast<f32&>(px) - other->x;
