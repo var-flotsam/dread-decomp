@@ -34,6 +34,21 @@ static inline bool Contains(const CRntVector<u32>& v, u32 value) {
     return false;
 }
 
+// The first storage of an empty list: nothing to move or free.
+static inline void ReserveFirst_l130c80(CRntVector<u32>* list, u32 n) {
+    if (list->capacity < n) {
+        list->data = static_cast<u32*>(list->allocator->Allocate((u64)n * sizeof(u32), 8, list->flags));
+        list->capacity = n;
+    }
+}
+
+// The index after `index`, wrapping round.
+static inline u32 NextCorner_l130c80(u16 index, u16 count) {
+    if (index == count - 1)
+        return 0;
+    return ++index;
+}
+
 // Whether p lies inside the triangle p0, p1, p2 (either winding), by its barycentric coordinates.
 inline bool IsInTriangle(const CVector3D& p, const CVector3D& p0, const CVector3D& p1, const CVector3D& p2) {
     f32 s = p0.y * p2.x - p0.x * p2.y + (p2.y - p0.y) * p.x + (p0.x - p2.x) * p.y;
@@ -53,7 +68,7 @@ u16 fn_7100130c80(UnkPolygon* self) {
     fn_71001306b0(self);
     u16 n = self->count;
     CRntVector<u32> rejected(0xf);
-    rejected.Reserve(n);
+    ReserveFirst_l130c80(&rejected, n);
     u16 result = 0xffff;
     while (rejected.count < n) {
         // The smallest corner not tried yet.
@@ -69,19 +84,12 @@ u16 fn_7100130c80(UnkPolygon* self) {
         // Its neighbours, wrapping round.
         u32 before_index = cur == 0 ? n - 1 : cur - 1;
         const CVector3D* before = fn_7100130ab0(self, before_index)->pos;
+        const CVector3D* after = fn_7100130ab0(self, cur == n - 1 ? 0 : cur + 1)->pos;
         u16 prev = before_index;
-        u16 next;
-        const CVector3D* after;
-        if (cur == n - 1) {
-            after = fn_7100130ab0(self, 0)->pos;
-            next = 0;
-        } else {
-            after = fn_7100130ab0(self, cur + 1)->pos;
-            next = cur + 1;
-        }
+        u32 next = NextCorner_l130c80(cur, n);
         bool ear = true;
         for (u16 i = 0; i < n; ++i) {
-            if (i == next || i == cur || i == prev)
+            if (i == prev || i == cur || i == next)
                 continue;
             if (IsInTriangle(*fn_7100130ab0(self, i)->pos, *corner, *before, *after)) {
                 ear = false;
