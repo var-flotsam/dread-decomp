@@ -4,34 +4,20 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkDestructors.h"
 #include "base/UnkPlayingRef_ovb0074.h"
-#include "base/global/CFilePathStrId.h"
 #include "base/global/CStrId.h"
 #include "base/global/StringPool.h"
 #include "base/global/timeline/CEvent.h"
 #include "base/snd/CSoundSystem.h"
 #include "game/UnkPlayingHandle_ovb0074.h"
+#include "game/UnkStreamRequestPath.h"
 #include "game/UnkTU101.h"
 #include "game/UnkTU23.h"
 #include "game/media/CMediaStream.h"
 #include "types.h"
 
 using base::global::CStrId;
-using base::global::StringPoolEntry;
 
 using UnkPathMember_l21b09c = base::UnkStrIdMemberOf<g_file_path_pool>;
-
-// The file path of a string id's text (its use count at +0x44 goes up first).
-struct UnkStreamPath_l21b09c {
-    base::global::StringPoolEntry* data;
-
-    explicit UnkStreamPath_l21b09c(const CStrId& id) {
-        StringPoolEntry* entry = id.data;
-        ++entry->reads;
-        fn_710001a270(reinterpret_cast<base::global::FilePathStrIdBase*>(this), entry->string, true);
-    }
-    ~UnkStreamPath_l21b09c() { reinterpret_cast<UnkPathMember_l21b09c*>(this)->~UnkPathMember_l21b09c(); }
-    void operator=(const UnkPathMember_l21b09c& other) { *reinterpret_cast<UnkPathMember_l21b09c*>(this) = other; }
-};
 
 // A string id copied from another (retained) and released in two steps.
 struct UnkStreamName_l21b09c {
@@ -50,7 +36,7 @@ struct UnkStreamName_l21b09c {
 // What the sound system plays (the shape of UnkSoundDesc_ovb0074).
 struct UnkStreamDesc_l21b09c {
     s32 group;
-    UnkStreamPath_l21b09c path;  // 0x8
+    UnkStreamRequestPath path;   // 0x8
     UnkStreamName_l21b09c name;  // 0x10
     s32 direction;               // 0x18
     u32 field_0x1c;

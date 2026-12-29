@@ -5,10 +5,10 @@
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"
 #include "base/input/UnkRumbleManager.h"
-#include "base/math/UnkZeroVector3.h"
 #include "base/snd/CSoundSystem.h"
 #include "game/CBossAIComponent.h"
 #include "game/GUI/CPopUpComposition.h"
+#include "game/UnkDefaultRumbleParams.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkHandle.h"
 #include "game/UnkMask.h"
@@ -22,8 +22,6 @@
 using base::global::CFilePathStrId;
 using base::global::CRntString;
 using base::global::CStrId;
-using base::global::StringPool;
-using base::global::StringPoolEntry;
 using base::input::UnkRumbleManager;
 
 struct UnkRumbleParams;
@@ -62,47 +60,6 @@ static inline void MuteGroups(UnkSoundMgr* sound, UnkMask groups) {
     fn_7100108464(reinterpret_cast<UnkSoundSystemMasks_ovb0074*>(sound), true, &groups.bits);
 }
 
-struct UnkRumbleWords_l09a920 {
-    u32 x, y, z;
-};
-
-// What a rumble is played from (0x48 bytes), with its defaults.
-struct UnkRumbleParams_l09a920 {
-    CFilePathStrId path;
-    u64 field_0x8;
-    s32 field_0x10;
-    UnkRumbleWords_l09a920 field_0x14;
-    u64 field_0x20;
-    f32 field_0x28;
-    f32 field_0x2c;
-    f32 field_0x30;
-    f32 field_0x34;
-    f32 field_0x38;
-    f32 field_0x3c;
-    u16 field_0x40;
-
-    UnkRumbleParams_l09a920()
-        : path(g_empty_file_path_id), field_0x8(0), field_0x10(0x7fffffff),
-          field_0x14(reinterpret_cast<const UnkRumbleWords_l09a920&>(g_unk_710164779c)), field_0x20(0),
-          field_0x28(1.0f), field_0x2c(1.0f), field_0x30(0.5f), field_0x34(0.0f), field_0x38(0.0f),
-          field_0x3c(1.0f), field_0x40(0) {}
-
-    void SetPath(const CFilePathStrId& other) {
-        StringPoolEntry* old = path.data;
-        StringPoolEntry* d = other.data;
-        if (d != old) {
-            StringPool* pool = g_file_path_pool;
-            if (d != &pool->empty)
-                ++d->ref_count;
-            if (old != &pool->empty) {
-                if (--old->ref_count == 0)
-                    StringPool_Release(pool, old);
-            }
-            path.data = d;
-        }
-    }
-};
-
 struct UnkGuiEntry_l09a920 {
     u8 pad_0x0[0x10];
     void* composition;  // 0x10
@@ -130,7 +87,7 @@ s32 fn_710109a920(lua_State* L) {
                 fn_7100108b34(g_unk_7101d4d820, 5, true, 0.2f);
                 MuteGroups(g_unk_7101d4d820, UnkMask(0x20));
                 static CFilePathStrId s_path("streams/music/s_jingle_powerupget.bnvib", true);
-                UnkRumbleParams_l09a920 params;
+                UnkDefaultRumbleParams params;
                 params.SetPath(s_path);
                 params.field_0x10 = 4;
                 params.field_0x28 = 1.0f;

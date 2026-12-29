@@ -16,6 +16,7 @@
 #include "game/UnkBreakablePart.h"
 #include "game/UnkBreakableTarget.h"
 #include "game/UnkGameManagerIdTable.h"
+#include "game/UnkLinkPath.h"
 #include "game/UnkRenderManager.h"
 #include "game/UnkSpawnDefRef_b52.h"
 #include "game/UnkTU2729.h"
@@ -29,36 +30,6 @@
 #include "types.h"
 
 using namespace base::global;
-
-// A file-path id (on CFilePathStrId's pool) that moves, and whose release reloads the id and its
-// count after the decrement.
-struct UnkLinkPath_ovb0128 : FilePathStrIdBase {
-    UnkLinkPath_ovb0128() {
-        data = nullptr;
-        if (!g_file_path_pool)
-            EnsureFilePathPool();
-        data = &g_file_path_pool->empty;
-    }
-    UnkLinkPath_ovb0128(const UnkLinkPath_ovb0128& other) : FilePathStrIdBase(other) {
-        if (&g_file_path_pool->empty != data)
-            ++data->ref_count;
-    }
-    UnkLinkPath_ovb0128(UnkLinkPath_ovb0128&& other) : FilePathStrIdBase(other) {
-        other.data = &g_file_path_pool->empty;
-    }
-    ~UnkLinkPath_ovb0128() {
-        if (StringPool* pool = g_file_path_pool) {
-            if (data && data != &pool->empty) {
-                --data->ref_count;
-                if (data->ref_count == 0) {
-                    StringPool_Release(pool, data);
-                    pool = g_file_path_pool;
-                }
-            }
-            data = &pool->empty;
-        }
-    }
-};
 
 struct UnkSmartLinkEntry_ovb0128;
 
@@ -77,7 +48,7 @@ struct UnkSmartLinkObject_l29b5dc {
     }
 };
 struct UnkSmartLink_l29b5dc {
-    UnkLinkPath_ovb0128 path;
+    UnkLinkPath path;
     UnkSmartLinkObject_l29b5dc object;
 };
 

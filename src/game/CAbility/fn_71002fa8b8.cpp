@@ -4,15 +4,8 @@
 #include "base/reflection/UnkReflValue.h"
 #include "game/CAbility.h"
 #include "game/CGameObject.h"
+#include "game/UnkAbilityMember.h"
 #include "types.h"
-
-struct UnkAbilityMember_l2fa8b8 {
-    void** vtable;
-    u64 field_0x8;
-    u64 field_0x10;
-    u64 field_0x18;
-    u32 field_0x20;
-};
 
 struct UnkClearedPair_l2fa8b8 {
     u64 a, b;
@@ -48,7 +41,7 @@ static_assert(sizeof(UnkAbilityValueHolder_l2fa8b8) == 0x70, "holder size");
 struct UnkAbility_l2fa8b8 {
     void** vtable;
     u64 field_0x8;
-    UnkAbilityMember_l2fa8b8 member;  // 0x10
+    UnkAbilityMember member;          // 0x10
     u8 pad_0x38[0x7c];
     s32 state;  // 0xb4
     bool field_0xb8;

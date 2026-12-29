@@ -5,19 +5,15 @@
 #include "base/math/IsNear.h"
 #include "game/UnkNavMeshCell.h"
 #include "game/navmesh/CNavMesh.h"
+#include "game/navmesh/UnkNavMeshCellSlot.h"
 #include "game/navmesh/UnkNavWidthsCd40.h"
 #include "types.h"
 
 using base::math::CVector2D;
 
-struct UnkNavMeshCellSlot_l27ce50 {
-    UnkNavMeshCell cell;
-    u8 pad[0x70 - sizeof(UnkNavMeshCell)];
-};
-
 struct UnkNavMesh_l27ce50 {
     u8 pad_0x0[0x290];
-    UnkNavMeshCellSlot_l27ce50* cells;  // +0x290
+    UnkPaddedNavMeshCell* cells;        // +0x290
     u32 cell_count;                     // +0x298
 };
 

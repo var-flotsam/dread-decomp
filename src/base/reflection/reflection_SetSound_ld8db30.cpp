@@ -5,53 +5,27 @@
 #include "game/UnkAudioGroupMasks.h"
 #include "game/UnkMask.h"
 #include "game/UnkPlayingHandle_ovb0074.h"
+#include "game/UnkRumbleStrId_ovb0083.h"
 #include "game/UnkSoundHandle_b46a1.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CStrId.h"
 #include "base/global/StringPool.h"
 #include "base/reflection.h"
 #include "base/snd/CSoundSystem.h"
+#include "game/UnkStreamRequestPath.h"
 #include "game/UnkTU23.h"
 #include "types.h"
 
 using base::global::CStrId;
-using base::global::StringPoolEntry;
 
 using UnkPathMember_ovb0138 = base::UnkStrIdMemberOf<g_file_path_pool>;
-
-// The file path of a string id's text (its use count at +0x44 goes up first).
-struct UnkStreamPath_ovb0138 {
-    base::global::StringPoolEntry* data;
-
-    explicit UnkStreamPath_ovb0138(const CStrId& id) {
-        StringPoolEntry* entry = id.data;
-        ++entry->reads;
-        fn_710001a270(reinterpret_cast<base::global::FilePathStrIdBase*>(this), entry->string, true);
-    }
-    ~UnkStreamPath_ovb0138() { reinterpret_cast<UnkPathMember_ovb0138*>(this)->~UnkPathMember_ovb0138(); }
-    void operator=(const UnkPathMember_ovb0138& other) { *reinterpret_cast<UnkPathMember_ovb0138*>(this) = other; }
-};
-
-// A string id copied from another (retained) and released in two steps.
-struct UnkStreamName_ovb0138 {
-    base::global::StringPoolEntry* data;
-
-    explicit UnkStreamName_ovb0138(const CStrId& id) : data(id.data) {
-        if (&g_string_pool->empty != data)
-            ++data->ref_count;
-    }
-    ~UnkStreamName_ovb0138() {
-        using base::UnkStrIdMember;
-        reinterpret_cast<UnkStrIdMember*>(this)->~UnkStrIdMember();
-    }
-};
 
 // What the sound system plays, kept in a static here; its destructor is out of line.
 struct UnkEnvStreamDesc_d8db30 {
     s32 group;
-    UnkStreamPath_ovb0138 path;  // 0x8
-    UnkStreamName_ovb0138 name;  // 0x10
-    s32 direction;               // 0x18
+    UnkStreamRequestPath path;                   // 0x8
+    UnkRumbleStrId_ovb0083<g_string_pool> name;  // 0x10
+    s32 direction;                               // 0x18
     u32 field_0x1c;
     u32 field_0x20;
     u32 variant;                 // 0x24
@@ -62,7 +36,7 @@ struct UnkEnvStreamDesc_d8db30 {
     f32 field_0x38;
 
     UnkEnvStreamDesc_d8db30()
-        : group(0), path(g_empty_str_id), name(g_empty_str_id),
+        : group(0), path(g_empty_str_id), name(g_empty_str_id.data),
           direction(1), field_0x1c(0), field_0x20(0xffffffff), variant(0), volume(1.0f), field_0x30(0.0f),
           field_0x34(0.0f), field_0x38(-1.0f) {}
     ~UnkEnvStreamDesc_d8db30();  // fn_7100d8ef0c

@@ -18,6 +18,7 @@
 #include "game/UnkTU367.h"
 #include "game/UnkTU372.h"
 #include "game/navmesh/CNavMesh.h"
+#include "game/navmesh/UnkNavMeshCellSlot.h"
 #include "game/navmesh/UnkNavWidthsCd40.h"
 #include "types.h"
 
@@ -93,19 +94,14 @@ void fn_71002b3828(UnkOwner_71002b3828* self);
 
 void fn_71009c1180(void* object);
 
-struct UnkNavMeshCellSlotA24c {
-    UnkNavMeshCell cell;
-    u8 pad[0x70 - sizeof(UnkNavMeshCell)];
-};
-
 struct UnkNavMeshRecordA24c {
     u8 data[0x208];
 };
 
 struct UnkNavMeshA24c {
     u8 pad_0x0[0x290];
-    UnkNavMeshCellSlotA24c* cells;  // +0x290
-    u32 cell_count;                 // +0x298
+    UnkPaddedNavMeshCell* cells;  // +0x290
+    u32 cell_count;               // +0x298
     u8 pad_0x29c[0x3d8 - 0x29c];
     UnkNavMeshRecordA24c* records;  // +0x3d8
     u32 record_count;               // +0x3e0
@@ -169,14 +165,9 @@ bool fn_710027a710(UnkNavMesh* navmesh, const UnkNavBoxA710* box, UnkNavMeshCell
 
 using base::math::CVector2D;
 
-struct UnkNavMeshCellSlotCc98 {
-    UnkNavMeshCell cell;
-    u8 pad[0x70 - sizeof(UnkNavMeshCell)];
-};
-
 struct UnkNavMeshCellsCc98 {
     u8 pad_0x0[0x290];
-    UnkNavMeshCellSlotCc98* cells;  // +0x290
+    UnkPaddedNavMeshCell* cells;  // +0x290
 };
 
 bool fn_710027cc98(UnkNavMesh* self, u16 cell, u8 side, bool forward, const CVector2D* widths, f32 limit, u32 flags,
@@ -202,14 +193,9 @@ struct UnkNavMeshEdgeCd40 {
     u8 neighbour_side;  // +0x4
 };
 
-struct UnkNavMeshCellSlotCd40 {
-    UnkNavMeshCell cell;
-    u8 pad[0x70 - sizeof(UnkNavMeshCell)];
-};
-
 struct UnkNavMeshCd40 {
     u8 pad_0x0[0x290];
-    UnkNavMeshCellSlotCd40* cells;  // +0x290
+    UnkPaddedNavMeshCell* cells;  // +0x290
 };
 
 bool fn_710027cd40(UnkNavMesh* self, u16 cell, u8 side, bool forward, const UnkNavWidthsCd40* widths, f32 limit,
@@ -375,8 +361,8 @@ struct UnkNavLoadCell;
 
 struct UnkNavLoadItem;
 
-// A cell record of the mesh's array (0x70 bytes), as src/game/navmesh/CNavMesh.cpp lays it out: moved
-// by copying (the edge array by fn_710027ebe4) and destroyed out of line (fn_71002af6a0).
+// A cell record of the mesh's array (0x70 bytes), as game/navmesh/UnkNavCellSlot_l27b144.h lays it
+// out: moved by copying (the edge array by fn_710027ebe4) and destroyed out of line (fn_71002af6a0).
 struct UnkNavCellRecord9600 {
     u16 id;
     alignas(8) u8 vertices_raw[0x28];  // +0x8, a base::global::CRntVector<u16>

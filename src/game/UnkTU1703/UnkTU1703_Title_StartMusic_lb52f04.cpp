@@ -8,13 +8,14 @@
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"
-#include "base/global/StringPool.h"
 #include "base/snd/CSoundSystem.h"
 #include "base/snd/SoundHandle.h"
 #include "base/snd/SoundSlot.h"
 #include "base/snd/UnkSound.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkPlayingHandle_ovb0074.h"
+#include "game/UnkRumbleStrId_ovb0083.h"
+#include "game/UnkStreamRequestPath.h"
 #include "game/UnkTU0.h"
 #include "game/UnkTU101.h"
 #include "game/UnkTU23.h"
@@ -26,7 +27,6 @@
 
 using base::global::CRntString;
 using base::global::CStrId;
-using base::global::StringPoolEntry;
 
 using UnkPathMember_lb52f04 = base::UnkStrIdMemberOf<g_file_path_pool>;
 
@@ -51,35 +51,10 @@ static inline void FadeOut(base::snd::SoundHandle* handle) {
     }
 }
 
-struct UnkStreamPath_lb52f04 {
-    base::global::StringPoolEntry* data;
-
-    explicit UnkStreamPath_lb52f04(const CStrId& id) {
-        StringPoolEntry* entry = id.data;
-        ++entry->reads;
-        fn_710001a270(reinterpret_cast<base::global::FilePathStrIdBase*>(this), entry->string, true);
-    }
-    ~UnkStreamPath_lb52f04() { reinterpret_cast<UnkPathMember_lb52f04*>(this)->~UnkPathMember_lb52f04(); }
-    void operator=(const UnkPathMember_lb52f04& other) { *reinterpret_cast<UnkPathMember_lb52f04*>(this) = other; }
-};
-
-struct UnkStreamName_lb52f04 {
-    base::global::StringPoolEntry* data;
-
-    explicit UnkStreamName_lb52f04(const CStrId& id) : data(id.data) {
-        if (&g_string_pool->empty != data)
-            ++data->ref_count;
-    }
-    ~UnkStreamName_lb52f04() {
-        using base::UnkStrIdMember;
-        reinterpret_cast<UnkStrIdMember*>(this)->~UnkStrIdMember();
-    }
-};
-
 struct UnkTitleSoundDesc_lb52f04 {
     s32 group;
-    UnkStreamPath_lb52f04 path;  // 0x8
-    UnkStreamName_lb52f04 name;  // 0x10
+    UnkStreamRequestPath path;  // 0x8
+    UnkRumbleStrId_ovb0083<g_string_pool> name;  // 0x10
     s32 direction;               // 0x18
     u32 field_0x1c;
     u32 field_0x20;
@@ -91,7 +66,7 @@ struct UnkTitleSoundDesc_lb52f04 {
     f32 field_0x38;
 
     UnkTitleSoundDesc_lb52f04()
-        : group(0), path(base::global::CStrId::Empty()), name(base::global::CStrId::Empty()),
+        : group(0), path(base::global::CStrId::Empty()), name(base::global::CStrId::Empty().data),
           direction(1), field_0x1c(0), field_0x20(0xffffffff), variant(0), volume(1.0f), field_0x30(0.0f),
           field_0x34(0.0f), field_0x38(-1.0f) {}
 };
