@@ -1,3 +1,4 @@
+// build-flags: debug-info
 // CShakernautAIComponent's unit: aims from a position towards a target and sweeps a shape from behind the
 // aimed pose to the target; the way is clear unless no aim reaches it or something other than the actor the
 // component follows is in it.
@@ -65,7 +66,15 @@ inline base::math::Vector3 Cross_l6af8ec(const base::math::Vector3& a, const bas
     return base::math::Vector3(a.y * b.z - a.z * b.y, a.z * b.x - a.x * b.z, a.x * b.y - a.y * b.x);
 }
 
-// NON_MATCHING(minor): the same instructions in another order or with other registers; proved equivalent by tools/equiv_test.py.
+// `v` scaled by `s`.
+static inline CVector3D Scaled(const CVector3D& v, f32 s) {
+    CVector3D result;
+    result.x = v.x * s;
+    result.y = v.y * s;
+    result.z = v.z * s;
+    return result;
+}
+
 bool fn_71006af8ec(UnkShakernaut_l6af8ec* self, const CVector3D* from, const CVector3D* to, UnkShape* shape,
                    bool* reachable) {
     UnkActor* actor = fn_7100d7c990(self->actor);
@@ -86,7 +95,7 @@ bool fn_71006af8ec(UnkShakernaut_l6af8ec* self, const CVector3D* from, const CVe
             return false;
 
         CVector3D start = CVector3D{pose.m[3], pose.m[7], pose.m[11]} -
-                          CVector3D{pose.m[0], pose.m[4], pose.m[8]} * 50.0f;
+                          Scaled(CVector3D{pose.m[0], pose.m[4], pose.m[8]}, 50.0f);
         CVector2D delta;
         {
             CVector3D offset = *to - start;

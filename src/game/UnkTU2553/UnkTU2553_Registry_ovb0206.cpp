@@ -600,7 +600,9 @@ using base::reflection::CClass;
 
 struct UnkKeyMap_b60;
 struct UnkKeyNode_b60;
-void fn_7100d8ba60(void* holder, void* entity);
+struct UnkSlotTable_ld8ba60;
+struct UnkSlotted_ld8ba60;
+void fn_7100d8ba60(UnkSlotTable_ld8ba60* table, UnkSlotted_ld8ba60* object);
 
 struct UnkObjectListTag_dea304;
 using UnkObjectList_dea304 = base::UnkSList<UnkObjectListTag_dea304>;
@@ -681,7 +683,8 @@ void fn_7100dea304(UnkGameManager* self, void* entity) {
     if (object && fn_710009d50c(object->vf_0x0(), fn_7100d70c20())) {
         UnkCharClass_dea304* char_class = object->field_0x28;
         if (char_class && fn_710009d50c(char_class->vf_0x0(), fn_71011abbd4()) && char_class->kind != 1)
-            fn_7100d8ba60(self->field_0x2848 + ((u64)char_class->kind << 8), entity);
+            fn_7100d8ba60(reinterpret_cast<UnkSlotTable_ld8ba60*>(self->field_0x2848 + ((u64)char_class->kind << 8)),
+                          reinterpret_cast<UnkSlotted_ld8ba60*>(entity));
     }
 }
 
@@ -698,7 +701,9 @@ struct UnkActorTable_b43a3;
 struct UnkActorWithDef_b43a3;
 struct UnkActor_71002329e8;
 struct UnkBoundObj;
-void fn_7100d8ba60(void* holder, void* entity);
+struct UnkSlotTable_ld8ba60;
+struct UnkSlotted_ld8ba60;
+void fn_7100d8ba60(UnkSlotTable_ld8ba60* table, UnkSlotted_ld8ba60* object);
 bool fn_710119dd94(UnkActorTable_b43a3* self, UnkActorWithDef_b43a3* actor);
 
 struct UnkCharClass_de6ee8 {
@@ -734,7 +739,8 @@ void fn_7100de6ee8(UnkGameManager* self) {
         if (object && fn_710009d50c(object->vf_0x0(), fn_7100d70c20())) {
             UnkCharClass_de6ee8* char_class = object->field_0x28;
             if (char_class && fn_710009d50c(char_class->vf_0x0(), fn_71011abbd4()) && char_class->kind != 1)
-                fn_7100d8ba60(self->field_0x2848 + ((u64)char_class->kind << 8), object);
+                fn_7100d8ba60(reinterpret_cast<UnkSlotTable_ld8ba60*>(self->field_0x2848 + ((u64)char_class->kind << 8)),
+                          reinterpret_cast<UnkSlotted_ld8ba60*>(object));
             fn_7101198450(g_unk_7101d47330, reinterpret_cast<ReflectedObject*>(object));
         }
         if (object->field_0x1b2)
