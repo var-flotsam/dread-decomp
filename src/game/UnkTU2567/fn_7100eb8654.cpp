@@ -5,30 +5,16 @@
 #include "base/UnkTimedCurve.h"
 #include "base/global/CRntString.h"
 #include "game/UnkBufferStringPool.h"
+#include "game/UnkCurveSettings.h"
 #include "game/UnkTU2566.h"
 #include "types.h"
 
 using UnkString20 = UnkBufferString<0x20, g_unk_7101a1b5a0>;
 
-// The values a curve runs between and how long it takes.
-struct UnkCurveRange_eb8654 {
-    f32 off_value = 1.0f;
-    f32 on_value = 1.0f;
-    f32 duration = 1.0f;
-};
-
-// A curve's settings: its range and how it is shaped.
-struct UnkCurveSettings_eb8654 {
-    UnkCurveRange_eb8654 range;
-    UnkString20 modifiers;
-    u32 mode = 0;
-};
-static_assert(sizeof(UnkCurveSettings_eb8654) == 0x80, "UnkCurveSettings_eb8654 layout");
-
 // One modifier: a curve that runs between an off and an on value (as fn_7100eb7358 drives it).
 struct UnkModifier_eb8654 {
     UnkTimedCurve curve;
-    UnkCurveRange_eb8654 range;  // 0x50
+    UnkCurveRange range;    // 0x50
     UnkString20 modifiers;  // 0x60
     u32 mode;       // 0xc8
     u8 pad_0xcc[4];
@@ -37,7 +23,7 @@ struct UnkModifier_eb8654 {
     bool on;        // 0xd5
 
     // Takes `settings`; returns whether the on value or the shaping changed.
-    bool Set(const UnkCurveSettings_eb8654& settings) {
+    bool Set(const UnkCurveSettings& settings) {
         bool same = settings.range.on_value == range.on_value &&
                     CRntString_KeysDiffer(settings.modifiers.Str(), modifiers.Str());
         range = settings.range;
@@ -92,7 +78,7 @@ static inline void Reset(UnkModifiers_eb8654* list, u32 index) {
     if (size > list->count)
         list->Resize(size);
     UnkModifier_eb8654* modifiers = list->data();
-    UnkCurveSettings_eb8654 settings = UnkCurveSettings_eb8654();
+    UnkCurveSettings settings = UnkCurveSettings();
     UnkModifier_eb8654& modifier = modifiers[index];
     modifier.Set(settings);
     if (modifier.on)

@@ -5,59 +5,20 @@
 #include "base/UnkDestructors.h"
 #include "base/math/CVector.h"
 #include "base/math/IsNear.h"
+#include "base/math/UnkProjected2D.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/CGrappleBeamComponent.h"
 #include "game/UnkCollisionHit_ovb0198u.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkHitSegment2D.h"
+#include "game/UnkSegmentHitQuery_ovb0198u.h"
 #include "game/UnkTU2510.h"
-#include "game/UnkTU365.h"
 #include "game/UnkTU437.h"
 #include "types.h"
 
 using base::math::CVector2D;
 using base::math::CVector3D;
-
-// The segment query's callback object: the closest hit so far and the segment's origin. The
-// vtables (reached through the GOT) are the callback's and its base's.
-struct UnkSegmentHitQuery_ovb0198u {
-    void** vtable;
-    UnkCollisionHit_ovb0198u hit;
-    bool field_0x50;
-    u32 field_0x54;
-    CVector3D origin;
-    u64 field_0x68;
-
-    explicit UnkSegmentHitQuery_ovb0198u(const CVector3D& o) {
-        vtable = g_unk_7101a20fa8 + 2;
-        field_0x50 = false;
-        origin.x = o.x;
-        origin.y = o.y;
-        origin.z = o.z;
-        field_0x68 = 0;
-    }
-    ~UnkSegmentHitQuery_ovb0198u() { vtable = g_unk_7101a20ed8 + 2; }
-};
-
-// The segment fn_7100d5c518 tests: its two ends and the vector between them.
-struct UnkHitSegment_ovb0198u {
-    CVector2D start;
-    CVector2D end;
-    CVector2D delta;
-
-    UnkHitSegment_ovb0198u(const CVector2D& s, const CVector2D& e) {
-        start.x = s.x;
-        start.y = s.y;
-        end.x = e.x;
-        end.y = e.y;
-        delta.x = e.x - s.x;
-        delta.y = e.y - s.y;
-    }
-};
-
-struct UnkProbePoint2D_ovb0198u : CVector2D {
-    explicit UnkProbePoint2D_ovb0198u(const CVector3D& v) { fn_710007b430(this, &v); }
-};
 
 // A point on the plane as a 3D point.
 static inline CVector3D OnPlane_ovb0198u(const CVector2D& p) {
@@ -140,18 +101,18 @@ bool fn_710081b0d0(UnkTarget1449* beam, bool refresh) {
 
         UnkTree* tree = static_cast<UnkTree*>(g_unk_7101d47310->field_0x608->field_0x820);
 
-        UnkProbePoint2D_ovb0198u start(self->actor->Position());
+        UnkProjected2D start(self->actor->Position());
         f32 length = self->length;
         CVector3D origin = self->actor->Position();
         CVector3D reach = {length * self->dir.x, length * self->dir.y, length * self->dir.z};
-        UnkProbePoint2D_ovb0198u end(CVector3D{origin.x + reach.x, origin.y + reach.y, origin.z + reach.z});
+        UnkProjected2D end(CVector3D{origin.x + reach.x, origin.y + reach.y, origin.z + reach.z});
 
         // Where the beam's line, from its start, comes nearest the target along the beam's longer axis.
         f32 dx = start.x - end.x;
         f32 dy = start.y - end.y;
         CVector2D nearest;
         {
-            UnkProbePoint2D_ovb0198u target(self->link->target->Position());
+            UnkProjected2D target(self->link->target->Position());
             f32 to_x = target.x - start.x;
             f32 to_y = target.y - start.y;
             f32 tx = IsNear(dx, 0.0f) ? 0.0f : to_x / dx;
@@ -163,7 +124,7 @@ bool fn_710081b0d0(UnkTarget1449* beam, bool refresh) {
             nearest.y = start.y + to_y * t;
         }
 
-        UnkHitSegment_ovb0198u segment(end, nearest);
+        UnkHitSegment2D segment(end, nearest);
         UnkSegmentHitQuery_ovb0198u query(OnPlane_ovb0198u(start));
         if (fn_7100d5c518(tree, 0x80401, reinterpret_cast<const UnkBox*>(&segment), &query, 2)) {
             base::reflection::ReflectedObject* component =

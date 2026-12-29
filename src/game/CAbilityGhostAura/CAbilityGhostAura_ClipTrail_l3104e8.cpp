@@ -9,6 +9,7 @@
 #include "base/global/CStrId.h"
 #include "base/math/CVectorOps.h"
 #include "base/math/Matrix44.h"
+#include "base/math/UnkProjected2D.h"
 #include "base/math/Vector3.h"
 #include "base/reflection/CClass.h"
 #include "base/reflection/UnkClassGetters.h"
@@ -17,8 +18,10 @@
 #include "game/CAbilityGhostAura.h"
 #include "game/CCollisionComponent.h"
 #include "game/CLifeComponent.h"
+#include "game/UnkBallHitRef_l5cf2e8.h"
 #include "game/UnkCollisionShape.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkHandleRef_lc77fec.h"
 #include "game/UnkManager_71726af468.h"
 #include "game/UnkSonarBounds_la0fbd8.h"
 #include "game/UnkTU108.h"
@@ -42,22 +45,9 @@ struct UnkRefl_fn_710030d850;
 template <>
 base::reflection::ReflectedObject* base::reflection::refl_FindTyped<UnkRefl_fn_710030d850>(void*);
 
-// A counted reference held by a hit.
-struct UnkHitRef_l30d464 {
-    UnkRefObject* ptr;
-
-    UnkHitRef_l30d464() : ptr(nullptr) {}
-    ~UnkHitRef_l30d464() {
-        if (UnkRefObject* p = ptr) {
-            if (--p->ref_count == 0)
-                p->vf_0x10();
-        }
-    }
-};
-
 struct UnkCollisionHit_l30d464 {
-    UnkHitRef_l30d464 object;
-    UnkHitRef_l30d464 field_0x8;
+    UnkBallHitRef_l5cf2e8 object;
+    UnkBallHitRef_l5cf2e8 field_0x8;
     s32 id;
     base::math::Vector3 point;
     base::math::Vector3 field_0x20;
@@ -162,7 +152,7 @@ bool fn_710030d464(void* self, UnkShape* shape, const base::math::Vector3* from,
         return false;
     f32 along = length * cosine;
     if (IsNearer_l30d464(query.hit.flags, along, *distance)) {
-        UnkHitHandle_l30d464* handle = static_cast<UnkHitHandle_l30d464*>(query.hit.object.ptr);
+        UnkHitHandle_l30d464* handle = reinterpret_cast<UnkHitHandle_l30d464*>(query.hit.object.ptr);
         UnkHitTarget_l30d464* target = handle ? handle->target : nullptr;
         if (target && target->component) {
             UnkHitComponent_l30d464* component = target->component;
@@ -196,21 +186,9 @@ struct UnkCollisionContainer_l864e34;
 bool fn_7100864e34(UnkCollisionContainer_l864e34* self, u32 mask, UnkShape* shape, const UnkMtx44* xf, void* filter,
                    u32 flags);
 
-struct UnkCastHitRef_l30d92c {
-    WeakHandle* ptr;
-
-    UnkCastHitRef_l30d92c() : ptr(nullptr) {}
-    ~UnkCastHitRef_l30d92c() {
-        if (WeakHandle* p = ptr) {
-            if (--p->ref_count == 0)
-                p->vf_0x10();
-        }
-    }
-};
-
 struct UnkCastHit_l30d92c {
-    UnkCastHitRef_l30d92c object;
-    UnkCastHitRef_l30d92c field_0x8;
+    UnkHandleRef_lc77fec object;
+    UnkHandleRef_lc77fec field_0x8;
     s32 id;
     Vector3 point;
     Vector3 field_0x20;
@@ -466,11 +444,6 @@ struct UnkClipPolygon_l3104e8 {
 };
 static_assert(sizeof(UnkClipPolygon_l3104e8) == 0x120, "layout");
 
-// A point of the plane the game plays in, from one in space.
-struct UnkClipFlat_l3104e8 : CVector2D {
-    explicit UnkClipFlat_l3104e8(const CVector3D& v) { fn_710007b430(this, &v); }
-};
-
 static inline CVector3D InSpace(const Vector3& v) {
     return {v.x, v.y, v.z};
 }
@@ -567,8 +540,8 @@ void fn_71003104e8(UnkSelf_710030c0c0* aura, void* capsule_shape, u32 side, void
 
         // The capsule swept over the stretch, as a quad.
         const Vector3 from = offset + prev;
-        const UnkClipFlat_l3104e8 start(InSpace(from));
-        const UnkClipFlat_l3104e8 end(InSpace(from + dir * reach));
+        const UnkProjected2D start(InSpace(from));
+        const UnkProjected2D end(InSpace(from + dir * reach));
         UnkTileOutline outline;
         AddCorner(&outline, start + up);
         AddCorner(&outline, start - up);

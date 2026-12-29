@@ -5,6 +5,7 @@
 #include "base/global/CRntVector.h"
 #include "base/math/CVector.h"
 #include "base/math/CVectorOps.h"
+#include "base/math/UnkProjected2D.h"
 #include "base/math/UnkZeroVector3.h"
 #include "base/math/Vector3.h"
 #include "game/CAutsharpAIComponent.h"
@@ -31,11 +32,6 @@ struct UnkCentralUnitLayout_l63afd4 {
 struct UnkTrackerLayout_l63afd4 {
     u8 pad_0x0[0x30];
     void* shape;  // 0x30
-};
-
-// A 3D point projected to 2D.
-struct UnkPlanePoint_l63afd4 : CVector2D {
-    explicit UnkPlanePoint_l63afd4(const CVector3D& v) { fn_710007b430(this, &v); }
 };
 
 static inline UnkShapeTester_A5_b68* GetTester_l63afd4() {
@@ -80,9 +76,9 @@ bool fn_710063afd4(UnkNoArg, base::math::Vector3 position) {
         return false;
 
     UnkShapeTester_A5_b68* tester = GetTester_l63afd4();
-    UnkPlanePoint_l63afd4 left(pos - CVector3D{50.0f, 0.0f, 0.0f});
-    UnkPlanePoint_l63afd4 right(pos + CVector3D{50.0f, 0.0f, 0.0f});
-    bool player_in = HitTest_l63afd4(tester, tracker->shape, UnkPlanePoint_l63afd4(Pos_l63afd4(player))).flags & 1;
+    UnkProjected2D left(pos - CVector3D{50.0f, 0.0f, 0.0f});
+    UnkProjected2D right(pos + CVector3D{50.0f, 0.0f, 0.0f});
+    bool player_in = HitTest_l63afd4(tester, tracker->shape, UnkProjected2D(Pos_l63afd4(player))).flags & 1;
     bool left_in = HitTest_l63afd4(tester, tracker->shape, left).flags & 1;
     bool right_in = HitTest_l63afd4(tester, tracker->shape, right).flags & 1;
     if (player_in)

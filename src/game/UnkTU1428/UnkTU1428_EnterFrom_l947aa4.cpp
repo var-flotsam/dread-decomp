@@ -8,12 +8,14 @@
 #include "base/math/Matrix44.h"
 #include "base/math/CVector.h"
 #include "base/math/CVectorOps.h"
+#include "base/math/UnkProjected2D.h"
 #include "base/reflection/CClass.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/CMovementComponent.h"
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkHitSegment2D.h"
 #include "game/UnkKraidCreatureVec.h"
 #include "game/UnkTU2510.h"
 #include "game/UnkTU2523.h"
@@ -94,25 +96,6 @@ struct UnkMorphBallMovement_7aa4 {
 };
 static_assert(__builtin_offsetof(UnkMorphBallMovement_7aa4, field_0x2630) == 0x2630, "layout");
 
-struct UnkProjected_7aa4 : CVector2D {
-    explicit UnkProjected_7aa4(const CVector3D& v) { fn_710007b430(this, &v); }
-};
-
-struct UnkHitBox_7aa4 {
-    CVector2D start;
-    CVector2D end;
-    CVector2D delta;
-
-    UnkHitBox_7aa4(const CVector2D& s, const CVector2D& e) {
-        start.x = s.x;
-        start.y = s.y;
-        end.x = e.x;
-        end.y = e.y;
-        delta.x = e.x - s.x;
-        delta.y = e.y - s.y;
-    }
-};
-
 // Sets the angle of the owner's bone control (a CBoneControl registered under g_unk_71727394b0) to a
 // quarter turn about y, at full weight.
 inline void ResetBoneControl(UnkMorphBallMovement_7aa4* self) {
@@ -170,8 +153,8 @@ void fn_7100947aa4(UnkMorphBallMovement_7aa4* self, UnkMorphBallActor_7aa4* acto
                 if (actor->movement->field_0xf9) {
                     UnkGameManagerSub_0x608* sub = g_unk_7101d47310->field_0x608;
                     UnkTree* tree = sub ? static_cast<UnkTree*>(sub->field_0x820) : nullptr;
-                    UnkHitBox_7aa4 box(UnkProjected_7aa4(actor->Position()),
-                                       UnkProjected_7aa4(actor->Position()) + CVector2D{0.0f, 120.0f});
+                    UnkHitSegment2D box(UnkProjected2D(actor->Position()),
+                                        UnkProjected2D(actor->Position()) + CVector2D{0.0f, 120.0f});
                     bool blocked = fn_7100d5c518(tree, self->collision_mask,
                                                  reinterpret_cast<const UnkBox*>(&box), nullptr, 2);
                     if (blocked) {

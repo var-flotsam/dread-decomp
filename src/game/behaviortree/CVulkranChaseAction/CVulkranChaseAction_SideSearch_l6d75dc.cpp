@@ -5,8 +5,10 @@
 
 #include "base/math/CVector.h"
 #include "base/math/Matrix44.h"
+#include "base/math/UnkProjected2D.h"
 #include "game/UnkAIPathSearch.h"
 #include "game/UnkActor.h"
+#include "game/behaviortree/UnkSabotoruSearchOut_l675d54.h"
 #include "types.h"
 
 using base::math::CVector2D;
@@ -47,20 +49,6 @@ struct UnkVulkranChaseAction_l6d75dc {
     UnkVulkranChaseAI_l6d75dc* ai;  // 0x30
 };
 
-// The side search's result as this function holds it: 0x14 bytes.
-struct UnkVulkranSearchOut_l6d75dc {
-    CVector2D a;
-    CVector2D b;
-    f32 distance;
-
-    UnkVulkranSearchOut_l6d75dc() : a{0.0f, 0.0f}, b{0.0f, 0.0f}, distance(-1.0f) {}
-};
-
-// A 3D point or direction projected to 2D.
-struct UnkPlanePoint_l6d75dc : CVector2D {
-    explicit UnkPlanePoint_l6d75dc(const CVector3D& v) { fn_710007b430(this, &v); }
-};
-
 static inline CVector3D UnkTranslation(const UnkActor* actor) {
     CVector3D v;
     v.x = actor->field_0x44;
@@ -94,10 +82,10 @@ bool fn_71006d75dc(UnkVulkranChaseAction* action, void* out_point, bool* outSide
     UnkVulkranFollower_l6d75dc* follower = &self->ai->follower;
     s32 sides = 0;  // sides found: none or one
     if (follower->EdgeCount() != 0) {
-        UnkPlanePoint_l6d75dc from(UnkTranslation(self->actor));
-        UnkPlanePoint_l6d75dc to(UnkTranslation(fn_7100d7c990(self->actor)));
-        UnkPlanePoint_l6d75dc dir(static_cast<UnkVulkranChaseMovement_l6d75dc*>(self->actor->field_0x218)->dir);
-        UnkPlanePoint_l6d75dc facing(
+        UnkProjected2D from(UnkTranslation(self->actor));
+        UnkProjected2D to(UnkTranslation(fn_7100d7c990(self->actor)));
+        UnkProjected2D dir(static_cast<UnkVulkranChaseMovement_l6d75dc*>(self->actor->field_0x218)->dir);
+        UnkProjected2D facing(
             UnkAxisZ(fn_710002614c(reinterpret_cast<const base::math::Matrix44*>(self->actor->field_0x38))));
 
         CVector2D point = {0.0f, 0.0f};
@@ -106,7 +94,7 @@ bool fn_71006d75dc(UnkVulkranChaseAction* action, void* out_point, bool* outSide
         s32 edge_from = -1;
         s32 edge_to = -1;
         f32 distance = -1.0f;
-        UnkVulkranSearchOut_l6d75dc out;
+        UnkSabotoruSearchOut_l675d54 out;
         bool found = fn_710035e8d8(reinterpret_cast<UnkAIPathFollower*>(follower), &from, &to, &dir, &facing,
                                    self->ai->field_0x14732, &point, reinterpret_cast<u32*>(&side), 0.0f, &blocked,
                                    reinterpret_cast<f32*>(&edge_from), reinterpret_cast<f32*>(&edge_to),

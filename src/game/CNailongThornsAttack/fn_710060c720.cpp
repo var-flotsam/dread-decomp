@@ -14,6 +14,7 @@
 #include "game/UnkActor.h"
 #include "game/UnkCollisionRecord.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkHitSegment2D.h"
 #include "game/UnkTU2510.h"
 #include "game/UnkTU2689.h"
 #include "game/UnkTU2729.h"
@@ -69,22 +70,6 @@ struct UnkThornHitQuery_l60c720 {
         field_0x68 = 0;
     }
     ~UnkThornHitQuery_l60c720() { vtable = g_unk_7101a20ed8 + 2; }
-};
-
-// The segment fn_7100d5c518 tests: its two ends and the vector between them.
-struct UnkThornSegment_l60c720 {
-    CVector2D start;
-    CVector2D end;
-    CVector2D delta;
-
-    UnkThornSegment_l60c720(const CVector2D& s, const CVector2D& e) {
-        start.x = s.x;
-        start.y = s.y;
-        end.x = e.x;
-        end.y = e.y;
-        delta.x = e.x - s.x;
-        delta.y = e.y - s.y;
-    }
 };
 
 struct alignas(8) UnkThornDefType_l60c720 {
@@ -259,7 +244,7 @@ void fn_710060c720(UnkThornsAttack_l60c720* self) {
         UnkThornsActor_l60c720* owner = self->owner;
         f32 ox = owner->xform.m[0][3];
         f32 oy = owner->xform.m[1][3];
-        UnkThornSegment_l60c720 segment(CVector2D{ox, oy}, CVector2D{thorn_pos.x, thorn_pos.y});
+        UnkHitSegment2D segment(CVector2D{ox, oy}, CVector2D{thorn_pos.x, thorn_pos.y});
         UnkThornHitQuery_l60c720 wall(CVector3D{ox, oy, owner->xform.m[2][3]});
         fn_7100d5c518(tree, owner->collision_mask, reinterpret_cast<const UnkBox*>(&segment), &wall, 2);
         if (wall.found && (Differs(wall.hit.point.x, thorn_pos.x) || Differs(wall.hit.point.y, thorn_pos.y) ||
