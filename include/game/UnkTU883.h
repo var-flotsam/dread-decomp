@@ -2,7 +2,7 @@
 
 // UnkTU883: functions and globals of this translation unit that other files use (tools/tu_map.py unit 883,
 // 0x71005ba094-0x71005c49d0). One declaration per function: include this instead of declaring one.
-// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+// Names and layouts are placeholders.
 #include "base/global/CRntSmallDictionary.h"
 #include "base/global/CStrId.h"
 #include "types.h"
@@ -92,6 +92,8 @@ UnkZiplineRailPart_b49* fn_71005c3084(void* object);
 void fn_71005c4828(void*, void**);  // Unregisters.
 extern base::global::CStrId g_unk_71726eb440 __attribute__((visibility("hidden")));
 extern base::global::CStrId g_unk_71726eb450 __attribute__((visibility("hidden")));
+extern base::global::CStrId g_unk_71726eb458 __attribute__((visibility("hidden")));
+extern base::global::CStrId g_unk_71726eb460 __attribute__((visibility("hidden")));
 char* fn_71005c1008(u64 id);
 extern void* g_unk_7101a50bc0[];
 extern void* g_unk_7101a51460[];

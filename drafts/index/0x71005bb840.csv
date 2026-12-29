@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x71005bb840,9728,drafts/game/UnkTU883/UnkTU883_Reset_l5bb840.cpp,operations,6.9,2262,laneb16,first draft; stopped after 2 graded runs: 2432 vs 2430 instructions; not looked at further
