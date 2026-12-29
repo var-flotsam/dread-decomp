@@ -247,7 +247,7 @@ struct UnkTracker;
 
 struct UnkFreezeRoom_ovb0106;
 struct UnkFreezeList_ovb0106;
-UnkHandleList_b0223* fn_7100a26740(UnkRoom_b0223* self);
+UnkHandleList_b0223* fn_7100a26740();
 
 struct UnkPoolComp_b0223 : ReflectedObject {
     u8 unk_0x8[0x10];
@@ -343,7 +343,7 @@ void fn_7100e41d40(UnkRoom_b0223* self) {
 }
 
 void fn_7100e40a34(UnkRoom_b0223* self) {
-    ForEachPlace<0x30, 0x6078, 0, true>(self, fn_7100a26740(self), fn_7100a259f4);
+    ForEachPlace<0x30, 0x6078, 0, true>(self, fn_7100a26740(), fn_7100a259f4);
 }
 
 
