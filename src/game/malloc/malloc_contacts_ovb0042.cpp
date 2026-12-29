@@ -7,6 +7,7 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/UnkSegment2D.h"
 #include "game/UnkBox2D.h"
+#include "game/UnkCircle2D.h"
 #include "game/UnkVec3_b42.h"
 #include "game/malloc.h"
 #include "types.h"
@@ -16,12 +17,6 @@ struct UnkContactPoint;
 struct UnkContact2D;
 template <u32 N>
 struct UnkContactBuffer;
-
-// A circle: its centre and radius.
-struct UnkCircle2D {
-    f32 x, y;
-    f32 radius;
-};
 
 // One contact point (0x2c bytes): the position, a vector for each shape of the pair, the time of
 // impact of a swept test and flags.

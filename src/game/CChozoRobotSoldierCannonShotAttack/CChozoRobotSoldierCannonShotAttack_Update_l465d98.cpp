@@ -15,8 +15,10 @@
 #include "game/CModelUpdaterComponent.h"
 #include "game/UnkAIComponent.h"
 #include "game/UnkActor.h"
+#include "game/UnkCollisionHit_l64b884.h"
 #include "game/UnkCollisionRecord.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkHitVec_l64b884.h"
 #include "game/UnkPowerUpLifeType_b52.h"
 #include "game/UnkTU1730.h"
 #include "game/UnkTU2510.h"
@@ -110,45 +112,12 @@ struct UnkCannonBeam_l465d98 {
     }
 };
 
-// A collision hit (0x48 bytes): two counted references, an id, the point, two vectors and flags.
-struct UnkHitRef_l465d98 {
-    UnkRefObject* ptr;
-
-    UnkHitRef_l465d98() : ptr(nullptr) {}
-    ~UnkHitRef_l465d98() {
-        if (UnkRefObject* p = ptr) {
-            if (--p->ref_count == 0)
-                p->vf_0x10();
-        }
-    }
-};
-
-struct UnkHitVec_l465d98 {
-    f32 x, y, z;
-    UnkHitVec_l465d98(f32 x_, f32 y_, f32 z_) : x(x_), y(y_), z(z_) {}
-};
-
-struct UnkCollisionHit_l465d98 {
-    UnkHitRef_l465d98 object;
-    UnkHitRef_l465d98 field_0x8;
-    s32 id;
-    UnkHitVec_l465d98 point;
-    UnkHitVec_l465d98 field_0x20;
-    UnkHitVec_l465d98 normal;
-    u32 field_0x38;
-    u32 flags;
-    u32 field_0x40;
-
-    UnkCollisionHit_l465d98()
-        : id(-1), point(0.0f, 0.0f, 0.0f), field_0x20(0.0f, 0.0f, 0.0f), normal(0.0f, 0.0f, 0.0f), field_0x38(0),
-          flags(0), field_0x40(0) {}
-};
-static_assert(sizeof(UnkCollisionHit_l465d98) == 0x48, "UnkCollisionHit_l465d98 layout");
+static_assert(sizeof(UnkCollisionHit_l64b884) == 0x48, "UnkCollisionHit_l64b884 layout");
 
 // The query's callback object: the closest hit so far and the query's origin.
 struct UnkSegmentHitQuery_l465d98 {
     void** vtable;
-    UnkCollisionHit_l465d98 hit;
+    UnkCollisionHit_l64b884 hit;
     bool found;  // 0x50
     u32 field_0x54;
     Vector3 origin;
@@ -209,13 +178,13 @@ struct UnkBeamMovement_l465d98 {
         reinterpret_cast<void (*)(UnkBeamMovement_l465d98*, UnkActor*)>(vtable[0x290 / 8])(this, owner);
     }
     void vf_0x2c0() { reinterpret_cast<void (*)(UnkBeamMovement_l465d98*)>(vtable[0x2c0 / 8])(this); }
-    void vf_0x328(const UnkHitVec_l465d98* point, UnkHitExtra_l465d98* extra, UnkCollisionHit_l465d98* hit,
+    void vf_0x328(const UnkHitVec_l64b884* point, UnkHitExtra_l465d98* extra, UnkCollisionHit_l64b884* hit,
                   UnkBeamCollider_l465d98* collider) {
-        reinterpret_cast<void (*)(UnkBeamMovement_l465d98*, const UnkHitVec_l465d98*, UnkHitExtra_l465d98*,
-                                  UnkCollisionHit_l465d98*, UnkBeamCollider_l465d98*)>(vtable[0x328 / 8])(
+        reinterpret_cast<void (*)(UnkBeamMovement_l465d98*, const UnkHitVec_l64b884*, UnkHitExtra_l465d98*,
+                                  UnkCollisionHit_l64b884*, UnkBeamCollider_l465d98*)>(vtable[0x328 / 8])(
             this, point, extra, hit, collider);
     }
-    void vf_0x330(UnkActor* target, const CVector3D& at, UnkCollisionHit_l465d98* hit,
+    void vf_0x330(UnkActor* target, const CVector3D& at, UnkCollisionHit_l64b884* hit,
                   UnkBeamCollider_l465d98* collider) {
         CVector3D pos;
         pos.x = at.x;
@@ -223,7 +192,7 @@ struct UnkBeamMovement_l465d98 {
         pos.z = at.z;
         UnkHitExtra_l465d98 extra;
         reinterpret_cast<void (*)(UnkBeamMovement_l465d98*, UnkActor*, const CVector3D*, const UnkHitExtra_l465d98*,
-                                  UnkCollisionHit_l465d98*, UnkBeamCollider_l465d98*)>(vtable[0x330 / 8])(
+                                  UnkCollisionHit_l64b884*, UnkBeamCollider_l465d98*)>(vtable[0x330 / 8])(
             this, target, &pos, &extra, hit, collider);
     }
 };
@@ -453,7 +422,7 @@ void fn_7100465d98(UnkCannonShotAttack_l465598* attack, f32 dt) {
         fn_7100d5c518(static_cast<UnkTree*>(tracker), reinterpret_cast<UnkCannonShotOwner_l465d98*>(from)->collision_mask,
                       reinterpret_cast<const UnkBox*>(&segment), &wall, 2);
         if (wall.found) {
-            const UnkHitVec_l465d98& p = wall.hit.point;
+            const UnkHitVec_l64b884& p = wall.hit.point;
             if (p.x - 0.001f > beam_xy.x || p.x + 0.001f < beam_xy.x || p.y - 0.001f > beam_xy.y ||
                 p.y + 0.001f < beam_xy.y || p.z - 0.001f > beam_z || p.z + 0.001f < beam_z) {
                 UnkHitExtra_l465d98 extra;

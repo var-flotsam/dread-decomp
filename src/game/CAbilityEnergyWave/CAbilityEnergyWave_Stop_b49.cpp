@@ -8,6 +8,7 @@
 #include "game/CAbilityEnergyWave.h"
 #include "game/CFXComponent.h"
 #include "game/CGrabComponent.h"
+#include "game/UnkAbilityOwner_ovb22.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTU1428.h"
 #include "game/CAbilityLayout.h"
@@ -15,16 +16,7 @@
 
 struct UnkWorld;
 struct UnkPart;
-struct UnkEnergyWaveCompA_b49;
-struct UnkEnergyWaveCompB_b49;
 struct UnkEnergyWaveObject_b49;
-
-struct UnkEnergyWaveOwner_b49 {
-    u8 pad_0x0[0x210];
-    UnkEnergyWaveCompB_b49* field_0x210;
-    u8 pad_0x218[0x48];
-    UnkEnergyWaveCompA_b49* field_0x260;
-};
 
 struct UnkWorldHolder_b49 {
     u8 pad_0x0[0x280];
@@ -41,10 +33,10 @@ void fn_71002fdfac(CAbilityComponent* self) {
             self->current->Virtual(0x90);
             self->current = nullptr;
         }
-        if (self->Owner<UnkEnergyWaveOwner_b49>()->field_0x260)
-            fn_710113f270(self->Owner<UnkEnergyWaveOwner_b49>()->field_0x260, nullptr);
-        if (self->Owner<UnkEnergyWaveOwner_b49>()->field_0x210)
-            fn_710094f8f0(self->Owner<UnkEnergyWaveOwner_b49>()->field_0x210,
+        if (self->Owner<UnkAbilityOwner_ovb22>()->field_0x260)
+            fn_710113f270(self->Owner<UnkAbilityOwner_ovb22>()->field_0x260, nullptr);
+        if (self->Owner<UnkAbilityOwner_ovb22>()->field_0x210)
+            fn_710094f8f0(self->Owner<UnkAbilityOwner_ovb22>()->field_0x210,
                           reinterpret_cast<UnkEnergyWaveObject_b49*>(self->current));
         fn_71002fda50(self, true, false);
     }

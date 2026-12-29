@@ -18,6 +18,7 @@
 #include "game/UnkTUProperty.h"
 #include "game/UnkTypedValue.h"
 #include "game/UnkActionSend.h"
+#include "game/UnkUsableValue_b48.h"
 #include "types.h"
 #include "game/CAbilityShinespark.h"
 
@@ -38,11 +39,6 @@ struct base::reflection::UnkFieldTraits<UnkStateTag_l8d1e1c> {
         return reinterpret_cast<const CType*>(
             &base::reflection::TypeObject<CDoorLifeComponent::SState, UnkEnumType>::object);
     }
-};
-
-struct UnkDoorName_l8d1e1c {
-    UnkPropertyName name;
-    u64 field_0x8;
 };
 
 struct UnkDoorAnimOwner_l8d1e1c {
@@ -78,9 +74,9 @@ struct UnkDoorLife_l8d1e1c {
     u32 saved_a;  // 0x64c
     u32 saved_b;  // 0x650
     u8 pad_0x654[0x670 - 0x654];
-    UnkDoorName_l8d1e1c* values;  // 0x670
-    u64* keys;                    // 0x678
-    u32 count;                    // 0x680
+    UnkUsableValue_b48* values;  // 0x670
+    u64* keys;                   // 0x678
+    u32 count;                   // 0x680
     u8 pad_0x684[0x9f8 - 0x684];
     UnkDoorDef_l8d1e1c* def;  // 0x9f8
     u8 pad_0xa00[0xaef - 0xa00];
@@ -198,7 +194,7 @@ void fn_71008d1e1c(UnkDoorLife_l8d1e1c* self, CBlackboard* blackboard) {
             self->state = self->machine.current ? (s32)self->machine.current->id : 0x7fffffff;
             CStrId id = fn_71011a2fbc(g_unk_7101d47310->field_0x608);
             index = IndexOf(self, g_unk_7172731160);
-            UnkDoorName_l8d1e1c* name = &self->values[index];
+            UnkUsableValue_b48* name = &self->values[index];
             if (CBlackboard::CSection* target = fn_71010472e0(blackboard, id)) {
                 if (!blackboard->field_0xe8) {
                     UnkTypedValue typed;
@@ -213,7 +209,7 @@ void fn_71008d1e1c(UnkDoorLife_l8d1e1c* self, CBlackboard* blackboard) {
         fn_710006d11c(section, reinterpret_cast<const CStrId*>(&self->values[index].name), &self->field_0xaef);
         if (self->field_0x41e) {
             index = IndexOf(self, g_unk_71727311d8);
-            UnkDoorName_l8d1e1c* name = &self->values[index];
+            UnkUsableValue_b48* name = &self->values[index];
             bool value = true;
             SetSectionBool(blackboard, section, &name->name, &value);
         }

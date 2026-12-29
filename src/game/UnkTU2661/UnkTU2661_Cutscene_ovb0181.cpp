@@ -15,6 +15,7 @@
 #include "game/UnkTU39.h"
 #include "game/UnkTU57.h"
 #include "game/UnkTunableHolderInsert_l06f88c.h"
+#include "game_s2/UnkRefObject.h"
 #include "types.h"
 
 using base::global::CRntString;
@@ -303,22 +304,16 @@ void fn_710106ebdc(UnkTuple_b0181* self, const UnkTuple_b0181* other) {
 }
 
 // ---- the settings record's copy assignment
-struct UnkRefObj_b0181 {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10();
-    s32 ref_count;  // 0x8
-};
 
 struct UnkInner_b0181 {
     u8 data[0xb0];
 };
 
 struct UnkBigState_b0181 {
-    void* vtable;          // 0x0
-    u8 block[0x20];        // 0x8
-    UnkRefObj_b0181* ref;  // 0x28
-    CStrId name;           // 0x30
+    void* vtable;       // 0x0
+    u8 block[0x20];     // 0x8
+    UnkRefObject* ref;  // 0x28
+    CStrId name;        // 0x30
     u32 field_0x38;
     u32 field_0x3c;
     u32 field_0x40;
@@ -362,11 +357,11 @@ static_assert(__builtin_offsetof(UnkBigState_b0181, field_0x160) == 0x160, "layo
 
 UnkBigState_b0181* fn_71010718fc(UnkBigState_b0181* self, const UnkBigState_b0181* other) {
     __builtin_memcpy(self->block, other->block, sizeof(self->block));
-    UnkRefObj_b0181* incoming = other->ref;
+    UnkRefObject* incoming = other->ref;
     if (self->ref != incoming) {
         if (incoming)
             ++incoming->ref_count;
-        if (UnkRefObj_b0181* old = self->ref) {
+        if (UnkRefObject* old = self->ref) {
             if (--old->ref_count == 0)
                 old->vf_0x10();
         }

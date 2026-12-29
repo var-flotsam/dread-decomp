@@ -9,6 +9,7 @@
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "game/CGameManager/CTunableGameManager.h"
+#include "game/UnkPtrListNode.h"
 #include "game/UnkSaveCommand_b0235.h"
 #include "game/UnkTU2621.h"
 #include "game/UnkTU57.h"
@@ -43,13 +44,8 @@ struct UnkNameList_lfc41e4 : base::UnkVtableList<UnkNameNode_lfc41e4> {
     }
 };
 
-struct UnkPointerNode_lfc41e4 {
-    void* value;
-    UnkPointerNode_lfc41e4* next;
-};
-
 // The entry's list of blackboards.
-struct UnkBlackboardList_lfc41e4 : base::UnkVtableList<UnkPointerNode_lfc41e4> {
+struct UnkBlackboardList_lfc41e4 : base::UnkVtableList<UnkPtrListNode> {
     UnkBlackboardList_lfc41e4() {
         vtable = g_unk_7101aa9ac0 + 0x10;
         count = 0;

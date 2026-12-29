@@ -3,20 +3,16 @@
 // and at +0x19d0 of the owner's (+0x30) object at +0x218, resets that block's state and counters and sets
 // the flag at +0x146db.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "game/UnkCallback_kr.h"
 #include "types.h"
 
 void fn_7100599e0c(char* self);
 void fn_710059f1e0();
 
-struct UnkGooshockerCallback_b54 {
-    void* object;
-    void (*fn)();
-};
-
 struct UnkGooshockerBlock_b54 {
     u32 state;
     u8 pad_0x4[4];
-    UnkGooshockerCallback_b54 callback;  // 0x8
+    UnkCallback_kr callback;  // 0x8
     u16 field_0x18;
     u8 pad_0x1a[2];
     u32 field_0x1c;
@@ -25,7 +21,7 @@ struct UnkGooshockerBlock_b54 {
 
 struct UnkGooshockerTarget_b54 {
     u8 pad_0x0[0x19d0];
-    UnkGooshockerCallback_b54 callback;
+    UnkCallback_kr callback;
 };
 
 struct UnkGooshockerOwner_b54 {

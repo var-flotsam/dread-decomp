@@ -7,17 +7,11 @@
 #include "game/CCreditsMode/CTunableCredits.h"
 #include "game/UnkTU2725.h"
 #include "game/UnkTU2732.h"
+#include "game_s2/UnkRefObject.h"
 #include "types.h"
 
-struct UnkCreditsRefObj_b44a3 {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10();
-    s32 ref_count;
-};
-
 struct UnkCreditsRef_b44a3 {
-    UnkCreditsRefObj_b44a3* ptr;
+    UnkRefObject* ptr;
     ~UnkCreditsRef_b44a3() {
         if (auto* held = ptr; held && --held->ref_count == 0)
             held->vf_0x10();

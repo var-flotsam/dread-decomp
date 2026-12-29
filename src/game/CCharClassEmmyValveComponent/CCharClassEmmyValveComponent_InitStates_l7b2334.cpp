@@ -2,6 +2,7 @@
 // states on its machine (+0x40) and binds their two callbacks, then fills the registry map at +0x258 under
 // the owner's name.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "base/StateMachine.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkReflStatics.h"
 #include "types.h"
@@ -21,19 +22,14 @@ void fn_71007b4c74();
 
 struct UnkValveMachine_l7b2334;
 
-struct UnkValveDelegate_l7b2334 {
-    void* object;
-    void (*function)();
-};
-
 struct UnkValveState_l7b2334 {
     void** vtable;
     UnkValveMachine_l7b2334* machine;
     u32 id;
     u8 pad_0x14[0x30 - 0x14];
-    UnkValveDelegate_l7b2334 field_0x30;
-    UnkValveDelegate_l7b2334 field_0x40;
-    UnkValveDelegate_l7b2334 field_0x50;
+    base::StateCallback field_0x30;
+    base::StateCallback field_0x40;
+    base::StateCallback field_0x50;
     u8 pad_0x60[0x70 - 0x60];
 };
 static_assert(sizeof(UnkValveState_l7b2334) == 0x70, "layout");

@@ -15,6 +15,7 @@
 #include "game/UnkTUProperty.h"
 #include "types.h"
 #include "game/UnkTypedValue.h"
+#include "game/UnkUsableValue_b48.h"
 
 using base::global::CStrId;
 
@@ -34,16 +35,11 @@ static inline void SetSectionBool(CBlackboard* blackboard, const CStrId& section
     }
 }
 
-struct UnkHyperBeamBlockValue_b48 {
-    UnkPropertyName name;
-    u64 field_0x8;
-};
-
 struct UnkHyperBeamBlockLife_b48 {
     u8 pad_0x0[0x30];
     UnkActor* owner;
     u8 pad_0x38[0x268 - 0x38];
-    UnkHyperBeamBlockValue_b48* values;
+    UnkUsableValue_b48* values;
     u64* keys;
     u32 count;
 };
@@ -63,7 +59,7 @@ void fn_71008df190(UnkHyperBeamBlockLife_b48* self, bool enabled) {
                 break;
         }
     }
-    UnkHyperBeamBlockValue_b48* values = self->values;
+    UnkUsableValue_b48* values = self->values;
     bool disabled = !enabled;
     SetSectionBool(blackboard, section_id, &values[index].name, &disabled);
 }

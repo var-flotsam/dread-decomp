@@ -10,6 +10,7 @@
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"
+#include "base/global/StringPool.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "base/reflection/UnkReflStatics.h"
@@ -610,13 +611,6 @@ s32 DisableEntityComponent(lua_State* L) {
 }  // namespace lua_bind
 
 // ---- the name of the id the game manager maps an id to ----
-struct UnkIdTextData_b0162 {
-    u8 pad_0x0[0x10];
-    const char* text;
-    u8 pad_0x18[0x2c];
-    s32 reads;
-};
-
 namespace lua_bind {
 s32 GetScenarioBlackboardSectionID(lua_State* L) {
     const char* name;
@@ -624,8 +618,8 @@ s32 GetScenarioBlackboardSectionID(lua_State* L) {
         return 0;
     UnkGameManager* manager = g_unk_7101d47310;
     CStrId mapped = fn_7100dfbda4(manager, CStrId(name, true));
-    ++reinterpret_cast<UnkIdTextData_b0162*>(mapped.data)->reads;
-    const char* text = reinterpret_cast<UnkIdTextData_b0162*>(mapped.data)->text;
+    ++mapped.data->reads;
+    const char* text = mapped.data->string.data;
     return fn_71010c0b40(L, "s", text ? text : g_empty_text);
 }
 }  // namespace lua_bind
@@ -742,7 +736,7 @@ static inline CAttackPreset* GetEntry_b0162(CAttack* attack, u32 value) {
 
 struct UnkAttackAI_b0162 {
     u8 pad_0x0[0x1780];
-    UnkIdTextData_b0162* id;
+    base::global::StringPoolEntry* id;
     u32 index;  // 0x1788
 };
 struct UnkAttackActor_b0162 {
@@ -766,9 +760,9 @@ s32 RefreshSelectedAIAttackPreset(lua_State*) {
         if (UnkAttackActor_b0162* actor = holder->actor) {
             if (UnkAttackAI_b0162* ai = actor->ai) {
                 u32 index = 0;
-                if (reinterpret_cast<void*>(ai->id) != &g_string_pool->empty) {
+                if (ai->id != &g_string_pool->empty) {
                     ++ai->id->reads;
-                    const char* text = ai->id->text;
+                    const char* text = ai->id->string.data;
                     CAttack* attack = fn_7101105148(reinterpret_cast<UnkAttackListSelf_b0143*>(ai),
                                                     text ? text : g_empty_text);
                     if (attack) {

@@ -3,6 +3,7 @@
 // kind 1) picks the track's maintain_frame_unit, fraction or frames: the setter of bMaintainFrameUsePercentage.
 // Returns an empty result of kind 2. The argument and result layouts are placeholders.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "game/UnkResult_0x18_gdo.h"
 #include "reflected/CCharClassTweakActionBaseTrack.h"
 #include "types.h"
 
@@ -19,11 +20,6 @@ struct UnkValueSource_tab {
     s32 kind;
 };
 
-struct UnkResult_0x18_tab {
-    u64 empty[2];
-    u64 kind_and_flag;
-};
-
 template <class T>
 static inline T* PickArg_tab(UnkValueSource_tab* src) {
     if (src->kind == 1 || src->set->count >= 9)
@@ -36,12 +32,12 @@ struct UnkTweakActionTrackOwner_tab {
     CCharClassTweakActionBaseTrack* target;
 };
 
-UnkResult_0x18_tab fn_7100d2c8d4(void* unused, UnkTweakActionTrackOwner_tab* owner, UnkValueSource_tab** source) {
+UnkResult_0x18_gdo fn_7100d2c8d4(void* unused, UnkTweakActionTrackOwner_tab* owner, UnkValueSource_tab** source) {
     UnkValueSource_tab* src = *source;
     CCharClassTweakActionBaseTrack* target = owner->target;
     bool use_percentage = *PickArg_tab<bool>(src);
     target->maintain_frame_unit =use_percentage ? kAnimTimeFraction : kAnimTimeFrames;
-    UnkResult_0x18_tab result = {};
+    UnkResult_0x18_gdo result = {};
     result.kind_and_flag = 0x100000002;
     return result;
 }

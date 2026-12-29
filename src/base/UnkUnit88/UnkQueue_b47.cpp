@@ -3,23 +3,19 @@
 // empties.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
-
-struct UnkQueueNode_b47 {
-    void* value;
-    UnkQueueNode_b47* next;  // 0x8
-};
+#include "game/UnkPtrListNode.h"
 
 struct UnkQueueOwner_b47 {
     u8 pad_0x0[0x150];
     u32 count;                    // 0x150
-    UnkQueueNode_b47* head;       // 0x158
-    UnkQueueNode_b47* tail;       // 0x160
+    UnkPtrListNode* head;         // 0x158
+    UnkPtrListNode* tail;         // 0x160
     base::IAllocator* allocator;  // 0x168
     u32 flags;                      // 0x170
 };
 
 void fn_71000ea3e8(UnkQueueOwner_b47* self) {
-    UnkQueueNode_b47* node = self->head;
+    UnkPtrListNode* node = self->head;
     if (!node)
         return;
     self->head = node->next;
@@ -31,7 +27,7 @@ void fn_71000ea3e8(UnkQueueOwner_b47* self) {
 void fn_71000ea374(UnkQueueOwner_b47* self, void* value) {
     if (!value)
         return;
-    UnkQueueNode_b47* node = static_cast<UnkQueueNode_b47*>(self->allocator->Allocate(0x10, 8, self->flags));
+    UnkPtrListNode* node = static_cast<UnkPtrListNode*>(self->allocator->Allocate(0x10, 8, self->flags));
     if (!node)
         return;
     node->value = value;

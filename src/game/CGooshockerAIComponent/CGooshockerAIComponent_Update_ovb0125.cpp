@@ -10,20 +10,15 @@
 #include "game/CGooshockerAIComponent.h"
 #include "game/CMovementComponent.h"
 #include "game/UnkActor.h"
+#include "game/UnkSoundHandle_A3_b70.h"
 #include "types.h"
 
 struct UnkGooshockerState;
 struct UnkMovement_71010d08d4;
 struct UnkMovementVec_71010d08d4;
 
-// A sound slot the handle refers to while its id still matches.
-struct UnkGooshockerSoundSlot_ovb0125 {
-    UnkSound* sound;
-    u64 id;
-};
-
 struct UnkGooshockerSoundHandle_ovb0125 {
-    UnkGooshockerSoundSlot_ovb0125* slot;
+    UnkSoundHandle_A3_b70* slot;  // referred to while its id still matches
     u64 id;
 
     UnkSound* Get() const {

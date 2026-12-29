@@ -9,24 +9,19 @@
 #include "game/CCharClassChozoRobotSoldierAIComponent.h"
 #include "game/UnkActor.h"
 #include "game/UnkManager_71726af468.h"
+#include "game/UnkQueryNode_l696088.h"
+#include "game/UnkQueryRef_l696088.h"
 #include "game/UnkTU2702.h"
 #include "game/UnkTU394.h"
-#include "game_s2/UnkRefObject.h"
 #include "types.h"
-
-// A node of the list below: its link to the next node is at +8.
-struct UnkRobotSoldierNode_l470f3c {
-    u64 field_0x0;
-    UnkRobotSoldierNode_l470f3c* next;
-};
 
 // A list of nodes freed through the allocator.
 struct UnkRobotSoldierNodeList_l470f3c : base::UnkVtableList<void> {
     ~UnkRobotSoldierNodeList_l470f3c() {
         vtable = g_unk_7101a21540 + 0x10;
-        UnkRobotSoldierNode_l470f3c* n = static_cast<UnkRobotSoldierNode_l470f3c*>(head);
+        UnkQueryNode_l696088* n = static_cast<UnkQueryNode_l696088*>(head);
         while (n) {
-            UnkRobotSoldierNode_l470f3c* next = n->next;
+            UnkQueryNode_l696088* next = n->next;
             allocator->Free(n);
             n = next;
         }
@@ -36,20 +31,9 @@ struct UnkRobotSoldierNodeList_l470f3c : base::UnkVtableList<void> {
     }
 };
 
-// A counted reference released on destruction.
-struct UnkRobotSoldierRef_l470f3c {
-    UnkRefObject* p;
-    ~UnkRobotSoldierRef_l470f3c() {
-        if (p) {
-            if (--p->ref_count == 0)
-                p->vf_0x10();
-        }
-    }
-};
-
 // The query an attack check takes: built by fn_71002c6f80 from the actor and the attacks started last.
 struct UnkRobotSoldierQuery_l470f3c {
-    UnkRobotSoldierRef_l470f3c ref;
+    UnkQueryRef_l696088 ref;
     f32 field_0x8;
     f32 distance;  // 0xc
     u8 pad_0x10[0x9];

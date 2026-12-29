@@ -8,6 +8,7 @@
 #include "game/CHydrogigaAIComponent.h"
 #include "game/CLogicDroppedItemManager/CTunableDroppableBillboard.h"
 #include "game/UnkDroppableTunable.h"
+#include "game/UnkResult_0x18_gdo.h"
 #include "types.h"
 
 struct UnkValueSet_ddb {
@@ -20,11 +21,6 @@ struct UnkValueSource_ddb {
     UnkValueSet_ddb* set;
     u8 unk_0x10[4];
     s32 kind;
-};
-
-struct UnkResult_0x18_ddb {
-    u64 empty[2];
-    u64 kind_and_flag;
 };
 
 struct UnkDroppableOwner_ddb {
@@ -49,7 +45,7 @@ static inline const u32* PickArg_ddb(UnkValueSource_ddb* src) {
 }
 
 template <u32 Offset>
-static inline UnkResult_0x18_ddb SetDistance_ddb(UnkDroppableOwner_ddb* owner,
+static inline UnkResult_0x18_gdo SetDistance_ddb(UnkDroppableOwner_ddb* owner,
                                                  UnkValueSource_ddb** source) {
     UnkDroppableTunable* target = owner->target;
     UnkValueSource_ddb* src = *source;
@@ -71,14 +67,14 @@ static inline UnkResult_0x18_ddb SetDistance_ddb(UnkDroppableOwner_ddb* owner,
         manager->billboards[6]->field_0x48c = far;
         manager->billboards[7]->field_0x48c = far;
     }
-    UnkResult_0x18_ddb result = {};
+    UnkResult_0x18_gdo result = {};
     result.kind_and_flag = 0x100000002;
     return result;
 }
 
-UnkResult_0x18_ddb fn_7100e2f7e8(void*, UnkDroppableOwner_ddb* owner, UnkValueSource_ddb** source) {
+UnkResult_0x18_gdo fn_7100e2f7e8(void*, UnkDroppableOwner_ddb* owner, UnkValueSource_ddb** source) {
     return SetDistance_ddb<0x24c>(owner, source);
 }
-UnkResult_0x18_ddb fn_7100e2f8e0(void*, UnkDroppableOwner_ddb* owner, UnkValueSource_ddb** source) {
+UnkResult_0x18_gdo fn_7100e2f8e0(void*, UnkDroppableOwner_ddb* owner, UnkValueSource_ddb** source) {
     return SetDistance_ddb<0x250>(owner, source);
 }

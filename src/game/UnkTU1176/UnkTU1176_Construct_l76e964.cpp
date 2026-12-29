@@ -4,6 +4,7 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
+#include "base/StateMachine.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "game/CAbilityGhostAura.h"
@@ -48,11 +49,6 @@ void fn_710077bbc4();
 struct UnkCentralMachine_l76e964;
 struct UnkCentralState_l76e964;
 
-struct UnkCentralDelegate_l76e964 {
-    void* object;
-    void (*function)();
-};
-
 struct UnkCentralStateVtbl_l76e964 {
     void* pad_0x0[2];
     void (*vf_0x10)(UnkCentralState_l76e964* self, u32 previous_id);  // entered
@@ -67,10 +63,10 @@ struct UnkCentralState_l76e964 {
     u64 field_0x20;
     u32 field_0x28;
     u32 field_0x2c;
-    UnkCentralDelegate_l76e964 field_0x30;
-    UnkCentralDelegate_l76e964 field_0x40;
-    UnkCentralDelegate_l76e964 field_0x50;
-    UnkCentralDelegate_l76e964 field_0x60;
+    base::StateCallback field_0x30;
+    base::StateCallback field_0x40;
+    base::StateCallback field_0x50;
+    base::StateCallback field_0x60;
 };
 static_assert(sizeof(UnkCentralState_l76e964) == 0x70, "layout");
 
@@ -156,7 +152,8 @@ static_assert(sizeof(UnkCentralSet_l76e964) == 0x40, "layout");
 // A callback and the list it is registered with.
 struct UnkCentralCallback_l76e964 {
     void* list;
-    UnkCentralDelegate_l76e964 callback;
+    void* object;
+    void (*function)();
 };
 
 struct UnkCentralListener_l76e964 {
@@ -241,7 +238,8 @@ static inline void InitSet(UnkCentralSet_l76e964* set, void** vtable) {
 
 static inline void InitCallback(UnkCentralCallback_l76e964* callback, void* object, void (*function)()) {
     callback->list = nullptr;
-    callback->callback = {object, function};
+    callback->object = object;
+    callback->function = function;
 }
 
 void fn_710076e964(UnkProtoCentralUnitBase* self) {

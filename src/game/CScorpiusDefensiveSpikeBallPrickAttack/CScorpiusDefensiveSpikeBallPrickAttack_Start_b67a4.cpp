@@ -7,18 +7,13 @@
 #include "game/CAbilityGhostAura.h"
 #include "game/CAnimationComponent.h"
 #include "game/UnkActor.h"
+#include "game/UnkCoreXLink_A2_b73.h"
 #include "game_s2/WeakHandle.h"
 #include "types.h"
 
 struct UnkPrickAttack_b67a4;
 void fn_71006865b0(UnkPrickAttack_b67a4* self);
 void fn_71006879a4();
-
-struct UnkPrickLink_b67a4 {
-    u8 pad_0x0[0x8];
-    void* context;
-    void (*callback)();
-};
 
 struct UnkPrickTarget_b67a4 {
     u8 pad_0x0[0x2318];
@@ -30,12 +25,12 @@ struct UnkPrickAttack_b67a4 {
     u8 pad_0x0[0x8];
     UnkActor* owner;  // 0x8
     u8 pad_0x10[0x38 - 0x10];
-    UnkPrickLink_b67a4 link;  // 0x38
+    UnkCoreXLink_A2_b73 link;  // 0x38
     UnkWeakRef handle;  // 0x50
 };
 
 // Makes the attack's handle refer to `track` and registers `link` with it.
-static inline void AttachPrickLink_b67a4(UnkPrickAttack_b67a4* self, UnkWeakTarget* track, UnkPrickLink_b67a4* link) {
+static inline void AttachPrickLink_b67a4(UnkPrickAttack_b67a4* self, UnkWeakTarget* track, UnkCoreXLink_A2_b73* link) {
     fn_7100316018(track, &self->handle);
     fn_710117b3e8(self->handle.handle ? self->handle.handle->target : nullptr, link);
 }
@@ -43,7 +38,7 @@ static inline void AttachPrickLink_b67a4(UnkPrickAttack_b67a4* self, UnkWeakTarg
 void fn_7100687008(UnkPrickAttack_b67a4* self) {
     fn_71006865b0(self);
     UnkWeakTarget* track = static_cast<UnkWeakTarget*>(self->owner->field_0x220);
-    UnkPrickLink_b67a4* link = &self->link;
+    UnkCoreXLink_A2_b73* link = &self->link;
     link->context = self;
     link->callback = fn_71006879a4;
     if (WeakHandle* handle = self->handle.handle) {

@@ -4,7 +4,6 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 
-#include "base/RefCounted.h"
 #include "base/global/CStrId.h"
 #include "base/global/timeline/TLayers.h"
 #include "base/math/Matrix44.h"
@@ -17,6 +16,7 @@
 #include "game/CLifeComponent.h"
 #include "game/UnkActor.h"
 #include "game/UnkAnimationComponent.h"
+#include "game/UnkBallHitRef_l5cf2e8.h"
 #include "game/UnkBehaviorTree.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkLavaDropsShape_A2_b71.h"
@@ -39,21 +39,9 @@ struct UnkWeightKey_b46a3;
 extern UnkWeightKey_b46a3 g_unk_710164a798;
 void fn_71006cc484(UnkWeightTarget_b46a3* target, const UnkWeightKey_b46a3* key, f32 weight);
 
-struct UnkHitRef_l6cbb58 {
-    base::RefCounted* ptr;
-
-    UnkHitRef_l6cbb58() : ptr(nullptr) {}
-    ~UnkHitRef_l6cbb58() {
-        if (base::RefCounted* p = ptr) {
-            if (--p->ref_count == 0)
-                p->Delete();
-        }
-    }
-};
-
 struct UnkCollisionHit_l6cbb58 {
-    UnkHitRef_l6cbb58 object;
-    UnkHitRef_l6cbb58 field_0x8;
+    UnkBallHitRef_l5cf2e8 object;
+    UnkBallHitRef_l5cf2e8 field_0x8;
     s32 id;
     Vector3 point;
     Vector3 field_0x20;

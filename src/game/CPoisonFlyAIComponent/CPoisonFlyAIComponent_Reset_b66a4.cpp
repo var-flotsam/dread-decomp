@@ -5,17 +5,11 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CCharClassPoisonFlyAIComponent.h"
 #include "game/UnkTUProperty.h"
+#include "game_s2/UnkRefObject.h"
 #include "types.h"
 
-struct UnkRefCounted_b66a4p {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10();  // destroys the object once the last reference is dropped
-    s32 ref_count;           // 0x8
-};
-
 struct UnkRefNode_b66a4p {
-    UnkRefCounted_b66a4p* obj;
+    UnkRefObject* obj;
     UnkRefNode_b66a4p* next;  // 0x8
 };
 
@@ -34,12 +28,12 @@ struct UnkPoisonFlyReset_b66a4 {
     UnkRefNode_b66a4p* tail;  // 0x48
     UnkNodeAllocator_b66a4p* allocator;  // 0x50
     u8 pad_0x58[0xa0 - 0x58];
-    UnkRefCounted_b66a4p* ref;  // 0xa0
+    UnkRefObject* ref;  // 0xa0
     u8 pad_0xa8[0xb4 - 0xa8];
     u32 field_0xb4;
 };
 
-static inline void Release_b66a4p(UnkRefCounted_b66a4p* p) {
+static inline void Release_b66a4p(UnkRefObject* p) {
     if (--p->ref_count == 0)
         p->vf_0x10();
 }

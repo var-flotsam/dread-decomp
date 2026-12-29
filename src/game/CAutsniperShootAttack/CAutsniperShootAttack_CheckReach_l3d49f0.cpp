@@ -2,7 +2,6 @@
 // ground, reaches its target: a segment query toward the target (or toward three of its collision bones) whose
 // hit lies within twice the target's radius of that point.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
-#include "base/RefCounted.h"
 #include "base/global/CStrId.h"
 #include "base/math/CVector.h"
 #include "base/math/CVectorOps.h"
@@ -11,6 +10,8 @@
 #include "base/reflection/UnkReflCast.h"
 #include "game/CEnemyMovement.h"
 #include "game/UnkActor.h"
+#include "game/UnkBallHitVec_l5cf2e8.h"
+#include "game/UnkBallHit_l5cf2e8.h"
 #include "game/UnkCollisionRecord.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkGameManagerIdTable.h"
@@ -44,48 +45,10 @@ struct UnkSniperMovement_l3d49f0 {
 
 // ---- the collision-tree segment query ----
 
-// A reference to a counted object, released when the count drops to zero.
-struct UnkHitRef_l3d49f0 {
-    base::RefCounted* ptr;
-
-    UnkHitRef_l3d49f0() : ptr(nullptr) {}
-    ~UnkHitRef_l3d49f0() {
-        if (base::RefCounted* p = ptr) {
-            if (--p->ref_count == 0)
-                p->Delete();
-        }
-    }
-};
-
-struct UnkHitVec_l3d49f0 {
-    f32 x, y, z;
-
-    UnkHitVec_l3d49f0(f32 x_, f32 y_, f32 z_) : x(x_), y(y_), z(z_) {}
-};
-
-// A collision hit (0x48 bytes): the object hit and a second reference, an id, the point, two normals
-// and flags.
-struct UnkCollisionHit_l3d49f0 {
-    UnkHitRef_l3d49f0 object;
-    UnkHitRef_l3d49f0 field_0x8;
-    s32 id;
-    UnkHitVec_l3d49f0 point;
-    UnkHitVec_l3d49f0 field_0x20;
-    UnkHitVec_l3d49f0 normal;
-    u32 field_0x38;
-    u32 flags;
-    u32 field_0x40;
-
-    UnkCollisionHit_l3d49f0()
-        : id(-1), point(0.0f, 0.0f, 0.0f), field_0x20(0.0f, 0.0f, 0.0f), normal(0.0f, 0.0f, 0.0f), field_0x38(0),
-          flags(0), field_0x40(0) {}
-};
-static_assert(sizeof(UnkCollisionHit_l3d49f0) == 0x48, "UnkCollisionHit_l3d49f0 layout");
-
 // The segment query's callback object: the closest hit so far and the segment's origin.
 struct UnkSegmentHitQuery_l3d49f0 {
     void** vtable;
-    UnkCollisionHit_l3d49f0 hit;
+    UnkBallHit_l5cf2e8 hit;
     bool field_0x50;
     u32 field_0x54;
     CVector3D origin;
@@ -145,7 +108,7 @@ static inline CVector2D StepToward_l3d49f0(const CVector2D& from, const CVector2
 }
 
 // Whether `pos` lies in the box of half-size `range` around `point`.
-static inline bool IsNear_l3d49f0(const UnkHitVec_l3d49f0& point, const CVector3D& pos, f32 range) {
+static inline bool IsNear_l3d49f0(const UnkBallHitVec_l5cf2e8& point, const CVector3D& pos, f32 range) {
     if (point.x + range >= pos.x && point.x - range <= pos.x && point.y + range >= pos.y && point.y - range <= pos.y &&
         point.z + range >= pos.z && point.z - range <= pos.z)
         return true;

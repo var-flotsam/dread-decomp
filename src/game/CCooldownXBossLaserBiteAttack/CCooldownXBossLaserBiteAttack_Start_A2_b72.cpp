@@ -7,17 +7,12 @@
 #include "game/CAnimationComponent.h"
 #include "game/CCooldownXBossAttack.h"
 #include "game/UnkActor.h"
+#include "game/UnkCoreXLink_A2_b73.h"
 #include "game_s2/WeakHandle.h"
 #include "types.h"
 
 struct UnkSelf_71004cb554;
 bool fn_71004c31f8(void*, void*);
-
-struct UnkLaserBiteTrackLink_A2_b72 {
-    u8 pad_0x0[0x8];
-    void* context;
-    void (*callback)();
-};
 
 struct UnkLaserBiteStart_A2_b72 {
     u8 pad_0x0[0x8];
@@ -26,7 +21,7 @@ struct UnkLaserBiteStart_A2_b72 {
     f32 field_0x70;
     bool field_0x74;
     u8 pad_0x75[0x3];
-    UnkLaserBiteTrackLink_A2_b72 link;  // 0x78
+    UnkCoreXLink_A2_b73 link;  // 0x78
     UnkWeakRef handle;         // 0x90
 };
 
@@ -34,7 +29,7 @@ void CCooldownXBossLaserBiteAttack_Start(UnkLaserBiteStart_A2_b72* self) {
     fn_71004c1944(reinterpret_cast<UnkSelf_71004cb554*>(self));
     self->field_0x70 = -1.0f;
     self->field_0x74 = false;
-    UnkLaserBiteTrackLink_A2_b72* link = &self->link;
+    UnkCoreXLink_A2_b73* link = &self->link;
     link->context = self;
     link->callback = reinterpret_cast<void (*)()>(&fn_71004c31f8);
     UnkWeakTarget* track = static_cast<UnkWeakTarget*>(self->owner->field_0x220);

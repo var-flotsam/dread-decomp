@@ -1,10 +1,10 @@
 // CDropterDiveAttack's unit: when the attack is active, sweeps a circle of radius 20 at the owner's position
 // 60 units along the owner's forward axis through the collision tree and returns whether it hits.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
-#include "base/RefCounted.h"
 #include "base/math/CVector.h"
 #include "base/math/Matrix44.h"
 #include "game/UnkActor.h"
+#include "game/UnkBallHit_l5cf2e8.h"
 #include "game/UnkDropterDive_ovb0132.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkLavaDropsShape_A2_b71.h"
@@ -18,42 +18,9 @@ using base::math::Matrix44;
 
 __attribute__((visibility("hidden"))) extern const u8 g_unk_7101649ca4[];
 
-struct UnkHitRef_l4ea588 {
-    base::RefCounted* ptr;
-
-    UnkHitRef_l4ea588() : ptr(nullptr) {}
-    ~UnkHitRef_l4ea588() {
-        if (base::RefCounted* p = ptr) {
-            if (--p->ref_count == 0)
-                p->Delete();
-        }
-    }
-};
-
-struct UnkHitVec_l4ea588 {
-    f32 x, y, z;
-    UnkHitVec_l4ea588(f32 x_, f32 y_, f32 z_) : x(x_), y(y_), z(z_) {}
-};
-
-struct UnkCollisionHit_l4ea588 {
-    UnkHitRef_l4ea588 object;
-    UnkHitRef_l4ea588 field_0x8;
-    s32 id;
-    UnkHitVec_l4ea588 point;
-    UnkHitVec_l4ea588 field_0x20;
-    UnkHitVec_l4ea588 normal;
-    u32 field_0x38;
-    u32 flags;
-    u32 field_0x40;
-
-    UnkCollisionHit_l4ea588()
-        : id(-1), point(0.0f, 0.0f, 0.0f), field_0x20(0.0f, 0.0f, 0.0f), normal(0.0f, 0.0f, 0.0f), field_0x38(0),
-          flags(0), field_0x40(0) {}
-};
-
 struct UnkSweepQuery_l4ea588 {
     void** vtable;
-    UnkCollisionHit_l4ea588 hit;
+    UnkBallHit_l5cf2e8 hit;
     bool field_0x50;
     u32 field_0x54;
     CVector3D origin;

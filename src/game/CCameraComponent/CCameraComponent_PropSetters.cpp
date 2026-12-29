@@ -5,6 +5,7 @@
 // returns an empty result of kind 2.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/CVector.h"
+#include "game/UnkResult_0x18_gdo.h"
 #include "reflected/CCameraComponent.h"
 #include "types.h"
 
@@ -18,11 +19,6 @@ struct UnkValueSource_ccc {
     UnkValueSet_ccc* set;
     u8 unk_0x10[4];
     s32 kind;
-};
-
-struct UnkResult_0x18_ccc {
-    u64 empty[2];
-    u64 kind_and_flag;
 };
 
 using base::math::CVector3D;
@@ -69,13 +65,13 @@ static inline const CVector3D* PickArg_ccc(UnkValueSource_ccc* src) {
     return reinterpret_cast<const CVector3D*>(src);
 }
 
-static inline UnkResult_0x18_ccc Done_ccc() {
-    UnkResult_0x18_ccc result = {};
+static inline UnkResult_0x18_gdo Done_ccc() {
+    UnkResult_0x18_gdo result = {};
     result.kind_and_flag = 0x100000002;
     return result;
 }
 
-UnkResult_0x18_ccc fn_71010e717c(void*, UnkCameraComponentOwner_ccc* owner, UnkValueSource_ccc** source) {
+UnkResult_0x18_gdo fn_71010e717c(void*, UnkCameraComponentOwner_ccc* owner, UnkValueSource_ccc** source) {
     CCameraComponent* target = owner->target;
     const CVector3D* v = PickArg_ccc(*source);
     if (target->ctrls_by_priority.first) {
@@ -89,7 +85,7 @@ UnkResult_0x18_ccc fn_71010e717c(void*, UnkCameraComponentOwner_ccc* owner, UnkV
     return Done_ccc();
 }
 
-UnkResult_0x18_ccc fn_71010e7278(void*, UnkCameraComponentOwner_ccc* owner, UnkValueSource_ccc** source) {
+UnkResult_0x18_gdo fn_71010e7278(void*, UnkCameraComponentOwner_ccc* owner, UnkValueSource_ccc** source) {
     CCameraComponent* target = owner->target;
     const CVector3D* v = PickArg_ccc(*source);
     if (target->ctrls_by_priority.first) {

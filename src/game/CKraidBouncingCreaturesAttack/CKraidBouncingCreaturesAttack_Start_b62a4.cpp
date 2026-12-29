@@ -14,6 +14,7 @@
 #include "game/CBouncingCreaturesLaunchPattern.h"
 #include "game/CKraidAttack.h"
 #include "game/UnkActor.h"
+#include "game/UnkCoreXLink_A2_b73.h"
 #include "game/UnkTU2772.h"
 #include "game_s2/WeakHandle.h"
 #include "reflected/CCharClassKraidBouncingCreaturesAttack/CTunableCharClassKraidBouncingCreaturesAttack.h"
@@ -43,12 +44,6 @@ struct UnkKraidBouncingSet_b62a4 {
 // Typed as CKraidBouncingCreaturesAttack_Update_b57.cpp declares it (one signature per symbol).
 struct UnkKraidBouncingList_b57a4;
 
-struct UnkKraidBouncingLink_b62a4 {
-    u8 pad_0x0[0x8];
-    void* context;
-    void (*callback)();
-};
-
 struct UnkKraidBouncingAttack_b62a4 {
     u8 pad_0x0[0x8];
     UnkActor* owner;
@@ -58,7 +53,7 @@ struct UnkKraidBouncingAttack_b62a4 {
     u32 slot;
     f32 time;
     bool field_0x44;
-    UnkKraidBouncingLink_b62a4 link;
+    UnkCoreXLink_A2_b73 link;
     UnkWeakRef handle;
 };
 
@@ -72,7 +67,7 @@ static inline void Send_b62a4(void* target, u64 hash, u64 kind, u32 m) {
 
 void CKraidBouncingCreaturesAttack_StartAndPickPattern(UnkKraidBouncingAttack_b62a4* self) {
     fn_71005f2018(reinterpret_cast<char*>(self));
-    UnkKraidBouncingLink_b62a4* link = &self->link;
+    UnkCoreXLink_A2_b73* link = &self->link;
     link->context = self;
     link->callback = fn_71005f3e4c;
     UnkWeakTarget* track = static_cast<UnkWeakTarget*>(self->owner->field_0x220);

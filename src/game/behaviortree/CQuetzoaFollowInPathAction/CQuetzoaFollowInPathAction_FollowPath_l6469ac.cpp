@@ -6,8 +6,10 @@
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/UnkActor.h"
+#include "game/UnkFollowPathRequest.h"
 #include "game/UnkXformNode.h"
 #include "game/behaviortree/CQuetzoaFollowInPathAction.h"
+#include "game/behaviortree/UnkHeldRef_l5a5b98.h"
 #include "game/behaviortree/UnkQuetzoaFollowInPath_l646760.h"
 #include "game_s2/UnkParams.h"
 #include "game_s2/WeakHandle.h"
@@ -44,17 +46,6 @@ struct UnkOptVec3_l6469ac {
     }
 };
 
-// An optional path, 4-byte aligned.
-struct __attribute__((packed, aligned(4))) UnkOptPath_l6469ac {
-    u64 value;
-    bool has;
-
-    void Set(u64 v) {
-        value = v;
-        has = true;
-    }
-};
-
 // A follow-in-path navigation request (vtable g_unk_7101a59f90).
 struct UnkFollowInPathRequest_l6469ac {
     void** vtable;
@@ -64,7 +55,7 @@ struct UnkFollowInPathRequest_l6469ac {
     u64 field_0x28;
     bool field_0x30;
     u32 kind;                        // 0x34
-    UnkOptPath_l6469ac path;         // 0x38
+    UnkRequestPath path;             // 0x38
     UnkOpt_l6469ac<u32> field_0x44;
     u32 field_0x4c;
     bool has_0x4c;  // 0x50: whether field_0x4c is set
@@ -87,19 +78,6 @@ struct UnkFollowInPathRequest_l6469ac {
     }
 };
 static_assert(__builtin_offsetof(UnkFollowInPathRequest_l6469ac, start) == 0x54, "layout");
-
-// Keeps a counted reference for as long as it lives.
-struct UnkHeldRef_l6469ac {
-    WeakHandle* handle;
-
-    explicit UnkHeldRef_l6469ac(WeakHandle* h) : handle(h) {
-        if (handle)
-            ++handle->ref_count;
-    }
-    ~UnkHeldRef_l6469ac() { ResetRef(&handle); }
-
-    UnkWeakTarget* Target() const { return handle ? handle->target : nullptr; }
-};
 
 struct UnkPathHolder_l6469ac {
     u8 pad_0x0[0x30];
@@ -140,7 +118,7 @@ void fn_71006469ac(UnkQuetzoaFollowInPath_l646760* self) {
     UnkPathState_l6469ac* state = &ai->path;
     UnkFollowInPathRequest_l6469ac request;
     request.kind = 3;
-    if (UnkWeakTarget* holder = UnkHeldRef_l6469ac(state->target).Target()) {
+    if (UnkWeakTarget* holder = UnkHeldRef_l5a5b98(state->target).Target()) {
         request.path.Set(reinterpret_cast<u64>(reinterpret_cast<UnkPathHolder_l6469ac*>(holder)->path));
         request.speed.Set(1.0f);
         request.field_0x44.Set(1);

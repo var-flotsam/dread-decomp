@@ -23,6 +23,8 @@
 #include "game/CBlackboard.h"
 #include "game/UnkGameBlackboard.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkGameManagerDef.h"
+#include "game/UnkGameManagerNamedDef.h"
 #include "game/UnkMapMenuController.h"
 #include "game/UnkMinimapManagerView.h"
 #include "game/UnkMinimapRecord.h"
@@ -232,12 +234,7 @@ void* fn_7100e944bc(UnkKeyOwner_b0200* self, const CStrId* key, void* arg) {
     return node->value;
 }
 
-struct UnkSetFlagDef_b0200 : GameBBPropDef {
-    u64 field_0x8;
-    UnkQualifiedName name;
-};
-
-static inline UnkSubId_7100fc4b34 SubId(UnkSetFlagDef_b0200& def, const CStrId& name) {
+static inline UnkSubId_7100fc4b34 SubId(UnkGameManagerNamedDef& def, const CStrId& name) {
     if (!def.name.str || !def.name.str[0])
         fn_7100ae9d7c(&def.name, &def, base::global::CStrId::Empty());
     return fn_71003327a4(&def.name, &name);
@@ -249,7 +246,7 @@ void fn_7100e9cbac(void* world, const CStrId* current, CStrId* id, bool flag) {
     bool value = flag;
     CBlackboard* blackboard = &manager->field_0x968;
     CStrId section_id = fn_7100dfbda4(manager, *current);
-    UnkSubId_7100fc4b34 key = SubId(g_unk_71727c9968, *id);
+    UnkSubId_7100fc4b34 key = SubId(reinterpret_cast<UnkGameManagerNamedDef&>(g_unk_71727c9968), *id);
     if (CBlackboard::CSection* s = fn_71010472e0(blackboard, section_id)) {
         if (!blackboard->field_0xe8) {
             v.type = base::reflection::ValueType<bool>();
@@ -370,11 +367,6 @@ bool fn_7100eb33c8(UnkMapData* map, const UnkMapEvent_le9d0b8& event) {
     return false;
 }
 
-struct UnkNamedId_b0200 : GameBBPropDef {
-    u64 field_0x8;
-    CGameBBPropID qid;
-};
-
 struct UnkXformMatrix_b0200 {
     u8 pad_0x0[0x44];
     f32 x;  // 0x44
@@ -410,8 +402,9 @@ u32 fn_7100e9be04(UnkSelf_b0200* self, base::reflection::ReflectedObject* object
         UnkGameManager* manager = g_unk_7101d47310;
         CBlackboard* blackboard = &manager->field_0x968;
         CStrId section_id = fn_7100de9c30(manager);
-        if (g_unk_71727ca210.qid.id.data == &g_string_pool->empty)
-            fn_7100ae9a10(&g_unk_71727ca210.qid, &g_unk_71727ca210, base::global::CStrId::Empty());
+        UnkGameManagerDef& def = reinterpret_cast<UnkGameManagerDef&>(g_unk_71727ca210);
+        if (def.qid.id.data == &g_string_pool->empty)
+            fn_7100ae9a10(&def.qid, &def, base::global::CStrId::Empty());
         UnkXformMatrix_b0200* m = usable->xform->matrix;
         f32 x = m->x;
         f32 y = m->y;
@@ -424,7 +417,7 @@ u32 fn_7100e9be04(UnkSelf_b0200* self, base::reflection::ReflectedObject* object
             if (!blackboard->field_0xe8) {
                 v.type = base::reflection::ValueType<base::math::CVector3D>();
                 v.value = &position;
-                fn_7100332c80(s, (UnkPropertyName*)&g_unk_71727ca210.qid.id, &v);
+                fn_7100332c80(s, (UnkPropertyName*)&def.qid.id, &v);
             }
         }
         fn_7100e9af80(self, &usable->info[1]);
@@ -495,19 +488,6 @@ UnkIdValuesVector_b0200* fn_7100eafb70(UnkIdValuesVector_b0200* self, const UnkI
 
 struct UnkDoorRegistry_b61;
 
-struct UnkNamedDef_b0200c : GameBBPropDef {
-    u64 field_0x8;
-    UnkQualifiedName name;
-};
-// As src/game/CMinimapManager/CMinimapManager_ReadFlag_b43.cpp declares it.
-struct UnkNamedDef_b43a3;
-
-static inline UnkSubId_7100fc4b34 SubId(UnkNamedDef_b0200c& def, const CStrId& name) {
-    if (!def.name.str || !def.name.str[0])
-        fn_7100ae9d7c(&def.name, &def, base::global::CStrId::Empty());
-    return fn_71003327a4(&def.name, &name);
-}
-
 struct UnkMinimapTunable_b0200 {
     u8 pad_0x0[0x110];
     CStrId name;  // 0x110
@@ -530,7 +510,7 @@ void fn_7100e9128c(UnkMinimapTunable_b0200* self) {
     self->flag = true;
     UnkGameManager* manager = g_unk_7101d47310;
     CBlackboard* blackboard = &manager->field_0x968;
-    UnkSubId_7100fc4b34 key = SubId(reinterpret_cast<UnkNamedDef_b0200c&>(g_unk_71727c9f88), self->name);
+    UnkSubId_7100fc4b34 key = SubId(reinterpret_cast<UnkGameManagerNamedDef&>(g_unk_71727c9f88), self->name);
     if (CBlackboard::CSection* s = fn_71010472e0(blackboard, g_unk_71727cc990)) {
         if (!blackboard->field_0xe8) {
             v.type = base::reflection::ValueType<bool>();

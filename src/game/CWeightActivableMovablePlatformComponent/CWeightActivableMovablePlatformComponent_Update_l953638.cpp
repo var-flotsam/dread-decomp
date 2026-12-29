@@ -20,6 +20,7 @@
 #include "game/UnkTU372.h"
 #include "game/UnkTUProperty.h"
 #include "game/UnkTypedValue.h"
+#include "game/UnkUsableValue_b48.h"
 #include "types.h"
 
 using base::global::CStrId;
@@ -27,11 +28,6 @@ using base::global::CStrId;
 struct UnkWeakTarget;
 struct UnkWeightPlatform_l953638;
 void fn_71009517dc(UnkWeightPlatform_l953638* self, f32 dt);  // the base update
-
-struct UnkWeightValue_l953638 {
-    UnkPropertyName name;
-    u64 field_0x8;
-};
 
 struct UnkWeightDef_l953638 {
     u8 pad_0x0[0x78];
@@ -82,7 +78,7 @@ struct UnkWeightPlatform_l953638 {
     CStrId on_function;  // 0x270
     bool on;  // 0x278
     u8 pad_0x279[0x17];
-    UnkWeightValue_l953638* values;  // 0x290
+    UnkUsableValue_b48* values;  // 0x290
     u64* keys;  // 0x298
     u32 count;  // 0x2a0
 };
@@ -143,7 +139,7 @@ void fn_7100953638(UnkWeightPlatform_l953638* self, f32 dt) {
                 break;
         }
     }
-    UnkWeightValue_l953638* values = self->values;
+    UnkUsableValue_b48* values = self->values;
     SetSectionBool(blackboard, section_id, &values[index].name, true);
     if (self->on_function.data != &g_string_pool->empty)
         fn_7100000790(self->on_function.Text(), "o", self->owner);

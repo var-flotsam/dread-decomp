@@ -4,6 +4,7 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/core/CAsset.h"
 #include "base/global/CRntDictionary.h"
+#include "game/UnkLightResRef.h"
 #include "types.h"
 
 // The scene object's node at +0x18 with a virtual update.
@@ -29,30 +30,14 @@ struct UnkCubeMapNode_l7a0f30 {
     virtual void vf_0x90();
 };
 
-// A counted resource reference.
-struct UnkResRef_l7a0f30 {
-    base::core::CAsset* ptr;
-
-    void Set(base::core::CAsset* p) {
-        if (ptr != p) {
-            if (p)
-                ++p->ref_count;
-            base::core::CAsset* old = ptr;
-            if (old && --old->ref_count == 0)
-                fn_710001737c(old);
-            ptr = p;
-        }
-    }
-};
-
 // The 0x130-byte scene object.
 struct UnkCubeMapObject_l7a0f30 {
     void* vtable;
-    UnkResRef_l7a0f30 resource;  // 0x8
+    UnkLightResRef resource;  // 0x8
     u8 pad_0x10[0x8];
     UnkCubeMapNode_l7a0f30 node;  // 0x18
     u8 pad_0x20[0x70];
-    UnkResRef_l7a0f30 resource2;  // 0x90
+    UnkLightResRef resource2;  // 0x90
     u8 pad_0x98[0x98];
 };
 static_assert(sizeof(UnkCubeMapObject_l7a0f30) == 0x130, "UnkCubeMapObject_l7a0f30 layout");

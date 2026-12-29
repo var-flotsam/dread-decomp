@@ -4,6 +4,7 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/core/CAsset.h"
 #include "base/global/CRntDictionary.h"
+#include "game/UnkLightResRef.h"
 #include "types.h"
 
 // The scene object's part at +0x20 with a virtual update.
@@ -29,33 +30,17 @@ struct UnkSceneNode_lc93ff8 {
     virtual void vf_0x90();
 };
 
-// A counted resource reference (base/core/CAsset.h).
-struct UnkResRef_lc93ff8 {
-    base::core::CAsset* ptr;
-
-    void Set(base::core::CAsset* p) {
-        if (ptr != p) {
-            if (p)
-                ++p->ref_count;
-            base::core::CAsset* old = ptr;
-            if (old && --old->ref_count == 0)
-                fn_710001737c(old);
-            ptr = p;
-        }
-    }
-};
-
 struct UnkHolder_b0202;
 void fn_71001c3d80(UnkHolder_b0202* self);
 
 // The 0x140-byte scene object.
 struct UnkSceneObject_lc93ff8 {
     void* vtable;
-    UnkResRef_lc93ff8 resource;  // 0x8
+    UnkLightResRef resource;  // 0x8
     u8 pad_0x10[0x10];
     UnkSceneNode_lc93ff8 node;  // 0x20
     u8 pad_0x28[0x70];
-    UnkResRef_lc93ff8 resource2;  // 0x98
+    UnkLightResRef resource2;  // 0x98
     u8 pad_0xa0[0x88];
     UnkHolder_b0202* holder;  // 0x128
     u8 pad_0x130[0x10];

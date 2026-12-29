@@ -151,12 +151,7 @@ static inline f32 RandomRange(f32 min, f32 max) {
     return (max - min) * f + min;
 }
 
-struct UnkPbVec2_lab0ab0 {
-    f32 x;
-    f32 y;
-};
-
-static inline UnkPbVec2_lab0ab0 operator+(const UnkPbVec2_lab0ab0& a, const UnkPbVec2_lab0ab0& b) {
+static inline base::math::CVector2D operator+(const base::math::CVector2D& a, const base::math::CVector2D& b) {
     return {a.x + b.x, a.y + b.y};
 }
 
@@ -225,9 +220,9 @@ void fn_7100ab0ab0(UnkPbMovement_lab0ab0* self, f32 dt) {
         f32 dy = oy - ty;
         f32 dz = oz - tz;
         if (dx * dx + dy * dy + dz * dz > self->radius * self->radius) {
-            UnkPbVec2_lab0ab0 point = UnkPbVec2_lab0ab0{ox, oy} + UnkPbVec2_lab0ab0{0.0f, parasite->spread_y};
-            point = point + UnkPbVec2_lab0ab0{RandomRange(-parasite->spread_x, parasite->spread_x), 0.0f};
-            point = point + UnkPbVec2_lab0ab0{0.0f, RandomRange(0.0f, parasite->spread_x)};
+            base::math::CVector2D point = base::math::CVector2D{ox, oy} + base::math::CVector2D{0.0f, parasite->spread_y};
+            point = point + base::math::CVector2D{RandomRange(-parasite->spread_x, parasite->spread_x), 0.0f};
+            point = point + base::math::CVector2D{0.0f, RandomRange(0.0f, parasite->spread_x)};
             base::math::Vector3 target(point.x, point.y, 0.0f);
             CXParasiteAIComponent_SetBeingAttractedToPowerBombPos(reinterpret_cast<UnkXParasiteAI*>(parasite),
                                                                   reinterpret_cast<UnkVector3_b55*>(&target));

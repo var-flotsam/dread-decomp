@@ -7,6 +7,7 @@
 #include "base/math/CVectorOps.h"
 #include "base/math/UnkSegment2D.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkHitVec_l64b884.h"
 #include "game/UnkTU109.h"
 #include "game/UnkTU1501.h"
 #include "game/UnkTU2510.h"
@@ -64,15 +65,9 @@ struct UnkAirHitRef_l98d034 {
     }
 };
 
-struct UnkAirHitVec_l98d034 {
-    f32 x, y, z;
-
-    UnkAirHitVec_l98d034(f32 x_, f32 y_, f32 z_) : x(x_), y(y_), z(z_) {}
-};
-
 // A point projected onto the plane.
 struct UnkAirPoint2D_l98d034 : CVector2D {
-    explicit UnkAirPoint2D_l98d034(const UnkAirHitVec_l98d034& v) {
+    explicit UnkAirPoint2D_l98d034(const UnkHitVec_l64b884& v) {
         fn_710007b430(this, reinterpret_cast<const CVector3D*>(&v));
     }
 };
@@ -82,9 +77,9 @@ struct UnkAirHit_l98d034 {
     UnkAirHitRef_l98d034 object;
     UnkAirHitRef_l98d034 field_0x8;
     s32 id;
-    UnkAirHitVec_l98d034 point;
-    UnkAirHitVec_l98d034 field_0x20;
-    UnkAirHitVec_l98d034 normal;
+    UnkHitVec_l64b884 point;
+    UnkHitVec_l64b884 field_0x20;
+    UnkHitVec_l64b884 normal;
     u32 field_0x38;
     u32 flags;
     u32 field_0x40;

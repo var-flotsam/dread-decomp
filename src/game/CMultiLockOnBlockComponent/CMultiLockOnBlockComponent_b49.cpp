@@ -12,6 +12,7 @@
 #include "game/CScenario.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTUProperty.h"
+#include "game/UnkUsableValue_b48.h"
 #include "types.h"
 #include "game/UnkTypedValue.h"
 
@@ -28,14 +29,9 @@ static inline void SetSectionBool(CBlackboard* blackboard, const CStrId& section
     }
 }
 
-struct UnkMultiLockOnValue_b49 {
-    UnkPropertyName name;
-    u64 field_0x8;
-};
-
 struct UnkMultiLockOnBlock_b49 {
     u8 pad_0x0[0x80];
-    UnkMultiLockOnValue_b49* values;
+    UnkUsableValue_b48* values;
     u64* keys;
     u32 count;
 };
@@ -59,7 +55,7 @@ void CMultiLockOnBlockComponent_SetActivatedInBlackboard(UnkMultiLockOnBlock_b49
                 break;
         }
     }
-    UnkMultiLockOnValue_b49* values = self->values;
+    UnkUsableValue_b48* values = self->values;
     value = flag != 0;
     SetSectionBool(blackboard, section_id, &values[index].name, &value);
 }

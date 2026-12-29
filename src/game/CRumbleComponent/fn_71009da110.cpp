@@ -3,18 +3,14 @@
 // fades out the rumble every stopped entry still refers to.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
+#include "game/UnkRumbleTarget_ovb0083.h"
 #include "game/UnkTU50.h"
 #include "types.h"
-
-struct UnkRumbleTarget_l9da110 {
-    void* rumble;
-    s64 id;
-};
 
 // A record of the list (0x68 bytes, as src/game/CRumbleComponent/CRumbleComponent_Entries_ovb0083.cpp lays it
 // out); only the members read here are named.
 struct UnkRumbleEntry_l9da110 {
-    UnkRumbleTarget_l9da110* target;  // current while target->id == id
+    UnkRumbleTarget_ovb0083* target;  // current while target->id == id
     s64 id;
     u8 pad_0x10[0x38];
     f32 fade;  // 0x48

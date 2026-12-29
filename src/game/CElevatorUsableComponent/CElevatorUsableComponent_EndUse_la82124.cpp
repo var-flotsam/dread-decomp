@@ -29,6 +29,7 @@
 #include "game/UnkTU57.h"
 #include "game/UnkTUProperty.h"
 #include "game/UnkTypedValue.h"
+#include "game/UnkUsableValue_b48.h"
 #include "types.h"
 
 using base::global::CRntString;
@@ -61,11 +62,6 @@ struct UnkElevatorOwner_la82124 {
     UnkAnimationComponent* animation;  // 0x220
 };
 
-struct UnkElevatorValue_la82124 {
-    UnkPropertyName name;
-    u64 field_0x8;
-};
-
 struct UnkElevatorUsable_la82124 {
     u8 pad_0x0[0x10];
     ReflectedObject* object;  // 0x10
@@ -73,7 +69,7 @@ struct UnkElevatorUsable_la82124 {
     u8 pad_0x20[0x10];
     UnkElevatorOwner_la82124* owner;  // 0x30
     u8 pad_0x38[0x498];
-    UnkElevatorValue_la82124* values;  // 0x4d0
+    UnkUsableValue_b48* values;  // 0x4d0
     u64* keys;  // 0x4d8
     u32 count;  // 0x4e0
     u8 pad_0x4e4[0x68];
@@ -176,7 +172,7 @@ void fn_7100a82124(UnkElevatorUsable_la82124* self, bool show) {
                     break;
             }
         }
-        UnkElevatorValue_la82124* values = self->values;
+        UnkUsableValue_b48* values = self->values;
         bool used = true;
         SetSectionBool(blackboard, section_id, &values[index].name, &used);
     }

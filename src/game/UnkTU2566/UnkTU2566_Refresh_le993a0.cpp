@@ -9,6 +9,8 @@
 #include "game/CMapAcquisitionComponent.h"
 #include "game/UnkGameBlackboard.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkGameManagerDef.h"
+#include "game/UnkGameManagerNamedDef.h"
 #include "game/UnkItemProperties.h"
 #include "game/UnkSubId_7100fc4b34.h"
 #include "game/UnkTU2553.h"
@@ -25,17 +27,7 @@ struct UnkMinimapTunable_b43a3;
 void CMinimapManager_ReadFlagFromBlackboard(UnkMinimapTunable_b43a3* self);
 void fn_7100e906bc(UnkMmOwner_b0199* self);
 
-struct UnkSetFlagDef_b0200 : GameBBPropDef {
-    u64 field_0x8;
-    UnkQualifiedName name;
-};
-
-struct UnkNamedId_b0200 : GameBBPropDef {
-    u64 field_0x8;
-    CGameBBPropID qid;
-};
-
-static inline UnkSubId_7100fc4b34 SubId(UnkSetFlagDef_b0200& def, const CStrId& name) {
+static inline UnkSubId_7100fc4b34 SubId(UnkGameManagerNamedDef& def, const CStrId& name) {
     if (!def.name.str || !def.name.str[0])
         fn_7100ae9d7c(&def.name, &def, base::global::CStrId::Empty());
     return fn_71003327a4(&def.name, &name);
@@ -83,7 +75,7 @@ void fn_7100e993a0(UnkMinimap_le993a0* self) {
 
     self->state.flag_0x28 = false;
     if (section && self->ids && self->ids->count) {
-        UnkSubId_7100fc4b34 key = SubId(g_unk_71727c9968, *self->ids->items);
+        UnkSubId_7100fc4b34 key = SubId(reinterpret_cast<UnkGameManagerNamedDef&>(g_unk_71727c9968), *self->ids->items);
         fn_710006d11c(section, &key.id, &self->state.flag_0x28);
     }
     CMinimapManager_ReadFlagFromBlackboard(reinterpret_cast<UnkMinimapTunable_b43a3*>(self));
@@ -105,9 +97,10 @@ void fn_7100e993a0(UnkMinimap_le993a0* self) {
         position.y = g_unk_710164779c.y;
         position.z = g_unk_710164779c.z;
         if (section) {
-            if (g_unk_71727ca210.qid.id.data == &g_string_pool->empty)
-                fn_7100ae9a10(&g_unk_71727ca210.qid, &g_unk_71727ca210, base::global::CStrId::Empty());
-            fn_7100395d3c(section, &g_unk_71727ca210.qid.id, &position);
+            UnkGameManagerDef& def = reinterpret_cast<UnkGameManagerDef&>(g_unk_71727ca210);
+            if (def.qid.id.data == &g_string_pool->empty)
+                fn_7100ae9a10(&def.qid, &def, base::global::CStrId::Empty());
+            fn_7100395d3c(section, &def.qid.id, &position);
         }
         fn_7100e94a6c(reinterpret_cast<UnkMinimapOwner_le94a6c*>(self));
 

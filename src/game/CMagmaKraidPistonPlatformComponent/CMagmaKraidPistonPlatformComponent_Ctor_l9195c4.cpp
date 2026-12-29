@@ -1,6 +1,7 @@
 // CMagmaKraidPistonPlatformComponent's unit: the constructor: the component base, a member at +0x40, four
 // value holders (1 to 4) and a listener, then the default values.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "base/StateMachine.h"
 #include "base/core/CBaseObject.h"
 #include "game/CAbilityGhostAura.h"
 #include "game/CComponent.h"
@@ -17,11 +18,6 @@ struct UnkKraidMember_l9195c4 {
     u32 field_0x20;
 };
 
-struct UnkKraidDelegate_l9195c4 {
-    void* object;
-    void (*function)();
-};
-
 struct UnkKraidHolder_l9195c4 {
     char* vtable;
     void* owner;
@@ -30,9 +26,9 @@ struct UnkKraidHolder_l9195c4 {
     u64 field_0x20;
     u32 field_0x28;
     u32 field_0x2c;
-    UnkKraidDelegate_l9195c4 field_0x30;
-    UnkKraidDelegate_l9195c4 field_0x40;
-    UnkKraidDelegate_l9195c4 field_0x50;
+    base::StateCallback field_0x30;
+    base::StateCallback field_0x40;
+    base::StateCallback field_0x50;
     u64 field_0x60;
     u64 field_0x68;
 };

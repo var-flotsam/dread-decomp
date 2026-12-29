@@ -6,14 +6,9 @@
 #include "game/UnkAreaFXResult_A5_b66.h"
 #include "types.h"
 
-struct UnkAreaFXPointPair_l7fdee0 {
-    UnkAreaFXPoint_ovb0081 first;
-    UnkAreaFXPoint_ovb0081 second;
-};
-
-UnkAreaFXPointPair_l7fdee0 fn_71007fdee0(const UnkAreaFXRecord_A5_b66& rect, void* a, void* b, void* c) {
+UnkAreaFXPointPair_ovb0081 fn_71007fdee0(const UnkAreaFXRecord_A5_b66& rect, void* a, void* b, void* c) {
     UnkAreaFXRecord_A5_b66 grown(rect);
-    UnkAreaFXPointPair_l7fdee0 out;
+    UnkAreaFXPointPair_ovb0081 out;
     f32 y = rect.field_0x4;
     f32 w = rect.field_0xc;
     f32 x = rect.field_0x0;

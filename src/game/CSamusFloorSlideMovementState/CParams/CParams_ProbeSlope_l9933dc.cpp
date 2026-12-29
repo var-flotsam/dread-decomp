@@ -4,7 +4,6 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 
-#include "base/RefCounted.h"
 #include "base/math/CVector.h"
 #include "base/math/CVectorOps.h"
 #include "base/math/Matrix44.h"
@@ -15,7 +14,9 @@
 #include "game/UnkActionSend.h"
 #include "game/UnkActor.h"
 #include "game/UnkAnimationComponent.h"
+#include "game/UnkBallHitRef_l5cf2e8.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkHitVec_l64b884.h"
 #include "game/UnkTU1730.h"
 #include "game/UnkTU2510.h"
 #include "game/UnkTU2689.h"
@@ -25,33 +26,14 @@
 using base::math::CVector2D;
 using base::math::CVector3D;
 
-// A reference to a counted object, released when the count drops to zero.
-struct UnkSlopeHitRef_l9933dc {
-    base::RefCounted* ptr;
-
-    UnkSlopeHitRef_l9933dc() : ptr(nullptr) {}
-    ~UnkSlopeHitRef_l9933dc() {
-        if (base::RefCounted* p = ptr) {
-            if (--p->ref_count == 0)
-                p->Delete();
-        }
-    }
-};
-
-struct UnkSlopeHitVec_l9933dc {
-    f32 x, y, z;
-
-    UnkSlopeHitVec_l9933dc(f32 x_, f32 y_, f32 z_) : x(x_), y(y_), z(z_) {}
-};
-
 // A collision hit (0x48 bytes).
 struct UnkSlopeHit_l9933dc {
-    UnkSlopeHitRef_l9933dc object;
-    UnkSlopeHitRef_l9933dc field_0x8;
+    UnkBallHitRef_l5cf2e8 object;
+    UnkBallHitRef_l5cf2e8 field_0x8;
     s32 id;
-    UnkSlopeHitVec_l9933dc point;
-    UnkSlopeHitVec_l9933dc field_0x20;
-    UnkSlopeHitVec_l9933dc normal;
+    UnkHitVec_l64b884 point;
+    UnkHitVec_l64b884 field_0x20;
+    UnkHitVec_l64b884 normal;
     u32 field_0x38;
     u32 flags;
     u32 field_0x40;

@@ -16,6 +16,7 @@
 #include "base/math/Matrix44.h"
 #include "base/math/UnkSegment2D.h"
 #include "base/math/Vector3.h"
+#include "game/UnkBallHitRef_l5cf2e8.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkNavMeshCell.h"
 #include "game/UnkNavMeshManager.h"
@@ -150,22 +151,9 @@ static inline bool Probe(UnkNavMeshManager* manager, const UnkProbeSegment_l0fb4
 
 // ---- The sweep that finds the ground when the probe does not ----
 
-// A reference to a counted object, released when the count drops to zero.
-struct UnkHitRef_l0fb43c {
-    base::RefCounted* ptr;
-
-    UnkHitRef_l0fb43c() : ptr(nullptr) {}
-    ~UnkHitRef_l0fb43c() {
-        if (base::RefCounted* p = ptr) {
-            if (--p->ref_count == 0)
-                p->Delete();
-        }
-    }
-};
-
 struct UnkCollisionHit_l0fb43c {
-    UnkHitRef_l0fb43c object;
-    UnkHitRef_l0fb43c field_0x8;
+    UnkBallHitRef_l5cf2e8 object;
+    UnkBallHitRef_l5cf2e8 field_0x8;
     s32 id;
     CVector3D point;  // 0x14
     CVector3D field_0x20;

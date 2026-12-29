@@ -14,6 +14,7 @@
 #include "game/CAnimationComponent.h"
 #include "game/UnkActor.h"
 #include "game/UnkAnimationComponent.h"
+#include "game/UnkBallHitRef_l5cf2e8.h"
 #include "game/UnkBufferStringPool.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTU2510.h"
@@ -95,23 +96,10 @@ struct UnkBoxShape_l6f123c {
     ~UnkBoxShape_l6f123c() { fn_7100d6845c(reinterpret_cast<UnkRotatedShape_a48fe0*>(this)); }
 };
 
-// A hit object, released through its vtable when its count drops to zero.
-struct UnkHitRef_l6f123c {
-    base::RefCounted* ptr;
-
-    UnkHitRef_l6f123c() : ptr(nullptr) {}
-    ~UnkHitRef_l6f123c() {
-        if (base::RefCounted* p = ptr) {
-            if (--p->ref_count == 0)
-                p->Delete();
-        }
-    }
-};
-
 // A collision hit: the object hit and a second reference, an id, the point, two vectors and flags.
 struct UnkHit_l6f123c {
-    UnkHitRef_l6f123c object;
-    UnkHitRef_l6f123c field_0x8;
+    UnkBallHitRef_l5cf2e8 object;
+    UnkBallHitRef_l5cf2e8 field_0x8;
     s32 id;
     CVector3D point;
     CVector3D field_0x20;

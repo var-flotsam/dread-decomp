@@ -2,6 +2,7 @@
 // listeners, the property list, the timing fields, the seven property entries (numbered 1 to 7) and
 // two zeroed lists of 2D vectors.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "base/math/CVector.h"
 #include "base/reflection/UnkReflCast.h"
 #include "base/reflection/UnkReflValue.h"
 #include "game/CAbilityGhostAura.h"
@@ -45,19 +46,14 @@ struct UnkKiGrabEntry_l43399c {
 };
 static_assert(sizeof(UnkKiGrabEntry_l43399c) == 0x70, "entry size");
 
-struct UnkKiGrabVec2_l43399c {
-    f32 x;
-    f32 y;
-};
-
 // A list of up to Capacity 2D vectors, and how many are used.
 template <int Capacity>
 struct UnkKiGrabPoints_l43399c {
-    UnkKiGrabVec2_l43399c data[Capacity];
+    base::math::CVector2D data[Capacity];
     u32 count;
 
     void Clear() {
-        for (UnkKiGrabVec2_l43399c& point : data) {
+        for (base::math::CVector2D& point : data) {
             point.x = 0.0f;
             point.y = 0.0f;
         }

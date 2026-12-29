@@ -16,6 +16,7 @@
 #include "game/CFXComponent.h"
 #include "game/UnkActor.h"
 #include "game/UnkAnimationComponent.h"
+#include "game/UnkCoreXLink_A2_b73.h"
 #include "game/UnkSwitchObject.h"
 #include "game/behaviortree/CSwitchBetweenAIModesAction.h"
 #include "game_s2/UnkParams.h"
@@ -61,12 +62,6 @@ struct UnkBeamBurstComponent_A2_b75 {
     void** vtable;
 };
 
-struct UnkBeamBurstLink_A2_b75 {
-    u8 pad_0x0[0x8];
-    void* context;
-    void (*callback)();
-};
-
 struct UnkBeamBurstFire_A2_b75 {
     u8 pad_0x0[0x8];
     UnkActor* owner;
@@ -75,7 +70,7 @@ struct UnkBeamBurstFire_A2_b75 {
     u8 pad_0x5c[0x4];
     UnkBeamBurstComponent_A2_b75* component;  // 0x60
     u8 pad_0x68[0x20];
-    UnkBeamBurstLink_A2_b75 link;  // 0x88
+    UnkCoreXLink_A2_b73 link;  // 0x88
     UnkWeakRef handle;         // 0xa0
     bool field_0xa8;
 };
@@ -85,7 +80,7 @@ static inline f32 PosX_A2_b75(UnkActor* actor) {
 }
 
 // Unregisters the link from the track it is hooked to and drops the handle.
-static inline void UnhookTrack_A2_b75(UnkBeamBurstFire_A2_b75* self, UnkBeamBurstLink_A2_b75* link) {
+static inline void UnhookTrack_A2_b75(UnkBeamBurstFire_A2_b75* self, UnkCoreXLink_A2_b73* link) {
     if (WeakHandle* handle = self->handle.handle) {
         if (UnkWeakTarget* target = handle->target)
             fn_710117b3f0(target, link);
@@ -98,7 +93,7 @@ static inline void UnhookTrack_A2_b75(UnkBeamBurstFire_A2_b75* self, UnkBeamBurs
 }
 
 // Takes the track's weak handle and registers the link with it.
-static inline void HookTrack_A2_b75(UnkBeamBurstFire_A2_b75* self, UnkWeakTarget* track, UnkBeamBurstLink_A2_b75* link) {
+static inline void HookTrack_A2_b75(UnkBeamBurstFire_A2_b75* self, UnkWeakTarget* track, UnkCoreXLink_A2_b73* link) {
     fn_7100316018(track, &self->handle);
     fn_710117b3e8(self->handle.handle ? self->handle.handle->target : nullptr, link);
 }
@@ -136,7 +131,7 @@ void fn_7100429d10(UnkBeamBurstFire_A2_b75* self) {
     mode.id = 0;
     mask.id = base::global::timeline::AllLayers().bits;
     CAnimationComponent_SendActionToTrack(anim, hash, 0xf4061ff25a2163d6, &mode, &g_action_blend_time_default, &g_anim_time_ref_start, &mask);
-    UnkBeamBurstLink_A2_b75* link = &self->link;
+    UnkCoreXLink_A2_b73* link = &self->link;
     link->context = self;
     link->callback = fn_710042a7e0;
     UnkWeakTarget* track = static_cast<UnkWeakTarget*>(self->owner->field_0x220);

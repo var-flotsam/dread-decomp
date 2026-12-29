@@ -6,22 +6,8 @@
 
 #include "base/global/CRntVector.h"
 #include "game/CCreditsMode/CTunableCredits.h"
+#include "game/UnkRef_011a78a8.h"
 #include "types.h"
-
-struct UnkRefObj_01185ea8 {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10();
-    s32 ref_count;
-};
-
-struct UnkRef_01185ea8 {
-    UnkRefObj_01185ea8* ptr;
-    ~UnkRef_01185ea8() {
-        if (auto* held = ptr; held && --held->ref_count == 0)
-            held->vf_0x10();
-    }
-};
 
 struct UnkBase_0x90 {
     void** vtable;
@@ -63,8 +49,8 @@ struct UnkNodeList_0x40 {
 struct UnkObject_7101185ea8 : UnkBase_0x90 {
     UnkNodeList_0x40 list;
     UnkMember_0x9a0 member;
-    UnkRef_01185ea8 field_0xa70;
-    UnkRef_01185ea8 field_0xa78;
+    UnkRef_011a78a8 field_0xa70;
+    UnkRef_011a78a8 field_0xa78;
 
     ~UnkObject_7101185ea8() { vtable = &g_unk_7101cb4ef8[2]; }
 };

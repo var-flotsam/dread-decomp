@@ -6,8 +6,8 @@
 #include "base/math/Matrix44.h"
 #include "game/CAbilityShinespark.h"
 #include "game/CCharacterMovement.h"
-#include "game/UnkAssignedSlot.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkHitRef_l59aec4.h"
 #include "game/UnkTU365.h"
 #include "game/UnkVec3fOps.h"
 #include "game/UnkXformNode.h"
@@ -15,23 +15,6 @@
 #include "types.h"
 
 using base::math::CVector2D;
-
-// A reference to a counted object, released when the count drops to zero; assigned out of line.
-struct UnkCastRef_l9e0ec8 {
-    base::RefCounted* ptr;
-
-    UnkCastRef_l9e0ec8() : ptr(nullptr) {}
-    ~UnkCastRef_l9e0ec8() {
-        if (base::RefCounted* p = ptr) {
-            if (--p->ref_count == 0)
-                p->Delete();
-        }
-    }
-    UnkCastRef_l9e0ec8& operator=(const UnkCastRef_l9e0ec8& other) {
-        fn_71002a5d1c(reinterpret_cast<UnkAssignedSlot*>(this), reinterpret_cast<const UnkAssignedSlot*>(&other));
-        return *this;
-    }
-};
 
 struct UnkCastVec_l9e0ec8 {
     f32 x, y, z;
@@ -47,8 +30,8 @@ struct UnkCastVec_l9e0ec8 {
 
 // A collision hit (0x48 bytes); `fraction` is how far along the sweep it lies.
 struct UnkCastHit_l9e0ec8 {
-    UnkCastRef_l9e0ec8 object;
-    UnkCastRef_l9e0ec8 field_0x8;
+    UnkHitRef_l59aec4 object;
+    UnkHitRef_l59aec4 field_0x8;
     s32 id;
     UnkCastVec_l9e0ec8 point;
     UnkCastVec_l9e0ec8 field_0x20;

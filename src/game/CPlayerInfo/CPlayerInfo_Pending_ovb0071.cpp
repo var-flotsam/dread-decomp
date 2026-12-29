@@ -29,6 +29,7 @@
 #include "game_s2/WeakHandle.h"
 #include "game/UnkGameBlackboard.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkHandleTarget_ovb0082.h"
 #include "game/UnkItemProperties.h"
 #include "types.h"
 
@@ -45,13 +46,8 @@ struct UnkPendingPos_ovb0071 {
     bool has;  // 0xc
 };
 
-struct UnkHandleTarget_ovb0071 {
-    void* target;
-    u64 serial;
-};
-
 struct UnkHandle {
-    UnkHandleTarget_ovb0071* target;
+    UnkHandleTarget_ovb0082* target;
     u64 serial;
 
     void* Get() const {

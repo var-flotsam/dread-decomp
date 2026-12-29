@@ -10,6 +10,7 @@
 #include "game/CAnimationComponent.h"
 #include "game/CObsydomithonAIComponent.h"
 #include "game/UnkAttack.h"
+#include "game/UnkCoreXLink_A2_b73.h"
 #include "game_s2/WeakHandle.h"
 #include "types.h"
 
@@ -26,17 +27,11 @@ struct UnkObsydomithonOwner_A3_b73 {
     ReflectedObject* field_0x240;
 };
 
-struct UnkObsydomithonTrackLink_A3_b73 {
-    u8 pad_0x0[0x8];
-    void* context;
-    void (*callback)();
-};
-
 struct UnkObsydomithonAttack_A3_b73 {
     u8 pad_0x0[0x8];
     UnkObsydomithonOwner_A3_b73* owner;
     u8 pad_0x10[0x20];
-    UnkObsydomithonTrackLink_A3_b73 link;  // 0x30
+    UnkCoreXLink_A2_b73 link;  // 0x30
     UnkWeakRef handle;                 // 0x48
     u32 field_0x50;
     u32 field_0x54;
@@ -58,7 +53,7 @@ void fn_7100629b14(UnkObsydomithonAttack_A3_b73* self) {
     self->field_0x50 = 0;
     self->field_0x54 = 1;
     if (track) {
-        UnkObsydomithonTrackLink_A3_b73* link = &self->link;
+        UnkCoreXLink_A2_b73* link = &self->link;
         link->context = self;
         link->callback = fn_710062ae0c;
         if (WeakHandle* handle = self->handle.handle) {

@@ -2,16 +2,12 @@
 // twelve states (each once, by id), binds their callbacks to the attack, then requests state 1 and
 // enters it unless the machine is locked.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "base/StateMachine.h"
 #include "game/CChozoCommanderUltimateGrabAttack.h"
 #include "base/UnkCountedArray.h"
 #include "types.h"
 
 struct UnkUltimateGrabMachine_43e248;
-
-struct UnkUltimateGrabDelegate_43e248 {
-    void* object;
-    void (*function)();
-};
 
 struct UnkUltimateGrabState_43e248 {
     virtual void vf_0x0();
@@ -22,9 +18,9 @@ struct UnkUltimateGrabState_43e248 {
     UnkUltimateGrabMachine_43e248* machine;
     s32 id;
     u8 pad_0x14[0x1c];
-    UnkUltimateGrabDelegate_43e248 field_0x30;
-    UnkUltimateGrabDelegate_43e248 field_0x40;
-    UnkUltimateGrabDelegate_43e248 field_0x50;
+    base::StateCallback field_0x30;
+    base::StateCallback field_0x40;
+    base::StateCallback field_0x50;
     u8 pad_0x60[0x10];
 };
 static_assert(sizeof(UnkUltimateGrabState_43e248) == 0x70, "layout");

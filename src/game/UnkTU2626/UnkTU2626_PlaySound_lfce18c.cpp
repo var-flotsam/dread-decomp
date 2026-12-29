@@ -7,19 +7,12 @@
 #include "base/UnkPlayingRef_ovb0074.h"
 #include "base/global/CRntVector.h"
 #include "base/snd/CSoundSystem.h"
+#include "game/UnkPlayingHandle_ovb0074.h"
 #include "game/UnkPlayingSound_ovb0074.h"
 #include "game/UnkTU101.h"
 #include "game/UnkTU23.h"
 #include "base/snd/SoundHandle.h"
 #include "types.h"
-
-struct UnkPlayingHandle_ovb0074 {
-    UnkPlayingRef_ovb0074* ref;
-    u64 serial;
-
-    bool IsValid() const { return ref && serial != ~0ull && ref->serial == serial; }
-    UnkPlayingSound_ovb0074* Get() const { return IsValid() ? ref->sound : nullptr; }
-};
 
 struct UnkSoundMgr;
 struct UnkSoundObject_b50;

@@ -16,26 +16,11 @@ using base::math::CVector3D;
 struct UnkPolygon2D;
 struct UnkPolygonProbe;
 
-struct UnkLeafHit_ld6702c {
-    const UnkPolygon2D* polygon;
-    u32 handle;
-    UnkContactPoint point;
-
-    // The contact is taken by value and stored word by word.
-    UnkLeafHit_ld6702c(const UnkPolygon2D* p, u32 h, UnkContactPoint c)
-        : polygon(p), handle(h), point{{c.point.x, c.point.y, c.point.z},
-                                       {c.normal_a.x, c.normal_a.y, c.normal_a.z},
-                                       {c.normal_b.x, c.normal_b.y, c.normal_b.z},
-                                       c.field_0x24,
-                                       c.flags} {}
-};
-static_assert(sizeof(UnkLeafHit_ld6702c) == 0x38, "UnkLeafHit_ld6702c layout");
-
 // The query as the walk sees it: the sink's third virtual takes the hit by reference.
 struct UnkHitQuery_ld6702c {
     virtual void vf_0x0();
     virtual void vf_0x8();
-    virtual UnkColliderResult vf_0x10(const UnkLeafHit_ld6702c& hit);
+    virtual UnkColliderResult vf_0x10(const UnkPolygonHit& hit);
     u8 pad_0x8[0x10];
     const void* field_0x18;
     void* field_0x20;
@@ -72,7 +57,7 @@ static inline u32 LeafHandle(const UnkTreeNode_d636d8* node) {
 }
 
 // The sink's answer to a hit.
-inline u32 Report(UnkHitQuery_ld6702c* query, const UnkLeafHit_ld6702c& hit) {
+inline u32 Report(UnkHitQuery_ld6702c* query, const UnkPolygonHit& hit) {
     return query->vf_0x10(hit).bits;
 }
 
@@ -99,7 +84,7 @@ bool fn_7100d6702c(UnkLeafVisitor<UnkShape8Geometry, CVector2D>* visitor, const 
                 auto* pool = reinterpret_cast<UnkPool_0x48*>(const_cast<void*>(query->field_0x18));
                 const auto* polygon =
                     reinterpret_cast<const UnkPolygon2D*>(ResolveHandleToPoolSlot(pool, LeafHandle(node)));
-                answer = Report(query, UnkLeafHit_ld6702c(polygon, LeafHandle(node), contact));
+                answer = Report(query, UnkPolygonHit(polygon, LeafHandle(node), contact));
             }
             self->result.bits |= answer;
         }

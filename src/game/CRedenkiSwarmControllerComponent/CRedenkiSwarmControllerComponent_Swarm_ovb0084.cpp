@@ -4,6 +4,7 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 #include "base/UnkDestructors.h"
+#include "base/UnkFreedVectorPair.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CStrId.h"
@@ -1073,41 +1074,14 @@ bool fn_710065ab50(UnkRedenkiHandler_ovb0084* self, UnkRedenkiMemberFx_ovb0084* 
 
 // ---- fn_710065b430: Reserve of an array of named lists (0x38 bytes: a list, a word, a string id), moved over one by one. ----
 
-// The layout of a base::global::CRntVector, freed when destroyed and left empty when moved.
-template <class T>
-struct UnkOwnedVector_ovb0084 {
-    T* data;
-    u32 count;
-    u32 capacity;
-    u32 step;
-    bool field_0x14;
-    u32 flags;
-    base::IAllocator* allocator;
-
-    UnkOwnedVector_ovb0084(UnkOwnedVector_ovb0084&& other)
-        : data(other.data), count(other.count), capacity(other.capacity), step(other.step),
-          field_0x14(other.field_0x14), flags(other.flags), allocator(other.allocator) {
-        other.data = nullptr;
-        other.count = 0;
-        other.capacity = 0;
-    }
-    ~UnkOwnedVector_ovb0084() {
-        if (data) {
-            count = 0;
-            allocator->Free(data);
-            capacity = 0;
-        }
-    }
-};
-
 // An entry of 0x38 bytes: a list of ids, a value and a name.
 struct UnkRedenkiNamedList_ovb0084 {
-    UnkOwnedVector_ovb0084<u32> items;
+    UnkFreedVector<u32> items;
     u32 field_0x28;
     base::UnkStrIdMember name;  // 0x30
 
     UnkRedenkiNamedList_ovb0084(UnkRedenkiNamedList_ovb0084&& other)
-        : items(static_cast<UnkOwnedVector_ovb0084<u32>&&>(other.items)), field_0x28(other.field_0x28),
+        : items(static_cast<UnkFreedVector<u32>&&>(other.items)), field_0x28(other.field_0x28),
           name(static_cast<base::UnkStrIdMember&&>(other.name)) {}
 };
 static_assert(sizeof(UnkRedenkiNamedList_ovb0084) == 0x38, "UnkRedenkiNamedList_ovb0084 layout");

@@ -1,6 +1,7 @@
 // CAbilityShinespark unit: fn_7100328408 runs the base ability's state setup, then binds each of the shinespark's
 // five states' three callbacks to the object and registers the state on its machine (+0x6a0) once by id.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "base/StateMachine.h"
 #include "types.h"
 
 void fn_7100332310();
@@ -22,19 +23,14 @@ void fn_7100332464();
 
 struct UnkShinesparkMachine_l328408;
 
-struct UnkShinesparkDelegate_l328408 {
-    void* object;
-    void (*function)();
-};
-
 struct UnkShinesparkState_l328408 {
     void** vtable;
     UnkShinesparkMachine_l328408* machine;
     u32 id;
     u8 pad_0x14[0x30 - 0x14];
-    UnkShinesparkDelegate_l328408 field_0x30;
-    UnkShinesparkDelegate_l328408 field_0x40;
-    UnkShinesparkDelegate_l328408 field_0x50;
+    base::StateCallback field_0x30;
+    base::StateCallback field_0x40;
+    base::StateCallback field_0x50;
     u8 pad_0x60[0x70 - 0x60];
 };
 static_assert(sizeof(UnkShinesparkState_l328408) == 0x70, "layout");

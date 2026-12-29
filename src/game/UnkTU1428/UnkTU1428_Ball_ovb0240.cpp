@@ -20,6 +20,7 @@
 #include "game/CCollisionComponent.h"
 #include "game/CFXComponent.h"
 #include "game/UnkAnimationComponent.h"
+#include "game/UnkFxObjectVtable_ovb0041.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkGameManagerIdTable.h"
 #include "game/UnkHitFlags_b152.h"
@@ -285,20 +286,11 @@ UnkHitFlags_b152 fn_710094dcf0(UnkMorphBall_dcf0* self, UnkHitInfo_dcf0* hit) {
 // heading's angle; as the grapple beam's fn_710081ba20 does. Names and layouts are placeholders.
 
 struct UnkFxObject_ovb0041;
-struct UnkMorphBallFxVtable_75b0 {
-    void* unk_0x0[2];
-    void (*set_position)(UnkFxObject_ovb0041* self, const base::math::Vector3* v);  // 0x10
-    void (*set_rotation)(UnkFxObject_ovb0041* self, const base::math::Vector3* v);  // 0x18
-    void (*set_scale)(UnkFxObject_ovb0041* self, const base::math::Vector3* v);     // 0x20
-    void* unk_0x28[13];
-    void (*set_loop)(UnkFxObject_ovb0041* self, bool loop);               // 0x90
-    void (*set_speed)(UnkFxObject_ovb0041* self, f32 speed);              // 0x98
-};
 
 extern const u8 g_unk_7172739470[] __attribute__((visibility("hidden")));  // the effect's path id
 
-static inline UnkMorphBallFxVtable_75b0* Vtable_75b0(UnkFxObject_ovb0041* fx) {
-    return *reinterpret_cast<UnkMorphBallFxVtable_75b0**>(fx);
+static inline UnkFxObjectVtable_ovb0041* Vtable_75b0(UnkFxObject_ovb0041* fx) {
+    return *reinterpret_cast<UnkFxObjectVtable_ovb0041**>(fx);
 }
 
 static inline UnkModelManager* ModelManager_75b0() {

@@ -1,17 +1,13 @@
 // Unit 168: selects the entry at an index of a linked list and applies it, unless it is already selected.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "game/UnkPtrListNode.h"
 #include "types.h"
-
-struct UnkListNode168 {
-    void* value;
-    UnkListNode168* next;
-};
 
 struct UnkList168 {
     u32 field_0x0;
     u32 count;
     u8 pad_0x8[0x8];
-    UnkListNode168* head;
+    UnkPtrListNode* head;
 };
 
 struct UnkOwner168 {
@@ -35,7 +31,7 @@ void fn_71001515ec(UnkSelector168* self, s32 index) {
     UnkList168* list = self->owner->list;
     if (index >= list->count)
         return;
-    UnkListNode168* node = list->head->next;
+    UnkPtrListNode* node = list->head->next;
     s32 left = index;
     while (left > 0) {
         if (node == nullptr)

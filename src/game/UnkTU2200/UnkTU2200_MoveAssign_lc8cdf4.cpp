@@ -4,7 +4,7 @@
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
-#include "game/UnkTU2200.h"
+#include "game/UnkCutsceneRecord_lc8c338.h"
 #include "types.h"
 
 using base::global::CFilePathStrId;
@@ -32,20 +32,6 @@ struct UnkStrId_lc8cdf4 : CStrId {
     }
 };
 
-// A 0x40-byte take, destroyed out of line.
-struct UnkTake_lc8cdf4 {
-    u8 unk_0x0[0x40];
-
-    ~UnkTake_lc8cdf4() { fn_7100c8a490(this); }
-};
-
-// A 0xa0-byte shot, destroyed out of line.
-struct UnkShot_lc8cdf4 {
-    u8 unk_0x0[0xa0];
-
-    ~UnkShot_lc8cdf4() { fn_7100c886c0(this); }
-};
-
 struct UnkPathEntry_lc8cdf4 {
     CFilePathStrId path;
     u64 value;
@@ -65,8 +51,8 @@ struct UnkRecord_lc8cdf4 {
     u64 field_0x58;
     u32 field_0x60;
     bool field_0x64;
-    CRntVector<UnkTake_lc8cdf4> takes;  // 0x68
-    CRntVector<UnkShot_lc8cdf4> shots;  // 0x90
+    CRntVector<UnkTake_lc8c338> takes;  // 0x68
+    CRntVector<UnkShot_lc8c338> shots;  // 0x90
     CRntVector<CFilePathStrId> paths;  // 0xb8
     CRntVector<UnkPathEntry_lc8cdf4> entries;  // 0xe0
     u32 field_0x108;

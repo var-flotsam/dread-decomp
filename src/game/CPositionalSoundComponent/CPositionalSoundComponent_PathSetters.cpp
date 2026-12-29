@@ -6,6 +6,7 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CFilePathStrId.h"
 #include "base/snd/CSoundSystem.h"
+#include "game/UnkResult_0x18_gdo.h"
 #include "game/UnkTU23.h"
 #include "types.h"
 
@@ -28,11 +29,6 @@ struct UnkValueSource_psc {
     s32 kind;
 };
 
-struct UnkResult_0x18_psc {
-    u64 empty[2];
-    u64 kind_and_flag;
-};
-
 struct UnkPositionalSoundComponent_psc {
     u8 unk_0x0[0x50];
     CFilePathStrId paths[4];
@@ -50,7 +46,7 @@ static inline const CFilePathStrId* PickArg_psc(UnkValueSource_psc* src) {
 }
 
 template <u32 Index>
-static inline UnkResult_0x18_psc SetPath_psc(UnkPositionalSoundOwner_psc* owner,
+static inline UnkResult_0x18_gdo SetPath_psc(UnkPositionalSoundOwner_psc* owner,
                                              UnkValueSource_psc** source) {
     UnkValueSource_psc* src = *source;
     UnkPositionalSoundComponent_psc* target = owner->target;
@@ -72,20 +68,20 @@ static inline UnkResult_0x18_psc SetPath_psc(UnkPositionalSoundOwner_psc* owner,
     }
     if (path->data != &g_file_path_pool->empty)
         fn_710010808c(g_unk_7101d4d820, reinterpret_cast<UnkPathNode_CEntity_2*>(path));
-    UnkResult_0x18_psc result = {};
+    UnkResult_0x18_gdo result = {};
     result.kind_and_flag = 0x100000002;
     return result;
 }
 
-UnkResult_0x18_psc fn_710114cf54(void*, UnkPositionalSoundOwner_psc* owner, UnkValueSource_psc** source) {
+UnkResult_0x18_gdo fn_710114cf54(void*, UnkPositionalSoundOwner_psc* owner, UnkValueSource_psc** source) {
     return SetPath_psc<0>(owner, source);
 }
-UnkResult_0x18_psc fn_710114d0c4(void*, UnkPositionalSoundOwner_psc* owner, UnkValueSource_psc** source) {
+UnkResult_0x18_gdo fn_710114d0c4(void*, UnkPositionalSoundOwner_psc* owner, UnkValueSource_psc** source) {
     return SetPath_psc<1>(owner, source);
 }
-UnkResult_0x18_psc fn_710114d234(void*, UnkPositionalSoundOwner_psc* owner, UnkValueSource_psc** source) {
+UnkResult_0x18_gdo fn_710114d234(void*, UnkPositionalSoundOwner_psc* owner, UnkValueSource_psc** source) {
     return SetPath_psc<2>(owner, source);
 }
-UnkResult_0x18_psc fn_710114d3a4(void*, UnkPositionalSoundOwner_psc* owner, UnkValueSource_psc** source) {
+UnkResult_0x18_gdo fn_710114d3a4(void*, UnkPositionalSoundOwner_psc* owner, UnkValueSource_psc** source) {
     return SetPath_psc<3>(owner, source);
 }

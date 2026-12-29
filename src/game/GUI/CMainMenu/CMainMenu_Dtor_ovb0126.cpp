@@ -8,6 +8,7 @@
 // display object's destructor (fn_71011d8e90).
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/DeferredSet.h"
+#include "base/RefCounted.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CRntString.h"
 #include "game/GUI/CMainMenu.h"
@@ -30,17 +31,10 @@ struct UnkMainMenuListener_ovb0126 {
     }
 };
 
-struct UnkMainMenuRefObj_ovb0126 {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void Delete();  // 0x10
-    s32 ref_count;
-};
-
 struct UnkMainMenuRef_ovb0126 {
-    UnkMainMenuRefObj_ovb0126* ptr;
+    base::RefCounted* ptr;
     ~UnkMainMenuRef_ovb0126() {
-        if (UnkMainMenuRefObj_ovb0126* p = ptr) {
+        if (base::RefCounted* p = ptr) {
             if (--p->ref_count == 0)
                 p->Delete();
         }

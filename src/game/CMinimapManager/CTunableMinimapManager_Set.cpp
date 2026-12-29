@@ -4,6 +4,7 @@
 // flag (g_unk_71727cc998, also read by src/game/CMinimapManager.cpp) and the byte two after it are
 // cleared. Returns an empty result of kind 2.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "game/UnkResult_0x18_gdo.h"
 #include "game/UnkTU2566.h"
 #include "types.h"
 
@@ -17,11 +18,6 @@ struct UnkValueSource_mmt {
     UnkValueSet_mmt* set;
     u8 unk_0x10[4];
     s32 kind;
-};
-
-struct UnkResult_0x18_mmt {
-    u64 empty[2];
-    u64 kind_and_flag;
 };
 
 struct UnkMinimapTunableFlags_mmt {
@@ -40,7 +36,7 @@ struct UnkMinimapTunableOwner_mmt {
     UnkMinimapManager_mmt* target;
 };
 
-UnkResult_0x18_mmt fn_7100eaa590(void* unused, UnkMinimapTunableOwner_mmt* owner, UnkValueSource_mmt** source) {
+UnkResult_0x18_gdo fn_7100eaa590(void* unused, UnkMinimapTunableOwner_mmt* owner, UnkValueSource_mmt** source) {
     UnkMinimapTunableFlags_mmt* flags = &owner->target->field_0xd641c4;
     UnkValueSource_mmt* src = *source;
     u8* slot;
@@ -54,7 +50,7 @@ UnkResult_0x18_mmt fn_7100eaa590(void* unused, UnkMinimapTunableOwner_mmt* owner
         g_unk_71727cc998 = false;
         flags->field_0x2 = 0;
     }
-    UnkResult_0x18_mmt result = {};
+    UnkResult_0x18_gdo result = {};
     result.kind_and_flag = 0x100000002;
     return result;
 }

@@ -11,6 +11,7 @@
 #include "base/math/CVector4D.h"
 #include "base/math/CVectorOps.h"
 #include "base/reflection.h"
+#include "game/UnkResult_0x18_gdo.h"
 #include "game/UnkTU0.h"
 #include "reflected/CEnvironmentData/SFogTransition.h"
 #include "types.h"
@@ -32,11 +33,6 @@ struct UnkValueSource_eas {
     UnkValueSet_eas* set;
     u8 unk_0x10[4];
     s32 kind;
-};
-
-struct UnkResult_0x18_eas {
-    u64 empty[2];
-    u64 kind_and_flag;
 };
 
 struct UnkEnvOwner_eas {
@@ -79,7 +75,7 @@ static inline const T* PickArg_eas(UnkValueSource_eas* src) {
     return reinterpret_cast<const T*>(src);
 }
 
-static inline UnkResult_0x18_eas ApplyAndReturn_eas() {
+static inline UnkResult_0x18_gdo ApplyAndReturn_eas() {
     void* manager = g_unk_7101d47368;
     if (!manager) {
         manager = AllocateObject(0x4c8, 3);
@@ -87,13 +83,13 @@ static inline UnkResult_0x18_eas ApplyAndReturn_eas() {
         g_unk_7101d47368 = manager;
     }
     fn_7100d8f1c0(static_cast<char*>(manager));
-    UnkResult_0x18_eas result = {};
+    UnkResult_0x18_gdo result = {};
     result.kind_and_flag = 0x100000002;
     return result;
 }
 
 template <u32 Offset>
-static inline UnkResult_0x18_eas SetVector4D_eas(UnkEnvOwner_eas* owner,
+static inline UnkResult_0x18_gdo SetVector4D_eas(UnkEnvOwner_eas* owner,
                                                  UnkValueSource_eas** source) {
     char* target = owner->target;
     const CVector4D* value = PickArg_eas<CVector4D>(*source);
@@ -102,7 +98,7 @@ static inline UnkResult_0x18_eas SetVector4D_eas(UnkEnvOwner_eas* owner,
 }
 
 template <class T, u32 Offset>
-static inline UnkResult_0x18_eas SetValue_eas(UnkEnvOwner_eas* owner,
+static inline UnkResult_0x18_gdo SetValue_eas(UnkEnvOwner_eas* owner,
                                               UnkValueSource_eas** source) {
     UnkValueSource_eas* src = *source;
     char* target = owner->target;
@@ -110,51 +106,51 @@ static inline UnkResult_0x18_eas SetValue_eas(UnkEnvOwner_eas* owner,
     return ApplyAndReturn_eas();
 }
 
-UnkResult_0x18_eas fn_7100f5bc78(void*, UnkEnvOwner_eas* owner, UnkValueSource_eas** source) {
+UnkResult_0x18_gdo fn_7100f5bc78(void*, UnkEnvOwner_eas* owner, UnkValueSource_eas** source) {
     return SetVector4D_eas<4>(owner, source);
 }
-UnkResult_0x18_eas fn_7100f5e804(void*, UnkEnvOwner_eas* owner, UnkValueSource_eas** source) {
+UnkResult_0x18_gdo fn_7100f5e804(void*, UnkEnvOwner_eas* owner, UnkValueSource_eas** source) {
     return SetVector4D_eas<4>(owner, source);
 }
-UnkResult_0x18_eas fn_7100f63010(void*, UnkEnvOwner_eas* owner, UnkValueSource_eas** source) {
+UnkResult_0x18_gdo fn_7100f63010(void*, UnkEnvOwner_eas* owner, UnkValueSource_eas** source) {
     return SetVector4D_eas<4>(owner, source);
 }
-UnkResult_0x18_eas fn_7100f6553c(void*, UnkEnvOwner_eas* owner, UnkValueSource_eas** source) {
+UnkResult_0x18_gdo fn_7100f6553c(void*, UnkEnvOwner_eas* owner, UnkValueSource_eas** source) {
     return SetVector4D_eas<4>(owner, source);
 }
-UnkResult_0x18_eas fn_7100f65640(void*, UnkEnvOwner_eas* owner, UnkValueSource_eas** source) {
+UnkResult_0x18_gdo fn_7100f65640(void*, UnkEnvOwner_eas* owner, UnkValueSource_eas** source) {
     return SetVector4D_eas<0x14>(owner, source);
 }
-UnkResult_0x18_eas fn_7100f65744(void*, UnkEnvOwner_eas* owner, UnkValueSource_eas** source) {
+UnkResult_0x18_gdo fn_7100f65744(void*, UnkEnvOwner_eas* owner, UnkValueSource_eas** source) {
     return SetVector4D_eas<0x24>(owner, source);
 }
-UnkResult_0x18_eas fn_7100f6c304(void*, UnkEnvOwner_eas* owner, UnkValueSource_eas** source) {
+UnkResult_0x18_gdo fn_7100f6c304(void*, UnkEnvOwner_eas* owner, UnkValueSource_eas** source) {
     return SetVector4D_eas<4>(owner, source);
 }
-UnkResult_0x18_eas fn_7100f740d8(void*, UnkEnvOwner_eas* owner, UnkValueSource_eas** source) {
+UnkResult_0x18_gdo fn_7100f740d8(void*, UnkEnvOwner_eas* owner, UnkValueSource_eas** source) {
     return SetVector4D_eas<0x18>(owner, source);
 }
-UnkResult_0x18_eas fn_7100f5c004(void*, UnkEnvOwner_eas* owner, UnkValueSource_eas** source) {
+UnkResult_0x18_gdo fn_7100f5c004(void*, UnkEnvOwner_eas* owner, UnkValueSource_eas** source) {
     return SetValue_eas<UnkFloat2_eas, 0x20>(owner, source);
 }
-UnkResult_0x18_eas fn_7100f65910(void*, UnkEnvOwner_eas* owner, UnkValueSource_eas** source) {
+UnkResult_0x18_gdo fn_7100f65910(void*, UnkEnvOwner_eas* owner, UnkValueSource_eas** source) {
     return SetValue_eas<UnkFloat2_eas, 0x38>(owner, source);
 }
-UnkResult_0x18_eas fn_7100f6c690(void*, UnkEnvOwner_eas* owner, UnkValueSource_eas** source) {
+UnkResult_0x18_gdo fn_7100f6c690(void*, UnkEnvOwner_eas* owner, UnkValueSource_eas** source) {
     return SetValue_eas<UnkFloat2_eas, 0x20>(owner, source);
 }
-UnkResult_0x18_eas fn_7100f67ba8(void*, UnkEnvOwner_eas* owner, UnkValueSource_eas** source) {
+UnkResult_0x18_gdo fn_7100f67ba8(void*, UnkEnvOwner_eas* owner, UnkValueSource_eas** source) {
     return SetValue_eas<UnkFloat3_eas, 4>(owner, source);
 }
-UnkResult_0x18_eas fn_7100f67d88(void*, UnkEnvOwner_eas* owner, UnkValueSource_eas** source) {
+UnkResult_0x18_gdo fn_7100f67d88(void*, UnkEnvOwner_eas* owner, UnkValueSource_eas** source) {
     return SetValue_eas<UnkFloat3_eas, 0x14>(owner, source);
 }
-UnkResult_0x18_eas fn_7100f69fa4(void*, UnkEnvOwner_eas* owner, UnkValueSource_eas** source) {
+UnkResult_0x18_gdo fn_7100f69fa4(void*, UnkEnvOwner_eas* owner, UnkValueSource_eas** source) {
     return SetValue_eas<UnkFloat3_eas, 4>(owner, source);
 }
 
 // The file path at +8, a counted copy.
-UnkResult_0x18_eas fn_7100f6f928(void*, UnkEnvOwner_eas* owner, UnkValueSource_eas** source) {
+UnkResult_0x18_gdo fn_7100f6f928(void*, UnkEnvOwner_eas* owner, UnkValueSource_eas** source) {
     UnkValueSource_eas* src = *source;
     auto* target = reinterpret_cast<CEnvironmentData::SFogTransition*>(owner->target);
     const CFilePathStrId* value = PickArg_eas<CFilePathStrId>(src);

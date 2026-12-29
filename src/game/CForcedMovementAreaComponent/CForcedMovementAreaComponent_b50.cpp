@@ -7,16 +7,10 @@
 #include "game/CCollisionComponent.h"
 #include "game/CForcedMovementAreaComponent.h"
 #include "game/UnkGameManager.h"
+#include "game_s2/UnkRefObject.h"
 #include "types.h"
 
 struct UnkWeakTarget;
-
-struct UnkRefObj_b50fm {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10();
-    u32 ref_count;
-};
 
 struct UnkForcedMovementArea_b50 {
     u8 pad_0x0[0x18];
@@ -24,8 +18,8 @@ struct UnkForcedMovementArea_b50 {
     u8 pad_0x20[0x10];
     u8 field_0x30[0x18];
     u8 field_0x48[0x28];
-    UnkRefObj_b50fm** refs;  // 0x70
-    u32 ref_count;           // 0x78
+    UnkRefObject** refs;  // 0x70
+    u32 ref_count;        // 0x78
 };
 
 void fn_710024f918(UnkForcedMovementArea_b50* self);
@@ -37,7 +31,7 @@ void fn_71007e94c0(UnkForcedMovementArea_b50* self) {
         fn_71008656d8(object, 0x10000, 0x10, self->field_0x30);
     fn_71007e9580(self->field_0x48);
     for (u64 i = 0; i < self->ref_count; ++i) {
-        if (UnkRefObj_b50fm* ref = self->refs[i]) {
+        if (UnkRefObject* ref = self->refs[i]) {
             if (--ref->ref_count == 0)
                 ref->vf_0x10();
         }

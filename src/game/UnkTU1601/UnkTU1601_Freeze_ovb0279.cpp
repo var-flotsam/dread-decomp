@@ -22,6 +22,7 @@
 #include "game/UnkTUProperty.h"
 #include "game/UnkThermalDevice_b0279.h"
 #include "game/UnkThermalLink_b0279.h"
+#include "game/UnkUsableValue_b48.h"
 #include "game_s2/WeakHandle.h"
 #include "types.h"
 
@@ -43,11 +44,6 @@ struct UnkDoorState_b0279_ovb0279 {
 };
 
 static_assert(sizeof(UnkThermalLink_b0279) == 0x48, "layout");
-
-struct UnkThermalValue_b0279 {
-    UnkPropertyName name;
-    u64 field_0x8;
-};
 
 bool fn_7100a928ec(UnkThermalDevice_b0279* self, bool frozen) {
     if (frozen) {
@@ -96,7 +92,7 @@ bool fn_7100a928ec(UnkThermalDevice_b0279* self, bool frozen) {
                     break;
             }
         }
-        UnkThermalValue_b0279* values = self->values;
+        UnkUsableValue_b48* values = reinterpret_cast<UnkUsableValue_b48*>(self->values);
         if (CBlackboard::CSection* s = fn_7101047270(blackboard, section_id))
             fn_710006d11c(s, reinterpret_cast<const CStrId*>(&values[index].name), &usable);
     }

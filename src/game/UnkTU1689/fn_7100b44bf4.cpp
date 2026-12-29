@@ -10,6 +10,7 @@
 #include "game/UnkGuiDisplayObject.h"
 #include "game/UnkGuiHandle.h"
 #include "game/UnkGuiRoot.h"
+#include "game/UnkSoundHandle_A3_b70.h"
 #include "game/UnkTU1689.h"
 #include "game/UnkTU2567.h"
 #include "types.h"
@@ -29,13 +30,8 @@ struct UnkMapEntry_lb44bf4 {
     s32 kind;  // 0x10
 };
 
-struct UnkMapSoundHandle_lb44bf4 {
-    UnkSound* sound;
-    u64 id;
-};
-
 struct UnkMapSoundRef_lb44bf4 {
-    UnkMapSoundHandle_lb44bf4* handle;
+    UnkSoundHandle_A3_b70* handle;
     u64 handle_id;
 };
 
@@ -87,7 +83,7 @@ static inline UnkGuiDisplayObject* TargetOf(const UnkGuiHandleObj* handle) {
 }
 
 static inline void FadeOut(const UnkMapSoundRef_lb44bf4& ref) {
-    UnkMapSoundHandle_lb44bf4* handle = ref.handle;
+    UnkSoundHandle_A3_b70* handle = ref.handle;
     if (handle && handle->id == ref.handle_id && ref.handle_id != ~0ull && handle->sound)
         fn_7100105a80(handle->sound, 0.2f, 0.0f);
 }

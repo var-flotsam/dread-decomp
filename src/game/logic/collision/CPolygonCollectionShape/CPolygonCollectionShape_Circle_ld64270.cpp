@@ -4,6 +4,7 @@
 #include "base/math/UnkSegment2D.h"
 #include "base/math/Vector3.h"
 #include "base/spatial/UnkPolygon2D.h"
+#include "game/UnkCircle2D.h"
 #include "game/UnkLocalQuery.h"
 #include "game/logic/collision/UnkColliderResult.h"
 #include "game/logic/collision/UnkPolygonHit.h"
@@ -16,11 +17,6 @@ inline const UnkColliderResult& NoContact() {
     static UnkColliderResult s_none;
     return s_none;
 }
-
-struct UnkCircle2D {
-    f32 x, y;
-    f32 radius;
-};
 
 bool fn_710012c7d0(const UnkCircle2D* a, const void* b, UnkContactBuffer<2>* out, bool flag);
 

@@ -21,6 +21,7 @@
 #include "game/UnkTU2553.h"
 #include "game/UnkTU2772.h"
 #include "game/UnkTUProperty.h"
+#include "game/UnkUsableValue_b48.h"
 #include "reflected/CAccessPointComponent.h"
 #include "types.h"
 #include "game/UnkTypedValue.h"
@@ -316,10 +317,6 @@ void fn_7100a701c8(UnkAccessPointSm_b61* self) {
 // component's property (g_unk_71727434e0) in the blackboard section of the current scenario unless the
 // blackboard is locked (as CElevatorUsableComponent_b48.cpp), then notifies the linked object.
 
-struct UnkPlatformValue_b61 {
-    UnkPropertyName name;
-    u64 field_0x8;
-};
 struct UnkPlatformLink_b61 {
     u8 pad_0x0[0x10];
     void* object;
@@ -330,7 +327,7 @@ struct UnkPlatformSm_b61 {
     u8 pad_0xc0[0x180 - 0xc0];
     UnkSmMachine_b61 machine;
     u8 pad_0x230[0x570 - 0x230];
-    UnkPlatformValue_b61* values;
+    UnkUsableValue_b48* values;
     u64* keys;
     u32 count;
 };
@@ -363,7 +360,7 @@ static inline void StoreTrue_b61(UnkPlatformSm_b61* self) {
                 break;
         }
     }
-    UnkPlatformValue_b61* values = self->values;
+    UnkUsableValue_b48* values = self->values;
     value = true;
     SetSectionBool_b61(blackboard, section_id, &values[index].name, &value);
 }

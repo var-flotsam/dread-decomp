@@ -2,6 +2,7 @@
 // the list refers to it.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkHandleList.h"
+#include "game/UnkHeldRef_ld59994.h"
 #include "game/UnkRefList_l59cecc.h"
 #include "game/UnkTU852.h"
 #include "game_s2/WeakHandle.h"
@@ -24,24 +25,8 @@ static inline UnkRefPtr WeakRefTo(UnkWeakTarget* actor) {
     return ref;
 }
 
-// A counted reference to a weak handle, held for the length of a scope.
-struct UnkHeldWeakRef_59cc60 {
-    WeakHandle* handle;
-
-    explicit UnkHeldWeakRef_59cc60(WeakHandle* h) : handle(h) {
-        if (handle)
-            ++handle->ref_count;
-    }
-    ~UnkHeldWeakRef_59cc60() {
-        if (handle) {
-            if (--handle->ref_count == 0)
-                handle->vf_0x10();
-        }
-    }
-};
-
 static inline s32 IndexOf(UnkRefList_l59cecc* list, UnkWeakTarget* actor) {
-    UnkHeldWeakRef_59cc60 ref(GetWeakHandle(actor));
+    UnkHeldRef_ld59994 ref(GetWeakHandle(actor));
     s32 index = 0;
     for (UnkRefNode_l59cecc* node = list->head; node; node = node->next, ++index) {
         if (RefTarget(node->ref) == (ref.handle ? ref.handle->target : nullptr))

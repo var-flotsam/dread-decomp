@@ -12,6 +12,7 @@
 #include "game/UnkBroadphaseObject.h"
 #include "game/UnkChozoWarriorTuning.h"
 #include "game/UnkCollisionRecord.h"
+#include "game/UnkCoreXLink_A2_b73.h"
 #include "game/UnkRenderManager.h"
 #include "game/UnkSceneObject.h"
 #include "game/UnkTrailColor_ovb0137.h"
@@ -42,12 +43,6 @@ struct UnkChozoWarriorDef_l498b30 {
     u8 field_0x7f8;
 };
 
-struct UnkChozoWarriorTrackLink_l498b30 {
-    u8 pad_0x0[0x8];
-    void* context;
-    void (*callback)();
-};
-
 // What the warrior follows: its state and the link hooked up to the object the owner tracks.
 struct UnkChozoWarriorTrack_l498b30 {
     u64 field_0x0;
@@ -56,7 +51,7 @@ struct UnkChozoWarriorTrack_l498b30 {
     u8 pad_0xd[0xb];
     u32 field_0x18;
     u8 pad_0x1c[4];
-    UnkChozoWarriorTrackLink_l498b30 link;  // 0x20
+    UnkCoreXLink_A2_b73 link;  // 0x20
     WeakHandle* handle;                  // 0x38
 };
 
@@ -93,7 +88,7 @@ struct UnkChozoWarriorAI_l498b30 {
     u8 pad_0x14b3d[0xb];
     u32 field_0x14b48;
     u8 pad_0x14b4c[4];
-    UnkChozoWarriorTrackLink_l498b30 link;  // 0x14b50
+    UnkCoreXLink_A2_b73 link;  // 0x14b50
     WeakHandle* handle;                  // 0x14b68
 };
 static_assert(__builtin_offsetof(UnkChozoWarriorAI_l498b30, field_0x14999) == 0x14999, "layout");
@@ -144,7 +139,7 @@ void fn_7100498b30(UnkChozoWarriorAI_l498b30* self) {
     fn_71001beee4(self->trail->field_0x130, 1);
     fn_7100149490(self->trail, false);
 
-    UnkChozoWarriorTrackLink_l498b30* link = &self->link;
+    UnkCoreXLink_A2_b73* link = &self->link;
     link->context = self;
     link->callback = fn_710049d620;
     UnkWeakTarget* track = self->owner->track;

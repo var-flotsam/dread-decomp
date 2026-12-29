@@ -15,6 +15,7 @@
 #include "game/CBossAIComponent.h"
 #include "game/CCharClassTweakPlayRateTrack.h"
 #include "game/CCooldownXBossAttack.h"
+#include "game/UnkCoreXLink_A2_b73.h"
 #include "game/UnkTU2772.h"
 #include "game/UnkTU341.h"
 #include "game/UnkTU740.h"
@@ -63,12 +64,6 @@ struct UnkCarpetStartDef_b62a2 {
     s32 count;
 };
 
-struct UnkCarpetTrackLink_b62a2 {
-    u8 pad_0x0[0x8];
-    void* context;
-    void (*callback)();
-};
-
 struct UnkCarpetStart_b62a2 {
     u8 pad_0x0[0x8];
     UnkCarpetStartOwner_b62a2* owner;
@@ -76,7 +71,7 @@ struct UnkCarpetStart_b62a2 {
     u64 field_0x58;
     u8 pad_0x60[0x8];
     UnkCarpetStartDef_b62a2* field_0x68;
-    UnkCarpetTrackLink_b62a2 link;  // 0x70
+    UnkCoreXLink_A2_b73 link;  // 0x70
     UnkWeakRef handle;          // 0x88
     u8 pad_0x90[0x1c0 - 0x90];
     s32 field_0x1c0;
@@ -94,7 +89,7 @@ static_assert(__builtin_offsetof(UnkCarpetStart_b62a2, field_0x786) == 0x786, "l
 
 void fn_71004c3664(UnkCarpetStart_b62a2* self) {
     fn_71004c1944(reinterpret_cast<UnkSelf_71004cb554*>(self));
-    UnkCarpetTrackLink_b62a2* link = &self->link;
+    UnkCoreXLink_A2_b73* link = &self->link;
     link->context = self;
     link->callback = fn_71004c5db0;
     UnkWeakTarget* track = self->owner->field_0x220;

@@ -5,16 +5,12 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/snd/UnkSound.h"
 #include "game/UnkSoundHandle_A3_b70.h"
+#include "game/UnkTU794.h"
 #include "game_s2/UnkChargeComponent.h"
 #include "types.h"
 
-struct UnkOwner_A3_b70 {
-    void** vtable;
-    bool vf_0x2f8() { return reinterpret_cast<bool (*)(UnkOwner_A3_b70*)>(vtable[0x2f8 / 8])(this); }
-};
-
 struct UnkUnit794_A3_b70 {
-    UnkOwner_A3_b70* owner;
+    UnkWaveOwner* owner;
     u8 pad_0x8[0x10];
     f32 field_0x18;
     f32 field_0x1c;

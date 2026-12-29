@@ -14,6 +14,7 @@
 #include "game/UnkClearedArray.h"
 #include "game/UnkIdPairCopy.h"
 #include "game/UnkRecord118.h"
+#include "game/UnkRefSlot_b49a3.h"
 #include "game/UnkReleasedStrIdRecords.h"
 #include "game/UnkTU2563.h"
 #include "game/UnkTU2566.h"
@@ -23,27 +24,9 @@
 
 using namespace base::global;
 
-struct UnkRefObject_241948 {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10();
-    s32 ref_count;
-};
-
-struct UnkRefPtr_241948 {
-    UnkRefObject_241948* ptr;
-
-    ~UnkRefPtr_241948() {
-        if (UnkRefObject_241948* p = ptr) {
-            if (--p->ref_count == 0)
-                p->vf_0x10();
-        }
-    }
-};
-
 struct UnkIdRef_241948 {
     UnkReleasedStrId id;
-    UnkRefPtr_241948 ref;
+    UnkRefSlot_b49a3 ref;
 };
 
 struct UnkIdRefVariant_241948 {

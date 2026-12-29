@@ -4,6 +4,7 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/BlockFreeList.h"
 #include "base/global/CRntVector.h"
+#include "game/UnkPtrListNode.h"
 #include "game/UnkTU2739.h"
 #include "types.h"
 
@@ -18,19 +19,14 @@ void fn_71011a9390(UnkManager_a9390*);
 void fn_7100de7894(void* map);
 void fn_71011a96d4(char*);
 
-struct UnkListNode_l1a8f60 {
-    void* value;
-    UnkListNode_l1a8f60* next;
-};
-
 // A list whose nodes come from its allocator, with a block pool beside it; the derived and base
 // vtables are the list's own.
 template <char* Vtable, char* BaseVtable>
 struct UnkPooledList_l1a8f60 {
     char* vtable;
     u32 count;
-    UnkListNode_l1a8f60* head;  // 0x10
-    UnkListNode_l1a8f60* tail;  // 0x18
+    UnkPtrListNode* head;       // 0x10
+    UnkPtrListNode* tail;       // 0x18
     base::IAllocator* allocator;  // 0x20
     u32 flags;                      // 0x28
     char* pool_vtable;              // 0x30
@@ -40,8 +36,8 @@ struct UnkPooledList_l1a8f60 {
     bool clearing;  // 0x6c
 
     void FreeNodes() {
-        for (UnkListNode_l1a8f60* e = head; e;) {
-            UnkListNode_l1a8f60* next = e->next;
+        for (UnkPtrListNode* e = head; e;) {
+            UnkPtrListNode* next = e->next;
             allocator->Free(e);
             e = next;
         }

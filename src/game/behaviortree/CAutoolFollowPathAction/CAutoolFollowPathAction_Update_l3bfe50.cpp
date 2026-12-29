@@ -8,7 +8,9 @@
 #include "base/reflection/ReflectedAttributes.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
+#include "game/UnkFollowPathRequest.h"
 #include "game/behaviortree/CFlyingFollowPathAction.h"
+#include "game/behaviortree/UnkParamSlot_l5a5b98.h"
 #include "game_s2/UnkParams.h"
 #include "types.h"
 
@@ -34,60 +36,17 @@ struct UnkOpt_l3bfe50 {
     }
 };
 
-struct UnkOptVec3_l3bfe50 {
-    base::math::Vector3 value;
-    bool has;
-
-    void Clear() {
-        value.x = 0.0f;
-        value.y = 0.0f;
-        value.z = 0.0f;
-        has = false;
-    }
-    void Set(const base::math::Vector3& v) {
-        value = v;
-        has = true;
-    }
-};
-
 // An optional path, 4-byte aligned.
 struct __attribute__((packed, aligned(4))) UnkOptPath_l3bfe50 {
     u64 value;
     bool has;
 };
 
-struct UnkParamSlot_l3bfe50 {
-    bool flag;
-    u64 field_0x8;
-    u64 field_0x10;
-
-    void Clear() {
-        flag = false;
-        field_0x8 = 0;
-        field_0x10 = 0;
-    }
-};
-
-// A list the request owns, freed through its allocator.
-struct UnkParamList_l3bfe50 {
-    bool flag;
-    void* data;
-    u32 size;
-    u32 capacity;
-
-    void Clear() {
-        flag = false;
-        data = nullptr;
-        size = 0;
-        capacity = 0;
-    }
-};
-
 // A movement request (CFlyingFollowPathAction's kind, vtable g_unk_7101a264d0).
 struct UnkFollowPathRequest_l3bfe50 {
     void* vtable;
-    UnkOptVec3_l3bfe50 position;  // 0x8
-    UnkOpt_l3bfe50<f32> speed;    // 0x18
+    UnkRequestVector position;  // 0x8
+    UnkOpt_l3bfe50<f32> speed;  // 0x18
     u64 field_0x20;
     u64 field_0x28;
     bool field_0x30;
@@ -100,7 +59,7 @@ struct UnkFollowPathRequest_l3bfe50 {
     UnkOpt_l3bfe50<f32> field_0x64;
     UnkOpt_l3bfe50<f32> field_0x6c;
     UnkOpt_l3bfe50<f32> field_0x74;
-    UnkOptVec3_l3bfe50 direction;  // 0x7c
+    UnkRequestVector direction;  // 0x7c
     f32 field_0x8c;
     bool field_0x90;
     UnkOpt_l3bfe50<bool> field_0x91;
@@ -108,8 +67,8 @@ struct UnkFollowPathRequest_l3bfe50 {
     s32 node;       // 0x98
     bool has_node;  // 0x9c
     UnkOpt_l3bfe50<bool> field_0x9d;
-    UnkParamSlot_l3bfe50 field_0xa0[2];
-    UnkParamList_l3bfe50 list;  // 0xd0
+    UnkParamSlot_l5a5b98 field_0xa0[2];
+    UnkRequestBytes list;  // 0xd0
     u32 field_0xe8;
     bool field_0xec;
     u32 field_0xf0;

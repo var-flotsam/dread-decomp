@@ -1,6 +1,7 @@
 // CAbility's unit (tools/tu_map.py unit 427): CAbility's constructor: the base fn_7101043904, the member at
 // +0x10, the state and flags, and six value holders numbered 1 to 6.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "base/StateMachine.h"
 #include "game/CAbility.h"
 #include "game/CGameObject.h"
 #include "types.h"
@@ -15,11 +16,6 @@ struct UnkAbilityMember_l2f8414 {
     u32 field_0x20;
 };
 
-struct UnkAbilityDelegate_l2f8414 {
-    void* object;
-    void (*function)();
-};
-
 // A value holder: its number, a value with its type, and three delegates.
 struct UnkAbilityValueHolder_l2f8414 {
     void** vtable;
@@ -29,9 +25,9 @@ struct UnkAbilityValueHolder_l2f8414 {
     u64 field_0x20;
     u32 field_0x28;
     u32 field_0x2c;
-    UnkAbilityDelegate_l2f8414 field_0x30;
-    UnkAbilityDelegate_l2f8414 field_0x40;
-    UnkAbilityDelegate_l2f8414 field_0x50;
+    base::StateCallback field_0x30;
+    base::StateCallback field_0x40;
+    base::StateCallback field_0x50;
     u64 field_0x60;
     u64 field_0x68;
 };

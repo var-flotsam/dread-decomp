@@ -12,8 +12,10 @@
 #include "game/CCharacterMovement.h"
 #include "game/UnkActor.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkHitVec_l64b884.h"
 #include "game/UnkMatrix44_7100078c9c.h"
 #include "game/UnkNavMeshManager.h"
+#include "game/UnkPlasmaRef_l6b5c00.h"
 #include "game/UnkShape.h"
 #include "game/UnkTU108.h"
 #include "game/UnkTU2509.h"
@@ -86,31 +88,13 @@ struct UnkHitObject_l63b7ac : base::RefCounted {
     UnkHitNode_l63b7ac* node;  // 0x10
 };
 
-template <class T>
-struct UnkHitRef_l63b7ac {
-    T* ptr;
-
-    UnkHitRef_l63b7ac() : ptr(nullptr) {}
-    ~UnkHitRef_l63b7ac() {
-        if (T* p = ptr) {
-            if (--p->ref_count == 0)
-                p->Delete();
-        }
-    }
-};
-
-struct UnkHitVec_l63b7ac {
-    f32 x, y, z;
-    UnkHitVec_l63b7ac(f32 x_, f32 y_, f32 z_) : x(x_), y(y_), z(z_) {}
-};
-
 struct UnkCollisionHit_l63b7ac {
-    UnkHitRef_l63b7ac<UnkHitObject_l63b7ac> object;
-    UnkHitRef_l63b7ac<base::RefCounted> field_0x8;
+    UnkPlasmaRef_l6b5c00<UnkHitObject_l63b7ac> object;
+    UnkPlasmaRef_l6b5c00<base::RefCounted> field_0x8;
     s32 id;
-    UnkHitVec_l63b7ac point;
-    UnkHitVec_l63b7ac field_0x20;
-    UnkHitVec_l63b7ac normal;
+    UnkHitVec_l64b884 point;
+    UnkHitVec_l64b884 field_0x20;
+    UnkHitVec_l64b884 normal;
     u32 field_0x38;
     u32 flags;
     u32 field_0x40;

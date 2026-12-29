@@ -7,17 +7,12 @@
 #include "game/CAbilityGhostAura.h"
 #include "game/CAnimationComponent.h"
 #include "game/UnkAttack.h"
+#include "game/UnkCoreXLink_A2_b73.h"
 #include "game_s2/WeakHandle.h"
 #include "types.h"
 
 struct UnkAttackBase;
 void fn_71005a178c();
-
-struct UnkGroundShockerLink_A3_b66 {
-    u8 pad_0x0[0x8];
-    void* context;
-    void (*callback)();
-};
 
 struct UnkGroundShockerAttack_A3_b66 {
     u8 pad_0x0[0x8];
@@ -27,12 +22,12 @@ struct UnkGroundShockerAttack_A3_b66 {
     u32 field_0x34;
     f32 field_0x38;
     f32 field_0x3c;
-    UnkGroundShockerLink_A3_b66 link;  // +0x40
+    UnkCoreXLink_A2_b73 link;  // +0x40
     UnkWeakRef handle;             // +0x58
 };
 
 // Unregisters `link` from what `slot` refers to and drops the reference.
-static inline void DisconnectTrackLink_A3_b66(WeakHandle** slot, UnkGroundShockerLink_A3_b66* link) {
+static inline void DisconnectTrackLink_A3_b66(WeakHandle** slot, UnkCoreXLink_A2_b73* link) {
     if (WeakHandle* handle = *slot) {
         if (UnkWeakTarget* target = handle->target)
             fn_710117b3f0(target, link);
@@ -41,7 +36,8 @@ static inline void DisconnectTrackLink_A3_b66(WeakHandle** slot, UnkGroundShocke
 }
 
 // Makes the attack's handle refer to `track` and registers `link` with it.
-static inline void ConnectTrackLink_A3_b66(UnkGroundShockerAttack_A3_b66* self, UnkWeakTarget* track, UnkGroundShockerLink_A3_b66* link) {
+static inline void ConnectTrackLink_A3_b66(UnkGroundShockerAttack_A3_b66* self, UnkWeakTarget* track,
+                                           UnkCoreXLink_A2_b73* link) {
     fn_7100316018(track, &self->handle);
     fn_710117b3e8(self->handle.handle ? self->handle.handle->target : nullptr, link);
 }
@@ -52,7 +48,7 @@ void fn_71005a0af4(UnkGroundShockerAttack_A3_b66* self) {
     self->field_0x30 = 0;
     self->field_0x34 = 1;
     if (base->field_0x8->field_0x220) {
-        UnkGroundShockerLink_A3_b66* link = &self->link;
+        UnkCoreXLink_A2_b73* link = &self->link;
         link->context = self;
         link->callback = fn_71005a178c;
         UnkWeakTarget* track = static_cast<UnkWeakTarget*>(base->field_0x8->field_0x220);

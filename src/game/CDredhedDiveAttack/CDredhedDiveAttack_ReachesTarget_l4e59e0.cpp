@@ -8,56 +8,22 @@
 #include "game/UnkActor.h"
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkBox2D.h"
+#include "game/UnkCollisionHit_l64b884.h"
 #include "game/UnkCollisionShape.h"
 #include "game/UnkTU2510.h"
 #include "game/UnkTU2689.h"
 #include "game/UnkTU365.h"
 #include "game/logic/collision/CAABoxShape2D.h"
-#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 using base::math::CVector2D;
 using base::math::CVector3D;
 using base::math::Matrix44;
 
-struct UnkHitRef_l4e59e0 {
-    WeakHandle* ptr;
-
-    UnkHitRef_l4e59e0() : ptr(nullptr) {}
-    ~UnkHitRef_l4e59e0() {
-        if (WeakHandle* p = ptr) {
-            if (--p->ref_count == 0)
-                p->vf_0x10();
-        }
-    }
-};
-
-struct UnkHitVec_l4e59e0 {
-    f32 x, y, z;
-
-    UnkHitVec_l4e59e0(f32 x_, f32 y_, f32 z_) : x(x_), y(y_), z(z_) {}
-};
-
-struct UnkCollisionHit_l4e59e0 {
-    UnkHitRef_l4e59e0 object;
-    UnkHitRef_l4e59e0 field_0x8;
-    s32 id;
-    UnkHitVec_l4e59e0 point;
-    UnkHitVec_l4e59e0 field_0x20;
-    UnkHitVec_l4e59e0 normal;
-    u32 field_0x38;
-    u32 flags;
-    u32 field_0x40;
-
-    UnkCollisionHit_l4e59e0()
-        : id(-1), point(0.0f, 0.0f, 0.0f), field_0x20(0.0f, 0.0f, 0.0f), normal(0.0f, 0.0f, 0.0f), field_0x38(0),
-          flags(0), field_0x40(0) {}
-};
-
 // The hit a collision test reports.
 struct UnkHitQuery_l4e59e0 {
     void** vtable;
-    UnkCollisionHit_l4e59e0 hit;
+    UnkCollisionHit_l64b884 hit;
 
     UnkHitQuery_l4e59e0() : vtable(g_unk_7101a20ed8 + 2) {}
     ~UnkHitQuery_l4e59e0() { vtable = g_unk_7101a20ed8 + 2; }

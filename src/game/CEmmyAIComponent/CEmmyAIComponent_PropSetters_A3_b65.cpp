@@ -6,6 +6,7 @@
 #include "base/global/CStrId.h"
 #include "base/reflection/CEnumType.h"
 #include "game/UnkActor.h"
+#include "game/UnkResult_0x18_gdo.h"
 #include "game/UnkTU811.h"
 #include "types.h"
 #include "base/reflection/TypeObject.h"
@@ -21,11 +22,6 @@ struct UnkValueSource_A3_b65 {
     UnkValueSet_A3_b65* set;
     u8 unk_0x10[4];
     s32 kind;
-};
-
-struct UnkResult_0x18_A3_b65 {
-    u64 empty[2];
-    u64 kind_and_flag;
 };
 
 template <class T>
@@ -90,7 +86,7 @@ struct UnkEmmyPropOwner_A3_b65 {
     UnkEmmyPropComponent_A3_b65* target;
 };
 
-UnkResult_0x18_A3_b65 fn_710056524c(void* unused, UnkEmmyPropOwner_A3_b65* owner, UnkValueSource_A3_b65** source) {
+UnkResult_0x18_gdo fn_710056524c(void* unused, UnkEmmyPropOwner_A3_b65* owner, UnkValueSource_A3_b65** source) {
     UnkEmmyPropComponent_A3_b65* target = owner->target;
     bool v = *PickArg_A3_b65<bool>(*source);
     target->field_0x29ee0->vf_0xd8()->field_0x38 = v;
@@ -98,27 +94,27 @@ UnkResult_0x18_A3_b65 fn_710056524c(void* unused, UnkEmmyPropOwner_A3_b65* owner
         target->field_0x14778 = v;
         reinterpret_cast<void (*)(UnkEmmyPropComponent_A3_b65*)>(target->vtable[0x828 / 8])(target);
     }
-    UnkResult_0x18_A3_b65 result = {};
+    UnkResult_0x18_gdo result = {};
     result.kind_and_flag = 0x100000002;
     return result;
 }
 
-UnkResult_0x18_A3_b65 fn_7100565538(void* unused, UnkEmmyPropOwner_A3_b65* owner, UnkValueSource_A3_b65** source) {
+UnkResult_0x18_gdo fn_7100565538(void* unused, UnkEmmyPropOwner_A3_b65* owner, UnkValueSource_A3_b65** source) {
     UnkEmmyPropComponent_A3_b65* target = owner->target;
     bool v = *PickArg_A3_b65<bool>(*source);
     target->field_0x29ee0->vf_0xd8()->field_0x128 = v;
     target->field_0x14c20 = target->field_0x29ee0->vf_0xd8()->field_0x128;
-    UnkResult_0x18_A3_b65 result = {};
+    UnkResult_0x18_gdo result = {};
     result.kind_and_flag = 0x100000002;
     return result;
 }
 
-UnkResult_0x18_A3_b65 fn_7100565430(void* unused, UnkEmmyPropOwner_A3_b65* owner, UnkValueSource_A3_b65** source) {
+UnkResult_0x18_gdo fn_7100565430(void* unused, UnkEmmyPropOwner_A3_b65* owner, UnkValueSource_A3_b65** source) {
     UnkEmmyPropComponent_A3_b65* target = owner->target;
     f32 v = *PickArg_A3_b65<f32>(*source);
     target->field_0x29ee0->vf_0xd8()->field_0x124 = v < 0.0f ? 0.0f : v;
     target->field_0x14c1c = target->field_0x29ee0->vf_0xd8()->field_0x124;
-    UnkResult_0x18_A3_b65 result = {};
+    UnkResult_0x18_gdo result = {};
     result.kind_and_flag = 0x100000002;
     return result;
 }
@@ -149,7 +145,7 @@ struct UnkEmmyPerceptionOwner_A3_b65 {
     UnkEmmyPerceptionComponent_A3_b65* target;
 };
 
-UnkResult_0x18_A3_b65 CEmmyAIComponent_InvokeAddLastTargetPerception(void* unused, UnkEmmyPerceptionOwner_A3_b65* owner,
+UnkResult_0x18_gdo CEmmyAIComponent_InvokeAddLastTargetPerception(void* unused, UnkEmmyPerceptionOwner_A3_b65* owner,
                                     UnkValueSource_A3_b65** source) {
     UnkValueSource_A3_b65* args = *source;
     UnkEmmyPerceptionComponent_A3_b65* target = owner->target;
@@ -157,7 +153,7 @@ UnkResult_0x18_A3_b65 CEmmyAIComponent_InvokeAddLastTargetPerception(void* unuse
     void* arg = PickArgOrNull_A3_b65<void>(&args[1]);
     s32 type = CEnumType_GetValueByNameIdOrMinusOne(reinterpret_cast<base::reflection::CEnumType*>(&base::reflection::TypeObject<CEmmyAIComponent::ETargetPerceptionType, UnkEnumType>::object), name);
     fn_7100546a30(reinterpret_cast<UnkEmmyRelaxAI_b59*>(target), type, fn_7100d7c990(target->owner), arg);
-    UnkResult_0x18_A3_b65 result = {};
+    UnkResult_0x18_gdo result = {};
     result.kind_and_flag = 0x100000002;
     return result;
 }

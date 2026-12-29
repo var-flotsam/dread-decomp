@@ -16,6 +16,7 @@
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkCollisionRecord.h"
 #include "game/UnkGuiRoot.h"
+#include "game/UnkHitVec_l64b884.h"
 #include "game/UnkTU2689.h"
 #include "game/UnkTU363.h"
 #include "game/UnkTU365.h"
@@ -76,20 +77,14 @@ struct UnkHitRefB_l54fcd4 {
     }
 };
 
-struct UnkHitVec_l54fcd4 {
-    f32 x, y, z;
-
-    UnkHitVec_l54fcd4(f32 x_, f32 y_, f32 z_) : x(x_), y(y_), z(z_) {}
-};
-
 // A collision hit (0x48 bytes).
 struct UnkCollisionHit_l54fcd4 {
     UnkHitRefA_l54fcd4 object;
     UnkHitRefB_l54fcd4 field_0x8;
     s32 id;
-    UnkHitVec_l54fcd4 point;
-    UnkHitVec_l54fcd4 field_0x20;
-    UnkHitVec_l54fcd4 normal;
+    UnkHitVec_l64b884 point;
+    UnkHitVec_l64b884 field_0x20;
+    UnkHitVec_l64b884 normal;
     u32 field_0x38;
     u32 flags;
     u32 field_0x40;

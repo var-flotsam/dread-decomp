@@ -12,7 +12,9 @@
 #include "base/spatial/COBox2D.h"
 #include "game/UnkActor.h"
 #include "game/UnkAnimationComponent.h"
+#include "game/UnkBallHitRef_l5cf2e8.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkHitVec_l64b884.h"
 #include "game/UnkTU109.h"
 #include "game/UnkTU2510.h"
 #include "game/UnkTU365.h"
@@ -25,33 +27,14 @@ using base::math::CVector3D;
 using base::math::Vector3;
 using base::spatial::COBox2D;
 
-// A reference to a counted object, released when the count drops to zero.
-struct UnkPatrolHitRef_l38c4c8 {
-    base::RefCounted* ptr;
-
-    UnkPatrolHitRef_l38c4c8() : ptr(nullptr) {}
-    ~UnkPatrolHitRef_l38c4c8() {
-        if (base::RefCounted* p = ptr) {
-            if (--p->ref_count == 0)
-                p->Delete();
-        }
-    }
-};
-
-struct UnkPatrolHitVec_l38c4c8 {
-    f32 x, y, z;
-
-    UnkPatrolHitVec_l38c4c8(f32 x_, f32 y_, f32 z_) : x(x_), y(y_), z(z_) {}
-};
-
 // A collision hit (0x48 bytes).
 struct UnkPatrolHit_l38c4c8 {
-    UnkPatrolHitRef_l38c4c8 object;
-    UnkPatrolHitRef_l38c4c8 field_0x8;
+    UnkBallHitRef_l5cf2e8 object;
+    UnkBallHitRef_l5cf2e8 field_0x8;
     s32 id;
-    UnkPatrolHitVec_l38c4c8 point;
-    UnkPatrolHitVec_l38c4c8 field_0x20;
-    UnkPatrolHitVec_l38c4c8 normal;
+    UnkHitVec_l64b884 point;
+    UnkHitVec_l64b884 field_0x20;
+    UnkHitVec_l64b884 normal;
     u32 field_0x38;
     u32 flags;
     u32 field_0x40;

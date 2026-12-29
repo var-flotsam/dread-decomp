@@ -19,6 +19,7 @@
 #include "game/UnkTUProperty.h"
 #include "game/UnkTypedValue.h"
 #include "game/UnkActionSend.h"
+#include "game/UnkUsableValue_b48.h"
 #include "types.h"
 
 using base::global::CStrId;
@@ -32,19 +33,14 @@ struct UnkTunnelTrapCloseOwner_la44074 {
     UnkCollisionContainer* collisions;  // 0x2a0
 };
 
-struct UnkTunnelTrapCloseValue_la44074 {
-    UnkPropertyName name;
-    u64 field_0x8;
-};
-
 struct UnkTunnelTrapClose_la44074 {
     u8 pad_0x0[0x30];
     UnkTunnelTrapCloseOwner_la44074* owner;  // 0x30
     u8 pad_0x38[0x8];
     u8 field_0x40[0x40];
-    UnkTunnelTrapCloseValue_la44074* values;  // 0x80
-    u64* keys;                                // 0x88
-    u32 count;                                // 0x90
+    UnkUsableValue_b48* values;  // 0x80
+    u64* keys;                   // 0x88
+    u32 count;                   // 0x90
 
     // Where the property's value sits in the values (count when it has none).
     u64 IndexOf(const UnkProperty& property) const {
@@ -109,7 +105,7 @@ void fn_7100a44074(UnkTunnelTrapMorphball* trap) {
     if (!section)
         return;
     u64 index = self->IndexOf(g_unk_717274a648);
-    UnkTunnelTrapCloseValue_la44074* value = &self->values[index];
+    UnkUsableValue_b48* value = &self->values[index];
     bool opened = true;
     SetSectionBool(blackboard, section, &value->name, &opened);
 }

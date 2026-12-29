@@ -2,12 +2,8 @@
 // particle on a cell of a grid picked by a sampler: index = sample * cell_count, cell =
 // cells[index], position = origin - (cell % columns, cell / columns).
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "base/math/CVector.h"
 #include "types.h"
-
-struct UnkVec2_208 {
-    f32 x;
-    f32 y;
-};
 
 struct UnkSource208 {
     u8 pad_0x0[0x38c];
@@ -18,7 +14,7 @@ struct UnkTarget208 {
     u8 pad_0x0[0x8];
     UnkSource208* source;       // 0x8
     u8 pad_0x10[0x8];
-    UnkVec2_208* positions;     // 0x18
+    base::math::CVector2D* positions;     // 0x18
 };
 
 class UnkSampler208 {
@@ -34,7 +30,7 @@ struct UnkGridEmitter208 {
     UnkSampler208* sampler;  // 0x10
     u32 cell_count;          // 0x18
     u32 columns;             // 0x1c
-    UnkVec2_208 origin;      // 0x20
+    base::math::CVector2D origin;  // 0x20
     const u32* cells;        // 0x28
 };
 
@@ -46,7 +42,7 @@ static inline void Place(UnkGridEmitter208* self, u32 id) {
         u32 row = cell / self->columns;
         f32 x = self->origin.x - (f32)column;
         f32 y = self->origin.y - (f32)row;
-        UnkVec2_208& p = self->target->positions[id];
+        base::math::CVector2D& p = self->target->positions[id];
         p.x = x;
         p.y = y;
     }

@@ -13,6 +13,7 @@
 #include "game/CEnemyMovement.h"
 #include "game/UnkActor.h"
 #include "game/UnkActorPosition.h"
+#include "game/UnkResult_0x18_gdo.h"
 #include "game/UnkTU1501.h"
 #include "game/UnkTU2523.h"
 #include "types.h"
@@ -29,11 +30,6 @@ struct UnkValueSource_sna {
     s32 kind;
 };
 
-struct UnkResult_0x18_sna {
-    u64 empty[2];
-    u64 kind_and_flag;
-};
-
 struct UnkShakernaut_sna;
 
 struct UnkOwner_sna {
@@ -43,7 +39,7 @@ struct UnkOwner_sna {
 
 void CShakernautAIComponent_SetFacingDirection(UnkShakernaut_sna* self, const base::math::CVector3D* v);
 
-UnkResult_0x18_sna fn_71006b22a4(void*, UnkOwner_sna* owner, UnkValueSource_sna** source) {
+UnkResult_0x18_gdo fn_71006b22a4(void*, UnkOwner_sna* owner, UnkValueSource_sna** source) {
     UnkValueSource_sna* src = *source;
     UnkShakernaut_sna* target = owner->target;
     const base::math::CVector3D* p;
@@ -56,7 +52,7 @@ UnkResult_0x18_sna fn_71006b22a4(void*, UnkOwner_sna* owner, UnkValueSource_sna*
     v.y = p->y;
     v.z = p->z;
     CShakernautAIComponent_SetFacingDirection(target, &v);
-    UnkResult_0x18_sna result = {};
+    UnkResult_0x18_gdo result = {};
     result.kind_and_flag = 0x100000002;
     return result;
 }

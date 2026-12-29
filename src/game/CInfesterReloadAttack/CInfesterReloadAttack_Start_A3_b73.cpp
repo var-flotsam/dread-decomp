@@ -8,18 +8,13 @@
 #include "game/CAnimationComponent.h"
 #include "game/UnkActor.h"
 #include "game/UnkAttack.h"
+#include "game/UnkCoreXLink_A2_b73.h"
 #include "game_s2/UnkParams.h"
 #include "game_s2/WeakHandle.h"
 #include "types.h"
 
 struct UnkAttackBase;
 void fn_71005c5cfc();
-
-struct UnkReloadTrackLink_A3_b73 {
-    u8 pad_0x0[0x8];
-    void* context;
-    void (*callback)();
-};
 
 static inline UnkWeakTarget* Track_A3_b73(UnkActor* owner) {
     return static_cast<UnkWeakTarget*>(owner->field_0x220);
@@ -29,12 +24,12 @@ struct UnkReloadAttack_A3_b73 {
     u8 pad_0x0[0x8];
     UnkActor* owner;
     u8 pad_0x10[0x20];
-    UnkReloadTrackLink_A3_b73 link;  // 0x30
+    UnkCoreXLink_A2_b73 link;  // 0x30
     UnkWeakRef handle;           // 0x48
     UnkWeakTarget* field_0x50;
 };
 
-static inline void UnhookTrack_A3_b73(UnkReloadAttack_A3_b73* self, UnkReloadTrackLink_A3_b73* link) {
+static inline void UnhookTrack_A3_b73(UnkReloadAttack_A3_b73* self, UnkCoreXLink_A2_b73* link) {
     if (WeakHandle* handle = self->handle.handle) {
         if (UnkWeakTarget* target = handle->target)
             fn_710117b3f0(target, link);
@@ -50,7 +45,7 @@ void fn_71005c54e4(UnkReloadAttack_A3_b73* self) {
     fn_71003608ac(reinterpret_cast<UnkAttackBase*>(self));
     self->field_0x50 = Track_A3_b73(self->owner);
     if (Track_A3_b73(self->owner)) {
-        UnkReloadTrackLink_A3_b73* link = &self->link;
+        UnkCoreXLink_A2_b73* link = &self->link;
         link->context = self;
         link->callback = fn_71005c5cfc;
         UnkWeakTarget* track = Track_A3_b73(self->owner);

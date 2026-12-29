@@ -7,16 +7,12 @@
 #include "game/CBlackboard.h"
 #include "game/UnkGameBlackboard.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkGameManagerNamedDef.h"
 #include "game/UnkTU2566.h"
 #include "game/UnkSubId_7100fc4b34.h"
 #include "types.h"
 
 using base::global::CStrId;
-
-struct UnkNamedDef_b43a3 : GameBBPropDef {
-    u64 field_0x8;
-    UnkQualifiedName name;
-};
 
 struct UnkMinimapTunable_b43a3 {
     u8 pad_0x0[0x110];
@@ -25,7 +21,7 @@ struct UnkMinimapTunable_b43a3 {
     bool flag;  // 0xd63d6a
 };
 
-static inline UnkSubId_7100fc4b34 SubId(UnkNamedDef_b43a3& def, const CStrId& name) {
+static inline UnkSubId_7100fc4b34 SubId(UnkGameManagerNamedDef& def, const CStrId& name) {
     if (!def.name.str || !def.name.str[0])
         fn_7100ae9d7c(&def.name, &def, base::global::CStrId::Empty());
     return fn_71003327a4(&def.name, &name);
@@ -40,5 +36,6 @@ inline void GetFlag(CBlackboard* set, const CStrId& section,
 void CMinimapManager_ReadFlagFromBlackboard(UnkMinimapTunable_b43a3* self) {
     CBlackboard* blackboard = &g_unk_7101d47310->field_0x968;
     self->flag = false;
-    GetFlag(blackboard, g_unk_71727cc990, SubId(g_unk_71727c9f88, self->name), &self->flag);
+    GetFlag(blackboard, g_unk_71727cc990,
+            SubId(reinterpret_cast<UnkGameManagerNamedDef&>(g_unk_71727c9f88), self->name), &self->flag);
 }

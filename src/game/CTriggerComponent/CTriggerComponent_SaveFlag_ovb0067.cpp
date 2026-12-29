@@ -12,6 +12,7 @@
 #include "game/UnkGameManager.h"
 #include "game/UnkTU2553.h"
 #include "game/UnkTUProperty.h"
+#include "game/UnkUsableValue_b48.h"
 #include "types.h"
 #include "game/UnkTypedValue.h"
 
@@ -28,18 +29,13 @@ static inline void SetSectionBool(CBlackboard* blackboard, const CStrId& section
     }
 }
 
-struct UnkTriggerValue_ovb0067 {
-    UnkPropertyName name;
-    u64 field_0x8;
-};
-
 struct UnkTriggerSaved_ovb0067 {
     u8 pad_0x0[0x278];
     bool field_0x278;
     u8 pad_0x279[0x17];
-    UnkTriggerValue_ovb0067* values;  // 0x290
-    u64* keys;                        // 0x298
-    u32 count;                        // 0x2a0
+    UnkUsableValue_b48* values;  // 0x290
+    u64* keys;                   // 0x298
+    u32 count;                   // 0x2a0
 };
 
 // Stores the flag under the unit's property (g_unk_717274d6c8) in the current scenario's blackboard
@@ -63,6 +59,6 @@ void CTriggerComponent_SaveEnabled(UnkTriggerSaved_ovb0067* self, bool flag) {
                 break;
         }
     }
-    UnkTriggerValue_ovb0067* values = self->values;
+    UnkUsableValue_b48* values = self->values;
     SetSectionBool(blackboard, section_id, &values[index].name, &value);
 }

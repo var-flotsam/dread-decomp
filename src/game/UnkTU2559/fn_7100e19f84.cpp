@@ -12,6 +12,7 @@
 #include "game/UnkBombLaying.h"
 #include "game/UnkBufferStringPool.h"
 #include "game/UnkCentralUnitEntry.h"
+#include "game/UnkCentralUnitList.h"
 #include "game/UnkGameBlackboard.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkItemProperties.h"
@@ -28,11 +29,6 @@ using base::reflection::ReflectedObject;
 struct UnkListedItem {
     u8 pad_0x0[0x10];
     base::reflection::ReflectedObject* field_0x10;
-};
-
-struct UnkCentralUnitList {
-    UnkCentralUnitEntry** data;
-    u32 count;
 };
 
 struct UnkEmmyAI_le19f84 {

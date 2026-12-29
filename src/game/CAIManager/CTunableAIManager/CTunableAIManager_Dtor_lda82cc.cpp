@@ -4,6 +4,7 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/BlockFreeList.h"
 #include "base/RefCounted.h"
+#include "game/UnkPtrListNode.h"
 #include "game/UnkTU604.h"
 #include "types.h"
 
@@ -36,18 +37,13 @@ void fn_7100475244(UnkNodeSet695_b43a1* self);
 char* fn_710059c75c(char* p0);
 void fn_7100639d84(char* self);
 
-struct UnkTunableNode_lda82cc {
-    void* value;
-    UnkTunableNode_lda82cc* next;
-};
-
 struct UnkTunableList_lda82cc {
     void** vtable;
-    u32 count;                          // +0x18
-    UnkTunableNode_lda82cc* head;       // +0x20
-    UnkTunableNode_lda82cc* tail;       // +0x28
-    base::IAllocator* allocator;        // +0x30
-    u32 flags;                          // +0x38
+    u32 count;                    // +0x18
+    UnkPtrListNode* head;         // +0x20
+    UnkPtrListNode* tail;         // +0x28
+    base::IAllocator* allocator;  // +0x30
+    u32 flags;                    // +0x38
     u8 pad_0x2c[4];
     char* pool_vtable;                  // +0x40
     base::IAllocator* pool_allocator;   // +0x48
@@ -56,8 +52,8 @@ struct UnkTunableList_lda82cc {
     bool clearing;                      // +0x7c
 
     void FreeNodes() {
-        for (UnkTunableNode_lda82cc* n = head; n;) {
-            UnkTunableNode_lda82cc* next = n->next;
+        for (UnkPtrListNode* n = head; n;) {
+            UnkPtrListNode* next = n->next;
             allocator->Free(n);
             n = next;
         }

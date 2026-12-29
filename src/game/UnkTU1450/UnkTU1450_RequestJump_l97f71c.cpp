@@ -11,6 +11,7 @@
 #include "game/CAbilityGhostAura.h"
 #include "game/CAnimationComponent.h"
 #include "game/UnkGameManagerIdTable.h"
+#include "game/UnkGroundRequestBase_l99db00.h"
 #include "game/UnkTU1501.h"
 #include "game/UnkTU1730.h"
 #include "game/UnkXformNode.h"
@@ -22,12 +23,7 @@ using base::global::CStrId;
 using base::reflection::CType;
 using base::reflection::UnkReflValue;
 
-struct UnkRequestBase_l97f71c {
-    void* vtable;
-    UnkRequestBase_l97f71c() { vtable = g_unk_7101a22cb8 + 2; }
-};
-
-struct UnkStateRequest_l97f71c : UnkRequestBase_l97f71c {
+struct UnkStateRequest_l97f71c : UnkGroundRequestBase_l99db00 {
     ActionInsertRequest params;  // 0x8
     u32 mode;                    // 0x38
     base::math::Vector3 speed;   // 0x3c

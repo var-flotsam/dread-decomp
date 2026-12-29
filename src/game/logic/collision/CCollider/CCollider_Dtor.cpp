@@ -4,14 +4,10 @@
 // +0x148), then runs the base destructor fn_7100d35944.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
+#include "game/UnkPtrListNode.h"
 #include "game/logic/collision/CBroadphaseObject.h"
 #include "game/logic/collision/CCollider.h"
 #include "types.h"
-
-struct UnkColliderListNode {
-    void* value;
-    UnkColliderListNode* next;
-};
 
 struct UnkColliderReleasable {
     virtual void vf_0x0();
@@ -24,8 +20,8 @@ struct UnkColliderDtor {
     u8 pad_0x8[0x128 - 0x8];
     void** list_vtable;  // 0x128
     u32 count;           // 0x130
-    UnkColliderListNode* head;  // 0x138
-    UnkColliderListNode* tail;  // 0x140
+    UnkPtrListNode* head;       // 0x138
+    UnkPtrListNode* tail;       // 0x140
     base::IAllocator* allocator;  // 0x148
     u8 pad_0x150[0x8];
     UnkColliderReleasable* field_0x158;
@@ -50,8 +46,8 @@ void CCollider_Destroy(UnkColliderDtor* self) {
     }
     self->field_0x164 = 0;
     self->list_vtable = reinterpret_cast<void**>(g_unk_7101aa8660 + 0x10);
-    for (UnkColliderListNode* n = self->head; n;) {
-        UnkColliderListNode* next = n->next;
+    for (UnkPtrListNode* n = self->head; n;) {
+        UnkPtrListNode* next = n->next;
         self->allocator->Free(n);
         n = next;
     }

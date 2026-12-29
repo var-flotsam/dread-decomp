@@ -4,24 +4,16 @@
 #include "base/math/CVector.h"
 #include "base/math/UnkSegment2D.h"
 #include "game/UnkNavVertex_l27b144.h"
+#include "game/logic/collision/UnkPolygonHit.h"
 #include "game/malloc.h"
 #include "types.h"
 
 using base::math::CVector2D;
-using base::math::CVector3D;
 
 struct UnkCachedSegment2D;
 
 struct UnkNavMeshSideSegment;
 UnkNavVertex_l27b144 fn_7100126298(const UnkNavMeshSideSegment* seg);
-
-struct UnkMeetContact {
-    CVector3D point;
-    CVector3D normal_a;
-    CVector3D normal_b;
-    u32 field_0x24;
-    u32 flags;
-};
 
 static inline f32 LengthSq(const UnkSegment2D* seg) {
     return fn_7100126238(reinterpret_cast<UnkCachedSegment2D*>(const_cast<UnkSegment2D*>(seg)));
@@ -70,7 +62,7 @@ bool fn_710012c1b0(const UnkSegment2D* a, const UnkSegment2D* b, UnkSegment2D* o
         return false;
     }
 
-    UnkMeetContact contact = {};
+    UnkContactPoint contact = {};
     if (!fn_710012be70(a, b, reinterpret_cast<UnkContact_710012be70*>(&contact), false, 0.0f))
         return false;
     // Both ends at the crossing point (dropped to 2D).

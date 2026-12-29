@@ -16,13 +16,13 @@
 #include "game/CGrabComponent.h"
 #include "game/UnkActor.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkQueryRef_l696088.h"
 #include "game/UnkTU0.h"
 #include "game/UnkTU2577.h"
 #include "game/UnkTU2656.h"
 #include "game/UnkTU2702.h"
 #include "game/UnkTU394.h"
 #include "game/UnkTU811.h"
-#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 using base::global::CRntString;
@@ -57,20 +57,9 @@ struct UnkQueryNodeList_l56a8d0 : base::UnkVtableList<void> {
     }
 };
 
-// A counted reference released on destruction.
-struct UnkQueryRef_l56a8d0 {
-    UnkRefObject* p;
-    ~UnkQueryRef_l56a8d0() {
-        if (p) {
-            if (--p->ref_count == 0)
-                p->vf_0x10();
-        }
-    }
-};
-
 // The query an attack check takes: built by fn_71002c6f80 from the actor and the parameters.
 struct UnkAttackQuery_l56a8d0 {
-    UnkQueryRef_l56a8d0 ref;
+    UnkQueryRef_l696088 ref;
     u8 pad_0x8[0x20];
     UnkQueryNodeList_l56a8d0 nodes;  // 0x28
 

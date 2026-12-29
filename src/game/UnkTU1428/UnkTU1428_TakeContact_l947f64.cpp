@@ -6,6 +6,7 @@
 #include "base/math/CVector.h"
 #include "base/math/CVectorOps.h"
 #include "base/math/UnkSegment2D.h"
+#include "game/UnkBallHitRef_l5cf2e8.h"
 #include "game/UnkTU109.h"
 #include "game/UnkTU2689.h"
 #include "types.h"
@@ -13,19 +14,6 @@
 using base::math::CVector2D;
 
 struct UnkPolygonCollection2D;
-
-// A counted reference released through the object's virtual 0x10.
-struct UnkContactRef_l947f64 {
-    base::RefCounted* ptr;
-
-    UnkContactRef_l947f64() : ptr(nullptr) {}
-    ~UnkContactRef_l947f64() {
-        if (base::RefCounted* p = ptr) {
-            if (--p->ref_count == 0)
-                p->Delete();
-        }
-    }
-};
 
 // The polygon a handle's bits 16 to 30 name: its vertex count and whether it is closed.
 struct UnkContactPolygon_l947f64 {
@@ -62,8 +50,8 @@ struct UnkContactLink_l947f64 {
 };
 
 struct UnkContactHit_l947f64 {
-    UnkContactRef_l947f64 link;
-    UnkContactRef_l947f64 field_0x8;
+    UnkBallHitRef_l5cf2e8 link;
+    UnkBallHitRef_l5cf2e8 field_0x8;
     u32 handle;  // 0x10
     f32 values[12];
 

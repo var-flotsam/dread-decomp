@@ -1,17 +1,13 @@
 // CCharClassEmmyValveComponent's unit: constructor of the component; base ctor, three value holders, a sub-object,
 // then a virtual call.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "base/StateMachine.h"
 #include "game/CCharClassEmmyValveComponent.h"
 #include "game/CComponent.h"
 #include "types.h"
 
 extern void* g_unk_7101a70730[];
 void fn_71007b44ac(void* self);
-
-struct UnkEmmyValveDelegate_l7b4a88 {
-    void* object;
-    void (*function)();
-};
 
 struct UnkEmmyValveHolder_l7b4a88 {
     void** vtable;
@@ -21,9 +17,9 @@ struct UnkEmmyValveHolder_l7b4a88 {
     u64 field_0x20;
     u32 field_0x28;
     u32 field_0x2c;
-    UnkEmmyValveDelegate_l7b4a88 field_0x30;
-    UnkEmmyValveDelegate_l7b4a88 field_0x40;
-    UnkEmmyValveDelegate_l7b4a88 field_0x50;
+    base::StateCallback field_0x30;
+    base::StateCallback field_0x40;
+    base::StateCallback field_0x50;
     u64 field_0x60;
     u64 field_0x68;
 };

@@ -4,6 +4,7 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkNoArg.h"
 #include "base/global/CRntVector.h"
+#include "base/math/CVector.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/CCharClassChozoWarriorXUltimateGrabAttack.h"
@@ -60,16 +61,11 @@ struct UnkUltimateGrabPlace_l4885b0 {
 };
 static_assert(__builtin_offsetof(UnkUltimateGrabPlace_l4885b0, right) == 0x58, "layout");
 
-struct UnkGrabSweepPoint_l4885b0 {
-    f32 x;
-    f32 y;
-};
-
 // A sweep over the navigation mesh's plane: its ends and the step from one to the other.
 struct UnkGrabSweep_l4885b0 {
-    UnkGrabSweepPoint_l4885b0 from;
-    UnkGrabSweepPoint_l4885b0 to;
-    UnkGrabSweepPoint_l4885b0 step;
+    base::math::CVector2D from;
+    base::math::CVector2D to;
+    base::math::CVector2D step;
 
     // Straight down from `start`, `depth` long.
     UnkGrabSweep_l4885b0(const Vector3& start, f32 depth)

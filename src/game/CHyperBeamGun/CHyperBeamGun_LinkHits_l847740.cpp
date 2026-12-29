@@ -9,9 +9,9 @@
 #include "game/CDroppableComponent.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkHyperBeamEntry_ovb0127.h"
+#include "game/UnkRefSlot_b49a3.h"
 #include "game/UnkTU2510.h"
 #include "game/UnkVec3fOps.h"
-#include "game_s2/UnkRefObject.h"
 #include "types.h"
 
 using base::math::CVector2D;
@@ -41,22 +41,11 @@ struct UnkBeamLeg_l847740 {
 };
 static_assert(sizeof(UnkBeamLeg_l847740) == sizeof(UnkHyperBeamEntry_ovb0127), "layout");
 
-struct UnkBeamHitRef_l847740 {
-    UnkRefObject* ptr;
-
-    ~UnkBeamHitRef_l847740() {
-        if (UnkRefObject* p = ptr) {
-            if (--p->ref_count == 0)
-                p->vf_0x10();
-        }
-    }
-};
-
 // A hit of a collision query.
 #pragma pack(push, 4)
 struct UnkBeamHit_l847740 {
-    UnkBeamHitRef_l847740 field_0x0;
-    UnkBeamHitRef_l847740 field_0x8;
+    UnkRefSlot_b49a3 field_0x0;
+    UnkRefSlot_b49a3 field_0x8;
     s32 id;
     Vector3 point;  // 0x14
     u8 pad_0x20[0x28];

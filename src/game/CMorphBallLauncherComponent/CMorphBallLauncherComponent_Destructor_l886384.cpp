@@ -1,6 +1,7 @@
 // CMorphBallLauncherComponent's unit: the component's destructor. Listeners, references, name, callback
 // set, state machine and its four states, then the component base.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "base/StateMachine.h"
 #include "base/UnkCloneHelpers.h"
 #include "base/UnkDestructors.h"
 #include "base/reflection/UnkReflCast.h"
@@ -24,32 +25,23 @@ struct base::UnkCallbackTraits<UnkMblCallbacks_l886384> {
 };
 using UnkMblCallbackList_l886384 = base::UnkCallbackListShort<UnkMblCallbacks_l886384>;
 
-// A counted link to the object a listener is registered with.
-struct UnkMblLink_l886384 {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void Release();  // 0x10
-    u32 ref_count;           // 0x8
-    void* owner;             // 0x10
-};
-
 // The listener at +0x368: it unregisters from its link's owner (fn_710083b0bc) on destruction.
 struct UnkMblGunListener_l886384 {
     void** vtable;
     u8 pad_0x8[0x10];
-    UnkMblLink_l886384* link;  // 0x18
+    WeakHandle* link;  // 0x18
 
     ~UnkMblGunListener_l886384() {
         vtable = &g_unk_7101a23280[2];
-        if (UnkMblLink_l886384* l = link) {
+        if (WeakHandle* l = link) {
             bool held = true;
-            if (void* owner = l->owner) {
+            if (UnkWeakTarget* owner = l->target) {
                 fn_710083b0bc(owner, reinterpret_cast<UnkListener_b40*>(this));
                 l = link;
                 held = l != nullptr;
             }
             if (held && --l->ref_count == 0)
-                l->Release();
+                l->vf_0x10();
         }
     }
 };
@@ -58,27 +50,21 @@ struct UnkMblGunListener_l886384 {
 struct UnkMblWeakListener_l886384 {
     void** vtable;
     u8 pad_0x8[0x10];
-    UnkMblLink_l886384* link;  // 0x18
+    WeakHandle* link;  // 0x18
 
     ~UnkMblWeakListener_l886384() {
         vtable = &g_unk_7101a22d48[2];
-        if (UnkMblLink_l886384* l = link) {
+        if (WeakHandle* l = link) {
             bool held = true;
-            if (void* owner = l->owner) {
-                fn_710117b3f0(static_cast<UnkWeakTarget*>(owner), this);
+            if (UnkWeakTarget* owner = l->target) {
+                fn_710117b3f0(owner, this);
                 l = link;
                 held = l != nullptr;
             }
             if (held && --l->ref_count == 0)
-                l->Release();
+                l->vf_0x10();
         }
     }
-};
-
-// A bound callback.
-struct UnkMblDelegate_l886384 {
-    void* object;
-    void (*function)();
 };
 
 // A reflected value that releases what it holds on destruction.
@@ -99,7 +85,7 @@ struct UnkMblStateBase_l886384 {
 };
 
 struct UnkMblStateEnter_l886384 : UnkMblStateBase_l886384 {
-    UnkMblDelegate_l886384 on_enter;  // 0x30
+    base::StateCallback on_enter;  // 0x30
 
     ~UnkMblStateEnter_l886384() {
         vtable = &g_unk_7101a7c000[2];
@@ -108,7 +94,7 @@ struct UnkMblStateEnter_l886384 : UnkMblStateBase_l886384 {
 };
 
 struct UnkMblStateUpdate_l886384 : UnkMblStateEnter_l886384 {
-    UnkMblDelegate_l886384 on_update;  // 0x40
+    base::StateCallback on_update;  // 0x40
 
     ~UnkMblStateUpdate_l886384() {
         vtable = &g_unk_7101a7c000[2];
@@ -117,7 +103,7 @@ struct UnkMblStateUpdate_l886384 : UnkMblStateEnter_l886384 {
 };
 
 struct UnkMblStateExit_l886384 : UnkMblStateUpdate_l886384 {
-    UnkMblDelegate_l886384 on_exit;  // 0x50
+    base::StateCallback on_exit;  // 0x50
 
     ~UnkMblStateExit_l886384() {
         vtable = &g_unk_7101a7c000[2];
@@ -126,7 +112,7 @@ struct UnkMblStateExit_l886384 : UnkMblStateUpdate_l886384 {
 };
 
 struct UnkMblState_l886384 : UnkMblStateExit_l886384 {
-    UnkMblDelegate_l886384 on_message;  // 0x60
+    base::StateCallback on_message;  // 0x60
 
     ~UnkMblState_l886384() {
         vtable = &g_unk_7101a7c000[2];

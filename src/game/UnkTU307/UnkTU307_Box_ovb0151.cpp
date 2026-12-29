@@ -3,12 +3,8 @@
 // fn_7100216020), whether a point lies inside it, and whether it holds or overlaps another box.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/UnkSegment2D.h"
+#include "game/UnkRange.h"
 #include "types.h"
-
-struct UnkBoxAxis_b0151 {
-    f32 min;
-    f32 max;
-};
 
 struct UnkBox_b0151 {
     virtual void vf_0x0();
@@ -22,7 +18,7 @@ struct UnkBox_b0151 {
     virtual void vf_0x40();
     virtual void vf_0x48();
     virtual UnkVec2Result vf_0x50(u32 axis);  // the range of an axis
-    UnkBoxAxis_b0151 axes[3];  // 0x8
+    UnkRange axes[3];  // 0x8
 };
 
 // The range of an axis (the axis number counts modulo 3).

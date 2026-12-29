@@ -5,6 +5,7 @@
 #include "base/math/CVector.h"
 #include "base/math/Matrix44.h"
 #include "game/CAbilityMultiLockon.h"
+#include "game/UnkHitVec_l64b884.h"
 #include "game/UnkQueryBox.h"
 #include "game/UnkTU2509.h"
 #include "game/UnkTU365.h"
@@ -19,16 +20,11 @@ __attribute__((visibility("hidden"))) extern const CVector2D g_unk_710164a968[16
 
 namespace {
 
-struct UnkHitVec_l7399c4 {
-    f32 x, y, z;
-    UnkHitVec_l7399c4(f32 x_, f32 y_, f32 z_) : x(x_), y(y_), z(z_) {}
-};
-
 struct UnkCollisionHit_l7399c4 {
     s32 id;
-    UnkHitVec_l7399c4 point;
-    UnkHitVec_l7399c4 field_0x10;
-    UnkHitVec_l7399c4 normal;
+    UnkHitVec_l64b884 point;
+    UnkHitVec_l64b884 field_0x10;
+    UnkHitVec_l64b884 normal;
     u32 field_0x28;
     u32 flags;
 

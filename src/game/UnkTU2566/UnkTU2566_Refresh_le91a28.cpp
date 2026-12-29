@@ -12,6 +12,7 @@
 #include "game/UnkGameBlackboard.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkGameManagerIdTable.h"
+#include "game/UnkGameManagerNamedDef.h"
 #include "game/UnkItemProperties.h"
 #include "game/UnkMapData.h"
 #include "game/UnkSubId_7100fc4b34.h"
@@ -26,11 +27,6 @@ using base::reflection::ReflectedObject;
 
 bool fn_71007b5da8(UnkDoorEmmyFX* self);
 bool fn_71007b5db0(UnkDoorEmmyFX* self);
-
-struct UnkSetFlagDef_b0200 : GameBBPropDef {
-    u64 field_0x8;
-    UnkQualifiedName name;
-};
 
 // "ShowRemainingEmmis".
 
@@ -63,7 +59,7 @@ struct UnkMinimapTunable_le91a28 {
 static_assert(__builtin_offsetof(UnkMinimapTunable_le91a28, flag) == 0xd63d68, "layout");
 static_assert(__builtin_offsetof(UnkMinimapTunable_le91a28, hidden_kinds) == 0xd642c8, "layout");
 
-static inline UnkSubId_7100fc4b34 SubId(UnkSetFlagDef_b0200& def, const CStrId& name) {
+static inline UnkSubId_7100fc4b34 SubId(UnkGameManagerNamedDef& def, const CStrId& name) {
     if (!def.name.str || !def.name.str[0])
         fn_7100ae9d7c(&def.name, &def, base::global::CStrId::Empty());
     return fn_71003327a4(&def.name, &name);
@@ -98,7 +94,8 @@ void fn_7100e91a28(UnkMinimapTunable_le91a28* self, bool refresh_doors) {
     CBlackboard* blackboard = &manager->field_0x968;
     CStrId section = fn_7100dfbda4(manager, self->field_0x110);
     if (!self->flag && self->scenario && self->scenario->ids.count) {
-        UnkSubId_7100fc4b34 key = SubId(g_unk_71727c9968, self->scenario->ids.data[0]);
+        UnkSubId_7100fc4b34 key =
+            SubId(reinterpret_cast<UnkGameManagerNamedDef&>(g_unk_71727c9968), self->scenario->ids.data[0]);
         if (CBlackboard::CSection* s = fn_7101047270(blackboard, section))
             fn_710006d11c(s, &key.id, &self->flag);
     }

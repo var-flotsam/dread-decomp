@@ -5,18 +5,14 @@
 #include "game/CBlackboard.h"
 #include "game/UnkGameBlackboard.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkGameManagerNamedDef.h"
 #include "game/UnkTU2566.h"
 #include "game/UnkSubId_7100fc4b34.h"
 #include "types.h"
 
 using base::global::CStrId;
 
-struct UnkNamedDef_b0199 : GameBBPropDef {
-    u64 field_0x8;
-    UnkQualifiedName name;
-};
-
-static inline UnkSubId_7100fc4b34 SubId(UnkNamedDef_b0199& def, const CStrId& name) {
+static inline UnkSubId_7100fc4b34 SubId(UnkGameManagerNamedDef& def, const CStrId& name) {
     if (!def.name.str || !def.name.str[0])
         fn_7100ae9d7c(&def.name, &def, base::global::CStrId::Empty());
     return fn_71003327a4(&def.name, &name);
@@ -35,7 +31,7 @@ bool fn_7100e9b7d4(void* /* self */, const CStrId* key) {
     if (fn_7101047208(blackboard, *key))
         return true;
     bool value = false;
-    UnkSubId_7100fc4b34 sub = SubId(g_unk_71727c9c78, *key);
+    UnkSubId_7100fc4b34 sub = SubId(reinterpret_cast<UnkGameManagerNamedDef&>(g_unk_71727c9c78), *key);
     bool found = GetFlag(blackboard, g_unk_71727cc990, sub, &value);
     return found && value;
 }

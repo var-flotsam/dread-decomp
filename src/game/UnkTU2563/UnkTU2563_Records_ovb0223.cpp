@@ -11,7 +11,6 @@
 #include "base/UnkFreedVectorPair.h"
 #include "base/UnkHashStream.h"
 #include "base/UnkNamedRegistry.h"
-#include "base/UnkStrIdPathPair.h"
 #include "base/global/CRntSmallDictionary.h"
 #include "base/global/CRntVector.h"
 #include "base/animation/CBlendSpaceResource.h"
@@ -31,6 +30,7 @@
 #include "game/UnkCentralUnitList.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkPart48.h"
+#include "game/UnkPathPairTemp_b45a1.h"
 #include "game/UnkTU25.h"
 #include "game/UnkTU110.h"
 #include "game/UnkTU2563.h"
@@ -635,13 +635,6 @@ UnkStrIdVecMap_b0223* fn_7100e5db10(UnkStrIdVecMap_b0223* self, const UnkStrIdVe
 
 
 using base::reflection::ReflectedObject;
-
-// The id and path pair built from a path, destroyed out of line.
-struct UnkPathPairTemp_b45a1 {
-    void* id;
-    void* path;
-    ~UnkPathPairTemp_b45a1() { fn_710008d8e8(reinterpret_cast<UnkStrIdPathPair*>(this)); }
-};
 
 // The file read into memory and two words the opener sets (+0x38 is zero after a good read).
 

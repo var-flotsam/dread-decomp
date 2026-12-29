@@ -7,6 +7,7 @@
 
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CStrId.h"
+#include "base/global/StringPool.h"
 #include "base/global/UnkTwoStepStrId.h"
 #include "game/CCameraBoundaryCtrl.h"
 #include "game/CCameraCtrl.h"
@@ -101,12 +102,6 @@ struct UnkSyncArg_b0129 {
     UnkSyncDef_b0129* def;  // 0x130
 };
 
-struct UnkSyncSettings_b0129 {
-    u8 pad_0x0[0x10];
-    u8 body[0x34];
-    s32 ref_count;  // 0x44
-};
-
 struct UnkSyncPlayer2_b0129 {
     u8 pad_0x0[0x38];
     Transform xform;  // 0x38
@@ -123,7 +118,7 @@ struct UnkSyncCamera_b0129 {
     f32 timer;  // 0x2d4
     f32 field_0x2d8;
     u8 pad_0x2dc[0x4];
-    UnkSyncSettings_b0129* settings;  // 0x2e0
+    base::global::StringPoolEntry* settings;  // 0x2e0
     bool finished;  // 0x2e8
     u8 pad_0x2e9[3];
     base::math::Vector3 field_0x2ec;
@@ -147,8 +142,8 @@ void fn_7100a20e00(UnkSyncCamera_b0129* self, UnkSyncArg_b0129* arg) {
         fn_7100df6c78(g_unk_7101d47310, 1.0f, 0.0f);
         UnkGameManager* m = g_unk_7101d47310;
         f32 a = self->field_0x2d8, b = self->timer;
-        ++self->settings->ref_count;
-        fn_7100df6d3c(m, self->settings->body, a, b);
+        ++self->settings->reads;
+        fn_7100df6d3c(m, &self->settings->string, a, b);
     }
     if (auto* player = reinterpret_cast<UnkSyncPlayer2_b0129*>(fn_7100dec788(g_unk_7101d47310))) {
         self->player_x = player->xform.m[0][3];

@@ -6,6 +6,7 @@
 #include "game/UnkSphere.h"
 #include "game/UnkTU0.h"
 #include "game/UnkTU308.h"
+#include "game/UnkWidgetMember.h"
 #include "game/UnkWidgetVtable.h"
 #include "types.h"
 
@@ -14,12 +15,7 @@ inline void* operator new(u64, void* p) { return p; }
 extern void* g_unk_7101a1f5e0[];
 
 struct UnkWidgetArg;
-struct UnkWidgetMember_710020694c {
-    u8 data[8];
-    UnkWidgetMember_710020694c() {}
-    UnkWidgetMember_710020694c(const UnkWidgetMember_710020694c&) {}
-};
-UnkWidgetMember_710020694c fn_7100151260(UnkWidgetArg* a);
+UnkWidgetMember fn_7100151260(UnkWidgetArg* a);
 
 struct UnkWidget_710020694c {
     void** vtable_0x0;
@@ -37,7 +33,7 @@ struct UnkWidget_710020694c {
     u8 pad_0xfe[2];
     u32 field_0x100;
     u8 pad_0x104[4];
-    UnkWidgetMember_710020694c member_0x108;
+    UnkWidgetMember member_0x108;
     u32 field_0x110;
     s32 field_0x114, field_0x118, field_0x11c, field_0x120, field_0x124;
     u8 field_0x128, field_0x129;
@@ -75,7 +71,7 @@ void fn_710020694c(UnkWidget_710020694c* self, UnkWidgetArg* a) {
     self->flag_0xfd = 1;
     self->field_0x100 = 0x600d600d;
     self->vtable_0x0 = g_unk_7101a1f5e0 + 2;
-    new (&self->member_0x108) UnkWidgetMember_710020694c(fn_7100151260(a));
+    new (&self->member_0x108) UnkWidgetMember(fn_7100151260(a));
     self->field_0x110 = 0x7f7fffff;
     self->field_0x114 = 0;
     self->field_0x118 = 0;

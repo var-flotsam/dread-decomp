@@ -5,17 +5,12 @@
 #include "base/global/CRntVector.h"
 #include "base/input/UnkRumbleManager.h"
 #include "base/math/UnkZeroVector3.h"
+#include "game/UnkHandle.h"
 #include "game/UnkTU2677.h"
 #include "types.h"
 
 using base::global::CFilePathStrId;
 using base::input::UnkRumbleManager;
-
-struct UnkHandleTarget;
-struct UnkHandle {
-    UnkHandleTarget* target;
-    u64 serial;
-};
 
 struct UnkRumbleWords_l07f820 {
     u32 x, y, z;

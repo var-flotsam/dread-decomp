@@ -3,29 +3,22 @@
 // render manager.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/CVector4D.h"
+#include "game/UnkEnvironmentFade.h"
 #include "game/UnkRenderManager.h"
 #include "types.h"
 
 using base::math::CVector4D;
 
-struct UnkEnvironmentFade;
-
 // The render manager's setters that take the two blended colours (generated, src/lifted/).
 char* fn_71002192b0(char* p0, char* p1);
 char* fn_71002192bc(char* p0, char* p1);
 
-// A float faded from `from` to `to`.
-struct UnkFadePair_lf9a560 {
-    f32 from;
-    f32 to;
-};
-
 // A colour fade; the fourth component is not blended.
 struct UnkFadeColour_lf9a560 {
-    UnkFadePair_lf9a560 r;
-    UnkFadePair_lf9a560 g;
-    UnkFadePair_lf9a560 b;
-    UnkFadePair_lf9a560 a;
+    UnkFadePair r;
+    UnkFadePair g;
+    UnkFadePair b;
+    UnkFadePair a;
 };
 
 struct UnkFadeLayout_lf9a560 {

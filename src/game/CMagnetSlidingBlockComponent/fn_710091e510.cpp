@@ -1,6 +1,7 @@
 // Destructor body: releases the two callback lists (each with a ref-counted owner), the pooled
 // arrays and string ids, resets the five embedded sub-objects, then runs the base destructor.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "base/RefCounted.h"
 #include "base/UnkStrIdTable.h"
 #include "game/CCentralUnitAIComponent.h"
 #include "game/CMagnetSlidingBlockComponent.h"
@@ -28,13 +29,6 @@ struct UnkCallback_91e510 {
     UnkCallbackOps_91e510* ops;
 };
 
-struct UnkRefCounted_91e510 {
-    virtual void vf0();
-    virtual void vf8();
-    virtual void Delete();
-    s32 ref_count;
-};
-
 extern void* g_unk_7101a82c00[];
 
 // A list of callbacks (0x40 bytes) whose derived type also holds a ref-counted owner.
@@ -46,11 +40,11 @@ struct UnkCallbackList {
     u8 pad_0x18[0x10];
     UnkAllocator* allocator;
     u8 pad_0x30[0x8];
-    UnkRefCounted_91e510* owner;
+    base::RefCounted* owner;
 
     void Destroy() {
         vtable = g_unk_7101a33fa0 + 2;
-        if (UnkRefCounted_91e510* p = owner) {
+        if (base::RefCounted* p = owner) {
             if (--p->ref_count == 0)
                 p->Delete();
         }

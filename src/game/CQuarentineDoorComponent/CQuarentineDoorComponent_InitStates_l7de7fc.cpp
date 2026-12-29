@@ -1,6 +1,7 @@
 // CQuarentineDoorComponent's unit: fn_71007de7fc registers the door's three states on its machine (+0xa0),
 // binds their three callbacks to the door, then asks the machine for state 2.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "base/StateMachine.h"
 #include "types.h"
 
 void fn_71007dfdfc();
@@ -16,11 +17,6 @@ void fn_71007dfe1c();
 struct UnkDoorMachine_l7de7fc;
 struct UnkDoorState_l7de7fc;
 
-struct UnkDoorDelegate_l7de7fc {
-    void* object;
-    void (*function)();
-};
-
 struct UnkDoorStateVtbl_l7de7fc {
     void* pad_0x0[2];
     void (*vf_0x10)(UnkDoorState_l7de7fc* self, u32 previous_id);  // entered
@@ -32,9 +28,9 @@ struct UnkDoorState_l7de7fc {
     UnkDoorMachine_l7de7fc* machine;
     u32 id;
     u8 pad_0x14[0x30 - 0x14];
-    UnkDoorDelegate_l7de7fc field_0x30;
-    UnkDoorDelegate_l7de7fc field_0x40;
-    UnkDoorDelegate_l7de7fc field_0x50;
+    base::StateCallback field_0x30;
+    base::StateCallback field_0x40;
+    base::StateCallback field_0x50;
     u8 pad_0x60[0x70 - 0x60];
 };
 static_assert(sizeof(UnkDoorState_l7de7fc) == 0x70, "layout");

@@ -4,6 +4,7 @@
 #include "base/math/CVector.h"
 #include "game/CCharacterMovement.h"
 #include "game/UnkBox2D.h"
+#include "game/UnkBox3.h"
 #include "game/UnkCollisionShape.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkMatrix44_7100078c9c.h"
@@ -12,20 +13,14 @@
 #include "game/logic/collision/CAABoxShape2D.h"
 #include "types.h"
 
-// A shape's bounds: its two corners.
-struct UnkShapeBounds_l976c94 {
-    base::math::CVector3D min;
-    base::math::CVector3D max;
-};
-
 // The shape queried: its +0x8 is its transform; slot 0x28 gives its bounds under a transform, slot
 // 0x30 scales it.
 struct UnkQueryShape_l976c94 {
     void** vtable;
     u8 field_0x8[1];
 
-    UnkShapeBounds_l976c94 GetBounds(const void* xf) {
-        return reinterpret_cast<UnkShapeBounds_l976c94 (*)(UnkQueryShape_l976c94*, const void*)>(
+    UnkBox3 GetBounds(const void* xf) {
+        return reinterpret_cast<UnkBox3 (*)(UnkQueryShape_l976c94*, const void*)>(
             vtable[0x28 / 8])(this, xf);
     }
     void Scale(f32 factor) {
@@ -64,7 +59,7 @@ bool fn_7100976c94(UnkGrappleTarget* target, const base::math::Vector3* pos, u32
         shape = owner ? owner->field_0x158 : nullptr;
     }
 
-    UnkShapeBounds_l976c94 bounds = shape->GetBounds(shape->field_0x8);
+    UnkBox3 bounds = shape->GetBounds(shape->field_0x8);
     UnkCollisionShape area;
     {
         UnkBox2D_l976c94 box;

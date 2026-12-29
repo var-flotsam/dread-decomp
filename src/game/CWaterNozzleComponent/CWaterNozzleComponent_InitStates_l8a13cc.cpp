@@ -1,6 +1,7 @@
 // CWaterNozzleComponent's unit (tools/tu_map.py): fn_71008a13cc sets up the component's state machine,
 // registering each of its four states once by id and binding its three callbacks to the component.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "base/StateMachine.h"
 #include "types.h"
 
 void fn_71008a2bc4();
@@ -18,19 +19,14 @@ void fn_71008a2c28();
 
 struct UnkNozzleMachine_l8a13cc;
 
-struct UnkNozzleDelegate_l8a13cc {
-    void* object;
-    void (*function)();
-};
-
 struct UnkNozzleState_l8a13cc {
     void** vtable;
     UnkNozzleMachine_l8a13cc* machine;
     u32 id;
     u8 pad_0x14[0x30 - 0x14];
-    UnkNozzleDelegate_l8a13cc field_0x30;
-    UnkNozzleDelegate_l8a13cc field_0x40;
-    UnkNozzleDelegate_l8a13cc field_0x50;
+    base::StateCallback field_0x30;
+    base::StateCallback field_0x40;
+    base::StateCallback field_0x50;
     u8 pad_0x60[0x70 - 0x60];
 };
 static_assert(sizeof(UnkNozzleState_l8a13cc) == 0x70, "layout");

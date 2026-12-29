@@ -1,18 +1,9 @@
 // Unit 98: per-frame update of the sound controller: applies pending sound settings, steps its two fades
 // (player volume and effect send), and stops the sound once faded out or played enough times.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "game/UnkEffect_b0184.h"
 #include "game/UnkTU2772.h"
 #include "types.h"
-
-class UnkSound98 {
-public:
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10();
-    virtual void vf_0x18();
-    virtual void vf_0x20();
-    virtual bool vf_0x28();  // ready to be driven
-};
 
 struct UnkAtkPlayerVolume98 {
     u8 pad_0x0[0xb0];
@@ -45,7 +36,7 @@ struct UnkFade98 {
 struct UnkSoundUpdate98 {
     UnkFade98 field_0x0;   // volume
     UnkFade98 field_0x14;  // effect send
-    UnkSound98** field_0x28;
+    UnkEffect_b0184** field_0x28;
     UnkAtkPlayerVolume98* field_0x30;
     UnkAtkPlayerVolume98* field_0x38;
     u8 pad_0x40[0x10];
@@ -89,7 +80,7 @@ void fn_71000f38bc(UnkSoundUpdate98* self, f32 dt, bool rising) {
         fn_710120e5b8(*self->field_0x28, 1.0f);
         self->field_0x77 = false;
     }
-    if (!self->field_0x28 || !*self->field_0x28 || !(*self->field_0x28)->vf_0x28())
+    if (!self->field_0x28 || !*self->field_0x28 || !(*self->field_0x28)->vf_0x28())  // not ready to be driven
         return;
     if (self->field_0x70) {
         if (*self->field_0x28)
@@ -120,14 +111,13 @@ void fn_71000f38bc(UnkSoundUpdate98* self, f32 dt, bool rising) {
     if (send.Fading()) {
         f32 value = send.Step(dt);
         if (*self->field_0x28) {
-            fn_710120e660(reinterpret_cast<UnkEffect_b0184*>(*self->field_0x28), value, 0);
+            fn_710120e660(*self->field_0x28, value, 0);
             if (*self->field_0x28) {
-                fn_710120e660(reinterpret_cast<UnkEffect_b0184*>(*self->field_0x28), 0.0f, 1);
+                fn_710120e660(*self->field_0x28, 0.0f, 1);
                 if (*self->field_0x28) {
-                    fn_710120e660(reinterpret_cast<UnkEffect_b0184*>(*self->field_0x28), 0.0f, 2);
+                    fn_710120e660(*self->field_0x28, 0.0f, 2);
                     if (*self->field_0x28)
-                        fn_710120e658(reinterpret_cast<UnkEffect_b0184*>(*self->field_0x28),
-                                      -self->field_0x14.current);
+                        fn_710120e658(*self->field_0x28, -self->field_0x14.current);
                 }
             }
         }

@@ -10,6 +10,8 @@
 #include "base/math/Vector3.h"
 #include "game/CCollisionMaterialCacheComponent.h"
 #include "game/CFXComponent.h"
+#include "game/UnkCreateOwner_l15439c.h"
+#include "game/UnkCreateScene_l15439c.h"
 #include "game/UnkModelManager.h"
 #include "game/UnkTU132.h"
 #include "game/UnkTU1428.h"
@@ -150,21 +152,9 @@ struct UnkGroups_l154738 {
     }
 };
 
-struct UnkCreateScene_l154738 {
-    u8 pad_0x0[0x50];
-    void* scene;  // 0x50
-};
-
-struct UnkCreateOwner_l154738 {
-    u8 pad_0x0[0x1b5];
-    bool blocked;  // 0x1b5
-    u8 pad_0x1b6[0x72];
-    UnkCreateScene_l154738* scene_holder;  // 0x228
-};
-
 struct UnkCreateComponent_l154738 {
     u8 pad_0x0[0x30];
-    UnkCreateOwner_l154738* owner;  // 0x30
+    UnkCreateOwner_l15439c* owner;  // 0x30
     u8 pad_0x38[0x8];
     u32 field_0x40;
     u8 pad_0x44[0x8];

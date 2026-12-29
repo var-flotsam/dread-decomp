@@ -12,6 +12,7 @@
 #include "game/UnkCollisionRecord.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkGameManagerIdTable.h"
+#include "game/UnkHitVec_l64b884.h"
 #include "game/UnkQueryBox.h"
 #include "game/UnkTU109.h"
 #include "game/UnkTU1119.h"
@@ -150,16 +151,11 @@ struct UnkContactList_l70419c {
 };
 #pragma pack(pop)
 
-struct UnkHitVec_l70419c {
-    f32 x, y, z;
-    UnkHitVec_l70419c(f32 x_, f32 y_, f32 z_) : x(x_), y(y_), z(z_) {}
-};
-
 struct UnkRayHit_l70419c {
     s32 id;
-    UnkHitVec_l70419c point;
-    UnkHitVec_l70419c field_0x10;
-    UnkHitVec_l70419c normal;
+    UnkHitVec_l64b884 point;
+    UnkHitVec_l64b884 field_0x10;
+    UnkHitVec_l64b884 normal;
     u32 field_0x28;
     u32 flags;
 
