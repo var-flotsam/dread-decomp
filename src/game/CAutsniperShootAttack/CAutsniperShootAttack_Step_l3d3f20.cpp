@@ -7,6 +7,7 @@
 #include "base/reflection/UnkReflCast.h"
 #include "game/CAnimationComponent.h"
 #include "game/UnkActor.h"
+#include "game/UnkAutsniperAI_l3d5c7c.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTU2553.h"
 #include "types.h"
@@ -46,11 +47,6 @@ struct UnkAutsniperAttack_l3d3f20 {
 };
 static_assert(__builtin_offsetof(UnkAutsniperAttack_l3d3f20, outside_timer) == 0xa0, "layout");
 
-// The CAutsniperAIComponent flag the shot clears.
-struct UnkAutsniperAI_l3d3f20 {
-    u8 pad_0x0[0x27248];
-    bool field_0x27248;
-};
 
 struct UnkAutsniperShootAttack_ovb0122;
 struct UnkAutsniperAim_l3d5f44;
@@ -130,7 +126,7 @@ void fn_71003d3f20(UnkAutsniperShootAttack_ovb0122* attack, f32 dt) {
             self->state = 6;
             auto* ai = reinterpret_cast<ReflectedObject*>(self->owner->field_0x240);
             auto* found = fn_710009d50c(ai->refl_GetDynamicClass(), fn_71003da2e0())
-                              ? reinterpret_cast<UnkAutsniperAI_l3d3f20*>(ai)
+                              ? static_cast<UnkAutsniperAI_l3d5c7c*>(ai)
                               : nullptr;
             found->field_0x27248 = false;
         }

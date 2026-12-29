@@ -6,11 +6,10 @@
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/UnkAttack.h"
+#include "game/UnkAutsniperAI_l3d5c7c.h"
 #include "game/UnkTimelineCalls.h"
 #include "game/UnkTimelineComponent.h"
 #include "types.h"
-
-using base::reflection::CClass;
 
 extern u8 g_unk_71016492c0;  // reached through the GOT (declared as in src/reflection_statics/statics_00.cpp)
 extern u8 g_unk_71016492d0;  // reached through the GOT (declared as in src/reflection_statics/statics_00.cpp)
@@ -22,10 +21,6 @@ void fn_71003d7b78(UnkAutsniperTimeline_b60a2* self);  // as CAutsniperShootAtta
 struct UnkSelf_71003d5a14;
 void fn_71003d5a14(UnkSelf_71003d5a14* self, bool force);  // as src/game/CAutsniperShootAttack/fn_71003d5a14.cpp defines it
 
-struct UnkAutsniperAIView_b61a2 {
-    virtual const CClass* vf_0x0();
-};
-
 void fn_71003d82c4(UnkAttackBase* self) {
     fn_71003609b8(self);
     auto* timeline = static_cast<UnkTimelineComponent*>(self->field_0x8->field_0x2e8);
@@ -36,9 +31,9 @@ void fn_71003d82c4(UnkAttackBase* self) {
         mask.id = base::global::timeline::AllLayers().bits;
         fn_7100a2cb7c(timeline, reinterpret_cast<const u64*>(&g_unk_71016492e8), &mask.id, false, -1.0f);
     }
-    auto* ai = static_cast<UnkAutsniperAIView_b61a2*>(self->field_0x8->field_0x240);
-    if (ai && fn_710009d50c(ai->vf_0x0(), fn_71003da2e0()))
-        reinterpret_cast<u8*>(ai)[0x27248] = 0;
+    auto* ai = static_cast<UnkAutsniperAI_l3d5c7c*>(self->field_0x8->field_0x240);
+    if (ai && fn_710009d50c(ai->refl_GetDynamicClass(), fn_71003da2e0()))
+        ai->field_0x27248 = false;
     fn_71003d7b78(reinterpret_cast<UnkAutsniperTimeline_b60a2*>(self));
     fn_71003d5a14(reinterpret_cast<UnkSelf_71003d5a14*>(self), true);
 }

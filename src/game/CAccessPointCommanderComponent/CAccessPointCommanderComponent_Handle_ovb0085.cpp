@@ -15,6 +15,7 @@
 #include "game/UnkGameManager.h"
 #include "game/UnkGfxFrameSource.h"
 #include "game/UnkGuiRoot.h"
+#include "game/UnkIngameMenu_ovb0168.h"
 #include "game/UnkTU0.h"
 #include "game/UnkTU2553.h"
 #include "game/UnkTU2577.h"
@@ -170,17 +171,17 @@ bool fn_7100a6a4bc(UnkAccessPointCommander_ovb0085* self, UnkAccessPointEvent_ov
         asm("" ::: "memory");
         auto* component = static_cast<UnkAccessPointComponent_ovb0085*>(fn_71004067a4(c->field_0x10));
         if (component && component->target && fn_71010692a0(component->target, true)) {
-            u8* gui = reinterpret_cast<u8*>(fn_7100deab70(g_unk_7101d47310, CRntString("INGAME")));
+            auto* gui = reinterpret_cast<UnkIngameMenu_ovb0168*>(fn_7100deab70(g_unk_7101d47310, CRntString("INGAME")));
             if (gui) {
                 void** slot = &self->second.registration;
-                void* registration = gui + 0x1d0;
+                void* registration = gui->field_0x1d0;
                 if (*slot) {
                     fn_7100a6b0f0(*slot, slot);
                     *slot = nullptr;
                 }
                 *slot = registration;
                 fn_7100a6b280(registration, slot);
-                fn_710002fd10(reinterpret_cast<UnkGuiKeyList*>(gui + 0x108), &g_unk_717274eab8);
+                fn_710002fd10(reinterpret_cast<UnkGuiKeyList*>(gui->field_0x108), &g_unk_717274eab8);
             }
         }
     }

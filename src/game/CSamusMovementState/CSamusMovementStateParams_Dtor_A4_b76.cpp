@@ -7,18 +7,13 @@
 #include "base/reflection/UnkReflCast.h"
 #include "game/CAbilityGhostAura.h"
 #include "game/CSamusMovementState/CParams.h"
+#include "game/CSamusMovementState/UnkSamusParams_l9b06dc.h"
 #include "game_s2/WeakHandle.h"
 #include "types.h"
 
 extern void* g_unk_7101a879b8[];
 
 struct UnkSamusParamsMember_A4_b76;
-
-struct UnkSamusParams_A4_b76 {
-    u8 pad_0x0[0x18];
-    base::reflection::UnkReflValue field_0x18;
-};
-static_assert(__builtin_offsetof(UnkSamusParams_A4_b76, field_0x18) == 0x18, "layout");
 
 void fn_71009b08c8(UnkSamusParamsMember_A4_b76* self);
 
@@ -41,12 +36,15 @@ struct UnkSamusParamsLink_A4_b76 {
 };
 
 struct UnkSamusParamsMember48_A4_b76 {
-    static void Release(char* self) { fn_71009b08c8(reinterpret_cast<UnkSamusParamsMember_A4_b76*>(self + 0x48)); }
+    static void Release(char* self) {
+        fn_71009b08c8(reinterpret_cast<UnkSamusParamsMember_A4_b76*>(
+            reinterpret_cast<UnkSamusParams_l9b06dc*>(self)->arrays));
+    }
 };
 
 struct UnkSamusParamsValue_A4_b76 {
     static void Release(char* self) {
-        fn_71000a1c60(&reinterpret_cast<UnkSamusParams_A4_b76*>(self)->field_0x18);
+        fn_71000a1c60(&reinterpret_cast<UnkSamusParams_l9b06dc*>(self)->value);
     }
 };
 
