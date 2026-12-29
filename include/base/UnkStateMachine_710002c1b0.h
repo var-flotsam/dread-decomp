@@ -1,6 +1,6 @@
 #pragma once
 
-// UnkStateMachine_710002c1b0: one definition for the 2 sources that each wrote it out.
+// UnkStateMachine_710002c1b0: one definition for the sources that each wrote it out.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 
