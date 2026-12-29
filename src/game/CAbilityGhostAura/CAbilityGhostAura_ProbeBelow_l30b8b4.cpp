@@ -100,7 +100,8 @@ bool fn_710030b8b4(UnkSelf_710030c0c0* self, void* a2, void* zero) {
               base::math::Vector3(0.0f, -1.0f, 0.0f))) {
         if (hit.object.ptr && hit.object.ptr->field_0x10) {
             u64 out = 0;
-            blocked = !fn_71010d9638(movement, reinterpret_cast<UnkHitInfo_b152*>(&hit), &out);
+            blocked = !fn_71010d9638(reinterpret_cast<UnkMove_b152*>(movement),
+                                     reinterpret_cast<UnkHitInfo_b152*>(&hit), &out);
         }
     }
     return blocked;
