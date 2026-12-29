@@ -38,18 +38,14 @@ static inline void CopyWords(UnkVec2Result& to, const UnkVec2Result& from) {
     reinterpret_cast<a_u32&>(to.y) = reinterpret_cast<const a_u32&>(from.y);
 }
 
-// The path the AI follows (+0x68): a 2D polygon (src/base/spatial/UnkPolygon2D.cpp).
-struct UnkAIPath_l1074c0 {
-    UnkPolygonVertex* vertices;
-    u32 count;
-    u8 pad_0xc[0x20];
-    u8 closed;  // 0x2c
-
-    u32 EdgeCount() const { return count - (!closed & (count != 0)); }
-    // The end of edge `i`: the next vertex, or the first one after the last.
-    const CVector2D& EdgeEnd(u32 i) const { return count - 1 == i ? vertices[0].pos : vertices[i + 1].pos; }
-    UnkSegment2D Edge(u32 i) const { return UnkSegment2D(vertices[i].pos, EdgeEnd(i)); }
-};
+static inline u32 EdgeCount(const UnkPolygon2D& path) { return path.count - (!path.closed & (path.count != 0)); }
+// The end of edge `i`: the next vertex, or the first one after the last.
+static inline const CVector2D& EdgeEnd(const UnkPolygon2D& path, u32 i) {
+    return path.count - 1 == i ? path.vertices[0].pos : path.vertices[i + 1].pos;
+}
+static inline UnkSegment2D Edge(const UnkPolygon2D& path, u32 i) {
+    return UnkSegment2D(path.vertices[i].pos, EdgeEnd(path, i));
+}
 
 struct UnkMovementVtable_l1074c0 {
     void* unk_0x0[0x42];
@@ -79,21 +75,21 @@ struct UnkPathAI_l1074c0 {
     u8 pad_0x38[0x7];
     bool active;  // 0x3f
     u8 pad_0x40[0x28];
-    UnkAIPath_l1074c0 path;  // 0x68
+    UnkPolygon2D path;  // 0x68: the path the AI follows
 };
 
 f32 fn_7101107958(UnkPathAI_l1074c0* self, bool side, const CVector2D* pos, const CVector2D* closest, s32 edge,
                   s32 closest_edge, f32 t, f32 closest_t);
 
 f32 fn_71011074c0(UnkPathAI_l1074c0* self, const CVector2D* point, bool one_side, bool force) {
-    if ((!self->active && !force) || !self->owner->movement || self->path.EdgeCount() == 0)
+    if ((!self->active && !force) || !self->owner->movement || EdgeCount(self->path) == 0)
         return FLT_MAX;
 
     s32 point_edge = -1;
     f32 point_t = 0.0f;
     CVector2D closest = {0.0f, 0.0f};
     f32 distance = 0.0f;
-    fn_7100117f98(reinterpret_cast<const UnkPolygon2D*>(&self->path), point, &point_edge, &point_t, &closest,
+    fn_7100117f98(&self->path, point, &point_edge, &point_t, &closest,
                   &distance, false, UnkPointFilter(), UnkEdgeVisitor());
 
     s32 edge = 0;
@@ -123,10 +119,10 @@ f32 fn_71011074c0(UnkPathAI_l1074c0* self, const CVector2D* point, bool one_side
             dir.x /= len;
             dir.y /= len;
         }
-        UnkSegment2D seg = self->path.Edge(edge);
+        UnkSegment2D seg = Edge(self->path, edge);
         UnkVec2Result normal = fn_7100125e78(&seg);
         f32 facing = dir.x * normal.x + dir.y * normal.y;
-        fn_7100125b44(&seg, AddressOf(self->path.Edge(other_edge)));
+        fn_7100125b44(&seg, AddressOf(Edge(self->path, other_edge)));
         CopyWords(normal, fn_7100125e78(&seg));
         if (fabsf(dir.x * normal.x + dir.y * normal.y) < fabsf(facing)) {
             edge = other_edge;

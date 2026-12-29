@@ -11,6 +11,7 @@
 #include "game/CBlackboard.h"
 #include "game/CCharClassEventPropComponent.h"
 #include "game/CScenario.h"
+#include "game/UnkActorActiveState.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTUProperty.h"
 #include "types.h"
@@ -32,18 +33,10 @@ static inline void SetSectionBool(CBlackboard* blackboard, const CStrId& section
     }
 }
 
-struct UnkEventPropOwner_b48 {
-    u8 pad_0x0[0x1a8];
-    void* object;
-    bool needs_object;
-    u8 pad_0x1b1[3];
-    bool ready;
-};
-
 struct UnkEventProp_b48 {
     void** vtable;
     u8 pad_0x8[0x28];
-    UnkEventPropOwner_b48* owner;
+    UnkActorActiveState* owner;
     u8 pad_0x38[0x18];
     UnkUsableValue_b48* values;
     u64* keys;
@@ -81,8 +74,8 @@ void fn_71007dc328(UnkEventProp_b48* self) {
     CStrId section_id = fn_71011a2fbc(manager->field_0x608);
     bool value;
     self->StoreTrue(blackboard, section_id, g_unk_717271ebc0, &value);
-    UnkEventPropOwner_b48* owner = self->owner;
-    if (owner && owner->ready && (!owner->needs_object || owner->object))
+    UnkActorActiveState* owner = self->owner;
+    if (owner && owner->field_0x1b4 && (!owner->field_0x1b0 || owner->field_0x1a8))
         self->vf_0x170();
 }
 

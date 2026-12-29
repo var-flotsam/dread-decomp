@@ -3,7 +3,7 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
-#include "base/StateMachine.h"
+#include "base/UnkCallbackStateFields.h"
 #include "base/UnkCountedArray.h"
 #include "base/global/CRntVector.h"
 #include "game/CMissileMovement.h"
@@ -23,9 +23,6 @@ void fn_7100ab9218(UnkLockOnMissileMovement* self);
 void fn_7100ab929c(char* p0);
 void fn_7100ab9348();
 
-struct UnkLockOnMachine_lab6308;
-struct UnkLockOnState_lab6308;
-
 struct UnkLockOnStateCalls_lab6308 {
     virtual void vf_0x0();
     virtual void vf_0x8();
@@ -38,34 +35,18 @@ struct UnkLockOnMachineCalls_lab6308 {
     virtual void vf_0x8();
     virtual void vf_0x10();
     virtual void vf_0x18();
-    virtual void OnEntered(UnkLockOnState_lab6308* previous, UnkLockOnState_lab6308* next);
-    virtual void OnLeaving(UnkLockOnState_lab6308* current, UnkLockOnState_lab6308* next);
+    virtual void OnEntered(UnkCallbackStateFields* previous, UnkCallbackStateFields* next);
+    virtual void OnLeaving(UnkCallbackStateFields* current, UnkCallbackStateFields* next);
 };
-
-struct UnkLockOnState_lab6308 {
-    void* vtable;
-    UnkLockOnMachine_lab6308* machine;
-    u32 id;
-    u64 field_0x18;
-    u64 field_0x20;
-    u32 field_0x28;
-    u32 field_0x2c;
-    base::StateCallback field_0x30;
-    base::StateCallback field_0x40;
-    base::StateCallback field_0x50;
-    u64 field_0x60;
-    u64 field_0x68;
-};
-static_assert(sizeof(UnkLockOnState_lab6308) == 0x70, "layout");
 
 struct UnkLockOnMachine_lab6308 {
     static const u32 kNoState = 0x7fffffff;
 
     void* vtable;
     void* owner;
-    UnkLockOnState_lab6308* current;
-    UnkLockOnState_lab6308* previous;
-    base::UnkCountedArray<UnkLockOnState_lab6308*, 0x10> states;  // 0x20
+    UnkCallbackStateFields* current;
+    UnkCallbackStateFields* previous;
+    base::UnkCountedArray<UnkCallbackStateFields*, 0x10> states;  // 0x20
     u32 pending;       // 0xa4
     bool changing;      // 0xa8
     bool field_0xa9;
@@ -82,13 +63,13 @@ struct UnkLockOnMachine_lab6308 {
     }
 
     // Registers `state` unless one with its id is registered already.
-    void Add(UnkLockOnState_lab6308* state) {
-        UnkLockOnState_lab6308** begin = states.begin();
-        UnkLockOnState_lab6308** end = states.end();
-        for (UnkLockOnState_lab6308** p = begin; p != end; ++p)
+    void Add(UnkCallbackStateFields* state) {
+        UnkCallbackStateFields** begin = states.begin();
+        UnkCallbackStateFields** end = states.end();
+        for (UnkCallbackStateFields** p = begin; p != end; ++p)
             if ((*p)->id == state->id)
                 return;
-        state->machine = this;
+        state->owner = this;
         *end = state;
         ++states.count;
     }
@@ -97,7 +78,7 @@ struct UnkLockOnMachine_lab6308 {
     void ChangeState(u32 id) {
         if (current && current->id == id)
             return;
-        UnkLockOnState_lab6308* next = FindStateById(states.begin(), states.count, id);
+        UnkCallbackStateFields* next = FindStateById(states.begin(), states.count, id);
         if (!next)
             return;
         if (current) {
@@ -144,7 +125,7 @@ struct UnkLockOnMissile_lab6308 {
     base::math::Vector3 field_0x644;
     base::math::Vector3 field_0x650;
     u8 pad_0x65c[0x680 - 0x65c];
-    UnkLockOnState_lab6308 states[2];  // 0x680
+    UnkCallbackStateFields states[2];  // 0x680
     UnkLockOnMachine_lab6308 machine;  // 0x760
     UnkLockOnTarget_lab6308 field_0x810;
     u8 pad_0x828[0x830 - 0x828];
@@ -166,14 +147,14 @@ static inline void SetZero(base::math::Vector3& v) {
     v.z = 0.0f;
 }
 
-static inline void InitState(UnkLockOnState_lab6308* state, u32 id) {
-    state->machine = nullptr;
+static inline void InitState(UnkCallbackStateFields* state, u32 id) {
+    state->owner = nullptr;
     state->id = id;
     state->field_0x18 = 0;
     state->field_0x20 = 0;
     state->field_0x28 = 2;
     state->field_0x2c = 1;
-    state->vtable = g_unk_7101a95ed0 + 0x10;
+    state->vtable = reinterpret_cast<void**>(g_unk_7101a95ed0 + 0x10);
     state->field_0x30 = {nullptr, nullptr};
     state->field_0x40 = {nullptr, nullptr};
     state->field_0x50 = {nullptr, nullptr};
@@ -181,7 +162,7 @@ static inline void InitState(UnkLockOnState_lab6308* state, u32 id) {
     state->field_0x68 = 0;
 }
 
-static inline void Bind(UnkLockOnMissile_lab6308* self, UnkLockOnState_lab6308* state, void (*a)(), void (*b)(),
+static inline void Bind(UnkLockOnMissile_lab6308* self, UnkCallbackStateFields* state, void (*a)(), void (*b)(),
                         void (*c)()) {
     state->field_0x30 = {self, a};
     state->field_0x50 = {self, b};

@@ -5,13 +5,11 @@
 #include "base/reflection/CClass.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
-#include "game/UnkPtrListNode.h"
 #include "game/UnkTU811.h"
 #include "game/behaviortree/CEmmySearchingAction.h"
 #include "game/behaviortree/UnkPathStepNode.h"
+#include "game/behaviortree/UnkPtrList_7101a47fd0.h"
 #include "types.h"
-
-extern char g_unk_7101a47fd0[];
 
 struct UnkRecord_b257g;
 struct UnkChild_b257g;
@@ -94,30 +92,6 @@ struct UnkPath_l51b290 {
     }
 };
 
-struct UnkTempList_l51b290 {
-    void* vtable;
-    u32 count;
-    UnkPtrListNode* head;
-    UnkPtrListNode* tail;
-    base::IAllocator* allocator;
-    u32 tag;
-
-    UnkTempList_l51b290()
-        : vtable(g_unk_7101a47fd0 + 0x10), count(0), head(nullptr), tail(nullptr),
-          allocator(GetDefaultAllocator()), tag(0x13) {}
-    ~UnkTempList_l51b290() {
-        vtable = g_unk_7101a47fd0 + 0x10;
-        if (UnkPtrListNode* node = head) {
-            base::IAllocator* freer = allocator;
-            do {
-                UnkPtrListNode* next = node->next;
-                freer->Free(node);
-                node = next;
-            } while (node);
-        }
-    }
-};
-
 struct UnkEmmySearchingAction_l51b290 {
     u8 pad_0x0[0x18];
     UnkEmmyActor_l51b290* actor;  // 0x18
@@ -145,7 +119,7 @@ void fn_710051b290(UnkEmmySearchingAction_l51b290* self, u32 index,
 
     self->field_0x12af0 = false;
     UnkPathStep_l51b290 step = *self->path.At(index);
-    UnkTempList_l51b290 list;
+    UnkPtrList_7101a47fd0 list;
     u32 dropped = self->path.count - index - 1;
     for (u32 i = 0; i < dropped; ++i)
         self->path.RemoveAt(self->path.count - 1);

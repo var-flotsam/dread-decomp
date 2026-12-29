@@ -1,15 +1,17 @@
 // CInputComponent (tools/tu_map.py unit 1326): the constructor. Builds the component base, the input map,
-// the "TEMP_INPUT" listener, the "TEMP_PAD_OBS" table, the action list and the three link arrays, then
+// the "TEMP_INPUT" listener, the "TEMP_PAD_OBS" array, the action list and the three link arrays, then
 // resets the input state.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/UnkNamedRegistry.h"
+#include "base/UnkVtableList.h"
 #include "base/global/CRntVector.h"
 #include "game/CAbilityEnergyWave.h"
 #include "game/CAbilityLayout.h"
 #include "game/CComponent.h"
 #include "game/CInputComponent.h"
+#include "game/UnkNamedArray_7101a7a710.h"
 #include "game/UnkTU39.h"
 #include "types.h"
 
@@ -26,22 +28,6 @@ struct UnkInputAction_l8715e8 {
 struct UnkInputActionNode_l8715e8 {
     UnkInputAction_l8715e8* action;
     UnkInputActionNode_l8715e8* next;
-};
-
-struct UnkInputActionList_l8715e8 {
-    void* vtable;
-    u32 count;                          // 0x8
-    UnkInputActionNode_l8715e8* head;   // 0x10
-    UnkInputActionNode_l8715e8* tail;   // 0x18
-    base::IAllocator* allocator;        // 0x20
-    u32 flags;                          // 0x28
-};
-
-struct UnkInputTable_l8715e8 {
-    void** vtable;
-    base::UnkNamedEntry name;  // 0x8
-    u64 capacity;              // 0x38
-    void* entries;             // 0x40
 };
 
 // Five button flags, cleared together.
@@ -67,8 +53,8 @@ struct UnkInputComponent_l8715e8 {
     f32 field_0xa08;
     f32 field_0xa0c;
     UnkAbilityInputListener listener;   // 0xa10
-    UnkInputTable_l8715e8 table;        // 0xa58
-    UnkInputActionList_l8715e8 actions; // 0xaa0
+    UnkNamedArray_7101a7a710 table;     // 0xa58
+    base::UnkVtableList<UnkInputActionNode_l8715e8> actions;  // 0xaa0
     u8 field_0xad0[0x34];
     UnkInputButtons_l8715e8 buttons;    // 0xb04
     u8 pad_0xb09[7];

@@ -11,11 +11,6 @@
 using base::global::CFilePathStrId;
 using base::global::CRntVector;
 
-struct UnkPathEntry_lc8cdf4 {
-    CFilePathStrId path;
-    u64 value;
-};
-
 struct UnkRecord_lc8cdf4 {
     u32 field_0x0;
     UnkTakenStrId field_0x8;
@@ -33,7 +28,7 @@ struct UnkRecord_lc8cdf4 {
     CRntVector<UnkTake_lc8c338> takes;  // 0x68
     CRntVector<UnkShot_lc8c338> shots;  // 0x90
     CRntVector<CFilePathStrId> paths;  // 0xb8
-    CRntVector<UnkPathEntry_lc8cdf4> entries;  // 0xe0
+    CRntVector<UnkPathEntry_lc8c338> entries;  // 0xe0
     u32 field_0x108;
 
     UnkRecord_lc8cdf4& operator=(UnkRecord_lc8cdf4&& other) asm("fn_7100c8cdf4");  // fn_7100c8cdf4

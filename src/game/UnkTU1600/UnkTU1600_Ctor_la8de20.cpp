@@ -9,6 +9,7 @@
 #include "game/CCentralUnitAIComponent.h"
 #include "game/CUsableComponent.h"
 #include "game/UnkIdPair_7100a8e07c.h"
+#include "game/UnkListener_7101a22d48.h"
 #include "game/UnkTU1600.h"
 #include "game/UnkTU341.h"
 #include "types.h"
@@ -23,21 +24,12 @@ struct UnkUsableCallbacks_la8de20 {
     u64 field_0x38;
 };
 
-struct UnkUsableListener_la8de20 {
-    void** vtable;
-    u64 field_0x8;
-    u64 field_0x10;
-    u64 field_0x18;
-
-    UnkUsableListener_la8de20() : vtable(g_unk_7101a22d48 + 2), field_0x8(0), field_0x10(0), field_0x18(0) {}
-};
-
 struct UnkUsable_la8de20 {
     void** vtable;
     u8 pad_0x8[0x540 - 0x8];
     StringPoolEntry* ids[3];  // 0x540
     UnkIdPair_7100a8e07c pair;  // 0x558
-    UnkUsableListener_la8de20 listener;  // 0x568
+    UnkListener_7101a22d48 listener;  // 0x568
     u8 pad_0x588[0x8];
     UnkUsableCallbacks_la8de20 callbacks;  // 0x590
 };
@@ -50,6 +42,13 @@ static inline void MakeEmpty(StringPoolEntry** id) {
     *id = &g_string_pool->empty;
 }
 
+static inline void Init(UnkListener_7101a22d48& listener) {
+    listener.vtable = g_unk_7101a22d48 + 2;
+    listener.field_0x8 = 0;
+    listener.field_0x10 = 0;
+    listener.field_0x18 = 0;
+}
+
 void fn_7100a8de20(UnkUsable_la8de20* self) {
     fn_7100a9e244(self);
     self->vtable = g_unk_7101a92b00 + 2;
@@ -58,7 +57,7 @@ void fn_7100a8de20(UnkUsable_la8de20* self) {
     MakeEmpty(&self->ids[2]);
     fn_7100a8e07c(&self->pair);
 
-    new (&self->listener) UnkUsableListener_la8de20;
+    Init(self->listener);
 
     UnkUsableCallbacks_la8de20& callbacks = self->callbacks;
     callbacks.vtable = g_unk_7101a20998 + 2;

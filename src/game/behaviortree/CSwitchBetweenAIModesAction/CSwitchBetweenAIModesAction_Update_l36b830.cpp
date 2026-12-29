@@ -11,8 +11,8 @@
 #include "game/UnkActionSend.h"
 #include "game/UnkActor.h"
 #include "game/UnkAnimationComponent.h"
+#include "game/UnkParams_7101a24b80.h"
 #include "game/behaviortree/CSwitchBetweenAIModesAction.h"
-#include "game/behaviortree/UnkOpt_l5a5b98.h"
 #include "game/nn/time.h"
 #include "game_s2/UnkParams.h"
 #include "types.h"
@@ -90,28 +90,18 @@ struct UnkTurnQuery_l36b830 {
     }
 };
 
-// The block the owner's movement takes (vtable g_unk_7101a24b80): the direction to look.
-struct UnkViewQuery_l36b830 {
-    void** vtable;
-    UnkOpt_l5a5b98<u32> field_0x8;
-    UnkOpt_l5a5b98<f32> field_0x10;
-    UnkOpt_l5a5b98<CVector3D> dir;  // 0x18
-    UnkOpt_l5a5b98<CVector3D> field_0x28;
-    u32 kind;  // 0x38
-
-    void Set(const CVector3D& way) {
-        vtable = g_unk_7101a24b80 + 2;
-        field_0x8.has = false;
-        field_0x10.has = false;
-        kind = 0;
-        field_0x28.value.x = 0.0f;
-        field_0x28.value.y = 0.0f;
-        field_0x28.value.z = 0.0f;
-        field_0x28.has = false;
-        dir.value = way;
-        dir.has = true;
-    }
-};
+static inline void Set(UnkParams_7101a24b80& query, const CVector3D& way) {
+    query.vtable = g_unk_7101a24b80 + 2;
+    query.field_0x8.has = false;
+    query.field_0x10.has = false;
+    query.kind = 0;
+    query.field_0x28.value.x = 0.0f;
+    query.field_0x28.value.y = 0.0f;
+    query.field_0x28.value.z = 0.0f;
+    query.field_0x28.has = false;
+    query.field_0x18.value = way;
+    query.field_0x18.has = true;
+}
 
 inline CVector3D Position_l36b830(const UnkActor* actor) {
     return CVector3D{actor->field_0x44, actor->field_0x54, actor->field_0x64};
@@ -171,8 +161,9 @@ u32 fn_710036b830(UnkSwitchModes_l36b830* self) {
                     fn_71006f4b0c(navigation, &query, 1);
                 }
                 if (movement) {
-                    UnkViewQuery_l36b830 query;
-                    query.Set(way);
+                    // The block the owner's movement takes (vtable g_unk_7101a24b80): the direction to look.
+                    UnkParams_7101a24b80 query;
+                    Set(query, way);
                     fn_71010c7e6c(static_cast<UnkEffectSink*>(movement), &query, 0);
                 }
             }

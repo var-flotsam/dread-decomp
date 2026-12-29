@@ -9,6 +9,7 @@
 #include "base/math/CVector.h"
 #include "base/math/CVector4D.h"
 #include "base/math/UnkZeroVector3.h"
+#include "game/UnkFade1D.h"
 #include "game/UnkVec3_b42.h"
 #include "types.h"
 
@@ -108,18 +109,10 @@ void fn_71008e6004(UnkLightingLight2* light, void* new_color, f32 duration) {
 // src/game/CCharClassLightingComponent/CCharClassLightingComponent_b36.cpp does.
 struct UnkLightingLight3;
 
-struct UnkFade1D_b42 {
-    f32 current;
-    f32 start;
-    f32 target;
-    f32 duration;
-    f32 elapsed;
-};
-
 struct UnkLightScalar_b42 {
     void** vtable;
     u8 pad_0x8[0x104];
-    UnkFade1D_b42 fade;  // 0x10c
+    UnkFade1D fade;  // 0x10c
 };
 
 void fn_71008e61f4(UnkLightingLight3* light, f32 a, f32 b) {

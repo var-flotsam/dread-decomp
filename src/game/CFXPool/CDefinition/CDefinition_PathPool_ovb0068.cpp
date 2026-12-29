@@ -12,6 +12,7 @@
 #include "base/global/CFilePathStrId.h"
 #include "game/CFXPool/CDefinition.h"
 #include "game/CPlasmaBeamGun.h"
+#include "game/UnkFXPathEntry_b0068.h"
 #include "game/UnkFxObjectPool.h"
 #include "game/UnkTU2200.h"
 #include "types.h"
@@ -20,12 +21,6 @@ using base::global::CFilePathStrId;
 
 struct UnkBeginIdArrayOwner;
 struct UnkFxPooledObject;
-
-// A file-path id paired with a word.
-struct UnkFXPathEntry_b0068 {
-    CFilePathStrId path;
-    u64 field_0x8;
-};
 
 // Move-assignment of an entry.
 UnkFXPathEntry_b0068* fn_71010504d4(UnkFXPathEntry_b0068* self, UnkFXPathEntry_b0068* other) {

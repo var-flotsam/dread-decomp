@@ -67,7 +67,7 @@ struct UnkProbeRef_l12b0c0 {
     }
 };
 
-// The collision hit fn_7100977e50 fills in (0x48 bytes, UnkCollisionHit of src/game/CCharacterMovement.cpp).
+// The collision hit fn_7100977e50 fills in (0x48 bytes, UnkCollisionHit_ovb0198u).
 struct UnkProbeHit_l12b0c0 {
     UnkProbeRef_l12b0c0 object;
     UnkProbeRef_l12b0c0 field_0x8;

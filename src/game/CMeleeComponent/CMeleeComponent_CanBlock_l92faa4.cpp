@@ -12,6 +12,7 @@
 #include "game/CMeleeComponent.h"
 #include "game/UnkActor.h"
 #include "game/UnkAnimationComponent.h"
+#include "game/UnkStrPieceList_0x88.h"
 #include "game/UnkTU57.h"
 #include "reflected/CCharClassAttackFailActionTrack.h"
 #include "types.h"
@@ -51,28 +52,6 @@ static inline const UnkTuning_l92faa4& Tuning() {
     return reinterpret_cast<const UnkTuning_l92faa4&>(g_tunable_ability_component);
 }
 
-// A piece of the split string: a string with inline storage, and the next piece.
-struct UnkPiece_l92faa4 {
-    u8 text[0x88];
-    UnkPiece_l92faa4* next;
-};
-
-// The list the pieces are collected in, over a block pool.
-struct UnkPieceList_l92faa4 {
-    char* vtable;
-    u32 count;
-    UnkPiece_l92faa4* head;
-    UnkPiece_l92faa4* tail;
-    base::IAllocator* allocator;
-    u32 flags;
-    char* pool_vtable;  // 0x30
-    base::IAllocator* pool_parent;
-    BlockFreeList blocks;  // 0x40
-    u32 field_0x68;
-    bool field_0x6c;
-};
-static_assert(__builtin_offsetof(UnkPieceList_l92faa4, blocks) == 0x40, "UnkPieceList_l92faa4 placeholder layout");
-
 // The track the query found, as the attack-fail track it asked for.
 inline CCharClassAttackFailActionTrack* Track(const UnkTrackQuery& query) {
     return static_cast<CCharClassAttackFailActionTrack*>(query.result);
@@ -111,7 +90,7 @@ bool fn_710092faa4(UnkMeleeBlocker_l92faa4* self, UnkActor* actor, void* object)
                 UnkCollisionContainer* collision;
                 if (object && (collision = actor->field_0x2a0)) {
                     CStrId* id = fn_7100864018(collision, object);
-                    UnkPieceList_l92faa4 list;
+                    UnkStrPieceList_0x88 list;
                     list.count = 0;
                     list.head = nullptr;
                     list.tail = nullptr;
@@ -126,7 +105,7 @@ bool fn_710092faa4(UnkMeleeBlocker_l92faa4* self, UnkActor* actor, void* object)
                     UnkTokenList_0x70* tokens = reinterpret_cast<UnkTokenList_0x70*>(&list);
                     fn_71009319dc(base::reflection::refl_RntStringOf(Track(query)->sCollider).data, ",", tokens);
                     bool found = false;
-                    for (UnkPiece_l92faa4* piece = list.head; piece; piece = piece->next) {
+                    for (UnkStrPiece_0x88* piece = list.head; piece; piece = piece->next) {
                         if (fn_710007f120(reinterpret_cast<const UnkCompared_0x30*>(&base::reflection::refl_RntStringOf(*id)),
                                           reinterpret_cast<const UnkCompared_0x30*>(piece))) {
                             found = true;

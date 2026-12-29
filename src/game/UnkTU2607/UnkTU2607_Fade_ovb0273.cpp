@@ -11,6 +11,7 @@
 #include "base/math/CVector.h"
 #include "base/math/CVectorOps.h"
 #include "base/reflection.h"
+#include "game/UnkFadeChannel.h"
 #include "game/UnkFadeColor.h"
 #include "game/UnkRenderManager.h"
 #include "game/UnkTU0.h"
@@ -25,18 +26,11 @@ using base::math::UnkVector4D;
 
 struct UnkEnvironmentFade;
 
-// A colour channel: the value now, where it starts and where it goes.
-struct UnkEnvFadeColorChannel {
-    UnkVector4D now;
-    UnkVector4D from;
-    UnkVector4D to;
-};
-
 constexpr u32 kFadeChannels = 29;
 
 struct UnkFadeLayout_ovb0273 {
     u8 pad_0x0[0x54];
-    UnkEnvFadeColorChannel c3;  // 0x54
+    UnkFadeVectorChannel c3;  // 0x54
     UnkVector4D from4;          // 0x84
     UnkVector4D to4;            // 0x94
     u8 pad_0xa4[0x40];
@@ -47,9 +41,9 @@ struct UnkFadeLayout_ovb0273 {
     CVector2D to9;    // 0x174
     u8 pad_0x17c[0x54];
     u8 pad_0x1d0[0x4];
-    UnkEnvFadeColorChannel c13;  // 0x1d4
+    UnkFadeVectorChannel c13;  // 0x1d4
     u8 pad_0x204[0x3c];
-    UnkEnvFadeColorChannel c18;  // 0x240
+    UnkFadeVectorChannel c18;  // 0x240
     bool flag_0x270;
     u8 pad_0x271[0xd7];
     f32 progress[kFadeChannels];  // 0x348

@@ -2,7 +2,7 @@
 // sets up the grab's state machine and its thirteen states, the listener and the defaults, then creates the two
 // effects, hidden and with their first two parts switched off.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
-#include "base/StateMachine.h"
+#include "base/UnkCallbackStateFields.h"
 #include "base/global/CStrId.h"
 #include "base/math/CVector.h"
 #include "game/CAbilityGhostAura.h"
@@ -20,31 +20,13 @@ extern void* g_unk_7101a477e0[];  // the attack's vtable
 extern void* g_unk_7101a478d8[];  // the state machine's vtable
 extern void* g_unk_7101a47918[];  // the states' vtable
 
-struct UnkGrabMachine_l505190;
-
-struct UnkGrabState_l505190 {
-    void** vtable;
-    UnkGrabMachine_l505190* machine;
-    u32 id;
-    u64 field_0x18;
-    u64 field_0x20;
-    u32 field_0x28;
-    u32 field_0x2c;
-    base::StateCallback field_0x30;
-    base::StateCallback field_0x40;
-    base::StateCallback field_0x50;
-    u64 field_0x60;
-    u64 field_0x68;
-};
-static_assert(sizeof(UnkGrabState_l505190) == 0x70, "layout");
-
 struct UnkGrabMachine_l505190 {
     void** vtable;
     void* owner;
-    UnkGrabState_l505190* current;
-    UnkGrabState_l505190* previous;
+    UnkCallbackStateFields* current;
+    UnkCallbackStateFields* previous;
     u32 count;
-    u32 states[0x20];  // UnkGrabState_l505190* entries, 4-byte aligned
+    u32 states[0x20];  // UnkCallbackStateFields* entries, 4-byte aligned
     u32 pending;
     bool busy;
     bool field_0xa9;
@@ -69,7 +51,7 @@ struct UnkGrabAttack_l505190 {
     UnkGrabMachine_l505190 machine;    // 0x28
     u64 field_0xd8;                    // 0xd8
     UnkGrabListener_l505190 listener;  // 0xe0
-    UnkGrabState_l505190 states[13];   // 0x100
+    UnkCallbackStateFields states[13];  // 0x100
     bool field_0x6b0;
     bool field_0x6b1;
     bool interpolating;  // 0x6b2
@@ -107,8 +89,8 @@ static_assert(__builtin_offsetof(UnkGrabAttack_l505190, effect_a) == 0x6f0, "lay
 static_assert(__builtin_offsetof(UnkGrabAttack_l505190, name) == 0x7a0, "layout");
 static_assert(__builtin_offsetof(UnkGrabAttack_l505190, field_0x7b4) == 0x7b4, "layout");
 
-static inline void InitState(UnkGrabState_l505190* state, u32 id) {
-    state->machine = nullptr;
+static inline void InitState(UnkCallbackStateFields* state, u32 id) {
+    state->owner = nullptr;
     state->id = id;
     state->field_0x18 = 0;
     state->field_0x20 = 0;

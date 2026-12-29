@@ -29,6 +29,7 @@
 #include "game/UnkTU85.h"
 #include "game/UnkTUInit.h"
 #include "game/msapi/material/SAlpha.h"
+#include "game/msapi/material/UnkMaterialElem.h"
 #include "types.h"
 #include "base/reflection/TypeObject.h"
 #include "game/UnkMaterialValuesVector.h"
@@ -41,20 +42,15 @@ using base::reflection::UnkReflValue;
 
 // ---- The element types ----
 
-// An element destroyed through its vtable's slot 1 (the complete destructor).
-struct UnkMatPolyElem_ovb0098 {
-    virtual void vf_0x0();
-    virtual ~UnkMatPolyElem_ovb0098();
-};
 // A named value block (0x38 bytes) and a texture stage (0x88 bytes), as their owners destroy them.
-struct UnkMatPolyValue_ovb0098 : UnkMatPolyElem_ovb0098 {
+struct UnkMatPolyValue_ovb0098 : UnkMaterialElem {
     u8 pad_0x8[0x30];
 };
-struct UnkMatPolyStage_ovb0098 : UnkMatPolyElem_ovb0098 {
+struct UnkMatPolyStage_ovb0098 : UnkMaterialElem {
     u8 pad_0x8[0x80];
 };
 // A pass (0x60 bytes) as the material destroys it.
-struct UnkMatPolyPass_ovb0098 : UnkMatPolyElem_ovb0098 {
+struct UnkMatPolyPass_ovb0098 : UnkMaterialElem {
     u8 pad_0x8[0x58];
 };
 

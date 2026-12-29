@@ -3,28 +3,23 @@
 // the time is up, and returns it). The component update fn_71008c69a4 steps it while it differs from its target.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/CVectorOps.h"
+#include "game/ColorLerp.h"
 #include "types.h"
 
-using base::math::CVector4D;
 using base::math::UnkVector4D;
 
-struct UnkColorLerp_A4_b75 {
-    CVector4D current;  // 0x0
-    CVector4D start;    // 0x10
-    CVector4D target;   // 0x20
-    f32 duration;       // 0x30
-    f32 elapsed;        // 0x34
-};
+struct UnkColorLerp_A4_b75;
 
 UnkVector4D fn_71008c6b0c(UnkColorLerp_A4_b75* self, f32 dt) {
-    f32 t = self->elapsed + dt;
-    self->elapsed = t;
-    if (t < self->duration) {
-        t = t / self->duration;
+    ColorLerp* lerp = reinterpret_cast<ColorLerp*>(self);
+    f32 t = lerp->elapsed + dt;
+    lerp->elapsed = t;
+    if (t < lerp->duration) {
+        t = t / lerp->duration;
         f32 k = t > 1.0f ? 1.0f : t;
-        Assign(self->current, self->start + (self->target - self->start) * k);
+        Assign(lerp->current, lerp->start + (lerp->target - lerp->start) * k);
     } else {
-        Assign(self->current, self->target);
+        Assign(lerp->current, lerp->target);
     }
-    return *static_cast<UnkVector4D*>(&self->current);
+    return *static_cast<UnkVector4D*>(&lerp->current);
 }

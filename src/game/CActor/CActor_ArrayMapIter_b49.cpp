@@ -5,37 +5,10 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkCollectionIter.h"
 #include "base/UnkDestructors.h"
-#include "base/global/CRntVector.h"
+#include "base/UnkOwnedVector.h"
+#include "game/UnkMapElem40.h"
 #include "game/UnkTU341.h"
 #include "types.h"
-
-// Destroyed through its vtable's first slot.
-struct UnkActorPolyElem_b49a1 {
-    virtual ~UnkActorPolyElem_b49a1();
-    u8 unk_0x8[0x38];
-};
-static_assert(sizeof(UnkActorPolyElem_b49a1) == 0x40, "UnkActorPolyElem_b49a1 layout");
-
-// An array that destroys its elements and frees itself.
-struct UnkActorPolyArray_b49a1 {
-    UnkActorPolyElem_b49a1* data;
-    u32 count;
-    u32 capacity;
-    u32 step;
-    bool field_0x14;
-    u32 flags;
-    base::IAllocator* allocator;
-
-    ~UnkActorPolyArray_b49a1() {
-        if (data) {
-            for (u64 i = 0; i < count; ++i)
-                data[i].~UnkActorPolyElem_b49a1();
-            count = 0;
-            allocator->Free(data);
-            capacity = 0;
-        }
-    }
-};
 
 struct UnkActorArrayMapNode_b49a1;
 
@@ -48,7 +21,7 @@ struct UnkActorArrayMapIter_b49a1;
 
 struct UnkActorArrayMapIter_b49a1 {
     UnkActorArrayMapNode_b49a1* node;
-    base::UnkIterValue<UnkActorPolyArray_b49a1, base::UnkStrIdMember> current;
+    base::UnkIterValue<UnkOwnedVector<UnkMapElem40>, base::UnkStrIdMember> current;
 
     explicit UnkActorArrayMapIter_b49a1(UnkActorArrayMapNode_b49a1* node) : node(node) { fn_710023c550(this); }
     UnkActorArrayMapIter_b49a1& operator=(const UnkActorArrayMapIter_b49a1& other) {

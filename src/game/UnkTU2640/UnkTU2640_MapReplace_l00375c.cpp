@@ -1,10 +1,10 @@
-// Unit 2640: move-assigns `value` into the record stored under a key in a hash map keyed by object pointers
-// (hashed by the two words at +0x30 of the object).
+// Unit 2640: move-assigns `value` into the record stored under a key in a hash map keyed by string ids
+// (hashed by the two words at +0x30 of the id's string).
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "base/global/CRntDictionary.h"
 #include "base/global/CStrId.h"
 #include "game/GUI/UnkMissionLogRecords.h"
 #include "game/UnkElem78.h"
-#include "game/UnkMapKey.h"
 #include "game/UnkTU2640.h"
 #include "types.h"
 
@@ -40,31 +40,12 @@ struct UnkIdArray78Entry_l002f24 {
 };
 static_assert(sizeof(UnkIdArray78Entry_l002f24) == 0x30, "UnkIdArray78Entry_l002f24 layout");
 
-struct UnkIdArray78MapNode_l00375c {
-    UnkMapKey* key;
-    UnkIdArray78Entry_l002f24 value;  // 0x8
-    u8 pad_0x38[0x10];
-    UnkIdArray78MapNode_l00375c* next;  // 0x48
-};
+struct UnkMapKey;
+struct UnkIdArray78Map_l00375c;
 
-struct UnkIdArray78Map_l00375c {
-    u8 pad_0x0[0x10];
-    UnkIdArray78MapNode_l00375c** buckets;
-    u32 bucket_count;
-    u32 modulus;
-};
-
-void fn_710100375c(UnkIdArray78Map_l00375c* self, UnkMapKey* const* key, UnkIdArray78Entry_l002f24&& value) {
-    if (self->bucket_count == 0)
-        return;
-    u32 index = ((*key)->field_0x30 ^ (*key)->field_0x34) % self->modulus;
-    UnkIdArray78MapNode_l00375c** bucket = self->buckets + index;
-    if (!bucket)
-        return;
-    for (UnkIdArray78MapNode_l00375c* node = *bucket; node; node = node->next) {
-        if (node->key == *key) {
-            node->value = static_cast<UnkIdArray78Entry_l002f24&&>(value);
-            return;
-        }
-    }
+// The move setter of the collection type whose copy setter is fn_710100363c.
+void fn_710100375c(UnkIdArray78Map_l00375c* map, UnkMapKey* const* key, UnkIdArray78Entry_l002f24&& value) {
+    auto* self = reinterpret_cast<base::global::CRntDictionary<CStrId, UnkIdArray78Entry_l002f24>*>(map);
+    if (UnkIdArray78Entry_l002f24* found = self->Find(*reinterpret_cast<const CStrId*>(key)))
+        *found = static_cast<UnkIdArray78Entry_l002f24&&>(value);
 }

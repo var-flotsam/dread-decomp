@@ -9,7 +9,6 @@
 // other actor and sets the state (+0x58) to 4.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../game_s2/UnkSpitSend.h"
-#include "base/math/CVector.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "game/CAbilityGhostAura.h"
 #include "game/CAnimationComponent.h"
@@ -18,6 +17,7 @@
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkCoreXLink_A2_b73.h"
 #include "game/UnkSwitchObject.h"
+#include "game/UnkTurnQuery.h"
 #include "game/behaviortree/CSwitchBetweenAIModesAction.h"
 #include "game_s2/UnkParams.h"
 #include "game_s2/WeakHandle.h"
@@ -33,30 +33,14 @@ extern const u64 g_unk_7101649438;  // reached through the GOT
 extern const u64 g_unk_7101649440;  // reached through the GOT
 extern const u64 g_unk_7101649448;  // reached through the GOT
 
-using base::math::CVector3D;
-
-struct UnkBeamBurstQuery_A2_b75 {
-    void** vtable;
-    CVector3D field_0x8;
-    u8 field_0x14;
-    u8 pad_0x15[7];
-    u8 field_0x1c;
-    u8 pad_0x1d[3];
-    u64 field_0x20;
-    u64 field_0x28;
-    u8 field_0x30;
-    u8 pad_0x31[3];
-    u32 field_0x34;
-
-    void Init() {
-        field_0x1c = 0;
-        field_0x34 = 0;
-        field_0x20 = 0;
-        field_0x28 = 0;
-        vtable = g_unk_7101a24b58 + 2;
-        field_0x30 = 0;
-    }
-};
+static inline void Init(UnkTurnQuery* self) {
+    self->field_0x1c = 0;
+    self->field_0x34 = 0;
+    self->field_0x20 = 0;
+    self->field_0x28 = 0;
+    self->vtable = g_unk_7101a24b58 + 2;
+    self->field_0x30 = 0;
+}
 
 struct UnkBeamBurstComponent_A2_b75 {
     void** vtable;
@@ -105,7 +89,7 @@ void fn_7100429d10(UnkBeamBurstFire_A2_b75* self) {
     base::reflection::UnkReflTypeIdArg mode;
     UnkTrackQuery query;
     base::reflection::UnkReflTypeIdArg mask;
-    UnkBeamBurstQuery_A2_b75 params;
+    UnkTurnQuery params;
     u64 hash = 0xa6de296d57c32a98;
     query.cls = fn_7100c11094();
     query.result = nullptr;
@@ -149,7 +133,7 @@ void fn_7100429d10(UnkBeamBurstFire_A2_b75* self) {
     UnkActor* other = fn_7100d7c990(self->owner);
     if (nav) {
         f32 dir = PosX_A2_b75(other) >= PosX_A2_b75(self->owner) ? 1.0f : -1.0f;
-        params.Init();
+        Init(&params);
         params.field_0x8.x = dir;
         params.field_0x8.y = 0.0f;
         params.field_0x8.z = 0.0f;

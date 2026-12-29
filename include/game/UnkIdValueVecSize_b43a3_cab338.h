@@ -1,6 +1,6 @@
 #pragma once
 
-// UnkIdValueVecSize_b43a3: one definition for the 6 sources that each wrote it out.
+// UnkIdValueVecSize_b43a3: one definition for the sources that each wrote it out.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkIdValueVecSize_b43a3.h"
 #include "game/UnkTU2599.h"

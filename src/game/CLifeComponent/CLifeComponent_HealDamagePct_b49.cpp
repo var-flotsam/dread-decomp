@@ -3,20 +3,11 @@
 // through vtable slot 0x168 with the new value and the old one (the maximum when healing); the result says whether it did.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CLifeComponent.h"
+#include "game/UnkLifeValues.h"
 #include "types.h"
 
-struct UnkLifeValues_b49 {
-    void** vtable;
-    u8 pad_0x8[0x48];
-    f32 max_life;  // 0x50
-    f32 life;      // 0x54
-
-    void vf_0x168(bool notify, f32 value, f32 old) {
-        reinterpret_cast<void (*)(UnkLifeValues_b49*, bool, f32, f32)>(vtable[0x168 / 8])(this, notify, value, old);
-    }
-};
-
-bool CLifeComponent_RemoveLifePct(UnkLifeValues_b49* self, f32 fraction) {
+bool CLifeComponent_RemoveLifePct(UnkLifeValues_b49* component, f32 fraction) {
+    auto* self = reinterpret_cast<UnkLifeValues*>(component);
     bool changed = false;
     f32 amount = self->max_life * fraction;
     if (amount > 0.0f) {
@@ -29,7 +20,8 @@ bool CLifeComponent_RemoveLifePct(UnkLifeValues_b49* self, f32 fraction) {
     return changed;
 }
 
-bool fn_71011603a4(UnkLifeValues_b49* self, f32 fraction) {
+bool fn_71011603a4(UnkLifeValues_b49* component, f32 fraction) {
+    auto* self = reinterpret_cast<UnkLifeValues*>(component);
     bool changed = false;
     f32 max_life = self->max_life;
     f32 amount = max_life * fraction;

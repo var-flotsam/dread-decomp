@@ -28,6 +28,7 @@
 #include "game/UnkComponent.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkGameManagerIdTable.h"
+#include "game/UnkShapeFilter_590ac.h"
 #include "game/UnkTU112.h"
 #include "game/UnkTU2505.h"
 #include "game/UnkTU2506.h"
@@ -354,15 +355,6 @@ UnkColliderNode* fn_7100862400(UnkCollisionComponent_Groups_ovb0107* self, const
 struct UnkCollisionComponent_Clear_ovb0107;
 void fn_7100860524(UnkCollisionComponent_Clear_ovb0107* self);
 
-// A shared link target: a reference count at +8, deleted through its slot 2.
-struct UnkLinkShared_ovb0107 {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10();
-    s32 refCount;
-    UnkWeakTarget* target;  // 0x10
-};
-
 struct UnkCollisionFilterEntry_ovb0107 {
     u32 mask;
     u8 unk_0x4[0x40];
@@ -384,7 +376,7 @@ struct UnkCollisionComponent_Dtor_ovb0107 {
     u8 unk_0x100[8];
     void** listener;  // 0x108
     u8 unk_0x110[0x10];
-    UnkLinkShared_ovb0107* link;  // 0x120
+    WeakHandle* link;  // 0x120
 };
 static_assert(__builtin_offsetof(UnkCollisionComponent_Dtor_ovb0107, link) == 0x120, "layout");
 
@@ -394,12 +386,12 @@ void fn_7100860364(void* object) {
     self->vtable2 = g_unk_7101a79c50 + 55;
     fn_7100860524(reinterpret_cast<UnkCollisionComponent_Clear_ovb0107*>(self));
     self->listener = g_unk_7101a22d48 + 2;
-    if (UnkLinkShared_ovb0107* link = self->link) {
+    if (WeakHandle* link = self->link) {
         if (link->target) {
             fn_710117b3f0(link->target, &self->listener);
             link = self->link;
         }
-        if (link && --link->refCount == 0)
+        if (link && --link->ref_count == 0)
             link->vf_0x10();
     }
     if (self->filters) {
@@ -463,18 +455,6 @@ struct UnkCollisionShapeNode_ovb0107 {
     void* owner;  // 0x158
 };
 
-// The filter the tester calls back for each candidate (vtable g_unk_7101aa8898).
-struct UnkShapeFilter_ovb0107 {
-    void** vtable;
-    UnkCollisionShapeNode_ovb0107* node;
-    u64 field_0x10;
-    void* filter;
-    bool field_0x20;
-
-    UnkShapeFilter_ovb0107(UnkCollisionShapeNode_ovb0107* n, void* f)
-        : vtable(g_unk_7101aa8898 + 2), node(n), field_0x10(0), filter(f), field_0x20(false) {}
-};
-
 struct UnkCollisionOverlapQuery_ovb0107 {
     u32 mask;      // 0x0
     void* filter;  // 0x8
@@ -488,11 +468,12 @@ bool fn_7100865010(UnkCollisionOverlapQuery_ovb0107* self, UnkCollisionShapeNode
     if (node->enabled && (node->vf_0x58() & self->mask) && self->owner != node->owner) {
         InitSkip();
         if (self->filter) {
-            UnkShapeFilter_ovb0107 filter(node, self->filter);
+            // The filter the tester calls back for each candidate (vtable g_unk_7101aa8898).
+            UnkShapeFilter_590ac filter(reinterpret_cast<UnkCollider*>(node), self->filter);
             UnkShapeTester_A5_b68* tester = Tester();
             self->result |= fn_7100d51368(tester, self->owner, self->shape, node->owner,
-                                          fn_7100d36a2c(reinterpret_cast<UnkShape*>(node)), &filter,
-                                          self->flags).bits;
+                                          fn_7100d36a2c(reinterpret_cast<UnkShape*>(node)),
+                                          reinterpret_cast<UnkShapeFilter_ovb0107*>(&filter), self->flags).bits;
         } else {
             UnkShapeTester_A5_b68* tester = Tester();
             self->result |= fn_7100d51368(tester, self->owner, self->shape, node->owner,

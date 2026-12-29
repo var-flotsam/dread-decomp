@@ -7,6 +7,7 @@
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "game/GUI/CLabel.h"
+#include "game/GUI/CompositionMembers.h"
 #include "game/UnkGameManagerIdTable.h"
 #include "game/UnkGuiDisplayObject.h"
 #include "game/UnkGuiSprite.h"
@@ -25,11 +26,6 @@ struct UnkClone_fn_7100b32d78;
 using UnkLegendEntrySlot_lb33578 = UnkCloneElem<UnkClone_fn_7100b32d78, 8>;
 extern template UnkLegendEntrySlot_lb33578& base::global::CRntVector<UnkLegendEntrySlot_lb33578>::GrowAt(u32);
 
-struct UnkLegendEntry_lb33578 {
-    CRntString text;   // 0x0
-    CRntString image;  // 0x30
-};
-
 struct UnkLegendEntryData_lb33578 {
     virtual void vf_0x0();
     virtual void vf_0x8();
@@ -42,8 +38,8 @@ struct UnkLegendEntryData_lb33578 {
     u8 pad_0x8[0x8];
     base::global::CRntVector<UnkLegendEntrySlot_lb33578> entries;  // 0x10
 
-    UnkLegendEntry_lb33578* At(u32 index) {
-        return *reinterpret_cast<UnkLegendEntry_lb33578**>(entries.GrowAt(index).data);
+    GUI::LegendEntry* At(u32 index) {
+        return *reinterpret_cast<GUI::LegendEntry**>(entries.GrowAt(index).data);
     }
 };
 

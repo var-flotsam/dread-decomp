@@ -3,8 +3,8 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
-#include "base/global/CRntDictionary.h"
 #include "base/global/CStrId.h"
+#include "game/UnkPool252.h"
 #include "game/UnkTU204.h"
 #include "game/UnkTU207.h"
 #include "game/UnkTU218.h"
@@ -17,22 +17,17 @@ using base::global::CStrId;
 void fn_710016a8dc(void* self, void* arg);
 struct UnkKeyOwner;
 
-struct UnkPool_ovb0176 {
-    u64 field_0x0;
-    base::global::CRntDictionary<u64, u64> objects;  // 0x8: each object its own value
-
-    template <u64 Size, void (*Ctor)(void*)>
-    void* Create(void* owner, u32 flags) {
-        void* obj = AllocateObject(Size, flags);
-        Ctor(obj);
-        if (obj) {
-            if (owner)
-                fn_710019e95c(obj, owner);
-            objects.InsertChecked(reinterpret_cast<u64>(obj), reinterpret_cast<u64>(obj));
-        }
-        return obj;
+template <u64 Size, void (*Ctor)(void*)>
+static inline void* Create(UnkPool252* pool, void* owner, u32 flags) {
+    void* obj = AllocateObject(Size, flags);
+    Ctor(obj);
+    if (obj) {
+        if (owner)
+            fn_710019e95c(obj, owner);
+        pool->objects.InsertChecked(reinterpret_cast<u64>(obj), reinterpret_cast<u64>(obj));
     }
-};
+    return obj;
+}
 
 struct UnkOwnedHolder_ovb0176 {
     u8 pad_0x0[0x78];
@@ -67,8 +62,8 @@ void fn_71001bbd6c(UnkOwnedHolder_ovb0176* self, void* owner) {
         self->object = nullptr;
     }
     if (owner) {
-        auto* pool = static_cast<UnkPool_ovb0176*>(g_unk_716e34c2e0);
-        void* obj = pool->Create<0x29d0, fn_7100198aac>(owner, 0x1a);
+        auto* pool = static_cast<UnkPool252*>(g_unk_716e34c2e0);
+        void* obj = Create<0x29d0, fn_7100198aac>(pool, owner, 0x1a);
         self->object = obj;
         fn_710016a8dc(self->field_0x80, *static_cast<UnkPooledObject_71001bbd6c*>(obj)->field_0x48);
     }

@@ -11,16 +11,10 @@
 #include "game/CAbilityLayout.h"
 #include "game/CComponent.h"
 #include "game/CMeleeComponent.h"
+#include "game/UnkListener_7101a22d48.h"
 #include "types.h"
 
 using base::global::CStrId;
-
-struct UnkMeleeListener_l928c0c {
-    void** vtable;
-    u64 field_0x8;
-    u64 field_0x10;
-    u64 field_0x18;
-};
 
 struct UnkMeleeComponent_l928c0c {
     void** vtable;
@@ -36,7 +30,7 @@ struct UnkMeleeComponent_l928c0c {
     u32 field_0xa0;
     bool field_0xa4;
     u8 pad_0xa5[3];
-    UnkMeleeListener_l928c0c listener;  // 0xa8
+    UnkListener_7101a22d48 listener;  // 0xa8
     u32 field_0xc8;
     u8 pad_0xcc[4];
     CStrId name;                     // 0xd0

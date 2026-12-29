@@ -3,6 +3,7 @@
 // and empties the handle.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/snd/SoundSlot.h"
+#include "game/UnkHeatableShieldEntries.h"
 #include "game/UnkTU101.h"
 #include "game/UnkTU2523.h"
 #include "base/snd/SoundHandle.h"
@@ -27,18 +28,13 @@ struct UnkShieldEntry_l86b2bc {
 };
 static_assert(sizeof(UnkShieldEntry_l86b2bc) == 0xd0, "UnkShieldEntry_l86b2bc layout");
 
-struct UnkHeatableShieldComponent_l86b2bc {
-    u8 pad_0x0[0x30];
-    void* owner;  // 0x30
-    u8 pad_0x38[0x8];
-    UnkShieldEntry_l86b2bc* entries;  // 0x40
-    u8 pad_0x48[0x8];
-    u32 count;  // 0x50
-};
+struct UnkHeatableShieldComponent_l86b2bc;
 
 // NON_MATCHING(minor): the same instructions in another order or with other registers; passes tools/equiv_test.py.
-void fn_710086b2bc(UnkHeatableShieldComponent_l86b2bc* self) {
-    for (UnkShieldEntry_l86b2bc *it = self->entries, *end = it + self->count; it != end; ++it) {
+void fn_710086b2bc(UnkHeatableShieldComponent_l86b2bc* component) {
+    auto* self = reinterpret_cast<UnkHeatableShieldEntries*>(component);
+    for (UnkShieldEntry_l86b2bc *it = reinterpret_cast<UnkShieldEntry_l86b2bc*>(self->data), *end = it + self->count;
+         it != end; ++it) {
         if (!SoundOf(it->sound))
             continue;
         fn_7100d7c48c(self->owner, &g_unk_7172729398, 0.0f, 0.0f);

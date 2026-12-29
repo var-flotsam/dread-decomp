@@ -15,6 +15,7 @@
 #include "game/UnkTU1161.h"
 #include "game/UnkVec3Result.h"
 #include "game/UnkZeroVec_b0012.h"
+#include "game/navmesh/UnkNavProbeSegment.h"
 #include "types.h"
 
 using base::color::CColor4F;
@@ -163,7 +164,7 @@ void CDaivoSwarmControllerComponent_BuildAttackPathAlongTargetVelocity(UnkDaivoS
     UnkVec3Result pos = Position(self);
     TargetPosition(target);
     UnkZeroVec_b0012 offset;
-    fn_7100656f3c(self, &self->path, &dir, &speed, &self->field_0x554, &offset, range, radius);
+    fn_7100656f3c(self, &self->path, &dir, range, radius, &speed, &self->field_0x554, &offset);
     self->field_0x395 = true;
 }
 
@@ -256,15 +257,6 @@ struct Result;
 
 struct UnkNavPoint_b0012;
 
-// A segment with its direction (end - start).
-struct UnkNavSegment_b0012 {
-    UnkPlainPoint2D start;
-    UnkPlainPoint2D end;
-    UnkPlainPoint2D delta;
-    UnkNavSegment_b0012(const UnkPlainPoint2D& s, const UnkPlainPoint2D& e)
-        : start(s), end(e), delta(e.x - s.x, e.y - s.y) {}
-};
-
 // fn_7100ebfa7c's result: no cell (0xffff), no side (0xff), points cleared.
 struct UnkNavResult_b0012 {
     u16 cell;
@@ -296,7 +288,7 @@ bool fn_71004e05d8(const UnkNavPoint_b0012* pos, const UnkNavPoint_b0012* dir, c
     f32 y = along->y * 300.0f;
     UnkPlainPoint2D start(from->x, from->y);
     UnkPlainPoint2D end(x + start.x, y + start.y);
-    UnkNavSegment_b0012 segment(start, end);
+    UnkNavProbeSegment segment(start, end);
     UnkNavResult_b0012 result;
     return !fn_7100ebfa7c(NavMeshManager(), reinterpret_cast<const UnkSweep2D*>(&segment), reinterpret_cast<Result*>(&result),
                           40.0f, 0, -1.0f);

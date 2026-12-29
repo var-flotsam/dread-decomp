@@ -2,7 +2,6 @@
 // item list singleton, empties and frees the three arrays at +0xc70 (the first one's entries point to
 // slots that are cleared), destroys the members from +0xbc0 down to +0x40, then the component base.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
-#include "base/UnkNamedRegistry.h"
 #include "base/UnkSList.h"
 #include "base/UnkVtableList.h"
 #include "base/global/CRntString.h"
@@ -11,6 +10,7 @@
 #include "game/CAbilityLayout.h"
 #include "game/CInputComponent.h"
 #include "game/UnkComponent.h"
+#include "game/UnkNamedArray_7101a7a710.h"
 #include "game/UnkTU2732.h"
 #include "game/UnkTU39.h"
 #include "types.h"
@@ -21,20 +21,12 @@ void DestroyStrIdKeyedListOfLists(UnkOuterList_A4_b75* self);
 struct UnkInputActionTag_l871dd4;
 using UnkInputActionNode_l871dd4 = base::UnkSListNode<UnkInputActionTag_l871dd4>;
 
-// A named table whose entries are a plain array.
-struct UnkInputTable_l871dd4 {
-    void** vtable;
-    base::UnkNamedEntry name;  // 0x8
-    u64 capacity;              // 0x38
-    u8* entries;               // 0x40
-};
-
 struct UnkInputComponent_l871dd4 {
     void** vtable;
     u8 pad_0x8[0x38];
     u8 item[0x9d0];                                             // 0x40
     UnkAbilityInputListener listener;                           // 0xa10
-    UnkInputTable_l871dd4 table;                                // 0xa58
+    UnkNamedArray_7101a7a710 table;                             // 0xa58
     base::UnkVtableList<UnkInputActionNode_l871dd4> actions;   // 0xaa0
     u8 field_0xad0[0x40];
     u8 field_0xb10[0xb0];

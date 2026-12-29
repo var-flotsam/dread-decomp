@@ -3,6 +3,7 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "game/UnkNavMeshCell.h"
+#include "game/UnkPolygonVertexArray.h"
 #include "game/UnkTU108.h"
 #include "game/UnkTU367.h"
 #include "game/UnkXformNode.h"
@@ -16,27 +17,6 @@ struct UnkNavPoint_l27b384 {
     UnkNavPoint_l27b384(const UnkNavPoint_l27b384& other) : x(other.x), y(other.y) {}
 };
 
-// base::global::CRntVector<base::math::Vector3>'s layout with plain members, so the polygon's copy constructor
-// leaves it to fn_710011d8b4.
-struct UnkVertexArray_l27b384 {
-    base::math::Vector3* data;
-    u32 count;
-    u32 capacity;
-    u32 step;
-    bool field_0x14;
-    u32 flags;
-    base::IAllocator* allocator;
-
-    UnkVertexArray_l27b384() {}
-    void Free() {
-        if (data) {
-            count = 0;
-            allocator->Free(data);
-            capacity = 0;
-        }
-    }
-};
-
 struct UnkBox_l27b384 {
     f32 min_x;
     f32 min_y;
@@ -46,7 +26,7 @@ struct UnkBox_l27b384 {
 
 // A polygon: its vertex array, then the cached length, flags, bounds and winding state.
 struct UnkPolygon_l27b384 {
-    UnkVertexArray_l27b384 vertices;
+    UnkPolygonVertexArray vertices;
     f32 field_0x28;
     bool closed;  // 0x2c
     bool dirty;   // 0x2d: the bounds are stale

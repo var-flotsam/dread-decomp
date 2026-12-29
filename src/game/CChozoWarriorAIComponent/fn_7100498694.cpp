@@ -8,6 +8,7 @@
 #include "game/CChozoWarriorGlaiveSpinAttack.h"
 #include "game/CChozoWarriorGlaiveWalljumpAttack.h"
 #include "game/UnkCameraCallbackBase_ovb0070.h"
+#include "game/UnkListener_7101a22d48.h"
 #include "game/UnkTU341.h"
 
 // The callback set's base: its vtable, the path and the state.
@@ -31,13 +32,6 @@ struct UnkAttack_7100498694 {
 struct UnkListeningAttack_7100498694 {
     void** vtable;
     u8 pad_0x8[0x60];
-};
-
-struct Unk3_7100498694 {
-    void** vtable;    // 0x0
-    u64 field_0x8;    // 0x8
-    u64 field_0x10;   // 0x10
-    u64 field_0x18;   // 0x18
 };
 
 struct Unk5_7100498694 {
@@ -82,7 +76,7 @@ struct Unk5_7100498694 {
     u64 field_0x14b40;                       // 0x14b40
     u32 field_0x14b48;                       // 0x14b48
     u8 pad_0x14b4c[0x4];
-    Unk3_7100498694 field_0x14b50;    // 0x14b50
+    UnkListener_7101a22d48 field_0x14b50;  // 0x14b50
 };
 
 // CChozoWarriorAIComponent's constructor.

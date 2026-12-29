@@ -8,31 +8,10 @@
 #include "base/global/CStrId.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "game/CMeleeComponent.h"
+#include "game/UnkStrPieceList_0x88.h"
 #include "types.h"
 
 using base::global::CStrId;
-
-// A piece of the split string: a string with inline storage, and the next piece.
-struct UnkItemPiece {
-    u8 text[0x88];  // a base::global::CRntString with its storage
-    UnkItemPiece* next;
-};
-
-// The list the pieces are collected in, over a block pool.
-struct UnkItemPieceList {
-    char* vtable;
-    u32 count;
-    UnkItemPiece* head;
-    UnkItemPiece* tail;
-    base::IAllocator* allocator;
-    u32 flags;
-    char* pool_vtable;  // 0x30
-    base::IAllocator* pool_parent;
-    BlockFreeList blocks;  // 0x40
-    u32 field_0x68;
-    bool field_0x6c;
-};
-static_assert(__builtin_offsetof(UnkItemPieceList, blocks) == 0x40, "UnkItemPieceList placeholder layout");
 
 struct UnkDropItemEvent {
     u8 pad_0x0[0x88];
@@ -62,7 +41,7 @@ void fn_7100cb7d50(UnkDropItemEvent* self, const CStrId& text) {
     self->items.Clear();
     if (self->items_text.data == &g_string_pool->empty)
         return;
-    UnkItemPieceList list;
+    UnkStrPieceList_0x88 list;
     list.count = 0;
     list.head = nullptr;
     list.tail = nullptr;
@@ -76,7 +55,7 @@ void fn_7100cb7d50(UnkDropItemEvent* self, const CStrId& text) {
     list.field_0x6c = false;
     UnkTokenList_0x70* tokens = reinterpret_cast<UnkTokenList_0x70*>(&list);
     fn_71009319dc(base::reflection::refl_RntStringOf(self->items_text).data, "|", tokens);
-    for (UnkItemPiece* piece = list.head; piece; piece = piece->next) {
+    for (UnkStrPiece_0x88* piece = list.head; piece; piece = piece->next) {
         CStrId id(*reinterpret_cast<const base::global::CRntString*>(piece), true);
         AppendMoved(self->items, id);
     }

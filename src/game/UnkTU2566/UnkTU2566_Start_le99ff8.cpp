@@ -25,6 +25,7 @@
 #include "game/UnkGameBlackboard.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkItemProperties.h"
+#include "game/UnkIdRegistry_b0234.h"
 #include "game/UnkLinkGroups.h"
 #include "game/UnkMapNamedDef_b49.h"
 #include "game/UnkMinimapRect.h"
@@ -111,26 +112,6 @@ extern char g_unk_717272be00[];
 extern UnkTileEventSet g_unk_7172795e08;
 extern UnkMinimapCallback g_unk_71727cbd60;
 extern UnkMinimapCallback g_unk_71727cbd78;
-
-// Every kind made, with its name (two parallel arrays), destroyed at exit (fn_7100e7241c).
-struct UnkKindRegistry_b0234 {
-    CStrId** kinds;
-    CStrId* ids;
-    u32 count;
-    u32 capacity;
-    u32 step;
-    u32 flags;
-    base::IAllocator* allocator;
-
-    UnkKindRegistry_b0234()
-        : kinds(nullptr), ids(nullptr), count(0), capacity(0), step(10), flags(0xe), allocator(GetDefaultAllocator()) {}
-    ~UnkKindRegistry_b0234() asm("fn_7100e7241c");
-};
-
-inline UnkKindRegistry_b0234& KindRegistry_b0234() {
-    static UnkKindRegistry_b0234 s_registry;
-    return s_registry;
-}
 
 // The sets a callback registers with, by their out-of-line additions and removals.
 struct UnkHintSet_le99ff8 {
@@ -325,13 +306,13 @@ static inline bool SeenIntro_le99ff8(CBlackboard* blackboard) {
     return section && HasProperty_le99ff8(section, CStrId("LUA:CAVES_GAME_INTRO", true));
 }
 
-// Hides every icon kind.
+// Hides every string id in the registry.
 static inline void HideEveryKind_le99ff8(base::UnkStrIdVec& hidden) {
     for (u64 i = 0; i < hidden.count; ++i)
         hidden.data[i].Reset();
     hidden.count = 0;
-    UnkKindRegistry_b0234& registry = KindRegistry_b0234();
-    for (CStrId **it = registry.kinds, **end = it + registry.count; it != end; ++it)
+    UnkIdRegistry_b0234& registry = IdRegistry_b0234();
+    for (CStrId **it = registry.pointers, **end = it + registry.count; it != end; ++it)
         hidden.PushBack(**it);
 }
 

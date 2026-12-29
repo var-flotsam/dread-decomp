@@ -15,6 +15,7 @@
 #include "game/UnkTU134.h"
 #include "game/UnkTU2739.h"
 #include "game/UnkTU285.h"
+#include "game/navmesh/UnkNavProbeSegment.h"
 #include "game_s2/WeakHandle.h"
 #include "types.h"
 
@@ -57,14 +58,6 @@ struct UnkChargeAttack_l3b7000 {
     base::math::CVector2D direction;  // 0x14
     f32 angle;                        // 0x1c
     WeakHandle* owner;                // 0x20
-};
-
-struct UnkSweep_l3b7000 {
-    UnkPlainPoint2D start;
-    UnkPlainPoint2D end;
-    UnkPlainPoint2D delta;
-    UnkSweep_l3b7000(const UnkPlainPoint2D& s, const UnkPlainPoint2D& e)
-        : start(s), end(e), delta(e.x - s.x, e.y - s.y) {}
 };
 
 // fn_7100ebfa7c's result: no cell (0xffff), no side (0xff), points cleared.
@@ -127,7 +120,7 @@ void fn_71003b7000(UnkChargeAttack_l3b7000* self, const base::math::CVector2D* d
     const f32 reach_y = reach * direction->y;
     UnkPlainPoint2D start(origin->x, origin->y);
     UnkPlainPoint2D end(reach_x + start.x, reach_y + start.y);
-    UnkSweep_l3b7000 sweep(start, end);
+    UnkNavProbeSegment sweep(start, end);
     UnkSweepResult_l3b7000 result;
     if (fn_7100ebfa7c(NavMeshManager_l3b7000(), reinterpret_cast<const UnkSweep2D*>(&sweep),
                       reinterpret_cast<Result*>(&result), 50.0f, 0, -1.0f)) {

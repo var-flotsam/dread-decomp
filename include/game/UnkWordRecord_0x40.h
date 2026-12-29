@@ -1,6 +1,6 @@
 #pragma once
 
-// UnkWordRecord_0x40: one definition for the 2 sources that each wrote it out.
+// UnkWordRecord_0x40: one definition for the sources that each wrote it out.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntSmallDictionary.h"
 #include "types.h"

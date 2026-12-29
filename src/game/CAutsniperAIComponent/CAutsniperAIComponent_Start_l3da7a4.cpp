@@ -7,6 +7,7 @@
 #include "game/CAnimationComponent.h"
 #include "game/CAutsniperAIComponent.h"
 #include "game/CEnemyMovement.h"
+#include "game/UnkAnimTreeNodeMap.h"
 #include "game/UnkBehaviorTree.h"
 #include "game/UnkEffectParams_b0117.h"
 #include "game/animtree/CLayerNode.h"
@@ -32,16 +33,9 @@ struct UnkCallback_l3da7a4 {
     void* function;
 };
 
-struct UnkNodeMap_l3da7a4 {
-    u8 pad_0x0[0x78];
-    ReflectedObject** values;  // 0x78
-    u64* keys;                 // 0x80
-    u32 count;                 // 0x88
-};
-
 struct UnkAnimation_l3da7a4 {
     u8 pad_0x0[0x40];
-    UnkNodeMap_l3da7a4* map;  // 0x40
+    UnkAnimTreeNodeMap* map;  // 0x40
 };
 
 struct UnkAutsniperMovement_l3da7a4 {
@@ -218,19 +212,10 @@ struct UnkAutsniperAI_l3da7a4 {
 };
 static_assert(__builtin_offsetof(UnkAutsniperAI_l3da7a4, link) == 0x27260, "layout");
 
-static inline ReflectedObject** Find(UnkNodeMap_l3da7a4* map, const u64& key) {
-    for (u64 i = 0; i != map->count; ++i) {
-        if (map->keys[i] == key) {
-            return &map->values[i];
-        }
-    }
-    return map->values + map->count;
-}
-
 // Forwards the weight to the animation's layer node under the unit's key, when it is a CLayerNode.
 static inline void ForwardToLayer(UnkAnimation_l3da7a4* animation, const f32& value) {
-    UnkNodeMap_l3da7a4* map = animation->map;
-    ReflectedObject** it = Find(map, g_unk_71726bfcb0);
+    UnkAnimTreeNodeMap* map = animation->map;
+    ReflectedObject** it = map->Find(g_unk_71726bfcb0);
     if (it == map->values + map->count)
         return;
     ReflectedObject* node = *it;

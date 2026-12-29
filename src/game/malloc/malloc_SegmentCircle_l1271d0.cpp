@@ -8,40 +8,32 @@
 #include "base/math/UnkSegment2D.h"
 #include "game/UnkCircle2D.h"
 #include "game/UnkTU107.h"
+#include "game/logic/collision/UnkPolygonHit.h"
 #include "types.h"
 
 using base::math::CVector2D;
 using base::math::CVector3D;
 
-// One contact point (0x2c bytes): the position, two vectors that belong to the first and the
-// second shape of the pair (swapped when the pair is reported the other way round), and flags.
-struct UnkContactPoint_l1271d0 {
-    CVector3D pos;
-    CVector3D field_0xc;
-    CVector3D field_0x18;
-    u32 field_0x24;
-    u32 flags;
-
-    // Marks the point as set at `p`.
-    void SetPoint(const CVector3D& p) {
-        pos.z = p.z;
-        pos.x = p.x;
-        pos.y = p.y;
-        flags |= 8;
-    }
-};
-static_assert(sizeof(UnkContactPoint_l1271d0) == 0x2c, "UnkContactPoint_l1271d0 layout");
+// Marks the point as set at `p`.
+static inline void SetPoint(UnkContactPoint& contact, const CVector3D& p) {
+    contact.point.z = p.z;
+    contact.point.x = p.x;
+    contact.point.y = p.y;
+    contact.flags |= 8;
+}
 
 // The contact points a shape pair test writes: a count, then up to two points.
 struct UnkContactList_l1271d0 {
     u32 count;
-    UnkContactPoint_l1271d0 points[2];
+    // One contact point (0x2c bytes): the position, two vectors that belong to the first and the
+    // second shape of the pair (swapped when the pair is reported the other way round), and flags.
+    UnkContactPoint points[2];
 
     // The point at `index`; the points up to it are zeroed and counted when it lies past the count.
-    UnkContactPoint_l1271d0& At(u32 index) {
+    UnkContactPoint& At(u32 index) {
         u32 size = index + 1;
         if (count < size) {
-            __builtin_memset(&points[count], 0, (u64)(size - count) * sizeof(UnkContactPoint_l1271d0));
+            __builtin_memset(&points[count], 0, (u64)(size - count) * sizeof(UnkContactPoint));
             count = size;
         }
         return points[index];
@@ -54,22 +46,20 @@ struct UnkContactList_l1271d0 {
     }
 };
 
-template <u32 N>
-struct UnkContactBuffer;
 struct UnkCapsule2D;
 
 // Appends a point with the normal of the first shape and that of the second.
 static inline void AddContact(UnkContactList_l1271d0* out, f32 x, f32 y, f32 ax, f32 ay, f32 bx, f32 by) {
-    UnkContactPoint_l1271d0& c = out->At(out->count);
-    c.pos.x = x;
-    c.pos.y = y;
-    c.pos.z = 0.0f;
-    c.field_0xc.x = ax;
-    c.field_0xc.y = ay;
-    c.field_0xc.z = 0.0f;
-    c.field_0x18.x = bx;
-    c.field_0x18.y = by;
-    c.field_0x18.z = 0.0f;
+    UnkContactPoint& c = out->At(out->count);
+    c.point.x = x;
+    c.point.y = y;
+    c.point.z = 0.0f;
+    c.normal_a.x = ax;
+    c.normal_a.y = ay;
+    c.normal_a.z = 0.0f;
+    c.normal_b.x = bx;
+    c.normal_b.y = by;
+    c.normal_b.z = 0.0f;
     c.field_0x24 = 0;
     c.flags = 0x38;
 }
@@ -146,7 +136,7 @@ bool fn_71001271d0(const void* b, const UnkCircle2D* a, UnkContactBuffer<2>* buf
             if (out->count == 0)
                 out->AddFirst();
             CVector2D middle = (seg->start + seg->end) * 0.5f;
-            out->points[0].SetPoint(CVector3D{middle.x, middle.y, 0.0f});
+            SetPoint(out->points[0], CVector3D{middle.x, middle.y, 0.0f});
         }
     }
     return out->count != 0;

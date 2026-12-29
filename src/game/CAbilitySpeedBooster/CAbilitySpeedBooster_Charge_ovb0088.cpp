@@ -26,6 +26,7 @@
 #include "game/CAnimationComponent.h"
 #include "game/CGameObject.h"
 #include "game/CSamusModelUpdaterComponent.h"
+#include "game/UnkAbilityMember.h"
 #include "game/UnkActor.h"
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkTU2553.h"
@@ -58,30 +59,12 @@ struct UnkSpeedBoosterHolder_ovb0088 {
 };
 static_assert(sizeof(UnkSpeedBoosterHolder_ovb0088) == 0x70, "holder size");
 
-// CAbility's value holders (as src/game/CAbilityOpticCamouflage/CAbilityOpticCamouflage_Cloak_ovb0059.cpp).
-struct UnkAbilityHolder_ovb0088 {
-    char* vtable;
-    u64 field_0x8;
-    u64 field_0x10;
-    base::reflection::UnkReflValue value;
-    base::UnkClearedPair pairs[4];
-
-    void Destroy() {
-        for (int i = 3; i >= 0; --i)
-            pairs[i].~UnkClearedPair();
-        vtable = reinterpret_cast<char*>(&g_unk_7101a225f8[2]);
-        fn_71000a1c60(&value);
-    }
-};
-static_assert(sizeof(UnkAbilityHolder_ovb0088) == 0x70, "holder size");
-
-struct UnkAbilityMember_ovb0088 {
-    char* vtable;
-    u64 field_0x8;
-    u64 field_0x10;
-    u64 field_0x18;
-    u32 field_0x20;
-};
+static inline void DestroyHolder(base::UnkValueHolder<CAbility>& holder) {
+    for (int i = 3; i >= 0; --i)
+        holder.pairs[i].~UnkClearedPair();
+    holder.vtable = &g_unk_7101a225f8[2];
+    fn_71000a1c60(&holder.value);
+}
 
 struct UnkSpeedBoosterMember_ovb0088 {
     char* vtable;
@@ -100,9 +83,10 @@ struct UnkSpeedBoosterMember_ovb0088 {
 struct UnkSpeedBooster_ovb0088 {
     char* vtable;
     u64 field_0x8;
-    UnkAbilityMember_ovb0088 member_0x10;  // 0x10
+    UnkAbilityMember member_0x10;  // 0x10
     u8 pad_0x38[0xb0];
-    UnkAbilityHolder_ovb0088 ability_holders[6];  // 0xe8
+    // CAbility's value holders (as src/game/CAbilityOpticCamouflage/CAbilityOpticCamouflage_Cloak_ovb0059.cpp).
+    base::UnkValueHolder<CAbility> ability_holders[6];  // 0xe8
     u8 pad_0x388[0x20];
     UnkSpeedBoosterMember_ovb0088 member;  // 0x3a8
     u8 pad_0x3d0[0x88];
@@ -129,8 +113,8 @@ void CAbilitySpeedBooster_DestroyAndDelete(UnkSpeedBooster_ovb0088* self) {
     DestroySpeedBooster(self);
     self->vtable = reinterpret_cast<char*>(&g_unk_7101a223f8[2]);
     for (int i = 5; i >= 0; --i)
-        self->ability_holders[i].Destroy();
-    self->member_0x10.vtable = reinterpret_cast<char*>(&g_unk_7101a22650[2]);
+        DestroyHolder(self->ability_holders[i]);
+    self->member_0x10.vtable = &g_unk_7101a22650[2];
     self->member_0x10.field_0x20 = 0;
     self->member_0x10.field_0x10 = 0;
     self->member_0x10.field_0x18 = 0;

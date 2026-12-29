@@ -10,6 +10,7 @@
 #include "base/global/CStrId.h"
 #include "game/CCharClassComponent.h"
 #include "game/CCharClassFXComponent.h"
+#include "game/UnkFxEntry_l78f700.h"
 #include "game/UnkModelManager.h"
 #include "game/UnkTU2739.h"
 #include "game/UnkTU56.h"
@@ -17,12 +18,6 @@
 
 using base::global::CFilePathStrId;
 using base::global::CRntFile;
-
-// An effect path and a word that starts at zero.
-struct UnkFxEntry_l78f700 {
-    CFilePathStrId path;
-    u64 field_0x8;
-};
 
 // Grows the paths' array to hold `capacity` entries.
 

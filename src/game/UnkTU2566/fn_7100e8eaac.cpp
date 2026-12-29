@@ -2,7 +2,7 @@
 // objects (with the map's material) and the "MINIMAP" model, each added to its render layer.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkDestructors.h"
-#include "base/global/CFilePathStrId.h"
+#include "base/core/AssetID.h"
 #include "base/global/CStrId.h"
 #include "engine/scene/UnkToggle.h"
 #include "game/UnkRenderManager.h"
@@ -19,7 +19,7 @@
 #include "game/UnkBlendLayer_710019c284.h"
 #include "types.h"
 
-using base::global::CFilePathStrId;
+using base::core::AssetID;
 using base::global::CStrId;
 
 void fn_7100148130(void* scene, u32 slot, u32 a, u32 b, u32 c);
@@ -61,15 +61,9 @@ struct UnkMinimapScenes_le8eaac {
     UnkMinimapScene_le8eaac* pass_objects[2];  // 0x68
 };
 
-// The map's material: its name and file.
-struct UnkMinimapMaterial_le8eaac {
-    CStrId name;
-    CFilePathStrId path;
-};
-
 struct UnkMinimapDef_le8eaac {
     u8 pad_0x0[0x90];
-    UnkMinimapMaterial_le8eaac material;  // 0x90
+    AssetID material;  // 0x90: the map's material
 };
 
 struct UnkMinimapSelf_le8eaac {
@@ -118,7 +112,7 @@ void fn_7100e8eaac(UnkMinimapSelf_le8eaac* self) {
     fn_71001be430(reinterpret_cast<UnkSceneObjectSub*>(scenes.pass_objects[0]->sub), 1, false);
     {
         UnkMinimapScene_le8eaac* pass = scenes.pass_objects[0];
-        UnkMinimapMaterial_le8eaac material = self->def->material;
+        AssetID material = self->def->material;
         fn_71001be020(reinterpret_cast<UnkSceneObjectSub*>(pass->sub), reinterpret_cast<const u64*>(&material.path));
     }
 
@@ -132,7 +126,7 @@ void fn_7100e8eaac(UnkMinimapSelf_le8eaac* self) {
     fn_71001be430(reinterpret_cast<UnkSceneObjectSub*>(scenes.pass_objects[1]->sub), 1, false);
     {
         UnkMinimapScene_le8eaac* pass = scenes.pass_objects[1];
-        UnkMinimapMaterial_le8eaac material = self->def->material;
+        AssetID material = self->def->material;
         fn_71001be020(reinterpret_cast<UnkSceneObjectSub*>(pass->sub), reinterpret_cast<const u64*>(&material.path));
     }
 

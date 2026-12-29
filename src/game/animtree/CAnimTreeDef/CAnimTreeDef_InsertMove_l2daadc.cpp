@@ -1,33 +1,25 @@
 // animtree::CAnimTreeDef's unit (tools/tu_map.py unit 401): moves a pair of string ids in at an index of
 // an array of them (base::global::CRntVector's layout), moving the later pairs up one place.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "base/UnkStrIdPair.h"
 #include "base/global/CStrId.h"
-#include "game/animtree/CAnimTreeDef.h"
+#include "game/animtree/UnkIdPairArray_l2da8b8.h"
 #include "types.h"
 
 using base::global::CStrId;
 
-struct UnkIdPair_l2daadc {
-    CStrId first;
-    CStrId second;
+struct UnkIdPair_l2daadc;
+struct UnkIdPairArray_l2daadc;
 
-    // Takes over the other's ids into storage that holds none; the other is left with empty ones.
-    void MoveFrom(UnkIdPair_l2daadc& other) {
-        CStrId::MoveConstruct(&first, other.first);
-        CStrId::MoveConstruct(&second, other.second);
-    }
-};
+// Takes over the other's ids into storage that holds none; the other is left with empty ones.
+static inline void MoveFrom(UnkStrIdPair* self, UnkStrIdPair& other) {
+    CStrId::MoveConstruct(&self->first, other.first);
+    CStrId::MoveConstruct(&self->second, other.second);
+}
 
-struct UnkIdPairArray_l2daadc {
-    UnkIdPair_l2daadc* data;
-    u32 count;
-    u32 capacity;
-    u32 step;
-
-    void Reserve(u32 n) { fn_71002da674(reinterpret_cast<UnkAnimTreeIdPairs_b49a1*>(this), n); }
-};
-
-void fn_71002daadc(UnkIdPairArray_l2daadc* self, UnkIdPair_l2daadc* value, u32 index) {
+void fn_71002daadc(UnkIdPairArray_l2daadc* array, UnkIdPair_l2daadc* pair, u32 index) {
+    auto* self = reinterpret_cast<UnkIdPairArray_l2da8b8*>(array);
+    auto* value = reinterpret_cast<UnkStrIdPair*>(pair);
     u32 n = self->count;
     u32 capacity = self->capacity;
     if (n == index) {
@@ -38,19 +30,19 @@ void fn_71002daadc(UnkIdPairArray_l2daadc* self, UnkIdPair_l2daadc* value, u32 i
             for (;;) {
             }
         self->Reserve(capacity);
-        self->data[self->count].MoveFrom(*value);
+        MoveFrom(&self->data[self->count], *value);
     } else {
         if (capacity <= n && self->step != 0)
             capacity = (n / self->step + 1) * self->step;
         self->Reserve(capacity);
         for (u32 i = self->count - 1; i >= index; --i) {
-            UnkIdPair_l2daadc* q = &self->data[i];
-            q[1].MoveFrom(*q);
-            self->data[i].~UnkIdPair_l2daadc();
+            UnkStrIdPair* q = &self->data[i];
+            MoveFrom(&q[1], *q);
+            self->data[i].~UnkStrIdPair();
             if (i == 0)
                 break;
         }
-        self->data[index].MoveFrom(*value);
+        MoveFrom(&self->data[index], *value);
     }
     ++self->count;
 }

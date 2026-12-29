@@ -19,7 +19,8 @@
 
 using base::reflection::ReflectedObject;
 
-// The link list's entries and the link constructor (CCharClassSoundProofTriggerComponent_Links_ovb0130.cpp).
+// The link list's entries (CGameLink<CActor>) and the link constructor
+// (CCharClassSoundProofTriggerComponent_Links_ovb0130.cpp).
 struct UnkLink_ovb0130;
 struct UnkTargetLink_ovb0130;
 struct UnkWeakTarget;

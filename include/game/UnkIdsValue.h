@@ -1,6 +1,6 @@
 #pragma once
 
-// UnkIdsValue: one definition for the 2 sources that each wrote it out.
+// UnkIdsValue: one definition for the sources that each wrote it out.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkHandleCallbackSet.h"
 #include "types.h"

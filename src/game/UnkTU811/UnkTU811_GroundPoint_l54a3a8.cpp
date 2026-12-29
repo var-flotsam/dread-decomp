@@ -14,6 +14,7 @@
 #include "game/UnkSweep2D.h"
 #include "game/UnkTU363.h"
 #include "game/UnkTU55.h"
+#include "game/UnkTU811.h"
 #include "types.h"
 
 using base::math::CVector2D;

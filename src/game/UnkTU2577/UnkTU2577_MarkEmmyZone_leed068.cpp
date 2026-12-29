@@ -6,6 +6,7 @@
 #include "base/math/Matrix44.h"
 #include "base/math/UnkZeroVector3.h"
 #include "base/reflection/UnkReflStatics.h"
+#include "game/UnkBox3.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkHashKeyObj.h"
 #include "game/UnkShapeHit_A5_b68.h"
@@ -34,13 +35,8 @@ struct UnkZoneLogicShape_leed068 {
 
 static inline base::math::CVector2D MakePoint_leed068(f32 x, f32 y) { return {x, y}; }
 
-struct UnkBounds_leed068 {
-    base::math::CVector3D min;
-    base::math::CVector3D max;
-
-    f32 CenterX() const { return (min.x + max.x) * 0.5f; }
-    f32 CenterY() const { return (min.y + max.y) * 0.5f; }
-};
+static inline f32 CenterX(const UnkBox3& bounds) { return (bounds.min.x + bounds.max.x) * 0.5f; }
+static inline f32 CenterY(const UnkBox3& bounds) { return (bounds.min.y + bounds.max.y) * 0.5f; }
 
 struct UnkBoundsOwner_leed068 {
     virtual void vf_0x0();
@@ -48,9 +44,9 @@ struct UnkBoundsOwner_leed068 {
     virtual void vf_0x10();
     virtual void vf_0x18();
     virtual void vf_0x20();
-    virtual UnkBounds_leed068 GetBounds(void* transform);
+    virtual UnkBox3 GetBounds(void* transform);
     u8 field_0x8[8];
-    UnkBounds_leed068 Bounds() { return GetBounds(field_0x8); }
+    UnkBox3 Bounds() { return GetBounds(field_0x8); }
 };
 
 struct UnkZoneActor_leed068 {
@@ -170,7 +166,7 @@ static inline bool AnyInside_leed068(UnkSubAreaMgr_leed068* self, UnkSubAreaRec_
             fn_7100d51368(tester, owner, ref->actor->vf_0x70(), zone_shape, g_unk_7101a1a680, nullptr, 0);
         if (result.bits & 1) {
             base::math::CVector2D centre =
-                MakePoint_leed068(owner->Bounds().CenterX(), owner->Bounds().CenterY());
+                MakePoint_leed068(CenterX(owner->Bounds()), CenterY(owner->Bounds()));
             UnkShapeHit_A5_b68 hit = fn_7100d572f8(tester, zone_shape, &centre, &g_unk_710164779c, 0);
             inside = hit.flags & 1;
         }
