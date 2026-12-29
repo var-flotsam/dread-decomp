@@ -5,48 +5,20 @@
 #include <new>
 
 #include "base/global/CRntVector.h"
-#include "base/global/CStrId.h"
-#include "base/global/UnkPooledId.h"
 #include "game/sound/CMusicManager.h"
-#include "game/sound/UnkMusicPathVec.h"
+#include "game/sound/UnkMusicElement_7100fddcb4.h"
 #include "types.h"
 
 namespace {
 
-// A music entry (0x60 bytes): settings, a file-path list and a string id.
-struct UnkMusicEntry_lfde040 {
-    u32 field_0x0;
-    u32 field_0x4;
-    u32 field_0x8;
-    u32 field_0xc;
-    u32 field_0x10;
-    u32 field_0x14;
-    u32 field_0x18;
-    u32 field_0x1c;
-    u32 field_0x20;
-    u8 field_0x24;
-    u8 field_0x25;
-    u8 field_0x26;
-    UnkMusicPathList field_0x28;
-    u64 field_0x50;
-    UnkPooledId<&g_string_pool> field_0x58;
-
-    UnkMusicEntry_lfde040(const UnkMusicEntry_lfde040& o)
-        : field_0x0(o.field_0x0), field_0x4(o.field_0x4), field_0x8(o.field_0x8), field_0xc(o.field_0xc),
-          field_0x10(o.field_0x10), field_0x14(o.field_0x14), field_0x18(o.field_0x18),
-          field_0x1c(o.field_0x1c), field_0x20(o.field_0x20), field_0x24(o.field_0x24),
-          field_0x25(o.field_0x25), field_0x26(o.field_0x26), field_0x28(o.field_0x28),
-          field_0x50(o.field_0x50), field_0x58(o.field_0x58) {}
-};
-
 // A node of a slot's list: the entry, then the links.
-struct UnkMusicNode_lfde040 : UnkMusicEntry_lfde040 {
+struct UnkMusicNode_lfde040 : UnkMusicElement_7100fddcb4 {
     UnkMusicNode_lfde040* next;  // 0x60
     UnkMusicNode_lfde040* prev;  // 0x68
 
     // Copies the entry, unlinked.
-    explicit UnkMusicNode_lfde040(const UnkMusicEntry_lfde040& entry)
-        : UnkMusicEntry_lfde040(entry), next(nullptr), prev(nullptr) {}
+    explicit UnkMusicNode_lfde040(const UnkMusicElement_7100fddcb4& entry)
+        : UnkMusicElement_7100fddcb4(entry), next(nullptr), prev(nullptr) {}
 };
 static_assert(sizeof(UnkMusicNode_lfde040) == 0x70, "UnkMusicNode_lfde040 layout");
 
@@ -61,7 +33,7 @@ struct UnkMusicSlotList_lfde040 {
     void* field_0x30;
 
     // Appends a copy of `node`; nothing when the allocation fails.
-    void PushBack(const UnkMusicEntry_lfde040& entry) {
+    void PushBack(const UnkMusicElement_7100fddcb4& entry) {
         void* mem = allocator->Allocate(sizeof(UnkMusicNode_lfde040), 8, flags);
         if (!mem)
             return;

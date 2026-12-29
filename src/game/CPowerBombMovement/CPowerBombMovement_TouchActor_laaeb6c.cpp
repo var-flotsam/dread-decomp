@@ -8,8 +8,8 @@
 #include "game/UnkActor.h"
 #include "game/UnkBombHitData_ovb0078.h"
 #include "game/UnkBombHitSource_ovb0078.h"
-#include "game/UnkBombReceiver.h"
 #include "game/UnkBombRequest_ovb0078.h"
+#include "game/UnkLifeComponent_l58bc80.h"
 #include "game/UnkTU1370.h"
 #include "game/UnkXformNode.h"
 #include "types.h"
@@ -41,7 +41,7 @@ struct UnkPbTargetActor_laaeb6c {
     u8 pad_0x48[0xc];
     f32 y;  // 0x54
     u8 pad_0x58[0x1b8 - 0x58];
-    UnkBombReceiver* field_0x1b8;
+    UnkLifeComponent_l58bc80* field_0x1b8;
 };
 
 struct UnkPbCollideMovement_laaeb6c;
@@ -86,7 +86,7 @@ void fn_7100aaeb6c(UnkPbCollideMovement_laaeb6c* self, UnkPbTargetActor_laaeb6c*
                    void*, UnkPbHitData_laaeb6c* hit_data) {
     UnkBombHitData_ovb0078* hit = reinterpret_cast<UnkBombHitData_ovb0078*>(hit_data);
     bool handled = fn_7100ac79d8(self, actor, hit);
-    UnkBombReceiver* receiver = actor->field_0x1b8;
+    UnkLifeComponent_l58bc80* receiver = actor->field_0x1b8;
     bool fresh = receiver && receiver->field_0x54 >= receiver->field_0x50 && !HasPoint(self->points, *pos);
     if (!fresh && handled)
         return;

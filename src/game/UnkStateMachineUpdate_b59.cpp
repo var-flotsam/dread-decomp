@@ -10,31 +10,16 @@
 // does.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkCountedArray.h"
-#include "game/UnkSmState_b60.h"
+#include "game/UnkSmMachine_b60.h"
 #include "types.h"
 
-struct UnkSmMachine_b59 {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10();
-    virtual void vf_0x18();
-    virtual void vf_0x20(UnkSmState_b60* previous, UnkSmState_b60* next);
-    virtual void vf_0x28(UnkSmState_b60* current, UnkSmState_b60* next);
-
-    u64 field_0x8;
-    UnkSmState_b60* current;
-    UnkSmState_b60* previous;
-    base::UnkCountedArray<UnkSmState_b60*, 16> states;
-    u32 pending;
-};
-
-static inline bool FindState_b59(UnkSmMachine_b59* self, u32 id, UnkSmState_b60*& out) {
+static inline bool FindState_b59(UnkSmMachine_b60* self, u32 id, UnkSmState_b60*& out) {
     out = base::FindState(self->states, id);
     return out != nullptr;
 }
 
 template <u32 Last, u32 None>
-static inline void ApplyPending_b59(UnkSmMachine_b59* self) {
+static inline void ApplyPending_b59(UnkSmMachine_b60* self) {
     u32 id = self->pending;
     if (id > Last)
         return;
@@ -72,8 +57,12 @@ done:
     self->pending = None;
 }
 
-#define UNK_SM_APPLY_B59(addr, last, none) \
-    void fn_##addr(UnkSmMachine_b59* self) { ApplyPending_b59<last, none>(self); }
+struct UnkSmMachine_b59;
+
+#define UNK_SM_APPLY_B59(addr, last, none)                                          \
+    void fn_##addr(UnkSmMachine_b59* self) {                                        \
+        ApplyPending_b59<last, none>(reinterpret_cast<UnkSmMachine_b60*>(self));    \
+    }
 
 UNK_SM_APPLY_B59(710077bbd0, 7, 8)
 UNK_SM_APPLY_B59(71007b4c78, 3, 4)

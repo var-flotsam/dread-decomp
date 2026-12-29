@@ -27,7 +27,9 @@ struct UnkScored_A6b73 {
 }  // namespace
 
 s32 fn_710054ac7c(char* object);
-void fn_7100dae6dc(char* self, s32 score, void* target);
+struct UnkDetectList_ldae6dc;
+struct UnkDetectOwner_ldae6dc;
+void fn_7100dae6dc(UnkDetectList_ldae6dc* list, s32 level, UnkDetectOwner_ldae6dc* owner);
 
 void fn_7100dada0c(char* self) {
     UnkEmmyList_b55& list = reinterpret_cast<UnkEmmyRegistry_b55*>(self)->field_0x8;
@@ -44,7 +46,8 @@ void fn_7100dada0c(char* self) {
         if (now - *reinterpret_cast<float*>((*it)->object + 0x14b94) <= 1.1920929e-7f)
             best = fn_710054ac7c((*it)->Get());
     }
-    fn_7100dae6dc(self, best, fn_7100defcd4(g_unk_7101d47310));
+    auto* detected = reinterpret_cast<UnkDetectList_ldae6dc*>(self);
+    fn_7100dae6dc(detected, best, reinterpret_cast<UnkDetectOwner_ldae6dc*>(fn_7100defcd4(g_unk_7101d47310)));
     WeakHandle* handle = g_unk_7101d47310->field_0x29a0;
-    fn_7100dae6dc(self, best, handle ? handle->target : nullptr);
+    fn_7100dae6dc(detected, best, reinterpret_cast<UnkDetectOwner_ldae6dc*>(handle ? handle->target : nullptr));
 }

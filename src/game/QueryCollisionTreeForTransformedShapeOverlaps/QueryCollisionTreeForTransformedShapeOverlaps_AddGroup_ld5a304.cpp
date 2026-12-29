@@ -8,6 +8,7 @@
 #include "game/UnkTU2510.h"
 #include "game/UnkTrackedGroup_ld59994.h"
 #include "game/UnkTrackedGroups_ld59994.h"
+#include "game/UnkWeakTarget_7100d59994.h"
 #include "game_s2/WeakHandle.h"
 #include "types.h"
 
@@ -38,57 +39,22 @@ static inline void ReserveLinked(UnkSlotArray<UnkTag_7100864cec>* self, u32 capa
 
 struct UnkHandleList_c782d0;
 
-struct UnkActor_ld59994 : UnkWeakTarget {
-    virtual void vf_0x30();
-    virtual void vf_0x38();
-    virtual void vf_0x40();
-    virtual void vf_0x48();
-    virtual void vf_0x50();
-    virtual u32 vf_0x58();
-    virtual void vf_0x60();
-    virtual void vf_0x68();
-    virtual void vf_0x70();
-    virtual void vf_0x78();
-    virtual void vf_0x80();
-    virtual void vf_0x88();
-    virtual void vf_0x90();
-    virtual void vf_0x98();
-
-    u8 pad_0x8[0x28 - 0x8];
-    bool linked;  // 0x28
-    u8 pad_0x29[0x30 - 0x29];
-    UnkTracker_71008618cc* owner;  // 0x30
-    u32 index;                     // 0x38
-    u8 pad_0x3c[0x40 - 0x3c];
-    f32 x0;  // 0x40
-    f32 y0;  // 0x44
-    f32 x1;  // 0x48
-    f32 y1;  // 0x4c
-    u8 pad_0x50[0x60 - 0x50];
-    bool moved;  // 0x60
-
-    void Link(UnkTracker_71008618cc* tracker, u32 slot) {
-        owner = tracker;
-        index = slot;
-    }
-};
-
 // A fixed-capacity list of actors: the count, then the actors in place (4-byte aligned).
 struct UnkActorList_ld5a304 {
     u32 count;
-    u8 storage[7 * sizeof(UnkActor_ld59994*)];
+    u8 storage[7 * sizeof(UnkWeakTarget_7100d59994*)];
 
-    UnkActor_ld59994** begin() { return reinterpret_cast<UnkActor_ld59994**>(storage); }
+    UnkWeakTarget_7100d59994** begin() { return reinterpret_cast<UnkWeakTarget_7100d59994**>(storage); }
     // Computed on the address as an integer: the original compares the byte count, not the count, with zero
     // before the first actor.
-    UnkActor_ld59994** end() {
-        return reinterpret_cast<UnkActor_ld59994**>(reinterpret_cast<u64>(storage) +
-                                                    count * sizeof(UnkActor_ld59994*));
+    UnkWeakTarget_7100d59994** end() {
+        return reinterpret_cast<UnkWeakTarget_7100d59994**>(reinterpret_cast<u64>(storage) +
+                                                            count * sizeof(UnkWeakTarget_7100d59994*));
     }
 };
 
 // A collider group: an actor that holds others.
-struct UnkActorGroup_ld5a304 : UnkActor_ld59994 {
+struct UnkActorGroup_ld5a304 : UnkWeakTarget_7100d59994 {
     u8 pad_0x64[0x124 - 0x64];
     UnkActorList_ld5a304 actors;  // 0x124
 };
@@ -108,7 +74,7 @@ struct UnkTracker_ld5a304 {
     UnkIter<WeakHandle*> begin() { return {reinterpret_cast<WeakHandle**>(actors.data)}; }
     UnkIter<WeakHandle*> end() { return {reinterpret_cast<WeakHandle**>(actors.data) + actors.count}; }
     // The record of `actor`, or end().
-    UnkIter<WeakHandle*> Find(const UnkActor_ld59994* actor) {
+    UnkIter<WeakHandle*> Find(const UnkWeakTarget_7100d59994* actor) {
         for (UnkIter<WeakHandle*> it = begin(); it != end(); ++it)
             if (*it && (*it)->target == actor)
                 return it;
@@ -153,12 +119,12 @@ static inline void Append(UnkSlotArray<Tag>* self, const UnkHeldRef_ld59994& val
 void fn_7100d5a304(UnkTracker_71008618cc* tracker, base::reflection::ReflectedObject* object) {
     UnkTracker_ld5a304* self = reinterpret_cast<UnkTracker_ld5a304*>(tracker);
     UnkActorGroup_ld5a304* group = reinterpret_cast<UnkActorGroup_ld5a304*>(object);
-    for (UnkActor_ld59994** it = group->actors.begin(); it != group->actors.end(); ++it) {
-        UnkActor_ld59994* actor = *it;
+    for (UnkWeakTarget_7100d59994** it = group->actors.begin(); it != group->actors.end(); ++it) {
+        UnkWeakTarget_7100d59994* actor = *it;
         if (self->Find(actor) != self->end())
             continue;
         Append<UnkTag_71007ed25c, fn_71007ed25c>(&self->actors, UnkHeldRef_ld59994(WeakHandleOf(actor)));
-        if (actor->linked) {
+        if (actor->field_0x28) {
             actor->Link(tracker, self->linked_actors.count);
             self->dirty = true;
             if (self->track_motion)

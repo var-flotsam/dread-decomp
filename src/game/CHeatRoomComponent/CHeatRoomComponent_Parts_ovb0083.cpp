@@ -197,7 +197,7 @@ void fn_7100a27718(UnkHeatRoom_ovb0083* self, UnkHeatActor_ovb0083* actor) {
     fn_7100a45f04(self, actor);
 }
 
-struct UnkLiquidPoolEnter_ovb0075;
+struct UnkLiquidPoolComponent_ovb0075;
 struct UnkLiquidPoolActor_ovb0075;
 
 // The base handler first; then, when the room is hot (+0x9b8 clear) and set to change the
@@ -205,7 +205,7 @@ struct UnkLiquidPoolActor_ovb0075;
 // while the room's is current; a tracked actor (fn_7100df5c38) is also handed to fn_7100f0e98c
 // with the owner's character class.
 void CHeatRoomComponent_RestorePreviousVisualPreset(UnkHeatRoom_ovb0083* self, UnkHeatActor_ovb0083* actor, const base::math::Vector3* pos) {
-    fn_7100a45f08(reinterpret_cast<UnkLiquidPoolEnter_ovb0075*>(self),
+    fn_7100a45f08(reinterpret_cast<UnkLiquidPoolComponent_ovb0075*>(self),
                   reinterpret_cast<UnkLiquidPoolActor_ovb0075*>(actor), pos);
     if (self->field_0x9b8 == 0 && self->sets_environment &&
         self->previous_environment.data != &g_string_pool->empty && actor->state &&

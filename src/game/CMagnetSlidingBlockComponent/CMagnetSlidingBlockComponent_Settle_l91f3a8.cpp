@@ -8,7 +8,7 @@
 #include "game/CMagnetSlidingBlockComponent.h"
 #include "game/CMagnetSlidingBlockRailComponent.h"
 #include "game/UnkGuiRoot.h"
-#include "base/UnkCountedArray.h"
+#include "game/UnkStateMachine_710091ec2c.h"
 #include "game/UnkTU39.h"
 #include "game/UnkTU437.h"
 #include "types.h"
@@ -19,43 +19,6 @@ struct UnkMagnetSlidingBlockRail_ovb0097;
 // The rail component of an object.
 
 struct UnkMagnetSlidingBlock_b0086;
-
-struct UnkMagnetMachine_l91f3a8 {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10();
-    virtual void vf_0x18();
-    virtual void vf_0x20(base::State* previous, base::State* next);
-    virtual void vf_0x28(base::State* current, base::State* next);
-
-    u64 field_0x8;
-    base::State* current;
-    base::State* previous;
-    base::UnkCountedArray<base::State*, 16> states;
-    u32 pending;
-    bool busy;
-
-    // Switches to state `id` unless the machine is busy; `none` is the id reported when there was no state.
-    void Request(u32 id, u32 none) {
-        pending = id;
-        if (busy)
-            return;
-        base::State* from = current;
-        if (!from || from->id != id) {
-            if (base::State* next = base::FindState(states, id)) {
-                if (from) {
-                    from->OnLeave(id);
-                    vf_0x28(current, next);
-                }
-                previous = current;
-                current = next;
-                next->OnEnter(previous ? previous->id : none);
-                vf_0x20(previous, next);
-            }
-        }
-        pending = none;
-    }
-};
 
 // What the rail handle refers to: a counted reference to the rail's object.
 struct UnkMagnetRailRef_l91f3a8 : base::RefCounted {
@@ -73,7 +36,7 @@ struct UnkMagnetSlidingBlock_l91f3a8 {
     UnkMagnetBlockFlags_l91f3a8* flags;  // 0x40
     bool field_0x48;
     u8 pad_0x49[0x280 - 0x49];
-    UnkMagnetMachine_l91f3a8 machine;  // 0x280
+    UnkStateMachine_710091ec2c machine;  // 0x280
     u8 pad_0x330[0x340 - 0x330];
     bool field_0x340;
     u8 pad_0x341[0x350 - 0x341];

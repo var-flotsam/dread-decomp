@@ -11,66 +11,12 @@
 #include "game/CUsableComponent.h"
 #include "game/CWeightActivatedPlatformSmartObjectComponent.h"
 #include "game/UnkGameManager.h"
-#include "base/UnkCountedArray.h"
-#include "game/UnkSmState_b60.h"
+#include "game/UnkStateMachine_7100a09cd4.h"
 #include "game/UnkTUProperty.h"
 #include "game/UnkTypedValue.h"
 #include "types.h"
 
 using base::global::CStrId;
-
-// File-local types: Request, used once, then inlines as in the original (no always_inline needed).
-namespace {
-
-struct UnkWapMachine_la0a2dc {
-    static const u32 kLast = 7;
-    static const u32 kNone = 6;
-
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10();
-    virtual void vf_0x18();
-    virtual void OnEnter(UnkSmState_b60* previous, UnkSmState_b60* next);
-    virtual void OnLeave(UnkSmState_b60* current, UnkSmState_b60* next);
-
-    u64 field_0x8;
-    UnkSmState_b60* current;
-    UnkSmState_b60* previous;
-    base::UnkCountedArray<UnkSmState_b60*, 16> states;
-    u32 pending;
-    bool busy;
-
-    UnkSmState_b60* Find(u32 id) {
-        return base::FindState(states, id);
-    }
-
-    void Request(u32 id) {
-        pending = id;
-        if (id > kLast || busy)
-            return;
-        UnkSmState_b60* cur = current;
-        if (!cur || cur->id != id) {
-            UnkSmState_b60* next = Find(id);
-            if (!next && id != 0) {
-                pending = kNone;
-                return;
-            }
-            if (cur) {
-                cur->vf_0x18(id);
-                OnLeave(current, next);
-            }
-            previous = current;
-            current = next;
-            if (next) {
-                next->vf_0x10(previous ? previous->id : kNone);
-                OnEnter(previous, next);
-            }
-        }
-        pending = kNone;
-    }
-};
-
-}  // namespace
 
 struct UnkWapUsableLink_la0a2dc {
     u8 pad_0x0[0x10];
@@ -81,7 +27,7 @@ struct UnkWap_la0a2dc {
     u8 pad_0x0[0xb8];
     UnkWapUsableLink_la0a2dc* usable_link;  // 0xb8
     u8 pad_0xc0[0x180 - 0xc0];
-    UnkWapMachine_la0a2dc machine;  // 0x180
+    UnkStateMachine_7100a09cd4 machine;  // 0x180
     u8 pad_0x230[0x570 - 0x230];
     UnkStrIdTableValue* values;  // 0x570
     u64* keys;
@@ -89,7 +35,6 @@ struct UnkWap_la0a2dc {
 };
 
 static_assert(__builtin_offsetof(UnkWap_la0a2dc, machine) == 0x180, "layout");
-static_assert(__builtin_offsetof(UnkWapMachine_la0a2dc, pending) == 0xa4, "layout");
 static_assert(__builtin_offsetof(UnkWap_la0a2dc, values) == 0x570, "layout");
 
 // The index of the "Finished" property's value (one past the last when it has none).

@@ -712,7 +712,7 @@ address,size,name,name_source,subsystem,status
 0x7100e3eb10,140,fn_7100e3eb10,unknown,unknown,O
 0x7100e3eb9c,144,fn_7100e3eb9c,unknown,unknown,O
 0x7100e3ec2c,2560,fn_7100e3ec2c,unknown,unknown,O
-0x7100e3f62c,4384,fn_7100e3f62c,unknown,unknown,U
+0x7100e3f62c,4384,fn_7100e3f62c,unknown,unknown,O
 0x7100e4074c,744,fn_7100e4074c,unknown,unknown,O
 0x7100e40a34,520,fn_7100e40a34,unknown,unknown,O
 0x7100e40c3c,1004,fn_7100e40c3c,unknown,unknown,O
@@ -722,7 +722,7 @@ address,size,name,name_source,subsystem,status
 0x7100e41d40,576,fn_7100e41d40,unknown,unknown,O
 0x7100e41f80,6988,fn_7100e41f80,unknown,unknown,O
 0x7100e43acc,2976,fn_7100e43acc,unknown,game/components?,O
-0x7100e4466c,2052,fn_7100e4466c,unknown,unknown,U
+0x7100e4466c,2052,fn_7100e4466c,unknown,unknown,O
 0x7100e44e70,232,fn_7100e44e70,unknown,engine/reflection?,O
 0x7100e44f58,232,fn_7100e44f58,unknown,engine/reflection?,O
 0x7100e45040,340,fn_7100e45040,unknown,engine/reflection?,O
@@ -3229,7 +3229,7 @@ address,size,name,name_source,subsystem,status
 0x7100ebf558,4,fn_7100ebf558,unknown,unknown,O
 0x7100ebf55c,284,fn_7100ebf55c,unknown,unknown,m
 0x7100ebf678,4,fn_7100ebf678,unknown,unknown,O
-0x7100ebf67c,992,fn_7100ebf67c,unknown,unknown,U
+0x7100ebf67c,992,fn_7100ebf67c,unknown,unknown,m
 0x7100ebfa5c,8,fn_7100ebfa5c,unknown,game/world?,O
 0x7100ebfa64,4,fn_7100ebfa64,unknown,ai/navmesh?,O
 0x7100ebfa68,4,fn_7100ebfa68,unknown,ai/navmesh?,O
@@ -3252,8 +3252,8 @@ address,size,name,name_source,subsystem,status
 0x7100ec1644,204,fn_7100ec1644,unknown,ai/navmesh?,O
 0x7100ec1710,596,fn_7100ec1710,unknown,ai/navmesh?,O
 0x7100ec1970,1224,fn_7100ec1970,unknown,unknown,O
-0x7100ec1e38,3324,fn_7100ec1e38,unknown,ai/navmesh?,U
-0x7100ec2b34,1024,fn_7100ec2b34,unknown,ai/navmesh?,U
+0x7100ec1e38,3324,fn_7100ec1e38,unknown,ai/navmesh?,O
+0x7100ec2b34,1024,fn_7100ec2b34,unknown,ai/navmesh?,m
 0x7100ec2f34,36,fn_7100ec2f34,unknown,unknown,O
 0x7100ec2f58,140,fn_7100ec2f58,unknown,unknown,O
 0x7100ec2fe4,132,fn_7100ec2fe4,unknown,unknown,O

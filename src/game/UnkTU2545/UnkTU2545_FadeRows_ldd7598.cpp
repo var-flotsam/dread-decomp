@@ -1,9 +1,8 @@
 // Unit 2545 (tools/tu_map.py): adds the elapsed time to the flow's timer, polls for a skip, fades the rows
 // in one after another (0.8 s each) and, once all have faded in (or it was skipped), moves to state 8.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
-#include "base/StateMachine.h"
 #include "game/UnkGuiDisplayObject.h"
-#include "base/UnkCountedArray.h"
+#include "game/UnkStateMachine_7100dd6990.h"
 #include "game/UnkTU2545.h"
 #include "game/UnkTU2747.h"
 #include "types.h"
@@ -17,47 +16,7 @@ struct UnkFlowRow_ldd7598 {
     u8 pad_0x10[0x18];
 };
 
-struct UnkFlowMachine_ldd7598 {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10();
-    virtual void vf_0x18();
-    virtual void vf_0x20(base::State* previous, base::State* next);  // after entering
-    virtual void vf_0x28(base::State* current, base::State* next);   // after leaving
-
-    u64 field_0x8;
-    base::State* current;
-    base::State* previous;
-    base::UnkCountedArray<base::State*, 16> states;
-    s32 pending;
-    bool busy;
-
-    static const s32 kNoState = 9;
-
-    base::State* FindState(s32 id) { return base::FindState(states, id); }
-
-    void RequestState(s32 id) {
-        pending = id;
-        if (busy)
-            return;
-        base::State* cur = current;
-        if (!cur || cur->id != id) {
-            if (base::State* next = FindState(id)) {
-                if (cur) {
-                    cur->OnLeave(id);
-                    vf_0x28(current, next);
-                }
-                previous = current;
-                current = next;
-                next->OnEnter(previous ? previous->id : kNoState);
-                vf_0x20(previous, next);
-            }
-        }
-        pending = kNoState;
-    }
-};
-
-struct UnkFlow_ldd7598 : UnkFlowMachine_ldd7598 {
+struct UnkFlow_ldd7598 : UnkStateMachine_7100dd6990 {
     u32 field_0xac;
     f32 time;
     u8 pad_0xb4[0x198 - 0xb4];
@@ -69,7 +28,6 @@ struct UnkFlow_ldd7598 : UnkFlowMachine_ldd7598 {
 static_assert(__builtin_offsetof(UnkFlow_ldd7598, time) == 0xb0, "layout");
 static_assert(__builtin_offsetof(UnkFlow_ldd7598, row_count) == 0x260, "layout");
 static_assert(__builtin_offsetof(UnkFlow_ldd7598, skip) == 0x269, "layout");
-static_assert(__builtin_offsetof(UnkFlowMachine_ldd7598, pending) == 0xa4, "layout");
 
 static inline f32 Clamp01(f32 v) {
     return v <= 0.0f ? 0.0f : (!(v >= 1.0f) ? v : 1.0f);

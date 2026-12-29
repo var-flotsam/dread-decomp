@@ -19,7 +19,7 @@
 #include "game/UnkTU2510.h"
 #include "game/UnkTU2553.h"
 #include "game/UnkTU365.h"
-#include "game/UnkTriggerPointOverlap.h"
+#include "game/UnkTriggerPointEntry.h"
 #include "game/logic/collision/CCollider.h"
 #include "game/logic/collision/UnkColliderResult.h"
 #include "game_s2/WeakHandle.h"
@@ -111,7 +111,7 @@ struct __attribute__((packed, aligned(4))) UnkTriggerOverlapList_la4bd54 {
         ++count;
     }
 
-    void Push(const UnkTriggerPointOverlap& overlap) {
+    void Push(const UnkTriggerPointEntry& overlap) {
         items()[count].entity = overlap.entity;
         items()[count].point.x = overlap.point.x;
         items()[count].point.y = overlap.point.y;
@@ -255,7 +255,7 @@ void fn_7100a4bd54(UnkColliderTrigger_la4bd54* self, UnkTriggerOverlapList_la4bd
                 }
             }
         } else {
-            UnkTriggerPointOverlap overlap;
+            UnkTriggerPointEntry overlap;
             if (!self->GetPoint(g_empty_str_id, &overlap.point))
                 return;
             overlap.entity = player;

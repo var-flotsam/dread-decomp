@@ -2,8 +2,6 @@
 // the tutorial's camera is still to come it looks at the current state and, from the timer against the
 // E.M.M.I.'s tunables, starts an effect and requests the next state.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
-#include "base/StateMachine.h"
-#include "base/UnkCountedArray.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
@@ -12,6 +10,7 @@
 #include "game/UnkActor.h"
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkCameraCtrl.h"
+#include "game/UnkEmmyGrabStateMachine.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkGameManagerIdTable.h"
 #include "game/UnkTU2553.h"
@@ -21,47 +20,6 @@ using base::global::CStrId;
 
 extern UnkGrabArg_b61 g_unk_71726de598 __attribute__((visibility("hidden")));
 __attribute__((visibility("hidden"), aligned(8))) extern u8 g_unk_71726de5d8[];  // a CStrId
-
-// A small state machine: 14 meaning no state.
-struct UnkSmMachine_l50b19c {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10();
-    virtual void vf_0x18();
-    virtual void vf_0x20(base::State* previous, base::State* next);  // after entering
-    virtual void vf_0x28(base::State* current, base::State* next);   // after leaving
-
-    u64 field_0x8;
-    base::State* current;
-    base::State* previous;
-    base::UnkCountedArray<base::State*, 16> states;
-    s32 pending;
-    bool busy;
-
-    static const s32 kNoState = 14;
-
-    base::State* FindState(s32 id) { return base::FindState(states, id); }
-
-    void RequestState(s32 id) {
-        pending = id;
-        if (busy)
-            return;
-        base::State* cur = current;
-        if (!cur || cur->id != id) {
-            if (base::State* next = FindState(id)) {
-                if (cur) {
-                    cur->OnLeave(id);
-                    vf_0x28(current, next);
-                }
-                previous = current;
-                current = next;
-                next->OnEnter(previous ? previous->id : kNoState);
-                vf_0x20(previous, next);
-            }
-        }
-        pending = kNoState;
-    }
-};
 
 struct UnkGrabTunables_l50b19c {
     u8 pad_0x0[0x104];
@@ -104,7 +62,7 @@ struct UnkGrabStep_l50b19c {
     u8 pad_0x0[0x8];
     UnkActor* owner;
     u8 pad_0x10[0x28 - 0x10];
-    UnkSmMachine_l50b19c machine;
+    UnkEmmyGrabStateMachine machine;
     u8 pad_0xd8[0x6b1 - 0xd8];
     bool field_0x6b1;
     u8 pad_0x6b2[0x6bc - 0x6b2];

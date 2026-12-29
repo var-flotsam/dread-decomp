@@ -12,6 +12,7 @@
 #include "game/UnkTU2553.h"
 #include "game/UnkTU2677.h"
 #include "base/UnkVtableList.h"
+#include "base/global/UnkOneStepBuiltStrId.h"
 #include "types.h"
 #include "game/UnkTU811.h"
 #include "game/UnkLuaStrData.h"
@@ -56,26 +57,6 @@ struct UnkLuaNameList_lfbaeb0 : base::UnkVtableList<UnkStrNode_l02e468> {
     }
 };
 
-// A name read from the list as a string id (fn_7100000850); released in one step.
-struct UnkNameId_lfbaeb0 {
-    StringPoolEntry* data;
-
-    explicit UnkNameId_lfbaeb0(const CRntString& str) {
-        CStrId_ConstructFromRntString(reinterpret_cast<base::global::StrIdBase*>(this), str, true);
-    }
-    ~UnkNameId_lfbaeb0() {
-        if (StringPool* pool = g_string_pool) {
-            if (data && data != &pool->empty) {
-                if (--data->ref_count == 0) {
-                    StringPool_Release(pool, data);
-                    pool = g_string_pool;
-                }
-            }
-            data = &pool->empty;
-        }
-    }
-};
-
 // A string id as the pairs hold it: built from a list node's string (fn_7100000850), copied with a
 // reference, moved by taking the string and released as CStrId is.
 struct UnkPairId_lfbaeb0 {
@@ -88,7 +69,7 @@ struct UnkPairId_lfbaeb0 {
         if (&g_string_pool->empty != data)
             ++data->ref_count;
     }
-    explicit UnkPairId_lfbaeb0(const UnkNameId_lfbaeb0& name) : data(name.data) {
+    explicit UnkPairId_lfbaeb0(const UnkOneStepBuiltStrId& name) : data(name.data) {
         if (&g_string_pool->empty != data)
             ++data->ref_count;
     }
@@ -111,7 +92,7 @@ struct UnkIdPair_lfbaeb0 {
     UnkPairId_lfbaeb0 first;
     UnkPairId_lfbaeb0 second;
 
-    UnkIdPair_lfbaeb0(const UnkNameId_lfbaeb0& first, const UnkNameId_lfbaeb0& second)
+    UnkIdPair_lfbaeb0(const UnkOneStepBuiltStrId& first, const UnkOneStepBuiltStrId& second)
         : first(first), second(second) {}
     UnkIdPair_lfbaeb0(const UnkIdPair_lfbaeb0& other) = default;
     UnkIdPair_lfbaeb0(UnkIdPair_lfbaeb0&& other) = default;
@@ -137,9 +118,10 @@ int fn_7100fbaeb0(lua_State* L) {
         return 0;
     CRntVector<UnkIdPair_lfbaeb0> pairs(0xf);
     for (UnkStrNode_l02e468* node = names.head; node;) {
-        UnkNameId_lfbaeb0 first(node->str);
+        // A name read from the list as a string id.
+        UnkOneStepBuiltStrId first(node->str);
         node = node->next;
-        UnkNameId_lfbaeb0 second(node->str);
+        UnkOneStepBuiltStrId second(node->str);
         node = node->next;
         pairs.PushBackCopy(UnkIdPair_lfbaeb0(first, second));
     }

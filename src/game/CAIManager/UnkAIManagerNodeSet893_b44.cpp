@@ -4,55 +4,23 @@
 // g_unk_7101a32660/g_unk_7101a32680). The destructors and the add that skips values already
 // present.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
-#include "base/UnkNodeOwner.h"
-#include "base/UnkSList.h"
-#include "game/UnkTU604.h"
+#include "game/UnkNodeSet_b43a1.h"
 #include "types.h"
 
 extern void* g_unk_7101a522b8[];  // unit 893's set
 
-template <u32 Next>
-inline void UnkKeepNode_b44a2(UnkListNode<Next>*) {}
-
-struct UnkNodeSetTag_b44a2;
-using UnkNodeSetList_b44a2 = UnkNodeOwner<UnkListNode<8>, UnkKeepNode_b44a2<8>>;
-
-struct UnkNodeSet_b44a2 {
-    void** vtable;
-    UnkNodeSetList_b44a2 list;
-
-    base::UnkSList<UnkNodeSetTag_b44a2>* Values() {
-        return reinterpret_cast<base::UnkSList<UnkNodeSetTag_b44a2>*>(&list);
-    }
-
-    void Destroy(void** set_vtable) {
-        vtable = set_vtable + 2;
-        list.Destroy(g_unk_7101a32660, g_unk_7101a32680);
-    }
-
-    s32 IndexOf(u64 v) {
-        u32 i = 0;
-        for (auto* n = Values()->head; n; n = n->next, ++i) {
-            if (n->value == v)
-                return (s32)i;
-        }
-        return -1;
-    }
-
-    void Add(u64 v) {
-        if (IndexOf(v) < 0)
-            Values()->PushBack(v);
-    }
-};
+struct UnkNodeSet_b44a2;
 
 template <void** SetVtable>
-struct UnkNodeSetDeleted_b44a2 : UnkNodeSet_b44a2 {
+struct UnkNodeSetDeleted_b44a2 : UnkNodeSet_b43a1 {
     ~UnkNodeSetDeleted_b44a2() { Destroy(SetVtable); }
 };
 
-void fn_71005ccea4(UnkNodeSet_b44a2* self) { self->Destroy(g_unk_7101a522b8); }
+void fn_71005ccea4(UnkNodeSet_b44a2* self) {
+    reinterpret_cast<UnkNodeSet_b43a1*>(self)->Destroy(g_unk_7101a522b8);
+}
 void fn_71005ccfa8(UnkNodeSetDeleted_b44a2<g_unk_7101a522b8>* self) {
     self->~UnkNodeSetDeleted_b44a2();
     __builtin_operator_delete(self);
 }
-void fn_71005cd094(UnkNodeSet_b44a2* self, u64 v) { self->Add(v); }
+void fn_71005cd094(UnkNodeSet_b44a2* self, u64 v) { reinterpret_cast<UnkNodeSet_b43a1*>(self)->Add(v); }

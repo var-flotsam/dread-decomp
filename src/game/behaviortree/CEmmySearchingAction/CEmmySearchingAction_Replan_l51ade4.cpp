@@ -10,7 +10,7 @@
 #include "game/UnkTU811.h"
 #include "game/behaviortree/CEmmySearchingAction.h"
 #include "game/behaviortree/UnkPathStepNode.h"
-#include "game/behaviortree/UnkRecordList_7101a47fd0.h"
+#include "game/behaviortree/UnkPtrList_7101a47fd0.h"
 #include "types.h"
 
 struct UnkRecord_b257g;
@@ -125,9 +125,9 @@ struct UnkPath_l51ade4 {
     }
 };
 
-// A list of the records that are set of the two given.
-static inline UnkRecordList_7101a47fd0 ListRecords(UnkRecord_b257g* first, UnkRecord_b257g* second) {
-    UnkRecordList_7101a47fd0 records;
+// A list of the pointers that are set of the two given.
+static inline UnkPtrList_7101a47fd0 ListRecords(UnkRecord_b257g* first, UnkRecord_b257g* second) {
+    UnkPtrList_7101a47fd0 records;
     if (first)
         records.PushBack(first);
     if (second)
@@ -162,8 +162,8 @@ void fn_710051ade4(UnkEmmySearchingAction_l51ade4* self, u32 index,
 
     self->field_0x12af0 = false;
     UnkPathStep_l51ade4 step = *self->path.At(index);
-    // The records a search must not pick again.
-    UnkRecordList_7101a47fd0 visited = ListRecords(step.parent ? step.parent->record : nullptr, step.record);
+    // The pointers a search must not pick again.
+    UnkPtrList_7101a47fd0 visited = ListRecords(step.parent ? step.parent->record : nullptr, step.record);
 
     u32 picks = self->path.count;
     if (restart) {

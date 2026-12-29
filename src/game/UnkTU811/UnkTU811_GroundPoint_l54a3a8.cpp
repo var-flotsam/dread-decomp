@@ -9,6 +9,7 @@
 #include "base/math/UnkScaleTolerance.h"
 #include "game/CCharClassAIComponent.h"
 #include "game/CCharacterMovement.h"
+#include "game/UnkMeshPlace_l54a3a8.h"
 #include "game/UnkNavMeshManager.h"
 #include "game/UnkSweep2D.h"
 #include "game/UnkTU363.h"
@@ -42,16 +43,6 @@ struct UnkSweepHit_l54a3a8 {
           field_0x1c{0.0f, 0.0f, 0.0f}, fraction(0.0f), field_0x2c(0.0f) {}
 };
 static_assert(sizeof(UnkSweepHit_l54a3a8) == 0x30, "UnkSweepHit_l54a3a8 layout");
-
-// A place on the mesh's edge, returned by fn_7100ec1e38 and destroyed by fn_7100287954.
-struct UnkMeshPlace_l54a3a8 {
-    u16 cell;
-    u8 side;
-    UnkPoint_l54a3a8 point;
-    u32 field_0xc;
-
-    ~UnkMeshPlace_l54a3a8() { fn_7100287954(reinterpret_cast<UnkMsg_b152*>(this)); }
-};
 
 struct UnkEmmyActor_l54a3a8 {
     u8 pad_0x0[0x38];

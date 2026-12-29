@@ -25,7 +25,8 @@
 #include "game/UnkGameBlackboard.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkItemProperties.h"
-#include "game/UnkKindRegistry_b0234.h"
+#include "game/UnkIdRegistry_b0234.h"
+#include "game/UnkIdWords_b0200.h"
 #include "game/UnkLinkGroups.h"
 #include "game/UnkMapNamedDef_b49.h"
 #include "game/UnkMinimapRect.h"
@@ -46,8 +47,6 @@
 
 using base::global::CRntVector;
 using base::global::CStrId;
-using base::global::StringPool;
-using base::global::StringPoolEntry;
 using base::reflection::CType;
 
 struct UnkReleasedStrId;
@@ -55,33 +54,6 @@ struct UnkIdValues;
 using UnkIdValuesArrays = base::global::CRntSmallDictionary<UnkReleasedStrId, base::global::CRntVector<UnkIdValues>>;
 void fn_7100eb1824(UnkIdValuesArrays* self);
 
-// A string id and two words; moved with the id taken bitwise and the old one left empty, and released in
-// two steps.
-struct UnkIdWords_b0200 {
-    StringPoolEntry* data;
-    u32 field_0x8;
-    u32 field_0xc;
-
-    UnkIdWords_b0200(UnkIdWords_b0200&& other) {
-        data = other.data;
-        StringPoolEntry* empty = &g_string_pool->empty;
-        other.data = empty;
-        field_0x8 = other.field_0x8;
-        field_0xc = other.field_0xc;
-    }
-    ~UnkIdWords_b0200() {
-        if (StringPool* pool = g_string_pool) {
-            if (data && data != &pool->empty) {
-                --data->ref_count;
-                if (data->ref_count == 0) {
-                    StringPool_Release(pool, data);
-                    pool = g_string_pool;
-                }
-            }
-            data = &pool->empty;
-        }
-    }
-};
 void fn_7100eb408c(base::global::CRntVector<UnkIdWords_b0200>* self, u32 index);
 
 struct UnkMinimapOwner;
@@ -306,13 +278,13 @@ static inline bool SeenIntro_le99ff8(CBlackboard* blackboard) {
     return section && HasProperty_le99ff8(section, CStrId("LUA:CAVES_GAME_INTRO", true));
 }
 
-// Hides every icon kind.
+// Hides every string id in the registry.
 static inline void HideEveryKind_le99ff8(base::UnkStrIdVec& hidden) {
     for (u64 i = 0; i < hidden.count; ++i)
         hidden.data[i].Reset();
     hidden.count = 0;
-    UnkKindRegistry_b0234& registry = KindRegistry_b0234();
-    for (CStrId **it = registry.kinds, **end = it + registry.count; it != end; ++it)
+    UnkIdRegistry_b0234& registry = IdRegistry_b0234();
+    for (CStrId **it = registry.pointers, **end = it + registry.count; it != end; ++it)
         hidden.PushBack(**it);
 }
 

@@ -10,6 +10,7 @@
 #include "base/global/StringPool.h"
 #include "game/CDizzeanSwarmControllerComponent.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkPointerArray_7100727c94.h"
 #include "game/UnkTU1159.h"
 #include "game/UnkTU1160.h"
 #include "game/UnkTU2553.h"
@@ -34,51 +35,6 @@ bool fn_710072b554(UnkBillboardCallbacks_b54* self, void* a, void* b);
 bool fn_710072b56c(UnkBillboardCallbacks_b54* self, void* a, void* b);
 void fn_7100728df0(UnkBillboard_l728df0* self);
 
-// A fixed-capacity list of owners (the count, then the items).
-struct UnkOwnerList_l727688 {
-    u32 count;
-    u8 storage[32 * sizeof(void*)];
-
-    void** items() { return reinterpret_cast<void**>(&storage); }
-
-    // Grows or shrinks to `n` items, the new ones null.
-    void Resize(u32 n) {
-        u32 old = count;
-        if (old < n) {
-            u32 used = old * sizeof(void*);  // bytes
-            __builtin_memset(storage + used, 0, (u64)(n - old) * sizeof(void*));
-        } else if (old == n) {
-            return;
-        }
-        count = n;
-    }
-
-    void** begin() { return items(); }
-    void** end() { return items() + count; }
-
-    void** Find(void* item) {
-        void** it = begin();
-        for (void** last = end(); it != last; ++it)
-            if (*it == item)
-                break;
-        return it;
-    }
-
-    // Removes the item at `it`, moving the ones after it down (as the engine's
-    // arrays copy their elements).
-    void Erase(void** it) {
-        for (void** next = it + 1; next != end(); ++next)
-            next[-1] = *next;
-        Resize(count - 1);
-    }
-
-    void Remove(void* item) {
-        void** it = Find(item);
-        if (it != end())
-            Erase(it);
-    }
-};
-
 struct UnkScene_l727688 {
     u8 pad_0x0[0x2b0];
     struct UnkBillboardOwners_l727688* field_0x2b0;
@@ -86,7 +42,7 @@ struct UnkScene_l727688 {
 
 struct UnkBillboardOwners_l727688 {
     u8 pad_0x0[0x848];
-    UnkOwnerList_l727688 list;
+    UnkPointerArray_7100727c94 list;
 };
 
 struct UnkBillboardActor_l727688 {

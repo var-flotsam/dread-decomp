@@ -1,4 +1,4 @@
-// Unit 341 (no reliable name; hint 'CActor'): the actor's part and component lists, the callback sets
+// Unit 341 (no reliable name; hint 'CActor'): the actor's component lists, the callback sets
 // and their iterator values, the keyed arrays of reference-counted pointers, and the block-pool list's
 // copy constructor.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
@@ -19,7 +19,7 @@
 #include "base/reflection/UnkReflCast.h"
 #include "base/reflection/UnkReflValue.h"
 #include "game/CGameObject.h"
-#include "game/UnkActorPart.h"
+#include "game/UnkActorComponent.h"
 #include "game/UnkCallbackSetVector.h"
 #include "game/UnkCameraCallbackBase_ovb0070.h"
 #include "game/UnkLinkHandle_b54a1.h"
@@ -38,15 +38,15 @@
 
 struct UnkActor_71002324f0 {
     u8 pad_0x0[0xa0];
-    UnkActorPart** parts;  // 0xa0
-    void* keys;            // 0xa8
-    u32 part_count;        // 0xb0
+    UnkActorComponent** parts;  // 0xa0
+    void* keys;                 // 0xa8
+    u32 part_count;             // 0xb0
 };
 
 void fn_71002324f0(void* entity) {
     UnkActor_71002324f0* self = static_cast<UnkActor_71002324f0*>(entity);
     g_unk_717269c4d8 = true;
-    for (UnkActorPart **it = self->parts, **end = it + self->part_count; it != end; ++it)
+    for (UnkActorComponent **it = self->parts, **end = it + self->part_count; it != end; ++it)
         (*it)->vf_0x90();
     g_unk_717269c4d8 = false;
     for (s32 i = self->part_count - 1; i >= 0; --i)
@@ -66,16 +66,16 @@ public:
     virtual void vf_0x38();
     virtual void vf_0x40();
     u8 pad_0x8[0x98];
-    UnkActorPart** parts;  // 0xa0
-    void* keys;            // 0xa8
-    u32 part_count;        // 0xb0
+    UnkActorComponent** parts;  // 0xa0
+    void* keys;                 // 0xa8
+    u32 part_count;             // 0xb0
 };
 
 void fn_710023272c(void* actor) {
     UnkActor_710023272c* self = static_cast<UnkActor_710023272c*>(actor);
     self->vf_0x40();
     g_unk_717269c4d8 = true;
-    for (UnkActorPart **it = self->parts, **end = it + self->part_count; it != end; ++it)
+    for (UnkActorComponent **it = self->parts, **end = it + self->part_count; it != end; ++it)
         (*it)->vf_0x90();
     g_unk_717269c4d8 = false;
     for (s32 i = self->part_count - 1; i >= 0; --i)
@@ -121,7 +121,7 @@ struct UnkActor_7100232c90 {
 };
 
 // Its caller (fn_7100d7b068) sets a third argument, a flag, for each call. Nothing here reads it: the
-// first part's update is called with the register as it came, the later ones with whatever the
+// first component's update is called with the register as it came, the later ones with whatever the
 // previous call left there, so it is not an argument of that call.
 void fn_7100232c90(UnkActor_7100232c90* self, f32 dt, bool) {
     if (self->frozen)

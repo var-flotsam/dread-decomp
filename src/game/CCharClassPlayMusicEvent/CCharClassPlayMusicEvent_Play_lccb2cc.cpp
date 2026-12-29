@@ -77,7 +77,7 @@ void fn_7100ccb2cc(UnkPlayMusicEvent* self) {
         request.field_0x10 = self->fFadeInTime;
         request.field_0x0 = self->field_0x18;
         request.field_0x8 = self->volume;
-        fn_7100fd54c4(MusicManager_lccb2cc(), 0, &request, 0x20);
+        fn_7100fd54c4(MusicManager_lccb2cc(), 0, reinterpret_cast<UnkMusicRequest_lfd54c4&>(request), 0x20);
     } else {
         void* manager = MusicManager_lccb2cc();
         const CRntString* name = PathString_lccb2cc(self->path);
