@@ -7,6 +7,7 @@
 #include "game/UnkFxObjectVtable_ovb0041.h"
 #include "game/UnkFxObject_ovb0041.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkLiquidPoolEnter_ovb0075.h"
 #include "game/UnkModelManager.h"
 #include "game/UnkSwitchObject.h"
 #include "game/UnkTU134.h"
@@ -16,28 +17,6 @@
 
 extern const u8 g_unk_71727341c0[] __attribute__((visibility("hidden")));  // the kind-1 effect's path id
 extern const u8 g_unk_71727341e8[] __attribute__((visibility("hidden")));  // the kind-2 effect's path id
-
-struct UnkLiquidPoolFx_ovb0075 {
-    u8 pad_0x0[0x10];
-    void* field_0x10;
-};
-
-struct UnkLiquidPoolEnter_ovb0075 {
-    void** vtable;
-    u8 pad_0x8[0x9b0];
-    s32 field_0x9b8;
-    u8 pad_0x9bc[0x24c];
-    u32 field_0xc08;
-    u8 pad_0xc0c[0x7c];
-    UnkLiquidPoolFx_ovb0075* fx;  // 0xc88
-
-    base::math::Vector3 vf_0x178() { return reinterpret_cast<base::math::Vector3 (*)(UnkLiquidPoolEnter_ovb0075*)>(vtable[0x178 / 8])(this); }
-    base::math::Vector3 vf_0x180() { return reinterpret_cast<base::math::Vector3 (*)(UnkLiquidPoolEnter_ovb0075*)>(vtable[0x180 / 8])(this); }
-    s32 vf_0x258() { return reinterpret_cast<s32 (*)(UnkLiquidPoolEnter_ovb0075*)>(vtable[0x258 / 8])(this); }
-
-    f32 SurfaceY() { return vf_0x180().y + vf_0x178().y * 0.5f; }
-    inline void SetRatio(const f32* height, u32 a, bool b);
-};
 
 static inline UnkModelManager* ModelManager() {
     if (!g_unk_71726b0cd8) {

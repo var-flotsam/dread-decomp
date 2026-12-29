@@ -6,6 +6,7 @@
 #include "base/math/CVectorOps.h"
 #include "game/CCharacterMovement.h"
 #include "game/UnkActor.h"
+#include "game/UnkEmmyObject_0x29ee0.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTU2523.h"
 #include "game/UnkTU308.h"
@@ -39,44 +40,6 @@ struct UnkManagerView_l54bcb8 {
     u8 field_0x1da8[1];  // a callback set told the flag
 };
 
-struct UnkEmmyTuning_l54bcb8 {
-    u8 pad_0x0[0x90];
-    f32 farNear;  // 0x90
-    f32 farAway;  // 0x94
-    bool checkAxes;  // 0x98
-};
-
-struct UnkEmmyContext_l54bcb8 {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10();
-    virtual void vf_0x18();
-    virtual void vf_0x20();
-    virtual void vf_0x28();
-    virtual void vf_0x30();
-    virtual void vf_0x38();
-    virtual void vf_0x40();
-    virtual void vf_0x48();
-    virtual void vf_0x50();
-    virtual void vf_0x58();
-    virtual void vf_0x60();
-    virtual void vf_0x68();
-    virtual void vf_0x70();
-    virtual void vf_0x78();
-    virtual void vf_0x80();
-    virtual void vf_0x88();
-    virtual void vf_0x90();
-    virtual void vf_0x98();
-    virtual void vf_0xa0();
-    virtual void vf_0xa8();
-    virtual void vf_0xb0();
-    virtual void vf_0xb8();
-    virtual void vf_0xc0();
-    virtual void vf_0xc8();
-    virtual void vf_0xd0();
-    virtual UnkEmmyTuning_l54bcb8* vf_0xd8();  // the tuning block
-};
-
 struct UnkEmmyRanges_l54bcb8 {
     f32 rangeView;  // 0x0
     u8 pad_0x4[0x70 - 0x4];
@@ -95,7 +58,7 @@ struct UnkEmmyAI_l54bcb8 {
     u8 pad_0x14b04[0x27720 - 0x14b04];
     bool nearMode;  // 0x27720
     u8 pad_0x27721[0x29ee0 - 0x27721];
-    UnkEmmyContext_l54bcb8* context;  // 0x29ee0
+    UnkEmmyObject_0x29ee0* context;  // 0x29ee0
 };
 static_assert(__builtin_offsetof(UnkEmmyAI_l54bcb8, ranges) == 0x149b0, "UnkEmmyAI_l54bcb8 layout");
 static_assert(__builtin_offsetof(UnkEmmyAI_l54bcb8, nearMode) == 0x27720, "UnkEmmyAI_l54bcb8 layout");
@@ -153,12 +116,12 @@ static inline bool IsOutOfView(UnkEmmyAI_l54bcb8* self) {
         return true;
 
     bool nearMode = self->nearMode;
-    UnkEmmyTuning_l54bcb8* tuning = self->context->vf_0xd8();
-    f32 farDistance = nearMode ? tuning->farNear : tuning->farAway;
+    UnkEmmyBlock_0x29ee0* tuning = self->context->vf_0xd8();
+    f32 farDistance = nearMode ? tuning->field_0x90 : tuning->field_0x94;
     const base::math::CVector3D delta = Position_l54bcb8(self->owner) - TargetPosition_l54bcb8(self->owner);
     if (base::math::Length(delta) <= farDistance)
         return false;
-    if (self->context->vf_0xd8()->checkAxes) {
+    if (self->context->vf_0xd8()->field_0x98) {
         if (!(fabsf(delta.x) > 2700.0f))
             return false;
         return fabsf(delta.y) > 1500.0f;

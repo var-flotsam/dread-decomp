@@ -25,6 +25,7 @@
 #include "game/UnkGameManager.h"
 #include "game/UnkGameManagerDef.h"
 #include "game/UnkGameManagerNamedDef.h"
+#include "game/UnkIdWords_b0200.h"
 #include "game/UnkMapMenuController.h"
 #include "game/UnkMinimapManagerView.h"
 #include "game/UnkMinimapRecord.h"
@@ -77,34 +78,6 @@ UnkIdSlot_b0200* fn_7100eb0058(void* array, u32 index) {
 
 using base::global::CFilePathStrId;
 using base::global::CStrId;
-
-// A string id and two words; moved with the id taken bitwise and the old one left empty, and released in
-// two steps.
-struct UnkIdWords_b0200 {
-    StringPoolEntry* data;
-    u32 field_0x8;
-    u32 field_0xc;
-
-    UnkIdWords_b0200(UnkIdWords_b0200&& other) {
-        data = other.data;
-        StringPoolEntry* empty = &g_string_pool->empty;
-        other.data = empty;
-        field_0x8 = other.field_0x8;
-        field_0xc = other.field_0xc;
-    }
-    ~UnkIdWords_b0200() {
-        if (StringPool* pool = g_string_pool) {
-            if (data && data != &pool->empty) {
-                --data->ref_count;
-                if (data->ref_count == 0) {
-                    StringPool_Release(pool, data);
-                    pool = g_string_pool;
-                }
-            }
-            data = &pool->empty;
-        }
-    }
-};
 
 // Destroys the element at `index` and moves the later ones down.
 void fn_7100eb408c(base::global::CRntVector<UnkIdWords_b0200>* self, u32 index) {

@@ -2,12 +2,11 @@
 // the second collider's mask matches the collision-mask track of its own actor or of the first's, else the
 // result of the component's filter lists.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
-#include <string.h>
-
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/CCollisionComponent.h"
 #include "game/UnkAnimationComponent.h"
+#include "game/UnkObjectArray_7100865d38.h"
 #include "types.h"
 
 using base::reflection::CType;
@@ -58,33 +57,9 @@ struct UnkIgnoreMaskTrack_l866330 {
     u32 except;  // 0x2c
 };
 
-struct UnkCollisionFilter_l866330 {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual u32 vf_0x10(UnkCollisionPair_l866330* pair);
-};
-
-// Up to eight filters in place, the count first.
-struct UnkCollisionFilterList_l866330 {
-    u32 count;
-    u8 storage[8 * sizeof(UnkCollisionFilter_l866330*)];
-
-    UnkCollisionFilter_l866330** begin() { return reinterpret_cast<UnkCollisionFilter_l866330**>(storage); }
-    UnkCollisionFilter_l866330** end() { return begin() + count; }
-    const UnkCollisionFilter_l866330* const* begin() const {
-        return reinterpret_cast<const UnkCollisionFilter_l866330* const*>(storage);
-    }
-
-    UnkCollisionFilterList_l866330(const UnkCollisionFilterList_l866330& other) {
-        memcpy(begin(), other.begin(), other.count * sizeof(UnkCollisionFilter_l866330*));
-        count = other.count;
-    }
-};
-static_assert(sizeof(UnkCollisionFilterList_l866330) == 0x44, "filter list size");
-
 struct UnkCollisionFilters_l866330 {
     u8 unk_0x0[0xd8];
-    UnkCollisionFilterList_l866330* lists;  // 0xd8
+    UnkObjectArray_7100865d38* lists;  // 0xd8
     u8 unk_0xe0[0x8];
     u32 listCount;  // 0xe8
 };
@@ -127,10 +102,10 @@ u32 fn_7100866330(UnkCollisionFilters_l866330* self, UnkCollisionPair_l866330* p
         }
     }
     u32 result = 0;
-    for (UnkCollisionFilterList_l866330* list = self->lists; list != self->lists + self->listCount; ++list) {
-        UnkCollisionFilterList_l866330 filters = *list;
-        for (UnkCollisionFilter_l866330** filter = filters.begin(); filter != filters.end(); ++filter) {
-            result = (*filter)->vf_0x10(pair);
+    for (UnkObjectArray_7100865d38* list = self->lists; list != self->lists + self->listCount; ++list) {
+        UnkObjectArray_7100865d38 filters = *list;
+        for (UnkObject_7100865d38** filter = filters.begin(); filter != filters.end(); ++filter) {
+            result = (*filter)->vf_0x10(reinterpret_cast<UnkCollisionPair_l865d38*>(pair));
             if (result == 1)
                 break;
         }

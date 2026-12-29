@@ -53,33 +53,6 @@ struct UnkAllocatorHandle_ovb0036 {
     u32 field_0xc = 0;
 };
 
-template <class T>
-struct UnkResizedVector_ovb0036 : CRntVector<T> {
-    using CRntVector<T>::CRntVector;
-
-    // Resizes to n entries, zeroing the new ones.
-    void Resize(u32 n) {
-        if (this->count < n) {
-            T* p;
-            if (this->capacity >= n) {
-                p = this->data;
-            } else {
-                p = static_cast<T*>(this->allocator->Allocate((u64)n * sizeof(T), 8, this->flags));
-                if (this->data) {
-                    __builtin_memcpy(p, this->data, (u64)this->count * sizeof(T));
-                    this->allocator->Free(this->data);
-                }
-                this->capacity = n;
-                this->data = p;
-            }
-            __builtin_memset(p + this->count, 0, (u64)(n - this->count) * sizeof(T));
-        } else if (this->count == n) {
-            return;
-        }
-        this->count = n;
-    }
-};
-
 // A string id made from a C string (fn_71000003d4).
 struct UnkNameId_ovb0036 {
     void* data;
@@ -90,7 +63,7 @@ struct UnkNamedFlagObject_ovb0036 {
     void** vtable;
     UnkNameId_ovb0036 name;  // 0x8
     UnkAllocatorHandle_ovb0036<0xe> field_0x10;
-    UnkResizedVector_ovb0036<u64> field_0x20;
+    CRntVector<u64> field_0x20;
     u64 field_0x48;
     u64 field_0x50;
     void* field_0x58;
@@ -110,7 +83,7 @@ void fn_710025bc80(UnkNamedFlagObject_ovb0036* self, const char* text, void* val
 template <u32 Flags>
 struct UnkWordSet_ovb0036 {
     UnkAllocatorHandle_ovb0036<Flags> handle;
-    UnkResizedVector_ovb0036<u64> words;
+    CRntVector<u64> words;
     u64 field_0x38;
     u64 field_0x40;
 

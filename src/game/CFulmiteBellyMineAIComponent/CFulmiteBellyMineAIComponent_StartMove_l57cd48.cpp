@@ -5,36 +5,14 @@
 #include "base/math/Matrix44.h"
 #include "base/math/Vector3.h"
 #include "game/CEnemyMovement.h"
+#include "game/UnkParams_7101a24b80.h"
 #include "game/UnkXformNode.h"
 #include "game/behaviortree/CSwitchBetweenAIModesAction.h"
-#include "game/behaviortree/UnkOpt_l5a5b98.h"
 #include "types.h"
 
 using base::math::Vector3;
 
 struct UnkMineOwner_l57cd48;
-
-// The block sent to the owner's movement (vtable g_unk_7101a24b80, kind 0).
-struct UnkMineMoveParams_l57cd48 {
-    void** vtable;
-    UnkOpt_l5a5b98<u32> field_0x8;
-    UnkOpt_l5a5b98<f32> field_0x10;
-    UnkOpt_l5a5b98<Vector3> field_0x18;
-    UnkOpt_l5a5b98<Vector3> up;  // 0x28
-    u32 kind;                    // 0x38
-
-    UnkMineMoveParams_l57cd48() {
-        vtable = g_unk_7101a24b80 + 2;
-        field_0x8.has = false;
-        field_0x10.has = false;
-        kind = 0;
-        field_0x18.value = Vector3(0.0f, 0.0f, 0.0f);
-        field_0x18.has = false;
-        up.value = Vector3(0.0f, 0.0f, 0.0f);
-        up.has = false;
-    }
-};
-static_assert(__builtin_offsetof(UnkMineMoveParams_l57cd48, kind) == 0x38, "layout");
 
 struct UnkMineMovement_l57cd48 {
     void** vtable;
@@ -105,23 +83,32 @@ void fn_710057cd48(UnkMineAI_l57cd48* self) {
         return;
     self->pending_start = false;
 
-    UnkMineMoveParams_l57cd48 params;
+    // The block sent to the owner's movement.
+    UnkParams_7101a24b80 params;
+    params.vtable = g_unk_7101a24b80 + 2;
+    params.field_0x8.has = false;
+    params.field_0x10.has = false;
+    params.kind = 0;
+    params.field_0x18.value = {};
+    params.field_0x18.has = false;
+    params.field_0x28.value = {};
+    params.field_0x28.has = false;
     self->velocity = self->movement->velocity;
     if (IsNearZero(self->carrier->xform.GetMatrix().m[5], 0.001f)) {
         if (self->carrier->xform.GetMatrix().m[6] > 0.0f) {
-            params.up.Set(Vector3(-0.0f, -1.0f, -0.0f));
+            params.field_0x28.Set(base::math::CVector3D{-0.0f, -1.0f, -0.0f});
             self->velocity.x =
                 self->def->Speed(self->owner) * self->def->wall_x * Sign(self->carrier->xform.GetMatrix().m[1]);
             self->velocity.y = -(self->def->Speed(self->owner) * self->def->wall_y);
         } else {
-            params.up.Set(Vector3(0.0f, 1.0f, 0.0f));
+            params.field_0x28.Set(base::math::CVector3D{0.0f, 1.0f, 0.0f});
             self->velocity.x =
                 self->def->Speed(self->owner) * self->def->wall_x * Sign(self->carrier->xform.GetMatrix().m[1]);
             self->velocity.y = self->def->Speed(self->owner) * self->def->wall_y;
         }
     } else {
         f32 up_y = self->carrier->xform.GetMatrix().m[5];
-        params.up.Set(Vector3(self->direction[0], self->direction[1], 0.0f));
+        params.field_0x28.Set(base::math::CVector3D{self->direction[0], self->direction[1], 0.0f});
         if (up_y < 0.0f) {
             self->velocity.x = self->def->Speed(self->owner) * self->def->ceiling_x * Sign(self->direction[0]);
             self->velocity.y = self->def->Speed(self->owner) * self->def->ceiling_y;

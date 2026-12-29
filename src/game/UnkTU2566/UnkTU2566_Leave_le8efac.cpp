@@ -6,7 +6,6 @@
 #include "base/core/CAsset.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
-#include "base/global/ChainedHashSet.h"
 #include "base/math/CVector.h"
 #include "base/math/UnkScaleTolerance.h"
 #include "base/math/UnkZeroVector3.h"
@@ -19,6 +18,7 @@
 #include "game/UnkGuiRoot.h"
 #include "game/UnkItemBase_71011a91c4.h"
 #include "game/UnkMinimapCallback.h"
+#include "game/UnkMinimapIconSet.h"
 #include "game/UnkRenderManager.h"
 #include "game/UnkMinimapManagerView.h"
 #include "game/UnkTU2566.h"
@@ -32,11 +32,8 @@ using base::global::CStrId;
 using base::math::CVector2D;
 using base::math::CVector3D;
 
-extern "C" void* memset(void*, int, unsigned long);
-
 struct UnkHintRef_ovb0093;
 void fn_7100eb437c(base::DeferredSet<void>* set, void* item);
-void fn_7100eb3d9c(char* value);  // a record's destructor
 
 static inline void LeaveHintSet(UnkMinimapCallback& callback) {
     callback.Leave([](UnkMinimapCallback* cb) {
@@ -93,29 +90,6 @@ struct UnkMinimapEntry_le8efac {
     void* object;            // 0x10
 };
 
-struct UnkMinimapRecordSet_le8efac : base::global::PooledChainedHashSet<UnkMinimapIconNode> {
-    void Clear() {
-        if (node_count) {
-            const u32 n = buckets.count;
-            for (u32 i = 0; i < n; ++i) {
-                UnkMinimapIconNode* record = *reinterpret_cast<UnkMinimapIconNode**>(
-                    fn_7100eb3814(reinterpret_cast<UnkRecordBuckets*>(this), i));
-                while (record) {
-                    UnkMinimapIconNode* next = record->next;
-                    fn_7100eb3d9c(reinterpret_cast<char*>(record));
-                    node_allocator->Free(record);
-                    ++version;
-                    record = next;
-                }
-            }
-            memset(buckets.data, 0, (u64)buckets.capacity * sizeof(void*));
-            node_count = 0;
-            first_node = nullptr;
-            first_bucket = -1;
-        }
-    }
-};
-
 struct UnkMinimapInputOwner_le8efac {
     u8 pad_0x0[0x1d8];
     void* input;  // 0x1d8
@@ -150,7 +124,7 @@ struct UnkMinimapOwner_le8efac {
     u8 pad_0xd641c7;
     CVector2D saved_size;  // 0xd641c8
     u8 pad_0xd641d0[0x40];
-    UnkMinimapRecordSet_le8efac records;  // 0xd64210
+    UnkMinimapIconSet records;  // 0xd64210
     u8 pad_0xd642a0[0x50];
     CRntVector<CStrId> field_0xd642f0;
     u8 pad_0xd64318[0x78];

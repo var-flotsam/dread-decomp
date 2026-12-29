@@ -4,40 +4,20 @@
 // the owned object taken over; the object replaced is told first (vf_0x90) and then deleted.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkCollectionIter.h"
+#include "game/UnkOwnedObject_l243c24.h"
 #include "types.h"
 
-struct UnkActorOwnedObject_b59 {
-    virtual void vf_0x0();
-    virtual ~UnkActorOwnedObject_b59();
-    virtual void vf_0x18();
-    virtual void vf_0x20();
-    virtual void vf_0x28();
-    virtual void vf_0x30();
-    virtual void vf_0x38();
-    virtual void vf_0x40();
-    virtual void vf_0x48();
-    virtual void vf_0x50();
-    virtual void vf_0x58();
-    virtual void vf_0x60();
-    virtual void vf_0x68();
-    virtual void vf_0x70();
-    virtual void vf_0x78();
-    virtual void vf_0x80();
-    virtual void vf_0x88();
-    virtual void vf_0x90();  // told before it is deleted
-};
-
 struct UnkActorOwner_b59 {
-    UnkActorOwnedObject_b59* ptr;
+    UnkOwnedObject_l243c24* ptr;
 
     UnkActorOwner_b59& operator=(UnkActorOwner_b59&& other) {
-        UnkActorOwnedObject_b59* p = other.ptr;
+        UnkOwnedObject_l243c24* p = other.ptr;
         other.ptr = nullptr;
-        UnkActorOwnedObject_b59* old = ptr;
+        UnkOwnedObject_l243c24* old = ptr;
         ptr = p;
         if (old) {
             old->vf_0x90();
-            delete old;
+            old->vf_0x10();
         }
         return *this;
     }

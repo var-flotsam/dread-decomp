@@ -5,24 +5,21 @@
 #include "../../../lib/lua/lua.h"
 #include "base/file/nx/CDeviceNX.h"
 #include "base/file/nx/UnkStrList_l02e468.h"
-#include "base/global/CRntString.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTU2553.h"
 #include "game/UnkTU2677.h"
 #include "base/UnkVtableList.h"
+#include "base/global/UnkOneStepBuiltStrId.h"
 #include "types.h"
 #include "game/UnkTU811.h"
 #include "game/UnkLuaStrData.h"
 #include "game/UnkLuaDoorTarget.h"
 #include "game/CWorldGraph.h"
 
-using base::global::CRntString;
 using base::global::CRntVector;
 using base::global::CStrId;
-using base::global::StringPoolEntry;
-using base::global::StringPool;
 
 void fn_71006f9c98(UnkLuaDoorObj* self, s32 value, CRntVector<s32>* indices);
 
@@ -49,26 +46,6 @@ struct UnkLuaNameList_lfba3f0 : base::UnkVtableList<UnkStrNode_l02e468> {
     ~UnkLuaNameList_lfba3f0() {
         vtable = g_unk_7101a1a070 + 2;
         ClearDestroying();
-    }
-};
-
-// A name read from the list as a string id (fn_7100000850); released in one step.
-struct UnkNameId_lfba3f0 {
-    StringPoolEntry* data;
-
-    explicit UnkNameId_lfba3f0(const CRntString& str) {
-        CStrId_ConstructFromRntString(reinterpret_cast<base::global::StrIdBase*>(this), str, true);
-    }
-    ~UnkNameId_lfba3f0() {
-        if (StringPool* pool = g_string_pool) {
-            if (data && data != &pool->empty) {
-                if (--data->ref_count == 0) {
-                    StringPool_Release(pool, data);
-                    pool = g_string_pool;
-                }
-            }
-            data = &pool->empty;
-        }
     }
 };
 
@@ -103,7 +80,8 @@ int fn_7100fba3f0(lua_State* L) {
     UnkLuaDoorObj* door = &target->objects[index];
     CRntVector<s32> indices(0xf);
     for (UnkStrNode_l02e468* node = names.head; node; node = node->next) {
-        UnkNameId_lfba3f0 node_id(node->str);
+        // A name read from the list as a string id.
+        UnkOneStepBuiltStrId node_id(node->str);
         s32 node_index =
             CWorldGraph_FindNodeIndexById(reinterpret_cast<UnkWorldGraphEntries_b47a3*>(target),
                                           reinterpret_cast<const u64*>(&node_id));

@@ -6,6 +6,7 @@
 
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
+#include "game/UnkRef_7100cc6788.h"
 #include "types.h"
 
 using base::global::CStrId;
@@ -15,15 +16,6 @@ template <class Tag>
 struct UnkSlotArray;
 struct UnkTag_710095025c;
 void fn_710095025c(UnkSlotArray<UnkTag_710095025c>* self, u32 capacity);
-
-// An event: virtual destructor first, reference count at +0x30.
-struct UnkSoundEvent_lcc6788 {
-    virtual ~UnkSoundEvent_lcc6788();
-    u8 pad_0x8[0x28];
-    s32 ref_count;  // 0x30
-    u8 pad_0x34[0x14];
-};
-static_assert(sizeof(UnkSoundEvent_lcc6788) == 0x48, "layout");
 
 // The definition an event is built from (a map value).
 struct UnkSoundEventDef_lcc6788 {
@@ -36,42 +28,19 @@ struct UnkSoundEventArg_lcc6788 {
     u64 b;
 };
 
+// The event as the signature names it.
+struct UnkSoundEvent_lcc6788;
 void fn_7100f0475c(UnkSoundEvent_lcc6788* self, const UnkSoundEventDef_lcc6788* def, void* owner, u64 arg,
                    UnkSoundEventArg_lcc6788 arg2);
 
-// A counted reference to an event.
-struct UnkSoundEventRef_lcc6788 {
-    UnkSoundEvent_lcc6788* ptr;
-
-    UnkSoundEventRef_lcc6788() : ptr(nullptr) {}
-    explicit UnkSoundEventRef_lcc6788(UnkSoundEvent_lcc6788* p) : ptr(p) {
-        if (ptr)
-            ++ptr->ref_count;
-    }
-    UnkSoundEventRef_lcc6788& operator=(const UnkSoundEventRef_lcc6788& other) {
-        if (UnkSoundEvent_lcc6788* p = other.ptr) {
-            UnkSoundEvent_lcc6788* old = ptr;
-            ptr = p;
-            ++p->ref_count;
-            if (old && --old->ref_count == 0)
-                delete old;
-        }
-        return *this;
-    }
-    ~UnkSoundEventRef_lcc6788() {
-        if (ptr && --ptr->ref_count == 0)
-            delete ptr;
-    }
-};
-
 // A slot of the event list: a counted reference.
 struct UnkSoundEventSlot_lcc6788 {
-    UnkSoundEvent_lcc6788* ptr;
+    UnkRefCounted_7100f0475c* ptr;
 
-    void Assign(UnkSoundEvent_lcc6788* p) {
+    void Assign(UnkRefCounted_7100f0475c* p) {
         if (p) {
             ++p->ref_count;
-            if (UnkSoundEvent_lcc6788* old = ptr) {
+            if (UnkRefCounted_7100f0475c* old = ptr) {
                 if (--old->ref_count == 0)
                     delete old;
             }
@@ -89,7 +58,7 @@ struct UnkSoundEventList_lcc6788 {
     u32 flags;
     void* allocator;
 
-    void PushBack(const UnkSoundEventRef_lcc6788& value) {
+    void PushBack(const UnkRef_7100cc6788& value) {
         u32 n = count;
         u32 new_capacity = capacity;
         if (new_capacity <= n && step != 0)
@@ -138,15 +107,15 @@ struct UnkSoundEventLogic_lcc6788 {
 };
 static_assert(__builtin_offsetof(UnkSoundEventLogic_lcc6788, defs) == 0x68, "layout");
 
-UnkSoundEventRef_lcc6788 fn_7100cc6788(UnkSoundEventLogic_lcc6788* self, const CStrId* name, void* owner,
-                                       const u64* arg, const UnkSoundEventArg_lcc6788* arg2) {
-    UnkSoundEventRef_lcc6788 result;
+UnkRef_7100cc6788 fn_7100cc6788(UnkSoundEventLogic_lcc6788* self, const CStrId* name, void* owner,
+                                const u64* arg, const UnkSoundEventArg_lcc6788* arg2) {
+    UnkRef_7100cc6788 result;
     const UnkSoundEventDef_lcc6788* def = self->defs.Find(*name);
     if (!def)
         return result;
-    UnkSoundEvent_lcc6788* event = static_cast<UnkSoundEvent_lcc6788*>(AllocateObject(0x48, 5));
-    fn_7100f0475c(event, def, owner, *arg, *arg2);
-    UnkSoundEventRef_lcc6788 ref(event);
+    UnkRefCounted_7100f0475c* event = static_cast<UnkRefCounted_7100f0475c*>(AllocateObject(0x48, 5));
+    fn_7100f0475c(reinterpret_cast<UnkSoundEvent_lcc6788*>(event), def, owner, *arg, *arg2);
+    UnkRef_7100cc6788 ref(event);
     result = ref;
     self->events.PushBack(ref);
     return result;
