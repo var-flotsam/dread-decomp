@@ -4,6 +4,7 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "base/global/timeline/TLayers.h"
+#include "base/math/CVector.h"
 #include "base/math/Matrix44.h"
 #include "base/math/Vector3.h"
 #include "base/reflection/UnkClassGetters.h"
@@ -31,22 +32,17 @@ struct UnkGhostAura_b0040;
 bool fn_710030b448(UnkGhostAura_b0040* self, s32 state, bool flag);
 void fn_7100316014();
 
-struct UnkReqSpeed_l30c7a8 {
-    f32 x;
-    f32 y;
-};
-
 // The parameters of a movement state (the vtable names the state).
 struct UnkRequest_l30c7a8 : UnkGroundRequestBase_l99db00 {
     ActionInsertRequest params;
     u32 mode;
-    UnkReqSpeed_l30c7a8 speed;
+    base::math::CVector2D speed;
     u32 field_0x44;
 
     UnkRequest_l30c7a8(const ActionBlendTime& time, const AnimTimeRef& start, void* state_vtable)
         : params(time, start, base::global::timeline::AllLayers().bits) {
         mode = 3;
-        speed = UnkReqSpeed_l30c7a8();
+        speed = base::math::CVector2D();
         field_0x44 = 0;
         vtable = state_vtable;
     }

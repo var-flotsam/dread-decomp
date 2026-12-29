@@ -4,6 +4,7 @@
 // (+0x3a0), and, unless fn_7100df5a4c says otherwise, clears two timeline keys.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../game_s2/UnkSpitSend.h"
+#include "base/StateMachine.h"
 #include "base/math/Matrix44.h"
 #include "base/reflection/CClass.h"
 #include "base/reflection/UnkClassGetters.h"
@@ -24,36 +25,27 @@ using base::reflection::ReflectedObject;
 struct UnkActorTarget;
 struct UnkV4_b47;
 
-struct UnkBoostState_l33cf48 {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10(s32 previous);  // entered
-    virtual void vf_0x18(s32 next);      // left
-    u64 field_0x8;
-    s32 id;
-};
-
 struct UnkBoostMachine_l33cf48 {
     virtual void vf_0x0();
     virtual void vf_0x8();
     virtual void vf_0x10();
     virtual void vf_0x18();
-    virtual void vf_0x20(UnkBoostState_l33cf48* previous, UnkBoostState_l33cf48* next);
-    virtual void vf_0x28(UnkBoostState_l33cf48* current, UnkBoostState_l33cf48* next);
+    virtual void vf_0x20(base::State* previous, base::State* next);
+    virtual void vf_0x28(base::State* current, base::State* next);
 
     u64 field_0x8;
-    UnkBoostState_l33cf48* current;
-    UnkBoostState_l33cf48* previous;
+    base::State* current;
+    base::State* previous;
     u32 count;
-    u8 storage[16 * sizeof(UnkBoostState_l33cf48*)];
+    u8 storage[16 * sizeof(base::State*)];
     s32 pending;
     bool busy;
 
-    UnkBoostState_l33cf48** begin() { return reinterpret_cast<UnkBoostState_l33cf48**>(storage); }
-    UnkBoostState_l33cf48** end() { return begin() + count; }
+    base::State** begin() { return reinterpret_cast<base::State**>(storage); }
+    base::State** end() { return begin() + count; }
 
-    UnkBoostState_l33cf48* Find(s32 id) {
-        UnkBoostState_l33cf48** it = begin();
+    base::State* Find(s32 id) {
+        base::State** it = begin();
         for (; it != end(); ++it) {
             if ((*it)->id == id)
                 break;
@@ -66,14 +58,14 @@ struct UnkBoostMachine_l33cf48 {
         if (busy)
             return;
         if (!current || current->id != id) {
-            if (UnkBoostState_l33cf48* next = Find(id)) {
+            if (base::State* next = Find(id)) {
                 if (current) {
-                    current->vf_0x18(id);
+                    current->OnLeave(id);
                     vf_0x28(current, next);
                 }
                 previous = current;
                 current = next;
-                next->vf_0x10(previous ? previous->id : 4);
+                next->OnEnter(previous ? previous->id : 4);
                 vf_0x20(previous, next);
             }
         }

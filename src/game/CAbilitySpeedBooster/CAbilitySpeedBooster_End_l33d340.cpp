@@ -2,6 +2,7 @@
 // the player's and camera actor's model colour, restarts the boost track and runs CAbility's end.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../game_s2/UnkSpitSend.h"
+#include "base/StateMachine.h"
 #include "base/reflection/CClass.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
@@ -22,36 +23,27 @@ struct UnkSpeedBoosterAbility_ovb0088;
 extern const u8 g_unk_7101649064[] __attribute__((visibility("hidden")));  // the model colour of the end
 extern const u8 g_unk_7101649074[] __attribute__((visibility("hidden")));
 
-struct UnkBoostState_l33d340 {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10(s32 previous);  // entered
-    virtual void vf_0x18(s32 next);      // left
-    u64 field_0x8;
-    s32 id;
-};
-
 struct UnkBoostMachine_l33d340 {
     virtual void vf_0x0();
     virtual void vf_0x8();
     virtual void vf_0x10();
     virtual void vf_0x18();
-    virtual void vf_0x20(UnkBoostState_l33d340* previous, UnkBoostState_l33d340* next);
-    virtual void vf_0x28(UnkBoostState_l33d340* current, UnkBoostState_l33d340* next);
+    virtual void vf_0x20(base::State* previous, base::State* next);
+    virtual void vf_0x28(base::State* current, base::State* next);
 
     u64 field_0x8;
-    UnkBoostState_l33d340* current;
-    UnkBoostState_l33d340* previous;
+    base::State* current;
+    base::State* previous;
     u32 count;
-    u8 storage[16 * sizeof(UnkBoostState_l33d340*)];
+    u8 storage[16 * sizeof(base::State*)];
     s32 pending;
     bool busy;
 
-    UnkBoostState_l33d340** begin() { return reinterpret_cast<UnkBoostState_l33d340**>(storage); }
-    UnkBoostState_l33d340** end() { return begin() + count; }
+    base::State** begin() { return reinterpret_cast<base::State**>(storage); }
+    base::State** end() { return begin() + count; }
 
-    UnkBoostState_l33d340* Find(s32 id) {
-        UnkBoostState_l33d340** it = begin();
+    base::State* Find(s32 id) {
+        base::State** it = begin();
         for (; it != end(); ++it) {
             if ((*it)->id == id)
                 break;
@@ -64,14 +56,14 @@ struct UnkBoostMachine_l33d340 {
         if (busy)
             return;
         if (!current || current->id != id) {
-            if (UnkBoostState_l33d340* next = Find(id)) {
+            if (base::State* next = Find(id)) {
                 if (current) {
-                    current->vf_0x18(id);
+                    current->OnLeave(id);
                     vf_0x28(current, next);
                 }
                 previous = current;
                 current = next;
-                next->vf_0x10(previous ? previous->id : 4);
+                next->OnEnter(previous ? previous->id : 4);
                 vf_0x20(previous, next);
             }
         }

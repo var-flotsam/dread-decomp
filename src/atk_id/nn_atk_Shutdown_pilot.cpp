@@ -2,26 +2,22 @@
 // is stopped (fn_710122bee4), set to state 3 and removed (fn_710122c958); then the two sub-objects and
 // the object itself are released with fn_710122ad74.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "game/UnkAtkListLink_b0148.h"
 #include "game/UnkTU2772.h"
 #include "types.h"
 
-struct UnkListNode_nn_atk_Shutdown_pilot {
-    UnkListNode_nn_atk_Shutdown_pilot* prev;
-    UnkListNode_nn_atk_Shutdown_pilot* next;
-};
-
 struct UnkListItem {
     u8 pad_0x0[0x3d8];
-    UnkListNode_nn_atk_Shutdown_pilot node;
+    UnkAtkListLink_b0148 node;
 
-    static UnkListItem* FromNode(UnkListNode_nn_atk_Shutdown_pilot* node) {
+    static UnkListItem* FromNode(UnkAtkListLink_b0148* node) {
         return reinterpret_cast<UnkListItem*>(reinterpret_cast<u8*>(node) - __builtin_offsetof(UnkListItem, node));
     }
 };
 
 struct UnkListOwner {
     u8 pad_0x0[0x18];
-    UnkListNode_nn_atk_Shutdown_pilot items;  // 0x18
+    UnkAtkListLink_b0148 items;  // 0x18
     bool active;        // 0x28
     u8 pad_0x29[7];
     void* field_0x30;
@@ -34,7 +30,7 @@ void fn_710122ad74(void* object);
 void fn_710122c8c0(UnkListOwner* self) {
     if (!self->active)
         return;
-    for (UnkListNode_nn_atk_Shutdown_pilot* node = self->items.next; &self->items != node;) {
+    for (UnkAtkListLink_b0148* node = self->items.next; &self->items != node;) {
         UnkListItem* item = UnkListItem::FromNode(node);
         node = node->next;
         fn_710122bee4(item);

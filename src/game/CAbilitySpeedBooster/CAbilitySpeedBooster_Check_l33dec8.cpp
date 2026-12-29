@@ -1,6 +1,7 @@
 // CAbilitySpeedBooster's unit (tools/tu_map.py): the ability's per-frame check. Moves the boost state machine to
 // state 3 when the owner may not keep boosting, else keeps the boost animation in step.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "base/StateMachine.h"
 #include "base/UnkCountedArray.h"
 #include "base/reflection/CClass.h"
 #include "base/reflection/UnkClassGetters.h"
@@ -14,28 +15,19 @@
 #include "game/UnkSlomoFlags.h"
 #include "types.h"
 
-struct UnkBoostState_l33dec8 {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10(s32 previous);  // entered
-    virtual void vf_0x18(s32 next);      // left
-    u64 field_0x8;
-    s32 id;
-};
-
 // The boost state machine: 4 meaning no state.
 struct UnkBoostMachine_l33dec8 {
     virtual void vf_0x0();
     virtual void vf_0x8();
     virtual void vf_0x10();
     virtual void vf_0x18();
-    virtual void vf_0x20(UnkBoostState_l33dec8* previous, UnkBoostState_l33dec8* next);
-    virtual void vf_0x28(UnkBoostState_l33dec8* current, UnkBoostState_l33dec8* next);
+    virtual void vf_0x20(base::State* previous, base::State* next);
+    virtual void vf_0x28(base::State* current, base::State* next);
 
     u64 field_0x8;
-    UnkBoostState_l33dec8* current;
-    UnkBoostState_l33dec8* previous;
-    base::UnkCountedArray<UnkBoostState_l33dec8*, 16> states;
+    base::State* current;
+    base::State* previous;
+    base::UnkCountedArray<base::State*, 16> states;
     s32 pending;
     bool busy;
 
@@ -43,16 +35,16 @@ struct UnkBoostMachine_l33dec8 {
         pending = id;
         if (busy)
             return;
-        UnkBoostState_l33dec8* cur = current;
+        base::State* cur = current;
         if (!cur || cur->id != id) {
-            if (UnkBoostState_l33dec8* next = base::FindState(states, id)) {
+            if (base::State* next = base::FindState(states, id)) {
                 if (cur) {
-                    cur->vf_0x18(id);
+                    cur->OnLeave(id);
                     vf_0x28(current, next);
                 }
                 previous = current;
                 current = next;
-                next->vf_0x10(previous ? previous->id : 4);
+                next->OnEnter(previous ? previous->id : 4);
                 vf_0x20(previous, next);
             }
         }

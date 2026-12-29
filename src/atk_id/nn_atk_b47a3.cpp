@@ -1,13 +1,9 @@
 // nn::atk unit (tools/tu_map.py): small accessors of the sound library's objects (a clamped volume setter,
 // a kind mask test, list counts and walks, a buffer initialiser, two size computations).
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "game/UnkAtkListLink_b0148.h"
 #include "game/UnkTU2772.h"
 #include "types.h"
-
-struct UnkAtkLink_b47a3 {
-    UnkAtkLink_b47a3* prev;
-    UnkAtkLink_b47a3* next;
-};
 
 struct UnkAtkVolumeHolder_b47a3 {
     u8 unk_0x0[0x1e8];
@@ -44,12 +40,12 @@ bool fn_71012136d0(s32 kind) {
 
 struct UnkAtkListHolder_b47a3 {
     u8 unk_0x0[0x890];
-    UnkAtkLink_b47a3 head;
+    UnkAtkListLink_b0148 head;
 };
 
 u32 fn_710121532c(UnkAtkListHolder_b47a3* self) {
     u32 n = 0;
-    for (UnkAtkLink_b47a3* it = self->head.next; it != &self->head; it = it->next)
+    for (UnkAtkListLink_b0148* it = self->head.next; it != &self->head; it = it->next)
         ++n;
     return n;
 }
@@ -65,18 +61,18 @@ struct UnkAtkFlagged_b47a3 {
     u8 unk_0x1[0xf];
     u16 flags;
     u8 unk_0x12[0xb0 - 0x12];
-    UnkAtkLink_b47a3 link;
+    UnkAtkListLink_b0148 link;
 };
 
 struct UnkAtkFlaggedList_b47a3 {
     u8 unk_0x0[8];
-    UnkAtkLink_b47a3 head;
+    UnkAtkListLink_b0148 head;
 };
 
 void fn_710122f510(UnkAtkFlaggedList_b47a3* self, u32 mask) {
-    UnkAtkLink_b47a3* it = self->head.next;
+    UnkAtkListLink_b0148* it = self->head.next;
     while (&self->head != it) {
-        UnkAtkLink_b47a3* next = it->next;
+        UnkAtkListLink_b0148* next = it->next;
         UnkAtkFlagged_b47a3* e = reinterpret_cast<UnkAtkFlagged_b47a3*>(reinterpret_cast<char*>(it) - 0xb0);
         if (e->active)
             e->flags |= mask;

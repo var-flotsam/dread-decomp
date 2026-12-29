@@ -3,7 +3,9 @@
 // colours and restores the fade and the name of a cool shinespark.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../../src/game_s2/UnkSpitSend.h"
+#include "base/StateMachine.h"
 #include "base/global/CStrId.h"
+#include "base/math/CVector.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
@@ -30,22 +32,17 @@ __attribute__((visibility("hidden"))) extern base::global::CStrId g_unk_71726b09
 extern const u8 g_unk_7101648f08[] __attribute__((visibility("hidden")));
 extern const u8 g_unk_7101648f18[] __attribute__((visibility("hidden")));
 
-struct UnkReqSpeed_l32995c {
-    f32 x;
-    f32 y;
-};
-
 // The request handed to the movement: which state it asks for is in its vtable.
 struct UnkRequest_l32995c : UnkGroundRequestBase_l99db00 {
     ActionInsertRequest params;
     u32 mode;
-    UnkReqSpeed_l32995c speed;
+    base::math::CVector2D speed;
     u32 field_0x44;
 
     UnkRequest_l32995c(const ActionBlendTime& time, const AnimTimeRef& start, void* state_vtable)
         : params(time, start, base::global::timeline::AllLayers().bits) {
         mode = 3;
-        speed = UnkReqSpeed_l32995c();
+        speed = base::math::CVector2D();
         field_0x44 = 0;
         vtable = state_vtable;
     }
@@ -105,36 +102,27 @@ struct UnkShinesparkLink_l32995c {
     bool field_0xd2;
 };
 
-struct UnkShinesparkState_l32995c {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10(s32 previous);  // entered
-    virtual void vf_0x18(s32 next);      // left
-    u64 field_0x8;
-    s32 id;
-};
-
 struct UnkShinesparkMachine_l32995c {
     virtual void vf_0x0();
     virtual void vf_0x8();
     virtual void vf_0x10();
     virtual void vf_0x18();
-    virtual void vf_0x20(UnkShinesparkState_l32995c* previous, UnkShinesparkState_l32995c* next);
-    virtual void vf_0x28(UnkShinesparkState_l32995c* current, UnkShinesparkState_l32995c* next);
+    virtual void vf_0x20(base::State* previous, base::State* next);
+    virtual void vf_0x28(base::State* current, base::State* next);
 
     u64 field_0x8;
-    UnkShinesparkState_l32995c* current;
-    UnkShinesparkState_l32995c* previous;
+    base::State* current;
+    base::State* previous;
     u32 count;
-    u8 storage[16 * sizeof(UnkShinesparkState_l32995c*)];
+    u8 storage[16 * sizeof(base::State*)];
     s32 pending;
     bool busy;
 
-    UnkShinesparkState_l32995c** begin() { return reinterpret_cast<UnkShinesparkState_l32995c**>(storage); }
-    UnkShinesparkState_l32995c** end() { return begin() + count; }
+    base::State** begin() { return reinterpret_cast<base::State**>(storage); }
+    base::State** end() { return begin() + count; }
 
-    UnkShinesparkState_l32995c* Find(s32 id) {
-        UnkShinesparkState_l32995c** it = begin();
+    base::State* Find(s32 id) {
+        base::State** it = begin();
         for (; it != end(); ++it) {
             if ((*it)->id == id)
                 break;
@@ -149,14 +137,14 @@ struct UnkShinesparkMachine_l32995c {
         if (busy)
             return;
         if (!current || current->id != id) {
-            if (UnkShinesparkState_l32995c* next = Find(id)) {
+            if (base::State* next = Find(id)) {
                 if (current) {
-                    current->vf_0x18(id);
+                    current->OnLeave(id);
                     vf_0x28(current, next);
                 }
                 previous = current;
                 current = next;
-                next->vf_0x10(previous ? previous->id : 6);
+                next->OnEnter(previous ? previous->id : 6);
                 vf_0x20(previous, next);
             }
         }

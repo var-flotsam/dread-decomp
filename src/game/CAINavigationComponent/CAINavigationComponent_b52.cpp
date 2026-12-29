@@ -10,6 +10,7 @@
 #include "game/CComponent.h"
 #include "game/CEnemyMovement.h"
 #include "game/UnkComponent.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 using base::global::StringPoolEntry;
@@ -22,22 +23,13 @@ struct UnkNavComponent_b50;
 bool fn_71006f540c(UnkNavComponent_b50* self, u32 value);
 bool fn_71006f549c(UnkNavComponent_b50* self, u32 value);
 
-// A counted link to the owner a callback is registered with (as CAINavigationComponent_b39.cpp's).
-struct UnkNavLink_b52 {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void Release();  // 0x10
-    u32 ref_count;  // 0x8
-    void* owner;    // 0x10
-};
-
 // The callbacks share their first 0x20 bytes: vtable, object and member-function pointer; the link at
-// +0x18 overlays the adjustment once registered.
+// +0x18, the weak handle of the owner the callback is registered with, overlays the adjustment once registered.
 struct UnkNavCallback_b52 {
     void** vtable;
     void* object;
     bool (*method)(UnkNavComponent_b50*, u32);
-    UnkNavLink_b52* link;
+    WeakHandle* link;
 };
 
 // As src/game/CAINavigationComponent/CAINavigationComponent_b39.cpp and
@@ -48,12 +40,12 @@ struct UnkListener_ain;
 template <int Which>
 static inline void Detach_b52(UnkNavCallback_b52* self, void** vtable) {
     self->vtable = vtable;
-    UnkNavLink_b52* link = self->link;
+    WeakHandle* link = self->link;
     if (!link)
         return;
-    if (void* owner = link->owner) {
+    if (UnkWeakTarget* owner = link->target) {
         if (Which == 0)
-            fn_7101137c84(static_cast<UnkLinkOwner_ain*>(owner), reinterpret_cast<UnkListener_ain*>(self));
+            fn_7101137c84(reinterpret_cast<UnkLinkOwner_ain*>(owner), reinterpret_cast<UnkListener_ain*>(self));
         else
             fn_71010cb2fc(owner, self);
         link = self->link;
@@ -61,7 +53,7 @@ static inline void Detach_b52(UnkNavCallback_b52* self, void** vtable) {
             return;
     }
     if (--link->ref_count == 0)
-        link->Release();
+        link->vf_0x10();
 }
 
 struct UnkNavComponentTail_b52 {

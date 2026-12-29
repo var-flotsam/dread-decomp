@@ -3,6 +3,7 @@
 // destructors (its six value holders at +0xe8, the member at +0x10, then fn_7101043934; inlined in
 // CAbilityOpticCamouflage's deleting destructor).
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "base/UnkCloneHelpers.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/CAbility.h"
 #include "game/CGameObject.h"
@@ -49,26 +50,17 @@ bool fn_71002f92d4(UnkAbilityAmount_ovb0095* self) {
 struct UnkCameraCtrl_ovb0049;
 struct UnkOpticAbility_ovb0059;
 
-struct UnkClearedPair_ovb0095 {
-    u64 a, b;
-
-    ~UnkClearedPair_ovb0095() {
-        a = 0;
-        b = 0;
-    }
-};
-
 // A value holder: a reflected value and four pairs cleared on destruction.
 struct UnkAbilityValueHolder_ovb0095 {
     void** vtable;
     u64 field_0x8;
     u64 field_0x10;
     base::reflection::UnkReflValue value;
-    UnkClearedPair_ovb0095 pairs[4];
+    base::UnkClearedPair pairs[4];
 
     void Destroy() {
         for (int i = 3; i >= 0; --i)
-            pairs[i].~UnkClearedPair_ovb0095();
+            pairs[i].~UnkClearedPair();
         vtable = &g_unk_7101a225f8[2];
         fn_71000a1c60(&value);
     }

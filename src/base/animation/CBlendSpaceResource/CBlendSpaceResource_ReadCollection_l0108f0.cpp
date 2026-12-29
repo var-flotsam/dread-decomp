@@ -13,6 +13,7 @@
 #include "base/reflection/ReflectedAttributes.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReadFrame.h"
+#include "base/reflection/UnkReadTypedValue.h"
 #include "base/reflection/UnkReflCast.h"
 #include "base/reflection/UnkReflObjectRead.h"
 #include "base/reflection/UnkReflValue.h"
@@ -32,26 +33,9 @@ using base::reflection::ValueType;
 void fn_7100010c60(const UnkParseContext* ctx, const CType* type);
 struct UnkTypedRefWriter_l0f21bc;
 
-// A reflected value that releases what it holds.
-struct UnkOwnedValue_0108f0 : UnkReflValue {
-    UnkOwnedValue_0108f0() {
-        data = nullptr;
-        type = nullptr;
-        alloc_flags = 2;
-        by_reference = 1;
-    }
-    ~UnkOwnedValue_0108f0() { fn_71000a1c60(this); }
-};
-
 static inline void AssignValue(UnkReflValue* self, const UnkReflValue* other) {
     fn_71000a1ba4(reinterpret_cast<UnkAssignedRecord_a1ba4*>(self),
                   reinterpret_cast<const UnkAssignedRecord_a1ba4*>(other));
-}
-
-static inline void* ValuePointer(UnkReflValue* value) {
-    if (!value->type)
-        return nullptr;
-    return const_cast<void*>(base::reflection::refl_ArgValue<void>(value));
 }
 
 // Reads the file's next value into the `type` object at `ptr`.
@@ -67,7 +51,7 @@ static inline bool ReadInto(CRntFile* file, UnkReflValue* value) {
 
 // Reads a map's key of `type`; an empty value when the file has none.
 static inline void ReadKey(UnkReflValue* result, CRntFile* file, const CType* type) {
-    UnkOwnedValue_0108f0 value;
+    base::reflection::UnkScopedReflValue value;
     fn_71000a2014(&value, type);
     if (ReadInto(file, &value))
         fn_71000a179c(result, &value);
@@ -113,7 +97,7 @@ s32 fn_71000108f0(UnkParseContext* self, UnkReadFrame_0108f0* frame) {
     for (u32 i = 0; i < count; ++i) {
         s32 failed = 0;
         {
-            UnkOwnedValue_0108f0 key;
+            base::reflection::UnkScopedReflValue key;
             if (frame->kind == 2) {
                 UnkReflValue read;
                 ReadKey(&read, reinterpret_cast<CRntFile*>(self->reader), frame->key_type);
