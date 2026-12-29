@@ -1184,7 +1184,7 @@ address,size,name,name_source,subsystem,status
 0x710114c618,608,fn_710114c618,unknown,game/components?,O
 0x710114c878,984,CPositionalSoundComponent_ReadProperty,inferred,game/components?,O
 0x710114cc50,128,fn_710114cc50,unknown,game/components?,O
-0x710114ccd0,132,fn_710114ccd0,unknown,game/components?,U
+0x710114ccd0,132,fn_710114ccd0,unknown,game/components?,m
 0x710114cd54,28,fn_710114cd54,unknown,game/components?,O
 0x710114cd70,28,fn_710114cd70,unknown,game/components?,O
 0x710114cd8c,56,fn_710114cd8c,unknown,game/components?,O

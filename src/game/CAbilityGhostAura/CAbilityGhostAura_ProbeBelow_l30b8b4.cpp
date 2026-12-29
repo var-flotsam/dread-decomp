@@ -89,6 +89,7 @@ static inline UnkMove_b152* Movement(const UnkGhostAura_l30b8b4* self) {
     return owner->actor->movement;
 }
 
+// NON_MATCHING(minor): the same instructions in another order or with other registers; proved equivalent by tools/equiv_test.py.
 bool fn_710030b8b4(UnkSelf_710030c0c0* self, void* a2, void* zero) {
     UnkMove_b152* movement = Movement(reinterpret_cast<const UnkGhostAura_l30b8b4*>(self));
     UnkCharacterMovement* character = movement ? movement->vf_0x2a8() : nullptr;

@@ -3953,7 +3953,7 @@ address,size,name,name_source,subsystem,status
 0x71007c4a54,576,fn_71007c4a54,unknown,game/components?,O
 0x71007c4c94,1712,fn_71007c4c94,unknown,game/components?,O
 0x71007c5344,512,fn_71007c5344,unknown,game/components?,O
-0x71007c5544,528,fn_71007c5544,unknown,game/components?,U
+0x71007c5544,528,fn_71007c5544,unknown,game/components?,m
 0x71007c5754,968,fn_71007c5754,unknown,game/components?,O
 0x71007c5b1c,4,fn_71007c5b1c,unknown,game/components?,O
 0x71007c5b20,4,fn_71007c5b20,unknown,game/components?,O
