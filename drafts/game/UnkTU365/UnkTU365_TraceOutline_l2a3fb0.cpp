@@ -12,6 +12,11 @@
 
 using base::math::CVector2D;
 
+struct UnkNavGenerator_ovb0229;
+struct UnkPortalList_l28e928;
+struct UnkPolygon_l28e928;
+struct UnkPortal_l28e928;
+
 // Segment `index` of an outline (the segment after the last point wraps to the first).
 inline UnkSegment2D Segment_l2a3fb0(const UnkTileOutline* outline, u32 index) {
     const UnkTilePoint* points = outline->points.data;
@@ -29,7 +34,6 @@ inline CVector2D SegmentEnd_l2a3fb0(const UnkTileOutline* outline, u32 index) {
     return Segment_l2a3fb0(outline, index).end;
 }
 
-// The end point of segment `index`, or `fallback` without an outline.
 inline const CVector2D& End_l2a3fb0(const UnkSegment2D& segment) { return segment.end; }
 
 // An edge between two outline segments; each end falls back to a stored point when it has no outline.
@@ -66,7 +70,7 @@ inline bool Near_l2a3fb0(const CVector2D& p, const CVector2D& q) {
 }
 
 // Whether the point is further than a unit from `q`.
-inline bool Far_l2a3fb0(const CVector2D& p, const CVector2D& q) {
+inline bool Far_l2a3fb0(const CVector2D& p, CVector2D q) {
     return !Within_l2a3fb0(p.x, q.x) || !Within_l2a3fb0(p.y, q.y);
 }
 
@@ -80,8 +84,10 @@ inline void AddPoint_l2a3fb0(UnkTileOutline* outline, const CVector2D& p) {
     fn_7100118b94(outline, reinterpret_cast<UnkVec3_71003e6530*>(&point));
 }
 
-u32 fn_71002a3fb0(void* self, void* context, UnkTileOutline* outline, UnkNavEdge_l2a3fb0* edge, bool reverse,
-                  bool flag) {
+u32 fn_71002a3fb0(UnkNavGenerator_ovb0229* self, UnkPortalList_l28e928* portals, UnkPolygon_l28e928* polygon,
+                  UnkPortal_l28e928* portal, bool reverse, bool flag) {
+    UnkTileOutline* outline = reinterpret_cast<UnkTileOutline*>(polygon);
+    UnkNavEdge_l2a3fb0* edge = reinterpret_cast<UnkNavEdge_l2a3fb0*>(portal);
     outline->points.count = 0;
     outline->field_0x28 = 0.0f;
     outline->field_0x2c = false;
@@ -125,7 +131,7 @@ u32 fn_71002a3fb0(void* self, void* context, UnkTileOutline* outline, UnkNavEdge
         if (count == 0 || Far_l2a3fb0(LastPoint_l2a3fb0(outline), point))
             AddPoint_l2a3fb0(outline, point);
 
-        edge = fn_71002a4e74(UnkNoArg(), cur, cur_index, next_index, &prev, &next, context, edge, flag);
+        edge = fn_71002a4e74(UnkNoArg(), cur, cur_index, next_index, &prev, &next, portals, edge, flag);
 
         if (edge) {
             if (edge->IsA(cur, cur_index)) {

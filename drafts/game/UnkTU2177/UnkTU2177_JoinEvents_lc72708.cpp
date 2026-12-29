@@ -36,23 +36,23 @@ struct UnkVec2_lc72708 {
     f32 y;
 };
 
-static inline bool IsApart(f32 a, f32 b, f32 tolerance) {
+inline bool IsApart(f32 a, f32 b, f32 tolerance) {
     return a - tolerance > b || a + tolerance < b;
 }
 
-static inline bool operator!=(const UnkVec2_lc72708& a, const UnkVec2_lc72708& b) {
+inline bool operator!=(const UnkVec2_lc72708& a, const UnkVec2_lc72708& b) {
     return IsApart(a.x, b.x, g_unk_7101647774) || IsApart(a.y, b.y, g_unk_7101647774);
 }
 
-static inline bool IsNear(f32 a, f32 b, f32 tolerance) {
+inline bool IsNear(f32 a, f32 b, f32 tolerance) {
     return a - tolerance <= b && a + tolerance >= b;
 }
 
-static inline bool IsNear(const UnkVec2_lc72708& a, const UnkVec2_lc72708& b, f32 tolerance) {
+inline bool IsNear(const UnkVec2_lc72708& a, const UnkVec2_lc72708& b, f32 tolerance) {
     return IsNear(a.x, b.x, tolerance) && IsNear(a.y, b.y, tolerance);
 }
 
-static inline UnkVec2_lc72708 ToVec2(const base::math::CVector3D& v) {
+inline UnkVec2_lc72708 ToVec2(const base::math::CVector3D& v) {
     UnkVec2_lc72708 out;
     fn_710007b430(reinterpret_cast<base::math::CVector2D*>(&out), &v);
     return out;
@@ -98,14 +98,12 @@ struct UnkOutline_lc72708 {
     u32 EdgeCount() const { return count - ((closed == 0) & (count != 0)); }
     u32 LastEdge() const { return EdgeCount() - 1; }
     u32 NextEdge(u32 i) const { return LastEdge() == i ? 0 : i + 1; }
-    const UnkVec2_lc72708& EdgeEnd(u32 i) const {
-        return count - 1 == i ? vertices[0].pos : vertices[i + 1].pos;
-    }
+    const UnkVec2_lc72708& EdgeEnd(u32 i) const { return count - 1 == i ? vertices[0].pos : vertices[i + 1].pos; }
     UnkEdge_lc72708 Edge(u32 i) const { return UnkEdge_lc72708(vertices[i].pos, EdgeEnd(i)); }
 };
 
 // The edge after edge `i`, or the empty one at its end when the outline stops there.
-static inline UnkEdge_lc72708 EdgeAfter(const UnkOutline_lc72708* outline, u32 i) {
+inline UnkEdge_lc72708 EdgeAfter(const UnkOutline_lc72708* outline, u32 i) {
     if (outline->closed || outline->LastEdge() > i)
         return outline->Edge(outline->NextEdge(i));
     UnkEdge_lc72708 edge = outline->Edge(i);
@@ -140,7 +138,7 @@ struct UnkRecord_lc72708 {
 };
 static_assert(sizeof(UnkRecord_lc72708) == 0x28, "UnkRecord_lc72708 layout");
 
-static inline bool operator==(const UnkRecord_lc72708& a, const UnkRecord_lc72708& b) {
+inline bool operator==(const UnkRecord_lc72708& a, const UnkRecord_lc72708& b) {
     return IsNear(a.pos, b.pos, 1.0f) && a.angle == b.angle && a.outline == b.outline;
 }
 
@@ -215,25 +213,25 @@ struct UnkEvents_lc72708 : UnkInPlaceArray_lc72708<UnkRecord_lc72708, 300> {
     }
 };
 
-static inline f32 RoundToInteger(f32 v) {
+inline f32 RoundToInteger(f32 v) {
     return v >= 0.0f ? floorf(v + 0.5f) : ceilf(v - 0.5f);
 }
 
 // A cosine to three places, or to six near the ends of its range, where it changes slowly.
-static inline f32 RoundCosine(f32 v) {
+inline f32 RoundCosine(f32 v) {
     if (v > 0.97f || v < -0.97f)
         return RoundToInteger(v * 1000000.0f) * 0.000001f;
     return RoundToInteger(v * 1000.0f) * 0.001f;
 }
 
 // The same with four places.
-static inline f32 RoundCosineFine(f32 v) {
+inline f32 RoundCosineFine(f32 v) {
     if (v > 0.97f || v < -0.97f)
         return RoundToInteger(v * 1000000.0f) * 0.000001f;
     return RoundToInteger(v * 10000.0f) * 0.0001f;
 }
 
-static inline f32 Dot(const UnkVec2_lc72708& a, const UnkVec2Result& b) {
+inline f32 Dot(const UnkVec2_lc72708& a, const UnkVec2Result& b) {
     return a.x * b.x + a.y * b.y;
 }
 
@@ -241,13 +239,13 @@ struct UnkScan_lc72708 {
     u8 pad_0x0[0xd8];
     u8 pool[8];  // 0xd8
     u8 pad_0xe0[0x70];
-    UnkVec2_lc72708 center;                                 // 0x150
-    UnkVec2_lc72708 direction;                              // 0x158
-    u8 pad_0x160[0x18];                                     // 0x160
-    UnkEvents_lc72708 events;                               // 0x178
-    UnkInPlaceArray_lc72708<UnkRecord_lc72708, 300> path;   // 0x305c
-    const UnkOutline_lc72708* target;                       // 0x5f40
-    s32 max_steps;                                          // 0x5f48
+    UnkVec2_lc72708 center;                                // 0x150
+    UnkVec2_lc72708 direction;                             // 0x158
+    u8 pad_0x160[0x18];                                    // 0x160
+    UnkEvents_lc72708 events;                              // 0x178
+    UnkInPlaceArray_lc72708<UnkRecord_lc72708, 300> path;  // 0x305c
+    const UnkOutline_lc72708* target;                      // 0x5f40
+    s32 max_steps;                                         // 0x5f48
 
     // The unit vector from the centre to a point.
     UnkVec2_lc72708 DirectionTo(const UnkVec2_lc72708& p) const {
@@ -282,12 +280,12 @@ struct UnkCrossing_lc72708 {
     u32 flags;
 };
 
-static inline bool FindCrossing(const UnkEdge_lc72708& a, const UnkEdge_lc72708& b, UnkCrossing_lc72708* out) {
+inline bool FindCrossing(const UnkEdge_lc72708& a, const UnkEdge_lc72708& b, UnkCrossing_lc72708* out) {
     return fn_710012be70(a.Segment(), b.Segment(), reinterpret_cast<UnkContact_710012be70*>(out), false, 1.0f);
 }
 
 struct UnkPathCopy_b0255;
-static inline bool IsInside(const UnkOutline_lc72708* outline, const UnkOutline_lc72708* other) {
+inline bool IsInside(const UnkOutline_lc72708* outline, const UnkOutline_lc72708* other) {
     return fn_7100118ef0(reinterpret_cast<UnkPathCopy_b0255*>(const_cast<UnkOutline_lc72708*>(outline)),
                          const_cast<UnkOutline_lc72708*>(other));
 }
@@ -339,6 +337,10 @@ bool fn_7100c72708(UnkScan_lc72708* self, UnkRecord_lc72708* cursor) {
         if (IsNear(cursor->pos, segment.end, 0.1f)) {
             const UnkOutline_lc72708* outline = cursor->outline;
             if (outline->closed && cursor->edge == outline->LastEdge()) {
+                if (edge < cursor->outline->LastEdge())
+                    ++edge;
+                else
+                    edge = 0;
                 segment = outline->Edge(outline->NextEdge(cursor->edge));
             } else if (!outline->closed && cursor->edge == outline->EdgeCount()) {
                 segment = outline->Edge(0);
@@ -354,14 +356,14 @@ bool fn_7100c72708(UnkScan_lc72708* self, UnkRecord_lc72708* cursor) {
                 *cursor = next;
                 continue;
             } else {
+                if (edge < cursor->outline->LastEdge())
+                    ++edge;
+                else
+                    edge = 0;
                 UnkEdge_lc72708 after = EdgeAfter(outline, cursor->edge);
                 if (after.start != after.end)
                     segment = after;
             }
-            if (cursor->edge < cursor->outline->LastEdge())
-                edge = cursor->edge + 1;
-            else
-                edge = 0;
         }
 
         UnkVec2_lc72708 end(segment.end);
@@ -491,8 +493,7 @@ bool fn_7100c72708(UnkScan_lc72708* self, UnkRecord_lc72708* cursor) {
                     *cursor = events.TakeFirstUnused();
                     if (!segment.Touches(cursor->pos)) {
                         bool taken = false;
-                        UnkRecord_lc72708 place =
-                            fn_7100c74e4c(self, cursor->pos, cursor->outline, true, &taken);
+                        UnkRecord_lc72708 place = fn_7100c74e4c(self, cursor->pos, cursor->outline, true, &taken);
                         if (place.valid) {
                             if (!path.Contains(place))
                                 path.AddUnique(place);
@@ -614,7 +615,6 @@ struct UnkHitRef_lc74e4c {
     }
 };
 
-
 struct UnkHitVec_lc74e4c : CVector3D {
     UnkHitVec_lc74e4c() : CVector3D{0.0f, 0.0f, 0.0f} {}
 };
@@ -623,9 +623,9 @@ struct UnkHit_lc74e4c {
     UnkHitRef_lc74e4c object;
     UnkHitRef_lc74e4c field_0x8;
     u32 handle;
-    UnkHitVec_lc74e4c point;       // 0x14
+    UnkHitVec_lc74e4c point;  // 0x14
     UnkHitVec_lc74e4c field_0x20;
-    UnkHitVec_lc74e4c normal;      // 0x2c
+    UnkHitVec_lc74e4c normal;  // 0x2c
     u32 field_0x38;
     u32 flags;
     u32 field_0x40;
@@ -743,7 +743,7 @@ static inline f32 Quantize(f32 x) {
 
 // Places the node at a point of an outline; its layer is the cosine of its angle from the search's direction.
 static inline const UnkRecord_lc72708& Place(UnkRecord_lc72708& node, const UnkRay_lc74e4c* self, CVector2D pos,
-                                           void* outline, u32 index) {
+                                             void* outline, u32 index) {
     CVector2D d;
     d.x = pos.x - self->origin.x;
     d.y = pos.y - self->origin.y;
@@ -757,8 +757,8 @@ static inline const UnkRecord_lc72708& Place(UnkRecord_lc72708& node, const UnkR
     return node;
 }
 
-UnkRecord_lc72708 fn_7100c74e4c(UnkScan_lc72708* search, UnkVec2_lc72708 start_pos, const UnkOutline_lc72708* outline_in,
-                                bool flag, bool* found) {
+UnkRecord_lc72708 fn_7100c74e4c(UnkScan_lc72708* search, UnkVec2_lc72708 start_pos,
+                                const UnkOutline_lc72708* outline_in, bool flag, bool* found) {
     const CVector2D& pos = reinterpret_cast<const CVector2D&>(start_pos);
     void* owner = const_cast<UnkOutline_lc72708*>(outline_in);
     const UnkRay_lc74e4c* self = reinterpret_cast<const UnkRay_lc74e4c*>(search);
@@ -822,8 +822,7 @@ UnkRecord_lc72708 fn_7100c74e4c(UnkScan_lc72708* search, UnkVec2_lc72708 start_p
             const CVector2D from = Add(point, Flat(normal));
             const UnkCast_lc74e4c into(from, Add(Scale(dir, 2.0f), from));
             UnkQuery_lc74e4c met(pos, nullptr);
-            const bool hit =
-                fn_7100d5c518(self->tree, self->mask, reinterpret_cast<const UnkBox*>(&into), &met, 2);
+            const bool hit = fn_7100d5c518(self->tree, self->mask, reinterpret_cast<const UnkBox*>(&into), &met, 2);
             CVector2D place = point;
             if (hit) {
                 place.x = met.hit.point.x;

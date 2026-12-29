@@ -37,8 +37,9 @@ struct UnkHecathonAI_l5ab53c;
 struct UnkLavaDropsShape_A2_b71;
 void fn_71005ab53c(UnkHecathonAI_l5ab53c* self, UnkLavaDropsShape_A2_b71* shape);
 // Adds the outlines of an arc around `center` to `out`.
-void fn_7100c66c60(f32 startAngle, f32 step, f32 radius, f32 offset, const Vector3* center,
-                   const Vector3* axisA, const Vector3* axisB, u32 flags, UnkTileOutlines* out, u32 count);
+void fn_7100c66c60(const Vector3* center, const Vector3* axisA, const Vector3* axisB, u32 flags,
+                   f32 startAngle, f32 step, f32 radius, f32 offset, UnkTileOutlines* out,
+                   u32 count);
 // Shows the strip along the outlines.
 struct UnkHecathonFX_l5aa4b4;
 struct UnkHecathonOutlines_l5aa4b4;
@@ -74,7 +75,8 @@ void fn_71005aae70(UnkHecathonAI_b60* self, f32 dt, bool keep) {
     const Vector3 center = PositionOf(self->owner);
     const Vector3 right(1.0f, 0.0f, 0.0f);
     const Vector3 down = -Vector3(0.0f, 1.0f, 0.0f);
-    fn_7100c66c60(-2.7f, 0.04363323f, 1600.0f, 200.0f, &center, &right, &down, 0x8040b, arc.Outlines(), 20);
+    fn_7100c66c60(&center, &right, &down, 0x8040b, -2.7f, 0.04363323f, 1600.0f, 200.0f,
+                  arc.Outlines(), 20);
 
     if (keep) {
         const Vector3 position = StripPosition(self->owner);

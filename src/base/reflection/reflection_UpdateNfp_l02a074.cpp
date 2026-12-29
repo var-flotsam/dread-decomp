@@ -83,7 +83,10 @@ static inline void CheckSameTag(UnkNfpClient* self, s32 status) {
         self->status = status;
 }
 
-void fn_710002a074(UnkNfpClient* self) {
+struct UnkAmiiboSingleton_laf0d38;
+
+void fn_710002a074(UnkAmiiboSingleton_laf0d38* client, f32) {
+    UnkNfpClient* self = reinterpret_cast<UnkNfpClient*>(client);
     if (!self->enabled)
         return;
     fn_710002c1b0(self);
@@ -216,12 +219,6 @@ void fn_710002a074(UnkNfpClient* self) {
             self->status = 0x13;
         CancelIfRequested(self);
         break;
-    case 0x17:
-        self->phase = 5;
-        if (entered)
-            self->status = MountErrorStatus();
-        CancelIfRequested(self);
-        break;
     case 0x16:
         if (entered)
             self->status = 0xe;
@@ -229,6 +226,12 @@ void fn_710002a074(UnkNfpClient* self) {
     case 7:
         if ((self->phase >= 2 && self->phase <= 4) || self->cancelRequested)
             Stop(self);
+        break;
+    case 0x17:
+        self->phase = 5;
+        if (entered)
+            self->status = MountErrorStatus();
+        CancelIfRequested(self);
         break;
     }
 

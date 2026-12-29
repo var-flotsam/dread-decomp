@@ -372,29 +372,33 @@ static inline UnkCell_l29e710* CellAt(CRntVector<UnkCell_l29e710>* cells, u32 in
     return &cells->data[index];
 }
 
-static inline bool Contains(const CRntVector<u16>& values, const u16& value) {
-    const u16* end = values.data + values.count;
+static inline const u16* Find(const CRntVector<u16>& values, const u16& value) {
     const u16* p = values.data;
-    while (p != end && *p != value)
-        ++p;
-    return p != end;
+    for (u64 i = 0; i < values.count; ++i, ++p)
+        if (*p == value)
+            return p;
+    return values.end();
 }
 
-static inline UnkIdKindKey* FindSide(CRntVector<UnkIdKindKey>& sides, const UnkIdKindKey& side) {
+static inline bool Contains(const CRntVector<u16>& values, const u16& value) {
+    return values.end() != Find(values, value);
+}
+
+inline UnkIdKindKey* FindSide(CRntVector<UnkIdKindKey>& sides, const UnkIdKindKey& side) {
     for (u32 i = 0; i < sides.count; ++i) {
-        if (sides.data[i].id == side.id && sides.data[i].kind == side.kind)
+        if (sides.data[i].id == side.id && side.kind == sides.data[i].kind)
             return &sides.data[i];
     }
     return &sides.data[sides.count];
 }
 
-static inline void AddSide(CRntVector<UnkIdKindKey>& sides, const UnkIdKindKey& side) {
+inline void AddSide(CRntVector<UnkIdKindKey>& sides, const UnkIdKindKey& side) {
     if (FindSide(sides, side) == &sides.data[sides.count])
         sides.PushBackCopy(side);
 }
 
 // The zone that covers `cell`, or null.
-static inline UnkZone_l29e710* FindZone(const UnkZones_l29e710& zones, const u16& cell) {
+static inline UnkZone_l29e710* FindZone(const UnkZones_l29e710& zones, u16 cell) {
     UnkZone_l29e710* end = zones.data + zones.count;
     for (UnkZone_l29e710* zone = zones.data; zone != end; ++zone) {
         if (Contains(zone->cells, cell))
@@ -411,7 +415,7 @@ static inline bool NameIs(const CStrId& name, const char* text) {
 
 static inline void CopyText(char* out, const char* text) { memcpy(out, text, strlen(text) + 1); }
 
-static inline bool Near(f32 a, f32 b) { return a + 0.001f >= b && a - 0.001f <= b; }
+static inline bool Near(f32 a, f32 b) { return a - 0.001f <= b && a + 0.001f >= b; }
 
 static inline void InitSegment(UnkNavMeshSideSegment* segment) {
     segment->start = {0.0f, 0.0f};
@@ -494,11 +498,11 @@ void fn_710029e710(void* self, UnkMesh_l29e710* mesh) {
         CStrId name = g_empty_str_id;
         UnkZone_l29e710* zone = FindZone(zones, region->cells.GrowAt(0));
         if (zone) {
-            name = ZoneItemName(mesh, regions, zones, *zone);
+            name.ReleaseAndTake(ZoneItemName(mesh, regions, zones, *zone));
         } else {
             char text[128];
             sprintf(text, "Zone_%03d", unnamed);
-            name = CStrId(text, true);
+            name.ReleaseAndTake(CStrId(text, true));
             ++unnamed;
         }
 
@@ -509,8 +513,8 @@ void fn_710029e710(void* self, UnkMesh_l29e710* mesh) {
             for (UnkSourceEntry_l29e710 *entry = zone->entries.data, *end = entry + zone->entries.count; entry != end;
                  ++entry)
                 entries.Add(entry->source->object->name, entry->value);
-            field_0x1ec = zone->field_0x8;
             field_0x1ee = zone->field_0xa;
+            field_0x1ec = zone->field_0x8;
         }
         AddItem(mesh, UnkItem_l29e710(AsMesh(mesh), name, r, region->flag, entries, UnkVec2_l29e710(0.0f, 0.0f),
                                       field_0x1ec, field_0x1ee));
@@ -655,8 +659,8 @@ void fn_710029e710(void* self, UnkMesh_l29e710* mesh) {
     // Each item's centre: the mean of its cells' corners.
     for (u32 i = 0; i < mesh->items.count; ++i) {
         UnkItem_l29e710* item = ItemAt(mesh, i);
-        f32 x = 0.0f;
         f32 y = 0.0f;
+        f32 x = 0.0f;
         u32 corners = 0;
         for (u32 c = 0; c < item->cells.count; ++c) {
             u16 id = item->cells.data[c];

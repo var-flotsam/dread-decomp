@@ -69,53 +69,51 @@ struct UnkVec2_lc66c60 {
     f32 y;
 };
 
-static inline bool IsApart(f32 a, f32 b, f32 tolerance) {
+inline bool IsApart(f32 a, f32 b, f32 tolerance) {
     return a - tolerance > b || a + tolerance < b;
 }
 
-static inline bool operator==(const UnkVec2_lc66c60& a, const UnkVec2_lc66c60& b) {
+inline bool operator==(const UnkVec2_lc66c60& a, const UnkVec2_lc66c60& b) {
     return a.x - g_unk_7101647774 <= b.x && a.x + g_unk_7101647774 >= b.x && a.y - g_unk_7101647774 <= b.y &&
            a.y + g_unk_7101647774 >= b.y;
 }
 
-static inline bool operator!=(const UnkVec2_lc66c60& a, const UnkVec2_lc66c60& b) {
+inline bool operator!=(const UnkVec2_lc66c60& a, const UnkVec2_lc66c60& b) {
     return IsApart(a.x, b.x, g_unk_7101647774) || IsApart(a.y, b.y, g_unk_7101647774);
 }
 
-static inline bool IsNear(f32 a, f32 b, f32 tolerance) {
+inline bool IsNear(f32 a, f32 b, f32 tolerance) {
     return a - tolerance <= b && a + tolerance >= b;
 }
 
-static inline bool IsNear(const UnkVec2_lc66c60& a, const UnkVec2_lc66c60& b, f32 tolerance) {
+inline bool IsNear(const UnkVec2_lc66c60& a, const UnkVec2_lc66c60& b, f32 tolerance) {
     return IsNear(a.x, b.x, tolerance) && IsNear(a.y, b.y, tolerance);
 }
 
 // Whether the angle runs straight along the axis, either way.
-static inline bool IsStraight(f32 angle) {
+inline bool IsStraight(f32 angle) {
     return IsNear(angle, -1.0f, 0.0001f) || IsNear(angle, 1.0f, 0.0001f);
 }
 
-static inline f32 Dot(const UnkVec2_lc66c60& a, const UnkVec2_lc66c60& b) {
+inline f32 Dot(const UnkVec2_lc66c60& a, const UnkVec2_lc66c60& b) {
     return a.x * b.x + a.y * b.y;
 }
 
-static inline f32 Square(f32 v) {
+inline f32 Square(f32 v) {
     return v * v;
 }
 
-static inline f32 DistSq(const UnkVec2_lc66c60& a, const UnkVec2_lc66c60& b) {
+inline f32 DistSq(const UnkVec2_lc66c60& a, const UnkVec2_lc66c60& b) {
     return Square(a.x - b.x) + Square(a.y - b.y);
 }
 
-static inline f32 Length(const UnkVec2_lc66c60& v) {
+inline f32 Length(const UnkVec2_lc66c60& v) {
     return sqrtf(v.x * v.x + v.y * v.y);
 }
 
 // The unit vector from one point to another (zero when they are the same).
-static inline UnkVec2_lc66c60 DirectionTo(const UnkVec2_lc66c60& from, const UnkVec2_lc66c60& to) {
-    UnkVec2_lc66c60 d(to);
-    d.x -= from.x;
-    d.y -= from.y;
+inline UnkVec2_lc66c60 DirectionTo(const UnkVec2_lc66c60& from, const UnkVec2_lc66c60& to) {
+    UnkVec2_lc66c60 d(to.x - from.x, to.y - from.y);
     f32 length = Length(d);
     if (length != 0.0f) {
         d.x /= length;
@@ -124,12 +122,12 @@ static inline UnkVec2_lc66c60 DirectionTo(const UnkVec2_lc66c60& from, const Unk
     return d;
 }
 
-static inline f32 RoundToInteger(f32 v) {
+inline f32 RoundToInteger(f32 v) {
     return v >= 0.0f ? floorf(v + 0.5f) : ceilf(v - 0.5f);
 }
 
 // A cosine to three places, or to six near the ends of its range, where it changes slowly.
-static inline f32 RoundCosine(f32 v) {
+inline f32 RoundCosine(f32 v) {
     if (v > 0.97f || v < -0.97f)
         return RoundToInteger(v * 1000000.0f) * 0.000001f;
     return RoundToInteger(v * 1000.0f) * 0.001f;
@@ -255,7 +253,7 @@ static_assert(sizeof(UnkOutline_lc66c60) == 0x48, "UnkOutline_lc66c60 layout");
 struct UnkPathCopy_b0255;
 bool fn_7100118ef0(UnkPathCopy_b0255* path, void* target);
 
-static inline bool IsInside(const UnkOutline_lc66c60* outline, const UnkOutline_lc66c60* other) {
+inline bool IsInside(const UnkOutline_lc66c60* outline, const UnkOutline_lc66c60* other) {
     return fn_7100118ef0(reinterpret_cast<UnkPathCopy_b0255*>(const_cast<UnkOutline_lc66c60*>(outline)),
                          const_cast<UnkOutline_lc66c60*>(other));
 }
@@ -284,8 +282,7 @@ struct UnkOutlineList_lc66c60 {
     base::IAllocator* allocator;
     u32 flags;
 
-    UnkOutlineList_lc66c60()
-        : count(0), head(nullptr), tail(nullptr), allocator(GetDefaultAllocator()), flags(0x13) {}
+    UnkOutlineList_lc66c60() : count(0), head(nullptr), tail(nullptr), allocator(GetDefaultAllocator()), flags(0x13) {}
     ~UnkOutlineList_lc66c60() {
         for (Node* node = head; node;) {
             Node* next = node->next;
@@ -324,28 +321,25 @@ struct UnkOutlineList_lc66c60 {
         return nullptr;
     }
 
-    void Unlink(Node* node, Node* prev, Node* next) {
-        if (prev) {
-            prev->next = next;
-            if (node == tail)
-                tail = prev;
-        } else {
-            head = next;
-        }
-        if (--count == 0) {
-            head = nullptr;
-            tail = nullptr;
-        }
-        node->~Node();
-        allocator->Free(node);
-    }
-    // Takes out the node `index` steps after `node`.
-    void RemoveAfter(Node* node, u32 index) {
+    void RemoveAfter(Iterator at, u32 index) {
         Node* prev = nullptr;
+        Node* node = at.node;
         for (u32 i = 0; node; ++i) {
             Node* next = node->next;
             if (i == index) {
-                Unlink(node, prev, next);
+                if (prev) {
+                    prev->next = next;
+                    if (node == tail)
+                        tail = prev;
+                } else {
+                    head = next;
+                }
+                if (--count == 0) {
+                    head = nullptr;
+                    tail = nullptr;
+                }
+                node->~Node();
+                allocator->Free(node);
                 return;
             }
             prev = node;
@@ -353,16 +347,29 @@ struct UnkOutlineList_lc66c60 {
         }
     }
     void PopBack() {
-        Node* first = head;
+        Iterator first(head);
         if (count != 0)
             RemoveAfter(first, count - 1);
     }
+    Iterator Begin() const { return Iterator(head); }
     void Remove(Node* node) {
         Node* prev = nullptr;
         for (Node* cur = head; cur;) {
             Node* next = cur->next;
             if (cur == node) {
-                Unlink(node, prev, next);
+                if (prev) {
+                    prev->next = next;
+                    if (node == tail)
+                        tail = prev;
+                } else {
+                    head = next;
+                }
+                if (--count == 0) {
+                    head = nullptr;
+                    tail = nullptr;
+                }
+                node->~Node();
+                allocator->Free(node);
                 return;
             }
             prev = cur;
@@ -373,8 +380,7 @@ struct UnkOutlineList_lc66c60 {
 
 // A corner, or a place on an outline's edge, at its angle around the centre.
 struct UnkRecord_lc66c60 {
-    UnkRecord_lc66c60()
-        : side(0), angle(0.0f), outline(nullptr), edge(0), used(false), valid(false) {}
+    UnkRecord_lc66c60() : side(0), angle(0.0f), outline(nullptr), edge(0), used(false), valid(false) {}
     UnkRecord_lc66c60(UnkVec2_lc66c60 p, u32 s, f32 a, const UnkOutline_lc66c60* o, u32 e)
         : pos(p), side(s), angle(a), outline(o), edge(e), used(false), valid(true) {}
     UnkRecord_lc66c60(UnkVec2_lc66c60 p, u32 s, f32 a, const UnkOutline_lc66c60* o, u32 e, UnkVec2_lc66c60 moved)
@@ -391,13 +397,13 @@ struct UnkRecord_lc66c60 {
 };
 static_assert(sizeof(UnkRecord_lc66c60) == 0x28, "UnkRecord_lc66c60 layout");
 
-static inline bool operator==(const UnkRecord_lc66c60& a, const UnkRecord_lc66c60& b) {
+inline bool operator==(const UnkRecord_lc66c60& a, const UnkRecord_lc66c60& b) {
     return IsNear(a.pos.x, b.pos.x, 1.0f) && IsNear(a.pos.y, b.pos.y, 1.0f) && a.angle == b.angle &&
            a.outline == b.outline;
 }
 
 // An in-place array: the values follow the count, at a multiple of four.
-template <class T, u32 N, class Index = u64>
+template <class T, u32 N>
 struct UnkInPlaceArray_lc66c60 {
     UnkInPlaceArray_lc66c60() : count(0) {}
     ~UnkInPlaceArray_lc66c60() {
@@ -430,7 +436,7 @@ struct UnkInPlaceArray_lc66c60 {
         return value;
     }
     void Resize(u32 size) {
-        for (Index i = count; i < size; ++i)
+        for (u32 i = count; i < size; ++i)
             new (&begin()[i]) T();
         count = size;
     }
@@ -447,11 +453,11 @@ struct UnkInPlaceArray_lc66c60 {
 };
 
 using UnkRecords_lc66c60 = UnkInPlaceArray_lc66c60<UnkRecord_lc66c60, 300>;
-using UnkPoints_lc66c60 = UnkInPlaceArray_lc66c60<UnkVec2_lc66c60, 300, u32>;
+using UnkPoints_lc66c60 = UnkInPlaceArray_lc66c60<UnkVec2_lc66c60, 300>;
 using UnkFan_lc66c60 = UnkInPlaceArray_lc66c60<UnkVec2_lc66c60, 128>;
 
 // Puts the record in place of the last one, unless another is the same.
-static inline void ReplaceLast(UnkRecords_lc66c60& records, const UnkRecord_lc66c60& record) {
+inline void ReplaceLast(UnkRecords_lc66c60& records, const UnkRecord_lc66c60& record) {
     records.Resize(records.count - 1);
     records.AddUnique(record);
 }
@@ -509,10 +515,10 @@ struct UnkHitRef_lc66c60 {
 struct UnkContact_lc66c60 {
     UnkHitRef_lc66c60 object;
     UnkHitRef_lc66c60 field_0x8;
-    s32 handle;          // 0x10
-    Vector3 point;       // 0x14
+    s32 handle;     // 0x10
+    Vector3 point;  // 0x14
     Vector3 field_0x20;
-    Vector3 normal;      // 0x2c
+    Vector3 normal;  // 0x2c
     u32 field_0x38;
     u32 flags;  // 0x3c
     u32 field_0x40;
@@ -576,8 +582,12 @@ struct UnkNodes_lc66c60 : UnkInPlaceArray_lc66c60<UnkNode_lc66c60, 64> {
 };
 
 // Every contact of the query is kept.
-static inline bool IsWanted(UnkContact_lc66c60 contact) {
+inline bool IsWanted(UnkContact_lc66c60 contact) {
     return true;
+}
+
+static inline UnkWorld_lc66c60* AsKind(UnkWorld_lc66c60* world, s32 kind) {
+    return ((world != nullptr) & (world->GetKind() == kind)) ? world : nullptr;
 }
 
 // ---- The search ----
@@ -598,9 +608,7 @@ struct UnkShape_lc66c60 {
         return *this;
     }
 
-    void Add(UnkOutline_lc66c60* outline) {
-        fn_7100d62d40(reinterpret_cast<UnkTileOutlines*>(this), outline->Get());
-    }
+    void Add(UnkOutline_lc66c60* outline) { fn_7100d62d40(reinterpret_cast<UnkTileOutlines*>(this), outline->Get()); }
 };
 static_assert(sizeof(UnkShape_lc66c60) == 0x120, "UnkShape_lc66c60 layout");
 
@@ -654,19 +662,23 @@ struct UnkShapeList_lc66c60 {
 };
 static_assert(sizeof(UnkShapeList_lc66c60) == 0x30, "UnkShapeList_lc66c60 layout");
 
+struct UnkLists_lc66c60 {
+    UnkRecords_lc66c60 open;
+    UnkRecords_lc66c60 path;
+};
+
 struct UnkSearch_lc66c60 {
-    UnkShapeList_lc66c60 shapes;        // 0x0
-    UnkShape_lc66c60 area;              // 0x30
-    UnkVec2_lc66c60 center;             // 0x150
-    UnkVec2_lc66c60 axis_x;             // 0x158
-    UnkVec2_lc66c60 axis_y;             // 0x160
-    u32 mask;                           // 0x168
-    f32 reach;                          // 0x16c
-    void* tracker;                      // 0x170
-    UnkRecords_lc66c60 open;            // 0x178
-    UnkRecords_lc66c60 path;            // 0x305c
-    const UnkOutline_lc66c60* target;   // 0x5f40
-    s32 max_steps;                      // 0x5f48
+    UnkShapeList_lc66c60 shapes;  // 0x0
+    UnkShape_lc66c60 area;        // 0x30
+    UnkVec2_lc66c60 center;       // 0x150
+    UnkVec2_lc66c60 axis_x;       // 0x158
+    UnkVec2_lc66c60 axis_y;       // 0x160
+    u32 mask;                     // 0x168
+    f32 reach;                    // 0x16c
+    void* tracker;                // 0x170
+    UnkLists_lc66c60 lists;
+    const UnkOutline_lc66c60* target;  // 0x5f40
+    s32 max_steps;                     // 0x5f48
 
     UnkSearch_lc66c60() : mask(0), reach(0.0f), tracker(nullptr), target(nullptr) {}
 
@@ -683,8 +695,6 @@ struct UnkSearch_lc66c60 {
         max_steps = steps;
     }
 };
-static_assert(__builtin_offsetof(UnkSearch_lc66c60, open) == 0x178, "UnkSearch_lc66c60 layout");
-static_assert(__builtin_offsetof(UnkSearch_lc66c60, path) == 0x305c, "UnkSearch_lc66c60 layout");
 static_assert(__builtin_offsetof(UnkSearch_lc66c60, max_steps) == 0x5f48, "UnkSearch_lc66c60 layout");
 
 // Orders records by their angle to an axis around a centre.
@@ -706,11 +716,10 @@ struct UnkPolygon2D;
 
 bool fn_7100c6e18c(UnkNoArg, UnkStruct_0x48* slot, u32 start, UnkNodes_lc66c60* nodes);
 bool fn_7100c6e8c4(const UnkSearch_lc66c60* self, UnkWorld_lc66c60* world, const UnkEdge_lc66c60* segment,
-                   const UnkContact_lc66c60* contact, bool forward, bool whole, UnkVec2_lc66c60 offset,
-                   u32 first_node, bool increasing, UnkNodes_lc66c60* nodes, UnkRecords_lc66c60* records,
-                   UnkPoints_lc66c60* points);
-bool fn_7100c70980(UnkSideMover_lc70980* self, bool reversed, UnkPolygon2D* path, u32 index, bool* out_a,
-                   bool* out_b, f32 v, f32 a, f32 b, f32 c, f32 d, f32 e, f32 f, f32 g, f32 h, f32 k);
+                   const UnkContact_lc66c60* contact, bool forward, bool whole, UnkVec2_lc66c60 offset, u32 first_node,
+                   bool increasing, UnkNodes_lc66c60* nodes, UnkRecords_lc66c60* records, UnkPoints_lc66c60* points);
+bool fn_7100c70980(UnkSideMover_lc70980* self, bool reversed, UnkPolygon2D* path, u32 index, bool* out_a, bool* out_b,
+                   f32 v, f32 a, f32 b, f32 c, f32 d, f32 e, f32 f, f32 g, f32 h, f32 k);
 bool fn_7100c713d4(UnkSearch_lc66c60* self, const UnkRecords_lc66c60* list, UnkRecord_lc66c60 given, u32* out);
 void fn_7100c71740(UnkRecordArray_lc71740* dst, const UnkRecordArray_lc71740* src);
 bool fn_7100c71894(UnkNoArg, const UnkEdge_lc66c60* edge, UnkNoArg, u32 start, UnkNodes_lc66c60* list, u32* out);
@@ -724,13 +733,12 @@ void fn_7100c75e40(UnkRecord_lc66c60* first, UnkRecord_lc66c60* last, const UnkA
 struct UnkCollider188;
 void fn_7100c77bcc(base::global::CRntVector<UnkCollider188>* self, u32 n);
 
-static inline void SortByAngle(UnkRecords_lc66c60& records, UnkVec2_lc66c60 center, UnkVec2_lc66c60 axis) {
+inline void SortByAngle(UnkRecords_lc66c60& records, UnkVec2_lc66c60 center, UnkVec2_lc66c60 axis) {
     fn_7100c75e40(records.begin(), records.end(), UnkAngleOrder_lc66c60(center, axis));
 }
 
 // Ends both lists of points at the node, which is used up.
-static inline void TakeNode(UnkNodes_lc66c60& nodes, u32 index, UnkPoints_lc66c60& passed,
-                            UnkPoints_lc66c60& ordered) {
+inline void TakeNode(UnkNodes_lc66c60& nodes, u32 index, UnkPoints_lc66c60& passed, UnkPoints_lc66c60& ordered) {
     Vector3& point = nodes.At(index).contact.point;
     UnkVec2_lc66c60 p(point.x, point.y);
     passed.Add(p);
@@ -749,7 +757,7 @@ static inline bool NameContains(const CStrId& id, const char* text) {
     return id.data != &g_string_pool->empty && CRntString_Contains(&id.data->string, text);
 }
 
-static inline Vector3 Translation(const Matrix44& m) {
+inline Vector3 Translation(const Matrix44& m) {
     return Vector3(m.m[3], m.m[7], m.m[11]);
 }
 
@@ -863,7 +871,7 @@ static inline Matrix44 Identity() {
 }
 
 // 200 units along the vector.
-static inline UnkVec2_lc66c60 Step(Vector3 v) {
+inline UnkVec2_lc66c60 Step(Vector3 v) {
     f32 inverse = 1.0f / (sqrtf(v.x * v.x + v.y * v.y + v.z * v.z) + 0.0001f);
     v.x *= inverse;
     v.y *= inverse;
@@ -876,8 +884,8 @@ static inline void CastAt(UnkShape_lc66c60* shape, const UnkCast_lc66c60& cast, 
                   reinterpret_cast<const UnkMtx34*>(&static_cast<const Matrix44&>(Identity())), query, 2);
 }
 
-void fn_7100c66c60(f32 start_angle, f32 step, f32 radius, f32 offset_y, const Vector3* center, const Vector3* axis_x,
-                   const Vector3* axis_y, u32 mask, UnkTileOutlines* out, u32 rays) {
+void fn_7100c66c60(const Vector3* center, const Vector3* axis_x, const Vector3* axis_y, u32 mask, f32 start_angle,
+                   f32 step, f32 radius, f32 offset_y, UnkTileOutlines* out, u32 rays) {
     UnkContactQuery_lc66c60 query(reinterpret_cast<const UnkWords3_lc66c60&>(*center),
                                   reinterpret_cast<const UnkWords3_lc66c60&>(*axis_x));
     UnkTree* tree = static_cast<UnkTree*>(g_unk_7101d47310->field_0x608->field_0x820);
@@ -905,15 +913,15 @@ void fn_7100c66c60(f32 start_angle, f32 step, f32 radius, f32 offset_y, const Ve
     UnkShape_lc66c60 shape;
     shape.Add(&cone);
     shape.field_0x98 = true;
-    if (QueryCollisionTreeForTransformedShapeOverlaps(tree, mask, reinterpret_cast<UnkShape*>(&shape),
-                                                       reinterpret_cast<const UnkMtx44*>(
-                                                           &static_cast<const Matrix44&>(Identity())),
-                                                       &query, 0)) {
+    if (QueryCollisionTreeForTransformedShapeOverlaps(
+            tree, mask, reinterpret_cast<UnkShape*>(&shape),
+            reinterpret_cast<const UnkMtx44*>(&static_cast<const Matrix44&>(Identity())), &query, 0)) {
         void* tracker =
             fn_7100d475ec(reinterpret_cast<UnkStruct_71007e44b8*>(CollisionManager()), &g_unk_7172791e88, 0x200);
         UnkShape_lc66c60 spare;
         UnkSearch_lc66c60 search;
-        search.Start(shape, origin, UnkVec2_lc66c60(*axis_x), UnkVec2_lc66c60(*axis_y), mask, reach, tracker, &cone, 1000);
+        search.Start(shape, origin, UnkVec2_lc66c60(*axis_x), UnkVec2_lc66c60(*axis_y), mask, reach, tracker, &cone,
+                     1000);
 
         UnkRecords_lc66c60 all;
         UnkRecords_lc66c60 records;
@@ -932,7 +940,7 @@ void fn_7100c66c60(f32 start_angle, f32 step, f32 radius, f32 offset_y, const Ve
             records.Clear();
             UnkVec2_lc66c60 to_first(DirectionTo(origin, fan_first));
             f32 first = RoundCosine(Dot(to_first, UnkVec2_lc66c60(*axis_x)));
-            search.open.Add(UnkRecord_lc66c60(origin, 1, first, &cone, 0));
+            search.lists.open.Add(UnkRecord_lc66c60(origin, 1, first, &cone, 0));
             UnkVec2_lc66c60 to_last(DirectionTo(origin, fan_last));
             f32 last = RoundCosine(Dot(to_last, UnkVec2_lc66c60(*axis_x)));
 
@@ -954,10 +962,11 @@ void fn_7100c66c60(f32 start_angle, f32 step, f32 radius, f32 offset_y, const Ve
                 UnkVec2_lc66c60 offset(Translation(fn_7100d36a2c(reinterpret_cast<UnkShape*>(hit.Collider()))));
 
                 if (hit.flags & 1) {
-                    UnkWorld_lc66c60* world = hit.object.ptr->collider->world;
-                    if ((world != nullptr) & (world->GetKind() == 0x10)) {
+                    UnkWorld_lc66c60* found = hit.object.ptr->collider->world;
+                    if (UnkWorld_lc66c60* world = AsKind(found, 0x10)) {
                         // An outline of a pool.
-                        if (fn_7100c6e18c(UnkNoArg(), ResolveHandleToPoolSlot(world->Outlines(), hit.handle), i, &nodes)) {
+                        if (fn_7100c6e18c(UnkNoArg(), ResolveHandleToPoolSlot(world->Outlines(), hit.handle), i,
+                                          &nodes)) {
                             ++i;
                             continue;
                         }
@@ -1011,15 +1020,13 @@ void fn_7100c66c60(f32 start_angle, f32 step, f32 radius, f32 offset_y, const Ve
                             f32 cosine = Dot(DirectionTo(origin, pos), UnkVec2_lc66c60(*axis_x));
                             f32 angle = RoundCosine(cosine);
                             u32 handle = hit.handle;
-                            auto* slot =
-                                reinterpret_cast<UnkOutline_lc66c60*>(ResolveHandleToPoolSlot(world->Outlines(), handle));
+                            auto* slot = reinterpret_cast<UnkOutline_lc66c60*>(
+                                ResolveHandleToPoolSlot(world->Outlines(), handle));
                             u32 index = hit.Edge();
                             UnkEdge_lc66c60 next(edge);
-                            UnkVec2_lc66c60 next_end(next.end);
-                            if (IsNear(pos, next_end, 0.01f)) {
+                            if (IsNear(pos, next.end, 0.01f))
                                 next = slot->EdgeAfter(index);
-                                next_end = next.end;
-                            }
+                            UnkVec2_lc66c60 next_end(next.end);
                             UnkVec2_lc66c60 to_next = DirectionTo(origin, next_end);
                             f32 next_angle = RoundCosine(Dot(to_next, UnkVec2_lc66c60(*axis_x)));
                             UnkEdge_lc66c60 previous(edge);
@@ -1041,9 +1048,9 @@ void fn_7100c66c60(f32 start_angle, f32 step, f32 radius, f32 offset_y, const Ve
                             bool side_a = false;
                             bool side_b = false;
                             if (!fn_7100c70980(reinterpret_cast<UnkSideMover_lc70980*>(&search), cosine <= 0.0f,
-                                               reinterpret_cast<UnkPolygon2D*>(slot), index, &side_a, &side_b, angle, last,
-                                               first, next_angle, previous_angle, next_side, previous_side, next_distance,
-                                               previous_distance, pos_distance)) {
+                                               reinterpret_cast<UnkPolygon2D*>(slot), index, &side_a, &side_b, angle,
+                                               last, first, next_angle, previous_angle, next_side, previous_side,
+                                               next_distance, previous_distance, pos_distance)) {
                                 nodes.MarkUsed(i);
                                 ++i;
                                 continue;
@@ -1070,7 +1077,8 @@ void fn_7100c66c60(f32 start_angle, f32 step, f32 radius, f32 offset_y, const Ve
                                 all.AddUnique(UnkRecord_lc66c60(pos, 0, angle, outlines.Last(), 0));
                                 u32 k = 0;
                                 for (UnkRecord_lc66c60 record : records)
-                                    all.Add(UnkRecord_lc66c60(record.pos, record.side, record.angle, outlines.Last(), ++k));
+                                    all.Add(
+                                        UnkRecord_lc66c60(record.pos, record.side, record.angle, outlines.Last(), ++k));
                             } else if (side_b) {
                                 records.Clear();
                                 points.Clear();
@@ -1094,7 +1102,8 @@ void fn_7100c66c60(f32 start_angle, f32 step, f32 radius, f32 offset_y, const Ve
                                     UnkRecord_lc66c60(pos, 0, angle, outlines.Last(), static_cast<u16>(handle)));
                                 if (records.count != 0) {
                                     u32 same = 0;
-                                    if (fn_7100c713d4(&search, &all, records.begin()[0], &same)) {
+                                    UnkRecord_lc66c60 head = records.begin()[0];
+                                    if (fn_7100c713d4(&search, &all, head, &same)) {
                                         // The outline goes on where an earlier one ends: joins the two.
                                         const UnkOutline_lc66c60* joined = all.At(same).outline;
                                         UnkRecords_lc66c60 inside;
@@ -1109,7 +1118,7 @@ void fn_7100c66c60(f32 start_angle, f32 step, f32 radius, f32 offset_y, const Ve
                                                       reinterpret_cast<const UnkRecordArray_lc71740*>(&outside));
                                         outside.Clear();
                                         outlines.PopBack();
-                                        UnkOutlineList_lc66c60::Iterator it(outlines.head);
+                                        UnkOutlineList_lc66c60::Iterator it = outlines.Begin();
                                         while (!it.IsEnd()) {
                                             UnkOutline_lc66c60 copy(it.node->outline);
                                             if (IsInside(&copy, joined)) {
@@ -1145,7 +1154,7 @@ void fn_7100c66c60(f32 start_angle, f32 step, f32 radius, f32 offset_y, const Ve
                         }
                     } else {
                         UnkWorld_lc66c60* other = hit.object.ptr->collider->world;
-                        if ((other != nullptr) & (other->GetKind() == 4)) {
+                        if (AsKind(other, 4)) {
                             // A box.
                             UnkVec2_lc66c60 to_pos = DirectionTo(origin, pos);
                             f32 cosine = Dot(to_pos, UnkVec2_lc66c60(*axis_x));
@@ -1189,23 +1198,18 @@ void fn_7100c66c60(f32 start_angle, f32 step, f32 radius, f32 offset_y, const Ve
                                         side = left;
                                     }
                                     const UnkVec2_lc66c60 from(side.start);
-                                    bool side_a = false;
-                                    bool side_b = false;
                                     UnkEdge_lc66c60 moved(side);
                                     moved.start.x += offset.x;
                                     moved.start.y += offset.y;
                                     moved.end.x += offset.x;
                                     moved.end.y += offset.y;
+                                    bool side_a = false;
+                                    bool side_b = false;
                                     f32 angle = RoundCosine(cosine);
                                     UnkEdge_lc66c60 next(moved);
-                                    f32 next_x = next.end.x;
-                                    f32 next_y = next.end.y;
-                                    if (IsNear(pos.x, next_x, 0.01f) && IsNear(pos.y, next_y, 0.01f)) {
+                                    if (IsNear(pos, next.end, 0.01f))
                                         next = outline.EdgeAfter(index);
-                                        next_x = next.end.x;
-                                        next_y = next.end.y;
-                                    }
-                                    UnkVec2_lc66c60 next_end(next_x, next_y);
+                                    UnkVec2_lc66c60 next_end(next.end);
                                     UnkVec2_lc66c60 to_next = DirectionTo(origin, next_end);
                                     f32 next_angle = RoundCosine(Dot(to_next, UnkVec2_lc66c60(*axis_x)));
                                     UnkEdge_lc66c60 previous(moved);
@@ -1225,9 +1229,9 @@ void fn_7100c66c60(f32 start_angle, f32 step, f32 radius, f32 offset_y, const Ve
                                     if (IsNear(previous_angle, angle, 0.000001f) && IsStraight(angle))
                                         previous_side = 0.0f;
                                     fn_7100c70980(reinterpret_cast<UnkSideMover_lc70980*>(&search), cosine <= 0.0f,
-                                                  reinterpret_cast<UnkPolygon2D*>(&outline), index, &side_a, &side_b, angle,
-                                                  last, first, next_angle, previous_angle, next_side, previous_side,
-                                                  next_distance, previous_distance, pos_distance);
+                                                  reinterpret_cast<UnkPolygon2D*>(&outline), index, &side_a, &side_b,
+                                                  angle, last, first, next_angle, previous_angle, next_side,
+                                                  previous_side, next_distance, previous_distance, pos_distance);
 
                                     UnkOutline_lc66c60 walked;
                                     UnkOutline_lc66c60 whole(*outlines.Last());
@@ -1289,14 +1293,16 @@ void fn_7100c66c60(f32 start_angle, f32 step, f32 radius, f32 offset_y, const Ve
                                         u32 k = 0;
                                         if (cosine <= 0.0f) {
                                             for (UnkVec2_lc66c60 p : passed) {
-                                                f32 angle = RoundCosine(Dot(DirectionTo(origin, p), UnkVec2_lc66c60(*axis_x)));
+                                                f32 angle =
+                                                    RoundCosine(Dot(DirectionTo(origin, p), UnkVec2_lc66c60(*axis_x)));
                                                 all.AddUnique(UnkRecord_lc66c60(p, 0, angle, outlines.Last(), k));
                                                 ++k;
                                             }
                                         } else {
                                             while (passed.count != 0) {
                                                 UnkVec2_lc66c60 p(passed.PopBack());
-                                                f32 angle = RoundCosine(Dot(DirectionTo(origin, p), UnkVec2_lc66c60(*axis_x)));
+                                                f32 angle =
+                                                    RoundCosine(Dot(DirectionTo(origin, p), UnkVec2_lc66c60(*axis_x)));
                                                 all.AddUnique(UnkRecord_lc66c60(p, 0, angle, outlines.Last(), k));
                                                 ++k;
                                             }
@@ -1307,7 +1313,8 @@ void fn_7100c66c60(f32 start_angle, f32 step, f32 radius, f32 offset_y, const Ve
                                     // The box is not cut: adds the contact and the corners inside the cone.
                                     all.AddUnique(UnkRecord_lc66c60(pos, 0, cosine, outlines.Last(), index));
 
-                                    f32 angle = RoundCosine(Dot(DirectionTo(origin, corner_a), UnkVec2_lc66c60(*axis_x)));
+                                    f32 angle =
+                                        RoundCosine(Dot(DirectionTo(origin, corner_a), UnkVec2_lc66c60(*axis_x)));
                                     f32 distance = DistSq(UnkVec2_lc66c60(*center), corner_a);
                                     if (distance <= radius * radius && angle <= last && angle >= first)
                                         all.AddUnique(UnkRecord_lc66c60(corner_a, 0, angle, outlines.Last(), 0));
@@ -1405,12 +1412,12 @@ void fn_7100c66c60(f32 start_angle, f32 step, f32 radius, f32 offset_y, const Ve
                 }
             }
             for (UnkRecord_lc66c60 record : ordered)
-                search.open.Add(record);
-            search.open.Add(UnkRecord_lc66c60(origin, 1, last, &cone, 0));
+                search.lists.open.Add(record);
+            search.lists.open.Add(UnkRecord_lc66c60(origin, 1, last, &cone, 0));
 
-            if (search.open.count != 0) {
-                if (search.open.count == 2 && IsNear(search.open.begin()[0].pos, origin, 1.0f) &&
-                    IsNear(search.open.begin()[1].pos, origin, 1.0f)) {
+            if (search.lists.open.count != 0) {
+                if (search.lists.open.count == 2 && IsNear(search.lists.open.begin()[0].pos, origin, 1.0f) &&
+                    IsNear(search.lists.open.begin()[1].pos, origin, 1.0f)) {
                     // Nothing is in the way: the cone itself.
                     *reinterpret_cast<UnkShape_lc66c60*>(out) = shape;
                     return;
@@ -1425,20 +1432,20 @@ void fn_7100c66c60(f32 start_angle, f32 step, f32 radius, f32 offset_y, const Ve
             UnkCastQuery_lc66c60 back_query(*center);
             CastAt(&shape, cast, &back_query);
             if (back_query.found) {
-                search.path.At(0) = UnkRecord_lc66c60(UnkVec2_lc66c60(back_query.hit.point), 1, first, &cone, 0);
+                search.lists.path.At(0) = UnkRecord_lc66c60(UnkVec2_lc66c60(back_query.hit.point), 1, first, &cone, 0);
                 UnkVec2_lc66c60 ahead = Step(*axis_x);
                 UnkVec2_lc66c60 base(center->x, center->y);
                 UnkCast_lc66c60 ahead_cast(base, UnkVec2_lc66c60(base.x + ahead.x, base.y + ahead.y));
                 UnkCastQuery_lc66c60 ahead_query(*center);
                 CastAt(&shape, ahead_cast, &ahead_query);
                 if (ahead_query.found) {
-                    ReplaceLast(search.path,
+                    ReplaceLast(search.lists.path,
                                 UnkRecord_lc66c60(UnkVec2_lc66c60(ahead_query.hit.point), 1, last, &cone, 0));
                 }
             }
 
             UnkOutline_lc66c60 result;
-            for (UnkRecord_lc66c60* it = search.path.begin(); it != search.path.end(); ++it) {
+            for (UnkRecord_lc66c60* it = search.lists.path.begin(); it != search.lists.path.end(); ++it) {
                 struct {
                     UnkVec2_lc66c60 pos;
                     u32 side;

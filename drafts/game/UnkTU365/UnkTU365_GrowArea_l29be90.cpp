@@ -71,6 +71,23 @@ static inline s32 AreaOf_l29be90(const UnkNavAreas_l29be90& areas, u16 cell) {
     return -1;
 }
 
+static inline void AppendAt_l29be90(UnkCellIds_l29be90& ids, u64 index, const u16& value) {
+    u32 n = ids.count;
+    u32 capacity = ids.capacity;
+    u32 new_capacity = capacity;
+    if (capacity <= n && ids.step != 0)
+        new_capacity = (n / ids.step + 1) * ids.step;
+    if ((s32)n >= (s32)new_capacity)
+        for (;;) {
+        }
+    if (capacity < new_capacity) {
+ids.Reserve(new_capacity);
+index = ids.count;
+    }
+    ids.data[index] = value;
+    ++ids.count;
+}
+
 static inline const UnkCellGroup_l29be90* GroupOf_l29be90(const UnkCellGroups_l29be90& groups, u16 cell) {
     for (const UnkCellGroup_l29be90& group : groups)
         if (Has_l29be90(group.cells, cell))
@@ -109,11 +126,15 @@ void fn_710029be90(UnkNoArg, UnkNavMesh* mesh, u16 start, UnkNavArea_l29c4c0* ar
                 continue;
             if (groups->count != 0 && GroupOf_l29be90(*groups, *cell->Id()) != GroupOf_l29be90(*groups, *next->Id()))
                 continue;
-            if (IndexOf_l29be90(area->cells.data, area->cells.count, edge->cell) != area->cells.count)
-                continue;
-            area->cells.PushBackCopy(edge->cell);
-            if (IndexOf_l29be90(open.data, open.count, edge->cell) == open.count)
-                open.PushBack(edge->cell);
+            u64 at = IndexOf_l29be90(area->cells.data, area->cells.count, edge->cell);
+if (at != area->cells.count)
+continue;
+AppendAt_l29be90(area->cells, at, edge->cell);
+
+            u64 found = IndexOf_l29be90(open.data, open.count, edge->cell);
+if (found == open.count)
+AppendAt_l29be90(open, found, edge->cell);
+
         }
         ++i;
     }

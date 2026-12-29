@@ -15,6 +15,7 @@
 #include "game/UnkTU365_Lists.h"
 #include "game/logic/collision/CCollider.h"
 #include "game/logic/collision/UnkColliderResult.h"
+#include "game/UnkSegmentShape.h"
 #include "types.h"
 
 using base::math::CVector2D;
@@ -26,10 +27,6 @@ struct UnkPolygon_l295550;
 extern void* g_unk_7101a210f8[];
 
 // A collision shape (0xc0 bytes) built from a segment and its destructor.
-struct UnkSegmentShape {
-    u8 data[0xc0];
-};
-
 // A polyline: its points, their count and whether it closes on itself.
 struct UnkNavPolyline_l29567c {
     CVector3D* points;
@@ -74,12 +71,9 @@ struct UnkNavHits_l29567c {
     u8 storage[128 * sizeof(UnkNavHit_l29567c)];
     CVector3D origin;
 
-    explicit UnkNavHits_l29567c(const CVector2D& o) {
-        vtable = g_unk_7101a210f8 + 2;
+    UnkNavHits_l29567c() {
         count = 0;
-        origin.x = o.x;
-        origin.y = o.y;
-        origin.z = 0.0f;
+        vtable = g_unk_7101a210f8 + 2;
     }
     UnkNavHit_l29567c* begin() { return reinterpret_cast<UnkNavHit_l29567c*>(storage); }
     UnkNavHit_l29567c* end() { return begin() + count; }
@@ -175,6 +169,7 @@ inline void PushBack_l29567c(UnkNavLinkList_l29567c* list, UnkNavLink_l29567c* l
     list->count++;
 }
 
+// NON_MATCHING(minor): the same instructions with two callee-saved registers swapped.
 void fn_710029567c(UnkNoArg, UnkCollisionObject* entry, UnkPolygon_l295550* polygon,
                    base::UnkVtableList<UnkNode30_l291390>* cuts) {
     UnkNavArea_l29567c* area = reinterpret_cast<UnkNavArea_l29567c*>(entry);
@@ -193,8 +188,12 @@ void fn_710029567c(UnkNoArg, UnkCollisionObject* entry, UnkPolygon_l295550* poly
         CVector2D b = seg.end;
         UnkSegment2D longer;
         SetEnds_l29567c(&longer, a, b);
-        f32 dx = b.x - a.x;
-        f32 dy = b.y - a.y;
+        f32 from_x = a.x;
+        f32 from_y = a.y;
+        f32 to_y = b.y;
+        f32 dy = to_y - from_y;
+        f32 to_x = b.x;
+        f32 dx = to_x - from_x;
         f32 length = sqrtf(dx * dx + dy * dy);
         if (length != 0.0f) {
             dx /= length;
@@ -202,15 +201,18 @@ void fn_710029567c(UnkNoArg, UnkCollisionObject* entry, UnkPolygon_l295550* poly
         }
         f32 ox = dx * 10.0f;
         f32 oy = dy * 10.0f;
-        longer.start.x = a.x - ox;
-        longer.start.y = a.y - oy;
-        longer.end.x = ox + b.x;
-        longer.end.y = oy + b.y;
+        longer.start.x = from_x - ox;
+        longer.start.y = from_y - oy;
+        longer.end.x = ox + to_x;
+        longer.end.y = oy + to_y;
         longer.field_0x10 = -1.0f;
 
-        CVector2D end = seg.end;
+        UnkNavHits_l29567c hits;
         CVector2D start = seg.start;
-        UnkNavHits_l29567c hits(longer.start);
+        CVector2D end = seg.end;
+        hits.origin.x = longer.start.x;
+        hits.origin.y = longer.start.y;
+        hits.origin.z = 0.0f;
         UnkSegmentShape segShape;
         fn_7100d693ac(&segShape, &longer);
         UnkColliderResult result =
