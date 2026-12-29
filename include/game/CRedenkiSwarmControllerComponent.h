@@ -21,7 +21,7 @@ UnkVec3Result fn_710064fef8(UnkSwarmHold_b66a4* self);
 bool fn_710065634c(UnkDaivoSwarm_b0012* self);
 extern char g_unk_7101a5af00[];
 void fn_7100655280(UnkRedenkiController_b55* self, UnkTarget* target);
-void fn_7100656f3c(UnkDaivoSwarm_b0012* self, UnkSwarmPath_b0012* path, const UnkVec3Result* dir, const f32* speed, bool* out, const UnkZeroVec_b0012* offset, f32 radius, f32 limit);
+void fn_7100656f3c(UnkDaivoSwarm_b0012* self, UnkSwarmPath_b0012* path, const UnkVec3Result* dir, f32 radius, f32 limit, const f32* speed, bool* out, const UnkZeroVec_b0012* offset);
 extern f32 g_unk_7101a5aef8;
 extern bool g_unk_71726fc5b0;
 void fn_710065b430(base::global::CRntVector<UnkRedenkiNamedList_ovb0084>* self, u32 n);

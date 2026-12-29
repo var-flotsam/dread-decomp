@@ -1,2 +1,0 @@
-address,size,file,difference,similarity,differing_instructions,from,note
-0x7100550644,1908,drafts/game/UnkTU811/UnkTU811_RoomOnPath_l550644.cpp,operations,19.5,382,lanec5,KIND operations; 475 vs 477 insns. The draft is attempt 5: 19.5% by address but 95.2% of opcodes in order with

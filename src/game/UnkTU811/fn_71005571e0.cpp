@@ -10,26 +10,25 @@
 struct UnkSelf_n;
 struct UnkOther_n;
 struct UnkSlot_n;
-f32 fn_710110f4f4(UnkSelf_n* self, UnkOther_n* other, u32 a, u32 b, f32* pair, UnkSlot_n* slot, f32 value);
+f32 fn_710110f4f4(UnkSelf_n* self, UnkOther_n* other, u32 a, u8 b, f32* pair, UnkSlot_n* slot, f32 value);
+
+struct UnkPoint2_l5571e0 {
+    f32 x;
+    f32 y;
+};
 
 struct UnkPathPoint_l5571e0 {
     u8 pad_0x0[2];
-    s16 cell;  // 0x2
-    f32 x;     // 0x4
-    f32 y;     // 0x8
+    s16 cell;               // 0x2
+    UnkPoint2_l5571e0 pos;  // 0x4
     u8 pad_0xc[0x18 - 0xc];
-    u32 area;  // 0x18
+    u32 area;               // 0x18
 };
 static_assert(sizeof(UnkPathPoint_l5571e0) == 0x1c, "UnkPathPoint_l5571e0 layout");
 
 struct UnkPathStep_l5571e0 {
     UnkPathPoint_l5571e0 from;  // 0x0
     UnkPathPoint_l5571e0 to;    // 0x1c
-};
-
-struct UnkPoint2_l5571e0 {
-    f32 x;
-    f32 y;
 };
 
 struct UnkPathTarget_l5571e0 {
@@ -42,18 +41,29 @@ struct UnkEmmyAI_l5571e0 {
     bool vf_0x7b8() { return reinterpret_cast<bool (*)(UnkEmmyAI_l5571e0*)>(vtable[0x7b8 / 8])(this); }
 };
 
+inline UnkPoint2_l5571e0 operator+(const UnkPoint2_l5571e0& a, const UnkPoint2_l5571e0& b) {
+    return {a.x + b.x, a.y + b.y};
+}
+inline UnkPoint2_l5571e0 operator-(const UnkPoint2_l5571e0& a, const UnkPoint2_l5571e0& b) {
+    return {a.x - b.x, a.y - b.y};
+}
+
 // An axis-aligned 2D box that grows to take in points.
 struct UnkBox2_l5571e0 {
-    f32 minX, minY, maxX, maxY;
+    UnkPoint2_l5571e0 min;
+    UnkPoint2_l5571e0 max;
 
-    void Add(f32 x, f32 y) {
-        minX = minX < x ? minX : x;
-        minY = minY < y ? minY : y;
-        maxX = maxX > x ? maxX : x;
-        maxY = maxY > y ? maxY : y;
+    UnkBox2_l5571e0(const UnkPoint2_l5571e0& center, const UnkPoint2_l5571e0& half)
+        : min(center - half), max(center + half) {}
+
+    void Add(const UnkPoint2_l5571e0& p) {
+        min.x = min.x < p.x ? min.x : p.x;
+        min.y = min.y < p.y ? min.y : p.y;
+        max.x = max.x > p.x ? max.x : p.x;
+        max.y = max.y > p.y ? max.y : p.y;
     }
     bool Contains(const UnkPoint2_l5571e0& p) const {
-        return p.x >= minX && p.x <= maxX && minY <= p.y && maxY >= p.y;
+        return p.x >= min.x && p.x <= max.x && min.y <= p.y && max.y >= p.y;
     }
 };
 
@@ -67,10 +77,9 @@ static inline UnkNavMeshManager* NavManager() {
     return manager;
 }
 
-f32 fn_71005571e0(UnkEmmyAI_l5571e0* self, UnkOther_n* other, u32 cell, u32 sideIndex, f32* pair,
+f32 fn_71005571e0(UnkEmmyAI_l5571e0* self, UnkOther_n* other, u32 cell, u8 side, f32* pair,
                   UnkPathStep_l5571e0* step, UnkPathTarget_l5571e0* target, f32 value) {
-    u8 side = sideIndex;
-    f32 cost = fn_710110f4f4(reinterpret_cast<UnkSelf_n*>(self), other, cell, sideIndex, pair,
+    f32 cost = fn_710110f4f4(reinterpret_cast<UnkSelf_n*>(self), other, cell, side, pair,
                              reinterpret_cast<UnkSlot_n*>(step), value);
 
     if (side != 0xff && self->vf_0x7b8()) {
@@ -88,16 +97,19 @@ f32 fn_71005571e0(UnkEmmyAI_l5571e0* self, UnkOther_n* other, u32 cell, u32 side
     if (step && viewing) {
         UnkPoint2_l5571e0 pos = target->pos;
         const UnkPathPoint_l5571e0& to = step->to;
-        UnkBox2_l5571e0 box = {to.x - 250.0f, to.y - 0.0f, to.x + 250.0f, to.y + 0.0f};
-        box.Add(step->from.x, step->from.y);
-        if (!box.Contains(pos)) {
-            box.Add(to.x - 500.0f, to.y - 0.0f);
-            box.Add(to.x + 500.0f, to.y + 0.0f);
-            box.Add(step->from.x, step->from.y);
+        const UnkPoint2_l5571e0& at = step->to.pos;
+        const UnkPoint2_l5571e0& from = step->from.pos;
+        UnkBox2_l5571e0 box(at, {250.0f, 0.0f});
+        box.Add(from);
+        if (box.Contains(pos)) {
+            cost += 500.0f;
+        } else {
+            const UnkPoint2_l5571e0 half = {500.0f, 0.0f};
+            box.Add(at - half);
+            box.Add(at + half);
+            box.Add(from);
             if (box.Contains(pos))
                 cost += 250.0f;
-        } else {
-            cost += 500.0f;
         }
     }
 

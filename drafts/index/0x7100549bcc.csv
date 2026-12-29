@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x7100549bcc,764,drafts/game/UnkTU811/UnkTU811_CanAct_l549bcc.cpp,control flow,29.5,134,lanec7,null edges of the first search now kept (IsIn returns current == state && state); left: orr w22 shared with it
+0x7100549bcc,764,drafts/game/UnkTU811/UnkTU811_CanAct_l549bcc.cpp,conditions,59.2,76,groups1,two instructions short: before the second gate's branch the original works out the answer it returns when the flag is 0 (a compare and a set); GVN folds ours to a constant on that edge; about 1200 forms tried

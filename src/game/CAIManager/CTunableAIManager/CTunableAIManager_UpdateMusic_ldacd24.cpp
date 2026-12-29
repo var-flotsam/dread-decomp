@@ -54,7 +54,8 @@ void fn_7100108be8(UnkSoundMgr* self, const u32* mask, f32 time);
 f32 fn_710054bc28(UnkEmmyAI2_b62a3* self);
 f32 fn_71005592ac(UnkRangeAI_b0193* self);
 bool fn_71005593f0(UnkEmmyStateAI_b0193* self, bool force, u32 id, bool walking);
-void fn_7100559f64(void* self, bool force, u32 slot);
+struct UnkEmmyAI_l559f64;
+bool fn_7100559f64(UnkEmmyAI_l559f64* self, bool force, u32 slot);
 void fn_7100d7c5d0(void* actor, UnkMask mask, f32 value);
 void fn_7100dadb30(UnkNoArg, f32 level, const CFilePathStrId* path, base::snd::SoundHandle* handle);
 UnkAreaObject_lee29a0* fn_7100ee29a0(UnkSubAreaMgr_lee29a0* self, const base::math::CVector2D* point, u32 mask,
@@ -329,7 +330,7 @@ struct UnkEmmyGroup_ldacd24 {
         UnkGroupRef_ldacd24 hold(member);
         const bool playing =
             fn_71005593f0(reinterpret_cast<UnkEmmyStateAI_b0193*>(hold.Get()), true, nearest_slot, walking);
-        fn_7100559f64(hold.Get(), false, slot);
+        fn_7100559f64(reinterpret_cast<UnkEmmyAI_l559f64*>(hold.Get()), false, slot);
         return playing;
     }
 };

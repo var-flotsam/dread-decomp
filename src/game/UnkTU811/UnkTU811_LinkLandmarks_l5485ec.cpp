@@ -194,6 +194,13 @@ struct alignas(8) UnkBuiltRecord_l5485ec {
     UnkRecord_b0194&& Record() { return reinterpret_cast<UnkRecord_b0194&&>(*this); }
 };
 
+// One side of a cell of the mesh.
+struct UnkCellSide_l5485ec {
+    u16 cell;
+    u8 side;
+    bool IsValid() const { return cell != 0xffff && side != 0xff; }
+};
+
 void fn_71005485ec(UnkEmmyAI_l5485ec* self) {
     const f32 kAbove = 10.0f;
     const f32 kBelow = 110.0f;
@@ -214,11 +221,12 @@ void fn_71005485ec(UnkEmmyAI_l5485ec* self) {
             from_cell = from_hit.cell;
             from_side = from_hit.side;
         }
-        if (from_cell == 0xffff || from_side == 0xff)
+        if (!UnkCellSide_l5485ec{from_cell, from_side}.IsValid())
             continue;
 
         def->links.Reserve(def->ends.count);
-        for (UnkLandmarkLink_l5485ec& end : def->ends) {
+        for (UnkLandmarkLink_l5485ec *it = def->ends.begin(), *last = def->ends.end(); it != last; ++it) {
+            UnkLandmarkLink_l5485ec& end = *it;
             if (!end.Get())
                 continue;
 
@@ -232,7 +240,7 @@ void fn_71005485ec(UnkEmmyAI_l5485ec* self) {
                 to_cell = to_hit.cell;
                 to_side = to_hit.side;
             }
-            if (to_cell == 0xffff || to_side == 0xff)
+            if (!UnkCellSide_l5485ec{to_cell, to_side}.IsValid())
                 continue;
 
             UnkCells_l5485ec cells;

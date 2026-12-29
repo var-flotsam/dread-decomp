@@ -51,21 +51,6 @@ struct UnkGoals_l550644 {
     UnkGoal1_l550644* kind1;  // 0x8
     u8 pad_0x10[0x28];
     UnkGoal7_l550644* kind7;  // 0x38
-
-    // The current goal's position.
-    bool GetPosition(Vector3* out) const {
-        const Vector3* position;
-        if (!head || !head->record)
-            return false;
-        if (head->record->Kind() == 1 && kind1)
-            position = &kind1->position;
-        else if (head->record->Kind() == 7 && kind7)
-            position = &kind7->position;
-        else
-            return false;
-        *out = *position;
-        return true;
-    }
 };
 
 struct UnkNavigation_l550644 {
@@ -156,10 +141,10 @@ static inline UnkNavMeshManager* NavMeshManager() {
     return manager;
 }
 
-// Walks from the point at `t` of the side `from` over the sides in line with `direction`.
-// CLEANUP(steering): always_inline: the original has it inline in both places, past the compiler's limit.
-__attribute__((always_inline)) static inline UnkWalk_l550644 WalkStraight(UnkMesh_l550644* mesh, const UnkNavMeshHit& from, f32 t, bool forward,
-                                           const UnkEdge_l550644* direction, const CVector2D& widths) {
+// Walks the sides from the point at `t` of the side `from`, for as long as `step` takes each side.
+template <class Step>
+static inline UnkWalk_l550644 WalkSides(UnkMesh_l550644* mesh, const UnkNavMeshHit& from, f32 t, bool forward,
+                                        const CVector2D& widths, Step step) {
     UnkWalk_l550644 walk;
     if (from.IsValid()) {
         UnkMeshCell_l550644* cell = mesh->Cell(from.cell);
@@ -167,12 +152,12 @@ __attribute__((always_inline)) static inline UnkWalk_l550644 WalkStraight(UnkMes
         UnkNavMeshSideSegment segment;
         segment = {{0.0f, 0.0f}, {0.0f, 0.0f}, -1.0f};
         fn_71002afea8(cell->Get(), &from.side, &segment);
-        walk.length = 0.0f;
         walk.cell = from.cell;
+        walk.length = 0.0f;
         walk.side = from.side;
         const CVector2D across = segment.end - segment.start;
         walk.SetPoint(segment.start + CVector2D{t * across.x, t * across.y});
-        if (Dot(edge->direction, direction->direction) > 0.99f) {
+        if (step(edge)) {
             walk.length = (forward ? 1.0f - t : t) * edge->length;
             walk.SetPoint(forward ? segment.end : segment.start);
             UnkNavMeshSideSegment next_segment;
@@ -184,26 +169,22 @@ __attribute__((always_inline)) static inline UnkWalk_l550644 WalkStraight(UnkMes
                     break;
                 UnkMeshCell_l550644* next = mesh->Cell(next_cell);
                 const UnkEdge_l550644* next_edge = next->Edge(next_side);
-                if (!(Dot(next_edge->direction, direction->direction) > 0.99f))
+                if (!step(next_edge))
                     break;
                 next_segment = {{0.0f, 0.0f}, {0.0f, 0.0f}, -1.0f};
                 fn_71002afea8(next->Get(), &next_side, &next_segment);
                 walk.length = next_edge->length + walk.length;
+                walk.SetPoint(next_point);
                 walk.cell = next_cell;
                 walk.side = next_side;
-                walk.SetPoint(next_point);
             }
         }
     }
     return walk;
 }
 
-// The distance to the current goal when it lies straight ahead, else -1.
-static inline f32 DistanceToGoal(const UnkGoals_l550644* goals, const UnkMovement_l550644* movement,
-                                 const CVector2D& facing) {
-    Vector3 position;
-    if (!goals->GetPosition(&position))
-        return -1.0f;
+// The distance to a goal when it lies straight ahead, else -1.
+inline f32 DistanceTo(Vector3 position, const UnkMovement_l550644* movement, const CVector2D& facing) {
     CVector2D goal;
     fn_710007b430(&goal, &reinterpret_cast<const CVector3D&>(position));
     CVector2D direction = goal - movement->position;
@@ -213,7 +194,19 @@ static inline f32 DistanceToGoal(const UnkGoals_l550644* goals, const UnkMovemen
     return -1.0f;
 }
 
-bool fn_7100550644(UnkEmmyAI_l550644* self, f32* distance) {
+// The distance to the current goal when it lies straight ahead, else -1.
+static inline f32 DistanceToGoal(const UnkGoals_l550644* goals, const UnkMovement_l550644* movement,
+                                 const CVector2D& facing) {
+    if (!goals->head || !goals->head->record)
+        return -1.0f;
+    if (goals->head->record->Kind() == 1 && goals->kind1)
+        return DistanceTo(goals->kind1->position, movement, facing);
+    if (goals->head->record->Kind() == 7 && goals->kind7)
+        return DistanceTo(goals->kind7->position, movement, facing);
+    return -1.0f;
+}
+
+bool fn_7100550644(UnkEmmyAI_l550644* self, f32* distance, bool) {
     *distance = 200.0f;
     UnkMovement_l550644* movement = self->owner->movement;
     if (!movement || fn_71010cc3a4(movement) != 1)
@@ -249,9 +242,15 @@ bool fn_7100550644(UnkEmmyAI_l550644* self, f32* distance) {
         const UnkEdge_l550644* edge = cell->Edge(hit.side);
         const f32 t = Dot(hit.point - side.start, edge->direction) / edge->length;
         const bool forward = Dot(edge->direction, facing) > 0.0f;
-        UnkWalk_l550644 walk_ahead = WalkStraight(mesh, hit, t, forward, edge, CVector2D{42.0f, 42.0f});
+        UnkWalk_l550644 walk_ahead =
+            WalkSides(mesh, hit, t, forward, CVector2D{42.0f, 42.0f}, [edge](const UnkEdge_l550644* next) {
+                return Dot(next->direction, edge->direction) > 0.99f;
+            });
         ahead = walk_ahead.length;
-        UnkWalk_l550644 walk_behind = WalkStraight(mesh, hit, t, !forward, edge, CVector2D{42.0f, 42.0f});
+        UnkWalk_l550644 walk_behind =
+            WalkSides(mesh, hit, t, !forward, CVector2D{42.0f, 42.0f}, [edge](const UnkEdge_l550644* next) {
+                return Dot(next->direction, edge->direction) > 0.99f;
+            });
         behind = walk_behind.length;
     }
     behind -= 150.0f;

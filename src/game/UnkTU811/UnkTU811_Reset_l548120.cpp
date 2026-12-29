@@ -26,19 +26,18 @@
 
 using base::DeferredSet;
 
-struct UnkHeatableShieldMap_A5_b66;
+struct UnkSpawnGroupKey;
 struct UnkSceneNode;
 struct UnkSceneObjectSub;
 struct UnkSlotList_ldac964;
 struct UnkSlotActor_ldac964;
 
-void fn_710086c7a8(UnkHeatableShieldMap_A5_b66* self, const u64* key, bool value);
+void fn_710086c7a8(UnkDoorLifePart_b56* self, void* key, bool value);
 void fn_7100dac964(UnkSlotList_ldac964* self, UnkSlotActor_ldac964* actor);
-char* fn_7100287904(char* p0, char* p1);
 void fn_7100148130(void* scene, u32 slot, u32 a, u32 b, u32 c);
 void fn_71001bfd44(UnkSceneObjectSub* self, u32 index, u32 value);
 extern char g_unk_71726e1f90[] __attribute__((visibility("hidden")));
-extern base::global::CStrId g_unk_71726e1f60 __attribute__((visibility("hidden")));
+extern UnkSpawnGroupKey g_unk_71726e1f60 __attribute__((visibility("hidden")));
 
 // A navigation point (fn_7100287598 builds an empty one).
 struct UnkNavPoint_l548120 {
@@ -58,9 +57,7 @@ struct UnkNavCell_l548120 {
 // A navigation target: a cell and side and a position, built from a point.
 struct UnkNavTarget_l548120 : UnkNavCell_l548120 {
     base::math::Vector3 position;
-    explicit UnkNavTarget_l548120(const UnkNavPoint_l548120& point) {
-        fn_7100287904(reinterpret_cast<char*>(this), const_cast<char*>(reinterpret_cast<const char*>(&point)));
-    }
+    explicit UnkNavTarget_l548120(const UnkNavPoint_l548120& point);  // fn_7100287904
     ~UnkNavTarget_l548120() { fn_7100287954(reinterpret_cast<UnkMsg_b152*>(this)); }
 };
 static_assert(sizeof(UnkNavTarget_l548120) == 0x10, "UnkNavTarget_l548120 layout");
@@ -223,11 +220,11 @@ void fn_7100548120(UnkEmmyAI_l548120* self) {
                                               &g_action_blend_time_default, &g_anim_time_ref_end, &mask);
     }
     if (UnkDoorLifePart_b56* part = fn_71005012bc(reinterpret_cast<UnkDoorLifeOwner_b56*>(self->owner)))
-        fn_710086c7a8(reinterpret_cast<UnkHeatableShieldMap_A5_b66*>(part),
-                      reinterpret_cast<const u64*>(g_unk_71726e1f90), true);
+        fn_710086c7a8(part, g_unk_71726e1f90, true);
     fn_7100dac964(reinterpret_cast<UnkSlotList_ldac964*>(g_unk_71726af0a8),
                   reinterpret_cast<UnkSlotActor_ldac964*>(self));
-    fn_7100de9540(g_unk_7101d47310, g_unk_71726e1f60, reinterpret_cast<UnkWeakTarget*>(self));
+    fn_7100de9540(g_unk_7101d47310, reinterpret_cast<const base::global::CStrId&>(g_unk_71726e1f60),
+                  reinterpret_cast<UnkWeakTarget*>(self));
 
     self->field_0x14bf8 = 3.40282347e+38f;
     self->targeting.Reset();
