@@ -9,23 +9,23 @@
 
 extern char unk_7101aa93e8[];
 
-struct UnkSetHolderOuter {
-    u64 field_0x0;
+struct UnkSetHolderInner {
     char* vtable;
     void* data;
     u32 count;
     u32 capacity;
-    u8 pad_0x20[0x10];
+    u8 pad_0x18[0x10];
     base::IAllocator* allocator;
 };
 
-struct UnkSetHolderInner {
-    char* vtable;
-    void* data;
+struct UnkSetHolderOuterHead {
+    u64 field_0x0;
 };
 
+struct UnkSetHolderOuter : UnkSetHolderOuterHead, UnkSetHolderInner {};
+
 inline UnkSetHolderOuter* OuterOf(UnkSetHolderInner* self) {
-    return reinterpret_cast<UnkSetHolderOuter*>(reinterpret_cast<char*>(self) - 8);
+    return &static_cast<UnkSetHolderOuter&>(*self);
 }
 
 template <bool ResetCapacity>

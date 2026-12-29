@@ -11,13 +11,9 @@
 #include "game/CCharacterMovement.h"
 #include "game/UnkAIReach.h"
 #include "game/UnkActor.h"
+#include "game/UnkCommanderAI_l42c1f0.h"
 #include "../../game_s2/UnkSpitSend.h"
 #include "types.h"
-
-struct UnkKiGrabCommander_b59 {
-    u8 pad_0x0[0x15d1c];
-    f32 field_0x15d1c[3];
-};
 
 struct UnkKiGrab_b59 {
     u8 pad_0x0[0x8];
@@ -29,7 +25,7 @@ struct UnkKiGrab_b59 {
 void fn_71004331d0(UnkKiGrab_b59* self, f32 dt) {
     self->timer += dt;
     auto* component = static_cast<base::reflection::ReflectedObject*>(self->owner->field_0x240);
-    auto* commander = reinterpret_cast<UnkKiGrabCommander_b59*>(
+    auto* commander = reinterpret_cast<UnkCommanderAI_l42c1f0*>(
         component && fn_710009d50c(component->refl_GetDynamicClass(), fn_710044e708()) ? component : nullptr);
     UnkActor* actor = fn_7100d7c990(self->owner);
     if (!actor)
@@ -40,7 +36,7 @@ void fn_71004331d0(UnkKiGrab_b59* self, f32 dt) {
     void* anim = target->field_0x220;
     if (!anim)
         return;
-    f32* heights = commander->field_0x15d1c;
+    f32* heights = commander->area;
     UnkAIReach reach = fn_7100977b90(actor->field_0x1f8);
     f32 limit = reach.radius * 0.5f + 5.0f;
     const base::math::Matrix44& m = fn_710002614c(reinterpret_cast<const base::math::Matrix44*>(self->owner->field_0x38));

@@ -13,6 +13,7 @@
 #include "game/CAnimationComponent.h"
 #include "game/UnkActor.h"
 #include "game/UnkAnimationComponent.h"
+#include "game/UnkCommanderAI_l42c1f0.h"
 #include "game/UnkTUProperty.h"
 #include "game_s2/UnkChozoCommanderAttack.h"
 #include "game_s2/WeakHandle.h"
@@ -66,7 +67,7 @@ void fn_7100425b98(UnkAirChargeAttack_A2_b75* self, f32 dt) {
     ReflectedObject* commander = nullptr;
     if (ai)
         commander = fn_710009d50c(ai->refl_GetDynamicClass(), fn_710044e708()) ? ai : nullptr;
-    const f32* range = reinterpret_cast<const f32*>(reinterpret_cast<char*>(commander) + 0x15d1c);
+    const f32* range = reinterpret_cast<UnkCommanderAI_l42c1f0*>(commander)->area;
     f32 margin =
         reinterpret_cast<const CCharClassChozoCommanderAirChargeAttack::CTunableCharClassChozoCommanderAirAttack&>(
             g_tunable_char_class_chozo_commander_air_attack)

@@ -20,6 +20,7 @@
 #include "game/UnkGameManager.h"
 #include "game/UnkIdSet.h"
 #include "game/UnkSubArea.h"
+#include "game/UnkSubAreaCallbackSets.h"
 #include "game/UnkTU0.h"
 #include "game/UnkTU23.h"
 #include "game/UnkTU2510.h"
@@ -547,7 +548,8 @@ void fn_7100eead58(CSubAreaManager* self, const CStrId& prev_a, const CStrId& pr
     fn_7100000790("CurrentScenario.SubAreaChangeRequest", "ssss", TextOf(prev_a), TextOf(prev_b), TextOf(cur_a),
                   TextOf(cur_b));
     UnkChangeEvent_b189 event(prev_a, prev_b, cur_a, cur_b);
-    fn_7100ef1608(reinterpret_cast<char*>(self) + 0x9e0, reinterpret_cast<const UnkSubAreaChange_b190*>(&event));
+    fn_7100ef1608(&reinterpret_cast<UnkSubAreaCallbackSets*>(self)->field_0x9e0,
+                  reinterpret_cast<const UnkSubAreaChange_b190*>(&event));
     fn_7100eeac18(reinterpret_cast<UnkFourIds_b189*>(&event));
 }
 

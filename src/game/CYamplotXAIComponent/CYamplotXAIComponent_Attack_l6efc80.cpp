@@ -7,6 +7,7 @@
 #include "game/UnkAttack.h"
 #include "game/UnkTU2702.h"
 #include "game/UnkTU394.h"
+#include "game/UnkYamplotXAI_l6efc80.h"
 #include "game_s2/UnkRefObject.h"
 #include "types.h"
 
@@ -57,35 +58,6 @@ struct UnkYamplotQuery_l6efc80 {
         fn_71002c6f80(reinterpret_cast<UnkAttackQuery_ovb0115*>(this), actor, params);
     }
 };
-
-// An attack held inside the AI component.
-struct UnkYamplotAttackSlot_l6efc80 {
-    u8 data[0x30];
-};
-
-struct UnkYamplotXAI_l6efc80 {
-    void** vtable;
-    u8 pad_0x8[0x28];
-    UnkActor* actor;  // 0x30
-    u8 pad_0x38[0x1108];
-    u32 mode;  // 0x1140
-    u8 pad_0x1144[0x24];
-    u8 params[8];  // 0x1168, the attack parameters
-    u8 pad_0x1170[0xae];
-    bool can_attack;  // 0x121e
-    u8 pad_0x121f[0x134a9];
-    UnkYamplotAttackSlot_l6efc80 bite;  // 0x146c8
-    UnkYamplotAttackSlot_l6efc80 step;  // 0x146f8
-    u8 pad_0x14728[0x1a0];
-    u32 attack_kind;  // 0x148c8
-
-    void vf_0x220(bool value) {
-        reinterpret_cast<void (*)(UnkYamplotXAI_l6efc80*, bool)>(vtable[0x220 / 8])(this, value);
-    }
-};
-static_assert(__builtin_offsetof(UnkYamplotXAI_l6efc80, can_attack) == 0x121e, "layout");
-static_assert(__builtin_offsetof(UnkYamplotXAI_l6efc80, bite) == 0x146c8, "layout");
-static_assert(__builtin_offsetof(UnkYamplotXAI_l6efc80, attack_kind) == 0x148c8, "layout");
 
 struct UnkBiteAttack_ybt;
 bool fn_71006eca84(UnkBiteAttack_ybt* self, void* arg1, u32 arg2);
