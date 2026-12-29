@@ -14,12 +14,12 @@
 #include "game/CAnimationComponent.h"
 #include "game/UnkActor.h"
 #include "game/UnkAnimationComponent.h"
-#include "game/UnkBallHitRef_l5cf2e8.h"
 #include "game/UnkBufferStringPool.h"
+#include "game/UnkCollisionHit48.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkNearestHitQuery.h"
 #include "game/UnkTU2510.h"
 #include "game/UnkTU2689.h"
-#include "game/UnkTU365.h"
 #include "game/UnkTU57.h"
 #include "game/logic/collision/COBoxShape2D.h"
 #include "reflected/CCharClassYamplotXConcatSLTrack.h"
@@ -96,44 +96,6 @@ struct UnkBoxShape_l6f123c {
     ~UnkBoxShape_l6f123c() { fn_7100d6845c(reinterpret_cast<UnkRotatedShape_a48fe0*>(this)); }
 };
 
-// A collision hit: the object hit and a second reference, an id, the point, two vectors and flags.
-struct UnkHit_l6f123c {
-    UnkBallHitRef_l5cf2e8 object;
-    UnkBallHitRef_l5cf2e8 field_0x8;
-    s32 id;
-    CVector3D point;
-    CVector3D field_0x20;
-    CVector3D normal;
-    u32 field_0x38;
-    u32 flags;
-    u32 field_0x40;
-
-    UnkHit_l6f123c()
-        : id(-1), point{0.0f, 0.0f, 0.0f}, field_0x20{0.0f, 0.0f, 0.0f}, normal{0.0f, 0.0f, 0.0f}, field_0x38(0),
-          flags(0), field_0x40(0) {}
-};
-static_assert(sizeof(UnkHit_l6f123c) == 0x48, "UnkHit_l6f123c layout");
-
-// The segment query's callback object: the closest hit so far and the query's origin.
-struct UnkSegmentQuery_l6f123c {
-    void** vtable;
-    UnkHit_l6f123c hit;
-    bool field_0x50;
-    u32 field_0x54;
-    CVector3D origin;
-    u64 field_0x68;
-
-    explicit UnkSegmentQuery_l6f123c(const CVector3D& o) {
-        vtable = g_unk_7101a20fa8 + 2;
-        field_0x50 = false;
-        origin.x = o.x;
-        origin.y = o.y;
-        origin.z = o.z;
-        field_0x68 = 0;
-    }
-    ~UnkSegmentQuery_l6f123c() { vtable = g_unk_7101a20ed8 + 2; }
-};
-
 // The segment fn_7100d5c518 tests: its two ends and the vector between them.
 struct UnkSegment_l6f123c {
     UnkVec2Result start;
@@ -195,7 +157,7 @@ void fn_71006f123c(UnkYamplotXAI_l6f123c* self, UnkJumpInfo_l6f123c* info, CStrI
                     f32 length = self->owner->radius + 50.0f;
                     // The end is the way down alone, without the start added, as in the original.
                     UnkSegment_l6f123c down(start, UnkVec2Result(-(up.x * length), -(up.y * length)));
-                    UnkSegmentQuery_l6f123c query(CVector3D{x, center_y, 0.0f});
+                    UnkNearestHitQuery<UnkCollisionHit48> query(CVector3D{x, center_y, 0.0f});
                     UnkTree* tree = static_cast<UnkTree*>(g_unk_7101d47310->field_0x608->field_0x820);
                     if (fn_7100d5c518(tree, 0x80401, reinterpret_cast<const UnkBox*>(&down), &query, 2)) {
                         bool by_wall;

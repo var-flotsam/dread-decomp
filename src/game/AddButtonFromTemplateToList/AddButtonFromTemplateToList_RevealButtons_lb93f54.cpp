@@ -8,6 +8,7 @@
 #include "base/reflection/UnkReflCast.h"
 #include "game/AddButtonFromTemplateToList.h"
 #include "game/GUI/CAmiiboComposition.h"
+#include "game/GUI/UnkListLink_l200790.h"
 #include "game/UnkGuiDisplayObject.h"
 #include "game/UnkTU2567.h"
 #include "game/UnkTU2747.h"
@@ -54,20 +55,15 @@ UnkGuiDisplayObject* fn_71011d99ac(UnkGuiDisplayObject* container, u64 id);
 // The id of a button's highlight child.
 constexpr u64 kHighlightId = 0xd58e155e79ea2a89;
 
-struct UnkGuiListNode_lb93f54 {
-    UnkGuiDisplayObject* object;
-    UnkGuiListNode_lb93f54* next;
-};
-
 struct UnkButtonList_lb93f54 {
     u8 pad_0x0[0x1d0];
-    UnkGuiListNode_lb93f54* first;  // 0x1d0
+    UnkListLink_l200790* first;  // 0x1d0
 
     UnkGuiDisplayObject* At(u32 index) const {
-        UnkGuiListNode_lb93f54* node = first;
+        UnkListLink_l200790* node = first;
         for (u32 i = 0; i < index; ++i)
             node = node->next;
-        return node->object;
+        return node->item;
     }
 };
 

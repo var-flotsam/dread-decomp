@@ -5,6 +5,7 @@
 #include "base/math/CVectorOps.h"
 #include "game/ActionInsertRequest.h"
 #include "game/CAnimationComponent.h"
+#include "game/UnkSplitInsertRequest.h"
 #include "types.h"
 
 #include <math.h>
@@ -120,39 +121,13 @@ void fn_71009acd24(UnkMagnetState_l9aca44* self, f32 angle, const UnkSegment2D* 
                    bool allowBack, bool allowForward, const void* frame, ActionInsertRequest* request, bool* fell,
                    bool* turned);
 
-// TActionInsertFlagset with an assignment of its own, so that a request's assignment copies its two flag
-// sets one by one after the block of plain members.
-struct UnkInsertFlags_l9aca44 {
-    u32 bits;
-
-    explicit UnkInsertFlags_l9aca44(u32 bits_) : bits(bits_) {}
-    UnkInsertFlags_l9aca44(const UnkInsertFlags_l9aca44& other) = default;
-    UnkInsertFlags_l9aca44& operator=(const UnkInsertFlags_l9aca44& other) {
-        bits = other.bits;
-        return *this;
-    }
-};
-
-// ActionInsertRequest with those flag sets.
-struct UnkInsertRequest_l9aca44 {
-    s64 action;                          // 0x0
-    ActionBlendTime time;                // 0x8
-    AnimTimeRef start;                   // 0x18
-    UnkInsertFlags_l9aca44 insertFlags;  // 0x24
-    UnkInsertFlags_l9aca44 layers;       // 0x28
-
-    UnkInsertRequest_l9aca44(ActionBlendTime time_, AnimTimeRef start_, u32 layers_)
-        : action(-1), time(time_), start(start_), insertFlags(0), layers(layers_) {}
-};
-static_assert(sizeof(UnkInsertRequest_l9aca44) == sizeof(ActionInsertRequest), "layout");
-
-static inline const UnkInsertRequest_l9aca44& AsInsertRequest(const ActionInsertRequest& request) {
-    return reinterpret_cast<const UnkInsertRequest_l9aca44&>(request);
+static inline const UnkSplitInsertRequest& AsInsertRequest(const ActionInsertRequest& request) {
+    return reinterpret_cast<const UnkSplitInsertRequest&>(request);
 }
 
 bool fn_71009aca44(UnkMagnetState_l9aca44* self, bool turn) {
-    UnkInsertRequest_l9aca44 request(ActionInsertRequest::DefaultTime(), ActionInsertRequest::DefaultStart(),
-                                     base::global::timeline::AllLayers().bits);
+    UnkSplitInsertRequest request(ActionInsertRequest::DefaultTime(), ActionInsertRequest::DefaultStart(),
+                                  base::global::timeline::AllLayers().bits);
     auto* track = reinterpret_cast<UnkMagnetTrackState_ovb0082*>(self);
     if (turn) {
         f32 angle = atan2f(self->dir.y, fabsf(self->dir.x));

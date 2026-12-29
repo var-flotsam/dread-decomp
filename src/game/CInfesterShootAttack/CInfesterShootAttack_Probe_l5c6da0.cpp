@@ -11,6 +11,7 @@
 #include "game/UnkCollisionHit_l64b884.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkLavaDropsShape_A2_b71.h"
+#include "game/UnkNearestHitQuery.h"
 #include "game/UnkTU365.h"
 #include "game/logic/collision/UnkBvhTreeSweep.h"
 #include "types.h"
@@ -20,25 +21,6 @@ using base::math::CVector3D;
 using base::math::Matrix44;
 
 __attribute__((visibility("hidden"))) extern const u8 g_unk_710164a100[];
-
-struct UnkSweepQuery_l5c6da0 {
-    void** vtable;
-    UnkCollisionHit_l64b884 hit;
-    bool field_0x50;
-    u32 field_0x54;
-    CVector3D origin;
-    u64 field_0x68;
-
-    explicit UnkSweepQuery_l5c6da0(const CVector3D& o) {
-        vtable = g_unk_7101a20fa8 + 2;
-        field_0x50 = false;
-        origin.x = o.x;
-        origin.y = o.y;
-        origin.z = o.z;
-        field_0x68 = 0;
-    }
-    ~UnkSweepQuery_l5c6da0() { vtable = g_unk_7101a20ed8 + 2; }
-};
 
 // The Infester AI component: the muzzle's offset from the owner, its x apart from the other two.
 struct UnkInfesterAI_l5c6da0 : base::reflection::ReflectedObject {
@@ -80,7 +62,7 @@ bool fn_71005c6da0(UnkInfesterShootAttack_l5c6da0* self) {
         const Matrix44& m = fn_710002614c(reinterpret_cast<const Matrix44*>(self->owner->field_0x38));
         const CVector3D facing{m.m[2], m.m[6], m.m[10]};
         const CVector3D behind = pos - facing * radius;
-        UnkSweepQuery_l5c6da0 query(Position(self->owner));
+        UnkNearestHitQuery<UnkCollisionHit_l64b884> query(Position(self->owner));
         UnkTree* tree = static_cast<UnkTree*>(g_unk_7101d47310->field_0x608->field_0x820);
         CVector2D step;
         {

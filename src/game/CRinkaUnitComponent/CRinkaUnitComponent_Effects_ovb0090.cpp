@@ -20,7 +20,7 @@
 #include "game/CAutclastChargeAttack.h"
 #include "game/CFXComponent.h"
 #include "game/CRinkaUnitComponent.h"
-#include "game/UnkComponent.h"
+#include "game/UnkDestroyedComponentBase.h"
 #include "game/UnkFxObject_ovb0041.h"
 #include "game/UnkModelManager.h"
 #include "game/UnkRinkaUnitKind_ovb0090.h"
@@ -62,11 +62,7 @@ struct UnkRinkaMember_ovb0090 {
     }
 };
 
-struct UnkRinkaUnitBase_ovb0090 : UnkBaseComponent {
-    ~UnkRinkaUnitBase_ovb0090() { fn_71010c4194(this); }
-};
-
-struct UnkRinkaUnitComponent_ovb0090 : UnkRinkaUnitBase_ovb0090 {
+struct UnkRinkaUnitComponent_ovb0090 : UnkDestroyedComponentBase {
     u8 pad_0x40[0x18];
     UnkRinkaValueHolder_ovb0090 field_0x58;
     UnkRinkaValueHolder_ovb0090 field_0xc8;

@@ -2,16 +2,10 @@
 // that isn't copied): the first id is copied, the second is moved (the source keeps the empty id).
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
+#include "base/global/UnkTakenStrId.h"
 #include "types.h"
 
 using base::global::CStrId;
-
-struct UnkMovedStrId_2e1dc0 : CStrId {
-    UnkMovedStrId_2e1dc0& operator=(UnkMovedStrId_2e1dc0&& other) {
-        ReleaseAndTake(other);
-        return *this;
-    }
-};
 
 struct UnkRecordBase_2e1dc0 {
     u64 field_0x0;
@@ -24,7 +18,7 @@ struct UnkRecordBase_2e1dc0 {
 };
 
 struct UnkRecord_2e1dc0 : UnkRecordBase_2e1dc0 {
-    UnkMovedStrId_2e1dc0 sBone;
+    UnkTakenStrId sBone;
     s32 eSpace;
     bool bAdditive;
     bool bApplyTranslation;

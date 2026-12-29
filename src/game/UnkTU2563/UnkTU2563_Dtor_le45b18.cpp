@@ -2,6 +2,7 @@
 // +0x5fd8 to the end), then runs the named secondary base's and the asset base's destructors.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkFreedVectorPair.h"
+#include "base/UnkOwnedVector.h"
 #include "base/core/CAsset.h"
 #include "base/global/CRntSmallDictionary.h"
 #include "base/global/CRntVector.h"
@@ -80,12 +81,6 @@ struct UnkOwnedDictionary_le45b18 : base::global::CRntSmallDictionary<K, V> {
     }
 };
 
-// A vector that frees its array when destroyed.
-template <class T>
-struct UnkOwnedVector_le45b18 : base::global::CRntVector<T> {
-    ~UnkOwnedVector_le45b18() { this->Free(); }
-};
-
 // An array of array pairs, destroyed out of line.
 struct UnkPairArrayEntry_le45b18 {
     UnkSecondPtrArray<UnkFreedVectorPair> array;
@@ -110,7 +105,7 @@ struct UnkMinimapData_le45b18 {
     u64 field_0x70;
     void** namedVtable;     // 0x78
     u8 unk_0x80[0x5f58];
-    UnkOwnedVector_le45b18<UnkFreedVectorPair> field_0x5fd8;
+    UnkOwnedVector<UnkFreedVectorPair> field_0x5fd8;
     UnkOwnedDictionary_le45b18<CStrId, UnkPairArrayEntry_le45b18> field_0x6000;
     UnkTable_le45b18<UnkRec60Clear_le45b18> field_0x6028;
     UnkTable_le45b18<UnkRec60Clear_le45b18> field_0x6050;
@@ -127,7 +122,7 @@ struct UnkMinimapData_le45b18 {
     UnkTable_le45b18<UnkRecord28Clear_le45b18> field_0x6208;
     UnkTable_le45b18<UnkRecord28Clear_le45b18> field_0x6230;
     UnkTable_le45b18<UnkRecordA8Clear_le45b18> field_0x6258;
-    UnkOwnedVector_le45b18<CMinimapData::SMovingMagnetSurfaceData> aMovingMagnetSurfaces;  // 0x6280
+    UnkOwnedVector<CMinimapData::SMovingMagnetSurfaceData> aMovingMagnetSurfaces;  // 0x6280
     UnkTable_le45b18<UnkRecord80Clear_le45b18> field_0x62a8;
     UnkTable_le45b18<UnkIdClear_le45b18> field_0x62d0;
     UnkTable_le45b18<UnkIdClear_le45b18> field_0x62f8;
@@ -143,7 +138,7 @@ void fn_7100e45b18(UnkMinimapData_le45b18* self) {
     self->field_0x62f8.~UnkTable_le45b18();
     self->field_0x62d0.~UnkTable_le45b18();
     self->field_0x62a8.~UnkTable_le45b18();
-    self->aMovingMagnetSurfaces.~UnkOwnedVector_le45b18();
+    self->aMovingMagnetSurfaces.~UnkOwnedVector();
     self->field_0x6258.~UnkTable_le45b18();
     self->field_0x6230.~UnkTable_le45b18();
     self->field_0x6208.~UnkTable_le45b18();
@@ -160,7 +155,7 @@ void fn_7100e45b18(UnkMinimapData_le45b18* self) {
     self->field_0x6050.~UnkTable_le45b18();
     self->field_0x6028.~UnkTable_le45b18();
     self->field_0x6000.~UnkOwnedDictionary_le45b18();
-    self->field_0x5fd8.~UnkOwnedVector_le45b18();
+    self->field_0x5fd8.~UnkOwnedVector();
 
     self->namedVtable = &g_unk_7101aa9d38[2];
     self->name.~CStrId();

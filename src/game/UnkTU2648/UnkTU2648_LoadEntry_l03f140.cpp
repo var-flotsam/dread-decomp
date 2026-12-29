@@ -18,6 +18,7 @@
 #include "base/reflection/UnkReflValue.h"
 #include "game/UnkAudioPresetBank_b0192.h"
 #include "game/UnkEntry_0x30.h"
+#include "game/UnkIdNodeOf.h"
 #include "game/UnkPathPairTemp_b45a1.h"
 #include "game/UnkTU25.h"
 #include "game/UnkTU2647.h"
@@ -36,27 +37,22 @@ struct UnkEntry_l03f140 {
     u8 unk_0x0[0x5e0];
 };
 
-struct UnkIdNode_l03f140 {
-    StringPoolEntry* key;
-    UnkEntry_l03f140 value;    // 0x8
-    UnkIdNode_l03f140* chain;  // 0x5e8
-};
-static_assert(__builtin_offsetof(UnkIdNode_l03f140, chain) == 0x5e8, "chain");
+static_assert(__builtin_offsetof(UnkIdNodeOf<UnkEntry_l03f140>, chain) == 0x5e8, "chain");
 
 struct UnkIdMap_l03f140 {
     u8 unk_0x0[0x10];
-    UnkIdNode_l03f140** buckets;  // 0x10
-    u32 count;                    // 0x18
-    u32 capacity;                 // 0x1c: the hash modulus
+    UnkIdNodeOf<UnkEntry_l03f140>** buckets;  // 0x10
+    u32 count;                                // 0x18
+    u32 capacity;                             // 0x1c: the hash modulus
 
-    UnkIdNode_l03f140* Find(StringPoolEntry* const& key) const {
+    UnkIdNodeOf<UnkEntry_l03f140>* Find(StringPoolEntry* const& key) const {
         if (!count)
             return nullptr;
         u32 i = key->Hash() % capacity;
-        UnkIdNode_l03f140** slot = buckets + i;
+        UnkIdNodeOf<UnkEntry_l03f140>** slot = buckets + i;
         if (!slot)
             return nullptr;
-        UnkIdNode_l03f140* n = *slot;
+        UnkIdNodeOf<UnkEntry_l03f140>* n = *slot;
         while (n && n->key != key)
             n = n->chain;
         return n;

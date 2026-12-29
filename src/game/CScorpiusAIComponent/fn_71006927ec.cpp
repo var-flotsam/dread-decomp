@@ -12,6 +12,7 @@
 #include "game/CMagnetSurfaceHuskComponent.h"
 #include "game/CScorpiusAIComponent.h"
 #include "game/UnkAnimationComponent.h"
+#include "game/UnkFadeColor.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTU134.h"
 #include "game/UnkTU1730.h"
@@ -19,11 +20,6 @@
 #include "types.h"
 
 using base::global::CStrId;
-
-struct UnkColor_l6927ec {
-    f32 r, g, b, a;
-    UnkColor_l6927ec(f32 r_, f32 g_, f32 b_, f32 a_) : r(r_), g(g_), b(b_), a(a_) {}
-};
 
 struct UnkGlowPart_l6927ec {
     u8 pad_0x0[0xb];
@@ -96,7 +92,7 @@ inline void TintGlow(UnkScorpiusAI_l6927ec* self) {
         return;
     if (!fn_710114e668(reinterpret_cast<UnkObject*>(world), part->field_0xb))
         return;
-    UnkColor_l6927ec color(1.0f, 0.66f, 0.12f, 1.0f);
+    UnkFadeColor color(1.0f, 0.66f, 0.12f, 1.0f);
     fn_7100146c50(reinterpret_cast<UnkMissilePart*>(part), 0, &color, 1);
 }
 

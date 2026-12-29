@@ -4,15 +4,13 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/CVectorOps.h"
 #include "game/UnkActor.h"
+#include "game/UnkBox3.h"
 #include "game/UnkTU2702.h"
 #include "types.h"
 
 using base::math::CVector3D;
 
-struct UnkKraidBox_b65a4 {
-    CVector3D min;
-    CVector3D max;
-};
+struct UnkKraidBox_b65a4;
 
 struct UnkKraidAI_b65a4 {
     u8 pad_0x0[0x30];
@@ -23,7 +21,8 @@ struct UnkKraidAI_b65a4 {
     void* field_0x14e38;
 };
 
-void CKraidAIComponent_GetBoxAroundTargetOrBase(UnkKraidAI_b65a4* self, UnkKraidBox_b65a4* out) {
+void CKraidAIComponent_GetBoxAroundTargetOrBase(UnkKraidAI_b65a4* self, UnkKraidBox_b65a4* result) {
+    auto* out = reinterpret_cast<UnkBox3*>(result);
     if (self->field_0x1140 == 0 || self->field_0x14e38) {
         fn_71011063a4(reinterpret_cast<UnkBoundsSelf_l1063a4*>(self), reinterpret_cast<UnkBox_l1063a4*>(out));
         return;

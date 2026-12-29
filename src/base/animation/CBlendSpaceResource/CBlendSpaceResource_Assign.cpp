@@ -5,8 +5,8 @@
 // linkage: in an anonymous namespace the path id's loads come out in the other order.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkCollectionIter.h"
-#include "base/core/CAsset.h"
 #include "base/global/CFilePathStrId.h"
+#include "game/UnkSpawnDefRef_b52.h"
 #include "types.h"
 
 // A file-path id copied in: `data` is read before `other.data`, and the released id is reloaded
@@ -32,28 +32,11 @@ struct UnkBlendPathId {
 };
 
 namespace {
-// A counted reference whose assignment reads the source pointer first.
-struct UnkBlendRef {
-    base::core::CAsset* ptr;
-
-    UnkBlendRef& operator=(const UnkBlendRef& other) {
-        base::core::CAsset* p = other.ptr;
-        if (ptr != p) {
-            if (p)
-                ++p->ref_count;
-            base::core::CAsset* old = ptr;
-            if (old && --old->ref_count == 0)
-                fn_710001737c(old);
-            ptr = p;
-        }
-        return *this;
-    }
-};
 
 struct CBlendSpaceResourceValue {
     u64 field_0x0;
     UnkBlendPathId field_0x8;
-    UnkBlendRef field_0x10;
+    UnkSpawnDefRef_b52 field_0x10;
 
     CBlendSpaceResourceValue& operator=(const CBlendSpaceResourceValue& other) {
         if (this != &other) {
@@ -75,7 +58,7 @@ void* fn_710000f598(void* dst, const void* src) {
 struct UnkBlendSpaceElem {
     u64 field_0x0;
     UnkBlendPathId field_0x8;
-    UnkBlendRef field_0x10;
+    UnkSpawnDefRef_b52 field_0x10;
 };
 
 void* fn_710000d7c4(void* dst, const void* src) {

@@ -10,6 +10,7 @@
 #include "game/UnkGameManager.h"
 #include "game/UnkGuiDisplayObject.h"
 #include "game/UnkRecord_7101147868.h"
+#include "game/UnkReportBoard.h"
 #include "game/UnkTU2553.h"
 #include "game/UnkTU2569.h"
 #include "game/UnkTU2571.h"
@@ -35,15 +36,10 @@ struct UnkPlayerLifeSelf_l169b74 {
     bool field_0x64;
 };
 
-struct UnkReportBoard_l169b74 {
-    CRntVector<UnkRecord_7101147868> records{0xf};
-    bool flag_0x28 = true;
-};
-
 static inline void* Board() {
     UnkSettings_b0158* board = g_unk_71726bc568;
     if (!board) {
-        board = reinterpret_cast<UnkSettings_b0158*>(new (AllocateObject(0x30, 0x3f)) UnkReportBoard_l169b74());
+        board = reinterpret_cast<UnkSettings_b0158*>(new (AllocateObject(0x30, 0x3f)) UnkReportBoard());
         g_unk_71726bc568 = board;
     }
     return board;

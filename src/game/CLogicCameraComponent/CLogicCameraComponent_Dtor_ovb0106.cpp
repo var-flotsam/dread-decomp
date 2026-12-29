@@ -2,6 +2,7 @@
 // CLogicCamera member at +0x30 (vtable g_unk_7101a81678, src/game/CLogicCamera/CLogicCamera_Ctor_ovb0070.cpp)
 // destroyed inline.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "base/RefCounted.h"
 #include "base/UnkDestructors.h"
 #include "game/CActorComponent.h"
 #include "game/CGameObject.h"
@@ -44,21 +45,14 @@ void CLogicCameraComponent_DestroyAndDelete(UnkLogicCameraComponent_ovb0106* sel
     operator delete(self);
 }
 
-// The camera's fields as its assignment sees them.
-// A refcounted object deleted through its vtable.
-struct UnkLogicCameraRef_ovb0106 {
-    virtual void vf_0x0();
-    virtual ~UnkLogicCameraRef_ovb0106();
-    s32 ref_count;
-};
-
 struct UnkLogicCameraTail_ovb0106 {
     f32 v[4];
 };
 
+// The camera's fields as its assignment sees them.
 struct UnkLogicCameraData_ovb0106 {
     void** vtable;
-    UnkLogicCameraRef_ovb0106* field_0x8;
+    base::RefCounted* field_0x8;
     base::UnkStrIdMember field_0x10;
     base::UnkStrIdMember field_0x18;
     bool field_0x20;
@@ -74,13 +68,13 @@ static_assert(sizeof(UnkLogicCameraData_ovb0106) == 0x50, "layout");
 
 // The camera's copy assignment (its vtable is kept).
 UnkLogicCameraData_ovb0106* fn_7100911098(UnkLogicCameraData_ovb0106* self, const UnkLogicCameraData_ovb0106* other) {
-    UnkLogicCameraRef_ovb0106* ref = other->field_0x8;
+    base::RefCounted* ref = other->field_0x8;
     if (self->field_0x8 != ref) {
         if (ref)
             ++ref->ref_count;
-        if (UnkLogicCameraRef_ovb0106* old = self->field_0x8) {
+        if (base::RefCounted* old = self->field_0x8) {
             if (--old->ref_count == 0)
-                delete old;
+                old->Delete();
         }
         self->field_0x8 = ref;
     }

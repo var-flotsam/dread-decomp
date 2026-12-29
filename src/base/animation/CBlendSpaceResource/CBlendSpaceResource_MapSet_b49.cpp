@@ -3,8 +3,8 @@
 // fn_710000efe0) is assigned (or moved, fn_710000e1b8) member by member: a word, a file-path id and a counted resource
 // reference (the members of src/base/animation/CBlendSpaceResource/CBlendSpaceResource_Assign.cpp).
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
-#include "base/core/CAsset.h"
 #include "base/global/CFilePathStrId.h"
+#include "game/UnkSpawnDefRef_b52.h"
 #include "types.h"
 
 // A file-path id copied in: `data` is read before `other.data`, and the released id is reloaded
@@ -46,28 +46,10 @@ struct UnkBlendPathId_b49a1 {
     }
 };
 
-// A counted reference whose assignment reads the source pointer first.
-struct UnkBlendRef_b49a1 {
-    base::core::CAsset* ptr;
-
-    UnkBlendRef_b49a1& operator=(const UnkBlendRef_b49a1& other) {
-        base::core::CAsset* p = other.ptr;
-        if (ptr != p) {
-            if (p)
-                ++p->ref_count;
-            base::core::CAsset* old = ptr;
-            if (old && --old->ref_count == 0)
-                fn_710001737c(old);
-            ptr = p;
-        }
-        return *this;
-    }
-};
-
 struct UnkBlendSpaceEntry_b49a1 {
     u64 field_0x0;
     UnkBlendPathId_b49a1 field_0x8;
-    UnkBlendRef_b49a1 field_0x10;
+    UnkSpawnDefRef_b52 field_0x10;
 };
 
 struct UnkBlendSpaceMap_b49a1;

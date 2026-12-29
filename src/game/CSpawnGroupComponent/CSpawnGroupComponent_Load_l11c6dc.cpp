@@ -5,19 +5,19 @@
 #include "base/global/CRntFile.h"
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"
+#include "base/global/UnkOneStepStrId.h"
 #include "base/math/CVector.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "base/reflection/UnkReflTypedPtr.h"
 #include "game/CActorComponent.h"
 #include "game/UnkTU56.h"
 #include "game/UnkTU85.h"
+#include "game/UnkTypedValue.h"
 #include "types.h"
 
 using base::global::CRntFile;
 using base::global::CRntString;
 using base::global::StringPoolEntry;
-using base::global::StringPool;
-using base::global::StrIdBase;
 using base::math::CVector3D;
 using base::reflection::CType;
 using base::reflection::UnkReflTypedPtr;
@@ -51,11 +51,6 @@ struct UnkSpawnGroupObject_l11c6dc {
     virtual UnkSpawnGroupClass_l11c6dc* GetClass();
 };
 
-struct UnkSpawnGroupValue_l11c6dc {
-    const CType* type;
-    void* value;
-};
-
 // Sets the field named by `key` from the value `in` points at, of the type `Type` gives.
 template <const CType* (*Type)()>
 static inline void Set(UnkSpawnGroupObject_l11c6dc* obj, u64 key, void* in) {
@@ -63,28 +58,11 @@ static inline void Set(UnkSpawnGroupObject_l11c6dc* obj, u64 key, void* in) {
     UnkReflTypedPtr typed;
     typed.type = reinterpret_cast<char*>(obj->GetClass());
     typed.ptr = obj;
-    UnkSpawnGroupValue_l11c6dc value = {Type(), in};
+    UnkTypedValue value = {Type(), in};
     if (UnkSpawnGroupField_l11c6dc* field = cls->FindField(key))
         SetReflectedFieldValue(reinterpret_cast<UnkReflField*>(field), reinterpret_cast<const UnkReflFieldObject*>(&typed),
                       reinterpret_cast<UnkReflValueArg*>(&value));
 }
-
-// A string id as this loader builds it for a field: its destructor releases the string as CStrId's
-// does, but decrements and tests the count in one step.
-struct UnkFieldId_l11c6dc : StrIdBase {
-    using StrIdBase::StrIdBase;
-    ~UnkFieldId_l11c6dc() {
-        if (StringPool* pool = g_string_pool) {
-            if (data && data != &pool->empty) {
-                if (--data->ref_count == 0) {
-                    StringPool_Release(pool, data);
-                    pool = g_string_pool;
-                }
-            }
-            data = &pool->empty;
-        }
-    }
-};
 
 void fn_710111c6dc(UnkSpawnGroupObject_l11c6dc* self, CRntFile* file) {
     fn_710024fc0c(reinterpret_cast<UnkPickableItem_A4_b76*>(self), file);
@@ -184,7 +162,7 @@ void fn_710111c6dc(UnkSpawnGroupObject_l11c6dc* self, CRntFile* file) {
     if (file->position < file->size) {
         CRntFile_ReadCString(file, &shapeId);
         u64 key = StringCrc64("sLogicCollisionShapeID", 22);
-        UnkFieldId_l11c6dc id(shapeId, true);
+        UnkOneStepStrId id(shapeId, true);
         Set<base::reflection::ValueType<base::global::CStrId>>(self, key, &id);
     }
 
@@ -223,7 +201,7 @@ void fn_710111c6dc(UnkSpawnGroupObject_l11c6dc* self, CRntFile* file) {
         const char* arenaId;
         CRntFile_ReadCString(file, &arenaId);
         u64 key = StringCrc64("sArenaId", 8);
-        UnkFieldId_l11c6dc id(arenaId, true);
+        UnkOneStepStrId id(arenaId, true);
         Set<base::reflection::ValueType<base::global::CStrId>>(self, key, &id);
     }
     if (file->position < file->size) {

@@ -10,6 +10,7 @@
 #include "game/UnkNavMeshManager.h"
 #include "game/UnkTU367.h"
 #include "game/navmesh/CNavMesh.h"
+#include "game/navmesh/UnkNavMeshCellSlot.h"
 #include "game/navmesh/UnkNavMeshIdList.h"
 #include "types.h"
 
@@ -21,16 +22,10 @@ struct UnkNavQueryBox;
 struct UnkNavCellQuery;
 void fn_710027adc0(const UnkNavTree* tree, const UnkNavQueryBox* box, UnkNavCellQuery* query, bool sorted);
 
-struct UnkCellSlot_l27a92c {
-    UnkNavMeshCell cell;
-    u8 pad[0x70 - sizeof(UnkNavMeshCell)];
-};
-static_assert(sizeof(UnkCellSlot_l27a92c) == 0x70, "UnkCellSlot_l27a92c layout");
-
 struct UnkMesh_l27a92c {
     u8 pad_0x0[0x290];
-    UnkCellSlot_l27a92c* cells;  // 0x290
-    u32 cell_count;              // 0x298
+    UnkPaddedNavMeshCell* cells;  // 0x290
+    u32 cell_count;               // 0x298
     u8 pad_0x29c[0x1c];
     CVector2D* vertices;  // 0x2b8
     u8 pad_0x2c0[0x140];

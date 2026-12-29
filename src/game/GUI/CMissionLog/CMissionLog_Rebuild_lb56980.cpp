@@ -19,6 +19,7 @@
 #include "game/CBlackboard.h"
 #include "game/CBossAIComponent.h"
 #include "game/GUI/CMissionLog.h"
+#include "game/GUI/UnkListLink_l200790.h"
 #include "game/GUI/UnkMissionLogRecords.h"
 #include "game/UnkGameBlackboard.h"
 #include "game/UnkGameManager.h"
@@ -218,11 +219,6 @@ static inline void ClearRecords(UnkElem38Array* records) {
     records->count = 0;
 }
 
-struct UnkListEntry_lb56980 {
-    UnkGuiDisplayObject* object;
-    UnkListEntry_lb56980* next;
-};
-
 template <u32 Next>
 inline void UnkKeepNode_lb56980(UnkListNode<Next>*) {}
 
@@ -236,15 +232,15 @@ struct UnkChildren_lb56980 : UnkNodeOwner<UnkListNode<8>, UnkKeepNode_lb56980<8>
         Destroy(reinterpret_cast<void**>(g_unk_7101a9d490), reinterpret_cast<void**>(g_unk_7101a9d4b0));
     }
 
-    UnkListEntry_lb56980* const* Head() const { return reinterpret_cast<UnkListEntry_lb56980* const*>(&field_0x10); }
+    UnkListLink_l200790* const* Head() const { return reinterpret_cast<UnkListLink_l200790* const*>(&field_0x10); }
 
     // The node at `index`, or null when the list is shorter.
-    UnkListEntry_lb56980* NodeAt(u32 index) const {
+    UnkListLink_l200790* NodeAt(u32 index) const {
         u32 count = field_0x8;
         if (count > index) {
-            UnkListEntry_lb56980* const* link = Head();
+            UnkListLink_l200790* const* link = Head();
             for (u32 i = 0; i < count; ++i) {
-                UnkListEntry_lb56980* node = *link;
+                UnkListLink_l200790* node = *link;
                 if (i == index)
                     return node;
                 link = &node->next;
@@ -254,10 +250,10 @@ struct UnkChildren_lb56980 : UnkNodeOwner<UnkListNode<8>, UnkKeepNode_lb56980<8>
     }
     // The object at `index`, which must be in the list.
     UnkGuiDisplayObject* ObjectAt(u32 index) const {
-        UnkListEntry_lb56980* node = *Head();
+        UnkListLink_l200790* node = *Head();
         for (u32 i = 0; i < index; ++i)
             node = node->next;
-        return node->object;
+        return node->item;
     }
 };
 
@@ -457,8 +453,8 @@ void fn_7100b56980(UnkMissionLog_lb56980* self) {
     u32 count = self->events.count;
     if (count < button_count) {
         UnkChildren_lb56980 children(self->event_list->children);
-        for (UnkListEntry_lb56980* node = children.NodeAt(count); node;) {
-            UnkGuiDisplayObject* object = node->object;
+        for (UnkListLink_l200790* node = children.NodeAt(count); node;) {
+            UnkGuiDisplayObject* object = node->item;
             node = node->next;
             fn_71011b57c4(g_unk_717271e8f8, object);
         }

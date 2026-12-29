@@ -15,6 +15,7 @@
 #include "base/reflection/UnkReflCast.h"
 #include "base/reflection/UnkReflValue.h"
 #include "base/serialization/CTypedRefWriter/SBaseContext.h"
+#include "base/serialization/UnkTypedRefWriter.h"
 #include "game/UnkTypedRefEntry_f29a0.h"
 #include "types.h"
 
@@ -31,14 +32,6 @@ using base::reflection::ReflectedObjectDestructorFirst;
 using base::reflection::UnkReflValue;
 
 static_assert(sizeof(UnkTypedRefEntry_f29a0) == 0xd8, "entry layout");
-
-struct UnkTypedRefWriter {
-    u32 field_0x0;
-    u32 count;
-    alignas(8) u8 storage[sizeof(UnkTypedRefEntry_f29a0)];
-
-    UnkTypedRefEntry_f29a0* entries() { return reinterpret_cast<UnkTypedRefEntry_f29a0*>(storage); }
-};
 
 // One context of the stack: the value being read, the context it belongs to, the field it fills
 // and the element factory found for it.

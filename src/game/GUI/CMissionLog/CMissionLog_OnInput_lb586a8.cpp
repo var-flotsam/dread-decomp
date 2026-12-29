@@ -10,6 +10,7 @@
 #include "game/CTutoEnterLogicAction.h"
 #include "game/GUI/CAmiiboComposition.h"
 #include "game/UnkGuiDisplayObject.h"
+#include "game/UnkGuiInputEvent.h"
 #include "game/UnkGuiRoot.h"
 #include "game/UnkMissionLogTarget_ovb0079.h"
 #include "game/UnkTU2747.h"
@@ -49,12 +50,7 @@ static inline UnkDialogCallback Callback(UnkGuiDisplayObject* object, void (*fn)
     return UnkDialogCallback(object, reinterpret_cast<void (*)(void*)>(fn));
 }
 
-struct UnkLogEvent_lb586a8 {
-    u8 pad_0x0[0x8];
-    s32 kind;  // 0x8
-    u8 pad_0xc[0x1a - 0xc];
-    bool handled;  // 0x1a
-};
+struct UnkLogEvent_lb586a8;
 
 // A reference to a display object of the log's layout.
 struct UnkLogRef_lb586a8 {
@@ -148,8 +144,8 @@ static inline void SendEvent(UnkGuiDisplayObject* object, const char* name, bool
 }
 
 // Hands the event to a slot of the list's vtable.
-static inline void PassEvent(UnkGuiDisplayObject* list, u32 slot, UnkLogEvent_lb586a8* event) {
-    reinterpret_cast<void (***)(UnkGuiDisplayObject*, UnkLogEvent_lb586a8*)>(list)[0][slot / 8](list, event);
+static inline void PassEvent(UnkGuiDisplayObject* list, u32 slot, UnkGuiInputEvent* event) {
+    reinterpret_cast<void (***)(UnkGuiDisplayObject*, UnkGuiInputEvent*)>(list)[0][slot / 8](list, event);
 }
 
 static inline void ShowArrow(UnkLogRef_lb586a8* const& arrow) {
@@ -231,7 +227,8 @@ static inline void ShowEvents(UnkLog_lb586a8* self) {
     FinishSwitch(self);
 }
 
-void fn_7100b586a8(UnkLog_lb586a8* self, UnkLogEvent_lb586a8* event) {
+void fn_7100b586a8(UnkLog_lb586a8* self, UnkLogEvent_lb586a8* input) {
+    auto* event = reinterpret_cast<UnkGuiInputEvent*>(input);
     fn_71011cf39c(reinterpret_cast<UnkChangeMenuStateButton_b48a3*>(self),
                   reinterpret_cast<UnkGuiEvent_b48a3*>(event));
     const bool events_shown = self->events->shown;

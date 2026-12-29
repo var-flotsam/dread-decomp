@@ -12,6 +12,7 @@
 #include "game/CCollisionComponent.h"
 #include "game/CFXComponent.h"
 #include "game/CShelmitPlasmaRayAttack.h"
+#include "game/UnkBox3.h"
 #include "game/UnkCollisionRecord.h"
 #include "game/UnkSwitchObject.h"
 #include "game/UnkTU134.h"
@@ -32,18 +33,13 @@ struct UnkObject;
 
 using base::math::CVector3D;
 
-struct UnkPlasmaRayBox_b60a4 {
-    CVector3D min;
-    CVector3D max;
-};
-
 struct UnkPlasmaRayShape_b60a4 {
     virtual void vf_0x0();
     virtual void vf_0x8();
     virtual void vf_0x10();
     virtual void vf_0x18();
     virtual void vf_0x20();
-    virtual UnkPlasmaRayBox_b60a4 vf_0x28(void* data);
+    virtual UnkBox3 vf_0x28(void* data);
     u8 field_0x8[8];
 };
 
@@ -109,7 +105,7 @@ void CShelmitPlasmaRayAttack_RemovePlasmaRayColliderAndEffects(UnkPlasmaRayAttac
         fn_7100146e60(self->field_0x68, false);
     if (world) {
         if (UnkPlasmaRayShape_b60a4* shape = reinterpret_cast<UnkPlasmaRayCollider_b60a4*>(collider)->shape) {
-            UnkPlasmaRayBox_b60a4 box = shape->vf_0x28(shape->field_0x8);
+            UnkBox3 box = shape->vf_0x28(shape->field_0x8);
             CVector3D position;
             position.x = (box.min.x + box.max.x) * 0.5f;
             position.y = box.min.y;

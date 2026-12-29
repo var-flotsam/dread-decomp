@@ -13,6 +13,7 @@
 #include "base/global/CRntString.h"
 #include "base/global/ChainedHashSet.h"
 #include "base/global/UnkTwoStepStrId.h"
+#include "game/UnkIdTextData.h"
 #include "game/UnkModel.h"
 #include "game/UnkRenderManager.h"
 #include "game/UnkTU23.h"
@@ -35,14 +36,6 @@ static inline base::file::UnkFileDevice* FileDevice() {
     return g_unk_7101d4d828;
 }
 
-// The pooled data behind a string id as its text accessor sees it (src/game/CGameManager.cpp).
-struct UnkIdTextData_ecb00c {
-    u8 pad_0x0[0x10];
-    CRntString str;
-    u8 pad_0x40[0x4];
-    s32 reads;
-};
-
 // The same release for a path id that stays (it is left the empty id).
 static inline void ResetPath(CFilePathStrId* id) {
     StringPoolEntry*& data = id->data;
@@ -59,8 +52,8 @@ static inline void ResetPath(CFilePathStrId* id) {
 }
 
 static inline const char* IdText(base::UnkStrIdMemberOf<g_file_path_pool>& id) {
-    ++reinterpret_cast<UnkIdTextData_ecb00c*>(id.data)->reads;
-    const CRntString& str = reinterpret_cast<UnkIdTextData_ecb00c*>(id.data)->str;
+    ++reinterpret_cast<UnkIdTextData*>(id.data)->reads;
+    const CRntString& str = reinterpret_cast<UnkIdTextData*>(id.data)->str;
     return str.data ? str.data : g_empty_text;
 }
 

@@ -26,21 +26,12 @@ extern char g_unk_7101a6eed8[];
 extern char g_unk_7101a6ee80[];
 struct UnkPair_7100778228;
 
-// A reference-counted object: its third virtual releases it.
-struct UnkCounted_l76f344 {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void Release();
-    u32 ref_count;
-    UnkWeakTarget* owner;
-};
-
 struct UnkCountedRef_l76f344 {
-    UnkCounted_l76f344* ptr;
+    WeakHandle* ptr;
 
     ~UnkCountedRef_l76f344() {
         if (auto* held = ptr; held && --held->ref_count == 0)
-            held->Release();
+            held->vf_0x10();
     }
 };
 
@@ -159,8 +150,8 @@ struct UnkListener_l76f344 {
 
     ~UnkListener_l76f344() {
         vtable = g_unk_7101a22d48 + 2;
-        if (link.ptr && link.ptr->owner)
-            fn_710117b3f0(link.ptr->owner, this);
+        if (link.ptr && link.ptr->target)
+            fn_710117b3f0(link.ptr->target, this);
     }
 };
 

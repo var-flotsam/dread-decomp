@@ -4,23 +4,17 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <algorithm>
 #include <cstring>
+#include "base/global/StringPool.h"
 #include "types.h"
 #include "../../../game_s7/UnkIter.h"
 
-struct UnkStrData_71000a0660 {
-    u8 pad_0x0[0x10];
-    const char* str;
-    u8 pad_0x18[0x2c];
-    s32 field_0x44;
-};
-
 // A string handle: reading it bumps the data's use count.
 struct UnkStr_71000a0660 {
-    UnkStrData_71000a0660* data;
+    base::global::StringPoolEntry* data;
 
     const char* CStr() const {
-        ++data->field_0x44;
-        return data->str ? data->str : "";
+        ++data->reads;
+        return data->string.data ? data->string.data : "";
     }
 };
 

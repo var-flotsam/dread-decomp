@@ -3,15 +3,11 @@
 #include "../../game_5821e4/UnkStaticInit.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/TypeObject.h"
+#include "game/UnkHeaderStatics.h"
 
 using namespace unk_static_init;
 
-struct UnkStatics_710060a7b0 {
-    HeaderIds ids;
-    u8 pad_0x18[0x8];
-    u8 field_0x20[8];
-};
-extern UnkStatics_710060a7b0 g_unk_71726f4a48 __attribute__((visibility("hidden")));
+extern UnkHeaderStatics g_unk_71726f4a48 __attribute__((visibility("hidden")));
 namespace CCharClassNailongThornsAttack { enum class EDepthornAttackType : s32; }
 template <> UnkEnumType base::reflection::TypeObject<CCharClassNailongThornsAttack::EDepthornAttackType, UnkEnumType>::object asm("g_type_CCharClassNailongThornsAttack_EDepthornAttackType");
 void fn_71006098b4(UnkEnumType* type, const CStrId& name, void (*factory)(), void* arg);

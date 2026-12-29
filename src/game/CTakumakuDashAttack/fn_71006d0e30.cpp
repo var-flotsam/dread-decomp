@@ -3,15 +3,11 @@
 #include "../../game_5821e4/UnkStaticInit.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/TypeObject.h"
+#include "game/UnkHeaderStatics.h"
 
 using namespace unk_static_init;
 
-struct UnkStatics_71006d0e30 {
-    HeaderIds ids;
-    u8 pad_0x18[0x8];
-    u8 field_0x20[8];
-};
-extern UnkStatics_71006d0e30 g_unk_7172709448 __attribute__((visibility("hidden")));
+extern UnkHeaderStatics g_unk_7172709448 __attribute__((visibility("hidden")));
 extern char g_unk_71727092e0[];
 namespace CTakumakuDashAttack { enum class EState : s32; }
 template <> UnkEnumType base::reflection::TypeObject<CTakumakuDashAttack::EState, UnkEnumType>::object asm("g_unk_71727092e8");

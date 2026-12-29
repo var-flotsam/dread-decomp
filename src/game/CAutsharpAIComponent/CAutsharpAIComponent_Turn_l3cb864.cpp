@@ -8,8 +8,9 @@
 #include "game/UnkAutsharpAI_b0117.h"
 #include "game/UnkBallHit_l5cf2e8.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkHitSegment2D.h"
+#include "game/UnkNearestHitQuery.h"
 #include "game/UnkTU2510.h"
-#include "game/UnkTU365.h"
 #include "game/UnkXformNode.h"
 #include "game_s2/UnkParams.h"
 #include "types.h"
@@ -27,40 +28,6 @@ struct UnkOwnerSink_l3cb864 {
 };
 
 namespace {
-
-struct UnkSegmentHitQuery_l3cb864 {
-    void** vtable;
-    UnkBallHit_l5cf2e8 hit;
-    bool field_0x50;
-    u32 field_0x54;
-    CVector3D origin;
-    u64 field_0x68;
-
-    explicit UnkSegmentHitQuery_l3cb864(const CVector3D& o) {
-        vtable = g_unk_7101a20fa8 + 2;
-        field_0x50 = false;
-        origin.x = o.x;
-        origin.y = o.y;
-        origin.z = o.z;
-        field_0x68 = 0;
-    }
-    ~UnkSegmentHitQuery_l3cb864() { vtable = g_unk_7101a20ed8 + 2; }
-};
-
-struct UnkHitSegment_l3cb864 {
-    CVector2D start;
-    CVector2D end;
-    CVector2D delta;
-
-    UnkHitSegment_l3cb864(const CVector2D& s, const CVector2D& e) {
-        start.x = s.x;
-        start.y = s.y;
-        end.x = e.x;
-        end.y = e.y;
-        delta.x = e.x - s.x;
-        delta.y = e.y - s.y;
-    }
-};
 
 // Sends the owner, when it has a movement, the kind-5 block, all clear.
 inline void SendKind5_l3cb864(UnkAutsharpOwner_b0117* owner) {
@@ -96,9 +63,10 @@ void fn_71003cb864(UnkAutsharpAI_b0117* self) {
     CVector2D end = start;
     end.x -= offset.x;
     end.y -= offset.y;
-    UnkHitSegment_l3cb864 segment(start, end);
+    UnkHitSegment2D segment(start, end);
     owner = self->owner;
-    UnkSegmentHitQuery_l3cb864 query(CVector3D{owner->xform.m[0][3], owner->xform.m[1][3], owner->xform.m[2][3]});
+    UnkNearestHitQuery<UnkBallHit_l5cf2e8> query(
+        CVector3D{owner->xform.m[0][3], owner->xform.m[1][3], owner->xform.m[2][3]});
     UnkTree* tree = static_cast<UnkTree*>(g_unk_7101d47310->field_0x608->field_0x820);
     if (fn_7100d5c518(tree, 0x80409, reinterpret_cast<const UnkBox*>(&segment), &query, 2)) {
         static_cast<UnkOwnerSink_l3cb864*>(self->owner->field_0x218)->field_0x1c10 = true;

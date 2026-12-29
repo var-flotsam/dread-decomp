@@ -8,12 +8,14 @@
 #include "base/global/CRntString.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CStrId.h"
+#include "base/global/StringPool.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "game/GUI/CLabel.h"
 #include "game/UnkTU0.h"
 #include "game/UnkTU2747.h"
 #include "game/UnkTU57.h"
 #include "game/UnkTU85.h"
+#include "game/UnkTypedValue.h"
 #include "types.h"
 
 using base::global::CRntString;
@@ -28,18 +30,6 @@ struct UnkIntTunableObject_ovb0134 {
     virtual const void* vf_0x0();
 };
 
-struct UnkTypedPtr_ovb0134 {
-    const void* type;
-    void* value;
-};
-
-struct UnkScriptName_ovb0134 {
-    u8 pad_0x0[0x10];
-    const char* text;  // 0x10
-    u8 pad_0x18[0x2c];
-    s32 use_count;  // 0x44
-};
-
 struct UnkTextEntry_ovb0134 {
     u8 data[0x10];
 };
@@ -51,15 +41,15 @@ struct UnkTextTable_ovb0134 {
 
 struct UnkIntTunableButton_ovb0134 {
     u8 pad_0x0[0x2a8];
-    UnkGuiObj* label;                     // 0x2a8
-    s32 value;                            // 0x2b0
-    UnkTextTable_ovb0134* texts;          // 0x2b8
-    s32 step;                             // 0x2c0
-    s32 min;                              // 0x2c4
-    s32 max;                              // 0x2c8
-    UnkIntTunableObject_ovb0134* object;  // 0x2d0
-    UnkReflField* field;                  // 0x2d8
-    UnkScriptName_ovb0134* script;        // 0x2e0
+    UnkGuiObj* label;                       // 0x2a8
+    s32 value;                              // 0x2b0
+    UnkTextTable_ovb0134* texts;            // 0x2b8
+    s32 step;                               // 0x2c0
+    s32 min;                                // 0x2c4
+    s32 max;                                // 0x2c8
+    UnkIntTunableObject_ovb0134* object;    // 0x2d0
+    UnkReflField* field;                    // 0x2d8
+    base::global::StringPoolEntry* script;  // 0x2e0
 };
 
 void CIntTunableButton_StepTunableValue(UnkIntTunableButton_ovb0134* self, s32 direction) {
@@ -89,18 +79,18 @@ void CIntTunableButton_StepTunableValue(UnkIntTunableButton_ovb0134* self, s32 d
     fn_71011cd5a0(self->label);
     if (UnkIntTunableObject_ovb0134* object = self->object) {
         if (self->field) {
-            UnkTypedPtr_ovb0134 obj = {object->vf_0x0(), object};
+            UnkTypedValue obj = {static_cast<const base::reflection::CType*>(object->vf_0x0()), object};
             UnkReflField* field = self->field;
             s32* p = &self->value;
-            UnkTypedPtr_ovb0134 value = {base::reflection::ValueType<s32>(), p};
+            UnkTypedValue value = {base::reflection::ValueType<s32>(), p};
             SetReflectedFieldValue(field, reinterpret_cast<const UnkReflFieldObject*>(&obj),
                           reinterpret_cast<UnkReflValueArg*>(&value));
         }
     }
-    UnkScriptName_ovb0134* script = self->script;
-    if (script != reinterpret_cast<UnkScriptName_ovb0134*>(&g_string_pool->empty)) {
-        ++script->use_count;
-        const char* name = self->script->text;
+    base::global::StringPoolEntry* script = self->script;
+    if (script != &g_string_pool->empty) {
+        ++script->reads;
+        const char* name = self->script->string.data;
         fn_7100000790(name ? name : g_empty_text, "i", self->value);
     }
 }

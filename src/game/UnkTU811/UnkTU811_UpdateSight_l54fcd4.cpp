@@ -16,6 +16,7 @@
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkCollisionRecord.h"
 #include "game/UnkGuiRoot.h"
+#include "game/UnkHitQuery.h"
 #include "game/UnkHitVec_l64b884.h"
 #include "game/UnkTU2689.h"
 #include "game/UnkTU363.h"
@@ -94,15 +95,6 @@ struct UnkCollisionHit_l54fcd4 {
           flags(0), field_0x40(0) {}
 };
 static_assert(sizeof(UnkCollisionHit_l54fcd4) == 0x48, "UnkCollisionHit_l54fcd4 layout");
-
-// The overlap query's callback object: the hit it found.
-struct UnkOverlapQuery_l54fcd4 {
-    void** vtable;
-    UnkCollisionHit_l54fcd4 hit;
-
-    UnkOverlapQuery_l54fcd4() : vtable(g_unk_7101a20ed8 + 2) {}
-    ~UnkOverlapQuery_l54fcd4() { vtable = g_unk_7101a20ed8 + 2; }
-};
 
 // What the movement reports about the floor's edge.
 struct UnkFloorEdge_l54fcd4 {
@@ -317,7 +309,7 @@ static inline bool IsTargetSlidingInto(UnkActor_l54fcd4* const& actor) {
     UnkStates_l54fcd4* states = TargetOf(actor)->states;
     if (!body || !states)
         return false;
-    UnkOverlapQuery_l54fcd4 query;
+    UnkHitQuery<UnkCollisionHit_l54fcd4> query;
     if (!fn_7100864e34(reinterpret_cast<UnkCollisionContainer_l864e34*>(actor->collision), 0x100000, body->shape,
                        body->GetTransform(), &query, 0))
         return false;

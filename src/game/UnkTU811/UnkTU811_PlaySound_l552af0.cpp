@@ -3,6 +3,7 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CStrId.h"
+#include "base/snd/SoundSlot.h"
 #include "base/snd/UnkSound.h"
 #include "game/UnkTU101.h"
 #include "game/UnkTU2523.h"
@@ -22,16 +23,10 @@ struct UnkEntity_l552af0 {
     f32 transform[3][4];  // 0x38
 };
 
-// The handle's view of the reference block.
-struct UnkSoundRefView_l552af0 {
-    UnkSound* sound;
-    s64 serial;
-};
-
 static inline UnkSound* Playing(const base::snd::SoundHandle& handle) {
-    const UnkSoundRefView_l552af0* ref = reinterpret_cast<const UnkSoundRefView_l552af0*>(handle.ref);
+    const base::snd::SoundSlot* ref = handle.ref;
     if (ref && ref->serial == handle.serial && handle.serial != -1)
-        return ref->sound;
+        return ref->object;
     return nullptr;
 }
 

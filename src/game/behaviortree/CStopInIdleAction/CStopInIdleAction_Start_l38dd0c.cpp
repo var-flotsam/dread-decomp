@@ -4,25 +4,18 @@
 // block) and plays the idle animation: the name at +0x48, overridden by the blackboard value the id at +0x50
 // names.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
-#include "../../../game_aca57c/UnkBufferString.h"
 #include "../../../game_s2/UnkSpitSend.h"
-#include "base/global/CRntString.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "game/CEnemyMovement.h"
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkTU1730.h"
-#include "game/UnkTU57.h"
 #include "game/behaviortree/CBehavior.h"
+#include "game/behaviortree/UnkAnimNameText.h"
 #include "game_s2/UnkParams.h"
 #include "types.h"
 
 using base::global::CStrId;
-
-// An animation name built from a string id (fn_710007eb6c).
-struct UnkIdleAnimName_l38dd0c : UnkBufferString<0x100, g_inline_string_256_allocator_vtable> {
-    explicit UnkIdleAnimName_l38dd0c(const CStrId* id) { CRntString_AssignStrId(Str(), id); }
-};
 
 struct UnkIdleAI_l38dd0c {
     u8 pad_0x0[0x14676];
@@ -105,7 +98,7 @@ void fn_710038dd0c(UnkStopInIdleAction_l38dd0c* self) {
     params.field_0x34 = 5;
     fn_71006f4b0c(self->navigation, &params, 1);
 
-    UnkIdleAnimName_l38dd0c name(&self->anim);
+    UnkAnimNameText name(&self->anim);
     if (self->anim_property.data != &g_string_pool->empty)
         CBehavior_ReadStringProperty(reinterpret_cast<UnkStringEqualsCondition_A2_b72*>(self), &self->anim_property,
                       reinterpret_cast<UnkInlineString_A2_b72*>(&name));

@@ -12,7 +12,9 @@
 #include "game/CCollisionComponent.h"
 #include "game/CDroppableComponent.h"
 #include "game/UnkBvhBox.h"
+#include "game/UnkCollisionRecordView.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkShapeTestResult.h"
 #include "game/UnkTU2509.h"
 #include "game/UnkTU2510.h"
 #include "game/UnkTU2553.h"
@@ -22,13 +24,6 @@
 #include "game_s2/WeakHandle.h"
 #include "types.h"
 
-struct UnkCollisionShape_l864374;
-struct UnkCollisionRecord_l864374 {
-    u8 unk_0x0[0x18];
-    bool dirty;  // 0x18
-    u8 unk_0x19[0xf];
-    UnkCollisionShape_l864374* object;  // 0x28
-};
 struct UnkCollisionContainer_l864374;
 
 // The records fn_7100864374 fills (a shared scratch vector).
@@ -64,14 +59,8 @@ static inline bool Overlaps(const UnkBvhBox& a, const UnkBvhBox& b) {
     return (bottom <= a.maxY) & ((top >= a.minY) & (left <= a.maxX));
 }
 
-// The two answers of a shape test, as the bits of its result.
-struct UnkTriggerHit_la4bd54 {
-    bool hit : 1;
-    bool stop : 1;
-};
-
 static inline bool IsHit(const UnkColliderResult& result) {
-    return reinterpret_cast<const UnkTriggerHit_la4bd54&>(result).hit;
+    return reinterpret_cast<const UnkShapeTestResult&>(result).hit;
 }
 
 // A shape with its bounding box, brought up to date (vf_0x98) when it is stale.

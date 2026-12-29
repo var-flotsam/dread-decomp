@@ -5,25 +5,14 @@
 #include <nn/os.h>
 
 #include "base/UnkDefaultAllocator.h"
-#include "base/UnkVtableList.h"
 #include "base/global/CRntString.h"
 #include "base/global/CRntVector.h"
-#include "game/CGameManager/CTunableGameManager.h"
-#include "game/UnkPtrListNode.h"
+#include "game/UnkClearedPtrList.h"
 #include "game/UnkTU2553.h"
 #include "types.h"
 
 using base::global::CRntString;
 using base::global::CRntVector;
-
-// A list of pointers (vtable g_unk_7101aa9ac0), its nodes from `allocator`; emptied when destroyed.
-struct UnkResultList_de8ac4 : base::UnkVtableList<UnkPtrListNode> {
-    ~UnkResultList_de8ac4() {
-        vtable = reinterpret_cast<void**>(g_unk_7101aa9ac0 + 0x10);
-        Clear();
-    }
-};
-static_assert(sizeof(UnkResultList_de8ac4) == 0x30, "layout");
 
 // One entry of the result (0x208 bytes).
 struct UnkResultEntry_de8ac4 {
@@ -32,7 +21,7 @@ struct UnkResultEntry_de8ac4 {
     CRntString field_0x60;
     CRntString field_0x90;
     CRntString field_0xc0;
-    UnkResultList_de8ac4 field_0xf0;
+    UnkClearedPtrList field_0xf0;
     CRntString field_0x120;
     u8 pad_0x150[0x88];
     CRntString field_0x1d8;

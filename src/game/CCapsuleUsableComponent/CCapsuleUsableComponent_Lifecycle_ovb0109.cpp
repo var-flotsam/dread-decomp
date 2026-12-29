@@ -11,9 +11,9 @@
 #include "base/global/CRntString.h"
 #include "game/CAbilityGhostAura.h"
 #include "game/CCentralUnitAIComponent.h"
+#include "game/UnkHandleListener.h"
 #include "game/UnkTU341.h"
 #include "game/UnkTU57.h"
-#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 void fn_7100a819ac(void* self);
@@ -75,41 +75,22 @@ struct base::UnkCallbackTraits<UnkCapsuleCallbacks_ovb0109> {
 };
 using UnkCapsuleCallbackList_ovb0109 = base::UnkCallbackListShort<UnkCapsuleCallbacks_ovb0109>;
 
-// A listener holding a weak handle to what it listens to; it unregisters on destruction.
-struct UnkCapsuleListener_ovb0109 {
-    void** vtable;
-    u8 pad_0x8[0x10];
-    WeakHandle* link;  // 0x18
-
-    ~UnkCapsuleListener_ovb0109() {
-        vtable = &g_unk_7101a22d48[2];
-        if (WeakHandle* l = link) {
-            if (UnkWeakTarget* target = l->target) {
-                fn_710117b3f0(target, this);
-                l = link;
-            }
-            if (l && --l->ref_count == 0)
-                l->vf_0x10();
-        }
-    }
-};
-
 struct UnkCapsuleUsableBase_ovb0109;
 void fn_7100a81c20(UnkCapsuleUsableBase_ovb0109* self);
 
 struct UnkCapsuleUsableComponentD_ovb0109 {
     void** vtable;
     u8 pad_0x8[0x570];
-    base::global::CRntString name;           // 0x578
-    UnkCapsuleCallbackList_ovb0109 list_a;   // 0x5a8
-    UnkCapsuleCallbackList_ovb0109 list_b;   // 0x5e8
-    UnkCapsuleListener_ovb0109 listener;     // 0x628
+    base::global::CRntString name;          // 0x578
+    UnkCapsuleCallbackList_ovb0109 list_a;  // 0x5a8
+    UnkCapsuleCallbackList_ovb0109 list_b;  // 0x5e8
+    UnkHandleListener listener;             // 0x628
 };
 static_assert(__builtin_offsetof(UnkCapsuleUsableComponentD_ovb0109, listener) == 0x628, "layout");
 
 void fn_7100a78054(UnkCapsuleUsableComponentD_ovb0109* self) {
     self->vtable = g_unk_7101a90770 + 2;
-    self->listener.~UnkCapsuleListener_ovb0109();
+    self->listener.~UnkHandleListener();
     self->list_b.~UnkCapsuleCallbackList_ovb0109();
     self->list_a.~UnkCapsuleCallbackList_ovb0109();
     CRntString_Destroy(&self->name);

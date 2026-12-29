@@ -16,6 +16,7 @@
 #include "game/CEnemyMovement.h"
 #include "game/UnkActor.h"
 #include "game/UnkBehaviorTree.h"
+#include "game/UnkFlaggedMovement.h"
 #include "game/UnkXformNode.h"
 #include "game_s2/UnkParams.h"
 #include "types.h"
@@ -74,14 +75,6 @@ struct UnkMoveParams_l6cd5c8 {
     u8 field_0x3d;
 };
 static_assert(__builtin_offsetof(UnkMoveParams_l6cd5c8, kind) == 0x38, "layout");
-
-struct UnkSwifterMovement_l6cd5c8 {
-    void** vtable;
-    u8 pad_0x8[0xf1];
-    bool field_0xf9;
-
-    void vf_0x260() { reinterpret_cast<void (*)(UnkSwifterMovement_l6cd5c8*)>(vtable[0x260 / 8])(this); }
-};
 
 struct UnkSwifterAI_l6cd5c8 {
     u8 pad_0x0[0x30];
@@ -156,7 +149,7 @@ void fn_71006cd5c8(UnkSwifterAI_l6cd5c8* self) {
     const base::math::Matrix44& n = Matrix(self->owner);
     move.dir.value = {n.m[2], n.m[6], n.m[10]};
     move.dir.set = true;
-    auto* movement = static_cast<UnkSwifterMovement_l6cd5c8*>(self->owner->field_0x218);
+    auto* movement = static_cast<UnkFlaggedMovement*>(self->owner->field_0x218);
     fn_71010c7e6c(reinterpret_cast<UnkEffectSink*>(movement), &move, 1);
     if (movement->field_0xf9 != true) {
         movement->field_0xf9 = true;

@@ -15,9 +15,9 @@
 #include "game/UnkGameBlackboard.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkItemProperties.h"
+#include "game/UnkSectionValues.h"
 #include "game/UnkTU2566.h"
 #include "game/UnkTU57.h"
-#include "game/UnkValue_le98090.h"
 #include "types.h"
 
 namespace unk_static_init {
@@ -185,19 +185,6 @@ struct UnkSavedRegionIter_le91414 {
     }
 };
 
-struct UnkSectionValues_le91414 {
-    base::reflection::UnkReflValue* values;
-    u64* ids;
-    u32 count;
-
-    base::reflection::UnkReflValue* Find(const u64& id) {
-        for (u64 i = 0; i < count; ++i)
-            if (ids[i] == id)
-                return &values[i];
-        return &values[count];
-    }
-};
-
 static inline const CGameBBPropID& TilesQualifiedId() {
     CGameBBPropID& qid = ItemQualifiedId(g_unk_7172711588);
     if (qid.id.data == &g_string_pool->empty)
@@ -219,7 +206,7 @@ void fn_7100e91414(UnkMinimapOwner_le91414* self) {
     CBlackboard::CSection* section = fn_7101047270(blackboard, section_id);
     if (!section)
         return;
-    UnkSectionValues_le91414* values = reinterpret_cast<UnkSectionValues_le91414*>(&section->data.properties);
+    UnkSectionValues* values = reinterpret_cast<UnkSectionValues*>(&section->data.properties);
     base::reflection::UnkReflValue* v = values->Find(*reinterpret_cast<const u64*>(&qid.id));
     if (v == &values->values[values->count] || !v->type)
         return;

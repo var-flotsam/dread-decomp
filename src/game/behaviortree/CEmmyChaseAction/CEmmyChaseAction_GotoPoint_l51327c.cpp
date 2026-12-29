@@ -6,6 +6,7 @@
 #include "base/reflection/UnkReflCast.h"
 #include "base/reflection/UnkReflValue.h"
 #include "game/UnkAIComponent.h"
+#include "game/UnkRawPointTarget.h"
 #include "game/behaviortree/CEmmyChaseAction.h"
 #include "game_s2/UnkParams.h"
 #include "types.h"
@@ -46,12 +47,6 @@ struct UnkOwner_l51327c {
 struct UnkGotoAction_l51327c {
     u8 pad_0x0[0x18];
     UnkOwner_l51327c* owner;  // 0x18
-};
-
-// A point target (CAIGotoPointNavigationState::SPointTarget's layout).
-struct UnkPointTarget_l51327c {
-    void** vtable;
-    base::math::CVector3D point;
 };
 
 struct UnkGotoParams_l51327c {
@@ -142,7 +137,7 @@ bool fn_710051327c(UnkEmmyChaseAction3_ovb0001* self) {
             point = &ai->point;
         }
         UnkGotoParams_l51327c params;
-        UnkPointTarget_l51327c target;
+        UnkRawPointTarget target;
         target.vtable = g_unk_7101a25b60 + 2;
         target.point.x = point->x;
         target.point.y = point->y;

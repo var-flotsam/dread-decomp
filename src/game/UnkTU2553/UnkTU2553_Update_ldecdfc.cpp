@@ -15,6 +15,7 @@
 #include "game/CBossAIComponent.h"
 #include "game/CHydrogigaAIComponent.h"
 #include "game/CLiquidSimulationComponent.h"
+#include "game/UnkBoundFunction.h"
 #include "game/UnkCameraCtrl.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkGuiRoot.h"
@@ -260,14 +261,6 @@ struct UnkSounds_ldecdfc {
 };
 
 // The callback fn_7100dec38c hands every entity to (as src/game/UnkTU2553/UnkTU2553_Manager_ovb0205.cpp has it).
-struct UnkCallableBase_b205 {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10();
-    virtual void vf_0x18();
-    virtual void Destroy();
-    virtual void DestroyDeallocate();
-};
 struct UnkSmallFunction_b205 {
     struct Callable {
         char* vtable;
@@ -278,7 +271,7 @@ struct UnkSmallFunction_b205 {
         Callable buf;
         u8 raw[0x20];
     };
-    UnkCallableBase_b205* target;
+    UnkBoundCallableBase* target;
     u64 field_0x28;
     ~UnkSmallFunction_b205() {
         if (reinterpret_cast<void*>(this) == reinterpret_cast<void*>(target))
@@ -437,7 +430,7 @@ void fn_7100decdfc(UnkGameManager* manager, f32 dt) {
             update.buf.vtable = g_unk_7101aa87e8 + 0x10;
             update.buf.a = 0xb0;
             update.buf.b = 1;
-            update.target = reinterpret_cast<UnkCallableBase_b205*>(&update);
+            update.target = reinterpret_cast<UnkBoundCallableBase*>(&update);
             fn_7100dec38c(manager, &update, dt, true, false, true);
             fn_7100d8bbac(self->entities, &update, dt);
         }

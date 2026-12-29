@@ -34,6 +34,7 @@
 #include "game/UnkDoorHolder_b0251.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkGuiRoot.h"
+#include "game/UnkPropertyValue.h"
 #include "game/UnkSlots.h"
 #include "game/UnkStruct_71727313a4.h"
 #include "game/UnkTU1376.h"
@@ -84,14 +85,6 @@ static inline void ResolveHandle_b0251(UnkDoorSlot_b0251* slot) {
         slot->state = 2;
     }
 }
-
-struct UnkDoorNameValue_b0251 {
-    union {
-        CStrId id;
-        UnkPropertyName name;
-    };
-    u64 field_0x8;
-};
 
 static inline void SetSectionBool_b0251(CBlackboard* blackboard, const CStrId& section, UnkPropertyName* name,
                                         bool* value) {
@@ -208,14 +201,14 @@ struct UnkDoorOpen_b0251 {
     u32 field_0x64c;
     u32 field_0x650;
     u8 pad_0x654[0x670 - 0x654];
-    UnkDoorNameValue_b0251* values;
+    UnkPropertyValue* values;
     u64* keys;
     u32 count;
     u8 pad_0x684[0xbd8 - 0x684];
     UnkBreakablePart* parts;
     u32 part_count;
 
-    UnkDoorNameValue_b0251* Find(const UnkProperty& property) {
+    UnkPropertyValue* Find(const UnkProperty& property) {
         u64 index = 0;
         u32 n = count;
         if (n) {
@@ -252,7 +245,7 @@ void DisableDoorVignettesAndNotifyDoorOpened(UnkDoorLock* door) {
     CBlackboard* blackboard = &manager->field_0x968;
     {
         CStrId section_id = fn_71011a2fbc(manager->field_0x608);
-        UnkDoorNameValue_b0251* name = self->Find(g_unk_71727310c0);
+        UnkPropertyValue* name = self->Find(g_unk_71727310c0);
         bool value = true;
         SetSectionBool_b0251(blackboard, section_id, &name->name, &value);
     }
@@ -436,7 +429,7 @@ struct UnkDoorNotify_b0251 {
     u8 pad_0x4d0[0x624 - 0x4d0];
     f32 field_0x624;
     u8 pad_0x628[0x670 - 0x628];
-    UnkDoorNameValue_b0251* values;
+    UnkPropertyValue* values;
     u64* keys;
     u32 count;
     u8 pad_0x684[0x6ac - 0x684];
@@ -489,7 +482,7 @@ bool fn_71008d564c(UnkDoorLock* door, u32 value, const CStrId* id) {
                     break;
             }
         }
-        UnkDoorNameValue_b0251* name = &self->values[i];
+        UnkPropertyValue* name = &self->values[i];
         if (CBlackboard::CSection* s = fn_71010472e0(blackboard, section_id)) {
             if (!blackboard->field_0xe8) {
                 UnkTypedValue tv;

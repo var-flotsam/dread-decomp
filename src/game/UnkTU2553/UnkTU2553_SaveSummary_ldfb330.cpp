@@ -8,19 +8,17 @@
 
 #include "../../game_aca57c/UnkBufferString.h"
 #include "../../game_s7/UnkIter.h"
-#include "base/WideString.h"
 #include "base/global/CRntFile.h"
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"
-#include "base/global/timeline/CEvent.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "game/CBlackboard.h"
 #include "game/PropertyBag.h"
 #include "game/UnkBufferStringPool.h"
+#include "game/UnkDialogText.h"
 #include "game/UnkGameBlackboard.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkGameManagerIdTable.h"
-#include "game/UnkGuiLabel.h"
 #include "game/UnkItemProperties.h"
 #include "game/UnkTU0.h"
 #include "game/UnkTU1645.h"
@@ -32,14 +30,6 @@
 
 using base::global::CRntString;
 using base::global::CStrId;
-
-// The text the language gives (as src/game/CScenario.cpp declares it).
-struct UnkDialogText : UnkGuiText {
-    ~UnkDialogText() { fn_7100066e44(this); }
-    const u32* Chars() const {
-        return reinterpret_cast<const u32*>(reinterpret_cast<const base::WideString*>(this)->characters);
-    }
-};
 
 struct UnkIdHash_ldfb330 {
     u8 pad_0x0[0x30];

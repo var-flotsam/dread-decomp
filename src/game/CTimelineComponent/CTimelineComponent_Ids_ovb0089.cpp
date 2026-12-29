@@ -4,6 +4,7 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"
+#include "base/global/StringPool.h"
 #include "base/global/timeline/CEvent.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "game/UnkTimelineCalls.h"
@@ -12,23 +13,16 @@
 
 using base::global::CRntString;
 
-struct UnkTimelineIdData_ovb0089 {
-    u8 pad_0x0[0x10];
-    CRntString str;
-    u8 pad_0x40[0x4];
-    s32 field_0x44;
-};
-
 struct UnkTimelineId_ovb0089 {
-    UnkTimelineIdData_ovb0089* data;
+    base::global::StringPoolEntry* data;
 
     bool IsEmpty() const {
-        return reinterpret_cast<base::global::StringPoolEntry*>(data) == &g_string_pool->empty;
+        return data == &g_string_pool->empty;
     }
-    u64 Hash() const { return static_cast<u64>(data->str.key); }
+    u64 Hash() const { return data->Key(); }
     const CRntString& Str() const {
-        ++data->field_0x44;
-        return data->str;
+        ++data->reads;
+        return data->string;
     }
 };
 

@@ -6,6 +6,7 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/CVector.h"
 #include "base/reflection/UnkReflStatics.h"
+#include "game/UnkBallHitRef_l5cf2e8.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkHitVec_l64b884.h"
 #include "game/UnkMatrix44_7100078c9c.h"
@@ -14,7 +15,6 @@
 #include "game/UnkTU365.h"
 #include "game/UnkTU54.h"
 #include "game/UnkXformNode.h"
-#include "game_s2/UnkRefObject.h"
 #include "game_s2/WeakHandle.h"
 #include "types.h"
 
@@ -33,21 +33,9 @@ struct UnkMtx44;
 
 extern void* g_unk_7101a82e88[];
 
-struct UnkSlideHitRef_ovb0133 {
-    UnkRefObject* ptr;
-
-    UnkSlideHitRef_ovb0133() : ptr(nullptr) {}
-    ~UnkSlideHitRef_ovb0133() {
-        if (UnkRefObject* p = ptr) {
-            if (--p->ref_count == 0)
-                p->vf_0x10();
-        }
-    }
-};
-
 struct UnkSlideCollisionHit_ovb0133 {
-    UnkSlideHitRef_ovb0133 object;
-    UnkSlideHitRef_ovb0133 field_0x8;
+    UnkBallHitRef_l5cf2e8 object;
+    UnkBallHitRef_l5cf2e8 field_0x8;
     s32 id;
     UnkHitVec_l64b884 point;
     UnkHitVec_l64b884 field_0x20;

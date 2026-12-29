@@ -5,6 +5,7 @@
 // temporary's variant reset (state 1 owns an object: fn_7100a632e8 destroys it, fn_7100083c00 frees
 // it).
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "base/UnkPtrArrayHead.h"
 #include "base/global/CRntVector.h"
 #include "game/CTriggerComponent.h"
 #include "types.h"
@@ -61,11 +62,6 @@ struct UnkTriggerIdxIter_b59 {
     ~UnkTriggerIdxIter_b59() { Reset(); }
 };
 
-struct UnkTriggerPtrArray_b59 {
-    void** data;
-    u32 count;
-};
-
 inline void UnkTriggerIdxIterAt_b59(u32 i, void** c, UnkTriggerOwnedIter_b56<0>* out) {
     UnkTriggerIdxIter_b59 it(i, c);
     UnkTriggerIdxIter_b59* o = reinterpret_cast<UnkTriggerIdxIter_b59*>(out);
@@ -76,10 +72,14 @@ inline void UnkTriggerIdxIterAt_b59(u32 i, void** c, UnkTriggerOwnedIter_b56<0>*
     }
 }
 
-void fn_7100a64328(UnkTriggerPtrArray_b59* self, UnkTriggerOwnedIter_b56<0>* out) {
+struct UnkTriggerPtrArray_b59;
+
+void fn_7100a64328(UnkTriggerPtrArray_b59* array, UnkTriggerOwnedIter_b56<0>* out) {
+    UnkPtrArrayHead* self = reinterpret_cast<UnkPtrArrayHead*>(array);
     UnkTriggerIdxIterAt_b59(0, self->data, out);
 }
 
-void fn_7100a643d0(UnkTriggerPtrArray_b59* self, UnkTriggerOwnedIter_b56<0>* out) {
+void fn_7100a643d0(UnkTriggerPtrArray_b59* array, UnkTriggerOwnedIter_b56<0>* out) {
+    UnkPtrArrayHead* self = reinterpret_cast<UnkPtrArrayHead*>(array);
     UnkTriggerIdxIterAt_b59(self->count, self->data + self->count, out);
 }

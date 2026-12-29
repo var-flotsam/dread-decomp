@@ -13,10 +13,8 @@
 #include "game/sound/CSoundManager.h"
 #include "game/sound/UnkSoundDesc.h"
 #include "base/snd/SoundHandle.h"
+#include "game/sound/UnkSoundSource.h"
 #include "types.h"
-
-using base::global::CFilePathStrId;
-using base::global::CStrId;
 
 struct UnkSoundDef;
 struct UnkAudioPreset_b0038;
@@ -38,12 +36,6 @@ struct UnkAudioPreset_l023f04 : base::reflection::ReflectedObject {
 };
 static_assert(__builtin_offsetof(UnkAudioPreset_l023f04, field_0x5c8) == 0x5c8, "layout");
 
-struct UnkSoundSource_l023f04 {
-    CStrId id;
-    CFilePathStrId path;
-    UnkAudioPreset_l023f04* preset;
-};
-
 struct UnkSoundManager_l023f04 {
     u8 pad_0x0[0x90];
     u32 field_0x90;
@@ -60,7 +52,8 @@ inline UnkSound* GetSoundObject_l023f04(const base::snd::SoundHandle* handle) {
 }
 
 base::snd::SoundHandle fn_7101023f04(UnkDropTarget* self, void* ids, UnkDropPlayer_ovb0208* player, void* scales, u32 b) {
-    const UnkSoundSource_l023f04* source = static_cast<const UnkSoundSource_l023f04*>(ids);
+    const UnkSoundSource<UnkAudioPreset_l023f04>* source =
+        static_cast<const UnkSoundSource<UnkAudioPreset_l023f04>*>(ids);
     UnkEntityWithSound* entity = reinterpret_cast<UnkEntityWithSound*>(player);
     UnkAudioPreset_l023f04* preset = nullptr;
     if (source->id.data != &g_string_pool->empty && source->path.data != &g_file_path_pool->empty) {

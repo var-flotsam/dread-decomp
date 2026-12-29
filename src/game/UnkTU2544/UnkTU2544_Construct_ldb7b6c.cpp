@@ -2,6 +2,7 @@
 // It builds the state machine at +0x8, the 13 levels, the score rows and records, the three states (ids
 // 1 to 3, bound to the object), then enters state 1 unless the machine is busy.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "base/StateMachine.h"
 #include "base/global/CRntVector.h"
 #include "game/CAbilityGhostAura.h"
 #include "base/UnkCountedArray.h"
@@ -31,11 +32,6 @@ extern void* g_unk_7101aa95b0[];  // the states' vtable
 struct UnkRushMachine_ldb7b6c;
 struct UnkRushState_ldb7b6c;
 
-struct UnkRushDelegate_ldb7b6c {
-    void* object;
-    void* function;
-};
-
 struct UnkRushStateVtable_ldb7b6c {
     void (*vf_0x0)();
     void (*vf_0x8)();
@@ -51,10 +47,10 @@ struct UnkRushState_ldb7b6c {
     u64 field_0x20;
     u32 field_0x28;
     u32 field_0x2c;
-    UnkRushDelegate_ldb7b6c field_0x30;
-    UnkRushDelegate_ldb7b6c field_0x40;
-    UnkRushDelegate_ldb7b6c field_0x50;
-    UnkRushDelegate_ldb7b6c field_0x60;
+    base::StateCallback field_0x30;
+    base::StateCallback field_0x40;
+    base::StateCallback field_0x50;
+    base::StateCallback field_0x60;
 
     void Init(u32 state_id) {
         machine = nullptr;
@@ -208,9 +204,9 @@ static inline void InitRecord(UnkSurvivalConfiguration_b42a3* record) {
 // Registers `state` and binds its three callbacks to the object.
 static inline void Bind(UnkRushSurvival_ldb7b6c* self, UnkRushState_ldb7b6c* state, void* a, void* b, void* c) {
     self->machine.Add(state);
-    state->field_0x30 = {self, a};
-    state->field_0x50 = {self, b};
-    state->field_0x40 = {self, c};
+    state->field_0x30 = {self, reinterpret_cast<void (*)()>(a)};
+    state->field_0x50 = {self, reinterpret_cast<void (*)()>(b)};
+    state->field_0x40 = {self, reinterpret_cast<void (*)()>(c)};
 }
 
 // NON_MATCHING(minor): the same instructions in another order or with other registers; proved equivalent by tools/equiv_test.py.

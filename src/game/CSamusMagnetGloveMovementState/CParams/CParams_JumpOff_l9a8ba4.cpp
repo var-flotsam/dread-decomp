@@ -15,6 +15,7 @@
 #include "game/CSamusMagnetGloveMovementState/CParams.h"
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkMoveSpeedParams.h"
 #include "game/UnkSamusInputMovement.h"
 #include "game/UnkTU109.h"
 #include "game/UnkTU1455.h"
@@ -25,6 +26,7 @@
 #include "game/UnkVec3fOps.h"
 #include "reflected/CCharClassAllowEarlyJumpOverHangTrack.h"
 #include "reflected/CCharClassTweakMagnetJumpSurfaceTypeTrack.h"
+#include "reflected/CInputComponent.h"
 #include "types.h"
 
 using base::math::CVector2D;
@@ -50,26 +52,8 @@ bool fn_71009a9784(UnkGloveParams_l9a9784* self, void* arg1, UnkGloveInput_l9a97
 extern void* g_unk_7101a22c88[];
 extern const CVector2D g_unk_710164b3c8 __attribute__((visibility("hidden")));
 
-// CSamusMovementState::CParams (vtable g_unk_7101a22cb8), then the vtable of the class built on it.
-struct UnkJumpParams_l9a8ba4 {
-    void* vtable;
-    ActionInsertRequest request;  // 0x8
-    u32 mode;                     // 0x38
-    Vector3 speed;                // 0x3c
-
-    explicit UnkJumpParams_l9a8ba4(void* derived_vtable)
-        : vtable(&g_unk_7101a22cb8[2]),
-          request(ActionInsertRequest::DefaultTime(), ActionInsertRequest::DefaultStart(),
-                  base::global::timeline::AllLayers().bits),
-          mode(3),
-          speed(0.0f, 0.0f, 0.0f) {
-        vtable = derived_vtable;
-    }
-};
-static_assert(sizeof(UnkJumpParams_l9a8ba4) == 0x48, "layout");
-
 // CSamusHangMovementState::CParams (vtable g_unk_7101a22c88).
-struct UnkHangParams_l9a8ba4 : UnkJumpParams_l9a8ba4 {
+struct UnkHangParams_l9a8ba4 : UnkMoveSpeedParams {
     Vector3 position;  // 0x48
     Vector3 field_0x54;
     Vector3 field_0x60;
@@ -80,7 +64,7 @@ struct UnkHangParams_l9a8ba4 : UnkJumpParams_l9a8ba4 {
     u32 field_0x9c;
 
     UnkHangParams_l9a8ba4()
-        : UnkJumpParams_l9a8ba4(&g_unk_7101a22c88[2]),
+        : UnkMoveSpeedParams(&g_unk_7101a22c88[2]),
           position(0.0f, 0.0f, 0.0f),
           field_0x54(0.0f, 0.0f, 0.0f),
           field_0x60(0.0f, 0.0f, 0.0f),
@@ -117,12 +101,6 @@ struct UnkMagnetLink_l9a8ba4 {
     UnkMagnetBody_l9a8ba4* body;  // 0x10
 };
 
-struct UnkMagnetStick_l9a8ba4 {
-    u8 pad_0x0[0x9ec];
-    f32 x;  // 0x9ec
-    f32 y;  // 0x9f0
-};
-
 struct UnkMagnetAim_l9a8ba4 {
     u8 pad_0x0[0x360];
     bool active;  // 0x360
@@ -139,7 +117,7 @@ struct UnkMagnetOwner_l9a8ba4 {
     u8 pad_0x8[0x38 - 0x8];
     Transform xform;  // 0x38
     u8 pad_0x94[0x1d8 - 0x94];
-    UnkMagnetStick_l9a8ba4* stick;  // 0x1d8
+    CInputComponent* stick;  // 0x1d8
     u8 pad_0x1e0[0x220 - 0x1e0];
     UnkAnimationComponent* animation;  // 0x220
     u8 pad_0x228[0x2b0 - 0x228];
@@ -293,15 +271,15 @@ void fn_71009a8ba4(UnkMagnetState_l9a8ba4* self) {
         surface = static_cast<u32>(
             static_cast<CCharClassTweakMagnetJumpSurfaceTypeTrack*>(query.result)->eSurfaceType);
     if (surface == 0) {
-        const UnkMagnetStick_l9a8ba4* stick = self->owner->stick;
-        f32 angle = atan2f(stick->y, fabsf(stick->x));
+        const CInputComponent* stick = self->owner->stick;
+        f32 angle = atan2f(stick->move.direction.y, fabsf(stick->move.direction.x));
         if (angle <= reinterpret_cast<const UnkMagnetAimTunable_l9a8ba4&>(g_tunable_aim).min_angle) {
             fn_71009a9434(reinterpret_cast<UnkMagnetFallState_ovb0082*>(self));
             return;
         }
     }
 
-    UnkJumpParams_l9a8ba4 params(g_unk_7101a22ce8 + 0x10);
+    UnkMoveSpeedParams params(g_unk_7101a22ce8 + 0x10);
     params.mode = 1;
     params.speed = Vector3(0.0f, 0.0f, 0.0f);
     if (surface == 0) {

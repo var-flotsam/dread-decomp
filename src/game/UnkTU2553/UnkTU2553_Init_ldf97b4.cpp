@@ -7,6 +7,7 @@
 #include "base/reflection/ReflectedAttributes.h"
 #include "game/CAbilityShinespark.h"
 #include "game/CBlackboard.h"
+#include "game/UnkBlackboardCall.h"
 #include "game/UnkGameBlackboard.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkGameManagerIdTable.h"
@@ -43,15 +44,8 @@ static inline CGameBBPropID& Qid(UnkPropertyEx<>& item) {
     return qid;
 }
 
-// A blackboard seen through its vtable (called through a pointer, so the call stays virtual).
-struct UnkBoardCall_ldf97b4 {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10();
-    virtual void vf_0x18();
-};
 static inline void Reset(CBlackboard& board) {
-    reinterpret_cast<UnkBoardCall_ldf97b4*>(&board)->vf_0x18();
+    reinterpret_cast<UnkBlackboardCall*>(&board)->vf_0x18();
 }
 
 // The game manager's members this uses (game/UnkGameManager.h leaves most of them as padding).

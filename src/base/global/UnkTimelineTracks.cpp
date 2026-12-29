@@ -6,6 +6,7 @@
 #include "base/global/CRntVector.h"
 #include "base/animation/CBlendSpaceResource.h"
 #include "base/global/CRntFile.h"
+#include "base/reflection/CClass.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/UnkTU83.h"
@@ -21,14 +22,6 @@ struct UnkTrack_06b6e4 {
     virtual void vf_0x0();
     virtual void vf_0x8();
     virtual void vf_0x10();  // deleting destructor
-};
-
-// What a type's descriptor gives: the object's size and its in-place constructor.
-struct UnkTypeView {
-    u8 pad_0x0[0x18];
-    u64 size;
-    u8 pad_0x20[0x8];
-    void (*construct)(void* object);
 };
 
 // Reads the rest of a track from the file.
@@ -80,13 +73,12 @@ void fn_710006b6e4(UnkTrackArray* self, base::global::CRntFile* file) {
             continue;
         if (!fn_710009d50c(type, reinterpret_cast<const base::reflection::CType*>(fn_710006ad5c())))
             continue;
-        const auto* view = reinterpret_cast<const UnkTypeView*>(type);
-        if (!view->construct)
+        if (!type->m_construct)
             continue;
-        void* p = GetDefaultAllocator()->Allocate(view->size, 8, 0x58);
+        void* p = GetDefaultAllocator()->Allocate(type->m_size, 8, 0x58);
         if (!p)
             continue;
-        view->construct(p);
+        reinterpret_cast<void (*)(void*)>(type->m_construct)(p);
         u32 c = self->count;
         u32 cap = self->capacity;
         if (cap <= c && self->step != 0)

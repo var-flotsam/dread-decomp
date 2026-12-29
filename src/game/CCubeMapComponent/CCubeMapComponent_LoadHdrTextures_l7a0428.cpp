@@ -5,6 +5,7 @@
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"
+#include "base/global/StringPool.h"
 #include "game/UnkTU57.h"
 #include "types.h"
 
@@ -14,17 +15,9 @@ using base::global::CRntString;
 using base::global::FilePathStrIdBase;
 using base::global::StringPool;
 
-struct UnkCubeMapResource_l7a0428 {
-    u8 pad_0x0[0x10];
-    CRntString name;  // 0x10
-    u8 pad_0x40[0x4];
-    u32 use_count;  // 0x44
-};
-static_assert(__builtin_offsetof(UnkCubeMapResource_l7a0428, use_count) == 0x44, "layout");
-
 struct UnkCubeMapLoader_l7a0428 {
     u8 pad_0x0[0x88];
-    UnkCubeMapResource_l7a0428* resource;  // 0x88
+    base::global::StringPoolEntry* resource;  // 0x88
 };
 
 void fn_71007a0068(UnkCubeMapLoader_l7a0428* self, const FilePathStrIdBase* path);
@@ -51,13 +44,13 @@ struct UnkPathSlot_l7a0428 {
 
 // The resource's path up to its last '.', counting the reads.
 static inline UnkTunableLine PathStem(UnkCubeMapLoader_l7a0428* self) {
-    ++self->resource->use_count;
-    UnkCubeMapResource_l7a0428* res = self->resource;
-    ++res->use_count;
-    s32 dot = CRntString_FindLastChar(&self->resource->name, '.', -1);
+    ++self->resource->reads;
+    base::global::StringPoolEntry* res = self->resource;
+    ++res->reads;
+    s32 dot = CRntString_FindLastChar(&self->resource->string, '.', -1);
     if (dot == -1)
-        dot = res->name.length;
-    return UnkTunableLine(res->name.data, dot);
+        dot = res->string.length;
+    return UnkTunableLine(res->string.data, dot);
 }
 
 void fn_71007a0428(UnkCubeMapLoader_l7a0428* self) {

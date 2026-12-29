@@ -5,34 +5,22 @@
 #include "../../game_s7/UnkPropS7.h"
 #include "base/global/CRntString.h"
 #include "game/UnkComponent.h"
+#include "game/UnkSpitVec3_3f3e04.h"
 #include "game/UnkTU56.h"
 #include "types.h"
 
 using base::global::CRntString;
 using unk_prop::UnkProp;
 
-struct UnkInterpolationVec_l16e4b0 {
-    f32 x;
-    f32 y;
-    f32 z;
-
-    UnkInterpolationVec_l16e4b0& operator=(const UnkInterpolationVec_l16e4b0& other) {
-        x = other.x;
-        y = other.y;
-        z = other.z;
-        return *this;
-    }
-};
-
 struct UnkInterpolationProps_l16e4b0 {
     u8 pad_0x0[0x40];
-    UnkInterpolationVec_l16e4b0 pos;  // 0x40
-    UnkInterpolationVec_l16e4b0 ang;  // 0x4c
+    UnkSpitVec3_3f3e04 pos;  // 0x40
+    UnkSpitVec3_3f3e04 ang;  // 0x4c
 };
 
 // Reads a vector from the property's stream into `out`: 1 when it read one, else 0.
-static inline u32 ReadVec(UnkProp* p, UnkInterpolationVec_l16e4b0* out) {
-    UnkInterpolationVec_l16e4b0* value;
+static inline u32 ReadVec(UnkProp* p, UnkSpitVec3_3f3e04* out) {
+    UnkSpitVec3_3f3e04* value;
     if (CRntFile_ReadFormat(p->stream, "o", &value) != 8)
         return 0;
     *out = *value;

@@ -1,42 +1,18 @@
 // CAbility's unit (tools/tu_map.py unit 427): CAbility's constructor: the base fn_7101043904, the member at
 // +0x10, the state and flags, and six value holders numbered 1 to 6.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
-#include "base/StateMachine.h"
+#include "base/UnkCallbackStateFields.h"
 #include "game/CAbility.h"
 #include "game/CGameObject.h"
+#include "game/UnkAbilityMember.h"
 #include "types.h"
 
 struct UnkGhostAuraBase_b0040;
 
-struct UnkAbilityMember_l2f8414 {
-    void** vtable;
-    u64 field_0x8;
-    u64 field_0x10;
-    u64 field_0x18;
-    u32 field_0x20;
-};
-
-// A value holder: its number, a value with its type, and three delegates.
-struct UnkAbilityValueHolder_l2f8414 {
-    void** vtable;
-    void* owner;
-    u32 id;
-    u64 field_0x18;
-    u64 field_0x20;
-    u32 field_0x28;
-    u32 field_0x2c;
-    base::StateCallback field_0x30;
-    base::StateCallback field_0x40;
-    base::StateCallback field_0x50;
-    u64 field_0x60;
-    u64 field_0x68;
-};
-static_assert(sizeof(UnkAbilityValueHolder_l2f8414) == 0x70, "holder size");
-
 struct UnkAbility_l2f8414 {
     void** vtable;
     u8 pad_0x8[0x8];
-    UnkAbilityMember_l2f8414 member;  // 0x10
+    UnkAbilityMember member;          // 0x10
     u8 pad_0x38[0x7c];
     s32 state;  // 0xb4
     u16 field_0xb8;
@@ -50,13 +26,13 @@ struct UnkAbility_l2f8414 {
     bool selectable;  // 0xde
     u8 pad_0xdf[0x5];
     u32 field_0xe4;
-    UnkAbilityValueHolder_l2f8414 holders[6];  // 0xe8
+    UnkCallbackStateFields holders[6];         // 0xe8
     u64 field_0x388;
 };
 static_assert(__builtin_offsetof(UnkAbility_l2f8414, state) == 0xb4, "layout");
 static_assert(__builtin_offsetof(UnkAbility_l2f8414, holders) == 0xe8, "layout");
 
-static inline void InitHolder(UnkAbilityValueHolder_l2f8414* holder, u32 id) {
+static inline void InitHolder(UnkCallbackStateFields* holder, u32 id) {
     holder->owner = nullptr;
     holder->id = id;
     holder->field_0x18 = 0;
@@ -76,7 +52,7 @@ void fn_71002f8414(UnkGhostAuraBase_b0040* object) {
     UnkAbility_l2f8414* self = reinterpret_cast<UnkAbility_l2f8414*>(object);
     self->vtable = g_unk_7101a223f8 + 2;
 
-    UnkAbilityMember_l2f8414& member = self->member;
+    UnkAbilityMember& member = self->member;
     member.field_0x20 = 0;
     member.field_0x10 = 0;
     member.field_0x18 = 0;

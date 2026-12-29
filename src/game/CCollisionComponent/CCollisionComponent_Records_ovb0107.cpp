@@ -6,6 +6,7 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
+#include "base/UnkPtrArrayHead.h"
 #include "base/math/Matrix44.h"
 #include "base/UnkTunableLine.h"
 #include "base/global/CRntVector.h"
@@ -575,10 +576,7 @@ struct UnkRecordView_ovb0107 {
     UnkCollisionShape_ovb0107* object;  // 0x28
 };
 
-struct UnkIdList_ovb0107 {
-    void** data;
-    u32 count;
-};
+struct UnkIdList_ovb0107;
 
 struct UnkBounds_ovb0107 {
     f32 minX, minY, maxX, maxY;
@@ -595,7 +593,7 @@ struct UnkCollisionComponent_Bounds_ovb0107 {
     u32 objectCount;                      // 0xa0
 };
 
-static inline bool Contains(const UnkIdList_ovb0107* list, void* const& id) {
+static inline bool Contains(const UnkPtrArrayHead* list, void* const& id) {
     void** p = list->data;
     for (u64 n = list->count; n; --n, ++p)
         if (*p == id)
@@ -630,7 +628,7 @@ UnkBounds_ovb0107 fn_71008653d0(UnkCollisionComponent_Bounds_ovb0107* self, u32 
         if (self->records[i].object->vf_0x58() & exclude)
             continue;
         UnkCollisionShape_ovb0107* shape = self->records[i].object;
-        if (!shape || Contains(skip, self->records[i].id))
+        if (!shape || Contains(reinterpret_cast<const UnkPtrArrayHead*>(skip), self->records[i].id))
             continue;
         Grow(b, shape, minX, minY, maxX, maxY);
     }
@@ -650,7 +648,7 @@ UnkBounds_ovb0107 fn_7100865558(UnkCollisionComponent_Bounds_ovb0107* self, u32 
         if (self->objects[i]->vf_0x58() & exclude)
             continue;
         UnkCollisionShape_ovb0107* shape = self->objects[i];
-        if (!shape || Contains(skip, self->records[i].id))
+        if (!shape || Contains(reinterpret_cast<const UnkPtrArrayHead*>(skip), self->records[i].id))
             continue;
         Grow(b, shape, minX, minY, maxX, maxY);
     }

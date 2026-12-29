@@ -7,6 +7,7 @@
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"
+#include "base/global/StringPool.h"
 #include "game/UnkTU57.h"
 #include "game/behaviortree/CBehavior.h"
 #include "types.h"
@@ -20,16 +21,9 @@ using UnkDebugBuffer_ovb0128 = UnkBufferString<0x100, g_inline_string_256_alloca
 struct UnkStringEqualsCondition_A2_b72;
 struct UnkInlineString_A2_b72;
 
-struct UnkBlcName_ovb0128 {
-    u8 pad_0x0[0x10];
-    CRntString text;  // 0x10
-    u8 pad_0x40[0x4];
-    s32 reads;  // 0x44
-};
-
 struct UnkStorePosInBlc_ovb0128 {
     u8 pad_0x0[0x30];
-    UnkBlcName_ovb0128* target;  // 0x30
+    base::global::StringPoolEntry* target;  // 0x30
     CStrId source;  // 0x38
 };
 
@@ -56,6 +50,6 @@ UnkDebugText_ovb0128 CStorePosInBlcAction_BuildDebugText(UnkStorePosInBlc_ovb012
     }
     CRntString_Append(text.Str(), &static_cast<const CRntString&>(CRntString_ConcatCString(source.Str(), " Position -> ")));
     ++self->target->reads;
-    CRntString_Append(text.Str(), &self->target->text);
+    CRntString_Append(text.Str(), &self->target->string);
     return UnkDebugText_ovb0128(text.Str());
 }

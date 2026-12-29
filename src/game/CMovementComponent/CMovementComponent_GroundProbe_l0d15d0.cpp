@@ -5,8 +5,9 @@
 #include "base/math/CVector.h"
 #include "base/math/CVectorOps.h"
 #include "game/CMovementComponent.h"
-#include "game/UnkBallHitRef_l5cf2e8.h"
+#include "game/UnkCollisionHit48.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkHitSegmentDelta2D.h"
 #include "game/UnkProbeResult.h"
 #include "game/UnkTU2510.h"
 #include "game/UnkTU365.h"
@@ -15,28 +16,10 @@
 using base::math::CVector2D;
 using base::math::CVector3D;
 
-// A collision hit (0x48 bytes).
-struct UnkGroundHit_l0d15d0 {
-    UnkBallHitRef_l5cf2e8 object;
-    UnkBallHitRef_l5cf2e8 field_0x8;
-    s32 id;
-    CVector3D point;
-    CVector3D field_0x20;
-    CVector3D normal;
-    u32 field_0x38;
-    u32 flags;
-    u32 field_0x40;
-
-    UnkGroundHit_l0d15d0()
-        : id(-1), point{0.0f, 0.0f, 0.0f}, field_0x20{0.0f, 0.0f, 0.0f}, normal{0.0f, 0.0f, 0.0f}, field_0x38(0),
-          flags(0), field_0x40(0) {}
-};
-static_assert(sizeof(UnkGroundHit_l0d15d0) == 0x48, "UnkGroundHit_l0d15d0 layout");
-
 // The segment query's callback object: the closest hit and the segment's origin.
 struct UnkGroundQuery_l0d15d0 {
     void** vtable;
-    UnkGroundHit_l0d15d0 hit;
+    UnkCollisionHit48 hit;
     bool field_0x50;
     u32 field_0x54;
     CVector3D origin;
@@ -53,15 +36,6 @@ struct UnkGroundQuery_l0d15d0 {
     ~UnkGroundQuery_l0d15d0() { vtable = g_unk_7101a20ed8 + 2; }
 };
 
-// The segment fn_7100d5c518 tests: its two ends and the vector between them.
-struct UnkGroundSegment_l0d15d0 {
-    CVector2D start;
-    CVector2D end;
-    CVector2D delta;
-
-    UnkGroundSegment_l0d15d0(const CVector2D& s, const CVector2D& e) : start(s), end(e), delta(e - s) {}
-};
-
 struct UnkMovementOwner_l0d15d0 {
     u8 pad_0x0[0x378];
     u32 collision_mask;  // 0x378
@@ -70,7 +44,7 @@ struct UnkMovementOwner_l0d15d0 {
 struct UnkMovementSelf_l0d15d0;
 struct UnkMovementVtable_l0d15d0 {
     void* pad_0x0[0x218 / 8];
-    void (*OnGroundHit)(UnkMovementSelf_l0d15d0* self, UnkGroundHit_l0d15d0* hit);  // 0x218
+    void (*OnGroundHit)(UnkMovementSelf_l0d15d0* self, UnkCollisionHit48* hit);  // 0x218
 };
 
 struct UnkMovementSelf_l0d15d0 {
@@ -88,7 +62,7 @@ bool fn_71010d15d0(char* self_, const CVector3D* pos, UnkProbeResult* result, f3
         UnkTree* tree = static_cast<UnkTree*>(gm->field_0x608->field_0x820);
         const f32 depth = radius + 40.0f;
         UnkGroundQuery_l0d15d0 query(*pos + CVector3D{0.0f, 40.0f, 0.0f});
-        UnkGroundSegment_l0d15d0 segment(CVector2D{query.origin.x, query.origin.y},
+        UnkHitSegmentDelta2D segment(CVector2D{query.origin.x, query.origin.y},
                                          CVector2D{pos->x, pos->y} - CVector2D{0.0f, (radius + 40.0f)});
         if (fn_7100d5c518(tree, self->owner->collision_mask, reinterpret_cast<const UnkBox*>(&segment), &query, 2) &&
             query.hit.field_0x20.y < -0.2f) {

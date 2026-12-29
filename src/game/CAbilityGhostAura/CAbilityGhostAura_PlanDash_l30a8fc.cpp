@@ -12,7 +12,6 @@
 #include "base/math/CVector.h"
 #include "base/math/UnkSegment2D.h"
 #include "base/math/Vector3.h"
-#include "game/ActionInsertRequest.h"
 #include "game/CAbility.h"
 #include "game/CAbilityEnergyWave.h"
 #include "game/CAbilityGhostAura.h"
@@ -26,6 +25,7 @@
 #include "game/UnkGameManager.h"
 #include "game/UnkGameManagerIdTable.h"
 #include "game/UnkItemProperties.h"
+#include "game/UnkMoveSpeedParams.h"
 #include "game/UnkTU1501.h"
 #include "game/UnkTU2553.h"
 #include "game/UnkVec3fOps.h"
@@ -71,26 +71,8 @@ bool fn_710098afac(UnkGloveState_l9a9784* state, void* a, void* b, void* c);
 extern void* g_unk_7101a22c88[];
 extern const CVector2D g_unk_7101648dac __attribute__((visibility("hidden")));
 
-// CSamusMovementState::CParams (vtable g_unk_7101a22cb8), then the vtable of the class built on it.
-struct UnkMoveParams_l30a8fc {
-    void* vtable;
-    ActionInsertRequest request;  // 0x8
-    u32 mode;                     // 0x38
-    Vector3 speed;                // 0x3c
-
-    explicit UnkMoveParams_l30a8fc(void* derived_vtable)
-        : vtable(&g_unk_7101a22cb8[2]),
-          request(ActionInsertRequest::DefaultTime(), ActionInsertRequest::DefaultStart(),
-                  base::global::timeline::AllLayers().bits),
-          mode(3),
-          speed(0.0f, 0.0f, 0.0f) {
-        vtable = derived_vtable;
-    }
-};
-static_assert(sizeof(UnkMoveParams_l30a8fc) == 0x48, "layout");
-
 // CSamusHangMovementState::CParams (vtable g_unk_7101a22c88).
-struct UnkHangParams_l30a8fc : UnkMoveParams_l30a8fc {
+struct UnkHangParams_l30a8fc : UnkMoveSpeedParams {
     Vector3 position;  // 0x48
     Vector3 field_0x54;
     Vector3 field_0x60;
@@ -101,7 +83,7 @@ struct UnkHangParams_l30a8fc : UnkMoveParams_l30a8fc {
     u32 field_0x9c;
 
     UnkHangParams_l30a8fc()
-        : UnkMoveParams_l30a8fc(&g_unk_7101a22c88[2]),
+        : UnkMoveSpeedParams(&g_unk_7101a22c88[2]),
           position(0.0f, 0.0f, 0.0f),
           field_0x54(0.0f, 0.0f, 0.0f),
           field_0x60(0.0f, 0.0f, 0.0f),

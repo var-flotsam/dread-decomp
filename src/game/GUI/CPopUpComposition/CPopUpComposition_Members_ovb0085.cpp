@@ -10,6 +10,7 @@
 
 #include "base/DeferredSet.h"
 #include "base/UnkDestructors.h"
+#include "base/UnkIdPathPair.h"
 #include "base/UnkNoArg.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CFilePathStrId.h"
@@ -20,6 +21,7 @@
 #include "base/reflection/UnkReflCast.h"
 #include "game/GUI/CDisplayObjectContainer.h"
 #include "game/GUI/CPopUpComposition.h"
+#include "game/GUI/UnkListLink_l200790.h"
 #include "game/UnkGuiDisplayObject.h"
 #include "game/UnkTU32.h"
 #include "game/UnkTU2747.h"
@@ -122,22 +124,11 @@ struct UnkPopUpAction_ovb0085 {
     void* field_0x8;
 };
 
-struct UnkPopUpIds_ovb0085 {
-    CStrId id;
-    CFilePathStrId path;
-};
-
-// A child of the panel container (+0x1c8 the count, +0x1d0 the list).
-struct UnkPopUpNode_ovb0085 {
-    UnkGuiDisplayObject* child;
-    UnkPopUpNode_ovb0085* next;
-};
-
 struct UnkPopUpContainer_ovb0085 {
     u8 pad_0x0[0x1c8];
     s32 count;  // 0x1c8
     u8 pad_0x1cc[0x4];
-    UnkPopUpNode_ovb0085* head;  // 0x1d0
+    UnkListLink_l200790* head;  // 0x1d0
 };
 
 // The panel's refcounted holder: the panel object at +0x10.
@@ -184,9 +175,9 @@ struct UnkPopUpComposition_ovb0085 {
     UnkPopUpAction_ovb0085 on_prompt_accept;   // 0x340
     UnkPopUpAction_ovb0085 on_back;            // 0x350
     UnkPopUpAction_ovb0085 pending;            // 0x360
-    UnkPopUpIds_ovb0085 ids_0x370;
+    UnkIdPathPair ids_0x370;
     u64 field_0x380;
-    UnkPopUpIds_ovb0085 ids_0x388;
+    UnkIdPathPair ids_0x388;
     u64 field_0x398;
     bool field_0x3a0;
     bool field_0x3a1;
@@ -297,8 +288,8 @@ void fn_7100b5ed84(UnkPopUpComposition_ovb0085* self, UnkPopUpEvent_ovb0085* eve
         event->handled = true;
 }
 
-static inline UnkPopUpNode_ovb0085* NodeAt(UnkPopUpContainer_ovb0085* container, s32 index) {
-    UnkPopUpNode_ovb0085* node = container->head;
+static inline UnkListLink_l200790* NodeAt(UnkPopUpContainer_ovb0085* container, s32 index) {
+    UnkListLink_l200790* node = container->head;
     if (index)
         for (s32 j = 0; j < index; ++j)
             node = node->next;
@@ -322,7 +313,7 @@ void fn_7100b5effc(UnkPopUpComposition_ovb0085* self, f32 alpha) {
     auto* container = reinterpret_cast<UnkPopUpContainer_ovb0085*>(panel);
     s32 n = container->count;
     for (s32 i = 0; i < n; ++i) {
-        UnkGuiDisplayObject* child = NodeAt(container, i)->child;
+        UnkGuiDisplayObject* child = NodeAt(container, i)->item;
         if (!child)
             continue;
         if (IsA<fn_71011f6890>(child))

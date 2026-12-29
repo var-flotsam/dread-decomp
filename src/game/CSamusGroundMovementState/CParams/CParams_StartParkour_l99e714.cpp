@@ -12,6 +12,7 @@
 #include "game/CAbilityGhostAura.h"
 #include "game/CAnimationComponent.h"
 #include "game/UnkAnimationComponent.h"
+#include "game/UnkInsertFlags.h"
 #include "game/UnkTU1455.h"
 #include "game/UnkTU2689.h"
 #include "types.h"
@@ -22,26 +23,13 @@ using base::reflection::ReflectedObject;
 struct UnkAimHolder_l992c0c;
 void fn_71003529d4(UnkAimHolder_l992c0c* self, f32 value);
 
-// TActionInsertFlagset with an assignment of its own, so that a request's assignment copies its two flag
-// sets one by one after the block of plain members.
-struct UnkInsertFlags_l99e714 {
-    u32 bits;
-
-    explicit UnkInsertFlags_l99e714(u32 bits_) : bits(bits_) {}
-    UnkInsertFlags_l99e714(const UnkInsertFlags_l99e714& other) = default;
-    UnkInsertFlags_l99e714& operator=(const UnkInsertFlags_l99e714& other) {
-        bits = other.bits;
-        return *this;
-    }
-};
-
-// ActionInsertRequest with those flag sets.
+// ActionInsertRequest with UnkInsertFlags for its two flag sets.
 struct UnkInsertRequest_l99e714 {
     s64 action;                          // 0x0
     ActionBlendTime time;                // 0x8
     AnimTimeRef start;                   // 0x18
-    UnkInsertFlags_l99e714 insertFlags;  // 0x24
-    UnkInsertFlags_l99e714 layers;       // 0x28
+    UnkInsertFlags insertFlags;          // 0x24
+    UnkInsertFlags layers;               // 0x28
 
     UnkInsertRequest_l99e714(ActionBlendTime time_, AnimTimeRef start_, u32 layers_)
         : action(-1), time(time_), start(start_), insertFlags(0), layers(layers_) {}

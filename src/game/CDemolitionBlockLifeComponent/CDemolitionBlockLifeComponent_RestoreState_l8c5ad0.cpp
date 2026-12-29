@@ -23,6 +23,7 @@
 #include "game/CScenario.h"
 #include "game/UnkBroadphaseObject.h"
 #include "game/UnkCollisionRecord.h"
+#include "game/UnkGameBlackboard.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTU1730.h"
 #include "game/UnkTU253.h"
@@ -135,18 +136,13 @@ struct UnkDemolitionPhaseDef_l8c5ad0 {
     bool husk_removed;  // 0x130
 };
 
-struct UnkDemolitionBlockValue_l8c5ad0 {
-    CStrId id;
-    u64 field_0x8;
-};
-
 struct UnkDemolitionBlockLoad_l8c5ad0 {
     u8 pad_0x0[0x30];
     UnkDemolitionLoadOwner_l8c5ad0* owner;  // 0x30
     u8 pad_0x38[0x268 - 0x38];
-    UnkDemolitionBlockValue_l8c5ad0* values;  // 0x268
-    u64* keys;                                // 0x270
-    u32 count;                                // 0x278
+    CGameBBPropID* values;  // 0x268
+    u64* keys;              // 0x270
+    u32 count;              // 0x278
     u8 pad_0x27c[0x290 - 0x27c];
     UnkDemolitionPhaseDef_l8c5ad0* def;  // 0x290
     u8 pad_0x298[0x2b0 - 0x298];
@@ -381,7 +377,7 @@ void fn_71008c5ad0(UnkDemolitionBlockLoad_l8c5ad0* self, CBlackboard* blackboard
         CBlackboard* game_blackboard = &manager->field_0x968;
         CStrId section_id = fn_71011a2fbc(manager->field_0x608);
         u64 husk_index = self->IndexOf(g_unk_7172730cc0);
-        UnkDemolitionBlockValue_l8c5ad0* values = self->values;
+        CGameBBPropID* values = self->values;
         if (CBlackboard::CSection* game_section = fn_7101047270(game_blackboard, section_id))
             fn_710006d11c(game_section, &values[husk_index].id, &husk_removed);
     }

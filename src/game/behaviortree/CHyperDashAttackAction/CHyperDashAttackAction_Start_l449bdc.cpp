@@ -2,39 +2,20 @@
 // the owner is a Chozo commander with an attack player and a target actor, after the attack's own check on a
 // query carrying the distance to the target.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
-#include "base/UnkVtableList.h"
 #include "base/math/CVector.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/CAIAttackComponent.h"
-#include "game/CAttack.h"
 #include "game/UnkActor.h"
-#include "game/UnkQueryNode_l696088.h"
+#include "game/UnkQueryNodeList.h"
 #include "game/UnkQueryRef_l696088.h"
 #include "game/UnkTU394.h"
 #include "game/behaviortree/CAttackAction.h"
 #include "game/behaviortree/CHyperDashAttackAction.h"
 #include "game/behaviortree/UnkHyperDashAttackAction_l4496a8.h"
-#include "game_s2/UnkRefObject.h"
 #include "types.h"
 
 #include <math.h>
-
-// A list of nodes freed through the allocator.
-struct UnkQueryNodeList_l449bdc : base::UnkVtableList<void> {
-    ~UnkQueryNodeList_l449bdc() {
-        vtable = g_unk_7101a21540 + 0x10;
-        UnkQueryNode_l696088* n = static_cast<UnkQueryNode_l696088*>(head);
-        while (n) {
-            UnkQueryNode_l696088* next = n->next;
-            allocator->Free(n);
-            n = next;
-        }
-        count = 0;
-        head = nullptr;
-        tail = nullptr;
-    }
-};
 
 // The query an attack check takes: built by fn_71002c6f80 from the actor and the parameters.
 struct UnkAttackQuery_l449bdc {
@@ -42,7 +23,7 @@ struct UnkAttackQuery_l449bdc {
     f32 field_0x8;
     f32 field_0xc;
     u8 pad_0x10[0x18];
-    UnkQueryNodeList_l449bdc nodes;  // 0x28
+    UnkQueryNodeList nodes;  // 0x28
 
     UnkAttackQuery_l449bdc(UnkActor* actor, void* params) {
         fn_71002c6f80(reinterpret_cast<UnkAttackQuery_ovb0115*>(this), actor, params);

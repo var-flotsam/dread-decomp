@@ -1,31 +1,22 @@
 // CSubAreaManager::CTunableSubAreaManager unit (tools/tu_map.py unit 2577): fn_7100eeaa48: announces a sub-area change: the script CurrentScenario.OnSubAreaChange gets the four ids and the flag, the central units are told (fn_7100ddb7bc) and the callbacks in the set at +0xa60 are called with the change (fn_7100ef1608).
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
-#include "base/global/CFilePathStrId.h"
-#include "base/global/CRntString.h"
 #include "base/global/CStrId.h"
 #include "game/CAutsharpAIComponent.h"
+#include "game/UnkIdTextData.h"
 #include "game/UnkSubAreaCallbackSets.h"
 #include "game/UnkTU0.h"
 #include "game/UnkTU2547.h"
 #include "game/UnkTU2577.h"
 #include "types.h"
 
-using base::global::CRntString;
 using base::global::CStrId;
 
 struct CSubAreaManager;
 
-// The pooled data behind an id as its text accessor sees it.
-struct UnkIdTextData_ovb0190 {
-    u8 pad_0x0[0x10];
-    CRntString str;
-    u8 pad_0x40[0x4];
-    s32 reads;
-};
 static inline const char* Text(const CStrId& id) {
     typedef s32 AnyS32;
-    ++*reinterpret_cast<AnyS32*>(&reinterpret_cast<UnkIdTextData_ovb0190*>(id.data)->reads);
-    const char* s = reinterpret_cast<UnkIdTextData_ovb0190*>(id.data)->str.data;
+    ++*reinterpret_cast<AnyS32*>(&reinterpret_cast<UnkIdTextData*>(id.data)->reads);
+    const char* s = reinterpret_cast<UnkIdTextData*>(id.data)->str.data;
     return s ? s : g_empty_text;
 }
 

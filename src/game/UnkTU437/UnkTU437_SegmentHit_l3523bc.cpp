@@ -5,58 +5,18 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkDestructors.h"
 #include "base/math/CVector.h"
+#include "base/math/UnkProjected2D.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/UnkAimFilterSelf_ovb0198u.h"
-#include "game/UnkCollisionHit_ovb0198u.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkHitSegment2D.h"
+#include "game/UnkSegmentHitQuery_ovb0198u.h"
 #include "game/UnkTU2510.h"
-#include "game/UnkTU365.h"
 #include "types.h"
 
 using base::math::CVector2D;
 using base::math::CVector3D;
-
-// The segment query's callback object: the closest hit so far and the segment's origin. The
-// vtables (reached through the GOT) are the callback's and its base's.
-struct UnkSegmentHitQuery_ovb0198u {
-    void** vtable;
-    UnkCollisionHit_ovb0198u hit;
-    bool field_0x50;
-    u32 field_0x54;
-    CVector3D origin;
-    u64 field_0x68;
-
-    explicit UnkSegmentHitQuery_ovb0198u(const CVector3D& o) {
-        vtable = g_unk_7101a20fa8 + 2;
-        field_0x50 = false;
-        origin.x = o.x;
-        origin.y = o.y;
-        origin.z = o.z;
-        field_0x68 = 0;
-    }
-    ~UnkSegmentHitQuery_ovb0198u() { vtable = g_unk_7101a20ed8 + 2; }
-};
-
-// The segment fn_7100d5c518 tests: its two ends and the vector between them.
-struct UnkHitSegment_ovb0198u {
-    CVector2D start;
-    CVector2D end;
-    CVector2D delta;
-
-    UnkHitSegment_ovb0198u(const CVector2D& s, const CVector2D& e) {
-        start.x = s.x;
-        start.y = s.y;
-        end.x = e.x;
-        end.y = e.y;
-        delta.x = e.x - s.x;
-        delta.y = e.y - s.y;
-    }
-};
-
-struct UnkProbePoint2D_ovb0198u : CVector2D {
-    explicit UnkProbePoint2D_ovb0198u(const CVector3D& v) { fn_710007b430(this, &v); }
-};
 
 struct UnkHitComponent_ovb0198u : base::reflection::ReflectedObject {
     u8 pad_0x8[0x28];
@@ -95,8 +55,8 @@ bool fn_71003523bc(UnkAimFilterSelf_ovb0198u* self, const CVector3D* a, const CV
     UnkTree* tree = gm->field_0x608 ? static_cast<UnkTree*>(gm->field_0x608->field_0x820) : nullptr;
     if (!tree)
         return false;
-    UnkSegmentHitQuery_ovb0198u query(OnPlane_ovb0198u(UnkProbePoint2D_ovb0198u{*a}));
-    UnkHitSegment_ovb0198u segment(UnkProbePoint2D_ovb0198u{*a}, UnkProbePoint2D_ovb0198u{*b});
+    UnkSegmentHitQuery_ovb0198u query(OnPlane_ovb0198u(UnkProjected2D{*a}));
+    UnkHitSegment2D segment(UnkProjected2D{*a}, UnkProjected2D{*b});
     if (!fn_7100d5c518(tree, 0x1089, reinterpret_cast<const UnkBox*>(&segment), &query, 2))
         return true;
     UnkHitObject_ovb0198u* object = reinterpret_cast<UnkHitObject_ovb0198u*>(query.hit.object.ptr);

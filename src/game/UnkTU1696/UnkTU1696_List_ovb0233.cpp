@@ -6,17 +6,12 @@
 #include "game/GUI/CDisplayObjectContainer.h"
 #include "game/GUI/CMainMenu.h"
 #include "game/UnkGuiDisplayObject.h"
+#include "reflected/GUI/CList.h"
 #include "types.h"
 
 using base::global::CRntString;
 
 using UnkGuiObj = UnkGuiDisplayObject;
-
-struct UnkListComposition_b0233 {
-    u8 pad_0x0[0x262];
-    bool field_0x262;
-    bool field_0x263;
-};
 
 struct UnkListScreen_b0233 {
     u8 pad_0x0[0x8];
@@ -45,7 +40,7 @@ void fn_7100b4f930(UnkListScreen_b0233* self, UnkListOwner_b0233* owner) {
             list = nullptr;
     }
     if (list) {
-        auto* composition = reinterpret_cast<UnkListComposition_b0233*>(list);
+        auto* composition = reinterpret_cast<GUI::CList*>(list);
         composition->field_0x262 = owner->mode != 4;
         composition->field_0x263 = true;
     }

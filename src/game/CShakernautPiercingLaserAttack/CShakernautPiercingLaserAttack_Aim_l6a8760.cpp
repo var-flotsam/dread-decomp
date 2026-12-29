@@ -7,9 +7,8 @@
 #include "base/math/CVectorOps.h"
 #include "base/math/Matrix44.h"
 #include "game/CModelUpdaterComponent.h"
-#include "game/UnkBallHitRef_l5cf2e8.h"
+#include "game/UnkBallHit_l5cf2e8.h"
 #include "game/UnkGameManager.h"
-#include "game/UnkHitVec_l64b884.h"
 #include "game/UnkTU2510.h"
 #include "game/UnkTU365.h"
 #include "types.h"
@@ -22,28 +21,10 @@ extern const u64 g_unk_710164a660;  // the laser node's id
 
 namespace {
 
-// The closest hit found by the query.
-struct UnkLaserHit {
-    UnkBallHitRef_l5cf2e8 object;
-    UnkBallHitRef_l5cf2e8 field_0x8;
-    s32 id;
-    UnkHitVec_l64b884 point;
-    UnkHitVec_l64b884 field_0x20;
-    UnkHitVec_l64b884 normal;
-    u32 field_0x38;
-    u32 flags;
-    u32 field_0x40;
-
-    UnkLaserHit()
-        : id(-1), point(0.0f, 0.0f, 0.0f), field_0x20(0.0f, 0.0f, 0.0f), normal(0.0f, 0.0f, 0.0f), field_0x38(0),
-          flags(0), field_0x40(0) {}
-};
-static_assert(sizeof(UnkLaserHit) == 0x48, "UnkLaserHit layout");
-
 // The segment query's callback object.
 struct UnkLaserQuery {
     void** vtable;
-    UnkLaserHit hit;
+    UnkBallHit_l5cf2e8 hit;  // the closest hit found by the query
     bool field_0x50;
     u32 field_0x54;
     CVector3D origin;

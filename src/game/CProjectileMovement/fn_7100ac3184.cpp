@@ -1,5 +1,5 @@
-// Initialises the component built by fn_7100ac2c5c once it is attached: caches a position
-// from the owner's transform, resolves two named targets (by the ids in its definition) into
+// Initialises the component built by fn_7100ac2c5c once it is attached: caches the
+// position of the actor held at +0x230, resolves two named targets (by the ids in its definition) into
 // weak handles, resets its state, re-registers its id with the owner's table (fn_7100a2cddc)
 // and binds its callback to a lazily created global dispatcher.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
@@ -8,33 +8,22 @@
 #include "base/math/Vector3.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "game/CTimelineComponent.h"
+#include "game/UnkActor.h"
 #include "game/UnkCollisionRecord.h"
 #include "game/UnkStaticZero_71726b5354.h"
 #include "game/UnkSubAreaCallbackSets.h"
 #include "game/UnkTU0.h"
 #include "game/UnkTU2577.h"
 #include "game/UnkTU883.h"
+#include "game/UnkVec3Bits.h"
 #include "game_s2/WeakHandle.h"
 #include "types.h"
 
 using base::global::CStrId;
 
-struct UnkVec3_7100ac3184 {
-    u32 x, y, z;
-};
-
-struct UnkTransform {
-    u8 unk_0x0[0x44];
-    u32 field_0x44;
-    u8 unk_0x48[0xc];
-    u32 field_0x54;
-    u8 unk_0x58[0xc];
-    u32 field_0x64;
-};
-
 struct UnkTransformHolder {
     u8 unk_0x0[0x10];
-    UnkTransform* transform;
+    UnkActor* actor;
 };
 
 struct UnkOwner_7100ac3184 {
@@ -85,7 +74,7 @@ struct UnkComponent_0x5d0 {
     WeakHandle* field_0x4a8;
     WeakHandle* field_0x4b0;
     u8 unk_0x4b8[0xc];
-    UnkVec3_7100ac3184 field_0x4c4;
+    UnkVec3Bits field_0x4c4;
     u8 unk_0x4d0[0x1c];
     base::math::Vector3 cast_back_dir;        // 0x4ec
     base::math::Vector3 side_dir;             // 0x4f8
@@ -141,12 +130,12 @@ __attribute__((always_inline)) static inline void ResolveTarget(UnkComponent_0x5
 void fn_7100ac3184(UnkComponent_0x5d0* self) {
     fn_7100ac7628(self);
     UnkTransformHolder* holder = self->field_0x230;
-    UnkTransform* t = holder ? holder->transform : nullptr;
-    UnkVec3_7100ac3184 v;
+    UnkActor* t = holder ? holder->actor : nullptr;
+    UnkVec3Bits v;
     if (t)
-        v = UnkVec3_7100ac3184{t->field_0x44, t->field_0x54, t->field_0x64};
+        v = UnkVec3Bits::CopyBits(t->field_0x44, t->field_0x54, t->field_0x64);
     else
-        v = UnkVec3_7100ac3184{0, 0, 0};
+        v = UnkVec3Bits(0.0f, 0.0f, 0.0f);
     self->field_0x4c4 = v;
     ResolveTarget(self, self->field_0x5c8->field_0x108, &self->field_0x4a8);
     ResolveTarget(self, self->field_0x5c8->field_0x110, &self->field_0x4b0);

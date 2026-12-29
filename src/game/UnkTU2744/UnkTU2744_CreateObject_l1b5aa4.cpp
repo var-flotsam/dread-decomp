@@ -6,6 +6,7 @@
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "base/global/timeline/CEvent.h"
+#include "base/reflection/CClass.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/UnkGuiDisplayObject.h"
@@ -18,14 +19,6 @@ using base::global::CRntString;
 using base::global::CStrId;
 using base::reflection::CType;
 using base::reflection::ReflectedObject;
-
-// What a class descriptor gives: the object's size and its in-place constructor.
-struct UnkGuiTypeView {
-    u8 pad_0x0[0x18];
-    u64 size;
-    u8 pad_0x20[0x8];
-    void (*construct)(void* object);
-};
 
 // The created object, as far as this function uses it.
 struct UnkGuiCreatedObject {
@@ -61,13 +54,13 @@ static inline const ReflectedObject* FindClass(const CRntString& name) {
 
 // Creates an instance of the class when it is a display object.
 static inline UnkGuiCreatedObject* CreateObject(const ReflectedObject* found) {
-    const UnkGuiTypeView* view = reinterpret_cast<const UnkGuiTypeView*>(found);
+    const CType* view = reinterpret_cast<const CType*>(found);
     void* p = nullptr;
     if (fn_710009d50c(reinterpret_cast<const CType*>(found), reinterpret_cast<const CType*>(fn_71011c3868())) &&
-        view->construct) {
-        p = GetDefaultAllocator()->Allocate(view->size, 8, 0xc);
+        view->m_construct) {
+        p = GetDefaultAllocator()->Allocate(view->m_size, 8, 0xc);
         if (p)
-            view->construct(p);
+            reinterpret_cast<void (*)(void*)>(view->m_construct)(p);
     }
     return static_cast<UnkGuiCreatedObject*>(p);
 }

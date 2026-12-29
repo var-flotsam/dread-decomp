@@ -6,6 +6,7 @@
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "base/reflection/UnkReflValue.h"
+#include "base/serialization/UnkTypedRefWriter.h"
 #include "game/UnkHeldType_f29a0.h"
 #include "game/UnkReflValueArg.h"
 #include "game/UnkTypedRefEntry_f29a0.h"
@@ -15,15 +16,7 @@ using base::reflection::CCollectionType;
 using base::reflection::CType;
 using base::reflection::UnkReflValue;
 
-static_assert(sizeof(UnkTypedRefEntry_f29a0) == 0xd8, "entry layout");
-
-struct UnkTypedRefWriter_l0f21bc {
-    u32 field_0x0;
-    u32 count;
-    alignas(8) u8 storage[sizeof(UnkTypedRefEntry_f29a0)];
-
-    UnkTypedRefEntry_f29a0* entries() { return reinterpret_cast<UnkTypedRefEntry_f29a0*>(storage); }
-};
+struct UnkTypedRefWriter_l0f21bc;
 
 // One context of the writer: the value being written and, inside a collection, its key.
 struct UnkWriterContext_f21bc {
@@ -43,7 +36,7 @@ using UnkCollectionInsertFn_f21bc = void (*)(void* collection, void* key, void* 
 
 // Sets the number of contexts: the ones dropped have their held storage destroyed, the ones added
 // start empty.
-static inline void SetCount(UnkTypedRefWriter_l0f21bc* self, u32 count) {
+static inline void SetCount(UnkTypedRefWriter* self, u32 count) {
     if (count < self->count) {
         for (u64 i = count; i < self->count; ++i) {
             UnkTypedRefEntry_f29a0& entry = self->entries()[i];
@@ -62,7 +55,7 @@ static inline void SetCount(UnkTypedRefWriter_l0f21bc* self, u32 count) {
 }
 
 // The context at `index`, growing the stack to reach it.
-static inline UnkWriterContext_f21bc* ContextAt(UnkTypedRefWriter_l0f21bc* self, u32 index) {
+static inline UnkWriterContext_f21bc* ContextAt(UnkTypedRefWriter* self, u32 index) {
     if (self->count < index + 1)
         SetCount(self, index + 1);
     return static_cast<UnkWriterContext_f21bc*>(self->entries()[index].context);
@@ -77,7 +70,8 @@ static inline void* ValueAddress(UnkReflValue& value) {
     return &value;
 }
 
-bool fn_71000f21bc(UnkTypedRefWriter_l0f21bc* self) {
+bool fn_71000f21bc(UnkTypedRefWriter_l0f21bc* writer) {
+    auto* self = reinterpret_cast<UnkTypedRefWriter*>(writer);
     UnkWriterContext_f21bc* parent = ContextAt(self, self->count - 2);
     if (!parent->field_0xb8 && !parent->field_0x98) {
         const CType* type = parent->value.type;

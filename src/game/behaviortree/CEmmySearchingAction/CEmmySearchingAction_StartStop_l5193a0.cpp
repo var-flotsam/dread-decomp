@@ -8,11 +8,10 @@
 #include "base/math/Vector3.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
-#include "game/CAbilityGhostAura.h"
-#include "game/CAnimationComponent.h"
 #include "game/CEnemyMovement.h"
 #include "game/CGrabComponent.h"
 #include "game/UnkAnimationComponent.h"
+#include "game/UnkAnimationLink.h"
 #include "game/UnkTU1444.h"
 #include "game/UnkTU39.h"
 #include "game/UnkTU811.h"
@@ -100,34 +99,11 @@ struct UnkPathList_l5193a0 {
     }
 };
 
-// The listener on the owner's animation: the callback with its context, and the weak handle of what it listens to.
-struct UnkEmmyAnimLink_l5193a0 {
-    u8 pad_0x0[0x8];
-    void* context;
-    void (*callback)();
-    UnkWeakRef ref;  // 0x18
-
-    void Detach() {
-        if (WeakHandle* handle = ref.handle) {
-            if (UnkWeakTarget* target = handle->target)
-                fn_710117b3f0(target, this);
-            ResetRef(&ref.handle);
-        }
-    }
-    void Attach(UnkWeakTarget* animation) {
-        Detach();
-        if (animation) {
-            fn_7100316018(animation, &ref);
-            fn_710117b3e8(ref.handle ? ref.handle->target : nullptr, this);
-        }
-    }
-};
-
 struct UnkEmmySearchingAction_l5193a0 {
     u8 pad_0x0[0x18];
     UnkEmmyActor_l5193a0* actor;  // 0x18
     u8 pad_0x20[0x20];
-    UnkEmmyAnimLink_l5193a0 link;  // 0x40
+    UnkAnimationLink link;  // 0x40: the listener on the owner's animation
     u8 pad_0x60[0x12aa8];
     UnkPathList_l5193a0 path;  // 0x12b08
 };

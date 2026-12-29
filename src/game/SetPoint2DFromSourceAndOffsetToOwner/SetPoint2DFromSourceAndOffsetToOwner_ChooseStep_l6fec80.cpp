@@ -4,6 +4,7 @@
 #include <math.h>
 
 #include "base/math/CVectorOps.h"
+#include "game/UnkFacingSource.h"
 #include "game/UnkListObject_b0169.h"
 #include "game/UnkReadyObject_b0169.h"
 #include "game/UnkTU55.h"
@@ -34,20 +35,11 @@ struct UnkPlacedItem_l6fec80 {
     virtual const base::math::CVector3D* vf_0x18();
 };
 
-// A component of the owner that knows the direction it faces.
-struct UnkFacing_l6fec80 {
-    void** vtable;
-
-    base::math::Vector3 vf_0x370() {
-        return reinterpret_cast<base::math::Vector3 (*)(UnkFacing_l6fec80*)>(vtable[0x370 / 8])(this);
-    }
-};
-
 struct UnkOwner_l6fec80 {
     u8 pad_0x0[0x38];
     Transform transform;  // 0x38
     u8 pad_0x94[0x218 - 0x94];
-    UnkFacing_l6fec80* facing;  // 0x218
+    UnkFacingSource* facing;  // 0x218
 };
 static_assert(__builtin_offsetof(UnkOwner_l6fec80, facing) == 0x218, "");
 
@@ -125,7 +117,7 @@ s32 fn_71006fec80(UnkSelector_l6fec80* self, UnkListObject_b0169* list, s32 inde
     } else {
         dir = self->owner->transform.GetAngle().y > 0.0f ? UnkPlaneDir_l6fec80(1.0f, 0.0f)
                                                          : UnkPlaneDir_l6fec80(-1.0f, 0.0f);
-        if (UnkFacing_l6fec80* facing = self->owner->facing) {
+        if (UnkFacingSource* facing = self->owner->facing) {
             base::math::Vector3 facing_dir = facing->vf_0x370();
             fn_710007b444(&dir, reinterpret_cast<const UnkVec3*>(&facing_dir));
         }

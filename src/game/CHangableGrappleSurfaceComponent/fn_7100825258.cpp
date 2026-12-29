@@ -13,6 +13,7 @@
 #include "game/UnkHangableGrappleSurface.h"
 #include "game/UnkPolygonEdgeQuery.h"
 #include "game/logic/collision/CCollider.h"
+#include "game/logic/collision/UnkPolygonShape_ee29a0.h"
 #include "types.h"
 
 using base::global::CRntVector;
@@ -23,26 +24,18 @@ using base::math::CVector3D;
 void CCollisionComponent_CollectObjectsByMask(UnkCollisionContainer_l864654* self, u32 mask,
                    base::global::CRntVector<UnkCollisionShape_l864654*>* out, bool all);
 
-// A collider's shape: vf_0x18 is its kind, 0x10 for a polygon.
-struct UnkColliderShape_l825258 {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10();
-    virtual s32 vf_0x18();
-};
-
-struct UnkPolygonShape_l825258 : UnkColliderShape_l825258 {
+struct UnkPolygonShape_l825258 : UnkShape_ee29a0 {
     u8 pad_0x8[0xa0];
     const UnkPolygon2D* polygon;  // 0xa8
 };
 
 struct UnkCollider_l825258 {
     u8 pad_0x0[0x158];
-    UnkColliderShape_l825258* shape;  // 0x158
+    UnkShape_ee29a0* shape;  // 0x158
 };
 
-static inline UnkPolygonShape_l825258* AsPolygonShape(UnkColliderShape_l825258* shape) {
-    return shape->vf_0x18() == 0x10 ? static_cast<UnkPolygonShape_l825258*>(shape) : nullptr;
+static inline UnkPolygonShape_l825258* AsPolygonShape(UnkShape_ee29a0* shape) {
+    return shape->Kind() == 0x10 ? static_cast<UnkPolygonShape_l825258*>(shape) : nullptr;
 }
 
 static inline CVector3D Translation(const base::math::Matrix44& m) {

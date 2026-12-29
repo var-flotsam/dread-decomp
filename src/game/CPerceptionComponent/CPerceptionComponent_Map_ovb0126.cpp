@@ -11,10 +11,8 @@
 #include "base/reflection/UnkReflCast.h"
 #include "base/global/CStrId.h"
 #include "game/UnkComponent.h"
+#include "game/UnkStrIdField.h"
 #include "types.h"
-
-using base::global::StringPoolEntry;
-using base::global::StringPool;
 
 typedef u32 a_u32;
 
@@ -37,27 +35,9 @@ struct UnkPerceiverPtr_ovb0126 {
     }
 };
 
-// A string id whose release decrements and tests the count in two steps.
-struct UnkPerceptionStrId_ovb0126 {
-    StringPoolEntry* data;
-
-    void Release() {
-        if (StringPool* pool = g_string_pool) {
-            if (data && data != &pool->empty) {
-                --data->ref_count;
-                if (data->ref_count == 0) {
-                    StringPool_Release(pool, data);
-                    pool = g_string_pool;
-                }
-            }
-            data = &pool->empty;
-        }
-    }
-};
-
 struct UnkPerceptionMap_ovb0126 {
     UnkPerceiverPtr_ovb0126* values;
-    UnkPerceptionStrId_ovb0126* keys;
+    UnkStrIdField* keys;
     u32 count;
     u32 capacity;
     u32 step;
@@ -90,7 +70,7 @@ void fn_71009c86a0(UnkPerceptionMap_ovb0126* self, u32 n) {
         return;
     u64 size = (u64)n * 8;
     auto* new_values = static_cast<UnkPerceiverPtr_ovb0126*>(self->allocator->Allocate(size, 8, self->flags));
-    auto* new_keys = static_cast<UnkPerceptionStrId_ovb0126*>(self->allocator->Allocate(size, 8, self->flags));
+    auto* new_keys = static_cast<UnkStrIdField*>(self->allocator->Allocate(size, 8, self->flags));
     if (UnkPerceiverPtr_ovb0126* old = self->values) {
         // A 64-bit index for the new array beside the 32-bit counter: the end test compares 32 bits.
         u64 j = 0;
@@ -102,7 +82,7 @@ void fn_71009c86a0(UnkPerceptionMap_ovb0126* self, u32 n) {
         }
         self->allocator->Free(self->values);
     }
-    if (UnkPerceptionStrId_ovb0126* old = self->keys) {
+    if (UnkStrIdField* old = self->keys) {
         u64 j = 0;
         for (u32 i = 0; i < self->count; ++i, ++j, ++old) {
             new_keys[j].data = old->data;
@@ -122,7 +102,7 @@ struct UnkPerceptionEntry_ovb0126 {
     virtual void vf_0x0();
     virtual void vf_0x8();
     virtual UnkPerceiver_ovb0126* Create();  // 0x10
-    UnkPerceptionStrId_ovb0126 name;
+    UnkStrIdField name;
 };
 
 struct UnkCharClassPerception_ovb0126 {
@@ -152,7 +132,7 @@ bool CPerceptionComponent_CreatePerceiversFromCharClass(UnkPerceptionComponent_o
         UnkPerceptionMap_ovb0126* map = &self->map;
         if (map->count == map->capacity)
             fn_71009c86a0(map, map->count + map->step);
-        UnkPerceptionStrId_ovb0126* k = &map->keys[map->count];
+        UnkStrIdField* k = &map->keys[map->count];
         k->data = entry->name.data;
         if (&g_string_pool->empty != k->data)
             ++k->data->ref_count;

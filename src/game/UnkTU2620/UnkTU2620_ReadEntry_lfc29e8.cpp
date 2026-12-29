@@ -4,48 +4,18 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../../lib/lua/lua.h"
 #include "../../../lib/lua/lauxlib.h"
-#include "base/UnkCloneRecords.h"
 #include "base/global/CStrId.h"
 #include "base/reflection.h"
 #include "base/reflection/ReflectedAttributes.h"
+#include "game/UnkLuaWalker_b0253.h"
+#include "game/UnkReadArg_b0026.h"
 #include "types.h"
 
 using base::global::CStrId;
 using base::reflection::CType;
 using base::reflection::UnkTypedRef;
 
-// A typed pointer to a value the reader fills (a CName id here).
-struct UnkReadArg_b0249 {
-    const base::reflection::CType* type;
-    u64* value;
-};
-
-struct UnkLuaWalker_b0253 {
-    lua_State* L;  // 0x0
-    s32 base_index;  // 0x8
-    u8 pad_0xc[0x4];
-    s32 depth;  // 0x10
-    u8 pad_0x14[0x4];
-    CStrId key;  // 0x18
-    s32 level;  // 0x20
-    u8 pending;  // 0x24
-    u8 pad_0x25[0x3];
-    base::UnkStrIdVec keys;  // 0x28
-
-    // The stack index the cursor is at: the top while it is inside a table, else the base.
-    s32 Top() {
-        if (depth >= 1)
-            return lua_gettop(L);
-        return base_index;
-    }
-    // One below that, for the entry the walk steps back to.
-    s32 Below() {
-        if (depth >= 1)
-            return lua_gettop(L) - 1;
-        return base_index;
-    }
-};
-static_assert(__builtin_offsetof(UnkLuaWalker_b0253, keys) == 0x28, "UnkLuaWalker_b0253 layout");
+struct UnkReadArg_b0249;  // a UnkReadArg_b0026
 
 bool fn_7100fc18bc(UnkLuaWalker_b0253* self, s32 level, const CStrId& key);
 bool fn_7100fbded0(lua_State* L, UnkReadArg_b0249* arg, s32 index);
@@ -56,7 +26,7 @@ extern CStrId g_unk_71729eff28;
 
 // Stores `src` (of type `type`) into the value the argument points to.
 template <class T>
-static inline void Store(UnkReadArg_b0249* arg, T* src) {
+static inline void Store(UnkReadArg_b0026* arg, T* src) {
     const CType* type = arg->type;
     UnkTypedRef ref = {base::reflection::ValueType<T>(), src};
     fn_710009d7a8(type, reinterpret_cast<UnkTypedRef*>(arg), &ref);
@@ -72,7 +42,8 @@ static inline void ReadKey(CStrId* id, lua_State* L, s32 index) {
     }
 }
 
-bool fn_7100fc29e8(void* reader, u32 flags, UnkReadArg_b0249* arg, const CStrId* name) {
+bool fn_7100fc29e8(void* reader, u32 flags, UnkReadArg_b0249* target, const CStrId* name) {
+    auto* arg = reinterpret_cast<UnkReadArg_b0026*>(target);
     auto* self = static_cast<UnkLuaWalker_b0253*>(reader);
     if (!fn_7100fc18bc(self, flags, *name))
         return false;
@@ -83,7 +54,7 @@ bool fn_7100fc29e8(void* reader, u32 flags, UnkReadArg_b0249* arg, const CStrId*
             Store(arg, &g_empty_str_id);
             return true;
         }
-        fn_7100fbded0(self->L, arg, -2);
+        fn_7100fbded0(self->L, target, -2);
         return false;
 
     case 1: {
@@ -93,7 +64,7 @@ bool fn_7100fc29e8(void* reader, u32 flags, UnkReadArg_b0249* arg, const CStrId*
             lua_getfield(self->L, index, "__Type");
             bool found = false;
             if (lua_type(self->L, -1) == LUA_TSTRING) {
-                fn_7100fbded0(self->L, arg, -1);
+                fn_7100fbded0(self->L, target, -1);
                 found = true;
             }
             lua_settop(self->L, -2);
@@ -107,7 +78,7 @@ bool fn_7100fc29e8(void* reader, u32 flags, UnkReadArg_b0249* arg, const CStrId*
     case 2: {
         s32 index = self->Top();
         if (lua_type(self->L, index) != LUA_TTABLE)
-            return fn_7100fbded0(self->L, arg, index);
+            return fn_7100fbded0(self->L, target, index);
         u32 count = 0;
         lua_pushnil(self->L);
         while (lua_next(self->L, index)) {

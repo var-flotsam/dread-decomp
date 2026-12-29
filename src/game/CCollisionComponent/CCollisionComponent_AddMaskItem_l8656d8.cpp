@@ -7,6 +7,7 @@
 #include "game/CCollisionComponent.h"
 #include "game/UnkCollisionNode.h"
 #include "game/UnkCollisionPairArray.h"
+#include "game/UnkCollisionRecordView.h"
 #include "game/UnkTU2506.h"
 #include "game/UnkTU365.h"
 #include "game/logic/collision/CBroadphaseObject.h"
@@ -15,13 +16,6 @@
 using base::global::CRntSmallDictionary;
 using base::global::CRntVector;
 
-struct UnkCollisionShape_l864374;
-struct UnkCollisionRecord_l864374 {
-    u8 unk_0x0[0x18];
-    bool dirty;  // 0x18
-    u8 unk_0x19[0xf];
-    UnkCollisionShape_l864374* object;  // 0x28
-};
 
 struct UnkCollisionContainer_l864374;
 void fn_7100d49144(UnkManager_7100863a8c* self, u32 mask, u32 key);

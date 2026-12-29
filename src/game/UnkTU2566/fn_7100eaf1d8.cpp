@@ -1,22 +1,13 @@
 // Unit 2566 (minimap): equality of two (u32, keyed position) pairs, each held in place or by reference (state 2); the
 // position matches within a tolerance.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "game/UnkApproxVec2.h"
 #include "types.h"
-#include "base/math/UnkScaleTolerance.h"
 
-
-struct UnkApproxPos_leaf1d8 {
-    f32 x, y;
-
-    bool operator==(const UnkApproxPos_leaf1d8& o) const {
-        return x - g_unk_7101647774 <= o.x && x + g_unk_7101647774 >= o.x && y - g_unk_7101647774 <= o.y &&
-               y + g_unk_7101647774 >= o.y;
-    }
-};
 
 struct UnkKeyedPos_leaf1d8 {
     u64 key;
-    UnkApproxPos_leaf1d8 pos;
+    UnkApproxVec2 pos;
 
     bool operator==(const UnkKeyedPos_leaf1d8& o) const {
         if (key != o.key)

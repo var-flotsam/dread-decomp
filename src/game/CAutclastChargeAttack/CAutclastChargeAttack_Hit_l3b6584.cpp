@@ -11,12 +11,13 @@
 #include "game/CCharClassAttackComponent.h"
 #include "game/CCharClassAutclastAIComponent.h"
 #include "game/UnkActor.h"
+#include "game/UnkHandleRef_lc77fec.h"
+#include "game/UnkHitQuery.h"
 #include "game/UnkMatrix44_7100078c9c.h"
 #include "game/UnkTU1370.h"
 #include "game/UnkTU2510.h"
 #include "game/UnkTU2523.h"
 #include "game/UnkTU2689.h"
-#include "game/UnkTU365.h"
 #include "game/UnkTU54.h"
 #include "game/logic/collision/COBoxShape2D.h"
 #include "game_s2/WeakHandle.h"
@@ -51,18 +52,6 @@ struct UnkChargeShape_l3b6584 {
     }
     ~UnkChargeShape_l3b6584() { fn_7100d6845c(reinterpret_cast<UnkRotatedShape_a48fe0*>(this)); }
     UnkLavaDropsShape_A2_b71* Shape() { return reinterpret_cast<UnkLavaDropsShape_A2_b71*>(this); }
-};
-
-struct UnkHitRef_l3b6584 {
-    WeakHandle* ptr;
-
-    UnkHitRef_l3b6584() : ptr(nullptr) {}
-    ~UnkHitRef_l3b6584() {
-        if (WeakHandle* p = ptr) {
-            if (--p->ref_count == 0)
-                p->vf_0x10();
-        }
-    }
 };
 
 struct UnkHitVec_l3b6584 {
@@ -103,23 +92,13 @@ struct UnkHitInfo_l3b6584 {
     }};
 
 struct UnkCollisionHit_l3b6584 {
-    UnkHitRef_l3b6584 object;
-    UnkHitRef_l3b6584 field_0x8;
+    UnkHandleRef_lc77fec object;
+    UnkHandleRef_lc77fec field_0x8;
     UnkHitInfo_l3b6584 info;  // 0x10
     u32 field_0x40;
 
     UnkCollisionHit_l3b6584() : info(-1), field_0x40(0) {}
 };
-
-// The contact the overlap test fills.
-struct UnkHitQuery_l3b6584 {
-    void** vtable;
-    UnkCollisionHit_l3b6584 hit;
-
-    UnkHitQuery_l3b6584() : vtable(g_unk_7101a20ed8 + 2) {}
-    ~UnkHitQuery_l3b6584() { vtable = g_unk_7101a20ed8 + 2; }
-};
-static_assert(sizeof(UnkHitQuery_l3b6584) == 0x50, "UnkHitQuery_l3b6584 layout");
 
 struct UnkChargeDamage_l3b6584 {
     void* vtable;
@@ -244,7 +223,7 @@ void fn_71003b6584(UnkAutclastCharge_l3b6584* self, f32 dt) {
     if (!body)
         return;
 
-    UnkHitQuery_l3b6584 query;
+    UnkHitQuery<UnkCollisionHit_l3b6584> query;
     if (fn_7100d57ca0(shape.Shape(), &xf, body, &query, 0) && !IsBoosting(player)) {
         UnkChargeDamage_l3b6584 request;
         request.field_0xc8 = 1;
@@ -253,7 +232,7 @@ void fn_71003b6584(UnkAutclastCharge_l3b6584* self, f32 dt) {
         AssignRef(&request.target, fn_7100d78378(reinterpret_cast<UnkWeakTarget*>(player)));
         fn_71008c1538(reinterpret_cast<UnkRequest*>(&request),
                       reinterpret_cast<const UnkChargeDamageTunable_l3b6584*>(&g_tunable_char_class_attack_component)->damage);
-        request.hit_object = query.hit.object.ptr ? query.hit.object.ptr->target : nullptr;
+        request.hit_object = query.hit.object.Target();
         request.hit = query.hit.info;
         request.field_0x2a = false;
         reinterpret_cast<UnkChargeLife_l3b6584*>(fn_7100d7c990(self->Actor())->field_0x1c0)->vf_0x188(&request);

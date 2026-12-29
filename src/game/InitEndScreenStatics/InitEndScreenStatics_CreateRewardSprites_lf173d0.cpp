@@ -9,7 +9,7 @@
 #include "game/UnkGuiRoot.h"
 #include "game/UnkGuiSprite.h"
 #include "game/UnkRenderManager.h"
-#include "game/UnkRewardEntry_b0242.h"
+#include "game/UnkRewardsMode_b0242.h"
 #include "game/UnkTU2744.h"
 #include "game/UnkTU2747.h"
 #include "game/UnkTU315.h"
@@ -22,26 +22,6 @@ using base::global::CStrId;
 extern "C" int sprintf(char* buf, const char* fmt, ...);
 void fn_7100f15530(u32 mode);
 void fn_7100f15e30(u32 mode);
-
-struct UnkRewardsMode_b0242 {
-    u8 pad_0x0[0x50];
-    s32 field_0x50;
-    s32 field_0x54;
-    s32 field_0x58;
-    u32 state;  // 0x5c
-    u32 field_0x60;
-    u8 pad_0x64[4];
-    const char* field_0x68[3];
-    UnkGuiDisplayObject* field_0x80[4];
-    u8 pad_0xa0[0x38];
-    UnkRewardEntry_b0242 entries[120];  // 0xd8
-    u32 count;  // 0xa38
-    u8 pad_0xa3c[4];
-    u32 field_0xa40;
-    f32 timer;
-    s32 field_0xa48;
-    s32 field_0xa4c;
-};
 
 struct UnkRewardSpriteInfo_lf173d0 {
     const char* image;  // 0x0

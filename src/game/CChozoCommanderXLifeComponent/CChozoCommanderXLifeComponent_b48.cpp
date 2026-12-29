@@ -4,29 +4,22 @@
 // CEventScenarioComponent_b46.cpp) and, when it is found, switches the entity at +0x18 on unless dead
 // (fn_7100232864).
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
-#include "base/global/CStrId.h"
 #include "game/CBlackboard.h"
 #include "game/CChozoCommanderXLifeComponent.h"
 #include "game/CScenario.h"
+#include "game/UnkGameBlackboard.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTU341.h"
 #include "game/UnkTUProperty.h"
 #include "types.h"
 
-using base::global::CStrId;
-
 struct UnkEntityState;
-
-struct UnkChozoCommanderXValue_b48 {
-    CStrId id;
-    u64 field_0x8;
-};
 
 struct UnkChozoCommanderXLife_b48 {
     u8 pad_0x0[0x18];
     UnkEntityState* entity;
     u8 pad_0x20[0x268];
-    UnkChozoCommanderXValue_b48* values;
+    CGameBBPropID* values;
     u64* keys;
     u32 count;
 };

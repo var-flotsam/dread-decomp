@@ -7,6 +7,7 @@
 #include "base/animation/CAnimationResource.h"
 #include "base/animation/CBlendSpace1D.h"
 #include "base/animation/CBlendSpaceResource.h"
+#include "base/core/AssetID.h"
 #include "base/file/CThreadSafeDevice.h"
 #include "base/global/CRntFile.h"
 #include "base/reflection/CClass.h"
@@ -167,12 +168,6 @@ struct UnkBlendSpace {
     u32 anim_count;
 };
 
-// The ids an animation is looked up by: its category and its path (counted copies).
-struct UnkAnimIds {
-    CStrId category;
-    CFilePathStrId path;
-};
-
 // Keeps the resource the lookup found when it is an asset.
 static inline void Resolve(UnkBlendSpaceAnim* a, UnkAssetResRef& found) {
     // The resource, kept (counted) only when it is an asset.
@@ -243,14 +238,12 @@ bool fn_710000af7c(UnkBlendSpace* self) {
                     fn_710000ce00();
                 bool blend = __builtin_memcmp(name + len - 4, "mbls", 4) == 0;
                 if (blend) {
-                    UnkAnimIds ids{*reinterpret_cast<const CStrId*>(g_unk_7101d4c138), a->path};
-                    UnkAssetResRef found = MakeResourceFromRegistryFactory(g_unk_7101d4bbc0,
-                                                         reinterpret_cast<const base::core::AssetID*>(&ids), true, nullptr);
+                    base::core::AssetID ids{*reinterpret_cast<const CStrId*>(g_unk_7101d4c138), a->path};
+                    UnkAssetResRef found = MakeResourceFromRegistryFactory(g_unk_7101d4bbc0, &ids, true, nullptr);
                     Resolve(a, found);
                 } else {
-                    UnkAnimIds ids{*reinterpret_cast<const CStrId*>(g_unk_7101d4b418), a->path};
-                    UnkAssetResRef found = MakeResourceFromRegistryFactory(g_unk_7101d4bbc0,
-                                                         reinterpret_cast<const base::core::AssetID*>(&ids), true, nullptr);
+                    base::core::AssetID ids{*reinterpret_cast<const CStrId*>(g_unk_7101d4b418), a->path};
+                    UnkAssetResRef found = MakeResourceFromRegistryFactory(g_unk_7101d4bbc0, &ids, true, nullptr);
                     Resolve(a, found);
                 }
             }

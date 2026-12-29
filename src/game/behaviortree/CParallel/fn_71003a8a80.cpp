@@ -3,15 +3,11 @@
 #include "../../../game_s7/UnkStaticInitS7.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/TypeObject.h"
+#include "game/UnkHeaderStatics.h"
 
 using namespace unk_static_init;
 
-struct UnkStatics_71003a8a80 {
-    HeaderIds ids;
-    u8 pad_0x18[0x8];
-    u8 field_0x20[8];
-};
-extern UnkStatics_71003a8a80 g_unk_71726bbd18 __attribute__((visibility("hidden")));
+extern UnkHeaderStatics g_unk_71726bbd18 __attribute__((visibility("hidden")));
 namespace behaviortree::CParallel { enum class EPolicy : s32; }
 template <> UnkEnumType base::reflection::TypeObject<behaviortree::CParallel::EPolicy, UnkEnumType>::object asm("g_type_behaviortree_CParallel_EPolicy");
 void fn_71003a76bc(UnkEnumType* type, const CStrId& name, void (*factory)(), void* arg);

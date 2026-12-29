@@ -3,6 +3,7 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/CVector.h"
 #include "base/math/CVectorOps.h"
+#include "base/math/UnkProjected2D.h"
 #include "base/math/UnkSegment2D.h"
 #include "base/spatial/COBox2D.h"
 #include "game/UnkBox2D.h"
@@ -19,11 +20,6 @@ struct UnkOrientedBox2D_l12d770 : base::spatial::COBox2D {
     UnkVec2Result ToLocal(const CVector2D& v) const asm("fn_71001106cc");
     // A vector of the box's frame back in the world's: rotated by the box's angle.
     UnkVec2Result ToWorld(const CVector2D& v) const asm("fn_71001106f8");
-};
-
-// A 3D vector's x and y (fn_710007b430), as a temporary.
-struct UnkProjected : CVector2D {
-    explicit UnkProjected(const CVector3D& v) { fn_710007b430(this, &v); }
 };
 
 static inline CVector3D UnkLiftAt(const UnkVec2Result& v, const CVector2D& origin) {
@@ -76,9 +72,9 @@ bool fn_710012d770(const base::spatial::COBox2D* obb, const CVector2D* delta, co
 
     bool hit = fn_710012ce70(&self, step, &local, out);
     if (out && hit) {
-        out->SetPoint(UnkLiftAt(box->ToWorld(UnkProjected(out->point)), box->center));
-        out->SetNormalA(box->ToWorld(UnkProjected(out->normal_a)));
-        out->SetNormalB(box->ToWorld(UnkProjected(out->normal_b)));
+        out->SetPoint(UnkLiftAt(box->ToWorld(UnkProjected2D(out->point)), box->center));
+        out->SetNormalA(box->ToWorld(UnkProjected2D(out->normal_a)));
+        out->SetNormalB(box->ToWorld(UnkProjected2D(out->normal_b)));
     }
     return hit;
 }

@@ -8,6 +8,7 @@
 #include "base/UnkAtExit.h"
 #include "base/global/CRntVector.h"
 #include "base/snd/UnkSoundSystemATK.h"
+#include "base/snd/UnkSoundValuePayload.h"
 #include "game/UnkSndIdPayload_l102a40.h"
 #include "game/UnkTU58.h"
 #include "game/UnkTU99.h"
@@ -52,11 +53,6 @@ struct UnkHeapHook_lfb580 {
     u8 sub[0x58];  // a base::UnkSubAllocator
     void (*on_free)(void* user, UnkHeapHook_lfb580* self);
     void* user;
-};
-
-struct UnkValuePayload_lfb580 {
-    u32 id;
-    f32 value;
 };
 
 extern "C" int __cxa_guard_acquire(u64* guard);
@@ -107,7 +103,7 @@ void fn_71000fb580(UnkSoundSys_lfb580* self, f32 dt, bool flag) {
         fn_71000f46b4(node->sound, dt, flag);
         f32 value = fn_71000f4e5c(reinterpret_cast<UnkTunable_f4e5c*>(node->sound));
         nn::os::GetCurrentThread();
-        UnkValuePayload_lfb580 payload = {id, value};
+        UnkSoundValuePayload payload = {id, value};
         CSoundSystemATK_PushCommandToSecondQueue(atk, 4, &payload);
 
         if (!IsToldToStop(node->sound) &&

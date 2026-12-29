@@ -7,6 +7,7 @@
 #include "base/UnkAtExit.h"
 #include "base/global/CRntVector.h"
 #include "base/snd/SoundHandle.h"
+#include "base/snd/SoundSlot.h"
 #include "game/UnkTU101.h"
 #include "game/UnkTU50.h"
 #include "game/UnkTU83.h"
@@ -23,15 +24,9 @@ struct UnkSoundObject_lfca550 {
     bool done;  // 0x119
 };
 
-// The slot a handle names, as this unit reads it.
-struct UnkSoundSlot_lfca550 {
-    void* object;
-    s64 serial;
-};
-
 // What a handle names while its slot still has the handle's serial; null otherwise.
 static inline void* HandleObject_lfca550(const base::snd::SoundHandle* handle) {
-    const UnkSoundSlot_lfca550* slot = reinterpret_cast<const UnkSoundSlot_lfca550*>(handle->ref);
+    const base::snd::SoundSlot* slot = handle->ref;
     if (!slot)
         return nullptr;
     // Both tests are evaluated.

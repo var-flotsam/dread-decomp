@@ -4,21 +4,15 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 
+#include "game/UnkActor.h"
 #include "game/UnkTU1428.h"
 #include "types.h"
 
 struct UnkMorphBallDamp;
 
-struct UnkBallPlace_l94360c {
-    u8 pad_0x0[0x44];
-    f32 x;  // 0x44
-    u8 pad_0x48[0xc];
-    f32 y;  // 0x54
-};
-
 struct UnkBallTimers_l94360c {
     u8 pad_0x0[0x30];
-    UnkBallPlace_l94360c* place;  // 0x30
+    UnkActor* place;  // 0x30
     u8 pad_0x38[0xf9 - 0x38];
     bool airborne;  // 0xf9
     u8 pad_0xfa[2];
@@ -62,8 +56,6 @@ static_assert(__builtin_offsetof(UnkBallTimers_l94360c, field_0x23b1) == 0x23b1,
 static_assert(__builtin_offsetof(UnkBallTimers_l94360c, field_0x2658) == 0x2658, "layout");
 
 
-
-
 static inline bool IsNearZero(f32 v) {
     return v - 0.001f <= 0.0f && v + 0.001f >= 0.0f;
 }
@@ -97,15 +89,14 @@ void fn_710094360c(UnkBallTimers_l94360c* self, f32 dt) {
     CountDown(self->field_0x2520, dt);
     CountDown(self->field_0x2528, dt);
 
-
     if (self->airborne) {
         if (self->air_time != 0.0f)
             self->air_time += dt;
-        UnkBallPlace_l94360c* place = self->place;
-        f32 travel = fabsf(place->x - self->start_x);
+        UnkActor* place = self->place;
+        f32 travel = fabsf(place->field_0x44 - self->start_x);
         if (travel > self->max_travel)
             self->max_travel = travel;
-        f32 rise = place->y - self->start_y;
+        f32 rise = place->field_0x54 - self->start_y;
         if (rise > self->max_rise)
             self->max_rise = rise;
 

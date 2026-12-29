@@ -1,7 +1,7 @@
 // CRinkaUnitComponent's unit: constructor of the component; base ctor, three limits, three value holders and a
 // member object, then the class defaults.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
-#include "base/StateMachine.h"
+#include "base/UnkCallbackStateFields.h"
 #include "base/core/CBaseObject.h"
 #include "game/CComponent.h"
 #include "game/CRinkaUnitComponent.h"
@@ -10,22 +10,6 @@
 struct UnkNode;
 
 extern void* g_unk_7101a5bda8[];
-
-struct UnkRinkaHolder_l660e5c {
-    void** vtable;
-    void* owner;
-    u32 id;
-    u64 field_0x18;
-    u64 field_0x20;
-    u32 field_0x28;
-    u32 field_0x2c;
-    base::StateCallback field_0x30;
-    base::StateCallback field_0x40;
-    base::StateCallback field_0x50;
-    u64 field_0x60;
-    u64 field_0x68;
-};
-static_assert(sizeof(UnkRinkaHolder_l660e5c) == 0x70, "holder size");
 
 struct UnkRinkaMember_l660e5c {
     void** vtable;
@@ -46,7 +30,7 @@ struct UnkRinkaUnit_l660e5c {
     u8 pad_0x8[0x40];
     s32 limits[3];  // 0x48
     u8 pad_0x54[4];
-    UnkRinkaHolder_l660e5c holders[3];  // 0x58
+    UnkCallbackStateFields holders[3];  // 0x58
     UnkRinkaMember_l660e5c member;      // 0x1a8
     u8 pad_0x1d0[0x7c];
     u32 field_0x24c;
@@ -60,7 +44,7 @@ static_assert(__builtin_offsetof(UnkRinkaUnit_l660e5c, member) == 0x1a8, "layout
 static_assert(__builtin_offsetof(UnkRinkaUnit_l660e5c, field_0x24c) == 0x24c, "layout");
 static_assert(__builtin_offsetof(UnkRinkaUnit_l660e5c, ref) == 0x260, "layout");
 
-static inline void InitHolder(UnkRinkaHolder_l660e5c* holder, u32 id) {
+static inline void InitHolder(UnkCallbackStateFields* holder, u32 id) {
     holder->owner = nullptr;
     holder->id = id;
     holder->field_0x18 = 0;

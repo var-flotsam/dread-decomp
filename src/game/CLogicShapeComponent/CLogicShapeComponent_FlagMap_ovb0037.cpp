@@ -24,6 +24,7 @@
 #include "game/UnkTU2509.h"
 #include "game/UnkTU365.h"
 #include "game/UnkShapeHit_A5_b68.h"
+#include "game/logic/collision/UnkPolygonShape_ee29a0.h"
 #include "types.h"
 
 #include <new>
@@ -114,14 +115,7 @@ struct UnkPickableItem_A4_b76;
 
 struct UnkCollisionFileReader;
 
-struct UnkLogicShape_ovb0037 {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10();  // destroys and frees it
-    virtual s32 vf_0x18();   // its kind
-};
-
-struct UnkLogicShapeKind10_ovb0037 : UnkLogicShape_ovb0037 {
+struct UnkLogicShapeKind10_ovb0037 : UnkShape_ee29a0 {
     u8 pad_0x8[0x90];
     bool field_0x98;
 };
@@ -129,10 +123,10 @@ static_assert(__builtin_offsetof(UnkLogicShapeKind10_ovb0037, field_0x98) == 0x9
 
 // An owning pointer to a shape (freed through its vf_0x10).
 struct UnkLogicShapePtr_ovb0037 {
-    UnkLogicShape_ovb0037* ptr;
+    UnkShape_ee29a0* ptr;
 
     ~UnkLogicShapePtr_ovb0037() {
-        UnkLogicShape_ovb0037* p = ptr;
+        UnkShape_ee29a0* p = ptr;
         ptr = nullptr;
         if (p)
             p->vf_0x10();
@@ -143,7 +137,7 @@ UnkLogicShapePtr_ovb0037 fn_7100d46440(UnkCollisionFileReader* self, CRntFile* f
 
 struct UnkLogicShapeComponent_ovb0037 {
     u8 pad_0x0[0x30];
-    UnkLogicShape_ovb0037* shape;  // 0x30
+    UnkShape_ee29a0* shape;  // 0x30
 };
 
 void CLogicShapeComponent_ReadLogicShapeFromFile(UnkLogicShapeComponent_ovb0037* self, CRntFile* file) {
@@ -154,16 +148,16 @@ void CLogicShapeComponent_ReadLogicShapeFromFile(UnkLogicShapeComponent_ovb0037*
         fn_7100d45fc4(reader, self);
         {
             UnkLogicShapePtr_ovb0037 shape = fn_7100d46440(reader, file);
-            UnkLogicShape_ovb0037* p = shape.ptr;
+            UnkShape_ee29a0* p = shape.ptr;
             shape.ptr = nullptr;
-            UnkLogicShape_ovb0037* old = self->shape;
+            UnkShape_ee29a0* old = self->shape;
             self->shape = p;
             if (old)
                 old->vf_0x10();
         }
-        if (self->shape->vf_0x18() == 0x10) {
-            UnkLogicShape_ovb0037* s = self->shape;
-            auto* k = s->vf_0x18() == 0x10 ? static_cast<UnkLogicShapeKind10_ovb0037*>(s) : nullptr;
+        if (self->shape->Kind() == 0x10) {
+            UnkShape_ee29a0* s = self->shape;
+            auto* k = s->Kind() == 0x10 ? static_cast<UnkLogicShapeKind10_ovb0037*>(s) : nullptr;
             k->field_0x98 = true;
         }
         fn_7100d45fd4(reader);

@@ -10,6 +10,7 @@
 #include "base/reflection/UnkReflValue.h"
 #include "game/UnkAIComponent.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkHitSegment2D.h"
 #include "game/UnkHitVec_l64b884.h"
 #include "game/UnkTU2510.h"
 #include "game/UnkTU365.h"
@@ -99,21 +100,6 @@ struct UnkSegmentHitQuery_l381e60 {
     ~UnkSegmentHitQuery_l381e60() { vtable = g_unk_7101a20ed8 + 2; }
 };
 static_assert(__builtin_offsetof(UnkSegmentHitQuery_l381e60, field_0x68) == 0x68, "layout");
-
-struct UnkHitSegment_l381e60 {
-    CVector2D start;
-    CVector2D end;
-    CVector2D delta;
-
-    UnkHitSegment_l381e60(const CVector2D& s, const CVector2D& e) {
-        start.x = s.x;
-        start.y = s.y;
-        end.x = e.x;
-        end.y = e.y;
-        delta.x = e.x - s.x;
-        delta.y = e.y - s.y;
-    }
-};
 
 // ---- the navigation request ----
 
@@ -239,7 +225,7 @@ void fn_7100381e60(UnkGoToWallFrontPathAction_l381e60* self) {
     CVector2D facing = {m.m[2], m.m[6]};
     CVector2D reach = {facing.x * 1000.0f, facing.y * 1000.0f};
     CVector2D end = {last_x + reach.x, last_y + reach.y};
-    UnkHitSegment_l381e60 segment(start, end);
+    UnkHitSegment2D segment(start, end);
     UnkSegmentHitQuery_l381e60 query(from);
     UnkTree* tree = static_cast<UnkTree*>(g_unk_7101d47310->field_0x608->field_0x820);
     if (fn_7100d5c518(tree, 1, reinterpret_cast<const UnkBox*>(&segment), &query, 2) && self->actor &&

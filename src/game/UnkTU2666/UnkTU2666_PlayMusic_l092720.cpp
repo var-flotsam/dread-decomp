@@ -11,6 +11,7 @@
 #include "base/snd/CSoundSystem.h"
 #include "game/CBossAIComponent.h"
 #include "game/UnkPlayingHandle_ovb0074.h"
+#include "game/UnkRumbleStrId_ovb0083.h"
 #include "game/UnkTU23.h"
 #include "game/UnkTU2677.h"
 #include "game/sound/CMusicManager.h"
@@ -41,25 +42,11 @@ struct UnkStreamPath_l092720 {
     void operator=(const CFilePathStrId& other) { *reinterpret_cast<CFilePathStrId*>(this) = other; }
 };
 
-// A string id copied from another (retained) and released in two steps.
-struct UnkStreamName_l092720 {
-    base::global::StringPoolEntry* data;
-
-    explicit UnkStreamName_l092720(const CStrId& id) : data(id.data) {
-        if (&g_string_pool->empty != data)
-            ++data->ref_count;
-    }
-    ~UnkStreamName_l092720() {
-        using base::UnkStrIdMember;
-        reinterpret_cast<UnkStrIdMember*>(this)->~UnkStrIdMember();
-    }
-};
-
 // What the sound system plays (the shape of UnkSoundDesc_ovb0074).
 struct UnkMusicDesc_l092720 {
     s32 group;
     UnkStreamPath_l092720 path;  // 0x8
-    UnkStreamName_l092720 name;  // 0x10
+    UnkRumbleStrId_ovb0083<g_string_pool> name;  // 0x10
     s32 direction;               // 0x18
     s32 field_0x1c;
     s32 field_0x20;
@@ -71,7 +58,7 @@ struct UnkMusicDesc_l092720 {
     f32 field_0x38;
 
     UnkMusicDesc_l092720()
-        : group(0), path(base::global::CStrId::Empty()), name(base::global::CStrId::Empty()),
+        : group(0), path(base::global::CStrId::Empty()), name(base::global::CStrId::Empty().data),
           direction(1), field_0x1c(0), field_0x20(-1), variant(0), volume(1.0f), field_0x30(0.0f),
           field_0x34(0.0f), field_0x38(-1.0f) {}
 };

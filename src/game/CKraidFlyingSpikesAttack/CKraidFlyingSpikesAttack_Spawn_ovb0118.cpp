@@ -6,10 +6,12 @@
 // through the actordef factory and hands it to fn_71005f535c.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
+#include "base/global/StringPool.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/CKraidAIComponent.h"
 #include "game/CKraidAttack.h"
+#include "game/UnkKraidAttackNode.h"
 #include "game/UnkTU2729.h"
 #include "game/UnkTU344.h"
 #include "types.h"
@@ -26,29 +28,15 @@ extern CStrId g_unk_71726f2e90 __attribute__((visibility("hidden")));
 extern CStrId g_unk_71726f2e98 __attribute__((visibility("hidden")));
 extern CStrId g_unk_71726f2ea0 __attribute__((visibility("hidden")));
 
-struct UnkKraidName_ovb0118 {
-    u8 unk_0x0[0x10];
-    char text[0x34];
-    u32 use_count;  // 0x44
-};
-
 struct alignas(8) UnkKraidDefType_ovb0118 {
     u32 id;
-};
-
-// Entries of the Kraid AI component's attacker list.
-struct UnkKraidAttackNode_ovb0118 {
-    u8 unk_0x0[0x8];
-    void* attack;  // 0x8
-    u8 unk_0x10[0x8];
-    UnkKraidAttackNode_ovb0118* next;  // 0x18
 };
 
 struct UnkKraidAI_ovb0118 : ReflectedObject {
     u8 unk_0x8[0x1168];
     s32 attack_count;  // 0x1170
     u8 unk_0x1174[0x4];
-    UnkKraidAttackNode_ovb0118* attacks;  // 0x1178
+    UnkKraidAttackNode* attacks;  // 0x1178
     u8 unk_0x1180[0x13840];
     bool busy;  // 0x149c0
     u8 unk_0x149c1[0x23f];
@@ -75,12 +63,12 @@ void fn_71005f535c(UnkKraidSpikesAttack_ovb0118* self, ReflectedObject* spike);
     do {                                                                                          \
         UnkActorDefFactory* factory = g_unk_71726a0220;                                           \
         u32 type_id = g_unk_7172a0ba48;                                                           \
-        UnkKraidName_ovb0118* name = reinterpret_cast<UnkKraidName_ovb0118*>((ID).data);          \
-        ++name->use_count;                                                                        \
+        base::global::StringPoolEntry* name = (ID).data;                                          \
+        ++name->reads;                                                                            \
         (TYPE).id = type_id;                                                                      \
         spike = reinterpret_cast<ReflectedObject*>(fn_710119438c(                                 \
-            factory, name->text, &(ID), reinterpret_cast<const UnkPowerUpLifeType_b52&>(TYPE),    \
-            nullptr));                                                                            \
+            factory, reinterpret_cast<const char*>(&name->string), &(ID),                         \
+            reinterpret_cast<const UnkPowerUpLifeType_b52&>(TYPE), nullptr));                     \
     } while (0)
 
 void fn_71005f5250(UnkKraidSpikesAttack_ovb0118* self) {
@@ -118,7 +106,7 @@ bool fn_71005f513c(UnkKraidSpikesAttack_ovb0118* self, void* a, void* b) {
     // The two attacks the component owns itself.
     void* second = ai->other_attacks[1];
     void* first = ai->other_attacks[0];
-    for (UnkKraidAttackNode_ovb0118* node = ai->attacks; node; node = node->next) {
+    for (UnkKraidAttackNode* node = ai->attacks; node; node = node->next) {
         if (node->attack == first || node->attack == second)
             return true;
         if (node->attack == self)

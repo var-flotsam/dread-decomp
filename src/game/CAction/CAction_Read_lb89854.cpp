@@ -5,6 +5,7 @@
 #include "base/animation/CAnimationResource.h"
 #include "base/animation/CBlendSpace1D.h"
 #include "base/animation/CBlendSpaceResource.h"
+#include "base/core/AssetID.h"
 #include "base/core/CAsset.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CRntFile.h"
@@ -46,12 +47,6 @@ void fn_710006b6e4(UnkTrackArray* self, CRntFile* file);
 void fn_7100068f5c(UnkTimelineEvents* self, CRntFile* file);
 char* fn_7100c7aaec(char* p0);  // A curve's constructor.
 void fn_7100c7ab58(UnkRecord_lc7ab58* self, CRntFile* file);
-
-// The ids a resource is looked up by: its category and its path (counted copies).
-struct UnkResourceIds_lb89854 {
-    CStrId category;
-    CFilePathStrId path;
-};
 
 // A named track, built and read out of line.
 struct UnkNamedTrack_lb89854 {
@@ -159,8 +154,8 @@ static inline const CClass* AsClass(const ReflectedObject* type) {
                : nullptr;
 }
 
-static inline UnkAssetResRef FindResource(UnkRegistry_7100d92158* registry, const UnkResourceIds_lb89854& ids) {
-    return MakeResourceFromRegistryFactory(registry, reinterpret_cast<const base::core::AssetID*>(&ids), true, nullptr);
+static inline UnkAssetResRef FindResource(UnkRegistry_7100d92158* registry, const base::core::AssetID& ids) {
+    return MakeResourceFromRegistryFactory(registry, &ids, true, nullptr);
 }
 
 // The resource if it is an asset (base::core::CAsset), else none.
@@ -211,7 +206,7 @@ void fn_7100b89854(UnkActionDef_lb89854* self, const CStrId* name, const u64* id
         fn_7100b89f84(file, &path);
         self->asset = AsAsset(
             FindResource(g_unk_7101d4bbc0,
-                         UnkResourceIds_lb89854{*reinterpret_cast<const CStrId*>(g_unk_7101d4b418), path}));
+                         base::core::AssetID(*reinterpret_cast<const CStrId*>(g_unk_7101d4b418), path)));
     }
     fn_7100b8948c(reinterpret_cast<UnkKey12Array*>(self->keys), file);
 

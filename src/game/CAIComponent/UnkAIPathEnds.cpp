@@ -5,18 +5,12 @@
 // leg its third.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/UnkSegment2D.h"
+#include "base/spatial/UnkPolygon2D.h"
 #include "game/UnkTU2702.h"
-
-using base::math::CVector2D;
-
-struct UnkAIPathPoint {
-    CVector2D pos;
-    f32 field_0x8;
-};
 
 struct UnkAIPath_010fc31c {
     u8 pad_0x0[0x68];
-    UnkAIPathPoint* points;
+    UnkPolygonVertex* points;
     u32 count;  // 0x70
     u8 pad_0x74[0x20];
     u8 loop;  // 0x94, a byte flag
@@ -31,8 +25,8 @@ bool CAIComponent_GetPathFirstLegStartX(UnkAIPath_010fc31c* self, u32* out) {
     u32 n = self->count;
     if (n == IsOpen(self, n))
         return false;
-    const UnkAIPathPoint* a = self->points;
-    const UnkAIPathPoint* b = n != 1 ? a + 1 : a;
+    const UnkPolygonVertex* a = self->points;
+    const UnkPolygonVertex* b = n != 1 ? a + 1 : a;
     UnkSegment2D seg(a->pos, b->pos);
     *out = *reinterpret_cast<const u32*>(&seg);
     return true;
@@ -46,8 +40,8 @@ bool fn_71010fc284(UnkAIPath_010fc31c* self, u32* out) {
     u32 legs = n - open;
     if (legs == 0)
         return false;
-    const UnkAIPathPoint* points = self->points;
-    const UnkAIPathPoint* end = open ? &points[legs] : points;
+    const UnkPolygonVertex* points = self->points;
+    const UnkPolygonVertex* end = open ? &points[legs] : points;
     UnkSegment2D seg(points[legs - 1].pos, end->pos);
     *out = *reinterpret_cast<const u32*>(&seg.end);
     return true;

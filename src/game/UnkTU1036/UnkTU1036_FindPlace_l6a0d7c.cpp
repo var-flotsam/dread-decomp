@@ -12,6 +12,7 @@
 #include "game/CEnemyMovement.h"
 #include "game/UnkActor.h"
 #include "game/UnkManager_71726af468.h"
+#include "game/UnkPlanarPoint.h"
 #include "game/UnkTU109.h"
 #include "game/UnkTU1122.h"
 #include "game/UnkTU55.h"
@@ -93,11 +94,6 @@ static inline Vector3 Position(const UnkActor* actor) {
     return Vector3(actor->field_0x44, actor->field_0x54, actor->field_0x64);
 }
 
-// A position without its height.
-struct UnkFlat_l6a0d7c : CVector2D {
-    explicit UnkFlat_l6a0d7c(const Vector3& v) { fn_710007b430(this, reinterpret_cast<const CVector3D*>(&v)); }
-};
-
 static inline void MoveTo(CVector2D& point, const Vector3& v) {
     fn_710007b444(&point, reinterpret_cast<const UnkVec3*>(&v));
 }
@@ -160,16 +156,16 @@ bool fn_71006a0d7c(void*, UnkActor* actor, Vector3* out) {
     UnkClosestFn_l6a0d7c find_closest = reinterpret_cast<UnkClosestFn_l6a0d7c>(fn_710035f500);
     bool found_a = false;
     if (right.count != 0) {
-        MoveTo(a, find_closest(path, FirstOutline(right), UnkFlat_l6a0d7c(Position(target)), UnkVisitor_l6a0d7c(actor)));
-        if (IsWithinOne(UnkFlat_l6a0d7c(Position(target)), a))
+        MoveTo(a, find_closest(path, FirstOutline(right), UnkPlanarPoint(Position(target)), UnkVisitor_l6a0d7c(actor)));
+        if (IsWithinOne(UnkPlanarPoint(Position(target)), a))
             MoveTo(a, Position(actor));
         else
             found_a = true;
     }
     bool found_b = false;
     if (left.count != 0) {
-        MoveTo(b, find_closest(path, FirstOutline(left), UnkFlat_l6a0d7c(Position(target)), UnkVisitor_l6a0d7c(actor)));
-        if (IsWithinOne(UnkFlat_l6a0d7c(Position(target)), b))
+        MoveTo(b, find_closest(path, FirstOutline(left), UnkPlanarPoint(Position(target)), UnkVisitor_l6a0d7c(actor)));
+        if (IsWithinOne(UnkPlanarPoint(Position(target)), b))
             MoveTo(b, Position(actor));
         else
             found_b = true;
@@ -177,8 +173,8 @@ bool fn_71006a0d7c(void*, UnkActor* actor, Vector3* out) {
 
     bool found = true;
     if (found_a && found_b) {
-        f32 distance_a = LengthSq(a - UnkFlat_l6a0d7c(Position(target)));
-        f32 distance_b = LengthSq(b - UnkFlat_l6a0d7c(Position(target)));
+        f32 distance_a = LengthSq(a - UnkPlanarPoint(Position(target)));
+        f32 distance_b = LengthSq(b - UnkPlanarPoint(Position(target)));
         if (distance_a < distance_b)
             pos = Vector3(a.x, a.y, 0.0f);
         else

@@ -9,6 +9,7 @@
 #include "game/UnkBvhBox.h"
 #include "game/UnkCollisionRecord.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkShapeTestResult.h"
 #include "game/UnkTU2509.h"
 #include "game/UnkTU2553.h"
 #include "game/UnkTU365.h"
@@ -44,14 +45,8 @@ static inline bool Overlaps(const UnkBvhBox& a, const UnkBvhBox& b) {
     return (bottom <= a.maxY) & ((top >= a.minY) & (left <= a.maxX));
 }
 
-// The two answers of a shape test, as the bits of its result.
-struct UnkTriggerHit_la48994 {
-    bool hit : 1;
-    bool stop : 1;
-};
-
 static inline bool IsHit(const UnkColliderResult& result) {
-    return reinterpret_cast<const UnkTriggerHit_la48994&>(result).hit;
+    return reinterpret_cast<const UnkShapeTestResult&>(result).hit;
 }
 
 // A shape with its bounding box, brought up to date (vf_0x98) when it is stale.

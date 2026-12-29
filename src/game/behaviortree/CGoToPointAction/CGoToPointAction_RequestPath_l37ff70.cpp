@@ -12,10 +12,11 @@
 #include "game/UnkActor.h"
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkNavCallback.h"
-#include "game/UnkNavMeshHit.h"
 #include "game/UnkNavMeshHits.h"
 #include "game/UnkNavMeshManager.h"
 #include "game/UnkPath442.h"
+#include "game/UnkPointTarget.h"
+#include "game/UnkStoredReflValue.h"
 #include "game/UnkTU2568.h"
 #include "game/UnkTU356.h"
 #include "game/UnkTU357.h"
@@ -30,7 +31,6 @@ using base::math::Vector3;
 using base::reflection::CType;
 using base::reflection::UnkReflValue;
 
-extern void* g_unk_7101a25b60[];
 void fn_7100380a1c(void* self);
 
 // A 2D point that is copied by components.
@@ -166,14 +166,6 @@ struct UnkGoToNavHits_l37ff70 {
     ~UnkGoToNavHits_l37ff70() { hits.Clear(); }
 };
 
-// A point target (CAIGotoPointNavigationState::SPointTarget's layout).
-struct UnkGoToPointTarget_l37ff70 {
-    void** vtable;
-    Vector3 point;
-
-    explicit UnkGoToPointTarget_l37ff70(const Vector3& p) : vtable(g_unk_7101a25b60 + 2), point(p) {}
-};
-
 // A request's option: a value and whether it was given.
 template <class T>
 struct UnkGoToOption_l37ff70 {
@@ -189,27 +181,6 @@ struct UnkGoToDirection_l37ff70 {
     f32 z;
 
     void Clear() { x = y = z = 0.0f; }
-};
-
-struct UnkGoToTargetValue_l37ff70 : UnkReflValue {
-    UnkGoToTargetValue_l37ff70() {
-        data = nullptr;
-        type = nullptr;
-        alloc_flags = 2;
-        by_reference = 1;
-    }
-
-    // Stores the object as the value: in place when the value already holds a compatible type.
-    void Store(const CType* new_type, const void* object) {
-        const CType* current = type;
-        if (current && by_reference == 0 &&
-            (current == new_type ? new_type->m_copyAssign != nullptr : fn_710009d52c(new_type, current))) {
-            fn_71000a1cc8(this, new_type, object);
-        } else {
-            fn_71000a1c60(this);
-            fn_71000a18d4(this, new_type, object, false);
-        }
-    }
 };
 
 struct UnkGoToRequestBase_l37ff70 {
@@ -249,7 +220,7 @@ struct UnkGoToRequest_l37ff70 : UnkGoToRequestBase_l37ff70 {
     bool has_path;                    // 0x68
     bool field_0x69;
     bool has_field_0x69;
-    UnkGoToOption_l37ff70<UnkGoToTargetValue_l37ff70> target;  // 0x70
+    UnkGoToOption_l37ff70<UnkStoredReflValue> target;  // 0x70
 
     UnkGoToRequest_l37ff70()
         : UnkGoToRequestBase_l37ff70(g_unk_7101a25b38 + 2), has_radius(false), has_field_0x3d(false),
@@ -422,7 +393,7 @@ void fn_710037ff70(UnkGoToPointAction_l37ff70* self) {
         UnkGoToRequest_l37ff70 request;
         self->on_arrival.context = self;
         self->on_arrival.function = fn_7100380a1c;
-        UnkGoToPointTarget_l37ff70 target(self->target);
+        UnkPointTarget target(self->target);
         request.target.set = true;
         request.target.value.Store(fn_7100701c54(), &target);
         request.SetCallback(self->on_arrival);

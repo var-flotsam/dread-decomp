@@ -1,6 +1,7 @@
 // behaviortree::CXParasiteTransformAction's unit (tools/tu_map.py, unit 1097): fn_71006e3fd8 resolves the
 // action's target name (+0x30) and looks the entity up in the game manager by its hash.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "base/UnkTunableLine.h"
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkClassGetters.h"
@@ -10,7 +11,6 @@
 #include "game/behaviortree/CBehavior.h"
 #include "types.h"
 
-using base::global::CRntString;
 using base::global::CStrId;
 using base::reflection::ReflectedObject;
 
@@ -18,28 +18,6 @@ using base::reflection::ReflectedObject;
 struct UnkStruct_0x68;
 // As src/game/CCharClassDissolveFanMudEvent/CCharClassDissolveFanMudEvent_Execute_A6_b63.cpp declares them.
 struct UnkWeakTarget;
-
-// A string with 0x100 bytes of inline storage (0x148 bytes), as in
-// src/game/behaviortree/CStringEqualsCondition/CStringEqualsCondition_Check_A2_b72.cpp.
-struct UnkInlineString_ovb0130 {
-    u8 str[0x30];
-    char* storage_vtable;  // +0x30
-    u8 buffer[0x100];
-    u64 field_0x138;
-    u32 field_0x140;
-
-    CRntString* Str() { return reinterpret_cast<CRntString*>(str); }
-    UnkInlineString_ovb0130() {
-        CRntString_InitWithAllocator(Str(), reinterpret_cast<base::IAllocator*>(&storage_vtable));
-        storage_vtable = reinterpret_cast<char*>(g_inline_string_256_allocator_vtable + 2);
-        field_0x138 = 0;
-        field_0x140 = 0;
-    }
-    ~UnkInlineString_ovb0130() {
-        CRntString_Clear(Str());
-        CRntString_Destroy(Str());
-    }
-};
 
 // Declared with a void result in
 // src/game/behaviortree/CStringEqualsCondition/CStringEqualsCondition_Check_A2_b72.cpp; here its result
@@ -72,7 +50,7 @@ void fn_71006e3fd8(UnkXParasiteTransform_ovb0130* self) {
         return;
     u64 key;
     alignas(8) u32 flags;
-    UnkInlineString_ovb0130 str;
+    UnkTunableLine str;
     if (self->target.data != &g_string_pool->empty &&
         reinterpret_cast<UnkResolveFn_ovb0130>(CBehavior_ReadStringProperty)(
             reinterpret_cast<UnkStringEqualsCondition_A2_b72*>(self), &self->target,

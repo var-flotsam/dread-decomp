@@ -5,6 +5,7 @@
 #include "base/math/Matrix44.h"
 #include "base/math/Vector3.h"
 #include "game/CModelUpdaterComponent.h"
+#include "game/UnkAttachInfo.h"
 #include "game/UnkTU1382.h"
 #include "game/UnkTU290.h"
 #include "game/UnkTU54.h"
@@ -13,13 +14,6 @@
 #include "types.h"
 
 using base::global::StringPoolEntry;
-
-struct UnkFollowInfo_l8e99ac {
-    u8 pad_0x0[0x4];
-    s32 kind;  // 0x4
-    u8 pad_0x8[0x8];
-    StringPoolEntry* frame;  // 0x10: a string id
-};
 
 struct UnkFollowActor_l8e99ac {
     u8 pad_0x0[0x38];
@@ -36,7 +30,7 @@ struct UnkFollowTarget_l8e99ac {
 
 struct UnkFollow_l8e99ac {
     u8 pad_0x0[0x8];
-    UnkFollowInfo_l8e99ac* info;    // 0x8
+    UnkAttachInfo* info;            // 0x8
     UnkFollowActor_l8e99ac* actor;  // 0x10
     u8 pad_0x18[0x4];
     base::math::Vector3 offset;  // 0x1c

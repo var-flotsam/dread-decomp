@@ -3,6 +3,7 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CStrId.h"
+#include "base/snd/SoundSlot.h"
 #include "game/UnkTU2523.h"
 #include "game/sound/UnkSoundDesc.h"
 #include "base/snd/SoundHandle.h"
@@ -11,16 +12,9 @@
 using base::global::CFilePathStrId;
 using base::global::CStrId;
 
-
-// The handle's view of the reference block.
-struct UnkSoundRefView_l9cd654 {
-    void* sound;
-    s64 serial;
-};
-
 static inline bool Playing(const base::snd::SoundHandle& handle) {
-    const UnkSoundRefView_l9cd654* ref = reinterpret_cast<const UnkSoundRefView_l9cd654*>(handle.ref);
-    return ref && ref->serial == handle.serial && handle.serial != -1 && ref->sound;
+    const base::snd::SoundSlot* ref = handle.ref;
+    return ref && ref->serial == handle.serial && handle.serial != -1 && ref->object;
 }
 
 struct UnkPickableComponent_l9cd654 {

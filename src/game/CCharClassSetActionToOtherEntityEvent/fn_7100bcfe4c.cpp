@@ -3,6 +3,7 @@
 #include "base/global/CStrId.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "base/reflection/UnkReflStatics.h"
+#include "game/AnimTime.h"
 #include "game/CAttackComponent.h"
 #include "game/UnkGameManager.h"
 #include "types.h"
@@ -19,11 +20,6 @@ struct UnkOtherActionActor {
     void* animation;  // 0x220
     u8 pad_0x228[0x30];
     UnkActionTimeline* attack;  // 0x258
-};
-
-struct UnkActionValue_b0265 {
-    u64 field_0x0;
-    f32 value;
 };
 
 struct UnkOtherEntityRef {
@@ -78,8 +74,9 @@ void CCharClassSetActionToOtherEntityEvent_ApplyActionToEntityWithProbability(Un
         base::reflection::UnkReflTypeIdArg mode;
         mode.id = flag;
         f32 v = (f32)self->value;
-        UnkActionValue_b0265 value;
-        value.field_0x0 = 0;
+        AnimTimeRef value;
+        value.origin = kAnimTimeAbsolute;
+        value.unit = kAnimTimeFrames;
         value.value = v;
         base::reflection::UnkReflTypeIdArg mask;
         mask.id = base::global::timeline::AllLayers().bits;

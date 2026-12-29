@@ -6,52 +6,16 @@
 #include "game/UnkAssignedSlot.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkHitRef_l59aec4.h"
+#include "game/UnkHitSegment2D.h"
 #include "game/UnkHitVec_l59aec4.h"
 #include "game/UnkHit_l59aec4.h"
+#include "game/UnkNearestHitQuery.h"
 #include "game/UnkTU2510.h"
-#include "game/UnkTU365.h"
 #include "game/UnkXformNode.h"
 #include "types.h"
 
 using base::math::CVector2D;
 using base::math::CVector3D;
-
-// The segment query's callback object: the closest hit so far and the segment's origin. The
-// vtables (reached through the GOT) are the callback's and its base's.
-struct UnkSegmentQuery_l59aec4 {
-    void** vtable;
-    UnkHit_l59aec4 hit;
-    bool field_0x50;
-    u32 field_0x54;
-    CVector3D origin;
-    u64 field_0x68;
-
-    explicit UnkSegmentQuery_l59aec4(const CVector3D& o) {
-        vtable = g_unk_7101a20fa8 + 2;
-        field_0x50 = false;
-        origin.x = o.x;
-        origin.y = o.y;
-        origin.z = o.z;
-        field_0x68 = 0;
-    }
-    ~UnkSegmentQuery_l59aec4() { vtable = g_unk_7101a20ed8 + 2; }
-};
-
-// The segment fn_7100d5c518 tests: its two ends and the vector between them.
-struct UnkSegment_l59aec4 {
-    CVector2D start;
-    CVector2D end;
-    CVector2D delta;
-
-    UnkSegment_l59aec4(const CVector2D& s, const CVector2D& e) {
-        start.x = s.x;
-        start.y = s.y;
-        end.x = e.x;
-        end.y = e.y;
-        delta.x = e.x - s.x;
-        delta.y = e.y - s.y;
-    }
-};
 
 struct UnkGooplotCollision_l59aec4 {
     u8 pad_0x0[0x3c8];
@@ -81,9 +45,9 @@ bool fn_710059aec4(UnkGooplotAI_l59aec4* self, UnkHit_l59aec4* out_hit) {
     const CVector2D step{length * down.x, length * down.y};
     base::math::Vector3 pos = owner->xform.GetTranslation();
     UnkTree* tree = static_cast<UnkTree*>(g_unk_7101d47310->field_0x608->field_0x820);
-    UnkSegment_l59aec4 segment(CVector2D{pos.x, pos.y}, CVector2D{pos.x + step.x, pos.y + step.y});
+    UnkHitSegment2D segment(CVector2D{pos.x, pos.y}, CVector2D{pos.x + step.x, pos.y + step.y});
     u32 mask = owner->collision->mask;
-    UnkSegmentQuery_l59aec4 query(CVector3D{pos.x, pos.y, pos.z});
+    UnkNearestHitQuery<UnkHit_l59aec4> query(CVector3D{pos.x, pos.y, pos.z});
     if (!fn_7100d5c518(tree, mask, reinterpret_cast<const UnkBox*>(&segment), &query, 2))
         return false;
     *out_hit = query.hit;

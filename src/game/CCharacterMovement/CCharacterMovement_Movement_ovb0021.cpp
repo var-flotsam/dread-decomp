@@ -19,6 +19,8 @@
 #include "game/UnkActor.h"
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkAssignedSlot.h"
+#include "game/UnkBallHitRef_l5cf2e8.h"
+#include "game/UnkBox3.h"
 #include "game/UnkCollisionRecord.h"
 #include "game/UnkGameManagerIdTable.h"
 #include "game/UnkNavMeshCell.h"
@@ -94,16 +96,9 @@ struct UnkMovementEntry_ovb0021 {
     base::global::CStrId name;  // 0x20
 };
 
-struct UnkMovementOwner_ovb0021 {
-    u8 unk_0x0[0x220];
-    UnkAnimationComponent* animation;  // 0x220
-    u8 unk_0x228[0x78];
-    UnkCollisionContainer* collision;  // 0x2a0
-};
-
 struct UnkCharacterMovement_ovb0021 {
     u8 unk_0x0[0x30];
-    UnkMovementOwner_ovb0021* owner;  // 0x30
+    UnkActor* owner;  // 0x30
     u8 unk_0x38[0x380];
     UnkMovementEntry_ovb0021* field_0x3b8;
     UnkMovementEntry_ovb0021* field_0x3c0;
@@ -416,23 +411,10 @@ struct UnkMovementComponent_c4;
 struct UnkHeightOut_c4;
 void fn_71010d1ca4(UnkMovementComponent_c4* self, UnkHeightOut_c4* out);
 
-// A counted reference released through the object's virtual 0x10.
-struct UnkProbeRef_ovb0021 {
-    UnkRefObject* ptr;
-
-    UnkProbeRef_ovb0021() : ptr(nullptr) {}
-    ~UnkProbeRef_ovb0021() {
-        if (UnkRefObject* p = ptr) {
-            if (--p->ref_count == 0)
-                p->vf_0x10();
-        }
-    }
-};
-
 // The collision hit fn_7100977e50 fills in (0x48 bytes, UnkCollisionHit of src/game/CCharacterMovement.cpp).
 struct UnkProbeHit_ovb0021 {
-    UnkProbeRef_ovb0021 object;
-    UnkProbeRef_ovb0021 field_0x8;
+    UnkBallHitRef_l5cf2e8 object;
+    UnkBallHitRef_l5cf2e8 field_0x8;
     s32 id;
     f32 values[12];
 
@@ -636,19 +618,13 @@ void fn_7100977974(UnkCharacterMovementHit_ovb0021* self, UnkMoveHitList_ovb0021
 // ----
 struct UnkProbeResult;
 
-struct UnkMoveBounds_ovb0021 {
-    CVector3D min;
-    CVector3D max;
-};
-
 // The shape at +0x158 of the movement object: its vf_0x28 gives the bounding box of its +0x8.
 struct UnkMoveShape_ovb0021 {
     void** vtable;
     u8 field_0x8[1];
 
-    UnkMoveBounds_ovb0021 GetBounds() {
-        return reinterpret_cast<UnkMoveBounds_ovb0021 (*)(UnkMoveShape_ovb0021*, void*)>(vtable[0x28 / 8])(this,
-                                                                                                         field_0x8);
+    UnkBox3 GetBounds() {
+        return reinterpret_cast<UnkBox3 (*)(UnkMoveShape_ovb0021*, void*)>(vtable[0x28 / 8])(this, field_0x8);
     }
 };
 
@@ -714,7 +690,7 @@ void CCharacterMovement_SetOwnerPositionDroppedToGround(char* self_, const void*
     self->vf_0x288();
     if (UnkMoveBody_ovb0021* body = self->vf_0x2a8()) {
         if (UnkMoveShape_ovb0021* shape = body->shape) {
-            UnkMoveBounds_ovb0021 bounds = shape->GetBounds();
+            UnkBox3 bounds = shape->GetBounds();
             if (falls) {
                 f32 bottom = bounds.min.y;
                 if (!fn_71010d0e38(reinterpret_cast<UnkMovement_71010d0e38*>(self)) &&

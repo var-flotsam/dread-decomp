@@ -3,17 +3,17 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntFile.h"
 #include "base/global/CStrId.h"
+#include "base/global/UnkOneStepStrId.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "base/reflection/UnkReflTypedPtr.h"
 #include "game/CActorComponent.h"
 #include "game/CSpawnPointComponent.h"
 #include "game/UnkTU56.h"
 #include "game/UnkTU85.h"
+#include "game/UnkTypedValue.h"
 #include "types.h"
 
 using base::global::CRntFile;
-using base::global::StringPool;
-using base::global::StrIdBase;
 using base::reflection::CType;
 using base::reflection::UnkReflTypedPtr;
 
@@ -47,11 +47,6 @@ struct UnkSpawnPointObject_l12812c {
     virtual UnkSpawnPointClass_l12812c* GetClass();
 };
 
-struct UnkSpawnPointValue_l12812c {
-    const CType* type;
-    void* value;
-};
-
 // Sets the field named by `key` from the value `in` points at, of the type `Type` gives.
 template <const CType* (*Type)()>
 static inline void Set(UnkSpawnPointObject_l12812c* obj, u64 key, void* in) {
@@ -59,28 +54,11 @@ static inline void Set(UnkSpawnPointObject_l12812c* obj, u64 key, void* in) {
     UnkReflTypedPtr typed;
     typed.type = reinterpret_cast<char*>(obj->GetClass());
     typed.ptr = obj;
-    UnkSpawnPointValue_l12812c value = {Type(), in};
+    UnkTypedValue value = {Type(), in};
     if (UnkSpawnPointField_l12812c* field = cls->FindField(key))
         SetReflectedFieldValue(reinterpret_cast<UnkReflField*>(field), reinterpret_cast<const UnkReflFieldObject*>(&typed),
                       reinterpret_cast<UnkReflValueArg*>(&value));
 }
-
-// A string id as this loader builds it for a field: its destructor decrements and tests the count in one
-// step.
-struct UnkFieldId_l12812c : StrIdBase {
-    using StrIdBase::StrIdBase;
-    ~UnkFieldId_l12812c() {
-        if (StringPool* pool = g_string_pool) {
-            if (data && data != &pool->empty) {
-                if (--data->ref_count == 0) {
-                    StringPool_Release(pool, data);
-                    pool = g_string_pool;
-                }
-            }
-            data = &pool->empty;
-        }
-    }
-};
 
 static inline bool HasMore(CRntFile* file) { return file->position < file->size; }
 
@@ -103,22 +81,22 @@ void fn_710112812c(CSpawnPointComponent* component, CRntFile* file) {
 
     {
         u64 key = StringCrc64("sCharClass", 10);
-        UnkFieldId_l12812c id(charClass, true);
+        UnkOneStepStrId id(charClass, true);
         Set<base::reflection::ValueType<base::global::CStrId>>(self, key, &id);
     }
     {
         u64 key = StringCrc64("sOnBeforeGenerate", 17);
-        UnkFieldId_l12812c id(onBeforeGenerate, true);
+        UnkOneStepStrId id(onBeforeGenerate, true);
         Set<base::reflection::ValueType<base::global::CStrId>>(self, key, &id);
     }
     {
         u64 key = StringCrc64("sOnEntityGenerated", 18);
-        UnkFieldId_l12812c id(onEntityGenerated, true);
+        UnkOneStepStrId id(onEntityGenerated, true);
         Set<base::reflection::ValueType<base::global::CStrId>>(self, key, &id);
     }
     {
         u64 key = StringCrc64("sStartAnimation", 15);
-        UnkFieldId_l12812c id(startAnimation, true);
+        UnkOneStepStrId id(startAnimation, true);
         Set<base::reflection::ValueType<base::global::CStrId>>(self, key, &id);
     }
     {
@@ -145,14 +123,14 @@ void fn_710112812c(CSpawnPointComponent* component, CRntFile* file) {
         const char* sceneShapeId;
         CRntFile_ReadCString(file, &sceneShapeId);
         u64 key = StringCrc64("sSceneShapeId", 13);
-        UnkFieldId_l12812c id(sceneShapeId, true);
+        UnkOneStepStrId id(sceneShapeId, true);
         Set<base::reflection::ValueType<base::global::CStrId>>(self, key, &id);
     }
     if (HasMore(file)) {
         const char* collisionSceneShapeId;
         CRntFile_ReadCString(file, &collisionSceneShapeId);
         u64 key = StringCrc64("sCollisionSceneShapeId", 22);
-        UnkFieldId_l12812c id(collisionSceneShapeId, true);
+        UnkOneStepStrId id(collisionSceneShapeId, true);
         Set<base::reflection::ValueType<base::global::CStrId>>(self, key, &id);
     }
     if (HasMore(file)) {
@@ -169,7 +147,7 @@ void fn_710112812c(CSpawnPointComponent* component, CRntFile* file) {
         const char* navigableShape;
         CRntFile_ReadCString(file, &navigableShape);
         u64 key = StringCrc64("sNavigableShape", 15);
-        UnkFieldId_l12812c id(navigableShape, true);
+        UnkOneStepStrId id(navigableShape, true);
         Set<base::reflection::ValueType<base::global::CStrId>>(self, key, &id);
     }
 }

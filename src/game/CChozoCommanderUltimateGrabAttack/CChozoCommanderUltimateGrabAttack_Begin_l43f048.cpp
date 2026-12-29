@@ -15,6 +15,7 @@
 #include "game/CEnemyMovement.h"
 #include "game/CGrabComponent.h"
 #include "game/UnkEffectParams_b0117.h"
+#include "game/UnkEntryMovement.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTU2553.h"
 #include "game/UnkTU54.h"
@@ -131,16 +132,6 @@ struct UnkGrabAnimationLink_l43f048 {
     }
 };
 
-// What the actor's +0x1f8 component is asked for and given back.
-struct UnkGrabTracker_l43f048 {
-    void** vtable;
-
-    void* vf_0x2a8() { return reinterpret_cast<void* (*)(UnkGrabTracker_l43f048*)>(vtable[0x2a8 / 8])(this); }
-    void vf_0x2b0(void* entry) {
-        reinterpret_cast<void (*)(UnkGrabTracker_l43f048*, void*)>(vtable[0x2b0 / 8])(this, entry);
-    }
-};
-
 struct UnkGrabPlayerPart_l43f048 {
     void** vtable;
 
@@ -160,8 +151,8 @@ struct UnkGrabActor_l43f048 {
     u8 pad_0x8[0x30];
     Transform xform;  // 0x38
     u8 pad_0x94[0x1f0 - 0x94];
-    ReflectedObject* movement;        // 0x1f0
-    UnkGrabTracker_l43f048* tracker;  // 0x1f8
+    ReflectedObject* movement;  // 0x1f0
+    UnkEntryMovement* tracker;  // 0x1f8
     u8 pad_0x200[0x210 - 0x200];
     void* field_0x210;
     UnkEffectSink* effects;    // 0x218
@@ -275,7 +266,7 @@ void fn_710043f048(UnkUltimateGrab_l43f048* self, u32, f32 distance, bool snap) 
     if (held && held->field_0x210 && held->field_0x2e0)
         held->field_0x2e0->vf_0x180();
     fn_7100df31b8(g_unk_7101d47310, true, true, 1, CStrId::Empty(), true);
-    if (UnkGrabTracker_l43f048* tracker = self->owner->tracker) {
+    if (UnkEntryMovement* tracker = self->owner->tracker) {
         if (void* entry = tracker->vf_0x2a8())
             self->owner->tracker->vf_0x2b0(entry);
     }

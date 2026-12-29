@@ -6,33 +6,20 @@
 #include "base/math/CVector.h"
 #include "game/CCharacterMovement.h"
 #include "game/UnkActor.h"
+#include "game/UnkBallHitRef_l5cf2e8.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTU2689.h"
 #include "game/UnkXformNode.h"
-#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 using base::math::CVector3D;
 
 struct UnkMorphBall_eb64;
 
-// A counted reference released through the object's virtual 0x10.
-struct UnkGroundRef_ed64 {
-    UnkRefObject* ptr;
-
-    UnkGroundRef_ed64() : ptr(nullptr) {}
-    ~UnkGroundRef_ed64() {
-        if (UnkRefObject* p = ptr) {
-            if (--p->ref_count == 0)
-                p->vf_0x10();
-        }
-    }
-};
-
 // The collision hit fn_7100977e50 fills in (0x48 bytes).
 struct UnkGroundHit_ed64 {
-    UnkGroundRef_ed64 object;
-    UnkGroundRef_ed64 field_0x8;
+    UnkBallHitRef_l5cf2e8 object;
+    UnkBallHitRef_l5cf2e8 field_0x8;
     s32 id;
     f32 values[12];
 

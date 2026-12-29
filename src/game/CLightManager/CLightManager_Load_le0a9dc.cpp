@@ -4,6 +4,7 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkCache.h"
 #include "base/UnkHashStream.h"
+#include "base/UnkIdPathPair.h"
 #include "base/UnkStrIdPathPair.h"
 #include "base/animation/CAnimationResource.h"
 #include "base/animation/CBlendSpaceResource.h"
@@ -30,17 +31,14 @@
 
 using base::global::CFilePathStrId;
 using base::global::CRntString;
-using base::global::CStrId;
 using base::global::StringPoolEntry;
 
 struct UnkDevicePath_ovb0109;
 
 struct UnkLightManager_le0a9dc;
 
-struct UnkLightPath_le0a9dc {
-    CStrId device;        // 0x0
-    CFilePathStrId path;  // 0x8
-};
+// A device path: the device's name and the path on it.
+struct UnkLightPath_le0a9dc;
 
 // A counted reference to an entry's value.
 struct UnkLightHandle_le0a9dc {
@@ -83,7 +81,8 @@ static inline s32 ParseResult(UnkFileReader* reader, UnkReadTarget* target) {
 // CLEANUP(steering): union: UnkPathId_ovb0109 holds its id in one, so the id is built and released as here.
 UnkLightHandle_le0a9dc fn_7100e0a9dc(UnkLightManager_le0a9dc* manager, const UnkLightPath_le0a9dc& path) {
     UnkLightManager* self = reinterpret_cast<UnkLightManager*>(manager);
-    if (path.device.data == &g_string_pool->empty || path.path.data == &g_file_path_pool->empty)
+    const UnkIdPathPair& ids = reinterpret_cast<const UnkIdPathPair&>(path);
+    if (ids.id.data == &g_string_pool->empty || ids.path.data == &g_file_path_pool->empty)
         return UnkLightHandle_le0a9dc(nullptr);
     CFilePathStrId key = fn_7100d9b3e0(fn_710008dd5c(reinterpret_cast<const UnkDevicePath_ovb0109*>(
         &static_cast<const UnkPathPairTemp_b45a1&>(fn_710001ab24(const_cast<UnkLightPath_le0a9dc*>(&path))))));

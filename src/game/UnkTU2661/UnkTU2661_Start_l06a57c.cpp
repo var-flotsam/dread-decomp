@@ -4,6 +4,7 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"
+#include "base/snd/SoundSlot.h"
 #include "base/snd/UnkSound.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTU0.h"
@@ -41,11 +42,6 @@ struct UnkCutsceneDirector_l06a57c {
 struct UnkCutsceneDef_l06a57c {
     u8 pad_0x0[0x1f8];
     void* field_0x1f8;
-};
-
-struct UnkSoundRef_l06a57c {
-    UnkSound* sound;
-    s64 serial;
 };
 
 struct UnkCutscene_l06a57c {
@@ -98,9 +94,9 @@ void fn_710106a57c(UnkCutscene_l06a57c* self) {
     }
     if (self->field_0x524)
         fn_7101197d1c(static_cast<UnkObj_710119770c*>(g_unk_7101d47330));
-    UnkSoundRef_l06a57c* ref = reinterpret_cast<UnkSoundRef_l06a57c*>(self->sound.ref);
-    if (ref && ref->serial == self->sound.serial && self->sound.serial != -1 && ref->sound) {
-        fn_7100105a80(ref->sound, 0.0f, 0.0f);
+    base::snd::SoundSlot* ref = self->sound.ref;
+    if (ref && ref->serial == self->sound.serial && self->sound.serial != -1 && ref->object) {
+        fn_7100105a80(ref->object, 0.0f, 0.0f);
         self->sound = g_unk_7108b6c460;
     }
     if (CCameraComponent* player = fn_7100defcec(g_unk_7101d47310)) {

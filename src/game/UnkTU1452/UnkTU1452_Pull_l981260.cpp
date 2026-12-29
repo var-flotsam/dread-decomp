@@ -10,6 +10,7 @@
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkTU1450.h"
 #include "game/UnkTU1452.h"
+#include "reflected/CInputComponent.h"
 #include "types.h"
 
 const base::reflection::CClass* fn_7100d0c298();  // CCharClassIgnoreGrapplePullTrack::refl_GetClass
@@ -17,12 +18,6 @@ const base::reflection::CClass* fn_7100d0c298();  // CCharClassIgnoreGrapplePull
 struct UnkStep_b0249;
 struct UnkActor_l981160;
 void fn_7100981514(UnkStep_b0249* self, void* arg);
-
-struct UnkDirection_l981260 {
-    u8 pad_0x0[0x9ec];
-    f32 x;  // 0x9ec
-    f32 y;  // 0x9f0
-};
 
 struct UnkOwner_l981260 {
     u8 pad_0x0[0x44];
@@ -32,7 +27,7 @@ struct UnkOwner_l981260 {
     u8 pad_0x58[0xc];
     f32 z;  // 0x64
     u8 pad_0x68[0x1d8 - 0x68];
-    UnkDirection_l981260* direction;  // 0x1d8
+    CInputComponent* direction;  // 0x1d8
     u8 pad_0x1e0[0x40];
     UnkAnimationComponent* animation;  // 0x220
 };
@@ -107,8 +102,8 @@ static inline UnkGrapplePoint_l981260* GrapplePoint(UnkUnit1452_b56* self) {
 }
 
 static inline base::math::CVector2D PullDirection(const UnkOwner_l981260* owner) {
-    if (const UnkDirection_l981260* direction = owner->direction)
-        return {direction->x, direction->y};
+    if (const CInputComponent* direction = owner->direction)
+        return {direction->move.direction.x, direction->move.direction.y};
     return {0.0f, 0.0f};
 }
 

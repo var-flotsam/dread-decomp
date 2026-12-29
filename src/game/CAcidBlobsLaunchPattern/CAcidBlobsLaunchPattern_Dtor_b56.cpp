@@ -3,37 +3,17 @@
 // owned-object lists after the string id freed (at +0x110 and +0xf8), the string id at +0xf0
 // released, then the shared base's destructor fn_71005dbe04.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
-#include "base/global/CStrId.h"
 #include "game/CAcidBlobsLaunchPattern.h"
 #include "game/CBouncingCreaturesLaunchPattern.h"
 #include "game/CCharClassKraidAttack.h"
+#include "game/UnkStrIdField.h"
 #include "game_s2/UnkOwnedList.h"
 #include "types.h"
-
-using base::global::StringPoolEntry;
-using base::global::StringPool;
-
-// The string id at +0xf0.
-struct UnkPatternStrId_b56a3 {
-    StringPoolEntry* data;
-    void Release() {
-        if (StringPool* pool = g_string_pool) {
-            if (data && data != &pool->empty) {
-                --data->ref_count;
-                if (data->ref_count == 0) {
-                    StringPool_Release(pool, data);
-                    pool = g_string_pool;
-                }
-            }
-            data = &pool->empty;
-        }
-    }
-};
 
 struct UnkLaunchPatternBase_b56a3 {
     void** vtable;
     u8 unk_0x8[0xe8];
-    UnkPatternStrId_b56a3 field_0xf0;
+    UnkStrIdField field_0xf0;
 };
 
 template <u32 Pad>

@@ -2,6 +2,7 @@
 // collection's own query, then, when that finds nothing, each polygon by itself.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkCircle2D.h"
+#include "game/UnkCollisionPolygonList.h"
 #include "game/UnkContactSink.h"
 #include "game/UnkPoint2D_d52bd0.h"
 #include "game/UnkTU107.h"
@@ -10,6 +11,7 @@
 #include "game/UnkVec3fOps.h"
 #include "game/UnkXformNode.h"
 #include "game/logic/collision/UnkColliderResult.h"
+#include "game/logic/collision/UnkPolygonCollectionOf.h"
 #include "types.h"
 
 struct UnkShapeTester_A5_b68;
@@ -33,15 +35,6 @@ static inline UnkColliderResult MakeContact(u32 value) {
 static inline base::math::Vector3 ToVec3(const UnkPoint2D_d52bd0& p) {
     return base::math::Vector3(p.x, p.y, 0.0f);
 }
-
-struct UnkPolygon_d5283c {
-    const UnkPoint2D_d52bd0* points;
-    u8 pad_0x8[0x20];
-    f32 height;  // 0x28
-    u8 field_0x2c;
-    u8 pad_0x2d[0x1b];
-};
-static_assert(sizeof(UnkPolygon_d5283c) == 0x48, "UnkPolygon layout");
 
 struct UnkContactHit {
     s32 id;
@@ -69,7 +62,7 @@ struct UnkLocalQuery_d5283c {
     UnkLocalQuery_d5283c(const base::math::Vector3& o, u16 f, const void* p, UnkContactSink* s)
         : vtable(g_unk_7101aa8870 + 0x10), offset(o), flags(f), polygons(p), sink(s) {}
 
-    UnkColliderResult Report(s32 id, const base::math::Vector3& at, const UnkPolygon_d5283c& poly) {
+    UnkColliderResult Report(s32 id, const base::math::Vector3& at, const UnkCollisionPolygon& poly) {
         if (sink) {
             return sink->vf_0x10(
                 UnkContactHit(id, at + offset + base::math::Vector3(0.0f, 0.0f, poly.height * 0.5f)));
@@ -83,21 +76,6 @@ struct UnkCircleShape_d5283c {
     f32 radius;  // 0xa8
 };
 
-struct UnkPolygonList_d5283c {
-    UnkPolygon_d5283c* data;
-    u32 count;
-
-    UnkPolygon_d5283c* begin() const { return data; }
-    UnkPolygon_d5283c* end() const { return data + count; }
-};
-
-struct UnkCollectionShape_d5283c {
-    u8 pad_0x0[0x98];
-    u8 field_0x98;
-    u8 pad_0x99[0xf];
-    UnkPolygonList_d5283c polygons;  // 0xa8
-};
-
 inline bool CircleHolds_d5283c(const UnkCircle2D* circle, const UnkPoint2D_d52bd0& point) {
     UnkPoint2D_d52bd0 p = point;
     return fn_710010f838(circle, reinterpret_cast<const UnkCapsule2D*>(&p), 0.0f);
@@ -106,7 +84,7 @@ inline bool CircleHolds_d5283c(const UnkCircle2D* circle, const UnkPoint2D_d52bd
 UnkColliderResult fn_7100d64088(UnkShape10* self, const UnkCircle2D* circle, UnkLocalQuery* query, bool flag);
 
 UnkColliderResult fn_7100d5283c(UnkShapeTester_A5_b68* self, UnkShape* a, void* ta, UnkShape* b, void* tb, void* sink, u16 options) {
-    UnkCollectionShape_d5283c* collection = reinterpret_cast<UnkCollectionShape_d5283c*>(a);
+    auto* collection = reinterpret_cast<UnkPolygonCollectionOf<UnkCollisionPolygon>*>(a);
     const Transform* xa = static_cast<const Transform*>(ta);
     const Transform* xb = static_cast<const Transform*>(tb);
     UnkColliderResult result = NoContact();
@@ -124,7 +102,7 @@ UnkColliderResult fn_7100d5283c(UnkShapeTester_A5_b68* self, UnkShape* a, void* 
                            false);
     if (!(options & 1) && !(result.bits & 3)) {
         u32 index = 0;
-        for (UnkPolygon_d5283c* poly = collection->polygons.begin(); poly != collection->polygons.end();
+        for (UnkCollisionPolygon* poly = collection->polygons.begin(); poly != collection->polygons.end();
              ++poly, ++index) {
             if (CircleHolds_d5283c(&circle, *poly->points)) {
                 if (!sink)

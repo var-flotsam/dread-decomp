@@ -6,6 +6,7 @@
 // Always returns true.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../game_s2/UnkSpitSend.h"
+#include "base/reflection/CClass.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/UnkActor.h"
@@ -13,13 +14,6 @@
 #include "types.h"
 
 struct UnkHelper;
-
-struct UnkBraidAIComponent_b57a3 {
-    void** vtable;
-    const base::reflection::CType* vf_0x0() {
-        return reinterpret_cast<const base::reflection::CType* (*)(UnkBraidAIComponent_b57a3*)>(vtable[0])(this);
-    }
-};
 
 struct UnkBraidIdNode_b57a3 {
     u8 pad_0x0[0x30];
@@ -48,10 +42,10 @@ struct UnkBraidAttack_b57a3 {
 };
 
 bool fn_71005b3e60(UnkBraidAttack_b57a3* self, UnkBraidEvent_b57a3* event) {
-    auto* ai = static_cast<UnkBraidAIComponent_b57a3*>(self->owner->field_0x240);
+    auto* ai = static_cast<base::reflection::ReflectedObject*>(self->owner->field_0x240);
     if (!ai)
         return true;
-    if (!fn_710009d50c(ai->vf_0x0(), fn_71005ba098()))
+    if (!fn_710009d50c(ai->refl_GetDynamicClass(), fn_71005ba098()))
         return true;
     UnkActor* owner = self->owner;
     void* target = owner->field_0x220;

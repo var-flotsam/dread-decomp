@@ -4,37 +4,27 @@
 // CEventScenarioComponent_b46.cpp) and, when it is set and its sound (+0x468) is not playing, has the owner
 // (+0x30) play the sound named at +0x450 (fn_7100d7c45c), keeping the handle.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
-#include "base/global/CStrId.h"
+#include "base/snd/SoundSlot.h"
 #include "game/CBlackboard.h"
 #include "game/CCharClassShootActivatorComponent.h"
 #include "game/CScenario.h"
+#include "game/UnkGameBlackboard.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTU2523.h"
 #include "game/UnkTUProperty.h"
 #include "types.h"
 
-using base::global::CStrId;
-
 // A sound handle as src/game/CEntity_2.cpp returns it: the sound's record (its own serial at +8) and the
 // serial it had.
-struct UnkSoundRef_b48 {
-    void* sound;
-    s64 serial;
-};
 struct UnkSoundHandle_b48 {
-    UnkSoundRef_b48* ref;
+    base::snd::SoundSlot* ref;
     s64 serial;
 
-    bool Playing() const { return ref && ref->serial == serial && serial != -1 && ref->sound; }
+    bool Playing() const { return ref && ref->serial == serial && serial != -1 && ref->object; }
 };
 
 namespace base::snd { struct SoundHandle; }
 struct UnkEntityWithSound;
-
-struct UnkShootActivatorValue_b48 {
-    CStrId id;
-    u64 field_0x8;
-};
 
 struct UnkShootActivator_b48 {
     u8 pad_0x0[0x30];
@@ -43,7 +33,7 @@ struct UnkShootActivator_b48 {
     u8 sound_name[0x18];
     UnkSoundHandle_b48 sound;
     u8 pad_0x478[0x10];
-    UnkShootActivatorValue_b48* values;
+    CGameBBPropID* values;
     u64* keys;
     u32 count;
 };

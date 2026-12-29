@@ -10,7 +10,6 @@
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"
-#include "base/global/timeline/CEvent.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/GUI/CAmiiboComposition.h"
@@ -22,6 +21,7 @@
 #include "game/UnkDlgId_ovb0069.h"
 #include "game/UnkGuiDisplayObject.h"
 #include "game/UnkGuiLabel.h"
+#include "game/UnkGuiTextFromString.h"
 #include "game/sound/SGUISoundEventsSelector.h"
 #include "types.h"
 
@@ -29,7 +29,6 @@ using base::global::CRntString;
 using base::global::CStrId;
 
 using UnkGuiObj = UnkGuiDisplayObject;
-struct UnkWideStr_0x20;
 
 extern UnkDlgId_ovb0069 g_unk_717275db90 __attribute__((visibility("hidden")));
 
@@ -37,14 +36,6 @@ struct UnkDlgLabel_ovb0069 {
     u8 pad_0x0[0x318];
     f32 field_0x318;
     f32 field_0x31c;
-};
-
-// A text of 32-bit characters built from a string out of line (fn_7100066b38).
-struct UnkDlgText_ovb0069 {
-    UnkGuiText text;
-
-    explicit UnkDlgText_ovb0069(const char* str) { fn_7100066b38(reinterpret_cast<UnkWideStr_0x20*>(this), str); }
-    ~UnkDlgText_ovb0069() { fn_7100066e44(this); }
 };
 
 static inline UnkGuiObj* FindLabel(void* self, const UnkDlgId_ovb0069& id) {
@@ -82,7 +73,7 @@ bool fn_7100b02530(void* self) {
 void fn_7100b01c08(void* self, const UnkDlgId_ovb0069* text) {
     UnkGuiObj* label = FindLabel(self, g_unk_717275db90);
     {
-        UnkDlgText_ovb0069 t(text->Text());
+        UnkGuiTextFromString t(text->Text());
         fn_71011ec468(static_cast<UnkGuiLabel*>(label), t.text, false);
     }
     fn_71011ef0c8(label, true);

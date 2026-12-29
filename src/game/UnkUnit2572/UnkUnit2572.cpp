@@ -4,21 +4,16 @@
 // bucket past the count at +0x60 is empty. The shape of fn_710119daa0
 // (src/game_hi/fn_710119daa0.cpp).
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "game_s2/UnkKeyBody.h"
 #include "types.h"
-
-struct UnkHashedObject {
-    u8 pad_0x0[0x30];
-    u32 id_lo;
-    u32 id_hi;
-};
 
 struct UnkHashedHandle {
     u8 pad_0x0[0x10];
-    UnkHashedObject* object;
+    UnkKeyBody* object;
 };
 
 struct UnkHashedNode {
-    UnkHashedObject* object;
+    UnkKeyBody* object;
     u8 pad_0x8[0x8];
     UnkHashedNode* next;
 };
@@ -30,10 +25,10 @@ struct UnkHashedSet {
     u32 count;
     u32 divisor;
 
-    UnkHashedNode* Find(UnkHashedObject* object) {
+    UnkHashedNode* Find(UnkKeyBody* object) {
         if (!count)
             return nullptr;
-        u32 index = (object->id_lo ^ object->id_hi) % divisor;
+        u32 index = (object->field_0x30 ^ object->field_0x34) % divisor;
         if (index >= count)
             return nullptr;
         UnkHashedNode* node = buckets[index];

@@ -5,13 +5,12 @@
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "base/reflection/UnkReflCast.h"
-#include "game/CAbilityGhostAura.h"
-#include "game/CAnimationComponent.h"
 #include "game/CCharacterMovement.h"
 #include "game/CEmmyMovement.h"
 #include "game/CEnemyMovement.h"
 #include "game/UnkActionSend.h"
 #include "game/UnkAnimationComponent.h"
+#include "game/UnkAnimationLink.h"
 #include "game/UnkObject_0x100.h"
 #include "game/UnkTU1444.h"
 #include "game/UnkTU376.h"
@@ -54,31 +53,6 @@ struct UnkEmmyActor_l51c018 {
     base::reflection::ReflectedObject* ai;  // 0x240
 };
 
-// A listener on an animation: the callback with its context, and the weak handle of what it listens to.
-struct UnkEmmyAnimLink_l51c018 {
-    u8 pad_0x0[0x8];
-    void* context;
-    void (*callback)();
-    UnkWeakRef ref;  // 0x18
-
-    // Stops listening to the animation the handle points at, and drops the handle.
-    void Detach() {
-        if (WeakHandle* handle = ref.handle) {
-            if (UnkWeakTarget* target = handle->target)
-                fn_710117b3f0(target, this);
-            ResetRef(&ref.handle);
-        }
-    }
-    // Listens to `animation` instead.
-    void Attach(UnkWeakTarget* animation) {
-        Detach();
-        if (animation) {
-            fn_7100316018(animation, &ref);
-            fn_710117b3e8(ref.handle ? ref.handle->target : nullptr, this);
-        }
-    }
-};
-
 // What the action remembers of the target it played: the flag and the animation id (packed: it starts at
 // +0x12b36 of the action).
 struct UnkEmmyPlayedTarget_l51c018 {
@@ -97,7 +71,7 @@ struct UnkEmmySearchingAction_l51c018 {
     u8 pad_0x0[0x18];
     UnkEmmyActor_l51c018* actor;  // 0x18
     u8 pad_0x20[0x20];
-    UnkEmmyAnimLink_l51c018 link;  // 0x40
+    UnkAnimationLink link;  // 0x40
     u8 pad_0x60[0x12ad6];
     UnkEmmyPlayedTarget_l51c018 playedTarget;  // 0x12b36
 };

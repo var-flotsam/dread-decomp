@@ -26,21 +26,6 @@
 struct UnkMinimapOwner;
 void fn_7100e9d4d0(UnkMinimapOwner* self);
 
-struct UnkUnitMachine_l774fc8 {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10();
-    virtual void vf_0x18();
-    virtual void vf_0x20(base::State* previous, base::State* next);
-    virtual void vf_0x28(base::State* current, base::State* next);
-    u64 field_0x8;
-    base::State* current;
-    base::State* previous;
-    base::UnkCountedArray<base::State*, 16> states;
-    s32 pending;
-    bool busy;
-};
-
 // The part is cleared from elsewhere, so each read loads it again.
 struct UnkEntity_l774fc8 {
     u8 pad_0x0[0x240];
@@ -73,7 +58,7 @@ struct UnkUnit_l774fc8 {
     u8 pad_0x0[0x18];
     UnkNamed_l774fc8* named;
     u8 pad_0x20[0x30 - 0x20];
-    UnkUnitMachine_l774fc8 machine;
+    base::StateMachine machine;
     u8 pad_0xe0[0x3f0 - 0xe0];
     s32 mode;
     u8 pad_0x3f4[0x400 - 0x3f4];
@@ -109,21 +94,22 @@ static_assert(__builtin_offsetof(UnkUnit_l774fc8, owner) == 0x6d8, "layout");
 static_assert(__builtin_offsetof(UnkUnit_l774fc8, handle) == 0x700, "layout");
 static_assert(__builtin_offsetof(UnkUnit_l774fc8, counter) == 0x788, "layout");
 
-static inline void RequestState_l774fc8(UnkUnitMachine_l774fc8* self, s32 id) {
+static inline void RequestState_l774fc8(base::StateMachine* self, s32 id) {
     self->pending = id;
-    if (self->busy)
+    if (self->updating)
         return;
     base::State* current = self->current;
     if (!current || current->id != id) {
-        if (base::State* next = base::FindState(self->states, id)) {
+        base::State** slot;
+        if (base::State* next = base::FindStateSlot(self->states, self->count, id, slot) ? *slot : nullptr) {
             if (current) {
                 current->OnLeave(id);
-                self->vf_0x28(self->current, next);
+                self->OnLeft(self->current, next);
             }
             self->previous = self->current;
             self->current = next;
             next->OnEnter(self->previous ? self->previous->id : 8);
-            self->vf_0x20(self->previous, next);
+            self->OnEntered(self->previous, next);
         }
     }
     self->pending = 8;

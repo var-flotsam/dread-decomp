@@ -3,14 +3,10 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkLinkedList.h"
 #include "game/UnkHeldRef_ld59994.h"
+#include "game/UnkWeakRefNode.h"
 #include "game_s2/WeakHandle.h"
 
-struct UnkWeakRefNode_59d000 {
-    WeakHandle* ref;
-    UnkWeakRefNode_59d000* next;
-};
-
-using UnkWeakRefList_59d000 = base::UnkLinkedList<UnkWeakRefNode_59d000>;
+using UnkWeakRefList_59d000 = base::UnkLinkedList<UnkWeakRefNode>;
 
 struct UnkTargetRecord_59d000 {
     u8 pad_0x0[0x10];
@@ -27,7 +23,7 @@ static inline UnkWeakTarget* TargetOf(WeakHandle* handle) {
 static inline s32 IndexOf(UnkWeakRefList_59d000* list, UnkWeakTarget* actor) {
     UnkHeldRef_ld59994 ref(GetWeakHandle(actor));
     s32 index = 0;
-    for (UnkWeakRefNode_59d000* node = list->head; node; node = node->next, ++index) {
+    for (UnkWeakRefNode* node = list->head; node; node = node->next, ++index) {
         if (TargetOf(node->ref) == TargetOf(ref.handle))
             return index;
     }
@@ -36,8 +32,7 @@ static inline s32 IndexOf(UnkWeakRefList_59d000* list, UnkWeakTarget* actor) {
 
 static inline void Append(UnkWeakRefList_59d000* list, UnkWeakTarget* actor) {
     UnkHeldRef_ld59994 ref(GetWeakHandle(actor));
-    auto* node = static_cast<UnkWeakRefNode_59d000*>(
-        list->allocator->Allocate(sizeof(UnkWeakRefNode_59d000), 8, list->flags));
+    auto* node = static_cast<UnkWeakRefNode*>(list->allocator->Allocate(sizeof(UnkWeakRefNode), 8, list->flags));
     if (node) {
         node->ref = nullptr;
         AssignRef(&node->ref, ref.handle);

@@ -12,6 +12,7 @@
 #include "game/CCameraComponent.h"
 #include "game/UnkCollisionHit_l64b884.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkPlanarPoint.h"
 #include "game/UnkTU2510.h"
 #include "game/UnkTU365.h"
 #include "game/UnkTU367.h"
@@ -107,11 +108,6 @@ static inline Vector3 Facing_l345464(const UnkClearanceActor_l345464* actor) {
 
 struct UnkAimCtrl_l3525a4;
 
-// A point on the plane: a vector's x and y.
-struct UnkClearancePoint_l345464 : CVector2D {
-    explicit UnkClearancePoint_l345464(const Vector3& v) { fn_710007b430(this, reinterpret_cast<const CVector3D*>(&v)); }
-};
-
 // Whether `mark` lies within 10 units of `depth`.
 static inline bool Near_l345464(f32 depth, f32 mark) {
     return depth - 10.0f <= mark && depth + 10.0f >= mark;
@@ -147,8 +143,8 @@ f32 fn_7100345464(UnkAimCtrl_l3525a4* self_, bool backwards) {
     if (ProbeReach_l345464(camera, self->actor, backwards, &ahead, &reach, &outside)) {
         UnkGameManager* gm = g_unk_7101d47310;
         UnkTree* tree = gm->field_0x608 ? static_cast<UnkTree*>(gm->field_0x608->field_0x820) : nullptr;
-        UnkClearancePoint_l345464 start(self->actor->Position());
-        UnkClearancePoint_l345464 dir(Facing_l345464(self->actor));
+        UnkPlanarPoint start(self->actor->Position());
+        UnkPlanarPoint dir(Facing_l345464(self->actor));
         f32 sign = backwards ? -1.0f : 1.0f;
         dir.x = sign * dir.x;
         dir.y = sign * dir.y;

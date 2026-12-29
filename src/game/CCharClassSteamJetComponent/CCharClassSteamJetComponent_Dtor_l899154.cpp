@@ -7,13 +7,12 @@
 #include "base/UnkStrIdTable.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
-#include "game/CAbilityGhostAura.h"
 #include "game/CCentralUnitAIComponent.h"
 #include "game/CCharClassSteamJetComponent.h"
-#include "game/CPullOffGrapplePointComponent.h"
-#include "game/CTimelineComponent.h"
+#include "game/UnkBlackboardIdList.h"
 #include "game/UnkTU341.h"
-#include "game_s2/WeakHandle.h"
+#include "game/UnkTimelineListener.h"
+#include "game/UnkWeakListener.h"
 #include "types.h"
 
 void fn_7100877990(char*);
@@ -32,55 +31,6 @@ struct UnkSteamJetEntry_l899154 {
     u8 pad_0x8[0x38];
 };
 
-// The string-id list fn_7100893a1c builds.
-struct UnkSteamJetIdList_l899154 {
-    u8 field_0x0;
-    base::UnkStrIdMember id;
-    UnkOwnedStrIdTable table;
-};
-
-// A listener that unregisters from its link's owner (fn_710117b3f0) on destruction.
-struct UnkSteamJetWeakListener_l899154 {
-    void** vtable;
-    u8 pad_0x8[0x10];
-    WeakHandle* link;
-
-    ~UnkSteamJetWeakListener_l899154() {
-        vtable = &g_unk_7101a22d48[2];
-        if (WeakHandle* l = link) {
-            bool held = true;
-            if (UnkWeakTarget* owner = l->target) {
-                fn_710117b3f0(owner, this);
-                l = link;
-                held = l != nullptr;
-            }
-            if (held && --l->ref_count == 0)
-                l->vf_0x10();
-        }
-    }
-};
-
-// A listener that unregisters from its link's owner (fn_7100a2d4d0) on destruction.
-struct UnkSteamJetListener_l899154 {
-    void** vtable;
-    u8 pad_0x8[0x10];
-    WeakHandle* link;
-
-    ~UnkSteamJetListener_l899154() {
-        vtable = &g_unk_7101a77000[2];
-        if (WeakHandle* l = link) {
-            bool held = true;
-            if (UnkWeakTarget* owner = l->target) {
-                fn_7100a2d4d0(owner, this);
-                l = link;
-                held = l != nullptr;
-            }
-            if (held && --l->ref_count == 0)
-                l->vf_0x10();
-        }
-    }
-};
-
 struct UnkSteamJetComponentD_l899154 {
     void** vtable;
     u8 pad_0x8[0x38];
@@ -89,20 +39,20 @@ struct UnkSteamJetComponentD_l899154 {
     base::global::CRntVector<void*> list_a;                        // 0x90
     base::global::CRntVector<void*> list_b;                        // 0xb8
     u8 pad_0xe0[0x18];
-    UnkSteamJetCallbackList_l899154 callbacks_a;   // 0xf8
-    UnkSteamJetCallbackList_l899154 callbacks_b;   // 0x138
-    UnkSteamJetWeakListener_l899154 listener_a;    // 0x178
-    UnkSteamJetListener_l899154 listener_b;        // 0x198
-    UnkSteamJetIdList_l899154 ids;                 // 0x1b8
+    UnkSteamJetCallbackList_l899154 callbacks_a;  // 0xf8
+    UnkSteamJetCallbackList_l899154 callbacks_b;  // 0x138
+    UnkWeakListener listener_a;                   // 0x178
+    UnkTimelineListener listener_b;               // 0x198
+    UnkBlackboardIdList ids;                      // 0x1b8 (fn_7100893a1c builds it)
 };
 static_assert(__builtin_offsetof(UnkSteamJetComponentD_l899154, callbacks_a) == 0xf8, "layout");
 static_assert(__builtin_offsetof(UnkSteamJetComponentD_l899154, ids) == 0x1b8, "layout");
 
 void fn_7100899154(UnkSteamJetComponentD_l899154* self) {
     self->vtable = g_unk_7101a7cad8 + 2;
-    self->ids.~UnkSteamJetIdList_l899154();
-    self->listener_b.~UnkSteamJetListener_l899154();
-    self->listener_a.~UnkSteamJetWeakListener_l899154();
+    self->ids.~UnkBlackboardIdList();
+    self->listener_b.~UnkTimelineListener();
+    self->listener_a.~UnkWeakListener();
     self->callbacks_b.~UnkSteamJetCallbackList_l899154();
     self->callbacks_a.~UnkSteamJetCallbackList_l899154();
     self->list_b.Free();

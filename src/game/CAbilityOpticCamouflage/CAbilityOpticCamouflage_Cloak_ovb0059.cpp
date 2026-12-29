@@ -17,6 +17,8 @@
 #include "game/CGameObject.h"
 #include "game/CGunComponent.h"
 #include "game/CSpecialEnergyComponent.h"
+#include "game/GunListener.h"
+#include "game/UnkAbilityMember.h"
 #include "game/UnkTU247.h"
 #include "game/UnkTU2712.h"
 #include "game/UnkTU39.h"
@@ -85,24 +87,10 @@ struct UnkOpticValueHolder_ovb0059 {
 };
 static_assert(sizeof(UnkOpticValueHolder_ovb0059) == 0x70, "holder size");
 
-struct UnkOpticMember_ovb0059 {
-    void** vtable;
-    u64 field_0x8;
-    u64 field_0x10;
-    u64 field_0x18;
-    u32 field_0x20;
-};
-
-struct UnkOpticListener_ovb0059 {
-    void** vtable;
-    u8 pad_0x8[0x10];
-    WeakHandle* link;  // 0x18
-};
-
 struct UnkOpticAbility_ovb0059 {
     void** vtable;
     u64 field_0x8;
-    UnkOpticMember_ovb0059 member;  // 0x10
+    UnkAbilityMember member;  // 0x10
     u8 pad_0x38[0x88];
     UnkOpticOwner_ovb0059* owner;  // 0xc0
     u8 pad_0xc8[0x20];
@@ -110,7 +98,7 @@ struct UnkOpticAbility_ovb0059 {
     u8 pad_0x388[0xc];
     f32 phase;  // 0x394
     u8 pad_0x398[0x8];
-    UnkOpticListener_ovb0059 listener;  // 0x3a0
+    GunListener listener;  // 0x3a0
 };
 static_assert(__builtin_offsetof(UnkOpticAbility_ovb0059, holders) == 0xe8, "layout");
 static_assert(__builtin_offsetof(UnkOpticAbility_ovb0059, phase) == 0x394, "layout");
@@ -118,12 +106,12 @@ static_assert(__builtin_offsetof(UnkOpticAbility_ovb0059, listener) == 0x3a0, "l
 
 void CAbilityOpticCamouflage_Destroy(UnkOpticAbility_ovb0059* self) {
     self->vtable = &g_unk_7101a230a8[2];
-    UnkOpticListener_ovb0059* listener = &self->listener;
-    listener->vtable = &g_unk_7101a23280[2];
-    if (WeakHandle* link = listener->link) {
+    GunListener* listener = &self->listener;
+    *reinterpret_cast<void***>(listener) = &g_unk_7101a23280[2];
+    if (WeakHandle* link = listener->gun) {
         if (UnkWeakTarget* owner = link->target) {
             fn_710083b0bc(owner, reinterpret_cast<UnkListener_b40*>(listener));
-            link = listener->link;
+            link = listener->gun;
         }
         if (link && --link->ref_count == 0)
             link->vf_0x10();
@@ -152,12 +140,12 @@ void CAbilityOpticCamouflage_PulseModelColor(UnkOpticAbility_ovb0059* self, f32 
 // value holders (+0xe8, 0x70 bytes each, last first) and the member at +0x10, then fn_7101043934.
 void CAbilityOpticCamouflage_DestroyAndDelete(UnkOpticAbility_ovb0059* self) {
     self->vtable = &g_unk_7101a230a8[2];
-    UnkOpticListener_ovb0059* listener = &self->listener;
-    listener->vtable = &g_unk_7101a23280[2];
-    if (WeakHandle* link = listener->link) {
+    GunListener* listener = &self->listener;
+    *reinterpret_cast<void***>(listener) = &g_unk_7101a23280[2];
+    if (WeakHandle* link = listener->gun) {
         if (UnkWeakTarget* owner = link->target) {
             fn_710083b0bc(owner, reinterpret_cast<UnkListener_b40*>(listener));
-            link = listener->link;
+            link = listener->gun;
         }
         if (link && --link->ref_count == 0)
             link->vf_0x10();

@@ -14,6 +14,7 @@
 #include "game/CComponent.h"
 #include "game/CShotManager/CTunableShotManager.h"
 #include "game/UnkActor.h"
+#include "game/UnkBox3.h"
 #include "game/UnkCommanderList_ovb0073.h"
 #include "game/UnkManager_71726af468.h"
 #include "game/UnkTU2702.h"
@@ -54,10 +55,7 @@ void fn_71004530fc(UnkCommander_ovb0073* self, const UnkCommanderHit_ovb0073* hi
 
 using base::math::CVector3D;
 
-struct UnkAabb_ovb0073 {
-    CVector3D min;
-    CVector3D max;
-};
+struct UnkAabb_ovb0073;
 
 struct UnkCommanderEntryOwner_ovb0073 {
     u8 pad_0x0[0x18];
@@ -74,14 +72,15 @@ UnkCommanderList_ovb0073* fn_7100459f94();
 static inline f32 Min_ovb0073(f32 a, f32 b) { return a < b ? a : b; }
 static inline f32 Max_ovb0073(f32 a, f32 b) { return a > b ? a : b; }
 
-static inline void Grow_ovb0073(UnkAabb_ovb0073* box, const CVector3D& p) {
+static inline void Grow_ovb0073(UnkBox3* box, const CVector3D& p) {
     box->min = CVector3D{Min_ovb0073(box->min.x, p.x), Min_ovb0073(box->min.y, p.y), Min_ovb0073(box->min.z, p.z)};
     box->max = CVector3D{Max_ovb0073(box->max.x, p.x), Max_ovb0073(box->max.y, p.y), Max_ovb0073(box->max.z, p.z)};
 }
 
 // The base bounds, grown to take in a 600-unit square around each listed entry.
-void fn_7100455554(UnkBoundsComponent* self, UnkAabb_ovb0073* out) {
-    fn_71011061d0(self, reinterpret_cast<UnkAabb*>(out));
+void fn_7100455554(UnkBoundsComponent* self, UnkAabb_ovb0073* bounds) {
+    fn_71011061d0(self, reinterpret_cast<UnkAabb*>(bounds));
+    UnkBox3* out = reinterpret_cast<UnkBox3*>(bounds);
     if (fn_7100459f94()->count == 0)
         return;
     UnkCommanderList_ovb0073* list = fn_7100459f94();

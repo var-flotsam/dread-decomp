@@ -8,35 +8,19 @@
 #include "base/global/CRntString.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
+#include "base/global/UnkPoolCopiedId.h"
 #include "game/CAbility.h"
 #include "game/CAbilitySonar.h"
 #include "types.h"
 
 using base::global::CRntVector;
-using base::global::StringPool;
-using base::global::StringPoolEntry;
 
 struct UnkGhostAuraBase_b0040;
 
-// A string id copied from a global id, its count incremented unless it is the pool's empty string.
-struct UnkSonarId_l334be4 {
-    StringPoolEntry* data;
-
-    UnkSonarId_l334be4(const base::global::StrIdBase& other, StringPool* const& pool) : data(other.data) {
-        if (&pool->empty != data)
-            ++data->ref_count;
-    }
-    UnkSonarId_l334be4(const base::global::FilePathStrIdBase& other, StringPool* const& pool)
-        : data(other.data) {
-        if (&pool->empty != data)
-            ++data->ref_count;
-    }
-};
-
 // A name and a file path, both empty, and a cleared word.
 struct UnkSonarRecord_l334be4 {
-    UnkSonarId_l334be4 name;
-    UnkSonarId_l334be4 path;
+    UnkPoolCopiedId name;
+    UnkPoolCopiedId path;
     u64 field_0x10;
 
     UnkSonarRecord_l334be4()

@@ -4,6 +4,7 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/Matrix44.h"
 #include "base/math/CVector.h"
+#include "base/reflection/CClass.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/UnkNavMeshManager.h"
@@ -57,13 +58,6 @@ struct UnkWallAI_l9738ec {
     }
 };
 
-struct UnkWallMovement_l9738ec {
-    void** vtable;
-    const base::reflection::CType* vf_0x0() {
-        return reinterpret_cast<const base::reflection::CType* (*)(UnkWallMovement_l9738ec*)>(vtable[0])(this);
-    }
-};
-
 struct UnkWallOwner_l9738ec {
     void** vtable;
     u8 pad_0x8[0x30];
@@ -71,7 +65,7 @@ struct UnkWallOwner_l9738ec {
     u8 pad_0x94[0x1b8 - 0x94];
     UnkWallState_l9738ec* state;  // 0x1b8
     u8 pad_0x1c0[0x1f0 - 0x1c0];
-    UnkWallMovement_l9738ec* movement;  // 0x1f0
+    base::reflection::ReflectedObject* movement;  // 0x1f0
     u8 pad_0x1f8[0x240 - 0x1f8];
     UnkWallAI_l9738ec* ai;  // 0x240
     u8 pad_0x248[0x3b0 - 0x248];
@@ -83,7 +77,7 @@ struct UnkWallOwner_l9738ec {
         reinterpret_cast<void (*)(UnkWallOwner_l9738ec*, Transform*, u32*)>(vtable[0x118 / 8])(this, x, what);
     }
     bool IsSideEnemy() {
-        return movement && fn_710009d50c(movement->vf_0x0(), fn_71009b57c4());
+        return movement && fn_710009d50c(movement->refl_GetDynamicClass(), fn_71009b57c4());
     }
 };
 static_assert(__builtin_offsetof(UnkWallOwner_l9738ec, turned) == 0x3c0, "layout");

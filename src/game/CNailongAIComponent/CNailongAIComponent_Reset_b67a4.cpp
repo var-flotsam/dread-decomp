@@ -5,21 +5,17 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CAnimationComponent.h"
 #include "game/UnkBehaviorTree.h"
+#include "game/UnkKraidCreatureVec.h"
 #include "types.h"
 #include "game/UnkShakernautId.h"
 
 // As src/game/CShakernautAIComponent/CShakernautAIComponent_Flip_b53.cpp declares them.
 struct UnkShakernautCtrl_b53;
 
-struct UnkNailongVec_b67a4 {
-    f32 x, y, z;
-    UnkNailongVec_b67a4(const UnkNailongVec_b67a4& o) : x(o.x), y(o.y), z(o.z) {}
-};
-
 struct UnkNailongMover_b67a4 {
     void** vtable;
-    UnkNailongVec_b67a4 Velocity() {
-        return reinterpret_cast<UnkNailongVec_b67a4 (*)(UnkNailongMover_b67a4*)>(vtable[0x210 / 8])(this);
+    UnkKraidCreatureVec Velocity() {
+        return reinterpret_cast<UnkKraidCreatureVec (*)(UnkNailongMover_b67a4*)>(vtable[0x210 / 8])(this);
     }
 };
 
@@ -48,7 +44,7 @@ void fn_710061ff98(UnkNailongAI_b67a4* self) {
             reinterpret_cast<void (*)(UnkNailongRef_b67a4*)>(ref->vtable[0x10 / 8])(ref);
         self->ref = nullptr;
     }
-    UnkNailongVec_b67a4 v = self->Owner()->mover->Velocity();
+    UnkKraidCreatureVec v = self->Owner()->mover->Velocity();
     if (v.x < -0.001f) {
         UnkShakernautId_b53 id;
         UnkShakernautCtrl_b53* ctrl = self->Owner()->ctrl;

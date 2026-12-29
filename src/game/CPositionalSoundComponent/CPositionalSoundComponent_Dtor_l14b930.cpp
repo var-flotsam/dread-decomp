@@ -1,6 +1,7 @@
 // CPositionalSoundComponent unit (tools/tu_map.py, the name from reflection): the destructor. Both
 // sound handles are stopped, the shared object at +0xc8 is released, then the ids, then the base.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "base/RefCounted.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CStrId.h"
 #include "base/snd/UnkSound.h"
@@ -20,14 +21,6 @@ static inline UnkSound* GetSound_l14b930(const base::snd::SoundHandle* handle) {
     return nullptr;
 }
 
-// A reference-counted object: released through its third virtual when the count reaches zero.
-struct UnkRefObject_l14b930 {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void Release();
-    s32 ref_count;
-};
-
 struct UnkPositionalSound_l14b930 {
     void** vtable;
     u8 unk_0x8[0x38];
@@ -41,7 +34,7 @@ struct UnkPositionalSound_l14b930 {
     u8 unk_0xb8[4];
     f32 field_0xbc;
     u8 unk_0xc0[8];
-    UnkRefObject_l14b930* field_0xc8;
+    base::RefCounted* field_0xc8;
 };
 static_assert(__builtin_offsetof(UnkPositionalSound_l14b930, field_0xc8) == 0xc8, "layout");
 
@@ -56,9 +49,9 @@ void fn_710114b930(UnkPositionalSound_l14b930* self) {
         fn_7100105034(sound);
         self->handles[1] = g_unk_7108b6c460;
     }
-    if (UnkRefObject_l14b930* object = self->field_0xc8) {
+    if (base::RefCounted* object = self->field_0xc8) {
         if (--object->ref_count == 0)
-            object->Release();
+            object->Delete();
     }
     self->field_0xb0.~CStrId();
     for (int i = 4; i-- > 0;)

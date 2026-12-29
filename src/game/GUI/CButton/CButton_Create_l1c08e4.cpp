@@ -11,6 +11,7 @@
 #include "game/GUI/CDisplayObjectContainer.h"
 #include "game/GUI/CLabel.h"
 #include "game/GUI/CSprite.h"
+#include "game/UnkFadeColor.h"
 #include "game/UnkGuiDisplayObject.h"
 #include "game/UnkGuiLabel.h"
 #include "game/UnkGuiRoot.h"
@@ -35,11 +36,6 @@ struct UnkDisplayObject_l1d93e4;
 
 char* fn_7100b0023c(char* p0);
 void fn_71011f88e8(UnkGuiDisplayObject* self, u32 value);
-
-struct UnkButtonColor_l1c08e4 {
-    f32 r, g, b, a;
-    UnkButtonColor_l1c08e4(f32 r_, f32 g_, f32 b_, f32 a_) : r(r_), g(g_), b(b_), a(a_) {}
-};
 
 struct UnkGuiButton_l1c08e4 : UnkGuiDisplayObject {
     u8 pad_0x198[0x230 - 0x198];
@@ -97,7 +93,7 @@ static inline void Setup_l1c08e4(UnkGuiRoot* root, UnkGuiDisplayObject* object, 
         fn_71011b5598(root, object);
 }
 
-static inline void SetColor_l1c08e4(UnkGuiDisplayObject* object, const UnkButtonColor_l1c08e4& color) {
+static inline void SetColor_l1c08e4(UnkGuiDisplayObject* object, const UnkFadeColor& color) {
     unk_gui::fn_71011cfc24(object, reinterpret_cast<const unk_gui::UnkColor&>(color), true);
 }
 
@@ -136,9 +132,9 @@ UnkMissionLogEntry_b59574* fn_71011c08e4(UnkMissionLogList* list, CStrId* text, 
         button->field_0x251 = true;
         base::math::CVector2D size = {0.7f, 0.075f};
         SetSize_l1c08e4(button, size);
-        SetColor_l1c08e4(button->sprite, UnkButtonColor_l1c08e4(0.1686275f, 0.3058824f, 0.3686275f, 0.9019608f));
+        SetColor_l1c08e4(button->sprite, UnkFadeColor(0.1686275f, 0.3058824f, 0.3686275f, 0.9019608f));
         SetSize_l1c08e4(button->sprite, size);
-        SetColor_l1c08e4(button->label, UnkButtonColor_l1c08e4(1.0f, 1.0f, 1.0f, 1.0f));
+        SetColor_l1c08e4(button->label, UnkFadeColor(1.0f, 1.0f, 1.0f, 1.0f));
         SetSize_l1c08e4(button->label, size);
         fn_71011ed018(static_cast<UnkGuiLabel*>(button->label), 0);
         fn_71011ed084(button->label, 1);
@@ -162,7 +158,7 @@ UnkMissionLogEntry_b59574* fn_71011c08e4(UnkMissionLogList* list, CStrId* text, 
             }
             fn_71011f8bdc(static_cast<UnkGuiSprite*>(line), CStrId("WhiteSquare", true));
             fn_71011f88e8(line, 0);
-            SetColor_l1c08e4(line, UnkButtonColor_l1c08e4(0.9198113f, 0.990566f, 1.0f, 1.0f));
+            SetColor_l1c08e4(line, UnkFadeColor(0.9198113f, 0.990566f, 1.0f, 1.0f));
             fn_71011d0088(line, false);
             fn_71011d968c(button, line);
         }
@@ -186,7 +182,7 @@ UnkMissionLogEntry_b59574* fn_71011c08e4(UnkMissionLogList* list, CStrId* text, 
             }
             fn_71011f8bdc(static_cast<UnkGuiSprite*>(line), CStrId("WhiteSquare", true));
             fn_71011f88e8(line, 0);
-            SetColor_l1c08e4(line, UnkButtonColor_l1c08e4(0.9198113f, 0.990566f, 1.0f, 1.0f));
+            SetColor_l1c08e4(line, UnkFadeColor(0.9198113f, 0.990566f, 1.0f, 1.0f));
             fn_71011d0088(line, false);
             fn_71011d968c(button, line);
         }

@@ -3,6 +3,7 @@
 // members (the grab id, the grab description at +0xf8, four counted links, three arrays whose first
 // one's entries point to slots that are cleared) and the component base.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "base/RefCounted.h"
 #include "base/UnkDestructors.h"
 #include "base/UnkSList.h"
 #include "base/global/CRntVector.h"
@@ -59,21 +60,13 @@ static inline void Erase(UnkGrabList_ovb0057* list, UnkGrabNode_l13b174* node) {
     }
 }
 
-// A counted link to a grabbed or grabbing actor; dropping the last reference releases it.
-struct UnkGrabLink_l13b174 {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void Release();  // 0x10
-    u32 ref_count;           // 0x8
-};
-
 struct UnkGrabLinkRef_l13b174 {
-    UnkGrabLink_l13b174* link;
+    base::RefCounted* link;  // counted link to a grabbed or grabbing actor
 
     ~UnkGrabLinkRef_l13b174() {
-        if (UnkGrabLink_l13b174* l = link) {
+        if (base::RefCounted* l = link) {
             if (--l->ref_count == 0)
-                l->Release();
+                l->Delete();
         }
     }
 };

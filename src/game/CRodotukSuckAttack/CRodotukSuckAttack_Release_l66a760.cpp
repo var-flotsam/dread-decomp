@@ -7,6 +7,7 @@
 #include "base/reflection/UnkReflCast.h"
 #include "game/CMovementComponent.h"
 #include "game/CRodotukSuckAttack.h"
+#include "game/UnkWeakHandleNode.h"
 #include "game_s2/WeakHandle.h"
 #include "types.h"
 
@@ -22,31 +23,26 @@ struct UnkSuckedBomb_l66a760 {
 };
 static_assert(__builtin_offsetof(UnkSuckedBomb_l66a760, link) == 0x4b0, "layout");
 
-struct UnkSuckNode_l66a760 {
-    WeakHandle* handle;
-    UnkSuckNode_l66a760* next;
-};
-
 struct UnkSuckAttack_l66a760 {
     u8 pad_0x0[0x8];
     UnkWeakTarget* owner;  // 0x8
     u8 pad_0x10[0x20];
     u32 count;                    // 0x30
-    UnkSuckNode_l66a760* head;    // 0x38
-    UnkSuckNode_l66a760* tail;    // 0x40
+    UnkWeakHandleNode* head;      // 0x38
+    UnkWeakHandleNode* tail;      // 0x40
     base::IAllocator* allocator;  // 0x48
 
     void RemoveAt(u32 index) {
         if (index >= count)
             return;
-        UnkSuckNode_l66a760* node = head;
+        UnkWeakHandleNode* node = head;
         if (!node)
             return;
-        UnkSuckNode_l66a760* next = node->next;
+        UnkWeakHandleNode* next = node->next;
         if (index == 0) {
             head = next;
         } else {
-            UnkSuckNode_l66a760* prev;
+            UnkWeakHandleNode* prev;
             u32 k = 0;
             do {
                 if (!next)
@@ -75,7 +71,7 @@ struct UnkSuckAttack_l66a760 {
 void fn_710066a760(UnkRodotukSuckAttack_l66a624* attack) {
     UnkSuckAttack_l66a760* self = reinterpret_cast<UnkSuckAttack_l66a760*>(attack);
     for (s32 i = self->count - 1; i >= 0; --i) {
-        UnkSuckNode_l66a760* node = self->head;
+        UnkWeakHandleNode* node = self->head;
         for (u32 j = 0; j < (u32)i; ++j)
             node = node->next;
         if (WeakHandle* handle = node->handle) {

@@ -8,6 +8,7 @@
 #include "game/UnkTU108.h"
 #include "game/UnkTU109.h"
 #include "game/behaviortree/CBehavior.h"
+#include "game/logic/collision/UnkPolygonShape_ee29a0.h"
 #include "types.h"
 
 // Signature as src/game/behaviortree/CStopWatchAction/fn_7100392704.cpp declares it (it returns whether the
@@ -22,18 +23,9 @@ struct UnkDirVec2_ovb0113 {
 // As its definition (src/game/UnkTU108/fn_71001186d8.cpp) has it.
 struct UnkPolygon108;
 
-struct UnkCollection_ovb0113 {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10();
-    virtual s32 GetType();
-    u8 pad_0x8[0xa0];
-    u8 polygons[1];  // 0xa8
-};
-
 struct UnkFloorShape_ovb0113 {
     u8 pad_0x0[0x158];
-    UnkCollection_ovb0113* collection;
+    UnkPolygonShape_ee29a0* collection;
 };
 struct UnkFloorOwner_ovb0113 {
     u8 pad_0x0[0x10];
@@ -71,17 +63,17 @@ s32 CSetClockwiseDirBlcValueAction_SetPropToSignedMultiplierByTargetDir(UnkClock
     UnkFloor_ovb0113* floor = actor->floor;
     if (!floor || !floor->owner || !floor->owner->shape)
         return 6;
-    UnkCollection_ovb0113* collection = floor->owner->shape->collection;
+    UnkPolygonShape_ee29a0* collection = floor->owner->shape->collection;
     f32 tx = target->x;
     f32 ty = target->y;
     f32 ax = actor->x;
     f32 ay = actor->y;
-    if (collection->GetType() != 16 || !collection)
+    if (collection->Kind() != 16 || !collection)
         return 6;
     tx -= ax;
     ty -= ay;
     UnkStruct_0x48* polygon =
-        ResolveHandleToPoolSlot(reinterpret_cast<UnkPool_0x48*>(collection->polygons), floor->polygon);
+        ResolveHandleToPoolSlot(reinterpret_cast<UnkPool_0x48*>(&collection->field_0xa8), floor->polygon);
     u16 index = floor->polygon_index;
     UnkDirVec2_ovb0113 dir;
     dir.x = tx;

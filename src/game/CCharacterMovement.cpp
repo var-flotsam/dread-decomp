@@ -6,16 +6,18 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkDestructors.h"
 #include "base/math/CVector.h"
+#include "base/math/UnkProjected2D.h"
 #include "game/CCharacterMovement.h"
+#include "game/UnkBox3.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkHitRefA_ovb0198u.h"
 #include "game/UnkHitRefB_ovb0198u.h"
+#include "game/UnkHitSegment2D.h"
 #include "game/UnkHitVec_ovb0198u.h"
 #include "game/UnkTU2510.h"
 #include "game/UnkTU365.h"
 #include "types.h"
 
-using base::math::CVector2D;
 using base::math::CVector3D;
 
 // A collision hit (0x48 bytes): the object hit and a second reference, an id, the point, the
@@ -78,42 +80,17 @@ struct UnkSegmentHitQuery {
     ~UnkSegmentHitQuery() { vtable = g_unk_7101a20ed8 + 2; }
 };
 
-// The segment fn_7100d5c518 tests: its two ends and the vector between them.
-struct UnkHitSegment {
-    CVector2D start;
-    CVector2D end;
-    CVector2D delta;
-
-    UnkHitSegment(const CVector2D& s, const CVector2D& e) {
-        start.x = s.x;
-        start.y = s.y;
-        end.x = e.x;
-        end.y = e.y;
-        delta.x = e.x - s.x;
-        delta.y = e.y - s.y;
-    }
-};
-
 // The tree query (src/game_hi/fn_7100d5c518.cpp, whose names for the tree and the box these are).
 struct UnkTree;
 struct UnkBox;
 
-// A 3D point projected onto the plane (fn_710007b430 builds it in place).
-struct UnkProbePoint2D : CVector2D {
-    explicit UnkProbePoint2D(const CVector3D& v) { fn_710007b430(this, &v); }
-};
-
 // The owner's shape at +0x158: its vf_0x28 gives the bounding box of the shape at its +0x8.
-struct UnkProbeBounds {
-    CVector3D min;
-    CVector3D max;
-};
 struct UnkMovementShape {
     void** vtable;
     u8 field_0x8[1];
 
-    UnkProbeBounds GetBounds() {
-        return reinterpret_cast<UnkProbeBounds (*)(UnkMovementShape*, void*)>(vtable[0x28 / 8])(this, field_0x8);
+    UnkBox3 GetBounds() {
+        return reinterpret_cast<UnkBox3 (*)(UnkMovementShape*, void*)>(vtable[0x28 / 8])(this, field_0x8);
     }
 };
 struct UnkCharacterMovement {
@@ -132,7 +109,7 @@ bool fn_7100977e50(UnkCharacterMovement* self, f32 max_dot, f32 extra, f32 step,
     UnkGameManager* gm = g_unk_7101d47310;
     UnkTree* tree = gm->field_0x608 ? static_cast<UnkTree*>(gm->field_0x608->field_0x820) : nullptr;
 
-    UnkProbeBounds bounds = self->shape->GetBounds();
+    UnkBox3 bounds = self->shape->GetBounds();
     f32 sum_x = bounds.min.x + bounds.max.x;
     f32 sum_z = bounds.min.z + bounds.max.z;
     f32 center_y = (bounds.min.y + bounds.max.y) * 0.5f;
@@ -156,7 +133,7 @@ bool fn_7100977e50(UnkCharacterMovement* self, f32 max_dot, f32 extra, f32 step,
     f32 dz = dir->z * length - bz;
 
     UnkSegmentHitQuery query(start);
-    UnkHitSegment segment(UnkProbePoint2D(start), UnkProbePoint2D(CVector3D{dx + start.x, dy + start.y, dz + start.z}));
+    UnkHitSegment2D segment(UnkProjected2D(start), UnkProjected2D(CVector3D{dx + start.x, dy + start.y, dz + start.z}));
 
     bool result;
     if (tree == nullptr || !fn_7100d5c518(tree, mask, reinterpret_cast<const UnkBox*>(&segment), &query, 2)) {

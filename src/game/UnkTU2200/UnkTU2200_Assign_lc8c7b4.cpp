@@ -9,6 +9,7 @@
 #include "game/UnkElem40_b42a3.h"
 #include "game/UnkElemA0Array_b42a3.h"
 #include "game/UnkPathArray_b239.h"
+#include "game/UnkSpitVec3_3f3e04.h"
 #include "game/UnkTU2200.h"
 #include "types.h"
 
@@ -23,19 +24,6 @@ struct UnkPathEntry_b239;
 
 UnkElemA0Array_b42a3* fn_7100c8cb88(UnkElemA0Array_b42a3* self, const UnkElemA0Array_b42a3* other);
 UnkPathArray_b239* fn_7100c8cc78(UnkPathArray_b239* self, const UnkPathArray_b239* other);
-
-struct UnkVec3f_c8c7b4 {
-    f32 x;
-    f32 y;
-    f32 z;
-
-    UnkVec3f_c8c7b4& operator=(const UnkVec3f_c8c7b4& other) {
-        x = other.x;
-        y = other.y;
-        z = other.z;
-        return *this;
-    }
-};
 
 // The takes: the old ones are destroyed, then the other's are appended after reserving its capacity.
 struct UnkTakeList_c8c7b4 : UnkElem40Array_b42a3 {
@@ -77,7 +65,7 @@ struct UnkRecord_c8c7b4 {
     u32 field_0x0;
     CStrId field_0x8;
     CFilePathStrId field_0x10;
-    UnkVec3f_c8c7b4 field_0x18;
+    UnkSpitVec3_3f3e04 field_0x18;
     CStrId field_0x28;
     CStrId field_0x30;
     CStrId field_0x38;

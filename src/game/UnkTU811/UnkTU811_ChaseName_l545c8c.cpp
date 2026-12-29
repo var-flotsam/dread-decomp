@@ -2,6 +2,7 @@
 // pending request first) and, when it names one, decides whether to keep chasing it through fn_7100546074,
 // clearing the name when that says so. Answers false while the chase timer has run out.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "base/UnkTunableLine.h"
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkClassGetters.h"
@@ -26,26 +27,7 @@ using base::global::CStrId;
 // CEmmyAIComponent's class, which its getter (fn_710053b934, in this unit) builds and returns.
 extern base::reflection::CClass g_unk_71726e2950 __attribute__((visibility("hidden")));
 
-// A string with 0x100 bytes of inline storage.
-struct UnkInlineString_l545c8c {
-    u8 str[0x30];
-    char* storage_vtable;  // +0x30
-    u8 buffer[0x100];
-    u64 field_0x138;
-    u32 field_0x140;
-
-    CRntString* Str() { return reinterpret_cast<CRntString*>(str); }
-    UnkInlineString_l545c8c() {
-        CRntString_InitWithAllocator(Str(), reinterpret_cast<base::IAllocator*>(&storage_vtable));
-        storage_vtable = reinterpret_cast<char*>(g_inline_string_256_allocator_vtable + 2);
-        field_0x138 = 0;
-        field_0x140 = 0;
-    }
-    ~UnkInlineString_l545c8c() {
-        CRntString_Clear(Str());
-        CRntString_Destroy(Str());
-    }
-};
+struct UnkInlineString_l545c8c;  // a UnkTunableLine
 
 struct UnkFrameTimer_l545c8c {
     u8 pad_0x0[0x2c];
@@ -131,7 +113,7 @@ static inline bool GetFlag(CBlackboard::CSection* section, UnkPropertyName* name
     return *out;
 }
 
-static inline void ReadName(CBlackboard* blackboard, UnkInlineString_l545c8c* name) {
+static inline void ReadName(CBlackboard* blackboard, UnkTunableLine* name) {
     if (CBlackboard::CSection* s = fn_7101047270(blackboard, g_unk_71726b7cb8))
         fn_7100395c38(s, &g_unk_71726debd8, name->Str());
 }
@@ -148,7 +130,7 @@ bool fn_7100545c8c(UnkEmmyComponent_l545c8c* self, bool* chase) {
             return false;
     }
 
-    UnkInlineString_l545c8c name;
+    UnkTunableLine name;
     if (ai->chasing || self->requested) {
         ReadName(&ai->blackboard, &name);
     } else {
@@ -174,7 +156,7 @@ bool fn_7100545c8c(UnkEmmyComponent_l545c8c* self, bool* chase) {
         if (fn_71010cc3a4(movement) == 1 || *chase) {
             if (fn_71011782ec(anim, 0xf4061ff25a2163d6) ||
                 (!fn_710117b348(anim, fn_7100d2b3a8()) && !fn_710117b348(anim, fn_7100c35eb8()))) {
-                if (fn_7100546074(self, &name, chase))
+                if (fn_7100546074(self, reinterpret_cast<UnkInlineString_l545c8c*>(&name), chase))
                     SetValue(&ai->blackboard, &g_unk_71726debd8, &g_empty_str_id);
             }
         }

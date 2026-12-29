@@ -28,6 +28,7 @@
 #include "game/CModelUpdaterComponent.h"
 #include "game/GetOrGrowOwnedListAt.h"
 #include "game/UnkActor.h"
+#include "game/UnkFadeColor.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkGrabAnswer_ovb0014.h"
 #include "game/UnkGrabVec_b58a3.h"
@@ -229,11 +230,6 @@ struct UnkStruct_710050f26c;
 struct UnkColorIn_710050f26c;
 struct UnkColor_710050f26c;
 
-struct UnkColor_ovb0014 {
-    f32 r, g, b, a;
-    UnkColor_ovb0014(f32 r_, f32 g_, f32 b_, f32 a_) : r(r_), g(g_), b(b_), a(a_) {}
-};
-
 struct UnkGrabAttack_ovb0014c {
     u8 pad_0x0[0x6b8];
     f32 field_0x6b8;
@@ -264,8 +260,8 @@ void CEmmyGrabSamusAttack_UpdateEffectsFromCountdown(UnkGrabSm_b61* sm) {
         self->field_0x6d0 = 2.0f;
         self->field_0x6d4 = 0.9f;
         self->field_0x6cc = t;
-        UnkColor_ovb0014 color(0.3f, 0.3f, 0.0f, 0.9f);
-        UnkColor_ovb0014 color2(0.5f, 0.5f, 0.0f, 0.9f);
+        UnkFadeColor color(0.3f, 0.3f, 0.0f, 0.9f);
+        UnkFadeColor color2(0.5f, 0.5f, 0.0f, 0.9f);
         fn_710050f26c(reinterpret_cast<UnkStruct_710050f26c*>(self), 2.0f,
                       reinterpret_cast<const UnkColorIn_710050f26c*>(&color), t,
                       reinterpret_cast<const UnkColor_710050f26c*>(&color2), 0.2f);

@@ -2,39 +2,18 @@
 // its four string ids, then destroys the CAbility part (its six value holders, the member at +0x10) and runs
 // the game object's destructor (fn_7101043934).
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
-#include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/CAbility.h"
 #include "game/CAbilityEnergyWave.h"
 #include "game/CGameObject.h"
+#include "game/UnkAbilityMember.h"
+#include "game/UnkListSet.h"
 #include "types.h"
 
-using base::global::CRntVector;
 using base::global::CStrId;
 
 struct UnkCameraCtrl_ovb0049;
-
-// Three lists; the first holds the addresses of slots that refer back to this set.
-struct UnkListSet_l305dc0 {
-    CRntVector<void**> slots;
-    CRntVector<void*> field_0x28;
-    CRntVector<void*> field_0x50;
-    u8 pad_0x78[0x8];
-
-    void Release() {
-        void*** end = slots.data + slots.count;
-        for (void*** it = slots.data; it != end; ++it)
-            **it = nullptr;
-        slots.Clear();
-        field_0x28.Clear();
-        field_0x50.Clear();
-        field_0x50.Free();
-        field_0x28.Free();
-        slots.Free();
-    }
-};
-static_assert(sizeof(UnkListSet_l305dc0) == 0x80, "UnkListSet_l305dc0 layout");
 
 // A value holder: a reflected value and four pairs cleared on destruction.
 struct UnkValueHolder_l305dc0 {
@@ -55,18 +34,10 @@ struct UnkValueHolder_l305dc0 {
 };
 static_assert(sizeof(UnkValueHolder_l305dc0) == 0x70, "UnkValueHolder_l305dc0 size");
 
-struct UnkAbilityMember_l305dc0 {
-    void** vtable;
-    u64 field_0x8;
-    u64 field_0x10;
-    u64 field_0x18;
-    u32 field_0x20;
-};
-
 struct UnkEnergyWave_l305dc0 {
     void** vtable;
     u64 field_0x8;
-    UnkAbilityMember_l305dc0 member;  // 0x10
+    UnkAbilityMember member;  // 0x10
     u8 pad_0x38[0xb0];
     UnkValueHolder_l305dc0 holders[6];  // 0xe8
     u8 pad_0x388[0x8];
@@ -75,7 +46,7 @@ struct UnkEnergyWave_l305dc0 {
     CStrId field_0x3a0;
     CStrId gun_id;  // 0x3a8
     u8 pad_0x3b0[0x60];
-    UnkListSet_l305dc0 sets[3];  // 0x410
+    UnkListSet sets[3];  // 0x410
 
     // CAbility's part of the destructor.
     void DestroyAbility() {

@@ -8,17 +8,11 @@
 #include "game/UnkNavMeshCell.h"
 #include "game/UnkNavMeshHit.h"
 #include "game/UnkNavMeshManager.h"
+#include "game/UnkNavMovementView.h"
 #include "game/UnkTU362.h"
 #include "types.h"
 
 using base::math::CVector2D;
-
-struct UnkMovementNav_A3_b67 {
-    void** vtable;
-    UnkNavMeshHit vf_0x2d8() {
-        return reinterpret_cast<UnkNavMeshHit (*)(UnkMovementNav_A3_b67*)>(vtable[0x2d8 / 8])(this);
-    }
-};
 
 struct UnkInfesterBallAI_A3_b67 {
     u8 pad_0x0[0x30];
@@ -26,7 +20,7 @@ struct UnkInfesterBallAI_A3_b67 {
 };
 
 bool fn_71005d2334(UnkInfesterBallAI_A3_b67* self, u16 cell) {
-    auto* movement = static_cast<UnkMovementNav_A3_b67*>(self->owner->field_0x218);
+    auto* movement = static_cast<UnkNavMovementView*>(self->owner->field_0x218);
     if (!movement)
         return true;
     UnkNavMeshHit hit = movement->vf_0x2d8();

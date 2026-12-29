@@ -4,6 +4,7 @@
 #include "base/math/CVector.h"
 #include "base/math/CVectorOps.h"
 #include "base/math/Matrix44.h"
+#include "base/math/UnkProjected2D.h"
 #include "base/math/UnkSegment2D.h"
 #include "game/UnkBallHit_l5cf2e8.h"
 #include "game/UnkGameManager.h"
@@ -78,11 +79,6 @@ struct UnkInfesterBallAI_l5d13f8 {
 };
 static_assert(__builtin_offsetof(UnkInfesterBallAI_l5d13f8, direction) == 0x14778, "AI layout");
 
-// A point projected onto the plane.
-struct UnkBallPoint2D_l5d13f8 : CVector2D {
-    explicit UnkBallPoint2D_l5d13f8(const CVector3D& v) { fn_710007b430(this, &v); }
-};
-
 // The direction along the ground that the ball rolls in.
 static inline UnkVec2Result SideOf(const bool& backwards) {
     const UnkVec2Result right(1.0f, 0.0f);
@@ -98,8 +94,8 @@ static inline CVector2D Scaled(const UnkVec2Result& v, f32 s) {
 bool fn_71005d13f8(UnkInfesterBallAI_l5d13f8* self, bool* burst) {
     const bool backwards = self->backwards;
     UnkBallSegment_l5d13f8 segment(
-        UnkBallPoint2D_l5d13f8(self->owner->Pos()),
-        UnkBallPoint2D_l5d13f8(self->owner->Pos()) + Scaled(SideOf(backwards), self->owner->field_0x37c + 10.0f));
+        UnkProjected2D(self->owner->Pos()),
+        UnkProjected2D(self->owner->Pos()) + Scaled(SideOf(backwards), self->owner->field_0x37c + 10.0f));
 
     if (fn_710002614c(&self->owner->transform).m[5] > 0.7f && fn_710002614c(&self->owner->transform).m[5] < 1.0f) {
         const CVector2D from{self->owner->transform.m[3], self->owner->transform.m[7]};

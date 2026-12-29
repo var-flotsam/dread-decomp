@@ -18,6 +18,7 @@
 
 #include "base/UnkCloneHelpers.h"
 #include "base/DeferredSet.h"
+#include "base/UnkStrIdPair.h"
 #include "base/global/CRntSmallDictionary.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
@@ -272,11 +273,6 @@ void fn_71009c1180(UnkNavMeshItemUpdate_ovb0100* self) {
 
 // ---- A pair of string ids ----
 
-struct UnkNavIdPair_ovb0100 {
-    CStrId first;
-    CStrId second;
-};
-
 struct UnkNavPairSink_ovb0100 {
     virtual void vf_0x0();
     virtual void vf_0x8();
@@ -287,7 +283,7 @@ struct UnkNavPairSink_ovb0100 {
     virtual void vf_0x30();
     virtual void vf_0x38();
     virtual void vf_0x40();
-    virtual void vf_0x48(UnkNavIdPair_ovb0100* pair);
+    virtual void vf_0x48(UnkStrIdPair* pair);
 };
 
 struct UnkNavPairOwner_ovb0100 {
@@ -297,7 +293,10 @@ struct UnkNavPairOwner_ovb0100 {
     s32 released;  // 0x48
 };
 
-void fn_71009c189c(UnkNavPairOwner_ovb0100* self, UnkNavIdPair_ovb0100* pair) {
+struct UnkNavIdPair_ovb0100;
+
+void fn_71009c189c(UnkNavPairOwner_ovb0100* self, UnkNavIdPair_ovb0100* ids) {
+    UnkStrIdPair* pair = reinterpret_cast<UnkStrIdPair*>(ids);
     if (!pair)
         return;
     pair->second.Reset();

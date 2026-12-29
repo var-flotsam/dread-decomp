@@ -13,6 +13,7 @@
 #include "game/UnkGameManager.h"
 #include "game/UnkGameManagerIdTable.h"
 #include "game/UnkHitVec_l64b884.h"
+#include "game/UnkHitWithoutRefs.h"
 #include "game/UnkQueryBox.h"
 #include "game/UnkTU109.h"
 #include "game/UnkTU1119.h"
@@ -151,23 +152,10 @@ struct UnkContactList_l700734 {
 };
 #pragma pack(pop)
 
-struct UnkRayHit_l700734 {
-    s32 id;
-    UnkHitVec_l64b884 point;
-    UnkHitVec_l64b884 field_0x10;
-    UnkHitVec_l64b884 normal;
-    u32 field_0x28;
-    u32 flags;
-
-    UnkRayHit_l700734()
-        : id(-1), point(0.0f, 0.0f, 0.0f), field_0x10(0.0f, 0.0f, 0.0f), normal(0.0f, 0.0f, 0.0f), field_0x28(0),
-          flags(0) {}
-};
-
 // A ray query: the nearest hit along a segment.
 struct UnkRayQuery_l700734 {
     void** vtable;
-    UnkRayHit_l700734 hit;  // 0x8
+    UnkHitWithoutRefs hit;  // 0x8
     bool found;             // 0x38
     u32 field_0x3c;
     CVector3D origin;  // 0x40

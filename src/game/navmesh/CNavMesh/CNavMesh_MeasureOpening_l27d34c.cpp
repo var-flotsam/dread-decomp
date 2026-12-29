@@ -14,6 +14,7 @@
 #include "game/UnkTU2568.h"
 #include "game/UnkTU367.h"
 #include "game/navmesh/CNavMesh.h"
+#include "game/navmesh/UnkNavMeshCellSlot.h"
 #include "types.h"
 
 using base::math::CVector2D;
@@ -32,16 +33,10 @@ struct UnkEdge_l27d34c {
 };
 static_assert(sizeof(UnkEdge_l27d34c) == 0x38, "UnkEdge_l27d34c layout");
 
-struct UnkCellSlot_l27d34c {
-    UnkNavMeshCell cell;
-    u8 pad[0x70 - sizeof(UnkNavMeshCell)];
-};
-static_assert(sizeof(UnkCellSlot_l27d34c) == 0x70, "UnkCellSlot_l27d34c layout");
-
 struct UnkMesh_l27d34c {
     u8 pad_0x0[0x290];
-    UnkCellSlot_l27d34c* cells;  // 0x290
-    u32 cell_count;              // 0x298
+    UnkPaddedNavMeshCell* cells;  // 0x290
+    u32 cell_count;               // 0x298
 };
 
 // The manager's query result: the cell and side it stopped at, and the contact there.

@@ -4,6 +4,7 @@
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CStrId.h"
 #include "base/snd/SoundHandle.h"
+#include "base/snd/SoundSlot.h"
 #include "game/UnkTU2523.h"
 #include "game/sound/UnkSoundDesc.h"
 #include "types.h"
@@ -31,14 +32,9 @@ void refl_UnkStaticsUse_710086bd4c(void** out) {
     out[4] = &unk_statics_anchor;
 }
 
-struct UnkSoundRefView_l86bd4c {
-    void* sound;
-    s64 serial;
-};
-
 static inline bool Playing(const base::snd::SoundHandle& handle) {
-    const UnkSoundRefView_l86bd4c* ref = reinterpret_cast<const UnkSoundRefView_l86bd4c*>(handle.ref);
-    return ref && ref->serial == handle.serial && handle.serial != -1 && ref->sound;
+    const base::snd::SoundSlot* ref = handle.ref;
+    return ref && ref->serial == handle.serial && handle.serial != -1 && ref->object;
 }
 
 struct UnkHeatableShield_l86bd4c {

@@ -10,7 +10,6 @@
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "game/CAbilityEnergyWave.h"
-#include "game/CAbilityGhostAura.h"
 #include "game/CCharClassEventScenarioComponent.h"
 #include "game/CCharClassMushroomPlatformComponent.h"
 #include "game/CInputComponent.h"
@@ -20,8 +19,8 @@
 #include "game/UnkTU362.h"
 #include "game/UnkTU39.h"
 #include "game/UnkTU883.h"
+#include "game/UnkWeakListener.h"
 #include "game/navmesh/SNavMeshPath.h"
-#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 using base::FixedVector;
@@ -180,27 +179,6 @@ struct UnkWatch_l0f8b98 : UnkWatchBase_l0f8b98 {
 };
 static_assert(sizeof(UnkWatch_l0f8b98) == 0x50, "layout");
 
-// A listener that unregisters from its link's owner (fn_710117b3f0) on destruction.
-struct UnkWeakListener_l0f8b98 {
-    void** vtable;
-    u8 pad_0x8[0x10];
-    WeakHandle* link;
-
-    ~UnkWeakListener_l0f8b98() {
-        vtable = &g_unk_7101a22d48[2];
-        if (WeakHandle* l = link) {
-            bool held = true;
-            if (UnkWeakTarget* owner = l->target) {
-                fn_710117b3f0(owner, this);
-                l = link;
-                held = l != nullptr;
-            }
-            if (held && --l->ref_count == 0)
-                l->vf_0x10();
-        }
-    }
-};
-
 struct UnkMapNode_l0f8b98 {
     u8 pad_0x0[0x8];
     UnkMapNode_l0f8b98* next;
@@ -272,7 +250,7 @@ struct UnkAIComponentD_l0f8b98 {
     u8 path[0x12a88];  // 0x19c8
     UnkNavPoint_l0f8b98 points[3];  // 0x14450
     u8 pad_0x1448c[0xc];
-    UnkWeakListener_l0f8b98 listener;  // 0x14498
+    UnkWeakListener listener;          // 0x14498
     UnkMap_l0f8b98 map;  // 0x144b8
     u8 pad_0x14500[0x20];
     CRntVector<void*> list_0x14520;
@@ -308,7 +286,7 @@ void fn_71010f8b98(UnkAIComponentD_l0f8b98* self) {
     self->list_0x14548.Free();
     self->list_0x14520.Free();
     self->map.~UnkMap_l0f8b98();
-    self->listener.~UnkWeakListener_l0f8b98();
+    self->listener.~UnkWeakListener();
     self->points[2].~UnkNavPoint_l0f8b98();
     self->points[1].~UnkNavPoint_l0f8b98();
     self->points[0].~UnkNavPoint_l0f8b98();

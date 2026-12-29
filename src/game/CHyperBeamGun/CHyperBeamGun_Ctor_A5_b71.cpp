@@ -37,7 +37,7 @@ struct UnkHyperBeamGunCtor_A5_b71 {
     base::snd::SoundHandle sound_a;  // 0x18a8
     base::snd::SoundHandle sound_b;  // 0x18b8
     base::snd::SoundHandle sound_c;  // 0x18c8
-    UnkHyperRef_A5_b71 ref_a;  // 0x18d8
+    base::snd::SoundHandle ref_a;  // 0x18d8
     UnkHyperRef_A5_b71 ref_b;  // 0x18e8
     u16 field_0x18f8;
     u8 field_0x18fa;

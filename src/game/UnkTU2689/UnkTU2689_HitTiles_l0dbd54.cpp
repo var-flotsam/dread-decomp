@@ -11,6 +11,7 @@
 #include "base/reflection/UnkReflCast.h"
 #include "game/CAbilityEnergyWave.h"
 #include "game/CBreakableTileGroup.h"
+#include "game/UnkBox3.h"
 #include "game/UnkHitFlags_b152.h"
 #include "types.h"
 
@@ -102,17 +103,12 @@ struct UnkPlayerMovement_l0dbd54 {
     UnkActor_l0dbd54* actor;  // 0x30
 };
 
-struct UnkBounds_l0dbd54 {
-    CVector3D min;
-    CVector3D max;
-};
-
 struct UnkShape_l0dbd54 {
     void** vtable;
     u8 local[8];
 
-    UnkBounds_l0dbd54 Bounds() {
-        return reinterpret_cast<UnkBounds_l0dbd54 (*)(UnkShape_l0dbd54*, const void*)>(vtable[0x28 / 8])(this, local);
+    UnkBox3 Bounds() {
+        return reinterpret_cast<UnkBox3 (*)(UnkShape_l0dbd54*, const void*)>(vtable[0x28 / 8])(this, local);
     }
 };
 
@@ -178,7 +174,7 @@ void fn_71010dbd54(UnkPlayerMovement_l0dbd54* self, const UnkHitList_l0dbd54* co
                 fn_7100ca35ec(reinterpret_cast<UnkTileGroupC*>(group), reinterpret_cast<UnkTile_l0dbd54*>(tile)->id, 9,
                               stops, 0);
             if (!stops) {
-                const UnkBounds_l0dbd54 bounds = step->body->shape->Bounds();
+                const UnkBox3 bounds = step->body->shape->Bounds();
                 UnkTileHit_l0dbd54 tiles[16];
                 u32 tile_count = 0;
                 if (FindTiles(group, step->position + bounds.min, step->position + bounds.max, tiles, tile_count) &&

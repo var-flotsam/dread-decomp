@@ -9,6 +9,7 @@
 #include "game/CChozoWarriorXAIComponent.h"
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkPlayer.h"
 #include "game/UnkPlayerObject.h"
 #include "game/UnkTU2553.h"
 #include "types.h"
@@ -22,13 +23,6 @@ struct UnkObject_710048a474 {
 };
 
 using UnkAttack = UnkAnimationComponent;
-
-struct UnkPlayer {
-    u8 pad_0x0[0x1c0];
-    UnkPlayerObject* field_0x1c0;
-    u8 pad_0x1c8[0x58];
-    UnkAttack* field_0x220;
-};
 
 struct UnkOwner_710048a474 {
     u8 pad_0x0[0x220];
@@ -63,7 +57,7 @@ void fn_710048a474(UnkSelf_710048a474* self, f32 delta) {
     UnkPlayer* player = fn_7100dec788(g_unk_7101d47310);
     if (!player)
         return;
-    UnkAttack* attack = player->field_0x220;
+    UnkAttack* attack = static_cast<UnkAttack*>(player->field_0x220);
     if (!attack)
         return;
     if (!fn_710117b348(attack, fn_7100c63ac8()))
@@ -77,7 +71,7 @@ void fn_710048a474(UnkSelf_710048a474* self, f32 delta) {
     player = fn_7100dec788(g_unk_7101d47310);
     if (!player)
         return;
-    UnkPlayerObject* object = player->field_0x1c0;
+    UnkPlayerObject* object = reinterpret_cast<UnkPlayerObject*>(player->field_0x1c0);
     if (!object)
         return;
     f32 scaled = 0.7f * object->field_0x50;

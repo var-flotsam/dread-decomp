@@ -12,6 +12,7 @@
 #include "base/reflection/UnkReflCast.h"
 #include "game/CCentralUnitAIComponent.h"
 #include "game/CItemLifeComponent.h"
+#include "game/UnkBlackboardIdList.h"
 #include "game/UnkModelManager.h"
 #include "game/UnkNavMeshManager.h"
 #include "game/UnkTU1376.h"
@@ -84,13 +85,6 @@ struct UnkDoorState_l8ceda0 : UnkDoorStateBase_l8ceda0 {
 };
 static_assert(sizeof(UnkDoorState_l8ceda0) == 0x70, "UnkDoorState_l8ceda0 layout");
 
-// The string id and table fn_71008dbbdc builds.
-struct UnkDoorIdList_l8ceda0 {
-    u8 field_0x0;
-    base::UnkStrIdMember id;
-    UnkOwnedStrIdTable table;
-};
-
 // The navigation links the door added; destroying them forgets them.
 struct UnkDoorLinks_l8ceda0 : base::UnkCountedArray<UnkNode_71002b5698*, 8> {
     ~UnkDoorLinks_l8ceda0() { count = 0; }
@@ -154,7 +148,7 @@ struct UnkDoorLifeD_l8ceda0 {
     UnkDoorState_l8ceda0 state2;    // 0x540
     UnkDoorState_l8ceda0 state3;    // 0x5b0
     u8 pad_0x620[0x40];
-    UnkDoorIdList_l8ceda0 ids;  // 0x660
+    UnkBlackboardIdList ids;  // 0x660 (fn_71008dbbdc builds it)
     u8 pad_0x698[0x728 - 0x698];
     CRntVector<void*> field_0x728;  // 0x728
     UnkDoorLinks_l8ceda0 links;     // 0x750
@@ -236,7 +230,7 @@ void fn_71008ceda0(void* p) {
     fn_71008cf3ac(reinterpret_cast<UnkListSets_l8cf3ac*>(self->field_0x7c8));
     self->links.~UnkDoorLinks_l8ceda0();
     self->field_0x728.Free();
-    self->ids.~UnkDoorIdList_l8ceda0();
+    self->ids.~UnkBlackboardIdList();
     self->state3.~UnkDoorState_l8ceda0();
     self->state2.~UnkDoorState_l8ceda0();
     self->state1.~UnkDoorState_l8ceda0();

@@ -15,6 +15,7 @@
 #include "game/UnkGameManager.h"
 #include "game/UnkGuiDisplayObject.h"
 #include "game/UnkGuiEvent.h"
+#include "game/UnkGuiInputEvent.h"
 #include "game/UnkTU0.h"
 #include "game/UnkTU2553.h"
 #include "types.h"
@@ -57,13 +58,6 @@ struct UnkDlgIngameMenu_lb018fc {
 struct UnkDlgMainMenu_lb018fc {
     u8 pad_0x0[0x278];
     s32 state;
-};
-
-struct UnkDlgEvent_lb018fc {
-    u8 pad_0x0[0x8];
-    s32 kind;
-    u8 pad_0xc[0xe];
-    bool handled;  // 0x1a
 };
 
 struct UnkDlgOwner_lb018fc {
@@ -117,7 +111,7 @@ static inline void Fire(CStrId& function, UnkDlgAction_lb018fc& action) {
 
 void CDialogComposition_PassEventToLabelOrClosePage(UnkMissionLogTarget_ovb0079* target, UnkGuiEvent* gui_event) {
     UnkDialog_lb018fc* self = reinterpret_cast<UnkDialog_lb018fc*>(target);
-    UnkDlgEvent_lb018fc* event = reinterpret_cast<UnkDlgEvent_lb018fc*>(gui_event);
+    UnkGuiInputEvent* event = reinterpret_cast<UnkGuiInputEvent*>(gui_event);
     if (event && event->handled)
         return;
     if (!self->active || !self->owner->active)
@@ -125,7 +119,7 @@ void CDialogComposition_PassEventToLabelOrClosePage(UnkMissionLogTarget_ovb0079*
     if (event->kind != 0x12 || MenuIdle()) {
         UnkGuiObj* label = FindLabel(self, g_unk_717275db70);
         if (fn_71011ef54c(label) < fn_71011ef544(label)) {
-            reinterpret_cast<void (*)(UnkGuiObj*, UnkDlgEvent_lb018fc*)>(
+            reinterpret_cast<void (*)(UnkGuiObj*, UnkGuiInputEvent*)>(
                 (*reinterpret_cast<void***>(label))[0xf0 / 8])(label, event);
         } else {
             CDialogComposition_ClosePage(reinterpret_cast<UnkDialogClose_ovb0069*>(self));

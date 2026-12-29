@@ -7,6 +7,7 @@
 #include <new>
 
 #include "../game_aca57c/UnkBufferString.h"
+#include "base/UnkDestructors.h"
 #include "base/global/CRntSmallDictionary.h"
 #include "base/global/CRntString.h"
 #include "base/global/CRntVector.h"
@@ -14,11 +15,11 @@
 #include "base/global/UnkTwoStepStrId.h"
 #include "game/UnkBufferStringPool.h"
 #include "game/UnkTU2564.h"
+#include "game/UnkWords5.h"
 #include "types.h"
 
+using base::UnkStrIdMember;
 using base::global::CStrId;
-using base::global::StringPoolEntry;
-using base::global::StringPool;
 
 using UnkString40_b49 = UnkBufferString<0x40, g_inline_string_64_allocator_vtable>;
 
@@ -26,15 +27,6 @@ struct UnkWord_b49 {
     u32 value;
 
     UnkWord_b49(const UnkWord_b49& other) : value(other.value) {}
-};
-
-// Copied as a 0x14-byte block.
-struct UnkWords5_b49 {
-    u32 field_0x0;
-    u32 field_0x4;
-    u32 field_0x8;
-    u32 field_0xc;
-    u32 field_0x10;
 };
 
 struct UnkIdsString40_b49 {
@@ -45,7 +37,7 @@ struct UnkIdsString40_b49 {
     UnkString40_b49 field_0x20;
     UnkWord_b49 field_0xa8;
     UnkWord_b49 field_0xac;
-    UnkWords5_b49 field_0xb0;
+    UnkWordBlock5 field_0xb0;
 };
 static_assert(sizeof(UnkIdsString40_b49) == 0xc8, "UnkIdsString40_b49 layout");
 
@@ -123,28 +115,6 @@ void fn_7100e6dfbc(UnkIdsString40_b49* self) {
     self->field_0xb0.field_0x10 = 0;
 }
 
-// A key as the Reserve moves it (as src/base/UnkResFactoryRegistry_Reserve_b49.cpp's
-// UnkRegistryEntryId): the moved-from id is cleared, then released in two steps.
-struct UnkKeyId_b49 {
-    StringPoolEntry* data;
-
-    UnkKeyId_b49(UnkKeyId_b49&& other) : data(other.data) {
-        other.data = &g_string_pool->empty;
-    }
-    ~UnkKeyId_b49() {
-        if (StringPool* pool = g_string_pool) {
-            if (data && data != &pool->empty) {
-                --data->ref_count;
-                if (data->ref_count == 0) {
-                    StringPool_Release(pool, data);
-                    pool = g_string_pool;
-                }
-            }
-            data = &pool->empty;
-        }
-    }
-};
-
 // The Reserve of the keyed array of 0x18-byte records (fn_7100e71984): the records are moved over and
 // destroyed inline, the string-id keys taken over (the moved-from ones released in two steps), and the
 // old arrays freed.
@@ -165,8 +135,10 @@ void fn_7100e71984(base::global::CRntSmallDictionary<CStrId, UnkIdWords4>* self,
     if (CStrId* old = self->keys) {
         u64 j = 0;
         for (u32 i = 0; i < self->count; ++i, ++j, ++old) {
-            new (&keys[j]) UnkKeyId_b49(static_cast<UnkKeyId_b49&&>(*reinterpret_cast<UnkKeyId_b49*>(old)));
-            reinterpret_cast<UnkKeyId_b49*>(old)->~UnkKeyId_b49();
+            // As the Reserve moves a key: the moved-from id is cleared, then released in two steps.
+            auto* key = reinterpret_cast<UnkStrIdMember*>(old);
+            new (&keys[j]) UnkStrIdMember(static_cast<UnkStrIdMember&&>(*key));
+            key->~UnkStrIdMember();
         }
         self->allocator->Free(self->keys);
     }

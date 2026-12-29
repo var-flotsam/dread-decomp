@@ -18,6 +18,7 @@
 #include "game/CCharClassScorpiusAIComponent.h"
 #include "game/CScorpiusAIComponent.h"
 #include "game/CShotManager/CTunableShotManager.h"
+#include "game/UnkAnimTreeNodeMap.h"
 #include "game/UnkCollisionRecord.h"
 #include "game/UnkXformNode.h"
 #include "game/animtree/CLayerNode.h"
@@ -78,24 +79,9 @@ struct UnkLayerNode;
 extern CStrId g_unk_71727041b0;  // the collision object's name
 extern __attribute__((visibility("hidden"))) u64 g_unk_7172704218;  // the layer node's key
 
-struct UnkScorpiusNodeMap_ovb0093 {
-    u8 pad_0x0[0x78];
-    ReflectedObject** values;  // 0x78
-    u64* keys;               // 0x80
-    u32 count;               // 0x88
-
-    ReflectedObject** Find(const u64& key) {
-        for (u64 i = 0; i != count; ++i) {
-            if (keys[i] == key)
-                return &values[i];
-        }
-        return values + count;
-    }
-};
-
 struct UnkScorpiusTree_ovb0093 {
     u8 pad_0x0[0x40];
-    UnkScorpiusNodeMap_ovb0093* map;  // 0x40
+    UnkAnimTreeNodeMap* map;  // 0x40
 };
 
 struct UnkScorpiusState_ovb0093 {
@@ -124,7 +110,7 @@ struct UnkScorpiusAI3_ovb0093 {
 
 // The layer node under g_unk_7172704218 in the tree, when it is a CLayerNode.
 static inline UnkLayerNode* FindLayer(UnkScorpiusTree_ovb0093* tree) {
-    UnkScorpiusNodeMap_ovb0093* map = tree->map;
+    UnkAnimTreeNodeMap* map = tree->map;
     ReflectedObject** it = map->Find(g_unk_7172704218);
     ReflectedObject* layer = nullptr;
     if (it != map->values + map->count) {

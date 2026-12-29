@@ -7,6 +7,7 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CCharacterMovement.h"
 #include "game/UnkActor.h"
+#include "game/UnkHandleRef_lc77fec.h"
 #include "game/UnkTU1428.h"
 #include "game/UnkTU2689.h"
 #include "game/UnkXformNode.h"
@@ -24,23 +25,10 @@ struct UnkCharacterMovement;
 struct UnkCollisionHit;
 struct UnkMorphBall_eb64;
 
-// A counted reference to a weak handle, released through the handle's virtual 0x10.
-struct UnkHitRef_l94b548 {
-    WeakHandle* ptr;
-
-    UnkHitRef_l94b548() : ptr(nullptr) {}
-    ~UnkHitRef_l94b548() {
-        if (WeakHandle* p = ptr) {
-            if (--p->ref_count == 0)
-                p->vf_0x10();
-        }
-    }
-};
-
 // The collision hit fn_7100977e50 fills in (0x48 bytes).
 struct UnkProbeHit_l94b548 {
-    UnkHitRef_l94b548 object;
-    UnkHitRef_l94b548 field_0x8;
+    UnkHandleRef_lc77fec object;
+    UnkHandleRef_lc77fec field_0x8;
     s32 id;
     f32 values[12];
 
@@ -119,7 +107,7 @@ void fn_710094b548(UnkMorphBall_l94b548* self, UnkOther_l94b548* other, s32 kind
         u64 result = 0;
         if (!fn_71010d9638(reinterpret_cast<UnkMove_b152*>(self), reinterpret_cast<UnkHitInfo_b152*>(&hit),
                            &result)) {
-            self->field_0x2540 = !(hit.object.ptr && hit.object.ptr->target);
+            self->field_0x2540 = !hit.object.Target();
             self->field_0x2438 = -1;
             self->vf_0x218(&hit);
             return;

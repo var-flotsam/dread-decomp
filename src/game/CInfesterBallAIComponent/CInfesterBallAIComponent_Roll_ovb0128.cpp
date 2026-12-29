@@ -8,19 +8,15 @@
 #include "../CFulmiteBellyMineAIComponent/UnkCentralShapeTest_A3_b70.h"
 #include "base/math/CVector.h"
 #include "base/math/UnkSegment2D.h"
+#include "base/spatial/UnkPolygon2D.h"
 #include "game/CInfesterBallAIComponent.h"
 #include "types.h"
 
 using base::math::CVector2D;
 
-struct UnkInfesterPathVertex_ovb0128 {
-    CVector2D pos;
-    f32 field_0x8;
-};
-
 // The path, a 2D polygon with the layout of src/base/spatial/UnkPolygon2D.cpp.
 struct UnkInfesterPath_ovb0128 {
-    UnkInfesterPathVertex_ovb0128* vertices;
+    UnkPolygonVertex* vertices;
     u32 count;
     u8 unk_0xc[0x20];
     u8 closed;  // 0x2c

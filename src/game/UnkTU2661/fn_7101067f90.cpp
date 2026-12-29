@@ -2,6 +2,7 @@
 // the stream (fn_710106838c), drops its clips, its render items, its resource and its models' paths, then
 // destroys its members in reverse order and leaves the counted media base.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "base/RefCounted.h"
 #include "base/core/CAsset.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CRntVector.h"
@@ -42,21 +43,13 @@ struct UnkCutsceneItem_l067f90 {
     }
 };
 
-// A reference-counted object freed through its third virtual.
-struct UnkCutsceneShared_l067f90 {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void Release();
-    u32 ref_count;
-};
-
 struct UnkCutsceneSharedRef_l067f90 {
-    UnkCutsceneShared_l067f90* object;
+    base::RefCounted* object;
 
     ~UnkCutsceneSharedRef_l067f90() {
-        if (UnkCutsceneShared_l067f90* p = object)
+        if (base::RefCounted* p = object)
             if (--p->ref_count == 0)
-                p->Release();
+                p->Delete();
     }
 };
 

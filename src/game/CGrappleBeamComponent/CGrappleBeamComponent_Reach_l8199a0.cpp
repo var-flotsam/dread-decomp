@@ -8,6 +8,8 @@
 #include "game/CGrappleBeamComponent.h"
 #include "game/UnkActor.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkHitSegmentDelta2D.h"
+#include "game/UnkPlasmaRef_l6b5c00.h"
 #include "game/UnkTU2510.h"
 #include "game/UnkTU365.h"
 #include "game/UnkVec3fOps.h"
@@ -20,26 +22,11 @@ struct UnkGun_b44a2;
 void fn_71008350e0(UnkGun_b44a2* self, UnkActor* actor, f32* distance, bool* found);
 extern UnkGun_b44a2 g_tunable_gun;
 
-struct UnkHitObject_l8199a0 : base::RefCounted {};
-
-// A reference to a counted object, released when the count drops to zero.
-struct UnkHitRef_l8199a0 {
-    UnkHitObject_l8199a0* ptr;
-
-    UnkHitRef_l8199a0() : ptr(nullptr) {}
-    ~UnkHitRef_l8199a0() {
-        if (UnkHitObject_l8199a0* p = ptr) {
-            if (--p->ref_count == 0)
-                p->Delete();
-        }
-    }
-};
-
 // A collision hit (0x48 bytes): the object hit, a second reference, an id, the point, two vectors, the
 // fraction of the segment travelled and flags.
 struct UnkHit_l8199a0 {
-    UnkHitRef_l8199a0 object;
-    UnkHitRef_l8199a0 field_0x8;
+    UnkPlasmaRef_l6b5c00<base::RefCounted> object;
+    UnkPlasmaRef_l6b5c00<base::RefCounted> field_0x8;
     s32 id;
     Vector3 point;
     Vector3 field_0x20;
@@ -70,15 +57,6 @@ struct UnkSegmentQuery_l8199a0 {
         field_0x68 = 0;
     }
     ~UnkSegmentQuery_l8199a0() { vtable = g_unk_7101a20ed8 + 2; }
-};
-
-// The segment fn_7100d5c518 tests: its two ends and the vector between them.
-struct UnkSegment_l8199a0 {
-    CVector2D start;
-    CVector2D end;
-    CVector2D delta;
-
-    UnkSegment_l8199a0(const CVector2D& s, const CVector2D& e) : start(s), end(e), delta(e - s) {}
 };
 
 struct UnkTree;
@@ -120,7 +98,7 @@ void fn_71008199a0(UnkGrappleBeam_l8199a0* self) {
     Vector3 origin = position;
 
     if (checked) {
-        UnkSegment_l8199a0 segment(CVector2D{origin.x, origin.y}, CVector2D{end.x, end.y});
+        UnkHitSegmentDelta2D segment(CVector2D{origin.x, origin.y}, CVector2D{end.x, end.y});
         UnkSegmentQuery_l8199a0 query(origin);
         if (fn_7100d5c518(tree, 0x80401, reinterpret_cast<const UnkBox*>(&segment), &query, 2)) {
             distance = query.hit.fraction * distance;

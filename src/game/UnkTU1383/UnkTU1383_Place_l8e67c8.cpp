@@ -5,6 +5,7 @@
 #include "base/math/Matrix44.h"
 #include "base/global/CStrId.h"
 #include "game/CModelUpdaterComponent.h"
+#include "game/UnkAttachInfo.h"
 #include "game/UnkTU1382.h"
 #include "game/UnkTU251.h"
 #include "game/UnkSceneLight_0x140.h"
@@ -20,13 +21,6 @@ struct UnkMat4f;
 // The point the final matrix places.
 __attribute__((visibility("hidden"))) extern const base::math::Vector3 g_unk_710164b1b0;
 
-struct UnkPlaceInfo_l8e67c8 {
-    u8 pad_0x0[0x4];
-    s32 kind;  // 0x4
-    u8 pad_0x8[0x8];
-    StringPoolEntry* frame;  // 0x10: a string id
-};
-
 struct UnkPlaceActor_l8e67c8 {
     u8 pad_0x0[0x38];
     Transform xform;  // 0x38
@@ -41,7 +35,7 @@ struct UnkPlaceOffset_l8e67c8 {
 
 struct UnkPlace_l8e67c8 {
     u8 pad_0x0[0x8];
-    UnkPlaceInfo_l8e67c8* info;    // 0x8
+    UnkAttachInfo* info;           // 0x8
     UnkPlaceActor_l8e67c8* actor;  // 0x10
     u8 pad_0x18[0x48 - 0x18];
     UnkPlaceOffset_l8e67c8 offset;  // 0x48

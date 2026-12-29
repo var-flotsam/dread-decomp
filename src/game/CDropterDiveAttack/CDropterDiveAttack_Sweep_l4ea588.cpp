@@ -8,7 +8,7 @@
 #include "game/UnkDropterDive_ovb0132.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkLavaDropsShape_A2_b71.h"
-#include "game/UnkTU365.h"
+#include "game/UnkNearestHitQuery.h"
 #include "game/logic/collision/UnkBvhTreeSweep.h"
 #include "types.h"
 
@@ -17,25 +17,6 @@ using base::math::CVector3D;
 using base::math::Matrix44;
 
 __attribute__((visibility("hidden"))) extern const u8 g_unk_7101649ca4[];
-
-struct UnkSweepQuery_l4ea588 {
-    void** vtable;
-    UnkBallHit_l5cf2e8 hit;
-    bool field_0x50;
-    u32 field_0x54;
-    CVector3D origin;
-    u64 field_0x68;
-
-    explicit UnkSweepQuery_l4ea588(const CVector3D& o) {
-        vtable = g_unk_7101a20fa8 + 2;
-        field_0x50 = false;
-        origin.x = o.x;
-        origin.y = o.y;
-        origin.z = o.z;
-        field_0x68 = 0;
-    }
-    ~UnkSweepQuery_l4ea588() { vtable = g_unk_7101a20ed8 + 2; }
-};
 
 bool fn_71004ea588(UnkDropterDive_ovb0132* self) {
     if (self->state == 0 || !fn_7100d7c990(self->owner))
@@ -64,7 +45,7 @@ bool fn_71004ea588(UnkDropterDive_ovb0132* self) {
     xf.m[7] = pos.y;
     xf.m[11] = pos.z;
 
-    UnkSweepQuery_l4ea588 query(pos);
+    UnkNearestHitQuery<UnkBallHit_l5cf2e8> query(pos);
 
     CVector2D start;
     CVector2D end;

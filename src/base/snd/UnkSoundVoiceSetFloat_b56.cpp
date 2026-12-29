@@ -2,6 +2,7 @@
 // (src/base/snd/UnkSoundVoiceSetFloat_b55.cpp) with commands 0x18/0xd.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/snd/UnkSoundSystemATK.h"
+#include "base/snd/UnkSoundValuePayload.h"
 #include "base/tunable/CTunable.h"
 
 using base::snd::UnkSoundSystemATK;
@@ -13,20 +14,15 @@ struct UnkSoundVoiceRef_b56 {
     bool field_0x120;
 };
 
-struct UnkVoiceFloatPayload_b56 {
-    u32 id;
-    f32 value;
-};
-
 void fn_71000ffb3c(UnkSoundSystemATK* self, UnkSoundVoiceRef_b56* voice, f32 value) {
     fn_7100132cd0();
     if (!voice)
         return;
     if (voice->field_0x120) {
-        UnkVoiceFloatPayload_b56 payload = {voice->id, value};
+        UnkSoundValuePayload payload = {voice->id, value};
         fn_71000faac4(self, 0x18, &payload);
     } else {
-        UnkVoiceFloatPayload_b56 payload = {voice->id, value};
+        UnkSoundValuePayload payload = {voice->id, value};
         fn_71000faac4(self, 0xd, &payload);
     }
 }
@@ -59,10 +55,10 @@ void fn_71000ff8c4(UnkSoundSystemATK* self, UnkSoundVoiceRef_b56* voice, f32 tim
     if (!voice)
         return;
     if (voice->field_0x120) {
-        UnkVoiceFloatPayload_b56 payload = {voice->id, ClampMinFade_b56(time)};
+        UnkSoundValuePayload payload = {voice->id, ClampMinFade_b56(time)};
         fn_71000faac4(self, 0x14, &payload);
     } else {
-        UnkVoiceFloatPayload_b56 payload = {voice->id, ClampMinFade_b56(time)};
+        UnkSoundValuePayload payload = {voice->id, ClampMinFade_b56(time)};
         fn_71000faac4(self, 0x7, &payload);
     }
 }

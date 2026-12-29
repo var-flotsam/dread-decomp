@@ -12,6 +12,7 @@
 #include "game/CAbilityShinespark.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkHitRef_l64b884.h"
+#include "game/UnkHitSegment2D.h"
 #include "game/UnkTU2510.h"
 #include "game/UnkTU365.h"
 #include "game/logic/collision/CCollider.h"
@@ -51,22 +52,6 @@ struct UnkSegmentQuery_l4c3d9c {
         field_0x50 = false;
     }
     ~UnkSegmentQuery_l4c3d9c() { vtable = g_unk_7101a20ed8 + 2; }
-};
-
-// The segment fn_7100d5c518 tests: its two ends and the vector between them.
-struct UnkSegment_l4c3d9c {
-    CVector2D start;
-    CVector2D end;
-    CVector2D delta;
-
-    UnkSegment_l4c3d9c(const CVector2D& s, const CVector2D& e) {
-        start.x = s.x;
-        start.y = s.y;
-        end.x = e.x;
-        end.y = e.y;
-        delta.x = e.x - s.x;
-        delta.y = e.y - s.y;
-    }
 };
 
 struct UnkCarpetStep_l4c3d9c {
@@ -170,7 +155,7 @@ bool fn_71004c3d9c(UnkCarpetAttack_l4c3d9c* self, Vector3* from, f32 min_distanc
             const CVector2D& start = self->side == 0 ? c0 : c3;
             const CVector2D& end = self->side == 0 ? c1 : c2;
             UnkSegmentQuery_l4c3d9c query;
-            UnkSegment_l4c3d9c segment(start, end);
+            UnkHitSegment2D segment(start, end);
             if (fn_7100d5c518(tree, 9, reinterpret_cast<const UnkBox*>(&segment), &query, 2) &&
                 query.hit.normal.y >= 0.9f) {
                 if (!*started) {

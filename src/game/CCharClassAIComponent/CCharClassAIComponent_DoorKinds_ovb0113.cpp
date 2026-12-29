@@ -7,22 +7,11 @@
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"
 #include "base/UnkNodeOwner.h"
+#include "base/global/StringPool.h"
 #include "types.h"
 
 using base::global::CRntString;
 using base::global::CStrId;
-
-// A string id's data as the text reads see it: the text at +0x10 and a use count at +0x44.
-struct UnkStrIdText_ovb0113 {
-    u8 pad_0x0[0x10];
-    CRntString str;
-    u8 pad_0x40[4];
-    s32 field_0x44;
-};
-
-static inline UnkStrIdText_ovb0113* Text(const CStrId& id) {
-    return reinterpret_cast<UnkStrIdText_ovb0113*>(id.data);
-}
 
 static inline void InitStrList_ovb0113(UnkStrList30* list) {
     list->field_0x8 = 0;
@@ -64,8 +53,8 @@ s32 fn_71004159d0(const char* text) {
 
 static inline bool NameIs(const CStrId* id, const char* name) {
     CRntString s(name);
-    ++Text(*id)->field_0x44;
-    return Text(*id)->str.key == s.key;
+    ++id->data->reads;
+    return id->data->string.key == s.key;
 }
 
 static inline s32 DoorKindByName(const CStrId* id) {
@@ -81,10 +70,10 @@ static inline void SetKindFromId(char* self, const CStrId& id) {
     if (id.data == &g_string_pool->empty) {
         kind = 0;
     } else {
-        ++Text(id)->field_0x44;
-        if (id.data != &g_string_pool->empty && CRntString_Contains(&Text(id)->str, "|")) {
-            ++Text(id)->field_0x44;
-            const char* s = Text(id)->str.data;
+        ++id.data->reads;
+        if (id.data != &g_string_pool->empty && CRntString_Contains(&id.data->string, "|")) {
+            ++id.data->reads;
+            const char* s = id.data->string.data;
             kind = Parse(s ? s : g_empty_text);
         } else {
             kind = ByName(&id);

@@ -4,6 +4,7 @@
 #include "base/reflection/UnkClassGetters.h"
 #include "game/CChozoWarriorAIComponent.h"
 #include "game/CCollisionComponent.h"
+#include "game/UnkActor.h"
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkGameManager.h"
 #include "../../game_s2/UnkSpitSend.h"
@@ -21,16 +22,9 @@ struct UnkVec3;
 
 extern const UnkVec3 g_unk_71016499f8 __attribute__((visibility("hidden")));
 
-struct UnkChozoWarriorOwner {
-    u8 pad_0x0[0x220];
-    UnkAnimationComponent* animation;  // 0x220
-    u8 pad_0x228[0x2a0 - 0x228];
-    UnkCollisionContainer* collision;  // 0x2a0
-};
-
 struct UnkChozoWarriorAI {
     u8 pad_0x0[0x30];
-    UnkChozoWarriorOwner* owner;  // 0x30
+    UnkActor* owner;              // 0x30
 };
 
 // The damage request being sent.
@@ -54,7 +48,7 @@ struct UnkChozoWarriorStringData {
 // under the unit's id, and the fixed direction (+0x4c, flagged at +0x49) while the owner plays a
 // shinespark-impact tweak track with the given name hash.
 void fn_710049aab4(UnkChozoWarriorAI* self, void*, UnkChozoWarriorRequest* request) {
-    if (UnkCollisionContainer* collision = self->owner->collision) {
+    if (UnkCollisionContainer* collision = self->owner->field_0x2a0) {
         if (request->field_0x98) {
             CStrId* id = fn_7100864018(collision, request->field_0x98);
             if (id->data == g_unk_71726d1270.data)
@@ -62,7 +56,7 @@ void fn_710049aab4(UnkChozoWarriorAI* self, void*, UnkChozoWarriorRequest* reque
         }
     }
     if (fn_7100df5a4c(g_unk_7101d47310)) {
-        if (UnkAnimationComponent* animation = self->owner->animation) {
+        if (UnkAnimationComponent* animation = static_cast<UnkAnimationComponent*>(self->owner->field_0x220)) {
             UnkTrackQuery query = {fn_7100c624f8(), nullptr, -1.0f};
             fn_710117b08c(animation, &query);
             if (query.result &&
@@ -91,7 +85,7 @@ struct UnkChozoWarriorTracked {
 
 struct UnkChozoWarriorAIFull {
     u8 pad_0x0[0x30];
-    UnkChozoWarriorOwner* owner;  // 0x30
+    UnkActor* owner;              // 0x30
     u8 pad_0x38[0x14a18 - 0x38];
     UnkChozoWarriorTracked tracked;  // 0x14a18
 };
@@ -99,7 +93,7 @@ struct UnkChozoWarriorAIFull {
 // Releases the tracked target (telling its +0x208 object to stop first) and sends the owner's
 // animation a zero under the unit's hash.
 void CChozoWarriorAIComponent_ReleaseHandleAndClearTimer(UnkChozoWarriorAIFull* self) {
-    UnkAnimationComponent* animation = self->owner->animation;
+    UnkAnimationComponent* animation = static_cast<UnkAnimationComponent*>(self->owner->field_0x220);
     if (!animation)
         return;
     UnkChozoWarriorTracked& tracked = self->tracked;

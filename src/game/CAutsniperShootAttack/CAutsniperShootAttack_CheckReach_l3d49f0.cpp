@@ -6,6 +6,7 @@
 #include "base/math/CVector.h"
 #include "base/math/CVectorOps.h"
 #include "base/math/Matrix44.h"
+#include "base/math/UnkProjected2D.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/CEnemyMovement.h"
@@ -15,8 +16,8 @@
 #include "game/UnkCollisionRecord.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkGameManagerIdTable.h"
+#include "game/UnkNearestHitQuery.h"
 #include "game/UnkTU2510.h"
-#include "game/UnkTU365.h"
 #include "game/logic/collision/CCollider.h"
 #include "types.h"
 
@@ -45,26 +46,6 @@ struct UnkSniperMovement_l3d49f0 {
 
 // ---- the collision-tree segment query ----
 
-// The segment query's callback object: the closest hit so far and the segment's origin.
-struct UnkSegmentHitQuery_l3d49f0 {
-    void** vtable;
-    UnkBallHit_l5cf2e8 hit;
-    bool field_0x50;
-    u32 field_0x54;
-    CVector3D origin;
-    u64 field_0x68;
-
-    explicit UnkSegmentHitQuery_l3d49f0(const CVector3D& o) {
-        vtable = g_unk_7101a20fa8 + 2;
-        field_0x50 = false;
-        origin.x = o.x;
-        origin.y = o.y;
-        origin.z = o.z;
-        field_0x68 = 0;
-    }
-    ~UnkSegmentHitQuery_l3d49f0() { vtable = g_unk_7101a20ed8 + 2; }
-};
-
 // The segment fn_7100d5c518 tests: its two ends and the vector between them.
 struct UnkHitSegment_l3d49f0 {
     CVector2D start;
@@ -82,11 +63,6 @@ struct UnkHitSegment_l3d49f0 {
     }
 };
 
-// A point projected onto the plane.
-struct UnkPlanePoint_l3d49f0 : CVector2D {
-    explicit UnkPlanePoint_l3d49f0(const CVector3D& v) { fn_710007b430(this, &v); }
-};
-
 static inline CVector3D Position_l3d49f0(const UnkActor* actor) {
     return CVector3D{actor->field_0x44, actor->field_0x54, actor->field_0x64};
 }
@@ -96,8 +72,8 @@ static inline CVector3D Translation_l3d49f0(const base::math::Matrix44& m) {
 }
 
 // Where the bone's shape stands on the plane.
-static inline UnkPlanePoint_l3d49f0 BonePoint_l3d49f0(UnkShape* shape) {
-    return UnkPlanePoint_l3d49f0(Translation_l3d49f0(fn_7100d36a2c(shape)));
+static inline UnkProjected2D BonePoint_l3d49f0(UnkShape* shape) {
+    return UnkProjected2D(Translation_l3d49f0(fn_7100d36a2c(shape)));
 }
 
 // The step of length `range` that leads from `from` toward `to`.
@@ -116,7 +92,7 @@ static inline bool IsNear_l3d49f0(const UnkBallHitVec_l5cf2e8& point, const CVec
 }
 
 static inline bool CastSegment_l3d49f0(UnkTree* tree, const UnkHitSegment_l3d49f0& segment,
-                                       UnkSegmentHitQuery_l3d49f0& query) {
+                                       UnkNearestHitQuery<UnkBallHit_l5cf2e8>& query) {
     return fn_7100d5c518(tree, 0x80421, reinterpret_cast<const UnkBox*>(&segment), &query, 2);
 }
 
@@ -129,16 +105,16 @@ void fn_71003d49f0(UnkAutsniperShootAttack_ovb0122* attack, u8* out) {
     UnkTree* tree = static_cast<UnkTree*>(g_unk_7101d47310->field_0x608->field_0x820);
     CVector2D facing = reinterpret_cast<UnkSniperMovement_l3d49f0*>(movement)->facing;
     Normalize(facing);
-    CVector2D start = UnkPlanePoint_l3d49f0(self->muzzle) + facing * self->owner->field_0x37c;
-    f32 range = Length(UnkPlanePoint_l3d49f0(self->field_0x70) -
-                       UnkPlanePoint_l3d49f0(Position_l3d49f0(self->owner))) +
+    CVector2D start = UnkProjected2D(self->muzzle) + facing * self->owner->field_0x37c;
+    f32 range = Length(UnkProjected2D(self->field_0x70) -
+                       UnkProjected2D(Position_l3d49f0(self->owner))) +
                 self->owner->field_0x37c;
 
     if (fn_7100d7c990(self->owner)->field_0x210) {
         CVector2D step =
-            StepToward_l3d49f0(start, UnkPlanePoint_l3d49f0(Position_l3d49f0(fn_7100d7c990(self->owner))), range);
+            StepToward_l3d49f0(start, UnkProjected2D(Position_l3d49f0(fn_7100d7c990(self->owner))), range);
         UnkHitSegment_l3d49f0 segment(start, step);
-        UnkSegmentHitQuery_l3d49f0 query(Position_l3d49f0(self->owner));
+        UnkNearestHitQuery<UnkBallHit_l5cf2e8> query(Position_l3d49f0(self->owner));
         if (CastSegment_l3d49f0(tree, segment, query)) {
             if (IsNear_l3d49f0(query.hit.point, Position_l3d49f0(fn_7100d7c990(self->owner)),
                                fn_7100d7c990(self->owner)->field_0x37c * 2.0f)) {
@@ -157,7 +133,7 @@ void fn_71003d49f0(UnkAutsniperShootAttack_ovb0122* attack, u8* out) {
 
         CVector2D step = StepToward_l3d49f0(start, BonePoint_l3d49f0(listener_shape), range);
         UnkHitSegment_l3d49f0 segment(start, step);
-        UnkSegmentHitQuery_l3d49f0 query(Position_l3d49f0(self->owner));
+        UnkNearestHitQuery<UnkBallHit_l5cf2e8> query(Position_l3d49f0(self->owner));
         if (CastSegment_l3d49f0(tree, segment, query)) {
             CVector3D target = Translation_l3d49f0(fn_7100d36a2c(listener_shape));
             if (IsNear_l3d49f0(query.hit.point, target, fn_7100d7c990(self->owner)->field_0x37c * 2.0f)) {
@@ -169,7 +145,7 @@ void fn_71003d49f0(UnkAutsniperShootAttack_ovb0122* attack, u8* out) {
 
         step = StepToward_l3d49f0(start, BonePoint_l3d49f0(chest_shape), range);
         UnkHitSegment_l3d49f0 chest_segment(start, step);
-        UnkSegmentHitQuery_l3d49f0 chest_query(Position_l3d49f0(self->owner));
+        UnkNearestHitQuery<UnkBallHit_l5cf2e8> chest_query(Position_l3d49f0(self->owner));
         if (CastSegment_l3d49f0(tree, chest_segment, chest_query)) {
             CVector3D target = Translation_l3d49f0(fn_7100d36a2c(chest_shape));
             if (IsNear_l3d49f0(chest_query.hit.point, target, fn_7100d7c990(self->owner)->field_0x37c * 2.0f)) {
@@ -181,7 +157,7 @@ void fn_71003d49f0(UnkAutsniperShootAttack_ovb0122* attack, u8* out) {
 
         step = StepToward_l3d49f0(start, BonePoint_l3d49f0(leg_shape), range);
         UnkHitSegment_l3d49f0 leg_segment(start, step);
-        UnkSegmentHitQuery_l3d49f0 leg_query(Position_l3d49f0(self->owner));
+        UnkNearestHitQuery<UnkBallHit_l5cf2e8> leg_query(Position_l3d49f0(self->owner));
         if (CastSegment_l3d49f0(tree, leg_segment, leg_query)) {
             CVector3D target = Translation_l3d49f0(fn_7100d36a2c(leg_shape));
             *out = IsNear_l3d49f0(leg_query.hit.point, target, fn_7100d7c990(self->owner)->field_0x37c * 2.0f);

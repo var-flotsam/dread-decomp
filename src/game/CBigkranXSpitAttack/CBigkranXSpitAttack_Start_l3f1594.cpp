@@ -9,6 +9,7 @@
 #include "game/CAbilityGhostAura.h"
 #include "game/CAnimationComponent.h"
 #include "game/UnkActor.h"
+#include "game/UnkAnimationLink.h"
 #include "game/UnkAttack.h"
 #include "game/UnkStaticZero_71726b5354.h"
 #include "game/UnkVec3fOps.h"
@@ -79,39 +80,14 @@ struct UnkSpitOwner_l3f1594 {
     void* navigation;  // 0x298
 };
 
-// A listener on an animation: the callback with its context, and the weak handle of what it listens to.
-struct UnkSpitAnimLink_l3f1594 {
-    u8 pad_0x0[0x8];
-    void* context;
-    void (*callback)();
-    UnkWeakRef ref;  // 0x18
-
-    // Stops listening to the animation the handle points at, and drops the handle.
-    void Detach() {
-        if (WeakHandle* h = ref.handle) {
-            if (UnkWeakTarget* target = h->target)
-                fn_710117b3f0(target, this);
-            ResetRef(&ref.handle);
-        }
-    }
-    // Listens to `animation` instead.
-    void Attach(UnkWeakTarget* animation) {
-        Detach();
-        if (animation) {
-            fn_7100316018(animation, &ref);
-            fn_710117b3e8(ref.handle ? ref.handle->target : nullptr, this);
-        }
-    }
-};
-
 struct UnkSpitStart_l3f1594 {
     void** vtable;
     UnkSpitOwner_l3f1594* owner;  // 0x8
     u8 pad_0x10[0x18];
-    UnkSpitData* data;             // 0x28
-    s32 state;                     // 0x30
-    s32 requested;                 // 0x34
-    UnkSpitAnimLink_l3f1594 link;  // 0x38
+    UnkSpitData* data;      // 0x28
+    s32 state;              // 0x30
+    s32 requested;          // 0x34
+    UnkAnimationLink link;  // 0x38
     f32 field_0x58;
     u8 pad_0x5c[0x18];
     Vector3 aim;  // 0x74

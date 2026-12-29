@@ -14,14 +14,15 @@
 #include "base/math/CVector.h"
 #include "base/math/CVectorOps.h"
 #include "base/math/Matrix44.h"
+#include "base/math/UnkProjected2D.h"
 #include "base/math/UnkSegment2D.h"
 #include "base/math/Vector3.h"
-#include "game/UnkBallHitRef_l5cf2e8.h"
+#include "game/UnkCollisionHit48.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkNavMeshCell.h"
 #include "game/UnkNavMeshManager.h"
+#include "game/UnkNearestHitQuery.h"
 #include "game/UnkTU2568.h"
-#include "game/UnkTU365.h"
 #include "game/UnkTU367.h"
 #include "game/UnkTU55.h"
 #include "game/logic/collision/CCircleShape2D.h"
@@ -151,43 +152,6 @@ static inline bool Probe(UnkNavMeshManager* manager, const UnkProbeSegment_l0fb4
 
 // ---- The sweep that finds the ground when the probe does not ----
 
-struct UnkCollisionHit_l0fb43c {
-    UnkBallHitRef_l5cf2e8 object;
-    UnkBallHitRef_l5cf2e8 field_0x8;
-    s32 id;
-    CVector3D point;  // 0x14
-    CVector3D field_0x20;
-    CVector3D normal;
-    u32 field_0x38;
-    u32 flags;
-    u32 field_0x40;
-
-    UnkCollisionHit_l0fb43c()
-        : id(-1), point{0.0f, 0.0f, 0.0f}, field_0x20{0.0f, 0.0f, 0.0f}, normal{0.0f, 0.0f, 0.0f}, field_0x38(0),
-          flags(0), field_0x40(0) {}
-};
-static_assert(sizeof(UnkCollisionHit_l0fb43c) == 0x48, "UnkCollisionHit_l0fb43c layout");
-
-// The query's callback object: the closest hit so far and the sweep's origin.
-struct UnkHitQuery_l0fb43c {
-    void** vtable;
-    UnkCollisionHit_l0fb43c hit;
-    bool field_0x50;
-    u32 field_0x54;
-    CVector3D origin;  // 0x58
-    u64 field_0x68;
-
-    explicit UnkHitQuery_l0fb43c(const CVector3D& o) {
-        vtable = g_unk_7101a20fa8 + 2;
-        field_0x50 = false;
-        origin.x = o.x;
-        origin.y = o.y;
-        origin.z = o.z;
-        field_0x68 = 0;
-    }
-    ~UnkHitQuery_l0fb43c() { vtable = g_unk_7101a20ed8 + 2; }
-};
-
 // A transform that only translates.
 struct UnkTranslation_l0fb43c {
     f32 m[16];
@@ -287,11 +251,6 @@ static inline void AppendTo(UnkNavMesh* mesh, UnkPathState_l0fab58* path, u16 ce
     }
 }
 
-// A 3D vector's x and y, as a temporary.
-struct UnkPathPoint_l0fb43c : CVector2D {
-    explicit UnkPathPoint_l0fb43c(const CVector3D& v) { fn_710007b430(this, &v); }
-};
-
 static inline CVector3D Position(const base::math::Matrix44& m) { return CVector3D{m.m[3], m.m[7], m.m[11]}; }
 
 static inline CVector3D Up(const base::math::Matrix44& m) { return CVector3D{m.m[1], m.m[5], m.m[9]}; }
@@ -307,8 +266,8 @@ bool fn_71010fb43c(UnkPathRequest_l0fab58* request, UnkPathState_l0fab58* path, 
         return false;
     path->navmesh = mesh;
 
-    UnkPathPoint_l0fb43c pos(Position(request->xform));
-    UnkPathPoint_l0fb43c down(-Up(fn_710002614c(&request->xform)));
+    UnkProjected2D pos(Position(request->xform));
+    UnkProjected2D down(-Up(fn_710002614c(&request->xform)));
     Normalize(down);
 
     UnkProbeSegment_l0fb43c segment(pos, down * (request->speed + 10.0f) + pos);
@@ -324,7 +283,7 @@ bool fn_71010fb43c(UnkPathRequest_l0fab58* request, UnkPathState_l0fab58* path, 
             CVector2D to = pos + down * (request->speed + 10.0f);
             CVector2D delta = to - from;
             UnkTranslation_l0fb43c xf(CVector3D{pos.x, pos.y, 0.0f});
-            UnkHitQuery_l0fb43c query(CVector3D{pos.x, pos.y, 0.0f});
+            UnkNearestHitQuery<UnkCollisionHit48> query(CVector3D{pos.x, pos.y, 0.0f});
             if (SweepShapeAgainstCollisionTree(tree, 0x80409, reinterpret_cast<UnkShape*>(&shape),
                                                reinterpret_cast<const UnkMtx44*>(&xf),
                                                reinterpret_cast<const Vec2*>(&delta), &query, false)) {
@@ -353,7 +312,7 @@ bool fn_71010fb43c(UnkPathRequest_l0fab58* request, UnkPathState_l0fab58* path, 
     CVector3D up = Up(fn_710002614c(&request->xform));
 
     UnkPathSearch_l0fb43c forward(result.cell, result.side,
-                                  UnkPathPoint_l0fb43c(reinterpret_cast<const CVector3D&>(result.points[0])), up, true,
+                                  UnkProjected2D(reinterpret_cast<const CVector3D&>(result.points[0])), up, true,
                                   request->forward_limit, request->layer, &forward_point);
     forward.end_cell = &forward_cell;
     forward.end_side = &forward_side;
@@ -377,7 +336,7 @@ bool fn_71010fb43c(UnkPathRequest_l0fab58* request, UnkPathState_l0fab58* path, 
     *forward_end = fn_7100ebff90(manager, forward);
 
     UnkPathSearch_l0fb43c backward(result.cell, result.side,
-                                   UnkPathPoint_l0fb43c(reinterpret_cast<const CVector3D&>(result.points[0])), up,
+                                   UnkProjected2D(reinterpret_cast<const CVector3D&>(result.points[0])), up,
                                    false, request->backward_limit, request->layer, &backward_point);
     if (*forward_end != kPathCloses) {
         backward.end_cell = &backward_cell;

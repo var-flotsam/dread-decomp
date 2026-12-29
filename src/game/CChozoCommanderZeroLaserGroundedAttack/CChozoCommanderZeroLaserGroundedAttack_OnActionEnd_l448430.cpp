@@ -6,7 +6,7 @@
 #include "base/math/Vector3.h"
 #include "game/UnkActionSend.h"
 #include "game/UnkActor.h"
-#include "game/behaviortree/CSwitchBetweenAIModesAction.h"
+#include "game/UnkTurnQuery.h"
 #include "game_s2/UnkChozoCommanderAttack.h"
 #include "game_s2/UnkParams.h"
 #include "types.h"
@@ -43,32 +43,6 @@ struct UnkZeroLaserPlayer_l448430 {
     virtual void vf_0x8();
     virtual void vf_0x10();
     virtual UnkZeroLaserCurrent_l448430* GetCurrent(UnkActor* actor);
-};
-
-struct UnkZeroLaserTurnQuery_l448430 {
-    void** vtable;
-    CVector3D field_0x8;
-    u8 field_0x14;
-    u8 pad_0x15[7];
-    u8 field_0x1c;
-    u8 pad_0x1d[3];
-    u64 field_0x20;
-    u64 field_0x28;
-    u8 field_0x30;
-    u8 pad_0x31[3];
-    u32 field_0x34;
-
-    // Fills the query to turn the actor the way `dir` points.
-    void Set(const CVector3D& dir) {
-        vtable = g_unk_7101a24b58 + 2;
-        field_0x1c = 0;
-        field_0x34 = 0;
-        field_0x20 = 0;
-        field_0x28 = 0;
-        field_0x30 = 0;
-        field_0x8 = dir;
-        field_0x14 = 1;
-    }
 };
 
 struct UnkZeroLaserAttack_l448430 {
@@ -108,7 +82,7 @@ bool fn_7100448430(UnkZeroLaserAttack_l448430* self, const UnkZeroLaserEvent_l44
             if (Sign(place.m[2]) != Sign(dir)) {
                 self->state = 2;
                 if (void* navigation = self->owner->field_0x298) {
-                    UnkZeroLaserTurnQuery_l448430 query;
+                    UnkTurnQuery query;
                     CVector3D way;
                     way.x = dir;
                     way.y = 0.0f;

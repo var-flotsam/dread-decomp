@@ -5,6 +5,7 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "game/CActorComponentDef.h"
+#include "game/UnkActorActiveState.h"
 #include "game/UnkTU341.h"
 #include "types.h"
 
@@ -44,19 +45,11 @@ UnkKeyedStrIdMapA_ovb0062* fn_7100251e10(UnkKeyedStrIdMapA_ovb0062* self, const 
     return self;
 }
 
-struct UnkToggleOwner_ovb0062 {
-    u8 unk_0x0[0x1a8];
-    void* field_0x1a8;
-    bool field_0x1b0;
-    u8 unk_0x1b1[3];
-    bool field_0x1b4;
-};
-
 struct UnkToggle_ovb0062 {
     void** vtable;
     u8 unk_0x8[0x8];
     void* source;                   // 0x10
-    UnkToggleOwner_ovb0062* owner;  // 0x18
+    UnkActorActiveState* owner;     // 0x18
     bool enabled;                   // 0x20
     f32 current;                    // 0x24
     f32 target;                     // 0x28

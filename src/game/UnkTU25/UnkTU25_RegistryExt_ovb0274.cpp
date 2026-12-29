@@ -3,6 +3,7 @@
 // its first '.', then '.', the key's id, '.' and a global id (fn_710008d88c).
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../game_aca57c/UnkBufferString.h"
+#include "base/UnkIdPathPair.h"
 #include "base/UnkStrIdPathPair.h"
 #include "base/animation/CBlendSpace1D.h"
 #include "base/file/CThreadSafeDevice.h"
@@ -10,7 +11,6 @@
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CRntString.h"
 #include "base/global/CRntStringAssign.h"
-#include "base/global/CStrId.h"
 #include "game/UnkTU25.h"
 #include "game/UnkTU27.h"
 #include "game/UnkTU57.h"
@@ -18,14 +18,10 @@
 
 using base::global::CFilePathStrId;
 using base::global::CRntString;
-using base::global::CStrId;
 
 struct UnkRegistry_7100d92158;
 
-struct UnkExtKey_ovb0274 {
-    CStrId id;
-    CFilePathStrId path;
-};
+struct UnkExtKey_ovb0274;  // a UnkIdPathPair
 
 struct UnkPathPairTemp_b45a1;
 
@@ -60,17 +56,18 @@ UnkExtPair_ovb0274 fn_710001a0ac(const UnkExtKey_ovb0274* key) {
         fn_7100020320(g_unk_7101d4bbc0, reinterpret_cast<const UnkRegistryKey*>(key)));
     if (!e)
         return UnkExtPair_ovb0274();
-    IdText(key->path);
-    const auto* stemData = key->path.data;
-    IdText(key->path);
-    s32 dot = CRntString_FindChar(&key->path.data->String(), '.', 0);
+    const auto* pair = reinterpret_cast<const UnkIdPathPair*>(key);
+    IdText(pair->path);
+    const auto* stemData = pair->path.data;
+    IdText(pair->path);
+    s32 dot = CRntString_FindChar(&pair->path.data->String(), '.', 0);
     if (dot == -1)
         dot = stemData->string.length;
     const char* stemChars = stemData->string.data;
     UnkBufferString<0x100, g_inline_string_256_allocator_vtable> text;
     CRntString_AssignPrefix(text.Str(), stemChars, dot);
     CRntString_AppendChar(text.Str(), '.');
-    CRntString_Append(text.Str(), IdText(key->id));
+    CRntString_Append(text.Str(), IdText(pair->id));
     CRntString_AppendChar(text.Str(), '.');
     CRntString_Append(text.Str(), IdText(g_unk_7101d4e590));
     UnkPathId_ovb0109 path(*text.Str());

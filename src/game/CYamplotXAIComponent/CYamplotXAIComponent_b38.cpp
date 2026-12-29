@@ -4,6 +4,7 @@
 // with its context. Returns bit 0 of the base step's result.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkCloneHelpers.h"
+#include "base/reflection/CClass.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "types.h"
@@ -11,15 +12,6 @@
 #include "game/UnkComponent.h"
 #include "game/UnkYamplotXAI_l6efc80.h"
 #include "reflected/CCharClassYamplotXAIComponent.h"
-
-using base::reflection::CClass;
-
-namespace {
-struct UnkYamplotObject {
-    void** vtable;
-    const CClass* vf_0x0() { return reinterpret_cast<const CClass* (*)(UnkYamplotObject*)>(vtable[0])(this); }
-};
-}  // namespace
 
 struct UnkComponent;
 void fn_71006eca24(void* entry, u64 source);
@@ -37,9 +29,9 @@ static inline void Register(char* self, char* entry) {
 u32 fn_71006ef458(char* self, void* arg) {
     // `arg` (x1) reaches the base step untouched in the original (tools/forwarded_args.py).
     u32 result = fn_7100369490(reinterpret_cast<char*>(self), arg);
-    UnkYamplotObject* object = static_cast<UnkYamplotObject*>(reinterpret_cast<UnkBaseComponent*>(self)->field_0x10);
-    UnkYamplotObject* component = nullptr;
-    if (object && fn_710009d50c(object->vf_0x0(), fn_71006ee6b0()))
+    base::reflection::ReflectedObject* object = static_cast<base::reflection::ReflectedObject*>(reinterpret_cast<UnkBaseComponent*>(self)->field_0x10);
+    base::reflection::ReflectedObject* component = nullptr;
+    if (object && fn_710009d50c(object->refl_GetDynamicClass(), fn_71006ee6b0()))
         component = object;
     auto* ai = reinterpret_cast<UnkYamplotXAI_l6efc80*>(self);
     CCharClassYamplotXAIComponent** slot = &ai->field_0x14728;

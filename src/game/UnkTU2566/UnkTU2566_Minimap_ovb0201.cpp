@@ -26,6 +26,7 @@
 #include "game/UnkBufferStringPool.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkIdHashData_b0209.h"
+#include "game/UnkIdTextData.h"
 #include "game/UnkMinimapDrawList.h"
 #include "game/UnkMinimapManagerView.h"
 #include "game/UnkMinimapStatics.h"
@@ -482,18 +483,11 @@ struct UnkModelData_v {
     u32 field_0x18;
 };
 
-// The pooled data behind a file-path id as its text accessor sees it.
-struct UnkIdTextData_v {
-    u8 pad_0x0[0x10];
-    CRntString str;
-    u8 pad_0x40[0x4];
-    s32 reads;
-};
 typedef u32 UnkAliasU32_v;
 
 static inline const char* PathText(const CFilePathStrId& id) {
-    ++*reinterpret_cast<UnkAliasU32_v*>(&reinterpret_cast<UnkIdTextData_v*>(id.data)->reads);
-    const char* s = reinterpret_cast<UnkIdTextData_v*>(id.data)->str.data;
+    ++*reinterpret_cast<UnkAliasU32_v*>(&reinterpret_cast<UnkIdTextData*>(id.data)->reads);
+    const char* s = reinterpret_cast<UnkIdTextData*>(id.data)->str.data;
     return s ? s : g_empty_text;
 }
 

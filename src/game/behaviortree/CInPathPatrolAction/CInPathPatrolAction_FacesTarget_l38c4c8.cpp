@@ -7,14 +7,15 @@
 #include "base/math/CVector.h"
 #include "base/math/CVectorOps.h"
 #include "base/math/Matrix44.h"
+#include "base/math/UnkProjected2D.h"
 #include "base/math/UnkSegment2D.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/spatial/COBox2D.h"
 #include "game/UnkActor.h"
 #include "game/UnkAnimationComponent.h"
-#include "game/UnkBallHitRef_l5cf2e8.h"
+#include "game/UnkBallHit_l5cf2e8.h"
 #include "game/UnkGameManager.h"
-#include "game/UnkHitVec_l64b884.h"
+#include "game/UnkHitSegment2D.h"
 #include "game/UnkTU109.h"
 #include "game/UnkTU2510.h"
 #include "game/UnkTU365.h"
@@ -27,28 +28,10 @@ using base::math::CVector3D;
 using base::math::Vector3;
 using base::spatial::COBox2D;
 
-// A collision hit (0x48 bytes).
-struct UnkPatrolHit_l38c4c8 {
-    UnkBallHitRef_l5cf2e8 object;
-    UnkBallHitRef_l5cf2e8 field_0x8;
-    s32 id;
-    UnkHitVec_l64b884 point;
-    UnkHitVec_l64b884 field_0x20;
-    UnkHitVec_l64b884 normal;
-    u32 field_0x38;
-    u32 flags;
-    u32 field_0x40;
-
-    UnkPatrolHit_l38c4c8()
-        : id(-1), point(0.0f, 0.0f, 0.0f), field_0x20(0.0f, 0.0f, 0.0f), normal(0.0f, 0.0f, 0.0f), field_0x38(0),
-          flags(0), field_0x40(0) {}
-};
-static_assert(sizeof(UnkPatrolHit_l38c4c8) == 0x48, "UnkPatrolHit_l38c4c8 layout");
-
 // The segment query's callback object: the closest hit and the segment's origin.
 struct UnkPatrolSegmentQuery_l38c4c8 {
     void** vtable;
-    UnkPatrolHit_l38c4c8 hit;
+    UnkBallHit_l5cf2e8 hit;
     bool field_0x50;
     u32 field_0x54;
     CVector3D origin;
@@ -63,27 +46,6 @@ struct UnkPatrolSegmentQuery_l38c4c8 {
         field_0x68 = 0;
     }
     ~UnkPatrolSegmentQuery_l38c4c8() { vtable = g_unk_7101a20ed8 + 2; }
-};
-
-// The segment fn_7100d5c518 tests: its two ends and the vector between them.
-struct UnkPatrolSegment_l38c4c8 {
-    CVector2D start;
-    CVector2D end;
-    CVector2D delta;
-
-    UnkPatrolSegment_l38c4c8(const CVector2D& s, const CVector2D& e) {
-        start.x = s.x;
-        start.y = s.y;
-        end.x = e.x;
-        end.y = e.y;
-        delta.x = e.x - s.x;
-        delta.y = e.y - s.y;
-    }
-};
-
-// A point projected onto the plane.
-struct UnkPatrolPoint2D_l38c4c8 : CVector2D {
-    explicit UnkPatrolPoint2D_l38c4c8(const CVector3D& v) { fn_710007b430(this, &v); }
 };
 
 // The shape that was hit: vf_0x18 gives its kind; kind 0x10 holds polygons at +0xa8.
@@ -166,7 +128,7 @@ static inline f32 AngleBetween(const CVector3D& a, const CVector3D& b) {
 }
 
 // The shape that was hit when it is of `kind`, otherwise null.
-static inline UnkPatrolShape_l38c4c8* ShapeOfKind(const UnkPatrolHit_l38c4c8& hit, s32 kind) {
+static inline UnkPatrolShape_l38c4c8* ShapeOfKind(const UnkBallHit_l5cf2e8& hit, s32 kind) {
     UnkPatrolShape_l38c4c8* shape = static_cast<UnkPatrolCollider_l38c4c8*>(hit.object.ptr)->entity->shape;
     return shape->Kind() == kind ? shape : nullptr;
 }
@@ -176,13 +138,13 @@ bool fn_710038c4c8(UnkInPathPatrolAction_l38c4c8* self) {
         fn_710117b348(static_cast<UnkAnimationComponent*>(self->owner->field_0x220), fn_7100d2b3a8()))
         return false;
 
-    UnkPatrolPoint2D_l38c4c8 target2D(Position(fn_7100d7c990(self->owner)));
+    UnkProjected2D target2D(Position(fn_7100d7c990(self->owner)));
     f32 height = self->half_width;
     f32 width = height + height;
 
     COBox2D box;
     {
-        UnkPatrolPoint2D_l38c4c8 center(Position(fn_7100d7c990(self->owner)));
+        UnkProjected2D center(Position(fn_7100d7c990(self->owner)));
         box.center.x = center.x;
         box.center.y = center.y;
         box.axis_x = {1.0f, 0.0f};
@@ -197,7 +159,7 @@ bool fn_710038c4c8(UnkInPathPatrolAction_l38c4c8* self) {
         const base::math::Matrix44& m =
             fn_710002614c(reinterpret_cast<const base::math::Matrix44*>(self->owner->field_0x38));
         CVector2D up = {m.m[1], m.m[5]};
-        UnkPatrolSegment_l38c4c8 segment(from, from - up * (self->owner->field_0x37c + 50.0f));
+        UnkHitSegment2D segment(from, from - up * (self->owner->field_0x37c + 50.0f));
         UnkPatrolSegmentQuery_l38c4c8 query(Position(self->owner));
         UnkTree* tree = static_cast<UnkTree*>(g_unk_7101d47310->field_0x608->field_0x820);
         if (fn_7100d5c518(tree, 0x80409, reinterpret_cast<const UnkBox*>(&segment), &query, 2)) {
@@ -214,7 +176,7 @@ bool fn_710038c4c8(UnkInPathPatrolAction_l38c4c8* self) {
     UnkPatrolBoxShape_l38c4c8 area(box);
     bool inside;
     {
-        UnkPatrolPoint2D_l38c4c8 position(Position(self->owner));
+        UnkProjected2D position(Position(self->owner));
         inside = area.Contains(&position);
     }
     const UnkActor* target = fn_7100d7c990(self->owner);

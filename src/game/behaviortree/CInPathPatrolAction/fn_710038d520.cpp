@@ -6,6 +6,7 @@
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/ReflectedAttributes.h"
+#include "game/UnkActor.h"
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkMessage.h"
 #include "game/UnkPayload.h"
@@ -16,16 +17,9 @@ using base::global::CStrId;
 
 using UnkAttack = UnkAnimationComponent;
 
-struct UnkOwner {
-    u8 pad_0x0[0x38];
-    u8 field_0x38[1];
-    u8 pad_0x39[0x1e7];
-    UnkAttack* field_0x220;
-};
-
 struct UnkHandler_38d520 {
     u8 pad_0x0[0x18];
-    UnkOwner* field_0x18;
+    UnkActor* field_0x18;
     u8 pad_0x20[0x50];
     base::global::StringPoolEntry* field_0x70;
 };
@@ -44,7 +38,7 @@ u32 fn_710038d520(UnkHandler_38d520* self, UnkMessage* message) {
         if (kind != 1 || data != self->field_0x70)
             return 1;
     } else {
-        UnkAttack* attack = self->field_0x18->field_0x220;
+        UnkAttack* attack = static_cast<UnkAttack*>(self->field_0x18->field_0x220);
         if (!attack || !fn_710117b348(attack, fn_7100c219b8()))
             return 1;
     }

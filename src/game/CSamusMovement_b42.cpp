@@ -4,21 +4,14 @@
 // +0x37c, y the difference of their shapes' lower bounds (each shape's collider at +0x158 gives a 3D
 // box through slot 0x28); otherwise zero.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
-#include "base/math/CVector.h"
 #include "game/CCharacterMovement.h"
+#include "game/UnkBox3.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkVec3_sm42.h"
 #include "types.h"
 
-using base::math::CVector3D;
-
 struct UnkFlagged;
 struct UnkShape;
-
-struct UnkBox3D_sm42 {
-    CVector3D min;
-    CVector3D max;
-};
 
 struct UnkCollider_sm42 {
     virtual void vf_0x0();
@@ -26,7 +19,7 @@ struct UnkCollider_sm42 {
     virtual void vf_0x10();
     virtual void vf_0x18();
     virtual void vf_0x20();
-    virtual UnkBox3D_sm42 vf_0x28(const void* data) const;
+    virtual UnkBox3 vf_0x28(const void* data) const;
     u8 data[8];  // 0x8
 };
 
@@ -78,13 +71,13 @@ UnkVec3_sm42 fn_71009e83fc(UnkSamusMovement_sm42* self) {
         UnkShape_sm42* shape = reinterpret_cast<UnkShape_sm42*>(
             fn_7100976588(reinterpret_cast<UnkFlagged*>(self)));
         UnkCollider_sm42* collider = shape->collider;
-        UnkBox3D_sm42 own = collider->vf_0x28(collider->data);
+        UnkBox3 own = collider->vf_0x28(collider->data);
         f32 own_bottom = own.min.y;
         UnkShape_sm42* other_shape = entity->movement->shape_a;
         if (!other_shape)
             other_shape = entity->movement->shape_b;
         UnkCollider_sm42* other_collider = other_shape->collider;
-        UnkBox3D_sm42 other = other_collider->vf_0x28(other_collider->data);
+        UnkBox3 other = other_collider->vf_0x28(other_collider->data);
         y = own_bottom - other.min.y;
         x = entity->field_0x37c - self->owner->field_0x37c;
     }

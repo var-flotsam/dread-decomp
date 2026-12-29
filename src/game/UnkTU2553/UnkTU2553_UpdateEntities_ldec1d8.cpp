@@ -5,20 +5,13 @@
 #include "base/reflection/CClass.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
+#include "game/UnkBoundFunction.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTU2506.h"
 #include "game/UnkTU2523.h"
 #include "game/UnkTU2553.h"
 #include "types.h"
 
-struct UnkCallableBase_b205 {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10();
-    virtual void vf_0x18();
-    virtual void Destroy();
-    virtual void DestroyDeallocate();
-};
 // A std::function-like holder of a virtual member function pointer, kept in its small buffer.
 struct UnkSmallFunction_b205 {
     struct Callable {
@@ -30,7 +23,7 @@ struct UnkSmallFunction_b205 {
         Callable buf;
         u8 raw[0x20];
     };
-    UnkCallableBase_b205* target;
+    UnkBoundCallableBase* target;
     u64 field_0x28;
     ~UnkSmallFunction_b205() {
         if (reinterpret_cast<void*>(this) == reinterpret_cast<void*>(target))
@@ -105,7 +98,7 @@ void fn_7100dec1d8(UnkGameManager* self, f32 value, bool flag) {
         f.buf.vtable = g_unk_7101aa87e8 + 0x10;
         f.buf.a = 0x98;
         f.buf.b = 1;
-        f.target = reinterpret_cast<UnkCallableBase_b205*>(&f);
+        f.target = reinterpret_cast<UnkBoundCallableBase*>(&f);
         fn_7100dec38c(self, &f, value, flag, false, false);
     }
     {
@@ -113,7 +106,7 @@ void fn_7100dec1d8(UnkGameManager* self, f32 value, bool flag) {
         f.buf.vtable = g_unk_7101aa87e8 + 0x10;
         f.buf.a = 0x98;
         f.buf.b = 1;
-        f.target = reinterpret_cast<UnkCallableBase_b205*>(&f);
+        f.target = reinterpret_cast<UnkBoundCallableBase*>(&f);
         fn_7100d8bbac(self->field_0x2848, &f, value);
     }
     UnkEntityOwner_ldec1d8* owner = reinterpret_cast<UnkEntityOwner_ldec1d8*>(self);

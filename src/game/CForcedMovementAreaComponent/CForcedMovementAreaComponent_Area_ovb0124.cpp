@@ -22,9 +22,11 @@
 #include "game/CChozoCommanderSentenceSphereAttack.h"
 #include "game/CForcedMovementAreaComponent.h"
 #include "game/UnkActor.h"
+#include "game/UnkBallHitRef_l5cf2e8.h"
 #include "game/UnkBroadphaseObject.h"
 #include "game/UnkBvhBox.h"
 #include "game/UnkCollisionRecord.h"
+#include "game/UnkEntityPositionWords.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkHitVec_l64b884.h"
 #include "game/UnkMatrix44_7100078c9c.h"
@@ -170,15 +172,6 @@ struct UnkAreaTracker_ovb0124 {
     void* shape;
 };
 
-struct UnkAreaOwner_ovb0124 {
-    u8 pad_0x0[0x44];
-    u32 x;
-    u8 pad_0x48[0xc];
-    u32 y;
-    u8 pad_0x58[0xc];
-    u32 z;
-};
-
 struct UnkEntityState;
 
 struct UnkAreaUnitLink2_ovb0124 {
@@ -196,7 +189,7 @@ struct UnkAreaUnit_ovb0124 {
 
 struct UnkForcedArea_ovb0124 {
     u8 pad_0x0[0x18];
-    UnkAreaOwner_ovb0124* owner;  // 0x18
+    UnkEntityPositionWords* owner;  // 0x18
     u8 pad_0x20[0xcc];
     u32 offset_x;   // 0xec: the probe offset (x, y, z), written as raw words
     u64 offset_yz;  // 0xf0
@@ -230,7 +223,7 @@ void CForcedMovementAreaComponent_SetOffsetSideFromShapeTest(UnkForcedArea_ovb01
                 CVector2D probe;
                 CVector2D pos;
                 {
-                    UnkAreaOwner_ovb0124* owner = self->owner;
+                    UnkEntityPositionWords* owner = self->owner;
                     u32 x = owner->x;
                     u32 y = owner->y;
                     u32 z = owner->z;
@@ -431,21 +424,9 @@ struct UnkTree;
 struct UnkShape;
 struct UnkMtx44;
 
-struct UnkAreaHitRef_ovb0124b {
-    UnkRefObject* ptr;
-
-    UnkAreaHitRef_ovb0124b() : ptr(nullptr) {}
-    ~UnkAreaHitRef_ovb0124b() {
-        if (UnkRefObject* p = ptr) {
-            if (--p->ref_count == 0)
-                p->vf_0x10();
-        }
-    }
-};
-
 struct UnkAreaCollisionHit_ovb0124 {
-    UnkAreaHitRef_ovb0124b object;
-    UnkAreaHitRef_ovb0124b field_0x8;
+    UnkBallHitRef_l5cf2e8 object;
+    UnkBallHitRef_l5cf2e8 field_0x8;
     s32 id;
     UnkHitVec_l64b884 point;
     UnkHitVec_l64b884 field_0x20;
@@ -459,7 +440,7 @@ struct UnkAreaCollisionHit_ovb0124 {
           flags(0), field_0x40(0) {}
 };
 
-// A hit query from a point (as in src/game/CAutsharpAIComponent/CAutsharpAIComponent_Patrol_ovb0117.cpp).
+// A hit query from a point (as in game/UnkNearestHitQuery.h).
 struct UnkAreaHitQuery_ovb0124 {
     void** vtable;
     UnkAreaCollisionHit_ovb0124 hit;

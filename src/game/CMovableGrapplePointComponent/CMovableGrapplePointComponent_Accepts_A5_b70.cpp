@@ -5,6 +5,7 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CMovableGrapplePointComponent.h"
 #include "game/CPullableGrapplePointComponent.h"
+#include "game/UnkKraidCreatureVec.h"
 #include "types.h"
 
 struct UnkMovablePullSource_A5_b70 {
@@ -28,16 +29,11 @@ struct UnkMovablePuller_A5_b70 {
     f32 x;
 };
 
-struct UnkMovableVec_A5_b70 {
-    f32 x, y, z;
-    UnkMovableVec_A5_b70(const UnkMovableVec_A5_b70& o) : x(o.x), y(o.y), z(o.z) {}
-};
-
 struct UnkMovableGrapplePoint_A5_b70 {
     void** vtable;
 
-    UnkMovableVec_A5_b70 vf_0x188() {
-        return reinterpret_cast<UnkMovableVec_A5_b70 (*)(UnkMovableGrapplePoint_A5_b70*)>(vtable[0x188 / 8])(this);
+    UnkKraidCreatureVec vf_0x188() {
+        return reinterpret_cast<UnkKraidCreatureVec (*)(UnkMovableGrapplePoint_A5_b70*)>(vtable[0x188 / 8])(this);
     }
 };
 

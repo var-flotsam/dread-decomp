@@ -7,6 +7,7 @@
 #include "base/math/Vector3.h"
 #include "game/CRedenkiSwarmControllerComponent.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkRedenkiGameFlags.h"
 #include "game/UnkTU0.h"
 #include "game/UnkTU2553.h"
 #include "game/UnkTU2577.h"
@@ -69,12 +70,6 @@ struct UnkRedenkiPlayer_l655b6c {
     bool InState6() const { return logic && logic->state && logic->state->state == 6; }
 };
 
-struct UnkGameFlags_l655b6c {
-    u8 pad_0x0[0xc4];
-    bool field_0xc4;
-    bool field_0xc5;
-};
-
 struct UnkRedenkiSwarm_l655b6c {
     u8 pad_0x0[0x30];
     UnkRedenkiTransform_l655b6c* transform;  // 0x30
@@ -105,7 +100,7 @@ bool fn_7100655b6c(UnkRedenkiSwarm_l655b6c* self) {
             if (!self->tuning->field_0x58) {
                 auto* player = reinterpret_cast<UnkRedenkiPlayer_l655b6c*>(fn_7100dec788(g_unk_7101d47310));
                 if (player && player->InState6()) {
-                    auto* flags = reinterpret_cast<UnkGameFlags_l655b6c*>(g_unk_7101d47310);
+                    auto* flags = reinterpret_cast<UnkRedenkiGameFlags*>(g_unk_7101d47310);
                     lowered = !flags->field_0xc5 && flags->field_0xc4;
                 }
             }

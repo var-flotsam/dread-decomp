@@ -11,6 +11,7 @@
 #include "game/CBlackboard.h"
 #include "game/CScenario.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkPropertyValue.h"
 #include "game/UnkTU1376.h"
 #include "game/UnkTUProperty.h"
 #include "types.h"
@@ -29,14 +30,6 @@ static inline void SetSectionBool(CBlackboard* blackboard, const CStrId& section
     }
 }
 
-struct UnkDoorEnableValue_b49 {
-    union {
-        CStrId id;
-        UnkPropertyName name;
-    };
-    u64 field_0x8;
-};
-
 struct UnkDoorEnableState_b49 {
     u8 pad_0x0[0x128];
     bool field_0x128;
@@ -46,13 +39,13 @@ struct UnkDoorEnable_b49 {
     u8 pad_0x0[0x418];
     bool field_0x418;
     u8 pad_0x419[0x670 - 0x419];
-    UnkDoorEnableValue_b49* values;
+    UnkPropertyValue* values;
     u64* keys;
     u32 count;
     u8 pad_0x684[0x9f8 - 0x684];
     UnkDoorEnableState_b49* state;
 
-    UnkDoorEnableValue_b49* Find(const UnkProperty& property) {
+    UnkPropertyValue* Find(const UnkProperty& property) {
         u64 index = 0;
         u32 n = count;
         if (n) {
@@ -75,7 +68,7 @@ void fn_71008d30e4(UnkDoorEnable_b49* self, bool enabled) {
     bool value;
     {
         CStrId section_id = fn_71011a2fbc(manager->field_0x608);
-        UnkDoorEnableValue_b49* name = self->Find(g_unk_71727310e8);
+        UnkPropertyValue* name = self->Find(g_unk_71727310e8);
         value = !enabled;
         SetSectionBool(blackboard, section_id, &name->name, &value);
     }
@@ -91,6 +84,6 @@ void fn_71008d30e4(UnkDoorEnable_b49* self, bool enabled) {
     if (self->field_0x418)
         value = !self->state->field_0x128;
     CStrId section_id = fn_71011a2fbc(g_unk_7101d47310->field_0x608);
-    UnkDoorEnableValue_b49* name = self->Find(g_unk_7172731110);
+    UnkPropertyValue* name = self->Find(g_unk_7172731110);
     SetSectionBool(blackboard, section_id, &name->name, &value);
 }

@@ -3,19 +3,13 @@
 #include "base/UnkStrIdPathPair.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
+#include "game/UnkRefObj.h"
 #include "game/UnkTU324.h"
 #include "game/media/CMediaStream.h"
 #include "types.h"
 #include "base/global/timeline/CEvent.h"
 
 
-
-struct UnkMovieTrack_b0217 {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10();
-    u32 refs;
-};
 
 struct UnkMovieWordRing_b0217 {
     void** vtable;
@@ -31,7 +25,7 @@ struct UnkMediaObject_b0217 {
     UnkStrIdPathPair source;       // 0x10
     base::global::CStrId id;       // 0x20
     u8 pad_0x28[0x38];
-    base::global::CRntVector<UnkMovieTrack_b0217*> tracks;  // 0x60
+    base::global::CRntVector<UnkRefObj*> tracks;            // 0x60
     u8 field_0x88[1];  // a table (fn_71002204d8)
     u8 pad_0x89[0x647];
     base::global::CRntVector<u8> list_0x6d0;
@@ -70,9 +64,9 @@ void fn_710021e874(UnkRefObj_7100f00f4c* obj) {
     fn_71002204d8(self->field_0x88, 0);
     if (self->tracks.data) {
         for (u64 i = 0; i < self->tracks.count; i++) {
-            if (UnkMovieTrack_b0217* track = self->tracks.data[i]) {
-                __atomic_fetch_sub(&track->refs, 1, __ATOMIC_ACQ_REL);
-                if (__atomic_load_n(&track->refs, __ATOMIC_ACQUIRE) == 0)
+            if (UnkRefObj* track = self->tracks.data[i]) {
+                __atomic_fetch_sub(&track->ref_count, 1, __ATOMIC_ACQ_REL);
+                if (__atomic_load_n(&track->ref_count, __ATOMIC_ACQUIRE) == 0)
                     track->vf_0x10();
             }
         }

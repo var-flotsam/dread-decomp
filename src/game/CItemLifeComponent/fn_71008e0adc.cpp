@@ -15,6 +15,7 @@
 #include "game/CScenario.h"
 #include "game/UnkBroadphaseObject.h"
 #include "game/UnkCollisionRecord.h"
+#include "game/UnkGameBlackboard.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTU253.h"
 #include "game/UnkTU341.h"
@@ -23,7 +24,6 @@
 #include "game/UnkTU883.h"
 #include "game/CDropComponent.h"
 
-using base::global::CStrId;
 using base::global::StringPoolEntry;
 
 struct UnkPowerBombCollider_ovb0127;
@@ -71,25 +71,20 @@ struct UnkItemLifeOwner_l8e0adc {
     UnkCollisionContainer* colliders;  // 0x2a0
 };
 
-struct UnkItemLifeValue_l8e0adc {
-    CStrId id;
-    u64 field_0x8;
-};
-
 struct UnkPowerUpLifeBase_ovb0126 {
     void** vtable;
     u8 pad_0x8[0x28];
     UnkItemLifeOwner_l8e0adc* owner;  // 0x30
     u8 pad_0x38[0x268 - 0x38];
-    UnkItemLifeValue_l8e0adc* values;  // 0x268
-    u64* keys;                         // 0x270
-    u32 count;                         // 0x278
+    CGameBBPropID* values;  // 0x268
+    u64* keys;              // 0x270
+    u32 count;              // 0x278
     u8 pad_0x27c[0x290 - 0x27c];
     u8 field_0x290[0xa8];
     UnkHitInfo_A5_b63* field_0x338;  // 0x338
 
     // The value stored under `property`'s name (one past the end when there is none).
-    UnkItemLifeValue_l8e0adc* Find(const UnkProperty& property) {
+    CGameBBPropID* Find(const UnkProperty& property) {
         u64 index = 0;
         u32 n = count;
         if (n) {

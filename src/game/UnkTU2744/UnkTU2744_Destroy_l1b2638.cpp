@@ -1,6 +1,8 @@
 // Unit 2744 (gui/scripts/guimanager.lua): the GUI root's destructor (its constructor is fn_71011b1f30): its
 // members are destroyed last to first.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "base/UnkOwnedVector.h"
+#include "base/file/nx/UnkStrList_l02e468.h"
 #include "base/global/CRntDictionary.h"  // first: its __assert_fail is [[noreturn]]
 
 #include "base/UnkCloneHelpers.h"
@@ -20,7 +22,6 @@
 
 using base::global::CRntSmallDictionary;
 using base::global::CRntString;
-using base::global::CRntVector;
 using base::global::CStrId;
 using FilePathId = base::UnkStrIdMemberOf<g_file_path_pool>;
 
@@ -91,12 +92,6 @@ struct UnkWidePoolList_b44a3g : UnkWidePoolListBase_b44a3g {
     }
 };
 static_assert(sizeof(UnkWidePoolList_b44a3g) == 0x78, "UnkWidePoolList_b44a3g placeholder layout");
-
-// A vector that frees its array when it is destroyed.
-template <class T>
-struct UnkOwnedVector_l1b2638 : CRntVector<T> {
-    ~UnkOwnedVector_l1b2638() { this->Free(); }
-};
 
 // An object owned through a pointer, which is cleared before the object goes.
 template <class T>
@@ -171,13 +166,7 @@ struct UnkGuiKeyBlock_l1b2638 {
     ~UnkGuiKeyBlock_l1b2638() { fn_710002f67c(this); }
 };
 
-// A node of the message list: a string and the next node.
-struct UnkMessageNode_l1b2638 {
-    CRntString text;
-    UnkMessageNode_l1b2638* next;  // 0x30
-};
-
-struct UnkMessageList_l1b2638 : base::UnkVtableList<UnkMessageNode_l1b2638> {
+struct UnkMessageList_l1b2638 : base::UnkVtableList<UnkStrNode_l02e468> {
     ~UnkMessageList_l1b2638() {
         vtable = g_unk_7101a1a070 + 2;
         ClearDestroying();
@@ -187,17 +176,17 @@ struct UnkMessageList_l1b2638 : base::UnkVtableList<UnkMessageNode_l1b2638> {
 struct UnkGuiManager_l1b2638 {
     void** vtable;
     UnkOwned_l1b2638<UnkSpriteSheets_l1b2638> sprite_sheets;
-    UnkOwnedVector_l1b2638<CStrId> names;                    // 0x10
-    UnkOwned_l1b2638<UnkOwnedVector_l1b2638<void*>> field_0x38;
+    UnkOwnedVector<CStrId> names;  // 0x10
+    UnkOwned_l1b2638<UnkOwnedVector<void*>> field_0x38;
     UnkLayers_l1b2638 layers;                                // 0x40
     u8 pad_0x68[0x10];
-    UnkOwnedVector_l1b2638<void*> field_0x78;
-    UnkOwnedVector_l1b2638<void*> field_0xa0;
-    UnkOwnedVector_l1b2638<UnkRefPtr> field_0xc8;
+    UnkOwnedVector<void*> field_0x78;
+    UnkOwnedVector<void*> field_0xa0;
+    UnkOwnedVector<UnkRefPtr> field_0xc8;
     bool field_0xf0;
     UnkNameMap_l1b2638 field_0xf8;
     UnkTexts_l1b2638 texts;                                  // 0x140
-    UnkOwnedVector_l1b2638<void*> field_0x188;
+    UnkOwnedVector<void*> field_0x188;
     UnkOwned_l1b2638<UnkSkins_l1b2638> skins;                // 0x1b0
     UnkFocusLinks_l1b2638 focus_links;                       // 0x1b8
     UnkRefPtr focus;                                         // 0x230

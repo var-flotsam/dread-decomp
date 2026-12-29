@@ -7,6 +7,7 @@
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CStrId.h"
 #include "game/CShotManager/CTunableShotManager.h"
+#include "game/UnkWords5.h"
 #include "game_s2/WeakHandle.h"
 #include "types.h"
 
@@ -30,13 +31,6 @@ struct UnkWords3_leddc68 {
     u32 field_0x0;
     u32 field_0x4;
     u32 field_0x8;
-};
-struct UnkWords5_leddc68 {
-    u32 field_0x0;
-    u32 field_0x4;
-    u32 field_0x8;
-    u32 field_0xc;
-    u32 field_0x10;
 };
 struct UnkWords7_leddc68 {
     u32 field_0x0;
@@ -81,7 +75,7 @@ struct UnkShot_leddc68 {
     UnkRefObject* field_0x68;
     UnkRefObject* field_0x70;
     UnkRefObject* field_0x78;
-    UnkWords5_leddc68 field_0x80;
+    UnkWordBlock5 field_0x80;
     u32 field_0x94[24];
     u8 pad_0xf4[0x4];
     u8 field_0xf8[0x28];   // UnkRefRecord18Vec_b0011

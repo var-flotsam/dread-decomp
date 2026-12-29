@@ -9,7 +9,7 @@
 #include "game/CCharacterMovement.h"
 #include "game/CQuarentineDoorComponent.h"
 #include "game/UnkAnimationComponent.h"
-#include "game/UnkContactPointA5_b61.h"
+#include "game/UnkBreakableTileHits.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTU2553.h"
 #include "game/malloc.h"
@@ -21,11 +21,6 @@ struct UnkPlayer;
 struct UnkFlagged;
 struct UnkShape;
 struct UnkBox2D;
-template <u32 N>
-struct UnkContactBuffer {
-    u32 count;
-    UnkContactPointA5_b61 points[N];
-};
 
 struct UnkQuarentineShape_ovb0127 {
     virtual void vf_0x0();

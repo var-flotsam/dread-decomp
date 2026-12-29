@@ -7,6 +7,7 @@
 #include "game/CAbilityShinespark.h"
 #include "game/CCharacterMovement.h"
 #include "game/CEnemyMovement.h"
+#include "game/UnkBallHitRef_l5cf2e8.h"
 #include "game/UnkNavStates.h"
 #include "game/UnkObject_0x100.h"
 #include "game/UnkTU1130.h"
@@ -236,21 +237,9 @@ struct UnkCollisionHit;
 struct UnkEntityCollided;
 struct UnkRecord_aadc;
 
-struct UnkRef_aadc {
-    UnkRefObject* ptr;
-
-    UnkRef_aadc() : ptr(nullptr) {}
-    ~UnkRef_aadc() {
-        if (UnkRefObject* p = ptr) {
-            if (--p->ref_count == 0)
-                p->vf_0x10();
-        }
-    }
-};
-
 struct UnkHit_aadc {
-    UnkRef_aadc object;
-    UnkRef_aadc field_0x8;
+    UnkBallHitRef_l5cf2e8 object;
+    UnkBallHitRef_l5cf2e8 field_0x8;
     s32 id;
     f32 values[12];
 

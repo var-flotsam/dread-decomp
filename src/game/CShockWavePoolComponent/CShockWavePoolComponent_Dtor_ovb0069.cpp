@@ -6,6 +6,7 @@
 #include "base/global/CRntVector.h"
 #include "game/CSpitclawkAIComponent.h"
 #include "game/UnkComponent.h"
+#include "game/UnkDestroyedComponentBase.h"
 #include "game/UnkShockWavePoolMember.h"
 #include "game/UnkTU604.h"
 #include "types.h"
@@ -45,11 +46,7 @@ struct UnkShockWavePoolArray_ovb0069 {
     }
 };
 
-struct UnkShockWavePoolBase_ovb0069 : UnkBaseComponent {
-    ~UnkShockWavePoolBase_ovb0069() { fn_71010c4194(this); }
-};
-
-struct CShockWavePoolComponent_ovb0069 : UnkShockWavePoolBase_ovb0069 {
+struct CShockWavePoolComponent_ovb0069 : UnkDestroyedComponentBase {
     UnkShockWavePoolMember field_0x40;
     UnkShockWavePoolList_ovb0069 field_0x268;
     u8 field_0x298[0x10];

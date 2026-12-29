@@ -4,6 +4,7 @@
 // the user (+0xe8) and calls its own slot 0x2b8.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
+#include "base/global/StringPool.h"
 #include "base/reflection.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "game/CBossAIComponent.h"
@@ -20,15 +21,9 @@
 struct UnkActor;
 struct UnkMgr_0xf18;
 
-struct UnkMapAcquisitionMusic_la876fc {
-    u8 pad_0x0[0x10];
-    char text[0x34];
-    u32 use_count;  // 0x44
-};
-
 struct UnkMapAcquisitionClass_la876fc {
     u8 pad_0x0[0x190];
-    UnkMapAcquisitionMusic_la876fc* music;  // 0x190
+    base::global::StringPoolEntry* music;  // 0x190
 };
 
 struct UnkMapAcquisition_la876fc {
@@ -67,8 +62,8 @@ void fn_7100a876fc(UnkMapAcquisition_la876fc* self, f32 dt) {
     self->time += dt;
     UnkMapAcquisitionClass_la876fc* char_class = self->char_class;
     void* music = MusicManager();
-    ++char_class->music->use_count;
-    const char* name = char_class->music->text;
+    ++char_class->music->reads;
+    const char* name = reinterpret_cast<const char*>(&char_class->music->string);
     alignas(8) u32 mask = AllMusicLayers_la876fc();
     if (fn_7100fd6f74(music, name, &mask)) {
         f32 wait = g_tunable_usable_component.music_wait;

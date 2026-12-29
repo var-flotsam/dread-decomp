@@ -8,6 +8,7 @@
 #include "base/math/Vector3.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
+#include "game/UnkBox3.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkStruct_71007142e8.h"
 #include "game/UnkTimeline.h"
@@ -18,7 +19,6 @@
 #include "types.h"
 
 using base::math::CVector2D;
-using base::math::CVector3D;
 using base::math::Vector3;
 
 struct UnkMovementOwner_b45a3;
@@ -102,17 +102,13 @@ struct UnkGrip_l9e6b00 {
     UnkHit_l9e6b00 hit;  // 0x28
 };
 
-struct UnkBounds_l9e6b00 {
-    CVector3D min;
-    CVector3D max;
-};
 struct UnkCollisionShape_l9e6b00 {
     virtual void vf_0x0();
     virtual void vf_0x8();
     virtual void vf_0x10();
     virtual void vf_0x18();
     virtual void vf_0x20();
-    virtual UnkBounds_l9e6b00 GetBounds(const void* transform);  // vf_0x28
+    virtual UnkBox3 GetBounds(const void* transform);  // vf_0x28
     u8 transform[0x40];  // 0x8
 };
 struct UnkCollider_l9e6b00 {
@@ -170,7 +166,7 @@ struct UnkBox2D_l9e6b00 {
     CVector2D min;
     CVector2D max;
 
-    UnkBox2D_l9e6b00(const UnkBounds_l9e6b00& box) {
+    UnkBox2D_l9e6b00(const UnkBox3& box) {
         fn_710007b430(&min, &box.min);
         fn_710007b430(&max, &box.max);
     }

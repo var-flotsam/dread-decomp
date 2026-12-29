@@ -3,6 +3,7 @@
 // whose path ends in ".bmslink" in the resource registry. Whether the file parsed.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkAssetResRef.h"
+#include "base/core/AssetID.h"
 #include "base/core/CAsset.h"
 #include "base/UnkFileReader.h"
 #include "base/UnkHashStream.h"
@@ -48,12 +49,6 @@ struct UnkSmartLinkGroup_l265e24 {
     CFilePathStrId path;            // 0x58
     UnkSmartLink_l265e24* links;    // 0x60
     u32 link_count;
-};
-
-// The ids a link is looked up by: its category and its path (counted copies).
-struct UnkSmartLinkIds_l265e24 {
-    CStrId category;
-    CFilePathStrId path;
 };
 
 // Parses the file into the target, starting from its last entry's node; whether it succeeded.
@@ -108,9 +103,9 @@ bool CDynamicSmartLinkGroup_LoadFromFileAndResolveLinks(UnkSmartLinkGroup_l265e2
                 if (!IsSmartLinkFile(l->path))
                     continue;
                 UnkRegistry_7100d92158* registry = g_unk_7101d4bbc0;
-                UnkSmartLinkIds_l265e24 ids{reinterpret_cast<const CStrId&>(g_unk_71727b98b0), l->path};
-                UnkAssetResRef found =
-                    MakeResourceFromRegistryFactory(registry, reinterpret_cast<const base::core::AssetID*>(&ids), true, nullptr);
+                // The ids a link is looked up by: its category and its path (counted copies).
+                base::core::AssetID ids{reinterpret_cast<const CStrId&>(g_unk_71727b98b0), l->path};
+                UnkAssetResRef found = MakeResourceFromRegistryFactory(registry, &ids, true, nullptr);
                 base::core::CAsset* res = found.ptr;
                 if (l->resource != res) {
                     if (res)

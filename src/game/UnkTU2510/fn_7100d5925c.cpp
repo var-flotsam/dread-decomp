@@ -5,6 +5,7 @@
 #include "base/math/Matrix44.h"
 #include "base/global/CRntVector.h"
 #include "base/math/CVector.h"
+#include "game/UnkBox3.h"
 #include "game/UnkOffset_d5925c.h"
 #include "game/UnkTU2509.h"
 #include "game/UnkTU2510.h"
@@ -15,7 +16,6 @@
 #include "types.h"
 
 using base::math::CVector2D;
-using base::math::CVector3D;
 
 extern "C" int __cxa_guard_acquire(u64* guard);
 extern "C" void __cxa_guard_release(u64* guard);
@@ -46,18 +46,13 @@ struct UnkCollider;
 struct UnkCollider_A5;
 base::math::Matrix44 fn_7100d36ac4(UnkCollider_A5* self);
 
-// A shape's bounding box at a transform (its vf_0x28).
-struct UnkShapeBox_d5925c {
-    CVector3D min;
-    CVector3D max;
-};
 struct UnkBoundedShape_d5925c {
     virtual void vf_0x0();
     virtual void vf_0x8();
     virtual void vf_0x10();
     virtual void vf_0x18();
     virtual void vf_0x20();
-    virtual UnkShapeBox_d5925c GetBounds(const base::math::Matrix44* transform);  // vf_0x28
+    virtual UnkBox3 GetBounds(const base::math::Matrix44* transform);  // vf_0x28
 };
 
 // A box projected onto the plane.
@@ -65,7 +60,7 @@ struct UnkArea_d5925c {
     CVector2D min;
     CVector2D max;
 
-    explicit UnkArea_d5925c(const UnkShapeBox_d5925c& box) {
+    explicit UnkArea_d5925c(const UnkBox3& box) {
         fn_710007b430(&min, &box.min);
         fn_710007b430(&max, &box.max);
     }

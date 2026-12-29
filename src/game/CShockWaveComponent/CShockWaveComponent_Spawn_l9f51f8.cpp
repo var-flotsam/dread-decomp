@@ -33,12 +33,6 @@ struct UnkPowerUpLifeType_b52;
 struct UnkBreakablePart;
 struct UnkBreakableTarget;
 
-struct UnkWaveDefName_l9f51f8 {
-    u8 pad_0x0[0x10];
-    char text[0x34];
-    u32 use_count;  // 0x44
-};
-
 struct alignas(8) UnkWaveDefType_l9f51f8 {
     u32 id;
 };
@@ -105,8 +99,8 @@ static inline UnkWaveObject_l9f51f8* Linked(UnkWaveHolder_l9f51f8* holder) {
 static inline ReflectedObject* SpawnActor(CStrId& def) {
     UnkActorDefFactory* factory = g_unk_71726a0220;
     u32 type_id = g_unk_7172a0ba48;
-    ++reinterpret_cast<UnkWaveDefName_l9f51f8*>(def.data)->use_count;
-    const char* path = reinterpret_cast<UnkWaveDefName_l9f51f8*>(def.data)->text;
+    ++def.data->reads;
+    const char* path = reinterpret_cast<const char*>(&def.data->string);
     UnkWaveDefType_l9f51f8 type = {type_id};
     return reinterpret_cast<ReflectedObject*>(
         fn_710119438c(factory, path, &def, reinterpret_cast<const UnkPowerUpLifeType_b52&>(type), nullptr));

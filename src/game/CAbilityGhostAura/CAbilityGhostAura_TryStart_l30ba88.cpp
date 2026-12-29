@@ -18,6 +18,7 @@
 #include "game/UnkTU2553.h"
 #include "game/UnkXformNode.h"
 #include "reflected/CCharClassIgnoreGhostAuraTrack.h"
+#include "reflected/CSpecialEnergyComponent.h"
 #include "types.h"
 
 struct UnkPart;
@@ -58,15 +59,9 @@ struct UnkGhostAuraActor_l30ba88 {
     UnkAnimationComponent* animation;  // 0x220
 };
 
-struct UnkGhostAuraMeter_l30ba88 {
-    u8 pad_0x0[0x40];
-    f32 max;    // 0x40
-    f32 value;  // 0x44
-};
-
 struct UnkGhostAuraMeterHolder_l30ba88 {
     u8 pad_0x0[0x10];
-    UnkGhostAuraMeter_l30ba88* meter;  // 0x10
+    CSpecialEnergyComponent* meter;  // 0x10
 };
 
 struct UnkGhostAuraLink_l30ba88 {
@@ -120,14 +115,14 @@ void fn_710030ba88(UnkGhostAura_l30ba88* self, u32 arg) {
     if (!actor)
         return;
     void* movement = actor->movement;
-    UnkGhostAuraMeter_l30ba88* meter = link->meters ? link->meters->meter : nullptr;
+    CSpecialEnergyComponent* meter = link->meters ? link->meters->meter : nullptr;
     UnkAnimationComponent* animation = actor->animation;
     if (UnkGhostAuraSource_l30ba88* source = actor->source) {
         self->source_x = source->x;
         self->source_y = source->y;
         self->source_z = source->z;
     }
-    bool not_full = meter ? !(meter->value >= meter->max) : true;
+    bool not_full = meter ? !(meter->fEnergy >= meter->fMaxEnergy) : true;
     UnkTrackQuery query = {fn_7100d0b788(), nullptr, -1.0f};
     fn_710117b08c(animation, &query);
     bool ignored = query.result ? static_cast<CCharClassIgnoreGhostAuraTrack*>(query.result)->bCancelAbility : false;

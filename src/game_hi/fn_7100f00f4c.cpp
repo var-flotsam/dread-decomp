@@ -2,6 +2,7 @@
 // for it are stopped (fn_7100f011c4) and its registration node is removed. Returns false if not found.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
+#include "game/UnkKeyRefNodeOf.h"
 #include "game/UnkTU2578.h"
 #include "game/UnkTU324.h"
 #include "game/UnkTU58.h"
@@ -36,15 +37,9 @@ struct UnkRef_7100f00f4c {
     }
 };
 
-struct UnkListNode_7100f00f4c {
-    u32 key;
-    UnkRef_7100f00f4c ref;
-    UnkListNode_7100f00f4c* next;
-};
-
-struct UnkList_7100f00f4c : base::UnkLinkedList<UnkListNode_7100f00f4c> {
-    UnkListNode_7100f00f4c* Find(u32 key) {
-        for (UnkListNode_7100f00f4c* n = head; n; n = n->next)
+struct UnkList_7100f00f4c : base::UnkLinkedList<UnkKeyRefNodeOf<UnkRef_7100f00f4c>> {
+    UnkKeyRefNodeOf<UnkRef_7100f00f4c>* Find(u32 key) {
+        for (UnkKeyRefNodeOf<UnkRef_7100f00f4c>* n = head; n; n = n->next)
             if (n->key == key)
                 return n;
         return nullptr;
@@ -85,7 +80,7 @@ struct UnkVideoManager_f00f4c {
     }
 
     bool IsActive(u32 id) {
-        UnkListNode_7100f00f4c* n = field_0x80.Find(id);
+        UnkKeyRefNodeOf<UnkRef_7100f00f4c>* n = field_0x80.Find(id);
         if (!n)
             return false;
         UnkRef_7100f00f4c ref = n->ref;
@@ -107,7 +102,7 @@ bool fn_7100f00f4c(UnkVideoManager* manager, u32 id, bool force) {
         return true;
     if (self->IsActive(id) || self->field_0xb0.Find(id))
         fn_7100f011c4(manager, id);
-    if (UnkListNode_7100f00f4c* n = self->field_0x50.Find(id)) {
+    if (UnkKeyRefNodeOf<UnkRef_7100f00f4c>* n = self->field_0x50.Find(id)) {
         fn_710021ea60(n->ref.ptr);
         self->field_0x50.Remove(n);
         return true;

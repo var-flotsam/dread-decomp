@@ -4,36 +4,20 @@
 #include <new>
 
 #include "../../../../game_aca57c/UnkBufferString.h"
-#include "base/UnkNamedRegistry.h"
 #include "base/UnkTimedCurve.h"
 #include "base/global/CRntString.h"
-#include "base/global/CStrId.h"
 #include "game/UnkBufferStringPool.h"
+#include "game/UnkCurveSettings.h"
 #include "game/UnkTU2566.h"
 #include "game/UnkTU2567.h"
 #include "types.h"
 
 using UnkString20 = UnkBufferString<0x20, g_unk_7101a1b5a0>;
 
-// The values a curve runs between and how long it takes.
-struct UnkCurveRange_eb7cb8 {
-    f32 off_value = 1.0f;
-    f32 on_value = 1.0f;
-    f32 duration = 1.0f;
-};
-
-// A curve's settings: its range and how it is shaped.
-struct UnkCurveSettings_eb7cb8 {
-    UnkCurveRange_eb7cb8 range;
-    UnkString20 modifiers;
-    u32 mode = 0;
-};
-static_assert(sizeof(UnkCurveSettings_eb7cb8) == 0x80, "UnkCurveSettings_eb7cb8 layout");
-
 // What an icon animation does to an item.
 struct UnkAnimSettings_eb7cb8 {
-    UnkCurveSettings_eb7cb8 alpha;
-    UnkCurveSettings_eb7cb8 size;  // 0x80
+    UnkCurveSettings alpha;
+    UnkCurveSettings size;  // 0x80
 };
 
 // The settings of every icon animation, by its id (EIconAnimID).
@@ -56,41 +40,20 @@ static inline const UnkAnimTable_eb7cb8& AnimTable_eb7cb8() {
     return reinterpret_cast<const UnkAnimTable_eb7cb8&>(g_unk_71729ce018);
 }
 
-// A curve's string of modifier letters, built from the empty text.
-struct UnkCurveText_eb7cb8 {
-    u8 unk_0x0[0x30];
-
-    UnkCurveText_eb7cb8() {
-        CRntString_ConstructFromCString(reinterpret_cast<base::UnkNamedEntry*>(this), g_empty_text);
-    }
-};
-
-// A curve at rest (UnkTimedCurve's layout, with its string whole).
-struct UnkRestingCurve_eb7cb8 {
-    f32 start = 0.0f;
-    f32 field_0x4 = 0.0f;
-    f32 duration = 0.0f;
-    f32 delta = 0.0f;
-    f32 time = 0.0f;
-    u32 field_0x14;
-    UnkCurveText_eb7cb8 modifiers;
-    f32 end = 0.0f;
-};
-
 // One modifier: a curve that runs between an off and an on value (as fn_7100eb7358 drives it).
 template <class Curve>
 struct UnkModifier_eb7cb8 {
     Curve curve;
-    alignas(8) UnkCurveRange_eb7cb8 range;  // 0x50
-    UnkString20 modifiers;  // 0x60
-    u32 mode = 0;           // 0xc8
+    alignas(8) UnkCurveRange range;  // 0x50
+    UnkString20 modifiers;           // 0x60
+    u32 mode = 0;                    // 0xc8
     u8 pad_0xcc[4];
     f32 value = 0.0f;     // 0xd0
     bool forward = true;  // 0xd4
     bool on = false;      // 0xd5
 
     // Takes `settings`; returns whether the on value, the shaping or the duration changed.
-    bool Set(const UnkCurveSettings_eb7cb8& settings) {
+    bool Set(const UnkCurveSettings& settings) {
         bool changed = settings.range.on_value != range.on_value ||
                        CRntString_KeysDiffer(settings.modifiers.Str(), modifiers.Str()) ||
                        settings.range.duration != range.duration;
@@ -104,7 +67,7 @@ struct UnkModifier_eb7cb8 {
     bool IsMovedBy(bool changed) const { return on && changed; }
 
     // Takes `settings`; a modifier whose value they move goes back to its off value.
-    void Configure(const UnkCurveSettings_eb7cb8& settings) {
+    void Configure(const UnkCurveSettings& settings) {
         if (IsMovedBy(Set(settings)))
             SnapOff();
     }
@@ -119,7 +82,7 @@ struct UnkModifier_eb7cb8 {
 };
 // A modifier in use, and one as it is added to an item: off, its curve at rest.
 using UnkUsedModifier_eb7cb8 = UnkModifier_eb7cb8<UnkTimedCurve>;
-using UnkNewModifier_eb7cb8 = UnkModifier_eb7cb8<UnkRestingCurve_eb7cb8>;
+using UnkNewModifier_eb7cb8 = UnkModifier_eb7cb8<UnkRestingCurve>;
 static_assert(__builtin_offsetof(UnkNewModifier_eb7cb8, range) == 0x50, "UnkModifier_eb7cb8 layout");
 static_assert(__builtin_offsetof(UnkUsedModifier_eb7cb8, mode) == 0xc8, "UnkModifier_eb7cb8 layout");
 static_assert(sizeof(UnkUsedModifier_eb7cb8) == 0xd8, "UnkModifier_eb7cb8 layout");
@@ -164,7 +127,7 @@ void fn_7100eb7cb8(UnkMinimapItem_eb7cb8* item, bool a, bool b) {
         u32 index = item->alpha_modifiers.count;
         item->modifier_index = index;
         item->alpha_modifiers.Add();
-        const UnkCurveSettings_eb7cb8& settings = AnimTable_eb7cb8().Get(1).alpha;
+        const UnkCurveSettings& settings = AnimTable_eb7cb8().Get(1).alpha;
         item->alpha_modifiers.new_data()[index].Configure(settings);
     }
     fn_7100eb7358(&item->alpha_modifiers.At(item->modifier_index), a, b);

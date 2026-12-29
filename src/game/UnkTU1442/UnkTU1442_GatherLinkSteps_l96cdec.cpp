@@ -3,9 +3,7 @@
 // steps and keeps those whose cell and side the path passes.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/core/CAsset.h"
-#include "base/global/CFilePathStrId.h"
 #include "base/global/CRntVector.h"
-#include "base/global/CStrId.h"
 #include "base/math/CVector.h"
 #include "base/math/UnkSegment2D.h"
 #include "base/reflection/CClass.h"
@@ -13,6 +11,7 @@
 #include "base/reflection/UnkReflCast.h"
 #include "game/CCharClassAIComponent.h"
 #include "game/GetPathSegmentEntryOrFallback.h"
+#include "game/UnkLinkPath.h"
 #include "game/UnkNavMeshCell.h"
 #include "game/UnkNavMeshManager.h"
 #include "game/UnkObject_0x100.h"
@@ -32,38 +31,8 @@
 using namespace base::global;
 using base::math::CVector2D;
 
-// A file-path id (on CFilePathStrId's pool) that moves, and whose release reloads the id and its
-// count after the decrement.
-struct UnkLinkPath_ovb0128 : FilePathStrIdBase {
-    UnkLinkPath_ovb0128() {
-        data = nullptr;
-        if (!g_file_path_pool)
-            EnsureFilePathPool();
-        data = &g_file_path_pool->empty;
-    }
-    UnkLinkPath_ovb0128(const UnkLinkPath_ovb0128& other) : FilePathStrIdBase(other) {
-        if (&g_file_path_pool->empty != data)
-            ++data->ref_count;
-    }
-    UnkLinkPath_ovb0128(UnkLinkPath_ovb0128&& other) : FilePathStrIdBase(other) {
-        other.data = &g_file_path_pool->empty;
-    }
-    ~UnkLinkPath_ovb0128() {
-        if (StringPool* pool = g_file_path_pool) {
-            if (data && data != &pool->empty) {
-                --data->ref_count;
-                if (data->ref_count == 0) {
-                    StringPool_Release(pool, data);
-                    pool = g_file_path_pool;
-                }
-            }
-            data = &pool->empty;
-        }
-    }
-};
-
 struct UnkSmartLinkEntry_ovb0128 {
-    UnkLinkPath_ovb0128 path;
+    UnkLinkPath path;
     UnkSmartLinkRef_ovb0128 object;
 };
 

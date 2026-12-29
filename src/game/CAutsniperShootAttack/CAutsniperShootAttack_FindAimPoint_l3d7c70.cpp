@@ -15,6 +15,7 @@
 #include "game/CModelUpdaterComponent.h"
 #include "game/UnkActor.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkPlasmaRef_l6b5c00.h"
 #include "game/UnkTU2510.h"
 #include "game/UnkTU2689.h"
 #include "game/UnkTU365.h"
@@ -48,19 +49,6 @@ struct UnkHitObject_l3d7c70 : base::RefCounted {
     UnkHitCollider_l3d7c70* collider;  // 0x10
 };
 
-// A reference to a counted object, released when the count drops to zero.
-struct UnkHitRef_l3d7c70 {
-    UnkHitObject_l3d7c70* ptr;
-
-    UnkHitRef_l3d7c70() : ptr(nullptr) {}
-    ~UnkHitRef_l3d7c70() {
-        if (UnkHitObject_l3d7c70* p = ptr) {
-            if (--p->ref_count == 0)
-                p->Delete();
-        }
-    }
-};
-
 struct UnkHitVec_l3d7c70 : CVector3D {
     UnkHitVec_l3d7c70(f32 x_, f32 y_, f32 z_) : CVector3D{x_, y_, z_} {}
 };
@@ -68,8 +56,8 @@ struct UnkHitVec_l3d7c70 : CVector3D {
 // A collision hit (0x48 bytes): the object hit and a second reference, an id, the point, two vectors and
 // flags.
 struct UnkHit_l3d7c70 {
-    UnkHitRef_l3d7c70 object;
-    UnkHitRef_l3d7c70 field_0x8;
+    UnkPlasmaRef_l6b5c00<UnkHitObject_l3d7c70> object;
+    UnkPlasmaRef_l6b5c00<UnkHitObject_l3d7c70> field_0x8;
     s32 id;
     UnkHitVec_l3d7c70 point;
     UnkHitVec_l3d7c70 field_0x20;

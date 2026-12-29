@@ -8,25 +8,14 @@
 #include <new>
 
 #include "base/UnkCountedArray.h"
+#include "game/UnkPathPos.h"
 #include "game/UnkTU811.h"
 #include "types.h"
-
-struct UnkPathPos_l560600 {
-    f32 x;
-    f32 y;
-    UnkPathPos_l560600(f32 x, f32 y) : x(x), y(y) {}
-    UnkPathPos_l560600(const UnkPathPos_l560600& other) : x(other.x), y(other.y) {}
-    f32 Length() const { return sqrtf(x * x + y * y); }
-};
-
-static inline UnkPathPos_l560600 operator-(const UnkPathPos_l560600& a, const UnkPathPos_l560600& b) {
-    return UnkPathPos_l560600(a.x - b.x, a.y - b.y);
-}
 
 struct UnkPathItem_l560600 {
     virtual void vf_0x0();
     virtual void vf_0x8();
-    virtual UnkPathPos_l560600 GetPos() const;
+    virtual UnkPathPos GetPos() const;
     u8 pad_0x8[8];
     void* owner;  // 0x10
 };
@@ -36,7 +25,7 @@ struct UnkPathNode_l560600;
 struct UnkPathNodeVtbl_l560600 {
     void (*Destroy)(UnkPathNode_l560600* self);
     void (*Delete)(UnkPathNode_l560600* self);
-    UnkPathPos_l560600 (*GetPos)(const UnkPathNode_l560600* self);
+    UnkPathPos (*GetPos)(const UnkPathNode_l560600* self);
 };
 
 struct UnkPathNode_l560600 {
@@ -53,7 +42,7 @@ struct UnkPathNode_l560600 {
           cost(FLT_MAX),
           estimate(FLT_MAX) {}
     void Destroy() { vtable->Destroy(this); }
-    UnkPathPos_l560600 GetPos() const { return vtable->GetPos(this); }
+    UnkPathPos GetPos() const { return vtable->GetPos(this); }
 };
 static_assert(sizeof(UnkPathNode_l560600) == 0x20, "UnkPathNode_l560600 layout");
 
@@ -135,7 +124,7 @@ void fn_7100560600(UnkPathSearch_l560600* self, const UnkPathRequest_l560600* re
             self->state = 4;
     }
 
-    UnkPathPos_l560600 dir = self->request.target->GetPos() - self->request.origin->GetPos();
+    UnkPathPos dir = self->request.target->GetPos() - self->request.origin->GetPos();
     self->dirX = dir.x;
     self->dirY = dir.y;
     self->distance = dir.Length();

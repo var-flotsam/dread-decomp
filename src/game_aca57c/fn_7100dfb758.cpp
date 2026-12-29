@@ -6,25 +6,19 @@
 
 #include "../game_s7/PropertyBagS7.h"
 #include "base/global/CRntString.h"
+#include "base/global/UnkInlineStorage256.h"
 #include "game/UnkTU2668.h"
 #include "game/UnkTU2677.h"
 #include "types.h"
 
 using base::global::CStrId;
 
-struct UnkStrStorage {
-    void* vtable;
-    u8 pad_0x8[0x100];
-    void* field_0x108;
-    u32 field_0x110;
-};
-
 // A string (header of 0x30 bytes) with 0x100 bytes of inline storage.
 struct UnkStrBuffer_dfb758 {
     const char* data;
     u32 length;
     u8 pad_0xc[0x24];
-    UnkStrStorage storage;
+    UnkInlineStorage256 storage;
 
     // The string part (its constructor and destructor run by hand).
     base::global::CRntString* Str() { return reinterpret_cast<base::global::CRntString*>(this); }

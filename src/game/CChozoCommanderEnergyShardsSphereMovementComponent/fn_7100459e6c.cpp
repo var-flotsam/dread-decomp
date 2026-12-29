@@ -7,6 +7,7 @@
 #include "game/CProjectileMovement.h"
 #include "game/UnkCollisionRecord.h"
 #include "game/UnkGameManager.h"
+#include "game/logic/collision/UnkPolygonShape_ee29a0.h"
 #include "types.h"
 
 using base::global::CStrId;
@@ -15,15 +16,9 @@ struct UnkDamageComponent {
     u8 unk_0x0[0xa8];
     u32 field_0xa8;
 };
-struct UnkComponentHolder {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10();
-    virtual s32 vf_0x18();
-};
 struct UnkDef {
     u8 unk_0x0[0x158];
-    UnkComponentHolder* field_0x158;
+    UnkShape_ee29a0* field_0x158;
 };
 struct UnkSubObject {
     u8 unk_0x0[0x64];
@@ -52,9 +47,9 @@ void fn_7100459e6c(UnkSelf* self) {
     UnkCollisionContainer* class_def = self->owner->field_0x2a0;
     {
         CStrId id("damage", true);
-        UnkComponentHolder* holder = reinterpret_cast<UnkDef*>(fn_71008640a4(class_def, &id))->field_0x158;
+        UnkShape_ee29a0* holder = reinterpret_cast<UnkDef*>(fn_71008640a4(class_def, &id))->field_0x158;
         UnkDamageComponent* component =
-            holder->vf_0x18() == 2 ? reinterpret_cast<UnkDamageComponent*>(holder) : nullptr;
+            holder->Kind() == 2 ? reinterpret_cast<UnkDamageComponent*>(holder) : nullptr;
         self->field_0x5f0 = component->field_0xa8;
     }
     self->field_0x600 = 0;

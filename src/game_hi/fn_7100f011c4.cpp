@@ -3,6 +3,7 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "engine/scene/UnkToggle.h"
+#include "game/UnkKeyRefNodeOf.h"
 #include "game/UnkTU2578.h"
 #include "game/UnkTU324.h"
 #include "types.h"
@@ -34,15 +35,9 @@ struct UnkRef_7100f011c4 {
     }
 };
 
-struct UnkListNode {
-    u32 key;
-    UnkRef_7100f011c4 ref;
-    UnkListNode* next;
-};
-
-struct UnkList : base::UnkLinkedList<UnkListNode> {
-    UnkListNode* Find(u32 key) {
-        for (UnkListNode* n = head; n; n = n->next)
+struct UnkList : base::UnkLinkedList<UnkKeyRefNodeOf<UnkRef_7100f011c4>> {
+    UnkKeyRefNodeOf<UnkRef_7100f011c4>* Find(u32 key) {
+        for (UnkKeyRefNodeOf<UnkRef_7100f011c4>* n = head; n; n = n->next)
             if (n->key == key)
                 return n;
         return nullptr;
@@ -91,7 +86,7 @@ void fn_7100f011c4(UnkVideoManager* manager, u32 id) {
     auto* self = reinterpret_cast<UnkVideoManager_f011c4*>(manager);
     if (self->field_0x121)
         return;
-    if (UnkListNode* n = self->field_0x80.Find(id)) {
+    if (UnkKeyRefNodeOf<UnkRef_7100f011c4>* n = self->field_0x80.Find(id)) {
         UnkRef_7100f011c4 ref = n->ref;
         fn_710021fafc(ref.ptr);
         if (self->Get(n->key)->field_0x18) {
@@ -100,7 +95,7 @@ void fn_7100f011c4(UnkVideoManager* manager, u32 id) {
         }
         self->field_0x80.Remove(n);
     }
-    if (UnkListNode* n = self->field_0xb0.Find(id)) {
+    if (UnkKeyRefNodeOf<UnkRef_7100f011c4>* n = self->field_0xb0.Find(id)) {
         UnkRef_7100f011c4 ref = n->ref;
         fn_710021fafc(ref.ptr);
         self->field_0xb0.Remove(n);

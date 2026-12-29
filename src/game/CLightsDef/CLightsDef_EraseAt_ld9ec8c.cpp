@@ -4,41 +4,20 @@
 #include <new>
 
 #include "base/global/CRntVector.h"
-#include "base/global/CStrId.h"
 #include "game/CLightsDef.h"
 #include "game/UnkLightsArray_b42a3.h"
 #include "game/UnkLightsElem_b42a3.h"
+#include "game/UnkStrIdField.h"
 #include "game/UnkTU2528.h"
 #include "types.h"
-
-using base::global::StringPoolEntry;
-using base::global::StringPool;
 
 // The element's move constructor (src/game_aca57c/fn_7100d9b18c.cpp).
 struct UnkIdRecord60;
 
-// A string id released in two steps (the count is decremented, then reread).
-struct UnkLightsId_ld9ec8c {
-    StringPoolEntry* data;
-
-    void Release() {
-        if (StringPool* pool = g_string_pool) {
-            if (data && data != &pool->empty) {
-                --data->ref_count;
-                if (data->ref_count == 0) {
-                    StringPool_Release(pool, data);
-                    pool = g_string_pool;
-                }
-            }
-            data = &pool->empty;
-        }
-    }
-};
-
 struct UnkLightsRecord_ld9ec8c {
     u8 pad_0x0[0x8];
-    UnkLightsId_ld9ec8c field_0x8;
-    UnkLightsId_ld9ec8c field_0x10;
+    UnkStrIdField field_0x8;
+    UnkStrIdField field_0x10;
     u8 pad_0x18[0x48];
 
     UnkLightsRecord_ld9ec8c(UnkLightsRecord_ld9ec8c&& other) {

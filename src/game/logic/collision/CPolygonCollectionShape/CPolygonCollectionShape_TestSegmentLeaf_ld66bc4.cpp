@@ -2,9 +2,12 @@
 // Intersects the segment with the leaf's edge and reports the contact to the query's sink.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/CVector.h"
+#include "game/UnkLocalQuery.h"
 #include "game/UnkTU109.h"
 #include "game/logic/collision/UnkColliderResult.h"
 #include "game/logic/collision/UnkPolygonHit.h"
+#include "game/logic/collision/UnkPolygonHitLeafView.h"
+#include "game/logic/collision/UnkPolygonTreeNode.h"
 #include "game/malloc.h"
 #include "types.h"
 
@@ -44,42 +47,17 @@ struct UnkContactList_ld66bc4 {
 bool fn_710012be70(const UnkSegment2D* a, const UnkSegment2D* b, UnkContact_710012be70* out, bool collinear,
                    f32 tolerance);
 
-// The query as the walk sees it: the sink's third virtual takes the hit by reference.
-struct UnkHitQuery_ld66bc4 {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual UnkColliderResult vf_0x10(const UnkPolygonHit& hit);
-    u8 pad_0x8[0x10];
-    const void* field_0x18;
-    void* field_0x20;
-};
-
-struct UnkTreeNode_d636d8 {
-    f32 min_x, min_y;
-    f32 max_x, max_y;
-    s32 next;
-};
+struct UnkTreeNode_d636d8;
 
 template <class G, class E>
 struct UnkLeafVisitor;  // src/game/logic/collision/CPolygonCollectionShape.cpp
 
-// The visitor as this walk uses it.
-template <class G, class E>
-struct UnkLeafView_ld66bc4 {
-    const G* shape;
-    E extra;
-    UnkHitQuery_ld66bc4* query;
-    UnkColliderResult result;
-};
-
-static inline u32 LeafHandle(const UnkTreeNode_d636d8* node) {
+static inline u32 LeafHandle(const UnkPolygonTreeNode* node) {
     return node->next < 0 ? (u32)node->next & 0x7ffffff : 0xfffffff;
 }
 
 // The sink's answer to a hit.
-inline u32 Report(UnkHitQuery_ld66bc4* query, const UnkPolygonHit& hit) {
-    return query->vf_0x10(hit).bits;
-}
+static inline u32 Report(UnkLocalQuery* query, const UnkPolygonHit& hit) { return query->vf_0x10(hit).bits; }
 
 // Intersects two segments, adding the contact to the list.
 inline bool TestSegments(const UnkSegment2D& a, const UnkSegment2D& b, UnkContactList_ld66bc4& found) {
@@ -91,8 +69,9 @@ inline bool TestSegments(const UnkSegment2D& a, const UnkSegment2D& b, UnkContac
 }
 
 // False when the walk is to stop.
-bool fn_7100d66bc4(UnkLeafVisitor<UnkSegment2D, bool>* visitor, const UnkTreeNode_d636d8* node) {
-    auto* self = reinterpret_cast<UnkLeafView_ld66bc4<UnkSegment2D, bool>*>(visitor);
+bool fn_7100d66bc4(UnkLeafVisitor<UnkSegment2D, bool>* visitor, const UnkTreeNode_d636d8* leaf) {
+    const UnkPolygonTreeNode* node = reinterpret_cast<const UnkPolygonTreeNode*>(leaf);
+    auto* self = reinterpret_cast<UnkPolygonHitLeafView<UnkSegment2D, bool>*>(visitor);
     UnkContactList_ld66bc4 found;
     found.count = 0;
     bool hit;
@@ -105,7 +84,7 @@ bool fn_7100d66bc4(UnkLeafVisitor<UnkSegment2D, bool>* visitor, const UnkTreeNod
     if (hit) {
         for (const UnkContact_710012be70* contact = found.begin();
              !(self->result.bits & 2) && contact != found.end(); ++contact) {
-            UnkHitQuery_ld66bc4* query = self->query;
+            UnkLocalQuery* query = self->query;
             u32 answer;
             if (!query->field_0x20) {
                 answer = 3;

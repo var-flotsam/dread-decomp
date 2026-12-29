@@ -4,6 +4,7 @@
 // +0x98 (0x7fffffff when there is none) and the float.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CChozoCommanderUltimateGrabAttack.h"
+#include "game/UnkActor.h"
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkIdObject.h"
 #include "game/UnkVec4.h"
@@ -11,16 +12,9 @@
 
 using UnkAttack = UnkAnimationComponent;
 
-struct UnkOwner {
-    u8 pad_0x0[0x38];
-    u8 field_0x38[1];
-    u8 pad_0x39[0x1e7];
-    UnkAttack* field_0x220;
-};
-
 struct UnkEffect {
     u8 pad_0x0[0x8];
-    UnkOwner* field_0x8;
+    UnkActor* field_0x8;
     u8 pad_0x10[0x88];
     UnkIdObject* field_0x98;
     u8 pad_0xa0[0x9d];
@@ -31,7 +25,7 @@ struct UnkEffect {
 
 void fn_71004432b8(UnkEffect* self) {
     if (self->field_0x13d) {
-        f32 time = fn_7101177ea0(self->field_0x8->field_0x220, 0xf4061ff25a2163d6);
+        f32 time = fn_7101177ea0(static_cast<UnkAttack*>(self->field_0x8->field_0x220), 0xf4061ff25a2163d6);
         self->field_0x140.field_0x0 = 0.0f;
         self->field_0x140.field_0x4 = -1.0f;
         self->field_0x140.field_0x8 = -1.0f;

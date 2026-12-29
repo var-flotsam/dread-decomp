@@ -6,13 +6,16 @@
 #include <math.h>
 
 #include "base/math/CVectorOps.h"
+#include "base/math/UnkPlainPoint2D.h"
 #include "base/math/UnkSegment2D.h"
 #include "base/spatial/UnkPolygon2D.h"
 #include "game/UnkNavMeshCell.h"
 #include "game/UnkNavMeshManager.h"
+#include "game/UnkNavProbeResult.h"
 #include "game/UnkTU55.h"
 #include "game/malloc.h"
 #include "game/navmesh/CNavMesh.h"
+#include "game/navmesh/UnkNavProbeSegment.h"
 #include "types.h"
 
 #include <new>
@@ -37,32 +40,6 @@ struct UnkAutclastAction_l3b3e10;  // The caller's name for the action.
 struct UnkAutclastAction_l3b381c {
     u8 pad_0x0[0x18];
     UnkAutclastOwner_l3b381c* owner;  // 0x18
-};
-
-struct UnkProbePoint_l3b381c {
-    f32 x;
-    f32 y;
-    UnkProbePoint_l3b381c(f32 x_, f32 y_) : x(x_), y(y_) {}
-};
-
-// A probe from `start` to `end` (the mesh query's segment).
-struct UnkProbeSegment_l3b381c {
-    UnkProbePoint_l3b381c start;
-    UnkProbePoint_l3b381c end;
-    UnkProbePoint_l3b381c delta;
-    UnkProbeSegment_l3b381c(const UnkProbePoint_l3b381c& s, const UnkProbePoint_l3b381c& e)
-        : start(s), end(e), delta(e.x - s.x, e.y - s.y) {}
-};
-
-// What the query found: the cell and side hit and the point.
-struct UnkProbeResult_l3b381c {
-    u16 cell;
-    u8 side;
-    UnkProbePoint_l3b381c points[5];
-    f32 distance;
-    UnkProbeResult_l3b381c()
-        : cell(0xffff), side(0xff),
-          points{{0.0f, 0.0f}, {0.0f, 0.0f}, {0.0f, 0.0f}, {0.0f, 0.0f}, {0.0f, 0.0f}}, distance(0.0f) {}
 };
 
 // A floor side's segment. The original's segment has no sixth word (UnkSegment2D counts one).
@@ -154,11 +131,11 @@ bool fn_71003b381c(UnkAutclastAction_l3b3e10* action, u32 index, const UnkPolygo
     u32 flags = fn_7100413fd0(self->owner->ai->field_0x10);
 
     // Probe the mesh across the side, 100 each way from `pos`.
-    UnkProbeResult_l3b381c hit;
+    UnkNavProbeResult hit;
     f32 nx = normal.x * 100.0f;
     f32 ny = normal.y * 100.0f;
-    UnkProbeSegment_l3b381c probe(UnkProbePoint_l3b381c(nx + pos->x, ny + pos->y),
-                                  UnkProbePoint_l3b381c(pos->x - nx, pos->y - ny));
+    UnkNavProbeSegment probe(UnkPlainPoint2D(nx + pos->x, ny + pos->y),
+                             UnkPlainPoint2D(pos->x - nx, pos->y - ny));
     if (!fn_7100ebfa7c(NavMeshManager_l3b381c(), reinterpret_cast<const UnkSweep2D*>(&probe), reinterpret_cast<Result*>(&hit),
                        5.0f, 0, -1.0f))
         return false;

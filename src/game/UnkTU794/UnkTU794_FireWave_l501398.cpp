@@ -18,6 +18,7 @@
 #include "game/CChozoCommanderSentenceSphereAttack.h"
 #include "game/CModelUpdaterComponent.h"
 #include "game/UnkActor.h"
+#include "game/UnkBallHitRef_l5cf2e8.h"
 #include "game/UnkCollisionRecord.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkHitVec_l64b884.h"
@@ -64,22 +65,9 @@ struct UnkManagerView_l501398 {
     u8 screen_fade[1];
 };
 
-// A counted reference of a hit.
-struct UnkHitRef_l501398 {
-    UnkRefObject* ptr;
-
-    UnkHitRef_l501398() : ptr(nullptr) {}
-    ~UnkHitRef_l501398() {
-        if (UnkRefObject* p = ptr) {
-            if (--p->ref_count == 0)
-                p->vf_0x10();
-        }
-    }
-};
-
 struct UnkHit_l501398 {
-    UnkHitRef_l501398 object;
-    UnkHitRef_l501398 field_0x8;
+    UnkBallHitRef_l5cf2e8 object;
+    UnkBallHitRef_l5cf2e8 field_0x8;
     s32 id;
     UnkHitVec_l64b884 point;  // 0x14
     UnkHitVec_l64b884 field_0x20;

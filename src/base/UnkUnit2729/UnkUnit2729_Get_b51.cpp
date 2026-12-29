@@ -6,13 +6,10 @@
 #include "base/global/CFilePathStrId.h"
 #include "game/CActorDef.h"
 #include "game/UnkTU2729.h"
+#include "game_s2/UnkKeyBody.h"
 #include "types.h"
 
-struct UnkKey_71011938bc {
-    u8 pad_0x0[0x30];
-    u32 id_lo;
-    u32 id_hi;
-};
+struct UnkKey_71011938bc;
 
 struct UnkNode_71011938bc {
     UnkKey_71011938bc* key;
@@ -61,7 +58,8 @@ UnkRef_71011938bc fn_71011938bc(UnkCache_71011938bc* self, UnkKey_71011938bc* co
     UnkRef_71011938bc ref;
     if (self->count) {
         UnkKey_71011938bc* k = *key;
-        u32 b = (k->id_lo ^ k->id_hi) % self->bucket_count;
+        auto* body = reinterpret_cast<const UnkKeyBody*>(k);
+        u32 b = (body->field_0x30 ^ body->field_0x34) % self->bucket_count;
         if (b < self->count) {
             for (UnkNode_71011938bc* node = self->buckets[b]; node; node = node->next) {
                 if (node->key == k) {

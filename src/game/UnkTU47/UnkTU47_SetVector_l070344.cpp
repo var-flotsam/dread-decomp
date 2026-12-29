@@ -2,6 +2,7 @@
 // +0x174 of the player registered under `key` and marks it changed (+0x1a4).
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/CVector.h"
+#include "game/UnkRumbleTable.h"
 #include "types.h"
 
 using base::math::CVector3D;
@@ -14,29 +15,10 @@ struct UnkRumblePlayer_l070344 {
 };
 static_assert(__builtin_offsetof(UnkRumblePlayer_l070344, changed) == 0x1a4, "UnkRumblePlayer placeholder layout");
 
-struct UnkRumbleTable_l070344 {
-    u8 pad_0x0[0x20a0];
-    UnkRumblePlayer_l070344** values;  // 0x20a0
-    u64* keys;                         // 0x20a8
-    u32 count;                         // 0x20b0
+struct UnkRumbleTable_l070344;
 
-    UnkRumblePlayer_l070344** End() { return &values[count]; }
-    UnkRumblePlayer_l070344** Find(u64 key) {
-        for (u32 i = 0; i < count; ++i)
-            if (keys[i] == key)
-                return &values[i];
-        return End();
-    }
-    bool Has(u64 key) { return Find(key) != End(); }
-    UnkRumblePlayer_l070344*& At(u64 key) {
-        u64 i = 0;
-        while (i < count && keys[i] != key)
-            ++i;
-        return values[i];
-    }
-};
-
-void fn_7100070344(UnkRumbleTable_l070344* self, u64 key, const CVector3D* vec) {
+void fn_7100070344(UnkRumbleTable_l070344* manager, u64 key, const CVector3D* vec) {
+    auto* self = reinterpret_cast<UnkRumbleTable<UnkRumblePlayer_l070344>*>(manager);
     if (!self->Has(key))
         return;
     if (UnkRumblePlayer_l070344* player = self->At(key)) {

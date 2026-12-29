@@ -7,7 +7,7 @@
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/CGroundShockerAIComponent.h"
-#include "game/UnkActor.h"
+#include "game/UnkAttackOwnerView.h"
 #include "types.h"
 #include "game/CAttack.h"
 
@@ -15,14 +15,12 @@
 struct UnkShockerAI_b62a3;
 bool fn_71005a4cf0(UnkShockerAI_b62a3* self);
 
-struct UnkGroundShockerAttack_b63a3 {
-    void** vtable;
-    UnkActor* owner;
-};
+struct UnkGroundShockerAttack_b63a3;  // a UnkAttackOwnerView
 
 // `arg` and `mode` (x1, w2) reach the base check untouched in the original (tools/forwarded_args.py).
-bool CGroundShockerAttack_CanStart(UnkGroundShockerAttack_b63a3* self, void* arg, u32 mode) {
-    bool ok = fn_7100360b84(reinterpret_cast<CAttack*>(self), arg, mode);
+bool CGroundShockerAttack_CanStart(UnkGroundShockerAttack_b63a3* attack, void* arg, u32 mode) {
+    auto* self = reinterpret_cast<UnkAttackOwnerView*>(attack);
+    bool ok = fn_7100360b84(reinterpret_cast<CAttack*>(attack), arg, mode);
     auto* ai = static_cast<base::reflection::ReflectedObject*>(self->owner->field_0x240);
     if (ai && !fn_710009d50c(ai->refl_GetDynamicClass(), fn_71005a4004()))
         ai = nullptr;

@@ -5,32 +5,14 @@
 // fails, the owner is passed to the global instance's fn_71011a75f0 (the instance created on first use, as
 // src/game/CBehaviorTreeAIComponent/fn_7100369650.cpp does). Always returns 2.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
-#include "base/UnkNodeOwner.h"
 #include "base/global/CRntVector.h"
-#include "game/CAttack.h"
 #include "game/CTeamManager/CTunableTeamManager.h"
 #include "game/UnkActor.h"
 #include "game/UnkBufferStringPool.h"
+#include "game/UnkFreedNodeList.h"
 #include "game/UnkQueryRef_l696088.h"
 #include "game/UnkTU394.h"
 #include "types.h"
-#include "base/UnkVtableList.h"
-
-// A list of nodes (link at +8) freed through the allocator.
-struct UnkCancelNodeList_ovb0128 : base::UnkVtableList<void> {
-    ~UnkCancelNodeList_ovb0128() {
-        vtable = g_unk_7101a21540 + 0x10;
-        auto* n = static_cast<UnkListNode<8>*>(head);
-        while (n) {
-            UnkListNode<8>* next = n->next;
-            allocator->Free(n);
-            n = next;
-        }
-        count = 0;
-        head = nullptr;
-        tail = nullptr;
-    }
-};
 
 // The query an attack check takes: built by fn_71002c6f80 from the actor and the parameters.
 struct UnkAttackQuery_ovb0115;
@@ -42,7 +24,7 @@ struct UnkCancelQuery_ovb0128 {
     bool field_0x1a;
     bool field_0x1b;
     u8 pad_0x1c[0xc];
-    UnkCancelNodeList_ovb0128 nodes;  // 0x28
+    UnkFreedNodeList nodes;  // 0x28
 
     UnkCancelQuery_ovb0128(UnkActor* actor, void* params) {
         fn_71002c6f80(reinterpret_cast<UnkAttackQuery_ovb0115*>(this), actor, params);

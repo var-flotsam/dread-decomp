@@ -3,6 +3,7 @@
 // facing, sets its movement going, hands its controller three of the AI component's tracked parts, adds it
 // to the game manager's list and launches it from there. The attack is marked done (+0x88) either way.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "base/global/StringPool.h"
 #include "base/math/Matrix44.h"
 #include "base/global/CStrId.h"
 #include "base/math/CVector.h"
@@ -40,12 +41,6 @@ void fn_71004e092c(UnkDaivoController_b46a1* controller, const CVector3D* positi
                    const CVector3D* side);
 struct UnkPathNodeOwnerA;
 void fn_7101059f8c(UnkPathNodeOwnerA* nodes);
-
-struct UnkSpitName_l4dc204 {
-    u8 unk_0x0[0x10];
-    char text[0x34];
-    u32 use_count;  // 0x44
-};
 
 struct alignas(8) UnkSpitDefType_l4dc204 {
     u32 id;
@@ -118,9 +113,9 @@ static inline void* LinkedObject(void* part) {
 
 void fn_71004dc204(UnkDaivoSpitAttack_l4dc204* self) {
     UnkActorDefFactory* factory = g_unk_71726a0220;
-    UnkSpitName_l4dc204* name = reinterpret_cast<UnkSpitName_l4dc204*>(g_unk_71726d93f8.data);
-    ++name->use_count;
-    const char* path = name->text;
+    base::global::StringPoolEntry* name = g_unk_71726d93f8.data;
+    ++name->reads;
+    const char* path = reinterpret_cast<const char*>(&name->string);
     UnkSpitDefType_l4dc204 type;
     type.id = g_unk_7172a0ba4c;
     auto* spawned = reinterpret_cast<ReflectedObject*>(fn_710119438c(
