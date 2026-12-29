@@ -11,8 +11,8 @@
 #include "game/CTeamManager/CTunableTeamManager.h"
 #include "game/UnkActor.h"
 #include "game/UnkBufferStringPool.h"
+#include "game/UnkQueryRef_l696088.h"
 #include "game/UnkTU394.h"
-#include "game_s2/WeakHandle.h"
 #include "types.h"
 #include "base/UnkVtableList.h"
 
@@ -35,19 +35,8 @@ struct UnkCancelNodeList_ovb0128 : base::UnkVtableList<void> {
 // The query an attack check takes: built by fn_71002c6f80 from the actor and the parameters.
 struct UnkAttackQuery_ovb0115;
 
-// A counted reference released on destruction.
-struct UnkCancelRef_ovb0128 {
-    UnkRefObject* p;
-    ~UnkCancelRef_ovb0128() {
-        if (p) {
-            if (--p->ref_count == 0)
-                p->vf_0x10();
-        }
-    }
-};
-
 struct UnkCancelQuery_ovb0128 {
-    UnkCancelRef_ovb0128 ref;
+    UnkQueryRef_l696088 ref;
     u8 pad_0x8[0x11];
     bool field_0x19;
     bool field_0x1a;

@@ -13,6 +13,7 @@
 #include "game/UnkTUProperty.h"
 #include "game/UnkTimelineComponent.h"
 #include "game/UnkTypedValue.h"
+#include "game/UnkUsableValue_b48.h"
 #include "types.h"
 
 using base::global::CStrId;
@@ -67,11 +68,6 @@ struct UnkHidrogigaIndicator_l8980bc {
     }
 };
 
-struct UnkHidrogigaValue_l8980bc {
-    UnkPropertyName name;
-    u64 field_0x8;
-};
-
 struct UnkHidrogigaActivator_l8980bc {
     void** vtable;
     u8 pad_0x8[0x28];
@@ -81,9 +77,9 @@ struct UnkHidrogigaActivator_l8980bc {
     u8 pad_0x3e8[0x448 - 0x3e8];
     UnkHidrogigaIndicator_l8980bc* indicator;  // 0x448
     u8 pad_0x450[0x488 - 0x450];
-    UnkHidrogigaValue_l8980bc* values;  // 0x488
-    u64* keys;                          // 0x490
-    u32 count;                          // 0x498
+    UnkUsableValue_b48* values;  // 0x488
+    u64* keys;                   // 0x490
+    u32 count;                   // 0x498
     u8 pad_0x49c[0x4b0 - 0x49c];
     f32 duration;  // 0x4b0
     u8 pad_0x4b4[8];
@@ -162,7 +158,7 @@ void fn_71008980bc(UnkHidrogigaActivator_l8980bc* self) {
         CBlackboard* blackboard = &manager->field_0x968;
         CStrId section_id = fn_71011a2fbc(manager->field_0x608);
         u64 index = self->PropertyIndex();
-        UnkHidrogigaValue_l8980bc* values = self->values;
+        UnkUsableValue_b48* values = self->values;
         bool active = true;
         SetSectionBool(blackboard, section_id, &values[index].name, &active);
         self->vf_0x1f8(true);
@@ -172,7 +168,7 @@ void fn_71008980bc(UnkHidrogigaActivator_l8980bc* self) {
         CBlackboard* blackboard = &manager->field_0x968;
         CStrId section_id = fn_71011a2fbc(manager->field_0x608);
         u64 index = self->PropertyIndex();
-        UnkHidrogigaValue_l8980bc* values = self->values;
+        UnkUsableValue_b48* values = self->values;
         bool active = !self->locked;
         SetSectionBool(blackboard, section_id, &values[index].name, &active);
         self->vf_0x210();

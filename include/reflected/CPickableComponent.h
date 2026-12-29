@@ -38,7 +38,7 @@ public:
     base::global::CStrId on_picked_up_callback;  // 0x40: the script function called when the owner is picked up
     // Documented unknown (data/documented_unknowns.csv)
     base::global::CStrId field_0x48;  // 0x48
-    f32 living_time = -1.0f;  // 0x50
+    f32 field_0x50 = -1.0f;  // 0x50
     base::global::CFilePathStrId sOnPickFX;  // 0x58
     base::snd::SoundHandle sound;  // 0x60: the sound the owner makes while it waits
     ActorQuery can_be_picked = {};  // 0x70: who else decides whether an actor may pick the owner up
@@ -49,7 +49,7 @@ static_assert(sizeof(CPickableComponent) == 0x98, "CPickableComponent size");
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
 static_assert(offsetof(CPickableComponent, on_picked_up_callback) == 0x40, "CPickableComponent::on_picked_up_callback");
-static_assert(offsetof(CPickableComponent, living_time) == 0x50, "CPickableComponent::living_time");
+static_assert(offsetof(CPickableComponent, field_0x50) == 0x50, "CPickableComponent::field_0x50");
 static_assert(offsetof(CPickableComponent, sOnPickFX) == 0x58, "CPickableComponent::sOnPickFX");
 static_assert(offsetof(CPickableComponent, sound) == 0x60, "CPickableComponent::sound");
 static_assert(offsetof(CPickableComponent, can_be_picked) == 0x70, "CPickableComponent::can_be_picked");

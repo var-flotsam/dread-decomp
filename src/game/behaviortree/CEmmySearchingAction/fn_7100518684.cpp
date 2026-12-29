@@ -13,6 +13,7 @@
 #include "game/CBlackboard.h"
 #include "game/CEmmyMovement.h"
 #include "game/CEnemyMovement.h"
+#include "game/UnkCoreXLink_A2_b73.h"
 #include "game/UnkNavMeshCell.h"
 #include "game/UnkTUProperty.h"
 #include "game/UnkTypedValue.h"
@@ -56,12 +57,6 @@ struct UnkEmmyActor_l518684 {
     UnkEmmyAI_l518684* ai;  // 0x240
 };
 
-struct UnkEmmyAnimLink_l518684 {
-    u8 pad_0x0[0x8];
-    void* context;
-    void (*callback)();
-};
-
 
 struct UnkEmmySearchingAction_l518684 {
     u8 pad_0x0[0x18];
@@ -69,12 +64,12 @@ struct UnkEmmySearchingAction_l518684 {
     u8 pad_0x20[0x10];
     u64 animation;  // 0x30
     u8 pad_0x38[0x8];
-    UnkEmmyAnimLink_l518684 link;  // 0x40
+    UnkCoreXLink_A2_b73 link;  // 0x40
     UnkWeakRef ref;        // 0x58
 };
 
 // Stops listening to the animation the handle points at, and drops the handle.
-inline void DetachAnimation_l518684(UnkEmmySearchingAction_l518684* self, UnkEmmyAnimLink_l518684* link) {
+static inline void DetachAnimation_l518684(UnkEmmySearchingAction_l518684* self, UnkCoreXLink_A2_b73* link) {
     if (WeakHandle* handle = self->ref.handle) {
         if (UnkWeakTarget* target = handle->target)
             fn_710117b3f0(target, link);
@@ -125,7 +120,7 @@ void fn_7100518684(UnkEmmySearchingAction_l518684* self) {
     mask.id = base::global::timeline::AllLayers().bits;
     if (CAnimationComponent_SendActionToTrack(animation, hash, 0xf4061ff25a2163d6, &mode, &g_action_blend_time_default, &g_anim_time_ref_start,
                       &mask)) {
-        UnkEmmyAnimLink_l518684* link = &self->link;
+        UnkCoreXLink_A2_b73* link = &self->link;
         link->context = self;
         link->callback = fn_710051d568;
         DetachAnimation_l518684(self, link);

@@ -46,7 +46,7 @@ public:
     EAIAnimationStates eInitialState;  // 0x70
     ETurn180Mode eTurn180Mode;  // 0x74
     base::global::CStrId sIdleAnim;  // 0x78
-    CEnemyMovementWalkingAnims oWalkingAnims;  // 0x80: the name is inferred
+    CEnemyMovementWalkingAnims field_0x80;  // 0x80
     base::global::CStrId sFlyingRelaxAnim;  // 0xc0
     base::global::CStrId sFlyingFrontAnim;  // 0xc8
     base::global::CStrId sFlyingBackAnim;  // 0xd0
@@ -111,7 +111,7 @@ static_assert(offsetof(CCharClassEnemyMovement, fAngularSpeed) == 0x6c, "CCharCl
 static_assert(offsetof(CCharClassEnemyMovement, eInitialState) == 0x70, "CCharClassEnemyMovement::eInitialState");
 static_assert(offsetof(CCharClassEnemyMovement, eTurn180Mode) == 0x74, "CCharClassEnemyMovement::eTurn180Mode");
 static_assert(offsetof(CCharClassEnemyMovement, sIdleAnim) == 0x78, "CCharClassEnemyMovement::sIdleAnim");
-static_assert(offsetof(CCharClassEnemyMovement, oWalkingAnims) == 0x80, "CCharClassEnemyMovement::oWalkingAnims");
+static_assert(offsetof(CCharClassEnemyMovement, field_0x80) == 0x80, "CCharClassEnemyMovement::field_0x80");
 static_assert(offsetof(CCharClassEnemyMovement, sFlyingRelaxAnim) == 0xc0, "CCharClassEnemyMovement::sFlyingRelaxAnim");
 static_assert(offsetof(CCharClassEnemyMovement, sFlyingFrontAnim) == 0xc8, "CCharClassEnemyMovement::sFlyingFrontAnim");
 static_assert(offsetof(CCharClassEnemyMovement, sFlyingBackAnim) == 0xd0, "CCharClassEnemyMovement::sFlyingBackAnim");

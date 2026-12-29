@@ -5,6 +5,7 @@
 
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
+#include "base/math/CVector.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/UnkAIComponent.h"
@@ -124,13 +125,8 @@ struct UnkCellView_l7053a0 {
     UnkCellDoors_l7053a0* doors;  // 0x68
 };
 
-struct UnkPoint_l7053a0 {
-    f32 x;
-    f32 y;
-};
-
 // Grows the box to a point above it.
-inline void IncludeUpper(UnkBox2D& box, const UnkPoint_l7053a0& p) {
+static inline void IncludeUpper(UnkBox2D& box, const base::math::CVector2D& p) {
     box.x0 = p.x > box.x0 ? box.x0 : p.x;
     box.y0 = p.y > box.y0 ? box.y0 : p.y;
     box.x1 = p.x < box.x1 ? box.x1 : p.x;
@@ -138,7 +134,7 @@ inline void IncludeUpper(UnkBox2D& box, const UnkPoint_l7053a0& p) {
 }
 
 // Grows the box to a point below it.
-inline void IncludeLower(UnkBox2D& box, const UnkPoint_l7053a0& p) {
+static inline void IncludeLower(UnkBox2D& box, const base::math::CVector2D& p) {
     box.x0 = box.x0 < p.x ? box.x0 : p.x;
     box.y0 = box.y0 < p.y ? box.y0 : p.y;
     box.x1 = box.x1 > p.x ? box.x1 : p.x;
@@ -148,8 +144,8 @@ inline void IncludeLower(UnkBox2D& box, const UnkPoint_l7053a0& p) {
 // The lock's box, 250 higher and lower.
 inline UnkBox2D DoorBox(const UnkLock_l7053a0* lock) {
     UnkBox2D box = lock->box;
-    IncludeUpper(box, UnkPoint_l7053a0{box.x1 + 0.0f, box.y1 + 250.0f});
-    IncludeLower(box, UnkPoint_l7053a0{box.x0 + 0.0f, box.y0 + -250.0f});
+    IncludeUpper(box, base::math::CVector2D{box.x1 + 0.0f, box.y1 + 250.0f});
+    IncludeLower(box, base::math::CVector2D{box.x0 + 0.0f, box.y0 + -250.0f});
     return box;
 }
 

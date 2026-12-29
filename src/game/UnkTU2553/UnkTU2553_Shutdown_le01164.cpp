@@ -23,6 +23,7 @@
 #include "game/UnkTU315.h"
 #include "game/sound/CMusicManager.h"
 #include "game/sound/CMusicManager/CTunableMusicManager.h"
+#include "game_s2/UnkRefObject.h"
 #include "types.h"
 
 using base::global::CFilePathStrId;
@@ -35,14 +36,8 @@ struct UnkOwner_b0188;
 char* fn_7100089888(char* p0, u32 p1);
 
 // The object behind g_unk_7101d47330: a list of counted objects at +0x68 and a flag at +0xb14.
-struct UnkShutdownCounted {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10();
-    s32 ref_count;
-};
 struct UnkShutdownNode {
-    UnkShutdownCounted* object;
+    UnkRefObject* object;
     UnkShutdownNode* next;
 };
 struct UnkShutdownAllocator {

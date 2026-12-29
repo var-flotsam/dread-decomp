@@ -19,6 +19,7 @@
 #include "game/UnkActionSend.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkGameManagerIdTable.h"
+#include "game/UnkGroundRequestBase_l99db00.h"
 #include "game/UnkTU0.h"
 #include "game/UnkTU1428.h"
 #include "game/UnkTU1501.h"
@@ -117,17 +118,13 @@ struct UnkSwapActionId {
     UnkSwapActionId(const UnkSwapActionId& other) : hash(other.hash) {}
 };
 
-// The request passed to the movement: the reflected params base (vtable g_unk_7101a22cb8) with the action insert
-// request, then the part of the state asked for (its vtable).
-struct UnkSwapParamsBase {
-    void* vtable;
-    UnkSwapParamsBase() { vtable = g_unk_7101a22cb8 + 2; }
-};
 struct UnkSwapSpeed {
     f32 x;
     f32 y;
 };
-struct UnkSwapParams : UnkSwapParamsBase {
+// The request passed to the movement: the reflected params base (vtable g_unk_7101a22cb8) with the action insert
+// request, then the part of the state asked for (its vtable).
+struct UnkSwapParams : UnkGroundRequestBase_l99db00 {
     ActionInsertRequest params;  // 0x8
     u32 mode;                    // 0x38
     UnkSwapSpeed speed;          // 0x3c

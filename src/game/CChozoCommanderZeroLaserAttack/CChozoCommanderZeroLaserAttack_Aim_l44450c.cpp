@@ -2,6 +2,7 @@
 // over the tangent of its angle and sends the owner's navigation object (+0x298) a go-to-point request for that
 // point.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "base/math/CVector.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "base/reflection/UnkReflValue.h"
@@ -23,14 +24,9 @@ struct UnkLaserPoint_l44450c {
     f32 z;
 };
 
-struct UnkLaserVec2_l44450c {
-    f32 x;
-    f32 y;
-};
-
 // A direction in the plane with its depth.
 struct UnkLaserDir_l44450c {
-    UnkLaserVec2_l44450c plane;
+    base::math::CVector2D plane;
     f32 depth;
 
     void Set(const UnkLaserDir_l44450c& other) {

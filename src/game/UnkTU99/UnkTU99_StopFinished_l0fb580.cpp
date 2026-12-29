@@ -8,6 +8,7 @@
 #include "base/UnkAtExit.h"
 #include "base/global/CRntVector.h"
 #include "base/snd/UnkSoundSystemATK.h"
+#include "game/UnkSndIdPayload_l102a40.h"
 #include "game/UnkTU58.h"
 #include "game/UnkTU99.h"
 #include "types.h"
@@ -56,12 +57,6 @@ struct UnkHeapHook_lfb580 {
 struct UnkValuePayload_lfb580 {
     u32 id;
     f32 value;
-};
-
-struct UnkIdPayload_lfb580 {
-    u32 id;
-    u32 a;
-    u32 b;
 };
 
 extern "C" int __cxa_guard_acquire(u64* guard);
@@ -138,7 +133,7 @@ void fn_71000fb580(UnkSoundSys_lfb580* self, f32 dt, bool flag) {
         }
     }
     for (u32 id : ids) {
-        UnkIdPayload_lfb580 payload = {id, 1, 1};
+        UnkSndIdPayload_l102a40 payload = {id, 1, 1};
         CSoundSystemATK_PushCommandToSecondQueue(atk, 1, &payload);
     }
 }

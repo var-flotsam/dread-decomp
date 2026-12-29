@@ -8,6 +8,7 @@
 #include "game/CAnimationComponent.h"
 #include "game/UnkActor.h"
 #include "game/UnkAttack.h"
+#include "game/UnkCoreXLink_A2_b73.h"
 #include "game/UnkTU101.h"
 #include "game/UnkTU2772.h"
 #include "base/snd/SoundHandle.h"
@@ -18,12 +19,6 @@ struct UnkAttackBase;
 void fn_7100485918();
 
 namespace base::snd { struct SoundSlot; }
-
-struct UnkSpitTrackLink_A2_b72 {
-    u8 pad_0x0[0x8];
-    void* context;
-    void (*callback)();
-};
 
 struct UnkSpitAttack_A2_b72 {
     u8 pad_0x0[0x8];
@@ -40,7 +35,7 @@ struct UnkSpitAttack_A2_b72 {
     u32 field_0x88;
     u8 pad_0x8c[0xc];
     base::snd::SoundHandle sound;           // 0x98
-    UnkSpitTrackLink_A2_b72 link;   // 0xa8
+    UnkCoreXLink_A2_b73 link;   // 0xa8
     UnkWeakRef handle;          // 0xc0
 };
 
@@ -56,7 +51,7 @@ void fn_7100483be8(UnkSpitAttack_A2_b72* self) {
     self->field_0x68[0] = 0;
     self->field_0x68[1] = 0;
     self->sound = g_unk_7108b6c460;
-    UnkSpitTrackLink_A2_b72* link = &self->link;
+    UnkCoreXLink_A2_b73* link = &self->link;
     link->context = self;
     link->callback = fn_7100485918;
     UnkWeakTarget* track = static_cast<UnkWeakTarget*>(self->owner->field_0x220);

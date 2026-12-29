@@ -3,6 +3,7 @@
 // CCharClassOverrideAnalogAimInvalidAnglesTrack_Set.cpp): the float picked from the argument's holder is
 // stored in degrees, then in radians. Returns an empty result of kind 2.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "game/UnkResult_0x18_gdo.h"
 #include "types.h"
 
 struct UnkValueSet_ppa {
@@ -16,11 +17,6 @@ struct UnkValueSource_ppa {
     UnkValueSet_ppa* set;
     u8 unk_0x10[4];
     s32 kind;
-};
-
-struct UnkResult_0x18_ppa {
-    u64 empty[2];
-    u64 kind_and_flag;
 };
 
 template <class T>
@@ -50,12 +46,12 @@ static inline void SetAngle_ppa(UnkAimAngle_ppa* angle, f32 degrees) {
     angle->radians = static_cast<f32>(static_cast<double>(degrees) * 3.141592653589793 / 180.0);
 }
 
-UnkResult_0x18_ppa fn_71004224bc(void* unused, UnkPowerPulseTrackOwner_ppa* owner,
+UnkResult_0x18_gdo fn_71004224bc(void* unused, UnkPowerPulseTrackOwner_ppa* owner,
                                  UnkValueSource_ppa** source) {
     UnkValueSource_ppa* src = *source;
     UnkPowerPulseTrack_ppa* target = owner->target;
     SetAngle_ppa(&target->field_0xfc, *PickArg_ppa<f32>(src));
-    UnkResult_0x18_ppa result = {};
+    UnkResult_0x18_gdo result = {};
     result.kind_and_flag = 0x100000002;
     return result;
 }

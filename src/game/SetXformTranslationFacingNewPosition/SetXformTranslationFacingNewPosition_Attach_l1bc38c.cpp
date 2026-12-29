@@ -7,6 +7,7 @@
 #include <new>
 
 #include "base/global/CRntDictionary.h"
+#include "game/UnkPool252.h"
 #include "game/UnkSphere.h"
 #include "game/UnkTU204.h"
 #include "game/UnkTU211.h"
@@ -25,11 +26,6 @@ extern char g_unk_716e5547b8[] __attribute__((visibility("hidden")));
 extern char g_unk_716e5547c0[] __attribute__((visibility("hidden")));
 extern char g_unk_716e5547c8[] __attribute__((visibility("hidden")));
 extern char g_unk_716e5547d0[] __attribute__((visibility("hidden")));
-
-struct UnkPool_l1bc38c {
-    u64 field_0x0;
-    base::global::CRntDictionary<u64, u64> objects;  // 0x8: each object its own value
-};
 
 struct UnkModelItem_l1bc38c {
     u8 pad_0x0[0x28];
@@ -73,7 +69,7 @@ void fn_71001bc38c(UnkModelHolder_l1bc38c* self, void* owner) {
     if (!owner)
         return;
 
-    auto* pool = static_cast<UnkPool_l1bc38c*>(g_unk_716e34c2e0);
+    auto* pool = static_cast<UnkPool252*>(g_unk_716e34c2e0);
     void* obj = AllocateObject(0x260, 0x1a);
     fn_7100192994(obj);
     if (obj) {

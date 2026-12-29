@@ -4,8 +4,8 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <string.h>
 
-#include "base/core/CAsset.h"
 #include "base/global/CRntVector.h"
+#include "game/UnkResourceRef_l1757f4.h"
 #include "game/UnkTU211.h"
 #include "game/UnkTU218.h"
 #include "game/UnkTU221.h"
@@ -21,17 +21,6 @@ void fn_7100199168(char* map);
 
 struct UnkOwned_l198e00 {
     ~UnkOwned_l198e00() { fn_710019adec(this); }
-};
-
-// A counted reference: dropping the last one releases the resource.
-struct UnkResRef_l198e00 {
-    base::core::CAsset* ptr;
-
-    ~UnkResRef_l198e00() {
-        base::core::CAsset* resource = ptr;
-        if (resource && --resource->ref_count == 0)
-            fn_710001737c(resource);
-    }
 };
 
 struct UnkMapValue_l198e00 {
@@ -103,7 +92,7 @@ struct UnkObject218_l198e00 {
     UnkOwned_l198e00** owned;             // 0x40
     UnkDecalResource** decals;            // 0x48
     UnkPolymorphic_l198e00** objects;     // 0x50
-    base::global::CRntVector<UnkResRef_l198e00> refs;  // 0x58
+    base::global::CRntVector<UnkResourceRef_l1757f4> refs;  // 0x58
     UnkKeyedRecordArray_b45a1* records;   // 0x80
     u8 pad_0x88[0x50];
     char h0[0x48];             // 0xd8

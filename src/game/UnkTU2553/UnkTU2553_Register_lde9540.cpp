@@ -5,6 +5,8 @@
 
 #include "base/global/CRntVector.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkHandleRef_ea584.h"
+#include "game/UnkHandleSlot_ea584.h"
 #include "game_s2/WeakHandle.h"
 #include "types.h"
 
@@ -14,39 +16,9 @@ struct UnkSlotArray;
 struct UnkTag_7100336b54;
 void fn_7100336b54(UnkSlotArray<UnkTag_7100336b54>* self, u32 capacity);
 
-// A counted reference to a weak handle, held while it is appended.
-struct UnkHandleRef_de9540 {
-    WeakHandle* handle;
-
-    explicit UnkHandleRef_de9540(WeakHandle* p) : handle(p) {
-        if (handle)
-            ++handle->ref_count;
-    }
-    ~UnkHandleRef_de9540() {
-        if (handle && --handle->ref_count == 0)
-            handle->vf_0x10();
-    }
-};
-
-// A slot of the list: a counted reference to a weak handle.
-struct UnkHandleSlot_de9540 {
-    WeakHandle* handle;
-
-    void Assign(WeakHandle* p) {
-        if (p) {
-            ++p->ref_count;
-            if (WeakHandle* old = handle) {
-                if (--old->ref_count == 0)
-                    old->vf_0x10();
-            }
-            handle = p;
-        }
-    }
-};
-
 // One id's list of weak handles (base::global::CRntVector's layout, its reserve out of line).
 struct UnkHandleList_de9540 {
-    UnkHandleSlot_de9540* data;
+    UnkHandleSlot_ea584* data;
     u32 count;
     u32 capacity;
     u32 step;
@@ -54,7 +26,7 @@ struct UnkHandleList_de9540 {
     u32 flags;
     base::IAllocator* allocator;
 
-    void PushBack(const UnkHandleRef_de9540& value) {
+    void PushBack(const UnkHandleRef_ea584& value) {
         u32 n = count;
         u32 new_capacity = capacity;
         if (new_capacity <= n && step != 0)
@@ -64,7 +36,7 @@ struct UnkHandleList_de9540 {
             for (;;) {
             }
         fn_7100336b54(reinterpret_cast<UnkSlotArray<UnkTag_7100336b54>*>(this), new_capacity);
-        UnkHandleSlot_de9540* slot = new (&data[count]) UnkHandleSlot_de9540();
+        UnkHandleSlot_ea584* slot = new (&data[count]) UnkHandleSlot_ea584();
         slot->Assign(value.handle);
         ++count;
     }
@@ -72,6 +44,6 @@ struct UnkHandleList_de9540 {
 
 void fn_7100de9540(UnkGameManager* manager, const base::global::CStrId& id, UnkWeakTarget* object) {
     UnkGameManagerIdList* list = manager->field_0x2450.Find(reinterpret_cast<const u64&>(id));
-    UnkHandleRef_de9540 handle(GetWeakHandle(object));
+    UnkHandleRef_ea584 handle(GetWeakHandle(object));
     reinterpret_cast<UnkHandleList_de9540*>(list)->PushBack(handle);
 }

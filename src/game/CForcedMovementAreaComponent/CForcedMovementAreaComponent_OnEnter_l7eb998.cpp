@@ -6,6 +6,8 @@
 #include "base/global/CRntVector.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
+#include "game/UnkHandleRef_ea584.h"
+#include "game/UnkHandleSlot_ea584.h"
 #include "game_s2/WeakHandle.h"
 #include "types.h"
 #include "../../../src/game_s7/UnkIter.h"
@@ -37,20 +39,6 @@ static inline u64 OwnerOf(WeakHandle* handle) {
     return static_cast<UnkCollider_l7eb998*>(handle->target)->owner;
 }
 
-// A counted reference to a weak handle, held while it is appended.
-struct UnkHandleRef_l7eb998 {
-    WeakHandle* handle;
-
-    explicit UnkHandleRef_l7eb998(WeakHandle* p) : handle(p) {
-        if (handle)
-            ++handle->ref_count;
-    }
-    ~UnkHandleRef_l7eb998() {
-        if (handle && --handle->ref_count == 0)
-            handle->vf_0x10();
-    }
-};
-
 // A counted reference to a handle of the area's list (which holds no nulls), held while it is looked at.
 struct UnkHeldHandle_l7eb998 {
     WeakHandle* handle;
@@ -59,22 +47,6 @@ struct UnkHeldHandle_l7eb998 {
     ~UnkHeldHandle_l7eb998() {
         if (--handle->ref_count == 0)
             handle->vf_0x10();
-    }
-};
-
-// A slot of the area's list: a counted reference to a weak handle.
-struct UnkHandleSlot_l7eb998 {
-    WeakHandle* handle;
-
-    void Assign(WeakHandle* p) {
-        if (p) {
-            ++p->ref_count;
-            if (WeakHandle* old = handle) {
-                if (--old->ref_count == 0)
-                    old->vf_0x10();
-            }
-            handle = p;
-        }
     }
 };
 
@@ -122,7 +94,7 @@ struct UnkForcedMovementArea_A5_b65 {
 };
 static_assert(__builtin_offsetof(UnkForcedMovementArea_A5_b65, inside) == 0x70, "inside");
 
-static inline void AppendHandle(UnkHandleList_l7eb998& list, const UnkHandleRef_l7eb998& value) {
+static inline void AppendHandle(UnkHandleList_l7eb998& list, const UnkHandleRef_ea584& value) {
     u32 n = list.count;
     u32 new_capacity = list.capacity;
     if (new_capacity <= n && list.step != 0)
@@ -132,7 +104,7 @@ static inline void AppendHandle(UnkHandleList_l7eb998& list, const UnkHandleRef_
         for (;;) {
         }
     fn_71007ed3a4(&list, new_capacity);
-    UnkHandleSlot_l7eb998* slot = new (&list.data[list.count]) UnkHandleSlot_l7eb998();
+    UnkHandleSlot_ea584* slot = new (&list.data[list.count]) UnkHandleSlot_ea584();
     slot->Assign(value.handle);
     ++list.count;
 }
@@ -157,6 +129,6 @@ void fn_71007eb998(UnkForcedMovementArea_A5_b65* self, UnkAreaCollider_A5_b65* e
     if (End(entry) == listed)
         return;
 
-    UnkHandleRef_l7eb998 handle(GetWeakHandle(collider));
+    UnkHandleRef_ea584 handle(GetWeakHandle(collider));
     AppendHandle(self->inside, handle);
 }

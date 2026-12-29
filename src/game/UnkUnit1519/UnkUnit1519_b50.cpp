@@ -16,11 +16,6 @@ using base::math::CVector3D;
 using base::math::CVector4D;
 using base::math::UnkVector4D;
 
-struct UnkVec2_b50a5 {
-    f32 x;
-    f32 y;
-};
-
 struct UnkParamBinding_b50a5 {
     u8 unk_0x0[0x30];
     CVector4D* data;
@@ -48,7 +43,9 @@ static inline UnkParamBlock_b50a5* GetBlock_b50a5(char* self) {
     return static_cast<UnkRenderOwner_b50a5*>(owner)->field_0x150->field_0x88;
 }
 
-void fn_7100a0f210(char* self, const UnkVec2_b50a5* pos, f32 value, f32 alpha) {
+struct UnkVec2_b50a5;
+
+void fn_7100a0f210(char* self, const UnkVec2_b50a5* p, f32 value, f32 alpha) {
     CColor4F c(0.0f, 1.0f, 1.0f, alpha <= 0.0f ? 0.0f : alpha);
     UnkParamBlock_b50a5* block = GetBlock_b50a5(self);
     UnkVector4D v = fn_7100030878(&c);
@@ -56,6 +53,7 @@ void fn_7100a0f210(char* self, const UnkVec2_b50a5* pos, f32 value, f32 alpha) {
     if (UnkParamBinding_b50a5* b = block->color_binding)
         *b->data = v;
     block = GetBlock_b50a5(self);
+    const CVector2D* pos = reinterpret_cast<const CVector2D*>(p);
     f32 x = pos->x, y = pos->y;
     v.x = x;
     v.y = y;

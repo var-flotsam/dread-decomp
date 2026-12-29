@@ -11,8 +11,8 @@
 #include "game/CGunComponent.h"
 #include "game/GUI/CHUD.h"
 #include "game/UnkGuiDisplayObject.h"
+#include "game/UnkRefSlot_b49a3.h"
 #include "game_s2/UnkOwnedList.h"
-#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 struct UnkClone_fn_71011e83dc;
@@ -65,18 +65,6 @@ struct UnkHudListener {
     }
 };
 
-// A counted reference released on destruction.
-struct UnkHudRef {
-    UnkRefObject* ptr;
-
-    ~UnkHudRef() {
-        if (UnkRefObject* p = ptr) {
-            if (--p->ref_count == 0)
-                p->vf_0x10();
-        }
-    }
-};
-
 // A string id and file path with the resource they resolve to.
 struct UnkHudPathSlot {
     base::core::CAssetLink value;
@@ -95,7 +83,7 @@ struct UnkHud {
     u8 pad_0x8[0x238];
     UnkHudListener<UnkHudAISet> field_0x240;
     bool field_0x258;
-    UnkHudRef refs[18];  // 0x260
+    UnkRefSlot_b49a3 refs[18];  // 0x260
     base::global::CRntVector<void*> field_0x2f0;
     u8 pad_0x318[0x28];
     UnkOwnedList owned;  // 0x340
@@ -138,7 +126,7 @@ void fn_71011df8b8(UnkHud* self) {
     self->owned.~UnkOwnedList();
     self->field_0x2f0.Free();
     for (s32 i = 17; i >= 0; --i)
-        self->refs[i].~UnkHudRef();
+        self->refs[i].~UnkRefSlot_b49a3();
     self->field_0x240.~UnkHudListener();
     fn_71011d8e90(reinterpret_cast<UnkGuiContainer_l1d8e90*>(self));
 }

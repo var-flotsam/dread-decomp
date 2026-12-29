@@ -11,17 +11,11 @@
 #include "game/CUsableComponent.h"
 #include "game/UnkComponent.h"
 #include "base/reflection/UnkReflCast.h"
+#include "game_s2/UnkRefObject.h"
 #include "types.h"
 
 using base::global::StringPoolEntry;
 using base::global::StringPool;
-
-struct UnkRefObject_a9e6bc {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10();
-    s32 ref_count;
-};
 
 struct UnkHandle_7100a9e6bc {
     u8 unk_0x0[0x10];
@@ -48,8 +42,8 @@ static_assert(sizeof(UnkState_a9e6bc) == 0x70, "UnkState_a9e6bc layout");
 
 struct UnkStateObject_a9e6bc : UnkBaseComponent {
     u8 field_0x40[0xa0];
-    UnkRefObject_a9e6bc* field_0xe0;
-    UnkRefObject_a9e6bc* field_0xe8;
+    UnkRefObject* field_0xe0;
+    UnkRefObject* field_0xe8;
     u8 unk_0xf0[0x10];
     void** machine_vtable;  // the state machine at +0x100
     u8 unk_0x108[0x8];
@@ -62,17 +56,17 @@ struct UnkStateObject_a9e6bc : UnkBaseComponent {
     StringPoolEntry* field_0x4c8;  // CStrId
     UnkOwnedStrIdTable field_0x4d0;
     u8 unk_0x4f8[0x18];
-    UnkRefObject_a9e6bc* field_0x510;
+    UnkRefObject* field_0x510;
     void** listener_vtable;  // a listener at +0x518
     u8 unk_0x520[0x10];
-    UnkRefObject_a9e6bc* field_0x530;
+    UnkRefObject* field_0x530;
 };
 static_assert(__builtin_offsetof(UnkStateObject_a9e6bc, states) == 0x1b0, "layout");
 static_assert(__builtin_offsetof(UnkStateObject_a9e6bc, field_0x530) == 0x530, "layout");
 
 extern void* g_unk_7101a946c0[];
 
-static inline void Release(UnkRefObject_a9e6bc* p) {
+static inline void Release(UnkRefObject* p) {
     if (p && --p->ref_count == 0)
         p->vf_0x10();
 }
@@ -87,7 +81,7 @@ static inline void DestroyState(UnkState_a9e6bc* state) {
 void fn_7100a9e6bc(UnkStateObject_a9e6bc* self) {
     self->vtable = &g_unk_7101a94220[2];
     self->listener_vtable = &g_unk_7101a77000[2];
-    if (UnkRefObject_a9e6bc* handle = self->field_0x530) {
+    if (UnkRefObject* handle = self->field_0x530) {
         if (void* target = reinterpret_cast<UnkHandle_7100a9e6bc*>(handle)->target)
             fn_7100a2d4d0(target, &self->listener_vtable);
     }

@@ -34,30 +34,30 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CCubeMapComponent() override;
-    base::math::CVector3D position = {};  // 0x40
-    SceneCubeMap* diffuse;  // 0x50
-    base::core::CAsset* diffuse_texture = nullptr;  // 0x58
-    SceneCubeMap* specular;  // 0x60
-    base::core::CAsset* specular_texture = nullptr;  // 0x68
+    base::math::CVector3D field_0x40 = {};  // 0x40
+    SceneCubeMap* field_0x50;  // 0x50
+    base::core::CAsset* field_0x58 = nullptr;  // 0x58
+    SceneCubeMap* field_0x60;  // 0x60
+    base::core::CAsset* field_0x68 = nullptr;  // 0x68
     f32 intensity = 0.0f;  // 0x70
-    f32 fade_from = 0.0f;  // 0x74
-    f32 fade_to = 0.0f;  // 0x78
-    f32 fade_duration = 0.0f;  // 0x7c
-    f32 fade_time = 0.0f;  // 0x80
-    base::global::CStrId calculated_cubemap;  // 0x88
+    f32 field_0x74 = 0.0f;  // 0x74
+    f32 field_0x78 = 0.0f;  // 0x78
+    f32 field_0x7c = 0.0f;  // 0x7c
+    f32 field_0x80 = 0.0f;  // 0x80
+    base::global::CStrId field_0x88;  // 0x88
 };
 static_assert(sizeof(CCubeMapComponent) == 0x90, "CCubeMapComponent size");
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
-static_assert(offsetof(CCubeMapComponent, position) == 0x40, "CCubeMapComponent::position");
-static_assert(offsetof(CCubeMapComponent, diffuse) == 0x50, "CCubeMapComponent::diffuse");
-static_assert(offsetof(CCubeMapComponent, diffuse_texture) == 0x58, "CCubeMapComponent::diffuse_texture");
-static_assert(offsetof(CCubeMapComponent, specular) == 0x60, "CCubeMapComponent::specular");
-static_assert(offsetof(CCubeMapComponent, specular_texture) == 0x68, "CCubeMapComponent::specular_texture");
+static_assert(offsetof(CCubeMapComponent, field_0x40) == 0x40, "CCubeMapComponent::field_0x40");
+static_assert(offsetof(CCubeMapComponent, field_0x50) == 0x50, "CCubeMapComponent::field_0x50");
+static_assert(offsetof(CCubeMapComponent, field_0x58) == 0x58, "CCubeMapComponent::field_0x58");
+static_assert(offsetof(CCubeMapComponent, field_0x60) == 0x60, "CCubeMapComponent::field_0x60");
+static_assert(offsetof(CCubeMapComponent, field_0x68) == 0x68, "CCubeMapComponent::field_0x68");
 static_assert(offsetof(CCubeMapComponent, intensity) == 0x70, "CCubeMapComponent::intensity");
-static_assert(offsetof(CCubeMapComponent, fade_from) == 0x74, "CCubeMapComponent::fade_from");
-static_assert(offsetof(CCubeMapComponent, fade_to) == 0x78, "CCubeMapComponent::fade_to");
-static_assert(offsetof(CCubeMapComponent, fade_duration) == 0x7c, "CCubeMapComponent::fade_duration");
-static_assert(offsetof(CCubeMapComponent, fade_time) == 0x80, "CCubeMapComponent::fade_time");
-static_assert(offsetof(CCubeMapComponent, calculated_cubemap) == 0x88, "CCubeMapComponent::calculated_cubemap");
+static_assert(offsetof(CCubeMapComponent, field_0x74) == 0x74, "CCubeMapComponent::field_0x74");
+static_assert(offsetof(CCubeMapComponent, field_0x78) == 0x78, "CCubeMapComponent::field_0x78");
+static_assert(offsetof(CCubeMapComponent, field_0x7c) == 0x7c, "CCubeMapComponent::field_0x7c");
+static_assert(offsetof(CCubeMapComponent, field_0x80) == 0x80, "CCubeMapComponent::field_0x80");
+static_assert(offsetof(CCubeMapComponent, field_0x88) == 0x88, "CCubeMapComponent::field_0x88");
 #pragma GCC diagnostic pop

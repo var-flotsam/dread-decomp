@@ -2,6 +2,7 @@
 // registers the component's four states on its machine (+0x548) and binds their callbacks, then fills the
 // registry map at +0x7c0 under the owner's name.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "base/StateMachine.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkReflStatics.h"
 #include "game/CUsableComponent.h"
@@ -30,19 +31,14 @@ void fn_7100a88608();
 
 struct UnkMapMachine_la854fc;
 
-struct UnkMapDelegate_la854fc {
-    void* object;
-    void (*function)();
-};
-
 struct UnkMapState_la854fc {
     void** vtable;
     UnkMapMachine_la854fc* machine;
     u32 id;
     u8 pad_0x14[0x30 - 0x14];
-    UnkMapDelegate_la854fc field_0x30;
-    UnkMapDelegate_la854fc field_0x40;
-    UnkMapDelegate_la854fc field_0x50;
+    base::StateCallback field_0x30;
+    base::StateCallback field_0x40;
+    base::StateCallback field_0x50;
     u8 pad_0x60[0x70 - 0x60];
 };
 static_assert(sizeof(UnkMapState_la854fc) == 0x70, "layout");

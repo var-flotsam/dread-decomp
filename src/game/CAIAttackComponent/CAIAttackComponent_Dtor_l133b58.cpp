@@ -6,19 +6,15 @@
 #include "base/UnkDestructors.h"
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"
+#include "game/UnkPtrListNode.h"
 #include "game/UnkTU604.h"
 #include "types.h"
-
-struct UnkAttackNode_l133b58 {
-    void* value;
-    UnkAttackNode_l133b58* next;
-};
 
 struct UnkAttackList_l133b58 {
     void** vtable;
     u32 count;                          // +0x18
-    UnkAttackNode_l133b58* head;        // +0x20
-    UnkAttackNode_l133b58* tail;        // +0x28
+    UnkPtrListNode* head;               // +0x20
+    UnkPtrListNode* tail;               // +0x28
     base::IAllocator* allocator;      // +0x30
     u32 flags;                          // +0x38
     u8 pad_0x2c[4];
@@ -29,8 +25,8 @@ struct UnkAttackList_l133b58 {
     bool clearing;                      // +0x7c
 
     void FreeNodes() {
-        for (UnkAttackNode_l133b58* n = head; n;) {
-            UnkAttackNode_l133b58* next = n->next;
+        for (UnkPtrListNode* n = head; n;) {
+            UnkPtrListNode* next = n->next;
             allocator->Free(n);
             n = next;
         }

@@ -5,6 +5,7 @@
 #include "game/CAbilityShinespark.h"
 #include "game/CAnimationComponent.h"
 #include "game/CCharacterMovement.h"
+#include "game/UnkCollisionHit_l64b884.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkMatrix44_7100078c9c.h"
 #include "game/UnkShape.h"
@@ -18,49 +19,9 @@
 struct UnkMovement2_ovb0048;
 void fn_71010d2c5c(UnkMovement2_ovb0048* self, base::math::Vector3* out);
 
-struct UnkHitObj_l9b4b50 {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10();
-    s32 ref_count;
-};
-
-struct UnkHitRef_l9b4b50 {
-    UnkHitObj_l9b4b50* ptr;
-
-    UnkHitRef_l9b4b50() : ptr(nullptr) {}
-    ~UnkHitRef_l9b4b50() {
-        if (UnkHitObj_l9b4b50* p = ptr) {
-            if (--p->ref_count == 0)
-                p->vf_0x10();
-        }
-    }
-};
-
-struct UnkHitVec_l9b4b50 {
-    f32 x, y, z;
-    UnkHitVec_l9b4b50(f32 x_, f32 y_, f32 z_) : x(x_), y(y_), z(z_) {}
-};
-
-struct UnkCollisionHit_l9b4b50 {
-    UnkHitRef_l9b4b50 object;
-    UnkHitRef_l9b4b50 field_0x8;
-    s32 id;
-    UnkHitVec_l9b4b50 point;
-    UnkHitVec_l9b4b50 field_0x20;
-    UnkHitVec_l9b4b50 normal;
-    u32 field_0x38;
-    u32 flags;
-    u32 field_0x40;
-
-    UnkCollisionHit_l9b4b50()
-        : id(-1), point(0.0f, 0.0f, 0.0f), field_0x20(0.0f, 0.0f, 0.0f), normal(0.0f, 0.0f, 0.0f), field_0x38(0),
-          flags(0), field_0x40(0) {}
-};
-
 struct UnkSweepQuery_l9b4b50 {
     void** vtable;
-    UnkCollisionHit_l9b4b50 hit;
+    UnkCollisionHit_l64b884 hit;
     bool field_0x50;
 
     UnkSweepQuery_l9b4b50() {

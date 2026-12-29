@@ -8,6 +8,8 @@
 #include "game/GUI/CDisplayObjectContainer.h"
 #include "game/UnkGuiDisplayObject.h"
 #include "game/UnkGuiRoot.h"
+#include "game/UnkHandleRef_ea584.h"
+#include "game/UnkHandleSlot_ea584.h"
 #include "game_s2/WeakHandle.h"
 #include "types.h"
 
@@ -42,37 +44,8 @@ struct UnkGuiObjectLinks_b57c4 {
 };
 static_assert(__builtin_offsetof(UnkGuiObjectLinks_b57c4, field_0x187) == 0x187, "UnkGuiObjectLinks_b57c4 layout");
 
-// A counted reference to a weak handle, held while it is appended.
-struct UnkHandleRef_b57c4 {
-    WeakHandle* handle;
-
-    explicit UnkHandleRef_b57c4(WeakHandle* p) : handle(p) {
-        if (handle)
-            ++handle->ref_count;
-    }
-    ~UnkHandleRef_b57c4() {
-        if (handle && --handle->ref_count == 0)
-            handle->vf_0x10();
-    }
-};
-
-// A slot of the queue: a counted reference to a weak handle.
-struct UnkHandleSlot_b57c4 {
-    WeakHandle* handle;
-
-    void Assign(WeakHandle* p) {
-        if (p) {
-            ++p->ref_count;
-            if (WeakHandle* old = handle) {
-                if (--old->ref_count == 0)
-                    old->vf_0x10();
-            }
-            handle = p;
-        }
-    }
-};
-
-static inline void AppendHandle(CRntVector<WeakHandle*>& list, const UnkHandleRef_b57c4& value) {
+// Appends to the queue, `value` holding the weak handle meanwhile.
+static inline void AppendHandle(CRntVector<WeakHandle*>& list, const UnkHandleRef_ea584& value) {
     u32 n = list.count;
     u32 new_capacity = list.capacity;
     if (new_capacity <= n && list.step != 0)
@@ -82,7 +55,7 @@ static inline void AppendHandle(CRntVector<WeakHandle*>& list, const UnkHandleRe
         for (;;) {
         }
     fn_71011bb844(&list, new_capacity);
-    UnkHandleSlot_b57c4* slot = new (&list.data[list.count]) UnkHandleSlot_b57c4();
+    UnkHandleSlot_ea584* slot = new (&list.data[list.count]) UnkHandleSlot_ea584();
     slot->Assign(value.handle);
     ++list.count;
 }
@@ -111,7 +84,7 @@ void fn_71011b57c4(UnkGuiRoot* root, void* object) {
     UnkGuiDisplayObject* display = static_cast<UnkGuiDisplayObject*>(object);
     UnkGuiObjectLinks_b57c4* links = static_cast<UnkGuiObjectLinks_b57c4*>(object);
     if (self->field_0x70 && links->field_0x187) {
-        UnkHandleRef_b57c4 handle(GetWeakHandle(static_cast<UnkWeakTarget*>(object)));
+        UnkHandleRef_ea584 handle(GetWeakHandle(static_cast<UnkWeakTarget*>(object)));
         AppendHandle(self->field_0xc8, handle);
         return;
     }

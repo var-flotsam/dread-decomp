@@ -100,7 +100,7 @@ void fn_7100b30454(UnkIngameMenu* menu, const UnkStrIdHandle& handle) {
             fn_71004567dc(slot, &slot);
             slot = nullptr;
         }
-        slot = &reinterpret_cast<GUI::CPopUpComposition*>(owner)->on_closed;
+        slot = &reinterpret_cast<GUI::CPopUpComposition*>(owner)->field_0x260;
         fn_7100a58e80(slot, &slot);
     }
 }

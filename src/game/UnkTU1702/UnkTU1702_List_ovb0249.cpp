@@ -72,8 +72,8 @@ void SetUpFileMenuListComposition(UnkListOwner_b0249* owner, UnkListScreen_b0249
     }
     if (list) {
         GUI::CList* p = reinterpret_cast<GUI::CList*>(list);
-        p->keep_selection = screen->mode != 3;
-        p->finish_item_states = true;
+        p->field_0x262 = screen->mode != 3;
+        p->field_0x263 = true;
     }
     fn_7100b364dc(reinterpret_cast<UnkMenuTarget*>(screen));
 }

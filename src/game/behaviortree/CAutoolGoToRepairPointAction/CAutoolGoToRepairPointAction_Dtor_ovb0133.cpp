@@ -19,32 +19,24 @@ struct base::UnkValueHolderTraits<UnkAutoolValueTag_ovb0133> {
 };
 using UnkAutoolValue_ovb0133 = base::UnkValueHolder<UnkAutoolValueTag_ovb0133>;
 
-struct UnkAutoolLink_ovb0133 {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void Release();  // 0x10
-    u32 ref_count;  // 0x8
-    void* owner;  // 0x10
-};
-
 struct UnkAutoolListener_ovb0133 {
     void** vtable;
     u8 pad_0x8[0x10];
-    UnkAutoolLink_ovb0133* link;  // 0x18
+    WeakHandle* link;  // 0x18
 
     ~UnkAutoolListener_ovb0133() {
         vtable = &g_unk_7101a22d48[2];
-        UnkAutoolLink_ovb0133* l = link;
+        WeakHandle* l = link;
         if (!l)
             return;
-        if (void* owner = l->owner) {
-            fn_710117b3f0(static_cast<UnkWeakTarget*>(owner), this);
+        if (UnkWeakTarget* target = l->target) {
+            fn_710117b3f0(target, this);
             l = link;
             if (!l)
                 return;
         }
         if (--l->ref_count == 0)
-            l->Release();
+            l->vf_0x10();
     }
 };
 

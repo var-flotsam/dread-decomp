@@ -1,6 +1,7 @@
 // Destructor body: destroys the member at +0xc0, drops two ref-counted pointers and releases
 // twelve string ids, then runs the base destructor.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "base/RefCounted.h"
 #include "game/CChozoCommanderKiGrabAttack.h"
 #include "game/CSmartObjectComponent.h"
 #include "game/UnkComponent.h"
@@ -11,18 +12,11 @@
 using base::global::StringPoolEntry;
 using base::global::StringPool;
 
-struct UnkRefCounted_a02c54 {
-    virtual void vf0();
-    virtual void vf8();
-    virtual void Delete();
-    s32 ref_count;
-};
-
 struct UnkRefPtr_a02c54 {
-    UnkRefCounted_a02c54* ptr;
+    base::RefCounted* ptr;
 
     void Release() {
-        if (UnkRefCounted_a02c54* p = ptr) {
+        if (base::RefCounted* p = ptr) {
             if (--p->ref_count == 0)
                 p->Delete();
         }

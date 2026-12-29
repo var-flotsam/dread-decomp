@@ -12,6 +12,7 @@
 #include "game/CScenario.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTUProperty.h"
+#include "game/UnkUsableValue_b48.h"
 #include "types.h"
 #include "game/UnkTypedValue.h"
 
@@ -44,18 +45,13 @@ struct UnkSteamJetParts_b49 {
 };
 // The element at `index` (the vector's grow-on-index access).
 
-struct UnkSteamJetValue_b49 {
-    UnkPropertyName name;
-    u64 field_0x8;
-};
-
 struct UnkSteamJet_b49 {
     u8 pad_0x0[0x90];
     UnkSteamJetParts_b49 parts_a;
     u8 pad_0xa0[0x18];
     UnkSteamJetParts_b49 parts_b;
     u8 pad_0xc8[0x100];
-    UnkSteamJetValue_b49* values;
+    UnkUsableValue_b48* values;
     u64* keys;
     u32 count;
 };
@@ -83,7 +79,7 @@ void fn_710089a600(UnkSteamJet_b49* self, f32 progress) {
                     break;
             }
         }
-        UnkSteamJetValue_b49* v = self->values;
+        UnkUsableValue_b48* v = self->values;
         bool value = true;
         SetSectionBool(blackboard, section_id, &v[index].name, &value);
     }

@@ -11,6 +11,7 @@
 #include "game/CAnimationComponent.h"
 #include "game/UnkActor.h"
 #include "game/UnkAttack.h"
+#include "game/UnkCoreXLink_A2_b73.h"
 #include "game/UnkTU2702.h"
 #include "game_s2/WeakHandle.h"
 #include "types.h"
@@ -20,19 +21,13 @@ using base::reflection::ReflectedObject;
 struct UnkAttackBase;
 void fn_71003e181c();
 
-struct UnkBigFistTrackLink_A2_b72 {
-    u8 pad_0x0[0x8];
-    void* context;
-    void (*callback)();
-};
-
 struct UnkBigFistStart_A2_b72 {
     u8 pad_0x0[0x8];
     UnkActor* owner;
     u8 pad_0x10[0x20];
     u32 field_0x30;
     u8 pad_0x34[0x4];
-    UnkBigFistTrackLink_A2_b72 link;  // 0x38
+    UnkCoreXLink_A2_b73 link;  // 0x38
     UnkWeakRef handle;            // 0x50
     bool field_0x58;
 };
@@ -45,7 +40,7 @@ struct UnkBigFistAI_A2_b72 {
 };
 
 // Takes the link off the object the handle refers to, if any, and drops the handle.
-static inline void UnhookTrackLink_A2_b72(UnkBigFistStart_A2_b72* self, UnkBigFistTrackLink_A2_b72* link) {
+static inline void UnhookTrackLink_A2_b72(UnkBigFistStart_A2_b72* self, UnkCoreXLink_A2_b73* link) {
     if (WeakHandle* handle = self->handle.handle) {
         if (UnkWeakTarget* target = handle->target)
             fn_710117b3f0(target, link);
@@ -57,7 +52,7 @@ void fn_71003e0aac(UnkBigFistStart_A2_b72* self) {
     fn_71003608ac(reinterpret_cast<UnkAttackBase*>(self));
     self->field_0x30 = 1;
     fn_710111094c(Ai_A2_b72(self->owner), 1);
-    UnkBigFistTrackLink_A2_b72* link = &self->link;
+    UnkCoreXLink_A2_b73* link = &self->link;
     link->context = self;
     link->callback = fn_71003e181c;
     UnkWeakTarget* track = static_cast<UnkWeakTarget*>(self->owner->field_0x220);

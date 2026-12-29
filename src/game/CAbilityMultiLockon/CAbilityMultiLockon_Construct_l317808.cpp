@@ -1,6 +1,7 @@
 // CAbilityMultiLockon's unit (tools/tu_map.py unit 431): the multi-lockon ability's constructor. Runs the
 // CAbility part, clears its members, registers three states on its state machine and binds their callbacks.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "base/StateMachine.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
@@ -25,11 +26,6 @@ void fn_710031df0c();
 void fn_710031df10();
 
 struct UnkLockonMachine_l317808;
-
-struct UnkLockonDelegate_l317808 {
-    void* object;
-    void (*function)();
-};
 
 struct UnkLockonState_l317808;
 
@@ -59,9 +55,9 @@ struct UnkLockonState_l317808 {
     u64 field_0x20;
     u32 field_0x28;
     u32 field_0x2c;
-    UnkLockonDelegate_l317808 field_0x30;
-    UnkLockonDelegate_l317808 field_0x40;
-    UnkLockonDelegate_l317808 field_0x50;
+    base::StateCallback field_0x30;
+    base::StateCallback field_0x40;
+    base::StateCallback field_0x50;
     u64 field_0x60;
     u64 field_0x68;
 };

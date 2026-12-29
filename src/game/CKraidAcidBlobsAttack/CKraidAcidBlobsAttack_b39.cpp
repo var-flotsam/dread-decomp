@@ -17,7 +17,7 @@ static inline void CopyLayers_kab(char* self, const char* other) {
     *reinterpret_cast<void***>(self) = &g_unk_7101a53b28[2];
     attack->kraid_char_class = source->kraid_char_class;
     *reinterpret_cast<void***>(self) = &g_unk_7101a53a30[2];
-    __builtin_memcpy(&attack->kraid_acid_blobs_char_class, &source->kraid_acid_blobs_char_class, 28);
+    __builtin_memcpy(&attack->field_0x30, &source->field_0x30, 28);
 }
 
 // Two identical copies of the same copy constructor.

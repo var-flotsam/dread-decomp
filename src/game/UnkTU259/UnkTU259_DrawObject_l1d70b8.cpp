@@ -5,6 +5,7 @@
 #include "game/UnkTU179.h"
 #include "game/UnkTU182.h"
 #include "game/UnkTU259.h"
+#include "game/UnkViewport_b0154r.h"
 #include "types.h"
 #include "base/tunable/CTunable.h"
 
@@ -23,11 +24,6 @@ struct UnkEntry_b0154v {
 };
 static_assert(sizeof(UnkEntry_b0154v) == 0x90, "entry size");
 
-struct UnkViewport_b0154v {
-    s32 x, y, width, height;
-    f32 min_depth, max_depth;
-};
-
 struct UnkGfxV_b0154 {
     u8 pad_0x0[0x317a9e0];
     base::global::CRntVector<UnkEntry_b0154v> entries;  // 0x317a9e0
@@ -45,7 +41,7 @@ void fn_71001d70b8(void* gfx, void* object_slot, u32* value_slot, bool flag, f32
     g_unk_7101a1e720[1] = 0.0f;
     g_unk_7101a1e720[2] = a;
     g_unk_7101a1e720[3] = a;
-    UnkViewport_b0154v viewport;
+    UnkViewport_b0154r viewport;
     u32 width = (u32)((f32)fn_7100132fc0() * scale);
     u32 height = (u32)((f32)fn_7100132fd0() * scale);
     fn_710015a090(0, 0, width, height);
@@ -74,8 +70,7 @@ void fn_71001d70b8(void* gfx, void* object_slot, u32* value_slot, bool flag, f32
     s32 mode = flag ? 2 : 0;
     fn_7100160ab0(0, mode, 1);
     fn_7100160990(0, mode, 1);
-    fn_71001d4dbc(reinterpret_cast<UnkGfxR_b0154*>(self), object,
-                  reinterpret_cast<UnkViewport_b0154r*>(&viewport));
+    fn_71001d4dbc(reinterpret_cast<UnkGfxR_b0154*>(self), object, &viewport);
     SetGraphicsSlotPointer(0, nullptr, 1);
     base::global::CRntVector<UnkEntry_b0154v>& v = self->entries;
     u32 n = v.count - 1;

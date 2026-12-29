@@ -32,12 +32,12 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CChozoCommanderEnergyShardsAttack() override;
-    CCharClassChozoCommanderEnergyShardsAttack* chozo_commander_energy_shards_char_class;  // 0x50
+    CCharClassChozoCommanderEnergyShardsAttack* field_0x50;  // 0x50
     WeakHandleRef sphere;  // 0x58
 };
 static_assert(sizeof(CChozoCommanderEnergyShardsAttack) == 0x60, "CChozoCommanderEnergyShardsAttack size");
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
-static_assert(offsetof(CChozoCommanderEnergyShardsAttack, chozo_commander_energy_shards_char_class) == 0x50, "CChozoCommanderEnergyShardsAttack::chozo_commander_energy_shards_char_class");
+static_assert(offsetof(CChozoCommanderEnergyShardsAttack, field_0x50) == 0x50, "CChozoCommanderEnergyShardsAttack::field_0x50");
 static_assert(offsetof(CChozoCommanderEnergyShardsAttack, sphere) == 0x58, "CChozoCommanderEnergyShardsAttack::sphere");
 #pragma GCC diagnostic pop

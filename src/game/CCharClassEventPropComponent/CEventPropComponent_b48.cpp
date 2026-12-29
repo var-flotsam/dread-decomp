@@ -15,6 +15,7 @@
 #include "game/UnkTUProperty.h"
 #include "types.h"
 #include "game/UnkTypedValue.h"
+#include "game/UnkUsableValue_b48.h"
 
 using base::global::CStrId;
 
@@ -31,11 +32,6 @@ static inline void SetSectionBool(CBlackboard* blackboard, const CStrId& section
     }
 }
 
-struct UnkEventPropValue_b48 {
-    UnkPropertyName name;
-    u64 field_0x8;
-};
-
 struct UnkEventPropOwner_b48 {
     u8 pad_0x0[0x1a8];
     void* object;
@@ -49,7 +45,7 @@ struct UnkEventProp_b48 {
     u8 pad_0x8[0x28];
     UnkEventPropOwner_b48* owner;
     u8 pad_0x38[0x18];
-    UnkEventPropValue_b48* values;
+    UnkUsableValue_b48* values;
     u64* keys;
     u32 count;
     u8 pad_0x64[0x14];
@@ -72,7 +68,7 @@ struct UnkEventProp_b48 {
                     break;
             }
         }
-        UnkEventPropValue_b48* v = values;
+        UnkUsableValue_b48* v = values;
         *value = true;
         SetSectionBool(blackboard, section_id, &v[index].name, value);
     }

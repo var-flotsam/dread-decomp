@@ -14,6 +14,7 @@
 #include "game/UnkTimelineComponent.h"
 #include "game/UnkTUProperty.h"
 #include "game/UnkTypedValue.h"
+#include "game/UnkUsableValue_b48.h"
 #include "types.h"
 
 using base::global::CStrId;
@@ -75,11 +76,6 @@ struct UnkShootIndicator_l891ddc {
     UnkShootTint_l891ddc* tint;  // 0x1f0
 };
 
-struct UnkShootValue_l891ddc {
-    UnkPropertyName name;
-    u64 field_0x8;
-};
-
 struct UnkShootActivator_l891ddc {
     void** vtable;
     u8 pad_0x8[0x28];
@@ -90,7 +86,7 @@ struct UnkShootActivator_l891ddc {
     u8 pad_0x428[0x448 - 0x428];
     UnkShootIndicator_l891ddc* indicator;  // 0x448
     u8 pad_0x450[0x488 - 0x450];
-    UnkShootValue_l891ddc* values;  // 0x488
+    UnkUsableValue_b48* values;  // 0x488
     u64* keys;  // 0x490
     u32 count;  // 0x498
     u8 pad_0x49c[0x4b0 - 0x49c];
@@ -157,7 +153,7 @@ void fn_7100891ddc(UnkShootActivator_l891ddc* self) {
                     break;
             }
         }
-        UnkShootValue_l891ddc* v = self->values;
+        UnkUsableValue_b48* v = self->values;
         bool value = true;
         SetSectionBool(blackboard, section_id, &v[index].name, &value);
         fn_7100d7c828(self->owner, &g_unk_710164aee0, false);

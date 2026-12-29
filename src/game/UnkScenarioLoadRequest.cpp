@@ -5,6 +5,7 @@
 #include "base/global/CRntVector.h"
 #include "base/global/CRntString.h"
 #include "game/CGameManager/CTunableGameManager.h"
+#include "game/UnkPtrListNode.h"
 #include "game/UnkTU2622.h"
 #include "types.h"
 #include "base/UnkVtableList.h"
@@ -14,12 +15,7 @@ using base::global::CRntString;
 // A list of pointers in allocated nodes (src/game/CGameManager.cpp's UnkPtrList, as this unit
 // reads it).
 struct UnkPtrList;
-struct UnkRequestListNode {
-    void* value;
-    UnkRequestListNode* next;
-};
-
-struct UnkRequestList : base::UnkVtableList<UnkRequestListNode> {
+struct UnkRequestList : base::UnkVtableList<UnkPtrListNode> {
     ~UnkRequestList() {
         vtable = reinterpret_cast<void**>(g_unk_7101aa9ac0 + 0x10);
         Clear();
@@ -57,9 +53,9 @@ UnkScenarioLoadEntry* fn_7100fc77b0(base::global::CRntVector<UnkScenarioLoadEntr
 // Copies the blackboard list into the entry's own list, which is cleared first.
 static inline void CopyBlackboards(UnkScenarioLoadEntry* e, UnkPtrList* blackboards) {
     e->blackboards.Clear();
-    for (const UnkRequestListNode* n = reinterpret_cast<const UnkRequestList*>(blackboards)->head; n; n = n->next) {
-        auto* node = static_cast<UnkRequestListNode*>(
-            e->blackboards.allocator->Allocate(sizeof(UnkRequestListNode), 8, e->blackboards.flags));
+    for (const UnkPtrListNode* n = reinterpret_cast<const UnkRequestList*>(blackboards)->head; n; n = n->next) {
+        auto* node = static_cast<UnkPtrListNode*>(
+            e->blackboards.allocator->Allocate(sizeof(UnkPtrListNode), 8, e->blackboards.flags));
         if (!node)
             continue;
         node->value = n->value;

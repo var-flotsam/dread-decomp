@@ -246,7 +246,7 @@ void UpdateShield(CHeatableShieldComponent* self, HeatableShield& shield, f32 dt
                 shield.heat -= speed * dt;
             }
             if (shield.heat != 0.0f)
-                Tell(self->on_shield_warm, &shield);
+                Tell(self->field_0x168, &shield);
             if (shield.heat < 0.0f || shield.field_0x5c < 1.0f) {
                 shield.heat = Clamp(shield.heat, 0.0f, shield.field_0x5c);
                 StopHeatSound(self, shield);
@@ -276,8 +276,8 @@ void UpdateShield(CHeatableShieldComponent* self, HeatableShield& shield, f32 dt
                 target->vf_0x170();
             if (shield.field_0xa3)
                 StopParticles(self, shield);
-            Tell(self->on_shield_hot, &shield);
-            u32 action = self->hot_query.fn ? self->hot_query.fn(self->hot_query.context, &shield) : 1;
+            Tell(self->field_0xe8, &shield);
+            u32 action = self->field_0x268.fn ? self->field_0x268.fn(self->field_0x268.context, &shield) : 1;
             switch (action) {
             case 1:
                 if (!shield.broken && !shield.break_sound.Get()) {
@@ -294,7 +294,7 @@ void UpdateShield(CHeatableShieldComponent* self, HeatableShield& shield, f32 dt
                 }
                 shield.broken = true;
                 StopHeatSound(self, shield);
-                Tell(self->on_shield_broken, &shield);
+                Tell(self->field_0x68, &shield);
                 break;
             case 2: {
                 f32 speed = ShieldTunable(shield, shield.recover_speed_tunable, g_tunable_heatable_shield.fHeatRecoveredPerSecond);
@@ -313,7 +313,7 @@ void UpdateShield(CHeatableShieldComponent* self, HeatableShield& shield, f32 dt
             if (shield.field_0xa3)
                 StopParticles(self, shield);
             shield.cold_time += dt;
-            Tell(self->on_shield_cold, &shield);
+            Tell(self->field_0x1e8, &shield);
         }
     }
 }
@@ -322,7 +322,7 @@ void UpdateShield(CHeatableShieldComponent* self, HeatableShield& shield, f32 dt
 
 // CLEANUP(steering): padding: the unit's other 8-byte statics
 void fn_710086b378(CHeatableShieldComponent* self, f32 dt) {
-    for (HeatableShield *it = self->shields.values, *end = it + self->shields.count; it != end; ++it) {
+    for (HeatableShield *it = self->field_0x40.values, *end = it + self->field_0x40.count; it != end; ++it) {
         if (it->enabled && IsEnabled(*it))
             UpdateShield(self, *it, dt);
     }

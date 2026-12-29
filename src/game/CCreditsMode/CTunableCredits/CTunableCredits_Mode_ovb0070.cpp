@@ -18,6 +18,7 @@
 #include "game/UnkTU2656.h"
 #include "game/UnkTU2737.h"
 #include "game/UnkTU99.h"
+#include "game/UnkVec_710048a194.h"
 #include "game/sound/CMusicManager.h"
 #include "game/sound/CMusicManager/CTunableMusicManager.h"
 #include "game_s2/WeakHandle.h"
@@ -38,13 +39,6 @@ static inline void* MusicManager() {
 }
 
 using base::global::CRntString;
-
-struct UnkVec_710048a194;
-
-struct UnkCreditsPosition_ovb0070 {
-    u64 xy;
-    u32 z;
-};
 
 // A credits line: its text and shadow objects and the text it shows.
 struct UnkCreditsLine_ovb0070_ovb0070 {
@@ -81,10 +75,10 @@ void fn_7101184028(UnkCreditsMode_ovb0070* self) {
     fn_7100fd7b44(static_cast<UnkMusicMgr_b0019*>(MusicManager()), UnkMask(0xc),
                   UnkMaskOf<UnkMusicMaskTag>::All(), time);
     void* effects = g_unk_7101d47310->field_0x1040;
-    UnkCreditsPosition_ovb0070 position;
+    UnkVec_710048a194 position;
     position.xy = 0;
     position.z = 0;
-    fn_7101053850(effects, reinterpret_cast<UnkVec_710048a194*>(&position), 1, time, 1.0f);
+    fn_7101053850(effects, &position, 1, time, 1.0f);
     self->field_0x5c = 2.5f;
 }
 

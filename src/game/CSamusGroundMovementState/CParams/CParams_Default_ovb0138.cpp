@@ -11,6 +11,7 @@
 #include "game/CMovementComponent.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkGroundMovement_ovb0138.h"
+#include "game/UnkGroundRequestBase_l99db00.h"
 #include "game/UnkTU1455.h"
 #include "game/UnkTU1501.h"
 #include "game/UnkTU1730.h"
@@ -31,12 +32,7 @@ static inline ActionInsertRequest DefaultRequest_ovb0138() {
                                base::global::timeline::AllLayers().bits);
 }
 
-struct UnkGroundParamsVtable_ovb0138 {
-    void* vtable;
-    UnkGroundParamsVtable_ovb0138() { vtable = g_unk_7101a22cb8 + 2; }
-};
-
-struct UnkGroundRequest_ovb0138 : UnkGroundParamsVtable_ovb0138 {
+struct UnkGroundRequest_ovb0138 : UnkGroundRequestBase_l99db00 {
     ActionInsertRequest params = DefaultRequest_ovb0138();  // 0x8
     u32 field_0x38;
     u32 field_0x3c;

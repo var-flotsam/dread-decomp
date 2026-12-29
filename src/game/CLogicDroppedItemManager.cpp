@@ -14,6 +14,7 @@
 #include "game/CLogicDroppedItemManager/CTunableDroppableBillboard.h"
 #include "game/UnkDroppableTunable.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkRecord.h"
 #include "game/UnkSegmentShape.h"
 #include "game/UnkTU0.h"
 #include "game/UnkTU2510.h"
@@ -95,25 +96,19 @@ void fn_7100e2d39c(UnkDroppedItemManager_71010247e4* self) {
     }
 }
 
-// The hits of a collision query: up to 32 records of 0x48 bytes after the count, each starting
-// with two reference-counted pointers, which the destructor (vtable g_unk_7101a70eb0) releases.
-struct __attribute__((packed)) UnkDropHitRecord {
-    UnkRefObject* field_0x0;
-    UnkRefObject* field_0x8;
-    u8 pad_0x10[0x38];
-};
-
 static inline void ReleaseRef(UnkRefObject* p) {
     if (p && --p->ref_count == 0)
         p->vf_0x10();
 }
 
+// The hits of a collision query: up to 32 records of 0x48 bytes after the count, each starting
+// with two reference-counted pointers, which the destructor (vtable g_unk_7101a70eb0) releases.
 struct __attribute__((packed)) UnkDropHitList {
     void** vtable;
     u32 count;
-    u8 storage[32 * sizeof(UnkDropHitRecord)];
+    u8 storage[32 * sizeof(UnkRecord)];
 
-    UnkDropHitRecord* items() { return reinterpret_cast<UnkDropHitRecord*>(storage); }
+    UnkRecord* items() { return reinterpret_cast<UnkRecord*>(storage); }
 
     UnkDropHitList() {
         vtable = g_unk_7101a70eb0 + 2;

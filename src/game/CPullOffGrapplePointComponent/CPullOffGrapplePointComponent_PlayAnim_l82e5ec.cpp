@@ -14,6 +14,7 @@
 #include "game/UnkTU437.h"
 #include "game/UnkTUProperty.h"
 #include "game/UnkTypedValue.h"
+#include "game/UnkUsableValue_b48.h"
 #include "types.h"
 
 using base::global::CStrId;
@@ -30,14 +31,9 @@ struct UnkPullOffHandle_l82e5ec {
     UnkPullOffTarget_l82e5ec* target;
 };
 
-struct UnkPullOffValue_l82e5ec {
-    UnkPropertyName name;
-    u64 field_0x8;
-};
-
 struct UnkPullOff_l82e5ec {
     u8 pad_0x0[0xa0];
-    UnkPullOffValue_l82e5ec* values;
+    UnkUsableValue_b48* values;
     u64* keys;
     u32 count;
     u8 pad_0xb4[0xd0 - 0xb4];
@@ -99,6 +95,6 @@ void fn_710082e5ec(void* component, CStrId* anim, CStrId* last) {
                 break;
         }
     }
-    UnkPullOffValue_l82e5ec* values = self->values;
+    UnkUsableValue_b48* values = self->values;
     SetSectionStrId(blackboard, section_id, &values[index].name, last);
 }

@@ -1,9 +1,9 @@
 // CGroundShockerAIComponent's unit: casts a segment straight down from the owner's position plus an offset and,
 // when it hits, gives the hit point and its distance from the start (-1 as the distance otherwise).
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
-#include "base/RefCounted.h"
 #include "base/math/CVector.h"
 #include "base/math/CVectorOps.h"
+#include "game/UnkBallHitRef_l5cf2e8.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTU2510.h"
 #include "game/UnkTU365.h"
@@ -12,23 +12,10 @@
 using base::math::CVector2D;
 using base::math::CVector3D;
 
-// A counted reference, released when the count drops to zero.
-struct UnkProbeRef_l5a4e9c {
-    base::RefCounted* ptr;
-
-    UnkProbeRef_l5a4e9c() : ptr(nullptr) {}
-    ~UnkProbeRef_l5a4e9c() {
-        if (base::RefCounted* p = ptr) {
-            if (--p->ref_count == 0)
-                p->Delete();
-        }
-    }
-};
-
 // A collision hit (0x48 bytes).
 struct UnkProbeHit_l5a4e9c {
-    UnkProbeRef_l5a4e9c object;
-    UnkProbeRef_l5a4e9c field_0x8;
+    UnkBallHitRef_l5cf2e8 object;
+    UnkBallHitRef_l5cf2e8 field_0x8;
     s32 id;
     CVector3D point;
     CVector3D field_0x20;

@@ -8,18 +8,11 @@
 #include "game/CProjectileMovement.h"
 #include "game/CWeaponMovement.h"
 #include "game/UnkTU883.h"
+#include "game_s2/UnkRefObject.h"
 #include "types.h"
 
 using base::global::StringPoolEntry;
 using base::global::StringPool;
-
-// Reference counted through a virtual release (count at +0x8, vf_0x10 deletes).
-struct UnkRefObject_ac2e00 {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10();
-    s32 ref_count;
-};
 
 struct UnkComponent_0x5b8_ac2e00 {
     void** vtable;
@@ -28,13 +21,13 @@ struct UnkComponent_0x5b8_ac2e00 {
     StringPoolEntry* field_0x490;  // CFilePathStrId
     StringPoolEntry* field_0x498;  // CFilePathStrId
     u8 unk_0x4a0[0x8];
-    UnkRefObject_ac2e00* field_0x4a8;
-    UnkRefObject_ac2e00* field_0x4b0;
+    UnkRefObject* field_0x4a8;
+    UnkRefObject* field_0x4b0;
     u8 unk_0x4b8[0x18];
-    UnkRefObject_ac2e00* field_0x4d0;
+    UnkRefObject* field_0x4d0;
     u8 unk_0x4d8[0x50];
-    UnkRefObject_ac2e00* field_0x528;
-    UnkRefObject_ac2e00* field_0x530;
+    UnkRefObject* field_0x528;
+    UnkRefObject* field_0x530;
     u8 unk_0x538[0x48];
     StringPoolEntry* field_0x580;  // CStrId
     StringPoolEntry* field_0x588;  // CFilePathStrId
@@ -59,7 +52,7 @@ static inline void ReleaseId(StringPoolEntry** id, StringPool** global_pool) {
     }
 }
 
-static inline void Release(UnkRefObject_ac2e00* p) {
+static inline void Release(UnkRefObject* p) {
     if (p && --p->ref_count == 0)
         p->vf_0x10();
 }

@@ -5,6 +5,7 @@
 #include "game/CAnimationComponent.h"
 #include "game/UnkActor.h"
 #include "game/UnkAttack.h"
+#include "game/UnkCoreXLink_A2_b73.h"
 #include "game/UnkMotionRule.h"
 #include "game/UnkStruct_71007142e8.h"
 #include "game/UnkTU1141.h"
@@ -18,12 +19,6 @@
 struct UnkAttackBase;
 void fn_710049f42c();
 
-struct UnkPoisonClawsLink_ovb0122 {
-    u8 pad_0x0[0x8];
-    void* context;
-    void (*callback)();
-};
-
 static inline UnkWeakTarget* Track_ovb0122(UnkActor* owner) {
     return static_cast<UnkWeakTarget*>(owner->field_0x220);
 }
@@ -34,7 +29,7 @@ struct UnkPoisonClawsStart_ovb0122 {
     u8 pad_0x10[0x20];
     u32 field_0x30;
     u8 pad_0x34[0x4];
-    UnkPoisonClawsLink_ovb0122 link;  // 0x38
+    UnkCoreXLink_A2_b73 link;  // 0x38
     UnkWeakRef handle;           // 0x50
     UnkWeakTarget* field_0x58;
 };
@@ -48,7 +43,7 @@ void CChozoZombieXPoisonClawsAttack_Start(UnkPoisonClawsStart_ovb0122* self) {
     self->field_0x30 = 1;
     self->field_0x58 = Track_ovb0122(self->owner);
     if (Track_ovb0122(self->owner)) {
-        UnkPoisonClawsLink_ovb0122* link = &self->link;
+        UnkCoreXLink_A2_b73* link = &self->link;
         link->context = self;
         link->callback = fn_710049f42c;
         UnkWeakTarget* track = Track_ovb0122(self->owner);

@@ -1,17 +1,12 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "game/UnkChannelMask_ovb0008.h"
 #include "game/UnkGameManager.h"
 #include "types.h"
 #include "game/CAudioComponent.h"
 
-
 // A channel mask with no channels set (its constructor is not a constant expression).
-struct UnkChannelMask_t {
-    u32 bits;
-    UnkChannelMask_t() { bits = 0; }
-};
-
-inline const UnkChannelMask_t& NoChannels_t() {
-    static UnkChannelMask_t s_none;
+inline const UnkChannelMask_ovb0008& NoChannels_t() {
+    static UnkChannelMask_ovb0008 s_none;
     return s_none;
 }
 

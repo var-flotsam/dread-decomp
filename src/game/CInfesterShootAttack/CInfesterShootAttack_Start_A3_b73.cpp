@@ -11,6 +11,7 @@
 #include "game/CAnimationComponent.h"
 #include "game/UnkActor.h"
 #include "game/UnkAttack.h"
+#include "game/UnkCoreXLink_A2_b73.h"
 #include "game_s2/UnkParams.h"
 #include "game_s2/WeakHandle.h"
 #include "types.h"
@@ -59,19 +60,13 @@ struct UnkInfesterParams_A3_b73 {
     u8 field_0x3d;
 };
 
-struct UnkInfesterTrackLink_A3_b73 {
-    u8 pad_0x0[0x8];
-    void* context;
-    void (*callback)();
-};
-
 struct UnkInfesterShoot_A3_b73 {
     u8 pad_0x0[0x8];
     UnkActor* owner;
     u8 pad_0x10[0x20];
     u32 field_0x30;
     u8 pad_0x34[0x4];
-    UnkInfesterTrackLink_A3_b73 link;  // 0x38
+    UnkCoreXLink_A2_b73 link;  // 0x38
     UnkWeakRef handle;             // 0x50
     UnkActorTarget* anim;              // 0x58
 };
@@ -86,7 +81,7 @@ void fn_71005c6914(UnkInfesterShoot_A3_b73* self) {
     fn_7101178e08(self->anim, 0xc, 0, 0, -1.0f);
     fn_710117662c(self->anim, 6, 0, false, false, -1.0f);
     if (self->owner->field_0x220) {
-        UnkInfesterTrackLink_A3_b73* link = &self->link;
+        UnkCoreXLink_A2_b73* link = &self->link;
         link->context = self;
         link->callback = fn_71005c7824;
         UnkWeakTarget* track = static_cast<UnkWeakTarget*>(self->owner->field_0x220);

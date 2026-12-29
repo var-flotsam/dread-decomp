@@ -10,6 +10,7 @@
 #include "game/CAbilityGhostAura.h"
 #include "game/CAnimationComponent.h"
 #include "game/UnkActor.h"
+#include "game/UnkCoreXLink_A2_b73.h"
 #include "game/behaviortree/CBehavior.h"
 #include "game_s2/WeakHandle.h"
 #include "reflected/CActorComponent.h"
@@ -21,12 +22,6 @@ using base::reflection::ReflectedObject;
 struct UnkSelf;
 struct UnkStruct_0x68;
 void fn_71006d847c();
-
-struct UnkVulkranTrackLink_A3_b73 {
-    u8 pad_0x0[0x8];
-    void* context;
-    void (*callback)();
-};
 
 struct UnkVulkranChase_A3_b73 {
     u8 pad_0x0[0x18];
@@ -48,7 +43,7 @@ struct UnkVulkranChase_A3_b73 {
     f32 field_0x5c;
     f32 field_0x60;
     u8 pad_0x64[0x4];
-    UnkVulkranTrackLink_A3_b73 link;  // 0x68
+    UnkCoreXLink_A2_b73 link;  // 0x68
     UnkWeakRef handle;            // 0x80
 };
 
@@ -73,7 +68,7 @@ void fn_71006d73f0(UnkVulkranChase_A3_b73* self) {
         vulkran ? reinterpret_cast<ReflectedObject*>(reinterpret_cast<CActorComponent*>(vulkran)->definition) : nullptr;
     self->cls = cls && fn_710009d50c(cls->refl_GetDynamicClass(), fn_71006d85b4()) ? cls : nullptr;
     if (self->owner->field_0x220) {
-        UnkVulkranTrackLink_A3_b73* link = &self->link;
+        UnkCoreXLink_A2_b73* link = &self->link;
         link->context = self;
         link->callback = fn_71006d847c;
         UnkWeakTarget* track = static_cast<UnkWeakTarget*>(self->owner->field_0x220);

@@ -12,6 +12,7 @@
 #include "base/snd/UnkSound.h"
 #include "game/CFlockingSwarmControllerComponent.h"
 #include "game/CSwarmControllerComponent.h"
+#include "game/UnkArray_fs.h"
 #include "game/UnkTU32.h"
 #include "base/snd/SoundHandle.h"
 #include "game/UnkTU101.h"
@@ -88,11 +89,6 @@ struct UnkSwarmListSize_l74a6b8 {
     CVector3D position;
 };
 
-struct UnkSwarmGroupLists_l74a6b8 {
-    void* data;
-    u32 count;  // 0x8
-};
-
 struct UnkSwarmSoundTunables_l74a6b8 {
     u8 pad_0x0[0x8c];
     u32 midLevelAt;   // 0x8c
@@ -110,7 +106,7 @@ struct UnkSwarmSoundController_l74a6b8 {
     u8 pad_0x8[0x28];
     UnkEntityWithSound* owner;  // 0x30
     u8 pad_0x38[0x170];
-    UnkSwarmGroupLists_l74a6b8 groupLists;  // 0x1a8
+    UnkArray_fs groupLists;  // 0x1a8
     u8 pad_0x1b8[0x28];
     UnkSwarmSoundTunables_l74a6b8* tunables;  // 0x1e0
     u8 pad_0x1e8[0x48];
@@ -120,7 +116,7 @@ struct UnkSwarmSoundController_l74a6b8 {
 
     UnkSwarmGroupList_l74a6b8* List(u32 i) {
         return reinterpret_cast<UnkSwarmGroupList_l74a6b8*>(
-            fn_71007410a4(reinterpret_cast<UnkArray_fs*>(&groupLists), i));
+            fn_71007410a4(&groupLists, i));
     }
     UnkSwarmSoundHandle_l74a6b8* Sound(u32 i) {
         return reinterpret_cast<UnkSwarmSoundHandle_l74a6b8*>(fn_7100748064(&sounds, i));

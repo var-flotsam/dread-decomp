@@ -51,7 +51,7 @@ public:
     bool keep_fire_pose = false;  // 0x12a: the owner holds the pose of firing all the time
     f32 fire_pose_time = 0.0f;  // 0x12c: how much longer the owner holds the pose of firing
     bool fire_when_allowed = false;  // 0x130: a shot waits for the track that forbids it to end
-    bool release_when_allowed = false;  // 0x131
+    bool field_0x131 = false;  // 0x131
     s32 mode = 1;  // 0x134
     s32 grapple_selection;  // 0x138
     base::global::CRntVector<base::global::CStrId> previous_guns;  // 0x140: the primary guns to turn back to
@@ -63,7 +63,7 @@ public:
     bool charge_shown = false;  // 0x180: the charge has begun to show
     bool instant_charge = false;  // 0x181
     f32 instant_charge_time = -1.0f;  // 0x184
-    bool keep_charge = false;  // 0x188
+    bool field_0x188 = false;  // 0x188
     bool instant_charge_from_melee = false;  // 0x189: the given charge comes from a melee counter
     bool secondary_charging;  // 0x18a: the power bomb is being charged
     f32 secondary_charge_time = 0.0f;  // 0x18c: how long the power bomb has been charged
@@ -72,7 +72,7 @@ public:
     bool last_fire_held = false;  // 0x195: fire_held as of the update before
     bool primary_event_b = false;  // 0x196: which of its two keys the next change of the primary gun plays
     bool secondary_event_b = false;  // 0x197: which of its two keys the next change of the secondary gun plays
-    base::DeferredSet<base::DeferredCallback<bool>> on_fire;  // 0x198
+    base::DeferredSet<base::DeferredCallback<bool>> field_0x198;  // 0x198
     bool primary_only = false;  // 0x218: the secondary gun may not be used
     FireListeners fire_listeners;  // 0x220: who hears of a shot
     // Documented unknown: a sound handle that stays empty: nothing found stores a sound in it or reads it (data/documented_unknowns.csv)
@@ -102,7 +102,7 @@ static_assert(offsetof(CGunComponent, want_primary) == 0x129, "CGunComponent::wa
 static_assert(offsetof(CGunComponent, keep_fire_pose) == 0x12a, "CGunComponent::keep_fire_pose");
 static_assert(offsetof(CGunComponent, fire_pose_time) == 0x12c, "CGunComponent::fire_pose_time");
 static_assert(offsetof(CGunComponent, fire_when_allowed) == 0x130, "CGunComponent::fire_when_allowed");
-static_assert(offsetof(CGunComponent, release_when_allowed) == 0x131, "CGunComponent::release_when_allowed");
+static_assert(offsetof(CGunComponent, field_0x131) == 0x131, "CGunComponent::field_0x131");
 static_assert(offsetof(CGunComponent, mode) == 0x134, "CGunComponent::mode");
 static_assert(offsetof(CGunComponent, grapple_selection) == 0x138, "CGunComponent::grapple_selection");
 static_assert(offsetof(CGunComponent, previous_guns) == 0x140, "CGunComponent::previous_guns");
@@ -114,7 +114,7 @@ static_assert(offsetof(CGunComponent, charge_time) == 0x17c, "CGunComponent::cha
 static_assert(offsetof(CGunComponent, charge_shown) == 0x180, "CGunComponent::charge_shown");
 static_assert(offsetof(CGunComponent, instant_charge) == 0x181, "CGunComponent::instant_charge");
 static_assert(offsetof(CGunComponent, instant_charge_time) == 0x184, "CGunComponent::instant_charge_time");
-static_assert(offsetof(CGunComponent, keep_charge) == 0x188, "CGunComponent::keep_charge");
+static_assert(offsetof(CGunComponent, field_0x188) == 0x188, "CGunComponent::field_0x188");
 static_assert(offsetof(CGunComponent, instant_charge_from_melee) == 0x189, "CGunComponent::instant_charge_from_melee");
 static_assert(offsetof(CGunComponent, secondary_charging) == 0x18a, "CGunComponent::secondary_charging");
 static_assert(offsetof(CGunComponent, secondary_charge_time) == 0x18c, "CGunComponent::secondary_charge_time");
@@ -123,7 +123,7 @@ static_assert(offsetof(CGunComponent, fire_held) == 0x194, "CGunComponent::fire_
 static_assert(offsetof(CGunComponent, last_fire_held) == 0x195, "CGunComponent::last_fire_held");
 static_assert(offsetof(CGunComponent, primary_event_b) == 0x196, "CGunComponent::primary_event_b");
 static_assert(offsetof(CGunComponent, secondary_event_b) == 0x197, "CGunComponent::secondary_event_b");
-static_assert(offsetof(CGunComponent, on_fire) == 0x198, "CGunComponent::on_fire");
+static_assert(offsetof(CGunComponent, field_0x198) == 0x198, "CGunComponent::field_0x198");
 static_assert(offsetof(CGunComponent, primary_only) == 0x218, "CGunComponent::primary_only");
 static_assert(offsetof(CGunComponent, fire_listeners) == 0x220, "CGunComponent::fire_listeners");
 static_assert(offsetof(CGunComponent, aim_held) == 0x2b9, "CGunComponent::aim_held");

@@ -3,6 +3,7 @@
 // kind 1) is stored at 0x3ac of the object at 8 only while that field is negative. Returns an empty
 // result of kind 2.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "game/UnkResult_0x18_gdo.h"
 #include "types.h"
 
 
@@ -28,12 +29,7 @@ struct UnkEntityTimedOwner_b38a3 {
     UnkEntityTimed_b38a3* target;
 };
 
-struct UnkResult_0x18_b38a3 {
-    u64 empty[2];
-    u64 kind_and_flag;
-};
-
-UnkResult_0x18_b38a3 fn_7100d82678(void* unused, UnkEntityTimedOwner_b38a3* owner,
+UnkResult_0x18_gdo fn_7100d82678(void* unused, UnkEntityTimedOwner_b38a3* owner,
                                    UnkValueSource_b38a3** source) {
     UnkEntityTimed_b38a3* target = owner->target;
     UnkValueSource_b38a3* src = *source;
@@ -45,7 +41,7 @@ UnkResult_0x18_b38a3 fn_7100d82678(void* unused, UnkEntityTimedOwner_b38a3* owne
     f32 value = *slot;
     if (target->field_0x3ac < 0.0f)
         target->field_0x3ac = value;
-    UnkResult_0x18_b38a3 result = {};
+    UnkResult_0x18_gdo result = {};
     result.kind_and_flag = 0x100000002;
     return result;
 }

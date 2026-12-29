@@ -11,6 +11,7 @@
 #include "base/spatial/COBox2D.h"
 #include "game/CAbilityShinespark.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkHitRef_l64b884.h"
 #include "game/UnkTU2510.h"
 #include "game/UnkTU365.h"
 #include "game/logic/collision/CCollider.h"
@@ -23,28 +24,9 @@ using base::spatial::COBox2D;
 
 UnkVec2Result fn_7100110420(const COBox2D* self, u32 index);
 
-struct UnkHitObj_l4c3d9c {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10();
-    s32 ref_count;
-};
-
-struct UnkHitRef_l4c3d9c {
-    UnkHitObj_l4c3d9c* ptr;
-
-    UnkHitRef_l4c3d9c() : ptr(nullptr) {}
-    ~UnkHitRef_l4c3d9c() {
-        if (UnkHitObj_l4c3d9c* p = ptr) {
-            if (--p->ref_count == 0)
-                p->vf_0x10();
-        }
-    }
-};
-
 struct UnkCollisionHit_l4c3d9c {
-    UnkHitRef_l4c3d9c object;
-    UnkHitRef_l4c3d9c field_0x8;
+    UnkHitRef_l64b884 object;
+    UnkHitRef_l64b884 field_0x8;
     s32 id;
     Vector3 point;
     Vector3 field_0x20;

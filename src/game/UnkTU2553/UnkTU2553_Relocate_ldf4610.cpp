@@ -11,9 +11,11 @@
 #include "game/CMovementComponent.h"
 #include "game/CTriggerComponent.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkHitVec_l64b884.h"
 #include "game/UnkTU1501.h"
 #include "game/UnkTU2553.h"
 #include "game/UnkVec3_sm42.h"
+#include "game_s2/UnkRefObject.h"
 #include "types.h"
 
 struct UnkFlagged;
@@ -27,22 +29,9 @@ struct UnkCharacterMovement;
 struct UnkCollisionHit;
 using base::math::CVector3D;
 
-struct UnkRelocateVec {
-    f32 x, y, z;
-    UnkRelocateVec(f32 x_, f32 y_, f32 z_) : x(x_), y(y_), z(z_) {}
-};
-
-// An object that counts its references and goes away (vf_0x10) with the last one.
-struct UnkRelocateCounted {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10();
-    s32 ref_count;
-};
-
 // A counted reference that lets go of its object when it dies.
 struct UnkRelocateRef {
-    UnkRelocateCounted* object;
+    UnkRefObject* object;
 
     UnkRelocateRef() : object(nullptr) {}
     ~UnkRelocateRef() {
@@ -56,9 +45,9 @@ struct UnkRelocateHit {
     UnkRelocateRef object;
     UnkRelocateRef field_0x8;
     s32 id;
-    UnkRelocateVec point;
-    UnkRelocateVec field_0x20;
-    UnkRelocateVec normal;
+    UnkHitVec_l64b884 point;
+    UnkHitVec_l64b884 field_0x20;
+    UnkHitVec_l64b884 normal;
     u32 field_0x38;
     u32 flags;
     u32 field_0x40;
@@ -213,8 +202,8 @@ static inline bool LandsOnSpot(UnkRelocateManager* self, UnkRelocateSourceMoveme
 }
 
 // Looks for ground from `from` along `dir`, no further than `reach`.
-static inline bool FindGround(UnkShape* shape, f32 max_dot, f32 reach, u32 mask, const UnkRelocateVec& from,
-                              UnkRelocateHit* hit, const UnkRelocateVec& dir) {
+static inline bool FindGround(UnkShape* shape, f32 max_dot, f32 reach, u32 mask, const UnkHitVec_l64b884& from,
+                              UnkRelocateHit* hit, const UnkHitVec_l64b884& dir) {
     return fn_7100977e50(reinterpret_cast<UnkCharacterMovement*>(shape), max_dot, reach, 3.4028235e38f, 0.0f, mask,
                          reinterpret_cast<const CVector3D*>(&from), nullptr,
                          reinterpret_cast<UnkCollisionHit*>(hit), reinterpret_cast<const CVector3D*>(&dir));
@@ -239,8 +228,8 @@ void fn_7100df4610(UnkGameManager* manager) {
             UnkVec3_sm42 offset = LandsOnSpot(self, from)
                                       ? UnkVec3_sm42(0.0f, 0.0f, 0.0f)
                                       : fn_71009e83fc(reinterpret_cast<UnkSamusMovement_sm42*>(from));
-            UnkRelocateVec pos(source->field_0x44 + offset.x, source->field_0x54 + offset.y,
-                               source->field_0x64 + offset.z);
+            UnkHitVec_l64b884 pos(source->field_0x44 + offset.x, source->field_0x54 + offset.y,
+                                  source->field_0x64 + offset.z);
             fn_7100df492c(g_unk_7101d47310, actor, &pos, nullptr);
             fn_71010d08d4(reinterpret_cast<UnkMovement_71010d08d4*>(movement),
                           reinterpret_cast<const UnkMovementVec_71010d08d4*>(from->field_0x1d8), true);
@@ -253,7 +242,7 @@ void fn_7100df4610(UnkGameManager* manager) {
             // Look for ground up to 20 units below the new position.
             UnkRelocateHit ground;
             if (FindGround(fn_7100976588(reinterpret_cast<UnkFlagged*>(movement)), -0.3f, 20.0f,
-                           movement->field_0x3d0, pos, &ground, UnkRelocateVec(0.0f, -1.0f, 0.0f))) {
+                           movement->field_0x3d0, pos, &ground, UnkHitVec_l64b884(0.0f, -1.0f, 0.0f))) {
                 movement->vtable->vf_0x218(movement, &ground);
             } else if (movement->field_0xf9 != 1) {
                 movement->field_0xf9 = 1;

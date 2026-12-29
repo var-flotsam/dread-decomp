@@ -31,19 +31,19 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CQuetzoaFollowPathAction() override;
-    bool turning_to_path;  // 0x2c
+    bool field_0x2c;  // 0x2c
     f32 speed_factor;  // 0x30
     bool bFlee;  // 0x34
     f32 fSpeedMultiplier;  // 0x38
-    base::math::CVector3D last_velocity = {};  // 0x3c
+    base::math::CVector3D field_0x3c = {};  // 0x3c
 };
 }  // namespace behaviortree
 static_assert(sizeof(behaviortree::CQuetzoaFollowPathAction) == 0x48, "behaviortree::CQuetzoaFollowPathAction size");
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
-static_assert(offsetof(behaviortree::CQuetzoaFollowPathAction, turning_to_path) == 0x2c, "behaviortree::CQuetzoaFollowPathAction::turning_to_path");
+static_assert(offsetof(behaviortree::CQuetzoaFollowPathAction, field_0x2c) == 0x2c, "behaviortree::CQuetzoaFollowPathAction::field_0x2c");
 static_assert(offsetof(behaviortree::CQuetzoaFollowPathAction, speed_factor) == 0x30, "behaviortree::CQuetzoaFollowPathAction::speed_factor");
 static_assert(offsetof(behaviortree::CQuetzoaFollowPathAction, bFlee) == 0x34, "behaviortree::CQuetzoaFollowPathAction::bFlee");
 static_assert(offsetof(behaviortree::CQuetzoaFollowPathAction, fSpeedMultiplier) == 0x38, "behaviortree::CQuetzoaFollowPathAction::fSpeedMultiplier");
-static_assert(offsetof(behaviortree::CQuetzoaFollowPathAction, last_velocity) == 0x3c, "behaviortree::CQuetzoaFollowPathAction::last_velocity");
+static_assert(offsetof(behaviortree::CQuetzoaFollowPathAction, field_0x3c) == 0x3c, "behaviortree::CQuetzoaFollowPathAction::field_0x3c");
 #pragma GCC diagnostic pop

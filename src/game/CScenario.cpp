@@ -21,6 +21,7 @@
 #include "game/UnkCollisionFileReader.h"
 #include "game/UnkGameBlackboard.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkGameManagerDef.h"
 #include "game/UnkGameManagerIdTable.h"
 #include "game/UnkScenario_l19fe50.h"
 #include "game/UnkTU0.h"
@@ -71,13 +72,7 @@ void fn_71011a2190(void* arg, const char* path) {
     fn_7101062394(&op);
 }
 
-// A blackboard property seen as a definition whose qualified id (game/UnkGameBlackboard.h) is
-// built on first use (as src/game/CGameManager.cpp's UnkGameManagerDef).
-struct UnkScenarioDef : GameBBPropDef {
-    u64 field_0x8;
-    CGameBBPropID qid;
-};
-static inline const CGameBBPropID& Qid(UnkScenarioDef& def) {
+static inline const CGameBBPropID& Qid(UnkGameManagerDef& def) {
     if (def.qid.id.data == &g_string_pool->empty)
         fn_7100ae9a10(&def.qid, &def, base::global::CStrId::Empty());
     return def.qid;
@@ -93,7 +88,7 @@ void fn_71011a2500(UnkGameManagerSub_0x608* self) {
     CStrId setup;
     {
         CStrId section = fn_7100dfbda4(g_unk_7101d47310, Ids(self)->sScenarioID);
-        const CGameBBPropID& name = Qid(reinterpret_cast<UnkScenarioDef&>(g_unk_7172759808));
+        const CGameBBPropID& name = Qid(reinterpret_cast<UnkGameManagerDef&>(g_unk_7172759808));
         if (CBlackboard::CSection* s = fn_7101047270(blackboard, section))
             fn_710051d464(s, &name, &setup);
     }
@@ -244,7 +239,7 @@ void fn_71011a4050(UnkGameManagerSub_0x608* scenario) {
     UnkGameManager* gm = g_unk_7101d47310;
     CBlackboard* blackboard = &gm->field_0x968;
     CStrId section = fn_7100dfbda4(gm, *fn_7100de9bf8(gm));
-    UnkScenarioDef& def = reinterpret_cast<UnkScenarioDef&>(g_unk_7172759138);
+    UnkGameManagerDef& def = reinterpret_cast<UnkGameManagerDef&>(g_unk_7172759138);
     {
         const CGameBBPropID& name = Qid(def);
         if (CBlackboard::CSection* s = fn_7101047270(blackboard, section))

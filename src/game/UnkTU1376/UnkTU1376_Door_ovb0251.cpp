@@ -28,6 +28,7 @@
 #include "game/CCharacterMovement.h"
 #include "game/CNavMeshItemComponent.h"
 #include "game/CScenario.h"
+#include "game/UnkBreakablePart.h"
 #include "game/UnkDoorGfx_b0251.h"
 #include "game/UnkDoorHolder_b0251.h"
 #include "game/UnkGameManager.h"
@@ -196,18 +197,8 @@ __attribute__((flatten)) void fn_71008cec30(UnkDoorVecSet_b0251* self) {
 }
 
 struct lua_State;
-struct UnkBreakablePart;
 struct UnkBreakableTarget;
 
-
-struct UnkDoorPart_b0251 {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10();
-    virtual void vf_0x18();
-    virtual bool vf_0x20();
-    u8 pad_0x8[0x38];
-};
 
 struct UnkDoorTarget_b0251 {
     u8 pad_0x0[0x10];
@@ -229,7 +220,7 @@ struct UnkDoorOpen_b0251 {
     u64* keys;
     u32 count;
     u8 pad_0x684[0xbd8 - 0x684];
-    UnkDoorPart_b0251* parts;
+    UnkBreakablePart* parts;
     u32 part_count;
 
     UnkDoorNameValue_b0251* Find(const UnkProperty& property) {
@@ -250,10 +241,10 @@ struct UnkDoorOpen_b0251 {
 void DisableDoorVignettesAndNotifyDoorOpened(UnkDoorLock* door) {
     UnkDoorOpen_b0251* self = reinterpret_cast<UnkDoorOpen_b0251*>(door);
     fn_71008d1944(reinterpret_cast<UnkDoor_b0251*>(self), true);
-    for (UnkDoorPart_b0251 *p = self->parts, *e = p + self->part_count; p != e; ++p) {
+    for (UnkBreakablePart *p = self->parts, *e = p + self->part_count; p != e; ++p) {
         if (p->vf_0x20())
             continue;
-        UnkDoorTarget_b0251** t = reinterpret_cast<UnkDoorTarget_b0251**>(fn_71002a76a4(reinterpret_cast<UnkBreakablePart*>(p)));
+        UnkDoorTarget_b0251** t = reinterpret_cast<UnkDoorTarget_b0251**>(fn_71002a76a4(p));
         UnkDoorTarget_b0251* target = *t;
         void* r = fn_7100751520(target ? target->field_0x10 : nullptr);
         if (r)

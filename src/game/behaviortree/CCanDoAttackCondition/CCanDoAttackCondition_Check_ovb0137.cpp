@@ -6,9 +6,9 @@
 #include "game/CAttack.h"
 #include "game/UnkActor.h"
 #include "game/UnkAnimationComponent.h"
+#include "game/UnkQueryRef_l696088.h"
 #include "game/UnkTU2702.h"
 #include "game/UnkTU394.h"
-#include "game_s2/WeakHandle.h"
 #include "types.h"
 #include "base/UnkVtableList.h"
 
@@ -31,20 +31,9 @@ struct UnkCanAttackNodeList_ovb0137 : base::UnkVtableList<void> {
 struct UnkAttackQuery_ovb0115;
 struct UnkScorpiusAI_b69a4;
 
-// A counted reference released on destruction.
-struct UnkCanAttackRef_ovb0137 {
-    UnkRefObject* p;
-    ~UnkCanAttackRef_ovb0137() {
-        if (p) {
-            if (--p->ref_count == 0)
-                p->vf_0x10();
-        }
-    }
-};
-
 // The query an attack check takes (fn_71002c6f80 builds it from the actor and the parameters).
 struct UnkCanAttackQuery_ovb0137 {
-    UnkCanAttackRef_ovb0137 ref;
+    UnkQueryRef_l696088 ref;
     u8 pad_0x8[0x20];
     UnkCanAttackNodeList_ovb0137 nodes;  // 0x28
 

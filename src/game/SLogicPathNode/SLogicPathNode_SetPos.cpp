@@ -5,6 +5,7 @@
 // (fn_710007b430) at +0x0 of its object. Each returns an empty result of kind 2.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/CVector.h"
+#include "game/UnkResult_0x18_gdo.h"
 #include "types.h"
 
 struct UnkValueSet_lpn {
@@ -18,11 +19,6 @@ struct UnkValueSource_lpn {
     UnkValueSet_lpn* set;
     u8 unk_0x10[4];
     s32 kind;
-};
-
-struct UnkResult_0x18_lpn {
-    u64 empty[2];
-    u64 kind_and_flag;
 };
 
 template <class T>
@@ -44,14 +40,14 @@ struct UnkLogicPathNodeOwner_lpn {
     UnkLogicPathNode_lpn* target;
 };
 
-UnkResult_0x18_lpn fn_710105ce04(void* unused, UnkLogicPathNodeOwner_lpn* owner, UnkValueSource_lpn** source) {
+UnkResult_0x18_gdo fn_710105ce04(void* unused, UnkLogicPathNodeOwner_lpn* owner, UnkValueSource_lpn** source) {
     UnkLogicPathNode_lpn* target = owner->target;
     UnkValueSource_lpn* src = *source;
     CVector3D* v = PickArg_lpn<CVector3D>(src);
     target->pos.x = v->x;
     target->pos.y = v->y;
     target->pos.z = v->z;
-    UnkResult_0x18_lpn result = {};
+    UnkResult_0x18_gdo result = {};
     result.kind_and_flag = 0x100000002;
     return result;
 }
@@ -61,7 +57,7 @@ struct UnkLogicPathOwner2D_lpn {
     base::math::CVector2D* target;
 };
 
-UnkResult_0x18_lpn fn_710105cc10(void* unused, UnkLogicPathOwner2D_lpn* owner, UnkValueSource_lpn** source) {
+UnkResult_0x18_gdo fn_710105cc10(void* unused, UnkLogicPathOwner2D_lpn* owner, UnkValueSource_lpn** source) {
     base::math::CVector2D* target = owner->target;
     UnkValueSource_lpn* src = *source;
     const base::math::CVector3D* v;
@@ -75,7 +71,7 @@ UnkResult_0x18_lpn fn_710105cc10(void* unused, UnkLogicPathOwner2D_lpn* owner, U
     f32 y = out.y;
     target->x = x;
     target->y = y;
-    UnkResult_0x18_lpn result = {};
+    UnkResult_0x18_gdo result = {};
     result.kind_and_flag = 0x100000002;
     return result;
 }

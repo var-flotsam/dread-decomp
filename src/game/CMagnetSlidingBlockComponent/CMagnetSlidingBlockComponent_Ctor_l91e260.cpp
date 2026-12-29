@@ -2,6 +2,7 @@
 // component's constructor it builds the five sliding states and their state machine, the embedded object at
 // +0x358, the tunables, an empty string id and the two callback lists.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "base/StateMachine.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "game/CCentralUnitAIComponent.h"
@@ -16,11 +17,6 @@ using base::global::CStrId;
 extern void* g_unk_7101a82ba8[];  // the states' vtable
 void fn_71009216d8(char* self);  // base::refl_StrIdListCtor<..>, instantiated in src/clones
 
-struct UnkMagnetDelegate_l91e260 {
-    void* object;
-    void (*function)();
-};
-
 struct UnkMagnetMachine_l91e260;
 
 struct UnkMagnetState_l91e260 {
@@ -31,9 +27,9 @@ struct UnkMagnetState_l91e260 {
     u64 field_0x20;
     u32 field_0x28;
     u32 field_0x2c;
-    UnkMagnetDelegate_l91e260 field_0x30;
-    UnkMagnetDelegate_l91e260 field_0x40;
-    UnkMagnetDelegate_l91e260 field_0x50;
+    base::StateCallback field_0x30;
+    base::StateCallback field_0x40;
+    base::StateCallback field_0x50;
     u64 field_0x60;
     u64 field_0x68;
 };

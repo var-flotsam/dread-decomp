@@ -24,6 +24,7 @@
 #include "game/CBlackboard.h"
 #include "game/UnkGameBlackboard.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkGameManagerNamedDef.h"
 #include "game/UnkMinimapManagerView.h"
 #include "game/UnkMinimapNodeItems.h"
 #include "game/UnkMinimapRecord.h"
@@ -256,23 +257,19 @@ void fn_7100ea585c(UnkMmOwner_b0199* self) {
 }
 
 // ---- fn_7100e9b6ac ----
-// Stores true under the sub-id of the given name in the minimap section of the blackboard.
-struct UnkNamedDef_b0199 : GameBBPropDef {
-    u64 field_0x8;
-    UnkQualifiedName name;
-};
 
-static inline UnkSubId_7100fc4b34 SubId(UnkNamedDef_b0199& def, const CStrId& name) {
+static inline UnkSubId_7100fc4b34 SubId(UnkGameManagerNamedDef& def, const CStrId& name) {
     if (!def.name.str || !def.name.str[0])
         fn_7100ae9d7c(&def.name, &def, base::global::CStrId::Empty());
     return fn_71003327a4(&def.name, &name);
 }
 
+// Stores true under the sub-id of the given name in the minimap section of the blackboard.
 void fn_7100e9b6ac(void* world, void* item) {
     UnkTypedValue v;
     UnkGameManager* manager = g_unk_7101d47310;
     CBlackboard* blackboard = &manager->field_0x968;
-    UnkSubId_7100fc4b34 key = SubId(g_unk_71727c9c78, *(const CStrId*)item);
+    UnkSubId_7100fc4b34 key = SubId(reinterpret_cast<UnkGameManagerNamedDef&>(g_unk_71727c9c78), *(const CStrId*)item);
     bool value = true;
     if (CBlackboard::CSection* s = fn_71010472e0(blackboard, g_unk_71727cc990)) {
         if (!manager->field_0x968.field_0xe8) {

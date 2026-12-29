@@ -17,6 +17,7 @@
 #include "game/UnkTimelineComponent.h"
 #include "game/UnkTUProperty.h"
 #include "game/UnkTypedValue.h"
+#include "game/UnkUsableValue_b48.h"
 #include "types.h"
 
 using base::global::CStrId;
@@ -48,11 +49,6 @@ struct UnkHuskOwner_SetBreakable {
     UnkTimelineComponent* timeline;
 };
 
-struct UnkHuskValue_SetBreakable {
-    UnkPropertyName name;
-    u64 field_0x8;
-};
-
 struct UnkMagnetSurfaceHusk_SetBreakable {
     u8 pad_0x0[0x18];
     void* field_0x18;
@@ -62,7 +58,7 @@ struct UnkMagnetSurfaceHusk_SetBreakable {
     bool field_0x50;
     bool breakable;
     u8 pad_0x52[0x68 - 0x52];
-    UnkHuskValue_SetBreakable* values;
+    UnkUsableValue_b48* values;
     u64* keys;
     u32 count;
     u8 pad_0x7c[0x90 - 0x7c];
@@ -122,6 +118,6 @@ void fn_7100925348(UnkMagnetSurfaceHusk_b48* husk, bool breakable) {
                 break;
         }
     }
-    UnkHuskValue_SetBreakable* values = self->values;
+    UnkUsableValue_b48* values = self->values;
     SetSectionBool(blackboard, section_id, &values[index].name, &self->breakable);
 }

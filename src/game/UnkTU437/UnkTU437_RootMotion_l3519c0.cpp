@@ -11,6 +11,7 @@
 #include "game/QueryCollisionTreeForTransformedShapeOverlaps.h"
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkHitRef_l64b884.h"
 #include "game/UnkTU1141.h"
 #include "game/UnkTU365.h"
 #include "game/UnkXformNode.h"
@@ -44,28 +45,9 @@ struct UnkMotionEntry_l3519c0 {
     f32 duration;  // 0x28
 };
 
-struct UnkHitObj_l3519c0 {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10();
-    s32 ref_count;
-};
-
-struct UnkHitRef_l3519c0 {
-    UnkHitObj_l3519c0* ptr;
-
-    UnkHitRef_l3519c0() : ptr(nullptr) {}
-    ~UnkHitRef_l3519c0() {
-        if (UnkHitObj_l3519c0* p = ptr) {
-            if (--p->ref_count == 0)
-                p->vf_0x10();
-        }
-    }
-};
-
 struct UnkCollisionHit_l3519c0 {
-    UnkHitRef_l3519c0 object;
-    UnkHitRef_l3519c0 field_0x8;
+    UnkHitRef_l64b884 object;
+    UnkHitRef_l64b884 field_0x8;
     s32 id;
     CVector3D point;
     CVector3D field_0x20;

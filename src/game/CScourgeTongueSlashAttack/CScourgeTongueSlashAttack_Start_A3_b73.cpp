@@ -13,6 +13,7 @@
 #include "game/CAbilityGhostAura.h"
 #include "game/CAnimationComponent.h"
 #include "game/UnkAttack.h"
+#include "game/UnkCoreXLink_A2_b73.h"
 #include "game/UnkManager_71726af468.h"
 #include "game/UnkScourgeAI_l69f728.h"
 #include "game_s2/UnkParams.h"
@@ -37,12 +38,6 @@ struct UnkScourgeOwner_A3_b73 {
     void* field_0x298;  // the navigation object
 };
 
-struct UnkScourgeTrackLink_A3_b73 {
-    u8 pad_0x0[0x8];
-    void* context;
-    void (*callback)();
-};
-
 struct UnkScourgeAttack_A3_b73 {
     u8 pad_0x0[0x8];
     UnkScourgeOwner_A3_b73* owner;
@@ -50,7 +45,7 @@ struct UnkScourgeAttack_A3_b73 {
     u32 field_0x30;
     u32 field_0x34;
     u8 pad_0x38[0x8];
-    UnkScourgeTrackLink_A3_b73 link;  // 0x40
+    UnkCoreXLink_A2_b73 link;  // 0x40
     UnkWeakRef handle;            // 0x58
     f32 field_0x60;
     f32 field_0x64;
@@ -63,7 +58,7 @@ void fn_710069b178(UnkScourgeAttack_A3_b73* self) {
     self->field_0x34 = 1;
     self->field_0x60 = -1.0f;
     if (self->owner->field_0x220) {
-        UnkScourgeTrackLink_A3_b73* link = &self->link;
+        UnkCoreXLink_A2_b73* link = &self->link;
         link->context = self;
         link->callback = fn_710069cd7c;
         UnkWeakTarget* track = self->owner->field_0x220;

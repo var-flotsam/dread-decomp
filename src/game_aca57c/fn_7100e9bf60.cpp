@@ -3,6 +3,7 @@
 // the record's position (100 units to either side, its height up) to fn_7100e796c4, first
 // initialising the record's part at 0xc once.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "base/math/CVector.h"
 #include "game/UnkMinimapManagerView.h"
 #include "game/UnkTU2565.h"
 #include "game/UnkTU2566.h"
@@ -19,14 +20,9 @@ struct UnkEntityArg {
     UnkEntityRef_e9bf60* entity;
 };
 
-struct UnkVec2_e9bf60 {
-    f32 x;
-    f32 y;
-};
-
 struct UnkBox_e9bf60 {
-    UnkVec2_e9bf60 min;
-    UnkVec2_e9bf60 max;
+    base::math::CVector2D min;
+    base::math::CVector2D max;
 };
 
 struct UnkRecordOwner {

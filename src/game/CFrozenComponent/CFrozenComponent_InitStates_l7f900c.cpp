@@ -2,6 +2,7 @@
 // the owner at +0x10 when it is a CCharClassFrozenComponent, then registers the four frozen states on the
 // state machine at +0x228 and binds their callbacks.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "base/StateMachine.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/CFrozenComponent.h"
@@ -25,19 +26,14 @@ void fn_71007fb688();
 
 struct UnkFrozenMachine_l7f900c;
 
-struct UnkFrozenDelegate_l7f900c {
-    void* object;
-    void (*function)();
-};
-
 struct UnkFrozenState_l7f900c {
     void** vtable;
     UnkFrozenMachine_l7f900c* machine;
     u32 id;
     u8 pad_0x14[0x30 - 0x14];
-    UnkFrozenDelegate_l7f900c field_0x30;
-    UnkFrozenDelegate_l7f900c field_0x40;
-    UnkFrozenDelegate_l7f900c field_0x50;
+    base::StateCallback field_0x30;
+    base::StateCallback field_0x40;
+    base::StateCallback field_0x50;
     u8 pad_0x60[0x70 - 0x60];
 };
 static_assert(sizeof(UnkFrozenState_l7f900c) == 0x70, "layout");

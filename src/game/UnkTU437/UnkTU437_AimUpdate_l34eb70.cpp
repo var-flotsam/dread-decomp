@@ -5,6 +5,7 @@
 #include "base/CountedRef.h"
 #include "base/UnkCountedArray.h"
 #include "base/UnkDestructors.h"
+#include "base/UnkUpdatedStateMachine.h"
 #include "base/global/CRntVector.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "game/CAnimationComponent.h"
@@ -14,34 +15,24 @@
 #include "reflected/CCharClassOverrideAnalogAimInvalidAnglesTrack.h"
 #include "types.h"
 
-struct UnkAimState_l34eb70 {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10(s32 previous);  // entered
-    virtual void vf_0x18(s32 next);      // left
-    virtual void vf_0x20(f32 dt);        // updated
-    u64 field_0x8;
-    u32 id;
-};
-
 
 struct UnkAimMachine_l34eb70 {
     virtual void vf_0x0();
     virtual void vf_0x8();
     virtual void vf_0x10();
     virtual void vf_0x18();
-    virtual void vf_0x20(UnkAimState_l34eb70* previous, UnkAimState_l34eb70* next);
-    virtual void vf_0x28(UnkAimState_l34eb70* current, UnkAimState_l34eb70* next);
+    virtual void vf_0x20(base::UnkUpdatedState* previous, base::UnkUpdatedState* next);
+    virtual void vf_0x28(base::UnkUpdatedState* current, base::UnkUpdatedState* next);
 
     u64 field_0x8;
-    UnkAimState_l34eb70* current;
-    UnkAimState_l34eb70* previous;
-    base::UnkCountedArray<UnkAimState_l34eb70*, 16> states;
+    base::UnkUpdatedState* current;
+    base::UnkUpdatedState* previous;
+    base::UnkCountedArray<base::UnkUpdatedState*, 16> states;
     u32 pending;
     bool busy;
 };
 
-static inline bool FindState_l34eb70(UnkAimMachine_l34eb70* self, u32 id, UnkAimState_l34eb70*& out) {
+static inline bool FindState_l34eb70(UnkAimMachine_l34eb70* self, u32 id, base::UnkUpdatedState*& out) {
     out = base::FindState(self->states, id);
     return out != nullptr;
 }
@@ -52,10 +43,10 @@ static inline void ApplyPending_l34eb70(UnkAimMachine_l34eb70* self) {
     u32 id = self->pending;
     if (id > 4)
         return;
-    UnkAimState_l34eb70* current = self->current;
+    base::UnkUpdatedState* current = self->current;
     if (!current || current->id != id) {
-        UnkAimState_l34eb70* found;
-        UnkAimState_l34eb70* next;
+        base::UnkUpdatedState* found;
+        base::UnkUpdatedState* next;
         u32 enter;
         if (FindState_l34eb70(self, id, found)) {
             next = found;
@@ -75,7 +66,7 @@ static inline void ApplyPending_l34eb70(UnkAimMachine_l34eb70* self) {
         self->current = found;
         if (enter) {
             // The entered slot is read from the stored pointer and called on `next` (the same object).
-            typedef void (*EnteredFn)(UnkAimState_l34eb70*, s32);
+            typedef void (*EnteredFn)(base::UnkUpdatedState*, s32);
             s32 previous_id = self->previous ? self->previous->id : 5;
             EnteredFn entered = (*reinterpret_cast<EnteredFn**>(found))[2];
             entered(next, previous_id);
@@ -91,7 +82,7 @@ static inline void Update_l34eb70(UnkAimMachine_l34eb70* self, f32 dt) {
     self->busy = true;
     ApplyPending_l34eb70(self);
     u32 i = 0;
-    while (UnkAimState_l34eb70* state = self->current) {
+    while (base::UnkUpdatedState* state = self->current) {
         state->vf_0x20(dt);
         if (self->pending == 5)
             break;

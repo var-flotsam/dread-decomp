@@ -33,7 +33,7 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CPositionalSoundComponent() override;
-    SoundListener sound_listener;  // 0x40
+    SoundListener field_0x40;  // 0x40
     s32 max_sounds;  // 0x48
     base::global::CFilePathStrId sSound1;  // 0x50
     base::global::CFilePathStrId sSound2;  // 0x58
@@ -44,25 +44,25 @@ public:
     f32 fLaunchEvery;  // 0x78
     f32 fVol;  // 0x7c
     f32 fPitch;  // 0x80
-    f32 launch_timer;  // 0x84
-    base::snd::SoundHandle loop_sound;  // 0x88
-    base::snd::SoundHandle single_sound;  // 0x98
+    f32 field_0x84;  // 0x84
+    base::snd::SoundHandle field_0x88;  // 0x88
+    base::snd::SoundHandle field_0x98;  // 0x98
     bool bLoop;  // 0xa8
     // Documented unknown (data/documented_unknowns.csv)
     bool field_0xa9;  // 0xa9
-    base::global::CStrId node_name;  // 0xb0
+    base::global::CStrId field_0xb0;  // 0xb0
     f32 fFadeInTime;  // 0xb8
     f32 fFadeOutTime;  // 0xbc
     f32 fHorizontalMult;  // 0xc0
     f32 fVerticalMult;  // 0xc4
-    WeakHandle* node_entity;  // 0xc8
+    WeakHandle* field_0xc8;  // 0xc8
     // Documented unknown (data/documented_unknowns.csv)
     u32 field_0xd0;  // 0xd0
 };
 static_assert(sizeof(CPositionalSoundComponent) == 0xd8, "CPositionalSoundComponent size");
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
-static_assert(offsetof(CPositionalSoundComponent, sound_listener) == 0x40, "CPositionalSoundComponent::sound_listener");
+static_assert(offsetof(CPositionalSoundComponent, field_0x40) == 0x40, "CPositionalSoundComponent::field_0x40");
 static_assert(offsetof(CPositionalSoundComponent, max_sounds) == 0x48, "CPositionalSoundComponent::max_sounds");
 static_assert(offsetof(CPositionalSoundComponent, sSound1) == 0x50, "CPositionalSoundComponent::sSound1");
 static_assert(offsetof(CPositionalSoundComponent, sSound2) == 0x58, "CPositionalSoundComponent::sSound2");
@@ -73,14 +73,14 @@ static_assert(offsetof(CPositionalSoundComponent, fMaxAtt) == 0x74, "CPositional
 static_assert(offsetof(CPositionalSoundComponent, fLaunchEvery) == 0x78, "CPositionalSoundComponent::fLaunchEvery");
 static_assert(offsetof(CPositionalSoundComponent, fVol) == 0x7c, "CPositionalSoundComponent::fVol");
 static_assert(offsetof(CPositionalSoundComponent, fPitch) == 0x80, "CPositionalSoundComponent::fPitch");
-static_assert(offsetof(CPositionalSoundComponent, launch_timer) == 0x84, "CPositionalSoundComponent::launch_timer");
-static_assert(offsetof(CPositionalSoundComponent, loop_sound) == 0x88, "CPositionalSoundComponent::loop_sound");
-static_assert(offsetof(CPositionalSoundComponent, single_sound) == 0x98, "CPositionalSoundComponent::single_sound");
+static_assert(offsetof(CPositionalSoundComponent, field_0x84) == 0x84, "CPositionalSoundComponent::field_0x84");
+static_assert(offsetof(CPositionalSoundComponent, field_0x88) == 0x88, "CPositionalSoundComponent::field_0x88");
+static_assert(offsetof(CPositionalSoundComponent, field_0x98) == 0x98, "CPositionalSoundComponent::field_0x98");
 static_assert(offsetof(CPositionalSoundComponent, bLoop) == 0xa8, "CPositionalSoundComponent::bLoop");
-static_assert(offsetof(CPositionalSoundComponent, node_name) == 0xb0, "CPositionalSoundComponent::node_name");
+static_assert(offsetof(CPositionalSoundComponent, field_0xb0) == 0xb0, "CPositionalSoundComponent::field_0xb0");
 static_assert(offsetof(CPositionalSoundComponent, fFadeInTime) == 0xb8, "CPositionalSoundComponent::fFadeInTime");
 static_assert(offsetof(CPositionalSoundComponent, fFadeOutTime) == 0xbc, "CPositionalSoundComponent::fFadeOutTime");
 static_assert(offsetof(CPositionalSoundComponent, fHorizontalMult) == 0xc0, "CPositionalSoundComponent::fHorizontalMult");
 static_assert(offsetof(CPositionalSoundComponent, fVerticalMult) == 0xc4, "CPositionalSoundComponent::fVerticalMult");
-static_assert(offsetof(CPositionalSoundComponent, node_entity) == 0xc8, "CPositionalSoundComponent::node_entity");
+static_assert(offsetof(CPositionalSoundComponent, field_0xc8) == 0xc8, "CPositionalSoundComponent::field_0xc8");
 #pragma GCC diagnostic pop

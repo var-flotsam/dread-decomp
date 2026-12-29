@@ -3,6 +3,7 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "game/GUI/CLabel.h"
+#include "game/GUI/UnkPopUpService_b5fde0.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkGuiDisplayObject.h"
 #include "game/UnkTU2747.h"
@@ -13,24 +14,6 @@ struct UnkGuiFocusUser238;
 
 void fn_7100b619b4(UnkGuiFocusUser238* self);
 char* fn_7100b61670(char* p0);
-
-struct UnkModeHolder_lb61748 {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10();
-    virtual void vf_0x18();
-    virtual void vf_0x20();
-    virtual void vf_0x28();
-    virtual void vf_0x30();
-    virtual void vf_0x38();
-    virtual void vf_0x40();
-    virtual void vf_0x48();
-    virtual void vf_0x50();
-    virtual void vf_0x58();
-    virtual void vf_0x60();
-    virtual bool vf_0x68();  // whether it is set up
-    virtual void vf_0x70();  // sets it up
-};
 
 struct UnkPopUpGeneric_lb61748 {
     void** vtable;
@@ -61,10 +44,10 @@ bool fn_7100b61748(UnkPopUpGeneric_lb61748* self, UnkWeakTarget* focus, const ba
         return false;
     self->shown = true;
 
-    UnkModeHolder_lb61748* holder = static_cast<UnkModeHolder_lb61748*>(g_unk_7101d47310->field_0x498);
-    if (!holder->vf_0x68()) {
+    UnkPopUpService_b5fde0* holder = static_cast<UnkPopUpService_b5fde0*>(g_unk_7101d47310->field_0x498);
+    if (!holder->vf_0x68()) {  // whether it is set up
         self->field_0x230 = true;
-        holder->vf_0x70();
+        holder->vf_0x70();  // sets it up
     }
     UnkGuiDisplayObject* object = reinterpret_cast<UnkGuiDisplayObject*>(self);
     fn_71011cdc30(object, true);

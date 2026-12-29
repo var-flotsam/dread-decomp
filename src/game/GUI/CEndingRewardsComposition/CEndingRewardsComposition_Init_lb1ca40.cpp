@@ -13,6 +13,7 @@
 #include "base/reflection/UnkReflValue.h"
 #include "game/CBlackboard.h"
 #include "game/GUI/CDisplayObjectContainer.h"
+#include "game/GUI/UnkListLink_l200790.h"
 #include "game/UnkGameBlackboard.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkGameManagerIdTable.h"
@@ -57,14 +58,9 @@ struct UnkGalleryButton_lb1ca40 {
     }
 };
 
-struct UnkChildNode_lb1ca40 {
-    UnkGuiDisplayObject* item;
-    UnkChildNode_lb1ca40* next;
-};
-
 struct UnkGallery_lb1ca40 {
     u8 pad_0x0[0x1d0];
-    UnkChildNode_lb1ca40* children;  // 0x1d0
+    UnkListLink_l200790* children;  // 0x1d0
 };
 
 // A button of the gallery and whether its memory is hidden.
@@ -176,7 +172,7 @@ void CEndingRewardsComposition_InitGalleryFromProfileRewards(UnkEndingRewards_lb
     s32 shown = 0;
     if (gallery) {
         bool* hidden = self->hidden.data;
-        for (UnkChildNode_lb1ca40* node = reinterpret_cast<UnkGallery_lb1ca40*>(gallery)->children; node;
+        for (UnkListLink_l200790* node = reinterpret_cast<UnkGallery_lb1ca40*>(gallery)->children; node;
              node = node->next, ++hidden) {
             UnkGuiDisplayObject* object = node->item;
             if (!object || !IfContainer(object))

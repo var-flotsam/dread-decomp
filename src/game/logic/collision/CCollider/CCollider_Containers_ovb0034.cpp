@@ -10,16 +10,12 @@
 #include "base/global/CRntVector.h"
 #include "game/UnkPtrArray_ovb0034.h"
 #include "game/UnkPtrArrays_ovb0034.h"
+#include "game/UnkPtrListNode.h"
 #include "game/logic/collision/CBroadphaseObject.h"
 #include "game/logic/collision/CCollider.h"
 #include "types.h"
 
 struct UnkColliderDtor;
-
-struct UnkColliderListNode_ovb0034 {
-    void* value;
-    UnkColliderListNode_ovb0034* next;
-};
 
 struct UnkColliderReleasable_ovb0034 {
     virtual void vf_0x0();
@@ -32,8 +28,8 @@ struct UnkCollider_ovb0034 {
     u8 pad_0x8[0x128 - 0x8];
     void** list_vtable;                       // 0x128
     u32 count;                                // 0x130
-    UnkColliderListNode_ovb0034* head;        // 0x138
-    UnkColliderListNode_ovb0034* tail;        // 0x140
+    UnkPtrListNode* head;                     // 0x138
+    UnkPtrListNode* tail;                     // 0x140
     base::IAllocator* allocator;            // 0x148
     u8 pad_0x150[0x8];
     UnkColliderReleasable_ovb0034* field_0x158;
@@ -59,8 +55,8 @@ void CCollider_DestroyAndDelete(UnkCollider_ovb0034* self) {
     }
     self->field_0x164 = 0;
     self->list_vtable = reinterpret_cast<void**>(g_unk_7101aa8660 + 0x10);
-    for (UnkColliderListNode_ovb0034* n = self->head; n;) {
-        UnkColliderListNode_ovb0034* next = n->next;
+    for (UnkPtrListNode* n = self->head; n;) {
+        UnkPtrListNode* next = n->next;
         self->allocator->Free(n);
         n = next;
     }

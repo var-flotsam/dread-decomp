@@ -10,6 +10,8 @@
 #include "base/global/CStrId.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "game/CPickableComponent.h"
+#include "game/UnkHandleRef_ea584.h"
+#include "game/UnkHandleSlot_ea584.h"
 #include "game/UnkTU432.h"
 #include "game_s2/WeakHandle.h"
 #include "types.h"
@@ -35,37 +37,7 @@ static inline const char* IdText(UnkSpawnActor_l11b64c* actor) {
     return text ? text : g_empty_text;
 }
 
-// A counted reference to a weak handle, held while it is appended.
-struct UnkHandleRef_l11b64c {
-    WeakHandle* handle;
-
-    explicit UnkHandleRef_l11b64c(WeakHandle* p) : handle(p) {
-        if (handle)
-            ++handle->ref_count;
-    }
-    ~UnkHandleRef_l11b64c() {
-        if (handle && --handle->ref_count == 0)
-            handle->vf_0x10();
-    }
-};
-
-// A slot of the targets: a counted reference to a weak handle.
-struct UnkHandleSlot_l11b64c {
-    WeakHandle* handle;
-
-    void Assign(WeakHandle* p) {
-        if (p) {
-            ++p->ref_count;
-            if (WeakHandle* old = handle) {
-                if (--old->ref_count == 0)
-                    old->vf_0x10();
-            }
-            handle = p;
-        }
-    }
-};
-
-static inline void Append(CRntVector<WeakHandle*>& list, const UnkHandleRef_l11b64c& value) {
+static inline void Append(CRntVector<WeakHandle*>& list, const UnkHandleRef_ea584& value) {
     u32 n = list.count;
     u32 new_capacity = list.capacity;
     if (new_capacity <= n && list.step != 0)
@@ -75,7 +47,7 @@ static inline void Append(CRntVector<WeakHandle*>& list, const UnkHandleRef_l11b
         for (;;) {
         }
     fn_710031da18(reinterpret_cast<UnkSlotArray<UnkTag_710031da18>*>(&list), new_capacity);
-    UnkHandleSlot_l11b64c* slot = new (&list.data[list.count]) UnkHandleSlot_l11b64c();
+    UnkHandleSlot_ea584* slot = new (&list.data[list.count]) UnkHandleSlot_ea584();
     slot->Assign(value.handle);
     ++list.count;
 }
@@ -123,7 +95,7 @@ struct UnkSwifterSpawnGroup_ovb0114;
 void fn_710111b64c(UnkSwifterSpawnGroup_ovb0114* group, const char* name, UnkWeakTarget* spawned) {
     auto* self = reinterpret_cast<UnkSpawnGroupSpawned_l11b64c*>(group);
     {
-        UnkHandleRef_l11b64c handle(GetWeakHandle(spawned));
+        UnkHandleRef_ea584 handle(GetWeakHandle(spawned));
         Append(self->targets, handle);
     }
     ++self->target_count;

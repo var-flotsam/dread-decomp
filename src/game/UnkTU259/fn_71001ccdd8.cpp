@@ -5,6 +5,7 @@
 #include "base/UnkParallelFind.h"
 #include "base/global/CStrId.h"
 #include "engine/UnkGfxPairEntry.h"
+#include "game/UnkGfx258_b0247.h"
 #include "game/UnkTU182.h"
 #include "types.h"
 
@@ -16,18 +17,12 @@ struct UnkShadowMap_l1ccdd8 {
     void* texture;  // 0xa8
 };
 
-struct UnkTextureMap_l1ccdd8 {
-    UnkGfxPairEntry* values;
-    base::global::CStrId* keys;
-    u32 count;
-};
-
 struct UnkGfx_l1ccdd8 {
     u8 pad_0x0[0xd8];
     UnkShadowMap_l1ccdd8* maps[4];  // 0xd8
     u32 map_count;                  // 0xf8
     u8 pad_0xfc[0x3183628 - 0xfc];
-    UnkTextureMap_l1ccdd8 textures;  // 0x3183628
+    UnkTextureMap_b0247 textures;  // 0x3183628
 };
 static_assert(__builtin_offsetof(UnkGfx_l1ccdd8, textures) == 0x3183628, "");
 

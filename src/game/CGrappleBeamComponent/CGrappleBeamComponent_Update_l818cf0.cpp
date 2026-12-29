@@ -4,6 +4,7 @@
 #include <math.h>
 
 #include "base/UnkCountedArray.h"
+#include "base/UnkUpdatedStateMachine.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/CGrappleBeamComponent.h"
@@ -19,35 +20,25 @@ struct UnkGrappleBeamPos_ovb0047;
 struct UnkGrappleBeam_l8194e8;
 void fn_71008194e8(UnkGrappleBeam_l8194e8* self);
 
-struct UnkGrappleState_l818cf0 {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10(s32 previous);  // entered
-    virtual void vf_0x18(s32 next);      // left
-    virtual void vf_0x20(f32 dt);        // updated
-    u64 field_0x8;
-    u32 id;  // 0x10
-};
-
 // The beam's state machine: states 0 to 4, 5 for none.
 struct UnkGrappleMachine_l818cf0 {
     virtual void vf_0x0();
     virtual void vf_0x8();
     virtual void vf_0x10();
     virtual void vf_0x18();
-    virtual void vf_0x20(UnkGrappleState_l818cf0* previous, UnkGrappleState_l818cf0* next);
-    virtual void vf_0x28(UnkGrappleState_l818cf0* current, UnkGrappleState_l818cf0* next);
+    virtual void vf_0x20(base::UnkUpdatedState* previous, base::UnkUpdatedState* next);
+    virtual void vf_0x28(base::UnkUpdatedState* current, base::UnkUpdatedState* next);
 
     u64 field_0x8;
-    UnkGrappleState_l818cf0* current;   // 0x10
-    UnkGrappleState_l818cf0* previous;  // 0x18
-    base::UnkCountedArray<UnkGrappleState_l818cf0*, 16> states;  // 0x20
+    base::UnkUpdatedState* current;   // 0x10
+    base::UnkUpdatedState* previous;  // 0x18
+    base::UnkCountedArray<base::UnkUpdatedState*, 16> states;  // 0x20
     u32 pending;  // 0xa4
     bool busy;    // 0xa8
 };
 static_assert(__builtin_offsetof(UnkGrappleMachine_l818cf0, pending) == 0xa4, "layout");
 
-static inline bool FindState_l818cf0(UnkGrappleMachine_l818cf0* self, u32 id, UnkGrappleState_l818cf0*& out) {
+static inline bool FindState_l818cf0(UnkGrappleMachine_l818cf0* self, u32 id, base::UnkUpdatedState*& out) {
     out = base::FindState(self->states, id);
     return out != nullptr;
 }
@@ -55,10 +46,10 @@ static inline bool FindState_l818cf0(UnkGrappleMachine_l818cf0* self, u32 id, Un
 // Moves to state `id` (none for id 0), then clears the request.
 // CLEANUP(steering): goto: one exit for the unknown id and the transition, as the original branches
 static inline void SwitchState_l818cf0(UnkGrappleMachine_l818cf0* self, u32 id) {
-    UnkGrappleState_l818cf0* current = self->current;
+    base::UnkUpdatedState* current = self->current;
     if (!current || current->id != id) {
-        UnkGrappleState_l818cf0* found;
-        UnkGrappleState_l818cf0* next;
+        base::UnkUpdatedState* found;
+        base::UnkUpdatedState* next;
         u32 enter;
         if (FindState_l818cf0(self, id, found)) {
             next = found;
@@ -78,7 +69,7 @@ static inline void SwitchState_l818cf0(UnkGrappleMachine_l818cf0* self, u32 id) 
         self->current = found;
         if (enter) {
             // The entered slot is read from the stored pointer and called on `next` (the same object).
-            typedef void (*EnteredFn)(UnkGrappleState_l818cf0*, s32);
+            typedef void (*EnteredFn)(base::UnkUpdatedState*, s32);
             s32 previous_id = self->previous ? self->previous->id : 5;
             EnteredFn entered = (*reinterpret_cast<EnteredFn**>(found))[2];
             entered(next, previous_id);
@@ -107,7 +98,7 @@ static inline void Update_l818cf0(UnkGrappleMachine_l818cf0* self, f32 dt) {
     self->busy = true;
     ApplyPending_l818cf0(self);
     u32 i = 0;
-    while (UnkGrappleState_l818cf0* state = self->current) {
+    while (base::UnkUpdatedState* state = self->current) {
         state->vf_0x20(dt);
         if (self->pending == 5)
             break;

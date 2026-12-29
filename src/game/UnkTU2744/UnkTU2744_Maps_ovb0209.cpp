@@ -13,7 +13,6 @@
 #include "base/UnkCloneRecords.h"
 #include "base/UnkDestructors.h"
 #include "base/UnkRegistry.h"
-#include "base/UnkStrIdPathPair.h"
 #include "base/global/CRntVector.h"
 #include "base/animation/CAnimationResource.h"
 #include "base/file/CThreadSafeDevice.h"
@@ -40,6 +39,7 @@
 #include "game_s2/WeakHandle.h"
 #include "types.h"
 #include "game/UnkIdHashData_b0209.h"
+#include "game/UnkPathPairTemp_b45a1.h"
 
 using base::global::CFilePathStrId;
 using base::global::CRntString;
@@ -179,11 +179,6 @@ UnkGuiTextNode_b0209* fn_71011b8344(UnkGuiTextMap_b0209* self, const CStrId* key
 // ---- fn_71011b8d10 and fn_71011b9968: a name, looked up in the registry (g_unk_7101d4b5a0, created on first
 // use), handed to the loader of its file kind when found ----
 
-struct UnkKeyTemp_b0209 {
-    void* id;
-    void* path;
-    ~UnkKeyTemp_b0209() { fn_710008d8e8(reinterpret_cast<UnkStrIdPathPair*>(this)); }
-};
 struct UnkTextTemp_b0209 {
     u64 words[41];
     ~UnkTextTemp_b0209() {
@@ -214,12 +209,12 @@ static inline UnkRegistry_0x70* Registry() {
     UnkRegistry_0x70* reg = Registry();                                                                         \
     bool found;                                                                                                 \
     {                                                                                                           \
-        UnkKeyTemp_b0209 key;                                                                                   \
+        UnkPathPairTemp_b45a1 key;                                                                              \
         fn_710008d4c0(reinterpret_cast<UnkStrPair_0x10*>(&key), reinterpret_cast<const UnkEntry_0x30*>(&text)); \
         found = fn_7100087850(reg, reinterpret_cast<const UnkStrPair_0x10*>(&key));                             \
     }                                                                                                           \
     if (found) {                                                                                                \
-        UnkKeyTemp_b0209 key;                                                                                   \
+        UnkPathPairTemp_b45a1 key;                                                                              \
         fn_710008d4c0(reinterpret_cast<UnkStrPair_0x10*>(&key), reinterpret_cast<const UnkEntry_0x30*>(&text)); \
         USE_FN(reinterpret_cast<UnkGuiRoot*>(self), reinterpret_cast<const UnkStrPair_0x10*>(&key));            \
     }

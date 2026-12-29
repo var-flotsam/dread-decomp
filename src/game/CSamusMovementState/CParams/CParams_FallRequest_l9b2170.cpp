@@ -12,26 +12,23 @@
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkGameManagerIdTable.h"
+#include "game/UnkGroundRequestBase_l99db00.h"
 #include "game/UnkSamusGroundState.h"
 #include "game/UnkTU1455.h"
 #include "game/UnkTU1501.h"
 #include "game/UnkTU1730.h"
 #include "game/UnkTU2553.h"
+#include "game/UnkTrackRecord_ovb0082.h"
 #include "types.h"
 
 struct UnkPlayer;
-
-struct UnkMoveRequestBase_l9b2170 {
-    void* vtable;
-    UnkMoveRequestBase_l9b2170() { vtable = g_unk_7101a22cb8 + 2; }
-};
 
 struct UnkMoveSpeed_l9b2170 {
     f32 x;
     f32 y;
 };
 
-struct UnkMoveRequest_l9b2170 : UnkMoveRequestBase_l9b2170 {
+struct UnkMoveRequest_l9b2170 : UnkGroundRequestBase_l99db00 {
     ActionInsertRequest params;  // 0x8
     u32 mode;                    // 0x38
     UnkMoveSpeed_l9b2170 speed;  // 0x3c
@@ -46,13 +43,6 @@ struct UnkMoveRequest_l9b2170 : UnkMoveRequestBase_l9b2170 {
     }
 };
 static_assert(__builtin_offsetof(UnkMoveRequest_l9b2170, mode) == 0x38, "layout");
-
-struct UnkMoveTrack_l9b2170 {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10();
-    virtual void vf_0x18(ActionInsertRequest* params);
-};
 
 // The movement's members this function reads.
 struct UnkMoveView_l9b2170 {
@@ -91,7 +81,7 @@ void fn_71009b2170(UnkSamusGroundState* self, const u32* flags) {
     if (animation)
         fn_710117b08c(animation, &query);
     if (animation && query.result) {
-        reinterpret_cast<UnkMoveTrack_l9b2170*>(query.result)->vf_0x18(&request.params);
+        reinterpret_cast<UnkTrackRecord_ovb0082*>(query.result)->vf_0x18(&request.params);
     } else {
         f32 speed = reinterpret_cast<UnkMoveView_l9b2170*>(self->movement)->field_0x7c;
         UnkAbility* booster = fn_7100df5928(reinterpret_cast<UnkPlayer*>(g_unk_7101d47310));

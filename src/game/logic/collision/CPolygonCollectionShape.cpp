@@ -14,6 +14,7 @@
 #include "base/math/UnkSegment2D.h"
 #include "base/spatial/CPolygonCollection2D.h"
 #include "base/spatial/UnkPolygon2D.h"
+#include "game/UnkCircle2D.h"
 #include "game/UnkLocalQuery.h"
 #include "game/UnkQueryBox.h"
 #include "game/UnkTU109.h"
@@ -82,12 +83,6 @@ static_assert(__builtin_offsetof(UnkShape10, nodes) == 0xf0, "UnkShape10 layout"
 struct UnkBox2D {
     f32 min_x, min_y;
     f32 max_x, max_y;
-};
-
-// A circle (type 2).
-struct UnkCircle2D {
-    f32 x, y;
-    f32 radius;
 };
 
 // A type-8 shape: a position, a half length along y and a radius.

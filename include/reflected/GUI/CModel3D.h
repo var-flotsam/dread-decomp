@@ -32,65 +32,65 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CModel3D() override;
-    bool entity_stale = true;  // 0x189
+    bool field_0x189 = true;  // 0x189
     f32 AutorotateVelocity;  // 0x18c
     f32 DefaultCenterToFloorDist;  // 0x190
     bool ApplyScaleToEntities;  // 0x194
-    u32 pending_entity = 3;  // 0x198
+    u32 field_0x198 = 3;  // 0x198
     base::global::CStrId EntityDefCharClass;  // 0x1a0
     // Documented unknown (data/documented_unknowns.csv)
     bool field_0x1a8 = true;  // 0x1a8
     base::global::CRntString InlineDefModelPath;  // 0x1b0
     base::global::CRntString InlineDefAnimPath;  // 0x1e0
-    bool inline_def_set = false;  // 0x210
-    CCharClass* custom_char_class = nullptr;  // 0x218
+    bool field_0x210 = false;  // 0x210
+    CCharClass* field_0x218 = nullptr;  // 0x218
     f32 DistanceInterpSpeed;  // 0x220
-    f32 model_distance;  // 0x224
+    f32 field_0x224;  // 0x224
     f32 CurrentModelDistance;  // 0x228
     f32 MinModelDistance;  // 0x22c
     f32 MaxModelDistance;  // 0x230
     f32 HeightInterpSpeed;  // 0x234
     f32 RotationInterpSpeed;  // 0x238
-    f32 model_rotation;  // 0x23c
+    f32 field_0x23c;  // 0x23c
     f32 PosOffsetX;  // 0x240
     f32 PosOffsetY;  // 0x244
     f32 PosOffsetZ;  // 0x248
-    base::math::CVector3D entity_offset;  // 0x24c
-    bool snap_entity;  // 0x258
-    CEntity* entity = nullptr;  // 0x260
+    base::math::CVector3D field_0x24c;  // 0x24c
+    bool field_0x258;  // 0x258
+    CEntity* field_0x260 = nullptr;  // 0x260
     base::global::CStrId idle_action;  // 0x268
-    f32 idle_action_delay = -1.0f;  // 0x270
-    f32 idle_action_time = -1.0f;  // 0x274
+    f32 field_0x270 = -1.0f;  // 0x270
+    f32 field_0x274 = -1.0f;  // 0x274
 };
 }  // namespace GUI
 static_assert(sizeof(GUI::CModel3D) == 0x278, "GUI::CModel3D size");
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
-static_assert(offsetof(GUI::CModel3D, entity_stale) == 0x189, "GUI::CModel3D::entity_stale");
+static_assert(offsetof(GUI::CModel3D, field_0x189) == 0x189, "GUI::CModel3D::field_0x189");
 static_assert(offsetof(GUI::CModel3D, AutorotateVelocity) == 0x18c, "GUI::CModel3D::AutorotateVelocity");
 static_assert(offsetof(GUI::CModel3D, DefaultCenterToFloorDist) == 0x190, "GUI::CModel3D::DefaultCenterToFloorDist");
 static_assert(offsetof(GUI::CModel3D, ApplyScaleToEntities) == 0x194, "GUI::CModel3D::ApplyScaleToEntities");
-static_assert(offsetof(GUI::CModel3D, pending_entity) == 0x198, "GUI::CModel3D::pending_entity");
+static_assert(offsetof(GUI::CModel3D, field_0x198) == 0x198, "GUI::CModel3D::field_0x198");
 static_assert(offsetof(GUI::CModel3D, EntityDefCharClass) == 0x1a0, "GUI::CModel3D::EntityDefCharClass");
 static_assert(offsetof(GUI::CModel3D, InlineDefModelPath) == 0x1b0, "GUI::CModel3D::InlineDefModelPath");
 static_assert(offsetof(GUI::CModel3D, InlineDefAnimPath) == 0x1e0, "GUI::CModel3D::InlineDefAnimPath");
-static_assert(offsetof(GUI::CModel3D, inline_def_set) == 0x210, "GUI::CModel3D::inline_def_set");
-static_assert(offsetof(GUI::CModel3D, custom_char_class) == 0x218, "GUI::CModel3D::custom_char_class");
+static_assert(offsetof(GUI::CModel3D, field_0x210) == 0x210, "GUI::CModel3D::field_0x210");
+static_assert(offsetof(GUI::CModel3D, field_0x218) == 0x218, "GUI::CModel3D::field_0x218");
 static_assert(offsetof(GUI::CModel3D, DistanceInterpSpeed) == 0x220, "GUI::CModel3D::DistanceInterpSpeed");
-static_assert(offsetof(GUI::CModel3D, model_distance) == 0x224, "GUI::CModel3D::model_distance");
+static_assert(offsetof(GUI::CModel3D, field_0x224) == 0x224, "GUI::CModel3D::field_0x224");
 static_assert(offsetof(GUI::CModel3D, CurrentModelDistance) == 0x228, "GUI::CModel3D::CurrentModelDistance");
 static_assert(offsetof(GUI::CModel3D, MinModelDistance) == 0x22c, "GUI::CModel3D::MinModelDistance");
 static_assert(offsetof(GUI::CModel3D, MaxModelDistance) == 0x230, "GUI::CModel3D::MaxModelDistance");
 static_assert(offsetof(GUI::CModel3D, HeightInterpSpeed) == 0x234, "GUI::CModel3D::HeightInterpSpeed");
 static_assert(offsetof(GUI::CModel3D, RotationInterpSpeed) == 0x238, "GUI::CModel3D::RotationInterpSpeed");
-static_assert(offsetof(GUI::CModel3D, model_rotation) == 0x23c, "GUI::CModel3D::model_rotation");
+static_assert(offsetof(GUI::CModel3D, field_0x23c) == 0x23c, "GUI::CModel3D::field_0x23c");
 static_assert(offsetof(GUI::CModel3D, PosOffsetX) == 0x240, "GUI::CModel3D::PosOffsetX");
 static_assert(offsetof(GUI::CModel3D, PosOffsetY) == 0x244, "GUI::CModel3D::PosOffsetY");
 static_assert(offsetof(GUI::CModel3D, PosOffsetZ) == 0x248, "GUI::CModel3D::PosOffsetZ");
-static_assert(offsetof(GUI::CModel3D, entity_offset) == 0x24c, "GUI::CModel3D::entity_offset");
-static_assert(offsetof(GUI::CModel3D, snap_entity) == 0x258, "GUI::CModel3D::snap_entity");
-static_assert(offsetof(GUI::CModel3D, entity) == 0x260, "GUI::CModel3D::entity");
+static_assert(offsetof(GUI::CModel3D, field_0x24c) == 0x24c, "GUI::CModel3D::field_0x24c");
+static_assert(offsetof(GUI::CModel3D, field_0x258) == 0x258, "GUI::CModel3D::field_0x258");
+static_assert(offsetof(GUI::CModel3D, field_0x260) == 0x260, "GUI::CModel3D::field_0x260");
 static_assert(offsetof(GUI::CModel3D, idle_action) == 0x268, "GUI::CModel3D::idle_action");
-static_assert(offsetof(GUI::CModel3D, idle_action_delay) == 0x270, "GUI::CModel3D::idle_action_delay");
-static_assert(offsetof(GUI::CModel3D, idle_action_time) == 0x274, "GUI::CModel3D::idle_action_time");
+static_assert(offsetof(GUI::CModel3D, field_0x270) == 0x270, "GUI::CModel3D::field_0x270");
+static_assert(offsetof(GUI::CModel3D, field_0x274) == 0x274, "GUI::CModel3D::field_0x274");
 #pragma GCC diagnostic pop

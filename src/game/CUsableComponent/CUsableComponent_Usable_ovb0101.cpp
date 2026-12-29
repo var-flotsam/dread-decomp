@@ -23,6 +23,7 @@
 #include "game/UnkTU2523.h"
 #include "game/UnkTU2553.h"
 #include "game/UnkTUProperty.h"
+#include "game/UnkUsableValue_b48.h"
 #include "game_s2/WeakHandle.h"
 #include "types.h"
 #include "game/UnkTypedValue.h"
@@ -46,11 +47,6 @@ static inline void SetSectionBool(CBlackboard* blackboard, const CStrId& section
     }
 }
 
-struct UnkUsableValue_b0101 {
-    UnkPropertyName name;
-    u64 field_0x8;
-};
-
 struct UnkUsable_b0101 {
     void** vtable;
     u8 pad_0x8[0xf0];
@@ -59,9 +55,9 @@ struct UnkUsable_b0101 {
     bool field_0xfa;
     bool field_0xfb;
     u8 pad_0xfc[0x3d4];
-    UnkUsableValue_b0101* values;  // 0x4d0
-    u64* keys;                     // 0x4d8
-    u32 count;                     // 0x4e0
+    UnkUsableValue_b48* values;  // 0x4d0
+    u64* keys;                   // 0x4d8
+    u32 count;                   // 0x4e0
 
     // The blackboard section the usable's flags are stored in.
     CStrId SectionId() { return reinterpret_cast<CStrId (*)(UnkUsable_b0101*)>(vtable[0x2d8 / 8])(this); }
@@ -85,7 +81,7 @@ static inline void StoreTrue(UnkUsable_b0101* self, u8* property) {
                     break;
             }
         }
-        UnkUsableValue_b0101* values = self->values;
+        UnkUsableValue_b48* values = self->values;
         value = true;
         SetSectionBool(blackboard, section_id, &values[index].name, &value);
     }
@@ -118,7 +114,7 @@ void fn_7100a9f7f0(UnkUsable_b0101* self) {
                     break;
             }
         }
-        UnkUsableValue_b0101* values = self->values;
+        UnkUsableValue_b48* values = self->values;
         value = self->field_0xfa ? !self->field_0xfb : true;
         SetSectionBool(blackboard, section_id, &values[index].name, &value);
     }

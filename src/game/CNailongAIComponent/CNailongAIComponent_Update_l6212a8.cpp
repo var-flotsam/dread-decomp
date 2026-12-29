@@ -13,6 +13,7 @@
 #include "game/PropertyBag.h"
 #include "game/UnkActor.h"
 #include "game/UnkBehaviorTree.h"
+#include "game/UnkQueryRef_l696088.h"
 #include "game/UnkTU2702.h"
 #include "game/UnkTU394.h"
 #include "game_s2/WeakHandle.h"
@@ -43,19 +44,8 @@ struct UnkAttackNodeList_l6212a8 : base::UnkVtableList<void> {
     }
 };
 
-// A counted reference released on destruction.
-struct UnkAttackRef_l6212a8 {
-    UnkRefObject* p;
-    ~UnkAttackRef_l6212a8() {
-        if (p) {
-            if (--p->ref_count == 0)
-                p->vf_0x10();
-        }
-    }
-};
-
 struct UnkAttackQuery_l6212a8 {
-    UnkAttackRef_l6212a8 ref;
+    UnkQueryRef_l696088 ref;
     f32 distance;    // 0x8
     f32 distance2;   // 0xc
     u8 pad_0x10[0x18];

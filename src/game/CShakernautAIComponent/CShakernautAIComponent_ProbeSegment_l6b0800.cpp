@@ -1,12 +1,13 @@
 // CShakernautAIComponent: tests a segment from a point's plane projection along a stored 2D direction,
 // 4000 units long, against the collision tree with mask 0x20.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
-#include "base/RefCounted.h"
 #include "base/math/CVector.h"
 #include "base/math/CVectorOps.h"
 #include "base/math/Vector3.h"
 #include "base/reflection/UnkReflCast.h"
+#include "game/UnkBallHitRef_l5cf2e8.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkHitVec_l64b884.h"
 #include "game/UnkShakernautAI_l6a6eac.h"
 #include "game/UnkTU2510.h"
 #include "game/UnkTU365.h"
@@ -16,33 +17,14 @@ using base::math::CVector2D;
 using base::math::CVector3D;
 using base::math::Vector3;
 
-// A reference to a counted object, released when the count drops to zero.
-struct UnkProbeRef_l6b0800 {
-    base::RefCounted* ptr;
-
-    UnkProbeRef_l6b0800() : ptr(nullptr) {}
-    ~UnkProbeRef_l6b0800() {
-        if (base::RefCounted* p = ptr) {
-            if (--p->ref_count == 0)
-                p->Delete();
-        }
-    }
-};
-
-struct UnkProbeVec_l6b0800 {
-    f32 x, y, z;
-
-    UnkProbeVec_l6b0800(f32 x_, f32 y_, f32 z_) : x(x_), y(y_), z(z_) {}
-};
-
 // A collision hit (0x48 bytes).
 struct UnkProbeHit_l6b0800 {
-    UnkProbeRef_l6b0800 object;
-    UnkProbeRef_l6b0800 field_0x8;
+    UnkBallHitRef_l5cf2e8 object;
+    UnkBallHitRef_l5cf2e8 field_0x8;
     s32 id;
-    UnkProbeVec_l6b0800 point;
-    UnkProbeVec_l6b0800 field_0x20;
-    UnkProbeVec_l6b0800 normal;
+    UnkHitVec_l64b884 point;
+    UnkHitVec_l64b884 field_0x20;
+    UnkHitVec_l64b884 normal;
     u32 field_0x38;
     u32 flags;
     u32 field_0x40;

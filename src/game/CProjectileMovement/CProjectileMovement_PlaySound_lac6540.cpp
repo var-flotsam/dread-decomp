@@ -5,17 +5,13 @@
 #include "game/CAudioComponent.h"
 #include "game/UnkAudioGroupMasks.h"
 #include "game/UnkTU0.h"
+#include "game/UnkVec3Result.h"
 #include "game/UnkVec3fOps.h"
 #include "game/UnkXformNode.h"
 #include "game/sound/CSoundManager.h"
 #include "types.h"
 
-// A point, copied member by member.
-struct UnkSoundPoint_lac6540 {
-    f32 x, y, z;
-    UnkSoundPoint_lac6540(f32 x_, f32 y_, f32 z_) : x(x_), y(y_), z(z_) {}
-    UnkSoundPoint_lac6540(const UnkSoundPoint_lac6540& o) : x(o.x), y(o.y), z(o.z) {}
-};
+struct UnkSoundPoint_lac6540;
 
 struct UnkProjectileOwner_lac6540 {
     u8 pad_0x0[0x44];
@@ -27,7 +23,7 @@ struct UnkProjectileOwner_lac6540 {
     u8 pad_0x68[0x2b8 - 0x68];
     UnkAudioComponent_ovb0015* audio;  // 0x2b8
 
-    UnkSoundPoint_lac6540 Position() const { return UnkSoundPoint_lac6540(x, y, z); }
+    UnkVec3Result Position() const { return UnkVec3Result(x, y, z); }
 };
 
 struct UnkProjectileSound_lac6540 {
@@ -44,7 +40,7 @@ struct UnkProjectileSound_lac6540 {
 static_assert(__builtin_offsetof(UnkProjectileSound_lac6540, record) == 0x580, "record");
 
 // Plays `record` once at `pos`.
-static inline void PlayAt(UnkDropTarget* manager, void* record, UnkSoundPoint_lac6540 pos) {
+static inline void PlayAt(UnkDropTarget* manager, void* record, UnkVec3Result pos) {
     fn_7101024b28(manager, record, &pos, nullptr, 0);
 }
 
@@ -56,7 +52,8 @@ void fn_7100ac6540(UnkProjectileSound_lac6540* self, const UnkSoundPoint_lac6540
     f32 speed_sq = LengthSq(self->velocity);
     // Only a moving projectile makes the sound.
     if (!(speed_sq + 0.001f >= 0.0f && speed_sq - 0.001f <= 0.0f))
-        PlayAt(g_unk_7101d47318, self->record, at ? *at : self->owner->Position());
+        PlayAt(g_unk_7101d47318, self->record,
+               at ? *reinterpret_cast<const UnkVec3Result*>(at) : self->owner->Position());
     if (UnkAudioComponent_ovb0015* audio = self->owner->audio) {
         alignas(8) u32 groups = UnkMutedAll_ldd6328().bits;
         fn_710071f634(audio, &groups, level, 0.2f);

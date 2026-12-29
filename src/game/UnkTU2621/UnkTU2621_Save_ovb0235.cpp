@@ -18,6 +18,7 @@
 #include "base/global/CStrId.h"
 #include "game/CGameManager/CTunableGameManager.h"
 #include "game/UnkEntryData_b0235.h"
+#include "game/UnkPtrListNode.h"
 #include "game/UnkSaveCommand_b0235.h"
 #include "game/UnkTU0.h"
 #include "game/UnkTU2621.h"
@@ -111,23 +112,18 @@ u64 fn_7100fc3510() {
 // ---- entry
 
 
-struct UnkEntryListNode_b0235 {
-    void* value;
-    UnkEntryListNode_b0235* next;
-};
-
 struct UnkEntryList_b0235 {
     void** vtable;
     u32 count;
-    UnkEntryListNode_b0235* head;
-    UnkEntryListNode_b0235* tail;
+    UnkPtrListNode* head;
+    UnkPtrListNode* tail;
     base::IAllocator* allocator;
     u32 flags;
 
     ~UnkEntryList_b0235() {
         vtable = reinterpret_cast<void**>(g_unk_7101aa9ac0 + 0x10);
-        for (UnkEntryListNode_b0235* n = head; n;) {
-            UnkEntryListNode_b0235* next = n->next;
+        for (UnkPtrListNode* n = head; n;) {
+            UnkPtrListNode* next = n->next;
             allocator->Free(n);
             n = next;
         }
@@ -187,9 +183,9 @@ void fn_7100fc6fc0(UnkEntry_b0235* self_, const UnkEntry_b0235* o_) {
     self->blackboards.tail = nullptr;
     self->blackboards.allocator = o->blackboards.allocator;
     self->blackboards.flags = o->blackboards.flags;
-    for (const UnkEntryListNode_b0235* n = o->blackboards.head; n; n = n->next) {
-        auto* node = static_cast<UnkEntryListNode_b0235*>(
-            self->blackboards.allocator->Allocate(sizeof(UnkEntryListNode_b0235), 8, self->blackboards.flags));
+    for (const UnkPtrListNode* n = o->blackboards.head; n; n = n->next) {
+        auto* node = static_cast<UnkPtrListNode*>(
+            self->blackboards.allocator->Allocate(sizeof(UnkPtrListNode), 8, self->blackboards.flags));
         if (!node)
             continue;
         node->value = n->value;

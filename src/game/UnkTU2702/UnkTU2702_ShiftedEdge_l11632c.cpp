@@ -3,6 +3,7 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 
+#include "base/math/CVector.h"
 #include "base/math/UnkSegment2D.h"
 #include "base/spatial/UnkPolygon2D.h"
 #include "game/malloc.h"
@@ -43,13 +44,8 @@ static inline UnkSegment2D NextEdge_l11632c(const UnkPolygon2D& p, u32 i) {
     return EdgeAt_l11632c(p, EdgeCount_l11632c(p) - 1 == i ? 0 : i + 1);
 }
 
-struct UnkDir_l11632c {
-    f32 x;
-    f32 y;
-};
-
-static inline UnkDir_l11632c Direction_l11632c(const UnkSegment2D& seg) {
-    UnkDir_l11632c d;
+static inline CVector2D Direction_l11632c(const UnkSegment2D& seg) {
+    CVector2D d;
     d.x = seg.end.x - seg.start.x;
     d.y = seg.end.y - seg.start.y;
     f32 length = sqrtf(d.x * d.x + d.y * d.y);
@@ -61,11 +57,11 @@ static inline UnkDir_l11632c Direction_l11632c(const UnkSegment2D& seg) {
     return d;
 }
 
-static inline f32 Dot_l11632c(const UnkDir_l11632c& a, const UnkDir_l11632c& b) {
+static inline f32 Dot_l11632c(const CVector2D& a, const CVector2D& b) {
     return a.x * b.x + a.y * b.y;
 }
 
-static inline UnkDir_l11632c Scaled_l11632c(const UnkDir_l11632c& d, f32 scale) {
+static inline CVector2D Scaled_l11632c(const CVector2D& d, f32 scale) {
     return {d.x * scale, d.y * scale};
 }
 
@@ -92,19 +88,19 @@ void fn_710111632c(UnkShiftedPath_l11632c* self, const u32* index, UnkSegment2D*
         return;
     UnkSegment2D prev = PrevEdge_l11632c(self->polygon, i);
     UnkSegment2D next = NextEdge_l11632c(self->polygon, i);
-    UnkDir_l11632c dir = Direction_l11632c(*out);
-    UnkDir_l11632c prevDir = Direction_l11632c(prev);
-    UnkDir_l11632c nextDir = Direction_l11632c(next);
+    CVector2D dir = Direction_l11632c(*out);
+    CVector2D prevDir = Direction_l11632c(prev);
+    CVector2D nextDir = Direction_l11632c(next);
     f32 limit = self->limit;
     UnkEdgeEnd_l11632c start(out->start);
     if (limit < 0.0f || Dot_l11632c(dir, prevDir) <= limit) {
-        UnkDir_l11632c step = Scaled_l11632c(dir, self->shift);
+        CVector2D step = Scaled_l11632c(dir, self->shift);
         start.x = step.x + start.x;
         start.y = step.y + start.y;
     }
     UnkEdgeEnd_l11632c end(out->end);
     if (limit < 0.0f || Dot_l11632c(dir, nextDir) <= limit) {
-        UnkDir_l11632c step = Scaled_l11632c(dir, self->shift);
+        CVector2D step = Scaled_l11632c(dir, self->shift);
         end.x = end.x - step.x;
         end.y = end.y - step.y;
     }

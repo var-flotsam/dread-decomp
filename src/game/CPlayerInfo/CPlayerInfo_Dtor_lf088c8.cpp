@@ -8,6 +8,7 @@
 #include "game/CPlayerInfo.h"
 #include "game/UnkTU32.h"
 #include "game/UnkTU39.h"
+#include "game_s2/UnkRefObject.h"
 #include "types.h"
 
 using base::global::StringPoolEntry;
@@ -21,16 +22,8 @@ struct UnkPlayerInfoElem_lf088c8 {
     u8 pad_0x8[0x30];
 };
 
-// A reference-counted object released through its third virtual slot.
-struct UnkPlayerInfoCounted_lf088c8 {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10();
-    u32 ref_count;
-};
-
 struct UnkPlayerInfoRef_lf088c8 {
-    UnkPlayerInfoCounted_lf088c8* object;
+    UnkRefObject* object;
     u64 field_0x8;
 };
 
@@ -118,10 +111,10 @@ void fn_7100f088c8(UnkPlayerInfo_lf088c8* self) {
     fn_7100f110b0(self->member_0x180);
     fn_7100f110b0(self->member_0x150);
     for (u32 i = 0; i < self->ref_count; ++i) {
-        UnkPlayerInfoCounted_lf088c8* object = self->refs[i].object;
+        UnkRefObject* object = self->refs[i].object;
         if (!object)
             continue;
-        u32& count = object->ref_count;
+        s32& count = object->ref_count;
         if (--count == 0)
             object->vf_0x10();
     }

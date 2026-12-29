@@ -6,6 +6,7 @@
 #include "../../game_s7/UnkPropS7.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "base/reflection/UnkReflValue.h"
+#include "game/UnkResult_0x18_gdo.h"
 #include "types.h"
 
 using base::reflection::UnkReflValue;
@@ -87,13 +88,6 @@ UnkReflValue fn_7101161660(void*, UnkLifeComponentOwner_lcr* owner, UnkValueSour
     return ReturnOne_lcr(one);
 }
 
-// Two bool arguments (the second argument follows the first, 0x18 bytes on) passed to the component's
-// vf_0x180. Returns an empty result of kind 2.
-struct UnkResult_0x18_lcr {
-    u64 empty[2];
-    u64 kind_and_flag;
-};
-
 struct UnkLifeComponentV_lcr {
     void** vtable;
 
@@ -113,12 +107,14 @@ static inline T ArgValue_lcr(UnkValueSource_lcr* src) {
     return *reinterpret_cast<T*>(src);
 }
 
-UnkResult_0x18_lcr CLifeComponent_InvokeForceDead(void*, UnkLifeComponentVOwner_lcr* owner, UnkValueSource_lcr** source) {
+// Two bool arguments (the second argument follows the first, 0x18 bytes on) passed to the component's
+// vf_0x180. Returns an empty result of kind 2.
+UnkResult_0x18_gdo CLifeComponent_InvokeForceDead(void*, UnkLifeComponentVOwner_lcr* owner, UnkValueSource_lcr** source) {
     UnkLifeComponentV_lcr* target = owner->target;
     UnkValueSource_lcr* args = *source;
     UnkLifeComponentV_lcr::Fn fn = target->vf_0x180();
     fn(target, ArgValue_lcr<u8>(&args[0]) != 0, ArgValue_lcr<bool>(&args[1]));
-    UnkResult_0x18_lcr result = {};
+    UnkResult_0x18_gdo result = {};
     result.kind_and_flag = 0x100000002;
     return result;
 }

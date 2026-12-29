@@ -6,39 +6,11 @@
 #include "base/global/CRntVector.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
+#include "game/UnkHandleRef_ea584.h"
+#include "game/UnkHandleSlot_ea584.h"
 #include "game/UnkTU432.h"
 #include "game_s2/WeakHandle.h"
 #include "types.h"
-
-// A counted reference to a weak handle, held while it is appended.
-struct UnkHandleRef_l705830 {
-    WeakHandle* handle;
-
-    explicit UnkHandleRef_l705830(WeakHandle* p) : handle(p) {
-        if (handle)
-            ++handle->ref_count;
-    }
-    ~UnkHandleRef_l705830() {
-        if (handle && --handle->ref_count == 0)
-            handle->vf_0x10();
-    }
-};
-
-// A slot of the list: a counted reference to a weak handle.
-struct UnkHandleSlot_l705830 {
-    WeakHandle* handle;
-
-    void Assign(WeakHandle* p) {
-        if (p) {
-            ++p->ref_count;
-            if (WeakHandle* old = handle) {
-                if (--old->ref_count == 0)
-                    old->vf_0x10();
-            }
-            handle = p;
-        }
-    }
-};
 
 struct UnkLifeComp_l705830 {
     virtual const base::reflection::CType* vf_0x0();
@@ -55,7 +27,7 @@ struct UnkDoorList_l705830 {
     base::global::CRntVector<WeakHandle*> handles;  // 0x8
 };
 
-static inline void Append(base::global::CRntVector<WeakHandle*>& list, const UnkHandleRef_l705830& value) {
+static inline void Append(base::global::CRntVector<WeakHandle*>& list, const UnkHandleRef_ea584& value) {
     u32 n = list.count;
     u32 new_capacity = list.capacity;
     if (new_capacity <= n && list.step != 0)
@@ -65,7 +37,7 @@ static inline void Append(base::global::CRntVector<WeakHandle*>& list, const Unk
         for (;;) {
         }
     fn_710031da18(reinterpret_cast<UnkSlotArray<UnkTag_710031da18>*>(&list), new_capacity);
-    UnkHandleSlot_l705830* slot = new (&list.data[list.count]) UnkHandleSlot_l705830();
+    UnkHandleSlot_ea584* slot = new (&list.data[list.count]) UnkHandleSlot_ea584();
     slot->Assign(value.handle);
     ++list.count;
 }
@@ -88,7 +60,7 @@ bool fn_7100705830(UnkDoorList_l705830* self, UnkDoorActor_l705830* actor) {
     UnkLifeComp_l705830* life = actor->life;
     if (!life || !fn_710009d50c(life->vf_0x0(), fn_71008cb078()))
         return false;
-    UnkHandleRef_l705830 handle(GetWeakHandle(actor));
+    UnkHandleRef_ea584 handle(GetWeakHandle(actor));
     Append(self->handles, handle);
     return true;
 }

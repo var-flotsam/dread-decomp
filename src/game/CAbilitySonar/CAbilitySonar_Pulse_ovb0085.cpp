@@ -22,6 +22,7 @@
 #include "game/UnkModelManager.h"
 #include "game/UnkRenderManager.h"
 #include "game/UnkSonarModel_ovb0085.h"
+#include "game/UnkSoundHandle_A3_b70.h"
 #include "game/UnkSwitchObject.h"
 #include "game/UnkTU134.h"
 #include "game/UnkTU2739.h"
@@ -81,13 +82,8 @@ struct UnkSonarItem_ovb0085 {
     VTable* vtable;
 };
 
-struct UnkSonarSoundHandle_ovb0085 {
-    UnkSound* sound;
-    u64 id;
-};
-
 struct UnkSonarSoundRef_ovb0085 {
-    UnkSonarSoundHandle_ovb0085* handle;
+    UnkSoundHandle_A3_b70* handle;
     u64 handle_id;
 };
 
@@ -104,7 +100,7 @@ struct UnkAbilitySonar_ovb0085 {
 static_assert(__builtin_offsetof(UnkAbilitySonar_ovb0085, sound_0x7a0) == 0x7a0, "layout");
 
 static inline void FadeOut(const UnkSonarSoundRef_ovb0085& ref) {
-    UnkSonarSoundHandle_ovb0085* handle = ref.handle;
+    UnkSoundHandle_A3_b70* handle = ref.handle;
     if (handle && handle->id == ref.handle_id && ref.handle_id != ~0ull && handle->sound)
         fn_7100105a80(handle->sound, 0.2f, 0.0f);
 }

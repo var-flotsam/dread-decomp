@@ -12,6 +12,8 @@
 #include "game/CChozoRobotSoldierCannonShotAttack.h"
 #include "game/UnkActor.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkHitVec_l64b884.h"
+#include "game/UnkPlasmaRef_l6b5c00.h"
 #include "game/UnkTU365.h"
 #include "game/UnkTU54.h"
 #include "game/logic/collision/CCircleShape2D.h"
@@ -38,32 +40,13 @@ struct UnkCannonHitObject_l464be8 : base::RefCounted {
     UnkCannonHitEntity_l464be8* entity;  // 0x10
 };
 
-// A counted reference, released when the count drops to zero.
-template <class T>
-struct UnkCannonRef_l464be8 {
-    T* ptr;
-
-    UnkCannonRef_l464be8() : ptr(nullptr) {}
-    ~UnkCannonRef_l464be8() {
-        if (T* p = ptr) {
-            if (--p->ref_count == 0)
-                p->Delete();
-        }
-    }
-};
-
-struct UnkCannonVec_l464be8 {
-    f32 x, y, z;
-    UnkCannonVec_l464be8(f32 x_, f32 y_, f32 z_) : x(x_), y(y_), z(z_) {}
-};
-
 struct UnkCannonHit_l464be8 {
-    UnkCannonRef_l464be8<UnkCannonHitObject_l464be8> object;
-    UnkCannonRef_l464be8<base::RefCounted> field_0x8;
+    UnkPlasmaRef_l6b5c00<UnkCannonHitObject_l464be8> object;
+    UnkPlasmaRef_l6b5c00<base::RefCounted> field_0x8;
     s32 id;
-    UnkCannonVec_l464be8 point;
-    UnkCannonVec_l464be8 field_0x20;
-    UnkCannonVec_l464be8 normal;
+    UnkHitVec_l64b884 point;
+    UnkHitVec_l64b884 field_0x20;
+    UnkHitVec_l64b884 normal;
     u32 field_0x38;
     u32 flags;
     u32 field_0x40;

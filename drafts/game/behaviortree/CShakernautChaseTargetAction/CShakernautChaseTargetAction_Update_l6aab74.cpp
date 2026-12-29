@@ -278,10 +278,10 @@ inline UnkChaseAI_l6aab74* OwnerAI(UnkActor* owner) {
 
 // Changes what the owner does, and tells its AI.
 inline void SetState(CShakernautChaseTargetAction* self, s32 state) {
-    if (self->state == state)
+    if (self->field_0x50 == state)
         return;
-    self->state_time = 0.0f;
-    self->state = state;
+    self->field_0x4c = 0.0f;
+    self->field_0x50 = state;
     if (UnkActor* owner = Owner(self))
         if (UnkChaseAI_l6aab74* ai = OwnerAI(owner))
             ai->action_state = state;
@@ -296,7 +296,7 @@ inline void UpdateRange(CShakernautChaseTargetAction* self, UnkChaseAI_l6aab74* 
     if (!chase)
         return;
     u32 kind = ai->range_kind;
-    self->reached_distance = chase->reached_distance;
+    self->field_0x54 = chase->reached_distance;
     f32 min = 0.0f;
     f32 max = 0.0f;
     if (self->fMinDist != -1.0f && self->fMaxDist != -1.0f) {
@@ -305,14 +305,14 @@ inline void UpdateRange(CShakernautChaseTargetAction* self, UnkChaseAI_l6aab74* 
     } else {
         chase->vf_0x90(owner, &min, &max);
     }
-    self->min_distance = min;
-    self->max_distance = max;
+    self->field_0x58 = min;
+    self->field_0x5c = max;
     if (!range)
         return;
-    range->vf_0xb8(kind, &self->min_distance, &self->max_distance);
-    if (self->min_distance < 0.0f && self->max_distance < 0.0f) {
-        self->min_distance = min;
-        self->max_distance = max;
+    range->vf_0xb8(kind, &self->field_0x58, &self->field_0x5c);
+    if (self->field_0x58 < 0.0f && self->field_0x5c < 0.0f) {
+        self->field_0x58 = min;
+        self->field_0x5c = max;
     }
 }
 
@@ -338,7 +338,7 @@ inline void GetViewDir(const UnkMovement_l6aab74* movement, Vector3& out) {
 }
 
 u32 fn_71006aab74(CShakernautChaseTargetAction* self, f32 dt) {
-    self->state_time += dt;
+    self->field_0x4c += dt;
     UnkActor* owner = Owner(self);
     if (!owner)
         return 2;
@@ -363,7 +363,7 @@ u32 fn_71006aab74(CShakernautChaseTargetAction* self, f32 dt) {
     f32 target_x = target->field_0x44;
     if (fn_710117b348(animation, fn_7100d2b3a8()))
         SetState(self, kTurning);
-    else if (self->state == kTurning)
+    else if (self->field_0x50 == kTurning)
         SetState(self, kStanding);
     UpdateRange(self, ai, range);
 
@@ -394,8 +394,8 @@ u32 fn_71006aab74(CShakernautChaseTargetAction* self, f32 dt) {
     else
         desired = chase->vf_0x98(Owner(self));
     if (desired <= 0.0f && reachable) {
-        f32 min = self->min_distance;
-        f32 max = self->max_distance;
+        f32 min = self->field_0x58;
+        f32 max = self->field_0x5c;
         if (min >= 0.0f) {
             if (max >= 0.0f)
                 desired = min + (max - min) * 0.5f;
@@ -443,7 +443,7 @@ u32 fn_71006aab74(CShakernautChaseTargetAction* self, f32 dt) {
     CVector3D move = {0.0f, 0.0f, 0.0f};
     f32 speed = 0.0f;
     for (;;) {
-        if (self->state == kStanding) {
+        if (self->field_0x50 == kStanding) {
             bool leave;
             if (reachable) {
                 f32 x = Owner(self)->field_0x44;
@@ -451,26 +451,26 @@ u32 fn_71006aab74(CShakernautChaseTargetAction* self, f32 dt) {
                     (after_end && IsWithin(fabsf(path_end - x), 0.0f, 1.0f)))
                     leave = false;
                 else
-                    leave = fabsf(goal.x - x) > self->reached_distance ||
-                            (self->bGotoMovingIfNotInFrustum && fabsf(desired - distance) > self->reached_distance &&
+                    leave = fabsf(goal.x - x) > self->field_0x54 ||
+                            (self->bGotoMovingIfNotInFrustum && fabsf(desired - distance) > self->field_0x54 &&
                              ai->field_0x14f4 == 0.0f);
             } else {
                 leave = !IsWithin(target->field_0x54, Owner(self)->field_0x54, 100.0f) ||
-                        distance > self->reached_distance * 2.0f;
+                        distance > self->field_0x54 * 2.0f;
             }
             if (leave) {
                 SetState(self, kMoving);
                 continue;
             }
-        } else if (self->state == kMoving) {
+        } else if (self->field_0x50 == kMoving) {
             f32 min;
             f32 max;
             if (range) {
-                min = self->min_distance;
-                max = self->max_distance;
+                min = self->field_0x58;
+                max = self->field_0x5c;
             } else {
-                max = desired + self->reached_distance;
-                min = desired - self->reached_distance;
+                max = desired + self->field_0x54;
+                min = desired - self->field_0x54;
             }
             f32 margin = self->fMovingToIdleLimitsOffset;
             if (max >= 0.0f && min >= 0.0f && margin > 0.0f) {
@@ -483,10 +483,10 @@ u32 fn_71006aab74(CShakernautChaseTargetAction* self, f32 dt) {
             f32 x = Owner(self)->field_0x44;
             if ((before_start && IsWithin(fabsf(path_start - x), 0.0f, 1.0f)) ||
                 (after_end && IsWithin(fabsf(path_end - x), 0.0f, 1.0f)) ||
-                fabsf(goal.x - x) <= self->reached_distance) {
+                fabsf(goal.x - x) <= self->field_0x54) {
                 SetState(self, kStanding);
             } else {
-                f32 reached = self->reached_distance;
+                f32 reached = self->field_0x54;
                 if ((desired > 0.0f && distance - reached > desired) || (max >= 0.0f && distance > max - margin)) {
                     move = look;
                 } else {
@@ -513,18 +513,18 @@ u32 fn_71006aab74(CShakernautChaseTargetAction* self, f32 dt) {
                           reinterpret_cast<UnkMovement_l6aab74*>(target->field_0x200)->vf_0x3b0())) {
                         f32 gap = fabsf(owner_x - target_x);
                         speed = 0.0f;
-                        if (gap >= self->min_distance && gap <= self->max_distance)
+                        if (gap >= self->field_0x58 && gap <= self->field_0x5c)
                             SetState(self, kStanding);
                     }
                 }
             }
-        } else if (self->state == kTurning) {
+        } else if (self->field_0x50 == kTurning) {
             speed = 1.0f;
         }
         break;
     }
 
-    if (self->state == kStanding && self->bIgnoreNextAttackTimeOnIdle)
+    if (self->field_0x50 == kStanding && self->bIgnoreNextAttackTimeOnIdle)
         fn_7101105e24(reinterpret_cast<UnkGuiComponent_b0143*>(ai), true, &g_unk_7172705e78);
     else
         fn_7101105e24(reinterpret_cast<UnkGuiComponent_b0143*>(ai), false, &g_unk_7172705e78);
@@ -537,7 +537,7 @@ u32 fn_71006aab74(CShakernautChaseTargetAction* self, f32 dt) {
     if (!navigation)
         return 2;
 
-    if (self->state == kStanding) {
+    if (self->field_0x50 == kStanding) {
         UnkStandRequest_l6aab74 request;
         request.SetSpeed(0.0f);
         request.SetDir(view);
@@ -551,8 +551,8 @@ u32 fn_71006aab74(CShakernautChaseTargetAction* self, f32 dt) {
         request.field_0x3e = true;
         fn_71006f4b0c(navigation, &request, 1);
     }
-    self->speed_factor = speed;
-    reinterpret_cast<Vector3&>(self->view_dir) = view;
-    self->goal = goal;
+    self->field_0x2c = speed;
+    reinterpret_cast<Vector3&>(self->field_0x30) = view;
+    self->field_0x3c = goal;
     return 2;
 }

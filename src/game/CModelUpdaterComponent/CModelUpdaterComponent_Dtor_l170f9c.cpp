@@ -12,6 +12,7 @@
 #include "game/UnkRenderManager.h"
 #include "game/UnkTU2553.h"
 #include "game/UnkTU2572.h"
+#include "game_s2/UnkRefObject.h"
 #include "types.h"
 
 using base::global::CFilePathStrId;
@@ -93,13 +94,6 @@ struct UnkModelEventList_l170f9c {
     }
 };
 
-struct UnkShared_l170f9c {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10();  // destroys the object when the count drops to zero
-    s32 ref_count;
-};
-
 struct UnkModelUpdater_l170f9c : UnkBaseComponent {
     u32 layer;  // 0x40
     CFilePathStrId loaded_path;  // 0x48
@@ -109,7 +103,7 @@ struct UnkModelUpdater_l170f9c : UnkBaseComponent {
     StringPoolEntry* name;  // 0x88
     u8 pad_0x90[0x90];
     UnkModelEventList_l170f9c events;  // 0x120
-    UnkShared_l170f9c* shared;  // 0x150
+    UnkRefObject* shared;  // 0x150
     bool field_0x158;
     u8 pad_0x159[0x7];
     u8 setup[0x88];  // 0x160
@@ -142,7 +136,7 @@ void fn_7101170f9c(UnkModelUpdater_l170f9c* self) {
         self->model = nullptr;
     }
     fn_7101171280(reinterpret_cast<UnkStrIdTripleAt<0x68>*>(self->setup));
-    if (UnkShared_l170f9c* shared = self->shared) {
+    if (UnkRefObject* shared = self->shared) {
         if (--shared->ref_count == 0)
             shared->vf_0x10();
     }

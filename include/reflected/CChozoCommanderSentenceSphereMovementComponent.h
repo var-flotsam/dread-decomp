@@ -27,22 +27,22 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CChozoCommanderSentenceSphereMovementComponent() override;
-    CCharClassChozoCommanderSentenceSphereMovementComponent* chozo_commander_sentence_sphere_movement_def;  // 0x5d0
-    u32 state;  // 0x5d8
-    f32 radius = 30.0f;  // 0x5dc
-    f32 collider_radius = 0.0f;  // 0x5e0
-    f32 flight_time = 0.0f;  // 0x5e4
+    CCharClassChozoCommanderSentenceSphereMovementComponent* field_0x5d0;  // 0x5d0
+    u32 field_0x5d8;  // 0x5d8
+    f32 field_0x5dc = 30.0f;  // 0x5dc
+    f32 field_0x5e0 = 0.0f;  // 0x5e0
+    f32 field_0x5e4 = 0.0f;  // 0x5e4
     bool end_started = false;  // 0x5e8
-    bool launched = false;  // 0x5e9
+    bool field_0x5e9 = false;  // 0x5e9
 };
 static_assert(sizeof(CChozoCommanderSentenceSphereMovementComponent) == 0x5f0, "CChozoCommanderSentenceSphereMovementComponent size");
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
-static_assert(offsetof(CChozoCommanderSentenceSphereMovementComponent, chozo_commander_sentence_sphere_movement_def) == 0x5d0, "CChozoCommanderSentenceSphereMovementComponent::chozo_commander_sentence_sphere_movement_def");
-static_assert(offsetof(CChozoCommanderSentenceSphereMovementComponent, state) == 0x5d8, "CChozoCommanderSentenceSphereMovementComponent::state");
-static_assert(offsetof(CChozoCommanderSentenceSphereMovementComponent, radius) == 0x5dc, "CChozoCommanderSentenceSphereMovementComponent::radius");
-static_assert(offsetof(CChozoCommanderSentenceSphereMovementComponent, collider_radius) == 0x5e0, "CChozoCommanderSentenceSphereMovementComponent::collider_radius");
-static_assert(offsetof(CChozoCommanderSentenceSphereMovementComponent, flight_time) == 0x5e4, "CChozoCommanderSentenceSphereMovementComponent::flight_time");
+static_assert(offsetof(CChozoCommanderSentenceSphereMovementComponent, field_0x5d0) == 0x5d0, "CChozoCommanderSentenceSphereMovementComponent::field_0x5d0");
+static_assert(offsetof(CChozoCommanderSentenceSphereMovementComponent, field_0x5d8) == 0x5d8, "CChozoCommanderSentenceSphereMovementComponent::field_0x5d8");
+static_assert(offsetof(CChozoCommanderSentenceSphereMovementComponent, field_0x5dc) == 0x5dc, "CChozoCommanderSentenceSphereMovementComponent::field_0x5dc");
+static_assert(offsetof(CChozoCommanderSentenceSphereMovementComponent, field_0x5e0) == 0x5e0, "CChozoCommanderSentenceSphereMovementComponent::field_0x5e0");
+static_assert(offsetof(CChozoCommanderSentenceSphereMovementComponent, field_0x5e4) == 0x5e4, "CChozoCommanderSentenceSphereMovementComponent::field_0x5e4");
 static_assert(offsetof(CChozoCommanderSentenceSphereMovementComponent, end_started) == 0x5e8, "CChozoCommanderSentenceSphereMovementComponent::end_started");
-static_assert(offsetof(CChozoCommanderSentenceSphereMovementComponent, launched) == 0x5e9, "CChozoCommanderSentenceSphereMovementComponent::launched");
+static_assert(offsetof(CChozoCommanderSentenceSphereMovementComponent, field_0x5e9) == 0x5e9, "CChozoCommanderSentenceSphereMovementComponent::field_0x5e9");
 #pragma GCC diagnostic pop

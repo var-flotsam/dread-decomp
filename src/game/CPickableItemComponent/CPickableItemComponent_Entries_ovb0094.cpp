@@ -23,6 +23,7 @@
 #include "game/UnkTUProperty.h"
 #include "types.h"
 #include "game/UnkTypedValue.h"
+#include "game/UnkUsableValue_b48.h"
 
 struct UnkTree_9cf440;
 
@@ -197,11 +198,6 @@ struct UnkPickTile_ovb0094 {
     bool field_0x3c;
 };
 
-struct UnkPickValue_ovb0094 {
-    UnkPropertyName name;
-    u64 field_0x8;
-};
-
 struct UnkPickPicked_ovb0094 {
     u8 unk_0x0[0x30];
     void* entity;  // 0x30
@@ -210,7 +206,7 @@ struct UnkPickPicked_ovb0094 {
     UnkPickTile_ovb0094* tile;  // 0x130
     UnkPickPool_ovb0094 pool;   // 0x138
     u8 unk_0x160[0x18];
-    UnkPickValue_ovb0094* values;  // 0x178
+    UnkUsableValue_b48* values;    // 0x178
     u64* keys;                     // 0x180
     u32 count;                     // 0x188
     u8 unk_0x18c[0xc4];
@@ -233,7 +229,7 @@ static inline void StorePicked_ovb0094(UnkPickPicked_ovb0094* self) {
                 break;
         }
     }
-    UnkPickValue_ovb0094* values = self->values;
+    UnkUsableValue_b48* values = self->values;
     UnkTypedValue v;
     bool value = true;
     if (CBlackboard::CSection* section = fn_71010472e0(blackboard, section_id)) {
@@ -262,7 +258,7 @@ static inline void StorePickedFirst_ovb0094(UnkPickPicked_ovb0094* self) {
                 break;
         }
     }
-    UnkPickValue_ovb0094* values = self->values;
+    UnkUsableValue_b48* values = self->values;
     bool value = true;
     if (CBlackboard::CSection* section = fn_71010472e0(blackboard, section_id)) {
         if (!blackboard->field_0xe8) {

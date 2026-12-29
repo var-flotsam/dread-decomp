@@ -1,10 +1,11 @@
 // Unit 898 (CInfesterBallAIComponent): whether the ball sits over a gap: nothing below it, but something 100
 // units ahead of and behind the point below it, the two hits 100 units apart.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
-#include "base/RefCounted.h"
 #include "base/math/CVector.h"
 #include "base/math/CVectorOps.h"
 #include "base/math/Matrix44.h"
+#include "game/UnkBallHitVec_l5cf2e8.h"
+#include "game/UnkBallHit_l5cf2e8.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTU2510.h"
 #include "game/UnkTU365.h"
@@ -13,47 +14,10 @@
 using base::math::CVector2D;
 using base::math::CVector3D;
 
-// A reference to a counted object, released when the count drops to zero.
-struct UnkBallHitRef_l5d17b0 {
-    base::RefCounted* ptr;
-
-    UnkBallHitRef_l5d17b0() : ptr(nullptr) {}
-    ~UnkBallHitRef_l5d17b0() {
-        if (base::RefCounted* p = ptr) {
-            if (--p->ref_count == 0)
-                p->Delete();
-        }
-    }
-};
-
-struct UnkBallHitVec_l5d17b0 {
-    f32 x, y, z;
-
-    UnkBallHitVec_l5d17b0(f32 x_, f32 y_, f32 z_) : x(x_), y(y_), z(z_) {}
-};
-
-// A collision hit (0x48 bytes).
-struct UnkBallHit_l5d17b0 {
-    UnkBallHitRef_l5d17b0 object;
-    UnkBallHitRef_l5d17b0 field_0x8;
-    s32 id;
-    UnkBallHitVec_l5d17b0 point;
-    UnkBallHitVec_l5d17b0 field_0x20;
-    UnkBallHitVec_l5d17b0 normal;
-    u32 field_0x38;
-    u32 flags;
-    u32 field_0x40;
-
-    UnkBallHit_l5d17b0()
-        : id(-1), point(0.0f, 0.0f, 0.0f), field_0x20(0.0f, 0.0f, 0.0f), normal(0.0f, 0.0f, 0.0f), field_0x38(0),
-          flags(0), field_0x40(0) {}
-};
-static_assert(sizeof(UnkBallHit_l5d17b0) == 0x48, "UnkBallHit_l5d17b0 layout");
-
 // The segment query's callback object: the closest hit and the segment's origin.
 struct UnkBallSegmentQuery_l5d17b0 {
     void** vtable;
-    UnkBallHit_l5d17b0 hit;
+    UnkBallHit_l5cf2e8 hit;
     bool field_0x50;
     u32 field_0x54;
     CVector3D origin;
@@ -109,7 +73,7 @@ static inline bool IsNear(f32 a, f32 b, f32 tolerance) {
     return a - tolerance <= b && a + tolerance >= b;
 }
 
-static inline f32 HitDistanceSq(const UnkBallHitVec_l5d17b0& a, const UnkBallHitVec_l5d17b0& b) {
+static inline f32 HitDistanceSq(const UnkBallHitVec_l5cf2e8& a, const UnkBallHitVec_l5cf2e8& b) {
     return (a.x - b.x) * (a.x - b.x) + (a.y - b.y) * (a.y - b.y) + (a.z - b.z) * (a.z - b.z);
 }
 

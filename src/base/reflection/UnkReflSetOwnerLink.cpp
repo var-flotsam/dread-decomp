@@ -2,6 +2,7 @@
 // argument's holder (inline, or behind a pointer for 9 or more entries or kind 1) gets the object at 8
 // stored in its field at +0x18. Returns an empty result of kind 2.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "game/UnkResult_0x18_gdo.h"
 #include "types.h"
 
 struct UnkValueSet_rso {
@@ -15,11 +16,6 @@ struct UnkValueSource_rso {
     UnkValueSet_rso* set;
     u8 unk_0x10[4];
     s32 kind;
-};
-
-struct UnkResult_0x18_rso {
-    u64 empty[2];
-    u64 kind_and_flag;
 };
 
 template <class T>
@@ -39,12 +35,12 @@ struct UnkReflOwner_rso {
     void* target;
 };
 
-UnkResult_0x18_rso fn_7100b803c0(void* unused, UnkReflOwner_rso* owner, UnkValueSource_rso** source) {
+UnkResult_0x18_gdo fn_7100b803c0(void* unused, UnkReflOwner_rso* owner, UnkValueSource_rso** source) {
     void* target = owner->target;
     UnkValueSource_rso* src = *source;
     UnkReflLinked_rso* linked = *PickArg_rso<UnkReflLinked_rso*>(src);
     linked->owner = target;
-    UnkResult_0x18_rso result = {};
+    UnkResult_0x18_gdo result = {};
     result.kind_and_flag = 0x100000002;
     return result;
 }

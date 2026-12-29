@@ -10,6 +10,7 @@
 #include "game/UnkChargeVec_l644148.h"
 #include "game/UnkChargeVtable_l644148.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkHitVec_l64b884.h"
 #include "game/UnkMatrix44_7100078c9c.h"
 #include "game/UnkQuetzoaChargeAttack_l644148.h"
 #include "game/UnkTU2510.h"
@@ -61,18 +62,13 @@ struct UnkChargeHitRef_l6444ac {
     }
 };
 
-struct UnkChargeHitVec_l6444ac {
-    f32 x, y, z;
-    UnkChargeHitVec_l6444ac(f32 x_, f32 y_, f32 z_) : x(x_), y(y_), z(z_) {}
-};
-
 struct UnkChargeHit_l6444ac {
     UnkChargeHitRef_l6444ac object;
     UnkChargeHitRef_l6444ac field_0x8;
     s32 id;
-    UnkChargeHitVec_l6444ac point;
-    UnkChargeHitVec_l6444ac field_0x20;
-    UnkChargeHitVec_l6444ac normal;
+    UnkHitVec_l64b884 point;
+    UnkHitVec_l64b884 field_0x20;
+    UnkHitVec_l64b884 normal;
     f32 fraction;  // 0x38: how far along the sweep the hit is
     u32 flags;
     u32 field_0x40;

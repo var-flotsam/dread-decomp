@@ -2,10 +2,10 @@
 // rectangle, then the first collision hit on the segment from there to the target, or the target's own point
 // when nothing is hit.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
-#include "base/RefCounted.h"
 #include "base/math/CVector.h"
 #include "game/CAreaFXComponent.h"
 #include "game/UnkAreaFXResult_A5_b66.h"
+#include "game/UnkCollisionHit_l64b884.h"
 #include "game/UnkTU2510.h"
 #include "game/UnkTU365.h"
 #include "types.h"
@@ -18,45 +18,12 @@ struct UnkAreaFXTarget_l7fdc30 {
     f32 y;  // 0x18
 };
 
-struct UnkHitRef_l7fdc30 {
-    base::RefCounted* ptr;
-
-    UnkHitRef_l7fdc30() : ptr(nullptr) {}
-    ~UnkHitRef_l7fdc30() {
-        if (base::RefCounted* p = ptr) {
-            if (--p->ref_count == 0)
-                p->Delete();
-        }
-    }
-};
-
-struct UnkHitVec_l7fdc30 {
-    f32 x, y, z;
-    UnkHitVec_l7fdc30(f32 x_, f32 y_, f32 z_) : x(x_), y(y_), z(z_) {}
-};
-
-// A collision hit (0x48 bytes).
-struct UnkCollisionHit_l7fdc30 {
-    UnkHitRef_l7fdc30 object;
-    UnkHitRef_l7fdc30 field_0x8;
-    s32 id;
-    UnkHitVec_l7fdc30 point;
-    UnkHitVec_l7fdc30 field_0x20;
-    UnkHitVec_l7fdc30 normal;
-    u32 field_0x38;
-    u32 flags;
-    u32 field_0x40;
-
-    UnkCollisionHit_l7fdc30()
-        : id(-1), point(0.0f, 0.0f, 0.0f), field_0x20(0.0f, 0.0f, 0.0f), normal(0.0f, 0.0f, 0.0f), field_0x38(0),
-          flags(0), field_0x40(0) {}
-};
-static_assert(sizeof(UnkCollisionHit_l7fdc30) == 0x48, "");
+static_assert(sizeof(UnkCollisionHit_l64b884) == 0x48, "");
 
 // The segment query's base callback object: the closest hit so far.
 struct UnkHitQuery_l7fdc30 {
     void** vtable;
-    UnkCollisionHit_l7fdc30 hit;
+    UnkCollisionHit_l64b884 hit;
 
     UnkHitQuery_l7fdc30() : vtable(g_unk_7101a20ed8 + 2) {}
     ~UnkHitQuery_l7fdc30() { vtable = g_unk_7101a20ed8 + 2; }

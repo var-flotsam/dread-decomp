@@ -27,15 +27,15 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CRes() override;
-    base::IBuffer* buffer;  // 0x58
-    u32 alloc_flags;  // 0x60
+    base::IBuffer* field_0x58;  // 0x58
+    u32 field_0x60;  // 0x60
     u64 size;  // 0x68
 };
 }  // namespace base::res
 static_assert(sizeof(base::res::CRes) == 0x70, "base::res::CRes size");
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
-static_assert(offsetof(base::res::CRes, buffer) == 0x58, "base::res::CRes::buffer");
-static_assert(offsetof(base::res::CRes, alloc_flags) == 0x60, "base::res::CRes::alloc_flags");
+static_assert(offsetof(base::res::CRes, field_0x58) == 0x58, "base::res::CRes::field_0x58");
+static_assert(offsetof(base::res::CRes, field_0x60) == 0x60, "base::res::CRes::field_0x60");
 static_assert(offsetof(base::res::CRes, size) == 0x68, "base::res::CRes::size");
 #pragma GCC diagnostic pop

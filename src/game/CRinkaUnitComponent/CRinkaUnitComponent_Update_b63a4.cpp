@@ -3,32 +3,23 @@
 // applies the pending state, then updates the current state and applies what it asked for, at most ten
 // times, while marked busy. Each one's own unit.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "base/UnkUpdatedStateMachine.h"
 #include "game/CComponent.h"
 #include "base/UnkCountedArray.h"
 #include "types.h"
-
-struct UnkSmState_B63a4 {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10(s32 previous);  // entered
-    virtual void vf_0x18(s32 next);      // left
-    virtual void vf_0x20(f32 dt);        // updated
-    u64 field_0x8;
-    u32 id;
-};
 
 struct UnkSmMachine_B63a4 {
     virtual void vf_0x0();
     virtual void vf_0x8();
     virtual void vf_0x10();
     virtual void vf_0x18();
-    virtual void vf_0x20(UnkSmState_B63a4* previous, UnkSmState_B63a4* next);
-    virtual void vf_0x28(UnkSmState_B63a4* current, UnkSmState_B63a4* next);
+    virtual void vf_0x20(base::UnkUpdatedState* previous, base::UnkUpdatedState* next);
+    virtual void vf_0x28(base::UnkUpdatedState* current, base::UnkUpdatedState* next);
 
     u64 field_0x8;
-    UnkSmState_B63a4* current;
-    UnkSmState_B63a4* previous;
-    base::UnkCountedArray<UnkSmState_B63a4*, 16> states;
+    base::UnkUpdatedState* current;
+    base::UnkUpdatedState* previous;
+    base::UnkCountedArray<base::UnkUpdatedState*, 16> states;
     u32 pending;
     bool busy;
 };
@@ -39,17 +30,17 @@ struct UnkSmOwner_B63a4 {
     UnkSmMachine_B63a4 machine;
 };
 
-static inline bool FindState_B63a4(UnkSmMachine_B63a4* self, u32 id, UnkSmState_B63a4*& out) {
+static inline bool FindState_B63a4(UnkSmMachine_B63a4* self, u32 id, base::UnkUpdatedState*& out) {
     out = base::FindState(self->states, id);
     return out != nullptr;
 }
 
 // Switches to state `id` (the b59 "apply pending" body) and clears the pending id.
 template <u32 None>
-static inline void SwitchState_B63a4(UnkSmMachine_B63a4* self, u32 id, UnkSmState_B63a4* current) {
+static inline void SwitchState_B63a4(UnkSmMachine_B63a4* self, u32 id, base::UnkUpdatedState* current) {
     if (!current || current->id != id) {
-        UnkSmState_B63a4* found;
-        UnkSmState_B63a4* next;
+        base::UnkUpdatedState* found;
+        base::UnkUpdatedState* next;
         u32 enter;
         if (FindState_B63a4(self, id, found)) {
             next = found;
@@ -67,7 +58,7 @@ static inline void SwitchState_B63a4(UnkSmMachine_B63a4* self, u32 id, UnkSmStat
         self->previous = self->current;
         self->current = found;
         if (enter) {
-            typedef void (*EnteredFn)(UnkSmState_B63a4*, s32);
+            typedef void (*EnteredFn)(base::UnkUpdatedState*, s32);
             s32 previous_id = self->previous ? self->previous->id : None;
             EnteredFn entered = (*reinterpret_cast<EnteredFn**>(found))[2];
             entered(next, previous_id);
@@ -92,7 +83,7 @@ static inline void Update_B63a4(UnkSmMachine_B63a4* self, f32 dt) {
     if (self->pending != None)
         Apply_B63a4<Last, None>(self);
     u32 i = 0;
-    while (UnkSmState_B63a4* current = self->current) {
+    while (base::UnkUpdatedState* current = self->current) {
         current->vf_0x20(dt);
         if (self->pending == None)
             break;

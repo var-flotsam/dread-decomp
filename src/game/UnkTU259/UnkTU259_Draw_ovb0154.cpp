@@ -287,11 +287,6 @@ struct UnkEntry_b0154e {
 };
 static_assert(sizeof(UnkEntry_b0154e) == 0x90, "entry size");
 
-struct UnkViewport_b0154e {
-    s32 x, y, width, height;
-    f32 min_depth, max_depth;
-};
-
 struct UnkScissor_b0154e {
     s32 x, y, width, height;
 };
@@ -306,8 +301,11 @@ struct UnkOwner_b0154e {
 };
 
 
-void fn_71001d4f84(UnkOwner_b0154e* self, UnkEntry_b0154e* entry, UnkViewport_b0154e* viewport,
+struct UnkViewport_b0154e;
+
+void fn_71001d4f84(UnkOwner_b0154e* self, UnkEntry_b0154e* entry, UnkViewport_b0154e* view,
                    UnkScissor_b0154e* scissor, void** objects, u32 object_count) {
+    auto* viewport = reinterpret_cast<UnkViewport_b0154r*>(view);
     if (self->field_0x317ae20)
         fn_710015e1f0(self->field_0x317af68, 0, self->field_0x317ae20, 4, g_unk_7101a1e720);
     fn_71001cdba4(reinterpret_cast<UnkRenderTargetA1*>(self), entry);
@@ -513,11 +511,6 @@ void fn_71001cf5e4(UnkGfxO_b0154* self, s32 mode) {
         fn_71001ce514(reinterpret_cast<UnkGfx_l1ce514*>(self));
 }
 
-struct UnkViewport_b0154s {
-    s32 x, y, width, height;
-    f32 min_depth, max_depth;
-};
-
 struct UnkGfxS_b0154 {
     u8 pad_0x0[0x5c];
     f32 field_0x5c;
@@ -528,7 +521,10 @@ struct UnkGfxS_b0154 {
 
 
 
-void fn_71001d4be4(UnkGfxS_b0154* self, UnkViewport_b0154s* viewport, f32 r, f32 g, f32 b) {
+struct UnkViewport_b0154s;
+
+void fn_71001d4be4(UnkGfxS_b0154* self, UnkViewport_b0154s* view, f32 r, f32 g, f32 b) {
+    auto* viewport = reinterpret_cast<UnkViewport_b0154r*>(view);
     void** slots = &self->state;
     u64 location;
     f32 values[4];

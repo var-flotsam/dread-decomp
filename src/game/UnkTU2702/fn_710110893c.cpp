@@ -13,6 +13,7 @@
 #include "game/CFXComponent.h"
 #include "game/CMeleeComponent.h"
 #include "game/UnkActor.h"
+#include "game/UnkFxObjectVtable_ovb0041.h"
 #include "game/UnkModelManager.h"
 #include "game/UnkTU134.h"
 #include "game/UnkTU2739.h"
@@ -28,17 +29,8 @@ struct UnkMelee;
 
 struct UnkSwitchObject;
 
-struct UnkFxObjectVtable_l10893c {
-    void* unk_0x0[2];
-    void (*set_position)(UnkFxObject_ovb0041* self, const base::math::Vector3* v);  // 0x10
-    void (*set_rotation)(UnkFxObject_ovb0041* self, const base::math::Vector3* v);  // 0x18
-    void (*set_scale)(UnkFxObject_ovb0041* self, const base::math::Vector3* v);     // 0x20
-    void* unk_0x28[13];
-    void (*set_loop)(UnkFxObject_ovb0041* self, bool loop);  // 0x90
-    void (*set_speed)(UnkFxObject_ovb0041* self, f32 speed);  // 0x98
-};
-static inline UnkFxObjectVtable_l10893c* FxVtable(UnkFxObject_ovb0041* fx) {
-    return *reinterpret_cast<UnkFxObjectVtable_l10893c**>(fx);
+static inline UnkFxObjectVtable_ovb0041* FxVtable(UnkFxObject_ovb0041* fx) {
+    return *reinterpret_cast<UnkFxObjectVtable_ovb0041**>(fx);
 }
 
 static inline UnkModelManager* ModelManager() {

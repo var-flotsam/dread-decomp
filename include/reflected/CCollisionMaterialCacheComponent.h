@@ -30,12 +30,12 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CCollisionMaterialCacheComponent() override;
-    game::logic::collision::EColMat floor_material;  // 0x40
+    game::logic::collision::EColMat field_0x40;  // 0x40
     game::logic::collision::EColMat last_floor_material;  // 0x44
 };
 static_assert(sizeof(CCollisionMaterialCacheComponent) == 0x48, "CCollisionMaterialCacheComponent size");
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
-static_assert(offsetof(CCollisionMaterialCacheComponent, floor_material) == 0x40, "CCollisionMaterialCacheComponent::floor_material");
+static_assert(offsetof(CCollisionMaterialCacheComponent, field_0x40) == 0x40, "CCollisionMaterialCacheComponent::field_0x40");
 static_assert(offsetof(CCollisionMaterialCacheComponent, last_floor_material) == 0x44, "CCollisionMaterialCacheComponent::last_floor_material");
 #pragma GCC diagnostic pop

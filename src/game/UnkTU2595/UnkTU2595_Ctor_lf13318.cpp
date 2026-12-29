@@ -1,17 +1,13 @@
 // UnkTU2595: constructor of a music trigger: the base constructor, a sub-object at +0x58, three value
 // holders numbered 1 to 3, then the name "PROLOGUE".
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "base/StateMachine.h"
 #include "base/global/CRntString.h"
 #include "game/UnkTU2595.h"
 #include "game/UnkTU2725.h"
 #include "types.h"
 
 extern void* g_unk_7101caa790[];
-
-struct UnkPrologueDelegate_lf13318 {
-    void* object;
-    void (*function)();
-};
 
 struct UnkPrologueHolder_lf13318 {
     void** vtable;
@@ -21,9 +17,9 @@ struct UnkPrologueHolder_lf13318 {
     u64 field_0x20;
     u32 field_0x28;
     u32 field_0x2c;
-    UnkPrologueDelegate_lf13318 field_0x30;
-    UnkPrologueDelegate_lf13318 field_0x40;
-    UnkPrologueDelegate_lf13318 field_0x50;
+    base::StateCallback field_0x30;
+    base::StateCallback field_0x40;
+    base::StateCallback field_0x50;
     u64 field_0x60;
     u64 field_0x68;
 };

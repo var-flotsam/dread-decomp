@@ -13,6 +13,7 @@
 #include "game/CCharacterMovement.h"
 #include "game/CollisionHit.h"
 #include "game/UnkBox2D.h"
+#include "game/UnkBox3.h"
 #include "game/UnkCollisionShape.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkHitArray_l9ebbd8.h"
@@ -50,18 +51,13 @@ struct UnkHitList_l989ef0 {
     UnkHitEntry_l9ebbd8& operator[](u32 i) { return begin()[i]; }
 };
 
-struct UnkBounds_l989ef0 {
-    base::math::CVector3D min;
-    base::math::CVector3D max;
-};
-
 // The player's shape: slot 5 gives its bounds under a transform.
 struct UnkQueryShape_l989ef0 {
     void** vtable;
     u8 xform[1];  // 0x8
 
-    UnkBounds_l989ef0 GetBounds(const void* xf) {
-        return reinterpret_cast<UnkBounds_l989ef0 (*)(UnkQueryShape_l989ef0*, const void*)>(vtable[5])(this, xf);
+    UnkBox3 GetBounds(const void* xf) {
+        return reinterpret_cast<UnkBox3 (*)(UnkQueryShape_l989ef0*, const void*)>(vtable[5])(this, xf);
     }
 };
 
@@ -141,7 +137,7 @@ static inline base::math::Matrix44 Identity() {
 
 static inline base::math::CVector2D Size(UnkShape* body) {
     UnkQueryShape_l989ef0* shape = reinterpret_cast<UnkQueryShape_l989ef0*>(body->field_0x158);
-    UnkBounds_l989ef0 bounds = shape->GetBounds(shape->xform);
+    UnkBox3 bounds = shape->GetBounds(shape->xform);
     return {bounds.max.x - bounds.min.x, bounds.max.y - bounds.min.y};
 }
 

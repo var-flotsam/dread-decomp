@@ -16,6 +16,7 @@
 #include "game/CMagnetSlidingBlockComponent.h"
 #include "game/CMaterialFXComponent.h"
 #include "game/UnkBroadphaseObject.h"
+#include "game/UnkHandleTarget_ovb0082.h"
 #include "game/UnkMagnetColorChange_b0086.h"
 #include "game/UnkTU218.h"
 #include "game/UnkTU39.h"
@@ -31,13 +32,8 @@ using base::math::CVector3D;
 using base::math::UnkVector4D;
 
 // A handle to a playing rumble: current while the target's serial is the handle's.
-struct UnkHandleTarget_b0086 {
-    void* target;
-    u64 serial;
-};
-
 struct UnkHandle {
-    UnkHandleTarget_b0086* target;
+    UnkHandleTarget_ovb0082* target;
     u64 serial;
 
     void* Get() const {

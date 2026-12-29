@@ -51,14 +51,14 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CGrappleBeamGun() override;
-    WeakHandle* beam;  // 0x1880
+    WeakHandle* field_0x1880;  // 0x1880
     WeakHandle* beam_component;  // 0x1888
     bool swinging;  // 0x1890: never true: the check tests the beam's class, not the point's
 };
 static_assert(sizeof(CGrappleBeamGun) == 0x1898, "CGrappleBeamGun size");
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
-static_assert(offsetof(CGrappleBeamGun, beam) == 0x1880, "CGrappleBeamGun::beam");
+static_assert(offsetof(CGrappleBeamGun, field_0x1880) == 0x1880, "CGrappleBeamGun::field_0x1880");
 static_assert(offsetof(CGrappleBeamGun, beam_component) == 0x1888, "CGrappleBeamGun::beam_component");
 static_assert(offsetof(CGrappleBeamGun, swinging) == 0x1890, "CGrappleBeamGun::swinging");
 #pragma GCC diagnostic pop

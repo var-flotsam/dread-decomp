@@ -31,6 +31,7 @@
 #include "game/UnkTU437.h"
 #include "game/sound/CSoundManager.h"
 #include "base/snd/SoundHandle.h"
+#include "game_s2/UnkRefObject.h"
 #include "types.h"
 
 using base::global::CFilePathStrId;
@@ -348,22 +349,14 @@ void fn_7100edd1bc(UnkCallbackOwner_b0011* self, UnkCallback_b0011* callback) {
 
 // ---- Growable arrays ----
 
-// A reference-counted object: the count at +8, destroyed through its vf_0x10 when it drops to zero.
-struct UnkRefCounted_b0011 {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10();  // destroys
-    u32 ref_count;
-};
-
 // A counted pointer; a copy takes the other's object when it has one.
 struct UnkRefPtr_b0011 {
-    UnkRefCounted_b0011* ptr;
+    UnkRefObject* ptr;
 
     UnkRefPtr_b0011(const UnkRefPtr_b0011& other) : ptr(nullptr) {
-        if (UnkRefCounted_b0011* p = other.ptr) {
+        if (UnkRefObject* p = other.ptr) {
             ++p->ref_count;
-            if (UnkRefCounted_b0011* old = ptr) {
+            if (UnkRefObject* old = ptr) {
                 if (--old->ref_count == 0)
                     old->vf_0x10();
             }

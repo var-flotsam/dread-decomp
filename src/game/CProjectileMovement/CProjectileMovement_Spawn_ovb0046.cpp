@@ -20,6 +20,7 @@
 #include "game/UnkTU341.h"
 #include "game/UnkTU54.h"
 #include "game/UnkXformNode.h"
+#include "game_s2/UnkRefObject.h"
 #include "types.h"
 
 struct UnkProjectileState_ovb0046 {
@@ -117,16 +118,8 @@ void fn_7100ac46f0(UnkProjectileFx_ovb0046* self, const base::math::Vector3* at,
 }
 
 
-// An intrusively counted result (count at +8, deleted through its slot 2).
-struct UnkMoveResult_ovb0046 {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10();
-    s32 ref_count;
-};
-
 struct UnkMoveResultRef_ovb0046 {
-    UnkMoveResult_ovb0046* ptr = nullptr;
+    UnkRefObject* ptr = nullptr;
     void Release() {
         if (ptr && --ptr->ref_count == 0)
             ptr->vf_0x10();

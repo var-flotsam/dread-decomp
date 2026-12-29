@@ -13,6 +13,8 @@
 #include "game/CAnimationComponent.h"
 #include "game/CMovementComponent.h"
 #include "game/UnkAnimationComponent.h"
+#include "game/UnkCoreXLink_A2_b73.h"
+#include "game/UnkGroundRequestBase_l99db00.h"
 #include "game/UnkMovementVec_71010d08d4.h"
 #include "game/UnkTU1730.h"
 #include "game/UnkXformNode.h"
@@ -29,18 +31,13 @@ struct UnkGhostAura_b0040;
 bool fn_710030b448(UnkGhostAura_b0040* self, s32 state, bool flag);
 void fn_7100316014();
 
-struct UnkReqBase_l30c7a8 {
-    void* vtable;
-    UnkReqBase_l30c7a8() { vtable = g_unk_7101a22cb8 + 2; }
-};
-
 struct UnkReqSpeed_l30c7a8 {
     f32 x;
     f32 y;
 };
 
 // The parameters of a movement state (the vtable names the state).
-struct UnkRequest_l30c7a8 : UnkReqBase_l30c7a8 {
+struct UnkRequest_l30c7a8 : UnkGroundRequestBase_l99db00 {
     ActionInsertRequest params;
     u32 mode;
     UnkReqSpeed_l30c7a8 speed;
@@ -116,19 +113,13 @@ struct UnkDashLink_l30c7a8 {
     UnkDashActor_l30c7a8* actor;
 };
 
-struct UnkDashTrackLink_l30c7a8 {
-    u8 pad_0x0[0x8];
-    void* context;
-    void (*callback)();
-};
-
 struct UnkDash_l30c7a8 {
     u8 pad_0x0[0xc0];
     UnkDashLink_l30c7a8* link;  // 0xc0
     u8 pad_0xc8[0x390 - 0xc8];
-    UnkDashTrackLink_l30c7a8 track_link;  // 0x390
-    UnkWeakRef track_handle;              // 0x3a8
-    UnkLinkList* listener;                // 0x3b0
+    UnkCoreXLink_A2_b73 track_link;  // 0x390
+    UnkWeakRef track_handle;         // 0x3a8
+    UnkLinkList* listener;           // 0x3b0
     u8 pad_0x3b8[0x3fc - 0x3b8];
     Vector3 start;  // 0x3fc
     f32 direction;  // 0x408
@@ -171,7 +162,7 @@ static inline s32 Sign(f32 v) {
 }
 
 // Unhooks `link` from what the ability's handle refers to and drops the handle.
-static inline void RemoveTrackLink(UnkDash_l30c7a8* self, UnkDashTrackLink_l30c7a8* link) {
+static inline void RemoveTrackLink(UnkDash_l30c7a8* self, UnkCoreXLink_A2_b73* link) {
     if (WeakHandle* handle = self->track_handle.handle) {
         if (UnkWeakTarget* target = handle->target)
             fn_710117b3f0(target, link);
@@ -246,7 +237,7 @@ void fn_710030c7a8(UnkDash_l30c7a8* self) {
         --self->field_0x454;
     }
 
-    UnkDashTrackLink_l30c7a8* link = &self->track_link;
+    UnkCoreXLink_A2_b73* link = &self->track_link;
     link->context = self;
     link->callback = fn_7100316014;
     UnkWeakTarget* track = reinterpret_cast<UnkWeakTarget*>(self->link->actor->animation);

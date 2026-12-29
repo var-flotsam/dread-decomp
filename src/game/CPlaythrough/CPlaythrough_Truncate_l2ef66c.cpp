@@ -4,6 +4,7 @@
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkReflCast.h"
+#include "game_s2/UnkRefObject.h"
 #include "types.h"
 
 using base::global::CStrId;
@@ -27,16 +28,8 @@ inline UnkNamedValue_l2ef66c::~UnkNamedValue_l2ef66c() {
 
 using UnkNamedValues_l2ef66c = base::global::CRntVector<UnkNamedValue_l2ef66c>;
 
-// A reference-counted object, destroyed through its vtable (slot 0x10) when the last reference goes.
-struct UnkCounted_l2ef66c {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10();
-    u32 ref_count;
-};
-
 struct UnkCountedRef_l2ef66c {
-    UnkCounted_l2ef66c* ptr;
+    UnkRefObject* ptr;
 
     ~UnkCountedRef_l2ef66c() {
         if (auto* held = ptr; held && --held->ref_count == 0)

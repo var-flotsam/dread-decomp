@@ -1,6 +1,7 @@
 // CCharClassMushroomPlatformComponent's unit: the component's constructor: the base, two copies of a default
 // 2D value, an empty bounding box, a member object, four value holders and a listener bound to this object.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "base/StateMachine.h"
 #include "base/core/CBaseObject.h"
 #include "base/math/CVector.h"
 #include "base/math/UnkZeroVector3.h"
@@ -19,11 +20,6 @@ struct UnkMushroomMember_l88ccd8 {
     u32 field_0x20;
 };
 
-struct UnkMushroomDelegate_l88ccd8 {
-    void* object;
-    void (*function)();
-};
-
 // A value holder: its number, a value with its type, and three delegates.
 struct UnkMushroomValueHolder_l88ccd8 {
     void** vtable;
@@ -33,9 +29,9 @@ struct UnkMushroomValueHolder_l88ccd8 {
     u64 field_0x20;
     u32 field_0x28;
     u32 field_0x2c;
-    UnkMushroomDelegate_l88ccd8 field_0x30;
-    UnkMushroomDelegate_l88ccd8 field_0x40;
-    UnkMushroomDelegate_l88ccd8 field_0x50;
+    base::StateCallback field_0x30;
+    base::StateCallback field_0x40;
+    base::StateCallback field_0x50;
     u64 field_0x60;
     u64 field_0x68;
 };

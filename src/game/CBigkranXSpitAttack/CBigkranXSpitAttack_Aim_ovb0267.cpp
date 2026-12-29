@@ -1,5 +1,6 @@
 // CBigkranXSpitAttack: the aim query fn_71003f2024 and what the attack keeps of its answer.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "base/RefCounted.h"
 #include "base/math/Matrix44.h"
 
 #include "game/UnkActor.h"
@@ -7,30 +8,23 @@
 #include "game/UnkXformNode.h"
 #include "types.h"
 
-struct UnkRefCounted_ovb0267 {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void Delete();
-    s32 ref_count;
-};
-
 struct UnkHandleA_ovb0267 {
-    UnkRefCounted_ovb0267* ptr;
+    base::RefCounted* ptr;
     UnkHandleA_ovb0267() : ptr(nullptr) {}
     UnkHandleA_ovb0267& operator=(const UnkHandleA_ovb0267& o);  // fn_71002a5d1c
     ~UnkHandleA_ovb0267() {
-        UnkRefCounted_ovb0267* old = ptr;
+        base::RefCounted* old = ptr;
         if (old && --old->ref_count == 0)
             old->Delete();
     }
 };
 
 struct UnkHandleB_ovb0267 {
-    UnkRefCounted_ovb0267* ptr;
+    base::RefCounted* ptr;
     UnkHandleB_ovb0267() : ptr(nullptr) {}
     UnkHandleB_ovb0267& operator=(const UnkHandleB_ovb0267& o);  // fn_71002a5d1c
     ~UnkHandleB_ovb0267() {
-        UnkRefCounted_ovb0267* old = ptr;
+        base::RefCounted* old = ptr;
         if (old && --old->ref_count == 0)
             old->Delete();
     }

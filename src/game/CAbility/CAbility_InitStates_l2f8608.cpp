@@ -1,6 +1,7 @@
 // CAbility's unit (tools/tu_map.py unit 427): sets up the ability's state machine, registering each of its six
 // states once by id and binding their callbacks to the ability, then calls fn_71002f8848.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "base/StateMachine.h"
 #include "game/CAbility.h"
 #include "types.h"
 
@@ -17,19 +18,14 @@ void fn_71002fab04();
 
 struct UnkAbilityMachine_l2f8608;
 
-struct UnkAbilityDelegate_l2f8608 {
-    void* object;
-    void (*function)();
-};
-
 struct UnkAbilityState_l2f8608 {
     void** vtable;
     UnkAbilityMachine_l2f8608* machine;
     u32 id;
     u8 pad_0x14[0x30 - 0x14];
-    UnkAbilityDelegate_l2f8608 field_0x30;
-    UnkAbilityDelegate_l2f8608 field_0x40;
-    UnkAbilityDelegate_l2f8608 field_0x50;
+    base::StateCallback field_0x30;
+    base::StateCallback field_0x40;
+    base::StateCallback field_0x50;
     u8 pad_0x60[0x70 - 0x60];
 };
 static_assert(sizeof(UnkAbilityState_l2f8608) == 0x70, "layout");

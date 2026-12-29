@@ -9,6 +9,7 @@
 #include "base/UnkDefaultAllocator.h"
 #include "base/ErasedValueVector.h"
 #include "game/UnkTU324.h"
+#include "game/media/UnkMedia324.h"
 #include "types.h"
 
 struct UnkMovieRef_b0217 {
@@ -75,11 +76,6 @@ void fn_710022037c(UnkMovieSmartPtrVector_b0217* self, u32 n) {
 struct UnkRefObj_7100f00f4c;
 struct UnkMedia324_b0217;
 
-struct UnkMediaListener_b0217 {
-    void* context;
-    void (*callback)(void* context, UnkMedia324_b0217* media, u32 arg);
-};
-
 struct UnkMediaTrackV_b0217_ovb0217 {
     virtual void vf_0x0();
     virtual void vf_0x8();
@@ -116,8 +112,8 @@ struct UnkMedia324_b0217 {
     u32 track_count;             // 0x68
     u8 pad_0x6c[0x1c];
     u8 table[0x698];  // 0x88
-    UnkMediaListener_b0217* listeners;  // 0x720
-    u32 listener_count;                 // 0x728
+    UnkMediaListener324* listeners;  // 0x720
+    u32 listener_count;              // 0x728
     u8 pad_0x72c[0x214];
     nn::os::MutexType listener_lock;  // 0x940
     nn::os::MutexType lock;           // 0x960
@@ -130,8 +126,8 @@ static inline void SetState(UnkMedia324_b0217* self, s32 state) {
     fn_710006691c(&self->listener_lock);
     self->previous_state = self->state;
     self->state = state;
-    for (UnkMediaListener_b0217* it = self->listeners, *end = it + self->listener_count; it != end; ++it)
-        it->callback(it->context, self, 0);
+    for (UnkMediaListener324* it = self->listeners, *end = it + self->listener_count; it != end; ++it)
+        it->callback(it->context, reinterpret_cast<UnkMedia324*>(self), 0);
     fn_7100066920(&self->listener_lock);
 }
 

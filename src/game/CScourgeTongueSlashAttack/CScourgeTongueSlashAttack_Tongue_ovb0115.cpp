@@ -26,6 +26,7 @@
 #include "game/UnkBroadphaseObject.h"
 #include "game/UnkCollisionRecord.h"
 #include "game/UnkManager_71726af468.h"
+#include "game/UnkQueryRef_l696088.h"
 #include "game/UnkTU394.h"
 #include "game/UnkXformNode.h"
 #include "game/logic/collision/CPolygonCollectionShape.h"
@@ -98,19 +99,9 @@ struct UnkAttackNodeList_ovb0115 : base::UnkVtableList<UnkListNode<0x8>> {
 
 // The query an attack check takes: built by fn_71002c6f80 from the actor and the parameters.
 struct UnkAttackQuery_ovb0115;
-// A counted reference released on destruction.
-struct UnkAttackRef_ovb0115 {
-    UnkRefObject* p;
-    ~UnkAttackRef_ovb0115() {
-        if (p) {
-            if (--p->ref_count == 0)
-                p->vf_0x10();
-        }
-    }
-};
 
 struct UnkAttackQuery_ovb0115 {
-    UnkAttackRef_ovb0115 ref;
+    UnkQueryRef_l696088 ref;
     f32 distance[2];  // 0x8
     u8 pad_0x10[0x18];
     UnkAttackNodeList_ovb0115 nodes;  // 0x28

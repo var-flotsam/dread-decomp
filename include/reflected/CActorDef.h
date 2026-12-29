@@ -28,26 +28,26 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CActorDef() override;
-    bool pooled;  // 0x60
-    s32 pool_size;  // 0x64
+    bool field_0x60;  // 0x60
+    s32 field_0x64;  // 0x64
     bool field_0x68;  // 0x68
     bool field_0x69;  // 0x69
     bool field_0x6a;  // 0x6a
-    base::global::CRntVector<base::global::CStrId> sub_actors;  // 0x70
+    base::global::CRntVector<base::global::CStrId> field_0x70;  // 0x70
     base::global::CStrId name;  // 0x98
-    base::global::CRntVector<CActorComponentDef*> components;  // 0xa0
-    bool loaded_at_startup;  // 0xc8
+    base::global::CRntVector<CActorComponentDef*> field_0xa0;  // 0xa0
+    bool field_0xc8;  // 0xc8
 };
 static_assert(sizeof(CActorDef) == 0xd0, "CActorDef size");
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
-static_assert(offsetof(CActorDef, pooled) == 0x60, "CActorDef::pooled");
-static_assert(offsetof(CActorDef, pool_size) == 0x64, "CActorDef::pool_size");
+static_assert(offsetof(CActorDef, field_0x60) == 0x60, "CActorDef::field_0x60");
+static_assert(offsetof(CActorDef, field_0x64) == 0x64, "CActorDef::field_0x64");
 static_assert(offsetof(CActorDef, field_0x68) == 0x68, "CActorDef::field_0x68");
 static_assert(offsetof(CActorDef, field_0x69) == 0x69, "CActorDef::field_0x69");
 static_assert(offsetof(CActorDef, field_0x6a) == 0x6a, "CActorDef::field_0x6a");
-static_assert(offsetof(CActorDef, sub_actors) == 0x70, "CActorDef::sub_actors");
+static_assert(offsetof(CActorDef, field_0x70) == 0x70, "CActorDef::field_0x70");
 static_assert(offsetof(CActorDef, name) == 0x98, "CActorDef::name");
-static_assert(offsetof(CActorDef, components) == 0xa0, "CActorDef::components");
-static_assert(offsetof(CActorDef, loaded_at_startup) == 0xc8, "CActorDef::loaded_at_startup");
+static_assert(offsetof(CActorDef, field_0xa0) == 0xa0, "CActorDef::field_0xa0");
+static_assert(offsetof(CActorDef, field_0xc8) == 0xc8, "CActorDef::field_0xc8");
 #pragma GCC diagnostic pop

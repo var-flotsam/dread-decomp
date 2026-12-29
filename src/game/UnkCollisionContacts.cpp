@@ -15,6 +15,7 @@
 #include "base/math/CVectorOps.h"
 #include "base/math/UnkSegment2D.h"
 #include "base/spatial/COBox2D.h"
+#include "game/UnkCircle2D.h"
 #include "game/UnkContactSink.h"
 #include "game/UnkLocalQuery.h"
 #include "game/UnkNoContext.h"
@@ -159,12 +160,6 @@ static_assert(sizeof(UnkShape) == 0xa8, "UnkShape layout");
 static inline const void* Geometry(const UnkShape* s) {
     return reinterpret_cast<const u8*>(s) + sizeof(UnkShape);
 }
-
-// A circle at the origin with the radius of the shape at +0xa8.
-struct UnkCircle2D {
-    f32 x, y;
-    f32 radius;
-};
 
 static inline UnkCircle2D CircleAtOrigin(f32 radius) {
     UnkCircle2D c;

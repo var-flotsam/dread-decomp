@@ -13,6 +13,7 @@
 #include "base/global/CRntString.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
+#include "game/UnkPool252.h"
 #include "game/UnkTU204.h"
 #include "game/UnkTU225.h"
 #include "game/UnkTU226.h"
@@ -26,11 +27,6 @@ struct UnkAnimPlayer;
 struct UnkAnimResource;
 struct UnkNamedEntry_71001b47b4;
 UnkNamedEntry_71001b47b4** fn_71001b459c(void* entries, u32 index);
-
-struct UnkPool_l1b3fb8 {
-    u64 field_0x0;
-    base::global::CRntDictionary<u64, u64> objects;  // 0x8: each object its own value
-};
 
 struct UnkAnimInfo_l1b3fb8 {
     u8 pad_0x0[0xc];
@@ -146,7 +142,7 @@ void fn_71001b3fb8(UnkAnimPlayer* player, UnkAnimResource* animations) {
 
     UnkAnimData_l1b3fb8* data = resource->data;
     const u32 count = data->count;
-    auto* pool = static_cast<UnkPool_l1b3fb8*>(g_unk_716e34c2e0);
+    auto* pool = static_cast<UnkPool252*>(g_unk_716e34c2e0);
     for (u32 i = 0; i < count; ++i) {
         auto* entry = static_cast<UnkAnimEntry_l1b3fb8*>(AllocateObject(sizeof(UnkAnimEntry_l1b3fb8), 0x2b));
         new (&entry->name) CStrId();

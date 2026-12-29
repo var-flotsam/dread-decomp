@@ -8,7 +8,9 @@
 #include "game/AnimTime.h"
 #include "game/CAnimationComponent.h"
 #include "game/CCollisionComponent.h"
+#include "game/UnkAnimUpdate.h"
 #include "game/UnkAnimationComponent.h"
+#include "game/UnkFlags_7101176ea8.h"
 #include "game/UnkTU1141.h"
 #include "game/UnkTU127.h"
 #include "game/UnkTU1730.h"
@@ -16,35 +18,10 @@
 
 using base::global::CStrId;
 
-// A request's mode (passed by value, through memory), as CAnimationComponent_Tracks_ovb0009.cpp
-// defines it.
-struct UnkFlags_7101176ea8 {
-    u32 value;
-    UnkFlags_7101176ea8(u32 v) : value(v) {}
-    UnkFlags_7101176ea8(const UnkFlags_7101176ea8& o) : value(o.value) {}
-    UnkFlags_7101176ea8& operator=(const UnkFlags_7101176ea8& o) {
-        value = o.value;
-        return *this;
-    }
-};
-
-struct UnkStruct_71007142e8;
 struct UnkAnimEffect;
 
 // The main track's name hash.
 static const u64 kMainTrack_l176784 = 0xf4061ff25a2163d6;
-
-struct alignas(8) UnkAnimChannel_l176784 {
-    u8 data[0x70];
-    UnkAnimChannel_l176784() { fn_71007142e8(reinterpret_cast<UnkStruct_71007142e8*>(this)); }
-};
-
-// What fn_71002d58e4 is given: a time step, a flag and three channels.
-struct UnkAnimUpdate_l176784 {
-    f32 dt;
-    bool flag;
-    UnkAnimChannel_l176784 channels[3];
-};
 
 // A 0x5c-byte record of floats (base/UnkInitRecord_0x5c.h: zeroes and unit scales), copied field by field.
 struct UnkAnimRecord_l176784 {
@@ -179,7 +156,7 @@ void fn_7101176784(UnkAnimComponent_l176784* self) {
         u32 mask = base::global::timeline::AllLayers().bits;
         self->Send(id, kMainTrack_l176784, 1, g_action_blend_time_zero, g_anim_time_ref_start, mask);
         self->vf_0x168(0.0f);
-        UnkAnimUpdate_l176784 update;
+        UnkAnimUpdate update;
         update.flag = false;
         update.dt = 0.0f;
         fn_71002d58e4(reinterpret_cast<UnkParent_71002d58e4*>(self->tracks), &update.dt);

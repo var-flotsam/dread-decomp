@@ -36,7 +36,7 @@ public:
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CFlyingFollowPathAction() override;
     SLogicPath* path = nullptr;  // 0x30
-    IPath::EType path_type = IPath::EType::Loop;  // 0x38
+    IPath::EType field_0x38 = IPath::EType::Loop;  // 0x38
     f32 fAcceleration;  // 0x3c
     f32 fSpeedMultiplier;  // 0x40
     f32 fHareDistance;  // 0x44
@@ -46,20 +46,20 @@ public:
     bool patrol_anim_started;  // 0x50: also set when no patrol animation is asked for
     bool bIgnoreCollisionInPath;  // 0x51
     base::global::CStrId sPatrolAnim;  // 0x58
-    NavigationCallback path_end_callback = {};  // 0x60
-    bool path_ended = false;  // 0x70
+    NavigationCallback field_0x60 = {};  // 0x60
+    bool field_0x70 = false;  // 0x70
     bool bShouldSetPatrolAnim;  // 0x71
     bool bUseSteering;  // 0x72
     bool bRestartnOnPush;  // 0x73
     bool bUseDesiredViewDirAsInitialDir;  // 0x74
-    f32 time_since_start = -1.0f;  // 0x78
+    f32 field_0x78 = -1.0f;  // 0x78
 };
 }  // namespace behaviortree
 static_assert(sizeof(behaviortree::CFlyingFollowPathAction) == 0x80, "behaviortree::CFlyingFollowPathAction size");
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
 static_assert(offsetof(behaviortree::CFlyingFollowPathAction, path) == 0x30, "behaviortree::CFlyingFollowPathAction::path");
-static_assert(offsetof(behaviortree::CFlyingFollowPathAction, path_type) == 0x38, "behaviortree::CFlyingFollowPathAction::path_type");
+static_assert(offsetof(behaviortree::CFlyingFollowPathAction, field_0x38) == 0x38, "behaviortree::CFlyingFollowPathAction::field_0x38");
 static_assert(offsetof(behaviortree::CFlyingFollowPathAction, fAcceleration) == 0x3c, "behaviortree::CFlyingFollowPathAction::fAcceleration");
 static_assert(offsetof(behaviortree::CFlyingFollowPathAction, fSpeedMultiplier) == 0x40, "behaviortree::CFlyingFollowPathAction::fSpeedMultiplier");
 static_assert(offsetof(behaviortree::CFlyingFollowPathAction, fHareDistance) == 0x44, "behaviortree::CFlyingFollowPathAction::fHareDistance");
@@ -67,11 +67,11 @@ static_assert(offsetof(behaviortree::CFlyingFollowPathAction, bLookAtMoveDir) ==
 static_assert(offsetof(behaviortree::CFlyingFollowPathAction, patrol_anim_started) == 0x50, "behaviortree::CFlyingFollowPathAction::patrol_anim_started");
 static_assert(offsetof(behaviortree::CFlyingFollowPathAction, bIgnoreCollisionInPath) == 0x51, "behaviortree::CFlyingFollowPathAction::bIgnoreCollisionInPath");
 static_assert(offsetof(behaviortree::CFlyingFollowPathAction, sPatrolAnim) == 0x58, "behaviortree::CFlyingFollowPathAction::sPatrolAnim");
-static_assert(offsetof(behaviortree::CFlyingFollowPathAction, path_end_callback) == 0x60, "behaviortree::CFlyingFollowPathAction::path_end_callback");
-static_assert(offsetof(behaviortree::CFlyingFollowPathAction, path_ended) == 0x70, "behaviortree::CFlyingFollowPathAction::path_ended");
+static_assert(offsetof(behaviortree::CFlyingFollowPathAction, field_0x60) == 0x60, "behaviortree::CFlyingFollowPathAction::field_0x60");
+static_assert(offsetof(behaviortree::CFlyingFollowPathAction, field_0x70) == 0x70, "behaviortree::CFlyingFollowPathAction::field_0x70");
 static_assert(offsetof(behaviortree::CFlyingFollowPathAction, bShouldSetPatrolAnim) == 0x71, "behaviortree::CFlyingFollowPathAction::bShouldSetPatrolAnim");
 static_assert(offsetof(behaviortree::CFlyingFollowPathAction, bUseSteering) == 0x72, "behaviortree::CFlyingFollowPathAction::bUseSteering");
 static_assert(offsetof(behaviortree::CFlyingFollowPathAction, bRestartnOnPush) == 0x73, "behaviortree::CFlyingFollowPathAction::bRestartnOnPush");
 static_assert(offsetof(behaviortree::CFlyingFollowPathAction, bUseDesiredViewDirAsInitialDir) == 0x74, "behaviortree::CFlyingFollowPathAction::bUseDesiredViewDirAsInitialDir");
-static_assert(offsetof(behaviortree::CFlyingFollowPathAction, time_since_start) == 0x78, "behaviortree::CFlyingFollowPathAction::time_since_start");
+static_assert(offsetof(behaviortree::CFlyingFollowPathAction, field_0x78) == 0x78, "behaviortree::CFlyingFollowPathAction::field_0x78");
 #pragma GCC diagnostic pop

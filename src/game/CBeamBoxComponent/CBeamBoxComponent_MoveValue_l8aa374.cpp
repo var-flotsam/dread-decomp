@@ -2,10 +2,8 @@
 // or refers to into another, for an array of callback sets each with a string id.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkCollectionIter.h"
-#include "base/ErasedValueVector.h"
-#include "base/CountedRef.h"
 #include "base/global/CStrId.h"
-#include "game/UnkCallbackBase.h"
+#include "game/UnkMovedCallbackEntry.h"
 #include "types.h"
 
 using base::global::CStrId;
@@ -31,28 +29,8 @@ struct UnkMovedStrId_l8aa374 : CStrId {
     }
 };
 
-// A callback set with the refcounted owner it belongs to.
-struct UnkCallbackSet_l8aa374 : UnkCallbackBase {
-    virtual void vf8();
-    base::CountedRef owner;
-
-    UnkCallbackSet_l8aa374& operator=(UnkCallbackSet_l8aa374&& other) {
-        fn_710031d208(&owner, &other.owner);
-        field_0x30 = other.field_0x30;
-        fn_710023b29c(&path, &other.path);
-        other.field_0x30 = 0;
-        fn_7100ad3588(&other.path);
-        if (base::RefCounted* p = other.owner.ptr) {
-            if (--p->ref_count == 0)
-                p->Delete();
-            other.owner.ptr = nullptr;
-        }
-        return *this;
-    }
-};
-
 struct UnkEntry_l8aa374 {
-    UnkCallbackSet_l8aa374 set;
+    UnkMovedCallbackSet set;
     UnkMovedStrId_l8aa374 id;
 };
 
@@ -63,13 +41,13 @@ UnkEntryValue_l8aa374* fn_71008aa374(UnkEntryValue_l8aa374* self, UnkEntryValue_
         self->Index() = other->value.index;
         UnkEntry_l8aa374& src = other->value.element;
         UnkEntry_l8aa374& dst = self->Element();
-        dst.set = static_cast<UnkCallbackSet_l8aa374&&>(src.set);
+        dst.set = static_cast<UnkMovedCallbackSet&&>(src.set);
         dst.id.Take(src.id);
     } else if (other->state == 2) {
         self->Index() = *other->ref.index;
         UnkEntry_l8aa374& src = *other->ref.element;
         UnkEntry_l8aa374& dst = self->Element();
-        dst.set = static_cast<UnkCallbackSet_l8aa374&&>(src.set);
+        dst.set = static_cast<UnkMovedCallbackSet&&>(src.set);
         dst.id.Take(src.id);
     }
     return self;

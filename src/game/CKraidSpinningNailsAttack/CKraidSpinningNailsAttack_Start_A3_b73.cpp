@@ -12,6 +12,7 @@
 #include "game/CKraidAttack.h"
 #include "game/CKraidSpinningNailsDef.h"
 #include "game/UnkActor.h"
+#include "game/UnkCoreXLink_A2_b73.h"
 #include "game/UnkKraidAI_l5f7058.h"
 #include "game/UnkTU2772.h"
 #include "game_s2/WeakHandle.h"
@@ -24,17 +25,11 @@ void fn_71005f7968();
 
 struct UnkTunable;
 
-struct UnkKraidNailsLink_A3_b73 {
-    u8 pad_0x0[0x8];
-    void* context;
-    void (*callback)();
-};
-
 struct UnkKraidNailsAttack_A3_b73 {
     u8 pad_0x0[0x8];
     UnkActor* owner;
     u8 pad_0x10[0x20];
-    UnkKraidNailsLink_A3_b73 link;  // 0x30
+    UnkCoreXLink_A2_b73 link;  // 0x30
     UnkWeakRef handle;          // 0x48
     u32 index;
     u32 slot;
@@ -44,7 +39,7 @@ struct UnkKraidNailsAttack_A3_b73 {
 
 void CKraidSpinningNailsAttack_StartAndSelectPattern(UnkKraidNailsAttack_A3_b73* self) {
     fn_71005f2018(reinterpret_cast<char*>(self));
-    UnkKraidNailsLink_A3_b73* link = &self->link;
+    UnkCoreXLink_A2_b73* link = &self->link;
     link->context = self;
     link->callback = fn_71005f7968;
     UnkWeakTarget* track = static_cast<UnkWeakTarget*>(self->owner->field_0x220);

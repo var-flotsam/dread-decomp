@@ -21,6 +21,7 @@
 #include "game/CCollisionComponent.h"
 #include "game/CGunComponent.h"
 #include "game/UnkActor.h"
+#include "game/UnkHitVec_l64b884.h"
 #include "game/UnkQueryBox.h"
 #include "game/UnkTU2509.h"
 #include "game/UnkTU2523.h"
@@ -261,16 +262,11 @@ struct UnkTempList_l31acdc : base::global::CRntVector<T*> {
     ~UnkTempList_l31acdc() { this->Free(); }
 };
 
-struct UnkHitVec_l31acdc {
-    f32 x, y, z;
-    UnkHitVec_l31acdc(f32 x_, f32 y_, f32 z_) : x(x_), y(y_), z(z_) {}
-};
-
 struct UnkCollisionHit_l31acdc {
     s32 id;
-    UnkHitVec_l31acdc point;
-    UnkHitVec_l31acdc field_0x10;
-    UnkHitVec_l31acdc normal;
+    UnkHitVec_l64b884 point;
+    UnkHitVec_l64b884 field_0x10;
+    UnkHitVec_l64b884 normal;
     u32 field_0x28;
     u32 flags;
 

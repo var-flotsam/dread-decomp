@@ -11,6 +11,7 @@
 #include "game/CMovementComponent.h"
 #include "game/UnkActionSend.h"
 #include "game/UnkBufferStringPool.h"
+#include "game/UnkCollisionHit_l64b884.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkGameManagerIdTable.h"
 #include "game/UnkSegmentShape.h"
@@ -88,42 +89,9 @@ struct UnkLeapAI_l108280 {
 
 // ---- the collision-tree segment query (as src/game/UnkTU1501/UnkTU1501_FloorProbe_l9ee384.cpp spells it) ----
 
-struct UnkHitRef_l108280 {
-    base::RefCounted* ptr;
-
-    UnkHitRef_l108280() : ptr(nullptr) {}
-    ~UnkHitRef_l108280() {
-        if (base::RefCounted* p = ptr) {
-            if (--p->ref_count == 0)
-                p->Delete();
-        }
-    }
-};
-
-struct UnkHitVec_l108280 {
-    f32 x, y, z;
-    UnkHitVec_l108280(f32 x_, f32 y_, f32 z_) : x(x_), y(y_), z(z_) {}
-};
-
-struct UnkHit_l108280 {
-    UnkHitRef_l108280 object;
-    UnkHitRef_l108280 field_0x8;
-    s32 id;
-    UnkHitVec_l108280 point;
-    UnkHitVec_l108280 field_0x20;
-    UnkHitVec_l108280 normal;
-    u32 field_0x38;
-    u32 flags;
-    u32 field_0x40;
-
-    UnkHit_l108280()
-        : id(-1), point(0.0f, 0.0f, 0.0f), field_0x20(0.0f, 0.0f, 0.0f), normal(0.0f, 0.0f, 0.0f), field_0x38(0),
-          flags(0), field_0x40(0) {}
-};
-
 struct UnkSegmentQuery_l108280 {
     void** vtable;
-    UnkHit_l108280 hit;
+    UnkCollisionHit_l64b884 hit;
     bool field_0x50;
     u32 field_0x54;
     CVector3D origin;

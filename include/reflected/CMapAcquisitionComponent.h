@@ -36,37 +36,37 @@ public:
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CMapAcquisitionComponent() override;
     base::global::CStrId sLiteralID;  // 0x540
-    base::StateMachine map_state_machine;  // 0x548
-    std::array<base::CallbackState, 4> map_states;  // 0x5f8
-    bool can_end_use;  // 0x7b8
-    bool plain_end_action;  // 0x7b9
-    base::reflection::PropertyBlackboardIds map_blackboard_ids;  // 0x7c0
-    CCharClassMapAcquisitionComponent* map_acquisition_def;  // 0x7f8
-    f32 step_time;  // 0x800
-    f32 question_delay;  // 0x804
-    f32 min_step_time;  // 0x808
-    f32 step_started;  // 0x80c
-    f32 music_time;  // 0x810
-    f32 game_saved;  // 0x814
+    base::StateMachine field_0x548;  // 0x548
+    std::array<base::CallbackState, 4> field_0x5f8;  // 0x5f8
+    bool field_0x7b8;  // 0x7b8
+    bool field_0x7b9;  // 0x7b9
+    base::reflection::PropertyBlackboardIds field_0x7c0;  // 0x7c0
+    CCharClassMapAcquisitionComponent* field_0x7f8;  // 0x7f8
+    f32 field_0x800;  // 0x800
+    f32 field_0x804;  // 0x804
+    f32 field_0x808;  // 0x808
+    f32 field_0x80c;  // 0x80c
+    f32 field_0x810;  // 0x810
+    f32 field_0x814;  // 0x814
     f32 cube_map_intensity;  // 0x818
-    TimelineListener map_timeline_listener;  // 0x820
+    TimelineListener field_0x820;  // 0x820
 };
 static_assert(sizeof(CMapAcquisitionComponent) == 0x840, "CMapAcquisitionComponent size");
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
 static_assert(offsetof(CMapAcquisitionComponent, sLiteralID) == 0x540, "CMapAcquisitionComponent::sLiteralID");
-static_assert(offsetof(CMapAcquisitionComponent, map_state_machine) == 0x548, "CMapAcquisitionComponent::map_state_machine");
-static_assert(offsetof(CMapAcquisitionComponent, map_states) == 0x5f8, "CMapAcquisitionComponent::map_states");
-static_assert(offsetof(CMapAcquisitionComponent, can_end_use) == 0x7b8, "CMapAcquisitionComponent::can_end_use");
-static_assert(offsetof(CMapAcquisitionComponent, plain_end_action) == 0x7b9, "CMapAcquisitionComponent::plain_end_action");
-static_assert(offsetof(CMapAcquisitionComponent, map_blackboard_ids) == 0x7c0, "CMapAcquisitionComponent::map_blackboard_ids");
-static_assert(offsetof(CMapAcquisitionComponent, map_acquisition_def) == 0x7f8, "CMapAcquisitionComponent::map_acquisition_def");
-static_assert(offsetof(CMapAcquisitionComponent, step_time) == 0x800, "CMapAcquisitionComponent::step_time");
-static_assert(offsetof(CMapAcquisitionComponent, question_delay) == 0x804, "CMapAcquisitionComponent::question_delay");
-static_assert(offsetof(CMapAcquisitionComponent, min_step_time) == 0x808, "CMapAcquisitionComponent::min_step_time");
-static_assert(offsetof(CMapAcquisitionComponent, step_started) == 0x80c, "CMapAcquisitionComponent::step_started");
-static_assert(offsetof(CMapAcquisitionComponent, music_time) == 0x810, "CMapAcquisitionComponent::music_time");
-static_assert(offsetof(CMapAcquisitionComponent, game_saved) == 0x814, "CMapAcquisitionComponent::game_saved");
+static_assert(offsetof(CMapAcquisitionComponent, field_0x548) == 0x548, "CMapAcquisitionComponent::field_0x548");
+static_assert(offsetof(CMapAcquisitionComponent, field_0x5f8) == 0x5f8, "CMapAcquisitionComponent::field_0x5f8");
+static_assert(offsetof(CMapAcquisitionComponent, field_0x7b8) == 0x7b8, "CMapAcquisitionComponent::field_0x7b8");
+static_assert(offsetof(CMapAcquisitionComponent, field_0x7b9) == 0x7b9, "CMapAcquisitionComponent::field_0x7b9");
+static_assert(offsetof(CMapAcquisitionComponent, field_0x7c0) == 0x7c0, "CMapAcquisitionComponent::field_0x7c0");
+static_assert(offsetof(CMapAcquisitionComponent, field_0x7f8) == 0x7f8, "CMapAcquisitionComponent::field_0x7f8");
+static_assert(offsetof(CMapAcquisitionComponent, field_0x800) == 0x800, "CMapAcquisitionComponent::field_0x800");
+static_assert(offsetof(CMapAcquisitionComponent, field_0x804) == 0x804, "CMapAcquisitionComponent::field_0x804");
+static_assert(offsetof(CMapAcquisitionComponent, field_0x808) == 0x808, "CMapAcquisitionComponent::field_0x808");
+static_assert(offsetof(CMapAcquisitionComponent, field_0x80c) == 0x80c, "CMapAcquisitionComponent::field_0x80c");
+static_assert(offsetof(CMapAcquisitionComponent, field_0x810) == 0x810, "CMapAcquisitionComponent::field_0x810");
+static_assert(offsetof(CMapAcquisitionComponent, field_0x814) == 0x814, "CMapAcquisitionComponent::field_0x814");
 static_assert(offsetof(CMapAcquisitionComponent, cube_map_intensity) == 0x818, "CMapAcquisitionComponent::cube_map_intensity");
-static_assert(offsetof(CMapAcquisitionComponent, map_timeline_listener) == 0x820, "CMapAcquisitionComponent::map_timeline_listener");
+static_assert(offsetof(CMapAcquisitionComponent, field_0x820) == 0x820, "CMapAcquisitionComponent::field_0x820");
 #pragma GCC diagnostic pop

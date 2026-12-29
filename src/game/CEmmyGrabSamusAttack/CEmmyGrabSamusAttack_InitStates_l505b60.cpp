@@ -1,15 +1,11 @@
 // CEmmyGrabSamusAttack: sets up the attack's state machine. Registers its thirteen states (each once,
 // by id), binds their callbacks to the attack, then requests state 1.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "base/StateMachine.h"
 #include "base/UnkCountedArray.h"
 #include "types.h"
 
 struct UnkEmmyGrabMachine_l505b60;
-
-struct UnkEmmyGrabDelegate_l505b60 {
-    void* object;
-    void (*function)();
-};
 
 struct UnkEmmyGrabState_l505b60 {
     virtual void vf_0x0();
@@ -20,9 +16,9 @@ struct UnkEmmyGrabState_l505b60 {
     UnkEmmyGrabMachine_l505b60* machine;
     s32 id;
     u8 pad_0x14[0x1c];
-    UnkEmmyGrabDelegate_l505b60 field_0x30;
-    UnkEmmyGrabDelegate_l505b60 field_0x40;
-    UnkEmmyGrabDelegate_l505b60 field_0x50;
+    base::StateCallback field_0x30;
+    base::StateCallback field_0x40;
+    base::StateCallback field_0x50;
     u8 pad_0x60[0x10];
 };
 static_assert(sizeof(UnkEmmyGrabState_l505b60) == 0x70, "layout");

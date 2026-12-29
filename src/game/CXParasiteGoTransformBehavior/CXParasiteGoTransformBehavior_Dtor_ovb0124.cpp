@@ -3,28 +3,22 @@
 // then its path) and an array of 0x40-byte polymorphic elements at +0x60.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/ErasedValueVector.h"
+#include "base/RefCounted.h"
 #include "base/global/CRntVector.h"
 #include "game/CXParasiteGoTransformBehavior.h"
 #include "game/UnkTU341.h"
 #include "types.h"
-
-struct UnkGoRefCounted_ovb0124 {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void Delete();
-    s32 ref_count;
-};
 
 // A callback set (vtable 0x7101a20950 over its base 0x7101a20998): the path and a refcounted owner.
 struct UnkGoCallbackSet_ovb0124 {
     void** vtable;
     OwnedErasedValueVector path;  // 0x8
     u32 field_0x30;
-    UnkGoRefCounted_ovb0124* owner;  // 0x38
+    base::RefCounted* owner;  // 0x38
 
     void Destroy() {
         vtable = g_unk_7101a20950 + 2;
-        if (UnkGoRefCounted_ovb0124* p = owner) {
+        if (base::RefCounted* p = owner) {
             if (--p->ref_count == 0)
                 p->Delete();
         }

@@ -39,7 +39,7 @@ public:
     base::math::CVector3D view_dir = {1.0f, 0.0f, 0.0f};  // 0x58: the direction the owner looks in (the name is the key's, ViewDirX)
     base::math::CVector3D last_view_dir = {1.0f, 0.0f, 0.0f};  // 0x64: view_dir as of the step before
     base::math::CVector3D desired_view_dir = {1.0f, 0.0f, 0.0f};  // 0x70: the direction the owner is to turn to (the name is the event's, SetDesiredViewDirToPlayer)
-    f32 speed = 0.0f;  // 0x7c: for a projectile, a factor of its definition's fSpeed (of initial_speed for Kraid's nails)
+    f32 speed = 0.0f;  // 0x7c: for a projectile, a factor of its definition's fSpeed (of field_0x5d4 for Kraid's nails)
     f32 last_speed = 0.0f;  // 0x80: speed as of the step before
     base::math::CVector3D origin_pos = {};  // 0x84: the position the component started from (the name is the key's, OriginPos)
     base::math::CVector3D origin_ang = {};  // 0x90: the angles the component started from (the name is the key's, OriginAng)

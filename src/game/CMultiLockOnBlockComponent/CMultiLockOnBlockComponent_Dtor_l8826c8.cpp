@@ -41,16 +41,6 @@ struct UnkMultiLockListener_l8826c8 {
     }
 };
 
-struct UnkMultiLockTable_l8826c8 : UnkStrIdTable {
-    ~UnkMultiLockTable_l8826c8() {
-        fn_71004f11f8(this);
-        if (keys)
-            allocator->Free(keys);
-        if (values)
-            allocator->Free(values);
-    }
-};
-
 // An entry of the array at +0xa8, destroyed through its vtable.
 struct UnkMultiLockEntry_l8826c8 {
     virtual ~UnkMultiLockEntry_l8826c8();
@@ -75,7 +65,7 @@ struct UnkMultiLockComponent_l8826c8 {
     UnkMultiLockListener_l8826c8 listener;  // 0x50
     u8 pad_0x70[0x8];
     base::UnkStrIdMember name;  // 0x78
-    UnkMultiLockTable_l8826c8 table;  // 0x80
+    UnkOwnedStrIdTable table;  // 0x80
     base::global::CRntVector<UnkMultiLockEntry_l8826c8> entries;  // 0xa8
     UnkMultiLockDict_l8826c8 dict;  // 0xd0
 };
@@ -86,7 +76,7 @@ void fn_71008826c8(UnkMultiLockComponent_l8826c8* self) {
     self->vtable = g_unk_7101a7b9c8 + 0x10;
     self->dict.~UnkMultiLockDict_l8826c8();
     self->entries.Free();
-    self->table.~UnkMultiLockTable_l8826c8();
+    self->table.~UnkOwnedStrIdTable();
     using base::UnkStrIdMember;
     self->name.~UnkStrIdMember();
     self->listener.~UnkMultiLockListener_l8826c8();

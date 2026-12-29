@@ -5,6 +5,7 @@
 #include "game/CAnimationComponent.h"
 #include "game/CCharacterMovement.h"
 #include "game/CMovementComponent.h"
+#include "game/UnkCoreXLink_A2_b73.h"
 #include "game/UnkGameManager.h"
 #include "game_s2/WeakHandle.h"
 #include "types.h"
@@ -24,12 +25,6 @@ struct UnkEnemyOwner_l0c90c0 {
     void* track;  // 0x220
 };
 
-struct UnkEnemyLink_l0c90c0 {
-    u8 pad_0x0[0x8];
-    void* context;
-    void (*callback)();
-};
-
 struct UnkEnemyMovement_l0c90c0 {
     UnkEnemyMovementVt_l0c90c0* vtable;
     u8 pad_0x8[0x30 - 0x8];
@@ -37,14 +32,14 @@ struct UnkEnemyMovement_l0c90c0 {
     u8 pad_0x38[0xf9 - 0x38];
     bool flag;  // 0xf9
     u8 pad_0xfa[0x1be8 - 0xfa];
-    UnkEnemyLink_l0c90c0 link;  // 0x1be8
+    UnkCoreXLink_A2_b73 link;  // 0x1be8
     UnkWeakRef handle;  // 0x1c00
     u8 pad_0x1c08[1];
     bool started;  // 0x1c09
 };
 
 // Unregisters `link` from what `slot` refers to and drops the reference.
-static inline void DisconnectLink_l0c90c0(WeakHandle** slot, UnkEnemyLink_l0c90c0* link) {
+static inline void DisconnectLink_l0c90c0(WeakHandle** slot, UnkCoreXLink_A2_b73* link) {
     if (WeakHandle* handle = *slot) {
         if (UnkWeakTarget* target = handle->target)
             fn_710117b3f0(target, link);
@@ -58,7 +53,7 @@ void fn_71010c90c0(UnkEnemyMovement_l0c90c0* self) {
     self->vtable->prepare(self);
     self->flag = fn_71010d0e38(reinterpret_cast<UnkMovement_71010d0e38*>(self));
     if (UnkWeakTarget* track = static_cast<UnkWeakTarget*>(self->owner->track)) {
-        UnkEnemyLink_l0c90c0* link = &self->link;
+        UnkCoreXLink_A2_b73* link = &self->link;
         link->context = self;
         link->callback = fn_71010ce780;
         if (self->handle.handle) {

@@ -58,7 +58,7 @@ void fn_7100065fe8(void* handle, const UnkPathId_la721e0* path_id) {
                     ? static_cast<base::res::CRes*>(asset)
                     : nullptr;
             // The loaded file's contents start with the table's name.
-            const UnkLutName* lut_name = static_cast<const UnkLutName*>(res->buffer->Contents());
+            const UnkLutName* lut_name = static_cast<const UnkLutName*>(res->field_0x58->Contents());
             self->name_length = lut_name->length;
             self->name = lut_name->text;
         }

@@ -5,18 +5,14 @@
 #include "base/global/CRntString.h"
 #include "base/global/CRntVector.h"
 #include "game/CGameManager/CTunableGameManager.h"
+#include "game/UnkPtrListNode.h"
 #include "game/UnkTU2621.h"
 #include "game/UnkTU2622.h"
 #include "types.h"
 
 using base::global::CRntString;
 
-struct UnkListNode_lfc7268 {
-    void* value;
-    UnkListNode_lfc7268* next;
-};
-
-struct UnkList_lfc7268 : base::UnkVtableList<UnkListNode_lfc7268> {
+struct UnkList_lfc7268 : base::UnkVtableList<UnkPtrListNode> {
     ~UnkList_lfc7268() {
         vtable = reinterpret_cast<void**>(g_unk_7101aa9ac0 + 0x10);
         Clear();

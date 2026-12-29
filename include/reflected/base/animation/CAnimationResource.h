@@ -31,15 +31,15 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CAnimationResource() override;
-    std::unique_ptr<base::IBuffer> file_buffer;  // 0x58
+    std::unique_ptr<base::IBuffer> field_0x58;  // 0x58
     base::animation::AnimationFile* animation;  // 0x60
-    base::animation::AnimationTrack* root_motion_track;  // 0x68
+    base::animation::AnimationTrack* field_0x68;  // 0x68
 };
 }  // namespace base::animation
 static_assert(sizeof(base::animation::CAnimationResource) == 0x70, "base::animation::CAnimationResource size");
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
-static_assert(offsetof(base::animation::CAnimationResource, file_buffer) == 0x58, "base::animation::CAnimationResource::file_buffer");
+static_assert(offsetof(base::animation::CAnimationResource, field_0x58) == 0x58, "base::animation::CAnimationResource::field_0x58");
 static_assert(offsetof(base::animation::CAnimationResource, animation) == 0x60, "base::animation::CAnimationResource::animation");
-static_assert(offsetof(base::animation::CAnimationResource, root_motion_track) == 0x68, "base::animation::CAnimationResource::root_motion_track");
+static_assert(offsetof(base::animation::CAnimationResource, field_0x68) == 0x68, "base::animation::CAnimationResource::field_0x68");
 #pragma GCC diagnostic pop

@@ -2,6 +2,7 @@
 // Sets the timer and colours, the empty track name, the state machine and its seven states, the delegate,
 // the registry and the key.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "base/StateMachine.h"
 #include "base/color/CColor4F.h"
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"
@@ -20,11 +21,6 @@ bool CWeightActivatedPlatformSmartObjectComponent_SetDisabledByEmmyNearby(UnkWei
 
 struct UnkWapMachine_la08d5c;
 
-struct UnkWapStateDelegate_la08d5c {
-    void* object;
-    void (*function)();
-};
-
 struct UnkWapState_la08d5c {
     void** vtable;
     UnkWapMachine_la08d5c* machine;
@@ -33,9 +29,9 @@ struct UnkWapState_la08d5c {
     u64 field_0x20;
     u32 field_0x28;
     u32 field_0x2c;
-    UnkWapStateDelegate_la08d5c field_0x30;
-    UnkWapStateDelegate_la08d5c field_0x40;
-    UnkWapStateDelegate_la08d5c field_0x50;
+    base::StateCallback field_0x30;
+    base::StateCallback field_0x40;
+    base::StateCallback field_0x50;
     u64 field_0x60;
     u64 field_0x68;
 };

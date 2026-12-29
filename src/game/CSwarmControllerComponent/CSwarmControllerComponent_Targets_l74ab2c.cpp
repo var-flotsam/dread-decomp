@@ -9,6 +9,7 @@
 #include "base/math/UnkZeroVector3.h"
 #include "base/snd/SoundHandle.h"
 #include "game/CFlockingSwarmControllerComponent.h"
+#include "game/UnkArray_fs.h"
 #include "game/UnkSwarmRecord_l74b1ec.h"
 #include "game/UnkTU1161.h"
 #include "game/UnkTU2523.h"
@@ -95,18 +96,13 @@ struct UnkSwarmGroup_l74ab2c {
     u32 count;
 };
 
-struct UnkSwarmGroupLists_l74ab2c {
-    void* data;
-    u32 count;
-};
-
 struct UnkSwarmController_l74ab2c {
     u8 pad_0x0[0x30];
     UnkEntityWithSound* owner;  // 0x30
     u8 pad_0x38[0x190 - 0x38];
     CVector3D sound_position;  // 0x190, a sum of field_0x258 positions until played
     u8 pad_0x19c[0x1a8 - 0x19c];
-    UnkSwarmGroupLists_l74ab2c groups;  // 0x1a8
+    UnkArray_fs groups;  // 0x1a8
     u8 pad_0x1b8[0x1e0 - 0x1b8];
     UnkSwarmSettings_l74ab2c* settings;  // 0x1e0
     u8 pad_0x1e8[0x258 - 0x1e8];
@@ -158,7 +154,7 @@ CRntVector<UnkSwarmRecord_l74b1ec> fn_710074ab2c(UnkSwarmController_l74ab2c* sel
     result.grow_on_access = false;
     for (u32 i = 0; i < count; ++i) {
         UnkSwarmGroup_l74ab2c* group =
-            reinterpret_cast<UnkSwarmGroup_l74ab2c*>(fn_71007410a4(reinterpret_cast<UnkArray_fs*>(&self->groups), i));
+            reinterpret_cast<UnkSwarmGroup_l74ab2c*>(fn_71007410a4(&self->groups, i));
         UnkSwarmCentre_l74ab2c* record = reinterpret_cast<UnkSwarmCentre_l74ab2c*>(fn_710074b1ec(&result, i));
         record->weight = 0;
         record->centre.x = g_unk_710164779c.x;

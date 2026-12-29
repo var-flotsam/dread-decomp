@@ -5,6 +5,7 @@
 #include "base/math/CVector.h"
 #include "game/CYamplotXAIComponent.h"
 #include "game/UnkActor.h"
+#include "game/UnkBallHitRef_l5cf2e8.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTU2510.h"
 #include "game/UnkTU365.h"
@@ -13,24 +14,11 @@
 using base::math::CVector2D;
 using base::math::CVector3D;
 
-// A hit object, released through its vtable when its count drops to zero.
-struct UnkHitRef_l6f29c4 {
-    base::RefCounted* ptr;
-
-    UnkHitRef_l6f29c4() : ptr(nullptr) {}
-    ~UnkHitRef_l6f29c4() {
-        if (base::RefCounted* p = ptr) {
-            if (--p->ref_count == 0)
-                p->Delete();
-        }
-    }
-};
-
 // A collision hit (0x48 bytes): the object hit and a second reference, an id, the point, two
 // vectors and flags.
 struct UnkHit_l6f29c4 {
-    UnkHitRef_l6f29c4 object;
-    UnkHitRef_l6f29c4 field_0x8;
+    UnkBallHitRef_l5cf2e8 object;
+    UnkBallHitRef_l5cf2e8 field_0x8;
     s32 id;
     CVector3D point;
     CVector3D field_0x20;

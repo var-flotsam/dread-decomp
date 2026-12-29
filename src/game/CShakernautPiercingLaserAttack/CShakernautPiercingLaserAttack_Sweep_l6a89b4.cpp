@@ -1,7 +1,6 @@
 // CShakernautPiercingLaserAttack's unit: sweeps a circle of radius 10 along the laser and, on a hit, sends the
 // player's life component a damage request unless the player is speed-boosting or shinesparking.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
-#include "base/RefCounted.h"
 #include "base/global/CStrId.h"
 #include "base/math/CVectorOps.h"
 #include "base/math/Matrix44.h"
@@ -12,6 +11,7 @@
 #include "game/CAbilitySpeedBooster.h"
 #include "game/CCharClassAttackComponent.h"
 #include "game/UnkActor.h"
+#include "game/UnkCollisionHit_l64b884.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkLavaDropsShape_A2_b71.h"
 #include "game/UnkTU1370.h"
@@ -36,42 +36,9 @@ struct UnkRequest;
 struct UnkStruct_71008c0c74;
 struct UnkBase_71003cc474;
 
-struct UnkHitRef_l6a89b4 {
-    base::RefCounted* ptr;
-
-    UnkHitRef_l6a89b4() : ptr(nullptr) {}
-    ~UnkHitRef_l6a89b4() {
-        if (base::RefCounted* p = ptr) {
-            if (--p->ref_count == 0)
-                p->Delete();
-        }
-    }
-};
-
-struct UnkHitVec_l6a89b4 {
-    f32 x, y, z;
-    UnkHitVec_l6a89b4(f32 x_, f32 y_, f32 z_) : x(x_), y(y_), z(z_) {}
-};
-
-struct UnkCollisionHit_l6a89b4 {
-    UnkHitRef_l6a89b4 object;
-    UnkHitRef_l6a89b4 field_0x8;
-    s32 id;
-    UnkHitVec_l6a89b4 point;
-    UnkHitVec_l6a89b4 field_0x20;
-    UnkHitVec_l6a89b4 normal;
-    u32 field_0x38;
-    u32 flags;
-    u32 field_0x40;
-
-    UnkCollisionHit_l6a89b4()
-        : id(-1), point(0.0f, 0.0f, 0.0f), field_0x20(0.0f, 0.0f, 0.0f), normal(0.0f, 0.0f, 0.0f), field_0x38(0),
-          flags(0), field_0x40(0) {}
-};
-
 struct UnkSweepQuery_l6a89b4 {
     void** vtable;
-    UnkCollisionHit_l6a89b4 hit;
+    UnkCollisionHit_l64b884 hit;
     bool field_0x50;
     u32 field_0x54;
     CVector3D origin;

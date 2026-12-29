@@ -3,6 +3,7 @@
 // fn_7100c43308 (src/game/CCharClassOverrideAnalogAimInvalidAnglesTrack/
 // CCharClassOverrideAnalogAimInvalidAnglesTrack_Set.cpp).
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "game/UnkResult_0x18_gdo.h"
 #include "types.h"
 
 struct UnkValueSet_cem {
@@ -15,11 +16,6 @@ struct UnkValueSource_cem {
     UnkValueSet_cem* set;
     u8 unk_0x10[4];
     s32 kind;
-};
-
-struct UnkResult_0x18_cem {
-    u64 empty[2];
-    u64 kind_and_flag;
 };
 
 template <class T>
@@ -40,11 +36,11 @@ static inline void SetRadians_cem(f32* out, f32 degrees) {
 }
 
 #define ANGLE_SETTER_CEM(addr, offset)                                                                  \
-    UnkResult_0x18_cem fn_##addr(void* unused, UnkOwner_cem* owner, UnkValueSource_cem** source) {     \
+    UnkResult_0x18_gdo fn_##addr(void* unused, UnkOwner_cem* owner, UnkValueSource_cem** source) {     \
         UnkValueSource_cem* src = *source;                                                              \
         u8* target = owner->target;                                                                     \
         SetRadians_cem(reinterpret_cast<f32*>(target + (offset)), *PickArg_cem<f32>(src));             \
-        UnkResult_0x18_cem result = {};                                                                 \
+        UnkResult_0x18_gdo result = {};                                                                 \
         result.kind_and_flag = 0x100000002;                                                             \
         return result;                                                                                  \
     }
