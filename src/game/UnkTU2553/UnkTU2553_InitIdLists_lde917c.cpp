@@ -6,31 +6,16 @@
 #include "base/UnkAtExit.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
+#include "game/UnkRefRegistry.h"
 #include "types.h"
 
 using base::global::CStrId;
-
-struct UnkRefRegistry {
-    u32 count;
-    u8 data[256 * sizeof(CStrId)];  // capacity unknown
-    UnkRefRegistry() : count(0) {}
-    CStrId* begin() { return reinterpret_cast<CStrId*>(data); }
-    CStrId* end() { return begin() + count; }
-};
 
 struct UnkCountedIds;
 void fn_7100de4928(UnkCountedIds* self);  // the registry's destructor
 
 extern "C" int __cxa_guard_acquire(u64* guard);
 extern "C" void __cxa_guard_release(u64* guard);
-
-// The registry in the unit's block, and its guard.
-struct UnkRegistryStatics_7100de8f78 {
-    u64 guard;
-    u8 pad_0x8[0x6a8 - 0x8];
-    UnkRefRegistry registry;  // 0x6a8
-};
-extern UnkRegistryStatics_7100de8f78 g_unk_71727bee30 __attribute__((visibility("hidden")));
 
 static inline UnkRefRegistry& GetRegistry_de8f78() {
     UnkRegistryStatics_7100de8f78& statics = g_unk_71727bee30;

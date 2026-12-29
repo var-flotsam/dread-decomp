@@ -4,6 +4,7 @@
 #include "base/UnkDestructors.h"
 #include "game/UnkAudioGroupMasks.h"
 #include "game/UnkMask.h"
+#include "game/UnkPlayingHandle_ovb0074.h"
 #include "game/UnkSoundHandle_b46a1.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CStrId.h"
@@ -69,11 +70,6 @@ struct UnkEnvStreamDesc_d8db30 {
 
 struct UnkSoundSystemPlayView_ovb0074;
 struct UnkSoundDesc_ovb0074;
-struct UnkPlayingRef_ovb0074;
-struct UnkPlayingHandle_ovb0074 {
-    UnkPlayingRef_ovb0074* ref;
-    u64 serial;
-};
 
 void fn_7100108b90(char* self, u32 id, const UnkSoundHandle_b46a1& handle, f32 value);
 void fn_7100108be8(UnkSoundMgr* self, const u32* mask, f32 time);

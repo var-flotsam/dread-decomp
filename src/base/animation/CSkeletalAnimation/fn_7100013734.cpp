@@ -42,8 +42,8 @@ extern f32 g_unk_7101647568;
 
 // The playback object (base::animation::CSkeletalAnimation): a counted resource, a rate and the step the
 // resource's length gives.
-struct UnkSharedFnPointee2 {  // vtable g_unk_7101a19380
-    virtual ~UnkSharedFnPointee2();
+struct UnkPlayback_l013734 {  // vtable g_unk_7101a19380
+    virtual ~UnkPlayback_l013734();
     virtual void vf_0x10();
     virtual void vf_0x18();
     virtual void vf_0x20();
@@ -70,9 +70,9 @@ static inline UnkAnimInstancePtr NewPlayback(UnkBlockArrayPool* pool) {
         --pool->count;
         memory = BlockFreeList_Pop(reinterpret_cast<UnkVoicePool_b56*>(&pool->list));
     }
-    auto* playback = new (memory) UnkSharedFnPointee2;
+    auto* playback = new (memory) UnkPlayback_l013734;
     UnkAnimInstancePtr made;
-    made.reset(playback);
+    made.reset(reinterpret_cast<UnkSharedFnPointee2*>(playback));
     new (&made.get_deleter()) UnkFunctionMembers<g_unk_7101a19410, UnkPlaybackRelease_l013734>({pool});
     return made;
 }
@@ -88,13 +88,17 @@ static inline UnkAssetResRef AsAnimation(base::core::CAsset* resource) {
     return ref;
 }
 
+static inline UnkPlayback_l013734* Get(const UnkAnimInstancePtr& playback) {
+    return reinterpret_cast<UnkPlayback_l013734*>(playback.get());
+}
+
 UnkAnimInstancePtr fn_7100013734(const UnkAssetResRef& asset) {
     UnkAnimInstancePtr playback;
     if (asset.ptr) {
         playback = NewPlayback(&g_unk_7101d4d418);
-        playback->resource = AsAnimation(asset.ptr);
-        UnkSharedFnPointee2* created = playback.get();
-        playback->step = created->GetLength() / (g_unk_7101647568 * created->rate);
+        Get(playback)->resource = AsAnimation(asset.ptr);
+        UnkPlayback_l013734* created = Get(playback);
+        Get(playback)->step = created->GetLength() / (g_unk_7101647568 * created->rate);
     }
     return playback;
 }

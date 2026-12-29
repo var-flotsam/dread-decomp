@@ -2,13 +2,16 @@
 // that handle is returned).
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CFilePathStrId.h"
+#include "base/global/CRntString.h"
 #include "base/global/CStrId.h"
 #include "base/snd/SoundHandle.h"
+#include "game/UnkPlayingHandle_ovb0074.h"
 #include "game/UnkTU2626.h"
 #include "game/sound/UnkVoiceDesc.h"
 #include "types.h"
 
 using base::global::CFilePathStrId;
+using base::global::CRntString;
 using base::global::CStrId;
 
 struct UnkStream_lfcd380;
@@ -16,6 +19,7 @@ struct UnkStream_lfcd380;
 // As fn_7100fcd380.cpp declares it: a file-path id returned in memory.
 struct UnkPathId_lfcd380 {
     base::global::FilePathStrIdBase id;
+    explicit UnkPathId_lfcd380(const CRntString& str) { fn_710001a270(&id, str, true); }
     UnkPathId_lfcd380(const UnkPathId_lfcd380& other);
 };
 UnkPathId_lfcd380 fn_7100fcd380(UnkStream_lfcd380* self, bool localized);
@@ -65,11 +69,6 @@ struct UnkVoicePlayer_lfcdf00 {
 };
 
 // As UnkTU2626_PlaySound_lfce18c.cpp declares them.
-struct UnkPlayingRef_ovb0074;
-struct UnkPlayingHandle_ovb0074 {
-    UnkPlayingRef_ovb0074* ref;
-    u64 serial;
-};
 struct UnkSoundPlayer_lfce18c;
 struct UnkSoundDesc_lfce18c;
 UnkPlayingHandle_ovb0074 fn_7100fce18c(UnkSoundPlayer_lfce18c* self, UnkSoundDesc_lfce18c* desc);

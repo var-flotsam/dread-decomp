@@ -11,6 +11,8 @@
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/CCharClassAIComponent.h"
+#include "game/UnkDirectionFilter.h"
+#include "game/UnkInfesterAI.h"
 #include "game/UnkNavMeshCallback.h"
 #include "game/UnkNavMeshCell.h"
 #include "game/UnkNavMeshHits.h"
@@ -24,13 +26,6 @@ using base::math::CVector3D;
 using base::math::Vector3;
 using base::reflection::ReflectedObject;
 
-// The point the first side's length is measured from (the movement's +0x974).
-struct UnkShotLimits_l5c6b28 {
-    f32 x;
-    f32 y;
-    UnkShotLimits_l5c6b28(const UnkShotLimits_l5c6b28& o) : x(o.x), y(o.y) {}
-};
-
 // Up to 16 hits, destroyed with the list.
 struct UnkInfesterHits_l5cc54c {
     UnkNavMeshHits list;
@@ -38,19 +33,6 @@ struct UnkInfesterHits_l5cc54c {
 
     UnkInfesterHits_l5cc54c() { list.count = 0; }
     ~UnkInfesterHits_l5cc54c() { list.Clear(); }
-};
-
-// From src/game/UnkDirectionFilter.cpp, with the last word it has on the stack here. It starts out accepting
-// every segment.
-struct UnkDirectionFilter {
-    s32 mode;       // 2: compare with `direction`; otherwise with the up axis
-    f32 threshold;  // -1 or below accepts every segment
-    Vector3 direction;
-    u32 field_0x14;  // not set
-
-    UnkDirectionFilter(s32 mode_, f32 threshold_, const Vector3& direction_)
-        : mode(mode_), threshold(threshold_), direction(direction_) {}
-    UnkDirectionFilter* Get() { return this; }
 };
 
 // A callback passed by value; empty when default built.
@@ -81,11 +63,6 @@ struct UnkInfesterOwner_l5cc54c {
 };
 
 // The AI component, as this file reads it.
-struct UnkInfesterAI_l5c6b28 {
-    u8 pad_0x0[0x30];
-    UnkInfesterOwner_l5cc54c* owner;  // 0x30
-};
-
 static inline UnkNavMeshManager* NavMeshManager() {
     UnkNavMeshManager* manager = g_unk_71726a4510;
     if (!manager) {
