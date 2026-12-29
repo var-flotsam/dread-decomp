@@ -83,7 +83,7 @@ struct UnkGameManagerFlags_l652f9c {
     bool field_0xc5;
 };
 
-static inline Vector3 operator+(const Vector3& a, const Vector3& b) {
+inline Vector3 operator+(const Vector3& a, const Vector3& b) {
     return Vector3(a.x + b.x, a.y + b.y, a.z + b.z);
 }
 static inline Vector3 operator-(const Vector3& a, const Vector3& b) {
@@ -105,6 +105,20 @@ static inline bool Fits_l652f9c(const Vector3* pos, const Vector3& end, f32 scal
                          scale, rings, reinterpret_cast<const UnkNavPoint_l652df0*>(dir), steps);
 }
 
+// The swarm's place when it is not on the first leg: at `start`, facing back along that leg.
+inline bool FromStart_l652f9c(UnkRedenkiPath_l652f9c* route, const Vector3& start, f32 reach, const f32& scale, u32 rings,
+                              Vector3* pos, Vector3* dir, u32* steps, Vector3& end) {
+    *pos = start;
+    const Vector3* first = route->Point(0)->Position();
+    const Vector3* second = route->Point(1)->Position();
+    *dir = Vector3(first->x - second->x, first->y - second->y, first->z - second->z);
+    f32 back = Length_l652f9c(*dir);
+    dir->x /= back;
+    dir->y /= back;
+    dir->z /= back;
+    end = *dir * reach + *pos;
+    return Fits_l652f9c(pos, end, scale, rings, dir, steps);
+}
 
 bool fn_7100652f9c(UnkRedenkiSwarm_l652f9c* self, UnkParent_71007455dc* target, u32 count, Vector3* pos,
                    Vector3* dir, f32* scale, u32* steps) {
@@ -158,31 +172,22 @@ bool fn_7100652f9c(UnkRedenkiSwarm_l652f9c* self, UnkParent_71007455dc* target, 
     const Vector3 leg = *route->Point(1)->Position() - a;
     f32 length = Length_l652f9c(leg);
 
-    bool along = false;
+    bool missing = true;
     Vector3 point(0.0f, 0.0f, 0.0f);
     if (far <= length && reach <= length) {
-        Vector3 n = leg * (1.0f / length);
-        *dir = -n;
-        point = a + n * far;
-        along = true;
+        f32 inverse = 1.0f / length;
+        *dir = Vector3(-(leg.x * inverse), -(leg.y * inverse), -(leg.z * inverse));
+        point = a + leg * inverse * far;
+        missing = false;
     }
 
     Vector3 end(0.0f, 0.0f, 0.0f);
-    if (along) {
+    if (!missing) {
         *pos = point;
         end = *dir * reach + *pos;
         if (Fits_l652f9c(pos, end, *scale, rings, dir, steps))
             return true;
+        return FromStart_l652f9c(route, reinterpret_cast<const Vector3&>(start), reach, *scale, rings, pos, dir, steps, end);
     }
-
-    *pos = reinterpret_cast<const Vector3&>(start);
-    const Vector3* first = route->Point(0)->Position();
-    const Vector3* second = route->Point(1)->Position();
-    *dir = Vector3(first->x - second->x, first->y - second->y, first->z - second->z);
-    f32 back = Length_l652f9c(*dir);
-    dir->x /= back;
-    dir->y /= back;
-    dir->z /= back;
-    end = *dir * reach + *pos;
-    return Fits_l652f9c(pos, end, *scale, rings, dir, steps);
+    return FromStart_l652f9c(route, reinterpret_cast<const Vector3&>(start), reach, *scale, rings, pos, dir, steps, end);
 }

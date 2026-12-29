@@ -102,6 +102,14 @@ static inline bool NotNearZero_l65634c(f32 v) {
     return !(v + 0.001f >= 0.0f) || !(v - 0.001f <= 0.0f);
 }
 
+inline bool IsNear_l65634c(f32 a, f32 b, f32 tolerance) {
+    return a - tolerance <= b && a + tolerance >= b;
+}
+
+inline bool IsNearZero_l65634c(f32 v) {
+    return IsNear_l65634c(v, 0.0f, 0.001f);
+}
+
 // The angle between two directions given their dot product over their lengths.
 static inline f32 AngleFromCos_l65634c(f32 cosine) {
     if (cosine >= 1.0f)
@@ -128,6 +136,15 @@ static inline f32 Lerp_l65634c(f32 a, f32 b, f32 t) {
     return a * (1.0f - t) + b * t;
 }
 
+inline bool HasNext_l65634c(UnkRedenkiPathArea_l65634c* area, const u32& index) {
+    return area && index < area->Count() - 1;
+}
+
+template <class A, class B>
+inline f32 Distance1_l65634c(const A& a, const B& b) {
+    return fabsf(a.x - b.x) + fabsf(a.y - b.y) + fabsf(a.z - b.z);
+}
+
 bool fn_710065634c(UnkDaivoSwarm_b0012* swarm) {
     UnkRedenkiFollow_l65634c* self = reinterpret_cast<UnkRedenkiFollow_l65634c*>(swarm);
     s32 count = self->field_0xe8->field_0x10->count;
@@ -147,8 +164,10 @@ bool fn_710065634c(UnkDaivoSwarm_b0012* swarm) {
         CVector3D forward = Right_l65634c(group->normal);
         CVector3D dir = {target.x - pos.x, target.y - pos.y, target.z - pos.z};
         f32 len = Length(dir);
-        bool behind = true;
-        if (NotNearZero_l65634c(len)) {
+        bool behind;
+        if (IsNearZero_l65634c(len)) {
+            behind = true;
+        } else {
             dir.x /= len;
             dir.y /= len;
             dir.z /= len;
@@ -162,13 +181,12 @@ bool fn_710065634c(UnkDaivoSwarm_b0012* swarm) {
             for (;;) {
                 bool advanced;
                 UnkRedenkiPathArea_l65634c* area = self->Area(pathPos.area);
-                bool many = area->Count() >= 2;
-                if (!many || !area || pathPos.index >= area->Count() - 1) {
-                    advanced = false;
-                    ended = true;
-                } else {
+                if (area->Count() >= 2 && HasNext_l65634c(area, pathPos.index)) {
                     pathPos.index++;
                     advanced = true;
+                } else {
+                    advanced = false;
+                    ended = true;
                 }
                 UnkRedenkiPathNode_l65634c* a = fn_7100749e44(self, &start);
                 UnkRedenkiPathNode_l65634c* b = fn_7100749e44(self, &pathPos);
@@ -194,16 +212,20 @@ bool fn_710065634c(UnkDaivoSwarm_b0012* swarm) {
                 node = fn_7100749e44(self, &pathPos);
                 const Vector3* next = node->Position();
                 CVector3D step = {next->x - target.x, next->y - target.y, next->z - target.z};
-                if (NotNearZero_l65634c(fabsf(step.x) + fabsf(step.y))) {
-                    CVector3D edge = Normalized(step);
+                if (IsNearZero_l65634c(fabsf(step.x) + fabsf(step.y))) {
+                    len = 0.0f;
+                    dir = group->direction;
+                } else {
+                    const f32 inverse = 1.0f / (Length(step) + 0.0001f);
                     target = *node->Position();
-                    CVector3D d = {target.x - pos.x, target.y - pos.y, target.z - pos.z};
-                    if (!NotNearZero_l65634c(fabsf(d.x) + fabsf(d.y) + fabsf(d.z))) {
+                    CVector3D d;
+                    if (IsNearZero_l65634c(Distance1_l65634c(target, pos))) {
                         const Vector3* from = fn_7100749e44(self, &start)->Position();
-                        d.x = target.x - from->x;
-                        d.y = target.y - from->y;
-                        d.z = target.z - from->z;
+                        d = {target.x - from->x, target.y - from->y, target.z - from->z};
+                    } else {
+                        d = {target.x - pos.x, target.y - pos.y, target.z - pos.z};
                     }
+                    CVector3D edge = step * inverse;
                     len = Length(d);
                     group->nodeSpeed = node->speed;
                     f32 cosine = Dot(forward, edge) / (Length(edge) *
@@ -214,9 +236,6 @@ bool fn_710065634c(UnkDaivoSwarm_b0012* swarm) {
                     dir.y = d.y / len;
                     group->normal = Left_l65634c(edge);
                     dir.z = d.z / len;
-                } else {
-                    len = 0.0f;
-                    dir = group->direction;
                 }
             }
         }

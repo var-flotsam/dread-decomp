@@ -81,7 +81,7 @@ struct UnkPathSwarm_l657478 {
     void RunOn(UnkPath_l657478* path, const UnkVec3Result& way, const f32& distance, bool* blocked,
                const UnkZeroVec_b0012& offset, f32 radius, f32 limit) {
         fn_7100656f3c(reinterpret_cast<UnkDaivoSwarm_b0012*>(this), reinterpret_cast<UnkSwarmPath_b0012*>(path), &way,
-                      &distance, blocked, &offset, radius, limit);
+                      radius, limit, &distance, blocked, &offset);
     }
 };
 

@@ -72,6 +72,6 @@ void fn_71004e2000(UnkDaivoSwarm_l4e2000* self) {
     bool arrived;  // unset in the original: fn_7100656f3c writes it
     UnkZeroVec_b0012 offset;
     fn_7100656f3c(reinterpret_cast<UnkDaivoSwarm_b0012*>(self), reinterpret_cast<UnkSwarmPath_b0012*>(&self->path),
-                  &dir, &speed, &arrived, &offset, 75.0f, -1.0f);
+                  &dir, 75.0f, -1.0f, &speed, &arrived, &offset);
     self->moving = true;
 }

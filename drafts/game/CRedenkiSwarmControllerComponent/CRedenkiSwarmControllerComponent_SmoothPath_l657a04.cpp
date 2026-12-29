@@ -67,8 +67,11 @@ struct UnkSweepHit_l657a04 {
 };
 
 // Sweeps a sphere of `radius`; false when nothing is hit.
-bool fn_71006580e0(UnkSmoothSwarm_l657a04* self, const Vector3* from, const Vector3* to, UnkSweepHit_l657a04* hit,
-                   f32 radius, f32 limit);
+struct UnkRedenkiSwarm_l6580e0;
+struct UnkProbeContact_l6580e0;
+struct Vec2;
+bool fn_71006580e0(UnkRedenkiSwarm_l6580e0* self, const Vec2* from, const Vec2* to, f32 a, f32 b,
+                   UnkProbeContact_l6580e0* out);
 
 static inline void AddPoint_l657a04(UnkSmoothPath_l657a04* path, const Vector3* point) {
     fn_71010592b0(reinterpret_cast<UnkMinimapPath_CMinimapData*>(path), reinterpret_cast<const CVector3D*>(point));
@@ -76,7 +79,8 @@ static inline void AddPoint_l657a04(UnkSmoothPath_l657a04* path, const Vector3* 
 
 static inline bool Sweep_l657a04(UnkSmoothSwarm_l657a04* self, const Vector3& from, const Vector3& to,
                                  UnkSweepHit_l657a04* hit, f32 radius, f32 limit) {
-    return fn_71006580e0(self, &from, &to, hit, radius, limit);
+    return fn_71006580e0(reinterpret_cast<UnkRedenkiSwarm_l6580e0*>(self), reinterpret_cast<const Vec2*>(&from),
+                         reinterpret_cast<const Vec2*>(&to), radius, limit, reinterpret_cast<UnkProbeContact_l6580e0*>(hit));
 }
 
 static inline void To2D_l657a04(CVector2D* out, const Vector3* v) {
@@ -133,9 +137,9 @@ bool fn_7100657a04(UnkSmoothSwarm_l657a04* self, UnkSmoothPath_l657a04* path, co
             for (u32 i = 1; i < route->Count(); ++i) {
                 Vector3 point = *route->Point(i)->Position();
                 const Vector3 start = *route->Point(i - 1)->Position();
-                const Vector3 previous = start;
+                const Vector3 previous(start.x, start.y, start.z);
                 const Vector3 step = point - previous;
-                if (Angle_l657a04(step, way) > self->tuning->maxTurn) {
+                if (Angle_l657a04(way, step) > self->tuning->maxTurn) {
                     // Too sharp: turn only as far as allowed, and go on from there.
                     Vector3 turned;
                     turned = RotateVec3AboutZ(way, self->tuning->maxTurn * Sign_l657a04(step.y * way.x - step.x * way.y));
@@ -149,7 +153,7 @@ bool fn_7100657a04(UnkSmoothSwarm_l657a04* self, UnkSmoothPath_l657a04* path, co
                             *blocked = true;
                             return true;
                         }
-                        point = Vector3(hit.position.x, hit.position.y, hit.position.z) - reach;
+                        point = Vector3(hit.position.x - reach.x, hit.position.y - reach.y, hit.position.z - reach.z);
                         length = Distance(point, previous);
                     }
                     AddPoint_l657a04(path, &point);

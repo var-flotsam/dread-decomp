@@ -16,7 +16,8 @@ struct UnkIdRegistry_b0234 {
     base::IAllocator* allocator;
 
     UnkIdRegistry_b0234()
-        : pointers(nullptr), ids(nullptr), count(0), capacity(0), step(10), flags(0xe), allocator(GetDefaultAllocator()) {}
+        : pointers(nullptr), ids(nullptr), count(0), capacity(0), step(10), flags(0xe),
+          allocator(GetDefaultAllocator()) {}
     ~UnkIdRegistry_b0234() asm("fn_7100e7241c");
 };
 

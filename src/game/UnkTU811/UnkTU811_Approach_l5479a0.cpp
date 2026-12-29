@@ -1,3 +1,4 @@
+// build-flags: debug-info
 // UnkTU811 (CEmmyAIComponent's unit): works out where the E.M.M.I. goes for the target it tracks: the ground
 // below it or, when the target's part of the navigation mesh cannot be reached, a point in front of the nearest
 // side that leads there.
@@ -23,7 +24,7 @@ using base::global::CRntVector;
 using base::math::CVector2D;
 using base::math::CVector3D;
 
-struct UnkMsg_b0194;
+struct UnkCandidate_ec1710;
 struct UnkModel;
 struct UnkCharacterMovement_b45a2;
 struct UnkCandidates_ec1710;
@@ -31,24 +32,10 @@ u64 fn_7100979ecc(UnkCharacterMovement_b45a2* self);
 bool fn_7100ec1454(UnkNavMeshManager* manager, UnkModel* a, UnkModel* b, u32 flags, bool flag_b);
 void fn_7100ec1710(UnkNavMeshManager* self, const CVector2D* start, const CVector2D* goal, u16 cell, u32* best_index,
                    UnkCandidates_ec1710* candidates);
-UnkMsg_b0194* fn_710054cdac(CRntVector<UnkMsg_b0194>* self, u32 index);
-char* fn_7100287904(char* p0, char* p1);
+UnkCandidate_ec1710* fn_710054cdac(UnkCandidates_ec1710* self, u32 index);
 // Whether two places are on the same side of the same cell, and whether they are not.
 bool fn_7100287958(const UnkMsg_b152* a, const UnkMsg_b152* b);
 bool fn_710028795c(const UnkMsg_b152* a, const UnkMsg_b152* b);
-
-// A 2D point that is returned in memory.
-struct UnkPoint_l54a3a8 {
-    f32 x;
-    f32 y;
-
-    UnkPoint_l54a3a8(f32 x_, f32 y_) : x(x_), y(y_) {}
-    UnkPoint_l54a3a8(const UnkPoint_l54a3a8& o) : x(o.x), y(o.y) {}
-};
-struct UnkEmmyAI_l54a3a8;
-struct UnkTarget_l54a3a8;
-UnkPoint_l54a3a8 fn_710054a3a8(UnkEmmyAI_l54a3a8* self, UnkTarget_l54a3a8* target, const CVector3D* pos,
-                               bool* unchanged);
 
 struct UnkPoint_l5479a0 {
     f32 x;
@@ -59,7 +46,6 @@ struct UnkPoint_l5479a0 {
 
     UnkPoint_l5479a0 operator+(const UnkPoint_l5479a0& o) const { return UnkPoint_l5479a0(x + o.x, y + o.y); }
     UnkPoint_l5479a0 operator-(const UnkPoint_l5479a0& o) const { return UnkPoint_l5479a0(x - o.x, y - o.y); }
-    UnkPoint_l5479a0 operator-() const { return UnkPoint_l5479a0(-x, -y); }
     UnkPoint_l5479a0 operator*(f32 s) const { return UnkPoint_l5479a0(x * s, y * s); }
     f32 LengthSquared() const { return x * x + y * y; }
     // Divides by the length, leaving a zero vector as it is.
@@ -126,10 +112,7 @@ struct UnkPlace_l5479a0 {
     f32 y;
     f32 distance;
 
-    explicit UnkPlace_l5479a0(const UnkEmptyHit_l5479a0& hit) {
-        fn_7100287904(reinterpret_cast<char*>(this),
-                      const_cast<char*>(reinterpret_cast<const char*>(&hit)));
-    }
+    explicit UnkPlace_l5479a0(const UnkEmptyHit_l5479a0& hit);  // fn_7100287904
     UnkPlace_l5479a0(const UnkPlace_l5479a0& o) : at(o.at), x(o.x), y(o.y), distance(o.distance) {}
     ~UnkPlace_l5479a0() { fn_7100287954(reinterpret_cast<UnkMsg_b152*>(this)); }
     UnkPlace_l5479a0& operator=(const UnkPlace_l5479a0& o) {
@@ -295,11 +278,12 @@ void fn_71005479a0(UnkEmmyRelaxAI_b59* component) {
             u32 index = 0xffffffff;
             CRntVector<UnkPlace_l5479a0> places(0xf);
             fn_7100ec1710(NavMeshManager(), reinterpret_cast<const CVector2D*>(fn_7100979ecc(self->owner->movement)),
-                          reinterpret_cast<const CVector2D*>(Addr(UnkPoint_l5479a0(track.position))), track.cell, &index,
+                          reinterpret_cast<const CVector2D*>(Addr(UnkPoint_l5479a0(track.position))),
+                          track.cell, &index,
                           reinterpret_cast<UnkCandidates_ec1710*>(&places));
             if (index != 0xffffffff && index < places.count) {
                 UnkPlace_l5479a0 place = *reinterpret_cast<UnkPlace_l5479a0*>(
-                    fn_710054cdac(reinterpret_cast<CRntVector<UnkMsg_b0194>*>(&places), index));
+                    fn_710054cdac(reinterpret_cast<UnkCandidates_ec1710*>(&places), index));
                 f32 distance = FLT_MAX;
                 if (self->entry.IsValid()) {
                     for (UnkPlace_l5479a0 other : places) {
@@ -326,8 +310,10 @@ void fn_71005479a0(UnkEmmyRelaxAI_b59* component) {
                     const f32 length_squared = along.LengthSquared();
                     UnkPoint_l5479a0 point = origin;
                     along.DivideBy(sqrtf(length_squared));
-                    if (along.x * 0.0f - along.y < -0.5f)
-                        along = -along;
+                    if (along.x * 0.0f - along.y < -0.5f) {
+                        along.y = -along.y;
+                        along.x = -along.x;
+                    }
                     UnkSweepHit_l5479a0 hit;
                     bool found = Sweep(NavMeshManager(), UnkSweep_l5479a0(point, along * 100.0f + point), &hit);
                     if (!found)

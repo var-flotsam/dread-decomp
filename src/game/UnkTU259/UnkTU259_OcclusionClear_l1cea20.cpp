@@ -39,7 +39,7 @@ void fn_71001cea20(UnkRenderTargetA1* target) {
     fn_710007b518(&param, &entry->value);
     if (!(param.w > 0.5f))
         return;
-    self->pass = 1;
+    self->field_0x317a998 = 1;
     self->field_0x317acc0 = 0;
     g_unk_716e554938 = 0;
     fn_71001cafa0(reinterpret_cast<UnkGraphicsSystem*>(self), false, false, 0);
@@ -75,7 +75,7 @@ void fn_71001cea20(UnkRenderTargetA1* target) {
         remaining--;
     }
     PopStateStackAndApplyNewTop(false);
-    self->pass = 1;
+    self->field_0x317a998 = 1;
     self->field_0x317acc0 = 0;
     g_unk_716e554938 = 0;
 }

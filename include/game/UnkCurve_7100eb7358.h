@@ -16,7 +16,7 @@ struct UnkCurve_7100eb7358 {
     u32 mode;                                             // 0xc8
     u8 pad_0xcc[4];
     f32 value;     // 0xd0
-    bool forward;  // 0xd4
+    bool field_0xd4;
     bool on;       // 0xd5
 
     // Takes `settings`; returns false only when the on value stays and CRntString_KeysDiffer holds for the
