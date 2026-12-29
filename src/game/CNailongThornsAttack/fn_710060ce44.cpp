@@ -3,7 +3,6 @@
 // along the node's direction, sets up its movement component and aims it at the target, or at the wall between
 // the owner and the thorn when the target is not reached.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
-#include "base/UnkDestructors.h"
 #include "base/math/Matrix44.h"
 #include "base/global/CStrId.h"
 #include "base/math/CVector.h"
@@ -13,9 +12,11 @@
 #include "game/CModelUpdaterComponent.h"
 #include "game/CNailongThornsAttack.h"
 #include "game/UnkActor.h"
+#include "game/UnkCollisionHit48.h"
 #include "game/UnkCollisionRecord.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkHitSegment2D.h"
+#include "game/UnkNailongThorn.h"
 #include "game/UnkTU2510.h"
 #include "game/UnkTU2689.h"
 #include "game/UnkTU2729.h"
@@ -34,29 +35,10 @@ struct UnkPlayerMovementCache;
 
 // The unit's "damage" string id.
 
-// A collision hit (0x48 bytes): the object hit and a second reference, an id, the point, two more vectors
-// and flags.
-struct UnkThornHit_l60ce44 {
-    base::UnkRefPtrMember object;
-    base::UnkRefPtrMember field_0x8;
-    s32 id;
-    base::math::Vector3 point;
-    base::math::Vector3 field_0x20;
-    base::math::Vector3 normal;
-    u32 field_0x38;
-    u32 flags;
-    u32 field_0x40;
-
-    UnkThornHit_l60ce44()
-        : object{nullptr}, field_0x8{nullptr}, id(-1), point(0.0f, 0.0f, 0.0f), field_0x20(0.0f, 0.0f, 0.0f),
-          normal(0.0f, 0.0f, 0.0f), field_0x38(0), flags(0), field_0x40(0) {}
-};
-static_assert(sizeof(UnkThornHit_l60ce44) == 0x48, "UnkThornHit_l60ce44 layout");
-
 // The collision query's callback object: the closest hit so far and the query's origin.
 struct UnkThornHitQuery_l60ce44 {
     void** vtable;
-    UnkThornHit_l60ce44 hit;
+    UnkCollisionHit48 hit;
     bool found;  // 0x50
     u32 field_0x54;
     CVector3D origin;
@@ -100,76 +82,12 @@ struct UnkThornAI_l60ce44 : ReflectedObject {
 };
 static_assert(__builtin_offsetof(UnkThornAI_l60ce44, mode) == 0x148c8, "UnkThornAI_l60ce44 layout");
 
-struct UnkThornsActor_l60ce44 {
-    void** vtable;
-    u8 pad_0x8[0x30];
-    Transform xform;  // 0x38
-    u8 pad_0x94[0x194];
-    void* model;  // 0x228
-    u8 pad_0x230[0x10];
-    ReflectedObject* ai;  // 0x240
-    u8 pad_0x248[0x130];
-    u32 collision_mask;  // 0x378
-};
-
 struct UnkThornsTarget_l60ce44 {
     void** vtable;
     u8 pad_0x8[0x30];
     Transform xform;  // 0x38
     u8 pad_0x94[0x16c];
     UnkPlayerMovementCache* movement;  // 0x200
-};
-
-struct UnkThorn_l60ce44 {
-    void** vtable;
-    u8 pad_0x8[0x30];
-    Transform xform;  // 0x38
-
-    void vf_0xd0(const base::math::Vector3* pos, bool flag) {
-        reinterpret_cast<void (*)(UnkThorn_l60ce44*, const base::math::Vector3*, bool)>(vtable[0xd0 / 8])(this, pos, flag);
-    }
-    void vf_0xd8(const base::math::Vector3* angle, bool flag) {
-        reinterpret_cast<void (*)(UnkThorn_l60ce44*, const base::math::Vector3*, bool)>(vtable[0xd8 / 8])(this, angle, flag);
-    }
-};
-
-struct UnkThornCollider_l60ce44 {
-    void** vtable;
-    u8 pad_0x8[0x150];
-    UnkLavaDropsShape_A2_b71* shape;  // 0x158
-
-    void* vf_0x70() { return reinterpret_cast<void* (*)(UnkThornCollider_l60ce44*)>(vtable[0x70 / 8])(this); }
-};
-
-struct UnkThornMovement_l60ce44 {
-    void** vtable;
-    u8 pad_0x8[0x8];
-    ReflectedObject* char_class;  // 0x10
-    u8 pad_0x18[0x28];
-    base::math::Vector3 dir;  // 0x40
-    u8 pad_0x4c[0x590];
-    u32 field_0x5dc;
-
-    void vf_0x290(UnkThornsActor_l60ce44* owner) {
-        reinterpret_cast<void (*)(UnkThornMovement_l60ce44*, UnkThornsActor_l60ce44*)>(vtable[0x290 / 8])(this,
-                                                                                                         owner);
-    }
-    void vf_0x2c0() { reinterpret_cast<void (*)(UnkThornMovement_l60ce44*)>(vtable[0x2c0 / 8])(this); }
-    void vf_0x368(bool flag) {
-        reinterpret_cast<void (*)(UnkThornMovement_l60ce44*, bool)>(vtable[0x368 / 8])(this, flag);
-    }
-    void vf_0x328(const base::math::Vector3& point, const base::math::Vector3& offset, const UnkThornHit_l60ce44& hit,
-                  UnkThornCollider_l60ce44* collider) {
-        reinterpret_cast<void (*)(UnkThornMovement_l60ce44*, const base::math::Vector3*, const base::math::Vector3*,
-                                  const UnkThornHit_l60ce44*, UnkThornCollider_l60ce44*)>(vtable[0x328 / 8])(
-            this, &point, &offset, &hit, collider);
-    }
-    void vf_0x330(UnkActor* target, const base::math::Vector3& pos, const base::math::Vector3& offset, const UnkThornHit_l60ce44& hit,
-                  UnkThornCollider_l60ce44* collider) {
-        reinterpret_cast<void (*)(UnkThornMovement_l60ce44*, UnkActor*, const base::math::Vector3*, const base::math::Vector3*,
-                                  const UnkThornHit_l60ce44*, UnkThornCollider_l60ce44*)>(vtable[0x330 / 8])(
-            this, target, &pos, &offset, &hit, collider);
-    }
 };
 
 struct UnkThornsTunables_l60ce44 {
@@ -181,7 +99,7 @@ struct UnkThornsTunables_l60ce44 {
 
 struct UnkThornsAttack_l60ce44 {
     u8 pad_0x0[0x8];
-    UnkThornsActor_l60ce44* owner;  // 0x8
+    UnkNailongActor_l60c720* owner;  // 0x8
     u8 pad_0x10[0x18];
     UnkThornsTunables_l60ce44* tunables;  // 0x28
     u8 pad_0x30[0x58];
@@ -192,17 +110,13 @@ struct UnkThornsAttack_l60ce44 {
     }
 };
 
-// As src/game/CNailongThornsAttack/fn_710060c720.cpp declares it.
-struct UnkThorn_l60c720;
-struct UnkThornMovement_l60c720;
-
 static inline bool Differs(f32 a, f32 b) {
     return a - 0.001f > b || a + 0.001f < b;
 }
 
 // NON_MATCHING(minor): the same instructions in another order or with other registers; not proved under rules 13 of tools/equiv_test.py: at the call to 0x710119438c the two builds may differ in v3, which that callee's bound may read and its estimate does not, so the test is inconclusive.
 void fn_710060ce44(UnkThornsAttack_l60ce44* self, bool flag) {
-    ReflectedObject* ai_object = self->owner->ai;
+    ReflectedObject* ai_object = self->owner->field_0x240;
     UnkThornAI_l60ce44* ai = fn_710009d50c(ai_object->refl_GetDynamicClass(), fn_710061f464())
                                  ? static_cast<UnkThornAI_l60ce44*>(ai_object)
                                  : nullptr;
@@ -214,12 +128,12 @@ void fn_710060ce44(UnkThornsAttack_l60ce44* self, bool flag) {
         dir.x *= inv;
         dir.y *= inv;
         dir.z *= inv;
-        UnkThornsActor_l60ce44* owner = self->owner;
+        UnkNailongActor_l60c720* owner = self->owner;
         base::math::Vector3 pos(owner->xform.m[0][3] + node->offset.x, owner->xform.m[1][3] + node->offset.y,
                      owner->xform.m[2][3] + 0.0f);
 
         UnkThornDefType_l60ce44 type;
-        UnkThorn_l60ce44* thorn;
+        UnkThorn_l60c720* thorn;
         {
             UnkActorDefFactory* factory = g_unk_71726a0220;
             CStrId name = self->tunables->thorn;
@@ -227,7 +141,7 @@ void fn_710060ce44(UnkThornsAttack_l60ce44* self, bool flag) {
             const char* path = reinterpret_cast<const char*>(&name.data->String());
             CStrId id = self->tunables->thorn;
             type.id = g_unk_7172a0ba48;
-            thorn = reinterpret_cast<UnkThorn_l60ce44*>(
+            thorn = reinterpret_cast<UnkThorn_l60c720*>(
                 fn_710119438c(factory, path, &id, reinterpret_cast<const UnkPowerUpLifeType_b52&>(type), nullptr));
         }
         if (!thorn)
@@ -236,13 +150,12 @@ void fn_710060ce44(UnkThornsAttack_l60ce44* self, bool flag) {
         thorn->vf_0xd0(&pos, true);
         thorn->vf_0xd8(&angle, true);
 
-        UnkThornMovement_l60ce44* movement = reinterpret_cast<UnkThornMovement_l60ce44*>(
-            fn_710060d778(reinterpret_cast<UnkThorn_l60c720*>(thorn)));
+        UnkThornMovement_l60c720* movement = fn_710060d778(thorn);
         if (!movement || !movement->char_class ||
             !fn_710009d50c(movement->char_class->refl_GetDynamicClass(), fn_71006227bc()))
             continue;
         movement->field_0x5dc = ai->mode;
-        movement->dir = dir;
+        movement->field_0x40 = dir;
         movement->vf_0x290(self->owner);
         movement->vf_0x2c0();
         movement->vf_0x368(flag);
@@ -252,7 +165,7 @@ void fn_710060ce44(UnkThornsAttack_l60ce44* self, bool flag) {
         if (!collision)
             continue;
         auto* collider =
-            reinterpret_cast<UnkThornCollider_l60ce44*>(fn_71008640a4(collision, &g_unk_71726f4d58));
+            reinterpret_cast<UnkThornCollisionObject*>(fn_71008640a4(collision, &g_unk_71726f4d58));
         if (!body || !collider)
             continue;
 
@@ -268,12 +181,12 @@ void fn_710060ce44(UnkThornsAttack_l60ce44* self, bool flag) {
                                base::math::Vector3(0.0f, 0.0f, 0.0f), query.hit, collider);
         } else {
             UnkTree* tree = static_cast<UnkTree*>(g_unk_7101d47310->field_0x608->field_0x820);
-            UnkThornsActor_l60ce44* from = self->owner;
+            UnkNailongActor_l60c720* from = self->owner;
             f32 ox = from->xform.m[0][3];
             f32 oy = from->xform.m[1][3];
             UnkHitSegment2D segment(CVector2D{ox, oy}, CVector2D{thorn_pos.x, thorn_pos.y});
             UnkThornHitQuery_l60ce44 wall(CVector3D{ox, oy, from->xform.m[2][3]});
-            fn_7100d5c518(tree, from->collision_mask, reinterpret_cast<const UnkBox*>(&segment), &wall, 2);
+            fn_7100d5c518(tree, from->field_0x378, reinterpret_cast<const UnkBox*>(&segment), &wall, 2);
             if (wall.found && (Differs(wall.hit.point.x, thorn_pos.x) || Differs(wall.hit.point.y, thorn_pos.y) ||
                                Differs(wall.hit.point.z, thorn_pos.z)))
                 movement->vf_0x328(wall.hit.point, base::math::Vector3(0.0f, 0.0f, 0.0f), wall.hit, collider);

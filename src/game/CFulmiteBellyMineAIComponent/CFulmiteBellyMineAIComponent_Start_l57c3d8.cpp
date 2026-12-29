@@ -10,6 +10,7 @@
 #include "base/snd/SoundHandle.h"
 #include "game/CEnemyMovement.h"
 #include "game/UnkBehaviorTree.h"
+#include "game/UnkParams_7101a24b80.h"
 #include "game/UnkTU101.h"
 #include "game/UnkTimelineCalls.h"
 #include "game/UnkXformNode.h"
@@ -56,28 +57,6 @@ struct UnkMineQuery_l57c3d8 {
     }
 };
 static_assert(__builtin_offsetof(UnkMineQuery_l57c3d8, kind) == 0x34, "layout");
-
-// The block sent to the owner's movement (vtable g_unk_7101a24b80, kind 0).
-struct UnkMineMoveParams_l57c3d8 {
-    void** vtable;
-    UnkOpt_l5a5b98<u32> field_0x8;
-    UnkOpt_l5a5b98<f32> field_0x10;
-    UnkOpt_l5a5b98<Vector3> field_0x18;
-    UnkOpt_l5a5b98<Vector3> up;  // 0x28
-    u32 kind;                    // 0x38
-
-    UnkMineMoveParams_l57c3d8() {
-        vtable = g_unk_7101a24b80 + 2;
-        field_0x8.has = false;
-        field_0x10.has = false;
-        kind = 0;
-        field_0x18.value = Vector3(0.0f, 0.0f, 0.0f);
-        field_0x18.has = false;
-        up.value = Vector3(0.0f, 0.0f, 0.0f);
-        up.has = false;
-    }
-};
-static_assert(__builtin_offsetof(UnkMineMoveParams_l57c3d8, kind) == 0x38, "layout");
 
 struct UnkMineMovement_l57c3d8 {
     void** vtable;
@@ -237,7 +216,16 @@ void fn_710057c3d8(UnkMineAI_l57c3d8* self) {
     query.scale.Set(1.0f);
     fn_71006f4b0c(self->owner->navigation, &query, 1);
 
-    UnkMineMoveParams_l57c3d8 params;
+    // The block sent to the owner's movement.
+    UnkParams_7101a24b80 params;
+    params.vtable = g_unk_7101a24b80 + 2;
+    params.field_0x8.has = false;
+    params.field_0x10.has = false;
+    params.kind = 0;
+    params.field_0x18.value = {};
+    params.field_0x18.has = false;
+    params.field_0x28.value = {};
+    params.field_0x28.has = false;
     Vector3 up;
     if (IsNearZero(self->carrier->xform.GetMatrix().m[5], 0.001f)) {
         up = Vector3(-0.0f, -1.0f, -0.0f);
@@ -246,7 +234,7 @@ void fn_710057c3d8(UnkMineAI_l57c3d8* self) {
         self->carrier->xform.GetMatrix();
         up = Vector3(self->direction.x, self->direction.y, 0.0f);
     }
-    params.up.Set(up);
+    params.field_0x28.Set(CVector3D{up.x, up.y, up.z});
     fn_71010c7e6c(reinterpret_cast<UnkEffectSink*>(self->movement), &params, 1);
     self->movement->Activate();
     self->sound = g_unk_7108b6c460;

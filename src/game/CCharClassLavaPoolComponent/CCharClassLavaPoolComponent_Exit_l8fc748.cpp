@@ -6,18 +6,16 @@
 #include "base/UnkTunableLine.h"
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"
-#include "base/global/StringPool.h"
 #include "base/reflection/CClass.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/CPlayerInfo.h"
+#include "game/UnkBuiltId.h"
 #include "game/UnkGameManager.h"
 #include "types.h"
 
 using base::global::CRntString;
 using base::global::CStrId;
-using base::global::StringPoolEntry;
-using base::global::StringPool;
 using base::reflection::ReflectedObject;
 
 namespace base::math { struct Vector3; }
@@ -53,27 +51,6 @@ struct UnkLavaPoolExit_l8fc748 {
     bool vf_0x1e8() { return reinterpret_cast<bool (*)(UnkLavaPoolExit_l8fc748*)>(vtable[0x1e8 / 8])(this); }
 };
 
-// A string id built from a string's text, out of line (fn_7100000850).
-struct UnkTextStrId_l8fc748 {
-    StringPoolEntry* data;
-
-    explicit UnkTextStrId_l8fc748(const CRntString& text) {
-        CStrId_ConstructFromRntString(reinterpret_cast<base::global::StrIdBase*>(this), text, true);
-    }
-    ~UnkTextStrId_l8fc748() {
-        if (StringPool* pool = g_string_pool) {
-            if (data && data != &pool->empty) {
-                --data->ref_count;
-                if (data->ref_count == 0) {
-                    StringPool_Release(pool, data);
-                    pool = g_string_pool;
-                }
-            }
-            data = &pool->empty;
-        }
-    }
-};
-
 static inline UnkLavaPoolCharClass_l8fc748* CharClass(ReflectedObject* obj) {
     if (!obj)
         return nullptr;
@@ -87,7 +64,7 @@ void fn_71008fc748(UnkLavaPoolExit_l8fc748* self, UnkLavaPoolActor_l8fc748* acto
         UnkTunableLine key(self->owner->ResourceName());
         CRntString_Append(key.Str(), &actor->ResourceName());
         {
-            UnkTextStrId_l8fc748 id(*key.Str());
+            UnkBuiltId id(*key.Str());
             fn_7100f0ecec(info, reinterpret_cast<const CStrId*>(&id));
         }
         fn_7100f0e4e4(info, CharClass(self->owner->char_class)->field_0x98, &self->owner->resource, &actor->resource);

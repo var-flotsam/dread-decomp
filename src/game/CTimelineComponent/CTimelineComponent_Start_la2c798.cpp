@@ -18,31 +18,10 @@ extern "C" int rand();
 
 struct UnkTimelineRandom_ovb0089;
 
-// A string id whose release decrements and tests in two steps.
-struct UnkEventName_la2c798 {
-    base::global::StringPoolEntry* data;
-    UnkEventName_la2c798(const CStrId& other) : data(other.data) {
-        if (&g_string_pool->empty != data)
-            ++data->ref_count;
-    }
-    ~UnkEventName_la2c798() {
-        if (base::global::StringPool* pool = g_string_pool) {
-            if (data && data != &pool->empty) {
-                --data->ref_count;
-                if (data->ref_count == 0) {
-                    StringPool_Release(pool, data);
-                    pool = g_string_pool;
-                }
-            }
-            data = &pool->empty;
-        }
-    }
-};
-
 struct UnkTimelineEvent_la2c798 {
     u32 kind;
     u64 value;
-    UnkEventName_la2c798 name;
+    CStrId name;
 };
 
 struct UnkTimelineListener_la2c798 {

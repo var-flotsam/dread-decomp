@@ -4,38 +4,18 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkCollectionIter.h"
 #include "base/global/CRntVector.h"
+#include "game/UnkOwnedObject_l243c24.h"
 #include "types.h"
 
-struct UnkActorOwnedObject_b49a1 {
-    virtual void vf_0x0();
-    virtual ~UnkActorOwnedObject_b49a1();
-    virtual void vf_0x18();
-    virtual void vf_0x20();
-    virtual void vf_0x28();
-    virtual void vf_0x30();
-    virtual void vf_0x38();
-    virtual void vf_0x40();
-    virtual void vf_0x48();
-    virtual void vf_0x50();
-    virtual void vf_0x58();
-    virtual void vf_0x60();
-    virtual void vf_0x68();
-    virtual void vf_0x70();
-    virtual void vf_0x78();
-    virtual void vf_0x80();
-    virtual void vf_0x88();
-    virtual void vf_0x90();  // told before it is deleted
-};
-
 struct UnkActorOwner_b49a1 {
-    UnkActorOwnedObject_b49a1* ptr;
+    UnkOwnedObject_l243c24* ptr;
 
     ~UnkActorOwner_b49a1() {
-        UnkActorOwnedObject_b49a1* p = ptr;
+        UnkOwnedObject_l243c24* p = ptr;
         ptr = nullptr;
         if (p) {
             p->vf_0x90();
-            delete p;
+            p->vf_0x10();
         }
     }
 };

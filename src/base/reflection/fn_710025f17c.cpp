@@ -18,38 +18,11 @@ struct UnkAllocatorHandle_710025f17c {
     u32 field_0xc = 0;
 };
 
-template <class T>
-struct UnkResizedVector_710025f17c : CRntVector<T> {
-    using CRntVector<T>::CRntVector;
-
-    // Resizes to n entries, zeroing the new ones.
-    void Resize(u32 n) {
-        if (this->count < n) {
-            T* p;
-            if (this->capacity >= n) {
-                p = this->data;
-            } else {
-                p = static_cast<T*>(this->allocator->Allocate((u64)n * sizeof(T), 8, this->flags));
-                if (this->data) {
-                    __builtin_memcpy(p, this->data, (u64)this->count * sizeof(T));
-                    this->allocator->Free(this->data);
-                }
-                this->capacity = n;
-                this->data = p;
-            }
-            __builtin_memset(p + this->count, 0, (u64)(n - this->count) * sizeof(T));
-        } else if (this->count == n) {
-            return;
-        }
-        this->count = n;
-    }
-};
-
 struct UnkObject_710025f17c {
     void** vtable;
     UnkEmptyStrId field_0x8;
     UnkAllocatorHandle_710025f17c field_0x10;
-    UnkResizedVector_710025f17c<u64> field_0x20;
+    CRntVector<u64> field_0x20;
     u64 field_0x48;
     u64 field_0x50;
 
