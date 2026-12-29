@@ -106,14 +106,12 @@ void fn_7100fb89b4(UnkAdamDialog* owner, const CStrId& key, void* arg2, const CS
 }
 
 // The pooled data behind a string id as its text accessor sees it: the text at +0x10 and a count
-// of the reads at +0x44 (a union member: the original reloads the id after the increment).
+// of the reads at +0x44.
 struct UnkIdText {
     u8 unk_0x0[0x10];
     const char* str;
     u8 unk_0x18[0x2c];
-    union {
-        s32 reads;
-    };
+    s32 reads;
 };
 static inline const char* IdText(const CStrId& id) {
     ++reinterpret_cast<UnkIdText*>(id.data)->reads;

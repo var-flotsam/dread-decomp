@@ -181,9 +181,7 @@ struct UnkTuneStr_b0019 {
     u8 pad_0x0[0x30];
     u64 id;  // 0x30
     u8 pad_0x38[0xc];
-    union {
-        u32 uses;  // 0x44 (a union member, so the entry's pointer is reloaded after the increment)
-    };
+    u32 uses;  // 0x44
 };
 
 

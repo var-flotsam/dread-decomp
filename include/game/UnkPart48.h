@@ -6,9 +6,7 @@
 
 // base::global::CRntVector's layout, copied out of line.
 struct UnkPart48 {
-    union {
-        void* data;
-    };
+    void* data;
     u32 count;
     u32 capacity;
     u32 step;

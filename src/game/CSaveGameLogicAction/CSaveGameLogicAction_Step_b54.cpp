@@ -22,15 +22,12 @@ using base::global::CRntString;
 
 struct UnkTutoExitAction_b47;
 
-// A string-id entry as read here: the text pointer at +0x10, a use count at +0x44 (a union member:
-// the original reloads the id after the increment).
+// A string-id entry as read here: the text pointer at +0x10, a use count at +0x44.
 struct UnkSaveGameStrEntry_b54 {
     u8 pad_0x0[0x10];
     const char* text;
     u8 pad_0x18[0x2c];
-    union {
-        u32 uses;
-    };
+    u32 uses;
 };
 
 static inline const char* Text(UnkSaveGameStrEntry_b54* const& id) {

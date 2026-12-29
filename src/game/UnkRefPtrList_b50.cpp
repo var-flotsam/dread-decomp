@@ -50,7 +50,7 @@ void fn_71006eb700(char* owner, const UnkRefPtr_b50& value) {
         }
     fn_71006ebe54(list, new_capacity);
     UnkRefPtr_b50* slot = list->data + list->count;
-    __builtin_memset(slot, 0, sizeof(*slot));
+    slot->ptr = nullptr;
     *slot = value;
     ++list->count;
 }

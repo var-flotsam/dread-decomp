@@ -36,6 +36,7 @@ struct UnkRecPath_b0213 : base::global::FilePathStrIdBase {
         if (&g_file_path_pool->empty != data)
             ++data->ref_count;
     }
+    UnkRecPath_b0213(UnkRecPath_b0213&& other) : FilePathStrIdBase(other) { other.data = &g_file_path_pool->empty; }
     ~UnkRecPath_b0213() {
         if (StringPool* pool = g_file_path_pool) {
             if (data && data != &pool->empty) {
@@ -56,6 +57,10 @@ struct UnkPathRecord_b0213 {
     u32 field_0x10 = 1;
 };
 
+struct UnkPathRecordVec_b56;
+void fn_7100f86020(UnkPathRecordVec_b56* self, u32 n);
+void fn_7100f85f00(UnkPathRecordVec_b56* self, const UnkPathRecordVec_b56* other);
+
 struct UnkPathRecordVec_b0213 {
     UnkPathRecord_b0213* data;
     u32 count;
@@ -64,16 +69,56 @@ struct UnkPathRecordVec_b0213 {
     bool growable;
     u32 flags;
     base::IAllocator* allocator;
-};
 
-struct UnkPathRecordVec_b56;
-void fn_7100f86020(UnkPathRecordVec_b56* self, u32 n);
+    UnkPathRecordVec_b0213(const UnkPathRecordVec_b0213& other) {
+        fn_7100f85f00(reinterpret_cast<UnkPathRecordVec_b56*>(this),
+                      reinterpret_cast<const UnkPathRecordVec_b56*>(&other));
+    }
+    UnkPathRecordVec_b0213(UnkPathRecordVec_b0213&& other)
+        : data(other.data), count(other.count), capacity(other.capacity), step(other.step), growable(other.growable),
+          flags(other.flags), allocator(other.allocator) {
+        other.data = nullptr;
+        other.count = 0;
+        other.capacity = 0;
+    }
+    UnkPathRecordVec_b0213& operator=(const UnkPathRecordVec_b0213& other) {
+        fn_7100ffbad8(reinterpret_cast<UnkPartFfca00*>(this), reinterpret_cast<const UnkPartFfca00*>(&other));
+        return *this;
+    }
+    UnkPathRecordVec_b0213& operator=(UnkPathRecordVec_b0213&& other) {
+        if (this != &other) {
+            Clear();
+            allocator = other.allocator;
+            flags = other.flags;
+            step = other.step;
+            growable = other.growable;
+            count = other.count;
+            capacity = other.capacity;
+            data = other.data;
+            other.data = nullptr;
+            other.count = 0;
+            other.capacity = 0;
+        }
+        return *this;
+    }
+
+    void Clear() {
+        for (u32 i = 0; i < count; ++i)
+            data[i].id.~UnkRecPath_b0213();
+        count = 0;
+    }
+    void Free() {
+        if (data) {
+            Clear();
+            allocator->Free(data);
+            capacity = 0;
+        }
+    }
+};
 
 static inline void Reserve(UnkPathRecordVec_b0213* self, u32 n) {
     fn_7100f86020(reinterpret_cast<UnkPathRecordVec_b56*>(self), n);
 }
-
-struct UnkPartFfca00;
 
 // Copy assignment: the records are destroyed, then the other's appended.
 UnkPartFfca00* fn_7100ffbad8(UnkPartFfca00* dst, const UnkPartFfca00* src) {
@@ -120,99 +165,22 @@ UnkPathRecord_b0213* fn_7100ffc138(void* array, u32 index) {
 
 // ---- Groups
 
-void fn_7100f85f00(UnkPathRecordVec_b56* self, const UnkPathRecordVec_b56* other);
-
-struct UnkPathEntry_b0213 {
-    base::UnkStrIdMemberOf<g_file_path_pool> path;
-    u64 field_0x8[2];
-};
-
 struct UnkPathGroup_b0213 {
     u32 field_0x0;
-    union {
-        base::global::CRntVector<UnkPathEntry_b0213> entries;  // 0x8
-    };
+    UnkPathRecordVec_b0213 entries;  // 0x8
     u64 field_0x30;
     u64 field_0x38;
     u64 field_0x40;
     u32 field_0x48;
     bool field_0x4c;
-    union {
-        base::global::CRntVector<u64> ids;  // 0x50
-    };
+    base::global::CRntVector<u64> ids;  // 0x50
 
-    UnkPathGroup_b0213(UnkPathGroup_b0213&& o) : field_0x0(o.field_0x0) {
-        entries.data = o.entries.data;
-        entries.count = o.entries.count;
-        entries.capacity = o.entries.capacity;
-        entries.step = o.entries.step;
-        entries.grow_on_access = o.entries.grow_on_access;
-        entries.flags = o.entries.flags;
-        entries.allocator = o.entries.allocator;
-        // An untyped clear: the destructor of the moved-from group reads the array pointer again.
-        __builtin_memset(&o.entries, 0, 16);
-        __builtin_memcpy(&field_0x30, &o.field_0x30, 0x1d);
-        ids.data = o.ids.data;
-        ids.count = o.ids.count;
-        ids.capacity = o.ids.capacity;
-        ids.step = o.ids.step;
-        ids.grow_on_access = o.ids.grow_on_access;
-        ids.flags = o.ids.flags;
-        ids.allocator = o.ids.allocator;
-        __builtin_memset(&o.ids, 0, 16);
-    }
-
-    UnkPathGroup_b0213(const UnkPathGroup_b0213& o) : field_0x0(o.field_0x0) {
-        fn_7100f85f00(reinterpret_cast<UnkPathRecordVec_b56*>(&entries),
-                      reinterpret_cast<const UnkPathRecordVec_b56*>(&o.entries));
-        __builtin_memcpy(&field_0x30, &o.field_0x30, 0x1d);
-        ids.data = nullptr;
-        __builtin_memset(&ids.count, 0, 8);  // count and capacity
-        ids.step = o.ids.step;
-        ids.grow_on_access = o.ids.grow_on_access;
-        ids.flags = o.ids.flags;
-        ids.allocator = o.ids.allocator;
-        u32 capacity = o.ids.capacity;
-        u64* p = nullptr;
-        if (capacity) {
-            p = static_cast<u64*>(ids.allocator->Allocate((u64)capacity * sizeof(u64), 8, ids.flags));
-            if (ids.data) {
-                __builtin_memcpy(p, ids.data, (u64)ids.count * sizeof(u64));
-                ids.allocator->Free(ids.data);
-            }
-            ids.data = p;
-            ids.capacity = capacity;
-        }
-        __builtin_memcpy(p, o.ids.data, (u64)o.ids.count * sizeof(u64));
-        ids.count = o.ids.count;
-    }
-
+    UnkPathGroup_b0213(UnkPathGroup_b0213&&) = default;
+    UnkPathGroup_b0213(const UnkPathGroup_b0213&) = default;
     // The word, the entries (fn_7100ffbad8), the run of fields, and the ids copied over (the array
     // grows to the other's capacity first).
-    UnkPathGroup_b0213& operator=(const UnkPathGroup_b0213& other) {
-        field_0x0 = other.field_0x0;
-        fn_7100ffbad8(reinterpret_cast<UnkPartFfca00*>(&entries), reinterpret_cast<const UnkPartFfca00*>(&other.entries));
-        __builtin_memcpy(&field_0x30, &other.field_0x30, 0x1d);
-        if (this != &other) {
-            ids.count = 0;
-            u32 n = other.ids.capacity;
-            u64* p;
-            if (ids.capacity < n) {
-                p = static_cast<u64*>(ids.allocator->Allocate((u64)n * sizeof(u64), 8, ids.flags));
-                if (ids.data) {
-                    __builtin_memcpy(p, ids.data, (u64)ids.count * sizeof(u64));
-                    ids.allocator->Free(ids.data);
-                }
-                ids.data = p;
-                ids.capacity = n;
-            } else {
-                p = ids.data;
-            }
-            __builtin_memcpy(p, other.ids.data, (u64)other.ids.count * sizeof(u64));
-            ids.count = other.ids.count;
-        }
-        return *this;
-    }
+    UnkPathGroup_b0213& operator=(const UnkPathGroup_b0213&) = default;
+    UnkPathGroup_b0213& operator=(UnkPathGroup_b0213&& other) asm("_Z13fn_7101000724P18UnkPathGroup_b0213S0_");
 
     inline ~UnkPathGroup_b0213() {
         ids.Free();
@@ -262,43 +230,18 @@ void* fn_7101000928(void* dst, const void* src) {
     return self;
 }
 
-// ---- Path points
+// ---- Path records, continued
 
 struct UnkCollection_U2640x18_A6_b67;
 
-struct UnkPathPoint_b0213 {
-    StringPoolEntry* name;
-    f32 x, y;
-    f32 z;
-    u32 unk_0x14;
-
-    UnkPathPoint_b0213(UnkPathPoint_b0213&& other) : name(other.name) {
-        other.name = &g_file_path_pool->empty;
-        __builtin_memcpy(&x, &other.x, 8);
-        z = other.z;
-    }
-    ~UnkPathPoint_b0213() {
-        if (StringPool* pool = g_file_path_pool) {
-            if (name && name != &pool->empty) {
-                --name->ref_count;
-                if (name->ref_count == 0) {
-                    StringPool_Release(pool, name);
-                    pool = g_file_path_pool;
-                }
-            }
-            name = &pool->empty;
-        }
-    }
-};
-
 void fn_7100ffbff0(UnkCollection_U2640x18_A6_b67* array, u32 index) {
-    auto* self = reinterpret_cast<base::global::CRntVector<UnkPathPoint_b0213>*>(array);
+    auto* self = reinterpret_cast<base::global::CRntVector<UnkPathRecord_b0213>*>(array);
     if (index < self->count) {
-        self->data[index].~UnkPathPoint_b0213();
+        self->data[index].~UnkPathRecord_b0213();
         for (u32 i = index; i < self->count - 1; ++i) {
-            UnkPathPoint_b0213* e = &self->data[i];
-            new (e) UnkPathPoint_b0213(static_cast<UnkPathPoint_b0213&&>(e[1]));
-            (&self->data[i])[1].~UnkPathPoint_b0213();
+            UnkPathRecord_b0213* e = &self->data[i];
+            new (e) UnkPathRecord_b0213(static_cast<UnkPathRecord_b0213&&>(e[1]));
+            (&self->data[i])[1].~UnkPathRecord_b0213();
         }
         self->count = self->count - 1;
     }
@@ -342,9 +285,7 @@ struct UnkNodeMap_b0213 {
     base::IAllocator* allocator;
     u32 flags;
     u32 count;
-    union {
-        base::global::CRntVector<void*> buckets;  // 0x10
-    };
+    base::global::CRntVector<void*> buckets;  // 0x10
     UnkListNode<0x38>* tail;  // 0x38
     UnkListNode<0x38>* head;  // 0x40
 
@@ -507,39 +448,14 @@ UnkIdArrayNode_b0213* fn_7101005e44(UnkIdArrayMap_b0213* self, const CStrId* key
 // The empty map: the empty id, an allocator, and eleven empty buckets.
 template <class Node>
 __attribute__((always_inline)) static inline void ConstructEmpty(UnkIdMapOf_b0213<Node>* self) {
-    self->id.data = nullptr;
-    if (!g_string_pool)
-        base::global::EnsureStringPool();
-    self->id.data = &g_string_pool->empty;
+    new (&self->id) CStrId();
     self->allocator = GetDefaultAllocator();
     self->flags = 0xe;
     self->count = 0;
-    self->buckets.data = nullptr;
-    self->buckets.count = 0;
-    self->buckets.capacity = 0;
-    self->buckets.step = 10;
-    self->buckets.grow_on_access = true;
-    self->buckets.flags = 0xe;
-    self->buckets.allocator = GetDefaultAllocator();
+    new (&self->buckets) base::global::CRntVector<Node*>(0xe);
     self->tail = nullptr;
     self->head = nullptr;
-    u32 n = 11;
-    if (self->buckets.count < n) {
-        if (self->buckets.capacity < n) {
-            auto** p = static_cast<Node**>(
-                self->buckets.allocator->Allocate((u64)n * sizeof(void*), 8, self->buckets.flags));
-            if (self->buckets.data) {
-                __builtin_memcpy(p, self->buckets.data, (u64)self->buckets.count * sizeof(void*));
-                self->buckets.allocator->Free(self->buckets.data);
-            }
-            self->buckets.capacity = n;
-            self->buckets.data = p;
-        }
-        __builtin_memset(self->buckets.data + self->buckets.count, 0, (u64)(n - self->buckets.count) * sizeof(void*));
-    } else if (self->buckets.count == n) {
-        return;
-    }
-    self->buckets.count = n;
+    self->buckets.Resize(11);
 }
 
 void fn_7100feee0c(UnkIdMapValue_b0213* self) {
@@ -560,13 +476,7 @@ void fn_7100fed7b0(void* dst, const void* src) {
 // ---- Groups, continued
 
 // Move assignment: the word, the entries taken over, the run of fields, the ids taken over.
-UnkPathGroup_b0213* fn_7101000724(UnkPathGroup_b0213* self, UnkPathGroup_b0213* other) {
-    self->field_0x0 = other->field_0x0;
-    self->entries = static_cast<base::global::CRntVector<UnkPathEntry_b0213>&&>(other->entries);
-    __builtin_memcpy(&self->field_0x30, &other->field_0x30, 0x1d);
-    self->ids = static_cast<base::global::CRntVector<u64>&&>(other->ids);
-    return self;
-}
+UnkPathGroup_b0213& UnkPathGroup_b0213::operator=(UnkPathGroup_b0213&& other) = default;
 
 // ---- Id array records
 

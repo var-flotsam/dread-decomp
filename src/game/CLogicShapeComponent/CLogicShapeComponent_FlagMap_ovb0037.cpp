@@ -102,10 +102,7 @@ UnkLogicShapeFlagMap_ovb0037* fn_71009169dc(UnkLogicShapeFlagMap_ovb0037* self, 
     self->count = other->count;
     self->count = other->count;
     for (u64 i = 0; i < self->count; ++i) {
-        CStrId* key = &self->keys[i];
-        __builtin_memcpy(key, &other->keys[i], sizeof(*key));
-        if (&g_string_pool->empty != key->data)
-            ++key->data->ref_count;
+        new (&self->keys[i]) CStrId(other->keys[i]);
     }
     return self;
 }

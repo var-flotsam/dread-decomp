@@ -14,6 +14,7 @@
 #include "base/UnkFilePathList.h"
 #include "base/UnkListedPath.h"
 #include "base/UnkNamedRegistry.h"
+#include "base/UnkPathId_lfa6ad0.h"
 #include "base/UnkSList.h"
 #include "base/UnkVtableList.h"
 #include "base/WideString.h"
@@ -118,9 +119,7 @@ struct UnkIdTextData_e01d98 {
     u8 pad_0x0[0x10];
     CRntString str;
     u8 pad_0x40[0x4];
-    union {
-        s32 reads;
-    };
+    s32 reads;
 };
 
 static inline const CRntString* Text_e01d98(const CStrId& id) {
@@ -129,23 +128,13 @@ static inline const CRntString* Text_e01d98(const CStrId& id) {
     return &reinterpret_cast<UnkIdTextData_e01d98*>(id.data)->str;
 }
 
-// A file-path id built from a string out of line, returned in memory.
-struct UnkPathResult_e01d98 {
-    union {
-        CFilePathStrId id;
-    };
-    explicit UnkPathResult_e01d98(const CRntString& str) { fn_710001a270(&id, str, true); }
-    UnkPathResult_e01d98(const UnkPathResult_e01d98& other) : id(other.id) {}
-    ~UnkPathResult_e01d98() { id.~CFilePathStrId(); }
-};
-
 static inline CRntString Cat_e01d98(const CRntString& a, const CRntString& b) { return CRntString_Concat(&a, &b); }
 static inline CRntString Cat_e01d98(const CRntString& a, const char* b) { return CRntString_ConcatCString(&a, b); }
 
-UnkPathResult_e01d98 fn_7100e01d98(UnkGameManager* self, const CStrId& scenario, const CStrId& name,
-                                   const CStrId& ext) {
+UnkPathId_lfa6ad0 fn_7100e01d98(UnkGameManager* self, const CStrId& scenario, const CStrId& name,
+                                const CStrId& ext) {
     const CRntString& root = self->field_0x620;
-    return UnkPathResult_e01d98(Cat_e01d98(Cat_e01d98(Cat_e01d98(Cat_e01d98(Cat_e01d98(Cat_e01d98(Cat_e01d98(Cat_e01d98(root, "maps/levels/"), *Text_e01d98(scenario)), "/"), *Text_e01d98(name)), "/"), *Text_e01d98(name)), "."), *Text_e01d98(ext)));
+    return UnkPathId_lfa6ad0(Cat_e01d98(Cat_e01d98(Cat_e01d98(Cat_e01d98(Cat_e01d98(Cat_e01d98(Cat_e01d98(Cat_e01d98(root, "maps/levels/"), *Text_e01d98(scenario)), "/"), *Text_e01d98(name)), "/"), *Text_e01d98(name)), "."), *Text_e01d98(ext)));
 }
 
 // ---- fn_7100decc8c ----
@@ -413,9 +402,7 @@ struct UnkIdTextData_df703c {
     u8 pad_0x0[0x10];
     CRntString str;
     u8 pad_0x40[0x4];
-    union {
-        s32 reads;
-    };
+    s32 reads;
 };
 
 inline CRntString TableText_df703c(CStrId UnkGameManagerIdTable::*slot) {

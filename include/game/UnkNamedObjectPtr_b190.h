@@ -9,9 +9,7 @@
 #include "types.h"
 
 struct UnkNamedObjectPtr_b190 {
-    union {
-        UnkNamedObject_b190* ptr;
-    };
+    UnkNamedObject_b190* ptr;
     explicit UnkNamedObjectPtr_b190(UnkNamedObject_b190* p) : ptr(p) {}
     UnkNamedObjectPtr_b190(UnkNamedObjectPtr_b190&& o) {
         UnkNamedObject_b190* moved = o.ptr;

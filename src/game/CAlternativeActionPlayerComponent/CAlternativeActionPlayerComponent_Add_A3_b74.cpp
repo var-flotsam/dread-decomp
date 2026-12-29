@@ -4,9 +4,9 @@
 // (handle at +0x88) up to the object the owner (+0x30) tracks (+0x220), as
 // src/game/CObsydomithonAttack/CObsydomithonAttack_Start_A3_b73.cpp, and on first use registers the
 // entry at +0x90 in the deferred set at +0x118 of the owner's +0x1b8.
-// The id's pointer is copied with memcpy and the 16-byte entries are a union (both
-// may alias the count, which the original reloads after each store).
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include <new>
+
 #include "base/DeferredSet.h"
 #include "base/global/CStrId.h"
 #include "game/CAbilityGhostAura.h"
@@ -27,9 +27,7 @@ struct UnkAltActionOwner_A3_b74 {
 };
 
 struct UnkAltActionRect_A3_b74 {
-    union {
-        f32 v[4];
-    };
+    f32 v[4];
 };
 
 struct UnkAltActionArrays_A3_b74 {
@@ -75,11 +73,7 @@ void fn_7100711e20(UnkAltAction_A3_b74* self, const base::global::CStrId* id, f3
     UnkAltActionArrays_A3_b74* arrays = &self->arrays;
     if (arrays->count == arrays->capacity)
         fn_710071263c(arrays, arrays->step + arrays->count);
-    base::global::CStrId* dst = &arrays->ids[arrays->count];
-    base::global::StringPoolEntry* data = id->data;
-    __builtin_memcpy(dst, &data, sizeof(data));
-    if (&g_string_pool->empty != data)
-        ++data->ref_count;
+    new (&arrays->ids[arrays->count]) base::global::CStrId(*id);
     UnkAltActionLink_A3_b74* link = &self->link;
     UnkAltActionRect_A3_b74* r = &arrays->rects[arrays->count];
     r->v[0] = a;

@@ -6,6 +6,7 @@
 
 #include "base/UnkChainedMap.h"
 #include "base/UnkDestructors.h"
+#include "base/UnkRecordFfca00.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "../UnkUnit2601/UnkUnit2601_VecCopy_b56.h"
@@ -31,51 +32,27 @@ void fn_7101002358(UnkElemArray<UnkRec78Init_b0212>* self, u32 n) {
 // The record's value-initialising constructor.
 void fn_7101000300(UnkRec78Init_b0212* self) { new (self) UnkRec78Init_b0212(); }
 
+struct UnkIdRecord18_b0212 {
+    base::UnkStrIdMemberOf<g_file_path_pool> id;  // CFilePathStrId's pool
+    u8 unk_0x8[0x10];
+};
+
 struct UnkMoveRec78_b0212 {
     u32 field_0x0;
-    void* data;     // 0x8
-    u32 size;       // 0x10
-    u32 capacity;   // 0x14
-    u32 field_0x18;
-    bool field_0x1c;
-    u32 field_0x20;
-    u64 field_0x28;
-    u8 tail[0x1d];  // 0x30
-    void* data2;    // 0x50
-    u32 size2;      // 0x58
-    u32 capacity2;  // 0x5c
-    u32 field_0x60;
-    bool field_0x64;
-    u32 field_0x68;
-    u64 field_0x70;
+    base::global::CRntVector<UnkIdRecord18_b0212> items_0x8;  // 0x8
+    u64 field_0x30;  // 0x30
+    f32 field_0x38;
+    f32 field_0x3c;
+    u64 field_0x40;
+    u32 field_0x48;
+    bool field_0x4c;
+    base::global::CRntVector<u64> field_0x50;  // 0x50
 };
 
 // The signature src/reflection/class_descriptors_02.cpp declares (a type's move slot); `src` is emptied.
 void fn_710100047c(void* dst, const void* src) {
-    UnkMoveRec78_b0212* self = static_cast<UnkMoveRec78_b0212*>(dst);
-    UnkMoveRec78_b0212* other = static_cast<UnkMoveRec78_b0212*>(const_cast<void*>(src));
-    self->field_0x0 = other->field_0x0;
-    self->data = other->data;
-    self->size = other->size;
-    self->capacity = other->capacity;
-    self->field_0x18 = other->field_0x18;
-    self->field_0x1c = other->field_0x1c;
-    self->field_0x20 = other->field_0x20;
-    self->field_0x28 = other->field_0x28;
-    other->data = nullptr;
-    other->size = 0;
-    other->capacity = 0;
-    __builtin_memcpy(self->tail, other->tail, sizeof(self->tail));
-    self->data2 = other->data2;
-    self->size2 = other->size2;
-    self->capacity2 = other->capacity2;
-    self->field_0x60 = other->field_0x60;
-    self->field_0x64 = other->field_0x64;
-    self->field_0x68 = other->field_0x68;
-    self->field_0x70 = other->field_0x70;
-    other->data2 = nullptr;
-    other->size2 = 0;
-    other->capacity2 = 0;
+    auto* other = static_cast<UnkMoveRec78_b0212*>(const_cast<void*>(src));
+    new (dst) UnkMoveRec78_b0212(static_cast<UnkMoveRec78_b0212&&>(*other));
 }
 
 struct UnkWordVec_b0212 {
@@ -102,13 +79,10 @@ struct UnkWordVec_b0212 {
 };
 
 struct UnkCopyRec78_b0212 {
-    u32 field_0x0;
-    UnkPathRecordsVec_b56 records_0x8;
-    u8 tail[0x1d];  // 0x30
+    UnkRecord50b_b56 field_0x0;
     UnkWordVec_b0212 words_0x50;
 
-    UnkCopyRec78_b0212(const UnkCopyRec78_b0212& o) : field_0x0(o.field_0x0), records_0x8(o.records_0x8) {
-        __builtin_memcpy(tail, o.tail, sizeof(tail));
+    UnkCopyRec78_b0212(const UnkCopyRec78_b0212& o) : field_0x0(o.field_0x0) {
         words_0x50.data = nullptr;
         words_0x50.count = 0;
         words_0x50.capacity = 0;
@@ -127,12 +101,8 @@ void fn_7101000384(void* dst, const void* src) {
     new (dst) UnkCopyRec78_b0212(*static_cast<const UnkCopyRec78_b0212*>(src));
 }
 
-struct UnkPartFfca00;
-
 struct UnkAssignRec78_b0212 {
-    u32 field_0x0;
-    u64 part_0x8[5];
-    u8 tail[0x1d];  // 0x30
+    UnkRecordFfca00 field_0x0;
     UnkWordVec_b0212 words_0x50;
 };
 
@@ -142,9 +112,6 @@ void* fn_710100060c(void* dst, const void* src) {
     const UnkAssignRec78_b0212* other = static_cast<const UnkAssignRec78_b0212*>(src);
     if (self != other) {
         self->field_0x0 = other->field_0x0;
-        fn_7100ffbad8(reinterpret_cast<UnkPartFfca00*>(self->part_0x8),
-                      reinterpret_cast<const UnkPartFfca00*>(other->part_0x8));
-        __builtin_memcpy(self->tail, other->tail, sizeof(self->tail));
         self->words_0x50.count = 0;
         self->words_0x50.Reserve(other->words_0x50.capacity);
         __builtin_memcpy(self->words_0x50.data, other->words_0x50.data,
@@ -230,11 +197,6 @@ void fn_7100fee034(char* self) {
     fn_7100fee158(reinterpret_cast<char*>(&m->map_0x8));
     m->id_0x0.~UnkStrIdMemberOf();
 }
-
-struct UnkIdRecord18_b0212 {
-    base::UnkStrIdMemberOf<g_file_path_pool> id;  // CFilePathStrId's pool
-    u8 unk_0x8[0x10];
-};
 
 template <int Tag, u32 Pre>
 struct UnkTwoArrays_b0212 {
@@ -324,7 +286,12 @@ void* fn_7101002ae0(void* dst, const void* src) {
 struct UnkIdRecords_b0212 {
     u32 field_0x0;
     base::global::CRntVector<UnkIdRecord18_b0212> items_0x8;
-    u8 tail[0x1d];  // 0x30
+    u64 field_0x30;  // 0x30
+    f32 field_0x38;
+    f32 field_0x3c;
+    u64 field_0x40;
+    u32 field_0x48;
+    bool field_0x4c;
 };
 
 // The reflected move assignment (slot 0x50 in src/reflection/class_descriptors_02.cpp).
@@ -332,9 +299,7 @@ void* fn_7100ffc6c0(void* dst, const void* src) {
     UnkIdRecords_b0212* self = static_cast<UnkIdRecords_b0212*>(dst);
     UnkIdRecords_b0212* other = static_cast<UnkIdRecords_b0212*>(const_cast<void*>(src));
     if (self != other) {
-        self->field_0x0 = other->field_0x0;
-        self->items_0x8 = static_cast<base::global::CRntVector<UnkIdRecord18_b0212>&&>(other->items_0x8);
-        __builtin_memcpy(self->tail, other->tail, sizeof(self->tail));
+        *self = static_cast<UnkIdRecords_b0212&&>(*other);
     }
     return self;
 }
@@ -401,19 +366,8 @@ void fn_7100fffb98(UnkVecIdLookup_b0212* self, const CStrId* key, UnkVecId_b0212
 // Insert: a node with the key (retained) and the value copied or moved in, at the head of its bucket and
 // the tail of the node list (as UnkValueMap::Insert in base/UnkCloneHelpers.h), returning the node.
 struct UnkVecIdValue_b0212 {
-    UnkRecord50Vec_b56 vec_0x0;
-    union {
-        base::UnkStrIdMember id_0x28;
-    };
-
-    ~UnkVecIdValue_b0212() {}
-    UnkVecIdValue_b0212(const UnkVecIdValue_b0212& other) {
-        fn_7100f85c28(&vec_0x0, &other.vec_0x0);
-        StringPoolEntry* v = other.id_0x28.data;
-        id_0x28.data = v;
-        if (&g_string_pool->empty != v)
-            ++v->ref_count;
-    }
+    UnkRecord50VecMember_b56 vec_0x0;
+    CStrId id_0x28;
 };
 
 struct UnkHashedData_b0212 {
@@ -447,16 +401,16 @@ struct UnkVecIdNode_b0212 {
         if (empty != d)
             ++d->ref_count;
         UnkVecIdValue_b0212* dst = reinterpret_cast<UnkVecIdValue_b0212*>(value);
-        dst->vec_0x0.data = v.vec_0x0.data;
-        dst->vec_0x0.count = v.vec_0x0.count;
-        dst->vec_0x0.capacity = v.vec_0x0.capacity;
-        dst->vec_0x0.step = v.vec_0x0.step;
-        dst->vec_0x0.field_0x14 = v.vec_0x0.field_0x14;
-        dst->vec_0x0.flags = v.vec_0x0.flags;
-        dst->vec_0x0.allocator = v.vec_0x0.allocator;
-        v.vec_0x0.data = nullptr;
-        v.vec_0x0.count = 0;
-        v.vec_0x0.capacity = 0;
+        dst->vec_0x0.vec.data = v.vec_0x0.vec.data;
+        dst->vec_0x0.vec.count = v.vec_0x0.vec.count;
+        dst->vec_0x0.vec.capacity = v.vec_0x0.vec.capacity;
+        dst->vec_0x0.vec.step = v.vec_0x0.vec.step;
+        dst->vec_0x0.vec.field_0x14 = v.vec_0x0.vec.field_0x14;
+        dst->vec_0x0.vec.flags = v.vec_0x0.vec.flags;
+        dst->vec_0x0.vec.allocator = v.vec_0x0.vec.allocator;
+        v.vec_0x0.vec.data = nullptr;
+        v.vec_0x0.vec.count = 0;
+        v.vec_0x0.vec.capacity = 0;
         dst->id_0x28.data = v.id_0x28.data;
         v.id_0x28.data = empty;
         prev = nullptr;

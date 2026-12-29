@@ -46,14 +46,16 @@ struct UnkFreeAimTutoLogicAction_b53 {
     base::CountedRef target;
 };
 
-static inline void* At(void* p, u32 off) {
-    return *reinterpret_cast<void**>(reinterpret_cast<char*>(p) + off);
-}
+struct UnkFreeAimHolder_b53 {
+    u8 pad_0x0[0x50];
+    base::State* state;  // 0x50
+};
 
 u32 fn_7100a3da50(UnkFreeAimTutoLogicAction_b53* self) {
     if (fn_7100dec788(g_unk_7101d47310) && reinterpret_cast<UnkActor*>(fn_7100dec788(g_unk_7101d47310))->field_0x2b0) {
-        auto* state = static_cast<base::State*>(
-            At(reinterpret_cast<UnkActor*>(fn_7100dec788(g_unk_7101d47310))->field_0x2b0, 0x50));
+        base::State* state = static_cast<UnkFreeAimHolder_b53*>(
+                                 reinterpret_cast<UnkActor*>(fn_7100dec788(g_unk_7101d47310))->field_0x2b0)
+                                 ->state;
         if (state && state->id == 2) {
             auto* handle = static_cast<WeakHandle*>(g_unk_7101d47310->field_0x2270);
             if (handle && handle->target) {

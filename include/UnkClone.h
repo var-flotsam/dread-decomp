@@ -51,15 +51,11 @@ struct UnkClonePolyB {
     virtual ~UnkClonePolyB();
 };
 
-// An owning pointer with unique_ptr's moves and reset-style destructor. The pointer is a union
-// member: the original reloads the array's data pointer after each element store, which a
-// typed field store wouldn't force. Object is what it deletes (UnkClonePolyA for an object whose
-// deleting destructor is in slot 0x8).
+// An owning pointer with unique_ptr's moves and reset-style destructor. Object is what it deletes
+// (UnkClonePolyA for an object whose deleting destructor is in slot 0x8).
 template <class Tag, class Object = UnkCloneObject>
 struct UnkCloneOwner {
-    union {
-        Object* ptr;
-    };
+    Object* ptr;
 
     UnkCloneOwner() : ptr(nullptr) {}
     UnkCloneOwner(UnkCloneOwner&& other) {
@@ -85,13 +81,10 @@ struct UnkCloneOwner {
     }
 };
 
-// A pointer-sized handle with a user-provided copy and a trivial destructor (a union member,
-// as in UnkCloneOwner).
+// A pointer-sized handle with a user-provided copy and a trivial destructor.
 template <class Tag>
 struct UnkCloneHandle {
-    union {
-        void* ptr;
-    };
+    void* ptr;
 
     UnkCloneHandle() : ptr(nullptr) {}
     UnkCloneHandle(const UnkCloneHandle& other) : ptr(other.ptr) {}

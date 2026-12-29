@@ -33,6 +33,7 @@
 #include "game/UnkTUInit.h"
 #include "game_s2/WeakHandle.h"
 #include "game/UnkSubId_7100fc4b34.h"
+#include "game/UnkVolumeSetting_l199ac4.h"
 #include "types.h"
 #include "base/UnkLinkedList.h"
 
@@ -233,9 +234,7 @@ const UnkSubId_7100fc4b34& fn_710119a610(UnkQualifiedName* self, const void* pat
 struct UnkPathData_b0188 {
     u8 pad_0x0[0x10];
     u8 text[0x34];
-    union {
-        u32 field_0x44;
-    };
+    u32 field_0x44;
 };
 
 struct UnkCutsceneMgr_b0188 {
@@ -325,14 +324,12 @@ struct UnkCounted_b0188 {
     virtual void vf_0x0();
     virtual void vf_0x8();
     virtual void vf_0x10();
-    union {
-        s32 ref_count;  // 0x8
-    };
+    s32 ref_count;  // 0x8
 };
 
 struct UnkRefElem_b0188 {
     UnkCounted_b0188* ref;
-    u64 fields[6];
+    UnkVolumeSetting_l199ac4 setting;
 
     UnkRefElem_b0188() : ref(nullptr) {}
     UnkRefElem_b0188(UnkRefElem_b0188&& o) : ref(nullptr) {
@@ -343,7 +340,7 @@ struct UnkRefElem_b0188 {
                     old->vf_0x10();
             ref = p;
         }
-        __builtin_memcpy(fields, o.fields, sizeof(fields));
+        setting = o.setting;
     }
     ~UnkRefElem_b0188() {
         if (UnkCounted_b0188* p = ref)
@@ -379,7 +376,7 @@ struct UnkRefPtr_b0188 {
     UnkRefObj_b0188* ref;
 
     UnkRefPtr_b0188(UnkRefPtr_b0188&& o) {
-        __builtin_memset(&ref, 0, sizeof(ref));
+        ref = nullptr;
         if (UnkRefObj_b0188* p = o.ref) {
             __atomic_fetch_add(&p->ref_count, 1, __ATOMIC_SEQ_CST);
             if (UnkRefObj_b0188* old = ref)
@@ -442,9 +439,7 @@ struct UnkTracked_b0188 : UnkRefObject {
 };
 
 struct UnkTrackedNode_b0188 {
-    union {
-        UnkTracked_b0188* item;
-    };
+    UnkTracked_b0188* item;
     UnkTrackedNode_b0188* next;
 
     ~UnkTrackedNode_b0188() {

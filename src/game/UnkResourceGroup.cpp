@@ -40,9 +40,7 @@ struct UnkIdTextData_ecb00c {
     u8 pad_0x0[0x10];
     CRntString str;
     u8 pad_0x40[0x4];
-    union {
-        s32 reads;
-    };
+    s32 reads;
 };
 
 // The same release for a path id that stays (it is left the empty id).

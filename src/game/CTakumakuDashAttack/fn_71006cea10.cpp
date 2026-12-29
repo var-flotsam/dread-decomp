@@ -42,7 +42,8 @@ struct UnkTakumakuFacing_l6cea10 {
 
     explicit UnkTakumakuFacing_l6cea10(const UnkTakumakuDir_b58& d) {
         field_0x1c = false;
-        __builtin_memset(field_0x20, 0, 16);
+        field_0x20[0] = 0;
+        field_0x20[1] = 0;
         field_0x30 = false;
         vtable = g_unk_7101a25b10 + 2;
         kind = 5;
@@ -66,7 +67,8 @@ struct UnkTakumakuTurn_l6cea10 {
     UnkTakumakuDir_b58 dir;  // 0x18
     bool has_dir;            // 0x24
     u8 pad_0x25[3];
-    u8 field_0x28[13];
+    UnkTakumakuDir_b58 field_0x28;
+    bool field_0x34;
     u8 pad_0x35[3];
     u32 kind;  // 0x38
 
@@ -75,7 +77,8 @@ struct UnkTakumakuTurn_l6cea10 {
         has_0x10 = false;
         vtable = g_unk_7101a24b80 + 2;
         kind = 0;
-        __builtin_memset(field_0x28, 0, sizeof(field_0x28));
+        field_0x28 = {};
+        field_0x34 = false;
         dir = d;
         has_dir = true;
     }

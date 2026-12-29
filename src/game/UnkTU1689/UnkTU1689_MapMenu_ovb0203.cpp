@@ -731,9 +731,7 @@ struct UnkRefObject_ovb0203 {
     u8 pad_0x0[0x10];
     UnkGuiDisplayObject* target;  // 0x10
     u8 pad_0x18[0x2c];
-    union {
-        u32 field_0x44;
-    };
+    u32 field_0x44;
 };
 // Calls a script function (src/base/UnkLuaCall.cpp); here its first argument is the marker's display object.
 

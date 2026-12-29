@@ -15,6 +15,7 @@
 #include "game/UnkGameManager.h"
 #include "game/UnkTU1501.h"
 #include "game/UnkTU2553.h"
+#include "game/behaviortree/UnkOptVec3_l5a5b98.h"
 #include "game_s2/WeakHandle.h"
 #include "reflected/CSamusMovement.h"
 #include "types.h"
@@ -33,10 +34,8 @@ struct UnkHypersparkParams_A2_b73 {
     u8 pad_0xd[7];
     u8 field_0x14;
     u8 pad_0x15[3];
-    u8 field_0x18[13];
-    u8 pad_0x25[3];
-    u8 field_0x28[13];
-    u8 pad_0x35[3];
+    UnkOptVec3_l5a5b98 field_0x18;
+    UnkOptVec3_l5a5b98 field_0x28;
     u32 field_0x38;
     u8 pad_0x3c;
     u8 field_0x3d;
@@ -74,8 +73,8 @@ void fn_710042ce00(UnkHypersparkStart_A2_b73* self) {
         UnkHypersparkParams_A2_b73 params;
         params.field_0xc = 0;
         params.field_0x14 = 0;
-        __builtin_memset(params.field_0x18, 0, 13);
-        __builtin_memset(params.field_0x28, 0, 13);
+        params.field_0x18.Clear();
+        params.field_0x28.Clear();
         params.vtable = g_unk_7101a2e208 + 2;
         params.field_0x3d = 0;
         params.field_0x38 = 3;

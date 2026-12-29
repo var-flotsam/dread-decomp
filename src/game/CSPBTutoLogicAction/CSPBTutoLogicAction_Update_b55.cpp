@@ -17,10 +17,12 @@
 #include "game/CEmmyOverrideDeathPositionDef.h"
 #include "game/CTriggerLogicAction.h"
 #include "game/GUI/CTutorialComposition.h"
+#include "game/UnkAttackComponent.h"
 #include "game/UnkCameraCtrl.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTU0.h"
 #include "game/nn/time.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 using base::global::CStrId;
@@ -73,11 +75,9 @@ struct UnkSPBTutoAction_b55 {
     u8 pad_0x18[0xa0 - 0x18];
     u8 inner[0x190 - 0xa0];  // 0xa0
     bool inner_on;           // 0x190
+    u8 pad_0x191[0x1f];
+    UnkAttackComponent* field_0x1b0;
 };
-
-static inline char* At(void* p, u32 off) {
-    return *reinterpret_cast<char**>(reinterpret_cast<char*>(p) + off);
-}
 
 static inline UnkInputHolder* InputHolder() {
     if (!g_unk_7101d47340) {
@@ -95,12 +95,12 @@ void CSPBTutoLogicAction_UpdateCentralUnitTutoPrompts(char* self_, void* arg) {
     fn_7100a55ac8(reinterpret_cast<UnkTutoExitAction_b47*>(self));
     if (!g_unk_7101d47310->field_0x2270)
         return;
-    auto* tuto = reinterpret_cast<UnkTutorialComposition*>(At(g_unk_7101d47310->field_0x2270, 0x10));
+    auto* tuto = reinterpret_cast<UnkTutorialComposition*>(static_cast<WeakHandle*>(g_unk_7101d47310->field_0x2270)->target);
     if (!tuto)
         return;
     if (self->running) {
-        if (At(self, 0x1b0)) {
-            if (auto* grab = reinterpret_cast<UnkGrabAttack_b55*>(At(At(self, 0x1b0), 0x1a0))) {
+        if (self->field_0x1b0) {
+            if (auto* grab = static_cast<UnkGrabAttack_b55*>(self->field_0x1b0->field_0x1a0)) {
                 if (fn_710009d50c(grab->GetType(), fn_7100504d60())) {
                     s32 state = fn_710050b910(grab);
                     if (state == 4) {

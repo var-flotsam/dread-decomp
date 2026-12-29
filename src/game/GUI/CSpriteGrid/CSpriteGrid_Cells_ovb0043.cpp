@@ -39,28 +39,19 @@ struct UnkFrameString_ovb0043 {
     ~UnkFrameString_ovb0043() { CRntString_Destroy(&str); }
 };
 
-// An id built from a string (fn_7100000850).
-struct UnkFrameId_ovb0043 {
-    union {
-        CStrId id;
-    };
-    explicit UnkFrameId_ovb0043(const CRntString& str) { CStrId_ConstructFromRntString(&id, str, true); }
-    ~UnkFrameId_ovb0043() { id.~CStrId(); }
-};
-
 // A reflected getter: the grid's frame (+0x1dc) as a string id.
 UnkReflValue CSpriteGrid_InvokeGetter_BlendMode(void*, char* obj) {
     auto* grid = static_cast<UnkSpriteGridFrame_ovb0043*>(reinterpret_cast<const UnkReflTypedPtr*>(obj)->ptr);
-    UnkFrameId_ovb0043 value = [&] {
+    CStrId value = [&] {
         UnkFrameString_ovb0043 text(grid->frame);
-        return UnkFrameId_ovb0043(text.str);
+        return CStrId(text.str, true);
     }();
     const base::reflection::CType* type = base::reflection::ValueType<CStrId>();
     UnkReflValue r;
     r.alloc_flags = 2;
     r.data = nullptr;
     r.type = nullptr;
-    fn_71000a18d4(&r, type, &value.id, false);
+    fn_71000a18d4(&r, type, &value, false);
     return r;
 }
 

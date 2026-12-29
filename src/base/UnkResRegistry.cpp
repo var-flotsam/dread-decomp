@@ -42,12 +42,7 @@ inline UnkResPathVec::UnkResPathVec(const UnkResPathVec& other)
             for (;;) {
             }
         fn_7100018450(this, new_capacity);
-        // Copied bitwise, then the reference taken: count is reloaded after the store.
-        CFilePathStrId* slot = &data[count];
-        base::global::StringPoolEntry* value = p->data;
-        __builtin_memcpy(slot, &value, sizeof(value));
-        if (&g_file_path_pool->empty != value)
-            ++value->ref_count;
+        new (&data[count]) CFilePathStrId(*p);
         ++count;
     }
 }
@@ -115,12 +110,7 @@ void fn_71000ec708(UnkResDescArrays* self, u32 new_capacity) {
         if (CStrId* old = self->keys) {
             CStrId* dst = names;
             for (u32 i = 0; i < self->count; ++i, ++old, ++dst) {
-                // The moved-from id is cleared through a union, so its pool is reloaded.
-                union Slot {
-                    base::global::StringPoolEntry* p;
-                };
-                dst->data = old->data;
-                reinterpret_cast<Slot*>(&old->data)->p = &g_string_pool->empty;
+                CStrId::MoveConstruct(dst, *old);
                 old->Reset();
             }
             self->allocator->Free(self->keys);
@@ -168,12 +158,6 @@ void fn_71000e9c78(UnkResRegistry* self) {
 
 // ---- fn_71000ead80: the resource a key names ----
 
-// A counted resource (base/base::core::CAsset.h) whose count is accessed as a plain word.
-struct UnkPlainCountedRes {
-    u8 unk_0x0[0x54];
-    s32 ref_count;
-};
-
 // The resource already loaded under `key`, counted (null when there is none).
 UnkResRef fn_71000eac38(UnkResRegistry* self, const UnkResKey* key);
 
@@ -214,23 +198,11 @@ UnkResRef fn_71000ead80(UnkResRegistry* self, const UnkResKey* key, u32 flag, vo
                 desc = &self->descs.values[FindDescIndex(self, key)];
                 if (desc->name.data != key->type.data || desc->field_0x18.data != key->path.data) {
                     // The other key's resource, copied into the result and released as the temporary.
-                    // In this unit the count is a plain word: it is not reread after the result is
-                    // stored. The temporary is held in a union so that its destructor (which reads the
-                    // count as a union member) does not run.
-                    union Temporary {
-                        UnkResRef ref;
-                        Temporary() {}
-                        ~Temporary() {}
-                    } temporary;
-                    UnkResRef& other = temporary.ref;
-                    new (&other) UnkResRef(fn_71000ead80(self, reinterpret_cast<const UnkResKey*>(&desc->name), flag, a));
-                    auto* p = reinterpret_cast<UnkPlainCountedRes*>(other.ptr);
-                    if (p) {
-                        ++p->ref_count;
+                    UnkResRef other = fn_71000ead80(self, reinterpret_cast<const UnkResKey*>(&desc->name), flag, a);
+                    if (other.ptr) {
+                        ++other.ptr->ref_count;
                         result.ptr = other.ptr;
                     }
-                    if (p && --p->ref_count == 0)
-                        fn_710001737c(other.ptr);
                 }
             }
         }
