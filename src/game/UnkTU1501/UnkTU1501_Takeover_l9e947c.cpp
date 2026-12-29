@@ -11,6 +11,7 @@
 #include "game/UnkTU2689.h"
 #include "game/UnkTimelineComponent.h"
 #include "base/global/CStrId.h"
+#include "game/UnkZeroVec_b0012.h"
 #include "types.h"
 
 extern void* g_unk_7101a87820[];
@@ -73,12 +74,6 @@ struct UnkTakeoverOther_l9e947c {
     UnkMorphBallMovement* morph;  // 0x210
 };
 
-struct UnkVec3_l9e947c {
-    f32 x, y, z;
-
-    UnkVec3_l9e947c() : x(0.0f), y(0.0f), z(0.0f) {}
-};
-
 
 struct UnkTakeover_l9e947c;
 struct UnkTakeoverVtable_l9e947c {
@@ -93,8 +88,8 @@ struct UnkTakeover_l9e947c {
     u8 pad_0x38[0x22cc];
     u32 field_0x2304;
     u8 pad_0x2308[0x9d4];
-    UnkVec3_l9e947c field_0x2cdc;
-    UnkVec3_l9e947c field_0x2ce8;
+    UnkZeroVec_b0012 field_0x2cdc;
+    UnkZeroVec_b0012 field_0x2ce8;
     u8 pad_0x2cf4[4];
     u8 air_target[0x10];  // 0x2cf8
     UnkTakeoverState_l9e947c* field_0x2d08;
@@ -126,8 +121,8 @@ void fn_71009e947c(UnkTakeover_l9e947c* self, UnkTakeoverOther_l9e947c* other) {
     u64 key;
     fn_710098ae04(reinterpret_cast<UnkAirTarget_B71a6*>(self->air_target),
                   reinterpret_cast<UnkAirRequest_B71a6*>(&params));
-    self->field_0x2cdc = UnkVec3_l9e947c();
-    self->field_0x2ce8 = UnkVec3_l9e947c();
+    self->field_0x2cdc = UnkZeroVec_b0012();
+    self->field_0x2ce8 = UnkZeroVec_b0012();
     UnkActor* owner = self->owner;
     key = StringCrc64("stop_fx_notransition", 20);
     fn_7100d7c828(owner, &key, false);

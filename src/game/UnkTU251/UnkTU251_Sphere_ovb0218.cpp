@@ -7,6 +7,7 @@
 #include "base/global/CRntDictionary.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkReflCast.h"
+#include "game/UnkPool252.h"
 #include "game/UnkSphere.h"
 #include "game/UnkTU226.h"
 #include "game/UnkTU227.h"
@@ -50,18 +51,13 @@ using base::reflection::ReflectedObject;
 
 void fn_710019fa64(void* self);
 
-struct UnkSourceRegistry_b218 {
-    u64 field_0x0;
-    base::global::CRntDictionary<u64, u64> objects;  // 0x8: each object its own value
-};
-
 struct UnkSourceObject_b218 {
     u8 pad_0x0[8];
     CStrId id;  // 0x8
 };
 
 UnkSphereSource* fn_71001bd7bc(void* registry_, void* key, ReflectedObject* obj, u32 kind) {
-    UnkSourceRegistry_b218* registry = static_cast<UnkSourceRegistry_b218*>(registry_);
+    UnkPool252* registry = static_cast<UnkPool252*>(registry_);
     UnkSourceObject_b218* object = static_cast<UnkSourceObject_b218*>(AllocateObject(0x1c8, kind));
     fn_710019fa64(object);
     if (object) {

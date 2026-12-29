@@ -3,6 +3,7 @@
 // Returns whether the message was ignored.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/CountedRef.h"
+#include "base/StateMachine.h"
 #include "base/UnkCountedArray.h"
 #include "base/global/CStrId.h"
 #include "game/CActorComponent.h"
@@ -38,26 +39,17 @@ struct UnkMsg_l7733a0 {
     UnkMsgSource_l7733a0* source;
 };
 
-struct UnkUnitState_l7733a0 {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10(s32 previous);  // entered
-    virtual void vf_0x18(s32 next);      // left
-    u64 field_0x8;
-    s32 id;
-};
-
 struct UnkUnitMachine_l7733a0 {
     virtual void vf_0x0();
     virtual void vf_0x8();
     virtual void vf_0x10();
     virtual void vf_0x18();
-    virtual void vf_0x20(UnkUnitState_l7733a0* previous, UnkUnitState_l7733a0* next);
-    virtual void vf_0x28(UnkUnitState_l7733a0* current, UnkUnitState_l7733a0* next);
+    virtual void vf_0x20(base::State* previous, base::State* next);
+    virtual void vf_0x28(base::State* current, base::State* next);
     u64 field_0x8;
-    UnkUnitState_l7733a0* current;
-    UnkUnitState_l7733a0* previous;
-    base::UnkCountedArray<UnkUnitState_l7733a0*, 16> states;
+    base::State* current;
+    base::State* previous;
+    base::UnkCountedArray<base::State*, 16> states;
     s32 pending;
     bool busy;
 };
@@ -89,16 +81,16 @@ static inline void RequestState_l7733a0(UnkUnitMachine_l7733a0* self, s32 id) {
     self->pending = id;
     if (self->busy)
         return;
-    UnkUnitState_l7733a0* current = self->current;
+    base::State* current = self->current;
     if (!current || current->id != id) {
-        if (UnkUnitState_l7733a0* next = base::FindState(self->states, id)) {
+        if (base::State* next = base::FindState(self->states, id)) {
             if (current) {
-                current->vf_0x18(id);
+                current->OnLeave(id);
                 self->vf_0x28(self->current, next);
             }
             self->previous = self->current;
             self->current = next;
-            next->vf_0x10(self->previous ? self->previous->id : 8);
+            next->OnEnter(self->previous ? self->previous->id : 8);
             self->vf_0x20(self->previous, next);
         }
     }

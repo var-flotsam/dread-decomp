@@ -1,6 +1,7 @@
 // Unit 2545 (tools/tu_map.py): adds the elapsed time to the flow's timer and, unless the game manager's
 // effect player vetoes it, moves the flow's state machine to state 1 and switches the game to "MAINMENU".
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "base/StateMachine.h"
 #include "base/UnkCountedArray.h"
 #include "base/global/CRntString.h"
 #include "game/UnkGameManager.h"
@@ -8,27 +9,18 @@
 #include "game/UnkTU2656.h"
 #include "types.h"
 
-struct UnkFlowState_ldd8aec {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10(s32 previous);  // entered
-    virtual void vf_0x18(s32 next);      // left
-    u64 field_0x8;
-    s32 id;
-};
-
 struct UnkFlowMachine_ldd8aec {
     virtual void vf_0x0();
     virtual void vf_0x8();
     virtual void vf_0x10();
     virtual void vf_0x18();
-    virtual void vf_0x20(UnkFlowState_ldd8aec* previous, UnkFlowState_ldd8aec* next);  // after entering
-    virtual void vf_0x28(UnkFlowState_ldd8aec* current, UnkFlowState_ldd8aec* next);   // after leaving
+    virtual void vf_0x20(base::State* previous, base::State* next);  // after entering
+    virtual void vf_0x28(base::State* current, base::State* next);   // after leaving
 
     u64 field_0x8;
-    UnkFlowState_ldd8aec* current;
-    UnkFlowState_ldd8aec* previous;
-    base::UnkCountedArray<UnkFlowState_ldd8aec*, 16> states;
+    base::State* current;
+    base::State* previous;
+    base::UnkCountedArray<base::State*, 16> states;
     s32 pending;
     bool busy;
 
@@ -38,16 +30,16 @@ struct UnkFlowMachine_ldd8aec {
         pending = id;
         if (busy)
             return;
-        UnkFlowState_ldd8aec* cur = current;
+        base::State* cur = current;
         if (!cur || cur->id != id) {
-            if (UnkFlowState_ldd8aec* next = base::FindState(states, id)) {
+            if (base::State* next = base::FindState(states, id)) {
                 if (cur) {
-                    cur->vf_0x18(id);
+                    cur->OnLeave(id);
                     vf_0x28(current, next);
                 }
                 previous = current;
                 current = next;
-                next->vf_0x10(previous ? previous->id : kNoState);
+                next->OnEnter(previous ? previous->id : kNoState);
                 vf_0x20(previous, next);
             }
         }

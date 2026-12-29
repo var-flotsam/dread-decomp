@@ -2,6 +2,7 @@
 // counted references, clears its flags and values and empties its string ids.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
+#include "game/UnkStaticZero_71726b5354.h"
 #include "game/UnkTU1370.h"
 #include "types.h"
 
@@ -65,14 +66,8 @@ struct UnkResetTarget_l8c0e30 {
 static_assert(__builtin_offsetof(UnkResetTarget_l8c0e30, field_0x94) == 0x94, "layout");
 static_assert(__builtin_offsetof(UnkResetTarget_l8c0e30, field_0xf8) == 0xf8, "layout");
 
-// A zero whose constructor is not constexpr, so the static is guarded.
-struct UnkStaticZero_l8c0e30 {
-    u32 value;
-    UnkStaticZero_l8c0e30() : value(0) {}
-};
-
-inline const UnkStaticZero_l8c0e30& StaticZero_l8c0e30() {
-    static UnkStaticZero_l8c0e30 s_value asm("g_unk_71726b5354");
+inline const UnkStaticZero_71726b5354& StaticZero_l8c0e30() {
+    static UnkStaticZero_71726b5354 s_value asm("g_unk_71726b5354");
     return s_value;
 }
 

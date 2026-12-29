@@ -9,6 +9,7 @@
 #include <math.h>
 #include <new>
 
+#include "base/StateMachine.h"
 #include "base/UnkCloneHelpers.h"
 #include "base/UnkDestructors.h"
 #include "base/CountedRef.h"
@@ -109,29 +110,20 @@ struct UnkDoorOwner_b0251 : UnkWeakTarget {
     u8 field_0x1b4;
 };
 
-struct UnkDoorState_b0251 {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10(s32 previous);
-    virtual void vf_0x18(s32 next);
-    u64 field_0x8;
-    s32 id;
-};
-
 // The state machine at +0x420 of a door (as in src/game/CDoorLifeComponent.cpp).
-typedef UnkDoorState_b0251* __attribute__((aligned(4))) UnkDoorStatePtr_b0251;
+typedef base::State* __attribute__((aligned(4))) UnkDoorStatePtr_b0251;
 
 struct UnkDoorMachine_b0251 {
     virtual void vf_0x0();
     virtual void vf_0x8();
     virtual void vf_0x10();
     virtual void vf_0x18();
-    virtual void vf_0x20(UnkDoorState_b0251* previous, UnkDoorState_b0251* next);
-    virtual void vf_0x28(UnkDoorState_b0251* current, UnkDoorState_b0251* next);
+    virtual void vf_0x20(base::State* previous, base::State* next);
+    virtual void vf_0x28(base::State* current, base::State* next);
 
     u64 field_0x8;
-    UnkDoorState_b0251* current;
-    UnkDoorState_b0251* previous;
+    base::State* current;
+    base::State* previous;
     u32 count;
     UnkDoorStatePtr_b0251 states[16];
     s32 pending;
@@ -347,7 +339,7 @@ struct UnkDoorHandles_b0251 {
     u8 pad_0x3c8[8];
     UnkDoorSlot_b0251 b;
     u8 pad_0x408[0x430 - 0x408];
-    UnkDoorState_b0251* current;
+    base::State* current;
     u8 pad_0x438[0xa14 - 0x438];
     u32 field_0xa14;
 };
@@ -379,7 +371,7 @@ bool fn_71008d1c50(UnkDoorHandles_b0251* self, void* target) {
     } else if (!a) {
         return false;
     }
-    UnkDoorState_b0251* current = self->current;
+    base::State* current = self->current;
     fn_71008d1944(reinterpret_cast<UnkDoor_b0251*>(self), current && current->id == 1);
     self->field_0xa14 = 0;
     return false;

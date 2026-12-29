@@ -1,6 +1,7 @@
 // UnkTU1376 (CDoorLifeComponent's unit): unless the door is already in state 2, sends the owner's animation
 // component the open or close action, requests state 2 and registers the door.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "base/StateMachine.h"
 #include "base/global/CRntVector.h"
 #include "game/CAutsharpAIComponent.h"
 #include "game/GetHighestCentralUnitValueAndId.h"
@@ -14,29 +15,20 @@
 
 struct UnkDoorLifeA5_b61;
 
-struct UnkDoorState_l8d498c {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10(s32 previous);  // entered
-    virtual void vf_0x18(s32 next);      // left
-    u64 field_0x8;
-    s32 id;
-};
-
 // The states are only 4-aligned after the count.
-typedef UnkDoorState_l8d498c* __attribute__((aligned(4))) UnkDoorStatePtr_l8d498c;
+typedef base::State* __attribute__((aligned(4))) UnkDoorStatePtr_l8d498c;
 
 struct UnkDoorStateMachine_l8d498c {
     virtual void vf_0x0();
     virtual void vf_0x8();
     virtual void vf_0x10();
     virtual void vf_0x18();
-    virtual void vf_0x20(UnkDoorState_l8d498c* previous, UnkDoorState_l8d498c* next);  // after entering
-    virtual void vf_0x28(UnkDoorState_l8d498c* current, UnkDoorState_l8d498c* next);   // after leaving
+    virtual void vf_0x20(base::State* previous, base::State* next);  // after entering
+    virtual void vf_0x28(base::State* current, base::State* next);   // after leaving
 
     u64 field_0x8;
-    UnkDoorState_l8d498c* current;
-    UnkDoorState_l8d498c* previous;
+    base::State* current;
+    base::State* previous;
     u32 count;
     UnkDoorStatePtr_l8d498c states[16];
     s32 pending;
@@ -71,16 +63,16 @@ static inline void RequestState(UnkDoorStateMachine_l8d498c* self, s32 id) {
     self->pending = id;
     if (self->busy)
         return;
-    UnkDoorState_l8d498c* current = self->current;
+    base::State* current = self->current;
     if (!current || current->id != id) {
-        if (UnkDoorState_l8d498c* next = FindStateById(self->states, self->count, id)) {
+        if (base::State* next = FindStateById(self->states, self->count, id)) {
             if (current) {
-                current->vf_0x18(id);
+                current->OnLeave(id);
                 self->vf_0x28(self->current, next);
             }
             self->previous = self->current;
             self->current = next;
-            next->vf_0x10(self->previous ? self->previous->id : 0x7fffffff);
+            next->OnEnter(self->previous ? self->previous->id : 0x7fffffff);
             self->vf_0x20(self->previous, next);
         }
     }
@@ -97,7 +89,7 @@ static inline u64 CloseActionId() {
 
 bool fn_71008d498c(UnkDoorLife_b44a2* door, bool open, bool forced, bool always_send) {
     UnkDoor_l8d498c* self = reinterpret_cast<UnkDoor_l8d498c*>(door);
-    UnkDoorState_l8d498c* current = self->machine.current;
+    base::State* current = self->machine.current;
     if (current && current->id == 2)
         return false;
     if (!forced && !fn_71008d4e14(door))

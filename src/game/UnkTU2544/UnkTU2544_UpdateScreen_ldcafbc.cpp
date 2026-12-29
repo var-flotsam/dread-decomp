@@ -1,54 +1,46 @@
 // Unit 2544 (tools/tu_map.py): updates the boss rush's screen (+0xdf8), counting its time, and moves the rush
 // to the state the screen's answer asks for.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "base/StateMachine.h"
 #include "base/UnkCountedArray.h"
 #include "types.h"
 
 struct UnkScreen_ldd2ca8;
 s32 fn_7100dd2ca8(UnkScreen_ldd2ca8* self, f32 dt);
 
-struct UnkRushState_ldcafbc {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10(s32 previous);  // entered
-    virtual void vf_0x18(s32 next);      // left
-    u64 field_0x8;
-    s32 id;
-};
-
 struct UnkRushMachine_ldcafbc {
     virtual void vf_0x0();
     virtual void vf_0x8();
     virtual void vf_0x10();
     virtual void vf_0x18();
-    virtual void vf_0x20(UnkRushState_ldcafbc* previous, UnkRushState_ldcafbc* next);  // after entering
-    virtual void vf_0x28(UnkRushState_ldcafbc* current, UnkRushState_ldcafbc* next);   // after leaving
+    virtual void vf_0x20(base::State* previous, base::State* next);  // after entering
+    virtual void vf_0x28(base::State* current, base::State* next);   // after leaving
 
     u64 field_0x8;
-    UnkRushState_ldcafbc* current;
-    UnkRushState_ldcafbc* previous;
-    base::UnkCountedArray<UnkRushState_ldcafbc*, 16> states;
+    base::State* current;
+    base::State* previous;
+    base::UnkCountedArray<base::State*, 16> states;
     s32 pending;
     bool busy;
 
     static const s32 kNoState = 4;
 
-    UnkRushState_ldcafbc* FindState(s32 id) { return base::FindState(states, id); }
+    base::State* FindState(s32 id) { return base::FindState(states, id); }
 
     void RequestState(s32 id) {
         pending = id;
         if (busy)
             return;
-        UnkRushState_ldcafbc* cur = current;
+        base::State* cur = current;
         if (!cur || cur->id != id) {
-            if (UnkRushState_ldcafbc* next = FindState(id)) {
+            if (base::State* next = FindState(id)) {
                 if (cur) {
-                    cur->vf_0x18(id);
+                    cur->OnLeave(id);
                     vf_0x28(current, next);
                 }
                 previous = current;
                 current = next;
-                next->vf_0x10(previous ? previous->id : kNoState);
+                next->OnEnter(previous ? previous->id : kNoState);
                 vf_0x20(previous, next);
             }
         }

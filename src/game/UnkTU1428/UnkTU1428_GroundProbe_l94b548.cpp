@@ -6,6 +6,7 @@
 // contact (fn_710097a664) gets an empty hit and fn_710093ed64 runs.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CCharacterMovement.h"
+#include "game/UnkActor.h"
 #include "game/UnkTU1428.h"
 #include "game/UnkTU2689.h"
 #include "game/UnkXformNode.h"
@@ -67,19 +68,10 @@ struct UnkOther_l94b548 {
     virtual u32 vf_0x58();
 };
 
-struct UnkMorphBallActor_l94b548 {
-    u8 pad_0x0[0x44];
-    f32 x;  // 0x44
-    u8 pad_0x48[0xc];
-    f32 y;  // 0x54
-    u8 pad_0x58[0xc];
-    f32 z;  // 0x64
-};
-
 struct UnkMorphBall_l94b548 {
     void** vtable;
     u8 pad_0x8[0x28];
-    UnkMorphBallActor_l94b548* owner;  // 0x30
+    UnkActor* owner;  // 0x30
     u8 pad_0x38[0x178 - 0x38];
     WeakHandle* field_0x178;
     u8 pad_0x180[0x18];
@@ -116,9 +108,9 @@ void fn_710094b548(UnkMorphBall_l94b548* self, UnkOther_l94b548* other, s32 kind
     {
         UnkCharacterMovement* movement = self->vf_0x2a8();
         base::math::Vector3 pos;
-        UnkMorphBallActor_l94b548* owner = self->owner;
+        UnkActor* owner = self->owner;
         u32 mask = self->mask;
-        pos = base::math::Vector3(owner->x, owner->y, owner->z);
+        pos = base::math::Vector3(owner->field_0x44, owner->field_0x54, owner->field_0x64);
         found = fn_7100977e50(movement, self->tuning->max_dot, 5.0f, 3.4028235e38f, 40.0f, mask,
                               reinterpret_cast<const CVector3D*>(&pos), nullptr,
                               reinterpret_cast<UnkCollisionHit*>(&hit), reinterpret_cast<const CVector3D*>(&dir));

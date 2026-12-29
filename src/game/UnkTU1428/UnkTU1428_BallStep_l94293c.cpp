@@ -6,6 +6,7 @@
 #include <math.h>
 
 #include "base/math/Matrix44.h"
+#include "base/reflection/CClass.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/CCharacterMovement.h"
@@ -32,13 +33,6 @@ void fn_7100976344(char* p0);
 void fn_71010db084(void* unused, void* arg);
 bool fn_710033e288(UnkAbility* ability);
 extern __attribute__((visibility("hidden"))) char g_unk_71727394b0[];
-
-struct UnkBallBone_293c {
-    void** vtable;
-    const base::reflection::CClass* vf_0x0() {
-        return reinterpret_cast<const base::reflection::CClass* (*)(UnkBallBone_293c*)>(vtable[0])(this);
-    }
-};
 
 struct UnkBallComponent_293c {
     void** vtable;
@@ -164,14 +158,14 @@ inline UnkBallComponent_293c* Character(UnkMorphBallMovement_293c* self) {
 }
 
 // The owner's bone control (a CBoneControl registered under g_unk_71727394b0), or null.
-inline UnkBallBone_293c* FindBone(UnkMorphBallMovement_293c* self) {
-    UnkBallBone_293c* bone =
-        reinterpret_cast<UnkBallBone_293c*>(fn_71002d57ac(self->owner->animation->bones, g_unk_71727394b0));
-    return bone && fn_710009d50c(bone->vf_0x0(), fn_71002e2544()) ? bone : nullptr;
+inline base::reflection::ReflectedObject* FindBone(UnkMorphBallMovement_293c* self) {
+    base::reflection::ReflectedObject* bone = reinterpret_cast<base::reflection::ReflectedObject*>(
+        fn_71002d57ac(self->owner->animation->bones, g_unk_71727394b0));
+    return bone && fn_710009d50c(bone->refl_GetDynamicClass(), fn_71002e2544()) ? bone : nullptr;
 }
 
 // The rotation angles of the bone control's frame.
-inline base::math::Vector3 BoneAngles(UnkBallBone_293c* bone) {
+static inline base::math::Vector3 BoneAngles(base::reflection::ReflectedObject* bone) {
     UnkWaterLevel_b57 frame = fn_71002e2958(reinterpret_cast<UnkWaterEntry_b57*>(bone));
     return fn_7100076acc(reinterpret_cast<const Transform*>(&frame));
 }
@@ -204,7 +198,7 @@ void fn_710094293c(UnkMorphBallMovement_293c* self, f32 dt) {
     self->vf_0x190(&position);
     step->to.SetTranslation(position);
 
-    UnkBallBone_293c* bone = FindBone(self);
+    base::reflection::ReflectedObject* bone = FindBone(self);
     base::math::Vector3 predicted = from + moved;
     base::math::Vector3 angles = BoneAngles(bone);
 
@@ -220,7 +214,7 @@ void fn_710094293c(UnkMorphBallMovement_293c* self, f32 dt) {
     }
 
     if (!fn_7100df5a4c(g_unk_7101d47310)) {
-        UnkBallBone_293c* control = FindBone(self);
+        base::reflection::ReflectedObject* control = FindBone(self);
         base::math::Matrix44 rotation = fn_7100078fc8(reinterpret_cast<const base::math::Vector3&>(angles));
         fn_71002e28d0(reinterpret_cast<char*>(control), reinterpret_cast<char*>(&rotation));
         fn_71002d60c4(reinterpret_cast<UnkLegNode*>(control), 1.0f);

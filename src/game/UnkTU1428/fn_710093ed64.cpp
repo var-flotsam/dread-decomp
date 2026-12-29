@@ -5,6 +5,7 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/CVector.h"
 #include "game/CCharacterMovement.h"
+#include "game/UnkActor.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTU2689.h"
 #include "game/UnkXformNode.h"
@@ -39,15 +40,6 @@ struct UnkGroundHit_ed64 {
 };
 static_assert(sizeof(UnkGroundHit_ed64) == 0x48, "UnkGroundHit_ed64 layout");
 
-struct UnkGroundOwner_ed64 {
-    u8 pad_0x0[0x44];
-    f32 x;  // 0x44
-    u8 pad_0x48[0xc];
-    f32 y;  // 0x54
-    u8 pad_0x58[0xc];
-    f32 z;  // 0x64
-};
-
 struct UnkGroundLink_ed64 {
     u8 pad_0x0[0x10];
     void* target;  // 0x10
@@ -56,7 +48,7 @@ struct UnkGroundLink_ed64 {
 struct UnkMorphBallGround_ed64 {
     void** vtable;
     u8 pad_0x8[0x28];
-    UnkGroundOwner_ed64* owner;  // 0x30
+    UnkActor* owner;  // 0x30
     u8 pad_0x38[0xf9 - 0x38];
     bool locked;  // 0xf9
     u8 pad_0xfa[0x128 - 0xfa];
@@ -98,8 +90,8 @@ struct UnkMorphBallGround_ed64 {
 };
 static_assert(__builtin_offsetof(UnkMorphBallGround_ed64, field_0x2438) == 0x2438, "UnkMorphBallGround_ed64 layout");
 
-static inline base::math::Vector3 OwnerPosition(const UnkGroundOwner_ed64* owner) {
-    return base::math::Vector3(owner->x, owner->y, owner->z);
+static inline base::math::Vector3 OwnerPosition(const UnkActor* owner) {
+    return base::math::Vector3(owner->field_0x44, owner->field_0x54, owner->field_0x64);
 }
 
 // NON_MATCHING(minor): the same instructions in another order or with other registers; proved equivalent by tools/equiv_test.py.

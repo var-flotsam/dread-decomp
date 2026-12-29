@@ -8,6 +8,7 @@
 #include "base/math/Matrix44.h"
 #include "base/math/CVector.h"
 #include "base/math/CVectorOps.h"
+#include "base/reflection/CClass.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/CMovementComponent.h"
@@ -93,13 +94,6 @@ struct UnkMorphBallMovement_7aa4 {
 };
 static_assert(__builtin_offsetof(UnkMorphBallMovement_7aa4, field_0x2630) == 0x2630, "layout");
 
-struct UnkBoneControl_7aa4 {
-    void** vtable;
-    const base::reflection::CClass* vf_0x0() {
-        return reinterpret_cast<const base::reflection::CClass* (*)(UnkBoneControl_7aa4*)>(vtable[0])(this);
-    }
-};
-
 struct UnkProjected_7aa4 : CVector2D {
     explicit UnkProjected_7aa4(const CVector3D& v) { fn_710007b430(this, &v); }
 };
@@ -123,9 +117,9 @@ struct UnkHitBox_7aa4 {
 // quarter turn about y, at full weight.
 inline void ResetBoneControl(UnkMorphBallMovement_7aa4* self) {
     base::math::Vector3 angle(0.0f, 1.5707964f, 0.0f);
-    UnkBoneControl_7aa4* bone = reinterpret_cast<UnkBoneControl_7aa4*>(
+    base::reflection::ReflectedObject* bone = reinterpret_cast<base::reflection::ReflectedObject*>(
         fn_71002d57ac(self->owner->animation->field_0x40, g_unk_71727394b0));
-    if (bone && !fn_710009d50c(bone->vf_0x0(), fn_71002e2544()))
+    if (bone && !fn_710009d50c(bone->refl_GetDynamicClass(), fn_71002e2544()))
         bone = nullptr;
     base::math::Matrix44 rotation = fn_7100078fc8(reinterpret_cast<const base::math::Vector3&>(angle));
     fn_71002e28d0(reinterpret_cast<char*>(bone), reinterpret_cast<char*>(&rotation));

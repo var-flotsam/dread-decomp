@@ -1,17 +1,14 @@
 // Unit 214 (tools/tu_map.py): a camera-like object's lazily built projection matrix (+0xf0).
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/Matrix44.h"
+#include "game/UnkSize_ovb0245.h"
 #include "game/UnkTU178.h"
 #include "game/UnkTU53.h"
 #include "game/UnkTU54.h"
 #include "game/UnkXformNode.h"
 #include "types.h"
 
-struct UnkViewport_b0249 {
-    u8 pad_0x0[8];
-    u32 width;   // 0x8
-    u32 height;  // 0xc
-};
+struct UnkViewport_b0249;
 
 struct UnkProjCamera_b0249 {
     u8 pad_0x0[0x30];
@@ -27,7 +24,8 @@ base::math::Matrix44* fn_7100196248(UnkProjCamera_b0249* self, UnkViewport_b0249
     if (!self->built) {
         self->built = true;
         base::math::CopyMatrix(&self->matrix, fn_71000791a8(self->field_0x30, base::math::Vector3(0.0f, 0.0f, 0.0f), self->field_0x3c));
-        fn_710015bf40(&self->matrix, (f32)view->width / (f32)view->height);
+        const UnkSize_ovb0245* size = reinterpret_cast<const UnkSize_ovb0245*>(view);
+        fn_710015bf40(&self->matrix, (f32)size->width / (f32)size->height);
     }
     return &self->matrix;
 }

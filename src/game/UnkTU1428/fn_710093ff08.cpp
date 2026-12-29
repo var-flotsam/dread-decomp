@@ -9,6 +9,7 @@
 #include "game/UnkGameManager.h"
 #include "game/UnkHitRef_l59aec4.h"
 #include "game/UnkMatrix44_7100078c9c.h"
+#include "game/UnkSegmentHit_ld5b268.h"
 #include "game/UnkTU365.h"
 #include "game/UnkTU54.h"
 #include "game/UnkVec3fOps.h"
@@ -19,26 +20,14 @@
 
 using base::math::CVector2D;
 
-struct UnkDropVec_l93ff08 {
-    f32 x, y, z;
-
-    UnkDropVec_l93ff08(f32 x_, f32 y_, f32 z_) : x(x_), y(y_), z(z_) {}
-    UnkDropVec_l93ff08& operator=(const UnkDropVec_l93ff08& o) {
-        x = o.x;
-        y = o.y;
-        z = o.z;
-        return *this;
-    }
-};
-
 // A collision hit (0x48 bytes); `fraction` is how far along the sweep it lies.
 struct UnkDropHit_l93ff08 {
     UnkHitRef_l59aec4 object;
     UnkHitRef_l59aec4 field_0x8;
     s32 id;
-    UnkDropVec_l93ff08 point;
-    UnkDropVec_l93ff08 field_0x20;
-    UnkDropVec_l93ff08 normal;
+    UnkHitVec_ld5b268 point;
+    UnkHitVec_ld5b268 field_0x20;
+    UnkHitVec_ld5b268 normal;
     f32 fraction;  // 0x38
     u32 flags;
     u32 field_0x40;

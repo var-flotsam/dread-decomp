@@ -7,9 +7,11 @@
 #include "base/UnkCountedArray.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
+#include "base/global/StringPool.h"
 #include "base/math/CVector.h"
 #include "game/UnkNavMeshCell.h"
 #include "game/UnkObject_0x100.h"
+#include "game/UnkTU356.h"
 #include "game/UnkTU376.h"
 #include "game/UnkXformNode.h"
 #include "game/navmesh/CNavMesh.h"
@@ -32,16 +34,9 @@ void fn_71002b563c(UnkNode* self, const CStrId* name, bool flag, const UnkLinkRe
 extern const CVector2D g_unk_710164b0f0 __attribute__((visibility("hidden")));
 extern const base::math::Vector3 g_unk_710164b0f8 __attribute__((visibility("hidden")));
 
-struct UnkEntityName_l8d9648 {
-    u8 pad_0x0[0x10];
-    const char* text;  // 0x10
-    u8 pad_0x18[0x44 - 0x18];
-    u32 uses;  // 0x44
-};
-
 struct UnkDoorEntity_l8d9648 {
     u8 pad_0x0[0x30];
-    UnkEntityName_l8d9648* name;  // 0x30
+    base::global::StringPoolEntry* name;  // 0x30
 };
 
 struct UnkDoorLinks_l8d9648 {
@@ -51,15 +46,10 @@ struct UnkDoorLinks_l8d9648 {
     base::UnkCountedArray<UnkNode*, 32> links;  // 0x750
 };
 
-struct UnkPathStep_l8d9648 {
-    u16 cell;
-    u8 side;
-};
-
 struct UnkNavPath_l8d9648 {
     u8 pad_0x0[0x8];
-    UnkPathStep_l8d9648* steps;  // 0x8
-    u32 count;                   // 0x10
+    UnkNavGoalSide* steps;  // 0x8
+    u32 count;              // 0x10
 };
 
 struct UnkLinkBuilder_l8d9648 {
@@ -147,14 +137,14 @@ void fn_71008d9648(UnkLinker_l8d8a8c* linker, const UnkLink_l8d8a8c* from, bool 
     UnkDoorLinks_l8d9648* door = self->door;
 
     // Each end of the link is its path's first or last side, whichever lies higher (forward) or lower.
-    const UnkPathStep_l8d9648* from_first = &from_path->steps[0];
+    const UnkNavGoalSide* from_first = &from_path->steps[0];
     UnkNavMeshCell* from_first_cell = fn_710027a33c(self->mesh, from_first->cell);
     UnkNavMeshSideSegment from_first_side;
     Clear_l8d9648(&from_first_side);
     fn_71002afea8(from_first_cell, &from_first->side, &from_first_side);
     const UnkEdgePoint_l8d9648 from_start = reinterpret_cast<const UnkEdgePoint_l8d9648&>(from_first_side.start);
     const u32 from_last_index = from_path->count - 1;
-    const UnkPathStep_l8d9648* from_last = &from_path->steps[from_last_index];
+    const UnkNavGoalSide* from_last = &from_path->steps[from_last_index];
     UnkNavMeshCell* from_last_cell = fn_710027a33c(self->mesh, from_last->cell);
     UnkNavMeshSideSegment from_last_side;
     Clear_l8d9648(&from_last_side);
@@ -170,14 +160,14 @@ void fn_71008d9648(UnkLinker_l8d8a8c* linker, const UnkLink_l8d8a8c* from, bool 
         from_edge = *reinterpret_cast<const UnkPathEdge_l8d9648*>(fn_71002afbe4(from_last_cell, &from_last->side));
     }
 
-    const UnkPathStep_l8d9648* to_first = &to_path->steps[0];
+    const UnkNavGoalSide* to_first = &to_path->steps[0];
     UnkNavMeshCell* to_first_cell = fn_710027a33c(self->mesh, to_first->cell);
     UnkNavMeshSideSegment to_first_side;
     Clear_l8d9648(&to_first_side);
     fn_71002afea8(to_first_cell, &to_first->side, &to_first_side);
     const UnkEdgePoint_l8d9648 to_start = reinterpret_cast<const UnkEdgePoint_l8d9648&>(to_first_side.start);
     const u32 to_last_index = to_path->count - 1;
-    const UnkPathStep_l8d9648* to_last = &to_path->steps[to_last_index];
+    const UnkNavGoalSide* to_last = &to_path->steps[to_last_index];
     UnkNavMeshCell* to_last_cell = fn_710027a33c(self->mesh, to_last->cell);
     UnkNavMeshSideSegment to_last_side;
     Clear_l8d9648(&to_last_side);
@@ -226,8 +216,8 @@ void fn_71008d9648(UnkLinker_l8d8a8c* linker, const UnkLink_l8d8a8c* from, bool 
     desc.field_0x41 = true;
 
     UnkDoorEntity_l8d9648* entity = door->entity;
-    entity->name->uses++;
-    const char* text = entity->name->text;
+    entity->name->reads++;
+    const char* text = entity->name->string.data;
     char name[0x100];
     sprintf(name, "%s [%s]", text ? text : g_empty_text, label);
     UnkNode* link = static_cast<UnkNode*>(AllocateObject(0x110, 4));

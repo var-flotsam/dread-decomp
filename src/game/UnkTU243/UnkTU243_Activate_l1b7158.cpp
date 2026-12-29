@@ -6,6 +6,7 @@
 #include "base/global/CRntVector.h"
 #include "game/UnkTU174.h"
 #include "game/UnkTU182.h"
+#include "game/UnkZeroVec_b0012.h"
 #include "types.h"
 
 extern u32 g_unk_716e5546f4;
@@ -16,12 +17,6 @@ struct UnkVec2_l1b7158 {
     f32 x, y;
 
     UnkVec2_l1b7158() : x(0.0f), y(0.0f) {}
-};
-
-struct UnkVec3_l1b7158 {
-    f32 x, y, z;
-
-    UnkVec3_l1b7158() : x(0.0f), y(0.0f), z(0.0f) {}
 };
 
 struct UnkVec4_l1b7158 {
@@ -41,10 +36,10 @@ struct UnkBufferCount_l1b7158 {
 struct UnkSlot_l1b7158 {
     UnkObj_7100161b90* vertices;
     UnkObj_71001541a0* indices;     // 0x8
-    UnkVec3_l1b7158* field_0x10;
-    UnkVec3_l1b7158* field_0x18;    // modes 2 and 3 only
-    UnkVec3_l1b7158* field_0x20;
-    UnkVec3_l1b7158* field_0x28;
+    UnkZeroVec_b0012* field_0x10;
+    UnkZeroVec_b0012* field_0x18;    // modes 2 and 3 only
+    UnkZeroVec_b0012* field_0x20;
+    UnkZeroVec_b0012* field_0x28;
     UnkVec2_l1b7158* field_0x30;
     UnkVec4_l1b7158* field_0x38;
     UnkVec4_l1b7158* field_0x40;    // mode 3 only
@@ -79,17 +74,17 @@ static inline void CreateIndices(UnkObj_71001541a0** out, void* data, u32 size, 
 // Creates the arrays the slot does not have yet, one element per corner.
 static inline void CreateArrays(UnkSlotOwner_l1b7158* self, u64 slot, u32 corners) {
     if (!self->slots[slot].field_0x10)
-        self->slots[slot].field_0x10 = NewArray<UnkVec3_l1b7158>(corners);
+        self->slots[slot].field_0x10 = NewArray<UnkZeroVec_b0012>(corners);
     if (!self->slots[slot].field_0x20)
-        self->slots[slot].field_0x20 = NewArray<UnkVec3_l1b7158>(corners);
+        self->slots[slot].field_0x20 = NewArray<UnkZeroVec_b0012>(corners);
     if (!self->slots[slot].field_0x28)
-        self->slots[slot].field_0x28 = NewArray<UnkVec3_l1b7158>(corners);
+        self->slots[slot].field_0x28 = NewArray<UnkZeroVec_b0012>(corners);
     if (!self->slots[slot].field_0x30)
         self->slots[slot].field_0x30 = NewArray<UnkVec2_l1b7158>(corners);
     if (!self->slots[slot].field_0x38)
         self->slots[slot].field_0x38 = NewArray<UnkVec4_l1b7158>(corners);
     if ((self->mode == 2 || self->mode == 3) && !self->slots[slot].field_0x18)
-        self->slots[slot].field_0x18 = NewArray<UnkVec3_l1b7158>(corners);
+        self->slots[slot].field_0x18 = NewArray<UnkZeroVec_b0012>(corners);
     if (self->mode == 3 && !self->slots[slot].field_0x40)
         self->slots[slot].field_0x40 = NewArray<UnkVec4_l1b7158>(corners);
 }
