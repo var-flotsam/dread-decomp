@@ -12,6 +12,7 @@
 #include "game/CCharClassSoundProofTriggerComponent.h"
 #include "game/UnkChannelMask_ovb0008.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkGameManagerMembers.h"
 #include "game/UnkTU2553.h"
 #include "game/UnkTU341.h"
 #include "types.h"
@@ -70,18 +71,6 @@ struct UnkSoundProofEntity_la3037c : ReflectedObject {
     UnkAudioComponent_ovb0015* audio;  // 0x2b8
 };
 
-// The game manager's list of entities (its +0x2638).
-struct UnkSoundProofEntityNode_la3037c {
-    void* field_0x0;
-    UnkSoundProofEntity_la3037c* entity;
-    UnkSoundProofEntityNode_la3037c* next;
-};
-
-struct UnkSoundProofManager_la3037c {
-    u8 pad_0x0[0x2638];
-    UnkSoundProofEntityNode_la3037c* entities;  // 0x2638
-};
-
 struct UnkSoundProofTrigger_la3037c {
     void** vtable;
     u8 pad_0x8[0x9b8 - 0x8];
@@ -130,13 +119,13 @@ void fn_7100a3037c(UnkSoundProofTrigger_la3037c* self) {
         return;
 
     UnkPlayer* player = fn_7100dec788(g_unk_7101d47310);
-    UnkSoundProofManager_la3037c* manager = reinterpret_cast<UnkSoundProofManager_la3037c*>(g_unk_7101d47310);
+    UnkGameManagerMembers* manager = reinterpret_cast<UnkGameManagerMembers*>(g_unk_7101d47310);
     base::global::CRntVector<UnkLink_ovb0130>& links = self->links;
     const u32 restored = g_unk_717274723c;
     const bool muffle = self->muffle;
     const bool linked_only = self->linked_only;
-    for (UnkSoundProofEntityNode_la3037c* node = manager->entities; node; node = node->next) {
-        UnkSoundProofEntity_la3037c* entity = node->entity;
+    for (UnkGameManagerEntityNode* node = manager->entities; node; node = node->next) {
+        UnkSoundProofEntity_la3037c* entity = static_cast<UnkSoundProofEntity_la3037c*>(node->entity);
         if (!entity || entity == reinterpret_cast<UnkSoundProofEntity_la3037c*>(player))
             continue;
         if (linked_only) {

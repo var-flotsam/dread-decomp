@@ -19,13 +19,16 @@ struct UnkAtkStream {
     virtual bool IsOpened();  // 0x58
 };
 
+struct UnkAtkLoaderWork : UnkAtkLoader {
+    u8 field_0x10[0x200];
+};
+
 UnkAtkStream* fn_7101207098(UnkAtkArchive* archive, u32 file_id, void* work, u64 work_size, void* external, u64 external_size);
 
-// CLEANUP(steering): offset-cast: the loader's work area, passed at its offset
 // NON_MATCHING(minor): the same instructions in another order or with other registers; proved equivalent by tools/equiv_test.py.
 u64 fn_710121212c(UnkAtkLoader* self, u32 file_id, void* dst, u64 size, u32 flag, void* arg) {
     UnkAtkStream* stream =
-        fn_7101207098(self->archive, file_id, reinterpret_cast<u8*>(self) + 0x10, 0x200, nullptr, 0);
+        fn_7101207098(self->archive, file_id, static_cast<UnkAtkLoaderWork*>(self)->field_0x10, 0x200, nullptr, 0);
     if (!stream || !stream->IsOpened() || !stream->CanSeek())
         return 0;
     stream->Seek(static_cast<s32>(flag), 0);

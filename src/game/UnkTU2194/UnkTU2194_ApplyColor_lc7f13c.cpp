@@ -4,6 +4,7 @@
 #include "base/color/CColor4F.h"
 #include "base/global/CStrId.h"
 #include "base/math/CVector4D.h"
+#include "game/UnkPartTable.h"
 #include "game/UnkSlotRecord252.h"
 #include "game/UnkTU218.h"
 #include "game/UnkTU2185.h"
@@ -11,16 +12,9 @@
 
 [[noreturn]] void fn_7100c7f3e0();
 
-struct UnkPartTable_f13c {
-    u8 pad_0x0[0x2c];
-    u32 count;                // 0x2c
-    u8 pad_0x30[0x18];
-    UnkSlotRecord252** parts;     // 0x48
-};
-
 struct UnkModel_f13c {
     u8 pad_0x0[0x78];
-    UnkPartTable_f13c* table;  // 0x78
+    UnkPartTable* table;  // 0x78
 };
 
 struct UnkModelHolder_f13c {

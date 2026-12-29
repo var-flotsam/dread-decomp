@@ -21,12 +21,25 @@ struct base::UnkDtorTraits<UnkSpitclawkDtor_A4_b70> {
 template <u32 Offset>
 using UnkSpitclawkPathAt_A4_b70 = base::UnkMemberAt<base::UnkStrIdMemberOf<g_file_path_pool>, Offset>;
 
+struct UnkSpitclawkObject_A4_b70 {
+    u8 pad_0x0[0x8];
+    u8 field_0x8[0x100];
+    u8 pad_0x108[0x50];
+    base::global::CRntString field_0x158;
+};
+static_assert(__builtin_offsetof(UnkSpitclawkObject_A4_b70, field_0x158) == 0x158, "layout");
+
 struct UnkSpitclawkString_A4_b70 {
-    static void Release(char* self) { CRntString_Destroy(reinterpret_cast<base::global::CRntString*>(self + 0x158)); }
+    static void Release(char* self) {
+        CRntString_Destroy(&reinterpret_cast<UnkSpitclawkObject_A4_b70*>(self)->field_0x158);
+    }
 };
 
 struct UnkSpitclawkBase_A4_b70 {
-    static void Release(char* self) { fn_71008c1558(reinterpret_cast<UnkBase_71003cc474*>(self + 8)); }
+    static void Release(char* self) {
+        fn_71008c1558(
+            reinterpret_cast<UnkBase_71003cc474*>(reinterpret_cast<UnkSpitclawkObject_A4_b70*>(self)->field_0x8));
+    }
 };
 
 __attribute__((flatten)) void fn_71006c9404(char* self) {

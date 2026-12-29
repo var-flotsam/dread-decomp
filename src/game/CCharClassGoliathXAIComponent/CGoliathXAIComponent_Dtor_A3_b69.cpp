@@ -4,6 +4,7 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkCloneHelpers.h"
 #include "base/UnkDestructors.h"
+#include "game/UnkGoliathXAI_l588474.h"
 #include "game/UnkTU341.h"
 #include "reflected/CGoliathXAIComponent.h"
 #include "types.h"
@@ -39,11 +40,16 @@ struct UnkGoliathXList_A3_b69 {
 };
 
 struct UnkGoliathXAttack_A3_b69 {
-    static void Release(char* self) { fn_7100587280(reinterpret_cast<UnkAttack_7100587280*>(self + 0x14bf0)); }
+    static void Release(char* self) {
+        fn_7100587280(reinterpret_cast<UnkAttack_7100587280*>(
+            reinterpret_cast<UnkGoliathXAI_l588474*>(self)->field_0x14bf0));
+    }
 };
 
 struct UnkGoliathXObject_A3_b69 {
-    static void Release(char* self) { fn_7100586078(self + 0x14b60); }
+    static void Release(char* self) {
+        fn_7100586078(reinterpret_cast<char*>(reinterpret_cast<UnkGoliathXAI_l588474*>(self)->bombs));
+    }
 };
 
 __attribute__((flatten)) void fn_7100588210(char* self) {

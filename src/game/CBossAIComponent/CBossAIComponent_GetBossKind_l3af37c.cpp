@@ -88,9 +88,9 @@ static inline UnkManager_71726af468* Manager_l3af37c() {
     return g_unk_71726af468;
 }
 
-// What the manager's member at +0x228 answers (in UnkManager_71726af468's padding).
+// What the manager's member at +0x228 answers.
 static inline bool IsManagerSet_l3af37c() {
-    return fn_7100475530(reinterpret_cast<char*>(Manager_l3af37c()->pad_0x138 + (0x228 - 0x138)));
+    return fn_7100475530(reinterpret_cast<char*>(Manager_l3af37c()->field_0x228));
 }
 
 s64 fn_71003af37c(UnkBossAIComponent* component, CStrId id, bool any) {

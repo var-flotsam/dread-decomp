@@ -11,6 +11,7 @@
 #include "base/spatial/UnkPolygon2D.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkNavMeshManager.h"
+#include "game/UnkNavRegion.h"
 #include "game/UnkTU109.h"
 #include "game/UnkTU1176.h"
 #include "game/UnkTU2506.h"
@@ -50,19 +51,9 @@ struct UnkSplitTargets_l297cd8 {
 };
 __attribute__((visibility("hidden"))) extern UnkSplitTargets_l297cd8 g_unk_71726a47e8;
 
-struct UnkPolygonNode_l297cd8 {
-    UnkPolygon2D* value;
-    UnkPolygonNode_l297cd8* next;  // 0x8
-};
-
 struct UnkLinkNode_l297cd8 {
     u8 pad_0x0[0x10];
     UnkLinkNode_l297cd8* next;  // 0x10
-};
-
-struct UnkCornerNode_l297cd8 {
-    u8 pad_0x0[0x18];
-    UnkCornerNode_l297cd8* next;  // 0x18
 };
 
 // The generated polygon a node of the generator's list owns: its vertices and the links of its edges.
@@ -110,65 +101,8 @@ struct UnkGenerator_l297cd8 {
 };
 static_assert(__builtin_offsetof(UnkGenerator_l297cd8, busy) == 0x4c, "layout");
 
-// The lists of a region: each destructor stores its list's vtable and frees the nodes.
-struct UnkDiagonalList_l297cd8 : base::UnkVtableList<UnkNode30_l291390> {
-    ~UnkDiagonalList_l297cd8() {
-        vtable = g_unk_7101a20f68 + 0x10;
-        Clear();
-    }
-};
-struct UnkRegionPolygons_l297cd8 : base::UnkVtableList<UnkPolygonNode_l297cd8> {
-    ~UnkRegionPolygons_l297cd8() {
-        vtable = g_unk_7101a20f88 + 0x10;
-        Clear();
-    }
-};
-
-// An outline list as a member of a region.
-struct UnkRegionOutlines_l297cd8 {
-    UnkTileOutlineList list;
-
-    ~UnkRegionOutlines_l297cd8() { fn_7100123fb0(&list); }
-};
-static_assert(sizeof(UnkRegionOutlines_l297cd8) == 0x40, "layout");
-
-// The list of corners has its flags before its allocator.
-struct UnkCornerList_l297cd8 {
-    void* vtable;
-    u32 count;
-    UnkCornerNode_l297cd8* head;  // 0x10
-    UnkCornerNode_l297cd8* tail;
-    u32 flags;                      // 0x20
-    base::IAllocator* allocator;  // 0x28
-
-    ~UnkCornerList_l297cd8() {
-        vtable = g_unk_7101a20f48 + 0x10;
-        for (UnkCornerNode_l297cd8* node = head; node;) {
-            UnkCornerNode_l297cd8* next = node->next;
-            allocator->Free(node);
-            node = next;
-        }
-        count = 0;
-        head = nullptr;
-        tail = nullptr;
-    }
-};
-static_assert(__builtin_offsetof(UnkCornerList_l297cd8, allocator) == 0x28, "layout");
-
-// A region of the scenario: its outlines and what the passes make of them.
-struct UnkRegion_l297cd8 {
-    UnkRegionOutlines_l297cd8 outline;
-    UnkCollisionObject* collider;        // 0x40
-    UnkCornerList_l297cd8 corners;       // 0x48
-    UnkDiagonalList_l297cd8 diagonals;   // 0x78
-    UnkRegionOutlines_l297cd8 holes;     // 0xa8
-    UnkRegionPolygons_l297cd8 polygons;  // 0xe8
-    UnkRegionOutlines_l297cd8 merged;    // 0x118
-};
-static_assert(sizeof(UnkRegion_l297cd8) == 0x158, "layout");
-
-struct UnkRegions_l297cd8 : base::global::CRntVector<UnkRegion_l297cd8> {
-    UnkRegions_l297cd8() : base::global::CRntVector<UnkRegion_l297cd8>(0xf) {}
+struct UnkRegions_l297cd8 : base::global::CRntVector<UnkRegion_l29668c> {
+    UnkRegions_l297cd8() : base::global::CRntVector<UnkRegion_l29668c>(0xf) {}
     ~UnkRegions_l297cd8() {
         if (data) {
             Clear();
@@ -251,8 +185,8 @@ static inline UnkNavMeshManager* NavMeshManager_l297cd8() {
     return manager;
 }
 
-static inline UnkRegion_l297cd8& RegionAt_l297cd8(UnkRegions_l297cd8& regions, u32 index) {
-    return *reinterpret_cast<UnkRegion_l297cd8*>(
+static inline UnkRegion_l29668c& RegionAt_l297cd8(UnkRegions_l297cd8& regions, u32 index) {
+    return *reinterpret_cast<UnkRegion_l29668c*>(
         fn_71002970ec(reinterpret_cast<UnkNavRegions_ovb0229*>(&regions), index));
 }
 

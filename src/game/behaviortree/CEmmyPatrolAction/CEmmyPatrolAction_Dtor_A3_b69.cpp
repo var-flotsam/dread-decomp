@@ -11,6 +11,7 @@
 #include "game/behaviortree/CBaseAction.h"
 #include "game/behaviortree/CEmmyPatrolAction.h"
 #include "game/behaviortree/CEmmyPatrolBaseAction.h"
+#include "game/behaviortree/UnkEmmyPatrolRoute.h"
 #include "types.h"
 
 extern void* g_unk_7101a47c78[];
@@ -30,32 +31,39 @@ struct base::UnkDtorTraits<UnkPatrolMemberDtor_A3_b69> {
     static char* vtable() { return reinterpret_cast<char*>(g_unk_7101a47c40); }
 };
 
-struct UnkPatrolMemberElem_A3_b69 {
-    virtual ~UnkPatrolMemberElem_A3_b69();
-    void* field_0x8;
-};
-
-struct UnkPatrolMemberVector_A3_b69 {
-    static void Release(char* self) {
-        reinterpret_cast<base::global::CRntVector<UnkPatrolMemberElem_A3_b69>*>(self + 0x18)->Free();
-    }
-};
-
-struct UnkPatrolMember_A3_b69 {
-    inline static void Release(char* self) {
-        char* member = self + 0x120;
-        *reinterpret_cast<char**>(member) = base::UnkDtorTraits<UnkPatrolMemberDtor_A3_b69>::vtable() + 0x10;
-        UnkPatrolMemberVector_A3_b69::Release(member);
-        base::UnkStrIdAt<0x8>::Release(member);
-    }
-};
-
 struct UnkPatrolRegistration_A3_b69 {
     void* set;
     u64 field_0x8;
     u64 field_0x10;
+};
+
+inline void UnkPatrolNoNodeDtor_A3_b69(UnkListNode<8>*) {}
+
+struct UnkPatrolAction_A3_b69 {
+    u8 pad_0x0[0x30];
+    UnkNodeOwner<UnkListNode<8>, UnkPatrolNoNodeDtor_A3_b69> field_0x30;
+    base::global::CRntVector<u64> field_0xa0;
+    base::global::CRntVector<u64> field_0xc8;
+    u8 pad_0xf0[0x8];
+    UnkPatrolRegistration_A3_b69 field_0xf8;
+    u8 pad_0x110[0x10];
+    UnkEmmyPatrolRoute field_0x120;
+};
+static_assert(__builtin_offsetof(UnkPatrolAction_A3_b69, field_0xf8) == 0xf8, "layout");
+static_assert(__builtin_offsetof(UnkPatrolAction_A3_b69, field_0x120) == 0x120, "layout");
+
+struct UnkPatrolMember_A3_b69 {
+    inline static void Release(char* self) {
+        UnkEmmyPatrolRoute* member = &reinterpret_cast<UnkPatrolAction_A3_b69*>(self)->field_0x120;
+        member->vtable = reinterpret_cast<void**>(base::UnkDtorTraits<UnkPatrolMemberDtor_A3_b69>::vtable() + 0x10);
+        member->field_0x18.Free();
+        base::UnkStrIdAt<0x8>::Release(reinterpret_cast<char*>(member));
+    }
+};
+
+struct UnkPatrolRegistrationMember_A3_b69 {
     static void Release(char* self) {
-        auto* reg = reinterpret_cast<UnkPatrolRegistration_A3_b69*>(self + 0xf8);
+        auto* reg = &reinterpret_cast<UnkPatrolAction_A3_b69*>(self)->field_0xf8;
         if (reg->set) {
             fn_7100514b7c(reg->set, reg);
             reg->set = nullptr;
@@ -65,21 +73,19 @@ struct UnkPatrolRegistration_A3_b69 {
     }
 };
 
-template <u32 Offset>
+template <base::global::CRntVector<u64> UnkPatrolAction_A3_b69::*Values>
 struct UnkPatrolValues_A3_b69 {
-    static void Release(char* self) { reinterpret_cast<base::global::CRntVector<u64>*>(self + Offset)->Free(); }
+    static void Release(char* self) { (reinterpret_cast<UnkPatrolAction_A3_b69*>(self)->*Values).Free(); }
 };
-
-inline void UnkPatrolNoNodeDtor_A3_b69(UnkListNode<8>*) {}
 
 struct UnkPatrolNodes_A3_b69 {
     static void Release(char* self) {
-        reinterpret_cast<UnkNodeOwner<UnkListNode<8>, UnkPatrolNoNodeDtor_A3_b69>*>(self + 0x30)
-            ->Destroy(g_unk_7101a47c78, g_unk_7101a21050);
+        reinterpret_cast<UnkPatrolAction_A3_b69*>(self)->field_0x30.Destroy(g_unk_7101a47c78, g_unk_7101a21050);
     }
 };
 
 __attribute__((flatten)) void fn_7100514614(char* self) {
-    base::refl_Dtor<UnkPatrolOwnerDtor_A3_b69, UnkPatrolMember_A3_b69, UnkPatrolRegistration_A3_b69,
-                    UnkPatrolValues_A3_b69<0xc8>, UnkPatrolValues_A3_b69<0xa0>, UnkPatrolNodes_A3_b69>(self);
+    base::refl_Dtor<UnkPatrolOwnerDtor_A3_b69, UnkPatrolMember_A3_b69, UnkPatrolRegistrationMember_A3_b69,
+                    UnkPatrolValues_A3_b69<&UnkPatrolAction_A3_b69::field_0xc8>,
+                    UnkPatrolValues_A3_b69<&UnkPatrolAction_A3_b69::field_0xa0>, UnkPatrolNodes_A3_b69>(self);
 }

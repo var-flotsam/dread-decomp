@@ -20,6 +20,7 @@
 #include "game/UnkActor.h"
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkBroadphaseObject.h"
+#include "game/UnkCollisionComponent_ovb0107.h"
 #include "game/UnkCollisionFileReader.h"
 #include "game/UnkCollisionNode.h"
 #include "game/UnkCollisionRecord.h"
@@ -53,23 +54,6 @@ struct UnkColliderNode_A6_b70;
 
 typedef void (*UnkCollisionRefresh_ovb0107)(UnkCollisionContainer* self, UnkCollisionRecord* record, s32 mode);
 typedef u32 (*UnkCollisionQuery_ovb0107)(UnkCollisionObject* object);
-
-struct UnkCollisionComponent_ovb0107 {
-    u8 unk_0x0[0x30];
-    UnkActor* owner;  // 0x30
-    u8 unk_0x38[0x10];
-    base::global::CRntVector<UnkCollisionRecord> records;  // 0x48
-    u8 unk_0x70[0x58];
-    bool registered;  // 0xc8
-    bool active;      // 0xc9
-    bool saved;       // 0xca
-    bool disabled;    // 0xcb
-    u8 unk_0xcc[4];
-    void* stateTrack;  // 0xd0
-    u8 unk_0xd8[0x50];
-    bool dirty;  // 0x128
-};
-static_assert(__builtin_offsetof(UnkCollisionComponent_ovb0107, dirty) == 0x128, "layout");
 
 static inline void RefreshRecords(UnkCollisionContainer* self, s32 mode) {
     for (u32 i = 0; i < self->records.count; ++i) {

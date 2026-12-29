@@ -3,17 +3,18 @@
 // its slot 0x58, else the record's +0x1c is cleared.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CCollisionComponent.h"
+#include "game/UnkCollisionComponent_ovb0107.h"
 #include "game/UnkCollisionRecord.h"
 
 typedef void (*UnkCollisionRefresh_A5_b70)(UnkCollisionContainer* self, UnkCollisionRecord* record, s32 a);
 typedef u32 (*UnkCollisionQuery_A5_b70)(UnkCollisionObject* object);
 
 void fn_7100861fc8(UnkCollisionContainer* self, bool on) {
-    char* raw = reinterpret_cast<char*>(self);
-    if (on == *reinterpret_cast<bool*>(raw + 0xc9))
+    auto* component = reinterpret_cast<UnkCollisionComponent_ovb0107*>(self);
+    if (on == component->active)
         return;
-    *reinterpret_cast<bool*>(raw + 0xc9) = on;
-    if (!*reinterpret_cast<bool*>(raw + 0xc8) || !on)
+    component->active = on;
+    if (!component->registered || !on)
         return;
     for (u32 i = 0; i < self->records.count; ++i) {
         UnkCollisionRecord* record = &fn_71007253b8(&self->records, i);
@@ -29,8 +30,8 @@ void fn_7100861fc8(UnkCollisionContainer* self, bool on) {
 
 // The same refresh with mode 1 while +0xc8 is set, then fn_71008615b4 when +0x128 is set.
 void fn_7100866668(UnkCollisionContainer* self) {
-    char* raw = reinterpret_cast<char*>(self);
-    if (*reinterpret_cast<bool*>(raw + 0xc8)) {
+    auto* component = reinterpret_cast<UnkCollisionComponent_ovb0107*>(self);
+    if (component->registered) {
         for (u32 i = 0; i < self->records.count; ++i) {
             UnkCollisionRecord* record = &fn_71007253b8(&self->records, i);
             if (static_cast<u8>(record->field_0x18)) {

@@ -14,14 +14,20 @@ struct UnkGrabLink_b41a3 {
     void* target;
 };
 
+struct UnkGrabComponentLinks_b41a3 {
+    u8 pad_0x0[0xc8];
+    UnkGrabLink_b41a3* field_0xc8;
+    UnkGrabLink_b41a3* field_0xd0;
+};
+
 UnkReflValue CGrabComponent_InvokeGetter_bIsInGrab(void*, char* obj) {
-    char* self = static_cast<char*>(reinterpret_cast<base::reflection::UnkReflTypedPtr*>(obj)->ptr);
-    UnkGrabLink_b41a3* a = *reinterpret_cast<UnkGrabLink_b41a3**>(self + 0xc8);
+    auto* self = static_cast<UnkGrabComponentLinks_b41a3*>(reinterpret_cast<base::reflection::UnkReflTypedPtr*>(obj)->ptr);
+    UnkGrabLink_b41a3* a = self->field_0xc8;
     bool held;
     if (a && a->target) {
         held = true;
     } else {
-        UnkGrabLink_b41a3* b = *reinterpret_cast<UnkGrabLink_b41a3**>(self + 0xd0);
+        UnkGrabLink_b41a3* b = self->field_0xd0;
         held = b && b->target;
     }
     const base::reflection::CType* type = base::reflection::ValueType<bool>();

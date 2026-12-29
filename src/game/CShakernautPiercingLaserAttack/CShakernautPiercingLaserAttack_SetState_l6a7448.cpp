@@ -18,6 +18,7 @@
 #include "game/UnkFxObject_ovb0041.h"
 #include "game/UnkModelManager.h"
 #include "game/UnkScaledRecord.h"
+#include "game/UnkShakernautAI_l6a6eac.h"
 #include "game/UnkSwitchObject.h"
 #include "game/UnkTU134.h"
 #include "game/UnkTU2739.h"
@@ -81,11 +82,6 @@ struct UnkMovement_l6a7448 : ReflectedObject {
     u8 inverted;  // 0xa0c
 };
 static_assert(__builtin_offsetof(UnkMovement_l6a7448, inverted) == 0xa0c, "layout");
-
-struct UnkShakernautAI_l6a7448 : ReflectedObject {
-    u8 pad_0x8[0x14810 - 0x8];
-    CVector2D facing;  // 0x14810
-};
 
 // The kind-5 parameter block with its direction set.
 struct UnkTurnParams_l6a7448 {
@@ -224,7 +220,7 @@ void fn_71006a7448(UnkShakernautLaserState_ovb0037* attack, s32 state) {
             UnkTurnParams_l6a7448 params(direction);
             fn_71006f4b0c(navigation, &params, 1);
         }
-        auto* ai = CastTo<UnkShakernautAI_l6a7448, fn_71006ad0a4>(self->owner->field_0x240);
+        auto* ai = CastTo<UnkShakernautAI_l6a6eac, fn_71006ad0a4>(self->owner->field_0x240);
         ai->facing.x = -ai->facing.x;
         ai->facing.y = -ai->facing.y;
         break;

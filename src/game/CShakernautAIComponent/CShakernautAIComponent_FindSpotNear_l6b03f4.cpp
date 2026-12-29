@@ -9,6 +9,7 @@
 #include "game/UnkCollisionRecord.h"
 #include "game/UnkGameManagerIdTable.h"
 #include "game/UnkLavaDropsShape_A2_b71.h"
+#include "game/UnkShakernautAI_l6a6eac.h"
 #include "game/UnkXformNode.h"
 #include "game/logic/collision/CCircleShape2D.h"
 #include "game/logic/collision/CCollider.h"
@@ -16,12 +17,6 @@
 
 using base::global::CStrId;
 using base::math::Vector3;
-
-struct UnkShakernautAI_l6a6eac;
-struct UnkShakernautAI_l6b03f4 {
-    u8 pad_0x0[0x30];
-    UnkActor* owner;  // 0x30
-};
 
 __attribute__((visibility("hidden"))) extern const u8 g_unk_710164a68c[];
 
@@ -60,8 +55,7 @@ static inline bool IsNearZero(f32 value) {
 }
 
 bool fn_71006b03f4(UnkShakernautAI_l6a6eac* ai, const Vector3* from, f32 angle, Vector3* out) {
-    UnkShakernautAI_l6b03f4* self = reinterpret_cast<UnkShakernautAI_l6b03f4*>(ai);
-    UnkActor* target = fn_7100d7c990(self->owner);
+    UnkActor* target = fn_7100d7c990(ai->owner);
     CStrId leg("RightLeg003", true);
     CStrId chest("Chest001", true);
     UnkCollisionContainer* collision = target->field_0x2a0;

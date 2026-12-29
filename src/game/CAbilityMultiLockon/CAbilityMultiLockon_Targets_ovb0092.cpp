@@ -12,6 +12,7 @@
 #include "game/CTimelineComponent.h"
 #include "game/UnkColor_ovb0092.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkLockonMark.h"
 #include "game/UnkRenderManager.h"
 #include "game/UnkTU252.h"
 #include "game/UnkTU2523.h"
@@ -44,22 +45,6 @@ struct UnkLockonTarget_ovb0092 {
 struct UnkLockonSlot_ovb0092 {
     u8 pad_0x0[0x10];
     UnkLockonTarget_ovb0092* target;
-};
-
-// A mark on screen: its fade time and the mark object.
-struct UnkLockonEntry_ovb0092 {
-    f32 time;
-    void* target;
-
-    UnkLockonEntry_ovb0092() : time(0.0f), target(nullptr) {}
-};
-
-struct UnkLockonModel_ovb0092;
-
-struct UnkLockonMark_ovb0092 {
-    u8 pad_0x0[0x8];
-    u8 item[0x1b0];                 // 0x8: what the render manager draws
-    UnkLockonModel_ovb0092* model;  // 0x1b8
 };
 
 // base::global::CRntVector's layout, with a growing element accessor and an append (as
@@ -186,13 +171,13 @@ void CAbilityMultiLockon_UpdateFadingObjects(UnkMultiLockon_ovb0092* self, f32 d
     for (s32 i = marks->count; i > 0;) {
         --i;
         UnkLockonEntry_ovb0092* e = fn_7100319aec(marks, i);
-        auto* mark = static_cast<UnkLockonMark_ovb0092*>(e->target);
+        UnkLockonMark* mark = e->mark;
         if (!(e->time <= 0.0f)) {
             if (mark)
                 continue;
         } else if (mark) {
             fn_71002199d8(g_unk_7101d47300, reinterpret_cast<UnkItemBase_71011a91c4*>(mark->item), 0);
-            e->target = nullptr;
+            e->mark = nullptr;
         }
         if (marks->count > (u32)i) {
             if (marks->count - 1 > (u32)i) {
@@ -211,7 +196,7 @@ void CAbilityMultiLockon_UpdateFadingObjects(UnkMultiLockon_ovb0092* self, f32 d
     f32 step = dt * 4.0f;
     UnkLockonEntry_ovb0092* e = marks->data;
     for (UnkLockonEntry_ovb0092* end = e + n; e != end; ++e) {
-        auto* mark = static_cast<UnkLockonMark_ovb0092*>(e->target);
+        UnkLockonMark* mark = e->mark;
         if (!mark)
             continue;
         UnkColor_ovb0092 color;
@@ -230,7 +215,7 @@ void CAbilityMultiLockon_AddFadingObject(UnkMultiLockon_ovb0092* self, void* mar
         return;
     UnkLockonEntry_ovb0092 entry;
     entry.time = 1.0f;
-    entry.target = mark;
+    entry.mark = static_cast<UnkLockonMark*>(mark);
     self->marks.PushBack(entry);
 }
 

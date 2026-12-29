@@ -118,7 +118,9 @@ struct UnkGameManager {
     // An embedded object of unit 2593 (CReserveTankInfo's, include/game/CReserveTankInfo.h); its
     // functions (fn_7100f10960, fn_7100f10bf4) take its address.
     u8 field_0x188[1];
-    u8 pad_0x189[0x30f];
+    u8 pad_0x189[0x1f0 - 0x189];
+    u8 field_0x1f0[1];
+    u8 pad_0x1f1[0x498 - 0x1f1];
     // The current mode (fn_7100dee270 picks it); fn_7100b2de48 calls its vf_0x70, which flips a flag in the
     // in-game mode (fn_710118977c), unless its vf_0x68 says it is set.
     void* field_0x498;
@@ -138,13 +140,16 @@ struct UnkGameManager {
     // The current game's blackboard ("current" in lua_bind::DeleteSection; fn_7101047208, fn_71010472e0,
     // fn_7101047270).
     CBlackboard field_0x968;
-    u8 pad_0xa58[0xbf8 - 0xa58];
+    u8 pad_0xa58[0xab0 - 0xa58];
+    CBlackboard field_0xab0;
+    u8 pad_0xba0[0xbf8 - 0xba0];
     u8 field_0xbf8[1];  // the save data's blackboard ("savedata" in lua_bind::DeleteSection), a CBlackboard
     u8 pad_0xbf9[0xd40 - 0xbf9];
     // A blackboard fn_710116c388 (CStartPointComponent's unit) writes a start point and position to; not
     // Lua's "checkpoint", which is +0xab0 (lua_bind::DeleteSection).
     CBlackboard field_0xd40;
-    u8 pad_0xe30[0xeb8 - 0xe30];
+    u8 pad_0xe30[0xe88 - 0xe30];
+    base::global::CRntString field_0xe88;
     // The volatile blackboard (Lua's "VolatileBlackboard", fn_710109ff40: lua_bind::GetProp_caf7b0 and its
     // siblings).
     CBlackboard field_0xeb8;
@@ -158,7 +163,9 @@ struct UnkGameManager {
     bool field_0x1af0;
     u8 pad_0x1af1[0x7];
     UnkGameManagerSub_0x1af8* field_0x1af8;
-    u8 pad_0x1b00[0x5a8];
+    u8 pad_0x1b00[0x1da8 - 0x1b00];
+    u8 field_0x1da8[1];
+    u8 pad_0x1da9[0x20a8 - 0x1da9];
     // A callback set called with a position (fn_710056a010; CBombMovement and CGun call it,
     // CEventScenarioComponent registers with it).
     u8 field_0x20a8[1];
@@ -213,13 +220,17 @@ struct UnkGameManager {
 };
 static_assert(__builtin_offsetof(UnkGameManager, field_0xc0) == 0xc0, "UnkGameManager placeholder layout");
 static_assert(__builtin_offsetof(UnkGameManager, field_0x2444) == 0x2444, "UnkGameManager placeholder layout");
+static_assert(__builtin_offsetof(UnkGameManager, field_0x1f0) == 0x1f0, "UnkGameManager placeholder layout");
 static_assert(__builtin_offsetof(UnkGameManager, field_0x498) == 0x498, "UnkGameManager placeholder layout");
 static_assert(__builtin_offsetof(UnkGameManager, field_0x5d0) == 0x5d0, "UnkGameManager placeholder layout");
 static_assert(__builtin_offsetof(UnkGameManager, field_0x7f0) == 0x7f0, "UnkGameManager placeholder layout");
+static_assert(__builtin_offsetof(UnkGameManager, field_0xab0) == 0xab0, "UnkGameManager placeholder layout");
+static_assert(__builtin_offsetof(UnkGameManager, field_0xe88) == 0xe88, "UnkGameManager placeholder layout");
 static_assert(__builtin_offsetof(UnkGameManager, field_0x1000) == 0x1000, "UnkGameManager placeholder layout");
 static_assert(__builtin_offsetof(UnkGameManager, field_0x1040) == 0x1040, "UnkGameManager placeholder layout");
 static_assert(__builtin_offsetof(UnkGameManager, field_0x1af0) == 0x1af0, "UnkGameManager placeholder layout");
 static_assert(__builtin_offsetof(UnkGameManager, field_0x1af8) == 0x1af8, "UnkGameManager placeholder layout");
+static_assert(__builtin_offsetof(UnkGameManager, field_0x1da8) == 0x1da8, "UnkGameManager placeholder layout");
 static_assert(__builtin_offsetof(UnkGameManager, field_0x2128) == 0x2128, "UnkGameManager placeholder layout");
 static_assert(__builtin_offsetof(UnkGameManager, field_0x2238) == 0x2238, "UnkGameManager placeholder layout");
 static_assert(__builtin_offsetof(UnkGameManager, field_0x2441) == 0x2441, "UnkGameManager placeholder layout");

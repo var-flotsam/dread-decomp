@@ -592,9 +592,15 @@ struct UnkObject_7100234320 {
     UnkBlock_7100234320 block;  // 0x38
 };
 
+// The same object from where `this` points.
+struct UnkObjectBase_7100234320 {
+    u8 pad_0x0[0x28];
+    UnkBlock_7100234320 field_0x28;
+};
+
 bool fn_7100234320(void* self, UnkBlock_7100234320* dst) {
     char* base = static_cast<char*>(self);
-    if (reinterpret_cast<UnkBlock_7100234320*>(base + 0x28) != dst) {
+    if (&reinterpret_cast<UnkObjectBase_7100234320*>(base)->field_0x28 != dst) {
         char* raw = base - 0x10;
         // Keeps the object's address in its own register, as the original adjusts `this` first.
         asm("" : "+r"(raw));

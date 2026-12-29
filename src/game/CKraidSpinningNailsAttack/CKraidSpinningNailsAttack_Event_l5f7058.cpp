@@ -9,6 +9,7 @@
 #include "game/CKraidAIComponent.h"
 #include "game/UnkActor.h"
 #include "game/UnkGameManagerIdTable.h"
+#include "game/UnkKraidAI_l5f7058.h"
 #include "game/UnkXformNode.h"
 #include "types.h"
 
@@ -21,11 +22,6 @@ void CKraidSpinningNailsAttack_TakeNextPatternNailsDef(UnkKraidNailsAttack_A4_b7
 struct UnkIdTableSlot_l5f7058 {
     u8 pad_0x0[0x10c0];
     CStrId field_0x10c0;
-};
-
-struct UnkKraidAI_l5f7058 : base::reflection::ReflectedObject {
-    u8 pad_0x8[0x1140 - 0x8];
-    u32 phase;  // 0x1140
 };
 
 // The nail entry taken last: its track kind (1 to 4) and side.

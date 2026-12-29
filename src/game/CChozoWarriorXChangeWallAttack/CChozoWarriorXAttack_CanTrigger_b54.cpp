@@ -6,7 +6,7 @@
 #include "game/CAttack.h"
 #include "game/CChozoWarriorAttack.h"
 #include "game/UnkActor.h"
-#include "reflected/CChozoWarriorXAIComponent.h"
+#include "game/UnkGlaiveAI_A2_b70.h"
 #include "reflected/CLifeComponent.h"
 #include "types.h"
 
@@ -20,14 +20,12 @@ inline bool UnkChozoWarriorXAttack_CanStart(char* self, void* arg, u32 mode) {
     auto* life = static_cast<CLifeComponent*>(owner->field_0x1d0);
     if (life && !(life->fCurrentLife > 0.0f))
         return false;
-    base::reflection::ReflectedObject* o = static_cast<base::reflection::ReflectedObject*>(owner->field_0x240);
-    if (!o)
+    auto* ai = static_cast<UnkGlaiveAI_A2_b70*>(owner->field_0x240);
+    if (!ai)
         return false;
-    if (!fn_710009d50c(o->refl_GetDynamicClass(), fn_710048db44()))
+    if (!fn_710009d50c(ai->vf_0x0(), fn_710048db44()))
         return false;
-    char* p = reinterpret_cast<char*>(o);
-    auto* entity = reinterpret_cast<UnkActor*>(reinterpret_cast<CChozoWarriorXAIComponent*>(o)->entity);
-    return entity->field_0x54 > *reinterpret_cast<float*>(p + 0x149a4) + 50.0f;
+    return ai->actor->field_0x54 > ai->height + 50.0f;
 }
 
 }  // namespace

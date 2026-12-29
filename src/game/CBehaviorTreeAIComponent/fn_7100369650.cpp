@@ -4,6 +4,7 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "game/CTeamManager/CTunableTeamManager.h"
+#include "game/UnkBTAIComponent_l369db8.h"
 #include "game/UnkBehaviorTree.h"
 #include "game/UnkBufferStringPool.h"
 #include "types.h"
@@ -14,8 +15,8 @@ void fn_71010fa290(char* self);
 
 void fn_7100369650(char* self) {
     fn_71010fa290(self);
-    char* state = *reinterpret_cast<char**>(self + 0x146b8);
-    if (state[0x4fc] && state[0x4fd]) {
+    UnkAttackSettings_l369db8* settings = reinterpret_cast<UnkBTAIComponent_l369db8*>(self)->settings;
+    if (settings->enabled && settings->field_0x4fd) {
         char* instance = g_unk_71726b2398;
         if (!instance) {
             instance = static_cast<char*>(AllocateObject(0x108, 0x3f));

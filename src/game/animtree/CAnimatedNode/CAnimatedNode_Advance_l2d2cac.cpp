@@ -7,6 +7,8 @@
 #include "game/UnkGameManager.h"
 #include "game/UnkMotionRule.h"
 #include "game/UnkNodeOwner_ovb0138.h"
+#include "game/UnkNodeTrack_l2d2cac.h"
+#include "game/UnkSlomoFlags.h"
 #include "game/UnkTU1134.h"
 #include "game/UnkTU1141.h"
 #include "game/UnkTU1728.h"
@@ -33,20 +35,6 @@ struct UnkNodeTiming_l2d2cac {
     u8 pad_0x18[0x10];
     f32 length;  // 0x28
 };
-
-// The node's track: its bone filter.
-struct UnkNodeTrack_l2d2cac {
-    u8 pad_0x0[0x38];
-    u8 weights[0x5c];  // 0x38
-    u32 field_0x94;
-    u8 pad_0x98[0x10];
-    f32 time;  // 0xa8
-    u8 pad_0xac[0x4];
-    u8 timer[0x8];  // 0xb0
-
-    UnkTrack* AsTrack() { return reinterpret_cast<UnkTrack*>(this); }
-};
-static_assert(__builtin_offsetof(UnkNodeTrack_l2d2cac, timer) == 0xb0, "UnkNodeTrack_l2d2cac layout");
 
 struct UnkAnimatedNode_l2d2cac {
     void** vtable;
@@ -94,12 +82,12 @@ void fn_71002d2cac(UnkAnimatedNode_l2d2cac* self, UnkNodeContext_l2d2cac* ctx, c
     f32 frame;
     switch (rule->mode) {
     case 0: {
-        if (fn_710002fb70(self->track->timer))
+        if (fn_710002fb70(&self->track->timer))
             return;
         f32 rate = rule->rate;
         UnkGameManager* manager = g_unk_7101d47310;
-        const u8* state = reinterpret_cast<const u8*>(&manager->field_0xc4);
-        if ((manager->field_0xc8 != 0 || manager->field_0x10c) && state[0] && !state[2]) {
+        const UnkSlomoFlags* slomo = reinterpret_cast<const UnkSlomoFlags*>(&manager->field_0xc4);
+        if ((manager->field_0xc8 != 0 || manager->field_0x10c) && slomo->enabled && !slomo->paused) {
             if (static_cast<void*>(fn_71002dbb7c(reinterpret_cast<UnkAnimatedNode_ovb0138*>(self))) ==
                 fn_7100dec788(g_unk_7101d47310))
                 rate *= fn_71010d6868();

@@ -45,8 +45,10 @@ struct UnkTaggedOneBase : UnkTaggedHeader {
     u8 sub[0x108];      // 0x20
     void* field_0x128;
 };
-struct UnkTaggedTwoBase : UnkTaggedHeader {
-    void* vtable2;      // 0x20
+struct UnkTaggedSecondBase {
+    void* vtable2;  // 0x20
+};
+struct UnkTaggedTwoBase : UnkTaggedHeader, UnkTaggedSecondBase {
     u8 sub[0x108];      // 0x28
     void* field_0x130;
 };
@@ -57,7 +59,7 @@ struct UnkTaggedWithMember : Base {
 };
 
 static inline UnkTaggedHeader* FromSecondBase(void** base2) {
-    return reinterpret_cast<UnkTaggedHeader*>(reinterpret_cast<char*>(base2) - 0x20);
+    return &static_cast<UnkTaggedTwoBase&>(*reinterpret_cast<UnkTaggedSecondBase*>(base2));
 }
 
 void fn_710020c63c(void* sub);     // a sub-object's reset (units 125, 128, 129, 130)

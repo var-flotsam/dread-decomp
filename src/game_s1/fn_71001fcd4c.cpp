@@ -5,6 +5,7 @@
 // on to fn_71001ef660; tools/forwarded_args.py --calls).
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/reflection.h"
+#include "game/UnkEntry_l1fc1c4.h"
 #include "game/UnkPtrArray.h"
 #include "game/UnkTU280.h"
 #include "types.h"
@@ -146,7 +147,8 @@ bool fn_71001fc7f4(const UnkPtrArray* items, bool flag_0x143, bool flag_0x144, s
     UnkItem* found = Find(items, id);
     if (!found)
         return false;
-    reinterpret_cast<bool*>(found)[0x143] = flag_0x143;
-    reinterpret_cast<bool*>(found)[0x144] = flag_0x144;
+    auto* entry = reinterpret_cast<UnkEntry_l1fc1c4*>(found);
+    entry->field_0x143 = flag_0x143;
+    entry->field_0x144 = flag_0x144;
     return true;
 }

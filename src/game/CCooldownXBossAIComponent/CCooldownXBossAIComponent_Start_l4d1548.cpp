@@ -10,6 +10,7 @@
 #include "game/CBossAIComponent.h"
 #include "game/CModelUpdaterComponent.h"
 #include "game/UnkActionSend.h"
+#include "game/UnkChozoXAbility_l48e3e4.h"
 #include "game/UnkCooldownXTunable.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTU2553.h"
@@ -198,7 +199,6 @@ static inline UnkCooldownXOwner_l4d1548* FindEntity(UnkGameManager* manager, con
     return reinterpret_cast<UnkCooldownXOwner_l4d1548*>(fn_7100debbc8(manager, &key, &flags));
 }
 
-// CLEANUP(steering): offset-cast: the ability's fade at +0x5a8, passed at its offset
 void fn_71004d1548(UnkCooldownXStartAI_l4d1548* self) {
     fn_71003acb5c(reinterpret_cast<UnkCoreXAI_A2_b73*>(self));
     self->field_0x15754 = false;
@@ -240,7 +240,7 @@ void fn_71004d1548(UnkCooldownXStartAI_l4d1548* self) {
     fn_71004d1b38(reinterpret_cast<UnkCooldownXMsgAI_ovb0088*>(self), false);
     self->timer = Lerp_l4d1548(self->data->timer_min, self->data->timer_max, Random01_l4d1548());
     UnkAbility* ability = fn_7100df5928(reinterpret_cast<UnkPlayer*>(g_unk_7101d47310));
-    fn_7100030fc0(reinterpret_cast<u8*>(ability) + 0x5a8, &g_unk_71726d8708, 2.3f);
+    fn_7100030fc0(&reinterpret_cast<UnkChozoXAbility_l48e3e4*>(ability)->keys, &g_unk_71726d8708, 2.3f);
     auto* tunable = reinterpret_cast<UnkCooldownXStartTunable_l4d1548*>(&g_tunable_char_class_cooldown_x_boss_ai_component);
     if (tunable->start_state)
         self->SetState(tunable->start_state, true);

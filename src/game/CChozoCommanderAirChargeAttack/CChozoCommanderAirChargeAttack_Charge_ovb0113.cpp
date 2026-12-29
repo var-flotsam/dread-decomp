@@ -9,6 +9,7 @@
 #include "game/CAnimationComponent.h"
 #include "game/CChozoCommanderAirAttack.h"
 #include "game/UnkActor.h"
+#include "game/UnkCommanderAI_l42c1f0.h"
 #include "game/UnkMotionRule.h"
 #include "game/UnkTU1141.h"
 #include "game/UnkTU1501.h"
@@ -25,13 +26,6 @@ struct UnkTakumakuComponent;
 
 struct UnkSetup;
 struct UnkRequester;
-
-struct UnkChargeAI_ovb0113 {
-    u8 pad_0x0[0x15d1c];
-    f32 field_0x15d1c;
-    u8 pad_0x15d20[4];
-    f32 field_0x15d24;
-};
 
 struct UnkChargeActor_ovb0113 {
     u8 pad_0x0[0x220];
@@ -65,9 +59,9 @@ bool CChozoCommanderAirChargeAttack_CanStart(UnkChargeAttack_ovb0113* self, void
     if (!target->field_0x208 || !fn_71009e84e4(target->field_0x208))
         return true;
     ReflectedObject* o = self->actor->ai;
-    auto* ai = reinterpret_cast<UnkChargeAI_ovb0113*>(
+    auto* ai = reinterpret_cast<UnkCommanderAI_l42c1f0*>(
         o && fn_710009d50c(o->refl_GetDynamicClass(), fn_710044e708()) ? o : nullptr);
-    f32 x = fn_7101178e6c(self->actor->field_0x220, 4) ? ai->field_0x15d1c : ai->field_0x15d24;
+    f32 x = fn_7101178e6c(self->actor->field_0x220, 4) ? ai->area[0] : ai->area[2];
     return __builtin_fabsf(target->x - x) >= 160.0f;
 }
 

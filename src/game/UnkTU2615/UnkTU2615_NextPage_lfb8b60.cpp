@@ -13,6 +13,7 @@
 #include "game/CBossAIComponent.h"
 #include "game/CChozoCommanderAIComponent.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkGameManagerMembers.h"
 #include "game/UnkMissionLogTarget_ovb0079.h"
 #include "game/UnkTU57.h"
 #include "game/sound/CMusicManager.h"
@@ -65,18 +66,6 @@ struct UnkDialog_lfb8b60 {
 };
 static_assert(__builtin_offsetof(UnkDialog_lfb8b60, done) == 0x99, "layout");
 
-struct UnkDialogHolder_lfb8b60 {
-    u8 pad_0x0[0x10];
-    UnkMissionLogTarget_ovb0079* target;
-};
-
-// The game manager's message callbacks and dialog target.
-struct UnkDialogManager_lfb8b60 {
-    u8 pad_0x0[0x2128];
-    u8 callbacks[0x138];              // 0x2128
-    UnkDialogHolder_lfb8b60* holder;  // 0x2260
-};
-
 // Appends the id to the list, which takes it over.
 static inline void PushBack(base::UnkStrIdVec& ids, CStrId&& id) {
     u32 count = ids.count;
@@ -108,13 +97,13 @@ struct UnkMissionLog_lfb8b60 {
     UnkMissionLogEntry_lfb8b60& LastEntry() { return entries.end()[-1]; }
 };
 
-static inline UnkDialogManager_lfb8b60* DialogManager() {
-    return reinterpret_cast<UnkDialogManager_lfb8b60*>(g_unk_7101d47310);
+static inline UnkGameManagerMembers* DialogManager() {
+    return reinterpret_cast<UnkGameManagerMembers*>(g_unk_7101d47310);
 }
 
 static inline UnkMissionLogTarget_ovb0079* DialogTarget() {
-    UnkDialogHolder_lfb8b60* holder = DialogManager()->holder;
-    return holder ? holder->target : nullptr;
+    UnkCompositionRef_l187644* holder = DialogManager()->dialog;
+    return holder ? reinterpret_cast<UnkMissionLogTarget_ovb0079*>(holder->target) : nullptr;
 }
 
 static inline UnkMissionLog_lfb8b60* MissionLog() {

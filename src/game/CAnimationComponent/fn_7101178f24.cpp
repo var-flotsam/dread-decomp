@@ -18,6 +18,7 @@
 #include "game/UnkTU2553.h"
 #include "game/UnkTU2689.h"
 #include "game/UnkTU39.h"
+#include "game/UnkNodeTrack_l2d2cac.h"
 #include "types.h"
 #include "game/UnkMtx44_b46a2.h"
 #include "game/UnkSlomoFlags.h"
@@ -83,12 +84,6 @@ static_assert(__builtin_offsetof(UnkAnimOwner_l178f24, field_0x3c0) == 0x3c0, "l
 struct UnkCharClassAnim_l178f24 {
     u8 pad_0x0[0x60];
     CStrId action_sets;  // 0x60
-};
-
-// A track as its timer is read.
-struct UnkTrackTimer_l178f24 {
-    u8 pad_0x0[0xb0];
-    u8 timer[0x8];  // 0xb0
 };
 
 // The id table's slot whose key names the placement's motion channel.
@@ -230,7 +225,7 @@ void fn_7101178f24(UnkAnimationComponent_l178f24* self, f32 dt) {
     UnkTrackEntry** it = self->tracks->field_0xc8.Find(kRootTrack_l178f24);
     if (it != self->tracks->field_0xc8.End() && *it) {
         if (UnkTrack* track = (*it)->field_0x70)
-            running = fn_710002fb70(reinterpret_cast<UnkTrackTimer_l178f24*>(track)->timer);
+            running = fn_710002fb70(&reinterpret_cast<UnkNodeTrack_l2d2cac*>(track)->timer);
     }
     self->field_0x4b9 = running;
 }

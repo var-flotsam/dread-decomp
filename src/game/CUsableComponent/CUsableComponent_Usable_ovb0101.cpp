@@ -236,7 +236,7 @@ bool fn_7100aa3418(UnkUsableUser_b0101* self) {
     f32 missile_max = fn_7101142928(inventory, GetQualifiedId(g_unk_717275a218));
     f32 missiles = fn_7101142928(inventory, GetQualifiedId(g_unk_717275a1d8));
     if (missile_max == missiles) {
-        auto* info = reinterpret_cast<UnkReserveTankInfo_b49a6*>(reinterpret_cast<u8*>(g_unk_7101d47310) + 0x1f0);
+        auto* info = reinterpret_cast<UnkReserveTankInfo_b49a6*>(g_unk_7101d47310->field_0x1f0);
         if (!fn_7100f10960(info))
             return true;
         return fn_7100f10a2c(info);

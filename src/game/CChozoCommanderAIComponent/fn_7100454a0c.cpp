@@ -1,4 +1,6 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "game/UnkModel.h"
+#include "game/UnkModelData.h"
 #include "types.h"
 #include "base/reflection/UnkReflStatics.h"
 #include "game/UnkTU218.h"
@@ -8,19 +10,9 @@ extern const u64 g_unk_71016496f8;
 extern const u64 g_unk_7101649700;
 extern const u64 g_unk_7101649708;
 
-struct UnkHolder_7100454a0c {
-    u8 pad_0x0[0x78];
-    void* field_0x78;  // 0x78
-};
-
-struct Unk3_7100454a0c {
-    u8 pad_0x0[0x138];
-    UnkHolder_7100454a0c* field_0x138;  // 0x138
-};
-
 struct UnkComp_7100454a0c {
     u8 pad_0x0[0x50];
-    Unk3_7100454a0c* field_0x50;  // 0x50
+    UnkModel* field_0x50;  // 0x50
 };
 
 struct UnkOwner_7100454a0c {
@@ -60,7 +52,7 @@ void fn_7100454a0c(UnkAI_7100454a0c* self, bool value) {
     UnkComp_7100454a0c* comp = self->field_0x30->field_0x228;
     if (!comp)
         return;
-    Unk3_7100454a0c* node = comp->field_0x50;
+    UnkModel* node = comp->field_0x50;
     UnkTimelineComponent* timeline = self->field_0x30->field_0x2e8;
     if (!node)
         return;

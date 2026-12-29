@@ -7,15 +7,9 @@
 #include "game/UnkAIComponent.h"
 #include "game/UnkActor.h"
 #include "game/UnkBehaviorTree.h"
+#include "game/UnkShakernautAI_l6a6eac.h"
 #include "game_s2/UnkParams.h"
 #include "types.h"
-
-struct UnkShakernautAI {
-    void** vtable;
-    const base::reflection::CClass* vf_0x0() {
-        return reinterpret_cast<const base::reflection::CClass* (*)(UnkShakernautAI*)>(vtable[0])(this);
-    }
-};
 
 struct UnkShakernautChaseAction {
     u8 pad_0x0[0x18];
@@ -27,10 +21,10 @@ void fn_71006ab8e4(UnkShakernautChaseAction* self) {
     UnkActor* owner = self->owner;
     if (!owner)
         return;
-    UnkShakernautAI* ai = static_cast<UnkShakernautAI*>(owner->field_0x240);
-    if (!ai || !fn_710009d50c(ai->vf_0x0(), fn_71006ad0a4()))
+    UnkShakernautAI_l6a6eac* ai = static_cast<UnkShakernautAI_l6a6eac*>(owner->field_0x240);
+    if (!ai || !fn_710009d50c(ai->refl_GetDynamicClass(), fn_71006ad0a4()))
         return;
-    reinterpret_cast<u8*>(ai)[0x148a1] = 0;
+    ai->turn_requested = false;
     UnkNavigation* nav = fn_71010fccf8(reinterpret_cast<UnkAIComponent*>(ai));
     if (!nav)
         return;

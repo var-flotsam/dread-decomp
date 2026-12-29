@@ -7,6 +7,7 @@
 #include <nn/os.h>
 
 #include "../../base/UnkUnit36/UnkUnit36_Nfp.h"
+#include "../../base/UnkUnit36/UnkUnit36_ScanRequest.h"
 #include "base/global/CRntVector.h"
 #include "game/UnkInputHolder.h"
 #include "game/UnkTU0.h"
@@ -44,12 +45,9 @@ struct UnkUnit36Poly {
 namespace nn::os {
 void FinalizeEvent(EventType* event);
 void ClearSystemEvent(SystemEventType* event);
-void DestroySystemEvent(SystemEventType* event);
 }
 
 void fn_710002cc44();
-
-extern "C" int memcmp(const void*, const void*, unsigned long);
 
 // The worker's answer table: the entry the last query stopped on and the ones before it.
 struct UnkUnit36Table {
@@ -77,37 +75,8 @@ bool fn_710002d328(UnkUnit36Table* self, f32* out, u32 skip) {
     return true;
 }
 
-// One of the request's 0x30-byte event slots; the flag says the event exists.
-struct UnkUnit36Slot {
-    u8 unk_0x0[0x28];
-    bool created;  // 0x28
-    u8 unk_0x29[7];
-};
-
 static inline char* Raw(UnkUnit36Request& request) {
     return reinterpret_cast<char*>(&request);
-}
-
-static inline void DestroySlots(char* raw, u32 array_offset) {
-    UnkUnit36Slot* slots = *reinterpret_cast<UnkUnit36Slot**>(raw + array_offset);
-    if (!slots)
-        return;
-    s32 count = *reinterpret_cast<s32*>(raw + 0xb0);
-    for (s64 i = 0; i < count; i++) {
-        UnkUnit36Slot* slot = &(*reinterpret_cast<UnkUnit36Slot**>(raw + array_offset))[i];
-        if (slot->created) {
-            nn::os::DestroySystemEvent(reinterpret_cast<nn::os::SystemEventType*>(slot));
-            count = *reinterpret_cast<s32*>(raw + 0xb0);
-        }
-    }
-    *reinterpret_cast<UnkUnit36Slot**>(raw + array_offset) = nullptr;
-}
-
-static inline void ClearRequest(char* raw) {
-    DestroySlots(raw, 0xb8);
-    DestroySlots(raw, 0xc0);
-    *reinterpret_cast<s32*>(raw + 0xb4) = 0;
-    __builtin_memset(raw + 0x44, 0, 0x70);
 }
 
 void fn_710002af50() {
@@ -125,7 +94,7 @@ void fn_710002af50() {
     machine.state = 2;
     machine.field_0x218 = 0;
     machine.field_0x21c = 0;
-    ClearRequest(Raw(request));
+    ReleaseTags(UnkUnit36GetScanRequest(request));
 }
 
 // The answer to the request: the words +0x8c.. of the request go to the machine at +0x14.. and
@@ -152,7 +121,7 @@ void fn_710002ac00() {
     machine.state = 2;
     machine.field_0x218 = 0;
     machine.field_0x21c = 0;
-    ClearRequest(Raw(request));
+    ReleaseTags(UnkUnit36GetScanRequest(request));
 }
 
 // A state handler of the machine: in the phase the previous step left in +0x21c, either an error
@@ -164,13 +133,13 @@ void fn_710002be20() {
     machine.field_0x218 = 5;
     if (phase == 1) {
         UnkUnit36Request& request = g_unk_7101d4f508;
-        char* raw = Raw(request);
-        if (*reinterpret_cast<s32*>(raw + 0xb0) >= 1) {
+        UnkUnit36ScanRequest& scan = UnkUnit36GetScanRequest(request);
+        if (scan.tags.count >= 1) {
             if ((machine.field_0x8 & 0x3fe1ff) == 0x8073) {
                 machine.state = 2;
                 machine.field_0x218 = 0;
                 machine.field_0x21c = 0;
-                ClearRequest(raw);
+                ReleaseTags(scan);
                 machine.field_0x8 = 0;
             } else {
                 machine.state = 5;
@@ -212,37 +181,37 @@ void fn_710002ad90() {
             slot = *slot_word;
         }
         UnkUnit36Request& request = g_unk_7101d4f508;
-        char* raw = Raw(request);
-        s32 count = *reinterpret_cast<s32*>(raw + 0xb0);
-        *reinterpret_cast<u32*>(raw + 0xb4) = slot;
+        UnkUnit36ScanRequest& scan = UnkUnit36GetScanRequest(request);
+        s32 count = scan.tags.count;
+        scan.field_0xb4 = slot;
         if (count >= 1) {
             if (static_cast<s32>(slot) >= count)
-                *reinterpret_cast<s32*>(raw + 0xb4) = 0;
+                scan.field_0xb4 = 0;
             request.field_0x28 = machine.state;
             request.field_0x2c = 0xb;
             request.field_0x30 = 0;
             request.field_0x38 = 0;
-            for (u64 i = 0; i < *reinterpret_cast<u32*>(raw + 0xb0); i++) {
-                if (*reinterpret_cast<char**>(raw + 0xb8))
-                    nn::os::ClearSystemEvent(reinterpret_cast<nn::os::SystemEventType*>(*reinterpret_cast<char**>(raw + 0xb8) + i * 0x30));
-                if (*reinterpret_cast<char**>(raw + 0xc0))
-                    nn::os::ClearSystemEvent(reinterpret_cast<nn::os::SystemEventType*>(*reinterpret_cast<char**>(raw + 0xc0) + i * 0x30));
+            for (u64 i = 0; i < static_cast<u32>(scan.tags.count); i++) {
+                if (scan.activate)
+                    nn::os::ClearSystemEvent(&scan.activate[i].event);
+                if (scan.deactivate)
+                    nn::os::ClearSystemEvent(&scan.deactivate[i].event);
             }
             nn::os::ClearSystemEvent(reinterpret_cast<nn::os::SystemEventType*>(request.buffer));
             UnkUnit36Static* worker = fn_710002cc34();
-            fn_710002ccfc(worker, raw + 0x44 + (s64) * reinterpret_cast<s32*>(raw + 0xb4) * 8);
+            fn_710002ccfc(worker, &scan.tags.words[scan.field_0xb4]);
             fn_710002d3e0(reinterpret_cast<UnkUnit36Object*>(worker), UnkUnit36RequestEvent(request));
             next = 6;
         } else {
             machine.state = 2;
             machine.field_0x218 = 0;
             machine.field_0x21c = 0;
-            if (*reinterpret_cast<void**>(raw + 0xb8))
-                *reinterpret_cast<void**>(raw + 0xb8) = nullptr;
-            if (*reinterpret_cast<void**>(raw + 0xc0))
-                *reinterpret_cast<void**>(raw + 0xc0) = nullptr;
-            *reinterpret_cast<s32*>(raw + 0xb4) = 0;
-            __builtin_memset(raw + 0x44, 0, 0x70);
+            if (scan.activate)
+                scan.activate = nullptr;
+            if (scan.deactivate)
+                scan.deactivate = nullptr;
+            scan.field_0xb4 = 0;
+            memset(&scan.tags, 0, sizeof(scan.tags));
             return;
         }
     }
@@ -271,7 +240,7 @@ void fn_710002bc50() {
         machine.state = 0;
         machine.field_0x218 = 0;
         machine.field_0x21c = 0;
-        ClearRequest(Raw(request));
+        ReleaseTags(UnkUnit36GetScanRequest(request));
         UnkUnit36Buffer* buffer = request.buffer;
         if (buffer) {
             if (buffer->field_0x28)

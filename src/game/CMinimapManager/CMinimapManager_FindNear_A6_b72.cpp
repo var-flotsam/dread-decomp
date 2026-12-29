@@ -23,8 +23,13 @@ struct UnkMinimapBlock_A6_b72 {
     u32 count;
 };
 
+struct UnkMinimapManager_A6_b72 {
+    u8 pad_0x0[0xd63d30];
+    UnkMinimapBlock_A6_b72 field_0xd63d30;
+};
+
 UnkMinimapEntry_A6_b72* CMinimapManager_FindEntryNearRectCentre(char* self) {
-    UnkMinimapBlock_A6_b72* b = reinterpret_cast<UnkMinimapBlock_A6_b72*>(self + 0xd63d30);
+    UnkMinimapBlock_A6_b72* b = &reinterpret_cast<UnkMinimapManager_A6_b72*>(self)->field_0xd63d30;
     asm("" : "+r"(b));
     u32 n = b->count;
     if (n == 0)

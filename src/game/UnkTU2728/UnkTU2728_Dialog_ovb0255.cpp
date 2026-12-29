@@ -12,6 +12,7 @@
 #include "game/UnkGameManager.h"
 #include "game/UnkGameManagerIdTable.h"
 #include "game/UnkGuiLabel.h"
+#include "game/UnkGameManagerMembers.h"
 #include "game/UnkTU0.h"
 #include "game/UnkTU1645.h"
 #include "game/UnkTU2615.h"
@@ -19,7 +20,6 @@
 #include "game/UnkTU2733.h"
 #include "game/UnkTUProperty.h"
 #include "game/UnkUnit2728.h"
-#include "game/UnkUnit2728Holder.h"
 #include "types.h"
 #include "base/snd/SoundHandle.h"
 #include "base/snd/SoundSlot.h"
@@ -62,17 +62,17 @@ void fn_7101192664(UnkUnit2728* self, const CStrId* key) {
     if (CBlackboard::CSection* s = fn_7101047270(blackboard, section))
         fn_7100395a30(s, &name, &mode);
     bool flag = mode == 2 ? self->flag : false;
-    UnkUnit2728Holder* holder = *reinterpret_cast<UnkUnit2728Holder**>(reinterpret_cast<char*>(g_unk_7101d47310) + 0x2278);
+    UnkCompositionRef_l187644* holder = reinterpret_cast<UnkGameManagerMembers*>(g_unk_7101d47310)->subtitles;
     if (!holder)
         return;
-    UnkUnit2728Target* target = holder->target;
+    UnkGuiObj* target = holder->target;
     if (!target)
         return;
     if (flag) {
         UnkDialogText text = fn_710119d040(Language(), *key);
-        fn_7100b8524c(reinterpret_cast<UnkGuiObj*>(target), text);
+        fn_7100b8524c(target, text);
     } else {
-        fn_7100b8538c(target);
+        fn_7100b8538c(reinterpret_cast<UnkUnit2728Target*>(target));
     }
 }
 

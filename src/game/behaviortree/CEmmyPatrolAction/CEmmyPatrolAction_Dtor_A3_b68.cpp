@@ -4,14 +4,9 @@
 // CRntVector::Free). fn_7100514880 is the plain form, fn_7100514a70 the deleting one.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkDestructors.h"
-#include "base/global/CRntVector.h"
 #include "game/behaviortree/CEmmyPatrolAction.h"
+#include "game/behaviortree/UnkEmmyPatrolRoute.h"
 #include "types.h"
-
-struct UnkPatrolElem_A3_b68 {
-    virtual ~UnkPatrolElem_A3_b68();
-    void* field_0x8;
-};
 
 struct UnkPatrolDtor_A3_b68;
 
@@ -22,7 +17,7 @@ struct base::UnkDtorTraits<UnkPatrolDtor_A3_b68> {
 
 struct UnkPatrolVector_A3_b68 {
     static void Release(char* self) {
-        reinterpret_cast<base::global::CRntVector<UnkPatrolElem_A3_b68>*>(self + 0x18)->Free();
+        reinterpret_cast<UnkEmmyPatrolRoute*>(self)->field_0x18.Free();
     }
 };
 

@@ -35,6 +35,7 @@
 #include "game/UnkGuiDisplayObject.h"
 #include "game/UnkGuiLabel.h"
 #include "game/UnkGuiRoot.h"
+#include "game/UnkIngameMenu_ovb0168.h"
 #include "game/UnkModeFlags.h"
 #include "game/UnkMusicMode.h"
 #include "game/UnkObj_71011a50cc.h"
@@ -83,17 +84,6 @@ struct UnkSoundMgr;
 struct UnkStruct_710020a5a0;
 struct UnkStruct_71011ebdb4;
 struct UnkUserDataOwner;
-
-// The in-game menu (the members its leave and highlight steps touch).
-struct UnkIngameMenu_ovb0168 {
-    u8 pad_0x0[0x48];
-    void (*field_0x48)();
-    u8 pad_0x50[0x100 - 0x50];
-    WeakHandle* field_0x100;  // the highlighted object's handle
-    u8 pad_0x108[0xc8];
-    u8 field_0x1d0[8];
-};
-static_assert(__builtin_offsetof(UnkIngameMenu_ovb0168, field_0x1d0) == 0x1d0, "layout");
 
 struct UnkColorStore_l1898b4 {
     f32 r, g, b, a;
@@ -577,7 +567,7 @@ static inline void Apply(UnkIngameMenu_ovb0168* self, bool on) {
 }
 
 void fn_71011897c4(UnkIngameMenu_ovb0168* self) {
-    bool on = fn_710002fb70(self->pad_0x108);
+    bool on = fn_710002fb70(self->field_0x108);
     if (on || Highlighted(self)->field_0xb4) {
         Apply(self, on);
         return;

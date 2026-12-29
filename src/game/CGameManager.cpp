@@ -31,6 +31,7 @@
 #include "game/UnkNamedUser.h"
 #include "game/UnkPtrList.h"
 #include "game/UnkPtrListNode.h"
+#include "game/UnkScenario_l19fe50.h"
 #include "game/UnkStepCallback.h"
 #include "game/UnkTU0.h"
 #include "game/UnkTU1645.h"
@@ -635,7 +636,7 @@ void fn_7100df19c0(UnkGameManager* self) {
         CBlackboard* blackboard = &self->field_0x968;
         fn_7101048af8(blackboard);
         fn_71010472e0(&g_unk_7101d47310->field_0x968, g_unk_7172a0bc98)->data.field_0x38 = false;
-        const CStrId& env = self->field_0x608 ? *reinterpret_cast<CStrId*>(reinterpret_cast<char*>(self->field_0x608) + 0x18)
+        const CStrId& env = self->field_0x608 ? reinterpret_cast<UnkScenario_l19fe50*>(self->field_0x608)->sScenarioID
                                                : base::global::CStrId::Empty();
         const CRntString& name = IdText(env);
         CRntString tag("[MANTAIN]");

@@ -9,6 +9,7 @@
 #include "game/UnkGuiDisplayObject.h"
 #include "game/UnkGuiHandle.h"
 #include "game/UnkGuiRoot.h"
+#include "game/UnkGameManagerMembers.h"
 #include "game/UnkTU2744.h"
 #include "game/UnkTU2747.h"
 #include "types.h"
@@ -32,25 +33,8 @@ struct UnkPopUpComposition_b5ea20;
 void fn_7100b5ea20(UnkPopUpComposition_b5ea20* self);
 void fn_7100b017fc(UnkGuiDisplayObject* dialog);
 
-struct UnkCompositionRef_l187644 {
-    u8 pad_0x0[0x10];
-    UnkGuiDisplayObject* target;  // 0x10
-};
-
-// The game manager's references to the compositions.
-struct UnkManagerCompositions_l187644 {
-    u8 pad_0x0[0x2250];
-    UnkCompositionRef_l187644* transport_prompt;  // 0x2250
-    UnkCompositionRef_l187644* pop_up;            // 0x2258
-    UnkCompositionRef_l187644* dialog;            // 0x2260
-    u8 pad_0x2268[0x8];
-    UnkCompositionRef_l187644* tutorial;   // 0x2270
-    UnkCompositionRef_l187644* subtitles;  // 0x2278
-};
-static_assert(__builtin_offsetof(UnkManagerCompositions_l187644, subtitles) == 0x2278, "layout");
-
-static inline UnkManagerCompositions_l187644* Compositions() {
-    return reinterpret_cast<UnkManagerCompositions_l187644*>(g_unk_7101d47310);
+static inline UnkGameManagerMembers* Compositions() {
+    return reinterpret_cast<UnkGameManagerMembers*>(g_unk_7101d47310);
 }
 
 static inline UnkGuiDisplayObject* Get(UnkCompositionRef_l187644* ref) {

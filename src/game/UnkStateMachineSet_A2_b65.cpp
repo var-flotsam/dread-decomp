@@ -12,6 +12,7 @@
 #include "game/CChozoWarriorXUltimateGrabAttack.h"
 #include "game/UnkAttack.h"
 #include "game/UnkBehaviorTree.h"
+#include "game/UnkCommanderAI_l42c1f0.h"
 #include "game/UnkGameManager.h"
 #include "base/UnkCountedArray.h"
 #include "game/UnkTU2523.h"
@@ -387,9 +388,10 @@ void fn_7100440f5c(UnkKiGrab_A2_b65* self) {
     UnkKiGrabAiHolder_A2_b65* holder = self->owner->field_0x240;
     if (grabbed) {
         base::reflection::ReflectedObject* component = reinterpret_cast<base::reflection::ReflectedObject*>(holder);
-        char* cast = fn_710009d50c(component->refl_GetDynamicClass(), fn_710044e708()) ? reinterpret_cast<char*>(component)
-                                                                          : nullptr;
-        cast[0x15ed2] = self->field_0x13a;
+        auto* commander = fn_710009d50c(component->refl_GetDynamicClass(), fn_710044e708())
+                              ? reinterpret_cast<UnkCommanderAI_l42c1f0*>(component)
+                              : nullptr;
+        commander->field_0x15ed2 = self->field_0x13a;
         self->owner->field_0x1d0->vf_0x180(true, false);
         return;
     }

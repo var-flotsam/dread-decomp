@@ -10,6 +10,7 @@
 #include "game/CEmmyOverrideDeathPositionDef.h"
 #include "game/CSPBTutoLogicAction.h"
 #include "game/CTriggerLogicAction.h"
+#include "game/UnkSPBTutoLogicAction.h"
 #include "game/UnkTU341.h"
 #include "game/UnkTU811.h"
 #include "types.h"
@@ -48,7 +49,9 @@ struct UnkSPBTutoReg_b54 {
 };
 
 struct UnkSPBTutoInner_b54 {
-    static void Release(char* self) { fn_7100a53508(self + 0xa0); }
+    static void Release(char* self) {
+        fn_7100a53508(reinterpret_cast<char*>(&reinterpret_cast<UnkSPBTutoLogicAction_b52*>(self)->spr));
+    }
 };
 
 struct UnkDtor_fn_7100a5243c;

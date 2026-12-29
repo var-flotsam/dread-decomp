@@ -11,6 +11,7 @@
 #include "game/CEnemyMovement.h"
 #include "game/UnkActor.h"
 #include "game/UnkAnimationComponent.h"
+#include "game/UnkShakernautAI_l6a6eac.h"
 #include "game/UnkTU0.h"
 #include "game/UnkTU2523.h"
 #include "game/UnkTU2577.h"
@@ -29,8 +30,6 @@ struct UnkObjB_b189;
 struct UnkObjMgrB_b189;
 struct UnkRecB_b189;
 struct UnkShakernautAI_b65a4;
-struct UnkShakernautAI_l6a6eac;
-
 extern bool g_unk_7172706401;
 
 void fn_7101101c44(UnkAI_l101c44* self, f32 dt, bool flag);
@@ -138,20 +137,7 @@ struct UnkSubAreaManager_l6aeff0 {
     UnkSubArea_l6aeff0* current;
 };
 
-struct UnkShakernautAI_l6aeff0 {
-    u8 pad_0x0[0x30];
-    UnkActor* owner;  // 0x30
-    u8 pad_0x38[0x121e - 0x38];
-    bool check_pending;  // 0x121e
-    u8 pad_0x121f[0x1468a - 0x121f];
-    bool turned;  // 0x1468a
-    u8 pad_0x1468b[0x148a0 - 0x1468b];
-    bool turn_pending;    // 0x148a0
-    bool turn_requested;  // 0x148a1
-    bool side;            // 0x148a2: which side the spot found is on
-};
-static_assert(__builtin_offsetof(UnkShakernautAI_l6aeff0, turned) == 0x1468a, "layout");
-static_assert(__builtin_offsetof(UnkShakernautAI_l6aeff0, side) == 0x148a2, "layout");
+struct UnkShakernautAI_l6aeff0 : UnkShakernautAI_l6a6eac {};
 
 // The sub-area manager, created on first use.
 static inline UnkSubAreaManager_l6aeff0* SubAreaManager() {

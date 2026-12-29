@@ -8,6 +8,7 @@
 #include "game/CAnimationComponent.h"
 #include "game/CAttackComponent.h"
 #include "game/CShakernautAIComponent.h"
+#include "game/UnkShakernautAI_l6a6eac.h"
 #include "types.h"
 
 using base::global::CStrId;
@@ -19,45 +20,20 @@ extern const CStrId g_unk_7172706460 __attribute__((visibility("hidden")));
 extern const CStrId g_unk_7172706468 __attribute__((visibility("hidden")));
 extern const CStrId g_unk_7172706470 __attribute__((visibility("hidden")));
 
-struct UnkVec2_sh {
-    f32 x;
-    f32 y;
-};
+struct UnkShakernautAIComponent_sha : UnkShakernautAI_l6a6eac {};
 
-struct UnkAIComponent_sha {
-    u8 pad_0x0[0x14810];
-    UnkVec2_sh facing;  // 0x14810
-};
-
-struct UnkOwner_sha {
-    u8 pad_0x0[0x220];
-    void* anim;  // 0x220
-    u8 pad_0x228[0x18];
-    ReflectedObject* ai;  // 0x240
-    u8 pad_0x248[0x30];
-    void* attack;  // 0x278
-};
-
-struct UnkShakernautAIComponent_sha {
-    u8 pad_0x0[0x30];
-    UnkOwner_sha* owner;  // 0x30
-    u8 pad_0x38[0x14854];
-    bool facing_back;  // 0x1488c
-    bool alt;  // 0x1488d
-};
-
-static inline f32 Dot(const UnkVec2_sh& a, f32 x, f32 y) { return a.x * x + a.y * y; }
+static inline f32 Dot(const base::math::CVector2D& a, f32 x, f32 y) { return a.x * x + a.y * y; }
 
 CStrId CShakernautAIComponent_SelectIdByFacingAndRecordFlags(UnkShakernautAIComponent_sha* self) {
-    if (!fn_7101136308(self->owner->attack))
+    if (!fn_7101136308(self->owner->field_0x278))
         return base::global::CStrId::Empty();
-    ReflectedObject* ai = self->owner->ai;
+    ReflectedObject* ai = static_cast<ReflectedObject*>(self->owner->field_0x240);
     const CClass* cls = ai->refl_GetDynamicClass();
     fn_71006ad0a4();
-    UnkAIComponent_sha* comp =
-        fn_710009d50c(cls, &g_unk_7172706520) ? reinterpret_cast<UnkAIComponent_sha*>(ai) : nullptr;
+    UnkShakernautAI_l6a6eac* comp =
+        fn_710009d50c(cls, &g_unk_7172706520) ? reinterpret_cast<UnkShakernautAI_l6a6eac*>(ai) : nullptr;
     f32 facing = Dot(comp->facing, 1.0f, 0.0f);
-    CStrId current(*fn_7101177ae8(static_cast<UnkAnimationComponent*>(self->owner->anim), 0xf4061ff25a2163d6));
+    CStrId current(*fn_7101177ae8(static_cast<UnkAnimationComponent*>(self->owner->field_0x220), 0xf4061ff25a2163d6));
     u64 key = current.data->Key();
     if (facing > 0.0f) {
         self->facing_back = false;

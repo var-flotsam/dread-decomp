@@ -8,6 +8,7 @@
 #include "base/snd/SoundHandle.h"
 #include "base/snd/SoundSlot.h"
 #include "game/CFXComponent.h"
+#include "game/UnkAutsniperAI_l3d5c7c.h"
 #include "game/UnkTU101.h"
 #include "game/UnkTU284.h"
 #include "game/UnkTU285.h"
@@ -30,11 +31,6 @@ struct UnkSniperPart_l3d6348 {
     u8 kind;
     u8 pad_0xc[0x1c];
     UnkXformNode node;  // 0x28
-};
-
-struct UnkSniperAI_l3d6348 {
-    u8 pad_0x0[0x27248];
-    bool charged;
 };
 
 struct UnkSniperOwner_l3d6348 {
@@ -133,10 +129,10 @@ void fn_71003d6348(UnkSniperShootAttack_l3d6348* self, f32 dt) {
         if (self->state != 2) {
             self->state = 2;
             ReflectedObject* ai = self->owner->ai;
-            UnkSniperAI_l3d6348* found = fn_710009d50c(ai->refl_GetDynamicClass(), fn_71003da2e0())
-                                             ? reinterpret_cast<UnkSniperAI_l3d6348*>(ai)
+            UnkAutsniperAI_l3d5c7c* found = fn_710009d50c(ai->refl_GetDynamicClass(), fn_71003da2e0())
+                                             ? static_cast<UnkAutsniperAI_l3d5c7c*>(ai)
                                              : nullptr;
-            found->charged = true;
+            found->field_0x27248 = true;
         }
     }
 }

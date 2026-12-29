@@ -6,9 +6,9 @@
 // at +0x136.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkTU248.h"
+#include "game/UnkXformHolder_0x84.h"
 #include "game/UnkXformNode.h"
 
-struct UnkXformHolder_0x84;
 void SetXformHolderAngleIfEnabled(UnkXformHolder_0x84* self, const base::math::Vector3* v);
 
 struct UnkLinkedXformNode;
@@ -41,7 +41,7 @@ void fn_7100208a64(UnkLinkedXformNode* self, bool on) {
         }
         fn_71001bc69c(self->Target());
     }
-    reinterpret_cast<bool*>(self->target_0x108)[0x70] = follow;
+    self->Target()->field_0x70 = follow;
     if (self->field_0xf5 != linked) {
         self->field_0xf5 = linked;
         self->unlinked_0x136 = !linked;

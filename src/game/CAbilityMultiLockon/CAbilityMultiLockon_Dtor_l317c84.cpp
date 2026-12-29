@@ -10,6 +10,7 @@
 #include "game/CAbility.h"
 #include "game/CAbilityMultiLockon.h"
 #include "game/CGameObject.h"
+#include "game/UnkLockonMark.h"
 #include "game/UnkRenderManager.h"
 #include "game_s2/WeakHandle.h"
 #include "types.h"
@@ -79,12 +80,6 @@ struct UnkRefPair_l317c84 {
     }
 };
 
-// A mark on screen: its fade time and the mark object (drawn through its item at +8).
-struct UnkLockonEntry_l317c84 {
-    f32 time;
-    u8* mark;
-};
-
 struct UnkMultiLockon_l317c84 {
     void** vtable;
     u64 field_0x8;
@@ -103,7 +98,7 @@ struct UnkMultiLockon_l317c84 {
     u8 pad_0x600[0xc];
     u32 pair_count;                       // 0x60c
     UnkRefPair_l317c84 pairs[5];          // 0x610
-    CRntVector<UnkLockonEntry_l317c84> marks;  // 0x700
+    CRntVector<UnkLockonEntry_ovb0092> marks;  // 0x700
 
     // CAbility's part of the destructor.
     void DestroyAbility() {
@@ -125,10 +120,10 @@ void fn_7100318130(UnkMultiLockon_l317c84* self);
 void fn_7100317c84(UnkMultiLockon_l317c84* self) {
     self->vtable = &g_unk_7101a22db8[2];
     fn_7100318130(self);
-    UnkLockonEntry_l317c84* e = self->marks.data;
-    for (UnkLockonEntry_l317c84* end = e + self->marks.count; e != end; ++e) {
+    UnkLockonEntry_ovb0092* e = self->marks.data;
+    for (UnkLockonEntry_ovb0092* end = e + self->marks.count; e != end; ++e) {
         if (e->mark)
-            fn_71002199d8(g_unk_7101d47300, reinterpret_cast<UnkItemBase_71011a91c4*>(e->mark + 8), 0);
+            fn_71002199d8(g_unk_7101d47300, reinterpret_cast<UnkItemBase_71011a91c4*>(e->mark->item), 0);
     }
     self->marks.Clear();
     self->marks.Free();

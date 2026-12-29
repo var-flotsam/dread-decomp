@@ -18,6 +18,7 @@
 #include "game/UnkGameBlackboard.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkGuiDisplayObject.h"
+#include "game/UnkGameManagerMembers.h"
 #include "game/UnkItemProperties.h"
 #include "game/UnkTU2553.h"
 #include "game/UnkTU2747.h"
@@ -261,11 +262,6 @@ struct UnkHudPlayer_l1e3ff0 {
     UnkLife_l1e3ff0* life;  // 0x1c0
 };
 
-struct UnkHudGame_l1e3ff0 {
-    u8 pad_0x0[0x1ba8];
-    u8 item_listeners[8];  // 0x1ba8
-};
-
 // A callback bound to the HUD, registered in a set of the player's life while `set` is not null.
 struct UnkLifeListener_l1e3ff0 {
     void* set;
@@ -290,12 +286,12 @@ struct UnkItemListener_l1e3ff0 {
     void* object;
     void (*function)();
 
-    void Listen(UnkHudGame_l1e3ff0* game) {
+    void Listen(UnkGameManagerMembers* game) {
         if (set) {
             fn_7100840f50(set, &set);
             set = nullptr;
         }
-        set = game->item_listeners;
+        set = game->dispatcher;
         fn_7100841270(set, &set);
     }
 };
@@ -334,8 +330,8 @@ static inline void SetColor(UnkGuiDisplayObject* object, const UnkColor_l1e3ff0&
     fn_71011ce488(object, reinterpret_cast<const unk_gui::UnkColor*>(&color));
 }
 
-static inline UnkHudGame_l1e3ff0* Game() {
-    return reinterpret_cast<UnkHudGame_l1e3ff0*>(g_unk_7101d47310);
+static inline UnkGameManagerMembers* Game() {
+    return reinterpret_cast<UnkGameManagerMembers*>(g_unk_7101d47310);
 }
 
 // Resets the HUD: every child turns white over a quarter second, and with a player the life and ammo listeners

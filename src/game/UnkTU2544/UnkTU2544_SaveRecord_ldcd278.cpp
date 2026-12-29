@@ -11,6 +11,7 @@
 #include "game/CBlackboard.h"
 #include "game/UnkGameBlackboard.h"
 #include "game/UnkItemProperties.h"
+#include "game/UnkRushLevelTime.h"
 #include "game/UnkTU0.h"
 #include "game/UnkTU2544.h"
 #include "game/UnkTU2768.h"
@@ -58,17 +59,11 @@ struct UnkRushRecord_dcd278 {
     u8 pad_0xa4[4];
 };
 
-struct UnkRushLevelTime_dcd278 {
-    f32 time;
-    f32 field_0x4;
-    f32 field_0x8;
-};
-
 struct UnkRushSurvival_dcd278 {
     u8 pad_0x0[0xb9];
     bool dread_rush;  // 0xb9
     u8 pad_0xba[0x998 - 0xba];
-    UnkRushLevelTime_dcd278 levels[13];  // 0x998
+    UnkRushLevelTime levels[13];  // 0x998
     u8 pad_0xa34[4];
     f64 time;                            // 0xa38
     u8 pad_0xa40[0xa68 - 0xa40];
@@ -153,12 +148,6 @@ struct UnkRushRecord_dcca90 {
 };
 static_assert(sizeof(UnkRushRecord_dcca90) == 0xa8, "layout");
 
-struct UnkRushLevelTime_dcca90 {
-    f32 time;
-    f32 field_0x4;
-    f32 field_0x8;
-};
-
 struct UnkRush_dcca90 {
     u8 pad_0x0[0xb9];
     bool dread_rush;  // 0xb9
@@ -166,7 +155,7 @@ struct UnkRush_dcca90 {
     u8 pad_0xbb[0x100 - 0xbb];
     s32 level;  // 0x100
     u8 pad_0x104[0x998 - 0x104];
-    UnkRushLevelTime_dcca90 levels[13];  // 0x998
+    UnkRushLevelTime levels[13];  // 0x998
     u8 pad_0xa34[0xa68 - 0xa34];
     UnkRushRecord_dcca90 boss_rush_record;   // 0xa68
     UnkRushRecord_dcca90 dread_rush_record;  // 0xb10
@@ -195,7 +184,7 @@ static inline void StoreRushRecord(CBlackboard* data, UnkPropertyEx<>& item, Unk
 void fn_7100dcca90(UnkRush_dcca90* self) {
     UnkRushRecord_dcca90* record = self->dread_rush ? &self->dread_rush_record : &self->boss_rush_record;
     s32 level = self->level;
-    UnkRushLevelTime_dcca90* current = &self->levels[level];
+    UnkRushLevelTime* current = &self->levels[level];
     if (self->survival) {
         f32* best = record->best_level_times.Find(level);
         if (best == record->best_level_times.End()) {

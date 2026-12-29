@@ -7,6 +7,7 @@
 #include "base/reflection/UnkReflCast.h"
 #include "game/CAnimationComponent.h"
 #include "game/CChozoWarriorXAIComponent.h"
+#include "game/UnkChozoXAbility_l48e3e4.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkShakernautId.h"
 #include "game/UnkTU1102.h"
@@ -24,11 +25,6 @@ void fn_7100498ff0(UnkChozoWarriorAI_l498ff0*);
 
 void fn_71000312c4(void* list, const void* key_ptr);
 
-struct UnkChozoXAbility_l48e5b4 {
-    u8 pad_0x0[0x5a8];
-    u8 keys[1];  // 0x5a8
-};
-
 struct UnkChozoXOwner_l48e5b4 {
     u8 pad_0x0[0x220];
     UnkShakernautCtrl_b53* ctrl;  // 0x220
@@ -42,7 +38,7 @@ inline void SetParasiteState(UnkXParasiteAI* parasite, s32 state, f32 time) {
 void fn_710048e5b4(UnkChozoWarriorAI_l498ff0* self) {
     fn_7100498ff0(self);
     UnkAbility* ability = fn_7100df5928(reinterpret_cast<UnkPlayer*>(g_unk_7101d47310));
-    fn_71000312c4(reinterpret_cast<UnkChozoXAbility_l48e5b4*>(ability)->keys, g_unk_71726cfa68);
+    fn_71000312c4(&reinterpret_cast<UnkChozoXAbility_l48e3e4*>(ability)->keys, g_unk_71726cfa68);
     if (UnkChozoXOwner_l48e5b4* owner = reinterpret_cast<UnkChozoXOwner_l48e5b4*>(fn_7100defcd4(g_unk_7101d47310))) {
         if (UnkShakernautCtrl_b53* ctrl = owner->ctrl) {
             // A 4-byte bit set in the original (UnkShakernautId_b53 reads only its first word).

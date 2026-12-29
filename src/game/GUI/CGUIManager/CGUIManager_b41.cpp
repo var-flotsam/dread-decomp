@@ -39,10 +39,15 @@ struct UnkNode_b41a3 {
     UnkNode_b41a3* next;
 };
 
+struct UnkHandleList_b41a3 {
+    u8 pad_0x0[0x40];
+    UnkNode_b41a3* field_0x40;
+};
+
 }  // namespace
 
 UnkReflValue fn_71011bb728(void*, char* obj, UnkReflValue* const* args) {
-    char* target = static_cast<char*>(reinterpret_cast<const UnkReflTypedPtr*>(obj)->ptr);
+    auto* target = static_cast<UnkHandleList_b41a3*>(reinterpret_cast<const UnkReflTypedPtr*>(obj)->ptr);
     UnkReflValue* a = args[0];
     const u64* id;
     if (!a->type)
@@ -51,7 +56,7 @@ UnkReflValue fn_71011bb728(void*, char* obj, UnkReflValue* const* args) {
         id = static_cast<const u64*>(a->data);
     else
         id = reinterpret_cast<const u64*>(a);
-    for (UnkNode_b41a3* n = *reinterpret_cast<UnkNode_b41a3**>(target + 0x40); n; n = n->next) {
+    for (UnkNode_b41a3* n = target->field_0x40; n; n = n->next) {
         if (n->key == *id) {
             if (UnkHandleEntry_b41a3* e = n->value) {
                 if (e->handle) {

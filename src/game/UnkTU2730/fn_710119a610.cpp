@@ -3,6 +3,7 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
+#include "base/UnkTunableLine.h"
 #include "base/global/CRntString.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
@@ -16,27 +17,6 @@ using base::global::CRntString;
 using base::global::CStrId;
 using base::global::StringPoolEntry;
 
-
-// A string with 0x100 bytes of inline storage (0x148 bytes).
-struct UnkInlineString_l19a610 {
-    u8 str[0x30];
-    char* storage_vtable;  // +0x30
-    u8 buffer[0x100];
-    u64 field_0x138;
-    u32 field_0x140;
-
-    CRntString* Str() { return reinterpret_cast<CRntString*>(str); }
-    UnkInlineString_l19a610() {
-        CRntString_InitWithAllocator(Str(), reinterpret_cast<base::IAllocator*>(&storage_vtable));
-        storage_vtable = reinterpret_cast<char*>(g_inline_string_256_allocator_vtable + 2);
-        field_0x138 = 0;
-        field_0x140 = 0;
-    }
-    ~UnkInlineString_l19a610() {
-        CRntString_Clear(Str());
-        CRntString_Destroy(Str());
-    }
-};
 
 // A string id built from a string's text.
 struct UnkNameId_l19a610 {
@@ -109,7 +89,7 @@ static_assert(__builtin_offsetof(UnkNamedSubIds_l19a610, sub_ids) == 0xd0, "layo
 // NON_MATCHING(minor): the same instructions in another order or with other registers; proved equivalent by tools/equiv_test.py.
 const UnkSubId_7100fc4b34& fn_710119a610(UnkQualifiedName* self, const void* path) {
     UnkNamedSubIds_l19a610* owner = reinterpret_cast<UnkNamedSubIds_l19a610*>(self);
-    UnkInlineString_l19a610 str;
+    UnkTunableLine str;
     CRntString_Append(str.Str(), static_cast<const CRntString*>(path));
     UnkSubIdMap_l19a610& map = owner->sub_ids;
     UnkSubIdNode_l19a610* node = map.Find(*str.Str());

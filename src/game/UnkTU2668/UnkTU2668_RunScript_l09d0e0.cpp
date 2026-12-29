@@ -91,7 +91,7 @@ static inline void PushScratch() {
     g_unk_7172a025a0.count = top + 1;
 }
 
-// A string with inline storage, its CRntString first (src/base/UnkLuaDoString_b50.cpp).
+// A string with inline storage, its CRntString first (include/base/UnkTunableLine.h).
 struct UnkInlineString_710109d390;
 
 // Runs the script file named by `str`; true when it loaded. With `create`, the global table `arg` names

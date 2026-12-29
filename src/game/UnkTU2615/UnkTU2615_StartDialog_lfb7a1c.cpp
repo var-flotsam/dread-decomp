@@ -15,6 +15,7 @@
 #include "game/UnkApCallback_la6faf0.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkGuiFocusUser318.h"
+#include "game/UnkGameManagerMembers.h"
 #include "game/UnkMissionLogTarget_ovb0079.h"
 #include "game/UnkTU2553.h"
 #include "game/UnkTU2564.h"
@@ -59,18 +60,6 @@ struct UnkDialog_lfb7a1c {
 };
 static_assert(__builtin_offsetof(UnkDialog_lfb7a1c, queue) == 0x60, "layout");
 
-struct UnkDialogHolder_lfb7a1c {
-    u8 pad_0x0[0x10];
-    UnkMissionLogTarget_ovb0079* target;
-};
-
-// The game manager's message callbacks and dialog target.
-struct UnkDialogManager_lfb7a1c {
-    u8 pad_0x0[0x2128];
-    u8 callbacks[0x138];              // 0x2128
-    UnkDialogHolder_lfb7a1c* holder;  // 0x2260
-};
-
 // A message of the mission log (UnkMlogMessage_b42a1); kind 1 collects the texts of a dialog.
 struct UnkMissionLogEntry_lfb7a1c {
     u32 kind;
@@ -92,13 +81,13 @@ struct UnkMissionLogMessage_lfb7a1c {
     UnkMissionLogEntry_lfb7a1c& Entry() { return reinterpret_cast<UnkMissionLogEntry_lfb7a1c&>(storage); }
 };
 
-static inline UnkDialogManager_lfb7a1c* DialogManager() {
-    return reinterpret_cast<UnkDialogManager_lfb7a1c*>(g_unk_7101d47310);
+static inline UnkGameManagerMembers* DialogManager() {
+    return reinterpret_cast<UnkGameManagerMembers*>(g_unk_7101d47310);
 }
 
 static inline UnkMissionLogTarget_ovb0079* DialogTarget() {
-    UnkDialogHolder_lfb7a1c* holder = DialogManager()->holder;
-    return holder ? holder->target : nullptr;
+    UnkCompositionRef_l187644* holder = DialogManager()->dialog;
+    return holder ? reinterpret_cast<UnkMissionLogTarget_ovb0079*>(holder->target) : nullptr;
 }
 
 static inline UnkMissionLogFind_ovb0079* MissionLog() {

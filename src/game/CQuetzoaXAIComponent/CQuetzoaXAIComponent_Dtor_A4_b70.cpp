@@ -8,6 +8,7 @@
 #include "game/CAbilityGhostAura.h"
 #include "game/CAttack.h"
 #include "game/CQuetzoaXAIComponent.h"
+#include "game/UnkQuetzoaXAI_ovb0134.h"
 #include "game/UnkTU341.h"
 #include "game_s2/WeakHandle.h"
 #include "reflected/CQuetzoaXAIComponent.h"
@@ -58,7 +59,8 @@ struct UnkQuetzoaXList_A4_b70 {
 
 struct UnkQuetzoaXMember_A4_b70 {
     static void Release(char* self) {
-        base::refl_Dtor<UnkQuetzoaXPart_A4_b70, UnkQuetzoaXLink_A4_b70<0x40>>(self + 0x14b28);
+        base::refl_Dtor<UnkQuetzoaXPart_A4_b70, UnkQuetzoaXLink_A4_b70<0x40>>(
+            reinterpret_cast<char*>(reinterpret_cast<UnkQuetzoaXAI_ovb0134*>(self)->field_0x14b28));
     }
 };
 
