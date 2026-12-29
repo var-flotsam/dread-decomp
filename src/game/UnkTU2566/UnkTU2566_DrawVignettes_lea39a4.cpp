@@ -15,6 +15,7 @@
 #include "game/UnkGameBlackboard.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkItemProperties.h"
+#include "game/UnkSectionValues.h"
 #include "game/UnkTU2553.h"
 #include "game/UnkTU2566.h"
 #include "game/UnkMinimapStatics.h"
@@ -113,19 +114,6 @@ struct UnkVignetteFlagIter_lea39a4 {
     }
 };
 
-struct UnkSectionValues_lea39a4 {
-    base::reflection::UnkReflValue* values;
-    u64* ids;
-    u32 count;
-
-    base::reflection::UnkReflValue* Find(const u64& id) {
-        for (u64 i = 0; i < count; ++i)
-            if (ids[i] == id)
-                return &values[i];
-        return &values[count];
-    }
-};
-
 struct UnkGeoColor_lea39a4 {
     f32 r, g, b, a;
 };
@@ -151,7 +139,7 @@ void fn_7100ea39a4(UnkMinimapOwner_lea39a4* self, CBlackboard* blackboard, CBlac
     found.Clear();
     if (section) {
         const CGameBBPropID& qid = VignettesQualifiedId();
-        UnkSectionValues_lea39a4* values = reinterpret_cast<UnkSectionValues_lea39a4*>(&section->data.properties);
+        UnkSectionValues* values = reinterpret_cast<UnkSectionValues*>(&section->data.properties);
         base::reflection::UnkReflValue* v = values->Find(*reinterpret_cast<const u64*>(&qid.id));
         if (v != &values->values[values->count] && v->type) {
             void* p = v->by_reference == 1 || v->type->m_size > 8 ? v->data : v;

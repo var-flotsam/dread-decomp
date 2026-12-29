@@ -10,6 +10,7 @@
 #include "base/reflection/UnkReflCast.h"
 #include "game/CDizzeanSwarmControllerComponent.h"
 #include "game/StartColorFadeFromToOverTime.h"
+#include "game/UnkRedenkiBillboard.h"
 #include "game/UnkTU1159.h"
 #include "game/UnkTU2560.h"
 #include "types.h"
@@ -17,20 +18,9 @@
 
 using base::reflection::CClass;
 
-struct UnkRedenkiKeyHolder_b55 {
-    u8 pad_0x0[0x30];
-    u64 field_0x30;
-};
-
-struct UnkRedenkiBillboard_b55 {
-    void** vtable;
-    u8 pad_0x8[0xc8];
-    UnkRedenkiKeyHolder_b55* field_0xd0;
-};
-
 struct UnkRedenkiChain2_b55 {
     u8 pad_0x0[0x10];
-    UnkRedenkiBillboard_b55* field_0x10;
+    UnkRedenkiBillboard* field_0x10;
 };
 
 struct UnkRedenkiChain1_b55 {
@@ -49,9 +39,9 @@ extern char g_unk_710164a430[];
 
 void fn_7100655280(UnkRedenkiController_b55* self, UnkTarget* target) {
     target->field_0x180 = 0;
-    UnkRedenkiBillboard_b55* obj = self->field_0xe8->field_0x10->field_0x10;
-    UnkRedenkiBillboard_b55* billboard =
-        obj && fn_710009d50c(reinterpret_cast<const CClass* (*)(UnkRedenkiBillboard_b55*)>(obj->vtable[0])(obj),
+    UnkRedenkiBillboard* obj = self->field_0xe8->field_0x10->field_0x10;
+    UnkRedenkiBillboard* billboard =
+        obj && fn_710009d50c(reinterpret_cast<const CClass* (*)(UnkRedenkiBillboard*)>(obj->vtable[0])(obj),
                              fn_710072be34())
             ? obj
             : nullptr;

@@ -23,10 +23,12 @@
 #include "game/CScenario.h"
 #include "game/UnkComponent.h"
 #include "game/CBlackboard.h"
+#include "game/UnkEntityPositionWords.h"
 #include "game/UnkGameBlackboard.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkItemProperties.h"
 #include "game/CLogicShapeComponent.h"  // g_unk_7172735f58: the hints' value type
+#include "game/UnkSectionValues.h"
 #include "game/UnkTU2553.h"
 #include "game/navmesh/SNavMeshPath.h"
 #include "types.h"
@@ -134,19 +136,10 @@ struct UnkHintWords_ovb0093 {
     u32 x, y, z;
 };
 
-struct UnkHintPosition_ovb0093 {
-    u8 pad_0x0[0x44];
-    u32 x;  // 0x44
-    u8 pad_0x48[0xc];
-    u32 y;  // 0x54
-    u8 pad_0x58[0xc];
-    u32 z;  // 0x64
-};
-
 // A pickable item as the hint refresh sees it.
 struct UnkHintItem_ovb0093 : base::reflection::ReflectedObject {
     u8 pad_0x8[0x10];
-    UnkHintPosition_ovb0093* actor;  // 0x18
+    UnkEntityPositionWords* actor;  // 0x18
     u8 pad_0x20[0x10b];
     bool field_0x12b;
     u8 pad_0x12c[0x124];
@@ -230,7 +223,7 @@ void fn_7100751eb8(UnkBreakableHint_ovb0093* self) {
 }
 
 // Whether the actor's translation (copied word by word), on the 2D plane, lies in the area.
-static inline bool InArea(UnkHintArea_ovb0093* area, const UnkHintPosition_ovb0093* actor) {
+static inline bool InArea(UnkHintArea_ovb0093* area, const UnkEntityPositionWords* actor) {
     UnkHintWords_ovb0093 position;
     position.x = actor->x;
     position.y = actor->y;
@@ -288,7 +281,7 @@ struct UnkHintPlayerSub_ovb0093 {
     UnkHintPlayerState_ovb0093* state;  // 0x2d08
 };
 
-struct UnkHintPlayer_ovb0093 : UnkHintPosition_ovb0093 {
+struct UnkHintPlayer_ovb0093 : UnkEntityPositionWords {
     u8 pad_0x68[0x190];
     void* field_0x1f8;
     u8 pad_0x200[0x8];
@@ -296,7 +289,7 @@ struct UnkHintPlayer_ovb0093 : UnkHintPosition_ovb0093 {
 };
 
 // As InArea, for the player (the point is declared first, so it is above the position on the stack).
-static inline bool InAreaPlayer(UnkHintArea_ovb0093* area, const UnkHintPosition_ovb0093* actor) {
+static inline bool InAreaPlayer(UnkHintArea_ovb0093* area, const UnkEntityPositionWords* actor) {
     base::math::CVector2D point;
     UnkHintWords_ovb0093 position;
     position.x = actor->x;
@@ -357,19 +350,6 @@ struct UnkHintFlags_ovb0093 {
     }
 };
 
-struct UnkHintSectionValues_ovb0093 {
-    base::reflection::UnkReflValue* values;
-    u64* ids;
-    u32 count;
-
-    base::reflection::UnkReflValue* Find(const u64& id) {
-        for (u64 i = 0; i < count; ++i)
-            if (ids[i] == id)
-                return &values[i];
-        return &values[count];
-    }
-};
-
 static inline const CGameBBPropID& HintsQualifiedId() {
     CGameBBPropID& qid = ItemQualifiedId(g_unk_7172711390);
     if (qid.id.data == &g_string_pool->empty)
@@ -383,7 +363,7 @@ void fn_7100751ffc(UnkBreakableHint_ovb0093* self, CBlackboard* blackboard) {
     self->entered = false;
     const CGameBBPropID& qid = HintsQualifiedId();
     if (CBlackboard::CSection* section = fn_7101047270(blackboard, section_id)) {
-        UnkHintSectionValues_ovb0093* values = reinterpret_cast<UnkHintSectionValues_ovb0093*>(&section->data.properties);
+        UnkSectionValues* values = reinterpret_cast<UnkSectionValues*>(&section->data.properties);
         base::reflection::UnkReflValue* v = values->Find(*reinterpret_cast<const u64*>(&qid.id));
         if (v != &values->values[values->count] && v->type) {
             void* p = v->by_reference == 1 || v->type->m_size > 8 ? v->data : v;

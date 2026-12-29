@@ -8,25 +8,15 @@
 #include "base/reflection/UnkReflCast.h"
 #include "game/CDizzeanSwarmControllerComponent.h"
 #include "game/CSwarmControllerComponent.h"
+#include "game/UnkRedenkiBillboard.h"
 #include "game/UnkTU2560.h"
 #include "types.h"
 
 using base::reflection::CClass;
 
-struct UnkRedenkiKeyHolder_A4_b71 {
-    u8 pad_0x0[0x30];
-    u64 field_0x30;
-};
-
-struct UnkRedenkiBillboard_A4_b71 {
-    void** vtable;
-    u8 pad_0x8[0xc8];
-    UnkRedenkiKeyHolder_A4_b71* field_0xd0;
-};
-
 struct UnkRedenkiChain2_A4_b71 {
     u8 pad_0x0[0x10];
-    UnkRedenkiBillboard_A4_b71* field_0x10;
+    UnkRedenkiBillboard* field_0x10;
 };
 
 struct UnkRedenkiChain1_A4_b71 {
@@ -43,15 +33,13 @@ extern char g_unk_710164a420[];
 
 void fn_7100656bd0(UnkRedenkiController_A4_b71* self) {
     UnkRedenkiChain1_A4_b71* c1 = self->field_0xe8;
-    UnkRedenkiBillboard_A4_b71* billboard = nullptr;
+    UnkRedenkiBillboard* billboard = nullptr;
     if (c1 && c1->field_0x10) {
-        UnkRedenkiBillboard_A4_b71* obj = c1->field_0x10->field_0x10;
-        billboard =
-            obj && fn_710009d50c(
-                       reinterpret_cast<const CClass* (*)(UnkRedenkiBillboard_A4_b71*)>(obj->vtable[0])(obj),
-                       fn_710072be34())
-                ? obj
-                : nullptr;
+        UnkRedenkiBillboard* obj = c1->field_0x10->field_0x10;
+        billboard = obj && fn_710009d50c(reinterpret_cast<const CClass* (*)(UnkRedenkiBillboard*)>(obj->vtable[0])(obj),
+                                         fn_710072be34())
+                        ? obj
+                        : nullptr;
     }
     void* manager = g_unk_71726da048;
     if (!manager) {
