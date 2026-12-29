@@ -211,6 +211,7 @@ address,digest,verdict,rules,detail,proof,crosscheck
 0x71002c1630,a3:93a8c968d5587f02661f1ab0da1bd746,tested,13,tested (renaming not proved: +0x58 fadd: reads v0 where ours reads v8; which does not hold its value) (symboli,,
 0x71002d2aa0,a3:e008cbaa7a65f9919e7aff9a9125a63b,behaves,13,8 of 8 mutants rejected; similarity 20.6%; calls; mutants 29 made; 8 tried; 8 rejected; 0 unjudged; 0 same cod,,
 0x71002d57ac,a3:11731ec6a5002347eaff68873d64710d,behaves,13,8 of 8 mutants rejected; similarity 16.7%; control; mutants 13 made; 8 tried; 8 rejected; 0 unjudged; 0 same c,,
+0x71002e681c,a3:9aa7d2c81b0782c14405394132359373,proved,14,walk: the same instructions under a consistent register renaming (tools/dread/renaming.py); emulator test: pas,walk,pass
 0x71002fa8b8,a3:a6594936173a6e0c14b40688958f0688,behaves,13,8 of 8 mutants rejected; similarity 41.4%; operations; mutants 39 made; 8 tried; 8 rejected; 0 unjudged; 0 sam,,
 0x71002fc970,a3:41638aa55cdd72f9099d8a1e80755f97,behaves,13,8 of 8 mutants rejected; similarity 0.0%; operations; mutants 10 made; 8 tried; 8 rejected; 0 unjudged; 0 same,,
 0x71003000cc,a3:88a43255b8d8717472b18ef590b2c7e9,proved,14,symbolic: every effect in an equivalent order and every value the same (tools/dread/symbolic.py); emulator tes,symbolic,inconclusive

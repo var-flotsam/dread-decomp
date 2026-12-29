@@ -5475,7 +5475,7 @@ address,size,name,name_source,subsystem,status
 0x71002e6718,36,fn_71002e6718,unknown,animation?,O
 0x71002e673c,88,fn_71002e673c,unknown,animation?,O
 0x71002e6794,136,CLookAtPosControl_SetTargetPos,inferred,animation?,O
-0x71002e681c,916,fn_71002e681c,unknown,animation?,U
+0x71002e681c,916,fn_71002e681c,unknown,animation?,m
 0x71002e6bb0,48,fn_71002e6bb0,unknown,animation?,O
 0x71002e6be0,28,animtree::CLookAtPosControl::refl_GetDynamicClass,reflection,animation,O
 0x71002e6bfc,8,animtree::CLookAtPosControl::refl_Equals,reflection,animation,O
