@@ -62,7 +62,7 @@ struct UnkInfesterOwner_l5c6b28 {
     f32 radius;  // 0x37c
 };
 
-bool fn_71005cc54c(UnkInfesterAI_l5c6b28* ai, u32 side, UnkShotLimits_l5c6b28 limits, f32 reach);
+bool fn_71005cc54c(UnkInfesterAI_l5c6b28* ai, bool forward, UnkShotLimits_l5c6b28 limits, f32 reach);
 bool fn_71005cbc14(UnkInfesterAI_l5c6b28* ai);
 bool fn_71005cbc64(UnkInfesterAI_l5c6b28* ai);
 struct UnkInfesterShootAttack_l5c6da0;  // the same attack, as its muzzle probe lays it out
@@ -112,7 +112,7 @@ bool fn_71005c6b28(CAttack* self, void* arg, u32 mode) {
     f32 reach = Owner(self)->radius + 100.0f;
     u32 side;
     fn_71005cc96c(reinterpret_cast<UnkInfesterSelf_l5cc96c*>(ai), &side);
-    bool found = fn_71005cc54c(ai, static_cast<u8>(side), limits, reach);
+    bool found = fn_71005cc54c(ai, reinterpret_cast<const bool&>(side), limits, reach);
     bool canShoot = found && inReach;
     if (canShoot && shot.ready) {
         if (shot.state->mode == 0) {

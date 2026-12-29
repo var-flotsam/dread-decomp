@@ -8,7 +8,6 @@
 // - fn_710050c490 runs the struggle effects (fn_710050f26c) while +0x6b8 is positive, else switches
 //   both effects off.
 // - fn_710050af84 starts the grab effect for the kinds that have one.
-// - fn_710050a8f8 is the animation id of each grab kind.
 // - fn_710050bd10 returns the grab answer and the 2D direction blended from the target's direction
 //   and the owner's facing.
 // - fn_710050a1b0 places both effects at a point of the screen, facing the camera.
@@ -322,51 +321,6 @@ void fn_710050af84(UnkGrabKindAttack_ovb0014* self) {
         fn_710050afd0(reinterpret_cast<UnkGrabFx4_b61*>(self), &g_unk_71726de5a0);
         break;
     }
-}
-
-using base::global::CStrId;
-using base::global::StrIdBase;
-
-// An animation id of the table below: copied like CStrId, released in two steps.
-struct UnkGrabAnimId_ovb0014 : StrIdBase {
-    UnkGrabAnimId_ovb0014(const char* str) : StrIdBase(str, true) {}
-    UnkGrabAnimId_ovb0014(const StrIdBase& other) : StrIdBase(other) {
-        if (&g_string_pool->empty != data)
-            ++data->ref_count;
-    }
-    ~UnkGrabAnimId_ovb0014() {
-        if (StringPool* pool = g_string_pool) {
-            if (data && data != &pool->empty) {
-                --data->ref_count;
-                if (data->ref_count == 0) {
-                    StringPool_Release(pool, data);
-                    pool = g_string_pool;
-                }
-            }
-            data = &pool->empty;
-        }
-    }
-};
-
-// The animation of each grab kind (the first two have none).
-UnkStrId_71005077f8 CEmmyGrabSamusAttack_GetAnimIdOfGrabKind(u32 kind) {
-    UnkGrabAnimId_ovb0014 ids[] = {
-        base::global::CStrId::Empty(),
-        base::global::CStrId::Empty(),
-        "impactemmy",
-        "grabemmysamusnobarrierfar2",
-        "grabemmysamusprep1",
-        "grabemmysamusqte1",
-        "grabemmysamusqte1earlyfail",
-        "grabemmysamusqte1win",
-        "grabemmysamusqte1notime",
-        "grabemmysamusprep2",
-        "grabemmysamusqte2",
-        "grabemmysamusqte2earlyfail",
-        "grabemmysamusqte2fail",
-        "grabemmysamusqte2win",
-    };
-    return ids[kind];
 }
 
 using base::math::CVector2D;

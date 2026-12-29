@@ -42,14 +42,19 @@ static UnkRefRegistry& GetRegistry_de8f78() {
 // executable's own copy, and the manager would find no ids (fn_7100de9540 then indexed an empty table).
 extern "C" int __cxa_guard_acquire(u64* guard);
 extern "C" void __cxa_guard_release(u64* guard);
-extern UnkRefRegistry g_unk_71727bf4d8 __attribute__((visibility("hidden")));
-extern u64 g_unk_71727bee30 __attribute__((visibility("hidden")));
+// The registry in the unit's block, and its guard.
+struct UnkRegistryStatics_7100de8f78 {
+    u64 guard;
+    u8 pad_0x8[0x6a8 - 0x8];
+    UnkRefRegistry registry;  // 0x6a8
+};
+extern UnkRegistryStatics_7100de8f78 g_unk_71727bee30 __attribute__((visibility("hidden")));
 static UnkRefRegistry& GetRegistry_de8f78() {
-    if (!(*reinterpret_cast<u8*>(&g_unk_71727bee30) & 1) && __cxa_guard_acquire(&g_unk_71727bee30)) {
-        new (&g_unk_71727bf4d8) UnkRefRegistry;
-        __cxa_guard_release(&g_unk_71727bee30);
+    if (!(*reinterpret_cast<u8*>(&g_unk_71727bee30.guard) & 1) && __cxa_guard_acquire(&g_unk_71727bee30.guard)) {
+        new (&g_unk_71727bee30.registry) UnkRefRegistry;
+        __cxa_guard_release(&g_unk_71727bee30.guard);
     }
-    return g_unk_71727bf4d8;
+    return g_unk_71727bee30.registry;
 }
 #endif
 
