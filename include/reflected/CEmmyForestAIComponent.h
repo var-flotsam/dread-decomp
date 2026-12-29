@@ -24,6 +24,11 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CEmmyForestAIComponent() override;
-    u8 pad_0x2a6f8[0x10];
+    u8 pad_0x2a6f8[0x8];
+    bool field_0x2a700;  // 0x2a700
 };
 static_assert(sizeof(CEmmyForestAIComponent) == 0x2a708, "CEmmyForestAIComponent size");
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Winvalid-offsetof"
+static_assert(offsetof(CEmmyForestAIComponent, field_0x2a700) == 0x2a700, "CEmmyForestAIComponent::field_0x2a700");
+#pragma GCC diagnostic pop

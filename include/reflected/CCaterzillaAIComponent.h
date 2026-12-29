@@ -24,6 +24,15 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CCaterzillaAIComponent() override;
-    u8 pad_0x146c8[0x68];
+    u8 pad_0x146c8[0x31];
+    bool field_0x146f9;  // 0x146f9
+    u8 pad_0x146fa[0x1f];
+    bool field_0x14719;  // 0x14719
+    u8 pad_0x1471a[0x16];
 };
 static_assert(sizeof(CCaterzillaAIComponent) == 0x14730, "CCaterzillaAIComponent size");
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Winvalid-offsetof"
+static_assert(offsetof(CCaterzillaAIComponent, field_0x146f9) == 0x146f9, "CCaterzillaAIComponent::field_0x146f9");
+static_assert(offsetof(CCaterzillaAIComponent, field_0x14719) == 0x14719, "CCaterzillaAIComponent::field_0x14719");
+#pragma GCC diagnostic pop

@@ -9,6 +9,7 @@
 #include "game/UnkTU1176.h"
 #include "game/UnkTU1176NamedList.h"
 #include "game/UnkTU2702.h"
+#include "reflected/CEmmyForestAIComponent.h"
 #include "types.h"
 
 using base::global::CStrId;
@@ -28,7 +29,7 @@ struct UnkEmmyForestLink_A2_b72 {
 UnkReflValue CEmmyForestAIComponent_InvokeStopWeightedEdges(void*, char* obj) {
     char* self = static_cast<char*>(reinterpret_cast<UnkReflTypedPtr*>(obj)->ptr);
     UnkEmmyForestLink_A2_b72& link = *reinterpret_cast<UnkEmmyForestLink_A2_b72*>(self + 0x29558);
-    *reinterpret_cast<bool*>(self + 0x2a700) = false;
+    reinterpret_cast<CEmmyForestAIComponent*>(self)->field_0x2a700 = false;
     if (link.List()) {
         UnkNamedEntry_7100772cb0* a = fn_7100772cb0(link.List(), &g_unk_71726dbe18);
         UnkNamedEntry_7100772cb0* b = fn_7100772cb0(link.List(), &g_unk_71726dbe20);

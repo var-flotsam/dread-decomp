@@ -25,7 +25,9 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CChozoCommanderAIComponent() override;
-    u8 pad_0x149a0[0x1390];
+    u8 pad_0x149a0[0x1380];
+    f32 field_0x15d20;  // 0x15d20
+    u8 pad_0x15d24[0xc];
     CGameLink<CActor> wpUltimateGrabLandmark;  // 0x15d30
     bool bUltimateGrabTestMode;  // 0x15d70
     CGameLink<CEntity> wpDeadCutScenePlayer;  // 0x15d78
@@ -38,6 +40,7 @@ public:
 static_assert(sizeof(CChozoCommanderAIComponent) == 0x15f88, "CChozoCommanderAIComponent size");
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
+static_assert(offsetof(CChozoCommanderAIComponent, field_0x15d20) == 0x15d20, "CChozoCommanderAIComponent::field_0x15d20");
 static_assert(offsetof(CChozoCommanderAIComponent, wpUltimateGrabLandmark) == 0x15d30, "CChozoCommanderAIComponent::wpUltimateGrabLandmark");
 static_assert(offsetof(CChozoCommanderAIComponent, bUltimateGrabTestMode) == 0x15d70, "CChozoCommanderAIComponent::bUltimateGrabTestMode");
 static_assert(offsetof(CChozoCommanderAIComponent, wpDeadCutScenePlayer) == 0x15d78, "CChozoCommanderAIComponent::wpDeadCutScenePlayer");

@@ -30,6 +30,7 @@
 #include "game/sound/CMusicManager.h"
 #include "game/sound/CMusicManager/CTunableMusicManager.h"
 #include "game_s2/UnkChargeComponent.h"
+#include "reflected/CEmmyAIComponent.h"
 #include "types.h"
 
 // Far: the machine sits far into its owner (+0x14ca8), and the original reaches the states from the owner.
@@ -155,14 +156,14 @@ struct UnkInputComponent;
 void fn_710050be58(UnkGrabSm_b61* self, f32 dt) {
     self->timer += dt;
     auto* ai = static_cast<UnkGrabAI_b61*>(self->owner->field_0x240);
-    char* emmy = ai && fn_710009d50c(ai->vf_0x0(), fn_710053b934()) ? reinterpret_cast<char*>(ai) : nullptr;
+    auto* emmy = ai && fn_710009d50c(ai->vf_0x0(), fn_710053b934()) ? reinterpret_cast<CEmmyAIComponent*>(ai) : nullptr;
     bool* flag;
     if (self->timer > 0.18f) {
-        flag = reinterpret_cast<bool*>(emmy + 0x2a6c0);
+        flag = &emmy->field_0x2a6c0;
     } else {
         if (!emmy)
             return;
-        flag = reinterpret_cast<bool*>(emmy + 0x2a6c0);
+        flag = &emmy->field_0x2a6c0;
         if (!*flag)
             return;
     }

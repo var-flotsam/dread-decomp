@@ -22,6 +22,7 @@
 #include "game/UnkTU1501.h"
 #include "game/UnkTU2553.h"
 #include "game/UnkTU437.h"
+#include "reflected/CAutoolAIComponent.h"
 #include "reflected/CCharClassCentralUnitCannonAIComponent/CTunableCharClassCentralUnitCannonAIComponent.h"
 #include "reflected/CCharClassChozoWarriorXUltimateGrabAttack/CTunableCharClassChozoWarriorXUltimateGrabAttack.h"
 #include "types.h"
@@ -696,7 +697,7 @@ void fn_71003c1ca8(UnkSmAutool_A1_b64* self, f32 dt) {
     UnkSmAutoolAI_A1_b64* ai = static_cast<UnkSmAutoolAI_A1_b64*>(self->actor->field_0x240);
     if (ai && !fn_710009d50c(ai->vf_0x0(), fn_71003c2a94()))
         ai = nullptr;
-    if (fn_71003c6c1c(ai, dt) && !reinterpret_cast<bool*>(ai)[0x14771])
+    if (fn_71003c6c1c(ai, dt) && !reinterpret_cast<CAutoolAIComponent*>(ai)->field_0x14771)
         RequestState_A1_b64<6, 7>(&self->machine, 3);
 }
 

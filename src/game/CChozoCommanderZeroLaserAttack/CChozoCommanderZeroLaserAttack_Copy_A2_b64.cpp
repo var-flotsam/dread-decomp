@@ -36,9 +36,7 @@ static inline void CopyZeroLaser(char* self, const char* other) {
     v->count = o->count;
 
     *reinterpret_cast<u32*>(self + 0x90) = *reinterpret_cast<const u32*>(other + 0x90);
-    *reinterpret_cast<u32*>(self + 0x94) = *reinterpret_cast<const u32*>(other + 0x94);
-    *reinterpret_cast<u32*>(self + 0x98) = *reinterpret_cast<const u32*>(other + 0x98);
-    *reinterpret_cast<u32*>(self + 0x9c) = *reinterpret_cast<const u32*>(other + 0x9c);
+    attack->field_0x94 = source->field_0x94;
 }
 
 void fn_71004458bc(char* self, const char* other) { CopyZeroLaser(self, other); }

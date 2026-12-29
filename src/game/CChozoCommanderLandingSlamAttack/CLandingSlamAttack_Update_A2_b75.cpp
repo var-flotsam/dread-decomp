@@ -21,6 +21,7 @@
 #include "game_s2/UnkParams.h"
 #include "game_s2/WeakHandle.h"
 #include "game_s2/UnkChozoCommanderAttack.h"
+#include "reflected/CChozoCommanderAIComponent.h"
 #include "types.h"
 
 using base::reflection::ReflectedObject;
@@ -117,7 +118,7 @@ void CChozoCommanderLandingSlamAttack_UpdateStage(UnkSlamUpdate_A2_b75* self, f3
             return;
         f32 h = fn_7100977bec(static_cast<UnkFlagged*>(owner->field_0x218)) + 10.0f;
         if (!(self->owner->field_0x54 <=
-              h + *reinterpret_cast<f32*>(reinterpret_cast<char*>(commander) + 0x15d20)))
+              h + reinterpret_cast<CChozoCommanderAIComponent*>(commander)->field_0x15d20))
             return;
         // Declared past a goto (no lifetime markers), so each keeps its own slot.
         goto start;

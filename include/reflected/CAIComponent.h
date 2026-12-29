@@ -62,7 +62,9 @@ public:
     u8 pad_0x1500[0x280];
     base::global::CStrId sForcedAttack;  // 0x1780
     s32 iForcedAttackPreset;  // 0x1788
-    u8 pad_0x178c[0x12f0d];
+    u8 pad_0x178c[0x12];
+    bool field_0x179e;  // 0x179e
+    u8 pad_0x179f[0x12efa];
     bool bInBlindAttack;  // 0x14699
     u8 pad_0x1469a[0x16];
 };
@@ -82,5 +84,6 @@ static_assert(offsetof(CAIComponent, fCutDistanceCounterClockwise) == 0x13cc, "C
 static_assert(offsetof(CAIComponent, fTimeSinceTargetLastSeen) == 0x14fc, "CAIComponent::fTimeSinceTargetLastSeen");
 static_assert(offsetof(CAIComponent, sForcedAttack) == 0x1780, "CAIComponent::sForcedAttack");
 static_assert(offsetof(CAIComponent, iForcedAttackPreset) == 0x1788, "CAIComponent::iForcedAttackPreset");
+static_assert(offsetof(CAIComponent, field_0x179e) == 0x179e, "CAIComponent::field_0x179e");
 static_assert(offsetof(CAIComponent, bInBlindAttack) == 0x14699, "CAIComponent::bInBlindAttack");
 #pragma GCC diagnostic pop

@@ -37,10 +37,13 @@ public:
     ~CAutoolAIComponent() override;
     u8 pad_0x146d0[0x8];
     base::global::CRntVector<CGameLink<CActor>> vAISmartObjects;  // 0x146d8
-    u8 pad_0x14700[0xb8];
+    u8 pad_0x14700[0x71];
+    bool field_0x14771;  // 0x14771
+    u8 pad_0x14772[0x46];
 };
 static_assert(sizeof(CAutoolAIComponent) == 0x147b8, "CAutoolAIComponent size");
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
 static_assert(offsetof(CAutoolAIComponent, vAISmartObjects) == 0x146d8, "CAutoolAIComponent::vAISmartObjects");
+static_assert(offsetof(CAutoolAIComponent, field_0x14771) == 0x14771, "CAutoolAIComponent::field_0x14771");
 #pragma GCC diagnostic pop

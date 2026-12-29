@@ -3,6 +3,7 @@
 #include "base/reflection/ReflectedAttributes.h"
 #include "base/reflection/UnkReflTypedPtr.h"
 #include "base/reflection/UnkReflValue.h"
+#include "reflected/CAutofocusAimCameraCtrl/CTunableAutofocusAimCameraCtrl.h"
 #include "types.h"
 
 using base::reflection::UnkReflValue;
@@ -11,12 +12,13 @@ using base::reflection::refl_EmptyValue;
 
 // A property setter: writes the f32 argument at +0x70, clamped to [0, 90] (NaN passes the lower bound).
 UnkReflValue fn_7100723730(void* data, void* object, base::reflection::FunctionArguments* args) {
-    char* target = static_cast<char*>(static_cast<base::reflection::UnkReflTypedPtr*>(object)->ptr);
+    auto* target = static_cast<CAutofocusAimCameraCtrl::CTunableAutofocusAimCameraCtrl*>(
+        static_cast<base::reflection::UnkReflTypedPtr*>(object)->ptr);
     f32 v = *refl_ArgValue<f32>(args->values);
     f32 clamped = v >= 90.0f ? 90.0f : v;
     f32 r = 0.0f;
     if (!(v <= 0.0f))
         r = clamped;
-    *reinterpret_cast<f32*>(target + 0x70) = r;
+    target->field_0x70 = r;
     return refl_EmptyValue();
 }

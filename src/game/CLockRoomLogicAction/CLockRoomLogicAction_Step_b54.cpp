@@ -76,7 +76,7 @@ struct UnkLockRoomAction_b54 {
     void* vtable;
     u8 pad_0x8[0x8];
     UnkLockRoomLazyRef_b54 ref;     // 0x10
-    base::UnkStrIdMember id;        // 0x50
+    base::global::CStrId id;        // 0x50
     u8 args[0x80];                  // 0x58
     bool flag;  // 0xd8
 };
@@ -99,7 +99,7 @@ void CLockRoomLogicAction_LockAccessPointRoom(UnkLockRoomAction_b54* self) {
             }
             refs.Free();
         }
-        *reinterpret_cast<base::UnkStrIdMember*>(comp + 0x580) = self->id;
+        reinterpret_cast<CAccessPointComponent*>(comp)->field_0x580 = self->id;
         fn_7100a6e01c(comp, reinterpret_cast<UnkLockRoomArgs_b54*>(self->args));
     }
     struct UnkActor {
