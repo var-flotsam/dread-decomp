@@ -1,6 +1,6 @@
 #pragma once
 
-// One object that 2 files viewed in part (both pass it to fn_7100745440, declared in game/UnkTU1159.h; both views are 0x184 bytes).
+// One object that files viewed in part (passed to fn_7100745440, declared in game/UnkTU1159.h; the views are 0x184 bytes).
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 

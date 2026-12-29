@@ -1,6 +1,6 @@
 #pragma once
 
-// CHydrogigaAttack's layout, for the 3 sources that each wrote it out (the unit header game/CHydrogigaAttack.h stays declarations only).
+// CHydrogigaAttack's layout, for the sources that each wrote it out (the unit header game/CHydrogigaAttack.h stays declarations only).
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkCloneRecords.h"
 #include "game/CAttack.h"
