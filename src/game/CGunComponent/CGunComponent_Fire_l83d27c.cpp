@@ -13,7 +13,9 @@
 #include "game/CGunComponent.h"
 #include "base/reflection/UnkReflStatics.h"
 #include "game/UnkAnimationComponent.h"
+#include "game/UnkChargeTimes_ovb0091.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkGunReleaseArgs_ovb0091.h"
 #include "game/UnkTU0.h"
 #include "game/UnkTU1730.h"
 #include "game/UnkTU2553.h"
@@ -172,16 +174,6 @@ struct UnkGunAnimationTunable_l83d27c {
 struct UnkAimBlendTimes_c9a818;
 extern UnkAimBlendTimes_c9a818 g_tunable_samus_animation_component;
 
-struct UnkChargeTimes_ovb0091 {
-    u32 unk_0x0;
-    f32 start;  // 0x4
-    f32 full;   // 0x8
-};
-struct UnkGunReleaseArgs_ovb0091 {
-    s32 mode;
-    bool full;
-    bool field_0x5;
-};
 struct UnkGunComponent_ovb0091;
 using UnkGun_ovb0091 = UnkGunComponent_ovb0091;
 struct UnkGunWeapon_ovb0091;

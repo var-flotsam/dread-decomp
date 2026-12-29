@@ -12,6 +12,7 @@
 #include "game/UnkGameManager.h"
 #include "game/UnkGameManagerIdTable.h"
 #include "game/UnkGuiDisplayObject.h"
+#include "game/UnkGuiObjectRef.h"
 #include "game/UnkGuiRoot.h"
 #include "game/UnkItemProperties.h"
 #include "game/UnkInputHolder.h"
@@ -27,11 +28,6 @@ using base::global::CStrId;
 
 struct UnkMapMenuPanel;
 void fn_7100b40434(UnkMapMenuPanel* self, bool instant, f32 dt);
-
-struct UnkGuiObjectRef {
-    u8 pad_0x0[0x10];
-    UnkGuiDisplayObject* object;
-};
 
 struct UnkMapMenu_lb400cc {
     void** vtable;

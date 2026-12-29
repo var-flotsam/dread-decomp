@@ -2,6 +2,7 @@
 // (0.2, fn_7100105a80) the sound its handle still points at.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/snd/UnkSound.h"
+#include "game/UnkSoundHandle_A3_b70.h"
 #include "types.h"
 
 struct UnkShakernautHitBox_l6b0980;
@@ -18,11 +19,6 @@ struct UnkTimedList_l6ae820 {
 
     UnkTimedEntry_l6ae820* begin() { return data; }
     UnkTimedEntry_l6ae820* end() { return data + count; }
-};
-
-struct UnkSoundHandle_A3_b70 {
-    UnkSound* sound;
-    u64 id;
 };
 
 struct UnkFadeState_l6ae820 {

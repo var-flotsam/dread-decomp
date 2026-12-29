@@ -4,6 +4,7 @@
 #include "base/UnkCloneHelpers.h"
 #include "game/CAccessPointCommanderComponent.h"
 #include "game/CAccessPointComponent.h"
+#include "game/UnkFloatTable.h"
 #include "game/UnkSoundHandle_ovb0126.h"
 #include "game/UnkTU101.h"
 #include "game/UnkTU2615.h"
@@ -12,12 +13,6 @@
 struct UnkAccessPointPair_A6_b62;
 struct UnkAccessPoint_la721e0;
 struct UnkSoundHandleHolder_b47a3;
-
-// Samples of a level over time.
-struct UnkFloatTable {
-    f32* values;
-    u32 count;
-};
 
 f32 fn_7100065f50(UnkFloatTable* table, f32 t, bool interpolate);
 bool fn_7100a721e0(UnkAccessPoint_la721e0* self);

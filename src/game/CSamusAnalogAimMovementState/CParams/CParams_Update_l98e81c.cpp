@@ -20,28 +20,11 @@
 #include "game/UnkDesc16_ovb0004.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkGameManagerIdTable.h"
+#include "game/UnkMoveTransition_ovb0004.h"
 #include "game/UnkTU1455.h"
 #include "game/UnkTU1501.h"
 #include "game/UnkTU1730.h"
 #include "types.h"
-
-// A movement transition: an id (-1 for none), the two descriptors of UnkSpitSend.h and a mask of timeline
-// layers.
-struct UnkMoveTransition_ovb0004 {
-    s64 id;
-    UnkDesc16_ovb0004 desc;
-    AnimTimeRef blend;
-    u32 field_0x24;
-    u32 layers;
-
-    UnkMoveTransition_ovb0004(UnkDesc16_ovb0004 d, AnimTimeRef b, u32 m)
-        : id(-1), desc(d), blend(b), field_0x24(0), layers(m) {}
-    UnkMoveTransition_ovb0004()
-        : UnkMoveTransition_ovb0004(*reinterpret_cast<const UnkDesc16_ovb0004*>(&g_action_blend_time_default),
-                                    g_anim_time_ref_start,
-                                    base::global::timeline::AllLayers().bits) {}
-};
-static_assert(sizeof(UnkMoveTransition_ovb0004) == 0x30, "layout");
 
 // A 64-bit word at a 4-byte aligned offset.
 typedef u64 UnkU64Align4_ovb0004 __attribute__((aligned(4)));

@@ -5,6 +5,9 @@
 #include "base/math/Matrix44.h"
 #include "base/math/Vector3.h"
 #include "base/reflection/UnkClassGetters.h"
+#include "game/UnkComputeDeltaEvent.h"
+#include "game/UnkDisplacementEvent.h"
+#include "game/UnkMotionMode.h"
 #include "game/UnkTimeline.h"
 #include "game/UnkTimelineEvent.h"
 #include "game/UnkTimelineEventList.h"
@@ -13,24 +16,6 @@
 
 struct UnkAnimTiming;
 
-// A displacement event (CCharClassTweakDisplacementTrack): the translation's scale.
-struct UnkDisplacementEvent : UnkTimelineEvent {
-    f32 scale;
-};
-// A compute-delta event (CCharClassTweakComputeDeltaTrack): a scale per axis.
-struct UnkComputeDeltaEvent : UnkTimelineEvent {
-    f32 x;
-    f32 y;
-    f32 z;
-};
-
-// Which motions were applied (bit 1: the first, bit 2: the second).
-struct UnkMotionMode {
-    u32 bits;
-
-    explicit UnkMotionMode(u32 b) : bits(b) {}
-    UnkMotionMode(const UnkMotionMode& other) : bits(other.bits) {}
-};
 inline u32 MotionModeBits(bool first, bool second) {
     u32 bits = first ? 2 : 0;
     if (second)

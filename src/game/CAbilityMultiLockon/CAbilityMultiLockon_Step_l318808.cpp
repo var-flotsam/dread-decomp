@@ -19,6 +19,7 @@
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkGameManagerIdTable.h"
+#include "game/UnkLockOnTarget_84d67c.h"
 #include "game/UnkMat4f.h"
 #include "game/UnkTU2510.h"
 #include "game/UnkTU365.h"
@@ -42,38 +43,6 @@ struct UnkMultiLockon_ovb0092;
 struct UnkStruct_71002334fc;
 struct UnkWeakRefHolder_b52;
 struct UnkLockOnGun_84d67c;
-// The gun's own view of a target it is given.
-#pragma pack(push, 4)
-struct UnkLockOnTarget_84d67c {
-    UnkRefObject* object = nullptr;
-    u32 field_0x8;
-    u32 field_0xc;
-    u32 field_0x10;
-    u16 field_0x14;
-
-    UnkLockOnTarget_84d67c() = default;
-    ~UnkLockOnTarget_84d67c() { Release(object); }
-
-    UnkLockOnTarget_84d67c& operator=(const UnkLockOnTarget_84d67c& other) {
-        UnkRefObject* held = other.object;
-        if (held) {
-            ++held->ref_count;
-            Release(object);
-            object = held;
-        }
-        field_0x8 = other.field_0x8;
-        field_0xc = other.field_0xc;
-        field_0x10 = other.field_0x10;
-        field_0x14 = other.field_0x14;
-        return *this;
-    }
-
-    static void Release(UnkRefObject* p) {
-        if (p && --p->ref_count == 0)
-            p->vf_0x10();
-    }
-};
-#pragma pack(pop)
 
 typedef base::UnkCountedArray<UnkLockOnTarget_84d67c, 5> UnkLockOnTargets_84d67c;
 struct UnkEntry_710031e030;

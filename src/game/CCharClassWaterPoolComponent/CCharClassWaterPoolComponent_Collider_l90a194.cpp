@@ -7,6 +7,8 @@
 #include "base/spatial/CPolygonCollection2D.h"
 #include "game/CCharClassEventScenarioComponent.h"
 #include "game/CCharClassWaterPoolComponent.h"
+#include "game/Unk1_7100a48de8.h"
+#include "game/Unk2_7100a48de8.h"
 #include "game/UnkBox2D.h"
 #include "game/UnkBroadphaseObject.h"
 #include "game/UnkCollisionShape.h"
@@ -21,23 +23,6 @@
 #include "types.h"
 
 struct UnkTriggerCollider_b0058;
-
-// The trigger's collider: configured through its vtable.
-struct Unk2_7100a48de8 {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10();
-    virtual void vf_0x18();
-    virtual void vf_0x20();
-    virtual void vf_0x28();
-    virtual void vf_0x30(bool on);
-    virtual void vf_0x38();
-    virtual void vf_0x40();
-    virtual void vf_0x48();
-    virtual void vf_0x50();
-    virtual void vf_0x58();
-    virtual void vf_0x60(u32 value);
-};
 
 // The polygon's vertex array (a CRntVector of 3D points).
 struct UnkVertices_710090a194 {
@@ -143,11 +128,6 @@ static inline Unk2_7100a48de8* CreateCollider_710090a194(UnkManager_7100863a8c* 
     return reinterpret_cast<Unk2_7100a48de8*>(
         fn_71007e44b8(reinterpret_cast<UnkStruct_71007e44b8*>(manager), owner, &name, 0));
 }
-
-struct Unk1_7100a48de8 {
-    base::math::CVector3D field_0x0;  // 0x0
-    base::math::CVector3D field_0xc;  // 0xc
-};
 
 void fn_710090a194(UnkWaterPool1396* pool) {
     auto* self = reinterpret_cast<UnkWaterPool_710090a194*>(pool);

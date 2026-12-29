@@ -11,6 +11,7 @@
 #include "game/CBlackboard.h"
 #include "game/CSabotoruAIComponent.h"
 #include "game/UnkActor.h"
+#include "game/UnkSabotoruUpdAI_A3_b75.h"
 #include "game/UnkTUProperty.h"
 #include "game/behaviortree/CBehavior.h"
 #include "types.h"
@@ -28,15 +29,6 @@ struct UnkGobblerComponent;
 struct UnkSabotoruState_A3_b75 {
     u8 pad_0x0[0x70];
     s32 state;
-};
-
-struct UnkSabotoruUpdAI_A3_b75 {
-    u8 pad_0x0[0x30];
-    UnkActor* actor;
-    u8 pad_0x38[0x1260 - 0x38];
-    CBlackboard blackboard;  // 0x1260
-    u8 pad_0x1350[0x146e8 - 0x1260 - sizeof(CBlackboard)];
-    bool field_0x146e8;
 };
 
 void fn_71006786ec(UnkSabotoruUpdAI_A3_b75* self);

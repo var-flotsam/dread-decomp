@@ -5,6 +5,7 @@
 #include "base/math/UnkSegment2D.h"
 #include "game/InitNavQueryFromActor.h"
 #include "game/UnkNavMeshCell.h"
+#include "game/UnkSize2f.h"
 #include "game/UnkTU356.h"
 #include "game/UnkTU367.h"
 #include "game/navmesh/CNavMesh.h"
@@ -13,12 +14,6 @@
 using base::math::CVector2D;
 
 struct UnkUnit357Object;
-
-struct UnkSize2f {
-    f32 x, y;
-    UnkSize2f(f32 x, f32 y) : x(x), y(y) {}
-    UnkSize2f(const UnkSize2f& o) : x(o.x), y(o.y) {}
-};
 
 struct UnkLinePoint_7100126418;
 void fn_7100126418(CVector2D* gap, UnkLinePoint_7100126418* pointA, UnkLinePoint_7100126418* pointB, f32* sA, f32* sB,

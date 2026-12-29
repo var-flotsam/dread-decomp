@@ -4,6 +4,7 @@
 // (fn_7100d7c828) the point's key and stores the flag.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CAbilityMultiLockon.h"
+#include "game/UnkLockOnTarget_A5_b68.h"
 #include "game/UnkTimelineComponent.h"
 #include "types.h"
 
@@ -17,11 +18,6 @@ struct UnkLockOnPoint_A5_b68 {
     bool field_0x20;
     u8 pad_0x21[0x17];
     UnkLockOnPoint_A5_b68* next;
-};
-
-struct UnkLockOnTarget_A5_b68 {
-    u8 pad_0x0[0x3d];
-    bool field_0x3d;
 };
 
 typedef s32 UnkAliasS32_A5_b68;

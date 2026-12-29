@@ -17,6 +17,7 @@
 #include "game/CAnimationComponent.h"
 #include "game/CDamageSourceFactor.h"
 #include "game/CMovementComponent.h"
+#include "game/UnkBounce_l33c500.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkMovementVec_71010d08d4.h"
 #include "game/UnkTU1370.h"
@@ -48,7 +49,6 @@ f32 fn_71007376d8(UnkSwarmTunables_l748424* tunables);
 struct UnkHitAbility_l136bb4;
 struct UnkHitInfo_l136bb4;
 
-struct UnkBounce_l33c500;
 void fn_710094b028(UnkBounce_l33c500* self, f32 value);
 void fn_710094ac50(UnkBounce_l33c500* self, f32 value);
 
@@ -162,12 +162,6 @@ struct UnkHitListenerVtbl_l33c500 {
 };
 struct UnkHitListener_l33c500 {
     UnkHitListenerVtbl_l33c500* vtbl;
-};
-
-// The movement an actor has at +0x210.
-struct UnkBounce_l33c500 {
-    u8 pad_0x0[0x7c];
-    f32 field_0x7c;
 };
 
 // TActionInsertFlagset with an assignment of its own, so that a request's assignment copies its two flag

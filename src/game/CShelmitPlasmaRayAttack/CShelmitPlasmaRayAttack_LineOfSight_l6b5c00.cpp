@@ -11,6 +11,16 @@
 #include "game/CCharacterMovement.h"
 #include "game/UnkActor.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkPlasmaCollider_l6b5c00.h"
+#include "game/UnkPlasmaHitComponent_l6b5c00.h"
+#include "game/UnkPlasmaHitEntity_l6b5c00.h"
+#include "game/UnkPlasmaHitObject_l6b5c00.h"
+#include "game/UnkPlasmaHit_l6b5c00.h"
+#include "game/UnkPlasmaQuery_l6b5c00.h"
+#include "game/UnkPlasmaRayAttack_ovb0126.h"
+#include "game/UnkPlasmaRayTarget_ovb0126.h"
+#include "game/UnkPlasmaRef_l6b5c00.h"
+#include "game/UnkPlasmaVec_l6b5c00.h"
 #include "game/UnkShape.h"
 #include "game/UnkTU365.h"
 #include "game/logic/collision/UnkBvhTreeSweep.h"
@@ -20,91 +30,9 @@ using base::math::CVector2D;
 using base::math::CVector3D;
 using base::reflection::ReflectedObject;
 
-// The component a hit belongs to; +0x30 is the actor that owns it.
-struct UnkPlasmaHitComponent_l6b5c00 {
-    virtual const base::reflection::CType* GetClass();
-    u8 pad_0x8[0x28];
-    UnkActor* actor;  // 0x30
-};
-
-struct UnkPlasmaHitEntity_l6b5c00 {
-    u8 pad_0x0[0x10];
-    UnkPlasmaHitComponent_l6b5c00* component;  // 0x10
-};
-
-struct UnkPlasmaHitObject_l6b5c00 : base::RefCounted {
-    UnkPlasmaHitEntity_l6b5c00* entity;  // 0x10
-};
-
-// A counted reference, released when the count drops to zero.
-template <class T>
-struct UnkPlasmaRef_l6b5c00 {
-    T* ptr;
-
-    UnkPlasmaRef_l6b5c00() : ptr(nullptr) {}
-    ~UnkPlasmaRef_l6b5c00() {
-        if (T* p = ptr) {
-            if (--p->ref_count == 0)
-                p->Delete();
-        }
-    }
-};
-
-struct UnkPlasmaVec_l6b5c00 {
-    f32 x, y, z;
-    UnkPlasmaVec_l6b5c00() : x(0.0f), y(0.0f), z(0.0f) {}
-};
-
-struct UnkPlasmaHit_l6b5c00 {
-    UnkPlasmaRef_l6b5c00<UnkPlasmaHitObject_l6b5c00> object;
-    UnkPlasmaRef_l6b5c00<base::RefCounted> field_0x8;
-    s32 id;
-    UnkPlasmaVec_l6b5c00 point;
-    UnkPlasmaVec_l6b5c00 field_0x20;
-    UnkPlasmaVec_l6b5c00 normal;
-    f32 fraction;
-    u32 flags;
-    u32 field_0x40;
-
-    UnkPlasmaHit_l6b5c00() : id(-1), fraction(0), flags(0), field_0x40(0) {}
-};
-static_assert(sizeof(UnkPlasmaHit_l6b5c00) == 0x48, "UnkPlasmaHit_l6b5c00 layout");
-
-struct UnkPlasmaQuery_l6b5c00 {
-    void** vtable;
-    UnkPlasmaHit_l6b5c00 hit;
-    bool field_0x50;
-
-    UnkPlasmaQuery_l6b5c00() {
-        vtable = g_unk_7101a23590 + 2;
-        field_0x50 = false;
-    }
-    ~UnkPlasmaQuery_l6b5c00() { vtable = g_unk_7101a20ed8 + 2; }
-};
-
-struct UnkPlasmaCollider_l6b5c00 {
-    u8 pad_0x0[0x3cc];
-    u32 mask;  // 0x3cc
-};
-
 struct UnkPlasmaRayOwner_ovb0126 {
     u8 pad_0x0[0x240];
     ReflectedObject* ai;
-};
-
-struct UnkPlasmaRayTarget_ovb0126 {
-    u8 pad_0x0[0x100];
-    u32 field_0x100;
-};
-
-struct UnkPlasmaRayAttack_ovb0126 {
-    u8 pad_0x0[0x8];
-    UnkPlasmaRayOwner_ovb0126* owner;
-    u8 pad_0x10[0x18];
-    UnkPlasmaRayTarget_ovb0126* target;  // 0x28
-    u32 state;  // 0x30
-    u8 pad_0x34[0xa8 - 0x34];
-    u32 field_0xa8;
 };
 
 // The owner as the actor it is.

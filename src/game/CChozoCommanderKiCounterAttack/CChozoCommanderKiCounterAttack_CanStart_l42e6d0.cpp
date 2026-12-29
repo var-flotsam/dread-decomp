@@ -9,17 +9,11 @@
 #include "game/CChozoCommanderGroundAttack.h"
 #include "game/CMeleeComponent.h"
 #include "game/UnkActor.h"
+#include "game/UnkSentenceSphereList.h"
 #include "game/UnkTU2702.h"
 #include "types.h"
 
 using base::reflection::ReflectedObject;
-
-struct UnkSentenceSphereEntry;
-
-struct UnkSentenceSphereList {
-    UnkSentenceSphereEntry** data;
-    u32 count;
-};
 
 UnkSentenceSphereList* fn_710045bc94();
 

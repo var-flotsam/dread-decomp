@@ -8,6 +8,7 @@
 #include "base/reflection/UnkReflCast.h"
 #include "game/CAudioComponent.h"
 #include "game/CCharClassSoundProofTriggerComponent.h"
+#include "game/UnkChannelMask_ovb0008.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTU2553.h"
 #include "game/UnkTU341.h"
@@ -97,13 +98,6 @@ static_assert(__builtin_offsetof(UnkSoundProofTrigger_la2ffcc, links) == 0xac0, 
 static_assert(__builtin_offsetof(UnkSoundProofTrigger_la2ffcc, muffle) == 0xaf6, "layout");
 
 void fn_7100a47124(UnkSoundProofTrigger_la2ffcc* self);
-
-// A channel mask with no channels set (its constructor is not a constant expression); the same helpers and
-// statics as in CCharClassSteamJetComponent_Strength_ovb0008.cpp.
-struct UnkChannelMask_ovb0008 {
-    u32 bits;
-    UnkChannelMask_ovb0008() { bits = 0; }
-};
 
 inline const UnkChannelMask_ovb0008& NoChannels_ovb0008() {
     static UnkChannelMask_ovb0008 s_none;

@@ -10,6 +10,8 @@
 #include "game/CBlackboard.h"
 #include "game/CQuetzoaAIComponent.h"
 #include "game/UnkActor.h"
+#include "game/UnkQuetzoaPos_A3_b76.h"
+#include "game/UnkQuetzoaVec_A3_b76.h"
 #include "game/UnkTU2702.h"
 #include "game/UnkTUProperty.h"
 #include "game/behaviortree/CBehavior.h"
@@ -18,32 +20,6 @@
 #include "game/UnkTypedValue.h"
 
 using base::global::CStrId;
-
-// As src/game/CAIComponent/CAIComponent_StoreFloat_b49.cpp declares them.
-
-struct UnkQuetzoaPos_A3_b76 {
-    alignas(8) u32 v[4];  // 16 bytes: shares the name's slot and keeps its own place
-    UnkQuetzoaPos_A3_b76(u32 x, u32 y, u32 z) {
-        v[0] = x;
-        v[1] = y;
-        v[2] = z;
-    }
-};
-
-// Returned in memory: the type is not trivially copyable.
-// 16 bytes: the original keeps its slot above the position's.
-struct UnkQuetzoaVec_A3_b76 {
-    f32 x, y, z;
-    u32 unk_0xc;
-    UnkQuetzoaVec_A3_b76() = default;
-    UnkQuetzoaVec_A3_b76(const UnkQuetzoaVec_A3_b76& o) : x(o.x), y(o.y), z(o.z) {}
-    UnkQuetzoaVec_A3_b76& operator=(const UnkQuetzoaVec_A3_b76& o) {
-        x = o.x;
-        y = o.y;
-        z = o.z;
-        return *this;
-    }
-};
 
 struct UnkQuetzoaDodge_A3_b76 {
     bool flag;  // 0x14ae8

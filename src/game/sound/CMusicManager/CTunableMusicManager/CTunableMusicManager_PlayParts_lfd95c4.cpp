@@ -5,6 +5,7 @@
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CStrId.h"
 #include "game/CChozoCommanderAIComponent.h"
+#include "game/UnkMusicKind_l08cdc0.h"
 #include "game/UnkMusicMode.h"
 #include "game/UnkTU2640.h"
 #include "game/sound/CMusicManager.h"
@@ -73,13 +74,6 @@ struct UnkMusicRequest_lfd95c4 {
     CStrId name{g_empty_text, true};  // 0x58
 };
 static_assert(sizeof(UnkMusicRequest_lfd95c4) == 0x60, "UnkMusicRequest_lfd95c4 layout");
-
-// A word taken by value; its copy constructor makes a caller pass a copy's address.
-struct UnkMusicKind_l08cdc0 {
-    u32 value;
-    UnkMusicKind_l08cdc0(u32 v) : value(v) {}
-    UnkMusicKind_l08cdc0(const UnkMusicKind_l08cdc0& other) : value(other.value) {}
-};
 
 // One part of a music definition (0x50 bytes).
 struct UnkMusicPart_fd95c4 {

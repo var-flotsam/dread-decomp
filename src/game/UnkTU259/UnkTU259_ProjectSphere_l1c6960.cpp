@@ -7,17 +7,12 @@
 #include "game/UnkMatrixArg_l1d54e0.h"
 #include "game/UnkSphere.h"
 #include "game/UnkTU54.h"
+#include "game/UnkVec4f.h"
 #include "types.h"
 
 using base::math::CVector2D;
 using base::math::CVector3D;
 using base::math::Vector3;
-
-struct UnkVec4f {
-    f32 x, y, z, w;
-    UnkVec4f() {}
-    UnkVec4f(const UnkVec4f& o) : x(o.x), y(o.y), z(o.z), w(o.w) {}
-};
 
 UnkVec4f fn_7100078218(const UnkMat4f* m, const UnkVec4f* v);
 

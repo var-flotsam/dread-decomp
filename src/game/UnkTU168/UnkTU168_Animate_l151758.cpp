@@ -3,36 +3,18 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/Matrix44.h"
 #include "base/math/Vector3.h"
+#include "game/UnkCurveKey_l152c1c.h"
 #include "game/UnkMat4f.h"
+#include "game/UnkMatrix44_197.h"
 #include "game/UnkTU54.h"
+#include "game/UnkVec3_197.h"
 #include "types.h"
 
 using base::math::Matrix44;
 using base::math::Vector3;
 
-struct UnkVec3_197 {
-    f32 x, y, z;
-};
-
-struct UnkMatrix44_197 {
-    f32 m[16];
-
-    UnkMatrix44_197& operator=(const UnkMatrix44_197& other) {
-        for (u32 i = 0; i < 16; ++i)
-            m[i] = other.m[i];
-        return *this;
-    }
-};
-
 UnkMatrix44_197 fn_71000797b4(const UnkVec3_197* a, const UnkVec3_197* b, const UnkVec3_197* c);
 UnkMat4f MakePerspectiveFovMatrix(f32 fov, f32 aspect, f32 near_z, f32 far_z);
-
-struct UnkCurveKey_l152c1c {
-    f32 time;
-    f32 inTangent;
-    f32 outTangent;
-    f32 value;
-};
 
 // The cubic between two keys at `t`.
 inline f32 InterpolateKeys(const UnkCurveKey_l152c1c& prev, const UnkCurveKey_l152c1c& next, f32 t) {

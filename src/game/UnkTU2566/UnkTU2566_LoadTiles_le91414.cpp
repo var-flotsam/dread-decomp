@@ -11,11 +11,13 @@
 #include "base/reflection/UnkReflCast.h"
 #include "game/CBlackboard.h"
 #include "game/UnkBufferStringPool.h"
+#include "game/UnkEntry_le98090.h"
 #include "game/UnkGameBlackboard.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkItemProperties.h"
 #include "game/UnkTU2566.h"
 #include "game/UnkTU57.h"
+#include "game/UnkValue_le98090.h"
 #include "types.h"
 
 namespace unk_static_init {
@@ -28,23 +30,6 @@ using unk_static_init::UnkEnumType;
 
 extern UnkPropertyEx<> g_unk_7172711588;  // MINIMAP_TILES
 extern UnkEnumType g_unk_71727122c0;      // its value type
-
-// As src/game/UnkTU2566/UnkTU2566_SetKind_le98090.cpp defines them.
-struct UnkValue_le98090 {
-    f32 x;
-    f32 y;
-    f32 z;
-};
-
-struct UnkEntry_le98090 {
-    u64 field_0x0[6];
-    u32 kind;                // 0x30
-    UnkValue_le98090 value;  // 0x34
-    u64 field_0x40[2];
-
-    UnkEntry_le98090() : field_0x0{}, kind(0), value{}, field_0x40{} { fn_7100ea9dcc(this); }
-};
-static_assert(sizeof(UnkEntry_le98090) == 0x50, "UnkEntry_le98090 layout");
 
 struct UnkEntryTable_le98090 {
     UnkEntry_le98090* values;  // 0x0

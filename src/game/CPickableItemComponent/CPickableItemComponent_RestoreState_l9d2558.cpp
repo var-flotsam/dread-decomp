@@ -21,6 +21,7 @@
 #include "game/UnkTU2553.h"
 #include "game/UnkTU341.h"
 #include "game/UnkTUProperty.h"
+#include "game/UnkTree_9cf440.h"
 #include "game/UnkTypedValue.h"
 #include "types.h"
 
@@ -28,29 +29,12 @@ using base::global::CStrId;
 using base::math::CVector2D;
 using base::math::CVector3D;
 
-struct UnkTree_9cf440;
 u32 fn_71009d4b80(char* p0, char* p1);
 
 struct UnkPickableSpringBall_ov110;
 struct UnkEntityState;
 struct UnkStruct_71002334fc;
 struct UnkSpawnGroupKey;
-
-// An entry registered with its root (fn_71009d4418 adds it, fn_71009d3dc4 removes it).
-struct UnkTree_9cf440 {
-    base::DeferredSet<void>* root;
-    void* field_0x8;
-    void* field_0x10;
-
-    void Clear() {
-        if (root) {
-            fn_71009d3dc4(root, this);
-            root = nullptr;
-        }
-        field_0x8 = nullptr;
-        field_0x10 = nullptr;
-    }
-};
 
 // The entries by key.
 struct UnkPickPool_l9d2558 {

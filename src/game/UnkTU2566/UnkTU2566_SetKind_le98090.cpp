@@ -3,24 +3,10 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
+#include "game/UnkEntry_le98090.h"
 #include "game/UnkTU2566.h"
+#include "game/UnkValue_le98090.h"
 #include "types.h"
-
-struct UnkValue_le98090 {
-    f32 x;
-    f32 y;
-    f32 z;
-};
-
-struct UnkEntry_le98090 {
-    u64 field_0x0[6];
-    u32 kind;                // 0x30
-    UnkValue_le98090 value;  // 0x34
-    u64 field_0x40[2];
-
-    UnkEntry_le98090() : field_0x0{}, kind(0), value{}, field_0x40{} { fn_7100ea9dcc(this); }
-};
-static_assert(sizeof(UnkEntry_le98090) == 0x50, "UnkEntry_le98090 layout");
 
 struct UnkEntryTable_le98090 {
     UnkEntry_le98090* values;  // 0x0

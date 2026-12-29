@@ -11,6 +11,8 @@
 #include "game/CBlackboard.h"
 #include "game/CEnemyMovement.h"
 #include "game/UnkAIPathSearch.h"
+#include "game/UnkBigFistKind_ovb0050.h"
+#include "game/UnkBigFistLimit_ovb0050.h"
 #include "game/UnkTU2702.h"
 #include "game/UnkVec2f_A5.h"
 #include "types.h"
@@ -29,18 +31,6 @@ struct UnkSabotoruAI_A3_b75 {
     CBlackboard blackboard;  // 0x1260
     u8 pad_0x1350[0x14704 - 0x1260 - sizeof(CBlackboard)];
     base::math::CVector3D home;  // 0x14704
-};
-
-// A point of the limits fn_71010fc864 reports (zero unless set).
-struct UnkBigFistLimit_ovb0050 {
-    f32 x, y, z;
-    UnkBigFistLimit_ovb0050() : x(0.0f), y(0.0f), z(0.0f) {}
-};
-
-// The kind of limits asked for (an 8-byte slot).
-struct UnkBigFistKind_ovb0050 {
-    u32 value;
-    u32 unk_0x4;
 };
 
 struct UnkSabotoruRange_l6799dc {

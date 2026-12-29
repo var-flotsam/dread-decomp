@@ -6,6 +6,7 @@
 #include "base/math/Vector3.h"
 #include "game/UnkLightOwner_l1e54e4.h"
 #include "game/UnkMat4f.h"
+#include "game/UnkMatrix44_197.h"
 #include "game/UnkPoolBox.h"
 #include "game/UnkTU178.h"
 #include "game/UnkTU307.h"
@@ -17,15 +18,6 @@ using base::math::Matrix44;
 using base::math::Vector3;
 
 struct UnkVec3_197;
-struct UnkMatrix44_197 {
-    f32 m[16];
-
-    UnkMatrix44_197& operator=(const UnkMatrix44_197& other) {
-        for (u32 i = 0; i < 16; ++i)
-            m[i] = other.m[i];
-        return *this;
-    }
-};
 UnkMatrix44_197 fn_71000797b4(const UnkVec3_197* a, const UnkVec3_197* b, const UnkVec3_197* c);
 base::math::Matrix44 MakeOrthoProjectionMatrixZeroToOne(f32 left, f32 right, f32 bottom, f32 top, f32 near, f32 far);
 

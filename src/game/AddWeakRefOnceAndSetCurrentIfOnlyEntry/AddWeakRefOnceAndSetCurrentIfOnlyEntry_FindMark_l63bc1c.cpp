@@ -7,6 +7,7 @@
 #include "base/math/Vector3.h"
 #include "game/UnkActor.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkMarkArray_b256.h"
 #include "game/UnkTU2553.h"
 #include "game_s2/WeakHandle.h"
 #include "types.h"
@@ -31,16 +32,6 @@ struct UnkMark_b256 {
         if (handle && --handle->ref_count == 0)
             handle->vf_0x10();
     }
-};
-
-struct UnkMarkArray_b256 {
-    UnkMark_b256* data;
-    u32 count;
-    u32 capacity;
-    u32 step;
-    bool field_0x14;
-    u32 flags;
-    base::IAllocator* allocator;
 };
 
 struct UnkNearSelf_l63ab04;

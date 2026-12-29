@@ -5,6 +5,7 @@
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CStrId.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkNamedKey_b0163.h"
 #include "game/UnkTU2553.h"
 #include "game/UnkTU2677.h"
 #include "game/sound/UnkSoundDesc.h"
@@ -18,12 +19,6 @@ using base::global::CStrId;
 struct lua_State;
 struct UnkWeakTarget;
 struct UnkEntityWithSound;
-
-struct UnkNamedKey_b0163 {
-    u8 pad_0x0[0x30];
-    u64 hash;  // 0x30
-};
-
 
 // The entity registered under the given name in the game manager, looked up with the given flags.
 static inline UnkWeakTarget* FindEntity(UnkGameManager* manager, const CStrId& id, u32 flags_value) {

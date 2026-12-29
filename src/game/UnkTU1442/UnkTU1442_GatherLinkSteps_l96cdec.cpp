@@ -17,6 +17,7 @@
 #include "game/UnkNavMeshManager.h"
 #include "game/UnkObject_0x100.h"
 #include "game/UnkPath442.h"
+#include "game/UnkSmartLinkRef_ovb0128.h"
 #include "game/UnkTU1442.h"
 #include "game/UnkTU2702.h"
 #include "game/UnkTU367.h"
@@ -57,33 +58,6 @@ struct UnkLinkPath_ovb0128 : FilePathStrIdBase {
             }
             data = &pool->empty;
         }
-    }
-};
-
-// A counted reference to a resource (base/core/CAsset.h); moves copy it.
-struct UnkSmartLinkRef_ovb0128 {
-    base::core::CAsset* ptr;
-
-    UnkSmartLinkRef_ovb0128() : ptr(nullptr) {}
-    UnkSmartLinkRef_ovb0128(const UnkSmartLinkRef_ovb0128& other) : ptr(nullptr) {
-        if (base::core::CAsset* p = other.ptr)
-            Assign(p);
-    }
-    ~UnkSmartLinkRef_ovb0128() {
-        if (base::core::CAsset* p = ptr) {
-            if (--p->ref_count == 0)
-                fn_710001737c(p);
-        }
-    }
-
-    // Takes a reference to p (not null), dropping the held one.
-    void Assign(base::core::CAsset* p) {
-        ++p->ref_count;
-        if (base::core::CAsset* old = ptr) {
-            if (--old->ref_count == 0)
-                fn_710001737c(old);
-        }
-        ptr = p;
     }
 };
 

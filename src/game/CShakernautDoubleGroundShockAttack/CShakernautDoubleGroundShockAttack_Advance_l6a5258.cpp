@@ -6,6 +6,7 @@
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/CShakernautDoubleGroundShockAttack.h"
+#include "game/UnkShakernautShockAttack_l6a5258.h"
 #include "types.h"
 
 using base::global::CStrId;
@@ -22,14 +23,6 @@ extern CStrId g_unk_7172705830 __attribute__((visibility("hidden")));
 struct UnkShakernautOwner_l6a5258 {
     u8 pad_0x0[0x240];
     ReflectedObject* ai;  // 0x240
-};
-
-struct UnkShakernautShockAttack_l6a5258 {
-    void** vtable;
-    UnkShakernautOwner_l6a5258* owner;  // 0x8
-    u8 pad_0x10[0x30 - 0x10];
-    u32 state;  // 0x30
-    s32 field_0x34;
 };
 
 struct UnkShakernautShockAttack_ovb0020;

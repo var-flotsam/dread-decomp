@@ -4,18 +4,12 @@
 #include "base/UnkCloneHelpers.h"
 #include "base/DeferredSet.h"
 #include "base/global/CRntVector.h"
+#include "game/UnkSpecialEnergyEvent_ovb0043.h"
 #include "types.h"
 
 using base::DeferredCallback;
 using base::DeferredSet;
 using base::global::CRntVector;
-
-// What the energy listeners receive: the energy, its maximum and a flag.
-struct UnkSpecialEnergyEvent_ovb0043 {
-    f32 energy;
-    f32 max;
-    bool field_0x8;
-};
 
 struct UnkDeferredInvoke_7100a20438;
 

@@ -9,15 +9,12 @@
 #include "game/PropertyBag.h"
 #include "game/UnkGameManagerIdTable.h"
 
-// A shared name: taking its text counts a use (a union member, so the owner's pointer is
-// reloaded after the increment).
+// A shared name: taking its text counts a use.
 struct UnkBagName {
     u8 unk_0x0[0x10];
     const char* str;
     u8 unk_0x18[0x2c];
-    union {
-        u32 use_count;
-    };
+    u32 use_count;
 };
 
 inline const char* UseBagName(UnkBagName* const& name) {

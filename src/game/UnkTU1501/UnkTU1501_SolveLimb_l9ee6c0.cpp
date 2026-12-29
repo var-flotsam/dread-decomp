@@ -3,6 +3,8 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkMatrix44Words.h"
 #include "base/math/Matrix44.h"
+#include "game/UnkQuatMulVal.h"
+#include "game/UnkQuat_7100079e70.h"
 #include "game/UnkTU54.h"
 #include "game/UnkVec3fOps.h"
 #include "game/UnkXformNode.h"
@@ -11,12 +13,6 @@
 using base::math::Matrix44;
 using base::math::Vector3;
 
-struct UnkQuat_7100079e70 {
-    f32 x, y, z, w;
-};
-struct UnkQuatMulVal {
-    f32 x, y, z, w;
-};
 struct UnkQuatToMat;
 
 UnkQuat_7100079e70 fn_7100079e70(const Vector3& axis, f32 angle);  // The rotation by `angle` about the axis.

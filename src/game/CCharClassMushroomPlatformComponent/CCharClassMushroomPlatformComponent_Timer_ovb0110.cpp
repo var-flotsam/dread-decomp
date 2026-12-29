@@ -9,7 +9,9 @@
 #include "game/CCharacterMovement.h"
 #include "game/CLifeComponent.h"
 #include "game/UnkCollisionRecord.h"
+#include "game/UnkContactPoint_ov110.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkSmMachine_ov110.h"
 #include "game/UnkTU0.h"
 #include "game/UnkTU2510.h"
 #include "game/UnkTU2553.h"
@@ -22,9 +24,6 @@ struct UnkPlayer;
 struct UnkFlagged;
 struct UnkShape;
 struct UnkBox2D;
-struct UnkContactPoint_ov110 {
-    u8 data[0x2c];
-};
 template <u32 N>
 struct UnkContactBuffer {
     u32 count;
@@ -111,10 +110,6 @@ bool fn_710088b7dc(UnkTimerSm_b60* platform) {
                          0);
 }
 
-// The platform's small state machine (+0x260); its update is fn_710088af9c.
-struct UnkSmMachine_ov110 {
-    u8 data[0xb0];
-};
 void fn_710088af9c(UnkSmMachine_ov110* self, f32 dt);
 
 struct UnkMushroomTimer_ov110 {

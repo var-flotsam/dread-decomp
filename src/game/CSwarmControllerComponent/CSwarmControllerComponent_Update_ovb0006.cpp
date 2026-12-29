@@ -21,6 +21,7 @@
 #include "game/UnkBroadphaseObject.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkShotWeakRef.h"
+#include "game/UnkSwarmPair_ovb6.h"
 #include "game/UnkSwarmRecord_l74b1ec.h"
 #include "game/UnkSwarmSlot.h"
 #include "game/UnkTU1159.h"
@@ -324,13 +325,6 @@ void fn_710074c684(UnkSwarmUpdate_b65a4* controller, void* arg) {
         total += fn_710074d95c(self, group, arg, a, 0.0f, -total, -total - 1, 250.0f, 400.0f, 1, nullptr);
     }
 }
-
-// Two parallel arrays, the first of words and the second of word pairs (the growth step and the
-// allocation flags of base::global::CRntVector, then its allocator).
-struct UnkSwarmPair_ovb6 {
-    u32 a;
-    u32 b;
-};
 
 using UnkSwarmWordsAndPairs_ovb6 = base::global::CRntSmallDictionary<UnkSwarmPair_ovb6, u32>;
 

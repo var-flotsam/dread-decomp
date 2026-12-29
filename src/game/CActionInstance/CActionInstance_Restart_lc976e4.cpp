@@ -1,6 +1,11 @@
 // Unit 2206 (CActionInstance): restarts an action instance: clears and re-dispatches its two event sets,
 // fires the definition's entries the instance's mask allows and hands the instance to its owner.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "game/UnkActionArgs.h"
+#include "game/UnkActionEntry_lc976e4.h"
+#include "game/UnkArgs_b257a.h"
+#include "game/UnkEntryCall.h"
+#include "game/UnkRefObj_b257a.h"
 #include "types.h"
 
 struct UnkEventDispatch;
@@ -9,12 +14,6 @@ struct UnkEventDispatchA1;
 void fn_7100068b40(UnkEventDispatchA1* self);
 void fn_7100068bec(UnkEventDispatch* self, bool exclusive);
 char* fn_7100c79950(u32 p0, char* p1);
-
-struct UnkActionEntry_lc976e4 {
-    u32 id;
-    u32 bit;  // 0x4
-    u8 pad_0x8[0x58];
-};
 
 struct UnkActionDef {
     u8 pad_0x0[0x10];
@@ -28,31 +27,6 @@ struct UnkActionDef {
     u32 entry_count;          // 0x1a0
 };
 static_assert(__builtin_offsetof(UnkActionDef, entries) == 0x198, "");
-
-struct UnkRefObj_b257a {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10();
-    s32 ref_count;  // 0x8
-    void Release() {
-        if (--ref_count == 0)
-            vf_0x10();
-    }
-};
-
-struct UnkArgs_b257a {
-    UnkRefObj_b257a* obj;
-    s32 value;
-    ~UnkArgs_b257a() {
-        if (obj)
-            obj->Release();
-    }
-};
-
-// The arguments' flag at 0xc sits in the tail padding of the base.
-struct UnkActionArgs : UnkArgs_b257a {
-    bool finished;  // 0xc
-};
 
 struct UnkActionInstance : UnkRefObj_b257a {
     UnkActionDef* def;  // 0x10
@@ -71,13 +45,6 @@ struct UnkActionInstance : UnkRefObj_b257a {
     u64 field_0x80;
     u8 pad_0x88[0x20];
     s32 field_0xa8;
-};
-
-struct UnkEntryCall {
-    UnkActionEntry_lc976e4* entry;
-    f32 priority;
-    u64 field_0x10;
-    u32 field_0x18;
 };
 
 void fn_710070da74(void* owner, UnkArgs_b257a* args);

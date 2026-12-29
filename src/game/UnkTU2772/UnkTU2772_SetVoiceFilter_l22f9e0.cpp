@@ -2,18 +2,11 @@
 // value, or from cleared ones when the value is out of range.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkAtkSystem.h"
+#include "game/UnkAtkVoiceMix.h"
 #include "game/UnkTU99.h"
 #include "types.h"
 
 struct UnkAtkVoice;
-struct UnkAtkVoiceMix {
-    u8 field_0x0;
-    u16 field_0x2;
-    u16 field_0x4;
-    u16 field_0x6;
-    u16 field_0x8;
-    u16 field_0xa;
-};
 
 struct UnkAtkBiquadCoeffs_l22f9e0 {
     u16 value[5];

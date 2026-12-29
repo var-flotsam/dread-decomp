@@ -3,6 +3,7 @@
 // fn_710045c5e8(..., 0).
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CChozoCommanderSentenceSphereMovementComponent.h"
+#include "game/UnkSentenceSphereList.h"
 #include "types.h"
 
 struct UnkSentenceSphereMovement_b46a1;
@@ -10,11 +11,6 @@ struct UnkSentenceSphereMovement_b46a1;
 struct UnkSentenceSphereEntry {
     u8 pad_0x0[0x10];
     UnkSentenceSphereMovement_b46a1* movement;  // 0x10
-};
-
-struct UnkSentenceSphereList {
-    UnkSentenceSphereEntry** data;
-    u32 count;
 };
 
 UnkSentenceSphereList* fn_710045bc94();

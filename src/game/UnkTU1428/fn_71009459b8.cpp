@@ -5,6 +5,7 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CFilePathStrId.h"
 #include "base/math/CVector.h"
+#include "game/UnkBallTunable_l9459b8.h"
 #include "game/UnkTU101.h"
 #include "base/snd/SoundHandle.h"
 #include "types.h"
@@ -62,11 +63,6 @@ struct UnkBallActor_l9459b8 {
 void fn_7100d7c558(UnkBallActor_l9459b8* actor, base::snd::SoundHandle* handle, f32 fade, f32 delay);
 // Moves a playing sound to a position.
 
-// The speed from which the loop's pitch drops, in the morph ball tunables (g_tunable_morph_ball_movement).
-struct UnkBallTunable_l9459b8 {
-    u8 pad_0x0[0x58];
-    f32 pitch_speed;  // +0x58
-};
 extern UnkBallTunable_l9459b8 g_tunable_morph_ball_movement;
 
 // The loops' sound names.

@@ -11,15 +11,12 @@
 
 namespace unk_handle {
 
-// A ref-counted object; the count is a union member, so the pointer being replaced is reloaded
-// after the increment.
+// A ref-counted object.
 struct UnkRefCounted {
     virtual void vf_0x0();
     virtual void vf_0x8();
     virtual void Delete();
-    union {
-        s32 ref_count;
-    };
+    s32 ref_count;
 };
 
 struct UnkRefPtr {

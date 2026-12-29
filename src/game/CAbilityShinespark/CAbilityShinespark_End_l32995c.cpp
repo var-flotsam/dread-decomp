@@ -13,6 +13,7 @@
 #include "game/CAbilityGhostAura.h"
 #include "game/CSamusModelUpdaterComponent.h"
 #include "game/UnkCollisionRecord.h"
+#include "game/UnkCoolShinesparkMask_ovb0137.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTU1730.h"
 #include "game/UnkTU2553.h"
@@ -22,18 +23,11 @@ using base::global::CStrId;
 using base::reflection::ReflectedObject;
 
 struct UnkAccessTarget_la70e48;
-struct UnkCoolShinesparkMask_ovb0137;
 void fn_710032a3b4(ReflectedObject* ability, const UnkCoolShinesparkMask_ovb0137* allowed_a, const UnkCoolShinesparkMask_ovb0137* allowed_b, bool flag);
 
 __attribute__((visibility("hidden"))) extern base::global::CStrId g_unk_71726b09a8;
 extern const u8 g_unk_7101648f08[] __attribute__((visibility("hidden")));
 extern const u8 g_unk_7101648f18[] __attribute__((visibility("hidden")));
-
-// A flag set as the ability takes it: the bits, 8-byte aligned.
-struct alignas(8) UnkCoolShinesparkMask_ovb0137 {
-    u32 bits;
-    u8 pad_0x4[0x4];
-};
 
 // The request handed to the movement: which state it asks for is in its vtable.
 struct UnkReqBase_l32995c {

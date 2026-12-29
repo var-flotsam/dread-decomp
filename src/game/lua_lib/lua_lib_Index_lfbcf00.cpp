@@ -13,6 +13,7 @@
 #include "base/reflection/UnkReflTypedPtr.h"
 #include "game/UnkTU2676.h"
 #include "game/UnkTU341.h"
+#include "game/UnkTypedPair_ovb0016.h"
 #include "game/lua_lib.h"
 #include "types.h"
 
@@ -34,11 +35,6 @@ struct UnkLuaGameObject_lfbcf00 {
 struct UnkGameObjectRef_lfbcf00 {
     u8 pad_0x0[0x10];
     UnkLuaGameObject_lfbcf00* object;  // 0x10
-};
-
-struct UnkTypedPair_ovb0016 {
-    char* type;
-    void* obj;
 };
 
 __attribute__((visibility("hidden"))) int fn_7100fbc640(lua_State* L);

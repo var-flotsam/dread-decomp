@@ -3,6 +3,7 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkNavMeshCell.h"
 #include "game/UnkNavPathNode.h"
+#include "game/UnkSize2f.h"
 #include "game/UnkTU356.h"
 #include "game/navmesh/CNavMesh.h"
 #include "types.h"
@@ -11,12 +12,6 @@
 struct UnkCrossing_l281a24;
 struct UnkNavMesh_l27d180;
 struct UnkUnit357Object;
-
-struct UnkSize2f {
-    f32 x, y;
-    UnkSize2f(f32 x, f32 y) : x(x), y(y) {}
-    UnkSize2f(const UnkSize2f& o) : x(o.x), y(o.y) {}
-};
 
 // A 2D point, copied component by component.
 struct UnkPoint_l2853a4 {

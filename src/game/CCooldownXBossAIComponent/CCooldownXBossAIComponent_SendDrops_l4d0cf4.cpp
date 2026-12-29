@@ -8,6 +8,9 @@
 #include "base/reflection/UnkReflCast.h"
 #include "game/CCooldownXBossAIComponent.h"
 #include "game/UnkActionSend.h"
+#include "game/UnkCooldownXMsgEntry_ovb0088.h"
+#include "game/UnkCooldownXMsgOwner_ovb0088.h"
+#include "game/UnkCooldownXMsgTarget_ovb0088.h"
 #include "game/UnkTU341.h"
 #include "types.h"
 
@@ -73,25 +76,6 @@ static_assert(__builtin_offsetof(UnkDropsState_l4d0cf4, phase) == 0x600, "layout
 
 // The component as CCooldownXBossAIComponent_Phases_ovb0088.cpp lays it out.
 struct UnkShakernautCtrl_b53;
-struct UnkCommanderPlayer_b67a2;
-
-struct UnkCooldownXMsgTarget_ovb0088 {
-    u8 pad_0x0[0x10];
-    UnkEntityState* state;  // 0x10
-};
-
-struct UnkCooldownXMsgEntry_ovb0088 {
-    u8 pad_0x0[0x30];
-    UnkCooldownXMsgTarget_ovb0088* target;  // 0x30
-    u8 pad_0x38[0x8];
-};
-
-struct UnkCooldownXMsgOwner_ovb0088 {
-    u8 pad_0x0[0x220];
-    UnkShakernautCtrl_b53* ctrl;  // 0x220
-    u8 pad_0x228[0x50];
-    UnkCommanderPlayer_b67a2* player;  // 0x278
-};
 
 struct UnkCooldownXMsgAI_ovb0088 {
     u8 pad_0x0[0x30];

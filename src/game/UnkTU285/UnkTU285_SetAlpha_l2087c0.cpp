@@ -2,15 +2,11 @@
 // owner's list, reading each colour (fn_71001934e0) and setting it back as a vector (fn_7100193410).
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/color/CColor4F.h"
+#include "game/UnkEntryListA1_134.h"
 #include "game/UnkTU211.h"
 #include "types.h"
 
 using base::color::CColor4F;
-
-struct UnkEntryListA1_134 {
-    u8 pad_0x0[0x24];
-    u32 count;  // 0x24
-};
 
 struct UnkHolder_l2087c0 {
     u8 pad_0x0[0x78];

@@ -5,6 +5,7 @@
 #include <math.h>
 
 #include "game/CAbilityShinespark.h"
+#include "game/UnkDirOut_b56.h"
 #include "types.h"
 
 struct UnkShinesparkAngles_b56 {
@@ -15,12 +16,6 @@ struct UnkShinesparkAngles_b56 {
     f32 angle_0x64;
 };
 struct UnkTunable;
-
-struct UnkDirOut_b56 {
-    f32 x;
-    f32 y;
-    f32 z;
-};
 
 struct UnkDirMap_b56 {
     u32* values;

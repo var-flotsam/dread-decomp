@@ -22,6 +22,7 @@
 #include "game/UnkComponent.h"
 #include "game/UnkFxObject_ovb0041.h"
 #include "game/UnkModelManager.h"
+#include "game/UnkRinkaUnitKind_ovb0090.h"
 #include "game/UnkSwitchObject.h"
 #include "game/UnkTU134.h"
 #include "game/UnkTU285.h"
@@ -87,11 +88,6 @@ static_assert(__builtin_offsetof(UnkRinkaUnitComponent_ovb0090, field_0x260) == 
 void fn_710065f250(UnkRinkaUnitComponent_ovb0090* self) {
     self->~UnkRinkaUnitComponent_ovb0090();
 }
-
-struct UnkRinkaUnitKind_ovb0090 {
-    u8 pad_0x0[0x48];
-    s32 kind;  // 0x48: 0, 1 or 2 picks the a, b or c effect
-};
 
 const CFilePathStrId* CRinkaUnitComponent_GetSpawningLoopFxPath(UnkRinkaUnitKind_ovb0090* self) {
     static const CFilePathStrId a("actors/props/rinkaunit/fx/rinkaspawningloopa.bcptl", true);

@@ -6,6 +6,7 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "base/global/CRntString.h"
+#include "game/UnkCharMap.h"
 #include "game/UnkTU2565.h"
 #include "game/UnkTU57.h"
 #include "types.h"
@@ -145,10 +146,6 @@ void fn_7100e78060(UnkLinkedCell_e* self) {
     }
     self->field_0x42 = 0;
 }
-
-struct UnkCharMap : base::global::CRntVector<u8> {
-    UnkCharMap() = delete;
-};
 
 struct UnkRowCell_b0238 {
     u8 unk_0x0[8];

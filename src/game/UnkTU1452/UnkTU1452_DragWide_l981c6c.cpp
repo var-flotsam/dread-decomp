@@ -7,6 +7,7 @@
 #include "base/reflection/UnkReflCast.h"
 #include "game/ActionInsertRequest.h"
 #include "game/CAnimationComponent.h"
+#include "game/UnkAltFlags_ovb0115.h"
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkGameManagerIdTable.h"
 #include "game/UnkMask.h"
@@ -19,12 +20,6 @@ using base::global::CStrId;
 
 struct UnkStruct_7101176ea8;
 struct UnkRequest_7101176ea8;
-
-// A request's flags (an 8-byte slot when built as a temporary).
-struct alignas(8) UnkAltFlags_ovb0115 {
-    u32 value;
-    UnkAltFlags_ovb0115() { value = 0; }
-};
 
 // An animation request with a name: an ActionInsertRequest's fields (spelled out, as fn_71007121e0 fills
 // them in) followed by the name.

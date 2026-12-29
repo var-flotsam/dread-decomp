@@ -5,15 +5,12 @@
 
 #include "base/global/CRntVector.h"
 #include "game/FindFirstDescendantWithPayload.h"
+#include "game/UnkRecord98_b54a1.h"
 #include "game/UnkTU212.h"
 #include "game/UnkTU221.h"
 #include "types.h"
 
 typedef u64 UnkAliasWord_b54a1;
-
-struct UnkRecord98_b54a1 {
-    u8 data[0x98];
-};
 
 struct UnkKeyedArray98_b54a1 {
     UnkRecord98_b54a1* values;

@@ -1,11 +1,8 @@
 // Packs a float RGBA colour into four bytes (x lowest): each channel is clamped to [0, 1],
 // scaled by 255 and rounded.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "game/UnkColor4f.h"
 #include "types.h"
-
-struct UnkColor4f {
-    f32 r, g, b, a;
-};
 
 static inline u32 ChannelToByte(f32 v) {
     f32 c = v > 1.0f ? 1.0f : v;

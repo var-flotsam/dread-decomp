@@ -7,6 +7,7 @@
 
 #include "base/UnkRegistry.h"
 #include "base/UnkStrIdPathPair.h"
+#include "base/global/UnkTwoStepStrId.h"
 #include "base/global/CRntVector.h"
 #include "base/animation/CAnimationResource.h"
 #include "base/file/CPackManagerDevice.h"
@@ -146,13 +147,10 @@ s32 ImpactPlayerLeftIce(lua_State* L) {
 using base::global::CFilePathStrId;
 
 struct UnkMaskedId {
-    union {
-        CStrId id;
-    };
+    UnkStrIdTwoStep id;
     u8 pad_0x8[0x18];
     UnkMaskedId();
     explicit UnkMaskedId(u32 v);
-    ~UnkMaskedId() { id.~CStrId(); }
 };
 void fn_7100c93aec(UnkMaskedId* self, u32 v);
 inline UnkMaskedId::UnkMaskedId() { fn_7100c939dc(this); }

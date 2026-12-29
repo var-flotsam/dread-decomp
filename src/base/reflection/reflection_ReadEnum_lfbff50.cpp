@@ -8,6 +8,7 @@
 #include "base/reflection/CClass.h"
 #include "base/reflection/CEnumType.h"
 #include "base/reflection/UnkClassGetters.h"
+#include "base/reflection/UnkEnumValueRef.h"
 #include "base/reflection/UnkReflCast.h"
 #include "types.h"
 
@@ -21,12 +22,6 @@ struct UnkLuaArgReader_lfbff50 {
     u8 pad_0x0[0x10];
     lua_State* L;
     int index;
-};
-
-// A reflected value: the value's storage at +0x8.
-struct UnkEnumValueRef {
-    void* field_0x0;
-    s32* value;
 };
 
 void fn_710009996c(const CEnumType* self, const UnkEnumValueRef* out, const CStrId* name);

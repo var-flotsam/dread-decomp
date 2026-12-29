@@ -16,6 +16,7 @@
 #include "game/UnkActor.h"
 #include "game/UnkBossAIComponent.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkGameManagerLog_l48e708.h"
 #include "game/UnkManager_71726af468.h"
 #include "game/UnkMask.h"
 #include "game/UnkMissionLog.h"
@@ -46,12 +47,6 @@ static_assert(__builtin_offsetof(UnkRobotSoldierDefeat_l4720d8, timer) == 0x14b1
 struct UnkScenario_l48e708 {
     u8 pad_0x0[0x18];
     CStrId name;  // 0x18
-};
-
-// The game manager as this file reads it: the listeners its log messages go to.
-struct UnkGameManagerLog_l48e708 {
-    u8 pad_0x0[0x2128];
-    u8 listeners[8];  // 0x2128
 };
 
 // The message's arguments, freed with it.

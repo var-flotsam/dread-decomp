@@ -9,6 +9,7 @@
 #include "base/global/StringPool.h"
 #include "game/CBossAIComponent.h"
 #include "game/CChozoCommanderAIComponent.h"
+#include "game/UnkMusicKind_l08cdc0.h"
 #include "game/UnkMusicMode.h"
 #include "game/sound/CMusicManager.h"
 #include "game/sound/CMusicManager/CTunableMusicManager.h"
@@ -88,13 +89,6 @@ struct UnkMusicRequest_l08cdc0 {
     CStrId name{g_empty_text, true};  // 0x58
 };
 static_assert(sizeof(UnkMusicRequest_l08cdc0) == 0x60, "UnkMusicRequest_l08cdc0 layout");
-
-// A word taken by value; its copy constructor makes a caller pass a copy's address.
-struct UnkMusicKind_l08cdc0 {
-    u32 value;
-    UnkMusicKind_l08cdc0(u32 v) : value(v) {}
-    UnkMusicKind_l08cdc0(const UnkMusicKind_l08cdc0& other) : value(other.value) {}
-};
 
 // The music manager, created on first use.
 static inline void* MusicManager_lccb2cc() {

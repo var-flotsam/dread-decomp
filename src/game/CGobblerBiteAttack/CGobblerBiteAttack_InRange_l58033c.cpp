@@ -7,6 +7,7 @@
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/UnkActor.h"
+#include "game/UnkGobblerBiteAttack_b46a1.h"
 #include "types.h"
 
 using base::math::CVector3D;
@@ -20,11 +21,6 @@ struct UnkGobblerCharClass_l58033c : ReflectedObject {
 struct UnkGobblerAI_l58033c : ReflectedObject {
     u8 pad_0x8[0x8];
     UnkGobblerCharClass_l58033c* charClass;  // +0x10
-};
-
-struct UnkGobblerBiteAttack_b46a1 {
-    void* vtable;
-    UnkActor* owner;
 };
 
 // Whether `a` lies within 0.001 of `b` on every axis.

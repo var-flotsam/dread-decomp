@@ -9,8 +9,12 @@
 #include "base/reflection/UnkReflStatics.h"
 #include "game/CCharClassEventScenarioComponent.h"
 #include "game/CTriggerComponent.h"
+#include "game/UnkColliderTriggerRef_b0058.h"
+#include "game/UnkColliderTrigger_b0058.h"
 #include "game/UnkTU2506.h"
 #include "game/UnkTU365.h"
+#include "game/UnkTriggerActor_b0058.h"
+#include "game/UnkTriggerCollider_b0058.h"
 #include "game/logic/collision/CCollider.h"
 #include "game_s2/WeakHandle.h"
 #include "types.h"
@@ -25,50 +29,6 @@ struct UnkLogicShape_b0058 {
     u8 pad_0x0[0x30];
     void* shape;  // 0x30
 };
-
-// The trigger's logic-shape reference (+0x428): the property it is read from (+0x430), whether it
-// is resolved (+0x458: 1 to resolve, 2 resolved) and the weak handle it resolved to (+0x460).
-struct UnkColliderTriggerRef_b0058 {
-    void** vtable;
-    u8 source[0x30 - 0x8];  // 0x430
-    s32 state;  // 0x458
-    u8 pad_0x45c[4];
-    base::CountedRef handle;  // 0x460
-};
-
-// The trigger's collider: created by the collision manager, then configured through its vtable.
-struct UnkTriggerCollider_b0058 {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10();
-    virtual void vf_0x18();
-    virtual void vf_0x20();
-    virtual void vf_0x28();
-    virtual void vf_0x30(bool on);
-    virtual void vf_0x38();
-    virtual void vf_0x40();
-    virtual void vf_0x48();
-    virtual void vf_0x50();
-    virtual void vf_0x58();
-    virtual void vf_0x60(bool on);
-};
-
-// The owning actor: its name.
-struct UnkTriggerActor_b0058 {
-    u8 pad_0x0[0x30];
-    base::global::CStrId name;  // 0x30
-};
-
-struct UnkColliderTrigger_b0058 {
-    void** vtable;
-    u8 pad_0x8[0x28];
-    UnkTriggerActor_b0058* owner;  // 0x30
-    u8 pad_0x38[0x58 - 0x38];
-    UnkTriggerCollider_b0058* collider;  // 0x58
-    u8 pad_0x60[0x428 - 0x60];
-    UnkColliderTriggerRef_b0058 shape_ref;  // 0x428
-};
-static_assert(__builtin_offsetof(UnkColliderTrigger_b0058, shape_ref.handle) == 0x460, "layout");
 
 void CColliderTriggerComponent_RebuildColliderFromShape(UnkColliderTrigger_b0058* self, void* shape);
 

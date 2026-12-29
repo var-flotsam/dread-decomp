@@ -4,21 +4,9 @@
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/UnkActor.h"
+#include "game/UnkRodotukAI.h"
+#include "game/UnkSuckAttack.h"
 #include "types.h"
-
-struct UnkRodotukAI {
-    void** vtable;
-    const base::reflection::CClass* vf_0x0() {
-        return reinterpret_cast<const base::reflection::CClass* (*)(UnkRodotukAI*)>(vtable[0])(this);
-    }
-};
-
-struct UnkSuckAttack {
-    u8 pad_0x0[0x8];
-    UnkActor* owner;
-    u8 pad_0x10[0x58];
-    bool field_0x68;
-};
 
 f32 fn_7100672328(UnkRodotukAI* ai);
 f32 fn_7100672364(UnkRodotukAI* ai);

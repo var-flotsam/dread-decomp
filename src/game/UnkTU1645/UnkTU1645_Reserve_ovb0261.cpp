@@ -8,6 +8,8 @@
 #include "base/global/CRntSmallDictionary.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
+#include "game/UnkOwnedObj_b0261.h"
+#include "game/UnkOwnedSlot_b0261.h"
 #include "types.h"
 
 using namespace base::global;
@@ -33,27 +35,6 @@ struct UnkReleasedId_b0261 {
             }
             data = &pool->empty;
         }
-    }
-};
-
-// An owned object destroyed through its virtual slot 0x8.
-struct UnkOwnedObj_b0261 {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-};
-
-struct UnkOwnedSlot_b0261 {
-    UnkOwnedObj_b0261* ptr;
-    UnkOwnedSlot_b0261(UnkOwnedSlot_b0261&& other) {
-        UnkOwnedObj_b0261* p = other.ptr;
-        other.ptr = nullptr;
-        ptr = p;
-    }
-    ~UnkOwnedSlot_b0261() {
-        UnkOwnedObj_b0261* old = ptr;
-        ptr = nullptr;
-        if (old)
-            old->vf_0x8();
     }
 };
 

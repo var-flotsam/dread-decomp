@@ -1,5 +1,5 @@
 // Unit 442 (0x710035debc-0x710035fa0c, no class hint): the path an AI component follows
-// (src/game/CAIComponent.cpp's UnkAIPathFollower): a 2D polygon, open or closed, with the vertex
+// (UnkAIPathFollower): a 2D polygon, open or closed, with the vertex
 // layout of src/base/spatial/UnkPolygon2D.cpp, and each edge's length at +0x48. Holds the side
 // search fn_710035e8d8: the points of the path nearest to two points, the distance between them
 // along the path and the direction to go.

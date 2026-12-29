@@ -9,6 +9,7 @@
 #include "base/math/CVectorOps.h"
 #include "base/math/Matrix44.h"
 #include "base/math/Vector3.h"
+#include "game/UnkGfxFrameSource.h"
 #include "game/UnkMat4f.h"
 #include "game/UnkTU0.h"
 #include "game/UnkTU54.h"
@@ -20,12 +21,6 @@ using base::math::Matrix44;
 using base::math::Vector3;
 
 struct UnkPureFollowCameraCtrl;
-
-struct UnkGfxFrameSource {
-    u8 unk_0x0[0x2c];
-    f32 field_0x2c;
-    f32 field_0x30;
-};
 
 // The first two members of a CameraView, copied word by word (its CVector3D is copied in another way).
 struct UnkCameraPose_l9cb740 {

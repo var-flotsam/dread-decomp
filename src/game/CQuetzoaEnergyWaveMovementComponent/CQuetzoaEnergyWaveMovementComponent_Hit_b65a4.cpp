@@ -4,6 +4,7 @@
 // fn_710064cc30. Always returns true.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CProjectileMovement.h"
+#include "game/UnkUnused_b65a4.h"
 #include "types.h"
 #include "UnkLeftoverReg.h"
 
@@ -24,8 +25,6 @@ struct UnkEnergyWave_b65a4 {
     u32 field_0x5ec;
 };
 
-// The second argument is unused (the original leaves x1 as it is).
-struct UnkUnused_b65a4 : UnkLeftoverReg {};
 void fn_710064cc30(UnkEnergyWave_b65a4* self, UnkUnused_b65a4, const UnkEnergyWaveHit_b65a4* hit);
 
 bool fn_710064cb94(UnkEnergyWave_b65a4* self, u64 a, u64 b, UnkEnergyWaveHit_b65a4* hit, u64 d) {

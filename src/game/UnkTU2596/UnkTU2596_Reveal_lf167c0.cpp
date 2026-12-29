@@ -5,19 +5,13 @@
 #include "game/GUI/CLabel.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkGuiDisplayObject.h"
+#include "game/UnkRewardEntry_b0242.h"
 #include "game/UnkTU2571.h"
 #include "game/UnkTU2596.h"
 #include "game/UnkTU2656.h"
 #include "game/UnkVec_710048a194.h"
 #include "base/global/CRntVector.h"
 #include "types.h"
-
-// A reward entry of the rewards screen (0x14 bytes); kind 1 is the one the reveal waits for.
-struct UnkRewardEntry_b0242 {
-    s32 field_0x0;
-    s32 kind;  // 0x4
-    u8 pad_0x8[0xc];
-};
 
 struct UnkRewardsMode_b0242 {
     u8 pad_0x0[0x50];

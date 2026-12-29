@@ -1,13 +1,7 @@
 // Unit 169: evaluates four curves (sorted keys, Hermite between them) at a time and stores the results.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "game/UnkCurveKey_l152c1c.h"
 #include "types.h"
-
-struct UnkCurveKey_l152c1c {
-    f32 time;
-    f32 inTangent;
-    f32 outTangent;
-    f32 value;
-};
 
 // The cubic between two keys at `t`.
 inline f32 InterpolateKeys(const UnkCurveKey_l152c1c& prev, const UnkCurveKey_l152c1c& next, f32 t) {

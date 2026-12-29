@@ -15,6 +15,8 @@
 #include "game/UnkTU2704.h"
 #include "game/UnkTimelineCalls.h"
 #include "game/UnkXParasiteAI.h"
+#include "game/UnkXParasiteKeyed_8208.h"
+#include "game/UnkXParasitePartHandle_8208.h"
 #include "game/UnkXParasiteResult.h"
 #include "game_s2/WeakHandle.h"
 #include "types.h"
@@ -27,16 +29,6 @@ bool fn_7100864e34(UnkCollisionContainer_l864e34* self, u32 mask, UnkShape* shap
 void fn_710110e344(void* component, UnkActor* actor);
 
 extern const u64 g_unk_710164a848;  // reached through the GOT
-
-struct UnkXParasiteKeyed_8208 {
-    u8 pad_0x0[0x30];
-    u64 key;  // 0x30
-};
-
-struct UnkXParasitePartHandle_8208 {
-    u8 pad_0x0[0xb];
-    u8 field_0xb;
-};
 
 // The component at +0x1b8 of the target.
 struct UnkXParasiteSpotLife_l6e9798 {

@@ -5,23 +5,15 @@
 #include "base/reflection/UnkReflCast.h"
 #include "game/CChozoCommanderGroundAttack.h"
 #include "game/UnkActor.h"
+#include "game/UnkCommanderList_ovb0073.h"
+#include "game/UnkSentenceSphereList.h"
 #include "game/UnkTU2702.h"
 #include "types.h"
 
 using base::reflection::ReflectedObject;
 
-struct UnkSentenceSphereEntry;
-struct UnkSentenceSphereList {
-    UnkSentenceSphereEntry** data;
-    u32 count;
-};
 UnkSentenceSphereList* fn_710045bc94();
 
-struct UnkCommanderEntry_ovb0073;
-struct UnkCommanderList_ovb0073 {
-    UnkCommanderEntry_ovb0073** data;
-    u32 count;
-};
 UnkCommanderList_ovb0073* fn_7100459f94();
 
 struct UnkKiStrikeClass_l4351c0 {

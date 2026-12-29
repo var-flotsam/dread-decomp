@@ -3,9 +3,11 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/Matrix44.h"
 #include "base/math/CVector.h"
-#include "base/CountedRef.h"
 #include "base/global/CStrId.h"
 #include "game/CCharClassEventScenarioComponent.h"
+#include "game/UnkBaseTriggerActor.h"
+#include "game/UnkBaseTriggerCollider.h"
+#include "game/UnkBaseTriggerRef.h"
 #include "game/UnkBroadphaseObject.h"
 #include "game/UnkTU2506.h"
 #include "game/UnkTU365.h"
@@ -13,43 +15,6 @@
 #include "game/logic/collision/COBoxShape2D.h"
 #include "types.h"
 #include <math.h>
-
-// The trigger's collider: created by the collision manager, then configured through its vtable.
-struct UnkBaseTriggerCollider {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10();
-    virtual void vf_0x18();
-    virtual void vf_0x20();
-    virtual void vf_0x28();
-    virtual void vf_0x30(bool on);
-    virtual void vf_0x38();
-    virtual void vf_0x40();
-    virtual void vf_0x48();
-    virtual void vf_0x50();
-    virtual void vf_0x58();
-    virtual void vf_0x60(u32 value);
-    virtual void vf_0x68();
-    virtual void vf_0x70();
-    virtual void vf_0x78(const base::math::Matrix44& transform);
-};
-
-// An actor as seen here: its name and its transform.
-struct UnkBaseTriggerActor {
-    u8 pad_0x0[0x30];
-    base::global::CStrId name;  // 0x30
-    base::math::Matrix44 transform;      // 0x38 (passed by address only)
-};
-
-// The trigger's logic-shape reference (+0x9d0): the property it is read from (+0x9d8), whether it
-// is resolved (+0xa00: 1 to resolve, 2 resolved) and the weak handle it resolved to (+0xa08).
-struct UnkBaseTriggerRef {
-    void** vtable;
-    u8 source[0x30 - 0x8];  // 0x9d8
-    s32 state;              // 0xa00
-    u8 pad_0xa04[4];
-    base::CountedRef handle;  // 0xa08
-};
 
 struct UnkBaseTrigger {
     void** vtable;

@@ -8,6 +8,7 @@
 #include "base/global/CStrId.h"
 #include "game/CBossAIComponent.h"
 #include "game/CChozoCommanderAIComponent.h"
+#include "game/UnkMusicKind_l08cdc0.h"
 #include "game/UnkTU2677.h"
 #include "game/sound/CMusicManager.h"
 #include "game/sound/CMusicManager/CTunableMusicManager.h"
@@ -76,13 +77,6 @@ struct UnkMusicRequest_l091040 {
     CStrId name{g_empty_text, true};  // 0x58
 };
 static_assert(sizeof(UnkMusicRequest_l091040) == 0x60, "UnkMusicRequest_l091040 layout");
-
-// A word taken by value; its copy constructor makes a caller pass a copy's address.
-struct UnkMusicKind_l08cdc0 {
-    u32 value;
-    UnkMusicKind_l08cdc0(u32 v) : value(v) {}
-    UnkMusicKind_l08cdc0(const UnkMusicKind_l08cdc0& other) : value(other.value) {}
-};
 
 extern "C" int __cxa_guard_acquire(u64* guard);
 extern "C" void __cxa_guard_release(u64* guard);

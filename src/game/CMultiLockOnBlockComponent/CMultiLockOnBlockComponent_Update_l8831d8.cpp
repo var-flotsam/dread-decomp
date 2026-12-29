@@ -8,17 +8,13 @@
 #include "game/CPullableGrapplePointComponent.h"
 #include "game/CTimelineComponent.h"
 #include "game/UnkActor.h"
+#include "game/UnkLockOnTarget_A5_b68.h"
 #include "game/UnkTU2523.h"
 #include "game/UnkTU372.h"
 #include "game/UnkTimelineComponent.h"
 #include "game_s2/UnkRefPtr.h"
 #include "game_s2/WeakHandle.h"
 #include "types.h"
-
-struct UnkLockOnTarget_A5_b68 {
-    u8 pad_0x0[0x3d];
-    bool field_0x3d;
-};
 
 u32 fn_7100883d84(char* p0, char* p1);
 

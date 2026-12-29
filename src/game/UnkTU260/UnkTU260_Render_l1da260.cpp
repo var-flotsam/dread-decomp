@@ -2,10 +2,12 @@
 // string id and a cleared block, clears the slots, and scissors a scaled rect.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
+#include "game/UnkRect_l1da260.h"
 #include "game/UnkTU177.h"
 #include "game/UnkTU182.h"
 #include "game/UnkTU259.h"
 #include "game/UnkTU260.h"
+#include "game/UnkTriple_l1da260.h"
 #include "types.h"
 
 using base::global::CStrId;
@@ -16,14 +18,6 @@ struct UnkViewport_b0154s;
 
 extern CStrId g_unk_716e596138 __attribute__((visibility("hidden")));
 
-struct UnkTriple_l1da260 {
-    u32 a, b, c;
-    UnkTriple_l1da260(const UnkTriple_l1da260& o) : a(o.a), b(o.b), c(o.c) {}
-};
-struct UnkRect_l1da260 {
-    UnkTriple_l1da260 lo;  // x, y, w
-    UnkTriple_l1da260 hi;  // h, and two more
-};
 extern UnkRect_l1da260 g_unk_716e596540 __attribute__((visibility("hidden")));
 
 void fn_71001d4be4(UnkGfxS_b0154* self, UnkViewport_b0154s* viewport, f32 r, f32 g, f32 b);

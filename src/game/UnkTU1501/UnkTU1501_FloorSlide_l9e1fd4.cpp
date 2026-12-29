@@ -11,6 +11,7 @@
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkGameBlackboard.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkGroundPlayer_b52.h"
 #include "game/UnkItemProperties.h"
 #include "game/UnkTU1455.h"
 #include "game/UnkTU1501.h"
@@ -110,21 +111,7 @@ struct UnkSlideFlags_l9e1fd4 {
     }
 };
 
-// The movement as the ground state's callers see it.
-struct UnkGroundPlayerSlot_b52;
-struct UnkGroundPlayerState_b52;
-struct UnkGroundPlayer_b52 {
-    u8 unk_0x0[0x128];
-    UnkGroundPlayerSlot_b52* field_0x128;
-    u8 unk_0x130[0x24];
-    f32 dir_x;  // 0x154
-    f32 dir_y;
-    f32 dir_z;
-    u8 unk_0x160[0x2d08 - 0x160];
-    UnkGroundPlayerState_b52* state;  // 0x2d08
-};
-
-// The same movement, with the fields the floor slide reads.
+// The movement, with the fields the floor slide reads.
 struct UnkSlideMovement_l9e1fd4 {
     u8 pad_0x0[0x30];
     UnkSlideOwner_l9e1fd4* owner;  // 0x30

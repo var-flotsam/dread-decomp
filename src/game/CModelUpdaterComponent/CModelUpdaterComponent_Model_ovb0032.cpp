@@ -16,6 +16,7 @@
 #include "base/math/CVector.h"
 #include "game/CModelUpdaterComponent.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkModel_ovb0032.h"
 #include "game/UnkRenderManager.h"
 #include "game/UnkTU127.h"
 #include "game/UnkTU218.h"
@@ -154,13 +155,6 @@ struct UnkModelParts_ovb0032 {
 struct UnkModelSlots_ovb0032 {
     u8 pad_0x0[0x78];
     UnkModelParts_ovb0032* parts;  // 0x78
-};
-
-// The model the updater loaded: its render item at +8 and its slot table at +0x138.
-struct UnkModel_ovb0032 {
-    u8 pad_0x0[0x8];
-    u8 item[0x130];  // 0x8
-    UnkModelSlots_ovb0032* slots;  // 0x138
 };
 
 struct UnkModelUpdater_ovb0032 {

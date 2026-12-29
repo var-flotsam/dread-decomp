@@ -5,13 +5,8 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "game/CCutsceneComponent.h"
+#include "game/UnkCutsceneEntry_A5_b68.h"
 #include "types.h"
-
-struct UnkCutsceneEntry_A5_b68 {
-    virtual void vf_0x0();
-    virtual ~UnkCutsceneEntry_A5_b68();
-    u8 pad_0x8[0x80];
-};
 
 static inline void EraseAt_A5_b68(base::global::CRntVector<UnkCutsceneEntry_A5_b68>* self,
                                   u32 index) {

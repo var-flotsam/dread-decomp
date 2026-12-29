@@ -2,6 +2,8 @@
 // virtual slot 0x190 holds, then calls slot 0xa0 with true.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkCountedArray.h"
+#include "game/UnkAbilityState.h"
+#include "game/UnkAbility_2f8da8.h"
 #include "types.h"
 
 struct UnkAbilityState_l2f9824 {
@@ -123,26 +125,6 @@ struct UnkAbility_l2f9824 {
 
     u64 field_0x8;
     UnkAbilityMachine_l2f9824 machine;  // 0x10
-};
-
-// The ability as its unit's own state tests see it (fn_71002fa5c0 and the others beside it).
-struct UnkAbilityState {
-    u8 pad_0x0[0x10];
-    s32 field_0x10;
-};
-
-struct UnkAbility_2f8da8 {
-    u8 pad_0x0[0x20];
-    UnkAbilityState* field_0x20;
-    u8 pad_0x28[0x8c];
-    s32 field_0xb4;
-
-    s32 State() const {
-        s32 state = field_0xb4;
-        if (state == 7 && field_0x20)
-            state = field_0x20->field_0x10;
-        return state;
-    }
 };
 
 // The test of fn_71002fa5c0.

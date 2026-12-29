@@ -12,6 +12,7 @@
 #include "game/CChozoWarriorXAIComponent.h"
 #include "game/UnkBossAIComponent.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkGameManagerLog_l48e708.h"
 #include "game/UnkModeFlags.h"
 #include "game/sound/CMusicManager.h"
 #include "game/sound/CMusicManager/CTunableMusicManager.h"
@@ -24,12 +25,6 @@ using base::global::CStrId;
 struct UnkScenario_l48e708 {
     u8 pad_0x0[0x18];
     CStrId name;  // 0x18
-};
-
-// The game manager as this file reads it: the listeners its log messages go to.
-struct UnkGameManagerLog_l48e708 {
-    u8 pad_0x0[0x2128];
-    u8 listeners[8];  // 0x2128
 };
 
 // The message's arguments, freed with it.

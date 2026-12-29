@@ -3,17 +3,10 @@
 // of line, fn_7100dcf890, with 5) and a last word.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
+#include "game/UnkSurvivalConfiguration_b42a3.h"
 #include "game/UnkTU2544.h"
 #include "game/UnkSurvivalArray_b42a3.h"
 #include "types.h"
-
-struct UnkSurvivalConfiguration_b42a3 {
-    UnkSurvivalArray_b42a3 a;
-    UnkSurvivalArray_b42a3 b;  // built out of line (fn_7100dcf890)
-    UnkSurvivalArray_b42a3 c;
-    UnkSurvivalArray_b42a3 d;
-    u64 field_0xa0;
-};
 
 void fn_7100dcfce8(UnkSurvivalConfiguration_b42a3* self) {
     self->a.Init();

@@ -11,6 +11,7 @@
 #include "game/UnkActor.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTU2553.h"
+#include "game/UnkWarriorAI.h"
 #include "types.h"
 
 using base::reflection::ReflectedObject;
@@ -25,10 +26,6 @@ struct UnkWalljumpLife {
 struct UnkWalljumpAttack {
     u8 pad_0x0[0x8];
     UnkActor* owner;  // 0x8
-};
-
-struct UnkWarriorAI {
-    u8 pad_0x0[8];
 };
 
 f32 CChozoWarriorAIComponent_GetOffsetPathEndX(UnkWarriorAI* ai);

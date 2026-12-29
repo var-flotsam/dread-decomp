@@ -4,13 +4,9 @@
 // identical copy fn_71001471b4).
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/color/CColor4F.h"
+#include "game/UnkEntryListA1_134.h"
 #include "game/UnkTU211.h"
 #include "types.h"
-
-struct UnkEntryListA1_134 {
-    u8 pad_0x0[0x24];
-    u32 count;  // 0x24
-};
 
 struct UnkHolderA1_134 {
     u8 pad_0x0[0x78];

@@ -2,6 +2,8 @@
 // every shared constant that the program has: the texture count, the tints, the fog, the depth bias, the decal
 // fades and the four nearest lights.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "game/UnkDecalFades_l1d36bc.h"
+#include "game/UnkDepthBias_l1d36bc.h"
 #include "game/UnkTU180.h"
 #include "game/UnkTU211.h"
 #include "game/UnkTU230.h"
@@ -9,10 +11,6 @@
 
 #define HIDDEN __attribute__((visibility("hidden")))
 
-struct UnkDepthBias_l1d36bc {
-    f32 field_0x0;
-    f32 field_0x4;
-};
 extern HIDDEN UnkDepthBias_l1d36bc g_unk_7101a1e764;
 extern HIDDEN f32 g_unk_7101a1e76c;
 extern HIDDEN f32 g_unk_716e589b40;
@@ -76,12 +74,6 @@ static_assert(__builtin_offsetof(UnkGfx_l1d36bc, kind) == 0x317a998, "layout");
 static_assert(__builtin_offsetof(UnkGfx_l1d36bc, shade) == 0x317aae0, "layout");
 static_assert(__builtin_offsetof(UnkGfx_l1d36bc, fog) == 0x3183670, "layout");
 
-// The decal manager as this reads it.
-struct UnkDecalFades_l1d36bc {
-    u8 pad_0x0[0xb0];
-    f32 field_0xb0;
-    f32 field_0xb4;
-};
 static inline const UnkDecalFades_l1d36bc* DecalFades() {
     return reinterpret_cast<const UnkDecalFades_l1d36bc*>(g_unk_716e352450);
 }

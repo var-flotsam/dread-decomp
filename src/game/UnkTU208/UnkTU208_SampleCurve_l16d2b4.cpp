@@ -1,13 +1,7 @@
 // Unit 208: samples a keyframed Hermite curve at a scaled time and writes the value into the owner's
 // output array.
+#include "game/UnkCurveKey_l152c1c.h"
 #include "types.h"
-
-struct UnkCurveKey_l152c1c {
-    f32 time;
-    f32 inTangent;
-    f32 outTangent;
-    f32 value;
-};
 
 // The cubic between two keys at `t`.
 inline f32 InterpolateKeys(const UnkCurveKey_l152c1c& prev, const UnkCurveKey_l152c1c& next, f32 t) {

@@ -4,26 +4,14 @@
 #include "base/math/CVector.h"
 #include "base/math/Matrix44.h"
 #include "game/CChozoRobotSoldierCannonShotAttack.h"
+#include "game/UnkAimMatrix.h"
+#include "game/UnkAimSample_b8fb48.h"
 #include "game/UnkTU54.h"
 #include "types.h"
 
 #include <new>
 
 struct UnkAimSamples_b8fb48;
-
-// One sample: the angle and the bone's matrix.
-struct UnkAimSample_b8fb48 {
-    f32 time;
-    base::math::Matrix44 matrix;
-
-    explicit UnkAimSample_b8fb48(f32 t) : matrix() {
-        matrix.m[15] = 1.0f;
-        matrix.m[10] = 1.0f;
-        matrix.m[5] = 1.0f;
-        matrix.m[0] = 1.0f;
-        time = t;
-    }
-};
 
 struct UnkAngleCache_l6b011c {
     UnkAimSample_b8fb48* data;  // 0x0
@@ -58,16 +46,6 @@ struct UnkAngleCache_l6b011c {
             count = newCount;
         }
         return data[index];
-    }
-};
-
-struct UnkAimMatrix {
-    f32 m[16];
-
-    UnkAimMatrix& operator=(const UnkAimMatrix& other) {
-        for (s32 i = 0; i < 16; i++)
-            m[i] = other.m[i];
-        return *this;
     }
 };
 

@@ -6,6 +6,7 @@
 #include "game/CAnimationComponent.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkGameManagerIdTable.h"
+#include "game/UnkReturnAreaEntry_la064c4.h"
 #include "game/UnkReturnAreaOwner_ovb0123.h"
 #include "game/UnkSlots.h"
 #include "game/UnkTU253.h"
@@ -25,11 +26,6 @@ struct UnkReturnAreaSmartObject_la064c4 {
 struct UnkReturnAreaPlayer_la064c4 {
     u8 pad_0x0[0x220];
     UnkStruct_7101176ea8* actions;  // 0x220
-};
-
-struct UnkReturnAreaEntry_la064c4 {
-    u8 pad_0x0[0x28];
-    f32 time;  // 0x28
 };
 
 // The entries fn_7101176ce8 finds: a count and, packed after it, the entries.

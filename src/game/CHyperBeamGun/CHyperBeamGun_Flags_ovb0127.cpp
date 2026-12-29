@@ -10,6 +10,7 @@
 #include "game/CHyperBeamGun.h"
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkHyperBeamEntry_ovb0127.h"
 #include "game/UnkTU1501.h"
 #include "game/UnkTU2510.h"
 #include "game/UnkTU2523.h"
@@ -151,18 +152,6 @@ void fn_7100846830(CHyperBeamGunState_ovb0127* self) {
     StopSound(self, &self->sound_a);
     StopSound(self, &self->sound_b);
 }
-
-// An entry of 0x14 bytes whose last word (a float) starts at -1 whenever it is made or copied.
-struct UnkHyperBeamEntry_ovb0127 {
-    u32 values[4];
-    f32 field_0x10;
-    UnkHyperBeamEntry_ovb0127() : values{0, 0, 0, 0}, field_0x10(-1.0f) {}
-    UnkHyperBeamEntry_ovb0127(const UnkHyperBeamEntry_ovb0127& o) {
-        for (int i = 0; i < 4; ++i)
-            values[i] = o.values[i];
-        field_0x10 = -1.0f;
-    }
-};
 
 using UnkHyperBeamEntries_ovb0127 = base::global::CRntVector<UnkHyperBeamEntry_ovb0127>;
 

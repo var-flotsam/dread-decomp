@@ -11,13 +11,12 @@
 #include "base/reflection/UnkReflCast.h"
 #include "game/CAbilitySonar.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkSonarHits_l335b58.h"
 #include "game_s2/UnkRefPtr.h"
 #include "types.h"
 
 struct UnkAbilitySonar_l335b58;
 struct UnkSonarPulses_l335b58;
-struct UnkSonarTarget_l335b58;
-struct UnkSonarHits_l335b58 : base::UnkCountedArray<UnkSonarTarget_l335b58*, 64> {};
 
 // Signature as src/game/CActor/UnkRefPtrSlotReserve_b42.cpp defines it.
 template <class Tag>

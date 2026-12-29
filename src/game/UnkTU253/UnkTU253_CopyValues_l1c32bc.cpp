@@ -5,13 +5,8 @@
 
 #include "game/SaveListFlagsToPreviousAndOptionallyClear.h"
 #include "game/UnkTU253.h"
+#include "game/UnkValueTableOwner.h"
 #include "types.h"
-
-// What this file reads of an UnkSource_710020c780 (src/game_71001e2acc/fn_710020c780.cpp).
-struct UnkValueTableOwner {
-    u8 pad_0x0[0x78];
-    char* table;
-};
 
 static inline bool CanCopy(const u64& key, const f32* out) { return out && key != ~u64(0); }
 

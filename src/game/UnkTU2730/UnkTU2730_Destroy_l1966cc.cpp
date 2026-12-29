@@ -7,6 +7,10 @@
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "game/CInputComponent.h"
+#include "game/UnkRefList.h"
+#include "game/UnkRefListOwner.h"
+#include "game/UnkRefObj_011a78a8.h"
+#include "game/UnkRef_011a78a8.h"
 #include "game/UnkTU0.h"
 #include "game/UnkTU2661.h"
 #include "game/UnkTU2732.h"
@@ -28,54 +32,9 @@ void* fn_7100ddbf58(void* self);
 void fn_7101196ccc(void* self);
 void fn_7100141e6c(void* deleter, void* object);
 
-struct UnkRefObj_011a78a8 {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10();
-    s32 ref_count;
-};
-
-struct UnkRef_011a78a8 {
-    UnkRefObj_011a78a8* ptr;
-    ~UnkRef_011a78a8() {
-        if (auto* held = ptr; held && --held->ref_count == 0)
-            held->vf_0x10();
-    }
-};
-
 struct UnkRefNode_0x10 {
     UnkRef_011a78a8 ref;
     UnkRefNode_0x10* next;
-};
-
-// Pad: the bytes between the tail and the allocator.
-template <class Node, u32 Pad>
-struct UnkRefList {
-    u32 count;
-    Node* head;
-    Node* tail;
-    u8 unk_0x18[Pad];
-    base::IAllocator* allocator;
-
-    ~UnkRefList() {
-        for (Node* n = head; n;) {
-            Node* next = n->next;
-            n->ref.~UnkRef_011a78a8();
-            allocator->Free(n);
-            n = next;
-        }
-        count = 0;
-        head = nullptr;
-        tail = nullptr;
-    }
-};
-
-template <void** Vtable, class Node, u32 Pad>
-struct UnkRefListOwner {
-    void** vtable;
-    UnkRefList<Node, Pad> list;
-
-    ~UnkRefListOwner() { vtable = &Vtable[2]; }
 };
 
 using UnkOwnerD = UnkRefListOwner<g_unk_7101a4d918, UnkRefNode_0x10, 0>;

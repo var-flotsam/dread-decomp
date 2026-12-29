@@ -11,6 +11,7 @@
 #include "base/math/CVector.h"
 #include "base/math/Vector3.h"
 #include "game/CAIManager/CTunableAIManager.h"
+#include "game/UnkBlendLayer224.h"
 #include "game/UnkGuiRoot.h"
 #include "game/UnkRenderManager.h"
 #include "game/UnkTU257.h"
@@ -32,17 +33,6 @@ UnkSceneObject_lc93ff8* fn_7100c93ff8(UnkSceneMap_lc93ff8* map, base::core::CAss
 void fn_7100219698(UnkRenderManager* self, const f32* position, s32* a, s32* b, u32 c, u32 d, u32 e);
 u32 fn_7100219780(UnkRenderManager* self);
 u32 fn_7100219744(UnkRenderManager* self);
-
-// From src/game/UnkUnit224/fn_710019db08.cpp (the same definition).
-struct UnkBlendLayer224 {
-    u8 pad_0x0[0x148];
-    s32 kind;  // 0x148
-    u8 pad_0x14c[0x58];
-    u32 mode;  // 0x1a4
-    u8 pad_0x1a8[0x7];
-    bool additive;  // 0x1af
-};
-static_assert(__builtin_offsetof(UnkBlendLayer224, additive) == 0x1af, "UnkBlendLayer224 layout");
 
 void fn_710019dbf4(UnkBlendLayer224* self);
 void fn_710019db74(UnkBlendLayer224* self, f32 r, f32 g, f32 b, f32 a);

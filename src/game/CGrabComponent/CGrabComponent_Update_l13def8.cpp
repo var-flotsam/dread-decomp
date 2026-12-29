@@ -5,20 +5,12 @@
 #include "game/CAnimationComponent.h"
 #include "game/CGrabComponent.h"
 #include "game/UnkAnimationComponent.h"
+#include "game/UnkGrabActor_l13dbb4.h"
+#include "game/UnkGrabLink_l13dbb4.h"
 #include "types.h"
 
 struct UnkGrabComponent_ovb0057;
 struct UnkGrabComponent_l13dbb4;
-
-struct UnkGrabActor_l13dbb4 {
-    u8 pad_0x0[0x220];
-    UnkAnimationComponent* animation;  // 0x220
-};
-
-struct UnkGrabLink_l13dbb4 {
-    u8 pad_0x0[0x10];
-    UnkGrabActor_l13dbb4* target;  // 0x10
-};
 
 struct UnkGrabComponent_l13def8 {
     u8 pad_0x0[0x30];

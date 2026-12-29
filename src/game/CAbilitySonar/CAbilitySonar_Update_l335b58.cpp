@@ -7,6 +7,7 @@
 #include "base/global/CStrId.h"
 #include "game/CAbilitySonar.h"
 #include "game/CSpecialEnergyComponent.h"
+#include "game/UnkSonarHits_l335b58.h"
 #include "game/UnkSwitchObject.h"
 #include "game/UnkTU101.h"
 #include "game/UnkTU133.h"
@@ -30,9 +31,6 @@ struct UnkSonarPulse_l335b58 {
 };
 
 struct UnkSonarTarget_l335b58;
-
-// The objects the pulse reaches, nearest first.
-struct UnkSonarHits_l335b58 : base::UnkCountedArray<UnkSonarTarget_l335b58*, 64> {};
 
 // The pulses running.
 struct UnkSonarPulses_l335b58 : base::UnkCountedArray<UnkSonarPulse_l335b58*, 32> {};

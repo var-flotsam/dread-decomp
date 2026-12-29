@@ -7,6 +7,7 @@
 #include "base/global/CStrId.h"
 #include "game/CGameObject.h"
 #include "game/CGun.h"
+#include "game/UnkGunBillboardKey_ovb0049.h"
 #include "game/UnkRenderManager.h"
 #include "game/UnkTU243.h"
 #include "game/UnkTU272.h"
@@ -176,11 +177,6 @@ struct UnkGunBillboardItem_ovb0049 {
         fn_71001b7550(raw, value);
     }
     char* Raw() { return reinterpret_cast<char*>(billboard); }
-};
-
-struct UnkGunBillboardKey_ovb0049 {
-    s32 kind;
-    u8 index;
 };
 
 struct UnkGunBillboards_ovb0049 {

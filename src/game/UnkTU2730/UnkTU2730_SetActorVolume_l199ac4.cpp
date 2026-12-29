@@ -12,38 +12,20 @@
 #include "game/CAreaSoundComponent.h"
 #include "game/CAudioComponent.h"
 #include "game/CPositionalSoundComponent.h"
+#include "game/UnkAudio_l199ac4.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkMask.h"
+#include "game/UnkPositionalSound_l14bfac.h"
+#include "game/UnkSoundId_l199ac4.h"
 #include "game/UnkTU2523.h"
 #include "game/UnkTU2553.h"
 #include "game/UnkTU2730.h"
+#include "game/UnkVolumeSetting_l199ac4.h"
+#include "game/UnkVolumes_l199ac4.h"
 #include "game_s2/WeakHandle.h"
 #include "types.h"
 
 using base::reflection::ReflectedObject;
-
-struct UnkPositionalSound_l14bfac {
-    u8 unk_0x0[0x7c];
-    f32 volume;  // 0x7c
-    u8 unk_0x80[8];
-    base::snd::SoundHandle handles[2];  // 0x88
-};
-
-// The volumes a sound object is set to.
-struct UnkVolumes_l199ac4 {
-    f32 values[11];
-};
-
-// What a list entry keeps after its weak handle: the volumes and the fade time last set.
-struct UnkVolumeSetting_l199ac4 {
-    UnkVolumes_l199ac4 volumes;
-    f32 time;
-};
-
-struct UnkAudio_l199ac4 {
-    u8 pad_0x0[0xec];
-    UnkVolumes_l199ac4 volumes;  // 0xec
-};
 
 struct UnkSoundCtl_l199ac4 {
     u8 pad_0x0[0xb34];
@@ -52,11 +34,6 @@ struct UnkSoundCtl_l199ac4 {
     f32 field_0xb44;
     u8 pad_0xb48[0x10];
     f32 field_0xb58;
-};
-
-struct UnkSoundId_l199ac4 {
-    u8 pad_0x0[0x30];
-    u64 id;  // 0x30
 };
 
 struct UnkSoundActor_l199ac4 : base::reflection::ReflectedObject {

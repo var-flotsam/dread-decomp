@@ -13,6 +13,7 @@
 #include "game/UnkNavMeshCell.h"
 #include "game/UnkObject_0x100.h"
 #include "game/UnkTU365.h"
+#include "game/UnkWordObject.h"
 #include "reflected/CCharClass.h"
 #include "UnkClone.h"
 #include "types.h"
@@ -24,11 +25,6 @@ bool fn_71002b106c(UnkNavMesh* mesh, u16 cell_id, u8 side, u32 cell_flags, u32 n
 void fn_71002a6ab8(UnkCountedRefArrays_l2a6d38* self, const UnkCountedRefArrays_l2a6d38* other);
 
 __attribute__((visibility("hidden"))) extern const u64 g_unk_7101648ce0;
-
-struct UnkWordObject {
-    u32 field_0x0;
-    UnkObject_0x100 object;
-};
 
 struct UnkClone_fn_7100279a5c;
 using UnkPortalSlot_l2a6598 = UnkCloneElem<UnkClone_fn_7100279a5c, 8>;

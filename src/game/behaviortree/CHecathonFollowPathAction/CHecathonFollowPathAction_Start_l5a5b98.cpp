@@ -9,35 +9,17 @@
 #include "base/reflection/UnkReflCast.h"
 #include "game/behaviortree/CBehavior.h"
 #include "game/behaviortree/CFlyingFollowPathAction.h"
+#include "game/behaviortree/UnkHeldRef_l5a5b98.h"
+#include "game/behaviortree/UnkOptVec3_l5a5b98.h"
+#include "game/behaviortree/UnkOpt_l5a5b98.h"
+#include "game/behaviortree/UnkParamList_l5a5b98.h"
+#include "game/behaviortree/UnkParamSlot_l5a5b98.h"
+#include "game/behaviortree/UnkPathHolder_l5a5b98.h"
 #include "game_s2/UnkParams.h"
 #include "game_s2/WeakHandle.h"
 #include "types.h"
 
 using base::reflection::ReflectedObject;
-
-// An optional value: the value, then whether it is set.
-template <class T>
-struct UnkOpt_l5a5b98 {
-    T value;
-    bool has;
-
-    void Set(const T& v) {
-        value = v;
-        has = true;
-    }
-};
-
-struct UnkOptVec3_l5a5b98 {
-    base::math::Vector3 value;
-    bool has;
-
-    void Clear() {
-        value.x = 0.0f;
-        value.y = 0.0f;
-        value.z = 0.0f;
-        has = false;
-    }
-};
 
 // An optional path, 4-byte aligned.
 struct __attribute__((packed, aligned(4))) UnkOptPath_l5a5b98 {
@@ -47,33 +29,6 @@ struct __attribute__((packed, aligned(4))) UnkOptPath_l5a5b98 {
     void Set(u64 v) {
         value = v;
         has = true;
-    }
-};
-
-struct UnkParamSlot_l5a5b98 {
-    bool flag;
-    u64 field_0x8;
-    u64 field_0x10;
-
-    void Clear() {
-        flag = false;
-        field_0x8 = 0;
-        field_0x10 = 0;
-    }
-};
-
-// A list the request owns, freed through its allocator.
-struct UnkParamList_l5a5b98 {
-    bool flag;
-    void* data;
-    u32 size;
-    u32 capacity;
-
-    void Clear() {
-        flag = false;
-        data = nullptr;
-        size = 0;
-        capacity = 0;
     }
 };
 
@@ -160,24 +115,6 @@ struct UnkFollowPathRequest_l5a5b98 {
 static_assert(__builtin_offsetof(UnkFollowPathRequest_l5a5b98, node) == 0x98, "layout");
 static_assert(__builtin_offsetof(UnkFollowPathRequest_l5a5b98, list) == 0xd0, "layout");
 static_assert(sizeof(UnkFollowPathRequest_l5a5b98) == 0x108, "layout");
-
-// Keeps a counted reference for as long as it lives.
-struct UnkHeldRef_l5a5b98 {
-    WeakHandle* handle;
-
-    explicit UnkHeldRef_l5a5b98(WeakHandle* h) : handle(h) {
-        if (handle)
-            ++handle->ref_count;
-    }
-    ~UnkHeldRef_l5a5b98() { ResetRef(&handle); }
-
-    UnkWeakTarget* Target() const { return handle ? handle->target : nullptr; }
-};
-
-struct UnkPathHolder_l5a5b98 {
-    u8 pad_0x0[0x30];
-    u8 path[8];  // 0x30
-};
 
 // The Hecathon AI's path state.
 struct UnkPathState_l5a5b98 {

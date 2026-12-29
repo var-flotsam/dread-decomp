@@ -13,6 +13,7 @@
 #include "game/UnkGameManager.h"
 #include "game/UnkTU2510.h"
 #include "game/UnkTU365.h"
+#include "game/behaviortree/UnkChaseStaticZero_ovb0132.h"
 #include "types.h"
 
 using base::math::CVector2D;
@@ -160,11 +161,6 @@ struct UnkChaseAction_l37b7b4 {
 };
 
 // A zero whose constructor is not constexpr, so the static is guarded.
-struct UnkChaseStaticZero_ovb0132 {
-    u32 value;
-    UnkChaseStaticZero_ovb0132() : value(0) {}
-};
-
 inline const UnkChaseStaticZero_ovb0132& UnkChaseStaticZero() {
     static UnkChaseStaticZero_ovb0132 s_value asm("g_unk_71726b5354");
     return s_value;

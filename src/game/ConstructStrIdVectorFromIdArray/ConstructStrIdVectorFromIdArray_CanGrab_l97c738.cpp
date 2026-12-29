@@ -12,9 +12,11 @@
 #include "base/math/Vector3.h"
 #include "game/CInventoryComponent.h"
 #include "game/CSamusMagnetGloveMovementState/CParams.h"
+#include "game/UnkAirMoveState_B71a6.h"
 #include "game/UnkAirRequest_B71a6.h"
 #include "game/UnkGameBlackboard.h"
 #include "game/UnkItemProperties.h"
+#include "game/UnkOwner_l97e088.h"
 #include "game/UnkTU1450.h"
 #include "types.h"
 
@@ -26,12 +28,6 @@ using base::math::CVector3D;
 
 struct UnkInventory;
 struct UnkGrappleStart_l97c268;
-
-struct UnkAirMoveState_B71a6 {
-    void* vtable;
-    u8 pad_0x8[0x8];
-    s32 id;
-};
 
 struct UnkMovement_l97c738 {
     u8 pad_0x0[0x2d18];
@@ -69,11 +65,6 @@ struct UnkGrappleOwner_l97c738 {
     f32 z;  // 0x64
 
     CVector3D Position() const { return CVector3D{x, y, z}; }
-};
-
-struct UnkOwner_l97e088 {
-    u8 pad_0x0[0x270];
-    UnkInventory* inventory;
 };
 
 // The surface part of the request fn_71009a64cc fills.

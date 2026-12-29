@@ -8,6 +8,7 @@
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "game/CAccessPointCommanderComponent.h"
+#include "game/UnkApCallback_la6faf0.h"
 #include "game/UnkTU2615.h"
 #include "game/UnkTU2677.h"
 #include "types.h"
@@ -99,17 +100,6 @@ private:
         data = MoveTo(new_capacity);
         capacity = new_capacity;
     }
-};
-
-struct UnkAp_la6faf0;
-
-// A callback: an object and a function to call on it, taken by value; its copy constructor makes a caller
-// pass a copy's address.
-struct UnkApCallback_la6faf0 {
-    UnkAp_la6faf0* object;
-    void (*function)(UnkAp_la6faf0*);
-    UnkApCallback_la6faf0(UnkAp_la6faf0* o, void (*f)(UnkAp_la6faf0*)) : object(o), function(f) {}
-    UnkApCallback_la6faf0(const UnkApCallback_la6faf0& other) : object(other.object), function(other.function) {}
 };
 
 // The existing declaration (fn_7100a6faf0.cpp) returns void; this caller uses the bool it returns.

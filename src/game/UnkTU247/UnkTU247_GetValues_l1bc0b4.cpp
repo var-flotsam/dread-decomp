@@ -4,15 +4,10 @@
 #include <cstring>
 
 #include "game/SaveListFlagsToPreviousAndOptionallyClear.h"
+#include "game/UnkValueTableOwner.h"
 #include "types.h"
 
 struct UnkSource_710020c780;  // the owner, as src/game_71001e2acc/fn_710020c780.cpp names it
-
-// What this file reads of it.
-struct UnkValueTableOwner {
-    u8 pad_0x0[0x78];
-    char* table;
-};
 
 static inline bool CanCopy(const u64& key, const f32* out) { return out && key != ~u64(0); }
 

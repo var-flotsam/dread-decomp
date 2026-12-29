@@ -6,6 +6,9 @@
 #include "base/math/CVectorOps.h"
 #include "base/math/Matrix44.h"
 #include "base/math/UnkSegment2D.h"
+#include "game/UnkBallHitRef_l5cf2e8.h"
+#include "game/UnkBallHitVec_l5cf2e8.h"
+#include "game/UnkBallHit_l5cf2e8.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTU109.h"
 #include "game/UnkTU2510.h"
@@ -21,43 +24,6 @@ void fn_71005cfdc0(UnkInfesterBallAI_l5cfdc0* self, bool turn);
 struct UnkInfesterBallAI_ovb0128;
 struct UnkInfesterPoint_ovb0128;
 void CInfesterBallAIComponent_StartMovingToPoint(UnkInfesterBallAI_ovb0128* self, UnkInfesterPoint_ovb0128* point);
-
-// A reference to a counted object, released when the count drops to zero.
-struct UnkBallHitRef_l5cf2e8 {
-    base::RefCounted* ptr;
-
-    UnkBallHitRef_l5cf2e8() : ptr(nullptr) {}
-    ~UnkBallHitRef_l5cf2e8() {
-        if (base::RefCounted* p = ptr) {
-            if (--p->ref_count == 0)
-                p->Delete();
-        }
-    }
-};
-
-struct UnkBallHitVec_l5cf2e8 {
-    f32 x, y, z;
-
-    UnkBallHitVec_l5cf2e8(f32 x_, f32 y_, f32 z_) : x(x_), y(y_), z(z_) {}
-};
-
-// A collision hit (0x48 bytes).
-struct UnkBallHit_l5cf2e8 {
-    UnkBallHitRef_l5cf2e8 object;
-    UnkBallHitRef_l5cf2e8 field_0x8;
-    s32 id;
-    UnkBallHitVec_l5cf2e8 point;
-    UnkBallHitVec_l5cf2e8 field_0x20;
-    UnkBallHitVec_l5cf2e8 normal;
-    u32 field_0x38;
-    u32 flags;
-    u32 field_0x40;
-
-    UnkBallHit_l5cf2e8()
-        : id(-1), point(0.0f, 0.0f, 0.0f), field_0x20(0.0f, 0.0f, 0.0f), normal(0.0f, 0.0f, 0.0f), field_0x38(0),
-          flags(0), field_0x40(0) {}
-};
-static_assert(sizeof(UnkBallHit_l5cf2e8) == 0x48, "UnkBallHit_l5cf2e8 layout");
 
 // The segment query's callback object: the closest hit and the segment's origin.
 struct UnkBallSegmentQuery_l5cf2e8 {

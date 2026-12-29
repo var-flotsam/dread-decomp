@@ -8,6 +8,7 @@
 #include "../../../lib/lua/lua.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkReflTypedPtr.h"
+#include "game/UnkGameObjectTyped_ovb0115.h"
 #include "game/UnkTU2676.h"
 #include "game/lua_lib.h"
 #include "game_s2/WeakHandle.h"
@@ -56,11 +57,6 @@ int fn_7100fbc4e0(lua_State* L, UnkWeakTarget* object) {
 
 struct UnkGameObject_ovb0115 {
     virtual char* GetClass();
-};
-
-struct UnkGameObjectTyped_ovb0115 {
-    char* type;
-    void* obj;
 };
 
 // A game object's method closure: the name in the first upvalue, the object in the first argument.

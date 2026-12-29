@@ -3,6 +3,10 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/CVector4D.h"
 #include "base/math/CVectorOps.h"
+#include "game/UnkBoneConstantModel.h"
+#include "game/UnkBoneConstantOwner.h"
+#include "game/UnkBoneConstantResource.h"
+#include "game/UnkBoneConstantSlots.h"
 #include "game/UnkTU218.h"
 #include "game/UnkTU253.h"
 #include "types.h"
@@ -24,33 +28,11 @@ struct UnkBoneConstantNode {
 };
 static_assert(__builtin_offsetof(UnkBoneConstantNode, targetsB) == 0x2e0, "UnkBoneConstantNode layout");
 
-struct UnkBoneConstantSlots {
-    u8 pad_0x0[0x2c];
-    u32 count;  // 0x2c
-    u8 pad_0x30[0x18];
-    UnkBoneConstantNode** nodes;  // 0x48
-};
-
-struct UnkBoneConstantResource {
-    u8 pad_0x0[0x78];
-    UnkBoneConstantSlots* slots;  // 0x78
-};
-
 struct UnkBoneConstantModelData {
     u8 pad_0x0[0x138];
     UnkBoneConstantResource* resource;  // 0x138
 
     UnkBoneConstantNode* Node(u32 index) const { return resource->slots->nodes[index]; }
-};
-
-struct UnkBoneConstantModel {
-    u8 pad_0x0[0x50];
-    UnkBoneConstantModelData* data;  // 0x50
-};
-
-struct UnkBoneConstantOwner {
-    u8 pad_0x0[0x228];
-    UnkBoneConstantModel* model;  // 0x228
 };
 
 struct UnkBoneToConstant {

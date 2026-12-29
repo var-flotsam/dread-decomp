@@ -11,6 +11,7 @@
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "base/reflection.h"
+#include "base/reflection/UnkRecord_l25b7f4.h"
 #include "game/UnkTU341.h"
 #include "types.h"
 
@@ -18,13 +19,6 @@ using base::global::CRntDictionary;
 using base::global::CRntSmallDictionary;
 using base::global::CRntVector;
 using base::global::CStrId;
-
-// A record of the id map: polymorphic, destroyed out of line.
-struct UnkRecord_l25b7f4 {
-    void** vtable;
-    u8 pad_0x8[0x58];
-    ~UnkRecord_l25b7f4() { fn_7100262dd4(reinterpret_cast<char*>(this)); }
-};
 
 struct UnkMapRecord_ovb0036;
 

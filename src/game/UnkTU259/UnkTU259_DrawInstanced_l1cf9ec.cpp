@@ -5,7 +5,11 @@
 #include <string.h>
 
 #include "base/math/CVector.h"
+#include "game/UnkCmd_l1cfe44.h"
+#include "game/UnkDrawRange_l1cfe44.h"
 #include "game/UnkGfxJ_b0154.h"
+#include "game/UnkItem_l1cfe44.h"
+#include "game/UnkShape_l1cfe44.h"
 #include "game/UnkTU174.h"
 #include "game/UnkTU177.h"
 #include "game/UnkTU180.h"
@@ -24,39 +28,6 @@ extern __attribute__((visibility("hidden"))) s32 g_unk_716e595b78;  // flips bet
 extern __attribute__((visibility("hidden"))) f32 g_unk_716e589b68[];  // the matrices being uploaded
 void fn_7100162330(void* indices, UnkGfxBuffer252* instances);
 void fn_710015ac00(u32 a, u32 unused, u32 index, u32 b, u32 c, u32 d);
-
-struct UnkDrawRange_l1cfe44 {
-    u8 pad_0x0[8];
-    u32 field_0x8;
-    u32 field_0xc;
-    u8 pad_0x10[0x18];
-};
-
-struct UnkShape_l1cfe44 {
-    void* field_0x0;
-    void* field_0x8;
-    u8 pad_0x10[4];
-    u32 range_count;               // 0x14
-    UnkDrawRange_l1cfe44* ranges;  // 0x18
-};
-
-struct UnkItem_l1cfe44 {
-    u8 pad_0x0[0x18];
-    u32 field_0x18;
-    u8 pad_0x1c[0x48 - 0x1c];
-    u32 field_0x48;
-    u8 pad_0x4c[0x80 - 0x4c];
-    u8 field_0x80;
-    u8 pad_0x81[0xa9 - 0x81];
-    u8 field_0xa9;
-    u8 pad_0xaa[0xb0 - 0xaa];
-    u8 field_0xb0;
-};
-
-struct UnkCmd_l1cfe44 {
-    UnkShape_l1cfe44* shape;
-    UnkItem_l1cfe44* item;
-};
 
 // The model of a batch: one instance buffer per frame in flight, and the frame each was filled in.
 struct UnkModel_l1cf9ec {

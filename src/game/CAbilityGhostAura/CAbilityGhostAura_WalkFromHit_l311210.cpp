@@ -9,9 +9,11 @@
 #include "base/math/CVectorOps.h"
 #include "base/math/UnkSegment2D.h"
 #include "base/math/Vector3.h"
+#include "game/UnkGhostAuraWalkStep_l31526c.h"
 #include "game/UnkNavMeshCell.h"
 #include "game/UnkNavMeshHit.h"
 #include "game/UnkNavMeshManager.h"
+#include "game/UnkSideWalkStep_l315658.h"
 #include "game/UnkSweep2D.h"
 #include "game/UnkTU362.h"
 #include "game/UnkTU363.h"
@@ -35,14 +37,6 @@ struct UnkGhostAuraWalk_l31526c {
 };
 static_assert(__builtin_offsetof(UnkGhostAuraWalk_l31526c, normals) == 0x30, "layout");
 
-// The callback's captures, all by reference.
-struct UnkGhostAuraWalkStep_l31526c {
-    UnkGhostAuraWalk_l31526c** walk;
-    UnkVec2Result* position;
-    f32* remaining;
-    u8* forward;  // 0: the walk goes to the sides' start points; otherwise to their end points
-    f32* max_distance;
-};
 bool fn_710031526c(UnkGhostAuraWalkStep_l31526c* self, const UnkNavMeshCell* cell, const u8* side);
 
 // The walk so far: its length, the points reached and the normals of the sides crossed.
@@ -53,14 +47,6 @@ struct UnkSideWalk_l315658 {
     CRntVector<UnkVec2Result> normals;  // 0x30
 };
 
-// The callback's captures, all by reference.
-struct UnkSideWalkStep_l315658 {
-    UnkSideWalk_l315658** walk;
-    f32* remaining;
-    UnkVec2Result* position;
-    u8* reversed;  // not 0: the walk goes from the sides' end points to their start points
-    f32* max_distance;
-};
 bool fn_7100315658(UnkSideWalkStep_l315658* self, const UnkNavMeshCell* cell, const u8* side);
 
 static inline bool TakeStep(UnkGhostAuraWalkStep_l31526c& step, const UnkNavMeshCell* cell, const u8* side) {

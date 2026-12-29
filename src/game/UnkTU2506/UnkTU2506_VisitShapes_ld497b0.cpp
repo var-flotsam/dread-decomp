@@ -1,32 +1,14 @@
 // Unit 2506: hands every shape of the collision groups and of the loose list to the pair test
 // (fn_7100d498fc) with one shape's settings, deferring removals while the lists are walked.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "game/UnkPairTest_ld497b0.h"
+#include "game/UnkRecordIter_ld47a40.h"
 #include "game/UnkScenarioSub.h"
+#include "game/UnkShapeRecord_ld47a40.h"
 #include "game/UnkTU2178.h"
 #include "game/UnkTU2506.h"
 #include "game/UnkTU2510.h"
 #include "types.h"
-
-struct UnkShapeRecord_ld47a40 {
-    u8 pad_0x0[0x10];
-    UnkShape_ld47a40* shape;
-};
-
-// Walks a list of record slots, skipping the empty ones.
-struct UnkRecordIter_ld47a40 {
-    UnkShapeRecord_ld47a40** it;
-    UnkShapeRecord_ld47a40** last;
-
-    // Moves to the first filled slot from the current one; false once past the end.
-    bool FindLive() {
-        while (it != last) {
-            if (*it)
-                return true;
-            ++it;
-        }
-        return false;
-    }
-};
 
 #pragma pack(push, 4)
 struct UnkRecordList_ld47a40 {
@@ -61,17 +43,6 @@ struct UnkTracker_ld47a40 {
 };
 static_assert(__builtin_offsetof(UnkTracker_ld47a40, storage) == 0xbc, "layout");
 #pragma pack(pop)
-
-// The pair test's settings, held by reference as a capturing lambda would.
-struct UnkPairTest_ld497b0 {
-    UnkShape_ld47a40*& shape;
-    u32& value;
-    u32& layers;
-    u16& flags;
-    f32& time;
-    const UnkBounds_ld47a40& bounds;
-    UnkWorld_ld47a40* world;
-};
 
 void fn_7100d498fc(UnkPairTest_ld497b0* test, UnkShape_ld47a40* other);
 

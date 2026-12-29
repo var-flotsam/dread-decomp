@@ -4,16 +4,10 @@
 #include "base/math/Matrix44.h"
 #include "game/CSluggerSpitAttack.h"
 #include "game/UnkActor.h"
+#include "game/UnkSluggerRefCounted_l6c0e38.h"
 #include "game/UnkTU365.h"
 #include "game/UnkXformNode.h"
 #include "types.h"
-
-struct UnkSluggerRefCounted_l6c0e38 {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void Delete();
-    s32 ref_count;
-};
 
 // A counted reference; assigned by fn_71002a5d1c.
 struct UnkSluggerHandle_l6c0e38 {

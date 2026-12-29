@@ -8,6 +8,7 @@
 #include "game/SLogicPathNode.h"
 #include "game/UnkActor.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkMagnetPathHolder_b52.h"
 #include "game/UnkMinimapPathPoint.h"
 #include "game/UnkTU53.h"
 #include "game/behaviortree/CGoToWallFronPathAction.h"
@@ -16,11 +17,6 @@
 using base::math::CVector3D;
 
 struct UnkDashPath;
-
-struct UnkMagnetPathHolder_b52 {
-    u8 unk_0x0[0x40];
-    UnkDashPath* path;
-};
 
 struct UnkMagnetMovablePlatform_b52 {
     u8 unk_0x0[0x30];

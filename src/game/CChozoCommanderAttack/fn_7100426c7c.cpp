@@ -11,6 +11,7 @@
 #include "game/CAnimationComponent.h"
 #include "game/UnkActor.h"
 #include "game/UnkAnimationComponent.h"
+#include "game/UnkPosition.h"
 #include "types.h"
 
 using base::reflection::CClass;
@@ -33,12 +34,6 @@ struct UnkAimOwner {
     UnkActor* field_0x8;
     u8 pad_0x10[0x18];
     f32 field_0x28;
-};
-
-struct UnkPosition {
-    u32 field_0x0;
-    u32 field_0x4;
-    u32 field_0x8;
 };
 
 f32 CChozoCommanderAttack_GetDCShotAimAngle(UnkAimOwner* self, bool flag) {

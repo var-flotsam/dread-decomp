@@ -18,6 +18,7 @@
 #include "game/UnkTU230.h"
 #include "game/UnkTU259.h"
 #include "game/UnkTU58.h"
+#include "game/UnkViewport_b0154r.h"
 #include "types.h"
 
 struct UnkGraphicsSystem;
@@ -564,11 +565,6 @@ void fn_71001d4be4(UnkGfxS_b0154* self, UnkViewport_b0154s* viewport, f32 r, f32
         fn_710015e1f0(static_cast<UnkUniformTables*>(slots[0]), 1, location, 4, values);
     }
 }
-
-struct UnkViewport_b0154r {
-    s32 x, y, width, height;
-    f32 min_depth, max_depth;
-};
 
 
 struct UnkGfxR_b0154 {

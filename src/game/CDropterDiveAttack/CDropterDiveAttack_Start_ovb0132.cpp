@@ -10,6 +10,7 @@
 #include "game/CDropterDiveAttack.h"
 #include "game/UnkCollisionRecord.h"
 #include "game/UnkDropterDive_ovb0132.h"
+#include "game/UnkDropterMatrix_ovb0132.h"
 #include "game/UnkTU1501.h"
 #include "types.h"
 
@@ -20,16 +21,6 @@ struct UnkVec3fR;
 void RoundVector3ComponentsHalfAwayFromZero(UnkVec3fR* v);
 
 using base::math::CVector3D;
-
-// A transform as the collision object's vf_0x70 returns it: the translation column at +0xc, +0x1c, +0x2c.
-struct UnkDropterMatrix_ovb0132 {
-    u8 pad_0x0[0xc];
-    f32 x;
-    u8 pad_0x10[0xc];
-    f32 y;
-    u8 pad_0x20[0xc];
-    f32 z;
-};
 
 static inline UnkDropterMatrix_ovb0132* Transform(UnkCollisionObject* object) {
     return (*reinterpret_cast<UnkDropterMatrix_ovb0132* (***)(UnkCollisionObject*)>(object))[0x70 / 8](object);

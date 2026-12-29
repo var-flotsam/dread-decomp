@@ -2,6 +2,7 @@
 // run, or asks the run's state machine for the next level.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkCountedArray.h"
+#include "game/UnkRushTunable_ldca36c.h"
 #include "game/UnkTU2544.h"
 #include "types.h"
 
@@ -108,12 +109,6 @@ struct UnkSurvivalRun_ldca36c {
 };
 static_assert(__builtin_offsetof(UnkSurvivalRun_ldca36c, level) == 0x100, "layout");
 static_assert(__builtin_offsetof(UnkSurvivalRun_ldca36c, field_0xa38) == 0xa38, "layout");
-
-// The unit's tunable (g_unk_71727bd078), as read here.
-struct UnkRushTunable_ldca36c {
-    u8 pad_0x0[0x34];
-    s32 field_0x34;
-};
 
 struct UnkRush_dcca90;
 struct UnkBossRush_dccd90;

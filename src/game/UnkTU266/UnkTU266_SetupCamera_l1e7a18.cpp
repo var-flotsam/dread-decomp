@@ -3,6 +3,7 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/Matrix44.h"
 #include "game/UnkMat4f.h"
+#include "game/UnkMatrix44_197.h"
 #include "game/UnkTU178.h"
 #include "game/UnkTU244.h"
 #include "game/UnkTU54.h"
@@ -14,15 +15,6 @@ using base::math::Matrix44;
 using base::math::Vector3;
 
 struct UnkVec3_197;
-struct UnkMatrix44_197 {
-    f32 m[16];
-
-    UnkMatrix44_197& operator=(const UnkMatrix44_197& other) {
-        for (u32 i = 0; i < 16; ++i)
-            m[i] = other.m[i];
-        return *this;
-    }
-};
 struct UnkLookAtView;
 struct UnkGfxOwner_l1e7ec4;
 struct UnkCollector_l1e7ec4;

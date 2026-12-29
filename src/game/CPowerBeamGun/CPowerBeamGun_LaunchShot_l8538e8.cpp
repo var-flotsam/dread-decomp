@@ -16,6 +16,7 @@
 #include "game/CModelUpdaterComponent.h"
 #include "game/CShotManager/CTunableShotManager.h"
 #include "game/UnkBeamAnimation_ovb0138.h"
+#include "game/UnkBeamShot_ovb0138.h"
 #include "game/UnkBeamVec_ovb0138.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkGameManagerIdTable.h"
@@ -55,11 +56,6 @@ struct UnkBeamOwner_ovb0138 {
     void* field_0x228;
     u8 pad_0x230[0x2b0 - 0x230];
     void* field_0x2b0;
-};
-
-struct UnkBeamShot_ovb0138 {
-    u32 field_0x0;
-    bool field_0x4;
 };
 
 struct UnkPowerBeamGun_ovb0138 {

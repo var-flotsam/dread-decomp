@@ -1,11 +1,10 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../game_s7/UnkIter.h"
 #include "game/UnkTU2510.h"
+#include "game/UnkTrackedEntry.h"
 #include "types.h"
 #include <algorithm>
 
-// A tracked object's record: the object it stands for is `key`.
-struct UnkTrackedEntry { void* vt; u32 refCount; u32 pad; void* key; };
 struct UnkSet {
     void* vt;
     UnkTrackedEntry** slots;

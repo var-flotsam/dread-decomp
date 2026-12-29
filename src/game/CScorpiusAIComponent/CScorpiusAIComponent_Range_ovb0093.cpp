@@ -143,7 +143,6 @@ void fn_7100696c54(UnkScorpiusAI3_ovb0093* self) {
     self->field_0x14cc8 = 0;
 }
 
-// As src/game/CScorpiusAIComponent/CScorpiusAIComponent_Timeline_b59.cpp declares it.
 struct UnkScorpiusAI_b59a4;
 struct UnkScorpiusKey_b59a4;
 extern UnkScorpiusKey_b59a4 g_unk_7172704228 __attribute__((visibility("hidden")));

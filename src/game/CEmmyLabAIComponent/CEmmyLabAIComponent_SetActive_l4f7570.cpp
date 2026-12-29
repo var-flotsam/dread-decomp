@@ -5,6 +5,7 @@
 #include "../../game_s2/UnkSpitSend.h"
 #include "game/CAudioComponent.h"
 #include "game/CEnemyMovement.h"
+#include "game/UnkChannelMask_ovb0008.h"
 #include "game/UnkEmmyLabAI_A2_b70.h"
 #include "game/UnkTU811.h"
 #include "game/UnkTimelineCalls.h"
@@ -76,11 +77,6 @@ struct UnkEmmyLabTracking_l4f7570 {
         else
             PlayTimeline_l4f7570(timeline, &g_unk_7101649d00);
     }
-};
-
-struct UnkChannelMask_ovb0008 {
-    u32 bits;
-    UnkChannelMask_ovb0008() { bits = 0; }
 };
 
 inline const UnkChannelMask_ovb0008& NoChannels_ovb0008() {

@@ -13,6 +13,7 @@
 #include "game/CCharClassStartPointComponent.h"
 #include "game/UnkGameManagerDef.h"
 #include "game/UnkGameManagerIdTable.h"
+#include "game/UnkNamedKey_b0163.h"
 #include "game/UnkTU101.h"
 #include "game/UnkTU1176.h"
 #include "game/UnkTU1645.h"
@@ -42,10 +43,6 @@ using base::global::CFilePathStrId;
 struct lua_State;
 using base::reflection::ReflectedObject;
 
-struct UnkNamedKey_b0163 {
-    u8 pad_0x0[0x30];
-    u64 hash;  // 0x30
-};
 struct UnkWeakTarget;
 namespace base::snd { struct SoundSlot; }
 struct UnkEntitySoundComponent;

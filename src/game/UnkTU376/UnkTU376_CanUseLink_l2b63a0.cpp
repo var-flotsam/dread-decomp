@@ -3,6 +3,7 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/GetOrGrowOwnedListAt.h"
 #include "game/UnkNavMeshCell.h"
+#include "game/UnkSize2f.h"
 #include "game/UnkTU367.h"
 #include "types.h"
 
@@ -11,12 +12,6 @@ bool fn_710027c7c4(Mesh* mesh, u16* cell, u8* side, u32 flags, f32 limit);
 
 struct UnkNavLink;
 struct UnkNavMeshLinks;
-
-struct UnkSize2f {
-    f32 x, y;
-    UnkSize2f(f32 x, f32 y) : x(x), y(y) {}
-    UnkSize2f(const UnkSize2f& o) : x(o.x), y(o.y) {}
-};
 
 struct UnkSideRef_2b63a0 {
     u16 cell;

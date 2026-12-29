@@ -15,6 +15,9 @@
 #include "game/CGooplotAIComponent.h"
 #include "game/UnkActor.h"
 #include "game/UnkAssignedSlot.h"
+#include "game/UnkHitRef_l59aec4.h"
+#include "game/UnkHitVec_l59aec4.h"
+#include "game/UnkHit_l59aec4.h"
 #include "game/UnkNavMeshCell.h"
 #include "game/UnkNavMeshManager.h"
 #include "game/UnkTU365.h"
@@ -27,68 +30,6 @@ using base::math::CVector2D;
 using base::math::CVector3D;
 using base::math::Vector3;
 using base::reflection::ReflectedObject;
-
-// A reference to a counted object, released when the count drops to zero; assigned out of line.
-struct UnkHitRef_l59aec4 {
-    base::RefCounted* ptr;
-
-    UnkHitRef_l59aec4() : ptr(nullptr) {}
-    ~UnkHitRef_l59aec4() {
-        if (base::RefCounted* p = ptr) {
-            if (--p->ref_count == 0)
-                p->Delete();
-        }
-    }
-    UnkHitRef_l59aec4& operator=(const UnkHitRef_l59aec4& other) {
-        fn_71002a5d1c(reinterpret_cast<UnkAssignedSlot*>(this), reinterpret_cast<const UnkAssignedSlot*>(&other));
-        return *this;
-    }
-};
-
-struct UnkHitVec_l59aec4 {
-    f32 x, y, z;
-
-    UnkHitVec_l59aec4(f32 x_, f32 y_, f32 z_) : x(x_), y(y_), z(z_) {}
-    UnkHitVec_l59aec4& operator=(const UnkHitVec_l59aec4& o) {
-        x = o.x;
-        y = o.y;
-        z = o.z;
-        return *this;
-    }
-};
-
-// A collision hit (0x48 bytes): the object hit and a second reference, an id, the point, two
-// vectors and flags.
-struct UnkHit_l59aec4 {
-    UnkHitRef_l59aec4 object;
-    UnkHitRef_l59aec4 field_0x8;
-    s32 id;
-    UnkHitVec_l59aec4 point;
-    UnkHitVec_l59aec4 field_0x20;
-    UnkHitVec_l59aec4 normal;
-    u32 field_0x38;
-    u32 flags;
-    u32 field_0x40;
-
-    UnkHit_l59aec4()
-        : id(-1), point(0.0f, 0.0f, 0.0f), field_0x20(0.0f, 0.0f, 0.0f), normal(0.0f, 0.0f, 0.0f), field_0x38(0),
-          flags(0), field_0x40(0) {}
-    UnkHit_l59aec4& operator=(const UnkHit_l59aec4& o) {
-        if (&o == this)
-            return *this;
-        object = o.object;
-        field_0x8 = o.field_0x8;
-        id = o.id;
-        point = o.point;
-        field_0x20 = o.field_0x20;
-        normal = o.normal;
-        field_0x38 = o.field_0x38;
-        flags = o.flags;
-        field_0x40 = o.field_0x40;
-        return *this;
-    }
-};
-static_assert(sizeof(UnkHit_l59aec4) == 0x48, "UnkHit_l59aec4 layout");
 
 struct UnkGooplotAI_l59aec4;
 struct UnkJumpHit_l594d5c;

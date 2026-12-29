@@ -23,6 +23,7 @@
 #include "game/UnkAIPathSearch.h"
 #include "game/UnkActor.h"
 #include "game/UnkMotionRule.h"
+#include "game/UnkSabotoruUpdAI_A3_b75.h"
 #include "game/UnkStruct_71007142e8.h"
 #include "game/UnkTU1141.h"
 #include "game/UnkTU1728.h"
@@ -45,16 +46,6 @@ struct UnkActorTarget;
 struct UnkStruct_7101176ea8;
 struct UnkMotionTracks;
 struct UnkAIPathFollower;
-
-// The AI component as its blackboard update declares this function.
-struct UnkSabotoruUpdAI_A3_b75 {
-    u8 pad_0x0[0x30];
-    UnkActor* actor;
-    u8 pad_0x38[0x1260 - 0x38];
-    CBlackboard blackboard;  // 0x1260
-    u8 pad_0x1350[0x146e8 - 0x1260 - sizeof(CBlackboard)];
-    bool field_0x146e8;
-};
 
 // A vector copied member by member.
 struct UnkVec3_l6786ec : CVector3D {

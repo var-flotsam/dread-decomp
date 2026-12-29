@@ -11,6 +11,8 @@
 #include "game/CRumbleComponent.h"
 #include "game/UnkGameManagerIdTable.h"
 #include "game/UnkHandleTarget.h"
+#include "game/UnkRumbleWord.h"
+#include "game/UnkRumbleWords3.h"
 #include "game/UnkTU50.h"
 #include "types.h"
 
@@ -45,24 +47,6 @@ struct UnkRumbleParamsPath : CFilePathStrId {
             }
             data = d;
         }
-        return *this;
-    }
-};
-
-struct UnkRumbleWords3 {
-    u32 x, y, z;
-    UnkRumbleWords3& operator=(const UnkRumbleWords3& o) {
-        x = o.x;
-        y = o.y;
-        z = o.z;
-        return *this;
-    }
-};
-
-struct UnkRumbleWord {
-    u64 value;
-    UnkRumbleWord& operator=(const UnkRumbleWord& o) {
-        value = o.value;
         return *this;
     }
 };

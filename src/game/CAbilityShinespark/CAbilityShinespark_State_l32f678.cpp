@@ -6,14 +6,9 @@
 
 #include "base/math/Matrix44.h"
 #include "game/CAbilityShinespark.h"
+#include "game/UnkDirOut_b56.h"
 #include "game/UnkTU1501.h"
 #include "types.h"
-
-struct UnkDirOut_b56 {
-    f32 x;
-    f32 y;
-    f32 z;
-};
 
 // The angle limits, from the steepest down: four on the ground, four in the air.
 struct UnkShinesparkTunable_l32f678 {

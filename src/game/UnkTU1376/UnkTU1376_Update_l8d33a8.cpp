@@ -7,6 +7,7 @@
 #include "game/CItemLifeComponent.h"
 #include "game/UnkSlots.h"
 #include "game/UnkStruct_71727313d4.h"
+#include "game/UnkStruct_7172731404.h"
 #include "game/UnkTU1376.h"
 #include "game/UnkTU2523.h"
 #include "game/UnkTU2668.h"
@@ -15,20 +16,6 @@
 #include "types.h"
 
 using base::color::CColor4F;
-
-struct UnkStruct_7172731404 {
-    f32 field_0x0;
-    f32 field_0x4;
-    f32 field_0x8;
-    f32 field_0xc;
-    f32 field_0x10;
-    f32 field_0x14;
-    u64 field_0x18;
-    f32 field_0x20;
-    f32 field_0x24;
-    f32 field_0x28;
-    f32 field_0x2c;
-};
 
 struct UnkDoor_b0251;
 struct UnkDoorFlow_b0251;

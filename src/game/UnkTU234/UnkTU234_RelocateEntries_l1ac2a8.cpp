@@ -1,6 +1,7 @@
 // Unit 234 (msapi::res::CLightResource): moves the pointers in the resource block's linked list of
 // entries from one base address to another.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "game/UnkOwner_71001ac2a8.h"
 #include "types.h"
 
 struct UnkData_71001ac448;
@@ -13,10 +14,6 @@ struct UnkEntry_71001ac2a8 {
 struct UnkBlock_71001ac2a8 {
     u8 pad_0x0[0x8];
     UnkEntry_71001ac2a8* head;  // 0x8
-};
-
-struct UnkOwner_71001ac2a8 {
-    UnkBlock_71001ac2a8* block;  // 0x0
 };
 
 void fn_71001ac448(UnkOwner_71001ac2a8* self, UnkData_71001ac448* data, u8* from, u8* to);

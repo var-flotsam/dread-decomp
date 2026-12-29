@@ -7,6 +7,7 @@
 #include "base/CountedRef.h"
 #include "game/UnkTU108.h"
 #include "game/UnkTU365.h"
+#include "game/UnkTracker.h"
 #include "game_s2/UnkTarget.h"
 #include "game_s2/WeakHandle.h"
 #include "types.h"
@@ -18,11 +19,6 @@ struct UnkEntry {
 struct UnkLinkObject {
     u8 pad_0x0[0x10];
     void* field_0x10;
-};
-
-struct UnkTracker {
-    u8 pad_0x0[0x30];
-    UnkTarget* field_0x30;
 };
 
 // The handle the record refers to (base::RefCounted's layout); its target is at +0x10.

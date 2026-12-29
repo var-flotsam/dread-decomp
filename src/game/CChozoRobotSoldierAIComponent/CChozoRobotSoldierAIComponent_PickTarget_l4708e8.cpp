@@ -6,6 +6,8 @@
 #include "game/UnkActor.h"
 #include "game/UnkManager_71726af468.h"
 #include "game/UnkNavMeshHit.h"
+#include "game/UnkSoldierAI.h"
+#include "game/UnkSoldierAIRef.h"
 #include "game/UnkTU2702.h"
 #include "types.h"
 
@@ -20,15 +22,6 @@ void* fn_71002c5514(UnkTU392Ranker* self);
 u64 fn_71002c58a4(char* p0);
 UnkUnit392Filter_b69* fn_71002c5818(UnkUnit392Query_b69* self, void* arg);
 bool fn_7101109e8c(UnkAIComponent_CAIComponent* self, UnkNavMeshHit* side);
-
-struct UnkSoldierAI {
-    u8 pad_0x0[0x30];
-    UnkActor* owner;
-};
-
-struct UnkSoldierAIRef {
-    UnkSoldierAI* ai;
-};
 
 bool fn_710047494c(UnkSoldierAIRef* self, UnkActor* from, const UnkNavMeshHit* goal, u32* found, void* path);
 

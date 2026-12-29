@@ -11,7 +11,16 @@
 #include "base/reflection/UnkReflCast.h"
 #include "game/CAbilityShinespark.h"
 #include "game/UnkActor.h"
+#include "game/UnkAimMatrix.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkPlasmaCollider_l6b5c00.h"
+#include "game/UnkPlasmaHitComponent_l6b5c00.h"
+#include "game/UnkPlasmaHitEntity_l6b5c00.h"
+#include "game/UnkPlasmaHitObject_l6b5c00.h"
+#include "game/UnkPlasmaHit_l6b5c00.h"
+#include "game/UnkPlasmaQuery_l6b5c00.h"
+#include "game/UnkPlasmaRef_l6b5c00.h"
+#include "game/UnkPlasmaVec_l6b5c00.h"
 #include "game/UnkShape.h"
 #include "game/UnkTU365.h"
 #include "game/UnkTU54.h"
@@ -20,16 +29,6 @@
 
 using base::math::CVector2D;
 using base::math::CVector3D;
-
-struct UnkAimMatrix {
-    f32 m[16];
-
-    UnkAimMatrix& operator=(const UnkAimMatrix& other) {
-        for (s32 i = 0; i < 16; i++)
-            m[i] = other.m[i];
-        return *this;
-    }
-};
 
 void fn_71006afc28(void* self, const UnkAimMatrix* frame, const CVector3D* targetPos, f32* outAngle,
                    UnkAimMatrix* outMatrix, bool* inRange);
@@ -40,73 +39,6 @@ __attribute__((visibility("hidden"))) extern base::math::Vector3 g_unk_710164a6a
 struct UnkShakernaut_l6af8ec {
     u8 pad_0x0[0x30];
     UnkActor* actor;  // 0x30
-};
-
-// The component a hit belongs to; +0x30 is the actor that owns it.
-struct UnkPlasmaHitComponent_l6b5c00 {
-    virtual const base::reflection::CType* GetClass();
-    u8 pad_0x8[0x28];
-    UnkActor* actor;  // 0x30
-};
-
-struct UnkPlasmaHitEntity_l6b5c00 {
-    u8 pad_0x0[0x10];
-    UnkPlasmaHitComponent_l6b5c00* component;  // 0x10
-};
-
-struct UnkPlasmaHitObject_l6b5c00 : base::RefCounted {
-    UnkPlasmaHitEntity_l6b5c00* entity;  // 0x10
-};
-
-// A counted reference, released when the count drops to zero.
-template <class T>
-struct UnkPlasmaRef_l6b5c00 {
-    T* ptr;
-
-    UnkPlasmaRef_l6b5c00() : ptr(nullptr) {}
-    ~UnkPlasmaRef_l6b5c00() {
-        if (T* p = ptr) {
-            if (--p->ref_count == 0)
-                p->Delete();
-        }
-    }
-};
-
-struct UnkPlasmaVec_l6b5c00 {
-    f32 x, y, z;
-    UnkPlasmaVec_l6b5c00() : x(0.0f), y(0.0f), z(0.0f) {}
-};
-
-struct UnkPlasmaHit_l6b5c00 {
-    UnkPlasmaRef_l6b5c00<UnkPlasmaHitObject_l6b5c00> object;
-    UnkPlasmaRef_l6b5c00<base::RefCounted> field_0x8;
-    s32 id;
-    UnkPlasmaVec_l6b5c00 point;
-    UnkPlasmaVec_l6b5c00 field_0x20;
-    UnkPlasmaVec_l6b5c00 normal;
-    f32 fraction;
-    u32 flags;
-    u32 field_0x40;
-
-    UnkPlasmaHit_l6b5c00() : id(-1), fraction(0), flags(0), field_0x40(0) {}
-};
-static_assert(sizeof(UnkPlasmaHit_l6b5c00) == 0x48, "UnkPlasmaHit_l6b5c00 layout");
-
-struct UnkPlasmaQuery_l6b5c00 {
-    void** vtable;
-    UnkPlasmaHit_l6b5c00 hit;
-    bool field_0x50;
-
-    UnkPlasmaQuery_l6b5c00() {
-        vtable = g_unk_7101a23590 + 2;
-        field_0x50 = false;
-    }
-    ~UnkPlasmaQuery_l6b5c00() { vtable = g_unk_7101a20ed8 + 2; }
-};
-
-struct UnkPlasmaCollider_l6b5c00 {
-    u8 pad_0x0[0x3cc];
-    u32 mask;  // 0x3cc
 };
 
 // The actor that owns what was hit, if it was a collision component.

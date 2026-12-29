@@ -14,7 +14,10 @@
 #include "game/CAbilityShinespark.h"
 #include "game/CAnimationComponent.h"
 #include "game/CBlackboard.h"
+#include "game/UnkPointEntryB56.h"
+#include "game/UnkTimerB56.h"
 #include "game/UnkTypedValue.h"
+#include "game/UnkUnit443Vec3.h"
 #include "game/behaviortree/CBehavior.h"
 #include "game/behaviortree/CSwitchBetweenAIModesAction.h"
 #include "game_s2/UnkParams.h"
@@ -32,16 +35,6 @@ struct UnkAutoolPathTunable_l3c62c4 {
     bool follows_path;  // 0x21
 };
 
-struct UnkUnit443Vec3 {
-    f32 x;
-    f32 y;
-    f32 z;
-    UnkUnit443Vec3(f32 x_, f32 y_, f32 z_) : x(x_), y(y_), z(z_) {}
-    UnkUnit443Vec3(const UnkUnit443Vec3& o) : x(o.x), y(o.y), z(o.z) {}
-    UnkUnit443Vec3 operator*(f32 s) const { return UnkUnit443Vec3(x * s, y * s, z * s); }
-    UnkUnit443Vec3 operator+(const UnkUnit443Vec3& o) const { return UnkUnit443Vec3(x + o.x, y + o.y, z + o.z); }
-};
-
 struct UnkUnit443Self;
 UnkUnit443Vec3 CAISmartObjectComponent_GetUseOffsetPosition(const UnkUnit443Self* self);
 
@@ -56,24 +49,12 @@ static inline bool operator==(const CVector3D& a, const CVector3D& b) {
     return Near(a.x, b.x) && Near(a.y, b.y) && Near(a.z, b.z);
 }
 
-struct UnkTimerB56 {
-    u8 pad_0x0[0x48];
-    u32 start;  // 0x48
-    u8 pad_0x4c[0x4];
-    u32 value;  // 0x50
-};
-
 bool fn_7100360120(UnkTimerB56* self);
 
 // The smart object as this function reads it.
 struct UnkSmartObject_l3c62c4 {
     u8 pad_0x0[0x4c];
     f32 wait;  // 0x4c
-};
-
-struct UnkPointEntryB56 {
-    u8 pad_0x0[0x10];
-    UnkTimerB56* timer;  // 0x10
 };
 
 // The entries by position: values and keys in two parallel arrays, searched in order.

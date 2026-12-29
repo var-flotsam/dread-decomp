@@ -6,13 +6,9 @@
 #include "base/math/CVector.h"
 #include "game/CFXComponent.h"
 #include "game/CRinkaUnitComponent.h"
+#include "game/UnkRinkaEntry_ruc.h"
 #include "game/UnkSlots.h"
 #include "types.h"
-
-struct UnkRinkaEntry_ruc {
-    u8 pad_0x0[0x30];
-    u64 field_0x30;  // an effect name's hash
-};
 
 struct UnkRinkaControl_ruc;
 

@@ -4,14 +4,9 @@
 // and fn_7100286bb0 find), else 100 by 100. The size type has a user-provided copy, so it is
 // returned in memory (x8).
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "game/UnkSize2f.h"
 #include "game/UnkTU357.h"
 #include "types.h"
-
-struct UnkSize2f {
-    f32 x, y;
-    UnkSize2f(f32 x, f32 y) : x(x), y(y) {}
-    UnkSize2f(const UnkSize2f& o) : x(o.x), y(o.y) {}
-};
 
 // The providers' getters (vf_0x180, vf_0x1c0 and vf_0x230 of three different classes).
 struct UnkSizeProviderA {

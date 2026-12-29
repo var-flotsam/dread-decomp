@@ -4,41 +4,15 @@
 #include "base/UnkIdKindKey.h"
 #include "base/UnkLinkedList.h"
 #include "base/global/CRntVector.h"
+#include "game/UnkPathAI_ovb0146.h"
+#include "game/UnkPathList_ovb0146.h"
+#include "game/UnkPathNode_ovb0146.h"
+#include "game/UnkPathSeg_ovb0146.h"
+#include "game/UnkPathShape_ovb0146.h"
 #include "game/UnkTU2702.h"
 #include "types.h"
 
 float sqrtf(float);
-
-struct UnkPathSeg_ovb0146 {
-    UnkIdKindKey key;
-    f32 start[2];  // 0x4
-    f32 end[2];    // 0xc
-    f32 length;    // 0x14
-    f32 dir[2];    // 0x18
-};
-
-struct UnkPathNode_ovb0146 : UnkPathSeg_ovb0146 {
-    UnkPathNode_ovb0146* next;  // 0x20
-};
-static_assert(sizeof(UnkPathNode_ovb0146) == 0x28, "UnkPathNode_ovb0146 layout");
-
-struct UnkPathList_ovb0146 {
-    u8 pad_0x0[8];
-    base::UnkLinkedList<UnkPathNode_ovb0146> body;  // 0x8
-};
-
-struct UnkPathShape_ovb0146 {
-    u8 pad_0x0[0x23c];
-    f32 step;  // 0x23c
-};
-
-struct UnkPathAI_ovb0146 {
-    u8 pad_0x0[0x1520];
-    UnkPathList_ovb0146 list;  // 0x1520
-    u8 pad_0x1550[0x1610 - 0x1550];
-    UnkPathShape_ovb0146* shape;  // 0x1610
-};
-static_assert(__builtin_offsetof(UnkPathAI_ovb0146, shape) == 0x1610, "UnkPathAI_ovb0146 layout");
 
 static inline void SetEnd(UnkPathNode_ovb0146* n, const f32* p) {
     n->end[0] = p[0];

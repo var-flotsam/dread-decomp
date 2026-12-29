@@ -11,6 +11,8 @@
 #include "base/global/CStrId.h"
 #include "base/math/CVector.h"
 #include "game/CCaterzillaSpawnPointComponent.h"
+#include "game/UnkCaterzillaActor_ovb0054.h"
+#include "game/UnkCaterzillaTargetRef_ovb0054.h"
 #include "game/UnkTU341.h"
 #include "game/UnkTU55.h"
 #include "game_s2/WeakHandle.h"
@@ -20,20 +22,6 @@ using base::global::CRntString;
 using base::global::CStrId;
 using base::math::CVector2D;
 using base::math::CVector3D;
-
-struct UnkCaterzillaActor_ovb0054 {
-    u8 pad_0x0[0x44];
-    f32 x;  // 0x44
-    u8 pad_0x48[0xc];
-    f32 y;  // 0x54
-    u8 pad_0x58[0xc];
-    f32 z;  // 0x64
-};
-
-struct UnkCaterzillaTargetRef_ovb0054 {
-    u8 pad_0x0[0x10];
-    UnkCaterzillaActor_ovb0054* actor;  // 0x10
-};
 
 // A counted reference to the actor's weak handle (a base::CountedRef).
 struct UnkTargetHandle_la16c50 {

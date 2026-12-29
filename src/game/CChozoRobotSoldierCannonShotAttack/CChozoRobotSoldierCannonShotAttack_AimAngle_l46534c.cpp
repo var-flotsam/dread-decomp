@@ -4,6 +4,7 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CActionInstance.h"
 #include "game/CAIAimAction.h"
+#include "game/UnkPosition.h"
 #include "types.h"
 #include "base/global/CStrId.h"
 #include "base/math/Matrix44.h"
@@ -16,12 +17,6 @@
 #include "game/UnkTU1134.h"
 
 using UnkAimAction = UnkTrackAction;
-
-struct UnkPosition {
-    u32 field_0x0;
-    u32 field_0x4;
-    u32 field_0x8;
-};
 
 struct UnkCannonShotAimState_l46534c {
     void** vtable;

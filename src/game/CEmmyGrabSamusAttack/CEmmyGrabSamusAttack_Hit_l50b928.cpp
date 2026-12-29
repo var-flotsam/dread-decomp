@@ -15,6 +15,7 @@
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkCollisionRecord.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkGrabAnswer_ovb0014.h"
 #include "game/UnkStrId_71005077f8.h"
 #include "game/UnkTU1370.h"
 #include "game/UnkTU2523.h"
@@ -31,11 +32,6 @@ struct UnkDoorKeyOwner_dae8a4;
 struct UnkEmmyAIStagger_b57a3;
 struct UnkGrabAttack6_ovb0014;
 
-struct UnkGrabAnswer_ovb0014 {
-    f32 x, y, z;
-    UnkGrabAnswer_ovb0014() : x(0.0f), y(0.0f), z(0.0f) {}
-    UnkGrabAnswer_ovb0014(const UnkGrabAnswer_ovb0014& o) : x(o.x), y(o.y), z(o.z) {}
-};
 struct UnkGrabAim_ovb0014 {
     UnkGrabAnswer_ovb0014 answer;
     CVector2D dir;

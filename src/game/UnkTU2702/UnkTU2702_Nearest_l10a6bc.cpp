@@ -4,28 +4,17 @@
 #include "base/math/CVector.h"
 #include "game/UnkActor.h"
 #include "game/UnkTU2702.h"
+#include "game/UnkYamplotXAIView_l6f2de0.h"
+#include "game/UnkYamplotXCandidate_l6f2de0.h"
 #include "types.h"
 
 using base::math::CVector2D;
 using base::math::CVector3D;
 
-struct UnkYamplotXCandidate_l6f2de0 {
-    s16 id;    // 0x0, -1 for none
-    u8 slot;   // 0x2, 0xff for none
-    u8 pad_0x3[9];
-    f32 x;     // 0xc
-    f32 y;     // 0x10
-};
-
 struct UnkYamplotXPosOverride_l6f2de0 {
     f32 x;
     f32 y;
     bool valid;  // 0x8
-};
-
-struct UnkYamplotXAIView_l6f2de0 {
-    u8 pad_0x0[0x30];
-    UnkActor* owner;  // 0x30
 };
 
 inline f32 DistanceSq(const UnkYamplotXCandidate_l6f2de0* c, const CVector2D& pos) {

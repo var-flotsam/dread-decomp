@@ -15,6 +15,7 @@
 #include "game/CBossAIComponent.h"
 #include "game/GUI/CLabel.h"
 #include "game/GUI/CList.h"
+#include "game/UnkBossRushCallback_lb4b26c.h"
 #include "game/UnkBufferStringPool.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkGuiDisplayObject.h"
@@ -39,16 +40,6 @@ static const u64 kNumberLabel = 0xddd09e3d6b488a5c;
 static const u64 kNameLabel = 0x171879eb226445a8;
 static const u64 kTimeLabel = 0xe5069010dec17b68;
 static const u64 kPicture = 0xdb72222dbce61335;
-
-// What a button calls when it is activated.
-struct UnkBossRushCallback_lb4b26c {
-    void* object;
-    void (*function)(char*);
-
-    UnkBossRushCallback_lb4b26c(void* object, void (*function)(char*)) : object(object), function(function) {}
-    UnkBossRushCallback_lb4b26c(const UnkBossRushCallback_lb4b26c& other)
-        : object(other.object), function(other.function) {}
-};
 
 struct UnkLevelButton_laf5bcc : UnkGuiDisplayObject {
     u8 pad_0x198[0x290 - 0x198];

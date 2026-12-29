@@ -30,6 +30,7 @@
 #include "game/GetOrGrowOwnedListAt.h"
 #include "game/UnkActor.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkGrabAnswer_ovb0014.h"
 #include "game/UnkGrabVec_b58a3.h"
 #include "game/UnkKraidCreatureVec.h"
 #include "game/UnkNavMeshCell.h"
@@ -383,13 +384,6 @@ struct UnkGrabOwner_ovb0014 {
 struct UnkGrabAttack6_ovb0014 {
     u8 pad_0x0[0x8];
     UnkGrabOwner_ovb0014* owner;
-};
-
-// The answer of the owner's component at +0x228 and a 2D direction.
-struct UnkGrabAnswer_ovb0014 {
-    f32 x, y, z;
-    UnkGrabAnswer_ovb0014() : x(0.0f), y(0.0f), z(0.0f) {}
-    UnkGrabAnswer_ovb0014(const UnkGrabAnswer_ovb0014& o) : x(o.x), y(o.y), z(o.z) {}
 };
 
 struct UnkGrabAim_ovb0014 {

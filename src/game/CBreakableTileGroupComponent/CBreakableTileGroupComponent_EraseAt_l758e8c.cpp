@@ -6,23 +6,11 @@
 
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
+#include "game/UnkTileEntries_l758e8c.h"
+#include "game/UnkTileEntry_l758e8c.h"
 #include "types.h"
 
 using base::global::CStrId;
-
-// An entry of a record's array; destroyed through its vtable.
-struct UnkTileEntry_l758e8c {
-    virtual ~UnkTileEntry_l758e8c();
-    u8 pad_0x8[0x38];
-};
-
-// The record's entries, freed with the record.
-struct UnkTileEntries_l758e8c {
-    base::global::CRntVector<UnkTileEntry_l758e8c> entries;
-
-    UnkTileEntries_l758e8c(UnkTileEntries_l758e8c&&) = default;
-    ~UnkTileEntries_l758e8c() { entries.Free(); }
-};
 
 struct UnkTileRecord_l758e8c {
     u64 field_0x0;

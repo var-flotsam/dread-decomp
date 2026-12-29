@@ -2,6 +2,7 @@
 // and stores a copy of the reflected value `value` in the entry fn_71000f0f38 finds or makes for
 // its type.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "base/UnkUnit94Holder.h"
 #include "base/reflection/UnkReflCast.h"
 #include "base/reflection/UnkReflObjectRead.h"
 #include "base/reflection/UnkReflValue.h"
@@ -13,13 +14,6 @@ using base::reflection::UnkReflValue;
 struct UnkUnit94Entry {
     u8 pad_0x0[0x8];
     UnkReflValue value;
-};
-
-struct UnkUnit94Holder {
-    u32 id;
-    u32 field_0x4;
-    u8 pad_0x8[0x5468 - 0x8];
-    bool field_0x5468;
 };
 
 UnkUnit94Entry* fn_71000f0f38(UnkUnit94Holder* self, const CType* type);
