@@ -13,32 +13,11 @@
 #include "game/UnkSweep2D.h"
 #include "game/UnkTU363.h"
 #include "game/UnkTU55.h"
+#include "game/UnkTU811.h"
 #include "types.h"
 
 using base::math::CVector2D;
 using base::math::CVector3D;
-
-// A 2D point that is returned and passed in memory; it can be made from the x and y of a 3D one.
-struct UnkPoint_l54a3a8 {
-    f32 x;
-    f32 y;
-
-    UnkPoint_l54a3a8(f32 x_, f32 y_) : x(x_), y(y_) {}
-    UnkPoint_l54a3a8(const CVector3D& v) { fn_710007b430(reinterpret_cast<CVector2D*>(this), &v); }
-    UnkPoint_l54a3a8(const UnkPoint_l54a3a8& o) : x(o.x), y(o.y) {}
-    UnkPoint_l54a3a8& operator=(const UnkPoint_l54a3a8& o) {
-        x = o.x;
-        y = o.y;
-        return *this;
-    }
-
-    UnkPoint_l54a3a8 operator+(const UnkPoint_l54a3a8& o) const { return UnkPoint_l54a3a8(x + o.x, y + o.y); }
-    UnkPoint_l54a3a8 operator-(const UnkPoint_l54a3a8& o) const { return UnkPoint_l54a3a8(x - o.x, y - o.y); }
-    bool operator==(const UnkPoint_l54a3a8& o) const {
-        return x - g_unk_7101647774 <= o.x && x + g_unk_7101647774 >= o.x && y - g_unk_7101647774 <= o.y &&
-               g_unk_7101647774 + y >= o.y;
-    }
-};
 
 struct UnkSweep_l54a3a8 {
     UnkPoint_l54a3a8 start;
