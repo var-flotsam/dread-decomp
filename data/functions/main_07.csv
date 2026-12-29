@@ -1093,11 +1093,11 @@ address,size,name,name_source,subsystem,status
 0x710073d9c0,4800,fn_710073d9c0,unknown,game/components?,U
 0x710073ec80,336,fn_710073ec80,unknown,game/components?,O
 0x710073edd0,120,fn_710073edd0,unknown,game/components?,O
-0x710073ee48,2420,fn_710073ee48,unknown,game/components?,U
+0x710073ee48,2420,fn_710073ee48,unknown,game/components?,O
 0x710073f7bc,204,fn_710073f7bc,unknown,game/components?,O
 0x710073f888,1568,fn_710073f888,unknown,game/components?,m
-0x710073fea8,2040,fn_710073fea8,unknown,game/components?,U
-0x71007406a0,2408,fn_71007406a0,unknown,game/components?,U
+0x710073fea8,2040,fn_710073fea8,unknown,game/components?,O
+0x71007406a0,2408,fn_71007406a0,unknown,game/components?,O
 0x7100741008,156,fn_7100741008,unknown,game/components?,O
 0x71007410a4,424,fn_71007410a4,unknown,game/components?,O
 0x710074124c,2140,fn_710074124c,unknown,game/components?,U
