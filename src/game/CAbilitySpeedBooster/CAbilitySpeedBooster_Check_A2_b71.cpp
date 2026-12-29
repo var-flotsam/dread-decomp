@@ -7,6 +7,7 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CAbilitySpeedBooster.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkSlomoFlags.h"
 #include "types.h"
 
 // As src/game/UnkUnit435/UnkUnit435_OnSameId.cpp declares it.
@@ -53,8 +54,8 @@ struct UnkSpeedBooster2_A2_b71 {
 
 void fn_710033e348(UnkSpeedBooster2_A2_b71* self) {
     UnkGameManager* manager = g_unk_7101d47310;
-    const u8* bytes = reinterpret_cast<const u8*>(manager);
-    if ((manager->field_0xc8 != 0 || manager->field_0x10c) && bytes[0xc4] && !bytes[0xc6]) {
+    const UnkSlomoFlags* slomo = reinterpret_cast<const UnkSlomoFlags*>(&manager->field_0xc4);
+    if ((manager->field_0xc8 != 0 || manager->field_0x10c) && slomo->enabled && !slomo->paused) {
         fn_710033cd50(reinterpret_cast<UnkUnit435Self*>(self), 1);
         return;
     }

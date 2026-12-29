@@ -17,6 +17,7 @@
 #include "game/CInventoryComponent.h"
 #include "game/UnkGameBlackboard.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkGameManagerMembers.h"
 #include "game/UnkRecord_7101147868.h"
 #include "game/UnkTU2553.h"
 #include "game/UnkTU2569.h"
@@ -53,11 +54,6 @@ struct UnkGunEvent_l841f60 {
     u8 field_0xc;
 };
 struct UnkGunDispatcher_l841f60;
-
-struct UnkItemGameManager_l142a28 {
-    u8 pad_0x0[0x1ba8];
-    u8 dispatcher[1];  // 0x1ba8
-};
 
 // The items reported: true for one reported as an ability, false for one reported as an item.
 struct UnkKnownItems_l142a28 : CRntSmallDictionary<CStrId, bool> {
@@ -139,7 +135,7 @@ static inline UnkGunEvent_l841f60 AmountEvent(const CStrId& item, f32 old, f32 a
 }
 
 // Tells the gun's listeners an item's new amount.
-static inline void NotifyAmount(UnkItemGameManager_l142a28* manager, const CGameBBPropID& item, f32 old,
+static inline void NotifyAmount(UnkGameManagerMembers* manager, const CGameBBPropID& item, f32 old,
                                 f32 amount) {
     CStrId id = item.id;
     fn_7100841f60(reinterpret_cast<UnkGunDispatcher_l841f60*>(&manager->dispatcher), AmountEvent(id, old, amount));
@@ -200,7 +196,7 @@ void fn_7101142a28(UnkInventory* inventory, const CGameBBPropID& item, f32 amoun
             StoreAmount(&manager->field_0x968, self->section, item, amount);
     }
     if (a && reinterpret_cast<UnkPlayer*>(self->owner) == fn_7100dec788(g_unk_7101d47310))
-        NotifyAmount(reinterpret_cast<UnkItemGameManager_l142a28*>(g_unk_7101d47310), item, old, amount);
+        NotifyAmount(reinterpret_cast<UnkGameManagerMembers*>(g_unk_7101d47310), item, old, amount);
 
     if (!c || !Board()->enabled || !self->owner->reports_items)
         return;

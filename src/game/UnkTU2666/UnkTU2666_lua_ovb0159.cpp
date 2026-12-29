@@ -17,6 +17,7 @@
 #include "game/UnkModel.h"
 #include "game/UnkMusicMode.h"
 #include "game/UnkRenderManager.h"
+#include "game/UnkScenario_l19fe50.h"
 #include "game/UnkTU0.h"
 #include "game/UnkTU23.h"
 #include "game/UnkTU2553.h"
@@ -207,7 +208,8 @@ s32 fn_7101084270(lua_State* L) {
     const char* name;
     if (fn_71010c0270(L, "s", &name)) {
         if (UnkGameManagerSub_0x608* sub = g_unk_7101d47310->field_0x608) {
-            UnkArenaEntries_ovb0108* entries = reinterpret_cast<UnkArenaEntries_ovb0108*>(reinterpret_cast<u8*>(sub) + 0x858);
+            UnkArenaEntries_ovb0108* entries =
+                reinterpret_cast<UnkArenaEntries_ovb0108*>(reinterpret_cast<UnkScenario_l19fe50*>(sub)->field_0x858);
             CStrId id(name, true);
             fn_7100e14ec0(entries, id);
         }

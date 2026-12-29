@@ -19,6 +19,7 @@
 #include "game/UnkGameBlackboard.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkGameManagerIdTable.h"
+#include "game/UnkGameManagerMembers.h"
 #include "game/UnkTU0.h"
 #include "game/UnkTU101.h"
 #include "game/UnkTU1645.h"
@@ -72,12 +73,6 @@ struct UnkDialogText {
 
 void fn_7100fb9564(void* object);
 
-// The dialog target behind the game manager's +0x2260 (its +0x10) and what opens a page on it.
-struct UnkDialogHolder_fb89b4 {
-    u8 unk_0x0[0x10];
-    void* target;
-};
-
 // Opens a page with the text `key` names on the dialog target, when the blackboard's dialog mode
 // (2 unless set) is 2; closing it calls fn_7100fb9564 with `owner`.
 void fn_7100fb89b4(UnkAdamDialog* owner, const CStrId& key, void* arg2, const CStrId& arg3) {
@@ -87,8 +82,7 @@ void fn_7100fb89b4(UnkAdamDialog* owner, const CStrId& key, void* arg2, const CS
     const CGameBBPropID& name = Qid(reinterpret_cast<UnkDialogDef&>(g_unk_7172759b50));
     if (CBlackboard::CSection* s = fn_7101047270(blackboard, section))
         fn_7100395a30(s, &name, &mode);
-    UnkDialogHolder_fb89b4* holder =
-        *reinterpret_cast<UnkDialogHolder_fb89b4**>(reinterpret_cast<char*>(g_unk_7101d47310) + 0x2260);
+    UnkCompositionRef_l187644* holder = reinterpret_cast<UnkGameManagerMembers*>(g_unk_7101d47310)->dialog;
     if (!holder)
         return;
     void* target = holder->target;

@@ -11,6 +11,7 @@
 #include "game/UnkGameManager.h"
 #include "game/UnkGuiDisplayObject.h"
 #include "game/UnkGuiEvent.h"
+#include "game/UnkGameManagerMembers.h"
 #include "game/UnkMissionLogTarget_ovb0079.h"
 #include "game/sound/CMusicManager.h"
 #include "game/sound/CMusicManager/CTunableMusicManager.h"
@@ -66,11 +67,6 @@ void fn_7100fb9564(void* object) {
 
 void fn_7100b02384(UnkMissionLogTarget_ovb0079* self);
 
-struct UnkDialogHolder {
-    u8 unk_0x0[0x10];
-    UnkMissionLogTarget_ovb0079* target;
-};
-
 static inline void* MusicManager() {
     void* manager = g_unk_71726bc560;
     if (!manager) {
@@ -86,10 +82,9 @@ void fn_7100fb927c(UnkDialogState_ovb0215* self) {
     for (u64 i = 0; i < self->id_count; ++i)
         self->ids[i].Reset();
     self->id_count = 0;
-    UnkDialogHolder* holder =
-        *reinterpret_cast<UnkDialogHolder**>(reinterpret_cast<char*>(g_unk_7101d47310) + 0x2260);
+    UnkCompositionRef_l187644* holder = reinterpret_cast<UnkGameManagerMembers*>(g_unk_7101d47310)->dialog;
     if (holder) {
-        if (UnkMissionLogTarget_ovb0079* target = holder->target) {
+        if (UnkMissionLogTarget_ovb0079* target = reinterpret_cast<UnkMissionLogTarget_ovb0079*>(holder->target)) {
             UnkGuiEvent event;
             {
                 s32 kind = 0x12;

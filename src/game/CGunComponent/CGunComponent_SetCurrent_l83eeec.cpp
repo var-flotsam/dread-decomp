@@ -10,6 +10,7 @@
 #include "game/CCharClassTweakPlayRateTrack.h"
 #include "game/CGunComponent.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkGameManagerMembers.h"
 #include "game/UnkTU2553.h"
 #include "types.h"
 
@@ -83,12 +84,6 @@ struct UnkGun_l83eeec {
     bool field_0x189;
 };
 static_assert(__builtin_offsetof(UnkGun_l83eeec, field_0x189) == 0x189, "layout");
-
-// The game manager as far as this function reads it.
-struct UnkGunGameManager_l83eeec {
-    u8 pad_0x0[0x1ba8];
-    u8 dispatcher;  // 0x1ba8
-};
 
 static inline UnkGunTunable_l83eeec* GunTunable() {
     return reinterpret_cast<UnkGunTunable_l83eeec*>(&g_tunable_char_class_tweak_play_rate_track);
@@ -166,7 +161,7 @@ void fn_710083eeec(UnkGun_l83eeec* self, UnkGunWeapon_l83eeec* weapon, bool unus
     UpdateMode(self);
     if (notify) {
         // Tells the listeners the weapon's id, with a scale of 1.
-        auto* manager = reinterpret_cast<UnkGunGameManager_l83eeec*>(g_unk_7101d47310);
+        auto* manager = reinterpret_cast<UnkGameManagerMembers*>(g_unk_7101d47310);
         CStrId id = weapon->id;
         fn_7100841f60(reinterpret_cast<UnkGunDispatcher_l841f60*>(&manager->dispatcher),
                       UnkGunEvent_l841f60{id, 0x3f800000 /* 1.0f */, false});

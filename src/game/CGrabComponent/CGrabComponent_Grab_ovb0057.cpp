@@ -23,6 +23,7 @@
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkBufferStringPool.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkGameManagerMembers.h"
 #include "game/UnkGameManagerIdTable.h"
 #include "game/UnkSubAreaGuiCache.h"
 #include "game/UnkTU1730.h"
@@ -442,18 +443,10 @@ void CGrabComponent_RemoveFromGrabComponentList(UnkGrabComponent_ovb0057* self) 
         Erase(&g_unk_7172a090b8, n);
 }
 
-// The game manager's list of entities (its +0x2638).
-struct UnkGrabEntityNode_ovb0057 {
-    void* field_0x0;
-    UnkGrabActor_ovb0057* entity;
-    UnkGrabEntityNode_ovb0057* next;
-};
-
 void fn_710113bf5c(UnkGrabComponent_ovb0057* self, bool flag) {
-    for (UnkGrabEntityNode_ovb0057* n = *reinterpret_cast<UnkGrabEntityNode_ovb0057**>(
-             reinterpret_cast<char*>(g_unk_7101d47310) + 0x2638);
+    for (UnkGameManagerEntityNode* n = reinterpret_cast<UnkGameManagerMembers*>(g_unk_7101d47310)->entities;
          n; n = n->next) {
-        UnkGrabActor_ovb0057* e = n->entity;
+        UnkGrabActor_ovb0057* e = static_cast<UnkGrabActor_ovb0057*>(n->entity);
         if (!e)
             continue;
         if (!fn_710009d50c(e->refl_GetDynamicClass(), fn_7100d70c20()))
