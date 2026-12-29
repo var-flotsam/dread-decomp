@@ -84,38 +84,8 @@ struct UnkUnit280RecordRef_b59 {
     UnkUnit280RecordRef_b59(const UnkUnit280RecordRef_b59& o) { fn_71001fe260(this, &o); }
 };
 
-struct UnkUnit280Array_b59 {
-    u64* data;
-    u32 count;
-    u32 capacity;
-    u32 step;
-    bool field_0x14;
-    u32 flags;
-    base::IAllocator* allocator;
-
-    UnkUnit280Array_b59(const UnkUnit280Array_b59& o)
-        : data(nullptr), count(0), capacity(0), step(o.step), field_0x14(o.field_0x14), flags(o.flags),
-          allocator(o.allocator) {
-        u32 cap = o.capacity;
-        u64* p;
-        if (capacity < cap) {
-            p = static_cast<u64*>(allocator->Allocate((u64)cap * sizeof(u64), 8, flags));
-            if (data) {
-                __builtin_memcpy(p, data, (u64)count * sizeof(u64));
-                allocator->Free(data);
-            }
-            data = p;
-            capacity = cap;
-        } else {
-            p = data;
-        }
-        __builtin_memcpy(p, o.data, (u64)o.count * sizeof(u64));
-        count = o.count;
-    }
-};
-
 struct UnkUnit280Value_b59 {
-    UnkUnit280Array_b59 entries;
+    base::global::CRntVector<u64> entries;
     struct {
         u32 words[8];
     } field_0x28;

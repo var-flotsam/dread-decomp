@@ -77,7 +77,7 @@ struct UnkDashSlashAttack2_b0237 {
 
 void fn_71004684d0(UnkDashSlashAttack2_b0237* self) {
     UnkDashSlashOwner2_b0237* owner = self->owner;
-    *reinterpret_cast<u32*>(&self->field_0x3c) = 0;
+    self->field_0x3c = 0.0f;
     UnkStruct_7101176ea8* actions = owner->actions;
     if (!actions)
         return;
@@ -116,12 +116,12 @@ struct UnkDashSlashStart_b0237 {
 void fn_7100468638(UnkDashSlashStart_b0237* self) {
     fn_71003608ac(reinterpret_cast<UnkAttackBase*>(self));
     UnkActor* owner = self->owner;
-    u32 x = *reinterpret_cast<u32*>(&owner->field_0x44);
-    u32 y = *reinterpret_cast<u32*>(&owner->field_0x54);
-    u32 z = *reinterpret_cast<u32*>(&owner->field_0x64);
-    *reinterpret_cast<u32*>(&self->field_0x30[0]) = x;
-    *reinterpret_cast<u32*>(&self->field_0x30[1]) = y;
-    *reinterpret_cast<u32*>(&self->field_0x30[2]) = z;
+    f32 x = owner->field_0x44;
+    f32 y = owner->field_0x54;
+    f32 z = owner->field_0x64;
+    self->field_0x30[0] = x;
+    self->field_0x30[1] = y;
+    self->field_0x30[2] = z;
     bool hit = false;
     if (UnkAnimationComponent* animation = static_cast<UnkAnimationComponent*>(self->owner->field_0x220)) {
         UnkStrIdData_b0237* id = *reinterpret_cast<UnkStrIdData_b0237**>(g_unk_71726cbb88);

@@ -20,9 +20,7 @@ void CModelUpdaterComponent_ReleaseModelAndApplyPath(void* object, const void* p
 struct UnkPathData_A5_b67 {
     u8 pad_0x0[0x10];
     u8 path[0x34];
-    union {
-        s32 count;
-    };
+    s32 count;
 };
 
 // CStrId's copy assignment (base/global/CStrId.h) on the file-path pool.

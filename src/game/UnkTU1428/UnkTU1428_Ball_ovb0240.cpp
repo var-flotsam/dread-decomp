@@ -383,9 +383,7 @@ struct UnkPresetName_eb64 {
     u8 pad_0x0[0x10];
     CRntString text;  // 0x10
     u8 pad_0x10[0x44 - 0x10 - sizeof(CRntString)];
-    union {
-        s32 use_count;  // 0x44
-    };
+    s32 use_count;  // 0x44
 };
 
 struct UnkMorphBallSub_eb64 {

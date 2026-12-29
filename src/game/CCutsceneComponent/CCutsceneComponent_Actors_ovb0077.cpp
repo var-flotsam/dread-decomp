@@ -59,39 +59,6 @@ CStrId* fn_71007ab7d8(CStrId* self, const u32* value) {
     return self;
 }
 
-// A byte array with the engine array's layout, assigned with memcpy.
-struct UnkByteArray_ovb0077 {
-    u8* data;
-    u32 count;
-    u32 capacity;
-    u32 step;
-    bool field_0x14;
-    u32 flags;
-    base::IAllocator* allocator;
-
-    UnkByteArray_ovb0077& operator=(const UnkByteArray_ovb0077& o) {
-        if (this != &o) {
-            count = 0;
-            u32 n = o.capacity;
-            u8* p;
-            if (capacity < n) {
-                p = static_cast<u8*>(allocator->Allocate(n, 8, flags));
-                if (data) {
-                    __builtin_memcpy(p, data, count);
-                    allocator->Free(data);
-                }
-                data = p;
-                capacity = n;
-            } else {
-                p = data;
-            }
-            __builtin_memcpy(p, o.data, o.count);
-            count = o.count;
-        }
-        return *this;
-    }
-};
-
 class UnkSub_ovb0077 {
 public:
     virtual void vf_0x0();
@@ -116,7 +83,7 @@ public:
 
     __attribute__((always_inline)) UnkCutsceneEntry_ovb0077& operator=(const UnkCutsceneEntry_ovb0077&) = default;
 
-    UnkByteArray_ovb0077 buffer;
+    base::global::CRntVector<u8> buffer;
     CStrId id;
     UnkSub_ovb0077 sub;
     u32 field_0x78;
@@ -508,15 +475,7 @@ bool fn_71007aa610(UnkCutsceneComponent_ovb0077* self) {
 // Resizes the array to n elements, zeroing the new ones.
 static inline void Resize(base::global::CRntVector<u8>* v, u32 n) {
     if (v->count < n) {
-        if (v->capacity < n) {
-            u8* p = static_cast<u8*>(v->allocator->Allocate(n, 8, v->flags));
-            if (v->data) {
-                __builtin_memcpy(p, v->data, v->count);
-                v->allocator->Free(v->data);
-            }
-            v->data = p;
-            v->capacity = n;
-        }
+        v->Reserve(n);
         __builtin_memset(v->data + v->count, 0, n - v->count);
         v->count = n;
     } else if (v->count > n) {

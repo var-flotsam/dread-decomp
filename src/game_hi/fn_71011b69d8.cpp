@@ -31,9 +31,7 @@ struct UnkRefCounted_71011b69d8 {
 struct UnkRefHandle_71011b69d8 {
     UnkRefHandle_71011b69d8() {}
     UnkRefHandle_71011b69d8(const UnkRefHandle_71011b69d8& other);
-    union {
-        UnkRefCounted_71011b69d8* ptr;
-    };
+    UnkRefCounted_71011b69d8* ptr;
     void Set(UnkRefCounted_71011b69d8* p) {
         if (ptr != p) {
             if (p)

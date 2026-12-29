@@ -31,14 +31,18 @@ void fn_710037a410(UnkNode_37a410* self) {
     auto* action = reinterpret_cast<behaviortree::CChaseTargetAction*>(self);
     action->bAccessibleIfReachable = true;
     action->fTargetAccesibleMaxHeight = -1.0f;
-    St<u16>(self, 0x50, 0);
+    action->bCheckTargetAccesibleStandingAbovePath = false;
+    action->bGotoMovingIfNotInFrustum = false;
     action->bAllowTargetToJumpOver = true;
-    __builtin_memset(&action->state_time, 0, 12);
+    action->state_time = 0.0f;
+    action->state = 0;
+    action->reached_distance = 0.0f;
     __builtin_memset(&action->fMovingToIdleLimitsOffset, 0, 7);
-    St<u64>(self, 0x68, 0xbf800000bf800000ull);
+    action->min_distance = -1.0f;
+    action->max_distance = -1.0f;
     action->target_accessible = false;
-    St<u64>(self, 0x78, 0);
-    St<u64>(self, 0x80, 0);
+    action->obstacle_hit.object = nullptr;
+    action->obstacle_hit.field_0x8 = nullptr;
     action->obstacle_hit.field_0x10 = -1;
     St<u64_a4>(self, 0x8c, 0);
     St<u64_a4>(self, 0x94, 0);
@@ -46,8 +50,11 @@ void fn_710037a410(UnkNode_37a410* self) {
     St<u64_a4>(self, 0xa4, 0);
     St<u64_a4>(self, 0xac, 0);
     St<u64_a4>(self, 0xb4, 0);
-    St<u64>(self, 0xc0, 0);
-    St<u64>(self, 0xc8, 0xbf80000000000000ull);
-    St<u64>(self, 0xd0, 0);
+    action->chase_offset.x = 0.0f;
+    action->chase_offset.y = 0.0f;
+    action->chase_offset.z = 0.0f;
+    action->min_free_distance = -1.0f;
+    action->chase_point.x = 0.0f;
+    action->chase_point.y = 0.0f;
     action->chase_point.z = 0.0f;
 }

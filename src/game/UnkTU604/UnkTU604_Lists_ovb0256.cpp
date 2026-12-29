@@ -62,9 +62,7 @@ struct UnkListRef_b256 {
     virtual void vf_0x0();
     virtual void vf_0x8();
     virtual void vf_0x10();
-    union {
-        s32 ref_count;
-    };
+    s32 ref_count;
     u32 pad_0xc;
     void* owner;  // 0x10
 };

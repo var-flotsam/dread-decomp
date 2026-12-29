@@ -53,9 +53,22 @@ struct UnkColliderNode_A6_b70;
 typedef void (*UnkCollisionRefresh_ovb0107)(UnkCollisionContainer* self, UnkCollisionRecord* record, s32 mode);
 typedef u32 (*UnkCollisionQuery_ovb0107)(UnkCollisionObject* object);
 
-static inline bool Flag(UnkCollisionContainer* self, u32 offset) {
-    return *reinterpret_cast<bool*>(reinterpret_cast<char*>(self) + offset);
-}
+struct UnkCollisionComponent_ovb0107 {
+    u8 unk_0x0[0x30];
+    UnkActor* owner;  // 0x30
+    u8 unk_0x38[0x10];
+    base::global::CRntVector<UnkCollisionRecord> records;  // 0x48
+    u8 unk_0x70[0x58];
+    bool registered;  // 0xc8
+    bool active;      // 0xc9
+    bool saved;       // 0xca
+    bool disabled;    // 0xcb
+    u8 unk_0xcc[4];
+    void* stateTrack;  // 0xd0
+    u8 unk_0xd8[0x50];
+    bool dirty;  // 0x128
+};
+static_assert(__builtin_offsetof(UnkCollisionComponent_ovb0107, dirty) == 0x128, "layout");
 
 static inline void RefreshRecords(UnkCollisionContainer* self, s32 mode) {
     for (u32 i = 0; i < self->records.count; ++i) {
@@ -80,7 +93,7 @@ static inline void ResetObjects(UnkCollisionContainer* self) {
 }
 
 void fn_7100866580(UnkCollisionContainer* self) {
-    if (Flag(self, 0xc8))
+    if (reinterpret_cast<UnkCollisionComponent_ovb0107*>(self)->registered)
         RefreshRecords(self, 1);
     ResetObjects(self);
 }
@@ -88,7 +101,7 @@ void fn_7100866580(UnkCollisionContainer* self) {
 void fn_71008614c0(UnkCollisionContainer* self) {
     fn_7100860c64(self);
     CCollisionComponent_SyncAnimationColliderTracks(self);
-    if (Flag(self, 0xc8))
+    if (reinterpret_cast<UnkCollisionComponent_ovb0107*>(self)->registered)
         RefreshRecords(self, 1);
     ResetObjects(self);
 }
@@ -96,7 +109,8 @@ void fn_71008614c0(UnkCollisionContainer* self) {
 void fn_71008617d0(UnkCollisionContainer* self) {
     fn_71008618cc(self);
     CCollisionComponent_SyncAnimationColliderTracks(self);
-    if (Flag(self, 0xc8) && Flag(self, 0xc9))
+    auto* component = reinterpret_cast<UnkCollisionComponent_ovb0107*>(self);
+    if (component->registered && component->active)
         RefreshRecords(self, 0);
     ResetObjects(self);
 }
@@ -107,23 +121,6 @@ void* fn_710117b130(UnkAnimationComponent* self, const CClass* cls);
 void fn_7100861bb4(UnkCollisionContainer* self, void* track);
 void fn_7100861e38(UnkCollisionContainer* self, void* track);
 struct UnkStruct_7100861148;
-
-struct UnkCollisionComponent_ovb0107 {
-    u8 unk_0x0[0x30];
-    UnkActor* owner;  // 0x30
-    u8 unk_0x38[0x10];
-    base::global::CRntVector<UnkCollisionRecord> records;  // 0x48
-    u8 unk_0x70[0x58];
-    bool registered;  // 0xc8
-    bool active;      // 0xc9
-    bool saved;       // 0xca
-    bool disabled;    // 0xcb
-    u8 unk_0xcc[4];
-    void* stateTrack;  // 0xd0
-    u8 unk_0xd8[0x50];
-    bool dirty;  // 0x128
-};
-static_assert(__builtin_offsetof(UnkCollisionComponent_ovb0107, dirty) == 0x128, "layout");
 
 typedef void (*UnkCollisionSetState_ovb0107)(UnkCollisionObject* object, u32 state);
 typedef void (*UnkOwnerHook_ovb0107)(void* object);
@@ -421,7 +418,7 @@ void fn_7100860364(void* object) {
     }
     if (self->filters) {
         for (u64 i = 0; i < self->filterCount; ++i)
-            __builtin_memset(&self->filters[i].mask, 0, sizeof(u32));
+            self->filters[i].mask = 0;
     }
     self->filterCount = 0;
     if (self->masks)
@@ -803,16 +800,6 @@ struct UnkCollisionComponent_Load_ovb0107 {
 };
 static_assert(__builtin_offsetof(UnkCollisionComponent_Load_ovb0107, active) == 0xc9, "layout");
 
-// Counts a use of the id's string (the word at +0x44 of its pool entry), written untyped: the original
-// reloads the id afterwards.
-static inline void CountUse(const CStrId& id) {
-    char* uses = reinterpret_cast<char*>(&id.data->reads);
-    u32 n;
-    __builtin_memcpy(&n, uses, sizeof(n));
-    ++n;
-    __builtin_memcpy(uses, &n, sizeof(n));
-}
-
 bool fn_710086068c(UnkCollisionComponent_Load_ovb0107* self) {
     ReflectedObject* object = self->charClass;
     auto* charClass = static_cast<UnkCharClassCollision_ovb0107*>(
@@ -820,7 +807,7 @@ bool fn_710086068c(UnkCollisionComponent_Load_ovb0107* self) {
     self->active = charClass->active;
     UnkTunableLine path = ReplaceAllSubstrings(&charClass->path, "\\", "/");
     UnkGameManagerIdTable& table = GameManagerIdTable();
-    CountUse(table.field_0x2418);
+    ++table.field_0x2418.data->reads;
     if (CRntString_KeysDiffer(path.Str(),
                       &table.field_0x2418.data->String())) {
         UnkCollisionFileReader reader;

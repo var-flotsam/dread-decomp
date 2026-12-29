@@ -49,26 +49,16 @@ CRntString fn_710002df80(void* table, CRntString path) {
     return static_cast<CRntString&&>(path);
 }
 
-struct UnkDeviceFile_ovb0066 {
-    u8 unk_0x0[0x10];
-    CRntString path;  // 0x10
-    u8 unk_0x40[0x4];
-    s32 use_count;  // 0x44
-};
+struct UnkDeviceFileRef_ovb0066;
 
-// The holder is read through a union, which keeps the file reloaded after the count's store.
-union UnkDeviceFileRef_ovb0066 {
-    UnkDeviceFile_ovb0066* file;
-};
-
-static inline const CRntString& Use_ovb0066(UnkDeviceFileRef_ovb0066* ref) {
-    ref->file->use_count++;
-    return ref->file->path;
+static inline const CRntString& Use_ovb0066(const base::global::CFilePathStrId* path) {
+    path->data->reads++;
+    return path->data->string;
 }
 
 s32 CDeviceNX_DeleteFileAndCommit(u8* self, UnkDeviceFileRef_ovb0066* handle, bool commit) {
     void* table = self + 0x10;
-    CRntString full = fn_710002df80(table, Use_ovb0066(handle));
+    CRntString full = fn_710002df80(table, Use_ovb0066(reinterpret_cast<const base::global::CFilePathStrId*>(handle)));
     s32 result = nn::fs::DeleteFile(full.data ? full.data : g_empty_text);
     if (result == 0 && commit)
         result = nn::fs::CommitSaveData("savedata");

@@ -91,35 +91,20 @@ static inline const CGameBBPropID& Qid(UnkScenarioDef& def) {
 
 // Reads the string id under the property `name` names (refl_GetKeyedValue for CStrId).
 
-// A string id built empty inline: the pool is created first when there is none.
-struct UnkScenarioEmptyStrId {
-    union {
-        CStrId id;
-    };
-
-    UnkScenarioEmptyStrId() {
-        id.data = nullptr;
-        if (!g_string_pool)
-            base::global::EnsureStringPool();
-        id.data = &g_string_pool->empty;
-    }
-    ~UnkScenarioEmptyStrId() { id.~CStrId(); }
-};
-
 // Switches to the collider the scenario's blackboard section names under "ScenarioActiveCollider"
 // (fn_71011a2fd0), or to the default one from the id table when there is none.
 void fn_71011a2500(UnkGameManagerSub_0x608* self) {
     CBlackboard* blackboard = &g_unk_7101d47310->field_0x968;
-    UnkScenarioEmptyStrId setup;
+    CStrId setup;
     {
         CStrId section = fn_7100dfbda4(g_unk_7101d47310, Ids(self)->sScenarioID);
         const CGameBBPropID& name = Qid(reinterpret_cast<UnkScenarioDef&>(g_unk_7172759808));
         if (CBlackboard::CSection* s = fn_7101047270(blackboard, section))
-            fn_710051d464(s, &name, &setup.id);
+            fn_710051d464(s, &name, &setup);
     }
-    if (setup.id.data == &g_string_pool->empty)
-        setup.id = *reinterpret_cast<const CStrId*>(reinterpret_cast<char*>(&GameManagerIdTable()) + 0xb40);
-    fn_71011a2fd0(self, setup.id, false);
+    if (setup.data == &g_string_pool->empty)
+        setup = *reinterpret_cast<const CStrId*>(reinterpret_cast<char*>(&GameManagerIdTable()) + 0xb40);
+    fn_71011a2fd0(self, setup, false);
 }
 
 // The scenario's start: resets the blackboard's NumTanksPickedUpMax counter when it is set, shows
@@ -227,10 +212,7 @@ struct UnkGuiObjectView {
     bool field_0x187;
     bool field_0x188;
     u8 pad_0x189[0x16f];
-    // A union member: no type-based alias info, so the object's pointer is reloaded after the store.
-    union {
-        u32 field_0x2f8;
-    };
+    u32 field_0x2f8;
 };
 static_assert(__builtin_offsetof(UnkGuiObjectView, field_0x2f8) == 0x2f8, "UnkGuiObjectView placeholder layout");
 static inline UnkGuiObjectView* View(UnkGuiDisplayObject* object) {

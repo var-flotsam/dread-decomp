@@ -45,7 +45,9 @@ void fn_71008b4544(UnkEnemyLifeComponent_ovb0090* self) {
     self->fDamageFXTime = 0.01f;
     InitEmptyId(&self->field_0x120.data);
     InitEmptyId(&self->field_0x128.data);
-    __builtin_memset(self->field_0x13c, 0, sizeof(self->field_0x13c));
+    self->field_0x13c[0] = 0;
+    self->field_0x13c[1] = 0;
+    self->field_0x13c[2] = 0;
     self->field_0x130 = 0;
     self->field_0x138 = 0;
     self->bDashMeleeAppliesNonLethalDamage = true;

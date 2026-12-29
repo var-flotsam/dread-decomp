@@ -29,21 +29,9 @@ void fn_71009d0184(char* self) {
     component->elapsed_time = 0.0f;
     fn_7100de9540(g_unk_7101d47310, g_unk_717273ffc0, reinterpret_cast<UnkWeakTarget*>(self));
     base::reflection::PropertyBlackboardIds* m = &component->blackboard_ids;
-    base::global::StringPoolEntry* d =
-        *reinterpret_cast<base::global::StringPoolEntry* const*>(
-            reinterpret_cast<UnkActor*>(component->owner)->field_0x30);
-    {
-        union Id {
-            base::global::CStrId id;
-            Id() {}
-            ~Id() { id.~CStrId(); }
-        } u;
-        u.id.data = d;
-        if (&g_string_pool->empty != d)
-            ++d->ref_count;
-        base::reflection::refl_InitPropertyBlackboardIds<UnkRefl_fn_71009d023c>(
-            m, u.id);
-    }
+    const auto* name = reinterpret_cast<const base::global::CStrId*>(
+        reinterpret_cast<UnkActor*>(component->owner)->field_0x30);
+    base::reflection::refl_InitPropertyBlackboardIds<UnkRefl_fn_71009d023c>(m, base::global::CStrId(*name));
 }
 
 // fn_71009d377c: whether the player's inventory (+0x270) holds the item named by the id at +0x98,

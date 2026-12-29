@@ -6,6 +6,7 @@
 #include "base/UnkStrIdPathPair.h"
 #include "base/animation/CBlendSpace1D.h"
 #include "base/file/CThreadSafeDevice.h"
+#include "base/file/UnkPathId_ovb0109.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CRntString.h"
 #include "base/global/CRntStringAssign.h"
@@ -47,23 +48,10 @@ struct UnkExtFactoryEntry_ovb0274 {
 struct UnkFactoryEntry;
 struct UnkRegistryKey;
 
-// A file-path id built from a string out of line (fn_710001a270).
-struct UnkExtPathId_ovb0274 {
-    union {
-        CFilePathStrId id;
-    };
-    explicit UnkExtPathId_ovb0274(const CRntString& str) { fn_710001a270(&id, str, true); }
-    ~UnkExtPathId_ovb0274() { id.~CFilePathStrId(); }
-};
-
-// The text of an id's pooled data (a CRntString at +0x10) with its use count (+0x44) raised; the
-// count is written untyped as the original reads the id again afterwards.
+// The text of an id's pooled data (a CRntString at +0x10) with its use count (+0x44) raised.
 template <class Id>
 static inline const CRntString* IdText(const Id& id) {
-    u32 uses;
-    __builtin_memcpy(&uses, &id.data->reads, sizeof(uses));
-    ++uses;
-    __builtin_memcpy(&id.data->reads, &uses, sizeof(uses));
+    ++id.data->reads;
     return &id.data->String();
 }
 
@@ -85,6 +73,6 @@ UnkExtPair_ovb0274 fn_710001a0ac(const UnkExtKey_ovb0274* key) {
     CRntString_Append(text.Str(), IdText(key->id));
     CRntString_AppendChar(text.Str(), '.');
     CRntString_Append(text.Str(), IdText(g_unk_7101d4e590));
-    UnkExtPathId_ovb0274 path(*text.Str());
+    UnkPathId_ovb0109 path(*text.Str());
     return UnkExtPair_ovb0274(g_unk_7101d4e570, path.id);
 }

@@ -40,9 +40,26 @@ struct UnkLoadEntry_b0246 {
     u8 field_0x158;
     u8 pad_0x159[0x2b];
     u32 field_0x184;
-    u8 pad_0x188[0x1f];
+    u8 pad_0x188[0x18];
+    u32 field_0x1a0;
+    u8 field_0x1a4;
+    u8 field_0x1a5;
+    u8 field_0x1a6;
     u8 field_0x1a7;
-    u8 pad_0x1a8[0x30];
+    u32 field_0x1a8;
+    u32 field_0x1ac;
+    u32 field_0x1b0;
+    u32 field_0x1b4;
+    u32 field_0x1b8;
+    u32 field_0x1bc;
+    u8 field_0x1c0;
+    u8 field_0x1c1;
+    u8 pad_0x1c2[2];
+    u32 field_0x1c4;
+    u32 field_0x1c8;
+    u32 field_0x1cc;
+    u32 field_0x1d0;
+    u32 field_0x1d4;
     CRntString field_0x1d8;
 
     inline ~UnkLoadEntry_b0246() {}
@@ -71,20 +88,6 @@ struct alignas(8) UnkEntryRaw_b0246 {
 struct UnkScenarioLoadEntry;
 struct UnkString_7100fc4b34;
 
-// The part of an entry from +0x150 on: a flag, then buffers that start zeroed.
-struct UnkEntryTail_b0246 {
-    bool valid;      // 0x150
-    u8 pad_0x151[7];
-    u8 flag;         // 0x158
-    u8 pad_0x159[3];
-    u8 buffer_a[0x25];  // 0x15c
-    u8 pad_0x181[3];
-    u32 field_0x184;
-    u8 buffer_b[0x1e];  // 0x188
-    u8 pad_0x1a6[1];
-    u8 buffer_c[7];  // 0x1a0 .. placeholder
-};
-
 static inline void InitEntry_b0246(UnkLoadEntry_b0246* e) {
     new (&e->scenario) CRntString(g_empty_text);
     new (&e->name) CRntString(g_empty_text);
@@ -103,14 +106,24 @@ static inline void InitEntry_b0246(UnkLoadEntry_b0246* e) {
     e->field_0x158 = 0;
     e->field_0x184 = 0;
     __builtin_memset(raw + 0x15c, 0, 0x25);
-    *reinterpret_cast<u32*>(raw + 0x1a0) = 0;
-    __builtin_memset(raw + 0x1a3, 0, 4);
+    e->field_0x1a0 = 0;
+    e->field_0x1a4 = 0;
+    e->field_0x1a5 = 0;
+    e->field_0x1a6 = 0;
     e->field_0x1a7 = 1;
-    *reinterpret_cast<u64*>(raw + 0x1b8) = 0;
-    *reinterpret_cast<u16*>(raw + 0x1c0) = 0;
-    __builtin_memset(raw + 0x1a8, 0, 16);
-    *reinterpret_cast<u32*>(raw + 0x1d4) = 0;
-    __builtin_memset(raw + 0x1c4, 0, 16);
+    e->field_0x1a8 = 0;
+    e->field_0x1ac = 0;
+    e->field_0x1b0 = 0;
+    e->field_0x1b4 = 0;
+    e->field_0x1b8 = 0;
+    e->field_0x1bc = 0;
+    e->field_0x1c0 = 0;
+    e->field_0x1c1 = 0;
+    e->field_0x1c4 = 0;
+    e->field_0x1c8 = 0;
+    e->field_0x1cc = 0;
+    e->field_0x1d0 = 0;
+    e->field_0x1d4 = 0;
     fn_710007eba0(reinterpret_cast<UnkString_7100fc4b34*>(&e->field_0x1d8), 0);
     __builtin_memset(raw + 0x196, 0, 8);
     __builtin_memset(raw + 0x188, 0, 16);
@@ -168,9 +181,7 @@ struct UnkIterPart_b0246 {
     u8 pad_0x0[0x10];
     CRntString name;  // 0x10
     u8 pad_0x40[4];
-    union {
-        u32 uses;  // 0x44
-    };
+    u32 uses;  // 0x44
 };
 
 struct UnkIterInner_b0246 {

@@ -24,6 +24,7 @@
 #include "game/UnkActor.h"
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkAttack.h"
+#include "game/UnkCallback_kr.h"
 #include "game/UnkManager_71726af468.h"
 #include "game/UnkTU2523.h"
 #include "game/UnkTUProperty.h"
@@ -207,33 +208,33 @@ void CGooplotJumpAttack_StartJump(UnkGooplotStart_ovb0123* self) {
     fn_7100594d5c(reinterpret_cast<UnkGooplotJump_ovb0123*>(self), 0);
 }
 
-struct UnkGooplotJumpCopy_ovb0123 {
-    void** vtable;
-    u8 base[0x20];  // 0x8, the CAttack part
+struct UnkGooplotListener_ovb0123 {
+    virtual ~UnkGooplotListener_ovb0123();
+    UnkCallback_kr callback;  // 0x8
+    WeakHandle* owner;        // 0x18
+
+    inline UnkGooplotListener_ovb0123& operator=(const UnkGooplotListener_ovb0123& other) {
+        callback = other.callback;
+        if (this != &other)
+            CopyWeakRef(&owner, other.owner);
+        return *this;
+    }
+};
+
+struct UnkGooplotJumpCopy_ovb0123 : CAttack {
+    ~UnkGooplotJumpCopy_ovb0123() override;
+    UnkGooplotJumpCopy_ovb0123& operator=(const UnkGooplotJumpCopy_ovb0123& other) asm("_Z13fn_7100596304P26UnkGooplotJumpCopy_ovb0123PKS_");
     u64 field_0x28;
-    u32 field_0x30;
-    u8 pad_0x34[4];
-    void** listener_vtable;  // 0x38
-    u8 listener[0x10];       // 0x40
-    WeakHandle* owner;    // 0x50
-    u64 field_0x58;
+    s32 state;  // 0x30
+    UnkGooplotListener_ovb0123 listener;  // 0x38
+    f32 time;  // 0x58
+    u32 field_0x5c;
     bool field_0x60;
-    u8 pad_0x61[3];
-    u32 words[6];  // 0x64
-    u32 field_0x7c;
+    base::math::Vector3 point;     // 0x64
+    base::math::Vector3 position;  // 0x70
+    f32 duration;  // 0x7c
     u32 field_0x80;
 };
 static_assert(__builtin_offsetof(UnkGooplotJumpCopy_ovb0123, field_0x80) == 0x80, "layout");
 
-UnkGooplotJumpCopy_ovb0123* fn_7100596304(UnkGooplotJumpCopy_ovb0123* self, const UnkGooplotJumpCopy_ovb0123* other) {
-    __builtin_memcpy(self->base, other->base, sizeof(self->base));
-    __builtin_memcpy(&self->field_0x28, &other->field_0x28, 0xc);
-    __builtin_memcpy(self->listener, other->listener, sizeof(self->listener));
-    if (self != other)
-        CopyWeakRef(&self->owner, other->owner);
-    __builtin_memcpy(&self->field_0x58, &other->field_0x58, 9);
-    for (u32 i = 0; i < 6; ++i)
-        self->words[i] = other->words[i];
-    __builtin_memcpy(&self->field_0x7c, &other->field_0x7c, 8);
-    return self;
-}
+UnkGooplotJumpCopy_ovb0123& UnkGooplotJumpCopy_ovb0123::operator=(const UnkGooplotJumpCopy_ovb0123& other) = default;

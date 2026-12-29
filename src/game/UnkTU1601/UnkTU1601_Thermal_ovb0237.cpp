@@ -116,8 +116,7 @@ struct UnkSetVector_b0237 {
             fn_7100a956b8(reinterpret_cast<UnkCallbackSetVector_7101a33fa0*>(this), index + 1);
             for (u32 i = count; i < index + 1; ++i)
             {
-                UnkSetElem_b0237* e = &data[i];
-                __builtin_memset(e, 0, sizeof(UnkSetElem_b0237));
+                UnkSetElem_b0237* e = new (&data[i]) UnkSetElem_b0237();
                 e->Construct();
             }
             count = index + 1;
