@@ -39,7 +39,7 @@ struct UnkGfx_71001cea20 {
     UnkCallbackObject_71001cea20* objects[0x2000];  // 0x100160
     u32 object_count;                               // 0x110160
     u8 pad_0x110164[0x317a998 - 0x110164];
-    u32 pass;  // 0x317a998
+    u32 field_0x317a998;
     u8 pad_0x317a99c[0x317acc0 - 0x317a99c];
     u64 field_0x317acc0;
     u8 pad_0x317acc8[0x317af68 - 0x317acc8];
