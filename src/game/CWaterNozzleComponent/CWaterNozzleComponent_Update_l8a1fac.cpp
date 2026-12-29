@@ -2,6 +2,7 @@
 // control at the target's water surface until its timer runs out; an empty water level asks for state 3.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/CountedRef.h"
+#include "base/StateMachine.h"
 #include "base/math/CVector.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
@@ -45,27 +46,19 @@ struct UnkNozzleClass_l8a1fac {
 
 struct UnkNozzleBone_l8a1fac : base::reflection::ReflectedObject {};
 
-struct UnkNozzleState_l8a1fac {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10(s32 previous);  // entered
-    virtual void vf_0x18(s32 next);      // left
-    u64 field_0x8;
-    s32 id;
-};
-typedef UnkNozzleState_l8a1fac* __attribute__((aligned(4))) UnkNozzleStatePtr_l8a1fac;
+typedef base::State* __attribute__((aligned(4))) UnkNozzleStatePtr_l8a1fac;
 
 struct UnkNozzleMachine_l8a1fac {
     virtual void vf_0x0();
     virtual void vf_0x8();
     virtual void vf_0x10();
     virtual void vf_0x18();
-    virtual void vf_0x20(UnkNozzleState_l8a1fac* previous, UnkNozzleState_l8a1fac* next);
-    virtual void vf_0x28(UnkNozzleState_l8a1fac* current, UnkNozzleState_l8a1fac* next);
+    virtual void vf_0x20(base::State* previous, base::State* next);
+    virtual void vf_0x28(base::State* current, base::State* next);
 
     u64 field_0x8;
-    UnkNozzleState_l8a1fac* current;
-    UnkNozzleState_l8a1fac* previous;
+    base::State* current;
+    base::State* previous;
     u32 count;
     UnkNozzleStatePtr_l8a1fac states[16];
     s32 pending;
@@ -75,16 +68,16 @@ struct UnkNozzleMachine_l8a1fac {
         pending = id;
         if (busy)
             return;
-        UnkNozzleState_l8a1fac* cur = current;
+        base::State* cur = current;
         if (!cur || cur->id != id) {
-            if (UnkNozzleState_l8a1fac* next = FindStateById(states, count, id)) {
+            if (base::State* next = FindStateById(states, count, id)) {
                 if (cur) {
-                    cur->vf_0x18(id);
+                    cur->OnLeave(id);
                     vf_0x28(current, next);
                 }
                 previous = current;
                 current = next;
-                next->vf_0x10(previous ? previous->id : 5);
+                next->OnEnter(previous ? previous->id : 5);
                 vf_0x20(previous, next);
             }
         }

@@ -22,6 +22,7 @@
 #include "game/GUI/UnkMissionLogRecords.h"
 #include "game/UnkMissionLogTarget_ovb0079.h"
 #include "game/UnkTU57.h"
+#include "game/UnkWordNode.h"
 #include "types.h"
 
 using base::UnkRefPtrMember;
@@ -97,23 +98,18 @@ struct UnkMissionLogPool_ovb0079 {
     BlockFreeList blocks;
 };
 
-struct UnkMissionLogNode_ovb0079 {
-    u64 value;
-    UnkMissionLogNode_ovb0079* next;
-};
-
 struct UnkMissionLogList_ovb0079 {
     char* vtable;
     u32 count;
-    UnkMissionLogNode_ovb0079* head;
-    UnkMissionLogNode_ovb0079* tail;
+    UnkWordNode* head;
+    UnkWordNode* tail;
     base::IAllocator* allocator;
     u32 flags;
     UnkMissionLogPool_ovb0079 pool;  // +0x30
     u32 field_0x68;
     bool field_0x6c;
 
-    void PushBack(UnkMissionLogNode_ovb0079* node) {
+    void PushBack(UnkWordNode* node) {
         if (count == 0) {
             head = node;
             tail = node;
@@ -153,30 +149,30 @@ void fn_7100b59c4c(UnkMissionLogList_ovb0079* self, const UnkMissionLogList_ovb0
         self->pool.parent->Free(buffer);
         self->pool.parent = nullptr;
     }
-    u32 capacity = (u32)(other_size / sizeof(UnkMissionLogNode_ovb0079));
+    u32 capacity = (u32)(other_size / sizeof(UnkWordNode));
     if (capacity) {
         self->pool.parent = source;
-        u64 size = (u64)capacity * sizeof(UnkMissionLogNode_ovb0079);
+        u64 size = (u64)capacity * sizeof(UnkWordNode);
         void* buffer = source->Allocate(size, 8, flags);
-        BlockFreeList_Init(&self->pool.blocks, buffer, size, sizeof(UnkMissionLogNode_ovb0079));
+        BlockFreeList_Init(&self->pool.blocks, buffer, size, sizeof(UnkWordNode));
     }
     self->allocator = reinterpret_cast<base::IAllocator*>(reinterpret_cast<char*>(self) +
                                                             __builtin_offsetof(UnkMissionLogList_ovb0079, pool));
     if (self == other)
         return;
-    for (UnkMissionLogNode_ovb0079* n = self->head; n;) {
-        UnkMissionLogNode_ovb0079* next = n->next;
+    for (UnkWordNode* n = self->head; n;) {
+        UnkWordNode* next = n->next;
         self->allocator->Free(n);
         n = next;
     }
     self->count = 0;
     self->head = nullptr;
     self->tail = nullptr;
-    for (UnkMissionLogNode_ovb0079* n = other->head; n; n = n->next) {
-        void* mem = self->allocator->Allocate(sizeof(UnkMissionLogNode_ovb0079), 8, self->flags);
+    for (UnkWordNode* n = other->head; n; n = n->next) {
+        void* mem = self->allocator->Allocate(sizeof(UnkWordNode), 8, self->flags);
         if (!mem)
             continue;
-        UnkMissionLogNode_ovb0079* node = static_cast<UnkMissionLogNode_ovb0079*>(mem);
+        UnkWordNode* node = static_cast<UnkWordNode*>(mem);
         node->value = n->value;
         node->next = nullptr;
         self->PushBack(node);

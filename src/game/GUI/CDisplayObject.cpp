@@ -7,6 +7,7 @@
 #include "base/math/UnkScaleTolerance.h"
 #include "game/CGameObject.h"
 #include "game/UnkGuiDisplayObject.h"
+#include "game/UnkGuiPos.h"
 #include "game/UnkTU2747.h"
 #include "game/UnkTU57.h"
 #include "types.h"
@@ -341,15 +342,10 @@ void fn_71011cd4b4(UnkGuiDisplayObject* object) {
 
 // The display state as src/game/UnkGuiItemState.cpp lays it out; its position has a user-written
 // copy constructor, so the state's copy constructor goes member by member.
-struct UnkGuiStatePos {
-    f32 x;
-    f32 y;
-    UnkGuiStatePos(const UnkGuiStatePos& other) : x(other.x), y(other.y) {}
-};
 struct UnkGuiStateCopy {
     u32 horizontal;
     u32 vertical;
-    UnkGuiStatePos offset;
+    UnkGuiPos offset;
     f32 angle;
     f32 width;
     f32 height;

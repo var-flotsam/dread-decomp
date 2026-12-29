@@ -8,6 +8,7 @@
 #include "base/reflection/UnkReflCast.h"
 #include "game/CCharClassBaseTriggerComponent.h"
 #include "game/CCharClassLavaPoolComponent.h"
+#include "game/UnkActor.h"
 #include "types.h"
 
 using base::math::CVector2D;
@@ -29,28 +30,19 @@ struct UnkMagmaList_b50 {
     u32 count;
 };
 
-struct UnkMagmaOwner_b50 {
-    u8 pad_0x0[0x44];
-    f32 x;
-    u8 pad_0x48[0xc];
-    f32 y;
-    u8 pad_0x58[0xc];
-    f32 z;
-};
-
 struct UnkMagmaBall_b50 {
     u8 pad_0x0[0x30];
-    UnkMagmaOwner_b50* owner;
+    UnkActor* owner;
 };
 
 bool CVulkranMagmaBallMovementComponent_IsInLavaPool(UnkMagmaBall_b50* self) {
     CVector2D point;
     {
-        UnkMagmaOwner_b50* owner = self->owner;
+        UnkActor* owner = self->owner;
         CVector3D pos;
-        f32 x = owner->x;
-        f32 y = owner->y;
-        f32 z = owner->z;
+        f32 x = owner->field_0x44;
+        f32 y = owner->field_0x54;
+        f32 z = owner->field_0x64;
         pos.z = z;
         pos.x = x;
         pos.y = y;

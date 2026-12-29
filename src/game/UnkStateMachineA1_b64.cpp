@@ -4,7 +4,6 @@
 // template of src/game/UnkStateMachineSet_b60.cpp). A machine far into its owner (+0x14978) reads its states
 // array from the owner (UnkSmStatesAt_A1_b64), as the original does.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
-#include "base/UnkUpdatedStateMachine.h"
 #include "base/math/CVector.h"
 #include "game/CAbility.h"
 #include "game/CAbilityMultiLockon.h"
@@ -20,6 +19,8 @@
 #include "game/CLifeComponent.h"
 #include "game/CSamusGunComponent.h"
 #include "base/UnkCountedArray.h"
+#include "game/UnkSmMachine_b61.h"
+#include "game/UnkSmState_b61.h"
 #include "game/UnkTU1501.h"
 #include "game/UnkTU2553.h"
 #include "game/UnkTU437.h"
@@ -41,26 +42,10 @@
 #include "game/UnkTimelineComponent.h"
 #include "game/UnkAimTunable.h"
 
-struct UnkSmMachine_A1_b64 {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10();
-    virtual void vf_0x18();
-    virtual void vf_0x20(base::UnkUpdatedState* previous, base::UnkUpdatedState* next);
-    virtual void vf_0x28(base::UnkUpdatedState* current, base::UnkUpdatedState* next);
-
-    u64 field_0x8;
-    base::UnkUpdatedState* current;
-    base::UnkUpdatedState* previous;
-    base::UnkCountedArray<base::UnkUpdatedState*, 16> states;
-    u32 pending;
-    bool busy;
-};
-
 template <u32 Offset>
 struct UnkSmOwner_A1_b64 {
     u8 pad_0x0[Offset];
-    UnkSmMachine_A1_b64 machine;
+    UnkSmMachine_b61 machine;
 };
 
 // Where a far machine's states are read from: the owner plus an offset (else the machine's own array).
@@ -69,21 +54,21 @@ struct UnkSmStatesAt_A1_b64 {
     u32 offset = 0;
 };
 
-static inline bool FindState_A1_b64(UnkSmMachine_A1_b64* self, UnkSmStatesAt_A1_b64 states,
-                                    u32 id, base::UnkUpdatedState*& out) {
+static inline bool FindState_A1_b64(UnkSmMachine_b61* self, UnkSmStatesAt_A1_b64 states,
+                                    u32 id, UnkSmState_b61*& out) {
     u8* storage = states.offset ? reinterpret_cast<u8*>(states.owner + states.offset) : self->states.storage;
-    base::UnkUpdatedState** slot;
+    UnkSmState_b61** slot;
     out = base::FindStateSlot(storage, self->states.count, id, slot) ? *slot : nullptr;
     return out != nullptr;
 }
 
 // Switches to state `id` (the b59 "apply pending" body) and clears the pending id.
 template <u32 None>
-static inline void SwitchState_A1_b64(UnkSmMachine_A1_b64* self, UnkSmStatesAt_A1_b64 states, u32 id,
-                                      base::UnkUpdatedState* current) {
+static inline void SwitchState_A1_b64(UnkSmMachine_b61* self, UnkSmStatesAt_A1_b64 states, u32 id,
+                                      UnkSmState_b61* current) {
     if (!current || current->id != id) {
-        base::UnkUpdatedState* found;
-        base::UnkUpdatedState* next;
+        UnkSmState_b61* found;
+        UnkSmState_b61* next;
         u32 enter;
         if (FindState_A1_b64(self, states, id, found)) {
             next = found;
@@ -101,7 +86,7 @@ static inline void SwitchState_A1_b64(UnkSmMachine_A1_b64* self, UnkSmStatesAt_A
         self->previous = self->current;
         self->current = found;
         if (enter) {
-            typedef void (*EnteredFn)(base::UnkUpdatedState*, s32);
+            typedef void (*EnteredFn)(UnkSmState_b61*, s32);
             s32 previous_id = self->previous ? self->previous->id : None;
             EnteredFn entered = (*reinterpret_cast<EnteredFn**>(found))[2];
             entered(next, previous_id);
@@ -113,7 +98,7 @@ done:
 }
 
 template <u32 Last, u32 None>
-static inline void Apply_A1_b64(UnkSmMachine_A1_b64* self, UnkSmStatesAt_A1_b64 states = UnkSmStatesAt_A1_b64()) {
+static inline void Apply_A1_b64(UnkSmMachine_b61* self, UnkSmStatesAt_A1_b64 states = UnkSmStatesAt_A1_b64()) {
     u32 id = self->pending;
     if (id > Last)
         return;
@@ -121,13 +106,13 @@ static inline void Apply_A1_b64(UnkSmMachine_A1_b64* self, UnkSmStatesAt_A1_b64 
 }
 
 template <u32 Last, u32 None>
-static inline void Update_A1_b64(UnkSmMachine_A1_b64* self, f32 dt,
+static inline void Update_A1_b64(UnkSmMachine_b61* self, f32 dt,
                                  UnkSmStatesAt_A1_b64 states = UnkSmStatesAt_A1_b64()) {
     self->busy = true;
     if (self->pending != None)
         Apply_A1_b64<Last, None>(self, states);
     u32 i = 0;
-    while (base::UnkUpdatedState* current = self->current) {
+    while (UnkSmState_b61* current = self->current) {
         current->vf_0x20(dt);
         if (self->pending == None)
             break;
@@ -141,7 +126,7 @@ static inline void Update_A1_b64(UnkSmMachine_A1_b64* self, f32 dt,
 // ---- Requests (the b60 request template on the same machine) ----
 template <u32 Last, u32 None>
 static inline void RequestState_A1_b64(
-    UnkSmMachine_A1_b64* self, u32 id, UnkSmStatesAt_A1_b64 states = UnkSmStatesAt_A1_b64()) {
+    UnkSmMachine_b61* self, u32 id, UnkSmStatesAt_A1_b64 states = UnkSmStatesAt_A1_b64()) {
     u32* pending = &self->pending;
     *pending = id;
     if (id > Last)
@@ -157,12 +142,12 @@ struct UnkSmCannon_A1_b64 {
     u8 pad_0x0[0x146cc];
     u32 field_0x146cc;
     u8 pad_0x146d0[0x14978 - 0x146d0];
-    UnkSmMachine_A1_b64 machine;
+    UnkSmMachine_b61 machine;
 };
 
 bool fn_71003fc0a8(UnkSmCannon_A1_b64* self, u32 value) {
     self->field_0x146cc = value;
-    base::UnkUpdatedState* current = self->machine.current;
+    UnkSmState_b61* current = self->machine.current;
     if (!current)
         return false;
     u32 id = current->id;
@@ -203,7 +188,7 @@ struct UnkSmAbilityId_A1_b64 {
 struct UnkSmAbility_A1_b64 {
     virtual void vf_0x0();
     u8 pad_0x8[0x10 - 0x8];
-    UnkSmMachine_A1_b64 machine;
+    UnkSmMachine_b61 machine;
     UnkSmAbilityFlags_A1_b64* field_0xc0;
     UnkSmAbilityId_A1_b64* field_0xc8;
     u8 pad_0xd0[0xd4 - 0xd0];
@@ -219,13 +204,13 @@ static inline bool Check_A1_b64(UnkSmAbility_A1_b64* self, u32 offset) {
     return (*reinterpret_cast<UnkSmCheckFn_A1_b64**>(self))[offset / 8](self);
 }
 
-static inline u32 State_A1_b64(UnkSmMachine_A1_b64* self, u32 none) {
+static inline u32 State_A1_b64(UnkSmMachine_b61* self, u32 none) {
     if (self->pending != none)
         return self->pending;
     return self->current ? self->current->id : none;
 }
 
-static inline bool IsState_A1_b64(UnkSmMachine_A1_b64* self, u32 none, u32 id) {
+static inline bool IsState_A1_b64(UnkSmMachine_b61* self, u32 none, u32 id) {
     if (self->pending != none)
         return self->pending == id;
     return self->current && self->current->id == id;
@@ -325,7 +310,7 @@ struct UnkSmShinespark_A1_b64 {
     u8 pad_0x398[0x39c - 0x398];
     bool flag;
     u8 pad_0x39d[0x6a0 - 0x39d];
-    UnkSmMachine_A1_b64 machine;
+    UnkSmMachine_b61 machine;
 };
 
 void CAbilityShinespark_SnapDirectionToTunableAngle(UnkSmShinespark_A1_b64*, const CVector3D&);
@@ -374,10 +359,10 @@ struct UnkSmBoosterLink_A1_b64 {
 
 struct UnkSmBooster_A1_b64 {
     u8 pad_0x0[0x10];
-    UnkSmMachine_A1_b64 base_machine;
+    UnkSmMachine_b61 base_machine;
     UnkSmBoosterLink_A1_b64* owner;
     u8 pad_0xc8[0x3a8 - 0xc8];
-    UnkSmMachine_A1_b64 machine;
+    UnkSmMachine_b61 machine;
 };
 
 void fn_710033dcdc(UnkSmBooster_A1_b64* self) {
@@ -386,7 +371,7 @@ void fn_710033dcdc(UnkSmBooster_A1_b64* self) {
         fn_7100d7c828(reinterpret_cast<UnkActor*>(actor),
                       actor->field_0x1f8->flag ? &g_unk_7101648ff8 : &g_unk_7101649000, false);
     UnkSmFlagged_A1_b64* mover = actor ? actor->mover : nullptr;
-    base::UnkUpdatedState* current = self->machine.current;
+    UnkSmState_b61* current = self->machine.current;
     u32 id = current ? current->id : 4;
     if (!mover) {
         if (id == 3)
@@ -413,7 +398,7 @@ struct UnkSmCannon2_A1_b64 {
     u8 pad_0x18[0x146c8 - 0x18];
     f32 timer;
     u8 pad_0x146cc[0x14978 - 0x146cc];
-    UnkSmMachine_A1_b64 machine;
+    UnkSmMachine_b61 machine;
 };
 
 void fn_71003fd76c(UnkSmCannon2_A1_b64* self, f32 dt) {
@@ -453,7 +438,7 @@ struct UnkSmMsg_A1_b64 {
 
 bool fn_71003fcdc0(UnkSmOwner_A1_b64<0x14978>* self, UnkSmMsg_A1_b64* msg) {
     if (msg->kind == 1) {
-        if (base::UnkUpdatedState* current = self->machine.current) {
+        if (UnkSmState_b61* current = self->machine.current) {
             char* owner = reinterpret_cast<char*>(self);
             // the states' address comes from the owner's base, not from the machine's address (self + 0x14978)
             asm("" : "+r"(owner));
@@ -479,7 +464,7 @@ bool fn_71003fcdc0(UnkSmOwner_A1_b64<0x14978>* self, UnkSmMsg_A1_b64* msg) {
 template <u32 Offset>
 struct UnkSmGrab_A1_b64 {
     u8 pad_0x0[Offset];
-    UnkSmMachine_A1_b64 machine;
+    UnkSmMachine_b61 machine;
     bool done;
     bool blocked;
     u8 pad_after_blocked[2];
@@ -508,7 +493,7 @@ struct UnkSmGrabMsg_A1_b64 {
 bool fn_7100432918(UnkSmGrab_A1_b64<0x88>* self, UnkSmGrabMsg_A1_b64* msg) {
     if (msg->info->hash != 0xf4061ff25a2163d6 || msg->kind != 1)
         return true;
-    base::UnkUpdatedState* current = self->machine.current;
+    UnkSmState_b61* current = self->machine.current;
     if (!current)
         return true;
     switch (current->id) {
@@ -527,7 +512,7 @@ bool fn_7100432918(UnkSmGrab_A1_b64<0x88>* self, UnkSmGrabMsg_A1_b64* msg) {
 bool fn_7100432a98(UnkSmGrab_A1_b64<0x88>* self, UnkSmGrabMsg_A1_b64* msg) {
     if (msg->info->hash != 0xf4061ff25a2163d6 || msg->kind != 1)
         return true;
-    base::UnkUpdatedState* current = self->machine.current;
+    UnkSmState_b61* current = self->machine.current;
     if (!current)
         return true;
     switch (current->id) {
@@ -565,7 +550,7 @@ static inline bool InTrack_A1_b64(const base::reflection::CClass* (*cls)()) {
 }
 
 void fn_7100432e7c(UnkSmGrab_A1_b64<0x88>* self) {
-    base::UnkUpdatedState* current = self->machine.current;
+    UnkSmState_b61* current = self->machine.current;
     if (!current)
         return;
     switch (current->id) {
@@ -616,7 +601,7 @@ struct UnkSmLava_A1_b64 {
     u8 pad_0x0[0x8];
     UnkActor* actor;
     u8 pad_0x10[0x68 - 0x10];
-    UnkSmMachine_A1_b64 machine;
+    UnkSmMachine_b61 machine;
     u8 pad_0x118_[0x118 - 0x118];
     UnkSmLavaTunable_A1_b64* tunable;
     u8 pad_0x120[0x2e0 - 0x120];
@@ -679,7 +664,7 @@ struct UnkSmAutool_A1_b64 {
     u8 pad_0x0[0x18];
     UnkActor* actor;
     u8 pad_0x20[0x2d0 - 0x20];
-    UnkSmMachine_A1_b64 machine;
+    UnkSmMachine_b61 machine;
 };
 
 bool fn_71003c6c1c(UnkSmAutoolAI_A1_b64*, f32);
@@ -706,7 +691,7 @@ void fn_7100440f5c(UnkSmGrab_A1_b64<0x88>*);
 bool fn_7100440418(UnkSmGrab_A1_b64<0x88>* self, UnkSmGrabMsg_A1_b64* msg) {
     if (msg->info->hash != 0xf4061ff25a2163d6 || msg->kind != 1)
         return true;
-    base::UnkUpdatedState* current = self->machine.current;
+    UnkSmState_b61* current = self->machine.current;
     if (!current)
         return true;
     switch (current->id) {
@@ -765,7 +750,7 @@ struct UnkSmGrab_A1_b64<0x80> {
     u8 pad_0x0[8];
     UnkSmWarriorOwner_A1_b64* owner;
     u8 pad_0x10[0x80 - 0x10];
-    UnkSmMachine_A1_b64 machine;
+    UnkSmMachine_b61 machine;
     bool done;
     bool blocked;
     bool field_0x132;
@@ -796,7 +781,7 @@ static inline void WarriorStep_A1_b64(UnkSmGrab_A1_b64<0x80>* self) {
 bool fn_71004892f0(UnkSmGrab_A1_b64<0x80>* self, UnkSmGrabMsg_A1_b64* msg) {
     if (msg->info->hash != 0xf4061ff25a2163d6 || msg->kind != 1)
         return true;
-    base::UnkUpdatedState* current = self->machine.current;
+    UnkSmState_b61* current = self->machine.current;
     if (!current)
         return true;
     switch (current->id) {
@@ -834,7 +819,7 @@ bool fn_71004892f0(UnkSmGrab_A1_b64<0x80>* self, UnkSmGrabMsg_A1_b64* msg) {
 bool fn_7100489130(UnkSmGrab_A1_b64<0x80>* self, UnkSmGrabMsg_A1_b64* msg) {
     if (msg->info->hash != 0xf4061ff25a2163d6 || msg->kind != 1)
         return true;
-    base::UnkUpdatedState* current = self->machine.current;
+    UnkSmState_b61* current = self->machine.current;
     if (!current)
         return true;
     switch (current->id) {
@@ -899,7 +884,7 @@ struct UnkSmLockon_A1_b64 {
     u8 pad_0x0[0x390];
     u32 field_0x390;
     u8 pad_0x394[0x3f0 - 0x394];
-    UnkSmMachine_A1_b64 machine;
+    UnkSmMachine_b61 machine;
     u8 pad_0x4a0[0x5f0 - 0x4a0];
     u16 field_0x5f0;
     u8 pad_0x5f2[0x5f8 - 0x5f2];

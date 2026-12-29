@@ -15,53 +15,30 @@
 #include "game/UnkCommanderAI_l42c1f0.h"
 #include "game/UnkGameManager.h"
 #include "base/UnkCountedArray.h"
+#include "game/UnkSmMachine_b60.h"
+#include "game/UnkSmState_b60.h"
 #include "game/UnkTU2523.h"
 #include "game/UnkTU2553.h"
 #include "game_s2/WeakHandle.h"
 #include "reflected/CCharClassChozoCommanderAIComponent.h"
 #include "types.h"
 
-struct UnkSmState_A2_b65 {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10(s32 previous);  // entered
-    virtual void vf_0x18(s32 next);      // left
-    u64 field_0x8;
-    u32 id;
-};
-
-struct UnkSmMachine_A2_b65 {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10();
-    virtual void vf_0x18();
-    virtual void vf_0x20(UnkSmState_A2_b65* previous, UnkSmState_A2_b65* next);
-    virtual void vf_0x28(UnkSmState_A2_b65* current, UnkSmState_A2_b65* next);
-
-    u64 field_0x8;
-    UnkSmState_A2_b65* current;
-    UnkSmState_A2_b65* previous;
-    base::UnkCountedArray<UnkSmState_A2_b65*, 16> states;
-    u32 pending;
-    bool busy;
-};
-
 template <u32 Offset>
 struct UnkSmOwner_A2_b65 {
     u8 pad_0x0[Offset];
-    UnkSmMachine_A2_b65 machine;
+    UnkSmMachine_b60 machine;
 };
 
-static inline bool FindState_A2_b65(UnkSmMachine_A2_b65* self, u32 id, UnkSmState_A2_b65*& out) {
+static inline bool FindState_A2_b65(UnkSmMachine_b60* self, u32 id, UnkSmState_b60*& out) {
     out = base::FindState(self->states, id);
     return out != nullptr;
 }
 
 template <u32 None>
-static inline void SwitchState_A2_b65(UnkSmMachine_A2_b65* self, u32 id, UnkSmState_A2_b65* current) {
+static inline void SwitchState_A2_b65(UnkSmMachine_b60* self, u32 id, UnkSmState_b60* current) {
     if (!current || current->id != id) {
-        UnkSmState_A2_b65* found;
-        UnkSmState_A2_b65* next;
+        UnkSmState_b60* found;
+        UnkSmState_b60* next;
         u32 enter;
         if (FindState_A2_b65(self, id, found)) {
             next = found;
@@ -79,7 +56,7 @@ static inline void SwitchState_A2_b65(UnkSmMachine_A2_b65* self, u32 id, UnkSmSt
         self->previous = self->current;
         self->current = found;
         if (enter) {
-            typedef void (*EnteredFn)(UnkSmState_A2_b65*, s32);
+            typedef void (*EnteredFn)(UnkSmState_b60*, s32);
             s32 previous_id = self->previous ? self->previous->id : None;
             EnteredFn entered = (*reinterpret_cast<EnteredFn**>(found))[2];
             entered(next, previous_id);
@@ -91,7 +68,7 @@ done:
 }
 
 template <u32 Last, u32 None>
-static inline void RequestState_A2_b65(UnkSmMachine_A2_b65* self, u32 id) {
+static inline void RequestState_A2_b65(UnkSmMachine_b60* self, u32 id) {
     u32* pending = &self->pending;
     *pending = id;
     if (id > Last)
@@ -130,7 +107,7 @@ struct UnkShinesparkTimer_A2_b65 {
     u8 pad_0x0[0x390];
     f32 timer;
     u8 pad_0x394[0x6a0 - 0x394];
-    UnkSmMachine_A2_b65 machine;
+    UnkSmMachine_b60 machine;
 };
 
 void fn_710032e97c(UnkShinesparkTimer_A2_b65* self, f32 dt) {
@@ -144,7 +121,7 @@ void fn_710032e97c(UnkShinesparkTimer_A2_b65* self, f32 dt) {
 
 struct UnkAbilityCharge_A2_b65 {
     u8 pad_0x0[0x10];
-    UnkSmMachine_A2_b65 machine;
+    UnkSmMachine_b60 machine;
     u8 pad_0xc0[0xd4 - 0xc0];
     f32 limit;
     u8 pad_0xd8[0xe4 - 0xd8];
@@ -159,7 +136,7 @@ void fn_71002f9aa0(UnkAbilityCharge_A2_b65* self) {
 
 struct UnkGrabTimer_A2_b65 {
     u8 pad_0x0[0x80];
-    UnkSmMachine_A2_b65 machine;
+    UnkSmMachine_b60 machine;
     u8 pad_0x130[0x138 - 0x130];
     f32 timer;
 };
@@ -205,7 +182,7 @@ struct UnkShinesparkSet_A2_b65 {
     u8 pad_0x0[0xc0];
     UnkShinesparkLink_A2_b65* link;
     u8 pad_0xc8[0x6a0 - 0xc8];
-    UnkSmMachine_A2_b65 machine;
+    UnkSmMachine_b60 machine;
 };
 
 void fn_710032e220(UnkShinesparkSet_A2_b65* self) {
@@ -225,7 +202,7 @@ struct UnkGrabRelease_A2_b65 {
     u8 pad_0x0[0x8];
     UnkGrabOwner_A2_b65* owner;
     u8 pad_0x10[0x80 - 0x10];
-    UnkSmMachine_A2_b65 machine;
+    UnkSmMachine_b60 machine;
 };
 
 void fn_7100489f3c(UnkGrabRelease_A2_b65* self) {
@@ -274,7 +251,7 @@ struct UnkKiGrab_A2_b65 {
     u8 pad_0x0[0x8];
     UnkKiGrabOwner_A2_b65* owner;
     u8 pad_0x10[0x88 - 0x10];
-    UnkSmMachine_A2_b65 machine;
+    UnkSmMachine_b60 machine;
     u8 pad_0x138[0x13a - 0x138];
     bool field_0x13a;
     u8 pad_0x13b[0x13d - 0x13b];
@@ -295,7 +272,7 @@ void fn_710043095c(UnkKiGrab_A2_b65* self) {
 // (pending, else current) on to 4.
 struct UnkAbilityStep_A2_b65 {
     u8 pad_0x0[0x10];
-    UnkSmMachine_A2_b65 machine;
+    UnkSmMachine_b60 machine;
     u8 pad_0xc0[0x454 - 0xc0];
     s32 field_0x454;
     u8 pad_0x458[0x47c - 0x458];
@@ -308,7 +285,7 @@ void fn_710030cf20(UnkAbilityStep_A2_b65* self) {
         return;
     u32 state = self->machine.pending;
     if (state == 7) {
-        UnkSmState_A2_b65* current = self->machine.current;
+        UnkSmState_b60* current = self->machine.current;
         if (!current)
             return;
         state = current->id;
@@ -347,7 +324,7 @@ void fn_710043e880(UnkKiGrab_A2_b65* self) {
 
 struct UnkGoToRepair_A2_b65 {
     u8 pad_0x0[0x2d0];
-    UnkSmMachine_A2_b65 machine;
+    UnkSmMachine_b60 machine;
     u8 link[0x18];
     WeakHandle* handle;
     s64 field_0x3a0;

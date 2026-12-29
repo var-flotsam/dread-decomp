@@ -5,6 +5,7 @@
 #include "base/reflection/ReflectedAttributes.h"
 #include "base/reflection/UnkReflTypedPtr.h"
 #include "base/reflection/UnkReflValue.h"
+#include "game/UnkHashKeyObj.h"
 #include "game/UnkStrIdToIdMap.h"
 #include "game/UnkTU2604.h"
 #include "types.h"
@@ -12,12 +13,6 @@
 using base::global::CStrId;
 using base::reflection::UnkReflTypedPtr;
 using base::reflection::UnkReflValue;
-
-struct UnkKeyData_A6_b63r {
-    u8 unk_0x0[0x30];
-    u32 field_0x30;
-    u32 field_0x34;
-};
 
 template <u32 MapOffset, UnkStrIdToIdNode* (*Erase)(UnkStrIdToIdMap*, const CStrId*)>
 static inline UnkReflValue RemoveById_A6_b63(char* obj, UnkReflValue* const* args) {
@@ -34,7 +29,7 @@ static inline UnkReflValue RemoveById_A6_b63(char* obj, UnkReflValue* const* arg
     UnkStrIdToIdMap* map = reinterpret_cast<UnkStrIdToIdMap*>(target + MapOffset);
     bool removed = false;
     if (map->bucket_count != 0) {
-        UnkKeyData_A6_b63r* key = reinterpret_cast<UnkKeyData_A6_b63r*>(id->data);
+        UnkHashKeyObj* key = reinterpret_cast<UnkHashKeyObj*>(id->data);
         u32 index = (key->field_0x30 ^ key->field_0x34) % map->divisor;
         UnkStrIdToIdNode** bucket = map->buckets + index;
         if (bucket) {

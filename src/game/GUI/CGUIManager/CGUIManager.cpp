@@ -2,6 +2,7 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 
+#include "base/global/StringPool.h"
 #include "game/UnkGuiFrames.h"
 #include "game/UnkGuiRoot.h"
 #include "base/global/CFilePathStrId.h"
@@ -38,14 +39,8 @@ UnkLabelVec2 fn_71011b80b8(s32 key, const UnkLabelVec2& v) {
 using base::global::CFilePathStrId;
 using base::global::StringPoolEntry;
 
-struct UnkGuiPathKeyData {
-    u8 pad_0x0[0x30];
-    u32 hash_lo;
-    u32 hash_hi;
-};
-
 struct UnkGuiPathNode {
-    UnkGuiPathKeyData* key;
+    StringPoolEntry* key;
     void* value;
     u8 pad_0x10[0x10];
     UnkGuiPathNode* next;
@@ -57,13 +52,13 @@ struct UnkGuiPathMap {
     u32 count;
     u32 divisor;
 
-    UnkGuiPathNode** BucketFor(UnkGuiPathKeyData* key) {
+    UnkGuiPathNode** BucketFor(StringPoolEntry* key) {
         if (count == 0)
             return nullptr;
-        u32 idx = (key->hash_lo ^ key->hash_hi) % divisor;
+        u32 idx = key->Hash() % divisor;
         return buckets + idx;
     }
-    UnkGuiPathNode* Find(UnkGuiPathKeyData* key) {
+    UnkGuiPathNode* Find(StringPoolEntry* key) {
         UnkGuiPathNode** bucket = BucketFor(key);
         if (!bucket)
             return nullptr;
@@ -88,7 +83,7 @@ void* CGUIManager_GetOrLoadCachedByPath(UnkGuiPathCache* self, const base::globa
     CFilePathStrId key = fn_71011b85fc(self, name);
     if (key.data == &g_file_path_pool->empty)
         return nullptr;
-    if (UnkGuiPathNode* n = self->map.Find(reinterpret_cast<UnkGuiPathKeyData*>(key.data)))
+    if (UnkGuiPathNode* n = self->map.Find(key.data))
         return n->value;
     return fn_71011b8470(self, &key);
 }

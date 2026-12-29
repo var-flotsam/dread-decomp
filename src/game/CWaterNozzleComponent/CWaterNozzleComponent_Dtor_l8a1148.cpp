@@ -3,6 +3,7 @@
 // +0xf0 and the member at +0x40 are destroyed, then the component's base destructor runs
 // (fn_71010c4194).
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "base/UnkCloneHelpers.h"
 #include "base/global/CRntVector.h"
 #include "base/reflection/UnkReflCast.h"
 #include "base/reflection/UnkReflValue.h"
@@ -41,14 +42,6 @@ struct UnkCallbackList_l8a1148 {
     UnkRefObject* ref;  // +0x38
 };
 
-struct UnkNozzlePair_l8a1148 {
-    u64 a, b;
-    ~UnkNozzlePair_l8a1148() {
-        a = 0;
-        b = 0;
-    }
-};
-
 struct UnkNozzleValueHolderBase_l8a1148 {
     char* vtable;
     u64 field_0x8;
@@ -61,7 +54,7 @@ struct UnkNozzleValueHolderBase_l8a1148 {
 };
 
 struct UnkNozzleValueHolder_l8a1148 : UnkNozzleValueHolderBase_l8a1148 {
-    UnkNozzlePair_l8a1148 pairs[4];
+    base::UnkClearedPair pairs[4];
 };
 static_assert(sizeof(UnkNozzleValueHolder_l8a1148) == 0x70, "value holder layout");
 

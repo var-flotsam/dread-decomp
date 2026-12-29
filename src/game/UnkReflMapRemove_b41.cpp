@@ -9,22 +9,17 @@
 #include "base/reflection/ReflectedAttributes.h"
 #include "base/reflection/UnkReflTypedPtr.h"
 #include "base/reflection/UnkReflValue.h"
+#include "game/UnkHashKeyObj.h"
 #include "types.h"
 
 using base::global::CStrId;
 using base::reflection::UnkReflTypedPtr;
 using base::reflection::UnkReflValue;
 
-struct UnkKeyData_b41a3r {
-    u8 unk_0x0[0x30];
-    u32 field_0x30;
-    u32 field_0x34;
-};
-
 // A map node: the key, the value, then the next node at NextOffset.
 template <u32 NextOffset>
 struct UnkMapNode_b41a3 {
-    UnkKeyData_b41a3r* key;
+    UnkHashKeyObj* key;
     u8 value[NextOffset - 8];
     UnkMapNode_b41a3* next;
 };
@@ -57,7 +52,7 @@ static inline UnkReflValue RemoveById_b41a3(char* obj, UnkReflValue* const* args
     UnkStrIdMap_b41a3<NextOffset>* map = reinterpret_cast<UnkStrIdMap_b41a3<NextOffset>*>(target + MapOffset);
     bool removed = false;
     if (map->count != 0) {
-        UnkKeyData_b41a3r* key = reinterpret_cast<UnkKeyData_b41a3r*>(id->data);
+        UnkHashKeyObj* key = reinterpret_cast<UnkHashKeyObj*>(id->data);
         u32 index = (key->field_0x30 ^ key->field_0x34) % map->modulus;
         UnkMapNode_b41a3<NextOffset>** bucket = map->buckets + index;
         if (bucket) {

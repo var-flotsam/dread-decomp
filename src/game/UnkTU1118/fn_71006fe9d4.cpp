@@ -4,17 +4,12 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 
+#include "base/math/CVector.h"
 #include "game/CMovementComponent.h"
 #include "game/navmesh/SNavMeshPath.h"
 #include "types.h"
 #include "game/UnkTU1118.h"
 #include "game/UnkReadyObject_l6fe894.h"
-
-struct UnkVec3_l6fe9d4 {
-    f32 x;
-    f32 y;
-    f32 z;
-};
 
 struct UnkMovement_l6fe9d4 {
     u8 pad_0x0[0x118];
@@ -83,7 +78,7 @@ struct UnkAIState_l6fe9d4 {
     u8 pad_0x19f[0x69];
     u8 path[8];  // 0x208
     u8 pad_0x210[0x12a80];
-    UnkVec3_l6fe9d4 velocity;  // 0x12c90
+    base::math::CVector3D velocity;  // 0x12c90
 };
 static_assert(__builtin_offsetof(UnkAIState_l6fe9d4, speed_ratio) == 0xf8, "layout");
 static_assert(__builtin_offsetof(UnkAIState_l6fe9d4, field_0x19e) == 0x19e, "layout");
@@ -91,22 +86,24 @@ static_assert(__builtin_offsetof(UnkAIState_l6fe9d4, path) == 0x208, "layout");
 static_assert(__builtin_offsetof(UnkAIState_l6fe9d4, velocity) == 0x12c90, "layout");
 
 struct UnkAIState_l6fe894;
+struct UnkVec3_l6fe9d4;
 
-static inline bool IsNearZero(const UnkVec3_l6fe9d4& v) {
+static inline bool IsNearZero(const base::math::CVector3D& v) {
     const f32 epsilon = 0.001f;
     return v.x + epsilon >= 0.0f && v.x - epsilon <= 0.0f && v.y + epsilon >= 0.0f && v.y - epsilon <= 0.0f &&
            v.z + epsilon >= 0.0f && v.z - epsilon <= 0.0f;
 }
 
-static inline f32 Length(const UnkVec3_l6fe9d4& v) {
+static inline f32 Length(const base::math::CVector3D& v) {
     return sqrtf(v.x * v.x + v.y * v.y + v.z * v.z);
 }
 
 // NON_MATCHING(minor): the same instructions in another order or with other registers; not proved under rules 13 of tools/equiv_test.py: at the call to 0x71002adc8c the two builds may differ in v2, which that callee's bound may read and its estimate does not, so the test is inconclusive.
-void fn_71006fe9d4(UnkAIState_l6fe9d4* self, const UnkVec3_l6fe9d4* direction) {
+void fn_71006fe9d4(UnkAIState_l6fe9d4* self, const UnkVec3_l6fe9d4* wanted) {
+    const base::math::CVector3D* direction = reinterpret_cast<const base::math::CVector3D*>(wanted);
     if (self->field_0x19e && self->field_0x19d)
         return;
-    UnkVec3_l6fe9d4& velocity = self->velocity;
+    base::math::CVector3D& velocity = self->velocity;
     self->vf_0x50();
     UnkMovement_l6fe9d4* movement = self->owner->movement;
     f32 length;
