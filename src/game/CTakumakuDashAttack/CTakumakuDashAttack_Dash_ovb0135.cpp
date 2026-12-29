@@ -13,7 +13,7 @@
 #include "game/CTakumakuAIComponent.h"
 #include "game/UnkActor.h"
 #include "game/UnkAnimationComponent.h"
-#include "game/UnkTakumakuDir_b58.h"
+#include "game/UnkTakumakuQuery_b58.h"
 #include "game/UnkTimeline.h"
 #include "game/UnkXformNode.h"
 #include "game/behaviortree/CSwitchBetweenAIModesAction.h"
@@ -24,32 +24,6 @@
 
 using base::global::CStrId;
 using base::reflection::ReflectedObject;
-
-
-// The facing query handed to the owner's +0x298 (as CTakumakuDashAttack_Start_b58.cpp builds it).
-struct UnkTakumakuQuery_ovb0135 {
-    void** vtable;
-    UnkTakumakuDir_b58 field_0x8;
-    u8 field_0x14;
-    u8 pad_0x15[7];
-    u8 field_0x1c;
-    u8 pad_0x1d[3];
-    u64 field_0x20;
-    u64 field_0x28;
-    u8 field_0x30;
-    u8 pad_0x31[3];
-    u32 field_0x34;
-
-    UnkTakumakuQuery_ovb0135() {
-        vtable = g_unk_7101a24b58 + 2;
-        __builtin_memset(&field_0x8, 0, 13);
-        field_0x1c = 0;
-        field_0x20 = 0;
-        field_0x28 = 0;
-        field_0x30 = 0;
-        field_0x34 = 0;
-    }
-};
 
 struct UnkTakumakuEntry_ovb0135 {
     u8 pad_0x0[0x30];
@@ -220,7 +194,8 @@ void fn_71006d0244(UnkTakumakuDash_ovb0135* self, const UnkTakumakuId_ovb0135* i
     void* target = self->actor->field_0x298;
     if (!target)
         return;
-    UnkTakumakuQuery_ovb0135 query;
+    // The facing query handed to the owner's +0x298 (as CTakumakuDashAttack_Start_b58.cpp builds it).
+    UnkTakumakuQuery_b58 query;
     const base::math::Matrix44& m = fn_710002614c(reinterpret_cast<const base::math::Matrix44*>(self->actor->field_0x38));
     query.field_0x8 = m.m[2] >= 0.0f ? g_unk_710164a7ac : g_unk_710164a7a0;
     query.field_0x14 = 1;

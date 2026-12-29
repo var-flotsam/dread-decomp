@@ -81,16 +81,6 @@ extern u8 g_unk_7101d473c0 __attribute__((visibility("hidden")));  // give all i
 extern u8 g_unk_7101d473c1 __attribute__((visibility("hidden")));  // start in game
 extern UnkDebugStartStrings g_unk_7101d473c8 __attribute__((visibility("hidden")));
 
-// A string id built from a string out of line (fn_7100000850), released like CStrId.
-struct UnkStartStrId {
-    union {
-        CStrId id;
-    };
-
-    explicit UnkStartStrId(const CRntString& str) { CStrId_ConstructFromRntString(&id, str, true); }
-    ~UnkStartStrId() { id.~CStrId(); }
-};
-
 // The game manager's start-up steps (unit 2553, CGameManager).
 void fn_7100decdfc(UnkGameManager* manager, f32 time);
 
@@ -103,7 +93,7 @@ void fn_7100000610() {
         fn_7100000790("Init.InitGameBlackboard", "");
         fn_7100deac9c(g_unk_7101d47310, CRntString("INGAME"));
         fn_7100df28d0(g_unk_7101d47310, g_unk_7101d473c8.field_0x0, g_unk_7101d473c8.field_0x30,
-                      g_unk_7101d473c8.field_0x90, UnkStartStrId(g_unk_7101d473c8.field_0x60).id,
+                      g_unk_7101d473c8.field_0x90, CStrId(g_unk_7101d473c8.field_0x60, true),
                       true, CRntString(""), base::global::CStrId::Empty(), 0, nullptr, 0.0f);
         fn_7100decdfc(g_unk_7101d47310, 0.0f);
     }

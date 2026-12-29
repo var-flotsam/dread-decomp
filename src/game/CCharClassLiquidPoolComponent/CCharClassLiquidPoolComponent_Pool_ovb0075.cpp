@@ -122,49 +122,16 @@ void CCharClassLiquidPoolComponent_ResetLevelAndSurfaceBox(UnkLiquidPoolSelf_ovb
     fn_7100900cf4(reinterpret_cast<UnkLiquidPool_b44a2*>(self));
 }
 
+using base::global::CStrId;
 using base::global::StringPoolEntry;
 using base::global::StringPool;
 
-union UnkLiquidKeySlot_ovb0075 {
-    StringPoolEntry* p;
-};
-
-struct UnkLiquidKey_ovb0075 {
-    StringPoolEntry* data;
-
-    UnkLiquidKey_ovb0075(UnkLiquidKey_ovb0075&& other) : data(other.data) {
-        reinterpret_cast<UnkLiquidKeySlot_ovb0075*>(&other.data)->p = &g_string_pool->empty;
-    }
-    ~UnkLiquidKey_ovb0075() {
-        if (StringPool* pool = g_string_pool) {
-            if (data && data != &pool->empty) {
-                --data->ref_count;
-                if (data->ref_count == 0) {
-                    StringPool_Release(pool, data);
-                    pool = g_string_pool;
-                }
-            }
-            data = &pool->empty;
-        }
-    }
-};
-
-typedef u32 UnkAliasU32_ovb0075;
-
 struct UnkLiquidValue_ovb0075 {
     u32 x, y, z, w;
-    UnkLiquidValue_ovb0075(const UnkLiquidValue_ovb0075& o) {
-        UnkAliasU32_ovb0075* dst = reinterpret_cast<UnkAliasU32_ovb0075*>(this);
-        const UnkAliasU32_ovb0075* src = reinterpret_cast<const UnkAliasU32_ovb0075*>(&o);
-        dst[0] = src[0];
-        dst[1] = src[1];
-        dst[2] = src[2];
-        dst[3] = src[3];
-    }
-    // Copied through words that may alias anything: the original reloads the count after it.
+    UnkLiquidValue_ovb0075(const UnkLiquidValue_ovb0075& o) : x(o.x), y(o.y), z(o.z), w(o.w) {}
     UnkLiquidValue_ovb0075& operator=(const UnkLiquidValue_ovb0075& o) {
-        UnkAliasU32_ovb0075* dst = reinterpret_cast<UnkAliasU32_ovb0075*>(this);
-        const UnkAliasU32_ovb0075* src = reinterpret_cast<const UnkAliasU32_ovb0075*>(&o);
+        u32* dst = reinterpret_cast<u32*>(this);
+        const u32* src = reinterpret_cast<const u32*>(&o);
         dst[0] = src[0];
         dst[1] = src[1];
         dst[2] = src[2];
@@ -175,17 +142,17 @@ struct UnkLiquidValue_ovb0075 {
 
 struct UnkLiquidValueMap_ovb0075 {
     UnkLiquidValue_ovb0075* values;
-    UnkLiquidKey_ovb0075* keys;
+    CStrId* keys;
     u32 count;
 
     __attribute__((always_inline)) UnkLiquidValue_ovb0075* Erase(UnkLiquidValue_ovb0075* it) {
         u32 index = it - values;
-        keys[index].~UnkLiquidKey_ovb0075();
+        keys[index].Reset();
         if (index != count - 1) {
             values[index] = values[count - 1];
             u32 last = count - 1;
-            new (&keys[index]) UnkLiquidKey_ovb0075(static_cast<UnkLiquidKey_ovb0075&&>(keys[last]));
-            keys[count - 1].~UnkLiquidKey_ovb0075();
+            CStrId::MoveConstruct(&keys[index], keys[last]);
+            keys[count - 1].Reset();
         }
         --count;
         return &values[index];
@@ -195,8 +162,6 @@ struct UnkLiquidValueMap_ovb0075 {
 UnkLiquidValue_ovb0075* fn_7100901264(UnkLiquidValueMap_ovb0075* self, UnkLiquidValue_ovb0075* it) {
     return self->Erase(it);
 }
-
-using base::global::CStrId;
 
 using UnkLiquidValueArray_ovb0075 = base::global::CRntSmallDictionary<CStrId, UnkLiquidValue_ovb0075>;
 
@@ -242,10 +207,7 @@ UnkLiquidValueArray_ovb0075* fn_7100904ddc(UnkLiquidValueArray_ovb0075* self, co
         new (&self->values[i]) UnkLiquidValue_ovb0075(other->values[i]);
     self->count = other->count;
     for (u64 i = 0; i < self->count; ++i) {
-        base::global::StringPoolEntry* data = other->keys[i].data;
-        __builtin_memcpy(&self->keys[i], &data, sizeof(data));
-        if (&g_string_pool->empty != data)
-            ++data->ref_count;
+        new (&self->keys[i]) CStrId(other->keys[i]);
     }
     return self;
 }

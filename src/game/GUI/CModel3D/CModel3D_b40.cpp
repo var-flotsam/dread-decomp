@@ -14,10 +14,7 @@ using base::reflection::UnkReflValue;
 struct UnkModel3D_b40a3 {
     void** vtable;
     u8 pad_0x8[0x190];
-    // A union member: the original reloads the id after clearing it.
-    union {
-        u32 field_0x198;
-    };
+    u32 field_0x198;
     u8 pad_0x19c[4];
     CStrId model;  // 0x1a0
 };

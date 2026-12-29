@@ -13,17 +13,17 @@ float fmodf(float, float);
 
 struct UnkFlashTarget_ovo0318 {
     u8 pad_0x0[0xa0];
-    f32 color[4];  // 0xa0
+    UnkFadeColor_b0242 color;  // 0xa0
 };
 
 struct UnkFlashUpdate_ovo0318 {
     void** vtable;
     bool pending;  // 0x8
     u8 pad_0x9[3];
-    f32 mask[4];   // 0xc
+    UnkFadeColor_b0242 mask;  // 0xc
     f32 period;    // 0x1c
     f32 delay;     // 0x20
-    f32 base[4];   // 0x24
+    UnkFadeColor_b0242 base;  // 0x24
     f32 phase;     // 0x34
     WeakHandle* handle;  // 0x38
 } __attribute__((packed));
@@ -34,7 +34,7 @@ void fn_71012029e4(UnkFlashUpdate_ovo0318* self, f32 dt) {
         self->phase = 0.0f;
         UnkFlashTarget_ovo0318* target =
             self->handle ? reinterpret_cast<UnkFlashTarget_ovo0318*>(self->handle->target) : nullptr;
-        __builtin_memcpy(self->base, target->color, sizeof(self->base));
+        self->base = target->color;
         self->pending = false;
     }
     if (self->delay > 0.0f) {
@@ -49,14 +49,13 @@ void fn_71012029e4(UnkFlashUpdate_ovo0318* self, f32 dt) {
         self->phase = fmodf(self->phase + dt, self->period);
         f32 r = self->phase / self->period;
         f32 t = r < 0.5f ? r + r : 1.0f - (r + -0.5f) * 2.0f;
-        UnkFadeColor_b0242 color = fn_71011c1764(reinterpret_cast<const UnkFadeColor_b0242*>(self->base),
-                                                   reinterpret_cast<const UnkFadeColor_b0242*>(self->mask), t);
-        if (self->mask[0] < 0.0f)
-            color.r = self->base[0];
-        if (self->mask[1] < 0.0f)
-            color.g = self->base[1];
-        if (self->mask[2] < 0.0f)
-            color.b = self->base[2];
+        UnkFadeColor_b0242 color = fn_71011c1764(&self->base, &self->mask, t);
+        if (self->mask.r < 0.0f)
+            color.r = self->base.r;
+        if (self->mask.g < 0.0f)
+            color.g = self->base.g;
+        if (self->mask.b < 0.0f)
+            color.b = self->base.b;
         unk_gui::fn_71011cfc24(self->handle ? reinterpret_cast<unk_gui::UnkGuiObj*>(self->handle->target) : nullptr,
                                reinterpret_cast<const unk_gui::UnkColor&>(color), 1);
     }

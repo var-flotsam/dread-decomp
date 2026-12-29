@@ -612,9 +612,7 @@ struct UnkIdTextData_b0162 {
     u8 pad_0x0[0x10];
     const char* text;
     u8 pad_0x18[0x2c];
-    union {
-        s32 reads;
-    };
+    s32 reads;
 };
 
 namespace lua_bind {
@@ -746,9 +744,7 @@ static inline UnkAttackEntry_b0162* GetEntry_b0162(CAttack* attack, u32 value) {
 
 struct UnkAttackAI_b0162 {
     u8 pad_0x0[0x1780];
-    union {
-        UnkIdTextData_b0162* id;
-    };
+    UnkIdTextData_b0162* id;
     u32 index;  // 0x1788
 };
 struct UnkAttackActor_b0162 {

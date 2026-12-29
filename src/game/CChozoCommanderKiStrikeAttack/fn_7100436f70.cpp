@@ -11,7 +11,7 @@ void fn_7100436f70(char* self, const char* other) {
     auto* attack = reinterpret_cast<CChozoCommanderKiStrikeAttack*>(self);
     auto* source = reinterpret_cast<const CChozoCommanderKiStrikeAttack*>(other);
     *reinterpret_cast<void***>(self) = &g_unk_7101a24060[2];
-    __builtin_memcpy(&attack->owner, &source->owner, 32);
+    static_cast<CAttack&>(*attack) = *source;
     *reinterpret_cast<void***>(self) = &g_unk_7101a35248[2];
     __builtin_memcpy(&attack->aim_angle, &source->aim_angle, 32);
     *reinterpret_cast<void***>(self) = &g_unk_7101a356c8[2];

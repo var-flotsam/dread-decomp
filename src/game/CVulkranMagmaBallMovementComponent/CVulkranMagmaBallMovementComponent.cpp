@@ -10,7 +10,6 @@
 #include "reflected/CCharClassVulkranMagmaBallMovementComponent.h"
 #include "types.h"
 
-using base::global::CRntString;
 using base::global::CStrId;
 using base::reflection::ReflectedObject;
 
@@ -26,16 +25,6 @@ struct UnkVulkranMagmaBallMovement {
     ReflectedObject* field_0x5d0;
 };
 
-// An id built from a string out of line, released like CStrId.
-struct UnkVulkranBuiltId {
-    union {
-        CStrId id;
-    };
-
-    explicit UnkVulkranBuiltId(const CRntString& str) { CStrId_ConstructFromRntString(&id, str, true); }
-    ~UnkVulkranBuiltId() { id.~CStrId(); }
-};
-
 bool fn_71006df684(UnkVulkranMagmaBallMovement* self, UnkKraidCreatureArg* arg) {
     bool result = fn_7100ac3108(reinterpret_cast<UnkKraidBouncingCreaturesMovement2*>(self), arg);
     ReflectedObject* obj = self->field_0x10;
@@ -44,7 +33,7 @@ bool fn_71006df684(UnkVulkranMagmaBallMovement* self, UnkKraidCreatureArg* arg) 
         return result;
     }
     self->field_0x5d0 = obj;
-    UnkVulkranBuiltId built(reinterpret_cast<const CCharClassVulkranMagmaBallMovementComponent*>(obj)->sDamageID);
-    self->field_0x300.ReleaseAndTake(built.id);
+    self->field_0x300.ReleaseAndTake(
+        CStrId(reinterpret_cast<const CCharClassVulkranMagmaBallMovementComponent*>(obj)->sDamageID, true));
     return result;
 }

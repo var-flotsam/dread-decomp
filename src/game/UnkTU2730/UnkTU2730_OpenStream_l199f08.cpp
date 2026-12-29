@@ -31,9 +31,8 @@ static inline void Retain(UnkRefObj_b0188* o) {
 struct UnkRefPtr_b0188 {
     UnkRefObj_b0188* ref;
 
-    // CLEANUP(steering): fixed-store: the moved-into reference cleared before it takes the object
     UnkRefPtr_b0188(UnkRefPtr_b0188&& o) {
-        __builtin_memset(&ref, 0, sizeof(ref));
+        ref = nullptr;
         if (UnkRefObj_b0188* p = o.ref) {
             __atomic_fetch_add(&p->ref_count, 1, __ATOMIC_SEQ_CST);
             if (UnkRefObj_b0188* old = ref)

@@ -153,7 +153,8 @@ struct UnkNamedPoint_b0025 {
 
     UnkNamedPoint_b0025(UnkNamedPoint_b0025&& other) : name(other.name) {
         other.name = &g_string_pool->empty;
-        __builtin_memcpy(&x, &other.x, 8);
+        x = other.x;
+        y = other.y;
         z = other.z;
     }
     ~UnkNamedPoint_b0025() {

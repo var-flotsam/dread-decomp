@@ -419,20 +419,10 @@ base::reflection::ReflectedObject* fn_7100d786c0(void* entity);  // its "CAMERA"
 // A request taken off the queue: the id moved out of the queued one (released as CStrId is), and
 // the flags.
 struct UnkPoppedRequest {
-    union {
-        CStrId id;
-    };
+    base::UnkStrIdMember id;
     UnkSubAreaRequestFlags flags;
 
-    // The moved-from id is cleared through an untyped store: the original reloads the queue's read
-    // pointer after it.
-    explicit UnkPoppedRequest(UnkSubAreaRequest& r) {
-        typedef base::global::StringPoolEntry* AnyData;
-        id.data = r.id.data;
-        *reinterpret_cast<AnyData*>(&r.id.data) = &g_string_pool->empty;
-        flags = r.flags;
-    }
-    ~UnkPoppedRequest() { id.~CStrId(); }
+    explicit UnkPoppedRequest(UnkSubAreaRequest& r) : id(static_cast<base::UnkStrIdMember&&>(r.id)), flags(r.flags) {}
 };
 
 // The GUI root (src/game/CCutscene.cpp) and a 0x48-byte singleton created on first use.

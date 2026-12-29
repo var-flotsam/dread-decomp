@@ -92,8 +92,7 @@ bool refl_VectorEqual(const global::CRntVector<UnkCloneWord<Tag>>* a, const glob
 }  // namespace base
 
 // Two parallel arrays (8-byte values, string-id keys) sharing a count, capacity and allocator;
-// Reserve(n) reallocates both (fn_710021d58c and its identical copies). The moved-from key is
-// cleared through a union so its pool is reloaded, as in the original.
+// Reserve(n) reallocates both (fn_710021d58c and its identical copies).
 namespace base {
 template <class Tag>
 struct UnkCloneKeyedArray {
@@ -118,9 +117,8 @@ struct UnkCloneKeyedArray {
             UnkStrIdMember* src = keys;
             UnkStrIdMember* dst = k;
             for (u32 i = 0; i < count; ++i, ++src, ++dst) {
-                union Slot { global::StringPoolEntry* p; };
                 dst->data = src->data;
-                reinterpret_cast<Slot*>(&src->data)->p = &g_string_pool->empty;
+                src->data = &g_string_pool->empty;
                 src->~UnkStrIdMember();
             }
             allocator->Free(keys);
@@ -133,17 +131,15 @@ struct UnkCloneKeyedArray {
 }
 
 // Move-assigns an iterator value keyed by a string id (fn_7100120984 and its identical copies;
-// 8-byte elements). The key's stores go through a union so the state is reloaded after them, as
-// in the original.
+// 8-byte elements).
 namespace base {
 // A string-id key whose move-assignment releases the old id and takes the other's.
 template <class Tag>
 struct UnkStrIdKey : UnkStrIdMember {
     UnkStrIdKey& operator=(UnkStrIdKey&& other) {
         this->~UnkStrIdKey();
-        union Slot { global::StringPoolEntry* p; };
-        reinterpret_cast<Slot*>(&data)->p = other.data;
-        reinterpret_cast<Slot*>(&other.data)->p = &g_string_pool->empty;
+        data = other.data;
+        other.data = &g_string_pool->empty;
         return *this;
     }
 };
@@ -232,13 +228,8 @@ template <class Tag>
 struct UnkStrIdHashNode {
     UnkStrIdMember key;
     u8 unk_0x8[0x8];
-    // Union members: the original reloads them after each link store.
-    union {
-        UnkStrIdHashNode* next;  // list order
-    };
-    union {
-        UnkStrIdHashNode* prev;
-    };
+    UnkStrIdHashNode* next;  // list order
+    UnkStrIdHashNode* prev;
     UnkStrIdHashNode* chain;  // bucket chain
 };
 

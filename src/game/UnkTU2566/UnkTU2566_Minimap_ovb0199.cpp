@@ -427,21 +427,10 @@ void fn_7100e94608(UnkMmLookup_b0199* self, UnkNoArg, UnkMmSrc_b0199* src, u8* d
 void fn_7100eb3c08(void* self, u32 capacity);
 
 struct UnkMmBounds_b0199 {
-    base::global::StringPoolEntry* id;
-    f32 min[2];
-    f32 max[2];
+    CStrId id;
+    f32 min[2] = {__FLT_MAX__, __FLT_MAX__};
+    f32 max[2] = {-__FLT_MAX__, -__FLT_MAX__};
     u64 field_0x18;
-
-    UnkMmBounds_b0199() {
-        __builtin_memset(this, 0, sizeof(*this));
-        if (!g_string_pool)
-            base::global::EnsureStringPool();
-        id = &g_string_pool->empty;
-        u64 hi = 0x7f7fffff7f7fffffull;
-        u64 lo = 0xff7fffffff7fffffull;
-        __builtin_memcpy(min, &hi, 8);
-        __builtin_memcpy(max, &lo, 8);
-    }
 };
 static_assert(sizeof(UnkMmBounds_b0199) == 0x20, "x");
 
@@ -472,27 +461,14 @@ struct UnkMmCell_b0199 {
     u64 field_0x0;
     u64 field_0x8;
     u64 field_0x10;
-    u32 step;
-    u32 flags;
-    base::IAllocator* allocator;
-    f32 min[2];
-    f32 max[2];
+    u32 step = 10;
+    u32 flags = 14;
+    base::IAllocator* allocator = GetDefaultAllocator();
+    f32 min[2] = {__FLT_MAX__, __FLT_MAX__};
+    f32 max[2] = {-__FLT_MAX__, -__FLT_MAX__};
     u8 sub[0x50];
     u8 field_0x88;
     u8 unk_0x89[7];
-
-    UnkMmCell_b0199() {
-        __builtin_memset(this, 0, sizeof(*this));
-        step = 10;
-        flags = 14;
-        allocator = GetDefaultAllocator();
-        u64 hi = 0x7f7fffff7f7fffffull;
-        u64 lo = 0xff7fffffff7fffffull;
-        __builtin_memcpy(min, &hi, 8);
-        __builtin_memcpy(max, &lo, 8);
-        fn_7100ea9dcc(sub);
-        field_0x88 = 0;
-    }
 };
 static_assert(sizeof(UnkMmCell_b0199) == 0x90, "x");
 
@@ -507,13 +483,10 @@ struct UnkMmCellList_b0199 {
 UnkMmCell_b0199* fn_7100e97f8c(UnkMmCellList_b0199* self, const CStrId* key) {
     if (self->count == self->capacity)
         fn_7100e97c60(self, self->step + self->count);
-    CStrId* slot = &self->keys[self->count];
-    base::global::StringPoolEntry* d = key->data;
-    __builtin_memcpy(slot, &d, 8);
-    if (&g_string_pool->empty != d)
-        ++d->ref_count;
+    new (&self->keys[self->count]) CStrId(*key);
     UnkMmCell_b0199* e = new (&self->data[self->count]) UnkMmCell_b0199();
-    (void)e;
+    fn_7100ea9dcc(e->sub);
+    e->field_0x88 = 0;
     u32 n = self->count + 1;
     self->count = n;
     return n == 0 ? self->data : &self->data[n] - 1;

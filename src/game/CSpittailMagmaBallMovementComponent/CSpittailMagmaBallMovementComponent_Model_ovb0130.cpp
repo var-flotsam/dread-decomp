@@ -41,8 +41,8 @@ struct UnkDeletable_ovb0130 {
 };
 
 // fn_71006cae2c: the pool's factory for the magma ball's model (0x218 bytes), loaded from `path` unless it
-// is empty and filed in the pool's map under its scene node (+0x8). Kept out of line: the original calls it.
-__attribute__((noinline)) void* fn_71006cae2c(UnkRenderPool* pool, const CFilePathStrId& path, UnkModel** out, CStrId* name) {
+// is empty and filed in the pool's map under its scene node (+0x8). The original calls it.
+void* fn_71006cae2c(UnkRenderPool* pool, const CFilePathStrId& path, UnkModel** out, CStrId* name) {
     UnkModel* object = static_cast<UnkModel*>(AllocateObject(0x218, 0x38));
     fn_710014333c(reinterpret_cast<UnkTaggedSubObject127*>(object), reinterpret_cast<UnkTaggedSubArg*>(name));
     void* node = nullptr;
@@ -133,7 +133,7 @@ void CSpittailMagmaBallMovementComponent_BeginPlay(UnkSpittailMovement_ovb0130* 
         }
     fn_710031da18(reinterpret_cast<UnkSlotArray<UnkTag_710031da18>*>(&v), capacity);
     WeakHandle** slot = &v.data[v.count].p;
-    __builtin_memset(slot, 0, sizeof(*slot));
+    *slot = nullptr;
     AssignRef(slot, ref.p);
     ++v.count;
 }
@@ -150,16 +150,6 @@ struct UnkKraidCreatureArg;
 bool fn_71006df684(UnkVulkranMagmaBallMovement* self, UnkKraidCreatureArg* arg);
 
 extern CFilePathStrId g_unk_7172708918 __attribute__((visibility("hidden")));  // the magma ball's model
-
-// An id built from a string out of line, released like CStrId.
-struct UnkSpittailBuiltId_ovb0130 {
-    union {
-        CStrId id;
-    };
-
-    explicit UnkSpittailBuiltId_ovb0130(const CRntString& str) { CStrId_ConstructFromRntString(&id, str, true); }
-    ~UnkSpittailBuiltId_ovb0130() { id.~CStrId(); }
-};
 
 struct UnkSpittailBall_ovb0130 {
     u8 pad_0x0[0x10];
@@ -183,9 +173,8 @@ bool CSpittailMagmaBallMovementComponent_CacheCharClassAndCreateModel(UnkSpittai
         self->field_0x5e0 = nullptr;
     } else {
         self->field_0x5e0 = obj;
-        UnkSpittailBuiltId_ovb0130 built(
-            reinterpret_cast<const CCharClassSpittailMagmaBallMovementComponent*>(obj)->sDamageID);
-        self->field_0x300.ReleaseAndTake(built.id);
+        self->field_0x300.ReleaseAndTake(
+            CStrId(reinterpret_cast<const CCharClassSpittailMagmaBallMovementComponent*>(obj)->sDamageID, true));
     }
     if (!self->model) {
         UnkRenderManager* manager = g_unk_7101d47300;

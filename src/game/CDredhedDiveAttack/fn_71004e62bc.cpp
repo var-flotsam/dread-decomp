@@ -9,7 +9,7 @@ void fn_71004e62bc(char* self, const char* other) {
     auto* attack = reinterpret_cast<CAttack*>(self);
     auto* source = reinterpret_cast<const CAttack*>(other);
     *reinterpret_cast<void***>(self) = &g_unk_7101a24060[2];
-    __builtin_memcpy(&attack->owner, &source->owner, 32);
+    *attack = *source;
     *reinterpret_cast<void***>(self) = &g_unk_7101a418d0[2];
     __builtin_memcpy(self + 0x28, other + 0x28, 49);
 }

@@ -149,11 +149,8 @@ struct UnkTarget_aa9c {
 // A local entry whose id is released in two steps when it goes out of scope.
 struct UnkLocalEntry_aa9c {
     UnkTarget_aa9c* target;
-    union {
-        CStrId id;
-    };
+    CStrId id;
     UnkLocalEntry_aa9c(UnkTarget_aa9c* t, const char* name) : target(t), id(name, true) {}
-    ~UnkLocalEntry_aa9c() { id.Reset(); }
 };
 
 void fn_710016aa9c(UnkController_u207* self, UnkTarget_aa9c* target) {
@@ -177,13 +174,9 @@ void fn_710016aa9c(UnkController_u207* self, UnkTarget_aa9c* target) {
         for (;;) {
         }
     fn_710016b21c(v, grown);
-    UnkEntry_u207* slot = v->data;
-    n = v->count;
-    __builtin_memcpy(&slot[n].target, &entry.target, sizeof(entry.target));
-    base::global::StringPoolEntry* data = entry.id.data;
-    slot[n].id.data = data;
-    if (&g_string_pool->empty != data)
-        ++data->ref_count;
+    UnkEntry_u207* added = &v->data[v->count];
+    added->target = entry.target;
+    new (&added->id) CStrId(entry.id);
     ++v->count;
 }
 

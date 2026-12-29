@@ -15,7 +15,7 @@ void fn_71003eb0c0(char* self, const char* other) {
     auto* listener = reinterpret_cast<AnimationListener*>(self + 0x38);
     auto* source_listener = reinterpret_cast<const AnimationListener*>(other + 0x38);
     *reinterpret_cast<void***>(self) = &g_unk_7101a24060[2];
-    __builtin_memcpy(&attack->owner, &source->owner, 32);
+    static_cast<CAttack&>(*attack) = *source;
     *reinterpret_cast<void***>(self) = &g_unk_7101a31160[2];
     __builtin_memcpy(self + 0x28, other + 0x28, 16);
     *reinterpret_cast<void***>(listener) = &g_unk_7101a22d48[2];

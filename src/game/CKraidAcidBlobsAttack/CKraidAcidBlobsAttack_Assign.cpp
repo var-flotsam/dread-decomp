@@ -8,9 +8,7 @@
 namespace {
 inline void* Assign(CKraidAcidBlobsAttack* self, const CKraidAcidBlobsAttack* other) {
     if (self != other) {
-        __builtin_memcpy(&self->owner, &other->owner, 0x20);
-        self->kraid_char_class = other->kraid_char_class;
-        __builtin_memcpy(&self->kraid_acid_blobs_char_class, &other->kraid_acid_blobs_char_class, 0x1c);
+        *self = *other;
     }
     return self;
 }

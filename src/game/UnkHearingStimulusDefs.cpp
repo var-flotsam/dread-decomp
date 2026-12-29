@@ -53,14 +53,8 @@ struct CHearingStimulusDef {
 struct UnkHearingStimulusNode {
     CStrId key;
     CHearingStimulusDef def;
-    // Union members, as in base::UnkStrIdHashNode: the original reloads the list's tail after a
-    // link store.
-    union {
-        UnkHearingStimulusNode* next;
-    };
-    union {
-        UnkHearingStimulusNode* prev;
-    };
+    UnkHearingStimulusNode* next;
+    UnkHearingStimulusNode* prev;
     UnkHearingStimulusNode* chain;
 
     UnkHearingStimulusNode(const CStrId& key, CHearingStimulusDef&& def)

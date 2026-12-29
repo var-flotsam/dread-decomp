@@ -22,11 +22,10 @@ using base::global::StringPool;
 
 using UnkString40_b49 = UnkBufferString<0x40, g_inline_string_64_allocator_vtable>;
 
-// Copied as a block.
 struct UnkWord_b49 {
     u32 value;
 
-    UnkWord_b49(const UnkWord_b49& other) { __builtin_memcpy(this, &other, 4); }
+    UnkWord_b49(const UnkWord_b49& other) : value(other.value) {}
 };
 
 // Copied as a 0x14-byte block.
@@ -36,9 +35,6 @@ struct UnkWords5_b49 {
     u32 field_0x8;
     u32 field_0xc;
     u32 field_0x10;
-    u8 pad_0x14[0x4];
-
-    UnkWords5_b49(const UnkWords5_b49& other) { __builtin_memcpy(this, &other, 0x14); }
 };
 
 struct UnkIdsString40_b49 {
@@ -128,16 +124,12 @@ void fn_7100e6dfbc(UnkIdsString40_b49* self) {
 }
 
 // A key as the Reserve moves it (as src/base/UnkResFactoryRegistry_Reserve_b49.cpp's
-// UnkRegistryEntryId): the moved-from id is cleared through a union, then released in two steps.
-union UnkKeyIdSlot_b49 {
-    StringPoolEntry* p;
-};
-
+// UnkRegistryEntryId): the moved-from id is cleared, then released in two steps.
 struct UnkKeyId_b49 {
     StringPoolEntry* data;
 
     UnkKeyId_b49(UnkKeyId_b49&& other) : data(other.data) {
-        reinterpret_cast<UnkKeyIdSlot_b49*>(&other.data)->p = &g_string_pool->empty;
+        other.data = &g_string_pool->empty;
     }
     ~UnkKeyId_b49() {
         if (StringPool* pool = g_string_pool) {

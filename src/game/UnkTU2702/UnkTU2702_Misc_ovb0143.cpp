@@ -84,7 +84,7 @@ struct UnkAIList_b0143 {
     u8 pad_0x8[0x28];
     void* owner;  // 0x30
     u8 pad_0x38[0x10e4];
-    u8 field_0x111c[8];
+    base::math::CVector2D field_0x111c;
     u8 pad_0x1124[0xbc];
     u8 field_0x11e0;
     u8 pad_0x11e1[0x42f];
@@ -97,7 +97,7 @@ struct UnkAIList_b0143 {
 bool fn_71010f9dac(UnkAIList_b0143* self) {
     // The slots past the named members are addressed from the raw bytes.
     u8* raw = reinterpret_cast<u8*>(self);
-    __builtin_memset(self->field_0x111c, 0, 8);
+    self->field_0x111c = {};
     u64 size = (u64)self->count << 3;
     // Keeps the byte size as the emptiness test (the loop itself compares against a reloaded count).
     asm("" : "+r"(size));

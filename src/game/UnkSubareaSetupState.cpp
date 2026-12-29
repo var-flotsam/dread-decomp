@@ -337,16 +337,6 @@ static inline void InitStrList(UnkSetupStrList* list) {
     list->field_0x6c = 0;
 }
 
-// An id built from a string out of line, released like CStrId (as src/game/CSubAreaManager.cpp's).
-struct UnkSetupPartId {
-    union {
-        CStrId id;
-    };
-
-    explicit UnkSetupPartId(const CRntString& str) { CStrId_ConstructFromRntString(&id, str, true); }
-    ~UnkSetupPartId() { id.~CStrId(); }
-};
-
 // Reads the string under `key` in the section `section` names; false when there is none.
 static inline bool ReadString(CBlackboard* blackboard, const CStrId& section, const UnkSubId_7100fc4b34& key,
                               CRntString* out) {
@@ -371,8 +361,8 @@ void fn_7100faba64(UnkSubareaSetupState* self, CBlackboard* blackboard) {
     InitStrList(&parts);
     fn_71000730a0(chain.str.data, ">", &parts);
     for (UnkListNode<0x30>* node = parts.field_0x10; node; node = node->next) {
-        UnkSetupPartId id(*reinterpret_cast<const CRntString*>(node));
-        fn_7100fabd60(self, &id.id, false, false);
+        CStrId id(*reinterpret_cast<const CRntString*>(node), true);
+        fn_7100fabd60(self, &id, false, false);
     }
     fn_71000732d4(&parts);
 }

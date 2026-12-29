@@ -46,7 +46,8 @@ struct UnkInfesterParams_A3_b73 {
     u32 field_0x18;
     u8 field_0x1c;
     u8 pad_0x1d[3];
-    u8 field_0x20[16];
+    u64 field_0x20;
+    u64 field_0x28;
     u8 field_0x30;
     u8 pad_0x31[3];
     u32 field_0x34;
@@ -112,7 +113,8 @@ void fn_71005c6914(UnkInfesterShoot_A3_b73* self) {
     UnkInfesterParams_A3_b73 params;
     params.field_0x30 = 0;
     params.field_0x1c = 0;
-    __builtin_memset(params.field_0x20, 0, 16);
+    params.field_0x20 = 0;
+    params.field_0x28 = 0;
     params.vtable = g_unk_7101a25b10 + 2;
     __builtin_memset(&params.x, 0, 13);
     params.field_0x39 = 0;
