@@ -1,3 +1,4 @@
+// build-flags: debug-info
 // CTunableAIManager unit: switches the "emmydetection" effect of the owner's effect component on or off:
 // off for levels below 2 or the maximum, or when a listed object blocks it.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
@@ -21,7 +22,7 @@ struct UnkListed_ldae6dc : base::reflection::ReflectedObject {
 
 struct UnkListedHolder_ldae6dc {
     u8 pad_0x0[0x10];
-    UnkListed_ldae6dc* object;  // 0x10
+    base::reflection::ReflectedObject* object;  // 0x10
 };
 
 struct UnkDetectList_ldae6dc {
@@ -41,8 +42,9 @@ static inline bool NoneBlocks(UnkDetectList_ldae6dc* list) {
         if (holder && holder->object &&
             fn_710009d50c(holder->object->refl_GetDynamicClass(), fn_71004fa488()))
             return false;
-        UnkListed_ldae6dc* object = holder ? holder->object : nullptr;
-        if ((fn_710002fb70(object->timer) || object->field_0x29f26) && holder->object->field_0x27720)
+        auto* object = holder ? static_cast<UnkListed_ldae6dc*>(holder->object) : nullptr;
+        if ((fn_710002fb70(object->timer) || object->field_0x29f26) &&
+            static_cast<UnkListed_ldae6dc*>(holder->object)->field_0x27720)
             return false;
     }
     return true;
