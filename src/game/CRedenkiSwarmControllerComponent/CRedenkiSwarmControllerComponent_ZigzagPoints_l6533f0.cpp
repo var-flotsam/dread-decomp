@@ -81,19 +81,9 @@ static inline UnkFlags_d56604 Cast_l6533f0(UnkShapeTester_A5_b68* tester, const 
                          2);
 }
 
-// CRntVector's append, growing to the next multiple of the step when full.
+// Appends a point.
 static inline void Append_l6533f0(CRntVector<Vector3>& points, const Vector3& value) {
-    u32 n = points.count;
-    u32 capacity = points.capacity;
-    if (capacity <= n && points.step != 0)
-        capacity = points.GrownCapacity(n);
-    if ((s32)n >= (s32)capacity)
-        for (;;) {
-        }
-    points.Reserve(capacity);
-    n = points.count;
-    new (&points.data[n]) Vector3(value);
-    points.count = n + 1;
+    points.PushBackCopy(value);
 }
 
 CRntVector<Vector3> fn_71006533f0(UnkSwarmArea_l6533f0* self, u32 remaining, const Vector3* start,
@@ -119,31 +109,36 @@ CRntVector<Vector3> fn_71006533f0(UnkSwarmArea_l6533f0* self, u32 remaining, con
             const Vector3 offset = turned ? step : step * (f32)j;
             pos = pos + offset;
             const UnkProbe_l6533f0 probe(centre, pos, CVector2D{along.y * (f32)sign, along.x * (f32)sign});
-            if (!fn_7100d5c518(tree, 3, reinterpret_cast<const UnkBox*>(&probe), nullptr, 2)) {
+            bool blocked = fn_7100d5c518(tree, 3, reinterpret_cast<const UnkBox*>(&probe), nullptr, 2);
+            if (!blocked) {
                 const UnkAreaShape_l6533f0 area(self);
                 UnkProbeHit_l6533f0 hit;
                 Cast_l6533f0(Tester_l6533f0(), probe, area.shape, Identity_l6533f0(), &hit);
-                if (!hit.hit) {
-                    Append_l6533f0(points, pos);
-                    ++j;
-                    if (!turned)
-                        sign = -sign;
-                    --remaining;
-                    continue;
-                }
+                blocked = hit.hit;
             }
-            // Blocked: turn back halfway and try the other side, once.
-            if (turned)
-                break;
-            limit = (limit + j) / 2;
-            sign = -sign;
-            pos = pos - offset;
-            turned = true;
+            if (blocked) {
+                if (turned)
+                    break;
+                limit = (limit + j) / 2;
+                sign = -sign;
+                pos = pos - offset;
+                turned = true;
+            } else {
+                Append_l6533f0(points, pos);
+                --remaining;
+                ++j;
+                if (!turned)
+                    sign = -sign;
+            }
         }
 
-        centre.z += dir->z * stepLength;
-        centre.y += dir->y * stepLength;
-        centre.x += dir->x * stepLength;
+        Vector3 stride;
+        stride.z = dir->z * stepLength;
+        stride.y = dir->y * stepLength;
+        stride.x = dir->x * stepLength;
+        centre.x += stride.x;
+        centre.y += stride.y;
+        centre.z += stride.z;
     }
     return points;
 }

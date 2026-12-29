@@ -10,7 +10,7 @@
 #include "game/CAbilityLayout.h"
 #include "game/CInputComponent.h"
 #include "game/UnkComponent.h"
-#include "game/UnkNamedTable_7101a7a710.h"
+#include "game/UnkNamedArray_7101a7a710.h"
 #include "game/UnkTU2732.h"
 #include "game/UnkTU39.h"
 #include "types.h"
@@ -26,7 +26,7 @@ struct UnkInputComponent_l871dd4 {
     u8 pad_0x8[0x38];
     u8 item[0x9d0];                                             // 0x40
     UnkAbilityInputListener listener;                           // 0xa10
-    UnkNamedTable_7101a7a710 table;                             // 0xa58
+    UnkNamedArray_7101a7a710 table;                             // 0xa58
     base::UnkVtableList<UnkInputActionNode_l871dd4> actions;   // 0xaa0
     u8 field_0xad0[0x40];
     u8 field_0xb10[0xb0];

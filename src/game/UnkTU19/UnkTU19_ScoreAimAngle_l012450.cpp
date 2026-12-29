@@ -5,7 +5,7 @@
 #include "base/math/CVector.h"
 #include "base/math/CVectorOps.h"
 #include "base/math/Matrix44.h"
-#include "game/UnkAimCandidate.h"
+#include "game/UnkAimPointers.h"
 #include "game/UnkTU23.h"
 
 using base::math::CVector2D;
@@ -35,7 +35,7 @@ static inline CVector2D MirrorX(CVector2D point, f32 axisX) {
     return point;
 }
 
-bool fn_7100012450(UnkAimCandidate* self, f32 angle, f32* bestScore, f32* bestAngle, f32* secondScore,
+bool fn_7100012450(UnkAimPointers* self, f32 angle, f32* bestScore, f32* bestAngle, f32* secondScore,
                    f32* secondAngle, Matrix44* bestMatrix, bool mirror) {
     if (angle < -180.0f)
         angle += 360.0f;

@@ -127,12 +127,14 @@ struct UnkEmmyVirtuals_l546a30 {
 };
 
 // Whether `value` lies within 0.001 of `center`.
-static inline bool IsNear(f32 center, f32 value) {
+inline bool IsNear_l546a30(f32 center, f32 value) {
     return center - 0.001f <= value && center + 0.001f >= value;
 }
 
-static inline bool IsNear(const base::math::CVector2D& center, const UnkTrackPos_l546a30& pos) {
-    return IsNear(center.x, pos.x) && center.y - 0.001f <= pos.y && center.y + 0.001f >= pos.y;
+inline bool IsNear_l546a30(const base::math::CVector2D& center, const UnkTrackPos_l546a30& pos) {
+    if (!IsNear_l546a30(center.x, pos.x))
+        return false;
+    return center.y + 0.001f >= pos.y && center.y - 0.001f <= pos.y;
 }
 
 void fn_7100546a30(UnkEmmyRelaxAI_b59* self, u32 state, UnkActor* other, void* arg) {
@@ -142,7 +144,7 @@ void fn_7100546a30(UnkEmmyRelaxAI_b59* self, u32 state, UnkActor* other, void* a
                   other, static_cast<const UnkVec3*>(arg));
     bool searching =
         fn_710117b348(reinterpret_cast<UnkAnimationComponent*>(self->owner->field_0x220), fn_7100c18138());
-    if (record.stamp.id == 2 || !searching || !IsNear(slot.lastPosition, record.pos)) {
+    if (record.stamp.id == 2 || !searching || !IsNear_l546a30(slot.lastPosition, record.pos)) {
         if (static_cast<void*>(&slot.current) != &record)
             CopyWeakRef(&slot.current.handle, record.handle);
         slot.current.CopyValues(record);

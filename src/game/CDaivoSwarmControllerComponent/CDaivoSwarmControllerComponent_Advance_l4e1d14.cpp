@@ -133,7 +133,7 @@ bool fn_71004e1d14(UnkDaivoSwarm_l4e1d14* self, const CVector3D* target, const U
         UnkZeroVec_b0012 offset;
         bool arrived;  // unset in the original: fn_7100656f3c writes it
         fn_7100656f3c(reinterpret_cast<UnkDaivoSwarm_b0012*>(self), reinterpret_cast<UnkSwarmPath_b0012*>(path), &dir,
-                      &speed, &arrived, &offset, radius + radius, radius);
+                      radius + radius, radius, &speed, &arrived, &offset);
     }
 
     if (!fn_7100658310(reinterpret_cast<UnkRedenkiSwarm_ovb0084*>(self), reinterpret_cast<UnkRedenkiPath_ovb0084*>(path),

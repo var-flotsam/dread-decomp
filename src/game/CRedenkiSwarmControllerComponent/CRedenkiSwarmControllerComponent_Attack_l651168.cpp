@@ -1,3 +1,4 @@
+// build-flags: debug-info
 // CRedenkiSwarmControllerComponent's unit (977): the attack state's step. Every member still flying is moved along the
 // node path; one that gets to its end goes into formation (its offsets to its parts are stored), the first one that
 // gets to a node before that sends the swarm along the path instead.
@@ -9,6 +10,7 @@
 #include "base/math/CVector.h"
 #include "base/math/UnkZeroVector3.h"
 #include "base/math/Vector3.h"
+#include "game/CFlockingSwarmControllerComponent.h"
 #include "game/CRedenkiSwarmControllerComponent.h"
 #include "game/CSwarmControllerComponent.h"
 #include "game/UnkTU1159.h"
@@ -39,16 +41,17 @@ struct UnkRedenkiAttackStep_l651168;
 struct UnkSweepHit_l651168 {
     u32 values[11] = {};
 };
-bool fn_71006580e0(UnkRedenkiAttackStep_l651168* self, const Vector3* from, const Vector3* to,
-                   UnkSweepHit_l651168* hit, f32 radius);
+struct UnkRedenkiSwarm_l6580e0;
+struct UnkProbeContact_l6580e0;
+struct Vec2;
+bool fn_71006580e0(UnkRedenkiSwarm_l6580e0* self, const Vec2* from, const Vec2* to, f32 a, f32 b,
+                   UnkProbeContact_l6580e0* out);
 
 // A node's key: its group and its index in the group.
 struct UnkNodeKey_l651168 {
     u32 group;
     u32 index;
 };
-void fn_71007390d0(UnkRedenkiAttackStep_l651168* self, UnkRedenkiMember_l651168* member,
-                   const UnkNodeKey_l651168* key);
 
 // A node of the swarm's graph; its position comes from vf_0x18.
 struct UnkNode_l651168 {
@@ -68,7 +71,6 @@ struct UnkNodeGroup_l651168 {
     u32 Count() { return reinterpret_cast<u32 (*)(UnkNodeGroup_l651168*)>(vtable[0x28 / 8])(this); }
 };
 
-// The way from the middle of a circle to the point at `angle` on it.
 inline Vector3 OnCircle_l651168(f32 radius, f32 angle) {
     return Vector3(radius * cosf(angle), radius * sinf(angle), 0.0f);
 }
@@ -103,11 +105,11 @@ struct UnkRedenkiMember_l651168 {
     CVector3D heading;  // 0x88
     CVector3D side;     // 0x94
     u8 pad_0xa0[0xb8 - 0xa0];
-    UnkPart_l651168** parts;  // 0xb8
+    UnkTarget** parts;  // 0xb8
     u32 part_count;           // 0xc0
     u8 pad_0xc4[0x148 - 0xc4];
 
-    UnkPart_l651168* Part(u32 k) { return k < part_count ? parts[k] : nullptr; }
+    UnkTarget* Part(u32 k) { return k < part_count ? parts[k] : nullptr; }
 };
 static_assert(sizeof(UnkRedenkiMember_l651168) == 0x148, "layout");
 static_assert(__builtin_offsetof(UnkRedenkiMember_l651168, parts) == 0xb8, "layout");
@@ -198,9 +200,14 @@ inline UnkNode_l651168* NodeOf_l651168(UnkRedenkiAttackStep_l651168* self, UnkNo
     return FindNode_l651168(self, &key);
 }
 
-// Whether v is outside [-0.001, 0.001] (or not a number).
-inline bool NotNearZero_l651168(f32 v) {
-    return !(v + 0.001f >= 0.0f) || !(v - 0.001f <= 0.0f);
+// Whether v is in [-0.001, 0.001].
+inline bool IsNearZero_l651168(f32 v) {
+    return v - 0.001f <= 0.0f && v + 0.001f >= 0.0f;
+}
+
+template <class A, class B>
+inline f32 Distance1_l651168(const A& a, const B& b) {
+    return fabsf(a.x - b.x) + fabsf(a.y - b.y) + fabsf(a.z - b.z);
 }
 
 inline bool IsNear_l651168(const CVector3D& a, const CVector3D& b) {
@@ -237,6 +244,14 @@ inline Vector3 Difference_l651168(const A& a, const B& b) {
     return Vector3(a.x - b.x, a.y - b.y, a.z - b.z);
 }
 
+inline f32 Lerp_l651168(f32 a, f32 b, f32 t) {
+    if (t >= 1.0f)
+        return b;
+    if (t < 0.0f)
+        return a;
+    return a * (1.0f - t) + b * t;
+}
+
 // Whether two nodes stand at one place in the plane.
 inline bool IsSamePlace_l651168(UnkNode_l651168* a, UnkNode_l651168* b) {
     CVector2D at;
@@ -246,6 +261,19 @@ inline bool IsSamePlace_l651168(UnkNode_l651168* a, UnkNode_l651168* b) {
     return fabsf(at.x - other.x) + fabsf(at.y - other.y) < 0.001f;
 }
 
+inline Vector3 Unit_l651168(const Vector3& v) {
+    const f32 inv = 1.0f / (Length_l651168(v) + 0.0001f);
+    Vector3 unit = v;
+    unit.x *= inv;
+    unit.y *= inv;
+    unit.z *= inv;
+    return unit;
+}
+
+inline Vector3 Scaled_l651168(const Vector3& v, f32 k) {
+    return Vector3(v.x * k, v.y * k, v.z * k);
+}
+
 // Whether the way on from the path's last node, in the direction of the last leg, is found by the sweep.
 static bool SweepPastEnd_l651168(UnkRedenkiAttackStep_l651168* self, UnkRedenkiMember_l651168* member,
                                  UnkNodeKey_l651168* key) {
@@ -253,19 +281,14 @@ static bool SweepPastEnd_l651168(UnkRedenkiAttackStep_l651168* self, UnkRedenkiM
     UnkNode_l651168* last = NodeOf_l651168(self, member->node);
     const Vector3& from = node->Position();
     const Vector3& start = last->Position();
-    Vector3 leg(from.x - start.x, from.y - start.y, from.z - start.z);
-    const f32 inv = 1.0f / (Length_l651168(leg) + 0.0001f);
-    leg.x *= inv;
-    leg.y *= inv;
-    leg.z *= inv;
-    leg.x *= 100.0f;
-    leg.y *= 100.0f;
-    leg.z *= 100.0f;
+    const Vector3 way = Scaled_l651168(Unit_l651168(Difference_l651168(from, start)), 100.0f);
     const f32 radius = self->tuning->radius;
     const f32 range = radius + radius;
     UnkSweepHit_l651168 hit;
-    Vector3 to(leg.x + from.x, leg.y + from.y, leg.z + from.z);
-    return fn_71006580e0(self, &from, &to, &hit, range);
+    Vector3 to = Sum_l651168(way, from);
+    return fn_71006580e0(reinterpret_cast<UnkRedenkiSwarm_l6580e0*>(self), reinterpret_cast<const Vec2*>(&from),
+                         reinterpret_cast<const Vec2*>(&to), range, radius,
+                         reinterpret_cast<UnkProbeContact_l6580e0*>(&hit));
 }
 
 // Moves the key to the next node of its group. At the group's last node nothing moves: the way has passed it, and it
@@ -320,11 +343,14 @@ static void Move_l651168(UnkRedenkiAttackStep_l651168* self, UnkRedenkiMember_l6
     if (!node)
         return;
     Vector3 goal = node->Position();
+    const CVector3D side = member->side;
+    Vector3 before(side.y, -side.x, 0.0f);
     CVector3D heading = {goal.x - pos.x, goal.y - pos.y, goal.z - pos.z};
-    Vector3 before(member->side.y, -member->side.x, 0.0f);
     f32 distance = Length_l651168(heading);
-    bool reached = true;
-    if (NotNearZero_l651168(distance)) {
+    bool reached;
+    if (IsNearZero_l651168(distance)) {
+        reached = true;
+    } else {
         heading.x /= distance;
         heading.y /= distance;
         heading.z /= distance;
@@ -348,21 +374,25 @@ static void Move_l651168(UnkRedenkiAttackStep_l651168* self, UnkRedenkiMember_l6
         } while (advanced && same);
 
         if (advanced) {
-            fn_71007390d0(self, member, &last);
+            fn_71007390d0(reinterpret_cast<UnkController_l6504c0*>(self), reinterpret_cast<UnkMember_l6504c0*>(member),
+                          reinterpret_cast<const UnkNodeKey_l6504c0*>(&last));
             member->next = key;
             member->changing_group = member->node.group != key.group;
             node = FindNode_l651168(self, &key);
             const Vector3& next = node->Position();
             Vector3 leg(next.x - goal.x, next.y - goal.y, next.z - goal.z);
-            if (NotNearZero_l651168(fabsf(leg.x) + fabsf(leg.y))) {
+            if (IsNearZero_l651168(fabsf(leg.x) + fabsf(leg.y))) {
+                distance = 0.0f;
+                heading = member->heading;
+            } else {
                 const f32 inv = 1.0f / (Length_l651168(leg) + 0.0001f);
                 goal = node->Position();
-                Vector3 way(goal.x - pos.x, goal.y - pos.y, goal.z - pos.z);
-                if (!NotNearZero_l651168(fabsf(way.x) + fabsf(way.y) + fabsf(way.z))) {
+                Vector3 way;
+                if (IsNearZero_l651168(Distance1_l651168(goal, pos))) {
                     const Vector3& left = FindNode_l651168(self, &last)->Position();
-                    way.x = goal.x - left.x;
-                    way.y = goal.y - left.y;
-                    way.z = goal.z - left.z;
+                    way = Vector3(goal.x - left.x, goal.y - left.y, goal.z - left.z);
+                } else {
+                    way = Vector3(goal.x - pos.x, goal.y - pos.y, goal.z - pos.z);
                 }
                 leg.x *= inv;
                 leg.y *= inv;
@@ -371,15 +401,10 @@ static void Move_l651168(UnkRedenkiAttackStep_l651168* self, UnkRedenkiMember_l6
                 member->node_speed = node->speed;
                 if (AngleBetween_l651168(leg, before) > 1.9634955f)
                     self->vf_0x2c8(member);
-                heading.x = way.x / distance;
+                heading = {way.x / distance, way.y / distance, way.z / distance};
                 member->side.x = -leg.y;
                 member->side.y = leg.x;
                 member->side.z = 0.0f;
-                heading.y = way.y / distance;
-                heading.z = way.z / distance;
-            } else {
-                distance = 0.0f;
-                heading = member->heading;
             }
         }
     }
@@ -387,30 +412,21 @@ static void Move_l651168(UnkRedenkiAttackStep_l651168* self, UnkRedenkiMember_l6
     member->heading = heading;
 
     if (UnkNode_l651168* from = NodeOf_l651168(self, member->node)) {
-        const Vector3& start = from->Position();
+        const Vector3 start = from->Position();
         CVector3D leg = {goal.x - start.x, goal.y - start.y, goal.z - start.z};
         f32 lateral;
-        if (NotNearZero_l651168(leg.x + leg.y)) {
+        if (IsNearZero_l651168(leg.x + leg.y)) {
+            lateral = member->lateral;
+        } else {
             lateral = fabsf(distance * sinf(AngleBetween_l651168(heading, leg)));
             member->lateral = lateral;
-        } else {
-            lateral = member->lateral;
         }
         f32 speed;
         if (IsNear_l651168(leg, g_unk_710164779c)) {
             speed = from->speed;
         } else {
             const f32 t = 1.0f - distance / Length_l651168(leg);
-            speed = node->speed;
-            if (!(t >= 1.0f)) {
-                const f32 from_speed = from->speed;
-                if (t < 0.0f) {
-                    speed = from_speed;
-                } else {
-                    const f32 rest = from_speed * (1.0f - t);
-                    speed = speed * t + rest;
-                }
-            }
+            speed = Lerp_l651168(from->speed, node->speed, t);
         }
         speed -= lateral;
         member->speed = !(speed < 10.0f) ? speed : 10.0f;
@@ -448,8 +464,8 @@ void fn_7100651168(UnkRedenkiSwarm_b64a4* swarm, f32 dt) {
                     const Vector3& from = FindNode_l651168(self, &from_key)->Position();
                     UnkVec3Result dir(to.x - from.x, to.y - from.y, to.z - from.z);
                     bool arrived;
-                    fn_7100656f3c(reinterpret_cast<UnkDaivoSwarm_b0012*>(self), path, &dir, &speed, &arrived, &offset,
-                                  range, radius);
+                    fn_7100656f3c(reinterpret_cast<UnkDaivoSwarm_b0012*>(self), path, &dir, range, radius,
+                                  &speed, &arrived, &offset);
                     if (arrived) {
                         CRedenkiSwarmControllerComponent_EnterState4(reinterpret_cast<UnkRedenkiAttack_ovb0084*>(self));
                     } else {
@@ -470,7 +486,7 @@ void fn_7100651168(UnkRedenkiSwarm_b64a4* swarm, f32 dt) {
                 for (u32 k = 0; k < member->part_count; ++k) {
                     UnkPartSlot_l651168& slot = SlotAt_l651168(slots, k);
                     slot.active = false;
-                    UnkPart_l651168* part = member->Part(k);
+                    UnkPart_l651168* part = reinterpret_cast<UnkPart_l651168*>(member->Part(k));
                     Vector3 place = Sum_l651168(OnCircle_l651168(part->radius, part->angle),
                                                 fn_7100745e24(reinterpret_cast<UnkParent_71007455dc*>(member)));
                     Vector3 way = Difference_l651168(place, part->Position());
