@@ -1910,7 +1910,7 @@ address,size,name,name_source,subsystem,status
 0x710007c714,724,CRntFile_Read,inferred,engine/base?,m
 0x710007c9e8,172,ReadRntFileLine,inferred,engine/base?,O
 0x710007ca94,184,fn_710007ca94,unknown,engine/base?,O
-0x710007cb4c,920,CRntFile_WriteFormat,inferred,engine/base?,U
+0x710007cb4c,920,CRntFile_WriteFormat,inferred,engine/base?,O
 0x710007cee4,76,CRntFile_ReadCString,inferred,engine/base?,O
 0x710007cf30,2136,CRntFile_ReadFormat,inferred,engine/base?,m
 0x710007d788,2060,fn_710007d788,unknown,engine/base?,U

@@ -3535,7 +3535,7 @@ address,size,name,name_source,subsystem,status
 0x71005bb518,44,fn_71005bb518,unknown,game/ai?,O
 0x71005bb544,36,fn_71005bb544,unknown,game/ai?,O
 0x71005bb568,728,fn_71005bb568,unknown,game/ai?,O
-0x71005bb840,9728,fn_71005bb840,unknown,game/ai?,U
+0x71005bb840,9728,fn_71005bb840,unknown,game/ai?,O
 0x71005bde40,220,fn_71005bde40,unknown,game/ai?,O
 0x71005bdf1c,464,fn_71005bdf1c,unknown,game/ai?,O
 0x71005be0ec,704,fn_71005be0ec,unknown,game/ai?,O

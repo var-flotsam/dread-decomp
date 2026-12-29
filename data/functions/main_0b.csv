@@ -2115,7 +2115,7 @@ address,size,name,name_source,subsystem,status
 0x7100b6d41c,240,fn_7100b6d41c,unknown,gui?,O
 0x7100b6d50c,36,fn_7100b6d50c,unknown,gui?,O
 0x7100b6d530,528,fn_7100b6d530,unknown,gui?,O
-0x7100b6d740,6760,fn_7100b6d740,unknown,gui?,U
+0x7100b6d740,6760,fn_7100b6d740,unknown,gui?,O
 0x7100b6f1a8,536,fn_7100b6f1a8,unknown,gui?,O
 0x7100b6f3c0,272,fn_7100b6f3c0,unknown,gui?,O
 0x7100b6f4d0,856,CSamusMenuComposition_SetPortraitFormFromFocusedName,inferred,gui?,O

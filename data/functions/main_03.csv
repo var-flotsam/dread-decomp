@@ -14,8 +14,8 @@ address,size,name,name_source,subsystem,status
 0x7100300ec0,516,fn_7100300ec0,unknown,unknown,O
 0x71003010c4,28,fn_71003010c4,unknown,script/bindings?,O
 0x71003010e0,536,fn_71003010e0,unknown,unknown,O
-0x71003012f8,244,fn_71003012f8,unknown,unknown,U
-0x71003013ec,244,fn_71003013ec,unknown,unknown,U
+0x71003012f8,244,fn_71003012f8,unknown,unknown,O
+0x71003013ec,244,fn_71003013ec,unknown,unknown,O
 0x71003014e0,268,fn_71003014e0,unknown,game/components?,O
 0x71003015ec,4,fn_71003015ec,unknown,unknown,O
 0x71003015f0,16,fn_71003015f0,unknown,unknown,O
