@@ -28,7 +28,7 @@ inline void UnkPoolFind(UnkPoolIter* it, StringPoolSet* self, u64 key) {
             char* node = *fn_7100080824(set, bucket);
             while (node && reinterpret_cast<StringPoolNode*>(node)->key != key) {
                 prev = node;
-                node = *reinterpret_cast<char**>(node + 0x50);
+                node = reinterpret_cast<char*&>(reinterpret_cast<StringPoolNode*>(node)->next);
             }
             new (it) UnkPoolIter(node, prev, set, bucket);
             return;

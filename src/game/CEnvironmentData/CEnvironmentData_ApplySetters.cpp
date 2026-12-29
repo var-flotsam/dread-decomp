@@ -12,6 +12,7 @@
 #include "base/math/CVectorOps.h"
 #include "base/reflection.h"
 #include "game/UnkTU0.h"
+#include "reflected/CEnvironmentData/SFogTransition.h"
 #include "types.h"
 
 using base::global::CFilePathStrId;
@@ -155,9 +156,9 @@ UnkResult_0x18_eas fn_7100f69fa4(void*, UnkEnvOwner_eas* owner, UnkValueSource_e
 // The file path at +8, a counted copy.
 UnkResult_0x18_eas fn_7100f6f928(void*, UnkEnvOwner_eas* owner, UnkValueSource_eas** source) {
     UnkValueSource_eas* src = *source;
-    char* target = owner->target;
+    auto* target = reinterpret_cast<CEnvironmentData::SFogTransition*>(owner->target);
     const CFilePathStrId* value = PickArg_eas<CFilePathStrId>(src);
-    CFilePathStrId* path = reinterpret_cast<CFilePathStrId*>(target + 8);
+    CFilePathStrId* path = reinterpret_cast<CFilePathStrId*>(&target->sPreset);
     if (path->data != value->data) {
         StringPoolEntry* d = value->data;
         StringPool* pool = g_file_path_pool;

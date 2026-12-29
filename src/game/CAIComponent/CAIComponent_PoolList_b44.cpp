@@ -8,6 +8,11 @@
 extern char g_unk_7101cb25b8[];
 extern char g_unk_7101cb25d8[];
 
+struct UnkWidePoolNode_b44a3 {
+    u8 pad_0x0[0x18];
+    char* next;  // 0x18
+};
+
 struct UnkWidePoolListBase_b44a3 {
     char* vtable;
     u32 count;
@@ -26,7 +31,7 @@ struct UnkWidePoolListBase_b44a3 {
     }
     void FreeNodes() {
         for (char* n = head; n;) {
-            char* next = *reinterpret_cast<char**>(n + 0x18);
+            char* next = reinterpret_cast<UnkWidePoolNode_b44a3*>(n)->next;
             allocator->Free(n);
             n = next;
         }

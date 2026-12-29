@@ -3,6 +3,7 @@
 // when set, +0xbe4 otherwise) the current one (+0xbc0), then refreshes (fn_7100a232d4,
 // fn_7100a238f4).
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "base/global/CFilePathStrId.h"
 #include "base/snd/CSoundSystem.h"
 #include "game/CCharClassBaseDamageTriggerComponent.h"
 #include "game/CCharClassBaseTriggerComponent.h"
@@ -51,6 +52,7 @@ struct UnkFreezeRoom_b50a5 {
     UnkFreezeParams_b50a5 normal;    // 0xbe4
     UnkFreezeParams_b50a5 alt;       // 0xc00
     u32 use_alt;                     // 0xc1c
+    base::global::CFilePathStrId enter_path;  // 0xc20
 };
 
 static inline void PickParams_b50a5(CFreezeRoomComponent* self) {
@@ -79,7 +81,8 @@ struct UnkPathNode_CEntity_2;
 void fn_7100a23220(CFreezeRoomComponent* self) {
     fn_7100a45cac(reinterpret_cast<UnkLiquidPool_b44a2*>(self));
     PickParams_b50a5(self);
-    fn_710010808c(g_unk_7101d4d820, reinterpret_cast<UnkPathNode_CEntity_2*>(reinterpret_cast<char*>(self) + 0xc20));
+    fn_710010808c(g_unk_7101d4d820,
+                  reinterpret_cast<UnkPathNode_CEntity_2*>(&reinterpret_cast<UnkFreezeRoom_b50a5*>(self)->enter_path));
     fn_7100a232d4(self);
     fn_7100a238f4(self);
 }

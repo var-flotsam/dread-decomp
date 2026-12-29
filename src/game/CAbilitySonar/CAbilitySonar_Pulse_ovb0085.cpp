@@ -21,6 +21,7 @@
 #include "game/UnkGameManagerIdTable.h"
 #include "game/UnkModelManager.h"
 #include "game/UnkRenderManager.h"
+#include "game/UnkSonarModel_ovb0085.h"
 #include "game/UnkSwitchObject.h"
 #include "game/UnkTU134.h"
 #include "game/UnkTU2739.h"
@@ -172,21 +173,9 @@ bool fn_7100339ea0(UnkResHolder* self, const CFilePathStrId& path);
 bool fn_7100339a50(UnkResHolder* self, const CFilePathStrId& path);
 
 struct UnkRenderPool;
-struct UnkSonarModel_ovb0085;
 void fn_7100145bdc(UnkSonarModel_ovb0085* self, const CStrId* name);
 void fn_71001c08d8(void* object);
 void fn_71002084a8(void* object);
-
-struct UnkSonarModel_ovb0085 {
-    void** vtable;
-    UnkSceneNode node;  // 0x8
-    u8 pad_0x20[0x110];
-    void* field_0x130;
-
-    void vf_0x40(bool on) { reinterpret_cast<void (*)(UnkSonarModel_ovb0085*, bool)>(vtable[0x40 / 8])(this, on); }
-    void vf_0x90(bool on) { reinterpret_cast<void (*)(UnkSonarModel_ovb0085*, bool)>(vtable[0x90 / 8])(this, on); }
-};
-static_assert(__builtin_offsetof(UnkSonarModel_ovb0085, field_0x130) == 0x130, "layout");
 
 // The render pool's objects, by their base.
 using UnkPoolMap_ovb0085 = base::global::CRntDictionary<void*, void*>;
@@ -208,7 +197,7 @@ inline void* Create(UnkRenderPool* pool, const CFilePathStrId* path, T** out,
             reinterpret_cast<UnkDeletable_ovb0085*>(object)->Delete();
             return nullptr;
         }
-        node = reinterpret_cast<u8*>(object) + 8;
+        node = &object->field_0x8;
         reinterpret_cast<UnkPoolMap_ovb0085*>(pool)->Insert(node, object);
     }
     if (out)
@@ -250,7 +239,7 @@ UnkSonarModel_ovb0085* CAbilitySonar_CreateModelFromPath(UnkAbilitySonar_ovb0085
     UnkRenderManager* render = g_unk_7101d47300;
     UnkSonarModel_ovb0085* model = nullptr;
     fn_7100339900(render->field_0x218, path, &model, &base::global::CStrId::Empty());
-    fn_7100219ae0(render, model ? &model->node : nullptr, 0);
+    fn_7100219ae0(render, model ? &model->field_0x8 : nullptr, 0);
     UnkSonarModel_ovb0085* created = model;
     if (created) {
         created->vf_0x90(false);

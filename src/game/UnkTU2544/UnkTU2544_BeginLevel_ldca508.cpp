@@ -2,23 +2,10 @@
 // time settings of the current round, moving to the next one on the last level; then sets the game mode up and
 // starts the screen's flow.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "game/UnkRushTunable_ldca508.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTU2544.h"
 #include "types.h"
-
-// The time settings of a round.
-struct UnkRound_ldca508 {
-    u8 pad_0x0[8];
-    f32 field_0x8;
-    f32 field_0xc;
-    f32 field_0x10;
-};
-
-// The unit's tunable (g_unk_71727bd078), as read here.
-struct UnkRushTunable_ldca508 {
-    u8 pad_0x0[0x98];
-    UnkRound_ldca508 later_rounds;  // 0x98
-};
 
 // The settings of the first three rounds.
 extern const UnkRound_ldca508* const g_unk_7101aa96a0[3] __attribute__((visibility("hidden")));

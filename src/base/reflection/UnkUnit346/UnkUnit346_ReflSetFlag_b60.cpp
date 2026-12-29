@@ -54,6 +54,11 @@ struct UnkKeyedRecords_b60 {
     }
 };
 
+struct UnkRecordOwner_b60 {
+    u8 pad_0x0[0x8];
+    UnkKeyedRecords_b60 field_0x8;
+};
+
 void* fn_71002613ac(UnkKeyedRecords_b60* records, UnkRecord60_b60* record);
 
 static inline void* ArgPtr_b60(UnkReflValue* arg) {
@@ -66,9 +71,9 @@ static inline void* ArgPtr_b60(UnkReflValue* arg) {
 
 UnkReflValue fn_7100260a40(void* data, void* object, base::reflection::FunctionArguments* args) {
     UnkReflValue* a = args->values;
-    char* target = static_cast<char*>(static_cast<base::reflection::UnkReflTypedPtr*>(object)->ptr);
+    auto* target = static_cast<UnkRecordOwner_b60*>(static_cast<base::reflection::UnkReflTypedPtr*>(object)->ptr);
     const u64* id = static_cast<const u64*>(ArgPtr_b60(a));
-    auto* records = reinterpret_cast<UnkKeyedRecords_b60*>(target + 8);
+    auto* records = &target->field_0x8;
     UnkRecord60_b60* it = records->Find(*id);
     UnkRecord60_b60* end = records->values + records->count;
     if (records->count != 0) {
