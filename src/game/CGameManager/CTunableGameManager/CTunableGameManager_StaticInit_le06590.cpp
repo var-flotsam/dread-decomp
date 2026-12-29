@@ -10,6 +10,7 @@
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflTypeDtors.h"
 #include "game/CGameManager/CTunableGameManager.h"
+#include "game/CGameManager/UnkGraphicSettingsTunable.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkRefPtrArray.h"
 #include "game/UnkTU2553.h"
@@ -69,12 +70,6 @@ static_assert(__builtin_offsetof(UnkStatics_le06590, game_manager_entry) == 0x26
 static_assert(__builtin_offsetof(UnkStatics_le06590, enemies_entry) == 0x608, "layout");
 extern UnkStatics_le06590 g_unk_71727bed98 __attribute__((visibility("hidden")));
 
-// The graphic settings tunable, as far as its default gamma.
-struct UnkGraphicSettingsTunable_le06590 : UnkTunable {
-    u8 pad_0x8[0x1c];
-    f32 gamma;  // 0x24
-};
-
 // As src/game/GUI/CCustomMarkersDialog/fn_7100afe1d0.cpp defines it.
 void fn_7100de49cc(UnkRefPtrArray* self);
 
@@ -112,7 +107,7 @@ void fn_7100e06590() {
     InitTunable(&g_tunable_game_manager, fn_7100136ecc, g_unk_7101aa99e0, fn_7100075104);
     fn_7100de30dc();
     fn_710009ec00(g_unk_71727be8a1, s.graphic_settings_entry);
-    UnkGraphicSettingsTunable_le06590& graphics = *reinterpret_cast<UnkGraphicSettingsTunable_le06590*>(g_unk_71727be8a8);
+    UnkGraphicSettingsTunable& graphics = *reinterpret_cast<UnkGraphicSettingsTunable*>(g_unk_71727be8a8);
     fn_7100136ecc(&graphics);
     graphics.vtable = g_unk_7101aa9a10 + 2;
     graphics.gamma = 2.2f;

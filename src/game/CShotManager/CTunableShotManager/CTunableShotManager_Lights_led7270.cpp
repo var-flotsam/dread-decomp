@@ -12,6 +12,7 @@
 #include "game/CLightManager.h"
 #include "game/CModelUpdaterComponent.h"
 #include "game/CShotManager/CTunableShotManager.h"
+#include "game/CShotManager/UnkShotManager.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkGrappleAnswer_b50.h"
 #include "game/UnkTU129.h"
@@ -24,17 +25,8 @@ using base::math::CVector4D;
 using base::math::UnkVector4D;
 using base::math::Vector3;
 
-struct UnkShot;
-struct UnkShotManager;
 struct UnkStruct_0x180;
 f32 fn_710083ecf8(const UnkStruct_0x180* self);
-
-struct UnkShot_led7270 {
-    u8 pad_0x0[0x8];
-    s32 type;  // 0x8
-    u8 pad_0xc[0xc4];
-    Vector3 position;  // 0xd0
-};
 
 static inline f32 Positive_led7270(f32 v) {
     return v <= 0.0f ? 0.0f : v;
@@ -92,26 +84,17 @@ struct UnkLight_led7270 {
 };
 static_assert(__builtin_offsetof(UnkLight_led7270, node) == 0x140, "layout");
 
-struct UnkShotLights_led7270 {
-    u8 pad_0x0[0x58];
-    CRntVector<UnkShot*> shots;  // 0x58, the live ones first
-    u32 shot_count;              // 0x80, how many are live
-    u8 pad_0x84[0x11b4];
-    CRntVector<UnkListedObj*> lights;  // 0x1238
-    u32 lights_on;                     // 0x1260
+static inline const UnkShot* Shot(UnkShotManager* self, u32 i) {
+    return *fn_7100ed4b68(&self->field_0x58, i);
+}
 
-    const UnkShot_led7270* Shot(u32 i) {
-        return reinterpret_cast<const UnkShot_led7270*>(*fn_7100ed4b68(&shots, i));
-    }
-    // Where live shot `i` is, or the origin.
-    const Vector3& ShotPosition(u32 i) const {
-        if (i >= shot_count)
-            return reinterpret_cast<const Vector3&>(g_unk_710164779c);
-        const UnkShot_led7270* shot = reinterpret_cast<const UnkShot_led7270*>(shots.data[i]);
-        return shot ? shot->position : reinterpret_cast<const Vector3&>(g_unk_710164779c);
-    }
-};
-static_assert(__builtin_offsetof(UnkShotLights_led7270, lights_on) == 0x1260, "layout");
+// Where live shot `i` is, or the origin.
+static inline const Vector3& ShotPosition(const UnkShotManager* self, u32 i) {
+    if (i >= self->field_0x80)
+        return reinterpret_cast<const Vector3&>(g_unk_710164779c);
+    const UnkShot* shot = self->field_0x58.data[i];
+    return shot ? shot->field_0xd0 : reinterpret_cast<const Vector3&>(g_unk_710164779c);
+}
 
 struct UnkPlayerView_led7270 {
     u8 pad_0x0[0x228];
@@ -150,20 +133,19 @@ static inline f32 Max_led7270(f32 a, f32 b) {
 extern const UnkLightLook_led7270* const g_unk_7101caa128[4] __attribute__((visibility("hidden")));
 
 // NON_MATCHING(minor): one product (the charge times the light's first value) sits in s1 instead of s0.
-void fn_7100ed7270(UnkShotManager* manager, f32 dt) {
-    UnkShotLights_led7270* self = reinterpret_cast<UnkShotLights_led7270*>(manager);
-    CRntVector<UnkListedObj*>& lights = self->lights;
+void fn_7100ed7270(UnkShotManager* self, f32 dt) {
+    CRntVector<UnkListedObj*>& lights = self->field_0x1238;
     u32 light_count = lights.capacity;
-    u32 shot_count = self->shot_count;
-    if (shot_count != 0 || self->lights_on != 0) {
-        self->lights_on = shot_count;
+    u32 shot_count = self->field_0x80;
+    if (shot_count != 0 || self->field_0x1260 != 0) {
+        self->field_0x1260 = shot_count;
         for (u32 i = 0; i < shot_count; ++i) {
             UnkLight_led7270* light = Light_led7270(lights, i);
-            s32 type = self->Shot(i)->type;
+            s32 type = Shot(self, i)->field_0x8;
             if (static_cast<u32>(type) < 4) {
                 const UnkLightLook_led7270* look = g_unk_7101caa128[type];
                 light->Show(true);
-                Vector3 position = self->ShotPosition(i);
+                Vector3 position = ShotPosition(self, i);
                 position.z = 0.0f;
                 light->SetPosition(position);
                 light->SetColor(look->color);
@@ -185,7 +167,7 @@ void fn_7100ed7270(UnkShotManager* manager, f32 dt) {
     if (player) {
         f32 charge = fn_710083ecf8(reinterpret_cast<const UnkStruct_0x180*>(player->gun));
         if (charge > 0.0f) {
-            ++self->lights_on;
+            ++self->field_0x1260;
             Vector3 muzzle(0.0f, 0.0f, 0.0f);
             u64 muzzle_id = 0x05f1df839c61dfa9;
             if (fn_710117364c(player->model, &muzzle_id, reinterpret_cast<UnkGrappleAnswer_b50*>(&muzzle))) {

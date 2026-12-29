@@ -8,6 +8,7 @@
 // above a base whose destructor is fn_710002384c: fn_71001a98dc, fn_71001a9978.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkDestructors.h"
+#include "base/file/nx/UnkNamedId.h"
 #include "base/global/CRntVector.h"
 #include "base/core/CAsset.h"
 #include "base/core/CBaseObject.h"
@@ -18,17 +19,8 @@
 using base::global::StringPoolEntry;
 using base::global::StringPool;
 
-extern char unk_7101a19fc0[];
 extern char unk_7101a1f380[];
 extern char unk_7101a20d68[];
-
-struct UnkNamedId_710002ddc0 {
-    char* vtable;
-    base::UnkStrIdMember id;
-    base::global::CRntString name;
-
-    ~UnkNamedId_710002ddc0() { vtable = unk_7101a19fc0 + 0x10; }
-};
 
 void fn_710002ddc0(UnkNamedId_710002ddc0* self) { self->~UnkNamedId_710002ddc0(); }
 

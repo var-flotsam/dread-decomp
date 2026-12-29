@@ -13,6 +13,7 @@
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/TypeConverter.h"
 #include "base/reflection/UnkReflTypeDtors.h"
+#include "base/snd/UnkAtkStatics_7108b6abc8.h"
 #include "game/UnkTU99.h"
 #include "game/UnkTUInit.h"
 #include "game/UnkTUProperty.h"
@@ -107,43 +108,44 @@ void fn_7100103ef0() {
     fn_710009ec00(g_unk_7101d68578, g_unk_7101d68440);
     fn_71000f583c();
 
-    u8* data = g_unk_7108b6abc8;
-    fn_710009ec00(g_unk_7101d68579, data + 0x4c8);
+    auto* data = reinterpret_cast<UnkAtkStatics_7108b6abc8*>(g_unk_7108b6abc8);
+    auto* manager = reinterpret_cast<UnkArchiveManager_7108b6acd0*>(data->field_0x108.manager);
+    fn_710009ec00(g_unk_7101d68579, manager->field_0x3c0);
     InitTunable(&g_tunable_sound_system_atk, fn_7100136ecc, reinterpret_cast<void**>(g_unk_7101a1bb20), fn_7100075104);
 
     {
         UnkResFormat format;
         const char* sources[] = {".fspj"};
         fn_7100004578(&format, "base::snd::CSoundSystemATK", ".bfsar", sources, 1);
-        fn_7100004698(data + 0x168, "atkprj", &format, 1);
+        fn_7100004698(manager->field_0x60, "atkprj", &format, 1);
         fn_7100004a44(&format);
     }
-    fn_7100000250(fn_7100004b94, data + 0x168, &g_unk_7101a19000);
+    fn_7100000250(fn_7100004b94, manager->field_0x60, &g_unk_7101a19000);
 
     new (&g_unk_7108b69000) base::UnkSubAllocator();
     fn_7100000250(base::UnkSubAllocator::Destructor(), &g_unk_7108b69000, &g_unk_7101a19000);
     InitAtkHeap(&g_unk_7108b69038);
     InitAtkHeap(&g_unk_7108b690a8);
 
-    __builtin_memset(data + 0x7e4, 0, 0x14);
+    __builtin_memset(manager->field_0x6dc, 0, 0x14);
     fn_71012046c0(reinterpret_cast<UnkUnit2771Obj*>(g_unk_7108b6bd10));
     fn_7100000250(fn_7101204714, g_unk_7108b6bd10, &g_unk_7101a19000);
-    fn_7101207468(data + 0xa38);
-    fn_7100000250(fn_71012074e8, data + 0xa38, &g_unk_7101a19000);
-    fn_7101208cd4(data + 0x7f8);
-    fn_7100000250(fn_7101208d2c, data + 0x7f8, &g_unk_7101a19000);
-    fn_710120603c(data + 0x108);
+    fn_7101207468(data->field_0x108.player);
+    fn_7100000250(fn_71012074e8, data->field_0x108.player, &g_unk_7101a19000);
+    fn_7101208cd4(data->field_0x108.data_manager);
+    fn_7100000250(fn_7101208d2c, data->field_0x108.data_manager, &g_unk_7101a19000);
+    fn_710120603c(manager);
     fn_71000f35d0(reinterpret_cast<char*>(data));
     fn_7100000250(reinterpret_cast<void (*)(void*)>(fn_71000f3600), data, &g_unk_7101a19000);
-    fn_71012345e8(data + 0x388);
-    fn_7100000250(fn_7101234690, data + 0x388, &g_unk_7101a19000);
-    fn_7101233f8c(data + 0x420);
-    fn_7100000250(fn_7101234040, data + 0x420, &g_unk_7101a19000);
-    fn_71012337c0(data + 0x1e8);
-    fn_7100000250(fn_7101233858, data + 0x1e8, &g_unk_7101a19000);
-    fn_71012337c0(data + 0x270);
-    fn_7100000250(fn_7101233858, data + 0x270, &g_unk_7101a19000);
-    fn_7101205ec8(data + 0x2f8);
+    fn_71012345e8(manager->field_0x280);
+    fn_7100000250(fn_7101234690, manager->field_0x280, &g_unk_7101a19000);
+    fn_7101233f8c(manager->field_0x318);
+    fn_7100000250(fn_7101234040, manager->field_0x318, &g_unk_7101a19000);
+    fn_71012337c0(manager->field_0xe0);
+    fn_7100000250(fn_7101233858, manager->field_0xe0, &g_unk_7101a19000);
+    fn_71012337c0(manager->field_0x168);
+    fn_7100000250(fn_7101233858, manager->field_0x168, &g_unk_7101a19000);
+    fn_7101205ec8(manager->field_0x1f0);
 
     __builtin_memset(g_unk_7108b69120, 0, 0x70);
     __builtin_memset(g_unk_7108b69120 + 0x90, 0, 0xc10);

@@ -13,6 +13,7 @@
 #include "game/CLightManager.h"
 #include "game/CSamusGunComponent.h"
 #include "game/CShotManager/CTunableShotManager.h"
+#include "game/CShotManager/UnkShotManager.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkModelManager.h"
 #include "game/UnkObj290_b43a3.h"
@@ -44,34 +45,16 @@ struct UnkShotGfx_b0011 {
     CFilePathStrId field_0xb0;
 };
 
-// A shot sound: a sound id and its file path.
-struct UnkShotSound_b0011 {
-    UnkStrIdPathPair ids;
-    u64 field_0x10;
-};
-
 struct UnkListedObj;
 struct UnkPtrList_e0babc;
 
-struct UnkShotManager_b0011 {
-    u8 pad_0x0[0x30];
-    base::global::CRntVector<UnkShotEffect_b0011> field_0x30;
-    u8 pad_0x58[0x148];
-    void** field_0x1a0[5][2][2];  // the render instances per type and variant, and of their second part
-    UnkShotGfx_b0011* field_0x240[5][5];
-    u8 pad_0x308[0x3c0];
-    UnkShotSound_b0011 field_0x6c8[5][8];
-    u8 pad_0xa88[0x7b0];
-    base::global::CRntVector<UnkListedObj*> field_0x1238;  // the shot lights
-    u32 field_0x1260;
+struct UnkShotManager_b0011;
 
-    bool HasPath(u32 type, u32 variant) { return field_0x6c8[type][variant].ids.path.data != &g_file_path_pool->empty; }
-};
-static_assert(__builtin_offsetof(UnkShotManager_b0011, field_0x1a0) == 0x1a0, "UnkShotManager_b0011 layout");
-static_assert(__builtin_offsetof(UnkShotManager_b0011, field_0x240) == 0x240, "UnkShotManager_b0011 layout");
-static_assert(__builtin_offsetof(UnkShotManager_b0011, field_0x6c8) == 0x6c8, "UnkShotManager_b0011 layout");
-static_assert(__builtin_offsetof(UnkShotManager_b0011, field_0x1238) == 0x1238, "UnkShotManager_b0011 layout");
-static_assert(__builtin_offsetof(UnkShotManager_b0011, field_0x1260) == 0x1260, "UnkShotManager_b0011 layout");
+static inline UnkShotManager* Manager(UnkShotManager_b0011* self) { return reinterpret_cast<UnkShotManager*>(self); }
+
+static inline bool HasPath(UnkShotManager* self, u32 type, u32 variant) {
+    return self->field_0x6c8[type][variant].ids.path.data != &g_file_path_pool->empty;
+}
 
 namespace base::snd { struct SoundSlot; }
 
@@ -90,9 +73,10 @@ using UnkDropPlayAtFn_b0011 = base::snd::SoundHandle (*)(UnkDropTarget*, const U
 
 // Plays the sound of a shot type and variant at `source` through the player, or through the drop
 // manager when there is no player; the empty handle when the sound has no id or path.
-base::snd::SoundHandle fn_7100ed6910(UnkShotManager_b0011* self, void* source, u32 type, u32 variant, u32 flags) {
-    UnkShotSound_b0011& sound = self->field_0x6c8[type][variant];
-    if (sound.ids.id.data == &g_string_pool->empty || !self->HasPath(type, variant))
+base::snd::SoundHandle fn_7100ed6910(UnkShotManager_b0011* manager, void* source, u32 type, u32 variant, u32 flags) {
+    UnkShotManager* self = Manager(manager);
+    base::core::CAssetLink& sound = self->field_0x6c8[type][variant];
+    if (sound.ids.id.data == &g_string_pool->empty || !HasPath(self, type, variant))
         return g_unk_7108b6c460;
     const UnkStrIdPathPair* ids = &sound.ids;
     if (UnkPlayer* player = fn_7100dec788(g_unk_7101d47310))
@@ -102,9 +86,10 @@ base::snd::SoundHandle fn_7100ed6910(UnkShotManager_b0011* self, void* source, u
 }
 
 // The same without a source.
-base::snd::SoundHandle fn_7100ed6a10(UnkShotManager_b0011* self, u32 type, u32 variant) {
-    UnkShotSound_b0011& sound = self->field_0x6c8[type][variant];
-    if (sound.ids.id.data == &g_string_pool->empty || !self->HasPath(type, variant))
+base::snd::SoundHandle fn_7100ed6a10(UnkShotManager_b0011* manager, u32 type, u32 variant) {
+    UnkShotManager* self = Manager(manager);
+    base::core::CAssetLink& sound = self->field_0x6c8[type][variant];
+    if (sound.ids.id.data == &g_string_pool->empty || !HasPath(self, type, variant))
         return g_unk_7108b6c460;
     const UnkStrIdPathPair* ids = &sound.ids;
     if (UnkPlayer* player = fn_7100dec788(g_unk_7101d47310))
@@ -114,9 +99,10 @@ base::snd::SoundHandle fn_7100ed6a10(UnkShotManager_b0011* self, u32 type, u32 v
 }
 
 // Stops the sound of a shot type and variant (the drop manager's with a 0.2 blend).
-void fn_7100ed6af0(UnkShotManager_b0011* self, u32 type, u32 variant) {
-    UnkShotSound_b0011& sound = self->field_0x6c8[type][variant];
-    if (sound.ids.id.data == &g_string_pool->empty || !self->HasPath(type, variant))
+void fn_7100ed6af0(UnkShotManager_b0011* manager, u32 type, u32 variant) {
+    UnkShotManager* self = Manager(manager);
+    base::core::CAssetLink& sound = self->field_0x6c8[type][variant];
+    if (sound.ids.id.data == &g_string_pool->empty || !HasPath(self, type, variant))
         return;
     const UnkStrIdPathPair* ids = &sound.ids;
     if (UnkPlayer* player = fn_7100dec788(g_unk_7101d47310))
@@ -143,7 +129,8 @@ static inline char* LightManager_b0011() {
 }
 
 // Takes a light from the light manager for each of the light list's slots, switched off.
-void CShotManager_AcquireShotLights(UnkShotManager_b0011* self) {
+void CShotManager_AcquireShotLights(UnkShotManager_b0011* manager) {
+    UnkShotManager* self = Manager(manager);
     u32 n = self->field_0x1238.capacity;
     for (u32 i = 0; i < n; ++i) {
         UnkPtrList_e0babc* list = reinterpret_cast<UnkPtrList_e0babc*>(&self->field_0x1238);
@@ -165,12 +152,14 @@ static inline UnkModelManager* ModelManager_b0011() {
 }
 
 // Stops every live effect and hands its explosion's three models to the model manager.
-void CShotManager_StopLiveEffects(UnkShotManager_b0011* self) {
-    for (UnkShotEffect_b0011 *e = self->field_0x30.data, *end = e + self->field_0x30.count; e != end; ++e) {
+void CShotManager_StopLiveEffects(UnkShotManager_b0011* manager) {
+    UnkShotManager* self = Manager(manager);
+    for (UnkShotEffect_b0011 *e = reinterpret_cast<UnkShotEffect_b0011*>(self->field_0x30.data),
+                             *end = e + self->field_0x30.count; e != end; ++e) {
         if (!e->state.live)
             continue;
         fn_7100ddec50(e, 0, 1);
-        if (UnkShotGfx_b0011* gfx = self->field_0x240[e->state.type][e->state.variant]) {
+        if (auto* gfx = static_cast<UnkShotGfx_b0011*>(self->field_0x240[e->state.type][e->state.variant])) {
             fn_71011aa898(ModelManager_b0011(), &gfx->field_0xa0);
             fn_71011aa898(ModelManager_b0011(), &gfx->field_0xa8);
             fn_71011aa898(ModelManager_b0011(), &gfx->field_0xb0);
@@ -179,18 +168,19 @@ void CShotManager_StopLiveEffects(UnkShotManager_b0011* self) {
 }
 
 // Destroys the 125 render instances of one list, if it has been created.
-static inline void DestroyInstances_b0011(void**& instances) {
+static inline void DestroyInstances_b0011(u64*& instances) {
     if (!instances)
         return;
     for (u32 i = 0; i < 125; ++i) {
         if (instances[i])
-            fn_7100219e10(g_unk_7101d47300, reinterpret_cast<u64>(instances[i]));
-        instances[i] = nullptr;
+            fn_7100219e10(g_unk_7101d47300, instances[i]);
+        instances[i] = 0;
     }
 }
 
 // Destroys every render instance the shots were drawn with.
-void fn_7100ed7634(UnkShotManager_b0011* self) {
+void fn_7100ed7634(UnkShotManager_b0011* manager) {
+    UnkShotManager* self = Manager(manager);
     for (u32 type = 0; type < 5; ++type) {
         for (u32 variant = 0; variant < 2; ++variant) {
             DestroyInstances_b0011(self->field_0x1a0[type][variant][0]);

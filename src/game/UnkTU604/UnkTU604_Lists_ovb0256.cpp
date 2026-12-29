@@ -42,9 +42,15 @@ void fn_71003facac(char* self) {
 
 extern char g_unk_7101a32640[];
 
+struct UnkListOwner_b256 {
+    char* vtable;
+    base::UnkVtableList<UnkListGroup_b256> field_0x8;
+};
+
 void fn_71003f8b80(char* self) {
-    *reinterpret_cast<char**>(self) = g_unk_7101a32640 + 0x10;
-    auto* list = reinterpret_cast<base::UnkVtableList<UnkListGroup_b256>*>(self + 8);
+    auto* owner = reinterpret_cast<UnkListOwner_b256*>(self);
+    owner->vtable = g_unk_7101a32640 + 0x10;
+    auto* list = &owner->field_0x8;
     list->vtable = g_unk_7101a326a0 + 0x10;
     UnkListGroup_b256* n = list->head;
     while (n) {

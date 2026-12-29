@@ -12,6 +12,7 @@
 #include "game/CAttackComponent.h"
 #include "game/CAutsharpAIComponent.h"
 #include "game/CForcedMovementAreaComponent.h"
+#include "game/UnkSubAreaListenerSets.h"
 #include "game/UnkTU0.h"
 #include "game/UnkTU2547.h"
 #include "game/UnkTU2577.h"
@@ -114,14 +115,15 @@ static inline UnkTouchUnit_l7e9ee8* CentralUnit_l7e9ee8() {
     return reinterpret_cast<UnkTouchUnit_l7e9ee8*>(fn_7100ddb768(reinterpret_cast<UnkUnit2547*>(reg)));
 }
 
-// Moves a registration into the manager's set at `offset`.
-static inline void Register_l7e9ee8(UnkTouchReg_l7e9ee8* r, u64 offset) {
+// Moves a registration into the manager's set `member`.
+static inline void Register_l7e9ee8(UnkTouchReg_l7e9ee8* r,
+                                    base::DeferredSet<void> UnkSubAreaListenerSets::*member) {
     void* manager = Manager_l7e9ee8();
     if (r->set) {
         fn_71004f3ea4(r->set, r);
         r->set = nullptr;
     }
-    r->set = reinterpret_cast<base::DeferredSet<void>*>(static_cast<char*>(manager) + offset);
+    r->set = &(static_cast<UnkSubAreaListenerSets*>(manager)->*member);
     fn_71004f3cf0(r->set, r);
 }
 
@@ -159,7 +161,7 @@ bool fn_71007e9ee8(UnkForcedAreaTouch_l7e9ee8* self, UnkTouchArg_l7e9ee8* arg) {
     UnkTouchPos_l7e9ee8* toucher = collision->owner;
 
     if (fn_71004056fc(self->owner)) {
-        Register_l7e9ee8(&self->emmy_door, 0x88);
+        Register_l7e9ee8(&self->emmy_door, &UnkSubAreaListenerSets::field_0x88);
         if (IsNearVec_l7e9ee8(self->push, g_unk_710164779c, 0.001f)) {
             UnkTouchPos_l7e9ee8* owner = self->owner;
             f32 dx = owner->x - toucher->x;
@@ -178,7 +180,7 @@ bool fn_71007e9ee8(UnkForcedAreaTouch_l7e9ee8* self, UnkTouchArg_l7e9ee8* arg) {
             if (emmy && fn_710024fbc8(emmy) && fn_71005436e8(static_cast<UnkEmmyAIComponent_b46a1*>(emmy)))
                 return false;
         }
-        Register_l7e9ee8(&self->sub_area, 8);
+        Register_l7e9ee8(&self->sub_area, &UnkSubAreaListenerSets::field_0x8);
         if (!fn_7100eea7b0(Manager_l7e9ee8()))
             fn_71007ea408(reinterpret_cast<UnkForcedMovementArea_A5_b68e*>(self));
     }

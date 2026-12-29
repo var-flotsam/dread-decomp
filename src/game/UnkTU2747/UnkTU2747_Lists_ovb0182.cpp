@@ -14,6 +14,7 @@
 #include "base/global/CStrId.h"
 #include "game/CGameObject.h"
 #include "game/GUI/CDisplayObjectContainer.h"
+#include "game/UnkFade_b0242.h"
 #include "game/UnkGameManagerIdTable.h"
 #include "game/UnkGuiDisplayObject.h"
 #include "game/UnkGuiEvent.h"
@@ -332,12 +333,12 @@ namespace unk_gui {
 // Sets the display object's colour (+0xa0) unless it is already within 0.001 of it, and when asked also
 // stores it in both colour slots of the block fn_71011ce37c finds (+0xc and +0x1c).
 void fn_71011cfc24(UnkGuiObj* object, const UnkColor& color, u32 value) {
-    char* block = fn_71011ce37c(reinterpret_cast<char*>(object));
+    auto* block = reinterpret_cast<UnkFade_b0242*>(fn_71011ce37c(reinterpret_cast<char*>(object)));
     // Keeps the block's null test ahead of the flag test.
     asm("" : "+r"(value));
     if (block && (value & 1)) {
-        __builtin_memcpy(block + 0x1c, &color, 16);
-        __builtin_memcpy(block + 0xc, &color, 16);
+        __builtin_memcpy(&block->field_0x1c, &color, 16);
+        __builtin_memcpy(&block->field_0xc, &color, 16);
     }
     f32* current = object->field_0xa0;
     const f32* want = &color.r;

@@ -18,6 +18,7 @@
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"
+#include "base/global/ChainedHashSet.h"
 #include "base/global/StringPoolInternals.h"
 #include "base/math/CVector.h"
 #include "game/CBlackboard.h"
@@ -322,7 +323,8 @@ struct UnkMmOwner_b0199;
 
 struct UnkMinimapOwner_p {
     u8 unk_0x0[0xd64210];
-    u8 set[0x1e0];
+    base::global::PooledChainedHashSet<UnkMinimapIconNode> set;
+    u8 pad_0xd642a0[0x150];
     UnkEntryList_p entries;
 };
 static_assert(__builtin_offsetof(UnkMinimapOwner_p, entries) == 0xd643f0, "UnkMinimapOwner_p layout");
@@ -332,7 +334,7 @@ static_assert(__builtin_offsetof(UnkMinimapOwner_p, entries) == 0xd643f0, "UnkMi
 // storage of the caller (each caller keeps one per key).
 static inline void EraseNode(UnkMinimapOwner_p* self,
                                                            UnkKeyObject_p* const* key_slot, void* slot) {
-    char* set = reinterpret_cast<char*>(self->set);
+    char* set = reinterpret_cast<char*>(&self->set);
     UnkKeyBuckets_b0200* records = &reinterpret_cast<UnkMinimapManager_e9336c*>(self)->records;
     u32 buckets = records->count;
     if (buckets == 0)
@@ -359,7 +361,7 @@ static inline void EraseNode(UnkMinimapOwner_p* self,
         }
     }
     auto* it = static_cast<UnkPoolIter*>(slot);
-    u32 version = *reinterpret_cast<u32*>(set + 0x48);
+    u32 version = self->set.version;
     it->node = reinterpret_cast<char*>(node);
     it->prev = reinterpret_cast<char*>(prev);
     it->ref.set = set;

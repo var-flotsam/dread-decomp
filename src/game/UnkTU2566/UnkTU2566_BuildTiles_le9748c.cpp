@@ -15,6 +15,7 @@
 #include "game/UnkGameBlackboard.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkItemProperties.h"
+#include "game/UnkMinimapManagerView.h"
 #include "game/UnkMinimapRect.h"
 #include "game/UnkTU2566.h"
 #include "game/UnkTU2567.h"
@@ -180,40 +181,22 @@ struct UnkSectionValues_le9748c {
     }
 };
 
-// A record of the pooled set at +0xd64210: up to four parts, built in order as they are asked for.
-struct UnkTileRecordPart_le9748c {
-    u8 data[0x578];
-};
-struct UnkTileRecord_le9748c {
-    base::global::StringPoolEntry* key;
-    u32 part_count;
-    UnkTileRecordPart_le9748c parts[4];  // 0xc
-    u8 pad_0x15ec[0xc];
-    UnkTileRecord_le9748c* next;  // 0x15f8
-};
-static_assert(__builtin_offsetof(UnkTileRecord_le9748c, next) == 0x15f8, "layout");
-
 struct UnkTileRecords_le9748c {
     void* buckets;
     u32 bucket_count;  // 0x8
     u32 modulus;       // 0xc
 
     // The part at `index` of the record under `id`, or null.
-    UnkTileRecordPart_le9748c* Part(const CStrId& id, u32 index) {
+    UnkMinimapNodeItem* Part(const CStrId& id, u32 index) {
         if (bucket_count) {
             const u32 bucket = id.data->Hash() % modulus;
             if (bucket < bucket_count) {
-                UnkTileRecord_le9748c* record = *reinterpret_cast<UnkTileRecord_le9748c**>(
+                UnkMinimapIconNode* record = *reinterpret_cast<UnkMinimapIconNode**>(
                     fn_7100eb3814(reinterpret_cast<UnkRecordBuckets*>(this), bucket));
                 for (; record; record = record->next) {
-                    if (record->key != id.data)
+                    if (reinterpret_cast<base::global::StringPoolEntry*>(record->key) != id.data)
                         continue;
-                    if (index + 1 > record->part_count) {
-                        for (u32 i = record->part_count; i < index + 1; ++i)
-                            fn_7100eb7680(&record->parts[i]);
-                        record->part_count = index + 1;
-                    }
-                    return &record->parts[index];
+                    return record->Item(index);
                 }
             }
         }
@@ -333,7 +316,7 @@ void fn_7100e9748c(UnkMinimapOwner_le9748c* self) {
                 entry->name = tile_name;
                 entry->box = box;
                 entry->state = 0;
-                if (UnkTileRecordPart_le9748c* part = self->records.Part(tile_name, 0))
+                if (UnkMinimapNodeItem* part = self->records.Part(tile_name, 0))
                     fn_7100eb7700(part, false, true, false);
             }
         }

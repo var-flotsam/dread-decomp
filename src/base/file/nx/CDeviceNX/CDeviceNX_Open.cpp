@@ -3,6 +3,7 @@
 // table at +0x10 (fn_710002e168). Also fn_710002f0dc.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/file/nx/CDeviceNX.h"
+#include "base/file/nx/UnkNamedId.h"
 #include "base/global/CRntString.h"
 #include "types.h"
 
@@ -15,14 +16,10 @@ struct UnkDeviceFile_710002e0f8 {
     UnkAliasU32 use_count;
 };
 
-struct UnkDevice_710002e0f8 {
-    u8 unk_0x0[0x10];
-    u8 table[0x31];
-    bool field_0x41;
-};
+struct UnkDevice_710002e0f8;
 
 u32 fn_710002e0f8(UnkDevice_710002e0f8* self, UnkDeviceFile_710002e0f8** handle) {
-    void* table = &self->table;
+    void* table = &reinterpret_cast<UnkNamedId_710002ddc0*>(self)->name;
     UnkAliasU32* count = &(*handle)->use_count;
     ++*count;
     const char* path = (*handle)->path;
@@ -34,9 +31,9 @@ u32 fn_710002e0f8(UnkDevice_710002e0f8* self, UnkDeviceFile_710002e0f8** handle)
 // its place); true without a lookup when the flag at +0x41 is set.
 u32 fn_710002f0dc(UnkDevice_710002e0f8* self, UnkDeviceFile_710002e0f8** handle, void* a, void* unused, void* c,
                   u32 d, u32 e) {
-    if (self->field_0x41)
+    if (reinterpret_cast<UnkNamedId_710002ddc0*>(self)->field_0x41)
         return 1;
-    void* table = &self->table;
+    void* table = &reinterpret_cast<UnkNamedId_710002ddc0*>(self)->name;
     UnkAliasU32* count = &(*handle)->use_count;
     ++*count;
     const char* path = (*handle)->path;

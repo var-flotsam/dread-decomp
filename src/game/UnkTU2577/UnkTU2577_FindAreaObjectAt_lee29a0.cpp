@@ -5,22 +5,10 @@
 #include "base/global/CStrId.h"
 #include "game/UnkTU2577.h"
 #include "game/logic/collision/CPolygonCollectionShape.h"
+#include "game/logic/collision/UnkPolygonShape_ee29a0.h"
 #include "types.h"
 
 using base::global::CStrId;
-
-struct UnkShape_lee29a0 {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10();
-    virtual s32 Kind();
-};
-
-// A shape of kind 0x10: an area made of polygons.
-struct UnkPolygonShape_lee29a0 : UnkShape_lee29a0 {
-    u8 pad_0x8[0xa0];
-    u8 area[1];  // 0xa8
-};
 
 struct UnkNamedObject_lee29a0 {
     virtual void vf_0x0();
@@ -42,12 +30,12 @@ struct UnkNamedObject_lee29a0 {
 // The collision object itself, with its shape.
 struct UnkAreaObject_lee29a0 : UnkNamedObject_lee29a0 {
     u8 pad_0x28[0x130];
-    UnkShape_lee29a0* shape;  // 0x158
+    UnkShape_ee29a0* shape;  // 0x158
 
     bool Contains(const base::math::CVector2D* point) const {
-        UnkShape_lee29a0* own = shape;
-        auto* polygons = own->Kind() == 0x10 ? static_cast<UnkPolygonShape_lee29a0*>(own) : nullptr;
-        return fn_7100d65fb0(polygons->area, point);
+        UnkShape_ee29a0* own = shape;
+        auto* polygons = own->Kind() == 0x10 ? static_cast<UnkPolygonShape_ee29a0*>(own) : nullptr;
+        return fn_7100d65fb0(&polygons->field_0xa8, point);
     }
 };
 static_assert(__builtin_offsetof(UnkAreaObject_lee29a0, shape) == 0x158, "layout");

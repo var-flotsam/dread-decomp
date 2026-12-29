@@ -32,6 +32,7 @@
 #include "game/UnkXformNode.h"
 #include "game_s2/UnkParams.h"
 #include "game_s2/WeakHandle.h"
+#include "reflected/CAttackPreset.h"
 #include "reflected/CCharClassAnimSpeedTrack.h"
 #include "types.h"
 
@@ -545,11 +546,6 @@ inline UnkLocal_w::UnkLocal_w(void* actor, void* arg) {
 struct UnkTargetSelf_w;
 bool fn_71010ffeb8(UnkTargetSelf_w* self, void* first, bool a, bool b);
 
-struct UnkPresetObj_w {
-    void** vtable;
-    u8 pad_0x8[0x20];
-    f32 field_0x28;
-};
 struct UnkActorW_w {
     u8 pad_0x0[0x44];
     f32 x;  // 0x44
@@ -601,12 +597,12 @@ void fn_71010ffc38(UnkTargetSelf_w* self, f32 dt) {
         return;
     if (!self->field_0x1148)
         return;
-    UnkPresetObj_w* preset = static_cast<UnkPresetObj_w*>(CAttack_GetPreset(reinterpret_cast<UnkCancelAttack_ovb0128*>(self->field_0x1148), self->field_0x1140));
+    CAttackPreset* preset = static_cast<CAttackPreset*>(CAttack_GetPreset(reinterpret_cast<UnkCancelAttack_ovb0128*>(self->field_0x1148), self->field_0x1140));
     if (!preset)
         return;
-    if (!fn_710009d50c(reinterpret_cast<const base::reflection::CType*>(reinterpret_cast<void* (*)(void*)>(preset->vtable[0])(preset)), fn_710036593c()))
+    if (!fn_710009d50c(preset->refl_GetDynamicClass(), fn_710036593c()))
         return;
-    f32 limit = preset->field_0x28;
+    f32 limit = preset->fAbuseTime;
     if (!(limit >= 0.0f) || !(self->field_0x1154 >= limit))
         return;
     UnkActor* other = fn_7100d7c990(reinterpret_cast<UnkActor*>(self->actor));

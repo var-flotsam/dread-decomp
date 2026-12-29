@@ -9,6 +9,7 @@
 #include "game/GUI/CAmiiboComposition.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkMapMenuController.h"
+#include "game/UnkMinimapNodeItems.h"
 #include "game/UnkTU0.h"
 #include "game/UnkTU1689.h"
 #include "game/UnkTU2566.h"
@@ -119,21 +120,18 @@ static_assert(sizeof(UnkMapItem_lb43b30) == 0x578, "layout");
 
 // A marker's items, built up to `count` so far, and the id of its state.
 struct UnkMapMarker_lb43b30 {
-    u32 count;
-    alignas(4) u8 storage[4 * sizeof(UnkMapItem_lb43b30)];  // 0x4
-    CStrId state;                                           // 0x15e8
-
-    UnkMapItem_lb43b30* items() { return reinterpret_cast<UnkMapItem_lb43b30*>(storage); }
+    UnkMinimapNodeItems items;
+    CStrId state;  // 0x15e8
 
     // The item at `index`, built first with those before it.
     UnkMapItem_lb43b30& At(u32 index) {
         const u32 needed = index + 1;
-        if (needed > count) {
-            for (u32 i = count; i < needed; ++i)
-                fn_7100eb7680(&items()[i]);
-            count = needed;
+        if (needed > items.count) {
+            for (u32 i = items.count; i < needed; ++i)
+                fn_7100eb7680(&items.items()[i]);
+            items.count = needed;
         }
-        return items()[index];
+        return reinterpret_cast<UnkMapItem_lb43b30&>(items.items()[index]);
     }
 };
 static_assert(__builtin_offsetof(UnkMapMarker_lb43b30, state) == 0x15e8, "layout");
