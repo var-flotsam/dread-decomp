@@ -14,24 +14,13 @@
 #include "game/UnkTU2577.h"
 #include "game/UnkTU83.h"
 #include "game_s2/WeakHandle.h"
+#include "base/UnkAtExit.h"
 #include "types.h"
 
 using base::global::StringPoolEntry;
 
 struct UnkScenarioLayer_ovb0032;
 struct UnkScenarioKey_ovb0032;
-
-namespace {
-alignas(8) char unk_statics_0[0x18];
-alignas(8) char unk_statics_1[0x18];
-char unk_statics_anchor;
-}  // namespace
-// CLEANUP(steering): padding: the unit's unwritten 0x30 bytes of statics between the empty list's guard and the list
-void refl_UnkStaticsUse_7100eeb87c(void** out) {
-    out[0] = unk_statics_0;
-    out[1] = unk_statics_1;
-    out[2] = &unk_statics_anchor;
-}
 
 // A string id: moves take the id and leave the pool's empty string.
 struct UnkId_leeb87c {
@@ -53,14 +42,6 @@ struct UnkId_leeb87c {
 };
 
 using UnkIds_leeb87c = base::global::CRntVector<UnkId_leeb87c>;
-
-// An empty id list, destroyed at exit by the vector's destructor of the CCollisionComponent unit.
-struct UnkEmptyIdList_leeb87c {
-    UnkIds_leeb87c ids;
-
-    UnkEmptyIdList_leeb87c() : ids(0xf) {}
-    ~UnkEmptyIdList_leeb87c();  // fn_71008600a8
-};
 
 // The ids kept under one key.
 struct UnkIdEntry_leeb87c {
@@ -153,7 +134,21 @@ static inline void EraseAt(UnkIds_leeb87c* ids, u32 index) {
     ids->count = ids->count - 1;
 }
 
-// CLEANUP(steering): padding: the unit's unwritten 0x30 bytes of statics between the empty list's guard and the list
+extern "C" int __cxa_guard_acquire(u64* guard);
+extern "C" void __cxa_guard_release(u64* guard);
+
+struct UnkIdElem;
+void fn_71008600a8(base::global::CRntVector<UnkIdElem>* self);  // the id vector's destructor
+
+// The empty id list in the unit's block, and its guard.
+struct UnkEmptyIdStatics_leeb87c {
+    u64 guard;
+    u8 pad_0x8[0x38 - 0x8];
+    UnkIds_leeb87c ids;  // 0x38
+};
+static_assert(__builtin_offsetof(UnkEmptyIdStatics_leeb87c, ids) == 0x38, "layout");
+extern UnkEmptyIdStatics_leeb87c g_unk_71729daf20 __attribute__((visibility("hidden")));
+
 void fn_7100eeb87c(CSubAreaManager* manager, const base::global::CStrId* key,
                    base::global::CRntVector<base::global::CStrId>* out) {
     auto* self = reinterpret_cast<UnkSubAreaMgr_leeb87c*>(manager);
@@ -166,8 +161,15 @@ void fn_7100eeb87c(CSubAreaManager* manager, const base::global::CStrId* key,
     if (object->id != &g_string_pool->empty) {
         const UnkIds_leeb87c* kept = self->Find(object->id);
         if (!kept) {
-            static UnkEmptyIdList_leeb87c s_empty;
-            kept = &s_empty.ids;
+            UnkEmptyIdStatics_leeb87c& statics = g_unk_71729daf20;
+            if (__builtin_expect(!(__atomic_load_n(reinterpret_cast<u8*>(&statics.guard), __ATOMIC_ACQUIRE) & 1), 0)) {
+                if (__cxa_guard_acquire(&statics.guard)) {
+                    new (&statics.ids) UnkIds_leeb87c(0xf);
+                    __cxa_atexit(reinterpret_cast<void (*)(void*)>(fn_71008600a8), &statics.ids, g_unk_7101a19000);
+                    __cxa_guard_release(&statics.guard);
+                }
+            }
+            kept = &statics.ids;
         }
         fn_71000ce19c(reinterpret_cast<UnkStruct_0x28*>(ids), reinterpret_cast<const UnkStruct_0x28*>(kept));
         for (u32 i = ids->count; i != 0; --i) {

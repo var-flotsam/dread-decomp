@@ -110,10 +110,9 @@ inline bool IsEmpty_l83dd48(const CStrId& id) {
 }
 
 // The distance from which the far action is used.
-struct UnkGunFarDistance_l83dd48 {
-    f32 value;
-    UnkGunFarDistance_l83dd48() { value = 48.0f; }
-};
+static inline f32 FarDistance_l83dd48() {
+    return 48.0f;
+}
 
 // CLEANUP(steering): padding: the unit's 32 bytes of statics between the far distance and its guard
 void fn_710083dd48(UnkGun_ovb0091* gun, void* value) {
@@ -129,8 +128,8 @@ void fn_710083dd48(UnkGun_ovb0091* gun, void* value) {
     track->vf_0x18(&request);
     request.insertFlags.bits |= 2;
 
-    if (!IsEmpty_l83dd48(track->right_near) || !IsEmpty_l83dd48(track->left_near) || !IsEmpty_l83dd48(track->right_far) ||
-        !IsEmpty_l83dd48(track->left_far)) {
+    if (!IsEmpty_l83dd48(track->right_near) || !IsEmpty_l83dd48(track->left_near) ||
+        !IsEmpty_l83dd48(track->right_far) || !IsEmpty_l83dd48(track->left_far)) {
         if (UnkGunMovement_l83dd48* movement = self->owner->movement) {
             bool has_left = !IsEmpty_l83dd48(track->left_near) || !IsEmpty_l83dd48(track->left_far);
             bool has_right = !IsEmpty_l83dd48(track->right_near) || !IsEmpty_l83dd48(track->right_far);
@@ -138,19 +137,19 @@ void fn_710083dd48(UnkGun_ovb0091* gun, void* value) {
             UnkGunWall_l83dd48 left;
             movement->vf_0x2e8(has_right ? &right : nullptr, nullptr, has_left ? &left : nullptr, nullptr);
 
-            static UnkGunFarDistance_l83dd48 s_far;
+            static const f32 s_far = FarDistance_l83dd48();
             // Between two walls there is nothing to pick.
             if (!(left.IsFound() && right.IsFound() && left.distance < 128.0f && right.distance < 128.0f)) {
                 f32 distance = 0.0f;
                 if (left.IsFound() && left.distance < 64.0f) {
                     distance = left.distance;
-                    if (IsEmpty_l83dd48(track->left_far) || distance < s_far.value)
+                    if (IsEmpty_l83dd48(track->left_far) || distance < s_far)
                         request.action = track->left_near.data->Key();
                     else
                         request.action = track->left_far.data->Key();
                 } else if (right.IsFound() && right.distance < 64.0f) {
                     distance = right.distance;
-                    if (IsEmpty_l83dd48(track->right_far) || distance < s_far.value)
+                    if (IsEmpty_l83dd48(track->right_far) || distance < s_far)
                         request.action = track->right_near.data->Key();
                     else
                         request.action = track->right_far.data->Key();

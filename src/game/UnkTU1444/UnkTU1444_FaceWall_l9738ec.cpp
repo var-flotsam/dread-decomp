@@ -11,17 +11,20 @@
 #include "game/UnkTU1444.h"
 #include "game/UnkTU376.h"
 #include "game/UnkTU54.h"
+#include "game/UnkVec3fOps.h"
 #include "game/UnkXformNode.h"
 #include "types.h"
 
 using base::math::CVector2D;
 using base::math::CVector3D;
+using base::math::Matrix44;
 
 struct UnkUnit1444_o0309;
-void fn_7100077a60(base::math::Matrix44* mat, f32 a, f32 b, f32 c);
+struct UnkUnit1444_ovb0177;
+void fn_7100077a60(Matrix44* mat, f32 a, f32 b, f32 c);
 void fn_71000769f0(base::math::Matrix44* out, const void* a, const void* b, const void* c, const void* d);
 // The origin the facing matrix is built at.
-__attribute__((visibility("hidden"))) extern const CVector3D g_unk_710164b31c;
+__attribute__((visibility("hidden"))) extern const f32 g_unk_710164b31c[3];
 
 // The stored target: the side of the wall (0xff for none) and the angles to face.
 struct UnkWallTarget_l9738ec {
@@ -110,7 +113,13 @@ static_assert(__builtin_offsetof(UnkUnit1444_l9738ec, mirrored) == 0x1ff, "layou
 
 // The vector, or its opposite when mirrored.
 static inline base::math::Vector3 Mirror(const base::math::Vector3& v, bool mirrored) {
-    return mirrored ? base::math::Vector3(-v.x, -v.y, -v.z) : v;
+    if (mirrored)
+        return -v;
+    return v;
+}
+// A column of the matrix's rotation.
+static inline base::math::Vector3 Axis(const base::math::Matrix44& matrix, int column) {
+    return base::math::Vector3(matrix.m[column], matrix.m[4 + column], matrix.m[8 + column]);
 }
 
 // The vector's x and y.
@@ -120,7 +129,14 @@ static inline void Flatten(CVector2D* out, const base::math::Vector3& v) {
 
 static inline f32 Dot(const CVector2D& a, const CVector2D& b) { return a.x * b.x + a.y * b.y; }
 
-void fn_71009738ec(UnkUnit1444_l9738ec* self) {
+// The owner's component at +0x240, or null without an owner.
+static inline UnkWallAI_l9738ec* AIOf(const UnkWallOwner_l9738ec* owner) { return owner ? owner->ai : nullptr; }
+
+// Whether the dot product of the two is under 0.99.
+static inline bool Differ(const CVector2D& a, const CVector2D& b) { return Dot(a, b) < 0.99f; }
+
+void fn_71009738ec(UnkUnit1444_ovb0177* unit) {
+    UnkUnit1444_l9738ec* self = reinterpret_cast<UnkUnit1444_l9738ec*>(unit);
     UnkWallState_l9738ec* state = self->owner->state;
     if (state && state->state == 2)
         return;
@@ -141,7 +157,7 @@ void fn_71009738ec(UnkUnit1444_l9738ec* self) {
 
     base::math::Vector3 wall = fn_7100973658(reinterpret_cast<UnkUnit1444_o0309*>(self));
     u8 side = self->use_side ? self->side : 0;
-    self->owner->ai->wall_side = side;
+    AIOf(self->owner)->wall_side = side;
     UnkWallOwner_l9738ec* owner = self->owner;
     owner->xform.SetTranslation(wall);
     {
@@ -160,35 +176,32 @@ void fn_71009738ec(UnkUnit1444_l9738ec* self) {
     fn_7100077a60(&rotation, target.angle_x, target.angle_y, target.angle_z);
 
     bool mirrored = self->mirrored;
-    const f32* r = rotation.m;
     base::math::Matrix44 facing;
     {
-        base::math::Vector3 side_axis = Mirror(base::math::Vector3(r[0], r[4], r[8]), mirrored);
-        base::math::Vector3 up_axis(r[1], r[5], r[9]);
-        base::math::Vector3 front_axis = Mirror(base::math::Vector3(r[2], r[6], r[10]), mirrored);
-        fn_71000769f0(&facing, &side_axis, &up_axis, &front_axis, &g_unk_710164b31c);
+        base::math::Vector3 side_axis = Mirror(Axis(rotation, 0), mirrored);
+        base::math::Vector3 up_axis = Axis(rotation, 1);
+        base::math::Vector3 front_axis = Mirror(Axis(rotation, 2), mirrored);
+        fn_71000769f0(&facing, &side_axis, &up_axis, &front_axis, g_unk_710164b31c);
     }
 
     CVector2D front_flat;
-    Flatten(&front_flat, base::math::Vector3(facing.m[2], facing.m[6], facing.m[10]));
     CVector2D wanted_flat;
+    CVector2D up_flat;
+    CVector2D current_flat;
+    Flatten(&front_flat, Axis(facing, 2));
     Flatten(&wanted_flat, self->sensor->vf_0x370());
+    if (!Differ(front_flat, wanted_flat) || self->owner->IsSideEnemy()) {
+        Flatten(&up_flat, Axis(facing, 1));
+        Flatten(&current_flat, Axis(self->owner->xform.GetMatrix(), 1));
+        if (!Differ(up_flat, current_flat) || self->owner->IsSideEnemy())
+            return;
+    }
 
-    bool turn = Dot(front_flat, wanted_flat) < 0.99f && !self->owner->IsSideEnemy();
-    if (!turn) {
-        CVector2D up_flat;
-        Flatten(&up_flat, base::math::Vector3(facing.m[1], facing.m[5], facing.m[9]));
-        const base::math::Matrix44& current = self->owner->xform.GetMatrix();
-        CVector2D current_flat;
-        Flatten(&current_flat, base::math::Vector3(current.m[1], current.m[5], current.m[9]));
-        turn = Dot(up_flat, current_flat) < 0.99f && !self->owner->IsSideEnemy();
-    }
-    if (turn) {
-        self->owner->ai->wall_side = side;
-        owner = self->owner;
-        owner->xform.SetAngle(fn_7100076acc(reinterpret_cast<const Transform*>(&facing)));
-        u32 turned = 2;
-        owner->vf_0x118(&owner->xform, &turned);
-        owner->turned = true;
-    }
+    AIOf(self->owner)->wall_side = side;
+    owner = self->owner;
+    base::math::Vector3 angles = fn_7100076acc(reinterpret_cast<const Transform*>(&facing));
+    owner->xform.SetAngle(angles);
+    u32 turned = 2;
+    owner->vf_0x118(&owner->xform, &turned);
+    owner->turned = true;
 }
