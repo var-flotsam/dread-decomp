@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """The sub-families of the generated reflection sources (src/reflection/*.cpp), for the sampled read.
 
-A generated family counts toward the headline only after a sampled read passes (CLAUDE.md, "Purpose and
+`reflection-declared` counts toward the headline by the script checks hand-written code must pass (owner, 2026-12-28;
+progress.COUNTED_BY_CHECKS); any other generated family only after a sampled read passes (CLAUDE.md, "Purpose and
 completion"). The reflection family is several shapes of very different difficulty, so it is read as
 sub-families (owner, 2026-11-29; docs/reference.md, "Decisions made"). Membership is computed here from the
 generated text, per function, by the first rule below that applies; every function of a src/reflection/
@@ -33,7 +34,8 @@ classes of different shapes and a class's `refl_AddFields` can register function
                          base::reflection::AddFunction or AddAccessors).
                          Until 2026-12-23 this rule came before the two above, so registrations with a placeholder
                          in reach were read with the others (the owner: "Review the 127").
-  reflection-declared    the rest: the class is declared, nothing in reach is a placeholder, and every pointer in
+  reflection-declared    the rest: the class is declared, nothing in reach is a placeholder but
+                         `field_0x<offset>` members, and every pointer in
                          its class reach whose pointee's class is not known yet is a recorded unknown pointee.
 
 A recorded unknown pointee (owner, 2026-12-11: "recorded unknown pointees count as readable") is a member with a
@@ -96,7 +98,8 @@ all-capitals macro); any other name that carries an offset (`pad_0x40`, `attrs_0
 headline's steering forms (tools/progress.py's STEERING, by tools/fakematch.py's detectors: an offset cast,
 `volatile`, an empty block, an asm barrier, an attribute that decides inlining: `always_inline`, `noinline`,
 `flatten`, a union that wraps a member or aliases one storage: `union { s32 ref_count; };`). Comments and the
-contents of strings do not count.
+contents of strings do not count. `field_0x<offset>` alone does not put a function in reflection-open (KNOWN_MEMBER;
+owner, 2026-12-28): the member is declared, and its name is plainly shown as unknown.
 
 A documented unknown is not a placeholder here (owner, 2026-12-05: "yes to the documented unknown tier"): a
 member or slot data/documented_unknowns.csv lists for its class, where the text plainly ties the name to that
@@ -139,11 +142,14 @@ from dread import documented_unknowns as du  # noqa: E402
 
 DIR = "reflection"
 SUBFAMILIES = {
-    "reflection-declared": "class declared to its source, no function registration, no placeholder in reach",
+    "reflection-declared": "class declared to its source, no function registration, no placeholder in reach "
+                           "but field_0x<offset> members",
     "reflection-open": "class declared, a placeholder in the function's text or in a declaration it uses",
-    "reflection-untyped-pointee": "class declared, no placeholder in reach, but a class in its reach holds a pointer "
+    "reflection-untyped-pointee": "class declared, no placeholder in reach but field_0x<offset> members, "
+                                  "but a class in its reach holds a pointer "
                                   "whose pointee's class is not known yet and not recorded",
-    "reflection-functions": "class declared, registers reflected functions or properties, no placeholder in reach",
+    "reflection-functions": "class declared, registers reflected functions or properties, no placeholder in "
+                            "reach but field_0x<offset> members",
     "reflection-undeclared": "class not declared to its source (namespace form, fields at bare offsets)",
     "reflection-other": "not a described class's function (type getters and descriptors, names by address)",
 }
@@ -189,6 +195,11 @@ _NOT_A_NAME = frozenset(
     "void bool char short int long float double unsigned signed auto const constexpr static inline extern virtual "
     "explicit typename template struct class union enum namespace using typedef public private protected friend "
     "override final volatile mutable this nullptr true false u8 u16 u32 u64 s8 s16 s32 s64 f32 f64".split())
+
+
+# A member at a known offset whose name nobody has proved (owner, 2026-12-28): it says plainly that the name is unknown,
+# so it keeps no function out of reflection-declared, as it keeps no hand-written one out of the headline.
+KNOWN_MEMBER = re.compile(r"field_0x[0-9a-f]+")
 
 
 def strip(text: str) -> str:
@@ -964,8 +975,11 @@ def classify(raw: str, name: str, src: Path, headers: Headers, depth: int | None
     if spans is None:
         spans = [(0, len(code))]   # not found: judged on its file
     text = "\n".join(code[a:b] for a, b in spans)
-    found = reach(text, "\n".join(raw[a:b] for a, b in spans), src, headers, depth, first and pieces is None,
+    found = reach(text, "\n".join(raw[a:b] for a, b in spans), src, headers, depth, False,
                   documented, _IDENT.findall(re.sub(r"<.*?>", "", who[0]))[-1], pieces)
+    found = [f for f in found if not KNOWN_MEMBER.fullmatch(f[1])]
+    if first:   # those of the nearest step that has any
+        found = [f for f in found if f[0] == found[0][0]]
     if found:
         return "reflection-open", found
     held = untyped_in_reach(who[0])
@@ -1302,7 +1316,7 @@ def is_pointee(d: str) -> bool:
 
 def census_documented(mine: list, sizes: dict[int, int]) -> str:
     """The census's lines on documented unknowns and, apart, on recorded unknown pointees: of `mine` (classified()
-    rows), those whose reach takes one in (with the rule's `first`: up to the step that decides), by sub-family, and
+    rows), those whose reach takes one in, by sub-family, and
     which members."""
     out = []
     for what, kind, test in (("Documented unknowns", "a documented unknown", lambda d: not is_pointee(d)),
@@ -1318,7 +1332,7 @@ def census_documented(mine: list, sizes: dict[int, int]) -> str:
                 parts.append(f"{len(rs):,} {fam} ({sum(sizes.get(r[1], 0) for r in rs):,} bytes)")
         members = sorted({d.removesuffix(POINTEE) for r in hit for d in r[5] if test(d)})
         out.append(f"\n{what} in reach (data/documented_unknowns.csv; not placeholders): {len(hit):,} functions, "
-                   f"{' and '.join(parts)}; for reflection-open, up to the step that decides. Members: "
+                   f"{' and '.join(parts)}. Members: "
                    f"{', '.join(members)}.")
     return "".join(out)
 
