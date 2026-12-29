@@ -7,6 +7,7 @@
 #include "base/UnkCloneHelpers.h"
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"
+#include "base/global/UnkOneStepStrId.h"
 #include "base/reflection/CEnumType.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/ReflectedAttributes.h"
@@ -18,8 +19,6 @@
 #include "types.h"
 
 using base::global::CRntString;
-using base::global::StringPool;
-using base::global::StrIdBase;
 using base::reflection::CEnumType;
 using base::reflection::CType;
 
@@ -57,28 +56,6 @@ static inline UnkFieldTable_l043a04* Fields_l043a04(UnkCameraCtrl* object) {
     return reinterpret_cast<UnkFieldTable_l043a04*>(const_cast<base::reflection::CClass*>(object->vf_0x0()));
 }
 
-// A typed pointer: the object with its class, or a value with its type.
-struct UnkTyped_l043a04 {
-    const void* type;
-    void* ptr;
-};
-
-// The enum value's name as an id: released as CStrId's, but the count is decremented and tested in one step.
-struct UnkEnumName_l043a04 : StrIdBase {
-    using StrIdBase::StrIdBase;
-    ~UnkEnumName_l043a04() {
-        if (StringPool* pool = g_string_pool) {
-            if (data && data != &pool->empty) {
-                if (--data->ref_count == 0) {
-                    StringPool_Release(pool, data);
-                    pool = g_string_pool;
-                }
-            }
-            data = &pool->empty;
-        }
-    }
-};
-
 static inline u64 Hash_l043a04(const char* name) {
     return StringCrc64(name, strlen(name));
 }
@@ -87,8 +64,8 @@ static inline u64 Hash_l043a04(const char* name) {
 template <const CType* (*Type)()>
 static inline bool Set_l043a04(UnkCameraCtrl* self, u64 key, void* in) {
     UnkFieldTable_l043a04* table = Fields_l043a04(self);
-    UnkTyped_l043a04 obj = {self->vf_0x0(), self};
-    UnkTyped_l043a04 value = {Type(), in};
+    base::reflection::UnkTypedRef obj = {self->vf_0x0(), self};
+    base::reflection::UnkTypedRef value = {Type(), in};
     if (UnkField_l043a04* field = table->FindField(key))
         return SetReflectedFieldValue(reinterpret_cast<UnkReflField*>(field), reinterpret_cast<const UnkReflFieldObject*>(&obj),
                              reinterpret_cast<UnkReflValueArg*>(&value));
@@ -114,12 +91,13 @@ bool fn_7101043a04(UnkCameraCtrl* controller, const char* name, lua_State* L, s3
         s32 value;
         bool found;
         {
-            UnkEnumName_l043a04 id(text, true);
+            // The enum value's name as an id.
+            UnkOneStepStrId id(text, true);
             found = CEnumType_TryGetValueByNameId(enumType, reinterpret_cast<const base::global::CStrId*>(&id), &value);
         }
         if (!found)
             return false;
-        UnkTyped_l043a04 obj = {controller->vf_0x0(), controller};
+        base::reflection::UnkTypedRef obj = {controller->vf_0x0(), controller};
         base::reflection::UnkTypedRef ref;
         fn_71000a16e0(&ref, enumType, &value);
         return SetReflectedFieldValue(reinterpret_cast<UnkReflField*>(field), reinterpret_cast<const UnkReflFieldObject*>(&obj),

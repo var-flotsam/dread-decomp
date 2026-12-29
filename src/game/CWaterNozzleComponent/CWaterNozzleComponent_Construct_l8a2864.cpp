@@ -2,6 +2,7 @@
 // holders from +0xf0, a callback list at +0x2b0, then a virtual call on the object.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/StateMachine.h"
+#include "base/UnkCallbackStateFields.h"
 #include "base/global/CRntVector.h"
 #include "game/CCentralUnitAIComponent.h"
 #include "game/CComponent.h"
@@ -11,22 +12,6 @@
 extern char g_unk_7101a7cf10[];  // the component's vtable
 extern void* g_unk_7101a7d0b8[];
 extern char g_unk_7101a7d168[];
-
-struct UnkNozzleHolder_l8a2864 {
-    void** vtable;
-    void* owner;
-    u32 id;
-    u64 field_0x18;
-    u64 field_0x20;
-    u32 field_0x28;
-    u32 field_0x2c;
-    base::StateCallback field_0x30;
-    base::StateCallback field_0x40;
-    base::StateCallback field_0x50;
-    u64 field_0x60;
-    u64 field_0x68;
-};
-static_assert(sizeof(UnkNozzleHolder_l8a2864) == 0x70, "holder size");
 
 struct UnkWaterNozzleComponent_l8a2864 {
     void** vtable;
@@ -40,7 +25,7 @@ struct UnkWaterNozzleComponent_l8a2864 {
     u32 field_0xe4;
     u16 field_0xe8;
     u8 pad_0xea[0x6];
-    UnkNozzleHolder_l8a2864 holders[4];  // 0xf0
+    UnkCallbackStateFields holders[4];  // 0xf0
     // The callback list, written out flat.
     void** list_vtable;  // 0x2b0
     void* list_data;
@@ -60,7 +45,7 @@ static_assert(__builtin_offsetof(UnkWaterNozzleComponent_l8a2864, holders) == 0x
 static_assert(__builtin_offsetof(UnkWaterNozzleComponent_l8a2864, list_vtable) == 0x2b0, "layout");
 static_assert(__builtin_offsetof(UnkWaterNozzleComponent_l8a2864, field_0x2fc) == 0x2fc, "layout");
 
-static inline void InitHolder(UnkNozzleHolder_l8a2864* holder, u32 id) {
+static inline void InitHolder(UnkCallbackStateFields* holder, u32 id) {
     holder->owner = nullptr;
     holder->id = id;
     holder->field_0x18 = 0;

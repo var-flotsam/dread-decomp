@@ -1,7 +1,7 @@
 // CSensorDoorComponent's unit: constructor of the component; base ctor, two vectors, a sub-object, two
 // value holders, then the default values.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
-#include "base/StateMachine.h"
+#include "base/UnkCallbackStateFields.h"
 #include "base/core/CBaseObject.h"
 #include "base/math/CVector.h"
 #include "base/math/UnkZeroVector3.h"
@@ -12,22 +12,6 @@
 using base::math::CVector2D;
 
 extern void* g_unk_7101a70c00[];
-
-struct UnkSensorDoorHolder_l7b9130 {
-    void** vtable;
-    void* owner;
-    u32 id;
-    u64 field_0x18;
-    u64 field_0x20;
-    u32 field_0x28;
-    u32 field_0x2c;
-    base::StateCallback field_0x30;
-    base::StateCallback field_0x40;
-    base::StateCallback field_0x50;
-    u64 field_0x60;
-    u64 field_0x68;
-};
-static_assert(sizeof(UnkSensorDoorHolder_l7b9130) == 0x70, "holder size");
 
 struct UnkSensorDoor_l7b9130 {
     void** vtable;
@@ -44,7 +28,7 @@ struct UnkSensorDoor_l7b9130 {
     bool field_0x100;
     bool field_0x101;
     u8 pad_0x102[6];
-    UnkSensorDoorHolder_l7b9130 holders[2];  // 0x108
+    UnkCallbackStateFields holders[2];  // 0x108
     bool field_0x1e8;
     bool field_0x1e9;
     u8 pad_0x1ea[2];
@@ -53,7 +37,7 @@ struct UnkSensorDoor_l7b9130 {
 static_assert(__builtin_offsetof(UnkSensorDoor_l7b9130, holders) == 0x108, "layout");
 static_assert(__builtin_offsetof(UnkSensorDoor_l7b9130, field_0x1ec) == 0x1ec, "layout");
 
-static inline void InitHolder(UnkSensorDoorHolder_l7b9130* holder, u32 id) {
+static inline void InitHolder(UnkCallbackStateFields* holder, u32 id) {
     holder->owner = nullptr;
     holder->id = id;
     holder->field_0x18 = 0;
