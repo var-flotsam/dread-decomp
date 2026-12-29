@@ -2545,7 +2545,7 @@ address,size,name,name_source,subsystem,status
 0x71011b3778,192,fn_71011b3778,unknown,gui?,O
 0x71011b3838,8,fn_71011b3838,unknown,unknown,O
 0x71011b3840,336,fn_71011b3840,unknown,unknown,O
-0x71011b3990,5824,fn_71011b3990,unknown,unknown,U
+0x71011b3990,5824,fn_71011b3990,unknown,unknown,O
 0x71011b5050,372,fn_71011b5050,unknown,unknown,O
 0x71011b51c4,980,fn_71011b51c4,unknown,gui?,m
 0x71011b5598,220,fn_71011b5598,unknown,unknown,O

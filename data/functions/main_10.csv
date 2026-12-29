@@ -4608,7 +4608,7 @@ address,size,name,name_source,subsystem,status
 0x71010e8794,36,fn_71010e8794,unknown,game?,O
 0x71010e87b8,480,CAnimatedCameraCtrl_InitFromArgNodeAndDef,inferred,game?,O
 0x71010e8998,716,fn_71010e8998,unknown,game?,O
-0x71010e8c64,916,fn_71010e8c64,unknown,game?,U
+0x71010e8c64,916,fn_71010e8c64,unknown,game?,O
 0x71010e8ff8,388,fn_71010e8ff8,unknown,game?,O
 0x71010e917c,424,fn_71010e917c,unknown,game?,O
 0x71010e9324,2304,fn_71010e9324,unknown,game?,O
@@ -4618,7 +4618,7 @@ address,size,name,name_source,subsystem,status
 0x71010ea4fc,28,fn_71010ea4fc,unknown,game?,O
 0x71010ea518,36,fn_71010ea518,unknown,game?,O
 0x71010ea53c,656,fn_71010ea53c,unknown,game?,O
-0x71010ea7cc,8348,fn_71010ea7cc,unknown,game?,U
+0x71010ea7cc,8348,fn_71010ea7cc,unknown,game?,O
 0x71010ec868,216,fn_71010ec868,unknown,game?,O
 0x71010ec940,8,fn_71010ec940,unknown,game?,O
 0x71010ec948,8,fn_71010ec948,unknown,game?,O
