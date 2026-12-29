@@ -5,6 +5,7 @@
 
 #include "base/math/CVector.h"
 #include "game/CBossCameraCtrl.h"
+#include "game/UnkBox3.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTU2553.h"
 #include "reflected/CCameraComponent.h"
@@ -52,16 +53,11 @@ struct UnkPlayerView_l74f2f0 {
     UnkPlayerState_l74f2f0* state;  // 0x1f0
 };
 
-struct UnkBox3_l74f2f0 {
-    base::math::CVector3D min;
-    base::math::CVector3D max;
-};
-
 struct UnkBox2_l74f2f0 {
     base::math::CVector2D min;
     base::math::CVector2D max;
 
-    explicit UnkBox2_l74f2f0(const UnkBox3_l74f2f0& box) {
+    explicit UnkBox2_l74f2f0(const UnkBox3& box) {
         fn_710007b430(&min, &box.min);
         fn_710007b430(&max, &box.max);
     }
@@ -69,7 +65,7 @@ struct UnkBox2_l74f2f0 {
 
 extern base::math::CVector2D g_unk_710164aa70;  // The margin around the box.
 
-UnkBox3_l74f2f0 fn_710074fd08(UnkBossCameraCtrl_ovb0008* self);  // the box around the targets
+UnkBox3 fn_710074fd08(UnkBossCameraCtrl_ovb0008* self);  // the box around the targets
 
 f32 fn_710074f2f0(UnkBossCameraCtrl_ovb0008* ctrl) {
     UnkBossCameraView_l74f2f0* self = reinterpret_cast<UnkBossCameraView_l74f2f0*>(ctrl);

@@ -11,6 +11,7 @@
 #include "game/CAbilityGhostAura.h"
 #include "game/CCollisionComponent.h"
 #include "game/CDroppableComponent.h"
+#include "game/UnkBvhBox.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTU2509.h"
 #include "game/UnkTU2510.h"
@@ -54,20 +55,13 @@ struct UnkTriggerContact_la4bd54 {
           field_0x24(0), field_0x28(0), field_0x2c(0), field_0x30(0), field_0x34(0) {}
 };
 
-struct UnkTriggerBox_la4bd54 {
-    f32 min_x;
-    f32 min_y;
-    f32 max_x;
-    f32 max_y;
-};
-
-static inline bool Overlaps(const UnkTriggerBox_la4bd54& a, const UnkTriggerBox_la4bd54& b) {
-    if (!(b.max_x >= a.min_x))
+static inline bool Overlaps(const UnkBvhBox& a, const UnkBvhBox& b) {
+    if (!(b.maxX >= a.minX))
         return false;
-    f32 top = b.max_y;
-    f32 left = b.min_x;
-    f32 bottom = b.min_y;
-    return (bottom <= a.max_y) & ((top >= a.min_y) & (left <= a.max_x));
+    f32 top = b.maxY;
+    f32 left = b.minX;
+    f32 bottom = b.minY;
+    return (bottom <= a.maxY) & ((top >= a.minY) & (left <= a.maxX));
 }
 
 // The two answers of a shape test, as the bits of its result.
@@ -84,7 +78,7 @@ static inline bool IsHit(const UnkColliderResult& result) {
 struct UnkTriggerShape_la4bd54 {
     void** vtable;
     u8 pad_0x8[0x38];
-    UnkTriggerBox_la4bd54 box;  // 0x40
+    UnkBvhBox box;  // 0x40
     u8 pad_0x50[0x10];
     bool stale;  // 0x60
     u8 pad_0x61[0xf7];
@@ -92,7 +86,7 @@ struct UnkTriggerShape_la4bd54 {
 
     u32 Mask() { return reinterpret_cast<u32 (*)(UnkTriggerShape_la4bd54*)>(vtable[0x58 / 8])(this); }
 
-    const UnkTriggerBox_la4bd54& Bounds() {
+    const UnkBvhBox& Bounds() {
         if (stale)
             reinterpret_cast<void (*)(UnkTriggerShape_la4bd54*)>(vtable[0x98 / 8])(this);
         return box;
@@ -265,7 +259,7 @@ void fn_7100a4bd54(UnkColliderTrigger_la4bd54* self, UnkTriggerOverlapList_la4bd
             CollectShapes(player->collision, mask);
             for (UnkCollisionRecord_l864374** it = g_unk_717274b2e8.begin(); it != g_unk_717274b2e8.end(); ++it) {
                 UnkTriggerShape_la4bd54* other = reinterpret_cast<UnkTriggerShape_la4bd54*>((*it)->object);
-                UnkTriggerBox_la4bd54 a = self->collider->Bounds();
+                UnkBvhBox a = self->collider->Bounds();
                 if (!Overlaps(a, other->Bounds()))
                     continue;
                 UnkTriggerContact_la4bd54 contact;

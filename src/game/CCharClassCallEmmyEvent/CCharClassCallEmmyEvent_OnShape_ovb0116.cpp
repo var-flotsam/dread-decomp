@@ -6,6 +6,7 @@
 // 0, 1 and a scale of 1).
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/CVector.h"
+#include "game/UnkActor.h"
 #include "game/UnkTU108.h"
 #include "game/UnkTU365.h"
 #include "types.h"
@@ -58,19 +59,13 @@ struct UnkScenario_cce {
     UnkRoot_cce* root;
 };
 
-struct UnkTransform_cce {
-    u8 pad_0x0[0x44];
-    f32 x;
-    u8 pad_0x48[0xc];
-    f32 y;
-    u8 pad_0x58[0xc];
-    f32 z;
-};
+struct UnkTransform_cce;
 
 bool fn_7100b9db84(void*, const UnkTransform_cce* transform, UnkScenario_cce* scenario) {
-    f32 x = transform->x;
-    f32 y = transform->y;
-    f32 z = transform->z;
+    const UnkActor* actor = reinterpret_cast<const UnkActor*>(transform);
+    f32 x = actor->field_0x44;
+    f32 y = actor->field_0x54;
+    f32 z = actor->field_0x64;
     CVector3D position;
     position.x = x;
     position.y = y;

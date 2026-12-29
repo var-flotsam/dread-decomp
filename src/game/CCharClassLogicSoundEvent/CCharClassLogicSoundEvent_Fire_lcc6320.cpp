@@ -2,6 +2,7 @@
 // the actor, moved to the transform of the node its second id names when there is one.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
+#include "base/math/CVector.h"
 #include "base/math/Matrix44.h"
 #include "game/CModelUpdaterComponent.h"
 #include "game/UnkGameManager.h"
@@ -48,12 +49,6 @@ struct UnkSoundEventArg_lcc6788;
 UnkSoundEventRef_lcc6788 fn_7100cc6788(UnkSoundEventLogic_lcc6788* self, const CStrId* name, void* owner,
                                        const u64* arg, const UnkSoundEventArg_lcc6788* arg2);
 
-struct UnkSoundPosition_lcc6320 {
-    f32 x;
-    f32 y;
-    f32 z;
-};
-
 struct UnkSoundActor_lcc6320 {
     u8 pad_0x0[0x44];
     f32 x;  // 0x44
@@ -78,7 +73,7 @@ void fn_7100cc6320(UnkLogicSoundEventFire* self, UnkSoundActor_lcc6320** actor_r
     f32 x = actor->x;
     f32 y = actor->y;
     f32 z = actor->z;
-    UnkSoundPosition_lcc6320 pos = {x, y, z};
+    base::math::CVector3D pos = {x, y, z};
     base::math::Matrix44 m;
     if (self->node.data != &g_string_pool->empty) {
         m = {};

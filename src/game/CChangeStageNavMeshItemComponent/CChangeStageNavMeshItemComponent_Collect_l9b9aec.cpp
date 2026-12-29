@@ -9,6 +9,7 @@
 #include "base/math/CVector.h"
 #include "game/CChangeStageNavMeshItemComponent.h"
 #include "game/CScenario.h"
+#include "game/UnkActor.h"
 #include "game/UnkBreakableTarget.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTU0.h"
@@ -51,16 +52,6 @@ struct UnkNavPart_l9b9aec {
 struct UnkNavParts_l9b9aec {
     UnkNavPart_l9b9aec* data;
     u32 count;
-};
-
-// The owner's transform: the position in the last column.
-struct UnkNavOwner_l9b9aec {
-    u8 pad_0x0[0x44];
-    f32 x;
-    u8 pad_0x48[0xc];
-    f32 y;
-    u8 pad_0x58[0xc];
-    f32 z;
 };
 
 // Sub-area ids and, for each, a list of object ids.
@@ -114,7 +105,7 @@ struct UnkNavIdMap_l9b9aec {
 
 struct UnkNavItemComponent_l9b9aec {
     u8 pad_0x0[0x18];
-    UnkNavOwner_l9b9aec* owner;
+    UnkActor* owner;
     u8 pad_0x20[0x28];
     UnkNavIdMap_l9b9aec map;
 };
@@ -135,10 +126,10 @@ void fn_71009b9aec(UnkNavItemComponent_l9b9aec* self) {
     records.PushBack(first);
     base::math::CVector2D pos;
     {
-        UnkNavOwner_l9b9aec* owner = self->owner;
-        f32 x = owner->x;
-        f32 y = owner->y;
-        f32 z = owner->z;
+        UnkActor* owner = self->owner;
+        f32 x = owner->field_0x44;
+        f32 y = owner->field_0x54;
+        f32 z = owner->field_0x64;
         base::math::CVector3D pos3 = {x, y, z};
         fn_710007b430(&pos, &pos3);
     }

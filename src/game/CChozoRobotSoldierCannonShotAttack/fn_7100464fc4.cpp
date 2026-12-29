@@ -10,6 +10,7 @@
 #include "game/UnkAttack.h"
 #include "game/UnkTU2772.h"
 #include "game/UnkXformNode.h"
+#include "game/behaviortree/UnkOpt_l5a5b98.h"
 #include "game_s2/UnkParams.h"
 #include "types.h"
 
@@ -17,16 +18,10 @@ struct UnkSelf_710046514c;
 struct UnkVec3_46514c;
 bool fn_710046514c(UnkSelf_710046514c* self, UnkVec3_46514c* out);
 
-template <class T>
-struct UnkOpt_l464fc4 {
-    T value;
-    bool has;
-};
-
 // The block handed to the navigation object (kind 5, as game_s2/UnkParams.h), with its direction typed.
 struct UnkCannonShotParams_l464fc4 {
     void** vtable;
-    UnkOpt_l464fc4<base::math::Vector3> direction;  // 0x8
+    UnkOpt_l5a5b98<base::math::Vector3> direction;  // 0x8
     u32 field_0x18;
     u8 field_0x1c;
     u8 pad_0x1d[3];
