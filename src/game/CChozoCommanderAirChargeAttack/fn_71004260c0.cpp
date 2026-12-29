@@ -6,6 +6,7 @@
 #include "game/CChozoCommanderAirAttack.h"
 #include "game/CChozoCommanderAirChargeAttack.h"
 #include "game/CChozoCommanderAttack.h"
+#include "game/UnkRecord_426234.h"
 #include "game_s2/WeakHandle.h"
 #include "reflected/CChozoCommanderAirChargeAttack.h"
 #include "types.h"
@@ -13,8 +14,10 @@
 void fn_71004260c0(char* self, const char* other) {
     auto* attack = reinterpret_cast<CChozoCommanderAirChargeAttack*>(self);
     auto* source = reinterpret_cast<const CChozoCommanderAirChargeAttack*>(other);
-    auto* listener = reinterpret_cast<AnimationListener*>(self + 0x68);
-    auto* source_listener = reinterpret_cast<const AnimationListener*>(other + 0x68);
+    auto* record = reinterpret_cast<UnkRecord_426234*>(self);
+    auto* source_record = reinterpret_cast<const UnkRecord_426234*>(other);
+    auto* listener = &record->field_0x68;
+    auto* source_listener = &source_record->field_0x68;
     *reinterpret_cast<void***>(self) = &g_unk_7101a24060[2];
     static_cast<CAttack&>(*attack) = *source;
     *reinterpret_cast<void***>(self) = &g_unk_7101a35248[2];

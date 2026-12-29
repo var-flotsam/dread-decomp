@@ -6,15 +6,15 @@
 #include "game/CChozoCommanderAttack.h"
 #include "game/CChozoCommanderGroundAttack.h"
 #include "game/CChozoCommanderTriComboAttack.h"
+#include "game/UnkChozoCommanderTriComboAttack.h"
 #include "game_s2/WeakHandle.h"
-#include "reflected/CChozoCommanderTriComboAttack.h"
 #include "types.h"
 
 void fn_710043cb58(char* self, const char* other) {
-    auto* attack = reinterpret_cast<CChozoCommanderTriComboAttack*>(self);
-    auto* source = reinterpret_cast<const CChozoCommanderTriComboAttack*>(other);
-    auto* listener = reinterpret_cast<AnimationListener*>(self + 0x60);
-    auto* source_listener = reinterpret_cast<const AnimationListener*>(other + 0x60);
+    auto* attack = reinterpret_cast<UnkChozoCommanderTriComboAttack*>(self);
+    auto* source = reinterpret_cast<const UnkChozoCommanderTriComboAttack*>(other);
+    auto* listener = &attack->field_0x60;
+    auto* source_listener = &source->field_0x60;
     *reinterpret_cast<void***>(self) = &g_unk_7101a24060[2];
     static_cast<CAttack&>(*attack) = *source;
     *reinterpret_cast<void***>(self) = &g_unk_7101a35248[2];

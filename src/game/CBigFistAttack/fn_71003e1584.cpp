@@ -4,15 +4,15 @@
 #include "game/CAbilityGhostAura.h"
 #include "game/CAttack.h"
 #include "game/CBigFistAttack.h"
+#include "game/UnkRecord_3e16b4.h"
 #include "game_s2/WeakHandle.h"
-#include "reflected/CBigFistAttack.h"
 #include "types.h"
 
 void fn_71003e1584(char* self, const char* other) {
-    auto* attack = reinterpret_cast<CBigFistAttack*>(self);
-    auto* source = reinterpret_cast<const CBigFistAttack*>(other);
-    auto* listener = reinterpret_cast<AnimationListener*>(self + 0x38);
-    auto* source_listener = reinterpret_cast<const AnimationListener*>(other + 0x38);
+    auto* attack = reinterpret_cast<UnkRecord_3e16b4*>(self);
+    auto* source = reinterpret_cast<const UnkRecord_3e16b4*>(other);
+    auto* listener = &attack->field_0x38;
+    auto* source_listener = &source->field_0x38;
     *reinterpret_cast<void***>(self) = &g_unk_7101a24060[2];
     attack->CAttack::operator=(*source);
     *reinterpret_cast<void***>(self) = &g_unk_7101a2fa38[2];
@@ -31,5 +31,5 @@ void fn_71003e1584(char* self, const char* other) {
         }
         listener->component.handle = n;
     }
-    *reinterpret_cast<u8*>(self + 0x58) = *reinterpret_cast<const u8*>(other + 0x58);
+    attack->field_0x58 = source->field_0x58;
 }
