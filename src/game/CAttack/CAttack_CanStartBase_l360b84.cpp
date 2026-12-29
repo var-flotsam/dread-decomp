@@ -285,7 +285,7 @@ static inline UnkCameraCtrl* CurrentCamera() {
     return holder ? CastCamera<GetClass>(fn_71010e2080(holder)) : nullptr;
 }
 
-static inline bool IsEmpty(const CStrId& id) {
+inline bool IsEmpty(const CStrId& id) {
     return id.data == &g_string_pool->empty;
 }
 
@@ -377,13 +377,27 @@ static inline bool IsLongEnoughInFrustum(CAttack* self, UnkAttackAI_l360b84* ai)
            ai->time_in_frustum >= self->char_class->min_time_in_frustum;
 }
 
+// The AI of the query's owner and its class, when it has one.
+static inline bool FindAI_l360b84(const UnkAttackQuery_l360b84* query, UnkAttackAI_l360b84*& ai,
+                                  UnkAttackAIClass_l360b84*& ai_class) {
+    UnkAttackActor_l360b84* actor = query->Owner();
+    if (!actor)
+        return false;
+    ai = actor->ai;
+    if (!ai)
+        return false;
+    ai_class = static_cast<UnkAttackAIClass_l360b84*>(Cast<fn_7100408b2c>(ai->char_class));
+    return true;
+}
+
 // Whether the attack, when it is the one the AI is on, has had its time to reach its position.
-static inline u8 IsInTime(CAttack* self, UnkAttackAI_l360b84* ai, UnkAttackPreset_l360b84* preset) {
-    u8 in_time = true;
-    if (ai->attack && ai->attack == self &&
-        !(self->char_class->fMinTimeToReachDesiredAttackPos < ai->field_0x1154))
-        in_time = ai->field_0x14518 == 2 && ai->field_0x1154 > preset->field_0x44;
-    return in_time;
+static inline u8 IsInTime_l360b84(CAttack* self, UnkAttackAI_l360b84* ai, UnkAttackPreset_l360b84* preset) {
+    if (ai->attack) {
+        const bool reached = self->char_class->fMinTimeToReachDesiredAttackPos < ai->field_0x1154;
+        if (ai->attack == self && !reached)
+            return ai->field_0x14518 == 2 && ai->field_0x1154 > preset->field_0x44;
+    }
+    return true;
 }
 
 // Whether the target is where the attack needs it: its height, what its movement is, the owner's view
@@ -397,14 +411,16 @@ static inline bool IsTargetInPlace(CAttack* self, UnkAttackQuery_l360b84* query,
 
     u32 states = self->char_class->required_player_states;
     if (states) {
+        const bool on_floor = states & 1;
+        const bool in_air = states & 2;
         CMovementComponent* player = target ? target->player_movement : nullptr;
         bool fits = true;
-        if ((states & 1) && player) {
+        if (on_floor && player) {
             fits = !player->in_air;
             if (!player->in_air && player->floor.object && player->floor.object->target)
                 fits &= !(Dot(player->floor.normal, CVector3D{0.0f, 1.0f, 0.0f}) <= 0.0f);
         }
-        if ((states & 2) && player)
+        if (in_air && player)
             fits = player->in_air;
         if (!fits)
             return false;
@@ -466,9 +482,9 @@ static inline bool IsTargetInPlace(CAttack* self, UnkAttackQuery_l360b84* query,
                 f32 time = boss->time_near_arena_limit;
                 f32 min_time = self->char_class->min_time_near_arena_limit;
                 f32 max_time = self->char_class->max_time_near_arena_limit;
-                bool too_early = min_time >= 0.0f && time < min_time;
-                bool too_late = max_time >= 0.0f && time >= max_time;
-                return !too_early && !too_late;
+                bool late_enough = !(min_time >= 0.0f && time < min_time);
+                bool early_enough = !(max_time >= 0.0f && time >= max_time);
+                return late_enough && early_enough;
             }
         }
     }
@@ -479,16 +495,63 @@ static inline s32 PresetCount(CAttack* self) {
     return self->char_class ? fn_71003646a8(reinterpret_cast<char*>(self->char_class)) : 0;
 }
 
-// Whether the current sub-area is among the areas.
-static inline bool HasCurrentSubArea(const UnkAreaList_l360b84& areas) {
+// Whether the query's distances are within the attack's.
+inline bool IsInRange_l360b84(const UnkAttackQuery_l360b84* query, const f32& min_distance, const f32& max_distance,
+                              bool is_current, u32 movement_state) {
+    if (min_distance < 0.0f && max_distance < 0.0f)
+        return true;
+    if (min_distance < 0.0f)
+        return query->max_distance < 0.0f || max_distance >= query->max_distance;
+    if (max_distance < 0.0f) {
+        bool in_range = query->min_distance < 0.0f || min_distance <= query->min_distance;
+        in_range |= is_current && movement_state == 6;
+        return in_range;
+    }
+    if ((query->max_distance < 0.0f || max_distance >= query->max_distance) &&
+        (query->min_distance < 0.0f || min_distance <= query->min_distance))
+        return true;
+    if (!(is_current && movement_state == 6))
+        return false;
+    const bool no_limit = query->min_distance < 0.0f;
+    const bool is_far = min_distance <= query->min_distance;
+    return is_far || no_limit;
+}
+
+// Whether one of the sub-areas around the owner is the current one.
+static inline u8 IsInCurrentSubArea(CAttack* self) {
     bool found = false;
-    for (UnkRecB_b189* area : areas) {
-        if (reinterpret_cast<UnkSubAreaRec_l360b84*>(area)->id == SubAreaManager()->current->id)
-            found = true;
+    UnkAreaList_l360b84 areas;
+    UnkSubAreaMgr_l360b84* manager = SubAreaManager();
+    Vector3 position = Owner(self)->xform.GetTranslation();
+    CVector2D position2d;
+    fn_710007b430(&position2d, reinterpret_cast<CVector3D*>(&position));
+    if (fn_7100ee2bd8(reinterpret_cast<UnkObjMgrB_b189*>(manager), &areas, &position2d, 4, nullptr)) {
+        for (UnkRecB_b189* area : areas) {
+            if (reinterpret_cast<UnkSubAreaRec_l360b84*>(area)->id == SubAreaManager()->current->id)
+                found = true;
+        }
     }
     return found;
 }
 
+// Whether the target is in none of the states the attack refuses.
+static inline bool AcceptsTargetState_l360b84(CAttack* self, UnkAttackActor_l360b84* target) {
+    if ((self->char_class->refusing_target_states & 2) && target->movement && !target->movement->in_air)
+        return false;
+    if ((self->char_class->refusing_target_states & 4) && target->movement && target->movement->in_air)
+        return false;
+    if ((self->char_class->refusing_target_states & 0x20) && target->field_0x208 &&
+        fn_71009e12d0(target->field_0x208))
+        return false;
+    if ((self->char_class->refusing_target_states & 8) && target->field_0x208 &&
+        fn_71009e84e4(static_cast<char*>(target->field_0x208)))
+        return false;
+    if ((self->char_class->refusing_target_states & 0x10) && fn_71003623b4(target))
+        return false;
+    return true;
+}
+
+// NON_MATCHING(minor): order only: the zeroing of the AI locals, two loads, one orr's operands, one block.
 bool fn_7100360b84(CAttack* self, void* arg, u32 mode) {
     UnkAttackQuery_l360b84* query = static_cast<UnkAttackQuery_l360b84*>(arg);
     if (!g_unk_7101cb1dc8)
@@ -498,19 +561,11 @@ bool fn_7100360b84(CAttack* self, void* arg, u32 mode) {
 
     UnkAttackAIClass_l360b84* ai_class = nullptr;
     UnkAttackAI_l360b84* ai = nullptr;
-    u8 has_ai = false;
-    UnkAttackActor_l360b84* actor = query->Owner();
-    if (actor) {
-        ai = actor->ai;
-        if (ai) {
-            ai_class = static_cast<UnkAttackAIClass_l360b84*>(Cast<fn_7100408b2c>(ai->char_class));
-            has_ai = true;
-        }
-    }
+    const u8 has_ai = FindAI_l360b84(query, ai, ai_class);
     CMovementComponent* side_movement = nullptr;
     CMovementComponent* movement = nullptr;
     bool has_movement = false;
-    actor = query->Owner();
+    UnkAttackActor_l360b84* actor = query->Owner();
     if (actor) {
         movement = actor->movement;
         if (movement) {
@@ -623,18 +678,8 @@ bool fn_7100360b84(CAttack* self, void* arg, u32 mode) {
         Def(self)->vf_0x28(self->owner) >= 0.0f ? radius + Def(self)->vf_0x28(self->owner) : -1.0f;
     f32 max_distance =
         Def(self)->vf_0x30(self->owner) >= 0.0f ? radius + Def(self)->vf_0x30(self->owner) : -1.0f;
-    if (ok && !(min_distance < 0.0f && max_distance < 0.0f)) {
-        if (min_distance < 0.0f) {
-            ok = query->max_distance < 0.0f || max_distance >= query->max_distance;
-        } else if (max_distance < 0.0f) {
-            ok = query->min_distance < 0.0f || min_distance <= query->min_distance;
-            ok |= is_current && movement_state == 6;
-        } else if (!((query->max_distance < 0.0f || max_distance >= query->max_distance) &&
-                     (query->min_distance < 0.0f || min_distance <= query->min_distance))) {
-            ok = is_current && movement_state == 6 &&
-                 ((query->min_distance < 0.0f) | (min_distance <= query->min_distance));
-        }
-    }
+    if (ok)
+        ok = IsInRange_l360b84(query, min_distance, max_distance, is_current, movement_state);
 
     // Along a path, the distances to its ends count too.
     if (has_ai && ai->attack_state->distance_mode != 2) {
@@ -653,6 +698,7 @@ bool fn_7100360b84(CAttack* self, void* arg, u32 mode) {
         }
         has_target = ok && target;
         if (min_distance > 0.0f && (has_movement & has_target)) {
+            bool in_reach = true;
             f32 end;
             bool found = movement->view_dir.x < 0.0f
                              ? fn_71010fc284(reinterpret_cast<UnkChozoWarriorAI_b66a2*>(ai), &end)
@@ -662,10 +708,10 @@ bool fn_7100360b84(CAttack* self, void* arg, u32 mode) {
                 f32 to_end = fabsf(owner_x - end);
                 f32 to_target = fabsf(target->xform.m[0][3] - owner_x);
                 f32 missing = min_distance - to_end;
-                ok = !((missing > 0.0f) & (missing > to_target));
+                in_reach = !(missing > 0.0f) | !(missing > to_target);
             }
-            if (is_current && movement_state == 6)
-                ok = true;
+            if (!(is_current && movement_state == 6) && !in_reach)
+                ok = false;
         }
     }
 
@@ -673,10 +719,13 @@ bool fn_7100360b84(CAttack* self, void* arg, u32 mode) {
         ok = IsTargetInPlace(self, query, target, has_movement, movement, side_movement, min_distance, max_distance);
 
     bool blocked = Def(self)->vf_0x38();
-    if (ok && target && blocked && CurrentCamera<fn_7100927674>())
+    if (ok && blocked && target && CurrentCamera<fn_7100927674>())
         ok = false;
-    ok = ok && ((self->char_class->skip_frustum_check_in_melee_camera && CurrentCamera<fn_7100927674>()) ||
-                !CurrentCamera<fn_7100a208b8>());
+    if (ok && !(self->char_class->skip_frustum_check_in_melee_camera && CurrentCamera<fn_7100927674>())) {
+        CCameraComponent* holder = fn_7100defcec(g_unk_7101d47310);
+        if (holder && CastCamera<fn_7100a208b8>(fn_71010e2080(holder)))
+            ok = false;
+    }
 
     UnkAttackPreset_l360b84* preset = FindPreset(self, mode);
     if (ok && preset) {
@@ -688,25 +737,13 @@ bool fn_7100360b84(CAttack* self, void* arg, u32 mode) {
             }
         }
         if (ok && has_ai && query->field_0x1b)
-            ok = IsInTime(self, ai, preset);
+            ok = IsInTime_l360b84(self, ai, preset);
     }
     if (ok && has_ai)
         ok = ai->vf_0x1f8(self);
 
-    if (target && ok && self->char_class->refusing_target_states) {
-        if ((self->char_class->refusing_target_states & 2) && target->movement && !target->movement->in_air)
-            return false;
-        if ((self->char_class->refusing_target_states & 4) && target->movement && target->movement->in_air)
-            return false;
-        if ((self->char_class->refusing_target_states & 0x20) && target->field_0x208 &&
-            fn_71009e12d0(target->field_0x208))
-            return false;
-        if ((self->char_class->refusing_target_states & 8) && target->field_0x208 &&
-            fn_71009e84e4(static_cast<char*>(target->field_0x208)))
-            return false;
-        if ((self->char_class->refusing_target_states & 0x10) && fn_71003623b4(target))
-            return false;
-    }
+    if (target && ok && self->char_class->refusing_target_states)
+        ok = AcceptsTargetState_l360b84(self, target);
     if (!ok)
         return false;
 
@@ -727,15 +764,5 @@ bool fn_7100360b84(CAttack* self, void* arg, u32 mode) {
     // The owner has to be in the current sub-area.
     if (!SubAreaManager()->current)
         return false;
-    bool in_current = false;
-    {
-        UnkAreaList_l360b84 areas;
-        UnkSubAreaMgr_l360b84* manager = SubAreaManager();
-        Vector3 position = Owner(self)->xform.GetTranslation();
-        CVector2D position2d;
-        fn_710007b430(&position2d, reinterpret_cast<CVector3D*>(&position));
-        if (fn_7100ee2bd8(reinterpret_cast<UnkObjMgrB_b189*>(manager), &areas, &position2d, 4, nullptr))
-            in_current = HasCurrentSubArea(areas);
-    }
-    return in_current;
+    return IsInCurrentSubArea(self);
 }

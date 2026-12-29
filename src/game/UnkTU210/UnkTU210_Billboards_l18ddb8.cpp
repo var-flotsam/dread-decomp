@@ -1,3 +1,4 @@
+// build-flags: debug-info
 // A unit with no known name (unit 210): writes one camera-facing quad per live particle of an emitter
 // with one size, texture pivot, scale and angle, and a colour per particle, and one alpha.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
@@ -12,6 +13,15 @@
 
 using base::math::CVector2D;
 using base::math::CVector3D;
+
+// `v` scaled by `s`.
+static inline CVector3D Scaled(const CVector3D& v, f32 s) {
+    CVector3D result;
+    result.x = v.x * s;
+    result.y = v.y * s;
+    result.z = v.z * s;
+    return result;
+}
 
 void fn_710018ddb8(UnkParticleEmitter* self, const base::math::Vector3& direction) {
     UnkParticleQuad* quads = static_cast<UnkParticleQuad*>(g_unk_716e34c3d0);
@@ -31,10 +41,9 @@ void fn_710018ddb8(UnkParticleEmitter* self, const base::math::Vector3& directio
         dir.y = inv * dir.y;
         dir.z = inv * dir.z;
     }
+    s32 flags = self->sizeFlags;
     f32 scaleX = self->scale.x;
     f32 scaleY = self->scale.y;
-    s32 flags = self->sizeFlags;
-    // The quad's size factors: the two sizes added, multiplied, or both, as the flags say, then scaled.
     f32 add = flags & 2;
     f32 mul = flags & 1;
     f32 addX = scaleX * add;
@@ -43,46 +52,40 @@ void fn_710018ddb8(UnkParticleEmitter* self, const base::math::Vector3& directio
     f32 mulY = scaleY * mul;
     fn_710016fa84((UnkOwner_710016fa84*)self, (const CVector3D*)&dir, &self->rotation.value, &side, &fwd);
 
-    // Every particle has the same size, so the corner offsets are the same for all.
-    const CVector3D a = self->sizeA.value;
-    f32 bY = self->sizeB.value.y;
-    f32 bX = self->sizeB.value.x;
-    f32 angle = self->angle.value;
-    f32 sumX = a.x + bX;
-    f32 sumY = a.y + bY;
+    const CVector3D& a = self->sizeA.value;
+    const CVector3D& b = self->sizeB.value;
+    f32 sumX = a.x + b.x;
+    f32 sumY = a.y + b.y;
     f32 sumPartX = addX * sumX;
     f32 sumPartY = addY * sumY;
-    f32 productX = a.x * bX;
-    f32 productY = a.y * bY;
+    f32 productX = a.x * b.x;
+    f32 productY = a.y * b.y;
     f32 productPartX = mulX * productX;
     f32 productPartY = mulY * productY;
     f32 width = sumPartX + productPartX;
     f32 height = sumPartY + productPartY;
     CVector3D across = {fwd.x * width, width * fwd.y, width * fwd.z};
     CVector3D up = side * height;
-    CVector3D offset0 = across * self->corners[0].x + up * self->corners[0].y;
-    CVector3D offset1 = across * self->corners[1].x + up * self->corners[1].y;
-    CVector3D offset2 = across * self->corners[2].x + up * self->corners[2].y;
-    CVector3D offset3 = across * self->corners[3].x + up * self->corners[3].y;
+    CVector3D offset0 = Scaled(across, self->corners[0].x) + Scaled(up, self->corners[0].y);
+    CVector3D offset1 = Scaled(across, self->corners[1].x) + Scaled(up, self->corners[1].y);
+    CVector3D offset2 = Scaled(across, self->corners[2].x) + Scaled(up, self->corners[2].y);
+    CVector3D offset3 = Scaled(across, self->corners[3].x) + Scaled(up, self->corners[3].y);
 
+    f32 angle = self->angle.value;
     f32 s = sinf(angle);
     f32 c = cosf(angle);
 
     // The texture's corners (+-0.5, +-0.5), turned by the angle about the pivot, then scaled.
     const CVector2D& pivot = self->uvPivot.value;
     const CVector2D& uvScale = self->uvScale.value;
-    f32 cosHalf = c * 0.5f;
-    f32 sinHalf = s * 0.5f;
-    f32 u0 = (cosHalf - sinHalf - pivot.x) * uvScale.x + 0.5f;
-    f32 sinNegHalf = s * -0.5f;
-    f32 cosNegHalf = c * -0.5f;
-    f32 v0 = (sinNegHalf + cosNegHalf - pivot.y) * uvScale.y + 0.5f;
-    f32 u1 = (cosNegHalf - sinHalf - pivot.x) * uvScale.x + 0.5f;
-    f32 v1 = (sinHalf + cosNegHalf - pivot.y) * uvScale.y + 0.5f;
-    f32 u2 = (cosHalf - sinNegHalf - pivot.x) * uvScale.x + 0.5f;
-    f32 v2 = (sinNegHalf + cosHalf - pivot.y) * uvScale.y + 0.5f;
-    f32 u3 = (cosNegHalf - sinNegHalf - pivot.x) * uvScale.x + 0.5f;
-    f32 v3 = (sinHalf + cosHalf - pivot.y) * uvScale.y + 0.5f;
+    f32 u0 = (c * 0.5f - s * 0.5f - pivot.x) * uvScale.x + 0.5f;
+    f32 v0 = (s * -0.5f + c * -0.5f - pivot.y) * uvScale.y + 0.5f;
+    f32 u1 = (c * -0.5f - s * 0.5f - pivot.x) * uvScale.x + 0.5f;
+    f32 v1 = (s * 0.5f + c * -0.5f - pivot.y) * uvScale.y + 0.5f;
+    f32 u2 = (c * 0.5f - s * -0.5f - pivot.x) * uvScale.x + 0.5f;
+    f32 v2 = (s * -0.5f + c * 0.5f - pivot.y) * uvScale.y + 0.5f;
+    f32 u3 = (c * -0.5f - s * -0.5f - pivot.x) * uvScale.x + 0.5f;
+    f32 v3 = (s * 0.5f + c * 0.5f - pivot.y) * uvScale.y + 0.5f;
 
     for (u32 i = 0, left = self->count; left != 0; left--, i++) {
         const u32* indices = self->indices;

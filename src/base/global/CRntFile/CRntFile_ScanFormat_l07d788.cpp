@@ -1,3 +1,4 @@
+// build-flags: debug-info
 // base::global::CRntFile, translation unit 56: the formatted read from the file's position (no
 // seek to the start, unlike CRntFile_ReadFormat). Each format character reads one value into the pointer
 // the next argument gives.
@@ -20,29 +21,32 @@ inline u64 UnkElementCount(u64 left, u64 size) {
 #endif
 }
 
+inline void UnkSwapBytes(u8& a, u8& b) {
+    u8 t = a;
+    a = b;
+    b = t;
+}
+
 // Swaps the bytes of each of `count` elements of `size` bytes (2, 4 or 8; others are left).
 inline void UnkSwapElements(u8* p, u64 size, u64 count) {
     if (size == 2) {
-        for (; count != 0; --count, p += 2) {
-            u8 t = p[0];
-            p[0] = p[1];
-            p[1] = t;
+        while (count--) {
+            UnkSwapBytes(p[0], p[1]);
+            p += 2;
         }
     } else if (size == 8) {
-        for (; count != 0; --count, p += 8) {
-            for (int j = 0; j < 4; ++j) {
-                u8 t = p[j];
-                p[j] = p[7 - j];
-                p[7 - j] = t;
-            }
+        while (count--) {
+            UnkSwapBytes(p[0], p[7]);
+            UnkSwapBytes(p[1], p[6]);
+            UnkSwapBytes(p[2], p[5]);
+            UnkSwapBytes(p[3], p[4]);
+            p += 8;
         }
     } else if (size == 4) {
-        for (; count != 0; --count, p += 4) {
-            for (int j = 0; j < 2; ++j) {
-                u8 t = p[j];
-                p[j] = p[3 - j];
-                p[3 - j] = t;
-            }
+        while (count--) {
+            UnkSwapBytes(p[0], p[3]);
+            UnkSwapBytes(p[1], p[2]);
+            p += 4;
         }
     }
 }
@@ -52,7 +56,7 @@ inline void UnkSwapElements(u8* p, u64 size, u64 count) {
 inline u64 Take(CRntFile* file, void* dest, u64 size, u64 bytes) {
     memcpy(dest, file->data + file->position, bytes);
     u64 count = UnkElementCount(bytes, size);
-    if (count != 0 && file->swap)
+    if (file->swap)
         UnkSwapElements(static_cast<u8*>(dest), size, count);
     file->position += bytes;
     return bytes;

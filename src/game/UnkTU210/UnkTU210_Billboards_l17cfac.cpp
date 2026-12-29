@@ -1,3 +1,4 @@
+// build-flags: debug-info
 // A unit with no known name (unit 210): writes one quad per live particle of an emitter into the frame's
 // vertex buffer, for emitters with a per-particle size, colour, alpha and texture pivot, with one rotation,
 // angle and texture scale.
@@ -14,7 +15,6 @@
 using base::math::CVector2D;
 using base::math::CVector3D;
 
-// NON_MATCHING(minor): the same instructions in another order or with other registers; proved equivalent by tools/equiv_test.py.
 void fn_710017cfac(UnkParticleEmitter* self, const base::math::Vector3& direction) {
     UnkParticleQuad* quads = static_cast<UnkParticleQuad*>(g_unk_716e34c3d0);
     CVector3D side;
@@ -34,16 +34,10 @@ void fn_710017cfac(UnkParticleEmitter* self, const base::math::Vector3& directio
         dir.z = inv * dir.z;
     }
     fn_710016fa84((UnkOwner_710016fa84*)self, (const CVector3D*)&dir, &self->rotation.value, &side, &fwd);
-
     f32 angle = self->angle.value;
     f32 scaleX = self->scale.x;
     f32 scaleY = self->scale.y;
     s32 flags = self->sizeFlags;
-    f32 s = sinf(angle);
-    f32 c = cosf(angle);
-    if (self->count == 0)
-        return;
-
     // The quad's size factors: the two sizes added, multiplied, or both, as the flags say, then scaled.
     f32 add = flags & 2;
     f32 mul = flags & 1;
@@ -51,19 +45,17 @@ void fn_710017cfac(UnkParticleEmitter* self, const base::math::Vector3& directio
     f32 addY = scaleY * add;
     f32 mulX = scaleX * mul;
     f32 mulY = scaleY * mul;
+    f32 s = sinf(angle);
+    f32 c = cosf(angle);
     // The texture's corners (+-0.5, +-0.5), turned by the angle (the pivot comes off per particle).
-    f32 cosHalf = c * 0.5f;
-    f32 sinHalf = s * 0.5f;
-    f32 u0 = cosHalf - sinHalf;
-    f32 sinNegHalf = s * -0.5f;
-    f32 cosNegHalf = c * -0.5f;
-    f32 v0 = sinNegHalf + cosNegHalf;
-    f32 u1 = cosNegHalf - sinHalf;
-    f32 v1 = sinHalf + cosNegHalf;
-    f32 u2 = cosHalf - sinNegHalf;
-    f32 v2 = sinNegHalf + cosHalf;
-    f32 u3 = cosNegHalf - sinNegHalf;
-    f32 v3 = sinHalf + cosHalf;
+    f32 u0 = c * 0.5f - s * 0.5f;
+    f32 v0 = s * -0.5f + c * -0.5f;
+    f32 u1 = c * -0.5f - s * 0.5f;
+    f32 v1 = s * 0.5f + c * -0.5f;
+    f32 u2 = c * 0.5f - s * -0.5f;
+    f32 v2 = s * -0.5f + c * 0.5f;
+    f32 u3 = c * -0.5f - s * -0.5f;
+    f32 v3 = s * 0.5f + c * 0.5f;
 
     for (u32 i = 0, left = self->count; left != 0; left--, i++) {
         const u32* indices = self->indices;
@@ -76,21 +68,16 @@ void fn_710017cfac(UnkParticleEmitter* self, const base::math::Vector3& directio
         f32 sumX = a.x + b.x;
         f32 sumY = a.y + b.y;
         f32 sumPartX = addX * sumX;
-        f32 sumPartY = addY * sumY;
-        f32 productPartX = mulX * (a.x * b.x);
-        f32 productPartY = mulY * (a.y * b.y);
+        f32 productX = a.x * b.x;
+        f32 productPartX = mulX * productX;
         f32 width = sumPartX + productPartX;
-        f32 height = sumPartY + productPartY;
-        f32 acrossX = fwd.x * width;
-        f32 acrossY = width * fwd.y;
-        f32 acrossZ = width * fwd.z;
-        f32 upX = height * side.x;
-        f32 upY = height * side.y;
-        f32 upZ = height * side.z;
+        f32 height = addY * sumY + mulY * (a.y * b.y);
+        CVector3D across = fwd * width;
+        CVector3D up = side * height;
         for (u32 k = 0; k < 4; ++k) {
-            q.v[k].x = p.x + acrossX * self->corners[k].x + upX * self->corners[k].y;
-            q.v[k].y = p.y + acrossY * self->corners[k].x + upY * self->corners[k].y;
-            q.v[k].z = p.z + acrossZ * self->corners[k].x + upZ * self->corners[k].y;
+            q.v[k].x = p.x + across.x * self->corners[k].x + up.x * self->corners[k].y;
+            q.v[k].y = p.y + across.y * self->corners[k].x + up.y * self->corners[k].y;
+            q.v[k].z = p.z + across.z * self->corners[k].x + up.z * self->corners[k].y;
         }
 
         const UnkParticleColor& color = self->color.Get(indices[i]);

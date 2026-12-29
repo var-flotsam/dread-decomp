@@ -1,3 +1,4 @@
+// build-flags: debug-info
 // Unit 2573: the update of a shot (the shot manager calls it for every live one). A shot that has left its
 // area, or is far from its owner and off the screen, dies unless its owner still aims along it; otherwise it
 // turns towards its target or the player's locked one, moves (the first moments eased out from the muzzle) and
@@ -126,6 +127,10 @@ static const f32 kFar_lecca00 = 1400.0f;
 static const f32 kFarthest_lecca00 = 2500.0f;
 static const f32 kTail_lecca00 = 200.0f;
 
+static inline Vector3 Times_lecca00(const Vector3& v, f32 s) {
+    return Vector3(v.x * s, v.y * s, v.z * s);
+}
+
 inline Vector3 Scaled_lecca00(f32 s, const Vector3& v) {
     return Vector3(s * v.x, s * v.y, s * v.z);
 }
@@ -156,21 +161,6 @@ inline bool IsInside_lecca00(const UnkShot_lecca00* self) {
         return true;
     bounds = self->Bounds();
     return bounds && ContainsPoint_lecca00(bounds, OnPlane_lecca00(self->position) - self->direction * kTail_lecca00);
-}
-
-// Whether the shot already hit its target.
-inline bool HasHit_lecca00(const UnkShot_lecca00* self) {
-    if (self->hit_count == 0)
-        return false;
-    bool found = false;
-    const UnkShotActor_lecca00* actor;
-    const UnkShotHit_lecca00* hit = self->hits;
-    do {
-        actor = hit->Actor();
-        found |= actor == self->Target();
-        ++hit;
-    } while (actor != self->Target() && hit != self->hits + self->hit_count);
-    return found;
 }
 
 inline f32 Clamp01_lecca00(f32 v) {
@@ -208,16 +198,29 @@ void fn_7100ecca00(UnkShot* shot, f32 dt) {
     const UnkShotActor_lecca00* target = self->Target();
     const UnkShotLife_lecca00* life = target ? target->life : nullptr;
     const UnkShotActor_lecca00* owner = self->Owner();
-    if (life && owner && life->state != 2 && !HasHit_lecca00(self)) {
-        void* aim = owner->aim;
-        const Vector3 point = CAimComponent_GetActorTargetPosition(static_cast<UnkAim_b49*>(aim),
-                                                                   reinterpret_cast<UnkAimActor_b49*>(self->Target()));
-        const f32 time = fn_7100351fe0(aim, self->speed, reinterpret_cast<const CVector3D*>(&self->position),
-                                        reinterpret_cast<const CVector3D*>(&point));
-        const Vector3 motion = fn_71003519c0(static_cast<UnkMotionSelf_l3519c0*>(aim),
-                                             reinterpret_cast<UnkMotionOwner_l3519c0*>(self->Target()), time);
-        const Vector3 direction = Normalized(point + motion - self->position);
-        self->velocity = Scaled_lecca00(self->speed, direction);
+    if (life && owner && life->state != 2) {
+        // Not towards a target the shot has already hit.
+        bool is_hit = false;
+        if (self->hit_count != 0) {
+            const UnkShotActor_lecca00* actor;
+            const UnkShotHit_lecca00* hit = self->hits;
+            do {
+                actor = hit->Actor();
+                is_hit |= actor == self->Target();
+                ++hit;
+            } while (actor != self->Target() && hit != self->hits + self->hit_count);
+        }
+        if (!is_hit) {
+            void* aim = owner->aim;
+            const Vector3 point = CAimComponent_GetActorTargetPosition(static_cast<UnkAim_b49*>(aim),
+                                                                       reinterpret_cast<UnkAimActor_b49*>(self->Target()));
+            const f32 time = fn_7100351fe0(aim, self->speed, reinterpret_cast<const CVector3D*>(&self->position),
+                                            reinterpret_cast<const CVector3D*>(&point));
+            const Vector3 motion = fn_71003519c0(static_cast<UnkMotionSelf_l3519c0*>(aim),
+                                                 reinterpret_cast<UnkMotionOwner_l3519c0*>(self->Target()), time);
+            const Vector3 direction = Normalized(point + motion - self->position);
+            self->velocity = Scaled_lecca00(self->speed, direction);
+        }
     }
     if (self->follows_lock) {
         void* lock = fn_7100ed77a0(g_unk_71726af0b0);
@@ -230,9 +233,9 @@ void fn_7100ecca00(UnkShot* shot, f32 dt) {
         }
     }
 
-    const Vector3 step = self->velocity * dt;
+    const Vector3 step = Times_lecca00(self->velocity, dt);
     const Vector3 sum = step + self->position;
-    const Vector3 drift = self->owner_velocity * dt;
+    const Vector3 drift = Times_lecca00(self->owner_velocity, dt);
     Vector3 to;
     to.x = sum.x + drift.x;
     to.y = sum.y + drift.y;
@@ -242,7 +245,8 @@ void fn_7100ecca00(UnkShot* shot, f32 dt) {
         self->muzzle = drift + self->muzzle;
         self->muzzle_progress = Clamp01_lecca00(dt / self->muzzle_time + self->muzzle_progress);
         const f32 left = 1.0f - self->muzzle_progress;
-        to = self->muzzle + Scaled_lecca00(1.0f - left * left, self->muzzle_offset);
+        const Vector3 muzzle = self->muzzle;
+        to = muzzle + Scaled_lecca00(1.0f - left * left, self->muzzle_offset);
     }
     const Vector3 next = to;
     if (fn_7100ecd1a4(reinterpret_cast<UnkLineCheck_l82fab0*>(self), &self->position, &to)) {

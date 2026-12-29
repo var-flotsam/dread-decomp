@@ -58,35 +58,19 @@ bool CRntFile_Allocate(CRntFile* file, s64 size) {
     return block != nullptr;
 }
 
-// NON_MATCHING(minor): one add has its operands swapped (the position and the block's end are
-// summed in the other order); the same instructions otherwise. The barrier keeps a second product
-// of count * size, as the original has, rather than one hoisted above the branch.
 void CRntFile_Reserve(CRntFile* file, s64 size, s64 count) {
-    u8* block = file->data;
-    s64 bytes;
-    if (!block) {
-        bytes = count * size;
-        block = static_cast<u8*>(AllocateBlock(file, bytes));
-        file->data = block;
-        if (block) {
-            file->size = bytes;
-            file->position = 0;
-        }
-    } else {
-        // count * size is computed in this branch, not hoisted above the test
-        asm("" : "+r"(count));
-        bytes = count * size;
+    if (!file->data)
+        CRntFile_Allocate(file, count * size);
+    s64 bytes = count * size;
+    if ((u64)file->data + file->position + bytes > (u64)file->data + file->size) {
+        s64 grown = file->size + bytes;
+        u8* bigger = static_cast<u8*>(AllocateBlock(file, grown));
+        memcpy(bigger, file->data, file->size);
+        if (file->allocator)
+            file->allocator->Free(file->data);
+        file->data = bigger;
+        file->size = grown;
     }
-    u64 pos = file->position;
-    if ((u64)(block + bytes) + pos <= file->size + (u64)block)
-        return;
-    s64 grown = file->size + bytes;
-    u8* bigger = static_cast<u8*>(AllocateBlock(file, grown));
-    memcpy(bigger, file->data, file->size);
-    if (file->allocator)
-        file->allocator->Free(file->data);
-    file->data = bigger;
-    file->size = grown;
 }
 
 u64 CRntFile_Write(CRntFile* file, const void* data, u64 size) {
@@ -106,56 +90,53 @@ static inline u64 ElementCount(u64 left, u64 size) {
 #endif
 }
 
-// Reverses the bytes of each of `count` elements of `size` bytes (2, 4 or 8; others are left).
+static inline void SwapBytes(u8& a, u8& b) {
+    u8 t = a;
+    a = b;
+    b = t;
+}
+
+// Swaps the bytes of each of `count` elements of `size` bytes (2, 4 or 8; others are left).
 static inline void SwapElements(u8* p, u64 size, u64 count) {
     if (size == 2) {
-        for (; count != 0; --count, p += 2) {
-            u8 t = p[0];
-            p[0] = p[1];
-            p[1] = t;
+        while (count--) {
+            SwapBytes(p[0], p[1]);
+            p += 2;
         }
     } else if (size == 8) {
-        for (; count != 0; --count, p += 8) {
-            for (int j = 0; j < 4; ++j) {
-                u8 t = p[j];
-                p[j] = p[7 - j];
-                p[7 - j] = t;
-            }
+        while (count--) {
+            SwapBytes(p[0], p[7]);
+            SwapBytes(p[1], p[6]);
+            SwapBytes(p[2], p[5]);
+            SwapBytes(p[3], p[4]);
+            p += 8;
         }
     } else if (size == 4) {
-        for (; count != 0; --count, p += 4) {
-            for (int j = 0; j < 2; ++j) {
-                u8 t = p[j];
-                p[j] = p[3 - j];
-                p[3 - j] = t;
-            }
+        while (count--) {
+            SwapBytes(p[0], p[3]);
+            SwapBytes(p[1], p[2]);
+            p += 4;
         }
     }
 }
 
-// NON_MATCHING(minor): the same reads and swaps, but Clang lays the blocks out differently (the
-// early return and the exit are shared, and the byte-swap loops come out a little differently);
-// the behaviour is the same.
+// Copies `count` elements to `dest`, swapping their bytes when the file asks for it, and moves the position on.
+static inline u64 Take(CRntFile* file, void* dest, u64 size, u64 count, u64 bytes) {
+    memcpy(dest, file->data + file->position, bytes);
+    if (file->swap)
+        SwapElements(static_cast<u8*>(dest), size, count);
+    file->position += bytes;
+    return bytes;
+}
+
 u64 CRntFile_Read(CRntFile* file, void* dest, u64 size, u64 count) {
-    u8* data = file->data;
-    if (data) {
-        u64 position = file->position;
-        u64 end = file->size;
-        u64 left = end - position;
-        if (end > position) {
-            u64 bytes = count * size;
-            if (bytes + (u64)data + position > (u64)data + end) {
-                memcpy(dest, data + position, left);
-                if (file->swap)
-                    SwapElements(static_cast<u8*>(dest), size, ElementCount(left, size));
-                file->position += left;
-                return left;
+    if (file->data) {
+        if (file->position < file->size) {
+            u64 bytes = size * count;
+            if (file->position + bytes + (u64)file->data > (u64)(file->data + file->size)) {
+                return Take(file, dest, size, ElementCount(file->size - file->position, size), file->size - file->position);
             }
-            memcpy(dest, data + position, bytes);
-            if (file->swap)
-                SwapElements(static_cast<u8*>(dest), size, count);
-            file->position += bytes;
-            return bytes;
+            return Take(file, dest, size, count, bytes);
         }
     }
     return 0;
