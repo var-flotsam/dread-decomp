@@ -39,32 +39,23 @@ struct UnkSteamJetIdList_l899154 {
     UnkOwnedStrIdTable table;
 };
 
-// The counted link a listener holds; the object it is registered with is at +0x10.
-struct UnkSteamJetLink_l899154 {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void Release();  // 0x10
-    u32 ref_count;
-    void* owner;
-};
-
 // A listener that unregisters from its link's owner (fn_710117b3f0) on destruction.
 struct UnkSteamJetWeakListener_l899154 {
     void** vtable;
     u8 pad_0x8[0x10];
-    UnkSteamJetLink_l899154* link;
+    WeakHandle* link;
 
     ~UnkSteamJetWeakListener_l899154() {
         vtable = &g_unk_7101a22d48[2];
-        if (UnkSteamJetLink_l899154* l = link) {
+        if (WeakHandle* l = link) {
             bool held = true;
-            if (void* owner = l->owner) {
-                fn_710117b3f0(static_cast<UnkWeakTarget*>(owner), this);
+            if (UnkWeakTarget* owner = l->target) {
+                fn_710117b3f0(owner, this);
                 l = link;
                 held = l != nullptr;
             }
             if (held && --l->ref_count == 0)
-                l->Release();
+                l->vf_0x10();
         }
     }
 };
@@ -73,19 +64,19 @@ struct UnkSteamJetWeakListener_l899154 {
 struct UnkSteamJetListener_l899154 {
     void** vtable;
     u8 pad_0x8[0x10];
-    UnkSteamJetLink_l899154* link;
+    WeakHandle* link;
 
     ~UnkSteamJetListener_l899154() {
         vtable = &g_unk_7101a77000[2];
-        if (UnkSteamJetLink_l899154* l = link) {
+        if (WeakHandle* l = link) {
             bool held = true;
-            if (void* owner = l->owner) {
+            if (UnkWeakTarget* owner = l->target) {
                 fn_7100a2d4d0(owner, this);
                 l = link;
                 held = l != nullptr;
             }
             if (held && --l->ref_count == 0)
-                l->Release();
+                l->vf_0x10();
         }
     }
 };

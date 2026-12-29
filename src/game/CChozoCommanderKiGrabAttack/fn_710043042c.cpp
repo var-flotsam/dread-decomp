@@ -2,15 +2,11 @@
 // machine (+0x88), each once by id, binds their callbacks to the attack, then requests state 1 unless
 // the machine is busy.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "base/StateMachine.h"
 #include "base/UnkCountedArray.h"
 #include "types.h"
 
 struct UnkKiGrabMachine_l43042c;
-
-struct UnkKiGrabDelegate_l43042c {
-    void* object;
-    void (*function)();
-};
 
 struct UnkKiGrabState_l43042c {
     virtual void vf_0x0();
@@ -20,9 +16,9 @@ struct UnkKiGrabState_l43042c {
     UnkKiGrabMachine_l43042c* machine;
     s32 id;
     u8 pad_0x14[0x1c];
-    UnkKiGrabDelegate_l43042c field_0x30;
-    UnkKiGrabDelegate_l43042c field_0x40;
-    UnkKiGrabDelegate_l43042c field_0x50;
+    base::StateCallback field_0x30;
+    base::StateCallback field_0x40;
+    base::StateCallback field_0x50;
     u8 pad_0x60[0x10];
 };
 

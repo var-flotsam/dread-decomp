@@ -173,33 +173,25 @@ static inline void DestroyHolder_ov110(UnkMushroomHolder_ov110* self) {
     fn_71000a1c60(&self->value);
 }
 
-struct UnkMushroomLink_ov110 {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void Release();  // 0x10
-    u32 ref_count;           // 0x8
-    void* owner;             // 0x10
-};
-
 struct UnkMushroomListener_ov110 {
     void** vtable;
     u8 pad_0x8[0x10];
-    UnkMushroomLink_ov110* link;  // 0x18
+    WeakHandle* link;  // 0x18
 };
 
 static inline void DestroyListener_ov110(UnkMushroomListener_ov110* self) {
     self->vtable = &g_unk_7101a22d48[2];
-    UnkMushroomLink_ov110* link = self->link;
+    WeakHandle* link = self->link;
     if (!link)
         return;
-    if (void* owner = link->owner) {
-        fn_710117b3f0(static_cast<UnkWeakTarget*>(owner), self);
+    if (UnkWeakTarget* target = link->target) {
+        fn_710117b3f0(target, self);
         link = self->link;
         if (!link)
             return;
     }
     if (--link->ref_count == 0)
-        link->Release();
+        link->vf_0x10();
 }
 
 struct UnkMushroomMachine_ov110 {

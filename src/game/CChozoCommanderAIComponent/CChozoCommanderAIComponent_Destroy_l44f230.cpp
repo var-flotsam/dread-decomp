@@ -46,32 +46,23 @@ struct base::UnkCallbackTraits<UnkChozoCallbacksB_l44f230> {
 };
 using UnkChozoCallbackListB_l44f230 = base::UnkCallbackListShort<UnkChozoCallbacksB_l44f230>;
 
-// The counted link a listener holds; the object it is registered with is at +0x10.
-struct UnkChozoLink_l44f230 {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void Release();  // 0x10
-    u32 ref_count;
-    void* owner;
-};
-
-// A listener that unregisters from its link's owner (fn_710117b3f0) on destruction.
+// A listener that unregisters from its link's target (fn_710117b3f0) on destruction.
 struct UnkChozoListener_l44f230 {
     void** vtable;
     u8 pad_0x8[0x10];
-    UnkChozoLink_l44f230* link;
+    WeakHandle* link;
 
     ~UnkChozoListener_l44f230() {
         vtable = &g_unk_7101a22d48[2];
-        if (UnkChozoLink_l44f230* l = link) {
+        if (WeakHandle* l = link) {
             bool held = true;
-            if (void* owner = l->owner) {
-                fn_710117b3f0(static_cast<UnkWeakTarget*>(owner), this);
+            if (UnkWeakTarget* target = l->target) {
+                fn_710117b3f0(target, this);
                 l = link;
                 held = l != nullptr;
             }
             if (held && --l->ref_count == 0)
-                l->Release();
+                l->vf_0x10();
         }
     }
 };
@@ -90,24 +81,24 @@ struct UnkChozoTriCombo_l44f230 : UnkChozoPartBase_l44f230 {
 
 struct UnkChozoRefPartA_l44f230 : UnkChozoPartBase_l44f230 {
     u8 pad_0x8[0x50];
-    UnkChozoLink_l44f230* ref;  // 0x58
+    WeakHandle* ref;  // 0x58
     u8 pad_0x60[8];
     ~UnkChozoRefPartA_l44f230() {
         vtable = g_unk_7101a36078 + 2;
-        UnkChozoLink_l44f230* held = ref;
+        WeakHandle* held = ref;
         if (held && --held->ref_count == 0)
-            held->Release();
+            held->vf_0x10();
     }
 };
 
 struct UnkChozoRefPartF_l44f230 : UnkChozoPartBase_l44f230 {
     u8 pad_0x8[0x50];
-    UnkChozoLink_l44f230* ref;  // 0x58
+    WeakHandle* ref;  // 0x58
     ~UnkChozoRefPartF_l44f230() {
         vtable = g_unk_7101a355b0 + 2;
-        UnkChozoLink_l44f230* held = ref;
+        WeakHandle* held = ref;
         if (held && --held->ref_count == 0)
-            held->Release();
+            held->vf_0x10();
     }
 };
 

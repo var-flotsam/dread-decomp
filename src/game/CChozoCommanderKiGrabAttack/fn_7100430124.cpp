@@ -2,6 +2,7 @@
 // attack's constructor, the two listeners, the property list, the timing fields, the seven property
 // entries (numbered 1 to 7) and two zeroed arrays of 2D vectors.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "base/math/CVector.h"
 #include "game/CAbilityGhostAura.h"
 #include "game/CChozoCommanderKiGrabAttack.h"
 #include "types.h"
@@ -52,11 +53,6 @@ struct UnkKiGrabEntry_l430124 {
     }
 };
 
-struct UnkKiGrabVec2_l430124 {
-    f32 x;
-    f32 y;
-};
-
 // The property list; its limit sits at its end.
 struct UnkKiGrabList_l430124 {
     void** vtable;
@@ -92,10 +88,10 @@ struct UnkKiGrab_l430124 {
     UnkKiGrabEntry_l430124 entries[7];  // 0x150
     u16 field_0x460;
     u8 pad_0x462[2];
-    UnkKiGrabVec2_l430124 points[12];  // 0x464
+    base::math::CVector2D points[12];  // 0x464
     u32 point_count;                   // 0x4c4
     f32 scale;                         // 0x4c8
-    UnkKiGrabVec2_l430124 extra[3];    // 0x4cc
+    base::math::CVector2D extra[3];    // 0x4cc
     u32 extra_count;                   // 0x4e4
 };
 static_assert(__builtin_offsetof(UnkKiGrab_l430124, field_0x130) == 0x130, "layout");
@@ -118,7 +114,7 @@ void fn_7100430124(UnkKiGrab_l430124* self) {
     for (int i = 0; i < 7; i++)
         self->entries[i].Init(i + 1);
     self->field_0x460 = 0;
-    const UnkKiGrabVec2_l430124 zero = {0.0f, 0.0f};
+    const base::math::CVector2D zero = {0.0f, 0.0f};
     for (int i = 0; i < 12; i++)
         self->points[i] = zero;
     self->point_count = 0;

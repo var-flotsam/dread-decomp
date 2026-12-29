@@ -2,6 +2,7 @@
 // navigation (+0x298) is sent to a point at the actor's own x and z, raised to the higher of the target's height
 // and the AI component's ceiling.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "base/math/CVector.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "base/reflection/UnkReflValue.h"
@@ -24,14 +25,9 @@ struct UnkAirChargeAttack_A2_b75;
 extern void* g_unk_7101a25b60[];
 char* fn_71004263c0(char* p0);
 
-struct UnkRisePlane {
-    f32 x;
-    f32 y;
-};
-
 // A direction copied as its plane part, then its depth.
 struct UnkRiseVec {
-    UnkRisePlane plane;
+    base::math::CVector2D plane;
     f32 z;
 
     UnkRiseVec& operator=(const UnkRiseVec& other) {

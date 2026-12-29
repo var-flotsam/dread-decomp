@@ -14,6 +14,7 @@
 #include "game/UnkActor.h"
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkCommanderAI_l42c1f0.h"
+#include "game/UnkCoreXLink_A2_b73.h"
 #include "game/UnkTUProperty.h"
 #include "game_s2/UnkChozoCommanderAttack.h"
 #include "game_s2/WeakHandle.h"
@@ -30,19 +31,13 @@ struct UnkAirChargeAttack_A2_b75;
 void fn_7100425268(UnkAirChargeAttack_A2_b75* self);
 void fn_71004263c4();
 
-struct UnkAirChargeLink_A2_b75 {
-    u8 pad_0x0[0x8];
-    void* context;
-    void (*callback)();
-};
-
 struct UnkAirChargeAttack_A2_b75 {
     u8 pad_0x0[0x8];
     UnkActor* owner;
     u8 pad_0x10[0x48];
     s32 mode;  // 0x58
     u8 pad_0x5c[0xc];
-    UnkAirChargeLink_A2_b75 link;  // 0x68
+    UnkCoreXLink_A2_b73 link;  // 0x68
     UnkWeakRef handle;         // 0x80
 };
 
@@ -82,7 +77,7 @@ void fn_7100425b98(UnkAirChargeAttack_A2_b75* self, f32 dt) {
             return;
     }
     UnkSpitSend(anim, 0x407fa97ab1c276fb, 0xf4061ff25a2163d6);
-    UnkAirChargeLink_A2_b75* link = &self->link;
+    UnkCoreXLink_A2_b73* link = &self->link;
     link->context = self;
     link->callback = fn_71004263c4;
     UnkWeakTarget* track = static_cast<UnkWeakTarget*>(self->owner->field_0x220);

@@ -4,6 +4,7 @@
 #include "base/core/CAsset.h"
 #include "base/global/CRntDictionary.h"
 #include "base/global/CStrId.h"
+#include "game/UnkLightResRef.h"
 #include "game/UnkTU116.h"
 #include "types.h"
 
@@ -14,30 +15,15 @@ struct UnkSceneNode_lab9458 {
     void Refresh() { reinterpret_cast<void (*)(UnkSceneNode_lab9458*)>(vtable[0x90 / 8])(this); }
 };
 
-struct UnkResRef_lab9458 {
-    base::core::CAsset* ptr;
-
-    void Set(base::core::CAsset* p) {
-        if (ptr != p) {
-            if (p)
-                ++p->ref_count;
-            base::core::CAsset* old = ptr;
-            if (old && --old->ref_count == 0)
-                fn_710001737c(old);
-            ptr = p;
-        }
-    }
-};
-
 struct UnkSceneObject_lab9458 {
     void* vtable;
     u8 field_0x8;  // the map key is its address
     u8 pad_0x9[7];
-    UnkResRef_lab9458 resource;  // 0x10
+    UnkLightResRef resource;  // 0x10
     u8 pad_0x18[0x10];
     UnkSceneNode_lab9458 node;  // 0x28
     u8 pad_0x30[0x70];
-    UnkResRef_lab9458 resource2;  // 0xa0
+    UnkLightResRef resource2;  // 0xa0
     u8 pad_0xa8[0x1f8];
 };
 static_assert(sizeof(UnkSceneObject_lab9458) == 0x2a0, "layout");

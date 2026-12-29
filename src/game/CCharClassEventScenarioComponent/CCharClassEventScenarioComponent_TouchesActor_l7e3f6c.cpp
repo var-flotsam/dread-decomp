@@ -5,11 +5,13 @@
 #include "base/UnkAtExit.h"
 #include "base/global/CStrId.h"
 #include "base/math/Matrix44.h"
-#include "game/CAbilityGhostAura.h"
 #include "game/UnkActor.h"
 #include "game/UnkCollisionRecord.h"
 #include "game/UnkGameManagerIdTable.h"
 #include "game/UnkManager_71726af468.h"
+#include "game/UnkScenarioBox_l7e3db8.h"
+#include "game/UnkScenarioContact_l7e3db8.h"
+#include "game/UnkScenarioShape_l7e3db8.h"
 #include "game/UnkTU2509.h"
 #include "game/UnkTU365.h"
 #include "game/logic/collision/CCollider.h"
@@ -18,51 +20,7 @@
 
 using base::global::CStrId;
 
-// The contact a shape test reports (vtable g_unk_7101a22c60).
-struct UnkScenarioContact_l7e3f6c {
-    void** vtable;
-    s32 field_0x8;
-    f32 point[3];  // 0xc
-    u32 field_0x18;
-    u32 field_0x1c;
-    u32 field_0x20;
-    u32 field_0x24;
-    u32 field_0x28;
-    u32 field_0x2c;
-    u32 field_0x30;
-    u32 field_0x34;
-
-    UnkScenarioContact_l7e3f6c()
-        : vtable(g_unk_7101a22c60 + 2), field_0x8(-1), point{}, field_0x18(0), field_0x1c(0), field_0x20(0),
-          field_0x24(0), field_0x28(0), field_0x2c(0), field_0x30(0), field_0x34(0) {}
-};
-
-struct UnkScenarioBox_l7e3f6c {
-    f32 min_x;
-    f32 min_y;
-    f32 max_x;
-    f32 max_y;
-};
-
-// A shape with its bounding box, brought up to date (vf_0x98) when it is stale.
-struct UnkScenarioShape_l7e3f6c {
-    void** vtable;
-    u8 pad_0x8[0x38];
-    UnkScenarioBox_l7e3f6c box;  // 0x40
-    u8 pad_0x50[0x10];
-    bool stale;  // 0x60
-    u8 pad_0x61[0xf7];
-    void* owner;  // 0x158
-
-    const UnkScenarioBox_l7e3f6c& Bounds() {
-        if (stale)
-            reinterpret_cast<void (*)(UnkScenarioShape_l7e3f6c*)>(vtable[0x98 / 8])(this);
-        return box;
-    }
-};
-static_assert(__builtin_offsetof(UnkScenarioShape_l7e3f6c, owner) == 0x158, "layout");
-
-static inline bool Overlaps(const UnkScenarioBox_l7e3f6c& a, const UnkScenarioBox_l7e3f6c& b) {
+static inline bool Overlaps(const UnkScenarioBox_l7e3db8& a, const UnkScenarioBox_l7e3db8& b) {
     return b.max_x >= a.min_x && ((b.min_y <= a.max_y) & (b.max_y >= a.min_y) & (b.min_x <= a.max_x));
 }
 
@@ -79,7 +37,8 @@ struct UnkManagerView_l7e3f6c {
 
 struct UnkScenarioComponent_l7e3f6c {
     u8 pad_0x0[0xf8];
-    UnkScenarioShape_l7e3f6c* shape;  // 0xf8
+    // A shape with its bounding box, brought up to date (vf_0x98) when it is stale.
+    UnkScenarioShape_l7e3db8* shape;  // 0xf8
     u8 pad_0x100[0xea];
     bool check_actors;  // 0x1ea
 };
@@ -103,7 +62,7 @@ static inline UnkShapeTester_A5_b68* Tester() {
     return g_unk_71726a47a0;
 }
 
-static inline base::math::Matrix44 Transform(UnkScenarioShape_l7e3f6c* shape) {
+static inline base::math::Matrix44 Transform(UnkScenarioShape_l7e3db8* shape) {
     return fn_7100d36a2c(reinterpret_cast<UnkShape*>(shape));
 }
 
@@ -111,7 +70,7 @@ static inline base::math::Matrix44 Transform(UnkScenarioShape_l7e3f6c* shape) {
 static inline UnkColliderResult TestShapes(UnkShapeTester_A5_b68* tester, void* owner,
                                            const base::math::Matrix44& transform, void* other,
                                            const base::math::Matrix44& other_transform,
-                                           UnkScenarioContact_l7e3f6c* contact) {
+                                           UnkScenarioContact_l7e3db8* contact) {
     return fn_7100d51368(tester, owner, const_cast<base::math::Matrix44*>(&transform), other, other_transform,
                          reinterpret_cast<UnkShapeFilter_ovb0107*>(contact), 0);
 }
@@ -130,14 +89,15 @@ bool fn_71007e3f6c(UnkScenarioComponent_l7e3f6c* self) {
         UnkActor* actor = node->actor;
         if (!HasCollision(*actor))
             continue;
-        UnkScenarioShape_l7e3f6c* other =
-            reinterpret_cast<UnkScenarioShape_l7e3f6c*>(fn_7100864194(actor->field_0x2a0, &GameManagerIdTable().field_0xa88));
+        UnkScenarioShape_l7e3db8* other = reinterpret_cast<UnkScenarioShape_l7e3db8*>(
+            fn_7100864194(actor->field_0x2a0, &GameManagerIdTable().field_0xa88));
         if (!other)
             continue;
-        UnkScenarioBox_l7e3f6c a = self->shape->Bounds();
+        UnkScenarioBox_l7e3db8 a = self->shape->Bounds();
         if (!Overlaps(a, other->Bounds()))
             continue;
-        UnkScenarioContact_l7e3f6c contact;
+        // The contact the shape test reports (vtable g_unk_7101a22c60).
+        UnkScenarioContact_l7e3db8 contact;
         UnkShapeTester_A5_b68* tester = Tester();
         UnkColliderResult result =
             TestShapes(tester, self->shape->owner, Transform(self->shape), other->owner, Transform(other), &contact);
