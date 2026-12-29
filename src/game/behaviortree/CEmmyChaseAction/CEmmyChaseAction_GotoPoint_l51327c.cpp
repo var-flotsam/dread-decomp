@@ -24,12 +24,6 @@ struct UnkEmmyAIVtable_l51327c {
     bool (*vf_0x278)(UnkEmmyAI_l51327c* self, bool* out);
 };
 
-struct UnkPoint_l51327c {
-    f32 x;
-    f32 y;
-    f32 z;
-};
-
 struct UnkAttackFlags_l51327c {
     bool field_0x0;
     bool field_0x1;
@@ -40,7 +34,7 @@ struct UnkEmmyAI_l51327c {
     u8 pad_0x8[0x14b5a - 0x8];
     UnkAttackFlags_l51327c flags;  // 0x14b5a
     u8 pad_0x14b5c[0x14ba8 - 0x14b5c];
-    UnkPoint_l51327c point;  // 0x14ba8
+    base::math::CVector3D point;  // 0x14ba8
 };
 
 struct UnkOwner_l51327c {
@@ -57,7 +51,7 @@ struct UnkGotoAction_l51327c {
 // A point target (CAIGotoPointNavigationState::SPointTarget's layout).
 struct UnkPointTarget_l51327c {
     void** vtable;
-    UnkPoint_l51327c point;
+    base::math::CVector3D point;
 };
 
 struct UnkGotoParams_l51327c {
@@ -139,7 +133,7 @@ bool fn_710051327c(UnkEmmyChaseAction3_ovb0001* self) {
     if (accepted) {
         const UnkAttackFlags_l51327c& flags = ai->flags;
         UnkNavigation* navigation;
-        const UnkPoint_l51327c* point;
+        const base::math::CVector3D* point;
         if (ai) {
             navigation = fn_71010fccf8(reinterpret_cast<UnkAIComponent*>(ai));
             point = &ai->point;

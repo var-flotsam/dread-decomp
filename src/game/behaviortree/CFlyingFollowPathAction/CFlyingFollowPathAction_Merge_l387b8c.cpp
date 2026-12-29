@@ -3,6 +3,7 @@
 // later group applies only when the source's mode is "any" (4) or this one's.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
+#include "base/math/CVector.h"
 #include "game/UnkTU83.h"
 #include "game/UnkXformNode.h"
 #include "types.h"
@@ -13,12 +14,6 @@ template <class T>
 struct UnkCopiedVector;
 struct UnkThreeWords;
 
-struct UnkThreeFloats_l387b8c {
-    f32 x;
-    f32 y;
-    f32 z;
-};
-
 struct UnkTwoWords_l387b8c {
     u64 first;
     u64 second;
@@ -26,7 +21,7 @@ struct UnkTwoWords_l387b8c {
 
 struct UnkFlyingPathParams_l387b8c {
     void** vtable;
-    UnkThreeFloats_l387b8c field_0x8;
+    base::math::CVector3D field_0x8;
     bool has_0x8;  // 0x14
     u32 field_0x18;
     bool has_0x18;  // 0x1c
@@ -49,7 +44,7 @@ struct UnkFlyingPathParams_l387b8c {
     bool has_0x6c;
     u32 field_0x74;
     bool has_0x74;  // 0x78
-    UnkThreeFloats_l387b8c field_0x7c;
+    base::math::CVector3D field_0x7c;
     bool has_0x7c;  // 0x88
     u32 field_0x8c;
     bool has_0x8c;  // 0x90

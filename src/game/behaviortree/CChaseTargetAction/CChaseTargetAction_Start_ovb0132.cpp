@@ -12,6 +12,7 @@
 #include "game/UnkTU2702.h"
 #include "game/behaviortree/CBehavior.h"
 #include "game/behaviortree/UnkChaseStaticZero_ovb0132.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 struct UnkStruct_0x68;
@@ -64,18 +65,10 @@ static_assert(__builtin_offsetof(UnkChaseMover_ovb0132, source) == 0x1610, "layo
 static_assert(__builtin_offsetof(UnkChaseMover_ovb0132, field_0x14518) == 0x14518, "layout");
 static_assert(__builtin_offsetof(UnkChaseMover_ovb0132, size) == 0x14690, "layout");
 
-struct UnkChaseRef_ovb0132 {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10();
-    s32 ref_count;
-    void* target;  // +0x10
-};
-
 struct UnkChaseRefSlot_ovb0132 {
-    UnkChaseRef_ovb0132* ptr;
+    WeakHandle* ptr;
     void Reset() {
-        if (UnkChaseRef_ovb0132* held = ptr) {
+        if (WeakHandle* held = ptr) {
             if (--held->ref_count == 0)
                 held->vf_0x10();
             ptr = nullptr;

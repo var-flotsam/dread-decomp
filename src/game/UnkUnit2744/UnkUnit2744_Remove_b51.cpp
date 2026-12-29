@@ -3,16 +3,11 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
+#include "base/global/StringPool.h"
 #include "types.h"
 
 using base::global::CStrId;
 using base::global::StringPoolEntry;
-
-struct UnkHashedStr_71011b9bc4 {
-    u8 pad_0x0[0x30];
-    u32 hash_lo;
-    u32 hash_hi;
-};
 
 struct UnkObject_71011b9bc4;
 
@@ -30,8 +25,7 @@ struct UnkMap_71011b9bc4 {
     u32 bucket_count;              // +0x1c
 
     u32 Bucket(StringPoolEntry* key) const {
-        const UnkHashedStr_71011b9bc4* h = reinterpret_cast<const UnkHashedStr_71011b9bc4*>(key);
-        return (h->hash_lo ^ h->hash_hi) % bucket_count;
+        return key->Hash() % bucket_count;
     }
     bool Contains(StringPoolEntry* key) const {
         if (!count)

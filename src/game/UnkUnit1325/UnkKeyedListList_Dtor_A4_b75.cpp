@@ -7,15 +7,11 @@
 #include "base/global/CStrId.h"
 #include "game/CEmmyProtoAIComponent.h"
 #include "game/UnkTU1325.h"
+#include "game/UnkWordNode.h"
 #include "types.h"
 #include "base/UnkVtableList.h"
 
-struct UnkInnerNode_A4_b75 {
-    u64 value;
-    UnkInnerNode_A4_b75* next;
-};
-
-struct UnkInnerList_A4_b75 : base::UnkVtableList<UnkInnerNode_A4_b75> {
+struct UnkInnerList_A4_b75 : base::UnkVtableList<UnkWordNode> {
     void Destroy() {
         vtable = reinterpret_cast<char*>(g_unk_7101a46040) + 0x10;
         Clear();

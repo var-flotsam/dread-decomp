@@ -4,6 +4,7 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/CVector.h"
 #include "game/UnkTU1124.h"
+#include "game/behaviortree/UnkOpt_l5a5b98.h"
 #include "types.h"
 
 using base::math::CVector3D;
@@ -12,26 +13,20 @@ struct UnkVec4_b69a4 {
     f32 x, y, z, w;
 };
 
-template <class T>
-struct UnkOptional_b69a4 {
-    T value;
-    bool has;
-};
-
 struct UnkSettings_b69a4 {
     u8 pad_0x0[8];
-    UnkOptional_b69a4<CVector3D> field_0x8;
-    UnkOptional_b69a4<u32> field_0x18;
-    UnkOptional_b69a4<UnkVec4_b69a4> field_0x20;
+    UnkOpt_l5a5b98<CVector3D> field_0x8;
+    UnkOpt_l5a5b98<u32> field_0x18;
+    UnkOpt_l5a5b98<UnkVec4_b69a4> field_0x20;
 };
 
 struct UnkUnit1124Settings_b69a4 {
     u8 pad_0x0[0x58];
     UnkVec4_b69a4 current;  // 0x58
     u8 pad_0x68[0x10];
-    UnkOptional_b69a4<CVector3D> field_0x78;
-    UnkOptional_b69a4<u32> field_0x88;
-    UnkOptional_b69a4<UnkVec4_b69a4> field_0x90;
+    UnkOpt_l5a5b98<CVector3D> field_0x78;
+    UnkOpt_l5a5b98<u32> field_0x88;
+    UnkOpt_l5a5b98<UnkVec4_b69a4> field_0x90;
     u8 pad_0xa4[4];
     bool changed;  // 0xa8
 };

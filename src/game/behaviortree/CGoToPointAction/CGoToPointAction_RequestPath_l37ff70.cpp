@@ -17,6 +17,7 @@
 #include "game/UnkNavMeshManager.h"
 #include "game/UnkPath442.h"
 #include "game/UnkTU2568.h"
+#include "game/UnkTU356.h"
 #include "game/UnkTU357.h"
 #include "game/behaviortree/CBehavior.h"
 #include "game/behaviortree/CGoToPointAction.h"
@@ -163,11 +164,6 @@ struct UnkGoToNavHits_l37ff70 {
 
     UnkGoToNavHits_l37ff70() { hits.count = 0; }
     ~UnkGoToNavHits_l37ff70() { hits.Clear(); }
-};
-
-struct UnkGoToSegmentEntry_l37ff70 {
-    u16 cell;
-    u8 side;
 };
 
 // A point target (CAIGotoPointNavigationState::SPointTarget's layout).
@@ -401,7 +397,7 @@ void fn_710037ff70(UnkGoToPointAction_l37ff70* self) {
         InitNavQueryFromActor(reinterpret_cast<UnkStruct_7100286798*>(&query),
                               reinterpret_cast<UnkActor_7100286798*>(self->owner));
     } else if (state) {
-        auto* entry = reinterpret_cast<const UnkGoToSegmentEntry_l37ff70*>(GetPathSegmentEntryOrFallback(
+        auto* entry = reinterpret_cast<const UnkNavGoalSide*>(GetPathSegmentEntryOrFallback(
             reinterpret_cast<const UnkPath442*>(AI_l37ff70(self->owner)->path), state->segment));
         UnkGoToNavSlot_l37ff70* slot = static_cast<UnkGoToNavRecords_l37ff70*>(navigation->field_0xb0)->current;
         UnkGoToSource_l37ff70* source = slot ? slot->source : nullptr;

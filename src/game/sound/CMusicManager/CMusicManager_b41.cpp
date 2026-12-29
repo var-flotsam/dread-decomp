@@ -7,6 +7,7 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
+#include "base/global/StringPool.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "base/reflection/UnkReflTypedPtr.h"
 #include "base/reflection/UnkReflValue.h"
@@ -20,16 +21,10 @@ using base::reflection::UnkReflValue;
 
 struct UnkMgr_0xf18;
 
-struct UnkKeyData_b41a3m {
-    u8 unk_0x0[0x30];
-    u32 field_0x30;
-    u32 field_0x34;
-};
-
 // A map node: the key, the value, then the next node at NextOffset.
 template <u32 NextOffset>
 struct UnkMusicNode_b41a3 {
-    UnkKeyData_b41a3m* key;
+    base::global::StringPoolEntry* key;
     u8 value[NextOffset - 8];
     UnkMusicNode_b41a3* next;
 };
@@ -74,8 +69,8 @@ static inline UnkReflValue RemoveMusicEntry_b41a3(char* obj,
     UnkMusicMap_b41a3<NextOffset>* map = reinterpret_cast<UnkMusicMap_b41a3<NextOffset>*>(target + MapOffset);
     bool removed = false;
     if (map->count != 0) {
-        UnkKeyData_b41a3m* key = reinterpret_cast<UnkKeyData_b41a3m*>(id->data);
-        u32 index = (key->field_0x30 ^ key->field_0x34) % map->modulus;
+        base::global::StringPoolEntry* key = id->data;
+        u32 index = key->Hash() % map->modulus;
         UnkMusicNode_b41a3<NextOffset>** bucket = map->buckets + index;
         if (bucket) {
             for (UnkMusicNode_b41a3<NextOffset>* node = *bucket; node; node = node->next) {

@@ -11,16 +11,11 @@
 #include "game/UnkTU2702.h"
 #include "game/behaviortree/CSwitchBetweenAIModesAction.h"
 #include "../../../../src/game_s2/UnkSpitSend.h"
+#include "game/behaviortree/UnkOpt_l5a5b98.h"
 #include "types.h"
 
 struct UnkCommanderAI_l45488c;
 void CChozoCommanderAIComponent_SetDirectionAndAngleParam(UnkCommanderAI_l45488c* self, const base::math::Vector3* dir);
-
-template <class T>
-struct UnkOpt_l44aae8 {
-    T value;
-    bool has;
-};
 
 struct UnkVec3_l44aae8 {
     f32 x, y, z;
@@ -29,10 +24,10 @@ struct UnkVec3_l44aae8 {
 // The block sent to the effect sink (vtable g_unk_7101a24b80, kind 0).
 struct UnkSinkParams_l44aae8 {
     void** vtable;
-    UnkOpt_l44aae8<u32> field_0x8;
-    UnkOpt_l44aae8<f32> field_0x10;
-    UnkOpt_l44aae8<UnkVec3_l44aae8> field_0x18;
-    UnkOpt_l44aae8<UnkVec3_l44aae8> field_0x28;
+    UnkOpt_l5a5b98<u32> field_0x8;
+    UnkOpt_l5a5b98<f32> field_0x10;
+    UnkOpt_l5a5b98<UnkVec3_l44aae8> field_0x18;
+    UnkOpt_l5a5b98<UnkVec3_l44aae8> field_0x28;
     u32 kind;  // 0x38
 
     // An empty block: nothing in it is set.

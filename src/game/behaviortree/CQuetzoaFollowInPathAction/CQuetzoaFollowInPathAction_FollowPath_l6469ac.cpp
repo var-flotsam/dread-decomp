@@ -10,6 +10,7 @@
 #include "game/UnkXformNode.h"
 #include "game/behaviortree/CQuetzoaFollowInPathAction.h"
 #include "game/behaviortree/UnkHeldRef_l5a5b98.h"
+#include "game/behaviortree/UnkOpt_l5a5b98.h"
 #include "game/behaviortree/UnkQuetzoaFollowInPath_l646760.h"
 #include "game_s2/UnkParams.h"
 #include "game_s2/WeakHandle.h"
@@ -17,18 +18,6 @@
 
 using base::math::Vector3;
 using base::reflection::ReflectedObject;
-
-// An optional value: the value, then whether it is set.
-template <class T>
-struct UnkOpt_l6469ac {
-    T value;
-    bool has;
-
-    void Set(const T& v) {
-        value = v;
-        has = true;
-    }
-};
 
 struct UnkOptVec3_l6469ac {
     Vector3 value;
@@ -50,16 +39,16 @@ struct UnkOptVec3_l6469ac {
 struct UnkFollowInPathRequest_l6469ac {
     void** vtable;
     UnkOptVec3_l6469ac direction;  // 0x8
-    UnkOpt_l6469ac<f32> speed;     // 0x18
+    UnkOpt_l5a5b98<f32> speed;     // 0x18
     u64 field_0x20;
     u64 field_0x28;
     bool field_0x30;
     u32 kind;                        // 0x34
     UnkRequestPath path;             // 0x38
-    UnkOpt_l6469ac<u32> field_0x44;
+    UnkOpt_l5a5b98<u32> field_0x44;
     u32 field_0x4c;
     bool has_0x4c;  // 0x50: whether field_0x4c is set
-    UnkOpt_l6469ac<bool> field_0x51;
+    UnkOpt_l5a5b98<bool> field_0x51;
     UnkOptVec3_l6469ac start;  // 0x54
 
     UnkFollowInPathRequest_l6469ac() {

@@ -11,6 +11,7 @@
 #include "game/UnkActor.h"
 #include "game/UnkAssignedSlot.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkSegmentHit_ld5b268.h"
 #include "game/UnkTU2510.h"
 #include "game/UnkTU365.h"
 #include "game/behaviortree/UnkChaseStaticZero_ovb0132.h"
@@ -48,18 +49,6 @@ struct UnkChaseRef_l37b7b4 {
     }
 };
 
-struct UnkChaseVec_l37b7b4 {
-    f32 x, y, z;
-
-    UnkChaseVec_l37b7b4(f32 x_, f32 y_, f32 z_) : x(x_), y(y_), z(z_) {}
-    UnkChaseVec_l37b7b4& operator=(const UnkChaseVec_l37b7b4& o) {
-        x = o.x;
-        y = o.y;
-        z = o.z;
-        return *this;
-    }
-};
-
 // What was hit: the object and a second reference; the first two members of a hit.
 struct UnkChaseHandle_l37b7b4 {
     UnkChaseRef_l37b7b4 object;
@@ -76,9 +65,9 @@ struct UnkChaseHit_l37b7b4 {
     UnkChaseRef_l37b7b4 object;
     UnkChaseRef_l37b7b4 field_0x8;
     s32 id;
-    UnkChaseVec_l37b7b4 point;
-    UnkChaseVec_l37b7b4 field_0x20;
-    UnkChaseVec_l37b7b4 normal;
+    UnkHitVec_ld5b268 point;
+    UnkHitVec_ld5b268 field_0x20;
+    UnkHitVec_ld5b268 normal;
     f32 fraction;  // 0x38
     u32 flags;
     u32 field_0x40;
