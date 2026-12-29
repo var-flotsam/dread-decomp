@@ -33,24 +33,24 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CSensorDoorComponent() override;
-    CCharClassSensorDoorComponent* sensor_door_def;  // 0x40
-    base::math::CVector2D sensor_min;  // 0x48
-    base::math::CVector2D sensor_max;  // 0x50
+    CCharClassSensorDoorComponent* field_0x40;  // 0x40
+    base::math::CVector2D field_0x48;  // 0x48
+    base::math::CVector2D field_0x50;  // 0x50
     base::StateMachine state_machine;  // 0x58
-    std::array<base::CallbackState, 2> states;  // 0x108
-    bool forced_open;  // 0x1e8
-    bool delaying;  // 0x1e9
-    f32 delay_time;  // 0x1ec
+    std::array<base::CallbackState, 2> field_0x108;  // 0x108
+    bool field_0x1e8;  // 0x1e8
+    bool field_0x1e9;  // 0x1e9
+    f32 field_0x1ec;  // 0x1ec
 };
 static_assert(sizeof(CSensorDoorComponent) == 0x1f0, "CSensorDoorComponent size");
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
-static_assert(offsetof(CSensorDoorComponent, sensor_door_def) == 0x40, "CSensorDoorComponent::sensor_door_def");
-static_assert(offsetof(CSensorDoorComponent, sensor_min) == 0x48, "CSensorDoorComponent::sensor_min");
-static_assert(offsetof(CSensorDoorComponent, sensor_max) == 0x50, "CSensorDoorComponent::sensor_max");
+static_assert(offsetof(CSensorDoorComponent, field_0x40) == 0x40, "CSensorDoorComponent::field_0x40");
+static_assert(offsetof(CSensorDoorComponent, field_0x48) == 0x48, "CSensorDoorComponent::field_0x48");
+static_assert(offsetof(CSensorDoorComponent, field_0x50) == 0x50, "CSensorDoorComponent::field_0x50");
 static_assert(offsetof(CSensorDoorComponent, state_machine) == 0x58, "CSensorDoorComponent::state_machine");
-static_assert(offsetof(CSensorDoorComponent, states) == 0x108, "CSensorDoorComponent::states");
-static_assert(offsetof(CSensorDoorComponent, forced_open) == 0x1e8, "CSensorDoorComponent::forced_open");
-static_assert(offsetof(CSensorDoorComponent, delaying) == 0x1e9, "CSensorDoorComponent::delaying");
-static_assert(offsetof(CSensorDoorComponent, delay_time) == 0x1ec, "CSensorDoorComponent::delay_time");
+static_assert(offsetof(CSensorDoorComponent, field_0x108) == 0x108, "CSensorDoorComponent::field_0x108");
+static_assert(offsetof(CSensorDoorComponent, field_0x1e8) == 0x1e8, "CSensorDoorComponent::field_0x1e8");
+static_assert(offsetof(CSensorDoorComponent, field_0x1e9) == 0x1e9, "CSensorDoorComponent::field_0x1e9");
+static_assert(offsetof(CSensorDoorComponent, field_0x1ec) == 0x1ec, "CSensorDoorComponent::field_0x1ec");
 #pragma GCC diagnostic pop

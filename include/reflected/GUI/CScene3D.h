@@ -36,68 +36,68 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CScene3D() override;
-    bool entity_stale = true;  // 0x189
+    bool field_0x189 = true;  // 0x189
     f32 AutorotateVelocity;  // 0x18c
     f32 DefaultCenterToFloorDist;  // 0x190
     bool ApplyScaleToEntities;  // 0x194
-    u32 pending_entity = 3;  // 0x198
+    u32 field_0x198 = 3;  // 0x198
     base::global::CStrId EntityDefCharClass;  // 0x1a0
     // Documented unknown (data/documented_unknowns.csv)
     bool field_0x1a8 = true;  // 0x1a8
     base::global::CRntString InlineDefModelPath;  // 0x1b0
     base::global::CRntString InlineDefAnimPath;  // 0x1e0
-    bool inline_def_set = false;  // 0x210
-    CCharClass* custom_char_class = nullptr;  // 0x218
+    bool field_0x210 = false;  // 0x210
+    CCharClass* field_0x218 = nullptr;  // 0x218
     f32 DistanceInterpSpeed;  // 0x220
-    f32 model_distance;  // 0x224
+    f32 field_0x224;  // 0x224
     f32 CurrentModelDistance;  // 0x228
     f32 MinModelDistance;  // 0x22c
     f32 MaxModelDistance;  // 0x230
     f32 HeightInterpSpeed;  // 0x234
     f32 RotationInterpSpeed;  // 0x238
-    f32 model_rotation;  // 0x23c
+    f32 field_0x23c;  // 0x23c
     f32 PosOffsetX;  // 0x240
     f32 PosOffsetY;  // 0x244
     f32 PosOffsetZ;  // 0x248
-    base::math::CVector3D entity_offset;  // 0x24c
-    bool snap_entity;  // 0x258
-    CEntity* entity = nullptr;  // 0x260
+    base::math::CVector3D field_0x24c;  // 0x24c
+    bool field_0x258;  // 0x258
+    CEntity* field_0x260 = nullptr;  // 0x260
     base::global::CStrId idle_action;  // 0x268
-    f32 idle_action_delay = -1.0f;  // 0x270
-    f32 idle_action_time = -1.0f;  // 0x274
+    f32 field_0x270 = -1.0f;  // 0x270
+    f32 field_0x274 = -1.0f;  // 0x274
     // Documented unknown (data/documented_unknowns.csv)
     u32 field_0x278;  // 0x278
-    f32 center_to_floor_dist;  // 0x27c
-    bool scale_scene_entity;  // 0x280
+    f32 field_0x27c;  // 0x27c
+    bool field_0x280;  // 0x280
     base::global::CRntString GUIScene;  // 0x288
-    s32 scene_stage_key = 0x7fffffff;  // 0x2b8
-    f32 camera_height;  // 0x2bc
+    s32 field_0x2b8 = 0x7fffffff;  // 0x2b8
+    f32 field_0x2bc;  // 0x2bc
     f32 PitchInterpSpeed;  // 0x2c0
-    f32 camera_height_target;  // 0x2c4
-    f32 camera_pitch_target;  // 0x2c8
-    f32 camera_pitch;  // 0x2cc
+    f32 field_0x2c4;  // 0x2c4
+    f32 field_0x2c8;  // 0x2c8
+    f32 field_0x2cc;  // 0x2cc
     f32 DepthInterpSpeed;  // 0x2d0
-    f32 camera_distance_target;  // 0x2d4
-    f32 camera_distance;  // 0x2d8
+    f32 field_0x2d4;  // 0x2d4
+    f32 field_0x2d8;  // 0x2d8
     f32 CameraDepthOffset;  // 0x2dc
     base::global::CRntString CameraTargetNode;  // 0x2e0
-    f32 camera_fov;  // 0x310
-    base::math::CVector3D scene_entity_offset = {0.0f, 0.0f, 0.0f};  // 0x314
-    base::math::CVector3D scene_entity_offset_2 = {0.0f, 0.0f, 0.0f};  // 0x320
-    bool snap_scene_entity;  // 0x32c
-    CEntity* scene_entity;  // 0x330
+    f32 field_0x310;  // 0x310
+    base::math::CVector3D field_0x314 = {0.0f, 0.0f, 0.0f};  // 0x314
+    base::math::CVector3D field_0x320 = {0.0f, 0.0f, 0.0f};  // 0x320
+    bool field_0x32c;  // 0x32c
+    CEntity* field_0x330;  // 0x330
     // Documented unknown (data/documented_unknowns.csv)
     base::global::CRntString field_0x338;  // 0x338
     // Documented unknown (data/documented_unknowns.csv)
     u64 field_0x368;  // 0x368
-    base::LinkedList<GUI::SceneProp*> props;  // 0x370
-    f32 fixed_camera_near;  // 0x3a0
-    f32 fixed_camera_far;  // 0x3a4
-    f32 fixed_camera_fov;  // 0x3a8
-    base::math::CVector3D fixed_camera_eye = {0.0f, 0.0f, 0.0f};  // 0x3ac
-    base::math::CVector3D fixed_camera_back = {0.0f, 0.0f, -1.0f};  // 0x3b8
-    f32 fixed_camera_distance = -500.0f;  // 0x3c4
-    bool use_fixed_camera;  // 0x3c8
+    base::LinkedList<GUI::SceneProp*> field_0x370;  // 0x370
+    f32 field_0x3a0;  // 0x3a0
+    f32 field_0x3a4;  // 0x3a4
+    f32 field_0x3a8;  // 0x3a8
+    base::math::CVector3D field_0x3ac = {0.0f, 0.0f, 0.0f};  // 0x3ac
+    base::math::CVector3D field_0x3b8 = {0.0f, 0.0f, -1.0f};  // 0x3b8
+    f32 field_0x3c4 = -500.0f;  // 0x3c4
+    bool field_0x3c8;  // 0x3c8
     // Documented unknown (data/documented_unknowns.csv)
     base::global::CRntDictionary<base::global::CStrId, u64> field_0x3d0;  // 0x3d0
     // Documented unknown (data/documented_unknowns.csv)
@@ -105,82 +105,82 @@ public:
     f32 ManualRotationSpeed;  // 0x460
     f32 ManualZoomSpeed;  // 0x464
     bool ProcessInput;  // 0x468
-    bool listening = false;  // 0x469
-    base::input::InputListener input_listener;  // 0x470
-    SceneCameraAnimation* camera_animation = nullptr;  // 0xe10
+    bool field_0x469 = false;  // 0x469
+    base::input::InputListener field_0x470;  // 0x470
+    SceneCameraAnimation* field_0xe10 = nullptr;  // 0xe10
     base::global::CRntString CameraPathAnimation;  // 0xe18
-    f32 camera_animation_time = 0.0f;  // 0xe48
+    f32 field_0xe48 = 0.0f;  // 0xe48
     f32 CameraPathAnimationSpeed = 1.0f;  // 0xe4c
     // Documented unknown (data/documented_unknowns.csv)
     bool field_0xe50 = false;  // 0xe50
-    bool own_viewport = true;  // 0xe51
+    bool field_0xe51 = true;  // 0xe51
 };
 }  // namespace GUI
 static_assert(sizeof(GUI::CScene3D) == 0xe58, "GUI::CScene3D size");
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
-static_assert(offsetof(GUI::CScene3D, entity_stale) == 0x189, "GUI::CScene3D::entity_stale");
+static_assert(offsetof(GUI::CScene3D, field_0x189) == 0x189, "GUI::CScene3D::field_0x189");
 static_assert(offsetof(GUI::CScene3D, AutorotateVelocity) == 0x18c, "GUI::CScene3D::AutorotateVelocity");
 static_assert(offsetof(GUI::CScene3D, DefaultCenterToFloorDist) == 0x190, "GUI::CScene3D::DefaultCenterToFloorDist");
 static_assert(offsetof(GUI::CScene3D, ApplyScaleToEntities) == 0x194, "GUI::CScene3D::ApplyScaleToEntities");
-static_assert(offsetof(GUI::CScene3D, pending_entity) == 0x198, "GUI::CScene3D::pending_entity");
+static_assert(offsetof(GUI::CScene3D, field_0x198) == 0x198, "GUI::CScene3D::field_0x198");
 static_assert(offsetof(GUI::CScene3D, EntityDefCharClass) == 0x1a0, "GUI::CScene3D::EntityDefCharClass");
 static_assert(offsetof(GUI::CScene3D, InlineDefModelPath) == 0x1b0, "GUI::CScene3D::InlineDefModelPath");
 static_assert(offsetof(GUI::CScene3D, InlineDefAnimPath) == 0x1e0, "GUI::CScene3D::InlineDefAnimPath");
-static_assert(offsetof(GUI::CScene3D, inline_def_set) == 0x210, "GUI::CScene3D::inline_def_set");
-static_assert(offsetof(GUI::CScene3D, custom_char_class) == 0x218, "GUI::CScene3D::custom_char_class");
+static_assert(offsetof(GUI::CScene3D, field_0x210) == 0x210, "GUI::CScene3D::field_0x210");
+static_assert(offsetof(GUI::CScene3D, field_0x218) == 0x218, "GUI::CScene3D::field_0x218");
 static_assert(offsetof(GUI::CScene3D, DistanceInterpSpeed) == 0x220, "GUI::CScene3D::DistanceInterpSpeed");
-static_assert(offsetof(GUI::CScene3D, model_distance) == 0x224, "GUI::CScene3D::model_distance");
+static_assert(offsetof(GUI::CScene3D, field_0x224) == 0x224, "GUI::CScene3D::field_0x224");
 static_assert(offsetof(GUI::CScene3D, CurrentModelDistance) == 0x228, "GUI::CScene3D::CurrentModelDistance");
 static_assert(offsetof(GUI::CScene3D, MinModelDistance) == 0x22c, "GUI::CScene3D::MinModelDistance");
 static_assert(offsetof(GUI::CScene3D, MaxModelDistance) == 0x230, "GUI::CScene3D::MaxModelDistance");
 static_assert(offsetof(GUI::CScene3D, HeightInterpSpeed) == 0x234, "GUI::CScene3D::HeightInterpSpeed");
 static_assert(offsetof(GUI::CScene3D, RotationInterpSpeed) == 0x238, "GUI::CScene3D::RotationInterpSpeed");
-static_assert(offsetof(GUI::CScene3D, model_rotation) == 0x23c, "GUI::CScene3D::model_rotation");
+static_assert(offsetof(GUI::CScene3D, field_0x23c) == 0x23c, "GUI::CScene3D::field_0x23c");
 static_assert(offsetof(GUI::CScene3D, PosOffsetX) == 0x240, "GUI::CScene3D::PosOffsetX");
 static_assert(offsetof(GUI::CScene3D, PosOffsetY) == 0x244, "GUI::CScene3D::PosOffsetY");
 static_assert(offsetof(GUI::CScene3D, PosOffsetZ) == 0x248, "GUI::CScene3D::PosOffsetZ");
-static_assert(offsetof(GUI::CScene3D, entity_offset) == 0x24c, "GUI::CScene3D::entity_offset");
-static_assert(offsetof(GUI::CScene3D, snap_entity) == 0x258, "GUI::CScene3D::snap_entity");
-static_assert(offsetof(GUI::CScene3D, entity) == 0x260, "GUI::CScene3D::entity");
+static_assert(offsetof(GUI::CScene3D, field_0x24c) == 0x24c, "GUI::CScene3D::field_0x24c");
+static_assert(offsetof(GUI::CScene3D, field_0x258) == 0x258, "GUI::CScene3D::field_0x258");
+static_assert(offsetof(GUI::CScene3D, field_0x260) == 0x260, "GUI::CScene3D::field_0x260");
 static_assert(offsetof(GUI::CScene3D, idle_action) == 0x268, "GUI::CScene3D::idle_action");
-static_assert(offsetof(GUI::CScene3D, idle_action_delay) == 0x270, "GUI::CScene3D::idle_action_delay");
-static_assert(offsetof(GUI::CScene3D, idle_action_time) == 0x274, "GUI::CScene3D::idle_action_time");
-static_assert(offsetof(GUI::CScene3D, center_to_floor_dist) == 0x27c, "GUI::CScene3D::center_to_floor_dist");
-static_assert(offsetof(GUI::CScene3D, scale_scene_entity) == 0x280, "GUI::CScene3D::scale_scene_entity");
+static_assert(offsetof(GUI::CScene3D, field_0x270) == 0x270, "GUI::CScene3D::field_0x270");
+static_assert(offsetof(GUI::CScene3D, field_0x274) == 0x274, "GUI::CScene3D::field_0x274");
+static_assert(offsetof(GUI::CScene3D, field_0x27c) == 0x27c, "GUI::CScene3D::field_0x27c");
+static_assert(offsetof(GUI::CScene3D, field_0x280) == 0x280, "GUI::CScene3D::field_0x280");
 static_assert(offsetof(GUI::CScene3D, GUIScene) == 0x288, "GUI::CScene3D::GUIScene");
-static_assert(offsetof(GUI::CScene3D, scene_stage_key) == 0x2b8, "GUI::CScene3D::scene_stage_key");
-static_assert(offsetof(GUI::CScene3D, camera_height) == 0x2bc, "GUI::CScene3D::camera_height");
+static_assert(offsetof(GUI::CScene3D, field_0x2b8) == 0x2b8, "GUI::CScene3D::field_0x2b8");
+static_assert(offsetof(GUI::CScene3D, field_0x2bc) == 0x2bc, "GUI::CScene3D::field_0x2bc");
 static_assert(offsetof(GUI::CScene3D, PitchInterpSpeed) == 0x2c0, "GUI::CScene3D::PitchInterpSpeed");
-static_assert(offsetof(GUI::CScene3D, camera_height_target) == 0x2c4, "GUI::CScene3D::camera_height_target");
-static_assert(offsetof(GUI::CScene3D, camera_pitch_target) == 0x2c8, "GUI::CScene3D::camera_pitch_target");
-static_assert(offsetof(GUI::CScene3D, camera_pitch) == 0x2cc, "GUI::CScene3D::camera_pitch");
+static_assert(offsetof(GUI::CScene3D, field_0x2c4) == 0x2c4, "GUI::CScene3D::field_0x2c4");
+static_assert(offsetof(GUI::CScene3D, field_0x2c8) == 0x2c8, "GUI::CScene3D::field_0x2c8");
+static_assert(offsetof(GUI::CScene3D, field_0x2cc) == 0x2cc, "GUI::CScene3D::field_0x2cc");
 static_assert(offsetof(GUI::CScene3D, DepthInterpSpeed) == 0x2d0, "GUI::CScene3D::DepthInterpSpeed");
-static_assert(offsetof(GUI::CScene3D, camera_distance_target) == 0x2d4, "GUI::CScene3D::camera_distance_target");
-static_assert(offsetof(GUI::CScene3D, camera_distance) == 0x2d8, "GUI::CScene3D::camera_distance");
+static_assert(offsetof(GUI::CScene3D, field_0x2d4) == 0x2d4, "GUI::CScene3D::field_0x2d4");
+static_assert(offsetof(GUI::CScene3D, field_0x2d8) == 0x2d8, "GUI::CScene3D::field_0x2d8");
 static_assert(offsetof(GUI::CScene3D, CameraDepthOffset) == 0x2dc, "GUI::CScene3D::CameraDepthOffset");
 static_assert(offsetof(GUI::CScene3D, CameraTargetNode) == 0x2e0, "GUI::CScene3D::CameraTargetNode");
-static_assert(offsetof(GUI::CScene3D, camera_fov) == 0x310, "GUI::CScene3D::camera_fov");
-static_assert(offsetof(GUI::CScene3D, scene_entity_offset) == 0x314, "GUI::CScene3D::scene_entity_offset");
-static_assert(offsetof(GUI::CScene3D, scene_entity_offset_2) == 0x320, "GUI::CScene3D::scene_entity_offset_2");
-static_assert(offsetof(GUI::CScene3D, snap_scene_entity) == 0x32c, "GUI::CScene3D::snap_scene_entity");
-static_assert(offsetof(GUI::CScene3D, scene_entity) == 0x330, "GUI::CScene3D::scene_entity");
-static_assert(offsetof(GUI::CScene3D, props) == 0x370, "GUI::CScene3D::props");
-static_assert(offsetof(GUI::CScene3D, fixed_camera_near) == 0x3a0, "GUI::CScene3D::fixed_camera_near");
-static_assert(offsetof(GUI::CScene3D, fixed_camera_far) == 0x3a4, "GUI::CScene3D::fixed_camera_far");
-static_assert(offsetof(GUI::CScene3D, fixed_camera_fov) == 0x3a8, "GUI::CScene3D::fixed_camera_fov");
-static_assert(offsetof(GUI::CScene3D, fixed_camera_eye) == 0x3ac, "GUI::CScene3D::fixed_camera_eye");
-static_assert(offsetof(GUI::CScene3D, fixed_camera_back) == 0x3b8, "GUI::CScene3D::fixed_camera_back");
-static_assert(offsetof(GUI::CScene3D, fixed_camera_distance) == 0x3c4, "GUI::CScene3D::fixed_camera_distance");
-static_assert(offsetof(GUI::CScene3D, use_fixed_camera) == 0x3c8, "GUI::CScene3D::use_fixed_camera");
+static_assert(offsetof(GUI::CScene3D, field_0x310) == 0x310, "GUI::CScene3D::field_0x310");
+static_assert(offsetof(GUI::CScene3D, field_0x314) == 0x314, "GUI::CScene3D::field_0x314");
+static_assert(offsetof(GUI::CScene3D, field_0x320) == 0x320, "GUI::CScene3D::field_0x320");
+static_assert(offsetof(GUI::CScene3D, field_0x32c) == 0x32c, "GUI::CScene3D::field_0x32c");
+static_assert(offsetof(GUI::CScene3D, field_0x330) == 0x330, "GUI::CScene3D::field_0x330");
+static_assert(offsetof(GUI::CScene3D, field_0x370) == 0x370, "GUI::CScene3D::field_0x370");
+static_assert(offsetof(GUI::CScene3D, field_0x3a0) == 0x3a0, "GUI::CScene3D::field_0x3a0");
+static_assert(offsetof(GUI::CScene3D, field_0x3a4) == 0x3a4, "GUI::CScene3D::field_0x3a4");
+static_assert(offsetof(GUI::CScene3D, field_0x3a8) == 0x3a8, "GUI::CScene3D::field_0x3a8");
+static_assert(offsetof(GUI::CScene3D, field_0x3ac) == 0x3ac, "GUI::CScene3D::field_0x3ac");
+static_assert(offsetof(GUI::CScene3D, field_0x3b8) == 0x3b8, "GUI::CScene3D::field_0x3b8");
+static_assert(offsetof(GUI::CScene3D, field_0x3c4) == 0x3c4, "GUI::CScene3D::field_0x3c4");
+static_assert(offsetof(GUI::CScene3D, field_0x3c8) == 0x3c8, "GUI::CScene3D::field_0x3c8");
 static_assert(offsetof(GUI::CScene3D, ManualRotationSpeed) == 0x460, "GUI::CScene3D::ManualRotationSpeed");
 static_assert(offsetof(GUI::CScene3D, ManualZoomSpeed) == 0x464, "GUI::CScene3D::ManualZoomSpeed");
 static_assert(offsetof(GUI::CScene3D, ProcessInput) == 0x468, "GUI::CScene3D::ProcessInput");
-static_assert(offsetof(GUI::CScene3D, listening) == 0x469, "GUI::CScene3D::listening");
-static_assert(offsetof(GUI::CScene3D, input_listener) == 0x470, "GUI::CScene3D::input_listener");
-static_assert(offsetof(GUI::CScene3D, camera_animation) == 0xe10, "GUI::CScene3D::camera_animation");
+static_assert(offsetof(GUI::CScene3D, field_0x469) == 0x469, "GUI::CScene3D::field_0x469");
+static_assert(offsetof(GUI::CScene3D, field_0x470) == 0x470, "GUI::CScene3D::field_0x470");
+static_assert(offsetof(GUI::CScene3D, field_0xe10) == 0xe10, "GUI::CScene3D::field_0xe10");
 static_assert(offsetof(GUI::CScene3D, CameraPathAnimation) == 0xe18, "GUI::CScene3D::CameraPathAnimation");
-static_assert(offsetof(GUI::CScene3D, camera_animation_time) == 0xe48, "GUI::CScene3D::camera_animation_time");
+static_assert(offsetof(GUI::CScene3D, field_0xe48) == 0xe48, "GUI::CScene3D::field_0xe48");
 static_assert(offsetof(GUI::CScene3D, CameraPathAnimationSpeed) == 0xe4c, "GUI::CScene3D::CameraPathAnimationSpeed");
-static_assert(offsetof(GUI::CScene3D, own_viewport) == 0xe51, "GUI::CScene3D::own_viewport");
+static_assert(offsetof(GUI::CScene3D, field_0xe51) == 0xe51, "GUI::CScene3D::field_0xe51");
 #pragma GCC diagnostic pop

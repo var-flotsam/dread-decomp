@@ -62,7 +62,7 @@ struct __attribute__((packed)) UnkMbl_Slot {
 };
 
 static inline void Add(char* self, UnkMbl_Entry* e) {
-    base::StateMachine* machine = &reinterpret_cast<CMorphBallLauncherComponent*>(self)->state_machine;
+    base::StateMachine* machine = &reinterpret_cast<CMorphBallLauncherComponent*>(self)->field_0x208;
     UnkMbl_Slot* slots = reinterpret_cast<UnkMbl_Slot*>(&machine->states);
     u32 n = machine->count;
     UnkMbl_Slot* end = slots + n;

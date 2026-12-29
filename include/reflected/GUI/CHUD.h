@@ -53,115 +53,115 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CHUD() override;
-    bool hold_animations = false;  // 0x230
-    bool energy_fill_pending = false;  // 0x231
-    bool shown = true;  // 0x232
-    bool setting_up = false;  // 0x233
-    bool children_shown = false;  // 0x234
-    bool ship_recharge_in_use = false;  // 0x235
+    bool field_0x230 = false;  // 0x230
+    bool field_0x231 = false;  // 0x231
+    bool field_0x232 = true;  // 0x232
+    bool field_0x233 = false;  // 0x233
+    bool field_0x234 = false;  // 0x234
+    bool field_0x235 = false;  // 0x235
     bool hidden;  // 0x236
     bool skip_camera_checks = false;  // 0x237: the hyper beam's check is skipped with them
-    s32 life_band = -1;  // 0x238
-    base::DeferredCallback<GUI::Event*> optical_camo_pop_up_closed;  // 0x240
-    bool filling_aeion = false;  // 0x258
-    WeakHandle* life_label = nullptr;  // 0x260
-    WeakHandle* missile_label = nullptr;  // 0x268
-    WeakHandle* bomb_label = nullptr;  // 0x270
-    WeakHandle* energy_icon = nullptr;  // 0x278
-    WeakHandle* missile_icon = nullptr;  // 0x280
-    WeakHandle* missile_icon_glow = nullptr;  // 0x288
-    WeakHandle* missile_back_glow = nullptr;  // 0x290
-    WeakHandle* bomb_icon = nullptr;  // 0x298
-    WeakHandle* bomb_icon_glow = nullptr;  // 0x2a0
-    WeakHandle* bomb_back_glow = nullptr;  // 0x2a8
-    WeakHandle* energy_back_glow = nullptr;  // 0x2b0
-    WeakHandle* hud_panel = nullptr;  // 0x2b8
-    WeakHandle* frame_energy = nullptr;  // 0x2c0
-    WeakHandle* minimap_composition = nullptr;  // 0x2c8
-    WeakHandle* energy_tanks_composition = nullptr;  // 0x2d0
-    WeakHandle* aeion_bar_composition = nullptr;  // 0x2d8
-    WeakHandle* aeion_bar = nullptr;  // 0x2e0
-    WeakHandle* bar_glow = nullptr;  // 0x2e8
+    s32 field_0x238 = -1;  // 0x238
+    base::DeferredCallback<GUI::Event*> field_0x240;  // 0x240
+    bool field_0x258 = false;  // 0x258
+    WeakHandle* field_0x260 = nullptr;  // 0x260
+    WeakHandle* field_0x268 = nullptr;  // 0x268
+    WeakHandle* field_0x270 = nullptr;  // 0x270
+    WeakHandle* field_0x278 = nullptr;  // 0x278
+    WeakHandle* field_0x280 = nullptr;  // 0x280
+    WeakHandle* field_0x288 = nullptr;  // 0x288
+    WeakHandle* field_0x290 = nullptr;  // 0x290
+    WeakHandle* field_0x298 = nullptr;  // 0x298
+    WeakHandle* field_0x2a0 = nullptr;  // 0x2a0
+    WeakHandle* field_0x2a8 = nullptr;  // 0x2a8
+    WeakHandle* field_0x2b0 = nullptr;  // 0x2b0
+    WeakHandle* field_0x2b8 = nullptr;  // 0x2b8
+    WeakHandle* field_0x2c0 = nullptr;  // 0x2c0
+    WeakHandle* field_0x2c8 = nullptr;  // 0x2c8
+    WeakHandle* field_0x2d0 = nullptr;  // 0x2d0
+    WeakHandle* field_0x2d8 = nullptr;  // 0x2d8
+    WeakHandle* field_0x2e0 = nullptr;  // 0x2e0
+    WeakHandle* field_0x2e8 = nullptr;  // 0x2e8
     // Documented unknown (data/documented_unknowns.csv)
     base::global::CRntVector<u64> field_0x2f0;  // 0x2f0
-    GUI::CDisplayObjectContainer* boss_rush_panel = nullptr;  // 0x318
-    GUI::CDisplayObjectContainer* time_bg = nullptr;  // 0x320
-    GUI::CLabel* time_label = nullptr;  // 0x328
-    GUI::CLabel* boss_count = nullptr;  // 0x330
-    s32 last_alarm_step = -1;  // 0x338
-    s32 last_energy_tanks = -1;  // 0x33c
+    GUI::CDisplayObjectContainer* field_0x318 = nullptr;  // 0x318
+    GUI::CDisplayObjectContainer* field_0x320 = nullptr;  // 0x320
+    GUI::CLabel* field_0x328 = nullptr;  // 0x328
+    GUI::CLabel* field_0x330 = nullptr;  // 0x330
+    s32 field_0x338 = -1;  // 0x338
+    s32 field_0x33c = -1;  // 0x33c
     base::global::CRntVector<std::unique_ptr<GUI::CHUD::SResourceAnimation>> animations;  // 0x340
-    LifeChangeCallback life_changed;  // 0x368
-    SpecialEnergyCallback aeion_changed;  // 0x380
+    LifeChangeCallback field_0x368;  // 0x368
+    SpecialEnergyCallback field_0x380;  // 0x380
     // Documented unknown (data/documented_unknowns.csv)
     base::DeferredCallback<bool> field_0x398 = {};  // 0x398
     // Documented unknown (data/documented_unknowns.csv)
     base::DeferredCallback<bool> field_0x3b0 = {};  // 0x3b0
     // Documented unknown (data/documented_unknowns.csv)
     base::DeferredCallback<bool> field_0x3c8 = {};  // 0x3c8
-    ItemChangeCallback missiles_changed;  // 0x3e0
-    ItemChangeCallback bombs_changed;  // 0x3f8
-    ItemChangeCallback aeion_item_changed;  // 0x410
-    base::DeferredCallback<bool> refresh_counters;  // 0x428
-    base::DeferredCallback<bool> player_ready;  // 0x440
-    base::DeferredCallback<bool> death_screen_shown;  // 0x458
-    base::DeferredCallback<u32> map_border_alert;  // 0x470
-    base::DeferredCallback<bool> map_border_default;  // 0x488
-    EForceVisibilityState force_visibility = GUI::CHUD::EForceVisibilityState::DONT_FORCE;  // 0x4a0
-    bool skip_fade = false;  // 0x4a4
-    base::core::CAssetLink time_alarm_sound;  // 0x4a8
+    ItemChangeCallback field_0x3e0;  // 0x3e0
+    ItemChangeCallback field_0x3f8;  // 0x3f8
+    ItemChangeCallback field_0x410;  // 0x410
+    base::DeferredCallback<bool> field_0x428;  // 0x428
+    base::DeferredCallback<bool> field_0x440;  // 0x440
+    base::DeferredCallback<bool> field_0x458;  // 0x458
+    base::DeferredCallback<u32> field_0x470;  // 0x470
+    base::DeferredCallback<bool> field_0x488;  // 0x488
+    EForceVisibilityState field_0x4a0 = GUI::CHUD::EForceVisibilityState::DONT_FORCE;  // 0x4a0
+    bool field_0x4a4 = false;  // 0x4a4
+    base::core::CAssetLink field_0x4a8;  // 0x4a8
 };
 }  // namespace GUI
 static_assert(sizeof(GUI::CHUD) == 0x4c0, "GUI::CHUD size");
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
-static_assert(offsetof(GUI::CHUD, hold_animations) == 0x230, "GUI::CHUD::hold_animations");
-static_assert(offsetof(GUI::CHUD, energy_fill_pending) == 0x231, "GUI::CHUD::energy_fill_pending");
-static_assert(offsetof(GUI::CHUD, shown) == 0x232, "GUI::CHUD::shown");
-static_assert(offsetof(GUI::CHUD, setting_up) == 0x233, "GUI::CHUD::setting_up");
-static_assert(offsetof(GUI::CHUD, children_shown) == 0x234, "GUI::CHUD::children_shown");
-static_assert(offsetof(GUI::CHUD, ship_recharge_in_use) == 0x235, "GUI::CHUD::ship_recharge_in_use");
+static_assert(offsetof(GUI::CHUD, field_0x230) == 0x230, "GUI::CHUD::field_0x230");
+static_assert(offsetof(GUI::CHUD, field_0x231) == 0x231, "GUI::CHUD::field_0x231");
+static_assert(offsetof(GUI::CHUD, field_0x232) == 0x232, "GUI::CHUD::field_0x232");
+static_assert(offsetof(GUI::CHUD, field_0x233) == 0x233, "GUI::CHUD::field_0x233");
+static_assert(offsetof(GUI::CHUD, field_0x234) == 0x234, "GUI::CHUD::field_0x234");
+static_assert(offsetof(GUI::CHUD, field_0x235) == 0x235, "GUI::CHUD::field_0x235");
 static_assert(offsetof(GUI::CHUD, hidden) == 0x236, "GUI::CHUD::hidden");
 static_assert(offsetof(GUI::CHUD, skip_camera_checks) == 0x237, "GUI::CHUD::skip_camera_checks");
-static_assert(offsetof(GUI::CHUD, life_band) == 0x238, "GUI::CHUD::life_band");
-static_assert(offsetof(GUI::CHUD, optical_camo_pop_up_closed) == 0x240, "GUI::CHUD::optical_camo_pop_up_closed");
-static_assert(offsetof(GUI::CHUD, filling_aeion) == 0x258, "GUI::CHUD::filling_aeion");
-static_assert(offsetof(GUI::CHUD, life_label) == 0x260, "GUI::CHUD::life_label");
-static_assert(offsetof(GUI::CHUD, missile_label) == 0x268, "GUI::CHUD::missile_label");
-static_assert(offsetof(GUI::CHUD, bomb_label) == 0x270, "GUI::CHUD::bomb_label");
-static_assert(offsetof(GUI::CHUD, energy_icon) == 0x278, "GUI::CHUD::energy_icon");
-static_assert(offsetof(GUI::CHUD, missile_icon) == 0x280, "GUI::CHUD::missile_icon");
-static_assert(offsetof(GUI::CHUD, missile_icon_glow) == 0x288, "GUI::CHUD::missile_icon_glow");
-static_assert(offsetof(GUI::CHUD, missile_back_glow) == 0x290, "GUI::CHUD::missile_back_glow");
-static_assert(offsetof(GUI::CHUD, bomb_icon) == 0x298, "GUI::CHUD::bomb_icon");
-static_assert(offsetof(GUI::CHUD, bomb_icon_glow) == 0x2a0, "GUI::CHUD::bomb_icon_glow");
-static_assert(offsetof(GUI::CHUD, bomb_back_glow) == 0x2a8, "GUI::CHUD::bomb_back_glow");
-static_assert(offsetof(GUI::CHUD, energy_back_glow) == 0x2b0, "GUI::CHUD::energy_back_glow");
-static_assert(offsetof(GUI::CHUD, hud_panel) == 0x2b8, "GUI::CHUD::hud_panel");
-static_assert(offsetof(GUI::CHUD, frame_energy) == 0x2c0, "GUI::CHUD::frame_energy");
-static_assert(offsetof(GUI::CHUD, minimap_composition) == 0x2c8, "GUI::CHUD::minimap_composition");
-static_assert(offsetof(GUI::CHUD, energy_tanks_composition) == 0x2d0, "GUI::CHUD::energy_tanks_composition");
-static_assert(offsetof(GUI::CHUD, aeion_bar_composition) == 0x2d8, "GUI::CHUD::aeion_bar_composition");
-static_assert(offsetof(GUI::CHUD, aeion_bar) == 0x2e0, "GUI::CHUD::aeion_bar");
-static_assert(offsetof(GUI::CHUD, bar_glow) == 0x2e8, "GUI::CHUD::bar_glow");
-static_assert(offsetof(GUI::CHUD, boss_rush_panel) == 0x318, "GUI::CHUD::boss_rush_panel");
-static_assert(offsetof(GUI::CHUD, time_bg) == 0x320, "GUI::CHUD::time_bg");
-static_assert(offsetof(GUI::CHUD, time_label) == 0x328, "GUI::CHUD::time_label");
-static_assert(offsetof(GUI::CHUD, boss_count) == 0x330, "GUI::CHUD::boss_count");
-static_assert(offsetof(GUI::CHUD, last_alarm_step) == 0x338, "GUI::CHUD::last_alarm_step");
-static_assert(offsetof(GUI::CHUD, last_energy_tanks) == 0x33c, "GUI::CHUD::last_energy_tanks");
+static_assert(offsetof(GUI::CHUD, field_0x238) == 0x238, "GUI::CHUD::field_0x238");
+static_assert(offsetof(GUI::CHUD, field_0x240) == 0x240, "GUI::CHUD::field_0x240");
+static_assert(offsetof(GUI::CHUD, field_0x258) == 0x258, "GUI::CHUD::field_0x258");
+static_assert(offsetof(GUI::CHUD, field_0x260) == 0x260, "GUI::CHUD::field_0x260");
+static_assert(offsetof(GUI::CHUD, field_0x268) == 0x268, "GUI::CHUD::field_0x268");
+static_assert(offsetof(GUI::CHUD, field_0x270) == 0x270, "GUI::CHUD::field_0x270");
+static_assert(offsetof(GUI::CHUD, field_0x278) == 0x278, "GUI::CHUD::field_0x278");
+static_assert(offsetof(GUI::CHUD, field_0x280) == 0x280, "GUI::CHUD::field_0x280");
+static_assert(offsetof(GUI::CHUD, field_0x288) == 0x288, "GUI::CHUD::field_0x288");
+static_assert(offsetof(GUI::CHUD, field_0x290) == 0x290, "GUI::CHUD::field_0x290");
+static_assert(offsetof(GUI::CHUD, field_0x298) == 0x298, "GUI::CHUD::field_0x298");
+static_assert(offsetof(GUI::CHUD, field_0x2a0) == 0x2a0, "GUI::CHUD::field_0x2a0");
+static_assert(offsetof(GUI::CHUD, field_0x2a8) == 0x2a8, "GUI::CHUD::field_0x2a8");
+static_assert(offsetof(GUI::CHUD, field_0x2b0) == 0x2b0, "GUI::CHUD::field_0x2b0");
+static_assert(offsetof(GUI::CHUD, field_0x2b8) == 0x2b8, "GUI::CHUD::field_0x2b8");
+static_assert(offsetof(GUI::CHUD, field_0x2c0) == 0x2c0, "GUI::CHUD::field_0x2c0");
+static_assert(offsetof(GUI::CHUD, field_0x2c8) == 0x2c8, "GUI::CHUD::field_0x2c8");
+static_assert(offsetof(GUI::CHUD, field_0x2d0) == 0x2d0, "GUI::CHUD::field_0x2d0");
+static_assert(offsetof(GUI::CHUD, field_0x2d8) == 0x2d8, "GUI::CHUD::field_0x2d8");
+static_assert(offsetof(GUI::CHUD, field_0x2e0) == 0x2e0, "GUI::CHUD::field_0x2e0");
+static_assert(offsetof(GUI::CHUD, field_0x2e8) == 0x2e8, "GUI::CHUD::field_0x2e8");
+static_assert(offsetof(GUI::CHUD, field_0x318) == 0x318, "GUI::CHUD::field_0x318");
+static_assert(offsetof(GUI::CHUD, field_0x320) == 0x320, "GUI::CHUD::field_0x320");
+static_assert(offsetof(GUI::CHUD, field_0x328) == 0x328, "GUI::CHUD::field_0x328");
+static_assert(offsetof(GUI::CHUD, field_0x330) == 0x330, "GUI::CHUD::field_0x330");
+static_assert(offsetof(GUI::CHUD, field_0x338) == 0x338, "GUI::CHUD::field_0x338");
+static_assert(offsetof(GUI::CHUD, field_0x33c) == 0x33c, "GUI::CHUD::field_0x33c");
 static_assert(offsetof(GUI::CHUD, animations) == 0x340, "GUI::CHUD::animations");
-static_assert(offsetof(GUI::CHUD, life_changed) == 0x368, "GUI::CHUD::life_changed");
-static_assert(offsetof(GUI::CHUD, aeion_changed) == 0x380, "GUI::CHUD::aeion_changed");
-static_assert(offsetof(GUI::CHUD, missiles_changed) == 0x3e0, "GUI::CHUD::missiles_changed");
-static_assert(offsetof(GUI::CHUD, bombs_changed) == 0x3f8, "GUI::CHUD::bombs_changed");
-static_assert(offsetof(GUI::CHUD, aeion_item_changed) == 0x410, "GUI::CHUD::aeion_item_changed");
-static_assert(offsetof(GUI::CHUD, refresh_counters) == 0x428, "GUI::CHUD::refresh_counters");
-static_assert(offsetof(GUI::CHUD, player_ready) == 0x440, "GUI::CHUD::player_ready");
-static_assert(offsetof(GUI::CHUD, death_screen_shown) == 0x458, "GUI::CHUD::death_screen_shown");
-static_assert(offsetof(GUI::CHUD, map_border_alert) == 0x470, "GUI::CHUD::map_border_alert");
-static_assert(offsetof(GUI::CHUD, map_border_default) == 0x488, "GUI::CHUD::map_border_default");
-static_assert(offsetof(GUI::CHUD, force_visibility) == 0x4a0, "GUI::CHUD::force_visibility");
-static_assert(offsetof(GUI::CHUD, skip_fade) == 0x4a4, "GUI::CHUD::skip_fade");
-static_assert(offsetof(GUI::CHUD, time_alarm_sound) == 0x4a8, "GUI::CHUD::time_alarm_sound");
+static_assert(offsetof(GUI::CHUD, field_0x368) == 0x368, "GUI::CHUD::field_0x368");
+static_assert(offsetof(GUI::CHUD, field_0x380) == 0x380, "GUI::CHUD::field_0x380");
+static_assert(offsetof(GUI::CHUD, field_0x3e0) == 0x3e0, "GUI::CHUD::field_0x3e0");
+static_assert(offsetof(GUI::CHUD, field_0x3f8) == 0x3f8, "GUI::CHUD::field_0x3f8");
+static_assert(offsetof(GUI::CHUD, field_0x410) == 0x410, "GUI::CHUD::field_0x410");
+static_assert(offsetof(GUI::CHUD, field_0x428) == 0x428, "GUI::CHUD::field_0x428");
+static_assert(offsetof(GUI::CHUD, field_0x440) == 0x440, "GUI::CHUD::field_0x440");
+static_assert(offsetof(GUI::CHUD, field_0x458) == 0x458, "GUI::CHUD::field_0x458");
+static_assert(offsetof(GUI::CHUD, field_0x470) == 0x470, "GUI::CHUD::field_0x470");
+static_assert(offsetof(GUI::CHUD, field_0x488) == 0x488, "GUI::CHUD::field_0x488");
+static_assert(offsetof(GUI::CHUD, field_0x4a0) == 0x4a0, "GUI::CHUD::field_0x4a0");
+static_assert(offsetof(GUI::CHUD, field_0x4a4) == 0x4a4, "GUI::CHUD::field_0x4a4");
+static_assert(offsetof(GUI::CHUD, field_0x4a8) == 0x4a8, "GUI::CHUD::field_0x4a8");
 #pragma GCC diagnostic pop

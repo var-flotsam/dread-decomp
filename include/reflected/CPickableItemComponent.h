@@ -33,62 +33,62 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CPickableItemComponent() override;
-    base::global::CStrId item_id;  // 0x98
-    base::global::CStrId current_amount_id;  // 0xa0
-    f32 quantity;  // 0xa8
-    f32 custom_refill = -1.0f;  // 0xac
-    s32 refill_kind;  // 0xb0
-    base::global::CStrId component_name;  // 0xb8
+    base::global::CStrId field_0x98;  // 0x98
+    base::global::CStrId field_0xa0;  // 0xa0
+    f32 field_0xa8;  // 0xa8
+    f32 field_0xac = -1.0f;  // 0xac
+    s32 field_0xb0;  // 0xb0
+    base::global::CStrId field_0xb8;  // 0xb8
     // Documented unknown (data/documented_unknowns.csv)
     base::global::CRntString field_0xc0;  // 0xc0
-    base::global::CRntString on_picked_script;  // 0xf0
+    base::global::CRntString field_0xf0;  // 0xf0
     base::global::CStrId sStartPoint;  // 0x120
-    bool announced = true;  // 0x128
-    bool goes_to_inventory = true;  // 0x129
-    bool has_on_picked_script = false;  // 0x12a
-    bool unveiled;  // 0x12b
+    bool field_0x128 = true;  // 0x128
+    bool field_0x129 = true;  // 0x129
+    bool field_0x12a = false;  // 0x12a
+    bool field_0x12b;  // 0x12b
     f32 fTimeToCanBePicked;  // 0x12c
-    BreakableTile* breakable_tile = nullptr;  // 0x130
-    VignetteCallbacks vignettes;  // 0x138
-    bool touched = false;  // 0x160
-    base::reflection::PropertyBlackboardIds blackboard_ids;  // 0x168
-    CGameBBPropID picked_count_id;  // 0x1a0
-    bool look_for_breakable_tile = false;  // 0x1b0
+    BreakableTile* field_0x130 = nullptr;  // 0x130
+    VignetteCallbacks field_0x138;  // 0x138
+    bool field_0x160 = false;  // 0x160
+    base::reflection::PropertyBlackboardIds field_0x168;  // 0x168
+    CGameBBPropID field_0x1a0;  // 0x1a0
+    bool field_0x1b0 = false;  // 0x1b0
     // Documented unknown (data/documented_unknowns.csv)
     bool field_0x1b1 = true;  // 0x1b1
     bool picked_up = false;  // 0x1b2
-    bool listed_as_hidden = false;  // 0x1b3
-    f32 elapsed_time;  // 0x1b4
-    base::DeferredCallback<bool> update_hidden_count;  // 0x1b8
-    base::DeferredSet<base::DeferredCallback<CPickableItemComponent*>> on_item_picked;  // 0x1d0
-    base::DeferredSet<base::DeferredCallback<CPickableItemComponent*>> on_unveiled;  // 0x250
+    bool field_0x1b3 = false;  // 0x1b3
+    f32 field_0x1b4;  // 0x1b4
+    base::DeferredCallback<bool> field_0x1b8;  // 0x1b8
+    base::DeferredSet<base::DeferredCallback<CPickableItemComponent*>> field_0x1d0;  // 0x1d0
+    base::DeferredSet<base::DeferredCallback<CPickableItemComponent*>> field_0x250;  // 0x250
 };
 static_assert(sizeof(CPickableItemComponent) == 0x2d0, "CPickableItemComponent size");
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
-static_assert(offsetof(CPickableItemComponent, item_id) == 0x98, "CPickableItemComponent::item_id");
-static_assert(offsetof(CPickableItemComponent, current_amount_id) == 0xa0, "CPickableItemComponent::current_amount_id");
-static_assert(offsetof(CPickableItemComponent, quantity) == 0xa8, "CPickableItemComponent::quantity");
-static_assert(offsetof(CPickableItemComponent, custom_refill) == 0xac, "CPickableItemComponent::custom_refill");
-static_assert(offsetof(CPickableItemComponent, refill_kind) == 0xb0, "CPickableItemComponent::refill_kind");
-static_assert(offsetof(CPickableItemComponent, component_name) == 0xb8, "CPickableItemComponent::component_name");
-static_assert(offsetof(CPickableItemComponent, on_picked_script) == 0xf0, "CPickableItemComponent::on_picked_script");
+static_assert(offsetof(CPickableItemComponent, field_0x98) == 0x98, "CPickableItemComponent::field_0x98");
+static_assert(offsetof(CPickableItemComponent, field_0xa0) == 0xa0, "CPickableItemComponent::field_0xa0");
+static_assert(offsetof(CPickableItemComponent, field_0xa8) == 0xa8, "CPickableItemComponent::field_0xa8");
+static_assert(offsetof(CPickableItemComponent, field_0xac) == 0xac, "CPickableItemComponent::field_0xac");
+static_assert(offsetof(CPickableItemComponent, field_0xb0) == 0xb0, "CPickableItemComponent::field_0xb0");
+static_assert(offsetof(CPickableItemComponent, field_0xb8) == 0xb8, "CPickableItemComponent::field_0xb8");
+static_assert(offsetof(CPickableItemComponent, field_0xf0) == 0xf0, "CPickableItemComponent::field_0xf0");
 static_assert(offsetof(CPickableItemComponent, sStartPoint) == 0x120, "CPickableItemComponent::sStartPoint");
-static_assert(offsetof(CPickableItemComponent, announced) == 0x128, "CPickableItemComponent::announced");
-static_assert(offsetof(CPickableItemComponent, goes_to_inventory) == 0x129, "CPickableItemComponent::goes_to_inventory");
-static_assert(offsetof(CPickableItemComponent, has_on_picked_script) == 0x12a, "CPickableItemComponent::has_on_picked_script");
-static_assert(offsetof(CPickableItemComponent, unveiled) == 0x12b, "CPickableItemComponent::unveiled");
+static_assert(offsetof(CPickableItemComponent, field_0x128) == 0x128, "CPickableItemComponent::field_0x128");
+static_assert(offsetof(CPickableItemComponent, field_0x129) == 0x129, "CPickableItemComponent::field_0x129");
+static_assert(offsetof(CPickableItemComponent, field_0x12a) == 0x12a, "CPickableItemComponent::field_0x12a");
+static_assert(offsetof(CPickableItemComponent, field_0x12b) == 0x12b, "CPickableItemComponent::field_0x12b");
 static_assert(offsetof(CPickableItemComponent, fTimeToCanBePicked) == 0x12c, "CPickableItemComponent::fTimeToCanBePicked");
-static_assert(offsetof(CPickableItemComponent, breakable_tile) == 0x130, "CPickableItemComponent::breakable_tile");
-static_assert(offsetof(CPickableItemComponent, vignettes) == 0x138, "CPickableItemComponent::vignettes");
-static_assert(offsetof(CPickableItemComponent, touched) == 0x160, "CPickableItemComponent::touched");
-static_assert(offsetof(CPickableItemComponent, blackboard_ids) == 0x168, "CPickableItemComponent::blackboard_ids");
-static_assert(offsetof(CPickableItemComponent, picked_count_id) == 0x1a0, "CPickableItemComponent::picked_count_id");
-static_assert(offsetof(CPickableItemComponent, look_for_breakable_tile) == 0x1b0, "CPickableItemComponent::look_for_breakable_tile");
+static_assert(offsetof(CPickableItemComponent, field_0x130) == 0x130, "CPickableItemComponent::field_0x130");
+static_assert(offsetof(CPickableItemComponent, field_0x138) == 0x138, "CPickableItemComponent::field_0x138");
+static_assert(offsetof(CPickableItemComponent, field_0x160) == 0x160, "CPickableItemComponent::field_0x160");
+static_assert(offsetof(CPickableItemComponent, field_0x168) == 0x168, "CPickableItemComponent::field_0x168");
+static_assert(offsetof(CPickableItemComponent, field_0x1a0) == 0x1a0, "CPickableItemComponent::field_0x1a0");
+static_assert(offsetof(CPickableItemComponent, field_0x1b0) == 0x1b0, "CPickableItemComponent::field_0x1b0");
 static_assert(offsetof(CPickableItemComponent, picked_up) == 0x1b2, "CPickableItemComponent::picked_up");
-static_assert(offsetof(CPickableItemComponent, listed_as_hidden) == 0x1b3, "CPickableItemComponent::listed_as_hidden");
-static_assert(offsetof(CPickableItemComponent, elapsed_time) == 0x1b4, "CPickableItemComponent::elapsed_time");
-static_assert(offsetof(CPickableItemComponent, update_hidden_count) == 0x1b8, "CPickableItemComponent::update_hidden_count");
-static_assert(offsetof(CPickableItemComponent, on_item_picked) == 0x1d0, "CPickableItemComponent::on_item_picked");
-static_assert(offsetof(CPickableItemComponent, on_unveiled) == 0x250, "CPickableItemComponent::on_unveiled");
+static_assert(offsetof(CPickableItemComponent, field_0x1b3) == 0x1b3, "CPickableItemComponent::field_0x1b3");
+static_assert(offsetof(CPickableItemComponent, field_0x1b4) == 0x1b4, "CPickableItemComponent::field_0x1b4");
+static_assert(offsetof(CPickableItemComponent, field_0x1b8) == 0x1b8, "CPickableItemComponent::field_0x1b8");
+static_assert(offsetof(CPickableItemComponent, field_0x1d0) == 0x1d0, "CPickableItemComponent::field_0x1d0");
+static_assert(offsetof(CPickableItemComponent, field_0x250) == 0x250, "CPickableItemComponent::field_0x250");
 #pragma GCC diagnostic pop

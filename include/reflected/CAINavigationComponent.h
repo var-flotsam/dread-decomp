@@ -35,30 +35,30 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CAINavigationComponent() override;
-    base::math::CVector3D navigation_target = {};  // 0x40
-    bool state_requested = false;  // 0x4c
-    bool was_ignored = false;  // 0x4d
-    bool ignored = false;  // 0x4e
-    base::global::CStrId ignore_node;  // 0x50
-    base::math::CVector3D ignore_node_start;  // 0x58
-    f32 ignore_time;  // 0x64
-    MovementListener movement_listener;  // 0x68
+    base::math::CVector3D field_0x40 = {};  // 0x40
+    bool field_0x4c = false;  // 0x4c
+    bool field_0x4d = false;  // 0x4d
+    bool field_0x4e = false;  // 0x4e
+    base::global::CStrId field_0x50;  // 0x50
+    base::math::CVector3D field_0x58;  // 0x58
+    f32 field_0x64;  // 0x64
+    MovementListener field_0x68;  // 0x68
     NavigationHitListener hit_listener;  // 0x88
-    CCharClassAINavigationComponent* ai_navigation_def;  // 0xa8
-    NavigationSlot* navigation_slot = nullptr;  // 0xb0
+    CCharClassAINavigationComponent* field_0xa8;  // 0xa8
+    NavigationSlot* field_0xb0 = nullptr;  // 0xb0
 };
 static_assert(sizeof(CAINavigationComponent) == 0xb8, "CAINavigationComponent size");
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
-static_assert(offsetof(CAINavigationComponent, navigation_target) == 0x40, "CAINavigationComponent::navigation_target");
-static_assert(offsetof(CAINavigationComponent, state_requested) == 0x4c, "CAINavigationComponent::state_requested");
-static_assert(offsetof(CAINavigationComponent, was_ignored) == 0x4d, "CAINavigationComponent::was_ignored");
-static_assert(offsetof(CAINavigationComponent, ignored) == 0x4e, "CAINavigationComponent::ignored");
-static_assert(offsetof(CAINavigationComponent, ignore_node) == 0x50, "CAINavigationComponent::ignore_node");
-static_assert(offsetof(CAINavigationComponent, ignore_node_start) == 0x58, "CAINavigationComponent::ignore_node_start");
-static_assert(offsetof(CAINavigationComponent, ignore_time) == 0x64, "CAINavigationComponent::ignore_time");
-static_assert(offsetof(CAINavigationComponent, movement_listener) == 0x68, "CAINavigationComponent::movement_listener");
+static_assert(offsetof(CAINavigationComponent, field_0x40) == 0x40, "CAINavigationComponent::field_0x40");
+static_assert(offsetof(CAINavigationComponent, field_0x4c) == 0x4c, "CAINavigationComponent::field_0x4c");
+static_assert(offsetof(CAINavigationComponent, field_0x4d) == 0x4d, "CAINavigationComponent::field_0x4d");
+static_assert(offsetof(CAINavigationComponent, field_0x4e) == 0x4e, "CAINavigationComponent::field_0x4e");
+static_assert(offsetof(CAINavigationComponent, field_0x50) == 0x50, "CAINavigationComponent::field_0x50");
+static_assert(offsetof(CAINavigationComponent, field_0x58) == 0x58, "CAINavigationComponent::field_0x58");
+static_assert(offsetof(CAINavigationComponent, field_0x64) == 0x64, "CAINavigationComponent::field_0x64");
+static_assert(offsetof(CAINavigationComponent, field_0x68) == 0x68, "CAINavigationComponent::field_0x68");
 static_assert(offsetof(CAINavigationComponent, hit_listener) == 0x88, "CAINavigationComponent::hit_listener");
-static_assert(offsetof(CAINavigationComponent, ai_navigation_def) == 0xa8, "CAINavigationComponent::ai_navigation_def");
-static_assert(offsetof(CAINavigationComponent, navigation_slot) == 0xb0, "CAINavigationComponent::navigation_slot");
+static_assert(offsetof(CAINavigationComponent, field_0xa8) == 0xa8, "CAINavigationComponent::field_0xa8");
+static_assert(offsetof(CAINavigationComponent, field_0xb0) == 0xb0, "CAINavigationComponent::field_0xb0");
 #pragma GCC diagnostic pop

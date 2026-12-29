@@ -153,8 +153,8 @@ void fn_7100dab040(void* component, UnkNoArg, s32 state) {
                 fn_71004567dc(*slot, slot);
                 *slot = nullptr;
             }
-            *slot = &popup->on_closed;
-            fn_7100a58e80(&popup->on_closed, slot);
+            *slot = &popup->field_0x260;
+            fn_7100a58e80(&popup->field_0x260, slot);
             fn_7100108b34(g_unk_7101d4d820, 5, true, 0.2f);
             alignas(8) u32 mask = 0x20;
             fn_7100108464(reinterpret_cast<UnkSoundSystemMasks_ovb0074*>(g_unk_7101d4d820), true, &mask);

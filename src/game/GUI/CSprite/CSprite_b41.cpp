@@ -99,22 +99,22 @@ static inline UnkReflValue GetEnumName_b41a3(char* obj) {
 }
 
 UnkReflValue CSprite_InvokeGetter_BlendMode(void*, char* obj) {
-    return GetEnumName_b41a3<&GUI::CSprite::blend_mode, 1, g_unk_7101cb6858>(obj);
+    return GetEnumName_b41a3<&GUI::CSprite::field_0x1b8, 1, g_unk_7101cb6858>(obj);
 }
 
 UnkReflValue CSprite_InvokeGetter_USelMode(void*, char* obj) {
-    return GetEnumName_b41a3<&GUI::CSprite::u_sel_mode, 3, g_unk_7101cb6868>(obj);
+    return GetEnumName_b41a3<&GUI::CSprite::field_0x1c0, 3, g_unk_7101cb6868>(obj);
 }
 
 UnkReflValue CSprite_InvokeGetter_VSelMode(void*, char* obj) {
-    return GetEnumName_b41a3<&GUI::CSprite::v_sel_mode, 3, g_unk_7101cb6868>(obj);
+    return GetEnumName_b41a3<&GUI::CSprite::field_0x1c4, 3, g_unk_7101cb6868>(obj);
 }
 
 // The id of the object at +0x1d8 (its first member), or an id of the empty string when there is
 // none, as a reflected string id.
 UnkReflValue CSprite_InvokeGetter_SpriteSheetItem(void*, char* obj) {
     auto* target = static_cast<GUI::CSprite*>(reinterpret_cast<const UnkReflTypedPtr*>(obj)->ptr);
-    const CStrId* source = reinterpret_cast<const CStrId*>(target->sprite_sheet_item);
+    const CStrId* source = reinterpret_cast<const CStrId*>(target->field_0x1d8);
     CStrId name = source ? CStrId(*source) : CStrId("", true);
     const base::reflection::CType* type = base::reflection::ValueType<CStrId>();
     UnkReflValue r;

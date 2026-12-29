@@ -33,13 +33,13 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CStopInIdleAction() override;
-    CAINavigationComponent* navigation = nullptr;  // 0x30
+    CAINavigationComponent* field_0x30 = nullptr;  // 0x30
     bool in_smart_link = false;  // 0x38: also set by the AI component's flag at +0x14676
     bool stop_after_smart_link = false;  // 0x39
     bool turning = false;  // 0x3a
-    bool waits_for_anim = true;  // 0x3b
+    bool field_0x3b = true;  // 0x3b
     f32 fTimeWaitting;  // 0x3c
-    f32 time_waited = 0.0f;  // 0x40
+    f32 field_0x40 = 0.0f;  // 0x40
     base::global::CStrId sAnim;  // 0x48
     base::global::CStrId sAnimProp;  // 0x50
 };
@@ -47,13 +47,13 @@ public:
 static_assert(sizeof(behaviortree::CStopInIdleAction) == 0x58, "behaviortree::CStopInIdleAction size");
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
-static_assert(offsetof(behaviortree::CStopInIdleAction, navigation) == 0x30, "behaviortree::CStopInIdleAction::navigation");
+static_assert(offsetof(behaviortree::CStopInIdleAction, field_0x30) == 0x30, "behaviortree::CStopInIdleAction::field_0x30");
 static_assert(offsetof(behaviortree::CStopInIdleAction, in_smart_link) == 0x38, "behaviortree::CStopInIdleAction::in_smart_link");
 static_assert(offsetof(behaviortree::CStopInIdleAction, stop_after_smart_link) == 0x39, "behaviortree::CStopInIdleAction::stop_after_smart_link");
 static_assert(offsetof(behaviortree::CStopInIdleAction, turning) == 0x3a, "behaviortree::CStopInIdleAction::turning");
-static_assert(offsetof(behaviortree::CStopInIdleAction, waits_for_anim) == 0x3b, "behaviortree::CStopInIdleAction::waits_for_anim");
+static_assert(offsetof(behaviortree::CStopInIdleAction, field_0x3b) == 0x3b, "behaviortree::CStopInIdleAction::field_0x3b");
 static_assert(offsetof(behaviortree::CStopInIdleAction, fTimeWaitting) == 0x3c, "behaviortree::CStopInIdleAction::fTimeWaitting");
-static_assert(offsetof(behaviortree::CStopInIdleAction, time_waited) == 0x40, "behaviortree::CStopInIdleAction::time_waited");
+static_assert(offsetof(behaviortree::CStopInIdleAction, field_0x40) == 0x40, "behaviortree::CStopInIdleAction::field_0x40");
 static_assert(offsetof(behaviortree::CStopInIdleAction, sAnim) == 0x48, "behaviortree::CStopInIdleAction::sAnim");
 static_assert(offsetof(behaviortree::CStopInIdleAction, sAnimProp) == 0x50, "behaviortree::CStopInIdleAction::sAnimProp");
 #pragma GCC diagnostic pop

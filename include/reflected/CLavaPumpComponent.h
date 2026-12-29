@@ -34,18 +34,18 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CLavaPumpComponent() override;
-    CCharClassLavaPumpComponent* lava_pump_def;  // 0x80
-    CAnimationComponent* animation;  // 0x88
-    bool started = false;  // 0x90
-    bool running_down = false;  // 0x91
+    CCharClassLavaPumpComponent* field_0x80;  // 0x80
+    CAnimationComponent* field_0x88;  // 0x88
+    bool field_0x90 = false;  // 0x90
+    bool field_0x91 = false;  // 0x91
     f32 run_down_time = 0.0f;  // 0x94
 };
 static_assert(sizeof(CLavaPumpComponent) == 0x98, "CLavaPumpComponent size");
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
-static_assert(offsetof(CLavaPumpComponent, lava_pump_def) == 0x80, "CLavaPumpComponent::lava_pump_def");
-static_assert(offsetof(CLavaPumpComponent, animation) == 0x88, "CLavaPumpComponent::animation");
-static_assert(offsetof(CLavaPumpComponent, started) == 0x90, "CLavaPumpComponent::started");
-static_assert(offsetof(CLavaPumpComponent, running_down) == 0x91, "CLavaPumpComponent::running_down");
+static_assert(offsetof(CLavaPumpComponent, field_0x80) == 0x80, "CLavaPumpComponent::field_0x80");
+static_assert(offsetof(CLavaPumpComponent, field_0x88) == 0x88, "CLavaPumpComponent::field_0x88");
+static_assert(offsetof(CLavaPumpComponent, field_0x90) == 0x90, "CLavaPumpComponent::field_0x90");
+static_assert(offsetof(CLavaPumpComponent, field_0x91) == 0x91, "CLavaPumpComponent::field_0x91");
 static_assert(offsetof(CLavaPumpComponent, run_down_time) == 0x94, "CLavaPumpComponent::run_down_time");
 #pragma GCC diagnostic pop

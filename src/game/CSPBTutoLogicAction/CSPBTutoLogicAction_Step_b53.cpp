@@ -68,7 +68,7 @@ struct UnkSPBTutoAction_b53 {
             fn_7100565ef0(slot, &slot);
             slot = nullptr;
         }
-        slot = reinterpret_cast<UnkTutoHandle*>(&comp->on_shield_broken);
+        slot = reinterpret_cast<UnkTutoHandle*>(&comp->field_0x68);
         fn_7100565d38(slot, &slot);
     }
 };

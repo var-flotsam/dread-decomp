@@ -37,7 +37,7 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CGun() override;
-    base::global::CStrId projectile_def;  // 0x10
+    base::global::CStrId field_0x10;  // 0x10
     CActor* actor;  // 0x18: the actor that holds the gun
     base::global::CStrId id;  // 0x20: the id the gun is found by
     CGameBBPropID required_item;  // 0x28: the inventory item the gun needs to be usable, or empty for none
@@ -72,13 +72,13 @@ public:
     bool possessed;  // 0x1871: whether the component has taken the gun up (named after the track CCharClassGunUnpossessCheckCantFireTrack)
     bool hold_fire;  // 0x1872: set by a shot when hold_fire_requested is set; the gun component copies it as its firing flag
     bool hold_fire_requested;  // 0x1873: makes the next shot set hold_fire
-    EWeaponType weapon_type;  // 0x1874
+    EWeaponType field_0x1874;  // 0x1874
     f32 sound_cooldown;  // 0x1878: the time until fn_7100836908 plays a sound again
 };
 static_assert(sizeof(CGun) == 0x1880, "CGun size");
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
-static_assert(offsetof(CGun, projectile_def) == 0x10, "CGun::projectile_def");
+static_assert(offsetof(CGun, field_0x10) == 0x10, "CGun::field_0x10");
 static_assert(offsetof(CGun, actor) == 0x18, "CGun::actor");
 static_assert(offsetof(CGun, id) == 0x20, "CGun::id");
 static_assert(offsetof(CGun, required_item) == 0x28, "CGun::required_item");
@@ -111,6 +111,6 @@ static_assert(offsetof(CGun, effects_loaded) == 0x1870, "CGun::effects_loaded");
 static_assert(offsetof(CGun, possessed) == 0x1871, "CGun::possessed");
 static_assert(offsetof(CGun, hold_fire) == 0x1872, "CGun::hold_fire");
 static_assert(offsetof(CGun, hold_fire_requested) == 0x1873, "CGun::hold_fire_requested");
-static_assert(offsetof(CGun, weapon_type) == 0x1874, "CGun::weapon_type");
+static_assert(offsetof(CGun, field_0x1874) == 0x1874, "CGun::field_0x1874");
 static_assert(offsetof(CGun, sound_cooldown) == 0x1878, "CGun::sound_cooldown");
 #pragma GCC diagnostic pop

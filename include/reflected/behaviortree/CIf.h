@@ -33,33 +33,33 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CIf() override;
-    behaviortree::CBehavior* condition = nullptr;  // 0x58
-    behaviortree::CBehavior* then_branch = nullptr;  // 0x60
-    behaviortree::CBehavior* else_branch = nullptr;  // 0x68
-    behaviortree::SStatus::Enum condition_result;  // 0x70
-    behaviortree::SStatus::Enum last_condition_status;  // 0x74
-    behaviortree::SStatus::Enum branch_status;  // 0x78
-    bool condition_running = false;  // 0x7c
-    bool branch_running = false;  // 0x7d
-    bool aborting = false;  // 0x7e
-    bool branch_aborting = false;  // 0x7f
+    behaviortree::CBehavior* field_0x58 = nullptr;  // 0x58
+    behaviortree::CBehavior* field_0x60 = nullptr;  // 0x60
+    behaviortree::CBehavior* field_0x68 = nullptr;  // 0x68
+    behaviortree::SStatus::Enum field_0x70;  // 0x70
+    behaviortree::SStatus::Enum field_0x74;  // 0x74
+    behaviortree::SStatus::Enum field_0x78;  // 0x78
+    bool field_0x7c = false;  // 0x7c
+    bool field_0x7d = false;  // 0x7d
+    bool field_0x7e = false;  // 0x7e
+    bool field_0x7f = false;  // 0x7f
     bool condition_aborting = false;  // 0x80
-    bool condition_confirmed = false;  // 0x81
+    bool field_0x81 = false;  // 0x81
 };
 }  // namespace behaviortree
 static_assert(sizeof(behaviortree::CIf) == 0x88, "behaviortree::CIf size");
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
-static_assert(offsetof(behaviortree::CIf, condition) == 0x58, "behaviortree::CIf::condition");
-static_assert(offsetof(behaviortree::CIf, then_branch) == 0x60, "behaviortree::CIf::then_branch");
-static_assert(offsetof(behaviortree::CIf, else_branch) == 0x68, "behaviortree::CIf::else_branch");
-static_assert(offsetof(behaviortree::CIf, condition_result) == 0x70, "behaviortree::CIf::condition_result");
-static_assert(offsetof(behaviortree::CIf, last_condition_status) == 0x74, "behaviortree::CIf::last_condition_status");
-static_assert(offsetof(behaviortree::CIf, branch_status) == 0x78, "behaviortree::CIf::branch_status");
-static_assert(offsetof(behaviortree::CIf, condition_running) == 0x7c, "behaviortree::CIf::condition_running");
-static_assert(offsetof(behaviortree::CIf, branch_running) == 0x7d, "behaviortree::CIf::branch_running");
-static_assert(offsetof(behaviortree::CIf, aborting) == 0x7e, "behaviortree::CIf::aborting");
-static_assert(offsetof(behaviortree::CIf, branch_aborting) == 0x7f, "behaviortree::CIf::branch_aborting");
+static_assert(offsetof(behaviortree::CIf, field_0x58) == 0x58, "behaviortree::CIf::field_0x58");
+static_assert(offsetof(behaviortree::CIf, field_0x60) == 0x60, "behaviortree::CIf::field_0x60");
+static_assert(offsetof(behaviortree::CIf, field_0x68) == 0x68, "behaviortree::CIf::field_0x68");
+static_assert(offsetof(behaviortree::CIf, field_0x70) == 0x70, "behaviortree::CIf::field_0x70");
+static_assert(offsetof(behaviortree::CIf, field_0x74) == 0x74, "behaviortree::CIf::field_0x74");
+static_assert(offsetof(behaviortree::CIf, field_0x78) == 0x78, "behaviortree::CIf::field_0x78");
+static_assert(offsetof(behaviortree::CIf, field_0x7c) == 0x7c, "behaviortree::CIf::field_0x7c");
+static_assert(offsetof(behaviortree::CIf, field_0x7d) == 0x7d, "behaviortree::CIf::field_0x7d");
+static_assert(offsetof(behaviortree::CIf, field_0x7e) == 0x7e, "behaviortree::CIf::field_0x7e");
+static_assert(offsetof(behaviortree::CIf, field_0x7f) == 0x7f, "behaviortree::CIf::field_0x7f");
 static_assert(offsetof(behaviortree::CIf, condition_aborting) == 0x80, "behaviortree::CIf::condition_aborting");
-static_assert(offsetof(behaviortree::CIf, condition_confirmed) == 0x81, "behaviortree::CIf::condition_confirmed");
+static_assert(offsetof(behaviortree::CIf, field_0x81) == 0x81, "behaviortree::CIf::field_0x81");
 #pragma GCC diagnostic pop

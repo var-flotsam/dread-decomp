@@ -40,10 +40,10 @@ public:
     base::global::CStrId sUsableEntity;  // 0x60
     base::global::CStrId sDefaultUseAction;  // 0x68
     base::global::CStrId sDefaultAbortAction;  // 0x70
-    base::global::CStrId left_use_action;  // 0x78
-    base::global::CStrId left_abort_action;  // 0x80
-    base::global::CStrId right_use_action;  // 0x88
-    base::global::CStrId right_abort_action;  // 0x90
+    base::global::CStrId field_0x78;  // 0x78
+    base::global::CStrId field_0x80;  // 0x80
+    base::global::CStrId field_0x88;  // 0x88
+    base::global::CStrId field_0x90;  // 0x90
     // Documented unknown (data/documented_unknowns.csv)
     base::global::CStrId field_0x98;  // 0x98
     // Documented unknown (data/documented_unknowns.csv)
@@ -63,10 +63,10 @@ static_assert(offsetof(CSmartObjectComponent, sOnUseSuccess) == 0x58, "CSmartObj
 static_assert(offsetof(CSmartObjectComponent, sUsableEntity) == 0x60, "CSmartObjectComponent::sUsableEntity");
 static_assert(offsetof(CSmartObjectComponent, sDefaultUseAction) == 0x68, "CSmartObjectComponent::sDefaultUseAction");
 static_assert(offsetof(CSmartObjectComponent, sDefaultAbortAction) == 0x70, "CSmartObjectComponent::sDefaultAbortAction");
-static_assert(offsetof(CSmartObjectComponent, left_use_action) == 0x78, "CSmartObjectComponent::left_use_action");
-static_assert(offsetof(CSmartObjectComponent, left_abort_action) == 0x80, "CSmartObjectComponent::left_abort_action");
-static_assert(offsetof(CSmartObjectComponent, right_use_action) == 0x88, "CSmartObjectComponent::right_use_action");
-static_assert(offsetof(CSmartObjectComponent, right_abort_action) == 0x90, "CSmartObjectComponent::right_abort_action");
+static_assert(offsetof(CSmartObjectComponent, field_0x78) == 0x78, "CSmartObjectComponent::field_0x78");
+static_assert(offsetof(CSmartObjectComponent, field_0x80) == 0x80, "CSmartObjectComponent::field_0x80");
+static_assert(offsetof(CSmartObjectComponent, field_0x88) == 0x88, "CSmartObjectComponent::field_0x88");
+static_assert(offsetof(CSmartObjectComponent, field_0x90) == 0x90, "CSmartObjectComponent::field_0x90");
 static_assert(offsetof(CSmartObjectComponent, bStartEnabled) == 0xa8, "CSmartObjectComponent::bStartEnabled");
 static_assert(offsetof(CSmartObjectComponent, usable) == 0xb0, "CSmartObjectComponent::usable");
 static_assert(offsetof(CSmartObjectComponent, usable_component) == 0xb8, "CSmartObjectComponent::usable_component");

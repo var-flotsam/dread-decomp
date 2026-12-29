@@ -18,5 +18,5 @@ bool fn_7100918ef4(UnkMagmaKraid_b47* kraid) {
     auto* self = reinterpret_cast<CMagmaKraidPistonPlatformComponent*>(kraid);
     auto* o = reinterpret_cast<CMagnetSurfaceComponent*>(
         base::reflection::refl_FindTyped<UnkRefl_fn_71005b6320>(self->entity));
-    return o && o->attached_actor != nullptr;
+    return o && o->field_0x30 != nullptr;
 }

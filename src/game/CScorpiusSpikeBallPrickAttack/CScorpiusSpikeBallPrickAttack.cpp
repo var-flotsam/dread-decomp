@@ -17,7 +17,7 @@ static inline void CopyLayers_sbp(char* self, const char* other) {
     *reinterpret_cast<void***>(self) = &g_unk_7101a60490[2];
     to->scorpius_char_class = from->scorpius_char_class;
     *reinterpret_cast<void***>(self) = &g_unk_7101a60a90[2];
-    __builtin_memcpy(&to->countdown, &from->countdown, 24);
+    __builtin_memcpy(&to->field_0x30, &from->field_0x30, 24);
 }
 
 void fn_710068bd4c(char* self, const char* other) { CopyLayers_sbp(self, other); }

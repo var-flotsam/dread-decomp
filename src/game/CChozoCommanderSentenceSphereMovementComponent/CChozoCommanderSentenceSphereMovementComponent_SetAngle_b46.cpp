@@ -17,6 +17,6 @@ UnkReflValue fn_71004593bc(void*, char* obj, UnkReflValue* const* args) {
         reinterpret_cast<const UnkReflTypedPtr*>(obj)->ptr);
     f32 degrees = *refl_ArgValue<f32>(args[0]);
     target->fRotationSpeedDeg = degrees;
-    target->rotation_speed = (f32)(degrees * 3.14159265358979323846 / 180.0);
+    target->field_0x138 = (f32)(degrees * 3.14159265358979323846 / 180.0);
     return refl_EmptyValue();
 }

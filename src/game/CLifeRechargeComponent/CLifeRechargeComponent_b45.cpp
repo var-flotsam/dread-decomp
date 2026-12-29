@@ -34,7 +34,7 @@ bool UnkCanRecharge_b45a2(UnkLifeRecharge_b45a2* self) {
         can = false;
         flag = false;
     }
-    reinterpret_cast<GUI::CHUD*>(menu->field_0x2d0)->ship_recharge_in_use = flag;
+    reinterpret_cast<GUI::CHUD*>(menu->field_0x2d0)->field_0x235 = flag;
     return can;
 }
 

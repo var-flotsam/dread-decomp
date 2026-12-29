@@ -28,22 +28,22 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CKraidBouncingCreaturesMovementComponent() override;
-    CCharClassKraidBouncingCreaturesMovementComponent* kraid_bouncing_creatures_movement_def;  // 0x5d0
-    f32 vertical_dir = -1.0f;  // 0x5d8
+    CCharClassKraidBouncingCreaturesMovementComponent* field_0x5d0;  // 0x5d0
+    f32 field_0x5d8 = -1.0f;  // 0x5d8
     f32 squash_progress = 1.0f;  // 0x5dc
-    s32 squash_step = 0;  // 0x5e0
+    s32 field_0x5e0 = 0;  // 0x5e0
     // Documented unknown (data/documented_unknowns.csv)
     bool field_0x5e4 = false;  // 0x5e4
-    base::math::CVector3D last_normal = {};  // 0x5e8
-    base::math::CVector3D bounce_velocity = {};  // 0x5f4
+    base::math::CVector3D field_0x5e8 = {};  // 0x5e8
+    base::math::CVector3D field_0x5f4 = {};  // 0x5f4
 };
 static_assert(sizeof(CKraidBouncingCreaturesMovementComponent) == 0x600, "CKraidBouncingCreaturesMovementComponent size");
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
-static_assert(offsetof(CKraidBouncingCreaturesMovementComponent, kraid_bouncing_creatures_movement_def) == 0x5d0, "CKraidBouncingCreaturesMovementComponent::kraid_bouncing_creatures_movement_def");
-static_assert(offsetof(CKraidBouncingCreaturesMovementComponent, vertical_dir) == 0x5d8, "CKraidBouncingCreaturesMovementComponent::vertical_dir");
+static_assert(offsetof(CKraidBouncingCreaturesMovementComponent, field_0x5d0) == 0x5d0, "CKraidBouncingCreaturesMovementComponent::field_0x5d0");
+static_assert(offsetof(CKraidBouncingCreaturesMovementComponent, field_0x5d8) == 0x5d8, "CKraidBouncingCreaturesMovementComponent::field_0x5d8");
 static_assert(offsetof(CKraidBouncingCreaturesMovementComponent, squash_progress) == 0x5dc, "CKraidBouncingCreaturesMovementComponent::squash_progress");
-static_assert(offsetof(CKraidBouncingCreaturesMovementComponent, squash_step) == 0x5e0, "CKraidBouncingCreaturesMovementComponent::squash_step");
-static_assert(offsetof(CKraidBouncingCreaturesMovementComponent, last_normal) == 0x5e8, "CKraidBouncingCreaturesMovementComponent::last_normal");
-static_assert(offsetof(CKraidBouncingCreaturesMovementComponent, bounce_velocity) == 0x5f4, "CKraidBouncingCreaturesMovementComponent::bounce_velocity");
+static_assert(offsetof(CKraidBouncingCreaturesMovementComponent, field_0x5e0) == 0x5e0, "CKraidBouncingCreaturesMovementComponent::field_0x5e0");
+static_assert(offsetof(CKraidBouncingCreaturesMovementComponent, field_0x5e8) == 0x5e8, "CKraidBouncingCreaturesMovementComponent::field_0x5e8");
+static_assert(offsetof(CKraidBouncingCreaturesMovementComponent, field_0x5f4) == 0x5f4, "CKraidBouncingCreaturesMovementComponent::field_0x5f4");
 #pragma GCC diagnostic pop

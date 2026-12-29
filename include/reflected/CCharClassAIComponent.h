@@ -168,7 +168,7 @@ public:
     f32 field_0x39c = 2.0f;  // 0x39c
     // Documented unknown (data/documented_unknowns.csv)
     bool field_0x3a0 = true;  // 0x3a0
-    bool splits_navmesh_edges = false;  // 0x3a1
+    bool field_0x3a1 = false;  // 0x3a1
     base::math::CVector2D vNavMeshAStarExtraSize = {};  // 0x3a4
     f32 aim_angle_range = 6.2831855f;  // 0x3ac: the angle span the aim animation covers, in radians
     bool bAllowsTrespass;  // 0x3b0
@@ -343,7 +343,7 @@ static_assert(offsetof(CCharClassAIComponent, bStartShouldTargetBeReachableForDe
 static_assert(offsetof(CCharClassAIComponent, bEndShouldTargetBeReachableForDetection) == 0x398, "CCharClassAIComponent::bEndShouldTargetBeReachableForDetection");
 static_assert(offsetof(CCharClassAIComponent, bStartCanSeeThroughOpticCamo) == 0x399, "CCharClassAIComponent::bStartCanSeeThroughOpticCamo");
 static_assert(offsetof(CCharClassAIComponent, bEndCanSeeThroughOpticCamo) == 0x39a, "CCharClassAIComponent::bEndCanSeeThroughOpticCamo");
-static_assert(offsetof(CCharClassAIComponent, splits_navmesh_edges) == 0x3a1, "CCharClassAIComponent::splits_navmesh_edges");
+static_assert(offsetof(CCharClassAIComponent, field_0x3a1) == 0x3a1, "CCharClassAIComponent::field_0x3a1");
 static_assert(offsetof(CCharClassAIComponent, vNavMeshAStarExtraSize) == 0x3a4, "CCharClassAIComponent::vNavMeshAStarExtraSize");
 static_assert(offsetof(CCharClassAIComponent, aim_angle_range) == 0x3ac, "CCharClassAIComponent::aim_angle_range");
 static_assert(offsetof(CCharClassAIComponent, bAllowsTrespass) == 0x3b0, "CCharClassAIComponent::bAllowsTrespass");

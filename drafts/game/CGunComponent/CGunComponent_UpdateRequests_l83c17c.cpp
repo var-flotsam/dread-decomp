@@ -192,8 +192,8 @@ void ClearCharge(CGunComponent* self) {
 void EndCharge(CGunComponent* self) {
     if (!self->charging)
         return;
-    self->release_when_allowed = false;
-    if (self->keep_charge)
+    self->field_0x131 = false;
+    if (self->field_0x188)
         return;
     if (self->charge_time >= self->charge_min_time) {
         if (UnkGunWeapon_l83c17c* gun = GunInUse(self))

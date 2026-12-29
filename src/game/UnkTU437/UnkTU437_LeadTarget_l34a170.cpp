@@ -236,8 +236,8 @@ void fn_710034a170(UnkAimUpdate_l351830* component, f32 dt, bool lead) {
             auto* gun = static_cast<CGun*>(fn_710083cd30(static_cast<UnkComponent_710035131c*>(self->owner->guns)));
             const CCharClassMissileMovement* missile = nullptr;
             bool is_missile = false;
-            if (gun->projectile_def.data != &g_string_pool->empty) {
-                missile = MissileOf_l34a170(gun->projectile_def);
+            if (gun->field_0x10.data != &g_string_pool->empty) {
+                missile = MissileOf_l34a170(gun->field_0x10);
                 if (missile) {
                     if (UnkLeadActor_l34a170* held = HeldActor_l34a170(record->held))
                         record->point =

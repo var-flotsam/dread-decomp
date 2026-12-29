@@ -32,20 +32,20 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CDemolitionBlockComponent() override;
-    base::reflection::PropertyBlackboardIds blackboard_ids;  // 0x80
+    base::reflection::PropertyBlackboardIds field_0x80;  // 0x80
     bool used_at_restore;  // 0xb8
-    bool unused_at_restore;  // 0xb9
-    AnimationListener animation_listener;  // 0xc0
+    bool field_0xb9;  // 0xb9
+    AnimationListener field_0xc0;  // 0xc0
     base::global::CRntVector<CGameLink<CEntity>> vObjsToEnable;  // 0xe0
     base::global::CRntVector<CGameLink<CEntity>> vObjsToDisable;  // 0x108
 };
 static_assert(sizeof(CDemolitionBlockComponent) == 0x130, "CDemolitionBlockComponent size");
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
-static_assert(offsetof(CDemolitionBlockComponent, blackboard_ids) == 0x80, "CDemolitionBlockComponent::blackboard_ids");
+static_assert(offsetof(CDemolitionBlockComponent, field_0x80) == 0x80, "CDemolitionBlockComponent::field_0x80");
 static_assert(offsetof(CDemolitionBlockComponent, used_at_restore) == 0xb8, "CDemolitionBlockComponent::used_at_restore");
-static_assert(offsetof(CDemolitionBlockComponent, unused_at_restore) == 0xb9, "CDemolitionBlockComponent::unused_at_restore");
-static_assert(offsetof(CDemolitionBlockComponent, animation_listener) == 0xc0, "CDemolitionBlockComponent::animation_listener");
+static_assert(offsetof(CDemolitionBlockComponent, field_0xb9) == 0xb9, "CDemolitionBlockComponent::field_0xb9");
+static_assert(offsetof(CDemolitionBlockComponent, field_0xc0) == 0xc0, "CDemolitionBlockComponent::field_0xc0");
 static_assert(offsetof(CDemolitionBlockComponent, vObjsToEnable) == 0xe0, "CDemolitionBlockComponent::vObjsToEnable");
 static_assert(offsetof(CDemolitionBlockComponent, vObjsToDisable) == 0x108, "CDemolitionBlockComponent::vObjsToDisable");
 #pragma GCC diagnostic pop
