@@ -3,8 +3,6 @@
 // enabling and re-sending requests), the slot lists at +0xe0 (erasing and stopping nodes) and the two
 // string-id sets at +0x130 and +0x178.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
-#include <new>
-
 #include "base/global/CRntDictionary.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
@@ -24,6 +22,7 @@
 #include "game/sound/CMusicManager.h"
 #include "game/sound/CMusicManager/CTunableMusicManager.h"
 #include "game/sound/UnkMusicPathVec.h"
+#include "game/sound/UnkMusicSlotArray.h"
 #include "reflected/base/snd/CSoundSystemATK/CTunableSoundSystemATK.h"
 #include "types.h"
 
@@ -295,32 +294,9 @@ UnkNode_0x68* fn_7100fd8f98(UnkNodeList_b0019* list, UnkNode_0x68* node) {
     return nullptr;
 }
 
-struct UnkSlotArray_b0019 {
-    UnkMusicSlot_0x38* data;
-    u32 count;
-    u32 capacity;
-    u32 step;
-    bool autoGrow;
-
-    inline UnkMusicSlot_0x38& operator[](u32 index) {
-        if (autoGrow && count <= index) {
-            u32 n = capacity;
-            if (capacity <= index && step != 0)
-                n = (index / step + 1) * step;
-            auto* v = reinterpret_cast<base::global::CRntVector<UnkMusicSlot_0x38>*>(this);
-            fn_7100fde040(v, n);
-            fn_7100fde040(v, index + 1);
-            for (u32 i = count; i < index + 1; ++i)
-                new (&data[i]) UnkMusicSlot_0x38();
-            count = index + 1;
-        }
-        return data[index];
-    }
-};
-
 struct UnkMusicSlots_b0019 {
     u8 pad_0x0[0xe0];
-    UnkSlotArray_b0019 slots;  // 0xe0
+    UnkMusicSlotArray slots;  // 0xe0
 };
 
 // Erases every node of the slot whose name is the given id.

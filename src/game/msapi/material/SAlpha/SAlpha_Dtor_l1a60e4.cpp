@@ -7,6 +7,7 @@
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "game/msapi/material/SAlpha.h"
+#include "game/msapi/material/UnkMaterialElem.h"
 #include "types.h"
 
 using base::global::CRntVector;
@@ -14,16 +15,11 @@ using base::global::CStrId;
 
 struct UnkMaterialReset_ovb0098;
 
-// An element destroyed through its vtable's slot 1 (the complete destructor).
-struct UnkMaterialElem_l1a60e4 {
-    virtual void vf_0x0();
-    virtual ~UnkMaterialElem_l1a60e4();
-};
 // A named value block (0x38 bytes) and a pass (0x60 bytes).
-struct UnkMaterialValue_l1a60e4 : UnkMaterialElem_l1a60e4 {
+struct UnkMaterialValue_l1a60e4 : UnkMaterialElem {
     u8 pad_0x8[0x30];
 };
-struct UnkMaterialPass_l1a60e4 : UnkMaterialElem_l1a60e4 {
+struct UnkMaterialPass_l1a60e4 : UnkMaterialElem {
     u8 pad_0x8[0x58];
 };
 
