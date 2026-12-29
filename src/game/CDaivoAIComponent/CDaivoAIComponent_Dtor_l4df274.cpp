@@ -4,8 +4,8 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkCloneHelpers.h"
 #include "base/UnkDestructors.h"
-#include "game/CAttack.h"
 #include "game/CDaivoAIComponent.h"
+#include "game/UnkAttackDtorBase.h"
 #include "game/UnkTU341.h"
 #include "types.h"
 
@@ -28,13 +28,7 @@ struct UnkDaivoPath_l4df274 {
     ~UnkDaivoPath_l4df274() { fn_7101059d40(reinterpret_cast<char*>(this)); }
 };
 
-// The attack base: its destructor is fn_71003606c0.
-struct UnkDaivoAttackBase_l4df274 {
-    void** vtable;
-    ~UnkDaivoAttackBase_l4df274() { fn_71003606c0(this); }
-};
-
-struct UnkDaivoAttack_l4df274 : UnkDaivoAttackBase_l4df274 {
+struct UnkDaivoAttack_l4df274 : UnkAttackDtorBase {
     u8 pad_0x8[0x28];
     UnkDaivoPath_l4df274 path;  // 0x30
     ~UnkDaivoAttack_l4df274() { vtable = &g_unk_7101a40548[2]; }

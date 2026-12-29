@@ -3,11 +3,10 @@
 // then the base AI component's destructor (fn_7100661914).
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
-#include "game/CAbilityGhostAura.h"
-#include "game/CAttack.h"
 #include "game/CRobotAIComponent.h"
 #include "game/CShakernautAIComponent.h"
-#include "game_s2/WeakHandle.h"
+#include "game/UnkAttackDtorBase.h"
+#include "game/UnkWeakListener.h"
 #include "types.h"
 
 extern void* g_unk_7101a62a50[];  // the first attack's vtable
@@ -28,43 +27,16 @@ struct UnkShakernautEntry_l6ad518 {
     UnkShakernautRef_l6ad518 ref;  // 0x18
 };
 
-// A listener that unregisters from its link's owner (fn_710117b3f0) on destruction.
-struct UnkShakernautListener_l6ad518 {
-    void** vtable;
-    u8 pad_0x8[0x10];
-    WeakHandle* link;
-
-    ~UnkShakernautListener_l6ad518() {
-        vtable = &g_unk_7101a22d48[2];
-        if (WeakHandle* l = link) {
-            bool held = true;
-            if (UnkWeakTarget* target = l->target) {
-                fn_710117b3f0(target, this);
-                l = link;
-                held = l != nullptr;
-            }
-            if (held && --l->ref_count == 0)
-                l->vf_0x10();
-        }
-    }
-};
-
-// The attack base: its destructor is fn_71003606c0.
-struct UnkShakernautAttackBase_l6ad518 {
-    void** vtable;
-    ~UnkShakernautAttackBase_l6ad518() { fn_71003606c0(this); }
-};
-
-struct UnkShakernautAttackA_l6ad518 : UnkShakernautAttackBase_l6ad518 {
+struct UnkShakernautAttackA_l6ad518 : UnkAttackDtorBase {
     u8 pad_0x8[0x30];
-    UnkShakernautListener_l6ad518 listener;  // 0x38
+    UnkWeakListener listener;  // 0x38
     u8 pad_0x58[0x10];
     ~UnkShakernautAttackA_l6ad518() { vtable = &g_unk_7101a62a50[2]; }
 };
 
-struct UnkShakernautAttackB_l6ad518 : UnkShakernautAttackBase_l6ad518 {
+struct UnkShakernautAttackB_l6ad518 : UnkAttackDtorBase {
     u8 pad_0x8[0x30];
-    UnkShakernautListener_l6ad518 listener;  // 0x38
+    UnkWeakListener listener;  // 0x38
     u8 pad_0x58[0x10];
     ~UnkShakernautAttackB_l6ad518() { vtable = &g_unk_7101a62b48[2]; }
 };

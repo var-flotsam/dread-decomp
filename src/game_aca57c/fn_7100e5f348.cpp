@@ -5,37 +5,13 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
+#include "base/UnkMovableStrId.h"
 #include "base/global/CRntVector.h"
-#include "base/global/CStrId.h"
 #include "game/UnkArray_untyped.h"
 #include "game/UnkBounds.h"
 #include "types.h"
 
 using namespace base::global;
-
-// A string id: moving leaves the pool's empty string behind; the destructor decrements and tests
-// in two steps (the original reloads the id after the decrement).
-struct UnkReleasedStrId_e5f348 {
-    StringPoolEntry* data;
-
-    UnkReleasedStrId_e5f348(const UnkReleasedStrId_e5f348& other) : data(other.data) {
-        if (&g_string_pool->empty != data)
-            ++data->ref_count;
-    }
-    UnkReleasedStrId_e5f348(UnkReleasedStrId_e5f348&& other) : data(other.data) { other.data = &g_string_pool->empty; }
-    ~UnkReleasedStrId_e5f348() {
-        if (StringPool* pool = g_string_pool) {
-            if (data && data != &pool->empty) {
-                --data->ref_count;
-                if (data->ref_count == 0) {
-                    StringPool_Release(pool, data);
-                    pool = g_string_pool;
-                }
-            }
-            data = &pool->empty;
-        }
-    }
-};
 
 struct UnkRecordA8 {
     UnkArray field_0x0;
@@ -63,7 +39,7 @@ static_assert(sizeof(UnkRecordA8) == 0xa8, "UnkRecordA8 layout");
 
 struct UnkRecordIdArray {
     UnkRecordA8* records;
-    UnkReleasedStrId_e5f348* ids;
+    UnkMovableStrId* ids;
     u32 count;
     u32 capacity;
     u32 field_0x18;
@@ -77,7 +53,8 @@ void fn_7100e5f348(UnkRecordIdArray* self, u32 n) {
     if (self->capacity >= n)
         return;
     auto* records = static_cast<UnkRecordA8*>(self->allocator->Allocate((u64)n * sizeof(UnkRecordA8), 8, self->flags));
-    auto* ids = static_cast<UnkReleasedStrId_e5f348*>(self->allocator->Allocate((u64)n * sizeof(UnkReleasedStrId_e5f348), 8, self->flags));
+    auto* ids = static_cast<UnkMovableStrId*>(
+        self->allocator->Allocate((u64)n * sizeof(UnkMovableStrId), 8, self->flags));
     if (UnkRecordA8* old = self->records) {
         for (u32 i = 0; i < self->count; ++i) {
             new (&records[i]) UnkRecordA8(static_cast<UnkRecordA8&&>(old[i]));
@@ -85,11 +62,11 @@ void fn_7100e5f348(UnkRecordIdArray* self, u32 n) {
         }
         self->allocator->Free(self->records);
     }
-    if (UnkReleasedStrId_e5f348* old = self->ids) {
-        UnkReleasedStrId_e5f348* dst = ids;
+    if (UnkMovableStrId* old = self->ids) {
+        UnkMovableStrId* dst = ids;
         for (u32 i = 0; i < self->count; ++i, ++old, ++dst) {
-            new (dst) UnkReleasedStrId_e5f348(static_cast<UnkReleasedStrId_e5f348&&>(*old));
-            old->~UnkReleasedStrId_e5f348();
+            new (dst) UnkMovableStrId(static_cast<UnkMovableStrId&&>(*old));
+            old->~UnkMovableStrId();
         }
         self->allocator->Free(self->ids);
     }
@@ -105,8 +82,8 @@ void fn_7100e5f748(UnkRecordIdArray* self) {
         return;
     auto* records = static_cast<UnkRecordA8*>(
         self->allocator->Allocate((u64)self->count * sizeof(UnkRecordA8), 8, self->flags));
-    auto* ids = static_cast<UnkReleasedStrId_e5f348*>(
-        self->allocator->Allocate((u64)self->count * sizeof(UnkReleasedStrId_e5f348), 8, self->flags));
+    auto* ids = static_cast<UnkMovableStrId*>(
+        self->allocator->Allocate((u64)self->count * sizeof(UnkMovableStrId), 8, self->flags));
     if (UnkRecordA8* old = self->records) {
         for (u32 i = 0; i < self->count; ++i) {
             new (&records[i]) UnkRecordA8(static_cast<UnkRecordA8&&>(old[i]));
@@ -114,11 +91,11 @@ void fn_7100e5f748(UnkRecordIdArray* self) {
         }
         self->allocator->Free(self->records);
     }
-    if (UnkReleasedStrId_e5f348* old = self->ids) {
-        UnkReleasedStrId_e5f348* dst = ids;
+    if (UnkMovableStrId* old = self->ids) {
+        UnkMovableStrId* dst = ids;
         for (u32 i = 0; i < self->count; ++i, ++old, ++dst) {
-            new (dst) UnkReleasedStrId_e5f348(*old);
-            old->~UnkReleasedStrId_e5f348();
+            new (dst) UnkMovableStrId(*old);
+            old->~UnkMovableStrId();
         }
         self->allocator->Free(self->ids);
     }
