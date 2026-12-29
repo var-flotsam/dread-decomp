@@ -8,54 +8,10 @@
 #include "game/CDizzeanSwarmControllerComponent.h"
 #include "game/UnkEntry_bbd.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkPointerArray_7100727c94.h"
 #include "game/UnkTU2553.h"
 #include "game/UnkTU2560.h"
 #include "types.h"
-
-// A fixed-capacity list of owners (the count, then the items).
-struct UnkOwnerList_l727c94 {
-    u32 count;
-    u8 storage[32 * sizeof(void*)];
-
-    void** items() { return reinterpret_cast<void**>(&storage); }
-
-    // Grows or shrinks to `n` items, the new ones null.
-    void Resize(u32 n) {
-        u32 old = count;
-        if (old < n) {
-            u32 used = old * sizeof(void*);  // bytes
-            __builtin_memset(storage + used, 0, (u64)(n - old) * sizeof(void*));
-        } else if (old == n) {
-            return;
-        }
-        count = n;
-    }
-
-    void** begin() { return items(); }
-    void** end() { return items() + count; }
-
-    void** Find(void* item) {
-        void** it = begin();
-        for (void** last = end(); it != last; ++it)
-            if (*it == item)
-                break;
-        return it;
-    }
-
-    // Removes the item at `it`, moving the ones after it down (as the engine's
-    // arrays copy their elements).
-    void Erase(void** it) {
-        for (void** next = it + 1; next != end(); ++next)
-            next[-1] = *next;
-        Resize(count - 1);
-    }
-
-    void Remove(void* item) {
-        void** it = Find(item);
-        if (it != end())
-            Erase(it);
-    }
-};
 
 struct UnkScene_l727c94 {
     u8 pad_0x0[0x2b0];
@@ -64,7 +20,7 @@ struct UnkScene_l727c94 {
 
 struct UnkBillboardOwners_l727c94 {
     u8 pad_0x0[0x848];
-    UnkOwnerList_l727c94 list;
+    UnkPointerArray_7100727c94 list;
 };
 
 struct UnkBillboardActor_l727c94 {

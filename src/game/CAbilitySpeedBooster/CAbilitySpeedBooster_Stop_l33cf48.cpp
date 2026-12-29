@@ -4,7 +4,6 @@
 // (+0x3a0), and, unless fn_7100df5a4c says otherwise, clears two timeline keys.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../game_s2/UnkSpitSend.h"
-#include "base/StateMachine.h"
 #include "base/math/Matrix44.h"
 #include "base/reflection/CClass.h"
 #include "base/reflection/UnkClassGetters.h"
@@ -15,6 +14,7 @@
 #include "game/CSamusModelUpdaterComponent.h"
 #include "game/UnkActor.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkStateMachine_710033cf48.h"
 #include "game/UnkTU1730.h"
 #include "game/UnkTU2553.h"
 #include "game/UnkTimelineComponent.h"
@@ -24,54 +24,6 @@ using base::reflection::ReflectedObject;
 
 struct UnkActorTarget;
 struct UnkV4_b47;
-
-struct UnkBoostMachine_l33cf48 {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10();
-    virtual void vf_0x18();
-    virtual void vf_0x20(base::State* previous, base::State* next);
-    virtual void vf_0x28(base::State* current, base::State* next);
-
-    u64 field_0x8;
-    base::State* current;
-    base::State* previous;
-    u32 count;
-    u8 storage[16 * sizeof(base::State*)];
-    s32 pending;
-    bool busy;
-
-    base::State** begin() { return reinterpret_cast<base::State**>(storage); }
-    base::State** end() { return begin() + count; }
-
-    base::State* Find(s32 id) {
-        base::State** it = begin();
-        for (; it != end(); ++it) {
-            if ((*it)->id == id)
-                break;
-        }
-        return it != end() ? *it : nullptr;
-    }
-
-    void Request(s32 id) {
-        pending = id;
-        if (busy)
-            return;
-        if (!current || current->id != id) {
-            if (base::State* next = Find(id)) {
-                if (current) {
-                    current->OnLeave(id);
-                    vf_0x28(current, next);
-                }
-                previous = current;
-                current = next;
-                next->OnEnter(previous ? previous->id : 4);
-                vf_0x20(previous, next);
-            }
-        }
-        pending = 4;
-    }
-};
 
 struct UnkBoostOwner_l33cf48 {
     u8 pad_0x0[0x30];
@@ -101,7 +53,7 @@ struct UnkSpeedBooster_l33cf48 {
     u8 pad_0x394[0x3a0 - 0x394];
     bool facing;  // 0x3a0
     u8 pad_0x3a1[0x3a8 - 0x3a1];
-    UnkBoostMachine_l33cf48 machine;  // 0x3a8
+    UnkStateMachine_710033cf48 machine;  // 0x3a8
 };
 static_assert(__builtin_offsetof(UnkSpeedBooster_l33cf48, machine.pending) == 0x44c, "layout");
 

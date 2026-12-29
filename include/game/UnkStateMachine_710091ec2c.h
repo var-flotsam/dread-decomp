@@ -1,0 +1,43 @@
+#pragma once
+
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "base/StateMachine.h"
+#include "base/UnkCountedArray.h"
+#include "types.h"
+
+struct UnkStateMachine_710091ec2c {
+    virtual void vf_0x0();
+    virtual void vf_0x8();
+    virtual void vf_0x10();
+    virtual void vf_0x18();
+    virtual void vf_0x20(base::State* previous, base::State* next);
+    virtual void vf_0x28(base::State* current, base::State* next);
+
+    u64 field_0x8;
+    base::State* current;
+    base::State* previous;
+    base::UnkCountedArray<base::State*, 16> states;
+    u32 pending;
+    bool busy;
+
+    // Switches to state `id` unless the machine is busy; `none` is the id reported when there was no state.
+    void Request(u32 id, u32 none) {
+        pending = id;
+        if (busy)
+            return;
+        base::State* from = current;
+        if (!from || from->id != id) {
+            if (base::State* next = base::FindState(states, id)) {
+                if (from) {
+                    from->OnLeave(id);
+                    vf_0x28(current, next);
+                }
+                previous = current;
+                current = next;
+                next->OnEnter(previous ? previous->id : none);
+                vf_0x20(previous, next);
+            }
+        }
+        pending = none;
+    }
+};
