@@ -1,6 +1,6 @@
 #pragma once
 
-// One object that 2 files viewed in part (fn_710035e5f8 is declared with it in both; both views are 0x50 bytes, the members both name agree).
+// One object that files viewed in part (fn_710035e5f8 is declared with it; the views are 0x50 bytes, the members they name agree).
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 #include "base/math/UnkSegment2D.h"

@@ -1,6 +1,6 @@
 #pragma once
 
-// One object that 5 files viewed in part (fn_7100dec788, declared in game/UnkTU2553.h, returns it to all five; views of 456 to 632 bytes whose shared offsets agree).
+// One object that files viewed in part (fn_7100dec788, declared in game/UnkTU2553.h, returns it; views of 456 to 632 bytes whose shared offsets agree).
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 
