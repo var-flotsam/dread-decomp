@@ -9,6 +9,7 @@
 #include "game/CAbilityEnergyWave.h"
 #include "game/CAnimationComponent.h"
 #include "game/CInputComponent.h"
+#include "game/UnkPlayerMovementD_b0204.h"
 #include "game/UnkTU2732.h"
 #include "game/UnkTimelineCalls.h"
 #include "types.h"
@@ -21,46 +22,12 @@ struct UnkDoorKeyOwner_dae8a4;
 extern CStrId g_unk_7172a03e20 __attribute__((visibility("hidden")));
 extern CStrId g_unk_7172a03e38 __attribute__((visibility("hidden")));
 
-struct UnkMovementOwner_l0d7d0c {
-    u8 pad_0x0[0x1d8];
-    UnkInputComponent* input;  // 0x1d8
-    u8 pad_0x1e0[0x40];
-    void* animation;  // 0x220
-    u8 pad_0x228[0xc0];
-    UnkTimelineComponent* timeline;  // 0x2e8
-};
-
-// The timeline ids the movement plays.
-struct UnkMovementIds_l0d7d0c {
-    u8 pad_0x0[0x78];
-    CStrId release;  // 0x78
-    u8 pad_0x80[0x8];
-    CStrId release_b;  // 0x88
-    CStrId release_a;  // 0x90
-};
-
-struct UnkPlayerMovementD_b0204 {
-    u8 pad_0x0[0x30];
-    UnkMovementOwner_l0d7d0c* owner;  // 0x30
-    u8 pad_0x38[0x788];
-    UnkMovementIds_l0d7d0c* ids;  // 0x7c0
-    u8 pad_0x7c8[0x10e8];
-    bool held;  // 0x18b0
-    u8 pad_0x18b1[0x3];
-    u32 field_0x18b4;
-    u32 field_0x18b8;
-    u8 pad_0x18bc[0x1c];
-    u8 item[0x8];  // 0x18d8
-};
-static_assert(__builtin_offsetof(UnkPlayerMovementD_b0204, held) == 0x18b0, "layout");
-static_assert(__builtin_offsetof(UnkPlayerMovementD_b0204, item) == 0x18d8, "layout");
-
 void fn_71010d7d0c(UnkPlayerMovementD_b0204* self, u32 kind) {
-    if (!self->held)
+    if (!self->hold.held)
         return;
-    self->held = false;
-    self->field_0x18b4 = 0;
-    self->field_0x18b8 = 0;
+    self->hold.held = false;
+    self->hold.field_0x4 = 0.0f;
+    self->hold.field_0x8 = 0.0f;
     if (!g_unk_7172729910) {
         void* list = AllocateObject(0x2208, 0x3f);
         fn_710119aee8(list);
