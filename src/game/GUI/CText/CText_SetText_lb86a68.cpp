@@ -2,6 +2,7 @@
 // local text with 0x100 bytes of inline storage and, when it differs from the text at 0x1f8, passes it
 // to fn_7100b868b0.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "base/global/UnkInlineStorage256.h"
 #include "base/global/timeline/CEvent.h"
 #include "game/GUI/CText.h"
 #include "reflected/GUI/CText.h"
@@ -20,13 +21,6 @@ struct UnkTextEntry_lb86a68 {
     void AddRef() { field_0x44++; }
 };
 
-struct UnkTextStorage_lb86a68 {
-    void* vtable;
-    u8 pad_0x8[0x100];
-    void* field_0x108;
-    u32 field_0x110;
-};
-
 struct UnkTextBase_lb86a68 {
     void* vtable;
     u8 pad_0x8[0x18];
@@ -41,7 +35,7 @@ struct UnkTextBase_lb86a68 {
 };
 
 struct UnkInlineText_lb86a68 : UnkTextBase_lb86a68 {
-    UnkTextStorage_lb86a68 storage;
+    UnkInlineStorage256 storage;
 
     explicit UnkInlineText_lb86a68(char* source) : UnkTextBase_lb86a68(&storage) {
         vtable = g_unk_7101a9fcd0 + 0x10;

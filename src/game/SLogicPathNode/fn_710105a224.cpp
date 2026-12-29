@@ -6,6 +6,7 @@
 
 #include "base/global/CRntVector.h"
 #include "game/SCameraRailNode.h"
+#include "game/UnkPolyRecord_0x58.h"
 #include "game_s2/UnkItem50.h"
 #include "types.h"
 
@@ -38,15 +39,9 @@ void fn_710105a224(UnkPolyArrayOwner_710105a224& self) {
 // The same destructors for an array of 0x58-byte polymorphic elements, with another vtable
 // (fn_7100c04570, fn_7100c0461c).
 
-struct UnkPolyElem_0x58 {
-    virtual void vf_0x0();
-    virtual ~UnkPolyElem_0x58();
-    u8 unk_0x8[0x50];
-};
-
 struct UnkPolyArrayOwner_7100c0461c {
     void** vtable;
-    base::global::CRntVector<UnkPolyElem_0x58> elems;
+    base::global::CRntVector<UnkPolyRecord_0x58> elems;
 
     ~UnkPolyArrayOwner_7100c0461c() {
         vtable = &g_unk_7101aa28d8[2];

@@ -22,6 +22,7 @@
 #include "game/UnkIdSet.h"
 #include "game/UnkSubArea.h"
 #include "game/UnkSubAreaCallbackSets.h"
+#include "game/UnkSubAreaRequestFlags.h"
 #include "game/UnkTU0.h"
 #include "game/UnkTU23.h"
 #include "game/UnkTU2510.h"
@@ -41,15 +42,9 @@ struct CSubAreaManager;
 struct UnkSubArea;
 
 // ---- fn_7100ee448c: pops the oldest queued request ----
-struct UnkReqExtra_b189 {
-    u8 field_0x0;
-    u8 field_0x1;
-    u8 field_0x2;
-};
-
 struct UnkReqSlot_b189 {
     StringPoolEntry* id;
-    UnkReqExtra_b189 extra;
+    UnkSubAreaRequestFlags extra;
 
     void ResetId() {
         if (StringPool* pool = g_string_pool) {

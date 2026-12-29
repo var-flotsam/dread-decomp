@@ -19,6 +19,9 @@
 #include "game/UnkCountedRef_A5_b67.h"
 #include "game/UnkCounted_A5_b67.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkRedenkiArea.h"
+#include "game/UnkRedenkiBillboard.h"
+#include "game/UnkRedenkiGameFlags.h"
 #include "game/UnkSwarmPoint_b65a4.h"
 #include "game/UnkSwarmRecord_b65a4.h"
 #include "game/UnkTU1159.h"
@@ -278,20 +281,9 @@ struct UnkParent_71007455dc;
 struct UnkRedenkiSwarmController;
 extern char g_unk_710164a408[];
 
-struct UnkRedenkiKeyHolder_ovb0084 {
-    u8 pad_0x0[0x30];
-    u64 field_0x30;
-};
-
-struct UnkRedenkiBillboard_ovb0084 {
-    void** vtable;
-    u8 pad_0x8[0xc8];
-    UnkRedenkiKeyHolder_ovb0084* field_0xd0;
-};
-
 struct UnkRedenkiChain2_ovb0084 {
     u8 pad_0x0[0x10];
-    UnkRedenkiBillboard_ovb0084* field_0x10;
+    UnkRedenkiBillboard* field_0x10;
 };
 
 struct UnkRedenkiChain1_ovb0084 {
@@ -314,13 +306,6 @@ struct UnkRedenkiPlayerPart_ovb0084 {
 struct UnkRedenkiPlayer_ovb0084 {
     u8 pad_0x0[0x208];
     UnkRedenkiPlayerPart_ovb0084* part;  // 0x208
-};
-
-// The game manager's two flags at +0xc4 and +0xc5.
-struct UnkRedenkiManagerFlags_ovb0084 {
-    u8 pad_0x0[0xc4];
-    bool field_0xc4;
-    bool field_0xc5;
 };
 
 struct UnkRedenkiStartTuning_ovb0084 {
@@ -357,7 +342,7 @@ static inline bool PlayerFlag() {
         reinterpret_cast<UnkRedenkiPlayer_ovb0084*>(fn_7100dec788(g_unk_7101d47310));
     if (!player || !player->part || !player->part->mode || player->part->mode->state != 6)
         return false;
-    UnkRedenkiManagerFlags_ovb0084* flags = reinterpret_cast<UnkRedenkiManagerFlags_ovb0084*>(g_unk_7101d47310);
+    UnkRedenkiGameFlags* flags = reinterpret_cast<UnkRedenkiGameFlags*>(g_unk_7101d47310);
     if (flags->field_0xc5)
         return false;
     return flags->field_0xc4;
@@ -366,15 +351,13 @@ static inline bool PlayerFlag() {
 void CRedenkiSwarmControllerComponent_InitTimersAndBuildPath(UnkRedenkiStart_ovb0084* self) {
     UnkSwarmPoint_b65a4 point;
     UnkRedenkiChain1_ovb0084* c1 = self->field_0xe8;
-    UnkRedenkiBillboard_ovb0084* billboard = nullptr;
+    UnkRedenkiBillboard* billboard = nullptr;
     if (c1 && c1->field_0x10) {
-        UnkRedenkiBillboard_ovb0084* obj = c1->field_0x10->field_0x10;
-        billboard =
-            obj && fn_710009d50c(
-                       reinterpret_cast<const CClass* (*)(UnkRedenkiBillboard_ovb0084*)>(obj->vtable[0])(obj),
-                       fn_710072be34())
-                ? obj
-                : nullptr;
+        UnkRedenkiBillboard* obj = c1->field_0x10->field_0x10;
+        billboard = obj && fn_710009d50c(reinterpret_cast<const CClass* (*)(UnkRedenkiBillboard*)>(obj->vtable[0])(obj),
+                                         fn_710072be34())
+                        ? obj
+                        : nullptr;
     }
     self->field_0x318 = -1;
     self->field_0x538 = self->tuning->field_0x4b4;
@@ -497,15 +480,6 @@ struct UnkRedenkiTarget_ovb0084 {
     f32 pathOffset;  // 0x64
 };
 
-struct UnkRedenkiArea_ovb0084 {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10();
-    virtual void vf_0x18();
-    virtual void vf_0x20();
-    virtual s32 vf_0x28();
-};
-
 struct UnkRedenkiCloseTuning_ovb0084 {
     u8 pad_0x0[0x46c];
     f32 farDistance;  // 0x46c
@@ -521,7 +495,7 @@ struct UnkRedenkiSwarmPath_ovb0084 {
 struct UnkRedenkiClose_ovb0084 {
     void** vtable;
     u8 pad_0x8[0x80 - 0x8];
-    UnkRedenkiArea_ovb0084* area;  // 0x80
+    UnkRedenkiArea* area;  // 0x80
     u8 pad_0x88[0x2c8 - 0x88];
     UnkRedenkiSwarmPath_ovb0084 path;  // 0x2c8
     u8 pad_0x2dc[0x53c - 0x2dc];
@@ -824,9 +798,9 @@ struct UnkRedenkiDart_ovb0084 {
 
 void fn_710065a37c(UnkRedenkiFxCtrl_ovb0084* self, UnkRedenkiDart_ovb0084* member) {
     member->field_0x180 = true;
-    UnkRedenkiBillboard_ovb0084* obj = self->field_0xe8->field_0x10->field_0x10;
-    UnkRedenkiBillboard_ovb0084* billboard =
-        obj && fn_710009d50c(reinterpret_cast<const CClass* (*)(UnkRedenkiBillboard_ovb0084*)>(obj->vtable[0])(obj),
+    UnkRedenkiBillboard* obj = self->field_0xe8->field_0x10->field_0x10;
+    UnkRedenkiBillboard* billboard =
+        obj && fn_710009d50c(reinterpret_cast<const CClass* (*)(UnkRedenkiBillboard*)>(obj->vtable[0])(obj),
                              fn_710072be34())
             ? obj
             : nullptr;
@@ -1049,15 +1023,13 @@ bool fn_710065ab50(UnkRedenkiHandler_ovb0084* self, UnkRedenkiMemberFx_ovb0084* 
     if (self->state != 1)
         return false;
     UnkRedenkiChain1_ovb0084* c1 = self->field_0xe8;
-    UnkRedenkiBillboard_ovb0084* billboard = nullptr;
+    UnkRedenkiBillboard* billboard = nullptr;
     if (c1 && c1->field_0x10) {
-        UnkRedenkiBillboard_ovb0084* obj = c1->field_0x10->field_0x10;
-        billboard =
-            obj && fn_710009d50c(
-                       reinterpret_cast<const CClass* (*)(UnkRedenkiBillboard_ovb0084*)>(obj->vtable[0])(obj),
-                       fn_710072be34())
-                ? obj
-                : nullptr;
+        UnkRedenkiBillboard* obj = c1->field_0x10->field_0x10;
+        billboard = obj && fn_710009d50c(reinterpret_cast<const CClass* (*)(UnkRedenkiBillboard*)>(obj->vtable[0])(obj),
+                                         fn_710072be34())
+                        ? obj
+                        : nullptr;
     }
     void* manager = g_unk_71726da048;
     if (!manager) {

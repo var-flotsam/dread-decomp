@@ -2,6 +2,7 @@
 // local text which, when it differs from the shown one, is stored with the source and the label updated.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntString.h"
+#include "base/global/UnkInlineStorage256.h"
 #include "base/global/timeline/CEvent.h"
 #include "game/GUI/CText.h"
 #include "game/UnkTU2553.h"
@@ -27,13 +28,6 @@ struct UnkWideText_lb868b0 {
     }
 };
 
-struct UnkTextStorage_lb868b0 {
-    void* vtable;
-    u8 pad_0x8[0x100];
-    void* field_0x108;
-    u32 field_0x110;
-};
-
 static inline UnkLayoutText* AsLayout(UnkWideText_lb868b0* text) {
     return reinterpret_cast<UnkLayoutText*>(text);
 }
@@ -54,7 +48,7 @@ struct UnkTextBase_lb868b0 : UnkWideText_lb868b0 {
 
 // A text with 0x100 bytes of inline storage behind it.
 struct UnkInlineText_lb868b0 : UnkTextBase_lb868b0 {
-    UnkTextStorage_lb868b0 storage;
+    UnkInlineStorage256 storage;
 
     explicit UnkInlineText_lb868b0(const char32_t* source) : UnkTextBase_lb868b0(&storage) {
         vtable = g_unk_7101a9fcd0 + 0x10;
