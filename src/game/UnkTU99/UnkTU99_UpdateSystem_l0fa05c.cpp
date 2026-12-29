@@ -6,6 +6,7 @@
 #include "base/snd/UnkSoundSystemATK.h"
 #include "base/snd/UnkSoundValuePayload.h"
 #include "base/tunable/CTunable.h"
+#include "game/UnkSndChannelFade_l0ff4e4.h"
 #include "types.h"
 
 using base::snd::UnkSoundSystemATK;
@@ -25,14 +26,6 @@ extern const u8 g_unk_7108b6ab60 __attribute__((visibility("hidden")));
 extern u8 g_unk_7108b6aec0[] __attribute__((visibility("hidden")));
 extern const s32 g_unk_7101647abc[8];
 
-struct UnkIntFade_l0fa05c {
-    s32 value;
-    s32 start;
-    s32 target;
-    f32 duration;
-    f32 time;
-};
-
 struct UnkSystem_l0fa05c {
     u8 pad_0x0[0xc4];
     f32 field_0xc4[3];  // 0xc4
@@ -40,7 +33,7 @@ struct UnkSystem_l0fa05c {
     f32 field_0xe0;
     f32 field_0xe4;
     u8 pad_0xe8[0xc];
-    UnkIntFade_l0fa05c fades[8];  // 0xf4
+    UnkSndChannelFade_l0ff4e4 fades[8];  // 0xf4
     f32 field_0x194[8];  // 0x194
     u8 pad_0x1b4[0x40];
     f32 field_0x1f4[8];  // 0x1f4
@@ -76,19 +69,19 @@ void fn_71000fa05c(UnkSystem_l0fa05c* self, f32 dt) {
     fn_71000f88b8(system);
     Pass_0xc4(self);
     for (s32 index : g_unk_7101647abc) {
-        UnkIntFade_l0fa05c& fade = self->fades[index];
-        s32 value = fade.target;
-        f32 current = fade.value;
+        UnkSndChannelFade_l0ff4e4& fade = self->fades[index];
+        s32 value = fade.to;
+        f32 current = fade.current;
         if (current - 1e-5f <= value && current + 1e-5f >= value)
             continue;
-        fade.time += dt;
-        if (fade.time < fade.duration) {
-            const f32 range = value - fade.start;
-            const f32 t = Saturate(fade.time / fade.duration);
-            const f32 start = fade.start;
+        fade.elapsed += dt;
+        if (fade.elapsed < fade.time) {
+            const f32 range = value - fade.from;
+            const f32 t = Saturate(fade.elapsed / fade.time);
+            const f32 start = fade.from;
             value = (s32)(t * range + start);
         }
-        fade.value = value;
+        fade.current = value;
     }
     fn_71000f9450(system);
     fn_71000fa70c(reinterpret_cast<UnkRamps_l0fa70c*>(self), dt);

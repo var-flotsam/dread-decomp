@@ -9,6 +9,7 @@
 #include "base/math/Vector3.h"
 #include "game/CDizzeanSwarmControllerComponent.h"
 #include "game/CLogicDroppedItemManager/CTunableDroppableBillboard.h"
+#include "game/UnkBillboardRecord.h"
 #include "game/UnkDroppableTunable.h"
 #include "game/UnkSmoothPath.h"
 #include "game/UnkTU2560.h"
@@ -21,26 +22,6 @@ using base::global::CStrId;
 using base::math::Vector3;
 
 struct UnkRecord_b218;
-
-// The record fn_7100e1cfec copies in: an id, a flag and one value per key in four arrays.
-struct UnkRecord_e24780 {
-    CStrId id;
-    bool field_0x8;
-    CRntVector<Vector3> offsets;  // 0x10
-    CRntVector<f32> scales;       // 0x38
-    CRntVector<u8> flags;         // 0x60
-    CRntVector<f32> alphas;       // 0x88
-
-    UnkRecord_e24780()
-        : id(g_empty_text, true), field_0x8(false), offsets(0xf), scales(0xf), flags(0xf), alphas(0xf) {}
-    ~UnkRecord_e24780() {
-        alphas.Free();
-        flags.Free();
-        scales.Free();
-        offsets.Free();
-    }
-};
-static_assert(sizeof(UnkRecord_e24780) == 0xb0, "record layout");
 
 // The points a curve goes through.
 struct UnkCurvePoints_e24780 {
@@ -72,7 +53,8 @@ void fn_7100e24780() {
     const f32 frequency = tunable.fMiniXScaleFrequency;
 
     {
-        UnkRecord_e24780 record;
+        // The record fn_7100e1cfec copies in: an id, a flag and one value per key in four arrays.
+        UnkBillboardArraysRecord record;
         record.offsets.Reserve(300);
         record.scales.Reserve(300);
         record.id.ReleaseAndTake(CStrId("relax0", true));
@@ -107,7 +89,7 @@ void fn_7100e24780() {
         fn_7100e1cfec(Singleton(), &g_unk_71727c1088[6], reinterpret_cast<UnkRecord_b218*>(&record));
     }
     {
-        UnkRecord_e24780 record;
+        UnkBillboardArraysRecord record;
         record.offsets.Reserve(300);
         record.scales.Reserve(300);
         record.id.ReleaseAndTake(CStrId("relax1", true));
@@ -140,7 +122,7 @@ void fn_7100e24780() {
         fn_7100e1cfec(Singleton(), &g_unk_71727c1088[6], reinterpret_cast<UnkRecord_b218*>(&record));
     }
     {
-        UnkRecord_e24780 record;
+        UnkBillboardArraysRecord record;
         record.offsets.Reserve(400);
         record.scales.Reserve(400);
         record.id.ReleaseAndTake(CStrId("relax2", true));

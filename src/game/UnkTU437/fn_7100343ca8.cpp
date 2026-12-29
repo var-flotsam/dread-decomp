@@ -4,20 +4,14 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../CSensorDoorComponent/UnkDoorStateMachine_b58.h"
 #include "base/global/CStrId.h"
+#include "game/UnkRefObj.h"
 #include "game/UnkTU437.h"
 #include "types.h"
 
-struct UnkAimRefCounted_7100343ca8 {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void Release();
-    u32 refs;
-
-    void DecRef() {
-        if (--refs == 0)
-            Release();
-    }
-};
+static inline void DecRef(UnkRefObj* self) {
+    if (--self->ref_count == 0)
+        self->vf_0x10();
+}
 
 struct UnkAimLinkTarget_7100343ca8 {
     void SetEnabled(bool enabled) {
@@ -77,8 +71,8 @@ struct UnkAim_7100343ca8 {
     u8 pad_0x6a4[0x969 - 0x6a4];
     bool field_0x969;
     u8 pad_0x96a[0x970 - 0x96a];
-    UnkAimRefCounted_7100343ca8* held;  // 0x970
-    u64 name;                           // 0x978
+    UnkRefObj* held;  // 0x970
+    u64 name;         // 0x978
     u32 field_0x980;
 };
 static_assert(__builtin_offsetof(UnkAim_7100343ca8, field_0x2b8) == 0x2b8, "layout");
@@ -135,7 +129,7 @@ void fn_7100343ca8(UnkAim_7100343ca8* self, bool request) {
     self->field_0x670 = 0;
     self->field_0x969 = false;
     if (self->held) {
-        self->held->DecRef();
+        DecRef(self->held);
         self->held = nullptr;
     }
     self->name = StringCrc64(g_empty_text, 0);

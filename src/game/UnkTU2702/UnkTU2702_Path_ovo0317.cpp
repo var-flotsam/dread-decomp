@@ -5,45 +5,27 @@
 #include "base/math/CVector.h"
 #include "base/math/UnkSegment2D.h"
 #include "base/reflection/CClass.h"
+#include "game/UnkPathOwnerAI.h"
 #include "game/UnkXformNode.h"
 #include "types.h"
 
 using base::global::CStrId;
 
-struct UnkPathOwner_b0143 {
-    u8 pad_0x0[0x44];
-    f32 field_0x44;
-    u8 pad_0x48[0x1c];
-    f32 field_0x64;
-};
-
-using base::math::CVector3D;
-
-struct UnkPathSelf_b0143 {
-    u8 pad_0x0[0x30];
-    UnkPathOwner_b0143* owner;  // 0x30
-    u8 pad_0x38[0x30];
-    CVector3D* points;  // 0x68
-    u32 count;                   // 0x70
-    u8 pad_0x74[0x20];
-    u8 closed;  // 0x94
-};
-
-static inline const base::math::CVector2D& Pt(const CVector3D* p) {
+static inline const base::math::CVector2D& Pt(const UnkPathOwnerPoint* p) {
     return *reinterpret_cast<const base::math::CVector2D*>(p);
 }
 
 // The distance along x from the owner to the path's first point (false when the path has no segment).
 bool fn_71010fc5fc(base::reflection::ReflectedObject* component, f32* out) {
-    UnkPathSelf_b0143* self = reinterpret_cast<UnkPathSelf_b0143*>(component);
+    UnkPathOwnerAI* self = reinterpret_cast<UnkPathOwnerAI*>(component);
     u32 count = self->count;
     bool open = self->closed == 0;
     if (count == ((count != 0) & open))
         return false;
-    CVector3D* points = self->points;
+    UnkPathOwnerPoint* points = self->points;
     UnkSegment2D seg(Pt(points), Pt(count == 1 ? points : points + 1));
     f32 x = seg.start.x;
-    f32 owner_x = self->owner->field_0x44;
+    f32 owner_x = self->owner->transform.m[3];
     *out = __builtin_fabsf(owner_x - x);
     return true;
 }
