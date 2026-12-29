@@ -2107,7 +2107,7 @@ address,size,name,name_source,subsystem,status
 0x7100b65dc0,244,GUI::CSamusMenuComposition::refl_GetClass,reflection,gui,O
 0x7100b65eb4,4,GUI::CSamusMenuComposition::refl_AddFields,reflection,gui,O
 0x7100b65eb8,352,GUI::CSamusMenuComposition::refl_InitClass,reflection,gui,O
-0x7100b66018,27956,fn_7100b66018,unknown,gui?,U
+0x7100b66018,27956,fn_7100b66018,unknown,gui?,m
 0x7100b6cd4c,436,fn_7100b6cd4c,unknown,gui?,O
 0x7100b6cf00,628,fn_7100b6cf00,unknown,gui?,O
 0x7100b6d174,248,fn_7100b6d174,unknown,gui?,O

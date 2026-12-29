@@ -6282,7 +6282,6 @@ generated:0x71012040c8,unresolved,3,
 0x7100eecca0,unresolved,2,
 0x7100ef1970,unresolved,8,
 0x7100ef2780,unresolved,56,
-0x7100f0f574,unresolved,1,
 0x7100f1435c,unresolved,10,
 0x7100f17064,unresolved,10,
 0x7100f42880,unresolved,4,"classes: inline-static-dtor 4; by: Claude; on: 2026-12-24; why: claude/lanec15-20261224: byte matches whose only unchecked references are EnsureStringPool's s_holder and its guard, as 0x710009deb0"
