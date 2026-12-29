@@ -225,5 +225,6 @@ f32 fn_710054bf1c(UnkEmmyAI_l54bf1c* self) {
 
     if (self->mode == 0 && self->waited < self->Speeds()->waitTime)
         speed *= self->Speeds()->waitFactor;
-    return speed * self->speedFactor * (1.0f / self->timeScale);
+    speed *= self->speedFactor;
+    return speed * (1.0f / self->timeScale);
 }

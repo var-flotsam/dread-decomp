@@ -161,7 +161,7 @@ void CDaivoSwarmControllerComponent_BuildAttackPathAlongTargetVelocity(UnkDaivoS
     UnkVec3Result pos = Position(self);
     TargetPosition(target);
     UnkZeroVec_b0012 offset;
-    fn_7100656f3c(self, &self->path, &dir, &speed, &self->field_0x554, &offset, range, radius);
+    fn_7100656f3c(self, &self->path, &dir, range, radius, &speed, &self->field_0x554, &offset);
     self->field_0x395 = true;
 }
 

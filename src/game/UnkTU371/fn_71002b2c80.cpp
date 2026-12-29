@@ -21,7 +21,7 @@ struct Unk0_71002b2c80 : UnkNavMeshCell {
     const void* field_0x68;  // 0x68
 };
 
-void fn_71002b2c80(void* e, u32 a, u32 b, f32* value) {
+void fn_71002b2c80(void* e, u32 a, u8 b, f32* value) {
     u8 side = b;
     Unk1_71002b2c80* self = static_cast<Unk1_71002b2c80*>(e);
     UnkNavMeshManager* manager = g_unk_71726a4510;

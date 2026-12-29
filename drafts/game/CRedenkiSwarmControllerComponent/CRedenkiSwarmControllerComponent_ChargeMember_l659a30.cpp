@@ -125,7 +125,7 @@ struct UnkController_l659a30 {
 };
 static_assert(__builtin_offsetof(UnkController_l659a30, tuning) == 0x560, "UnkController_l659a30 layout");
 
-void fn_71006589cc(UnkController_l659a30* self, UnkMember_l659a30* member, f32 dt);
+void fn_71006589cc(UnkController_l659a30* self, f32 dt, UnkMember_l659a30* member);
 
 // The group's slots, grown to its id.
 inline UnkSlots_l659a30& SlotsOf_l659a30(CRntVector<UnkSlots_l659a30>& slots, u32 id) {
@@ -176,6 +176,14 @@ static inline f32 RandomRange_l659a30(f32 lo, f32 hi) {
     return lo + (hi - lo) * t;
 }
 
+inline Vector3 Times_l659a30(const Vector3& v, f32 k) {
+    Vector3 scaled = v;
+    scaled.x *= k;
+    scaled.y *= k;
+    scaled.z *= k;
+    return scaled;
+}
+
 // The way from the middle of a circle to the point at `angle` on it.
 inline Vector3 OnCircle_l659a30(f32 radius, f32 angle) {
     return Vector3(radius * cosf(angle), radius * sinf(angle), 0.0f);
@@ -190,13 +198,14 @@ inline Vector3 Scaled_l659a30(const Vector3& v, f32 s) {
 }
 
 inline CVector2D Scaled_l659a30(f32 s, const CVector2D& v) {
-    return CVector2D{s * v.x, s * v.y};
+    CVector2D scaled = {s * v.x, s * v.y};
+    return scaled;
 }
 
-void fn_7100659a30(UnkController_l659a30* self, UnkMember_l659a30* member, f32 dt) {
+void fn_7100659a30(UnkController_l659a30* self, f32 dt, UnkMember_l659a30* member) {
     UnkGroup_l659a30* group = member->group;
     if (!self->charging.GrowAt(group->id)) {
-        fn_71006589cc(self, member, dt);
+        fn_71006589cc(self, dt, member);
         return;
     }
     UnkSlot_l659a30& slot = SlotAt_l659a30(SlotsOf_l659a30(self->slots, group->id), member->id);
@@ -236,7 +245,7 @@ void fn_7100659a30(UnkController_l659a30* self, UnkMember_l659a30* member, f32 d
             slot.state = 1;
             Vector3 spread(RandomRange_l659a30(-0.5f, 0.5f), RandomRange_l659a30(-0.5f, 0.5f), 0.0f);
             Vector3 back(slot.direction.x + spread.x, slot.direction.y + spread.y, slot.direction.z + spread.z);
-            Vector3 velocity = Scaled_l659a30(back, member->speed);
+            Vector3 velocity = Times_l659a30(back, member->speed);
             f32 scale = RandomRange_l659a30(0.45f, 0.55f);
             slot.velocity = Scaled_l659a30(Vector3(-velocity.x, -velocity.y, -velocity.z), scale);
             member->speed = 0.0f;

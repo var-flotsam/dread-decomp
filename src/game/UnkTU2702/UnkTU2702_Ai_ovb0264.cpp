@@ -415,8 +415,8 @@ void fn_7101104f9c(u8* raw) {
 }
 
 // ---- n ----
-f32 fn_71002b27d4(void* e, u32 a, u32 b, f32* value);
-void fn_71002b2c80(void* e, u32 a, u32 b, f32* value);
+f32 fn_71002b27d4(void* e, u32 a, u8 b, f32* value);
+void fn_71002b2c80(void* e, u32 a, u8 b, f32* value);
 
 struct UnkSlot_n {
     u8 pad_0x0[2];
@@ -453,7 +453,7 @@ struct UnkSelf_n {
 };
 static_assert(__builtin_offsetof(UnkSelf_n, field_0x14628) == 0x14628, "layout");
 
-f32 fn_710110f4f4(UnkSelf_n* self, UnkOther_n* other, u32 a, u32 b, f32* pair, UnkSlot_n* slot, f32 value) {
+f32 fn_710110f4f4(UnkSelf_n* self, UnkOther_n* other, u32 a, u8 b, f32* pair, UnkSlot_n* slot, f32 value) {
     base::global::CRntVector<void*>* v1 = &self->field_0x14520;
     base::global::CRntVector<void*>* v2 = &self->field_0x14548;
     for (void **it = v1->data, **end = it + v1->count; it != end; ++it)

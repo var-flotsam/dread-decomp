@@ -201,7 +201,7 @@ static inline bool MoveBy(UnkRedenkiMember_l65922c* member, base::math::Vector3&
         part = 1.0f;
         arrived = true;
     }
-    CVector3D step = way * part;
+    base::math::Vector3 step(way.x * part, way.y * part, way.z * part);
     pos.x += step.x;
     pos.y += step.y;
     pos.z += step.z;
@@ -232,7 +232,9 @@ void fn_710065922c(UnkRedenkiSteerCtrl_l65922c* self, f32 dt, UnkRedenkiMember_l
         bool arrived = MoveBy(member, pos, way, cell->speed * dt / Length(way));
         angle = Heading(way);
         if (arrived) {
-            f32 turn = fn_710007a1d0(ToRadians(fn_71007452a4(AsTarget(member))) - ToRadians(cell->heading));
+            f32 now = ToRadians(fn_71007452a4(AsTarget(member)));
+            f32 goal = ToRadians(cell->heading);
+            f32 turn = fn_710007a1d0(now - goal);
             cell->state = fabsf(turn) > kTwoPi / 4.0f ? 4 : 3;
         }
         break;

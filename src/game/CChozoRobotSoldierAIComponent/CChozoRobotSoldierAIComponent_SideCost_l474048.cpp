@@ -17,7 +17,7 @@ using base::math::CVector3D;
 struct UnkSelf_n;
 struct UnkOther_n;
 struct UnkSlot_n;
-f32 fn_710110f4f4(UnkSelf_n* self, UnkOther_n* other, u32 a, u32 b, f32* pair, UnkSlot_n* slot, f32 value);
+f32 fn_710110f4f4(UnkSelf_n* self, UnkOther_n* other, u32 a, u8 b, f32* pair, UnkSlot_n* slot, f32 value);
 
 extern char g_unk_71726cca00[] __attribute__((visibility("hidden")));
 

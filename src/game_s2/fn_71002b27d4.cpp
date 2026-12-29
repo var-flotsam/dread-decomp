@@ -24,7 +24,7 @@ struct UnkTable_2b27d4 {
     u32 modulus;
 };
 
-f32 fn_71002b27d4(UnkTable_2b27d4* self, u32 a, u32 b, f32* value) {
+f32 fn_71002b27d4(UnkTable_2b27d4* self, u32 a, u8 b, f32* value) {
     u32 key = PackIdAndKindIntoHashKey(a, b);
     if (self->count != 0) {
         u32 index = key % self->modulus;

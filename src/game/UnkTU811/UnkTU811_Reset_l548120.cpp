@@ -34,7 +34,6 @@ struct UnkSlotActor_ldac964;
 
 void fn_710086c7a8(UnkHeatableShieldMap_A5_b66* self, const u64* key, bool value);
 void fn_7100dac964(UnkSlotList_ldac964* self, UnkSlotActor_ldac964* actor);
-char* fn_7100287904(char* p0, char* p1);
 void fn_7100148130(void* scene, u32 slot, u32 a, u32 b, u32 c);
 void fn_71001bfd44(UnkSceneObjectSub* self, u32 index, u32 value);
 extern char g_unk_71726e1f90[] __attribute__((visibility("hidden")));
@@ -58,9 +57,7 @@ struct UnkNavCell_l548120 {
 // A navigation target: a cell and side and a position, built from a point.
 struct UnkNavTarget_l548120 : UnkNavCell_l548120 {
     base::math::Vector3 position;
-    explicit UnkNavTarget_l548120(const UnkNavPoint_l548120& point) {
-        fn_7100287904(reinterpret_cast<char*>(this), const_cast<char*>(reinterpret_cast<const char*>(&point)));
-    }
+    explicit UnkNavTarget_l548120(const UnkNavPoint_l548120& point);  // fn_7100287904
     ~UnkNavTarget_l548120() { fn_7100287954(reinterpret_cast<UnkMsg_b152*>(this)); }
 };
 static_assert(sizeof(UnkNavTarget_l548120) == 0x10, "UnkNavTarget_l548120 layout");

@@ -56,6 +56,10 @@ inline bool IsNear_l54f8e8(f32 a, f32 b) {
     return b - 0.1f <= a && b + 0.1f >= a;
 }
 
+inline f32 Square_l54f8e8(f32 v) {
+    return v * v;
+}
+
 void fn_710054f8e8(UnkEmmyAI_l54f8e8* self) {
     UnkTransition_l54f8e8& transition = self->transition;
     if (!transition.pending)
@@ -70,18 +74,17 @@ void fn_710054f8e8(UnkEmmyAI_l54f8e8* self) {
     UnkRanges_l54f8e8* ranges = transition.context->Ranges();
     base::math::CVector2D delta = transition.target - position;
     f32 range = state == 1 ? ranges->field_0x198 : ranges->field_0x194;
-    f32 distance_sq = LengthSq(delta);
+    f32 distance_sq = Square_l54f8e8(transition.target.x - position.x) +
+                      Square_l54f8e8(transition.target.y - position.y);
 
     u32 mode;
-    if (distance_sq < 1000000.0f && !(distance_sq < range * range)) {
-        const base::math::CVector2D direction = movement->direction;
-        const f32 along_y = delta.y * direction.y;
-        const f32 dot = delta.x * direction.x + along_y;
-        if (!(dot < 0.0f && IsNear_l54f8e8(distance_sq, dot * dot)))
+    if (distance_sq < 1000000.0f && !(distance_sq < Square_l54f8e8(range))) {
+        const f32 dot = Dot(delta, movement->direction);
+        if (!(dot < 0.0f && IsNear_l54f8e8(distance_sq, Square_l54f8e8(dot))))
             return;
         mode = 0;
     } else {
-        if (!(distance_sq < range * range))
+        if (!(distance_sq < Square_l54f8e8(range)))
             return;
         mode = 1;
     }

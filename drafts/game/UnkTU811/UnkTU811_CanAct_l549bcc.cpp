@@ -64,6 +64,11 @@ struct UnkMove_l549bcc {
         UnkMoveState_l549bcc* state = Find(id);
         return current == state && state;
     }
+
+    bool IsOut(u32 id) {
+        UnkMoveState_l549bcc* state = Find(id);
+        return state != current || !state;
+    }
 };
 
 struct UnkReach_l549bcc;
@@ -152,13 +157,13 @@ bool fn_7100549bcc(UnkEmmyAI_l549bcc* self) {
         !Movement_l549bcc(target)->vtable->vf_0x3b8(Movement_l549bcc(target)))
         return false;
 
-    s32 can_act = !Movement_l549bcc(target)->IsIn(fn_71009a60fc());
+    s32 can_act = Movement_l549bcc(target)->IsOut(fn_71009a60fc());
+    UnkMove_l549bcc* move = Movement_l549bcc(target);
     if (!can_act)
         return false;
-    {
-        UnkMove_l549bcc* move = Movement_l549bcc(target);
-        UnkMoveState_l549bcc* hang = move->Find(6);
-        if (hang && move->current == hang && hang->group && hang->group->link)
+    if (move->IsIn(6)) {
+        UnkMoveState_l549bcc* hang = move->current;
+        if (hang->group && hang->group->link)
             can_act = !IsBreakableTile_l549bcc(hang->group->link->object);
     }
     if (can_act) {
