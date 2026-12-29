@@ -4,10 +4,10 @@
 #include <math.h>
 
 #include "../../game_aca57c/UnkBufferString.h"
-#include "base/UnkTimedCurve.h"
-#include "base/global/CRntString.h"
 #include "base/global/CStrId.h"
 #include "game/UnkBufferStringPool.h"
+#include "game/UnkCurveSettings.h"
+#include "game/UnkCurve_7100eb7358.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkGuiDisplayObject.h"
 #include "game/UnkGuiRoot.h"
@@ -20,46 +20,6 @@ using base::global::CStrId;
 using UnkString20 = UnkBufferString<0x20, g_unk_7101a1b5a0>;
 
 struct UnkMinimapOwner;
-
-// The values a curve runs between and how long it takes.
-struct UnkCurveRange_lb3e020 {
-    f32 off_value;
-    f32 on_value;
-    f32 duration;
-};
-
-// A curve's settings: its range and how it is shaped.
-struct UnkCurveSettings_lb3e020 {
-    UnkCurveRange_lb3e020 range;
-    UnkString20 modifiers;
-    u32 mode;
-
-    UnkCurveSettings_lb3e020(const UnkCurveRange_lb3e020& r, const char* shape)
-        : range(r), modifiers(shape), mode(0) {}
-};
-
-// A curve that runs between an off and an on value (as fn_7100eb7358 drives it).
-struct UnkModifier_lb3e020 {
-    UnkTimedCurve curve;
-    UnkCurveRange_lb3e020 range;  // 0x50
-    UnkString20 modifiers;        // 0x60
-    u32 mode;                     // 0xc8
-    u8 pad_0xcc[4];
-    f32 value;                    // 0xd0
-    bool forward;                 // 0xd4
-    bool on;                      // 0xd5
-
-    // Takes `settings`; returns whether the on value or the shaping changed.
-    bool Set(const UnkCurveSettings_lb3e020& settings) {
-        bool same = settings.range.on_value == range.on_value &&
-                    CRntString_KeysDiffer(settings.modifiers.Str(), modifiers.Str());
-        range = settings.range;
-        CRntString_Assign(modifiers.Str(), settings.modifiers.Str());
-        mode = settings.mode;
-        return !same;
-    }
-};
-static_assert(__builtin_offsetof(UnkModifier_lb3e020, on) == 0xd5, "");
 
 struct UnkMapIndicator_lb3e020 {
     u8 pad_0x0[0x10];
@@ -75,8 +35,8 @@ struct UnkMapMenu_lb3e020 {
     u8 pad_0x4b4[0x6f0 - 0x4b4];
     s32 mode;  // 0x6f0
     u8 pad_0x6f4[4];
-    UnkModifier_lb3e020 first;   // 0x6f8
-    UnkModifier_lb3e020 second;  // 0x7d0
+    UnkCurve_7100eb7358 first;   // 0x6f8
+    UnkCurve_7100eb7358 second;  // 0x7d0
     f32 field_0x8a8;
     f32 field_0x8ac;
 };
@@ -117,17 +77,17 @@ void fn_7100b3e020(UnkMapMenu_lb3e020* self) {
     switch (self->mode) {
     case 2: {
         self->field_0x8a8 = time * 0.6f;
-        UnkModifier_lb3e020* first = &self->first;
+        UnkCurve_7100eb7358* first = &self->first;
         {
-            UnkCurveSettings_lb3e020 settings({zoom, target, time}, "a2");
+            UnkCurveSettings settings{{zoom, target, time}, UnkString20("a2")};
             first->Set(settings);
             if (first->on)
                 fn_7100eb7358(first, 0, 1);
         }
         fn_7100eb7358(first, 1, 0);
-        UnkModifier_lb3e020* second = &self->second;
+        UnkCurve_7100eb7358* second = &self->second;
         {
-            UnkCurveSettings_lb3e020 settings({1.0f, 0.0f, time}, "22");
+            UnkCurveSettings settings{{1.0f, 0.0f, time}, UnkString20("22")};
             second->Set(settings);
             if (second->on)
                 fn_7100eb7358(second, 0, 1);
@@ -141,17 +101,17 @@ void fn_7100b3e020(UnkMapMenu_lb3e020* self) {
             fn_7100e90e6c(reinterpret_cast<UnkMinimapOwner*>(map));
             map->SetFocus(self->focus_id, self->focus_index);
         }
-        UnkModifier_lb3e020* first = &self->first;
+        UnkCurve_7100eb7358* first = &self->first;
         {
-            UnkCurveSettings_lb3e020 settings({target, zoom, time}, "ia2i");
+            UnkCurveSettings settings{{target, zoom, time}, UnkString20("ia2i")};
             first->Set(settings);
             if (first->on)
                 fn_7100eb7358(first, 0, 1);
         }
         fn_7100eb7358(first, 1, 0);
-        UnkModifier_lb3e020* second = &self->second;
+        UnkCurve_7100eb7358* second = &self->second;
         {
-            UnkCurveSettings_lb3e020 settings({0.0f, 1.0f, time}, "i22i");
+            UnkCurveSettings settings{{0.0f, 1.0f, time}, UnkString20("i22i")};
             second->Set(settings);
             if (second->on)
                 fn_7100eb7358(second, 0, 1);

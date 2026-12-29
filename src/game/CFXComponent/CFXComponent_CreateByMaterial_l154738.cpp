@@ -10,6 +10,7 @@
 #include "base/math/Vector3.h"
 #include "game/CCollisionMaterialCacheComponent.h"
 #include "game/CFXComponent.h"
+#include "game/UnkCreateEffect_l15439c.h"
 #include "game/UnkCreateOwner_l15439c.h"
 #include "game/UnkCreateScene_l15439c.h"
 #include "game/UnkModelManager.h"
@@ -34,32 +35,6 @@ void fn_7101157f00(UnkIdMap<UnkOwnedList>* self, u32 capacity);
 
 // The materials' names.
 extern const char* const g_unk_7101cb3908[16] __attribute__((visibility("hidden")));
-
-struct UnkCreateEffect_l154738;
-struct UnkCreateEffectVtable_l154738 {
-    void* unk_0x0[4];
-    void (*set_scale)(UnkCreateEffect_l154738* self, const base::math::CVector3D& scale);  // 0x20
-    void* unk_0x28[3];
-    void (*set_on)(UnkCreateEffect_l154738* self, bool on);  // 0x40
-    void* unk_0x48[9];
-    void (*vf_0x90)(UnkCreateEffect_l154738* self, u32 value);  // 0x90
-    void (*set_rate)(UnkCreateEffect_l154738* self, f32 rate);  // 0x98
-    void* unk_0xa0[15];
-    void (*start)(UnkCreateEffect_l154738* self);  // 0x118
-    void* unk_0x120[4];
-    void (*set_delay)(UnkCreateEffect_l154738* self, f32 delay);  // 0x140
-};
-static_assert(__builtin_offsetof(UnkCreateEffectVtable_l154738, set_delay) == 0x140, "vtable layout");
-
-struct UnkCreateEffect_l154738 {
-    UnkCreateEffectVtable_l154738* vtable;
-    u32 flags;  // 0x8; the kind in the top byte
-    u8 pad_0xc[0x10d];
-    u8 on;  // 0x119
-
-    u32 Kind() const { return flags >> 24; }
-};
-static_assert(__builtin_offsetof(UnkCreateEffect_l154738, on) == 0x119, "UnkCreateEffect_l154738 layout");
 
 // An effect of the path's list and the material it is for.
 struct UnkVariant_l154738 {
@@ -162,7 +137,7 @@ struct UnkCreateComponent_l154738 {
     u8 pad_0x50[0x28];
     UnkGroups_l154738 groups;  // 0x78
     u8 pad_0x98[0x8];
-    UnkCreateEffect_l154738* current;  // 0xa0
+    UnkCreateEffect_l15439c* current;  // 0xa0
 };
 static_assert(__builtin_offsetof(UnkCreateComponent_l154738, current) == 0xa0, "UnkCreateComponent_l154738 layout");
 
@@ -194,15 +169,15 @@ static inline UnkModelManager* ModelManager() {
 }
 
 // Has the model manager load the effect at `path` and gives it the component's size.
-static inline UnkCreateEffect_l154738* NewEffect(UnkCreateComponent_l154738* self, u32 id, const CFilePathStrId& path) {
-    UnkCreateEffect_l154738* effect =
-        reinterpret_cast<UnkCreateEffect_l154738*>(fn_71011a9c2c(ModelManager(), id, &path, self->field_0x40, 1));
+static inline UnkCreateEffect_l15439c* NewEffect(UnkCreateComponent_l154738* self, u32 id, const CFilePathStrId& path) {
+    UnkCreateEffect_l15439c* effect =
+        reinterpret_cast<UnkCreateEffect_l15439c*>(fn_71011a9c2c(ModelManager(), id, &path, self->field_0x40, 1));
     if (effect) {
         effect->vtable->vf_0x90(effect, 0);
-        effect->vtable->set_rate(effect, 1.0f);
+        effect->vtable->vf_0x98(effect, 1.0f);
         const f32 s = self->scale;
         const CVector3D scale{s, s, s};
-        effect->vtable->set_scale(effect, scale);
+        effect->vtable->vf_0x20(effect, scale);
     }
     return effect;
 }
@@ -229,44 +204,44 @@ static inline CRntString Concat(const CRntString& a, const char* b) {
     return CRntString_ConcatCString(&a, b);
 }
 
-static inline void SetScale(UnkCreateEffect_l154738* effect, CVector3D scale) {
-    effect->vtable->set_scale(effect, scale);
+static inline void SetScale(UnkCreateEffect_l15439c* effect, CVector3D scale) {
+    effect->vtable->vf_0x20(effect, scale);
 }
 
-static inline void Place(UnkCreateComponent_l154738* self, UnkCreateEffect_l154738* effect, u32 part, Vector3 offset,
+static inline void Place(UnkCreateComponent_l154738* self, UnkCreateEffect_l15439c* effect, u32 part, Vector3 offset,
                          Vector3 rotation, const char* anchor) {
     fn_7101154024(self, effect, part, reinterpret_cast<const CVector3D&>(offset),
                   reinterpret_cast<const CVector3D&>(rotation), anchor);
 }
 
-static inline void PlaceAt(UnkCreateComponent_l154738* self, UnkCreateEffect_l154738* effect, u32 part,
+static inline void PlaceAt(UnkCreateComponent_l154738* self, UnkCreateEffect_l15439c* effect, u32 part,
                            const CStrId& place, Vector3 offset, Vector3 rotation, const char* anchor) {
     fn_710115217c(self, effect, 0, part, &place, reinterpret_cast<const CVector3D&>(offset),
                   reinterpret_cast<const CVector3D&>(rotation), const_cast<char*>(anchor));
 }
 
-static inline void AddNamed(UnkCreateComponent_l154738* self, UnkCreateEffect_l154738* effect, CStrId* name) {
+static inline void AddNamed(UnkCreateComponent_l154738* self, UnkCreateEffect_l15439c* effect, CStrId* name) {
     CFXComponent_AddNamedEffect(reinterpret_cast<UnkRinkaControl_ovb0090*>(self),
                                 reinterpret_cast<UnkFxObject_ovb0041*>(effect),
                                 reinterpret_cast<UnkRinkaEntry_ruc**>(name), nullptr, 0);
 }
 
 // Shows the effect, attaching a scene-bound one to the owner's scene.
-static inline void Show(UnkCreateComponent_l154738* self, UnkCreateEffect_l154738* effect) {
-    if (effect->Kind() == 4 && !effect->on) {
+static inline void Show(UnkCreateComponent_l154738* self, UnkCreateEffect_l15439c* effect) {
+    if (effect->TopByte() == 4 && !effect->field_0x119) {
         if (void* scene = self->owner->scene_holder->scene)
             fn_71001457fc(effect, scene, 1);
     }
-    effect->vtable->set_on(effect, true);
+    effect->vtable->vf_0x40(effect, true);
 }
 
 // Hides it, detaching it.
-static inline void Hide(UnkCreateComponent_l154738* self, UnkCreateEffect_l154738* effect) {
-    if (effect->Kind() == 4 && effect->on) {
+static inline void Hide(UnkCreateComponent_l154738* self, UnkCreateEffect_l15439c* effect) {
+    if (effect->TopByte() == 4 && effect->field_0x119) {
         if (void* scene = self->owner->scene_holder->scene)
             fn_710014580c(effect, scene);
     }
-    effect->vtable->set_on(effect, false);
+    effect->vtable->vf_0x40(effect, false);
 }
 
 struct UnkLandingWorld_ovb0131;
@@ -297,7 +272,7 @@ void fn_7101154738(UnkLandingWorld_ovb0131* component, UnkMaterialFXLinkEvent_ov
         for (UnkVariant_l154738* variant = variants->data; variant != end; ++variant) {
             if (static_cast<u32>(variant->material) != current)
                 continue;
-            UnkCreateEffect_l154738* effect = NewEffect(self, desc->id, variant->path);
+            UnkCreateEffect_l15439c* effect = NewEffect(self, desc->id, variant->path);
             if (effect) {
                 if (desc->field_0x68)
                     Place(self, effect, desc->part, offset, rotation, TextOrNull(desc->anchor));
@@ -306,15 +281,15 @@ void fn_7101154738(UnkLandingWorld_ovb0131* component, UnkMaterialFXLinkEvent_ov
                 SetScale(effect, desc->scale);
                 AddNamed(self, effect, &desc->name);
                 Show(self, effect);
-                effect->vtable->start(effect);
+                effect->vtable->vf_0x118(effect);
                 if (desc->delay > 0.0f)
-                    effect->vtable->set_delay(effect, desc->delay);
+                    effect->vtable->vf_0x140(effect, desc->delay);
             }
             self->current = effect;
         }
     } else {
         for (UnkVariant_l154738& variant : *variants) {
-            UnkCreateEffect_l154738* effect = NewEffect(self, desc->id, variant.path);
+            UnkCreateEffect_l15439c* effect = NewEffect(self, desc->id, variant.path);
             if (effect) {
                 if (desc->field_0x68)
                     Place(self, effect, desc->part, offset, rotation, TextOrNull(desc->anchor));
@@ -327,10 +302,10 @@ void fn_7101154738(UnkLandingWorld_ovb0131* component, UnkMaterialFXLinkEvent_ov
                     Show(self, effect);
                 else
                     Hide(self, effect);
-                effect->vtable->start(effect);
+                effect->vtable->vf_0x118(effect);
                 group.Push(UnkGroupPart_l154738(variant.material, part_name));
                 if (desc->delay > 0.0f)
-                    effect->vtable->set_delay(effect, desc->delay);
+                    effect->vtable->vf_0x140(effect, desc->delay);
             }
             self->current = effect;
         }

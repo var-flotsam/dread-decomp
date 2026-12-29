@@ -16,7 +16,7 @@
 
 // An array of 8-byte elements (base::global::CRntVector's layout) on the scratch stack below, which packs
 // its arrays after its count, so their words are only 4-byte aligned.
-struct __attribute__((packed, aligned(4))) UnkLuaScratch {
+struct __attribute__((packed, aligned(4))) UnkLuaArray {
     u64* data;
     u32 count;
     u32 capacity;
@@ -56,11 +56,11 @@ struct __attribute__((packed, aligned(4))) UnkLuaScratch {
         }
     }
 };
-static_assert(sizeof(UnkLuaScratch) == 0x28, "UnkLuaScratch layout");
+static_assert(sizeof(UnkLuaArray) == 0x28, "UnkLuaArray layout");
 
 struct UnkLuaScratchStack {
     u32 count;
-    UnkLuaScratch entries[1];  // the real number is unknown
+    UnkLuaArray entries[1];  // the real number is unknown
 };
 
 // The error report: the message, then two words (both 2 here).
@@ -72,7 +72,7 @@ void fn_710109c880(const char* str, UnkLuaReportFn report) {
     u32 flags = 6;
     u64* data = static_cast<u64*>(allocator->Allocate(0x190 * sizeof(u64), 8, flags));
     u32 top = g_unk_7172a025a0.count;
-    UnkLuaScratch& scratch = g_unk_7172a025a0.entries[top];
+    UnkLuaArray& scratch = g_unk_7172a025a0.entries[top];
     scratch.data = data;
     scratch.count = 0;
     scratch.capacity = 0x190;
@@ -107,7 +107,7 @@ void fn_710109c880(const char* str, UnkLuaReportFn report) {
 // its count, so the offsets and registers differ, and lays the freeing loop out in another order.
 void fn_710109c9e0() {
     UnkLuaScratchStack& stack = g_unk_7172a025a0;
-    UnkLuaScratch& top = (stack.entries + stack.count)[-1];
+    UnkLuaArray& top = (stack.entries + stack.count)[-1];
     for (u64* it = top.data, *end = top.data + top.count; it != end; ++it)
         fn_71000a1c60(reinterpret_cast<base::reflection::UnkReflValue*>(*it));
     u32 old_count = stack.count;
@@ -129,7 +129,7 @@ s32 fn_710109cef0(lua_State* L, s32 nargs, s32 nresults, s32 errfunc) {
     u32 flags = 6;
     u64* data = static_cast<u64*>(allocator->Allocate(0x190 * sizeof(u64), 8, flags));
     u32 top = g_unk_7172a025a0.count;
-    UnkLuaScratch& scratch = g_unk_7172a025a0.entries[top];
+    UnkLuaArray& scratch = g_unk_7172a025a0.entries[top];
     scratch.data = data;
     scratch.count = 0;
     scratch.capacity = 0x190;

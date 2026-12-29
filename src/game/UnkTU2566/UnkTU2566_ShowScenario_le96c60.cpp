@@ -11,10 +11,10 @@
 #include "base/global/CRntString.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
-#include "base/global/ChainedHashSet.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkMinimapIconSet.h"
 #include "game/UnkTU2553.h"
 #include "game/UnkTU2563.h"
 #include "game/UnkMinimapManagerView.h"
@@ -28,8 +28,6 @@ using base::global::CFilePathStrId;
 using base::global::CRntSmallDictionary;
 using base::global::CRntVector;
 using base::global::CStrId;
-
-extern "C" void* memset(void*, int, unsigned long);
 
 // A counted reference to an asset.
 struct UnkAssetRef_le96c60 {
@@ -79,7 +77,6 @@ CAsset* fn_7100e3eb10(UnkMapAssetID_le96c60 id);  // a new CMinimapData
 struct UnkCountedRef_b53;
 using UnkNamedRefArrays_eb3e90 = CRntSmallDictionary<CStrId, UnkCountedRef_b53>;
 void fn_7100eb3e90(UnkNamedRefArrays_eb3e90* self, u32 capacity);
-void fn_7100eb3d9c(char* value);                  // a record's destructor
 struct UnkMapGrid;
 struct UnkMapSource_le789ec;
 void fn_7100e789ec(UnkMapGrid* grid, const UnkMapSource_le789ec* source);  // sets the grid's cells up from the map's
@@ -102,29 +99,6 @@ void fn_7100e93848(UnkMinimapManager_le93848* self);
 void fn_7100e93e04(UnkMinimapOwner* self);
 struct UnkMapMenuController_ovb0203;
 void fn_7100b3c9f4(UnkMapMenuController_ovb0203* self);
-
-struct UnkMinimapRecordSet_le96c60 : base::global::PooledChainedHashSet<UnkMinimapIconNode> {
-    void Clear() {
-        if (node_count) {
-            const u32 n = buckets.count;
-            for (u32 i = 0; i < n; ++i) {
-                UnkMinimapIconNode* record = *reinterpret_cast<UnkMinimapIconNode**>(
-                    fn_7100eb3814(reinterpret_cast<UnkRecordBuckets*>(this), i));
-                while (record) {
-                    UnkMinimapIconNode* next = record->next;
-                    fn_7100eb3d9c(reinterpret_cast<char*>(record));
-                    node_allocator->Free(record);
-                    ++version;
-                    record = next;
-                }
-            }
-            memset(buckets.data, 0, (u64)buckets.capacity * sizeof(void*));
-            node_count = 0;
-            first_node = nullptr;
-            first_bucket = -1;
-        }
-    }
-};
 
 // The manager's cache of assets by their path.
 struct UnkAssetNode_le96c60 {
@@ -212,7 +186,7 @@ struct UnkMinimapOwner_le96c60 {
     u8 pad_0xd63f48[0xd641bb - 0xd63f48];
     bool field_0xd641bb;
     u8 pad_0xd641bc[0xd64210 - 0xd641bc];
-    UnkMinimapRecordSet_le96c60 records;  // 0xd64210
+    UnkMinimapIconSet records;  // 0xd64210
     u8 pad_0xd642a0[0xf0];
     CRntVector<CStrId> field_0xd64390;
     u8 pad_0xd643b8[0xd64750 - 0xd643b8];

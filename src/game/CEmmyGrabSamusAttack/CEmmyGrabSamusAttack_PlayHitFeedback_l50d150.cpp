@@ -3,8 +3,8 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CStrId.h"
-#include "base/math/UnkZeroVector3.h"
 #include "game/CEmmyGrabSamusAttack.h"
+#include "game/UnkDefaultRumbleParams.h"
 #include "game/UnkHandle.h"
 #include "game/UnkTU2523.h"
 #include "game/sound/UnkSoundDesc.h"
@@ -75,32 +75,6 @@ void refl_UnkStaticsUse_710050d150(void** out) {
     out[14] = &unk_statics_anchor;
 }
 
-struct UnkRumbleWords_l50d150 {
-    u32 x, y, z;
-};
-
-// What a rumble is played from (UnkRumbleParams), with its defaults.
-struct UnkRumbleParams_l50d150 {
-    CFilePathStrId path;
-    u64 field_0x8;
-    s32 field_0x10;
-    UnkRumbleWords_l50d150 field_0x14;
-    u64 field_0x20;
-    f32 field_0x28;
-    f32 field_0x2c;
-    f32 field_0x30;
-    f32 field_0x34;
-    f32 field_0x38;
-    f32 field_0x3c;
-    u16 field_0x40;
-
-    UnkRumbleParams_l50d150()
-        : path(g_empty_file_path_id), field_0x8(0), field_0x10(0x7fffffff),
-          field_0x14(reinterpret_cast<const UnkRumbleWords_l50d150&>(g_unk_710164779c)), field_0x20(0),
-          field_0x28(1.0f), field_0x2c(1.0f), field_0x30(0.5f), field_0x34(0.0f), field_0x38(0.0f),
-          field_0x3c(1.0f), field_0x40(0) {}
-};
-
 struct UnkEmmyGrabAttack_l50d150 {
     u8 pad_0x0[0x8];
     UnkEntityWithSound* owner;  // 0x8
@@ -125,7 +99,7 @@ void fn_710050d150(UnkGrabAttack_A3_b68* self) {
     PlayHitSound(attack, s_sound);
 
     static CFilePathStrId s_hitvoice("actors/emmy/emmy_hitvoice_01.bnvib", true);
-    UnkRumbleParams_l50d150 params;
+    UnkDefaultRumbleParams params;
     params.field_0x10 = 3;
     params.path = s_hitvoice;
     params.field_0x28 = 2.0f;

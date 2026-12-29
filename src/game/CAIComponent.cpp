@@ -1,7 +1,6 @@
 // Translation unit 2702 of data/tu_map.csv (0x71010f41a0-0x71011173fc), named after the
 // CAIComponent reflection data it registers: an AI component's path request toward its target
-// (fn_7101103080). The navigation query and its types repeat the ones of src/game/UnkNavQuery.cpp
-// and src/game/navmesh/CNavMesh.cpp (the same definitions).
+// (fn_7101103080).
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <functional>
 #include <math.h>
@@ -15,15 +14,12 @@
 #include "game/UnkAIPathSearch.h"
 #include "game/UnkAIReach.h"
 #include "game/UnkActor.h"
-#include "game/UnkNavActor.h"
-#include "game/UnkNavCallback.h"
 #include "game/UnkNavCallbackCopy.h"
-#include "game/UnkNavComponent.h"
 #include "game/UnkNavComponentVtbl.h"
-#include "game/UnkNavMeshCallback.h"
 #include "game/UnkNavMeshHit.h"
 #include "game/UnkNavMeshHits.h"
 #include "game/UnkNavMeshManager.h"
+#include "game/UnkNavQuery.h"
 #include "game/UnkTU1130.h"
 #include "game/UnkTU2568.h"
 #include "game/UnkTU357.h"
@@ -33,52 +29,6 @@
 
 using base::math::CVector2D;
 using base::math::CVector3D;
-
-struct UnkNavMeshSideSegment;   // src/game/navmesh/CNavMesh.cpp
-
-using UnkNavSideFilter = UnkNavMeshCallback<bool, u16, u8, void*, void*, u64, u32, u32>;
-using UnkNavSideVerdict = UnkNavMeshCallback<s32, UnkNavMeshSideSegment*>;
-
-// The navigation component of the actor (+0x240): its sides for a goal cell (vf_0x548), and the
-// result handed back (vf_0x550).
-struct UnkNavQuery;
-struct UnkNavComponent;
-
-struct UnkNavQuery {
-    UnkNavCallback field_0x0;
-    UnkNavSideFilter filter;
-    UnkNavCallback field_0x20;
-    UnkNavCallback field_0x30;
-    UnkNavSideVerdict verdict;
-    UnkNavActor* actor;
-    u8 pad_0x58[0x8];
-    u32 flags;
-    u8 pad_0x64[0x4];
-    u32 field_0x68;
-    u32 field_0x6c;
-    CVector2D start;
-    s16 start_cell;
-    u8 pad_0x7a[0x6];
-    bool enabled;
-    u8 pad_0x81[0x3];
-    CVector2D goal;
-    u16 goal_cell;
-    u8 pad_0x8e[0x2];
-    UnkNavMeshHits hits;  // up to 16
-    u8 items[0xc0];
-    u8 pad_0x154[0x4];
-    u8 field_0x158;
-    u8 pad_0x159[0x7];
-    u8 direction[0x28];  // UnkDirectionFilter
-    void* group;  // +0x188
-    u64 field_0x190;
-    void* field_0x198;
-    u8 pad_0x1a0[0x18];
-};
-static_assert(__builtin_offsetof(UnkNavQuery, actor) == 0x50, "UnkNavQuery placeholder layout");
-static_assert(__builtin_offsetof(UnkNavQuery, hits) == 0x90, "UnkNavQuery placeholder layout");
-static_assert(__builtin_offsetof(UnkNavQuery, field_0x158) == 0x158, "UnkNavQuery placeholder layout");
-static_assert(__builtin_offsetof(UnkNavQuery, group) == 0x188, "UnkNavQuery placeholder layout");
 
 static inline UnkNavMeshManager* UnkNavManager() {
     if (!g_unk_71726a4510) {
@@ -219,7 +169,7 @@ bool fn_7101103080(UnkAIComponent_CAIComponent* self, void* path, UnkAIPathPoint
         UnkBind(&query.filter, component, reinterpret_cast<void (*)()>(&fn_71003809ec));
         UnkBind(&query.field_0x20, component, reinterpret_cast<void (*)()>(&fn_7100380a04));
         UnkBind(&query.field_0x30, component, reinterpret_cast<void (*)()>(&fn_7100380a10));
-        UnkBind(&query.verdict, component, &fn_71003809f8);
+        UnkBind(&query.field_0x40, component, &fn_71003809f8);
         u16 cell;
         UnkAIPathFlags* flags = self->field_0x1610;
         if (flags && flags->enabled && fn_7100979ef0(target->field_0x1f8)) {

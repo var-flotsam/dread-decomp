@@ -35,6 +35,7 @@
 #include "game/UnkActor.h"
 #include "game/UnkCooldownManager_ldf2b68.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkLiquidPoolEnter_ovb0075.h"
 #include "game/UnkTU2553.h"
 #include "game/UnkTU2702.h"
 #include "game/UnkXformNode.h"
@@ -381,40 +382,20 @@ bool fn_7100900610(UnkLiquidPoolInit_ovb0075* self, UnkSteamJetArg* arg) {
 
 struct UnkLiquidPoolTarget_ovb0075;
 
-struct UnkLiquidPoolFx_ovb0075 {
-    u8 pad_0x0[0x10];
-    void* field_0x10;
-};
-
-struct UnkLiquidPoolEnter_ovb0075 {
-    void** vtable;
-    u8 pad_0x8[0x9b0];
-    s32 field_0x9b8;
-    u8 pad_0x9bc[0x24c];
-    u32 field_0xc08;
-    u8 pad_0xc0c[0x7c];
-    UnkLiquidPoolFx_ovb0075* fx;  // 0xc88
-
-    base::math::Vector3 vf_0x178() { return reinterpret_cast<base::math::Vector3 (*)(UnkLiquidPoolEnter_ovb0075*)>(vtable[0x178 / 8])(this); }
-    base::math::Vector3 vf_0x180() { return reinterpret_cast<base::math::Vector3 (*)(UnkLiquidPoolEnter_ovb0075*)>(vtable[0x180 / 8])(this); }
-    s32 vf_0x258() { return reinterpret_cast<s32 (*)(UnkLiquidPoolEnter_ovb0075*)>(vtable[0x258 / 8])(this); }
-
-    f32 SurfaceY() { return vf_0x180().y + vf_0x178().y * 0.5f; }
-    inline void SetRatio(const f32* height, u32 a, bool b);
-};
+static inline f32 SurfaceY(UnkLiquidPoolEnter_ovb0075* self) { return self->vf_0x180().y + self->vf_0x178().y * 0.5f; }
 
 // fn_7100901900 (CLiquidPool_SetLevelRatio_A5_b70.cpp), inlined here.
-inline void UnkLiquidPoolEnter_ovb0075::SetRatio(const f32* height, u32 a, bool b) {
+static inline void SetRatio(UnkLiquidPoolEnter_ovb0075* self, const f32* height, u32 a, bool b) {
     f32 h = *height;
-    base::math::Vector3 pos = vf_0x180();
+    base::math::Vector3 pos = self->vf_0x180();
     f32 base = pos.x;
-    base::math::Vector3 ext = vf_0x178();
+    base::math::Vector3 ext = self->vf_0x178();
     f32 extent = ext.x;
-    base::math::Vector3 size = vf_0x178();
-    if (fx != nullptr && fx->field_0x10 != nullptr) {
+    base::math::Vector3 size = self->vf_0x178();
+    if (self->field_0xc88 != nullptr && self->field_0xc88->field_0x10 != nullptr) {
         f32 width = size.x;
         f32 ratio = (h - (base + extent * -0.5f)) / width;
-        fn_7100905d8c(fx->field_0x10, ratio, a, b);
+        fn_7100905d8c(self->field_0xc88->field_0x10, ratio, a, b);
     }
 }
 
@@ -424,25 +405,25 @@ void fn_7100ecf3d4(UnkLiquidPoolTarget_ovb0075* target, const base::math::Vector
 void fn_7100ecf450(UnkLiquidPoolTarget_ovb0075* target, const base::math::Vector3* pos);
 
 void fn_7100901fe8(UnkLiquidPoolEnter_ovb0075* self, UnkLiquidPoolTarget_ovb0075* target, const base::math::Vector3* pos) {
-    base::math::Vector3 at(pos->x, self->SurfaceY(), pos->z);
+    base::math::Vector3 at(pos->x, SurfaceY(self), pos->z);
     fn_7100a47164(self, target, &at);
     if (!target)
         return;
-    if (__builtin_fabsf(pos->y - self->SurfaceY()) < 50.0f) {
+    if (__builtin_fabsf(pos->y - SurfaceY(self)) < 50.0f) {
         fn_7100ecf3d4(target, &at, self->vf_0x258(), self->field_0xc08);
-        self->SetRatio(&at.x, 1, true);
+        SetRatio(self, &at.x, 1, true);
         fn_71009014a8(self, at);
     }
 }
 
 void fn_710090219c(UnkLiquidPoolEnter_ovb0075* self, UnkLiquidPoolTarget_ovb0075* target, const base::math::Vector3* pos) {
-    base::math::Vector3 at(pos->x, self->SurfaceY(), pos->z);
+    base::math::Vector3 at(pos->x, SurfaceY(self), pos->z);
     fn_7100a4716c(self, target, &at);
     if (!target)
         return;
-    if (__builtin_fabsf(pos->y - self->SurfaceY()) < 50.0f) {
+    if (__builtin_fabsf(pos->y - SurfaceY(self)) < 50.0f) {
         fn_7100ecf450(target, &at);
-        self->SetRatio(&at.x, 6, true);
+        SetRatio(self, &at.x, 6, true);
         fn_71009014a8(self, at);
     }
 }
@@ -476,12 +457,12 @@ void fn_7100901dd4(UnkLiquidPoolEnter_ovb0075* self, UnkLiquidPoolActor_ovb0075*
         UnkActor* player = reinterpret_cast<UnkActor*>(fn_7100dec788(g_unk_7101d47310));
         if (fn_7100f0d7b0(reinterpret_cast<UnkPlayerInfo_ovb0071*>(g_unk_7101d47310->field_0x38), self,
                           reinterpret_cast<const base::math::CVector3D*>(pos)) == 0)
-            self->SetRatio(&player->field_0x44, 4, true);
+            SetRatio(self, &player->field_0x44, 4, true);
         return;
     }
     if (UnkLiquidPoolMover_ovb0075* mover = fn_71009019bc(actor)) {
         mover->vf_0x2f0(pos);
-        self->SetRatio(&pos->x, 6, true);
+        SetRatio(self, &pos->x, 6, true);
         fn_71009014a8(self, *pos);
     } else if (UnkLiquidPoolActorPart_ovb0075* part = actor->field_0x240) {
         if (part->vf_0x638())

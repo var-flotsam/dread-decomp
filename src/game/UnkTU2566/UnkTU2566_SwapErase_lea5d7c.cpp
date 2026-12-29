@@ -4,44 +4,13 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
-#include "../../../src/game_aca57c/UnkBufferString.h"
-#include "base/global/CStrId.h"
-#include "base/global/UnkMoveBuiltString.h"
 #include "base/global/UnkTwoStepStrId.h"
-#include "game/UnkBufferStringPool.h"
+#include "game/UnkKeyed118Value.h"
 #include "game/UnkTU2566.h"
 #include "types.h"
 
 struct UnkPair_lea5d7c {
     f32 field_0x0[2];
-};
-struct UnkWords5_lea5d7c {
-    u32 field_0x0[5];
-};
-struct UnkWords3_lea5d7c {
-    u32 field_0x0[3];
-};
-struct UnkHalves3_lea5d7c {
-    u16 field_0x0[3];
-};
-
-// The record's second half, from +0x40.
-struct UnkRecordTail_lea5d7c {
-    UnkWords5_lea5d7c field_0x0;
-    u32 unk_0x14;
-    UnkMoveBuiltString field_0x18;
-    u32 field_0x48;
-    u32 unk_0x4c;
-    UnkWords3_lea5d7c field_0x50;
-    UnkBufferString<0x20, g_unk_7101a1b5a0> field_0x60;
-    u32 field_0xc8;
-    u32 unk_0xcc;
-    UnkHalves3_lea5d7c field_0xd0;
-
-    UnkRecordTail_lea5d7c(UnkRecordTail_lea5d7c&& other)
-        : field_0x0(other.field_0x0), field_0x18(static_cast<UnkMoveBuiltString&&>(other.field_0x18)),
-          field_0x48(other.field_0x48), field_0x50(other.field_0x50), field_0x60(other.field_0x60),
-          field_0xc8(other.field_0xc8), field_0xd0(other.field_0xd0) {}
 };
 
 struct UnkRecord118_lea5d7c {
@@ -57,7 +26,7 @@ struct UnkRecord118_lea5d7c {
     u32 field_0x34;
     u32 field_0x38;
     u32 unk_0x3c;
-    UnkRecordTail_lea5d7c field_0x40;
+    UnkKeyed118Value_0x40 field_0x40;
 
     UnkRecord118_lea5d7c(UnkRecord118_lea5d7c&& other)
         : field_0x0(other.field_0x0), field_0x8(static_cast<UnkMovedStrId&&>(other.field_0x8)),
@@ -65,7 +34,7 @@ struct UnkRecord118_lea5d7c {
           field_0x18(static_cast<UnkMovedStrId&&>(other.field_0x18)), field_0x20(other.field_0x20),
           field_0x24(other.field_0x24), field_0x28(other.field_0x28), field_0x2c(other.field_0x2c),
           field_0x30(other.field_0x30), field_0x34(other.field_0x34), field_0x38(other.field_0x38),
-          field_0x40(static_cast<UnkRecordTail_lea5d7c&&>(other.field_0x40)) {}
+          field_0x40(static_cast<UnkKeyed118Value_0x40&&>(other.field_0x40)) {}
 };
 static_assert(sizeof(UnkRecord118_lea5d7c) == 0x118, "UnkRecord118_lea5d7c layout");
 

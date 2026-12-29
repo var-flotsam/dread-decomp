@@ -9,6 +9,7 @@
 #include "game/CAnimationComponent.h"
 #include "game/UnkAnimResRef_b52.h"
 #include "game/UnkAssetRef_117d4d0.h"
+#include "game/UnkCountedRefArraysCopy.h"
 #include "game/UnkCountedRef_l2a6d38.h"
 #include "game/UnkTU365.h"
 #include "types.h"
@@ -36,24 +37,6 @@ struct UnkAnimEntryRef_l1787dc {
     ~UnkAnimEntryRef_l1787dc() {
         if (ptr && --ptr->ref_count == 0)
             fn_710001737c(ptr);
-    }
-};
-
-void fn_71002a6ab8(UnkCountedRefArrays_l2a6d38* self, const UnkCountedRefArrays_l2a6d38* other);
-
-// A copy of the char class's dictionary of entries.
-struct UnkDictCopy_l1787dc {
-    alignas(8) u8 storage[sizeof(UnkCountedRefArrays_l2a6d38)];
-
-    UnkCountedRefArrays_l2a6d38* Get() { return reinterpret_cast<UnkCountedRefArrays_l2a6d38*>(storage); }
-    explicit UnkDictCopy_l1787dc(const UnkCountedRefArrays_l2a6d38* other) { fn_71002a6ab8(Get(), other); }
-    ~UnkDictCopy_l1787dc() {
-        UnkCountedRefArrays_l2a6d38* dict = Get();
-        dict->Clear();
-        if (dict->keys)
-            dict->allocator->Free(dict->keys);
-        if (dict->values)
-            dict->allocator->Free(dict->values);
     }
 };
 
@@ -115,7 +98,8 @@ void fn_71011787dc(UnkAnimTags_ovb0010* tags, bool flag) {
         self->entries.data[i].~UnkAnimResRef_b52();
     self->entries.count = 0;
 
-    UnkDictCopy_l1787dc all(&AsCharClass(self->owner->char_class)->entries);
+    // A copy of the char class's dictionary of entries.
+    UnkCountedRefArraysCopy all(&AsCharClass(self->owner->char_class)->entries);
     UnkCountedRef_l2a6d38* values = all.Get()->values;
     for (u64 i = all.Get()->count; i != 0; --i) {
         UnkAnimEntryRef_l1787dc entry(values[i - 1].ptr);

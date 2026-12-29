@@ -4,14 +4,11 @@
 // simultaneous Rinkas, the unit gets the value at +0x14730 (fn_710065ff7c). Otherwise the part's AI
 // component (fn_7100405c7c) is asked (fn_71003fc314).
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
-#include "base/CountedRef.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "base/global/CRntVector.h"
 #include "game/CAISmartObjectComponent.h"
 #include "game/CCentralUnitAIComponent.h"
-#include "game/UnkLinkBase_7101a20998.h"
-#include "game/UnkTU341.h"
-#include "game_s2/WeakHandle.h"
+#include "game/UnkGameLink_7101a20950.h"
 #include "types.h"
 
 struct UnkCentralUnitPart_l405854;
@@ -43,54 +40,9 @@ struct UnkCentralUnitRegistered_l405854 {
     }
 };
 
-// A link to an actor (the 0x40-byte callback set of vtable g_unk_7101a20950): the key the lookup
-// reads, a state that is 1 until the link is resolved, then 2, and the handle of the target.
-struct UnkCentralUnitActor_l405854;
-
-// The weak handle a resolved link holds: its actor at +0x10.
-struct UnkCentralUnitLinkTarget_l405854 : base::RefCounted {
-    UnkCentralUnitActor_l405854* actor;  // 0x10
-};
-
-struct UnkCentralUnitLinkHandle_l405854 : base::CountedRef {
-    ~UnkCentralUnitLinkHandle_l405854() {
-        if (base::RefCounted* p = ptr) {
-            if (--p->ref_count == 0)
-                p->Delete();
-        }
-    }
-};
-
-struct UnkCentralUnitLink_l405854 : UnkLinkBase_7101a20998 {
-    UnkCentralUnitLinkHandle_l405854 handle;  // 0x38
-
-    UnkCentralUnitLink_l405854(const UnkCentralUnitLink_l405854& other) {
-        vtable = &g_unk_7101a20950[2];
-        handle.ptr = nullptr;
-        handle.Set(other.handle.ptr);
-        state = other.state;
-        fn_710023b29c(&key, &other.key);
-    }
-    ~UnkCentralUnitLink_l405854() { vtable = &g_unk_7101a20950[2]; }
-
-    // Resolves the link once and returns its target, or null.
-    UnkCentralUnitActor_l405854* Target() {
-        if (state == 1) {
-            {
-                UnkRefPtr ref = fn_710023b580(&key);
-                fn_7100234f78(&handle, reinterpret_cast<const base::CountedRef*>(&ref));
-            }
-            state = 2;
-        }
-        UnkCentralUnitLinkTarget_l405854* target = static_cast<UnkCentralUnitLinkTarget_l405854*>(handle.ptr);
-        return target ? target->actor : nullptr;
-    }
-};
-static_assert(sizeof(UnkCentralUnitLink_l405854) == 0x40, "layout");
-
 struct UnkCentralUnitAI_l405854 {
     u8 pad_0x0[0x146d0];
-    base::global::CRntVector<UnkCentralUnitLink_l405854> links;  // 0x146d0
+    base::global::CRntVector<UnkGameLink_7101a20950> links;  // 0x146d0
     u8 pad_0x146f8[0x38];
     u32 field_0x14730;
 };
@@ -99,7 +51,7 @@ static_assert(__builtin_offsetof(UnkCentralUnitAI_l405854, field_0x14730) == 0x1
 bool fn_7100405854(UnkCentralUnitAI_l405854* self, u32 index) {
     if (self->links.count <= index)
         return false;
-    UnkCentralUnitLink_l405854 link(*reinterpret_cast<UnkCentralUnitLink_l405854*>(
+    UnkGameLink_7101a20950 link(*reinterpret_cast<UnkGameLink_7101a20950*>(
         fn_7100247340(reinterpret_cast<UnkCaterzillaLinks_ovb0054*>(&self->links), index)));
     UnkCentralUnitRegistered_l405854* registered = reinterpret_cast<UnkCentralUnitRegistered_l405854*>(
         fn_7100360044(link.Target()));

@@ -19,6 +19,7 @@
 #include "game/UnkTU367.h"
 #include "game/UnkTU56.h"
 #include "game/navmesh/CDynamicSmartLinkRules.h"
+#include "game/navmesh/UnkSmartLinkEntry.h"
 #include "types.h"
 
 s32 fn_710026f548(const char* name) {
@@ -136,30 +137,15 @@ void CFixedDynamicSmartLinkRule_ReadFromRntFile(UnkSmartLinkRuleData_ovb0112* se
 }
 
 
-struct UnkSmartLinkEntry_ovb0112 {
-    u32 field_0x0;
-    u32 field_0x4;
-    u32 field_0x8;
-    u32 field_0xc;
-    base::global::CRntVector<navmesh::UnkNavRuleValue_A1_b75> field_0x10;
-    navmesh::UnkNavRuleTail_A1_b75 field_0x38;
-
-    UnkSmartLinkEntry_ovb0112(UnkSmartLinkEntry_ovb0112&& o)
-        : field_0x0(o.field_0x0), field_0x4(o.field_0x4), field_0x8(o.field_0x8),
-          field_0xc(o.field_0xc),
-          field_0x10(static_cast<base::global::CRntVector<navmesh::UnkNavRuleValue_A1_b75>&&>(o.field_0x10)),
-          field_0x38(o.field_0x38) {}
-};
-
 struct UnkSmartLinkPair_ovb0112 {
     union {
         struct {
             u32 x;
-            UnkSmartLinkEntry_ovb0112 y;
+            UnkSmartLinkEntry y;
         } values;
         struct {
             u32* x;
-            UnkSmartLinkEntry_ovb0112* y;
+            UnkSmartLinkEntry* y;
         } refs;
     };
     s32 state;  // 0x58
@@ -171,14 +157,14 @@ void fn_7100272cc4(UnkSmartLinkPair_ovb0112* self, UnkSmartLinkPair_ovb0112* oth
     case 1:
         self->state = 1;
         new (&self->values.x) u32(other->values.x);
-        new (&self->values.y) UnkSmartLinkEntry_ovb0112(static_cast<UnkSmartLinkEntry_ovb0112&&>(other->values.y));
+        new (&self->values.y) UnkSmartLinkEntry(static_cast<UnkSmartLinkEntry&&>(other->values.y));
         break;
     case 2: {
         self->state = 1;
         u32* x = other->refs.x;
-        UnkSmartLinkEntry_ovb0112* y = other->refs.y;
+        UnkSmartLinkEntry* y = other->refs.y;
         new (&self->values.x) u32(*x);
-        new (&self->values.y) UnkSmartLinkEntry_ovb0112(static_cast<UnkSmartLinkEntry_ovb0112&&>(*y));
+        new (&self->values.y) UnkSmartLinkEntry(static_cast<UnkSmartLinkEntry&&>(*y));
         break;
     }
     }
@@ -225,8 +211,8 @@ void fn_71002737b0(UnkNavRuleValues_A1_b75* self, const UnkNavRuleValue_A1_b75* 
             capacity = (n / self->step + 1) * self->step;
         fn_7100272474(reinterpret_cast<UnkSmartLinkEntryArray*>(self), capacity);
         for (u32 i = self->count - 1; i >= index; --i) {
-            UnkSmartLinkEntry_ovb0112* from = &reinterpret_cast<UnkSmartLinkEntry_ovb0112*>(self->data)[i];
-            new (from + 1) UnkSmartLinkEntry_ovb0112(static_cast<UnkSmartLinkEntry_ovb0112&&>(*from));
+            UnkSmartLinkEntry* from = &reinterpret_cast<UnkSmartLinkEntry*>(self->data)[i];
+            new (from + 1) UnkSmartLinkEntry(static_cast<UnkSmartLinkEntry&&>(*from));
             fn_710026ead0(&self->data[i]);
             if (i == 0)
                 break;
@@ -236,7 +222,6 @@ void fn_71002737b0(UnkNavRuleValues_A1_b75* self, const UnkNavRuleValue_A1_b75* 
     ++self->count;
 }
 
-struct UnkSmartLinkEntry;
 void fn_7100273ad4(UnkSmartLinkEntryArray* self, UnkSmartLinkEntry* value);
 
 void fn_7100273940(UnkNavRuleValues_A1_b75* self, UnkNavRuleValue_A1_b75* value, u32 index) {
@@ -250,13 +235,13 @@ void fn_7100273940(UnkNavRuleValues_A1_b75* self, UnkNavRuleValue_A1_b75* value,
         capacity = (n / self->step + 1) * self->step;
     fn_7100272474(reinterpret_cast<UnkSmartLinkEntryArray*>(self), capacity);
     for (u32 i = self->count - 1; i >= index; --i) {
-        UnkSmartLinkEntry_ovb0112* from = &reinterpret_cast<UnkSmartLinkEntry_ovb0112*>(self->data)[i];
-        new (from + 1) UnkSmartLinkEntry_ovb0112(static_cast<UnkSmartLinkEntry_ovb0112&&>(*from));
+        UnkSmartLinkEntry* from = &reinterpret_cast<UnkSmartLinkEntry*>(self->data)[i];
+        new (from + 1) UnkSmartLinkEntry(static_cast<UnkSmartLinkEntry&&>(*from));
         fn_710026ead0(&self->data[i]);
         if (i == 0)
             break;
     }
-    new (&reinterpret_cast<UnkSmartLinkEntry_ovb0112*>(self->data)[index])
-        UnkSmartLinkEntry_ovb0112(static_cast<UnkSmartLinkEntry_ovb0112&&>(*reinterpret_cast<UnkSmartLinkEntry_ovb0112*>(value)));
+    new (&reinterpret_cast<UnkSmartLinkEntry*>(self->data)[index])
+        UnkSmartLinkEntry(static_cast<UnkSmartLinkEntry&&>(*reinterpret_cast<UnkSmartLinkEntry*>(value)));
     ++self->count;
 }
