@@ -1085,7 +1085,7 @@ class Counted(unittest.TestCase):
             progress.print_names(n, q, {"bytes": 800, "functions": 100})
         text = out.getvalue()
         self.assertIn("sub-family `reflection-declared` (class declared to its source, no function registration, no "
-                      "placeholder in reach; matching): read and passed (2026-12-16: 0 of 20 failed), counted | 10 | "
+                      "placeholder in reach but field_0x<offset> members; matching): read and passed (2026-12-16: 0 of 20 failed), counted | 10 | "
                       "0.00 MB | 10.00% |", text)
         self.assertIn("sub-family `reflection-open`", text)
         self.assertIn("read and failed (2026-12-16: 2 of 20 failed), not counted until its text or membership changes "
