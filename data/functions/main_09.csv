@@ -1560,7 +1560,7 @@ address,size,name,name_source,subsystem,status
 0x71009439dc,1376,fn_71009439dc,unknown,game?,O
 0x7100943f3c,3428,fn_7100943f3c,unknown,game?,U
 0x7100944ca0,872,fn_7100944ca0,unknown,game?,m
-0x7100945008,560,fn_7100945008,unknown,game?,m
+0x7100945008,560,fn_7100945008,unknown,game?,O
 0x7100945238,360,CMorphBallMovement_DampVectorComponentAlongDir,inferred,game?,O
 0x71009453a0,380,fn_71009453a0,unknown,game?,O
 0x710094551c,1180,fn_710094551c,unknown,game?,O
@@ -1617,7 +1617,7 @@ address,size,name,name_source,subsystem,status
 0x710094b7b8,12,fn_710094b7b8,unknown,game?,O
 0x710094b7c4,216,fn_710094b7c4,unknown,game?,O
 0x710094b89c,20,fn_710094b89c,unknown,game?,O
-0x710094b8b0,1848,fn_710094b8b0,unknown,game?,U
+0x710094b8b0,1848,fn_710094b8b0,unknown,game?,O
 0x710094bfe8,124,fn_710094bfe8,unknown,game?,O
 0x710094c064,72,fn_710094c064,unknown,game?,O
 0x710094c0ac,240,fn_710094c0ac,unknown,game?,O
@@ -2786,7 +2786,7 @@ address,size,name,name_source,subsystem,status
 0x7100994db8,692,fn_7100994db8,unknown,game/player?,O
 0x710099506c,1152,fn_710099506c,unknown,game/player?,O
 0x71009954ec,420,fn_71009954ec,unknown,game/player?,O
-0x7100995690,1432,fn_7100995690,unknown,game/player?,m
+0x7100995690,1432,fn_7100995690,unknown,game/player?,O
 0x7100995c28,2476,fn_7100995c28,unknown,game/player?,U
 0x71009965d4,360,fn_71009965d4,unknown,game/player?,O
 0x710099673c,16,fn_710099673c,unknown,game/player?,O

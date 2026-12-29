@@ -1,3 +1,4 @@
+// build-flags: debug-info
 // CDemolitionBlockSonarTargetComponent's unit: the start. After the component base start (fn_71010c4228) it keeps
 // a weak handle (+0x40) to the owner's demolition block (fn_710031cd8c) and, for every collider the owner's
 // collision container (+0x2a0) lists under g_unk_71727438f8, appends a target built from the collider's
@@ -26,7 +27,8 @@ extern void* g_unk_71727438d0;
 struct UnkSonarTargetEntry_la0f964;
 struct UnkSonarOwner_la0f964;
 
-void fn_7100a0ed5c(UnkSonarTargetEntry_la0f964* self, UnkSonarOwner_la0f964* owner, void* shape, void* value);
+struct UnkFollowPair_b0151;
+void fn_7100a0ed5c(UnkFollowPair_b0151* self, UnkWeakTarget* owner, UnkWeakTarget* shape, u64 value);
 
 // A collider the container lists: its shape at +0x28.
 struct UnkSonarCollider_la0f964 {
@@ -39,7 +41,7 @@ struct UnkSonarTargetEntry_la0f964 {
 };
 
 struct UnkSonarTargets_la0f964;
-void fn_7100a102e8(UnkSonarTargets_la0f964* self, u32 capacity);
+void fn_7100a102e8(base::global::CRntVector<u8>* self, u32 capacity);
 
 // The targets: a vector of 0x20-byte entries growing by `step` (fn_7100a102e8 moves them over).
 struct UnkSonarTargets_la0f964 {
@@ -58,10 +60,11 @@ struct UnkSonarTargets_la0f964 {
             if ((s32)n >= (s32)new_capacity)
                 for (;;) {
                 }
-            fn_7100a102e8(this, new_capacity);
+            fn_7100a102e8(reinterpret_cast<base::global::CRntVector<u8>*>(this), new_capacity);
             n = count;
         }
-        fn_7100a0ed5c(&data[n], owner, shape, value);
+        fn_7100a0ed5c(reinterpret_cast<UnkFollowPair_b0151*>(&data[n]), reinterpret_cast<UnkWeakTarget*>(owner),
+                      static_cast<UnkWeakTarget*>(shape), reinterpret_cast<u64>(value));
         ++count;
     }
 };

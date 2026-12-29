@@ -1,2 +1,0 @@
-address,size,file,difference,similarity,differing_instructions,from,note
-0x7100889c54,608,drafts/game/CMorphBallLauncherExitComponent/CMorphBallLauncherExitComponent_Launch_l889c54.cpp,registers or order,98.7,2,anyu1222m,final SetRotation: rotation y fmul into s1 (original s0); 2 insns; base::math::Vector3 temporary fixed the ord

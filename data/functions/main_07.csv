@@ -750,7 +750,7 @@ address,size,name,name_source,subsystem,status
 0x7100722254,456,CAutofocusAimCameraCtrl_OnPossess,inferred,game?,O
 0x710072241c,264,CAutofocusAimCameraCtrl_OnUnPossess,inferred,game?,O
 0x7100722524,100,fn_7100722524,unknown,game?,O
-0x7100722588,1328,fn_7100722588,unknown,game?,m
+0x7100722588,1328,fn_7100722588,unknown,game?,O
 0x7100722ab8,1640,fn_7100722ab8,unknown,game?,U
 0x7100723120,728,fn_7100723120,unknown,game?,O
 0x71007233f8,16,fn_71007233f8,unknown,game?,O
@@ -1074,7 +1074,7 @@ address,size,name,name_source,subsystem,status
 0x71007390d0,92,fn_71007390d0,unknown,game/components?,O
 0x710073912c,476,fn_710073912c,unknown,game/components?,O
 0x7100739308,1176,fn_7100739308,unknown,game/components?,O
-0x71007397a0,468,fn_71007397a0,unknown,game/components?,m
+0x71007397a0,468,fn_71007397a0,unknown,game/components?,O
 0x7100739974,80,fn_7100739974,unknown,game/components?,O
 0x71007399c4,536,fn_71007399c4,unknown,game/components?,O
 0x7100739bdc,136,CFlockingSwarmControllerComponent_ComputePathPointValueIfUnset,inferred,game/components?,O
@@ -1122,7 +1122,7 @@ address,size,name,name_source,subsystem,status
 0x7100743b30,292,fn_7100743b30,unknown,game/components?,O
 0x7100743c60,368,fn_7100743c60,unknown,game/components?,O
 0x7100743dd0,556,fn_7100743dd0,unknown,game/components?,O
-0x7100744000,1468,fn_7100744000,unknown,game/components?,m
+0x7100744000,1468,fn_7100744000,unknown,game/components?,O
 0x71007445c0,384,fn_71007445c0,unknown,game/components?,O
 0x7100744740,288,fn_7100744740,unknown,game/components?,O
 0x7100744860,376,fn_7100744860,unknown,game/components?,O
@@ -2920,7 +2920,7 @@ address,size,name,name_source,subsystem,status
 0x7100797d44,92,fn_7100797d44,unknown,game?,O
 0x7100797da0,80,fn_7100797da0,unknown,game?,O
 0x7100797df0,108,fn_7100797df0,unknown,game?,O
-0x7100797e5c,2128,fn_7100797e5c,unknown,game?,m
+0x7100797e5c,2128,fn_7100797e5c,unknown,game?,O
 0x71007986ac,244,fn_71007986ac,unknown,game?,O
 0x71007987a0,40,fn_71007987a0,unknown,game?,O
 0x71007987c8,40,fn_71007987c8,unknown,game?,O
@@ -3742,7 +3742,7 @@ address,size,name,name_source,subsystem,status
 0x71007ba354,304,fn_71007ba354,unknown,game/components?,O
 0x71007ba484,252,fn_71007ba484,unknown,game/components?,O
 0x71007ba580,140,fn_71007ba580,unknown,game/components?,O
-0x71007ba60c,1832,fn_71007ba60c,unknown,game/components?,U
+0x71007ba60c,1832,fn_71007ba60c,unknown,game/components?,O
 0x71007bad34,220,fn_71007bad34,unknown,game/components?,O
 0x71007bae10,408,fn_71007bae10,unknown,game/components?,O
 0x71007bafa8,192,fn_71007bafa8,unknown,game/components?,O
@@ -3953,7 +3953,7 @@ address,size,name,name_source,subsystem,status
 0x71007c4a54,576,fn_71007c4a54,unknown,game/components?,O
 0x71007c4c94,1712,fn_71007c4c94,unknown,game/components?,O
 0x71007c5344,512,fn_71007c5344,unknown,game/components?,O
-0x71007c5544,528,fn_71007c5544,unknown,game/components?,m
+0x71007c5544,528,fn_71007c5544,unknown,game/components?,O
 0x71007c5754,968,fn_71007c5754,unknown,game/components?,O
 0x71007c5b1c,4,fn_71007c5b1c,unknown,game/components?,O
 0x71007c5b20,4,fn_71007c5b20,unknown,game/components?,O
@@ -4778,7 +4778,7 @@ address,size,name,name_source,subsystem,status
 0x71007df978,8,CQuarentineDoorComponent::refl_Equals,reflection,game/components,O
 0x71007df980,8,CQuarentineDoorComponent::refl_Hash,reflection,game/components,O
 0x71007df988,28,CQuarentineDoorComponent::refl_TypeOf,reflection,game/components,O
-0x71007df9a4,312,CQuarentineDoorComponent::refl_Construct,reflection,game/components,m
+0x71007df9a4,312,CQuarentineDoorComponent::refl_Construct,reflection,game/components,O
 0x71007dfadc,4,CQuarentineDoorComponent::refl_CopyConstruct,reflection,game/components,O
 0x71007dfae0,4,CQuarentineDoorComponent::refl_MoveConstruct,reflection,game/components,O
 0x71007dfae4,12,CQuarentineDoorComponent::refl_Destroy,reflection,game/components,O

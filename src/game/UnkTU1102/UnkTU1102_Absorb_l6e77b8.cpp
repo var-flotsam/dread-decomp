@@ -1,3 +1,4 @@
+// build-flags: debug-info
 // Unit 1102 (hint CXParasiteAIComponent): state 7 of the X parasite, its flight into the target. For three
 // quarters of a second it moves the owner to the point the dropped-item manager gives, shrinks its model, starts
 // the timelines of the current binding on both actors, and turns or fades the model by the distance left.

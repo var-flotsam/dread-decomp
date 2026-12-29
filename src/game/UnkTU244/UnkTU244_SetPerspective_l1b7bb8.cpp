@@ -1,3 +1,4 @@
+// build-flags: debug-info
 // UnkTU244: sets a view's projection (field of view, near/far) and places it at a position looking down -z.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
@@ -44,7 +45,6 @@ static inline f32 SinOverCos(f32 a) {
 }
 
 // x is an angle in degrees, y and z two distances (z kept above y), key the position.
-// NON_MATCHING(minor): the same instructions in another order or with other registers; proved equivalent by tools/equiv_test.py.
 void fn_71001b7bb8(UnkUnit282Element* element, void* key, f32 x, f32 y, f32 z) {
     auto* self = reinterpret_cast<UnkView_71001b7bb8*>(element);
     const base::math::Vector3* pos = static_cast<const base::math::Vector3*>(key);

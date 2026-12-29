@@ -1,3 +1,4 @@
+// build-flags: debug-info
 // CMorphBallLauncherExitComponent: launches the actor out of the exit, resetting its movement, pushing it
 // along the exit's direction at the exit's speed and turning it to face that way.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
@@ -9,7 +10,8 @@
 #include "game/UnkMovementVec_71010d08d4.h"
 #include "types.h"
 
-char* fn_710094b028(char* p0, f32 f0);
+struct UnkBounce_l33c500;
+void fn_710094b028(UnkBounce_l33c500* self, f32 f0);
 __attribute__((visibility("hidden"))) extern u8 g_unk_717272c020;
 
 struct UnkLauncherActor_l8881dc;
@@ -152,7 +154,7 @@ void fn_7100889c54(void* exit, UnkLauncherActor_l8881dc* launched) {
         if (actor->input != nullptr) {
             fn_71008724b4(self->InputTime(), actor->input, &g_unk_717272c020, false);
         }
-        fn_710094b028(reinterpret_cast<char*>(movement), self->Field60());
+        fn_710094b028(reinterpret_cast<UnkBounce_l33c500*>(movement), self->Field60());
 
         f32 dx;
         f32 dy;

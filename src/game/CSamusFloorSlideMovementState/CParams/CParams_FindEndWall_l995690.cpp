@@ -1,3 +1,4 @@
+// build-flags: debug-info
 // The CSamusFloorSlideMovementState::CParams unit: whether the floor slide runs into a wall ahead (2, with the
 // distance to it stored, or 0). Sweeps the slide's capsule ahead, unless the movement has no target or the owner is
 // turning.
@@ -149,7 +150,6 @@ static inline const Vec2* Delta(const CVector2D& delta) {
     return reinterpret_cast<const Vec2*>(&delta);
 }
 
-// NON_MATCHING(minor): the same instructions in another order or with other registers; proved equivalent by tools/equiv_test.py.
 s32 fn_7100995690(UnkFloorSlide_l994150* slide, f32* distance, s32) {
     UnkFloorSlide_l995690* self = reinterpret_cast<UnkFloorSlide_l995690*>(slide);
     if (!self->movement->target || !self->movement->target->target)
