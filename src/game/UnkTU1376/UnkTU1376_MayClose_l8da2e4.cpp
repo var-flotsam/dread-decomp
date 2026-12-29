@@ -5,6 +5,8 @@
 #include "base/math/IsNear.h"
 #include "game/CEnemyMovement.h"
 #include "game/CNavMeshItemComponent.h"
+#include "game/UnkBox2D.h"
+#include "game/UnkCollider.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkObject_0x100.h"
 #include "game/UnkTU1376.h"
@@ -66,20 +68,9 @@ struct UnkDoorMovement_l8da2e4 {
     bool has_path;             // 0x1970
 };
 
-struct UnkDoorShape_l8da2e4 {
-    virtual void vf_0x0();
-    u8 pad_0x8[0x40 - 0x8];
-    u8 geometry[0x20];  // 0x40
-    bool dirty;         // 0x60
-    void Update() {
-        typedef void (*Fn)(UnkDoorShape_l8da2e4*);
-        (*reinterpret_cast<Fn**>(this))[0x98 / 8](this);
-    }
-};
-
 struct UnkDoorCollision_l8da2e4 {
-    UnkDoorShape_l8da2e4* Shape() {
-        typedef UnkDoorShape_l8da2e4* (*Fn)(UnkDoorCollision_l8da2e4*);
+    UnkCollider* Shape() {
+        typedef UnkCollider* (*Fn)(UnkDoorCollision_l8da2e4*);
         return (*reinterpret_cast<Fn**>(this))[0x2a8 / 8](this);
     }
 };
@@ -91,30 +82,25 @@ struct UnkDoorActor_l8da2e4 {
     UnkDoorMovement_l8da2e4* movement;  // 0x218
 };
 
-struct UnkDoorBox_l8da2e4 {
-    f32 min_x, min_y;
-    f32 max_x, max_y;
-};
-
 struct UnkDoorLife_l8da2e4 {
     u8 pad_0x0[0x30];
     UnkWeakTarget* owner;  // 0x30
     u8 pad_0x38[0x7a4 - 0x38];
-    UnkDoorBox_l8da2e4 box;  // 0x7a4
+    UnkBox2D box;  // 0x7a4
 };
 
 bool fn_71008da2e4(UnkDoorLife_l8da2e4* self, UnkDoorActor_l8da2e4* actor) {
     if (!actor)
         return true;
-    UnkDoorBox_l8da2e4& box = self->box;
-    if (!(IsNear(box.max_x - box.min_x, 0.0f) && IsNear(box.max_y - box.min_y, 0.0f)) &&
+    UnkBox2D& box = self->box;
+    if (!(IsNear(box.x1 - box.x0, 0.0f) && IsNear(box.y1 - box.y0, 0.0f)) &&
         g_unk_7101d47310->field_0x608 && g_unk_7101d47310->field_0x608->field_0x820 && actor->collision) {
-        if (UnkDoorShape_l8da2e4* shape = actor->collision->Shape()) {
+        if (UnkCollider* shape = actor->collision->Shape()) {
             if (shape->dirty)
-                shape->Update();
+                shape->UpdateBounds();
             UnkDoorContacts_l8da2e4 contacts;
             contacts.count = 0;
-            if (fn_710012b330(reinterpret_cast<const UnkBox2D*>(&box), shape->geometry,
+            if (fn_710012b330(&box, &shape->minX,
                               reinterpret_cast<UnkContactBuffer<4>*>(&contacts), true))
                 return false;
         }

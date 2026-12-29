@@ -4,9 +4,10 @@
 // the position the probe ends at and the ball its new vectors, then the hits are handed on.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CCharacterMovement.h"
+#include "game/CharacterSweep.h"
+#include "game/UnkBallHitRef_l5cf2e8.h"
 #include "game/UnkVec3fOps.h"
 #include "game/UnkXformNode.h"
-#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 struct UnkGrabQuery_l13cf3c;
@@ -19,11 +20,6 @@ extern const f32 g_unk_710164baa0;
 void fn_7100d4c198(void* collider, UnkGrabQuery_l13cf3c* query, const UnkGrabProbe_l13cf3c* probe,
                    UnkGrabHit_l13cf3c* hit, void* extra);
 base::math::Vector3 fn_7100949b7c(UnkMorphBallMovement_l949b7c* self);
-
-struct UnkMorphBallCallback_9db0 {
-    void* owner;
-    void (*fn)();
-};
 
 struct UnkMorphBallMovement_9db0 {
     void** vtable;
@@ -38,14 +34,14 @@ struct UnkMorphBallMovement_9db0 {
     u32 field_0x3cc;
     u32 field_0x3d0;
     u8 pad_0x3d4[4];
-    UnkMorphBallCallback_9db0 filter;  // 0x3d8
-    UnkMorphBallCallback_9db0 hit;     // 0x3e8
+    SweepCallback filter;  // 0x3d8
+    SweepCallback hit;     // 0x3e8
     u8 pad_0x3f8[0x2288 - 0x3f8];
     s32 mode;  // 0x2288
     u8 pad_0x228c[0x248c - 0x228c];
     base::math::Vector3 field_0x248c;
     u8 pad_0x2498[0x25d0 - 0x2498];
-    UnkMorphBallCallback_9db0 field_0x25d0;
+    SweepCallback field_0x25d0;
 
     f32 vf_0x290() { return reinterpret_cast<f32 (*)(UnkMorphBallMovement_9db0*)>(vtable[0x290 / 8])(this); }
 };
@@ -77,9 +73,9 @@ struct UnkMorphBallQuery_9db0 {
     bool field_0x4;
     u32 field_0x8 = 1;
     u32 field_0xc;
-    UnkMorphBallCallback_9db0 filter = {};  // 0x10
-    UnkMorphBallCallback_9db0 hit = {};     // 0x20
-    UnkMorphBallCallback_9db0 field_0x30 = {};
+    SweepCallback filter = {};  // 0x10
+    SweepCallback hit = {};     // 0x20
+    SweepCallback field_0x30 = {};
     u64 field_0x40 = 0;
     u64 field_0x48 = 0;
     UnkShape* shape = nullptr;  // 0x50
@@ -114,23 +110,10 @@ struct UnkMorphBallResult_9db0 {
 };
 static_assert(sizeof(UnkMorphBallResult_9db0) == 0x24, "");
 
-// A counted reference that a hit holds.
-struct UnkMorphBallRef_9db0 {
-    UnkRefObject* ptr;
-
-    UnkMorphBallRef_9db0() : ptr(nullptr) {}
-    ~UnkMorphBallRef_9db0() {
-        if (UnkRefObject* p = ptr) {
-            if (--p->ref_count == 0)
-                p->vf_0x10();
-        }
-    }
-};
-
 // A collision hit (0x48 bytes): what was hit, its id and the hit's values.
 struct UnkMorphBallHit_9db0 {
-    UnkMorphBallRef_9db0 link;
-    UnkMorphBallRef_9db0 field_0x8;
+    UnkBallHitRef_l5cf2e8 link;
+    UnkBallHitRef_l5cf2e8 field_0x8;
     s32 id;
     f32 values[12];
 

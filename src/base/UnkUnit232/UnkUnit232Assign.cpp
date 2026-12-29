@@ -2,34 +2,17 @@
 // described by fn_71001aad0c): three words at +0x0 copied as a block, two counted resource
 // references at +0x18 and +0x20, and two words at +0x28.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
-#include "base/core/CAsset.h"
+#include "game/UnkSpawnDefRef_b52.h"
 #include "types.h"
 
 namespace {
-// A counted reference whose assignment reads the source pointer first.
-struct UnkUnit232Ref {
-    base::core::CAsset* ptr;
-
-    UnkUnit232Ref& operator=(const UnkUnit232Ref& other) {
-        base::core::CAsset* p = other.ptr;
-        if (ptr != p) {
-            if (p)
-                ++p->ref_count;
-            base::core::CAsset* old = ptr;
-            if (old && --old->ref_count == 0)
-                fn_710001737c(old);
-            ptr = p;
-        }
-        return *this;
-    }
-};
 
 struct UnkUnit232Value {
     struct {
         u64 words[3];
     } field_0x0;
-    UnkUnit232Ref field_0x18;
-    UnkUnit232Ref field_0x20;
+    UnkSpawnDefRef_b52 field_0x18;
+    UnkSpawnDefRef_b52 field_0x20;
     struct {
         u64 words[2];
     } field_0x28;

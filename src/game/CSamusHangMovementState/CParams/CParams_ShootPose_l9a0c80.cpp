@@ -2,7 +2,6 @@
 // the game manager says so, plays the hang-to-shooting-pose transition on the owner's animation component
 // (+0x220) unless an ignore track plays; the tweak track fills the request in.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
-#include "../../../game_s2/UnkSpitSend.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
@@ -13,8 +12,9 @@
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkGameManagerIdTable.h"
-#include "game/UnkTU1730.h"
+#include "game/UnkStaticZero_71726b5354.h"
 #include "game/UnkTU2553.h"
+#include "game/UnkTrackRecord_ovb0082.h"
 #include "types.h"
 
 struct UnkGunComponent;
@@ -37,22 +37,8 @@ struct UnkHangParams_l9a0c80 {
     UnkHangOwner_l9a0c80* owner;  // 0x30
 };
 
-// The track that fills the request in.
-struct UnkHangTrack_l9a0c80 {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10();
-    virtual void vf_0x18(ActionInsertRequest* request);
-};
-
-// A small flag value whose constructors are not constexpr, so its static is guarded.
-struct UnkFlags_l9a0c80 {
-    u32 value;
-    UnkFlags_l9a0c80() { value = 0; }
-};
-
-inline const UnkFlags_l9a0c80& UnkNone_l9a0c80() {
-    static UnkFlags_l9a0c80 s_value;
+inline const UnkStaticZero_71726b5354& UnkNone_l9a0c80() {
+    static UnkStaticZero_71726b5354 s_value;
     return s_value;
 }
 
@@ -85,7 +71,7 @@ void fn_71009a0c80(UnkHangParams_l9a0c80* self) {
 
     UnkTrackQuery query = {fn_7100c5bb9c(), nullptr, -1.0f};
     if (fn_710117b08c(animation, &query))
-        reinterpret_cast<UnkHangTrack_l9a0c80*>(query.result)->vf_0x18(&request);
+        reinterpret_cast<UnkTrackRecord_ovb0082*>(query.result)->vf_0x18(&request);
     CAnimationComponent_SendActionRequestRecordToTrack(reinterpret_cast<UnkStruct_7101176ea8*>(animation),
                   reinterpret_cast<const UnkRequest_7101176ea8*>(&request), 0xf4061ff25a2163d6);
 }

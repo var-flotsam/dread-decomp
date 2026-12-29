@@ -3,10 +3,12 @@
 // object; then, after the movement's own step (vf_0x398), it sweeps against the world with the
 // character class's settings. Each sweep updates the target transform and the contact vectors.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "base/RefCounted.h"
 #include "base/reflection/CClass.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "game/CCharacterMovement.h"
 #include "game/CLifeComponent.h"
+#include "game/CharacterSweep.h"
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkCollisionRecord.h"
 #include "game/UnkGameManager.h"
@@ -21,22 +23,16 @@ using base::math::CVector3D;
 
 extern const f32 g_unk_710164baa0;
 
-struct UnkSweepCounted_l0cb9c0 {
-    virtual void vf_0x0();
-    virtual ~UnkSweepCounted_l0cb9c0();
-    s32 ref_count;
-};
-
-static inline void Release(UnkSweepCounted_l0cb9c0* p) {
+static inline void Release(base::RefCounted* p) {
     if (p && --p->ref_count == 0)
-        delete p;
+        p->Delete();
 }
 
 #pragma pack(push, 4)
 // A hit of a sweep (0x48 bytes): the object hit and a second reference, an id, the point and more.
 struct UnkSweepHit_l0cb9c0 {
-    UnkSweepCounted_l0cb9c0* object;
-    UnkSweepCounted_l0cb9c0* field_0x8;
+    base::RefCounted* object;
+    base::RefCounted* field_0x8;
     s32 id;
     f32 point[3];
     f32 field_0x20[3];
@@ -91,11 +87,6 @@ struct UnkSweepResult_l0cb9c0 {
 };
 static_assert(__builtin_offsetof(UnkSweepResult_l0cb9c0, field_0x960) == 0x960, "result");
 
-struct UnkSweepCallback_l0cb9c0 {
-    void* owner;
-    void (*fn)();
-};
-
 struct UnkSweepList_l0cb9c0 {
     u32 count = 0;
     void* items[2] __attribute__((packed, aligned(4)));
@@ -114,8 +105,8 @@ struct UnkSweepQuery_l0cb9c0 {
     bool field_0x4 = false;
     u32 field_0x8 = 1;
     u32 field_0xc = 0;
-    UnkSweepCallback_l0cb9c0 filter = {};  // 0x10
-    UnkSweepCallback_l0cb9c0 hit = {};     // 0x20
+    SweepCallback filter = {};  // 0x10
+    SweepCallback hit = {};     // 0x20
     u64 field_0x30 = 0;
     u64 field_0x38 = 0;
     u64 field_0x40 = 0;
@@ -220,8 +211,8 @@ struct UnkEnemyMovement_l0cb9c0 {
     u8 collider[0x18];  // 0x3b0
     u32 layer;          // 0x3c8
     u8 pad_0x3cc[0xc];
-    UnkSweepCallback_l0cb9c0 filter;  // 0x3d8
-    UnkSweepCallback_l0cb9c0 hit;     // 0x3e8
+    SweepCallback filter;  // 0x3d8
+    SweepCallback hit;     // 0x3e8
     u8 pad_0x3f8[0x1be0 - 0x3f8];
     bool field_0x1be0;
     u8 pad_0x1be1[0x1c18 - 0x1be1];
