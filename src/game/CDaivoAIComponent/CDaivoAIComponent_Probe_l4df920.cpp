@@ -1,6 +1,7 @@
 // CDaivoAIComponent (unit 766): probes the navigation mesh ahead of the owner, then along a
 // fallback direction when the first probe fails.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "base/math/CVector.h"
 #include "types.h"
 #include "base/math/Matrix44.h"
 #include "game/CDaivoSpitAttack.h"
@@ -12,11 +13,6 @@ struct UnkVec3_71004df920 {
     f32 y;  // 0x4
     f32 z;  // 0x8
     UnkVec3_71004df920(f32 x_, f32 y_, f32 z_) : x(x_), y(y_), z(z_) {}
-};
-
-struct UnkVec2_71004df920 {
-    f32 x;  // 0x0
-    f32 y;  // 0x4
 };
 
 struct UnkOwner_71004df920 {
@@ -76,7 +72,7 @@ bool fn_71004df920(ReflectedObject* ai) {
     if (Probe(pos, dir, up))
         return true;
 
-    const UnkVec2_71004df920* side = reinterpret_cast<const UnkVec2_71004df920*>(fn_71004e05cc());
+    const base::math::CVector2D* side = reinterpret_cast<const base::math::CVector2D*>(fn_71004e05cc());
     f32 x = side->x * (f32)SignOf(dir.x);
     dir.y = side->y;
     dir.z = 0.0f;

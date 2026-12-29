@@ -10,6 +10,7 @@
 #include "game/UnkActionSend.h"
 #include "game/UnkActor.h"
 #include "game/UnkAttack.h"
+#include "game/UnkCoreXLink_A2_b73.h"
 #include "game_s2/WeakHandle.h"
 #include "game/CChozoWarriorAIComponent.h"
 #include "types.h"
@@ -21,17 +22,11 @@ using base::reflection::ReflectedObject;
 struct UnkAttackBase;
 void fn_7100481424();
 
-struct UnkChangeWallLink_b0266 {
-    u8 pad_0x0[0x8];
-    void* context;
-    void (*callback)();
-};
-
 struct UnkChangeWallStart_b0266 {
     u8 pad_0x0[0x8];
     UnkActor* owner;
     u8 pad_0x10[0x38];
-    UnkChangeWallLink_b0266 link;  // 0x48
+    UnkCoreXLink_A2_b73 link;  // 0x48
     UnkWeakRef handle;         // 0x60
 };
 
@@ -50,7 +45,7 @@ void fn_71004806fc(UnkChangeWallStart_b0266* self) {
             owner = self->owner;
         }
     }
-    UnkChangeWallLink_b0266* link = &self->link;
+    UnkCoreXLink_A2_b73* link = &self->link;
     link->context = self;
     link->callback = fn_7100481424;
     UnkWeakTarget* track = static_cast<UnkWeakTarget*>(owner->field_0x220);

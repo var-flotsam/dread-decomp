@@ -8,6 +8,7 @@
 #include "game/CAnimationComponent.h"
 #include "game/CChozoCommanderGroundAttack.h"
 #include "game/UnkActor.h"
+#include "game/UnkCoreXLink_A2_b73.h"
 #include "game/UnkTU2772.h"
 #include "game_s2/UnkChozoCommanderAttack.h"
 #include "game_s2/WeakHandle.h"
@@ -15,12 +16,6 @@
 
 struct UnkSelf_7100438b48;
 void fn_7100448f28();
-
-struct UnkZeroLaserTrackLink_A2_b72 {
-    u8 pad_0x0[0x8];
-    void* context;
-    void (*callback)();
-};
 
 struct UnkZeroLaserAttack_A2_b72 {
     u8 pad_0x0[0x8];
@@ -37,12 +32,12 @@ struct UnkZeroLaserAttack_A2_b72 {
     u8 pad_0x74[0xc];
     u32 field_0x80;
     u8 pad_0x84[0x1c];
-    UnkZeroLaserTrackLink_A2_b72 link;  // 0xa0
+    UnkCoreXLink_A2_b73 link;  // 0xa0
     UnkWeakRef handle;              // 0xb8
 };
 
 // Unhooks `link` from what the attack's handle refers to and drops the handle.
-static inline void RemoveTrackLink_A2_b72(UnkZeroLaserAttack_A2_b72* self, UnkZeroLaserTrackLink_A2_b72* link) {
+static inline void RemoveTrackLink_A2_b72(UnkZeroLaserAttack_A2_b72* self, UnkCoreXLink_A2_b73* link) {
     if (WeakHandle* handle = self->handle.handle) {
         if (UnkWeakTarget* target = handle->target)
             fn_710117b3f0(target, link);
@@ -64,7 +59,7 @@ void fn_71004467a4(UnkZeroLaserAttack_A2_b72* self) {
     self->field_0x70 = 0;
     self->field_0x64 = 0;
     self->field_0x68 = 0;
-    UnkZeroLaserTrackLink_A2_b72* link = &self->link;
+    UnkCoreXLink_A2_b73* link = &self->link;
     link->context = self;
     link->callback = fn_7100448f28;
     UnkWeakTarget* track = static_cast<UnkWeakTarget*>(self->owner->field_0x220);

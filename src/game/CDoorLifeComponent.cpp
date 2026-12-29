@@ -13,6 +13,7 @@
 #include "game/UnkGuiRoot.h"
 #include "game/UnkTU1376.h"
 #include "game/UnkTUProperty.h"
+#include "game/UnkUsableValue_b48.h"
 #include "types.h"
 #include "game/UnkTypedValue.h"
 #include "base/reflection/TypeObject.h"
@@ -80,12 +81,6 @@ static inline void RequestState(UnkStateMachine_CDoorLifeComponent* self, s32 id
     self->pending = 0x7fffffff;
 }
 
-// A named value of the component (0x10 bytes; the property's name first).
-struct UnkDoorPropertyValue {
-    UnkPropertyName name;
-    u64 field_0x8;
-};
-
 struct UnkDoorLife {
     u8 pad_0x0[0x40c];
     s32 field_0x40c;  // the state written to the blackboard
@@ -95,7 +90,7 @@ struct UnkDoorLife {
     f32 field_0x624;
     u8 pad_0x628[0x48];
     // The component's named values: their names' ids (keys) and values, `count` of each.
-    UnkDoorPropertyValue* values;
+    UnkUsableValue_b48* values;
     base::global::StringPoolEntry** keys;
     u32 count;
     u8 pad_0x684[0x28];
@@ -129,7 +124,7 @@ static inline void SetSectionValue(CBlackboard* blackboard, const CStrId& sectio
 }
 
 // The named value of the component whose name is `key` (one past the last when there is none).
-static inline UnkDoorPropertyValue* FindValue(UnkDoorLife* self, base::global::StringPoolEntry* key) {
+static inline UnkUsableValue_b48* FindValue(UnkDoorLife* self, base::global::StringPoolEntry* key) {
     u64 i = 0;
     for (; i < self->count; ++i) {
         if (self->keys[i] == key)
@@ -172,7 +167,7 @@ bool fn_71008d586c(UnkDoorLife* self, bool force, bool notify, const CStrId* id)
         UnkGameManager* gm = g_unk_7101d47310;
         self->field_0x40c = 3;
         CStrId section = fn_71011a2fbc(gm->field_0x608);
-        UnkDoorPropertyValue* value = FindValue(self, g_unk_7172731160.name.data);
+        UnkUsableValue_b48* value = FindValue(self, g_unk_7172731160.name.data);
         SetSectionValue(&gm->field_0x968, section, &value->name,
                         reinterpret_cast<const base::reflection::CType*>(&base::reflection::TypeObject<CDoorLifeComponent::SState, UnkEnumType>::object), &self->field_0x40c);
     }

@@ -2,7 +2,6 @@
 // target (or from the matrix fn_71011735e8 gives) and probes the tree along them, keeping what the query found.
 // Otherwise builds an object and turns its box along the line kept.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
-#include "base/RefCounted.h"
 #include "base/global/CStrId.h"
 #include "base/math/CVectorOps.h"
 #include "base/math/Matrix44.h"
@@ -11,6 +10,7 @@
 #include "game/CAbilityShinespark.h"
 #include "game/CModelUpdaterComponent.h"
 #include "game/UnkActor.h"
+#include "game/UnkBallHitRef_l5cf2e8.h"
 #include "game/UnkBroadphaseObject.h"
 #include "game/UnkCollisionRecord.h"
 #include "game/UnkGameManager.h"
@@ -55,22 +55,9 @@ struct UnkSpitAttack_l484b10 {
 };
 static_assert(__builtin_offsetof(UnkSpitAttack_l484b10, field_0x8c) == 0x8c, "layout");
 
-// A counted reference, released when the count drops to zero.
-struct UnkSpitRef_l484b10 {
-    base::RefCounted* ptr;
-
-    UnkSpitRef_l484b10() : ptr(nullptr) {}
-    ~UnkSpitRef_l484b10() {
-        if (base::RefCounted* p = ptr) {
-            if (--p->ref_count == 0)
-                p->Delete();
-        }
-    }
-};
-
 struct UnkSpitHit_l484b10 {
-    UnkSpitRef_l484b10 object;
-    UnkSpitRef_l484b10 field_0x8;
+    UnkBallHitRef_l5cf2e8 object;
+    UnkBallHitRef_l5cf2e8 field_0x8;
     s32 field_0x10;
     Vector3 field_0x14;
     Vector3 field_0x20;

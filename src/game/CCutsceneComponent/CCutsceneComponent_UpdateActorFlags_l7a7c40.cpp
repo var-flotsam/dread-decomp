@@ -4,6 +4,7 @@
 #include "base/CountedRef.h"
 #include "base/global/CRntVector.h"
 #include "game/CCutsceneComponent.h"
+#include "game/UnkCutsceneList_l7a58c0.h"
 #include "game/UnkTU2661.h"
 #include "game/UnkTU341.h"
 #include "game_s2/WeakHandle.h"
@@ -11,13 +12,6 @@
 
 using base::global::CRntVector;
 
-
-struct UnkCutsceneSource_l7a7c40 {
-    u8 pad_0x0[0x130];
-    u32 count;  // 0x130
-    u8 pad_0x134[0x44];
-    UnkCutsceneEntry_A5_b65* current;  // 0x178
-};
 
 // A weak handle's view: the object it points at (null once it is gone).
 struct UnkCutsceneActorHandle_l7a7c40 {
@@ -48,7 +42,7 @@ struct UnkCutsceneComponent_l7a7c40 {
     u8 pad_0x188[0x58];
     UnkCutsceneActorHandle_l7a7c40* main_actor;  // 0x1e0
     u8 pad_0x1e8[0x18];
-    UnkCutsceneSource_l7a7c40* source;  // 0x200
+    UnkCutsceneList_l7a58c0* source;  // 0x200
     u8 pad_0x208[0x8];
     bool has_main_actor;  // 0x210
 };
