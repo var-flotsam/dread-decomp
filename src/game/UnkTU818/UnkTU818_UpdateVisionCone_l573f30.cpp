@@ -4,20 +4,21 @@
 // reports a change of the first model's visibility.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkDestructors.h"
-#include "base/math/Matrix44.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "base/math/CVector.h"
 #include "base/math/CVector4D.h"
+#include "base/math/Matrix44.h"
 #include "base/math/UnkZeroVector3.h"
 #include "base/reflection/CClass.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
-#include "game/UnkAssignedSlot.h"
 #include "game/UnkColor_ovb0092.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkHitSegment2D.h"
 #include "game/UnkSceneObject.h"
+#include "game/UnkSegmentHitQuery_ovb0198u.h"
 #include "game/UnkTU0.h"
 #include "game/UnkTU140.h"
 #include "game/UnkTU2510.h"
@@ -35,7 +36,6 @@ using base::global::CRntVector;
 using base::global::CStrId;
 using base::math::CVector2D;
 using base::math::CVector3D;
-using base::math::CVector4D;
 using base::math::UnkVector4D;
 
 void MakeZRotationMatrix(f32 angle, base::math::Matrix44* out);
@@ -44,127 +44,6 @@ struct UnkEmmyAI_b63a3;
 bool fn_7100551ce4(UnkEmmyAI_b63a3* self);
 // CVector4D's assignment on the element type of the colour list.
 UnkVector4D& Assign_l573f30(UnkVector4D* self, const UnkVector4D* other) asm("fn_710007b518");
-
-// As src/game/UnkTU437/UnkTU437_SegmentHit_l3523bc.cpp defines them: the segment query's hit, its
-// callback object and the segment.
-struct UnkHitRefA_ovb0198u {
-    base::RefCounted* ptr;
-
-    UnkHitRefA_ovb0198u() : ptr(nullptr) {}
-    UnkHitRefA_ovb0198u(const UnkHitRefA_ovb0198u& other) : ptr(nullptr) { Set(other.ptr); }
-    ~UnkHitRefA_ovb0198u() {
-        if (base::RefCounted* p = ptr) {
-            if (--p->ref_count == 0)
-                p->Delete();
-        }
-    }
-    UnkHitRefA_ovb0198u& operator=(const UnkHitRefA_ovb0198u& other) {
-        fn_71002a5d1c(reinterpret_cast<UnkAssignedSlot*>(this), reinterpret_cast<const UnkAssignedSlot*>(&other));
-        return *this;
-    }
-    void Set(base::RefCounted* p) {
-        if (ptr != p) {
-            if (p)
-                ++p->ref_count;
-            if (base::RefCounted* old = ptr) {
-                if (--old->ref_count == 0)
-                    old->Delete();
-            }
-            ptr = p;
-        }
-    }
-};
-struct UnkHitRefB_ovb0198u {
-    base::RefCounted* ptr;
-
-    UnkHitRefB_ovb0198u() : ptr(nullptr) {}
-    UnkHitRefB_ovb0198u(const UnkHitRefB_ovb0198u& other) : ptr(nullptr) { Set(other.ptr); }
-    ~UnkHitRefB_ovb0198u() {
-        if (base::RefCounted* p = ptr) {
-            if (--p->ref_count == 0)
-                p->Delete();
-        }
-    }
-    UnkHitRefB_ovb0198u& operator=(const UnkHitRefB_ovb0198u& other) {
-        fn_71002a5d1c(reinterpret_cast<UnkAssignedSlot*>(this), reinterpret_cast<const UnkAssignedSlot*>(&other));
-        return *this;
-    }
-    void Set(base::RefCounted* p) {
-        if (ptr != p) {
-            if (p)
-                ++p->ref_count;
-            if (base::RefCounted* old = ptr) {
-                if (--old->ref_count == 0)
-                    old->Delete();
-            }
-            ptr = p;
-        }
-    }
-};
-
-struct UnkHitVec_ovb0198u {
-    f32 x, y, z;
-
-    UnkHitVec_ovb0198u() {}
-    UnkHitVec_ovb0198u(f32 x_, f32 y_, f32 z_) : x(x_), y(y_), z(z_) {}
-    UnkHitVec_ovb0198u(const UnkHitVec_ovb0198u& o) : x(o.x), y(o.y), z(o.z) {}
-    UnkHitVec_ovb0198u& operator=(const UnkHitVec_ovb0198u& o) {
-        x = o.x;
-        y = o.y;
-        z = o.z;
-        return *this;
-    }
-};
-
-struct UnkCollisionHit_ovb0198u {
-    UnkHitRefA_ovb0198u object;
-    UnkHitRefB_ovb0198u field_0x8;
-    s32 id;
-    UnkHitVec_ovb0198u point;
-    UnkHitVec_ovb0198u field_0x20;
-    UnkHitVec_ovb0198u normal;
-    u32 field_0x38;
-    u32 flags;
-    u32 field_0x40;
-
-    UnkCollisionHit_ovb0198u()
-        : id(-1), point(0.0f, 0.0f, 0.0f), field_0x20(0.0f, 0.0f, 0.0f), normal(0.0f, 0.0f, 0.0f), field_0x38(0),
-          flags(0), field_0x40(0) {}
-};
-
-struct UnkSegmentHitQuery_ovb0198u {
-    void** vtable;
-    UnkCollisionHit_ovb0198u hit;
-    bool field_0x50;
-    u32 field_0x54;
-    CVector3D origin;
-    u64 field_0x68;
-
-    explicit UnkSegmentHitQuery_ovb0198u(const CVector3D& o) {
-        vtable = g_unk_7101a20fa8 + 2;
-        field_0x50 = false;
-        origin.x = o.x;
-        origin.y = o.y;
-        origin.z = o.z;
-        field_0x68 = 0;
-    }
-    ~UnkSegmentHitQuery_ovb0198u() { vtable = g_unk_7101a20ed8 + 2; }
-};
-
-struct UnkHitSegment_ovb0198u {
-    CVector2D start;
-    CVector2D end;
-    CVector2D delta;
-
-    UnkHitSegment_ovb0198u(const CVector2D& s, const CVector2D& e) {
-        start.x = s.x;
-        start.y = s.y;
-        end.x = e.x;
-        end.y = e.y;
-        delta.x = e.x - s.x;
-        delta.y = e.y - s.y;
-    }
-};
 
 // The owner's AI; when it is an E.M.M.I.'s, the byte at +0x1fc of its vf_0xd8 says the view ignores walls.
 struct UnkConeViewState_l573f30 {
@@ -215,23 +94,23 @@ struct UnkSceneSubView_l573f30 {
 
 struct UnkVisionCone_l573f30 {
     u8 pad_0x0[0x8];
-    UnkSceneObject* model;  // 0x8
-    UnkSceneObject* edge;  // 0x10
-    u32 modelLayer;  // 0x18
-    u32 edgeLayer;  // 0x1c
+    UnkSceneObject* model;        // 0x8
+    UnkSceneObject* edge;         // 0x10
+    u32 modelLayer;               // 0x18
+    u32 edgeLayer;                // 0x1c
     UnkConeOwner_l573f30* owner;  // 0x20
     u8 pad_0x28[0x1];
     bool field_0x29;
     u8 pad_0x2a[0x2];
-    f32 red;  // 0x2c
+    f32 red;    // 0x2c
     f32 green;  // 0x30
-    f32 blue;  // 0x34
+    f32 blue;   // 0x34
     u8 pad_0x38[0x4];
     f32 radius;  // 0x3c
-    f32 arc;  // 0x40
+    f32 arc;     // 0x40
     u8 pad_0x44[0x4];
     CVector2D center;  // 0x48
-    CVector2D dir;  // 0x50
+    CVector2D dir;     // 0x50
     u8 pad_0x58[0x8];
     bool field_0x60;
     u8 pad_0x61[0xf];
@@ -242,7 +121,7 @@ struct UnkVisionCone_l573f30 {
     base::DeferredSet<base::DeferredCallback<bool>> onVisible;  // 0x80
 };
 
-inline const f32& Max_l573f30(const f32& a, const f32& b) {
+inline f32 Max_l573f30(f32 a, f32 b) {
     return a <= b ? b : a;
 }
 
@@ -255,8 +134,8 @@ inline const base::math::Vector3* Address_l573f30(const base::math::Vector3& v) 
 }
 
 // A colour with its negative components raised to zero.
-inline CVector4D Clamped_l573f30(const CVector4D& c) {
-    CVector4D clamped;
+inline UnkVector4D Clamped_l573f30(const UnkVector4D& c) {
+    UnkVector4D clamped;
     clamped.x = Max_l573f30(c.x, 0.0f);
     clamped.y = Max_l573f30(c.y, 0.0f);
     clamped.z = Max_l573f30(c.z, 0.0f);
@@ -264,7 +143,7 @@ inline CVector4D Clamped_l573f30(const CVector4D& c) {
     return clamped;
 }
 
-inline void SetColor_l573f30(UnkSceneObject* model, u32 index, const CVector4D& value) {
+inline void SetColor_l573f30(UnkSceneObject* model, u32 index, const UnkVector4D& value) {
     fn_71001bfea4(reinterpret_cast<UnkLockonModel_ovb0092*>(model->field_0x130), index,
                   reinterpret_cast<const UnkColor_ovb0092*>(&value));
 }
@@ -285,8 +164,8 @@ void fn_7100573f30(UnkVisionCone_l573f30* self) {
     if (!self->edge && self->edgePath.data != &g_file_path_pool->empty)
         CreateModel_l573f30(&self->edge, self->edgePath);
     if (fn_7100551ce4(reinterpret_cast<UnkEmmyAI_b63a3*>(self->owner)) && shown && self->field_0x78) {
-        base::math::Matrix44 rotation = {{1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f,
-                                 0.0f, 1.0f}};
+        base::math::Matrix44 rotation = {
+            {1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f}};
         base::math::Vector3 position;
         CStrId head("C01_Head_SKN", true);
         const f32 angle = atan2f(self->dir.y, self->dir.x);
@@ -317,7 +196,7 @@ void fn_7100573f30(UnkVisionCone_l573f30* self) {
             const f32 a = start + step * i;
             f32 dx = sinf(a) * self->radius;
             f32 dy = cosf(a) * self->radius;
-            UnkHitSegment_ovb0198u segment(self->center, CVector2D{self->center.x + dx, self->center.y + dy});
+            UnkHitSegment2D segment(self->center, CVector2D{self->center.x + dx, self->center.y + dy});
             UnkConeAI_l573f30* ai = self->owner->ai;
             if (!ai || !fn_710009d50c(ai->refl_GetDynamicClass(), fn_710051e010()) || !ai->vf_0xd8()->field_0x1fc) {
                 UnkSegmentHitQuery_ovb0198u query(CVector3D{self->center.x, self->center.y, 0.0f});
@@ -341,10 +220,10 @@ void fn_7100573f30(UnkVisionCone_l573f30* self) {
         for (u32 i = 0; i < 42; i++)
             Assign_l573f30(fn_7100149230(&colors, i), &color);
         indices.Reserve(120);
-        for (u32 i = 1; i <= 40; i++) {
-            const u16 triangle[3] = {0, static_cast<u16>(i), static_cast<u16>(i + 1)};
-            for (u16 index : triangle)
-                indices.PushBack(index);
+        for (u32 i = 2; i <= 41; i++) {
+            indices.PushBack(0);
+            indices.PushBack(static_cast<u16>(i - 1));
+            indices.PushBack(static_cast<u16>(i));
         }
 
         // Load the triangles into the cone model and show it with the cone's colour.
@@ -352,7 +231,8 @@ void fn_7100573f30(UnkVisionCone_l573f30* self) {
             fn_71001be430(self->model->field_0x130, 0, false);
             fn_71001be430(self->model->field_0x130, 1, false);
             self->modelLayer = self->modelLayer == 0;
-            fn_7100148148(self->model, self->modelLayer, UnkSceneSpan{vertices.data, vertices.count}, UnkSceneSpan{colors.data, colors.count});
+            fn_7100148148(self->model, self->modelLayer, UnkSceneSpan{vertices.data, vertices.count},
+                          UnkSceneSpan{colors.data, colors.count});
             fn_7100148178(self->model, self->modelLayer, UnkSceneSpan{indices.data, indices.count}, 1);
             reinterpret_cast<UnkSceneSubView_l573f30*>(self->model->field_0x130)->material->field_0x48 = 2;
             fn_71001beee4(self->model->field_0x130, color.w < 1.0f);
@@ -372,7 +252,8 @@ void fn_7100573f30(UnkVisionCone_l573f30* self) {
             fn_71001be430(self->edge->field_0x130, 0, false);
             fn_71001be430(self->edge->field_0x130, 1, false);
             self->edgeLayer = self->edgeLayer == 0;
-            fn_7100148148(self->edge, self->edgeLayer, UnkSceneSpan{vertices.data, vertices.count}, UnkSceneSpan{colors.data, colors.count});
+            fn_7100148148(self->edge, self->edgeLayer, UnkSceneSpan{vertices.data, vertices.count},
+                          UnkSceneSpan{colors.data, colors.count});
             fn_7100148178(self->edge, self->edgeLayer, UnkSceneSpan{indices.data, indices.count}, 1);
             reinterpret_cast<UnkSceneSubView_l573f30*>(self->edge->field_0x130)->material->field_0x48 = 2;
             fn_71001beee4(self->edge->field_0x130, color.w < 1.0f);

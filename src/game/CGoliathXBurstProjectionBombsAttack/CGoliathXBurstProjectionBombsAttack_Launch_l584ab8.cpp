@@ -145,17 +145,17 @@ static inline const Matrix44* TransformOf(UnkActor* actor) {
 struct UnkBombRef_l584ab8 {
     UnkRefObject* object;
 
-    explicit UnkBombRef_l584ab8(UnkBombHandle_l584ab8* h) : object(reinterpret_cast<UnkRefObject*>(h)) {
-        if (h)
-            ++h->ref_count;
+    explicit UnkBombRef_l584ab8(UnkRefObject* p) : object(p) {
+        if (p)
+            ++p->ref_count;
     }
     ~UnkBombRef_l584ab8() { Release(); }
-    UnkBombRef_l584ab8& operator=(UnkBombHandle_l584ab8* h) {
-        if (Get() != h) {
-            if (h)
-                ++h->ref_count;
+    UnkBombRef_l584ab8& operator=(UnkRefObject* p) {
+        if (object != p) {
+            if (p)
+                ++p->ref_count;
             Release();
-            object = reinterpret_cast<UnkRefObject*>(h);
+            object = p;
         }
         return *this;
     }
@@ -170,18 +170,19 @@ struct UnkBombRef_l584ab8 {
     UnkActor* Actor() const { return object ? Get()->actor : nullptr; }
 };
 
-// The weak handle of `target` as the counted object it is, created on first use.
-static inline UnkRefObject* HandleOf(UnkWeakTarget* target) {
+// GetWeakHandle, with a new handle's count set before its vtable: the game's order here.
+static inline WeakHandle* HandleOf(UnkWeakTarget* target) {
     WeakHandle** slot = target->vf_0x28();
     if (!slot)
         return nullptr;
-    if (*slot)
-        return *slot;
-    WeakHandle* handle = static_cast<WeakHandle*>(AllocateObject(0x18, 0x3e));
-    *reinterpret_cast<void***>(handle) = &g_unk_7101a209e0[2];
-    handle->ref_count = 0;
-    handle->target = target;
-    AssignRef(slot, handle);
+    WeakHandle* handle = *slot;
+    if (!handle) {
+        handle = static_cast<WeakHandle*>(AllocateObject(0x18, 0x3e));
+        handle->ref_count = 0;
+        *reinterpret_cast<void***>(handle) = &g_unk_7101a209e0[2];
+        handle->target = target;
+        AssignRef(slot, handle);
+    }
     return handle;
 }
 
@@ -192,10 +193,10 @@ static inline const char* TextOf(CStrId& id) {
 }
 
 // Loads the actor definition `id` and returns the new actor's weak handle.
-static inline UnkBombHandle_l584ab8* Spawn(UnkActorDefFactory* factory, const char* text, CStrId* id,
-                                           UnkSpawnFlags_le0014c flags) {
-    return reinterpret_cast<UnkBombHandle_l584ab8*>(HandleOf(reinterpret_cast<UnkWeakTarget*>(
-        fn_710119438c(factory, text, id, reinterpret_cast<const UnkPowerUpLifeType_b52&>(flags), nullptr))));
+static inline UnkRefObject* Spawn(UnkActorDefFactory* factory, const char* text, CStrId* id,
+                                  UnkSpawnFlags_le0014c flags) {
+    return HandleOf(reinterpret_cast<UnkWeakTarget*>(
+        fn_710119438c(factory, text, id, reinterpret_cast<const UnkPowerUpLifeType_b52&>(flags), nullptr)));
 }
 
 static inline void PushBack(UnkBombList_l584ab8* list, const UnkBombRef_l584ab8& ref) {
@@ -226,7 +227,7 @@ void fn_7100584ab8(UnkBombsAttack_l584ab8* self) {
     if (self->bombs.count != 0) {
         --self->field_0x68;
         for (UnkBombHandle_l584ab8 **it = self->bombs.data, **end = it + self->bombs.count; it != end; ++it) {
-            UnkBombRef_l584ab8 ref(*it);
+            UnkBombRef_l584ab8 ref(reinterpret_cast<UnkRefObject*>(*it));
             UnkActor* bomb = ref.Actor();
             if (!bomb)
                 continue;
@@ -255,7 +256,7 @@ void fn_7100584ab8(UnkBombsAttack_l584ab8* self) {
     node.m[10] = 1.0f;
     node.m[5] = 1.0f;
     node.m[0] = 1.0f;
-    if (fn_71011735e8(owner->entity,&g_unk_7101649fd8, &node, 0)) {
+    if (fn_71011735e8(owner->entity, &g_unk_7101649fd8, &node, 0)) {
         pos = Vector3(node.m[3], node.m[7], node.m[11]);
         // The offset turned by the node's rotation.
         Vector3 offset = TransformPointByMatrixWithPerspectiveDivide(
@@ -293,9 +294,10 @@ void fn_7100584ab8(UnkBombsAttack_l584ab8* self) {
 
     UnkGoliathArea_l584ab8* area = &goliath->area;
     UnkActor* actor = self->Actor();
+    const Matrix44* transform = TransformOf(actor);
     f32 start_x = actor->field_0x44;
     f32 z = actor->field_0x64;
-    start_x = start_x + fn_710002614c(TransformOf(actor)).m[2] * -350.0f;
+    start_x = start_x + fn_710002614c(transform).m[2] * -350.0f;
     f32 start_y = area->min_y + 100.0f;
     f32 end_x = area->max_x + -150.0f;
     f32 end_y = area->max_y + -150.0f;
@@ -308,7 +310,28 @@ void fn_7100584ab8(UnkBombsAttack_l584ab8* self) {
     f32 step_y = (end_y - start_y) / (count + -1.0f);
 
     bool first = true;
-    if (both_sides) {
+    if (!both_sides) {
+        for (s32 i = 0; count > i; ++i) {
+            UnkBombRef_l584ab8 ref(Spawn(g_unk_71726a0220, TextOf(g_unk_71726e55b0), &g_unk_71726e55b0,
+                                         UnkSpawnFlags_le0014c(g_unk_7172a0ba48)));
+            if (ref.Actor()) {
+                if (UnkBombMovement_l584ab8* movement = Launch(self->bombs, ref, &pos)) {
+                    f32 offset_x = step_x * i;
+                    f32 offset_y = step_y * i;
+                    f32 x = start_x + offset_x;
+                    f32 y = start_y + offset_y;
+                    movement->vf_0x290(self->Actor());
+                    movement->target_z = z;
+                    movement->field_0x504 = 1;
+                    movement->target_x = x;
+                    movement->target_y = y;
+                    movement->field_0x7c = 0.0f;
+                    movement->first = first;
+                    first = false;
+                }
+            }
+        }
+    } else {
         // One bomb from each side a step, towards the middle.
         for (s32 i = 0; count > i; ++i) {
             f32 offset_x = step_x * i;
@@ -339,25 +362,6 @@ void fn_7100584ab8(UnkBombsAttack_l584ab8* self) {
                     movement->field_0x504 = 1;
                     movement->target_y = y;
                     movement->target_z = 0.0f;
-                    movement->field_0x7c = 0.0f;
-                    movement->first = first;
-                    first = false;
-                }
-            }
-        }
-    } else {
-        for (s32 i = 0; count > i; ++i) {
-            UnkBombRef_l584ab8 ref(Spawn(g_unk_71726a0220, TextOf(g_unk_71726e55b0), &g_unk_71726e55b0,
-                                         UnkSpawnFlags_le0014c(g_unk_7172a0ba48)));
-            if (ref.Actor()) {
-                if (UnkBombMovement_l584ab8* movement = Launch(self->bombs, ref, &pos)) {
-                    f32 x = start_x + step_x * i;
-                    f32 y = start_y + step_y * i;
-                    movement->vf_0x290(self->Actor());
-                    movement->target_z = z;
-                    movement->field_0x504 = 1;
-                    movement->target_x = x;
-                    movement->target_y = y;
                     movement->field_0x7c = 0.0f;
                     movement->first = first;
                     first = false;

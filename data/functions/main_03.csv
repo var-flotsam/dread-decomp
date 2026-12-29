@@ -1239,7 +1239,7 @@ address,size,name,name_source,subsystem,status
 0x71003608ac,252,fn_71003608ac,unknown,game/ai?,O
 0x71003609a8,16,fn_71003609a8,unknown,game/ai?,O
 0x71003609b8,460,fn_71003609b8,unknown,game/ai?,O
-0x7100360b84,5828,fn_7100360b84,unknown,game/ai?,U
+0x7100360b84,5828,fn_7100360b84,unknown,game/ai?,m
 0x7100362248,220,fn_7100362248,unknown,game/ai?,O
 0x7100362324,128,CAttack_GetPreset,inferred,game/ai?,O
 0x71003623a4,16,fn_71003623a4,unknown,game/ai?,O
