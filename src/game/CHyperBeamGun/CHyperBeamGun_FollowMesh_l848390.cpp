@@ -6,6 +6,8 @@
 
 #include "base/global/CRntVector.h"
 #include "base/math/CVector.h"
+#include "base/math/UnkPlainPoint2D.h"
+#include "base/math/UnkProjected2D.h"
 #include "base/math/UnkSegment2D.h"
 #include "game/UnkNavMeshCell.h"
 #include "game/UnkNavMeshManager.h"
@@ -85,17 +87,11 @@ struct UnkBeamHit_l848390 {
     UnkBeamContact_l848390 contact;  // 0x14
 };
 
-struct UnkBeamPoint_l848390 {
-    f32 x;
-    f32 y;
-    UnkBeamPoint_l848390(f32 x_, f32 y_) : x(x_), y(y_) {}
-};
-
 // The sweep that looks for the mesh under a hit: from one unit in front of the surface to one behind it.
 struct UnkBeamSweep_l848390 {
-    UnkBeamPoint_l848390 start;
-    UnkBeamPoint_l848390 end;
-    UnkBeamPoint_l848390 delta;
+    UnkPlainPoint2D start;
+    UnkPlainPoint2D end;
+    UnkPlainPoint2D delta;
 
     explicit UnkBeamSweep_l848390(const UnkBeamContact_l848390& hit)
         : start(hit.position.x + hit.normal.x, hit.position.y + hit.normal.y),
@@ -107,7 +103,7 @@ struct UnkBeamSweep_l848390 {
 struct UnkBeamSweepResult_l848390 {
     u16 cell;
     u8 side;
-    UnkBeamPoint_l848390 points[5];
+    UnkPlainPoint2D points[5];
     f32 distance;
     UnkBeamSweepResult_l848390()
         : cell(0xffff), side(0xff),
@@ -124,10 +120,6 @@ struct UnkBeamSegment_l848390 {
     UnkBeamSegment_l848390(const CVector2D& s, const CVector2D& e) { new (this) UnkSegment2D(s, e); }
 
     f32 SquaredLength() { return fn_7100126238(reinterpret_cast<UnkCachedSegment2D*>(this)); }
-};
-
-struct UnkBeamProjected_l848390 : CVector2D {
-    explicit UnkBeamProjected_l848390(const CVector3D& v) { fn_710007b430(this, &v); }
 };
 
 // A point on a side of a cell of the mesh.
@@ -276,8 +268,8 @@ f32 fn_7100848390(UnkShape* shape, const UnkBeamHit_l847740* from, const UnkBeam
                       reinterpret_cast<Result*>(&from_result), 0.0f, 0, -1.0f) &&
         fn_7100ebfa7c(NavMeshManager_l848390(), reinterpret_cast<const UnkSweep2D*>(&to_sweep),
                       reinterpret_cast<Result*>(&to_result), 0.0f, 0, -1.0f)) {
-        UnkBeamMeshPoint_l848390 start(from_result.cell, from_result.side, UnkBeamProjected_l848390(from_contact.position));
-        UnkBeamMeshPoint_l848390 goal(to_result.cell, to_result.side, UnkBeamProjected_l848390(to_contact.position));
+        UnkBeamMeshPoint_l848390 start(from_result.cell, from_result.side, UnkProjected2D(from_contact.position));
+        UnkBeamMeshPoint_l848390 goal(to_result.cell, to_result.side, UnkProjected2D(to_contact.position));
 
         UnkNavMeshCell* cell = fn_710027a33c(mesh, from_result.cell);
         UnkNavMeshSideSegment segment = {};
@@ -290,7 +282,7 @@ f32 fn_7100848390(UnkShape* shape, const UnkBeamHit_l847740* from, const UnkBeam
                                                                                         : SideEnd_l848390(segment))
                      .SquaredLength();
         s32 budget = 100;
-        UnkBeamProjected_l848390 last(from_contact.position);
+        UnkProjected2D last(from_contact.position);
         WalkMesh_l848390(mesh, start, fn_7100287748(reinterpret_cast<UnkNavMeshPoint_b0252*>(&start), mesh), direction, CVector2D{45.0f, 45.0f}, 0,
                          UnkBeamWalk_l848f74{reinterpret_cast<const bool*>(&direction), legs, &length,
                                              reinterpret_cast<const UnkBeamGoal_l848f74*>(&goal), &last, target,

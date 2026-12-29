@@ -4,6 +4,8 @@
 #include "base/BlockPool.h"
 #include "base/UnkCloneHelpers.h"
 #include "base/UnkLinkedList.h"
+#include "base/UnkOwnedVector.h"
+#include "base/UnkStrIdNode.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CRntSmallDictionary.h"
 #include "base/global/CRntString.h"
@@ -173,13 +175,9 @@ struct UnkRef_lde60b0 {
 };
 
 // A list of string ids.
-struct UnkIdNode_lde60b0 {
-    CStrId id;
-    UnkIdNode_lde60b0* next;
-};
 struct UnkIdList_lde60b0 {
     void** vtable;
-    base::UnkLinkedList<UnkIdNode_lde60b0> list;
+    base::UnkLinkedList<UnkStrIdNode> list;
 
     ~UnkIdList_lde60b0() {
         vtable = &g_unk_7101aa9ae0[2];
@@ -327,12 +325,6 @@ struct UnkResourceMap_lde60b0 {
 };
 static_assert(sizeof(UnkResourceMap_lde60b0) == 0x48, "UnkResourceMap_lde60b0 layout");
 
-// An array that frees its storage.
-template <class T>
-struct UnkOwnedVector_lde60b0 : CRntVector<T> {
-    ~UnkOwnedVector_lde60b0() { this->Free(); }
-};
-
 struct UnkMember0x1b00_lde60b0 {
     alignas(8) u8 storage[0xa8];
 
@@ -444,7 +436,7 @@ struct UnkGameManagerDtor_lde60b0 {
     u64 field_0x1a58;
     UnkResourceMap_lde60b0 resources;  // 0x1a60
     u8 pad_0x1aa8[0x18];
-    UnkOwnedVector_lde60b0<CRntString> field_0x1ac0;
+    UnkOwnedVector<CRntString> field_0x1ac0;
     u8 pad_0x1ae8[0x10];
     UnkObserverOwner_lde60b0 observer;  // 0x1af8
     UnkMember0x1b00_lde60b0 field_0x1b00;
@@ -474,8 +466,8 @@ struct UnkGameManagerDtor_lde60b0 {
     UnkPoolList_deb914 field_0x2768;
     UnkPoolList_deb914 field_0x27d8;
     UnkCharClassTable_lde60b0 field_0x2848;
-    UnkOwnedVector_lde60b0<void*> field_0x2948;
-    UnkOwnedVector_lde60b0<void*> field_0x2970;
+    UnkOwnedVector<void*> field_0x2948;
+    UnkOwnedVector<void*> field_0x2970;
     UnkRef_lde60b0 field_0x2998;
     UnkRef_lde60b0 field_0x29a0;
     UnkRef_lde60b0 field_0x29a8;

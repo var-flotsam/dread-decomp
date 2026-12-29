@@ -1,6 +1,7 @@
 // CCharClassAttackComponent (unit 1185): the destructor. Frees the string-id array and the id table,
 // releases the string ids, then runs the char-class component's destructor.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "base/UnkOwnedVector.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "base/global/UnkTwoStepStrId.h"
@@ -36,12 +37,6 @@ struct UnkAttackIdTable_l78d144 {
     }
 };
 
-// A vector that frees its array when destroyed.
-template <class T>
-struct UnkOwnedVector_l78d144 : base::global::CRntVector<T> {
-    ~UnkOwnedVector_l78d144() { this->Free(); }
-};
-
 struct UnkCharClassAttack_l78d144 {
     void** vtable;
     u8 pad_0x8[0x50];
@@ -54,13 +49,13 @@ struct UnkCharClassAttack_l78d144 {
     CStrId id_0x98;
     UnkAttackIdTable_l78d144 table_0xa0;
     CStrId id_0xc8;
-    UnkOwnedVector_l78d144<UnkStrIdTwoStep> ids_0xd0;
+    UnkOwnedVector<UnkStrIdTwoStep> ids_0xd0;
 };
 static_assert(__builtin_offsetof(UnkCharClassAttack_l78d144, ids_0xd0) == 0xd0, "layout");
 
 void fn_710078d144(UnkCharClassAttack_l78d144* self) {
     self->vtable = reinterpret_cast<void**>(g_unk_7101a6f348 + 0x10);
-    self->ids_0xd0.~UnkOwnedVector_l78d144();
+    self->ids_0xd0.~UnkOwnedVector();
     self->id_0xc8.~CStrId();
     self->table_0xa0.~UnkAttackIdTable_l78d144();
     self->id_0x98.~CStrId();

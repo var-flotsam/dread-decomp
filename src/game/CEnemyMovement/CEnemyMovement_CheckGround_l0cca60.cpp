@@ -4,12 +4,14 @@
 #include "base/global/CRntVector.h"
 #include "base/math/CVectorOps.h"
 #include "base/math/Matrix44.h"
+#include "base/math/UnkPlainPoint2D.h"
 #include "base/math/Vector3.h"
 #include "game/CAnimationComponent.h"
 #include "game/CCharClassAIComponent.h"
 #include "game/CCharacterMovement.h"
 #include "game/UnkAIReach.h"
 #include "game/UnkAnimationComponent.h"
+#include "game/UnkHandleRef_lc77fec.h"
 #include "game/UnkNavMeshManager.h"
 #include "game/UnkObject_0x100.h"
 #include "game/UnkTU1444.h"
@@ -24,22 +26,10 @@ using base::math::CVector3D;
 using base::math::Matrix44;
 using base::math::Vector3;
 
-struct UnkGroundRef_l0cca60 {
-    WeakHandle* ptr;
-
-    UnkGroundRef_l0cca60() : ptr(nullptr) {}
-    ~UnkGroundRef_l0cca60() {
-        if (WeakHandle* p = ptr) {
-            if (--p->ref_count == 0)
-                p->vf_0x10();
-        }
-    }
-};
-
 // The collision hit fn_7100977e50 fills in (0x48 bytes).
 struct UnkGroundHit_l0cca60 {
-    UnkGroundRef_l0cca60 object;
-    UnkGroundRef_l0cca60 field_0x8;
+    UnkHandleRef_lc77fec object;
+    UnkHandleRef_lc77fec field_0x8;
     s32 id;
     f32 values[12];
 
@@ -159,17 +149,11 @@ struct UnkGroundMovement_l0cca60 {
 };
 static_assert(__builtin_offsetof(UnkGroundMovement_l0cca60, link_state) == 0x17a0, "layout");
 
-struct UnkGroundPoint_l0cca60 {
-    f32 x;
-    f32 y;
-    UnkGroundPoint_l0cca60(f32 x_, f32 y_) : x(x_), y(y_) {}
-};
-
 struct UnkGroundSegment_l0cca60 {
-    UnkGroundPoint_l0cca60 start;
-    UnkGroundPoint_l0cca60 end;
-    UnkGroundPoint_l0cca60 delta;
-    UnkGroundSegment_l0cca60(const UnkGroundPoint_l0cca60& s, const UnkGroundPoint_l0cca60& e)
+    UnkPlainPoint2D start;
+    UnkPlainPoint2D end;
+    UnkPlainPoint2D delta;
+    UnkGroundSegment_l0cca60(const UnkPlainPoint2D& s, const UnkPlainPoint2D& e)
         : start(s), end(e), delta(e.x - s.x, e.y - s.y) {}
 };
 
@@ -177,7 +161,7 @@ struct UnkGroundSegment_l0cca60 {
 struct UnkGroundResult_l0cca60 {
     u16 cell;
     u8 side;
-    UnkGroundPoint_l0cca60 points[5];
+    UnkPlainPoint2D points[5];
     f32 distance;
     UnkGroundResult_l0cca60()
         : cell(0xffff), side(0xff),
@@ -304,8 +288,7 @@ void fn_71010cca60(UnkGroundMovement_l0cca60* self) {
             fn_710007b430(&step, reinterpret_cast<const CVector3D*>(&dir));
             const f32 length = fn_7100977bec(reinterpret_cast<UnkFlagged*>(self)) + 10.0f;
             const CVector2D end = start + step * length;
-            const UnkGroundSegment_l0cca60 segment(UnkGroundPoint_l0cca60(start.x, start.y),
-                                                   UnkGroundPoint_l0cca60(end.x, end.y));
+            const UnkGroundSegment_l0cca60 segment(UnkPlainPoint2D(start.x, start.y), UnkPlainPoint2D(end.x, end.y));
             const f32 half = fn_7100977b90(self).radius * 0.5f;
             if (fn_7100ebfa7c(manager, reinterpret_cast<const UnkSweep2D*>(&segment),
                               reinterpret_cast<Result*>(&result), half,

@@ -4,6 +4,7 @@
 // base marks the word at 0x100 with 0xdeaddead.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkCloneHelpers.h"
+#include "base/UnkOwnedVector.h"
 #include "base/core/CAsset.h"
 #include "base/UnkDestructors.h"
 #include "base/global/CRntVector.h"
@@ -56,14 +57,9 @@ struct UnkHelperPtr275 {
     }
 };
 
-template <class T>
-struct UnkOwnedVector275 : base::global::CRntVector<T> {
-    ~UnkOwnedVector275() { this->Free(); }
-};
-
 struct UnkObject275 : UnkBase275 {
     UnkHelperPtr275 helper;  // 0x108
-    UnkOwnedVector275<u64> items;  // 0x110
+    UnkOwnedVector<u64> items;  // 0x110
 
     ~UnkObject275() { vtable = &g_unk_7101a1f218[2]; }
 };

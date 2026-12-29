@@ -4,6 +4,7 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/DeferredSet.h"
 #include "base/UnkDestructors.h"
+#include "base/UnkOwnedVector.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "base/snd/SoundSlot.h"
@@ -21,7 +22,6 @@
 #include "types.h"
 
 using base::UnkRefPtrMember;
-using base::global::CRntVector;
 using base::global::CStrId;
 
 struct UnkComponentBase_b0194;
@@ -47,12 +47,6 @@ template <class T, void (*Dtor)(T*), u32 Size>
 struct alignas(8) UnkMember_l53f510 {
     u8 raw[Size];
     ~UnkMember_l53f510() { Dtor(reinterpret_cast<T*>(this)); }
-};
-
-// A growable array that frees its elements and storage when destroyed.
-template <class T>
-struct UnkVector_l53f510 : CRntVector<T> {
-    ~UnkVector_l53f510() { this->Free(); }
 };
 
 // A fixed-capacity array: the count, then room for N elements.
@@ -211,7 +205,7 @@ struct UnkSearches_l53f510 {
 static_assert(sizeof(UnkSearches_l53f510) == 0x3c0, "UnkSearches_l53f510 layout");
 
 struct UnkEmmyAI_l53f510 : UnkAIComponentBase_l53f510 {
-    UnkVector_l53f510<UnkVector_l53f510<u32>> lists;  // 0x146d0
+    UnkOwnedVector<UnkOwnedVector<u32>> lists;  // 0x146d0
     u8 pad_0x146f8[0x20];
     UnkListOwner_l53f510 list_owner;  // 0x14718
     u8 pad_0x14748[0x18];
@@ -247,7 +241,7 @@ struct UnkEmmyAI_l53f510 : UnkAIComponentBase_l53f510 {
     UnkMoveSlot_l53f510 field_0x29560;
     UnkMoveSlot_l53f510 field_0x29610;
     u8 pad_0x296c0[0x20];
-    UnkVector_l53f510<u32> field_0x296e0;
+    UnkOwnedVector<u32> field_0x296e0;
     UnkMember_l53f510<UnkGrabAttack_505744, fn_7100505744, 0x828> grab_attack;  // 0x29708
     UnkTutoCallback_l53f510 tuto_callbacks[4];                                  // 0x29f30
     UnkCallbackSet_l53f510 callbacks;                                           // 0x29f90
@@ -269,7 +263,7 @@ struct UnkEmmyAI_l53f510 : UnkAIComponentBase_l53f510 {
     UnkOwnedList owned_c;                      // 0x2a660
     UnkOwnedList owned_d;                      // 0x2a688
     u8 pad_0x2a6b0[0x18];
-    UnkVector_l53f510<UnkPolyEntry_l53f510> field_0x2a6c8;
+    UnkOwnedVector<UnkPolyEntry_l53f510> field_0x2a6c8;
 
     ~UnkEmmyAI_l53f510();
 };

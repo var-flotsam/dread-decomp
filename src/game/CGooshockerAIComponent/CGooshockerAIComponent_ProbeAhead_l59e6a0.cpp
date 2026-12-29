@@ -9,12 +9,14 @@
 #include "game/UnkActor.h"
 #include "game/UnkCollisionHit_l64b884.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkHitSegmentDelta2D.h"
 #include "game/UnkNavMeshCell.h"
 #include "game/UnkNavMeshHit.h"
 #include "game/UnkNavMeshManager.h"
+#include "game/UnkNavMovementView.h"
+#include "game/UnkNearestHitQuery.h"
 #include "game/UnkTU2510.h"
 #include "game/UnkTU362.h"
-#include "game/UnkTU365.h"
 #include "types.h"
 
 using base::math::CVector2D;
@@ -22,41 +24,6 @@ using base::math::CVector3D;
 
 struct UnkTree;
 struct UnkBox;
-
-// The segment query's callback object: the closest hit so far and the segment's origin.
-struct UnkSegmentHitQuery_l59e6a0 {
-    void** vtable;
-    UnkCollisionHit_l64b884 hit;
-    bool field_0x50;
-    u32 field_0x54;
-    CVector3D origin;
-    u64 field_0x68;
-
-    explicit UnkSegmentHitQuery_l59e6a0(const CVector3D& o) {
-        vtable = g_unk_7101a20fa8 + 2;
-        field_0x50 = false;
-        origin.x = o.x;
-        origin.y = o.y;
-        origin.z = o.z;
-        field_0x68 = 0;
-    }
-    ~UnkSegmentHitQuery_l59e6a0() { vtable = g_unk_7101a20ed8 + 2; }
-};
-
-struct UnkHitSegment_l59e6a0 {
-    CVector2D start;
-    CVector2D end;
-    CVector2D delta;
-
-    UnkHitSegment_l59e6a0(const CVector2D& s, const CVector2D& e) : start(s), end(e), delta(e - s) {}
-};
-
-struct UnkGooshockerNav_l59e6a0 {
-    void** vtable;
-    UnkNavMeshHit vf_0x2d8() {
-        return reinterpret_cast<UnkNavMeshHit (*)(UnkGooshockerNav_l59e6a0*)>(vtable[0x2d8 / 8])(this);
-    }
-};
 
 struct UnkGooshockerAI_l59e6a0 {
     u8 pad_0x0[0x30];
@@ -72,7 +39,7 @@ bool fn_710059e6a0(UnkGooshockerAI_l59e6a0* self, u16 cell) {
     void* movement = self->owner->field_0x218;
     if (!movement || fn_71010cc3a4(movement) != 1)
         return true;
-    auto* nav = static_cast<UnkGooshockerNav_l59e6a0*>(self->owner->field_0x218);
+    auto* nav = static_cast<UnkNavMovementView*>(self->owner->field_0x218);
     if (!nav)
         return true;
     bool blocked = false;
@@ -95,8 +62,8 @@ bool fn_710059e6a0(UnkGooshockerAI_l59e6a0* self, u16 cell) {
                     fn_710002614c(reinterpret_cast<const base::math::Matrix44*>(self->owner->field_0x38));
                 UnkActor* owner = self->owner;
                 const CVector2D axis = {xf.m[1], xf.m[5]};
-                UnkHitSegment_l59e6a0 segment(start, start - axis * (owner->field_0x37c + owner->field_0x37c));
-                UnkSegmentHitQuery_l59e6a0 query(
+                UnkHitSegmentDelta2D segment(start, start - axis * (owner->field_0x37c + owner->field_0x37c));
+                UnkNearestHitQuery<UnkCollisionHit_l64b884> query(
                     CVector3D{owner->field_0x44, owner->field_0x54, owner->field_0x64});
                 UnkTree* tree = static_cast<UnkTree*>(g_unk_7101d47310->field_0x608->field_0x820);
                 blocked = fn_7100d5c518(tree, 0x80409, reinterpret_cast<const UnkBox*>(&segment), &query, 2);
