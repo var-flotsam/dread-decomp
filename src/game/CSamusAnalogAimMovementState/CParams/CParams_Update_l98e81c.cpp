@@ -11,7 +11,6 @@
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "game/ActionInsertRequest.h"
-#include "game/AnimTime.h"
 #include "game/CAbilityGhostAura.h"
 #include "game/CCameraComponent.h"
 #include "game/CCharacterMovement.h"
@@ -21,32 +20,10 @@
 #include "game/UnkDesc16_ovb0004.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkGameManagerIdTable.h"
-#include "game/UnkMoveTransition_ovb0004.h"
+#include "game/UnkStateParams.h"
 #include "game/UnkTU1455.h"
 #include "game/UnkTU1501.h"
-#include "game/UnkTU1730.h"
 #include "types.h"
-
-// A 64-bit word at a 4-byte aligned offset.
-typedef u64 UnkU64Align4_ovb0004 __attribute__((aligned(4)));
-
-// CSamusMovementState::CParams (vtable g_unk_7101a22cb8), given the vtable of the state it asks for.
-struct UnkAimParams_l98e81c {
-    void* vtable;
-    UnkMoveTransition_ovb0004 transition;  // 0x8
-    u32 field_0x38;
-    UnkU64Align4_ovb0004 field_0x3c;
-    u32 field_0x44;
-
-    explicit UnkAimParams_l98e81c(void* state_vtable)
-        : vtable(reinterpret_cast<char*>(g_unk_7101a22cb8) + 0x10), transition() {
-        field_0x38 = 3;
-        field_0x3c = 0;
-        field_0x44 = 0;
-        vtable = state_vtable;
-    }
-};
-static_assert(sizeof(UnkAimParams_l98e81c) == 0x48, "layout");
 
 struct UnkAimMovement_l98e81c {
     u8 pad_0x0[0xf9];
@@ -80,7 +57,7 @@ void fn_710098e81c(UnkAimState_l98e81c* self, void* arg) {
     if (fn_71009e84e4(reinterpret_cast<char*>(self->movement)) && self->owner && self->owner->field_0x220) {
         base::reflection::ReflectedObject* ctrl = fn_71010e37f4(fn_7100defcec(g_unk_7101d47310));
         if (ctrl && fn_7100023d00(reinterpret_cast<const UnkCameraCtrl*>(ctrl), fn_7100720464())) {
-            UnkAimParams_l98e81c params(reinterpret_cast<char*>(g_unk_7101a22d18) + 0x10);
+            UnkStateParams params(reinterpret_cast<char*>(g_unk_7101a22d18) + 0x10);
             ActionInsertRequest track =
                 fn_71009767f4(reinterpret_cast<UnkTrackMovement_ovb0021*>(self->movement), false);
             if (track.action != -1) {
@@ -90,9 +67,10 @@ void fn_710098e81c(UnkAimState_l98e81c* self, void* arg) {
                 // The id table's string id at +0xc98, which UnkGameManagerIdTable does not name yet.
                 const base::global::CStrId& id =
                     *reinterpret_cast<const base::global::CStrId*>(GameManagerIdTable().pad_0x0 + 0xc98);
-                params.transition.id = id.data->Key();
-                params.transition.desc.a = -1;
-                params.transition.desc.b = 0x13df5c28full;
+                params.request.action = id.data->Key();
+                auto& desc = reinterpret_cast<UnkDesc16_ovb0004&>(params.request.time);
+                desc.a = -1;
+                desc.b = 0x13df5c28full;
             }
             fn_710098ae04(reinterpret_cast<UnkAirTarget_B71a6*>(self->target),
                           reinterpret_cast<UnkAirRequest_B71a6*>(&params));

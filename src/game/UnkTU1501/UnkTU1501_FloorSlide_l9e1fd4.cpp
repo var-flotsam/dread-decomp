@@ -11,6 +11,7 @@
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkGameBlackboard.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkGameModeFlags.h"
 #include "game/UnkGroundPlayer_b52.h"
 #include "game/UnkItemProperties.h"
 #include "game/UnkTU1455.h"
@@ -71,17 +72,6 @@ struct UnkCantSlideTrack_l9e1fd4 {
     u8 field_0x18;
 };
 
-struct UnkSlideManager_l9e1fd4 {
-    u8 pad_0x0[0xc4];
-    bool field_0xc4;
-    u8 pad_0xc5;
-    bool field_0xc6;
-    u8 pad_0xc7;
-    s32 field_0xc8;
-    u8 pad_0xcc[0x40];
-    bool field_0x10c;
-};
-
 struct UnkSlideSettings_l9e1fd4 {
     u8 pad_0x0[0x79];
     bool field_0x79;
@@ -129,8 +119,8 @@ static_assert(__builtin_offsetof(UnkSlideMovement_l9e1fd4, air_target) == 0x2cf8
 static_assert(__builtin_offsetof(UnkSlideMovement_l9e1fd4, flags) == 0x51a4, "layout");
 static_assert(__builtin_offsetof(UnkSlideMovement_l9e1fd4, timer) == 0x53a0, "layout");
 
-static inline UnkSlideManager_l9e1fd4* Manager_l9e1fd4() {
-    return reinterpret_cast<UnkSlideManager_l9e1fd4*>(g_unk_7101d47310);
+static inline UnkGameModeFlags* Manager_l9e1fd4() {
+    return reinterpret_cast<UnkGameModeFlags*>(g_unk_7101d47310);
 }
 
 static inline const CGameBBPropID& GetQualifiedId_l9e1fd4(UnkPropertyEx<>& item) {

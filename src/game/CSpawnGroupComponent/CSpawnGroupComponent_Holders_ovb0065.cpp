@@ -3,7 +3,6 @@
 // weak handles, its update and its notifications. Each section below says what its functions do.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
-#include "base/UnkVtableList.h"
 
 #include "base/ErasedValueVector.h"
 #include "base/CountedRef.h"
@@ -25,10 +24,11 @@
 #include "game/CScenario.h"
 #include "game/CSpawnGroupComponent.h"
 #include "game/UnkCollectList_ovb0065.h"
-#include "game/UnkCollectList_ovb0065Node.h"
 #include "game/UnkGameManager.h"
-#include "game/UnkRefObj_c3.h"
+#include "game/UnkHandleRef_ea584.h"
+#include "game/UnkPropertyValue.h"
 #include "game/UnkRef_c3.h"
+#include "game/UnkResolvedLink.h"
 #include "game/UnkTU1102.h"
 #include "game/UnkTU2523.h"
 #include "game/UnkTU2553.h"
@@ -67,16 +67,10 @@ struct UnkRef_ovb0065 {
     }
 };
 
-struct UnkSpawnHolder_ovb0065 {
-    u8 pad_0x0[0x8];
-    u8 source[0x28];
-    u32 state;
-    u32 pad_0x34;
-    base::CountedRef handle;
-};
+struct UnkSpawnHolder_ovb0065;
 
 // Resolves the handle from its source on first use.
-static inline void Resolve(UnkSpawnHolder_ovb0065* holder) {
+static inline void Resolve(UnkResolvedLink<void>* holder) {
     if (holder->state == 1) {
         {
             UnkRef_c3 fresh = fn_71003df480(holder->source);
@@ -86,7 +80,8 @@ static inline void Resolve(UnkSpawnHolder_ovb0065* holder) {
     }
 }
 
-UnkReflValue fn_710112008c(UnkSpawnHolder_ovb0065* holder) {
+UnkReflValue fn_710112008c(UnkSpawnHolder_ovb0065* self) {
+    auto* holder = reinterpret_cast<UnkResolvedLink<void>*>(self);
     Resolve(holder);
     UnkRef_ovb0065 ref;
     ref.ptr = nullptr;
@@ -118,8 +113,8 @@ struct UnkSpawnGroupHolders_ovb0065 {
     u8 pad_0x8[0x10];
     UnkSpawnGroupOwner_ovb0065* owner;  // 0x18
     u8 pad_0x20[0x48];
-    UnkSpawnHolder_ovb0065* holders;  // 0x68
-    u32 count;                        // 0x70
+    UnkResolvedLink<void>* holders;  // 0x68
+    u32 count;                       // 0x70
     u8 pad_0x74[0xc5];
     bool pending;  // 0x139
 };
@@ -127,7 +122,7 @@ struct UnkSpawnGroupHolders_ovb0065 {
 void fn_710111f280(UnkSpawnGroupHolders_ovb0065* self, void* arg) {
     if (!self->pending)
         return;
-    for (UnkSpawnHolder_ovb0065 *it = self->holders, *end = it + self->count; it != end; ++it) {
+    for (UnkResolvedLink<void> *it = self->holders, *end = it + self->count; it != end; ++it) {
         Resolve(it);
         auto* p = static_cast<UnkCountedSpawn_ovb0065*>(it->handle.ptr);
         fn_710112bec4(p ? p->field_0x10 : nullptr, arg);
@@ -143,7 +138,7 @@ void fn_710111f184(UnkSpawnGroupHolders_ovb0065* self, void* arg) {
         return;
     if (!fn_710024fb2c(reinterpret_cast<UnkActivatable_b48*>(self)))
         return;
-    for (UnkSpawnHolder_ovb0065 *it = self->holders, *end = it + self->count; it != end; ++it) {
+    for (UnkResolvedLink<void> *it = self->holders, *end = it + self->count; it != end; ++it) {
         Resolve(it);
         auto* p = static_cast<UnkCountedSpawn_ovb0065*>(it->handle.ptr);
         fn_710112bec0(p ? p->field_0x10 : nullptr, arg);
@@ -156,7 +151,7 @@ void fn_7101119e4c(UnkSpawnGroupHolders_ovb0065* self) {
     reinterpret_cast<void (*)(UnkSpawnGroupHolders_ovb0065*, CBlackboard*)>(self->vtable[0x140 / 8])(self, blackboard);
     if (!self->owner->field_0x1a8)
         return;
-    for (UnkSpawnHolder_ovb0065 *it = self->holders, *end = it + self->count; it != end; ++it) {
+    for (UnkResolvedLink<void> *it = self->holders, *end = it + self->count; it != end; ++it) {
         Resolve(it);
         auto* p = static_cast<UnkCountedSpawn_ovb0065*>(it->handle.ptr);
         fn_710112bec0(p ? p->field_0x10 : nullptr, self->owner->field_0x1a8);
@@ -199,7 +194,7 @@ void fn_710111952c(const u64* id, base::global::CRntVector<UnkSpawnGroupHolders_
         if (!fn_710009d50c(type, &g_unk_7172a067c8))
             continue;
         auto* group = reinterpret_cast<UnkSpawnGroupHolders_ovb0065*>(obj);
-        for (UnkSpawnHolder_ovb0065 *h = group->holders, *hend = h + group->count; h != hend; ++h) {
+        for (UnkResolvedLink<void> *h = group->holders, *hend = h + group->count; h != hend; ++h) {
             Resolve(h);
             auto* p = static_cast<UnkCountedSpawn_ovb0065*>(h->handle.ptr);
             UnkSpawnKeyData_ovb0065* key = static_cast<UnkSpawnKeyed_ovb0065*>(p->field_0x10)->key;
@@ -320,19 +315,11 @@ void fn_710111abb8(UnkSpawnGroupUpdate_ovb0065* self, f32 dt) {
 // values at +0x3f0), unless the blackboard is locked; the shape of fn_7101119b7c
 // (CSpawnGroupComponent_StoreFlag_b49.cpp). Names and layouts are placeholders.
 
-struct UnkSpawnGroupValue_ovb0065 {
-    union {
-        CStrId id;
-        UnkPropertyName name;
-    };
-    u64 field_0x8;
-};
-
 struct UnkSpawnGroupCount_ovb0065 {
     u8 pad_0x0[0x19c];
     s32 count;  // 0x19c
     u8 pad_0x1a0[0x250];
-    UnkSpawnGroupValue_ovb0065* values;  // 0x3f0
+    UnkPropertyValue* values;            // 0x3f0
     u64* keys;                           // 0x3f8
     u32 key_count;                       // 0x400
 };
@@ -363,7 +350,7 @@ void fn_7101119a5c(UnkSpawnGroupCount_ovb0065* self, CBlackboard* blackboard) {
         }
     }
     self->count++;
-    UnkSpawnGroupValue_ovb0065* v = self->values;
+    UnkPropertyValue* v = self->values;
     SetSectionInt(blackboard, section_id, &v[index].name, &self->count);
 }
 
@@ -433,7 +420,7 @@ s32 fn_710111f07c(UnkSpawnGroupCount_ovb0065* self) {
                     break;
             }
         }
-        UnkSpawnGroupValue_ovb0065* v = self->values;
+        UnkPropertyValue* v = self->values;
         if (CBlackboard::CSection* section = fn_7101047270(blackboard, section_id))
             fn_7100395a30(section, &v[index].name, &value);
     }
@@ -652,22 +639,10 @@ struct UnkSpawnGroupList_ovb0065 {
 
 void fn_710111aeb8(UnkSpawnGroupList_ovb0065* self);
 
-// A reference held for the duration of the add.
-struct UnkSpawnHandleRef_ovb0065 {
-    WeakHandle* p;
-    UnkSpawnHandleRef_ovb0065(WeakHandle* h) : p(h) {
-        if (p)
-            ++p->ref_count;
-    }
-    ~UnkSpawnHandleRef_ovb0065() {
-        if (p && --p->ref_count == 0)
-            p->vf_0x10();
-    }
-};
-
 void fn_710111b96c(UnkSpawnGroupList_ovb0065* self, UnkWeakTarget* target) {
     fn_710111aeb8(self);
-    UnkSpawnHandleRef_ovb0065 ref(GetWeakHandle(target));
+    // A reference held for the duration of the add.
+    UnkHandleRef_ea584 ref(GetWeakHandle(target));
     base::global::CRntVector<UnkSpawnHandlePtr_ovb0065>& v = self->spawned;
     u32 n = v.count;
     u32 capacity = v.capacity;
@@ -680,7 +655,7 @@ void fn_710111b96c(UnkSpawnGroupList_ovb0065* self, UnkWeakTarget* target) {
     // The original reloads the count after the writes.
     WeakHandle** slot = &v.data[v.count].p;
     *slot = nullptr;
-    WeakHandle* p = ref.p;
+    WeakHandle* p = ref.handle;
     if (*slot != p) {
         if (p)
             ++p->ref_count;
@@ -716,8 +691,8 @@ struct UnkSpawnGroupTrigger_ovb0065 {
     u8 pad_0x8[0x28];
     UnkSpawnActor_ovb0065* owner;  // 0x30
     u8 pad_0x38[0x30];
-    UnkSpawnHolder_ovb0065* holders;  // 0x68
-    u32 count;                        // 0x70
+    UnkResolvedLink<void>* holders;  // 0x68
+    u32 count;                       // 0x70
     u8 pad_0x74[0xc4];
     bool enabled;  // 0x138
     u8 pad_0x139;
@@ -754,7 +729,7 @@ void fn_710111b31c(UnkSpawnGroupTrigger_ovb0065* self, UnkCollectList_ovb0065* l
                           reinterpret_cast<UnkList_71011199cc*>(list));
         return;
     }
-    for (UnkSpawnHolder_ovb0065 *it = self->holders, *end = it + self->count; it != end; ++it) {
+    for (UnkResolvedLink<void> *it = self->holders, *end = it + self->count; it != end; ++it) {
         if (!reinterpret_cast<bool (*)(UnkSpawnGroupTrigger_ovb0065*)>(self->vtable[0x168 / 8])(self))
             return;
         Resolve(it);

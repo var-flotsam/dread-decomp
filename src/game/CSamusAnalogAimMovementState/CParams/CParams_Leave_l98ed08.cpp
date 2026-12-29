@@ -6,45 +6,17 @@
 #include "../../../game_s2/UnkSpitSend.h"
 #include "base/math/CVector.h"
 #include "base/reflection/ReflectedAttributes.h"
-#include "game/ActionInsertRequest.h"
-#include "game/AnimTime.h"
 #include "game/CAbilityGhostAura.h"
 #include "game/CMovementComponent.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkGameModeFlags.h"
 #include "game/UnkGroundMovement_ovb0138.h"
+#include "game/UnkStateParams.h"
 #include "game/UnkTU1455.h"
 #include "game/UnkTU1501.h"
 #include "game/UnkTU1730.h"
 #include "types.h"
 #include "game/UnkTU2689.h"
-
-// The default request: no action, the default time and start, no insert flags and the mask of all timeline
-// layers.
-static inline ActionInsertRequest DefaultRequest_l98ed08() {
-    return ActionInsertRequest(ActionInsertRequest::DefaultTime(), ActionInsertRequest::DefaultStart(),
-                               base::global::timeline::AllLayers().bits);
-}
-
-// A 64-bit word at a 4-byte aligned offset.
-typedef u64 UnkU64Align4_ovb0004 __attribute__((aligned(4)));
-
-// CSamusMovementState::CParams (vtable g_unk_7101a22cb8), given the vtable of the state it asks for.
-struct UnkAimParams_l98ed08 {
-    void* vtable;
-    ActionInsertRequest request;  // 0x8
-    u32 field_0x38;
-    UnkU64Align4_ovb0004 field_0x3c;
-    u32 field_0x44;
-
-    explicit UnkAimParams_l98ed08(void* state_vtable)
-        : vtable(reinterpret_cast<char*>(g_unk_7101a22cb8) + 0x10), request(DefaultRequest_l98ed08()) {
-        field_0x38 = 3;
-        field_0x3c = 0;
-        field_0x44 = 0;
-        vtable = state_vtable;
-    }
-};
-static_assert(sizeof(UnkAimParams_l98ed08) == 0x48, "layout");
 
 struct UnkAimLink_l98ed08 {
     u8 pad_0x0[0x10];
@@ -70,18 +42,6 @@ struct UnkAimInfo_l98ed08 {
     f32 speed;  // 0xac
     u8 pad_0xb0[0x10];
     f32 field_0xc0;  // 0xc0
-};
-
-// The game manager's mode bytes as this function reads them.
-struct UnkAimGameModes_l98ed08 {
-    u8 pad_0x0[0xc4];
-    bool field_0xc4;
-    u8 pad_0xc5;
-    bool field_0xc6;
-    u8 pad_0xc7;
-    s32 field_0xc8;
-    u8 pad_0xcc[0x10c - 0xcc];
-    bool field_0x10c;
 };
 
 struct UnkAimState_l98ed08 {
@@ -132,12 +92,12 @@ void fn_710098ed08(UnkAimState_l98ed08* self) {
         return;
     UnkAimRunState_l98ed08* run = self->owner->run_state;
     if (run && run->link && run->link->kind == 3 && !run->running) {
-        UnkAimParams_l98ed08 params(g_unk_7101a22ce8 + 0x10);
+        UnkStateParams params(g_unk_7101a22ce8 + 0x10);
         if (fn_71009ed058(self->movement, reinterpret_cast<UnkGroundRequest_ovb0138*>(&params)))
             fn_710098ae04(self->target, reinterpret_cast<UnkAirRequest_B71a6*>(&params));
     } else {
         f32 speed = self->info->speed;
-        const UnkAimGameModes_l98ed08* modes = reinterpret_cast<const UnkAimGameModes_l98ed08*>(g_unk_7101d47310);
+        const UnkGameModeFlags* modes = reinterpret_cast<const UnkGameModeFlags*>(g_unk_7101d47310);
         if ((modes->field_0xc8 != 0 || modes->field_0x10c) && modes->field_0xc4) {
             bool unscaled = modes->field_0xc6;
             f32 scaled = speed * AimSpeedScale();

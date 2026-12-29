@@ -10,25 +10,18 @@
 #include "game/CScenario.h"
 #include "game/CSpawnGroupComponent.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkPropertyValue.h"
 #include "game/UnkTUProperty.h"
 #include "types.h"
 #include "game/UnkTypedValue.h"
 
 using base::global::CStrId;
 
-struct UnkSpawnGroupValue_b49 {
-    union {
-        CStrId id;
-        UnkPropertyName name;
-    };
-    u64 field_0x8;
-};
-
 struct UnkSpawnGroup_b49 {
     u8 pad_0x0[0x138];
     bool flag;
     u8 pad_0x139[0x2b7];
-    UnkSpawnGroupValue_b49* values;
+    UnkPropertyValue* values;
     u64* keys;
     u32 count;
 };
@@ -60,7 +53,7 @@ void fn_7101119b7c(UnkSpawnGroup_b49* self, CBlackboard* blackboard) {
     }
     bool value;
     bool flag = self->flag;
-    UnkSpawnGroupValue_b49* v = self->values;
+    UnkPropertyValue* v = self->values;
     value = flag;
     SetSectionBool(blackboard, section_id, &v[index].name, &value);
 }

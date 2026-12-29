@@ -9,6 +9,7 @@
 #include "game/CActorComponent.h"
 #include "game/CCollisionMaterialCacheComponent.h"
 #include "game/CGameLink.h"
+#include "game/UnkActorActiveState.h"
 #include "game/UnkTU367.h"
 #include "game_s2/WeakHandle.h"
 #include "types.h"
@@ -16,14 +17,6 @@
 struct UnkThermalRoomOwner_l87aa74 {
     u8 pad_0x0[0x2e8];
     UnkWeakTarget* field_0x2e8;
-};
-
-struct UnkThermalRoomState_l87aa74 {
-    u8 pad_0x0[0x1a8];
-    void* field_0x1a8;
-    bool field_0x1b0;
-    u8 pad_0x1b1[3];
-    bool field_0x1b4;
 };
 
 // The part of the state that says whether it still waits for something.
@@ -37,7 +30,7 @@ struct UnkThermalRoomWait_l87aa74 {
 
 struct UnkThermalRoomTarget_l87aa74 : UnkWeakTarget {
     u8 pad_0x8[0x28];
-    UnkThermalRoomState_l87aa74* field_0x30;
+    UnkActorActiveState* field_0x30;
     u8 pad_0x38[0x38];
     u32 field_0x70;
 };
@@ -102,7 +95,7 @@ void fn_710087aa74(UnkThermalRoomConnectionFX_l87aa74* self) {
             AssignRef(&self->field_0x110, GetWeakHandle(object));
         if (WeakHandle* handle = self->field_0x110) {
             if (auto* room = static_cast<UnkThermalRoomTarget_l87aa74*>(handle->target)) {
-                UnkThermalRoomState_l87aa74* state = room->field_0x30;
+                UnkActorActiveState* state = room->field_0x30;
                 if (room->field_0x70 == 2 || !state->field_0x1b4 || (state->field_0x1b0 && !state->field_0x1a8))
                     SetEffectEnabled(self, true);
                 else if (reinterpret_cast<const UnkThermalRoomWait_l87aa74*>(state)->IsOver())
