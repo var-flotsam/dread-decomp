@@ -3,6 +3,7 @@
 // CCharClassSetAnimStateTrack record whose sources name a track the animation has, the id's name
 // followed by those sources is sent instead. Says whether the send went through.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "base/UnkTunableLine.h"
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkClassGetters.h"
@@ -15,28 +16,6 @@
 
 using base::global::CRntString;
 using base::global::CStrId;
-
-// A string with its own 0x100-byte buffer (as src/game/CAttack/CAttack_Entries_ovb0086.cpp has it).
-struct UnkInlineString_b0086 {
-    u8 str[0x30];
-    char* storage_vtable;  // +0x30
-    u8 buffer[0x100];
-    u64 field_0x138;
-    u32 field_0x140;
-
-    CRntString* Str() { return reinterpret_cast<CRntString*>(str); }
-    UnkInlineString_b0086() {
-        CRntString_InitWithAllocator(Str(), reinterpret_cast<base::IAllocator*>(&storage_vtable));
-        storage_vtable = reinterpret_cast<char*>(g_inline_string_256_allocator_vtable + 2);
-        field_0x138 = 0;
-        field_0x140 = 0;
-    }
-    explicit UnkInlineString_b0086(const char* text) : UnkInlineString_b0086() { CRntString_AssignCString(Str(), text); }
-    ~UnkInlineString_b0086() {
-        CRntString_Clear(Str());
-        CRntString_Destroy(Str());
-    }
-};
 
 struct UnkTrackOwner_l110964 {
     u8 pad_0x0[0x220];
@@ -72,10 +51,10 @@ bool fn_7101110964(UnkInPathPatrolAI_l38ce9c* ai, const CStrId* id, const UnkAni
     fn_710117b08c(self->owner->animation, &query);
     if (query.result) {
         const CRntString* name = UseText(*id);
-        UnkInlineString_b0086 full;
+        UnkTunableLine full;
         CRntString_Assign(full.Str(), name);
         const CRntString* sources = UseText(static_cast<CCharClassSetAnimStateTrack*>(query.result)->sAnimState);
-        UnkInlineString_b0086 suffix;
+        UnkTunableLine suffix;
         CRntString_Assign(suffix.Str(), sources);
         CRntString_Append(full.Str(), suffix.Str());
         u64 hash = full.Str()->key;

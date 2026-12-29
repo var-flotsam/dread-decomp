@@ -9,6 +9,7 @@
 #include "game/CCharClassAttackComponent.h"
 #include "game/UnkTU1370.h"
 #include "game/UnkTU55.h"
+#include "game/UnkVec3.h"
 #include "types.h"
 
 using base::global::CStrId;
@@ -16,12 +17,6 @@ using base::global::CStrId;
 extern CStrId g_unk_71726c79b8 __attribute__((visibility("hidden")));
 
 struct UnkRequest;
-
-struct UnkVec3 {
-    u32 a;
-    u32 b;
-    u32 c;
-};
 
 struct UnkHypersparkOwner_A2_b71 {
     u8 pad_0x0[0x38];
@@ -53,10 +48,10 @@ void fn_710042cd08(UnkHypersparkAttack_A2_b71* self, void* unused, UnkHyperspark
     request->field_0xc8 = 4;
     if (self->mode == 2) {
         request->field_0x49 = true;
-        const u32* m = reinterpret_cast<const u32*>(fn_710002614c(&self->owner->transform).m);
-        u32 a = m[2];
-        u32 b = m[6];
-        u32 c = m[10];
+        const f32* m = fn_710002614c(&self->owner->transform).m;
+        f32 a = m[2];
+        f32 b = m[6];
+        f32 c = m[10];
         UnkVec3 v = {a, b, c};
         fn_710007b444(request->field_0x4c, &v);
         request->field_0x50 = 1.0f;

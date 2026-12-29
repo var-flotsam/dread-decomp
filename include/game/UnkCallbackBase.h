@@ -13,9 +13,7 @@ struct UnkRefCounted {
     virtual void vf0();
     virtual void vf8();
     virtual void Delete();
-    union {
-        s32 ref_count;
-    };
+    s32 ref_count;
 };
 
 struct UnkCallbackBase {  // vtable g_unk_7101a20998
