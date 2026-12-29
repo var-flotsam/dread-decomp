@@ -26,6 +26,7 @@
 #include "game/UnkBoundValueArray.h"
 #include "game/UnkBoundValueString.h"
 #include "game/UnkIdPolyRecord.h"
+#include "game/UnkIdValues2.h"
 #include "game/UnkPartsRecord.h"
 #include "game/UnkTU108.h"
 #include "game/UnkTU1102.h"
@@ -71,21 +72,7 @@ using UnkU32FlagPair = UnkValuePairRef<u32, UnkValueFlag>;
 using UnkU32ValuesPair = UnkValuePairRef<u32, UnkValues2>;
 using UnkU32Values2Pair = UnkValuePairRef<u32, UnkValues2Memberwise>;
 
-// An id and two values.
-struct UnkIdValues2_245b60 {
-    CStrId id;
-    u32 a;
-    u32 b;
-
-    UnkIdValues2_245b60& operator=(const UnkIdValues2_245b60& other) {
-        id = other.id;
-        a = other.a;
-        b = other.b;
-        return *this;
-    }
-};
-
-using UnkU32IdValuesPair = UnkValuePairRef<u32, UnkIdValues2_245b60>;
+using UnkU32IdValuesPair = UnkValuePairRef<u32, UnkIdValues2>;
 
 using UnkIdValuesIdPair = UnkValuePairRef<CStrId, UnkValuesIdHalf>;
 

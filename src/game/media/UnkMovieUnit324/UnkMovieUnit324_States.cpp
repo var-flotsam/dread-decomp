@@ -25,7 +25,7 @@ bool fn_7100224fbc(UnkMedia324* self, void* arg);
 void fn_7100224f2c(UnkMedia324* self);
 // UnkMovieUnit324_Pause.cpp.
 void fn_710021fe0c(UnkMedia324* self);
-// As src/game_hi/fn_7100f00f4c.cpp declares it.
+// As game/UnkTU324.h declares it.
 struct UnkRefObj_7100f00f4c;
 
 static inline void SetState(UnkMedia324* self, s32 state) {

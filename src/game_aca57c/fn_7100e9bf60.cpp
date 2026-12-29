@@ -3,7 +3,7 @@
 // the record's position (100 units to either side, its height up) to fn_7100e796c4, first
 // initialising the record's part at 0xc once.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
-#include "base/math/CVector.h"
+#include "game/UnkMinMaxBox2D.h"
 #include "game/UnkMinimapManagerView.h"
 #include "game/UnkTU2565.h"
 #include "game/UnkTU2566.h"
@@ -18,11 +18,6 @@ struct UnkEntityRef_e9bf60 {
 struct UnkEntityArg {
     u8 unk_0x0[0x30];
     UnkEntityRef_e9bf60* entity;
-};
-
-struct UnkBox_e9bf60 {
-    base::math::CVector2D min;
-    base::math::CVector2D max;
 };
 
 struct UnkRecordOwner {
@@ -50,7 +45,7 @@ bool fn_7100e9bf60(UnkRecordOwner* self, UnkEntityArg* arg) {
         return false;
     f32 x = record->items()->center.x;
     f32 y = record->items()->center.y;
-    UnkBox_e9bf60 box;
+    UnkMinMaxBox2D box;
     box.min.y = record->items()->center.y;
     if (!record->count) {
         fn_7100eb7680(record->items());
@@ -60,6 +55,7 @@ bool fn_7100e9bf60(UnkRecordOwner* self, UnkEntityArg* arg) {
     box.min.x = x + -100.0f;
     box.max.x = x + 100.0f;
     box.max.y = height + y;
-    fn_7100e796c4(self->field_0x118, &box, &box);
+    const UnkBox_e9bf60* area = reinterpret_cast<const UnkBox_e9bf60*>(&box);
+    fn_7100e796c4(self->field_0x118, area, area);
     return false;
 }

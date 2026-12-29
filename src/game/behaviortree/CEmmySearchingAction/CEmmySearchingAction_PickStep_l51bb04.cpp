@@ -5,6 +5,7 @@
 #include <cfloat>
 #include <new>
 
+#include "base/UnkLinkedList.h"
 #include "base/math/CVectorOps.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
@@ -119,36 +120,19 @@ struct UnkTargetNode_l51bb04 {
           next(nullptr) {}
 };
 
-struct UnkTargetList_l51bb04 {
-    u32 count;
-    UnkTargetNode_l51bb04* head;
-    UnkTargetNode_l51bb04* tail;
-    UnkAllocator_l51bb04* allocator;
-    u32 tag;
-
-    void PushBack(CVector2D* target, UnkSearcher_l51bb04* searcher) {
-        void* memory = allocator->Alloc(sizeof(UnkTargetNode_l51bb04), 8, tag);
-        if (!memory)
-            return;
-        auto* node = new (memory) UnkTargetNode_l51bb04(target, searcher);
-        if (count == 0) {
-            tail = node;
-            head = node;
-            count = 1;
-        } else {
-            tail->next = node;
-            node->next = nullptr;
-            tail = node;
-            ++count;
-        }
-    }
-};
+static inline void PushTarget(base::UnkLinkedList<UnkTargetNode_l51bb04>& list, CVector2D* target,
+                              UnkSearcher_l51bb04* searcher) {
+    void* memory = list.allocator->Allocate(sizeof(UnkTargetNode_l51bb04), 8, list.flags);
+    if (!memory)
+        return;
+    list.PushBackTailFirst(new (memory) UnkTargetNode_l51bb04(target, searcher));
+}
 
 struct UnkSearchingAction_l51bb04 {
     u8 pad_0x0[0x18];
     UnkActor_l51bb04* actor;
     u8 pad_0x20[0x12ae8];
-    UnkTargetList_l51bb04 targets;
+    base::UnkLinkedList<UnkTargetNode_l51bb04> targets;
 };
 static_assert(__builtin_offsetof(UnkSearchingAction_l51bb04, targets) == 0x12b08, "targets");
 
@@ -196,6 +180,6 @@ bool fn_710051bb04(UnkSearchingAction_l51bb04* self, UnkSearcher_l51bb04* search
 
     CVector2D* chosen = best ? best : fallback;
     visited->PushBack(chosen);
-    self->targets.PushBack(chosen, searcher);
+    PushTarget(self->targets, chosen, searcher);
     return true;
 }

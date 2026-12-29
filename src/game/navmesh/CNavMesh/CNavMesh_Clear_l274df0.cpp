@@ -9,6 +9,7 @@
 #include "game/UnkTU107.h"
 #include "game/UnkTU367.h"
 #include "game/UnkTU372.h"
+#include "game/UnkWordObject.h"
 #include "game/navmesh/CNavMesh.h"
 #include "types.h"
 
@@ -42,13 +43,6 @@ struct UnkNavItem_l274df0 {
     ~UnkNavItem_l274df0() { fn_71002b3328(reinterpret_cast<UnkNavMeshItem*>(data)); }
 };
 
-// A word and a record: the elements of the record arrays of the maps at +0x360.
-struct UnkNavPathRecord_l274df0 {
-    u32 word;
-    UnkObject_0x100 record;
-};
-static_assert(sizeof(UnkNavPathRecord_l274df0) == 0x108, "UnkNavPathRecord_l274df0 layout");
-
 // A map from string ids to values (two parallel arrays).
 template <class V>
 struct UnkNavMap_l274df0 {
@@ -68,7 +62,8 @@ struct UnkNavMap_l274df0 {
 template <class T>
 using UnkNavSlots_l274df0 = CRntVector<CRntVector<T>*>;
 
-using UnkNavPathMap_l274df0 = UnkNavMap_l274df0<UnkNavSlots_l274df0<UnkNavPathRecord_l274df0>>;
+// A word and a record: the elements of the record arrays of the maps at +0x360.
+using UnkNavPathMap_l274df0 = UnkNavMap_l274df0<UnkNavSlots_l274df0<UnkWordObject>>;
 
 struct UnkNavMesh_l274df0 {
     u8 pad_0x0[0x290];
