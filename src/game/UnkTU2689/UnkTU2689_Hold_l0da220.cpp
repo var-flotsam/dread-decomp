@@ -6,117 +6,23 @@
 
 #include "../../game_s2/UnkSpitSend.h"
 #include "base/global/CStrId.h"
-#include "base/math/Vector3.h"
 #include "game/CAIManager/CTunableAIManager.h"
 #include "game/CAbilityEnergyWave.h"
 #include "game/CInputComponent.h"
+#include "game/UnkPlayerMovementD_b0204.h"
 #include "game/UnkTU2689.h"
 #include "game/UnkTU2732.h"
 #include "game/UnkTimelineCalls.h"
 #include "types.h"
 
 using base::global::CStrId;
-using base::math::Vector3;
 
 struct UnkDoorKeyOwner_dae8a4;
 extern CStrId g_unk_7172a03e20 __attribute__((visibility("hidden")));
 extern CStrId g_unk_7172a03e38 __attribute__((visibility("hidden")));
 
-struct UnkMovementOwner_l0da220 {
-    u8 pad_0x0[0x1d8];
-    UnkInputComponent* input;  // 0x1d8
-    u8 pad_0x1e0[0x108];
-    UnkTimelineComponent* timeline;  // 0x2e8
-};
-
-struct UnkMovementIds_l0da220 {
-    u8 pad_0x0[0x70];
-    CStrId hold;  // 0x70
-};
-
-// Vectors copied component by component.
-struct UnkVector2_l0da220 {
-    f32 x, y;
-
-    UnkVector2_l0da220& operator=(const UnkVector2_l0da220& other) {
-        x = other.x;
-        y = other.y;
-        return *this;
-    }
-};
-
-// The movement state the hold saves and later restores.
-struct UnkMoveState_l0da220 {
-    Vector3 field_0x0;
-    Vector3 field_0xc;
-    UnkVector2_l0da220 field_0x18;
-    Vector3 field_0x20;
-    f32 field_0x2c;
-    f32 field_0x30;
-    f32 field_0x34;
-    f32 field_0x38;
-    f32 field_0x3c;
-    UnkVector2_l0da220 field_0x40;
-    f32 field_0x48;
-    UnkVector2_l0da220 field_0x4c;
-    f32 field_0x54;
-    f32 field_0x58;
-
-    UnkMoveState_l0da220& operator=(const UnkMoveState_l0da220& other) {
-        field_0x0 = other.field_0x0;
-        field_0xc = other.field_0xc;
-        field_0x18 = other.field_0x18;
-        field_0x20 = other.field_0x20;
-        field_0x2c = other.field_0x2c;
-        field_0x30 = other.field_0x30;
-        field_0x34 = other.field_0x34;
-        field_0x38 = other.field_0x38;
-        field_0x3c = other.field_0x3c;
-        field_0x40 = other.field_0x40;
-        field_0x48 = other.field_0x48;
-        field_0x4c = other.field_0x4c;
-        field_0x54 = other.field_0x54;
-        field_0x58 = other.field_0x58;
-        return *this;
-    }
-};
-static_assert(sizeof(UnkMoveState_l0da220) == 0x5c, "layout");
-
-// The held state at +0x18b0.
-struct UnkHoldState_l0da220 {
-    bool held;
-    u8 pad_0x1[0x3];
-    f32 field_0x4;
-    f32 field_0x8;
-    f32 field_0xc;
-    f32 field_0x10;
-    f32 field_0x14;
-    f32 field_0x18;
-    f32 field_0x1c;
-    bool field_0x20;
-};
-
-struct UnkPlayerMovement_l0da220 {
-    u8 pad_0x0[0x30];
-    UnkMovementOwner_l0da220* owner;  // 0x30
-    u8 pad_0x38[0x24c];
-    UnkMoveState_l0da220 current;  // 0x284
-    u8 pad_0x2e0[0x58];
-    UnkMoveState_l0da220 saved;  // 0x338
-    u8 pad_0x394[0x42c];
-    UnkMovementIds_l0da220* ids;  // 0x7c0
-    u8 pad_0x7c8[0x10e8];
-    UnkHoldState_l0da220 hold;  // 0x18b0
-    u8 pad_0x18d4[0x4];
-    u8 item[0x8];  // 0x18d8
-};
-static_assert(__builtin_offsetof(UnkPlayerMovement_l0da220, saved) == 0x338, "layout");
-static_assert(__builtin_offsetof(UnkPlayerMovement_l0da220, hold) == 0x18b0, "layout");
-static_assert(__builtin_offsetof(UnkPlayerMovement_l0da220, item) == 0x18d8, "layout");
-
 // NON_MATCHING(minor): the same instructions in another order or with other registers; proved equivalent by tools/equiv_test.py.
-void fn_71010da220(UnkPlayerMovementD_b0204* data, f32 a, f32 b, f32 c) {
-    UnkPlayerMovement_l0da220* self = reinterpret_cast<UnkPlayerMovement_l0da220*>(data);
+void fn_71010da220(UnkPlayerMovementD_b0204* self, f32 a, f32 b, f32 c) {
     if (self->hold.held)
         return;
     self->hold.field_0x20 = false;
