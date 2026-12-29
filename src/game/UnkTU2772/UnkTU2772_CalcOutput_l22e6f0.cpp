@@ -1,3 +1,4 @@
+// build-flags: debug-info
 // nn::atk unit 2772: works out an emitter's output gains for one device: every bus's send level (the first four
 // from the emitter, the rest from the voice) times the volume times the channel's own gain. The levels stay zero
 // when none of the emitter's output lines feeds the device.
@@ -13,7 +14,7 @@ struct UnkAtkMixTable_l22d048 {
     f32 gains[24];
 };
 
-struct UnkAtkMixParams_l22d048 {
+struct UnkAtkMixParams_l22e6f0 {
     f32 volume;
     u8 pad_0x4[0x3c];
     f32 sends[4];  // 0x40, the main bus's counted from one
@@ -28,7 +29,7 @@ struct UnkAtkReceiver_l22e6f0 {
     virtual bool IsLevelClamped(s32 bus);
 };
 
-struct UnkAtkEmitter_b0147 {
+struct UnkAtkEmitter_l22e6f0 {
     u8 pad_0x0[0x208];
     u32 output_lines;  // 0x208, one bit per line
     u8 pad_0x20c[0x74];
@@ -50,8 +51,8 @@ static inline f32 Clamp(f32 value, f32 min, f32 max) {
     return value > max ? max : (value < min ? min : value);
 }
 
-void fn_710122e6f0(UnkAtkEmitter_b0147* self, UnkAtkMixTable_l22d048* out, s32 device,
-                   const UnkAtkMixParams_l22d048* params, UnkAtkVoice_l22db9c* voice,
+void fn_710122e6f0(UnkAtkEmitter_l22e6f0* self, UnkAtkMixTable_l22d048* out, s32 device,
+                   const UnkAtkMixParams_l22e6f0* params, UnkAtkVoice_l22db9c* voice,
                    const UnkAtkMixTable_l22d048* channel_gains) {
     const s32 bus_count = self->receiver->GetBusCount();
     f32 levels[24];

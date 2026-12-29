@@ -1,3 +1,4 @@
+// build-flags: debug-info
 // The system start-up and shutdown that nnMain's main loop (fn_7100132d30) and its shutdown
 // (fn_7100132e90) run around the game. fn_71001325d0 initialises the SDK heap over 32 MB of the
 // .bss and hands it to the graphics driver with 8 MB of memory, mounts the RomFS as "rom" over a
@@ -597,8 +598,6 @@ static inline CVector3D UnkLiftAt(const UnkVec2Result& v, const CVector2D& origi
 
 // A segment against an oriented box: fn_710012b7f0 in the box's frame, the contact (point and
 // both normals) taken back to the world's.
-// NON_MATCHING(minor): the arguments of fn_710012b7f0 are set up after the aligned box's four
-// products instead of before them (instruction scheduling only).
 bool fn_710012bb00(const UnkSegment2D* segment, const UnkOrientedBox2D* box, UnkContact2D* out) {
     UnkSweep2D seg = box->ToLocal(*segment);
     f32 x1 = box->size.x * 0.5f;

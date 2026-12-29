@@ -49,8 +49,10 @@ LUA_FLAGS = ["-fno-strict-aliasing"]
 
 # A few sources match only with type-based alias analysis: their code keeps a value in a register across a
 # store of another type. Such a source says so in its first lines with `// build-flags: strict-aliasing`;
-# data/unit_flags.csv lists the units and the evidence for each.
-SOURCE_FLAGS = {"strict-aliasing": ["-fstrict-aliasing"]}
+# data/unit_flags.csv lists the units and the evidence for each. `debug-info` marks a source that matches only when
+# built with debug information, whose records keep a few passes from moving or pairing instructions (owner,
+# 2026-12-29: only where needed). Inferred: that the whole game was built so is not proven.
+SOURCE_FLAGS = {"strict-aliasing": ["-fstrict-aliasing"], "debug-info": ["-g"]}
 SOURCE_FLAGS_LINES = 40
 
 

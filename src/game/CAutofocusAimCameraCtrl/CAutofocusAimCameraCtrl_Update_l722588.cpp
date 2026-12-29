@@ -1,3 +1,4 @@
+// build-flags: debug-info
 // CAutofocusAimCameraCtrl unit: the aim camera's update. It takes the Metroid camera's position and offset and the
 // tunable's distance and height, moves the camera along x until the player fits the view (at most eight steps),
 // and when fn_71010e6680 answers true pulls it in by up to 550.
@@ -140,7 +141,6 @@ static inline CVector3D Facing(UnkAimPlayer_l722588* player) {
     return v;
 }
 
-// NON_MATCHING(minor): the same instructions in another order or with other registers; proved equivalent by tools/equiv_test.py.
 void fn_7100722588(UnkAimCamera_l722588* self, bool flag, f32 dt) {
     if (!self->holder || !self->holder->view)
         return;

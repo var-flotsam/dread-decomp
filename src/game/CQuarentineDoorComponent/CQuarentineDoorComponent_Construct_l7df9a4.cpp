@@ -1,3 +1,4 @@
+// build-flags: debug-info
 // CQuarentineDoorComponent: its constructor. The component base, the string-id list at +0x40, its own vtable,
 // default flags and values, its state machine with three numbered states, then the class-entry pass of
 // CBaseObject.
@@ -81,7 +82,6 @@ static inline void InitState(UnkDoorState_l7df9a4* state, u32 id) {
     state->field_0x68 = 0;
 }
 
-// NON_MATCHING(minor): the same instructions in another order or with other registers; proved equivalent by tools/equiv_test.py.
 void fn_71007df9a4(UnkStateObject* object) {
     fn_71010c4148(object);
     UnkQuarentineDoor_l7df9a4* self = reinterpret_cast<UnkQuarentineDoor_l7df9a4*>(object);

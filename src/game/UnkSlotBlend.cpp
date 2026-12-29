@@ -1,3 +1,4 @@
+// build-flags: debug-info
 // Timed blends of the slot values of a model instance (translation unit 253 of data/tu_map.csv,
 // the object of game/UnkSlots.h; its bone queries are src/game_s1/fn_71001c1b70.cpp). Up to nine
 // blends (the entries at +0x308) each move one slot (id, kind, mode) of the slot table from the
@@ -38,8 +39,6 @@ static inline bool UnkSetSlot(UnkSlots* self, u32 id, u32 kind, const CColor4F* 
 // Advances every blend by the scaled time step and, unless the global flag blocks requests, sets
 // its slot to the blended value. A blend that runs out is moved past the end of the list (swapped
 // with the last one) but still applied once, with its final value.
-// NON_MATCHING(minor): the three slot fields are loaded in another order before the conversion call
-// (the id alone and the kind and mode as a pair, where the original pairs the id and kind).
 void fn_71001c113c(UnkSlots* self, f32 dt) {
     f32 step = UnkTimeScale(g_unk_710b372a98) * dt;
     if (!(step > 0.0f) || g_unk_710b372a98->field_0x318367c || !self->count)
