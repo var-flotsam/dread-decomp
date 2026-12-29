@@ -4,6 +4,7 @@
 // state 1 (when forced or allowed) or 2, and can write the new state to the blackboard section of
 // the current scenario.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "base/StateMachine.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/CClass.h"
 #include "game/CAbilityShinespark.h"
@@ -20,17 +21,8 @@
 
 using base::global::CStrId;
 
-struct UnkState_CDoorLifeComponent {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10(s32 previous);  // entered
-    virtual void vf_0x18(s32 next);      // left
-    u64 field_0x8;
-    s32 id;
-};
-
 // The states are only 4-aligned after the count.
-typedef UnkState_CDoorLifeComponent* __attribute__((aligned(4))) UnkStatePtr;
+typedef base::State* __attribute__((aligned(4))) UnkStatePtr;
 
 // A state machine whose state change can be held back (field_0xa8).
 struct UnkStateMachine_CDoorLifeComponent {
@@ -38,19 +30,19 @@ struct UnkStateMachine_CDoorLifeComponent {
     virtual void vf_0x8();
     virtual void vf_0x10();
     virtual void vf_0x18();
-    virtual void vf_0x20(UnkState_CDoorLifeComponent* previous, UnkState_CDoorLifeComponent* next);  // after entering
-    virtual void vf_0x28(UnkState_CDoorLifeComponent* current, UnkState_CDoorLifeComponent* next);   // after leaving
+    virtual void vf_0x20(base::State* previous, base::State* next);  // after entering
+    virtual void vf_0x28(base::State* current, base::State* next);   // after leaving
 
     u64 field_0x8;
-    UnkState_CDoorLifeComponent* current;
-    UnkState_CDoorLifeComponent* previous;
+    base::State* current;
+    base::State* previous;
     u32 count;
     UnkStatePtr states[16];
     s32 pending;
     bool field_0xa8;
 };
 
-static inline UnkState_CDoorLifeComponent* FindState(UnkStateMachine_CDoorLifeComponent* self, s32 id) {
+static inline base::State* FindState(UnkStateMachine_CDoorLifeComponent* self, s32 id) {
     for (UnkStatePtr *p = self->states, *e = p + self->count; p != e; ++p) {
         if ((*p)->id == id)
             return *p;
@@ -64,17 +56,17 @@ static inline void RequestState(UnkStateMachine_CDoorLifeComponent* self, s32 id
     self->pending = id;
     if (self->field_0xa8)
         return;
-    UnkState_CDoorLifeComponent* current = self->current;
+    base::State* current = self->current;
     if (!current || current->id != id) {
-        if (UnkState_CDoorLifeComponent* next = FindState(self, id)) {
+        if (base::State* next = FindState(self, id)) {
             if (current) {
-                current->vf_0x18(id);
+                current->OnLeave(id);
                 self->vf_0x28(self->current, next);
             }
-            UnkState_CDoorLifeComponent* prev = self->current;
+            base::State* prev = self->current;
             self->current = next;
             self->previous = prev;
-            next->vf_0x10(prev ? prev->id : 0x7fffffff);
+            next->OnEnter(prev ? prev->id : 0x7fffffff);
             self->vf_0x20(self->previous, next);
         }
     }
@@ -144,7 +136,7 @@ static inline UnkUsableValue_b48* FindValue(UnkDoorLife* self, base::global::Str
 bool fn_71008d586c(UnkDoorLife* self, bool force, bool notify, const CStrId* id) {
     if (id->data != &g_string_pool->empty)
         fn_710002fd10(&self->field_0xa18, const_cast<CStrId*>(id));
-    if (UnkState_CDoorLifeComponent* current = self->field_0x420.current) {
+    if (base::State* current = self->field_0x420.current) {
         switch (current->id) {
         case 1:
             if (force || IsPlayerOutsideDoorBounds(self))

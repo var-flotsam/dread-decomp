@@ -16,7 +16,7 @@
 // As src/game/CEmmyCaveAIComponent/CEmmyCaveAIComponent.cpp declares it.
 struct UnkComponent_71004faad4;
 
-// A file-path id copied in (as src/base/UnkUnit25/UnkIdPathIterAssign.cpp's UnkUnit25PathId).
+// A file-path id copied in (as game/UnkPair_l01a39c.h's UnkPairPath_l01a39c).
 struct UnkSancPathId_A3_b71 {
     base::global::StringPoolEntry* data;
 

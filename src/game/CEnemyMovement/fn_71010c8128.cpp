@@ -1,6 +1,7 @@
 // CEnemyMovement unit: runs the base reset, clears two fields, asks the movement's state machine (+0x700) for
 // state 1 and unregisters the listener part (+0x6e8) from the ledge it holds (+0x178).
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "base/StateMachine.h"
 #include "base/UnkSList.h"
 #include "game/CComponent.h"
 #include "base/UnkCountedArray.h"
@@ -64,31 +65,22 @@ struct UnkMoveLedgeRef_l0c8128 : UnkRefObject {
     UnkMoveLedgeOwner_l0c8128* owner;  // 0x10
 };
 
-struct UnkMoveState_l0c8128 {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10(s32 previous);  // entered
-    virtual void vf_0x18(s32 next);      // left
-    u64 field_0x8;
-    s32 id;
-};
-
 struct UnkMoveStateMachine_l0c8128 {
     virtual void vf_0x0();
     virtual void vf_0x8();
     virtual void vf_0x10();
     virtual void vf_0x18();
-    virtual void vf_0x20(UnkMoveState_l0c8128* previous, UnkMoveState_l0c8128* next);  // after entering
-    virtual void vf_0x28(UnkMoveState_l0c8128* current, UnkMoveState_l0c8128* next);   // after leaving
+    virtual void vf_0x20(base::State* previous, base::State* next);  // after entering
+    virtual void vf_0x28(base::State* current, base::State* next);   // after leaving
 
     u64 field_0x8;
-    UnkMoveState_l0c8128* current;   // 0x10
-    UnkMoveState_l0c8128* previous;  // 0x18
-    base::UnkCountedArray<UnkMoveState_l0c8128*, 16> states;  // 0x20
+    base::State* current;   // 0x10
+    base::State* previous;  // 0x18
+    base::UnkCountedArray<base::State*, 16> states;  // 0x20
     s32 pending;                      // 0xa4
     bool field_0xa8;
 
-    UnkMoveState_l0c8128* FindState(s32 state_id) {
+    base::State* FindState(s32 state_id) {
         return base::FindState(states, state_id);
     }
 
@@ -96,16 +88,16 @@ struct UnkMoveStateMachine_l0c8128 {
         pending = state_id;
         if (field_0xa8)
             return;
-        UnkMoveState_l0c8128* cur = current;
+        base::State* cur = current;
         if (!cur || cur->id != state_id) {
-            if (UnkMoveState_l0c8128* next = FindState(state_id)) {
+            if (base::State* next = FindState(state_id)) {
                 if (cur) {
-                    cur->vf_0x18(state_id);
+                    cur->OnLeave(state_id);
                     vf_0x28(current, next);
                 }
                 previous = current;
                 current = next;
-                next->vf_0x10(previous ? previous->id : 0x7fffffff);
+                next->OnEnter(previous ? previous->id : 0x7fffffff);
                 vf_0x20(previous, next);
             }
         }

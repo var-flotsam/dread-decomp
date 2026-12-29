@@ -105,12 +105,6 @@ static inline void Reserve(UnkIdMap_ovb0064<V>* self, u32 capacity) {
 // ---- The owned id sets (+0xf0) ----
 
 // A chained hash set of ids: the bucket is picked by the id's hash halves.
-struct UnkStrIdHash_ovb0064 {
-    u8 pad_0x0[0x30];
-    u32 hash_lo;
-    u32 hash_hi;
-};
-
 struct UnkIdSetNode_ovb0064 {
     StringPoolEntry* key;
     u8 pad_0x8[0x18];
@@ -126,8 +120,7 @@ struct UnkIdSet_ovb0064 {
     bool Contains(const CStrId& key) {
         if (!count)
             return false;
-        const UnkStrIdHash_ovb0064* h = reinterpret_cast<const UnkStrIdHash_ovb0064*>(key.data);
-        u32 i = (h->hash_lo ^ h->hash_hi) % modulus;
+        u32 i = key.data->Hash() % modulus;
         UnkIdSetNode_ovb0064** bucket = buckets + i;
         if (!bucket)
             return false;

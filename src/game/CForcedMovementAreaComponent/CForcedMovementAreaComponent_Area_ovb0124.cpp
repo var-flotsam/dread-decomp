@@ -21,7 +21,9 @@
 #include "game/CCharClassStartPointComponent.h"
 #include "game/CChozoCommanderSentenceSphereAttack.h"
 #include "game/CForcedMovementAreaComponent.h"
+#include "game/UnkActor.h"
 #include "game/UnkBroadphaseObject.h"
+#include "game/UnkBvhBox.h"
 #include "game/UnkCollisionRecord.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkHitVec_l64b884.h"
@@ -179,15 +181,6 @@ struct UnkAreaOwner_ovb0124 {
 
 struct UnkEntityState;
 
-struct UnkAreaPosition_ovb0124 {
-    u8 pad_0x0[0x44];
-    f32 x;
-    u8 pad_0x48[0xc];
-    f32 y;
-    u8 pad_0x58[0xc];
-    f32 z;
-};
-
 struct UnkAreaUnitLink2_ovb0124 {
     u8 pad_0x0[0x10];
     UnkEntityState* state;  // 0x10
@@ -195,7 +188,7 @@ struct UnkAreaUnitLink2_ovb0124 {
 
 struct UnkAreaUnit_ovb0124 {
     u8 pad_0x0[0x18];
-    UnkAreaPosition_ovb0124* owner;  // 0x18
+    UnkActor* owner;  // 0x18
     u8 pad_0x20[0x588];
     u8 field_0x5a8[0x130];
     UnkAreaUnitLink2_ovb0124* link;  // 0x6d8
@@ -522,22 +515,15 @@ bool CForcedMovementAreaComponent_QueryNamedColliderHit(UnkForcedAreaQuery_ovb01
 
 using base::global::CStrId;
 
-struct UnkAreaBox_ovb0124 {
-    f32 min_x;
-    f32 min_y;
-    f32 max_x;
-    f32 max_y;
-};
-
 // A collider whose bounds (+0x40) are refreshed through slot 0x98 while its flag at +0x60 is set.
 struct UnkAreaCollider_ovb0124 {
     void** vtable;
     u8 pad_0x8[0x38];
-    UnkAreaBox_ovb0124 bounds;  // 0x40
+    UnkBvhBox bounds;  // 0x40
     u8 pad_0x50[0x10];
     bool dirty;  // 0x60
 
-    const UnkAreaBox_ovb0124& Bounds() {
+    const UnkBvhBox& Bounds() {
         if (dirty)
             reinterpret_cast<void (*)(UnkAreaCollider_ovb0124*)>(vtable[0x98 / 8])(this);
         return bounds;
@@ -557,13 +543,16 @@ static inline bool AtMost_ovb0124(f32 hi, f32 v) {
     return v <= hi;
 }
 
-static inline bool Overlaps_ovb0124(UnkAreaCollider_ovb0124* collider, const UnkAreaBox_ovb0124* box) {
-    const UnkAreaBox_ovb0124& b = collider->Bounds();
-    return AtLeast_ovb0124(b.min_x, box->max_x) && AtMost_ovb0124(b.max_x, box->min_x) &&
-           AtLeast_ovb0124(b.min_y, box->max_y) && AtMost_ovb0124(b.max_y, box->min_y);
+static inline bool Overlaps_ovb0124(UnkAreaCollider_ovb0124* collider, const UnkBvhBox* box) {
+    const UnkBvhBox& b = collider->Bounds();
+    return AtLeast_ovb0124(b.minX, box->maxX) && AtMost_ovb0124(b.maxX, box->minX) &&
+           AtLeast_ovb0124(b.minY, box->maxY) && AtMost_ovb0124(b.maxY, box->minY);
 }
 
-bool fn_71007ecc08(UnkForcedAreaBounds_ovb0124* self, const UnkAreaBox_ovb0124* box) {
+struct UnkAreaBox_ovb0124;
+
+bool fn_71007ecc08(UnkForcedAreaBounds_ovb0124* self, const UnkAreaBox_ovb0124* area) {
+    const UnkBvhBox* box = reinterpret_cast<const UnkBvhBox*>(area);
     void* object = fn_710043acb4(self->owner);
     if (!object)
         return false;
@@ -599,14 +588,15 @@ bool fn_71007eca08(UnkForcedAreaDoor_ovb0124* self) {
         g_unk_71726bee10 = reg;
     }
     auto* unit = reinterpret_cast<UnkAreaUnit_ovb0124*>(fn_7100ddb768(reinterpret_cast<UnkUnit2547*>(reg)));
-    CVector3D pos = unit ? CVector3D{unit->owner->x, unit->owner->y, unit->owner->z} : g_unk_710164779c;
+    CVector3D pos = unit ? CVector3D{unit->owner->field_0x44, unit->owner->field_0x54, unit->owner->field_0x64}
+                         : g_unk_710164779c;
     f32 ux = pos.x;
     f32 uy = pos.y;
     f32 uz = pos.z;
-    auto* player = reinterpret_cast<UnkAreaPosition_ovb0124*>(fn_7100dec788(g_unk_7101d47310));
-    f32 px = player->x;
-    f32 py = player->y;
-    f32 pz = player->z;
+    auto* player = reinterpret_cast<UnkActor*>(fn_7100dec788(g_unk_7101d47310));
+    f32 px = player->field_0x44;
+    f32 py = player->field_0x54;
+    f32 pz = player->field_0x64;
     f32 dx = ux - px;
     f32 dy = uy - py;
     f32 dz = uz - pz;

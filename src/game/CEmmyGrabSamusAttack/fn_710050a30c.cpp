@@ -7,8 +7,8 @@
 #include "game/CAutsharpAIComponent.h"
 #include "game/CCameraComponent.h"
 #include "game/UnkAttack.h"
+#include "game/UnkEmmyGrabSamusAttack.h"
 #include "game/UnkGameManager.h"
-#include "base/UnkCountedArray.h"
 #include "game/UnkTU2547.h"
 #include "game/UnkTU2668.h"
 #include "game/UnkTU2677.h"
@@ -18,62 +18,9 @@
 
 extern base::global::CStrId g_unk_71726de5c0 __attribute__((visibility("hidden")));
 
-struct UnkGrabState_l50a30c {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10(s32 previous);  // entered
-    virtual void vf_0x18(s32 next);      // left
-    u64 field_0x8;
-    s32 id;
-};
-
-// The grab's state machine.
-struct UnkGrabStateMachine_l50a30c {
-    static const s32 kNone = 0xe;
-
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10();
-    virtual void vf_0x18();
-    virtual void vf_0x20(UnkGrabState_l50a30c* previous, UnkGrabState_l50a30c* next);  // after entering
-    virtual void vf_0x28(UnkGrabState_l50a30c* current, UnkGrabState_l50a30c* next);   // after leaving
-
-    u64 field_0x8;
-    UnkGrabState_l50a30c* current;
-    UnkGrabState_l50a30c* previous;
-    base::UnkCountedArray<UnkGrabState_l50a30c*, 16> states;
-    s32 pending;
-    bool field_0xa8;
-
-    UnkGrabState_l50a30c* Find(s32 id) {
-        return base::FindState(states, id);
-    }
-
-    void Request(s32 id) {
-        pending = id;
-        if (field_0xa8)
-            return;
-        UnkGrabState_l50a30c* cur = current;
-        if (!cur || cur->id != id) {
-            if (UnkGrabState_l50a30c* next = Find(id)) {
-                if (cur) {
-                    cur->vf_0x18(id);
-                    vf_0x28(current, next);
-                }
-                previous = current;
-                current = next;
-                next->vf_0x10(previous ? previous->id : kNone);
-                vf_0x20(previous, next);
-            }
-        }
-        pending = kNone;
-    }
-};
-static_assert(__builtin_offsetof(UnkGrabStateMachine_l50a30c, pending) == 0xa4, "layout");
-
 struct UnkEmmyGrabAttack_l50a30c : UnkAttackBase {
     u8 pad_0x20[0x8];
-    UnkGrabStateMachine_l50a30c state_machine;  // 0x28
+    UnkGrabStateMachine_l507d24 state_machine;  // 0x28
     u8 pad_0xd8[0x8];
     u8 link[0x18];                               // 0xe0
     WeakHandle* handle;                       // 0xf8

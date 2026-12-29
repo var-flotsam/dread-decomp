@@ -5,6 +5,7 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"
+#include "base/math/CVector.h"
 #include "game/CEmmyGrabSamusAttack.h"
 #include "game/CEmmyGrabSamusAttackStatics.h"
 #include "game/UnkGameManager.h"
@@ -14,15 +15,9 @@
 using base::global::CRntString;
 using base::global::CStrId;
 
-struct UnkGrabVec_l5096b4 {
-    f32 x;
-    f32 y;
-    f32 z;
-};
-
 struct UnkGrabTarget_l5096b4 {
     u8 pad_0x0[0x180];
-    UnkGrabVec_l5096b4 field_0x180;
+    base::math::CVector3D field_0x180;
 };
 
 struct UnkGrabPlayer_l5096b4 {
@@ -32,7 +27,7 @@ struct UnkGrabPlayer_l5096b4 {
 
 struct UnkGrabAttack_l5096b4 {
     u8 pad_0x0[0x758];
-    UnkGrabVec_l5096b4 field_0x758;
+    base::math::CVector3D field_0x758;
     u8 pad_0x764[0x788 - 0x764];
     f32 samus_distance;
     f32 emmy_distance;
@@ -66,8 +61,8 @@ void fn_71005096b4(UnkStruct_71005077f8* self_, u32 kind) {
     f32 scale = samus_distance;
     auto* player = reinterpret_cast<UnkGrabPlayer_l5096b4*>(fn_7100dec788(g_unk_7101d47310));
     if (UnkGrabTarget_l5096b4* target = player->field_0x260) {
-        const UnkGrabVec_l5096b4& v = self->field_0x758;
-        UnkGrabVec_l5096b4 scaled = {scale * v.x, scale * v.y, scale * v.z};
+        const base::math::CVector3D& v = self->field_0x758;
+        base::math::CVector3D scaled = {scale * v.x, scale * v.y, scale * v.z};
         target->field_0x180 = scaled;
     }
 }

@@ -6,6 +6,7 @@
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/CGrappleBeamComponent.h"
+#include "game/UnkActor.h"
 #include "game/UnkSmOwner_b60.h"
 #include "types.h"
 
@@ -18,15 +19,6 @@ struct UnkTarget1449;
 void fn_710081c584(UnkSmOwner_b60<0x480>* self, void* point);
 ReflectedObject* fn_710081c4a8(void* owner);
 
-struct UnkGrappleOwner_l81c220 {
-    u8 pad_0x0[0x44];
-    f32 x;  // 0x44
-    u8 pad_0x48[0xc];
-    f32 y;  // 0x54
-    u8 pad_0x58[0xc];
-    f32 z;  // 0x64
-};
-
 struct UnkGrappleLink_l81c220 {
     u8 pad_0x0[0x10];
     void* field_0x10;
@@ -34,7 +26,7 @@ struct UnkGrappleLink_l81c220 {
 
 struct UnkGrappleBeam_l81c220 {
     u8 pad_0x0[0x30];
-    UnkGrappleOwner_l81c220* owner;  // 0x30
+    UnkActor* owner;  // 0x30
     u8 pad_0x38[8];
     f32 dirX;  // 0x40
     f32 dirY;  // 0x44
@@ -102,8 +94,8 @@ void fn_710081c220(UnkGrappleBeamHit_ovb0047* beamHit, UnkGrappleHitData_ovb0047
             reinterpret_cast<UnkGrappleTarget_l81c220*>(found)->OnGrappled(hit);
 
         base::math::Vector3 anchor = point->Anchor(hit);
-        UnkGrappleOwner_l81c220* owner = self->owner;
-        f32 ox = owner->x, oy = owner->y, oz = owner->z;
+        UnkActor* owner = self->owner;
+        f32 ox = owner->field_0x44, oy = owner->field_0x54, oz = owner->field_0x64;
         f32 dx = anchor.x - ox;
         f32 dy = anchor.y - oy;
         f32 dz = anchor.z - oz;

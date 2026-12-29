@@ -10,6 +10,7 @@
 #include "base/reflection/CClass.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "base/reflection/UnkReflStatics.h"
+#include "game/UnkActor.h"
 #include "game_s2/WeakHandle.h"
 #include "types.h"
 
@@ -36,22 +37,13 @@ struct UnkSancShape_A3_b71 {
     virtual bool vf_0x50(const base::math::CVector2D* pos);
 };
 
-struct UnkSancShapeOwner_A3_b71 {
-    u8 pad_0x0[0x44];
-    f32 x;
-    u8 pad_0x48[0xc];
-    f32 y;
-    u8 pad_0x58[0xc];
-    f32 z;
-};
-
 struct UnkSancShapeHolder_A3_b71 : base::RefCounted {
     void* actor;
 };
 
 struct UnkSancShapeComp_A3_b71 {
     u8 pad_0x0[0x30];
-    UnkSancShapeOwner_A3_b71* owner;
+    UnkActor* owner;
     u8 pad_0x38[0x2a778 - 0x38];
     u8 field_0x2a778[0x28];
     u32 state;
@@ -90,9 +82,9 @@ void CEmmySancAIComponent_WriteTunableIfOutsidePhase2HeatShape(UnkSancShapeComp_
     {
         base::math::CVector3D v = [self] {
             base::math::CVector3D r;
-            r.x = self->owner->x;
-            r.y = self->owner->y;
-            r.z = self->owner->z;
+            r.x = self->owner->field_0x44;
+            r.y = self->owner->field_0x54;
+            r.z = self->owner->field_0x64;
             return r;
         }();
         fn_710007b430(&pos, &v);

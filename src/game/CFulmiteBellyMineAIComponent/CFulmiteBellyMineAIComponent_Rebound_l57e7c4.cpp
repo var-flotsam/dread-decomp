@@ -14,6 +14,7 @@
 #include "game/UnkTU2510.h"
 #include "game/UnkTU365.h"
 #include "game/behaviortree/CSwitchBetweenAIModesAction.h"
+#include "game/behaviortree/UnkOpt_l5a5b98.h"
 #include "game_s2/UnkParams.h"
 #include "types.h"
 
@@ -109,16 +110,10 @@ struct UnkBellyMineHit_l57e7c4 {
     f32 side;          // 0x2c
 };
 
-template <class T>
-struct UnkOpt_l57e7c4 {
-    T value;
-    bool has;
-};
-
 // The facing query handed to the actor's +0x298 (vtable g_unk_7101a24b58).
 struct UnkFaceQuery_l57e7c4 {
     void** vtable;
-    UnkOpt_l57e7c4<CVector3D> dir;  // 0x8
+    UnkOpt_l5a5b98<CVector3D> dir;  // 0x8
     u8 pad_0x18[4];
     bool field_0x1c;
     u8 pad_0x1d[3];

@@ -2,6 +2,7 @@
 // the owner's action when the step asks for it, then spawns up to six fans from the last slot, each linked to
 // the one spawned before it.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "base/math/CVector.h"
 #include "game/CCooldownXBossFireBallDef.h"
 #include "game/CCooldownXBossWindTunnelAttack.h"
 #include "game/UnkActionSend.h"
@@ -61,15 +62,9 @@ struct UnkPattern_l4cbd24 {
     UnkPatternId_l4cbd24* id;
 };
 
-struct UnkPosition_l4cbd24 {
-    f32 x;
-    f32 y;
-    f32 z;
-};
-
 struct UnkOwner_l4cbd24 {
-    UnkPosition_l4cbd24 Position() const {
-        UnkPosition_l4cbd24 position;
+    base::math::CVector3D Position() const {
+        base::math::CVector3D position;
         position.x = x;
         position.y = y;
         position.z = z;
@@ -87,8 +82,8 @@ struct UnkOwner_l4cbd24 {
 
 struct UnkFan_l4cbd24 {
     void** vtable;
-    void vf_0xd0(const UnkPosition_l4cbd24* position, bool snap) {
-        reinterpret_cast<void (*)(UnkFan_l4cbd24*, const UnkPosition_l4cbd24*, bool)>(vtable[0xd0 / 8])(
+    void vf_0xd0(const base::math::CVector3D* position, bool snap) {
+        reinterpret_cast<void (*)(UnkFan_l4cbd24*, const base::math::CVector3D*, bool)>(vtable[0xd0 / 8])(
             this, position, snap);
     }
 };
@@ -171,7 +166,7 @@ void fn_71004cbd24(UnkWindTunnelAttack_l4cb680* attack) {
             UnkFan_l4cbd24* fan =
                 SpawnFan_l4cbd24(g_unk_71726a0220, UseName_l4cbd24(id), id, g_unk_7172a0ba48);
             if (fan) {
-                UnkPosition_l4cbd24 position = self->owner->Position();
+                base::math::CVector3D position = self->owner->Position();
                 position.x = position.x + 700.0f + entry->field_0x34;
                 position.y = row * 200.0f + 100.0f + position.y;
                 fan->vf_0xd0(&position, true);
