@@ -1,2 +1,0 @@
-address,size,file,difference,similarity,differing_instructions,from,note
-0x710065922c,2052,drafts/game/CRedenkiSwarmControllerComponent/CRedenkiSwarmControllerComponent_Step_l65922c.cpp,registers or order,97.5,13,groups1,matches byte for byte with -g; without it state 0's heading conversions are scheduled in another order; the prover cannot place the switch's jump table

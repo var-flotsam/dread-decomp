@@ -1,3 +1,4 @@
+// build-flags: debug-info
 // CRedenkiSwarmControllerComponent's unit (tools/tu_map.py unit 977): one member's step in its cell of its group's
 // list: by the cell's state it flies to the cell, turns, darts or waits, then turns its heading toward the result
 // by at most a full turn per second.

@@ -1,3 +1,4 @@
+// build-flags: debug-info
 // Unit 958 of tools/tu_map.py: decides whether a mark is usable (no other live mark close to it and the
 // point it names around the player passes three tests) and stores that in its flag.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
@@ -96,7 +97,6 @@ inline bool HasMarkNear(const UnkMarkRegistry_ae24* self, const UnkMark_b256* ma
     return false;
 }
 
-// NON_MATCHING(minor): the same instructions in another order or with other registers; proved equivalent by tools/equiv_test.py.
 bool fn_710063ae24(UnkMarkRegistry_ae24* self, UnkMark_b256* mark) {
     const UnkPlayer* player = fn_7100dec788(g_unk_7101d47310);
     const bool usable = !HasMarkNear(self, mark) &&

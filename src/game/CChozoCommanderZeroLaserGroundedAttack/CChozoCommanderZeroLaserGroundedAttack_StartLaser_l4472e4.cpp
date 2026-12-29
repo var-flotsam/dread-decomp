@@ -1,3 +1,4 @@
+// build-flags: debug-info
 // CChozoCommanderZeroLaserGroundedAttack's unit (661): starts the laser. Creates its box collider along the way the
 // owner's model aims, as long as the farther of its two edges reaches, and spawns an effect where each edge and each
 // inner line of the laser hits.
@@ -272,7 +273,6 @@ static inline Vector3 Transformed(const Matrix44& m, const Vector3& v) {
     return TransformPointByMatrixWithPerspectiveDivide(reinterpret_cast<const UnkMat4f*>(&m), &v);
 }
 
-// NON_MATCHING(minor): the same instructions in another order or with other registers; proved equivalent by tools/equiv_test.py.
 void fn_71004472e4(UnkLaserStart_l4472e4* self) {
     auto* movement = static_cast<UnkLaserMovement_l4472e4*>(self->owner->field_0x218);
     void* effects = self->owner->field_0x280;

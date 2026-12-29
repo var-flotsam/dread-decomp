@@ -1,3 +1,4 @@
+// build-flags: debug-info
 // CMorphBallMovement's unit (hint only): adds the ball's gravity to its accumulated force (+0x208). The pull
 // is down, or against fn_7100949b7c's push direction in modes 2, 4 and 5, none in mode 3; on a contact it
 // is kept along the surface (normal `normal`) while +0x3a8 is set or, with +0x3ac zero, the ball moves.
@@ -54,7 +55,6 @@ inline bool IsNearZero(const base::math::Vector3& v) {
     return IsNearZero(v.x) && IsNearZero(v.y) && IsNearZeroUpFirst(v.z);
 }
 
-// NON_MATCHING(minor): the same instructions in another order or with other registers; proved equivalent by tools/equiv_test.py.
 void fn_7100945008(UnkGravityBall_l945008* self, const base::math::Vector3* normal) {
     if (!self->vf_0x180())
         return;

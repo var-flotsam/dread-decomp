@@ -1,3 +1,4 @@
+// build-flags: debug-info
 // CCharClassFanComponent's unit (tools/tu_map.py unit 1336): pushing the caught bombs. Each bomb in the fan's
 // list is moved along the fan's direction by its time in the fan; a bomb that has exploded or left the area
 // is taken out of the list and its node freed.

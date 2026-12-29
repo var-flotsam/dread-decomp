@@ -1,3 +1,4 @@
+// build-flags: debug-info
 // CRedenkiSwarmControllerComponent's unit (tools/tu_map.py unit 977): one step of a swarm member whose group is
 // charging: it flies out along its way until it gets there or would leave the area, then bounces back and falls.
 // The other members keep their place in the group (fn_71006589cc).
@@ -35,7 +36,7 @@ struct UnkRedenkiSubLists_ovb0084;
 struct UnkTarget;
 
 extern char g_unk_710164a408[];
-extern const Vector3 g_unk_710164a3fc __attribute__((visibility("hidden")));
+extern const base::math::Vector3 g_unk_710164a3fc __attribute__((visibility("hidden")));
 
 void fn_710065b2f0(UnkRedenkiSubLists_ovb0084* self, u32 n);
 void fn_710065b578(UnkRedenkiSlotArray_ovb0084* self, u32 n);
@@ -125,7 +126,9 @@ struct UnkController_l659a30 {
 };
 static_assert(__builtin_offsetof(UnkController_l659a30, tuning) == 0x560, "UnkController_l659a30 layout");
 
-void fn_71006589cc(UnkController_l659a30* self, f32 dt, UnkMember_l659a30* member);
+struct UnkRedenkiController_l6589cc;
+struct UnkRedenkiMember_l6589cc;
+void fn_71006589cc(UnkRedenkiController_l6589cc* self, f32 dt, UnkRedenkiMember_l6589cc* member);
 
 // The group's slots, grown to its id.
 inline UnkSlots_l659a30& SlotsOf_l659a30(CRntVector<UnkSlots_l659a30>& slots, u32 id) {
@@ -205,7 +208,8 @@ inline CVector2D Scaled_l659a30(f32 s, const CVector2D& v) {
 void fn_7100659a30(UnkController_l659a30* self, f32 dt, UnkMember_l659a30* member) {
     UnkGroup_l659a30* group = member->group;
     if (!self->charging.GrowAt(group->id)) {
-        fn_71006589cc(self, dt, member);
+        fn_71006589cc(reinterpret_cast<UnkRedenkiController_l6589cc*>(self), dt,
+                      reinterpret_cast<UnkRedenkiMember_l6589cc*>(member));
         return;
     }
     UnkSlot_l659a30& slot = SlotAt_l659a30(SlotsOf_l659a30(self->slots, group->id), member->id);

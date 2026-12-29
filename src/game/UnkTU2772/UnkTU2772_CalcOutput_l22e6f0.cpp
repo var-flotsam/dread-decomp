@@ -1,3 +1,4 @@
+// build-flags: debug-info
 // nn::atk unit 2772: works out an emitter's output gains for one device: every bus's send level (the first four
 // from the emitter, the rest from the voice) times the volume times the channel's own gain. The levels stay zero
 // when none of the emitter's output lines feeds the device.

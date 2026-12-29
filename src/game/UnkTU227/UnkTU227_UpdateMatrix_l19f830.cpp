@@ -1,3 +1,4 @@
+// build-flags: debug-info
 // Unit 227: rebuilds an object's view-projection matrix from its position, direction, distance and angle ranges
 // when it is marked dirty, and returns it.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
@@ -25,7 +26,8 @@ struct UnkFlipState_b0151;
 
 UnkMatrix44_197 fn_71000797b4(const UnkVec3_197* a, const UnkVec3_197* b, const UnkVec3_197* c);
 UnkMat4f MakePerspectiveFovMatrix(f32 fov, f32 aspect, f32 near_z, f32 far_z);
-void fn_710015bef0(base::math::Matrix44* m, f32 scale);
+using base::math::Matrix44;
+void fn_710015bef0(Matrix44* m, f32 scale);
 void fn_710015bf00(bool keep, UnkFlipState_b0151* state);
 
 using base::math::Vector3;

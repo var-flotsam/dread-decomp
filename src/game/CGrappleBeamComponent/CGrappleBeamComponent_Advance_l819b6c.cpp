@@ -100,7 +100,8 @@ struct UnkGrappleBeam_l8199a0;
 bool fn_7100819d6c(UnkGrappleSm_b60* self);
 void fn_71008199a0(UnkGrappleBeam_l8199a0* self);
 // The original's unit defines it, so the compiler knows it doesn't keep the points' addresses; noescape says so here.
-void fn_710081a6fc(UnkBeam_l819b6c* self);
+struct UnkGrappleBeam_l81a6fc;
+void fn_710081a6fc(UnkGrappleBeam_l81a6fc* self);
 
 inline Vector3 operator*(f32 s, const Vector3& v) {
     return Vector3(s * v.x, s * v.y, s * v.z);
@@ -137,5 +138,5 @@ void fn_7100819b6c(UnkBeam_l819b6c* self, f32 dt) {
         const Vector3 origin(x + reach.x, y + reach.y, z + reach.z);
         fn_7100819e90(beam, &end, &origin, true, self->length, max_length, 1300.0f);
     }
-    fn_710081a6fc(self);
+    fn_710081a6fc(reinterpret_cast<UnkGrappleBeam_l81a6fc*>(self));
 }
