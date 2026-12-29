@@ -13,6 +13,7 @@
 #include "game/UnkActor.h"
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkNavMeshHit.h"
+#include "game/UnkPointTarget.h"
 #include "game/UnkTU2702.h"
 #include "game/navmesh/SNavMeshPath.h"
 #include "game_s2/UnkParams.h"
@@ -21,8 +22,6 @@
 using base::math::Vector3;
 using base::reflection::CType;
 using base::reflection::UnkReflValue;
-
-extern void* g_unk_7101a25b60[];
 
 struct UnkAIComponentVtbl;
 
@@ -74,14 +73,6 @@ struct UnkGoToOwner_l3817f0 {
     Vector3 Position() const { return Vector3(x, y, z); }
 };
 static_assert(__builtin_offsetof(UnkGoToOwner_l3817f0, ai) == 0x240, "layout");
-
-// The target of a goto-point request: a point (CAIGotoPointNavigationState::SPointTarget's layout).
-struct UnkGoToPointTarget_l3817f0 {
-    void** vtable;
-    Vector3 point;  // 0x8
-
-    explicit UnkGoToPointTarget_l3817f0(const Vector3& p) : vtable(g_unk_7101a25b60 + 2), point(p) {}
-};
 
 // The goto-point request block handed to fn_71006f4b0c (the vtable-0x7101a25b38 kind).
 struct UnkGoToParams_l3817f0 {
@@ -192,7 +183,7 @@ s32 fn_71003817f0(UnkGoToAction_l3817f0* self) {
         params.field_0x3d = reinterpret_cast<UnkGoToCharClass_l3817f0*>(ai->base.field_0x1610)->field_0xc5;
         params.field_0x3e = true;
     }
-    UnkGoToPointTarget_l3817f0 point(target->Position());
+    UnkPointTarget point(target->Position());
     params.has_value = true;
     params.SetValue(fn_7100701c54(), &point);
     fn_71006f4b0c(navigation, &params, 1);

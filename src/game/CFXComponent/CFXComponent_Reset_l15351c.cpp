@@ -2,6 +2,7 @@
 // off two named effects.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
+#include "game/UnkFXKindEffect.h"
 #include "game/UnkModelManager.h"
 #include "game/UnkSwitchObject.h"
 #include "game/UnkTU132.h"
@@ -9,14 +10,8 @@
 #include "game/UnkTU285.h"
 #include "types.h"
 
-struct UnkFXResetEffect {
-    void** vtable;
-    u8 pad_0x8[3];
-    u8 kind;  // 0xb
-};
-
 struct UnkFXResetEntry {
-    UnkFXResetEffect* effect;
+    UnkFXKindEffect* effect;
     u8 pad_0x8[0x18];
 };
 
@@ -70,7 +65,7 @@ static inline void Detach(void* model, void* scene) {
 
 static inline void SwitchOff(UnkFXResetComponent* self, u64 hash) {
     UnkFXResetEntry* entry = self->effects.Get(hash);
-    UnkFXResetEffect* effect = entry ? entry->effect : nullptr;
+    UnkFXKindEffect* effect = entry ? entry->effect : nullptr;
     if (effect && effect->kind == 6) {
         UnkSwitchObject* object = reinterpret_cast<UnkSwitchObject*>(effect);
         fn_7100146dac(object, false);

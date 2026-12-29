@@ -3,6 +3,7 @@
 // and disabled, an unused one has the objects of its two lists told an id and disabled or enabled.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/CountedRef.h"
+#include "base/UnkStrIdPair.h"
 #include "base/UnkStrIdTable.h"
 #include "base/global/CStrId.h"
 #include "base/global/StrIdInline.h"
@@ -67,14 +68,8 @@ static inline void StartOnObject(void* object, u64 id) {
     }
 }
 
-// The two ids that come with an activation, empty here.
-struct UnkActivationIds_l7b046c {
-    CStrId first;
-    CStrId second;
-};
-
-// Activates the block; the ids are not used.
-static inline void Activate(UnkDemolitionBlock_l7b046c* self, const UnkActivationIds_l7b046c&) {
+// Activates the block; the two ids that come with an activation are not used.
+static inline void Activate(UnkDemolitionBlock_l7b046c* self, const UnkStrIdPair&) {
     fn_71007b0948(reinterpret_cast<UnkDemolitionBlock_l7b0948*>(self));
 }
 
@@ -107,7 +102,7 @@ void fn_71007b046c(UnkDemolitionBlock_l7b046c* self) {
             // Keeps the pool read afresh here instead of carried over from the section id's release.
             asm volatile("" : : : "memory");
             {
-                UnkActivationIds_l7b046c ids = {CStrId(base::global::StrIdInline(), nullptr, false), ids.first};
+                UnkStrIdPair ids = {CStrId(base::global::StrIdInline(), nullptr, false), ids.first};
                 Activate(self, ids);
             }
             StartOnObject(self->owner, 0xb15b31b835c17820);

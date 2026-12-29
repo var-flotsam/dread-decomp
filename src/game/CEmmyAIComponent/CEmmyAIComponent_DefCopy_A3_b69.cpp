@@ -10,6 +10,7 @@
 #include "base/global/CRntVector.h"
 #include "game/CEmmyOverrideDeathPositionDef.h"
 #include "game/UnkObject_0x100.h"
+#include "game/UnkSetBaseVtable.h"
 #include "game/UnkTU341.h"
 #include "types.h"
 
@@ -20,12 +21,7 @@ using UnkDefObjects_A3_b69 = base::global::CRntVector<UnkObject_0x100>;
 void fn_7100563d8c(UnkDefObjects_A3_b69* self, const UnkDefObjects_A3_b69* other);
 
 
-struct UnkDefListVt_A3_b69 {
-    char* vtable;
-    UnkDefListVt_A3_b69() { vtable = reinterpret_cast<char*>(g_unk_7101a20998) + 0x10; }
-};
-
-struct UnkDefListBase_A3_b69 : UnkDefListVt_A3_b69 {
+struct UnkDefListBase_A3_b69 : UnkSetBaseVtable {
     OwnedErasedValueVector callables;
     u32 field_0x30 = 0;
 };
