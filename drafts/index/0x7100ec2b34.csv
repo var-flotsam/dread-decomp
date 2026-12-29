@@ -1,2 +1,0 @@
-address,size,file,difference,similarity,differing_instructions,from,note
-0x7100ec2b34,1024,drafts/game/UnkTU2568/UnkTU2568_Walk_lec2b34.cpp,control flow,23.0,196,lanea7,One instruction short (89% by aligned compare): the step/distance nearness test is an fcmp+fccmp in ours; two

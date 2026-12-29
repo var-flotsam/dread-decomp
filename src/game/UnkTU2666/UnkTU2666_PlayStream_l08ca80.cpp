@@ -40,7 +40,7 @@ s32 fn_710108ca80(lua_State* L) {
         request.field_0x0 = 7;
         request.field_0x8 = first;
         request.field_0x10 = second;
-        fn_7100fd54c4(MusicManager_l08ca80(), 0, &request, 0x60);
+        fn_7100fd54c4(MusicManager_l08ca80(), 0, reinterpret_cast<UnkMusicRequest_lfd54c4&>(request), 0x60);
     }
     return 0;
 }

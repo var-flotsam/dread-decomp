@@ -1,2 +1,0 @@
-address,size,file,difference,similarity,differing_instructions,from,note
-0x7100719894,604,drafts/game/CAudioComponent/CAudioComponent_StopSound_l719894.cpp,operations,7.9,137,lanea7,2 instructions short; opcodes 98% in order: the original keeps the slot iterator in a second register beside data+offset (x20 beside x21) and scales the count after loading the data
