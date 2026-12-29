@@ -646,10 +646,11 @@ struct UnkResourceManager;
 void fn_7101097030();
 
 struct UnkEndGameNode_b0163 {
-    s64 field_0x0;
+    s32 field_0x0;
+    s32 field_0x4;
     void* field_0x8;
     void (*field_0x10)();
-    UnkEndGameNode_b0163() : field_0x0(-1), field_0x8(this), field_0x10(fn_7101097030) {}
+    UnkEndGameNode_b0163() : field_0x0(-1), field_0x4(-1), field_0x8(this), field_0x10(fn_7101097030) {}
 };
 
 struct UnkManagerView_b0163 {
@@ -664,8 +665,8 @@ inline UnkEndGameNode_b0163& EndGameNode_b0163() {
 
 bool fn_7101096d68(s32 first, s32 second) {
     UnkEndGameNode_b0163& s_node = EndGameNode_b0163();
-    *reinterpret_cast<u32*>(&s_node.field_0x0) = first;
-    *(reinterpret_cast<u32*>(&s_node.field_0x0) + 1) = second;
+    s_node.field_0x0 = first;
+    s_node.field_0x4 = second;
     bool result;
     {
         UnkResourceManager* manager = g_unk_71726ae8a8;

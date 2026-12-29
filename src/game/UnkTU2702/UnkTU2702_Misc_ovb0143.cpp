@@ -28,6 +28,7 @@
 #include "game/UnkTU2702.h"
 #include "game/UnkXParasiteAI.h"
 #include "game/UnkXformNode.h"
+#include "reflected/CAttackPreset.h"
 #include "types.h"
 
 using base::reflection::ReflectedObject;
@@ -386,8 +387,8 @@ void fn_710110bb4c(UnkCancelSelf_b0143* self, void* arg, u32 id, bool) {
         UnkCancelPtr_b0143* list = reinterpret_cast<UnkCancelPtr_b0143*>(reinterpret_cast<u8*>(self) + 0x161c);
         UnkCancelPtr_b0143* it = list;
         do {
-            if (u8* found = static_cast<u8*>(CAttack_GetPreset(*it, id)))
-                total += found[0x10];
+            if (auto* found = static_cast<CAttackPreset*>(CAttack_GetPreset(*it, id)))
+                total += found->bEnabled;
             ++it;
         } while (it != list + self->count);
     }
@@ -425,7 +426,7 @@ void fn_710110cc04(UnkEffectSelf_b0143* self, bool both) {
     self->field_0x179c = 0;
     UnkObject* effects = self->owner->effects;
     auto* component = reinterpret_cast<UnkEffectComponent_b0143*>(fn_7101152b90(reinterpret_cast<UnkWorld*>(effects),
-                                                                                *reinterpret_cast<u64*>(g_unk_7172a062e0 + 0x30)));
+                                                                                reinterpret_cast<const base::global::StringPoolEntry*>(g_unk_7172a062e0)->string.key));
     if (!component)
         return;
     if (!fn_710114e668(effects, component->field_0xb))
