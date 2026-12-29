@@ -7,7 +7,7 @@
 #include "base/math/Vector3.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/UnkGameManager.h"
-#include "game/UnkShakernautFacing_l6a6eac.h"
+#include "game/UnkShakernautAI_l6a6eac.h"
 #include "game/UnkTU2510.h"
 #include "game/UnkTU365.h"
 #include "types.h"
@@ -15,12 +15,6 @@
 using base::math::CVector2D;
 using base::math::CVector3D;
 using base::math::Vector3;
-using base::reflection::ReflectedObject;
-
-struct UnkShakernautAI_l6a6eac : ReflectedObject {
-    u8 pad_0x8[0x14810 - 0x8];
-    UnkShakernautFacing_l6a6eac facing;  // 0x14810
-};
 
 // A reference to a counted object, released when the count drops to zero.
 struct UnkProbeRef_l6b0800 {
@@ -111,6 +105,6 @@ bool fn_71006b0800(UnkShakernautAI_l6a6eac* ai, Vector3 point) {
     UnkProbeQuery_l6b0800 query(*pos);
     fn_710007b430(&from, pos);
     UnkProbeSegment_l6b0800 segment(
-        from, PointAlong_l6b0800(UnkProbePoint2D_l6b0800(*pos), CVector2D{ai->facing.x, ai->facing.y}, 4000.0f));
+        from, PointAlong_l6b0800(UnkProbePoint2D_l6b0800(*pos), ai->facing, 4000.0f));
     return fn_7100d5c518(tree, 0x20, reinterpret_cast<const UnkBox*>(&segment), &query, 2);
 }

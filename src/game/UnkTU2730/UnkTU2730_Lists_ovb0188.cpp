@@ -264,7 +264,7 @@ static inline __attribute__((always_inline)) u32 ReadCount(CBlackboard* blackboa
 }
 
 u32 fn_71011986e0(void* manager, const CFilePathStrId* path) {
-    CBlackboard* blackboard = reinterpret_cast<CBlackboard*>(reinterpret_cast<u8*>(g_unk_7101d47310) + 0xab0);
+    CBlackboard* blackboard = &g_unk_7101d47310->field_0xab0;
     return ReadCount(blackboard, static_cast<UnkCutsceneMgr_b0188*>(manager), path);
 }
 

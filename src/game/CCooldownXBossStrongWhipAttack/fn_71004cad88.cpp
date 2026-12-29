@@ -5,21 +5,29 @@
 #include "game/CAttack.h"
 #include "game/CCooldownXBossAttack.h"
 #include "game/CCooldownXBossStrongWhipAttack.h"
+#include "game/UnkRecord_4caf24.h"
 #include "game_s2/WeakHandle.h"
-#include "reflected/CAttack.h"
 #include "types.h"
 
 void fn_71004cad88(char* self, const char* other) {
-    auto* attack = reinterpret_cast<CAttack*>(self);
-    auto* source = reinterpret_cast<const CAttack*>(other);
-    auto* listener = reinterpret_cast<AnimationListener*>(self + 0x78);
-    auto* source_listener = reinterpret_cast<const AnimationListener*>(other + 0x78);
+    auto* attack = reinterpret_cast<UnkRecord_4caf24*>(self);
+    auto* source = reinterpret_cast<const UnkRecord_4caf24*>(other);
+    auto* listener = &attack->field_0x78;
+    auto* source_listener = &source->field_0x78;
     *reinterpret_cast<void***>(self) = &g_unk_7101a24060[2];
-    *attack = *source;
+    static_cast<CAttack&>(*attack) = *source;
     *reinterpret_cast<void***>(self) = &g_unk_7101a3e3a8[2];
-    *reinterpret_cast<u64*>(self + 0x28) = *reinterpret_cast<const u64*>(other + 0x28);
-    for (u32 off = 0x30; off <= 0x54; off += 4)
-        *reinterpret_cast<u32*>(self + off) = *reinterpret_cast<const u32*>(other + off);
+    attack->def = source->def;
+    attack->field_0x30.center.x = source->field_0x30.center.x;
+    attack->field_0x30.center.y = source->field_0x30.center.y;
+    attack->field_0x30.axis_x.x = source->field_0x30.axis_x.x;
+    attack->field_0x30.axis_x.y = source->field_0x30.axis_x.y;
+    attack->field_0x30.axis_y.x = source->field_0x30.axis_y.x;
+    attack->field_0x30.axis_y.y = source->field_0x30.axis_y.y;
+    attack->field_0x30.size.x = source->field_0x30.size.x;
+    attack->field_0x30.size.y = source->field_0x30.size.y;
+    attack->field_0x30.offset = source->field_0x30.offset;
+    attack->field_0x30.angle = source->field_0x30.angle;
     __builtin_memcpy(self + 0x58, other + 0x58, 9);
     *reinterpret_cast<void***>(self) = &g_unk_7101a3e9c0[2];
     __builtin_memcpy(self + 0x68, other + 0x68, 12);

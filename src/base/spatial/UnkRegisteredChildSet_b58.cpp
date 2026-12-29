@@ -18,6 +18,16 @@ void fn_7100196480(void* self);
 
 namespace {
 
+struct UnkChildOwnerA_b58 {
+    u8 pad_0x0[0x78];
+    void* field_0x78;
+};
+
+struct UnkChildOwnerB_b58 {
+    u8 pad_0x0[0x80];
+    void* field_0x80;
+};
+
 // As UnkProjectorRegistry (src/base/spatial/UnkDecalProjector.cpp).
 struct UnkRegistry_b58 {
     u8 pad_0x0[0x8];
@@ -45,9 +55,9 @@ inline void SetChild(void** slot, void* owner) {
 }  // namespace
 
 void fn_71001c3894(char* self, void* owner) {
-    SetChild<0x140, fn_7100195680>(reinterpret_cast<void**>(self + 0x78), owner);
+    SetChild<0x140, fn_7100195680>(&reinterpret_cast<UnkChildOwnerA_b58*>(self)->field_0x78, owner);
 }
 
 void fn_71001c3b14(char* self, void* owner) {
-    SetChild<0x138, fn_7100196480>(reinterpret_cast<void**>(self + 0x80), owner);
+    SetChild<0x138, fn_7100196480>(&reinterpret_cast<UnkChildOwnerB_b58*>(self)->field_0x80, owner);
 }

@@ -5,6 +5,7 @@
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/CAutsniperShootAttack.h"
+#include "game/UnkAutsniperAI_l3d5c7c.h"
 #include "game/UnkTU2523.h"
 #include "types.h"
 
@@ -33,13 +34,6 @@ struct UnkAutsniperShootAttack_l3d66f4 {
 };
 static_assert(__builtin_offsetof(UnkAutsniperShootAttack_l3d66f4, yaw) == 0xb0, "layout");
 
-// The CAutsniperAIComponent fields this function sets.
-struct UnkAutsniperAI_l3d66f4 {
-    u8 pad_0x0[0x179d];
-    u8 field_0x179d;
-    u8 pad_0x179e[0x27248 - 0x179e];
-    u8 field_0x27248;
-};
 
 static inline bool CallVf448_l3d66f4(ReflectedObject* ai, void* out) {
     using Fn = bool (*)(ReflectedObject*, u32, const base::math::CVector2D*, const base::math::CVector2D*, u32, u32,
@@ -60,11 +54,11 @@ void fn_71003d66f4(UnkAutsniperShootAttack_l3d66f4* self) {
                 return;
             self->state = 3;
             ReflectedObject* ai = self->owner->ai;
-            UnkAutsniperAI_l3d66f4* found = fn_710009d50c(ai->refl_GetDynamicClass(), fn_71003da2e0())
-                                                ? reinterpret_cast<UnkAutsniperAI_l3d66f4*>(ai)
+            UnkAutsniperAI_l3d5c7c* found = fn_710009d50c(ai->refl_GetDynamicClass(), fn_71003da2e0())
+                                                ? static_cast<UnkAutsniperAI_l3d5c7c*>(ai)
                                                 : nullptr;
-            found->field_0x27248 = 1;
-            reinterpret_cast<UnkAutsniperAI_l3d66f4*>(self->owner->ai)->field_0x179d = 1;
+            found->field_0x27248 = true;
+            static_cast<UnkAutsniperAI_l3d5c7c*>(self->owner->ai)->field_0x179d = true;
             return;
         }
         if (self->mode == 1 && !(self->state - 4 < 3)) {

@@ -9,6 +9,8 @@
 #include "base/global/timeline/CEvent.h"
 #include "game/UnkBufferStringPool.h"
 #include "game/UnkModel.h"
+#include "game/UnkModelData.h"
+#include "game/UnkModelUpdater_l171a08.h"
 #include "game/UnkTU218.h"
 #include "types.h"
 
@@ -25,11 +27,11 @@ static inline __attribute__((always_inline)) void ShowPart(char* self, char* ent
     UnkBufferString<0x40, g_inline_string_64_allocator_vtable> name;
     CSamusModelUpdaterComponent_RemapMeshNameToCurrentSuit(
         self, reinterpret_cast<char*>(&reinterpret_cast<UnkModelPartEntry_b50*>(entry)->field_0x10), name.Str());
-    if (UnkModel* model = *reinterpret_cast<UnkModel**>(self + 0x50)) {
+    if (UnkModel* model = reinterpret_cast<UnkModelUpdater_l171a08*>(self)->model) {
         u64 hash;
         CRntString copy(*name.Str());
         fn_7100066630(&hash, &copy);
-        fn_7100199420(*reinterpret_cast<void**>(reinterpret_cast<char*>(model->field_0x138) + 0x78), &hash, value);
+        fn_7100199420(model->field_0x138->field_0x78, &hash, value);
     }
 }
 

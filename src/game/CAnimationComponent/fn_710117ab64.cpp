@@ -6,10 +6,11 @@
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkGuiRoot.h"
 #include "game/UnkTU1134.h"
+#include "game/UnkNodeTrack_l2d2cac.h"
 #include "types.h"
 
 static inline UnkGuiKeyList* KeyList(UnkTrackEntry* entry) {
-    return reinterpret_cast<UnkGuiKeyList*>(reinterpret_cast<char*>(entry->field_0x70) + 0xb0);
+    return &reinterpret_cast<UnkNodeTrack_l2d2cac*>(entry->field_0x70)->timer;
 }
 
 void fn_710117ab64(UnkAnimationComponent* self, bool add, base::global::CStrId* id) {

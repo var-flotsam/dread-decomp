@@ -7,6 +7,7 @@
 #include "base/math/CVector.h"
 #include "game/CAttack.h"
 #include "game/UnkActor.h"
+#include "game/UnkBTAIComponent_l369db8.h"
 #include "game/UnkTU2702.h"
 #include "game/UnkTU394.h"
 #include "game_s2/WeakHandle.h"
@@ -53,13 +54,6 @@ struct UnkAttackQuery_l369db8 {
     }
 };
 
-struct UnkAttackSettings_l369db8 {
-    u8 pad_0x0[0x140];
-    bool use_distance;  // 0x140
-    u8 pad_0x141[0x3bb];
-    bool enabled;  // 0x4fc
-};
-
 struct UnkMoveMode_l369db8 {
     u8 pad_0x0[0xec];
     s32 mode;  // 0xec
@@ -69,16 +63,6 @@ struct UnkActorAI_l369db8 {
     u8 pad_0x0[0x1610];
     UnkMoveMode_l369db8* movement;  // 0x1610
 };
-
-struct UnkBTAIComponent_l369db8 {
-    u8 pad_0x0[0x30];
-    UnkActor* actor;  // 0x30
-    u8 pad_0x38[0x1130];
-    u8 params[8];  // 0x1168, the attack parameters
-    u8 pad_0x1170[0x13548];
-    UnkAttackSettings_l369db8* settings;  // 0x146b8
-};
-static_assert(__builtin_offsetof(UnkBTAIComponent_l369db8, settings) == 0x146b8, "settings");
 
 struct UnkAICall_b0143;
 struct UnkAIResult_b0143;

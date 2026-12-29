@@ -16,6 +16,7 @@
 #include "base/UnkNamedRegistry.h"
 #include "base/UnkPathId_lfa6ad0.h"
 #include "base/UnkSList.h"
+#include "base/UnkTunableLine.h"
 #include "base/UnkVtableList.h"
 #include "base/WideString.h"
 #include "base/file/CPackManagerDevice.h"
@@ -341,34 +342,13 @@ struct UnkDialogText : UnkGuiText {
     }
 };
 
-// A string with 0x100 bytes of inline storage (0x148 bytes), as in src/base/UnkLuaDoString_b50.cpp.
-struct UnkInlineString_dfb1b0 {
-    u8 str[0x30];
-    char* storage_vtable;  // +0x30
-    u8 buffer[0x100];
-    u64 field_0x138;
-    u32 field_0x140;
-
-    CRntString* Str() { return reinterpret_cast<CRntString*>(str); }
-    UnkInlineString_dfb1b0() {
-        CRntString_InitWithAllocator(Str(), reinterpret_cast<base::IAllocator*>(&storage_vtable));
-        storage_vtable = reinterpret_cast<char*>(g_inline_string_256_allocator_vtable + 2);
-        field_0x138 = 0;
-        field_0x140 = 0;
-    }
-    ~UnkInlineString_dfb1b0() {
-        CRntString_Clear(Str());
-        CRntString_Destroy(Str());
-    }
-};
-
 CRntString fn_7100dfb1b0(UnkGameManager* manager, const base::UnkNamedEntry* key) {
     const CRntString* name = reinterpret_cast<const CRntString*>(key);
     s32 number;
     u32 length = name->length;
     if (length >= 7) {
         const char* text = name->data + 7;
-        UnkInlineString_dfb1b0 digits;
+        UnkTunableLine digits;
         CRntString_AssignPrefix(digits.Str(), text, length - 7);
         number = atoi(digits.Str()->data) + 1;
     } else {

@@ -6,6 +6,7 @@
 #include "base/global/CRntVector.h"
 #include "game/UnkTU852.h"
 #include "game/UnkTU958.h"
+#include "game/UnkUnit958.h"
 #include "types.h"
 
 struct UnkUnit958Dtor_A4_b70;
@@ -22,12 +23,13 @@ struct UnkUnit958Elem_A4_b70 {
 static_assert(sizeof(UnkUnit958Elem_A4_b70) == 0x30, "UnkUnit958Elem_A4_b70 layout");
 
 struct UnkUnit958Nodes_A4_b70 {
-    static void Release(char* self) { fn_710059c7b8(self + 0x30); }
+    static void Release(char* self) { fn_710059c7b8(reinterpret_cast<char*>(reinterpret_cast<UnkUnit958*>(self)->field_0x30)); }
 };
 
 struct UnkUnit958Elems_A4_b70 {
     static void Release(char* self) {
-        reinterpret_cast<base::global::CRntVector<UnkUnit958Elem_A4_b70>*>(self + 8)->Free();
+        reinterpret_cast<base::global::CRntVector<UnkUnit958Elem_A4_b70>*>(&reinterpret_cast<UnkUnit958*>(self)->entries)
+            ->Free();
     }
 };
 

@@ -21,6 +21,7 @@
 #include "game/UnkCallback_kr.h"
 #include "game/UnkTU0.h"
 #include "game/UnkTU2730.h"
+#include "game/UnkKraidAI_l5f7058.h"
 #include "game/UnkTU341.h"
 #include "game/UnkTU437.h"
 #include "game/UnkTimelineComponent.h"
@@ -161,8 +162,6 @@ bool fn_71005ff92c() {
 
 // fn_71005fbdb0
 
-typedef u64 u64_a4_kr __attribute__((aligned(4)));
-
 struct UnkSelf;
 void fn_71005f662c(void* entry, u64 source);
 void fn_71005f2614(void* entry, u64 source);
@@ -176,11 +175,12 @@ void fn_71005f5c2c(void* entry, u64 source);
 static inline void Register_kr(char* self, u32 offset, void (*init)(void*, u64),
                                u32 from) {
     char* entry = self + offset;
-    char* list = self + 0x161c;
-    u32 index = *reinterpret_cast<u32*>(self + 0x1618);
-    *reinterpret_cast<u64_a4_kr*>(list + ((u64)index << 3)) = reinterpret_cast<u64>(entry);
-    *reinterpret_cast<u32*>(self + 0x1618) = index + 1;
-    init(entry, *reinterpret_cast<u64*>(self + 0x14a30) + from);
+    UnkKraidAI_l5f7058* ai = reinterpret_cast<UnkKraidAI_l5f7058*>(self);
+    char** items = ai->field_0x1618.begin();
+    u32 index = ai->field_0x1618.count;
+    items[index] = entry;
+    ai->field_0x1618.count = index + 1;
+    init(entry, reinterpret_cast<u64>(ai->field_0x14a30) + from);
 }
 
 // `arg` (x1) reaches the base step untouched in the original (tools/forwarded_args.py).
@@ -191,7 +191,7 @@ u32 CKraidAIComponent_InitAndRegisterAttacks(char* self, void* arg) {
     base::reflection::ReflectedObject* component = nullptr;
     if (object && fn_710009d50c(object->refl_GetDynamicClass(), fn_71005f9734()))
         component = object;
-    *reinterpret_cast<base::reflection::ReflectedObject**>(self + 0x14a30) = component;
+    reinterpret_cast<UnkKraidAI_l5f7058*>(self)->field_0x14a30 = component;
     Register_kr(self, 0x14a38, fn_71005f662c, 0x630);
     Register_kr(self, 0x14aa0, fn_71005f2614, 0x770);
     Register_kr(self, 0x14ad8, fn_71005f4208, 0x860);

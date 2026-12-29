@@ -7,38 +7,13 @@
 #include "game/CCentralUnitAIComponent.h"
 #include "game/CLockRoomLogicAction.h"
 #include "game/CTriggerLogicAction.h"
+#include "game/UnkLockRoomLogicAction.h"
 #include "game/UnkTU341.h"
 #include "types.h"
 
 using base::global::CStrId;
 
 struct UnkChangeSetupLogicActionDef;
-
-struct UnkLockRoomCallable {
-    u64 storage;
-    const void* ops;
-};
-
-struct UnkLockRoomCallbackList {
-    char* vtable;
-    base::global::CRntVector<UnkLockRoomCallable> callables;
-    u32 field_0x30;
-    void* owner;
-};
-
-struct UnkLockRoomLogicAction {
-    char* vtable;
-    u8 unk_0x8[0x8];
-    UnkLockRoomCallbackList callbacks;  // 0x10
-    CStrId id;                          // 0x50
-    base::global::CRntVector<void*> field_0x58;
-    base::global::CRntVector<void*> field_0x80;
-    base::global::CRntVector<void*> field_0xa8;
-    bool field_0xd0;
-    u8 pad_0xd1[7];
-    bool field_0xd8;
-};
-static_assert(__builtin_offsetof(UnkLockRoomLogicAction, field_0xd8) == 0xd8, "layout");
 
 void fn_7100da2fb0(UnkLockRoomLogicAction* self) {
     fn_7100a55aa4(reinterpret_cast<UnkChangeSetupLogicActionDef*>(self));

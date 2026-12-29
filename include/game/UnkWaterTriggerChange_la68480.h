@@ -16,7 +16,8 @@ struct UnkWaterTriggerChange_la68480 {
     u8 pad_0x50[0x8];
     UnkStruct_710024fa0c* firstComponent;   // 0x58
     UnkStruct_710024fa0c* secondComponent;  // 0x60
-    u8 pad_0x68[0x40];
+    u8 pad_0x68[0x38];
+    UnkWaterTriggerChange_la68480* field_0xa0;
     UnkResolvedLink<void> first;    // 0xa8
     UnkResolvedLink<void> second;   // 0xe8
     UnkResolvedLink<void> chained;  // 0x128
@@ -34,5 +35,6 @@ struct UnkWaterTriggerChange_la68480 {
         return left >= duration ? duration : left;
     }
 };
+static_assert(__builtin_offsetof(UnkWaterTriggerChange_la68480, field_0xa0) == 0xa0, "layout");
 static_assert(__builtin_offsetof(UnkWaterTriggerChange_la68480, duration) == 0x168, "layout");
 static_assert(__builtin_offsetof(UnkWaterTriggerChange_la68480, startLevel) == 0x178, "layout");

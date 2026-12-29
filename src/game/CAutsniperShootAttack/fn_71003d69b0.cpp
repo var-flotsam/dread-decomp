@@ -5,20 +5,12 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
+#include "game/UnkAutsniperAI_l3d5c7c.h"
 #include "types.h"
 
-using base::reflection::CClass;
-
-struct UnkAIComponent_3d69b0 {
-    virtual const CClass* vf_0x0();
-};
-struct UnkAutsniperAI : UnkAIComponent_3d69b0 {
-    u8 unk_0x8[0x1795];
-    u8 field_0x179d;
-};
 struct UnkEntity_3d69b0 {
     u8 unk_0x0[0x240];
-    UnkAutsniperAI* component;
+    UnkAutsniperAI_l3d5c7c* component;
 };
 struct UnkLimits_3d69b0 {
     u8 unk_0x0[0xfc];
@@ -50,13 +42,12 @@ void CAutsniperShootAttack_TickBeforeShootTimerToState5(UnkSelf_3d69b0* self, f3
     if (self->state == 5)
         return;
     self->state = 5;
-    UnkAIComponent_3d69b0* component = self->entity->component;
-    UnkAutsniperAI* found = fn_710009d50c(component->vf_0x0(), fn_71003da2e0())
-                                ? static_cast<UnkAutsniperAI*>(component)
-                                : nullptr;
-    // Read through the possibly null result of the cast, as the original does.
-    *reinterpret_cast<volatile u8*>(reinterpret_cast<u8*>(found) + 0x27248) = 1;
-    self->entity->component->field_0x179d = 0;
+    UnkAutsniperAI_l3d5c7c* component = self->entity->component;
+    UnkAutsniperAI_l3d5c7c* found =
+        fn_710009d50c(component->refl_GetDynamicClass(), fn_71003da2e0()) ? component : nullptr;
+    // Written through the possibly null result of the cast, as the original does.
+    found->field_0x27248 = true;
+    self->entity->component->field_0x179d = false;
     self->field_0x9c = 0;
     fn_71003d7158(self);
     fn_71003d7250(self);

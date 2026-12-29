@@ -5,6 +5,7 @@
 #include "base/global/CRntVector.h"
 #include "game/CAbilityGhostAura.h"
 #include "base/UnkCountedArray.h"
+#include "game/UnkRushLevelTime.h"
 #include "game/UnkSurvivalConfiguration_b42a3.h"
 #include "game/UnkTU2544.h"
 #include "game/UnkTU2545.h"
@@ -128,12 +129,6 @@ struct UnkRushMachine_ldb7b6c {
 };
 static_assert(sizeof(UnkRushMachine_ldb7b6c) == 0xb0, "layout");
 
-struct UnkRushRow_ldb7b6c {
-    f32 first;
-    f32 second;
-    f32 third;
-};
-
 struct UnkRushLink_ldb7b6c {
     void** vtable;
     u64 field_0x8;
@@ -163,7 +158,7 @@ struct UnkRushSurvival_ldb7b6c {
     s32 level;  // 0x100
     void* ref_0x108;
     u8 levels[13][0xa8];  // 0x110
-    UnkRushRow_ldb7b6c rows[13];  // 0x998
+    UnkRushLevelTime rows[13];  // 0x998
     f64 field_0xa38;
     s32 field_0xa40;
     u16 field_0xa44;
@@ -254,9 +249,9 @@ void fn_7100db7b6c(UnkRushSurvival_ldb7b6c* self) {
     for (int i = 0; i < 13; ++i)
         fn_7100db8700(reinterpret_cast<UnkRushLevel_db8700*>(self->levels[i]));
     for (int i = 0; i < 13; ++i) {
-        self->rows[i].first = -1.0f;
-        self->rows[i].second = -1.0f;
-        self->rows[i].third = -1.0f;
+        self->rows[i].time = -1.0f;
+        self->rows[i].field_0x4 = -1.0f;
+        self->rows[i].field_0x8 = -1.0f;
     }
 
     self->field_0xa38 = 0;

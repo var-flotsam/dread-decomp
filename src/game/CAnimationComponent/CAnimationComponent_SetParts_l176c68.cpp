@@ -3,17 +3,13 @@
 // low two bits of `*mode` (fn_7100714eb4, on the track's +0x38).
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkMotionRule.h"
+#include "game/UnkNodeTrack_l2d2cac.h"
 #include "game/UnkTU1141.h"
 #include "types.h"
 
-struct UnkAnimTrack_l176c68 {
-    u8 pad_0x0[0x38];
-    u8 part[0x8];  // 0x38
-};
-
 struct UnkAnimTrackHolder_l176c68 {
     u8 pad_0x0[0x70];
-    UnkAnimTrack_l176c68* track;  // 0x70
+    UnkNodeTrack_l2d2cac* track;  // 0x70
 };
 
 struct UnkAnimArray_l176c68 {
@@ -58,7 +54,7 @@ void fn_7101176c68(UnkAnimationComponent_l176c68* self, void* unused, const u32*
     if (array && array->count != 0) {
         UnkAnimTrackHolder_l176c68** it = array->data;
         do {
-            fn_7100714eb4((*it)->track->part, &flags.bits);
+            fn_7100714eb4((*it)->track->weights, &flags.bits);
             ++it;
             array = self->array;
         } while (it != array->data + array->count);

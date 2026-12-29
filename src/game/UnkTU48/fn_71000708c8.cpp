@@ -1,15 +1,8 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/input/UnkHidVibration.h"
+#include "base/input/UnkRumbleModulations.h"
 #include "base/math/UnkZeroVector3.h"
 #include "types.h"
-
-
-struct UnkRumbleModulation_ovb0186 {
-    f32 amplitude_low;
-    f32 frequency_low;
-    f32 amplitude_high;
-    f32 frequency_high;
-};
 
 struct UnkRumbleLoad_ovb0186 : nn::hid::VibrationPlayer {
     u8 pad_0xf0[0x70];
@@ -59,8 +52,8 @@ struct UnkVibrationDesc_ovb0186 {
     bool field_0xa2;
 };
 
-static inline UnkRumbleModulation_ovb0186* Modulations(UnkRumbleLoad_ovb0186* self) {
-    return reinterpret_cast<UnkRumbleModulation_ovb0186*>(reinterpret_cast<u8*>(self) + 0xd0);
+static inline UnkRumbleModulation* Modulations(UnkRumbleLoad_ovb0186* self) {
+    return reinterpret_cast<UnkRumbleModulations*>(self)->modulation;
 }
 
 // NON_MATCHING(minor): the same instructions in another order or with other registers.
@@ -86,7 +79,7 @@ void fn_71000708c8(UnkRumbleLoad_ovb0186* self, const UnkVibrationDesc_ovb0186* 
     self->field_0x1a4 = true;
     u32 one = 1;
     __builtin_memcpy(self->field_0x1a5, &one, 4);
-    UnkRumbleModulation_ovb0186* m = Modulations(self);
+    UnkRumbleModulation* m = Modulations(self);
     m[0].amplitude_high = 1.0f;
     m[0].amplitude_low = 1.0f;
     m[0].frequency_low = 1.0f;

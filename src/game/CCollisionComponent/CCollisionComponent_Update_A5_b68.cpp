@@ -5,6 +5,7 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CCollisionComponent.h"
 #include "game/CComponent.h"
+#include "game/UnkCollisionComponent_ovb0107.h"
 #include "game/UnkCollisionRecord.h"
 
 struct UnkParent;
@@ -26,8 +27,8 @@ static inline u32 ObjectTest_A5_b68(UnkCollisionObject* o) {
 void fn_7100861af8(UnkCollisionContainer* self) {
     fn_71010c424c(reinterpret_cast<UnkParent*>(self));
     CCollisionComponent_SyncAnimationColliderTracks(self);
-    u8* bytes = reinterpret_cast<u8*>(self);
-    if (!bytes[0xc9] || !bytes[0xc8])
+    auto* component = reinterpret_cast<UnkCollisionComponent_ovb0107*>(self);
+    if (!component->active || !component->registered)
         return;
     for (u32 i = 0; i < self->records.count; ++i) {
         UnkCollisionRecord* record = &fn_71007253b8(&self->records, i);

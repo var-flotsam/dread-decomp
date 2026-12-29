@@ -86,7 +86,7 @@ int DeleteSection(lua_State* L) {
         if (__builtin_strcmp(which, "savedata") == 0)
             slots = reinterpret_cast<UnkKeyedSlots_b48a3*>(g_unk_7101d47310->field_0xbf8);
         else if (__builtin_strcmp(which, "checkpoint") == 0)
-            slots = reinterpret_cast<UnkKeyedSlots_b48a3*>(reinterpret_cast<u8*>(g_unk_7101d47310) + 0xab0);
+            slots = reinterpret_cast<UnkKeyedSlots_b48a3*>(&g_unk_7101d47310->field_0xab0);
         else if (__builtin_strcmp(which, "current") == 0)
             slots = reinterpret_cast<UnkKeyedSlots_b48a3*>(&g_unk_7101d47310->field_0x968);
         else

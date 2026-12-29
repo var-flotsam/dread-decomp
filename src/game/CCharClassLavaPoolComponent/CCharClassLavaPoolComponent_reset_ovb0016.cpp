@@ -3,6 +3,7 @@
 // CCharClassLavaPoolComponent_Init_b50.cpp) to +0xbc4, and resets the damage request at +0xac0
 // (fn_71008c1538) with 0.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "game/UnkCharClassDamageTrigger_b0119.h"
 #include "game/UnkLavaPoolComponent_71008fbb64.h"
 #include "game/UnkTU1370.h"
 #include "types.h"
@@ -19,5 +20,5 @@ void CLavaPoolComponent_ResetDamage(char* self) {
     pool->field_0xbc4[2] = pool->field_0xc90[2];
     pool->field_0xbc4[3] = pool->field_0xc90[3];
     pool->field_0xbc4[4] = pool->field_0xc90[4];
-    fn_71008c1538(reinterpret_cast<UnkRequest*>(self + 0xac0), 0.0f);
+    fn_71008c1538(reinterpret_cast<UnkRequest*>(&reinterpret_cast<UnkCharClassDamageTrigger_b0119*>(self)->request), 0.0f);
 }

@@ -42,6 +42,6 @@ void fn_71008926ec(UnkShootActivatorComponent* self, bool flag) {
     } else {
         u64 arg = reinterpret_cast<u64>(self);
         base::refl_DeferredInvoke<UnkClone_fn_710082d0ac, u64>(
-            reinterpret_cast<UnkShootListeners*>(g_unk_717272c9c0 + 0x80), &arg);
+            &reinterpret_cast<UnkShootListeners*>(g_unk_717272c9c0)[1], &arg);
     }
 }

@@ -10,17 +10,13 @@
 #include "types.h"
 
 #include "game/UnkGameManager.h"
+#include "game/UnkGameManagerMembers.h"
 
 struct UnkUnit2728Target;
 
 struct UnkHandleTarget_7101192944 {
     void* obj;
     u64 id;
-};
-
-struct UnkNotified_7101192944 {
-    u8 pad_0x0[0x10];
-    void* field_0x10;
 };
 
 
@@ -67,9 +63,9 @@ f32 fn_7101192944(UnkTimerF_7101192944* self, f32 dt) {
             fn_7100fd7af8(music, self->fade, 0.2f);
             self->fade = -1.0f;
         }
-        UnkNotified_7101192944* n = *reinterpret_cast<UnkNotified_7101192944**>(reinterpret_cast<char*>(g_unk_7101d47310) + 0x2278);
-        if (n && n->field_0x10)
-            fn_7100b8538c(static_cast<UnkUnit2728Target*>(n->field_0x10));
+        UnkCompositionRef_l187644* n = reinterpret_cast<UnkGameManagerMembers*>(g_unk_7101d47310)->subtitles;
+        if (n && n->target)
+            fn_7100b8538c(reinterpret_cast<UnkUnit2728Target*>(n->target));
         self->field_0x28 = 0;
         FireCallbackOnce(&self->callback);
     }

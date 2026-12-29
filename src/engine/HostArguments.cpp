@@ -15,6 +15,7 @@
 #include "engine/UnkStartupCallback.h"
 #include "engine/UnkStartupFlags.h"
 #include "game/CInventoryComponent.h"
+#include "game/UnkGameManagerMembers.h"
 #include "game/UnkTU0.h"
 #include "game/UnkTU2550.h"
 #include "game/UnkTU2553.h"
@@ -386,7 +387,7 @@ void fn_7100000d40() {
     if (fn_710119a320(g_unk_7101d47330)) {
         dt = fn_710119a3d0(g_unk_7101d47330);
     } else {
-        AdvanceFrameTimer(FrameTimer(), *reinterpret_cast<f32*>(reinterpret_cast<char*>(g_unk_7101d47310) + 0x6a4));
+        AdvanceFrameTimer(FrameTimer(), reinterpret_cast<const UnkGameManagerMembers*>(g_unk_7101d47310)->time_scale);
         dt = FrameTimer()->frame_time;
     }
     bool paused = fn_710119a320(g_unk_7101d47330);

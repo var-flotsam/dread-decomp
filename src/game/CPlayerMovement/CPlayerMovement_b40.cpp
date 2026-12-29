@@ -7,6 +7,7 @@
 #include "base/reflection/ReflectedAttributes.h"
 #include "base/reflection/UnkReflTypedPtr.h"
 #include "base/reflection/UnkReflValue.h"
+#include "game/UnkMovementTarget.h"
 #include "types.h"
 
 using base::reflection::UnkReflValue;
@@ -45,7 +46,7 @@ UnkReflValue fn_71010dcf24(void*, char* obj, UnkReflValue* const* args) {
 // and the pair to fn_710006c598 on the member at +0x708 of the object at 8; returns the int 0.
 UnkReflValue fn_71010dcfd0(void*, char* obj, UnkReflValue* const* args) {
     UnkReflValue* arg = args[0];
-    char* target = static_cast<char*>(reinterpret_cast<base::reflection::UnkReflTypedPtr*>(obj)->ptr);
+    auto* target = static_cast<UnkMovementTarget*>(reinterpret_cast<base::reflection::UnkReflTypedPtr*>(obj)->ptr);
     void* stream;
     if (!arg->type)
         stream = nullptr;
@@ -58,7 +59,7 @@ UnkReflValue fn_71010dcfd0(void*, char* obj, UnkReflValue* const* args) {
         UnkVec2_b40a3 v = {};
         CRntFile_ReadFormat(stream, "sff", name, &v.x, &v.y);
         base::global::CStrId id(name, true);
-        fn_710006c598(target + 0x708, &id, &v);
+        fn_710006c598(target->member, &id, &v);
     }
     s32 zero = 0;
     const base::reflection::CType* type = base::reflection::ValueType<s32>();

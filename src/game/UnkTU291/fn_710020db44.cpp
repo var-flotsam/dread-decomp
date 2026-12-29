@@ -3,6 +3,7 @@
 // (at +0x358 and +0x70).
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "engine/scene/UnkToggle.h"
+#include "engine/scene/UnkToggleTarget_710020db44.h"
 #include "types.h"
 
 // As fn_71001f3224 does: a change of 0xf9 is reported to the listener with both effective flags.
@@ -15,13 +16,6 @@ static inline void SetEnabled(UnkToggle* self, bool on) {
         }
     }
 }
-
-struct UnkToggleTarget_710020db44 {
-    u8 pad_0x0[0x70];
-    u8 field_0x70;
-    u8 pad_0x71[0x2e7];
-    u8 field_0x358;
-};
 
 // NON_MATCHING(functional): Control flow differ from the original; behaves the same on every input tools/equiv_test.py --any-kind tried, with full coverage. Owes a match.
 void fn_710020db44(char* item, bool on) {

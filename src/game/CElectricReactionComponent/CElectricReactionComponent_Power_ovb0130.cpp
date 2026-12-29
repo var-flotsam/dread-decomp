@@ -2,6 +2,7 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CBossAIComponent.h"
 #include "game/CElectricReactionComponent.h"
+#include "game/UnkDoorLife_l8d1604.h"
 #include "game/UnkTU367.h"
 #include "types.h"
 
@@ -42,7 +43,7 @@ struct UnkElectricReaction_ovb0130 {
     void* actor;  // 0x30
 };
 
-static inline void SwitchLink_ovb0130(u8* link, bool on) {
+static inline void SwitchLink_ovb0130(UnkEntityLink_l8d1604* link, bool on) {
     UnkElectricLinkRef_ovb0130* ref = reinterpret_cast<UnkElectricLinkRef_ovb0130*>(
         *fn_71003b0c4c(reinterpret_cast<UnkZiplineLink_b49*>(link)));
     if (!ref || !ref->target)
@@ -57,8 +58,8 @@ static inline void SwitchLink_ovb0130(u8* link, bool on) {
 // and the door itself, the smart object user, and three faders (fully up, or down to zero).
 void fn_71007cfb64(UnkElectricReaction_ovb0130* self, bool on) {
     if (UnkDoorLock* door = fn_71002af860(static_cast<UnkWeakTarget*>(self->actor))) {
-        SwitchLink_ovb0130(reinterpret_cast<u8*>(door) + 0x3c8, on);
-        SwitchLink_ovb0130(reinterpret_cast<u8*>(door) + 0x388, on);
+        SwitchLink_ovb0130(&reinterpret_cast<UnkDoorLife_l8d1604*>(door)->links[1], on);
+        SwitchLink_ovb0130(&reinterpret_cast<UnkDoorLife_l8d1604*>(door)->links[0], on);
         fn_71008d5e74(door, on);
     }
     if (UnkSmartObjectUserA* user = fn_71007cfd8c(static_cast<UnkSmartObjectActor*>(self->actor)))

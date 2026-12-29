@@ -9,6 +9,7 @@
 #include "types.h"
 #include "game/UnkBehaviorTree.h"
 #include "game/UnkComponent.h"
+#include "game/UnkYamplotXAI_l6efc80.h"
 #include "reflected/CCharClassYamplotXAIComponent.h"
 
 using base::reflection::CClass;
@@ -26,7 +27,7 @@ void fn_71006ed63c(void* entry, u64 source);
 void fn_71006f3258();
 
 static inline void Register(char* self, char* entry) {
-    auto* list = reinterpret_cast<base::reflection::UnkCastRegisterList*>(self + 0x1618);
+    auto* list = &reinterpret_cast<UnkYamplotXAI_l6efc80*>(self)->field_0x1618;
     base::reflection::UnkCastRegisterList::Entry* items = list->items;
     u32 index = list->count;
     items[index].p = entry;
@@ -40,13 +41,14 @@ u32 fn_71006ef458(char* self, void* arg) {
     UnkYamplotObject* component = nullptr;
     if (object && fn_710009d50c(object->vf_0x0(), fn_71006ee6b0()))
         component = object;
-    CCharClassYamplotXAIComponent** slot = reinterpret_cast<CCharClassYamplotXAIComponent**>(self + 0x14728);
+    auto* ai = reinterpret_cast<UnkYamplotXAI_l6efc80*>(self);
+    CCharClassYamplotXAIComponent** slot = &ai->field_0x14728;
     *slot = reinterpret_cast<CCharClassYamplotXAIComponent*>(component);
-    Register(self, self + 0x146c8);
-    fn_71006eca24(self + 0x146c8, reinterpret_cast<u64>(&(*slot)->oYamplotXBiteAttackDef));
-    Register(self, self + 0x146f8);
-    fn_71006ed63c(self + 0x146f8, reinterpret_cast<u64>(&(*slot)->oYamplotXStepAttackDef));
-    *reinterpret_cast<char**>(self + 0x15a0) = self;
-    *reinterpret_cast<void (**)()>(self + 0x15a8) = fn_71006f3258;
+    Register(self, reinterpret_cast<char*>(&ai->bite));
+    fn_71006eca24(&ai->bite, reinterpret_cast<u64>(&(*slot)->oYamplotXBiteAttackDef));
+    Register(self, reinterpret_cast<char*>(&ai->step));
+    fn_71006ed63c(&ai->step, reinterpret_cast<u64>(&(*slot)->oYamplotXStepAttackDef));
+    ai->field_0x15a0 = self;
+    ai->field_0x15a8 = fn_71006f3258;
     return result & 1;
 }

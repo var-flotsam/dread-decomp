@@ -6,17 +6,13 @@
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/UnkActor.h"
+#include "game/UnkCommanderAI_l42c1f0.h"
 #include "game/UnkTU2702.h"
 #include "types.h"
 
 using base::reflection::CClass;
 
 struct UnkChozoWarriorAI_b66a2;
-
-struct UnkScratchComponent_ov110 {
-    void** vtable;
-    const CClass* vf_0x0() { return reinterpret_cast<const CClass* (*)(UnkScratchComponent_ov110*)>(vtable[0])(this); }
-};
 
 struct UnkScratchTunables_ov110 {
     u8 pad_0x0[0xf4];
@@ -32,17 +28,13 @@ struct UnkScratchAttack_ov110 {
 
 using base::math::CVector3D;
 
-static inline u8 Flag_ov110(UnkScratchComponent_ov110* ai) {
-    return reinterpret_cast<u8*>(ai)[0x15ed0];
-}
-
 // The point to scratch at: the actor's position with x moved to whichever of the commander's two
 // bounds (fn_71010fc31c, fn_71010fc284) is nearer to its target.
 bool fn_71004280e0(UnkScratchAttack_ov110* self, CVector3D* out) {
-    UnkScratchComponent_ov110* ai = static_cast<UnkScratchComponent_ov110*>(self->actor->field_0x240);
+    UnkCommanderAI_l42c1f0* ai = static_cast<UnkCommanderAI_l42c1f0*>(self->actor->field_0x240);
     if (!ai || !fn_710009d50c(ai->vf_0x0(), fn_710044e708()))
         return false;
-    if (Flag_ov110(ai))
+    if (ai->field_0x15ed0)
         return false;
     if (!(self->tunables->field_0xf4 > 0.0f))
         return false;

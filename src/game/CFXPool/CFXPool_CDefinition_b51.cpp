@@ -3,6 +3,7 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
+#include "reflected/base/res/CRes.h"
 #include "types.h"
 
 struct UnkHolder_710104de9c {
@@ -17,8 +18,8 @@ struct UnkOwner_710104de9c {
 
 char* fn_710104de9c(UnkOwner_710104de9c* self) {
     base::reflection::ReflectedObject* res = (*self->holder)->res;
-    base::reflection::ReflectedObject* r = nullptr;
+    base::res::CRes* r = nullptr;
     if (res && fn_710009d50c(res->refl_GetDynamicClass(), fn_71000e8a5c()))
-        r = res;
-    return reinterpret_cast<char*>(r) + 0x10;
+        r = reinterpret_cast<base::res::CRes*>(res);
+    return reinterpret_cast<char*>(&r->asset_id.path);
 }

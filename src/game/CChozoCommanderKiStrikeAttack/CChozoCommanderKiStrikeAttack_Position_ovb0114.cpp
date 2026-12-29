@@ -5,16 +5,12 @@
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/UnkActor.h"
+#include "game/UnkCommanderAI_l42c1f0.h"
 #include "game/UnkTU2702.h"
 #include "game/UnkXformNode.h"
 #include "types.h"
 
 using base::reflection::ReflectedObject;
-
-struct UnkKiStrikeAI3_ovb0114 {
-    u8 pad_0x0[0x15ed0];
-    bool field_0x15ed0;
-};
 
 struct UnkKiStrikeDef_ovb0114 {
     u8 pad_0x0[0xf4];
@@ -48,7 +44,7 @@ bool CChozoCommanderKiStrikeAttack_ComputeHyperDashPosition(UnkKiStrike3_ovb0114
     ReflectedObject* obj = static_cast<ReflectedObject*>(self->owner->field_0x240);
     if (!obj || !fn_710009d50c(obj->refl_GetDynamicClass(), fn_710044e708()))
         return false;
-    if (reinterpret_cast<UnkKiStrikeAI3_ovb0114*>(obj)->field_0x15ed0)
+    if (reinterpret_cast<UnkCommanderAI_l42c1f0*>(obj)->field_0x15ed0)
         return false;
     if (!(self->def->minDistance > 0.0f))
         return false;

@@ -3,6 +3,7 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkHashMap.h"
 #include "base/file/CFileCacheDevice.h"
+#include "base/file/UnkFileCacheNode.h"
 #include "base/global/ChainedHashSet.h"
 #include "types.h"
 
@@ -11,20 +12,14 @@ struct UnkCacheValue_l085d8c {
     virtual void Delete();
 };
 
-struct UnkCacheNode_l085d8c {
-    u8 pad_0x0[8];
-    UnkCacheValue_l085d8c* value;
-    UnkCacheNode_l085d8c* next;
-};
-
-using UnkCacheSet_l085d8c = base::global::ChainedHashSet<UnkCacheNode_l085d8c>;
+using UnkCacheSet_l085d8c = base::global::ChainedHashSet<UnkFileCacheNode>;
 
 struct UnkCacheCursor_l085d8c {
-    UnkCacheNode_l085d8c* node;
+    UnkFileCacheNode* node;
     UnkCacheSet_l085d8c* set;
     u32 bucket;
     u32 version;
-    UnkCacheCursor_l085d8c(UnkCacheNode_l085d8c* n, UnkCacheSet_l085d8c* s, u32 b)
+    UnkCacheCursor_l085d8c(UnkFileCacheNode* n, UnkCacheSet_l085d8c* s, u32 b)
         : node(n), set(s), bucket(b), version(s ? s->version : 0) {}
     bool Valid() const { return set && set->version == version; }
     // Moves to the next node; a set changed since the walk began ends it.
@@ -57,7 +52,7 @@ void fn_7100085d8c(void* member) {
     UnkCacheCursor_l085d8c cur(set->first_node, set, set->first_bucket);
     for (; cur.node; cur.Next()) {
         if (cur.node->value) {
-            cur.node->value->Delete();
+            static_cast<UnkCacheValue_l085d8c*>(cur.node->value)->Delete();
             cur.node->value = nullptr;
         }
     }

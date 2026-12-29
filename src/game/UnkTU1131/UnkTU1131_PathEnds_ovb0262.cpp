@@ -7,6 +7,7 @@
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/UnkXformNode.h"
+#include "game/navmesh/UnkSelf_nq41.h"
 #include "types.h"
 
 struct UnkPathNode_ovb0262s {
@@ -44,15 +45,15 @@ struct UnkPathSequence_ovb0262s {
 
 struct UnkPathUser_ovb0262s {
     u8 pad_0x0[0x18];
-    u8* owner;  // 0x18
+    UnkSelf_nq41* owner;  // 0x18
 };
 
 bool fn_71007080dc(void* self_) {
-    u8* owner = static_cast<UnkPathUser_ovb0262s*>(self_)->owner;
-    auto* first = reinterpret_cast<UnkPathSequence_ovb0262s*>(owner + 0x12ab8);
+    UnkSelf_nq41* owner = static_cast<UnkPathUser_ovb0262s*>(self_)->owner;
+    auto* first = reinterpret_cast<UnkPathSequence_ovb0262s*>(&owner->path_0x12ab8);
     if (!first->vf_0x20() || !first->vf_0x28())
         return false;
-    auto* second = reinterpret_cast<UnkPathSequence_ovb0262s*>(owner + 0x25540);
+    auto* second = reinterpret_cast<UnkPathSequence_ovb0262s*>(&owner->path_0x25540);
     if (!second->vf_0x20() || !second->vf_0x28())
         return false;
     u32 first_count = reinterpret_cast<UnkPathItem_ovb0262s*>(first->vf_0x30(0))->vf_0x28();

@@ -186,7 +186,7 @@ void fn_710046f6a0(UnkChozoRobotSoldierAI_l46f6a0* self) {
     }
     fn_7100de9540(g_unk_7101d47310, reinterpret_cast<const base::global::CStrId&>(g_unk_71726cca00),
                   reinterpret_cast<UnkWeakTarget*>(self));
-    fn_7100475394(reinterpret_cast<UnkNodeSet_b43a1*>(&Registry()->pad_0x138[0x228 - 0x138]),
+    fn_7100475394(reinterpret_cast<UnkNodeSet_b43a1*>(Registry()->field_0x228),
                   reinterpret_cast<u64>(self->owner));
 
     self->hits.Reserve(self->links.count);

@@ -11,6 +11,7 @@
 #include "game/CAnimationComponent.h"
 #include "game/CAutsniperShootAttack.h"
 #include "game/CEnemyMovement.h"
+#include "game/UnkAutsniperAI_l3d5c7c.h"
 #include "game/UnkTU2523.h"
 #include "base/snd/SoundHandle.h"
 #include "game_s2/UnkSpitAttack.h"
@@ -87,6 +88,8 @@ struct UnkAutsniperShootAttack_ovb0122 {
     f32 active_timer;  // 0xa8
     u8 pad_0xac[0x20];
     bool active;  // 0xcc
+    u8 pad_0xcd[0x12b58 - 0xcd];
+    bool field_0x12b58;
 };
 static_assert(__builtin_offsetof(UnkAutsniperShootAttack_ovb0122, active) == 0xcc, "layout");
 
@@ -176,8 +179,10 @@ void CAutsniperShootAttack_UpdateBlockeableWarningTimers(UnkAutsniperShootAttack
             return;
         self->state = 4;
         ReflectedObject* ai = self->owner->ai;
-        u8* found = fn_710009d50c(ai->refl_GetDynamicClass(), fn_71003da2e0()) ? reinterpret_cast<u8*>(ai) : nullptr;
-        found[0x27248] = 1;
+        auto* found = fn_710009d50c(ai->refl_GetDynamicClass(), fn_71003da2e0())
+                          ? static_cast<UnkAutsniperAI_l3d5c7c*>(ai)
+                          : nullptr;
+        found->field_0x27248 = true;
         fn_71003d7060(self);
     }
 }
@@ -220,5 +225,5 @@ void fn_71003d3df0(UnkAutsniperShootAttack_ovb0122* self, f32 dt) {
     }
     UpdateMode_ovb0122(self, dt);
     if (fn_71010cc3a4(movement) == 1)
-        reinterpret_cast<u8*>(self)[0x12b58] = (movement->field_0xa0c != 0) ^ (movement->field_0x971 != 0);
+        self->field_0x12b58 = (movement->field_0xa0c != 0) ^ (movement->field_0x971 != 0);
 }

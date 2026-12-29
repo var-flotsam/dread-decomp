@@ -8,6 +8,7 @@
 #include "game/CSceneComponent.h"
 #include "game/CTimelineComponent.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkGameManagerMembers.h"
 #include "game/UnkTU2553.h"
 #include "game/UnkTU2656.h"
 #include "game/UnkTimelineComponent.h"
@@ -70,7 +71,7 @@ struct UnkPowerBomb_lab18d0 {
 // NON_MATCHING(functional): Operations differ from the original; behaves the same on every input tools/equiv_test.py --any-kind tried, with full coverage. Owes a match.
 void fn_7100ab18d0(UnkPowerBomb_lab18d0* self) {
     {
-        void* effects = reinterpret_cast<u8*>(g_unk_7101d47310) + 0x1078;  // the screen flash player
+        void* effects = reinterpret_cast<UnkGameManagerMembers*>(g_unk_7101d47310)->field_0x1078;  // the screen flash player
         UnkPbVec_lab18d0 color;
         color.x = 1.0f;
         color.y = 1.0f;

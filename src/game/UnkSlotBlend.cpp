@@ -10,6 +10,7 @@
 #include "game/UnkSlots.h"
 #include "game/UnkTU218.h"
 #include "game/UnkTU253.h"
+#include "game/UnkTimeScale_l1ec218.h"
 #include "types.h"
 
 using base::color::CColor4F;
@@ -33,7 +34,7 @@ static inline UnkSlotBlend* UnkBlendAt(UnkSlots* self, u64 i) {
 
 // The global's time scale (+0x38).
 static inline f32 UnkTimeScale(const UnkGlobal_710b372a98* g) {
-    return *reinterpret_cast<const f32*>(reinterpret_cast<const u8*>(g) + 0x38);
+    return reinterpret_cast<const UnkTimeScale_l1ec218*>(g)->scale;
 }
 
 static inline f32 UnkNonNegative(f32 x) { return x <= 0.0f ? 0.0f : x; }

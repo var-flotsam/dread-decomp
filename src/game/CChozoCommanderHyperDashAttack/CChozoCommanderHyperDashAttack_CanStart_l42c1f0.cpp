@@ -7,23 +7,12 @@
 #include "base/reflection/UnkReflCast.h"
 #include "game/CChozoCommanderGroundAttack.h"
 #include "game/UnkActor.h"
+#include "game/UnkCommanderAI_l42c1f0.h"
 #include "game/UnkTU2702.h"
 #include "types.h"
 
 struct UnkHypersparkAttack3_ovb0023;
 struct UnkGoliathAI_b58a3;
-
-struct UnkCommanderAI_l42c1f0 {
-    void** vtable;
-    u8 pad_0x8[0x15ec8];
-    bool field_0x15ed0;
-    bool field_0x15ed1;
-
-    const base::reflection::CType* vf_0x0() {
-        return reinterpret_cast<const base::reflection::CType* (*)(UnkCommanderAI_l42c1f0*)>(vtable[0])(this);
-    }
-};
-static_assert(__builtin_offsetof(UnkCommanderAI_l42c1f0, field_0x15ed0) == 0x15ed0, "layout");
 
 struct UnkTargetState_l42c1f0 {
     u8 pad_0x0[0xf9];

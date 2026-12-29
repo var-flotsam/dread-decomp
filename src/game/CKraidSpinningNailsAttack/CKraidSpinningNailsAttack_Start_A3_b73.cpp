@@ -12,6 +12,7 @@
 #include "game/CKraidAttack.h"
 #include "game/CKraidSpinningNailsDef.h"
 #include "game/UnkActor.h"
+#include "game/UnkKraidAI_l5f7058.h"
 #include "game/UnkTU2772.h"
 #include "game_s2/WeakHandle.h"
 #include "reflected/CCharClassKraidSpinningNailsAttack/CTunableCharClassKraidSpinningNailsAttack.h"
@@ -69,7 +70,7 @@ void CKraidSpinningNailsAttack_StartAndSelectPattern(UnkKraidNailsAttack_A3_b73*
             g_tunable_char_class_kraid_spinning_nails_attack)
             .iPattern;
     if (index == -1) {
-        bool alt = *reinterpret_cast<u32*>(reinterpret_cast<char*>(kraid) + 0x1140) != 0;
+        bool alt = static_cast<UnkKraidAI_l5f7058*>(kraid)->phase != 0;
         u32 count = *reinterpret_cast<u32*>(self->set + (alt ? 0x120 : 0xf8));
         index = count != 0 ? (fn_71012395a0() & 0x7fff) % count : 0;
     }

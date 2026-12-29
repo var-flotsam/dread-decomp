@@ -6,6 +6,7 @@
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/UnkActor.h"
+#include "game/UnkGlaiveAI_A2_b70.h"
 #include "types.h"
 
 using base::reflection::CClass;
@@ -13,14 +14,6 @@ using base::reflection::CClass;
 struct UnkGlaiveLife_A2_b70 {
     u8 pad_0x0[0x54];
     f32 life;
-};
-
-struct UnkGlaiveAI_A2_b70 {
-    virtual const CClass* vf_0x0();
-    u8 pad_0x8[0x28];
-    UnkActor* actor;  // 0x30
-    u8 pad_0x38[0x149a4 - 0x38];
-    f32 height;  // 0x149a4
 };
 
 struct UnkGlaiveOwner_A2_b70 {

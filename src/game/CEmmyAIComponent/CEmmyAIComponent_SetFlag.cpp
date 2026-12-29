@@ -5,6 +5,7 @@
 #include "base/reflection/UnkReflTypedPtr.h"
 #include "base/reflection/UnkReflValue.h"
 #include "game/UnkEmmyAI2_b57a3.h"
+#include "game/UnkEmmyAI_l554f18.h"
 #include "game/UnkTU811.h"
 #include "types.h"
 
@@ -15,7 +16,7 @@ UnkReflValue fn_71005658dc(void*, char* obj, UnkReflValue* const* args) {
     UnkReflValue* arg = args[0];
     char* target = static_cast<char*>(reinterpret_cast<UnkReflTypedPtr*>(obj)->ptr);
     bool value = *base::reflection::refl_ArgValue<bool>(arg);
-    bool* flag = reinterpret_cast<bool*>(target + 0x14c14);
+    bool* flag = &reinterpret_cast<UnkEmmyAI2_b62a3*>(target)->field_0x14c14;
     if (*flag != value) {
         *flag = value;
         fn_7100540dd0(target);

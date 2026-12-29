@@ -22,6 +22,7 @@
 #include "game/UnkGameBlackboard.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkGameManagerIdTable.h"
+#include "game/UnkScenario_l19fe50.h"
 #include "game/UnkTU0.h"
 #include "game/UnkTU1645.h"
 #include "game/UnkTU2505.h"
@@ -36,14 +37,8 @@
 
 using base::global::CStrId;
 
-// The members of CScenario this file reads (the reflected ids).
-struct UnkScenarioIds {
-    u8 pad_0x0[0x10];
-    CStrId sLevelID;
-    CStrId sScenarioID;
-};
-static inline UnkScenarioIds* Ids(UnkGameManagerSub_0x608* self) {
-    return reinterpret_cast<UnkScenarioIds*>(self);
+static inline UnkScenario_l19fe50* Ids(UnkGameManagerSub_0x608* self) {
+    return reinterpret_cast<UnkScenario_l19fe50*>(self);
 }
 
 // The scenario's blackboard section id: sScenarioID mapped through the game manager.
