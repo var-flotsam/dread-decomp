@@ -4336,7 +4336,7 @@ address,size,name,name_source,subsystem,status
 0x71009eae0c,32,fn_71009eae0c,unknown,game/player?,O
 0x71009eae2c,332,fn_71009eae2c,unknown,game/player?,O
 0x71009eaf78,712,fn_71009eaf78,unknown,game/player?,O
-0x71009eb240,2456,fn_71009eb240,unknown,game/player?,U
+0x71009eb240,2456,fn_71009eb240,unknown,game/player?,O
 0x71009ebbd8,484,fn_71009ebbd8,unknown,game/player?,O
 0x71009ebdbc,64,fn_71009ebdbc,unknown,game/player?,O
 0x71009ebdfc,8,fn_71009ebdfc,unknown,game/player?,O

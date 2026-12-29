@@ -1,3 +1,4 @@
+// build-flags: debug-info
 // A unit with no known name (unit 210): writes one camera-facing quad per live particle of an emitter
 // into the frame's vertex buffer. This variant has one size, rotation, colour and texture pivot for
 // all particles, and a per-particle alpha, texture scale and texture angle.
@@ -14,7 +15,15 @@
 using base::math::CVector2D;
 using base::math::CVector3D;
 
-// NON_MATCHING(minor): the same instructions in another order or with other registers; proved equivalent by tools/equiv_test.py.
+// `v` scaled by `s`.
+static inline CVector3D Scaled(const CVector3D& v, f32 s) {
+    CVector3D result;
+    result.x = v.x * s;
+    result.y = v.y * s;
+    result.z = v.z * s;
+    return result;
+}
+
 void fn_71001833ec(UnkParticleEmitter* self, const base::math::Vector3& direction) {
     UnkParticleQuad* quads = static_cast<UnkParticleQuad*>(g_unk_716e34c3d0);
     CVector3D side;
@@ -60,10 +69,10 @@ void fn_71001833ec(UnkParticleEmitter* self, const base::math::Vector3& directio
     f32 height = sumPartY + productPartY;
     CVector3D across = fwd * width;
     CVector3D up = side * height;
-    CVector3D offset0 = across * self->corners[0].x + up * self->corners[0].y;
-    CVector3D offset1 = across * self->corners[1].x + up * self->corners[1].y;
-    CVector3D offset2 = across * self->corners[2].x + up * self->corners[2].y;
-    CVector3D offset3 = across * self->corners[3].x + up * self->corners[3].y;
+    CVector3D offset0 = Scaled(across, self->corners[0].x) + Scaled(up, self->corners[0].y);
+    CVector3D offset1 = Scaled(across, self->corners[1].x) + Scaled(up, self->corners[1].y);
+    CVector3D offset2 = Scaled(across, self->corners[2].x) + Scaled(up, self->corners[2].y);
+    CVector3D offset3 = Scaled(across, self->corners[3].x) + Scaled(up, self->corners[3].y);
 
     for (u32 i = 0, left = self->count; left != 0; left--, i++) {
         const u32* indices = self->indices;

@@ -1,3 +1,4 @@
+// build-flags: debug-info
 // Dropped-item manager's unit (2562): puts a drop in the first free slot (its pickup, its billboards with
 // random colours, where it moves), then adds it to the running group of its item.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
@@ -358,7 +359,15 @@ static inline void InitPickable(UnkDropSlot_le2dad4* slot, UnkDropOwner_7c02dc o
                   flag, a, b, c, d, amount);
 }
 
-// NON_MATCHING(minor): the same instructions in another order or with other registers; proved equivalent by tools/equiv_test.py.
+// `v` scaled by `s`.
+static inline CVector3D Scaled(const CVector3D& v, f32 s) {
+    CVector3D result;
+    result.x = v.x * s;
+    result.y = v.y * s;
+    result.z = v.z * s;
+    return result;
+}
+
 void fn_7100e2dad4(void* manager, CStrId* item, Vector3* pos, void* d, UnkDropOwner_7c02dc owner, f32 g, f32 h,
                    f32 field_0x490, f32 field_0x494, f32 amount, f32 field_0x48c, UnkDropTable* table, void* linked,
                    const void* velocity, bool a, bool b, bool e, u8 mode, bool field_0x4e8, u32 field_0x498, void* i,
@@ -374,7 +383,7 @@ void fn_7100e2dad4(void* manager, CStrId* item, Vector3* pos, void* d, UnkDropOw
     char* pickable = reinterpret_cast<char*>(slot);
     const Vector3* direction = static_cast<const Vector3*>(d);
     CVector3D start = *reinterpret_cast<const CVector3D*>(pos) +
-                      *reinterpret_cast<const CVector3D*>(direction) * g * 0.1f;
+                      Scaled(Scaled(*reinterpret_cast<const CVector3D*>(direction), g), 0.1f);
     start.z += 1.0f;
     InitPickable(slot, owner, *direction, linked, mode, field_0x4e8, g * 0.9f, h, field_0x490, field_0x494, amount);
 

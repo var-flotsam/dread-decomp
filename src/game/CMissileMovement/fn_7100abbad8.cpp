@@ -37,14 +37,16 @@ struct UnkMissileFixedList_labbad8 {
     T* end() { return begin() + count; }
 
     // Copies the element in when there is room: 1 added, 2 full, 3 added and now full.
-    s32 Add(const T& value) {
-        s32 free = N - count;
-        if (free > 0) {
-            new (&begin()[count]) T(value);
-            ++count;
-            return free == 1 ? 3 : 1;
+    UnkVisitResult_b0040 Add(const T& value) {
+        s32 room = N - count;
+        if (room <= 0) {
+            if (count < N)
+                __builtin_unreachable();
+            return UnkVisitResult_b0040(2);
         }
-        return 2;
+        new (&begin()[count]) T(value);
+        ++count;
+        return UnkVisitResult_b0040(room == 1 ? 3 : 1);
     }
 };
 
@@ -55,12 +57,16 @@ struct UnkMissileHitList_labbad8 {
 };
 static_assert(__builtin_offsetof(UnkMissileHitList_labbad8, order) == 0x90c, "order");
 
-// NON_MATCHING(functional): Conditions differ from the original; behaves the same on every input tools/equiv_test.py --any-kind tried, with full coverage. Owes a match.
+// Sorts with a copy of the comparator, as std::sort takes it.
+static inline void Sort(UnkMissileHit_labbad8* first, UnkMissileHit_labbad8* last, UnkMissileHitOrder_labbad8 order) {
+    fn_7100abbd40(reinterpret_cast<UnkEntry_7100abbd40*>(first), reinterpret_cast<UnkEntry_7100abbd40*>(last),
+                  reinterpret_cast<UnkCmp_7100abbd40&>(order));
+}
+
+// CLEANUP(steering): __builtin_unreachable: in Add, keeps the block of a full list between the room test and the add
 UnkVisitResult_b0040 fn_7100abbad8(UnkMissileHitList_labbad8* self, const UnkMissileHit_labbad8& hit) {
     UnkVisitResult_b0040 result = self->hits.Add(hit);
     UnkMissileHitOrder_labbad8 order = self->order;
-    fn_7100abbd40(reinterpret_cast<UnkEntry_7100abbd40*>(self->hits.begin()),
-                  reinterpret_cast<UnkEntry_7100abbd40*>(self->hits.end()),
-                  reinterpret_cast<UnkCmp_7100abbd40&>(order));
+    Sort(self->hits.begin(), self->hits.end(), order);
     return result;
 }
