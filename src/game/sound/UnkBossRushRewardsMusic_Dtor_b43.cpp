@@ -32,8 +32,7 @@ struct UnkRewardsPartN_b43a3 : UnkRewardsPartRaw_b43a3 {
 };
 
 template <u32 Name>
-static inline void DestroyPart_b43a3(char* raw, char* vtable) {
-    auto* p = reinterpret_cast<UnkRewardsPartN_b43a3<Name>*>(raw);
+static inline void DestroyPart_b43a3(UnkRewardsPartN_b43a3<Name>* p, char* vtable) {
     p->vtable = vtable + 0x10;
     CRntString_Clear(&p->holder);
     CRntString_Destroy(&p->holder);
@@ -54,14 +53,22 @@ struct UnkBossRushRewardsRaw_b43a3 {
     char* vtable;
     u8 pad_0x8[0x48];
     UnkRewardsPartListRaw_b43a3 parts;  // 0x50
+    u8 pad_0x78[0x88];
+    UnkRewardsPartN_b43a3<0xb0> part1;  // 0x100
+    u8 pad_0x228[0x48];
+    UnkRewardsPartN_b43a3<0xa8> part2;  // 0x270
+    u8 pad_0x390[0x48];
+    UnkRewardsPartN_b43a3<0xb8> part3;  // 0x3d8
 };
+static_assert(__builtin_offsetof(UnkBossRushRewardsRaw_b43a3, part1) == 0x100, "layout");
+static_assert(__builtin_offsetof(UnkBossRushRewardsRaw_b43a3, part2) == 0x270, "layout");
+static_assert(__builtin_offsetof(UnkBossRushRewardsRaw_b43a3, part3) == 0x3d8, "layout");
 
 void fn_7100b498fc(UnkBossRushRewardsRaw_b43a3* self) {
-    char* raw = reinterpret_cast<char*>(self);
     self->vtable = g_unk_7101aa00d8 + 0x10;
-    DestroyPart_b43a3<0xb8>(raw + 0x3d8, g_unk_7101aa0250);
-    DestroyPart_b43a3<0xa8>(raw + 0x270, g_unk_7101aa01f0);
-    DestroyPart_b43a3<0xb0>(raw + 0x100, g_unk_7101aa0190);
+    DestroyPart_b43a3(&self->part3, g_unk_7101aa0250);
+    DestroyPart_b43a3(&self->part2, g_unk_7101aa01f0);
+    DestroyPart_b43a3(&self->part1, g_unk_7101aa0190);
     self->parts.vtable = g_unk_7101a9cdc0 + 0x10;
     self->parts.field_0x10 = 0;
     self->parts.field_0x18 = 0;

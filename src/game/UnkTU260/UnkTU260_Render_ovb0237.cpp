@@ -86,7 +86,7 @@ struct UnkRenderOwner_b0237 {
     UnkRect24_b0237 rect_0x100;  // 0x100
     u64 field_0x118;  // 0x118
     u32 field_0x120;  // 0x120
-    u8 field_0x124[8];  // 0x124
+    u32 field_0x124[2];  // 0x124
     u32 field_0x12c;  // 0x12c
     f32 floats_0x130[3];  // 0x130
     u8 pad_0x13c[0x14];
@@ -104,7 +104,7 @@ struct UnkRenderOwner_b0237 {
     void* field_0x418;  // 0x418
     u64 field_0x420;  // 0x420
     u32 field_0x428;  // 0x428
-    u8 field_0x42c[8];  // 0x42c
+    u32 field_0x42c[2];  // 0x42c
     u32 field_0x434;  // 0x434
     f32 field_0x438;  // 0x438
     u8 field_0x43c;  // 0x43c
@@ -165,7 +165,7 @@ void fn_71001db2b8(UnkRenderOwner_b0237* self) {
     fn_71001dba58(self, fn_710015c450(self->slots_0x470[index]), self->field_0x418);
     self->field_0x420 = self->field_0x118;
     u32 w = self->field_0x120;
-    u8* dst = self->field_0x42c;
+    u32* dst = self->field_0x42c;
     self->slot_index = saved;
     self->field_0x428 = w;
     __builtin_memcpy(dst, reinterpret_cast<u8*>(&self->field_0x120) + 4, 8);
@@ -286,8 +286,8 @@ void fn_71001de3a8(UnkRenderOwner_b0237* self) {
     if (fn_71001d48cc(self->target, nullptr, 1.0f - self->field_0x438)) {
         f32 a = static_cast<f32>(self->field_0x120);
         f32 b = static_cast<f32>(self->field_0x428);
-        f32 c = static_cast<f32>(*reinterpret_cast<u32*>(self->field_0x124));
-        f32 d = static_cast<f32>(*reinterpret_cast<u32*>(self->field_0x42c));
+        f32 c = static_cast<f32>(self->field_0x124[0]);
+        f32 d = static_cast<f32>(self->field_0x42c[0]);
         fn_71001d476c(self->target, (a - b) / b, (c - d) / d, a / b, c / d);
         UnkBindList_b0237 list;
         list.items[0].v = reinterpret_cast<u64>(self->slots_0x470[self->slot_index]);

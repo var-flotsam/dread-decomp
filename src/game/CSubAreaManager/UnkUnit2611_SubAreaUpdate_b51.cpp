@@ -42,10 +42,22 @@ static inline void ApplySubAreaEntries(const UnkSubAreaList_b51* list) {
     fn_7100d59dd8(manager->field_0x930);
 }
 
+struct UnkSubAreaOwner_7100faca00 {
+    u8 pad_0x0[0xb0];
+    UnkSubAreaList_b51 field_0xb0;
+};
+
+struct UnkSubAreaSource_7100faca84 {
+    u8 pad_0x0[0x78];
+    UnkSubAreaList_b51 field_0x78;
+};
+
 // The list at +0xb0 of `self`.
-void fn_7100faca00(char* self) { ApplySubAreaEntries(reinterpret_cast<UnkSubAreaList_b51*>(self + 0xb0)); }
+void fn_7100faca00(char* self) {
+    ApplySubAreaEntries(&reinterpret_cast<UnkSubAreaOwner_7100faca00*>(self)->field_0xb0);
+}
 
 // The list at +0x78 of the second argument.
 void fn_7100faca84(void* self, char* source) {
-    ApplySubAreaEntries(reinterpret_cast<UnkSubAreaList_b51*>(source + 0x78));
+    ApplySubAreaEntries(&reinterpret_cast<UnkSubAreaSource_7100faca84*>(source)->field_0x78);
 }

@@ -12,6 +12,7 @@
 #include "game/CSmartObjectComponent.h"
 #include "game/UnkTU1376.h"
 #include "game/UnkTU2704.h"
+#include "reflected/CCubeMapComponent.h"
 #include "types.h"
 
 using base::reflection::UnkReflValue;
@@ -38,11 +39,17 @@ UNK_SET_F32_PAIR(fn_71001109c4, 0)
 UNK_SET_F32_PAIR(fn_71008a0118, 0xb0c)
 UNK_SET_F32_PAIR(fn_7100eaa2b0, 0xa4)
 
+struct UnkF32Sum_7100110a98 {
+    u8 pad_0x0[0x20];
+    f32 field_0x20;
+    f32 field_0x24;
+};
+
 // A getter (an invoker) returning the sum of the floats at 0x24 and 0x20 as a reflected float
 // (fn_7100110a98).
 UnkReflValue fn_7100110a98(void*, char* obj) {
-    char* target = static_cast<char*>(reinterpret_cast<base::reflection::UnkReflTypedPtr*>(obj)->ptr);
-    f32 value = *reinterpret_cast<f32*>(target + 0x24) + *reinterpret_cast<f32*>(target + 0x20);
+    auto* target = static_cast<UnkF32Sum_7100110a98*>(reinterpret_cast<base::reflection::UnkReflTypedPtr*>(obj)->ptr);
+    f32 value = target->field_0x24 + target->field_0x20;
     const base::reflection::CType* type = base::reflection::ValueType<f32>();
     UnkReflValue r;
     r.alloc_flags = 2;
@@ -97,9 +104,13 @@ UnkReflValue fn_7100f0f284(void*, char* obj) { return StepWord<0xf0, -1>(obj); }
 UnkReflValue CAIComponent_InvokeGetter_m_bIgnoreAttack(void*, char* obj) {
     return MakeValue<base::reflection::ValueType<bool>, bool>(*reinterpret_cast<bool*>(Target(obj) + 0x178d));
 }
+struct UnkCubeMap_71001109c4 {
+    u8 pad_0x0[0x10f];
+    bool field_0x10f;
+};
 UnkReflValue CCubeMapComponent_InvokeGetter_bEnableCulling(void*, char* obj) {
-    char* p = *reinterpret_cast<char**>(Target(obj) + 0x50);
-    return MakeValue<base::reflection::ValueType<bool>, bool>(*reinterpret_cast<bool*>(p + 0x10f));
+    auto* cube_map = reinterpret_cast<UnkCubeMap_71001109c4*>(reinterpret_cast<CCubeMapComponent*>(Target(obj))->diffuse);
+    return MakeValue<base::reflection::ValueType<bool>, bool>(cube_map->field_0x10f);
 }
 
 // A flag fn_710020c4a8 reports for a sub-object of the object at +0x58.

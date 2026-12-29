@@ -127,8 +127,19 @@ void fn_71007deedc(UnkSmOwnerA5_b61<0xa0>* self) {
     CallSlot_A5_b61(self, 0x178);
 }
 
+struct UnkFrozenSmA5_b61 {
+    u8 pad_0x0[0x30];
+    UnkActor* owner;
+    u8 pad_0x38[0x44 - 0x38];
+    f32 field_0x44;
+    u8 pad_0x48[0x228 - 0x48];
+    UnkSmMachineA5_b61 machine;
+    u8 pad_0x2d8[0x398 - 0x2d8];
+    bool field_0x398;
+};
+
 void fn_71007fa610(UnkSmOwnerA5_b61<0x228>* self, f32 dt) {
-    f32* timer = reinterpret_cast<f32*>(reinterpret_cast<char*>(self) + 0x44);
+    f32* timer = &reinterpret_cast<UnkFrozenSmA5_b61*>(self)->field_0x44;
     if (*timer > 0.001f) {
         *timer -= dt;
         return;
@@ -139,15 +150,6 @@ void fn_71007fa610(UnkSmOwnerA5_b61<0x228>* self, f32 dt) {
 static inline u32 StateIdA5_b61(UnkSmStateA5_b61* state) {
     return state->id;
 }
-
-struct UnkFrozenSmA5_b61 {
-    u8 pad_0x0[0x30];
-    UnkActor* owner;
-    u8 pad_0x38[0x228 - 0x38];
-    UnkSmMachineA5_b61 machine;
-    u8 pad_0x2d8[0x398 - 0x2d8];
-    bool field_0x398;
-};
 
 bool fn_71007fb020(UnkFrozenSmA5_b61* self, const s32* message) {
     UnkSmStateA5_b61* current = self->machine.current;
@@ -229,8 +231,13 @@ void fn_710088a92c(UnkMushroomSmA5_b61* self) {
     self->callback = fn_710088cfd0;
 }
 
+struct UnkMushroomMsgA5_b61 {
+    u8 pad_0x0[0x8];
+    bool field_0x8;
+};
+
 bool fn_710088cea8(UnkMushroomSmA5_b61* self, const u8* message) {
-    if (message[8])
+    if (reinterpret_cast<const UnkMushroomMsgA5_b61*>(message)->field_0x8)
         return false;
     RequestStateA5_b61<3, 0x7fffffff>(&self->machine, 1);
     return true;

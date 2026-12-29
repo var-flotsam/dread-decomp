@@ -121,6 +121,13 @@ void fn_7100f89450(void*, const UnkEntry_0x30* path) {
 // The maps' key: a string id released in two steps (base/UnkDestructors.h).
 using UnkPresetKey = base::UnkStrIdMember;
 
+template <u32 Next>
+struct UnkPresetNode {
+    UnkPresetKey key;
+    u8 value[Next - 8];
+    UnkPresetNode* next;
+};
+
 // A chained map keyed by string id (base/UnkChainedMap.h's layout), whose nodes hold the key, the
 // value at +8 and the next node at +Next. The nodes are walked from +0x40.
 template <u32 Next, void (*DestroyValue)(void*)>
@@ -129,17 +136,17 @@ struct UnkPresetMap {
     u32 flags;
     u32 count;
     base::global::CRntVector<char*> buckets;
-    char* field_0x38;
-    char* field_0x40;
+    UnkPresetNode<Next>* field_0x38;
+    UnkPresetNode<Next>* field_0x40;
 
     // Destroys every node and empties the buckets (keeping them).
     void Clear() {
         if (count) {
-            char* node = field_0x40;
+            UnkPresetNode<Next>* node = field_0x40;
             while (node) {
-                char* next = *reinterpret_cast<char**>(node + Next);
-                DestroyValue(node + 8);
-                reinterpret_cast<UnkPresetKey*>(node)->~UnkPresetKey();
+                UnkPresetNode<Next>* next = node->next;
+                DestroyValue(node->value);
+                node->key.~UnkPresetKey();
                 allocator->Free(node);
                 node = next;
             }

@@ -768,10 +768,24 @@ struct UnkSmWarriorOwner_A1_b64 {
     UnkSmWarriorAI_A1_b64* component;
 };
 
+template <>
+struct UnkSmGrab_A1_b64<0x80> {
+    u8 pad_0x0[8];
+    UnkSmWarriorOwner_A1_b64* owner;
+    u8 pad_0x10[0x80 - 0x10];
+    UnkSmMachine_A1_b64 machine;
+    bool done;
+    bool blocked;
+    bool field_0x132;
+    u8 pad_0x133;
+    bool requested;
+};
+static_assert(__builtin_offsetof(UnkSmGrab_A1_b64<0x80>, field_0x132) == 0x132, "layout");
+
 static inline void WarriorStep_A1_b64(UnkSmGrab_A1_b64<0x80>* self) {
     fn_7100489f3c(reinterpret_cast<UnkSelf_7100489ea0*>(self));
-    UnkSmWarriorOwner_A1_b64** owner = reinterpret_cast<UnkSmWarriorOwner_A1_b64**>(reinterpret_cast<char*>(self) + 8);
-    if (reinterpret_cast<u8*>(self)[0x132]) {
+    UnkSmWarriorOwner_A1_b64** owner = &self->owner;
+    if (self->field_0x132) {
         UnkSmWarriorAI_A1_b64* component = (*owner)->component;
         if (component) {
             UnkSmWarriorAI_A1_b64* found =

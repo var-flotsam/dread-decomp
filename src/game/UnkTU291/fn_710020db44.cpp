@@ -16,12 +16,19 @@ static inline void SetEnabled(UnkToggle* self, bool on) {
     }
 }
 
+struct UnkToggleTarget_710020db44 {
+    u8 pad_0x0[0x70];
+    u8 field_0x70;
+    u8 pad_0x71[0x2e7];
+    u8 field_0x358;
+};
+
 // NON_MATCHING(functional): Control flow differ from the original; behaves the same on every input tools/equiv_test.py --any-kind tried, with full coverage. Owes a match.
 void fn_710020db44(char* item, bool on) {
     UnkToggle* self = reinterpret_cast<UnkToggle*>(item);
     SetEnabled(self, on);
     if (self->flag_0xf6) {
-        char* target = reinterpret_cast<char*>(self->src_0x108);
-        target[0x358] = target[0x70] = on;
+        auto* target = reinterpret_cast<UnkToggleTarget_710020db44*>(self->src_0x108);
+        target->field_0x358 = target->field_0x70 = on;
     }
 }

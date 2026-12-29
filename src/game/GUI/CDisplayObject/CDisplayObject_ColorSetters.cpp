@@ -30,6 +30,12 @@ struct UnkGuiOwner_gdc {
     UnkGuiDisplayObject* target;
 };
 
+struct UnkColorBlock_71011ce37c {
+    u8 pad_0x0[0xc];
+    f32 field_0xc[4];
+    f32 field_0x1c[4];
+};
+
 // The block of the four values (two copies of each, at +0xc and +0x1c), or null.
 char* fn_71011ce37c(char*);
 
@@ -45,9 +51,9 @@ static inline UnkResult_0x18_gdc SetValue_gdc(UnkGuiOwner_gdc* owner,
     UnkValueSource_gdc* src = *source;
     UnkGuiDisplayObject* target = owner->target;
     f32 value = PickArg_gdc(src);
-    if (char* block = fn_71011ce37c(reinterpret_cast<char*>(target))) {
-        reinterpret_cast<f32*>(block + 0x1c)[Index] = value;
-        reinterpret_cast<f32*>(block + 0xc)[Index] = value;
+    if (auto* block = reinterpret_cast<UnkColorBlock_71011ce37c*>(fn_71011ce37c(reinterpret_cast<char*>(target)))) {
+        block->field_0x1c[Index] = value;
+        block->field_0xc[Index] = value;
     }
     f32* field = &target->field_0xa0[Index];
     if (*field != value) {

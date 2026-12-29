@@ -129,7 +129,7 @@ static inline UnkReflValue AddMusicPart_b41a3(UnkReflValue* const* args) {
     else
         object = reinterpret_cast<char*>(&a[0]);
     if (*base::reflection::refl_ArgValue<bool>(&a[1])) {
-        char* part = object + 8;
+        char* part = reinterpret_cast<char*>(&reinterpret_cast<UnkMusicMapValue*>(object)->layer_set);
         fn_7100fed650(part, object);
         fn_7100fd9aa0(MusicManager_b41a3(), part);
     }
