@@ -69,11 +69,7 @@ struct UnkTimelineComponent {
     base::global::CRntVector<UnkPendingAdd> pending_add;  // the additions queued
     base::global::CRntVector<u64> pending_remove;         // the ids to remove, queued
     u8 unk_0xe8[0x98];
-    // A union member: no type-based alias info, so the count is reloaded after the link
-    // stores.
-    union {
-        u32 timed_count;
-    };
+    u32 timed_count;
     UnkTimedEntry* timed_head;
     UnkTimedEntry* timed_tail;
     base::IAllocator* timed_allocator;

@@ -62,13 +62,9 @@ struct UnkMovedArray {
 };
 
 // A vector that frees its storage when destroyed, so arrays of arrays free each element.
-// The data pointer is a union member (no type-based alias info: it is reloaded after the
-// element's other fields are moved).
 template <class T>
 struct UnkFreedVector {
-    union {
-        T* data;
-    };
+    T* data;
     u32 count;
     u32 capacity;
     u32 step;

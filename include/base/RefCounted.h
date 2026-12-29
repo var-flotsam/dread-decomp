@@ -14,7 +14,7 @@
 // the original calls slot 2.
 //
 // base::CountedRef (base/CountedRef.h) and base::UnkRefPtrMember (base/UnkDestructors.h) are the slots that
-// hold one. Other declarations of the same class remain, each with its count in a union and placeholder
+// hold one. Other declarations of the same class remain, each with placeholder
 // names for the destructor slots: ::UnkRefCounted (game/UnkCallbackBase.h), UnkRefObject
 // (game_s2/UnkRefObject.h, the base of WeakHandle) and unk_handle::UnkRefCounted (src/game_s7/UnkHandleS7.h).
 //

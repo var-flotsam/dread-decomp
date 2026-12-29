@@ -13,9 +13,5 @@ struct UnkSubArea {
     u8 field_0x38[0x18];  // passed to fn_7100ee8044 as the previous sub-area's part
     base::global::CStrId field_0x50;
     u8 pad_0x58[0x129];
-    // A union member (no type-based alias info): the original reloads the manager's sub-area
-    // pointers after storing it, and the flag itself after every store.
-    union {
-        bool field_0x181;
-    };
+    bool field_0x181;
 };

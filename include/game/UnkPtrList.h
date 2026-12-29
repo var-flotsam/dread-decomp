@@ -8,21 +8,11 @@
 
 struct UnkPtrList {
     void** vtable;
-    // Union members: the original reloads the count, the tail and the allocator after storing a new
-    // node's links.
-    union {
-        u32 count;
-    };
+    u32 count;
     UnkPtrListNode* head;
-    union {
-        UnkPtrListNode* tail;
-    };
-    union {
-        base::IAllocator* allocator;
-    };
-    union {
-        u32 flags;
-    };
+    UnkPtrListNode* tail;
+    base::IAllocator* allocator;
+    u32 flags;
 
     UnkPtrList() {
         vtable = reinterpret_cast<void**>(g_unk_7101aa9ac0 + 0x10);

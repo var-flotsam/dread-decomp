@@ -25,14 +25,11 @@ struct UnkSlotGroup_ovb0244 {
 };
 #pragma pack(pop)
 
-// The handle's count is a union member: the original reloads the pointers around count updates here.
 struct UnkRefCountedU_ovb0244 {
     virtual void vf0();
     virtual void vf8();
     virtual void Delete();
-    union {
-        s32 ref_count;
-    };
+    s32 ref_count;
 };
 
 struct UnkGroupArray_ovb0244 {

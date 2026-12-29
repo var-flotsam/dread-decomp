@@ -23,11 +23,7 @@ struct UnkStringBlockClass {
     UnkStringBlock* headers;  // count of them
     UnkStringBlock** blocks;  // a stack; the free ones first
     u32 free_count;
-    // A union member: Clang gives union accesses no type-based alias info, so the class setup
-    // reloads it after storing each block's memory pointer, as the original does.
-    union {
-        u32 block_size;
-    };
+    u32 block_size;
     u32 count;
     u32 min_free;  // the fewest free blocks so far
 

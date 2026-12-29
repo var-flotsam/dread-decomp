@@ -20,12 +20,8 @@ struct UnkCountedDeferredSet {
     global::CRntVector<T*> pending_add;     // 0x0
     global::CRntVector<T*> pending_remove;  // 0x28
     global::CRntVector<T*> items;           // 0x50
-    // The walk count. A union member (no type-based alias info): the original reloads the walk's
-    // pointer to the set and the count after the decrement that ends a walk, and the array after
-    // the increment that begins one.
-    union {
-        s32 lock;  // 0x78
-    };
+    // The walk count.
+    s32 lock;  // 0x78
 };
 static_assert(__builtin_offsetof(UnkCountedDeferredSet<void>, lock) == 0x78, "UnkCountedDeferredSet layout");
 static_assert(sizeof(UnkCountedDeferredSet<void>) == 0x80, "UnkCountedDeferredSet layout");
