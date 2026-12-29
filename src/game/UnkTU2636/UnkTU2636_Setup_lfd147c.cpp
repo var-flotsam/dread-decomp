@@ -59,11 +59,11 @@ void fn_7100fd147c(UnkMusicRequest_b55* request, u32 slot, u32 kind, void (*owne
     if (self->field_0xb8) {
         self->active = true;
         fn_7100fd54c4(MusicManager_lfd147c(), 0,
-                      reinterpret_cast<const UnkMusicRequest_l08cdc0*>(self->field_0x88), 0x20);
+                      reinterpret_cast<UnkMusicRequest_lfd54c4&>(*self->field_0x88), 0x20);
     } else {
         self->active = self->field_0x118 != 0;
     }
     if (self->field_0x118)
-        fn_7100fd54c4(MusicManager_lfd147c(), 1, reinterpret_cast<const UnkMusicRequest_l08cdc0*>(self->field_0xe8),
+        fn_7100fd54c4(MusicManager_lfd147c(), 1, reinterpret_cast<UnkMusicRequest_lfd54c4&>(*self->field_0xe8),
                       0x20);
 }

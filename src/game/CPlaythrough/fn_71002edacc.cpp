@@ -1,5 +1,5 @@
-// Destructor of a holder of a string id (+0x0) and an owned node (+0x8): the node's own object at +0x30 is
-// released through its vtable slot 0x10, the node's string id at +0x8 is released, the node is freed
+// Destructor of a holder of a string id (+0x0) and an owned block (+0x8): the block's own object at +0x30 is
+// released through its vtable slot 0x10, the block's string id at +0x8 is released, the block is freed
 // (fn_7100083c00) and the holder's id is released like CStrId's destructor does.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
@@ -11,7 +11,7 @@
 using base::global::StringPool;
 
 void fn_71002edacc(UnkHolder_71002edacc* self) {
-    UnkNode_71002edacc* node = self->field_0x8;
+    UnkBlock_71002edacc* node = self->field_0x8;
     self->field_0x8 = nullptr;
     if (node) {
         UnkOwned* owned = node->field_0x30;

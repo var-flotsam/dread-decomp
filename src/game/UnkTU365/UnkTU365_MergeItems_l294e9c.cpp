@@ -10,7 +10,7 @@
 #include "base/global/CStrId.h"
 #include "base/math/CVector.h"
 #include "base/math/UnkSegment2D.h"
-#include "game/UnkPolygonVertices.h"
+#include "game/UnkPolygonArray_710028f12c.h"
 #include "game/UnkTU108.h"
 #include "game/UnkTU109.h"
 #include "game/UnkTU2506.h"
@@ -47,45 +47,9 @@ void fn_710029567c(UnkNoArg, UnkCollisionObject* entry, UnkPolygon_l295550* poly
 void fn_71002943b0(UnkNavGenerator_ovb0229* self, UnkPolygonSet_l294e9c** from, UnkPolygonSet_l294e9c** to,
                    UnkPolygonSet_l294e9c* merged);
 
-// A polygon: its vertex array, then the cached length, flags, bounds and winding state.
-struct UnkPolygon_l294e9c {
-    UnkPolygonVertices vertices;
-    f32 field_0x28;
-    bool closed;  // 0x2c
-    bool dirty;   // 0x2d
-    u8 pad_0x2e[2];
-    CVector2D bounds_min;  // 0x30
-    CVector2D bounds_max;  // 0x38
-    u32 state;             // 0x40
-    u32 pad_0x44;
-
-    UnkPolygon_l294e9c()
-        : vertices(7), field_0x28(0.0f), closed(false), dirty(true), bounds_min{3.4028235e38f, 3.4028235e38f},
-          bounds_max{-3.4028235e38f, -3.4028235e38f}, state(0) {}
-    UnkPolygon_l294e9c(const UnkPolygon_l294e9c& other)
-        : vertices(other.vertices), field_0x28(other.field_0x28), closed(other.closed), dirty(true),
-          bounds_min{3.4028235e38f, 3.4028235e38f}, bounds_max{-3.4028235e38f, -3.4028235e38f}, state(other.state) {}
-    ~UnkPolygon_l294e9c() { vertices.Free(); }
-
-    void AddVertex(const CVector3D& point) {
-        fn_7100118b94(this, reinterpret_cast<UnkVec3_71003e6530*>(const_cast<CVector3D*>(&point)));
-    }
-    const CVector2D& Position(u32 i) const { return reinterpret_cast<const CVector2D&>(vertices.data[i]); }
-    // Marks the polygon as closed.
-    void SetClosed() { fn_7100119f98(reinterpret_cast<UnkTileOutline*>(this), true); }
-
-    // The number of edges: one per vertex when closed, one fewer otherwise.
-    u32 EdgeCount() const { return vertices.count - (!closed && vertices.count != 0 ? 1 : 0); }
-    // The edge from vertex i to the next one (the first after the last).
-    UnkSegment2D Edge(u32 i) const {
-        return UnkSegment2D(Position(i), vertices.count - 1 == i ? Position(0) : Position(i + 1));
-    }
-};
-static_assert(sizeof(UnkPolygon_l294e9c) == 0x48, "UnkPolygon_l294e9c layout");
-
 // A set of polygons: an array in base::global::CRntVector's layout, then a changed flag.
 struct UnkPolygonSet_l294e9c {
-    UnkPolygon_l294e9c* data;
+    UnkPolygon_710028f12c* data;
     u32 count;
     u32 capacity;
     u32 step;
@@ -102,7 +66,7 @@ struct UnkPolygonSet_l294e9c {
     void Reserve(u32 n) asm("fn_710011f1ec");
 
     // Appends a copy of the polygon, growing the array to the next multiple of its step.
-    void Add(const UnkPolygon_l294e9c& polygon) {
+    void Add(const UnkPolygon_710028f12c& polygon) {
         u32 n = count;
         u32 new_capacity = capacity;
         if (new_capacity <= n && step != 0)
@@ -111,13 +75,13 @@ struct UnkPolygonSet_l294e9c {
             for (;;) {
             }
         Reserve(new_capacity);
-        new (&data[count]) UnkPolygon_l294e9c(polygon);
+        new (&data[count]) UnkPolygon_710028f12c(polygon);
         ++count;
         changed = true;
     }
     // Out of line: the polygon at `i`.
-    UnkPolygon_l294e9c* At(u32 i) {
-        return reinterpret_cast<UnkPolygon_l294e9c*>(
+    UnkPolygon_710028f12c* At(u32 i) {
+        return reinterpret_cast<UnkPolygon_710028f12c*>(
             fn_7100295550(reinterpret_cast<UnkPolygonArray_l295550*>(this), i));
     }
 };
@@ -184,7 +148,7 @@ static inline UnkManager_7100863a8c* Manager_l294e9c() {
     return m;
 }
 
-static inline bool Overlap_l294e9c(UnkPolygon_l294e9c* a, UnkPolygon_l294e9c* b) {
+static inline bool Overlap_l294e9c(UnkPolygon_710028f12c* a, UnkPolygon_710028f12c* b) {
     return fn_7100118ef0(reinterpret_cast<UnkPathCopy_b0255*>(a), b);
 }
 
@@ -210,15 +174,15 @@ bool fn_7100294e9c(UnkNavGenerator_ovb0229* self, UnkPart_l291390* part, UnkPart
     UnkPolygonSet_l294e9c* present = reinterpret_cast<UnkPolygonSet_l294e9c*>(region);
     UnkPolygonSet_l294e9c kept;
     for (u32 i = 0; i < chains.count; ++i) {
-        UnkPolygon_l294e9c* chain = chains.At(i);
+        UnkPolygon_710028f12c* chain = chains.At(i);
         bool overlaps = false;
         for (u32 k = 0; k < present->count; ++k) {
-            UnkPolygon_l294e9c* polygon = &present->data[k];
+            UnkPolygon_710028f12c* polygon = &present->data[k];
             if (Overlap_l294e9c(polygon, chain)) {
                 overlaps = true;
                 break;
             }
-            UnkPolygon_l294e9c reversed;
+            UnkPolygon_710028f12c reversed;
             reversed.SetClosed();
             for (u32 v = polygon->vertices.count - 1; v < polygon->vertices.count; --v) {
                 CVector2D position = polygon->Position(v);
@@ -250,8 +214,8 @@ bool fn_7100294e9c(UnkNavGenerator_ovb0229* self, UnkPart_l291390* part, UnkPart
     fn_710028e928(self, reinterpret_cast<u8*>(&outlines), reinterpret_cast<u8*>(&corners),
                   reinterpret_cast<u8*>(&set_b));
     fn_71002943b0(self, &from, &to, &kept);
-    for (UnkPolygon_l294e9c *polygon = to->data, *end = polygon + to->count; polygon != end; ++polygon) {
-        UnkPolygon_l294e9c outline;
+    for (UnkPolygon_710028f12c *polygon = to->data, *end = polygon + to->count; polygon != end; ++polygon) {
+        UnkPolygon_710028f12c outline;
         for (u32 i = 0; i < polygon->EdgeCount(); ++i) {
             UnkSegment2D edge = polygon->Edge(i);
             CVector2D position = edge.end;

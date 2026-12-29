@@ -8,6 +8,7 @@
 #include "game/UnkCameraCtrl.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkMask.h"
+#include "game/UnkObjB_b189.h"
 #include "game/UnkTU2553.h"
 #include "game/UnkTU2577.h"
 #include "game/UnkTU2611.h"
@@ -31,29 +32,9 @@ struct UnkRecB_b189;
 base::reflection::ReflectedObject* fn_7100d786c0(void* entity);  // its "CAMERA" component
 void CSubAreaManager_SetCurrentSubArea(CSubAreaManager* self, UnkSubArea* area, bool force, bool flag);
 
-struct UnkActor_leed550 {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10();
-    virtual void vf_0x18();
-    virtual void vf_0x20();
-    virtual void vf_0x28();
-    virtual void vf_0x30();
-    virtual void vf_0x38();
-    virtual void vf_0x40();
-    virtual void vf_0x48();
-    virtual void vf_0x50();
-    virtual u32 vf_0x58();  // flags
-    u8 pad_0x8[0x18];
-    CStrId field_0x20;  // its name
-    u8 pad_0x28[0x130];
-    UnkShape_ee29a0* field_0x158;
-};
-static_assert(__builtin_offsetof(UnkActor_leed550, field_0x158) == 0x158, "UnkActor_leed550 layout");
-
 struct UnkActorRef_leed550 {
     u8 pad_0x0[0x10];
-    UnkActor_leed550* actor;
+    UnkObjB_b189* actor;
 };
 
 struct UnkActorList_leed550 {
@@ -117,7 +98,7 @@ void fn_7100eed550(void* manager, UnkSubArea* area, UnkMask mask, bool a, bool b
     auto* ref = reinterpret_cast<UnkActorRef_leed550*>(component->camera_collision);
     if (!ref)
         return;
-    UnkActor_leed550* boundary = ref->actor;
+    UnkObjB_b189* boundary = ref->actor;
     if (!boundary)
         return;
 
@@ -125,10 +106,10 @@ void fn_7100eed550(void* manager, UnkSubArea* area, UnkMask mask, bool a, bool b
     base::math::CVector2D pos;
     fn_710007b430(&pos, &static_cast<UnkBoundaryCtrl_leed550*>(ctrl)->field_0x238);
 
-    UnkActor_leed550* found = nullptr;
+    UnkObjB_b189* found = nullptr;
     UnkActorList_leed550* list = self->field_0x930;
     for (UnkActorRef_leed550 **it = list->items, **end = it + list->count; it != end; ++it) {
-        UnkActor_leed550* actor = *it ? (*it)->actor : nullptr;
+        UnkObjB_b189* actor = *it ? (*it)->actor : nullptr;
         // Keeps the null path of the empty slot, which the virtual call would otherwise let the compiler drop.
         asm("" : "+r"(actor));
         u32 flags = actor->vf_0x58();

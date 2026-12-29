@@ -9,39 +9,14 @@
 #include "base/global/timeline/CEvent.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "game/CCharClassSetRelativeCameraAnimationBaseEvent.h"
-#include "types.h"
+#include "game/UnkSetRelativeCameraAnimationBaseEvent.h"
 
-using base::global::CFilePathStrId;
 using base::global::CStrId;
 
-struct UnkSetRelativeCameraAnimationBaseEvent_b43a3 {
-    void* vtable;
-    u8 unk_0x8[0x8];
-    CFilePathStrId path_0x10;
-    bool bRawChange;
-    u32 field_0x1c;
-    f32 fExitInterpTime;
-    CStrId id_0x28;
-    bool bExitInterpStoringValues;
-    CStrId id_0x38;
-    CStrId id_0x40;
-    bool bHideGUI;
-    bool bInitialInterp;
-    u16 field_0x4a;
-    u32 iIniFrame;
-    f32 fInitInterpFactor;
-    bool bExitWantsToForceEntitiesInFOV;
-    bool bResetInterpOnPossess;
-    f32 fDuration;
-    bool bReplaceCurrentCameraAnimation;
-    CStrId id_0x60;
-    bool bUpdateGoalParamsOnExitInterpolation;
-    bool bLoopAnim;
-    bool bUseRelativeAnimTime;
-    bool bUseBoundaries;
-};
+struct UnkSetRelativeCameraAnimationBaseEvent_b43a3;
 
-void fn_7100bda678(UnkSetRelativeCameraAnimationBaseEvent_b43a3* self) {
+void fn_7100bda678(UnkSetRelativeCameraAnimationBaseEvent_b43a3* event) {
+    auto* self = reinterpret_cast<UnkSetRelativeCameraAnimationBaseEvent*>(event);
     fn_7100067ea4(self);
     self->vtable = g_unk_7101aa1be8 + 0x10;
     fn_710001a270(&self->path_0x10, refl_GlobalRntString(), true);

@@ -2,7 +2,6 @@
 // the player's and camera actor's model colour, restarts the boost track and runs CAbility's end.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../game_s2/UnkSpitSend.h"
-#include "base/StateMachine.h"
 #include "base/reflection/CClass.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
@@ -12,6 +11,7 @@
 #include "game/CSamusModelUpdaterComponent.h"
 #include "game/UnkActor.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkStateMachine_710033cf48.h"
 #include "game/UnkTU1730.h"
 #include "game/UnkTU2553.h"
 #include "game/UnkTimelineComponent.h"
@@ -22,54 +22,6 @@ using base::reflection::ReflectedObject;
 struct UnkSpeedBoosterAbility_ovb0088;
 extern const u8 g_unk_7101649064[] __attribute__((visibility("hidden")));  // the model colour of the end
 extern const u8 g_unk_7101649074[] __attribute__((visibility("hidden")));
-
-struct UnkBoostMachine_l33d340 {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10();
-    virtual void vf_0x18();
-    virtual void vf_0x20(base::State* previous, base::State* next);
-    virtual void vf_0x28(base::State* current, base::State* next);
-
-    u64 field_0x8;
-    base::State* current;
-    base::State* previous;
-    u32 count;
-    u8 storage[16 * sizeof(base::State*)];
-    s32 pending;
-    bool busy;
-
-    base::State** begin() { return reinterpret_cast<base::State**>(storage); }
-    base::State** end() { return begin() + count; }
-
-    base::State* Find(s32 id) {
-        base::State** it = begin();
-        for (; it != end(); ++it) {
-            if ((*it)->id == id)
-                break;
-        }
-        return it != end() ? *it : nullptr;
-    }
-
-    void Request(s32 id) {
-        pending = id;
-        if (busy)
-            return;
-        if (!current || current->id != id) {
-            if (base::State* next = Find(id)) {
-                if (current) {
-                    current->OnLeave(id);
-                    vf_0x28(current, next);
-                }
-                previous = current;
-                current = next;
-                next->OnEnter(previous ? previous->id : 4);
-                vf_0x20(previous, next);
-            }
-        }
-        pending = 4;
-    }
-};
 
 struct UnkBoostOwner_l33d340 {
     u8 pad_0x0[0x30];
@@ -112,7 +64,7 @@ struct UnkSpeedBooster_l33d340 {
     u8 pad_0xc8[0x3a2 - 0xc8];
     bool animating;  // 0x3a2
     u8 pad_0x3a3[0x3a8 - 0x3a3];
-    UnkBoostMachine_l33d340 machine;  // 0x3a8
+    UnkStateMachine_710033cf48 machine;  // 0x3a8
 
     // vtable slot 0xe8: the ability's timeline key.
     u64 TimelineKey() { return reinterpret_cast<u64 (*)(UnkSpeedBooster_l33d340*)>(vtable[0xe8 / 8])(this); }

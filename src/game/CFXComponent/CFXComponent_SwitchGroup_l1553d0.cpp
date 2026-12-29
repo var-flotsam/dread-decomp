@@ -4,6 +4,7 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "game/CCollisionMaterialCacheComponent.h"
+#include "game/UnkFXPairArrays_7101155de0.h"
 #include "game/UnkTU132.h"
 #include "game/UnkTU1428.h"
 #include "types.h"
@@ -49,39 +50,6 @@ struct UnkFXGroupEffects {
     }
 };
 
-// An effect name bound to a material id.
-struct UnkFXGroupBinding {
-    u32 material;
-    UnkFXGroupName* name;  // 0x8
-};
-
-struct UnkFXGroup {
-    UnkFXGroupBinding* bindings;
-    u32 count;  // 0x8
-    u8 pad_0xc[0x1c];
-
-    UnkFXGroupBinding* begin() { return bindings; }
-    UnkFXGroupBinding* end() { return &bindings[count]; }
-};
-
-struct UnkFXGroups {
-    UnkFXGroup* values;
-    StringPoolEntry** keys;
-    u32 count;
-
-    UnkFXGroup* End() { return &values[count]; }
-    UnkFXGroup* Find(StringPoolEntry* const& key) {
-        for (u64 i = 0; i < count; ++i)
-            if (keys[i] == key)
-                return &values[i];
-        return End();
-    }
-    UnkFXGroup* Get(StringPoolEntry* const& key) {
-        UnkFXGroup* p = Find(key);
-        return p == End() ? nullptr : p;
-    }
-};
-
 struct UnkFXGroupScene {
     u8 pad_0x0[0x50];
     void* scene;  // 0x50
@@ -98,7 +66,7 @@ struct UnkFXGroupComponent {
     u8 pad_0x38[0x18];
     UnkFXGroupEffects effects;  // 0x50
     u8 pad_0x68[0x10];
-    UnkFXGroups groups;  // 0x78
+    UnkFXPairArrays_7101155de0 groups;  // 0x78
 };
 
 struct UnkFXGroupMessage {
@@ -116,8 +84,8 @@ static inline void Restart(UnkFXGroupEffect* effect) {
     reinterpret_cast<void (*)(UnkFXGroupEffect*)>(effect->vtable[0x118 / 8])(effect);
 }
 
-static inline UnkFXGroupEffect* EffectNamed(UnkFXGroupComponent* self, UnkFXGroupName* name) {
-    UnkFXGroupEntry* entry = self->effects.Get(name->hash);
+static inline UnkFXGroupEffect* EffectNamed(UnkFXGroupComponent* self, StringPoolEntry* name) {
+    UnkFXGroupEntry* entry = self->effects.Get(name->Key());
     return entry ? entry->effect : nullptr;
 }
 
@@ -125,7 +93,7 @@ struct UnkFXComponent_b0052;
 
 void fn_71011553d0(UnkFXComponent_b0052* component, UnkFXGroupMessage* msg) {
     UnkFXGroupComponent* self = reinterpret_cast<UnkFXGroupComponent*>(component);
-    UnkFXGroup* group = self->groups.Get(msg->group);
+    UnkFXPairArray_7101155de0* group = self->groups.Get(msg->group);
     void* source = fn_710094c9ac(reinterpret_cast<UnkEventOwner_m_ovb0137*>(self->owner));
     if (!group || !source)
         return;
@@ -133,10 +101,11 @@ void fn_71011553d0(UnkFXComponent_b0052* component, UnkFXGroupMessage* msg) {
     u8 restart = msg->restart;
     u32 entered = fn_7100798e88();
     if (on) {
-        for (UnkFXGroupBinding& b : *group) {
-            if (b.material != entered)
+        // Each pair: an effect name bound to a material id.
+        for (UnkFXPair_7101155de0& b : *group) {
+            if (b.field_0x0 != entered)
                 continue;
-            UnkFXGroupEffect* effect = EffectNamed(self, b.name);
+            UnkFXGroupEffect* effect = EffectNamed(self, b.id);
             if (!effect)
                 continue;
             if (effect->kind == 4 && !effect->on) {
@@ -149,10 +118,10 @@ void fn_71011553d0(UnkFXComponent_b0052* component, UnkFXGroupMessage* msg) {
         }
     } else {
         u32 left = fn_7100798e90(source);
-        for (UnkFXGroupBinding& b : *group) {
-            if (b.material != entered && b.material != left)
+        for (UnkFXPair_7101155de0& b : *group) {
+            if (b.field_0x0 != entered && b.field_0x0 != left)
                 continue;
-            UnkFXGroupEffect* effect = EffectNamed(self, b.name);
+            UnkFXGroupEffect* effect = EffectNamed(self, b.id);
             if (!effect)
                 continue;
             if (effect->kind == 4 && effect->on) {

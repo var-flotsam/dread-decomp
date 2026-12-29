@@ -213,7 +213,7 @@ void fn_710045270c(UnkChozoCommanderAI_l45270c* self, const UnkChozoEvent_l45270
         request.field_0x14 = 1.0f;
         request.field_0x0 = 6;
         request.field_0x8 = 1.0f;
-        fn_7100fd54c4(MusicManager_l45270c(), 1, reinterpret_cast<const UnkMusicRequest_l08cdc0*>(&request), 0x10);
+        fn_7100fd54c4(MusicManager_l45270c(), 1, reinterpret_cast<UnkMusicRequest_lfd54c4&>(request), 0x10);
     } else if (event->id.data == g_unk_71726c9230.data) {
         self->listener_a.Join(AIManager_l45270c(), &UnkChozoManager_l45270c::listeners_0x2428);
         self->listener_b.Join(AIManager_l45270c(), &UnkChozoManager_l45270c::listeners_0x24a8);
@@ -237,6 +237,6 @@ void fn_710045270c(UnkChozoCommanderAI_l45270c* self, const UnkChozoEvent_l45270
         request.field_0x0 = 6;
         request.field_0x8 = 1.0f;
         request.field_0x18 = 0.16f;
-        fn_7100fd54c4(MusicManager_l45270c(), 0, reinterpret_cast<const UnkMusicRequest_l08cdc0*>(&request), 0x10);
+        fn_7100fd54c4(MusicManager_l45270c(), 0, reinterpret_cast<UnkMusicRequest_lfd54c4&>(request), 0x10);
     }
 }

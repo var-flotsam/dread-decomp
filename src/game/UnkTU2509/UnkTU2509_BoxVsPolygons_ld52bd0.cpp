@@ -4,8 +4,8 @@
 // box's centre.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkCollisionPolygonList.h"
-#include "game/UnkContactSink.h"
 #include "game/UnkPoint2D_d52bd0.h"
+#include "game/UnkSinkHolder_7101aa8870.h"
 #include "game/UnkTU108.h"
 #include "game/UnkTU2509.h"
 #include "game/UnkTU365.h"
@@ -52,47 +52,7 @@ static inline base::math::Vector3 ToVec3(const UnkPoint2D_d52bd0& p) {
     return base::math::Vector3(p.x, p.y, 0.0f);
 }
 
-// What the sink receives: which polygon (index in the high half), where, and flags.
-struct UnkContactHit {
-    s32 id;
-    base::math::Vector3 pos;
-    base::math::Vector3 field_0x10;
-    base::math::Vector3 field_0x1c;
-    u32 field_0x28;
-    u32 flags;
-
-    UnkContactHit(s32 id_, const base::math::Vector3& pos_)
-        : id(id_), pos(pos_), field_0x10(0.0f, 0.0f, 0.0f), field_0x1c(0.0f, 0.0f, 0.0f), field_0x28(0), flags(0x39) {}
-    UnkContactHit(const UnkContactHit& o)
-        : id(o.id), pos(o.pos), field_0x10(o.field_0x10), field_0x1c(o.field_0x1c), field_0x28(o.field_0x28),
-          flags(o.flags) {}
-};
-static_assert(sizeof(UnkContactHit) == 0x30, "UnkContactHit layout");
-
 extern char g_unk_7101aa88c0[];  // CAABoxShape2D's vtable
-
-// The query the collection runs for a shape placed in its frame: where to report the points, the
-// collection's polygons and the sink.
-struct UnkLocalQuery_d52bd0 {
-    const void* vtable;
-    base::math::Vector3 offset;
-    u16 flags;
-    const void* polygons;
-    UnkContactSink* sink;
-
-    UnkLocalQuery_d52bd0(const base::math::Vector3& o, u16 f, const void* p, UnkContactSink* s)
-        : vtable(g_unk_7101aa8870 + 0x10), offset(o), flags(f), polygons(p), sink(s) {}
-
-    // One polygon reported at `at` (moved by the query's offset and lifted to the middle of the
-    // polygon's height); 1 without a sink.
-    UnkColliderResult Report(s32 id, const base::math::Vector3& at, const UnkCollisionPolygon& poly) {
-        if (sink) {
-            return sink->vf_0x10(
-                UnkContactHit(id, at + offset + base::math::Vector3(0.0f, 0.0f, poly.height * 0.5f)));
-        }
-        return MakeContact(1);
-    }
-};
 
 void CAABoxShape2D_TranslateBox(UnkBoxShape2D_7100d5e570* self, const f32* delta);
 struct UnkBoxShape_d52bd0;
@@ -147,7 +107,8 @@ UnkColliderResult fn_7100d52bd0(UnkShapeTester_A5_b68* self, UnkShape* a, void* 
     // Contacts are reported around the collection's position, halfway between the two in depth.
     base::math::Vector3 origin =xa->GetTranslation();
     origin.z = (origin.z + xb->GetTranslation().z) * 0.5f;
-    UnkLocalQuery_d52bd0 query(origin, options, &collection->polygons, static_cast<UnkContactSink*>(sink));
+    // The query the collection runs for a shape placed in its frame.
+    UnkSinkHolder_7101aa8870 query(origin, options, &collection->polygons, static_cast<UnkContactSink*>(sink));
     result = fn_7100d63870(reinterpret_cast<UnkShape10*>(collection), reinterpret_cast<const UnkBox2D*>(&local.min_x),
                            reinterpret_cast<UnkLocalQuery*>(&query), false);
     if (!(options & 1) && !(result.bits & 3)) {
@@ -159,6 +120,7 @@ UnkColliderResult fn_7100d52bd0(UnkShapeTester_A5_b68* self, UnkShape* a, void* 
                 if (!sink)
                     return MakeContact(3);
                 base::math::Vector3 at = ToVec3(*poly->points) + origin;
+                // Which polygon: its index in the high half.
                 result.bits = query.Report(index << 16, at, *poly).bits | result.bits;
             } else if (collection->field_0x98 && poly->field_0x2c &&
                        fn_7100116de0(reinterpret_cast<UnkEntry*>(poly), &centre, 1, 1, 1.0f)) {

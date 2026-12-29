@@ -16,6 +16,7 @@
 #include "base/snd/SoundHandle.h"
 #include "base/snd/SoundSlot.h"
 #include "game/CAudioComponent.h"
+#include "game/UnkAudioElementArray_710071c080.h"
 #include "game/UnkFadeRamp.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkHandle.h"
@@ -161,33 +162,6 @@ struct UnkAudioLinks_l71c080 {
     }
 };
 
-struct UnkAudioSlot_l71c080 {
-    u8 pad_0x0[0x20];
-    CStrId name;  // 0x20
-    u8 pad_0x28[0x70];
-    CAssetLink asset;  // 0x98
-    u8 pad_0xb0[0x20];
-};
-static_assert(sizeof(UnkAudioSlot_l71c080) == 0xd0, "UnkAudioSlot_l71c080 layout");
-
-struct UnkAudioSlots_l71c080 {
-    UnkAudioSlot_l71c080* data;
-    u32 count;
-    u32 capacity;
-    u32 step;
-    bool grow_on_access;
-    u32 flags;
-    base::IAllocator* allocator;
-
-    // The slot of the named sound, or none.
-    UnkAudioSlot_l71c080* Find(const CStrId& name) {
-        for (UnkAudioSlot_l71c080 *slot = data, *end = data + count; slot != end; ++slot)
-            if (slot->name.data != &g_string_pool->empty && slot->name == name)
-                return slot;
-        return nullptr;
-    }
-};
-
 // A preset's volume fade: the time since it last played, the volume and the ramp the volume follows.
 struct UnkFade_l71c080 {
     f32 field_0x0;
@@ -243,7 +217,7 @@ struct UnkAudio_l71c080 {
     UnkEntityWithSound* owner;  // 0x30
     u8 pad_0x38[0x8];
     void* field_0x40;             // the vtable of its sound callback
-    UnkAudioSlots_l71c080 slots;  // 0x48
+    UnkAudioElementArray_710071c080 slots;  // 0x48
     UnkAudioLinks_l71c080 links;  // 0x70
     UnkFades_l71c080 fades;       // 0x98
     bool fades_volumes;           // 0xc0
@@ -354,7 +328,7 @@ base::snd::SoundHandle fn_710071c080(UnkEntitySoundComponent* component, void* a
     if (!GetSound_l71c080<UnkSound>(handle) && !preset->bLoop)
         return handle;
 
-    if (UnkAudioSlot_l71c080* slot = self->slots.Find(preset->sUniqueId))
+    if (UnkAudioElement_710071c080* slot = self->slots.Find(preset->sUniqueId))
         fn_7100027118(&slot->asset, asset);
 
     UnkHandle rumble = {nullptr, (u64)-1};

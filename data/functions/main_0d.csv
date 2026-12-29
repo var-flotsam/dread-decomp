@@ -4906,7 +4906,7 @@ address,size,name,name_source,subsystem,status
 0x7100daddec,308,fn_7100daddec,unknown,unknown,O
 0x7100dadf20,224,fn_7100dadf20,unknown,unknown,O
 0x7100dae000,1756,fn_7100dae000,unknown,unknown,O
-0x7100dae6dc,356,fn_7100dae6dc,unknown,unknown,U
+0x7100dae6dc,356,fn_7100dae6dc,unknown,unknown,O
 0x7100dae840,100,fn_7100dae840,unknown,game/components?,O
 0x7100dae8a4,684,fn_7100dae8a4,unknown,unknown,O
 0x7100daeb50,304,fn_7100daeb50,unknown,unknown,O

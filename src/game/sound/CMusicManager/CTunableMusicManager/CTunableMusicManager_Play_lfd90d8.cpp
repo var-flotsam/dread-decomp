@@ -79,7 +79,7 @@ bool fn_7100fd90d8(f32 a, f32 b, void* music, const base::global::CRntString* na
             request.field_0x50 = g;
             fn_7100fd5d7c(reinterpret_cast<UnkMusicSlots_b0019*>(self), slot,
                           reinterpret_cast<const u64*>(&request.name));
-            fn_7100fd54c4(self, slot, reinterpret_cast<const UnkMusicRequest_l08cdc0*>(&request), mode->kind);
+            fn_7100fd54c4(self, slot, reinterpret_cast<UnkMusicRequest_lfd54c4&>(request), mode->kind);
         }
     }
     if (requests[0].files.count == 0 && requests[1].files.count == 0)
