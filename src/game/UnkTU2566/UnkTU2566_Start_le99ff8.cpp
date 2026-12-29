@@ -25,7 +25,7 @@
 #include "game/UnkGameBlackboard.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkItemProperties.h"
-#include "game/UnkKindRegistry_b0234.h"
+#include "game/UnkIdRegistry_b0234.h"
 #include "game/UnkLinkGroups.h"
 #include "game/UnkMapNamedDef_b49.h"
 #include "game/UnkMinimapRect.h"
@@ -306,12 +306,12 @@ static inline bool SeenIntro_le99ff8(CBlackboard* blackboard) {
     return section && HasProperty_le99ff8(section, CStrId("LUA:CAVES_GAME_INTRO", true));
 }
 
-// Hides every icon kind.
+// Hides every string id in the registry.
 static inline void HideEveryKind_le99ff8(base::UnkStrIdVec& hidden) {
     for (u64 i = 0; i < hidden.count; ++i)
         hidden.data[i].Reset();
     hidden.count = 0;
-    UnkKindRegistry_b0234& registry = KindRegistry_b0234();
+    UnkIdRegistry_b0234& registry = KindRegistry_b0234();
     for (CStrId **it = registry.kinds, **end = it + registry.count; it != end; ++it)
         hidden.PushBack(**it);
 }

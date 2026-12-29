@@ -4,8 +4,8 @@
 #include "base/UnkNamedRegistry.h"
 #include "types.h"
 
-// A named table whose entries are a plain array.
-struct UnkNamedTable_7101a7a710 {  // vtable g_unk_7101a7a710
+// A named array.
+struct UnkNamedArray_7101a7a710 {  // vtable g_unk_7101a7a710
     void** vtable;
     base::UnkNamedEntry name;  // 0x8
     u64 capacity;              // 0x38

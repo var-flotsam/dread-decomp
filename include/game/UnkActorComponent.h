@@ -4,7 +4,7 @@
 #include "types.h"
 
 // An object in the actor's map at +0xa0 (one of its values).
-class UnkActorPart {
+class UnkActorComponent {
 public:
     virtual void vf_0x0();
     virtual void vf_0x8();

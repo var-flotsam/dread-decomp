@@ -9,8 +9,8 @@ struct UnkRecord_b257g;
 
 extern char g_unk_7101a47fd0[];
 
-// A list of records (vtable g_unk_7101a47fd0), its nodes from `allocator` with `tag`.
-struct UnkRecordList_7101a47fd0 {
+// A list of pointers (vtable g_unk_7101a47fd0), its nodes from `allocator` with `tag`.
+struct UnkPtrList_7101a47fd0 {
     void* vtable;
     u32 count;
     UnkPtrListNode* head;
@@ -18,10 +18,10 @@ struct UnkRecordList_7101a47fd0 {
     base::IAllocator* allocator;
     u32 tag;
 
-    UnkRecordList_7101a47fd0()
+    UnkPtrList_7101a47fd0()
         : vtable(g_unk_7101a47fd0 + 0x10), count(0), head(nullptr), tail(nullptr),
           allocator(GetDefaultAllocator()), tag(0x13) {}
-    ~UnkRecordList_7101a47fd0() {
+    ~UnkPtrList_7101a47fd0() {
         vtable = g_unk_7101a47fd0 + 0x10;
         if (UnkPtrListNode* node = head) {
             base::IAllocator* freer = allocator;

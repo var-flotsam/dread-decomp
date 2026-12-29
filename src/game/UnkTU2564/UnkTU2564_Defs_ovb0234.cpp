@@ -3,7 +3,7 @@
 // string with 0x40 bytes of storage and plain values; fn_7100e6c960 destroys it) and the 0x18-byte one
 // (an id and four words) in arrays with a key array alongside: growth and copy of the 0xc8 array, the
 // swap-erase of both, the record's copy assignment, the moves of the iterator values that hold one, the
-// object that owns a table of each (constructor and destructor), the registry of icon kinds, the kind
+// object that owns a table of each (constructor and destructor), the registry of string ids, the kind
 // lookup and reading a reflected resource from its file. Names and layouts are placeholders (siblings:
 // src/game/CMinimapDef_ShrinkToFit_b49.cpp, src/game/sound/CSoundManager/CSoundManager_tables_ovb0038.cpp).
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
@@ -28,7 +28,7 @@
 #include "base/reflection/UnkReflObjectRead.h"
 #include "base/reflection/UnkReflValue.h"
 #include "game/UnkBufferStringPool.h"
-#include "game/UnkKindRegistry_b0234.h"
+#include "game/UnkIdRegistry_b0234.h"
 #include "game/UnkPathPairTemp_b45a1.h"
 #include "game/UnkTU25.h"
 #include "game/UnkTU2564.h"
@@ -112,14 +112,14 @@ bool fn_7100e6bd40(UnkMinimapResource_b0234* self, const UnkLoadRequest_b0234* r
     return ok;
 }
 
-// ---- The registry of icon kinds ----
+// ---- The registry of string ids ----
 
-void fn_7100e72518(UnkKindRegistry_b0234* self, u32 capacity);
+void fn_7100e72518(UnkIdRegistry_b0234* self, u32 capacity);
 
-// Copies a kind's name into it and adds it to the registry.
+// Copies a name into the string id and adds it to the registry.
 void fn_7100e68cac(CStrId* kind, const CStrId& name) {
     new (kind) CStrId(name);
-    UnkKindRegistry_b0234& registry = KindRegistry_b0234();
+    UnkIdRegistry_b0234& registry = KindRegistry_b0234();
     if (registry.count == registry.capacity)
         fn_7100e72518(&registry, registry.count + registry.step);
     CStrId* slot = &registry.ids[registry.count];
