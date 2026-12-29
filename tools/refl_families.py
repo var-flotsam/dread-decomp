@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """The sub-families of the generated reflection sources (src/reflection/*.cpp), for the sampled read.
 
-A generated family counts toward the headline only after a sampled read passes (CLAUDE.md, "Purpose and
+`reflection-declared` counts toward the headline by the script checks hand-written code must pass (owner, 2026-12-28;
+progress.COUNTED_BY_CHECKS); any other generated family only after a sampled read passes (CLAUDE.md, "Purpose and
 completion"). The reflection family is several shapes of very different difficulty, so it is read as
 sub-families (owner, 2026-11-29; docs/reference.md, "Decisions made"). Membership is computed here from the
 generated text, per function, by the first rule below that applies; every function of a src/reflection/
@@ -96,7 +97,8 @@ all-capitals macro); any other name that carries an offset (`pad_0x40`, `attrs_0
 headline's steering forms (tools/progress.py's STEERING, by tools/fakematch.py's detectors: an offset cast,
 `volatile`, an empty block, an asm barrier, an attribute that decides inlining: `always_inline`, `noinline`,
 `flatten`, a union that wraps a member or aliases one storage: `union { s32 ref_count; };`). Comments and the
-contents of strings do not count.
+contents of strings do not count. `field_0x<offset>` alone does not put a function in reflection-open (KNOWN_MEMBER;
+owner, 2026-12-28): the member is declared, and its name is plainly shown as unknown.
 
 A documented unknown is not a placeholder here (owner, 2026-12-05: "yes to the documented unknown tier"): a
 member or slot data/documented_unknowns.csv lists for its class, where the text plainly ties the name to that
@@ -189,6 +191,11 @@ _NOT_A_NAME = frozenset(
     "void bool char short int long float double unsigned signed auto const constexpr static inline extern virtual "
     "explicit typename template struct class union enum namespace using typedef public private protected friend "
     "override final volatile mutable this nullptr true false u8 u16 u32 u64 s8 s16 s32 s64 f32 f64".split())
+
+
+# A member at a known offset whose name nobody has proved (owner, 2026-12-28): it says plainly that the name is unknown,
+# so it keeps no function out of reflection-declared, as it keeps no hand-written one out of the headline.
+KNOWN_MEMBER = re.compile(r"field_0x[0-9a-f]+")
 
 
 def strip(text: str) -> str:
@@ -964,8 +971,11 @@ def classify(raw: str, name: str, src: Path, headers: Headers, depth: int | None
     if spans is None:
         spans = [(0, len(code))]   # not found: judged on its file
     text = "\n".join(code[a:b] for a, b in spans)
-    found = reach(text, "\n".join(raw[a:b] for a, b in spans), src, headers, depth, first and pieces is None,
+    found = reach(text, "\n".join(raw[a:b] for a, b in spans), src, headers, depth, False,
                   documented, _IDENT.findall(re.sub(r"<.*?>", "", who[0]))[-1], pieces)
+    found = [f for f in found if not KNOWN_MEMBER.fullmatch(f[1])]
+    if first:   # those of the nearest step that has any
+        found = [f for f in found if f[0] == found[0][0]]
     if found:
         return "reflection-open", found
     held = untyped_in_reach(who[0])
