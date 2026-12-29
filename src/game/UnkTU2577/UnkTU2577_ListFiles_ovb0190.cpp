@@ -32,10 +32,15 @@ static inline void Append(UnkResPathVec* v, const base::UnkStrIdMemberOf<g_file_
     ++v->count;
 }
 
+struct UnkFileSource_ovb0190 {
+    u8 pad_0x0[0x20];
+    CFilePathStrId field_0x20;
+};
+
 void fn_7100ee7e74(void* source, UnkResPathVec* out) {
     if (!source)
         return;
-    const CFilePathStrId* path = reinterpret_cast<const CFilePathStrId*>(static_cast<u8*>(source) + 0x20);
+    const CFilePathStrId* path = &static_cast<const UnkFileSource_ovb0190*>(source)->field_0x20;
     if (path->data == &g_file_path_pool->empty)
         return;
     UnkFilePathList list;

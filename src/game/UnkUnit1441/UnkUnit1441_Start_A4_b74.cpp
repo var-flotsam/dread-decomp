@@ -6,6 +6,7 @@
 #include "game/CAbilityGhostAura.h"
 #include "game/CAnimationComponent.h"
 #include "game/UnkActor.h"
+#include "game/UnkSettings_1441.h"
 #include "game/UnkTU1440.h"
 #include "game_s2/WeakHandle.h"
 #include "types.h"
@@ -29,13 +30,13 @@ struct UnkUnit1441Start_A4_b74 {
     u8 pad_0x0[0x30];
     UnkActor* owner;
     u8 pad_0x38[0x8];
-    char* field_0x40;
+    UnkSettings_1441* field_0x40;
     u8 pad_0x48[0x88];
     UnkUnit1441TrackLink_A4_b74 link;  // 0xd0
     UnkWeakRef handle;             // 0xe8
     u8 pad_0xf0[0xc];
     u32 field_0xfc;
-    u32 field_0x100;
+    f32 field_0x100;
     UnkUnit1441Range_A4_b74 field_0x104;
     u8 pad_0x10c[0xc];
     bool field_0x118;
@@ -62,7 +63,7 @@ void fn_7100969604(UnkUnit1441Start_A4_b74* self) {
         fn_710117b3e8(self->handle.handle ? self->handle.handle->target : nullptr, link);
     }
     self->field_0xfc = 0;
-    self->field_0x100 = *reinterpret_cast<u32*>(self->field_0x40 + 0x1ac);
+    self->field_0x100 = self->field_0x40->field_0x1ac;
     self->field_0x104 = {-1.0f, 1.0f};
     self->field_0x118 = false;
 }

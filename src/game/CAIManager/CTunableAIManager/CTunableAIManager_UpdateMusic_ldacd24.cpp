@@ -9,6 +9,7 @@
 #include "base/math/CVector.h"
 #include "base/snd/CSoundSystem.h"
 #include "base/snd/SoundHandle.h"
+#include "base/snd/UnkSoundMgr.h"
 #include "game/CActorComponent.h"
 #include "game/CBossAIComponent.h"
 #include "game/CEmmyOverrideDeathPositionDef.h"
@@ -197,12 +198,9 @@ struct UnkAreaView_ldacd24 {
     CStrId id;
 };
 
-struct UnkSoundView_ldacd24 {
-    u8 pad_0x0[0x8];
-    u8 atk[1];
-
-    void SetLevel(s32 index, f32 level) { fn_71000fbed8(reinterpret_cast<UnkSoundSystemATK*>(atk), index, level); }
-};
+static inline void SetLevel(UnkSoundMgr* sounds, s32 index, f32 level) {
+    fn_71000fbed8(reinterpret_cast<UnkSoundSystemATK*>(&sounds->field_0x8), index, level);
+}
 
 static inline UnkMgr_0xf18* MusicManager() {
     UnkMgr_0xf18* manager = g_unk_71726bc560;
@@ -418,8 +416,7 @@ void fn_7100dacd24(UnkEmmyGroup_ldacd24* self) {
                 fn_7100fdb9e0(MusicManager(), kind, false, -1.0f, fade);
         }
     }
-    reinterpret_cast<UnkSoundView_ldacd24*>(g_unk_7101d4d820)
-        ->SetLevel(1, music_volume * fn_7100fd7b3c(MusicManager()));
+    SetLevel(g_unk_7101d4d820, 1, music_volume * fn_7100fd7b3c(MusicManager()));
 
     const auto& emmy =
         reinterpret_cast<const CEmmyAIComponent::CTunableEmmyAIComponent&>(g_tunable_emmy_ai_component);

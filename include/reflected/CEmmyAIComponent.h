@@ -43,7 +43,8 @@ public:
     base::global::CRntVector<std::unique_ptr<CEmmyOverrideDeathPositionDef>> tOverrideDeathPosition;  // 0x2a638
     base::global::CRntVector<std::unique_ptr<CEmmyAutoForbiddenEdgesDef>> tAutoForbiddenEdges;  // 0x2a660
     base::global::CRntVector<std::unique_ptr<CEmmyAutoGlobalSmartLinkDef>> tAutoGlobalSmartLinks;  // 0x2a688
-    u8 pad_0x2a6b0[0x18];
+    u8 pad_0x2a6b0[0x10];
+    bool field_0x2a6c0;  // 0x2a6c0
     base::global::CRntVector<CGameLink<CActor>> tLogicShapesToAvoidCornerReposition;  // 0x2a6c8
     u8 pad_0x2a6f0[0x8];
 };
@@ -54,5 +55,6 @@ static_assert(offsetof(CEmmyAIComponent, tOverrideGrabPosition) == 0x2a610, "CEm
 static_assert(offsetof(CEmmyAIComponent, tOverrideDeathPosition) == 0x2a638, "CEmmyAIComponent::tOverrideDeathPosition");
 static_assert(offsetof(CEmmyAIComponent, tAutoForbiddenEdges) == 0x2a660, "CEmmyAIComponent::tAutoForbiddenEdges");
 static_assert(offsetof(CEmmyAIComponent, tAutoGlobalSmartLinks) == 0x2a688, "CEmmyAIComponent::tAutoGlobalSmartLinks");
+static_assert(offsetof(CEmmyAIComponent, field_0x2a6c0) == 0x2a6c0, "CEmmyAIComponent::field_0x2a6c0");
 static_assert(offsetof(CEmmyAIComponent, tLogicShapesToAvoidCornerReposition) == 0x2a6c8, "CEmmyAIComponent::tLogicShapesToAvoidCornerReposition");
 #pragma GCC diagnostic pop

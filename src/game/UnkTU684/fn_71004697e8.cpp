@@ -1,6 +1,6 @@
 // Unit 684 (tools/tu_map.py; hint CChozoRobotSoldierDisruptionFieldAttack): fires the disruption field. A
 // shock wave description (fn_71009f35b0) is filled from the attack's tunables, the owner's position and
-// facing, and the effect and damage the AI component's mode picks, then spawned for the owner
+// facing, and the damage id and damage the AI component's mode picks, then spawned for the owner
 // (fn_71009f51f8) and destroyed.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/Matrix44.h"
@@ -16,6 +16,7 @@
 #include "game/CCharClassChozoRobotSoldierDisruptionFieldAttack.h"
 #include "game/CShockWaveComponent.h"
 #include "game/UnkActor.h"
+#include "game/UnkShockWaveDesc_l4697e8.h"
 #include "game/UnkTU1370.h"
 #include "game_s2/WeakHandle.h"
 #include "types.h"
@@ -50,63 +51,16 @@ struct UnkChozoRobotSoldierAI_l4697e8 : ReflectedObject {
     bool boosted;  // 0x27790
 };
 
-struct UnkDamage_l4697e8 {
-    u8 pad_0x0[0xb8];
-};
-
-struct UnkPoint_l4697e8 {
-    f32 x;
-    f32 y;
-    f32 z;
-};
-
-// The shock wave description fn_71009f35b0 builds and fn_71003cc474 destroys.
-struct UnkShockWaveDesc_l4697e8 {
-    u8 pad_0x0[0x8];
-    UnkDamage_l4697e8 damage;  // 0x8
-    base::global::StringPoolEntry* effect;  // 0xc0: a string id
-    u8 pad_0xc8[0x10c - 0xc8];
-    u32 kind;  // 0x10c
-    u8 pad_0x110[0x4];
-    UnkPoint_l4697e8 position;  // 0x114
-    u8 pad_0x120[0x4];
-    f32 radius;  // 0x124
-    u8 pad_0x128[0x4];
-    f32 angle;  // 0x12c
-    f32 field_0x130;
-    f32 field_0x134;
-    u8 pad_0x138[0x188 - 0x138];
-    WeakHandle* owner;  // 0x188
-    bool tinted;  // 0x190
-    u8 pad_0x191[0x3];
-    CVector4D color;  // 0x194
-    bool field_0x1a4;
-    u8 pad_0x1a5[0x3];
-    f32 field_0x1a8;
-    u8 pad_0x1ac[0x4];
-    base::global::StringPoolEntry* name;  // 0x1b0: a string id
-    u8 pad_0x1b8[0x210 - 0x1b8];
-
-    UnkShockWaveDesc_l4697e8() { fn_71009f35b0(reinterpret_cast<char*>(this)); }
-    ~UnkShockWaveDesc_l4697e8() { fn_71003cc474(reinterpret_cast<UnkShockWaveMember*>(this)); }
-
-    // The string ids live in the description, which its own constructor and destructor manage.
-    CStrId& Effect() { return reinterpret_cast<CStrId&>(effect); }
-    CStrId& Name() { return reinterpret_cast<CStrId&>(name); }
-};
-static_assert(sizeof(UnkShockWaveDesc_l4697e8) == 0x210, "");
-static_assert(__builtin_offsetof(UnkShockWaveDesc_l4697e8, name) == 0x1b0, "");
-
 // Spawns the shock wave described for its owner.
 
-// Picks the field's effect for the AI component's mode and returns the damage that goes with it.
-static inline f32 SetEffect(UnkShockWaveDesc_l4697e8* desc, bool boosted) {
+// Picks the field's damage id for the AI component's mode and returns the damage that goes with it.
+static inline f32 SetDamageId(UnkShockWaveDesc_l4697e8* desc, bool boosted) {
     const UnkAttackTunables_l4697e8& attack = reinterpret_cast<const UnkAttackTunables_l4697e8&>(g_tunable_char_class_attack_component);
     if (boosted) {
-        desc->Effect() = g_unk_71726cbd38;
+        desc->Damage().damage_id = g_unk_71726cbd38;
         return attack.boosted_damage;
     }
-    desc->Effect() = g_unk_71726cbd30;
+    desc->Damage().damage_id = g_unk_71726cbd30;
     return attack.damage;
 }
 
@@ -121,7 +75,7 @@ void fn_71004697e8(CAttack* self) {
     AssignRef(&desc.owner, GetWeakHandle(reinterpret_cast<UnkWeakTarget*>(self->owner)));
     desc.Name() = g_unk_71726cbd28;
     UnkActor* owner = OwnerActor(self);
-    UnkPoint_l4697e8 position = {owner->field_0x44, owner->field_0x54, owner->field_0x64};
+    base::math::Vector3 position(owner->field_0x44, owner->field_0x54, owner->field_0x64);
     desc.radius = radius;
     desc.position = position;
     desc.field_0x130 = field_0x30;
@@ -134,7 +88,7 @@ void fn_71004697e8(CAttack* self) {
     ReflectedObject* object = static_cast<ReflectedObject*>(OwnerActor(self)->field_0x240);
     auto* ai = static_cast<UnkChozoRobotSoldierAI_l4697e8*>(
         fn_710009d50c(object->refl_GetDynamicClass(), fn_710046ea2c()) ? object : nullptr);
-    fn_71008c1538(reinterpret_cast<UnkRequest*>(&desc.damage), SetEffect(&desc, ai->boosted));
+    fn_71008c1538(desc.Request(), SetDamageId(&desc, ai->boosted));
     desc.field_0x1a4 = true;
     desc.tinted = true;
     desc.field_0x1a8 = field_0x38;

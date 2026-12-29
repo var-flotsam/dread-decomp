@@ -49,6 +49,12 @@ static inline char*& Link(char* n, u32 off) {
     return *reinterpret_cast<char**>(n + off);
 }
 
+template <u32 Chain>
+struct UnkStrIdMapNode_A6b73 {
+    base::UnkStrIdMember field_0x0;
+    char field_0x8[Chain - 0x18];
+};
+
 // KeyAndValue: release the value at +8 then the key; otherwise destroy the node.
 template <u32 Chain, bool KeyAndValue, typename F>
 static inline void* Erase(void* map, const CStrId* key, F destroy) {
@@ -81,8 +87,9 @@ static inline void* Erase(void* map, const CStrId* key, F destroy) {
         r = Link<Chain>(n, Chain - 0x10);
     }
     if (KeyAndValue) {
-        destroy(n + 8);
-        reinterpret_cast<base::UnkStrIdMember*>(n)->~UnkStrIdMemberOf();
+        auto* node = reinterpret_cast<UnkStrIdMapNode_A6b73<Chain>*>(n);
+        destroy(node->field_0x8);
+        node->field_0x0.~UnkStrIdMemberOf();
     } else {
         destroy(n);
     }

@@ -3,7 +3,7 @@
 
 // NON_MATCHING(minor): the same instructions in another order or with other registers.
 u32 fn_7101230a00(u8* self) {
-    u32* p = (u32*)(self + 0x0);
+    u32* p = reinterpret_cast<u32*>(self);
     u32 f = *p;
     if (!(f & 4))
         return 0;

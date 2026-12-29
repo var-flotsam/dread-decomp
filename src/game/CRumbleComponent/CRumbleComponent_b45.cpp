@@ -30,6 +30,16 @@ struct UnkRumbleList_b45a2 {
     u32 count;
 };
 
+struct UnkRumbleOwner_b45a2 {
+    u8 pad_0x0[0x48];
+    UnkRumbleList_b45a2 field_0x48;
+};
+
+struct UnkRumbleBase_b45a2 {
+    u8 pad_0x0[0x8];
+    UnkRumbleList_b45a2 field_0x8;
+};
+
 static inline void UnkRumbleMark_b45a2(UnkRumbleList_b45a2* list,
                                        void* object) {
     if (!object)
@@ -43,9 +53,9 @@ static inline void UnkRumbleMark_b45a2(UnkRumbleList_b45a2* list,
 }
 
 void CRumbleComponent_MarkRumbleStopped(u8* self, void* object) {
-    UnkRumbleMark_b45a2(reinterpret_cast<UnkRumbleList_b45a2*>(self + 0x48), object);
+    UnkRumbleMark_b45a2(&reinterpret_cast<UnkRumbleOwner_b45a2*>(self)->field_0x48, object);
 }
 
 void fn_71009da0a8(u8* self, void* object) {
-    UnkRumbleMark_b45a2(reinterpret_cast<UnkRumbleList_b45a2*>(self + 8), object);
+    UnkRumbleMark_b45a2(&reinterpret_cast<UnkRumbleBase_b45a2*>(self)->field_0x8, object);
 }

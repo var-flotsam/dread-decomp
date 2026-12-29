@@ -16,6 +16,7 @@
 #include "game/UnkTU2510.h"
 #include "game/UnkTU376.h"
 #include "game/logic/collision/CCollider.h"
+#include "game/UnkEmmyRegistry_b55.h"
 #include "types.h"
 
 extern const base::global::CStrId g_unk_717271a2c8 __attribute__((visibility("hidden")));
@@ -67,13 +68,6 @@ struct UnkValveEmmyActor_l7b3318 {
 struct UnkValveEmmyEntry_l7b3318 {
     u8 pad_0x0[0x10];
     UnkValveEmmyActor_l7b3318* actor;  // 0x10
-};
-
-struct UnkValveEmmyList_l7b3318 {
-    u8 pad_0x0[8];
-    u32 count;
-    u32 entries[1];  // UnkValveEmmyEntry_l7b3318* entries, 4-byte aligned
-    UnkValveEmmyEntry_l7b3318** Entries() { return reinterpret_cast<UnkValveEmmyEntry_l7b3318**>(entries); }
 };
 
 struct UnkValveMode_l7b3318 {
@@ -131,9 +125,9 @@ static inline bool Overlaps(UnkValve_l7b3318* self, UnkPlayerMovementSource* col
 
 bool fn_71007b3318(UnkSmBase_b60* component) {
     UnkValve_l7b3318* self = reinterpret_cast<UnkValve_l7b3318*>(component);
-    UnkValveEmmyList_l7b3318* list = reinterpret_cast<UnkValveEmmyList_l7b3318*>(g_unk_71726af0a8);
-    UnkValveEmmyEntry_l7b3318** begin = list->Entries();
-    UnkValveEmmyEntry_l7b3318** end = begin + list->count;
+    UnkEmmyList_b55& list = g_unk_71726af0a8->field_0x8;
+    UnkValveEmmyEntry_l7b3318** begin = reinterpret_cast<UnkValveEmmyEntry_l7b3318**>(list.storage);
+    UnkValveEmmyEntry_l7b3318** end = begin + list.count;
     for (UnkValveEmmyEntry_l7b3318** p = begin; p != end; ++p) {
         UnkValveEmmyEntry_l7b3318* entry = *p;
         if (!entry)

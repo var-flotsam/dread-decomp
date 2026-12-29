@@ -15,6 +15,7 @@
 #include "game/UnkGameManagerIdTable.h"
 #include "game/UnkBufferStringPool.h"
 #include "game/UnkCollisionRecord.h"
+#include "game/UnkSubAreaCallbackSets.h"
 #include "game/UnkTU0.h"
 #include "game/UnkTU2577.h"
 #include "game/UnkTU2668.h"
@@ -110,11 +111,6 @@ struct UnkTunable_l0fa290 {
     bool field_0x36a;
 };
 static_assert(__builtin_offsetof(UnkTunable_l0fa290, field_0x36a) == 0x36a, "layout");
-
-struct UnkSubAreaManager_l0fa290 {
-    u8 pad_0x0[0xa60];
-    base::DeferredSet<void> callbacks;  // 0xa60
-};
 
 struct UnkTarget_l0fa290 {
     s32 id;
@@ -241,14 +237,14 @@ static inline char* TeamManager() {
     return instance;
 }
 
-static inline UnkSubAreaManager_l0fa290* SubAreaManager() {
+static inline UnkSubAreaCallbackSets* SubAreaManager() {
     UnkManager* manager = g_unk_7101d47360;
     if (!manager) {
         manager = static_cast<UnkManager*>(AllocateObject(0xae8, 0x3f));
         fn_7100ee1f34(manager);
         g_unk_7101d47360 = manager;
     }
-    return reinterpret_cast<UnkSubAreaManager_l0fa290*>(manager);
+    return reinterpret_cast<UnkSubAreaCallbackSets*>(manager);
 }
 
 void fn_71010fa290(char* object) {
@@ -338,5 +334,5 @@ void fn_71010fa290(char* object) {
     self->field_0x1600 = 0xffff;
     self->vf_0x718();
 
-    self->area.Register<UnkAreaSet_l0fa290>(SubAreaManager(), &UnkSubAreaManager_l0fa290::callbacks);
+    self->area.Register<UnkAreaSet_l0fa290>(SubAreaManager(), &UnkSubAreaCallbackSets::field_0xa60);
 }

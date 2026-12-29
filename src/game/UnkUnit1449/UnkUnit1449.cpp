@@ -7,6 +7,7 @@
 #include "game/CGrappleBeamComponent.h"
 #include "game/CGunComponent.h"
 #include "game/UnkActor.h"
+#include "game/UnkActor1449.h"
 #include "game/UnkGameManagerIdTable.h"
 #include "types.h"
 
@@ -17,7 +18,6 @@ struct CGrappleBeamGun;
 
 struct UnkTarget1449;
 
-struct UnkActor1449;
 bool fn_710099b5b8(UnkActor1449* self, bool face_target);
 
 struct UnkGunSlot1449 {
@@ -34,10 +34,17 @@ static inline const CStrId& Name_1449() {
     return GameManagerIdTable().field_0x1240;
 }
 
+struct UnkState1449 {
+    u8 pad_0x0[0x8];
+    struct {
+        u8 pad_0x0[0x8];
+        UnkActor1449* field_0x8;
+    }* field_0x8;
+};
+
 void fn_710097d71c(char* self) {
-    UnkActor1449* actor = *reinterpret_cast<UnkActor1449**>(*reinterpret_cast<char**>(self + 8) + 8);
-    char* a = *reinterpret_cast<char**>(reinterpret_cast<char*>(actor) + 0x38);
-    UnkAuraGunOwner* owner = static_cast<UnkAuraGunOwner*>((*reinterpret_cast<UnkActor**>(a + 0x30))->field_0x2a8);
+    UnkActor1449* actor = reinterpret_cast<UnkState1449*>(self)->field_0x8->field_0x8;
+    UnkAuraGunOwner* owner = static_cast<UnkAuraGunOwner*>(actor->field_0x38->field_0x30->field_0x2a8);
     fn_7100839ae8(owner, true);
     if (UnkGun1449* gun = reinterpret_cast<UnkGun1449*>(fn_710030c5fc(owner, Name_1449()))) {
         UnkTarget1449* t = gun->slot ? gun->slot->target : nullptr;

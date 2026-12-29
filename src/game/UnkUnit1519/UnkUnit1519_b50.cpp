@@ -5,6 +5,7 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/color/CColor4F.h"
 #include "base/math/CVector.h"
+#include "game/UnkFollowEffect_b0151.h"
 #include "game/UnkTU132.h"
 #include "types.h"
 #include "base/math/CVectorOps.h"
@@ -34,10 +35,17 @@ struct UnkParamBlock_b50a5 {
     UnkParamBinding_b50a5* extra_binding;  // 0x1f8
 };
 
+struct UnkRenderOwner_b50a5 {
+    u8 pad_0x0[0x150];
+    struct {
+        u8 pad_0x0[0x88];
+        UnkParamBlock_b50a5* field_0x88;
+    }* field_0x150;
+};
+
 static inline UnkParamBlock_b50a5* GetBlock_b50a5(char* self) {
-    char* owner = *reinterpret_cast<char**>(self + 0x18);
-    char* render = *reinterpret_cast<char**>(owner + 0x150);
-    return *reinterpret_cast<UnkParamBlock_b50a5**>(render + 0x88);
+    void* owner = reinterpret_cast<UnkFollowEffect_b0151*>(self)->effect;
+    return static_cast<UnkRenderOwner_b50a5*>(owner)->field_0x150->field_0x88;
 }
 
 void fn_7100a0f210(char* self, const UnkVec2_b50a5* pos, f32 value, f32 alpha) {
@@ -61,18 +69,9 @@ void fn_7100a0f210(char* self, const UnkVec2_b50a5* pos, f32 value, f32 alpha) {
 // fn_7100a0f1d0: attach the effect at +0x18 to the scene of the owner's (+0x8, +0x10)
 // holder at +0x228 (fn_71001457fc, flag 1).
 
-struct UnkSceneHolder_b50a5 {
-    u8 unk_0x0[0x50];
-    void* scene;
-};
-
-static inline void* GetScene_b50a5(char* self) {
-    char* owner = *reinterpret_cast<char**>(*reinterpret_cast<char**>(self + 0x8) + 0x10);
-    return (*reinterpret_cast<UnkSceneHolder_b50a5**>(owner + 0x228))->scene;
-}
-
 void fn_7100a0f1d0(char* self) {
-    fn_71001457fc(*reinterpret_cast<void**>(self + 0x18), GetScene_b50a5(self), 1);
+    auto* follow = reinterpret_cast<UnkFollowEffect_b0151*>(self);
+    fn_71001457fc(follow->effect, follow->parent->owner->field_0x228->scene, 1);
 }
 
 // fn_7100a0f2e0: the x/y of a node's position (the translation of its matrix, from the model's
@@ -123,8 +122,16 @@ struct UnkModel_b50a5 {
     UnkOffsetSource_b50a5* offsets;  // 0x158
 };
 
+struct UnkModelOwner_b50a5 {
+    u8 pad_0x0[0x10];
+    struct {
+        u8 pad_0x0[0x10];
+        UnkModel_b50a5* field_0x10;
+    }* field_0x10;
+};
+
 static inline UnkModel_b50a5* GetModel_b50a5(char* self) {
-    return *reinterpret_cast<UnkModel_b50a5**>(*reinterpret_cast<char**>(self + 0x10) + 0x10);
+    return reinterpret_cast<UnkModelOwner_b50a5*>(self)->field_0x10->field_0x10;
 }
 
 UnkVec2Ret_b50a5 fn_7100a0f2e0(char* self, const void* key) {

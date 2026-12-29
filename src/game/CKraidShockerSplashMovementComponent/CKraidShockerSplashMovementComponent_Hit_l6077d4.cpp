@@ -15,6 +15,7 @@
 #include "game/CShockWaveComponent.h"
 #include "game/GetScaledBoneChainMatrixById.h"
 #include "game/UnkAcidBlobPart_ovb0135.h"
+#include "game/UnkShockWaveDesc_l4697e8.h"
 #include "game/UnkSwitchObject.h"
 #include "game/UnkTU133.h"
 #include "game/UnkTU1370.h"
@@ -56,50 +57,6 @@ struct UnkShockerComponent_l6077d4 {
     u8 pad_0x0[0x284];
     f32 halfWidth;  // 0x284
 };
-
-// The shock wave description fn_71009f35b0 builds (0x210 bytes) and fn_71003cc474 destroys; fn_71009f51f8
-// spawns the wave it describes for an owner.
-struct UnkShockWaveDesc_l6077d4 {
-    u8 pad_0x0[0x8];
-    u8 request[0xb8];                       // 0x8
-    base::global::StringPoolEntry* effect;  // 0xc0: a string id
-    u8 pad_0xc8[0x38];
-    f32 field_0x100;
-    u8 pad_0x104[0x8];
-    u32 field_0x10c;
-    bool field_0x110;
-    u8 pad_0x111[3];
-    base::math::Vector3 position;  // 0x114
-    bool field_0x120;
-    u8 pad_0x121[3];
-    f32 field_0x124;
-    u8 pad_0x128[0x8];
-    f32 field_0x130;
-    f32 field_0x134;
-    bool field_0x138;
-    u8 pad_0x139[0x4f];
-    WeakHandle* owner;  // 0x188
-    u8 pad_0x190[0x20];
-    base::global::StringPoolEntry* name;  // 0x1b0: a string id
-    u8 pad_0x1b8[0x10];
-    f32 speed;      // 0x1c8
-    f32 direction;  // 0x1cc
-    f32 field_0x1d0;
-    f32 field_0x1d4;
-    u8 pad_0x1d8[0x24];
-    bool field_0x1fc;
-    u8 pad_0x1fd[3];
-    f32 field_0x200;
-    u8 pad_0x204[0xc];
-
-    UnkShockWaveDesc_l6077d4() { fn_71009f35b0(reinterpret_cast<char*>(this)); }
-    ~UnkShockWaveDesc_l6077d4() { fn_71003cc474(reinterpret_cast<UnkShockWaveMember*>(this)); }
-
-    CStrId& Effect() { return reinterpret_cast<CStrId&>(effect); }
-    CStrId& Name() { return reinterpret_cast<CStrId&>(name); }
-    UnkRequest* Request() { return reinterpret_cast<UnkRequest*>(request); }
-};
-static_assert(sizeof(UnkShockWaveDesc_l6077d4) == 0x210, "shock wave description layout");
 
 struct UnkShockerSplash_l6077d4 {
     u8 pad_0x0[0x30];
@@ -177,9 +134,9 @@ static inline UnkSwitchObject* BeamOf(UnkWorld* world, u64 hash) {
     return reinterpret_cast<UnkSwitchObject*>(part);
 }
 
-static inline WeakHandle* Spawn(UnkShockWaveDesc_l6077d4* desc, UnkShockerActor_l6077d4* owner) {
+static inline WeakHandle* Spawn(UnkShockWaveDesc_l4697e8* desc, UnkShockerActor_l6077d4* owner) {
     UnkWeakTarget* wave = reinterpret_cast<UnkWeakTarget*>(
-        fn_71009f51f8(reinterpret_cast<UnkShockWaveDesc_l4697e8*>(desc), reinterpret_cast<UnkActor*>(owner)));
+        fn_71009f51f8(desc, reinterpret_cast<UnkActor*>(owner)));
     return wave ? GetWeakHandle(wave) : nullptr;
 }
 
@@ -189,18 +146,18 @@ bool fn_71006077d4(UnkShockerSplash_l6077d4* self, UnkShockerOther_l6077d4* othe
         return false;
     if (!other->field_0x240 && !other->field_0x200 && self->time == 0.0f) {
         // Spawn the two shock waves and show the beams at their fronts.
-        UnkShockWaveDesc_l6077d4 desc;
+        UnkShockWaveDesc_l4697e8 desc;
         AssignRef(&desc.owner, GetWeakHandle(self->owner));
         desc.Name() = g_unk_71726f44b0;
         desc.position = self->owner->transform.GetTranslation();
         desc.field_0x120 = true;
-        desc.field_0x124 = 100.0f;
+        desc.radius = 100.0f;
         desc.field_0x130 = 0.1f;
         desc.field_0x134 = -1.0f;
-        desc.field_0x10c = 1;
+        desc.kind = 1;
         UnkRequest* request = desc.Request();
-        desc.Effect() = g_unk_71726f44b8;
-        f32 value = desc.field_0x100;
+        desc.Damage().damage_id = g_unk_71726f44b8;
+        f32 value = desc.Damage().amount;
         Get(reinterpret_cast<UnkShockerTunable_l6077d4*>(&g_tunable_char_class_attack_component),
             g_unk_71726f44b8.data->Key(), &value);
         fn_71008c1538(request, value);

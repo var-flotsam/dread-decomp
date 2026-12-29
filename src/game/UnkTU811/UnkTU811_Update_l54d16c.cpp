@@ -34,6 +34,7 @@
 #include "game/UnkNavMeshManager.h"
 #include "game/UnkSceneObject.h"
 #include "game/UnkTU1176.h"
+#include "game/UnkTU1176NamedList.h"
 #include "game/UnkTU140.h"
 #include "game/UnkTU1444.h"
 #include "game/UnkTU2510.h"
@@ -805,9 +806,9 @@ void fn_710054d16c(UnkEmmyAI_l54d16c* self, f32 dt) {
                 for (CStrId* door = zone->doors.data; door != doors_end; ++door) {
                     if (UnkNamedEntry_7100772cb0* entry = fn_7100772cb0(self->central.Get(), door)) {
                         if ((*it)->active)
-                            fn_710110f744(self, reinterpret_cast<char*>(entry) + 0x58);
+                            fn_710110f744(self, entry->field_0x58);
                         else
-                            fn_710110f8ac(self, reinterpret_cast<char*>(entry) + 0x58);
+                            fn_710110f8ac(self, entry->field_0x58);
                     }
                 }
             }

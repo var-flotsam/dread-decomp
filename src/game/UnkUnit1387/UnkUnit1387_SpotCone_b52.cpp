@@ -4,33 +4,11 @@
 // +0xb8, clamped to 0..180 degrees, the outer one raised to 5 first) with the cosines of their halves; the light is marked dirty
 // (+0x1b8).
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "game/UnkSceneLight_0x140.h"
 #include "game/UnkTU290.h"
 #include "types.h"
 
 extern "C" f32 cosf(f32);
-
-struct UnkSpotLightData_b52 {
-    u8 unk_0x0[0x7c];
-    f32 intensity;   // 0x7c
-    u8 unk_0x80[4];
-    f32 inner;       // 0x84
-    f32 outer;       // 0x88
-    f32 inner_cos;   // 0x8c
-    f32 outer_cos;   // 0x90
-    u8 unk_0x94[0x124];
-    bool dirty;      // 0x1b8
-};
-
-struct UnkSpotLightRender_b52 {
-    u8 unk_0x0[0x78];
-    UnkSpotLightData_b52* data;
-};
-
-struct UnkSpotLight_b52 {
-    u8 unk_0x0[0x20];
-    u8 field_0x20[0x118];
-    UnkSpotLightRender_b52* render;  // 0x138
-};
 
 struct UnkSpotLightComponent_b52 {
     u8 unk_0x0[0xac];
@@ -39,7 +17,7 @@ struct UnkSpotLightComponent_b52 {
     f32 inner;      // 0xb4
     f32 outer;      // 0xb8
     u8 unk_0xbc[0x64];
-    UnkSpotLight_b52* light;  // 0x120
+    UnkSceneLight_0x140* light;  // 0x120
 };
 
 typedef f32 UnkAliasF32_b52;
@@ -62,15 +40,15 @@ void fn_71008e9f70(UnkSpotLightComponent_b52* self) {
     f32 range = self->range;
     f32 inner = self->inner;
     f32 outer = self->outer;
-    *reinterpret_cast<UnkAliasF32_b52*>(&self->light->render->data->intensity) = Max_b52(intensity, 0.0f);
-    fn_710020c9ac(self->light->field_0x20, Max_b52(range, 5.0f));
-    UnkSpotLightData_b52* data = self->light->render->data;
+    *reinterpret_cast<UnkAliasF32_b52*>(&self->light->field_0x138->field_0x78->field_0x7c) = Max_b52(intensity, 0.0f);
+    fn_710020c9ac(&self->light->field_0x20, Max_b52(range, 5.0f));
+    UnkSceneLightSource* data = self->light->field_0x138->field_0x78;
     f32 a = Angle_b52(inner, 0.0f);
-    data->inner = a;
-    data->inner_cos = HalfCos_b52(a);
-    data = self->light->render->data;
+    data->field_0x84 = a;
+    data->field_0x8c = HalfCos_b52(a);
+    data = self->light->field_0x138->field_0x78;
     a = Angle_b52(outer, 5.0f);
-    data->outer = a;
-    data->outer_cos = HalfCos_b52(a);
-    data->dirty = true;
+    data->field_0x88 = a;
+    data->field_0x90 = HalfCos_b52(a);
+    data->field_0x1b8 = true;
 }

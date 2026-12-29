@@ -3,6 +3,7 @@
 // fn_710019dbf4 (src/game/UnkUnit224/fn_710019db08.cpp). Units 255 and 257 hold the same
 // code for different layouts.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "game/UnkTextNode257.h"
 #include "types.h"
 
 struct UnkModePart257 {
@@ -12,17 +13,10 @@ struct UnkModePart257 {
     s32 field_c;
 };
 
-struct UnkModeOwner257 {
-    u8 pad_0x0[0x78];
-    UnkModePart257* part;  // 0x78
-    u8 pad_after_part[0xd8 - 0x78 - 8];
-    s32 mode;  // 0xd8
-};
+struct UnkModeOwner257;
 
-struct UnkBlendLayer224;
-void fn_710019dbf4(UnkBlendLayer224* self);
-
-void fn_71001c465c(UnkModeOwner257* self, s32 mode) {
+void fn_71001c465c(UnkModeOwner257* owner, s32 mode) {
+    UnkTextNode257* self = reinterpret_cast<UnkTextNode257*>(owner);
     self->mode = mode;
     s32 value;
     if (mode == 0) {
@@ -32,7 +26,7 @@ void fn_71001c465c(UnkModeOwner257* self, s32 mode) {
     } else {
         return;
     }
-    UnkModePart257* part = self->part;
+    UnkModePart257* part = reinterpret_cast<UnkModePart257*>(self->layer);
     part->field_a = 0;
     part->field_b = 6;
     part->field_c = value;

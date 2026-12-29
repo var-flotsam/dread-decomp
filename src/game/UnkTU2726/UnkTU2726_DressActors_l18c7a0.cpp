@@ -19,6 +19,7 @@
 #include "game/UnkItemProperties.h"
 #include "game/UnkTU0.h"
 #include "game/UnkTU1730.h"
+#include "game/UnkEnvironmentFade.h"
 #include "game/UnkTU2553.h"
 #include "game/UnkTU2607.h"
 #include "game/UnkTU341.h"
@@ -87,11 +88,6 @@ struct UnkPlayerView_l18c7a0 {
     }
 };
 static_assert(__builtin_offsetof(UnkPlayerView_l18c7a0, timeline) == 0x2e8, "layout");
-
-struct UnkEnvironmentManager_l18c7a0 {
-    u8 pad_0x0[0x28];
-    u8 fade[0x4a0];  // an UnkEnvironmentFade (src/game/UnkEnvironmentFade.cpp)
-};
 
 static inline UnkPlacedActor_l18c7a0* Target_l18c7a0(WeakHandle* handle) {
     return handle ? reinterpret_cast<UnkPlacedActor_l18c7a0*>(handle->target) : nullptr;
@@ -191,6 +187,6 @@ void fn_710118c7a0(UnkIngameMenu_l18c7a0* self) {
         fn_7100d8ced8(environment);
         g_unk_7101d47368 = environment;
     }
-    FadeTo_l18c7a0(reinterpret_cast<UnkEnvironmentFade*>(static_cast<UnkEnvironmentManager_l18c7a0*>(environment)->fade),
+    FadeTo_l18c7a0(&static_cast<UnkEnvironmentManager*>(environment)->fade,
                    CColor4F(1.0f, 1.0f, 1.0f, 1.0f), 0.0f);
 }

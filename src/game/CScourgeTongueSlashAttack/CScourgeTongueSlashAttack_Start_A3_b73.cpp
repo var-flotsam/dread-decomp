@@ -14,6 +14,7 @@
 #include "game/CAnimationComponent.h"
 #include "game/UnkAttack.h"
 #include "game/UnkManager_71726af468.h"
+#include "game/UnkScourgeAI_l69f728.h"
 #include "game_s2/UnkParams.h"
 #include "game_s2/WeakHandle.h"
 #include "types.h"
@@ -52,8 +53,8 @@ struct UnkScourgeAttack_A3_b73 {
     UnkScourgeTrackLink_A3_b73 link;  // 0x40
     UnkWeakRef handle;            // 0x58
     f32 field_0x60;
-    u32 field_0x64;
-    u32 field_0x68;
+    f32 field_0x64;
+    f32 field_0x68;
 };
 
 void fn_710069b178(UnkScourgeAttack_A3_b73* self) {
@@ -98,9 +99,9 @@ void fn_710069b178(UnkScourgeAttack_A3_b73* self) {
     }
     if (ReflectedObject* ai = self->owner->field_0x240) {
         if (fn_710009d50c(ai->refl_GetDynamicClass(), fn_710069ef44())) {
-            u32* pair = reinterpret_cast<u32*>(reinterpret_cast<char*>(ai) + 0x14740);
-            self->field_0x64 = pair[0];
-            self->field_0x68 = pair[1];
+            const UnkScourgeAimDefaults_l69f728& pair = reinterpret_cast<UnkScourgeAI_l69f728*>(ai)->aimDefaults;
+            self->field_0x64 = pair.angle;
+            self->field_0x68 = pair.distance;
             fn_710069f43c(ai);
         }
     }

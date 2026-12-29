@@ -26,6 +26,7 @@
 #include "game/UnkTU2547.h"
 #include "game/UnkTU2553.h"
 #include "game/UnkTU2577.h"
+#include "game/UnkEmmyRegistry_b55.h"
 #include "types.h"
 
 using base::global::CStrId;
@@ -79,11 +80,6 @@ struct UnkAreaUnitEntry_l7ebd0c {
 struct UnkForcedArea_l7ebd0c {
     u8 pad_0x0[0x18];
     void* owner;  // 0x18
-};
-
-struct UnkEmmyRegistryView_l7ebd0c {
-    u8 pad_0x0[0x8];
-    u32 count;  // 0x8
 };
 
 static inline UnkDoorRegistry_b61* Registry() {
@@ -181,7 +177,7 @@ void fn_71007ebd0c(UnkDoorLifeShield_b56* component) {
     }
 
     if (fn_71007ea250(static_cast<UnkWeakTarget*>(self->owner)) &&
-        reinterpret_cast<UnkEmmyRegistryView_l7ebd0c*>(g_unk_71726af0a8)->count) {
+        g_unk_71726af0a8->field_0x8.count) {
         UnkDoorList_b0193* doors = fn_71007b5d90();
         for (ReflectedObject **it = doors->items, **end = it + doors->count; it != end; ++it) {
             if (!*it)

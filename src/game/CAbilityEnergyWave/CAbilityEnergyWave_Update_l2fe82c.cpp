@@ -43,7 +43,7 @@ void fn_71002fe82c(CAbilityComponent* self, f32 dt) {
     fn_71010c4234(reinterpret_cast<char*>(self));
     if (!fn_710024fbc8(self) || fn_7101196fd8(g_unk_7101d47330))
         return;
-    if (reinterpret_cast<u8*>(g_unk_7101d47310)[0x1af0]) {
+    if (g_unk_7101d47310->field_0x1af0) {
         if (!self->field_0xd1)
             self->field_0xd1 = true;
     } else if (self->field_0xd1) {

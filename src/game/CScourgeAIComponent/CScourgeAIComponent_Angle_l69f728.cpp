@@ -5,22 +5,13 @@
 #include <math.h>
 
 #include "base/math/CVector.h"
+#include "game/UnkScourgeAI_l69f728.h"
 #include "types.h"
 
 using base::math::CVector3D;
 
 struct UnkScourgeAI_b66a4;
 struct UnkScourgeAI_710069f92c;
-
-struct UnkScourgeAimDefaults_l69f728 {
-    f32 angle;
-    f32 distance;
-};
-
-struct UnkScourgeAI_l69f728 {
-    u8 pad_0x0[0x14740];
-    UnkScourgeAimDefaults_l69f728 aimDefaults;  // 0x14740
-};
 
 bool fn_710069f92c(UnkScourgeAI_710069f92c* self, base::math::CVector3D* out);
 

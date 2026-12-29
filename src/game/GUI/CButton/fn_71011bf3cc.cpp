@@ -12,6 +12,7 @@
 #include "game/GUI/CAmiiboComposition.h"
 #include "game/GUI/CButton.h"
 #include "game/GUI/CList.h"
+#include "game/GUI/UnkGuiObjectSub_0x118.h"
 #include "game/UnkButtonClassData_l1c1530.h"
 #include "game/UnkGuiDisplayObject.h"
 #include "game/UnkGuiRoot.h"
@@ -23,12 +24,6 @@
 using base::global::CRntString;
 using base::global::CStrId;
 
-// What the target hands out to be watched: a set at +0x18.
-struct UnkButtonWatched_l1bf3cc {
-    u8 pad_0x0[0x18];
-    base::DeferredSet<void> watchers;
-};
-
 struct UnkButtonTarget_l1bf3cc {
     void** vtable;
     u8 pad_0x8[0x18];
@@ -39,8 +34,8 @@ struct UnkButtonTarget_l1bf3cc {
         ++name.data->reads;
         return name.data->String().key;
     }
-    UnkButtonWatched_l1bf3cc* vf_0x1f8() {
-        return reinterpret_cast<UnkButtonWatched_l1bf3cc* (*)(UnkButtonTarget_l1bf3cc*)>(vtable[0x1f8 / 8])(this);
+    UnkGuiObjectSub_0x118* vf_0x1f8() {
+        return reinterpret_cast<UnkGuiObjectSub_0x118* (*)(UnkButtonTarget_l1bf3cc*)>(vtable[0x1f8 / 8])(this);
     }
 };
 
@@ -88,12 +83,12 @@ void fn_71011bf3cc(UnkButtonAccept_l1bf3cc* self) {
         if (accepted) {
             fn_710002fd10(&g_unk_717271e8f8->field_0xca8, &g_unk_7172a0d340.name);
             base::DeferredSet<void>** watch = &self->watch;
-            UnkButtonWatched_l1bf3cc* watched = self->target->vf_0x1f8();
+            UnkGuiObjectSub_0x118* watched = self->target->vf_0x1f8();
             if (*watch) {
                 fn_71004f3ea4(*watch, watch);
                 *watch = nullptr;
             }
-            *watch = &watched->watchers;
+            *watch = &watched->field_0x18;
             fn_71004f3cf0(*watch, watch);
             return;
         }

@@ -6,6 +6,7 @@
 #include "base/reflection/UnkReflCast.h"
 #include "game/UnkAttack.h"
 #include "game_s2/WeakHandle.h"
+#include "reflected/CKraidAIComponent.h"
 #include "types.h"
 
 using base::reflection::ReflectedObject;
@@ -26,6 +27,7 @@ void fn_71005f4444(UnkKraidFierceSwipe* self) {
     }
     fn_71005f2020(self);
     ReflectedObject* ai = static_cast<ReflectedObject*>(self->field_0x8->field_0x240);
-    char* kraid = reinterpret_cast<char*>(fn_710009d50c(ai->refl_GetDynamicClass(), fn_71005fac74()) ? ai : nullptr);
-    kraid[0x149e1] = true;
+    auto* kraid = reinterpret_cast<CKraidAIComponent*>(
+        fn_710009d50c(ai->refl_GetDynamicClass(), fn_71005fac74()) ? ai : nullptr);
+    kraid->field_0x149e1 = true;
 }

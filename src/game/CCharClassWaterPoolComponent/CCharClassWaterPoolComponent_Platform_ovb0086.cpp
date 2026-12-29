@@ -9,11 +9,11 @@
 #include "base/global/CStrId.h"
 #include "game/CCharClassLavaPoolComponent.h"
 #include "game/CCharClassLiquidPoolComponent.h"
-#include "game/CCharClassWaterPoolComponent.h"
 #include "game/CLiquidSimulationComponent.h"
 #include "game/UnkComponent.h"
 #include "game/UnkTU2506.h"
 #include "game/UnkTU365.h"
+#include "game/UnkWaterPool.h"
 #include "game/UnkWaterPoolPlatform_b0086.h"
 #include "game/UnkXformNode.h"
 #include "game_s2/WeakHandle.h"
@@ -111,19 +111,16 @@ struct UnkWaterPoolComponent_b0086 {
     virtual void vf_0x168();
     virtual void vf_0x170();
     virtual base::math::Vector3 vf_0x178();
-    u8 pad_0x8[0x28];
-    void* field_0x30;
-    u8 pad_0x38[0xc88 - 0x38];
-    WeakHandle* platform;  // 0xc88
 };
 
-void fn_7100909368(UnkWaterPoolComponent_b0086* self) {
-    CCharClassLiquidPoolComponent_ResetLevelAndSurfaceBox(self);
-    UnkWaterPoolPlatform_b0086* platform = fn_71008fbfc0(self->field_0x30);
+void fn_7100909368(UnkWaterPoolComponent_b0086* component) {
+    CCharClassLiquidPoolComponent_ResetLevelAndSurfaceBox(component);
+    UnkWaterPool* self = reinterpret_cast<UnkWaterPool*>(component);
+    UnkWaterPoolPlatform_b0086* platform = fn_71008fbfc0(self->owner);
     if (!platform)
         return;
-    fn_7100905bdc(platform, self->vf_0x178().x, false);
-    AssignRef(&self->platform, GetWeakHandle(platform));
+    fn_7100905bdc(platform, component->vf_0x178().x, false);
+    AssignRef(&self->field_0xc88, GetWeakHandle(platform));
 }
 
 using base::global::StringPoolEntry;
@@ -144,15 +141,6 @@ static inline UnkManager_7100863a8c* CollisionManager() {
     return g_unk_71726a4788;
 }
 
-// An engine array (base::global::CRntVector's layout) whose elements need no destructor here.
-struct UnkWaterPoolArray_b0086 {
-    void* data;
-    u32 count;
-    u32 capacity;
-    u8 pad_0x10[0x10];
-    base::IAllocator* allocator;  // +0x20
-};
-
 // Releases a string id in two steps (the id and its count reloaded after the decrement).
 static inline void ReleaseId(StringPoolEntry** id) {
     if (StringPool* pool = g_string_pool) {
@@ -167,40 +155,29 @@ static inline void ReleaseId(StringPoolEntry** id) {
     }
 }
 
-struct UnkWaterPoolComponent2_b0086 : UnkBaseComponent {
-    u8 pad_0x40[0xc90 - 0x40];
-    UnkWaterPoolArray_b0086 callbacks;  // 0xc90, the callback sets (fn_710090dbb4.cpp)
-    u8 pad_0xcb8[0x10];
-    StringPoolEntry* field_0xcc8;  // CStrId
-    UnkOwnedStrIdTable field_0xcd0;
-    u8 pad_0xcf8[8];
-    UnkWaterPoolArray_b0086 field_0xd00;
-    StringPoolEntry* field_0xd28;  // CStrId
-    u8 pad_0xd30[8];
-    UnkCollisionObject* collision;  // 0xd38
-};
-static_assert(__builtin_offsetof(UnkWaterPoolComponent2_b0086, collision) == 0xd38, "layout");
+struct UnkWaterPoolComponent2_b0086;
 
 // The destructor: the collision object is handed back to the collision manager, the members are
 // released in reverse order, then the base destructor runs.
-void fn_7100908424(UnkWaterPoolComponent2_b0086* self) {
+void fn_7100908424(UnkWaterPoolComponent2_b0086* component) {
+    UnkWaterPool* self = reinterpret_cast<UnkWaterPool*>(component);
     self->vtable = g_unk_7101a80ed8 + 2;
-    if (self->collision) {
-        fn_7100d46c60(CollisionManager(), self->collision);
-        self->collision = nullptr;
+    if (self->field_0xd38) {
+        fn_7100d46c60(CollisionManager(), self->field_0xd38);
+        self->field_0xd38 = nullptr;
     }
-    ReleaseId(&self->field_0xd28);
+    ReleaseId(&self->field_0xd28.data);
     if (self->field_0xd00.data) {
         self->field_0xd00.count = 0;
         self->field_0xd00.allocator->Free(self->field_0xd00.data);
         self->field_0xd00.capacity = 0;
     }
-    self->field_0xcd0.~UnkOwnedStrIdTable();
-    ReleaseId(&self->field_0xcc8);
-    if (self->callbacks.data) {
-        fn_710090d2f4(reinterpret_cast<UnkCallbackSetVector_7101a33fa0*>(&self->callbacks), 0);
-        self->callbacks.allocator->Free(self->callbacks.data);
-        self->callbacks.capacity = 0;
+    reinterpret_cast<UnkOwnedStrIdTable*>(&self->field_0xcc0.ids)->~UnkOwnedStrIdTable();
+    ReleaseId(&self->field_0xcc0.name.data);
+    if (self->entries.data) {
+        fn_710090d2f4(reinterpret_cast<UnkCallbackSetVector_7101a33fa0*>(&self->entries), 0);
+        self->entries.allocator->Free(self->entries.data);
+        self->entries.capacity = 0;
     }
-    CCharClassLiquidPoolComponent_Destroy(self);
+    CCharClassLiquidPoolComponent_Destroy(reinterpret_cast<UnkBaseComponent*>(self));
 }

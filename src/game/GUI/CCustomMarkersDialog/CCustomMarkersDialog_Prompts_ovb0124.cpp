@@ -11,6 +11,7 @@
 #include "game/GUI/CAmiiboComposition.h"
 #include "game/GUI/CCustomMarkersDialog.h"
 #include "game/GUI/CPopUpComposition.h"
+#include "game/GUI/UnkGuiObjectSub_0x118.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkGuiDisplayObject.h"
 #include "game/UnkTU32.h"
@@ -110,13 +111,6 @@ struct UnkMarkersHashed_ovb0124 {
     u64 hash;  // 0x30
 };
 
-struct UnkMarkersPanelState_ovb0124 {
-    u8 pad_0x0[0x11];
-    bool closed;  // 0x11
-    u8 pad_0x12[0x6];
-    base::DeferredSet<void> field_0x18;
-};
-
 struct UnkMarkersRegView_ovb0124 {
     base::DeferredSet<void>* set;
     u64 field_0x8;
@@ -153,9 +147,9 @@ void fn_7100afd4c0(UnkMarkersDialog_ovb0124* self) {
                               reinterpret_cast<UnkMarkersHashed_ovb0124*>(name.data)->hash);
     }
     if (panel) {
-        auto* state = reinterpret_cast<UnkMarkersPanelState_ovb0124* (*)(UnkGuiDisplayObject*)>(
+        auto* state = reinterpret_cast<UnkGuiObjectSub_0x118* (*)(UnkGuiDisplayObject*)>(
             (*reinterpret_cast<void***>(panel))[0x1f8 / 8])(panel);
-        if (state && !state->closed) {
+        if (state && !state->field_0x11) {
             UnkMarkersRegView_ovb0124* r = &self->registration;
             if (r->set) {
                 fn_71004f3ea4(r->set, r);

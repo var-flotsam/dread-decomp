@@ -4,6 +4,7 @@
 #include "base/global/CRntVector.h"
 #include "base/reflection/CTypedValue.h"
 #include "base/reflection/UnkReflValue.h"
+#include "game/UnkGridCells.h"
 #include "types.h"
 
 using base::global::CRntVector;
@@ -14,27 +15,9 @@ struct FunctionArguments;
 
 extern char g_type_CRntVector_unsigned[];  // the type object of CRntVector<unsigned int>
 
-struct UnkGridCells_le7c6fc {
-    u8 pad_0x0[0x20];
-    u32 blocks[0x17cf];  // 0x20
-    u32 count;           // 0x5f5c
-
-    CRntVector<u32> GetBlocks() const {
-        const u32 n = count;
-        CRntVector<u32> result(0xf);
-        result.Reserve(n);
-        for (u32 i = 0; i < count; ++i) {
-            const u32 block = blocks[i];
-            result.PushBackCopy(block);
-        }
-        return result;
-    }
-};
-static_assert(__builtin_offsetof(UnkGridCells_le7c6fc, count) == 0x5f5c, "layout");
-
 struct UnkGridCellsRef_le7c6fc {
     void* field_0x0;
-    UnkGridCells_le7c6fc* object;  // 0x8
+    UnkGridCells* object;  // 0x8
 };
 
 base::reflection::CTypedValue fn_7100e7c6fc(void* data, void* object, base::reflection::FunctionArguments* args) {

@@ -6,6 +6,7 @@
 #include "game/CCharacterMovement.h"
 #include "game/CFrozenComponent.h"
 #include "game/CMovementComponent.h"
+#include "game/UnkSettings_1441.h"
 #include "game/UnkXformNode.h"
 #include "types.h"
 
@@ -82,16 +83,11 @@ static_assert(__builtin_offsetof(UnkMovement_l9698f8, body) == 0x280, "layout");
 static_assert(__builtin_offsetof(UnkMovement_l9698f8, target) == 0x338, "layout");
 static_assert(__builtin_offsetof(UnkMovement_l9698f8, state) == 0x6f8, "layout");
 
-struct UnkSettings_l9698f8 {
-    u8 pad_0x0[0x69];
-    bool enabled;
-};
-
 struct UnkDriver_l9698f8 {
     u8 pad_0x0[0x30];
     UnkOwner_l9698f8* owner;          // 0x30
     UnkMovement_l9698f8* movement;    // 0x38
-    UnkSettings_l9698f8* settings;    // 0x40
+    UnkSettings_1441* settings;    // 0x40
     u8 pad_0x48[0xfc - 0x48];
     f32 time;   // 0xfc
     f32 speed;  // 0x100

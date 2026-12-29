@@ -4,23 +4,14 @@
 // fn_710110f97c unless its flag at +0x5c5 is set.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CAbilityEnergyWave.h"
+#include "game/UnkEmmyRegistry_b55.h"
 #include "game/UnkTU2702.h"
 #include "types.h"
-
-struct UnkEmmyRegistry_b55;
 
 struct UnkEmmyEntry_A5_b69 {
     u8 pad_0x0[0x10];
     void* emmy;
 };
-
-#pragma pack(push, 4)
-struct UnkEmmyRegistry_A5_b69 {
-    u8 pad_0x0[0x8];
-    u32 count;
-    UnkEmmyEntry_A5_b69* items[1];  // 0xc, 4-byte aligned
-};
-#pragma pack(pop)
 
 struct UnkWaterPlatformUsable_A5_b69 {
     u8 pad_0x0[0x5c5];
@@ -31,11 +22,12 @@ struct UnkWaterPlatformUsable_A5_b69 {
 
 template <void (*Notify)(void*, void*)>
 static inline void NotifyAll(UnkWaterPlatformUsable_A5_b69* self) {
-    UnkEmmyRegistry_A5_b69* registry = reinterpret_cast<UnkEmmyRegistry_A5_b69*>(g_unk_71726af0a8);
-    u64 bytes = (u64)registry->count * sizeof(void*);
+    UnkEmmyList_b55& list = g_unk_71726af0a8->field_0x8;
+    u64 bytes = (u64)list.count * sizeof(void*);
     // the byte size, not the count, is tested for zero
     asm("" : "+r"(bytes));
-    for (UnkEmmyEntry_A5_b69 **it = registry->items, **end = (UnkEmmyEntry_A5_b69**)((char*)it + bytes); it != end; ++it)
+    for (UnkEmmyEntry_A5_b69 **it = reinterpret_cast<UnkEmmyEntry_A5_b69**>(list.storage),
+         **end = (UnkEmmyEntry_A5_b69**)((char*)it + bytes); it != end; ++it)
         Notify(*it ? (*it)->emmy : nullptr, self->block);
 }
 

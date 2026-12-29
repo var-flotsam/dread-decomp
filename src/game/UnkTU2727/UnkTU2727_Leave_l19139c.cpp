@@ -3,6 +3,7 @@
 // video, and hands over to the game manager.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/snd/UnkSound.h"
+#include "base/snd/UnkSoundMgr.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkGuiDisplayObject.h"
 #include "game/UnkGuiRoot.h"
@@ -123,7 +124,7 @@ void fn_710119139c(UnkMainMenu_l19139c* self, char* screen) {
     }
 
     fn_7100108ad4(g_unk_7101d4d820, 5, false, 0.2f);
-    fn_71000fbe1c(reinterpret_cast<UnkRampTable*>(reinterpret_cast<u8*>(g_unk_7101d4d820) + 8), 5, 0.0f, 0.3f);
+    fn_71000fbe1c(reinterpret_cast<UnkRampTable*>(&g_unk_7101d4d820->field_0x8), 5, 0.0f, 0.3f);
     UnkGameManager* manager = g_unk_7101d47310;
     reinterpret_cast<UnkGameManagerView_l19139c*>(manager)->state = 3;
     fn_7100e01164(manager, false);

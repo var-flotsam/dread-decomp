@@ -14,6 +14,7 @@
 #include "base/math/CVector.h"
 #include "base/math/CVector4D.h"
 #include "base/global/CRntVector.h"
+#include "game/UnkEnvironmentFade.h"
 #include "game/UnkTU2607.h"
 #include "types.h"
 
@@ -25,8 +26,6 @@ using base::math::CVector3D;
 using base::math::CVector4D;
 using base::math::UnkVector4D;
 
-// The fading render settings (src/game/UnkEnvironmentFade.cpp).
-struct UnkEnvironmentFade;
 using UnkEnvFadeColor = base::math::UnkVector4D;
 
 // STransition (reflection; 0x10 bytes): the preset the transition is from (sPreset). The times
@@ -172,8 +171,7 @@ struct UnkEnvironmentVisuals {
     u8 pad_0x0[0x18];
     CStrId field_0x18;                     // the name of the preset applied last
     const UnkEnvironmentData* field_0x20;  // that preset
-
-    UnkEnvironmentFade* Fade() { return reinterpret_cast<UnkEnvironmentFade*>(reinterpret_cast<char*>(this) + 0x28); }
+    UnkEnvironmentFade field_0x28;
 };
 
 // The fading settings' setters (unit 2607; src/game/UnkEnvironmentFade.cpp defines the first
@@ -222,7 +220,7 @@ void fn_7100d8e398(UnkEnvironmentVisuals* self, const UnkEnvironmentData* data, 
     if (!data)
         return;
     if (self->field_0x18.data == &g_string_pool->empty || force) {
-        UnkEnvironmentFade* fade = self->Fade();
+        UnkEnvironmentFade* fade = &self->field_0x28;
         fn_7100f97f64(0.0f, fade, &data->field_0x4);
         fn_7100f9800c(data->field_0x18, 0.0f, fade);
         fn_7100f98094(fade, data->field_0x20, 0.0f);
@@ -260,7 +258,7 @@ void fn_7100d8e398(UnkEnvironmentVisuals* self, const UnkEnvironmentData* data, 
         s64 key = PresetKey(self->field_0x18.data);
 
         const UnkFogTransition_UnkEnvironmentVisuals* fog = FindTransition(data->field_0x40, key);
-        UnkEnvironmentFade* fade = self->Fade();
+        UnkEnvironmentFade* fade = &self->field_0x28;
         fn_7100f97f64(fog ? fog->time[0] : data->field_0x0, fade, &data->field_0x4);
         fn_7100f9800c(data->field_0x18, fog ? fog->time[1] : data->field_0x14, fade);
         fn_7100f98094(fade, data->field_0x20, fog ? fog->time[2] : data->field_0x1c);

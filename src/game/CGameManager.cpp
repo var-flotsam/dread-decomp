@@ -6,6 +6,7 @@
 #include "base/global/CRntString.h"
 #include "base/global/UnkTwoStepStrId.h"
 #include "base/snd/CSoundSystem.h"
+#include "base/snd/UnkSoundMgr.h"
 #include "game/CAbilityShinespark.h"
 #include "game/CBTObserverComponent.h"
 #include "game/CBlackboard.h"
@@ -629,7 +630,7 @@ void fn_7100df19c0(UnkGameManager* self) {
     const auto& tunable =
         reinterpret_cast<const base::snd::CSoundSystemATK::CTunableSoundSystemATK&>(g_tunable_sound_system_atk);
     f32 volume = tunable.fSfxVolume;
-    fn_71000fbe1c(reinterpret_cast<UnkRampTable*>(reinterpret_cast<char*>(sound) + 8), 0, volume, 0.0f);
+    fn_71000fbe1c(reinterpret_cast<UnkRampTable*>(&sound->field_0x8), 0, volume, 0.0f);
     if (!steps->field_0x578) {
         CBlackboard* blackboard = &self->field_0x968;
         fn_7101048af8(blackboard);

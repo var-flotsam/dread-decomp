@@ -5,6 +5,7 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "game/UnkRenderManager.h"
+#include "game/UnkSubAreaCallbackSets.h"
 #include "game/UnkTU0.h"
 #include "game/UnkTU2566.h"
 #include "game/UnkTU2577.h"
@@ -51,7 +52,7 @@ void CBreakableVignetteComponent_ApplyDisabledStateAndLinkToManager(UnkBreakable
         fn_71005c4828(*link, link);
         *link = nullptr;
     }
-    void* list = static_cast<char*>(manager) + 0xa60;
+    void* list = &static_cast<UnkSubAreaCallbackSets*>(manager)->field_0xa60;
     *link = list;
     fn_71005c41bc(list, reinterpret_cast<UnkCallback_ac3184*>(link));
 }

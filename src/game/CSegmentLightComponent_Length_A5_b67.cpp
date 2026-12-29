@@ -7,6 +7,7 @@
 
 #include "base/reflection/UnkReflTypedPtr.h"
 #include "base/reflection/UnkReflValue.h"
+#include "game/UnkSceneLight_0x140.h"
 #include "game/UnkTU251.h"
 #include "reflected/CSegmentLightComponent.h"
 #include "types.h"
@@ -23,19 +24,18 @@ static inline void* ArgPtr_A5_b67(UnkReflValue* arg) {
 UnkReflValue fn_71008f4cb8(void*, char* obj, UnkReflValue* const* args) {
     auto* target = static_cast<CSegmentLightComponent*>(reinterpret_cast<const UnkReflTypedPtr*>(obj)->ptr);
     f32 length = *static_cast<const f32*>(ArgPtr_A5_b67(&args[0][0]));
-    char* a = reinterpret_cast<char*>(target->light);
-    const f32* v = reinterpret_cast<const f32*>(*reinterpret_cast<char**>(*reinterpret_cast<char**>(a + 0x138) + 0x78) + 0x30);
-    f32 inv = 1.0f / (sqrtf(v[0] * v[0] + v[1] * v[1] + v[2] * v[2]) + 0.0001f);
-    f32 x = v[0] * inv;
-    f32 y = v[1] * inv;
-    f32 z = v[2] * inv;
-    char* b = *reinterpret_cast<char**>(a + 0x138);
-    char* light = *reinterpret_cast<char**>(b + 0x78);
-    f32* dst = reinterpret_cast<f32*>(light + 0x30);
-    dst[0] = length * x;
-    dst[1] = length * y;
-    dst[2] = length * z;
-    *reinterpret_cast<u8*>(light + 0x1b8) = 1;
-    fn_71001bdc3c(b);
+    auto* light = reinterpret_cast<UnkSceneLight_0x140*>(target->light);
+    const base::math::Vector3& v = light->field_0x138->field_0x78->field_0x30;
+    f32 inv = 1.0f / (sqrtf(v.x * v.x + v.y * v.y + v.z * v.z) + 0.0001f);
+    f32 x = v.x * inv;
+    f32 y = v.y * inv;
+    f32 z = v.z * inv;
+    UnkSceneLightHolder* holder = light->field_0x138;
+    UnkSceneLightSource* source = holder->field_0x78;
+    source->field_0x30.x = length * x;
+    source->field_0x30.y = length * y;
+    source->field_0x30.z = length * z;
+    source->field_0x1b8 = true;
+    fn_71001bdc3c(holder);
     return base::reflection::refl_EmptyValue();
 }

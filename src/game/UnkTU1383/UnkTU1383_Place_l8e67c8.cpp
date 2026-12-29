@@ -7,6 +7,7 @@
 #include "game/CModelUpdaterComponent.h"
 #include "game/UnkTU1382.h"
 #include "game/UnkTU251.h"
+#include "game/UnkSceneLight_0x140.h"
 #include "game/UnkTU54.h"
 #include "game/UnkVec3_b42.h"
 #include "game/UnkXformNode.h"
@@ -34,23 +35,6 @@ struct UnkPlaceActor_l8e67c8 {
 };
 static_assert(__builtin_offsetof(UnkPlaceActor_l8e67c8, model) == 0x228, "layout");
 
-struct UnkPlaceNode_l8e67c8 {
-    u8 pad_0x0[0x30];
-    base::math::Vector3 pos;  // 0x30
-    u8 pad_0x3c[0x1b8 - 0x3c];
-    bool dirty;  // 0x1b8
-};
-
-struct UnkPlaceObject_l8e67c8 {
-    u8 pad_0x0[0x78];
-    UnkPlaceNode_l8e67c8* node;  // 0x78
-};
-
-struct UnkPlaceTarget_l8e67c8 {
-    u8 pad_0x0[0x138];
-    UnkPlaceObject_l8e67c8* object;  // 0x138
-};
-
 struct UnkPlaceOffset_l8e67c8 {
     f32 x, y, z;
 };
@@ -62,7 +46,7 @@ struct UnkPlace_l8e67c8 {
     u8 pad_0x18[0x48 - 0x18];
     UnkPlaceOffset_l8e67c8 offset;  // 0x48
     u8 pad_0x54[0x120 - 0x54];
-    UnkPlaceTarget_l8e67c8* target;  // 0x120
+    UnkSceneLight_0x140* target;  // 0x120
 };
 
 static inline f32 Inverse(f32 v) {
@@ -120,12 +104,12 @@ void fn_71008e67c8(UnkPlace_l8e67c8* self) {
             }
         }
     }
-    UnkPlaceTarget_l8e67c8* target = self->target;
+    UnkSceneLight_0x140* target = self->target;
     base::math::Vector3 pos = Place(fn_71000127c8(fn_7100078e54(angle.x, angle.y, angle.z),
                                                   fn_7100078e54(offset.x, offset.y, offset.z)));
-    UnkPlaceObject_l8e67c8* object = target->object;
-    UnkPlaceNode_l8e67c8* node = object->node;
-    node->pos = pos;
-    node->dirty = true;
+    UnkSceneLightHolder* object = target->field_0x138;
+    UnkSceneLightSource* node = object->field_0x78;
+    node->field_0x30 = pos;
+    node->field_0x1b8 = true;
     fn_71001bdc3c(object);
 }

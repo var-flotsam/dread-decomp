@@ -18,6 +18,7 @@
 #include "game/UnkTU437.h"
 #include "game/UnkTU883.h"
 #include "game/UnkTimelineComponent.h"
+#include "game/UnkWaterTriggerChange_la68480.h"
 #include "types.h"
 
 using base::reflection::ReflectedObject;
@@ -51,12 +52,6 @@ struct UnkLinked_l897d08 : base::RefCounted {
     std::atomic<u64> object;  // 0x10
 
     u64 Object() const { return object.load(std::memory_order_relaxed); }
-};
-
-// What fn_71005c1008 finds for an id.
-struct UnkEntry_l897d08 {
-    u8 pad_0x0[0x44];
-    bool busy;  // 0x44
 };
 
 struct UnkShot_l897d08 {
@@ -168,7 +163,7 @@ static inline f32 Clamp(f32 v, f32 lo, f32 hi) {
 }
 
 static inline bool IsBusy(const char* entry) {
-    return reinterpret_cast<const UnkEntry_l897d08*>(entry)->busy;
+    return reinterpret_cast<const UnkWaterTriggerChange_la68480*>(entry)->active;
 }
 
 // The entry of what `link` refers to, or null.

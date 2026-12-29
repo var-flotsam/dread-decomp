@@ -14,6 +14,8 @@
 #include "game/CModelUpdaterComponent.h"
 #include "game/CSceneComponent.h"
 #include "game/SyncSourceSettingsAndApplyBSphereRadius.h"
+#include "game/UnkModel.h"
+#include "game/UnkModelUpdater_ovb0032.h"
 #include "game/UnkComponent.h"
 #include "game/UnkSphere.h"
 #include "game/UnkTU218.h"
@@ -26,33 +28,8 @@ using base::global::CRntFile;
 
 extern "C" int rand();
 
-struct UnkModelSlots_l171fcc {
-    u8 pad_0x0[0x78];
-    void* parts;  // 0x78
-    u8 pad_0x80[0x2dc];
-    bool field_0x35c;
-    bool field_0x35d;
-};
-
-struct UnkModel_l171fcc {
-    u8 pad_0x0[0x20];
-    u8 shape[0x118];  // 0x20
-    UnkModelSlots_l171fcc* slots;  // 0x138
-};
-
-struct UnkModelUpdater_l171fcc {
-    u8 pad_0x0[0x40];
-    s32 layer;  // 0x40
-    u8 pad_0x44[0xc];
-    UnkModel_l171fcc* model;  // 0x50
-    u8 pad_0x58[0xa0];
-    u64 name_hash;  // 0xf8
-    u8 pad_0x100[0x58];
-    bool field_0x158;
-};
-
 // Shows or hides the model's part named `name`.
-static inline void ShowPart(UnkModelUpdater_l171fcc* self, const char* name, bool show) {
+static inline void ShowPart(UnkModelUpdater_ovb0032* self, const char* name, bool show) {
     u64 hash;
     fn_710006663c(&hash, name);
     if (self->model)
@@ -60,9 +37,7 @@ static inline void ShowPart(UnkModelUpdater_l171fcc* self, const char* name, boo
 }
 
 // NON_MATCHING(minor): the same instructions in another order or with other registers; proved equivalent by tools/equiv_test.py.
-u32 fn_7101171fcc(UnkModelUpdater_ovb0032* updater, UnkProp* p) {
-    // This handler's view of the updater.
-    UnkModelUpdater_l171fcc* self = reinterpret_cast<UnkModelUpdater_l171fcc*>(updater);
+u32 fn_7101171fcc(UnkModelUpdater_ovb0032* self, UnkProp* p) {
     if (Is(p, GameManagerIdTable().field_0x2018)) {
         s32 layer = -1;
         CRntFile_Read(reinterpret_cast<CRntFile*>(p->stream), &layer, 4, 1);
@@ -135,7 +110,7 @@ u32 fn_7101171fcc(UnkModelUpdater_ovb0032* updater, UnkProp* p) {
             fn_710021685c(&sphere);
             fn_7100216978(&sphere, &center);
             fn_710021693c(&sphere, radius);
-            fn_710020dd0c(self->model->shape, &sphere);
+            fn_710020dd0c(&reinterpret_cast<UnkModel*>(self->model)->field_0x20, &sphere);
             fn_7100216934(reinterpret_cast<char*>(&sphere));
         }
         return true;

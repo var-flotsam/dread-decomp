@@ -5,6 +5,7 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkCloneHelpers.h"
 #include "game/UnkActor.h"
+#include "game/UnkWaterPool.h"
 #include "game/UnkGameManager.h"
 #include "reflected/CActorComponent.h"
 #include "types.h"
@@ -17,7 +18,8 @@ void fn_710090869c(char* member, UnkStrIdMember* id);
 
 void fn_71009085dc(char* self) {
     fn_7100878310(self);
-    char* m = self + 0xcc0;
+    UnkWaterPool* pool = reinterpret_cast<UnkWaterPool*>(self);
+    char* m = reinterpret_cast<char*>(&pool->field_0xcc0);
     base::global::StringPoolEntry* d =
         *reinterpret_cast<base::global::StringPoolEntry* const*>(
             reinterpret_cast<UnkActor*>(reinterpret_cast<CActorComponent*>(self)->owner)->field_0x30);
@@ -33,5 +35,5 @@ void fn_71009085dc(char* self) {
         fn_710090869c(m, &u.id);
     }
     fn_7100de9540(g_unk_7101d47310, g_unk_7172735088, reinterpret_cast<UnkWeakTarget*>(self));
-    self[0xd48] = 0;
+    pool->field_0xd48 = false;
 }

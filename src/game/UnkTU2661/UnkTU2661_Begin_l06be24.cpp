@@ -24,6 +24,7 @@
 #include "game/UnkModelManager.h"
 #include "game/UnkPlayingHandle_ovb0074.h"
 #include "game/UnkRenderManager.h"
+#include "game/UnkEnvironmentFade.h"
 #include "game/UnkTU0.h"
 #include "game/UnkTU101.h"
 #include "game/UnkTU1730.h"
@@ -393,8 +394,8 @@ void fn_710106be24(UnkPack_l199f08* pack, const UnkMaskedId& id) {
             fn_71002198cc(g_unk_7101d47300, g_empty_text, self->layer.text.data, self->name.text.data, 0, true);
             fn_7100219d4c(g_unk_7101d47300, true, 0);
             fn_7100219cb0(g_unk_7101d47300, true, 0);
-            char* environment = static_cast<char*>(Instance(g_unk_7101d47368, 0x4c8, fn_7100d8ced8));
-            fn_7100f9800c(100.0f, 0.0f, reinterpret_cast<UnkEnvironmentFade*>(environment + 0x28));
+            auto* environment = static_cast<UnkEnvironmentManager*>(Instance(g_unk_7101d47368, 0x4c8, fn_7100d8ced8));
+            fn_7100f9800c(100.0f, 0.0f, &environment->fade);
         }
 
         AssignRef(&self->camera, GetWeakHandle(reinterpret_cast<UnkWeakTarget*>(fn_7100defcec(g_unk_7101d47310))));

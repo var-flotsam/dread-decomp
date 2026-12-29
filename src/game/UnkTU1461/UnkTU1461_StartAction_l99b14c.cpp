@@ -6,6 +6,7 @@
 #include "base/math/Vector3.h"
 #include "game/ActionInsertRequest.h"
 #include "game/CAnimationComponent.h"
+#include "game/UnkActor1449.h"
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkStruct_71007142e8.h"
 #include "game/UnkTU1141.h"
@@ -19,7 +20,6 @@ using base::math::Vector3;
 
 struct UnkMotionAction;
 struct UnkMovementState_l978740;
-struct UnkActor1449;
 
 // What this file reads of the action (UnkMotionAction).
 struct UnkMotionAction_l99b14c {
@@ -40,26 +40,6 @@ struct UnkMovementState_l99b14c {
 struct UnkGrappleOwner_l99b14c {
     u8 pad_0x0[0x220];
     UnkAnimationComponent* animation;  // 0x220
-};
-
-struct UnkGrappleMovement_l99b14c {
-    u8 pad_0x0[0x30];
-    UnkGrappleOwner_l99b14c* owner;  // 0x30
-};
-
-struct UnkGrappleLink_l99b14c {
-    u8 pad_0x0[0x8];
-    UnkGrappleMovement_l99b14c* movement;  // 0x8
-};
-
-// What this file uses of the grapple movement (UnkActor1449).
-struct UnkGrappleActor_l99b14c {
-    u8 pad_0x0[0x8];
-    UnkGrappleLink_l99b14c* link;  // 0x8
-    u8 pad_0x10[0xb20 - 0x10];
-    Matrix44 turn;   // 0xb20: what is left to turn
-    f32 turn_time;   // 0xb60
-    f32 time_left;   // 0xb64
 };
 
 // The matrix with its translation column cleared.
@@ -107,13 +87,13 @@ static inline void Turn(Transform& transform, const Matrix44& rotation) {
     transform = TransformOf(fn_71000127c8(transform.GetMatrix(), rotation));
 }
 
-bool fn_710099b14c(UnkActor1449* actor, const ActionInsertRequest& request, const UnkMovementState_l978740& state,
+bool fn_710099b14c(UnkActor1449* self, const ActionInsertRequest& request, const UnkMovementState_l978740& state,
                    const Vector3& angles, f32 time) {
-    auto* self = reinterpret_cast<UnkGrappleActor_l99b14c*>(actor);
     const auto& movement = reinterpret_cast<const UnkMovementState_l99b14c&>(state);
     constexpr u64 kTrack = 0xf4061ff25a2163d6;
 
-    UnkAnimationComponent* animation = self->link->movement->owner->animation;
+    UnkAnimationComponent* animation =
+        reinterpret_cast<UnkGrappleOwner_l99b14c*>(self->machine->component->actor)->animation;
     if (!animation || !CAnimationComponent_SendActionRequestRecordToTrack(
                           reinterpret_cast<UnkStruct_7101176ea8*>(animation),
                           reinterpret_cast<const UnkRequest_7101176ea8*>(&request), kTrack))

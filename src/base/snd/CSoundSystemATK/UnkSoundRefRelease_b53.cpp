@@ -4,84 +4,56 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <nn/os.h>
 
+#include "game/UnkKeyUseSystem_l103210.h"
 #include "types.h"
 
-struct UnkSoundResource {
-    u8 pad_0x0[0x14];
-    u32 refs;  // 0x14
-};
+struct UnkSoundEntry_b53;
 
-struct UnkSoundEntry_b53 {
-    u64 handle;  // 0x0
-    u8 pad_0x8[0xc];
-    u32 refs;  // 0x14
-    u64 key;   // 0x18
-};
-
-struct UnkSoundMapNode {
-    u64 key;                     // 0x0
-    UnkSoundResource* resource;  // 0x8
-    u8 pad_0x10[0x10];
-    UnkSoundMapNode* next;  // 0x20
-};
-
-struct UnkSoundMap {
-    u8 pad_0x0[0x10];
-    UnkSoundMapNode** buckets;  // 0x10
-    u32 count;                  // 0x18
-    u32 bucket_count;           // 0x1c
-};
-
-struct UnkSoundActiveList {
-    u64* data;  // 0x0
-    u32 count;  // 0x8
-    u8 pad_0xc[0x44];
-    UnkSoundMap* map;  // 0x50
-};
-
-void fn_71001033d4(u8* self, UnkSoundEntry_b53* entry, bool force) {
+void fn_71001033d4(u8* system, UnkSoundEntry_b53* sound, bool force) {
+    UnkKeyUseSystem_l103210* self = reinterpret_cast<UnkKeyUseSystem_l103210*>(system);
+    UnkKeyUser_l103210* entry = reinterpret_cast<UnkKeyUser_l103210*>(sound);
     nn::os::GetCurrentThread();
     if (!entry)
         return;
-    u32 refs = entry->refs;
+    u32 refs = entry->uses;
     if (refs == 0) {
-        entry->refs = 0;
+        entry->uses = 0;
         return;
     }
-    entry->refs = refs - 1;
+    entry->uses = refs - 1;
     if (refs != 1 && !force)
         return;
-    UnkSoundActiveList* list = reinterpret_cast<UnkSoundActiveList*>(self + 0x400818);
-    UnkSoundMap* map = list->map;
-    if (map->count == 0)
+    base::global::CRntVector<u64>* list = &self->ids;
+    UnkKeyMap_l103210* map = self->records;
+    if (map->buckets.count == 0)
         return;
     u64 key = entry->key;
-    u32 index = (u32)key % map->bucket_count;
-    UnkSoundMapNode** bucket = &map->buckets[index];
+    u32 index = (u32)key % map->buckets.capacity;
+    UnkKeyMap_l103210::TNode** bucket = &map->buckets.data[index];
     if (!bucket)
         return;
-    UnkSoundMapNode* first = *bucket;
+    UnkKeyMap_l103210::TNode* first = *bucket;
     if (!first)
         return;
-    UnkSoundMapNode* node = first;
+    UnkKeyMap_l103210::TNode* node = first;
     while (node->key != key) {
-        node = node->next;
+        node = node->bucket_next;
         if (!node)
             return;
     }
     node = first;
     while (node->key != key)
-        node = node->next;
-    UnkSoundResource* res = node->resource;
-    if (res->refs)
-        res->refs--;
-    entry->refs = 0;
+        node = node->bucket_next;
+    UnkKeyRecord_l103210* res = node->value;
+    if (res->users)
+        res->users--;
+    entry->uses = 0;
     u32 n = list->count;
     if (n == 0)
         return;
     u64* data = list->data;
     for (u64 i = 0; i != n; ++i) {
-        if (data[i] == entry->handle) {
+        if (data[i] == entry->id) {
             u32 last = n - 1;
             if (last > (u32)i)
                 data[i] = data[last];

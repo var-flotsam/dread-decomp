@@ -5,12 +5,12 @@
 #include "base/core/CAsset.h"
 #include "base/animation/CBlendSpace1D.h"
 #include "base/global/CFilePathStrId.h"
-#include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "game/UnkDirLightBase.h"
 #include "game/UnkDirLightObject.h"
 #include "game/UnkDirLightResRef.h"
 #include "game/UnkLightBase.h"
+#include "game/UnkLightManager.h"
 #include "game/UnkLightNode.h"
 #include "game/UnkLightObject.h"
 #include "game/UnkLightResRef.h"
@@ -29,7 +29,6 @@
 #include "types.h"
 
 using base::global::CFilePathStrId;
-using base::global::CRntVector;
 using base::global::CStrId;
 
 static_assert(sizeof(UnkDirLightObject) == 0x140, "UnkDirLightObject layout");
@@ -54,22 +53,6 @@ UnkSpotLightBase* fn_71008fa8f8(UnkSpotLightMap* map, base::core::CAsset* resour
                                 const void* arg);
 UnkSegmentLightBase* fn_71008f5084(UnkSegmentLightMap* map, base::core::CAsset* resource,
                                    UnkSegmentLightObject** out, const void* arg);
-
-// The light manager (0x198 bytes): a pair of light lists for each kind, the first filled here.
-struct UnkLightManager_le09794 {
-    u8 pad_0x0[0x8];
-    CRntVector<UnkDirLightObject*> dir_lights;          // 0x8
-    CRntVector<UnkDirLightObject*> dir_lights_2;        // 0x30
-    CRntVector<UnkLightObject*> omni_lights;            // 0x58
-    CRntVector<UnkLightObject*> omni_lights_2;          // 0x80
-    CRntVector<UnkSpotLightObject*> spot_lights;        // 0xa8
-    CRntVector<UnkSpotLightObject*> spot_lights_2;      // 0xd0
-    CRntVector<UnkSegmentLightObject*> segment_lights;  // 0xf8
-    CRntVector<UnkSegmentLightObject*> segment_lights_2;  // 0x120
-    u8 pad_0x148[0x48];
-    bool initialised;  // 0x190
-};
-static_assert(__builtin_offsetof(UnkLightManager_le09794, initialised) == 0x190, "UnkLightManager layout");
 
 // The manager, created on first use.
 static inline void* LightManager() {
@@ -111,7 +94,7 @@ static inline Light* NewLight(Base* (*create)(Map*, base::core::CAsset*, Light**
 }
 
 void CLightManager_Init(void* self) {
-    auto* manager = static_cast<UnkLightManager_le09794*>(self);
+    auto* manager = static_cast<UnkLightManager*>(self);
     {
         UnkRegistry_7100d92158* registry = g_unk_7101d4bbc0;
         UnkLightsDefRegistration entry(g_unk_71727b9f30, LightManager());

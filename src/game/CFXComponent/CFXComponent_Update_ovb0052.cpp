@@ -11,6 +11,7 @@
 #include "game/CFXComponent.h"
 #include "game/UnkFXIdNode.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkFXTriggerModel.h"
 #include "game/UnkModelManager.h"
 #include "game/UnkTU132.h"
 #include "game/UnkTU247.h"
@@ -191,7 +192,7 @@ static inline UnkModelManager* GetManager() {
     return m;
 }
 
-static inline char* FirstModel() { return reinterpret_cast<char*>(GetManager()->models[0]); }
+static inline UnkFXTriggerModel* FirstModel() { return reinterpret_cast<UnkFXTriggerModel*>(GetManager()->models[0]); }
 
 // Attaches the effect to the owner's scene (detaching it from the previous one first), with the
 // names at +0x148 bound to the first overlay model, unless the owner or the effect is off.
@@ -218,7 +219,7 @@ void CFXComponent_AttachFirstOverlayModelForDuration(UnkFXComponent_b0052* self,
     } else {
         self->scene = holder->scene;
     }
-    fn_71001bc068(*reinterpret_cast<UnkResetOwner**>(FirstModel() + 0x150));
+    fn_71001bc068(FirstModel()->field_0x150);
     if (!self->name_count || !self->names) {
         fn_71001457fc(FirstModel(), self->scene, 0);
         return;
@@ -226,12 +227,12 @@ void CFXComponent_AttachFirstOverlayModelForDuration(UnkFXComponent_b0052* self,
     // The manager is fetched before each bound check; the last fetch serves the attach.
     for (u64 i = 0;; ++i) {
         u64 count = self->name_count;
-        char* model = FirstModel();
+        UnkFXTriggerModel* model = FirstModel();
         if (i >= count) {
             fn_71001457fc(model, self->scene, 1);
             return;
         }
-        fn_71001bbfa8(*reinterpret_cast<UnkBinderNames_71001bbfa8**>(model + 0x150), &self->names[i]);
+        fn_71001bbfa8(reinterpret_cast<UnkBinderNames_71001bbfa8*>(model->field_0x150), &self->names[i]);
     }
 }
 

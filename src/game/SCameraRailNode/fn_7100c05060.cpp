@@ -5,6 +5,7 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkDestructors.h"
 #include "base/global/CRntVector.h"
+#include "game/UnkVariantValueHolder.h"
 #include "game/UnkVariantPair.h"
 #include "types.h"
 
@@ -78,10 +79,11 @@ void fn_7100c08274(char* self) { ResetVariant<0x8>(self); }
 void fn_7100c088f8(char* self) { ResetVariant<0x8>(self); }
 
 __attribute__((always_inline)) static inline void SetVariant(char* self) {
-    void* value = *reinterpret_cast<void**>(self + 8);
+    auto* holder = reinterpret_cast<UnkVariantValueHolder<UnkVariantRecord>*>(self);
+    void* value = holder->value;
     if (value) {
         ResetVariant<0x18>(self);
-        *reinterpret_cast<u32*>(self + 0x70) = 2;
+        holder->payload.state = 2;
         UnkVariantPair* pair = reinterpret_cast<UnkVariantPair*>(self + 0x10);
         pair->owner = self;
         pair->value = value;

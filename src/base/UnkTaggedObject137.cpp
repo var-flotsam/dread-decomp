@@ -58,10 +58,15 @@ void fn_71002095dc(void* sub);
 void fn_71001c3e8c(void* p);
 void fn_710020b9cc(void* sub);
 
+struct UnkTaggedSub {
+    u8 pad_0x0[0x108];
+    void* field_0x108;
+};
+
 template <void (*Release)(void*), void (*Destroy)(void*), u32 At = 0x18>
 static inline void DestroyTaggedHeld(UnkTaggedObject* self) {
-    char* sub = reinterpret_cast<char*>(self) + At;
-    Release(*reinterpret_cast<void**>(sub + 0x108));
+    auto* sub = reinterpret_cast<UnkTaggedSub*>(reinterpret_cast<char*>(self) + At);
+    Release(sub->field_0x108);
     Destroy(sub);
     self->tag = 0xdeaddead;
     if (base::core::CAsset* r = self->resource) {

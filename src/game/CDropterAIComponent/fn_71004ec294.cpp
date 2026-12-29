@@ -4,6 +4,7 @@
 // at +0x14890 and +0x14898 when they are missing (looked up through the manager's pool at +0x218)
 // and configures them.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "base/UnkCountedArray.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/ReflectedAttributes.h"
@@ -18,8 +19,6 @@
 #include "game/UnkBehaviorTree.h"
 
 using base::reflection::CClass;
-
-typedef u64 u64_a4 __attribute__((aligned(4)));
 
 struct UnkActor_4ec294 {
     void** vtable;
@@ -39,8 +38,7 @@ struct __attribute__((packed)) UnkComponent_4ec294 {
     u8 pad_0x0[0x10];
     UnkActor_4ec294* field_0x10;
     u8 pad_0x18[0x1600];
-    u32 field_0x1618;
-    void* field_0x161c[0x1000];
+    base::UnkCountedArray<void*, 0x1000> field_0x1618;
     u8 pad_0x961c[0x146c8 - 0x961c];
     u8 field_0x146c8[0x70];
     UnkActorBlock field_0x14738;
@@ -71,10 +69,8 @@ bool CDropterAIComponent_InitDiveAttackAndCreateEffects(UnkComponent_4ec294* sel
         actor = reinterpret_cast<CCharClassDropterAIComponent*>(obj);
     ref->actor = actor;
     void* member = self->field_0x146c8;
-    char* list = reinterpret_cast<char*>(&self->field_0x1618) + 4;
-    u32 n = self->field_0x1618;
-    *reinterpret_cast<u64_a4*>(list + ((u64)n << 3)) = (u64)member;
-    self->field_0x1618 = n + 1;
+    *self->field_0x1618.end() = member;
+    ++self->field_0x1618.count;
     fn_71004e8ea0(member, reinterpret_cast<char*>(&ref->actor->oDropterDiveAttackDef));
     if (!ref->effect_a)
         CreateEffect(ref->effect_a, g_unk_71726db100);

@@ -6,6 +6,7 @@
 
 #include "base/reflection/UnkReflTypedPtr.h"
 #include "base/reflection/UnkReflValue.h"
+#include "game/UnkSceneLight_0x140.h"
 #include "reflected/CSpotLightComponent.h"
 #include "types.h"
 
@@ -21,10 +22,9 @@ static inline void* ArgPtr_A5_b66(UnkReflValue* arg) {
 UnkReflValue fn_71008fa600(void*, char* obj, UnkReflValue* const* args) {
     auto* target = static_cast<CSpotLightComponent*>(reinterpret_cast<const UnkReflTypedPtr*>(obj)->ptr);
     f32 value = *static_cast<const f32*>(ArgPtr_A5_b66(&args[0][0]));
-    char* a = reinterpret_cast<char*>(target->light);
-    char* b = *reinterpret_cast<char**>(a + 0x138);
-    char* light = *reinterpret_cast<char**>(b + 0x78);
-    *reinterpret_cast<f32*>(light + 0x110) = value < 0.01f ? 0.01f : value;
+    auto* light = reinterpret_cast<UnkSceneLight_0x140*>(target->light);
+    UnkSceneLightSource* source = light->field_0x138->field_0x78;
+    source->field_0x110 = value < 0.01f ? 0.01f : value;
     UnkReflValue r;
     r.data = nullptr;
     r.type = nullptr;

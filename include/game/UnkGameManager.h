@@ -129,7 +129,8 @@ struct UnkGameManager {
     base::global::CFilePathStrId field_0x610;  // a path (fn_7100e00b48)
     u8 pad_0x618[0x8];
     base::global::CRntString field_0x620;  // the root the level paths start with (fn_7100e01d98)
-    u8 pad_0x650[0x820 - 0x650];
+    u8 pad_0x650[0x7f0 - 0x650];
+    base::global::CRntString field_0x7f0;
     // The profile blackboard (Lua's "ProfileBlackboard", fn_710109f390); it also has the archive flags
     // (fn_71009d2dc0).
     CBlackboard field_0x820;
@@ -153,7 +154,9 @@ struct UnkGameManager {
     u8 field_0x1040[1];  // an embedded screen fade (fn_7101053a98, fn_7101053a7c, fn_7101053a0c, fn_7101053850)
     u8 pad_0x1041[0xa67];
     bool field_0x1aa8;  // while set, unit 2734 pools no actors (fn_710119e4ec, fn_710119deb8)
-    u8 pad_0x1aa9[0x4f];
+    u8 pad_0x1aa9[0x47];
+    bool field_0x1af0;
+    u8 pad_0x1af1[0x7];
     UnkGameManagerSub_0x1af8* field_0x1af8;
     u8 pad_0x1b00[0x5a8];
     // A callback set called with a position (fn_710056a010; CBombMovement and CGun call it,
@@ -212,8 +215,10 @@ static_assert(__builtin_offsetof(UnkGameManager, field_0xc0) == 0xc0, "UnkGameMa
 static_assert(__builtin_offsetof(UnkGameManager, field_0x2444) == 0x2444, "UnkGameManager placeholder layout");
 static_assert(__builtin_offsetof(UnkGameManager, field_0x498) == 0x498, "UnkGameManager placeholder layout");
 static_assert(__builtin_offsetof(UnkGameManager, field_0x5d0) == 0x5d0, "UnkGameManager placeholder layout");
+static_assert(__builtin_offsetof(UnkGameManager, field_0x7f0) == 0x7f0, "UnkGameManager placeholder layout");
 static_assert(__builtin_offsetof(UnkGameManager, field_0x1000) == 0x1000, "UnkGameManager placeholder layout");
 static_assert(__builtin_offsetof(UnkGameManager, field_0x1040) == 0x1040, "UnkGameManager placeholder layout");
+static_assert(__builtin_offsetof(UnkGameManager, field_0x1af0) == 0x1af0, "UnkGameManager placeholder layout");
 static_assert(__builtin_offsetof(UnkGameManager, field_0x1af8) == 0x1af8, "UnkGameManager placeholder layout");
 static_assert(__builtin_offsetof(UnkGameManager, field_0x2128) == 0x2128, "UnkGameManager placeholder layout");
 static_assert(__builtin_offsetof(UnkGameManager, field_0x2238) == 0x2238, "UnkGameManager placeholder layout");

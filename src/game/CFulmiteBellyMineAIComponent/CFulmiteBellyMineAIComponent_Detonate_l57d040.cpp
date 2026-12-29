@@ -11,6 +11,7 @@
 #include "game/CCharClassAttackComponent.h"
 #include "game/CShockWaveComponent.h"
 #include "game/UnkActor.h"
+#include "game/UnkShockWaveDesc_l4697e8.h"
 #include "game/UnkSubArea.h"
 #include "game/UnkSubAreaMgr_b190.h"
 #include "game/UnkTU0.h"
@@ -34,8 +35,6 @@ extern UnkBellyMineKey_b60 g_unk_7101649f70;  // reached through the GOT
 extern UnkBellyMineKey_b60 g_unk_7101649f78;  // reached through the GOT
 
 struct UnkObjB_b189;
-struct UnkShockWaveDesc_l4697e8;
-
 struct UnkInfesterAI_l57d040 {
     virtual const base::reflection::CClass* vf_0x0();
     u8 pad_0x8[0x146e1 - 0x8];
@@ -94,42 +93,6 @@ struct UnkBellyMineAI_l57c914 {
 
 void fn_710057df04(UnkBellyMineAI_b60* self, bool flag);
 
-struct UnkPoint_l57d040 {
-    f32 x;
-    f32 y;
-    f32 z;
-};
-
-// The shock wave description fn_71009f35b0 builds and fn_71003cc474 destroys.
-struct UnkShockWaveDesc_l57d040 {
-    u8 pad_0x0[0x8];
-    u8 damage[0xb8];                        // 0x8
-    base::global::StringPoolEntry* effect;  // 0xc0: a string id
-    u8 pad_0xc8[0x10c - 0xc8];
-    u32 kind;  // 0x10c
-    u8 pad_0x110[0x4];
-    UnkPoint_l57d040 position;  // 0x114
-    bool field_0x120;
-    u8 pad_0x121[0x3];
-    f32 radius;  // 0x124
-    u8 pad_0x128[0x8];
-    f32 field_0x130;
-    f32 field_0x134;
-    u8 pad_0x138[0x188 - 0x138];
-    WeakHandle* owner;  // 0x188
-    bool tinted;        // 0x190
-    u8 pad_0x191[0x1b0 - 0x191];
-    base::global::StringPoolEntry* name;  // 0x1b0: a string id
-    u8 pad_0x1b8[0x210 - 0x1b8];
-
-    UnkShockWaveDesc_l57d040() { fn_71009f35b0(reinterpret_cast<char*>(this)); }
-    ~UnkShockWaveDesc_l57d040() { fn_71003cc474(reinterpret_cast<UnkShockWaveMember*>(this)); }
-
-    CStrId& Effect() { return reinterpret_cast<CStrId&>(effect); }
-    CStrId& Name() { return reinterpret_cast<CStrId&>(name); }
-};
-static_assert(sizeof(UnkShockWaveDesc_l57d040) == 0x210, "");
-
 // The sub-area manager singleton, created on first use.
 static inline UnkSubAreaMgr_b190* SubAreaManager_l57d040() {
     UnkManager* manager = g_unk_7101d47360;
@@ -155,9 +118,9 @@ static inline void Clear_l57d040(u8 (&bytes)[N]) {
         byte = 0;
 }
 
-// Sets the explosion's effect and returns the damage that goes with it.
-static inline f32 SetEffect_l57d040(UnkShockWaveDesc_l57d040* desc) {
-    desc->Effect() = g_unk_71726e4740;
+// Sets the explosion's damage id and returns the damage that goes with it.
+static inline f32 SetDamageId_l57d040(UnkShockWaveDesc_l4697e8* desc) {
+    desc->Damage().damage_id = g_unk_71726e4740;
     return reinterpret_cast<const UnkAttackTunables_l57d040&>(g_tunable_char_class_attack_component).explosion_damage;
 }
 
@@ -213,11 +176,11 @@ void fn_710057d040(UnkBellyMineAI_l57c914* self, bool keep) {
     fn_71006f4b0c(self->owner->field_0x298, &params, 0);
     self->state.done = true;
 
-    UnkShockWaveDesc_l57d040 desc;
+    UnkShockWaveDesc_l4697e8 desc;
     AssignRef(&desc.owner, fn_7100d78378(reinterpret_cast<UnkWeakTarget*>(self->owner)));
     desc.Name() = g_unk_71726e4748;
     UnkActor* actor = self->owner;
-    UnkPoint_l57d040 position = {actor->field_0x44, actor->field_0x54, actor->field_0x64};
+    base::math::Vector3 position(actor->field_0x44, actor->field_0x54, actor->field_0x64);
     desc.position = position;
     desc.field_0x120 = false;
     const auto* values = reinterpret_cast<const UnkBellyMineTunable_l57d040*>(def);
@@ -225,9 +188,9 @@ void fn_710057d040(UnkBellyMineAI_l57c914* self, bool keep) {
     desc.field_0x130 = values->field_0x514;
     desc.field_0x134 = values->field_0x518;
     desc.kind = 1;
-    fn_71008c1538(reinterpret_cast<UnkRequest*>(desc.damage), SetEffect_l57d040(&desc));
+    fn_71008c1538(desc.Request(), SetDamageId_l57d040(&desc));
     desc.tinted = false;
-    fn_71009f51f8(reinterpret_cast<UnkShockWaveDesc_l4697e8*>(&desc), self->owner);
+    fn_71009f51f8(&desc, self->owner);
 
     if (auto* timeline = static_cast<UnkTimelineComponent*>(self->owner->field_0x2e8)) {
         SetAll_l57d040(timeline, &g_unk_7101649f78);

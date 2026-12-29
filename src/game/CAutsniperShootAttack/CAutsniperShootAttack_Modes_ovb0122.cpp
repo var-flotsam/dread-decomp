@@ -14,6 +14,7 @@
 #include "game/UnkTU2523.h"
 #include "base/snd/SoundHandle.h"
 #include "game_s2/UnkSpitAttack.h"
+#include "reflected/CAIComponent.h"
 #include "types.h"
 #include "base/snd/SoundSlot.h"
 
@@ -165,7 +166,7 @@ void CAutsniperShootAttack_UpdateBlockeableWarningTimers(UnkAutsniperShootAttack
             self->wait_timer = 0.0f;
             self->active = true;
             CallVf668_ovb0122(self->owner->ai);
-            reinterpret_cast<u8*>(self->owner->ai)[0x179e] = 1;
+            reinterpret_cast<CAIComponent*>(self->owner->ai)->field_0x179e = true;
         }
     }
     if (self->active && self->active_timer >= self->params->field_0x128 - self->params->field_0xfc) {

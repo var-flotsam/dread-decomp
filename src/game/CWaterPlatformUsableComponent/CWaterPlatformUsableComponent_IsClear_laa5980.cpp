@@ -13,6 +13,7 @@
 #include "game/UnkTU361.h"
 #include "game/UnkTU362.h"
 #include "game/UnkTU376.h"
+#include "game/UnkEmmyRegistry_b55.h"
 #include "types.h"
 
 // A cell id and side (0xffff and 0xff for none), as UnkIdKindKey; built empty out of line.
@@ -91,13 +92,6 @@ struct UnkEmmyEntry_laa5980 {
     UnkEmmyActor_laa5980* actor;  // 0x10
 };
 
-struct UnkEmmyList_laa5980 {
-    u8 pad_0x0[8];
-    u32 count;
-    u32 entries[1];  // UnkEmmyEntry_laa5980* entries, 4-byte aligned
-    UnkEmmyEntry_laa5980** Entries() { return reinterpret_cast<UnkEmmyEntry_laa5980**>(entries); }
-};
-
 // The cell's view of its tag at +0x68.
 struct UnkNavCellTag_laa5980 {
     u8 pad_0x0[0x68];
@@ -128,9 +122,9 @@ bool fn_7100aa5980(UnkWaterPlatform_A5_b73* platform) {
     UnkNavMesh* mesh = NavMeshManager()->navmesh;
     if (!mesh)
         return true;
-    UnkEmmyList_laa5980* list = reinterpret_cast<UnkEmmyList_laa5980*>(g_unk_71726af0a8);
-    UnkEmmyEntry_laa5980** begin = list->Entries();
-    UnkEmmyEntry_laa5980** end = begin + list->count;
+    UnkEmmyList_b55& list = g_unk_71726af0a8->field_0x8;
+    UnkEmmyEntry_laa5980** begin = reinterpret_cast<UnkEmmyEntry_laa5980**>(list.storage);
+    UnkEmmyEntry_laa5980** end = begin + list.count;
     for (UnkEmmyEntry_laa5980** p = begin; p != end; ++p) {
         UnkEmmyActor_laa5980* actor = *p ? (*p)->actor : nullptr;
         UnkNavSide_laa5980 side;

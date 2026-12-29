@@ -11,6 +11,7 @@
 #include "base/reflection/UnkReflCast.h"
 #include "game/GUI/CAmiiboComposition.h"
 #include "game/GUI/CDisplayObjectContainer.h"
+#include "game/GUI/UnkGuiObjectSub_0x118.h"
 #include "game/UnkGuiDisplayObject.h"
 #include "game/UnkTU0.h"
 #include "game/UnkTU2578.h"
@@ -88,13 +89,13 @@ void CPowerDescriptionComposition_SendOnHideAndResetMusic(UnkPowerDescCompositio
                 self->watch_0x310 = nullptr;
             }
             base::DeferredSet<void>** slot = &self->watch_0x2f8;
-            char* owner = reinterpret_cast<char* (*)(UnkGuiDisplayObject*)>(
+            UnkGuiObjectSub_0x118* owner = reinterpret_cast<UnkGuiObjectSub_0x118* (*)(UnkGuiDisplayObject*)>(
                 (*reinterpret_cast<void***>(panel))[0x1f8 / 8])(panel);
             if (*slot) {
                 fn_71004f3ea4(*slot, slot);
                 *slot = nullptr;
             }
-            *slot = reinterpret_cast<base::DeferredSet<void>*>(owner + 0x18);
+            *slot = &owner->field_0x18;
             fn_71004f3cf0(*slot, slot);
         }
     }

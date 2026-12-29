@@ -25,7 +25,9 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CKraidAIComponent() override;
-    u8 pad_0x149a0[0x300];
+    u8 pad_0x149a0[0x41];
+    bool field_0x149e1;  // 0x149e1
+    u8 pad_0x149e2[0x2be];
     CGameLink<CActor> wpStage1ArenaShape;  // 0x14ca0
     u8 pad_0x14ce0[0x10];
     CGameLink<CActor> wpStage2ArenaShape;  // 0x14cf0
@@ -38,6 +40,7 @@ public:
 static_assert(sizeof(CKraidAIComponent) == 0x14e68, "CKraidAIComponent size");
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
+static_assert(offsetof(CKraidAIComponent, field_0x149e1) == 0x149e1, "CKraidAIComponent::field_0x149e1");
 static_assert(offsetof(CKraidAIComponent, wpStage1ArenaShape) == 0x14ca0, "CKraidAIComponent::wpStage1ArenaShape");
 static_assert(offsetof(CKraidAIComponent, wpStage2ArenaShape) == 0x14cf0, "CKraidAIComponent::wpStage2ArenaShape");
 static_assert(offsetof(CKraidAIComponent, wpPhase2CutScenePlayer) == 0x14d40, "CKraidAIComponent::wpPhase2CutScenePlayer");

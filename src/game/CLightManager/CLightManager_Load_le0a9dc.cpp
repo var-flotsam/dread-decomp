@@ -19,6 +19,7 @@
 #include "base/reflection/UnkReflObjectRead.h"
 #include "base/reflection/UnkReflValue.h"
 #include "game/CLightManager.h"
+#include "game/UnkLightManager.h"
 #include "game/UnkPathPairTemp_b45a1.h"
 #include "game/UnkTU25.h"
 #include "game/UnkTU2528.h"
@@ -34,43 +35,7 @@ using base::global::StringPoolEntry;
 
 struct UnkDevicePath_ovb0109;
 
-struct UnkLightRes_le0a9dc {
-    u8 pad_0x0[0x54];
-    u32 users;  // 0x54
-    u8 pad_0x58[0x48];
-};
-static_assert(sizeof(UnkLightRes_le0a9dc) == 0xa0, "value");
-
-struct UnkLightNode_le0a9dc {
-    StringPoolEntry* key;
-    UnkLightRes_le0a9dc value;    // 0x8
-    UnkLightNode_le0a9dc* chain;  // 0xa8
-};
-
-struct UnkLightMap_le0a9dc {
-    u8 pad_0x0[0x10];
-    UnkLightNode_le0a9dc** buckets;  // 0x10
-    u32 count;                       // 0x18
-    u32 capacity;                    // 0x1c: the hash modulus
-
-    UnkLightNode_le0a9dc* Find(StringPoolEntry* const& key) const {
-        if (!count)
-            return nullptr;
-        u32 i = key->Hash() % capacity;
-        UnkLightNode_le0a9dc** slot = buckets + i;
-        if (!slot)
-            return nullptr;
-        UnkLightNode_le0a9dc* n = *slot;
-        while (n && n->key != key)
-            n = n->chain;
-        return n;
-    }
-};
-
-struct UnkLightManager_le0a9dc {
-    u8 pad_0x0[0x148];
-    UnkLightMap_le0a9dc entries;  // 0x148
-};
+struct UnkLightManager_le0a9dc;
 
 struct UnkLightPath_le0a9dc {
     CStrId device;        // 0x0
@@ -79,9 +44,9 @@ struct UnkLightPath_le0a9dc {
 
 // A counted reference to an entry's value.
 struct UnkLightHandle_le0a9dc {
-    UnkLightRes_le0a9dc* res;
+    UnkLightValue_ovb0060* res;
 
-    explicit UnkLightHandle_le0a9dc(UnkLightRes_le0a9dc* value) : res(nullptr) {
+    explicit UnkLightHandle_le0a9dc(UnkLightValue_ovb0060* value) : res(nullptr) {
         if (value) {
             ++value->users;
             res = value;
@@ -116,7 +81,8 @@ static inline s32 ParseResult(UnkFileReader* reader, UnkReadTarget* target) {
 }
 
 // CLEANUP(steering): union: UnkPathId_ovb0109 holds its id in one, so the id is built and released as here.
-UnkLightHandle_le0a9dc fn_7100e0a9dc(UnkLightManager_le0a9dc* self, const UnkLightPath_le0a9dc& path) {
+UnkLightHandle_le0a9dc fn_7100e0a9dc(UnkLightManager_le0a9dc* manager, const UnkLightPath_le0a9dc& path) {
+    UnkLightManager* self = reinterpret_cast<UnkLightManager*>(manager);
     if (path.device.data == &g_string_pool->empty || path.path.data == &g_file_path_pool->empty)
         return UnkLightHandle_le0a9dc(nullptr);
     CFilePathStrId key = fn_7100d9b3e0(fn_710008dd5c(reinterpret_cast<const UnkDevicePath_ovb0109*>(
@@ -151,7 +117,7 @@ UnkLightHandle_le0a9dc fn_7100e0a9dc(UnkLightManager_le0a9dc* self, const UnkLig
     if (reader.file.position < reader.file.size && reader.field_0x38 == 0) {
         if (ParseResult(&reader, &target)) {
             if (self->entries.Find(key.data)) {
-                UnkLightRes_le0a9dc* found = &self->entries.Find(key.data)->value;
+                UnkLightValue_ovb0060* found = &self->entries.Find(key.data)->value;
                 fn_71000171a0(found, reinterpret_cast<const char*>(&path), nullptr);
                 return UnkLightHandle_le0a9dc(found);
             }

@@ -27,6 +27,7 @@
 #include "game/behaviortree/CGoToSideAction.h"
 #include "game/behaviortree/CSetAnimDependsOnDirAction.h"
 #include "game_s2/UnkParams.h"
+#include "reflected/CEnemyMovement.h"
 #include "types.h"
 
 using base::math::CVector2D;
@@ -460,7 +461,7 @@ bool fn_71003cbb18(UnkAutsharpAI_b0117* self) {
             sink->field_0xf9 = true;
             sink->vf_0x260();
         }
-        reinterpret_cast<u8*>(sink)[0x1c10] = 0;
+        reinterpret_cast<CEnemyMovement*>(sink)->field_0x1c10 = false;
         UnkEffectParams2_b0117 params;
         params.field_0x14 = 0;
         params.field_0x18 = {};
@@ -595,7 +596,7 @@ s32 fn_71003cca50(UnkAutsharpAI_b0117* self, UnkAutsharpEvent_b0117* event) {
             params.field_0x28 = reinterpret_cast<const base::math::Vector3&>(self->field_0x14760);
             params.field_0x34 = 1;
             fn_71010c7e6c(reinterpret_cast<UnkEffectSink*>(sink), &params, 1);
-            reinterpret_cast<u8*>(sink)[0x1c10] = 1;
+            reinterpret_cast<CEnemyMovement*>(sink)->field_0x1c10 = true;
             if (sink->field_0xf9 != true) {
                 sink->field_0xf9 = true;
                 sink->vf_0x260();

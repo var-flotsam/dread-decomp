@@ -9,6 +9,7 @@
 #include "types.h"
 #include "game/UnkBehaviorTree.h"
 #include "game/UnkComponent.h"
+#include "reflected/CCharClassYamplotXAIComponent.h"
 
 using base::reflection::CClass;
 
@@ -39,12 +40,12 @@ u32 fn_71006ef458(char* self, void* arg) {
     UnkYamplotObject* component = nullptr;
     if (object && fn_710009d50c(object->vf_0x0(), fn_71006ee6b0()))
         component = object;
-    UnkYamplotObject** slot = reinterpret_cast<UnkYamplotObject**>(self + 0x14728);
-    *slot = component;
+    CCharClassYamplotXAIComponent** slot = reinterpret_cast<CCharClassYamplotXAIComponent**>(self + 0x14728);
+    *slot = reinterpret_cast<CCharClassYamplotXAIComponent*>(component);
     Register(self, self + 0x146c8);
-    fn_71006eca24(self + 0x146c8, reinterpret_cast<u64>(*slot) + 0x510);
+    fn_71006eca24(self + 0x146c8, reinterpret_cast<u64>(&(*slot)->oYamplotXBiteAttackDef));
     Register(self, self + 0x146f8);
-    fn_71006ed63c(self + 0x146f8, reinterpret_cast<u64>(*slot) + 0x600);
+    fn_71006ed63c(self + 0x146f8, reinterpret_cast<u64>(&(*slot)->oYamplotXStepAttackDef));
     *reinterpret_cast<char**>(self + 0x15a0) = self;
     *reinterpret_cast<void (**)()>(self + 0x15a8) = fn_71006f3258;
     return result & 1;

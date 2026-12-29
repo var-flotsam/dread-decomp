@@ -169,6 +169,8 @@ struct UnkAIMemberActor_g {
     }* field_0x30;
     u8 pad_0x38[0x1114 - 0x38];
     u32 field_0x1114;
+    u8 pad_0x1118[0x11e0 - 0x1118];
+    bool field_0x11e0;
 };
 struct UnkAIMemberInner_g {
     u8 pad_0x0[0x240];
@@ -205,7 +207,7 @@ void fn_7101102da8(UnkAIStruct_g* self) {
                             if (!m || !m->field_0x30->field_0x310)
                                 continue;
                             fn_7100d7add4(reinterpret_cast<UnkActor_7101105e44*>(m->field_0x30), false);
-                            reinterpret_cast<u8*>(m)[0x11e0] = 0;
+                            m->field_0x11e0 = false;
                             m->field_0x1114 = 0;
                         }
                     }
@@ -377,16 +379,20 @@ struct UnkLinkSelf_l {
     u8 entries[8];  // 0x161c
     u8 pad_0x1624[0x1780 - 0x1624];
     CStrId id;  // 0x1780
-    u8 pad_0x1788[0x1798 - 0x1788];
-    u8 field_0x17a1;
+    u8 pad_0x1788[0x17a1 - 0x1788];
+    bool field_0x17a1;
+    u8 pad_0x17a2[0x17a8 - 0x17a2];
+    u8 field_0x17a8[0x48];
+    UnkLinkTarget_l* field_0x17f0;
 };
+static_assert(__builtin_offsetof(UnkLinkSelf_l, field_0x17f0) == 0x17f0, "layout");
 
 void fn_7101104f9c(u8* raw) {
     UnkLinkSelf_l* self = reinterpret_cast<UnkLinkSelf_l*>(raw);
-    raw[0x17a1] = 1;
-    u8* link = raw + 0x17a8;
+    self->field_0x17a1 = true;
+    u8* link = self->field_0x17a8;
     UnkLinkTarget_l* next = self->owner->field_0x240;
-    UnkLinkTarget_l*& cur = *reinterpret_cast<UnkLinkTarget_l**>(raw + 0x17f0);
+    UnkLinkTarget_l*& cur = self->field_0x17f0;
     if (cur) {
         if (UnkLinkOwner_l* o = cur->field_0x30) {
             if (o->field_0x1d8)
@@ -438,12 +444,17 @@ struct UnkSelf_n {
     void** vtable;
     u8 pad_0x8[0x28];
     UnkOwnerN_n* owner;
+    u8 pad_0x38[0x14520 - 0x38];
+    base::global::CRntVector<void*> field_0x14520;
+    base::global::CRntVector<void*> field_0x14548;
+    u8 pad_0x14570[0x14628 - 0x14570];
+    base::math::CVector3D field_0x14628;
 };
+static_assert(__builtin_offsetof(UnkSelf_n, field_0x14628) == 0x14628, "layout");
 
 f32 fn_710110f4f4(UnkSelf_n* self, UnkOther_n* other, u32 a, u32 b, f32* pair, UnkSlot_n* slot, f32 value) {
-    u8* raw = reinterpret_cast<u8*>(self);
-    base::global::CRntVector<void*>* v1 = reinterpret_cast<base::global::CRntVector<void*>*>(raw + 0x14520);
-    base::global::CRntVector<void*>* v2 = reinterpret_cast<base::global::CRntVector<void*>*>(raw + 0x14548);
+    base::global::CRntVector<void*>* v1 = &self->field_0x14520;
+    base::global::CRntVector<void*>* v2 = &self->field_0x14548;
     for (void **it = v1->data, **end = it + v1->count; it != end; ++it)
         fn_71002b27d4(*it, a, b, &value);
     for (void **it = v2->data, **end = it + v2->count; it != end; ++it)
@@ -466,9 +477,9 @@ f32 fn_710110f4f4(UnkSelf_n* self, UnkOther_n* other, u32 a, u32 b, f32* pair, U
         v.z = mz;
         fn_710007b430(&fwd, reinterpret_cast<const base::math::CVector3D*>(&v));
         if (self->owner->field_0x218 && fn_71010cab0c(self->owner->field_0x218)) {
-            f32 nx = -*reinterpret_cast<f32*>(raw + 0x14520 + 0x108);
-            f32 ny = -*reinterpret_cast<f32*>(raw + 0x14520 + 0x10c);
-            f32 nz = -*reinterpret_cast<f32*>(raw + 0x14520 + 0x110);
+            f32 nx = -self->field_0x14628.x;
+            f32 ny = -self->field_0x14628.y;
+            f32 nz = -self->field_0x14628.z;
             v.x = nx;
             v.y = ny;
             v.z = nz;

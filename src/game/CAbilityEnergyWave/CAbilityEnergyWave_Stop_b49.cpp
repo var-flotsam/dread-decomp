@@ -36,7 +36,7 @@ struct UnkWorldLink_b49 {
 };
 
 void fn_71002fdfac(CAbilityComponent* self) {
-    if (!reinterpret_cast<u8*>(g_unk_7101d47310)[0x1af0]) {
+    if (!g_unk_7101d47310->field_0x1af0) {
         if (self->current) {
             self->current->Virtual(0x90);
             self->current = nullptr;

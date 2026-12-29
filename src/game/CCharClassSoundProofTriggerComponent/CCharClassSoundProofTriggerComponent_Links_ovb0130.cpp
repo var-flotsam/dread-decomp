@@ -19,18 +19,18 @@ struct UnkLink_ovb0130 {
     u8 key[0x28];
     u32 state;
     u32 pad_0x34;
-    UnkLinkHandle_ovb0130* handle;
+    base::CountedRef handle;
 
     void* Get() {
         if (state == 1) {
             {
                 UnkRefPtr ref = fn_710023b580(key);
-                fn_7100234f78(reinterpret_cast<base::CountedRef*>(&handle),
+                fn_7100234f78(&handle,
                               reinterpret_cast<const base::CountedRef*>(&ref));
             }
             state = 2;
         }
-        UnkLinkHandle_ovb0130* h = *reinterpret_cast<UnkLinkHandle_ovb0130**>(reinterpret_cast<u8*>(this) + 0x38);
+        auto* h = reinterpret_cast<UnkLinkHandle_ovb0130*>(handle.ptr);
         return h ? h->target : nullptr;
     }
 };

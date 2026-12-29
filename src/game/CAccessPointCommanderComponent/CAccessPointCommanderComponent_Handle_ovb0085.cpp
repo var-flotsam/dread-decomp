@@ -13,6 +13,7 @@
 #include "game/CCentralUnitAIComponent.h"
 #include "game/UnkCountedA5_b76.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkGfxFrameSource.h"
 #include "game/UnkGuiRoot.h"
 #include "game/UnkTU0.h"
 #include "game/UnkTU2553.h"
@@ -37,10 +38,8 @@ using UnkRef = base::UnkRefPtrMember;
 // As src/game/CChozoWarriorXUltimateGrabAttack/fn_710048a194.cpp declares it.
 struct UnkVec_710048a194;
 
-struct UnkGfxFrameSource;
-
 static inline f32 FrameTime() {
-    return *reinterpret_cast<const f32*>(reinterpret_cast<const u8*>(g_unk_7101d47328) + 0x30);
+    return g_unk_7101d47328->field_0x30;
 }
 
 struct UnkAccessPointTarget_ovb0085;

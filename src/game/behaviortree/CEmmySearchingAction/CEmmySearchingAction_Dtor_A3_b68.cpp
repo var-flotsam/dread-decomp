@@ -15,7 +15,14 @@
 // As src/game/navmesh/SNavMeshPath/fn_71002ad0dc.cpp defines it.
 struct UnkObject_71002ad0dc;
 
-struct UnkEmmySearchingDtor_A3_b68;
+struct UnkEmmySearchingDtor_A3_b68 {
+    u8 pad_0x0[0x12af8];
+    struct {
+        char* vtable;
+        char list[0x30];  // 0x8
+    } field_0x12af8;
+};
+static_assert(__builtin_offsetof(UnkEmmySearchingDtor_A3_b68, field_0x12af8.list) == 0x12b00, "layout");
 struct UnkEmmySearchingList_A3_b68;
 
 template <>
@@ -37,9 +44,9 @@ struct base::UnkLinkTraits<UnkEmmySearchingDtor_A3_b68> {
 
 struct UnkEmmySearchingListOwner_A3_b68 {
     static void Release(char* self) {
-        char* owner = self + 0x12af8;
-        *reinterpret_cast<char**>(owner) = reinterpret_cast<char*>(g_unk_7101a47f48) + 0x10;
-        base::refl_ListDtor<UnkEmmySearchingList_A3_b68, 0x20, 0x20>(owner + 8);
+        auto* owner = &reinterpret_cast<UnkEmmySearchingDtor_A3_b68*>(self)->field_0x12af8;
+        owner->vtable = reinterpret_cast<char*>(g_unk_7101a47f48) + 0x10;
+        base::refl_ListDtor<UnkEmmySearchingList_A3_b68, 0x20, 0x20>(owner->list);
     }
 };
 

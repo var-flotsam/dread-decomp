@@ -7,6 +7,7 @@
 #include <cstddef>
 
 #include "reflected/CGameObject.h"
+#include "base/NamedHolds.h"
 #include "base/reflection/ReflectedClass.h"
 #include "types.h"
 
@@ -24,6 +25,12 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CPlayerInfo() override;
-    u8 pad_0x10[0x3f0];
+    u8 pad_0x10[0x338];
+    base::NamedHolds field_0x348;  // 0x348
+    u8 pad_0x3f8[0x8];
 };
 static_assert(sizeof(CPlayerInfo) == 0x400, "CPlayerInfo size");
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Winvalid-offsetof"
+static_assert(offsetof(CPlayerInfo, field_0x348) == 0x348, "CPlayerInfo::field_0x348");
+#pragma GCC diagnostic pop

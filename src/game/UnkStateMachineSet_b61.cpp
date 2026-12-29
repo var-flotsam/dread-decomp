@@ -21,6 +21,7 @@
 #include "game/UnkTU2553.h"
 #include "game/UnkTU2772.h"
 #include "game/UnkTUProperty.h"
+#include "reflected/CAccessPointComponent.h"
 #include "types.h"
 #include "game/UnkTypedValue.h"
 
@@ -299,8 +300,9 @@ void fn_7100a86810(UnkUsableSm_b61* self) {
 // CAccessPointComponent's unit: two flags pick the state to request.
 void fn_7100a701c8(UnkAccessPointSm_b61* self) {
     u8* raw = reinterpret_cast<u8*>(self);
+    auto* component = reinterpret_cast<CAccessPointComponent*>(self);
     self->field_0x591 = false;
-    raw[0x998] = false;
+    component->field_0x998 = false;
     if (raw[0x590] || !raw[0x91d])
         RequestState_b61<4, 5>(&self->machine, 3);
     else

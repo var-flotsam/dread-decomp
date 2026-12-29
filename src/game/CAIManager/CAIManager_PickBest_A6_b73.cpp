@@ -6,13 +6,14 @@
 // handle at +0x29a0.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkGameManager.h"
+#include "game/UnkEmmyRegistry_b55.h"
+#include "game/UnkGfxFrameSource.h"
 #include "game/UnkTU0.h"
 #include "game/UnkTU2553.h"
 #include "game_s2/WeakHandle.h"
 #include "types.h"
 
 struct UnkOwner;
-struct UnkGfxFrameSource;
 
 namespace {
 
@@ -29,16 +30,17 @@ s32 fn_710054ac7c(char* object);
 void fn_7100dae6dc(char* self, s32 score, void* target);
 
 void fn_7100dada0c(char* self) {
+    UnkEmmyList_b55& list = reinterpret_cast<UnkEmmyRegistry_b55*>(self)->field_0x8;
     s32 best = 0;
-    u64 bytes = (u64)*reinterpret_cast<u32*>(self + 8) * 8;
+    u64 bytes = (u64)list.count * 8;
     asm("" : "+r"(bytes));  // the original counts the byte size down
-    UnkScored_A6b73** it = reinterpret_cast<UnkScored_A6b73**>(self + 0xc);
+    UnkScored_A6b73** it = reinterpret_cast<UnkScored_A6b73**>(list.storage);
     for (; bytes; ++it, bytes -= 8) {
         if (!(*it)->object[0x14b80])
             continue;
         if (fn_710054ac7c((*it)->Get()) <= best)
             continue;
-        float now = *reinterpret_cast<float*>(reinterpret_cast<char*>(g_unk_7101d47328) + 0x2c);
+        float now = g_unk_7101d47328->field_0x2c;
         if (now - *reinterpret_cast<float*>((*it)->object + 0x14b94) <= 1.1920929e-7f)
             best = fn_710054ac7c((*it)->Get());
     }

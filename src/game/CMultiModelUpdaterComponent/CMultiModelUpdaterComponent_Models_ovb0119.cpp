@@ -8,6 +8,7 @@
 #include "base/global/CRntSmallDictionary.h"
 #include "base/global/CStrId.h"
 #include "game/CMultiModelUpdaterComponent.h"
+#include "game/UnkMultiModel_A5_b67.h"
 #include "game/UnkModelValue_b0119.h"
 #include "types.h"
 #include "base/UnkStrIdPathPair.h"
@@ -17,36 +18,16 @@ using base::global::CStrId;
 using base::global::StringPoolEntry;
 using base::global::StringPool;
 
-struct UnkModelEntry_A5_b67;
-struct UnkMultiModel_A5_b67;
+struct UnkMultiModel_b0119;
 
-struct UnkModelEntry_b0119 {
-    u8 pad_0x0[0x20];
-};
-
-struct UnkMultiModel_b0119 {
-    u8 pad_0x0[0x1e8];
-    UnkModelEntry_b0119* values;
-    const void** keys;
-    u32 count;
-    u8 pad_0x1fc[0x14];
-    CStrId name;  // 0x210
-
-    UnkModelEntry_b0119* Find(const void* const& key) {
-        for (u64 i = 0; i < count; ++i)
-            if (keys[i] == key)
-                return &values[i];
-        return values + count;
-    }
-};
-
-bool CMultiModelUpdaterComponent_SelectModelByName(UnkMultiModel_b0119* self, const CStrId& name) {
+bool CMultiModelUpdaterComponent_SelectModelByName(UnkMultiModel_b0119* updater, const CStrId& name) {
+    UnkMultiModel_A5_b67* self = reinterpret_cast<UnkMultiModel_A5_b67*>(updater);
     if (self->name.data == name.data)
         return false;
-    UnkModelEntry_b0119* it = self->Find(name.data);
+    UnkModelEntry_A5_b67* it = self->Find(name.data);
     if (it == self->values + self->count)
         return false;
-    if (!fn_7100938fcc(reinterpret_cast<UnkMultiModel_A5_b67*>(self), reinterpret_cast<UnkModelEntry_A5_b67*>(it)))
+    if (!fn_7100938fcc(self, it))
         return false;
     self->name = name;
     return true;

@@ -4,6 +4,7 @@
 // fn_71000f3db8) or switch players (fn_71000f3df4).
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/UnkSimd.h"
+#include "game/UnkGfxFrameSource.h"
 #include "game/UnkTU0.h"
 #include "game/UnkTU2771.h"
 #include "game/UnkTU2772.h"
@@ -76,7 +77,7 @@ void fn_71000f3df4(UnkSoundControl98* self, bool first) {
 struct UnkGfxFrameSource;
 
 static inline s32 Frames(f32 time) {
-    f32 rate = *reinterpret_cast<const f32*>(reinterpret_cast<const u8*>(g_unk_7101d47328) + 0x40);
+    f32 rate = g_unk_7101d47328->field_0x40;
     return (s32)(time / (1.0f / rate));
 }
 

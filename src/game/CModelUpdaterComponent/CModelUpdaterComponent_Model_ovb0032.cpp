@@ -17,6 +17,7 @@
 #include "game/CModelUpdaterComponent.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkModel_ovb0032.h"
+#include "game/UnkModelUpdater_ovb0032.h"
 #include "game/UnkRenderManager.h"
 #include "game/UnkTU127.h"
 #include "game/UnkTU218.h"
@@ -134,36 +135,6 @@ void fn_7101172cec(UnkWobbleOwner_ovb0032* self, f32 speed, f32 base_x, f32 spre
 }
 
 // --- The model ---
-
-struct UnkModelPartKey_ovb0032 {
-    u8 pad_0x0[0x30];
-    s64 id;  // 0x30
-};
-
-struct UnkModelPart_ovb0032 {
-    u8 pad_0x0[0x10];
-    UnkModelPartKey_ovb0032** key;  // 0x10
-    u8 pad_0x18[0x8];
-};
-
-struct UnkModelParts_ovb0032 {
-    u8 pad_0x0[0x34];
-    u32 count;  // 0x34
-    UnkModelPart_ovb0032* parts;  // 0x38
-};
-
-struct UnkModelSlots_ovb0032 {
-    u8 pad_0x0[0x78];
-    UnkModelParts_ovb0032* parts;  // 0x78
-};
-
-struct UnkModelUpdater_ovb0032 {
-    u8 pad_0x0[0x40];
-    u32 layer;  // 0x40
-    u8 pad_0x44[0x4];
-    CFilePathStrId loaded_path;  // 0x48
-    UnkModel_ovb0032* model;  // 0x50
-};
 
 struct UnkShowNodeComponentB;
 struct UnkShowNodeEvent;
