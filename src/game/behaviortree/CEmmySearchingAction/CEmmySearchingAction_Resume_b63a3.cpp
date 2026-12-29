@@ -6,18 +6,12 @@
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/UnkActor.h"
+#include "game/UnkEmmyAI_l519048.h"
 #include "game/UnkTU811.h"
 #include "game/behaviortree/CEmmyPatrolAction.h"
 #include "types.h"
 
 struct UnkEmmyActor_b55;
-
-struct UnkEmmyAICast_b63a3 {
-    void** vtable;
-    const base::reflection::CClass* vf_0x0() {
-        return reinterpret_cast<const base::reflection::CClass* (*)(UnkEmmyAICast_b63a3*)>(vtable[0])(this);
-    }
-};
 
 struct UnkEmmySearchingAction_b63a3 {
     u8 pad_0x0[0x18];
@@ -25,11 +19,11 @@ struct UnkEmmySearchingAction_b63a3 {
 };
 
 void fn_7100519b48(UnkEmmySearchingAction_b63a3* self) {
-    auto* ai = static_cast<UnkEmmyAICast_b63a3*>(self->actor->field_0x240);
+    auto* ai = static_cast<UnkEmmyAI_l519048*>(self->actor->field_0x240);
     if (ai) {
-        if (!fn_710009d50c(ai->vf_0x0(), fn_710053b934())) {
+        if (!fn_710009d50c(ai->refl_GetDynamicClass(), fn_710053b934())) {
             ai = nullptr;
-        } else if (!reinterpret_cast<char*>(ai)[0x29f24]) {
+        } else if (!ai->busy) {
             auto* emmy = reinterpret_cast<UnkEmmyActor_b55*>(ai);
             fn_7100541de4(emmy);
             fn_7100544a34(emmy, g_unk_71726ded60, true);

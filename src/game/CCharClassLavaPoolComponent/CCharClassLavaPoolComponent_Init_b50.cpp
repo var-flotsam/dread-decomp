@@ -6,7 +6,9 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
+#include "game/UnkLavaPoolComponent_71008fbb64.h"
 #include "reflected/CActorComponent.h"
+#include "reflected/CCharClassLavaPoolComponent.h"
 #include "types.h"
 
 using base::reflection::CType;
@@ -16,32 +18,27 @@ extern CType g_unk_7172733578 __attribute__((visibility("hidden")));  // the cla
 
 bool fn_7100900610(char* s, void* arg);
 
-struct UnkLavaPoolCharClass {
-    u8 unk_0x0[0x88];
-    u32 values[5];  // 0x88
-};
-
-static inline UnkLavaPoolCharClass* AsLavaPool(ReflectedObject* obj) {
+static inline CCharClassLavaPoolComponent* AsLavaPool(ReflectedObject* obj) {
     if (__builtin_expect(obj == nullptr, 0))
         return nullptr;
     const CType* type = obj->refl_GetDynamicClass();
     fn_71008fabac();
-    return fn_710009d50c(type, &g_unk_7172733578) ? reinterpret_cast<UnkLavaPoolCharClass*>(obj) : nullptr;
+    return fn_710009d50c(type, &g_unk_7172733578) ? reinterpret_cast<CCharClassLavaPoolComponent*>(obj) : nullptr;
 }
 
 // `arg` (x1) reaches the base step untouched in the original (tools/forwarded_args.py).
 bool CLavaPoolComponent_InitFromCharClass(char* self, void* arg) {
     bool ok = fn_7100900610(self, arg);
     auto* component = reinterpret_cast<CActorComponent*>(self);
-    UnkLavaPoolCharClass* cls = AsLavaPool(reinterpret_cast<ReflectedObject*>(component->definition));
-    *reinterpret_cast<UnkLavaPoolCharClass**>(self + 0xca8) = cls;
+    CCharClassLavaPoolComponent* cls = AsLavaPool(reinterpret_cast<ReflectedObject*>(component->definition));
+    auto* pool = reinterpret_cast<UnkLavaPoolComponent_71008fbb64*>(self);
+    pool->field_0xca8 = cls;
     if (component->bUseDefaultValues) {
-        u32* out = reinterpret_cast<u32*>(self + 0xc90);
-        out[0] = cls->values[0];
-        out[1] = cls->values[1];
-        out[2] = cls->values[2];
-        out[3] = cls->values[3];
-        out[4] = cls->values[4];
+        pool->field_0xc90[0] = cls->fDamagePerTime;
+        pool->field_0xc90[1] = cls->fInBetweenDamageTime;
+        pool->field_0xc90[2] = cls->fInitTimeDamageIncrease;
+        pool->field_0xc90[3] = cls->fDamageIncreaseAmount;
+        pool->field_0xc90[4] = cls->fMaxDamage;
     }
     return ok;
 }

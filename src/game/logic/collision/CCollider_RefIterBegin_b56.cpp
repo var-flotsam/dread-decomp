@@ -6,7 +6,7 @@
 
 struct UnkRefListOwner_b56 {
     u8 unk_0x0[0x40];
-    u8* head;
+    UnkIdRefObject_b56<0>* head;
 };
 
 void fn_7100d41dfc(UnkRefListOwner_b56* self, UnkRefListIter_b56<0>* out) {

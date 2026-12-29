@@ -4,6 +4,7 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CAnimationComponent.h"
 #include "game/CMovementComponent.h"
+#include "game/UnkSettings_1441.h"
 #include "types.h"
 
 struct UnkMovement_71010d0e38;
@@ -18,13 +19,6 @@ struct UnkMovement_1441 {
 
     bool vf_0x170() { return reinterpret_cast<bool (*)(UnkMovement_1441*)>(vtable[0x170 / 8])(this); }
     bool vf_0x378() { return reinterpret_cast<bool (*)(UnkMovement_1441*)>(vtable[0x378 / 8])(this); }
-};
-
-struct UnkSettings_1441 {
-    u8 pad_0x0[0x134];
-    bool has_distance;
-    u8 pad_0x135[3];
-    f32 distance;
 };
 
 struct UnkTarget_1441 {

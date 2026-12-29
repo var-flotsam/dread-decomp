@@ -1,32 +1,13 @@
 // Unit 1519: helpers of an object that follows a target (placeholders for names and layouts): the
 // detach of its effect and the constructor holding weak handles of two targets.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "game/UnkFollowEffect_b0151.h"
 #include "game/UnkTU132.h"
 #include "game_s2/WeakHandle.h"
 #include "types.h"
 
-struct UnkFollowOwner_b0151 {
-    u8 pad_0x0[0x228];
-    struct {
-        u8 pad_0x0[0x50];
-        void* effect;  // 0x50
-    }* field_0x228;
-};
-
-struct UnkFollowParent_b0151 {
-    u8 pad_0x0[0x10];
-    UnkFollowOwner_b0151* owner;  // 0x10
-};
-
-struct UnkFollowEffect_b0151 {
-    u8 pad_0x0[0x8];
-    UnkFollowParent_b0151* parent;  // 0x8
-    u8 pad_0x10[0x8];
-    void* scene;  // 0x18
-};
-
 void fn_7100a0f1f0(UnkFollowEffect_b0151* self) {
-    reinterpret_cast<void (*)(void*, void*)>(fn_710014580c)(self->scene, self->parent->owner->field_0x228->effect);
+    reinterpret_cast<void (*)(void*, void*)>(fn_710014580c)(self->effect, self->parent->owner->field_0x228->scene);
 }
 
 extern char g_unk_7101a8b8a0[];

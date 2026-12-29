@@ -7,6 +7,7 @@
 #include "base/reflection/UnkReflCast.h"
 #include "base/global/CStrId.h"
 #include "game/CEnemyMovement.h"
+#include "game/UnkEmmyAI_l519048.h"
 #include "game/UnkObject_0x100.h"
 #include "game/UnkTU376.h"
 #include "game/UnkTU39.h"
@@ -45,15 +46,6 @@ struct UnkEmmyMovement_l519048 : base::reflection::ReflectedObject {
     UnkEmmyMovementListener_l519048 listener;  // 0x19e0
 };
 static_assert(__builtin_offsetof(UnkEmmyMovement_l519048, listener) == 0x19e0, "layout");
-
-struct UnkEmmyAI_l519048 : base::reflection::ReflectedObject {
-    u8 pad_0x8[0x29410];
-    u8 timer[0xb0c];  // 0x29418
-    bool busy;        // 0x29f24
-    bool field_0x29f25;
-    bool locked;  // 0x29f26
-};
-static_assert(__builtin_offsetof(UnkEmmyAI_l519048, busy) == 0x29f24, "layout");
 
 struct UnkEmmyActor_l519048 {
     u8 pad_0x0[0x1f0];
