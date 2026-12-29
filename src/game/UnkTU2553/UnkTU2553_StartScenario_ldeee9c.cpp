@@ -3,7 +3,6 @@
 // step after loading.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../game_aca57c/UnkBufferString.h"
-#include "base/WideString.h"
 #include "base/file/CPackManagerDevice.h"
 #include "base/file/UnkFileDevice.h"
 #include "base/global/CFilePathStrId.h"
@@ -11,7 +10,6 @@
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "base/global/StringPoolInternals.h"
-#include "base/global/timeline/CEvent.h"
 #include "base/input/CRumbleManager/CTunableRumbleManager.h"
 #include "base/input/UnkRumbleManager.h"
 #include "base/snd/CSoundSystem.h"
@@ -21,8 +19,8 @@
 #include "game/CScenario.h"
 #include "game/CTeamManager/CTunableTeamManager.h"
 #include "game/UnkBufferStringPool.h"
+#include "game/UnkDialogText.h"
 #include "game/UnkGameManager.h"
-#include "game/UnkGuiLabel.h"
 #include "game/UnkMask.h"
 #include "game/UnkRenderManager.h"
 #include "game/UnkTU0.h"
@@ -54,14 +52,6 @@ void fn_7100df026c(UnkGameManager* self, const CFilePathStrId& path);
 void fn_7100df0544(UnkGameManager* self, const CFilePathStrId& path);
 void fn_7100df19c0(UnkGameManager* self);
 void fn_71011a5648(UnkObj_71011a50cc* self);
-
-// The text the language gives for a key.
-struct UnkDialogText : UnkGuiText {
-    ~UnkDialogText() { fn_7100066e44(this); }
-    const u32* Chars() const {
-        return reinterpret_cast<const u32*>(reinterpret_cast<const base::WideString*>(this)->characters);
-    }
-};
 
 // The scenario file's path id, built from its text.
 struct UnkStartFile : base::global::FilePathStrIdBase {

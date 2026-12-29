@@ -16,6 +16,7 @@
 #include "game/CBlackboard.h"
 #include "game/CBossAIComponent.h"
 #include "game/UnkDialogDef.h"
+#include "game/UnkDialogText.h"
 #include "game/UnkGameBlackboard.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkGameManagerIdTable.h"
@@ -66,10 +67,6 @@ static inline const CGameBBPropID& Qid(UnkDialogDef& def) {
 // The language singleton (created on first use; 0x2068 bytes) and a localized text it gives for a
 // key: a 0x20-byte text destroyed by fn_7100066e44.
 struct UnkLanguage;
-struct UnkDialogText {
-    u8 unk_0x0[0x20];
-    ~UnkDialogText() { fn_7100066e44(this); }
-};
 
 void fn_7100fb9564(void* object);
 

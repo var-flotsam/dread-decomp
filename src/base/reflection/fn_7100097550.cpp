@@ -14,6 +14,7 @@
 #include "base/reflection/ReflectedAttributes.h"
 #include "base/reflection/UnkReflCast.h"
 #include "base/reflection/UnkReflFunctionVtable.h"
+#include "base/reflection/UnkVectorView.h"
 #include "game/UnkTU83.h"
 
 using base::global::CStrId;
@@ -51,27 +52,6 @@ struct UnkKeyedArray {
 };
 static_assert(sizeof(UnkKeyedArray<int>) == sizeof(base::global::CRntSmallDictionary<CStrId, CFunction>),
               "CRntSmallDictionary layout");
-
-// base::global::CRntVector's layout, with the move constructor CFunction's uses.
-template <class T>
-struct UnkVectorView {
-    T* data;
-    u32 count;
-    u32 capacity;
-    u32 step;
-    bool field_0x14;
-    u32 flags;
-    base::IAllocator* allocator;
-
-    UnkVectorView(UnkVectorView&& other)
-        : data(other.data), count(other.count), capacity(other.capacity), step(other.step),
-          field_0x14(other.field_0x14), flags(other.flags), allocator(other.allocator) {
-        other.data = nullptr;
-        other.count = 0;
-        other.capacity = 0;
-    }
-};
-static_assert(sizeof(UnkVectorView<void*>) == sizeof(base::global::CRntVector<void*>), "CRntVector layout");
 
 // A reflected function (CFunction) with its whole layout.
 struct UnkReflFunctionData {

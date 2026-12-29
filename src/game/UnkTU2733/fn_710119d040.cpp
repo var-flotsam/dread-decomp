@@ -2,11 +2,13 @@
 // as given and then in upper case; a missing one reads "[<key>]", and an empty text while the language
 // is not loaded (fn_710119d040).
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "base/UnkTunableLine.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"
 #include "base/global/StringPool.h"
 #include "base/global/timeline/CEvent.h"
+#include "game/UnkDialogText.h"
 #include "game/UnkTU2733.h"
 #include "game/nn/time.h"
 #include "types.h"
@@ -14,13 +16,6 @@
 using base::global::CRntString;
 using base::global::CStrId;
 using base::global::StringPoolEntry;
-
-
-// As src/game/UnkAdamDialog.cpp declares it.
-struct UnkDialogText {
-    u8 unk_0x0[0x20];
-    ~UnkDialogText() { fn_7100066e44(this); }
-};
 
 // As src/game/GUI/CLabel.cpp declares it: here it appends UTF-32 text.
 struct UnkLayoutText;
@@ -71,30 +66,8 @@ inline UnkTextNode_l19d040* Find_l19d040(UnkTextMap_l19d040* map, StringPoolEntr
     return nullptr;
 }
 
-// A string with 0x100 bytes of inline storage (0x148 bytes).
-struct UnkInlineString_l19d040 {
-    u8 str[0x30];
-    char* storage_vtable;  // +0x30
-    u8 buffer[0x100];
-    u64 field_0x138;
-    u32 field_0x140;
-
-    CRntString* Str() { return reinterpret_cast<CRntString*>(str); }
-    explicit UnkInlineString_l19d040(const char* text) {
-        CRntString_InitWithAllocator(Str(), reinterpret_cast<base::IAllocator*>(&storage_vtable));
-        storage_vtable = reinterpret_cast<char*>(g_inline_string_256_allocator_vtable + 2);
-        field_0x138 = 0;
-        field_0x140 = 0;
-        CRntString_AssignCString(Str(), text);
-    }
-    ~UnkInlineString_l19d040() {
-        CRntString_Clear(Str());
-        CRntString_Destroy(Str());
-    }
-};
-
 // `text` with a-z turned into A-Z.
-inline UnkInlineString_l19d040 UpperCase_l19d040(const char* text) {
+inline UnkTunableLine UpperCase_l19d040(const char* text) {
     char upper[0x100];
     upper[0] = 0;
     u32 length = __builtin_strlen(text);
@@ -105,7 +78,7 @@ inline UnkInlineString_l19d040 UpperCase_l19d040(const char* text) {
         }
         upper[length] = 0;
     }
-    return UnkInlineString_l19d040(upper);
+    return UnkTunableLine(upper);
 }
 
 // A string id built from a string (fn_7100000850), released as CStrId is.
@@ -138,7 +111,7 @@ UnkDialogText fn_710119d040(UnkLanguage* language, const CStrId& key) {
     }
     UnkTextNode_l19d040* node = Find_l19d040(map, key.data);
     if (!node) {
-        UnkInlineString_l19d040 upper = UpperCase_l19d040(key.Text());
+        UnkTunableLine upper = UpperCase_l19d040(key.Text());
         UnkTextId_l19d040 id(*upper.Str());
         node = Find_l19d040(map, id.data);
     }

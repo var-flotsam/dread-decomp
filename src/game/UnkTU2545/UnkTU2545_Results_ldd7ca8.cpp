@@ -3,10 +3,10 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <stdio.h>
 
-#include "base/UnkAtExit.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "base/global/timeline/CEvent.h"
+#include "game/UnkDialogText.h"
 #include "game/UnkGuiDisplayObject.h"
 #include "game/UnkGuiLabel.h"
 #include "game/UnkHms.h"
@@ -18,12 +18,6 @@
 #include "types.h"
 
 using base::global::CStrId;
-
-// As src/game/UnkAdamDialog.cpp declares it.
-struct UnkDialogText {
-    u8 unk_0x0[0x20];
-    ~UnkDialogText() { fn_7100066e44(this); }
-};
 
 // As src/game/GUI/CLabel.cpp declares it: moves one text into another.
 struct UnkLayoutText;

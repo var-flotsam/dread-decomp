@@ -6,6 +6,7 @@
 #include "base/global/CStrId.h"
 #include "base/global/timeline/CEvent.h"
 #include "game/GUI/CLabel.h"
+#include "game/UnkDialogText.h"
 #include "game/UnkGuiDisplayObject.h"
 #include "game/UnkGuiLabel.h"
 #include "game/UnkTU0.h"
@@ -30,11 +31,6 @@ struct UnkLayoutText {
     ~UnkLayoutText() { fn_7100066e44(this); }
 };
 static_assert(sizeof(UnkLayoutText) == 0x20, "UnkLayoutText placeholder layout");
-
-struct UnkDialogText {
-    u8 unk_0x0[0x20];
-    ~UnkDialogText() { fn_7100066e44(this); }
-};
 
 struct UnkWideTextCmp;
 bool fn_71000671a0(const UnkWideTextCmp* self, const UnkWideTextCmp* other);

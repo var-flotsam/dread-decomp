@@ -10,6 +10,7 @@
 
 #include "../../CMinimapData/UnkStrIdIterBeginEnd_A6_b75.h"
 #include "base/UnkHashStream.h"
+#include "base/UnkPtrArrayHead.h"
 #include "base/UnkStrIdPathPair.h"
 #include "base/global/CRntSmallDictionary.h"
 #include "base/global/CRntVector.h"
@@ -108,7 +109,7 @@ void fn_710102a344(UnkSoundIdTable_b0038* self) {
     self->capacity = self->count;
 }
 
-// A key as the growth moves it (as src/game/CMinimapDef_ShrinkToFit_b49.cpp's UnkKeyId_b49): the
+// A key as the growth moves it (as base/UnkDestructors.h's UnkStrIdMember): the
 // moved-from id is cleared, then released in two steps.
 struct UnkSoundKeyId_b0038 {
     base::global::StringPoolEntry* data;
@@ -531,11 +532,6 @@ struct UnkSoundIdxIter_b0038 {
     ~UnkSoundIdxIter_b0038() { variant.Reset(); }
 };
 
-struct UnkSoundPtrArray_b0038 {
-    void** data;
-    u32 count;
-};
-
 inline void UnkSoundIdxIterAt_b0038(u32 i, void** c,
                                                                     UnkSoundIter_b0038<0>* out) {
     UnkSoundIdxIter_b0038 it(i, c);
@@ -547,11 +543,15 @@ inline void UnkSoundIdxIterAt_b0038(u32 i, void** c,
     }
 }
 
-void fn_710102b780(UnkSoundPtrArray_b0038* self, UnkSoundIter_b0038<0>* out) {
+struct UnkSoundPtrArray_b0038;
+
+void fn_710102b780(UnkSoundPtrArray_b0038* array, UnkSoundIter_b0038<0>* out) {
+    UnkPtrArrayHead* self = reinterpret_cast<UnkPtrArrayHead*>(array);
     UnkSoundIdxIterAt_b0038(0, self->data, out);
 }
 
-void fn_710102b828(UnkSoundPtrArray_b0038* self, UnkSoundIter_b0038<0>* out) {
+void fn_710102b828(UnkSoundPtrArray_b0038* array, UnkSoundIter_b0038<0>* out) {
+    UnkPtrArrayHead* self = reinterpret_cast<UnkPtrArrayHead*>(array);
     UnkSoundIdxIterAt_b0038(self->count, self->data + self->count, out);
 }
 
