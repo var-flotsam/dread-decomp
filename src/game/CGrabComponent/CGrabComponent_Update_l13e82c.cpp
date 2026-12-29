@@ -9,6 +9,7 @@
 #include "game/CGrabComponent.h"
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkSlomoFlags.h"
 #include "game/UnkSubAreaGuiCache.h"
 #include "game/UnkTU2689.h"
 #include "game/UnkTU2734.h"
@@ -24,13 +25,6 @@ UnkGrabRequest_ovb0057* CGrabComponent_FindRequestAcceptingActor(UnkGrabComponen
 void CGrabComponent_RequestAnimAndClearTarget(UnkGrabComponent_ovb0057* self);
 void fn_710113c304(UnkGrabComponent_ovb0057* self);
 bool fn_710113def8(UnkGrabComponent_ovb0057* self, f32 dt);
-
-// The slow-motion flags as bytes of the game manager's word at +0xc4.
-struct UnkSlomoFlags_l13e82c {
-    bool enabled;  // 0xc4
-    u8 unk_0xc5;
-    bool paused;  // 0xc6
-};
 
 struct UnkGrabState_l13e82c {
     u8 pad_0x0[0x70];
@@ -108,7 +102,7 @@ static inline UnkSubAreaGuiCache* GuiCache() {
 // The actor is taken by reference: the original reads it only once slow motion is known to be on.
 static inline f32 GrabDt(UnkGrabActor_l13e82c* const& actor, f32 dt) {
     UnkGameManager* manager = g_unk_7101d47310;
-    const UnkSlomoFlags_l13e82c* slomo = reinterpret_cast<const UnkSlomoFlags_l13e82c*>(&manager->field_0xc4);
+    const UnkSlomoFlags* slomo = reinterpret_cast<const UnkSlomoFlags*>(&manager->field_0xc4);
     if ((manager->field_0xc8 != 0 || manager->field_0x10c) && slomo->enabled && !slomo->paused &&
         fn_710117b348(actor->animation, CCharClassAllowSlowDownDutingGrabTrack::refl_GetClass()))
         dt = fn_71010d6858() * dt;

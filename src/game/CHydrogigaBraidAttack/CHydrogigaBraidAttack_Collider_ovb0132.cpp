@@ -12,6 +12,7 @@
 #include "game/CModelUpdaterComponent.h"
 #include "game/UnkActor.h"
 #include "game/UnkCollisionRecord.h"
+#include "game/UnkCoreXLink_A2_b73.h"
 #include "game/UnkGameManagerIdTable.h"
 #include "game_s2/WeakHandle.h"
 #include "types.h"
@@ -28,12 +29,6 @@ using UnkBraidCreateCollider_ovb0132 = UnkCollisionObject* (*)(UnkCollisionConta
                                                                const CStrId*, const CStrId*, u32, u32, u32, void*,
                                                                s32, void*, s32, void*, s32, bool, bool, bool);
 
-struct UnkBraidLink_ovb0132 {
-    u8 pad_0x0[0x8];
-    void* context;
-    void (*callback)();
-};
-
 struct UnkBraidOwnerView2_ovb0132 {
     u8 pad_0x0[0x2a0];
     UnkCollisionContainer* collision;  // +0x2a0
@@ -45,7 +40,7 @@ struct UnkBraidStart_ovb0132 {
     u8 pad_0x10[0x58];
     bool field_0x68;
     u8 pad_0x69[0x7];
-    UnkBraidLink_ovb0132 link;  // +0x70
+    UnkCoreXLink_A2_b73 link;  // +0x70
     UnkWeakRef handle;      // +0x88
 };
 
@@ -56,7 +51,7 @@ void fn_71005b39d8(UnkBraidStart_ovb0132* self) {
     self->field_0x68 = false;
     UnkActor* owner = self->owner;
     if (UnkWeakTarget* track = static_cast<UnkWeakTarget*>(owner->field_0x220)) {
-        UnkBraidLink_ovb0132* link = &self->link;
+        UnkCoreXLink_A2_b73* link = &self->link;
         link->context = self;
         link->callback = fn_71005b4608;
         if (WeakHandle* handle = self->handle.handle) {

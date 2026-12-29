@@ -2,9 +2,9 @@
 // 0x117cd46281e7f67a) to its own colour with alpha `factor`, the same code as the magnet sliding
 // block's fn_71009210d4 (src/game/CMagnetSlidingBlockComponent/CMagnetSlidingBlockComponent_Slide_ovb0086.cpp).
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
-#include "base/UnkDestructors.h"
 #include "base/color/CColor4F.h"
 #include "game/CMaterialFXComponent.h"
+#include "game/UnkMagnetColorChange_b0086.h"
 #include "game/UnkTU218.h"
 #include "types.h"
 
@@ -36,20 +36,6 @@ struct UnkGlowModelComponent_ovb0133 {
     UnkGlowModel_ovb0133* model;  // 0x50
 };
 
-// A material colour change as fn_71009272c4 builds it (kind at +0, a string id at +0x38).
-struct UnkGlowColorChange_ovb0133 {
-    u32 kind;
-    u8 pad_0x4[0x34];
-    union {
-        base::UnkStrIdMember id;  // 0x38
-    };
-    u8 pad_0x40[0x18];
-
-    UnkGlowColorChange_ovb0133() {}  // built by fn_71009272c4
-    ~UnkGlowColorChange_ovb0133() { id.~UnkStrIdMemberOf(); }
-};
-
-struct UnkMagnetColorChange_b0086;
 struct UnkMagnetFx_b0086;
 
 struct UnkGlowOwner_ovb0133 {
@@ -85,10 +71,10 @@ void CHangableGrappleSurfaceComponent_FadeMaterialAlpha(UnkGrappleSurface_A5_b65
     UnkGlowMaterial_ovb0133* mat = m->res->materials->entries[i];
     CColor4F to(NonNegative(mat->r), NonNegative(mat->g), NonNegative(mat->b), NonNegative(mat->a));
     CColor4F from(NonNegative(mat->r), NonNegative(mat->g), NonNegative(mat->b), factor);
-    UnkGlowColorChange_ovb0133 change;
+    UnkMagnetColorChange_b0086 change;
     UnkVector4D vto = fn_7100030878(&to);
     UnkVector4D vfrom = fn_7100030878(&from);
-    fn_71009272c4(reinterpret_cast<UnkMagnetColorChange_b0086*>(&change), i, false, &vto, &vfrom, 0.1f);
+    fn_71009272c4(&change, i, false, &vto, &vfrom, 0.1f);
     change.kind = 2;
-    CMaterialFXComponent_AddOrReplaceColorChange(fx, reinterpret_cast<UnkMagnetColorChange_b0086*>(&change));
+    CMaterialFXComponent_AddOrReplaceColorChange(fx, &change);
 }

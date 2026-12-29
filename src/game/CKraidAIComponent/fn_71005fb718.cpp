@@ -35,32 +35,23 @@ struct base::UnkCallbackTraits<UnkKraidCallbacksY_l5fb718> {
 };
 using UnkKraidCallbackListY_l5fb718 = base::UnkCallbackListShort<UnkKraidCallbacksY_l5fb718>;
 
-// The counted link a listener holds; the object it is registered with is at +0x10.
-struct UnkKraidLink_l5fb718 {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void Release();  // 0x10
-    u32 ref_count;
-    void* owner;
-};
-
 // A listener that unregisters from its link's owner (fn_710117b3f0) on destruction.
 struct UnkKraidListener_l5fb718 {
     void** vtable;
     u8 pad_0x8[0x10];
-    UnkKraidLink_l5fb718* link;
+    WeakHandle* link;
 
     ~UnkKraidListener_l5fb718() {
         vtable = &g_unk_7101a22d48[2];
-        if (UnkKraidLink_l5fb718* l = link) {
+        if (WeakHandle* l = link) {
             bool held = true;
-            if (void* owner = l->owner) {
-                fn_710117b3f0(static_cast<UnkWeakTarget*>(owner), this);
+            if (UnkWeakTarget* target = l->target) {
+                fn_710117b3f0(target, this);
                 l = link;
                 held = l != nullptr;
             }
             if (held && --l->ref_count == 0)
-                l->Release();
+                l->vf_0x10();
         }
     }
 };

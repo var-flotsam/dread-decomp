@@ -15,6 +15,7 @@
 #include "game/CBossAIComponent.h"
 #include "game/CCharClassKraidAttack.h"
 #include "game/UnkActionSend.h"
+#include "game/UnkBox3.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkSlots.h"
 #include "game/UnkTU218.h"
@@ -64,11 +65,6 @@ struct UnkKraidLink_l5fc028 {
 };
 static_assert(sizeof(UnkKraidLink_l5fc028) == 0x40, "layout");
 
-struct UnkKraidBox_l5fc028 {
-    base::math::CVector3D min;
-    base::math::CVector3D max;
-};
-
 // The object a link's actor is tracked by: it reports its box.
 struct UnkKraidBounded_l5fc028 {
     u8 field_0x8[0x8];
@@ -77,7 +73,7 @@ struct UnkKraidBounded_l5fc028 {
     virtual void vf_0x10();
     virtual void vf_0x18();
     virtual void vf_0x20();
-    virtual UnkKraidBox_l5fc028 Box(const void* arg);
+    virtual UnkBox3 Box(const void* arg);
 };
 
 struct UnkKraidTracker_l5fc028 {
@@ -91,7 +87,7 @@ struct UnkKraidCorners_l5fc028 {
     base::math::CVector2D max;
 
     UnkKraidCorners_l5fc028() = default;
-    explicit UnkKraidCorners_l5fc028(const UnkKraidBox_l5fc028& box) {
+    explicit UnkKraidCorners_l5fc028(const UnkBox3& box) {
         fn_710007b430(&min, &box.min);
         fn_710007b430(&max, &box.max);
     }

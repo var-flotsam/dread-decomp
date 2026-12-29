@@ -2,6 +2,7 @@
 // owner at +0x10 when it is a CCharClassMagnetSlidingBlockComponent, then binds the callbacks of the five
 // sliding states and registers them on the state machine at +0x280.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "base/StateMachine.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/UnkComponent.h"
@@ -23,19 +24,14 @@ void fn_7100921b9c();
 
 struct UnkMagnetMachine_l91e8c0;
 
-struct UnkMagnetDelegate_l91e8c0 {
-    void* object;
-    void (*function)();
-};
-
 struct UnkMagnetState_l91e8c0 {
     void** vtable;
     UnkMagnetMachine_l91e8c0* machine;
     u32 id;
     u8 pad_0x14[0x30 - 0x14];
-    UnkMagnetDelegate_l91e8c0 field_0x30;
-    UnkMagnetDelegate_l91e8c0 field_0x40;
-    UnkMagnetDelegate_l91e8c0 field_0x50;
+    base::StateCallback field_0x30;
+    base::StateCallback field_0x40;
+    base::StateCallback field_0x50;
     u8 pad_0x60[0x70 - 0x60];
 };
 static_assert(sizeof(UnkMagnetState_l91e8c0) == 0x70, "layout");
