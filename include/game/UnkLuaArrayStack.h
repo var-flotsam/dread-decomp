@@ -56,7 +56,7 @@ struct __attribute__((packed, aligned(4))) UnkLuaArray {
 };
 static_assert(sizeof(UnkLuaArray) == 0x28, "UnkLuaArray layout");
 
-struct UnkLuaScratchStack {
+struct UnkLuaArrayStack {
     u32 count;
     UnkLuaArray entries[1];  // the real number is unknown
 };

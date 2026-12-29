@@ -1,6 +1,6 @@
 // From unit 2668 of tools/tu_map.py (0x710109c64c-0x710109d670): the engine's script console next to
 // the embedded Lua. fn_710109c880 runs a string as a chunk (a string that starts with a space is
-// printed: it runs as "print(...)"), with a scratch array pushed for the length of the run, and
+// printed: it runs as "print(...)"), with an array pushed for the length of the run, and
 // reports an error message through a callback; fn_710109c9e0 pops that array again. The start-up settings hand it to the engine
 // (src/engine/HostArguments.cpp).
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
@@ -14,7 +14,7 @@
 #include "game/UnkTU2668.h"
 #include "types.h"
 
-// An array of 8-byte elements (base::global::CRntVector's layout) on the scratch stack below, which packs
+// An array of 8-byte elements (base::global::CRntVector's layout) on the stack below, which packs
 // its arrays after its count, so their words are only 4-byte aligned.
 struct __attribute__((packed, aligned(4))) UnkLuaArray {
     u64* data;
@@ -58,7 +58,7 @@ struct __attribute__((packed, aligned(4))) UnkLuaArray {
 };
 static_assert(sizeof(UnkLuaArray) == 0x28, "UnkLuaArray layout");
 
-struct UnkLuaScratchStack {
+struct UnkLuaArrayStack {
     u32 count;
     UnkLuaArray entries[1];  // the real number is unknown
 };
@@ -106,7 +106,7 @@ void fn_710109c880(const char* str, UnkLuaReportFn report) {
 // slots through a second base (0x7172a01d20), keeps the slot pointer at the slot's data rather than
 // its count, so the offsets and registers differ, and lays the freeing loop out in another order.
 void fn_710109c9e0() {
-    UnkLuaScratchStack& stack = g_unk_7172a025a0;
+    UnkLuaArrayStack& stack = g_unk_7172a025a0;
     UnkLuaArray& top = (stack.entries + stack.count)[-1];
     for (u64* it = top.data, *end = top.data + top.count; it != end; ++it)
         fn_71000a1c60(reinterpret_cast<base::reflection::UnkReflValue*>(*it));
@@ -122,7 +122,7 @@ void fn_710109c9e0() {
     stack.count = new_count;
 }
 
-// lua_pcall with a scratch array pushed for the call's reflected values and popped after it, as
+// lua_pcall with an array pushed for the call's reflected values and popped after it, as
 // fn_710109c880 runs a string. The state is the caller's.
 s32 fn_710109cef0(lua_State* L, s32 nargs, s32 nresults, s32 errfunc) {
     base::IAllocator* allocator = GetDefaultAllocator();
