@@ -1,2 +1,0 @@
-address,size,file,difference,similarity,differing_instructions,from,note
-0x71009472cc,740,drafts/game/UnkTU1428/UnkTU1428_OilOut_l9472cc.cpp,match,100.0,0,anyu1222i-held,byte match; held: its ceiling is refused; a guard named without its static

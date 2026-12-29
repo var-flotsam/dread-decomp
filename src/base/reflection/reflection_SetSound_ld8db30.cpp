@@ -2,6 +2,7 @@
 // current one (same stream: only the levels change) and its name is kept.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkDestructors.h"
+#include "game/UnkAudioGroupMasks.h"
 #include "game/UnkMask.h"
 #include "game/UnkSoundHandle_b46a1.h"
 #include "base/global/CFilePathStrId.h"
@@ -103,16 +104,6 @@ struct UnkEnvManager_d8db30 {
 };
 static_assert(__builtin_offsetof(UnkEnvManager_d8db30, mute_blocked) == 0x4c2, "layout");
 
-// The sound channels: none, and all eight.
-inline const UnkMask& UnkEnvChannelsNone_d8db30() {
-    static UnkMask s_none asm("g_unk_7108b6ab30");
-    return s_none;
-}
-inline const UnkMask& UnkEnvChannelsAll_d8db30() {
-    static UnkMask s_all asm("g_unk_7108b6ab50")(~UnkEnvChannelsNone_d8db30().bits & 0xff);
-    return s_all;
-}
-
 // Stops the current sound (fading it out); with none, the sound kind 5.
 static inline void StopCurrent_ld8db30(UnkEnvSound_d8db30* current) {
     if (current) {
@@ -157,7 +148,7 @@ void fn_7100d8db30(UnkUnit2525_b51* manager, void* resource, bool force) {
         StopCurrent_ld8db30(current);
         if (self->muting && !self->mute_blocked) {
             UnkSoundMgr* sounds = g_unk_7101d4d820;
-            alignas(8) u32 channels = UnkEnvChannelsAll_d8db30().bits;
+            alignas(8) u32 channels = UnkMutedAll_ldd6328().bits;
             fn_7100108be8(sounds, &channels, 0.0f);
         }
         self->sound = nullptr;
