@@ -5,49 +5,9 @@
 #include "base/math/Matrix44.h"
 #include "game/CChozoRobotSoldierCannonShotAttack.h"
 #include "game/UnkAimMatrix.h"
-#include "game/UnkAimSample_b8fb48.h"
+#include "game/UnkAimSampleArray.h"
 #include "game/UnkTU54.h"
 #include "types.h"
-
-#include <new>
-
-struct UnkAimSamples_b8fb48;
-
-struct UnkAngleCache_l6b011c {
-    UnkAimSample_b8fb48* data;  // 0x0
-    u32 count;                  // 0x8
-    u32 capacity;               // 0xc
-    u32 growStep;               // 0x10
-    bool autoGrow;              // 0x14
-
-    // The index of the sample taken at the angle, or the count when there is none.
-    u32 Find(f32 key) const {
-        u32 index = 0;
-        for (const UnkAimSample_b8fb48 *it = data, *end = data + count; it != end; ++it) {
-            const bool found = it->time == key;
-            index += !found;
-            if (found)
-                break;
-        }
-        return index;
-    }
-
-    UnkAimSample_b8fb48& At(u32 index) {
-        if (autoGrow && index >= count) {
-            u32 newCapacity = capacity;
-            if (index >= newCapacity && growStep != 0)
-                newCapacity = (index / growStep + 1) * growStep;
-            UnkAimSamples_b8fb48* self = reinterpret_cast<UnkAimSamples_b8fb48*>(this);
-            fn_7100467cc4(self, newCapacity);
-            u32 newCount = index + 1;
-            fn_7100467cc4(self, newCount);
-            for (u32 i = count; i < newCount; i++)
-                new (&data[i]) UnkAimSample_b8fb48(0.0f);
-            count = newCount;
-        }
-        return data[index];
-    }
-};
 
 using base::math::CVector2D;
 
@@ -58,7 +18,7 @@ struct UnkShakernautAim {
 };
 
 extern bool g_unk_7172706401;
-extern UnkAimSamples_b8fb48 g_unk_7172706408;  // UnkAngleCache_l6b011c
+extern UnkAimSamples_b8fb48 g_unk_7172706408;  // UnkAimSampleArray
 
 // Turns m by the rotation angles.
 inline void Rotate(base::math::Matrix44* m, const base::math::Vector3& angles) {
@@ -83,7 +43,7 @@ UnkAimMatrix fn_71006b011c(UnkShakernautAim* self, void* owner, f32 angle) {
     clamped = !(clamped >= 90.0f) ? clamped : 90.0f;
     f32 key = static_cast<f32>(static_cast<s32>(__builtin_roundf(clamped)));
 
-    UnkAngleCache_l6b011c* cache = reinterpret_cast<UnkAngleCache_l6b011c*>(&g_unk_7172706408);
+    UnkAimSampleArray* cache = reinterpret_cast<UnkAimSampleArray*>(&g_unk_7172706408);
     u32 index = cache->Find(key);
 
     base::math::CopyMatrix(&result, cache->At(index).matrix);

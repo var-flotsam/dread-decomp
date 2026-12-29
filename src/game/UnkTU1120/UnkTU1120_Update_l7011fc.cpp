@@ -3,6 +3,7 @@
 // point (or frame) until the list ends.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/CVector.h"
+#include "game/UnkOptional.h"
 #include "game/UnkTU1124.h"
 #include "game/UnkTU1130.h"
 #include "types.h"
@@ -12,13 +13,6 @@ using base::math::CVector3D;
 
 struct UnkSelf_np41;
 void fn_710070699c(UnkSelf_np41* self, const CVector3D* target);
-
-template <typename T>
-struct UnkOptional_l7011fc {
-    T value;
-    bool has_value;
-
-    T ValueOr(T fallback) const { return has_value ? value : fallback; }};
 
 // Two plane points the query keeps beside its target.
 struct UnkSpan_l7011fc {
@@ -113,14 +107,14 @@ struct UnkUnit1120Object_l7011fc {
     UnkCallback_l7011fc finished;  // 0x58
     UnkMover_l7011fc* mover;       // 0x68
     u8 pad_0x70[0x58];
-    UnkOptional_l7011fc<f32> scale;  // 0xc8
+    UnkOptional<f32> scale;  // 0xc8
     u8 pad_0xd0[0x18];
-    UnkOptional_l7011fc<UnkPointList_l7011fc*> points;    // 0xe8
-    UnkOptional_l7011fc<UnkFrameSource_l7011fc*> frames;  // 0xf8
+    UnkOptional<UnkPointList_l7011fc*> points;    // 0xe8
+    UnkOptional<UnkFrameSource_l7011fc*> frames;  // 0xf8
     u8 pad_0x108;
-    UnkOptional_l7011fc<u8> flag;  // 0x109
+    UnkOptional<u8> flag;  // 0x109
     u8 pad_0x10b[5];
-    UnkOptional_l7011fc<f32> speed;  // 0x110
+    UnkOptional<f32> speed;  // 0x110
     u8 pad_0x118[0x38];
     UnkPathQuery_l7011fc query;  // 0x150
     u32 frame;                   // 0x38190

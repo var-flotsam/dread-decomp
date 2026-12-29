@@ -18,6 +18,7 @@
 #include "base/reflection/ReflectedAttributes.h"
 #include "base/reflection/UnkReflValue.h"
 #include "game/SLogicPathNode.h"
+#include "game/UnkPathBox.h"
 #include "game/UnkPathLink.h"
 #include "game/UnkTU108.h"
 #include "game/UnkTU2563.h"
@@ -37,30 +38,6 @@ extern void* g_unk_7101cac898[];
 // ---- Positions and bounds ----
 
 using base::math::CVector3D;
-
-struct UnkPathBox {
-    CVector3D min;
-    CVector3D max;
-
-    void Reset() {
-        min.x = 3.4028235e38f;
-        min.y = 3.4028235e38f;
-        min.z = 3.4028235e38f;
-        max.x = -3.4028235e38f;
-        max.y = -3.4028235e38f;
-        max.z = -3.4028235e38f;
-    }
-    static CVector3D Min(const CVector3D& a, const CVector3D& b) {
-        return {a.x < b.x ? a.x : b.x, a.y < b.y ? a.y : b.y, a.z < b.z ? a.z : b.z};
-    }
-    static CVector3D Max(const CVector3D& a, const CVector3D& b) {
-        return {a.x > b.x ? a.x : b.x, a.y > b.y ? a.y : b.y, a.z > b.z ? a.z : b.z};
-    }
-    void Add(const CVector3D& lo, const CVector3D& hi) {
-        min = Min(min, lo);
-        max = Max(max, hi);
-    }
-};
 
 // A point of a list: polymorphic, 0x20 bytes.
 struct UnkPathNodePoint {

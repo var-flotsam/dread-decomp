@@ -6,6 +6,7 @@
 #include "base/animation/UnkSkeletonTransformerMember_b49a1.h"
 #include "base/math/CVector.h"
 #include "base/math/Matrix44.h"
+#include "game/UnkAimCandidate.h"
 #include "game/UnkTU19.h"
 #include "game/UnkTU23.h"
 
@@ -14,17 +15,6 @@
 using base::math::CVector2D;
 using base::math::CVector3D;
 using base::math::Matrix44;
-
-struct UnkAimBlendSpace_b8fb48;
-struct UnkAimPose_b8fb48;
-
-struct UnkAimCandidate {
-    UnkAimBlendSpace_b8fb48* blend;
-    UnkAimPose_b8fb48* pose;
-    const u64* boneId;
-    const Matrix44* frame;
-    const CVector2D* target;
-};
 
 bool fn_7100012450(UnkAimCandidate* self, f32 angle, f32* bestScore, f32* bestAngle, f32* secondScore,
                    f32* secondAngle, Matrix44* bestMatrix, bool mirror);
