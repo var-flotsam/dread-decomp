@@ -38,16 +38,16 @@ bool fn_7100287958(const UnkMsg_b152* a, const UnkMsg_b152* b);
 bool fn_710028795c(const UnkMsg_b152* a, const UnkMsg_b152* b);
 
 // A 2D point that is returned in memory.
-struct UnkPoint_l54a3a8 {
+struct UnkPoint_l5479a0 {
     f32 x;
     f32 y;
 
-    UnkPoint_l54a3a8(f32 x_, f32 y_) : x(x_), y(y_) {}
-    UnkPoint_l54a3a8(const UnkPoint_l54a3a8& o) : x(o.x), y(o.y) {}
+    UnkPoint_l5479a0(f32 x_, f32 y_) : x(x_), y(y_) {}
+    UnkPoint_l5479a0(const UnkPoint_l5479a0& o) : x(o.x), y(o.y) {}
 };
 struct UnkEmmyAI_l54a3a8;
 struct UnkTarget_l54a3a8;
-UnkPoint_l54a3a8 fn_710054a3a8(UnkEmmyAI_l54a3a8* self, UnkTarget_l54a3a8* target, const CVector3D* pos,
+UnkPoint_l5479a0 fn_710054a3a8(UnkEmmyAI_l54a3a8* self, UnkTarget_l54a3a8* target, const CVector3D* pos,
                                bool* unchanged);
 
 struct UnkPoint_l5479a0 {
@@ -273,7 +273,7 @@ void fn_71005479a0(UnkEmmyRelaxAI_b59* component) {
     {
         UnkTarget_l5479a0* target = track.ref->target;
         UnkPoint3_l5479a0 position(track.position, target->z);
-        UnkPoint_l54a3a8 ground =
+        UnkPoint_l5479a0 ground =
             fn_710054a3a8(reinterpret_cast<UnkEmmyAI_l54a3a8*>(self), reinterpret_cast<UnkTarget_l54a3a8*>(target),
                           reinterpret_cast<const CVector3D*>(&position), &track.on_ground);
         self->goal.x = ground.x;
