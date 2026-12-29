@@ -7,9 +7,7 @@
 struct UnkNamedIds;
 
 struct UnkOwnedEntry_b190 {
-    union {
-        UnkNamedIds* ptr;
-    };
+    UnkNamedIds* ptr;
     explicit UnkOwnedEntry_b190(UnkNamedIds* p) : ptr(p) {}
     UnkOwnedEntry_b190(UnkOwnedEntry_b190&& o) {
         UnkNamedIds* moved = o.ptr;

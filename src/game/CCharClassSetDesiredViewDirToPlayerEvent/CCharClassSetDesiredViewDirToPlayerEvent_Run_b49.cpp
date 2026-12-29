@@ -60,8 +60,8 @@ void fn_7100bd305c(void* self, UnkViewDirContext* context) {
         params.field_0x8.has = false;
         params.field_0x10.has = false;
         params.kind = 0;
-        __builtin_memset(&params.field_0x18, 0, 13);
-        __builtin_memset(&params.field_0x28, 0, 13);
+        params.field_0x18 = {};
+        params.field_0x28 = {};
         params.field_0x18.value = {dir, 0.0f, 0.0f};
         params.field_0x18.has = true;
         fn_71010c7e6c(sink, &params, 0);

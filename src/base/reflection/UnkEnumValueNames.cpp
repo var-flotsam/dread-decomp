@@ -86,14 +86,10 @@ struct UnkEnumNameId {
     ~UnkEnumNameId() { reinterpret_cast<CStrId*>(this)->~CStrId(); }
 };
 
-// A value and its name. The value is held in a union of two types (copied with no type-based
-// alias info): the original reloads the array's count and the string pool after storing it.
+// A value and its name.
 struct UnkEnumName {
     UnkEnumNameId name;
-    union {
-        void* value;
-        u64 bits;
-    };
+    void* value;
 };
 static_assert(sizeof(UnkEnumName) == 0x10, "UnkEnumName layout");
 
@@ -113,21 +109,6 @@ static inline void PushBack(base::global::CRntVector<UnkEnumName>* v, UnkEnumNam
     ++v->count;
 }
 
-// A string id holding the empty string.
-struct UnkDefaultStrId {
-    union {
-        CStrId id;
-    };
-
-    UnkDefaultStrId() {
-        id.data = nullptr;
-        if (!g_string_pool)
-            base::global::EnsureStringPool();
-        id.data = &g_string_pool->empty;
-    }
-    ~UnkDefaultStrId() { id.~CStrId(); }
-};
-
 // The names, returned in memory (the copy is declared for the return only; it is elided).
 struct UnkEnumNames : base::global::CRntVector<UnkEnumName> {
     explicit UnkEnumNames(u32 flags) : base::global::CRntVector<UnkEnumName>(flags) {}
@@ -140,16 +121,16 @@ UnkEnumNames fn_710009b050(const UnkEnumType* type) {
     UnkEnumNames names(0x59);
     fn_710009b46c(&names, type->count);
     for (u64 i = 0; i < type->count; ++i) {
-        UnkDefaultStrId name;
+        CStrId name;
         if (i < type->attr_count) {
             const UnkAttrSet& attrs = type->attrs[i];
             const CStrId& key = *reinterpret_cast<const CStrId*>(GameManagerIdTable().pad_0x0 + 0x1958);
             const UnkAttrValue* it = attrs.Find(key);
             UnkAttrValue value = it != attrs.values + attrs.count ? *it : UnkAttrValue();
             if (value.type && fn_710009d50c(value.type, base::reflection::ValueType<CStrId>()))
-                name.id = *static_cast<const CStrId*>(value.Value());
+                name = *static_cast<const CStrId*>(value.Value());
         }
-        PushBack(&names, UnkEnumName{name.id, type->values[i]});
+        PushBack(&names, UnkEnumName{name, type->values[i]});
     }
     return names;
 }

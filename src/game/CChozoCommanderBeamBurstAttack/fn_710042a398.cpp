@@ -16,7 +16,7 @@ void fn_710042a398(char* self, const char* other) {
     auto* listener = reinterpret_cast<AnimationListener*>(self + 0x88);
     auto* source_listener = reinterpret_cast<const AnimationListener*>(other + 0x88);
     *reinterpret_cast<void***>(self) = &g_unk_7101a24060[2];
-    __builtin_memcpy(&attack->owner, &source->owner, 32);
+    static_cast<CAttack&>(*attack) = *source;
     *reinterpret_cast<void***>(self) = &g_unk_7101a35248[2];
     __builtin_memcpy(&attack->aim_angle, &source->aim_angle, 32);
     *reinterpret_cast<void***>(self) = &g_unk_7101a35018[2];

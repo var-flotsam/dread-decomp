@@ -132,16 +132,10 @@ struct UnkCullView {
     f32 field_0x9c;
     u32 width;   // 0xa0
     u32 height;  // 0xa4
-    u64 field_0xa8;
-    u64 field_0xb0;
-    u32 field_0xb8;
-    f32 field_0xbc;
-    f32 field_0xc0;
-    f32 field_0xc4;
-    f32 field_0xc8;
-    f32 field_0xcc;
-    f32 field_0xd0;
-    f32 field_0xd4;
+    base::math::CVector3D field_0xa8;
+    base::math::CVector3D field_0xb4;
+    base::math::CVector3D field_0xc0;
+    base::math::CVector3D field_0xcc;
     f32 field_0xd8;
     f32 field_0xdc;
     f32 field_0xe0;
@@ -151,7 +145,11 @@ struct UnkCullView {
     f32 field_0x124;
     u8 field_0x128[0x24];
     u8 field_0x14c[0x10];
-    u8 field_0x15c[0x14];
+    f32 field_0x15c;
+    f32 field_0x160;
+    f32 field_0x164;
+    f32 field_0x168;
+    u8 pad_0x16c[4];
     UnkCullObject* cull;  // 0x170, entered in g_unk_716e34c2e0
     UnkPlane planes[6];   // 0x178
     UnkQuantPlane field_0x1d8[6];
@@ -162,7 +160,8 @@ struct UnkCullView {
     f32 tanHalfFov;     // 0x278
     u16 field_0x27c;
     u8 field_0x27e;
-    void* field_0x280[12];
+    base::math::CVector3D field_0x280[4];
+    base::math::CVector3D field_0x2b0[4];
     bool field_0x2e0;
     UnkViewBox boxes[9];  // 0x2e8
 };
@@ -194,16 +193,18 @@ void fn_71001b76ec(UnkCullView* self) {
     self->field_0x94 = 1.0f;
     self->field_0x98 = 1.0f;
     self->field_0x9c = 1000.0f;
-    self->field_0xa8 = 0;
-    self->field_0xb0 = 0;
-    self->field_0xb8 = 0;
-    self->field_0xbc = 1.0f;
-    self->field_0xc0 = 0.0f;
-    self->field_0xc4 = 1.0f;
-    self->field_0xc8 = 0.0f;
-    self->field_0xcc = 1.0f;
-    self->field_0xd0 = 0.0f;
-    self->field_0xd4 = 0.0f;
+    self->field_0xa8.x = 0.0f;
+    self->field_0xa8.y = 0.0f;
+    self->field_0xa8.z = 0.0f;
+    self->field_0xb4.x = 0.0f;
+    self->field_0xb4.y = 0.0f;
+    self->field_0xb4.z = 1.0f;
+    self->field_0xc0.x = 0.0f;
+    self->field_0xc0.y = 1.0f;
+    self->field_0xc0.z = 0.0f;
+    self->field_0xcc.x = 1.0f;
+    self->field_0xcc.y = 0.0f;
+    self->field_0xcc.z = 0.0f;
     self->field_0xd8 = 0.0f;
     self->field_0xdc = 0.0f;
     self->field_0xe0 = 1.0f;
@@ -214,7 +215,7 @@ void fn_71001b76ec(UnkCullView* self) {
     self->field_0x124 = 0.0f;
     fn_710016931c(self->field_0x128);
     fn_71001695ec(self->field_0x14c);
-    fn_710016947c(self->field_0x15c);
+    fn_710016947c(&self->field_0x15c);
     self->cull = nullptr;
     for (UnkPlane& p : self->planes) {
         p.x = 0.0f;
@@ -227,18 +228,16 @@ void fn_71001b76ec(UnkCullView* self) {
     self->cosHalfFov = 0.0f;
     self->invCosHalfFov = 0.0f;
     self->cosHalfFovSq = 0.0f;
-    self->field_0x280[0] = nullptr;
-    self->field_0x280[1] = nullptr;
-    self->field_0x280[2] = nullptr;
-    self->field_0x280[3] = nullptr;
-    self->field_0x280[4] = nullptr;
-    self->field_0x280[5] = nullptr;
-    self->field_0x280[6] = nullptr;
-    self->field_0x280[7] = nullptr;
-    self->field_0x280[8] = nullptr;
-    self->field_0x280[9] = nullptr;
-    self->field_0x280[10] = nullptr;
-    self->field_0x280[11] = nullptr;
+    for (base::math::CVector3D& corner : self->field_0x280) {
+        corner.x = 0.0f;
+        corner.y = 0.0f;
+        corner.z = 0.0f;
+    }
+    for (base::math::CVector3D& corner : self->field_0x2b0) {
+        corner.x = 0.0f;
+        corner.y = 0.0f;
+        corner.z = 0.0f;
+    }
     self->field_0x2e0 = true;
     for (UnkViewBox& b : self->boxes) {
         UnkPoolBox* box = &b.box;
@@ -334,19 +333,13 @@ void fn_71001ba864(UnkXformTarget* target, const base::math::Vector3* pos) {
 }
 
 // ---- The frustum's update (fn_71001b83f8) ----
+// The view's fields this update reads and writes: the eye at +0xa8, its forward, right and up axes after
+// it, the corners of the two cross-sections at +0x280 (the one at +0x8c's distance) and +0x2b0 (+0x88's),
+// and the orthographic size at +0x15c.
 
 namespace {
 
 using base::math::CVector3D;
-
-// The view's fields this update reads and writes, by offset (the constructor's layout above keeps
-// them as raw words): the eye at +0xa8, its forward, right and up axes after it, the corners of the
-// two cross-sections at +0x280 (the one at +0x8c's distance) and +0x2b0 (+0x88's), and the
-// orthographic size at +0x15c.
-inline CVector3D& Vec(UnkCullView* v, u32 offset) { return *reinterpret_cast<CVector3D*>(reinterpret_cast<u8*>(v) + offset); }
-inline f32 Word(const UnkCullView* v, u32 offset) {
-    return *reinterpret_cast<const f32*>(reinterpret_cast<const u8*>(v) + offset);
-}
 
 // Rounded toward zero by floor or ceiling, as the original does.
 inline s32 Quantise(f32 v, f32 scale) {
@@ -357,8 +350,8 @@ inline s32 Quantise(f32 v, f32 scale) {
 // A cross-section's four corners at the given distance along the view's forward axis, from the
 // right and up axes scaled to the half sizes (r, u): (+r, -u), (+r, +u), (-r, -u), (-r, +u).
 inline void Corners(UnkCullView* self, CVector3D* out, f32 distance, CVector3D r, CVector3D u) {
-    CVector3D eye = Vec(self, 0xa8);
-    CVector3D forward = Vec(self, 0xb4);
+    CVector3D eye = self->field_0xa8;
+    CVector3D forward = self->field_0xb4;
     CVector3D c = {eye.x + forward.x * distance, eye.y + forward.y * distance, eye.z + forward.z * distance};
     CVector3D cr = c + r;
     CVector3D cl = c - r;
@@ -451,19 +444,19 @@ __attribute__((always_inline)) static inline void Rebuild(UnkCullView* self, CVe
 // plane terms instead of keeping them in registers (and multiplies one reloaded plane distance by
 // 10000 where we fold its negation into -10000), so the scheduling and registers differ.
 void fn_71001b83f8(UnkCullView* self) {
-    CVector3D* far = &Vec(self, 0x280);
-    CVector3D* near = &Vec(self, 0x2b0);
+    CVector3D* far = self->field_0x280;
+    CVector3D* near = self->field_0x2b0;
     if (reinterpret_cast<const u8*>(self->cull)[0xb0]) {
         f32 near_d = self->field_0x88;
         // The size times the axis, halved.
-        CVector3D r = Vec(self, 0xc0) * Word(self, 0x160) * 0.5f;
-        CVector3D u = Vec(self, 0xcc) * Word(self, 0x15c) * 0.5f;
+        CVector3D r = self->field_0xc0 * self->field_0x160 * 0.5f;
+        CVector3D u = self->field_0xcc * self->field_0x15c * 0.5f;
         Rebuild(self, near, far, near_d, self->field_0x8c, r, u, r, u);
     } else {
         f32 near_d = self->field_0x88;
         f32 far_d = self->field_0x8c;
-        Rebuild(self, near, far, near_d, far_d, Vec(self, 0xc0) * (near_d * self->field_0x78),
-                Vec(self, 0xcc) * (near_d * self->field_0x7c), Vec(self, 0xc0) * (self->field_0x78 * far_d),
-                Vec(self, 0xcc) * (self->field_0x7c * far_d));
+        Rebuild(self, near, far, near_d, far_d, self->field_0xc0 * (near_d * self->field_0x78),
+                self->field_0xcc * (near_d * self->field_0x7c), self->field_0xc0 * (self->field_0x78 * far_d),
+                self->field_0xcc * (self->field_0x7c * far_d));
     }
 }
