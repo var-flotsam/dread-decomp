@@ -1572,7 +1572,7 @@ address,size,name,name_source,subsystem,status
 0x7100946d58,600,fn_7100946d58,unknown,game?,O
 0x7100946fb0,744,fn_7100946fb0,unknown,game?,O
 0x7100947298,52,fn_7100947298,unknown,game?,O
-0x71009472cc,740,fn_71009472cc,unknown,game?,U
+0x71009472cc,740,fn_71009472cc,unknown,game?,O
 0x71009475b0,464,fn_71009475b0,unknown,game?,O
 0x7100947780,804,fn_7100947780,unknown,game?,O
 0x7100947aa4,800,fn_7100947aa4,unknown,game?,O
@@ -1633,7 +1633,7 @@ address,size,name,name_source,subsystem,status
 0x710094dcd0,32,fn_710094dcd0,unknown,game?,O
 0x710094dcf0,292,fn_710094dcf0,unknown,game?,O
 0x710094de14,8,fn_710094de14,unknown,game?,O
-0x710094de1c,1236,fn_710094de1c,unknown,game?,U
+0x710094de1c,1236,fn_710094de1c,unknown,game?,O
 0x710094e2f0,3912,fn_710094e2f0,unknown,game?,U
 0x710094f238,1504,fn_710094f238,unknown,game?,O
 0x710094f818,132,fn_710094f818,unknown,game?,O
@@ -3202,7 +3202,7 @@ address,size,name,name_source,subsystem,status
 0x71009b1e00,8,fn_71009b1e00,unknown,game/player?,O
 0x71009b1e08,8,fn_71009b1e08,unknown,game/player?,O
 0x71009b1e10,4,fn_71009b1e10,unknown,game/player?,O
-0x71009b1e14,856,fn_71009b1e14,unknown,game/player?,U
+0x71009b1e14,856,fn_71009b1e14,unknown,game/player?,O
 0x71009b216c,4,fn_71009b216c,unknown,game/player?,O
 0x71009b2170,1088,fn_71009b2170,unknown,game/player?,O
 0x71009b25b0,1884,fn_71009b25b0,unknown,game/player?,O
@@ -4463,7 +4463,7 @@ address,size,name,name_source,subsystem,status
 0x71009f1d7c,232,fn_71009f1d7c,unknown,game/characters?,O
 0x71009f1e64,216,fn_71009f1e64,unknown,game/characters?,O
 0x71009f1f3c,36,fn_71009f1f3c,unknown,game/characters?,O
-0x71009f1f60,1376,fn_71009f1f60,unknown,game/characters?,U
+0x71009f1f60,1376,fn_71009f1f60,unknown,game/characters?,O
 0x71009f24c0,328,fn_71009f24c0,unknown,game/characters?,O
 0x71009f2608,124,fn_71009f2608,unknown,game/characters?,O
 0x71009f2684,28,CCharClassSceneModelAnimationComponent::refl_GetDynamicClass,reflection,game/characters,O

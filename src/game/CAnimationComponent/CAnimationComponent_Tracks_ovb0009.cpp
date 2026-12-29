@@ -131,7 +131,10 @@ struct UnkAnimRequest {
     UnkFlags_7101176ea8 layers;
 
     UnkAnimRequest()
-        : action(nullptr), flags(0), time(DefaultTime()), start(DefaultStart()), idx(-1),
+        : action(nullptr), flags(0), time(g_action_blend_time_zero), start(g_anim_time_ref_start), idx(-1),
+          layers(base::global::timeline::AllLayers().bits) {}
+    UnkAnimRequest(void* a, UnkFlags_7101176ea8 f)
+        : action(a), flags(f), time(g_action_blend_time_zero), start(g_anim_time_ref_start), idx(-1),
           layers(base::global::timeline::AllLayers().bits) {}
 };
 

@@ -2763,7 +2763,7 @@ address,size,name,name_source,subsystem,status
 0x710016a2f0,140,fn_710016a2f0,unknown,unknown,O
 0x710016a37c,76,fn_710016a37c,unknown,unknown,O
 0x710016a3c8,76,fn_710016a3c8,unknown,unknown,O
-0x710016a414,384,fn_710016a414,unknown,unknown,U
+0x710016a414,384,fn_710016a414,unknown,unknown,O
 0x710016a5a0,140,fn_710016a5a0,unknown,unknown,O
 0x710016a630,140,fn_710016a630,unknown,unknown,O
 0x710016a6bc,88,fn_710016a6bc,unknown,unknown,O
