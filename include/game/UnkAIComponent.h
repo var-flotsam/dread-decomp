@@ -50,7 +50,7 @@ static_assert(sizeof(UnkAIComponent) == 0x146b0, "UnkAIComponent placeholder lay
 
 // The owner's slot at +0x298 as fn_71010fccf8's callers see it: the object that fn_71006f4b0c
 // (game_s2/UnkParams.h, in the unit tools/tu_map.py names after CAINavigationComponent) takes
-// parameter blocks for, and that three game_s2 files hand to it straight from the actor. Its
+// parameter blocks for, and that game_s2 files hand to it straight from the actor. Its
 // +0x30 is the owner actor too; the callers read a record list through its +0xb0.
 struct UnkNavigation {
     u8 pad_0x0[0xb0];
