@@ -4,24 +4,17 @@
 // at +0x68) as in CEventScenarioComponent_b46.cpp, and hands it to fn_7100925348 (false when it is not
 // found).
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
-#include "base/global/CStrId.h"
 #include "game/CBlackboard.h"
 #include "game/CMagnetSurfaceHuskComponent.h"
 #include "game/CScenario.h"
+#include "game/UnkGameBlackboard.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTUProperty.h"
 #include "types.h"
 
-using base::global::CStrId;
-
-struct UnkMagnetSurfaceHuskValue_b48 {
-    CStrId id;
-    u64 field_0x8;
-};
-
 struct UnkMagnetSurfaceHusk_b48 {
     u8 pad_0x0[0x68];
-    UnkMagnetSurfaceHuskValue_b48* values;
+    CGameBBPropID* values;
     u64* keys;
     u32 count;
 };

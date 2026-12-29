@@ -3,6 +3,7 @@
 // launch point, and gives its movement component the launch direction (the entry's angle, mirrored to
 // Kraid's facing), speed and timings; then moves on to the next slot.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "base/global/StringPool.h"
 #include "base/math/Matrix44.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkClassGetters.h"
@@ -29,12 +30,6 @@ extern CStrId g_unk_71726f2bb8[2] __attribute__((visibility("hidden")));
 extern const char g_unk_710164a148[];
 // The creature's starting angle.
 extern const base::math::Vector3 g_unk_710164a150 __attribute__((visibility("hidden")));
-
-struct UnkKraidName_l5f31e4 {
-    u8 unk_0x0[0x10];
-    char text[0x34];
-    u32 use_count;  // 0x44
-};
 
 struct alignas(8) UnkKraidDefType_l5f31e4 {
     u32 id;
@@ -122,9 +117,9 @@ void CKraidBouncingCreaturesAttack_LaunchNextPatternCreature(UnkKraidBouncingAtt
 
     CStrId* id = self->second_creature ? &g_unk_71726f2bb8[1] : &g_unk_71726f2bb8[0];
     UnkActorDefFactory* factory = g_unk_71726a0220;
-    UnkKraidName_l5f31e4* name = reinterpret_cast<UnkKraidName_l5f31e4*>(id->data);
-    ++name->use_count;
-    const char* path = name->text;
+    base::global::StringPoolEntry* name = id->data;
+    ++name->reads;
+    const char* path = reinterpret_cast<const char*>(&name->string);
     UnkKraidDefType_l5f31e4 type;
     type.id = g_unk_7172a0ba48;
     auto* creature = reinterpret_cast<UnkKraidCreature_l5f31e4*>(fn_710119438c(

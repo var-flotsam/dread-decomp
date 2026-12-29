@@ -26,21 +26,6 @@ ReflectedObject* CMorphBallLauncherComponent_FindNearestEntity(UnkMorphBallLaunc
 f32 fn_71000768a0(f32 f0);
 __attribute__((visibility("hidden"))) extern const u64 g_unk_710164aea8;
 
-struct UnkLauncherMachine_l887d0c {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10();
-    virtual void vf_0x18();
-    virtual void vf_0x20(base::State* previous, base::State* next);
-    virtual void vf_0x28(base::State* current, base::State* next);
-    u64 field_0x8;
-    base::State* current;
-    base::State* previous;
-    base::UnkCountedArray<base::State*, 16> states;
-    s32 pending;
-    bool busy;
-};
-
 // An actor the launcher moves.
 struct UnkLauncherActor_l887d0c {
     void** vtable;
@@ -83,7 +68,7 @@ struct UnkMorphBallLauncher_l887d0c {
     u8 pad_0x0[0x30];
     UnkActor* owner;  // 0x30
     u8 pad_0x38[0x1d0];
-    UnkLauncherMachine_l887d0c machine;  // 0x208
+    base::StateMachine machine;  // 0x208
     u8 pad_0x2b8[0x48];
     bool bManualActivation;  // 0x300
     u8 pad_0x301[0x7];
@@ -98,26 +83,26 @@ struct UnkMorphBallLauncher_l887d0c {
     Vector3 target_start;                   // 0x33c
 };
 static_assert(__builtin_offsetof(UnkMorphBallLauncher_l887d0c, machine) == 0x208, "layout");
-static_assert(__builtin_offsetof(UnkLauncherMachine_l887d0c, pending) == 0xa4, "layout");
 static_assert(__builtin_offsetof(UnkMorphBallLauncher_l887d0c, bManualActivation) == 0x300, "layout");
 static_assert(__builtin_offsetof(UnkMorphBallLauncher_l887d0c, target_start) == 0x33c, "layout");
 
 // Asks the machine for state `id`, switching to it now unless the machine is busy.
-static inline void RequestState_l887d0c(UnkLauncherMachine_l887d0c* self, s32 id) {
+static inline void RequestState_l887d0c(base::StateMachine* self, s32 id) {
     self->pending = id;
-    if (self->busy)
+    if (self->updating)
         return;
     base::State* current = self->current;
     if (!current || current->id != id) {
-        if (base::State* next = base::FindState(self->states, id)) {
+        base::State** slot;
+        if (base::State* next = base::FindStateSlot(self->states, self->count, id, slot) ? *slot : nullptr) {
             if (current) {
                 current->OnLeave(id);
-                self->vf_0x28(self->current, next);
+                self->OnLeft(self->current, next);
             }
             self->previous = self->current;
             self->current = next;
             next->OnEnter(self->previous ? self->previous->id : 5);
-            self->vf_0x20(self->previous, next);
+            self->OnEntered(self->previous, next);
         }
     }
     self->pending = 5;

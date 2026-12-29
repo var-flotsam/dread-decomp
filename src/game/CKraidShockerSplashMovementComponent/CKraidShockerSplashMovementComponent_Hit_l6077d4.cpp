@@ -20,13 +20,13 @@
 #include "game/UnkTU133.h"
 #include "game/UnkTU1370.h"
 #include "game/UnkTU85.h"
+#include "game/UnkTypedValue.h"
 #include "game/UnkXformNode.h"
 #include "game_s2/WeakHandle.h"
 #include "types.h"
 
 using base::color::CColor4F;
 using base::global::CStrId;
-using base::reflection::CType;
 using base::reflection::UnkReflTypedPtr;
 
 struct UnkSlots;
@@ -99,18 +99,13 @@ struct UnkShockerTunable_l6077d4 {
 };
 
 
-struct UnkShockerValue_l6077d4 {
-    const CType* type;
-    void* value;
-};
-
 // Reads the float field named by `key` of the tunable into `out`, when the tunable has one.
 static inline void Get(UnkShockerTunable_l6077d4* obj, u64 key, f32* out) {
     UnkShockerClass_l6077d4* cls = obj->GetClass();
     UnkReflTypedPtr typed;
     typed.type = reinterpret_cast<char*>(obj->GetClass());
     typed.ptr = obj;
-    UnkShockerValue_l6077d4 value = {base::reflection::ValueType<f32>(), out};
+    UnkTypedValue value = {base::reflection::ValueType<f32>(), out};
     if (UnkShockerField_l6077d4* field = cls->FindField(key))
         ReadReflectedFieldIntoTypedRef(reinterpret_cast<UnkReflField*>(field), reinterpret_cast<const UnkReflFieldObject*>(&typed),
                       reinterpret_cast<UnkReflValueArg*>(&value));
