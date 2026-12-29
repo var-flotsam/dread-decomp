@@ -9,8 +9,8 @@
 struct UnkActor_710023259c {
     u8 pad_0x0[0xa0];
     UnkActorComponent** parts;  // 0xa0
-    void* ids;             // 0xa8
-    u32 part_count;        // 0xb0
+    void* ids;                  // 0xa8
+    u32 part_count;             // 0xb0
 };
 
 void fn_710023259c(UnkActor_710023259c* self) {
