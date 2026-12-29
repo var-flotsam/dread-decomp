@@ -68,12 +68,8 @@ struct UnkBase_71003cc474;
 
 struct UnkDamageReq_b0258e {
     u8 pad_0x0[0x8];
-    union {
-        WeakHandle* source;  // 0x8
-    };
-    union {
-        WeakHandle* target;  // 0x10
-    };
+    WeakHandle* source;  // 0x8
+    WeakHandle* target;  // 0x10
     u8 pad_0x18[0x48];
     UnkWeakTarget* field_0x60;
     u32 words[12];  // 0x68

@@ -17,6 +17,7 @@
 #include "game/CChangeStageNavMeshItemComponent.h"
 #include "game/UnkCameraEvent_b0058.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkIdSet.h"
 #include "game/UnkSubArea.h"
 #include "game/UnkTU0.h"
 #include "game/UnkTU23.h"
@@ -37,7 +38,8 @@ struct UnkSubArea;
 
 // ---- fn_7100ee448c: pops the oldest queued request ----
 struct UnkReqExtra_b189 {
-    u16 field_0x0;
+    u8 field_0x0;
+    u8 field_0x1;
     u8 field_0x2;
 };
 
@@ -61,7 +63,7 @@ struct UnkReqSlot_b189 {
         id = other.id;
         StringPoolEntry* empty = &g_string_pool->empty;
         other.id = empty;
-        __builtin_memcpy(&extra, &other.extra, 3);
+        extra = other.extra;
     }
 };
 
@@ -172,9 +174,7 @@ struct UnkOwnedObject_b189 {
     virtual void vf_0x8();
 };
 struct UnkOwnedObjectPtr_b189 {
-    union {
-        UnkOwnedObject_b189* ptr;
-    };
+    UnkOwnedObject_b189* ptr;
     UnkOwnedObjectPtr_b189(UnkOwnedObjectPtr_b189&& o) {
         UnkOwnedObject_b189* t = o.ptr;
         o.ptr = nullptr;
@@ -229,9 +229,7 @@ UnkReflValue fn_7100ef0cdc(void*, char* obj, UnkReflValue* const* args) {
 // ---- fn_7100ef11f4: the same over the owned id sets ----
 struct UnkNamedIds;
 struct UnkNamedIdsPtr_b189 {
-    union {
-        UnkNamedIds* ptr;
-    };
+    UnkNamedIds* ptr;
     UnkNamedIdsPtr_b189(UnkNamedIdsPtr_b189&& o) {
         UnkNamedIds* t = o.ptr;
         o.ptr = nullptr;
@@ -455,13 +453,9 @@ UnkAreaObject_b189* fn_7100eeb730(UnkAreaMgr_b189* self, const base::math::CVect
 struct UnkHashNode_b189 {
     base::UnkStrIdMember key;
     base::global::CRntVector<void*> field_0x8;
-    // Union members: the original reloads them after each link store.
-    union {
-        UnkHashNode_b189* next;  // 0x30: list order
-    };
-    union {
-        UnkHashNode_b189* prev;  // 0x38
-    };
+    // The original reloads them after each link store.
+    UnkHashNode_b189* next;  // 0x30: list order
+    UnkHashNode_b189* prev;  // 0x38
     UnkHashNode_b189* chain;  // 0x40: bucket chain
 };
 static_assert(__builtin_offsetof(UnkHashNode_b189, next) == 0x30, "node layout");
@@ -518,10 +512,7 @@ struct UnkStrDataView_b189 {
     u8 pad_0x0[0x10];
     const char* text;
     u8 pad_0x18[0x2c];
-    // A union member: the use-count store does not keep the ids' data pointers in registers.
-    union {
-        u32 uses;
-    };
+    u32 uses;
 };
 struct UnkStrIdView_b189 {
     UnkStrDataView_b189* data;
@@ -565,7 +556,6 @@ void fn_7100eead58(CSubAreaManager* self, const CStrId& prev_a, const CStrId& pr
 }
 
 // ---- fn_7100ee4550 ----
-struct UnkIdSet;
 struct UnkPoppedRequest;
 
 
@@ -610,8 +600,8 @@ struct UnkMgr4550_b189 {
     u8 pad_0x0[0x110];
     u32 field_0x110;
     u8 pad_0x114[0x44];
-    u32 field_0x158[1];  // the id set (+0x158)
-    u8 pad_0x15c[0x294];
+    UnkIdSet field_0x158;  // the id set (+0x158)
+    u8 pad_0x248[0x1a8];
     UnkSubArea* field_0x3f0;
     UnkSubArea* field_0x3f8;
     UnkSubArea* field_0x400;
@@ -621,20 +611,14 @@ struct UnkMgr4550_b189 {
     UnkGroupVector_b189 field_0x830;
 };
 
-static inline u32 CountAt(UnkMgr4550_b189* self, u32 off) {
-    return *reinterpret_cast<u32*>(reinterpret_cast<char*>(self) + off);
-}
-
 void fn_7100ee4550(CSubAreaManager* manager, const UnkPoppedRequest* request, bool a, bool b) {
     UnkMgr4550_b189* self = reinterpret_cast<UnkMgr4550_b189*>(manager);
     if (self->field_0x3f0) {
         UnkSubArea* found = reinterpret_cast<UnkSubArea*>(
             fn_7100fab838(reinterpret_cast<UnkSubareaNamedList*>(self->field_0x3f0), reinterpret_cast<const CStrId*>(request)));
         if (found && self->field_0x110 == 0) {
-            fn_7100ee8044(manager, self->field_0x3f0->field_0x38, found,
-                          reinterpret_cast<UnkIdSet*>(self->field_0x158));
-            if (CountAt(self, 0x188) != 0 || CountAt(self, 0x160) != 0 || CountAt(self, 0x1b0) != 0 ||
-                CountAt(self, 0x1d8) != 0 || CountAt(self, 0x228) != 0 || CountAt(self, 0x200) != 0) {
+            fn_7100ee8044(manager, self->field_0x3f0->field_0x38, found, &self->field_0x158);
+            if (!self->field_0x158.IsEmpty()) {
                 UnkSubArea* cur = self->field_0x3f0;
                 self->field_0x400 = found;
                 self->field_0x408 = a;

@@ -28,11 +28,7 @@ static inline void AppendAll_b42a3(UnkElemArray<UnkElem78>* self, const UnkElemA
 // The record's value-initialising constructor (cleared first): the empty id (the pool created first
 // when there is none) and an empty array (allocator flags 0xf).
 void fn_71010027ac(UnkIdArray78Record_b42a3* self) {
-    __builtin_memset(self, 0, sizeof(*self));
-    self->id.data = nullptr;
-    if (!g_string_pool)
-        base::global::EnsureStringPool();
-    self->id.data = &g_string_pool->empty;
+    new (self) UnkIdArray78Record_b42a3();
     self->items.data = nullptr;
     self->items.count = 0;
     self->items.capacity = 0;

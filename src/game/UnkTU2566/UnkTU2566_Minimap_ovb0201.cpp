@@ -19,6 +19,7 @@
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"
 #include "base/global/StringPoolInternals.h"
+#include "base/math/CVector.h"
 #include "game/CBlackboard.h"
 #include "game/CSpittailMagmaBallMovementComponent.h"
 #include "game/UnkBufferStringPool.h"
@@ -143,13 +144,6 @@ UnkRecord118_b* fn_7100eac64c(UnkRecord118_b* self, const UnkRecord118_b* other)
 
 // ---- the keyed array of 0x100-byte records: Reserve ----
 
-template <u32 N>
-struct UnkBlock_d {
-    u8 data[N];
-
-    UnkBlock_d(const UnkBlock_d& other) { __builtin_memcpy(this, &other, N); }
-};
-
 // Padding a move leaves alone.
 struct UnkPad_d {
     u32 data;
@@ -158,12 +152,12 @@ struct UnkPad_d {
 };
 
 struct UnkRecord100_d {
-    UnkBlock_d<0xc> head;
+    base::math::CVector3D head;
     UnkPad_d pad_0xc;
     UnkBufferString<0x20, g_unk_7101a1b5a0> field_0x10;
     u32 field_0x78;
     UnkPad_d pad_0x7c;
-    UnkBlock_d<0xc> field_0x80;
+    base::math::CVector3D field_0x80;
     UnkPad_d pad_0x8c;
     UnkBufferString<0x20, g_unk_7101a1b5a0> field_0x90;
     u32 field_0xf8;

@@ -54,9 +54,7 @@ struct UnkExitScriptEnv {
     u8 pad_0x0[0x10];
     CRntString name;
     u8 pad_0x40[0x4];
-    union {
-        s32 field_0x44;
-    };
+    s32 field_0x44;
 };
 struct UnkExitScriptHost {
     virtual void vf_0x0();

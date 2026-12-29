@@ -32,9 +32,7 @@ struct UnkValueOps_a5368 {
 
 struct UnkValue_a5368 {
     void* storage;
-    union {
-        UnkValueOps_a5368* ops;
-    };
+    UnkValueOps_a5368* ops;
 
     ~UnkValue_a5368() {
         if (ops) {
@@ -77,9 +75,7 @@ struct UnkValueOps_a5184 {
 
 struct UnkValue_a5184 {
     void* storage;
-    union {
-        UnkValueOps_a5184* ops;
-    };
+    UnkValueOps_a5184* ops;
 
     ~UnkValue_a5184() {
         if (ops) {

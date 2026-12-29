@@ -371,9 +371,7 @@ struct UnkStringText_b0161 {
     u8 pad_0x0[0x10];
     const char* text;
     u8 pad_0x18[0x2c];
-    union {
-        s32 readers;
-    };
+    s32 readers;
 };
 struct UnkSpawnEntry_b0161 {
     u8 pad_0x0[0x30];
