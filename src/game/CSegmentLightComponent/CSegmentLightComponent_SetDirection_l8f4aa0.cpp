@@ -4,7 +4,9 @@
 #include <math.h>
 
 #include "base/math/CVectorOps.h"
+#include "game/UnkSceneLight_0x140.h"
 #include "game/UnkTU251.h"
+#include "game/UnkVec3fOps.h"
 #include "types.h"
 
 using base::math::CVector3D;
@@ -21,26 +23,9 @@ struct UnkSegLightArg_l8f4aa0 {
     u32 kind;  // 0x14
 };
 
-struct UnkSegLightObj_l8f4aa0 {
-    u8 pad_0x0[0x30];
-    CVector3D direction;  // 0x30
-    u8 pad_0x3c[0x17c];
-    bool dirty;  // 0x1b8
-};
-
-struct UnkSegLightHolder_l8f4aa0 {
-    u8 pad_0x0[0x78];
-    UnkSegLightObj_l8f4aa0* light;  // 0x78
-};
-
-struct UnkSegLightNode_l8f4aa0 {
-    u8 pad_0x0[0x138];
-    UnkSegLightHolder_l8f4aa0* holder;  // 0x138
-};
-
 struct UnkSegLightOwner_l8f4aa0 {
     u8 pad_0x0[0x58];
-    UnkSegLightNode_l8f4aa0* node;  // 0x58
+    UnkSceneLight_0x140* node;  // 0x58
 };
 
 struct UnkSegLightSelf_l8f4aa0 {
@@ -64,18 +49,18 @@ UnkSegLightResult_l8f4aa0 fn_71008f4aa0(UnkSegLightSelf_l8f4aa0* self, UnkSegLig
         vec = arg->heap;
     else
         vec = reinterpret_cast<CVector3D*>(arg);
-    UnkSegLightNode_l8f4aa0* node = owner->node;
+    UnkSceneLight_0x140* node = owner->node;
     CVector3D unit = base::math::Normalized(*vec);
     f32 scale = 1.0f;
-    if (!(base::math::Length(owner->node->holder->light->direction) < 1.0f))
-        scale = base::math::Length(owner->node->holder->light->direction);
+    if (!(Length(owner->node->field_0x138->field_0x78->field_0x30) < 1.0f))
+        scale = Length(owner->node->field_0x138->field_0x78->field_0x30);
     CVector3D scaled = unit * scale;
-    UnkSegLightHolder_l8f4aa0* holder = node->holder;
-    UnkSegLightObj_l8f4aa0* light = holder->light;
-    light->direction.x = scaled.x;
-    light->direction.y = scaled.y;
-    light->direction.z = scaled.z;
-    light->dirty = true;
+    UnkSceneLightHolder* holder = node->field_0x138;
+    UnkSceneLightSource* light = holder->field_0x78;
+    light->field_0x30.x = scaled.x;
+    light->field_0x30.y = scaled.y;
+    light->field_0x30.z = scaled.z;
+    light->field_0x1b8 = true;
     fn_71001bdc3c(holder);
     return UnkSegLightResult_l8f4aa0{0, 0, 0x100000002ull};
 }

@@ -4,29 +4,13 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/Matrix44.h"
 #include "game/CComponent.h"
+#include "game/UnkSceneLight_0x140.h"
 #include "game/UnkTU251.h"
 #include "game/UnkTU54.h"
 #include "game/UnkXformNode.h"
 #include "types.h"
 
 struct UnkMat4f;
-
-struct UnkDirLightData_l8eb0d4 {
-    u8 pad_0x0[0x30];
-    base::math::Vector3 direction;  // 0x30
-    u8 pad_0x3c[0x1b8 - 0x3c];
-    u8 dirty;  // 0x1b8
-};
-
-struct UnkDirLightNode_l8eb0d4 {
-    u8 pad_0x0[0x78];
-    UnkDirLightData_l8eb0d4* data;  // 0x78
-};
-
-struct UnkDirLightObj_l8eb0d4 {
-    u8 pad_0x0[0x138];
-    UnkDirLightNode_l8eb0d4* node;  // 0x138
-};
 
 struct UnkDirLightOwner_l8eb0d4 {
     u8 pad_0x0[0x38];
@@ -47,7 +31,7 @@ struct UnkDirLightComponent_l8eb0d4 {
     u8 pad_0x38[0x8];
     base::math::Vector3 position;              // 0x40
     f32 angle[3];                   // 0x4c
-    UnkDirLightObj_l8eb0d4* light;  // 0x58
+    UnkSceneLight_0x140* light;  // 0x58
 };
 static_assert(__builtin_offsetof(UnkDirLightComponent_l8eb0d4, light) == 0x58, "layout");
 
@@ -76,10 +60,10 @@ void CDirLightComponent_SyncPositionAndDirectionFromOwnerXform(UnkDirLightCompon
         self->angle[2] = angle.z;
         base::math::Vector3 direction =
             Rotate(fn_7100078fc8(angle), base::math::Vector3(1.0f, 0.0f, 0.0f));
-        UnkDirLightNode_l8eb0d4* node = self->light->node;
-        UnkDirLightData_l8eb0d4* data = node->data;
-        data->direction = direction;
-        data->dirty = 1;
+        UnkSceneLightHolder* node = self->light->field_0x138;
+        UnkSceneLightSource* data = node->field_0x78;
+        data->field_0x30 = direction;
+        data->field_0x1b8 = true;
         fn_71001bdc3c(node);
     }
 }

@@ -9,6 +9,7 @@
 #include "game/UnkBoneConstantOwner.h"
 #include "game/UnkBoneConstantResource.h"
 #include "game/UnkBoneConstantSlots.h"
+#include "game/UnkSlotRecord252.h"
 #include "game/UnkTU218.h"
 #include "game/UnkTU2185.h"
 #include "types.h"
@@ -17,26 +18,11 @@ using base::color::CColor4F;
 using base::math::CVector4D;
 using base::math::UnkVector4D;
 
-struct UnkBoneConstantTarget {
-    u8 pad_0x0[0x30];
-    CVector4D* value;  // 0x30
-};
-
-struct UnkBoneConstantNode {
-    u8 pad_0x0[0x14c];
-    CVector4D constantsA[10];                // 0x14c
-    u8 pad_0x1ec[4];
-    UnkBoneConstantTarget* targetsA[10];     // 0x1f0
-    CVector4D constantsB[10];                // 0x240
-    UnkBoneConstantTarget* targetsB[10];     // 0x2e0
-};
-static_assert(__builtin_offsetof(UnkBoneConstantNode, targetsB) == 0x2e0, "UnkBoneConstantNode layout");
-
 struct UnkBoneConstantModelData {
     u8 pad_0x0[0x138];
     UnkBoneConstantResource* resource;  // 0x138
 
-    UnkBoneConstantNode* Node(u32 index) const { return resource->slots->nodes[index]; }
+    UnkSlotRecord252* Node(u32 index) const { return reinterpret_cast<UnkSlotRecord252*>(resource->slots->nodes[index]); }
 };
 
 struct UnkTU2193Light {
@@ -99,34 +85,34 @@ void fn_7100c7edec(UnkSampleParams* params) {
     s32 kind = KindOf(self->target->kind);
     if (self->target->node == ~0ull) {
         for (u32 i = 0; i < data->resource->slots->count; ++i) {
-            UnkBoneConstantNode* node = data->Node(i);
+            UnkSlotRecord252* node = data->Node(i);
             if (kind == 0) {
                 UnkVector4D value = fn_7100030878(&color);
-                Assign(node->constantsB[slot], value);
-                if (UnkBoneConstantTarget* target = node->targetsB[slot])
-                    *target->value = value;
+                Assign(node->field_0x240[slot], value);
+                if (UnkColorTarget252* target = node->field_0x2e0[slot])
+                    *target->color = value;
             } else if (kind == 1) {
                 UnkVector4D value = fn_7100030878(&color);
-                Assign(node->constantsA[slot], value);
-                if (UnkBoneConstantTarget* target = node->targetsA[slot])
-                    *target->value = value;
+                Assign(node->field_0x14c[slot], value);
+                if (UnkColorTarget252* target = node->field_0x1f0[slot])
+                    *target->color = value;
             }
         }
     } else {
         u32 index = ~0u;
         if (!fn_7100199d88(data->resource->slots, &self->target->node, &index))
             return;
-        UnkBoneConstantNode* node = data->Node(index);
+        UnkSlotRecord252* node = data->Node(index);
         if (kind == 0) {
             UnkVector4D value = fn_7100030878(&color);
-            Assign(node->constantsB[slot], value);
-            if (UnkBoneConstantTarget* target = node->targetsB[slot])
-                *target->value = value;
+            Assign(node->field_0x240[slot], value);
+            if (UnkColorTarget252* target = node->field_0x2e0[slot])
+                *target->color = value;
         } else if (kind == 1) {
             UnkVector4D value = fn_7100030878(&color);
-            Assign(node->constantsA[slot], value);
-            if (UnkBoneConstantTarget* target = node->targetsA[slot])
-                *target->value = value;
+            Assign(node->field_0x14c[slot], value);
+            if (UnkColorTarget252* target = node->field_0x1f0[slot])
+                *target->color = value;
         }
     }
 }

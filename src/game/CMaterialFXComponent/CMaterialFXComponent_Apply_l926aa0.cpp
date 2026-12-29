@@ -7,6 +7,7 @@
 #include "base/math/CVector4D.h"
 #include "base/math/CVectorOps.h"
 #include "game/CMaterialFXComponent.h"
+#include "game/UnkSlotRecord252.h"
 #include "game/UnkTU1273.h"
 #include "types.h"
 
@@ -41,19 +42,6 @@ struct UnkMaterialFXRecord_l926aa0 {
 };
 static_assert(sizeof(UnkMaterialFXRecord_l926aa0) == 0x58, "UnkMaterialFXRecord_l926aa0 size");
 
-struct UnkMaterialFXTarget_l926aa0 {
-    u8 pad_0x0[0x30];
-    CVector4D* value;  // 0x30
-};
-
-struct UnkMaterialFXSlots_l926aa0 {
-    u8 pad_0x0[0x14c];
-    CVector4D field_0x14c[10];
-    UnkMaterialFXTarget_l926aa0* field_0x1f0[10];
-    CVector4D field_0x240[10];
-    UnkMaterialFXTarget_l926aa0* field_0x2e0[10];
-};
-
 struct UnkMaterialFXComponent_l926aa0 {
     u8 pad_0x0[0x48];
     u32 count;  // 0x48
@@ -65,8 +53,8 @@ static inline UnkKey* Key(UnkMaterialFXRecord_l926aa0* record) {
     return reinterpret_cast<UnkKey*>(&record->key);
 }
 
-static inline UnkMaterialFXSlots_l926aa0* Slots(UnkKey* key) {
-    return reinterpret_cast<UnkMaterialFXSlots_l926aa0*>(fn_710080fa28(key));
+static inline UnkSlotRecord252* Slots(UnkKey* key) {
+    return reinterpret_cast<UnkSlotRecord252*>(fn_710080fa28(key));
 }
 
 void CMaterialFXComponent_AddOrReplaceColorChange(UnkMagnetFx_b0086* fx, UnkMagnetColorChange_b0086* change_) {
@@ -94,19 +82,19 @@ void CMaterialFXComponent_AddOrReplaceColorChange(UnkMagnetFx_b0086* fx, UnkMagn
     if (time + 0.001f >= 0.0f && time - 0.001f <= 0.0f) {
         switch (r->kind) {
         case 0: {
-            UnkMaterialFXSlots_l926aa0* s = Slots(key);
+            UnkSlotRecord252* s = Slots(key);
             u32 n = r->slot;
             Assign(s->field_0x240[n], r->color);
-            if (UnkMaterialFXTarget_l926aa0* t = s->field_0x2e0[n])
-                *t->value = r->color;
+            if (UnkColorTarget252* t = s->field_0x2e0[n])
+                *t->color = r->color;
             break;
         }
         case 1: {
-            UnkMaterialFXSlots_l926aa0* s = Slots(key);
+            UnkSlotRecord252* s = Slots(key);
             u32 n = r->slot;
             Assign(s->field_0x14c[n], r->color);
-            if (UnkMaterialFXTarget_l926aa0* t = s->field_0x1f0[n])
-                *t->value = r->color;
+            if (UnkColorTarget252* t = s->field_0x1f0[n])
+                *t->color = r->color;
             break;
         }
         }

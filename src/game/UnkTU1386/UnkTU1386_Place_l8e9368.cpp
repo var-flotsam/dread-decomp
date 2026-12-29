@@ -6,6 +6,7 @@
 #include "game/CModelUpdaterComponent.h"
 #include "game/UnkTU1382.h"
 #include "game/UnkTU251.h"
+#include "game/UnkSceneLight_0x140.h"
 #include "game/UnkTU54.h"
 #include "game/UnkVec3_b42.h"
 #include "game/UnkXformNode.h"
@@ -35,30 +36,6 @@ struct UnkPlaceActor_l8e9368 {
 };
 static_assert(__builtin_offsetof(UnkPlaceActor_l8e9368, model) == 0x228, "layout");
 
-struct UnkPlaceNode_l8e9368 {
-    u8 pad_0x0[0x30];
-    base::math::Vector3 pos;  // 0x30
-    u8 pad_0x3c[0x1b8 - 0x3c];
-    bool dirty;  // 0x1b8
-
-    void SetPos(f32 x, f32 y, f32 z) {
-        dirty = true;
-        pos.x = x;
-        pos.y = y;
-        pos.z = z;
-    }
-};
-
-struct UnkPlaceObject_l8e9368 {
-    u8 pad_0x0[0x78];
-    UnkPlaceNode_l8e9368* node;  // 0x78
-};
-
-struct UnkPlaceTarget_l8e9368 {
-    u8 pad_0x0[0x138];
-    UnkPlaceObject_l8e9368* object;  // 0x138
-};
-
 struct UnkPlaceOffset_l8e9368 {
     f32 x, y, z;
 };
@@ -72,7 +49,7 @@ struct UnkPlace_l8e9368 {
     u8 pad_0x54[0xb4 - 0x54];
     f32 scale;  // 0xb4
     u8 pad_0xb8[0x120 - 0xb8];
-    UnkPlaceTarget_l8e9368* target;  // 0x120
+    UnkSceneLight_0x140* target;  // 0x120
 };
 
 static inline f32 Inverse(f32 v) {
@@ -136,11 +113,18 @@ void fn_71008e9368(UnkPlace_l8e9368* self) {
             }
         }
     }
-    UnkPlaceTarget_l8e9368* target = self->target;
+    UnkSceneLight_0x140* target = self->target;
     base::math::Vector3 pos = Place(fn_71000127c8(fn_7100078e54(angle.x, angle.y, angle.z),
                                        fn_7100078e54(offset.x, offset.y, offset.z)));
     f32 scale = self->scale;
-    UnkPlaceObject_l8e9368* object = target->object;
-    object->node->SetPos(scale * pos.x, scale * pos.y, scale * pos.z);
+    UnkSceneLightHolder* object = target->field_0x138;
+    f32 x = scale * pos.x;
+    f32 y = scale * pos.y;
+    f32 z = scale * pos.z;
+    UnkSceneLightSource* node = object->field_0x78;
+    node->field_0x1b8 = true;
+    node->field_0x30.x = x;
+    node->field_0x30.y = y;
+    node->field_0x30.z = z;
     fn_71001bdc3c(object);
 }

@@ -4,6 +4,7 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/Matrix44.h"
 #include "game/CComponent.h"
+#include "game/UnkSceneLight_0x140.h"
 #include "game/UnkTU251.h"
 #include "game/UnkTU54.h"
 #include "game/UnkVec3fOps.h"
@@ -11,23 +12,6 @@
 #include "types.h"
 
 struct UnkMat4f;
-
-struct UnkSegmentLightData_l8f404c {
-    u8 pad_0x0[0x30];
-    base::math::Vector3 segment;  // 0x30
-    u8 pad_0x3c[0x1b8 - 0x3c];
-    u8 dirty;  // 0x1b8
-};
-
-struct UnkSegmentLightNode_l8f404c {
-    u8 pad_0x0[0x78];
-    UnkSegmentLightData_l8f404c* data;  // 0x78
-};
-
-struct UnkSegmentLightObj_l8f404c {
-    u8 pad_0x0[0x138];
-    UnkSegmentLightNode_l8f404c* node;  // 0x138
-};
 
 struct UnkSegmentLightOwner_l8f404c {
     u8 pad_0x0[0x38];
@@ -48,9 +32,9 @@ struct UnkSegmentLightComponent_l8f404c {
     u8 pad_0x38[0x8];
     base::math::Vector3 position;                  // 0x40
     f32 angle[3];                       // 0x4c
-    UnkSegmentLightObj_l8f404c* light;  // 0x58
+    UnkSceneLight_0x140* light;  // 0x58
 
-    const base::math::Vector3& Segment() const { return light->node->data->segment; }
+    const base::math::Vector3& Segment() const { return light->field_0x138->field_0x78->field_0x30; }
 };
 static_assert(__builtin_offsetof(UnkSegmentLightComponent_l8f404c, light) == 0x58, "layout");
 
@@ -81,14 +65,14 @@ void CSegmentLightComponent_SyncPositionAndSegmentDirFromOwner(UnkSegmentLightCo
         base::math::Vector3 rotated =
             Rotate(fn_7100078fc8(angle), base::math::Vector3(1.0f, 0.0f, 0.0f));
         base::math::Vector3 segment = rotated * length;
-        UnkSegmentLightObj_l8f404c* light = self->light;
+        UnkSceneLight_0x140* light = self->light;
         segment = Normalized(segment);
         f32 scale = Length(self->Segment()) < 1.0f ? 1.0f : Length(self->Segment());
         segment = segment * scale;
-        UnkSegmentLightNode_l8f404c* node = light->node;
-        UnkSegmentLightData_l8f404c* data = node->data;
-        data->segment = segment;
-        data->dirty = 1;
+        UnkSceneLightHolder* node = light->field_0x138;
+        UnkSceneLightSource* data = node->field_0x78;
+        data->field_0x30 = segment;
+        data->field_0x1b8 = true;
         fn_71001bdc3c(node);
     }
 }

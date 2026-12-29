@@ -4,29 +4,13 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/Matrix44.h"
 #include "game/CComponent.h"
+#include "game/UnkSceneLight_0x140.h"
 #include "game/UnkTU251.h"
 #include "game/UnkTU54.h"
 #include "game/UnkXformNode.h"
 #include "types.h"
 
 struct UnkMat4f;
-
-struct UnkSpotLightData_l8f8f98 {
-    u8 pad_0x0[0x30];
-    base::math::Vector3 direction;  // 0x30
-    u8 pad_0x3c[0x1b8 - 0x3c];
-    u8 dirty;  // 0x1b8
-};
-
-struct UnkSpotLightNode_l8f8f98 {
-    u8 pad_0x0[0x78];
-    UnkSpotLightData_l8f8f98* data;  // 0x78
-};
-
-struct UnkSpotLightObj_l8f8f98 {
-    u8 pad_0x0[0x138];
-    UnkSpotLightNode_l8f8f98* node;  // 0x138
-};
 
 struct UnkSpotLightOwner_l8f8f98 {
     u8 pad_0x0[0x38];
@@ -47,7 +31,7 @@ struct UnkSpotLightComponent_l8f8f98 {
     u8 pad_0x38[0x8];
     base::math::Vector3 position;               // 0x40
     f32 angle[3];                    // 0x4c
-    UnkSpotLightObj_l8f8f98* light;  // 0x58
+    UnkSceneLight_0x140* light;  // 0x58
 };
 static_assert(__builtin_offsetof(UnkSpotLightComponent_l8f8f98, light) == 0x58, "layout");
 
@@ -76,10 +60,10 @@ void CSpotLightComponent_SyncChangedPositionAndDirectionFromOwner(UnkSpotLightCo
         self->angle[2] = angle.z;
         base::math::Vector3 direction =
             Rotate(fn_7100078fc8(angle), base::math::Vector3(1.0f, 0.0f, 0.0f));
-        UnkSpotLightNode_l8f8f98* node = self->light->node;
-        UnkSpotLightData_l8f8f98* data = node->data;
-        data->direction = direction;
-        data->dirty = 1;
+        UnkSceneLightHolder* node = self->light->field_0x138;
+        UnkSceneLightSource* data = node->field_0x78;
+        data->field_0x30 = direction;
+        data->field_0x1b8 = true;
         fn_71001bdc3c(node);
     }
 }

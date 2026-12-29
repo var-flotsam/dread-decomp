@@ -1,6 +1,7 @@
 // Adds or updates an entry (key, two ids, two 4-float values, a weight) in a fixed table of 50,
 // reusing the last entry with the same key and ids, then pushes the first value to the target slot.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "game/UnkSlotRecord252.h"
 #include "game/UnkTU1273.h"
 #include "types.h"
 #include "base/global/CStrId.h"
@@ -15,19 +16,6 @@ struct UnkKey {
     CStrId field_0x8;
     u32 field_0x10;
     u32 field_0x14;
-};
-
-struct UnkSlotTarget {
-    u8 pad_0x0[0x30];
-    CVector4D* field_0x30;
-};
-
-struct UnkSlots_926874 {
-    u8 pad_0x0[0x14c];
-    CVector4D field_0x14c[10];
-    UnkSlotTarget* field_0x1f0[10];
-    CVector4D field_0x240[10];
-    UnkSlotTarget* field_0x2e0[10];
 };
 
 struct UnkEntry_7100926874 {
@@ -78,19 +66,19 @@ void fn_7100926874(UnkTable_926874* self, const UnkKey& key, u32 id, const CVect
     e->field_0x48 = 0;
     switch (e->field_0x8) {
     case 0: {
-        UnkSlots_926874* s = fn_710080fa28(&e->field_0x30);
+        UnkSlotRecord252* s = reinterpret_cast<UnkSlotRecord252*>(fn_710080fa28(&e->field_0x30));
         u32 n = e->field_0x4;
         Assign(s->field_0x240[n], e->field_0xc);
-        if (UnkSlotTarget* t = s->field_0x2e0[n])
-            *t->field_0x30 = e->field_0xc;
+        if (UnkColorTarget252* t = s->field_0x2e0[n])
+            *t->color = e->field_0xc;
         break;
     }
     case 1: {
-        UnkSlots_926874* s = fn_710080fa28(&e->field_0x30);
+        UnkSlotRecord252* s = reinterpret_cast<UnkSlotRecord252*>(fn_710080fa28(&e->field_0x30));
         u32 n = e->field_0x4;
         Assign(s->field_0x14c[n], e->field_0xc);
-        if (UnkSlotTarget* t = s->field_0x1f0[n])
-            *t->field_0x30 = e->field_0xc;
+        if (UnkColorTarget252* t = s->field_0x1f0[n])
+            *t->color = e->field_0xc;
         break;
     }
     }
