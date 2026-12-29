@@ -5,15 +5,10 @@
 #include "game/UnkItemProperties.h"
 #include "game/UnkTU2564.h"
 #include "game/UnkTU55.h"
+#include "game/UnkVec3.h"
 #include "types.h"
 
 using base::global::CStrId;
-
-struct UnkVec3 {
-    u32 a;
-    u32 b;
-    u32 c;
-};
 
 // The icons (string ids of this unit).
 
@@ -24,11 +19,11 @@ inline const CStrId& StaticName_71726a47a8() {
 
 struct UnkMinimapOwner_e3c6a0 {
     u8 pad_0x0[0x44];
-    u32 field_0x44;
+    f32 field_0x44;
     u8 pad_0x48[0xc];
-    u32 field_0x54;
+    f32 field_0x54;
     u8 pad_0x58[0xc];
-    u32 field_0x64;
+    f32 field_0x64;
 };
 
 struct UnkMinimapSource_e3c6a0 {
@@ -76,9 +71,9 @@ static inline const CStrId& ItemId(UnkPropertyEx<>& item) {
 // NON_MATCHING(minor): the same instructions in another order or with other registers; not proved under rules 13 of tools/equiv_test.py: at the call to 0x71000803a4 the two builds may differ in v2, which that callee's bound may read and its estimate does not, so the test is inconclusive.
 void fn_7100e3c6a0(UnkMinimapSource_e3c6a0* self, UnkMinimapMarker_e3c6a0* marker) {
     UnkMinimapOwner_e3c6a0* owner = self->owner;
-    u32 a = owner->field_0x44;
-    u32 b = owner->field_0x54;
-    u32 c = owner->field_0x64;
+    f32 a = owner->field_0x44;
+    f32 b = owner->field_0x54;
+    f32 c = owner->field_0x64;
     UnkVec3 pos = {a, b, c};
     fn_710007b444(marker, &pos);
     marker->SetBounds(50.0f, 100.0f);

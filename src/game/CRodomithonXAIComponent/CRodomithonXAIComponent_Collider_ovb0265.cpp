@@ -102,19 +102,14 @@ void fn_71006690c4(UnkRodoSelf* self) {
     }
     const base::math::Matrix44& m = fn_710002614c(&self->owner->field_0x38);
     base::math::CVector2D v2;
-    // the column is copied as words
-    struct Words {
-        u32 x, y, z;
-    };
-    const u32* words = reinterpret_cast<const u32*>(&m.m[0]);
-    u32 wx = words[1];
-    u32 wy = words[5];
-    u32 wz = words[9];
-    Words v;
+    f32 wx = m.m[1];
+    f32 wy = m.m[5];
+    f32 wz = m.m[9];
+    base::math::CVector3D v;
     v.x = wx;
     v.y = wy;
     v.z = wz;
-    fn_710007b430(&v2, reinterpret_cast<base::math::CVector3D*>(&v));
+    fn_710007b430(&v2, &v);
     UnkRodoCollider* collider = reinterpret_cast<UnkRodoCollider*>(object);
     f32 scale = a * 0.5f + b;
     f32 px = scale * v2.x;

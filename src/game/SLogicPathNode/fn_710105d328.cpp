@@ -17,6 +17,7 @@
 #include "game/UnkValueArg.h"
 #include "game/UnkValueHolder.h"
 #include "game/UnkValueType.h"
+#include "game/UnkVec3.h"
 #include "types.h"
 
 using base::UnkStrIdMember;
@@ -39,10 +40,6 @@ struct UnkArgObj;
 struct UnkVec2_710105d328 {
     f32 x, y;
 };
-struct UnkVec3 {
-    f32 x, y, z;
-};
-
 struct UnkPointList {
     UnkVec3* points;
     u32 count;
