@@ -17,29 +17,6 @@
 
 using base::global::CStrId;
 
-extern "C" int __cxa_guard_acquire(u64* guard);
-extern "C" void __cxa_guard_release(u64* guard);
-
-extern base::global::timeline::TLayers g_unk_7101d57cc8;  // no timeline layer, built on first use
-extern u64 g_unk_7101d57cd0;                              // its guard
-
-// NoLayers() and AllLayers() with the first one's guard named, so that the two can be told apart.
-inline const base::global::timeline::TLayers& NoLayers_l3308b0() {
-    if (__builtin_expect(!(__atomic_load_n(reinterpret_cast<u8*>(&g_unk_7101d57cd0), __ATOMIC_ACQUIRE) & 1), 0)) {
-        if (__cxa_guard_acquire(&g_unk_7101d57cd0)) {
-            g_unk_7101d57cc8.bits = 0;
-            __cxa_guard_release(&g_unk_7101d57cd0);
-        }
-    }
-    return g_unk_7101d57cc8;
-}
-
-inline const base::global::timeline::TLayers& AllLayers_l3308b0() {
-    static base::global::timeline::TLayers s_all asm("g_unk_7101d57cb8") =
-        base::global::timeline::MakeLayers(u8(~NoLayers_l3308b0().bits));
-    return s_all;
-}
-
 __attribute__((visibility("hidden"))) extern base::global::CStrId g_unk_71726b09c0;  // the launch angle's name
 
 struct UnkAnimation_l3308b0 {
@@ -135,7 +112,7 @@ void fn_71003308b0(UnkShinespark_l3308b0* self) {
         else
             launch = 0x001f8c3a783b3429;
     }
-    UnkSendAction(animation, launch, 0xf4061ff25a2163d6, 0, AllLayers_l3308b0().bits);
+    UnkSendAction(animation, launch, 0xf4061ff25a2163d6, 0, base::global::timeline::AllLayers().bits);
     self->link.Attach(reinterpret_cast<UnkWeakTarget*>(animation));
     self->launch = static_cast<u64>(-1);
 }

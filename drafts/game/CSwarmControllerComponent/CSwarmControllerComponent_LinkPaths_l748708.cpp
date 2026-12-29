@@ -28,24 +28,6 @@ using base::global::CStrId;
 using base::math::CVector2D;
 using base::math::CVector3D;
 
-extern "C" int __cxa_guard_acquire(u64* guard);
-extern "C" void __cxa_guard_release(u64* guard);
-extern UnkGameManagerIdTable g_unk_7101d552d0;
-extern u64 g_unk_7101d57848;  // the table's guard
-void DestroyIdTable_l748708(void* table) asm("_ZN21UnkGameManagerIdTableD1Ev");  // its destructor, as a function
-
-// GameManagerIdTable() with its guard named, so that it can be told from the string pool's.
-inline UnkGameManagerIdTable& IdTable_l748708() {
-    if (__builtin_expect(!(__atomic_load_n(reinterpret_cast<u8*>(&g_unk_7101d57848), __ATOMIC_ACQUIRE) & 1), 0)) {
-        if (__cxa_guard_acquire(&g_unk_7101d57848)) {
-            new (&g_unk_7101d552d0) UnkGameManagerIdTable();
-            __cxa_atexit(DestroyIdTable_l748708, &g_unk_7101d552d0, g_unk_7101a19000);
-            __cxa_guard_release(&g_unk_7101d57848);
-        }
-    }
-    return g_unk_7101d552d0;
-}
-
 struct UnkCloneSubVecTag;
 struct UnkRedenkiNamedList_ovb0084;
 struct UnkSwarmController_l748424;
@@ -432,7 +414,7 @@ void fn_7100748708(UnkSwarmController_l748424* controller) {
             char text[16];
             sprintf(text, "path%dseg%d", i, j);
             CStrId name(text, true);
-            const CStrId* kind = &IdTable_l748708().field_0x1e70;
+            const CStrId* kind = &GameManagerIdTable().field_0x1e70;
             UnkCollider_l748708* collider = collisions->vt->Create(collisions, &name, &name, &CStrId::Empty(), kind, 0x2000, 0, 1,
                                                                    0, -1, 0, -1, 0, -1, false, false, true);
             if (!collider)
