@@ -1,5 +1,5 @@
 // Unit 2668 (no reliable name; next to src/base/UnkLuaDoString.cpp, the engine's script console and embedded Lua):
-// the scratch-array stack the script runs push (clearing it, a load wrapped in a scratch array, appending a word
+// the array stack the script runs push (clearing it, a load wrapped in an array, appending a word
 // to the top array), the console's line output (fn_710109d450 and its copy fn_710109d4f0), a name resolved into a
 // string with inline storage (fn_710109c6d0) and the Lua start-up that creates the state and the script manager
 // (fn_710109cc50).
@@ -24,19 +24,19 @@
 struct lua_State;
 #include "base/UnkFormat.h"
 #include "base/global/CRntVector.h"
-#include "game/UnkLuaScratchStack.h"
+#include "game/UnkLuaArrayStack.h"
 #include "types.h"
 
-// Pops the scratch array the last run pushed (and frees it).
+// Pops the array the last run pushed (and frees it).
 s32 fn_71010a59a0(lua_State* L, const char* s);
 
-// Hands the pointer to the scratch array on top of the stack.
+// Hands the pointer to the array on top of the stack.
 void fn_710109cfb0(u64 value) {
-    UnkLuaScratchStack& stack = g_unk_7172a025a0;
+    UnkLuaArrayStack& stack = g_unk_7172a025a0;
     (stack.entries + stack.count)[-1].PushBack(value);
 }
 
-// Loads a chunk with a scratch array pushed for the load, popped after it; true when it loaded.
+// Loads a chunk with an array pushed for the load, popped after it; true when it loaded.
 bool fn_710109cba0(const char* str) {
     base::IAllocator* allocator = GetDefaultAllocator();
     u32 flags = 6;
@@ -56,8 +56,8 @@ bool fn_710109cba0(const char* str) {
     return result == 0;
 }
 
-// Frees every scratch array and empties the stack.
-void fn_710109c64c(UnkLuaScratchStack* stack) {
+// Frees every array and empties the stack.
+void fn_710109c64c(UnkLuaArrayStack* stack) {
     for (u64 i = 0; i < stack->count; ++i)
         stack->entries[i].Free();
     stack->count = 0;
