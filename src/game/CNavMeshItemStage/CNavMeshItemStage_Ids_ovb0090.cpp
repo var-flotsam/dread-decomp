@@ -7,26 +7,22 @@
 
 #include "base/global/CStrId.h"
 #include "game/CNavMeshItemStage.h"
+#include "game/NavMeshItemStage.h"
 #include "types.h"
 
 using base::global::CStrId;
 
-struct UnkNavMeshStageEntry_ovb0090 {
-    CStrId id;
-    bool field_0x8;
-};
-
 struct UnkNavMeshItemStageIds_ovb0090 {
     u8 pad_0x0[0x4c];
     u32 count;  // 0x4c
-    u8 entries[0x10];  // 0x50, UnkNavMeshStageEntry_ovb0090 elements
+    u8 entries[0x10];  // 0x50, NavMeshStageCollider elements
 };
 
 void CNavMeshItemStage_AppendIdEntry(UnkNavMeshItemStageIds_ovb0090* self, const CStrId* name) {
     CStrId id(base::global::CStrId::Empty());
     id = *name;
-    UnkNavMeshStageEntry_ovb0090* entry = reinterpret_cast<UnkNavMeshStageEntry_ovb0090*>(self->entries) + self->count;
-    new (&entry->id) CStrId(id);
+    NavMeshStageCollider* entry = reinterpret_cast<NavMeshStageCollider*>(self->entries) + self->count;
+    new (&entry->name) CStrId(id);
     *reinterpret_cast<char*>(&entry->field_0x8) = 0;
     ++self->count;
 }

@@ -12,6 +12,7 @@
 #include "game/CInfesterAIComponent.h"
 #include "game/GetPathSegmentEntryOrFallback.h"
 #include "game/UnkActor.h"
+#include "game/UnkPointTarget.h"
 #include "game/UnkTU2702.h"
 #include "game/UnkVec2f_A5.h"
 #include "game/behaviortree/CGoToSideAction.h"
@@ -27,7 +28,6 @@ using base::reflection::UnkReflValue;
 
 struct UnkInfesterSelf_l5cc96c;
 struct UnkInfesterAI_ovb0130;
-extern void* g_unk_7101a25b60[];
 
 // The movement's path state (kind 1).
 struct UnkFleePath_l5c8160 {
@@ -126,14 +126,6 @@ struct UnkGotoSideParams_l5c8160 : UnkGotoParams_l5c8160 {
     }
 };
 
-// A point to go to (CAIGotoPointNavigationState::SPointTarget's layout).
-struct UnkPointTarget_l5c8160 {
-    void** vtable;
-    Vector3 point;
-
-    explicit UnkPointTarget_l5c8160(const Vector3& point) : vtable(g_unk_7101a25b60 + 2), point(point) {}
-};
-
 // Kind 1: go to a target.
 struct UnkGotoPointParams_l5c8160 : UnkGotoParams_l5c8160 {
     f32 reach;  // 0x38
@@ -178,7 +170,7 @@ struct UnkGotoPointParams_l5c8160 : UnkGotoParams_l5c8160 {
     }
 
     // Stores the point as the target: in place when the target already holds a compatible type.
-    void SetTarget(const UnkPointTarget_l5c8160& point) {
+    void SetTarget(const UnkPointTarget& point) {
         has_target = true;
         const CType* type = fn_7100701c54();
         const void* object = &point;
@@ -341,7 +333,7 @@ bool fn_71005c8160(UnkSelf_if41* action, u32 arg) {
         return true;
 
     UnkGotoPointParams_l5c8160 params;
-    params.SetTarget(UnkPointTarget_l5c8160(self->target));
+    params.SetTarget(UnkPointTarget(self->target));
     params.field_0x3f = true;
     params.field_0x40 = true;
     params.SetReach(self->reach);

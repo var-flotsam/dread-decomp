@@ -4,6 +4,7 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkGameManagerIdTable.h"
+#include "game/UnkGrappleSwing_TU1454.h"
 #include "game/UnkTU1450.h"
 #include "../../game_s2/UnkSpitSend.h"
 #include "types.h"
@@ -15,75 +16,6 @@ struct UnkIdHolder_l984928 {
     u8 pad_0x0[0x30];
     u64 hash;
 };
-
-struct UnkMachine_l984928;
-
-struct UnkState_l984928 {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void OnEnter(s32 previous);
-    virtual void OnExit(s32 next);
-
-    UnkMachine_l984928* machine;
-    u32 id;
-};
-
-struct UnkMachine_l984928 {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10();
-    virtual void vf_0x18();
-    virtual void OnEntered(UnkState_l984928* previous, UnkState_l984928* next);
-    virtual void OnExited(UnkState_l984928* current, UnkState_l984928* next);
-
-    void* owner;
-    UnkState_l984928* current;
-    UnkState_l984928* previous;
-    u32 count;
-    u32 states[0x20];  // UnkState_l984928* entries, 4-byte aligned
-    u32 pending;
-    bool busy;
-    u8 pad_0xa9[0xb0 - 0xa9];
-
-    UnkState_l984928** States() { return reinterpret_cast<UnkState_l984928**>(states); }
-
-    // Looks up the registered state with `id`.
-    bool Find(u32 id, UnkState_l984928*& out) {
-        UnkState_l984928** p = States();
-        UnkState_l984928** end = p + count;
-        while (p != end && (*p)->id != id)
-            ++p;
-        if (p == end)
-            return false;
-        out = *p;
-        return out != nullptr;
-    }
-
-    void SwitchTo(u32 id) {
-        if (current && current->id == id)
-            return;
-        UnkState_l984928* next;
-        if (!Find(id, next))
-            return;
-        if (current) {
-            current->OnExit(id);
-            OnExited(current, next);
-        }
-        previous = current;
-        current = next;
-        next->OnEnter(previous ? previous->id : 3);
-        OnEntered(previous, next);
-    }
-
-    void Request(u32 id) {
-        pending = id;
-        if (busy)
-            return;
-        SwitchTo(id);
-        pending = 3;
-    }
-};
-static_assert(sizeof(UnkMachine_l984928) == 0xb0, "layout");
 
 struct UnkOwner_l984928 {
     u8 pad_0x0[0x220];
@@ -101,7 +33,7 @@ struct UnkVec2_l984928 {
 
 struct Unk_l984928 {
     u8 pad_0x0[0xe0];
-    UnkMachine_l984928 machine;  // 0xe0
+    UnkSwingMachine_TU1454 machine;  // 0xe0
     u8 pad_0x190[0x3c0 - 0x190];
     bool field_0x3c0;
     UnkVec2_l984928 field_0x3c4;

@@ -1,39 +1,12 @@
 // Copy constructor of the object destroyed by fn_71002b6094: copies the plain fields and the
 // string id, deep-copies the arrays, sets the first flag and leaves the refcounted pointer null.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
-#include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "game/UnkObject_0x100.h"
+#include "game/UnkU16Array_b0228.h"
 #include "types.h"
 
 using base::global::CStrId;
-
-// A growable array of 16-bit values whose copy constructor is inlined here.
-struct UnkStruct_71002b58c0_U16Vec {
-    u16* data;
-    u32 count;
-    u32 capacity;
-    u32 step;
-    bool field_0x14;
-    u32 flags;
-    base::IAllocator* allocator;
-
-    UnkStruct_71002b58c0_U16Vec(const UnkStruct_71002b58c0_U16Vec& o)
-        : data(nullptr), count(0), capacity(0), step(o.step), field_0x14(o.field_0x14), flags(o.flags),
-          allocator(o.allocator) {
-        if (u32 n = o.capacity) {
-            u16* p = static_cast<u16*>(allocator->Allocate((u64)n * sizeof(u16), 8, flags));
-            if (data) {
-                __builtin_memcpy(p, data, (u64)count * sizeof(u16));
-                allocator->Free(data);
-            }
-            data = p;
-            capacity = n;
-        }
-        __builtin_memcpy(data, o.data, (u64)o.count * sizeof(u16));
-        count = o.count;
-    }
-};
 
 // The other arrays, copied out of line.
 struct UnkStruct_71002b58c0_Vec {
@@ -67,7 +40,8 @@ struct UnkStruct_71002b58c0 {
     u8 field_0x4c;
     u8 field_0x4d;
     u32 field_0x50;
-    UnkStruct_71002b58c0_U16Vec field_0x58;
+    // A growable array of 16-bit values whose copy constructor is inlined here.
+    UnkU16Array_b0228 field_0x58;
     UnkStruct_71002b58c0_Vec field_0x80;
     UnkStruct_71002b58c0_Vec field_0xa8;
     UnkStruct_71002b58c0_Vec field_0xd0;

@@ -7,6 +7,7 @@
 #include "base/math/CVector.h"
 #include "base/math/UnkSegment2D.h"
 #include "base/reflection/UnkClassGetters.h"
+#include "base/spatial/UnkPolygon2D.h"
 #include "game/ActionInsertRequest.h"
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkTU108.h"
@@ -18,54 +19,42 @@
 #include "types.h"
 
 using base::math::CVector2D;
-using base::math::CVector3D;
 
 // As its definition (src/game/UnkTU108/fn_71001186d8.cpp) has it.
 struct UnkPolygon108;
 // As its definition (src/game/UnkTU108/UnkTU108_Polygon_ovb0178.cpp) has it.
-struct UnkPolygon2D;
 u32 fn_710011884c(UnkPolygon2D* polygon, u32 vertex, const UnkVec2Result* dir);
 
 static inline void Assign(UnkSegment2D* self, const UnkSegment2D& other) {
     fn_7100125b44(self, &other);
 }
 
-namespace {
+static inline u32 EdgeCount(const UnkPolygon2D* polygon) {
+    return polygon->count - (!polygon->closed & (polygon->count != 0));
+}
 
-struct UnkMagnetPolygon_l9ae110 {
-    CVector3D* vertices;
-    u32 count;
-    u8 pad_0xc[0x20];
-    u8 closed;  // 0x2c
+static inline UnkSegment2D Edge(const UnkPolygon2D* polygon, u32 i) {
+    const CVector2D* cur = &polygon->vertices[i].pos;
+    const CVector2D* next = polygon->count - 1 == i ? &polygon->vertices->pos : &polygon->vertices[i + 1].pos;
+    return UnkSegment2D(*cur, *next);
+}
 
-    u32 EdgeCount() const { return count - (!closed & (count != 0)); }
-
-    UnkSegment2D Edge(u32 i) const {
-        const CVector3D* cur = &vertices[i];
-        const CVector3D* next = count - 1 == i ? vertices : &vertices[i + 1];
-        return UnkSegment2D(*reinterpret_cast<const CVector2D*>(cur),
-                                     *reinterpret_cast<const CVector2D*>(next));
+// The edge after edge i; past the end of an open polygon, its end point.
+static inline UnkSegment2D NextEdge(const UnkPolygon2D* polygon, u32 i) {
+    if (!polygon->closed && EdgeCount(polygon) - 1 <= i) {
+        UnkSegment2D last = Edge(polygon, i);
+        return UnkSegment2D(last.end, last.end);
     }
+    return Edge(polygon, EdgeCount(polygon) - 1 == i ? 0 : i + 1);
+}
 
-    // The edge after edge i; past the end of an open polygon, its end point.
-    UnkSegment2D NextEdge(u32 i) const {
-        if (!closed && EdgeCount() - 1 <= i) {
-            UnkSegment2D last = Edge(i);
-            return UnkSegment2D(last.end, last.end);
-        }
-        return Edge(EdgeCount() - 1 == i ? 0 : i + 1);
-    }
-
-    // The edge before edge i; before the start of an open polygon, its start point.
-    UnkSegment2D PrevEdge(u32 i) const {
-        if ((i != 0) | (closed != 0))
-            return Edge((i != 0 ? i : EdgeCount()) - 1);
-        UnkSegment2D first = Edge(0);
-        return UnkSegment2D(first.start, first.start);
-    }
-};
-
-}  // namespace
+// The edge before edge i; before the start of an open polygon, its start point.
+static inline UnkSegment2D PrevEdge(const UnkPolygon2D* polygon, u32 i) {
+    if ((i != 0) | (polygon->closed != 0))
+        return Edge(polygon, (i != 0 ? i : EdgeCount(polygon)) - 1);
+    UnkSegment2D first = Edge(polygon, 0);
+    return UnkSegment2D(first.start, first.start);
+}
 
 struct UnkMagnetShape_l9ae110 {
     u8 pad_0x0[0x158];
@@ -96,7 +85,7 @@ static inline f32 Dot(const UnkVec2Result& v, f32 x, f32 y) {
 bool fn_71009ae110(UnkMagnetState_l9ae110* self, const CVector2D* dir, ActionInsertRequest* request, u32* outHandle) {
     UnkPolygonShape_ee29a0* collection = self->floor->shape->collection;
     UnkPolygonShape_ee29a0* polygons = collection && collection->Kind() == 16 ? collection : nullptr;
-    UnkMagnetPolygon_l9ae110* polygon = reinterpret_cast<UnkMagnetPolygon_l9ae110*>(
+    UnkPolygon2D* polygon = reinterpret_cast<UnkPolygon2D*>(
         ResolveHandleToPoolSlot(reinterpret_cast<UnkPool_0x48*>(&polygons->field_0xa8), self->handle));
     u32 index = (u16)self->handle;
 
@@ -109,9 +98,9 @@ bool fn_71009ae110(UnkMagnetState_l9ae110* self, const CVector2D* dir, ActionIns
 
     u32 side = fn_71001186d8(reinterpret_cast<const UnkPolygon108*>(polygon), index, dir);
     if (side == 0 || side == 2)
-        Assign(&edge, polygon->NextEdge(index));
+        Assign(&edge, NextEdge(polygon, index));
     else
-        Assign(&edge, polygon->PrevEdge(index));
+        Assign(&edge, PrevEdge(polygon, index));
 
     if (fn_7100125fbc(&edge) == 0.0f)
         return false;
@@ -138,7 +127,7 @@ bool fn_71009ae110(UnkMagnetState_l9ae110* self, const CVector2D* dir, ActionIns
     }
     request->insertFlags.bits |= 1;
     *outHandle = (self->handle >> 16) << 16 |
-                 (u16)fn_710011884c(reinterpret_cast<UnkPolygon2D*>(polygon), index,
+                 (u16)fn_710011884c(polygon, index,
                                     reinterpret_cast<const UnkVec2Result*>(dir));
     return true;
 }

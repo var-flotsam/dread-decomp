@@ -12,7 +12,7 @@
 #include "base/global/CRntSmallDictionary.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
-#include "game/UnkObject_0x100.h"
+#include "game/UnkWordObject.h"
 #include "types.h"
 
 using base::global::CStrId;
@@ -140,12 +140,8 @@ void fn_710027f8ac(UnkNavLoadMap<UnkNavLoadMap<base::global::CRntVector<UnkNavLo
 // The inner map's clear (fn_710027fb10): the keys released, each record array freed (its records,
 // a word and a 0x100-byte object, destroyed), the count zeroed; the arrays are kept.
 namespace navmesh_load_a1_b75 {
-struct UnkPathRecord {
-    u32 field_0x0;
-    UnkObject_0x100 data;
-};
 struct UnkPathRecordMap {
-    base::global::CRntVector<UnkPathRecord>* values;
+    base::global::CRntVector<UnkWordObject>* values;
     base::UnkStrIdMember* keys;
     u32 count;
 };

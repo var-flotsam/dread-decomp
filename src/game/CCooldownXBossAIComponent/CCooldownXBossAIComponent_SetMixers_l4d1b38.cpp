@@ -5,6 +5,7 @@
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/CCooldownXBossAIComponent.h"
+#include "game/UnkAnimTreeNodeMap.h"
 #include "game/animtree/CLayerNode.h"
 #include "types.h"
 
@@ -19,17 +20,9 @@ __attribute__((visibility("hidden"))) extern CStrId g_unk_71726d8720[];
 __attribute__((visibility("hidden"))) extern CStrId g_unk_71726d8728[];
 __attribute__((visibility("hidden"))) extern CStrId g_unk_71726d8730[];
 
-struct UnkMixerNodeMap_l4d1b38 {
-    u8 pad_0x0[0x78];
-    ReflectedObject** values;  // 0x78
-    CStrId* keys;              // 0x80
-    u32 count;                 // 0x88
-
-};
-
-static inline ReflectedObject** Find_l4d1b38(UnkMixerNodeMap_l4d1b38* map, const CStrId* key) {
+static inline ReflectedObject** Find_l4d1b38(UnkAnimTreeNodeMap* map, const CStrId* key) {
     for (u64 i = 0; i != map->count; ++i) {
-        if (map->keys[i].data == key->data)
+        if (map->keys[i] == reinterpret_cast<u64>(key->data))
             return &map->values[i];
     }
     return map->values + map->count;
@@ -37,7 +30,7 @@ static inline ReflectedObject** Find_l4d1b38(UnkMixerNodeMap_l4d1b38* map, const
 
 struct UnkMixerAnimation_l4d1b38 {
     u8 pad_0x0[0x40];
-    UnkMixerNodeMap_l4d1b38* nodes;  // 0x40
+    UnkAnimTreeNodeMap* nodes;  // 0x40
 };
 
 struct UnkMixerOwner_l4d1b38 {
@@ -52,7 +45,7 @@ struct UnkMixerAI_l4d1b38 {
 
 // The anim-tree node of that name, or null.
 static inline ReflectedObject* FindNode_l4d1b38(UnkMixerAnimation_l4d1b38* animation, const CStrId* name) {
-    UnkMixerNodeMap_l4d1b38* nodes = animation->nodes;
+    UnkAnimTreeNodeMap* nodes = animation->nodes;
     ReflectedObject** it = Find_l4d1b38(nodes, name);
     if (it == nodes->values + nodes->count)
         return nullptr;

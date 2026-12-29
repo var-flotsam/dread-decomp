@@ -5,6 +5,7 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
+#include "base/global/CRntDictionary.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "game/GUI/UnkMissionLogRecords.h"
@@ -73,48 +74,15 @@ void* fn_7101002a08(void* dst, const void* src) {
     return self;
 }
 
-// A hash map of these records keyed by string id (bucket = the two hash words of the key's string
-// xored, modulo the bucket count; chained through +0x48): the setter of the reflected collection
-// type (slot 0x140), which assigns the given record to the key's node when there is one.
-struct UnkIdArray78MapNode_b42a3 {
-    CStrId key;
-    UnkIdArray78Record_b42a3 value;
-    u8 unk_0x38[0x10];
-    UnkIdArray78MapNode_b42a3* chain;
-};
+struct UnkIdArray78Map_b42a3;
 
-struct UnkIdArray78Map_b42a3 {
-    u8 unk_0x0[0x10];
-    UnkIdArray78MapNode_b42a3** buckets;
-    u32 count;
-    u32 bucket_count;
-};
-
-static inline UnkIdArray78MapNode_b42a3* Find_b42a3(UnkIdArray78Map_b42a3* self, const CStrId* key) {
-    UnkIdArray78MapNode_b42a3** slot = nullptr;
-    if (self->count) {
-        u32 h = key->data->Hash();
-        u32 i = h % self->bucket_count;
-        slot = self->buckets + i;
-    }
-    if (!slot)
-        return nullptr;
-    UnkIdArray78MapNode_b42a3* n = *slot;
-    if (!n)
-        return nullptr;
-    while (n->key.data != key->data) {
-        n = n->chain;
-        if (!n)
-            return nullptr;
-    }
-    return n;
-}
-
-void fn_710100363c(UnkIdArray78Map_b42a3* self, const CStrId* key, const UnkIdArray78Record_b42a3* value) {
-    UnkIdArray78MapNode_b42a3* n = Find_b42a3(self, key);
-    if (!n)
+// The setter of the reflected collection type (slot 0x140), a dictionary of these records keyed by string
+// id: assigns the given record to the key's node when there is one.
+void fn_710100363c(UnkIdArray78Map_b42a3* map, const CStrId* key, const UnkIdArray78Record_b42a3* value) {
+    auto* self = reinterpret_cast<base::global::CRntDictionary<CStrId, UnkIdArray78Record_b42a3>*>(map);
+    UnkIdArray78Record_b42a3* dst = self->Find(*key);
+    if (!dst)
         return;
-    UnkIdArray78Record_b42a3* dst = &n->value;
     dst->id = value->id;
     if (dst != value) {
         fn_71010017f4(&dst->items);

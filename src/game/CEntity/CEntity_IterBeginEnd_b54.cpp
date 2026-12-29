@@ -7,41 +7,15 @@
 #include "base/UnkCloneHelpers.h"
 #include "base/UnkCollectionIter.h"
 #include "base/UnkDestructors.h"
+#include "base/UnkOwnedVector.h"
 #include "base/global/CRntVector.h"
 #include "game/CCentralUnitAIComponent.h"
+#include "game/UnkMapElem40.h"
 #include "game/UnkTU2523.h"
 #include "game/UnkTU341.h"
 #include "types.h"
 
 // --- a map from string ids to arrays of 0x40-byte polymorphic elements (copy of fn_71002488f4) ---
-
-// Destroyed through its vtable's first slot.
-struct UnkEntityPolyElem_b54 {
-    virtual ~UnkEntityPolyElem_b54();
-    u8 unk_0x8[0x38];
-};
-static_assert(sizeof(UnkEntityPolyElem_b54) == 0x40, "UnkEntityPolyElem_b54 layout");
-
-// An array that destroys its elements and frees itself.
-struct UnkEntityPolyArray_b54 {
-    UnkEntityPolyElem_b54* data;
-    u32 count;
-    u32 capacity;
-    u32 step;
-    bool field_0x14;
-    u32 flags;
-    base::IAllocator* allocator;
-
-    ~UnkEntityPolyArray_b54() {
-        if (data) {
-            for (u64 i = 0; i < count; ++i)
-                data[i].~UnkEntityPolyElem_b54();
-            count = 0;
-            allocator->Free(data);
-            capacity = 0;
-        }
-    }
-};
 
 struct UnkEntityArrayMapNode_b54;
 
@@ -55,7 +29,7 @@ void fn_7100d81b0c(UnkEntityArrayMapIter_b54* it);  // re-points `current` at th
 
 struct UnkEntityArrayMapIter_b54 {
     UnkEntityArrayMapNode_b54* node;
-    base::UnkIterValue<UnkEntityPolyArray_b54, base::UnkStrIdMember> current;
+    base::UnkIterValue<UnkOwnedVector<UnkMapElem40>, base::UnkStrIdMember> current;
 
     explicit UnkEntityArrayMapIter_b54(UnkEntityArrayMapNode_b54* node) : node(node) { fn_7100d81b0c(this); }
     UnkEntityArrayMapIter_b54& operator=(const UnkEntityArrayMapIter_b54& other) {

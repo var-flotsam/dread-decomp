@@ -5,6 +5,7 @@
 #include "base/global/CRntVector.h"
 #include "base/math/CVector4D.h"
 #include "base/math/Vector3.h"
+#include "base/spatial/UnkPolygon2D.h"
 #include "game/UnkSceneObject.h"
 #include "game/UnkTU109.h"
 #include "game/UnkXformNode.h"
@@ -23,16 +24,10 @@ void fn_7100c66c60(f32 startAngle, f32 step, f32 radius, f32 offset, const Vecto
                    const Vector3* axisA, const Vector3* axisB, u32 flags, UnkTileOutlines* out, u32 count);
 void fn_7100d62cf4(void* self, void* other);  // The shape's assignment.
 
-// One closed or open line of points in a shape.
-struct UnkDropterOutline_l4ed238 {
-    Vector3* points;
-    u32 count;  // 0x8
-    u8 pad_0xc[0x20];
-    u8 closed;  // 0x2c
-
-    // How many sides there are: one fewer than the points when the line is open.
-    u32 SideCount() const { return count - (!closed & (count != 0)); }
-};
+// How many sides an outline has: one fewer than the points when the line is open.
+static inline u32 SideCount(const UnkPolygon2D* outline) {
+    return outline->count - (!outline->closed & (outline->count != 0));
+}
 
 // A CPolygonCollectionShape; its pool of outlines is at +0xa8.
 struct UnkDropterShape_l4ed238 {
@@ -96,8 +91,8 @@ void fn_71004ed238(UnkDropterAI_l4ecb8c* ai) {
     Vector3 up1(-0.0f, -1.0f, -0.0f);
     fn_7100c66c60(-1.5707964f, step, radius, 0.0f, &center1, &right1, &up1, 0x80409,
                   reinterpret_cast<UnkTileOutlines*>(self->field_0x14740), 100);
-    UnkDropterOutline_l4ed238* outline =
-        reinterpret_cast<UnkDropterOutline_l4ed238*>(ResolveHandleToPoolSlot(outlines, 0));
+    // One closed or open line of points in a shape.
+    UnkPolygon2D* outline = reinterpret_cast<UnkPolygon2D*>(ResolveHandleToPoolSlot(outlines, 0));
     UnkDropterShape_l4ed238 other_half;
     Vector3 center2 = self->owner->xform.GetTranslation();
     Vector3 right2(-1.0f, -0.0f, -0.0f);
@@ -110,10 +105,10 @@ void fn_71004ed238(UnkDropterAI_l4ecb8c* ai) {
     CRntVector<Vector3> points(0xf);
     Vector3 owner_position = self->owner->xform.GetTranslation();
     UnkVector4D center(owner_position.x, owner_position.y, owner_position.z, 1.0f);
-    for (u32 i = 1; i < outline->SideCount(); ++i) {
+    for (u32 i = 1; i < SideCount(outline); ++i) {
         points.PushBackCopy(position);
-        points.PushBackCopy(Vector3(outline->points[i - 1].x, outline->points[i - 1].y, 0.0f));
-        points.PushBackCopy(Vector3(outline->points[i].x, outline->points[i].y, 0.0f));
+        points.PushBackCopy(Vector3(outline->vertices[i - 1].pos.x, outline->vertices[i - 1].pos.y, 0.0f));
+        points.PushBackCopy(Vector3(outline->vertices[i].pos.x, outline->vertices[i].pos.y, 0.0f));
     }
 
     CRntVector<u16> indices(0xf);

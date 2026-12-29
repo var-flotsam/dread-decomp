@@ -8,6 +8,7 @@
 #include "game/UnkCollisionShape.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkMatrix44_7100078c9c.h"
+#include "game/UnkMinMaxBox2D.h"
 #include "game/UnkTU2510.h"
 #include "game/UnkTU54.h"
 #include "game/logic/collision/CAABoxShape2D.h"
@@ -39,12 +40,6 @@ struct UnkMover_l976c94 {
     UnkShapeOwner_l976c94* field_0x3c0;
 };
 
-struct UnkBox2D_l976c94 {
-    base::math::CVector2D min;
-    base::math::CVector2D max;
-};
-// A collision shape (0xc0 bytes) built from a 2D box.
-
 // NON_MATCHING(minor): the same instructions in another order or with other registers; passes tools/equiv_test.py.
 bool fn_7100976c94(UnkGrappleTarget* target, const base::math::Vector3* pos, u32 value, void* arg, u32 flag, f32 offset) {
     UnkGameManagerSub_0x608* sub = g_unk_7101d47310->field_0x608;
@@ -60,9 +55,10 @@ bool fn_7100976c94(UnkGrappleTarget* target, const base::math::Vector3* pos, u32
     }
 
     UnkBox3 bounds = shape->GetBounds(shape->field_0x8);
+    // A collision shape (0xc0 bytes) built from a 2D box.
     UnkCollisionShape area;
     {
-        UnkBox2D_l976c94 box;
+        UnkMinMaxBox2D box;
         fn_710007b430(&box.min, &bounds.min);
         fn_710007b430(&box.max, &bounds.max);
         fn_7100d5e1f8(&area, reinterpret_cast<const UnkBox2D*>(&box));

@@ -10,10 +10,9 @@
 #include "base/math/Vector3.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "base/reflection/UnkReflStatics.h"
-#include "game/CAbilityGhostAura.h"
 #include "game/CAbilityShinespark.h"
-#include "game/CAnimationComponent.h"
 #include "game/CBlackboard.h"
+#include "game/UnkAnimationLink.h"
 #include "game/UnkPointEntryB56.h"
 #include "game/UnkTimerB56.h"
 #include "game/UnkTypedValue.h"
@@ -82,33 +81,6 @@ struct UnkPointMap_l3c62c4 {
             }
         }
         return values[i];
-    }
-};
-
-// The registration with the owner's animation component: the callback and its context, and the component's weak
-// handle.
-struct UnkAnimationLink_l3c62c4 {
-    u8 pad_0x0[0x8];
-    void* context;         // 0x8
-    void (*callback)();    // 0x10
-    UnkWeakRef component;  // 0x18
-
-    void SetCallback(void* object, void (*function)()) {
-        context = object;
-        callback = function;
-    }
-
-    void Disconnect() {
-        if (WeakHandle* handle = component.handle) {
-            if (UnkWeakTarget* target = handle->target)
-                fn_710117b3f0(target, this);
-            ResetRef(&component.handle);
-        }
-    }
-
-    void Connect(UnkWeakTarget* target) {
-        fn_7100316018(target, &component);
-        fn_710117b3e8(component.handle ? component.handle->target : nullptr, this);
     }
 };
 
@@ -206,7 +178,7 @@ struct UnkAutoolAI_l3c62c4 {
     u8 pad_0x14772[0x2];
     f32 wait;  // 0x14774
     u8 pad_0x14778[0x20];
-    UnkAnimationLink_l3c62c4 animation_link;  // 0x14798
+    UnkAnimationLink animation_link;  // 0x14798: the registration with the owner's animation component
 };
 static_assert(__builtin_offsetof(UnkAutoolAI_l3c62c4, points) == 0x14708, "layout");
 static_assert(__builtin_offsetof(UnkAutoolAI_l3c62c4, current) == 0x14758, "layout");
@@ -280,11 +252,9 @@ bool fn_71003c62c4(UnkAutoolAI_l3c62c4* self, const CVector3D& pos) {
     self->wait = reinterpret_cast<const UnkSmartObject_l3c62c4*>(timer)->wait;
     if (self->current && timer == self->current->timer) {
         self->field_0x14771 = true;
-        self->animation_link.SetCallback(self, reinterpret_cast<void (*)()>(fn_71003c716c));
-        UnkWeakTarget* animation = self->owner->animation;
-        self->animation_link.Disconnect();
-        if (animation)
-            self->animation_link.Connect(animation);
+        self->animation_link.context = self;
+        self->animation_link.callback = reinterpret_cast<void (*)()>(fn_71003c716c);
+        self->animation_link.Attach(self->owner->animation);
     }
 
     Vector3 target = self->owner->movement->target;

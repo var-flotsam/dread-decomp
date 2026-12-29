@@ -19,26 +19,17 @@ struct UnkRefNode_l66c9d8 {
     UnkRefNode_l66c9d8* next;
 };
 
-struct UnkRefList_l66c9d8 {
-    void** vtable;
-    u32 count;
-    UnkRefNode_l66c9d8* head;
-    UnkRefNode_l66c9d8* tail;
-    base::IAllocator* allocator;
-    u32 tag;
-};
-
 void fn_710066c9d8(char* dst, const char* src) {
-    UnkRefList_l66c9d8* self = reinterpret_cast<UnkRefList_l66c9d8*>(dst);
-    const UnkRefList_l66c9d8* other = reinterpret_cast<const UnkRefList_l66c9d8*>(src);
+    auto* self = reinterpret_cast<base::UnkVtableList<UnkRefNode_l66c9d8>*>(dst);
+    const auto* other = reinterpret_cast<const base::UnkVtableList<UnkRefNode_l66c9d8>*>(src);
     self->count = 0;
     self->vtable = g_unk_7101a5db18 + 2;
     self->head = nullptr;
     self->tail = nullptr;
     self->allocator = other->allocator;
-    self->tag = other->tag;
+    self->flags = other->flags;
     for (const UnkRefNode_l66c9d8* n = other->head; n; n = n->next) {
-        void* mem = self->allocator->Allocate(sizeof(UnkRefNode_l66c9d8), 8, self->tag);
+        void* mem = self->allocator->Allocate(sizeof(UnkRefNode_l66c9d8), 8, self->flags);
         if (!mem)
             continue;
         UnkRefNode_l66c9d8* node = new (mem) UnkRefNode_l66c9d8(n);

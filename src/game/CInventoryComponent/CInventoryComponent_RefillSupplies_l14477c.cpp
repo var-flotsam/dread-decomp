@@ -14,6 +14,7 @@
 #include "game/CReserveTankInfo.h"
 #include "game/UnkGameBlackboard.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkInventory_7101147868.h"
 #include "game/UnkItemProperties.h"
 #include "game/UnkTU2553.h"
 #include "types.h"
@@ -24,16 +25,9 @@ struct UnkHud_3060;
 void fn_71011e3060(UnkHud_3060* self, f32 duration);
 void fn_71011e3204(UnkHud_3060* self, f32 duration);
 
-struct UnkItemNode_l14477c {
-    base::global::StringPoolEntry* key;
-    f32** value;
-    u8 pad_0x10[0x10];
-    UnkItemNode_l14477c* next;
-};
-
 struct UnkItemTable_l14477c {
     u8 pad_0x0[0x50];
-    UnkItemNode_l14477c** buckets;
+    UnkAmountNode** buckets;
     u32 count;
     u32 bucket_count;
 };
@@ -65,7 +59,7 @@ struct UnkSuppliesInventory_l14477c {
     u8 pad_0x0[0x30];
     UnkGunOwner_l14477c* owner;
     u8 pad_0x38[0x50 - 0x38];
-    UnkItemNode_l14477c** buckets;
+    UnkAmountNode** buckets;
     u32 count;
     u32 bucket_count;
 };
@@ -89,12 +83,12 @@ static inline const f32* FindAmount_l14477c(UnkSuppliesInventory_l14477c* items,
         return nullptr;
     u32 hash = key->Hash();
     u32 index = hash % items->bucket_count;
-    UnkItemNode_l14477c** slot = &items->buckets[index];
+    UnkAmountNode** slot = &items->buckets[index];
     if (slot == nullptr || *slot == nullptr)
         return nullptr;
-    for (UnkItemNode_l14477c* node = *slot; node; node = node->next) {
-        if (node->key == key)
-            return node->value ? reinterpret_cast<const f32*>(node->value) : nullptr;
+    for (UnkAmountNode* node = *slot; node; node = node->next) {
+        if (node->key == reinterpret_cast<const UnkKeyData*>(key))
+            return node->value;
     }
     return nullptr;
 }

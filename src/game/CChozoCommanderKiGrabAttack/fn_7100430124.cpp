@@ -3,50 +3,38 @@
 // entries (numbered 1 to 7) and two zeroed arrays of 2D vectors.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/CVector.h"
+#include "base/reflection/CTypedValue.h"
 #include "game/CAbilityGhostAura.h"
 #include "game/CChozoCommanderKiGrabAttack.h"
+#include "game/UnkListener_7101a22d48.h"
 #include "types.h"
 
 extern void* g_unk_7101a35c40[];  // the entries' vtable
 
 void fn_7100426700(void* self);  // the base attack's constructor
 
-struct UnkKiGrabListener_l430124 {
-    void** vtable;
-    u64 field_0x8;
-    u64 field_0x10;
-    u64 owner;
-
-    void Init() {
-        field_0x10 = 0;
-        owner = 0;
-        vtable = g_unk_7101a22d48 + 2;
-        field_0x8 = 0;
-    }
-};
-
-struct UnkKiGrabValue_l430124 {
-    void* field_0x0;
-    const char* type;
-    u32 kind;
-    u32 field_0x14;
-};
+static inline void Init(UnkListener_7101a22d48& listener) {
+    listener.field_0x10 = 0;
+    listener.field_0x18 = 0;
+    listener.vtable = g_unk_7101a22d48 + 2;
+    listener.field_0x8 = 0;
+}
 
 struct UnkKiGrabEntry_l430124 {
     void** vtable;
     u64 field_0x8;
     u32 index;
     u32 pad_0x14;
-    UnkKiGrabValue_l430124 value;
+    base::reflection::CTypedValue value;
     u64 block[8];
 
     void Init(u32 i) {
         field_0x8 = 0;
         index = i;
-        value.field_0x0 = nullptr;
+        value.data = nullptr;
         value.type = nullptr;
-        value.kind = 2;
-        value.field_0x14 = 1;
+        value.alloc_flags = 2;
+        value.by_reference = 1;
         vtable = g_unk_7101a35c40 + 2;
         for (int k = 0; k < 8; k++)
             block[k] = 0;
@@ -76,9 +64,9 @@ struct UnkKiGrabList_l430124 {
 struct UnkKiGrab_l430124 {
     void** vtable;
     u8 pad_0x8[0x40];
-    UnkKiGrabListener_l430124 listener_a;  // 0x48
-    UnkKiGrabListener_l430124 listener_b;  // 0x68
-    UnkKiGrabList_l430124 list;             // 0x88
+    UnkListener_7101a22d48 listener_a;  // 0x48
+    UnkListener_7101a22d48 listener_b;  // 0x68
+    UnkKiGrabList_l430124 list;         // 0x88
     u16 field_0x130;
     u8 pad_0x132[0xe];
     f32 field_0x140;
@@ -103,8 +91,8 @@ static_assert(__builtin_offsetof(UnkKiGrab_l430124, scale) == 0x4c8, "layout");
 void fn_7100430124(UnkKiGrab_l430124* self) {
     fn_7100426700(self);
     self->vtable = g_unk_7101a35b28 + 2;
-    self->listener_a.Init();
-    self->listener_b.Init();
+    Init(self->listener_a);
+    Init(self->listener_b);
     self->list.Init();
     self->field_0x130 = 0;
     self->field_0x140 = 0.0f;

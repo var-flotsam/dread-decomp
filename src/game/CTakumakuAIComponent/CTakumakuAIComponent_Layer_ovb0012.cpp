@@ -11,6 +11,7 @@
 #include "game/CAnimationComponent.h"
 #include "game/CTakumakuAIComponent.h"
 #include "game/UnkActor.h"
+#include "game/UnkAnimTreeNodeMap.h"
 #include "game/UnkMat4f.h"
 #include "game/UnkMotionRule.h"
 #include "game/UnkStruct_71007142e8.h"
@@ -30,16 +31,9 @@ using base::reflection::ReflectedObject;
 // As src/game/CAutsniperAIComponent/CAutsniperAIComponent_LayerLookup_b55.cpp declares it.
 struct UnkLayerNode;
 
-struct UnkTakumakuNodeMap_b0012 {
-    u8 pad_0x0[0x78];
-    ReflectedObject** values;  // 0x78
-    u64* keys;               // 0x80
-    u32 count;               // 0x88
-};
-
 struct UnkTakumakuTree_b0012 {
     u8 pad_0x0[0x40];
-    UnkTakumakuNodeMap_b0012* map;  // 0x40
+    UnkAnimTreeNodeMap* map;  // 0x40
 };
 
 struct UnkTakumakuOwner_b0012 {
@@ -52,14 +46,6 @@ struct UnkTakumakuLayer_b0012 {
     UnkTakumakuOwner_b0012* owner;  // 0x30
 };
 
-static inline ReflectedObject** Find(UnkTakumakuNodeMap_b0012* map, const u64& key) {
-    for (u64 i = 0; i != map->count; ++i) {
-        if (map->keys[i] == key)
-            return &map->values[i];
-    }
-    return map->values + map->count;
-}
-
 // Looks up the anim-tree node under the key g_unk_7172709b50 in the owner's tree and, when it is a
 // CLayerNode, forwards the value to it (fn_71002e465c).
 void fn_71006d6038(UnkTakumakuLayer_b0012* self, f32 value) {
@@ -69,8 +55,8 @@ void fn_71006d6038(UnkTakumakuLayer_b0012* self, f32 value) {
     UnkTakumakuTree_b0012* tree = owner->tree;
     if (!tree)
         return;
-    UnkTakumakuNodeMap_b0012* map = tree->map;
-    ReflectedObject** it = Find(map, g_unk_7172709b50);
+    UnkAnimTreeNodeMap* map = tree->map;
+    ReflectedObject** it = map->Find(g_unk_7172709b50);
     if (it == map->values + map->count)
         return;
     ReflectedObject* node = *it;

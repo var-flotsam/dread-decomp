@@ -19,6 +19,7 @@
 #include "game/UnkTU2510.h"
 #include "game/UnkTU2553.h"
 #include "game/UnkTU365.h"
+#include "game/UnkTriggerPointOverlap.h"
 #include "game/logic/collision/CCollider.h"
 #include "game/logic/collision/UnkColliderResult.h"
 #include "game_s2/WeakHandle.h"
@@ -98,13 +99,6 @@ struct UnkTriggerOverlap_la4bd54 {
     f32 depth;
 };
 
-struct UnkTriggerPointOverlap_la4bd54 {
-    void* entity;
-    base::math::Vector3 point;
-
-    UnkTriggerPointOverlap_la4bd54() : point(0.0f, 0.0f, 0.0f) {}
-};
-
 struct __attribute__((packed, aligned(4))) UnkTriggerOverlapList_la4bd54 {
     u32 count;
     u8 storage[32 * sizeof(UnkTriggerOverlap_la4bd54)];
@@ -117,7 +111,7 @@ struct __attribute__((packed, aligned(4))) UnkTriggerOverlapList_la4bd54 {
         ++count;
     }
 
-    void Push(const UnkTriggerPointOverlap_la4bd54& overlap) {
+    void Push(const UnkTriggerPointOverlap& overlap) {
         items()[count].entity = overlap.entity;
         items()[count].point.x = overlap.point.x;
         items()[count].point.y = overlap.point.y;
@@ -261,7 +255,7 @@ void fn_7100a4bd54(UnkColliderTrigger_la4bd54* self, UnkTriggerOverlapList_la4bd
                 }
             }
         } else {
-            UnkTriggerPointOverlap_la4bd54 overlap;
+            UnkTriggerPointOverlap overlap;
             if (!self->GetPoint(g_empty_str_id, &overlap.point))
                 return;
             overlap.entity = player;

@@ -1,6 +1,6 @@
 #pragma once
 
-// UnkArray with untyped data, for the 3 sources that each wrote it out; not the template in game/UnkArray.h.
+// UnkArray with untyped data, for the sources that each wrote it out; not the template in game/UnkArray.h.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "types.h"

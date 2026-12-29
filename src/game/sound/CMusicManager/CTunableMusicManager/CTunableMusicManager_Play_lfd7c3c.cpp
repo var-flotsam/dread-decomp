@@ -1,8 +1,6 @@
 // sound::CMusicManager::CTunableMusicManager's unit: plays a request on a track, restarting the track's
 // entry when the request names another path and stopping the track's queued requests when asked.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
-#include <new>
-
 #include "base/snd/UnkSoundMgr.h"
 #include "game/UnkMask.h"
 #include "game/UnkNodeList_b0019.h"
@@ -11,6 +9,7 @@
 #include "game/sound/CMusicManager.h"
 #include "game/sound/CMusicManager/CTunableMusicManager.h"
 #include "game/sound/UnkMusicPathVec.h"
+#include "game/sound/UnkMusicSlotArray.h"
 #include "types.h"
 
 struct UnkMusicMgr_lfd5ecc;
@@ -58,34 +57,11 @@ struct UnkEntryArray_lfd7c3c {
     }
 };
 
-struct UnkSlotArray_lfd7c3c {
-    UnkMusicSlot_0x38* data;
-    u32 count;
-    u32 capacity;
-    u32 step;
-    bool autoGrow;
-
-    inline UnkMusicSlot_0x38& operator[](u32 index) {
-        if (autoGrow && count <= index) {
-            u32 n = capacity;
-            if (capacity <= index && step != 0)
-                n = (index / step + 1) * step;
-            auto* v = reinterpret_cast<base::global::CRntVector<UnkMusicSlot_0x38>*>(this);
-            fn_7100fde040(v, n);
-            fn_7100fde040(v, index + 1);
-            for (u32 i = count; i < index + 1; ++i)
-                new (&data[i]) UnkMusicSlot_0x38();
-            count = index + 1;
-        }
-        return data[index];
-    }
-};
-
 struct UnkMusicMgr_lfd7c3c {
     u8 pad_0x0[0xb8];
     UnkEntryArray_lfd7c3c entries;  // 0xb8
     u8 pad_0xd0[0x10];
-    UnkSlotArray_lfd7c3c slots;  // 0xe0
+    UnkMusicSlotArray slots;  // 0xe0
     u8 pad_0xf8[0x158];
     u32 track_count;  // 0x250
 };

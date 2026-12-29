@@ -6,30 +6,11 @@
 #include "base/UnkDestructors.h"
 #include "base/UnkKeyedStrIds.h"
 #include "base/global/CRntVector.h"
-#include "base/global/CStrId.h"
+#include "game/UnkCutSceneRecord_lc8bec8.h"
 #include "game/UnkTU2200.h"
 #include "types.h"
 
 using UnkPathIdMember_lc8ea9c = base::UnkStrIdMemberOf<g_file_path_pool>;
-
-struct UnkCutSceneTable_lc8ea9c {
-    void* field_0x0;
-    void* field_0x8;
-    u32 count;
-    u32 field_0x14;
-    u32 field_0x18;
-    u32 field_0x1c;
-    base::IAllocator* allocator;
-
-    UnkCutSceneTable_lc8ea9c(UnkCutSceneTable_lc8ea9c&& other)
-        : field_0x0(other.field_0x0), field_0x8(other.field_0x8), count(other.count),
-          field_0x14(other.field_0x14), field_0x18(other.field_0x18), field_0x1c(other.field_0x1c),
-          allocator(other.allocator) {
-        other.count = 0;
-        other.field_0x0 = nullptr;
-        other.field_0x8 = nullptr;
-    }
-};
 
 struct UnkCutSceneEntry_lc8ea9c {
     base::UnkStrIdMember field_0x0;
@@ -43,7 +24,7 @@ struct UnkCutSceneEntry_lc8ea9c {
     base::UnkStrIdMember field_0x58;
     base::UnkStrIdMember field_0x60;
     u32 field_0x68;
-    UnkCutSceneTable_lc8ea9c field_0x70;
+    UnkCutSceneRecordArrays_lc8bec8 field_0x70;
     UnkPathIdMember_lc8ea9c field_0x98;
 
     UnkCutSceneEntry_lc8ea9c(UnkCutSceneEntry_lc8ea9c&& other)
@@ -54,7 +35,7 @@ struct UnkCutSceneEntry_lc8ea9c {
           field_0x24(other.field_0x24), field_0x28(static_cast<UnkKeyedStrIds&&>(other.field_0x28)),
           field_0x50(other.field_0x50), field_0x58(static_cast<base::UnkStrIdMember&&>(other.field_0x58)),
           field_0x60(static_cast<base::UnkStrIdMember&&>(other.field_0x60)), field_0x68(other.field_0x68),
-          field_0x70(static_cast<UnkCutSceneTable_lc8ea9c&&>(other.field_0x70)),
+          field_0x70(static_cast<UnkCutSceneRecordArrays_lc8bec8&&>(other.field_0x70)),
           field_0x98(static_cast<UnkPathIdMember_lc8ea9c&&>(other.field_0x98)) {}
 };
 static_assert(sizeof(UnkCutSceneEntry_lc8ea9c) == 0xa0, "layout");

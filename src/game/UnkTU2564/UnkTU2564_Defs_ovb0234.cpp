@@ -28,6 +28,7 @@
 #include "base/reflection/UnkReflObjectRead.h"
 #include "base/reflection/UnkReflValue.h"
 #include "game/UnkBufferStringPool.h"
+#include "game/UnkKindRegistry_b0234.h"
 #include "game/UnkPathPairTemp_b45a1.h"
 #include "game/UnkTU25.h"
 #include "game/UnkTU2564.h"
@@ -113,26 +114,7 @@ bool fn_7100e6bd40(UnkMinimapResource_b0234* self, const UnkLoadRequest_b0234* r
 
 // ---- The registry of icon kinds ----
 
-// Every kind made, with its name (two parallel arrays), destroyed at exit (fn_7100e7241c).
-struct UnkKindRegistry_b0234 {
-    CStrId** kinds;
-    CStrId* ids;
-    u32 count;
-    u32 capacity;
-    u32 step;
-    u32 flags;
-    base::IAllocator* allocator;
-
-    UnkKindRegistry_b0234()
-        : kinds(nullptr), ids(nullptr), count(0), capacity(0), step(10), flags(0xe), allocator(GetDefaultAllocator()) {}
-    ~UnkKindRegistry_b0234() asm("fn_7100e7241c");
-};
 void fn_7100e72518(UnkKindRegistry_b0234* self, u32 capacity);
-
-inline UnkKindRegistry_b0234& KindRegistry_b0234() {
-    static UnkKindRegistry_b0234 s_registry;
-    return s_registry;
-}
 
 // Copies a kind's name into it and adds it to the registry.
 void fn_7100e68cac(CStrId* kind, const CStrId& name) {

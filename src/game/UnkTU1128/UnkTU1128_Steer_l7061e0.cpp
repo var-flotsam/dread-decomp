@@ -13,6 +13,8 @@
 #include "game/UnkAIPathSearch.h"
 #include "game/UnkTU2523.h"
 #include "game/behaviortree/CSetAnimDependsOnDirAction.h"
+#include "game/behaviortree/UnkOptVec3_l5a5b98.h"
+#include "game/behaviortree/UnkOpt_l5a5b98.h"
 #include "types.h"
 
 using base::math::CVector2D;
@@ -132,53 +134,37 @@ struct UnkSteerSide_l7061e0 {
     UnkSteerSide_l7061e0() : start(), end(), distance(-1.0f) {}
 };
 
-// A value that may be unset.
-template <typename T>
-struct UnkSteerOpt_l7061e0 {
-    T value;
-    bool set;
-
-    void Set(const T& v) {
-        value = v;
-        set = true;
-    }
-};
-
-struct UnkSteerOptVec3Data_l7061e0 {
-    Vector3 value;
-    bool set;
-
-    void Set(const Vector3& v) {
-        value = v;
-        set = true;
-    }
-};
+static inline void Set(UnkOptVec3_l5a5b98* direction, const Vector3& v) {
+    direction->value = v;
+    direction->has = true;
+}
 
 // Constructing it clears the value and the flag.
-struct UnkSteerOptVec3_l7061e0 : UnkSteerOptVec3Data_l7061e0 {
-    UnkSteerOptVec3_l7061e0() : UnkSteerOptVec3Data_l7061e0() {}
+struct UnkSteerOptVec3_l7061e0 : UnkOptVec3_l5a5b98 {
+    UnkSteerOptVec3_l7061e0() : UnkOptVec3_l5a5b98() {}
 };
 
 // The request handed to the movement.
 struct UnkSteerRequest_l7061e0 {
     void** vtable;
-    UnkSteerOpt_l7061e0<u32> id;        // 0x8
-    UnkSteerOpt_l7061e0<f32> distance;  // 0x10
+    // A value that may be unset.
+    UnkOpt_l5a5b98<u32> id;        // 0x8
+    UnkOpt_l5a5b98<f32> distance;  // 0x10
     UnkSteerOptVec3_l7061e0 field_0x18;
     UnkSteerOptVec3_l7061e0 direction;  // 0x28
     u32 field_0x38;
-    UnkSteerOpt_l7061e0<bool> field_0x3c;
-    UnkSteerOpt_l7061e0<bool> field_0x3e;
-    UnkSteerOpt_l7061e0<bool> field_0x40;
+    UnkOpt_l5a5b98<bool> field_0x3c;
+    UnkOpt_l5a5b98<bool> field_0x3e;
+    UnkOpt_l5a5b98<bool> field_0x40;
     Vector3 point;                      // 0x44
     bool has_point;                     // 0x50
-    UnkSteerOpt_l7061e0<bool> field_0x51;
+    UnkOpt_l5a5b98<bool> field_0x51;
 
     UnkSteerRequest_l7061e0() : field_0x18(), direction() {
         vtable = g_unk_7101a24db8 + 2;
-        field_0x3e.set = false;
-        field_0x40.set = false;
-        field_0x51.set = false;
+        field_0x3e.has = false;
+        field_0x40.has = false;
+        field_0x51.has = false;
         field_0x38 = 1;
     }
 };
@@ -303,13 +289,13 @@ bool fn_71007061e0(UnkSteerTask_l7061e0* self, bool along_side, f32* distance, f
     request.point = hit;
     request.has_point = true;
     if (side_distance != 0.0f) {
-        request.direction.Set(Vector3(dx, dy, 0.0f));
+        Set(&request.direction, Vector3(dx, dy, 0.0f));
         Vector3 facing;
         if (along_side)
             facing = Vector3(dx, dy, 0.0f);
         else
             facing = self->walker->direction;
-        request.field_0x18.Set(facing);
+        Set(&request.field_0x18, facing);
     }
     fn_71010c7e6c(reinterpret_cast<UnkEffectSink*>(self->owner->movement), &request, 1);
     return true;

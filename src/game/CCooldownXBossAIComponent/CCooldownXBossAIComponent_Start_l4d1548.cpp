@@ -8,6 +8,7 @@
 #include "game/CAbilityGhostAura.h"
 #include "game/CAnimationComponent.h"
 #include "game/CBossAIComponent.h"
+#include "game/CGameLink.h"
 #include "game/CModelUpdaterComponent.h"
 #include "game/UnkActionSend.h"
 #include "game/UnkChozoXAbility_l48e3e4.h"
@@ -27,6 +28,7 @@ using base::global::CStrId;
 
 extern "C" int rand();
 
+struct CEntity;
 struct UnkCooldownXMsgAI_ovb0088;
 struct UnkTentacleCollider_ovb0132;
 struct UnkTentacleOwner_ovb0132;
@@ -83,33 +85,17 @@ struct UnkCooldownXData_l4d1548 {
     f32 timer_max;  // 0xc6c
 };
 
-struct UnkCooldownXCounted_l4d1548 : base::RefCounted {
-    UnkEntityState* target;  // 0x10
-};
-
-// A link resolved from its source on first use (state 1 becomes 2).
-struct UnkCooldownXLazyLink_l4d1548 {
-    u8 pad_0x0[0x8];
-    u8 source[0x28];  // 0x8
-    u32 state;        // 0x30
-    u32 pad_0x34;
-    base::CountedRef handle;  // 0x38
-
-    UnkCooldownXCounted_l4d1548* Resolve() {
-        if (state == 1) {
-            {
-                base::UnkRefPtrMember fresh = fn_7100353be8(source);
-                fn_710031d208(&handle, reinterpret_cast<const base::CountedRef*>(&fresh));
-            }
-            state = 2;
+// The target of a link resolved from its path on first use (state 1 becomes 2).
+static inline UnkEntityState* Target(CGameLink<CEntity>& link) {
+    if (link.state == 1) {
+        {
+            base::UnkRefPtrMember fresh = fn_7100353be8(&link.path);
+            fn_710031d208(&link.handle, reinterpret_cast<const base::CountedRef*>(&fresh));
         }
-        return static_cast<UnkCooldownXCounted_l4d1548*>(handle.ptr);
+        link.state = 2;
     }
-    UnkEntityState* Target() {
-        UnkCooldownXCounted_l4d1548* counted = Resolve();
-        return counted ? counted->target : nullptr;
-    }
-};
+    return reinterpret_cast<UnkEntityState*>(link.Target());
+}
 
 // What is registered with the animation (the callback with its context, and the animation's weak handle), and
 // the step the start resets.
@@ -157,9 +143,9 @@ struct UnkCooldownXStartAI_l4d1548 {
     u8 pad_0x15650[0x34];
     f32 timer;  // 0x15684
     u8 pad_0x15688[0x8];
-    UnkCooldownXLazyLink_l4d1548 first;  // 0x15690
+    CGameLink<CEntity> first;  // 0x15690
     u8 pad_0x156d0[0x40];
-    UnkCooldownXLazyLink_l4d1548 second;  // 0x15710
+    CGameLink<CEntity> second;  // 0x15710
     u8 pad_0x15750[0x4];
     bool field_0x15754;
     u8 pad_0x15755[0x1b];
@@ -213,10 +199,10 @@ void fn_71004d1548(UnkCooldownXStartAI_l4d1548* self) {
             }
         }
     }
-    if (self->first.Target())
-        fn_7100232864(self->first.Target(), false);
-    if (self->second.Target())
-        fn_7100232864(self->second.Target(), false);
+    if (Target(self->first))
+        fn_7100232864(Target(self->first), false);
+    if (Target(self->second))
+        fn_7100232864(Target(self->second), false);
     for (UnkCooldownXCollider_l4d1548* collider : self->data->colliders) {
         if (collider)
             fn_7100709c8c(reinterpret_cast<UnkTentacleCollider_ovb0132*>(collider),

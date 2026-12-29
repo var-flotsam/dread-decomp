@@ -10,6 +10,7 @@
 #include "base/reflection/UnkReflValue.h"
 #include "game/CQuetzoaAIComponent.h"
 #include "game/UnkActor.h"
+#include "game/UnkFollowPathRequest.h"
 #include "game/UnkTU2702.h"
 #include "game/UnkTUProperty.h"
 #include "game/behaviortree/CQuetzoaFollowInPathAction.h"
@@ -29,27 +30,10 @@ struct UnkQuetzoaTunable_l646b48 : UnkTunable {
 };
 
 
-// A point that may be unset.
-struct UnkOptionalPoint_l646b48 {
-    Vector3 value;
-    bool set;
-
-    void Clear() {
-        value.x = 0.0f;
-        value.y = 0.0f;
-        value.z = 0.0f;
-        set = false;
-    }
-    void Set(const Vector3& point) {
-        value = point;
-        set = true;
-    }
-};
-
 // The kind-1 block handed to the navigation object: a facing.
 struct UnkFaceParams_l646b48 {
     void** vtable;
-    UnkOptionalPoint_l646b48 facing;  // 0x8
+    UnkRequestVector facing;  // 0x8
     u8 pad_0x18[0x4];
     bool field_0x1c;
     u8 pad_0x1d[0x3];
@@ -101,7 +85,7 @@ struct UnkFaceParams_l646b48 {
 // The kind-3 block handed to the navigation object: a point to go to, and a facing.
 struct UnkGotoParams_l646b48 {
     void** vtable;
-    UnkOptionalPoint_l646b48 facing;  // 0x8
+    UnkRequestVector facing;  // 0x8
     u8 pad_0x18[0x4];
     bool field_0x1c;
     u8 pad_0x1d[0x3];
@@ -118,7 +102,7 @@ struct UnkGotoParams_l646b48 {
     u8 pad_0x51;
     bool field_0x52;
     u8 pad_0x53;
-    UnkOptionalPoint_l646b48 point;  // 0x54
+    UnkRequestVector point;  // 0x54
 
     UnkGotoParams_l646b48() {
         field_0x1c = false;

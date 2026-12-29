@@ -7,17 +7,13 @@
 #include "base/global/CRntVector.h"
 #include "base/global/CRntString.h"
 #include "game/GUI/IDisplayObjectTrack.h"
+#include "game/UnkNamedElem38.h"
 #include "types.h"
 
 using base::global::CRntString;
 
-struct UnkNamedRecord38 {
-    u64 field_0x0;
-    CRntString name;
-};
-
 struct UnkNamedRecordArray {
-    UnkNamedRecord38* data;
+    UnkNamedElem38* data;
     u32 count;
     u32 capacity;
     u32 step;
@@ -28,7 +24,7 @@ struct UnkNamedRecordArray {
     ~UnkNamedRecordArray() {
         if (data) {
             for (u64 i = 0; i < count; ++i)
-                data[i].~UnkNamedRecord38();
+                data[i].~UnkNamedElem38();
             count = 0;
             allocator->Free(data);
             capacity = 0;

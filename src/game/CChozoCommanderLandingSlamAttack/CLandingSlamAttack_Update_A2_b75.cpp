@@ -9,7 +9,6 @@
 // src/game/CChozoWarriorXGlaiveSpinAttack/UnkAttackTrackLink_b54.cpp; then the mode becomes 2.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../game_s2/UnkSpitSend.h"
-#include "base/math/CVector.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/CAbilityGhostAura.h"
@@ -18,6 +17,7 @@
 #include "game/CChozoCommanderLandingSlamAttack.h"
 #include "game/UnkActor.h"
 #include "game/UnkCoreXLink_A2_b73.h"
+#include "game/UnkTurnQuery.h"
 #include "game/behaviortree/CSwitchBetweenAIModesAction.h"
 #include "game_s2/UnkParams.h"
 #include "game_s2/WeakHandle.h"
@@ -34,30 +34,14 @@ void fn_710043764c(UnkSlamUpdate_A2_b75* self);
 void fn_71004385ac();
 struct UnkSlamAttack_A2_b72;
 
-using base::math::CVector3D;
-
-struct UnkSlamQuery_A2_b75 {
-    void** vtable;
-    CVector3D field_0x8;
-    u8 field_0x14;
-    u8 pad_0x15[7];
-    u8 field_0x1c;
-    u8 pad_0x1d[3];
-    u64 field_0x20;
-    u64 field_0x28;
-    u8 field_0x30;
-    u8 pad_0x31[3];
-    u32 field_0x34;
-
-    void Init() {
-        field_0x1c = 0;
-        field_0x34 = 0;
-        field_0x20 = 0;
-        field_0x28 = 0;
-        vtable = g_unk_7101a24b58 + 2;
-        field_0x30 = 0;
-    }
-};
+static inline void Init(UnkTurnQuery* self) {
+    self->field_0x1c = 0;
+    self->field_0x34 = 0;
+    self->field_0x20 = 0;
+    self->field_0x28 = 0;
+    self->vtable = g_unk_7101a24b58 + 2;
+    self->field_0x30 = 0;
+}
 
 struct UnkSlamDef_A2_b75 {
     u8 pad_0x0[0xf4];
@@ -118,12 +102,12 @@ void CChozoCommanderLandingSlamAttack_UpdateStage(UnkSlamUpdate_A2_b75* self, f3
         // Declared past a goto (no lifetime markers), so each keeps its own slot.
         goto start;
         base::reflection::UnkReflTypeIdArg mode;
-        UnkSlamQuery_A2_b75 query;
+        UnkTurnQuery query;
         base::reflection::UnkReflTypeIdArg mask;
     start:
         {
             f32 dir = AsF32(other) >= AsF32(x) ? 1.0f : -1.0f;
-            query.Init();
+            Init(&query);
             query.field_0x8.x = dir;
             query.field_0x8.y = 0.0f;
             query.field_0x8.z = 0.0f;

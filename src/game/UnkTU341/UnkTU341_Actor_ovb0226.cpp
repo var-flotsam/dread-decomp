@@ -19,6 +19,7 @@
 #include "base/reflection/UnkReflCast.h"
 #include "base/reflection/UnkReflValue.h"
 #include "game/CGameObject.h"
+#include "game/UnkActorPart.h"
 #include "game/UnkCallbackSetVector.h"
 #include "game/UnkCameraCallbackBase_ovb0070.h"
 #include "game/UnkLinkHandle_b54a1.h"
@@ -35,69 +36,23 @@
 #include <new>
 #include "types.h"
 
-class UnkActorPart_71002324f0 {
-public:
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10();
-    virtual void vf_0x18();
-    virtual void vf_0x20();
-    virtual void vf_0x28();
-    virtual void vf_0x30();
-    virtual void vf_0x38();
-    virtual void vf_0x40();
-    virtual void vf_0x48();
-    virtual void vf_0x50();
-    virtual void vf_0x58();
-    virtual void vf_0x60();
-    virtual void vf_0x68();
-    virtual void vf_0x70();
-    virtual void vf_0x78();
-    virtual void vf_0x80();
-    virtual void vf_0x88();
-    virtual void vf_0x90();
-};
-
 struct UnkActor_71002324f0 {
     u8 pad_0x0[0xa0];
-    UnkActorPart_71002324f0** parts;  // 0xa0
-    void* keys;                  // 0xa8
-    u32 part_count;              // 0xb0
+    UnkActorPart** parts;  // 0xa0
+    void* keys;            // 0xa8
+    u32 part_count;        // 0xb0
 };
 
 void fn_71002324f0(void* entity) {
     UnkActor_71002324f0* self = static_cast<UnkActor_71002324f0*>(entity);
     g_unk_717269c4d8 = true;
-    for (UnkActorPart_71002324f0 **it = self->parts, **end = it + self->part_count; it != end; ++it)
+    for (UnkActorPart **it = self->parts, **end = it + self->part_count; it != end; ++it)
         (*it)->vf_0x90();
     g_unk_717269c4d8 = false;
     for (s32 i = self->part_count - 1; i >= 0; --i)
         self->parts[static_cast<u32>(i)]->vf_0x78();
 }
 
-
-class UnkActorPart_710023272c {
-public:
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10();
-    virtual void vf_0x18();
-    virtual void vf_0x20();
-    virtual void vf_0x28();
-    virtual void vf_0x30();
-    virtual void vf_0x38();
-    virtual void vf_0x40();
-    virtual void vf_0x48();
-    virtual void vf_0x50();
-    virtual void vf_0x58();
-    virtual void vf_0x60();
-    virtual void vf_0x68();
-    virtual void vf_0x70();
-    virtual void vf_0x78();
-    virtual void vf_0x80();
-    virtual void vf_0x88();
-    virtual void vf_0x90();
-};
 
 class UnkActor_710023272c {
 public:
@@ -111,16 +66,16 @@ public:
     virtual void vf_0x38();
     virtual void vf_0x40();
     u8 pad_0x8[0x98];
-    UnkActorPart_710023272c** parts;  // 0xa0
-    void* keys;                  // 0xa8
-    u32 part_count;              // 0xb0
+    UnkActorPart** parts;  // 0xa0
+    void* keys;            // 0xa8
+    u32 part_count;        // 0xb0
 };
 
 void fn_710023272c(void* actor) {
     UnkActor_710023272c* self = static_cast<UnkActor_710023272c*>(actor);
     self->vf_0x40();
     g_unk_717269c4d8 = true;
-    for (UnkActorPart_710023272c **it = self->parts, **end = it + self->part_count; it != end; ++it)
+    for (UnkActorPart **it = self->parts, **end = it + self->part_count; it != end; ++it)
         (*it)->vf_0x90();
     g_unk_717269c4d8 = false;
     for (s32 i = self->part_count - 1; i >= 0; --i)

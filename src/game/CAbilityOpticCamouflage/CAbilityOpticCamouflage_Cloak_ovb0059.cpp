@@ -71,21 +71,12 @@ struct UnkOpticModelPart_ovb0059 {
     void* field_0x150;
 };
 
-struct UnkOpticValueHolder_ovb0059 {
-    void** vtable;
-    u64 field_0x8;
-    u64 field_0x10;
-    base::reflection::UnkReflValue value;
-    base::UnkClearedPair pairs[4];
-
-    void Destroy() {
-        for (int i = 3; i >= 0; --i)
-            pairs[i].~UnkClearedPair();
-        vtable = &g_unk_7101a225f8[2];
-        fn_71000a1c60(&value);
-    }
-};
-static_assert(sizeof(UnkOpticValueHolder_ovb0059) == 0x70, "holder size");
+static inline void DestroyHolder(base::UnkValueHolder<CAbility>& holder) {
+    for (int i = 3; i >= 0; --i)
+        holder.pairs[i].~UnkClearedPair();
+    holder.vtable = &g_unk_7101a225f8[2];
+    fn_71000a1c60(&holder.value);
+}
 
 struct UnkOpticAbility_ovb0059 {
     void** vtable;
@@ -94,7 +85,7 @@ struct UnkOpticAbility_ovb0059 {
     u8 pad_0x38[0x88];
     UnkOpticOwner_ovb0059* owner;  // 0xc0
     u8 pad_0xc8[0x20];
-    UnkOpticValueHolder_ovb0059 holders[6];  // 0xe8
+    base::UnkValueHolder<CAbility> holders[6];  // 0xe8
     u8 pad_0x388[0xc];
     f32 phase;  // 0x394
     u8 pad_0x398[0x8];
@@ -152,7 +143,7 @@ void CAbilityOpticCamouflage_DestroyAndDelete(UnkOpticAbility_ovb0059* self) {
     }
     self->vtable = &g_unk_7101a223f8[2];
     for (int i = 5; i >= 0; --i)
-        self->holders[i].Destroy();
+        DestroyHolder(self->holders[i]);
     self->member.vtable = &g_unk_7101a22650[2];
     self->member.field_0x20 = 0;
     self->member.field_0x10 = 0;

@@ -3,7 +3,7 @@
 // default flags and values, its state machine with three numbered states, then the class-entry pass of
 // CBaseObject.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
-#include "base/StateMachine.h"
+#include "base/UnkCallbackStateFields.h"
 #include "base/core/CBaseObject.h"
 #include "base/math/CVector.h"
 #include "base/math/UnkZeroVector3.h"
@@ -15,28 +15,12 @@
 struct UnkNode;
 extern void* g_unk_7101a73318[];  // its states' vtable
 
-struct UnkDoorState_l7df9a4 {
-    void** vtable;
-    void* machine;
-    u32 id;
-    u64 field_0x18;
-    u64 field_0x20;
-    u32 field_0x28;
-    u32 field_0x2c;
-    base::StateCallback field_0x30;
-    base::StateCallback field_0x40;
-    base::StateCallback field_0x50;
-    u64 field_0x60;
-    u64 field_0x68;
-};
-static_assert(sizeof(UnkDoorState_l7df9a4) == 0x70, "state size");
-
 // A state machine up to its registered states; what follows them is in the component.
 struct UnkDoorMachine_l7df9a4 {
     void** vtable;
     void* owner;
-    UnkDoorState_l7df9a4* current;
-    UnkDoorState_l7df9a4* previous;
+    UnkCallbackStateFields* current;
+    UnkCallbackStateFields* previous;
     u32 count;
 };
 
@@ -53,7 +37,7 @@ struct UnkQuarentineDoor_l7df9a4 {
     u32 pending;  // 0x144
     bool busy;    // 0x148
     bool field_0x149;
-    UnkDoorState_l7df9a4 states[3];    // 0x150
+    UnkCallbackStateFields states[3];  // 0x150
     bool field_0x2a0;
     bool field_0x2a1;
 };
@@ -67,8 +51,8 @@ static inline void SetPoint(base::math::CVector2D& to, const base::math::CVector
     to.y = from.y;
 }
 
-static inline void InitState(UnkDoorState_l7df9a4* state, u32 id) {
-    state->machine = nullptr;
+static inline void InitState(UnkCallbackStateFields* state, u32 id) {
+    state->owner = nullptr;
     state->id = id;
     state->field_0x18 = 0;
     state->field_0x20 = 0;

@@ -3,6 +3,7 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/CountedRef.h"
 #include "base/global/CFilePathStrId.h"
+#include "base/global/CRntDictionary.h"
 #include "base/global/CRntString.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
@@ -33,7 +34,6 @@
 #include "game/UnkTypedValue.h"
 #include "game/UnkUsableValue_b48.h"
 #include "game/sound/UnkSoundDesc.h"
-#include "game_s2/UnkKeyBody.h"
 #include "types.h"
 
 using base::global::CFilePathStrId;
@@ -84,38 +84,6 @@ struct UnkApTunable_la6ef4c {
     UnkApSoundTune_la6ef4c second;  // 0x34
     f32 field_0x44;
 };
-
-struct UnkApMapNode_la6ef4c {
-    const UnkKeyBody* key;
-    CRntVector<CStrId> names;  // 0x8
-    u8 pad_0x30[0x10];
-    UnkApMapNode_la6ef4c* next;  // 0x40
-};
-
-// Names by key, chained in buckets (base/UnkChainedMap.h's layout).
-struct UnkApMap_la6ef4c {
-    base::IAllocator* allocator;
-    u32 flags;
-    u32 count;
-    CRntVector<UnkApMapNode_la6ef4c*> buckets;  // 0x10
-    UnkApMapNode_la6ef4c* head;
-    UnkApMapNode_la6ef4c* tail;
-
-    UnkApMapNode_la6ef4c* Find(const UnkKeyBody* key) {
-        if (!buckets.count)
-            return nullptr;
-        UnkApMapNode_la6ef4c** bucket = (key->field_0x30 ^ key->field_0x34) % buckets.capacity + buckets.data;
-        if (!bucket)
-            return nullptr;
-        for (UnkApMapNode_la6ef4c* node = *bucket; node; node = node->next)
-            if (node->key == key)
-                return node;
-        return nullptr;
-    }
-    bool Contains(const UnkKeyBody* key) { return Find(key) != nullptr; }
-    CRntVector<CStrId>& At(const UnkKeyBody* key) { return Find(key)->names; }
-};
-static_assert(sizeof(UnkApMap_la6ef4c) == 0x48, "layout");
 
 // A table of values keyed by property name.
 struct UnkApTable_la6ef4c {
@@ -168,8 +136,8 @@ struct UnkAccessPoint_la6ef4c {
     u8 pad_0x580[0x10];
     bool used;  // 0x590
     u8 pad_0x591[7];
-    const UnkKeyBody* key;        // 0x598
-    UnkApMap_la6ef4c names;       // 0x5a0
+    CStrId key;  // 0x598
+    base::global::CRntDictionary<CStrId, CRntVector<CStrId>> names;  // 0x5a0
     u8 pad_0x5e8[0x898 - 0x5e8];
     UnkLinkList_71007b0e04 doors;  // 0x898
     u8 pad_0x8a4[0x8e8 - 0x8a4];
@@ -267,9 +235,9 @@ void fn_7100a6ef4c(UnkAccessPointPair_A6_b62* pair) {
         self->waiting = gui->composition->busy;
     if (!self->waiting) {
         CRntVector<CStrId> names(0xf);
-        if (self->names.Contains(self->key))
+        if (self->names.FindNode(self->key))
             fn_71000ce19c(reinterpret_cast<UnkStruct_0x28*>(&names),
-                          reinterpret_cast<const UnkStruct_0x28*>(&self->names.At(self->key)));
+                          reinterpret_cast<const UnkStruct_0x28*>(&self->names.FindNode(self->key)->value));
         void* manager = NamesManager_la6ef4c();
         const UnkApTunable_la6ef4c* tunable = reinterpret_cast<const UnkApTunable_la6ef4c*>(&g_tunable_access_point_component);
         fn_7100fb7a1c(tunable->field_0x44, tunable->second.fade_time, manager, &names, 0, 1, nullptr,

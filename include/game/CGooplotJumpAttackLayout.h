@@ -1,6 +1,6 @@
 #pragma once
 
-// CGooplotJumpAttack's layout, for the 2 sources that each wrote it out (the unit header game/CGooplotJumpAttack.h stays declarations only).
+// CGooplotJumpAttack's layout, for the sources that each wrote it out (the unit header game/CGooplotJumpAttack.h stays declarations only).
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CAttack.h"
 #include "types.h"

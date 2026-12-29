@@ -40,19 +40,11 @@ struct UnkAimRefPtr_l3437a4 {
     ~UnkAimRefPtr_l3437a4() { Release(ptr); }
 };
 
-// A listener registered with the owner of its counted link (+0x18).
-struct UnkAimLink_l3437a4 {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10();
-    s32 ref_count;  // 0x8
-    void* owner;    // 0x10
-};
-
+// A listener registered with the target of its weak handle (+0x18).
 struct UnkAimListener_l3437a4 {
     void** vtable;
     u8 pad_0x8[0x10];
-    UnkAimLink_l3437a4* link;  // 0x18
+    WeakHandle* link;  // 0x18
 };
 
 // An embedded sub-object (0x70 bytes) with its own vtable.
@@ -166,9 +158,9 @@ void fn_71003437a4(UnkAim_l3437a4* self) {
 
     UnkAimListener_l3437a4* b = &self->listener_b;
     b->vtable = g_unk_7101a22d48 + 2;
-    if (UnkAimLink_l3437a4* link = b->link) {
-        if (link->owner) {
-            fn_710117b3f0(static_cast<UnkWeakTarget*>(link->owner), b);
+    if (WeakHandle* link = b->link) {
+        if (link->target) {
+            fn_710117b3f0(link->target, b);
             link = b->link;
         }
         if (link)
@@ -177,9 +169,9 @@ void fn_71003437a4(UnkAim_l3437a4* self) {
     }
     UnkAimListener_l3437a4* a = &self->listener_a;
     a->vtable = g_unk_7101a23280 + 2;
-    if (UnkAimLink_l3437a4* link = a->link) {
-        if (link->owner) {
-            fn_710083b0bc(link->owner, reinterpret_cast<UnkListener_b40*>(a));
+    if (WeakHandle* link = a->link) {
+        if (link->target) {
+            fn_710083b0bc(link->target, reinterpret_cast<UnkListener_b40*>(a));
             link = a->link;
         }
         if (link)

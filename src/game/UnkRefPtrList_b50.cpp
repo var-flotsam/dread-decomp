@@ -2,29 +2,23 @@
 // class name). fn_71006eb700 appends one: grow by the step, reserve (fn_71006ebe54), clear the new
 // slot, then assign it (take a reference, drop the old one).
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "game/UnkRefObj.h"
 #include "game/UnkTU1102.h"
 #include "game/UnkXParasiteAI.h"
 #include "types.h"
 
 typedef u32 UnkRefCount_b50;
 
-struct UnkRefObj_b50 {
-    virtual void vf_0();
-    virtual void vf_1();
-    virtual void vf_2();
-    u32 ref_count;
-};
-
 struct UnkRefPtr_b50 {
-    UnkRefObj_b50* ptr;
+    UnkRefObj* ptr;
 
     UnkRefPtr_b50& operator=(const UnkRefPtr_b50& other) {
-        UnkRefObj_b50* p = other.ptr;
+        UnkRefObj* p = other.ptr;
         if (p) {
             ++*(UnkRefCount_b50*)&p->ref_count;
-            if (UnkRefObj_b50* old = ptr) {
+            if (UnkRefObj* old = ptr) {
                 if (--old->ref_count == 0)
-                    old->vf_2();
+                    old->vf_0x10();
             }
             ptr = p;
         }

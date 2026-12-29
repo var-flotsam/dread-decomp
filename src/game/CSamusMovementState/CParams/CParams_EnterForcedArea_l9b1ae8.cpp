@@ -6,10 +6,10 @@
 #include "base/reflection/CClass.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
-#include "game/CAbilityGhostAura.h"
 #include "game/CActorComponent.h"
 #include "game/CAnimationComponent.h"
 #include "game/CCharacterMovement.h"
+#include "game/UnkAnimationLink.h"
 #include "game/UnkBvhBox.h"
 #include "game/UnkStruct_71007142e8.h"
 #include "game/UnkTU1141.h"
@@ -54,35 +54,12 @@ struct UnkSamusStateOwner_l9b1ae8 {
     void* body;  // 0x2b0
 };
 
-// A listener on an animation: the callback with its context, and the weak handle of what it listens to.
-struct UnkSamusStateLink_l9b1ae8 {
-    u8 pad_0x0[0x8];
-    void* context;
-    void (*callback)();
-    UnkWeakRef ref;  // 0x18
-
-    // Stops listening to the animation the handle points at, and drops the handle.
-    void Detach() {
-        if (WeakHandle* h = ref.handle) {
-            if (UnkWeakTarget* target = h->target)
-                fn_710117b3f0(target, this);
-            ResetRef(&ref.handle);
-        }
-    }
-    // Listens to `animation` instead.
-    void Attach(UnkWeakTarget* animation) {
-        Detach();
-        fn_7100316018(animation, &ref);
-        fn_710117b3e8(ref.handle ? ref.handle->target : nullptr, this);
-    }
-};
-
 struct UnkSamusState_l9b1ae8 {
     u8 pad_0x0[0x30];
     UnkSamusStateOwner_l9b1ae8* owner;  // 0x30
     u8 pad_0x38[0x128];
     WeakHandle* area;  // 0x160
-    UnkSamusStateLink_l9b1ae8 link;  // 0x168
+    UnkAnimationLink link;  // 0x168
 };
 static_assert(__builtin_offsetof(UnkSamusState_l9b1ae8, link.ref) == 0x180, "UnkSamusState_l9b1ae8 layout");
 

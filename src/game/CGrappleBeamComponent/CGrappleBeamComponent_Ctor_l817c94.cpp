@@ -2,7 +2,7 @@
 // constructor (fn_7100ac7224) it builds the state machine and its four states, three empty string ids, the
 // lightning slots sized from the beam's maximum length, and loads the lightning model (fn_7100817ffc).
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
-#include "base/StateMachine.h"
+#include "base/UnkCallbackStateFields.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "game/CWeaponMovement.h"
@@ -22,31 +22,13 @@ struct UnkGrappleTunable_l817c94 {
     f32 max_length;  // 0x2c, fMaxLength
 };
 
-struct UnkGrappleMachine_l817c94;
-
-struct UnkGrappleState_l817c94 {
-    void** vtable;
-    UnkGrappleMachine_l817c94* machine;
-    u32 id;
-    u64 field_0x18;
-    u64 field_0x20;
-    u32 field_0x28;
-    u32 field_0x2c;
-    base::StateCallback field_0x30;
-    base::StateCallback field_0x40;
-    base::StateCallback field_0x50;
-    u64 field_0x60;
-    u64 field_0x68;
-};
-static_assert(sizeof(UnkGrappleState_l817c94) == 0x70, "layout");
-
 struct UnkGrappleMachine_l817c94 {
     void** vtable;
     void* owner;
-    UnkGrappleState_l817c94* current;
-    UnkGrappleState_l817c94* previous;
+    UnkCallbackStateFields* current;
+    UnkCallbackStateFields* previous;
     u32 count;
-    u32 states[0x20];  // UnkGrappleState_l817c94* entries, 4-byte aligned
+    u32 states[0x20];  // UnkCallbackStateFields* entries, 4-byte aligned
     u32 pending;
     bool busy;
     bool field_0xa9;
@@ -61,7 +43,7 @@ struct UnkGrappleBeam_l817c94 {
     u64 field_0x538;
     u32 field_0x540;
     void* shared;                           // 0x548
-    UnkGrappleState_l817c94 states[4];      // 0x550
+    UnkCallbackStateFields states[4];       // 0x550
     u32 field_0x710;
     bool field_0x714;
     bool field_0x715;
@@ -76,8 +58,8 @@ static_assert(__builtin_offsetof(UnkGrappleBeam_l817c94, field_0x710) == 0x710, 
 static_assert(__builtin_offsetof(UnkGrappleBeam_l817c94, ids) == 0x720, "layout");
 static_assert(__builtin_offsetof(UnkGrappleBeam_l817c94, lightning_count) == 0x748, "layout");
 
-static inline void InitState(UnkGrappleState_l817c94* state, u32 id) {
-    state->machine = nullptr;
+static inline void InitState(UnkCallbackStateFields* state, u32 id) {
+    state->owner = nullptr;
     state->id = id;
     state->field_0x18 = 0;
     state->field_0x20 = 0;

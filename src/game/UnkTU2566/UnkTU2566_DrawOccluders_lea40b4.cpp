@@ -5,6 +5,7 @@
 #include "base/global/CStrId.h"
 #include "base/math/CVector.h"
 #include "base/math/Vector3.h"
+#include "base/reflection/CTypedValue.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/CNavMeshItemComponent.h"
 #include "game/UnkGameBlackboard.h"
@@ -22,6 +23,7 @@
 
 using base::global::CStrId;
 using base::reflection::CType;
+using base::reflection::CTypedValue;
 
 struct UnkMapOwner_e45a14;
 struct UnkInnerEntry_e45a14;
@@ -34,14 +36,6 @@ UnkInnerEntry_e45a14* fn_7100e45a14(UnkMapOwner_e45a14* self, const u64* outer_k
 void* fn_71007fe6b8(void* object);
 void fn_710088c47c(UnkMushroomTimer_ov110* self);
 
-// A property value: inline when small, else on the heap.
-struct UnkAnyValue_ea40b4 {
-    void* data;
-    const CType* type;
-    u32 field_0x10;
-    u32 on_heap;
-};
-
 struct UnkTypeSize_ea40b4 {
     u8 pad_0x0[0x18];
     u64 size;
@@ -50,11 +44,11 @@ struct UnkTypeSize_ea40b4 {
 // The keyed property values of an entity.
 struct UnkProperties_ea40b4 {
     u8 pad_0x0[0x20];
-    UnkAnyValue_ea40b4* values;  // 0x20
+    CTypedValue* values;  // 0x20
     base::global::StringPoolEntry** keys;  // 0x28
     u32 count;  // 0x30
 
-    UnkAnyValue_ea40b4* Find(const CStrId& key) {
+    CTypedValue* Find(const CStrId& key) {
         for (u64 i = 0; i < count; ++i)
             if (keys[i] == key.data)
                 return &values[i];
@@ -128,14 +122,14 @@ void fn_7100ea40b4(UnkMinimapView_ea40b4* self, void* unused, UnkProperties_ea40
     if (!properties)
         return;
     const CGameBBPropID& prop_id = BuiltPropertyId(g_unk_717273e210);
-    UnkAnyValue_ea40b4* value = properties->Find(prop_id.id);
+    CTypedValue* value = properties->Find(prop_id.id);
     if (value == properties->values + properties->count)
         return;
     const CType* type = value->type;
     if (!type)
         return;
     void* data = value;
-    if (value->on_heap == 1 || reinterpret_cast<const UnkTypeSize_ea40b4*>(type)->size > 8)
+    if (value->by_reference == 1 || reinterpret_cast<const UnkTypeSize_ea40b4*>(type)->size > 8)
         data = value->data;
     bool is_map = fn_710009d50c(type, reinterpret_cast<const CType*>(&g_unk_717273e7f0));
     if (!data || !is_map)

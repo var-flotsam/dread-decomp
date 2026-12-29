@@ -4,55 +4,9 @@
 #include <new>
 
 #include "base/global/CRntVector.h"
-#include "base/global/CStrId.h"
+#include "game/UnkFXPathRecordArray_l04fae4.h"
 #include "game/UnkTU2200.h"
 #include "types.h"
-
-using base::global::StrIdBase;
-using base::global::StringPool;
-
-// A file-path id that can be copied (retaining it) or moved from; its destructor releases in two
-// steps, as CStrId::Reset does.
-struct UnkMovablePathId_l04fae4 : StrIdBase {
-    UnkMovablePathId_l04fae4(const UnkMovablePathId_l04fae4& other) : StrIdBase(other) {
-        if (&g_file_path_pool->empty != data)
-            ++data->ref_count;
-    }
-    UnkMovablePathId_l04fae4(UnkMovablePathId_l04fae4&& other) : StrIdBase(other) {
-        other.data = &g_file_path_pool->empty;
-    }
-    ~UnkMovablePathId_l04fae4() {
-        if (StringPool* pool = g_file_path_pool) {
-            if (data && data != &pool->empty) {
-                --data->ref_count;
-                if (data->ref_count == 0) {
-                    StringPool_Release(pool, data);
-                    pool = g_file_path_pool;
-                }
-            }
-            data = &pool->empty;
-        }
-    }
-};
-
-// A file-path entry: the id and a word.
-struct UnkFXPathRecord_l04fae4 {
-    UnkMovablePathId_l04fae4 id;
-    u64 field_0x8;
-
-    UnkFXPathRecord_l04fae4(const UnkFXPathRecord_l04fae4& other) : id(other.id), field_0x8(other.field_0x8) {}
-    UnkFXPathRecord_l04fae4(UnkFXPathRecord_l04fae4&& other)
-        : id(static_cast<UnkMovablePathId_l04fae4&&>(other.id)), field_0x8(other.field_0x8) {}
-};
-static_assert(sizeof(UnkFXPathRecord_l04fae4) == 0x10);
-
-struct UnkFXPathRecordArray_l04fae4 {
-    UnkFXPathRecord_l04fae4* data;
-    u32 count;
-    u32 capacity;
-    u32 step;
-    bool autoGrow;
-};
 
 // The array's reserve, out of line.
 static inline void Reserve_l04fae4(UnkFXPathRecordArray_l04fae4* self, u32 n) {

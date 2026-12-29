@@ -8,6 +8,7 @@
 #include "base/math/CVector.h"
 #include "base/math/UnkSegment2D.h"
 #include "engine/UnkCapsule2D.h"
+#include "game/UnkCapsuleContact.h"
 #include "game/UnkCircle2D.h"
 #include "game/malloc.h"
 #include "types.h"
@@ -22,57 +23,34 @@ struct UnkShape8Geometry;
 bool fn_71001271d0(const void* b, const UnkCircle2D* a, __attribute__((noescape)) UnkContactBuffer<2>* out, bool flag);
 bool fn_710010f774(const UnkCapsule2D* capsule, const CVector2D* point);
 
-// One contact point: the position, the normal of each shape and which of them are set.
-struct UnkContactPoint_l129910 {
-    CVector3D point;
-    CVector3D normal_a;
-    CVector3D normal_b;
-    f32 param;
-    u32 flags;
-
-    UnkContactPoint_l129910& operator=(const UnkContactPoint_l129910& o) {
-        point.x = o.point.x;
-        point.y = o.point.y;
-        point.z = o.point.z;
-        normal_a.x = o.normal_a.x;
-        normal_a.y = o.normal_a.y;
-        normal_a.z = o.normal_a.z;
-        normal_b.x = o.normal_b.x;
-        normal_b.y = o.normal_b.y;
-        normal_b.z = o.normal_b.z;
-        param = o.param;
-        flags = o.flags;
-        return *this;
-    }
-
-    void SetPoint(const CVector3D& p) {
-        point = p;
-        flags |= 8;
-    }
-};
+static inline void SetPoint(UnkCapsuleContact& contact, const CVector3D& p) {
+    contact.point = p;
+    contact.flags |= 8;
+}
 
 // Up to two contact points, built in place.
 struct UnkContactList_l129910 {
     u32 count;
-    u8 storage[2 * sizeof(UnkContactPoint_l129910)];
+    // One contact point: the position, the normal of each shape and which of them are set.
+    u8 storage[2 * sizeof(UnkCapsuleContact)];
 
-    UnkContactPoint_l129910* Begin() { return reinterpret_cast<UnkContactPoint_l129910*>(storage); }
+    UnkCapsuleContact* Begin() { return reinterpret_cast<UnkCapsuleContact*>(storage); }
 
     // The point at `index`; the points up to it are added, zeroed, when it lies past the count.
-    UnkContactPoint_l129910& At(u32 index) {
+    UnkCapsuleContact& At(u32 index) {
         u32 size = index + 1;
         if (count < size) {
             for (u32 i = count; i < size; ++i)
-                new (&storage[i * sizeof(UnkContactPoint_l129910)]) UnkContactPoint_l129910{};
+                new (&storage[i * sizeof(UnkCapsuleContact)]) UnkCapsuleContact{};
             count = size;
         }
         return Begin()[index];
     }
-    void Add(const UnkContactPoint_l129910& point) {
+    void Add(const UnkCapsuleContact& point) {
         u32 size = count + 1;
         if (count < size) {
             for (u32 i = count; i < size; ++i)
-                new (&storage[i * sizeof(UnkContactPoint_l129910)]) UnkContactPoint_l129910{};
+                new (&storage[i * sizeof(UnkCapsuleContact)]) UnkCapsuleContact{};
             count = size;
         }
         Begin()[size - 1] = point;
@@ -124,7 +102,7 @@ static inline bool CrossesCircle(const UnkSegment2D* segment, const UnkCircle2D&
     return fn_71001271d0(segment, &circle, reinterpret_cast<UnkContactBuffer<2>*>(out), false);
 }
 
-static inline bool CrossesSide(const UnkSegment2D* segment, const UnkSegment2D& side, UnkContactPoint_l129910* out) {
+static inline bool CrossesSide(const UnkSegment2D* segment, const UnkSegment2D& side, UnkCapsuleContact* out) {
     return fn_710012be70(segment, &side, reinterpret_cast<UnkContact_710012be70*>(out), false, 0.0f);
 }
 
@@ -133,7 +111,7 @@ bool fn_7100129910(const void* b, const UnkShape8Geometry* a, UnkContactBuffer<4
     const UnkSegment2D* segment = static_cast<const UnkSegment2D*>(b);
     const UnkCapsule2D* capsule = reinterpret_cast<const UnkCapsule2D*>(a);
     UnkContactList_l129910* contacts = reinterpret_cast<UnkContactList_l129910*>(out);
-    UnkContactPoint_l129910 left = {};
+    UnkCapsuleContact left = {};
     UnkContactList_l129910 lower;
     lower.count = 0;
     CrossesCircle(segment, LowerCircle(capsule), &lower);
@@ -165,15 +143,15 @@ bool fn_7100129910(const void* b, const UnkShape8Geometry* a, UnkContactBuffer<4
     if (contacts->count == 2)
         return true;
 
-    UnkContactPoint_l129910 right = {};
+    UnkCapsuleContact right = {};
     UnkSegment2D right_side = RightSide(capsule);
     if (CrossesSide(segment, right_side, &right)) {
         if (contacts->count == 0 ||
             (contacts->count == 1 && fabsf(contacts->Begin()->point.y - right.point.y) > 0.001f))
             contacts->Add(right);
     } else if (contacts->count == 0 && inside && fn_710010f774(capsule, &segment->start)) {
-        contacts->At(0).SetPoint(CVector3D{(segment->start.x + segment->end.x) * 0.5f,
-                                           (segment->start.y + segment->end.y) * 0.5f, 0.0f});
+        SetPoint(contacts->At(0), CVector3D{(segment->start.x + segment->end.x) * 0.5f,
+                                            (segment->start.y + segment->end.y) * 0.5f, 0.0f});
     }
     return contacts->count != 0;
 }

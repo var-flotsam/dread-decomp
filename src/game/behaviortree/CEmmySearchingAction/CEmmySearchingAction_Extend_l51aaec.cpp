@@ -1,6 +1,7 @@
 // behaviortree::CEmmySearchingAction's unit (tools/tu_map.py unit 805): extends the search path by one
 // step, to the child of its last record that lies most along the direction the path is heading.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "base/UnkLinkedList.h"
 #include "base/global/CRntVector.h"
 #include "base/math/CVector.h"
 #include "base/reflection/CClass.h"
@@ -42,49 +43,31 @@ struct UnkPathNode_l51aaec {
     UnkPathNode_l51aaec(UnkRecord_b257g* record, UnkPathStep_l51aaec* parent) : step(record, parent), next(nullptr) {}
 };
 
-// The path's steps, a singly linked list.
-struct UnkPathList_l51aaec {
-    u32 count;                    // 0x0
-    UnkPathNode_l51aaec* head;    // 0x8
-    UnkPathNode_l51aaec* tail;    // 0x10
-    base::IAllocator* allocator;  // 0x18
-    u32 flags;                    // 0x20
-
-    // The step at `index`, or null.
-    UnkPathStep_l51aaec* At(u32 index) {
-        if (index >= count)
-            return nullptr;
-        UnkPathNode_l51aaec** link = &head;
-        for (u32 i = 0; i < count; ++i) {
-            UnkPathNode_l51aaec* node = *link;
-            if (i == index)
-                return &node->step;
-            link = &node->next;
-        }
+// The step at `index`, or null.
+static inline UnkPathStep_l51aaec* At(base::UnkLinkedList<UnkPathNode_l51aaec>& list, u32 index) {
+    if (index >= list.count)
         return nullptr;
+    UnkPathNode_l51aaec** link = &list.head;
+    for (u32 i = 0; i < list.count; ++i) {
+        UnkPathNode_l51aaec* node = *link;
+        if (i == index)
+            return &node->step;
+        link = &node->next;
     }
+    return nullptr;
+}
 
-    void PushBack(UnkRecord_b257g* record, UnkPathStep_l51aaec* parent) {
-        void* memory = allocator->Allocate(sizeof(UnkPathNode_l51aaec), 8, flags);
-        if (!memory)
-            return;
-        UnkPathNode_l51aaec* node = new (memory) UnkPathNode_l51aaec(record, parent);
-        if (count == 0) {
-            head = node;
-            tail = node;
-            count = 1;
-        } else {
-            tail->next = node;
-            node->next = nullptr;
-            tail = node;
-            ++count;
-        }
-    }
-};
+static inline void PushStep(base::UnkLinkedList<UnkPathNode_l51aaec>& list, UnkRecord_b257g* record,
+                            UnkPathStep_l51aaec* parent) {
+    void* memory = list.allocator->Allocate(sizeof(UnkPathNode_l51aaec), 8, list.flags);
+    if (!memory)
+        return;
+    list.PushBack(new (memory) UnkPathNode_l51aaec(record, parent));
+}
 
 struct UnkPath_l51aaec {
     void* vtable;
-    UnkPathList_l51aaec list;  // 0x8
+    base::UnkLinkedList<UnkPathNode_l51aaec> list;  // 0x8: the path's steps
 };
 
 struct UnkEmmySearch_l51aaec {
@@ -110,11 +93,11 @@ void fn_710051aaec(UnkEmmySearch_l51aaec* self) {
         return;
 
     self->field_0x12af0 = true;
-    UnkPathStep_l51aaec* last = self->path.list.At(self->path.list.count - 1);
+    UnkPathStep_l51aaec* last = At(self->path.list, self->path.list.count - 1);
     UnkRecord_b257g* record = last->record;
     UnkRecord_b257g* previous = nullptr;
     if (self->path.list.count >= 2)
-        previous = self->path.list.At(self->path.list.count - 2)->record;
+        previous = At(self->path.list, self->path.list.count - 2)->record;
 
     base::global::CRntVector<void*> children(0xf);
     CollectRecordChildrenAcceptedByFilter(record, false, 0, &children);
@@ -152,6 +135,6 @@ void fn_710051aaec(UnkEmmySearch_l51aaec* self) {
         }
     }
     if (best)
-        self->path.list.PushBack(static_cast<UnkRecord_b257g*>(best), last);
+        PushStep(self->path.list, static_cast<UnkRecord_b257g*>(best), last);
     children.Free();
 }

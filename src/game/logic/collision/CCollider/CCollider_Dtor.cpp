@@ -7,13 +7,8 @@
 #include "game/UnkPtrListNode.h"
 #include "game/logic/collision/CBroadphaseObject.h"
 #include "game/logic/collision/CCollider.h"
+#include "game/logic/collision/UnkColliderShape_b46a3.h"
 #include "types.h"
-
-struct UnkColliderReleasable {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10();
-};
 
 struct UnkColliderDtor {
     void** vtable;
@@ -24,7 +19,7 @@ struct UnkColliderDtor {
     UnkPtrListNode* tail;       // 0x140
     base::IAllocator* allocator;  // 0x148
     u8 pad_0x150[0x8];
-    UnkColliderReleasable* field_0x158;
+    UnkColliderShape_b46a3* field_0x158;
     bool field_0x160;
     u32 field_0x164;
 

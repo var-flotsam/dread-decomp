@@ -5,6 +5,7 @@
 #include "base/math/CVector.h"
 #include "base/math/CVectorOps.h"
 #include "base/math/UnkSegment2D.h"
+#include "base/spatial/UnkPolygon2D.h"
 #include "game/UnkActor.h"
 #include "game/UnkBallHitRef_l5cf2e8.h"
 #include "game/UnkTU109.h"
@@ -13,22 +14,12 @@
 
 using base::math::CVector2D;
 
-struct UnkPolygonCollection2D;
-
-// The polygon a handle's bits 16 to 30 name: its vertex count and whether it is closed.
-struct UnkContactPolygon_l947f64 {
-    void* vertices;
-    u32 count;  // 0x8
-    u8 pad_0xc[0x20];
-    u8 closed;  // 0x2c
-
-    // An open polygon has one edge fewer than vertices.
-    u32 EdgeCount() const {
-        const bool open = closed == 0;
-        const u32 vertex_count = count;
-        return vertex_count - (open & (vertex_count != 0));
-    }
-};
+// An open polygon has one edge fewer than vertices.
+inline u32 EdgeCount_l947f64(const UnkPolygon2D& polygon) {
+    const bool open = polygon.closed == 0;
+    const u32 vertex_count = polygon.count;
+    return vertex_count - (open & (vertex_count != 0));
+}
 
 struct UnkContactShape_l947f64 {
     virtual void vf_0x0();
@@ -102,8 +93,9 @@ void fn_7100947f64(UnkContactMovement_l947f64* self, UnkContactHit_l947f64* hit)
 
     if (shape && kind == 0x10) {
         UnkPool_0x48* pool = reinterpret_cast<UnkPool_0x48*>(shape->polygons);
-        auto* polygon = reinterpret_cast<UnkContactPolygon_l947f64*>(ResolveHandleToPoolSlot(pool, hit->handle));
-        if ((hit->handle & 0xffff) < polygon->EdgeCount()) {
+        // The polygon the handle's bits 16 to 30 name.
+        auto* polygon = reinterpret_cast<UnkPolygon2D*>(ResolveHandleToPoolSlot(pool, hit->handle));
+        if ((hit->handle & 0xffff) < EdgeCount_l947f64(*polygon)) {
             UnkSegment2D edge = fn_710012436c(reinterpret_cast<UnkPolygonCollection2D*>(pool), hit->handle);
             UnkActor* owner = self->owner;
             CVector2D toStart = edge.start - CVector2D{owner->field_0x44, owner->field_0x54};

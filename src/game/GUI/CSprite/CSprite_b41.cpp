@@ -9,6 +9,7 @@
 #include "base/reflection/UnkReflTypedPtr.h"
 #include "base/reflection/UnkReflValue.h"
 #include "game/GUI/CSprite.h"
+#include "game/UnkStrIdText_b40a3.h"
 #include "reflected/GUI/CSprite.h"
 #include "types.h"
 
@@ -16,14 +17,6 @@ using base::global::CRntString;
 using base::global::CStrId;
 using base::reflection::UnkReflTypedPtr;
 using base::reflection::UnkReflValue;
-
-// A string id's data as the name read sees it: the text at +0x10 and a use count at +0x44.
-struct UnkStrIdText_b41a3 {
-    u8 pad_0x0[0x10];
-    CRntString str;
-    u8 pad_0x10[0x34 - sizeof(CRntString)];
-    s32 field_0x44;
-};
 
 extern const char* const g_unk_7101cb6868[4];
 
@@ -54,8 +47,8 @@ static inline UnkReflValue SetEnumByName_b41a3(char* obj, UnkReflValue* const* a
         id = static_cast<const CStrId*>(a->data);
     else
         id = reinterpret_cast<const CStrId*>(a);
-    ++reinterpret_cast<UnkStrIdText_b41a3*>(id->data)->field_0x44;
-    const CRntString* name = &reinterpret_cast<UnkStrIdText_b41a3*>(id->data)->str;
+    ++reinterpret_cast<UnkStrIdText_b40a3*>(id->data)->field_0x44;
+    const CRntString* name = &reinterpret_cast<UnkStrIdText_b40a3*>(id->data)->str;
     u32 value;
     if (CRntString_EqualsCString(name, g_unk_7101cb6868[0]))
         value = 0;

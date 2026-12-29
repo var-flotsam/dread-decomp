@@ -9,6 +9,7 @@
 #include "game/CAbilityGhostAura.h"
 #include "game/CAbilityShinespark.h"
 #include "game/CGameObject.h"
+#include "game/UnkAbilityMember.h"
 #include "game_s2/WeakHandle.h"
 #include "types.h"
 
@@ -48,20 +49,12 @@ struct UnkShinesparkHolder_l32804c {
 };
 using UnkShinesparkState_l32804c = UnkShinesparkHolder_l32804c<3, 0x70>;
 
-struct UnkShinesparkMember_l32804c {
-    void** vtable;
-    u64 field_0x8;
-    u64 field_0x10;
-    u64 field_0x18;
-    u32 field_0x20;
-
-    void Destroy() {
-        vtable = &g_unk_7101a22650[2];
-        field_0x20 = 0;
-        field_0x10 = 0;
-        field_0x18 = 0;
-    }
-};
+static inline void Destroy(UnkAbilityMember* member) {
+    member->vtable = &g_unk_7101a22650[2];
+    member->field_0x20 = 0;
+    member->field_0x10 = 0;
+    member->field_0x18 = 0;
+}
 
 struct UnkShinesparkMachine_l32804c {
     void** vtable;
@@ -115,7 +108,7 @@ struct UnkShinesparkBuffers_l32804c {
 struct UnkAbilityShinespark_l32804c {
     void** vtable;
     u64 field_0x8;
-    UnkShinesparkMember_l32804c member;  // 0x10
+    UnkAbilityMember member;  // 0x10
     u8 pad_0x38[0xe8 - 0x38];
     UnkShinesparkHolder_l32804c<4, 0x70> holders[6];  // 0xe8
     u8 pad_0x388[0x3b8 - 0x388];
@@ -152,6 +145,6 @@ void fn_710032804c(UnkAbilityShinespark_l32804c* self) {
     self->vtable = &g_unk_7101a223f8[2];
     for (int i = 5; i >= 0; --i)
         self->holders[i].Destroy(&g_unk_7101a225f8[2]);
-    self->member.Destroy();
+    Destroy(&self->member);
     fn_7101043934(reinterpret_cast<UnkCameraCtrl_ovb0049*>(self));
 }
