@@ -8,7 +8,7 @@
 struct UnkAimBlendSpace_b8fb48;
 struct UnkAimPose_b8fb48;
 
-struct UnkAimCandidate {
+struct UnkAimPointers {
     UnkAimBlendSpace_b8fb48* blend;
     UnkAimPose_b8fb48* pose;
     const u64* boneId;

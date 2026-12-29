@@ -6,7 +6,7 @@
 #include "base/animation/UnkSkeletonTransformerMember_b49a1.h"
 #include "base/math/CVector.h"
 #include "base/math/Matrix44.h"
-#include "game/UnkAimCandidate.h"
+#include "game/UnkAimPointers.h"
 #include "game/UnkTU19.h"
 #include "game/UnkTU23.h"
 
@@ -16,7 +16,7 @@ using base::math::CVector2D;
 using base::math::CVector3D;
 using base::math::Matrix44;
 
-bool fn_7100012450(UnkAimCandidate* self, f32 angle, f32* bestScore, f32* bestAngle, f32* secondScore,
+bool fn_7100012450(UnkAimPointers* self, f32 angle, f32* bestScore, f32* bestAngle, f32* secondScore,
                    f32* secondAngle, Matrix44* bestMatrix, bool mirror);
 
 // NON_MATCHING(minor): the same instructions in another order or with other registers; proved equivalent by tools/equiv_test.py.
@@ -77,7 +77,7 @@ void fn_71000121b0(UnkAimBlendSpace_b8fb48* blend, f32* angleInOut, const Matrix
         start = (s32)degrees;
     }
 
-    UnkAimCandidate aim;
+    UnkAimPointers aim;
     aim.blend = blend;
     aim.pose = reinterpret_cast<UnkAimPose_b8fb48*>(&pose);
     aim.boneId = boneId;

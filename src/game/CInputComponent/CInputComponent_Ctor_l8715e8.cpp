@@ -1,5 +1,5 @@
 // CInputComponent (tools/tu_map.py unit 1326): the constructor. Builds the component base, the input map,
-// the "TEMP_INPUT" listener, the "TEMP_PAD_OBS" table, the action list and the three link arrays, then
+// the "TEMP_INPUT" listener, the "TEMP_PAD_OBS" array, the action list and the three link arrays, then
 // resets the input state.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
@@ -11,7 +11,7 @@
 #include "game/CAbilityLayout.h"
 #include "game/CComponent.h"
 #include "game/CInputComponent.h"
-#include "game/UnkNamedTable_7101a7a710.h"
+#include "game/UnkNamedArray_7101a7a710.h"
 #include "game/UnkTU39.h"
 #include "types.h"
 
@@ -53,7 +53,7 @@ struct UnkInputComponent_l8715e8 {
     f32 field_0xa08;
     f32 field_0xa0c;
     UnkAbilityInputListener listener;   // 0xa10
-    UnkNamedTable_7101a7a710 table;     // 0xa58
+    UnkNamedArray_7101a7a710 table;     // 0xa58
     base::UnkVtableList<UnkInputActionNode_l8715e8> actions;  // 0xaa0
     u8 field_0xad0[0x34];
     UnkInputButtons_l8715e8 buttons;    // 0xb04
