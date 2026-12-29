@@ -9,11 +9,11 @@
 #include "base/math/UnkSegment2D.h"
 #include "base/math/Vector3.h"
 #include "game/ActionInsertRequest.h"
-#include "game/CAbilityGhostAura.h"
 #include "game/CAnimationComponent.h"
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkMatrix44_7100078c9c.h"
+#include "game/UnkMoveSpeedParams.h"
 #include "game/UnkTU1455.h"
 #include "game/UnkTU2510.h"
 #include "game/UnkTU437.h"
@@ -22,6 +22,7 @@
 #include "game/UnkXformNode.h"
 #include "reflected/CCharClassForceDefaultActionTrack.h"
 #include "reflected/CCharClassToRunTrack.h"
+#include "reflected/CInputComponent.h"
 #include "types.h"
 
 using base::math::CVector2D;
@@ -48,26 +49,8 @@ bool fn_71009e8218(UnkMove_b152* self, const UnkRequest_7101176ea8* request, boo
 extern void* g_unk_7101a22c88[];
 extern const CVector2D g_unk_710164b3c8 __attribute__((visibility("hidden")));
 
-// CSamusMovementState::CParams (vtable g_unk_7101a22cb8), then the vtable of the class built on it.
-struct UnkMoveParams_l9ad794 {
-    void* vtable;
-    ActionInsertRequest request;  // 0x8
-    u32 mode;                     // 0x38
-    Vector3 speed;                // 0x3c
-
-    explicit UnkMoveParams_l9ad794(void* derived_vtable)
-        : vtable(&g_unk_7101a22cb8[2]),
-          request(ActionInsertRequest::DefaultTime(), ActionInsertRequest::DefaultStart(),
-                  base::global::timeline::AllLayers().bits),
-          mode(3),
-          speed(0.0f, 0.0f, 0.0f) {
-        vtable = derived_vtable;
-    }
-};
-static_assert(sizeof(UnkMoveParams_l9ad794) == 0x48, "layout");
-
 // CSamusHangMovementState::CParams (vtable g_unk_7101a22c88).
-struct UnkHangParams_l9ad794 : UnkMoveParams_l9ad794 {
+struct UnkHangParams_l9ad794 : UnkMoveSpeedParams {
     Vector3 position;  // 0x48
     Vector3 field_0x54;
     Vector3 field_0x60;
@@ -78,7 +61,7 @@ struct UnkHangParams_l9ad794 : UnkMoveParams_l9ad794 {
     u32 field_0x9c;
 
     UnkHangParams_l9ad794()
-        : UnkMoveParams_l9ad794(&g_unk_7101a22c88[2]),
+        : UnkMoveSpeedParams(&g_unk_7101a22c88[2]),
           position(0.0f, 0.0f, 0.0f),
           field_0x54(0.0f, 0.0f, 0.0f),
           field_0x60(0.0f, 0.0f, 0.0f),
@@ -92,15 +75,9 @@ struct UnkHangParams_l9ad794 : UnkMoveParams_l9ad794 {
 static_assert(__builtin_offsetof(UnkHangParams_l9ad794, segment) == 0x84, "layout");
 static_assert(sizeof(UnkHangParams_l9ad794) == 0xa0, "layout");
 
-struct UnkMagnetStick_l9ad794 {
-    u8 pad_0x0[0x9ec];
-    f32 x;  // 0x9ec
-    f32 y;  // 0x9f0
-};
-
 struct UnkMagnetOwner_l9ad794 {
     u8 pad_0x0[0x1d8];
-    UnkMagnetStick_l9ad794* stick;  // 0x1d8
+    CInputComponent* stick;  // 0x1d8
     u8 pad_0x1e0[0x220 - 0x1e0];
     UnkAnimationComponent* animation;  // 0x220
 };
@@ -203,8 +180,8 @@ bool fn_71009ad794(UnkMagnetState_l9ad794* self, bool down, bool up, const UnkSe
         }
         *turned = leaves && NextSegment(self, request);
         if (!*turned) {
-            const UnkMagnetStick_l9ad794* stick = self->owner->stick;
-            if (atan2f(stick->y, fabsf(stick->x)) <
+            const CInputComponent* stick = self->owner->stick;
+            if (atan2f(stick->move.direction.y, fabsf(stick->move.direction.x)) <
                 reinterpret_cast<const UnkMagnetAimTunable_l9ad794&>(g_tunable_aim).min_angle) {
                 fn_71009a9434(reinterpret_cast<UnkMagnetFallState_ovb0082*>(self));
                 return false;

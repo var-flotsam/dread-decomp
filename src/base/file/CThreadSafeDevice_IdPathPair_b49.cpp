@@ -4,6 +4,7 @@
 // a file-path id built from the text. fn_710008d2ec takes the text of a file-path id (counting a
 // use in its pool entry, +0x44), fn_710008d4c0 a string whose text is its first word.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "base/UnkIdPathPair.h"
 #include "base/file/CThreadSafeDevice.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CStrId.h"
@@ -17,11 +18,6 @@ struct UnkStrPair_0x10;
 struct UnkEntry_0x30;
 
 namespace {
-
-struct UnkIdPathPair_b49a1 {
-    CStrId id;
-    CFilePathStrId path;
-};
 
 typedef u32 UnkAliasU32_b49a1;
 
@@ -41,7 +37,7 @@ inline void InitEmpty(CFilePathStrId* id) {
 }  // namespace
 
 void fn_710008d2ec(UnkStrPair_0x10* s, const CFilePathStrId* path) {
-    UnkIdPathPair_b49a1* pair = reinterpret_cast<UnkIdPathPair_b49a1*>(s);
+    UnkIdPathPair* pair = reinterpret_cast<UnkIdPathPair*>(s);
     InitEmpty(&pair->id);
     InitEmpty(&pair->path);
     ++*reinterpret_cast<UnkAliasU32_b49a1*>(&path->data->reads);
@@ -51,7 +47,7 @@ void fn_710008d2ec(UnkStrPair_0x10* s, const CFilePathStrId* path) {
 }
 
 void fn_710008d4c0(UnkStrPair_0x10* s, const UnkEntry_0x30* e) {
-    UnkIdPathPair_b49a1* pair = reinterpret_cast<UnkIdPathPair_b49a1*>(s);
+    UnkIdPathPair* pair = reinterpret_cast<UnkIdPathPair*>(s);
     InitEmpty(&pair->id);
     InitEmpty(&pair->path);
     const char* text = *reinterpret_cast<const char* const*>(e);

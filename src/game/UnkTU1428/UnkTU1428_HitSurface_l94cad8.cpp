@@ -13,6 +13,7 @@
 #include "game/CBreakableTileGroup.h"
 #include "game/CPlayerLifeComponent.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkHitSegment2D.h"
 #include "game/UnkPlayerLifeTunable.h"
 #include "game/UnkTU1370.h"
 #include "game/UnkTU2510.h"
@@ -240,22 +241,6 @@ struct UnkMorphMovement_l94cad8 {
 };
 static_assert(__builtin_offsetof(UnkMorphMovement_l94cad8, field_0x25f4) == 0x25f4, "layout");
 
-// The segment fn_7100d5c518 tests: its two ends and the vector between them.
-struct UnkHitSegment_l94cad8 {
-    CVector2D start;
-    CVector2D end;
-    CVector2D delta;
-
-    UnkHitSegment_l94cad8(const CVector2D& s, const CVector2D& e) {
-        start.x = s.x;
-        start.y = s.y;
-        end.x = e.x;
-        end.y = e.y;
-        delta.x = e.x - s.x;
-        delta.y = e.y - s.y;
-    }
-};
-
 u32 fn_71010da6c0(UnkMorphMovement_l94cad8* self, UnkHit_l94cad8* hit, void* hits, void* b, void* step, void* start,
                   UnkMoveState_l94cad8* state);
 void fn_710094d310(UnkMorphMovement_l94cad8* self, UnkHit_l94cad8* hit, void* hits, void* b, void* step, void* start,
@@ -294,7 +279,7 @@ static inline bool IsBlockedAhead(UnkMorphMovement_l94cad8* self, const UnkHit_l
     const f32 side = Sign(hit->field_0x2c.x);
     const CVector2D ahead = {side * 50.0f, side * 0.0f};
     const CVector2D end = {to.x + ahead.x, to.y + ahead.y};
-    const UnkHitSegment_l94cad8 segment(from, end);
+    const UnkHitSegment2D segment(from, end);
     return fn_7100d5c518(tree, self->field_0x3c8, reinterpret_cast<const UnkBox*>(&segment), nullptr, 2);
 }
 

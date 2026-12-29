@@ -3,8 +3,8 @@
 // arrays, releases the counted resources, then destroys the holder at +0x210 and the resource vector
 // and runs the base destructor.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
-#include "base/core/CAsset.h"
 #include "base/global/CRntVector.h"
+#include "game/UnkResourceRef_l1757f4.h"
 #include "game/UnkTU211.h"
 #include "game/UnkTU216.h"
 #include "game/UnkTU226.h"
@@ -21,18 +21,6 @@ struct UnkPart_l192b50 {
     ~UnkPart_l192b50() { fn_7100196e7c(this); }
 };
 
-// A counted reference to a resource, released when the last one goes.
-struct UnkResourceRef_l192b50 {
-    base::core::CAsset* ptr;
-
-    ~UnkResourceRef_l192b50() {
-        if (base::core::CAsset* p = ptr) {
-            if (--p->ref_count == 0)
-                fn_710001737c(p);
-        }
-    }
-};
-
 struct UnkObject_l192b50 {
     void* vtable;
     u8 base_0x8[0x18];
@@ -43,7 +31,7 @@ struct UnkObject_l192b50 {
     u32 field_0x30;
     UnkOwned_l192b50** objects;  // 0x38
     UnkDecalResource** decals;   // 0x40
-    base::global::CRntVector<UnkResourceRef_l192b50> resources;  // 0x48
+    base::global::CRntVector<UnkResourceRef_l1757f4> resources;  // 0x48
     UnkPart_l192b50** parts;     // 0x70
     UnkOwned_l192b50** others;   // 0x78
     u8 pad_0x80[0x190];

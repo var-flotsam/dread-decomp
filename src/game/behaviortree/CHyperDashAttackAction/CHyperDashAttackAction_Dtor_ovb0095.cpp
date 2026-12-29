@@ -6,31 +6,11 @@
 #include "base/global/CRntString.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
-#include "game/CAbilityGhostAura.h"
+#include "game/UnkHandleListener.h"
 #include "game/UnkTU2702.h"
 #include "game/behaviortree/CBaseAction.h"
 #include "game/behaviortree/CHyperDashAttackAction.h"
-#include "game_s2/WeakHandle.h"
 #include "types.h"
-
-// A listener holding a weak handle to what it listens to; it unregisters on destruction.
-struct UnkHyperDashListener_ovb0095 {
-    void** vtable;
-    u8 pad_0x8[0x10];
-    WeakHandle* link;  // 0x18
-
-    ~UnkHyperDashListener_ovb0095() {
-        vtable = &g_unk_7101a22d48[2];
-        if (WeakHandle* l = link) {
-            if (UnkWeakTarget* target = l->target) {
-                fn_710117b3f0(target, this);
-                l = link;
-            }
-            if (l && --l->ref_count == 0)
-                l->vf_0x10();
-        }
-    }
-};
 
 struct UnkHyperDashAction_ovb0095 {
     void** vtable;
@@ -38,7 +18,7 @@ struct UnkHyperDashAction_ovb0095 {
     base::global::CRntString sAttack;
     base::UnkStrIdMember field_0x60;
     u8 pad_0x68[0x20];
-    UnkHyperDashListener_ovb0095 listener;  // 0x88
+    UnkHandleListener listener;  // 0x88
 };
 static_assert(__builtin_offsetof(UnkHyperDashAction_ovb0095, listener) == 0x88, "layout");
 
@@ -46,7 +26,7 @@ static_assert(__builtin_offsetof(UnkHyperDashAction_ovb0095, listener) == 0x88, 
 // the string at +0x30, then the base's destructor fn_7100393ea0.
 void fn_710044b4cc(UnkHyperDashAction_ovb0095* self) {
     self->vtable = &g_unk_7101a36838[2];
-    self->listener.~UnkHyperDashListener_ovb0095();
+    self->listener.~UnkHandleListener();
     self->field_0x60.~UnkStrIdMemberOf();
     CRntString_Destroy(&self->sAttack);
     fn_7100393ea0(self);

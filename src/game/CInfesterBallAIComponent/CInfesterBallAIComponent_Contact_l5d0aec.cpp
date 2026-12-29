@@ -4,10 +4,12 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/CVector.h"
 #include "base/math/Matrix44.h"
+#include "base/math/UnkProjected2D.h"
 #include "base/math/UnkSegment2D.h"
 #include "game/CInfesterBallAIComponent.h"
 #include "game/UnkTU109.h"
 #include "game/UnkTU2702.h"
+#include "game/logic/collision/UnkPolygonShape_ee29a0.h"
 #include "types.h"
 
 using base::math::CVector2D;
@@ -27,22 +29,15 @@ void fn_71005d1048(UnkInfesterBallAI_l5d1048* self, UnkInfesterContact_l5d1048* 
 void fn_71005d11fc(UnkInfesterBallAI_71005d11fc* self, UnkInfesterBallArg_71005d11fc* arg);
 void fn_71005d16b8(UnkInfesterBallAI_l5d0aec* self);
 
-struct UnkInfesterShape_l5d0aec {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10();
-    virtual s32 vf_0x18();
-};
-
 // The shape of kind 0x10.
-struct UnkInfesterPolygonShape_l5d0aec : UnkInfesterShape_l5d0aec {
+struct UnkInfesterPolygonShape_l5d0aec : UnkShape_ee29a0 {
     u8 pad_0x8[0xa0];
     u8 polygons[1];  // 0xa8: an UnkPolygonCollection2D
 };
 
 struct UnkInfesterCollider_l5d0aec {
     u8 pad_0x0[0x158];
-    UnkInfesterShape_l5d0aec* shape;  // 0x158
+    UnkShape_ee29a0* shape;           // 0x158
 };
 
 struct UnkInfesterCollision_l5d0aec {
@@ -114,15 +109,10 @@ struct UnkInfesterBallAI_l5d0aec {
 };
 static_assert(__builtin_offsetof(UnkInfesterBallAI_l5d0aec, state) == 0x146c8, "layout");
 
-// A point projected onto the plane.
-struct UnkInfesterPoint2D_l5d0aec : CVector2D {
-    explicit UnkInfesterPoint2D_l5d0aec(const CVector3D& v) { fn_710007b430(this, &v); }
-};
-
 // The contact's shape when it is of `kind`, otherwise null.
-static inline UnkInfesterShape_l5d0aec* ShapeOfKind(const UnkInfesterContact_l5d0aec* contact, s32 kind) {
-    UnkInfesterShape_l5d0aec* shape = contact->collision->collider->shape;
-    return shape->vf_0x18() == kind ? shape : nullptr;
+static inline UnkShape_ee29a0* ShapeOfKind(const UnkInfesterContact_l5d0aec* contact, s32 kind) {
+    UnkShape_ee29a0* shape = contact->collision->collider->shape;
+    return shape->Kind() == kind ? shape : nullptr;
 }
 
 static inline bool IsEqual(f32 a, f32 b, f32 tolerance) {
@@ -189,9 +179,9 @@ static inline s32 HitEdge(UnkInfesterBallAI_l5d0aec* self, UnkInfesterContact_l5
     UnkSegment2D edge =
         fn_710012436c(reinterpret_cast<const UnkPolygonCollection2D*>(shape->polygons), contact->field_0x10);
     if ((fn_7100125e78(&edge).y > 0.0f || IsEqual(fn_7100125e78(&edge).y, 0.0f, 0.01f)) &&
-        (!IsAt(state.field_0x58, UnkInfesterPoint2D_l5d0aec(contact->field_0x14)) || state.field_0x58.set)) {
+        (!IsAt(state.field_0x58, UnkProjected2D(contact->field_0x14)) || state.field_0x58.set)) {
         state.field_0x58.set = false;
-        SetPoint(state.field_0x58.point, UnkInfesterPoint2D_l5d0aec(contact->field_0x14));
+        SetPoint(state.field_0x58.point, UnkProjected2D(contact->field_0x14));
 
         f32 up;
         {
@@ -201,36 +191,36 @@ static inline s32 HitEdge(UnkInfesterBallAI_l5d0aec* self, UnkInfesterContact_l5
         }
         f32 facing = Dot(fn_7100125e78(&edge), state.field_0xb0);
         f32 side = Dot(fn_7100125e78(&edge), state.field_0xb0);
-        if (state.field_0x4c.set && !IsAt(state.field_0x4c, UnkInfesterPoint2D_l5d0aec(contact->field_0x14))) {
+        if (state.field_0x4c.set && !IsAt(state.field_0x4c, UnkProjected2D(contact->field_0x14))) {
             if (IsMostlyUp(up))
                 return ReactA(state, contact);
             if (IsEqual(facing, -1.0f, 0.01f)) {
-                if (state.field_0x64.set && IsAt(state.field_0x64, UnkInfesterPoint2D_l5d0aec(contact->field_0x14)))
+                if (state.field_0x64.set && IsAt(state.field_0x64, UnkProjected2D(contact->field_0x14)))
                     return 0;
                 state.field_0x64.set = true;
-                SetPoint(state.field_0x64.point, UnkInfesterPoint2D_l5d0aec(contact->field_0x14));
+                SetPoint(state.field_0x64.point, UnkProjected2D(contact->field_0x14));
                 return ReactB(self, contact);
             }
-            if (state.field_0x70.set && IsAt(state.field_0x70, UnkInfesterPoint2D_l5d0aec(contact->field_0x14)))
+            if (state.field_0x70.set && IsAt(state.field_0x70, UnkProjected2D(contact->field_0x14)))
                 return 0;
             state.field_0x70.set = true;
-            SetPoint(state.field_0x70.point, UnkInfesterPoint2D_l5d0aec(contact->field_0x14));
+            SetPoint(state.field_0x70.point, UnkProjected2D(contact->field_0x14));
             return ReactC(self, contact, side);
         }
         if (state.field_0x44 || !state.field_0x4c.set) {
             if (IsMostlyUp(up))
                 return ReactA(state, contact);
             if (IsEqual(facing, -1.0f, 0.01f)) {
-                if (state.field_0x64.set && IsAt(state.field_0x64, UnkInfesterPoint2D_l5d0aec(contact->field_0x14)))
+                if (state.field_0x64.set && IsAt(state.field_0x64, UnkProjected2D(contact->field_0x14)))
                     return 0;
                 state.field_0x64.set = true;
-                SetPoint(state.field_0x64.point, UnkInfesterPoint2D_l5d0aec(contact->field_0x14));
+                SetPoint(state.field_0x64.point, UnkProjected2D(contact->field_0x14));
                 return ReactB(self, contact);
             }
-            if (state.field_0x70.set && IsAt(state.field_0x70, UnkInfesterPoint2D_l5d0aec(contact->field_0x14)))
+            if (state.field_0x70.set && IsAt(state.field_0x70, UnkProjected2D(contact->field_0x14)))
                 return 0;
             state.field_0x70.set = true;
-            SetPoint(state.field_0x70.point, UnkInfesterPoint2D_l5d0aec(contact->field_0x14));
+            SetPoint(state.field_0x70.point, UnkProjected2D(contact->field_0x14));
             return ReactC(self, contact, side);
         }
     }
@@ -241,7 +231,7 @@ static inline s32 HitEdge(UnkInfesterBallAI_l5d0aec* self, UnkInfesterContact_l5
 void fn_71005d0aec(UnkInfesterBallAI_l5d0aec* self, UnkInfesterContact_l5d0aec* contact) {
     UnkInfesterState_l5d0aec& state = self->state;
     bool reacted = false;
-    if (UnkInfesterShape_l5d0aec* shape = ShapeOfKind(contact, 0x10)) {
+    if (UnkShape_ee29a0* shape = ShapeOfKind(contact, 0x10)) {
         reacted = HitEdge(self, contact, static_cast<UnkInfesterPolygonShape_l5d0aec*>(shape)) != 0;
     } else if (ShapeOfKind(contact, 4)) {
         bool flag = true;

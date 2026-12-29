@@ -13,6 +13,7 @@
 #include "game/GUI/CDisplayObjectContainer.h"
 #include "game/GUI/CLabel.h"
 #include "game/GUI/CList.h"
+#include "game/UnkFadeColor.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkGuiDisplayObject.h"
 #include "game/UnkTU0.h"
@@ -20,6 +21,7 @@
 #include "game/UnkTU2768.h"
 #include "game/UnkTU57.h"
 #include "game/sound/SGUISoundEventsSelector.h"
+#include "reflected/GUI/CList.h"
 #include "types.h"
 #include "game/UnkTU2553.h"
 
@@ -61,21 +63,10 @@ struct UnkDifficultyButton_lb4e5b0 {
     CRntString description;  // 0x2b0
 };
 
-struct UnkDifficultyList_lb4e5b0 {
-    u8 pad_0x0[0x262];
-    bool field_0x262;
-    bool field_0x263;
-};
-
 // The game manager's current difficulty name.
 struct UnkGameManagerDifficulty_lb4e5b0 {
     u8 pad_0x0[0x7f0];
     CRntString difficulty;  // 0x7f0
-};
-
-struct UnkLockedColor_lb4e5b0 {
-    f32 r, g, b, a;
-    UnkLockedColor_lb4e5b0(f32 r_, f32 g_, f32 b_, f32 a_) : r(r_), g(g_), b(b_), a(a_) {}
 };
 
 static inline UnkUserDataOwner* GetOwner() {
@@ -150,7 +141,7 @@ void fn_7100b4e5b0(UnkDifficultySelector_lb4e5b0* self, UnkDifficultyOwner_lb4e5
                                                                   : "#GUI_GAMEMODE_HARD_LOCKED_DESC");
         CRntString_AssignCString(&AsButton(expert)->description, expert_unlocked ? "#GUI_DIFSELECTOR_LABEL_DESCRIPTOR_EXPERT"
                                                                       : "#GUI_GAMEMODE_DREAD_LOCKED_DESC");
-        UnkLockedColor_lb4e5b0 grey(0x1.468bd4p-2f, 0x1.acbbc8p-2f, 0x1.c71c74p-2f, 1.0f);
+        UnkFadeColor grey(0x1.468bd4p-2f, 0x1.acbbc8p-2f, 0x1.c71c74p-2f, 1.0f);
         if (!hard_unlocked) {
             unk_gui::fn_71011cfc24(hard, reinterpret_cast<const unk_gui::UnkColor&>(grey), true);
             AsButton(hard)->locked = true;
@@ -161,7 +152,7 @@ void fn_7100b4e5b0(UnkDifficultySelector_lb4e5b0* self, UnkDifficultyOwner_lb4e5
         }
     }
     SelectEntry(list, g_unk_71727645b0);
-    UnkDifficultyList_lb4e5b0* list_flags = reinterpret_cast<UnkDifficultyList_lb4e5b0*>(list);
+    GUI::CList* list_flags = reinterpret_cast<GUI::CList*>(list);
     list_flags->field_0x262 = true;
     list_flags->field_0x263 = true;
     fn_7100fc9d78(g_unk_717275c380, &g_unk_71729f0178, self->root);

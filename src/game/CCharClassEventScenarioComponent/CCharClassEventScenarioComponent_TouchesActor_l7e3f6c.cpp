@@ -6,6 +6,7 @@
 #include "base/global/CStrId.h"
 #include "base/math/Matrix44.h"
 #include "game/UnkActor.h"
+#include "game/UnkActorNode.h"
 #include "game/UnkCollisionRecord.h"
 #include "game/UnkGameManagerIdTable.h"
 #include "game/UnkManager_71726af468.h"
@@ -24,15 +25,10 @@ static inline bool Overlaps(const UnkScenarioBox_l7e3db8& a, const UnkScenarioBo
     return b.max_x >= a.min_x && ((b.min_y <= a.max_y) & (b.max_y >= a.min_y) & (b.min_x <= a.max_x));
 }
 
-struct UnkActorNode_l7e3f6c {
-    UnkActor* actor;
-    UnkActorNode_l7e3f6c* next;
-};
-
 // The manager's list of actors at +0x20.
 struct UnkManagerView_l7e3f6c {
     u8 pad_0x0[0x20];
-    UnkActorNode_l7e3f6c* actors;  // 0x20
+    UnkActorNode* actors;  // 0x20
 };
 
 struct UnkScenarioComponent_l7e3f6c {
@@ -85,7 +81,7 @@ bool fn_71007e3f6c(UnkScenarioComponent_l7e3f6c* self) {
     if (!self->check_actors)
         return false;
     UnkManagerView_l7e3f6c* manager = reinterpret_cast<UnkManagerView_l7e3f6c*>(GetManager());
-    for (UnkActorNode_l7e3f6c* node = manager->actors; node; node = node->next) {
+    for (UnkActorNode* node = manager->actors; node; node = node->next) {
         UnkActor* actor = node->actor;
         if (!HasCollision(*actor))
             continue;

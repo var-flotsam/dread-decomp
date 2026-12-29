@@ -5,19 +5,10 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkEmmyStateAI_b0193.h"
 #include "game/UnkResult_0x18_gdo.h"
+#include "game/UnkValueSource_gdo.h"
 #include "types.h"
 
-struct UnkValueSet_b55 {
-    u8 unk_0x0[0x18];
-    u64 count;
-};
-
-struct UnkValueSource_b55 {
-    void* holder;
-    UnkValueSet_b55* set;
-    u8 unk_0x10[4];
-    s32 kind;
-};
+struct UnkValueSource_b55;
 
 struct UnkProvider_b55 {
     void** vtable;
@@ -36,7 +27,7 @@ static inline UnkResult_0x18_gdo SetByte_b55(UnkOwner_b55* owner,
     char* self = owner->self;
     auto* ai = reinterpret_cast<UnkEmmyStateAI_b0193*>(self);
     u8* own = reinterpret_cast<u8*>(self + SelfOffset);
-    UnkValueSource_b55* src = *source;
+    auto* src = reinterpret_cast<UnkValueSource_gdo*>(*source);
     const u8* v = reinterpret_cast<const u8*>(src);
     if (src->kind == 1 || src->set->count >= 9)
         v = static_cast<const u8*>(src->holder);

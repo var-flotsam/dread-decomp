@@ -13,6 +13,7 @@
 #include "game/CActorComponent.h"
 #include "game/CBossAIComponent.h"
 #include "game/CDrop.h"
+#include "game/UnkEntityPositionWords.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkModel.h"
 #include "game/UnkMusicMode.h"
@@ -172,20 +173,12 @@ s32 SetMinimapRegionVisible(lua_State* L) {
 struct UnkVec3Raw_b0159 {
     u32 x, y, z;
 };
-struct UnkPoseSource_b0159 {
-    u8 pad_0x0[0x44];
-    u32 x;
-    u8 pad_0x48[0xc];
-    u32 y;
-    u8 pad_0x58[0xc];
-    u32 z;
-};
 
 namespace lua_bind {
 s32 GetActorPosition(lua_State* L) {
     const char* name;
     if (fn_71010c0270(L, "s", &name)) {
-        if (UnkPoseSource_b0159* source = static_cast<UnkPoseSource_b0159*>(FindByName(g_unk_7101d47310, name))) {
+        if (UnkEntityPositionWords* source = static_cast<UnkEntityPositionWords*>(FindByName(g_unk_7101d47310, name))) {
             u32 x = source->x;
             u32 y = source->y;
             u32 z = source->z;

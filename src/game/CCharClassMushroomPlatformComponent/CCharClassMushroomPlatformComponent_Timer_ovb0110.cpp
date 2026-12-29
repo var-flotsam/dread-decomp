@@ -8,6 +8,8 @@
 #include "game/CCharClassMushroomPlatformComponent.h"
 #include "game/CCharacterMovement.h"
 #include "game/CLifeComponent.h"
+#include "game/UnkAnimationListenerView.h"
+#include "game/UnkCollider.h"
 #include "game/UnkCollisionRecord.h"
 #include "game/UnkContactPoint_ov110.h"
 #include "game/UnkGameManager.h"
@@ -35,17 +37,6 @@ struct UnkTimer_7100080c40;
 struct UnkActorTarget;
 
 extern base::global::CStrId g_unk_717272c198 __attribute__((visibility("hidden")));
-
-struct UnkMushroomShape_ov110 {
-    virtual void vf_0x0();
-    u8 pad_0x8[0x40 - 0x8];
-    u8 geometry[0x20];  // 0x40
-    bool dirty;         // 0x60
-    void Update() {
-        typedef void (*Fn)(UnkMushroomShape_ov110*);
-        (*reinterpret_cast<Fn**>(this))[0x98 / 8](this);
-    }
-};
 
 struct UnkMushroomPlayer_ov110 {
     u8 pad_0x0[0x200];
@@ -84,7 +75,7 @@ bool fn_710088b7dc(UnkTimerSm_b60* platform) {
     UnkMushroomPlayer_ov110* player = reinterpret_cast<UnkMushroomPlayer_ov110*>(fn_7100dec788(g_unk_7101d47310));
     if (!player || !player->movement)
         return false;
-    UnkMushroomShape_ov110* shape = reinterpret_cast<UnkMushroomShape_ov110*>(fn_7100976588(player->movement));
+    UnkCollider* shape = reinterpret_cast<UnkCollider*>(fn_7100976588(player->movement));
     if (!shape)
         return false;
     UnkContactBuffer<4> contacts;
@@ -103,8 +94,8 @@ bool fn_710088b7dc(UnkTimerSm_b60* platform) {
         return false;
     const UnkBox2D* box = reinterpret_cast<const UnkBox2D*>(self->box);
     if (shape->dirty)
-        shape->Update();
-    if (fn_710012b330(box, shape->geometry, &contacts, true))
+        shape->UpdateBounds();
+    if (fn_710012b330(box, &shape->minX, &contacts, true))
         return true;
     return fn_7100d5bfbc(static_cast<UnkTree*>(tracker), 0x2000, reinterpret_cast<UnkBvhCollider*>(object), nullptr,
                          0);
@@ -173,13 +164,7 @@ static inline void DestroyHolder_ov110(UnkMushroomHolder_ov110* self) {
     fn_71000a1c60(&self->value);
 }
 
-struct UnkMushroomListener_ov110 {
-    void** vtable;
-    u8 pad_0x8[0x10];
-    WeakHandle* link;  // 0x18
-};
-
-static inline void DestroyListener_ov110(UnkMushroomListener_ov110* self) {
+static inline void DestroyListener_ov110(UnkAnimationListenerView* self) {
     self->vtable = &g_unk_7101a22d48[2];
     WeakHandle* link = self->link;
     if (!link)
@@ -214,7 +199,7 @@ struct UnkMushroomPlatformDtor_ov110 {
     u8 pad_0x468[0x8];
     UnkMushroomHolder_ov110 holder_0x470;
     u8 pad_0x4e0[0x8];
-    UnkMushroomListener_ov110 listener;  // 0x4e8
+    UnkAnimationListenerView listener;   // 0x4e8
     UnkMushroomLinkTarget_ov110* link;   // 0x508
     void* callback_owner;                // 0x510
     void* callback;                      // 0x518

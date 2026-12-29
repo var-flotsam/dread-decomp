@@ -22,11 +22,6 @@ struct UnkTriggerCondition_a5e4f8 {
     bool done;  // 0x58
 };
 
-struct UnkTriggerValue_a5e4f8 {
-    CStrId id;
-    u64 field_0x8;
-};
-
 struct UnkTriggerRestore_a5e4f8 {
     u8 pad_0x0[0x30];
     UnkEntityState* entity;  // 0x30
@@ -37,7 +32,7 @@ struct UnkTriggerRestore_a5e4f8 {
     bool enabled;  // 0x278
     u8 pad_0x279[0xf];
     CStrId name;                       // 0x288
-    UnkTriggerValue_a5e4f8* values;    // 0x290
+    CGameBBPropID* values;             // 0x290
     u64* keys;                         // 0x298
     u32 count;                         // 0x2a0
     u8 pad_0x2a4[0x14];
@@ -76,7 +71,7 @@ void CTriggerComponent_RestorePersistentState(UnkTriggerRestore_a5e4f8* self) {
                 break;
         }
     }
-    UnkTriggerValue_a5e4f8* values = self->values;
+    CGameBBPropID* values = self->values;
     if (GetSectionBool(blackboard, section_id, &values[index].id, &value))
         fn_7100232864(self->entity, value);
 

@@ -8,7 +8,7 @@
 #include "base/reflection/UnkReflCast.h"
 #include "base/reflection/UnkReflValue.h"
 #include "game/CSensorDoorComponent.h"
-#include "game/UnkComponent.h"
+#include "game/UnkDestroyedComponentBase.h"
 #include "types.h"
 
 
@@ -44,12 +44,8 @@ struct UnkSensorMember {
     }
 };
 
-struct UnkSensorDoorBase : UnkBaseComponent {
-    ~UnkSensorDoorBase() { fn_71010c4194(this); }
-};
 
-
-struct UnkSensorDoorComponent : UnkSensorDoorBase {
+struct UnkSensorDoorComponent : UnkDestroyedComponentBase {
     u8 pad_0x40[0x18];
     UnkSensorMember field_0x58;
     u8 pad_0x80[0x108 - 0x80];

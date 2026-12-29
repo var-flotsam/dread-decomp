@@ -9,6 +9,7 @@
 #include "game/CAbilityGhostAura.h"
 #include "game/CAnimationComponent.h"
 #include "game/CObsydomithonAIComponent.h"
+#include "game/UnkActor.h"
 #include "game/UnkAttack.h"
 #include "game/UnkCoreXLink_A2_b73.h"
 #include "game_s2/WeakHandle.h"
@@ -20,19 +21,12 @@ struct UnkAttackBase;
 void fn_710062ae0c();
 struct UnkObsydomithonAI_b0129b;
 
-struct UnkObsydomithonOwner_A3_b73 {
-    u8 pad_0x0[0x220];
-    UnkWeakTarget* field_0x220;
-    u8 pad_0x228[0x18];
-    ReflectedObject* field_0x240;
-};
-
 struct UnkObsydomithonAttack_A3_b73 {
     u8 pad_0x0[0x8];
-    UnkObsydomithonOwner_A3_b73* owner;
+    UnkActor* owner;
     u8 pad_0x10[0x20];
     UnkCoreXLink_A2_b73 link;  // 0x30
-    UnkWeakRef handle;                 // 0x48
+    UnkWeakRef handle;         // 0x48
     u32 field_0x50;
     u32 field_0x54;
     f32 field_0x58;
@@ -45,11 +39,11 @@ void fn_7100629b14(UnkObsydomithonAttack_A3_b73* self) {
     fn_71003608ac(reinterpret_cast<UnkAttackBase*>(self));
     ReflectedObject* ai = nullptr;
     if (self->owner) {
-        ai = self->owner->field_0x240;
+        ai = static_cast<ReflectedObject*>(self->owner->field_0x240);
         if (ai && !fn_710009d50c(ai->refl_GetDynamicClass(), fn_710062c51c()))
             ai = nullptr;
     }
-    UnkWeakTarget* track = self->owner ? self->owner->field_0x220 : nullptr;
+    UnkWeakTarget* track = self->owner ? static_cast<UnkWeakTarget*>(self->owner->field_0x220) : nullptr;
     self->field_0x50 = 0;
     self->field_0x54 = 1;
     if (track) {

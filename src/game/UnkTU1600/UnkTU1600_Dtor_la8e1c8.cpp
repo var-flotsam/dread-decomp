@@ -4,12 +4,11 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkCloneHelpers.h"
 #include "base/UnkDestructors.h"
-#include "game/CAbilityGhostAura.h"
 #include "game/CCentralUnitAIComponent.h"
 #include "game/CUsableComponent.h"
 #include "game/UnkTU1600.h"
 #include "game/UnkTU341.h"
-#include "game_s2/WeakHandle.h"
+#include "game/UnkWeakListener.h"
 #include "types.h"
 
 struct UnkUsableCallbacks_la8e1c8;
@@ -20,33 +19,12 @@ struct base::UnkCallbackTraits<UnkUsableCallbacks_la8e1c8> {
 };
 using UnkUsableCallbackList_la8e1c8 = base::UnkCallbackListShort<UnkUsableCallbacks_la8e1c8>;
 
-// A listener that unregisters from its link's target (fn_710117b3f0) on destruction.
-struct UnkUsableListener_la8e1c8 {
-    void** vtable;
-    u8 pad_0x8[0x10];
-    WeakHandle* link;
-
-    ~UnkUsableListener_la8e1c8() {
-        vtable = &g_unk_7101a22d48[2];
-        if (WeakHandle* l = link) {
-            bool held = true;
-            if (UnkWeakTarget* target = l->target) {
-                fn_710117b3f0(target, this);
-                l = link;
-                held = l != nullptr;
-            }
-            if (held && --l->ref_count == 0)
-                l->vf_0x10();
-        }
-    }
-};
-
 struct UnkUsable_la8e1c8 {
     void** vtable;
     u8 pad_0x8[0x540 - 0x8];
     base::UnkStrIdMember ids[3];  // 0x540
     base::UnkStrIdMember pair[2];  // 0x558
-    UnkUsableListener_la8e1c8 listener;  // 0x568
+    UnkWeakListener listener;  // 0x568
     u8 pad_0x588[0x8];
     UnkUsableCallbackList_la8e1c8 callbacks;  // 0x590
 };
@@ -55,7 +33,7 @@ static_assert(__builtin_offsetof(UnkUsable_la8e1c8, callbacks) == 0x590, "layout
 void fn_7100a8e1c8(UnkUsable_la8e1c8* self) {
     self->vtable = &g_unk_7101a92b00[2];
     self->callbacks.~UnkUsableCallbackList_la8e1c8();
-    self->listener.~UnkUsableListener_la8e1c8();
+    self->listener.~UnkWeakListener();
     using base::UnkStrIdMember;
     for (int i = 2; i-- > 0;)
         self->pair[i].~UnkStrIdMember();

@@ -7,6 +7,7 @@
 #include "base/math/Matrix44.h"
 #include "game/CCharacterMovement.h"
 #include "game/CModelUpdaterComponent.h"
+#include "game/MovementStep.h"
 #include "game/UnkActor.h"
 #include "types.h"
 #include "game/UnkShape.h"
@@ -32,16 +33,12 @@ struct UnkSelf_710043c084 {
     f32 field_0x58;
 };
 
-struct UnkOutput {
-    u8 pad_0x0[0x60];
-    f32 field_0x60;
-    u8 pad_0x64[8];
-    f32 field_0x6c;
-};
-
 extern char g_unk_7101649570[];
 
-void fn_710043c084(UnkSelf_710043c084* self, UnkOutput* out) {
+struct UnkOutput;
+
+void fn_710043c084(UnkSelf_710043c084* self, UnkOutput* output) {
+    MovementStep* out = reinterpret_cast<MovementStep*>(output);
     UnkActor* target = fn_7100d7c990(self->field_0x8);
     if (!target)
         return;
@@ -69,7 +66,7 @@ void fn_710043c084(UnkSelf_710043c084* self, UnkOutput* out) {
     if (shape->field_0x60)
         shape->vf_0x98();
     f32 sel = facing < 0 ? shape->field_0x40 : shape->field_0x48;
-    f32 base = out->field_0x6c;
+    f32 base = out->displacement.x;
     f32 edge = sel + base - m.m[3];
     f32 side = (f32)((edge > 0.0f) - (edge < 0.0f));
     if (facing_f != side)
@@ -82,7 +79,7 @@ void fn_710043c084(UnkSelf_710043c084* self, UnkOutput* out) {
     f32 limit = self->field_0x58;
     if (reach < limit) {
         f32 push = (limit - reach) * facing_f;
-        out->field_0x6c = base + push;
-        out->field_0x60 = push + out->field_0x60;
+        out->displacement.x = base + push;
+        out->full_displacement.x = push + out->full_displacement.x;
     }
 }

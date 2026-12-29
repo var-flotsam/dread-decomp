@@ -6,20 +6,19 @@
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CStrId.h"
 #include "base/input/CRumbleManager/CTunableRumbleManager.h"
+#include "base/input/UnkRumbleDesc.h"
 #include "base/input/UnkRumbleManager.h"
-#include "base/math/UnkZeroVector3.h"
+#include "base/input/UnkRumblePathId.h"
 #include "game/UnkHandle.h"
 #include "game/UnkHandleTarget.h"
+#include "game/UnkRumbleOffset.h"
 #include "game/UnkTU49.h"
 #include "game/UnkTU50.h"
 #include "game/operator_new.h"
 #include "types.h"
 
 using base::global::CFilePathStrId;
-using base::global::StringPoolEntry;
-using base::global::StringPool;
 using base::input::UnkRumbleManager;
-using base::math::CVector3D;
 
 struct UnkRumbleParams;
 struct UnkRumbleFile;
@@ -107,82 +106,14 @@ UnkHandle fn_7100074354(UnkRumbleManager* manager, const UnkRumbleParams* desc) 
     return handle;
 }
 
-// fn_7100074c60 is defined here, next to fn_7100074354: in one file the compiler treats the params as
-// read-only across that call, as the original does.
-struct UnkRumbleOffset_l074c60 {
-    f32 x, y, z;
-    UnkRumbleOffset_l074c60(const CVector3D& v) : x(v.x), y(v.y), z(v.z) {}
-    UnkRumbleOffset_l074c60& operator=(const UnkRumbleOffset_l074c60& o) {
-        x = o.x;
-        y = o.y;
-        z = o.z;
-        return *this;
-    }
-};
-
-// A file-path id (pool g_file_path_pool) whose count is a plain int.
-struct UnkRumblePath_l074c60 {
-    StringPoolEntry* data;
-
-    explicit UnkRumblePath_l074c60(const base::global::FilePathStrIdBase& other) : data(other.data) {
-        if (&g_file_path_pool->empty != data)
-            ++data->ref_count;
-    }
-    UnkRumblePath_l074c60& operator=(const UnkRumblePath_l074c60& other) {
-        if (other.data != data) {
-            StringPoolEntry* d = other.data;
-            StringPool* pool = g_file_path_pool;
-            if (d != &pool->empty)
-                ++d->ref_count;
-            if (data != &pool->empty) {
-                if (--data->ref_count == 0)
-                    StringPool_Release(pool, data);
-            }
-            data = d;
-        }
-        return *this;
-    }
-    ~UnkRumblePath_l074c60() {
-        if (StringPool* pool = g_file_path_pool) {
-            if (data && data != &pool->empty) {
-                if (--data->ref_count == 0) {
-                    StringPool_Release(pool, data);
-                    pool = g_file_path_pool;
-                }
-            }
-            data = &pool->empty;
-        }
-    }
-};
-
-// What a rumble is played from (UnkRumbleParams).
-struct UnkRumbleDesc_l074c60 {
-    UnkRumblePath_l074c60 path;
-    u64 field_0x8;
-    u32 kind;                        // 0x10
-    UnkRumbleOffset_l074c60 offset;  // 0x14
-    f32 field_0x20[4];
-    f32 field_0x30;
-    f32 field_0x34;
-    f32 field_0x38;
-    f32 field_0x3c;
-    bool field_0x40;
-    bool field_0x41;
-
-    UnkRumbleDesc_l074c60()
-        : path(g_empty_file_path_id), field_0x8(0), kind(0x7fffffff), offset(g_unk_710164779c),
-          field_0x20{0.0f, 0.0f, 1.0f, 1.0f}, field_0x30(0.5f), field_0x34(0.0f), field_0x38(0.0f),
-          field_0x3c(1.0f), field_0x40(false), field_0x41(false) {}
-};
-
 // A tunable rumble: its kind (0x7fffffff for the default kind at +0x8), file and tunables.
 struct UnkTunableRumble_l074c60 {
     u32 kind;
     u8 pad_0x4[0x4];
     u32 default_kind;  // 0x8
     u8 pad_0xc[0x14];
-    UnkRumblePath_l074c60 path;      // 0x20
-    UnkRumbleOffset_l074c60 offset;  // 0x28
+    UnkRumblePathId path;            // 0x20
+    UnkRumbleOffset offset;          // 0x28
     f32 field_0x34;
     f32 field_0x38;
     f32 field_0x3c;
@@ -196,8 +127,10 @@ struct UnkTunableRumble_l074c60 {
     bool field_0x6d;
 };
 
+// fn_7100074c60 is defined here, next to fn_7100074354: in one file the compiler treats the params as
+// read-only across that call, as the original does.
 UnkHandle fn_7100074c60(UnkRumbleManager* self, const UnkTunableRumble_l074c60* rumble) {
-    UnkRumbleDesc_l074c60 desc;
+    UnkRumbleDesc desc;
     desc.path = rumble->path;
     desc.field_0x8 = 0;
     u32 kind = rumble->kind;

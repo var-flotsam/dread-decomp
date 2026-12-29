@@ -9,6 +9,7 @@
 #include "base/reflection/UnkReflCast.h"
 #include "game/CAbilityGhostAura.h"
 #include "game/CAnimationComponent.h"
+#include "game/UnkAnimationLink.h"
 #include "game/UnkAttack.h"
 #include "game/UnkMotionRule.h"
 #include "game/UnkTU1141.h"
@@ -39,36 +40,11 @@ struct UnkLandOwner_l482624 {
     ReflectedObject* ai;  // 0x240
 };
 
-// A listener on an animation: the callback with its context, and the weak handle of what it listens to.
-struct UnkLandLink_l482624 {
-    u8 pad_0x0[0x8];
-    void* context;
-    void (*callback)();
-    UnkWeakRef ref;  // 0x18
-
-    // Stops listening to the animation the handle points at, and drops the handle.
-    void Detach() {
-        if (WeakHandle* h = ref.handle) {
-            if (UnkWeakTarget* target = h->target)
-                fn_710117b3f0(target, this);
-            ResetRef(&ref.handle);
-        }
-    }
-    // Listens to `animation` instead.
-    void Attach(UnkWeakTarget* animation) {
-        Detach();
-        if (animation) {
-            fn_7100316018(animation, &ref);
-            fn_710117b3e8(ref.handle ? ref.handle->target : nullptr, this);
-        }
-    }
-};
-
 struct UnkLandAttack_l482624 {
     u8 pad_0x0[0x8];
     UnkLandOwner_l482624* owner;
     u8 pad_0x10[0x38];
-    UnkLandLink_l482624 link;  // 0x48
+    UnkAnimationLink link;  // 0x48
 };
 
 void fn_7100482624(UnkLandAttack_l482624* self) {

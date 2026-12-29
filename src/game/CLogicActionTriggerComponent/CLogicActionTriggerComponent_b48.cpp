@@ -12,6 +12,7 @@
 #include "game/CLogicActionTriggerComponent.h"
 #include "game/CScenario.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkPropertyValue.h"
 #include "game/UnkTU341.h"
 #include "game/UnkTUProperty.h"
 #include "types.h"
@@ -34,19 +35,11 @@ static inline void SetSectionBool(CBlackboard* blackboard, const CStrId& section
     }
 }
 
-struct UnkLogicActionTriggerValue_b48 {
-    union {
-        CStrId id;
-        UnkPropertyName name;
-    };
-    u64 field_0x8;
-};
-
 struct UnkLogicActionTrigger_b48 {
     u8 pad_0x0[0x18];
     UnkEntityState* entity;
     u8 pad_0x20[0x58];
-    UnkLogicActionTriggerValue_b48* values;
+    UnkPropertyValue* values;
     u64* keys;
     u32 count;
 
@@ -70,7 +63,7 @@ struct UnkLogicActionTrigger_b48 {
         CBlackboard* blackboard = &manager->field_0x968;
         CStrId section_id = fn_71011a2fbc(manager->field_0x608);
         u64 index = EnabledIndex();
-        UnkLogicActionTriggerValue_b48* v = values;
+        UnkPropertyValue* v = values;
         *value = enabled;
         SetSectionBool(blackboard, section_id, &v[index].name, value);
     }

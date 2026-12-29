@@ -8,6 +8,7 @@
 
 #include "base/ErasedValueVector.h"
 #include "base/UnkCallbackSet.h"
+#include "base/UnkCopiedIdValues4.h"
 #include "base/UnkFreedString.h"
 #include "base/UnkFreedVectorPair.h"
 #include "base/UnkHandleCallbackSet.h"
@@ -115,25 +116,7 @@ static inline UnkValuePairRef<X, Y>* AssignFrom(UnkValuePairRef<X, Y>* self, Unk
     return self;
 }
 
-// An id and four values; two ids and a value.
-struct UnkIdValues4_0d1fec {
-    CStrId id;
-    u32 field_0x8;
-    u32 field_0xc;
-    u32 field_0x10;
-    u32 field_0x14;
-
-    UnkIdValues4_0d1fec& operator=(const UnkIdValues4_0d1fec& other) {
-        id = other.id;
-        field_0x8 = other.field_0x8;
-        field_0xc = other.field_0xc;
-        field_0x10 = other.field_0x10;
-        field_0x14 = other.field_0x14;
-        return *this;
-    }
-};
-
-using UnkIdIdValues4Pair = UnkValuePairRef<CStrId, UnkIdValues4_0d1fec>;
+using UnkIdIdValues4Pair = UnkValuePairRef<CStrId, UnkCopiedIdValues4>;
 using UnkIdIdsValuePair = UnkValuePairRef<CStrId, UnkIdsValue>;
 
 inline UnkAssignedString& UnkAssignedString::operator=(const UnkAssignedString& other) {

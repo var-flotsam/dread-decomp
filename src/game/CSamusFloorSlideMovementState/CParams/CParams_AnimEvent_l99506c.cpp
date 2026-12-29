@@ -12,42 +12,16 @@
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkGameManagerIdTable.h"
+#include "game/UnkSplitInsertRequest.h"
 #include "game/UnkTU1455.h"
-#include "game/UnkTU1730.h"
 #include "game/UnkTU2553.h"
 #include "types.h"
 
-// TActionInsertFlagset with an assignment of its own, so that a request's assignment copies its two flag
-// sets one by one after the block of plain members.
-struct UnkInsertFlags_l99506c {
-    u32 bits;
-
-    explicit UnkInsertFlags_l99506c(u32 bits_) : bits(bits_) {}
-    UnkInsertFlags_l99506c(const UnkInsertFlags_l99506c& other) = default;
-    UnkInsertFlags_l99506c& operator=(const UnkInsertFlags_l99506c& other) {
-        bits = other.bits;
-        return *this;
-    }
-};
-
-// ActionInsertRequest with those flag sets.
-struct UnkInsertRequest_l99506c {
-    s64 action;                          // 0x0
-    ActionBlendTime time;                // 0x8
-    AnimTimeRef start;                   // 0x18
-    UnkInsertFlags_l99506c insertFlags;  // 0x24
-    UnkInsertFlags_l99506c layers;       // 0x28
-
-    UnkInsertRequest_l99506c(ActionBlendTime time_, AnimTimeRef start_, u32 layers_)
-        : action(-1), time(time_), start(start_), insertFlags(0), layers(layers_) {}
-};
-static_assert(sizeof(UnkInsertRequest_l99506c) == sizeof(ActionInsertRequest), "layout");
-
 // The default request: no action, the default time and start, no insert flags and the mask of all timeline
 // layers.
-static inline UnkInsertRequest_l99506c DefaultRequest_l99506c() {
-    return UnkInsertRequest_l99506c(ActionInsertRequest::DefaultTime(), ActionInsertRequest::DefaultStart(),
-                                    base::global::timeline::AllLayers().bits);
+static inline UnkSplitInsertRequest DefaultRequest_l99506c() {
+    return UnkSplitInsertRequest(ActionInsertRequest::DefaultTime(), ActionInsertRequest::DefaultStart(),
+                                 base::global::timeline::AllLayers().bits);
 }
 
 // A 64-bit word at a 4-byte aligned offset.
@@ -56,7 +30,7 @@ typedef u64 UnkU64Align4_l99506c __attribute__((aligned(4)));
 // CSamusMovementState::CParams (vtable g_unk_7101a22cb8), given the vtable of the state it asks for.
 struct UnkParams_l99506c {
     void* vtable;
-    UnkInsertRequest_l99506c request;  // 0x8
+    UnkSplitInsertRequest request;  // 0x8
     u32 field_0x38;
     UnkU64Align4_l99506c field_0x3c;
     u32 field_0x44;
@@ -140,7 +114,7 @@ void fn_710099506c(UnkSlideState_l99506c* self, const UnkSlideEvent_l99506c* eve
     } else if (fn_710117b348(self->owner->animation, fn_7100c1ae78())) {
         UnkParams_l99506c params(reinterpret_cast<char*>(g_unk_7101a22d18) + 0x10);
         const ActionInsertRequest& request = fn_7100976944(self->movement, false);
-        params.request = reinterpret_cast<const UnkInsertRequest_l99506c&>(request);
+        params.request = reinterpret_cast<const UnkSplitInsertRequest&>(request);
         if (params.request.action == -1)
             params.request.action = GameManagerIdTable().field_0x1e50.data->Key();
         params.request.insertFlags.bits |= 2;

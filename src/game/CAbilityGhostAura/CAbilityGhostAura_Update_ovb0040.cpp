@@ -16,6 +16,7 @@
 #include "game/UnkTU365.h"
 #include "game/UnkTimelineComponent.h"
 #include "game/UnkVisitResult_b0040.h"
+#include "reflected/CSpecialEnergyComponent.h"
 #include "types.h"
 
 struct UnkGroundPlayer_b52;
@@ -50,15 +51,9 @@ struct UnkGhostAuraTimeline_b0040 {
     UnkGhostAuraPose_b0040* pose;  // 0x2d08
 };
 
-struct UnkGhostAuraMeter_b0040 {
-    u8 pad_0x0[0x40];
-    f32 max;  // 0x40
-    f32 value;  // 0x44
-};
-
 struct UnkGhostAuraMeterHolder_b0040 {
     u8 pad_0x0[0x10];
-    UnkGhostAuraMeter_b0040* meter;  // 0x10
+    CSpecialEnergyComponent* meter;  // 0x10
 };
 
 struct UnkGhostAuraSubState_b0040 {

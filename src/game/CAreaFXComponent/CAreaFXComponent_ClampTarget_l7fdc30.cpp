@@ -6,8 +6,8 @@
 #include "game/CAreaFXComponent.h"
 #include "game/UnkAreaFXResult_A5_b66.h"
 #include "game/UnkCollisionHit_l64b884.h"
+#include "game/UnkHitQuery.h"
 #include "game/UnkTU2510.h"
-#include "game/UnkTU365.h"
 #include "types.h"
 
 using base::math::CVector2D;
@@ -19,15 +19,6 @@ struct UnkAreaFXTarget_l7fdc30 {
 };
 
 static_assert(sizeof(UnkCollisionHit_l64b884) == 0x48, "");
-
-// The segment query's base callback object: the closest hit so far.
-struct UnkHitQuery_l7fdc30 {
-    void** vtable;
-    UnkCollisionHit_l64b884 hit;
-
-    UnkHitQuery_l7fdc30() : vtable(g_unk_7101a20ed8 + 2) {}
-    ~UnkHitQuery_l7fdc30() { vtable = g_unk_7101a20ed8 + 2; }
-};
 
 // The segment fn_7100d5c518 tests: its two ends and the vector between them.
 struct UnkHitSegment_l7fdc30 {
@@ -66,7 +57,7 @@ UnkAreaFXResult_A5_b66 fn_71007fdc30(UnkAreaFXRecord_A5_b66 rect, void* tree, vo
     f32 near_x = Clamp(x, low_x, high_x);
     f32 near_y = Clamp(y, low_y, high_y);
     UnkHitSegment_l7fdc30 segment(near_x, near_y, x, y);
-    UnkHitQuery_l7fdc30 query;
+    UnkHitQuery<UnkCollisionHit_l64b884> query;
     if (fn_7100d5c518(static_cast<UnkTree*>(tree), 1, reinterpret_cast<const UnkBox*>(&segment), &query, 2))
         return UnkAreaFXResult_A5_b66(query.hit.point.x, query.hit.point.y);
     return UnkAreaFXResult_A5_b66(x, y);

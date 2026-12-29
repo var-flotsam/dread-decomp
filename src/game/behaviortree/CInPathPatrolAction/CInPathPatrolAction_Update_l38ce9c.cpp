@@ -4,6 +4,7 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "base/reflection/ReflectedAttributes.h"
+#include "game/UnkAnimKey_l38ce9c.h"
 #include "game/UnkGameManagerIdTable.h"
 #include "game/CAbilityShinespark.h"
 #include "game/CBlackboard.h"
@@ -24,12 +25,6 @@ struct UnkInPathPatrolAI_l38ce9c {
     bool field_0x13d2;
 };
 static_assert(__builtin_offsetof(UnkInPathPatrolAI_l38ce9c, field_0x13d2) == 0x13d2, "layout");
-
-// An animation key: the hash of a name.
-struct UnkAnimKey_l38ce9c {
-    u64 hash;
-    explicit UnkAnimKey_l38ce9c(const CStrId& name) : hash(name.data->Key()) {}
-};
 
 // Play flags.
 struct UnkAnimFlags_l38ce9c {

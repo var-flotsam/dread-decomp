@@ -6,11 +6,10 @@
 #include "base/global/timeline/TLayers.h"
 #include "base/math/IsNear.h"
 #include "base/math/Vector3.h"
-#include "game/CAbilityGhostAura.h"
-#include "game/CAnimationComponent.h"
 #include "game/CBeamBoxComponent.h"
 #include "game/UnkActionSend.h"
 #include "game/UnkActor.h"
+#include "game/UnkAnimationLink.h"
 #include "game/UnkTU2523.h"
 #include "game/UnkTimelineComponent.h"
 #include "game_s2/WeakHandle.h"
@@ -36,36 +35,11 @@ struct UnkBeamBoxOwner_l8a733c : UnkActor {
     }
 };
 
-// A listener on an animation: the callback with its context, and the weak handle of what it listens to.
-struct UnkBeamBoxLink_l8a733c {
-    u8 pad_0x0[0x8];
-    void* context;
-    void (*callback)();
-    UnkWeakRef ref;  // 0x18
-
-    // Stops listening to the animation the handle points at, and drops the handle.
-    void Detach() {
-        if (WeakHandle* handle = ref.handle) {
-            if (UnkWeakTarget* target = handle->target)
-                fn_710117b3f0(target, this);
-            ResetRef(&ref.handle);
-        }
-    }
-    // Listens to `animation` instead.
-    void Attach(UnkWeakTarget* animation) {
-        Detach();
-        if (animation) {
-            fn_7100316018(animation, &ref);
-            fn_710117b3e8(ref.handle ? ref.handle->target : nullptr, this);
-        }
-    }
-};
-
 struct UnkBeamBox_l8a733c {
     u8 pad_0x0[0x30];
     UnkBeamBoxOwner_l8a733c* owner;  // 0x30
     u8 pad_0x38[0x3e8 - 0x38];
-    UnkBeamBoxLink_l8a733c link;  // 0x3e8
+    UnkAnimationLink link;  // 0x3e8
     u8 pad_0x408[0x428 - 0x408];
     f32 progress;  // 0x428
     f32 timer;     // 0x42c

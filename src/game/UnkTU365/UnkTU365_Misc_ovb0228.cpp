@@ -3,6 +3,8 @@
 // of records and their copies, and the hash of the edge-kind names.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
+#include "base/UnkIdKindKey.h"
+#include "base/UnkU32Node.h"
 #include "base/UnkVtableList.h"
 
 #include "base/UnkEmptyDtorElem.h"
@@ -178,14 +180,9 @@ void fn_7100289554(UnkOuter_b0228* self) {
 }
 
 // ---- fn_71002a0680 ----
-struct UnkKey_b0228 {
-    u32 value;
-    ~UnkKey_b0228() { fn_71002874dc(this); }
-};
-
 struct UnkKeyList_b0228 {
     u8 pad_0x0[8];
-    base::global::CRntVector<UnkKey_b0228> keys;  // 0x8
+    base::global::CRntVector<UnkIdKindKey> keys;  // 0x8
     ~UnkKeyList_b0228() { keys.Free(); }
 };
 static_assert(sizeof(UnkKeyList_b0228) == 0x30, "UnkKeyList_b0228 layout");
@@ -207,10 +204,6 @@ using UnkIds_ovb0229 = UnkSortedList_ovb0229<s32>;
 // The same lists as the inserts see them: a plain count (stores of the 32-bit values may alias it) and
 // nodes of one or two 32-bit words. The insert of the point list is written out below (as a template it
 // copies the pair of words with a load/store pair).
-struct UnkWordNode_b0228 {
-    u32 value;
-    UnkWordNode_b0228* next;  // 0x8
-};
 template <class Node>
 struct UnkPlainList_b0228 {
     using Node_t = Node;
@@ -221,7 +214,7 @@ struct UnkPlainList_b0228 {
     base::IAllocator* allocator;  // 0x20
     u32 flags;                      // 0x28
 };
-static inline void StoreValue(UnkWordNode_b0228* node, const u32* value) { node->value = *value; }
+static inline void StoreValue(UnkU32Node* node, const u32* value) { node->value = *value; }
 struct UnkPairValue_b0228 {
     u32 first, second;
 };
@@ -368,12 +361,12 @@ void fn_71002a5fe8(UnkPoints_ovb0229* list, const UnkPoint_ovb0229* point, UnkPo
 }
 
 void fn_71002a6124(UnkKeys_ovb0229* list, const u32* value, UnkKeys_ovb0229::Node* pos) {
-    InsertBefore(reinterpret_cast<UnkPlainList_b0228<UnkWordNode_b0228>*>(list), value,
-                 reinterpret_cast<UnkWordNode_b0228*>(pos));
+    InsertBefore(reinterpret_cast<UnkPlainList_b0228<UnkU32Node>*>(list), value,
+                 reinterpret_cast<UnkU32Node*>(pos));
 }
 void fn_71002a93e0(UnkIds_ovb0229* list, const s32* value, UnkIds_ovb0229::Node* pos) {
-    InsertBefore(reinterpret_cast<UnkPlainList_b0228<UnkWordNode_b0228>*>(list), reinterpret_cast<const u32*>(value),
-                 reinterpret_cast<UnkWordNode_b0228*>(pos));
+    InsertBefore(reinterpret_cast<UnkPlainList_b0228<UnkU32Node>*>(list), reinterpret_cast<const u32*>(value),
+                 reinterpret_cast<UnkU32Node*>(pos));
 }
 
 // ---- fn_71002a6bdc ----

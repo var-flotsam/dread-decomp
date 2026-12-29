@@ -9,6 +9,7 @@
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "base/reflection/UnkReflValue.h"
+#include "game/UnkRawPointTarget.h"
 #include "game/UnkXformNode.h"
 #include "game/behaviortree/CBehavior.h"
 #include "game_s2/UnkParams.h"
@@ -54,12 +55,6 @@ static_assert(__builtin_offsetof(UnkAutoolOwner_l3c2048, navigation) == 0x298, "
 struct UnkAutoolGoToRepairPoint_l3c2048 {
     u8 pad_0x0[0x18];
     UnkAutoolOwner_l3c2048* owner;  // 0x18
-};
-
-// A point target (CAIGotoPointNavigationState::SPointTarget's layout).
-struct UnkPointTarget_l3c2048 {
-    void** vtable;
-    base::math::CVector3D point;
 };
 
 // The goto-point request block handed to fn_71006f4b0c (the vtable-0x7101a25b38 kind).
@@ -182,7 +177,7 @@ void fn_71003c2048(UnkAutoolGoToRepairPoint_l3c2048* self) {
     params.field_0x38 = AsCharClass(ai->char_class)->Tunable()->field_0x3c;
     params.field_0x3c = true;
 
-    UnkPointTarget_l3c2048 target;
+    UnkRawPointTarget target;
     target.vtable = g_unk_7101a25b60 + 2;
     target.point = pos;
     params.has_value = true;

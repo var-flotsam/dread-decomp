@@ -8,6 +8,7 @@
 #include "game/CCharacterMovement.h"
 #include "game/CMovementComponent.h"
 #include "game/UnkAnimationComponent.h"
+#include "game/UnkBallHitRef_l5cf2e8.h"
 #include "game_s2/WeakHandle.h"
 #include "reflected/CCharClassIgnoreRelocateInPathTrack.h"
 #include "types.h"
@@ -25,22 +26,10 @@ void fn_7100977974(UnkCharacterMovementHit_ovb0021* self, UnkMoveHitList_ovb0021
                    UnkMoveContactState_ovb0021* state);
 void fn_71010cb838(UnkEnemyMovement_l0cb838* self, UnkLedgeRef_l0cb838** slot);
 
-struct UnkGroundRef_l0cb540 {
-    UnkRefObject* ptr;
-
-    UnkGroundRef_l0cb540() : ptr(nullptr) {}
-    ~UnkGroundRef_l0cb540() {
-        if (UnkRefObject* p = ptr) {
-            if (--p->ref_count == 0)
-                p->vf_0x10();
-        }
-    }
-};
-
 // A collision hit (0x48 bytes): the object hit, a second reference, an id, the point and two vectors.
 struct UnkGroundHit_l0cb540 {
-    UnkGroundRef_l0cb540 object;
-    UnkGroundRef_l0cb540 field_0x8;
+    UnkBallHitRef_l5cf2e8 object;
+    UnkBallHitRef_l5cf2e8 field_0x8;
     s32 id;
     Vector3 point;
     Vector3 normal;  // 0x20

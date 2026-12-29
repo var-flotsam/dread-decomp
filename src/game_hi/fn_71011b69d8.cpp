@@ -1,5 +1,6 @@
 // Resolves a GUI script name to a path, loads it once through the lazily created registry, and returns a handle to the loaded object.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "base/RefCounted.h"
 #include "base/UnkRegistry.h"
 #include "base/UnkStrIdPathPair.h"
 #include "base/animation/CAnimationResource.h"
@@ -22,23 +23,17 @@ struct UnkScriptPath_0x148 {
 // The id and path pair (base/UnkStrIdPathPair.h) that fn_710008d4c0 builds and fn_710008d8e8
 // destroys, kept as plain words here so the locals have no destructor of their own.
 
-struct UnkRefCounted_71011b69d8 {
-    virtual void vf_0x0();
-    virtual ~UnkRefCounted_71011b69d8();
-    s32 ref_count;
-};
-
 struct UnkRefHandle_71011b69d8 {
     UnkRefHandle_71011b69d8() {}
     UnkRefHandle_71011b69d8(const UnkRefHandle_71011b69d8& other);
-    UnkRefCounted_71011b69d8* ptr;
-    void Set(UnkRefCounted_71011b69d8* p) {
+    base::RefCounted* ptr;
+    void Set(base::RefCounted* p) {
         if (ptr != p) {
             if (p)
                 ++p->ref_count;
-            if (UnkRefCounted_71011b69d8* old = ptr) {
+            if (base::RefCounted* old = ptr) {
                 if (--old->ref_count == 0)
-                    delete old;
+                    old->Delete();
             }
             ptr = p;
         }
@@ -71,7 +66,7 @@ UnkGuiHandle fn_71011b69d8(UnkGuiRoot* registry, const base::global::CRntString&
         ok = fn_7100087850(reg, &s);
         fn_710008d8e8(reinterpret_cast<UnkStrIdPathPair*>(&s));
     }
-    UnkRefCounted_71011b69d8* h = nullptr;
+    base::RefCounted* h = nullptr;
     if (ok) {
         UnkRefSource_71011b69d8* src;
         {
@@ -88,7 +83,7 @@ UnkGuiHandle fn_71011b69d8(UnkGuiRoot* registry, const base::global::CRntString&
                     n->ref_count = 0;
                     *reinterpret_cast<void***>(n) = &g_unk_7101a209e0[2];
                     n->target = reinterpret_cast<UnkWeakTarget*>(src);
-                    h = reinterpret_cast<UnkRefCounted_71011b69d8*>(n);
+                    h = reinterpret_cast<base::RefCounted*>(n);
                     slot->Set(h);
                 }
             }

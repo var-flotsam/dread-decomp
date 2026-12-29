@@ -18,7 +18,8 @@
 #include "game/CLifeComponent.h"
 #include "game/GetHighestCentralUnitValueAndId.h"
 #include "game/UnkActor.h"
-#include "game/UnkContactPointA5_b61.h"
+#include "game/UnkBreakableTileHits.h"
+#include "game/UnkCollider.h"
 #include "game/UnkGameManager.h"
 #include "base/UnkCountedArray.h"
 #include "game/UnkTU1376.h"
@@ -438,22 +439,6 @@ struct UnkPlayer;
 struct UnkFlagged;
 struct UnkShape;
 struct UnkBox2D;
-template <u32 N>
-struct UnkContactBuffer {
-    u32 count;
-    UnkContactPointA5_b61 points[N];
-};
-
-struct UnkSensorShape_b61 {
-    virtual void vf_0x0();
-    u8 pad_0x8[0x40 - 0x8];
-    u8 geometry[0x20];
-    bool dirty;
-    void Update() {
-        typedef void (*Fn)(UnkSensorShape_b61*);
-        (*reinterpret_cast<Fn**>(this))[0x98 / 8](this);
-    }
-};
 
 struct UnkSensorPlayer_b61 {
     u8 pad_0x0[0x200];
@@ -481,15 +466,15 @@ static inline bool PlayerInside_A5_b61(UnkSensorDoorA5_b61* self, bool& inside) 
     auto* player = reinterpret_cast<UnkSensorPlayer_b61*>(fn_7100dec788(g_unk_7101d47310));
     if (!player || !player->field_0x200)
         return false;
-    auto* shape = reinterpret_cast<UnkSensorShape_b61*>(fn_7100976588(player->field_0x200));
+    auto* shape = reinterpret_cast<UnkCollider*>(fn_7100976588(player->field_0x200));
     if (!shape)
         return false;
     UnkContactBuffer<4> contacts;
     contacts.count = 0;
     const UnkBox2D* box = reinterpret_cast<const UnkBox2D*>(self->box);
     if (shape->dirty)
-        shape->Update();
-    inside = fn_710012b330(box, shape->geometry, &contacts, true);
+        shape->UpdateBounds();
+    inside = fn_710012b330(box, &shape->minX, &contacts, true);
     return true;
 }
 

@@ -9,6 +9,7 @@
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkTU1501.h"
 #include "game/UnkTU363.h"
+#include "game/UnkTrackRecord_ovb0082.h"
 #include "types.h"
 
 struct UnkStruct_7101176ea8;
@@ -25,14 +26,6 @@ struct UnkAimProbe_l98f028 {
     UnkAimProbe_l98f028() { fn_71002878dc(reinterpret_cast<UnkMsg_b152*>(this)); }
     ~UnkAimProbe_l98f028() { fn_7100287954(reinterpret_cast<UnkMsg_b152*>(this)); }
     bool IsValid() const { return cell != -1 && side != 0xff; }
-};
-
-// The track that fills the request in.
-struct UnkFallEndTrack_l98f028 {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10();
-    virtual void vf_0x18(ActionInsertRequest* request);
 };
 
 struct UnkAimMovement_l98f028 {
@@ -76,7 +69,7 @@ void fn_710098f028(UnkAimState_l98f028* self) {
     if (UnkAnimationComponent* animation = self->owner->animation) {
         fn_710117b08c(animation, &query);
         if (query.result)
-            reinterpret_cast<UnkFallEndTrack_l98f028*>(query.result)->vf_0x18(&request);
+            reinterpret_cast<UnkTrackRecord_ovb0082*>(query.result)->vf_0x18(&request);
     }
 
     if (request.action == 0x182a3d12989fdcbf) {

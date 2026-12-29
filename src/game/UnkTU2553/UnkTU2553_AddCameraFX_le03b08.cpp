@@ -20,14 +20,6 @@ using base::global::CStrId;
 
 struct UnkCameraCtrl;
 
-// A reflected type as the factory reads it: the object's size and its in-place constructor.
-struct UnkFxType_le03b08 : base::reflection::ReflectedObject {
-    u8 pad_0x8[0x10];
-    u64 size;  // 0x18
-    u8 pad_0x20[0x8];
-    void (*construct)(void* object);  // 0x28
-};
-
 using UnkFxMap_le03b08 = base::global::CRntDictionary<CStrId, CCameraFX*>;
 
 // The game manager's members this uses (game/UnkGameManager.h leaves them as padding).
@@ -37,28 +29,28 @@ struct UnkGameManagerFx_le03b08 {
 };
 
 // Looks up a reflected type by its name's 64-bit id.
-static inline const UnkFxType_le03b08* FindType_le03b08(const char* name) {
+static inline const base::reflection::CType* FindType_le03b08(const char* name) {
     UnkVersionRegistry* registry = g_unk_7101d4c8d0;
     u64 id = StringCrc64(name, __builtin_strlen(name));
-    return reinterpret_cast<const UnkFxType_le03b08*>(fn_71000a5118(registry, &id));
+    return reinterpret_cast<const base::reflection::CType*>(fn_71000a5118(registry, &id));
 }
 
 void fn_7100e03b08(UnkGameManager* manager, const char* name, const char* type_name, PropertyBag* bag) {
     auto* self = reinterpret_cast<UnkGameManagerFx_le03b08*>(manager);
     if (!name || !*name)
         return;
-    const UnkFxType_le03b08* type = FindType_le03b08(type_name);
+    const base::reflection::CType* type = FindType_le03b08(type_name);
     if (!type)
         return;
-    if (!fn_710009d50c(type->refl_GetDynamicClass(), fn_7100096100()))
+    if (!fn_710009d50c(reinterpret_cast<const base::reflection::ReflectedObject*>(type)->refl_GetDynamicClass(),
+                       fn_7100096100()))
         return;
 
     CCameraFX* fx = nullptr;
-    if (fn_710009d50c(reinterpret_cast<const base::reflection::CType*>(type), CCameraFX::refl_GetClass()) &&
-        type->construct) {
-        void* object = GetDefaultAllocator()->Allocate(type->size, 8, 5);
+    if (fn_710009d50c(type, CCameraFX::refl_GetClass()) && type->m_construct) {
+        void* object = GetDefaultAllocator()->Allocate(type->m_size, 8, 5);
         if (object)
-            type->construct(object);
+            reinterpret_cast<void (*)(void*)>(type->m_construct)(object);
         fx = static_cast<CCameraFX*>(object);
     }
     {

@@ -18,6 +18,7 @@
 #include "game/CObsydomithonAttack.h"
 #include "game/UnkActor.h"
 #include "game/UnkAnimationComponent.h"
+#include "game/UnkKraidCreatureVec.h"
 #include "game/UnkTU2702.h"
 #include "game/UnkTimelineCalls.h"
 #include "types.h"
@@ -73,15 +74,10 @@ void fn_710062e6c4(UnkObsydomithonAI_b0129a* self, UnkActor* actor, UnkObsydomit
 
 extern "C" f32 atan2f(f32 y, f32 x);
 
-struct UnkObsyVec_b0129b {
-    f32 x, y, z;
-    UnkObsyVec_b0129b(const UnkObsyVec_b0129b& o) : x(o.x), y(o.y), z(o.z) {}
-};
-
 struct UnkObsyMover_b0129b {
     void** vtable;
-    UnkObsyVec_b0129b Get() {
-        using Fn = UnkObsyVec_b0129b (*)(UnkObsyMover_b0129b*);
+    UnkKraidCreatureVec Get() {
+        using Fn = UnkKraidCreatureVec (*)(UnkObsyMover_b0129b*);
         return reinterpret_cast<Fn>(vtable[0x210 / 8])(this);
     }
 };
@@ -142,7 +138,7 @@ void fn_710062cd74(UnkObsydomithonAI_b0129b* self, f32 angle) {
     UnkObsyFacing_b0129b* facing = &self->facing;
     f32 v = (angle >= 0.0f && angle <= 90.0f) ? angle : 0.0f;
     if (UnkObsyMover_b0129b* mover = self->owner->mover) {
-        UnkObsyVec_b0129b dir = mover->Get();
+        UnkKraidCreatureVec dir = mover->Get();
         if (dir.x > 0.001f)
             facing->facing = 0.0f - v;
         else if (dir.x < -0.001f)

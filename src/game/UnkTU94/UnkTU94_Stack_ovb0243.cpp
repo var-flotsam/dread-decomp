@@ -5,6 +5,7 @@
 #include "base/reflection/ReflectedAttributes.h"
 #include "base/reflection/UnkReflCast.h"
 #include "base/reflection/UnkReflValue.h"
+#include "base/serialization/UnkTypedRefWriter.h"
 #include "game/UnkHeldType_f29a0.h"
 #include "game/UnkTU94.h"
 #include "game/UnkTypedRefEntry_f29a0.h"
@@ -14,18 +15,7 @@ using base::reflection::CType;
 using base::reflection::AttributeKey;
 using base::reflection::UnkReflValue;
 
-struct UnkTypedRefWriter_ovb0243;
 bool fn_71000f07fc(UnkTypedRefWriter_ovb0243* self);
-
-static_assert(sizeof(UnkTypedRefEntry_f29a0) == 0xd8, "entry layout");
-
-struct UnkTypedRefWriter_ovb0243 {
-    u32 field_0x0;
-    u32 count;
-    alignas(8) u8 storage[sizeof(UnkTypedRefEntry_f29a0)];
-
-    UnkTypedRefEntry_f29a0* entries() { return reinterpret_cast<UnkTypedRefEntry_f29a0*>(storage); }
-};
 
 bool fn_71000f29a0(UnkTypedRefWriter_ovb0243* self) {
     u32 count = self->count - 1;

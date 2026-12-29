@@ -3,33 +3,14 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
+#include "game/UnkStrIdField.h"
 #include "types.h"
 
 using base::global::CRntVector;
-using base::global::StringPool;
-using base::global::StringPoolEntry;
-
-// A string id released in two steps (the count is decremented, then reread).
-struct UnkLinkId_l2d9ed8 {
-    StringPoolEntry* data;
-
-    void Release() {
-        if (StringPool* pool = g_string_pool) {
-            if (data && data != &pool->empty) {
-                --data->ref_count;
-                if (data->ref_count == 0) {
-                    StringPool_Release(pool, data);
-                    pool = g_string_pool;
-                }
-            }
-            data = &pool->empty;
-        }
-    }
-};
 
 struct UnkLinkDef_l2d9ed8 {
-    UnkLinkId_l2d9ed8 first;
-    UnkLinkId_l2d9ed8 second;
+    UnkStrIdField first;
+    UnkStrIdField second;
 
     ~UnkLinkDef_l2d9ed8() {
         second.Release();

@@ -4,7 +4,6 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../game_5821e4/UnkStatics_710113f730.h"
 #include "base/global/CStrId.h"
-#include "base/global/timeline/TLayers.h"
 #include "base/math/Matrix44.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "game/CAbilityEnergyWave.h"
@@ -20,8 +19,8 @@
 #include "game/UnkGameManager.h"
 #include "game/UnkGameManagerIdTable.h"
 #include "game/UnkRenderManager.h"
+#include "game/UnkStateParams.h"
 #include "game/UnkTU1501.h"
-#include "game/UnkTU1730.h"
 #include "game/UnkTU54.h"
 #include "game/UnkXformNode.h"
 #include "game_s2/WeakHandle.h"
@@ -200,51 +199,6 @@ struct UnkGrabComponent_l13b8cc {
 static_assert(__builtin_offsetof(UnkGrabComponent_l13b8cc, align) == 0x190, "layout");
 static_assert(__builtin_offsetof(UnkGrabComponent_l13b8cc, field_0x1d8) == 0x1d8, "layout");
 
-struct __attribute__((packed, aligned(4))) UnkTrackBlend_l13b8cc {
-    u64 kind;
-    f32 value;
-};
-
-struct UnkDesc16_l13b8cc {
-    u64 a, b;
-};
-
-// A movement transition (as in CSamusFloorSlideMovementState's leave): an id, two descriptors and a mask.
-struct UnkMoveTransition_l13b8cc {
-    s64 id;
-    UnkDesc16_l13b8cc desc;
-    UnkTrackBlend_l13b8cc blend;
-    u32 field_0x24;
-    u32 mask;
-
-    UnkMoveTransition_l13b8cc(UnkDesc16_l13b8cc d, UnkTrackBlend_l13b8cc b, u32 m)
-        : id(-1), desc(d), blend(b), field_0x24(0), mask(m) {}
-    UnkMoveTransition_l13b8cc()
-        : UnkMoveTransition_l13b8cc(*reinterpret_cast<const UnkDesc16_l13b8cc*>(&g_action_blend_time_default),
-                                    *reinterpret_cast<const UnkTrackBlend_l13b8cc*>(&g_anim_time_ref_start),
-                                    base::global::timeline::AllLayers().bits) {}
-};
-
-typedef u64 UnkU64Align4_l13b8cc __attribute__((aligned(4)));
-
-// CSamusMovementState::CParams (vtable g_unk_7101a22cb8) with the vtable of the state it asks for.
-struct UnkUseParams_l13b8cc {
-    void* vtable;
-    UnkMoveTransition_l13b8cc transition;  // 0x8
-    u32 field_0x38;
-    UnkU64Align4_l13b8cc field_0x3c;
-    u32 field_0x44;
-
-    explicit UnkUseParams_l13b8cc(void* state_vtable)
-        : vtable(reinterpret_cast<char*>(g_unk_7101a22cb8) + 0x10), transition() {
-        field_0x38 = 3;
-        field_0x3c = 0;
-        field_0x44 = 0;
-        vtable = state_vtable;
-    }
-};
-static_assert(sizeof(UnkUseParams_l13b8cc) == 0x48, "layout");
-
 static inline void Enable(void* component, bool on) {
     fn_710024fa0c(static_cast<UnkStruct_710024fa0c*>(component), on);
 }
@@ -308,11 +262,11 @@ void fn_710113b8cc(UnkGrabComponent_ovb0057* component) {
         movement->vf_0x190(&position);
         self->owner->vf_0xd0(&position, true);
         movement->SetGrabbed(false);
-        UnkUseParams_l13b8cc params(reinterpret_cast<char*>(g_unk_7101a22d18) + 0x10);
+        UnkStateParams params(reinterpret_cast<char*>(g_unk_7101a22d18) + 0x10);
         if (!fn_71007cfd8c(other)) {
             UnkAnimationComponent* animation = self->owner->animation;
             if (animation && !fn_710117b348(animation, fn_7100c1ee78()))
-                params.transition.id = GameManagerIdTable().field_0x1d78.data->Key();
+                params.request.action = GameManagerIdTable().field_0x1d78.data->Key();
             fn_710031433c(reinterpret_cast<UnkAccessTarget_la70e48*>(movement), &params);
         }
     }

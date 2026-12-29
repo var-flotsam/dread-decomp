@@ -9,6 +9,7 @@
 #include "game/CAutsharpAIComponent.h"
 #include "game/CGunComponent.h"
 #include "game/CTeamManager/CTunableTeamManager.h"
+#include "game/UnkActorNode.h"
 #include "game/UnkBufferStringPool.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkManager_71726af468.h"
@@ -53,14 +54,9 @@ struct UnkAltActionPlayer_l712e04 {
     UnkAltActionOwner_l712e04* owner;  // 0x30
 };
 
-struct UnkAltActionNode_l712e04 {
-    UnkActor* actor;
-    UnkAltActionNode_l712e04* next;
-};
-
 struct UnkAltActionList_l712e04 {
     u8 pad_0x0[0x20];
-    UnkAltActionNode_l712e04* first;  // 0x20
+    UnkActorNode* first;  // 0x20
 };
 
 static inline char* TeamManager() {
@@ -125,7 +121,7 @@ bool fn_7100712e04(UnkAltActionPlayer_l712e04* self) {
     if (best > 0.0f)
         return false;
     UnkAltActionList_l712e04* list = reinterpret_cast<UnkAltActionList_l712e04*>(Manager());
-    for (UnkAltActionNode_l712e04* node = list->first; node; node = node->next) {
+    for (UnkActorNode* node = list->first; node; node = node->next) {
         if (fn_7100d7bea0(node->actor, 1))
             return false;
     }

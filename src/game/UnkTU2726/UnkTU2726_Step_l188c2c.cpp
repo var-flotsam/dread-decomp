@@ -21,6 +21,7 @@
 #include "engine/scene/UnkToggle.h"
 #include "game/CBossAIComponent.h"
 #include "game/GUI/CPopUpComposition.h"
+#include "game/UnkFadeColor.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkGuiDisplayObject.h"
 #include "game/UnkTU0.h"
@@ -198,11 +199,6 @@ struct UnkKind_l188c2c {
     UnkKind_l188c2c(const UnkKind_l188c2c& other) : value(other.value) {}
 };
 
-struct UnkColorValue_l188c2c {
-    f32 r, g, b, a;
-    UnkColorValue_l188c2c(f32 r_, f32 g_, f32 b_, f32 a_) : r(r_), g(g_), b(b_), a(a_) {}
-};
-
 struct UnkPromptCallback_l188c2c {
     void* owner;
     char* (*fn)(char*);
@@ -342,7 +338,7 @@ void fn_7101188c2c(UnkIngameMenu_l188b18* menu, f32 dt) {
         self->timer = 1.0f;
         FadeIn(g_unk_7101d47310->field_0x1040, base::math::Vector3(1.0f, 1.0f, 1.0f), 0.2f);
         if (self->field_0x2b0) {
-            UnkColorValue_l188c2c white(1.0f, 1.0f, 1.0f, 1.0f);
+            UnkFadeColor white(1.0f, 1.0f, 1.0f, 1.0f);
             fn_71001c2ec0(self->field_0x2b0->field_0x160, 0, 0, reinterpret_cast<CVector4D*>(&white), 0.2f, 1);
         }
         break;
@@ -462,7 +458,7 @@ void fn_7101188c2c(UnkIngameMenu_l188b18* menu, f32 dt) {
             UnkGuiDisplayObject* fade = fn_71011d98ec(prompt, CStrId("FadeScreen", true).data->Key());
             if (fade && fn_710009d50c(fade->GetClass(), fn_71011f6890())) {
                 g_unk_7172a0b7f8 = *reinterpret_cast<const UnkColorStore_l1898b4*>(fade->field_0xa0);
-                UnkColorValue_l188c2c clear(0.0f, 0.0f, 0.0f, 1.0f);
+                UnkFadeColor clear(0.0f, 0.0f, 0.0f, 1.0f);
                 unk_gui::fn_71011cfc24(fade, reinterpret_cast<const unk_gui::UnkColor&>(clear), 1);
             }
         }

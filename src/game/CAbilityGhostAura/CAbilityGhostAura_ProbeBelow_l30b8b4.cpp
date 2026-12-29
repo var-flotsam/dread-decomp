@@ -7,6 +7,7 @@
 #include "game/CAbilityGhostAura.h"
 #include "game/CCharacterMovement.h"
 #include "game/UnkHitVec_l64b884.h"
+#include "game/UnkPlasmaRef_l6b5c00.h"
 #include "game/UnkTU2689.h"
 #include "game/UnkXformNode.h"
 #include "types.h"
@@ -17,21 +18,9 @@ struct UnkHitObject_l30b8b4 : base::RefCounted {
     void* field_0x10;
 };
 
-struct UnkHitRef_l30b8b4 {
-    UnkHitObject_l30b8b4* ptr;
-
-    UnkHitRef_l30b8b4() : ptr(nullptr) {}
-    ~UnkHitRef_l30b8b4() {
-        if (UnkHitObject_l30b8b4* p = ptr) {
-            if (--p->ref_count == 0)
-                p->Delete();
-        }
-    }
-};
-
 struct UnkCollisionHit_l30b8b4 {
-    UnkHitRef_l30b8b4 object;
-    UnkHitRef_l30b8b4 field_0x8;
+    UnkPlasmaRef_l6b5c00<UnkHitObject_l30b8b4> object;
+    UnkPlasmaRef_l6b5c00<UnkHitObject_l30b8b4> field_0x8;
     s32 id;
     UnkHitVec_l64b884 point;
     UnkHitVec_l64b884 field_0x20;

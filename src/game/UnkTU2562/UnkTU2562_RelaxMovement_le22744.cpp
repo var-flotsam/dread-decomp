@@ -5,9 +5,9 @@
 #include <math.h>
 
 #include "base/global/CRntVector.h"
-#include "base/global/CStrId.h"
 #include "game/CDizzeanSwarmControllerComponent.h"
 #include "game/CLogicDroppedItemManager/CTunableDroppableBillboard.h"
+#include "game/UnkBillboardRecord.h"
 #include "game/UnkDroppableTunable.h"
 #include "game/UnkTU0.h"
 #include "game/UnkTU2560.h"
@@ -16,30 +16,7 @@
 #include "game/UnkXformNode.h"
 #include "types.h"
 
-using base::global::CRntVector;
-using base::global::CStrId;
-
 struct UnkRecord_b218;
-
-// The record fn_7100e1cfec copies in: an id, a flag and one value per key in four arrays.
-struct UnkRecord_e22744 {
-    CStrId id;
-    bool field_0x8;
-    CRntVector<base::math::Vector3> offsets;  // 0x10
-    CRntVector<f32> scales;        // 0x38
-    CRntVector<u8> flags;          // 0x60
-    CRntVector<f32> alphas;        // 0x88
-
-    UnkRecord_e22744()
-        : id(g_empty_text, true), field_0x8(false), offsets(0xf), scales(0xf), flags(0xf), alphas(0xf) {}
-    ~UnkRecord_e22744() {
-        alphas.Free();
-        flags.Free();
-        scales.Free();
-        offsets.Free();
-    }
-};
-static_assert(sizeof(UnkRecord_e22744) == 0xb0, "record layout");
 
 static inline void* Singleton() {
     void* p = g_unk_71726da048;
@@ -56,7 +33,8 @@ static inline base::math::Vector3 Scaled(const base::math::Vector3& v, f32 k) {
 }
 
 void fn_7100e22744() {
-    UnkRecord_e22744 record;
+    // The record fn_7100e1cfec copies in, one value per key in each array.
+    UnkBillboardArraysRecord record;
     u32 frames = g_tunable_droppable_billboard.iDropsRelaxMovementAnimationFrames;
     record.offsets.Reserve(frames);
     record.id = g_unk_71727c1080;

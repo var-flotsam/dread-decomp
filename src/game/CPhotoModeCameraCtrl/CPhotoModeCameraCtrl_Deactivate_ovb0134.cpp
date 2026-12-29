@@ -11,6 +11,7 @@
 #include "game/CCameraCtrl.h"
 #include "game/CInputComponent.h"
 #include "game/CPhotoModeCameraCtrl.h"
+#include "game/UnkFreeCameraCallback_b0058.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkRenderManager.h"
 #include "game/UnkTU131.h"
@@ -22,16 +23,10 @@
 
 using base::global::CStrId;
 
-struct UnkFreeCameraCallback_b0058;
 struct UnkSceneObj_71010e2278;
 struct UnkArg2_71010e2278;
 struct UnkGrabCameraCtrl;
 extern CStrId g_unk_717273f970 __attribute__((visibility("hidden")));
-
-struct UnkPhotoCallback_ovb0134 {
-    void* context;
-    void (*fn)(void* context);
-};
 
 struct UnkPhotoOwner_ovb0134 {
     u8 pad_0x0[0x10];
@@ -44,7 +39,7 @@ struct UnkPhotoModeCameraCtrl_ovb0134 {
     u8 pad_0x20[0x90];
     UnkPhotoOwner_ovb0134* owner;  // 0xb0
     u8 pad_0xb8[0x120];
-    base::global::CRntVector<UnkPhotoCallback_ovb0134*> list;  // 0x1d8
+    base::global::CRntVector<UnkFreeCameraCallback_b0058*> list;  // 0x1d8
     u8 pad_0x200[0x10];
     u8 member[0x9b8];   // 0x210
     u8 saved_a[0xc];    // 0xbc8
@@ -54,11 +49,6 @@ struct UnkPhotoModeCameraCtrl_ovb0134 {
     f32 angle;          // 0xbe4
 };
 static_assert(__builtin_offsetof(UnkPhotoModeCameraCtrl_ovb0134, angle) == 0xbe4, "layout");
-
-static inline UnkPhotoCallback_ovb0134** At(UnkPhotoModeCameraCtrl_ovb0134* self, u32 i) {
-    return reinterpret_cast<UnkPhotoCallback_ovb0134**>(fn_71009cb3e0(
-        reinterpret_cast<base::global::CRntVector<UnkFreeCameraCallback_b0058*>*>(&self->list), i));
-}
 
 void fn_71009cb260(UnkPhotoModeCameraCtrl_ovb0134* self) {
     if (self->scene) {
@@ -78,12 +68,12 @@ void fn_71009cb260(UnkPhotoModeCameraCtrl_ovb0134* self) {
     fn_710119ae24(g_unk_7172729910, self->member, true);
     u32 count = self->list.count;
     for (u32 i = 0; i < count; ++i) {
-        if (*At(self, i)) {
-            UnkPhotoCallback_ovb0134* callback = *At(self, i);
+        if (*fn_71009cb3e0(&self->list, i)) {
+            UnkFreeCameraCallback_b0058* callback = *fn_71009cb3e0(&self->list, i);
             callback->fn(callback->context);
         } else {
             if (i < self->list.count) {
-                UnkPhotoCallback_ovb0134** at = &self->list.data[i];
+                UnkFreeCameraCallback_b0058** at = &self->list.data[i];
                 __builtin_memcpy(at, at + 1, (self->list.count - i - 1) * sizeof(*at));
                 --self->list.count;
             }

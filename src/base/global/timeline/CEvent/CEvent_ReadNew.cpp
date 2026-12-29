@@ -6,6 +6,7 @@
 #include "base/global/CRntVector.h"
 #include "base/animation/CBlendSpaceResource.h"
 #include "base/global/CRntFile.h"
+#include "base/reflection/CClass.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/UnkTU83.h"
 #include "reflected/base/global/timeline/CEvent.h"
@@ -20,14 +21,6 @@ struct UnkTimelineEvent_068f5c;
 // CEvent's class: the static inside its getter CEvent::refl_GetClass.
 extern char g_unk_7101d57b80[] __attribute__((visibility("hidden")));
 
-// What a type's descriptor gives: the object's size and its in-place constructor.
-struct UnkEventTypeView {
-    u8 pad_0x0[0x18];
-    u64 size;
-    u8 pad_0x20[0x8];
-    void (*construct)(void* object);
-};
-
 // Reads the rest of an event from the file.
 void fn_710006790c(UnkTimelineEvent_068f5c* event, base::global::CRntFile* file);
 
@@ -40,11 +33,10 @@ UnkTimelineEvent_068f5c* CEvent_ReadNewFromFile(base::global::CRntFile* file) {
     base::global::timeline::CEvent::refl_GetClass();
     UnkTimelineEvent_068f5c* event = nullptr;
     if (fn_710009d50c(type, reinterpret_cast<const base::reflection::CType*>(g_unk_7101d57b80))) {
-        const auto* view = reinterpret_cast<const UnkEventTypeView*>(type);
-        if (view->construct) {
-            void* p = GetDefaultAllocator()->Allocate(view->size, 8, 0x58);
+        if (type->m_construct) {
+            void* p = GetDefaultAllocator()->Allocate(type->m_size, 8, 0x58);
             if (p)
-                view->construct(p);
+                reinterpret_cast<void (*)(void*)>(type->m_construct)(p);
             event = static_cast<UnkTimelineEvent_068f5c*>(p);
         }
     }

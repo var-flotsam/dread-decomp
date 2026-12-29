@@ -4,38 +4,26 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../game_s7/UnkPropS7.h"
 #include "base/global/CRntString.h"
+#include "game/UnkSpitVec3_3f3e04.h"
 #include "game/UnkTU56.h"
 #include "types.h"
 
 using base::global::CRntString;
 using unk_prop::UnkProp;
 
-struct UnkCameraVec_l0ee180 {
-    f32 x;
-    f32 y;
-    f32 z;
-
-    UnkCameraVec_l0ee180& operator=(const UnkCameraVec_l0ee180& other) {
-        x = other.x;
-        y = other.y;
-        z = other.z;
-        return *this;
-    }
-};
-
 struct UnkCameraCtrlProps_l0ee180 {
     u8 pad_0x0[0x38];
-    UnkCameraVec_l0ee180 pos;  // 0x38
-    UnkCameraVec_l0ee180 dir;  // 0x44
+    UnkSpitVec3_3f3e04 pos;  // 0x38
+    UnkSpitVec3_3f3e04 dir;  // 0x44
     u8 pad_0x50[0x68 - 0x50];
-    UnkCameraVec_l0ee180 dest_pos;  // 0x68
-    UnkCameraVec_l0ee180 dest_dir;  // 0x74
+    UnkSpitVec3_3f3e04 dest_pos;  // 0x68
+    UnkSpitVec3_3f3e04 dest_dir;  // 0x74
 };
 static_assert(__builtin_offsetof(UnkCameraCtrlProps_l0ee180, dest_dir) == 0x74, "layout");
 
 // Reads a vector from the property's stream into `out`: 1 when it read one, else 0.
-static inline s32 ReadVec(UnkProp* p, UnkCameraVec_l0ee180* out) {
-    UnkCameraVec_l0ee180* value;
+static inline s32 ReadVec(UnkProp* p, UnkSpitVec3_3f3e04* out) {
+    UnkSpitVec3_3f3e04* value;
     if (CRntFile_ReadFormat(p->stream, "o", &value) != 8)
         return 0;
     *out = *value;

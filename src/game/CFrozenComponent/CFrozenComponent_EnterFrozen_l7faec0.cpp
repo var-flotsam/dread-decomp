@@ -7,21 +7,6 @@
 #include "base/UnkCountedArray.h"
 #include "types.h"
 
-struct UnkFrozenMachine_l7faec0 {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10();
-    virtual void vf_0x18();
-    virtual void vf_0x20(base::State* previous, base::State* next);
-    virtual void vf_0x28(base::State* current, base::State* next);
-    u64 field_0x8;
-    base::State* current;
-    base::State* previous;
-    base::UnkCountedArray<base::State*, 16> states;
-    s32 pending;
-    bool busy;
-};
-
 struct UnkFrozenOwner_l7faec0 {
     u8 pad_0x0[0x220];
     UnkAnimationComponent* animation;
@@ -31,38 +16,39 @@ struct UnkFrozenComponent_l7faec0 {
     u8 pad_0x0[0x30];
     UnkFrozenOwner_l7faec0* owner;
     u8 pad_0x38[0x1f0];
-    UnkFrozenMachine_l7faec0 machine;
+    base::StateMachine machine;
 };
 static_assert(__builtin_offsetof(UnkFrozenComponent_l7faec0, machine) == 0x228, "layout");
-static_assert(__builtin_offsetof(UnkFrozenMachine_l7faec0, pending) == 0xa4, "layout");
 
 // Switches from `current` to state `id` and clears the pending id.
-static inline void SwitchState_l7faec0(UnkFrozenMachine_l7faec0* self, s32 id, base::State* current) {
+static inline void SwitchState_l7faec0(base::StateMachine* self, s32 id, base::State* current) {
     if (!current || current->id != id) {
-        if (base::State* next = base::FindState(self->states, id)) {
+        base::State** slot;
+        base::State* next = base::FindStateSlot(self->states, self->count, id, slot) ? *slot : nullptr;
+        if (next) {
             if (current) {
                 current->OnLeave(id);
-                self->vf_0x28(self->current, next);
+                self->OnLeft(self->current, next);
             }
             self->previous = self->current;
             self->current = next;
             next->OnEnter(self->previous ? self->previous->id : 5);
-            self->vf_0x20(self->previous, next);
+            self->OnEntered(self->previous, next);
         }
     }
     self->pending = 5;
 }
 
 // Asks for state `id` ; switches now unless the machine is busy.
-static inline void RequestState_l7faec0(UnkFrozenMachine_l7faec0* self, s32 id) {
+static inline void RequestState_l7faec0(base::StateMachine* self, s32 id) {
     self->pending = id;
-    if (self->busy)
+    if (self->updating)
         return;
     SwitchState_l7faec0(self, id, self->current);
 }
 
 // The current state's id, or 5 when there is none.
-static inline s32 CurrentStateId_l7faec0(const UnkFrozenMachine_l7faec0* self) {
+static inline s32 CurrentStateId_l7faec0(const base::StateMachine* self) {
     return self->current ? self->current->id : 5;
 }
 

@@ -1,32 +1,15 @@
 // CYamplotXAIComponent's unit: fn_71006efc80 tries to start the chosen attack (the bite, kind 0, or the
 // step, kind 1) on the actor's target; when none starts, slot 0x220 is told.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
-#include "base/UnkVtableList.h"
 #include "game/CAttack.h"
 #include "game/UnkActor.h"
 #include "game/UnkAttack.h"
-#include "game/UnkQueryNode_l696088.h"
+#include "game/UnkQueryNodeList.h"
 #include "game/UnkQueryRef_l696088.h"
 #include "game/UnkTU2702.h"
 #include "game/UnkTU394.h"
 #include "game/UnkYamplotXAI_l6efc80.h"
 #include "types.h"
-
-// A list of nodes freed through the allocator.
-struct UnkYamplotNodeList_l6efc80 : base::UnkVtableList<void> {
-    ~UnkYamplotNodeList_l6efc80() {
-        vtable = g_unk_7101a21540 + 0x10;
-        UnkQueryNode_l696088* n = static_cast<UnkQueryNode_l696088*>(head);
-        while (n) {
-            UnkQueryNode_l696088* next = n->next;
-            allocator->Free(n);
-            n = next;
-        }
-        count = 0;
-        head = nullptr;
-        tail = nullptr;
-    }
-};
 
 // The query an attack check takes: built by fn_71002c6f80 from the actor and the parameters.
 struct UnkYamplotQuery_l6efc80 {
@@ -36,7 +19,7 @@ struct UnkYamplotQuery_l6efc80 {
     u8 pad_0x10[0x9];
     bool field_0x19;
     u8 pad_0x1a[0xe];
-    UnkYamplotNodeList_l6efc80 nodes;  // 0x28
+    UnkQueryNodeList nodes;  // 0x28
 
     UnkYamplotQuery_l6efc80(UnkActor* actor, void* params) {
         fn_71002c6f80(reinterpret_cast<UnkAttackQuery_ovb0115*>(this), actor, params);

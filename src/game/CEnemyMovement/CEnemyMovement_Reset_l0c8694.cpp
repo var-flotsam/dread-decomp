@@ -12,8 +12,10 @@
 #include "game/CEnemyMovement.h"
 #include "game/CMovementComponent.h"
 #include "game/UnkActionSend.h"
+#include "game/UnkBallHitRef_l5cf2e8.h"
 #include "game/UnkWeakRefAt.h"
 #include "game/behaviortree/CSetAnimDependsOnDirAction.h"
+#include "game/behaviortree/UnkOptVec3_l5a5b98.h"
 #include "game_s2/WeakHandle.h"
 #include "reflected/CCharClassAIComponent.h"
 #include "reflected/CCharClassEnemyMovement.h"
@@ -28,22 +30,10 @@ struct UnkCharacterMovementReset;
 void CCharacterMovement_Reset(UnkCharacterMovementReset* self, bool flag);
 void fn_71006f4d5c(char* p0);
 
-struct UnkResetRef_l0c8694 {
-    UnkRefObject* ptr;
-
-    UnkResetRef_l0c8694() : ptr(nullptr) {}
-    ~UnkResetRef_l0c8694() {
-        if (UnkRefObject* p = ptr) {
-            if (--p->ref_count == 0)
-                p->vf_0x10();
-        }
-    }
-};
-
 // The collision hit fn_7100977e50 fills in (0x48 bytes).
 struct UnkResetHit_l0c8694 {
-    UnkResetRef_l0c8694 object;
-    UnkResetRef_l0c8694 field_0x8;
+    UnkBallHitRef_l5cf2e8 object;
+    UnkBallHitRef_l5cf2e8 field_0x8;
     s32 id;
     Vector3 point;       // 0x14
     Vector3 field_0x20;
@@ -65,17 +55,12 @@ struct UnkOptBool_l0c8694 {
     UnkOptBool_l0c8694() : set(false) {}
 };
 
-struct UnkOptVec3Data_l0c8694 {
-    Vector3 value;
-    bool set;
-};
-
 // A vector that may be unset: constructing it clears the value and the flag.
-struct UnkOptVec3_l0c8694 : UnkOptVec3Data_l0c8694 {
-    UnkOptVec3_l0c8694() : UnkOptVec3Data_l0c8694() {}
+struct UnkOptVec3_l0c8694 : UnkOptVec3_l5a5b98 {
+    UnkOptVec3_l0c8694() : UnkOptVec3_l5a5b98() {}
     void Set(const Vector3& v) {
         value = v;
-        set = true;
+        has = true;
     }
 };
 

@@ -10,6 +10,7 @@
 #include "game/CLifeComponent.h"
 #include "game/UnkBroadphaseObject.h"
 #include "game/UnkCollisionRecord.h"
+#include "game/UnkSpitVec3_3f3e04.h"
 #include "game/UnkTU1370.h"
 #include "game/UnkTU2523.h"
 #include "game_s2/WeakHandle.h"
@@ -23,20 +24,6 @@ struct UnkBase_71003cc474;
 struct UnkEntry;
 
 extern CStrId g_unk_7172721538[] __attribute__((visibility("hidden")));
-
-// A vector copied a component at a time.
-struct UnkVec3_l7ffa70 {
-    f32 x;
-    f32 y;
-    f32 z;
-
-    UnkVec3_l7ffa70& operator=(const UnkVec3_l7ffa70& other) {
-        x = other.x;
-        y = other.y;
-        z = other.z;
-        return *this;
-    }
-};
 
 struct UnkCollider_l7ffa70 {
     u8 pad_0x0[0x6a];
@@ -68,7 +55,7 @@ struct UnkCollisionMsg_l7ffa70 {
     u8 pad_0x0[0x10];
     UnkSourceRef_l7ffa70* source;      // 0x10
     UnkColliderRef_l7ffa70* collider;  // 0x18
-    UnkVec3_l7ffa70 points[4];         // 0x20
+    UnkSpitVec3_3f3e04 points[4];      // 0x20
     u8 pad_0x50[0x8];
     u32 type;  // 0x58
 };
@@ -79,7 +66,7 @@ struct UnkDamageRequest_l7ffa70 {
     WeakHandle* owner;   // 0x10
     u8 pad_0x18[0x48];
     UnkCollider_l7ffa70* collider;  // 0x60
-    UnkVec3_l7ffa70 points[4];      // 0x68
+    UnkSpitVec3_3f3e04 points[4];   // 0x68
     UnkSource_l7ffa70* hit_source;  // 0x98
     u8 pad_0xa0[0x14];
     u32 flags;  // 0xb4

@@ -14,6 +14,7 @@
 #include "game/CEmmyProtoAIComponent.h"
 #include "game/CForcedMovementAreaComponent.h"
 #include "game/UnkAbility.h"
+#include "game/UnkActor.h"
 #include "game/UnkFlagListS7.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTU1501.h"
@@ -109,18 +110,9 @@ struct UnkForcedFlags_l7eaa40 {
 };
 static_assert(sizeof(UnkForcedFlags_l7eaa40) == 0x30, "layout");
 
-struct UnkForcedOwner_l7eaa40 {
-    u8 pad_0x0[0x44];
-    f32 field_0x44;
-    u8 pad_0x48[0xc];
-    f32 field_0x54;
-    u8 pad_0x58[0xc];
-    f32 field_0x64;
-};
-
 struct UnkForcedArea_l7eaa40 {
     u8 pad_0x0[0x18];
-    UnkForcedOwner_l7eaa40* field_0x18;
+    UnkActor* field_0x18;
     u8 pad_0x20[0x20];
     u32 mode;  // 0x40
     u8 pad_0x44[0x5c];

@@ -7,6 +7,7 @@
 #include "base/reflection/CClass.h"
 #include "game/CAbilityGhostAura.h"
 #include "game/CAnimationComponent.h"
+#include "game/UnkActor.h"
 #include "game/UnkAttack.h"
 #include "game/UnkCoreXLink_A2_b73.h"
 #include "game/UnkTU2702.h"
@@ -18,16 +19,9 @@ using base::reflection::ReflectedObject;
 struct UnkAttackBase;
 void fn_71003eb3cc();
 
-struct UnkMagmaRainOwner_A2_b72 {
-    u8 pad_0x0[0x220];
-    UnkWeakTarget* field_0x220;
-    u8 pad_0x228[0x18];
-    ReflectedObject* field_0x240;
-};
-
 struct UnkMagmaRainAttack_A2_b72 {
     u8 pad_0x0[0x8];
-    UnkMagmaRainOwner_A2_b72* owner;
+    UnkActor* owner;
     u8 pad_0x10[0x20];
     u32 field_0x30;
     u32 field_0x34;
@@ -54,9 +48,9 @@ void CBigkranXMagmaRainAttack_Start(UnkMagmaRainAttack_A2_b72* self) {
     fn_71003608ac(reinterpret_cast<UnkAttackBase*>(self));
     self->field_0x30 = 1;
     self->field_0x34 = 1;
-    if (UnkMagmaRainOwner_A2_b72* owner = self->owner) {
-        UnkWeakTarget* track = owner->field_0x220;
-        ReflectedObject* ai = owner->field_0x240;
+    if (UnkActor* owner = self->owner) {
+        UnkWeakTarget* track = static_cast<UnkWeakTarget*>(owner->field_0x220);
+        ReflectedObject* ai = static_cast<ReflectedObject*>(owner->field_0x240);
         if (track) {
             UnkCoreXLink_A2_b73* link = &self->link;
             link->context = self;

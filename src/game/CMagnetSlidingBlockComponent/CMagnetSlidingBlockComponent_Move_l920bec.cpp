@@ -11,21 +11,6 @@
 #include "game/UnkTU437.h"
 #include "types.h"
 
-struct UnkSlideMachine_l920bec {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10();
-    virtual void vf_0x18();
-    virtual void vf_0x20(base::State* previous, base::State* next);
-    virtual void vf_0x28(base::State* current, base::State* next);
-    u64 field_0x8;
-    base::State* current;
-    base::State* previous;
-    base::UnkCountedArray<base::State*, 16> states;
-    s32 pending;
-    bool busy;
-};
-
 // What the rail handle refers to: a counted reference to the rail's object.
 struct UnkSlideRailRef_l920bec : base::RefCounted {
     void* object;  // 0x10
@@ -36,7 +21,7 @@ struct UnkSlidingBlock_l920bec {
     u8 pad_0x8[0x28];
     void* owner;  // 0x30
     u8 pad_0x38[0x280 - 0x38];
-    UnkSlideMachine_l920bec machine;  // 0x280
+    base::StateMachine machine;  // 0x280
     u8 pad_0x330[0x334 - 0x330];
     f32 fTimeToCompleteMovementTowardsEnd;    // 0x334
     f32 fTimeToCompleteMovementTowardsStart;  // 0x338
@@ -70,7 +55,6 @@ struct UnkSlidingBlock_l920bec {
     }
 };
 static_assert(__builtin_offsetof(UnkSlidingBlock_l920bec, machine) == 0x280, "layout");
-static_assert(__builtin_offsetof(UnkSlideMachine_l920bec, pending) == 0xa4, "layout");
 static_assert(__builtin_offsetof(UnkSlidingBlock_l920bec, delay) == 0x344, "layout");
 static_assert(__builtin_offsetof(UnkSlidingBlock_l920bec, rail) == 0x460, "layout");
 
@@ -88,21 +72,22 @@ static inline void* RailObject(UnkSlidingBlock_l920bec* self) {
     return nullptr;
 }
 
-static inline void RequestState(UnkSlideMachine_l920bec* self, s32 id) {
+static inline void RequestState(base::StateMachine* self, s32 id) {
     self->pending = id;
-    if (self->busy)
+    if (self->updating)
         return;
     base::State* current = self->current;
     if (!current || current->id != id) {
-        if (base::State* next = base::FindState(self->states, id)) {
+        base::State** slot;
+        if (base::State* next = base::FindStateSlot(self->states, self->count, id, slot) ? *slot : nullptr) {
             if (current) {
                 current->OnLeave(id);
-                self->vf_0x28(self->current, next);
+                self->OnLeft(self->current, next);
             }
             self->previous = self->current;
             self->current = next;
             next->OnEnter(self->previous ? self->previous->id : 6);
-            self->vf_0x20(self->previous, next);
+            self->OnEntered(self->previous, next);
         }
     }
     self->pending = 6;

@@ -4,6 +4,7 @@
 #include "base/UnkDefaultAllocator.h"
 #include "base/math/UnkSimd.h"
 #include "base/snd/UnkSoundSystemATK.h"
+#include "base/snd/UnkSoundValuePayload.h"
 #include "base/tunable/CTunable.h"
 #include "types.h"
 
@@ -52,11 +53,6 @@ static_assert(__builtin_offsetof(UnkSystem_l0fa05c, mutex) == 0x400568, "layout"
 static_assert(__builtin_offsetof(UnkSystem_l0fa05c, field_0x194) == 0x194, "layout");
 static_assert(__builtin_offsetof(UnkSystem_l0fa05c, dirty) == 0x347, "layout");
 
-struct UnkPayload_l0fa05c {
-    u32 id;
-    f32 value;
-};
-
 static inline f32 Saturate(f32 t) {
     return !(t >= 1.0f) ? t : 1.0f;
 }
@@ -99,7 +95,7 @@ void fn_71000fa05c(UnkSystem_l0fa05c* self, f32 dt) {
     if (self->dirty) {
         self->dirty = false;
         for (s32 i = 0; i < 8; ++i) {
-            UnkPayload_l0fa05c payload;
+            UnkSoundValuePayload payload;
             payload.id = 0x4000000 + i;
             payload.value = self->field_0xe4 * 0.7f * self->field_0xe0 * self->field_0x194[i] * self->field_0x1f4[i];
             fn_71000faac4(system, 0x23, &payload);

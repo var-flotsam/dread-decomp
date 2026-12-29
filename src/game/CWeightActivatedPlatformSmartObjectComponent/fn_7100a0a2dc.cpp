@@ -2,6 +2,7 @@
 // platform's state machine (+0x180) to its "none" state 6, clears the "Finished" flag in the current scenario's blackboard
 // section when it is stored there, and makes the linked usable component unusable.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "base/UnkStrIdTable.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "game/CAbilityShinespark.h"
@@ -84,18 +85,13 @@ struct UnkWapUsableLink_la0a2dc {
     UnkUsableComponent_b49a4* usable;
 };
 
-struct UnkWapValue_la0a2dc {
-    CStrId name;
-    u64 field_0x8;
-};
-
 struct UnkWap_la0a2dc {
     u8 pad_0x0[0xb8];
     UnkWapUsableLink_la0a2dc* usable_link;  // 0xb8
     u8 pad_0xc0[0x180 - 0xc0];
     UnkWapMachine_la0a2dc machine;  // 0x180
     u8 pad_0x230[0x570 - 0x230];
-    UnkWapValue_la0a2dc* values;  // 0x570
+    UnkStrIdTableValue* values;  // 0x570
     u64* keys;
     u32 count;
 };
@@ -142,15 +138,15 @@ void CWeightActivatedPlatformSmartObjectComponent_RequestState6AndClearFinished(
     {
         CStrId section = fn_71011a2fbc(manager->field_0x608);
         u64 index = FinishedIndex(self);
-        UnkWapValue_la0a2dc* values = self->values;
-        stored = fn_71010474f4(blackboard, section, values[index].name);
+        UnkStrIdTableValue* values = self->values;
+        stored = fn_71010474f4(blackboard, section, values[index].id);
     }
     if (stored) {
         CStrId section = fn_71011a2fbc(g_unk_7101d47310->field_0x608);
         u64 index = FinishedIndex(self);
-        UnkWapValue_la0a2dc* values = self->values;
+        UnkStrIdTableValue* values = self->values;
         bool finished = false;
-        SetSectionBool(blackboard, section, reinterpret_cast<UnkPropertyName*>(&values[index].name), &finished);
+        SetSectionBool(blackboard, section, reinterpret_cast<UnkPropertyName*>(&values[index].id), &finished);
     }
 
     if (UnkWapUsableLink_la0a2dc* link = self->usable_link) {

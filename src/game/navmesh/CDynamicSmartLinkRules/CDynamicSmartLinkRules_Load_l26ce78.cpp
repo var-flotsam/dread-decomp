@@ -10,6 +10,7 @@
 #include "base/global/CRntString.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
+#include "base/reflection/CClass.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/UnkPathPairTemp_b45a1.h"
@@ -25,14 +26,6 @@ using base::global::CStrId;
 
 extern template navmesh::CDynamicSmartLinkRule*&
 base::global::CRntVector<navmesh::CDynamicSmartLinkRule*>::GrowAt(u32);
-
-// A registered class's descriptor as the factory reads it: the object's size and its in-place constructor.
-struct UnkRuleType_l26ce78 {
-    u8 pad_0x0[0x18];
-    u64 size;  // 0x18
-    u8 pad_0x20[0x8];
-    void (*construct)(void* object);  // 0x28
-};
 
 // A rule as this reader uses it: its name, its set, and its own read at slot 0x48.
 struct UnkRuleView_l26ce78 {
@@ -103,22 +96,21 @@ bool fn_710026ce78(UnkRuleSet_l26ce78* self) {
         const char* class_name;
         CRntFile_ReadCString(&file, &rule_name);
         CRntFile_ReadCString(&file, &class_name);
-        const UnkRuleType_l26ce78* type;
+        const base::reflection::CType* type;
         {
             // Looks up the reflected type by its name's 64-bit id.
             UnkVersionRegistry* registry = g_unk_7101d4c8d0;
             u64 id = StringCrc64(class_name, __builtin_strlen(class_name));
-            type = reinterpret_cast<const UnkRuleType_l26ce78*>(fn_71000a5118(registry, &id));
+            type = reinterpret_cast<const base::reflection::CType*>(fn_71000a5118(registry, &id));
         }
         if (!type)
             continue;
         UnkRuleView_l26ce78* rule = nullptr;
-        if (fn_710009d50c(reinterpret_cast<const base::reflection::CType*>(type),
-                          navmesh::CDynamicSmartLinkRule::refl_GetClass()) &&
-            type->construct) {
-            void* object = GetDefaultAllocator()->Allocate(type->size, 8, 4);
+        if (fn_710009d50c(type, navmesh::CDynamicSmartLinkRule::refl_GetClass()) &&
+            type->m_construct) {
+            void* object = GetDefaultAllocator()->Allocate(type->m_size, 8, 4);
             if (object)
-                type->construct(object);
+                reinterpret_cast<void (*)(void*)>(type->m_construct)(object);
             rule = static_cast<UnkRuleView_l26ce78*>(object);
         }
         {

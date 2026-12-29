@@ -16,8 +16,9 @@
 #include "game/UnkCollisionRecord.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkGameManagerIdTable.h"
+#include "game/UnkGunView.h"
 #include "game/UnkSwitchObject.h"
-#include "game/behaviortree/CSwitchBetweenAIModesAction.h"
+#include "game/UnkTurnQuery.h"
 #include "game_s2/UnkChozoCommanderAttack.h"
 #include "game_s2/UnkParams.h"
 #include "types.h"
@@ -57,12 +58,6 @@ struct UnkLaserAttack_l4469b4 {
 };
 static_assert(__builtin_offsetof(UnkLaserAttack_l4469b4, switch_count) == 0x80, "layout");
 
-struct UnkLaserGun_l4469b4 : base::reflection::ReflectedObject {
-    bool vf_0x60() {
-        return reinterpret_cast<bool (*)(UnkLaserGun_l4469b4*)>((*reinterpret_cast<void***>(this))[0x60 / 8])(this);
-    }
-};
-
 struct UnkLaserPlayer_l4469b4 {
     u8 pad_0x0[0x2a8];
     UnkStruct_710083e9d4* guns;  // 0x2a8
@@ -71,32 +66,6 @@ struct UnkLaserPlayer_l4469b4 {
 struct UnkLaserPlayerLink_l4469b4 {
     u8 pad_0x0[0x10];
     UnkLaserPlayer_l4469b4* player;
-};
-
-struct UnkLaserTurnQuery_l4469b4 {
-    void** vtable;
-    CVector3D field_0x8;
-    u8 field_0x14;
-    u8 pad_0x15[7];
-    u8 field_0x1c;
-    u8 pad_0x1d[3];
-    u64 field_0x20;
-    u64 field_0x28;
-    u8 field_0x30;
-    u8 pad_0x31[3];
-    u32 field_0x34;
-
-    // Fills the query to turn the actor the way `dir` points.
-    void Set(const CVector3D& dir) {
-        vtable = g_unk_7101a24b58 + 2;
-        field_0x1c = 0;
-        field_0x34 = 0;
-        field_0x20 = 0;
-        field_0x28 = 0;
-        field_0x30 = 0;
-        field_0x8 = dir;
-        field_0x14 = 1;
-    }
 };
 
 static inline f32 Sign(f32 v) {
@@ -125,7 +94,7 @@ static inline UnkStruct_710083e9d4* PlayerGuns() {
 
 // Moves `state` on when the player's power bomb goes off and when it is over.
 static inline void TrackPowerBomb(UnkStruct_710083e9d4* guns, s32& state) {
-    auto* gun = reinterpret_cast<UnkLaserGun_l4469b4*>(
+    auto* gun = reinterpret_cast<UnkGunView*>(
         fn_710083e9d4(guns, reinterpret_cast<const u64*>(&GameManagerIdTable().field_0x4c8), false));
     if (gun && fn_710009d50c(gun->refl_GetDynamicClass(), fn_71008556fc()) && gun->vf_0x60()) {
         if (state == 0)
@@ -179,7 +148,7 @@ void fn_71004469b4(UnkLaserAttack_l4469b4* self, f32 dt) {
                 } else {
                     self->state = 2;
                     if (void* navigation = self->owner->field_0x298) {
-                        UnkLaserTurnQuery_l4469b4 query;
+                        UnkTurnQuery query;
                         CVector3D way;
                         way.x = dir;
                         way.y = 0.0f;

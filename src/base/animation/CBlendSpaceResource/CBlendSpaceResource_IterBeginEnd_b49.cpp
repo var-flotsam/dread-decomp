@@ -5,25 +5,15 @@
 // re-point its cached value through fn_710000c3dc, kept out of line.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkCollectionIter.h"
-#include "base/core/CAsset.h"
 #include "base/UnkDestructors.h"
 #include "base/global/CFilePathStrId.h"
+#include "game/UnkResourceRef_l1757f4.h"
 #include "types.h"
-
-// A counted reference released by its destructor.
-struct UnkBlendIterRef_b49a1 {
-    base::core::CAsset* ptr;
-
-    ~UnkBlendIterRef_b49a1() {
-        if (ptr && --ptr->ref_count == 0)
-            fn_710001737c(ptr);
-    }
-};
 
 struct UnkBlendIterEntry_b49a1 {
     u64 field_0x0;
     base::UnkStrIdMemberOf<g_file_path_pool> field_0x8;
-    UnkBlendIterRef_b49a1 field_0x10;
+    UnkResourceRef_l1757f4 field_0x10;
 };
 static_assert(sizeof(UnkBlendIterEntry_b49a1) == 0x18, "UnkBlendIterEntry_b49a1 layout");
 

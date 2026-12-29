@@ -2,6 +2,7 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CStrId.h"
+#include "base/input/UnkRumblePathId.h"
 #include "base/math/UnkZeroVector3.h"
 #include "game/UnkActor.h"
 #include "game/UnkTU2523.h"
@@ -10,49 +11,12 @@
 #include "game/UnkHyperBeamEffectHandle.h"
 
 using base::global::CStrId;
-using base::global::StringPoolEntry;
-using base::global::StringPool;
 using base::math::CVector3D;
-
-// A file-path id (pool g_file_path_pool) whose count is a plain int.
-struct UnkVibrationPathId_ovb0137 {
-    StringPoolEntry* data;
-
-    explicit UnkVibrationPathId_ovb0137(const base::global::FilePathStrIdBase& other) : data(other.data) {
-        if (&g_file_path_pool->empty != data)
-            ++data->ref_count;
-    }
-    UnkVibrationPathId_ovb0137& operator=(const UnkVibrationPathId_ovb0137& other) {
-        if (other.data != data) {
-            StringPoolEntry* d = other.data;
-            StringPool* pool = g_file_path_pool;
-            if (d != &pool->empty)
-                ++d->ref_count;
-            if (data != &pool->empty) {
-                if (--data->ref_count == 0)
-                    StringPool_Release(pool, data);
-            }
-            data = d;
-        }
-        return *this;
-    }
-    ~UnkVibrationPathId_ovb0137() {
-        if (StringPool* pool = g_file_path_pool) {
-            if (data && data != &pool->empty) {
-                if (--data->ref_count == 0) {
-                    StringPool_Release(pool, data);
-                    pool = g_file_path_pool;
-                }
-            }
-            data = &pool->empty;
-        }
-    }
-};
 
 // What the vibration effect is created from (the effect description of fn_7100d7c614, as
 // src/game/CHyperBeamGun.cpp builds it).
 struct UnkVibrationDesc_ovb0137 {
-    UnkVibrationPathId_ovb0137 path;
+    UnkRumblePathId path;
     u64 field_0x8;
     u32 field_0x10;
     base::math::Vector3 field_0x14;
@@ -75,7 +39,7 @@ struct UnkHyperBeamEffectDesc;
 
 struct UnkPlayVibrationEvent_ovb0137 {
     u8 pad_0x0[0x10];
-    UnkVibrationPathId_ovb0137 path;  // 0x10
+    UnkRumblePathId path;             // 0x10
     CStrId name;                      // 0x18
     u32 eType;
     f32 field_0x24[4];

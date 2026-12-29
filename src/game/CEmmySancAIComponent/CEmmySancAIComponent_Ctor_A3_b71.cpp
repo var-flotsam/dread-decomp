@@ -7,6 +7,7 @@
 #include "base/global/CFilePathStrId.h"
 #include "base/global/StrIdInline.h"
 #include "game/CEmmySancAIComponent.h"
+#include "game/UnkSetBaseVtable.h"
 #include "game/UnkTU341.h"
 #include "game/UnkTU811.h"
 #include "types.h"
@@ -41,12 +42,7 @@ struct UnkSancElem_A3_b71 {
     u8 raw[0x40];
 };
 
-struct UnkSancListVt_A3_b71 {
-    char* vtable;
-    UnkSancListVt_A3_b71() { vtable = reinterpret_cast<char*>(g_unk_7101a20998) + 0x10; }
-};
-
-struct UnkSancListBase_A3_b71 : UnkSancListVt_A3_b71 {
+struct UnkSancListBase_A3_b71 : UnkSetBaseVtable {
     base::global::CRntVector<void*> callables{0xf};
     u32 field_0x30 = 0;
 };

@@ -3,7 +3,6 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <stdio.h>
 
-#include "base/global/timeline/CEvent.h"
 #include "base/input/CRumbleManager/CTunableRumbleManager.h"
 #include "base/input/UnkRumbleChannels.h"
 #include "base/input/UnkRumbleManager.h"
@@ -15,6 +14,7 @@
 #include "game/GUI/CLabel.h"
 #include "game/UnkGuiDisplayObject.h"
 #include "game/UnkGuiLabel.h"
+#include "game/UnkGuiTextFromString.h"
 #include "game/UnkHms.h"
 #include "game/UnkMask.h"
 #include "game/UnkTU23.h"
@@ -24,15 +24,7 @@
 #include "game/sound/CMusicManager/CTunableMusicManager.h"
 #include "types.h"
 
-struct UnkWideStr_0x20;
-
 const u64* fn_7100ddb6b0(u32 kind, bool alternate);
-
-struct UnkResultsText_ldd6328 {
-    UnkGuiText text;
-    explicit UnkResultsText_ldd6328(const char* str) { fn_7100066b38(reinterpret_cast<UnkWideStr_0x20*>(this), str); }
-    ~UnkResultsText_ldd6328() { fn_7100066e44(this); }
-};
 
 struct UnkResultsPanel_ldd6328 {
     u8 pad_0x0[0xb0];
@@ -124,7 +116,7 @@ void fn_7100dd6328(UnkResultsPanel_ldd6328* self) {
     fn_7100081040(seconds < kMaxSeconds ? seconds : kMaxSeconds, &hms);
     sprintf(buf, "%02u:%02u:%02u", hms.hours, hms.minutes, hms.seconds);
     {
-        UnkResultsText_ldd6328 text(buf);
+        UnkGuiTextFromString text(buf);
         fn_71011cdce8(self->field_0x148, false);
         fn_71011cdc30(self->field_0x148, false);
         fn_71011ec468(static_cast<UnkGuiLabel*>(self->field_0x148), text.text, false);
@@ -135,7 +127,7 @@ void fn_7100dd6328(UnkResultsPanel_ldd6328* self) {
     if (self->field_0xe0) {
         u32 count = self->field_0xcc;
         sprintf(buf, "%u", count == 0 ? 0 : count - 1);
-        UnkResultsText_ldd6328 text(buf);
+        UnkGuiTextFromString text(buf);
         fn_71011cdce8(self->field_0x140, false);
         fn_71011cdc30(self->field_0x140, false);
         fn_71011ec468(static_cast<UnkGuiLabel*>(self->field_0x140), text.text, false);

@@ -16,6 +16,7 @@
 #include "game/CCharClassActivatableComponent.h"
 #include "game/CNavMeshItemComponent.h"
 #include "game/CScenario.h"
+#include "game/UnkGameBlackboard.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTU372.h"
 #include "game/UnkTUProperty.h"
@@ -39,11 +40,6 @@ static inline void SetSectionBool(CBlackboard* blackboard, const CStrId& section
     }
 }
 
-struct UnkActionSwitcherValue_b48 {
-    CStrId id;
-    u64 field_0x8;
-};
-
 struct UnkActionSwitcherAnimation_b48;
 
 struct UnkActionSwitcherOwner_b48 {
@@ -61,7 +57,7 @@ struct UnkActionSwitcher_b48 {
     u8 pad_0x0[0x30];
     UnkActionSwitcherOwner_b48* owner;
     u8 pad_0x38[0x18];
-    UnkActionSwitcherValue_b48* values;
+    CGameBBPropID* values;
     u64* keys;
     u32 count;
     u8 pad_0x64[0x1c];
@@ -83,7 +79,7 @@ struct UnkActionSwitcher_b48 {
                     break;
             }
         }
-        UnkActionSwitcherValue_b48* v = values;
+        CGameBBPropID* v = values;
         *value = on;
         SetSectionBool(blackboard, section_id, reinterpret_cast<UnkPropertyName*>(&v[index].id), value);
     }
@@ -105,7 +101,7 @@ void CActionSwitcherComponent_RestoreStateFromBlackboard(UnkActionSwitcher_b48* 
                 break;
         }
     }
-    UnkActionSwitcherValue_b48* values = self->values;
+    CGameBBPropID* values = self->values;
     if (CBlackboard::CSection* section = fn_7101047270(blackboard, section_id)) {
         bool* on = &self->on;
         if (fn_710006d11c(section, &values[index].id, on) && *on) {

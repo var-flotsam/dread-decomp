@@ -8,6 +8,7 @@
 #include "game/CBlackboard.h"
 #include "game/CGrapplePointComponent.h"
 #include "game/CScenario.h"
+#include "game/UnkGameBlackboard.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTUProperty.h"
 #include "game/behaviortree/CBehavior.h"
@@ -16,11 +17,6 @@
 using base::global::CStrId;
 
 // Reads the vector stored under `name` into `out`; false when there is none.
-
-struct UnkGrapplePointValue_b49 {
-    CStrId id;
-    u64 field_0x8;
-};
 
 struct UnkGrapplePoint_b49;
 struct UnkGrapplePointVtable_b49 {
@@ -32,7 +28,7 @@ struct UnkGrapplePointVtable_b49 {
 struct UnkGrapplePoint_b49 {
     UnkGrapplePointVtable_b49* vtable;
     u8 pad_0x8[0x50];
-    UnkGrapplePointValue_b49* values;
+    CGameBBPropID* values;
     u64* keys;
     u32 count;
 

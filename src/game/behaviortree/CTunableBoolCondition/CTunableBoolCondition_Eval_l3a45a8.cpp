@@ -9,10 +9,10 @@
 #include "base/reflection/UnkTunableRegistry.h"
 #include "game/UnkTU57.h"
 #include "game/UnkTU85.h"
+#include "game/UnkTypedValue.h"
 #include "types.h"
 
 using base::global::CStrId;
-using base::reflection::CType;
 using base::reflection::UnkReflTypedPtr;
 using base::reflection::UnkTunableRegistry;
 
@@ -49,11 +49,6 @@ struct UnkTunableClass_l3a45a8 {
 // A reflected object: its class is vtable slot 0.
 struct UnkTunableObject_l3a45a8 {
     virtual UnkTunableClass_l3a45a8* GetClass();
-};
-
-struct UnkTunableValue_l3a45a8 {
-    const CType* type;
-    void* value;
 };
 
 // The registry as the lookup sees it: the tunables and their group names, side by side.
@@ -99,7 +94,7 @@ static inline bool Get(UnkTunableObject_l3a45a8* obj, u64 key, bool* out) {
     UnkReflTypedPtr typed;
     typed.type = reinterpret_cast<char*>(obj->GetClass());
     typed.ptr = obj;
-    UnkTunableValue_l3a45a8 value = {base::reflection::ValueType<bool>(), out};
+    UnkTypedValue value = {base::reflection::ValueType<bool>(), out};
     if (UnkTunableField_l3a45a8* field = cls->FindField(key)) {
         ReadReflectedFieldIntoTypedRef(reinterpret_cast<UnkReflField*>(field), reinterpret_cast<const UnkReflFieldObject*>(&typed),
                       reinterpret_cast<UnkReflValueArg*>(&value));

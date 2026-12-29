@@ -4,6 +4,7 @@
 #include "base/file/CPackManagerDevice.h"
 #include "base/file/IDevice.h"
 #include "base/global/CRntString.h"
+#include "base/global/UnkInlineStorage256.h"
 #include "base/global/UnkTwoStepStrId.h"
 #include "base/snd/CSoundSystem.h"
 #include "base/snd/UnkSoundMgr.h"
@@ -28,6 +29,7 @@
 #include "game/UnkModeFlags.h"
 #include "game/UnkMusicMode.h"
 #include "game/UnkNamedObject.h"
+#include "game/UnkNamedObjectNode.h"
 #include "game/UnkNamedUser.h"
 #include "game/UnkPtrList.h"
 #include "game/UnkPtrListNode.h"
@@ -51,6 +53,7 @@
 #include "game/UnkTU63.h"
 #include "game/UnkTU83.h"
 #include "game/UnkTU99.h"
+#include "game/UnkVec3Bits.h"
 #include "game/nn/time.h"
 #include "game/sound/CMusicManager/CTunableMusicManager.h"
 #include "reflected/base/snd/CSoundSystemATK/CTunableSoundSystemATK.h"
@@ -195,18 +198,11 @@ bool fn_7100e01f08(const char* name, const char* fmt, ...) {
 
 using base::global::CRntString;
 
-// A string (header of 0x30 bytes) with 0x100 bytes of inline storage.
-struct UnkGameManagerStrStorage {
-    void* vtable;
-    u8 pad_0x8[0x100];
-    void* field_0x108;
-    u32 field_0x110;
-};
 struct UnkGameManagerStr {
     const char* data;
     u32 length;
     u8 pad_0xc[0x24];
-    UnkGameManagerStrStorage storage;
+    UnkInlineStorage256 storage;
 
     // The string part (its constructor and destructor run by hand).
     CRntString* Str() { return reinterpret_cast<CRntString*>(this); }
@@ -782,10 +778,6 @@ struct UnkStepCallbacks {
     u32 count;
 };
 
-struct UnkNamedNode_CGameManager {
-    UnkNamedObject* value;
-    UnkNamedNode_CGameManager* next;
-};
 // String equality (the declaration is src/game_s1/fn_71000d4d50.cpp's, over a record of CRntString's size).
 struct UnkCompared_0x30;
 static inline bool Equal(const CRntString* a, const CRntString* b) {
@@ -795,7 +787,7 @@ static inline bool Equal(const CRntString* a, const CRntString* b) {
 // The game manager's members the load reads (game/UnkGameManager.h leaves them as padding).
 struct UnkGameManagerLoad {
     u8 pad_0x0[0x478];
-    UnkNamedNode_CGameManager* field_0x478;
+    UnkNamedObjectNode* field_0x478;
     u8 pad_0x480[0x2c8];
     UnkProfileOpCallback field_0x748;
     UnkStrVector field_0x758;
@@ -868,7 +860,7 @@ s32 fn_7100df99f8(UnkGameManager* self, u32 mode, const UnkProfileOpCallback* ca
         }
         CRntString* scenario = &load->field_0x7f0;
         const CRntString& text = IdText(*reinterpret_cast<CStrId*>(GameManagerIdTable().pad_0x0 + 0x16a8));
-        for (UnkNamedNode_CGameManager* n = load->field_0x478; n; n = n->next) {
+        for (UnkNamedObjectNode* n = load->field_0x478; n; n = n->next) {
             if (Equal(&n->value->name, &text)) {
                 if (UnkNamedObject* object = n->value) {
                     UnkNamedUser* user = fn_7101190890(object, *scenario);
@@ -1027,7 +1019,7 @@ static inline void SetMenuSlot(UnkMainMenu* menu, u32 index, const PropertyBag* 
     }
 }
 
-// The named objects at +0x478 (UnkNamedNode_CGameManager) seen as `T`s.
+// The named objects at +0x478 (UnkNamedObjectNode) seen as `T`s.
 template <class T>
 struct UnkNamedNodeOf {
     T* value;
@@ -1145,24 +1137,14 @@ UnkEnumType* fn_710009fb38();  // refl_GetType<base::global::TRntString128>
 s32 fn_7100dfb930();
 
 // The current checkpoint (an object reference at +0x29b8): three words that name its start point.
-struct UnkCheckpoint {
-    u8 pad_0x0[0x44];
-    u32 field_0x44;
-    u8 pad_0x48[0xc];
-    u32 field_0x54;
-    u8 pad_0x58[0xc];
-    u32 field_0x64;
-};
 struct UnkCheckpointRef {
     u8 pad_0x0[0x10];
-    UnkCheckpoint* obj;
+    UnkActor* obj;
 };
 struct UnkStartPointKey {
     u32 field_0x0;
     u32 field_0x4;
     u32 field_0x8;
-
-    UnkStartPointKey(u32 a, u32 b, u32 c) : field_0x0(a), field_0x4(b), field_0x8(c) {}
 };
 struct UnkStartPoint_CGameManager {
     u8 pad_0x0[0x30];
@@ -1238,8 +1220,11 @@ void fn_7100dfc638(UnkGameManager* self, CBlackboard* blackboard, const CRntStri
     CRntString_Assign(start_name.Str(), start);
     if (!start_name.Str()->data || !start_name.Str()->data[0]) {
         if (values->field_0x29b8) {
-            if (UnkCheckpoint* checkpoint = values->field_0x29b8->obj) {
-                if (UnkStartPoint_CGameManager* point = FindStartPoint(self->field_0x608, UnkStartPointKey(checkpoint->field_0x44, checkpoint->field_0x54, checkpoint->field_0x64)))
+            if (UnkActor* checkpoint = values->field_0x29b8->obj) {
+                if (UnkStartPoint_CGameManager* point = FindStartPoint(
+                        self->field_0x608,
+                        reinterpret_cast<const UnkStartPointKey&>(static_cast<const UnkVec3Bits&>(
+                            UnkVec3Bits::CopyBits(checkpoint->field_0x44, checkpoint->field_0x54, checkpoint->field_0x64)))))
                     CRntString_Assign(start_name.Str(), &IdText(point->name));
             }
         }

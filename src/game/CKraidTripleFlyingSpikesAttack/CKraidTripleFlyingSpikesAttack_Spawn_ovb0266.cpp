@@ -5,6 +5,7 @@
 // (+0x3c0). Returns the entity, or null.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
+#include "base/global/StringPool.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/CScenario.h"
@@ -22,12 +23,6 @@ using base::reflection::ReflectedObject;
 struct UnkActorDefFactory;
 struct UnkPowerUpLifeEntry_b52;
 struct UnkPowerUpLifeType_b52;
-
-struct UnkKraidName_b0266 {
-    u8 unk_0x0[0x10];
-    char text[0x34];
-    u32 use_count;  // 0x44
-};
 
 struct alignas(8) UnkKraidDefType_b0266 {
     u32 id;
@@ -72,9 +67,9 @@ UnkSpikeActor_b0266* fn_71005f8148(UnkKraidTripleAttack_b0266* self, const base:
         UnkKraidDefType_b0266 type;
         UnkActorDefFactory* factory = g_unk_71726a0220;
         u32 type_id = g_unk_7172a0ba48;
-        UnkKraidName_b0266* name = reinterpret_cast<UnkKraidName_b0266*>(id->data);
-        ++name->use_count;
-        const char* text = reinterpret_cast<UnkKraidName_b0266*>(id->data)->text;
+        base::global::StringPoolEntry* name = id->data;
+        ++name->reads;
+        const char* text = reinterpret_cast<const char*>(&id->data->string);
         type.id = type_id;
         actor = reinterpret_cast<UnkSpikeActor_b0266*>(
             fn_710119438c(factory, text, id, reinterpret_cast<const UnkPowerUpLifeType_b52&>(type), nullptr));

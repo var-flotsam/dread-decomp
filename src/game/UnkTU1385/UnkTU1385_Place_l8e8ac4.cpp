@@ -4,6 +4,7 @@
 #include "base/global/CStrId.h"
 #include "base/math/Matrix44.h"
 #include "game/CModelUpdaterComponent.h"
+#include "game/UnkAttachInfo.h"
 #include "game/UnkTU129.h"
 #include "game/UnkTU1382.h"
 #include "game/UnkTU54.h"
@@ -15,13 +16,6 @@ using base::global::StringPoolEntry;
 
 struct UnkMat4f;
 
-struct UnkAttachInfo_l8e8ac4 {
-    u8 pad_0x0[0x4];
-    s32 kind;  // 0x4
-    u8 pad_0x8[0x8];
-    StringPoolEntry* frame;  // 0x10: a string id
-};
-
 struct UnkAttachActor_l8e8ac4 {
     u8 pad_0x0[0x38];
     Transform xform;  // 0x38
@@ -32,7 +26,7 @@ static_assert(__builtin_offsetof(UnkAttachActor_l8e8ac4, model) == 0x228, "layou
 
 struct UnkAttach_l8e8ac4 {
     u8 pad_0x0[0x8];
-    UnkAttachInfo_l8e8ac4* info;    // 0x8
+    UnkAttachInfo* info;            // 0x8
     UnkAttachActor_l8e8ac4* actor;  // 0x10
     u8 pad_0x18[0x4];
     base::math::Vector3 offset;  // 0x1c

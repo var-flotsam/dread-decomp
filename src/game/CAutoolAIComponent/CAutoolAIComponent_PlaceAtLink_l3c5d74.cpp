@@ -6,6 +6,7 @@
 #include "base/ErasedValueVector.h"
 #include "base/reflection/UnkReflStatics.h"
 #include "base/global/CRntVector.h"
+#include "game/UnkLinkBase.h"
 #include "game/UnkTU341.h"
 #include "game/UnkXformNode.h"
 #include "game_s2/WeakHandle.h"
@@ -38,16 +39,7 @@ struct UnkAutoolLinkRef_l3c5d74 {
     }
 };
 
-struct UnkAutoolLinkBase_l3c5d74 {
-    void** vtable;
-    OwnedErasedValueVector path;  // 0x8
-    u32 state;                         // 0x30: 1 not resolved yet, 2 resolved
-
-    UnkAutoolLinkBase_l3c5d74() {}
-    ~UnkAutoolLinkBase_l3c5d74() { vtable = &g_unk_7101a20998[2]; }
-};
-
-struct UnkAutoolLink_l3c5d74 : UnkAutoolLinkBase_l3c5d74 {
+struct UnkAutoolLink_l3c5d74 : UnkLinkBase {
     UnkAutoolLinkRef_l3c5d74 owner;  // 0x38
 
     UnkAutoolLink_l3c5d74(const UnkAutoolLink_l3c5d74& other) {

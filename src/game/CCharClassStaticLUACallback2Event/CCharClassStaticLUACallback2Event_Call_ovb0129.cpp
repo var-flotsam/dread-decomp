@@ -6,30 +6,19 @@
 
 #include "base/UnkAtExit.h"
 #include "base/UnkDestructors.h"
-#include "base/global/CFilePathStrId.h"
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"
+#include "base/global/StringPool.h"
 #include "game/UnkTU0.h"
 #include "types.h"
 
-using base::global::CRntString;
 using base::global::StrIdBase;
 
 extern "C" int __cxa_guard_acquire(u64* guard);
 extern "C" void __cxa_guard_release(u64* guard);
 
-// A string id's pooled data: its text at +0x10 and a count of reads at +0x44.
-struct UnkLuaIdData_b0129 {
-    u8 pad_0x0[0x10];
-    CRntString text;
-    u8 pad_0x40[0x4];
-    s32 reads;
-};
-
 struct UnkLuaId_b0129 {
     base::global::StringPoolEntry* data;
-
-    UnkLuaIdData_b0129* Data() const { return reinterpret_cast<UnkLuaIdData_b0129*>(data); }
 };
 
 // The function-local id "true" and its guard.
@@ -52,16 +41,16 @@ static inline UnkLuaId_b0129& TrueId() {
 }
 
 static inline const char* Text(UnkLuaId_b0129& id) {
-    ++id.Data()->reads;
-    return id.Data()->text.data ? id.Data()->text.data : g_empty_text;
+    ++id.data->reads;
+    return id.data->string.data ? id.data->string.data : g_empty_text;
 }
 
 // Whether the id's text contains the key's (false for the empty id).
 static inline bool Contains(UnkLuaId_b0129& id, UnkLuaId_b0129& key) {
-    ++key.Data()->reads;
-    const char* k = key.Data()->text.data;
-    ++id.Data()->reads;
-    return id.data != &g_string_pool->empty && CRntString_Contains(&id.Data()->text, k);
+    ++key.data->reads;
+    const char* k = key.data->string.data;
+    ++id.data->reads;
+    return id.data != &g_string_pool->empty && CRntString_Contains(&id.data->string, k);
 }
 
 struct UnkLuaCallback2Event_b0129 {

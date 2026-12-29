@@ -19,7 +19,7 @@
 #include "game/UnkHitRef_l632aac.h"
 #include "game/UnkHitVec_l632aac.h"
 #include "game/UnkHit_l632aac.h"
-#include "game/UnkTU365.h"
+#include "game/UnkNearestHitQuery.h"
 #include "game_s2/UnkParams.h"
 #include "types.h"
 
@@ -40,26 +40,6 @@ extern void* g_unk_7101a25b60[];
 // The two sides the fly can face, picked by the way its model looks.
 __attribute__((visibility("hidden"))) extern const Vector3 g_unk_710164a35c;
 __attribute__((visibility("hidden"))) extern const Vector3 g_unk_710164a368;
-
-// The segment query's callback object: the closest hit so far and the segment's origin.
-struct UnkSegmentQuery_l632aac {
-    void** vtable;
-    UnkHit_l632aac hit;
-    bool field_0x50;
-    u32 field_0x54;
-    CVector3D origin;
-    u64 field_0x68;
-
-    explicit UnkSegmentQuery_l632aac(const CVector3D& o) {
-        vtable = g_unk_7101a20fa8 + 2;
-        field_0x50 = false;
-        origin.x = o.x;
-        origin.y = o.y;
-        origin.z = o.z;
-        field_0x68 = 0;
-    }
-    ~UnkSegmentQuery_l632aac() { vtable = g_unk_7101a20ed8 + 2; }
-};
 
 // The dive's tunables: how close the fly has to get, the flattest angle (degrees) and the length.
 struct UnkPoisonFlyTunable_l631c90 : UnkTunable {
@@ -205,7 +185,7 @@ void fn_7100631c90(void* attack) {
         UnkBvhTree* tree = sub ? static_cast<UnkBvhTree*>(sub->field_0x820) : nullptr;
         UnkPoisonFlyMovement_l631c90* movement = self->owner->movement;
         u32 layers = movement->layers;
-        UnkSegmentQuery_l632aac query(self->owner->Pos());
+        UnkNearestHitQuery<UnkHit_l632aac> query(self->owner->Pos());
         UnkShape* shape = fn_7100976588(reinterpret_cast<UnkFlagged*>(movement));
         CVector2D delta;
         fn_710007b430(&delta, &bent);

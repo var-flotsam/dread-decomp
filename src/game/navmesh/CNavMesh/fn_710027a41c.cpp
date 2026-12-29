@@ -6,6 +6,7 @@
 #include "game/UnkNavMeshManager.h"
 #include "game/UnkTU367.h"
 #include "game/navmesh/CNavMesh.h"
+#include "game/navmesh/UnkNavMeshIdList.h"
 #include "types.h"
 
 using base::math::CVector2D;
@@ -35,11 +36,6 @@ struct UnkOwner_710027a41c {
     u32 node_count;                 // 0x408
 };
 
-struct UnkBox2D_710027a41c {
-    CVector2D min;
-    CVector2D max;
-};
-
 struct UnkQuery_710027a41c {
     CVector2D point;
     UnkOwner_710027a41c* owner;
@@ -57,7 +53,7 @@ u16 CNavMesh_FindCellIndexAtPoint(UnkNavMesh* mesh, const CVector2D* point, u32 
     }
 
     UnkQuery_710027a41c query = {{point->x, point->y}, self, 0xffff};
-    UnkBox2D_710027a41c box;
+    UnkNavMeshBox box;
     CVector3D segment[2] = {{point->x, point->y, -3.4028235e38f}, {point->x, point->y, 3.4028235e38f}};
     fn_710007b430(&box.min, &segment[0]);
     fn_710007b430(&box.max, &segment[1]);

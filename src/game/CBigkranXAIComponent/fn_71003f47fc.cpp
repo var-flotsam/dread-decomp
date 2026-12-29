@@ -3,6 +3,7 @@
 // initialised from its own fixed offset into that component. Returns bit 0 of the first step's
 // result.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "base/reflection/CClass.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/UnkBehaviorTree.h"
@@ -13,14 +14,9 @@ using base::reflection::CClass;
 
 typedef u64 u64_a4 __attribute__((aligned(4)));
 
-struct UnkComponent_3f47fc {
-    void** vtable;
-    const CClass* vf_0x0() { return reinterpret_cast<const CClass* (*)(UnkComponent_3f47fc*)>(vtable[0])(this); }
-};
-
 struct UnkSelf_3f47fc {
     u8 pad_0x0[0x10];
-    UnkComponent_3f47fc* field_0x10;
+    base::reflection::ReflectedObject* field_0x10;
     u8 pad_0x18[0x1600];
     u32 field_0x1618;
     u8 pad_0x161c[0x1339c];
@@ -56,9 +52,9 @@ static inline u32 Initialise(UnkSelf_3f47fc* self, void* arg) {
     char* base = reinterpret_cast<char*>(self);
     // The step gets the caller's `arg` (x1), which the original hands it untouched.
     u32 result = CallStep(Step, self, arg);
-    UnkComponent_3f47fc* object = self->field_0x10;
-    UnkComponent_3f47fc* component = nullptr;
-    if (object && fn_710009d50c(object->vf_0x0(), Getter()))
+    base::reflection::ReflectedObject* object = self->field_0x10;
+    base::reflection::ReflectedObject* component = nullptr;
+    if (object && fn_710009d50c(object->refl_GetDynamicClass(), Getter()))
         component = object;
     u64* slot = reinterpret_cast<u64*>(base + Component);
     *slot = reinterpret_cast<u64>(component);

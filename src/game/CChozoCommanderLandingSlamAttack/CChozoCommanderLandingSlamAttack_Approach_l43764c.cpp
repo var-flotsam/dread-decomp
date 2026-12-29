@@ -9,6 +9,7 @@
 #include "game/CCharacterMovement.h"
 #include "game/UnkAIReach.h"
 #include "game/UnkActor.h"
+#include "game/UnkRawPointTarget.h"
 #include "game_s2/UnkParams.h"
 #include "types.h"
 
@@ -25,12 +26,6 @@ extern void* g_unk_7101a25b60[];
 // The two directions the request starts with, picked by the animation's state.
 __attribute__((visibility("hidden"))) extern const base::math::CVector3D g_unk_7101649510;
 __attribute__((visibility("hidden"))) extern const base::math::CVector3D g_unk_710164951c;
-
-// A point target (CAIGotoPointNavigationState::SPointTarget's layout).
-struct UnkSlamPointTarget_l43764c {
-    void** vtable;
-    base::math::CVector3D point;
-};
 
 struct UnkSlamGotoParams_l43764c {
     void** vtable;
@@ -157,7 +152,7 @@ void fn_710043764c(UnkSlamUpdate_A2_b75* update) {
         left = half + arena->left;
         right = arena->right - half;
     }
-    UnkSlamPointTarget_l43764c point;
+    UnkRawPointTarget point;
     point.vtable = g_unk_7101a25b60 + 2;
     point.point.z = z;
     params.field_0x88 = true;

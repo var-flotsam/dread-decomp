@@ -1,13 +1,13 @@
 // Unit 259 (the graphics system): the graphics system's destructor body, its members destroyed
 // last to first.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
-#include "base/core/CAsset.h"
+#include "base/UnkOwnedVector.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "base/math/CVector4D.h"
+#include "game/UnkResourceRef_l1757f4.h"
 #include "types.h"
 
-using base::global::CRntVector;
 using base::global::CStrId;
 
 extern void* unk_7101a1e6e0[];
@@ -40,24 +40,6 @@ struct UnkGfxMap_l1c9070 {
     u8 unk_0x0[0x228];
 
     ~UnkGfxMap_l1c9070() { fn_71001c943c(reinterpret_cast<char*>(this)); }
-};
-
-// A counted reference to a resource.
-struct UnkGfxResRef_l1c9070 {
-    base::core::CAsset* ptr;
-
-    ~UnkGfxResRef_l1c9070() {
-        if (base::core::CAsset* p = ptr) {
-            if (--p->ref_count == 0)
-                fn_710001737c(p);
-        }
-    }
-};
-
-// A vector that frees its array when destroyed.
-template <class T>
-struct UnkOwnedVector_l1c9070 : CRntVector<T> {
-    ~UnkOwnedVector_l1c9070() { this->Free(); }
 };
 
 // A named vector (0x18 bytes).
@@ -119,7 +101,7 @@ struct UnkGfxDisplayMode_l1c9070 {
 // A resource kept under a name.
 struct UnkGfxNamedRes_l1c9070 {
     CStrId name;
-    UnkGfxResRef_l1c9070 resource;  // 0x8
+    UnkResourceRef_l1757f4 resource;  // 0x8
 };
 
 // A count-prefixed list of up to 16 pairs of words and one 64-bit value; destroying it empties it.
@@ -136,20 +118,20 @@ struct UnkGfxDtor_l1c9070 {
     void** vtable;
     UnkGfxNamedVectors_l1c9070 named_vectors;  // 0x8
     u8 pad_0x30[0x30];
-    UnkOwnedVector_l1c9070<UnkGfxDisplayMode_l1c9070> display_modes;  // 0x60
-    UnkOwnedVector_l1c9070<UnkGfxNamedRes_l1c9070> named_resources;  // 0x88
-    UnkOwnedVector_l1c9070<UnkGfxResRef_l1c9070> shader_resources;  // 0xb0
+    UnkOwnedVector<UnkGfxDisplayMode_l1c9070> display_modes;  // 0x60
+    UnkOwnedVector<UnkGfxNamedRes_l1c9070> named_resources;  // 0x88
+    UnkOwnedVector<UnkResourceRef_l1757f4> shader_resources;  // 0xb0
     u8 pad_0xd8[0x317a988 - 0xd8];
     UnkGfxMember_7100168f28 field_0x317a988;
     UnkGfxMember_7100216ef8 field_0x317a9a0;
-    UnkOwnedVector_l1c9070<UnkGfxPairList_l1c9070> pair_lists;  // 0x317a9e0
+    UnkOwnedVector<UnkGfxPairList_l1c9070> pair_lists;  // 0x317a9e0
     u8 pad_0x317aa08[0x68];
     UnkGfxMap_l1c9070 map;  // 0x317aa70
-    UnkGfxResRef_l1c9070 field_0x317ac98;
+    UnkResourceRef_l1757f4 field_0x317ac98;
     u8 pad_0x317aca0[0x2e0];
     CStrId field_0x317af80;
     u8 pad_0x317af88[0x10];
-    UnkGfxResRef_l1c9070 field_0x317af98;
+    UnkResourceRef_l1757f4 field_0x317af98;
     u8 pad_0x317afa0[0x3183628 - 0x317afa0];
     UnkGfxIdTable_l1c9070 field_0x3183628;
 

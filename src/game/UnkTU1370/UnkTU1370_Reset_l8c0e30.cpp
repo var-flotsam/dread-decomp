@@ -1,6 +1,7 @@
 // UnkTU1370 (tools/tu_map.py unit 1370): resets the object fn_71008c0c74 builds: drops its two
 // counted references, clears its flags and values and empties its string ids.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "base/RefCounted.h"
 #include "base/global/CStrId.h"
 #include "game/UnkStaticZero_71726b5354.h"
 #include "game/UnkTU1370.h"
@@ -8,17 +9,10 @@
 
 using base::global::CStrId;
 
-// A counted object deleted through its virtual destructor when the last reference goes.
-struct UnkCounted_l8c0e30 {
-    virtual void vf_0x0();
-    virtual ~UnkCounted_l8c0e30();
-    s32 ref_count;
-};
-
 struct UnkResetTarget_l8c0e30 {
     void** vtable;
-    UnkCounted_l8c0e30* field_0x8;
-    UnkCounted_l8c0e30* field_0x10;
+    base::RefCounted* field_0x8;
+    base::RefCounted* field_0x10;
     bool field_0x18;
     u32 field_0x1c;
     bool field_0x20;
@@ -71,10 +65,10 @@ inline const UnkStaticZero_71726b5354& StaticZero_l8c0e30() {
     return s_value;
 }
 
-static inline void Release(UnkCounted_l8c0e30*& ref) {
-    if (UnkCounted_l8c0e30* old = ref) {
+static inline void Release(base::RefCounted*& ref) {
+    if (base::RefCounted* old = ref) {
         if (--old->ref_count == 0)
-            delete old;
+            old->Delete();
         ref = nullptr;
     }
 }

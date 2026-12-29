@@ -3,6 +3,7 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/UnkSegment2D.h"
 #include "base/spatial/UnkPolygon2D.h"
+#include "game/UnkBox2D.h"
 #include "game/UnkLocalQuery.h"
 #include "game/logic/collision/UnkColliderResult.h"
 #include "game/logic/collision/UnkPolygonHit.h"
@@ -13,11 +14,6 @@ inline const UnkColliderResult& NoContact() {
     static UnkColliderResult s_none;
     return s_none;
 }
-
-struct UnkBox2D {
-    f32 min_x, min_y;
-    f32 max_x, max_y;
-};
 
 bool fn_710012b2c0(const void* b, const UnkBox2D* a, UnkContactBuffer<2>* out, bool flag);
 

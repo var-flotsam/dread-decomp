@@ -11,21 +11,15 @@
 #include "game/UnkTU1111.h"
 #include "game/UnkTU367.h"
 #include "game/malloc.h"
+#include "game/navmesh/UnkNavCellSlot_l27b144.h"
 #include "types.h"
 
 using base::math::CVector2D;
-using Cell = UnkNavMeshCell;
 
 // The mesh, as far as this file reads it, with its 0x70-byte cell records.
-struct UnkCellSlot_l27c298 {
-    Cell cell;
-    u8 pad[0x70 - sizeof(Cell)];
-};
-static_assert(sizeof(UnkCellSlot_l27c298) == 0x70, "UnkCellSlot_l27c298 layout");
-
 struct UnkMeshLayout_l27c298 {
     u8 pad_0x0[0x290];
-    UnkCellSlot_l27c298* cells;  // +0x290
+    UnkNavCellSlot_l27b144* cells;  // +0x290
 };
 
 struct UnkDirectionFilter;  // src/game/UnkDirectionFilter.cpp

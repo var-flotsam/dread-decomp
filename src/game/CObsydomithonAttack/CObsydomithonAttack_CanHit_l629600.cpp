@@ -11,6 +11,7 @@
 #include "game/CObsydomithonAIComponent.h"
 #include "game/UnkActor.h"
 #include "game/UnkActorPosition.h"
+#include "game/UnkAttackOwnerView.h"
 #include "game/UnkPolygonEdgeQuery.h"
 #include "game/UnkTU2523.h"
 #include "game/UnkTUProperty.h"
@@ -31,10 +32,7 @@ struct UnkObsydomithonAI_l629600 {
     UnkPolygon2D area;  // 0x68
 };
 
-struct UnkObsydomithonAttack_l629600 {
-    void** vtable;
-    UnkActor* owner;  // 0x8
-};
+struct UnkObsydomithonAttack_l629600;
 
 static inline u32 EdgeCount(const UnkPolygon2D* p) {
     return p->count - (!p->closed & (p->count != 0));
@@ -69,7 +67,8 @@ static inline bool InArc(f32 angle, f32 centre, f32 arc) {
     return above_start && below_end;
 }
 
-bool fn_7100629600(UnkObsydomithonAttack_l629600* self, f32 angle) {
+bool fn_7100629600(UnkObsydomithonAttack_l629600* attack, f32 angle) {
+    auto* self = reinterpret_cast<UnkAttackOwnerView*>(attack);
     auto* ai = static_cast<ReflectedObject*>(self->owner->field_0x240);
     if (!ai || !fn_710009d50c(ai->refl_GetDynamicClass(), fn_710062c51c()))
         return false;

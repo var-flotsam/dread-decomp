@@ -4,6 +4,7 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "game/UnkEntry_bbd.h"
+#include "game/UnkKraidCreatureVec.h"
 #include "game/UnkRenderManager.h"
 #include "game/UnkTU1161.h"
 #include "game/UnkTU315.h"
@@ -11,12 +12,6 @@
 #include "types.h"
 
 extern void* g_unk_7101a6da10[];
-
-// A vector copied component by component.
-struct UnkVec3_l729978 {
-    f32 x, y, z;
-    UnkVec3_l729978(const UnkVec3_l729978& o) : x(o.x), y(o.y), z(o.z) {}
-};
 
 // A pointer copied on its own.
 struct UnkHandle_l729978 {
@@ -39,7 +34,7 @@ struct UnkItem_l729978;
 struct UnkEntryPart_l729978 {
     UnkPartVtable_l729978 vtable;
     u8 field_0x8[0x2c];
-    UnkVec3_l729978 field_0x34;
+    UnkKraidCreatureVec field_0x34;
     u8 field_0x40[0xc];
     UnkHandle_l729978 field_0x50;
     UnkHandle_l729978 field_0x58;
@@ -53,15 +48,15 @@ struct UnkBillboardEntry_l729978 {
     u8 field_0x10[0x14];
     bool shown;  // 0x24
     u8 field_0x25[0xb];
-    UnkVec3_l729978 pos;  // 0x30
+    UnkKraidCreatureVec pos;  // 0x30
     u32 field_0x3c;
     f32 radius;  // 0x40
     u8 field_0x44[0x2b];
-    UnkVec3_l729978 field_0x70;
-    UnkVec3_l729978 field_0x7c;
-    UnkVec3_l729978 field_0x88;
-    UnkVec3_l729978 field_0x94;
-    UnkVec3_l729978 field_0xa0;
+    UnkKraidCreatureVec field_0x70;
+    UnkKraidCreatureVec field_0x7c;
+    UnkKraidCreatureVec field_0x88;
+    UnkKraidCreatureVec field_0x94;
+    UnkKraidCreatureVec field_0xa0;
     u64 field_0xb0;
     base::global::CRntVector<UnkItem_l729978*> items;  // 0xb8
     u32 field_0xe0;

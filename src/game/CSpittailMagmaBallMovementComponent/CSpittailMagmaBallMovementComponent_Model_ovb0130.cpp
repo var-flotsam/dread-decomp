@@ -9,6 +9,7 @@
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/CSpittailMagmaBallMovementComponent.h"
+#include "game/UnkHandleRef_ea584.h"
 #include "game/UnkModel.h"
 #include "game/UnkRenderManager.h"
 #include "game/UnkTU127.h"
@@ -75,18 +76,6 @@ struct UnkHandlePtr_ovb0130 {
     WeakHandle* p = nullptr;
 };
 
-struct UnkHandleRef_ovb0130 {
-    WeakHandle* p;
-    UnkHandleRef_ovb0130(WeakHandle* h) : p(h) {
-        if (p)
-            ++p->ref_count;
-    }
-    ~UnkHandleRef_ovb0130() {
-        if (p && --p->ref_count == 0)
-            p->vf_0x10();
-    }
-};
-
 struct UnkVulkranAI_ovb0130 {
     u8 pad_0x0[0x14760];
     base::global::CRntVector<UnkHandlePtr_ovb0130> balls;  // 0x14760
@@ -123,7 +112,7 @@ void CSpittailMagmaBallMovementComponent_BeginPlay(UnkSpittailMovement_ovb0130* 
     if (!o || !fn_710009d50c(o->refl_GetDynamicClass(), fn_71006db2b8()))
         return;
     base::global::CRntVector<UnkHandlePtr_ovb0130>& v = reinterpret_cast<UnkVulkranAI_ovb0130*>(o)->balls;
-    UnkHandleRef_ovb0130 ref(fn_7100d78378(self->owner));
+    UnkHandleRef_ea584 ref(fn_7100d78378(self->owner));
     u32 n = v.count;
     u32 capacity = v.capacity;
     if (capacity <= n && v.step != 0)
@@ -134,7 +123,7 @@ void CSpittailMagmaBallMovementComponent_BeginPlay(UnkSpittailMovement_ovb0130* 
     fn_710031da18(reinterpret_cast<UnkSlotArray<UnkTag_710031da18>*>(&v), capacity);
     WeakHandle** slot = &v.data[v.count].p;
     *slot = nullptr;
-    AssignRef(slot, ref.p);
+    AssignRef(slot, ref.handle);
     ++v.count;
 }
 

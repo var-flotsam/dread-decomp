@@ -3,21 +3,14 @@
 // pointers: the entry is found by key; when found, its array's objects are released (count dropped,
 // the object's slot 2 called at zero) and the given array is moved in.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "base/RefCounted.h"
 #include "game/UnkHashKeyObj.h"
 #include "types.h"
-
-
-struct UnkRefObj_b44a1 {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void Release();
-    s32 ref_count;
-};
 
 struct UnkHashKeyObj_b44a1;
 
 struct UnkRefArray_b44a1 {
-    UnkRefObj_b44a1** data;
+    base::RefCounted** data;
     u32 count;
     u32 capacity;
     u32 step;
@@ -58,9 +51,9 @@ void fn_7100244f84(UnkMap_b44a1* self, UnkHashKeyObj_b44a1* const* key, UnkRefAr
     if (dst == value)
         return;
     for (u32 i = 0; i < dst->count; ++i) {
-        if (UnkRefObj_b44a1* p = dst->data[i]) {
+        if (base::RefCounted* p = dst->data[i]) {
             if (--p->ref_count == 0)
-                p->Release();
+                p->Delete();
         }
     }
     dst->count = 0;

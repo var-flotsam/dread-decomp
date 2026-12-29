@@ -4,6 +4,7 @@
 // line, and the temporary's variant reset (state 1 owns an object, fn_7100ef1e1c destroys it and
 // fn_7100083c00 frees it).
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "base/UnkPtrArrayHead.h"
 #include "base/global/CRntVector.h"
 #include "game/UnkTU2577.h"
 #include "types.h"
@@ -60,10 +61,7 @@ struct UnkOwnedIdxIter_b56 {
     ~UnkOwnedIdxIter_b56() { Reset(); }
 };
 
-struct UnkPtrArray_b56 {
-    void** data;
-    u32 count;
-};
+struct UnkPtrArray_b56;
 
 inline void UnkOwnedIdxIterAt_b56(u32 i, void** c, UnkOwnedIter_b55<0>* out) {
     UnkOwnedIdxIter_b56 it(i, c);
@@ -76,9 +74,10 @@ inline void UnkOwnedIdxIterAt_b56(u32 i, void** c, UnkOwnedIter_b55<0>* out) {
 }
 
 void fn_7100fa0cc8(UnkPtrArray_b56* self, UnkOwnedIter_b55<0>* out) {
-    UnkOwnedIdxIterAt_b56(0, self->data, out);
+    UnkOwnedIdxIterAt_b56(0, reinterpret_cast<UnkPtrArrayHead*>(self)->data, out);
 }
 
 void fn_7100fa0d70(UnkPtrArray_b56* self, UnkOwnedIter_b55<0>* out) {
-    UnkOwnedIdxIterAt_b56(self->count, self->data + self->count, out);
+    auto* array = reinterpret_cast<UnkPtrArrayHead*>(self);
+    UnkOwnedIdxIterAt_b56(array->count, array->data + array->count, out);
 }

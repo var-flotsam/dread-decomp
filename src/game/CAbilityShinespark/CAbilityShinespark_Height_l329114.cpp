@@ -9,6 +9,7 @@
 #include "game/UnkActorPosition.h"
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkHandleRef_lc77fec.h"
 #include "game/UnkHitVec_l64b884.h"
 #include "game/UnkTU2510.h"
 #include "game/UnkTU2523.h"
@@ -19,7 +20,6 @@
 #include "game/UnkXformNode.h"
 #include "game/animtree/CAnimTreeControl.h"
 #include "game/animtree/CBoneControl.h"
-#include "game_s2/WeakHandle.h"
 #include "reflected/CCharClassApplyDC_ShinesparkLogicTrack.h"
 #include "types.h"
 
@@ -64,21 +64,9 @@ struct UnkShinespark_l329114 {
     f32 height;  // 0x398
 };
 
-struct UnkHitRef_l329114 {
-    WeakHandle* ptr;
-
-    UnkHitRef_l329114() : ptr(nullptr) {}
-    ~UnkHitRef_l329114() {
-        if (WeakHandle* p = ptr) {
-            if (--p->ref_count == 0)
-                p->vf_0x10();
-        }
-    }
-};
-
 struct UnkCollisionHit_l329114 {
-    UnkHitRef_l329114 object;
-    UnkHitRef_l329114 field_0x8;
+    UnkHandleRef_lc77fec object;
+    UnkHandleRef_lc77fec field_0x8;
     s32 id;
     UnkHitVec_l64b884 point;
     UnkHitVec_l64b884 field_0x20;

@@ -15,6 +15,7 @@
 #include "game/UnkFxObject_ovb0041.h"
 #include "game/UnkGameManagerIdTable.h"
 #include "game/UnkRenderManager.h"
+#include "game/UnkSpitVec3_3f3e04.h"
 #include "game/UnkSwitchObject.h"
 #include "game/UnkTU133.h"
 #include "game/UnkTU134.h"
@@ -42,20 +43,6 @@ struct UnkTileGroupC;
 void fn_7100c9fe00(UnkBreakableTile* self, s32 kind, s32 mode, bool flag, bool force);
 void fn_7100ca35ec(UnkTileGroupC* self, u32 from, u32 kind, s32 a, s32 b);
 
-// A vector copied a component at a time.
-struct UnkVec3_l8472d4 {
-    f32 x;
-    f32 y;
-    f32 z;
-
-    UnkVec3_l8472d4& operator=(const UnkVec3_l8472d4& other) {
-        x = other.x;
-        y = other.y;
-        z = other.z;
-        return *this;
-    }
-};
-
 struct UnkHitObject_l8472d4 {
     u8 pad_0x0[0x10];
     base::reflection::ReflectedObject* object;  // 0x10
@@ -70,9 +57,9 @@ struct UnkBeamHit_l8472d4 {
     UnkHitLink_l8472d4* link;  // 0x0
     u8 pad_0x8[0x8];
     s32 field_0x10;
-    UnkVec3_l8472d4 position;  // 0x14
+    UnkSpitVec3_3f3e04 position;  // 0x14
     u8 pad_0x20[0xc];
-    UnkVec3_l8472d4 direction;  // 0x2c
+    UnkSpitVec3_3f3e04 direction;  // 0x2c
     f32 field_0x38;
     u32 flags;  // 0x3c
 };
@@ -84,9 +71,9 @@ struct UnkDamageRequest_l8472d4 {
     u8 pad_0x10[0x50];
     UnkHitObject_l8472d4* field_0x60;
     s32 field_0x68;
-    UnkVec3_l8472d4 position;     // 0x6c
-    UnkVec3_l8472d4 field_0x78;   // 0x78
-    UnkVec3_l8472d4 direction;    // 0x84
+    UnkSpitVec3_3f3e04 position;    // 0x6c
+    UnkSpitVec3_3f3e04 field_0x78;  // 0x78
+    UnkSpitVec3_3f3e04 direction;   // 0x84
     f32 field_0x90;
     u32 field_0x94;
     UnkHitObject_l8472d4* field_0x98;
@@ -149,11 +136,11 @@ struct UnkHyperBeamGun_l8472d4 {
 
 u32 fn_7100867f38(UnkHyperBeamGun_l8472d4* self);
 
-inline Vector3 Scaled(UnkVec3_l8472d4 v, f32 factor) {
+static inline Vector3 Scaled(UnkSpitVec3_3f3e04 v, f32 factor) {
     return Vector3(v.x * factor, v.y * factor, v.z * factor);
 }
 
-inline Vector3 Minus(UnkVec3_l8472d4 a, const Vector3& b) {
+static inline Vector3 Minus(UnkSpitVec3_3f3e04 a, const Vector3& b) {
     return Vector3(a.x - b.x, a.y - b.y, a.z - b.z);
 }
 
@@ -190,7 +177,7 @@ void fn_71008472d4(UnkHyperBeamGunHits_ovb0127* gun, UnkBeamHitRecord_ovb0127* r
                    bool place_effects) {
     auto* self = reinterpret_cast<UnkHyperBeamGun_l8472d4*>(gun);
     auto* hit = reinterpret_cast<UnkBeamHit_l8472d4*>(record);
-    auto* point = static_cast<const UnkVec3_l8472d4*>(impact);
+    auto* point = static_cast<const UnkSpitVec3_3f3e04*>(impact);
     f32 angle = atan2f(hit->direction.y, hit->direction.x);
     Vector3 at = Minus(hit->position, Scaled(hit->direction, 5.0f));
 

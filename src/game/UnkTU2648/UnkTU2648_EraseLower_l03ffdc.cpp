@@ -1,6 +1,7 @@
 // Unit 2648: erases the entry of a string-id map whose key is the given id's text in lower case; returns
 // whether there was one (fn_710103ffdc).
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "base/UnkTunableLine.h"
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"
 #include "base/global/StringPool.h"
@@ -48,30 +49,8 @@ inline UnkIdNode_l03ffdc* Find_l03ffdc(UnkIdMap_l03ffdc* map, StringPoolEntry* c
     return nullptr;
 }
 
-// A string with 0x100 bytes of inline storage (0x148 bytes).
-struct UnkInlineString_l03ffdc {
-    u8 str[0x30];
-    char* storage_vtable;  // +0x30
-    u8 buffer[0x100];
-    u64 field_0x138;
-    u32 field_0x140;
-
-    CRntString* Str() { return reinterpret_cast<CRntString*>(str); }
-    explicit UnkInlineString_l03ffdc(const char* text) {
-        CRntString_InitWithAllocator(Str(), reinterpret_cast<base::IAllocator*>(&storage_vtable));
-        storage_vtable = reinterpret_cast<char*>(g_inline_string_256_allocator_vtable + 2);
-        field_0x138 = 0;
-        field_0x140 = 0;
-        CRntString_AssignCString(Str(), text);
-    }
-    ~UnkInlineString_l03ffdc() {
-        CRntString_Clear(Str());
-        CRntString_Destroy(Str());
-    }
-};
-
 // `text` with A-Z turned into a-z.
-inline UnkInlineString_l03ffdc LowerCase_l03ffdc(const char* text) {
+inline UnkTunableLine LowerCase_l03ffdc(const char* text) {
     char lower[0x100];
     lower[0] = 0;
     u32 length = __builtin_strlen(text);
@@ -82,7 +61,7 @@ inline UnkInlineString_l03ffdc LowerCase_l03ffdc(const char* text) {
         }
         lower[length] = 0;
     }
-    return UnkInlineString_l03ffdc(lower);
+    return UnkTunableLine(lower);
 }
 
 // A string id built from a string (fn_7100000850), released as CStrId is.

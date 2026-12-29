@@ -3,15 +3,11 @@
 #include "../../game_5821e4/UnkStaticInit.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/TypeObject.h"
+#include "game/UnkHeaderStatics.h"
 
 using namespace unk_static_init;
 
-struct UnkStatics_71007c83f0 {
-    HeaderIds ids;
-    u8 pad_0x18[0x8];
-    u8 field_0x20[8];
-};
-extern UnkStatics_71007c83f0 g_unk_717271bc38 __attribute__((visibility("hidden")));
+extern UnkHeaderStatics g_unk_717271bc38 __attribute__((visibility("hidden")));
 namespace SDropProbabilities { enum class SDir : s32; }
 template <> UnkEnumType base::reflection::TypeObject<SDropProbabilities::SDir, UnkEnumType>::object asm("g_type_SDropProbabilities_SDir");
 void fn_71007c62d4(UnkEnumType* type, const CStrId& name, void (*factory)(), void* arg);

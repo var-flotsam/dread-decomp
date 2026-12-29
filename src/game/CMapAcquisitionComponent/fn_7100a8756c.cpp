@@ -4,6 +4,7 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntString.h"
 #include "base/global/CRntVector.h"
+#include "base/global/StringPool.h"
 #include "base/math/CVector.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "base/snd/CSoundSystem.h"
@@ -31,17 +32,9 @@ struct UnkGameManagerMode_la8756c {
     CRntString mode;  // 0x438
 };
 
-struct UnkMapAcquisitionMusic_la8756c {
-    u8 pad_0x0[0x10];
-    CRntString name;  // 0x10
-    u8 pad_0x40[0x4];
-    u32 use_count;  // 0x44
-};
-static_assert(__builtin_offsetof(UnkMapAcquisitionMusic_la8756c, use_count) == 0x44, "layout");
-
 struct UnkMapAcquisitionClass_la8756c {
     u8 pad_0x0[0x190];
-    UnkMapAcquisitionMusic_la8756c* music;  // 0x190
+    base::global::StringPoolEntry* music;  // 0x190
     u8 pad_0x198[0x1ac - 0x198];
     f32 fade_delay;     // 0x1ac
     f32 fade_duration;  // 0x1b0
@@ -89,8 +82,8 @@ void CMapAcquisitionComponent_StartFadeInAndMainMenuLevelMusic(UnkMapAcquisition
     }
     UnkMapAcquisitionClass_la8756c* char_class = self->char_class;
     void* music = MusicManager();
-    ++char_class->music->use_count;
-    const CRntString* name = &char_class->music->name;
+    ++char_class->music->reads;
+    const CRntString* name = &char_class->music->string;
     UnkMusicMode mode;
     mode.kind = base::reflection::refl_GetZeroValue<0x717274f508>();
     fn_7100fd90d8(-1.0f, -1.0f, music, name, 4, &mode, 0, 0, nullptr);

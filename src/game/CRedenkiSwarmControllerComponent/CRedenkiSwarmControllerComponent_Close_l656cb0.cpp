@@ -3,6 +3,7 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CFlockingSwarmControllerComponent.h"
 #include "game/CRedenkiSwarmControllerComponent.h"
+#include "game/UnkRedenkiArea.h"
 #include "types.h"
 #include "game/SLogicPathNode.h"
 
@@ -14,15 +15,6 @@ struct UnkRedenkiTarget_l656cb0 {
     u32 index;       // 0x54
     u8 pad_0x58[0xc];
     f32 pathOffset;  // 0x64
-};
-
-struct UnkRedenkiArea_l656cb0 {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10();
-    virtual void vf_0x18();
-    virtual void vf_0x20();
-    virtual s32 vf_0x28();
 };
 
 struct UnkRedenkiTuning_l656cb0 {
@@ -38,7 +30,7 @@ struct UnkRedenkiPath_l656cb0 {
 struct UnkRedenkiController_l656cb0 {
     void** vtable;
     u8 pad_0x8[0x80 - 0x8];
-    UnkRedenkiArea_l656cb0* area;  // 0x80
+    UnkRedenkiArea* area;  // 0x80
     u8 pad_0x88[0x2c8 - 0x88];
     UnkRedenkiPath_l656cb0 path;  // 0x2c8
     u8 pad_0x2dc[0x560 - 0x2dc];

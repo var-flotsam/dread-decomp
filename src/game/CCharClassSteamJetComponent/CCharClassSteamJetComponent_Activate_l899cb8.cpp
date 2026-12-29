@@ -12,6 +12,7 @@
 #include "game/CNavMeshItemComponent.h"
 #include "game/CScenario.h"
 #include "game/UnkCollisionRecord.h"
+#include "game/UnkGameBlackboard.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTU1730.h"
 #include "game/UnkTU341.h"
@@ -98,11 +99,6 @@ struct UnkSteamJetEnd_l899cb8 {
     }
 };
 
-struct UnkSteamJetValue_l899cb8 {
-    CStrId id;
-    u64 field_0x8;
-};
-
 struct UnkSteamJet_l899cb8 {
     void** vtable;
     u8 pad_0x8[0x28];
@@ -113,12 +109,12 @@ struct UnkSteamJet_l899cb8 {
     UnkSteamJetEnd_l899cb8 jet;    // 0xf8
     UnkSteamJetEnd_l899cb8 other;  // 0x138
     u8 pad_0x178[0x1c8 - 0x178];
-    UnkSteamJetValue_l899cb8* values;  // 0x1c8
+    CGameBBPropID* values;             // 0x1c8
     u64* keys;                         // 0x1d0
     u32 count;                         // 0x1d8
 
     // The value stored under `property`'s name (one past the end when there is none).
-    UnkSteamJetValue_l899cb8* Find(const UnkProperty& property) {
+    CGameBBPropID* Find(const UnkProperty& property) {
         u64 index = 0;
         u32 n = count;
         if (n) {
@@ -146,7 +142,7 @@ void fn_7100899cb8(UnkSteamJet_l899cb8* self, CBlackboard* blackboard) {
     // The request sent to the jet's animation; the original gives both their own stack slots.
     base::reflection::UnkReflTypeIdArg mode;
     base::reflection::UnkReflTypeIdArg type_id;
-    UnkSteamJetValue_l899cb8* value = self->Find(g_unk_717272c420);
+    CGameBBPropID* value = self->Find(g_unk_717272c420);
     bool& enabled = self->enabled;
     if (fn_710006d11c(section, &value->id, &enabled)) {
         if (self->jet.Target() && self->jet.Target()->actor && self->enabled) {

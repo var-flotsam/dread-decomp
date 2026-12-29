@@ -4,24 +4,20 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkPooledStrId.h"
 #include "base/global/CStrId.h"
+#include "game/UnkWeakHandleArray.h"
 #include "game_s2/WeakHandle.h"
 #include "types.h"
 
 using base::global::StringPoolEntry;
 
-struct UnkHandleArray {
-    WeakHandle** data;
-    u32 count;
-};
-
 struct UnkIdHandles {
     base::UnkPooledString id;
-    UnkHandleArray handles;
+    UnkWeakHandleArray handles;
 };
 
 struct UnkIdHandlesRef {
     base::UnkPooledString* id;
-    UnkHandleArray* handles;
+    UnkWeakHandleArray* handles;
 };
 
 struct UnkHandlesHolder {
@@ -32,7 +28,7 @@ struct UnkHandlesHolder {
     UnkIdHandlesRef& Ref() { return *reinterpret_cast<UnkIdHandlesRef*>(storage); }
 
     base::UnkPooledString& Id() { return kind == 2 ? *Ref().id : Value().id; }
-    UnkHandleArray& Handles() { return kind == 2 ? *Ref().handles : Value().handles; }
+    UnkWeakHandleArray& Handles() { return kind == 2 ? *Ref().handles : Value().handles; }
 };
 
 static inline UnkWeakTarget* Target(WeakHandle* handle) { return handle ? handle->target : nullptr; }
@@ -42,8 +38,8 @@ static inline bool Equal(UnkHandlesHolder* self, UnkHandlesHolder* other) {
     base::UnkPooledString& y = other->Id();
     if (x.data != y.data)
         return false;
-    UnkHandleArray& a = self->Handles();
-    UnkHandleArray& b = other->Handles();
+    UnkWeakHandleArray& a = self->Handles();
+    UnkWeakHandleArray& b = other->Handles();
     if (a.count != b.count)
         return false;
     WeakHandle** p = a.data;

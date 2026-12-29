@@ -22,11 +22,11 @@
 #include "game/UnkBroadphaseObject.h"
 #include "game/UnkCollisionRecord.h"
 #include "game/UnkTU85.h"
+#include "game/UnkTypedValue.h"
 #include "types.h"
 
 using base::color::CColor4F;
 using base::global::CStrId;
-using base::reflection::CType;
 using base::reflection::ReflectedObject;
 using base::reflection::UnkReflTypedPtr;
 
@@ -129,18 +129,13 @@ struct UnkPolypsObject_l5b5b04 {
     virtual UnkPolypsClass_l5b5b04* GetClass();
 };
 
-struct UnkPolypsValue_l5b5b04 {
-    const CType* type;
-    void* value;
-};
-
 // Writes the float at `in` to the object's field named by `key`, if it has one.
 static inline void SetTunable(UnkPolypsObject_l5b5b04* obj, u64 key, f32* in) {
     UnkPolypsClass_l5b5b04* cls = obj->GetClass();
     UnkReflTypedPtr typed;
     typed.type = reinterpret_cast<char*>(obj->GetClass());
     typed.ptr = obj;
-    UnkPolypsValue_l5b5b04 value = {base::reflection::ValueType<f32>(), in};
+    UnkTypedValue value = {base::reflection::ValueType<f32>(), in};
     if (UnkPolypsField_l5b5b04* field = cls->FindField(key))
         SetReflectedFieldValue(reinterpret_cast<UnkReflField*>(field), reinterpret_cast<const UnkReflFieldObject*>(&typed),
                                reinterpret_cast<UnkReflValueArg*>(&value));

@@ -6,21 +6,6 @@
 #include "game/CCharClassMushroomPlatformComponent.h"
 #include "types.h"
 
-struct UnkMushMachine_l88adf0 {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10();
-    virtual void vf_0x18();
-    virtual void vf_0x20(base::State* previous, base::State* next);
-    virtual void vf_0x28(base::State* current, base::State* next);
-    u64 field_0x8;
-    base::State* current;
-    base::State* previous;
-    base::UnkCountedArray<base::State*, 16> states;
-    s32 pending;
-    bool busy;
-};
-
 struct UnkMushHitter_l88adf0 {
     u8 pad_0x0[0xb4];
     u8 flags;
@@ -86,38 +71,38 @@ struct UnkMushPlatform_l88adf0 {
     u8 pad_0x0[0x30];
     UnkMushOwner_l88adf0* owner;  // 0x30
     u8 pad_0x38[0x228];
-    UnkMushMachine_l88adf0 machine;  // 0x260
+    base::StateMachine machine;  // 0x260
     u8 pad_0x310[0x508 - 0x310];
     UnkMushroomLinkTarget_ov110* link;  // 0x508
 };
 static_assert(__builtin_offsetof(UnkMushPlatform_l88adf0, machine) == 0x260, "layout");
-static_assert(__builtin_offsetof(UnkMushMachine_l88adf0, pending) == 0xa4, "layout");
 static_assert(__builtin_offsetof(UnkMushPlatform_l88adf0, link) == 0x508, "layout");
 
 // Switches from `current` to state `id` and clears the pending id.
-static inline void SwitchState_l88adf0(UnkMushMachine_l88adf0* self, s32 id, base::State* current) {
+static inline void SwitchState_l88adf0(base::StateMachine* self, s32 id, base::State* current) {
     if (!current || current->id != id) {
-        if (base::State* next = base::FindState(self->states, id)) {
+        base::State** slot;
+        if (base::State* next = base::FindStateSlot(self->states, self->count, id, slot) ? *slot : nullptr) {
             if (current) {
                 current->OnLeave(id);
-                self->vf_0x28(self->current, next);
+                self->OnLeft(self->current, next);
             }
             self->previous = self->current;
             self->current = next;
             next->OnEnter(self->previous ? self->previous->id : 0x7fffffff);
-            self->vf_0x20(self->previous, next);
+            self->OnEntered(self->previous, next);
         }
     }
     self->pending = 0x7fffffff;
 }
 
 // Asks for state `id` unless the machine is in it already; switches now unless the machine is busy.
-static inline void RequestState_l88adf0(UnkMushMachine_l88adf0* self, s32 id) {
+static inline void RequestState_l88adf0(base::StateMachine* self, s32 id) {
     base::State* current = self->current;
     if (current && current->id == id)
         return;
     self->pending = id;
-    if (self->busy)
+    if (self->updating)
         return;
     SwitchState_l88adf0(self, id, current);
 }

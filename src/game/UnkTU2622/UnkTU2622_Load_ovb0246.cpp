@@ -6,21 +6,13 @@
 #include "base/UnkNamedRegistry.h"
 #include "base/global/CRntString.h"
 #include "game/CGameManager/CTunableGameManager.h"
-#include "game/UnkPtrListNode.h"
+#include "game/UnkClearedPtrList.h"
 #include "game/UnkTU2621.h"
 #include "game/UnkTU2622.h"
 #include "game/UnkTU57.h"
 #include "types.h"
-#include "base/UnkVtableList.h"
 
 using base::global::CRntString;
-
-struct UnkRequestList_b0246 : base::UnkVtableList<UnkPtrListNode> {
-    ~UnkRequestList_b0246() {
-        vtable = reinterpret_cast<void**>(g_unk_7101aa9ac0 + 0x10);
-        Clear();
-    }
-};
 
 // One request (0x208 bytes): the scenario's strings and the blackboards it is given.
 struct UnkLoadEntry_b0246 {
@@ -29,7 +21,7 @@ struct UnkLoadEntry_b0246 {
     CRntString project;   // 0x60
     CRntString s2;        // 0x90
     CRntString s3;        // 0xc0
-    UnkRequestList_b0246 blackboards;  // 0xf0
+    UnkClearedPtrList blackboards;  // 0xf0
     CRntString c;         // 0x120
     bool field_0x150;
     u8 pad_0x151[7];

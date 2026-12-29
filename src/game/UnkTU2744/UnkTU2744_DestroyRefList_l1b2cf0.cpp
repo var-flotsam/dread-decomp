@@ -4,15 +4,11 @@
 #include "base/BlockFreeList.h"
 #include "base/global/CRntVector.h"
 #include "game/UnkTU2744.h"
+#include "game/UnkWeakHandleNode.h"
 #include "game_s2/WeakHandle.h"
 #include "types.h"
 
 extern void* g_unk_7101cb58c8[];  // the derived vtable
-
-struct UnkRefNode_l1b2cf0 {
-    WeakHandle* handle;
-    UnkRefNode_l1b2cf0* next;
-};
 
 struct UnkRefPool_l1b2cf0 {
     char* vtable;
@@ -31,8 +27,8 @@ struct UnkRefPool_l1b2cf0 {
 struct UnkRefList_l1b2cf0 {
     void** vtable;
     u32 count;
-    UnkRefNode_l1b2cf0* head;
-    UnkRefNode_l1b2cf0* tail;
+    UnkWeakHandleNode* head;
+    UnkWeakHandleNode* tail;
     u32 flags;
     base::IAllocator* allocator;
     base::IAllocator* pool_source;
@@ -44,8 +40,8 @@ struct UnkRefList_l1b2cf0 {
 static_assert(sizeof(UnkRefList_l1b2cf0) == 0x80, "placeholder layout");
 
 static inline void FreeNodes(UnkRefList_l1b2cf0* list) {
-    for (UnkRefNode_l1b2cf0* n = list->head; n;) {
-        UnkRefNode_l1b2cf0* next = n->next;
+    for (UnkWeakHandleNode* n = list->head; n;) {
+        UnkWeakHandleNode* next = n->next;
         if (WeakHandle* p = n->handle) {
             if (--p->ref_count == 0)
                 p->vf_0x10();

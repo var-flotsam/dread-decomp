@@ -3,34 +3,29 @@
 // deferring, frees the nodes, clears the list and finishes with fn_71011a9980.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
+#include "game/UnkModelQueueNode.h"
 #include "game/UnkTU2739.h"
 #include "types.h"
 
 struct UnkStruct_71011a91c4;
-struct UnkItem_71011a91c4;
 struct UnkModelManager;
 
 struct UnkQueueOwner;
 
-struct UnkQueueNode {
-    UnkItem_71011a91c4* item;
-    UnkQueueNode* next;
-};
-
 struct UnkQueueOwner {
     u8 pad_0x0[0xc8];
     u32 count;
-    UnkQueueNode* head;
-    UnkQueueNode* tail;
+    UnkModelQueueNode* head;
+    UnkModelQueueNode* tail;
     base::IAllocator* allocator;
 };
 
 void fn_71011aa820(UnkQueueOwner* self) {
     if (self->head) {
-        for (UnkQueueNode* n = self->head; n; n = n->next)
+        for (UnkModelQueueNode* n = self->head; n; n = n->next)
             fn_71011a91c4(reinterpret_cast<UnkModelManager*>(self), n->item, 0);
-        for (UnkQueueNode* n = self->head; n;) {
-            UnkQueueNode* next = n->next;
+        for (UnkModelQueueNode* n = self->head; n;) {
+            UnkModelQueueNode* next = n->next;
             self->allocator->Free(n);
             n = next;
         }

@@ -4,17 +4,12 @@
 #include "base/global/CStrId.h"
 #include "game/CCollisionMaterialCacheComponent.h"
 #include "game/CFXComponent.h"
+#include "game/UnkFXKindEffect.h"
 #include "game/UnkSwitchObject.h"
 #include "game/UnkTU1428.h"
 #include "types.h"
 
 using base::global::StringPoolEntry;
-
-struct UnkFXSwitchEffect {
-    void** vtable;
-    u8 pad_0x8[3];
-    u8 kind;  // 0xb
-};
 
 struct UnkFXSwitchName {
     u8 pad_0x0[0x30];
@@ -22,7 +17,7 @@ struct UnkFXSwitchName {
 };
 
 struct UnkFXSwitchEntry {
-    UnkFXSwitchEffect* effect;
+    UnkFXKindEffect* effect;
     u8 pad_0x8[0x18];
 };
 
@@ -101,7 +96,7 @@ void fn_7101155a74(UnkFXSwitchComponent* self, UnkFXSwitchMessage* msg) {
     UnkFXSwitchItem* end = group->items + group->count;
     for (UnkFXSwitchItem* item = group->items; item != end; ++item) {
         UnkFXSwitchEntry* entry = self->effects.Get(item->name->hash);
-        UnkFXSwitchEffect* effect = entry ? entry->effect : nullptr;
+        UnkFXKindEffect* effect = entry ? entry->effect : nullptr;
         if (!effect || effect->kind != 6)
             continue;
         if (material == item->material) {

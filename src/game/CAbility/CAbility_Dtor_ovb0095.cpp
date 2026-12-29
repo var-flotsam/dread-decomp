@@ -8,6 +8,7 @@
 #include "game/CAbility.h"
 #include "game/CGameObject.h"
 #include "game/CSpecialEnergyComponent.h"
+#include "game/UnkAbilityMember.h"
 #include "types.h"
 
 struct UnkLifeComponent;
@@ -67,18 +68,10 @@ struct UnkAbilityValueHolder_ovb0095 {
 };
 static_assert(sizeof(UnkAbilityValueHolder_ovb0095) == 0x70, "holder size");
 
-struct UnkAbilityMember_ovb0095 {
-    void** vtable;
-    u64 field_0x8;
-    u64 field_0x10;
-    u64 field_0x18;
-    u32 field_0x20;
-};
-
 struct UnkAbility_ovb0095 {
     void** vtable;
     u64 field_0x8;
-    UnkAbilityMember_ovb0095 member;  // 0x10
+    UnkAbilityMember member;          // 0x10
     u8 pad_0x38[0xb0];
     UnkAbilityValueHolder_ovb0095 holders[6];  // 0xe8
 

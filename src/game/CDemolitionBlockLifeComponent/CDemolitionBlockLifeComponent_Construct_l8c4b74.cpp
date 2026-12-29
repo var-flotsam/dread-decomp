@@ -6,6 +6,7 @@
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
+#include "base/global/UnkPoolCopiedId.h"
 #include "game/CAbilityGhostAura.h"
 #include "game/CDemolitionBlockLifeComponent.h"
 #include "game/CGameLink.h"
@@ -14,32 +15,15 @@
 #include "types.h"
 
 using base::global::CRntVector;
-using base::global::StringPool;
-using base::global::StringPoolEntry;
 
 struct CActor;
 
 void fn_71008c8ca8(void* self);
 
-// A string id copied from a global id, its count incremented unless it is the pool's empty string.
-struct UnkDemolitionId_l8c4b74 {
-    StringPoolEntry* data;
-
-    UnkDemolitionId_l8c4b74(const base::global::StrIdBase& other, StringPool* const& pool) : data(other.data) {
-        if (&pool->empty != data)
-            ++data->ref_count;
-    }
-    UnkDemolitionId_l8c4b74(const base::global::FilePathStrIdBase& other, StringPool* const& pool)
-        : data(other.data) {
-        if (&pool->empty != data)
-            ++data->ref_count;
-    }
-};
-
 // A name and a file path, both empty, and a cleared word.
 struct UnkDemolitionRecord_l8c4b74 {
-    UnkDemolitionId_l8c4b74 name;
-    UnkDemolitionId_l8c4b74 path;
+    UnkPoolCopiedId name;
+    UnkPoolCopiedId path;
     u64 field_0x10;
 
     UnkDemolitionRecord_l8c4b74()

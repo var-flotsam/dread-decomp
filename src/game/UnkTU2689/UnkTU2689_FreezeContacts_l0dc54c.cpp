@@ -14,6 +14,7 @@
 #include "game/UnkBroadphaseObject.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkMove_b152.h"
+#include "game/UnkSpitVec3_3f3e04.h"
 #include "game/UnkTU1370.h"
 #include "game/UnkTU2523.h"
 #include "game/UnkTU2553.h"
@@ -34,29 +35,15 @@ struct UnkSpanArg_b152 {
     u64 count;
 };
 
-// A vector copied a component at a time.
-struct UnkVec3_l0dc54c {
-    f32 x;
-    f32 y;
-    f32 z;
-
-    UnkVec3_l0dc54c& operator=(const UnkVec3_l0dc54c& other) {
-        x = other.x;
-        y = other.y;
-        z = other.z;
-        return *this;
-    }
-};
-
 // A contact's segment: its two ends and the position along it.
 struct UnkSegment_l0dc54c {
     f32 field_0x0;
     f32 field_0x4;
     f32 field_0x8;
     f32 field_0xc;
-    UnkVec3_l0dc54c start;  // 0x10
-    UnkVec3_l0dc54c end;    // 0x1c
-    f32 t;                  // 0x28
+    UnkSpitVec3_3f3e04 start;  // 0x10
+    UnkSpitVec3_3f3e04 end;    // 0x1c
+    f32 t;                     // 0x28
     f32 field_0x2c;
 
     UnkSegment_l0dc54c& operator=(const UnkSegment_l0dc54c& other) {
@@ -73,7 +60,7 @@ struct UnkSegment_l0dc54c {
 
     // Turns the segment round.
     void Reverse() {
-        const UnkVec3_l0dc54c old_start = start;
+        const UnkSpitVec3_3f3e04 old_start = start;
         start = end;
         end = old_start;
         t = 1.0f - t;

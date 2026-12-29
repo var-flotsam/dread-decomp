@@ -10,6 +10,7 @@
 #include "game/UnkBroadphaseObject.h"
 #include "game/UnkCallback_kr.h"
 #include "game/UnkCollisionRecord.h"
+#include "game/UnkCoreXQuery.h"
 #include "game/UnkTU0.h"
 #include "game/UnkTU2702.h"
 #include "game/UnkTU2730.h"
@@ -27,12 +28,6 @@ struct UnkTentacleOwner_ovb0132;
 struct UnkHidrogigaActivator_ovb0036;
 struct UnkHidrogigaActivator_b44a2;
 struct UnkShootActivatorHidrogiga_b47;
-
-struct UnkCoreXQuery_A2_b73 {
-    u8 pad_0x0[0x8];
-    WeakHandle** field_0x8;
-    u32 field_0x10;
-};
 
 void fn_71003aff64(UnkCoreXAI_A2_b73* self, u32 a, u32 b);
 UnkCollisionObject* fn_7100709c8c(UnkTentacleCollider_ovb0132* self, UnkTentacleOwner_ovb0132* owner,

@@ -6,6 +6,7 @@
 #include "base/math/CVectorOps.h"
 #include "base/math/Vector3.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkPlasmaRef_l6b5c00.h"
 #include "game/UnkTU2510.h"
 #include "game/UnkTU365.h"
 #include "game/UnkVec3fOps.h"
@@ -30,24 +31,11 @@ struct UnkBeamGun_l82fab0 {
 
 struct UnkHitObject_l82fab0 : base::RefCounted {};
 
-// A reference to a counted object, released when the count drops to zero.
-struct UnkHitRef_l82fab0 {
-    UnkHitObject_l82fab0* ptr;
-
-    UnkHitRef_l82fab0() : ptr(nullptr) {}
-    ~UnkHitRef_l82fab0() {
-        if (UnkHitObject_l82fab0* p = ptr) {
-            if (--p->ref_count == 0)
-                p->Delete();
-        }
-    }
-};
-
 // A collision hit (0x48 bytes): the object hit, a second reference, an id, the point, two vectors, the
 // fraction of the segment travelled and flags.
 struct UnkHit_l82fab0 {
-    UnkHitRef_l82fab0 object;
-    UnkHitRef_l82fab0 field_0x8;
+    UnkPlasmaRef_l6b5c00<UnkHitObject_l82fab0> object;
+    UnkPlasmaRef_l6b5c00<UnkHitObject_l82fab0> field_0x8;
     s32 id;
     Vector3 point;
     Vector3 field_0x20;

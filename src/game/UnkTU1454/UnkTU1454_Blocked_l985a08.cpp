@@ -8,6 +8,7 @@
 #include "game/UnkGameManager.h"
 #include "game/UnkMatrix44_7100078c9c.h"
 #include "game/UnkNpc_b0248.h"
+#include "game/UnkRecord.h"
 #include "game/UnkTU2510.h"
 #include "game/UnkTU54.h"
 #include "game/UnkTarget_b0248.h"
@@ -42,27 +43,21 @@ static inline void ReleaseRef_l985a08(UnkRefObject* p) {
 }
 
 #pragma pack(push, 4)
-struct UnkHitRecord_l985a08 {
-    UnkRefObject* first;
-    UnkRefObject* second;
-    u8 pad_0x10[0x38];
-};
-
 // The hits of one query (vtable g_unk_7101a75548), up to 16.
 struct UnkHitList_l985a08 {
     void** vtable;
     u32 count;
-    u8 storage[16 * sizeof(UnkHitRecord_l985a08)];  // 0xc
+    u8 storage[16 * sizeof(UnkRecord)];  // 0xc
 
     UnkHitList_l985a08() : count(0) {}
 
-    UnkHitRecord_l985a08* items() { return reinterpret_cast<UnkHitRecord_l985a08*>(storage); }
+    UnkRecord* items() { return reinterpret_cast<UnkRecord*>(storage); }
 
     ~UnkHitList_l985a08() {
         vtable = g_unk_7101a75548 + 2;
         for (u64 i = 0; i < count; i++) {
-            ReleaseRef_l985a08(items()[i].second);
-            ReleaseRef_l985a08(items()[i].first);
+            ReleaseRef_l985a08(items()[i].field_0x8);
+            ReleaseRef_l985a08(items()[i].field_0x0);
         }
         count = 0;
     }
@@ -89,7 +84,7 @@ struct UnkHitVisitor_l985a08 : UnkHitList_l985a08 {
     }
 };
 #pragma pack(pop)
-static_assert(sizeof(UnkHitRecord_l985a08) == 0x48, "record");
+static_assert(sizeof(UnkRecord) == 0x48, "record");
 static_assert(__builtin_offsetof(UnkHitVisitor_l985a08, dirs) == 0x48c, "visitor");
 
 bool IsCircleAtTargetPositionFreeOfCollision(UnkNpc_b0248* self, UnkTarget_b0248* target) {

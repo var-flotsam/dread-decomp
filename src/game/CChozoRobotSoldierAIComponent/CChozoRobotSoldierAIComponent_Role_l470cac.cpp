@@ -5,6 +5,7 @@
 #include "game/UnkActor.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkManager_71726af468.h"
+#include "game/UnkSoldierList.h"
 #include "game/UnkTU1501.h"
 #include "game/UnkTU2702.h"
 #include "types.h"
@@ -15,19 +16,6 @@ struct UnkManagerView_l470cac {
     UnkActor* actor;
 
     bool IsCurrent(const UnkActor* other) const { return actor == other; }
-};
-
-struct UnkSoldierEntry_l470cac {
-    u8 pad_0x0[0x10];
-    UnkRobotSoldierAI_A2_b69* ai;
-};
-
-struct UnkSoldierList_l470cac {
-    UnkSoldierEntry_l470cac** data;
-    u32 count;
-
-    UnkSoldierEntry_l470cac** begin() { return data; }
-    UnkSoldierEntry_l470cac** end() { return data + count; }
 };
 
 struct UnkRobotSoldierAI_l470cac {
@@ -84,7 +72,7 @@ u32 fn_7100470cac(UnkRobotSoldierAI_l470cac* self) {
     if (!IsCurrent(self))
         return 1;
     UnkActor* target = fn_7100d7c990(self->owner);
-    UnkSoldierList_l470cac* soldiers = reinterpret_cast<UnkSoldierList_l470cac*>(
+    UnkSoldierList* soldiers = reinterpret_cast<UnkSoldierList*>(
         fn_7100de94cc(g_unk_7101d47310, reinterpret_cast<const u64*>(g_unk_71726cca00)));
 
     if (soldiers->count >= 2 && IsCurrent(self)) {
@@ -104,8 +92,8 @@ u32 fn_7100470cac(UnkRobotSoldierAI_l470cac* self) {
     if (TargetIsBusy(target) && !self->field_0x3f)
         return 1;
     bool any_busy = false;
-    for (UnkSoldierEntry_l470cac* entry : *soldiers) {
-        const bool busy = fn_71011057fc(entry ? entry->ai : nullptr);
+    for (UnkSoldierEntry* entry : *soldiers) {
+        const bool busy = fn_71011057fc(entry ? static_cast<UnkRobotSoldierAI_A2_b69*>(entry->ai) : nullptr);
         any_busy |= busy;
         if (busy)
             break;

@@ -4,6 +4,7 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkClassGetters.h"
+#include "game/UnkAnimKey_l38ce9c.h"
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkGameManagerIdTable.h"
 #include "game/UnkTU2702.h"
@@ -17,12 +18,6 @@ using base::global::CStrId;
 
 struct UnkSelf;
 struct UnkHandler_38d520;
-
-// An animation key: the hash of a name.
-struct UnkAnimKey_l38ce9c {
-    u64 hash;
-    explicit UnkAnimKey_l38ce9c(const CStrId& name) : hash(name.data->Key()) {}
-};
 
 // Play flags, passed by value.
 struct UnkPlayFlags_l38c8c0 {

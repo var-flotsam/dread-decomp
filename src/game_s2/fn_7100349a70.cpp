@@ -2,22 +2,19 @@
 // holding two reference-counted pointers at its start): sets its vtable, releases both pointers of
 // every record and empties the array.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
-#include "game/UnkRecord.h"
+#include "game/UnkHitRecordList.h"
 #include "game/UnkTU437.h"
 #include "game_s2/WeakHandle.h"
 
-struct __attribute__((packed)) UnkSelf_349a70 {
-    void** vtable;
-    u32 field_0x8;
-    UnkRecord field_0xc[1];
-};
+struct UnkSelf_349a70;
 
 static inline void Release(UnkRefObject* p) {
     if (p && --p->ref_count == 0)
         p->vf_0x10();
 }
 
-void fn_7100349a70(UnkSelf_349a70* self) {
+void fn_7100349a70(UnkSelf_349a70* list) {
+    UnkHitRecordList* self = reinterpret_cast<UnkHitRecordList*>(list);
     self->vtable = g_unk_7101a23c58 + 2;
     for (u64 i = 0; i < self->field_0x8; i++) {
         Release(self->field_0xc[i].field_0x8);

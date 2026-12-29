@@ -4,6 +4,7 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <string.h>
 
+#include "base/UnkTunableLine.h"
 #include "base/global/CRntString.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
@@ -11,27 +12,6 @@
 
 using base::global::CRntString;
 using base::global::CStrId;
-
-// A string with 0x100 bytes of inline storage (0x148 bytes).
-struct UnkInlineString_l1ce6e8 {
-    u8 str[0x30];
-    char* storage_vtable;  // +0x30
-    u8 buffer[0x100];
-    u64 field_0x138;
-    u32 field_0x140;
-
-    CRntString* Str() { return reinterpret_cast<CRntString*>(str); }
-    UnkInlineString_l1ce6e8() {
-        CRntString_InitWithAllocator(Str(), reinterpret_cast<base::IAllocator*>(&storage_vtable));
-        storage_vtable = reinterpret_cast<char*>(g_inline_string_256_allocator_vtable + 2);
-        field_0x138 = 0;
-        field_0x140 = 0;
-    }
-    ~UnkInlineString_l1ce6e8() {
-        CRntString_Clear(Str());
-        CRntString_Destroy(Str());
-    }
-};
 
 struct UnkDisplayResource_l1ce6e8;
 struct UnkDisplayResourceSet_l1ce6e8;
@@ -100,7 +80,7 @@ void fn_71011ce6e8(UnkDisplayObject_l1ce6e8* self, const char* name, bool flag) 
 
     UnkDisplayResource_l1ce6e8** found;
     {
-        UnkInlineString_l1ce6e8 key;
+        UnkTunableLine key;
         CRntString_AssignCString(key.Str(), lower);
         found = fn_7100b068d4(resources, key.Str());
     }

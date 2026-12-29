@@ -3,11 +3,11 @@
 // link at +0x3b8, unless either one is resolved to a dead target.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/ErasedValueVector.h"
-#include "base/CountedRef.h"
 #include "base/global/CRntVector.h"
 #include "base/reflection/UnkReflValue.h"
 #include "game/CCentralUnitAIComponent.h"
-#include "game/UnkTU341.h"
+#include "game/UnkAssignedLinkHandle.h"
+#include "game/UnkLinkBase.h"
 #include "types.h"
 
 using base::reflection::UnkReflValue;
@@ -16,27 +16,8 @@ struct UnkLinkTarget_la1c634 : base::RefCounted {
     void* field_0x10;
 };
 
-// The resolved handle, assigned out of line.
-struct UnkLinkHandle_la1c634 {
-    base::CountedRef handle;
-    UnkLinkHandle_la1c634& operator=(const UnkLinkHandle_la1c634& other) {
-        const base::CountedRef* from = &other.handle;
-        fn_710031d208(&handle, from);
-        return *this;
-    }
-};
-
-struct UnkLinkBase_la1c634 {
-    void** vtable;
-    OwnedErasedValueVector path;  // 0x8
-    u32 state;                       // 0x30: 1 not resolved yet, 2 resolved
-
-    UnkLinkBase_la1c634() {}
-    ~UnkLinkBase_la1c634() { vtable = &g_unk_7101a20998[2]; }
-};
-
-struct UnkLink_la1c634 : UnkLinkBase_la1c634 {
-    UnkLinkHandle_la1c634 owner;  // 0x38
+struct UnkLink_la1c634 : UnkLinkBase {
+    UnkAssignedLinkHandle owner;  // 0x38
 
     UnkLink_la1c634(const UnkLink_la1c634& other) {
         state = 0;

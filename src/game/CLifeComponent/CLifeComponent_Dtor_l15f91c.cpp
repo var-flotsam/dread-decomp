@@ -6,6 +6,7 @@
 #include "base/global/CRntVector.h"
 #include "game/CLifeComponent.h"
 #include "game/UnkComponent.h"
+#include "game/UnkListSet.h"
 #include "types.h"
 
 using base::global::CRntString;
@@ -26,27 +27,6 @@ struct UnkLifeShared_l15f91c {
     u32 refcount;  // 0x8
 };
 
-// Three lists; the first holds the addresses of slots that refer back to this set.
-struct UnkLifeListSet_l15f91c {
-    CRntVector<void**> slots;
-    CRntVector<void*> field_0x28;
-    CRntVector<void*> field_0x50;
-    u8 pad_0x78[0x8];
-
-    void Release() {
-        void*** end = slots.data + slots.count;
-        for (void*** it = slots.data; it != end; ++it)
-            **it = nullptr;
-        slots.Clear();
-        field_0x28.Clear();
-        field_0x50.Clear();
-        field_0x50.Free();
-        field_0x28.Free();
-        slots.Free();
-    }
-};
-static_assert(sizeof(UnkLifeListSet_l15f91c) == 0x80, "UnkLifeListSet_l15f91c layout");
-
 struct UnkLifeComponent_l15f91c {
     void** vtable;
     u8 pad_0x8[0x40];
@@ -55,7 +35,7 @@ struct UnkLifeComponent_l15f91c {
     CRntString root_name;  // 0x80
     CRntString field_0xb0;
     u8 pad_0xe0[0x38];
-    UnkLifeListSet_l15f91c sets[2];  // 0x118
+    UnkListSet sets[2];  // 0x118
     CRntVector<UnkLifeEntry_l15f91c> entries;  // 0x218
 };
 static_assert(__builtin_offsetof(UnkLifeComponent_l15f91c, root_name) == 0x80, "layout");

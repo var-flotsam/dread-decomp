@@ -11,21 +11,16 @@
 #include "game/UnkTU1450.h"
 #include "game/UnkTU1452.h"
 #include "game/UnkXformNode.h"
+#include "reflected/CInputComponent.h"
 #include "types.h"
 
 struct UnkActor_l981160;
-
-struct UnkDirection_l980de0 {
-    u8 pad_0x0[0x9ec];
-    f32 x;  // 0x9ec
-    f32 y;  // 0x9f0
-};
 
 struct UnkOwner_l980de0 {
     u8 pad_0x0[0x38];
     Transform xform;  // 0x38
     u8 pad_0x94[0x1d8 - 0x94];
-    UnkDirection_l980de0* direction;  // 0x1d8
+    CInputComponent* direction;  // 0x1d8
 };
 static_assert(__builtin_offsetof(UnkOwner_l980de0, direction) == 0x1d8, "layout");
 
@@ -108,9 +103,9 @@ void fn_7100980de0(UnkUnit1452_b56* self) {
     }
 
     f32 dx, dy;
-    if (UnkDirection_l980de0* direction = owner->direction) {
-        dx = direction->x;
-        dy = direction->y;
+    if (CInputComponent* direction = owner->direction) {
+        dx = direction->move.direction.x;
+        dy = direction->move.direction.y;
     } else {
         dx = dy = 0.0f;
     }

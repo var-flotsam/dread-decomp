@@ -12,6 +12,7 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 
 #include "base/global/CRntVector.h"
+#include "base/math/UnkProjected2D.h"
 #include "base/math/UnkScaleTolerance.h"
 #include "game/UnkBox2D.h"
 #include "game/UnkContact2D.h"
@@ -589,11 +590,6 @@ bool fn_710012e5c0(const UnkBox2D* box, const UnkVec2Result* delta, const UnkCir
     return false;
 }
 
-// A 3D vector's x and y (fn_710007b430), as a temporary.
-struct UnkProjected : CVector2D {
-    explicit UnkProjected(const CVector3D& v) { fn_710007b430(this, &v); }
-};
-
 static inline CVector3D UnkLiftAt(const UnkVec2Result& v, const CVector2D& origin) {
     return CVector3D{v.x + origin.x, v.y + origin.y, 0.0f};
 }
@@ -611,9 +607,9 @@ bool fn_710012bb00(const UnkSegment2D* segment, const UnkOrientedBox2D* box, Unk
     UnkBox2D aabb = {x0, y0, x1, y1};
     bool hit = fn_710012b7f0(&seg, &aabb, out, 2);
     if (out && hit) {
-        out->SetPoint(UnkLiftAt(box->ToWorld(UnkProjected(out->point)), box->center));
-        out->SetNormalA(box->ToWorld(UnkProjected(out->normal_a)));
-        out->SetNormalB(box->ToWorld(UnkProjected(out->normal_b)));
+        out->SetPoint(UnkLiftAt(box->ToWorld(UnkProjected2D(out->point)), box->center));
+        out->SetNormalA(box->ToWorld(UnkProjected2D(out->normal_a)));
+        out->SetNormalB(box->ToWorld(UnkProjected2D(out->normal_b)));
     }
     return hit;
 }
@@ -694,9 +690,9 @@ bool fn_710012d960(const UnkSegment2D* segment, const CVector2D* delta, const Un
         out->normal_b.x = ax;
         out->normal_b.y = ay;
         out->normal_b.z = az;
-        out->SetPoint(UnkLiftAt(box->ToWorld(UnkProjected(out->point)), box->center));
-        out->SetNormalA(box->ToWorld(UnkProjected(out->normal_a)));
-        out->SetNormalB(box->ToWorld(UnkProjected(out->normal_b)));
+        out->SetPoint(UnkLiftAt(box->ToWorld(UnkProjected2D(out->point)), box->center));
+        out->SetNormalA(box->ToWorld(UnkProjected2D(out->normal_a)));
+        out->SetNormalB(box->ToWorld(UnkProjected2D(out->normal_b)));
     }
     return hit;
 }

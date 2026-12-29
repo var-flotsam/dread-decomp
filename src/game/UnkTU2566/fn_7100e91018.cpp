@@ -4,13 +4,10 @@
 #include "game/UnkMinimapManagerView.h"
 #include "game/UnkTU2566.h"
 #include "game/UnkTU2567.h"
+#include "game_s2/UnkKeyBody.h"
 #include "types.h"
 
-struct UnkKeyHolder_le91018 {
-    u8 pad_0x0[0x30];
-    u32 id_lo;
-    u32 id_hi;
-};
+struct UnkKeyHolder_le91018;
 
 struct UnkRecordTable_le91018 {
     u8 pad_0x0[0xd64210];
@@ -22,7 +19,8 @@ struct UnkRecordTable_le91018 {
 // NON_MATCHING(minor): the same instructions in another order or with other registers; passes tools/equiv_test.py.
 void* fn_7100e91018(UnkRecordTable_le91018* self, UnkKeyHolder_le91018** keyRef, u32 index) {
     if (self->bucket_count) {
-        u32 hash = (*keyRef)->id_lo ^ (*keyRef)->id_hi;
+        auto* key = reinterpret_cast<const UnkKeyBody*>(*keyRef);
+        u32 hash = key->field_0x30 ^ key->field_0x34;
         u32 bucket = hash % self->modulus;
         if (bucket < self->bucket_count) {
             UnkMinimapIconNode* node = *reinterpret_cast<UnkMinimapIconNode**>(

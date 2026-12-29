@@ -4,6 +4,7 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/Matrix44.h"
 #include "game/CCharacterMovement.h"
+#include "game/UnkBallHitRef_l5cf2e8.h"
 #include "game/UnkWeakRefAt.h"
 #include "game_s2/WeakHandle.h"
 #include "game/UnkXformNode.h"
@@ -18,21 +19,9 @@ template <u32 Offset>
 struct UnkWeakRefAt;
 
 
-struct UnkGroundRef_ovb0146 {
-    UnkRefObject* ptr;
-
-    UnkGroundRef_ovb0146() : ptr(nullptr) {}
-    ~UnkGroundRef_ovb0146() {
-        if (UnkRefObject* p = ptr) {
-            if (--p->ref_count == 0)
-                p->vf_0x10();
-        }
-    }
-};
-
 struct UnkGroundHit_ovb0146 {
-    UnkGroundRef_ovb0146 object;
-    UnkGroundRef_ovb0146 field_0x8;
+    UnkBallHitRef_l5cf2e8 object;
+    UnkBallHitRef_l5cf2e8 field_0x8;
     s32 id;
     f32 values[10];
     u32 field_0x3c;

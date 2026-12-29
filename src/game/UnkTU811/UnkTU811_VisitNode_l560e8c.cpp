@@ -7,20 +7,9 @@
 #include <new>
 
 #include "base/UnkCountedArray.h"
+#include "game/UnkPathPos.h"
 #include "game/UnkTU811.h"
 #include "types.h"
-
-struct UnkPathPos_l560e8c {
-    f32 x;
-    f32 y;
-    UnkPathPos_l560e8c(f32 x, f32 y) : x(x), y(y) {}
-    UnkPathPos_l560e8c(const UnkPathPos_l560e8c& other) : x(other.x), y(other.y) {}
-    f32 Length() const { return sqrtf(x * x + y * y); }
-};
-
-static inline UnkPathPos_l560e8c operator-(const UnkPathPos_l560e8c& a, const UnkPathPos_l560e8c& b) {
-    return UnkPathPos_l560e8c(a.x - b.x, a.y - b.y);
-}
 
 struct UnkPathSettings_l560e8c {
     u8 pad_0x0[0xc4];
@@ -39,7 +28,7 @@ struct UnkPathNode_l560e8c;
 struct UnkPathNodeVtbl_l560e8c {
     void (*Destroy)(UnkPathNode_l560e8c* self);
     void (*Delete)(UnkPathNode_l560e8c* self);
-    UnkPathPos_l560e8c (*GetPos)(const UnkPathNode_l560e8c* self);
+    UnkPathPos (*GetPos)(const UnkPathNode_l560e8c* self);
 };
 
 struct UnkPathNode_l560e8c {
@@ -55,7 +44,7 @@ struct UnkPathNode_l560e8c {
           parent(other.parent),
           cost(other.cost),
           estimate(other.estimate) {}
-    UnkPathPos_l560e8c GetPos() const { return vtable->GetPos(this); }
+    UnkPathPos GetPos() const { return vtable->GetPos(this); }
 };
 static_assert(sizeof(UnkPathNode_l560e8c) == 0x20, "UnkPathNode_l560e8c layout");
 

@@ -2,15 +2,14 @@
 // the current scenario's section of a blackboard: a flag (property g_unk_7172a065e0) that refills the group's list
 // (fn_710111b230) or resets it, and a count (property g_unk_7172a06608) that caps +0x194.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
-#include "base/UnkVtableList.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "game/CBlackboard.h"
 #include "game/CScenario.h"
 #include "game/CSpawnGroupComponent.h"
+#include "game/UnkGameBlackboard.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkList_71011199cc.h"
-#include "game/UnkList_71011199ccNode.h"
 #include "game/UnkTU604.h"
 #include "game/UnkTUProperty.h"
 #include "types.h"
@@ -19,11 +18,6 @@ using base::global::CStrId;
 
 struct UnkComponent_71011199cc;
 void fn_710111b230(UnkComponent_71011199cc* self, UnkList_71011199cc* out);
-
-struct UnkSpawnGroupValue_l119768 {
-    CStrId id;
-    u64 field_0x8;
-};
 
 struct UnkSpawnGroup_l119768 {
     u8 pad_0x0[0x70];
@@ -42,7 +36,7 @@ struct UnkSpawnGroup_l119768 {
     u8 pad_0x198[4];
     s32 field_0x19c;
     u8 pad_0x1a0[0x250];
-    UnkSpawnGroupValue_l119768* values;  // 0x3f0
+    CGameBBPropID* values;               // 0x3f0
     u64* keys;                           // 0x3f8
     u32 count;                           // 0x400
 
@@ -86,7 +80,7 @@ void fn_7101119768(UnkSpawnGroup_l119768* self, CBlackboard* blackboard) {
     {
         CStrId section_id = fn_71011a2fbc(g_unk_7101d47310->field_0x608);
         u64 index = self->IndexOf(g_unk_7172a065e0);
-        UnkSpawnGroupValue_l119768* values = self->values;
+        CGameBBPropID* values = self->values;
         if (CBlackboard::CSection* section = fn_7101047270(blackboard, section_id))
             fn_710006d11c(section, &values[index].id, &flag);
     }
@@ -102,7 +96,7 @@ void fn_7101119768(UnkSpawnGroup_l119768* self, CBlackboard* blackboard) {
     {
         CStrId section_id = fn_71011a2fbc(g_unk_7101d47310->field_0x608);
         u64 index = self->IndexOf(g_unk_7172a06608);
-        UnkSpawnGroupValue_l119768* values = self->values;
+        CGameBBPropID* values = self->values;
         found = GetSectionInt(blackboard, section_id, &values[index], &self->field_0x19c);
     }
     if (found) {

@@ -8,6 +8,7 @@
 #include "game/UnkNavMeshManager.h"
 #include "game/UnkTU367.h"
 #include "game/navmesh/CNavMesh.h"
+#include "game/navmesh/UnkNavCellSlot_l27b144.h"
 #include "types.h"
 
 using Cell = UnkNavMeshCell;
@@ -26,16 +27,10 @@ struct UnkEdge_l27d7c8 {
 };
 static_assert(sizeof(UnkEdge_l27d7c8) == 0x38, "UnkEdge_l27d7c8 layout");
 
-struct UnkCellSlot_l27d7c8 {
-    Cell cell;
-    u8 pad[0x70 - sizeof(Cell)];
-};
-static_assert(sizeof(UnkCellSlot_l27d7c8) == 0x70, "UnkCellSlot_l27d7c8 layout");
-
 struct UnkMesh_l27d7c8 {
     u8 pad_0x0[0x290];
-    UnkCellSlot_l27d7c8* cells;  // 0x290
-    u32 cell_count;              // 0x298
+    UnkNavCellSlot_l27b144* cells;  // 0x290
+    u32 cell_count;                 // 0x298
 };
 
 static inline UnkNavMeshManager* Manager_710027d7c8() {

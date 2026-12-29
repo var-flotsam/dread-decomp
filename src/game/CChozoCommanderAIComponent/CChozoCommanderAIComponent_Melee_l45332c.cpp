@@ -9,6 +9,7 @@
 #include "base/global/timeline/TLayers.h"
 #include "base/math/CVector.h"
 #include "base/math/Matrix44.h"
+#include "base/reflection/CClass.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/AnimTime.h"
@@ -30,7 +31,6 @@
 
 using base::global::CStrId;
 using base::math::CVector3D;
-using base::reflection::CClass;
 
 struct UnkCls_710117af10;
 struct UnkStruct_710117af10;
@@ -44,15 +44,6 @@ void fn_71003530d4(CCameraComponent* self);
 
 // The name of the commander's melee action.
 extern __attribute__((visibility("hidden"))) base::global::CStrId g_unk_71726c9508;
-
-// The attack the commander is on, a reflected object.
-struct UnkCommanderAttack_l45332c {
-    void** vtable;
-
-    const CClass* vf_0x0() {
-        return reinterpret_cast<const CClass* (*)(UnkCommanderAttack_l45332c*)>(vtable[0])(this);
-    }
-};
 
 struct UnkMeleeState_l45332c {
     u8 pad_0x0[0xf9];
@@ -113,7 +104,7 @@ struct UnkCommanderAI_l45332c {
     u8 pad_0x0[0x30];
     UnkActor* owner;  // 0x30
     u8 pad_0x38[0x1148 - 0x38];
-    UnkCommanderAttack_l45332c* attack;  // 0x1148
+    base::reflection::ReflectedObject* attack;  // 0x1148: the attack the commander is on
     u8 pad_0x1150[0x149a0 - 0x1150];
     UnkMeleeParams_l45332c* params;  // 0x149a0
     u8 pad_0x149a8[0x15d07 - 0x149a8];
@@ -223,7 +214,7 @@ void fn_710045332c(UnkCommanderAI_l45332c* self) {
         }
     }
 
-    if (!self->attack || !fn_710009d50c(self->attack->vf_0x0(), fn_710042e3d4()))
+    if (!self->attack || !fn_710009d50c(self->attack->refl_GetDynamicClass(), fn_710042e3d4()))
         return;
     UnkActor* target = fn_7100d7c990(self->owner);
     if (!target || !target->field_0x2f8 || !fn_710092b6f8(target->field_0x2f8))

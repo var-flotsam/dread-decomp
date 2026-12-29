@@ -4,6 +4,7 @@
 #include "base/UnkResKey.h"
 #include "base/global/CStrId.h"
 #include "base/global/StringPool.h"
+#include "game/UnkIdNodeOf.h"
 #include "game/UnkTU2648.h"
 #include "types.h"
 
@@ -28,35 +29,29 @@ struct UnkEntry_l03f97c {
 };
 static_assert(__builtin_offsetof(UnkEntry_l03f97c, locked) == 0x54, "locked");
 
-// A node of the map: its key, its value, the bucket chain at +0x5e8.
-struct UnkIdNode_l03f97c {
-    StringPoolEntry* key;
-    UnkEntry_l03f97c value;     // 0x8
-    UnkIdNode_l03f97c* chain;  // 0x5e8
-};
-static_assert(__builtin_offsetof(UnkIdNode_l03f97c, chain) == 0x5e8, "chain");
+static_assert(__builtin_offsetof(UnkIdNodeOf<UnkEntry_l03f97c>, chain) == 0x5e8, "chain");
 
 struct UnkIdMap_l03f97c {
     u8 unk_0x0[0x10];
-    UnkIdNode_l03f97c** buckets;  // 0x10
-    u32 count;                    // 0x18
-    u32 capacity;                 // 0x1c: the hash modulus
+    UnkIdNodeOf<UnkEntry_l03f97c>** buckets;  // 0x10
+    u32 count;                                // 0x18
+    u32 capacity;                             // 0x1c: the hash modulus
 
     bool Contains(StringPoolEntry* key) const {
         if (!count)
             return false;
         u32 i = key->Hash() % capacity;
-        UnkIdNode_l03f97c** slot = buckets + i;
+        UnkIdNodeOf<UnkEntry_l03f97c>** slot = buckets + i;
         if (!slot)
             return false;
-        for (UnkIdNode_l03f97c* n = *slot; n; n = n->chain)
+        for (UnkIdNodeOf<UnkEntry_l03f97c>* n = *slot; n; n = n->chain)
             if (n->key == key)
                 return true;
         return false;
     }
     UnkEntry_l03f97c* At(StringPoolEntry* key) const {
         u32 i = key->Hash() % capacity;
-        UnkIdNode_l03f97c* n = buckets[i];
+        UnkIdNodeOf<UnkEntry_l03f97c>* n = buckets[i];
         while (n->key != key)
             n = n->chain;
         return &n->value;

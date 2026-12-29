@@ -15,6 +15,7 @@
 #include "base/reflection/ReflectedAttributes.h"
 #include "base/reflection/UnkReflCast.h"
 #include "base/reflection/UnkReflObjectRead.h"
+#include "game/UnkReadArg_b0026.h"
 #include "game/UnkTU2620.h"
 #include "game/UnkTU80.h"
 #include "game/UnkTU83.h"
@@ -23,11 +24,7 @@
 struct UnkVersionRegistry;
 struct UnkVersionEntry;
 
-// A typed pointer to a value the reader fills (a CName id here).
-struct UnkReadArg_b0249 {
-    const base::reflection::CType* type;
-    u64* value;
-};
+struct UnkReadArg_b0249;  // a UnkReadArg_b0026
 bool fn_7100fc29e8(void* reader, u32 flags, UnkReadArg_b0249* arg, const base::global::CStrId* name);
 using base::reflection::CType;
 using base::UnkStrIdMember;
@@ -38,12 +35,12 @@ struct UnkNameReader_b0249 {
 };
 
 s32 fn_7100fc2600(UnkNameReader_b0249* self, base::reflection::ReflectedObject* obj) {
-    UnkReadArg_b0249 arg;
+    UnkReadArg_b0026 arg;
     u64 name = (u64)-1;
     void* reader = self->reader;
     arg.type = base::reflection::ValueType<base::global::CName>();
     arg.value = &name;
-    fn_7100fc29e8(reader, 0, &arg, &base::global::CStrId::Empty());
+    fn_7100fc29e8(reader, 0, reinterpret_cast<UnkReadArg_b0249*>(&arg), &base::global::CStrId::Empty());
     const base::reflection::CType* type = fn_710009c640(obj);
     if (fn_710009d50c(reinterpret_cast<const base::reflection::CType*>(obj->refl_GetDynamicClass()),
                       reinterpret_cast<const base::reflection::CType*>(fn_710009bedc()))) {
@@ -51,7 +48,7 @@ s32 fn_7100fc2600(UnkNameReader_b0249* self, base::reflection::ReflectedObject* 
         reader = self->reader;
         arg.type = base::reflection::ValueType<base::global::CName>();
         arg.value = &id;
-        fn_7100fc29e8(reader, 1, &arg, &base::global::CStrId::Empty());
+        fn_7100fc29e8(reader, 1, reinterpret_cast<UnkReadArg_b0249*>(&arg), &base::global::CStrId::Empty());
         if (id != (u64)-1)
             type = reinterpret_cast<const base::reflection::CType*>(fn_71000a5118(g_unk_7101d4c8d0, &id));
     }

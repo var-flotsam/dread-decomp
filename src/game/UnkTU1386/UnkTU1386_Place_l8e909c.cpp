@@ -4,6 +4,8 @@
 #include "base/global/CStrId.h"
 #include "base/math/Matrix44.h"
 #include "game/CModelUpdaterComponent.h"
+#include "game/UnkActor.h"
+#include "game/UnkAttachInfo.h"
 #include "game/UnkMatrixNode.h"
 #include "game/UnkTU1382.h"
 #include "game/UnkTU290.h"
@@ -14,21 +16,6 @@
 
 using base::global::StringPoolEntry;
 
-struct UnkPlaceInfo_l8e909c {
-    u8 pad_0x0[0x4];
-    s32 kind;  // 0x4
-    u8 pad_0x8[0x8];
-    StringPoolEntry* frame;  // 0x10: a string id
-};
-
-struct UnkPlaceActor_l8e909c {
-    u8 pad_0x0[0x38];
-    Transform xform;  // 0x38
-    u8 pad_0x94[0x228 - 0x94];
-    UnkEntity* model;  // 0x228
-};
-static_assert(__builtin_offsetof(UnkPlaceActor_l8e909c, model) == 0x228, "layout");
-
 struct UnkPlaceTarget_l8e909c {
     u8 pad_0x0[0x20];
     UnkMatrixNode part;  // 0x20
@@ -36,8 +23,8 @@ struct UnkPlaceTarget_l8e909c {
 
 struct UnkPlace_l8e909c {
     u8 pad_0x0[0x8];
-    UnkPlaceInfo_l8e909c* info;    // 0x8
-    UnkPlaceActor_l8e909c* actor;  // 0x10
+    UnkAttachInfo* info;  // 0x8
+    UnkActor* actor;      // 0x10
     u8 pad_0x18[0x4];
     base::math::Vector3 offset;  // 0x1c
     u8 pad_0x28[0x120 - 0x28];
@@ -104,12 +91,13 @@ void fn_71008e909c(UnkPlace_l8e909c* self) {
 
     base::math::Vector3 offset = self->offset;
     s32 kind = self->info->kind;
-    base::math::Vector3 pos = PositionFor(self->actor->xform.GetTranslation(), kind);
-    UnkVec3_b42 angle = ForKind(AnglesOf(Unscaled(self->actor->xform)), kind);
+    base::math::Vector3 pos =
+        PositionFor(reinterpret_cast<Transform*>(self->actor->field_0x38)->GetTranslation(), kind);
+    UnkVec3_b42 angle = ForKind(AnglesOf(Unscaled(*reinterpret_cast<Transform*>(self->actor->field_0x38))), kind);
 
     StringPoolEntry* frame = self->info->frame;
     if (frame != &g_string_pool->empty) {
-        if (UnkEntity* model = self->actor->model) {
+        if (UnkEntity* model = static_cast<UnkEntity*>(self->actor->field_0x228)) {
             base::math::Matrix44 m;
             if (FrameOf(model, frame->Key(), &m)) {
                 Transform* xform = reinterpret_cast<Transform*>(&m);

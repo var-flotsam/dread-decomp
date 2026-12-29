@@ -12,6 +12,7 @@
 #include "game/CMorphBallLauncherComponent.h"
 #include "game/UnkComponent.h"
 #include "game/UnkTU341.h"
+#include "game/UnkWeakListener.h"
 #include "game_s2/WeakHandle.h"
 #include "types.h"
 
@@ -37,27 +38,6 @@ struct UnkMblGunListener_l886384 {
             bool held = true;
             if (UnkWeakTarget* owner = l->target) {
                 fn_710083b0bc(owner, reinterpret_cast<UnkListener_b40*>(this));
-                l = link;
-                held = l != nullptr;
-            }
-            if (held && --l->ref_count == 0)
-                l->vf_0x10();
-        }
-    }
-};
-
-// The listener at +0x348: it unregisters from its link's owner (fn_710117b3f0) on destruction.
-struct UnkMblWeakListener_l886384 {
-    void** vtable;
-    u8 pad_0x8[0x10];
-    WeakHandle* link;  // 0x18
-
-    ~UnkMblWeakListener_l886384() {
-        vtable = &g_unk_7101a22d48[2];
-        if (WeakHandle* l = link) {
-            bool held = true;
-            if (UnkWeakTarget* owner = l->target) {
-                fn_710117b3f0(owner, this);
                 l = link;
                 held = l != nullptr;
             }
@@ -154,7 +134,7 @@ struct UnkMorphBallLauncherD_l886384 {
     base::UnkRefPtrMember field_0x310;
     base::UnkRefPtrMember field_0x318;
     u8 pad_0x320[0x28];
-    UnkMblWeakListener_l886384 listener_0x348;
+    UnkWeakListener listener_0x348;  // unregisters from its link's owner (fn_710117b3f0) on destruction
     UnkMblGunListener_l886384 listener_0x368;
 };
 static_assert(__builtin_offsetof(UnkMorphBallLauncherD_l886384, callbacks) == 0x2b8, "layout");
@@ -164,7 +144,7 @@ void fn_7100886384(UnkMorphBallLauncherD_l886384* self) {
     self->vtable = g_unk_7101a7bdf0 + 2;
     self->vtable_0x40 = g_unk_7101a7bdf0 + 52;
     self->listener_0x368.~UnkMblGunListener_l886384();
-    self->listener_0x348.~UnkMblWeakListener_l886384();
+    self->listener_0x348.~UnkWeakListener();
     using base::UnkRefPtrMember;
     self->field_0x318.~UnkRefPtrMember();
     self->field_0x310.~UnkRefPtrMember();

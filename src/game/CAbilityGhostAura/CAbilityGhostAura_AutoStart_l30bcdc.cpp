@@ -12,6 +12,7 @@
 #include "game/UnkScenarioLinks_l1a3a5c.h"
 #include "game/UnkTU0.h"
 #include "game/UnkTU2577.h"
+#include "reflected/CSpecialEnergyComponent.h"
 #include "types.h"
 
 struct UnkTunable;
@@ -30,15 +31,9 @@ static inline const UnkGhostAuraTunables_l30bcdc& Tunables() {
     return reinterpret_cast<const UnkGhostAuraTunables_l30bcdc&>(g_tunable_ability_ghost_aura);
 }
 
-struct UnkGhostAuraMeter_l30bcdc {
-    u8 pad_0x0[0x40];
-    f32 max;    // 0x40
-    f32 value;  // 0x44
-};
-
 struct UnkGhostAuraMeterHolder_l30bcdc {
     u8 pad_0x0[0x10];
-    UnkGhostAuraMeter_l30bcdc* meter;  // 0x10
+    CSpecialEnergyComponent* meter;  // 0x10
 };
 
 struct UnkGhostAuraActor_l30bcdc {
@@ -93,10 +88,10 @@ struct UnkGhostAura_l30bcdc {
         UnkGhostAuraMeterHolder_l30bcdc* meters = link->meters;
         if (!meters)
             return false;
-        UnkGhostAuraMeter_l30bcdc* meter = meters->meter;
+        CSpecialEnergyComponent* meter = meters->meter;
         if (!meter)
             return false;
-        return meter->value >= meter->max;
+        return meter->fEnergy >= meter->fMaxEnergy;
     }
 };
 static_assert(__builtin_offsetof(UnkGhostAura_l30bcdc, field_0x4a1) == 0x4a1, "layout");

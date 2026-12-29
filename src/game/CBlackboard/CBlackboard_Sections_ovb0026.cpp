@@ -9,6 +9,7 @@
 #include "base/UnkCloneHelpers.h"
 #include "base/UnkNamedRegistry.h"
 #include "base/UnkParallelFind.h"
+#include "base/UnkTunableLine.h"
 #include "base/global/CRntSmallDictionary.h"
 #include "base/global/CRntDictionary.h"
 #include "base/global/CRntVector.h"
@@ -24,6 +25,7 @@
 #include "base/reflection/UnkReflTypedPtr.h"
 #include "base/reflection/UnkReflValue.h"
 #include "game/CBlackboard.h"
+#include "game/UnkReadArg_b0026.h"
 #include "game/UnkTU1648.h"
 #include "game/UnkTU80.h"
 #include "game/UnkTU83.h"
@@ -237,27 +239,6 @@ void fn_7101048af8(CBlackboard* self) {
     }
 }
 
-// A string with 0x100 bytes of inline storage (0x148 bytes), as in src/base/UnkTunableRegistry.cpp.
-struct UnkInlineString_b0026 {
-    u8 str[0x30];
-    char* storage_vtable;  // +0x30
-    u8 buffer[0x100];
-    u64 field_0x138;
-    u32 field_0x140;
-
-    CRntString* Str() { return reinterpret_cast<CRntString*>(str); }
-    UnkInlineString_b0026() {
-        CRntString_InitWithAllocator(Str(), reinterpret_cast<base::IAllocator*>(&storage_vtable));
-        storage_vtable = reinterpret_cast<char*>(g_inline_string_256_allocator_vtable + 2);
-        field_0x138 = 0;
-        field_0x140 = 0;
-    }
-    ~UnkInlineString_b0026() {
-        CRntString_Clear(Str());
-        CRntString_Destroy(Str());
-    }
-};
-
 // The blackboard's two strings (base/CBlackboard.cpp's constructor builds them).
 struct UnkBlackboardStrings_b0026 {
     u8 pad_0x0[0x80];
@@ -278,7 +259,7 @@ static inline void ToLower(CRntString* str) {
         }
         lower[length] = '\0';
     }
-    UnkInlineString_b0026 tmp;
+    UnkTunableLine tmp;
     CRntString_AssignCString(tmp.Str(), lower);
     CRntString_Assign(str, tmp.Str());
 }
@@ -339,12 +320,6 @@ UnkSectionArray_b0026* fn_710104b114(UnkSectionArray_b0026* self, const UnkSecti
 
 struct UnkVersionRegistry;
 struct UnkVersionEntry;
-
-// A typed pointer to a value the reader fills (a CName id here).
-struct UnkReadArg_b0026 {
-    const base::reflection::CType* type;
-    u64* value;
-};
 
 struct UnkBlackboardReader_b0026 {
     u8 pad_0x0[0x30];

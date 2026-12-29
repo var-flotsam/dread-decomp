@@ -10,17 +10,11 @@
 #include "game/CGunComponent.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkGameManagerIdTable.h"
+#include "game/UnkGunView.h"
 #include "types.h"
 
 struct UnkStruct_710083e9d4;
 struct UnkItem_710083e9d4;
-
-// The gun the item list answers, as this file uses it.
-struct UnkChozoWarriorGun_ovb0125 : base::reflection::ReflectedObject {
-    bool vf_0x60() {
-        return reinterpret_cast<bool (*)(UnkChozoWarriorGun_ovb0125*)>((*reinterpret_cast<void***>(this))[0x60 / 8])(this);
-    }
-};
 
 struct UnkChozoWarriorPlayer_ovb0125 {
     u8 pad_0x0[0x2a8];
@@ -42,7 +36,7 @@ bool fn_7100493b00(CAttack* self, void* arg, u32 mode) {
     auto* link = reinterpret_cast<UnkChozoWarriorPlayerLink_ovb0125*>(g_unk_7101d47310->field_0x29a0);
     if (!link || !link->player || !link->player->guns)
         return true;
-    auto* gun = reinterpret_cast<UnkChozoWarriorGun_ovb0125*>(fn_710083e9d4(link->player->guns, PowerBombId(), false));
+    auto* gun = reinterpret_cast<UnkGunView*>(fn_710083e9d4(link->player->guns, PowerBombId(), false));
     if (!gun || !fn_710009d50c(gun->refl_GetDynamicClass(), fn_71008556fc()))
         return true;
     return !gun->vf_0x60();

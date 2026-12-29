@@ -10,7 +10,7 @@
 #include "base/FixedVector.h"
 #include "base/UnkCloneHelpers.h"
 #include "base/UnkDestructors.h"
-#include "base/UnkEmptyDtorElem.h"
+#include "base/UnkIdKindKey.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
@@ -26,6 +26,8 @@
 #include "game/UnkGameManager.h"
 #include "game/UnkModel_ovb0032.h"
 #include "game/UnkNavMeshManager.h"
+#include "game/UnkNearestHitQuery.h"
+#include "game/UnkPlasmaRef_l6b5c00.h"
 #include "game/UnkRenderManager.h"
 #include "game/UnkScaledRecord.h"
 #include "game/UnkTU109.h"
@@ -113,12 +115,6 @@ static inline bool HasNextEdge(const UnkPolygon2D& polygon, u32 edge) {
     return polygon.closed || edge < EdgeCount(polygon) - 1;
 }
 
-// A 4-byte element whose out-of-line destructor is empty.
-struct UnkPathKey_la180e4 {
-    u32 value;
-    ~UnkPathKey_la180e4() { fn_71002874dc(this); }
-};
-
 // A vector that frees its elements with itself.
 template <class T>
 struct UnkOwnedVector_la180e4 : CRntVector<T> {
@@ -136,7 +132,7 @@ struct UnkPathState_la180e4 {
     CVector2D box_max{-FLT_MAX, -FLT_MAX};
     u32 field_0x40 = 0;
     UnkOwnedVector_la180e4<u32> field_0x48{0xf};
-    UnkOwnedVector_la180e4<UnkPathKey_la180e4> keys{0xf};  // 0x70
+    UnkOwnedVector_la180e4<UnkIdKindKey> keys{0xf};  // 0x70
     base::FixedVector<u16, 0x800> passed;      // 0x98
     UnkNavMesh* navmesh = nullptr;             // 0x10a0
 
@@ -258,21 +254,9 @@ struct UnkHitObject_la180e4 : base::RefCounted {
     UnkHitCollider_la180e4* target;  // 0x10
 };
 
-struct UnkHitRef_la180e4 {
-    UnkHitObject_la180e4* ptr;
-
-    UnkHitRef_la180e4() : ptr(nullptr) {}
-    ~UnkHitRef_la180e4() {
-        if (UnkHitObject_la180e4* p = ptr) {
-            if (--p->ref_count == 0)
-                p->Delete();
-        }
-    }
-};
-
 struct UnkCollisionHit_la180e4 {
-    UnkHitRef_la180e4 object;
-    UnkHitRef_la180e4 field_0x8;
+    UnkPlasmaRef_l6b5c00<UnkHitObject_la180e4> object;
+    UnkPlasmaRef_l6b5c00<UnkHitObject_la180e4> field_0x8;
     s32 id;  // the polygon in the high half, its edge in the low
     CVector3D point;  // 0x14
     CVector3D field_0x20;
@@ -288,26 +272,6 @@ struct UnkCollisionHit_la180e4 {
     UnkHitCollider_la180e4* Collider() const { return object.ptr ? object.ptr->target : nullptr; }
 };
 static_assert(sizeof(UnkCollisionHit_la180e4) == 0x48, "UnkCollisionHit_la180e4 layout");
-
-// The query's callback object: the closest hit so far and the line's origin.
-struct UnkHitQuery_la180e4 {
-    void** vtable;
-    UnkCollisionHit_la180e4 hit;
-    bool field_0x50;
-    u32 field_0x54;
-    CVector3D origin;  // 0x58
-    u64 field_0x68;
-
-    explicit UnkHitQuery_la180e4(const CVector3D& o) {
-        vtable = g_unk_7101a20fa8 + 2;
-        field_0x50 = false;
-        origin.x = o.x;
-        origin.y = o.y;
-        origin.z = o.z;
-        field_0x68 = 0;
-    }
-    ~UnkHitQuery_la180e4() { vtable = g_unk_7101a20ed8 + 2; }
-};
 
 struct UnkHitLine_la180e4 {
     CVector2D start;
@@ -419,7 +383,7 @@ void fn_7100a180e4(UnkSpawnPoint_la180e4* self) {
 
         UnkTree* tree = static_cast<UnkTree*>(g_unk_7101d47310->field_0x608->field_0x820);
         UnkHitLine_la180e4 line(start + CVector2D{0.0f, 10.0f}, start - CVector2D{0.0f, 20.0f});
-        UnkHitQuery_la180e4 query(CVector3D{line.start.x, line.start.y, 0.0f});
+        UnkNearestHitQuery<UnkCollisionHit_la180e4> query(CVector3D{line.start.x, line.start.y, 0.0f});
         if (fn_7100d5c518(tree, 9, reinterpret_cast<const UnkBox*>(&line), &query, 2) && query.hit.Collider()) {
             UnkHitShape_la180e4* shape = query.hit.Collider()->shape;
             UnkHitShape_la180e4* polygons = shape->GetType() == 0x10 ? shape : nullptr;

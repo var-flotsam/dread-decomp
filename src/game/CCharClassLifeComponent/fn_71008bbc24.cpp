@@ -11,9 +11,9 @@
 #include "game/UnkPlayerLifeTunable.h"
 #include "game/UnkTU2553.h"
 #include "game/UnkTU85.h"
+#include "game/UnkTypedValue.h"
 #include "types.h"
 
-using base::reflection::CType;
 using base::reflection::UnkReflTypedPtr;
 
 struct UnkReflField;
@@ -54,17 +54,12 @@ struct UnkLifeStrData_l8bbc24 {
     u64 key;
 };
 
-struct UnkLifeValue_l8bbc24 {
-    const CType* type;
-    void* value;
-};
-
 static inline bool Get(UnkLifeObject_l8bbc24* obj, u64 key, f32* out) {
     UnkLifeClass_l8bbc24* cls = obj->GetClass();
     UnkReflTypedPtr typed;
     typed.type = reinterpret_cast<char*>(obj->GetClass());
     typed.ptr = obj;
-    UnkLifeValue_l8bbc24 value = {base::reflection::ValueType<f32>(), out};
+    UnkTypedValue value = {base::reflection::ValueType<f32>(), out};
     if (UnkLifeField_l8bbc24* field = cls->FindField(key)) {
         ReadReflectedFieldIntoTypedRef(reinterpret_cast<UnkReflField*>(field), reinterpret_cast<const UnkReflFieldObject*>(&typed),
                       reinterpret_cast<UnkReflValueArg*>(&value));

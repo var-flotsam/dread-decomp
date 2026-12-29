@@ -10,6 +10,7 @@
 #include "base/reflection/UnkReflCast.h"
 #include "base/reflection/UnkReflTypedPtr.h"
 #include "base/reflection/UnkReflValue.h"
+#include "base/serialization/UnkTypedRefWriter.h"
 #include "game/UnkTU80.h"
 #include "game/UnkTU94.h"
 #include "game/UnkTUInit.h"
@@ -77,29 +78,11 @@ struct UnkTypedRefContext {
     u32 field_0x50;
 };
 
-// A stack entry: the context in use and storage for one held in place, with the type of what the
-// storage holds.
-struct UnkTypedRefEntry {
-    UnkTypedRefContext* context;
-    u8 storage[0xc8];
-    const CType* storage_type;
-};
-static_assert(sizeof(UnkTypedRefEntry) == 0xd8, "UnkTypedRefEntry placeholder layout");
-
-// The context stack: a count and raw storage for the entries (the capacity is unknown).
-struct UnkTypedRefWriter {
-    u32 field_0x0;
-    u32 count;
-    alignas(8) u8 storage[sizeof(UnkTypedRefEntry)];
-
-    UnkTypedRefEntry* entries() { return reinterpret_cast<UnkTypedRefEntry*>(storage); }
-};
-
 // Reads the innermost context's value through its reader. A pointer value is also handed to the
 // enclosing context (the one held in place, when it is an SBaseContext), and the innermost value
 // becomes a reference to the object it points to.
 void fn_71000f0648(UnkTypedRefWriter* self) {
-    UnkTypedRefContext* context = self->entries()[self->count - 1].context;
+    auto* context = static_cast<UnkTypedRefContext*>(self->entries()[self->count - 1].context);
     context->value = context->reader->vf_0x10(TypedAddress(&context->source),
                                               UnkTypedRefKey(context->field_0x48, context->field_0x50), 0);
     if (!context->value.type)
@@ -110,9 +93,10 @@ void fn_71000f0648(UnkTypedRefWriter* self) {
     if (self->count < 2) {
         parent = nullptr;
     } else {
-        UnkTypedRefEntry* entry = &self->entries()[self->count - 2];
+        UnkTypedRefEntry_f29a0* entry = &self->entries()[self->count - 2];
         parent = reinterpret_cast<UnkTypedRefContext*>(entry->storage);
-        if (!fn_710009d50c(entry->storage_type, reinterpret_cast<const CType*>(&g_unk_7101d67d80)))
+        if (!fn_710009d50c(reinterpret_cast<const CType*>(entry->storage_type),
+                           reinterpret_cast<const CType*>(&g_unk_7101d67d80)))
             parent = nullptr;
     }
     parent->value = context->value;

@@ -6,6 +6,7 @@
 #include "base/global/CRntVector.h"
 #include "game/CAISmartObjectComponent.h"
 #include "game/CCentralUnitAIComponent.h"
+#include "game/UnkLinkBase.h"
 #include "game/UnkTU341.h"
 #include "game_s2/WeakHandle.h"
 #include "types.h"
@@ -26,16 +27,7 @@ struct UnkLinkHandle_l406080 {
     }
 };
 
-struct UnkLinkBase_l406080 {
-    void** vtable;
-    OwnedErasedValueVector path;  // 0x8
-    u32 state;                         // 0x30: 1 not resolved yet, 2 resolved
-
-    UnkLinkBase_l406080() {}
-    ~UnkLinkBase_l406080() { vtable = &g_unk_7101a20998[2]; }
-};
-
-struct UnkLink_l406080 : UnkLinkBase_l406080 {
+struct UnkLink_l406080 : UnkLinkBase {
     UnkLinkHandle_l406080 owner;  // 0x38
 
     UnkLink_l406080(const UnkLink_l406080& other) {

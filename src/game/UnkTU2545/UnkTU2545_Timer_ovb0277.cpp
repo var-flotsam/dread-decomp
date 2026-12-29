@@ -5,10 +5,10 @@
 #include <new>
 
 #include "base/global/CRntVector.h"
-#include "base/global/timeline/CEvent.h"
 #include "game/CBossAIComponent.h"
 #include "game/UnkGuiDisplayObject.h"
 #include "game/UnkGuiLabel.h"
+#include "game/UnkGuiTextFromString.h"
 #include "game/UnkHms.h"
 #include "game/UnkTU0.h"
 #include "game/UnkTU58.h"
@@ -19,14 +19,7 @@
 #include "types.h"
 #include "game/UnkMask.h"
 
-struct UnkWideStr_0x20;
 using UnkGuiObj = UnkGuiDisplayObject;
-
-struct UnkTimeText_b0277 {
-    UnkGuiText text;
-    explicit UnkTimeText_b0277(const char* str) { fn_7100066b38(reinterpret_cast<UnkWideStr_0x20*>(this), str); }
-    ~UnkTimeText_b0277() { fn_7100066e44(this); }
-};
 
 struct UnkTimerPanel_b0277 {
     u8 pad_0x0[0xbc];
@@ -82,7 +75,7 @@ void fn_7100dd7750(UnkTimerPanel_b0277* self) {
     fn_7100081040(seconds, &hms);
     char buf[0x80];
     sprintf(buf, "%02u:%02u:%02u", hms.hours, hms.minutes, hms.seconds);
-    UnkTimeText_b0277 text(buf);
+    UnkGuiTextFromString text(buf);
     fn_71011cdce8(self->field_0x148, false);
     fn_71011cdc30(self->field_0x148, false);
     fn_71011ec468(static_cast<UnkGuiLabel*>(self->field_0x148), text.text, false);

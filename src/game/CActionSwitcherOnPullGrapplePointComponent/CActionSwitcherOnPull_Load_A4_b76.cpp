@@ -4,29 +4,22 @@
 // fn_710082cf08(0). Keys at +0x60 (count +0x68, values at +0x58), looked up as in
 // src/game/CDoorLifeComponent/CDoorLifeComponent_b49.cpp.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
-#include "base/global/CStrId.h"
 #include "game/CBlackboard.h"
 #include "game/CGrapplePointComponent.h"
 #include "game/CPullableGrapplePointComponent.h"
+#include "game/UnkGameBlackboard.h"
 #include "game/UnkTUProperty.h"
 #include "types.h"
 
-using base::global::CStrId;
-
 struct UnkPullableGrapplePoint_b54;
-
-struct UnkGrappleUsedValue_A4_b76 {
-    CStrId id;
-    u64 field_0x8;
-};
 
 struct UnkGrappleUsed_A4_b76 {
     u8 pad_0x0[0x58];
-    UnkGrappleUsedValue_A4_b76* values;
+    CGameBBPropID* values;
     u64* keys;
     u32 count;
 
-    UnkGrappleUsedValue_A4_b76* Find(const UnkProperty& property) {
+    CGameBBPropID* Find(const UnkProperty& property) {
         u64 index = 0;
         u32 n = count;
         if (n) {

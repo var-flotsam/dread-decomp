@@ -27,6 +27,7 @@
 #include "game/UnkTU53.h"
 #include "game/UnkTU57.h"
 #include "game/UnkTimelineComponent.h"
+#include "game/UnkVec3Bits.h"
 #include "reflected/CCameraFX_RandShake.h"
 #include "types.h"
 
@@ -274,22 +275,13 @@ extern const u64 g_unk_710164ab48;
 void fn_71007daa8c(UnkCountDown_ovb0259* self);
 void fn_71007db054(UnkCountDown_ovb0259* self, f32 dt);
 
-struct UnkPlayerPosition_ovb0259 {
-    u8 pad_0x0[0x44];
-    u32 field_0x44;
-    u8 pad_0x48[0xc];
-    u32 field_0x54;
-    u8 pad_0x58[0xc];
-    u32 field_0x64;
-};
-
 struct UnkTargetView_ovb0259 {
     u8 pad_0x0[0x44];
-    u32 field_0x44;
+    f32 field_0x44;
     u8 pad_0x48[0xc];
-    u32 field_0x54;
+    f32 field_0x54;
     u8 pad_0x58[0xc];
-    u32 field_0x64;
+    f32 field_0x64;
     u8 pad_0x68[0x348];
     u8 field_0x3b0;
 };
@@ -301,15 +293,13 @@ static inline f32 CurveAt(UnkCountDownTunables_ovb0259* t, f32 ratio) {
 
 void fn_71007da92c(UnkCountDown_ovb0259* self, f32 dt) {
     fn_71010c424c(reinterpret_cast<UnkParent*>(self));
-    UnkPlayerPosition_ovb0259* player = reinterpret_cast<UnkPlayerPosition_ovb0259*>(fn_7100dec788(g_unk_7101d47310));
+    UnkActor* player = reinterpret_cast<UnkActor*>(fn_7100dec788(g_unk_7101d47310));
     if (player) {
         UnkTargetView_ovb0259* target = reinterpret_cast<UnkTargetView_ovb0259*>(self->field_0x30);
-        u32 a = player->field_0x44;
-        u32 b = player->field_0x54;
-        u32 c = player->field_0x64;
-        target->field_0x44 = a;
-        target->field_0x54 = b;
-        target->field_0x64 = c;
+        UnkVec3Bits position = UnkVec3Bits::CopyBits(player->field_0x44, player->field_0x54, player->field_0x64);
+        target->field_0x44 = position.x;
+        target->field_0x54 = position.y;
+        target->field_0x64 = position.z;
         target->field_0x3b0 = 1;
     }
     if (!self->field_0x79 || !self->field_0xf0)

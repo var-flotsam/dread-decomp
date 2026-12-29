@@ -11,9 +11,9 @@
 #include "game/CAbilityEnergyWave.h"
 #include "game/UnkTU0.h"
 #include "game/UnkTU85.h"
+#include "game/UnkTypedValue.h"
 #include "types.h"
 
-using base::reflection::CType;
 using base::reflection::UnkReflTypedPtr;
 
 // The ability's tunables (the reflection registers it as a CTunable).
@@ -49,17 +49,12 @@ struct UnkBoostObject_l305c24 {
     virtual UnkBoostClass_l305c24* GetClass();
 };
 
-struct UnkBoostValue_l305c24 {
-    const CType* type;
-    void* value;
-};
-
 static inline bool Get(UnkBoostObject_l305c24* obj, const u64& key, f32* out) {
     UnkBoostClass_l305c24* cls = obj->GetClass();
     UnkReflTypedPtr typed;
     typed.type = reinterpret_cast<char*>(obj->GetClass());
     typed.ptr = obj;
-    UnkBoostValue_l305c24 value = {base::reflection::ValueType<f32>(), out};
+    UnkTypedValue value = {base::reflection::ValueType<f32>(), out};
     if (UnkBoostField_l305c24* field = cls->FindField(key)) {
         ReadReflectedFieldIntoTypedRef(reinterpret_cast<UnkReflField*>(field), reinterpret_cast<const UnkReflFieldObject*>(&typed),
                       reinterpret_cast<UnkReflValueArg*>(&value));

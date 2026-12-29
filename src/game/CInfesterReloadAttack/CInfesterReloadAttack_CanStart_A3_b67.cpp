@@ -5,18 +5,16 @@
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/CEnemyMovement.h"
-#include "game/UnkActor.h"
+#include "game/UnkAttackOwnerView.h"
 #include "types.h"
 #include "game/CAttack.h"
 #include "game/UnkInfesterAI2_ovb0130.h"
 
-struct UnkInfesterAttack_A3_b67 {
-    void** vtable;
-    UnkActor* owner;
-};
+struct UnkInfesterAttack_A3_b67;
 
 // `arg` and `mode` (x1, w2) reach the base check untouched in the original (tools/forwarded_args.py).
-u8 fn_71005c55f4(UnkInfesterAttack_A3_b67* self, void* arg, u32 mode) {
+u8 fn_71005c55f4(UnkInfesterAttack_A3_b67* attack, void* arg, u32 mode) {
+    auto* self = reinterpret_cast<UnkAttackOwnerView*>(attack);
     bool ok = fn_7100360b84(reinterpret_cast<CAttack*>(self), arg, mode);
     auto* ai = static_cast<base::reflection::ReflectedObject*>(self->owner->field_0x240);
     auto* infester = ai && fn_710009d50c(ai->refl_GetDynamicClass(), fn_71005ca678())

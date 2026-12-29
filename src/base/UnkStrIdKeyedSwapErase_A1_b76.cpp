@@ -6,43 +6,20 @@
 #include "base/UnkDestructors.h"
 #include "types.h"
 
-using base::global::StringPoolEntry;
-using base::global::StringPool;
-
-// A key as the erase moves it (the b75 navmesh reserve's UnkKeyId): the moved-from id is cleared,
-// then released in two steps.
-struct UnkSwapKeyA1 {
-    StringPoolEntry* data;
-
-    UnkSwapKeyA1(UnkSwapKeyA1&& other) : data(other.data) {
-        other.data = &g_string_pool->empty;
-    }
-    ~UnkSwapKeyA1() {
-        if (StringPool* pool = g_string_pool) {
-            if (data && data != &pool->empty) {
-                --data->ref_count;
-                if (data->ref_count == 0) {
-                    StringPool_Release(pool, data);
-                    pool = g_string_pool;
-                }
-            }
-            data = &pool->empty;
-        }
-    }
-};
+using base::UnkStrIdMember;
 
 struct UnkSwapMapA1 {
     u64* values;
-    UnkSwapKeyA1* keys;
+    UnkStrIdMember* keys;
     u32 count;
 
     __attribute__((always_inline)) u64* Erase(u64* it) {
         u32 index = it - values;
-        keys[index].~UnkSwapKeyA1();
+        keys[index].~UnkStrIdMember();
         if (index != count - 1) {
             values[index] = values[count - 1];
-            new (&keys[index]) UnkSwapKeyA1(static_cast<UnkSwapKeyA1&&>(keys[count - 1]));
-            keys[count - 1].~UnkSwapKeyA1();
+            new (&keys[index]) UnkStrIdMember(static_cast<UnkStrIdMember&&>(keys[count - 1]));
+            keys[count - 1].~UnkStrIdMember();
         }
         --count;
         return &values[index];

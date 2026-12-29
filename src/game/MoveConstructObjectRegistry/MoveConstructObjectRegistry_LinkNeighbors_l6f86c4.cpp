@@ -1,6 +1,7 @@
 // Unit 1115: for every neighbour of an object's graph node, registers the neighbour's name and index
 // on the object unless the (node, neighbour) name pair is already listed, in either order.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "base/UnkStrIdPair.h"
 #include "base/global/CStrId.h"
 #include "types.h"
 
@@ -43,17 +44,12 @@ struct UnkObject_l6f86c4 {
     UnkGraphOwner_l6f86c4* owner;  // 0x68
 };
 
-struct UnkStrIdPair_l6f86c4 {
-    CStrId first;
-    CStrId second;
-};
-
 struct UnkStrIdPairList_l6f86c4 {
-    UnkStrIdPair_l6f86c4* data;
+    UnkStrIdPair* data;
     u32 count;
 
-    const UnkStrIdPair_l6f86c4* begin() const { return data; }
-    const UnkStrIdPair_l6f86c4* end() const { return data + count; }
+    const UnkStrIdPair* begin() const { return data; }
+    const UnkStrIdPair* end() const { return data + count; }
 };
 
 template <class Iterator, class Function>
@@ -73,7 +69,7 @@ void fn_71006f86c4(UnkObject_l6f86c4* self, const UnkStrIdPairList_l6f86c4* know
         CStrId from = node->name;
         CStrId to = linkName;
         bool unknown = true;
-        UnkForEachWhile(known->begin(), known->end(), [&](UnkStrIdPair_l6f86c4 pair) {
+        UnkForEachWhile(known->begin(), known->end(), [&](UnkStrIdPair pair) {
             if (pair.first == from && pair.second == to) {
                 unknown = false;
                 return false;

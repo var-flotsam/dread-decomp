@@ -15,6 +15,7 @@
 #include "game/UnkBigFistLimit_ovb0050.h"
 #include "game/UnkTU2702.h"
 #include "game/UnkVec2f_A5.h"
+#include "game/behaviortree/UnkSabotoruSearchOut_l675d54.h"
 #include "types.h"
 
 using base::math::CVector2D;
@@ -60,15 +61,6 @@ struct UnkSabotoruOwner_l6799dc {
     base::math::Matrix44 transform;  // 0x38
     u8 pad_0x78[0x1f0 - 0x78];
     ReflectedObject* movement;  // 0x1f0
-};
-
-// The side search's result as this function holds it: 0x14 bytes.
-struct UnkSabotoruSearchOut_l6799dc {
-    CVector2D a;
-    CVector2D b;
-    f32 distance;
-
-    UnkSabotoruSearchOut_l6799dc() : a{0.0f, 0.0f}, b{0.0f, 0.0f}, distance(-1.0f) {}
 };
 
 // The point the component heads for.
@@ -164,7 +156,7 @@ bool fn_71006799dc(UnkSabotoruAI_A3_b75* ai) {
     s32 edge_from = -1;
     s32 edge_to = -1;
     f32 distance = -1.0f;
-    UnkSabotoruSearchOut_l6799dc out;
+    UnkSabotoruSearchOut_l675d54 out;
 
     {
         CVector2D from;

@@ -11,6 +11,7 @@
 #include "game/UnkGameManagerIdTable.h"
 #include "game/UnkNavMeshCell.h"
 #include "game/UnkNavMeshManager.h"
+#include "game/UnkRedenkiGameFlags.h"
 #include "game/UnkSwarmArea_b66a4.h"
 #include "game/UnkSwarmHold_b66a4.h"
 #include "game/UnkTU2553.h"
@@ -62,12 +63,6 @@ struct UnkSwarmController_l64fef8 {
     UnkSwarmSettings_l64fef8* settings;  // 0x560
 };
 
-struct UnkGameFlags_l64fef8 {
-    u8 pad_0x0[0xc4];
-    bool field_0xc4;
-    bool field_0xc5;
-};
-
 static inline UnkNavMeshManager* NavMeshManager() {
     UnkNavMeshManager* manager = g_unk_71726a4510;
     if (!manager) {
@@ -94,7 +89,7 @@ UnkVec3Result fn_710064fef8(UnkSwarmHold_b66a4* self) {
     UnkVec3Result pos = player->Position();
     if (controller->settings->field_0x58) {
         bool in_state6 = player->InState6();
-        auto* flags = reinterpret_cast<UnkGameFlags_l64fef8*>(g_unk_7101d47310);
+        auto* flags = reinterpret_cast<UnkRedenkiGameFlags*>(g_unk_7101d47310);
         if (!flags->field_0xc5 && flags->field_0xc4 && in_state6)
             pos.y += -150.0f;
         return pos;

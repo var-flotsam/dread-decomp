@@ -3,15 +3,11 @@
 #include "../../../game_s7/UnkStaticInitS7.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/TypeObject.h"
+#include "game/UnkHeaderStatics.h"
 
 using namespace unk_static_init;
 
-struct UnkStatics_7100390910 {
-    HeaderIds ids;
-    u8 pad_0x18[0x8];
-    u8 field_0x20[8];
-};
-extern UnkStatics_7100390910 g_unk_71726b71b8 __attribute__((visibility("hidden")));
+extern UnkHeaderStatics g_unk_71726b71b8 __attribute__((visibility("hidden")));
 extern char g_unk_71726b7050[];
 namespace behaviortree::CScaredAction { enum class EState : s32; }
 template <> UnkEnumType base::reflection::TypeObject<behaviortree::CScaredAction::EState, UnkEnumType>::object asm("g_unk_71726b7058");

@@ -31,6 +31,7 @@
 #include "game/UnkGuiDisplayObject.h"
 #include "game/UnkManager_71726af468.h"
 #include "game/UnkRecord_7101147868.h"
+#include "game/UnkReportBoard.h"
 #include "game/UnkResolvedLink.h"
 #include "game/UnkTU0.h"
 #include "game/UnkTU1176.h"
@@ -190,11 +191,6 @@ struct UnkEmmyAI_l167e58 : ReflectedObject {
     bool field_0x27720;
 };
 
-struct UnkReportBoard_l167e58 {
-    CRntVector<UnkRecord_7101147868> records{0xf};
-    bool flag_0x28 = true;
-};
-
 // A string that starts empty.
 struct UnkText_l167e58 {
     u64 storage[sizeof(CRntString) / sizeof(u64)];
@@ -256,7 +252,7 @@ static inline UnkCounters2571* Counters() {
 static inline void* Board() {
     UnkSettings_b0158* board = g_unk_71726bc568;
     if (!board) {
-        board = reinterpret_cast<UnkSettings_b0158*>(new (AllocateObject(0x30, 0x3f)) UnkReportBoard_l167e58());
+        board = reinterpret_cast<UnkSettings_b0158*>(new (AllocateObject(0x30, 0x3f)) UnkReportBoard());
         g_unk_71726bc568 = board;
     }
     return board;

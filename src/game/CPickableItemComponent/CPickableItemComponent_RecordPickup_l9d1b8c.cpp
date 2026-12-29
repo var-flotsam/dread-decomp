@@ -16,6 +16,7 @@
 #include "game/CBossAIComponent.h"
 #include "game/CPickableItemComponent.h"
 #include "game/CScenario.h"
+#include "game/UnkFreedIdList.h"
 #include "game/UnkGameBlackboard.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkGameManagerIdTable.h"
@@ -51,14 +52,8 @@ struct base::reflection::UnkFieldTraits<UnkScenarioListTag_l9d1b8c> {
     static const CType* type() { return &g_type_CRntVector_CStrId; }
 };
 
-// A list of scenario ids; freed on destruction.
-struct UnkScenarioList_l9d1b8c : CRntVector<CStrId> {
-    UnkScenarioList_l9d1b8c() : CRntVector<CStrId>(0xf) {}
-    ~UnkScenarioList_l9d1b8c() { Free(); }
-};
-
 // Appends an id to the list; growing moves the ids over.
-static void Append(UnkScenarioList_l9d1b8c* list, const CStrId& id) {
+static void Append(UnkFreedIdList* list, const CStrId& id) {
     u32 n = list->count;
     u32 old_capacity = list->capacity;
     u32 new_capacity = old_capacity;
@@ -194,7 +189,7 @@ void fn_71009d1b8c(UnkPickableItem_l9d1b8c* self, CBlackboard* board, bool found
             bool flag = true;
             SetPlain(profile, section_id, &name, &flag);
         }
-        UnkScenarioList_l9d1b8c scenarios;
+        UnkFreedIdList scenarios;
         {
             const CStrId& section_id = ArchivesSectionId();
             const CGameBBPropID& name = Qid(g_unk_717275adb0);

@@ -10,6 +10,7 @@
 #include "game/CCharacterMovement.h"
 #include "game/CMovementComponent.h"
 #include "game/UnkAnimationComponent.h"
+#include "game/UnkBox2D.h"
 #include "game/UnkCollisionRecord.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkShape.h"
@@ -30,22 +31,16 @@ struct UnkMatrix44_l951f40 {
     f32 m[16];
 };
 
-// The least and the greatest corner of a shape.
-struct UnkBounds_l951f40 {
-    f32 min_x, min_y;
-    f32 max_x, max_y;
-};
-
 // A shape or collision object as this function reads it: its bounds, brought up to date when they are old.
 struct UnkBox_l951f40 {
     void** vtable;
     u8 pad_0x8[0x38];
-    UnkBounds_l951f40 bounds;  // 0x40
+    UnkBox2D bounds;  // 0x40
     u8 pad_0x50[0x10];
     bool outdated;  // 0x60
 
     void Refresh() { reinterpret_cast<void (*)(UnkBox_l951f40*)>(vtable[19])(this); }
-    const UnkBounds_l951f40& Bounds() {
+    const UnkBox2D& Bounds() {
         if (outdated)
             Refresh();
         return bounds;
@@ -311,15 +306,14 @@ void fn_7100951f40(UnkSpikePlatform* platform, f32 dt) {
                         UnkCharacter_l951f40* character = player->character;
                         UnkAnimationComponent* animation = player->animation;
                         if (character && animation && fn_710117b348(animation, fn_7100bf5e3c())) {
-                            const UnkBounds_l951f40& bounds =
-                                reinterpret_cast<UnkBox_l951f40*>(
-                                    fn_7100976588(reinterpret_cast<UnkFlagged*>(character)))
-                                    ->Bounds();
+                            const UnkBox2D& bounds = reinterpret_cast<UnkBox_l951f40*>(
+                                                         fn_7100976588(reinterpret_cast<UnkFlagged*>(character)))
+                                                         ->Bounds();
                             UnkCollisionContainer* collision = self->owner->collision;
                             UnkBox_l951f40* top = collision ? reinterpret_cast<UnkBox_l951f40*>(
                                                                   fn_71008640a4(collision, &self->named->name))
                                                             : nullptr;
-                            lift = top->Bounds().max_y + delta.y - bounds.min_y + 0.0f;
+                            lift = top->Bounds().y1 + delta.y - bounds.y0 + 0.0f;
                         }
                     }
                     Vector3 pos = Vector3(0.0f, lift, 0.0f) + (player_pos + self->pending);

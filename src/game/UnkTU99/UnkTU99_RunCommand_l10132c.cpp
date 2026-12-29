@@ -4,6 +4,7 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkNoArg.h"
 #include "base/global/CRntDictionary.h"
+#include "base/snd/UnkSoundValuePayload.h"
 #include "game/UnkKeyUseSystem_l103210.h"
 #include "game/UnkTU2772.h"
 #include "game/UnkTU99.h"
@@ -77,10 +78,6 @@ struct UnkSoundB_l10132c {
 };
 
 // The commands' payloads.
-struct UnkSndValue_l10132c {
-    u32 id;
-    f32 value;
-};
 struct __attribute__((packed, aligned(4))) UnkSndPosition_l10132c {
     u32 id;
     u64 xy;
@@ -196,7 +193,7 @@ void fn_710010132c(base::snd::UnkSoundSystemATK* system, s32 command, UnkNoArg, 
         break;
     case 0x7:
         if (auto* sound = FindSound<UnkSoundA_l10132c>(self->field_0x400788, data))
-            fn_71000f3bcc(As<UnkSoundControl98>(sound), Payload<UnkSndValue_l10132c>(data)->value);
+            fn_71000f3bcc(As<UnkSoundControl98>(sound), Payload<UnkSoundValuePayload>(data)->value);
         break;
     case 0x8:
         if (auto* sound = FindSound<UnkSoundA_l10132c>(self->field_0x400788, data))
@@ -228,15 +225,15 @@ void fn_710010132c(base::snd::UnkSoundSystemATK* system, s32 command, UnkNoArg, 
         break;
     case 0xd:
         if (auto* sound = FindSound<UnkSoundA_l10132c>(self->field_0x400788, data))
-            fn_71000f3d4c(As<UnkSoundControl98>(sound), Payload<UnkSndValue_l10132c>(data)->value);
+            fn_71000f3d4c(As<UnkSoundControl98>(sound), Payload<UnkSoundValuePayload>(data)->value);
         break;
     case 0xe:
         if (auto* sound = FindSound<UnkSoundA_l10132c>(self->field_0x400788, data))
-            fn_71000f3d7c(As<UnkSoundControl98>(sound), Payload<UnkSndValue_l10132c>(data)->value);
+            fn_71000f3d7c(As<UnkSoundControl98>(sound), Payload<UnkSoundValuePayload>(data)->value);
         break;
     case 0xf:
         if (auto* sound = FindSound<UnkSoundA_l10132c>(self->field_0x400788, data))
-            fn_71000f3db8(As<UnkSoundControl98>(sound), Payload<UnkSndValue_l10132c>(data)->value);
+            fn_71000f3db8(As<UnkSoundControl98>(sound), Payload<UnkSoundValuePayload>(data)->value);
         break;
     case 0x10:
         if (auto* sound = FindSound<UnkSoundA_l10132c>(self->field_0x400788, data))
@@ -254,7 +251,7 @@ void fn_710010132c(base::snd::UnkSoundSystemATK* system, s32 command, UnkNoArg, 
         break;
     case 0x14:
         if (auto* sound = FindSound<UnkSoundB_l10132c>(self->field_0x4007d0, data))
-            fn_71000f4dc0(As<char>(sound), Payload<UnkSndValue_l10132c>(data)->value);
+            fn_71000f4dc0(As<char>(sound), Payload<UnkSoundValuePayload>(data)->value);
         break;
     case 0x15:
         if (auto* sound = FindSound<UnkSoundB_l10132c>(self->field_0x4007d0, data))
@@ -272,15 +269,15 @@ void fn_710010132c(base::snd::UnkSoundSystemATK* system, s32 command, UnkNoArg, 
         break;
     case 0x18:
         if (auto* sound = FindSound<UnkSoundB_l10132c>(self->field_0x4007d0, data))
-            fn_71000f4c9c(As<UnkAtkSound99>(sound), Payload<UnkSndValue_l10132c>(data)->value);
+            fn_71000f4c9c(As<UnkAtkSound99>(sound), Payload<UnkSoundValuePayload>(data)->value);
         break;
     case 0x19:
         if (auto* sound = FindSound<UnkSoundB_l10132c>(self->field_0x4007d0, data))
-            fn_71000f4cc4(As<UnkAtkSound99>(sound), Payload<UnkSndValue_l10132c>(data)->value);
+            fn_71000f4cc4(As<UnkAtkSound99>(sound), Payload<UnkSoundValuePayload>(data)->value);
         break;
     case 0x1a:
         if (auto* sound = FindSound<UnkSoundB_l10132c>(self->field_0x4007d0, data))
-            fn_71000f4d98(As<UnkAtkSound99>(sound), Payload<UnkSndValue_l10132c>(data)->value);
+            fn_71000f4d98(As<UnkAtkSound99>(sound), Payload<UnkSoundValuePayload>(data)->value);
         break;
     case 0x1b:
         if (auto* sound = FindSound<UnkSoundB_l10132c>(self->field_0x4007d0, data))
@@ -310,9 +307,9 @@ void fn_710010132c(base::snd::UnkSoundSystemATK* system, s32 command, UnkNoArg, 
         fn_71001004ec(As<UnkSystem_l1004ec>(self), *Payload<u32>(data));
         break;
     case 0x20: {
-        u32 kind = Payload<UnkSndValue_l10132c>(data)->id;
+        u32 kind = Payload<UnkSoundValuePayload>(data)->id;
         self->field_0x370 = kind;
-        f32 time = Payload<UnkSndValue_l10132c>(data)->value;
+        f32 time = Payload<UnkSoundValuePayload>(data)->value;
         if (time > 0.0f)
             self->field_0x374 = time;
         else
@@ -330,7 +327,7 @@ void fn_710010132c(base::snd::UnkSoundSystemATK* system, s32 command, UnkNoArg, 
         break;
     }
     case 0x23: {
-        const UnkSndValue_l10132c* value = Payload<UnkSndValue_l10132c>(data);
+        const UnkSoundValuePayload* value = Payload<UnkSoundValuePayload>(data);
         fn_7101209cd0(fn_710120806c(g_unk_7108b6b600, value->id), Positive(value->value));
         break;
     }

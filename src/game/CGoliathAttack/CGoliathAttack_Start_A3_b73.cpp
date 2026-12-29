@@ -9,6 +9,7 @@
 #include "base/reflection/CClass.h"
 #include "game/CAbilityGhostAura.h"
 #include "game/CAnimationComponent.h"
+#include "game/UnkActor.h"
 #include "game/UnkAttack.h"
 #include "game/UnkCoreXLink_A2_b73.h"
 #include "game/UnkTU0.h"
@@ -30,32 +31,25 @@ struct UnkGoliathManager_A3_b73 {
     CStrId* field_0x3f0;
 };
 
-struct UnkGoliathOwner_A3_b73 {
-    u8 pad_0x0[0x220];
-    UnkWeakTarget* field_0x220;
-    u8 pad_0x228[0x18];
-    ReflectedObject* field_0x240;
-};
-
 struct UnkGoliathAttack_A3_b73 {
     u8 pad_0x0[0x8];
-    UnkGoliathOwner_A3_b73* owner;
+    UnkActor* owner;
     u8 pad_0x10[0x18];
     u32 field_0x28;
     u8 pad_0x2c[0x14];
     CStrId id;                 // 0x40
     UnkCoreXLink_A2_b73 link;  // 0x48
-    UnkWeakRef handle;             // 0x60
+    UnkWeakRef handle;         // 0x60
 };
 
 void fn_710058e67c(UnkGoliathAttack_A3_b73* self) {
     fn_71003608ac(reinterpret_cast<UnkAttackBase*>(self));
     self->field_0x28 = 1;
-    fn_710111094c(self->owner->field_0x240, 1);
+    fn_710111094c(static_cast<ReflectedObject*>(self->owner->field_0x240), 1);
     UnkCoreXLink_A2_b73* link = &self->link;
     link->context = self;
     link->callback = fn_710058f630;
-    UnkWeakTarget* track = self->owner->field_0x220;
+    auto* track = static_cast<UnkWeakTarget*>(self->owner->field_0x220);
     if (WeakHandle* handle = self->handle.handle) {
         if (UnkWeakTarget* target = handle->target)
             fn_710117b3f0(target, link);

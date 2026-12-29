@@ -1,23 +1,14 @@
 // Unit 2622: the copy assignment of the scenario load request's entry array (0x208-byte elements): destroy
 // the old entries, reserve the other's capacity, append a copy of each.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
-#include "base/UnkVtableList.h"
 #include "base/global/CRntString.h"
 #include "base/global/CRntVector.h"
-#include "game/CGameManager/CTunableGameManager.h"
-#include "game/UnkPtrListNode.h"
+#include "game/UnkClearedPtrList.h"
 #include "game/UnkTU2621.h"
 #include "game/UnkTU2622.h"
 #include "types.h"
 
 using base::global::CRntString;
-
-struct UnkList_lfc7268 : base::UnkVtableList<UnkPtrListNode> {
-    ~UnkList_lfc7268() {
-        vtable = reinterpret_cast<void**>(g_unk_7101aa9ac0 + 0x10);
-        Clear();
-    }
-};
 
 struct UnkEntry_lfc7268 {
     CRntString scenario;  // 0x0
@@ -25,7 +16,7 @@ struct UnkEntry_lfc7268 {
     CRntString project;   // 0x60
     CRntString s2;        // 0x90
     CRntString s3;        // 0xc0
-    UnkList_lfc7268 blackboards;  // 0xf0
+    UnkClearedPtrList blackboards;  // 0xf0
     CRntString c;         // 0x120
     u8 unk_0x150[0x88];
     CRntString field_0x1d8;

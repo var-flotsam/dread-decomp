@@ -5,8 +5,8 @@
 #include <math.h>
 
 #include "base/global/CRntVector.h"
-#include "base/global/CStrId.h"
 #include "game/CDizzeanSwarmControllerComponent.h"
+#include "game/UnkBillboardRecord.h"
 #include "game/UnkTU0.h"
 #include "game/UnkTU2560.h"
 #include "game/UnkTU2561.h"
@@ -14,30 +14,7 @@
 #include "game/UnkXformNode.h"
 #include "types.h"
 
-using base::global::CRntVector;
-using base::global::CStrId;
-
 struct UnkRecord_b218;
-
-// The record fn_7100e1cfec copies in: an id, a flag and one value per key in four arrays.
-struct UnkRecord_e2308c {
-    CStrId id;
-    bool field_0x8;
-    CRntVector<base::math::Vector3> offsets;  // 0x10 (zero offsets)
-    CRntVector<f32> scales;                // 0x38
-    CRntVector<u8> flags;                  // 0x60
-    CRntVector<f32> alphas;                // 0x88
-
-    UnkRecord_e2308c()
-        : id(g_empty_text, true), field_0x8(false), offsets(0xf), scales(0xf), flags(0xf), alphas(0xf) {}
-    ~UnkRecord_e2308c() {
-        alphas.Free();
-        flags.Free();
-        scales.Free();
-        offsets.Free();
-    }
-};
-static_assert(sizeof(UnkRecord_e2308c) == 0xb0, "record layout");
 
 static inline void* Singleton() {
     void* p = g_unk_71726da048;
@@ -50,7 +27,8 @@ static inline void* Singleton() {
 }
 
 void fn_7100e2308c() {
-    UnkRecord_e2308c record;
+    // The record fn_7100e1cfec copies in, one value per key in each array.
+    UnkBillboardArraysRecord record;
     record.flags.Reserve(10);
     record.offsets.Reserve(10);
     record.scales.Reserve(10);

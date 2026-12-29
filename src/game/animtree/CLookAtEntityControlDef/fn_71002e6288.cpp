@@ -2,16 +2,10 @@
 // the other two are moved (the source keeps the empty id).
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
+#include "base/global/UnkTakenStrId.h"
 #include "types.h"
 
 using base::global::CStrId;
-
-struct UnkMovedStrId_2e6288 : CStrId {
-    UnkMovedStrId_2e6288& operator=(UnkMovedStrId_2e6288&& other) {
-        ReleaseAndTake(other);
-        return *this;
-    }
-};
 
 struct UnkRecordBase_2e6288 {
     u64 field_0x0;
@@ -24,7 +18,7 @@ struct UnkRecordBase_2e6288 {
 };
 
 struct UnkBoneRecord_2e6288 : UnkRecordBase_2e6288 {
-    UnkMovedStrId_2e6288 sBone;
+    UnkTakenStrId sBone;
     s32 eSpace;
     bool bAdditive;
     bool bApplyTranslation;

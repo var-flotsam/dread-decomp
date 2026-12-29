@@ -7,6 +7,7 @@
 
 #include "base/global/CRntVector.h"
 #include "base/math/CVector.h"
+#include "base/math/UnkProjected2D.h"
 #include "game/CCharClassAIComponent.h"
 #include "game/CCharacterMovement.h"
 #include "game/UnkNavMeshCell.h"
@@ -33,11 +34,6 @@ struct UnkPoint_l556e20 {
     UnkPoint_l556e20 operator+(const UnkPoint_l556e20& o) const { return UnkPoint_l556e20(x + o.x, y + o.y); }
     UnkPoint_l556e20 operator-(const UnkPoint_l556e20& o) const { return UnkPoint_l556e20(x - o.x, y - o.y); }
     UnkPoint_l556e20 operator*(f32 s) const { return UnkPoint_l556e20(x * s, y * s); }
-};
-
-// The x and y of a 3D point.
-struct UnkFlatPoint_l556e20 : CVector2D {
-    explicit UnkFlatPoint_l556e20(const CVector3D& v) { fn_710007b430(this, &v); }
 };
 
 // A side of a cell and a point on it.
@@ -200,7 +196,7 @@ void fn_7100556e20(UnkEmmyAI_l556e20* self, void* arg, UnkSideQuery_l556e20* que
         if (query->filter.function && !query->filter.Accepts(result.cell, result.side, nullptr, nullptr, query->data,
                                                              query->field_0x6c, query->field_0x68))
             continue;
-        UnkBuiltHit_l556e20 found(result.cell, result.side, UnkFlatPoint_l556e20(result.point));
+        UnkBuiltHit_l556e20 found(result.cell, result.side, UnkProjected2D(result.point));
         hits->Push(reinterpret_cast<const UnkSideHit_l556e20&>(found));
     }
 }

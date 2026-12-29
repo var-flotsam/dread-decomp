@@ -6,8 +6,10 @@
 #include "base/global/CStrId.h"
 #include "base/math/CVector.h"
 #include "game/CProjectileMovement.h"
+#include "game/UnkBox3.h"
 #include "game/UnkCollisionRecord.h"
 #include "game/UnkColorArg_710050f26c.h"
+#include "game/UnkMinMaxBox2D.h"
 #include "game/UnkRGB_710050f26c.h"
 #include "game/UnkRenderManager.h"
 #include "game/UnkSceneObject.h"
@@ -15,29 +17,15 @@
 #include "game/UnkTU252.h"
 #include "types.h"
 
-using base::math::CVector2D;
-using base::math::CVector3D;
-
 struct UnkSelf;
 
 extern const base::global::CStrId g_unk_71726cfd30 __attribute__((visibility("hidden")));  // the collider's name
 
-// A collider's bounds, as its shape gives them.
-struct UnkSpitBounds_ovb0127 {
-    CVector3D min;
-    CVector3D max;
-};
-
-struct UnkSpitRect_ovb0127 {
-    CVector2D min;
-    CVector2D max;
-};
-
 struct UnkSpitShape_ovb0127 {
     void** vtable;
     u8 field_0x8[0x8];
-    UnkSpitBounds_ovb0127 Bounds() {
-        return reinterpret_cast<UnkSpitBounds_ovb0127 (*)(UnkSpitShape_ovb0127*, void*)>(vtable[0x28 / 8])(this, field_0x8);
+    UnkBox3 Bounds() {
+        return reinterpret_cast<UnkBox3 (*)(UnkSpitShape_ovb0127*, void*)>(vtable[0x28 / 8])(this, field_0x8);
     }
 };
 
@@ -68,10 +56,10 @@ void fn_710049069c(UnkChozoWarriorXSpitMovement_ovb0127* self) {
     auto* collider = reinterpret_cast<UnkSpitCollider_ovb0127*>(fn_71008640a4(colliders, &g_unk_71726cfd30));
     if (!collider)
         return;
-    UnkSpitRect_ovb0127 rect;
+    UnkMinMaxBox2D rect;
     f32 half_width;
     {
-        UnkSpitBounds_ovb0127 bounds = collider->shape->Bounds();
+        UnkBox3 bounds = collider->shape->Bounds();
         fn_710007b430(&rect.min, &bounds.min);
         fn_710007b430(&rect.max, &bounds.max);
         half_width = (rect.max.x - rect.min.x) * 0.5f;

@@ -3,6 +3,7 @@
 #include <string.h>
 
 #include "base/UnkRegistry.h"
+#include "game/UnkStaticZero_71726b5354.h"
 
 extern char g_unk_7101a1afb0[];  // the registry's vtable (GOT 0x7101cbc3d8)
 
@@ -62,12 +63,8 @@ void fn_710016999c(UnkRegistry_0x70* self) {
 // ---- fn_7100087850: whether the registry has an entry for a path ----
 
 // A word set to zero on first use (a header static: guard and word reached through the GOT).
-struct UnkRegistryZeroWord {
-    u32 value;
-    UnkRegistryZeroWord() { value = 0; }
-};
-inline UnkRegistryZeroWord& UnkRegistryDefaultWord() {
-    static UnkRegistryZeroWord s_word;
+inline UnkStaticZero_71726b5354& UnkRegistryDefaultWord() {
+    static UnkStaticZero_71726b5354 s_word;
     return s_word;
 }
 

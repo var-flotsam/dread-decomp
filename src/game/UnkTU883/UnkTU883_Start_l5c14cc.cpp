@@ -2,13 +2,12 @@
 // two animation actions and listens to the animation, switches the music slots and updates the parts.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
-#include "game/CAbilityGhostAura.h"
-#include "game/CAnimationComponent.h"
 #include "game/CBossAIComponent.h"
 #include "game/CCharClassLifeComponent.h"
 #include "game/CCollisionComponent.h"
 #include "game/CWaterTriggerChangeComponent.h"
 #include "game/UnkActionSend.h"
+#include "game/UnkAnimationLink.h"
 #include "game/UnkBroadphaseObject.h"
 #include "game/UnkCollisionRecord.h"
 #include "game/UnkHydrogigaAI_b0166.h"
@@ -45,36 +44,13 @@ static inline UnkWaterTriggerChange_la68480* Part(const UnkHydrogigaPart_b0166* 
     return reinterpret_cast<UnkWaterTriggerChange_la68480*>(fn_71005c1008(link->object->id));
 }
 
-// A listener on an animation: the callback with its context, and the weak handle of what it listens to.
-struct UnkAnimLink_l5c14cc {
-    u8 pad_0x0[0x8];
-    void* context;
-    void (*callback)();
-    UnkWeakRef ref;
-
-    void Detach() {
-        if (WeakHandle* h = ref.handle) {
-            if (UnkWeakTarget* target = h->target)
-                fn_710117b3f0(target, this);
-            ResetRef(&ref.handle);
-        }
-    }
-    void Attach(UnkWeakTarget* animation) {
-        Detach();
-        if (animation) {
-            fn_7100316018(animation, &ref);
-            fn_710117b3e8(ref.handle ? ref.handle->target : nullptr, this);
-        }
-    }
-};
-
 struct UnkHydrogigaState_l5c14cc {
     UnkHydrogigaPart_b0166* parts[2];
     u8 pad_0x10[4];
     u32 field_0x14;
     bool field_0x18;
     u8 pad_0x19[0x698 - 0x19];
-    UnkAnimLink_l5c14cc link;
+    UnkAnimationLink link;
 
     f32 Level() const {
         UnkWaterTriggerChange_la68480* first = Part(parts[0]);

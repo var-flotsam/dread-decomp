@@ -4,13 +4,11 @@
 #include "base/global/CRntVector.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CStrId.h"
+#include "base/global/UnkPoolCopiedId.h"
 #include "game/CGameObject.h"
 #include "game/CPlayerInfo.h"
 #include "game/UnkTU39.h"
 #include "types.h"
-
-using base::global::StringPoolEntry;
-using base::global::StringPool;
 
 // The base class's constructor (stores its vtable and clears the word at +8).
 void fn_7100f10c4c(void* self);
@@ -20,23 +18,9 @@ struct UnkPlayerInfo_ovb0071;
 struct UnkPlayerInfoMsg_ovb0071;
 bool fn_7100f0f4d0(UnkPlayerInfo_ovb0071* self, const UnkPlayerInfoMsg_ovb0071& msg);
 
-// A string id copied from a global id, its count incremented unless it is the pool's empty string.
-struct UnkPlayerInfoId {
-    StringPoolEntry* data;
-
-    UnkPlayerInfoId(const base::global::StrIdBase& other, StringPool* const& pool) : data(other.data) {
-        if (&pool->empty != data)
-            ++data->ref_count;
-    }
-    UnkPlayerInfoId(const base::global::FilePathStrIdBase& other, StringPool* const& pool) : data(other.data) {
-        if (&pool->empty != data)
-            ++data->ref_count;
-    }
-};
-
 struct UnkPlayerInfoRecord {
-    UnkPlayerInfoId name;
-    UnkPlayerInfoId path;
+    UnkPoolCopiedId name;
+    UnkPoolCopiedId path;
     u64 field_0x10;
 
     UnkPlayerInfoRecord()

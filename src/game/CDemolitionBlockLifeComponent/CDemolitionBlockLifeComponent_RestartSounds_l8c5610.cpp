@@ -7,6 +7,7 @@
 #include "game/CDemolitionBlockLifeComponent.h"
 #include "game/CScenario.h"
 #include "game/UnkCollisionRecord.h"
+#include "game/UnkGameBlackboard.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTU2523.h"
 #include "types.h"
@@ -23,11 +24,6 @@ struct UnkDemolitionOwner_l8c5610 {
     UnkCollisionContainer* colliders;  // 0x2a0
 };
 
-struct UnkDemolitionValue_l8c5610 {
-    CStrId id;
-    u64 field_0x8;
-};
-
 struct UnkDemolitionSound_l8c5610 {
     u8 ids[0x18];
 };
@@ -36,9 +32,9 @@ struct UnkDemolitionBlock_l8c5610 {
     u8 pad_0x0[0x30];
     UnkDemolitionOwner_l8c5610* owner;  // 0x30
     u8 pad_0x38[0x268 - 0x38];
-    UnkDemolitionValue_l8c5610* values;  // 0x268
-    u64* keys;                           // 0x270
-    u32 count;                           // 0x278
+    CGameBBPropID* values;  // 0x268
+    u64* keys;              // 0x270
+    u32 count;              // 0x278
     u8 pad_0x27c[0x298 - 0x27c];
     UnkDemolitionSound_l8c5610 intact_sound;  // 0x298
     UnkDemolitionSound_l8c5610 husk_sound;    // 0x2b0
@@ -71,7 +67,7 @@ static inline bool IsIntact(UnkDemolitionBlock_l8c5610* self, bool& destroyed) {
                 break;
         }
     }
-    UnkDemolitionValue_l8c5610* values = self->values;
+    CGameBBPropID* values = self->values;
     CBlackboard::CSection* section = fn_7101047270(blackboard, section_id);
     if (!section)
         return true;

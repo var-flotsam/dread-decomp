@@ -7,6 +7,7 @@
 #include "game/CAbilityShinespark.h"
 #include "game/CBlackboard.h"
 #include "game/CScenario.h"
+#include "game/UnkActorActiveState.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTU1376.h"
 #include "game/UnkTU39.h"
@@ -21,17 +22,9 @@ struct UnkEnumType;
 namespace CDoorLifeComponent { enum class SState : u32; }
 template <> UnkEnumType base::reflection::TypeObject<CDoorLifeComponent::SState, UnkEnumType>::object asm("g_type_CDoorLifeComponent_SState");
 
-struct UnkDoorOwner_l8d5200 {
-    u8 pad_0x0[0x1a8];
-    void* field_0x1a8;
-    bool field_0x1b0;
-    u8 pad_0x1b1[3];
-    bool field_0x1b4;
-};
-
 struct UnkDoorLife_l8d5200 {
     u8 pad_0x0[0x30];
-    UnkDoorOwner_l8d5200* owner;  // 0x30
+    UnkActorActiveState* owner;  // 0x30
     u8 pad_0x38[0x40c - 0x38];
     s32 state;  // 0x40c
     u8 pad_0x410[0x418 - 0x410];
@@ -70,7 +63,7 @@ static inline bool OpenDoor(UnkDoorLife_l8d5200* self, CStrId id) {
 bool fn_71008d5200(void* object) {
     UnkDoorLife_l8d5200* self = static_cast<UnkDoorLife_l8d5200*>(object);
     OpenDoor(self, CStrId::Empty());
-    UnkDoorOwner_l8d5200* owner = self->owner;
+    UnkActorActiveState* owner = self->owner;
     if (owner->field_0x1b4 && (!owner->field_0x1b0 || owner->field_0x1a8))
         return true;
 

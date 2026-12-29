@@ -5,12 +5,11 @@
 #include "base/UnkCloneHelpers.h"
 #include "base/UnkDestructors.h"
 #include "base/UnkStrIdTable.h"
-#include "game/CAbilityGhostAura.h"
 #include "game/CCentralUnitAIComponent.h"
 #include "game/CChozoCommanderXLifeComponent.h"
 #include "game/CLifeComponent.h"
 #include "game/UnkTU341.h"
-#include "game_s2/WeakHandle.h"
+#include "game/UnkWeakListener.h"
 #include "types.h"
 
 struct UnkCommanderXCallbacks_l8bd4c0;
@@ -21,31 +20,10 @@ struct base::UnkCallbackTraits<UnkCommanderXCallbacks_l8bd4c0> {
 };
 using UnkCommanderXCallbackList_l8bd4c0 = base::UnkCallbackListShort<UnkCommanderXCallbacks_l8bd4c0>;
 
-// A listener that unregisters from its link's owner (fn_710117b3f0) on destruction.
-struct UnkCommanderXListener_l8bd4c0 {
-    void** vtable;
-    u8 pad_0x8[0x10];
-    WeakHandle* link;
-
-    ~UnkCommanderXListener_l8bd4c0() {
-        vtable = &g_unk_7101a22d48[2];
-        if (WeakHandle* l = link) {
-            bool held = true;
-            if (UnkWeakTarget* target = l->target) {
-                fn_710117b3f0(target, this);
-                l = link;
-                held = l != nullptr;
-            }
-            if (held && --l->ref_count == 0)
-                l->vf_0x10();
-        }
-    }
-};
-
 struct UnkCommanderXLife_l8bd4c0 {
     void** vtable;
     u8 pad_0x8[0x240];
-    UnkCommanderXListener_l8bd4c0 listener;        // 0x248
+    UnkWeakListener listener;  // 0x248
     u8 pad_0x268[0x18];
     base::UnkStrIdMember name;                     // 0x280
     UnkOwnedStrIdTable table;                      // 0x288
@@ -62,6 +40,6 @@ void fn_71008bd4c0(UnkCommanderXLife_l8bd4c0* self) {
     self->table.~UnkOwnedStrIdTable();
     using base::UnkStrIdMember;
     self->name.~UnkStrIdMember();
-    self->listener.~UnkCommanderXListener_l8bd4c0();
+    self->listener.~UnkWeakListener();
     fn_710115f91c(self);
 }

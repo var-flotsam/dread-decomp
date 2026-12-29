@@ -3,21 +3,16 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/IsNear.h"
 #include "game/UnkNavMeshCell.h"
+#include "game/navmesh/UnkNavMeshCellSlot.h"
 #include "types.h"
 
 struct UnkNavMesh;
 
-struct UnkCellSlot_l279fac {
-    UnkNavMeshCell cell;
-    u8 pad[0x70 - sizeof(UnkNavMeshCell)];
-};
-static_assert(sizeof(UnkCellSlot_l279fac) == 0x70, "UnkCellSlot_l279fac layout");
-
 // The mesh as far as this function reads it.
 struct UnkMesh_l279fac {
     u8 pad_0x0[0x290];
-    UnkCellSlot_l279fac* cells;  // +0x290
-    u32 cell_count;              // +0x298
+    UnkPaddedNavMeshCell* cells;  // +0x290
+    u32 cell_count;               // +0x298
 };
 
 // The number of sides of a cell: the header's byte is the low byte of a word.

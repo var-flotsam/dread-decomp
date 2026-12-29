@@ -5,6 +5,7 @@
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/GUI/CSprite.h"
+#include "game/UnkFadeColor.h"
 #include "game/UnkGuiDisplayObject.h"
 #include "game/UnkGuiRoot.h"
 #include "game/UnkGuiSprite.h"
@@ -29,11 +30,6 @@ void fn_71011f88e8(UnkGuiDisplayObject* self, u32 value);
 
 struct UnkList_ovb0059;
 UnkList_ovb0059* CList_CreateListComposition();
-
-struct UnkPanelColor_l0981d0 {
-    f32 r, g, b, a;
-    UnkPanelColor_l0981d0(f32 r_, f32 g_, f32 b_, f32 a_) : r(r_), g(g_), b(b_), a(a_) {}
-};
 
 struct UnkPanelSpriteView_l0981d0 {
     u8 pad_0x0[0x184];
@@ -139,7 +135,7 @@ int fn_71010981d0(lua_State* L) {
     SetField1c0_l0981d0(sprite, 0);
     SetField1c4_l0981d0(sprite, 0);
     fn_71011f8bdc(static_cast<UnkGuiSprite*>(sprite), CStrId("global/WhiteSquare", true));
-    UnkPanelColor_l0981d0 color(0.0f, 0.0f, 0.0f, 1.0f);
+    UnkFadeColor color(0.0f, 0.0f, 0.0f, 1.0f);
     unk_gui::fn_71011cfc24(sprite, reinterpret_cast<const unk_gui::UnkColor&>(color), true);
     fn_71011d968c(panel, sprite);
     UnkList_ovb0059* list = CList_CreateListComposition();

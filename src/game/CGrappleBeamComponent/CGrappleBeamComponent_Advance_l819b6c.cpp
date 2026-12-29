@@ -15,44 +15,28 @@
 
 using base::math::Vector3;
 
-
-struct UnkBeamMachine_l819b6c {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10();
-    virtual void vf_0x18();
-    virtual void vf_0x20(base::State* previous, base::State* next);
-    virtual void vf_0x28(base::State* current, base::State* next);
-
-    u64 field_0x8;
-    base::State* current;
-    base::State* previous;
-    base::UnkCountedArray<base::State*, 16> states;
-    s32 pending;
-    bool busy;
-};
-
 // Switches from `current` to state `id` and clears the pending id.
-static inline void SwitchState_l819b6c(UnkBeamMachine_l819b6c* self, s32 id, base::State* current) {
+static inline void SwitchState_l819b6c(base::StateMachine* self, s32 id, base::State* current) {
     if (!current || current->id != id) {
-        if (base::State* next = base::FindState(self->states, id)) {
+        base::State** slot;
+        if (base::State* next = base::FindStateSlot(self->states, self->count, id, slot) ? *slot : nullptr) {
             if (current) {
                 current->OnLeave(id);
-                self->vf_0x28(self->current, next);
+                self->OnLeft(self->current, next);
             }
             self->previous = self->current;
             self->current = next;
             next->OnEnter(self->previous ? self->previous->id : 5);
-            self->vf_0x20(self->previous, next);
+            self->OnEntered(self->previous, next);
         }
     }
     self->pending = 5;
 }
 
 // Asks for state `id`; switches now unless the machine is busy.
-static inline void RequestState_l819b6c(UnkBeamMachine_l819b6c* self, s32 id) {
+static inline void RequestState_l819b6c(base::StateMachine* self, s32 id) {
     self->pending = id;
-    if (self->busy)
+    if (self->updating)
         return;
     SwitchState_l819b6c(self, id, self->current);
 }
@@ -75,7 +59,7 @@ struct UnkBeam_l819b6c {
     u8 pad_0x4c[0x230 - 0x4c];
     UnkBeamLink_l819b6c* link;  // 0x230
     u8 pad_0x238[0x480 - 0x238];
-    UnkBeamMachine_l819b6c machine;  // 0x480
+    base::StateMachine machine;  // 0x480
     u8 pad_0x530[0x538 - 0x530];
     f32 length;           // 0x538
     f32 previous_length;  // 0x53c

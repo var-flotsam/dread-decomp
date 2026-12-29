@@ -6,12 +6,13 @@
 
 #include "base/reflection/UnkClassGetters.h"
 #include "game/CCharacterMovement.h"
+#include "game/CharacterSweep.h"
 #include "game/UnkAnimationComponent.h"
+#include "game/UnkBallHitRef_l5cf2e8.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTU2553.h"
 #include "game/UnkVec3fOps.h"
 #include "game/UnkXformNode.h"
-#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 using base::math::Vector3;
@@ -32,11 +33,6 @@ base::math::Vector3 fn_71010d252c(bool flag, const UnkContact_ovb0048* contact);
 Vector3 fn_71010d23c4(UnkMoveComp_l0d23c4* self, const Vector3* floor, const Vector3* move);
 bool fn_71010d32b8(UnkMorphBallMovement_9db0* self);
 void fn_7100979514(UnkMorphBallMovement_9db0* self, UnkMorphBallHitList_9db0* hits);
-
-struct UnkSweepCallback_l9e87d0 {
-    void* owner;
-    void (*fn)();
-};
 
 struct UnkSweepOwner_l9e87d0 {
     u8 pad_0x0[0x220];
@@ -62,10 +58,10 @@ struct UnkSweepMovement_l9e87d0 {
     u32 field_0x3cc;
     u32 field_0x3d0;
     u8 pad_0x3d4[4];
-    UnkSweepCallback_l9e87d0 filter;  // 0x3d8
-    UnkSweepCallback_l9e87d0 hit;     // 0x3e8
+    SweepCallback filter;  // 0x3d8
+    SweepCallback hit;     // 0x3e8
     u8 pad_0x3f8[0x5228 - 0x3f8];
-    UnkSweepCallback_l9e87d0 field_0x5228;
+    SweepCallback field_0x5228;
 };
 static_assert(__builtin_offsetof(UnkSweepMovement_l9e87d0, field_0x5228) == 0x5228, "layout");
 
@@ -101,17 +97,17 @@ struct UnkSweepQuery_l9e87d0 {
     }
 
     void SetHit(void* owner, void (*fn)()) {
-        hit.owner = owner;
-        hit.fn = fn;
+        hit.context = owner;
+        hit.function = fn;
     }
 
     u32 kind;
     bool field_0x4;
     u32 field_0x8 = 1;
     u32 field_0xc;
-    UnkSweepCallback_l9e87d0 filter = {};  // 0x10
-    UnkSweepCallback_l9e87d0 hit = {};     // 0x20
-    UnkSweepCallback_l9e87d0 field_0x30 = {};
+    SweepCallback filter = {};  // 0x10
+    SweepCallback hit = {};     // 0x20
+    SweepCallback field_0x30 = {};
     u64 field_0x40 = 0;
     u64 field_0x48 = 0;
     UnkShape* shape = nullptr;  // 0x50
@@ -163,23 +159,10 @@ struct UnkSweepResult_l9e87d0 {
 };
 static_assert(sizeof(UnkSweepResult_l9e87d0) == 0x24, "");
 
-// A counted reference that a hit holds.
-struct UnkSweepRef_l9e87d0 {
-    UnkRefObject* ptr;
-
-    UnkSweepRef_l9e87d0() : ptr(nullptr) {}
-    ~UnkSweepRef_l9e87d0() {
-        if (UnkRefObject* p = ptr) {
-            if (--p->ref_count == 0)
-                p->vf_0x10();
-        }
-    }
-};
-
 // A collision hit (0x48 bytes): what was hit, its id and the hit's values.
 struct UnkSweepHit_l9e87d0 {
-    UnkSweepRef_l9e87d0 link;
-    UnkSweepRef_l9e87d0 field_0x8;
+    UnkBallHitRef_l5cf2e8 link;
+    UnkBallHitRef_l5cf2e8 field_0x8;
     s32 id;
     f32 values[12];
 
@@ -247,7 +230,7 @@ void fn_71009e87d0(UnkSweepMovement_l9e87d0* self, UnkSweepStep_l9e87d0* step, f
     query.layers[1] = mask;
     query.SetLayer(self->layer);
     query.field_0xc = 2;
-    query.SetHit(self->hit.owner, self->hit.fn);
+    query.SetHit(self->hit.context, self->hit.function);
     query.field_0x30 = self->field_0x5228;
     query.filter = self->filter;
 

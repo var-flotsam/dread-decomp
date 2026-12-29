@@ -7,6 +7,7 @@
 #include "base/UnkDestructors.h"
 #include "base/CountedRef.h"
 #include "base/math/CVector.h"
+#include "base/spatial/UnkPolygon2D.h"
 #include "game/CActorComponent.h"
 #include "game/CCharClassBaseTriggerComponent.h"
 #include "game/CCharClassSteamJetComponent.h"
@@ -38,14 +39,9 @@ struct UnkWaterPool_la66354 {
     void vf_0x140(void* arg) { reinterpret_cast<void (*)(UnkWaterPool_la66354*, void*)>(vtable[0x140 / 8])(this, arg); }
 };
 
-struct UnkWaterVertex_la66354 {
-    CVector2D pos;
-    f32 field_0x8;
-};
-
 // A 2D polygon with a lazily updated bounding box (fn_7100119b88 updates it).
 struct UnkWaterPolygon_la66354 {
-    UnkWaterVertex_la66354* vertices;
+    UnkPolygonVertex* vertices;
     u32 count;
     u8 pad_0xc[0x21];
     bool box_dirty;  // 0x2d
@@ -53,7 +49,7 @@ struct UnkWaterPolygon_la66354 {
     CVector2D box_min;  // 0x30
     CVector2D box_max;  // 0x38
 
-    UnkWaterVertex_la66354& Vertex(u32 index) { return vertices[index]; }
+    UnkPolygonVertex& Vertex(u32 index) { return vertices[index]; }
     void UpdateBox() { fn_7100119b88(reinterpret_cast<UnkPolygon2D*>(this)); }
     CVector2D Size() {
         if (box_dirty)

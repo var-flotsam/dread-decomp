@@ -10,6 +10,7 @@
 #include "game/GUI/CLabel.h"
 #include "game/GUI/CSprite.h"
 #include "game/PropertyBag.h"
+#include "game/UnkFadeColor.h"
 #include "game/UnkGameManagerIdTable.h"
 #include "game/UnkGuiDisplayObject.h"
 #include "game/UnkGuiRoot.h"
@@ -30,11 +31,6 @@ void fn_71011d931c(UnkMenuStates* self);
 void fn_7100affe40(UnkGuiRoot* root, UnkDebugMenuItem_ovb0112* item, const CStrId* id, PropertyBag* properties);
 s32 fn_71011f8750(const base::global::CStrId& id);
 char* fn_71011ef384(char* p0, u32 p1);
-
-struct UnkButtonColor_lafed98 {
-    f32 r, g, b, a;
-    UnkButtonColor_lafed98(f32 r_, f32 g_, f32 b_, f32 a_) : r(r_), g(g_), b(b_), a(a_) {}
-};
 
 struct UnkDebugMenuEntryItemRenderer_lafed98 : UnkGuiDisplayObject {
     u8 pad_0x198[0x230 - 0x198];
@@ -129,7 +125,7 @@ void fn_7100afed98(UnkDebugMenuEntryItemRenderer_lafed98* self) {
         }
         fn_71011d0088(background, false);
         {
-            UnkButtonColor_lafed98 color(0.4f, 0.4f, 0.4f, 1.0f);
+            UnkFadeColor color(0.4f, 0.4f, 0.4f, 1.0f);
             unk_gui::fn_71011cfc24(background, reinterpret_cast<const unk_gui::UnkColor&>(color), true);
         }
         fn_71011ef384(reinterpret_cast<char*>(LabelOf(self->text)), false);

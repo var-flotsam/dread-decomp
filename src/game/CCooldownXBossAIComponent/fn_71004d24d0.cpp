@@ -4,13 +4,13 @@
 // the distance itself.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/CVector.h"
+#include "base/reflection/CClass.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/UnkActor.h"
 #include "types.h"
 
 using base::math::CVector3D;
-using base::reflection::CClass;
 
 struct UnkAttackTunables {
     u8 pad_0x0[0x11c];
@@ -19,16 +19,11 @@ struct UnkAttackTunables {
     f32 field_0x124;
 };
 
-struct UnkAttackObject {
-    void** vtable;
-    const CClass* vf_0x0() { return reinterpret_cast<const CClass* (*)(UnkAttackObject*)>(vtable[0])(this); }
-};
-
 struct UnkMover {
     u8 pad_0x0[0x30];
     UnkActor* field_0x30;
     u8 pad_0x38[0x15118];
-    UnkAttackObject* field_0x15150;
+    base::reflection::ReflectedObject* field_0x15150;
 };
 
 // NON_MATCHING(minor): the two argument copies at the start (position, scale) are in the other order;
@@ -40,9 +35,10 @@ void fn_71004d24d0(UnkMover* self, CVector3D* position, f32 scale) {
     f32 dy = to.y - position->y;
     f32 dz = to.z - position->z;
     f32 distance = __builtin_sqrtf(dx * dx + dy * dy + dz * dz);
-    UnkAttackObject* object = self->field_0x15150;
+    base::reflection::ReflectedObject* object = self->field_0x15150;
     UnkAttackTunables* tunables =
-        fn_710009d50c(object->vf_0x0(), fn_71004add20()) ? reinterpret_cast<UnkAttackTunables*>(object) : nullptr;
+        fn_710009d50c(object->refl_GetDynamicClass(), fn_71004add20()) ? reinterpret_cast<UnkAttackTunables*>(object)
+                                                                       : nullptr;
     f32 ratio = distance / *reinterpret_cast<volatile f32*>(&tunables->field_0x124);
     f32 t = !(ratio <= 0.0f) ? (ratio >= 1.0f ? 1.0f : ratio) : 0.0f;
     f32 from = *reinterpret_cast<volatile f32*>(&tunables->field_0x11c);

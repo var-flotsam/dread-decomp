@@ -7,6 +7,7 @@
 #include "base/math/CVectorOps.h"
 #include "game/CAimComponent.h"
 #include "game/UnkTU365.h"
+#include "game/UnkTargetPlace.h"
 #include "game/UnkVisitResult_b0040.h"
 #include "types.h"
 
@@ -38,14 +39,8 @@ static inline void* OwnerId_ld4aa08(const UnkAimTarget& target) {
     return owner ? owner->id : nullptr;
 }
 
-// The record a target's words hold, as far as this function reads it.
-struct UnkTargetPlace_ld4aa08 {
-    u32 field_0x0;
-    CVector3D position;  // 0x4
-};
-
-static inline const UnkTargetPlace_ld4aa08& PlaceOf_ld4aa08(const UnkAimTarget& target) {
-    return reinterpret_cast<const UnkTargetPlace_ld4aa08&>(target.words[0]);
+static inline const UnkTargetPlace& PlaceOf_ld4aa08(const UnkAimTarget& target) {
+    return reinterpret_cast<const UnkTargetPlace&>(target.words[0]);
 }
 
 struct UnkNearestTargets_ld4aa08 {

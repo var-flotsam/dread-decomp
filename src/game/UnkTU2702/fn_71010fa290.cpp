@@ -26,6 +26,7 @@
 #include "game/UnkTU883.h"
 #include "game/UnkXformNode.h"
 #include "game/logic/collision/CCircleShape2D.h"
+#include "game/logic/collision/UnkPolygonShape_ee29a0.h"
 #include "game/lua_lib.h"
 #include "types.h"
 
@@ -45,17 +46,9 @@ extern CStrId g_unk_7172a06348 __attribute__((visibility("hidden")));
 
 using UnkCallback_l0fa290 = void (*)(void* self, void* arg);
 
-// A shape as the sight collider holds it: slot 0x18 gives its kind (2: a circle).
-struct UnkShape_l0fa290 {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10();
-    virtual s32 vf_0x18();
-};
-
 struct UnkCollider_l0fa290 {
     u8 pad_0x0[0x158];
-    UnkShape_l0fa290* shape;  // 0x158
+    UnkShape_ee29a0* shape;   // 0x158: kind 2 is a circle
 };
 
 // The owner's collision container, through its vtable.
@@ -319,8 +312,8 @@ void fn_71010fa290(char* object) {
                                     false, nullptr, 0xffffffff, nullptr, 0xffffffff, nullptr, 0xffffffff, false, false,
                                     true);
             if (collider) {
-                UnkShape_l0fa290* shape = collider->shape;
-                fn_7100d618f8(reinterpret_cast<UnkSphereShape_ovb0135*>(shape->vf_0x18() == 2 ? shape : nullptr),
+                UnkShape_ee29a0* shape = collider->shape;
+                fn_7100d618f8(reinterpret_cast<UnkSphereShape_ovb0135*>(shape->Kind() == 2 ? shape : nullptr),
                               self->tunable->sight_radius);
                 fn_7100d35a98(reinterpret_cast<UnkEntry*>(collider), true);
             }

@@ -7,13 +7,11 @@
 
 #include "base/math/CVector.h"
 #include "base/math/CVector4D.h"
-#include "game/CAbilityShinespark.h"
 #include "game/CCharacterMovement.h"
-#include "game/UnkCollisionHit_l64b884.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkMatrix44_7100078c9c.h"
+#include "game/UnkSweepHitQuery.h"
 #include "game/UnkTU1428.h"
-#include "game/UnkTU365.h"
 #include "game/UnkTU54.h"
 #include "game/UnkXformNode.h"
 #include "game/logic/collision/UnkBvhTree.h"
@@ -29,19 +27,6 @@ void fn_7100872690(UnkInputComponent_l872690* self, f32 dt, void* arg, const Unk
                    bool a, bool b, bool reset, bool clear);
 
 __attribute__((visibility("hidden"))) extern char g_unk_71727394b8[];
-
-// The hit query the sweep fills.
-struct UnkSweepQuery_l94c19c {
-    void** vtable;
-    UnkCollisionHit_l64b884 hit;
-    bool field_0x50;
-
-    UnkSweepQuery_l94c19c() {
-        vtable = g_unk_7101a23590 + 2;
-        field_0x50 = false;
-    }
-    ~UnkSweepQuery_l94c19c() { vtable = g_unk_7101a20ed8 + 2; }
-};
 
 struct UnkCollider_l94c19c {
     u8 pad_0x0[0x158];
@@ -121,7 +106,7 @@ static inline void Stop(UnkMorphBall_l94c19c* self) {
 
 // Whether the shape placed by `xf` and swept by `step` hits anything in `tree` on the layers of `mask`.
 static inline bool Sweep(UnkTree* tree, u32 mask, UnkShape* shape, const UnkMatrix44_7100078c9c& xf,
-                         const base::math::CVector2D& step, UnkSweepQuery_l94c19c* query) {
+                         const base::math::CVector2D& step, UnkSweepHitQuery* query) {
     return SweepShapeAgainstCollisionTree(tree, mask, shape, reinterpret_cast<const UnkMtx44*>(&xf), reinterpret_cast<const Vec2*>(&step),
                          query, false);
 }
@@ -142,7 +127,7 @@ static inline void Land(UnkMorphBall_l94c19c* self) {
     step.y = step.y * 60.0f;
     UnkCollider_l94c19c* collider = self->override_collider ? self->override_collider : self->collider;
     UnkShape* shape = collider ? collider->shape : nullptr;
-    UnkSweepQuery_l94c19c query;
+    UnkSweepHitQuery query;
     if (tree && shape && Sweep(tree, self->mask, shape, BuildTranslationMatrixFromVec3(position), step, &query)) {
         fn_710094c51c(self, reinterpret_cast<UnkCollisionHit_l94c19c*>(&query.hit), &position);
         UnkBallOwner_l94c19c* owner = self->owner;

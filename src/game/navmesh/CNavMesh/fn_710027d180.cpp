@@ -3,20 +3,16 @@
 // out of range or a side that cannot be crossed with `flags`.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkNavMeshCell.h"
+#include "game/navmesh/UnkNavCellSlot_l27b144.h"
 #include "types.h"
 
 using Cell = UnkNavMeshCell;
 using Edge = UnkNavMeshEdge;
 
 
-struct UnkNavMeshCellSlot_l27d180 {
-    Cell cell;
-    u8 pad[0x70 - sizeof(Cell)];
-};
-
 struct UnkNavMesh_l27d180 {
     u8 pad_0x0[0x290];
-    UnkNavMeshCellSlot_l27d180* cells;  // +0x290
+    UnkNavCellSlot_l27b144* cells;      // +0x290
     u32 cell_count;                     // +0x298
 };
 

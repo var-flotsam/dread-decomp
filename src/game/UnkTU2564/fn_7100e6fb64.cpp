@@ -8,18 +8,10 @@
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"
 #include "game/UnkTU2564.h"
+#include "game/UnkWords5.h"
 #include "types.h"
 
 using base::global::CStrId;
-
-// Five words copied together.
-struct UnkWords5_le6fb64 {
-    u32 field_0x0;
-    u32 field_0x4;
-    u32 field_0x8;
-    u32 field_0xc;
-    u32 field_0x10;
-};
 
 // The 0xc8-byte record.
 struct UnkMinimapRecord_le6fb64 {
@@ -30,7 +22,7 @@ struct UnkMinimapRecord_le6fb64 {
     UnkBufferString<0x40, g_inline_string_64_allocator_vtable> field_0x20;
     u32 field_0xa8;
     u32 field_0xac;
-    UnkWords5_le6fb64 field_0xb0;
+    UnkWordBlock5 field_0xb0;
 
     UnkMinimapRecord_le6fb64(const UnkMinimapRecord_le6fb64& other)
         : field_0x0(other.field_0x0), field_0x8(other.field_0x8), field_0x10(other.field_0x10),

@@ -12,6 +12,7 @@
 #include "base/reflection/UnkReflCast.h"
 #include "game/CDizzeanSwarmControllerComponent.h"
 #include "game/StartColorFadeFromToOverTime.h"
+#include "game/UnkRedenkiBillboard.h"
 #include "game/UnkTU1159.h"
 #include "game/UnkTU1161.h"
 #include "game/UnkTU2560.h"
@@ -86,20 +87,9 @@ struct UnkRedenkiGroup_l654cd0 {
     u32 memberCount;  // 0xc0
 };
 
-struct UnkRedenkiKeyHolder_l654cd0 {
-    u8 pad_0x0[0x30];
-    u64 field_0x30;
-};
-
-struct UnkRedenkiBillboard_l654cd0 {
-    void** vtable;
-    u8 pad_0x8[0xc8];
-    UnkRedenkiKeyHolder_l654cd0* field_0xd0;
-};
-
 struct UnkRedenkiChain2_l654cd0 {
     u8 pad_0x0[0x10];
-    UnkRedenkiBillboard_l654cd0* field_0x10;
+    UnkRedenkiBillboard* field_0x10;
 };
 
 struct UnkRedenkiChain1_l654cd0 {
@@ -200,11 +190,10 @@ void fn_7100654cd0(UnkRedenkiController_l654cd0* self, UnkRedenkiGroup_l654cd0* 
         member->home.y = home.y;
         member->home.z = home.z;
 
-        UnkRedenkiBillboard_l654cd0* obj = self->field_0xe8->field_0x10->field_0x10;
-        UnkRedenkiBillboard_l654cd0* billboard =
-            obj && fn_710009d50c(
-                       reinterpret_cast<const CClass* (*)(UnkRedenkiBillboard_l654cd0*)>(obj->vtable[0])(obj),
-                       fn_710072be34())
+        UnkRedenkiBillboard* obj = self->field_0xe8->field_0x10->field_0x10;
+        UnkRedenkiBillboard* billboard =
+            obj && fn_710009d50c(reinterpret_cast<const CClass* (*)(UnkRedenkiBillboard*)>(obj->vtable[0])(obj),
+                                 fn_710072be34())
                 ? obj
                 : nullptr;
         void* manager = g_unk_71726da048;

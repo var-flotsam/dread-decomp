@@ -8,6 +8,7 @@
 #include <new>
 
 #include "base/UnkCloneRecords.h"
+#include "base/UnkDestructors.h"
 #include "base/global/CRntSmallDictionary.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
@@ -15,8 +16,7 @@
 #include "types.h"
 
 using base::global::CStrId;
-using base::global::StringPoolEntry;
-using base::global::StringPool;
+using base::UnkStrIdMember;
 
 // The types of CNavMesh.cpp's declarations.
 template <class V>
@@ -48,28 +48,7 @@ struct UnkInnerMap {
 };
 static_assert(sizeof(UnkInnerMap) == 0x28, "UnkInnerMap layout");
 
-// A key as the reserve moves it: the moved-from id is cleared, then released in two steps.
-struct UnkKeyId {
-    StringPoolEntry* data;
-
-    UnkKeyId(UnkKeyId&& other) : data(other.data) {
-        other.data = &g_string_pool->empty;
-    }
-    ~UnkKeyId() {
-        if (StringPool* pool = g_string_pool) {
-            if (data && data != &pool->empty) {
-                --data->ref_count;
-                if (data->ref_count == 0) {
-                    StringPool_Release(pool, data);
-                    pool = g_string_pool;
-                }
-            }
-            data = &pool->empty;
-        }
-    }
-};
-
-using UnkOuterMap = base::global::CRntSmallDictionary<UnkKeyId, UnkInnerMap>;
+using UnkOuterMap = base::global::CRntSmallDictionary<UnkStrIdMember, UnkInnerMap>;
 
 template <void (*Clear)(UnkInnerMap*)>
 static inline void Reserve(UnkOuterMap* self, u32 capacity) {
@@ -77,7 +56,8 @@ static inline void Reserve(UnkOuterMap* self, u32 capacity) {
         return;
     auto* values =
         static_cast<UnkInnerMap*>(self->allocator->Allocate((u64)capacity * sizeof(UnkInnerMap), 8, self->flags));
-    auto* keys = static_cast<UnkKeyId*>(self->allocator->Allocate((u64)capacity * sizeof(UnkKeyId), 8, self->flags));
+    auto* keys = static_cast<UnkStrIdMember*>(
+        self->allocator->Allocate((u64)capacity * sizeof(UnkStrIdMember), 8, self->flags));
     if (UnkInnerMap* src = self->values) {
         UnkInnerMap* dst = values;
         for (u32 i = 0; i < self->count; ++i, ++dst, ++src) {
@@ -90,11 +70,11 @@ static inline void Reserve(UnkOuterMap* self, u32 capacity) {
         }
         self->allocator->Free(self->values);
     }
-    if (UnkKeyId* old = self->keys) {
+    if (UnkStrIdMember* old = self->keys) {
         u64 j = 0;
         for (u32 i = 0; i < self->count; ++i, ++j, ++old) {
-            new (&keys[j]) UnkKeyId(static_cast<UnkKeyId&&>(*old));
-            old->~UnkKeyId();
+            new (&keys[j]) UnkStrIdMember(static_cast<UnkStrIdMember&&>(*old));
+            old->~UnkStrIdMember();
         }
         self->allocator->Free(self->keys);
     }

@@ -3,6 +3,8 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/spatial/COBox2D.h"
 #include "game/UnkPlacement2D.h"
+#include "game/UnkSweepContact.h"
+#include "game/UnkSweepSinkOf.h"
 #include "game/UnkTU54.h"
 #include "game/UnkXformNode.h"
 #include "game/logic/collision/UnkShapeQuery_d56604.h"
@@ -27,20 +29,6 @@ inline Vec3_d56604 Add(const Vec3_d56604& a, const Vec3_d56604& b) {
     return Vec3_d56604(a.x + b.x, a.y + b.y, a.z + b.z);
 }
 
-// What the sweep test fills on a hit: the point, two normals, where along the sweep, and which are set.
-struct UnkSweepContact_d570cc {
-    Vec3_d56604 point;
-    Vec3_d56604 normal_a;
-    Vec3_d56604 normal_b;
-    f32 param;
-    u32 flags;
-
-    UnkSweepContact_d570cc()
-        : point(0.0f, 0.0f, 0.0f), normal_a(0.0f, 0.0f, 0.0f), normal_b(0.0f, 0.0f, 0.0f), param(0.0f), flags(0) {}
-    UnkSweepContact_d570cc(const UnkSweepContact_d570cc& o)
-        : point(o.point), normal_a(o.normal_a), normal_b(o.normal_b), param(o.param), flags(o.flags) {}
-};
-
 // What the sink receives: which part of the shape (-1: all of it), the contact and its flags.
 struct UnkSweepHit_d570cc {
     s32 id;
@@ -50,26 +38,21 @@ struct UnkSweepHit_d570cc {
     f32 param;
     u32 flags;
 
-    UnkSweepHit_d570cc(s32 id_, const Vec3_d56604& point_, const UnkSweepContact_d570cc& c, u32 flags_)
+    UnkSweepHit_d570cc(s32 id_, const Vec3_d56604& point_, const UnkSweepContact& c, u32 flags_)
         : id(id_), point(point_), normal_a(c.normal_a), normal_b(c.normal_b), param(c.param), flags(flags_) {}
     UnkSweepHit_d570cc(const UnkSweepHit_d570cc& o)
         : id(o.id), point(o.point), normal_a(o.normal_a), normal_b(o.normal_b), param(o.param), flags(o.flags) {}
 };
 
-struct UnkSweepSink_d570cc {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual UnkFlags_d56604 vf_0x10(UnkSweepHit_d570cc hit);
-};
-
 // The contact reported to the sink at `point`, for the whole shape.
-inline UnkFlags_d56604 Report_d570cc(void* sink, const Vec3_d56604& point, const UnkSweepContact_d570cc& contact) {
-    UnkFlags_d56604 reply = static_cast<UnkSweepSink_d570cc*>(sink)->vf_0x10(UnkSweepHit_d570cc(-1, point, contact, contact.flags | 8));
+static inline UnkFlags_d56604 Report_d570cc(void* sink, const Vec3_d56604& point, const UnkSweepContact& contact) {
+    UnkFlags_d56604 reply = static_cast<UnkSweepSinkOf<UnkSweepHit_d570cc>*>(sink)->vf_0x10(
+        UnkSweepHit_d570cc(-1, point, contact, contact.flags | 8));
     return reply;
 }
 
 typedef UnkFlags_d56604 (*UnkShapeFilter_d570cc)(void* ctx, const UnkQueryBox* box, UnkShape40* shape, const UnkMtx34* xf,
-                                                 UnkSweepContact_d570cc* contact);
+                                                 UnkSweepContact* contact);
 
 // The oriented box shape (type 0x40): a filter for its hits, then its box.
 struct UnkBoxShape_d570cc {
@@ -93,11 +76,11 @@ UnkFlags_d56604 fn_7100d570cc(UnkWorld* self, const UnkQueryBox* box, UnkShape40
     placed.center.x = dx + placed.center.x;
     placed.center.y = dy + placed.center.y;
     SetOBox2DAngleAndRebuildAxes(&placed, fn_7100076acc(reinterpret_cast<const Transform*>(xf)).z + placed.angle);
-    UnkSweepContact_d570cc contact;
+    UnkSweepContact contact;
     if (reinterpret_cast<UnkBoxTest_d570cc>(&fn_710012bb00)(reinterpret_cast<const UnkSegment2D*>(box),
                                                              reinterpret_cast<const UnkOrientedBox2D*>(&placed),
                                                              reinterpret_cast<UnkContact2D*>(&contact), arg2)) {
-        UnkSweepContact_d570cc hit = contact;
+        UnkSweepContact hit = contact;
         if (!arg) {
             result = MakeFlags(3);
         } else {

@@ -1,6 +1,7 @@
 // The minimap manager's unit (CMinimapManager, CTunableMinimapManager): the owner's destructor, the
 // constructor (fn_7100e8c114) undone member by member in reverse.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "base/RefCounted.h"
 #include "base/core/CAsset.h"
 #include "base/DeferredSet.h"
 #include "base/global/CRntSmallDictionary.h"
@@ -132,14 +133,6 @@ struct UnkMinimapRecords_e8cbdc {
 };
 static_assert(sizeof(UnkMinimapRecords_e8cbdc) == 0x28, "UnkMinimapRecords_e8cbdc layout");
 
-// A counted object released through its vtable.
-struct UnkMinimapRef_e8cbdc {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void Release();  // 0x10
-    u32 ref_count;           // 0x8
-};
-
 struct UnkMinimapInputOwner_e8cbdc {
     u8 unk_0x0[0x1d8];
     void* input;  // 0x1d8
@@ -170,7 +163,7 @@ struct UnkMinimapManager_e8cbdc {
     u8 timer[0xb0];
     UnkAbilityInputListener input;  // 0xd63ef0, "MINIMAP"
     UnkBaseComponent* input_target;
-    UnkMinimapRef_e8cbdc* field_0xd63f40;
+    base::RefCounted* field_0xd63f40;
     void* camera;
     void* viewport;
     CRntVector<void*> field_0xd63f58;
@@ -260,9 +253,9 @@ void fn_7100e8cbdc(UnkMinimapManager_e8cbdc* self) {
         });
 
     self->field_0xd63f58.Free();
-    if (UnkMinimapRef_e8cbdc* ref = self->field_0xd63f40)
+    if (base::RefCounted* ref = self->field_0xd63f40)
         if (--ref->ref_count == 0)
-            ref->Release();
+            ref->Delete();
 
     UnkAbilityInputListener& input = self->input;
     input.vtable = g_unk_7101a22858 + 2;

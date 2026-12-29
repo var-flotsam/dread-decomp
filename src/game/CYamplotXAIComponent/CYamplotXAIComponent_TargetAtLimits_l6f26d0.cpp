@@ -8,26 +8,17 @@
 #include "game/UnkBigFistLimit_ovb0050.h"
 #include "game/UnkCollisionHit_l64b884.h"
 #include "game/UnkHitObj_l64b884.h"
+#include "game/UnkHitQuery.h"
 #include "game/UnkHitRef_l64b884.h"
 #include "game/UnkHitVec_l64b884.h"
 #include "game/UnkTU2510.h"
 #include "game/UnkTU2689.h"
 #include "game/UnkTU2702.h"
-#include "game/UnkTU365.h"
 #include "game/logic/collision/COBoxShape2D.h"
 #include "types.h"
 
 using base::math::CVector2D;
 using base::math::CVector3D;
-
-// The hit query the overlap test fills.
-struct UnkHitQuery_l6f26d0 {
-    void** vtable;
-    UnkCollisionHit_l64b884 hit;
-
-    UnkHitQuery_l6f26d0() : vtable(g_unk_7101a20ed8 + 2) {}
-    ~UnkHitQuery_l6f26d0() { vtable = g_unk_7101a20ed8 + 2; }
-};
 
 struct UnkBoxShape_l6f26d0 {
     void** vtable;
@@ -56,7 +47,7 @@ inline UnkRotatedShapeDesc_a48fe0 BoxAt_l6f26d0(const UnkBigFistLimit_ovb0050& p
         Project_l6f26d0(point), {1.0f, 0.0f}, {-0.0f, 1.0f}, {200.0f, 200.0f}, 0.0f, 0};
 }
 
-inline bool Overlaps_l6f26d0(UnkBoxShape_l6f26d0* shape, void* body, UnkHitQuery_l6f26d0* query) {
+static inline bool Overlaps_l6f26d0(UnkBoxShape_l6f26d0* shape, void* body, UnkHitQuery<UnkCollisionHit_l64b884>* query) {
     return fn_7100d57ca0(reinterpret_cast<UnkLavaDropsShape_A2_b71*>(shape), &g_unk_7101a1a680, body, query, 0);
 }
 
@@ -78,13 +69,13 @@ bool fn_71006f26d0(UnkYamplotXAI_l6f26d0* self) {
         if (void* body = fn_71010d7a6c(fn_7100d7c990(owner)->field_0x200)) {
             UnkRotatedShapeDesc_a48fe0 min_desc = BoxAt_l6f26d0(min);
             UnkBoxShape_l6f26d0 min_box(min_desc);
-            UnkHitQuery_l6f26d0 min_query;
+            UnkHitQuery<UnkCollisionHit_l64b884> min_query;
             if (Overlaps_l6f26d0(&min_box, body, &min_query))
                 return true;
 
             UnkRotatedShapeDesc_a48fe0 max_desc = BoxAt_l6f26d0(max);
             UnkBoxShape_l6f26d0 max_box(max_desc);
-            UnkHitQuery_l6f26d0 max_query;
+            UnkHitQuery<UnkCollisionHit_l64b884> max_query;
             if (Overlaps_l6f26d0(&max_box, body, &max_query))
                 return true;
         }

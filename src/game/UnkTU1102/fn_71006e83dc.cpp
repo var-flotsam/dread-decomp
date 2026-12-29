@@ -9,6 +9,7 @@
 #include "base/global/CStrId.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "game/CAbilityShinespark.h"
+#include "game/UnkActorActiveState.h"
 #include "game/UnkTU2702.h"
 #include "game/UnkXParasiteAI.h"
 #include "game/CBlackboard.h"
@@ -58,18 +59,9 @@ struct UnkXParasiteOwner_l6e83dc : UnkActor {
 };
 static_assert(__builtin_offsetof(UnkXParasiteOwner_l6e83dc, field_0x3b0) == 0x3b0, "layout");
 
-// What the handle at +0x147a0 holds.
-struct UnkXParasiteSpot_l6e83dc {
-    u8 pad_0x0[0x1a8];
-    void* field_0x1a8;
-    bool field_0x1b0;
-    u8 pad_0x1b1[3];
-    bool field_0x1b4;
-};
-
 struct UnkXParasiteSpotHandle_l6e83dc {
     u8 pad_0x0[0x10];
-    UnkXParasiteSpot_l6e83dc* spot;  // 0x10
+    UnkActorActiveState* spot;  // 0x10: what the handle at +0x147a0 holds
 };
 
 // The movement's speed source at +0x146c8.
@@ -259,7 +251,7 @@ void fn_71006e83dc(UnkXParasiteSelf_l6e83dc* self, f32 dt) {
         if (!HasPrey(self)) {
             UnkXParasiteSpotHandle_l6e83dc* handle = self->spot;
             if (handle && handle->spot) {
-                UnkXParasiteSpot_l6e83dc* spot = handle->spot;
+                UnkActorActiveState* spot = handle->spot;
                 if (!spot->field_0x1b4 || (spot->field_0x1b0 && !spot->field_0x1a8)) {
                     UnkXParasiteMode_A3_b75 mode;
                     mode.kind = 1;

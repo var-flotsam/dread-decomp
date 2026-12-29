@@ -11,16 +11,12 @@
 #include "game/UnkTimelineCalls.h"
 #include "game/UnkTimelineComponent.h"
 #include "game/behaviortree/CBehavior.h"
+#include "game/behaviortree/UnkAnimNameText.h"
 #include "types.h"
 
 using base::global::CStrId;
 
 extern "C" int rand();
-
-// A name built from a string id (fn_710007eb6c).
-struct UnkAnimName_l36cf68 : UnkBufferString<0x100, g_inline_string_256_allocator_vtable> {
-    explicit UnkAnimName_l36cf68(const CStrId* id) { CRntString_AssignStrId(Str(), id); }
-};
 
 struct UnkSetAnimOwner_l36cf68 {
     u8 pad_0x0[0x220];
@@ -74,7 +70,7 @@ static inline void SetValue(UnkTimelineComponent* timeline, const u64* id, u32 v
 void fn_710036cf68(UnkSetAnimAction_l36cf68* self) {
     fn_7100394bd0(reinterpret_cast<UnkStruct_0x68*>(self));
     self->anim_started = false;
-    UnkAnimName_l36cf68 name(&self->sAnim);
+    UnkAnimNameText name(&self->sAnim);
     if (self->sAnimProp.data != &g_string_pool->empty)
         CBehavior_ReadStringProperty(reinterpret_cast<UnkStringEqualsCondition_A2_b72*>(self), &self->sAnimProp,
                                      reinterpret_cast<UnkInlineString_A2_b72*>(&name));

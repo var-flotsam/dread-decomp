@@ -18,6 +18,7 @@
 #include "game/UnkTU2553.h"
 #include "game/UnkTU811.h"
 #include "game/behaviortree/CEmmySearchingAction.h"
+#include "game/behaviortree/UnkPathStepNode.h"
 #include "types.h"
 
 using base::global::CStrId;
@@ -133,25 +134,20 @@ struct UnkPathStep_l51a00c {
     UnkHeading2D GetPosition() { return reinterpret_cast<UnkHeading2D (*)(UnkPathStep_l51a00c*)>(vtable[2])(this); }
 };
 
-struct UnkPathNode_l51a00c {
-    UnkPathStep_l51a00c step;
-    UnkPathNode_l51a00c* next;  // 0x20
-};
-
 struct UnkPath_l51a00c {
     void* vtable;
-    u32 count;                    // 0x8
-    UnkPathNode_l51a00c* head;    // 0x10
-    UnkPathNode_l51a00c* tail;    // 0x18
-    base::IAllocator* allocator;  // 0x20
+    u32 count;                                   // 0x8
+    UnkPathStepNode<UnkPathStep_l51a00c>* head;  // 0x10
+    UnkPathStepNode<UnkPathStep_l51a00c>* tail;  // 0x18
+    base::IAllocator* allocator;                 // 0x20
 
     // The step at `index`, or null.
     UnkPathStep_l51a00c* At(u32 index) {
         if (index >= count)
             return nullptr;
-        UnkPathNode_l51a00c** link = &head;
+        UnkPathStepNode<UnkPathStep_l51a00c>** link = &head;
         for (u32 i = 0; i < count; ++i) {
-            UnkPathNode_l51a00c* node = *link;
+            UnkPathStepNode<UnkPathStep_l51a00c>* node = *link;
             if (i == index)
                 return &node->step;
             link = &node->next;
@@ -161,7 +157,7 @@ struct UnkPath_l51a00c {
 
     // The last step of a path that has any.
     UnkPathStep_l51a00c* Last() {
-        UnkPathNode_l51a00c* node = head;
+        UnkPathStepNode<UnkPathStep_l51a00c>* node = head;
         for (u32 i = 0; i < count - 1; ++i)
             node = node->next;
         return &node->step;
@@ -169,8 +165,8 @@ struct UnkPath_l51a00c {
 
     // Frees every step.
     void Clear() {
-        for (UnkPathNode_l51a00c* node = head; node;) {
-            UnkPathNode_l51a00c* next = node->next;
+        for (UnkPathStepNode<UnkPathStep_l51a00c>* node = head; node;) {
+            UnkPathStepNode<UnkPathStep_l51a00c>* next = node->next;
             allocator->Free(node);
             node = next;
         }

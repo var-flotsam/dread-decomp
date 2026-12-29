@@ -7,6 +7,7 @@
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "game/CAutclastChargeAttack.h"
+#include "game/UnkActor.h"
 #include "game/UnkFxObjectVtable_ovb0041.h"
 #include "game/UnkFxObject_ovb0041.h"
 #include "game/UnkModelManager.h"
@@ -21,15 +22,6 @@
 struct UnkFilteredMessage_b64a2;
 using base::global::CFilePathStrId;
 
-struct UnkRobotOwner_l6619f8 {
-    u8 pad_0x0[0x44];
-    f32 field_0x44;
-    u8 pad_0x48[0xc];
-    f32 field_0x54;
-    u8 pad_0x58[0xc];
-    f32 field_0x64;
-};
-
 struct UnkRobotAIData_l6619f8 {
     u8 pad_0x0[0x510];
     CFilePathStrId bump_fx;  // 0x510
@@ -37,7 +29,7 @@ struct UnkRobotAIData_l6619f8 {
 
 struct UnkRobotAIComponent_l6619f8 {
     u8 pad_0x0[0x30];
-    UnkRobotOwner_l6619f8* owner;  // 0x30
+    UnkActor* owner;  // 0x30
     u8 pad_0x38[0x146c8 - 0x38];
     UnkRobotAIData_l6619f8* data;  // 0x146c8
 };
@@ -86,7 +78,7 @@ void fn_71006619f8(void* component, void*, UnkFilteredMessage_b64a2*) {
         return;
     UnkModelManager* manager = ModelManager();
     CFilePathStrId* fx_path = &self->data->bump_fx;
-    UnkRobotOwner_l6619f8* owner = self->owner;
+    UnkActor* owner = self->owner;
     base::math::Vector3 position(owner->field_0x44, owner->field_0x54, owner->field_0x64);
     base::math::Vector3 rotation(0.0f, 0.0f, 0.0f);
     base::math::Vector3 scale(1.0f, 1.0f, 1.0f);

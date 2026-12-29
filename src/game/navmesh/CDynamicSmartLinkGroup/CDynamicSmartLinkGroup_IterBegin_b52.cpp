@@ -6,25 +6,15 @@
 // line.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkCollectionIter.h"
-#include "base/core/CAsset.h"
 #include "base/UnkDestructors.h"
 #include "base/global/CFilePathStrId.h"
+#include "game/UnkResourceRef_l1757f4.h"
 #include "game/navmesh/CDynamicSmartLinkGroup.h"
 #include "types.h"
 
-// A counted reference released by its destructor.
-struct UnkSmartLinkIterRef_b52 {
-    base::core::CAsset* ptr;
-
-    ~UnkSmartLinkIterRef_b52() {
-        if (ptr && --ptr->ref_count == 0)
-            fn_710001737c(ptr);
-    }
-};
-
 struct UnkSmartLinkIterEntry_b52 {
     base::UnkStrIdMemberOf<g_file_path_pool> field_0x0;
-    UnkSmartLinkIterRef_b52 field_0x8;
+    UnkResourceRef_l1757f4 field_0x8;
 };
 static_assert(sizeof(UnkSmartLinkIterEntry_b52) == 0x10, "UnkSmartLinkIterEntry_b52 layout");
 

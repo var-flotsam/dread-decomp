@@ -3,13 +3,10 @@
 // `flag` is clear; the previous one is told (fn_71011dcc50), the new one is made current
 // (fn_71011dcc4c) and the owner's target is notified (vtable +0x1c0).
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "game_s2/UnkKeyBody.h"
 #include "types.h"
 
-struct UnkKey_a1dcd04 {
-    u8 pad_0x0[0x30];
-    u32 id_lo;
-    u32 id_hi;
-};
+struct UnkKey_a1dcd04;
 
 struct UnkSlot_a1dcd04;
 
@@ -49,7 +46,8 @@ void fn_71011dcd04(UnkSelector_a1dcd04* self, UnkKey_a1dcd04* const* key, bool f
     if (self->count == 0)
         return;
     UnkKey_a1dcd04* k = *key;
-    u32 hash = k->id_lo ^ k->id_hi;
+    auto* body = reinterpret_cast<const UnkKeyBody*>(k);
+    u32 hash = body->field_0x30 ^ body->field_0x34;
     UnkNode_a1dcd04** bucket = hash % self->bucket_count + self->buckets;
     if (!bucket)
         return;

@@ -6,7 +6,7 @@
 #include <new>
 
 #include "base/FixedVector.h"
-#include "base/UnkEmptyDtorElem.h"
+#include "base/UnkIdKindKey.h"
 #include "base/global/CStrId.h"
 #include "game/CAbilityGhostAura.h"
 #include "game/CAnimationComponent.h"
@@ -40,12 +40,6 @@ inline T* End(FixedVector<T, N>& vector) {
     return vector.items() + vector.count;
 }
 
-// A 4-byte element whose out-of-line destructor is empty.
-struct UnkStateKey_l0fe740 {
-    u32 value;
-    ~UnkStateKey_l0fe740() { fn_71002874dc(this); }
-};
-
 // The target state at +0x68 (the object fn_7100119f98 enables, game/UnkTU108.h).
 struct UnkTargetState_l0fe740 {
     u8 pad_0x0[0x8];
@@ -57,7 +51,7 @@ struct UnkTargetState_l0fe740 {
     u8 pad_0x2e[0x22];
     u32 field_0x50;
     u8 pad_0x54[0x1c];
-    UnkStateKey_l0fe740* keys;  // 0x70
+    UnkIdKindKey* keys;         // 0x70
     u32 key_count;              // 0x78
     u8 pad_0x7c[0x1c];
     u32 field_0x98;
@@ -69,7 +63,7 @@ struct UnkTargetState_l0fe740 {
         field_0x2d = true;
         field_0x50 = 0;
         for (u64 i = 0; i < key_count; ++i)
-            keys[i].~UnkStateKey_l0fe740();
+            keys[i].~UnkIdKindKey();
         key_count = 0;
         field_0x98 = 0;
         fn_7100119f98(reinterpret_cast<UnkTileOutline*>(this), false);

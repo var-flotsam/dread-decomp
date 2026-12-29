@@ -6,17 +6,16 @@
 
 #include "base/math/CVector.h"
 #include "base/math/UnkSegment2D.h"
+#include "game/UnkBox3.h"
 #include "types.h"
 
 using base::math::CVector2D;
 using base::math::CVector3D;
 
-struct UnkAabb_b42 {
-    CVector3D min;
-    CVector3D max;
-};
+struct UnkAabb_b42;
 
-bool fn_7100126af0(const CVector3D* p, const UnkAabb_b42* box, f32 radius) {
+bool fn_7100126af0(const CVector3D* p, const UnkAabb_b42* aabb, f32 radius) {
+    auto* box = reinterpret_cast<const UnkBox3*>(aabb);
     f32 cx = p->x;
     if (cx <= box->min.x)
         cx = box->min.x;

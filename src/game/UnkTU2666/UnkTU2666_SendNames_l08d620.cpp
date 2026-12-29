@@ -4,7 +4,7 @@
 #include "../../../lib/lua/lua.h"
 #include "base/UnkVtableList.h"
 #include "base/file/nx/CDeviceNX.h"
-#include "base/global/CRntString.h"
+#include "base/file/nx/UnkStrList_l02e468.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "game/CAccessPointCommanderComponent.h"
@@ -13,18 +13,11 @@
 #include "game/UnkTU2677.h"
 #include "types.h"
 
-using base::global::CRntString;
 using base::global::CRntVector;
 using base::global::CStrId;
 
-// A node of the argument reader's string list: a string and the next node.
-struct UnkLuaNameNode_l08d620 {
-    CRntString text;
-    UnkLuaNameNode_l08d620* next;  // 0x30
-};
-
 // A list of strings filled by the argument reader's "S".
-struct UnkLuaNameList_l08d620 : base::UnkVtableList<UnkLuaNameNode_l08d620> {
+struct UnkLuaNameList_l08d620 : base::UnkVtableList<UnkStrNode_l02e468> {
     UnkLuaNameList_l08d620() {
         vtable = g_unk_7101a1a070 + 2;
         count = 0;
@@ -125,8 +118,8 @@ int fn_710108d620(lua_State* L) {
         return fn_71010c0b40(L, "b", false);
 
     UnkIdList_l08d620 ids;
-    for (UnkLuaNameNode_l08d620* node = names.head; node; node = node->next)
-        ids.EmplaceBack(CStrId(node->text, true));
+    for (UnkStrNode_l02e468* node = names.head; node; node = node->next)
+        ids.EmplaceBack(CStrId(node->str, true));
     void* manager = NamesManager();
     bool ok = fn_7100fb7a1c(a, b, manager, reinterpret_cast<const CRntVector<CStrId>*>(&ids), flag, true,
                             const_cast<char*>(text), UnkApCallback_la6faf0(nullptr, nullptr));

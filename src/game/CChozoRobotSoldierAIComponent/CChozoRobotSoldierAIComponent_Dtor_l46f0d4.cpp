@@ -6,9 +6,9 @@
 #include "base/UnkCloneHelpers.h"
 #include "base/UnkDestructors.h"
 #include "base/global/CRntVector.h"
-#include "game/CAttack.h"
 #include "game/CBossAIComponent.h"
 #include "game/CChozoRobotSoldierAIComponent.h"
+#include "game/UnkAttackDtorBase.h"
 #include "game/UnkNavMeshHit.h"
 #include "game/UnkTU341.h"
 #include "game/navmesh/SNavMeshPath.h"
@@ -48,19 +48,13 @@ struct UnkChozoRobotSoldierEntry_l46f0d4 {
     u8 pad_0x8[0x38];
 };
 
-// An attack: its destructor is fn_71003606c0.
-struct UnkChozoRobotSoldierAttackBase_l46f0d4 {
-    void** vtable;
-    ~UnkChozoRobotSoldierAttackBase_l46f0d4() { fn_71003606c0(this); }
-};
-
 template <u32 Size>
-struct UnkChozoRobotSoldierAttack_l46f0d4 : UnkChozoRobotSoldierAttackBase_l46f0d4 {
+struct UnkChozoRobotSoldierAttack_l46f0d4 : UnkAttackDtorBase {
     u8 pad_0x8[Size - 0x8];
 };
 
 // The cannon shot attack, with its counted reference at +0x60.
-struct UnkChozoRobotSoldierShot_l46f0d4 : UnkChozoRobotSoldierAttackBase_l46f0d4 {
+struct UnkChozoRobotSoldierShot_l46f0d4 : UnkAttackDtorBase {
     u8 pad_0x8[0x58];
     base::UnkRefPtrMember ref;  // 0x60
     u8 pad_0x68[0x8];

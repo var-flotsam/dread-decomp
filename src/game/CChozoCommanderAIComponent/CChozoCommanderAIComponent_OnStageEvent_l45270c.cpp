@@ -19,6 +19,7 @@
 #include "game/UnkGameManager.h"
 #include "game/UnkManager_71726af468.h"
 #include "game/UnkMusicKind_l08cdc0.h"
+#include "game/UnkMusicRequest_l08cdc0.h"
 #include "game/UnkTU0.h"
 #include "game/UnkTU2730.h"
 #include "game/UnkTU437.h"
@@ -42,45 +43,6 @@ extern __attribute__((visibility("hidden"))) CFilePathStrId g_unk_71726c9548;  /
 extern __attribute__((visibility("hidden"))) CStrId g_unk_71726c9550;
 extern __attribute__((visibility("hidden"))) CFilePathStrId g_unk_71726c9558;  // stage 3's music
 extern __attribute__((visibility("hidden"))) CStrId g_unk_71726c9560;
-
-// A file path and three words (built by fn_7100456ac0).
-struct UnkMusicPath_l08cdc0 {
-    CFilePathStrId path;
-    u32 field_0x8;
-    s32 field_0xc;
-    s32 field_0x10;
-};
-static_assert(sizeof(UnkMusicPath_l08cdc0) == 0x18, "UnkMusicPath_l08cdc0 layout");
-
-template <>
-inline void UnkCopyVec_b56<UnkMusicPath_l08cdc0>::Reserve(u32 n) {
-    fn_7100456980(reinterpret_cast<UnkPathVec_b0019*>(this), n);
-}
-
-// The request's paths.
-struct UnkMusicPathList_l08cdc0 : UnkCopyVec_b56<UnkMusicPath_l08cdc0> {
-    UnkMusicPathList_l08cdc0() {
-        data = nullptr;
-        count = 0;
-        capacity = 0;
-        step = 10;
-        field_0x14 = true;
-        flags = 0xf;
-        allocator = GetDefaultAllocator();
-    }
-    ~UnkMusicPathList_l08cdc0() { Free(); }
-
-    // Appends a fresh path and returns it.
-    UnkMusicPath_l08cdc0& Add() {
-        u32 n = count + 1;
-        Reserve(n);
-        for (u32 i = count; i < n; ++i)
-            fn_7100456ac0(reinterpret_cast<UnkPathRecord*>(&data[i]));
-        count = n;
-        UnkMusicPath_l08cdc0* end = &data[n];
-        return n ? end[-1] : *end;
-    }
-};
 
 // A music request with its fade at +0x18.
 struct UnkMusicRequest_l45270c {

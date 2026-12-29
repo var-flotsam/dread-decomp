@@ -12,13 +12,11 @@
 #include "game/UnkTU23.h"
 #include "game/UnkTU2647.h"
 #include "game/sound/CSoundManager.h"
+#include "game/sound/UnkSoundSource.h"
 struct UnkDropTarget;
 #include "game/sound/UnkSoundDesc.h"
 #include "base/snd/SoundHandle.h"
 #include "types.h"
-
-using base::global::CFilePathStrId;
-using base::global::CStrId;
 
 struct UnkSoundDef;
 struct UnkAudioPreset_b0038;
@@ -30,12 +28,6 @@ struct UnkAudioPreset_l02510c : base::reflection::ReflectedObject {
     f32 field_0x5a8;
 };
 static_assert(__builtin_offsetof(UnkAudioPreset_l02510c, field_0x5a8) == 0x5a8, "layout");
-
-struct UnkSoundSource_l02510c {
-    CStrId id;
-    CFilePathStrId path;
-    UnkAudioPreset_l02510c* preset;
-};
 
 struct UnkSoundManager_l02510c {
     u8 pad_0x0[0x90];
@@ -53,7 +45,8 @@ inline UnkSound* GetSoundObject_l02510c(const base::snd::SoundHandle* handle) {
 }
 
 base::snd::SoundHandle fn_710102510c(UnkDropTarget* self, const UnkStrIdPathPair* ids, const f32* position, void* scales, u32 b) {
-    const UnkSoundSource_l02510c* source = reinterpret_cast<const UnkSoundSource_l02510c*>(ids);
+    const UnkSoundSource<UnkAudioPreset_l02510c>* source =
+        reinterpret_cast<const UnkSoundSource<UnkAudioPreset_l02510c>*>(ids);
     UnkAudioPreset_l02510c* preset = nullptr;
     if (source->id.data != &g_string_pool->empty && source->path.data != &g_file_path_pool->empty) {
         preset = source->preset;

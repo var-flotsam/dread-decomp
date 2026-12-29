@@ -10,6 +10,7 @@
 #include "base/global/CRntVector.h"
 #include "game/CBlackboard.h"
 #include "game/CGameManager/CTunableGameManager.h"
+#include "game/UnkBlackboardCall.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkPtrList.h"
 #include "game/UnkPtrListNode.h"
@@ -38,14 +39,7 @@ static inline T* Singleton_ldf78cc(T*& instance) {
     return instance;
 }
 
-// A blackboard seen through its vtable (called through a pointer, so the call stays virtual).
-struct UnkBoardCall_df78cc {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10();
-    virtual void vf_0x18();
-};
-static inline void Reset_df78cc(CBlackboard& board) { reinterpret_cast<UnkBoardCall_df78cc*>(&board)->vf_0x18(); }
+static inline void Reset_df78cc(CBlackboard& board) { reinterpret_cast<UnkBlackboardCall*>(&board)->vf_0x18(); }
 
 // The game manager's members the load uses (game/UnkGameManager.h leaves them as padding).
 struct UnkGameManagerLoad_df78cc {

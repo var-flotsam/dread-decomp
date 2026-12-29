@@ -5,6 +5,7 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 
+#include "base/math/UnkPlainPoint2D.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "base/global/CRntVector.h"
@@ -14,20 +15,15 @@
 #include "game/CEnemyMovement.h"
 #include "game/CGooplotAIComponent.h"
 #include "game/CGooplotAIComponentLayout.h"
+#include "game/UnkFlaggedMovement.h"
 #include "game/UnkNavMeshManager.h"
+#include "game/UnkNavProbeResult.h"
 #include "game/UnkTU54.h"
 #include "game/UnkXformNode.h"
+#include "game/navmesh/UnkNavProbeSegment.h"
 #include "types.h"
 
 using base::reflection::ReflectedObject;
-
-struct UnkGooplotMovement_l596bd0 {
-    void** vtable;
-    u8 pad_0x8[0xf1];
-    bool field_0xf9;
-
-    void vf_0x260() { reinterpret_cast<void (*)(UnkGooplotMovement_l596bd0*)>(vtable[0x260 / 8])(this); }
-};
 
 struct UnkGooplotUndoJump_l596bd0 {
     void** vtable;
@@ -70,31 +66,6 @@ struct UnkJumpParams_l596bd0 {
 };
 static_assert(__builtin_offsetof(UnkJumpParams_l596bd0, field_0x38) == 0x38, "layout");
 
-struct UnkProbePoint_l596bd0 {
-    f32 x;
-    f32 y;
-    UnkProbePoint_l596bd0(f32 x_, f32 y_) : x(x_), y(y_) {}
-};
-
-struct UnkProbeSegment_l596bd0 {
-    UnkProbePoint_l596bd0 start;
-    UnkProbePoint_l596bd0 end;
-    UnkProbePoint_l596bd0 delta;
-    UnkProbeSegment_l596bd0(const UnkProbePoint_l596bd0& s, const UnkProbePoint_l596bd0& e)
-        : start(s), end(e), delta(e.x - s.x, e.y - s.y) {}
-};
-
-// fn_7100ebfa7c's result: no cell (0xffff), no side (0xff), points cleared.
-struct UnkProbeResult_l596bd0 {
-    u16 cell;
-    u8 side;
-    UnkProbePoint_l596bd0 points[5];
-    f32 distance;
-    UnkProbeResult_l596bd0()
-        : cell(0xffff), side(0xff),
-          points{{0.0f, 0.0f}, {0.0f, 0.0f}, {0.0f, 0.0f}, {0.0f, 0.0f}, {0.0f, 0.0f}}, distance(0.0f) {}
-};
-
 static inline UnkNavMeshManager* NavMeshManager() {
     UnkNavMeshManager* manager = g_unk_71726a4510;
     if (!manager) {
@@ -111,10 +82,9 @@ void fn_7100596bd0(UnkGooplotUndoJump_l596bd0* self) {
     UnkGooplotAI* ai = self->owner->ai;
     fn_710059ae78(ai);
     ReflectedObject* object = self->owner->movement;
-    UnkGooplotMovement_l596bd0* movement =
-        object && fn_710009d50c(object->refl_GetDynamicClass(), fn_71010c74e0())
-            ? reinterpret_cast<UnkGooplotMovement_l596bd0*>(object)
-            : nullptr;
+    UnkFlaggedMovement* movement = object && fn_710009d50c(object->refl_GetDynamicClass(), fn_71010c74e0())
+                                       ? reinterpret_cast<UnkFlaggedMovement*>(object)
+                                       : nullptr;
 
     UnkJumpParams_l596bd0 params;
     if (ai->jumps == 1)
@@ -141,13 +111,13 @@ void fn_7100596bd0(UnkGooplotUndoJump_l596bd0* self) {
 
     u32 flags = fn_7100413fd0(ai->nav_source);
     UnkNavMeshManager* manager = NavMeshManager();
-    UnkProbeResult_l596bd0 result;
+    UnkNavProbeResult result;
     f32 width = fn_7100977bec(self->owner->field_0x218);
     base::math::Vector3 from;
     from = self->owner->xform.GetTranslation();
-    UnkProbePoint_l596bd0 start(from.x, from.y);
-    UnkProbePoint_l596bd0 end(self->dir.x * 120.0f + from.x, self->dir.y * 120.0f + from.y);
-    UnkProbeSegment_l596bd0 segment(start, end);
+    UnkPlainPoint2D start(from.x, from.y);
+    UnkPlainPoint2D end(self->dir.x * 120.0f + from.x, self->dir.y * 120.0f + from.y);
+    UnkNavProbeSegment segment(start, end);
     if (!fn_7100ebfa7c(manager, reinterpret_cast<const UnkSweep2D*>(&segment), reinterpret_cast<Result*>(&result), width,
                        flags, -1.0f)) {
         owner = self->owner;

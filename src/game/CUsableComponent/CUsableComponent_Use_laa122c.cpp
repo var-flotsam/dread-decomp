@@ -11,11 +11,10 @@
 #include "game/CUsableComponent.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkGameManagerIdTable.h"
+#include "game/UnkStateParams.h"
 #include "game/UnkTU1501.h"
-#include "game/UnkTU1730.h"
 #include "game/UnkTU2553.h"
 #include "game/UnkXformNode.h"
-#include "../../../src/game_s2/UnkSpitSend.h"
 #include "types.h"
 
 using base::global::CRntString;
@@ -42,51 +41,6 @@ struct UnkUsableIds_laa122c {
     u8 pad_0x15f8[0x1df0 - 0x15f8];
     CStrId field_0x1df0;
 };
-
-struct __attribute__((packed, aligned(4))) UnkTrackBlend_laa122c {
-    u64 kind;
-    f32 value;
-};
-
-struct UnkDesc16_laa122c {
-    u64 a, b;
-};
-
-// A movement transition (as in CSamusFloorSlideMovementState's leave): an id, two descriptors and a mask.
-struct UnkMoveTransition_laa122c {
-    s64 id;
-    UnkDesc16_laa122c desc;
-    UnkTrackBlend_laa122c blend;
-    u32 field_0x24;
-    u32 mask;
-
-    UnkMoveTransition_laa122c(UnkDesc16_laa122c d, UnkTrackBlend_laa122c b, u32 m)
-        : id(-1), desc(d), blend(b), field_0x24(0), mask(m) {}
-    UnkMoveTransition_laa122c()
-        : UnkMoveTransition_laa122c(*reinterpret_cast<const UnkDesc16_laa122c*>(&g_action_blend_time_default),
-                                    *reinterpret_cast<const UnkTrackBlend_laa122c*>(&g_anim_time_ref_start),
-                                    base::global::timeline::AllLayers().bits) {}
-};
-
-typedef u64 UnkU64Align4_laa122c __attribute__((aligned(4)));
-
-// CSamusMovementState::CParams (vtable g_unk_7101a22cb8) with the vtable of the state it asks for.
-struct UnkUseParams_laa122c {
-    void* vtable;
-    UnkMoveTransition_laa122c transition;  // 0x8
-    u32 field_0x38;
-    UnkU64Align4_laa122c field_0x3c;
-    u32 field_0x44;
-
-    explicit UnkUseParams_laa122c(void* state_vtable)
-        : vtable(reinterpret_cast<char*>(g_unk_7101a22cb8) + 0x10), transition() {
-        field_0x38 = 3;
-        field_0x3c = 0;
-        field_0x44 = 0;
-        vtable = state_vtable;
-    }
-};
-static_assert(sizeof(UnkUseParams_laa122c) == 0x48, "layout");
 
 struct UnkUsableSubState_laa122c {
     u8 pad_0x0[0x10];
@@ -378,7 +332,7 @@ bool fn_7100aa122c(UnkThermalDeviceComponent* component, void* actor) {
             if (UnkAccessTarget_la70e48* movement = user->movement) {
                 fn_71009e8664(movement);
                 self->vf_0x3a0();
-                UnkUseParams_laa122c params(g_unk_7101a874c0 + 2);
+                UnkStateParams params(g_unk_7101a874c0 + 2);
                 fn_710031433c(movement, &params);
             }
             UnkFilledId_laa122c animation(CStrId::Empty());

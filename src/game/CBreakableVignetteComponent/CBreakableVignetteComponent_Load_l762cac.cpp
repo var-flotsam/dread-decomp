@@ -12,6 +12,7 @@
 #include "game/UnkGameManager.h"
 #include "game/UnkItemProperties.h"
 #include "game/UnkRenderManager.h"
+#include "game/UnkSectionValues.h"
 #include "game/UnkTU315.h"
 #include "types.h"
 
@@ -52,19 +53,6 @@ struct UnkDisabledFlags_l762cac {
     }
 };
 
-struct UnkSectionValues_l762cac {
-    base::reflection::UnkReflValue* values;
-    u64* ids;
-    u32 count;
-
-    base::reflection::UnkReflValue* Find(const u64& id) {
-        for (u64 i = 0; i < count; ++i)
-            if (ids[i] == id)
-                return &values[i];
-        return &values[count];
-    }
-};
-
 static inline const CGameBBPropID& VignettesQualifiedId() {
     CGameBBPropID& qid = ItemQualifiedId(g_unk_71727133c0);
     if (qid.id.data == &g_string_pool->empty)
@@ -78,7 +66,7 @@ void fn_7100762cac(UnkBreakableVignette_l762cac* self, CBlackboard* blackboard) 
     if (!self->bPreventVisibilityOnly) {
         const CGameBBPropID& qid = VignettesQualifiedId();
         if (CBlackboard::CSection* section = fn_7101047270(blackboard, section_id)) {
-            UnkSectionValues_l762cac* values = reinterpret_cast<UnkSectionValues_l762cac*>(&section->data.properties);
+            UnkSectionValues* values = reinterpret_cast<UnkSectionValues*>(&section->data.properties);
             base::reflection::UnkReflValue* v = values->Find(*reinterpret_cast<const u64*>(&qid.id));
             if (v != &values->values[values->count] && v->type) {
                 void* p = v->by_reference == 1 || v->type->m_size > 8 ? v->data : v;

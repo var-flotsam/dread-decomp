@@ -11,6 +11,7 @@
 #include "game/UnkAssignedSlot.h"
 #include "game/UnkVec3fOps.h"
 #include "game/UnkXformNode.h"
+#include "game/logic/collision/UnkPolygonShape_ee29a0.h"
 #include "game_s2/WeakHandle.h"
 #include "types.h"
 
@@ -42,13 +43,6 @@ struct UnkContactComponent {
     }
 };
 
-struct UnkContactShape {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10();
-    virtual s32 vf_0x18();  // the shape's kind
-};
-
 struct UnkContactEntity {
     virtual void vf_0x0();
     virtual void vf_0x8();
@@ -65,7 +59,7 @@ struct UnkContactEntity {
     u8 pad_0x8[0x8];
     UnkContactComponent* component;  // 0x10
     u8 pad_0x18[0x140];
-    UnkContactShape* shape;  // 0x158
+    UnkShape_ee29a0* shape;  // 0x158
 };
 
 // A counted reference to a weak handle.
@@ -244,7 +238,7 @@ bool fn_7100ac5b8c(UnkCastMovement_lac4fcc* movement, UnkSortedHits_lac4fcc* hit
                 has_component = true;
             }
         }
-        if (it->Entity()->shape->vf_0x18() == 0x10)
+        if (it->Entity()->shape->Kind() == 0x10)
             contact.position.z = self->owner->field_0x64;
 
         if (facing) {

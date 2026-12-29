@@ -26,9 +26,9 @@
 #include "game/UnkTU2553.h"
 #include "game/UnkTU54.h"
 #include "game/UnkTimelineRun.h"
+#include "game/UnkTurnQuery.h"
 #include "game/UnkVec3fOps.h"
 #include "game/UnkXformNode.h"
-#include "game/behaviortree/CSwitchBetweenAIModesAction.h"
 #include "game_s2/UnkParams.h"
 #include "types.h"
 
@@ -160,32 +160,6 @@ struct UnkCutsceneEntry_l066a70 {
     UnkActor_l066a70* target;          // 0x20: the game's
     u8 pad_0x28[2];
     bool is_done;  // 0x2a
-};
-
-// The request that turns an actor's navigation the way `dir` points.
-struct UnkFaceQuery_l066a70 {
-    void** vtable;
-    CVector3D field_0x8;
-    u8 field_0x14;
-    u8 pad_0x15[7];
-    u8 field_0x1c;
-    u8 pad_0x1d[3];
-    u64 field_0x20;
-    u64 field_0x28;
-    u8 field_0x30;
-    u8 pad_0x31[3];
-    u32 field_0x34;
-
-    void Set(const CVector3D& dir) {
-        vtable = g_unk_7101a24b58 + 2;
-        field_0x1c = 0;
-        field_0x34 = 0;
-        field_0x20 = 0;
-        field_0x28 = 0;
-        field_0x30 = 0;
-        field_0x8 = dir;
-        field_0x14 = 1;
-    }
 };
 
 static inline UnkAnimationComponent* AsComponent(UnkAnim_l066a70* anim) {
@@ -320,7 +294,7 @@ void fn_7101066a70(UnkCutsceneEntry_b0181* entry) {
     anim->is_placing = false;
     self->target->SetAngles(angles, true);
     if (void* navigation = fn_7100d78878(self->target)) {
-        UnkFaceQuery_l066a70 query;
+        UnkTurnQuery query;
         query.Set(reinterpret_cast<const CVector3D&>(direction));
         fn_71006f4b0c(navigation, &query, 0);
     }

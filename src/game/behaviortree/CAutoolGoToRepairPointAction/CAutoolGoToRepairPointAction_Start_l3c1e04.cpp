@@ -3,6 +3,7 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/timeline/TLayers.h"
 #include "base/reflection/UnkReflStatics.h"
+#include "game/UnkActor.h"
 #include "game/UnkTU1730.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkClassGetters.h"
@@ -21,13 +22,6 @@ struct UnkAutoolB56;
 bool CAutoolAIComponent_ResetEntryAtPoint(UnkAutoolB56* self, const CVector3D& pos);
 
 char* fn_71003c29e8(char* p0, char* p1);
-
-struct UnkAutoolOwner_l3c1e04 {
-    u8 pad_0x0[0x220];
-    UnkWeakTarget* field_0x220;
-    u8 pad_0x228[0x18];
-    ReflectedObject* field_0x240;
-};
 
 // A listener on an animation: the callback with its context, and the weak handle of what it listens to.
 struct UnkAutoolLink_l3c1e04 {
@@ -54,7 +48,7 @@ struct UnkAutoolLink_l3c1e04 {
 
 struct UnkAutoolGoToRepairPoint_l3c1e04 {
     u8 pad_0x0[0x18];
-    UnkAutoolOwner_l3c1e04* owner;
+    UnkActor* owner;
     u8 pad_0x20[0x380 - 0x20];
     UnkAutoolLink_l3c1e04 link;  // 0x380
     u8 pad_0x3a0[0x8];
@@ -63,7 +57,7 @@ struct UnkAutoolGoToRepairPoint_l3c1e04 {
 static_assert(__builtin_offsetof(UnkAutoolGoToRepairPoint_l3c1e04, field_0x3a8) == 0x3a8, "layout");
 
 void fn_71003c1e04(UnkAutoolGoToRepairPoint_l3c1e04* self) {
-    ReflectedObject* object = self->owner->field_0x240;
+    ReflectedObject* object = static_cast<ReflectedObject*>(self->owner->field_0x240);
     if (!object)
         return;
     UnkAutoolB56* ai = fn_710009d50c(object->refl_GetDynamicClass(), fn_71003c2a94())
@@ -71,7 +65,7 @@ void fn_71003c1e04(UnkAutoolGoToRepairPoint_l3c1e04* self) {
                            : nullptr;
     if (!ai)
         return;
-    UnkWeakTarget* animation = self->owner->field_0x220;
+    UnkWeakTarget* animation = static_cast<UnkWeakTarget*>(self->owner->field_0x220);
     if (!animation)
         return;
 

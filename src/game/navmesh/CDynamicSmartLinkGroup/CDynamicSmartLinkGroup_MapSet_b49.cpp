@@ -6,6 +6,7 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/core/CAsset.h"
 #include "base/global/CFilePathStrId.h"
+#include "game/UnkSpawnDefRef_b52.h"
 #include "types.h"
 
 using base::global::StringPoolEntry;
@@ -47,27 +48,9 @@ struct UnkSmartLinkPathId_b49a1 {
     }
 };
 
-// A counted reference whose assignment reads the source pointer first.
-struct UnkSmartLinkRef_b49a1 {
-    base::core::CAsset* ptr;
-
-    UnkSmartLinkRef_b49a1& operator=(const UnkSmartLinkRef_b49a1& other) {
-        base::core::CAsset* p = other.ptr;
-        if (ptr != p) {
-            if (p)
-                ++p->ref_count;
-            base::core::CAsset* old = ptr;
-            if (old && --old->ref_count == 0)
-                fn_710001737c(old);
-            ptr = p;
-        }
-        return *this;
-    }
-};
-
 struct UnkSmartLinkEntry_b49a1 {
     UnkSmartLinkPathId_b49a1 path;
-    UnkSmartLinkRef_b49a1 resource;
+    UnkSpawnDefRef_b52 resource;
 };
 
 struct UnkSmartLinkMap_b49a1;

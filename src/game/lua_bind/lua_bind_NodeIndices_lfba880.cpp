@@ -4,6 +4,7 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../../lib/lua/lua.h"
 #include "base/file/nx/CDeviceNX.h"
+#include "base/file/nx/UnkStrList_l02e468.h"
 #include "base/global/CRntString.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
@@ -35,14 +36,8 @@ static inline void* FindObject(UnkGameManager* manager, const CStrId& id, u32 fl
     return fn_7100deba8c(manager, &hash, &flags);
 }
 
-// A node of the argument reader's string list: a string and the next node.
-struct UnkLuaNameNode_lfba880 {
-    CRntString text;
-    UnkLuaNameNode_lfba880* next;  // 0x30
-};
-
 // A list of strings filled by the argument reader's "S".
-struct UnkLuaNameList_lfba880 : base::UnkVtableList<UnkLuaNameNode_lfba880> {
+struct UnkLuaNameList_lfba880 : base::UnkVtableList<UnkStrNode_l02e468> {
     UnkLuaNameList_lfba880() {
         vtable = g_unk_7101a1a070 + 2;
         count = 0;
@@ -107,8 +102,8 @@ int fn_7100fba880(lua_State* L) {
     }
     UnkLuaDoorObj* door = &target->objects[index];
     CRntVector<s32> indices(0xf);
-    for (UnkLuaNameNode_lfba880* node = names.head; node; node = node->next) {
-        UnkNameId_lfba880 node_id(node->text);
+    for (UnkStrNode_l02e468* node = names.head; node; node = node->next) {
+        UnkNameId_lfba880 node_id(node->str);
         s32 node_index =
             CWorldGraph_FindNodeIndexById(reinterpret_cast<UnkWorldGraphEntries_b47a3*>(target),
                                           reinterpret_cast<const u64*>(&node_id));

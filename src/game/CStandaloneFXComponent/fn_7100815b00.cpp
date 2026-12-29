@@ -4,16 +4,12 @@
 #include "../../game_5821e4/UnkStaticInit.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflTypeDtors.h"
+#include "game/UnkHeaderStatics.h"
 #include "game/UnkTUInit.h"
 
 using namespace unk_static_init;
 
-struct UnkStatics_7100815b00 {
-    HeaderIds ids;
-    u8 pad_0x18[0x8];
-    u8 field_0x20[8];
-};
-extern UnkStatics_7100815b00 g_unk_7172722eb8 __attribute__((visibility("hidden")));
+extern UnkHeaderStatics g_unk_7172722eb8 __attribute__((visibility("hidden")));
 extern char g_unk_7172722528[];
 void* fn_710080fedc();  // fn_710080fedc
 extern char g_unk_7172722529[];

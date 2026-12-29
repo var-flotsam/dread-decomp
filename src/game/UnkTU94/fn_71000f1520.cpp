@@ -3,6 +3,7 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/reflection.h"
 #include "base/reflection/UnkReflValue.h"
+#include "base/serialization/UnkTypedRefWriter.h"
 #include "game/UnkHeldType_f29a0.h"
 #include "game/UnkReflFieldObject.h"
 #include "game/UnkReflValueArg.h"
@@ -13,16 +14,6 @@
 
 using base::reflection::CType;
 using base::reflection::UnkReflValue;
-
-static_assert(sizeof(UnkTypedRefEntry_f29a0) == 0xd8, "entry layout");
-
-struct UnkTypedRefWriter {
-    u32 field_0x0;
-    u32 count;
-    alignas(8) u8 storage[sizeof(UnkTypedRefEntry_f29a0)];
-
-    UnkTypedRefEntry_f29a0* entries() { return reinterpret_cast<UnkTypedRefEntry_f29a0*>(storage); }
-};
 
 // The field being written (only the slot this reads is named).
 struct UnkWriterField_f1520 {
@@ -54,7 +45,7 @@ static_assert(__builtin_offsetof(UnkWriterContext_f1520, field_0x80) == 0x80, "c
 
 // Sets the number of contexts: the ones dropped have their held storage destroyed, the ones added
 // start empty.
-inline void SetCount_f1520(UnkTypedRefWriter* self, u32 count) {
+static inline void SetCount_f1520(UnkTypedRefWriter* self, u32 count) {
     if (count < self->count) {
         for (u64 i = count; i < self->count; ++i) {
             UnkTypedRefEntry_f29a0& entry = self->entries()[i];
@@ -73,7 +64,7 @@ inline void SetCount_f1520(UnkTypedRefWriter* self, u32 count) {
 }
 
 // The context at `index`, growing the stack to reach it.
-inline UnkWriterContext_f1520* ContextAt_f1520(UnkTypedRefWriter* self, u32 index) {
+static inline UnkWriterContext_f1520* ContextAt_f1520(UnkTypedRefWriter* self, u32 index) {
     if (self->count < index + 1)
         SetCount_f1520(self, index + 1);
     return static_cast<UnkWriterContext_f1520*>(self->entries()[index].context);
