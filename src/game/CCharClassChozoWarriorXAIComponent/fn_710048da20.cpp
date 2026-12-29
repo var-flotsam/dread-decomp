@@ -13,6 +13,7 @@
 #include "game/CCharClassChozoWarriorXUltimateGrabAttack.h"
 #include "game/CCharClassChozoWarriorXWallClimbAttack.h"
 #include "game/UnkChozoWarriorCharClass.h"
+#include "reflected/CCharClassChozoWarriorXAIComponent.h"
 #include "types.h"
 
 using base::global::CStrId;
@@ -23,11 +24,12 @@ struct UnkChozoWarriorXCharClass_48da20 : UnkChozoWarriorCharClass {};
 void fn_710048da20(UnkChozoWarriorXCharClass_48da20* self) {
     fn_7100497584(self);
     self->vtable = &g_unk_7101a3b748[2];
-    fn_710047c6b4(reinterpret_cast<char*>(self) + 0x808);
-    fn_7100480114(reinterpret_cast<char*>(self) + 0x8f8);
-    fn_710047d830(reinterpret_cast<char*>(self) + 0x9e8);
-    fn_710047ba88(reinterpret_cast<char*>(self) + 0xad8);
-    fn_710047e698(reinterpret_cast<char*>(self) + 0xbc8);
-    fn_710047f4d4(reinterpret_cast<char*>(self) + 0xcb8);
+    auto* char_class = reinterpret_cast<CCharClassChozoWarriorXAIComponent*>(self);
+    fn_710047c6b4(reinterpret_cast<char*>(&char_class->oChozoWarriorXGlaiveSpinAttackDef));
+    fn_7100480114(reinterpret_cast<char*>(&char_class->oChozoWarriorXWallClimbAttackDef));
+    fn_710047d830(reinterpret_cast<char*>(&char_class->oChozoWarriorXLandAttackDef));
+    fn_710047ba88(reinterpret_cast<char*>(&char_class->oChozoWarriorXChangeWallAttackDef));
+    fn_710047e698(reinterpret_cast<char*>(&char_class->oChozoWarriorXSpitAttackDef));
+    fn_710047f4d4(reinterpret_cast<char*>(&char_class->oChozoWarriorXUltimateGrabAttackDef));
     reinterpret_cast<void (*)(UnkChozoWarriorXCharClass_48da20*)>(self->vtable[3])(self);
 }

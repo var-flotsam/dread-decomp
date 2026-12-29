@@ -88,7 +88,7 @@ void fn_71002fd944(CAbilityComponent* self) {
             reinterpret_cast<UnkEnergyWaveFxHolder_ovb22*>(fn_7100defcd4(g_unk_7101d47310))->comp)
         fn_71011738f8(comp, g_unk_7101648d28, 0);
     if (UnkEnergyWaveFxLink_ovb22* link =
-            *reinterpret_cast<UnkEnergyWaveFxLink_ovb22**>(reinterpret_cast<u8*>(g_unk_7101d47310) + 0x29a0)) {
+            reinterpret_cast<UnkEnergyWaveFxLink_ovb22*>(g_unk_7101d47310->field_0x29a0)) {
         if (UnkEnergyWaveFxHolder_ovb22* holder = link->holder) {
             if (holder->comp)
                 fn_71011738f8(holder->comp, g_unk_7101648d28, 0);

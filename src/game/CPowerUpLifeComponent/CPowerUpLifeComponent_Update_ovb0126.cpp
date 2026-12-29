@@ -11,6 +11,7 @@
 #include "game/CItemLifeComponent.h"
 #include "game/UnkTU341.h"
 #include "game/UnkTU437.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 using base::global::CStrId;
@@ -67,10 +68,10 @@ void fn_71008e504c(UnkPowerUpLifeStep_ovb0126* self, CBlackboard* blackboard) {
         self->state = 2;
     }
     if (base::RefCounted* target = self->slot.ptr) {
-        if (*reinterpret_cast<void**>(reinterpret_cast<char*>(target) + 0x10)) {
+        if (reinterpret_cast<WeakHandle*>(target)->target) {
             // the pointer is loaded again after its null test, not reused from it
             asm("" : "+r"(target));
-            auto* named = *reinterpret_cast<UnkPowerUpLifeNamed_ovb0126**>(reinterpret_cast<char*>(target) + 0x10);
+            auto* named = reinterpret_cast<UnkPowerUpLifeNamed_ovb0126*>(reinterpret_cast<WeakHandle*>(target)->target);
             CStrId name = named->name;
             pickable->id = name;
         }

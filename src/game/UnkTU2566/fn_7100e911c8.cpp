@@ -5,6 +5,7 @@
 #include "game/CGrabComponent.h"
 #include "game/UnkCameraCtrl.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkMinimapManagerView.h"
 #include "game/UnkMinimapRect.h"
 #include "game/UnkMmOwner_b0199.h"
 #include "game/UnkPlayer.h"
@@ -34,5 +35,6 @@ void fn_7100e911c8(UnkMmOwner_b0199* self) {
             box = UnkMinimapRect(0.0f, 0.0f, 0.0f, 0.0f);
     }
     UnkMinimapRect bounds = fn_7100e94e10();
-    fn_7100e796c4((u8*)self + 0x118, (const UnkBox_e9bf60*)&box, (const UnkBox_e9bf60*)&bounds);
+    fn_7100e796c4(((UnkMinimapManager_e9336c*)self)->field_0x118, (const UnkBox_e9bf60*)&box,
+                  (const UnkBox_e9bf60*)&bounds);
 }

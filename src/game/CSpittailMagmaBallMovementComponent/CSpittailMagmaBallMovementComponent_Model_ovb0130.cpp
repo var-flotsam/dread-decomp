@@ -16,6 +16,7 @@
 #include "game/UnkTU291.h"
 #include "game/UnkTU432.h"
 #include "game_s2/WeakHandle.h"
+#include "reflected/CCharClassSpittailMagmaBallMovementComponent.h"
 #include "types.h"
 
 using base::global::CFilePathStrId;
@@ -182,7 +183,8 @@ bool CSpittailMagmaBallMovementComponent_CacheCharClassAndCreateModel(UnkSpittai
         self->field_0x5e0 = nullptr;
     } else {
         self->field_0x5e0 = obj;
-        UnkSpittailBuiltId_ovb0130 built(*reinterpret_cast<const CRntString*>(reinterpret_cast<const char*>(obj) + 0x68));
+        UnkSpittailBuiltId_ovb0130 built(
+            reinterpret_cast<const CCharClassSpittailMagmaBallMovementComponent*>(obj)->sDamageID);
         self->field_0x300.ReleaseAndTake(built.id);
     }
     if (!self->model) {

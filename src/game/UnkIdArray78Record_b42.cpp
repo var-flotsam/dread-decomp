@@ -97,8 +97,7 @@ struct UnkIdArray78Map_b42a3 {
 static inline UnkIdArray78MapNode_b42a3* Find_b42a3(UnkIdArray78Map_b42a3* self, const CStrId* key) {
     UnkIdArray78MapNode_b42a3** slot = nullptr;
     if (self->count) {
-        const char* raw = reinterpret_cast<const char*>(key->data);
-        u32 h = *reinterpret_cast<const u32*>(raw + 0x30) ^ *reinterpret_cast<const u32*>(raw + 0x34);
+        u32 h = key->data->Hash();
         u32 i = h % self->bucket_count;
         slot = self->buckets + i;
     }

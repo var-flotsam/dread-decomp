@@ -3,6 +3,7 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CAbilityGhostAura.h"
 #include "game/CAnimationComponent.h"
+#include "game/UnkActor.h"
 #include "game/UnkAttack.h"
 #include "game/UnkMotionRule.h"
 #include "game/UnkStruct_71007142e8.h"
@@ -23,13 +24,13 @@ struct UnkPoisonClawsLink_ovb0122 {
     void (*callback)();
 };
 
-static inline UnkWeakTarget*& Track_ovb0122(char* owner) {
-    return *reinterpret_cast<UnkWeakTarget**>(owner + 0x220);
+static inline UnkWeakTarget* Track_ovb0122(UnkActor* owner) {
+    return static_cast<UnkWeakTarget*>(owner->field_0x220);
 }
 
 struct UnkPoisonClawsStart_ovb0122 {
     u8 pad_0x0[0x8];
-    char* owner;
+    UnkActor* owner;
     u8 pad_0x10[0x20];
     u32 field_0x30;
     u8 pad_0x34[0x4];
@@ -67,7 +68,7 @@ void CChozoZombieXPoisonClawsAttack_Start(UnkPoisonClawsStart_ovb0122* self) {
             fn_710117b3e8(self->handle.handle ? self->handle.handle->target : nullptr, link);
         }
     }
-    void* nav = *reinterpret_cast<void**>(self->owner + 0x298);
+    void* nav = self->owner->field_0x298;
     UnkParams params;
     params.field_0x30 = 0;
     params.field_0x1c = 0;

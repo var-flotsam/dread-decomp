@@ -3,13 +3,14 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CFilePathStrId.h"
 #include "base/reflection/ReflectedAttributes.h"
+#include "base/reflection/UnkReflTypedPtr.h"
 #include "base/reflection/UnkReflValue.h"
 #include "types.h"
 
 using base::reflection::UnkReflValue;
 
 UnkReflValue fn_7100f6f874(void*, char* obj) {
-    char* target = *reinterpret_cast<char**>(obj + 8);
+    char* target = static_cast<char*>(reinterpret_cast<base::reflection::UnkReflTypedPtr*>(obj)->ptr);
     base::global::CFilePathStrId value = *reinterpret_cast<base::global::CFilePathStrId*>(target + 0x8);
     const base::reflection::CType* type = base::reflection::ValueType<base::global::CFilePathStrId>();
     UnkReflValue r;

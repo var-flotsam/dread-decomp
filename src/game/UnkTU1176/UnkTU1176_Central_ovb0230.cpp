@@ -545,8 +545,7 @@ void fn_7100775358(UnkCentralUnit_b49* unit) {
     if (self->mode == 2)
         fn_71007754b8(unit);
     UnkMapData* value = fn_7100e8d8b0();
-    fn_7100e8f9a0(reinterpret_cast<char*>(value), true,
-                  reinterpret_cast<CStrId*>(reinterpret_cast<u8*>(self->actor) + 0x30));
+    fn_7100e8f9a0(reinterpret_cast<char*>(value), true, reinterpret_cast<CStrId*>(&self->actor->holder));
 }
 
 // Inserts a copy of `value` at `index` (appending when the index is the count), moving the later entries up.

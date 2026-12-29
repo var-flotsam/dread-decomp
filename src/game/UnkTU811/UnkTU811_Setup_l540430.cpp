@@ -6,6 +6,7 @@
 #include "base/global/CStrId.h"
 #include "game/CCharClassTweakPlayRateTrack.h"
 #include "game/CModelUpdaterComponent.h"
+#include "game/UnkAnimationComponent.h"
 #include "game/UnkBehaviorTree.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTU794.h"
@@ -119,7 +120,7 @@ static_assert(__builtin_offsetof(UnkLifePart_l540430, owner) == 0x268, "UnkLifeP
 
 struct UnkOwner_l540430 {
     u8 pad_0x0[0x220];
-    char* animation;         // 0x220: its +0x80 is the animation's property bag
+    UnkAnimationComponent* animation;  // 0x220: its +0x80 is the animation's property bag
     UnkFlagTarget* model;    // 0x228
 };
 
@@ -165,7 +166,6 @@ static_assert(__builtin_offsetof(UnkEmmyAI_l540430, field_0x2a60e) == 0x2a60e, "
 
 // game/CEmmyCaveAIComponent/CEmmyCaveAIComponent_Blackboard_b49.cpp calls this with its own
 // UnkEmmyCaveAI_b49 (the same object).
-// CLEANUP(steering): offset-form: the animation component's property bag at +0x80
 void fn_7100540430(UnkEmmyAI_l540430* self) {
     fn_7100369650(reinterpret_cast<char*>(self));
     fn_7100540810(reinterpret_cast<UnkEmmyActor_afc*>(self), false);
@@ -230,7 +230,7 @@ void fn_7100540430(UnkEmmyAI_l540430* self) {
 
     if (self->owner->animation) {
         self->field_0x2a370 = 200.0f;
-        fn_710033187c(reinterpret_cast<PropertyBag*>(self->owner->animation + 0x80),
+        fn_710033187c(reinterpret_cast<PropertyBag*>(self->owner->animation->field_0x80),
                                     g_unk_71726e2008, 200.0f);
         reinterpret_cast<UnkEmmyTweak_l540430*>(&g_tunable_char_class_tweak_play_rate_track)->field_0x94 = 1.54f;
     }

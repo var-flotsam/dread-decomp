@@ -126,7 +126,7 @@ void fn_71001c1030(UnkSlotsOwner_ovb0176* self, bool force, f32 dt) {
     const u8* flags = reinterpret_cast<const u8*>(g_unk_710b372a98) + 0x3183669;
     if (scaled)
         dt = *reinterpret_cast<const f32*>(reinterpret_cast<const u8*>(g_unk_710b372a98) + 0x38) * dt;
-    f32 step = flags[0x13] ? 0.0f : dt;
+    f32 step = g_unk_710b372a98->field_0x318367c ? 0.0f : dt;
     if ((self->field_0x35e && self->info->count != 0) || force || self->field_0x70 || flags[0]) {
         if (!self->field_0x359) {
             if (UnkDriver_ovb0176* driver = self->driver) {

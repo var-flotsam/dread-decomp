@@ -5,11 +5,13 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "base/global/timeline/CEvent.h"
+#include "base/reflection/UnkReflTypedPtr.h"
 #include "base/reflection/UnkReflValue.h"
 #include "game/UnkGuiLabel.h"
 #include "types.h"
 
 using base::global::CStrId;
+using base::reflection::UnkReflTypedPtr;
 using base::reflection::UnkReflValue;
 
 struct UnkLabel_b40a3 {
@@ -22,7 +24,7 @@ struct UnkLabel_b40a3 {
 
 UnkReflValue fn_71011efb58(void*, char* obj, UnkReflValue* const* args) {
     UnkReflValue* arg = args[0];
-    auto* target = *reinterpret_cast<UnkLabel_b40a3**>(obj + 8);
+    auto* target = static_cast<UnkLabel_b40a3*>(reinterpret_cast<const UnkReflTypedPtr*>(obj)->ptr);
     const CStrId& value = *base::reflection::refl_ArgValue<CStrId>(arg);
     if (value.data != target->text.data) {
         target->text = value;
@@ -43,7 +45,7 @@ static inline void* ArgPtr_b40a3(UnkReflValue* arg) {
 }
 
 UnkReflValue fn_71011efde0(void*, char* obj, UnkReflValue* const* args) {
-    auto* target = *reinterpret_cast<UnkGuiDisplayObject**>(obj + 8);
+    auto* target = static_cast<UnkGuiDisplayObject*>(reinterpret_cast<const UnkReflTypedPtr*>(obj)->ptr);
     UnkGuiText text;
     fn_7100066c00(&text, ArgPtr_b40a3(args[0]));
     fn_71011ec468(static_cast<UnkGuiLabel*>(target), text, false);

@@ -22,6 +22,7 @@
 #include "game/CGooplotJumpAttack.h"
 #include "game/CGooshockerAIComponent.h"
 #include "game/UnkActor.h"
+#include "game/UnkAnimationComponent.h"
 #include "game/UnkAttack.h"
 #include "game/UnkManager_71726af468.h"
 #include "game/UnkTU2523.h"
@@ -183,7 +184,8 @@ struct UnkGooplotStart_ovb0123 {
 void CGooplotJumpAttack_StartJump(UnkGooplotStart_ovb0123* self) {
     fn_71003608ac(reinterpret_cast<UnkAttackBase*>(self));
     {
-        auto* records = reinterpret_cast<UnkGooplotRecords_ovb0123*>(reinterpret_cast<u8*>(self->owner->records) + 0x80);
+        auto* records = reinterpret_cast<UnkGooplotRecords_ovb0123*>(
+            reinterpret_cast<UnkAnimationComponent*>(self->owner->records)->field_0x80);
         u64 key = g_unk_71726e7000->jump_time;
         fn_7100595e28(records, &key, 0.0f);
     }

@@ -2,6 +2,7 @@
 // bool first argument and its second (null when it has no type) to fn_7100030128 on the member at
 // +0x348 of the object at 8 and returns the empty value.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "base/reflection/UnkReflTypedPtr.h"
 #include "base/reflection/UnkReflValue.h"
 #include "game/UnkTU39.h"
 #include "types.h"
@@ -18,7 +19,7 @@ static inline void* ArgPtr_b40a3(UnkReflValue* arg) {
 
 UnkReflValue CPlayerInfo_InvokeIgnoreHang(void*, char* obj, UnkReflValue* const* args) {
     UnkReflValue* a = args[0];
-    char* target = *reinterpret_cast<char**>(obj + 8);
+    char* target = static_cast<char*>(reinterpret_cast<base::reflection::UnkReflTypedPtr*>(obj)->ptr);
     bool flag = *base::reflection::refl_ArgValue<bool>(&a[0]);
     void* p1 = ArgPtr_b40a3(&a[1]);
     fn_7100030128(target + 0x348, flag, p1);

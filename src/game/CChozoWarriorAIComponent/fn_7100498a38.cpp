@@ -5,6 +5,7 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
+#include "reflected/CCharClassChozoWarriorAIComponent.h"
 #include "types.h"
 #include "game/UnkBossAIComponent.h"
 
@@ -23,7 +24,7 @@ struct UnkSelf_498a38 {
     u8 pad_0x18[0x1600];
     u32 field_0x1618;
     u8 pad_0x161c[0x133b4];
-    u64 field_0x149d0;
+    CCharClassChozoWarriorAIComponent* field_0x149d0;
     u8 pad_0x149d8[0x58];
     u8 field_0x14a30[1];
     u8 pad_0x14a31[0x47];
@@ -51,12 +52,14 @@ bool fn_7100498a38(UnkSelf_498a38* self, void* arg) {
     UnkComponent_498a38* component = nullptr;
     if (object && fn_710009d50c(object->vf_0x0(), fn_7100496fbc()))
         component = object;
-    self->field_0x149d0 = reinterpret_cast<u64>(component);
+    self->field_0x149d0 = reinterpret_cast<CCharClassChozoWarriorAIComponent*>(component);
     Register(self, self->field_0x14a30);
-    fn_7100494c30(self->field_0x14a30, reinterpret_cast<u8*>(self->field_0x149d0 + 0x528));
+    fn_7100494c30(self->field_0x14a30, reinterpret_cast<u8*>(&self->field_0x149d0->oChozoWarriorGlaiveSpinAttackDef));
     Register(self, self->field_0x14a78);
-    fn_7100495474(self->field_0x14a78, reinterpret_cast<u8*>(self->field_0x149d0 + 0x618));
+    fn_7100495474(self->field_0x14a78,
+                  reinterpret_cast<u8*>(&self->field_0x149d0->oChozoWarriorGlaiveWalljumpAttackDef));
     Register(self, self->field_0x14ae0);
-    fn_710049418c(self->field_0x14ae0, reinterpret_cast<u8*>(self->field_0x149d0 + 0x708));
+    fn_710049418c(self->field_0x14ae0,
+                  reinterpret_cast<u8*>(&self->field_0x149d0->oChozoWarriorDeflectorShieldAttackDef));
     return result & 1;
 }

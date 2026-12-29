@@ -8,6 +8,7 @@
 #include "game/UnkTU852.h"
 #include "game/UnkTUProperty.h"
 #include "game_s2/WeakHandle.h"
+#include "reflected/CVulkranAttackManager/CTunableVulkranAttackManager.h"
 #include "types.h"
 
 extern UnkTunable g_tunable_vulkran_attack_manager;
@@ -15,7 +16,7 @@ extern UnkTunable g_tunable_vulkran_attack_manager;
 struct UnkVulkranAttackTargets_A3_b75 {
     u8 pad_0x0[0x8];
     WeakHandle* field_0x8;
-    u32 field_0x10;
+    f32 field_0x10;
     u8 pad_0x14[4];
     UnkHandleList field_0x18;
 };
@@ -38,5 +39,6 @@ void fn_71006ded20(UnkVulkranAttackTargets_A3_b75* self, UnkWeakTarget* target) 
     if ((held ? held->target : nullptr) != target)
         return;
     ResetRef(&self->field_0x8);
-    self->field_0x10 = *reinterpret_cast<u32*>(reinterpret_cast<char*>(&g_tunable_vulkran_attack_manager) + 0x24);
+    self->field_0x10 = reinterpret_cast<const CVulkranAttackManager::CTunableVulkranAttackManager&>(
+        g_tunable_vulkran_attack_manager).fLockTime;
 }

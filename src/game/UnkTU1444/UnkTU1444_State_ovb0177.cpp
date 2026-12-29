@@ -174,10 +174,14 @@ void fn_7100973e28(UnkUnit1444_ovb0177* self) {
 
 // A 0x100-byte object built by fn_71002b57bc and destroyed by fn_71002b6094.
 struct UnkTempObject_ovb0177 {
-    alignas(8) u8 raw[0x100];
+    alignas(8) u8 pad_0x0[0x1c];
+    u8 field_0x1c;
+    u8 pad_0x1d;
+    u16 field_0x1e;
+    u8 pad_0x20[0xe0];
 
-    UnkTempObject_ovb0177() { fn_71002b57bc(reinterpret_cast<UnkObject_0x100*>(raw)); }
-    ~UnkTempObject_ovb0177() { fn_71002b6094(reinterpret_cast<UnkObject_0x100*>(raw)); }
+    UnkTempObject_ovb0177() { fn_71002b57bc(reinterpret_cast<UnkObject_0x100*>(this)); }
+    ~UnkTempObject_ovb0177() { fn_71002b6094(reinterpret_cast<UnkObject_0x100*>(this)); }
 };
 
 // The unit normal of the cell side the stored object names, or straight up when there is no mesh or
@@ -193,18 +197,18 @@ base::math::Vector3 fn_71009737e8(UnkUnit1444_ovb0177* self) {
     if (mesh) {
         UnkTempObject_ovb0177 stored;
         if (self->field_0x1d0)
-            fn_71002b5c90(reinterpret_cast<UnkObject_0x100*>(stored.raw),
+            fn_71002b5c90(reinterpret_cast<UnkObject_0x100*>(&stored),
                           reinterpret_cast<const UnkObject_0x100*>(self->member.object));
-        if (stored.raw[0x1c] != 0xff) {
+        if (stored.field_0x1c != 0xff) {
             UnkNavMeshSideSegment segment;
             segment.start.x = 0.0f;
             segment.start.y = 0.0f;
             segment.end.x = 0.0f;
             segment.end.y = 0.0f;
             segment.field_0x10 = -1.0f;
-            UnkNavMeshCell* cell = fn_710027a33c(mesh, *reinterpret_cast<u16*>(stored.raw + 0x1e));
+            UnkNavMeshCell* cell = fn_710027a33c(mesh, stored.field_0x1e);
             {
-                u8 side = stored.raw[0x1c];
+                u8 side = stored.field_0x1c;
                 fn_71002afea8(cell, &side, &segment);
             }
             UnkVec2Result normal = fn_7100125e78(reinterpret_cast<const UnkSegment2D*>(&segment));
@@ -244,13 +248,13 @@ void fn_7100974798(UnkUnit1444_ovb0177* self, u32 mode) {
             UnkTempObject_ovb0177 stored;
             blocked = true;
             if (self->field_0x1d0) {
-                fn_71002b5c90(reinterpret_cast<UnkObject_0x100*>(stored.raw),
+                fn_71002b5c90(reinterpret_cast<UnkObject_0x100*>(&stored),
                               reinterpret_cast<const UnkObject_0x100*>(self->member.object));
                 if (self->field_0x1d0) {
                     if (void* target = self->owner->field_0x240) {
                         blocked = !reinterpret_cast<bool (*)(void*, UnkObject_0x100*)>(
                             (*reinterpret_cast<void***>(target))[0x590 / 8])(
-                            target, reinterpret_cast<UnkObject_0x100*>(stored.raw));
+                            target, reinterpret_cast<UnkObject_0x100*>(&stored));
                     }
                 }
             }

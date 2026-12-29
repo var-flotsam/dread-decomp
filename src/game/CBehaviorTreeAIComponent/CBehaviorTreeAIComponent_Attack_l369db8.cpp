@@ -2,6 +2,7 @@
 // from the actor and the attack parameters, filling in the distance to the target when the settings ask
 // for it; without the settings' flag it falls back to fn_7101105950.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "base/UnkNodeOwner.h"
 #include "base/UnkVtableList.h"
 #include "base/math/CVector.h"
 #include "game/CAttack.h"
@@ -17,9 +18,9 @@
 struct UnkAttackNodeList_l369db8 : base::UnkVtableList<void> {
     ~UnkAttackNodeList_l369db8() {
         vtable = g_unk_7101a21540 + 0x10;
-        void* n = head;
+        auto* n = static_cast<UnkListNode<8>*>(head);
         while (n) {
-            void* next = *reinterpret_cast<void**>(static_cast<char*>(n) + 8);
+            UnkListNode<8>* next = n->next;
             allocator->Free(n);
             n = next;
         }

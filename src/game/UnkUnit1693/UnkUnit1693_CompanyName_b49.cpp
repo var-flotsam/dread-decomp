@@ -27,13 +27,12 @@ struct UnkUnit1693Screen {
     u32 field_0x10;
 };
 
-// The owner: the root at +0x268 and a word at +0x27c, written through plain pointers (the original
-// reloads the screen's root after them).
+// The owner: the root at +0x268 and a word at +0x27c (the original reloads the screen's root after them).
 struct UnkUnit1693Owner {
-    u8 data[0x280];
-
-    UnkGuiDisplayObject*& Root() { return *reinterpret_cast<UnkGuiDisplayObject**>(data + 0x268); }
-    s32& Field27c() { return *reinterpret_cast<s32*>(data + 0x27c); }
+    u8 pad_0x0[0x268];
+    UnkGuiDisplayObject* field_0x268;
+    u8 pad_0x270[0xc];
+    s32 field_0x27c;
 };
 
 static inline UnkGuiDisplayObject* AsDisplayObject(UnkGuiDisplayObject* obj) {
@@ -48,8 +47,8 @@ void fn_7100b4d210(UnkUnit1693Screen* self, UnkUnit1693Owner* owner) {
     fn_710002fd10(&g_unk_717271e8f8->field_0xca8, &g_unk_71727645a0);
     if (!self->root)
         self->vf_0x10();
-    owner->Root() = self->root;
-    owner->Field27c() = -1;
+    owner->field_0x268 = self->root;
+    owner->field_0x27c = -1;
     UnkGuiDisplayObject* name = AsDisplayObject(fn_71011d94d4(self->root, CStrId("CompanyName", true)));
     if (name) {
         fn_71011ceb54(name, 1.0f);

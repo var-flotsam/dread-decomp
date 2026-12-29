@@ -350,7 +350,6 @@ struct UnkEmmyProto_l4fc568 {
 
 // Shows the floor-slide tutorial and logs its message (kind 2) to the game manager's callback set at +0x2128.
 // In this file because its static id and guard lie between s_desc and its guard in the unit's merged globals.
-// CLEANUP(steering): offset-form: the game manager's callback set at +0x2128, a member not named there yet
 void CEmmyProtoAIComponent_ShowFloorSlideTutorial(UnkEmmyProto_l4fc568* self, bool show) {
     if (!show)
         return;
@@ -364,7 +363,7 @@ void CEmmyProtoAIComponent_ShowFloorSlideTutorial(UnkEmmyProto_l4fc568* self, bo
     static CStrId s_tutorial("#CAVE_EMMY_PROTO_FLOOR_SLIDE_TUTO", true);
     fn_7100b88f10(composition, &s_tutorial);
     UnkMlogMessage_l4fc568 message(2, CStrId("#MLOG_TUTO_EMMY_SLIDE", true));
-    fn_7100456b7c(reinterpret_cast<u8*>(g_unk_7101d47310) + 0x2128,
+    fn_7100456b7c(g_unk_7101d47310->field_0x2128,
                   reinterpret_cast<const UnkMlogMessage_b42a1*>(&message));
     message.args.Free();
 }

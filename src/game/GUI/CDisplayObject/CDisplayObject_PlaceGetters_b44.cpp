@@ -3,9 +3,11 @@
 // object's placement when it is measured by the given mode (0 to 3), NaN otherwise, as a float value.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/reflection/ReflectedAttributes.h"
+#include "base/reflection/UnkReflTypedPtr.h"
 #include "base/reflection/UnkReflValue.h"
 #include "types.h"
 
+using base::reflection::UnkReflTypedPtr;
 using base::reflection::UnkReflValue;
 
 // The placement: the two modes and the position.
@@ -17,7 +19,7 @@ struct UnkGuiPlacement_b44a3_b44 {
 
 template <u32 Axis, u32 Mode>
 static inline UnkReflValue GetPlace_b44a3(char* obj) {
-    auto* p = *reinterpret_cast<UnkGuiPlacement_b44a3_b44**>(obj + 8);
+    auto* p = static_cast<UnkGuiPlacement_b44a3_b44*>(reinterpret_cast<const UnkReflTypedPtr*>(obj)->ptr);
     f32 value = p->mode[Axis] == Mode ? p->pos[Axis] : __builtin_nanf("");
     const base::reflection::CType* type = base::reflection::ValueType<f32>();
     UnkReflValue r;

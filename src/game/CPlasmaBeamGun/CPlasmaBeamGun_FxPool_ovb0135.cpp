@@ -50,7 +50,7 @@ static inline void Fill(UnkFxObjectPool_ovb0135* self, const CFilePathStrId* pat
         UnkRenderManager* render = g_unk_7101d47300;
         T* object = nullptr;
         Create(render->field_0x218, path, &object, &base::global::CStrId::Empty());
-        fn_7100219ae0(render, object ? reinterpret_cast<UnkSceneNode*>(reinterpret_cast<u8*>(object) + 8) : nullptr,
+        fn_7100219ae0(render, object ? &reinterpret_cast<UnkSwitchObject*>(object)->field_0x8 : nullptr,
                       0);
         T* created = object;
         if (created) {

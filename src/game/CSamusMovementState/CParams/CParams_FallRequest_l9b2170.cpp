@@ -8,6 +8,7 @@
 #include "game/CAbilitySpeedBooster.h"
 #include "game/CMovementComponent.h"
 #include "game/CSamusMovementState/CParams.h"
+#include "game/UnkActor.h"
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkGameManagerIdTable.h"
@@ -85,8 +86,8 @@ void fn_71009b2170(UnkSamusGroundState* self, const u32* flags) {
     UnkMoveRequest_l9b2170 request(ActionInsertRequest::DefaultTime(), ActionInsertRequest::DefaultStart());
 
     UnkTrackQuery query = {fn_7100d2ffa8(), nullptr, -1.0f};
-    UnkAnimationComponent* animation = *reinterpret_cast<UnkAnimationComponent**>(
-        reinterpret_cast<u8*>(self->owner) + 0x220);
+    UnkAnimationComponent* animation = static_cast<UnkAnimationComponent*>(
+        reinterpret_cast<UnkActor*>(self->owner)->field_0x220);
     if (animation)
         fn_710117b08c(animation, &query);
     if (animation && query.result) {

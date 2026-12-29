@@ -7,6 +7,7 @@
 // the AI (stored at +0x14748 while the CCharClassScourgeBlockAimTrack holds, else fn_710069f604).
 // fn_710069b8a0 gives the tongue's collider (created on first use as a 2D polygon collection) an outline.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "base/UnkNodeOwner.h"
 #include "base/math/Matrix44.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
@@ -88,18 +89,10 @@ struct UnkScourgeAIView_ovb0115 {
 };
 
 // A list of nodes (link at +8) freed through the allocator.
-struct UnkAttackNodeList_ovb0115 : base::UnkVtableList<void> {
+struct UnkAttackNodeList_ovb0115 : base::UnkVtableList<UnkListNode<0x8>> {
     ~UnkAttackNodeList_ovb0115() {
         vtable = g_unk_7101a21540 + 0x10;
-        void* n = head;
-        while (n) {
-            void* next = *reinterpret_cast<void**>(static_cast<char*>(n) + 8);
-            allocator->Free(n);
-            n = next;
-        }
-        count = 0;
-        head = nullptr;
-        tail = nullptr;
+        Clear();
     }
 };
 

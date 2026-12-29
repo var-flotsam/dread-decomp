@@ -2,6 +2,7 @@
 // and the owner is within the tunable radius (+0x50c) of the point at +0x146d0, the squared distance over
 // the scale at +0x146e0, clamped to [0, 1], goes to +0x146e4 and into the owner's property bag.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "game/UnkAnimationComponent.h"
 #include "game/UnkBehaviorTree.h"
 #include "types.h"
 #include "../../game_s7/PropertyBagS7.h"
@@ -21,7 +22,7 @@ struct UnkRockDiverOwner_b0105 {
     u8 pad_0x58[0xc];
     f32 z;  // 0x64
     u8 pad_0x68[0x220 - 0x68];
-    char* bag;  // 0x220
+    UnkAnimationComponent* animation;  // 0x220
 };
 
 struct UnkRockDiverTrack_b0105 {
@@ -63,6 +64,6 @@ void CRockDiverAIComponent_UpdateCloseWingsRatio(UnkRockDiverAI_b0105* self, f32
     else
         ratio = t + (1.0f - t) * 0.0f;
     track->ratio = ratio;
-    fn_710033187c(reinterpret_cast<PropertyBag*>(owner->bag + 0x80),
+    fn_710033187c(reinterpret_cast<PropertyBag*>(owner->animation->field_0x80),
                   *reinterpret_cast<const base::global::CStrId*>(g_unk_71726fd818), ratio);
 }

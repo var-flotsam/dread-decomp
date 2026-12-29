@@ -17,6 +17,7 @@
 #include "game/UnkTU2523.h"
 #include "game/UnkTU2553.h"
 #include "game_s2/WeakHandle.h"
+#include "reflected/CCharClassChozoCommanderAIComponent.h"
 #include "types.h"
 
 struct UnkSmState_A2_b65 {
@@ -396,7 +397,8 @@ void fn_7100440f5c(UnkKiGrab_A2_b65* self) {
         if (base::reflection::ReflectedObject* ai = holder->ai) {
             if (fn_710009d50c(ai->refl_GetDynamicClass(), fn_710044d0c0())) {
                 if (UnkKiGrabTarget_A2_b65* target = self->owner->field_0x1d0)
-                    target->vf_0x168(true, *reinterpret_cast<f32*>(reinterpret_cast<char*>(ai) + 0x15a8));
+                    target->vf_0x168(true, reinterpret_cast<CCharClassChozoCommanderAIComponent*>(ai)
+                                               ->fLifeToRecoverAfterUltimateGrabStage3);
             }
         }
     }

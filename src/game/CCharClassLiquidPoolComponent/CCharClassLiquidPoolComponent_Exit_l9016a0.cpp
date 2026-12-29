@@ -90,7 +90,7 @@ static_assert(__builtin_offsetof(UnkLiquidPoolExit_l9016a0, fx) == 0xc88, "layou
 void fn_71009016a0(UnkLiquidPoolExit_l9016a0* self, UnkLiquidPoolActor_l9016a0* actor, const base::math::Vector3* pos) {
     fn_7100a45cf0(reinterpret_cast<UnkDamageTrigger_b0119*>(self), actor);
     if (self->field_0x9b8 == 1 && !self->owner->field_0x1b5 && fn_7100df5c38(g_unk_7101d47310, actor)) {
-        if (fn_7100f0d5c0(reinterpret_cast<char*>(g_unk_7101d47310) + 0x38, self, pos, self->vf_0x258(),
+        if (fn_7100f0d5c0(g_unk_7101d47310->field_0x38, self, pos, self->vf_0x258(),
                           self->field_0xc08) == 1)
             self->SetRatio(&pos->x, 0, true);
         return;

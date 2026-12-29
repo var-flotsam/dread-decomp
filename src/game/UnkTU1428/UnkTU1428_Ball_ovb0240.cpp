@@ -24,6 +24,7 @@
 #include "game/UnkGameManagerIdTable.h"
 #include "game/UnkHitFlags_b152.h"
 #include "game/UnkModelManager.h"
+#include "game/UnkSlots.h"
 #include "game/UnkSwitchObject.h"
 #include "game/UnkTU134.h"
 #include "game/UnkTU1428.h"
@@ -394,7 +395,7 @@ struct UnkMorphBallSub_eb64 {
 
 struct UnkMorphBallEffect_eb64 {
     u8 pad_0x0[0x138];
-    u8* field_0x138;
+    UnkSlots* field_0x138;
 };
 
 struct UnkMorphBallEffectHolder_eb64 {
@@ -430,7 +431,7 @@ void fn_710093eb64(UnkMorphBall_eb64* self) {
     {
         UnkMorphBallEffect_eb64* effect = self->owner->field_0x228->field_0x50;
         u64 id = reinterpret_cast<UnkIdHolder_eb64*>(GameManagerIdTable().field_0xa00.data)->id;
-        fn_7100199420(*reinterpret_cast<void**>(effect->field_0x138 + 0x78), &id, false);
+        fn_7100199420(effect->field_0x138->info, &id, false);
     }
     self->vf_0x2b0(self->vf_0x2a8());
     UnkMorphBallSub_eb64* sub = self->field_0x2280;

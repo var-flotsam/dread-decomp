@@ -4,6 +4,7 @@
 // handle at +0x230) is out of range, or there is none, and the owner query fn_7100d7bea0 fails.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkActor.h"
+#include "game/UnkScenarioLinks_l1a3a5c.h"
 #include "game/UnkTU2523.h"
 #include "game_s2/WeakHandle.h"
 
@@ -25,7 +26,7 @@ u32 fn_7100ac43ec(UnkProjectileMovement7_b46a3* self, f32 dt) {
             return true;
     }
     UnkActor* owner = self->owner;
-    if (!reinterpret_cast<u8*>(owner)[0x1b5]) {
+    if (!reinterpret_cast<UnkScenarioActor_l1a3574*>(owner)->field_0x1b5) {
         f32 range = self->range;
         if (range >= 0.0f) {
             WeakHandle* h = self->shooter;

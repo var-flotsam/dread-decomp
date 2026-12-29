@@ -32,10 +32,17 @@ struct UnkUnit1444_o0309 {
 
 // A 0x100-byte object built by fn_71002b57bc and destroyed by fn_71002b6094.
 struct UnkTempObject_o0309 {
-    alignas(8) u8 raw[0x100];
+    alignas(8) u8 pad_0x0[0x1c];
+    u8 field_0x1c;
+    u8 pad_0x1d;
+    u16 field_0x1e;
+    f32 field_0x20[2];
+    u8 pad_0x28[0x18];
+    u8 field_0x40;
+    u8 pad_0x41[0xbf];
 
-    UnkTempObject_o0309() { fn_71002b57bc(reinterpret_cast<UnkObject_0x100*>(raw)); }
-    ~UnkTempObject_o0309() { fn_71002b6094(reinterpret_cast<UnkObject_0x100*>(raw)); }
+    UnkTempObject_o0309() { fn_71002b57bc(reinterpret_cast<UnkObject_0x100*>(this)); }
+    ~UnkTempObject_o0309() { fn_71002b6094(reinterpret_cast<UnkObject_0x100*>(this)); }
 };
 
 struct UnkShapeInner_o0309 {
@@ -47,9 +54,9 @@ struct UnkFlagged;
 base::math::Vector3 fn_7100973658(UnkUnit1444_o0309* self) {
     UnkTempObject_o0309 stored;
     if (self->field_0x1d0)
-        fn_71002b5c90(reinterpret_cast<UnkObject_0x100*>(stored.raw),
+        fn_71002b5c90(reinterpret_cast<UnkObject_0x100*>(&stored),
                       reinterpret_cast<const UnkObject_0x100*>(self->object));
-    const f32* pointp = reinterpret_cast<const f32*>(stored.raw + 0x20);
+    const f32* pointp = stored.field_0x20;
     f32 px = pointp[0];
     f32 py = pointp[1];
     base::math::Vector3 result(px, py, 0.0f);
@@ -60,7 +67,7 @@ base::math::Vector3 fn_7100973658(UnkUnit1444_o0309* self) {
         g_unk_71726a4510 = manager;
     }
     UnkNavMesh* mesh = manager->navmesh;
-    if (mesh && stored.raw[0x1c] != 0xff) {
+    if (mesh && stored.field_0x1c != 0xff) {
         u32 ownerX = self->owner->x;
         u32 ownerY = self->owner->y;
         UnkNavMeshSideSegment segment;
@@ -69,10 +76,10 @@ base::math::Vector3 fn_7100973658(UnkUnit1444_o0309* self) {
         segment.end.x = 0.0f;
         segment.end.y = 0.0f;
         segment.field_0x10 = -1.0f;
-        UnkNavMeshCell* cell = fn_710027a33c(mesh, *reinterpret_cast<u16*>(stored.raw + 0x1e));
+        UnkNavMeshCell* cell = fn_710027a33c(mesh, stored.field_0x1e);
         {
             // 16-byte aligned: the original's shared slot for the side, normal and depth sits at sp+0.
-            alignas(16) u8 side = stored.raw[0x1c];
+            alignas(16) u8 side = stored.field_0x1c;
             fn_71002afea8(cell, &side, &segment);
         }
         f32 nx, ny;
@@ -87,7 +94,7 @@ base::math::Vector3 fn_7100973658(UnkUnit1444_o0309* self) {
         result.x = px - nx * depth.y;
         result.y = py - ny * depth.y;
         result.z = 0.0f - 0.0f * depth.y;
-        if (stored.raw[0x40]) {
+        if (stored.field_0x40) {
             f32 dot = nx + ny * 0.0f + 0.0f;
             if (dot > 0.8f || dot < -0.8f)
                 *reinterpret_cast<a_u32*>(&result.y) = ownerY;

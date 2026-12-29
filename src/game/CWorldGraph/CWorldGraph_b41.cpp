@@ -3,11 +3,13 @@
 // by reference, typed as SWorldGraphNode (the class object g_unk_7172755e70, named where
 // fn_7100adcf10 registers it).
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "base/reflection/UnkReflTypedPtr.h"
 #include "base/reflection/UnkReflValue.h"
 #include "game/UnkTU1629.h"
 #include "types.h"
 
 using base::reflection::CType;
+using base::reflection::UnkReflTypedPtr;
 using base::reflection::UnkReflValue;
 
 struct UnkReflType;
@@ -23,7 +25,7 @@ static inline void* ArgPtr_b41a3(UnkReflValue* arg) {
 
 UnkReflValue fn_7100accfc8(void*, char* obj, UnkReflValue* const* args) {
     UnkReflValue* a = args[0];
-    char* target = *reinterpret_cast<char**>(obj + 8);
+    char* target = static_cast<char*>(reinterpret_cast<const UnkReflTypedPtr*>(obj)->ptr);
     u32 value = *base::reflection::refl_ArgValue<u32>(&a[0]);
     void* p1 = ArgPtr_b41a3(&a[1]);
     void* p2 = ArgPtr_b41a3(&a[2]);

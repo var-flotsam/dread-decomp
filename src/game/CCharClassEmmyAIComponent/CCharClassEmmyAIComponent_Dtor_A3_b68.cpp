@@ -5,6 +5,7 @@
 #include "base/UnkDestructors.h"
 #include "game/CCharClassBehaviorTreeAIComponent.h"
 #include "game/CCharClassEmmyAIComponent.h"
+#include "reflected/CCharClassEmmyAIComponent.h"
 #include "types.h"
 
 // Defined in src/lifted/ with this signature.
@@ -15,9 +16,10 @@ struct UnkStruct_7100416e80;
 using base::UnkStrIdMember;
 
 void fn_710051ebcc(char* self) {
+    auto* component = reinterpret_cast<CCharClassEmmyAIComponent*>(self);
     *reinterpret_cast<char**>(self) = reinterpret_cast<char*>(g_unk_7101a480a8) + 0x10;
-    reinterpret_cast<UnkStrIdMember*>(self + 0x618)->~UnkStrIdMember();
-    reinterpret_cast<UnkStrIdMember*>(self + 0x608)->~UnkStrIdMember();
-    fn_7100504bcc(self + 0x510);
+    reinterpret_cast<UnkStrIdMember*>(&component->sInventoryItemOnKilled)->~UnkStrIdMember();
+    reinterpret_cast<UnkStrIdMember*>(&component->ability_obtained_callback)->~UnkStrIdMember();
+    fn_7100504bcc(reinterpret_cast<char*>(&component->grab_samus_attack_def));
     fn_7100416e80(reinterpret_cast<UnkStruct_7100416e80*>(self));
 }

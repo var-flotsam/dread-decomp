@@ -8,6 +8,7 @@
 // Also the clear of such a list with plain nodes (fn_710023fe88). fn_71011aaf80 is a relative.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 
+#include "base/UnkNodeOwner.h"
 #include "base/UnkStrIdPathPair.h"
 #include "base/UnkVtableList.h"
 #include "base/global/CRntVector.h"
@@ -59,8 +60,8 @@ void fn_7100103cb8(UnkNodeList_7100219134* self) {
 
 // Clearing a list of plain nodes (linked through 8): fn_710023fe88.
 void fn_710023fe88(UnkNodeList_7100219134* self) {
-    for (char* n = self->head; n;) {
-        char* next = *reinterpret_cast<char**>(n + 8);
+    for (auto* n = reinterpret_cast<UnkListNode<8>*>(self->head); n;) {
+        UnkListNode<8>* next = n->next;
         self->allocator->Free(n);
         n = next;
     }
@@ -71,8 +72,8 @@ void fn_710023fe88(UnkNodeList_7100219134* self) {
 
 // Identical copies: fn_7100d82e8c, fn_71011d2a74.
 void fn_7100d82e8c(UnkNodeList_7100219134* self) {
-    for (char* n = self->head; n;) {
-        char* next = *reinterpret_cast<char**>(n + 8);
+    for (auto* n = reinterpret_cast<UnkListNode<8>*>(self->head); n;) {
+        UnkListNode<8>* next = n->next;
         self->allocator->Free(n);
         n = next;
     }
@@ -81,8 +82,8 @@ void fn_7100d82e8c(UnkNodeList_7100219134* self) {
     self->tail = nullptr;
 }
 void fn_71011d2a74(UnkNodeList_7100219134* self) {
-    for (char* n = self->head; n;) {
-        char* next = *reinterpret_cast<char**>(n + 8);
+    for (auto* n = reinterpret_cast<UnkListNode<8>*>(self->head); n;) {
+        UnkListNode<8>* next = n->next;
         self->allocator->Free(n);
         n = next;
     }

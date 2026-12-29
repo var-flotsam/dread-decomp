@@ -94,6 +94,18 @@ struct UnkNav_1442 {
     UnkRecordTable_1442* table;  // 0xb0
 };
 
+struct UnkTemp_b720 {
+    alignas(8) u8 pad_0x0[2];
+    u16 field_0x2;
+    u8 pad_0x4[0x1a];
+    u16 field_0x1e;
+    u8 pad_0x20[0xe0];
+    UnkTemp_b720() { fn_71002b57bc(get()); }
+    ~UnkTemp_b720() { fn_71002b6094(get()); }
+    UnkObject_0x100* get() { return reinterpret_cast<UnkObject_0x100*>(this); }
+};
+static_assert(sizeof(UnkTemp_b720) == 0x100, "layout");
+
 struct UnkUnit1442Near {
     u8 pad_0x0[0x30];
     UnkActor* owner;  // 0x30
@@ -101,7 +113,7 @@ struct UnkUnit1442Near {
     f32 x;  // 0x8c
     f32 y;  // 0x90
     u8 pad_0x94[0xab4];
-    u8 object[0x100];  // 0xb48
+    UnkTemp_b720 object;  // 0xb48
     u8 pad_0xc48[0x10];
     u16 pad_0xc58;
 };
@@ -114,11 +126,11 @@ static inline bool Accepts(UnkAIComponent* ai, void* object) {
 bool fn_710096ccb4(char* raw) {
     UnkUnit1442Near* self = reinterpret_cast<UnkUnit1442Near*>(raw);
     UnkAIComponent* ai = static_cast<UnkAIComponent*>(self->owner->field_0x240);
-    if (ai && !Accepts(ai, self->object))
+    if (ai && !Accepts(ai, &self->object))
         return false;
-    if (*reinterpret_cast<s16*>(self->object + 2) == -1)
+    if (self->object.field_0x2 == 0xffff)
         return false;
-    if (*reinterpret_cast<u16*>(self->object + 0x1e) == 0xffff)
+    if (self->object.field_0x1e == 0xffff)
         return false;
     if (!ai)
         return true;
@@ -405,13 +417,6 @@ struct UnkOwner_b720 {
     UnkAnimationComponent* animation;  // 0x220
 };
 
-struct UnkTemp_b720 {
-    alignas(8) u8 raw[0x100];
-    UnkTemp_b720() { fn_71002b57bc(reinterpret_cast<UnkObject_0x100*>(raw)); }
-    ~UnkTemp_b720() { fn_71002b6094(reinterpret_cast<UnkObject_0x100*>(raw)); }
-    UnkObject_0x100* get() { return reinterpret_cast<UnkObject_0x100*>(raw); }
-};
-
 struct UnkUnit1442Turn {
     u8 pad_0x0[0x30];
     UnkOwner_b720* owner;  // 0x30
@@ -436,9 +441,8 @@ void fn_710096b720(UnkUnit1442Turn* self) {
     u32 out;
     u64 a = 0;
     UnkTemp_b720 found;
-    fn_710096d788(reinterpret_cast<char*>(self), &a, reinterpret_cast<char*>(found.raw), &out, false);
-    u8* raw = found.raw;
-    if (*reinterpret_cast<s16*>(raw + 2) != -1 && *reinterpret_cast<s16*>(raw + 0x1e) != -1) {
+    fn_710096d788(reinterpret_cast<char*>(self), &a, reinterpret_cast<char*>(&found), &out, false);
+    if (found.field_0x2 != 0xffff && found.field_0x1e != 0xffff) {
         self->field_0x13d = 0;
         fn_71002b5c90(&self->object, found.get());
         if (fn_710096ccb4(reinterpret_cast<char*>(self)))

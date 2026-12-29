@@ -3,6 +3,7 @@
 // it answers by reference, described by the type at g_unk_7108b6d8f0.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/reflection/ReflectedAttributes.h"
+#include "base/reflection/UnkReflTypedPtr.h"
 #include "base/reflection/UnkReflValue.h"
 #include "base/reflection/UnkReflTypeGlobals.h"
 #include "types.h"
@@ -21,7 +22,7 @@ static inline void* ArgPtr_b61(UnkReflValue* arg) {
 
 UnkReflValue fn_710012580c(void* data, void* object, base::reflection::FunctionArguments* args) {
     UnkReflValue* a = args->values;
-    void* self = *reinterpret_cast<void**>(static_cast<char*>(object) + 8);
+    void* self = static_cast<base::reflection::UnkReflTypedPtr*>(object)->ptr;
     u32 value = *static_cast<const u32*>(ArgPtr_b61(&a[0]));
     bool flag = *static_cast<const bool*>(ArgPtr_b61(&a[1]));
     void* result = fn_7100124170(self, value, flag);

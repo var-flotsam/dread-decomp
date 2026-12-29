@@ -119,13 +119,12 @@ CFilePathStrId fn_71000f63b0(const CFilePathStrId& id) {
     fn_7100132cd0();
     if (g_unk_7108b6ab60)
         return g_empty_file_path_id;
-    char* name = reinterpret_cast<char*>(id.data);
     if (id.data == &g_file_path_pool->empty)
         return id;
     UnkIdMap* map = g_unk_7101d685c8;
     if (map && map->buckets.count) {
-        u32 key32 = *reinterpret_cast<u64*>(name + 0x30);
-        u64 key = *reinterpret_cast<u64*>(name + 0x30);
+        u32 key32 = id.data->Key();
+        u64 key = id.data->Key();
         UnkIdNode** bucket = key32 % map->buckets.capacity + map->buckets.data;
         if (bucket) {
             UnkIdNode* head = *bucket;
@@ -139,10 +138,9 @@ CFilePathStrId fn_71000f63b0(const CFilePathStrId& id) {
             }
         }
     }
-    typedef s32 alias_s32;
-    ++*reinterpret_cast<alias_s32*>(name + 0x44);
+    ++id.data->reads;
     char lower[128];
-    const CRntString* source_name = reinterpret_cast<const CRntString*>(reinterpret_cast<char*>(id.data) + 0x10);
+    const CRntString* source_name = &id.data->string;
     UnkInlineString_CSoundSystemATK text;
     CRntString_Assign(reinterpret_cast<CRntString*>(&text), source_name);
     lower[0] = 0;
@@ -177,7 +175,7 @@ CFilePathStrId fn_71000f63b0(const CFilePathStrId& id) {
     }
     CFilePathStrId made(g_unk_7108b6b910, true);
     if (UnkIdMap* m = g_unk_7101d685c8) {
-        u64 key = *reinterpret_cast<u64*>(reinterpret_cast<char*>(id.data) + 0x30);
+        u64 key = id.data->Key();
         m->Insert(key, made);
     }
     return made;
@@ -416,9 +414,8 @@ struct UnkBuiltPathId {
 // The text of a file-path id's pooled data (a CRntString at +0x10), with the count of its reads at
 // +0x44 (a word that may alias the id: the original reloads it after each increment).
 static inline const CRntString& PathString(const CFilePathStrId& id) {
-    typedef s32 alias_s32;
-    ++*reinterpret_cast<alias_s32*>(reinterpret_cast<char*>(id.data) + 0x44);
-    return *reinterpret_cast<const CRntString*>(reinterpret_cast<char*>(id.data) + 0x10);
+    ++id.data->reads;
+    return id.data->string;
 }
 static inline const char* PathChars(const CFilePathStrId& id) {
     const char* s = PathString(id).data;

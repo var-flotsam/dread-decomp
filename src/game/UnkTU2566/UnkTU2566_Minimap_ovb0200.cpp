@@ -31,6 +31,7 @@
 #include "game/UnkMinimapIconKinds.h"
 #include "game/UnkMapData.h"
 #include "game/UnkItemProperties.h"
+#include "game/UnkQuadNode_ovb0259.h"
 #include "game/UnkRenderManager.h"
 #include "game/UnkTU0.h"
 #include "game/UnkTU1689.h"
@@ -606,7 +607,7 @@ struct UnkMinimapSetter_b0200;
 struct UnkMapMenuRef_b0200 {
     UnkMapMenuHolder* target;  // 0x0
     u8 pad_0x8[8];
-    u8* toggle_owner;  // 0x10
+    UnkQuadNode_ovb0259* toggle_owner;  // 0x10
 };
 
 struct UnkMinimapSetter_b0200 {
@@ -626,7 +627,7 @@ void fn_7100e8f9c0(UnkMinimapSetter_b0200* self, bool flag) {
         fn_7100219d4c(g_unk_7101d47300, on, 6);
         fn_7100219cb0(g_unk_7101d47300, on, 6);
         bool timer_running = fn_710002fb70(self->timer_0xd63e40);
-        u8* owner = menu->toggle_owner;
+        UnkQuadNode_ovb0259* owner = menu->toggle_owner;
         bool visible;
         if (timer_running) {
             if (UnkMapMenuHolder* holder = menu->target) {
@@ -640,7 +641,7 @@ void fn_7100e8f9c0(UnkMinimapSetter_b0200* self, bool flag) {
         } else {
             visible = !fn_710002fb70(self->timer_0xd63d90) & flag;
         }
-        fn_710020ac34(reinterpret_cast<UnkToggle*>(owner + 0x18), visible);
+        fn_710020ac34(reinterpret_cast<UnkToggle*>(owner->node), visible);
         fn_7100e8fb5c(reinterpret_cast<UnkMinimapSetter_le8fb5c*>(self), false, true);
         fn_7100e8f6bc(reinterpret_cast<UnkMinimapOwner*>(self));
     } else {
@@ -649,7 +650,7 @@ void fn_7100e8f9c0(UnkMinimapSetter_b0200* self, bool flag) {
         fn_7100219294(g_unk_7101d47300, 0x12194b8295e98a84, params, 0);
         fn_7100219d4c(g_unk_7101d47300, false, 6);
         fn_7100219cb0(g_unk_7101d47300, false, 6);
-        fn_710020ac34(reinterpret_cast<UnkToggle*>(menu->toggle_owner + 0x18), false);
+        fn_710020ac34(reinterpret_cast<UnkToggle*>(menu->toggle_owner->node), false);
     }
 }
 

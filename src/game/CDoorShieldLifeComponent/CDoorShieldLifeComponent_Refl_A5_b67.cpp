@@ -5,12 +5,14 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "base/reflection/ReflectedAttributes.h"
+#include "base/reflection/UnkReflTypedPtr.h"
 #include "base/reflection/UnkReflValue.h"
 #include "game/UnkTU1376.h"
 #include "types.h"
 
 using base::global::CStrId;
 using base::reflection::CType;
+using base::reflection::UnkReflTypedPtr;
 using base::reflection::UnkReflValue;
 
 struct UnkDoorLife_b44a2;
@@ -23,7 +25,7 @@ static inline void* ArgPtr_A5_b67(UnkReflValue* arg) {
 }
 
 UnkReflValue fn_71008dc7b0(void*, char* obj, UnkReflValue* const* args) {
-    UnkDoorLife_b44a2* target = *reinterpret_cast<UnkDoorLife_b44a2**>(obj + 8);
+    UnkDoorLife_b44a2* target = static_cast<UnkDoorLife_b44a2*>(reinterpret_cast<UnkReflTypedPtr*>(obj)->ptr);
     UnkReflValue* values = args[0];
     bool a = *static_cast<u8*>(ArgPtr_A5_b67(&values[0]));
     bool b = *static_cast<u8*>(ArgPtr_A5_b67(&values[1]));
@@ -39,7 +41,7 @@ UnkReflValue fn_71008dc7b0(void*, char* obj, UnkReflValue* const* args) {
 }
 
 UnkReflValue fn_71008dca58(void*, char* obj, UnkReflValue* const*) {
-    UnkDoorLock* door = *reinterpret_cast<UnkDoorLock**>(obj + 8);
+    UnkDoorLock* door = static_cast<UnkDoorLock*>(reinterpret_cast<UnkReflTypedPtr*>(obj)->ptr);
     {
         CStrId name(base::global::CStrId::Empty());
         fn_71008d586c(door, true, 1, &name);

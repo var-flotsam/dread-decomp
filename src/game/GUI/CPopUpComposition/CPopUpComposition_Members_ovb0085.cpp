@@ -44,9 +44,9 @@ void fn_7100b607d0();
 // The child's name: a string id whose text block keeps a use count at +0x44 and the text at +0x10.
 
 static inline const char* ChildName() {
-    u8* data = g_unk_71727653a8;
-    ++*reinterpret_cast<u32*>(data + 0x44);
-    const char* text = *reinterpret_cast<const char* const*>(data + 0x10);
+    auto* data = reinterpret_cast<base::global::StringPoolEntry*>(g_unk_71727653a8);
+    ++data->reads;
+    const char* text = data->string.data;
     return text ? text : g_empty_text;
 }
 

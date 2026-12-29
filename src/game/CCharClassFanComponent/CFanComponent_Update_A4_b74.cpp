@@ -5,6 +5,7 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CCharClassBaseTriggerComponent.h"
 #include "game/CFXComponent.h"
+#include "game/UnkActor.h"
 #include "types.h"
 
 struct UnkObject;
@@ -18,7 +19,7 @@ void fn_710087eba4(UnkFan_A4_b74* self, f32 dt);
 
 struct UnkFan_A4_b74 {
     u8 pad_0x0[0x30];
-    char* owner;
+    UnkActor* owner;
     u8 pad_0x38[0xae0 - 0x38];
     UnkObject* object;  // 0xae0
     void* effect_a;     // 0xae8
@@ -28,7 +29,7 @@ struct UnkFan_A4_b74 {
 void fn_710087e2b4(UnkFan_A4_b74* self, f32 dt) {
     fn_7100a474f8(self, dt);
     if (!self->effect_a || !self->effect_b) {
-        self->object = self->owner ? *reinterpret_cast<UnkObject**>(self->owner + 0x280) : nullptr;
+        self->object = self->owner ? static_cast<UnkObject*>(self->owner->field_0x280) : nullptr;
         if (self->object) {
             fn_710087f138(self);
             fn_710087f22c(self);

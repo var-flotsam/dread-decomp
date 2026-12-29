@@ -6,12 +6,15 @@
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"
 #include "base/reflection.h"
+#include "base/reflection/UnkReflTypedPtr.h"
 #include "base/reflection/UnkReflValue.h"
+#include "game/CGameLink.h"
 #include "game/UnkTU1632.h"
 #include "game/UnkTU2535.h"
 #include "types.h"
 
 using base::reflection::CType;
+using base::reflection::UnkReflTypedPtr;
 using base::reflection::UnkReflValue;
 using base::global::CRntString;
 using base::global::CStrId;
@@ -52,7 +55,8 @@ struct UnkValueList_a5368 {
 
 UnkReflValue fn_7100da5368(void*, char* obj) {
     UnkValueList_a5368 list;
-    fn_7100ad2fac(reinterpret_cast<char*>(&list), *reinterpret_cast<char**>(obj + 8) + 8);
+    auto* link = static_cast<CBaseGameLink*>(reinterpret_cast<UnkReflTypedPtr*>(obj)->ptr);
+    fn_7100ad2fac(reinterpret_cast<char*>(&list), reinterpret_cast<char*>(&link->path));
     const CType* type = reinterpret_cast<const CType*>(fn_710025d654());
     UnkReflValue r;
     r.alloc_flags = 2;
@@ -112,7 +116,8 @@ CStrId* fn_7100da5184(CStrId* self, char* source) {
     UnkStrIdSlot_a5184 slot;
     UnkStrHolder_a5184 holder;
     UnkValueList_a5184 list;
-    fn_7100ad2fac(reinterpret_cast<char*>(&list), source + 8);
+    auto* link = reinterpret_cast<CBaseGameLink*>(source);
+    fn_7100ad2fac(reinterpret_cast<char*>(&list), reinterpret_cast<char*>(&link->path));
     new (&holder.str) CRntString(JoinValueListIntoSeparatedString(&list));
     CStrId_ConstructFromRntString(&slot.id, holder.str, true);
     self->ReleaseAndTake(slot.id);

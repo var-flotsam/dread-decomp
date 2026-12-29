@@ -11,6 +11,7 @@
 #include "game/UnkActor.h"
 #include "game/UnkTU1730.h"
 #include "game/UnkTU2702.h"
+#include "game/UnkTimeline.h"
 #include "game/UnkXformNode.h"
 #include "game/behaviortree/CSwitchBetweenAIModesAction.h"
 #include "game/nn/time.h"
@@ -132,7 +133,7 @@ bool fn_71006c2290(UnkSluggerSpitAttack_l6c2290* self) {
         return false;
 
     const base::reflection::CClass* turn = fn_7100d2b3a8();
-    if (fn_710006ba58(static_cast<u8*>(entry) + 0x170, turn)) {
+    if (fn_710006ba58(&static_cast<UnkTimeline*>(entry)->events, turn)) {
         UnkSluggerBody_l6c2290* body = Body(self);
         void* facing = body->facing;
         if (facing) {

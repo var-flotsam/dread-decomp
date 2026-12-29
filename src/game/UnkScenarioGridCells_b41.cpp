@@ -3,9 +3,11 @@
 // elements of the argument's array into the object's array at +0x20, skipping those past the
 // object's count at +0x5f5c; returns an empty value.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "base/reflection/UnkReflTypedPtr.h"
 #include "base/reflection/UnkReflValue.h"
 #include "types.h"
 
+using base::reflection::UnkReflTypedPtr;
 using base::reflection::UnkReflValue;
 
 namespace {
@@ -19,7 +21,7 @@ struct UnkU32Array_b41a3 {
 
 UnkReflValue fn_7100e7c8cc(void*, char* obj, UnkReflValue* const* args) {
     UnkReflValue* a = args[0];
-    char* target = *reinterpret_cast<char**>(obj + 8);
+    char* target = static_cast<char*>(reinterpret_cast<UnkReflTypedPtr*>(obj)->ptr);
     const UnkU32Array_b41a3* src;
     if (!a->type)
         src = nullptr;

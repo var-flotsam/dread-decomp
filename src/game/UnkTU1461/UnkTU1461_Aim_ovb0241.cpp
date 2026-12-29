@@ -6,6 +6,7 @@
 #include <math.h>
 
 #include "base/math/CVector.h"
+#include "game/UnkAnimationComponent.h"
 #include "game/UnkXformNode.h"
 #include "types.h"
 #include "../../game_s7/PropertyBagS7.h"
@@ -31,7 +32,7 @@ struct UnkAnimOwner_b9e0 {
     u8 pad_0x58[0xc];
     f32 z;  // 0x64
     u8 pad_0x68[0x220 - 0x68];
-    char* props;  // 0x220
+    UnkAnimationComponent* animation;  // 0x220
 };
 
 struct UnkGrappleState_b9e0 {
@@ -55,7 +56,7 @@ void fn_710099b9e0(UnkGrappleState_b9e0* self) {
     base::math::CVector2D flat;
     fn_710007b430(&flat, &delta);
     f32 angle = atan2f(flat.y, fabsf(flat.x));
-    PropertyBag* bag = reinterpret_cast<PropertyBag*>(self->owner->props + 0x80);
+    PropertyBag* bag = reinterpret_cast<PropertyBag*>(self->owner->animation->field_0x80);
     f32 degrees = static_cast<f32>(static_cast<f64>(angle * 180.0f) / 3.14159265358979323846);
     fn_710033187c(bag, *reinterpret_cast<const base::global::CStrId*>(g_unk_717273bb60), degrees);
 }

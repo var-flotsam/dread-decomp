@@ -3,6 +3,7 @@
 // step after loading.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../game_aca57c/UnkBufferString.h"
+#include "base/WideString.h"
 #include "base/file/CPackManagerDevice.h"
 #include "base/file/UnkFileDevice.h"
 #include "base/global/CFilePathStrId.h"
@@ -57,7 +58,9 @@ void fn_71011a5648(UnkObj_71011a50cc* self);
 // The text the language gives for a key.
 struct UnkDialogText : UnkGuiText {
     ~UnkDialogText() { fn_7100066e44(this); }
-    const u32* Chars() const { return *reinterpret_cast<const u32* const*>(unk_0x0 + 8); }
+    const u32* Chars() const {
+        return reinterpret_cast<const u32*>(reinterpret_cast<const base::WideString*>(this)->characters);
+    }
 };
 
 // The scenario file's path id, built from its text.

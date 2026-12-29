@@ -109,13 +109,11 @@ static inline bool IsPlaying(UnkStruct_710117af10* animation, const CStrId& name
 
 // Stores the request with its dynamic type in the reflected value: in place when the value already holds a
 // compatible type, else by resetting and rebuilding it.
-// CLEANUP(steering): offset-cast: the type's copy-assign slot, read before the value is copied
 static inline void Store(UnkReflValue* value, UnkStateRequest_l97f71c* request) {
     const CType* t = request->GetClass();
     const CType* cur = value->type;
     if (cur && value->by_reference == 0 &&
-        (cur == t ? *reinterpret_cast<void* const*>(reinterpret_cast<const char*>(t) + 0x48) != nullptr
-                  : fn_710009d52c(t, cur))) {
+        (cur == t ? t->m_copyAssign != nullptr : fn_710009d52c(t, cur))) {
         fn_71000a1cc8(value, t, request);
     } else {
         fn_71000a1c60(value);
@@ -123,7 +121,6 @@ static inline void Store(UnkReflValue* value, UnkStateRequest_l97f71c* request) 
     }
 }
 
-// CLEANUP(steering): offset-cast: through Store, the read of the type's copy-assign slot
 void fn_710097f71c(UnkMoveStep_l97f71c* self, UnkMoveTarget_l97f71c* target, UnkReflValue* value) {
     UnkMovement_l97f71c* movement = self->holder->context->movement;
     UnkOwner_l97f71c* owner = movement->owner;

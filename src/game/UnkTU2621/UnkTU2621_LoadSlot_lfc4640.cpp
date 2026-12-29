@@ -140,7 +140,7 @@ static inline s32 Parse(UnkGameBlackboard_fc4640* blackboard, UnkSaveBuffer_fc46
 // An item's qualified id, built on first use.
 static inline const CGameBBPropID& Qid(UnkPropertyEx<>& item) {
     CGameBBPropID& qid = ItemQualifiedId(item);
-    if ((u64)qid.id.data == (u64)g_string_pool + 0x10)
+    if ((u64)qid.id.data == (u64)&g_string_pool->empty)
         fn_7100ae9a10(&qid, ItemSource(item), g_empty_str_id);
     return qid;
 }

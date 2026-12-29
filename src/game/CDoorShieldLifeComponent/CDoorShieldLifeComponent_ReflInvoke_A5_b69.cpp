@@ -2,12 +2,14 @@
 // passes four string arguments by address, with the object at +8, to fn_71008d3cb4 (the door's four kind masks,
 // src/game/CDoorLifeComponent/CDoorLifeComponent_Kinds_b51.cpp) and answers the empty status {0, 0, 2, 1}.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "base/reflection/UnkReflTypedPtr.h"
 #include "base/reflection/UnkReflValue.h"
 #include "game/UnkGuiRoot.h"
 #include "game/UnkTU1376.h"
 #include "game/UnkTU39.h"
 #include "types.h"
 
+using base::reflection::UnkReflTypedPtr;
 using base::reflection::UnkReflValue;
 
 struct UnkDoorLifeKinds;
@@ -24,7 +26,7 @@ static inline void* ArgPtr_A5_b69(UnkReflValue* arg) {
 
 UnkReflValue fn_71008dc34c(void*, char* obj, UnkReflValue* const* args) {
     UnkReflValue* a = args[0];
-    UnkDoorLifeKinds* self = *reinterpret_cast<UnkDoorLifeKinds**>(obj + 8);
+    UnkDoorLifeKinds* self = static_cast<UnkDoorLifeKinds*>(reinterpret_cast<UnkReflTypedPtr*>(obj)->ptr);
     CDoorLifeComponent_SetFourMasksFromStrings(self, static_cast<const char* const*>(ArgPtr_A5_b69(&a[0])),
                   static_cast<const char* const*>(ArgPtr_A5_b69(&a[1])),
                   static_cast<const char* const*>(ArgPtr_A5_b69(&a[2])),
@@ -57,7 +59,8 @@ static inline void* ArgPtrNoNull_A5_b69(UnkReflValue* arg) {
 
 UnkReflValue fn_71008dc938(char* obj, UnkReflValue* const* args) {
     UnkReflValue* a = args[0];
-    UnkDoorShieldLife_A5_b69* self = *reinterpret_cast<UnkDoorShieldLife_A5_b69**>(obj + 8);
+    UnkDoorShieldLife_A5_b69* self =
+        static_cast<UnkDoorShieldLife_A5_b69*>(reinterpret_cast<UnkReflTypedPtr*>(obj)->ptr);
     bool add = *static_cast<const bool*>(ArgPtrNoNull_A5_b69(&a[0]));
     base::global::CStrId* key = static_cast<base::global::CStrId*>(ArgPtr_A5_b69(&a[1]));
     UnkGuiKeyList* list = self->keys();

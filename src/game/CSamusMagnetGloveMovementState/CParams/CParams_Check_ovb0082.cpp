@@ -96,7 +96,7 @@ bool fn_71009a6310(UnkMagnetCheckState_ovb0082* self, f32 x, f32 y, f32 speed, c
     f32 dot = dir.x * x + dir.y * y;
     if (dot < TunableAt(0x34))
         return false;
-    f32 elapsed = *reinterpret_cast<f32*>(reinterpret_cast<char*>(g_unk_7101d47310) + 0x2444) - self->field_0x1a8;
+    f32 elapsed = g_unk_7101d47310->field_0x2444 - self->field_0x1a8;
     if (elapsed < TunableAt(0x38))
         return false;
     UnkMagnetRequestTail_ovb0082* tail = reinterpret_cast<UnkMagnetRequestTail_ovb0082*>(req);

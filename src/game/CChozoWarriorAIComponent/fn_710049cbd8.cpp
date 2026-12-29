@@ -6,6 +6,7 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/CVector.h"
 #include "base/math/UnkSegment2D.h"
+#include "base/spatial/UnkPolygon2D.h"
 #include "game/UnkActor.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTU1501.h"
@@ -33,7 +34,7 @@ struct UnkSelf_710049cbd8 {
     u8 pad_0x0[0x30];
     UnkActor* field_0x30;
     u8 pad_0x38[0x30];
-    char* field_0x68;
+    UnkPolygonVertex* field_0x68;
     u32 field_0x70;
     u8 pad_0x74[0x20];
     u8 field_0x94;
@@ -55,9 +56,9 @@ bool CChozoWarriorAIComponent_IsTargetHighEnoughToForceGlaiveSpinAttack(UnkSelf_
         bool nonzero = mode != 0;
         u32 expected = nonzero & clear;
         if (mode != expected) {
-            char* from = self->field_0x68;
-            char* to = mode == 1 ? from : from + 12;
-            UnkSegment2D seg(*reinterpret_cast<base::math::CVector2D*>(from), *reinterpret_cast<base::math::CVector2D*>(to));
+            const UnkPolygonVertex* from = self->field_0x68;
+            const UnkPolygonVertex* to = mode == 1 ? from : from + 1;
+            UnkSegment2D seg(from->pos, to->pos);
             f32 below = seg.start.y;
             if (body->field_0x54 - below >= reinterpret_cast<UnkSelfFar*>(self)->field_0x149d0->field_0x7fc)
                 return true;

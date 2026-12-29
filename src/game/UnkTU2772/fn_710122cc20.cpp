@@ -16,7 +16,9 @@ struct UnkAtkInitLink {
 };
 
 struct UnkAtkInitObj {
-    u8 pad_0x000[0x1c4];
+    u8 pad_0x000[0xe0];
+    u8 field_0xe0[1];
+    u8 pad_0xe1[0x1c4 - 0xe1];
     u32 field_0x1c4;
     u64 field_0x1c8;
     u8 pad_0x1d0[8];
@@ -42,7 +44,7 @@ struct UnkAtkInitObj {
 // NON_MATCHING(minor): the same instructions in another order or with other registers; passes tools/equiv_test.py.
 void fn_710122cc20(UnkAtkInitObj* self, void* owner) {
     fn_7101230248(reinterpret_cast<char*>(self));
-    fn_7101230248(reinterpret_cast<char*>(self) + 0xe0);
+    fn_7101230248(reinterpret_cast<char*>(self->field_0xe0));
     self->field_0x1c4 = 0;
     self->field_0x1c8 = 0;
     self->field_0x1e8 = 0;

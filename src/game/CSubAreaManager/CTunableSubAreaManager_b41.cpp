@@ -4,11 +4,13 @@
 // fn_71011dc794.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/reflection/ReflectedAttributes.h"
+#include "base/reflection/UnkReflTypedPtr.h"
 #include "base/reflection/UnkReflValue.h"
 #include "game/UnkTU2577.h"
 #include "types.h"
 
 using base::reflection::CType;
+using base::reflection::UnkReflTypedPtr;
 using base::reflection::UnkReflValue;
 
 void* fn_7100eef488(char* self, u32 index, void* arg);
@@ -23,7 +25,7 @@ static inline void* ArgPtr_b41a3(UnkReflValue* arg) {
 
 UnkReflValue fn_7100ef1140(void*, char* obj, UnkReflValue* const* args) {
     UnkReflValue* a = args[0];
-    char* target = *reinterpret_cast<char**>(obj + 8);
+    char* target = static_cast<char*>(reinterpret_cast<const UnkReflTypedPtr*>(obj)->ptr);
     u32 index = *base::reflection::refl_ArgValue<u32>(&a[0]);
     void* p1 = ArgPtr_b41a3(&a[1]);
     void* v = fn_7100eef488(target, index, p1);

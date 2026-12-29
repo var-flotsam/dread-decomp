@@ -13,6 +13,7 @@
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/UnkActor.h"
+#include "game/UnkAnimState_l1757f4.h"
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkTU2702.h"
 #include "types.h"
@@ -81,7 +82,7 @@ void CGoliathXSlamAttack_UpdateSlamWalkAnim(UnkGoliathXSlamWalk_b59a3* self, f32
     base::reflection::UnkReflTypeIdArg mask1;
     f32 value;
     {
-        u64 hash = *reinterpret_cast<u64*>(*reinterpret_cast<char**>(reinterpret_cast<char*>(target) + 0x2b8) + 0x30);
+        u64 hash = Hash_b59a3(reinterpret_cast<UnkAnimState_l1757f4*>(target)->name_a);
         mode1.id = 1;
         mask1.id = base::global::timeline::AllLayers().bits;
         CAnimationComponent_SendActionToTrack(target, hash, 0xf4061ff25a2163d6, &mode1, &g_action_blend_time_default, &g_anim_time_ref_start, &mask1);

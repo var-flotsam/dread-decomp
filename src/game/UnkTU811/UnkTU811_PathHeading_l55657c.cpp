@@ -149,11 +149,12 @@ struct UnkPathSteps_l55657c {
 };
 
 struct alignas(8) UnkPath_l55657c {
-    u8 data[0x12a88];
+    u8 pad_0x0[0x10];
+    u8 field_0x10[0x12a88 - 0x10];
 
     UnkPath_l55657c() { fn_71002acfe4(this); }
     ~UnkPath_l55657c() { fn_71002ad0dc(reinterpret_cast<UnkObject_71002ad0dc*>(this)); }
-    UnkPathSteps_l55657c* Steps() { return reinterpret_cast<UnkPathSteps_l55657c*>(data + 0x10); }
+    UnkPathSteps_l55657c* Steps() { return reinterpret_cast<UnkPathSteps_l55657c*>(field_0x10); }
 };
 
 static inline UnkNavMeshManager* NavMeshManager() {

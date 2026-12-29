@@ -116,9 +116,8 @@ static inline f32 Lerp(f32 from, f32 to, f32 t) {
     return to * t + from * rest;
 }
 
-// CLEANUP(steering): offset-form: the game manager's player link at +0x29a0, read at its offset
 static inline UnkStruct_710083e9d4* PlayerGuns() {
-    auto* link = *reinterpret_cast<UnkLaserPlayerLink_l4469b4**>(reinterpret_cast<u8*>(g_unk_7101d47310) + 0x29a0);
+    auto* link = reinterpret_cast<UnkLaserPlayerLink_l4469b4*>(g_unk_7101d47310->field_0x29a0);
     if (!link || !link->player)
         return nullptr;
     return link->player->guns;

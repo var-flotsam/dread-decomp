@@ -7,6 +7,7 @@
 #include "game/UnkBroadphaseObject.h"
 #include "game/UnkCollisionRecord.h"
 #include "game/UnkTU883.h"
+#include "game/logic/collision/UnkBvhTree.h"
 #include "types.h"
 
 struct UnkHydrogigaOwner3_b59a3 {
@@ -44,7 +45,7 @@ void fn_71005c2b2c(UnkHydrogigaAI3_b59a3* self) {
     base::reflection::UnkReflTypeIdArg mask3;
     base::reflection::UnkReflTypeIdArg mode4;
     base::reflection::UnkReflTypeIdArg mask4;
-    if (reinterpret_cast<bool*>(object)[0x6a]) {
+    if (reinterpret_cast<UnkBvhCollider*>(object)->enabled) {
         mode1.id = 1;
         mask1.id = base::global::timeline::AllLayers().bits;
         CAnimationComponent_SendActionToTrack(target, 0x7620adeca58e32f3, 0xf4061ff25a2163d6, &mode1, &g_action_blend_time_default, &g_anim_time_ref_start,

@@ -4,6 +4,7 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkDestructors.h"
 #include "base/global/CRntVector.h"
+#include "reflected/SCameraRail.h"
 #include "types.h"
 
 extern void* g_unk_7101aa2830[];
@@ -23,7 +24,9 @@ struct base::UnkDtorTraits<UnkRailDtor_A5_b72> {
 
 struct UnkRailVector_A5_b72 {
     static void Release(char* self) {
-        reinterpret_cast<base::global::CRntVector<UnkRailElem_A5_b72>*>(self + 0x10)->Free();
+        reinterpret_cast<base::global::CRntVector<UnkRailElem_A5_b72>*>(
+            &reinterpret_cast<SCameraRail*>(self)->tSubRails)
+            ->Free();
     }
 };
 

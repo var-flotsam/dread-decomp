@@ -1,10 +1,13 @@
 // A reflected getter (and fn_710117364c, the same query returning a bool): looks the named entry
-// up in the object's component at +0x50 and returns the translation of the 4x4 transform it fills
-// in, or zero when there is no component or no entry.
+// up in the object's model at +0x50 and returns the translation of the 4x4 transform it fills
+// in, or zero when there is no model or no entry.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "base/math/Vector3.h"
 #include "base/reflection/ReflectedAttributes.h"
+#include "base/reflection/UnkReflTypedPtr.h"
 #include "base/reflection/UnkReflValue.h"
 #include "game/CModelUpdaterComponent.h"
+#include "game/UnkModel.h"
 #include "game/UnkTU253.h"
 #include "types.h"
 
@@ -12,7 +15,7 @@ using base::reflection::CType;
 using base::reflection::UnkReflValue;
 
 UnkReflValue fn_7101174944(void*, char* obj, UnkReflValue* const* args) {
-    char* target = *reinterpret_cast<char**>(obj + 8);
+    char* target = static_cast<char*>(reinterpret_cast<base::reflection::UnkReflTypedPtr*>(obj)->ptr);
     UnkReflValue* arg = args[0];
     const void* name;
     if (!arg->type)
@@ -23,17 +26,14 @@ UnkReflValue fn_7101174944(void*, char* obj, UnkReflValue* const* args) {
         name = arg;
     f32 m[16] = {};
     m[0] = m[5] = m[10] = m[15] = 1;
-    char* c = *reinterpret_cast<char**>(target + 0x50);
+    UnkModel* c = *reinterpret_cast<UnkModel**>(target + 0x50);
     // The CVector3D is copied bitwise, through integer registers.
-    u32 x, y, z;
-    if (c && fn_71001c1694(*reinterpret_cast<char**>(c + 0x138), name, m)) {
-        x = reinterpret_cast<u32*>(m)[3];
-        y = reinterpret_cast<u32*>(m)[7];
-        z = reinterpret_cast<u32*>(m)[11];
-    } else {
-        x = y = z = 0;
-    }
-    alignas(8) u32 v[3] = {x, y, z};
+    base::math::Vector3 translation;
+    if (c && fn_71001c1694(reinterpret_cast<char*>(c->field_0x138), name, m))
+        translation = base::math::Vector3(m[3], m[7], m[11]);
+    else
+        translation = base::math::Vector3(0.0f, 0.0f, 0.0f);
+    alignas(8) base::math::Vector3 v = translation;
     const CType* type = base::reflection::ValueType<base::math::CVector3D>();
     UnkReflValue r;
     r.alloc_flags = 2;
@@ -49,14 +49,9 @@ template <class Owner, class Key, class Matrix, bool (*Lookup)(Owner*, const Key
 static inline bool Translation(char* self, const Key* name, u32* out) {
     f32 m[16] = {};
     m[0] = m[5] = m[10] = m[15] = 1;
-    char* c = *reinterpret_cast<char**>(self + 0x50);
-    if (c && Lookup(*reinterpret_cast<Owner**>(c + 0x138), name, reinterpret_cast<Matrix*>(m))) {
-        u32 x = reinterpret_cast<u32*>(m)[3];
-        u32 y = reinterpret_cast<u32*>(m)[7];
-        u32 z = reinterpret_cast<u32*>(m)[11];
-        out[0] = x;
-        out[1] = y;
-        out[2] = z;
+    UnkModel* c = *reinterpret_cast<UnkModel**>(self + 0x50);
+    if (c && Lookup(reinterpret_cast<Owner*>(c->field_0x138), name, reinterpret_cast<Matrix*>(m))) {
+        *reinterpret_cast<base::math::Vector3*>(out) = base::math::Vector3(m[3], m[7], m[11]);
         return true;
     }
     return false;

@@ -3,6 +3,7 @@
 // slot, then assign it (take a reference, drop the old one).
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkTU1102.h"
+#include "game/UnkXParasiteAI.h"
 #include "types.h"
 
 typedef u32 UnkRefCount_b50;
@@ -39,7 +40,7 @@ struct UnkRefPtrList_b50 {
 };
 
 void fn_71006eb700(char* owner, const UnkRefPtr_b50& value) {
-    UnkRefPtrList_b50* list = (UnkRefPtrList_b50*)(owner + 0x14740);
+    UnkRefPtrList_b50* list = (UnkRefPtrList_b50*)&reinterpret_cast<UnkXParasiteAI*>(owner)->entries;
     u32 n = list->count;
     u32 new_capacity = list->capacity;
     if (new_capacity <= n && list->step != 0)

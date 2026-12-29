@@ -11,6 +11,7 @@
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "base/reflection/UnkReflCast.h"
+#include "base/reflection/UnkReflTypedPtr.h"
 #include "base/reflection/UnkReflValue.h"
 #include "game/CAbility.h"
 #include "game/CAbilityEnergyWave.h"
@@ -68,7 +69,8 @@ static inline UnkReflValue BoolValue(bool value) {
 
 UnkReflValue fn_7100302c14(void*, char* obj, UnkReflValue* const* args) {
     UnkReflValue* a = args[0];
-    CAbilityComponent* self = *reinterpret_cast<CAbilityComponent**>(obj + 8);
+    CAbilityComponent* self =
+        static_cast<CAbilityComponent*>(reinterpret_cast<base::reflection::UnkReflTypedPtr*>(obj)->ptr);
     return BoolValue(fn_71003010e0(self, ArgPtr<CStrId>(&a[0]), *base::reflection::refl_ArgValue<u8>(&a[1]) != 0,
                                    *base::reflection::refl_ArgValue<bool>(&a[2])));
 }

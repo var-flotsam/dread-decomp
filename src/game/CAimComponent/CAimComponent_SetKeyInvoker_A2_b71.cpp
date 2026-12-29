@@ -3,6 +3,7 @@
 // by the flag argument, as fn_71003448d4 (src/game/CAimComponent/UnkAimKeyListToggle_b43.cpp) does.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/reflection/ReflectedAttributes.h"
+#include "base/reflection/UnkReflTypedPtr.h"
 #include "base/reflection/UnkReflValue.h"
 #include "game/UnkGuiRoot.h"
 #include "types.h"
@@ -13,7 +14,7 @@ using base::reflection::refl_ArgValue;
 using base::reflection::refl_EmptyValue;
 
 UnkReflValue CAimComponent_InvokeForceAimPressed(void* data, void* object, base::reflection::FunctionArguments* args) {
-    char* target = *reinterpret_cast<char**>(static_cast<char*>(object) + 8);
+    char* target = static_cast<char*>(static_cast<base::reflection::UnkReflTypedPtr*>(object)->ptr);
     UnkReflValue* arg = args->values;
     bool on = *refl_ArgValue<bool>(&arg[0]);
     CStrId* key = arg[1].type ? const_cast<CStrId*>(refl_ArgValue<CStrId>(&arg[1])) : nullptr;

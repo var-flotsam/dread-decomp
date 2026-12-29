@@ -83,8 +83,7 @@ struct UnkHearingStimulusMap {
     CHearingStimulusDef* Add(const CStrId& key, CHearingStimulusDef&& def) {
         UnkHearingStimulusNode** slot = nullptr;
         if (field_0x18) {
-            const char* raw = reinterpret_cast<const char*>(def.sId.data);
-            u32 h = *reinterpret_cast<const u32*>(raw + 0x30) ^ *reinterpret_cast<const u32*>(raw + 0x34);
+            u32 h = def.sId.data->Hash();
             slot = buckets + h % bucket_count;
         }
         UnkHearingStimulusNode* chain_head = *slot;

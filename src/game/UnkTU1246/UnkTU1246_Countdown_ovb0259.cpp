@@ -214,7 +214,7 @@ static inline f32 LerpClamped(f32 from, f32 to, f32 t) {
     return (1.0f - t) * from + t * to;
 }
 
-static inline void* Block() { return reinterpret_cast<u8*>(g_unk_7101d47310) + 0x1040; }
+static inline void* Block() { return g_unk_7101d47310->field_0x1040; }
 
 static inline void* Manager() {
     UnkManager* instance = g_unk_7101d47360;

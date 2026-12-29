@@ -6,19 +6,22 @@
 #include "game/CLifeComponent.h"
 #include "game/CNavMeshItemComponent.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkScenarioLinks_l1a3a5c.h"
 #include "game/UnkTU372.h"
 #include "game_s2/WeakHandle.h"
+#include "reflected/CDoorShieldLifeComponent.h"
 #include "types.h"
 
 void fn_71008de628(char* self);
 
 void fn_71008de5a8(char* self) {
     fn_710115fe1c(self);
-    void* blackboard = reinterpret_cast<char*>(g_unk_7101d47310) + 0x968;
+    void* blackboard = &g_unk_7101d47310->field_0x968;
     using Fn = void (*)(char*, void*);
     (*reinterpret_cast<Fn**>(self))[0x140 / 8](self, blackboard);
-    char* actor = *reinterpret_cast<char**>(self + 0x30);
-    if (!*reinterpret_cast<bool*>(actor + 0x1b5)) {
+    auto* actor =
+        reinterpret_cast<UnkScenarioActor_l1a3574*>(reinterpret_cast<CDoorShieldLifeComponent*>(self)->entity);
+    if (!actor->field_0x1b5) {
         fn_71008de628(self);
         return;
     }

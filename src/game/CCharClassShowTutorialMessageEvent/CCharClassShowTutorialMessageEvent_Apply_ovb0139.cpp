@@ -44,6 +44,6 @@ void CCharClassShowTutorialMessageEvent_ShowTextAndLogMissionTuto(UnkShowTutoria
     if (self->message.data == &g_string_pool->empty)
         return;
     UnkMlogMessage_ovb0139 message(2, CStrId(self->message));
-    fn_7100456b7c(reinterpret_cast<u8*>(g_unk_7101d47310) + 0x2128,
+    fn_7100456b7c(g_unk_7101d47310->field_0x2128,
                   reinterpret_cast<const UnkMlogMessage_b42a1*>(&message));
 }

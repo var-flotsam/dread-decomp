@@ -3,6 +3,7 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkPooledStrId.h"
 #include "base/global/CStrId.h"
+#include "base/reflection/UnkReflTypedPtr.h"
 #include "base/reflection/UnkReflValue.h"
 #include "types.h"
 
@@ -23,7 +24,7 @@ void* fn_7100758b14(void* self, u32 a, u32 b, const UnkIntPair_l75d5cc* __attrib
 
 UnkReflValue fn_710075d5cc(char* obj, UnkReflValue* const* args) {
     UnkReflValue* a = args[0];
-    void* self = *reinterpret_cast<void**>(obj + 8);
+    void* self = reinterpret_cast<base::reflection::UnkReflTypedPtr*>(obj)->ptr;
     u32 first = *base::reflection::refl_ArgValue<u32>(&a[0]);
     u32 second = *base::reflection::refl_ArgValue<u32>(&a[1]);
     const UnkIntPair_l75d5cc* src = base::reflection::refl_ArgValue<UnkIntPair_l75d5cc>(&a[2]);

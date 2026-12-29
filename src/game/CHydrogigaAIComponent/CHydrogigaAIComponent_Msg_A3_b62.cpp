@@ -2,6 +2,7 @@
 // flag of the lazily created manager g_unk_7101d47360 and reports the message handled.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
+#include "game/UnkSubAreaMgr_b190.h"
 #include "game/UnkTU0.h"
 #include "game/UnkTU2577.h"
 #include "game/UnkTU881.h"
@@ -22,7 +23,7 @@ bool fn_71005c3d38(void* self, UnkHydrogigaMsg_b62a3* msg) {
         fn_7100ee1f34(manager);
         g_unk_7101d47360 = static_cast<UnkManager*>(manager);
     }
-    static_cast<u8*>(manager)[0xae0] = 0;
+    static_cast<UnkSubAreaMgr_b190*>(manager)->field_0xae0 = false;
     return true;
     }
     return false;

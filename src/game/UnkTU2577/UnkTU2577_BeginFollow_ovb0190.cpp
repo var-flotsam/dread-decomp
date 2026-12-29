@@ -111,12 +111,12 @@ void fn_7100ee6ae4(UnkSubAreaMgr_b190_ovb0190* self) {
             ox = *(a_u32*)&player->xform.m[0][3];
             oy = *(a_u32*)&player->xform.m[1][3];
             oz = *(a_u32*)&player->xform.m[2][3];
-            ((a_u32*)&self->field_0x134)[0] = ox;
-            ((a_u32*)&self->field_0x134)[1] = oy;
-            ((a_u32*)&self->field_0x134)[2] = oz;
+            *(a_u32*)&self->field_0x134.x = ox;
+            *(a_u32*)&self->field_0x134.y = oy;
+            *(a_u32*)&self->field_0x134.z = oz;
         }
     }
-    ((a_u32*)&self->field_0x11c)[0] = ox;
-    ((a_u32*)&self->field_0x11c)[1] = oy;
-    ((a_u32*)&self->field_0x11c)[2] = oz;
+    *(a_u32*)&self->field_0x11c.x = ox;
+    *(a_u32*)&self->field_0x11c.y = oy;
+    *(a_u32*)&self->field_0x11c.z = oz;
 }

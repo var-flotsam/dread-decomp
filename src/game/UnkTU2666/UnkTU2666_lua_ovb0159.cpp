@@ -14,6 +14,7 @@
 #include "game/CBossAIComponent.h"
 #include "game/CDrop.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkModel.h"
 #include "game/UnkMusicMode.h"
 #include "game/UnkRenderManager.h"
 #include "game/UnkTU0.h"
@@ -259,7 +260,7 @@ s32 DisableMipmapTextures(lua_State*) {
 struct UnkStruct_7100233684;
 struct UnkSwitchFields_b0159 {
     u8 pad_0x0[0x50];
-    u8* field_0x50;
+    UnkModel* field_0x50;
 };
 struct UnkStruct_7100233684;
 void fn_710020deb0(void* self, bool flag);
@@ -271,8 +272,8 @@ s32 SetActorCulling(lua_State* L) {
     if (fn_71010c0270(L, "sb", &name, &flag)) {
         if (void* object = FindByName(g_unk_7101d47310, name)) {
             if (UnkSwitchFields_b0159* inner = reinterpret_cast<UnkSwitchFields_b0159*>(fn_7100233684(reinterpret_cast<UnkStruct_7100233684*>(object)))) {
-                if (u8* part = inner->field_0x50) {
-                    fn_710020deb0(part + 0x20, flag);
+                if (UnkModel* part = inner->field_0x50) {
+                    fn_710020deb0(part->field_0x20, flag);
                     return 0;
                 }
             }

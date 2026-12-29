@@ -2,6 +2,7 @@
 // first attack when it has none), checks it on a query built from the AI's attack parameters and resets
 // (slot 0x720) when there is none or it fails.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "base/UnkNodeOwner.h"
 #include "base/UnkVtableList.h"
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"
@@ -21,9 +22,9 @@ extern CStrId g_unk_7172a06360 __attribute__((visibility("hidden")));
 struct UnkQueryNodeList_l109b84 : base::UnkVtableList<void> {
     ~UnkQueryNodeList_l109b84() {
         vtable = g_unk_7101a21540 + 0x10;
-        void* n = head;
+        auto* n = static_cast<UnkListNode<8>*>(head);
         while (n) {
-            void* next = *reinterpret_cast<void**>(static_cast<char*>(n) + 8);
+            UnkListNode<8>* next = n->next;
             allocator->Free(n);
             n = next;
         }

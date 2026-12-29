@@ -8,6 +8,7 @@
 #include "game/CMovementComponent.h"
 #include "game/UnkActor.h"
 #include "game/UnkProbeResult.h"
+#include "reflected/CMorphBallMovement.h"
 #include "types.h"
 
 using base::math::CVector3D;
@@ -18,13 +19,14 @@ void fn_710094014c(char* self, const void* arg) {
     UnkProbeResult result;
     result.field_0x0 = 0;
     result.field_0x8 = 0;
-    UnkActor* actor = *reinterpret_cast<UnkActor**>(self + 0x30);
+    CMorphBallMovement* movement = reinterpret_cast<CMorphBallMovement*>(self);
+    UnkActor* actor = reinterpret_cast<UnkActor*>(movement->entity);
     f32 x = actor->field_0x44, y = actor->field_0x54, z = actor->field_0x64;
     CVector3D pos = {x, y, z};
     f32 radius = *reinterpret_cast<f32*>(static_cast<char*>(actor->field_0x228) + 0x60);
     if (fn_71010d15d0(self, &pos, &result, radius)) {
         using Fn = void (*)(char*);
-        if (*reinterpret_cast<bool*>(self + 0xf9))
+        if (movement->in_air)
             (*reinterpret_cast<Fn**>(self))[0x318 / 8](self);
         (*reinterpret_cast<Fn**>(self))[0x380 / 8](self);
     }

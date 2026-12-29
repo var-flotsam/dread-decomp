@@ -135,7 +135,7 @@ UnkGuiDisplayObject* fn_71011d99ac(UnkGuiDisplayObject* container, u64 id) {
     do {
         found = l->child;
         l = l->next;
-        if (*reinterpret_cast<const u64*>(reinterpret_cast<const char*>(found->name) + 0x30) != id)
+        if (found->name->Key() != id)
             found = nullptr;
     } while (!found && l);
     return reinterpret_cast<UnkGuiDisplayObject*>(found);
@@ -148,7 +148,7 @@ UnkGuiDisplayObject* fn_71011d98ec(UnkGuiDisplayObjectContainer* container, u64 
     UnkDisplayObject_71011d9508* self = AsContainer(container);
     for (UnkChildLink_71011d9508* l = self->children; l; l = l->next) {
         UnkDisplayObject_71011d9508* child = l->child;
-        if (child && *reinterpret_cast<const u64*>(reinterpret_cast<const char*>(child->name) + 0x30) == id)
+        if (child && child->name->Key() == id)
             return reinterpret_cast<UnkGuiDisplayObject*>(child);
     }
     for (UnkChildLink_71011d9508* l = self->children; l; l = l->next) {

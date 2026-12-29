@@ -11,6 +11,7 @@
 #include "game/CModelUpdaterComponent.h"
 #include "game/UnkBehaviorTree.h"
 #include "game/UnkTUProperty.h"
+#include "reflected/CCharClassGooplotAIComponent/CTunableCharClassGooplotAIComponent.h"
 #include "types.h"
 
 using base::math::CVector4D;
@@ -92,7 +93,9 @@ struct UnkGooplotAI_b49 {
 void fn_710059a0a8(UnkGooplotAI_b49* self) {
     UnkGooplotState_b49* state = &self->state;
     fn_71003695b8(reinterpret_cast<UnkBehaviorTreeAI*>(self));
-    state->field_0x130 = *reinterpret_cast<u32*>(reinterpret_cast<u8*>(&g_tunable_char_class_gooplot_ai_component) + 0x2c);
+    const auto& tunable = reinterpret_cast<const CCharClassGooplotAIComponent::CTunableCharClassGooplotAIComponent&>(
+        g_tunable_char_class_gooplot_ai_component);
+    state->field_0x130 = tunable.iMaxJumps;
     if (UnkGooplotComp_b49* comp = self->owner->comp) {
         fn_7101172780(reinterpret_cast<UnkFlagTarget*>(comp), g_unk_710164a040);
         fn_7101172764(reinterpret_cast<UnkFlagTarget*>(comp), g_unk_710164a048);

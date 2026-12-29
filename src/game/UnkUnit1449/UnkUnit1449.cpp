@@ -6,6 +6,7 @@
 #include "game/CAbilityGhostAura.h"
 #include "game/CGrappleBeamComponent.h"
 #include "game/CGunComponent.h"
+#include "game/UnkActor.h"
 #include "game/UnkGameManagerIdTable.h"
 #include "types.h"
 
@@ -36,7 +37,7 @@ static inline const CStrId& Name_1449() {
 void fn_710097d71c(char* self) {
     UnkActor1449* actor = *reinterpret_cast<UnkActor1449**>(*reinterpret_cast<char**>(self + 8) + 8);
     char* a = *reinterpret_cast<char**>(reinterpret_cast<char*>(actor) + 0x38);
-    UnkAuraGunOwner* owner = *reinterpret_cast<UnkAuraGunOwner**>(*reinterpret_cast<char**>(a + 0x30) + 0x2a8);
+    UnkAuraGunOwner* owner = static_cast<UnkAuraGunOwner*>((*reinterpret_cast<UnkActor**>(a + 0x30))->field_0x2a8);
     fn_7100839ae8(owner, true);
     if (UnkGun1449* gun = reinterpret_cast<UnkGun1449*>(fn_710030c5fc(owner, Name_1449()))) {
         UnkTarget1449* t = gun->slot ? gun->slot->target : nullptr;

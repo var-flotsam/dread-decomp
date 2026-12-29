@@ -66,7 +66,7 @@ static inline UnkMlogMessage_b42a1 MlogMessage(CStrId text) { return UnkMlogMess
 // CLEANUP(steering): always_inline: UnkMlogMessage_b42a1.h keeps the message constructor and destructor inline
 void fn_710063fbec(UnkQuetzoaXAI_l63fbec* self, void* arg) {
     UnkMlogMessage_b42a1 message = MlogMessage(CStrId("#MLOG_DEFEAT_BOSS_SUPER_QUETZOA", true));
-    fn_7100456b7c(reinterpret_cast<u8*>(g_unk_7101d47310) + 0x2128, &message);
+    fn_7100456b7c(g_unk_7101d47310->field_0x2128, &message);
     fn_71003aea40(reinterpret_cast<UnkBossAIComponent*>(self), arg);
 
     UnkQuetzoaXLinkTarget_l63fbec* target = self->spawn_link.Resolve();

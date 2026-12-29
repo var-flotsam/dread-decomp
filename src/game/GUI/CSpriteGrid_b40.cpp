@@ -5,12 +5,14 @@
 // passes it to fn_71001c39c8 on the model at +0x190. Both return the empty value.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CFilePathStrId.h"
+#include "base/reflection/UnkReflTypedPtr.h"
 #include "base/reflection/UnkReflValue.h"
 #include "types.h"
 
 using base::global::CFilePathStrId;
 using base::global::StringPoolEntry;
 using base::global::StringPool;
+using base::reflection::UnkReflTypedPtr;
 using base::reflection::UnkReflValue;
 
 struct UnkSpriteGrid_b40a3 {
@@ -25,7 +27,7 @@ struct UnkSpriteGrid_b40a3 {
 };
 
 UnkReflValue fn_71011fde48(void*, char* obj, UnkReflValue* const* args) {
-    auto* target = *reinterpret_cast<UnkSpriteGrid_b40a3**>(obj + 8);
+    auto* target = static_cast<UnkSpriteGrid_b40a3*>(reinterpret_cast<const UnkReflTypedPtr*>(obj)->ptr);
     const CFilePathStrId* value = base::reflection::refl_ArgValue<CFilePathStrId>(args[0]);
     CFilePathStrId* path = &target->path;
     if (value->data != path->data) {
@@ -60,7 +62,7 @@ static inline void* ArgPtr_b40a3(UnkReflValue* arg) {
 
 UnkReflValue fn_71011fe48c(void*, char* obj, UnkReflValue* const* args) {
     UnkReflValue* a = args[0];
-    auto* target = *reinterpret_cast<UnkSpriteGrid_b40a3**>(obj + 8);
+    auto* target = static_cast<UnkSpriteGrid_b40a3*>(reinterpret_cast<const UnkReflTypedPtr*>(obj)->ptr);
     s32 frame = fn_71011f8750(*static_cast<const base::global::CStrId*>(ArgPtr_b40a3(a)));
     if (frame != 0x7fffffff) {
         char* model = target->model;

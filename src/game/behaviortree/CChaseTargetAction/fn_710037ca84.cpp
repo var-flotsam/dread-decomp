@@ -4,12 +4,13 @@
 #include "base/core/CBaseObject.h"
 #include "game/UnkBehaviorTree.h"
 #include "game/behaviortree/CChaseTargetAction.h"
+#include "reflected/behaviortree/CChaseTargetAction.h"
 #include "types.h"
 
 typedef u64 u64_a4 __attribute__((aligned(4)));
 
-// Only the vtable is named; the rest is addressed by offset. It stays a separate view of the node
-// (deriving from UnkBehaviorTreeNodeBase reorders the zero stores), hence the cast at the call.
+// Only the vtable is named; the stores that span several members are addressed by offset. It stays a separate view
+// of the node (deriving from UnkBehaviorTreeNodeBase reorders the zero stores), hence the cast at the call.
 struct UnkNode {
     void** vtable;
 };
@@ -27,17 +28,18 @@ void fn_710037ca84(UnkNode* self) {
     St<u64_a4>(self, 0x34, 0);
     St<u64_a4>(self, 0x3c, 0);
     St<u64_a4>(self, 0x42, 0);
-    St<u8>(self, 0x4a, 1);
-    St<u32>(self, 0x4c, 0xbf800000u);
+    auto* action = reinterpret_cast<behaviortree::CChaseTargetAction*>(self);
+    action->bAccessibleIfReachable = true;
+    action->fTargetAccesibleMaxHeight = -1.0f;
     St<u16>(self, 0x50, 0);
-    St<u8>(self, 0x52, 1);
-    __builtin_memset(reinterpret_cast<char*>(self) + 0x5c, 0, 12);
-    __builtin_memset(reinterpret_cast<char*>(self) + 0x54, 0, 7);
+    action->bAllowTargetToJumpOver = true;
+    __builtin_memset(&action->state_time, 0, 12);
+    __builtin_memset(&action->fMovingToIdleLimitsOffset, 0, 7);
     St<u64>(self, 0x68, 0xbf800000bf800000ull);
-    St<u8>(self, 0x70, 0);
+    action->target_accessible = false;
     St<u64>(self, 0x78, 0);
     St<u64>(self, 0x80, 0);
-    St<u32>(self, 0x88, 0xffffffffu);
+    action->obstacle_hit.field_0x10 = -1;
     St<u64_a4>(self, 0x8c, 0);
     St<u64_a4>(self, 0x94, 0);
     St<u64_a4>(self, 0x9c, 0);
@@ -47,6 +49,6 @@ void fn_710037ca84(UnkNode* self) {
     St<u64>(self, 0xc0, 0);
     St<u64>(self, 0xc8, 0xbf80000000000000ull);
     St<u64>(self, 0xd0, 0);
-    St<u32>(self, 0xd8, 0);
+    action->chase_point.z = 0.0f;
     CBaseObject_ApplyDefaultValues(self);
 }

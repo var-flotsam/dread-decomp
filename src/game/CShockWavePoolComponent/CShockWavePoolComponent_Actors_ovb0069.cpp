@@ -86,7 +86,7 @@ struct UnkShockWavePoolAdd_ovb0069 {
 static_assert(__builtin_offsetof(UnkShockWavePoolAdd_ovb0069, timer) == 0x320, "layout");
 
 static inline UnkOwner* SecondPlayer(UnkGameManager* gm) {
-    auto* ref = *reinterpret_cast<UnkPoolPlayerRef_ovb0069**>(reinterpret_cast<char*>(gm) + 0x29a0);
+    auto* ref = reinterpret_cast<UnkPoolPlayerRef_ovb0069*>(gm->field_0x29a0);
     return ref ? ref->actor : nullptr;
 }
 

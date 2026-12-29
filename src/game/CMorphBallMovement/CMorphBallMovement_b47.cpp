@@ -2,6 +2,7 @@
 // float from its argument, keeps it within [0.1, 1] and stores it at +0x5c of the object at 8; it returns
 // an empty reflected value.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "base/reflection/UnkReflTypedPtr.h"
 #include "base/reflection/UnkReflValue.h"
 #include "types.h"
 
@@ -9,7 +10,7 @@ using base::reflection::UnkReflValue;
 
 UnkReflValue fn_710094ffe4(void*, char* obj, UnkReflValue* const* args) {
     UnkReflValue* arg = args[0];
-    char* target = *reinterpret_cast<char**>(obj + 8);
+    char* target = static_cast<char*>(reinterpret_cast<base::reflection::UnkReflTypedPtr*>(obj)->ptr);
     const f32* in;
     if (arg->by_reference == 1 || arg->type->m_size > 8)
         in = reinterpret_cast<const f32*>(arg->data);

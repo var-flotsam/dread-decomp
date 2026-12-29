@@ -3,6 +3,7 @@
 // (+0x18, fn_710007b430). Answers the empty status {0, 0, 2, 1} (CEmmyValveComponent_ReflInvoker_A5_b65.cpp).
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/CVector.h"
+#include "base/reflection/UnkReflTypedPtr.h"
 #include "base/reflection/UnkReflValue.h"
 #include "game/UnkActor.h"
 #include "game/UnkGameManager.h"
@@ -34,7 +35,8 @@ struct UnkLogicShapeComponent_A5_b66 {
 
 
 UnkReflValue CLogicShapeComponent_InvokeAfterShapeDeserialization(void*, char* obj, UnkReflValue* const*) {
-    UnkLogicShapeComponent_A5_b66* self = *reinterpret_cast<UnkLogicShapeComponent_A5_b66**>(obj + 8);
+    UnkLogicShapeComponent_A5_b66* self =
+        static_cast<UnkLogicShapeComponent_A5_b66*>(reinterpret_cast<base::reflection::UnkReflTypedPtr*>(obj)->ptr);
     if (!fn_7100deabe4(g_unk_7101d47310)) {
         if (UnkLogicShape_A5_b66* shape = self->shape) {
             UnkActor* actor = self->owner;

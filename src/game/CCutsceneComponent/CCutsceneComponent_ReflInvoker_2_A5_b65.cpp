@@ -3,10 +3,12 @@
 // (+8); answers the empty status {0, 0, 2, 1}.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/reflection/ReflectedAttributes.h"
+#include "base/reflection/UnkReflTypedPtr.h"
 #include "base/reflection/UnkReflValue.h"
 #include "game/UnkTU2661.h"
 #include "types.h"
 
+using base::reflection::UnkReflTypedPtr;
 using base::reflection::UnkReflValue;
 
 struct UnkCutsceneEntry_A5_b65 {
@@ -26,7 +28,8 @@ static inline void* ArgPtr2_A5_b65(UnkReflValue* arg) {
 }
 
 base::reflection::CTypedValue fn_71007ade14(void* data, void* object, base::reflection::FunctionArguments* args) {
-    UnkCutsceneTarget2_A5_b65* target = *reinterpret_cast<UnkCutsceneTarget2_A5_b65**>(static_cast<char*>(object) + 8);
+    UnkCutsceneTarget2_A5_b65* target =
+        static_cast<UnkCutsceneTarget2_A5_b65*>(static_cast<UnkReflTypedPtr*>(object)->ptr);
     UnkReflValue* values = args->values;
     u32 id = *static_cast<u32*>(ArgPtr2_A5_b65(&values[0]));
     u32 value = *static_cast<u32*>(ArgPtr2_A5_b65(&values[1]));

@@ -5,6 +5,7 @@
 #include "base/UnkCloneHelpers.h"
 #include "base/UnkDestructors.h"
 #include "game/UnkTU341.h"
+#include "reflected/CGoliathXAIComponent.h"
 #include "types.h"
 
 extern void* g_unk_7101a4b428[];
@@ -31,7 +32,8 @@ struct base::UnkCallbackTraits<UnkGoliathXDtor_A3_b69> {
 
 struct UnkGoliathXList_A3_b69 {
     static void Release(char* self) {
-        reinterpret_cast<base::UnkCallbackListShort<UnkGoliathXDtor_A3_b69>*>(self + 0x14c80)
+        reinterpret_cast<base::UnkCallbackListShort<UnkGoliathXDtor_A3_b69>*>(
+            &reinterpret_cast<CGoliathXAIComponent*>(self)->wpCoreXSpawnPoint)
             ->~UnkCallbackListShort();
     }
 };

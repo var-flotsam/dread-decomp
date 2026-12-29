@@ -8,6 +8,7 @@
 #include "game/CCharClassChozoRobotSoldierDisruptionFieldAttack.h"
 #include "game/UnkActor.h"
 #include "game/UnkGameManager.h"
+#include "reflected/CCharClassChozoRobotSoldierDisruptionFieldAttack/CTunableCharClassChozoRobotSoldierDisruptionFieldAttack.h"
 #include "types.h"
 #include "game/UnkTU2553.h"
 
@@ -29,7 +30,10 @@ bool fn_710046971c(CAttack* self, void* arg, u32 mode) {
         f32 dy = t.y - p.y;
         f32 dz = t.z - p.z;
         f32 dist2 = dx * dx + dy * dy + dz * dz;
-        f32 radius = *reinterpret_cast<f32*>(reinterpret_cast<char*>(&g_tunable_char_class_chozo_robot_soldier_disruption_field_attack) + 0x2c);
+        const auto& tunable = reinterpret_cast<const CCharClassChozoRobotSoldierDisruptionFieldAttack::
+                                                   CTunableCharClassChozoRobotSoldierDisruptionFieldAttack&>(
+            g_tunable_char_class_chozo_robot_soldier_disruption_field_attack);
+        f32 radius = tunable.fExplosionRadius;
         radius *= radius;
         if (dist2 > radius)
             return false;

@@ -13,6 +13,7 @@
 #include "game/UnkTU2523.h"
 #include "game/UnkTimelineComponent.h"
 #include "game_s2/WeakHandle.h"
+#include "reflected/CMovementComponent.h"
 #include "types.h"
 
 struct UnkSmState_A5m_b64 {
@@ -174,8 +175,8 @@ void fn_7100888524(UnkLauncher_A5_b64* self) {
         ApplyPending_A5m_b64<4, 5>(&self->machine);
     }
     if (self->target && self->target->target) {
-        char* actor = reinterpret_cast<char*>(self->target->target);
-        (*reinterpret_cast<u8**>(actor + 0x210))[0x104] = 0;
+        auto* actor = reinterpret_cast<UnkActor*>(self->target->target);
+        static_cast<CMovementComponent*>(actor->field_0x210)->gravity_enabled = false;
         UnkWeakTarget* t = self->target ? self->target->target : nullptr;
         fn_7100d7c828(reinterpret_cast<UnkActor*>(t), &g_unk_710164aec0, false);
     }

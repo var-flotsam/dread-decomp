@@ -6,6 +6,7 @@
 #include "base/CountedRef.h"
 #include "game/UnkTU437.h"
 #include "game/UnkTU883.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 struct UnkHidrogigaShootActivator {
@@ -34,11 +35,11 @@ void fn_7100897298(UnkHidrogigaShootActivator* self) {
             }
             self->field_0x5b0 = 2;
         }
-        if (base::RefCounted* target = self->field_0x5b8.ptr) {
-            if (*reinterpret_cast<void**>(reinterpret_cast<char*>(target) + 0x10)) {
+        if (WeakHandle* target = reinterpret_cast<WeakHandle*>(self->field_0x5b8.ptr)) {
+            if (target->target) {
                 // the pointer is loaded again after its null test, not reused from it
                 asm("" : "+r"(target));
-                if (char* other = fn_71005c1008(*reinterpret_cast<u64*>(reinterpret_cast<char*>(target) + 0x10)))
+                if (char* other = fn_71005c1008(reinterpret_cast<u64>(target->target)))
                     *reinterpret_cast<char**>(other + 0xa0) = found;
             }
         }

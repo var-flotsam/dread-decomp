@@ -707,7 +707,7 @@ static inline void UpdateTargetInRange(UnkEmmyAI_l54d16c* self) {
 }
 
 inline PropertyBag* ParametersOf(UnkAnimationComponent* animation) {
-    return reinterpret_cast<PropertyBag*>(reinterpret_cast<char*>(animation) + 0x80);
+    return reinterpret_cast<PropertyBag*>(animation->field_0x80);
 }
 
 // Moves the look distance towards the target's and sets the play rate that goes with it.

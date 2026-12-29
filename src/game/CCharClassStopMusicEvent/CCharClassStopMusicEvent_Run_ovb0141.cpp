@@ -45,11 +45,7 @@ void CCharClassStopMusicEvent_StopMusicWithFadeOut(UnkStopMusicEvent_b0141* self
         fn_7100fd7b44(static_cast<UnkMusicMgr_b0019*>(manager), kind, UnkMaskOf<UnkMusicMaskTag>::All(), time);
         return;
     }
-    char* data = reinterpret_cast<char*>(self->path.data);
-    u32 uses;
-    __builtin_memcpy(&uses, data + 0x44, 4);
-    ++uses;
-    __builtin_memcpy(data + 0x44, &uses, 4);
+    ++self->path.data->reads;
     const base::global::CRntString* name = &reinterpret_cast<UnkPathString_b0141*>(self->path.data)->name;
     UnkMask kind(self->bClearStack ? 4 : 2);
     f32 time = self->time;

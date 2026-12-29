@@ -5,6 +5,7 @@
 #include "base/math/CVector.h"
 #include "game/UnkActor.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkSceneObject.h"
 #include "game/UnkTU2553.h"
 #include "game/UnkXformNode.h"
 #include "types.h"
@@ -25,7 +26,7 @@ struct UnkChasedLink_A5_b70 {
 
 struct UnkChasingCameraCtrl_A5_b70 {
     u8 pad_0x0[0x18];
-    char* node_owner;  // 0x18
+    UnkSceneObject* node_owner;  // 0x18
     u8 pad_0x20[0x18];
     CVector3D target;  // 0x38
     f32 dir_x, dir_y, dir_z;     // 0x44
@@ -44,7 +45,7 @@ void fn_7100797860(UnkChasingCameraCtrl_A5_b70* self) {
         self->chased.y = object->pos.y;
         self->chased.z = object->pos.z;
     } else if (self->node_owner) {
-        base::math::Vector3 v = fn_7100206154(reinterpret_cast<UnkXformNode*>(self->node_owner + 0x20));
+        base::math::Vector3 v = fn_7100206154(reinterpret_cast<UnkXformNode*>(self->node_owner->field_0x20));
         self->chased.x = v.x;
         self->chased.y = v.y;
         self->chased.z = v.z;

@@ -4,6 +4,7 @@
 // +4) decides whether they are reversed first (fn_7100118c78). Answers the empty status {0, 0, 2, 1}.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/reflection/ReflectedAttributes.h"
+#include "base/reflection/UnkReflTypedPtr.h"
 #include "base/reflection/UnkReflValue.h"
 #include "game/UnkTU108.h"
 #include "types.h"
@@ -44,7 +45,7 @@ static inline void* ArgPtr_b61(UnkReflValue* arg) {
 
 UnkReflValue fn_710011e40c(void* data, void* object, base::reflection::FunctionArguments* args) {
     UnkReflValue* a = args->values;
-    auto* self = *reinterpret_cast<UnkPolygon_b61**>(static_cast<char*>(object) + 8);
+    auto* self = static_cast<UnkPolygon_b61*>(static_cast<base::reflection::UnkReflTypedPtr*>(object)->ptr);
     u8 ccw = *static_cast<const u8*>(ArgPtr_b61(&a[0]));
     if (ccw ? self->winding != 2 : self->winding != 1) {
         if (self->field_0x2c) {

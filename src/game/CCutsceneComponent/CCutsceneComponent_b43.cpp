@@ -14,7 +14,7 @@ void fn_71007a93cc(UnkCutsceneComponent_b43a2* self, bool reset) {
     if (UnkCutscenePlayer_b43a2* player = self->player) {
         if (reset) {
             // A plain byte store (may alias anything): the original reads the player again after it.
-            reinterpret_cast<u8*>(player)[0x504] = 0;
+            player->field_0x504 = 0;
             fn_7101069138(self->player, false);
             self->player->timer = 0.0f;
         } else {

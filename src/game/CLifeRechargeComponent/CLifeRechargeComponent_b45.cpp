@@ -5,6 +5,7 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CUsableComponent.h"
 #include "game/UnkGameManager.h"
+#include "reflected/GUI/CHUD.h"
 #include "types.h"
 
 struct UnkLifeRechargeLink_b45a2 {
@@ -33,7 +34,7 @@ bool UnkCanRecharge_b45a2(UnkLifeRecharge_b45a2* self) {
         can = false;
         flag = false;
     }
-    reinterpret_cast<bool*>(menu->field_0x2d0)[0x235] = flag;
+    reinterpret_cast<GUI::CHUD*>(menu->field_0x2d0)->ship_recharge_in_use = flag;
     return can;
 }
 

@@ -108,7 +108,7 @@ void fn_71006392cc(UnkPoisonFlyAI1_ovb0001* self, f32 dt) {
         g_unk_71726af468 = m;
     }
     UnkPoisonFlyOffsetEntry_ovb0001* entry = reinterpret_cast<UnkPoisonFlyOffsetEntry_ovb0001*>(fn_710063b770(
-        reinterpret_cast<UnkUnit958List*>(g_unk_71726af468->pad_0x0 + 0x80), self->owner));
+        reinterpret_cast<UnkUnit958List*>(g_unk_71726af468->field_0x80), self->owner));
     if (entry) {
         UnkActor* actor = fn_7100d7c990(reinterpret_cast<UnkActor*>(self->owner));
         f32 x = actor->field_0x44 + entry->x;

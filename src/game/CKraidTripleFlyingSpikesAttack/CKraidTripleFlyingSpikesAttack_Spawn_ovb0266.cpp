@@ -12,6 +12,7 @@
 #include "game/UnkTU2729.h"
 #include "game/UnkTU344.h"
 #include "game/UnkXformNode.h"
+#include "reflected/CCharClassKraidSpikeMovablePlatformComponent.h"
 #include "types.h"
 
 using base::global::CStrId;
@@ -93,7 +94,7 @@ UnkSpikeActor_b0266* fn_71005f8148(UnkKraidTripleAttack_b0266* self, const base:
     ReflectedObject* platform_object = component->platform;
     ReflectedObject* platform =
         fn_710009d50c(platform_object->refl_GetDynamicClass(), fn_71006039e4()) ? platform_object : nullptr;
-    f32 offset = *reinterpret_cast<f32*>(reinterpret_cast<char*>(platform) + 0x7c);
+    f32 offset = reinterpret_cast<CCharClassKraidSpikeMovablePlatformComponent*>(platform)->fInitialDisplacement;
     f32 x = offset + position->x;
     f32 y = position->y + 0.0f;
     f32 z = position->z + 0.0f;

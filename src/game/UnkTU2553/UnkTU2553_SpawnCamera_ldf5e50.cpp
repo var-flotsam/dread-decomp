@@ -54,14 +54,14 @@ struct UnkPlayerHandle_df5e50 {
 };
 struct UnkManager_df5e50 {
     u8 pad_0x0[0x498];
-    char* mode;  // 0x498: a pointer-sized field, then the mode's name
+    UnkNamedMode* mode;  // 0x498
     u8 pad_0x4a0[0x29b8 - 0x4a0];
     UnkPlayerHandle_df5e50* field_0x29b8;
 };
 
 static inline bool IsEditor(UnkManager_df5e50* self) {
     if (self->mode)
-        return CRntString_EqualsCString(reinterpret_cast<const CRntString*>(self->mode + 8), "EDITOR");
+        return CRntString_EqualsCString(&self->mode->name, "EDITOR");
     return false;
 }
 
@@ -82,7 +82,6 @@ static inline void* FindByName(UnkGameManager* manager, const CStrId& name, u32 
     return fn_7100deba8c(manager, &id, &flags);
 }
 
-// CLEANUP(steering): offset-form: the mode string read at +8 of the mode object (IsEditor)
 void fn_7100df5e50(UnkGameManager* manager, const char* name) {
     UnkManager_df5e50* self = reinterpret_cast<UnkManager_df5e50*>(manager);
     void* existing;

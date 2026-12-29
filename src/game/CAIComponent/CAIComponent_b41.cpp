@@ -9,6 +9,7 @@
 
 #include "base/global/CStrId.h"
 #include "base/reflection/ReflectedAttributes.h"
+#include "base/reflection/UnkReflTypedPtr.h"
 #include "base/reflection/UnkReflValue.h"
 #include "game/CCharClassAIComponent.h"
 #include "types.h"
@@ -41,7 +42,7 @@ static inline void Append_b41a3(UnkIdList_b41a3* list, const CStrId* id) {
 
 UnkReflValue CAIComponent_InvokeAddPresetLogicPath(void* data, void* object, base::reflection::FunctionArguments* args) {
     UnkReflValue* a = args->values;
-    auto* target = *reinterpret_cast<UnkAIIdLists_b41a3**>(static_cast<char*>(object) + 8);
+    auto* target = static_cast<UnkAIIdLists_b41a3*>(static_cast<base::reflection::UnkReflTypedPtr*>(object)->ptr);
     u32 index = *base::reflection::refl_ArgValue<u32>(&a[0]);
     const CStrId* id;
     if (!a[1].type)
@@ -65,7 +66,7 @@ UnkReflValue CAIComponent_InvokeAddPresetLogicPath(void* data, void* object, bas
 
 UnkReflValue fn_71011158f8(void* data, void* object, base::reflection::FunctionArguments* args) {
     UnkReflValue* a = args->values;
-    auto* target = *reinterpret_cast<UnkAIIdLists_b41a3**>(static_cast<char*>(object) + 8);
+    auto* target = static_cast<UnkAIIdLists_b41a3*>(static_cast<base::reflection::UnkReflTypedPtr*>(object)->ptr);
     const CStrId* id;
     if (!a->type)
         id = nullptr;

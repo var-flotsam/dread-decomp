@@ -3,6 +3,7 @@
 // bool.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/reflection/ReflectedAttributes.h"
+#include "base/reflection/UnkReflTypedPtr.h"
 #include "base/reflection/UnkReflValue.h"
 #include "types.h"
 
@@ -14,7 +15,7 @@ struct UnkGrabLink_b41a3 {
 };
 
 UnkReflValue CGrabComponent_InvokeGetter_bIsInGrab(void*, char* obj) {
-    char* self = *reinterpret_cast<char**>(obj + 8);
+    char* self = static_cast<char*>(reinterpret_cast<base::reflection::UnkReflTypedPtr*>(obj)->ptr);
     UnkGrabLink_b41a3* a = *reinterpret_cast<UnkGrabLink_b41a3**>(self + 0xc8);
     bool held;
     if (a && a->target) {

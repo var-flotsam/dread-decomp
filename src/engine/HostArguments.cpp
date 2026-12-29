@@ -443,7 +443,7 @@ void fn_7100000d40() {
         bool morph_ball = false;
         if (UnkInventory* inventory = player->inventory) {
             CGameBBPropID& qid = ItemQualifiedId(g_unk_717275a8d8);
-            if ((u64)qid.id.data == (u64)g_string_pool + 0x10)
+            if (qid.id.data == &g_string_pool->empty)
                 fn_7100ae9a10(&qid, ItemSource(g_unk_717275a8d8), base::global::CStrId::Empty());
             morph_ball = fn_71011428bc(inventory, qid);
         }

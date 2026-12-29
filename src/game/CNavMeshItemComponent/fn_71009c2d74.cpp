@@ -1,6 +1,7 @@
 // Reflected setters that select an object's source by id: the current one if it already has the
 // id, else the first listed source with it (none for id -1 or when no source has it).
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "base/reflection/UnkReflTypedPtr.h"
 #include "base/reflection/UnkReflValue.h"
 #include "game/CNavMeshItemComponent.h"
 #include "game/CNavMeshItemStage.h"
@@ -26,7 +27,7 @@ struct UnkOwner {
 };
 
 UnkReflValue fn_71009c2d74(void*, char* obj, UnkReflValue* const* args) {
-    UnkOwner* self = *reinterpret_cast<UnkOwner**>(obj + 8);
+    UnkOwner* self = static_cast<UnkOwner*>(reinterpret_cast<base::reflection::UnkReflTypedPtr*>(obj)->ptr);
     u64 id = *refl_ArgValue<u64>(args[0]);
     if (!self->current || self->current->desc->id != id) {
         UnkSource* found = nullptr;
@@ -49,7 +50,7 @@ struct UnkSourceArg;
 // Passes the argument (null when it has no type) to the first listed source with that id.
 UnkReflValue fn_71009c28b8(void*, char* obj, UnkReflValue* const* args) {
     UnkReflValue* arg = args[0];
-    UnkOwner* self = *reinterpret_cast<UnkOwner**>(obj + 8);
+    UnkOwner* self = static_cast<UnkOwner*>(reinterpret_cast<base::reflection::UnkReflTypedPtr*>(obj)->ptr);
     UnkSourceArg* value = arg->type ? const_cast<UnkSourceArg*>(refl_ArgValue<UnkSourceArg>(arg)) : nullptr;
     u64 id = g_unk_717273ee10->id;
     if (id != u64(-1)) {

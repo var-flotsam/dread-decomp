@@ -3,10 +3,12 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "base/reflection/ReflectedAttributes.h"
+#include "base/reflection/UnkReflTypedPtr.h"
 #include "base/reflection/UnkReflValue.h"
 #include "game/CCutsceneComponent.h"
 #include "types.h"
 
+using base::reflection::UnkReflTypedPtr;
 using base::reflection::UnkReflValue;
 
 void CCutsceneComponent_SetEntryFlagAtCurrentListIndex(void* self, u32 a, u32 b, bool flag);
@@ -20,7 +22,7 @@ static inline void* ArgPtr_A5_b69(UnkReflValue* arg) {
 UnkReflValue CCutsceneComponent_InvokeOnExtraActorVisibilityPerTakeChanged(void* data, void* object,
                                                                            base::reflection::FunctionArguments* args) {
     UnkReflValue* a = args->values;
-    void* self = *reinterpret_cast<void**>(static_cast<char*>(object) + 8);
+    void* self = static_cast<UnkReflTypedPtr*>(object)->ptr;
     u32 x = *static_cast<const u32*>(ArgPtr_A5_b69(&a[0]));
     u32 y = *static_cast<const u32*>(ArgPtr_A5_b69(&a[1]));
     bool flag = *static_cast<const bool*>(ArgPtr_A5_b69(&a[2]));
@@ -58,7 +60,7 @@ struct UnkElemView_A5_b69 {
 UnkReflValue CCutsceneComponent_InvokeSetExtraActorStatus(void* data, void* object,
                                                          base::reflection::FunctionArguments* args) {
     UnkReflValue* a = args->values;
-    UnkCutsceneOwner_A5_b69* self = *reinterpret_cast<UnkCutsceneOwner_A5_b69**>(static_cast<char*>(object) + 8);
+    UnkCutsceneOwner_A5_b69* self = static_cast<UnkCutsceneOwner_A5_b69*>(static_cast<UnkReflTypedPtr*>(object)->ptr);
     const u64* id = static_cast<const u64*>(ArgPtrOrNull_A5_b69(&a[0]));
     u8 first = *static_cast<const u8*>(ArgPtr_A5_b69(&a[1]));
     u8 second = *static_cast<const u8*>(ArgPtr_A5_b69(&a[2]));

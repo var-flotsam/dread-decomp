@@ -3,6 +3,7 @@
 // without one, the non-null items of a pointer list, first to last, with the last argument set.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/Matrix44.h"
+#include "game/UnkGfx258_b0247.h"
 #include "game/UnkGlobal_710b372a98.h"
 #include "game/UnkTU259.h"
 #include "types.h"
@@ -25,7 +26,7 @@ void fn_71001c47c0(UnkGfxSubmitIdentity* self) {
     UnkGlobal_710b372a98* gfx = g_unk_710b372a98;
     UnkGfxItemPtrList* list = self->list;
     void* single = self->single;
-    *reinterpret_cast<const base::math::Matrix44**>(gfx->pad_0x0 + 0x317ab28) = &g_unk_7101a1a680;
+    reinterpret_cast<UnkGfx258_b0247*>(gfx)->field_0x317ab28 = &g_unk_7101a1a680;
     if (single) {
         fn_71001d0638(gfx, single, nullptr, 1);
         return;

@@ -4,9 +4,12 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 
+#include "base/reflection/UnkReflTypedPtr.h"
 #include "base/reflection/UnkReflValue.h"
+#include "reflected/CSpotLightComponent.h"
 #include "types.h"
 
+using base::reflection::UnkReflTypedPtr;
 using base::reflection::UnkReflValue;
 
 static inline void* ArgPtr_A5_b66(UnkReflValue* arg) {
@@ -16,9 +19,9 @@ static inline void* ArgPtr_A5_b66(UnkReflValue* arg) {
 }
 
 UnkReflValue fn_71008f9e20(void*, char* obj, UnkReflValue* const* args) {
-    char* target = *reinterpret_cast<char**>(obj + 8);
+    auto* target = static_cast<CSpotLightComponent*>(reinterpret_cast<const UnkReflTypedPtr*>(obj)->ptr);
     f32 value = *static_cast<const f32*>(ArgPtr_A5_b66(&args[0][0]));
-    char* a = *reinterpret_cast<char**>(target + 0x58);
+    char* a = reinterpret_cast<char*>(target->light);
     char* b = *reinterpret_cast<char**>(a + 0x138);
     char* light = *reinterpret_cast<char**>(b + 0x78);
     f32 angle = value <= 0.0f ? 0.0f : (value > 180.0f ? 180.0f : value);
@@ -34,9 +37,9 @@ UnkReflValue fn_71008f9e20(void*, char* obj, UnkReflValue* const* args) {
 
 // The same for the second cone (+0x88, cosine at +0x90), which also flags the light dirty (+0x1b8).
 UnkReflValue fn_71008f9f50(void*, char* obj, UnkReflValue* const* args) {
-    char* target = *reinterpret_cast<char**>(obj + 8);
+    auto* target = static_cast<CSpotLightComponent*>(reinterpret_cast<const UnkReflTypedPtr*>(obj)->ptr);
     f32 value = *static_cast<const f32*>(ArgPtr_A5_b66(&args[0][0]));
-    char* a = *reinterpret_cast<char**>(target + 0x58);
+    char* a = reinterpret_cast<char*>(target->light);
     char* b = *reinterpret_cast<char**>(a + 0x138);
     char* light = *reinterpret_cast<char**>(b + 0x78);
     f32 angle = value <= 0.0f ? 0.0f : (value > 180.0f ? 180.0f : value);

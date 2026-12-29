@@ -6,6 +6,7 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CAbilityGhostAura.h"
 #include "game/CAnimationComponent.h"
+#include "game/UnkActor.h"
 #include "game/UnkAttack.h"
 #include "game_s2/UnkParams.h"
 #include "game_s2/WeakHandle.h"
@@ -20,13 +21,13 @@ struct UnkReloadTrackLink_A3_b73 {
     void (*callback)();
 };
 
-static inline UnkWeakTarget*& Track_A3_b73(char* owner) {
-    return *reinterpret_cast<UnkWeakTarget**>(owner + 0x220);
+static inline UnkWeakTarget* Track_A3_b73(UnkActor* owner) {
+    return static_cast<UnkWeakTarget*>(owner->field_0x220);
 }
 
 struct UnkReloadAttack_A3_b73 {
     u8 pad_0x0[0x8];
-    char* owner;
+    UnkActor* owner;
     u8 pad_0x10[0x20];
     UnkReloadTrackLink_A3_b73 link;  // 0x30
     UnkWeakRef handle;           // 0x48
@@ -59,7 +60,7 @@ void fn_71005c54e4(UnkReloadAttack_A3_b73* self) {
             fn_710117b3e8(self->handle.handle ? self->handle.handle->target : nullptr, link);
         }
     }
-    void* nav = *reinterpret_cast<void**>(self->owner + 0x298);
+    void* nav = self->owner->field_0x298;
     UnkParams params;
     params.field_0x30 = 0;
     params.field_0x1c = 0;

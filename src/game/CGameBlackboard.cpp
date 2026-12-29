@@ -10,11 +10,11 @@ using base::global::CStrId;
 // The id's string (a CRntString at +0x10 of the string data), with its use count raised.
 static inline const base::global::CRntString* UseStr(const CStrId& id) {
     ++reinterpret_cast<UnkStringUse*>(id.data)->use_count;
-    return reinterpret_cast<const base::global::CRntString*>(reinterpret_cast<char*>(id.data) + 0x10);
+    return &id.data->string;
 }
 
 static inline bool HasValue(const CStrId& id) {
-    return (u64)id.data != (u64)g_string_pool + 0x10;
+    return (u64)id.data != (u64)&g_string_pool->empty;
 }
 
 void fn_7100ae9d7c(UnkQualifiedName* self, GameBBPropDef* source, const CStrId& prefix) {

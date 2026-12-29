@@ -52,7 +52,7 @@ void fn_71002fdfac(CAbilityComponent* self) {
         (*it)->Virtual(0x78);
     self->field_0xcc = 0.0f;
     self->blocked_time = -1.0f;
-    if (UnkWorldLink_b49* link = *reinterpret_cast<UnkWorldLink_b49**>(reinterpret_cast<u8*>(g_unk_7101d47310) + 0x29a0)) {
+    if (UnkWorldLink_b49* link = reinterpret_cast<UnkWorldLink_b49*>(g_unk_7101d47310->field_0x29a0)) {
         if (UnkWorldHolder_b49* holder = link->holder) {
             if (UnkWorld* world = holder->world) {
                 if (fn_7101152b90(world, 0xb1489dc93c1d38ddull))

@@ -43,7 +43,7 @@ struct UnkWindTunnelEnd_ovb0265 {
 
 void fn_71004cc42c(UnkWindTunnelEnd_ovb0265* self) {
     fn_71004c196c(reinterpret_cast<UnkCooldownXBossAttack_b62a2*>(self));
-    fn_7100f0e238(reinterpret_cast<char*>(g_unk_7101d47310) + 0x38, false);
+    fn_7100f0e238(reinterpret_cast<char*>(g_unk_7101d47310->field_0x38), false);
     fn_71004cbaa8(self);
     ReflectedObject* ai = static_cast<ReflectedObject*>(self->owner->field_0x240);
     if (ai && fn_710009d50c(ai->refl_GetDynamicClass(), fn_71004cf318()))
@@ -62,12 +62,12 @@ void fn_71004cc42c(UnkWindTunnelEnd_ovb0265* self) {
     u64 key;
     alignas(8) u32 flags;
     u32 flags_value = g_unk_71727bebb8;
-    key = *reinterpret_cast<u64*>(reinterpret_cast<char*>(g_unk_71726d8110.data) + 0x30);
+    key = g_unk_71726d8110.data->Key();
     flags = flags_value;
     UnkWeakTarget* entity = fn_7100debbc8(manager, &key, &flags);
     if (!entity)
         return;
-    void* anim = *reinterpret_cast<void**>(reinterpret_cast<char*>(entity) + 0x220);
+    void* anim = reinterpret_cast<UnkActor*>(entity)->field_0x220;
     if (!anim)
         return;
     base::reflection::UnkReflTypeIdArg mode;

@@ -3,6 +3,7 @@
 // 0x80 bytes of inline storage returned in memory) and returns it as a reflected value of fn_710009fb38's type.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntString.h"
+#include "base/reflection/UnkReflTypedPtr.h"
 #include "base/reflection/UnkReflValue.h"
 #include "types.h"
 
@@ -32,7 +33,8 @@ struct UnkEnumType;
 UnkEnumType* fn_710009fb38();  // as CGameManager.cpp declares it
 
 UnkReflValue fn_71002f4f44(void*, char* obj) {
-    UnkInlineString80_A2_b74 tags = fn_71002f2478(*reinterpret_cast<UnkPlaythroughDef_A2_b74**>(obj + 8));
+    UnkInlineString80_A2_b74 tags = fn_71002f2478(
+        static_cast<UnkPlaythroughDef_A2_b74*>(reinterpret_cast<base::reflection::UnkReflTypedPtr*>(obj)->ptr));
     const CType* type = reinterpret_cast<const CType*>(fn_710009fb38());
     UnkReflValue r;
     r.alloc_flags = 2;

@@ -15,6 +15,7 @@
 #include "base/global/CStrId.h"
 #include "base/math/CVector.h"
 #include "base/reflection/UnkClassGetters.h"
+#include "base/reflection/UnkReflTypedPtr.h"
 #include "base/reflection/UnkReflValue.h"
 #include "game/CAnimatedCameraCtrl.h"
 #include "game/CCameraComponent.h"
@@ -25,6 +26,7 @@
 #include "game/UnkGameManager.h"
 #include "game/UnkGameManagerIdTable.h"
 #include "game/UnkRenderManager.h"
+#include "game/UnkSceneObject.h"
 #include "game/UnkTU2523.h"
 #include "game/UnkTU2553.h"
 #include "game/UnkTU2732.h"
@@ -173,7 +175,7 @@ static inline void* ArgPtr_ovb5(UnkReflValue* arg) {
 
 void fn_71010e76f0(char* obj, UnkReflValue* const* args) {
     UnkReflValue* a = args[0];
-    auto* target = *reinterpret_cast<CCameraComponent**>(obj + 8);
+    auto* target = static_cast<CCameraComponent*>(reinterpret_cast<base::reflection::UnkReflTypedPtr*>(obj)->ptr);
     const CRntString* name = static_cast<const CRntString*>(ArgPtr_ovb5(&a[0]));
     const u8* flag = static_cast<const u8*>(ArgPtr_ovb5(&a[1]));
     fn_71010e64a4(target, *name, *flag);
@@ -223,8 +225,8 @@ void fn_71010e1ef4(CCameraComponent* self) {
             first->vf_0x38();
     }
     UnkRenderManager* render = g_unk_7101d47300;
-    char* object = static_cast<char*>(self->camera);
-    fn_71002199d8(render, reinterpret_cast<UnkItemBase_71011a91c4*>(object ? object + 8 : nullptr), 0);
+    auto* object = static_cast<UnkSceneObject*>(self->camera);
+    fn_71002199d8(render, reinterpret_cast<UnkItemBase_71011a91c4*>(object ? &object->field_0x8 : nullptr), 0);
     self->camera = nullptr;
     auto& ctrls = self->ctrls;
     for (CCameraCtrl** it = ctrls.values; it != ctrls.values + ctrls.count; ++it) {

@@ -458,7 +458,7 @@ f32 fn_710110f4f4(UnkSelf_n* self, UnkOther_n* other, u32 a, u32 b, f32* pair, U
         u32 py = reinterpret_cast<u32*>(pair)[1];
         if (slot && slot->id2 != -1 && slot->id1e != -1) {
             px = reinterpret_cast<u32*>(&slot->field_0x4)[0];
-            py = reinterpret_cast<u32*>(&slot->field_0x4)[1];
+            py = reinterpret_cast<u32*>(&slot->field_0x8)[0];
         }
         base::math::CVector2D fwd;
         UnkVec3 v;

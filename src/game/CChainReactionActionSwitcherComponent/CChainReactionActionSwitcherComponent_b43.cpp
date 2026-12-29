@@ -3,6 +3,7 @@
 // the object at 8 and returns the empty value; a copy of fn_7100adec94
 // (src/game/CTunableMenuHelperClass/CTunableMenuHelperClass_b40.cpp).
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "base/reflection/UnkReflTypedPtr.h"
 #include "base/reflection/UnkReflValue.h"
 #include "types.h"
 
@@ -20,7 +21,7 @@ static inline void* ArgPtr_b43a2(UnkReflValue* arg) {
 
 UnkReflValue CChainReactionActionSwitcherComponent_InvokeChangeActionAndNavhMeshStage(void*, char* obj, UnkReflValue* const* args) {
     UnkReflValue* a = args[0];
-    char* target = *reinterpret_cast<char**>(obj + 8);
+    char* target = static_cast<char*>(reinterpret_cast<base::reflection::UnkReflTypedPtr*>(obj)->ptr);
     void* p0 = ArgPtr_b43a2(&a[0]);
     void* p1 = ArgPtr_b43a2(&a[1]);
     fn_7100876a38(target, p0, p1);

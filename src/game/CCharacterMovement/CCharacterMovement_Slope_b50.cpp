@@ -3,6 +3,7 @@
 // XY plane and returns the negated Y of the first.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/CVector.h"
+#include "game/UnkShape.h"
 #include "types.h"
 
 using base::math::CVector2D;
@@ -24,7 +25,8 @@ struct UnkMovementShape7c88 {
 };
 
 f32 fn_7100977c88(void*, char* owner) {
-    UnkMovementShape7c88* shape = *reinterpret_cast<UnkMovementShape7c88**>(owner + 0x158);
+    UnkMovementShape7c88* shape =
+        reinterpret_cast<UnkMovementShape7c88*>(reinterpret_cast<UnkShape*>(owner)->field_0x158);
     CVector2D xy[2];
     UnkVectorPair7c88 pair = shape->vf_0x28(shape->field_0x8);
     fn_710007b430(&xy[0], &pair.a);

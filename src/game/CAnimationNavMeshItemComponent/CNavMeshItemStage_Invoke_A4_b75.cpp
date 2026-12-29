@@ -7,6 +7,7 @@
 #include "base/reflection/CClass.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
+#include "base/reflection/UnkReflTypedPtr.h"
 #include "base/reflection/UnkReflValue.h"
 #include "game/CNavMeshItemComponent.h"
 #include "game/CNavMeshItemStage.h"
@@ -28,7 +29,7 @@ struct UnkStageDesc_A4_b75 {
 template <const base::reflection::CClass* (*GetClass)()>
 static inline UnkReflValue InvokeStage(char* obj, UnkReflValue* const* values) {
     UnkReflValue* args = *values;
-    void* owner = *reinterpret_cast<void**>(obj + 8);
+    void* owner = reinterpret_cast<base::reflection::UnkReflTypedPtr*>(obj)->ptr;
     UnkStageDesc_A4_b75* const* desc =
         args[0].type ? refl_ArgValue<UnkStageDesc_A4_b75*>(&args[0]) : nullptr;
     UnkSourceArg* arg = args[1].type ? const_cast<UnkSourceArg*>(refl_ArgValue<UnkSourceArg>(&args[1])) : nullptr;

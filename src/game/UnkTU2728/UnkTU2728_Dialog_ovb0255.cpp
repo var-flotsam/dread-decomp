@@ -1,6 +1,7 @@
 // Unit 2728: starts a voice for a caption id and, for the languages whose setting asks for it, shows its
 // text on the dialog target (fn_7101192664: a localized text or a clear, by the blackboard dialog mode).
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "base/WideString.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "base/global/timeline/CEvent.h"
@@ -34,7 +35,9 @@ static inline const CGameBBPropID& Qid(UnkDialogDef& def) {
 struct UnkLanguage;
 struct UnkDialogText : UnkGuiText {
     ~UnkDialogText() { fn_7100066e44(this); }
-    const u32* Chars() const { return *reinterpret_cast<const u32* const*>(unk_0x0 + 8); }
+    const u32* Chars() const {
+        return reinterpret_cast<const u32*>(reinterpret_cast<const base::WideString*>(this)->characters);
+    }
 };
 
 static inline UnkLanguage* Language() {
@@ -53,7 +56,7 @@ struct UnkUnit2728Target;
 
 void fn_7101192664(UnkUnit2728* self, const CStrId* key) {
     s32 mode = 2;
-    CBlackboard* blackboard = reinterpret_cast<CBlackboard*>(reinterpret_cast<char*>(g_unk_7101d47310) + 0x820);
+    CBlackboard* blackboard = &g_unk_7101d47310->field_0x820;
     const CStrId& section = *reinterpret_cast<CStrId*>(GameManagerIdTable().pad_0x0 + 0x2050);
     const CGameBBPropID& name = Qid(reinterpret_cast<UnkDialogDef&>(g_unk_7172759b50));
     if (CBlackboard::CSection* s = fn_7101047270(blackboard, section))

@@ -8,6 +8,7 @@
 #include "base/UnkAtExit.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
+#include "base/reflection/CClass.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "base/reflection/UnkReflCast.h"
 #include "base/reflection/UnkReflValue.h"
@@ -20,7 +21,7 @@ using base::reflection::UnkReflValue;
 
 // The size of a value of the type (CType+0x18).
 static inline u64 TypeSize(const CType* type) {
-    return *reinterpret_cast<const u64*>(reinterpret_cast<const u8*>(type) + 0x18);
+    return type->m_size;
 }
 
 // A reflected value as an attribute set stores it: its type, and the value inline when it fits in

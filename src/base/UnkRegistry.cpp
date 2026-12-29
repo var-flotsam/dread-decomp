@@ -13,7 +13,7 @@ static inline void Construct(UnkRegistry_0x70* self) {
     typedef u64 word;
     char* base = reinterpret_cast<char*>(self);
     self->flags = 0xe;
-    *reinterpret_cast<word*>(base + 0x24) = 0xa00000000;  // capacity 0, step 10
+    *reinterpret_cast<word*>(&self->entries.capacity) = 0xa00000000;  // capacity 0, step 10
     self->allocator = alloc;
     *reinterpret_cast<word*>(base + 0x14) = 0;
     *reinterpret_cast<word*>(base + 0x1c) = 0;
@@ -40,7 +40,7 @@ static inline void Construct(UnkRegistry_0x70* self) {
 tail:
     if (CountedTail) {
         // Only a word set to 1 at +0x50 (unit 204's registry).
-        *reinterpret_cast<u32*>(base + 0x50) = 1;
+        *reinterpret_cast<u32*>(&self->field_0x50) = 1;
     } else {
         self->field_0x60 = 0;
         self->field_0x68 = 0;

@@ -84,7 +84,7 @@ void fn_71002fe24c(CAbilityComponent* self, void* arg) {
         fn_710115372c(world);
     if (UnkEnergyWaveFxComp_b49* comp = reinterpret_cast<UnkEnergyWaveFxHolder_b49*>(fn_7100defcd4(g_unk_7101d47310))->comp)
         fn_71011738f8(comp, g_unk_7101648d28, 0);
-    if (UnkEnergyWaveFxLink_b49* link = *reinterpret_cast<UnkEnergyWaveFxLink_b49**>(reinterpret_cast<u8*>(g_unk_7101d47310) + 0x29a0)) {
+    if (UnkEnergyWaveFxLink_b49* link = reinterpret_cast<UnkEnergyWaveFxLink_b49*>(g_unk_7101d47310->field_0x29a0)) {
         if (UnkEnergyWaveFxHolder_b49* holder = link->holder) {
             if (holder->comp)
                 fn_71011738f8(holder->comp, g_unk_7101648d28, 0);

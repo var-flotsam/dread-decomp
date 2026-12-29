@@ -64,6 +64,6 @@ void fn_71005998fc(UnkGooplotAICtor_b49* self) {
     state->field_0x1d4 = 0;
     state->field_0x1dc = 0;
     state->field_0x1e4 = 0;
-    *reinterpret_cast<u16*>(tail + 0x20) = 0;
+    self->field_0x14892 = 0;
     __builtin_memset(tail, 0, 0x20);
 }
