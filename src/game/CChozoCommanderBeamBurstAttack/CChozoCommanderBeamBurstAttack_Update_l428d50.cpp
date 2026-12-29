@@ -116,7 +116,9 @@ void fn_7100428af4(UnkBurstStart_ovb0135* self);
 void fn_710042995c(UnkBurstAim_ovb0135* self, const UnkBurstAimPoint_ovb0135* point);
 void fn_7100429d10(UnkBeamBurstFire_A2_b75* self);
 void CChozoCommanderBeamBurstAttack_SignalBeamBurstStart(UnkBeamBurstAttack_b61a2* self);
-void fn_71004294d8(UnkBeamBurstUpdate_l428d50* self, UnkBurstHit_l428d50* hit);
+struct UnkBeamAim_l4294d8;
+struct UnkHit_l4294d8;
+void fn_71004294d8(UnkBeamAim_l4294d8* self, UnkHit_l4294d8* hit);
 void CChozoCommanderAttack_SwitchOnPart(UnkChozoCommanderAttack_A2_b69* self);
 void fn_7100427048(UnkBeamBurstUpdate_l428d50* self, f32 dt, f32 scale, const void* a, const void* b,
                    UnkBurstHit_l428d50* hit);
@@ -200,7 +202,7 @@ void fn_7100428d50(UnkBeamBurstUpdate_l428d50* self, f32 dt) {
         if (self->charge_time >= tunable.time_shooting_init) {
             CChozoCommanderBeamBurstAttack_SignalBeamBurstStart(reinterpret_cast<UnkBeamBurstAttack_b61a2*>(self));
             UnkBurstHit_l428d50 hit;
-            fn_71004294d8(self, &hit);
+            fn_71004294d8(reinterpret_cast<UnkBeamAim_l4294d8*>(self), reinterpret_cast<UnkHit_l4294d8*>(&hit));
             fn_710042995c(reinterpret_cast<UnkBurstAim_ovb0135*>(self),
                           reinterpret_cast<const UnkBurstAimPoint_ovb0135*>(&hit));
             self->hit_time = 0.0f;
@@ -213,7 +215,7 @@ void fn_7100428d50(UnkBeamBurstUpdate_l428d50* self, f32 dt) {
         fn_7100426de4(Start(self), dt, tunable.shot_angle_interp_speed_min,
                       tunable.shot_angle_interp_speed_max, false);
         UnkBurstHit_l428d50 hit;
-        fn_71004294d8(self, &hit);
+        fn_71004294d8(reinterpret_cast<UnkBeamAim_l4294d8*>(self), reinterpret_cast<UnkHit_l4294d8*>(&hit));
         fn_710042995c(reinterpret_cast<UnkBurstAim_ovb0135*>(self),
                       reinterpret_cast<const UnkBurstAimPoint_ovb0135*>(&hit));
         UnkBurstCollision_l428d50* collision = HitCollision(hit);

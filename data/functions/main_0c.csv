@@ -352,7 +352,7 @@ address,size,name,name_source,subsystem,status
 0x7100c0a2f8,64,fn_7100c0a2f8,unknown,engine/reflection?,O
 0x7100c0a338,156,fn_7100c0a338,unknown,engine/reflection?,O
 0x7100c0a3d4,172,fn_7100c0a3d4,unknown,engine/reflection?,O
-0x7100c0a480,936,fn_7100c0a480,unknown,engine/reflection?,U
+0x7100c0a480,936,fn_7100c0a480,unknown,engine/reflection?,O
 0x7100c0a828,732,fn_7100c0a828,unknown,engine/reflection?,O
 0x7100c0ab04,12,fn_7100c0ab04,unknown,engine/reflection?,O
 0x7100c0ab10,24,fn_7100c0ab10,unknown,engine/reflection?,O

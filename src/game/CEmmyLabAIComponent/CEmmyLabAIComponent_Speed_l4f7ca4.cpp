@@ -89,7 +89,8 @@ struct UnkEmmyAI_b57a3;
 struct UnkNavComponent_b66a4;
 struct UnkNavPath_b66a4;
 
-f32 fn_710054bf1c(UnkEmmyLabAI_l4f7ca4* self);
+struct UnkEmmyAI_l54bf1c;
+f32 fn_710054bf1c(UnkEmmyAI_l54bf1c* self);
 bool fn_7100545bc0(UnkEmmyLabAI_l4f7ca4* self, CStrId* state);
 bool fn_710054c504(UnkEmmyAI_b57a3* self, bool flag);
 UnkNavPath_b66a4* fn_71006f4e78(UnkNavComponent_b66a4* self);
@@ -123,7 +124,7 @@ static inline bool IsMovementMode4(UnkActor* owner) {
 
 f32 fn_71004f7ca4(UnkEmmyLabAI_l4f7ca4* self) {
     if (!self->lab_mode)
-        return fn_710054bf1c(self);
+        return fn_710054bf1c(reinterpret_cast<UnkEmmyAI_l54bf1c*>(self));
 
     f32 speed = self->speed;
     UnkEmptyStrId_l4f7ca4 state;

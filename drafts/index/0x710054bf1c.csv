@@ -1,2 +1,0 @@
-address,size,file,difference,similarity,differing_instructions,from,note
-0x710054bf1c,1512,drafts/game/UnkTU811/UnkTU811_Speed_l54bf1c.cpp,registers or order,99.5,2,lanec2,one temporary: the final speed * factor is in s3; the original in s0 (2 instructions)

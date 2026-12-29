@@ -1581,7 +1581,7 @@ address,size,name,name_source,subsystem,status
 0x710063a7ec,792,fn_710063a7ec,unknown,unknown,m
 0x710063ab04,448,fn_710063ab04,unknown,unknown,O
 0x710063acc4,352,fn_710063acc4,unknown,game/components?,O
-0x710063ae24,432,fn_710063ae24,unknown,unknown,m
+0x710063ae24,432,fn_710063ae24,unknown,unknown,O
 0x710063afd4,476,fn_710063afd4,unknown,ai/navmesh?,O
 0x710063b1b0,1472,fn_710063b1b0,unknown,unknown,U
 0x710063b770,60,fn_710063b770,unknown,game/ai?,O
@@ -1623,7 +1623,7 @@ address,size,name,name_source,subsystem,status
 0x710063d674,96,fn_710063d674,unknown,game/ai?,O
 0x710063d6d4,236,fn_710063d6d4,unknown,game/ai?,O
 0x710063d7c0,352,CQuetzoaXMultiTargetAttack_UpdateShotCountdown,inferred,game/ai?,O
-0x710063d920,1096,fn_710063d920,unknown,game/ai?,U
+0x710063d920,1096,fn_710063d920,unknown,game/ai?,O
 0x710063dd68,100,CQuetzoaXMultiTargetAttack_DetachTrackLink,inferred,game/ai?,O
 0x710063ddcc,312,CQuetzoaXMultiTargetAttack_CanStart,inferred,game/ai?,O
 0x710063df04,36,fn_710063df04,unknown,game/ai?,O
@@ -2113,8 +2113,8 @@ address,size,name,name_source,subsystem,status
 0x7100658944,136,fn_7100658944,unknown,game/components?,O
 0x71006589cc,1608,fn_71006589cc,unknown,game/components?,O
 0x7100659014,536,fn_7100659014,unknown,game/components?,m
-0x710065922c,2052,fn_710065922c,unknown,game/components?,U
-0x7100659a30,2380,fn_7100659a30,unknown,game/components?,U
+0x710065922c,2052,fn_710065922c,unknown,game/components?,O
+0x7100659a30,2380,fn_7100659a30,unknown,game/components?,O
 0x710065a37c,408,fn_710065a37c,unknown,game/components?,O
 0x710065a514,660,fn_710065a514,unknown,game/components?,m
 0x710065a7a8,52,fn_710065a7a8,unknown,game/components?,O
@@ -3814,7 +3814,7 @@ address,size,name,name_source,subsystem,status
 0x7100694ea8,1640,fn_7100694ea8,unknown,game/ai?,O
 0x7100695510,60,fn_7100695510,unknown,game/ai?,O
 0x710069554c,948,fn_710069554c,unknown,game/ai?,O
-0x7100695900,1144,fn_7100695900,unknown,game/ai?,m
+0x7100695900,1144,fn_7100695900,unknown,game/ai?,O
 0x7100695d78,492,fn_7100695d78,unknown,game/ai?,O
 0x7100695f64,292,fn_7100695f64,unknown,game/ai?,O
 0x7100696088,464,fn_7100696088,unknown,game/ai?,O
@@ -4035,7 +4035,7 @@ address,size,name,name_source,subsystem,status
 0x710069f680,168,fn_710069f680,unknown,game/ai?,O
 0x710069f728,516,fn_710069f728,unknown,game/ai?,O
 0x710069f92c,356,fn_710069f92c,unknown,game/ai?,O
-0x710069fa90,356,fn_710069fa90,unknown,game/ai?,m
+0x710069fa90,356,fn_710069fa90,unknown,game/ai?,O
 0x710069fbf4,564,fn_710069fbf4,unknown,game/ai?,O
 0x710069fe28,508,fn_710069fe28,unknown,game/ai?,m
 0x71006a0024,468,fn_71006a0024,unknown,game/ai?,m
@@ -5627,7 +5627,7 @@ address,size,name,name_source,subsystem,status
 0x71006e73f4,500,XParasiteAI_PickWeightedChoice,inferred,game/ai?,O
 0x71006e75e8,364,fn_71006e75e8,unknown,game/ai?,O
 0x71006e7754,100,fn_71006e7754,unknown,game/ai?,O
-0x71006e77b8,1748,fn_71006e77b8,unknown,game/ai?,U
+0x71006e77b8,1748,fn_71006e77b8,unknown,game/ai?,O
 0x71006e7e8c,512,fn_71006e7e8c,unknown,game/ai?,O
 0x71006e808c,380,fn_71006e808c,unknown,game/ai?,O
 0x71006e8208,468,fn_71006e8208,unknown,game/ai?,O

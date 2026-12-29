@@ -1,3 +1,4 @@
+// build-flags: debug-info
 // GUI::CSpriteGrid unit: lays out the sprite's nine-slice grid. Each of the 3x3 cells shows a third of the
 // source rectangle; the corner columns and rows take the scaled size of a third of the texture, the middle
 // ones what is left of the object's size, and the sprite is centred on the object.
@@ -91,7 +92,6 @@ struct UnkSpriteGridView_l1fd39c {
 };
 static_assert(__builtin_offsetof(UnkSpriteGridView_l1fd39c, laid_out) == 0x1e2, "grid layout");
 
-// NON_MATCHING(minor): the same instructions in another order or with other registers; proved equivalent by tools/equiv_test.py.
 void fn_71011fd39c(UnkSpriteGrid* grid) {
     UnkSpriteGridView_l1fd39c* self = reinterpret_cast<UnkSpriteGridView_l1fd39c*>(grid);
     UnkGridState_l1fd39c* state =

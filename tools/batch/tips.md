@@ -39,6 +39,9 @@ others the function is a registers-only or other non-match and goes by `CLAUDE.m
   refcounted pointer held in a local before its decrement, `a = b = value`). `tools/trymatch.py --alias-probe`
   prints an `ALIAS` line when a function gets closer with strict aliasing (off by default); only the units in
   `data/unit_flags.csv` are built that way (`// build-flags: strict-aliasing`).
+- A function that differs only in registers, order or an address step: grade it once with `-- -g`. If it matches
+  then, the source is right: open the file with `// build-flags: debug-info` and add a row to `data/unit_flags.csv`
+  (owner, 2026-12-29: only where a file needs it, and never where another function of the file stops matching).
 - One 64-bit load of two u32 fields: the two fields are one `u64` member with accessors.
 - Static helpers get argument promotion (loads move above stores); a non-static inline helper keeps the
   original order.

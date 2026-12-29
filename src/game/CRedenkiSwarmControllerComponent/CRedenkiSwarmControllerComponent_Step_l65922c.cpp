@@ -1,3 +1,4 @@
+// build-flags: debug-info
 // CRedenkiSwarmControllerComponent's unit (tools/tu_map.py unit 977): one member's step in its cell of its group's
 // list: by the cell's state it flies to the cell, turns, darts or waits, then turns its heading toward the result
 // by at most a full turn per second.
@@ -9,6 +10,7 @@
 #include "base/reflection/UnkReflCast.h"
 #include "game/CDizzeanSwarmControllerComponent.h"
 #include "game/StartColorFadeFromToOverTime.h"
+#include "game/UnkRedenkiBillboard.h"
 #include "game/UnkTU1159.h"
 #include "game/UnkTU2560.h"
 #include "game/UnkTU54.h"
@@ -48,20 +50,9 @@ struct UnkRedenkiSubLists_ovb0084 {
     base::IAllocator* allocator;
 };
 
-struct UnkRedenkiKeyHolder_ovb0084 {
-    u8 pad_0x0[0x30];
-    u64 field_0x30;
-};
-
-struct UnkRedenkiBillboard_ovb0084 {
-    void** vtable;
-    u8 pad_0x8[0xc8];
-    UnkRedenkiKeyHolder_ovb0084* field_0xd0;
-};
-
 struct UnkRedenkiChain2_ovb0084 {
     u8 pad_0x0[0x10];
-    UnkRedenkiBillboard_ovb0084* field_0x10;
+    UnkRedenkiBillboard* field_0x10;
 };
 
 struct UnkRedenkiChain1_ovb0084 {
@@ -201,7 +192,7 @@ static inline bool MoveBy(UnkRedenkiMember_l65922c* member, base::math::Vector3&
         part = 1.0f;
         arrived = true;
     }
-    CVector3D step = way * part;
+    base::math::Vector3 step(way.x * part, way.y * part, way.z * part);
     pos.x += step.x;
     pos.y += step.y;
     pos.z += step.z;
@@ -232,7 +223,9 @@ void fn_710065922c(UnkRedenkiSteerCtrl_l65922c* self, f32 dt, UnkRedenkiMember_l
         bool arrived = MoveBy(member, pos, way, cell->speed * dt / Length(way));
         angle = Heading(way);
         if (arrived) {
-            f32 turn = fn_710007a1d0(ToRadians(fn_71007452a4(AsTarget(member))) - ToRadians(cell->heading));
+            f32 now = ToRadians(fn_71007452a4(AsTarget(member)));
+            f32 goal = ToRadians(cell->heading);
+            f32 turn = fn_710007a1d0(now - goal);
             cell->state = fabsf(turn) > kTwoPi / 4.0f ? 4 : 3;
         }
         break;
@@ -265,10 +258,10 @@ void fn_710065922c(UnkRedenkiSteerCtrl_l65922c* self, f32 dt, UnkRedenkiMember_l
         f32 delta = WrapDelta((f32)fn_71007452a4(AsTarget(member)) - angle);
         if (fabsf(delta) < 256.0f / 36.0f) {
             if (member->field_0x180) {
-                UnkRedenkiBillboard_ovb0084* obj = self->field_0xe8->field_0x10->field_0x10;
-                UnkRedenkiBillboard_ovb0084* billboard =
+                UnkRedenkiBillboard* obj = self->field_0xe8->field_0x10->field_0x10;
+                UnkRedenkiBillboard* billboard =
                     obj && fn_710009d50c(
-                               reinterpret_cast<const CClass* (*)(UnkRedenkiBillboard_ovb0084*)>(obj->vtable[0])(obj),
+                               reinterpret_cast<const CClass* (*)(UnkRedenkiBillboard*)>(obj->vtable[0])(obj),
                                fn_710072be34())
                         ? obj
                         : nullptr;

@@ -1,3 +1,4 @@
+// build-flags: debug-info
 // CWaterPlatformUsableComponent unit (tools/tu_map.py): advances the platform's sway curve, sets the weight of
 // its bone-control entry from it and rotates the entry by a slow sum of sines of the game time.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
@@ -36,7 +37,6 @@ static inline UnkWaterEntry_b57* FindEntry_laa5c40(UnkWaterPlatformSway_laa5c40*
     return e && fn_710009d50c(e->vf_0x0(), fn_71002e2544()) ? e : nullptr;
 }
 
-// NON_MATCHING(minor): the same instructions in another order or with other registers; proved equivalent by tools/equiv_test.py.
 void fn_7100aa5c40(UnkWaterPlatformSway_laa5c40* self, f32 dt) {
     self->weight = fn_71000763c0(dt, &self->weight_curve);
     char* entry = reinterpret_cast<char*>(FindEntry_laa5c40(self));

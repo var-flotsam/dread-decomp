@@ -1,3 +1,4 @@
+// build-flags: debug-info
 // CScorpiusAIComponent unit: updates how far the head is raised. While one of the head timelines plays, its curve
 // resource gives the blend (first curve) and the turn of the head node about z (second curve); on the update after
 // it ends the blend goes to its phase's own value and the head keeps the timeline's last angle; otherwise the
@@ -155,7 +156,6 @@ static inline void SendBlend(CScorpiusAIComponent* self) {
     fn_710033187c(reinterpret_cast<PropertyBag*>(animation->field_0x80), g_unk_71727041e8, self->blend);
 }
 
-// NON_MATCHING(minor): the same instructions in another order or with other registers; proved equivalent by tools/equiv_test.py.
 void fn_7100695900(CScorpiusAIComponent* self) {
     if (fn_7100696570(reinterpret_cast<UnkScorpiusAI_l696570*>(self))) {
         s32 mode = fn_71006966d0(self, self->field_0x14c48);
