@@ -249,7 +249,7 @@ static inline UnkCollider_l444738* CreateCollider(UnkCollisionContainer* collisi
 }
 
 // The way the matrix's x axis points.
-inline Vector3 AxisX(const Matrix44& m) { return Vector3(m.m[0], m.m[4], m.m[8]); }
+inline Vector3 AxisX_l444738(const Matrix44& m) { return Vector3(m.m[0], m.m[4], m.m[8]); }
 
 inline Vector3 Translation(const Matrix44& m) { return Vector3(m.m[3], m.m[7], m.m[11]); }
 
@@ -285,7 +285,7 @@ void fn_7100444738(UnkLaserStart_l444738* self) {
     m.m[0] = 1.0f;
     if (fn_71011735e8(static_cast<UnkEntity*>(owner->field_0x228), &g_unk_7101649680, &m, 0))
         pos = Translation(m);
-    Vector3 dir = AxisX(m);
+    Vector3 dir = AxisX_l444738(m);
 
     Vector3 right(dir.y, -dir.x, 0.0f);
     Vector3 left = -right;
