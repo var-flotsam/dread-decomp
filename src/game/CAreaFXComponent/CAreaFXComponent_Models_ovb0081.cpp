@@ -13,6 +13,7 @@
 #include "base/reflection/UnkReflCast.h"
 #include "game/CComponent.h"
 #include "game/CSpittailMagmaBallMovementComponent.h"
+#include "game/UnkAreaFXComponent_ovb0081.h"
 #include "game/UnkComponent.h"
 #include "game/UnkModel.h"
 #include "game/UnkRenderManager.h"
@@ -39,33 +40,6 @@ struct UnkAreaFXDef_ovb0081 : ReflectedObject {
     bool shared;  // 0x84
 };
 
-struct UnkAreaFXSet_ovb0081 {
-    u8 pad_0x0[0x10];
-    ReflectedObject* def;  // 0x10
-    u8 pad_0x18[0x2d];
-    bool shared;  // 0x45
-    u8 pad_0x46[0x2];
-    u64 entries[400];  // 0x48
-    CFilePathStrId path;  // 0xcc8
-    UnkModel* field_0xcd0;
-    u32 model_count;        // 0xcd8
-    u8 models_raw[50 * 8];  // 0xcdc, 50 UnkModel*
-    u8 pad_0xe6c[0x4];
-    UnkModel* model;  // 0xe70
-
-    // A model slot; an index past the end first extends the list with empty slots.
-    UnkModel*& Model(u32 i) {
-        UnkModel** models = reinterpret_cast<UnkModel**>(models_raw);
-        u32 n = i + 1;
-        if (i >= model_count) {
-            __builtin_memset(&models[model_count], 0, (u64)(n - model_count) * sizeof(UnkModel*));
-            model_count = n;
-        }
-        return models[i];
-    }
-};
-static_assert(__builtin_offsetof(UnkAreaFXSet_ovb0081, model) == 0xe70, "UnkAreaFXSet_ovb0081 layout");
-
 static inline UnkSceneNode* Node_ovb0081(UnkModel* model) {
     return model ? &model->field_0x8 : nullptr;
 }
@@ -74,22 +48,22 @@ static inline UnkItemBase_71011a91c4* Item_ovb0081(UnkModel* model) {
     return model ? reinterpret_cast<UnkItemBase_71011a91c4*>(&model->field_0x8) : nullptr;
 }
 
-void CAreaFXComponent_ClearModelSlots(UnkAreaFXSet_ovb0081* self) {
+void CAreaFXComponent_ClearModelSlots(UnkAreaFXComponent_ovb0081* self) {
     fn_71009f194c(reinterpret_cast<char*>(self));
-    if (self->shared) {
+    if (self->field_0x45) {
         for (u64 i = 0; i < 400; ++i)
-            self->entries[i] = 0;
+            self->field_0x48[i] = 0;
         return;
     }
     for (u32 i = 0; i < 50; ++i)
         self->Model(i) = nullptr;
 }
 
-void CAreaFXComponent_ReleaseModels(UnkAreaFXSet_ovb0081* self) {
-    if (self->shared) {
+void CAreaFXComponent_ReleaseModels(UnkAreaFXComponent_ovb0081* self) {
+    if (self->field_0x45) {
         for (u64 i = 0; i < 400; ++i) {
-            fn_7100219e58(g_unk_7101d47300, self->entries[i], false);
-            self->entries[i] = 0;
+            fn_7100219e58(g_unk_7101d47300, self->field_0x48[i], false);
+            self->field_0x48[i] = 0;
         }
         fn_7100219e18(g_unk_7101d47300, self->field_0xcd0, false);
         fn_71002199d8(g_unk_7101d47300, Item_ovb0081(self->field_0xcd0), 0);
@@ -103,10 +77,10 @@ void CAreaFXComponent_ReleaseModels(UnkAreaFXSet_ovb0081* self) {
     fn_71010c422c(reinterpret_cast<UnkMorphBallLauncher_b57*>(self));
 }
 
-void fn_7100803394(UnkAreaFXSet_ovb0081* self) {
-    if (self->shared) {
+void fn_7100803394(UnkAreaFXComponent_ovb0081* self) {
+    if (self->field_0x45) {
         for (u64 i = 0; i < 400; ++i)
-            fn_7100219e58(g_unk_7101d47300, self->entries[i], false);
+            fn_7100219e58(g_unk_7101d47300, self->field_0x48[i], false);
         return;
     }
     for (u32 i = 0; i < 50; ++i) {
@@ -115,12 +89,12 @@ void fn_7100803394(UnkAreaFXSet_ovb0081* self) {
     }
 }
 
-bool CAreaFXComponent_InitFromCharClassAndLoadModel(UnkAreaFXSet_ovb0081* self, void* arg) {
+bool CAreaFXComponent_InitFromCharClassAndLoadModel(UnkAreaFXComponent_ovb0081* self, void* arg) {
     bool result = fn_71010c41bc(reinterpret_cast<UnkBaseComponent*>(self), arg);
     ReflectedObject* def = self->def;
     self->def = def && fn_710009d50c(def->refl_GetDynamicClass(), fn_7100804314()) ? def : nullptr;
     self->path = CFilePathStrId(static_cast<UnkAreaFXDef_ovb0081*>(self->def)->path);
-    self->shared = static_cast<UnkAreaFXDef_ovb0081*>(self->def)->shared;
+    self->field_0x45 = static_cast<UnkAreaFXDef_ovb0081*>(self->def)->shared;
     if (!self->model) {
         UnkRenderManager* manager = g_unk_7101d47300;
         UnkModel* model = nullptr;
@@ -136,8 +110,8 @@ bool CAreaFXComponent_InitFromCharClassAndLoadModel(UnkAreaFXSet_ovb0081* self, 
     return result;
 }
 
-void CAreaFXComponent_LoadModels(UnkAreaFXSet_ovb0081* self) {
-    if (self->shared) {
+void CAreaFXComponent_LoadModels(UnkAreaFXComponent_ovb0081* self) {
+    if (self->field_0x45) {
         UnkRenderManager* manager = g_unk_7101d47300;
         {
             UnkModel* model = nullptr;
@@ -150,7 +124,7 @@ void CAreaFXComponent_LoadModels(UnkAreaFXSet_ovb0081* self) {
         const base::math::Vector3& zero = reinterpret_cast<const base::math::Vector3&>(g_unk_710164779c);
         for (u64 i = 0; i < 400; ++i) {
             base::math::Matrix44 m = fn_71000791a8(zero, zero, zero);
-            fn_7100219dd0(g_unk_7101d47300, reinterpret_cast<u64>(self->field_0xcd0), &m, 0, 1, &self->entries[i], 0);
+            fn_7100219dd0(g_unk_7101d47300, reinterpret_cast<u64>(self->field_0xcd0), &m, 0, 1, &self->field_0x48[i], 0);
         }
         return;
     }

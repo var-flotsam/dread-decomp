@@ -2,7 +2,6 @@
 // fn_7100507a28 and hands the player's +0x1c0 part a string id; otherwise it counts the timers and, once
 // the countdown at +0x6bc runs out, moves the state machine at +0x28 to state 5 or 8.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
-#include "base/StateMachine.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/CClass.h"
 #include "base/reflection/UnkClassGetters.h"
@@ -10,54 +9,13 @@
 #include "game/CEmmyGrabSamusAttack.h"
 #include "game/UnkActor.h"
 #include "game/UnkAnimationComponent.h"
+#include "game/UnkEmmyGrabStateMachine.h"
 #include "game/UnkGameManager.h"
-#include "base/UnkCountedArray.h"
 #include "game/UnkTU2553.h"
 #include "game/UnkTU811.h"
 #include "types.h"
 
 using base::global::CStrId;
-
-// A small state machine: 14 meaning no state.
-struct UnkSmMachine_l50c698 {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10();
-    virtual void vf_0x18();
-    virtual void vf_0x20(base::State* previous, base::State* next);  // after entering
-    virtual void vf_0x28(base::State* current, base::State* next);   // after leaving
-
-    u64 field_0x8;
-    base::State* current;
-    base::State* previous;
-    base::UnkCountedArray<base::State*, 16> states;
-    s32 pending;
-    bool busy;
-
-    static const s32 kNoState = 14;
-
-    base::State* FindState(s32 id) { return base::FindState(states, id); }
-
-    void RequestState(s32 id) {
-        pending = id;
-        if (busy)
-            return;
-        base::State* cur = current;
-        if (!cur || cur->id != id) {
-            if (base::State* next = FindState(id)) {
-                if (cur) {
-                    cur->OnLeave(id);
-                    vf_0x28(current, next);
-                }
-                previous = current;
-                current = next;
-                next->OnEnter(previous ? previous->id : kNoState);
-                vf_0x20(previous, next);
-            }
-        }
-        pending = kNoState;
-    }
-};
 
 struct UnkGrabPart_l50c698;
 struct UnkGrabPlayer_l50c698 {
@@ -69,7 +27,7 @@ struct UnkGrabHold_l50c698 {
     u8 pad_0x0[0x8];
     UnkActor* owner;
     u8 pad_0x10[0x28 - 0x10];
-    UnkSmMachine_l50c698 machine;
+    UnkEmmyGrabStateMachine machine;
     u8 pad_0xd8[0x6b4 - 0xd8];
     f32 timer;
     u8 pad_0x6b8[4];

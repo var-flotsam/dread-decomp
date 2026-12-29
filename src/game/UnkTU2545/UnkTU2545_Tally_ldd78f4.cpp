@@ -4,12 +4,11 @@
 #include <stdio.h>
 #include "base/UnkStrIdPathRecord_b48.h"
 
-#include "base/UnkCountedArray.h"
-#include "game/UnkFlowState_ldd82a8.h"
 #include "game/UnkGuiDisplayObject.h"
 #include "game/UnkGuiLabel.h"
 #include "game/UnkGuiTextFromString.h"
 #include "game/UnkHms.h"
+#include "game/UnkStateMachine_7100dd6990.h"
 #include "game/UnkTU0.h"
 #include "game/UnkTU2545.h"
 #include "game/UnkTU2747.h"
@@ -25,46 +24,6 @@ using UnkGuiObj = UnkGuiDisplayObject;
 
 extern UnkStrIdPathRecord_b48 g_unk_71727bdfa8 __attribute__((visibility("hidden")));
 
-struct UnkFlowMachine_ldd82a8 {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10();
-    virtual void vf_0x18();
-    virtual void vf_0x20(UnkFlowState_ldd82a8* previous, UnkFlowState_ldd82a8* next);  // after entering
-    virtual void vf_0x28(UnkFlowState_ldd82a8* current, UnkFlowState_ldd82a8* next);   // after leaving
-
-    u64 field_0x8;
-    UnkFlowState_ldd82a8* current;
-    UnkFlowState_ldd82a8* previous;
-    base::UnkCountedArray<UnkFlowState_ldd82a8*, 16> states;
-    s32 pending;
-    bool busy;
-
-    static const s32 kNoState = 9;
-
-    UnkFlowState_ldd82a8* FindState(s32 id) { return base::FindState(states, id); }
-
-    void RequestState(s32 id) {
-        pending = id;
-        if (busy)
-            return;
-        UnkFlowState_ldd82a8* cur = current;
-        if (!cur || cur->id != id) {
-            if (UnkFlowState_ldd82a8* next = FindState(id)) {
-                if (cur) {
-                    cur->vf_0x18(id);
-                    vf_0x28(current, next);
-                }
-                previous = current;
-                current = next;
-                next->vf_0x10(previous ? previous->id : kNoState);
-                vf_0x20(previous, next);
-            }
-        }
-        pending = kNoState;
-    }
-};
-
 struct UnkTallyIds_ldd78f4 {
     UnkStrIdPathRecord_b48 record;
     UnkTallyIds_ldd78f4(const UnkStrIdPathRecord_b48* src) { fn_7100027464(&record, src); }
@@ -79,7 +38,7 @@ struct UnkTallyRow_ldd78f4 {
     u8 pad_0x24[0x4];
 };
 
-struct UnkTally_ldd78f4 : UnkFlowMachine_ldd82a8 {
+struct UnkTally_ldd78f4 : UnkStateMachine_7100dd6990 {
     u32 field_0xac;
     f32 time;
     u8 pad_0xb4[0xc8 - 0xb4];

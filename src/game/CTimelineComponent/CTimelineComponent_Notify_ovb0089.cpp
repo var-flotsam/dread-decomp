@@ -13,32 +13,10 @@
 
 using base::global::CStrId;
 
-// A string id whose release decrements and tests in two steps (the original reloads the id and
-// its count after the decrement).
-struct UnkEventName_ovb0089 {
-    base::global::StringPoolEntry* data;
-    UnkEventName_ovb0089(const CStrId& other) : data(other.data) {
-        if (&g_string_pool->empty != data)
-            ++data->ref_count;
-    }
-    ~UnkEventName_ovb0089() {
-        if (base::global::StringPool* pool = g_string_pool) {
-            if (data && data != &pool->empty) {
-                --data->ref_count;
-                if (data->ref_count == 0) {
-                    StringPool_Release(pool, data);
-                    pool = g_string_pool;
-                }
-            }
-            data = &pool->empty;
-        }
-    }
-};
-
 struct UnkTimelineEvent_ovb0089 {
     u32 kind;
     u64 value;
-    UnkEventName_ovb0089 name;
+    CStrId name;
 };
 
 struct UnkTimelineListener_ovb0089 {

@@ -5,7 +5,7 @@
 #include "base/UnkDestructors.h"
 #include "base/math/Matrix44.h"
 #include "game/UnkGameManager.h"
-#include "game/UnkProbeVec_l9488d8.h"
+#include "game/UnkHit_l948b68.h"
 #include "game/UnkProbeXY_l9488d8.h"
 #include "game/UnkTU2510.h"
 #include "game/UnkTU365.h"
@@ -13,53 +13,11 @@
 
 using base::RefCounted;
 
-// A reference to a counted object, released when the count drops to zero.
-struct UnkProbeRef_l9488d8 {
-    RefCounted* ptr;
-
-    UnkProbeRef_l9488d8() : ptr(nullptr) {}
-    UnkProbeRef_l9488d8(const UnkProbeRef_l9488d8& other) : ptr(nullptr) {
-        RefCounted* p = other.ptr;
-        if (p) {
-            ++p->ref_count;
-            ptr = p;
-        }
-    }
-    ~UnkProbeRef_l9488d8() {
-        if (RefCounted* p = ptr) {
-            if (--p->ref_count == 0)
-                p->Delete();
-        }
-    }
-};
-
-// A collision hit (0x48 bytes): the object hit and a second reference, an id, the point, two vectors and
-// flags.
-struct UnkProbeHit_l9488d8 {
-    UnkProbeRef_l9488d8 object;
-    UnkProbeRef_l9488d8 field_0x8;
-    s32 id;
-    UnkProbeVec_l9488d8 point;
-    UnkProbeVec_l9488d8 field_0x20;
-    UnkProbeVec_l9488d8 normal;
-    u32 field_0x38;
-    u32 flags;
-    u32 field_0x40;
-
-    UnkProbeHit_l9488d8()
-        : id(-1), point(0.0f, 0.0f, 0.0f), field_0x20(0.0f, 0.0f, 0.0f), normal(0.0f, 0.0f, 0.0f), field_0x38(0),
-          flags(0), field_0x40(0) {}
-    UnkProbeHit_l9488d8(const UnkProbeHit_l9488d8& o)
-        : object(o.object), field_0x8(o.field_0x8), id(o.id), point(o.point), field_0x20(o.field_0x20),
-          normal(o.normal), field_0x38(o.field_0x38), flags(o.flags), field_0x40(o.field_0x40) {}
-};
-static_assert(sizeof(UnkProbeHit_l9488d8) == 0x48, "layout");
-
 // The query's callback object: the closest hit so far and the query's origin. The vtables (reached through
 // the GOT) are the callback's and its base's.
 struct UnkProbeQuery_l94848c {
     void** vtable;
-    UnkProbeHit_l9488d8 hit;
+    UnkHit_l948b68 hit;
     bool field_0x50;
     u8 pad_0x51[0x58 - 0x51];
     UnkProbeXY_l9488d8 origin_xy;  // 0x58
@@ -127,7 +85,7 @@ struct UnkBallSelf_l94848c {
 static_assert(__builtin_offsetof(UnkBallSelf_l94848c, collision_mask) == 0x3c8, "layout");
 static_assert(__builtin_offsetof(UnkBallSelf_l94848c, enabled) == 0x2541, "layout");
 
-UnkProbeHit_l9488d8 fn_710094848c(UnkBallSelf_l94848c* self) {
+UnkHit_l948b68 fn_710094848c(UnkBallSelf_l94848c* self) {
     UnkGameManagerSub_0x608* sub = g_unk_7101d47310->field_0x608;
     UnkTree* tree = sub ? static_cast<UnkTree*>(sub->field_0x820) : nullptr;
     UnkBallShape_l94848c* body = self->Body()->shape;
@@ -147,7 +105,7 @@ struct UnkHitObject_l94848c : RefCounted {
     void* target;  // 0x10
 };
 
-inline bool HasTarget(const UnkProbeHit_l9488d8& hit) {
+inline bool HasTarget(const UnkHit_l948b68& hit) {
     const UnkHitObject_l94848c* object = static_cast<const UnkHitObject_l94848c*>(hit.object.ptr);
     return object && object->target;
 }
@@ -162,7 +120,7 @@ void fn_71009482b0(UnkBallSelf_l94848c* self) {
     if (!self->enabled)
         return;
 
-    const UnkProbeHit_l9488d8 hit = fn_710094848c(self);
+    const UnkHit_l948b68 hit = fn_710094848c(self);
     if (!HasTarget(hit))
         return;
 

@@ -3,8 +3,8 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkCircle2D.h"
 #include "game/UnkCollisionPolygonList.h"
-#include "game/UnkContactSink.h"
 #include "game/UnkPoint2D_d52bd0.h"
+#include "game/UnkSinkHolder_7101aa8870.h"
 #include "game/UnkTU107.h"
 #include "game/UnkTU108.h"
 #include "game/UnkTU2509.h"
@@ -36,41 +36,6 @@ static inline base::math::Vector3 ToVec3(const UnkPoint2D_d52bd0& p) {
     return base::math::Vector3(p.x, p.y, 0.0f);
 }
 
-struct UnkContactHit {
-    s32 id;
-    base::math::Vector3 pos;
-    base::math::Vector3 field_0x10;
-    base::math::Vector3 field_0x1c;
-    u32 field_0x28;
-    u32 flags;
-
-    UnkContactHit(s32 id_, const base::math::Vector3& pos_)
-        : id(id_), pos(pos_), field_0x10(0.0f, 0.0f, 0.0f), field_0x1c(0.0f, 0.0f, 0.0f), field_0x28(0), flags(0x39) {}
-    UnkContactHit(const UnkContactHit& o)
-        : id(o.id), pos(o.pos), field_0x10(o.field_0x10), field_0x1c(o.field_0x1c), field_0x28(o.field_0x28),
-          flags(o.flags) {}
-};
-static_assert(sizeof(UnkContactHit) == 0x30, "UnkContactHit layout");
-
-struct UnkLocalQuery_d5283c {
-    const void* vtable;
-    base::math::Vector3 offset;
-    u16 flags;
-    const void* polygons;
-    UnkContactSink* sink;
-
-    UnkLocalQuery_d5283c(const base::math::Vector3& o, u16 f, const void* p, UnkContactSink* s)
-        : vtable(g_unk_7101aa8870 + 0x10), offset(o), flags(f), polygons(p), sink(s) {}
-
-    UnkColliderResult Report(s32 id, const base::math::Vector3& at, const UnkCollisionPolygon& poly) {
-        if (sink) {
-            return sink->vf_0x10(
-                UnkContactHit(id, at + offset + base::math::Vector3(0.0f, 0.0f, poly.height * 0.5f)));
-        }
-        return MakeContact(1);
-    }
-};
-
 struct UnkCircleShape_d5283c {
     u8 pad_0x0[0xa8];
     f32 radius;  // 0xa8
@@ -97,7 +62,8 @@ UnkColliderResult fn_7100d5283c(UnkShapeTester_A5_b68* self, UnkShape* a, void* 
 
     base::math::Vector3 origin = xa->GetTranslation();
     origin.z = (origin.z + xb->GetTranslation().z) * 0.5f;
-    UnkLocalQuery_d5283c query(origin, options, &collection->polygons, static_cast<UnkContactSink*>(sink));
+    // The query the collection runs for a shape placed in its frame.
+    UnkSinkHolder_7101aa8870 query(origin, options, &collection->polygons, static_cast<UnkContactSink*>(sink));
     result = fn_7100d64088(reinterpret_cast<UnkShape10*>(collection), &circle, reinterpret_cast<UnkLocalQuery*>(&query),
                            false);
     if (!(options & 1) && !(result.bits & 3)) {
@@ -108,6 +74,7 @@ UnkColliderResult fn_7100d5283c(UnkShapeTester_A5_b68* self, UnkShape* a, void* 
                 if (!sink)
                     return MakeContact(3);
                 base::math::Vector3 at = ToVec3(*poly->points) + origin;
+                // Which polygon: its index in the high half.
                 result.bits = query.Report(index << 16, at, *poly).bits | result.bits;
             } else if (collection->field_0x98 && poly->field_0x2c &&
                        fn_7100116de0(reinterpret_cast<UnkEntry*>(poly), &circle, 1, 1, 1.0f)) {

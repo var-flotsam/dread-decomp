@@ -5,74 +5,9 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
-#include "../../game_aca57c/UnkBufferString.h"
 #include "base/UnkCollectionIter.h"
-#include "base/global/CStrId.h"
-#include "base/global/UnkMoveBuiltString.h"
-#include "base/global/UnkTwoStepStrId.h"
-#include "game/UnkBufferStringPool.h"
-#include "types.h"
-
-using base::global::StringPoolEntry;
-
-namespace {
-
-struct UnkWords5_lead260 {
-    u32 field_0x0[5];
-};
-struct UnkWords3_lead260 {
-    u32 field_0x0[3];
-};
-struct UnkHalves3_lead260 {
-    u16 field_0x0[3];
-};
-
-// The record's second half, from +0x40.
-struct UnkRecordTail_lead260 {
-    UnkWords5_lead260 field_0x0;
-    u32 unk_0x14;
-    UnkMoveBuiltString field_0x18;
-    u32 field_0x48;
-    u32 unk_0x4c;
-    UnkWords3_lead260 field_0x50;
-    UnkBufferString<0x20, g_unk_7101a1b5a0> field_0x60;
-    u32 field_0xc8;
-    u32 unk_0xcc;
-    UnkHalves3_lead260 field_0xd0;
-
-    UnkRecordTail_lead260(UnkRecordTail_lead260&& other)
-        : field_0x0(other.field_0x0), field_0x18(static_cast<UnkMoveBuiltString&&>(other.field_0x18)),
-          field_0x48(other.field_0x48), field_0x50(other.field_0x50), field_0x60(other.field_0x60),
-          field_0xc8(other.field_0xc8), field_0xd0(other.field_0xd0) {}
-};
-
-struct UnkRecord118_lead260 {
-    u64 field_0x0;
-    UnkMovedStrId field_0x8;
-    UnkMovedStrId field_0x10;
-    UnkMovedStrId field_0x18;
-    u32 field_0x20;
-    u32 field_0x24;
-    u32 field_0x28;
-    u32 field_0x2c;
-    u32 field_0x30;
-    u32 field_0x34;
-    u32 field_0x38;
-    u32 unk_0x3c;
-    UnkRecordTail_lead260 field_0x40;
-
-    UnkRecord118_lead260(UnkRecord118_lead260&& other)
-        : field_0x0(other.field_0x0), field_0x8(static_cast<UnkMovedStrId&&>(other.field_0x8)),
-          field_0x10(static_cast<UnkMovedStrId&&>(other.field_0x10)),
-          field_0x18(static_cast<UnkMovedStrId&&>(other.field_0x18)), field_0x20(other.field_0x20),
-          field_0x24(other.field_0x24), field_0x28(other.field_0x28), field_0x2c(other.field_0x2c),
-          field_0x30(other.field_0x30), field_0x34(other.field_0x34), field_0x38(other.field_0x38),
-          field_0x40(static_cast<UnkRecordTail_lead260&&>(other.field_0x40)) {}
-};
-static_assert(sizeof(UnkRecord118_lead260) == 0x118, "UnkRecord118_lead260 layout");
-
-}  // namespace
+#include "game/UnkKeyed118Value.h"
 
 void fn_7100ead260(void* dst, const void* src) {
-    base::refl_IterValueMove<UnkRecord118_lead260>(dst, src);
+    base::refl_IterValueMove<UnkKeyed118Value>(dst, src);
 }

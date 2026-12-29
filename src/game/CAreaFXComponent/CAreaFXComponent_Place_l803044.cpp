@@ -3,49 +3,20 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <stdlib.h>
 
-#include "base/global/CFilePathStrId.h"
 #include "base/math/Matrix44.h"
 #include "base/math/Vector3.h"
 #include "base/reflection/CClass.h"
+#include "game/UnkAreaFXComponent_ovb0081.h"
 #include "game/UnkRenderManager.h"
 #include "game/UnkTU127.h"
 #include "game/UnkTU315.h"
 #include "game/UnkTU54.h"
 #include "types.h"
 
-using base::global::CFilePathStrId;
 using base::math::Vector3;
 using base::reflection::ReflectedObject;
 
-struct UnkModel;
 struct UnkModel_ovb0032;
-
-struct UnkAreaFXSet_ovb0081 {
-    u8 pad_0x0[0x10];
-    ReflectedObject* def;  // 0x10
-    u8 pad_0x18[0x2d];
-    bool shared;  // 0x45
-    u8 pad_0x46[0x2];
-    u64 entries[400];  // 0x48
-    CFilePathStrId path;  // 0xcc8
-    UnkModel* field_0xcd0;
-    u32 model_count;        // 0xcd8
-    u8 models_raw[50 * 8];  // 0xcdc, 50 UnkModel*
-    u8 pad_0xe6c[0x4];
-    UnkModel* model;  // 0xe70
-
-    // A model slot; an index past the end first extends the list with empty slots.
-    UnkModel*& Model(u32 i) {
-        UnkModel** models = reinterpret_cast<UnkModel**>(models_raw);
-        u32 n = i + 1;
-        if (i >= model_count) {
-            __builtin_memset(&models[model_count], 0, (u64)(n - model_count) * sizeof(UnkModel*));
-            model_count = n;
-        }
-        return models[i];
-    }
-};
-static_assert(__builtin_offsetof(UnkAreaFXSet_ovb0081, model) == 0xe70, "UnkAreaFXSet_ovb0081 layout");
 
 struct UnkAreaFXPlacement_l803044 : ReflectedObject {
     u8 pad_0x8[0x58];
@@ -82,9 +53,9 @@ static inline f32 RandomRange(f32 lo, f32 hi) {
     return lo + (hi - lo) * RandomUnit();
 }
 
-void fn_7100803044(UnkAreaFXSet_ovb0081* self, const UnkVector3List_l803044* positions,
+void fn_7100803044(UnkAreaFXComponent_ovb0081* self, const UnkVector3List_l803044* positions,
                    const UnkVector3List_l803044* offsets, f32 size) {
-    u32 limit = self->shared ? 400 : 50;
+    u32 limit = self->field_0x45 ? 400 : 50;
     UnkAreaFXPlacement_l803044* def = static_cast<UnkAreaFXPlacement_l803044*>(self->def);
     u32 count = positions->count < limit ? positions->count : limit;
     Vector3 angle = def->rotation;
@@ -102,9 +73,9 @@ void fn_7100803044(UnkAreaFXSet_ovb0081* self, const UnkVector3List_l803044* pos
         Vector3 scale(s, s, s);
         const Vector3& position = positions->items()[i];
         base::math::Matrix44 m = fn_71000791a8(position, angle, scale);
-        if (self->shared) {
-            fn_7100219e64(g_unk_7101d47300, self->entries[i], &m);
-            fn_7100219e58(g_unk_7101d47300, self->entries[i], true);
+        if (self->field_0x45) {
+            fn_7100219e64(g_unk_7101d47300, self->field_0x48[i], &m);
+            fn_7100219e58(g_unk_7101d47300, self->field_0x48[i], true);
         } else {
             fn_7100143578(reinterpret_cast<UnkModel_ovb0032*>(self->Model(i)), &position);
             fn_71001435b4(reinterpret_cast<UnkModel_ovb0032*>(self->Model(i)), &angle);

@@ -6,6 +6,7 @@
 // game/UnkGameManager.h).
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CFXComponent.h"
+#include "game/UnkFXObject_7101152b90.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTimelineComponent.h"
 #include "game/CAbilityLayout.h"
@@ -14,17 +15,6 @@
 struct UnkVec4_300bd0 {
     u64 xy;
     u64 zw;
-};
-
-struct UnkPart {
-    void** vtable;
-    u8 pad_0x8[3];
-    u8 field_0xb;
-    void vf_0x90(u32 a) { reinterpret_cast<void (*)(UnkPart*, u32)>(vtable[18])(this, a); }
-    void vf_0xd0(u32 a, u32 b, UnkVec4_300bd0* v, u32 c) {
-        reinterpret_cast<void (*)(UnkPart*, u32, u32, UnkVec4_300bd0*, u32)>(vtable[26])(this, a, b, v, c);
-    }
-    s32 vf_0xf0() { return reinterpret_cast<s32 (*)(UnkPart*)>(vtable[30])(this); }
 };
 
 struct UnkWorld;
@@ -38,7 +28,7 @@ extern u64 g_unk_7101648d40;
 void fn_71011e49fc(UnkIngameMenuHud* hud);
 struct UnkObject;
 
-UnkPart* fn_7100300bd0(CAbilityComponent* self, u32 flags) {
+UnkFXObject_7101152b90* fn_7100300bd0(CAbilityComponent* self, u32 flags) {
     if (flags & 1) {
         if (UnkIngameMenuHud* hud = fn_7100deac84(g_unk_7101d47310)->field_0x2d0)
             fn_71011e49fc(hud);
@@ -48,7 +38,8 @@ UnkPart* fn_7100300bd0(CAbilityComponent* self, u32 flags) {
     vector.xy = 0;
     vector.zw = 0x3f80000000000000ull;
     UnkWorld* world = self->Owner<UnkOwner_300bd0>()->field_0x280;
-    UnkPart* part = fn_7101152b90(world, 0x6923d83cbb01adc0ull);
+    UnkFXObject_7101152b90* part =
+        reinterpret_cast<UnkFXObject_7101152b90*>(fn_7101152b90(world, 0x6923d83cbb01adc0ull));
     if (part) {
         if (fn_710114e668(reinterpret_cast<UnkObject*>(world), part->field_0xb)) {
             fn_710114fe8c(world, 0x6923d83cbb01adc0ull, 1, 1);

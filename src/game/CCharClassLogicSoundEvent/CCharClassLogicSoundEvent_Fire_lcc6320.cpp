@@ -6,48 +6,17 @@
 #include "base/math/Matrix44.h"
 #include "game/CModelUpdaterComponent.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkRef_7100cc6788.h"
 #include "game/UnkTU101.h"
 #include "types.h"
 
 using base::global::CStrId;
 
-struct UnkSoundEvent_lcc6788 {
-    virtual ~UnkSoundEvent_lcc6788();
-    u8 pad_0x8[0x28];
-    s32 ref_count;  // 0x30
-    u8 pad_0x34[0x14];
-};
-
-// A counted reference to an event.
-struct UnkSoundEventRef_lcc6788 {
-    UnkSoundEvent_lcc6788* ptr;
-
-    UnkSoundEventRef_lcc6788() : ptr(nullptr) {}
-    explicit UnkSoundEventRef_lcc6788(UnkSoundEvent_lcc6788* p) : ptr(p) {
-        if (ptr)
-            ++ptr->ref_count;
-    }
-    UnkSoundEventRef_lcc6788& operator=(const UnkSoundEventRef_lcc6788& other) {
-        if (UnkSoundEvent_lcc6788* p = other.ptr) {
-            UnkSoundEvent_lcc6788* old = ptr;
-            ptr = p;
-            ++p->ref_count;
-            if (old && --old->ref_count == 0)
-                delete old;
-        }
-        return *this;
-    }
-    ~UnkSoundEventRef_lcc6788() {
-        if (ptr && --ptr->ref_count == 0)
-            delete ptr;
-    }
-};
-
 struct UnkSoundEventLogic_lcc6788;
 struct UnkSoundEventArg_lcc6788;
 
-UnkSoundEventRef_lcc6788 fn_7100cc6788(UnkSoundEventLogic_lcc6788* self, const CStrId* name, void* owner,
-                                       const u64* arg, const UnkSoundEventArg_lcc6788* arg2);
+UnkRef_7100cc6788 fn_7100cc6788(UnkSoundEventLogic_lcc6788* self, const CStrId* name, void* owner,
+                                const u64* arg, const UnkSoundEventArg_lcc6788* arg2);
 
 struct UnkSoundActor_lcc6320 {
     u8 pad_0x0[0x44];

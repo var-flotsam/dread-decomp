@@ -8,6 +8,7 @@
 #include "game/UnkTU2510.h"
 #include "game/UnkTrackedGroup_ld59994.h"
 #include "game/UnkTrackedGroups_ld59994.h"
+#include "game/UnkWeakTarget_7100d59994.h"
 #include "game_s2/WeakHandle.h"
 #include "types.h"
 
@@ -32,41 +33,6 @@ static inline void ReserveLinked(UnkSlotArray<UnkTag_7100864cec>* self, u32 capa
 }
 
 struct UnkHandleList_c782d0;
-
-struct UnkActor_ld59994 : UnkWeakTarget {
-    virtual void vf_0x30();
-    virtual void vf_0x38();
-    virtual void vf_0x40();
-    virtual void vf_0x48();
-    virtual void vf_0x50();
-    virtual u32 vf_0x58();
-    virtual void vf_0x60();
-    virtual void vf_0x68();
-    virtual void vf_0x70();
-    virtual void vf_0x78();
-    virtual void vf_0x80();
-    virtual void vf_0x88();
-    virtual void vf_0x90();
-    virtual void vf_0x98();
-
-    u8 pad_0x8[0x28 - 0x8];
-    bool linked;  // 0x28
-    u8 pad_0x29[0x30 - 0x29];
-    UnkTracker_71008618cc* owner;  // 0x30
-    u32 index;                     // 0x38
-    u8 pad_0x3c[0x40 - 0x3c];
-    f32 x0;  // 0x40
-    f32 y0;  // 0x44
-    f32 x1;  // 0x48
-    f32 y1;  // 0x4c
-    u8 pad_0x50[0x60 - 0x50];
-    bool moved;  // 0x60
-
-    void Link(UnkTracker_71008618cc* tracker, u32 slot) {
-        owner = tracker;
-        index = slot;
-    }
-};
 
 struct UnkTracker_71008618cc {
     u8 pad_0x0[8];
@@ -99,13 +65,13 @@ static inline void Append(UnkSlotArray<Tag>* self, const UnkHeldRef_ld59994& val
 }
 
 void fn_7100d59994(UnkTracker_71008618cc* self, base::reflection::ReflectedObject* object) {
-    UnkActor_ld59994* actor = reinterpret_cast<UnkActor_ld59994*>(object);
+    UnkWeakTarget_7100d59994* actor = reinterpret_cast<UnkWeakTarget_7100d59994*>(object);
     Append<UnkTag_71007ed25c, fn_71007ed25c>(&self->actors, UnkHeldRef_ld59994(GetWeakHandle(actor)));
-    if (actor->linked) {
+    if (actor->field_0x28) {
         actor->Link(self, self->linked_actors.count);
         self->dirty = true;
         if (self->track_motion) {
-            if (actor->moved)
+            if (actor->field_0x60)
                 actor->vf_0x98();
             f32 dx = actor->x1 - actor->x0;
             f32 dy = actor->y1 - actor->y0;

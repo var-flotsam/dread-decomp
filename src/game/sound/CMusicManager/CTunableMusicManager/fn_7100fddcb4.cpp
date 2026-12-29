@@ -4,48 +4,23 @@
 #include <new>
 
 #include "base/global/CRntVector.h"
-#include "base/global/CFilePathStrId.h"
-#include "base/global/CStrId.h"
-#include "base/global/UnkPooledId.h"
 #include "game/sound/CMusicManager.h"
-#include "game/sound/UnkMusicPathVec.h"
+#include "game/sound/UnkMusicElement_7100fddcb4.h"
 #include "types.h"
 
-struct UnkEntry_0x60 {
-    u32 field_0x0;
-    u32 field_0x4;
-    u32 field_0x8;
-    u32 field_0xc;
-    u32 field_0x10;
-    u32 field_0x14;
-    u32 field_0x18;
-    u32 field_0x1c;
-    u32 field_0x20;
-    u8 field_0x24;
-    u8 field_0x25;
-    u8 field_0x26;
-    UnkMusicPathList field_0x28;
-    u64 field_0x50;
-    UnkPooledId<&g_string_pool> field_0x58;
+struct UnkEntry_0x60;
 
-    UnkEntry_0x60(const UnkEntry_0x60& o)
-        : field_0x0(o.field_0x0), field_0x4(o.field_0x4), field_0x8(o.field_0x8), field_0xc(o.field_0xc),
-          field_0x10(o.field_0x10), field_0x14(o.field_0x14), field_0x18(o.field_0x18),
-          field_0x1c(o.field_0x1c), field_0x20(o.field_0x20), field_0x24(o.field_0x24),
-          field_0x25(o.field_0x25), field_0x26(o.field_0x26), field_0x28(o.field_0x28),
-          field_0x50(o.field_0x50), field_0x58(o.field_0x58) {}
-};
-
-void fn_7100fddcb4(base::global::CRntVector<UnkEntry_0x60>* v, u32 n) {
+void fn_7100fddcb4(base::global::CRntVector<UnkEntry_0x60>* array, u32 n) {
+    auto* v = reinterpret_cast<base::global::CRntVector<UnkMusicElement_7100fddcb4>*>(array);
     if (v->capacity < n) {
-        UnkEntry_0x60* p =
-            static_cast<UnkEntry_0x60*>(v->allocator->Allocate((u64)n * sizeof(UnkEntry_0x60), 8, v->flags));
+        auto* p = static_cast<UnkMusicElement_7100fddcb4*>(
+            v->allocator->Allocate((u64)n * sizeof(UnkMusicElement_7100fddcb4), 8, v->flags));
         if (v->data) {
-            UnkEntry_0x60* src = v->data;
-            UnkEntry_0x60* dst = p;
+            UnkMusicElement_7100fddcb4* src = v->data;
+            UnkMusicElement_7100fddcb4* dst = p;
             for (u32 i = 0; i < v->count; ++i, ++dst, ++src) {
-                new (dst) UnkEntry_0x60(*src);
-                src->~UnkEntry_0x60();
+                new (dst) UnkMusicElement_7100fddcb4(*src);
+                src->~UnkMusicElement_7100fddcb4();
             }
             v->allocator->Free(v->data);
         }

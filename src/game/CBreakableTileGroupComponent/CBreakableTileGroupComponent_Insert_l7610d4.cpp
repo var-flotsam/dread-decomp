@@ -7,30 +7,14 @@
 #include "base/global/CStrId.h"
 #include "game/CBreakableTileGroupComponent.h"
 #include "game/UnkTileEntries_l758e8c.h"
-#include "game/UnkTileEntry_bt.h"
 #include "game/UnkTileEntry_l758e8c.h"
+#include "game/UnkTileInfo_l7615e8.h"
 #include "game/UnkTileRecordElem_b43a2.h"
 #include "types.h"
 
 using base::global::CStrId;
 
-struct UnkTileRecordPush_l7615e8 {
-    u32 field_0x0;
-    u32 field_0x4;
-    u32 field_0x8;
-    base::global::CStrId field_0x10;
-    base::global::CRntVector<UnkTileEntry_bt> field_0x18;
-    u8 field_0x40;
-
-    UnkTileRecordPush_l7615e8(UnkTileRecordPush_l7615e8&& other)
-        : field_0x0(other.field_0x0), field_0x4(other.field_0x4), field_0x8(other.field_0x8),
-          field_0x10(other.field_0x10),
-          field_0x18(static_cast<base::global::CRntVector<UnkTileEntry_bt>&&>(other.field_0x18)),
-          field_0x40(other.field_0x40) {}
-};
-static_assert(sizeof(UnkTileRecordPush_l7615e8) == 0x48, "record layout");
-
-void fn_71007615e8(base::global::CRntVector<UnkTileRecordElem_b43a2>* array, UnkTileRecordPush_l7615e8* record);
+void fn_71007615e8(base::global::CRntVector<UnkTileRecordElem_b43a2>* array, UnkTileInfo_l7615e8* record);
 
 struct UnkTileRecord_l758e8c {
     u64 field_0x0;
@@ -45,7 +29,7 @@ struct UnkTileRecord_l758e8c {
 };
 static_assert(sizeof(UnkTileRecord_l758e8c) == 0x48, "UnkTileRecord_l758e8c layout");
 
-void fn_71007610d4(base::global::CRntVector<UnkTileRecordElem_b43a2>* array, UnkTileRecordPush_l7615e8* value,
+void fn_71007610d4(base::global::CRntVector<UnkTileRecordElem_b43a2>* array, UnkTileInfo_l7615e8* value,
                    u32 index) {
     if (index == array->count) {
         fn_71007615e8(array, value);
@@ -64,7 +48,7 @@ void fn_71007610d4(base::global::CRntVector<UnkTileRecordElem_b43a2>* array, Unk
         if (i-- == 0)
             break;
     }
-    auto* slots = reinterpret_cast<UnkTileRecordPush_l7615e8*>(array->data);
-    new (&slots[index]) UnkTileRecordPush_l7615e8(static_cast<UnkTileRecordPush_l7615e8&&>(*value));
+    auto* slots = reinterpret_cast<UnkTileInfo_l7615e8*>(array->data);
+    new (&slots[index]) UnkTileInfo_l7615e8(static_cast<UnkTileInfo_l7615e8&&>(*value));
     ++array->count;
 }

@@ -4,31 +4,13 @@
 #include <new>
 
 #include "../UnkUnit2601/UnkUnit2601_VecCopy_b56.h"
+#include "game/UnkFilePathArray.h"
 #include "game/UnkRecord50Array.h"
 #include "types.h"
 
-// The file-path records; a move takes the other's array.
-struct UnkPathRecords_lffd848 {
-    UnkPathRecordVec_b56 vec;
-
-    UnkPathRecords_lffd848(UnkPathRecords_lffd848&& other) {
-        vec.data = other.vec.data;
-        vec.count = other.vec.count;
-        vec.capacity = other.vec.capacity;
-        vec.step = other.vec.step;
-        vec.field_0x14 = other.vec.field_0x14;
-        vec.flags = other.vec.flags;
-        vec.allocator = other.vec.allocator;
-        other.vec.data = nullptr;
-        other.vec.count = 0;
-        other.vec.capacity = 0;
-    }
-    ~UnkPathRecords_lffd848() { vec.Free(); }
-};
-
 struct UnkRecord50_lffd848 {
     u32 field_0x0;
-    UnkPathRecords_lffd848 records;
+    UnkFilePathArray records;
     u64 field_0x30;
     f32 field_0x38;
     f32 field_0x3c;

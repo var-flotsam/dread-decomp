@@ -7,7 +7,6 @@
 #include <new>
 
 #include "base/UnkHashMap.h"
-#include "base/global/CRntVector.h"
 #include "base/math/CVector.h"
 #include "game/CBombMovement.h"
 #include "game/CCollisionComponent.h"
@@ -18,7 +17,7 @@
 #include "game/UnkCollisionRecord.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkPbCounted_ovb0015.h"
-#include "game/UnkPbNode_ovb0015.h"
+#include "game/UnkPbMap_ovb0015.h"
 #include "game/UnkTU2656.h"
 #include "types.h"
 
@@ -44,42 +43,6 @@ struct UnkPbListener_ovb0015 {
     u64 field_0x10;
     UnkPbCounted_ovb0015* link;  // 0x18
 };
-
-// The chained hash map (the layout of base/UnkHashMap.h's): 11 buckets to start with.
-struct UnkPbMap_ovb0015 {
-    base::IAllocator* allocator;  // 0x0: the nodes'
-    u32 field_0x8;
-    u32 count;                     // 0xc
-    base::global::CRntVector<void*> buckets;  // 0x10
-    UnkPbNode_ovb0015* first;      // 0x38
-    UnkPbNode_ovb0015* last;       // 0x40: where the walk starts
-
-    UnkPbMap_ovb0015()
-        : allocator(GetDefaultAllocator()), field_0x8(5), count(0), buckets(5), first(nullptr), last(nullptr) {
-        buckets.Resize(11);
-    }
-
-    // Drops every node's object, frees the nodes and empties the buckets (keeping them).
-    void Clear() {
-        if (count) {
-            UnkPbNode_ovb0015* node = last;
-            while (node) {
-                UnkPbNode_ovb0015* next = node->next;
-                if (UnkPbCounted_ovb0015* o = node->object) {
-                    if (--o->ref_count == 0)
-                        o->Release();
-                }
-                allocator->Free(node);
-                node = next;
-            }
-            __builtin_memset(buckets.data, 0, buckets.capacity * u64(8));
-            count = 0;
-            first = nullptr;
-            last = nullptr;
-        }
-    }
-};
-static_assert(sizeof(UnkPbMap_ovb0015) == 0x48, "UnkPbMap_ovb0015 layout");
 
 struct UnkPbMovement_ovb0015 {
     void** vtable;

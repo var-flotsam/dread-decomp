@@ -20,11 +20,11 @@ using base::global::CStrId;
 using base::math::CVector2D;
 
 struct UnkIntPair_l75d5cc;
-struct UnkTileRecordPush_l7615e8;
+struct UnkTileInfo_l7615e8;
 struct UnkBreakableTileGroupComponent_l7588dc;
 
 void fn_71007588dc(UnkBreakableTileGroupComponent_l7588dc* self);
-void fn_71007610d4(CRntVector<UnkTileRecordElem_b43a2>* array, UnkTileRecordPush_l7615e8* value, u32 index);
+void fn_71007610d4(CRntVector<UnkTileRecordElem_b43a2>* array, UnkTileInfo_l7615e8* value, u32 index);
 
 // A tile record as this function fills it.
 struct UnkTileRecord_l758b14 {
@@ -94,6 +94,6 @@ void* fn_7100758b14(void* self, u32 a, u32 b, const UnkIntPair_l75d5cc* __attrib
         fn_710007f688(reinterpret_cast<UnkMissionLogName_ovb0079*>(text.Str()), component->group_id * 1000 + index);
         record.name.ReleaseAndTake(CStrId(*text.Str(), true));
     }
-    fn_71007610d4(&component->records, reinterpret_cast<UnkTileRecordPush_l7615e8*>(&record), index);
+    fn_71007610d4(&component->records, reinterpret_cast<UnkTileInfo_l7615e8*>(&record), index);
     return GrowAt(&component->records, index);
 }

@@ -3,13 +3,12 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 
-#include "base/StateMachine.h"
-#include "base/UnkCountedArray.h"
 #include "base/UnkStrIdPathRecord_b48.h"
 #include "base/global/CStrId.h"
 #include "game/GUI/CPopUpComposition.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkGuiDisplayObject.h"
+#include "game/UnkStateMachine_7100dd6990.h"
 #include "game/UnkTU0.h"
 #include "game/UnkTU2747.h"
 #include "game/UnkTU32.h"
@@ -66,45 +65,7 @@ static inline UnkInputHolder* InputHolder() {
     return g_unk_7101d47340;
 }
 
-struct UnkFlowMachine_ldd8540 {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10();
-    virtual void vf_0x18();
-    virtual void vf_0x20(base::State* previous, base::State* next);  // after entering
-    virtual void vf_0x28(base::State* current, base::State* next);   // after leaving
-
-    u64 field_0x8;
-    base::State* current;
-    base::State* previous;
-    base::UnkCountedArray<base::State*, 16> states;
-    s32 pending;
-    bool busy;
-
-    static const s32 kNoState = 9;
-
-    void RequestState(s32 id) {
-        pending = id;
-        if (busy)
-            return;
-        base::State* cur = current;
-        if (!cur || cur->id != id) {
-            if (base::State* next = base::FindState(states, id)) {
-                if (cur) {
-                    cur->OnLeave(id);
-                    vf_0x28(current, next);
-                }
-                previous = current;
-                current = next;
-                next->OnEnter(previous ? previous->id : kNoState);
-                vf_0x20(previous, next);
-            }
-        }
-        pending = kNoState;
-    }
-};
-
-struct UnkFlow_ldd8540 : UnkFlowMachine_ldd8540 {
+struct UnkFlow_ldd8540 : UnkStateMachine_7100dd6990 {
     u32 field_0xac;
     f32 time;
     s32 field_0xb4;
@@ -118,7 +79,6 @@ struct UnkFlow_ldd8540 : UnkFlowMachine_ldd8540 {
 };
 static_assert(__builtin_offsetof(UnkFlow_ldd8540, time) == 0xb0, "layout");
 static_assert(__builtin_offsetof(UnkFlow_ldd8540, skip) == 0x269, "layout");
-static_assert(__builtin_offsetof(UnkFlowMachine_ldd8540, pending) == 0xa4, "layout");
 
 // A callback: an object and a function to call on it.
 struct UnkFlowCallback_ldd8540 {
